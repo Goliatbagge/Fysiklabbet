@@ -88194,7 +88194,7 @@ Rimlighet: radien blir då $r = \\dfrac{d}{2} = 2{,}5\\ \\mathrm{mm}$, och fält
 
 $$ \\lambda = \\frac{h}{mv} = \\frac{6{,}626\\cdot 10^{-34}}{9{,}11\\cdot 10^{-31}\\cdot 1{,}0\\cdot 10^{6}} = 7{,}27\\cdot 10^{-10}\\ \\mathrm{m} $$
 
-**Svar:** de Broglie-våglängden är $7{,}27\\cdot 10^{-10}\\ \\mathrm{m} = 727\\ \\mathrm{pm}$ (av samma storleksordning som atomavstånd — därför märks elektronens vågnatur).`,
+**Svar:** de Broglie-våglängden är $7{,}27\\cdot 10^{-10}\\ \\mathrm{m} = 727\\ \\mathrm{pm}$ (av samma storleksordning som atomavstånd, och därför märks elektronens vågnatur).`,
         },
         {
             level: 1,
@@ -88204,7 +88204,7 @@ $$ \\lambda = \\frac{h}{mv} = \\frac{6{,}626\\cdot 10^{-34}}{9{,}11\\cdot 10^{-3
 
 $$ \\lambda = \\frac{h}{mv} = \\frac{6{,}626\\cdot 10^{-34}}{0{,}10\\cdot 20} = 3{,}31\\cdot 10^{-34}\\ \\mathrm{m} $$
 
-**Svar:** Bollens de Broglie-våglängd är $3{,}3\\cdot 10^{-34}\\ \\mathrm{m}$ — ofattbart mycket mindre än bollen själv (och än en atomkärna). Därför uppvisar bollen **inga** mätbara vågegenskaper, och klassisk mekanik gäller.`,
+**Svar:** Bollens de Broglie-våglängd är $3{,}3\\cdot 10^{-34}\\ \\mathrm{m}$. Det är ofattbart mycket mindre än bollen själv (och än en atomkärna). Därför uppvisar bollen **inga** mätbara vågegenskaper, och klassisk mekanik gäller.`,
         },
         {
             level: 1,
@@ -88222,54 +88222,711 @@ $$ \\lambda = \\frac{h}{mv} \\quad\\Leftrightarrow\\quad v = \\frac{h}{m\\lambda
             level: 2,
             question: `En elektron accelereras från vila genom spänningen $U = 100\\ \\mathrm{V}$. Beräkna elektronens de Broglie-våglängd. Räkna med $m = 9{,}11\\cdot 10^{-31}\\ \\mathrm{kg}$ och $Q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C}$.`,
             answer: { value: 123, unit: 'pm' },
-            solution: `**Steg 1 — elektronens hastighet** ur energiomvandlingen elektrisk energi $\\to$ rörelseenergi $(QU = \\dfrac{mv^2}{2})$:
+            solution: `**Steg 1: elektronens hastighet** ur energiomvandlingen elektrisk energi $\\to$ rörelseenergi $(QU = \\dfrac{mv^2}{2})$:
 
 $$ v = \\sqrt{\\frac{2QU}{m}} = \\sqrt{\\frac{2\\cdot 1{,}602\\cdot 10^{-19}\\cdot 100}{9{,}11\\cdot 10^{-31}}} = 5{,}93\\cdot 10^{6}\\ \\mathrm{m/s} $$
 
-**Steg 2 — de Broglie-våglängden.**
+**Steg 2: de Broglie-våglängden.**
 
 $$ \\lambda = \\frac{h}{mv} = \\frac{6{,}626\\cdot 10^{-34}}{9{,}11\\cdot 10^{-31}\\cdot 5{,}93\\cdot 10^{6}} = 1{,}23\\cdot 10^{-10}\\ \\mathrm{m} $$
 
 **Svar:** de Broglie-våglängden är ungefär $123\\ \\mathrm{pm}$.
 
-**Generell slutsats:** Spänningen ger hastigheten (energiomvandling), hastigheten ger våglängden (de Broglie). Det är så ett elektronmikroskop fungerar — högre spänning ger kortare våglängd och därmed bättre upplösning.`,
+**Generell slutsats:** Spänningen ger hastigheten (energiomvandling), hastigheten ger våglängden (de Broglie). Det är så ett elektronmikroskop fungerar: högre spänning ger kortare våglängd och därmed bättre upplösning.`,
         },
         {
             level: 2,
             question: `En proton accelereras från vila genom spänningen $U = 1{,}0\\ \\mathrm{kV}$. Beräkna protonens de Broglie-våglängd. Protonens massa är $m = 1{,}673\\cdot 10^{-27}\\ \\mathrm{kg}$ och dess laddning $Q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C}$.`,
             answer: { value: 0.905, unit: 'pm', tol: 0.03 },
-            solution: `**Steg 1 — protonens hastighet** ur $QU = \\dfrac{mv^2}{2}$:
+            solution: `**Steg 1: protonens hastighet** ur $QU = \\dfrac{mv^2}{2}$:
 
 $$ v = \\sqrt{\\frac{2QU}{m}} = \\sqrt{\\frac{2\\cdot 1{,}602\\cdot 10^{-19}\\cdot 1\\,000}{1{,}673\\cdot 10^{-27}}} = 4{,}38\\cdot 10^{5}\\ \\mathrm{m/s} $$
 
-**Steg 2 — de Broglie-våglängden.**
+**Steg 2: de Broglie-våglängden.**
 
 $$ \\lambda = \\frac{h}{mv} = \\frac{6{,}626\\cdot 10^{-34}}{1{,}673\\cdot 10^{-27}\\cdot 4{,}38\\cdot 10^{5}} = 9{,}05\\cdot 10^{-13}\\ \\mathrm{m} $$
 
-**Svar:** Protonens de Broglie-våglängd är ungefär $0{,}905\\ \\mathrm{pm}$ — mycket kortare än elektronens vid samma spänning, eftersom protonen är så mycket tyngre.`,
+**Svar:** Protonens de Broglie-våglängd är ungefär $0{,}905\\ \\mathrm{pm}$, alltså mycket kortare än elektronens vid samma spänning, eftersom protonen är så mycket tyngre.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En elektron och en proton accelereras båda från vila genom **samma** spänning $U$. Visa att de Broglie-våglängden kan skrivas $\\lambda = \\dfrac{h}{\\sqrt{2mQU}}$, och bestäm hur många gånger längre elektronens våglängd är än protonens. Räkna med $m_\\mathrm{p}/m_\\mathrm{e} = 1\\,836$.`,
             answer: { value: 42.85, unit: 'ggr', tol: 0.03 },
             solution: `**Härledning.** Hastigheten ur energiomvandlingen $(QU = \\dfrac{mv^2}{2})$ är $v = \\sqrt{2QU/m}$. Sätt in i $\\lambda = h/(mv)$:
 
 $$ \\lambda = \\frac{h}{m\\sqrt{\\dfrac{2QU}{m}}} = \\frac{h}{\\sqrt{m^2\\cdot \\dfrac{2QU}{m}}} = \\frac{h}{\\sqrt{2mQU}} \\quad\\text{vsv.} $$
 
-**Insikten:** elektron och proton har samma laddningsstorlek $Q$ och samma $U$ — de stryks i kvoten. Kvar blir bara massberoendet $\\lambda \\propto 1/\\sqrt{m}$:
+**Insikten:** elektron och proton har samma laddningsstorlek $Q$ och samma $U$. De stryks i kvoten. Kvar blir bara massberoendet $\\lambda \\propto 1/\\sqrt{m}$:
 
 $$ \\frac{\\lambda_\\mathrm{e}}{\\lambda_\\mathrm{p}} = \\sqrt{\\frac{m_\\mathrm{p}}{m_\\mathrm{e}}} = \\sqrt{1\\,836} = 42{,}85 $$
 
 **Svar:** Elektronens de Broglie-våglängd är ungefär $43$ gånger längre än protonens.
 
-**Generell slutsats:** Allt utom massförhållandet förkortas bort. Den lättare partikeln får alltid den längre våglängden vid samma accelerationsspänning — ett rent kvotresonemang där $h$, $Q$ och $U$ aldrig behöver sättas in.`,
+**Generell slutsats:** Allt utom massförhållandet förkortas bort. Den lättare partikeln får alltid den längre våglängden vid samma accelerationsspänning. Det är ett rent kvotresonemang där $h$, $Q$ och $U$ aldrig behöver sättas in.`,
+        },
+        {
+            level: 1,
+            question: `En elektron, en proton, en neutron och en alfapartikel rör sig alla med samma fart. Vilken av dem har längst de Broglie-våglängd?`,
+            choices: [
+                'Protonen',
+                'Alfapartikeln',
+                'Elektronen',
+                'Neutronen',
+            ],
+            correct: 2,
+            solution: `Formeln för de Broglie-våglängden är
+
+$$ \\lambda = \\frac{h}{m \\cdot v} $$
+
+Farten $v$ och Plancks konstant $h$ är desamma för alla fyra partiklarna. Då avgör bara massan $m$, som står i nämnaren: ju mindre massa, desto längre våglängd.
+
+Protonen och neutronen har ungefär $1\\,800$ gånger större massa än elektronen, och alfapartikeln är ännu tyngre än dem.
+
+**Svar:** Elektronen har längst de Broglie-våglängd.`,
+        },
+        {
+            level: 1,
+            question: `En partikel har rörelsemängden $p = 2{,}4 \\cdot 10^{-24}\\ \\mathrm{kg \\cdot m/s}$. Beräkna partikelns de Broglie-våglängd. Ange svaret i nm.`,
+            answer: { value: 0.28, unit: 'nm' },
+            solution: `I härledningen av de Broglie-våglängden kom vi fram till sambandet mellan våglängd och rörelsemängd:
+
+$$ \\lambda = \\frac{h}{p} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+p = 2{,}4 \\cdot 10^{-24}\\ \\mathrm{kg \\cdot m/s}
+\\end{array} \\right]
+$$
+
+$$ \\lambda = \\frac{6{,}626 \\cdot 10^{-34}}{2{,}4 \\cdot 10^{-24}} = 2{,}760\\ldots \\cdot 10^{-10}\\ \\mathrm{m} \\approx 0{,}28\\ \\mathrm{nm} $$
+
+Rörelsemängden är given med två värdesiffror, så svaret avrundas till två.
+
+**Svar:** de Broglie-våglängden är $0{,}28\\ \\mathrm{nm}$.`,
+        },
+        {
+            level: 1,
+            question: `En okänd partikel med farten $v = 1{,}98 \\cdot 10^{5}\\ \\mathrm{m/s}$ har de Broglie-våglängden $\\lambda = 2{,}00\\ \\mathrm{pm}$. Beräkna partikelns massa och avgör om partikeln är en elektron $(9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg})$, en proton $(1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg})$ eller en alfapartikel $(6{,}64 \\cdot 10^{-27}\\ \\mathrm{kg})$. Ange massan i kg.`,
+            answer: { value: 1.67e-27, unit: 'kg' },
+            solution: `Vi löser ut massan ur formeln för de Broglie-våglängden:
+
+$$ \\lambda = \\frac{h}{m \\cdot v} \\quad\\Leftrightarrow\\quad m = \\frac{h}{\\lambda \\cdot v} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+\\lambda = 2{,}00\\ \\mathrm{pm} = 2{,}00 \\cdot 10^{-12}\\ \\mathrm{m} \\\\
+v = 1{,}98 \\cdot 10^{5}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ m = \\frac{6{,}626 \\cdot 10^{-34}}{2{,}00 \\cdot 10^{-12} \\cdot 1{,}98 \\cdot 10^{5}} = 1{,}673\\ldots \\cdot 10^{-27}\\ \\mathrm{kg} \\approx 1{,}67 \\cdot 10^{-27}\\ \\mathrm{kg} $$
+
+Massan stämmer med protonens massa.
+
+**Svar:** Massan är $1{,}67 \\cdot 10^{-27}\\ \\mathrm{kg}$, så partikeln är en proton.`,
+        },
+        {
+            level: 1,
+            question: `En elektrons fart fördubblas. Hur ändras elektronens de Broglie-våglängd?`,
+            choices: [
+                'Den halveras',
+                'Den fördubblas',
+                'Den blir en fjärdedel så lång',
+                'Den ändras inte',
+            ],
+            correct: 0,
+            solution: `Formeln för de Broglie-våglängden är
+
+$$ \\lambda = \\frac{h}{m \\cdot v} $$
+
+Farten $v$ står i nämnaren. Blir nämnaren dubbelt så stor medan täljaren är oförändrad, blir kvoten hälften så stor. Våglängden är alltså omvänt proportionell mot farten.
+
+**Svar:** Den halveras.`,
+        },
+        {
+            level: 2,
+            question: `I ett elektronmikroskop accelereras elektroner från vila genom spänningen $U$. Vilken spänning behövs för att elektronerna ska få de Broglie-våglängden $\\lambda = 20\\ \\mathrm{pm}$? Bortse från relativistiska effekter. Ange svaret i kV.`,
+            answer: { value: 3.8, unit: 'kV' },
+            solution: `Först tar vi reda på vilken fart elektronerna ska ha. Vi löser ut farten ur formeln för de Broglie-våglängden:
+
+$$ \\lambda = \\frac{h}{m \\cdot v} \\quad\\Leftrightarrow\\quad v = \\frac{h}{m \\cdot \\lambda} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+m \\approx 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+Q \\approx 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+\\lambda = 20\\ \\mathrm{pm} = 20 \\cdot 10^{-12}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{6{,}626 \\cdot 10^{-34}}{9{,}11 \\cdot 10^{-31} \\cdot 20 \\cdot 10^{-12}} = 3{,}636\\ldots \\cdot 10^{7}\\ \\mathrm{m/s} $$
+
+Den elektriska energin omvandlas till rörelseenergi när elektronen accelereras från vila. Vi löser ut spänningen:
+
+$$ Q \\cdot U = \\frac{m \\cdot v^{2}}{2} \\quad\\Leftrightarrow\\quad U = \\frac{m \\cdot v^{2}}{2 \\cdot Q} $$
+
+$$ U = \\frac{9{,}11 \\cdot 10^{-31} \\cdot (3{,}636\\ldots \\cdot 10^{7})^{2}}{2 \\cdot 1{,}602 \\cdot 10^{-19}} = 3\\,760\\ldots\\ \\mathrm{V} \\approx 3{,}8\\ \\mathrm{kV} $$
+
+Farten är ungefär 12 % av ljusfarten, så att bortse från relativistiska effekter ger bara ett litet fel. Våglängden är given med två värdesiffror.
+
+**Svar:** Det behövs spänningen $3{,}8\\ \\mathrm{kV}$.`,
+        },
+        {
+            level: 2,
+            question: `En stråle neutroner med farten $v = 2\\,200\\ \\mathrm{m/s}$ faller vinkelrätt in mot en tunn kristall. Atomraderna i kristallen ligger på avståndet $d = 0{,}30\\ \\mathrm{nm}$ från varandra, och kristallen fungerar som ett gitter för neutronerna. Bestäm avböjningsvinkeln till första ordningens maximum. Neutronens massa är $m = 1{,}675 \\cdot 10^{-27}\\ \\mathrm{kg}$.`,
+            answer: { value: 37, unit: '°' },
+            solution: `Neutronerna böjs av som en våg med de Broglie-våglängden, så vi börjar med att beräkna den.
+
+$$ \\lambda = \\frac{h}{m \\cdot v} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+m = 1{,}675 \\cdot 10^{-27}\\ \\mathrm{kg} \\\\
+v = 2\\,200\\ \\mathrm{m/s} \\\\
+d = 0{,}30\\ \\mathrm{nm} = 0{,}30 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+n = 1
+\\end{array} \\right]
+$$
+
+$$ \\lambda = \\frac{6{,}626 \\cdot 10^{-34}}{1{,}675 \\cdot 10^{-27} \\cdot 2\\,200} = 1{,}798\\ldots \\cdot 10^{-10}\\ \\mathrm{m} $$
+
+Våglängden sätts sedan in i gitterformeln, där vi löser ut $\\sin\\alpha_1$:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\sin\\alpha_1 = \\frac{1 \\cdot \\lambda}{d} $$
+
+$$ \\sin\\alpha_1 = \\frac{1{,}798\\ldots \\cdot 10^{-10}}{0{,}30 \\cdot 10^{-9}} = 0{,}5993\\ldots $$
+
+$$ \\alpha_1 = \\arcsin 0{,}5993\\ldots = 36{,}82\\ldots^\\circ \\approx 37^\\circ $$
+
+Våglängden är ungefär lika stor som avståndet mellan atomraderna, och då blir avböjningen stor. Det är därför långsamma neutroner används för att undersöka kristaller.
+
+**Svar:** Avböjningsvinkeln är $37^\\circ$.`,
+        },
+        {
+            level: 2,
+            question: `Grafen visar hur de Broglie-våglängden $\\lambda$ hos en viss sorts partikel beror på $\\dfrac{1}{v}$, där $v$ är partikelns fart.
+
+${makeDiagram({
+    xMin: 0, xMax: 11, yMin: 0, yMax: 40,
+    xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    yTicks: [0, 5, 10, 15, 20, 25, 30, 35, 40],
+    xLabel: '1/<tspan font-style="italic">v</tspan> (10<tspan baseline-shift="super" font-size="10">−6</tspan> s/m)',
+    yLabel: '<tspan font-style="italic">λ</tspan> (pm)',
+    paths: [{ points: [[0, 0], [11, 38.5]] }],
+})}
+
+a) Bestäm partikelns massa.<br>b) Hur många gånger större är massan än elektronens massa $9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg}$?`,
+            answer: { value: 1.9e-28, unit: 'kg' },
+            delsvar: [
+                { del: 'a', value: 1.9e-28, unit: 'kg' },
+                { del: 'b', value: 210, unit: 'gånger', tol: 0.03 },
+            ],
+            solution: `**a)** Formeln för de Broglie-våglängden kan skrivas
+
+$$ \\lambda = \\frac{h}{m} \\cdot \\frac{1}{v} $$
+
+Med $\\lambda$ på den lodräta axeln och $\\dfrac{1}{v}$ på den vågräta blir grafen en rät linje genom origo, och lutningen är $k = \\dfrac{h}{m}$. Vi läser av en punkt där linjen går genom ett hörn i rutnätet: $\\dfrac{1}{v} = 10 \\cdot 10^{-6}\\ \\mathrm{s/m}$ ger $\\lambda = 35\\ \\mathrm{pm}$.
+
+$$ k = \\frac{\\Delta \\lambda}{\\Delta (1/v)} = \\frac{35 \\cdot 10^{-12}}{10 \\cdot 10^{-6}} = 3{,}5 \\cdot 10^{-6}\\ \\mathrm{m^2/s} $$
+
+Lutningen är $k = \\dfrac{h}{m}$, och vi löser ut massan:
+
+$$ k = \\frac{h}{m} \\quad\\Leftrightarrow\\quad m = \\frac{h}{k} = \\frac{6{,}626 \\cdot 10^{-34}}{3{,}5 \\cdot 10^{-6}} = 1{,}893\\ldots \\cdot 10^{-28}\\ \\mathrm{kg} \\approx 1{,}9 \\cdot 10^{-28}\\ \\mathrm{kg} $$
+
+Avläsningen ger två värdesiffror.
+
+**Svar:** Massan är $1{,}9 \\cdot 10^{-28}\\ \\mathrm{kg}$.
+
+**b)** Vi jämför med elektronens massa:
+
+$$ \\frac{m}{m_\\mathrm{e}} = \\frac{1{,}893\\ldots \\cdot 10^{-28}}{9{,}11 \\cdot 10^{-31}} = 207{,}8\\ldots \\approx 210 $$
+
+Det stämmer med myonen, en partikel som liknar elektronen men är ungefär 200 gånger tyngre.
+
+**Svar:** Massan är ungefär 210 gånger större än elektronens.`,
+        },
+        {
+            level: 2,
+            question: `Elektroner med rörelseenergin $E_\\mathrm{k} = 50\\ \\mathrm{eV}$ riktas mot en metallkristall där atomerna ligger på avståndet $0{,}25\\ \\mathrm{nm}$ från varandra. Beräkna elektronernas de Broglie-våglängd och avgör om man kan vänta sig att elektronerna diffrakteras i kristallen. Ange våglängden i nm.`,
+            answer: { value: 0.17, unit: 'nm' },
+            solution: `Vi behöver elektronernas fart. Rörelseenergin omvandlas till joule och farten löses ut ur formeln för rörelseenergi:
+
+$$ E_\\mathrm{k} = \\frac{m \\cdot v^{2}}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 \\cdot E_\\mathrm{k}}{m}} $$
+
+$$
+\\left[ \\begin{array}{l}
+E_\\mathrm{k} = 50\\ \\mathrm{eV} = 50 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 8{,}01 \\cdot 10^{-18}\\ \\mathrm{J} \\\\
+m \\approx 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js}
+\\end{array} \\right]
+$$
+
+$$ v = \\sqrt{\\frac{2 \\cdot 8{,}01 \\cdot 10^{-18}}{9{,}11 \\cdot 10^{-31}}} = 4{,}193\\ldots \\cdot 10^{6}\\ \\mathrm{m/s} $$
+
+Insättning i formeln för de Broglie-våglängden ger
+
+$$ \\lambda = \\frac{h}{m \\cdot v} = \\frac{6{,}626 \\cdot 10^{-34}}{9{,}11 \\cdot 10^{-31} \\cdot 4{,}193\\ldots \\cdot 10^{6}} = 1{,}734\\ldots \\cdot 10^{-10}\\ \\mathrm{m} \\approx 0{,}17\\ \\mathrm{nm} $$
+
+Diffraktion blir tydlig när våglängden är av samma storleksordning som avståndet mellan de föremål vågen passerar. Här är våglängden $0{,}17\\ \\mathrm{nm}$ och atomavståndet $0{,}25\\ \\mathrm{nm}$, alltså samma storleksordning.
+
+**Svar:** Våglängden är $0{,}17\\ \\mathrm{nm}$. Den är av samma storleksordning som atomavståndet, så elektronerna kan diffrakteras i kristallen.`,
+        },
+        {
+            level: 2,
+            question: `En elektron och en proton har samma de Broglie-våglängd. Vilket påstående stämmer?`,
+            choices: [
+                'De har samma rörelseenergi',
+                'Protonen har störst fart',
+                'Protonen har störst rörelseenergi',
+                'Elektronen har störst rörelseenergi',
+            ],
+            correct: 3,
+            solution: `Sambandet $\\lambda = \\dfrac{h}{p}$ visar att samma våglängd betyder samma rörelsemängd $p = m \\cdot v$. Protonen är ungefär $1\\,836$ gånger tyngre, så elektronen måste ha $1\\,836$ gånger större fart. Protonen har alltså inte störst fart.
+
+Rörelseenergin kan skrivas med rörelsemängden:
+
+$$ E_\\mathrm{k} = \\frac{m \\cdot v^{2}}{2} = \\frac{(m \\cdot v)^{2}}{2 \\cdot m} = \\frac{p^{2}}{2 \\cdot m} $$
+
+Med samma $p$ står massan ensam i nämnaren. Den lätta elektronen får därför $1\\,836$ gånger större rörelseenergi än protonen.
+
+**Svar:** Elektronen har störst rörelseenergi.`,
+        },
+        {
+            level: 3,
+            question: `En foton och en elektron har båda våglängden $\\lambda = 0{,}200\\ \\mathrm{nm}$.<br>a) Beräkna fotonens energi och elektronens rörelseenergi. Ange båda i eV.<br>b) Visa att kvoten mellan fotonens energi och elektronens rörelseenergi kan skrivas $\\dfrac{2 \\cdot m \\cdot c \\cdot \\lambda}{h}$, där $m$ är elektronens massa, och beräkna kvoten.<br>c) Både röntgenstrålning och elektroner med denna våglängd kan användas för att undersöka hur atomerna sitter i ett material. Förklara med hjälp av resultatet varför elektroner är skonsammare mot ett känsligt prov.`,
+            answer: { value: 165, unit: '' },
+            delsvar: [
+                { del: 'a', value: 6200, unit: 'eV', etikett: 'fotonen' },
+                { del: 'a', value: 37.6, unit: 'eV', etikett: 'elektronen' },
+                { del: 'b', value: 165, unit: '', etikett: 'kvoten' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Fotonens energi är $E = h \\cdot f$, och med $c = f \\cdot \\lambda$ blir den
+
+$$ E_\\mathrm{f} = \\frac{h \\cdot c}{\\lambda} $$
+
+För elektronen ger formeln för de Broglie-våglängden farten, som sätts in i formeln för rörelseenergi:
+
+$$ v = \\frac{h}{m \\cdot \\lambda} \\quad\\Rightarrow\\quad E_\\mathrm{k} = \\frac{m \\cdot v^{2}}{2} = \\frac{m}{2} \\cdot \\frac{h^{2}}{m^{2} \\cdot \\lambda^{2}} = \\frac{h^{2}}{2 \\cdot m \\cdot \\lambda^{2}} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+m \\approx 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+\\lambda = 0{,}200 \\cdot 10^{-9}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ E_\\mathrm{f} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{0{,}200 \\cdot 10^{-9}} = 9{,}932\\ldots \\cdot 10^{-16}\\ \\mathrm{J} $$
+
+$$ E_\\mathrm{f} = \\frac{9{,}932\\ldots \\cdot 10^{-16}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 6\\,199{,}9\\ldots\\ \\mathrm{eV} \\approx 6{,}20\\ \\mathrm{keV} $$
+
+$$ E_\\mathrm{k} = \\frac{(6{,}626 \\cdot 10^{-34})^{2}}{2 \\cdot 9{,}11 \\cdot 10^{-31} \\cdot (0{,}200 \\cdot 10^{-9})^{2}} = 6{,}024\\ldots \\cdot 10^{-18}\\ \\mathrm{J} $$
+
+$$ E_\\mathrm{k} = \\frac{6{,}024\\ldots \\cdot 10^{-18}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 37{,}60\\ldots\\ \\mathrm{eV} \\approx 37{,}6\\ \\mathrm{eV} $$
+
+**Svar:** Fotonens energi är $6{,}20\\ \\mathrm{keV}$ och elektronens rörelseenergi är $37{,}6\\ \\mathrm{eV}$.
+
+**b)** Vi dividerar de två uttrycken från a). Att dividera med ett bråk är att multiplicera med det inverterade bråket:
+
+$$ \\frac{E_\\mathrm{f}}{E_\\mathrm{k}} = \\frac{h \\cdot c}{\\lambda} \\cdot \\frac{2 \\cdot m \\cdot \\lambda^{2}}{h^{2}} = \\frac{2 \\cdot m \\cdot c \\cdot \\lambda}{h} $$
+
+Ett $h$ och ett $\\lambda$ förkortas bort. Insättning ger
+
+$$ \\frac{E_\\mathrm{f}}{E_\\mathrm{k}} = \\frac{2 \\cdot 9{,}11 \\cdot 10^{-31} \\cdot 2{,}998 \\cdot 10^{8} \\cdot 0{,}200 \\cdot 10^{-9}}{6{,}626 \\cdot 10^{-34}} = 164{,}8\\ldots \\approx 165 $$
+
+Det stämmer med kvoten mellan svaren i a): $\\dfrac{6\\,200}{37{,}6} \\approx 165$.
+
+**Svar:** Kvoten är $\\dfrac{2 \\cdot m \\cdot c \\cdot \\lambda}{h} \\approx 165$.
+
+**c)** Vid samma våglängd ger elektronerna och röntgenstrålningen ungefär samma möjlighet att se hur atomerna sitter, eftersom diffraktionen bara beror på våglängden. Men varje röntgenfoton bär ungefär 165 gånger mer energi än elektronen. Ju mer energi varje partikel lämnar i provet, desto större risk att bindningar bryts och provet förstörs.
+
+**Svar:** Elektronerna har samma våglängd som fotonerna, men fotonerna har ungefär 165 gånger mer energi. Elektronerna lämnar därför mycket mindre energi i provet och skadar det mindre.`,
+        },
+        {
+            level: 3,
+            question: `I en laboration accelereras elektroner från vila genom olika spänningar $U$, och elektronernas de Broglie-våglängd $\\lambda$ bestäms ur diffraktionsringar som bildas när elektronerna passerar en tunn grafitfilm. Tabellen visar resultaten.
+
+| $U$ (V) | 100 | 200 | 400 | 800 | 1 600 |
+|---|---|---|---|---|---|
+| $\\lambda$ (pm) | 123,9 | 85,4 | 62,1 | 42,9 | 30,8 |
+
+Använd mätvärdena för att bestämma ett värde på Plancks konstant $h$. Elektronens massa $m = 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg}$ och laddning $Q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ får antas kända. Ange svaret i Js.`,
+            answer: { value: 6.6e-34, unit: 'Js', tol: 0.04 },
+            solution: `**Ett samband som ger en rät linje.** Elektronens fart fås ur energiomvandlingen från elektrisk energi till rörelseenergi:
+
+$$ Q \\cdot U = \\frac{m \\cdot v^{2}}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 \\cdot Q \\cdot U}{m}} $$
+
+Detta i formeln för de Broglie-våglängden, $\\lambda = \\dfrac{h}{m \\cdot v}$, ger
+
+$$ \\lambda = \\frac{h}{m \\cdot \\sqrt{\\dfrac{2 \\cdot Q \\cdot U}{m}}} = \\frac{h}{\\sqrt{2 \\cdot m \\cdot Q \\cdot U}} = \\frac{h}{\\sqrt{2 \\cdot m \\cdot Q}} \\cdot \\frac{1}{\\sqrt{U}} $$
+
+Våglängden är alltså inte proportionell mot $U$, utan mot $\\dfrac{1}{\\sqrt{U}}$. Ritar vi $\\lambda$ mot $\\dfrac{1}{\\sqrt{U}}$ ska punkterna ligga på en rät linje genom origo med lutningen
+
+$$ k = \\frac{h}{\\sqrt{2 \\cdot m \\cdot Q}} \\qquad (1) $$
+
+**Ny tabell.** Vi beräknar $\\dfrac{1}{\\sqrt{U}}$ för varje mätning:
+
+| $1/\\sqrt{U}$ $(\\mathrm{V^{-1/2}})$ | 0,100 | 0,0707 | 0,0500 | 0,0354 | 0,0250 |
+|---|---|---|---|---|---|
+| $\\lambda$ (pm) | 123,9 | 85,4 | 62,1 | 42,9 | 30,8 |
+
+${makeDiagram({
+    xMin: 0, xMax: 0.11, yMin: 0, yMax: 140,
+    xTicks: [0, 0.02, 0.04, 0.06, 0.08, 0.10],
+    yTicks: [0, 20, 40, 60, 80, 100, 120, 140],
+    xLabel: '1/√<tspan font-style="italic">U</tspan> (V<tspan baseline-shift="super" font-size="10">−1/2</tspan>)',
+    yLabel: '<tspan font-style="italic">λ</tspan> (pm)',
+    paths: [
+        { points: [[0, 0], [0.11, 135.3]], color: '#2563c9', width: 2 },
+        { points: [[0.0985, 123.9], [0.1015, 123.9]], color: '#0f1620', width: 2 },
+        { points: [[0.1, 120.4], [0.1, 127.4]], color: '#0f1620', width: 2 },
+        { points: [[0.0692, 85.4], [0.0722, 85.4]], color: '#0f1620', width: 2 },
+        { points: [[0.0707, 81.9], [0.0707, 88.9]], color: '#0f1620', width: 2 },
+        { points: [[0.0485, 62.1], [0.0515, 62.1]], color: '#0f1620', width: 2 },
+        { points: [[0.05, 58.6], [0.05, 65.6]], color: '#0f1620', width: 2 },
+        { points: [[0.0339, 42.9], [0.0369, 42.9]], color: '#0f1620', width: 2 },
+        { points: [[0.0354, 39.4], [0.0354, 46.4]], color: '#0f1620', width: 2 },
+        { points: [[0.0235, 30.8], [0.0265, 30.8]], color: '#0f1620', width: 2 },
+        { points: [[0.025, 27.3], [0.025, 34.3]], color: '#0f1620', width: 2 },
+    ],
+})}
+
+Punkterna ligger mycket nära en rät linje genom origo, vilket bekräftar sambandet. Vi läser av en punkt på den anpassade linjen, långt från origo: $\\dfrac{1}{\\sqrt{U}} = 0{,}100\\ \\mathrm{V^{-1/2}}$ ger $\\lambda = 123\\ \\mathrm{pm}$.
+
+$$ k = \\frac{123 \\cdot 10^{-12}}{0{,}100} = 1{,}23 \\cdot 10^{-9}\\ \\mathrm{m \\cdot V^{1/2}} $$
+
+**Plancks konstant.** Vi löser ut $h$ ur (1), $k = \\dfrac{h}{\\sqrt{2 \\cdot m \\cdot Q}}$:
+
+$$ h = k \\cdot \\sqrt{2 \\cdot m \\cdot Q} = 1{,}23 \\cdot 10^{-9} \\cdot \\sqrt{2 \\cdot 9{,}11 \\cdot 10^{-31} \\cdot 1{,}602 \\cdot 10^{-19}} = 6{,}645\\ldots \\cdot 10^{-34}\\ \\mathrm{Js} \\approx 6{,}6 \\cdot 10^{-34}\\ \\mathrm{Js} $$
+
+Avläsningen ur grafen är inte säkrare än två värdesiffror. Resultatet ligger mindre än 1 % från tabellvärdet $6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js}$, vilket är rimligt med tanke på spridningen i mätvärdena.
+
+**Svar:** Mätningarna ger $h \\approx 6{,}6 \\cdot 10^{-34}\\ \\mathrm{Js}$.`,
+        },
+        {
+            level: 3,
+            question: `Elektroner accelereras från vila genom spänningen $U$ och skjuts mot en dubbelspalt med spaltavståndet $d = 1{,}0\\ \\mu\\mathrm{m}$. På en skärm på avståndet $\\ell = 0{,}50\\ \\mathrm{m}$ bakom spalten bildas ett interferensmönster. Avståndet mellan centralmax och första ordningens maximum är $x = 20\\ \\mu\\mathrm{m}$. Figuren är inte skalenlig.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 224" width="638" height="304" role="img" aria-label="Elektronkanon till vänster skjuter elektroner mot en dubbelspalt med spaltavståndet d. På skärmen på avståndet l bakom spalten syns ljusa band. Avståndet mellan centralmax och första ordningens maximum är x." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="18" y="98" width="62" height="24" rx="5" fill="#b9b3c9" stroke="#6f6a80" stroke-width="1.3"/><polygon points="80,101 88,104 88,116 80,119" fill="#cfc9dd" stroke="#6f6a80" stroke-width="1.2"/><text x="18" y="142" font-size="13" fill="#0f1620">Elektronkanon</text><line x1="94" y1="110" x2="132" y2="110" stroke="#2563c9" stroke-width="1.8" stroke-dasharray="5 4"/><polygon points="132,106.2 140,110 132,113.8" fill="#2563c9"/><line x1="150" y1="30" x2="150" y2="97" stroke="#6b7178" stroke-width="5"/><line x1="150" y1="103" x2="150" y2="117" stroke="#6b7178" stroke-width="5"/><line x1="150" y1="123" x2="150" y2="190" stroke="#6b7178" stroke-width="5"/><text x="150" y="20" text-anchor="middle" font-size="13" fill="#0f1620">Dubbelspalt</text><line x1="154" y1="100" x2="172" y2="100" stroke="#9aa0a6" stroke-width="1"/><line x1="154" y1="120" x2="172" y2="120" stroke="#9aa0a6" stroke-width="1"/><line x1="166" y1="107" x2="166" y2="113" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="162.6,107 166,100 169.4,107" fill="#0f1620"/><polygon points="162.6,113 166,120 169.4,113" fill="#0f1620"/><text x="176" y="115" font-size="15" font-style="italic" fill="#0f1620">d</text><rect x="396" y="26" width="10" height="168" fill="#e9e6df" stroke="#7c828c" stroke-width="1.2"/><rect x="396.6" y="106" width="8.8" height="8" fill="#2563c9" opacity="0.95"/><rect x="396.6" y="66" width="8.8" height="8" fill="#2563c9" opacity="0.66"/><rect x="396.6" y="146" width="8.8" height="8" fill="#2563c9" opacity="0.66"/><rect x="396.6" y="28" width="8.8" height="8" fill="#2563c9" opacity="0.36"/><rect x="396.6" y="184" width="8.8" height="8" fill="#2563c9" opacity="0.36"/><text x="401" y="18" text-anchor="middle" font-size="13" fill="#0f1620">Skärm</text><line x1="408" y1="70" x2="428" y2="70" stroke="#9aa0a6" stroke-width="1"/><line x1="408" y1="110" x2="428" y2="110" stroke="#9aa0a6" stroke-width="1"/><line x1="422" y1="77" x2="422" y2="103" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="418.6,77 422,70 425.4,77" fill="#0f1620"/><polygon points="418.6,103 422,110 425.4,103" fill="#0f1620"/><text x="432" y="95" font-size="15" font-style="italic" fill="#0f1620">x</text><line x1="150" y1="194" x2="150" y2="216" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="401" y1="196" x2="401" y2="216" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="158" y1="212" x2="393" y2="212" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="158,208.2 150,212 158,215.8" fill="#0f1620"/><polygon points="393,208.2 401,212 393,215.8" fill="#0f1620"/><text x="275" y="205" text-anchor="middle" font-size="15" font-style="italic" fill="#0f1620">ℓ</text></svg>
+
+a) Bestäm accelerationsspänningen $U$.<br>b) Visa att avståndet $x$ kan skrivas $x = \\dfrac{h \\cdot \\ell}{d \\cdot \\sqrt{2 \\cdot m \\cdot Q \\cdot U}}$ när avböjningsvinkeln är liten.<br>c) Man vill att mönstret ska bli $1{,}5$ gånger så brett, med samma dubbelspalt och skärm. Vilken accelerationsspänning ska då användas?`,
+            answer: { value: 940, unit: 'V' },
+            delsvar: [
+                { del: 'a', value: 940, unit: 'V' },
+                { del: 'b' },
+                { del: 'c', value: 420, unit: 'V' },
+            ],
+            solution: `**a)** Avböjningsvinkeln är mycket liten, eftersom $x$ är mycket mindre än $\\ell$. Då är $\\sin\\alpha_1 \\approx \\tan\\alpha_1 = \\dfrac{x}{\\ell}$.
+
+$$
+\\left[ \\begin{array}{l}
+d = 1{,}0 \\cdot 10^{-6}\\ \\mathrm{m} \\\\
+\\ell = 0{,}50\\ \\mathrm{m} \\\\
+x = 20 \\cdot 10^{-6}\\ \\mathrm{m} \\\\
+n = 1 \\\\
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+m \\approx 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+Q \\approx 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}
+\\end{array} \\right]
+$$
+
+$$ \\sin\\alpha_1 \\approx \\frac{x}{\\ell} = \\frac{20 \\cdot 10^{-6}}{0{,}50} = 4{,}0 \\cdot 10^{-5} $$
+
+Gitterformeln, $n \\cdot \\lambda = d \\cdot \\sin\\alpha_n$, med $n = 1$ ger våglängden:
+
+$$ \\lambda = d \\cdot \\sin\\alpha_1 = 1{,}0 \\cdot 10^{-6} \\cdot 4{,}0 \\cdot 10^{-5} = 4{,}0 \\cdot 10^{-11}\\ \\mathrm{m} $$
+
+Farten fås ur formeln för de Broglie-våglängden:
+
+$$ \\lambda = \\frac{h}{m \\cdot v} \\quad\\Leftrightarrow\\quad v = \\frac{h}{m \\cdot \\lambda} = \\frac{6{,}626 \\cdot 10^{-34}}{9{,}11 \\cdot 10^{-31} \\cdot 4{,}0 \\cdot 10^{-11}} = 1{,}818\\ldots \\cdot 10^{7}\\ \\mathrm{m/s} $$
+
+Den elektriska energin har blivit rörelseenergi:
+
+$$ Q \\cdot U = \\frac{m \\cdot v^{2}}{2} \\quad\\Leftrightarrow\\quad U = \\frac{m \\cdot v^{2}}{2 \\cdot Q} = \\frac{9{,}11 \\cdot 10^{-31} \\cdot (1{,}818\\ldots \\cdot 10^{7})^{2}}{2 \\cdot 1{,}602 \\cdot 10^{-19}} = 940{,}0\\ldots\\ \\mathrm{V} \\approx 940\\ \\mathrm{V} $$
+
+Farten är ungefär 6 % av ljusfarten, så det går bra att räkna klassiskt.
+
+**Svar:** Accelerationsspänningen är $940\\ \\mathrm{V}$.
+
+**b)** Vi går samma väg som i a), men med bokstäver. Energiomvandlingen ger farten:
+
+$$ Q \\cdot U = \\frac{m \\cdot v^{2}}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 \\cdot Q \\cdot U}{m}} $$
+
+Detta i $\\lambda = \\dfrac{h}{m \\cdot v}$ ger
+
+$$ \\lambda = \\frac{h}{m \\cdot \\sqrt{\\dfrac{2 \\cdot Q \\cdot U}{m}}} = \\frac{h}{\\sqrt{2 \\cdot m \\cdot Q \\cdot U}} \\qquad (1) $$
+
+Gitterformeln för $n = 1$ med $\\sin\\alpha_1 \\approx \\dfrac{x}{\\ell}$ ger
+
+$$ \\lambda = d \\cdot \\frac{x}{\\ell} \\quad\\Leftrightarrow\\quad x = \\frac{\\lambda \\cdot \\ell}{d} \\qquad (2) $$
+
+Insättning av (1), $\\lambda = \\dfrac{h}{\\sqrt{2 \\cdot m \\cdot Q \\cdot U}}$, i (2) ger
+
+$$ x = \\frac{h \\cdot \\ell}{d \\cdot \\sqrt{2 \\cdot m \\cdot Q \\cdot U}} $$
+
+vilket skulle visas.
+
+**c)** Enligt b) är $x$ proportionellt mot $\\dfrac{1}{\\sqrt{U}}$ när allt annat är oförändrat. Med den nya spänningen $U'$ gäller
+
+$$ \\frac{x'}{x} = \\frac{\\sqrt{U}}{\\sqrt{U'}} = 1{,}5 \\quad\\Leftrightarrow\\quad \\frac{U}{U'} = 1{,}5^{2} = 2{,}25 \\quad\\Leftrightarrow\\quad U' = \\frac{U}{2{,}25} $$
+
+$$ U' = \\frac{940{,}0\\ldots}{2{,}25} = 417{,}8\\ldots\\ \\mathrm{V} \\approx 420\\ \\mathrm{V} $$
+
+Ett bredare mönster kräver längre våglängd, alltså långsammare elektroner och lägre spänning. Det stämmer med resultatet.
+
+**Svar:** Spänningen ska vara ungefär $420\\ \\mathrm{V}$.`,
+        },
+        {
+            level: 3,
+            question: `de Broglie föreslog en förklaring till varför elektronen i en atom bara kan röra sig i vissa banor: elektronvågen måste sluta sig själv runt banan, så att ett helt antal våglängder ryms i banans omkrets. Figuren visar en bana där fyra våglängder ryms.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 36 228 228" width="309" height="309" role="img" aria-label="En cirkelbana med radien r kring en kärna. Längs banan slingrar sig en våg som sluter sig själv, med fyra hela våglängder runt banan." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><circle cx="150" cy="150" r="95" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="245.0,150.0 245.4,149.2 245.8,148.3 246.1,147.5 246.5,146.6 246.8,145.8 247.2,144.9 247.5,144.0 247.8,143.2 248.1,142.3 248.4,141.4 248.7,140.5 248.9,139.6 249.2,138.7 249.4,137.8 249.6,136.9 249.8,136.0 250.0,135.0 250.2,134.1 250.4,133.2 250.5,132.3 250.6,131.3 250.8,130.4 250.8,129.5 250.9,128.5 251.0,127.6 251.0,126.7 251.0,125.7 251.0,124.8 251.0,123.9 251.0,122.9 250.9,122.0 250.8,121.1 250.7,120.2 250.6,119.2 250.5,118.3 250.3,117.4 250.1,116.5 249.9,115.6 249.7,114.7 249.5,113.8 249.2,112.9 248.9,112.0 248.6,111.2 248.3,110.3 247.9,109.4 247.6,108.6 247.2,107.7 246.8,106.9 246.4,106.1 245.9,105.3 245.5,104.5 245.0,103.7 244.5,102.9 244.0,102.1 243.4,101.4 242.9,100.6 242.3,99.9 241.7,99.1 241.1,98.4 240.5,97.7 239.9,97.0 239.2,96.4 238.6,95.7 237.9,95.1 237.2,94.4 236.5,93.8 235.8,93.2 235.1,92.6 234.4,92.0 233.6,91.5 232.9,90.9 232.1,90.4 231.3,89.8 230.5,89.3 229.7,88.8 228.9,88.3 228.1,87.9 227.3,87.4 226.5,87.0 225.7,86.5 224.8,86.1 224.0,85.7 223.1,85.3 222.3,84.9 221.4,84.5 220.6,84.2 219.7,83.8 218.9,83.5 218.0,83.1 217.2,82.8 216.3,82.5 215.5,82.2 214.6,81.9 213.7,81.6 212.9,81.4 212.0,81.1 211.2,80.8 210.3,80.6 209.5,80.3 208.6,80.1 207.8,79.9 207.0,79.6 206.1,79.4 205.3,79.2 204.5,79.0 203.7,78.8 202.8,78.6 202.0,78.4 201.2,78.2 200.4,78.0 199.6,77.8 198.9,77.6 198.1,77.4 197.3,77.2 196.5,77.0 195.7,76.8 195.0,76.6 194.2,76.4 193.5,76.2 192.7,76.0 192.0,75.8 191.3,75.6 190.5,75.3 189.8,75.1 189.1,74.9 188.4,74.7 187.7,74.4 187.0,74.2 186.3,74.0 185.6,73.7 184.9,73.5 184.2,73.2 183.5,72.9 182.8,72.7 182.1,72.4 181.5,72.1 180.8,71.8 180.1,71.5 179.5,71.2 178.8,70.9 178.1,70.6 177.5,70.3 176.8,69.9 176.1,69.6 175.5,69.3 174.8,68.9 174.1,68.5 173.5,68.2 172.8,67.8 172.1,67.4 171.5,67.1 170.8,66.7 170.1,66.3 169.4,65.9 168.7,65.5 168.1,65.1 167.4,64.7 166.7,64.2 166.0,63.8 165.3,63.4 164.6,63.0 163.8,62.6 163.1,62.1 162.4,61.7 161.7,61.3 160.9,60.8 160.2,60.4 159.5,60.0 158.7,59.5 158.0,59.1 157.2,58.7 156.4,58.3 155.6,57.8 154.9,57.4 154.1,57.0 153.3,56.6 152.5,56.2 151.6,55.8 150.8,55.4 150.0,55.0 149.2,54.6 148.3,54.2 147.5,53.9 146.6,53.5 145.8,53.2 144.9,52.8 144.0,52.5 143.2,52.2 142.3,51.9 141.4,51.6 140.5,51.3 139.6,51.1 138.7,50.8 137.8,50.6 136.9,50.4 136.0,50.2 135.0,50.0 134.1,49.8 133.2,49.6 132.3,49.5 131.3,49.4 130.4,49.2 129.5,49.2 128.5,49.1 127.6,49.0 126.7,49.0 125.7,49.0 124.8,49.0 123.9,49.0 122.9,49.0 122.0,49.1 121.1,49.2 120.2,49.3 119.2,49.4 118.3,49.5 117.4,49.7 116.5,49.9 115.6,50.1 114.7,50.3 113.8,50.5 112.9,50.8 112.0,51.1 111.2,51.4 110.3,51.7 109.4,52.1 108.6,52.4 107.7,52.8 106.9,53.2 106.1,53.6 105.3,54.1 104.5,54.5 103.7,55.0 102.9,55.5 102.1,56.0 101.4,56.6 100.6,57.1 99.9,57.7 99.1,58.3 98.4,58.9 97.7,59.5 97.0,60.1 96.4,60.8 95.7,61.4 95.1,62.1 94.4,62.8 93.8,63.5 93.2,64.2 92.6,64.9 92.0,65.6 91.5,66.4 90.9,67.1 90.4,67.9 89.8,68.7 89.3,69.5 88.8,70.3 88.3,71.1 87.9,71.9 87.4,72.7 87.0,73.5 86.5,74.3 86.1,75.2 85.7,76.0 85.3,76.9 84.9,77.7 84.5,78.6 84.2,79.4 83.8,80.3 83.5,81.1 83.1,82.0 82.8,82.8 82.5,83.7 82.2,84.5 81.9,85.4 81.6,86.3 81.4,87.1 81.1,88.0 80.8,88.8 80.6,89.7 80.3,90.5 80.1,91.4 79.9,92.2 79.6,93.0 79.4,93.9 79.2,94.7 79.0,95.5 78.8,96.3 78.6,97.2 78.4,98.0 78.2,98.8 78.0,99.6 77.8,100.4 77.6,101.1 77.4,101.9 77.2,102.7 77.0,103.5 76.8,104.3 76.6,105.0 76.4,105.8 76.2,106.5 76.0,107.3 75.8,108.0 75.6,108.7 75.3,109.5 75.1,110.2 74.9,110.9 74.7,111.6 74.4,112.3 74.2,113.0 74.0,113.7 73.7,114.4 73.5,115.1 73.2,115.8 72.9,116.5 72.7,117.2 72.4,117.9 72.1,118.5 71.8,119.2 71.5,119.9 71.2,120.5 70.9,121.2 70.6,121.9 70.3,122.5 69.9,123.2 69.6,123.9 69.3,124.5 68.9,125.2 68.5,125.9 68.2,126.5 67.8,127.2 67.4,127.9 67.1,128.5 66.7,129.2 66.3,129.9 65.9,130.6 65.5,131.3 65.1,131.9 64.7,132.6 64.2,133.3 63.8,134.0 63.4,134.7 63.0,135.4 62.6,136.2 62.1,136.9 61.7,137.6 61.3,138.3 60.8,139.1 60.4,139.8 60.0,140.5 59.5,141.3 59.1,142.0 58.7,142.8 58.3,143.6 57.8,144.4 57.4,145.1 57.0,145.9 56.6,146.7 56.2,147.5 55.8,148.4 55.4,149.2 55.0,150.0 54.6,150.8 54.2,151.7 53.9,152.5 53.5,153.4 53.2,154.2 52.8,155.1 52.5,156.0 52.2,156.8 51.9,157.7 51.6,158.6 51.3,159.5 51.1,160.4 50.8,161.3 50.6,162.2 50.4,163.1 50.2,164.0 50.0,165.0 49.8,165.9 49.6,166.8 49.5,167.7 49.4,168.7 49.2,169.6 49.2,170.5 49.1,171.5 49.0,172.4 49.0,173.3 49.0,174.3 49.0,175.2 49.0,176.1 49.0,177.1 49.1,178.0 49.2,178.9 49.3,179.8 49.4,180.8 49.5,181.7 49.7,182.6 49.9,183.5 50.1,184.4 50.3,185.3 50.5,186.2 50.8,187.1 51.1,188.0 51.4,188.8 51.7,189.7 52.1,190.6 52.4,191.4 52.8,192.3 53.2,193.1 53.6,193.9 54.1,194.7 54.5,195.5 55.0,196.3 55.5,197.1 56.0,197.9 56.6,198.6 57.1,199.4 57.7,200.1 58.3,200.9 58.9,201.6 59.5,202.3 60.1,203.0 60.8,203.6 61.4,204.3 62.1,204.9 62.8,205.6 63.5,206.2 64.2,206.8 64.9,207.4 65.6,208.0 66.4,208.5 67.1,209.1 67.9,209.6 68.7,210.2 69.5,210.7 70.3,211.2 71.1,211.7 71.9,212.1 72.7,212.6 73.5,213.0 74.3,213.5 75.2,213.9 76.0,214.3 76.9,214.7 77.7,215.1 78.6,215.5 79.4,215.8 80.3,216.2 81.1,216.5 82.0,216.9 82.8,217.2 83.7,217.5 84.5,217.8 85.4,218.1 86.3,218.4 87.1,218.6 88.0,218.9 88.8,219.2 89.7,219.4 90.5,219.7 91.4,219.9 92.2,220.1 93.0,220.4 93.9,220.6 94.7,220.8 95.5,221.0 96.3,221.2 97.2,221.4 98.0,221.6 98.8,221.8 99.6,222.0 100.4,222.2 101.1,222.4 101.9,222.6 102.7,222.8 103.5,223.0 104.3,223.2 105.0,223.4 105.8,223.6 106.5,223.8 107.3,224.0 108.0,224.2 108.7,224.4 109.5,224.7 110.2,224.9 110.9,225.1 111.6,225.3 112.3,225.6 113.0,225.8 113.7,226.0 114.4,226.3 115.1,226.5 115.8,226.8 116.5,227.1 117.2,227.3 117.9,227.6 118.5,227.9 119.2,228.2 119.9,228.5 120.5,228.8 121.2,229.1 121.9,229.4 122.5,229.7 123.2,230.1 123.9,230.4 124.5,230.7 125.2,231.1 125.9,231.5 126.5,231.8 127.2,232.2 127.9,232.6 128.5,232.9 129.2,233.3 129.9,233.7 130.6,234.1 131.3,234.5 131.9,234.9 132.6,235.3 133.3,235.8 134.0,236.2 134.7,236.6 135.4,237.0 136.2,237.4 136.9,237.9 137.6,238.3 138.3,238.7 139.1,239.2 139.8,239.6 140.5,240.0 141.3,240.5 142.0,240.9 142.8,241.3 143.6,241.7 144.4,242.2 145.1,242.6 145.9,243.0 146.7,243.4 147.5,243.8 148.4,244.2 149.2,244.6 150.0,245.0 150.8,245.4 151.7,245.8 152.5,246.1 153.4,246.5 154.2,246.8 155.1,247.2 156.0,247.5 156.8,247.8 157.7,248.1 158.6,248.4 159.5,248.7 160.4,248.9 161.3,249.2 162.2,249.4 163.1,249.6 164.0,249.8 165.0,250.0 165.9,250.2 166.8,250.4 167.7,250.5 168.7,250.6 169.6,250.8 170.5,250.8 171.5,250.9 172.4,251.0 173.3,251.0 174.3,251.0 175.2,251.0 176.1,251.0 177.1,251.0 178.0,250.9 178.9,250.8 179.8,250.7 180.8,250.6 181.7,250.5 182.6,250.3 183.5,250.1 184.4,249.9 185.3,249.7 186.2,249.5 187.1,249.2 188.0,248.9 188.8,248.6 189.7,248.3 190.6,247.9 191.4,247.6 192.3,247.2 193.1,246.8 193.9,246.4 194.7,245.9 195.5,245.5 196.3,245.0 197.1,244.5 197.9,244.0 198.6,243.4 199.4,242.9 200.1,242.3 200.9,241.7 201.6,241.1 202.3,240.5 203.0,239.9 203.6,239.2 204.3,238.6 204.9,237.9 205.6,237.2 206.2,236.5 206.8,235.8 207.4,235.1 208.0,234.4 208.5,233.6 209.1,232.9 209.6,232.1 210.2,231.3 210.7,230.5 211.2,229.7 211.7,228.9 212.1,228.1 212.6,227.3 213.0,226.5 213.5,225.7 213.9,224.8 214.3,224.0 214.7,223.1 215.1,222.3 215.5,221.4 215.8,220.6 216.2,219.7 216.5,218.9 216.9,218.0 217.2,217.2 217.5,216.3 217.8,215.5 218.1,214.6 218.4,213.7 218.6,212.9 218.9,212.0 219.2,211.2 219.4,210.3 219.7,209.5 219.9,208.6 220.1,207.8 220.4,207.0 220.6,206.1 220.8,205.3 221.0,204.5 221.2,203.7 221.4,202.8 221.6,202.0 221.8,201.2 222.0,200.4 222.2,199.6 222.4,198.9 222.6,198.1 222.8,197.3 223.0,196.5 223.2,195.7 223.4,195.0 223.6,194.2 223.8,193.5 224.0,192.7 224.2,192.0 224.4,191.3 224.7,190.5 224.9,189.8 225.1,189.1 225.3,188.4 225.6,187.7 225.8,187.0 226.0,186.3 226.3,185.6 226.5,184.9 226.8,184.2 227.1,183.5 227.3,182.8 227.6,182.1 227.9,181.5 228.2,180.8 228.5,180.1 228.8,179.5 229.1,178.8 229.4,178.1 229.7,177.5 230.1,176.8 230.4,176.1 230.7,175.5 231.1,174.8 231.5,174.1 231.8,173.5 232.2,172.8 232.6,172.1 232.9,171.5 233.3,170.8 233.7,170.1 234.1,169.4 234.5,168.7 234.9,168.1 235.3,167.4 235.8,166.7 236.2,166.0 236.6,165.3 237.0,164.6 237.4,163.8 237.9,163.1 238.3,162.4 238.7,161.7 239.2,160.9 239.6,160.2 240.0,159.5 240.5,158.7 240.9,158.0 241.3,157.2 241.7,156.4 242.2,155.6 242.6,154.9 243.0,154.1 243.4,153.3 243.8,152.5 244.2,151.6 244.6,150.8 245.0,150.0" fill="none" stroke="#2563c9" stroke-width="2.2"/><circle cx="150" cy="150" r="6" fill="#c0392b"/><text x="150" y="174" text-anchor="middle" font-size="13" fill="#0f1620">Kärna</text><line x1="142" y1="150" x2="62" y2="150" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="62,146.6 55,150 62,153.4" fill="#0f1620"/><text x="102.5" y="142" text-anchor="middle" font-size="15" font-style="italic" fill="#0f1620">r</text></svg>
+
+I väteatomens lägsta tillstånd ryms en enda våglängd. Elektronen hålls i en cirkelbana med radien $r$ av den elektriska kraften från protonen, $F = \\dfrac{k \\cdot Q^{2}}{r^{2}}$, där $Q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $k = 8{,}99 \\cdot 10^{9}\\ \\mathrm{Nm^2/C^2}$.<br>a) Antag att $r = 52{,}9\\ \\mathrm{pm}$. Beräkna elektronens fart enligt de Broglies villkor.<br>b) Beräkna den fart som elektronen måste ha för att den elektriska kraften ska hålla den i banan med samma radie, och jämför med a).<br>c) Kombinera de två villkoren och visa att radien blir $r = \\dfrac{h^{2}}{4 \\cdot \\pi^{2} \\cdot m \\cdot k \\cdot Q^{2}}$. Beräkna radien.`,
+            answer: { value: 52.9, unit: 'pm' },
+            delsvar: [
+                { del: 'a', value: 2.19e6, unit: 'm/s' },
+                { del: 'b', value: 2.19e6, unit: 'm/s' },
+                { del: 'c', value: 52.9, unit: 'pm' },
+            ],
+            solution: `**a)** En våglängd ryms i omkretsen, så $\\lambda = 2 \\cdot \\pi \\cdot r$. Detta i formeln för de Broglie-våglängden ger
+
+$$ 2 \\cdot \\pi \\cdot r = \\frac{h}{m \\cdot v} \\quad\\Leftrightarrow\\quad v = \\frac{h}{2 \\cdot \\pi \\cdot r \\cdot m} \\qquad (1) $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+m \\approx 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+r = 52{,}9 \\cdot 10^{-12}\\ \\mathrm{m} \\\\
+Q \\approx 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+k = 8{,}99 \\cdot 10^{9}\\ \\mathrm{Nm^2/C^2}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{6{,}626 \\cdot 10^{-34}}{2 \\cdot \\pi \\cdot 52{,}9 \\cdot 10^{-12} \\cdot 9{,}11 \\cdot 10^{-31}} = 2{,}188\\ldots \\cdot 10^{6}\\ \\mathrm{m/s} \\approx 2{,}19 \\cdot 10^{6}\\ \\mathrm{m/s} $$
+
+**Svar:** Farten är $2{,}19 \\cdot 10^{6}\\ \\mathrm{m/s}$.
+
+**b)** Den elektriska kraften är den enda kraften på elektronen, och den är riktad mot protonen. Den är alltså centripetalkraften:
+
+$$ \\frac{k \\cdot Q^{2}}{r^{2}} = \\frac{m \\cdot v^{2}}{r} \\qquad (2) $$
+
+Vi multiplicerar båda led med $r$ och dividerar med $m$, och drar roten ur:
+
+$$ v = \\sqrt{\\frac{k \\cdot Q^{2}}{m \\cdot r}} = \\sqrt{\\frac{8{,}99 \\cdot 10^{9} \\cdot (1{,}602 \\cdot 10^{-19})^{2}}{9{,}11 \\cdot 10^{-31} \\cdot 52{,}9 \\cdot 10^{-12}}} = 2{,}188\\ldots \\cdot 10^{6}\\ \\mathrm{m/s} \\approx 2{,}19 \\cdot 10^{6}\\ \\mathrm{m/s} $$
+
+De två farterna är lika med tre värdesiffror. Vågvillkoret och kraftvillkoret pekar alltså ut samma bana.
+
+**Svar:** Den elektriska kraften kräver farten $2{,}19 \\cdot 10^{6}\\ \\mathrm{m/s}$, samma som i a).
+
+**c)** Vi multiplicerar båda led i (2) med $r$:
+
+$$ \\frac{k \\cdot Q^{2}}{r} = m \\cdot v^{2} $$
+
+Farten från (1), $v = \\dfrac{h}{2 \\cdot \\pi \\cdot r \\cdot m}$, insatt ger
+
+$$ \\frac{k \\cdot Q^{2}}{r} = m \\cdot \\frac{h^{2}}{4 \\cdot \\pi^{2} \\cdot r^{2} \\cdot m^{2}} = \\frac{h^{2}}{4 \\cdot \\pi^{2} \\cdot r^{2} \\cdot m} $$
+
+Vi multiplicerar båda led med $r^{2}$ och dividerar med $k \\cdot Q^{2}$:
+
+$$ r = \\frac{h^{2}}{4 \\cdot \\pi^{2} \\cdot m \\cdot k \\cdot Q^{2}} $$
+
+vilket skulle visas. Insättning ger
+
+$$ r = \\frac{(6{,}626 \\cdot 10^{-34})^{2}}{4 \\cdot \\pi^{2} \\cdot 9{,}11 \\cdot 10^{-31} \\cdot 8{,}99 \\cdot 10^{9} \\cdot (1{,}602 \\cdot 10^{-19})^{2}} = 5{,}291\\ldots \\cdot 10^{-11}\\ \\mathrm{m} \\approx 52{,}9\\ \\mathrm{pm} $$
+
+Modellen förutsäger alltså själv väteatomens storlek, utan att någon radie behöver vara given.
+
+**Svar:** Radien blir $52{,}9\\ \\mathrm{pm}$.`,
+        },
+        {
+            level: 3,
+            question: `Fullerenmolekyler, $\\mathrm{C}_{60}$, består av 60 kolatomer. De är så stora att man kan se dem i ett elektronmikroskop. I ett experiment skickas en stråle av fullerenmolekyler med farten $v = 180\\ \\mathrm{m/s}$ vinkelrätt mot ett gitter med spaltavståndet $d = 100\\ \\mathrm{nm}$. En detektor på avståndet $\\ell = 1{,}25\\ \\mathrm{m}$ bakom gittret räknar hur många molekyler som träffar på olika ställen. En kolatom har massan $12{,}0\\ \\mathrm{u}$, där $1\\ \\mathrm{u} = 1{,}6605 \\cdot 10^{-27}\\ \\mathrm{kg}$.<br>a) Beräkna molekylernas de Broglie-våglängd.<br>b) Hur långt från centralmax hamnar första ordningens maximum?<br>c) Detektorn kan bara skilja första ordningens maximum från centralmax om avståndet mellan dem är minst $50\\ \\mu\\mathrm{m}$. Vilken är den största fart molekylerna kan ha för att det ska gå?`,
+            answer: { value: 140, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 3.1, unit: 'pm' },
+                { del: 'b', value: 38, unit: 'µm' },
+                { del: 'c', value: 140, unit: 'm/s' },
+            ],
+            solution: `**a)** Först molekylens massa:
+
+$$ m = 60 \\cdot 12{,}0 \\cdot 1{,}6605 \\cdot 10^{-27} = 1{,}195\\ldots \\cdot 10^{-24}\\ \\mathrm{kg} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+m = 1{,}195\\ldots \\cdot 10^{-24}\\ \\mathrm{kg} \\\\
+v = 180\\ \\mathrm{m/s} \\\\
+d = 100 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+\\ell = 1{,}25\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ \\lambda = \\frac{h}{m \\cdot v} = \\frac{6{,}626 \\cdot 10^{-34}}{1{,}195\\ldots \\cdot 10^{-24} \\cdot 180} = 3{,}078\\ldots \\cdot 10^{-12}\\ \\mathrm{m} \\approx 3{,}1\\ \\mathrm{pm} $$
+
+**Svar:** de Broglie-våglängden är $3{,}1\\ \\mathrm{pm}$.
+
+**b)** Gitterformeln för första ordningen ger avböjningsvinkeln:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\sin\\alpha_1 = \\frac{\\lambda}{d} = \\frac{3{,}078\\ldots \\cdot 10^{-12}}{100 \\cdot 10^{-9}} = 3{,}078\\ldots \\cdot 10^{-5} $$
+
+Vinkeln är så liten att $\\tan\\alpha_1 \\approx \\sin\\alpha_1$. Avståndet på detektorn blir
+
+$$ x = \\ell \\cdot \\tan\\alpha_1 \\approx 1{,}25 \\cdot 3{,}078\\ldots \\cdot 10^{-5} = 3{,}848\\ldots \\cdot 10^{-5}\\ \\mathrm{m} \\approx 38\\ \\mu\\mathrm{m} $$
+
+**Svar:** Första ordningens maximum hamnar $38\\ \\mu\\mathrm{m}$ från centralmax.
+
+**c)** Vi sätter ihop sambanden från a) och b) med bokstäver. Med $\\lambda = \\dfrac{h}{m \\cdot v}$ och $x = \\dfrac{\\ell \\cdot \\lambda}{d}$ blir
+
+$$ x = \\frac{h \\cdot \\ell}{m \\cdot v \\cdot d} \\quad\\Leftrightarrow\\quad v = \\frac{h \\cdot \\ell}{m \\cdot d \\cdot x} $$
+
+Avståndet $x$ växer när farten minskar. Det minsta godtagbara avståndet $x = 50 \\cdot 10^{-6}\\ \\mathrm{m}$ ger därför den största godtagbara farten:
+
+$$ v = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 1{,}25}{1{,}195\\ldots \\cdot 10^{-24} \\cdot 100 \\cdot 10^{-9} \\cdot 50 \\cdot 10^{-6}} = 138{,}5\\ldots\\ \\mathrm{m/s} \\approx 140\\ \\mathrm{m/s} $$
+
+Svaret är rimligt: farten ska vara lägre än $180\\ \\mathrm{m/s}$, eftersom avståndet i b) var för litet.
+
+**Svar:** Molekylerna får ha farten högst cirka $140\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 3,
+            question: `En väteatom i vila absorberar en foton med våglängden $\\lambda = 121{,}6\\ \\mathrm{nm}$, och atomen exciteras. När fotonen absorberas sätts atomen i rörelse. Väteatomens massa är $m = 1{,}674 \\cdot 10^{-27}\\ \\mathrm{kg}$.<br>a) Visa att atomens de Broglie-våglängd efter absorptionen är lika stor som fotonens våglängd.<br>b) Beräkna atomens fart efter absorptionen.<br>c) En liten del av fotonens energi blir rörelseenergi hos atomen i stället för att excitera den. Visa att denna andel kan skrivas $\\dfrac{E_\\mathrm{k}}{E_\\mathrm{f}} = \\dfrac{h}{2 \\cdot m \\cdot c \\cdot \\lambda}$, där $E_\\mathrm{f}$ är fotonens energi, och beräkna andelen.`,
+            answer: { value: 5.43e-9, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3.26, unit: 'm/s' },
+                { del: 'c', value: 5.43e-9, unit: '', etikett: 'andelen' },
+            ],
+            solution: `**a)** Fotonen har rörelsemängd. Ur härledningen av de Broglie-våglängden vet vi att fotonens rörelsemängd är
+
+$$ p_\\mathrm{f} = \\frac{h}{\\lambda} \\qquad (1) $$
+
+Ingen yttre kraft verkar på systemet foton och atom, så den totala rörelsemängden är densamma före och efter absorptionen. Före är atomen i vila, och all rörelsemängd finns hos fotonen. Efter finns fotonen inte längre, och all rörelsemängd finns hos atomen:
+
+$$ p_\\mathrm{atom} = p_\\mathrm{f} = \\frac{h}{\\lambda} $$
+
+Atomens de Broglie-våglängd är
+
+$$ \\lambda_\\mathrm{atom} = \\frac{h}{p_\\mathrm{atom}} = \\frac{h}{\\dfrac{h}{\\lambda}} = \\lambda $$
+
+vilket skulle visas.
+
+**b)** Atomens rörelsemängd är $p_\\mathrm{atom} = m \\cdot v$. Med $p_\\mathrm{atom} = \\dfrac{h}{\\lambda}$ från a) blir
+
+$$ m \\cdot v = \\frac{h}{\\lambda} \\quad\\Leftrightarrow\\quad v = \\frac{h}{m \\cdot \\lambda} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+m = 1{,}674 \\cdot 10^{-27}\\ \\mathrm{kg} \\\\
+\\lambda = 121{,}6 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{6{,}626 \\cdot 10^{-34}}{1{,}674 \\cdot 10^{-27} \\cdot 121{,}6 \\cdot 10^{-9}} = 3{,}255\\ldots\\ \\mathrm{m/s} \\approx 3{,}26\\ \\mathrm{m/s} $$
+
+**Svar:** Atomens fart är $3{,}26\\ \\mathrm{m/s}$.
+
+**c)** Fotonens energi är $E_\\mathrm{f} = h \\cdot f$, och med $c = f \\cdot \\lambda$ blir den
+
+$$ E_\\mathrm{f} = \\frac{h \\cdot c}{\\lambda} $$
+
+Atomens rörelseenergi med farten från b), $v = \\dfrac{h}{m \\cdot \\lambda}$, är
+
+$$ E_\\mathrm{k} = \\frac{m \\cdot v^{2}}{2} = \\frac{m}{2} \\cdot \\frac{h^{2}}{m^{2} \\cdot \\lambda^{2}} = \\frac{h^{2}}{2 \\cdot m \\cdot \\lambda^{2}} $$
+
+Vi dividerar de två uttrycken. Att dividera med ett bråk är att multiplicera med det inverterade bråket:
+
+$$ \\frac{E_\\mathrm{k}}{E_\\mathrm{f}} = \\frac{h^{2}}{2 \\cdot m \\cdot \\lambda^{2}} \\cdot \\frac{\\lambda}{h \\cdot c} = \\frac{h}{2 \\cdot m \\cdot c \\cdot \\lambda} $$
+
+vilket skulle visas. Insättning ger
+
+$$ \\frac{E_\\mathrm{k}}{E_\\mathrm{f}} = \\frac{6{,}626 \\cdot 10^{-34}}{2 \\cdot 1{,}674 \\cdot 10^{-27} \\cdot 2{,}998 \\cdot 10^{8} \\cdot 121{,}6 \\cdot 10^{-9}} = 5{,}428\\ldots \\cdot 10^{-9} \\approx 5{,}43 \\cdot 10^{-9} $$
+
+Andelen är ungefär fem miljarddelar. Nästan hela fotonens energi går alltså till att excitera atomen, och rekylen kan försummas när man räknar på energinivåer.
+
+**Svar:** Andelen är $5{,}43 \\cdot 10^{-9}$.`,
+        },
+        {
+            level: 3,
+            question: `Elektroner accelereras från vila genom spänningen $U$ och träffar vinkelrätt en tunn kristall. Atomraderna i kristallen ligger på avståndet $d = 0{,}215\\ \\mathrm{nm}$ från varandra, och kristallen fungerar som ett gitter för elektronerna. Vid låga spänningar syns bara centralmax på skärmen bakom kristallen. När spänningen ökas dyker fler maxima upp.<br>a) Förklara varför bara centralmax syns vid låga spänningar, och bestäm den lägsta spänning $U_1$ där första ordningens maxima uppträder.<br>b) Bestäm ett uttryck för den lägsta spänning $U_n$ där ordning $n$ uppträder, uttryckt i $n$ och $U_1$.<br>c) Spänningen ställs in på $150\\ \\mathrm{V}$. Hur många maxima syns på skärmen, centralmax inräknat, och vilken avböjningsvinkel har de yttersta?`,
+            answer: { value: 32.5, unit: 'V' },
+            delsvar: [
+                { del: 'a', value: 32.5, unit: 'V' },
+                { del: 'b' },
+                { del: 'c', value: 5, unit: 'maxima', etikett: 'antal' },
+                { del: 'c', value: 68.7, unit: '°', etikett: 'vinkel' },
+            ],
+            solution: `**a)** Elektronerna böjs av som en våg med de Broglie-våglängden $\\lambda$. Gitterformeln ger avböjningsvinkeln för ordning $n$:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\sin\\alpha_n = \\frac{n \\cdot \\lambda}{d} \\qquad (1) $$
+
+Sinus för en vinkel kan aldrig vara större än 1. Ordning $n$ finns alltså bara om $n \\cdot \\lambda \\leq d$. Vid låg spänning är elektronerna långsamma och våglängden lång. Då är redan $\\lambda > d$, och inte ens första ordningen ryms. Bara centralmax syns.
+
+Elektronens fart fås ur energiomvandlingen från elektrisk energi till rörelseenergi:
+
+$$ Q \\cdot U = \\frac{m \\cdot v^{2}}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 \\cdot Q \\cdot U}{m}} $$
+
+Detta i $\\lambda = \\dfrac{h}{m \\cdot v}$ ger
+
+$$ \\lambda = \\frac{h}{m \\cdot \\sqrt{\\dfrac{2 \\cdot Q \\cdot U}{m}}} = \\frac{h}{\\sqrt{2 \\cdot m \\cdot Q \\cdot U}} \\qquad (2) $$
+
+Första ordningen uppträder precis när $\\lambda = d$, det vill säga när $\\sin\\alpha_1 = 1$. Med (2), $\\lambda = \\dfrac{h}{\\sqrt{2 \\cdot m \\cdot Q \\cdot U}}$, blir villkoret
+
+$$ \\frac{h}{\\sqrt{2 \\cdot m \\cdot Q \\cdot U_1}} = d \\quad\\Leftrightarrow\\quad U_1 = \\frac{h^{2}}{2 \\cdot m \\cdot Q \\cdot d^{2}} \\qquad (3) $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+m \\approx 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+Q \\approx 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+d = 0{,}215 \\cdot 10^{-9}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ U_1 = \\frac{(6{,}626 \\cdot 10^{-34})^{2}}{2 \\cdot 9{,}11 \\cdot 10^{-31} \\cdot 1{,}602 \\cdot 10^{-19} \\cdot (0{,}215 \\cdot 10^{-9})^{2}} = 32{,}53\\ldots\\ \\mathrm{V} \\approx 32{,}5\\ \\mathrm{V} $$
+
+**Svar:** Våglängden är då längre än avståndet mellan atomraderna, så inget maximum utöver centralmax ryms. Första ordningen uppträder vid $U_1 = 32{,}5\\ \\mathrm{V}$.
+
+**b)** Ordning $n$ uppträder precis när $n \\cdot \\lambda = d$, alltså när $\\lambda = \\dfrac{d}{n}$. Med (2) blir villkoret
+
+$$ \\frac{h}{\\sqrt{2 \\cdot m \\cdot Q \\cdot U_n}} = \\frac{d}{n} \\quad\\Leftrightarrow\\quad U_n = \\frac{n^{2} \\cdot h^{2}}{2 \\cdot m \\cdot Q \\cdot d^{2}} $$
+
+Jämför med (3), $U_1 = \\dfrac{h^{2}}{2 \\cdot m \\cdot Q \\cdot d^{2}}$:
+
+$$ U_n = n^{2} \\cdot U_1 $$
+
+Våglängden ska minska till en $n$:te del, och eftersom $\\lambda$ är omvänt proportionell mot $\\sqrt{U}$ måste spänningen bli $n^{2}$ gånger större.
+
+**Svar:** $U_n = n^{2} \\cdot U_1$.
+
+**c)** Enligt b) uppträder andra ordningen vid $U_2 = 4 \\cdot 32{,}53\\ldots = 130{,}1\\ldots\\ \\mathrm{V}$ och tredje ordningen först vid $U_3 = 9 \\cdot 32{,}53\\ldots = 292{,}8\\ldots\\ \\mathrm{V}$. Vid $150\\ \\mathrm{V}$ finns alltså ordning 1 och 2 men inte 3. Varje ordning ger ett maximum på var sida om centralmax, så antalet maxima är $1 + 2 \\cdot 2 = 5$.
+
+De yttersta maxima är andra ordningens. Med (2) är våglängden
+
+$$ \\lambda = \\frac{6{,}626 \\cdot 10^{-34}}{\\sqrt{2 \\cdot 9{,}11 \\cdot 10^{-31} \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 150}} = 1{,}001\\ldots \\cdot 10^{-10}\\ \\mathrm{m} $$
+
+och (1) med $n = 2$ ger
+
+$$ \\sin\\alpha_2 = \\frac{2 \\cdot 1{,}001\\ldots \\cdot 10^{-10}}{0{,}215 \\cdot 10^{-9}} = 0{,}9315\\ldots \\quad\\Leftrightarrow\\quad \\alpha_2 = 68{,}67\\ldots^\\circ \\approx 68{,}7^\\circ $$
+
+Vinkeln är stor, vilket stämmer med att spänningen bara är lite högre än $U_2$: andra ordningen har nyss dykt upp nära $90^\\circ$.
+
+**Svar:** Fem maxima syns, och de yttersta har avböjningsvinkeln $68{,}7^\\circ$.`,
         },
     ],
 
     'fy2-4.7': [
-        // ── Nivå 1 (Grund) — begreppsfrågor (flerval) ────────────────────
+        // ── Nivå 1 (Grund): begreppsfrågor (flerval) ────────────────────
         {
             level: 1,
             question: `Vilken av följande ljuskällor ger ett **kontinuerligt spektrum** (alla våglängder)?`,
@@ -88280,7 +88937,7 @@ $$ \\frac{\\lambda_\\mathrm{e}}{\\lambda_\\mathrm{p}} = \\sqrt{\\frac{m_\\mathrm
                 'Ett väteurladdningsrör.'
             ],
             correct: 1,
-            solution: `En glödtråd som hettas upp sänder ut **alla** våglängder — ett kontinuerligt spektrum som vi uppfattar som vitt. De övriga är förtunnade atomära gaser som bara sänder ut **vissa** väldefinierade våglängder (diskret spektrum / linjespektrum).
+            solution: `En glödtråd som hettas upp sänder ut **alla** våglängder, ett kontinuerligt spektrum, som vi uppfattar som vitt. De övriga är förtunnade atomära gaser som bara sänder ut **vissa** väldefinierade våglängder (diskret spektrum / linjespektrum).
 
 **Svar:** En glödlampa med glödtråd.`,
         },
@@ -88294,7 +88951,7 @@ $$ \\frac{\\lambda_\\mathrm{e}}{\\lambda_\\mathrm{p}} = \\sqrt{\\frac{m_\\mathrm
                 'Endast en enda våglängd kan någonsin sändas ut.'
             ],
             correct: 2,
-            solution: `Ljuset från enskilda atomer uppstår när elektroner hoppar mellan bestämda energinivåer. Bara de våglängder som motsvarar dessa hopp sänds ut, så spektrumet består av skilda **linjer** mot mörk bakgrund — inte ett enda streck (en gas har flera möjliga hopp) och inte alla färger.
+            solution: `Ljuset från enskilda atomer uppstår när elektroner hoppar mellan bestämda energinivåer. Bara de våglängder som motsvarar dessa hopp sänds ut, så spektrumet består av skilda **linjer** mot mörk bakgrund, inte ett enda streck (en gas har flera möjliga hopp) och inte alla färger.
 
 **Svar:** Endast vissa väldefinierade våglängder sänds ut.`,
         },
@@ -88313,9 +88970,9 @@ $$ \\frac{\\lambda_\\mathrm{e}}{\\lambda_\\mathrm{p}} = \\sqrt{\\frac{m_\\mathrm
 **Svar:** Som mörka (svarta) linjer i ett annars kontinuerligt färgband.`,
         },
 
-        // ── Nivå 2 (Mellan) — begreppsfrågor (flerval) ────────────────────
+        // ── Nivå 2 (Mellan): begreppsfrågor (flerval) ────────────────────
         {
-            level: 2,
+            level: 1,
             question: `I solljusets spektrum finns mörka linjer vid **exakt samma våglängder** som väte sänder ut i sitt emissionsspektrum. Vilken slutsats är riktig?`,
             choices: [
                 'Solen saknar väte helt.',
@@ -88333,30 +88990,688 @@ $$ \\frac{\\lambda_\\mathrm{e}}{\\lambda_\\mathrm{p}} = \\sqrt{\\frac{m_\\mathrm
             question: `Varför kan en atom **bara absorbera** ljus med samma våglängder som den själv kan sända ut?`,
             choices: [
                 'Atomen absorberar i själva verket all strålning men råkar bara sända ut vissa färger.',
-                'En foton tas bara upp om dess energi exakt motsvarar skillnaden mellan två av atomens energinivåer — samma hopp som ger emission.',
+                'En foton tas bara upp om dess energi exakt motsvarar skillnaden mellan två av atomens energinivåer, samma hopp som ger emission.',
                 'Absorption och emission är helt oberoende fenomen utan samband.',
                 'Atomen kan ta upp vilken våglängd som helst men sänder bara ut de starkaste.'
             ],
             correct: 1,
-            solution: `Energinivåerna i atomen är bestämda. En elektron kan bara lyftas (exciteras) om fotonens energi $hf$ **exakt** matchar ett tillåtet energihopp $E_n - E_m$. Precis samma hopp, taget baklänges, ger emission av samma våglängd — därför sammanfaller absorptions- och emissionslinjerna.
+            solution: `Energinivåerna i atomen är bestämda. En elektron kan bara lyftas (exciteras) om fotonens energi $hf$ **exakt** matchar ett tillåtet energihopp $E_n - E_m$. Precis samma hopp, taget baklänges, ger emission av samma våglängd. Därför sammanfaller absorptions- och emissionslinjerna.
 
 **Svar:** En foton tas bara upp om dess energi exakt motsvarar ett energihopp i atomen.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
-            question: `Vätgas belyses och ljuset skickas genom ett gitter med 600 linjer/mm. En av vätets spektrallinjer ger första ordningens maximum vid vinkeln $23{,}2^\\circ$. Beräkna linjens våglängd och avgör vilken **serie** (Lyman, Balmer eller Paschen) övergången tillhör.`,
+            level: 2,
+            question: `Vätgas belyses och ljuset skickas genom ett gitter med 600 linjer/mm. En av vätets spektrallinjer ger första ordningens maximum vid vinkeln $23{,}2^\\circ$. Vätets synliga spektrallinjer har våglängderna $410$, $434$, $486$ och $656\\ \\mathrm{nm}$. Beräkna linjens våglängd och avgör vilken av dem det är.`,
             answer: { value: 657, unit: 'nm' },
-            solution: `**Steg 1 — våglängden ur gitterformeln.** Spaltavstånd $d = \\dfrac{1}{600}\\ \\mathrm{mm} = 1{,}667\\cdot 10^{-6}\\ \\mathrm{m}$:
+            solution: `**Steg 1: våglängden ur gitterformeln.** Spaltavstånd $d = \\dfrac{1}{600}\\ \\mathrm{mm} = 1{,}667\\cdot 10^{-6}\\ \\mathrm{m}$:
 
 $$ \\lambda = \\frac{d\\sin\\alpha_1}{n} = \\frac{1{,}667\\cdot 10^{-6}\\cdot\\sin 23{,}2^\\circ}{1} = 6{,}57\\cdot 10^{-7}\\ \\mathrm{m} $$
 
-**Steg 2 — vilken serie?** Våglängden $657\\ \\mathrm{nm}$ ligger i det **synliga** (rött) området. Spektrallinjer i synligt ljus från väte tillhör **Balmer-serien** (övergångar som slutar i $n = 2$). Detta är den berömda röda $\\mathrm{H}_\\alpha$-linjen (övergången $n = 3 \\to n = 2$).
+**Steg 2: vilken linje?** Våglängden $657\\ \\mathrm{nm}$ ligger i det röda området och stämmer, inom avrundningen av vinkeln, med vätets röda linje vid $656\\ \\mathrm{nm}$. De andra linjerna ligger mer än $170\\ \\mathrm{nm}$ bort. Det är samma linje som syns som en mörk linje i solens spektrum.
 
-**Svar:** Våglängden är ungefär $657\\ \\mathrm{nm}$ och linjen tillhör **Balmer-serien**.
+**Svar:** Våglängden är ungefär $657\\ \\mathrm{nm}$, och det är vätets röda linje vid $656\\ \\mathrm{nm}$.
 
-**Generell slutsats:** Gittret översätter en avböjningsvinkel till en våglängd, och våglängden avslöjar både grundämnet och vilken elektronövergång (serie) som gett upphov till ljuset. Så fungerar spektroskopi i praktiken — från vinkel till atomstruktur.`,
+**Generell slutsats:** Gittret översätter en avböjningsvinkel till en våglängd, och våglängden avslöjar vilket grundämne som har sänt ut ljuset. Så fungerar spektroskopi i praktiken, från vinkel till grundämne.`,
+        },
+        {
+            level: 1,
+            question: `En natriumlampa i en gatubelysning lyser gult, och den starkaste spektrallinjen har våglängden $\\lambda = 589\\ \\mathrm{nm}$. Hur stor energi har en foton i det ljuset? Ange svaret i elektronvolt.`,
+            answer: { value: 2.11, unit: 'eV' },
+            solution: `Ljuset i en spektrallinje består av fotoner som alla har samma energi. Vi använder formeln för fotonens energi:
+
+$$ E = \\dfrac{h \\cdot c}{\\lambda} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+\\lambda = 589\\ \\mathrm{nm} = 589 \\cdot 10^{-9}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ E = \\dfrac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{589 \\cdot 10^{-9}} = 3{,}3726 \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+Vi omvandlar till elektronvolt genom att dividera med $1{,}602 \\cdot 10^{-19}$:
+
+$$ E = \\dfrac{3{,}3726 \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 2{,}105\\ \\mathrm{eV} \\approx 2{,}11\\ \\mathrm{eV} $$
+
+Energin är lika stor som skillnaden mellan de två energinivåer i natriumatomen som elektronen hoppar mellan när linjen sänds ut.
+
+**Svar:** $E \\approx 2{,}11\\ \\mathrm{eV}$`,
+        },
+        {
+            level: 1,
+            question: `Ljus från en glödlampa får passera genom en glasbehållare med förtunnad natriumgas och sedan genom ett gitter, som delar upp ljuset på en skärm. Natriums emissionsspektrum består av en gul linje vid $589\\ \\mathrm{nm}$. Hur ser spektrumet på skärmen ut?`,
+            choices: [
+                'Bara en gul linje mot svart bakgrund.',
+                'Ett kontinuerligt spektrum med en extra ljus gul linje vid 589 nm.',
+                'Ett kontinuerligt spektrum utan några linjer alls.',
+                'Ett kontinuerligt spektrum med en mörk linje vid 589 nm.',
+            ],
+            correct: 3,
+            solution: `Glödlampan ger ett kontinuerligt spektrum med alla våglängder. När ljuset passerar natriumgasen absorberar natriumatomerna precis den våglängd som de själva kan sända ut, alltså $589\\ \\mathrm{nm}$. Den våglängden saknas sedan i det ljus som går rakt fram mot gittret, och på skärmen syns ett kontinuerligt färgband med en mörk linje i det gula. Det är ett absorptionsspektrum.
+
+En ensam gul linje mot svart bakgrund får man bara om man tittar på ljuset från själva gasen när den tillförs energi, utan glödlampan bakom.
+
+**Svar:** Ett kontinuerligt spektrum med en mörk linje vid 589 nm.`,
+        },
+        {
+            level: 1,
+            question: `Ange vilken sorts spektrum (kontinuerligt spektrum, emissionsspektrum eller absorptionsspektrum) man ser när man tittar genom en spektralkikare på<br>a) den glödande tråden i en brödrost&emsp;&emsp;b) en neonskylt&emsp;&emsp;c) solljus.`,
+            solution: `**a)** Tråden i brödrosten är ett glödande fast föremål. Ett glödande föremål sänder ut ljus med alla våglängder.
+
+**Svar:** Kontinuerligt spektrum.
+
+**b)** I neonskylten finns förtunnad neongas som tillförs energi genom elektrisk urladdning. Elektronerna i neonatomerna deexciteras och sänder ut ljus med bara vissa våglängder.
+
+**Svar:** Emissionsspektrum.
+
+**c)** Solens heta inre sänder ut ett kontinuerligt spektrum, men gasen i solens atmosfär absorberar vissa våglängder på vägen ut. Därför syns mörka linjer i det annars kontinuerliga spektrumet.
+
+**Svar:** Absorptionsspektrum.`,
+        },
+        {
+            level: 1,
+            question: `En lärare har en lampa utan etikett. Med en spektralkikare får klassen fram lampans emissionsspektrum, som visas överst i figuren. Under det finns emissionsspektrum för fyra grundämnen. Vilken gas finns i lampan?
+
+<svg viewBox="0 0 600 246" width="664" height="272" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Emissionsspektrum från en okänd lampa överst och under det emissionsspektrum för väte, helium, neon och kvicksilver, alla mellan 400 och 700 nanometer."><text x="104" y="25.5" text-anchor="end" font-size="13" fill="#0f1620" font-weight="600">Okänd lampa</text><rect x="116" y="8" width="468" height="26" fill="#000"/><rect x="188.3" y="8" width="2.4" height="26" fill="rgb(0,54,255)"/><rect x="226.0" y="8" width="2.4" height="26" fill="rgb(0,175,255)"/><rect x="258.6" y="8" width="2.4" height="26" fill="rgb(0,255,232)"/><rect x="273.3" y="8" width="2.4" height="26" fill="rgb(0,255,127)"/><rect x="407.5" y="8" width="2.4" height="26" fill="rgb(255,231,0)"/><rect x="532.6" y="8" width="2.4" height="26" fill="rgb(255,0,0)"/><text x="104" y="75.5" text-anchor="end" font-size="13" fill="#0f1620">Väte</text><rect x="116" y="58" width="468" height="26" fill="#000"/><rect x="130.7" y="58" width="2.4" height="26" fill="rgb(127,0,222)"/><rect x="167.8" y="58" width="2.4" height="26" fill="rgb(40,0,255)"/><rect x="249.1" y="58" width="2.4" height="26" fill="rgb(0,239,255)"/><rect x="514.6" y="58" width="2.4" height="26" fill="rgb(255,0,0)"/><text x="104" y="113.5" text-anchor="end" font-size="13" fill="#0f1620">Helium</text><rect x="116" y="96" width="468" height="26" fill="#000"/><rect x="188.3" y="96" width="2.4" height="26" fill="rgb(0,54,255)"/><rect x="226.0" y="96" width="2.4" height="26" fill="rgb(0,175,255)"/><rect x="258.6" y="96" width="2.4" height="26" fill="rgb(0,255,232)"/><rect x="273.3" y="96" width="2.4" height="26" fill="rgb(0,255,127)"/><rect x="407.5" y="96" width="2.4" height="26" fill="rgb(255,231,0)"/><rect x="532.6" y="96" width="2.4" height="26" fill="rgb(255,0,0)"/><text x="104" y="151.5" text-anchor="end" font-size="13" fill="#0f1620">Neon</text><rect x="116" y="134" width="468" height="26" fill="#000"/><rect x="403.7" y="134" width="2.4" height="26" fill="rgb(255,239,0)"/><rect x="408.4" y="134" width="2.4" height="26" fill="rgb(255,229,0)"/><rect x="418.2" y="134" width="2.4" height="26" fill="rgb(255,208,0)"/><rect x="431.5" y="134" width="2.4" height="26" fill="rgb(255,180,0)"/><rect x="438.3" y="134" width="2.4" height="26" fill="rgb(255,165,0)"/><rect x="441.8" y="134" width="2.4" height="26" fill="rgb(255,157,0)"/><rect x="449.1" y="134" width="2.4" height="26" fill="rgb(255,140,0)"/><rect x="452.4" y="134" width="2.4" height="26" fill="rgb(255,132,0)"/><rect x="460.7" y="134" width="2.4" height="26" fill="rgb(255,112,0)"/><rect x="468.3" y="134" width="2.4" height="26" fill="rgb(255,93,0)"/><rect x="478.9" y="134" width="2.4" height="26" fill="rgb(255,64,0)"/><rect x="486.5" y="134" width="2.4" height="26" fill="rgb(255,41,0)"/><rect x="489.5" y="134" width="2.4" height="26" fill="rgb(255,32,0)"/><rect x="505.9" y="134" width="2.4" height="26" fill="rgb(255,0,0)"/><rect x="520.2" y="134" width="2.4" height="26" fill="rgb(255,0,0)"/><rect x="532.6" y="134" width="2.4" height="26" fill="rgb(255,0,0)"/><rect x="538.7" y="134" width="2.4" height="26" fill="rgb(255,0,0)"/><rect x="571.7" y="134" width="2.4" height="26" fill="rgb(238,0,0)"/><text x="104" y="189.5" text-anchor="end" font-size="13" fill="#0f1620">Kvicksilver</text><rect x="116" y="172" width="468" height="26" fill="#000"/><rect x="122.1" y="172" width="2.4" height="26" fill="rgb(133,0,203)"/><rect x="170.6" y="172" width="2.4" height="26" fill="rgb(30,0,255)"/><rect x="342.7" y="172" width="2.4" height="26" fill="rgb(150,255,0)"/><rect x="390.9" y="172" width="2.4" height="26" fill="rgb(246,255,0)"/><rect x="394.2" y="172" width="2.4" height="26" fill="rgb(252,255,0)"/><line x1="116" y1="204" x2="584" y2="204" stroke="#0f1620" stroke-width="1.2"/><line x1="116.0" y1="204" x2="116.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="116.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">400</text><line x1="194.0" y1="204" x2="194.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="194.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">450</text><line x1="272.0" y1="204" x2="272.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="272.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">500</text><line x1="350.0" y1="204" x2="350.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="350.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">550</text><line x1="428.0" y1="204" x2="428.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="428.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">600</text><line x1="506.0" y1="204" x2="506.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="506.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">650</text><line x1="584.0" y1="204" x2="584.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="584.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">700</text><text x="350" y="241" text-anchor="middle" font-size="13" fill="#0f1620">Våglängd, <tspan font-style="italic">λ</tspan> (nm)</text></svg>`,
+            choices: [
+                'Helium',
+                'Väte',
+                'Neon',
+                'Kvicksilver',
+            ],
+            correct: 0,
+            solution: `Varje grundämne har sitt eget emissionsspektrum, ett slags fingeravtryck. Vi jämför därför lampans linjer med referensspektrumen en i taget:
+
+- Väte har bara fyra linjer, och den röda vätelinjen ligger längre åt vänster än lampans röda linje. Lampan har dessutom fler linjer.
+- Neon har många linjer i det gula, orange och röda, men nästan inga i det blå. Lampan har flera blå linjer.
+- Kvicksilver har en stark grön linje vid cirka $546\\ \\mathrm{nm}$, och den saknas hos lampan.
+- Helium har linjer på exakt samma ställen som lampan: flera i det blå och blågröna, en gul och en röd.
+
+**Svar:** Helium`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar överst spektrumet från en avlägsen stjärna och under det emissionsspektrum för fyra grundämnen, uppmätta i ett laboratorium. Vilka av grundämnena kan man med hjälp av figuren säga finns i stjärnans atmosfär?
+
+<svg viewBox="0 0 600 246" width="664" height="272" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Spektrum från en stjärna överst: ett kontinuerligt färgband med mörka linjer. Under det emissionsspektrum för väte, helium, natrium och kvicksilver, alla mellan 400 och 700 nanometer."><defs><linearGradient id="g47b" x1="0" x2="1" y1="0" y2="0"><stop offset="0.000" stop-color="rgb(135,0,186)"/><stop offset="0.033" stop-color="rgb(127,0,221)"/><stop offset="0.067" stop-color="rgb(106,0,255)"/><stop offset="0.100" stop-color="rgb(61,0,255)"/><stop offset="0.133" stop-color="rgb(0,0,255)"/><stop offset="0.167" stop-color="rgb(0,70,255)"/><stop offset="0.200" stop-color="rgb(0,123,255)"/><stop offset="0.233" stop-color="rgb(0,169,255)"/><stop offset="0.267" stop-color="rgb(0,213,255)"/><stop offset="0.300" stop-color="rgb(0,255,255)"/><stop offset="0.333" stop-color="rgb(0,255,146)"/><stop offset="0.367" stop-color="rgb(0,255,0)"/><stop offset="0.400" stop-color="rgb(54,255,0)"/><stop offset="0.433" stop-color="rgb(94,255,0)"/><stop offset="0.467" stop-color="rgb(129,255,0)"/><stop offset="0.500" stop-color="rgb(163,255,0)"/><stop offset="0.533" stop-color="rgb(195,255,0)"/><stop offset="0.567" stop-color="rgb(225,255,0)"/><stop offset="0.600" stop-color="rgb(255,255,0)"/><stop offset="0.633" stop-color="rgb(255,223,0)"/><stop offset="0.667" stop-color="rgb(255,190,0)"/><stop offset="0.700" stop-color="rgb(255,155,0)"/><stop offset="0.733" stop-color="rgb(255,119,0)"/><stop offset="0.767" stop-color="rgb(255,79,0)"/><stop offset="0.800" stop-color="rgb(255,33,0)"/><stop offset="0.833" stop-color="rgb(255,0,0)"/><stop offset="0.867" stop-color="rgb(255,0,0)"/><stop offset="0.900" stop-color="rgb(255,0,0)"/><stop offset="0.933" stop-color="rgb(255,0,0)"/><stop offset="0.967" stop-color="rgb(242,0,0)"/><stop offset="1.000" stop-color="rgb(228,0,0)"/></linearGradient></defs><text x="104" y="25.5" text-anchor="end" font-size="13" fill="#0f1620" font-weight="600">Stjärnan</text><rect x="116" y="8" width="468" height="26" fill="url(#g47b)"/><rect x="130.5" y="8" width="2.8" height="26" fill="#000"/><rect x="167.6" y="8" width="2.8" height="26" fill="#000"/><rect x="248.9" y="8" width="2.8" height="26" fill="#000"/><rect x="514.4" y="8" width="2.8" height="26" fill="#000"/><rect x="409.9" y="8" width="2.8" height="26" fill="#000"/><text x="104" y="75.5" text-anchor="end" font-size="13" fill="#0f1620">Väte</text><rect x="116" y="58" width="468" height="26" fill="#000"/><rect x="130.7" y="58" width="2.4" height="26" fill="rgb(127,0,222)"/><rect x="167.8" y="58" width="2.4" height="26" fill="rgb(40,0,255)"/><rect x="249.1" y="58" width="2.4" height="26" fill="rgb(0,239,255)"/><rect x="514.6" y="58" width="2.4" height="26" fill="rgb(255,0,0)"/><text x="104" y="113.5" text-anchor="end" font-size="13" fill="#0f1620">Helium</text><rect x="116" y="96" width="468" height="26" fill="#000"/><rect x="188.3" y="96" width="2.4" height="26" fill="rgb(0,54,255)"/><rect x="226.0" y="96" width="2.4" height="26" fill="rgb(0,175,255)"/><rect x="258.6" y="96" width="2.4" height="26" fill="rgb(0,255,232)"/><rect x="273.3" y="96" width="2.4" height="26" fill="rgb(0,255,127)"/><rect x="407.5" y="96" width="2.4" height="26" fill="rgb(255,231,0)"/><rect x="532.6" y="96" width="2.4" height="26" fill="rgb(255,0,0)"/><text x="104" y="151.5" text-anchor="end" font-size="13" fill="#0f1620">Natrium</text><rect x="116" y="134" width="468" height="26" fill="#000"/><rect x="410.1" y="134" width="2.4" height="26" fill="rgb(255,225,0)"/><text x="104" y="189.5" text-anchor="end" font-size="13" fill="#0f1620">Kvicksilver</text><rect x="116" y="172" width="468" height="26" fill="#000"/><rect x="122.1" y="172" width="2.4" height="26" fill="rgb(133,0,203)"/><rect x="170.6" y="172" width="2.4" height="26" fill="rgb(30,0,255)"/><rect x="342.7" y="172" width="2.4" height="26" fill="rgb(150,255,0)"/><rect x="390.9" y="172" width="2.4" height="26" fill="rgb(246,255,0)"/><rect x="394.2" y="172" width="2.4" height="26" fill="rgb(252,255,0)"/><line x1="116" y1="204" x2="584" y2="204" stroke="#0f1620" stroke-width="1.2"/><line x1="116.0" y1="204" x2="116.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="116.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">400</text><line x1="194.0" y1="204" x2="194.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="194.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">450</text><line x1="272.0" y1="204" x2="272.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="272.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">500</text><line x1="350.0" y1="204" x2="350.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="350.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">550</text><line x1="428.0" y1="204" x2="428.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="428.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">600</text><line x1="506.0" y1="204" x2="506.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="506.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">650</text><line x1="584.0" y1="204" x2="584.0" y2="209" stroke="#0f1620" stroke-width="1.2"/><text x="584.0" y="223" text-anchor="middle" font-size="12" fill="#0f1620">700</text><text x="350" y="241" text-anchor="middle" font-size="13" fill="#0f1620">Våglängd, <tspan font-style="italic">λ</tspan> (nm)</text></svg>`,
+            choices: [
+                'Helium och kvicksilver',
+                'Väte, helium och natrium',
+                'Väte och natrium',
+                'Natrium och kvicksilver',
+            ],
+            correct: 2,
+            solution: `Stjärnans spektrum är ett absorptionsspektrum: ett kontinuerligt färgband med mörka linjer. Ljuset från stjärnans heta inre passerar gasen i stjärnans atmosfär, och atomerna där absorberar just de våglängder som de själva kan sända ut. De mörka linjerna ligger därför på samma ställen som de ljusa linjerna i emissionsspektrumet för de grundämnen som finns i atmosfären.
+
+- De fyra mörka linjerna vid ungefär $410$, $434$, $486$ och $656\\ \\mathrm{nm}$ stämmer exakt med vätets fyra linjer.
+- Den mörka linjen i det gula vid ungefär $589\\ \\mathrm{nm}$ stämmer med natriums linje.
+- Heliums linjer vid till exempel $447$ och $502\\ \\mathrm{nm}$ saknas, och kvicksilvrets gröna linje vid $546\\ \\mathrm{nm}$ saknas också.
+
+Alla mörka linjer är därmed förklarade av väte och natrium.
+
+**Svar:** Väte och natrium`,
+        },
+        {
+            level: 2,
+            question: `Vätets fyra synliga spektrallinjer har våglängderna $410$, $434$, $486$ och $656\\ \\mathrm{nm}$. Ljuset från ett vätgasrör skickas genom ett gitter med 800 linjer per millimeter. En elev vrider en spektrometer runt gittret och kan mäta i alla riktningar framåt, på ena sidan om centralmaximum. I första ordningen ser hon alla fyra linjerna.<br>a) Vilka av linjerna ser hon i andra ordningen?<br>b) Vilka av linjerna ser hon i tredje ordningen?<br>c) Finns det någon fjärde ordning?`,
+            answer: { value: 3, unit: 'linjer' },
+            delsvar: [
+                { del: 'a', value: 3, unit: 'linjer', etikett: 'andra ordningen' },
+                { del: 'b', value: 1, unit: 'linje', etikett: 'tredje ordningen' },
+                { del: 'c' },
+            ],
+            solution: `Riktningen till ett maximum ges av gitterformeln, som vi löser ut $\\sin\\alpha_n$ ur:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\sin\\alpha_n = \\dfrac{n \\cdot \\lambda}{d} \\tag{1} $$
+
+Ett maximum finns bara om $\\sin\\alpha_n \\le 1$, eftersom ingen vinkel har ett sinusvärde större än 1. Det betyder att $n \\cdot \\lambda$ får vara högst $d$. Spaltavståndet är en millimeter delat med antalet linjer:
+
+$$ d = \\dfrac{1}{800}\\ \\mathrm{mm} = 0{,}001\\,25\\ \\mathrm{mm} = 1\\,250\\ \\mathrm{nm} $$
+
+**a)** I andra ordningen är $n = 2$. Insättning i (1), $\\sin\\alpha_n = \\dfrac{n \\cdot \\lambda}{d}$, ger
+
+| $\\lambda$ (nm) | $2 \\cdot \\lambda$ (nm) | $\\sin\\alpha_2$ | $\\alpha_2$ |
+|---|---|---|---|
+| $410$ | $820$ | $0{,}656$ | $41{,}0^\\circ$ |
+| $434$ | $868$ | $0{,}694$ | $44{,}0^\\circ$ |
+| $486$ | $972$ | $0{,}778$ | $51{,}0^\\circ$ |
+| $656$ | $1\\,312$ | $1{,}05$ | finns inte |
+
+Den röda linjen skulle kräva $\\sin\\alpha_2 = \\dfrac{1\\,312}{1\\,250} = 1{,}05$, vilket är omöjligt. Den finns alltså inte i andra ordningen.
+
+**Svar:** 3 linjer, de med $410$, $434$ och $486\\ \\mathrm{nm}$.
+
+**b)** I tredje ordningen är $n = 3$:
+
+| $\\lambda$ (nm) | $3 \\cdot \\lambda$ (nm) | $\\sin\\alpha_3$ | $\\alpha_3$ |
+|---|---|---|---|
+| $410$ | $1\\,230$ | $0{,}984$ | $79{,}7^\\circ$ |
+| $434$ | $1\\,302$ | $1{,}04$ | finns inte |
+
+Linjerna med längre våglängd än $434\\ \\mathrm{nm}$ ger ännu större värden och finns inte heller. Den violetta linjen hamnar nästan rakt åt sidan, vid $79{,}7^\\circ$.
+
+**Svar:** 1 linje, den violetta med $410\\ \\mathrm{nm}$.
+
+**c)** Den kortaste våglängden ger det minsta värdet på $n \\cdot \\lambda$. För $n = 4$ och $\\lambda = 410\\ \\mathrm{nm}$ är
+
+$$ 4 \\cdot 410 = 1\\,640\\ \\mathrm{nm} $$
+
+vilket är större än $d = 1\\,250\\ \\mathrm{nm}$. Om inte ens den kortaste linjen får plats, får ingen annan linje det heller.
+
+**Svar:** Nej, det finns ingen fjärde ordning, eftersom redan $4 \\cdot 410\\ \\mathrm{nm}$ är större än spaltavståndet.`,
+        },
+        {
+            level: 2,
+            question: `I solljusets spektrum finns en tydlig mörk linje vid $589\\ \\mathrm{nm}$, som kommer från natrium i solens atmosfär. Men natriumatomer som absorberar ljus blir exciterade, och de deexciteras strax och sänder ut ljus med samma våglängd igen.<br>a) Förklara varför linjen ändå blir mörk i det ljus som når oss.<br>b) En astronom riktar sitt instrument precis bredvid solskivans kant, så att bara ljuset från den lysande gasen i solens yttre atmosfär når instrumentet, utan solskivan bakom. Vilken sorts spektrum mäter hon, och hur ser det ut vid $589\\ \\mathrm{nm}$?`,
+            solution: `**a)** Ljuset från solens inre går i en bestämd riktning, ut mot oss. En natriumatom som absorberar en foton med $589\\ \\mathrm{nm}$ sänder visserligen ut en ny foton med samma våglängd, men den nya fotonen sänds ut åt ett slumpmässigt håll. Det mesta av ljuset med just den våglängden sprids därför bort åt andra håll än mot jorden, och en del återvänder in mot solen. I riktningen mot oss blir det betydligt mindre ljus vid $589\\ \\mathrm{nm}$ än vid våglängderna bredvid, som passerar atmosfären utan att påverkas. Linjen är alltså inte helt svart, men den är mycket svagare än omgivningen, och därför ser den mörk ut.
+
+**Svar:** Det återutsända ljuset sprids åt alla håll, så mycket mindre ljus med $589\\ \\mathrm{nm}$ fortsätter mot oss än ljus med andra våglängder.
+
+**b)** Utan solskivan bakom finns inget kontinuerligt ljus som gasen kan absorbera ur. Instrumentet ser bara det ljus som de exciterade atomerna i gasen själva sänder ut, och en del av det sprids just åt instrumentets håll. Det blir ett emissionsspektrum: ljusa linjer mot en mörk bakgrund, med en ljus gul linje vid $589\\ \\mathrm{nm}$.
+
+**Svar:** Ett emissionsspektrum, där natrium syns som en ljus gul linje vid $589\\ \\mathrm{nm}$.`,
+        },
+        {
+            level: 3,
+            question: `Vitt ljus med alla våglängder mellan $400$ och $700\\ \\mathrm{nm}$ skickas genom ett gitter. På skärmen bildas ett färgband för varje ordning $n = 1, 2, 3, \\ldots$<br>a) Visa att färgbanden för första och andra ordningen aldrig överlappar, oavsett gittrets spaltavstånd.<br>b) Visa att färgbanden för andra och tredje ordningen alltid överlappar, och bestäm vilka våglängder i tredje ordningen som hamnar i samma riktning som någon del av andra ordningens färgband. Ange den övre gränsen i nm.`,
+            answer: { value: 467, unit: 'nm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 467, unit: 'nm', etikett: 'övre gräns' },
+            ],
+            solution: `Riktningen till ett maximum ges av gitterformeln:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\sin\\alpha_n = \\dfrac{n \\cdot \\lambda}{d} \\tag{1} $$
+
+Vinkeln växer med $\\sin\\alpha_n$ mellan $0^\\circ$ och $90^\\circ$, så två maxima ligger i samma riktning om och endast om de har samma värde på $n \\cdot \\lambda$. Spaltavståndet $d$ är detsamma för alla ordningar. Det räcker därför att jämföra $n \\cdot \\lambda$ i ändarna av varje färgband, och $d$ behöver inte vara känt.
+
+**a)** Första ordningens färgband sträcker sig över $1 \\cdot \\lambda$ mellan
+
+$$ 1 \\cdot 400 = 400\\ \\mathrm{nm} \\quad\\text{och}\\quad 1 \\cdot 700 = 700\\ \\mathrm{nm} $$
+
+och andra ordningens över $2 \\cdot \\lambda$ mellan
+
+$$ 2 \\cdot 400 = 800\\ \\mathrm{nm} \\quad\\text{och}\\quad 2 \\cdot 700 = 1\\,400\\ \\mathrm{nm} $$
+
+Första ordningens röda ände, $700\\ \\mathrm{nm}$, är mindre än andra ordningens violetta ände, $800\\ \\mathrm{nm}$. Insättning i (1), $\\sin\\alpha_n = \\dfrac{n \\cdot \\lambda}{d}$, ger alltså att hela första ordningens band har mindre $\\sin\\alpha$ än hela andra ordningens, för varje $d$. Det finns ett mörkt mellanrum mellan banden.
+
+**Svar:** Första ordningen har $n \\cdot \\lambda$ högst $700\\ \\mathrm{nm}$ och andra ordningen minst $800\\ \\mathrm{nm}$, så banden når aldrig in i varandra.
+
+**b)** Tredje ordningens band sträcker sig över $3 \\cdot \\lambda$ mellan
+
+$$ 3 \\cdot 400 = 1\\,200\\ \\mathrm{nm} \\quad\\text{och}\\quad 3 \\cdot 700 = 2\\,100\\ \\mathrm{nm} $$
+
+Tredje ordningens violetta ände, $1\\,200\\ \\mathrm{nm}$, är mindre än andra ordningens röda ände, $1\\,400\\ \\mathrm{nm}$, så banden överlappar, och det gäller enligt (1) för varje $d$, så länge tredje ordningen finns, det vill säga så länge $\\sin\\alpha_3 \\le 1$.
+
+En våglängd $\\lambda$ i tredje ordningen hamnar inom andra ordningens band om $3 \\cdot \\lambda$ är högst andra ordningens största värde:
+
+$$ 3 \\cdot \\lambda \\le 2 \\cdot 700 $$
+
+$$ 3 \\cdot \\lambda \\mathbin{\\boldsymbol{/}} \\boldsymbol{3} \\le 2 \\cdot 700 \\mathbin{\\boldsymbol{/}} \\boldsymbol{3} $$
+
+$$ \\lambda \\le \\dfrac{1\\,400}{3}\\ \\mathrm{nm} = 466{,}7\\ \\mathrm{nm} \\approx 467\\ \\mathrm{nm} $$
+
+Den undre gränsen är bandets egen början, $400\\ \\mathrm{nm}$, eftersom $3 \\cdot 400 = 1\\,200\\ \\mathrm{nm}$ redan ligger över andra ordningens minsta värde $800\\ \\mathrm{nm}$. Violett och blått ljus i tredje ordningen hamnar alltså i samma riktning som orange och rött ljus i andra ordningen. Till exempel hamnar $450\\ \\mathrm{nm}$ i tredje ordningen, $3 \\cdot 450 = 1\\,350\\ \\mathrm{nm}$, i samma riktning som $675\\ \\mathrm{nm}$ i andra ordningen, $2 \\cdot 675 = 1\\,350\\ \\mathrm{nm}$. Därför mäter man spektrallinjer helst i första ordningen, där ingen annan ordning stör.
+
+**Svar:** Andra ordningen når upp till $n \\cdot \\lambda = 1\\,400\\ \\mathrm{nm}$ och tredje börjar redan vid $1\\,200\\ \\mathrm{nm}$. Våglängderna från $400$ till cirka $467\\ \\mathrm{nm}$ i tredje ordningen hamnar inom andra ordningens band.`,
+        },
+        {
+            level: 3,
+            question: `I ett lysrör finns kvicksilverånga. När elektroner i röret krockar med kvicksilveratomerna sänds det mesta av energin ut som ultraviolett ljus med våglängden $253{,}7\\ \\mathrm{nm}$. Rörets insida är täckt av ett lyspulver som absorberar den ultravioletta strålningen och sänder ut synligt ljus. Anta i en enkel modell att lyspulvret gör om varje ultraviolett foton till en enda foton med våglängden $545\\ \\mathrm{nm}$, och att resten av energin blir värme.<br>a) Förklara med fotonernas energier varför ett sådant pulver kan göra om ultraviolett ljus till synligt ljus, men inte synligt ljus till ultraviolett.<br>b) Lysröret tar upp den elektriska effekten $18\\ \\mathrm{W}$, och $60\\ \\%$ av den sänds ut som ultraviolett ljus. Hur många ultravioletta fotoner sänds ut per sekund?<br>c) Visa att den synliga ljuseffekten enligt modellen är $P_\\mathrm{syn} = P_\\mathrm{UV} \\cdot \\dfrac{\\lambda_\\mathrm{UV}}{\\lambda_\\mathrm{syn}}$, där $P_\\mathrm{UV}$ är den ultravioletta effekten, och beräkna den. Ange svaret i W.`,
+            answer: { value: 5.0, unit: 'W' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1.4e19, unit: 'fotoner/s' },
+                { del: 'c', value: 5.0, unit: 'W' },
+            ],
+            solution: `Fotonernas energier ges av $E = \\dfrac{h \\cdot c}{\\lambda}$:
+
+$$ E_\\mathrm{UV} = \\dfrac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{253{,}7 \\cdot 10^{-9}} = 7{,}830 \\cdot 10^{-19}\\ \\mathrm{J} \\tag{1} $$
+
+$$ E_\\mathrm{syn} = \\dfrac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{545 \\cdot 10^{-9}} = 3{,}645 \\cdot 10^{-19}\\ \\mathrm{J} \\tag{2} $$
+
+**a)** När en elektron i lyspulvret absorberar en ultraviolett foton lyfts den till en hög energinivå. Den kan sedan falla tillbaka i flera steg, och ett av stegen ger en synlig foton, medan resten av energin blir värme i pulvret. Den synliga fotonen får därför mindre energi än den ultravioletta, $3{,}645 \\cdot 10^{-19}\\ \\mathrm{J}$ i stället för $7{,}830 \\cdot 10^{-19}\\ \\mathrm{J}$. Det omvända skulle kräva att en foton med mindre energi gav en foton med mer energi. Energin kan inte öka av sig själv, och en atom tar upp en foton i taget, så en synlig foton räcker inte för att ge en ultraviolett.
+
+**Svar:** En ultraviolett foton har mer energi än en synlig, så den räcker till en synlig foton med överskott som blir värme. En synlig foton har för lite energi för att ge en ultraviolett.
+
+**b)** Den ultravioletta effekten är
+
+$$ P_\\mathrm{UV} = 0{,}60 \\cdot 18 = 10{,}8\\ \\mathrm{W} $$
+
+Effekten är den energi som sänds ut per sekund. Antalet fotoner per sekund, $N$, är den energin delad med energin per foton från (1), $E_\\mathrm{UV} = 7{,}830 \\cdot 10^{-19}\\ \\mathrm{J}$:
+
+$$ N = \\dfrac{P_\\mathrm{UV}}{E_\\mathrm{UV}} = \\dfrac{10{,}8}{7{,}830 \\cdot 10^{-19}} = 1{,}379 \\cdot 10^{19} \\approx 1{,}4 \\cdot 10^{19} $$
+
+**Svar:** Cirka $1{,}4 \\cdot 10^{19}$ fotoner per sekund.
+
+**c)** Varje ultraviolett foton blir en synlig foton, så lika många synliga fotoner sänds ut per sekund som ultravioletta, $N = \\dfrac{P_\\mathrm{UV}}{E_\\mathrm{UV}}$. Varje synlig foton har energin $E_\\mathrm{syn}$, och den synliga effekten blir
+
+$$ P_\\mathrm{syn} = N \\cdot E_\\mathrm{syn} = \\dfrac{P_\\mathrm{UV}}{E_\\mathrm{UV}} \\cdot E_\\mathrm{syn} $$
+
+Fotonernas energier är $E_\\mathrm{UV} = \\dfrac{h \\cdot c}{\\lambda_\\mathrm{UV}}$ och $E_\\mathrm{syn} = \\dfrac{h \\cdot c}{\\lambda_\\mathrm{syn}}$. Insatta ger de
+
+$$ P_\\mathrm{syn} = P_\\mathrm{UV} \\cdot \\dfrac{\\dfrac{h \\cdot c}{\\lambda_\\mathrm{syn}}}{\\dfrac{h \\cdot c}{\\lambda_\\mathrm{UV}}} = P_\\mathrm{UV} \\cdot \\dfrac{\\lambda_\\mathrm{UV}}{\\lambda_\\mathrm{syn}} $$
+
+Produkten $h \\cdot c$ stryks, och kvoten mellan energierna blir den omvända kvoten mellan våglängderna. Sambandet gäller alltså oberoende av hur många fotoner som sänds ut. Insättning:
+
+$$ P_\\mathrm{syn} = 10{,}8 \\cdot \\dfrac{253{,}7}{545} = 5{,}03\\ \\mathrm{W} \\approx 5{,}0\\ \\mathrm{W} $$
+
+Samma värde fås med fotonantalet från b): $1{,}379 \\cdot 10^{19} \\cdot 3{,}645 \\cdot 10^{-19} = 5{,}03\\ \\mathrm{W}$.
+
+Rimlighet: knappt hälften av den ultravioletta energin blir synligt ljus, och resten blir värme. Lysrör blir mycket riktigt varma, och en verklig lampa ger dessutom flera färger och förlorar energi på andra sätt.
+
+**Svar:** Den synliga ljuseffekten blir cirka $5{,}0\\ \\mathrm{W}$.`,
+        },
+        {
+            level: 3,
+            question: `Du får en lampa utan etikett, ett gitter märkt "300 linjer per mm", ett måttband, en vit skärm och en tabell över spektrallinjer för olika grundämnen. Planera ett experiment där du bestämmer våglängden för lampans starkaste linje så noggrant som möjligt och avgör vilken gas lampan innehåller. Beskriv uppställningen, vad du mäter, hur du räknar och vad du gör för att minska mätfelen.`,
+            solution: `**Uppställning.** Lampan placeras bakom en smal spalt, så att ljuset kommer från en liten yta. Gittret ställs strax framför spalten, med gitterlinjerna parallella med spalten, och skärmen ställs vinkelrätt mot ljusets riktning på avståndet $L$ från gittret, till exempel $L \\approx 1{,}5\\ \\mathrm{m}$. Rummet görs så mörkt som möjligt. På skärmen syns centralmaximum rakt fram och på båda sidor spektrallinjer i första, andra och kanske tredje ordningen.
+
+**Mätningar.** Avståndet $L$ mäts med måttbandet. För den valda linjen mäts avståndet $2x_n$ mellan linjen till vänster och linjen till höger i samma ordning $n$. Att mäta mellan två linjer i stället för från centralmaximum gör att man inte behöver veta exakt var mitten är, och felet i avläsningen delas på dubbelt så lång sträcka.
+
+**Beräkning.** Spaltavståndet är
+
+$$ d = \\dfrac{1}{300}\\ \\mathrm{mm} = 3{,}333 \\cdot 10^{-6}\\ \\mathrm{m} $$
+
+Avböjningsvinkeln fås ur den rätvinkliga triangeln med kateterna $x_n$ och $L$:
+
+$$ \\tan\\alpha_n = \\dfrac{x_n}{L} $$
+
+Sedan ger gitterformeln våglängden:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\lambda = \\dfrac{d \\cdot \\sin\\alpha_n}{n} $$
+
+Vinkeln får inte ersättas med $\\dfrac{x_n}{L}$ direkt, eftersom vinklarna inte är små: rött ljus med $700\\ \\mathrm{nm}$ i andra ordningen ger med det här gittret vinkeln $\\alpha_2 \\approx 25^\\circ$, och där skiljer sig $\\tan\\alpha$ och $\\sin\\alpha$ med cirka $10\\ \\%$.
+
+**Identifiering.** Den uppmätta våglängden jämförs med tabellen. Eftersom ett grundämne har flera linjer bör man också mäta två eller tre andra linjer och kontrollera att alla stämmer med samma grundämne. En enda linje kan av en slump ligga nära linjer från flera ämnen.
+
+**Att minska mätfelen.**
+
+- Gör $L$ stort, så att $x_n$ blir stort och det relativa felet i avläsningen litet. Skärmen måste ändå vara så nära att linjerna syns tydligt.
+- Mät i en högre ordning om den syns och inte överlappar med andra ordningar, eftersom vinkeln och därmed $x_n$ blir större.
+- Upprepa varje mätning några gånger, gärna med olika $L$, och beräkna medelvärdet av våglängden.
+- Se till att skärmen är vinkelrät mot ljusets riktning och att gittret står vinkelrätt mot ljuset, annars blir linjerna på de två sidorna olika långt från mitten.
+- Uppskatta osäkerheten: om $2x_n$ kan läsas av på ungefär en millimeter och är cirka $0{,}5\\ \\mathrm{m}$, blir det relativa felet omkring två tusendelar, vilket ger våglängden på ungefär en nanometer när.
+
+**Svar:** Mät $L$ och avståndet $2x_n$ mellan linjerna i samma ordning, beräkna $\\alpha_n$ ur $\\tan\\alpha_n = \\dfrac{x_n}{L}$ och $\\lambda$ ur $\\lambda = \\dfrac{d \\cdot \\sin\\alpha_n}{n}$, och jämför flera linjer med tabellen. Ett stort $L$, en hög ordning och upprepade mätningar minskar felen.`,
+        },
+        {
+            level: 3,
+            question: `En elev ska ta reda på vilken gas som finns i ett urladdningsrör. Märkningen på spektrometerns gitter har nötts bort, så hon kalibrerar först med en kvicksilverlampa: kvicksilvrets gröna linje med våglängden $546{,}1\\ \\mathrm{nm}$ ger sitt första ordningens maximum vid vinkeln $19{,}1^\\circ$. Sedan tittar hon på urladdningsröret. Spektrometerns kikare kan bara vridas upp till $35^\\circ$ från rakt fram, och vinklarna går att läsa av på $0{,}1^\\circ$ när. Hon ser fem linjer på ena sidan om centralmaximum:
+
+| Vinkel | Färg |
+|---|---|
+| $15{,}6^\\circ$ | blå |
+| $17{,}5^\\circ$ | blågrön |
+| $20{,}6^\\circ$ | gul |
+| $23{,}6^\\circ$ | röd |
+| $32{,}4^\\circ$ | blå |
+
+Tabellen visar några starka spektrallinjer för fem grundämnen.
+
+| Grundämne | Linjer (nm) |
+|---|---|
+| Väte | $410{,}2$; $434{,}0$; $486{,}1$; $656{,}3$ |
+| Helium | $447{,}1$; $501{,}6$; $587{,}6$; $667{,}8$ |
+| Natrium | $589{,}0$; $589{,}6$ |
+| Kvicksilver | $404{,}7$; $435{,}8$; $546{,}1$; $577{,}0$ |
+| Neon | $585{,}2$; $640{,}2$; $703{,}2$ |
+
+a) Vilken gas finns i röret? Motivera med beräkningar.<br>b) Förklara den blå linjen vid $32{,}4^\\circ$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Gitterformeln ger sambandet mellan vinkel och våglängd:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\tag{1} $$
+
+Spaltavståndet $d$ är okänt, men det är detsamma för kvicksilverlinjen och för rörets linjer. För kvicksilverlinjen i första ordningen ger (1)
+
+$$ 1 \\cdot 546{,}1\\ \\mathrm{nm} = d \\cdot \\sin 19{,}1^\\circ \\tag{2} $$
+
+och för en av rörets linjer i första ordningen, med vinkeln $\\alpha$,
+
+$$ 1 \\cdot \\lambda = d \\cdot \\sin\\alpha \\tag{3} $$
+
+Vi dividerar (3) med (2), så att $d$ stryks:
+
+$$ \\dfrac{\\lambda}{546{,}1\\ \\mathrm{nm}} = \\dfrac{d \\cdot \\sin\\alpha}{d \\cdot \\sin 19{,}1^\\circ} = \\dfrac{\\sin\\alpha}{\\sin 19{,}1^\\circ} $$
+
+$$ \\dfrac{\\lambda}{546{,}1\\ \\mathrm{nm}} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{546{,}1\\ \\mathrm{nm}} = \\dfrac{\\sin\\alpha}{\\sin 19{,}1^\\circ} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{546{,}1\\ \\mathrm{nm}} $$
+
+$$ \\lambda = 546{,}1\\ \\mathrm{nm} \\cdot \\dfrac{\\sin\\alpha}{\\sin 19{,}1^\\circ} \\tag{4} $$
+
+**a)** Vi antar först att alla linjer är första ordningens maxima och sätter in vinklarna i (4), $\\lambda = 546{,}1\\ \\mathrm{nm} \\cdot \\dfrac{\\sin\\alpha}{\\sin 19{,}1^\\circ}$. Till exempel ger den första linjen
+
+$$ \\lambda = 546{,}1 \\cdot \\dfrac{\\sin 15{,}6^\\circ}{\\sin 19{,}1^\\circ}\\ \\mathrm{nm} = 448{,}8\\ \\mathrm{nm} $$
+
+och på samma sätt fås
+
+| Vinkel | Färg | $\\lambda$ i första ordningen (nm) |
+|---|---|---|
+| $15{,}6^\\circ$ | blå | $448{,}8$ |
+| $17{,}5^\\circ$ | blågrön | $501{,}9$ |
+| $20{,}6^\\circ$ | gul | $587{,}2$ |
+| $23{,}6^\\circ$ | röd | $668{,}1$ |
+| $32{,}4^\\circ$ | blå | $894{,}3$ |
+
+Hur noggranna är värdena? En vinkel som är avläst på $0{,}1^\\circ$ när kan vara fel med ungefär $0{,}05^\\circ$, och vid $20^\\circ$ motsvarar det cirka $1{,}5\\ \\mathrm{nm}$ i våglängd (vinkeln $20{,}65^\\circ$ i stället för $20{,}6^\\circ$ ger $588{,}6\\ \\mathrm{nm}$). Linjer i tabellen som ligger inom ett par nanometer från ett uppmätt värde stämmer alltså.
+
+De fyra första linjerna, $449$, $502$, $587$ och $668\\ \\mathrm{nm}$, stämmer alla med heliums linjer, $447{,}1$, $501{,}6$, $587{,}6$ och $667{,}8\\ \\mathrm{nm}$. Den gula linjen ensam skulle också kunna vara natrium, men natrium har ingen blå, blågrön eller röd linje. Väte, kvicksilver och neon saknar linjer vid $502$ och $668\\ \\mathrm{nm}$. Ett grundämne känns igen på att alla dess linjer stämmer, inte på en enstaka linje.
+
+**Svar:** Röret innehåller helium.
+
+**b)** Om den blå linjen vid $32{,}4^\\circ$ vore ett första ordningens maximum skulle den ha våglängden $894\\ \\mathrm{nm}$. Det är infrarött ljus, som inte syns, och linjen är dessutom blå. Den kan därför inte vara en första ordningens linje. I andra ordningen är $n = 2$, och då ger (1) och (2) på samma sätt som (4)
+
+$$ \\lambda = \\dfrac{546{,}1\\ \\mathrm{nm}}{2} \\cdot \\dfrac{\\sin 32{,}4^\\circ}{\\sin 19{,}1^\\circ} = \\dfrac{894{,}3}{2}\\ \\mathrm{nm} = 447{,}1\\ \\mathrm{nm} $$
+
+Det är heliums blå linje, samma linje som syns vid $15{,}6^\\circ$ i första ordningen. Tredje ordningen ger $\\dfrac{894{,}3}{3}\\ \\mathrm{nm} = 298\\ \\mathrm{nm}$, som är ultraviolett, så andra ordningen är den enda möjligheten. Heliums övriga linjer hamnar i andra ordningen vid större vinklar än $35^\\circ$ (den blågröna vid cirka $37^\\circ$), dit kikaren inte når. Därför syns bara en linje i andra ordningen.
+
+**Svar:** Linjen vid $32{,}4^\\circ$ är andra ordningens maximum för heliums blå linje med $447\\ \\mathrm{nm}$. De övriga linjernas andra ordning ligger utanför kikarens räckvidd.`,
+        },
+        {
+            level: 2,
+            question: `En spektrallinje i ljuset från en gasurladdningslampa har frekvensen $f = 4{,}57 \\cdot 10^{14}\\ \\mathrm{Hz}$. Tabellen visar några starka spektrallinjer för tre grundämnen.
+
+| Grundämne | Linjer (nm) |
+|---|---|
+| Väte | $434{,}0$; $486{,}1$; $656{,}3$ |
+| Helium | $447{,}1$; $587{,}6$; $667{,}8$ |
+| Neon | $585{,}2$; $640{,}2$; $703{,}2$ |
+
+a) Beräkna linjens våglängd.<br>b) Vilket av grundämnena kommer linjen från?<br>c) Ljuset skickas genom ett gitter med 300 linjer per millimeter. Vid vilken vinkel hamnar linjens första ordningens maximum?`,
+            answer: { value: 11.4, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 656, unit: 'nm' },
+                { del: 'b' },
+                { del: 'c', value: 11.4, unit: '°' },
+            ],
+            solution: `**a)** Ljusets hastighet, frekvens och våglängd hänger ihop genom vågekvationen, som vi löser ut våglängden ur:
+
+$$ c = f \\cdot \\lambda \\quad\\Leftrightarrow\\quad \\lambda = \\dfrac{c}{f} $$
+
+$$
+\\left[ \\begin{array}{l}
+c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+f = 4{,}57 \\cdot 10^{14}\\ \\mathrm{Hz}
+\\end{array} \\right]
+$$
+
+$$ \\lambda = \\dfrac{2{,}998 \\cdot 10^{8}}{4{,}57 \\cdot 10^{14}} = 6{,}560 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 656\\ \\mathrm{nm} $$
+
+**Svar:** $\\lambda \\approx 656\\ \\mathrm{nm}$
+
+**b)** Varje grundämne har sitt eget linjespektrum, så linjen känns igen på sin våglängd. Värdet $656\\ \\mathrm{nm}$ stämmer med vätets röda linje vid $656{,}3\\ \\mathrm{nm}$. Heliums närmaste linje, $667{,}8\\ \\mathrm{nm}$, och neons närmaste, $640{,}2\\ \\mathrm{nm}$, ligger mer än $10\\ \\mathrm{nm}$ bort.
+
+**Svar:** Linjen kommer från väte.
+
+**c)** Gitterformeln ger riktningen till maximum. Vi löser ut sinusvärdet:
+
+$$ d \\cdot \\sin\\alpha = n \\cdot \\lambda \\quad\\Leftrightarrow\\quad \\sin\\alpha = \\dfrac{n \\cdot \\lambda}{d} $$
+
+Spaltavståndet är en millimeter delad med antalet linjer:
+
+$$ d = \\dfrac{1 \\cdot 10^{-3}}{300}\\ \\mathrm{m} = 3{,}333 \\cdot 10^{-6}\\ \\mathrm{m} $$
+
+Med $n = 1$ blir
+
+$$ \\sin\\alpha = \\dfrac{1 \\cdot 6{,}560 \\cdot 10^{-7}}{3{,}333 \\cdot 10^{-6}} = 0{,}1968 $$
+
+vilket ger vinkeln $\\alpha = 11{,}35^\\circ$. Rimlighet: ett gitter med få linjer per millimeter böjer av ljuset lite, så en vinkel kring $10^\\circ$ är rimlig.
+
+**Svar:** $\\alpha \\approx 11{,}4^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `En lampa utan märkning lyser rött. Ljuset skickas genom ett gitter med 400 linjer per millimeter mot en skärm som står $L = 1{,}50\\ \\mathrm{m}$ från gittret, vinkelrätt mot ljusets riktning. Den starkaste röda linjens första ordningens maximum hamnar $x = 0{,}397\\ \\mathrm{m}$ från centralmaximum. Tabellen visar några starka röda spektrallinjer. Vilken gas innehåller lampan?
+
+| Grundämne | Röd linje (nm) |
+|---|---|
+| Väte | $656{,}3$ |
+| Helium | $667{,}8$ |
+| Neon | $640{,}2$ |`,
+            answer: { value: 640, unit: 'nm' },
+            solution: `Ljuset som går från gittret till maximum på skärmen bildar en rätvinklig triangel med skärmavståndet $L$ som närliggande katet och avståndet $x$ på skärmen som motstående katet till vinkeln $\\alpha$ vid gittret. Därför gäller
+
+$$ \\tan\\alpha = \\dfrac{x}{L} = \\dfrac{0{,}397}{1{,}50} = 0{,}2647 $$
+
+vilket ger vinkeln $\\alpha = 14{,}824^\\circ$.
+
+Spaltavståndet är en millimeter delad med antalet linjer:
+
+$$ d = \\dfrac{1 \\cdot 10^{-3}}{400}\\ \\mathrm{m} = 2{,}5 \\cdot 10^{-6}\\ \\mathrm{m} $$
+
+Gitterformeln med $n = 1$ ger våglängden:
+
+$$ d \\cdot \\sin\\alpha = n \\cdot \\lambda \\quad\\Leftrightarrow\\quad \\lambda = \\dfrac{d \\cdot \\sin\\alpha}{n} $$
+
+$$ \\lambda = \\dfrac{2{,}5 \\cdot 10^{-6} \\cdot \\sin 14{,}824^\\circ}{1} = 6{,}396 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 640\\ \\mathrm{nm} $$
+
+Värdet stämmer med neons röda linje vid $640{,}2\\ \\mathrm{nm}$, medan vätets och heliums röda linjer ligger $16$ respektive $28\\ \\mathrm{nm}$ bort. Det stämmer också med att neonljus ser rött ut.
+
+Observera att vinkeln här är för stor för att $\\sin\\alpha$ ska kunna ersättas med $\\dfrac{x}{L}$. Den förenklingen hade gett $2{,}5 \\cdot 10^{-6} \\cdot 0{,}2647 = 6{,}62 \\cdot 10^{-7}\\ \\mathrm{m}$, alltså $662\\ \\mathrm{nm}$, som inte stämmer med någon av linjerna.
+
+**Svar:** Lampan innehåller neon (linjen har våglängden $640\\ \\mathrm{nm}$).`,
+        },
+        {
+            level: 3,
+            question: `En skola ska köpa ett gitter för att visa natriums gula dubbellinje, två linjer med våglängderna $589{,}0\\ \\mathrm{nm}$ och $589{,}6\\ \\mathrm{nm}$, i första ordningen på en skärm. Skärmen står $L = 2{,}00\\ \\mathrm{m}$ från gittret, vinkelrätt mot ljusets riktning, och räcker $1{,}00\\ \\mathrm{m}$ åt vardera hållet från centralmaximum. Två krav ställs:
+
+- Hela första ordningens synliga spektrum, $400$ till $700\\ \\mathrm{nm}$, ska få plats på skärmen, så att man också kan visa ljuset från andra lampor.
+- De två gula linjerna ska ligga minst $0{,}50\\ \\mathrm{mm}$ isär på skärmen, så att man ser att de är två.
+
+Gitter finns med $300$, $600$ och $1\\,200$ linjer per millimeter. Utred vilket eller vilka av gittren som uppfyller båda kraven.`,
+            answer: { value: 600, unit: 'linjer/mm' },
+            solution: `Ett maximum i första ordningen ligger i riktningen $\\alpha$ som ges av gitterformeln med $n = 1$:
+
+$$ d \\cdot \\sin\\alpha = \\lambda \\quad\\Leftrightarrow\\quad \\sin\\alpha = \\dfrac{\\lambda}{d} \\tag{1} $$
+
+Strålen till maximum, skärmavståndet $L$ och avståndet $x$ på skärmen bildar en rätvinklig triangel, där $L$ är närliggande och $x$ motstående katet till $\\alpha$:
+
+$$ \\tan\\alpha = \\dfrac{x}{L} \\quad\\Leftrightarrow\\quad x = L \\cdot \\tan\\alpha \\tag{2} $$
+
+Kraven drar åt olika håll. Fler linjer per millimeter ger mindre $d$ och större vinklar, så att de gula linjerna hamnar längre isär. Men då hamnar också den röda änden av spektrumet längre ut, och den kan hamna utanför skärmen. Vi måste därför pröva båda kraven för varje gitter. Det första kravet gäller den röda änden, $700\\ \\mathrm{nm}$, som hamnar längst ut. För det andra kravet räknar vi ut läget för båda gula linjerna med (1) och (2) och tar skillnaden. Skillnaden är liten, så lägena behöver räknas med fem värdesiffror.
+
+**Gittret med 300 linjer per millimeter:** $d = \\dfrac{1 \\cdot 10^{-3}}{300}\\ \\mathrm{m} = 3{,}3333 \\cdot 10^{-6}\\ \\mathrm{m}$.
+
+Röda änden: $\\sin\\alpha = \\dfrac{700 \\cdot 10^{-9}}{3{,}3333 \\cdot 10^{-6}} = 0{,}2100$, vilket ger $\\alpha = 12{,}122^\\circ$ och
+
+$$ x = 2{,}00 \\cdot \\tan 12{,}122^\\circ = 0{,}4296\\ \\mathrm{m} $$
+
+Det är mindre än $1{,}00\\ \\mathrm{m}$, så spektrumet får plats.
+
+Gula linjerna: $\\sin\\alpha = \\dfrac{589{,}0 \\cdot 10^{-9}}{3{,}3333 \\cdot 10^{-6}} = 0{,}17670$ ger $\\alpha = 10{,}1776^\\circ$, och $\\sin\\alpha = \\dfrac{589{,}6 \\cdot 10^{-9}}{3{,}3333 \\cdot 10^{-6}} = 0{,}17688$ ger $\\alpha = 10{,}1881^\\circ$.
+
+$$ x_{589{,}0} = 2{,}00 \\cdot \\tan 10{,}1776^\\circ = 0{,}35905\\ \\mathrm{m} $$
+
+$$ x_{589{,}6} = 2{,}00 \\cdot \\tan 10{,}1881^\\circ = 0{,}35943\\ \\mathrm{m} $$
+
+$$ \\Delta x = 0{,}35943 - 0{,}35905 = 0{,}00038\\ \\mathrm{m} = 0{,}38\\ \\mathrm{mm} $$
+
+Det är mindre än $0{,}50\\ \\mathrm{mm}$, så linjerna går inte att skilja åt. Det andra kravet är inte uppfyllt.
+
+**Gittret med 600 linjer per millimeter:** $d = \\dfrac{1 \\cdot 10^{-3}}{600}\\ \\mathrm{m} = 1{,}6667 \\cdot 10^{-6}\\ \\mathrm{m}$.
+
+Röda änden: $\\sin\\alpha = \\dfrac{700 \\cdot 10^{-9}}{1{,}6667 \\cdot 10^{-6}} = 0{,}4200$, vilket ger $\\alpha = 24{,}835^\\circ$ och
+
+$$ x = 2{,}00 \\cdot \\tan 24{,}835^\\circ = 0{,}9256\\ \\mathrm{m} $$
+
+Det är mindre än $1{,}00\\ \\mathrm{m}$, så spektrumet får plats, med liten marginal.
+
+Gula linjerna: $\\sin\\alpha = \\dfrac{589{,}0 \\cdot 10^{-9}}{1{,}6667 \\cdot 10^{-6}} = 0{,}35339$ ger $\\alpha = 20{,}6954^\\circ$, och $\\sin\\alpha = \\dfrac{589{,}6 \\cdot 10^{-9}}{1{,}6667 \\cdot 10^{-6}} = 0{,}35375$ ger $\\alpha = 20{,}7175^\\circ$.
+
+$$ x_{589{,}0} = 2{,}00 \\cdot \\tan 20{,}6954^\\circ = 0{,}75555\\ \\mathrm{m} $$
+
+$$ x_{589{,}6} = 2{,}00 \\cdot \\tan 20{,}7175^\\circ = 0{,}75644\\ \\mathrm{m} $$
+
+$$ \\Delta x = 0{,}75644 - 0{,}75555 = 0{,}00089\\ \\mathrm{m} = 0{,}89\\ \\mathrm{mm} $$
+
+Det är mer än $0{,}50\\ \\mathrm{mm}$, så båda kraven är uppfyllda.
+
+**Gittret med 1 200 linjer per millimeter:** $d = \\dfrac{1 \\cdot 10^{-3}}{1\\,200}\\ \\mathrm{m} = 8{,}3333 \\cdot 10^{-7}\\ \\mathrm{m}$.
+
+Röda änden: $\\sin\\alpha = \\dfrac{700 \\cdot 10^{-9}}{8{,}3333 \\cdot 10^{-7}} = 0{,}8400$, vilket ger $\\alpha = 57{,}140^\\circ$ och
+
+$$ x = 2{,}00 \\cdot \\tan 57{,}140^\\circ = 3{,}096\\ \\mathrm{m} $$
+
+Det är långt utanför skärmen. Även de gula linjerna, med $\\sin\\alpha = \\dfrac{589{,}0 \\cdot 10^{-9}}{8{,}3333 \\cdot 10^{-7}} = 0{,}7068$ och $\\alpha = 44{,}975^\\circ$, hamnar vid $x = 2{,}00 \\cdot \\tan 44{,}975^\\circ = 1{,}998\\ \\mathrm{m}$, utanför skärmen. Gittret ger visserligen stor delning, men det första kravet är inte uppfyllt.
+
+Rimlighet: delningen av de gula linjerna växer med antalet linjer per millimeter ($0{,}38$, $0{,}89$ och flera millimeter), medan spektrumets röda ände flyttas utåt. Det mellersta gittret är det enda som klarar båda.
+
+**Svar:** Bara gittret med $600$ linjer per millimeter uppfyller båda kraven.`,
+        },
+        {
+            level: 3,
+            question: `Två elever undersöker en gul lampa med ett gitter som har $600$ linjer per millimeter. Skärmen står $L = 1{,}00\\ \\mathrm{m}$ från gittret, vinkelrätt mot ljusets riktning, och den gula linjens första ordningens maximum hamnar $x = 0{,}378\\ \\mathrm{m}$ från centralmaximum. Tabellen visar några starka spektrallinjer.
+
+| Grundämne | Linjer (nm) |
+|---|---|
+| Väte | $434{,}0$; $486{,}1$; $656{,}3$ |
+| Natrium | $589{,}0$; $589{,}6$ |
+| Kvicksilver | $435{,}8$; $546{,}1$; $577{,}0$ |
+| Neon | $585{,}2$; $640{,}2$ |
+
+Elev A har läst att vinkeln brukar vara liten och skriver $\\sin\\alpha \\approx \\dfrac{x}{L}$. Elev B räknar ut vinkeln ur $\\tan\\alpha = \\dfrac{x}{L}$.<br>a) Vilken våglängd och vilket grundämne får var och en av eleverna?<br>b) Visa att elev A:s våglängd alltid blir för stor med faktorn $\\dfrac{1}{\\cos\\alpha}$, oberoende av gittret och skärmavståndet.<br>c) Hur långt från centralmaximum får maximum högst ligga, uttryckt i $L$, för att elev A:s metod ska ge en våglängd som är högst $1\\ \\%$ för stor?`,
+            answer: { value: 589, unit: 'nm' },
+            delsvar: [
+                { del: 'a', value: 630, unit: 'nm', etikett: 'elev A' },
+                { del: 'a', value: 589, unit: 'nm', etikett: 'elev B' },
+                { del: 'b' },
+                { del: 'c', value: 0.14, unit: '', etikett: 'största $x/L$' },
+            ],
+            solution: `Spaltavståndet är en millimeter delad med antalet linjer:
+
+$$ d = \\dfrac{1 \\cdot 10^{-3}}{600}\\ \\mathrm{m} = 1{,}6667 \\cdot 10^{-6}\\ \\mathrm{m} $$
+
+Gitterformeln med $n = 1$ ger
+
+$$ d \\cdot \\sin\\alpha = 1 \\cdot \\lambda \\quad\\Leftrightarrow\\quad \\lambda = d \\cdot \\sin\\alpha \\tag{1} $$
+
+Strålen till maximum, skärmavståndet $L$ och avståndet $x$ bildar en rätvinklig triangel med $L$ som närliggande och $x$ som motstående katet till vinkeln $\\alpha$, så det är $\\tan\\alpha$, inte $\\sin\\alpha$, som är lika med $\\dfrac{x}{L}$:
+
+$$ \\tan\\alpha = \\dfrac{x}{L} \\tag{2} $$
+
+**a)** Elev A sätter $\\dfrac{x}{L}$ i stället för $\\sin\\alpha$ i (1):
+
+$$ \\lambda_A = d \\cdot \\dfrac{x}{L} = 1{,}6667 \\cdot 10^{-6} \\cdot \\dfrac{0{,}378}{1{,}00} = 6{,}300 \\cdot 10^{-7}\\ \\mathrm{m} = 630\\ \\mathrm{nm} $$
+
+Ingen linje i tabellen ligger nära. Den närmaste är neons linje vid $640{,}2\\ \\mathrm{nm}$, $10\\ \\mathrm{nm}$ bort, och $630\\ \\mathrm{nm}$ är dessutom orangerött ljus, inte gult. Resultatet borde få elev A att misstänka ett fel.
+
+Elev B använder (2):
+
+$$ \\tan\\alpha = \\dfrac{0{,}378}{1{,}00} = 0{,}378 $$
+
+vilket ger $\\alpha = 20{,}707^\\circ$. Insättning i (1), $\\lambda = d \\cdot \\sin\\alpha$, ger
+
+$$ \\lambda_B = 1{,}6667 \\cdot 10^{-6} \\cdot \\sin 20{,}707^\\circ = 5{,}893 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 589\\ \\mathrm{nm} $$
+
+Det stämmer med natriums gula linjer vid $589{,}0$ och $589{,}6\\ \\mathrm{nm}$, som ligger för tätt för att skiljas åt i den här mätningen, och med att lampan lyser gult.
+
+**Svar:** Elev A får $630\\ \\mathrm{nm}$, som inte stämmer med något grundämne i tabellen (närmast ligger neon). Elev B får $589\\ \\mathrm{nm}$, alltså natrium.
+
+**b)** Elev A räknar med (2) insatt i stället för $\\sin\\alpha$, alltså $\\lambda_A = d \\cdot \\tan\\alpha$, medan den rätta våglängden enligt (1) är $\\lambda = d \\cdot \\sin\\alpha$. Kvoten blir
+
+$$ \\dfrac{\\lambda_A}{\\lambda} = \\dfrac{d \\cdot \\tan\\alpha}{d \\cdot \\sin\\alpha} = \\dfrac{\\tan\\alpha}{\\sin\\alpha} = \\dfrac{\\dfrac{\\sin\\alpha}{\\cos\\alpha}}{\\sin\\alpha} = \\dfrac{1}{\\cos\\alpha} $$
+
+Spaltavståndet $d$ stryks, och skärmavståndet finns inte med alls, så kvoten beror bara på vinkeln. Eftersom $\\cos\\alpha < 1$ för varje vinkel större än noll blir $\\lambda_A$ alltid för stor. Kontroll med a): $\\dfrac{1}{\\cos 20{,}707^\\circ} = 1{,}0691$ och $589{,}3 \\cdot 1{,}0691 = 630{,}0$, vilket stämmer med elev A:s värde.
+
+**Svar:** $\\dfrac{\\lambda_A}{\\lambda} = \\dfrac{\\tan\\alpha}{\\sin\\alpha} = \\dfrac{1}{\\cos\\alpha}$, där varken $d$ eller $L$ ingår.
+
+**c)** Enligt b) är felet högst $1\\ \\%$ när
+
+$$ \\dfrac{1}{\\cos\\alpha} \\le 1{,}01 $$
+
+$$ \\dfrac{1}{\\cos\\alpha} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{\\dfrac{\\cos\\alpha}{1{,}01}} \\le 1{,}01 \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{\\dfrac{\\cos\\alpha}{1{,}01}} $$
+
+$$ \\dfrac{1}{1{,}01} \\le \\cos\\alpha $$
+
+$$ \\cos\\alpha \\ge 0{,}9901 $$
+
+Cosinus minskar när vinkeln växer, så villkoret gäller för $\\alpha \\le 8{,}07^\\circ$. Enligt (2) motsvarar den vinkeln
+
+$$ \\dfrac{x}{L} = \\tan 8{,}07^\\circ = 0{,}1418 $$
+
+Med $L = 1{,}00\\ \\mathrm{m}$ får maximum alltså ligga högst cirka $14\\ \\mathrm{cm}$ från centralmaximum. I a) var $\\dfrac{x}{L} = 0{,}378$, långt över gränsen, och därför blev felet hela $7\\ \\%$.
+
+**Svar:** $x \\le 0{,}14 \\cdot L$`,
+        },
+        {
+            level: 3,
+            question: `På en spektrometer läser man av kikarens riktning på en gradskala. Skalans nollstreck ska peka rakt fram mot centralmaximum, men på skolans spektrometer har skalan glidit, och ingen vet hur mycket. Spektrometern har ett gitter med $500$ linjer per millimeter, och vinklarna går att läsa av på $0{,}1^\\circ$ när.
+
+En elev tittar på ljuset från ett urladdningsrör och ser en grön linje i första ordningen på båda sidor om centralmaximum. Hon läser av den $17{,}1^\\circ$ till höger om nollstrecket och $14{,}6^\\circ$ till vänster om nollstrecket. Till höger ser hon också en blå linje $13{,}8^\\circ$ från nollstrecket, men på vänster sida skyms den av ett stativ.
+
+| Grundämne | Linjer (nm) |
+|---|---|
+| Väte | $434{,}0$; $486{,}1$; $656{,}3$ |
+| Helium | $447{,}1$; $501{,}6$; $587{,}6$ |
+| Natrium | $589{,}0$; $589{,}6$ |
+| Kvicksilver | $435{,}8$; $546{,}1$; $577{,}0$ |
+
+a) Bestäm den gröna linjens våglängd och hur många grader skalan har glidit.<br>b) Bestäm den blå linjens våglängd och vilken gas röret innehåller.<br>c) En annan elev använde bara avläsningen till höger för den gröna linjen. Vilken våglängd fick han, och vilken slutsats om gasen hade han kunnat dra?`,
+            answer: { value: 546, unit: 'nm' },
+            delsvar: [
+                { del: 'a', value: 546, unit: 'nm', etikett: 'grön linje' },
+                { del: 'a', value: 1.25, unit: '°', etikett: 'skalans fel' },
+                { del: 'b', value: 435, unit: 'nm', etikett: 'blå linje' },
+                { del: 'c', value: 588, unit: 'nm' },
+            ],
+            solution: `Gittret ger maxima på samma vinkel $\\alpha$ åt höger och åt vänster om riktningen rakt fram. Anta att skalans nollstreck pekar vinkeln $\\beta$ till vänster om riktningen rakt fram. Linjen till höger ligger då $\\alpha$ till höger om rakt fram, alltså $\\alpha + \\beta$ från nollstrecket. Linjen till vänster ligger $\\alpha$ till vänster om rakt fram, alltså bara $\\alpha - \\beta$ från nollstrecket, eftersom nollstrecket redan pekar åt det hållet. Avläsningarna blir
+
+$$ \\begin{cases} \\alpha + \\beta = 17{,}1^\\circ & (1) \\\\ \\alpha - \\beta = 14{,}6^\\circ & (2) \\end{cases} $$
+
+(Hade nollstrecket i stället pekat åt höger hade $\\beta$ bara blivit negativt, och samma räkning hade gällt.)
+
+**a)** Vi adderar (1) och (2), så att $\\beta$ försvinner:
+
+$$ 2 \\cdot \\alpha = 17{,}1^\\circ + 14{,}6^\\circ = 31{,}7^\\circ $$
+
+$$ 2 \\cdot \\alpha \\mathbin{\\boldsymbol{/}} \\boldsymbol{2} = 31{,}7^\\circ \\mathbin{\\boldsymbol{/}} \\boldsymbol{2} $$
+
+$$ \\alpha = 15{,}85^\\circ $$
+
+Ur (1) fås skalans fel:
+
+$$ \\beta = 17{,}1^\\circ - 15{,}85^\\circ = 1{,}25^\\circ $$
+
+Spaltavståndet är
+
+$$ d = \\dfrac{1 \\cdot 10^{-3}}{500}\\ \\mathrm{m} = 2{,}0 \\cdot 10^{-6}\\ \\mathrm{m} $$
+
+och gitterformeln med $n = 1$ ger
+
+$$ d \\cdot \\sin\\alpha = n \\cdot \\lambda \\quad\\Leftrightarrow\\quad \\lambda = \\dfrac{d \\cdot \\sin\\alpha}{n} \\tag{3} $$
+
+$$ \\lambda = \\dfrac{2{,}0 \\cdot 10^{-6} \\cdot \\sin 15{,}85^\\circ}{1} = 5{,}462 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 546\\ \\mathrm{nm} $$
+
+Medelvärdet av avläsningarna på båda sidor tar alltså bort skalans fel helt, hur stort det än är.
+
+**Svar:** Den gröna linjen har våglängden $546\\ \\mathrm{nm}$, och skalan har glidit $1{,}25^\\circ$.
+
+**b)** Den blå linjen är bara avläst till höger, men nu vet vi skalans fel. Linjen ligger på vinkeln
+
+$$ \\alpha = 13{,}8^\\circ - 1{,}25^\\circ = 12{,}55^\\circ $$
+
+från riktningen rakt fram, och insättning i (3), $\\lambda = \\dfrac{d \\cdot \\sin\\alpha}{n}$, ger
+
+$$ \\lambda = \\dfrac{2{,}0 \\cdot 10^{-6} \\cdot \\sin 12{,}55^\\circ}{1} = 4{,}346 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 435\\ \\mathrm{nm} $$
+
+Hur noggrant är värdet? En avläsning på $0{,}1^\\circ$ när kan vara fel med ungefär $0{,}05^\\circ$. Vinkeln $12{,}60^\\circ$ i stället för $12{,}55^\\circ$ ger $2{,}0 \\cdot 10^{-6} \\cdot \\sin 12{,}60^\\circ = 4{,}363 \\cdot 10^{-7}\\ \\mathrm{m}$, alltså ungefär $2\\ \\mathrm{nm}$ mer. Den blå linjen kan därför vara både vätets $434{,}0\\ \\mathrm{nm}$ och kvicksilvrets $435{,}8\\ \\mathrm{nm}$. Men den gröna linjen vid $546\\ \\mathrm{nm}$ finns bara hos kvicksilver, och kvicksilver har också en blå linje vid $435{,}8\\ \\mathrm{nm}$. Ett grundämne känns igen på att alla dess linjer stämmer, och båda linjerna stämmer med kvicksilver.
+
+**Svar:** Den blå linjen har våglängden cirka $435\\ \\mathrm{nm}$, och röret innehåller kvicksilver.
+
+**c)** Den andra eleven tror att avläsningen till höger är vinkeln från riktningen rakt fram:
+
+$$ \\lambda = \\dfrac{2{,}0 \\cdot 10^{-6} \\cdot \\sin 17{,}1^\\circ}{1} = 5{,}881 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 588\\ \\mathrm{nm} $$
+
+Det ligger nära både heliums gula linje vid $587{,}6\\ \\mathrm{nm}$ och natriums vid $589{,}0\\ \\mathrm{nm}$, och han hade kunnat tro att gasen var helium eller natrium. Att linjen ser grön ut och inte gul hade kunnat varna honom. Ett fel på bara $1{,}25^\\circ$ i vinkeln ger alltså ett fel på mer än $40\\ \\mathrm{nm}$, och därför läser man av på båda sidor.
+
+**Svar:** Han fick cirka $588\\ \\mathrm{nm}$ och hade kunnat dra den felaktiga slutsatsen att gasen var helium eller natrium.`,
         },
     ],
 
@@ -88400,15 +89715,15 @@ $$ \\Delta E = E_\\infty - E_2 = 0 - (-3{,}40) = 3{,}40\\ \\mathrm{eV} $$
 
 ${makeEnergyLevels({ showValues: true, transition: { from: 4, to: 2 } })}`,
             answer: { value: 486, unit: 'nm' },
-            solution: `**Steg 1 — fotonens energi** (läs av nivåerna i diagrammet):
+            solution: `**Steg 1: fotonens energi** (läs av nivåerna i diagrammet):
 
 $$ E = E_4 - E_2 = (-0{,}85) - (-3{,}40) = 2{,}55\\ \\mathrm{eV} = 2{,}55\\cdot 1{,}602\\cdot 10^{-19} = 4{,}09\\cdot 10^{-19}\\ \\mathrm{J} $$
 
-**Steg 2 — våglängden** ur $E = hc/\\lambda$:
+**Steg 2: våglängden** ur $E = hc/\\lambda$:
 
 $$ \\lambda = \\frac{hc}{E} = \\frac{6{,}626\\cdot 10^{-34}\\cdot 2{,}998\\cdot 10^{8}}{4{,}09\\cdot 10^{-19}} = 4{,}86\\cdot 10^{-7}\\ \\mathrm{m} $$
 
-**Svar:** Våglängden är $486\\ \\mathrm{nm}$ — **blågrönt** ljus. (Detta är $\\mathrm{H}_\\beta$-linjen i Balmer-serien.)
+**Svar:** Våglängden är $486\\ \\mathrm{nm}$, **blågrönt** ljus. (Detta är $\\mathrm{H}_\\beta$-linjen i Balmer-serien.)
 
 **Generell slutsats:** Nivåskillnaden ger fotonens energi, energin ger våglängden. Glöm inte att omvandla eV till joule innan $E = hc/\\lambda$ används.`,
         },
@@ -88418,22 +89733,22 @@ $$ \\lambda = \\frac{hc}{E} = \\frac{6{,}626\\cdot 10^{-34}\\cdot 2{,}998\\cdot 
 
 ${makeEnergyLevels({ showValues: true })}`,
             answer: { value: 3, unit: '' },
-            solution: `**Steg 1 — fotonens energi.**
+            solution: `**Steg 1: fotonens energi.**
 
 $$ E = \\frac{hc}{\\lambda} = \\frac{6{,}626\\cdot 10^{-34}\\cdot 2{,}998\\cdot 10^{8}}{102{,}6\\cdot 10^{-9}} = 1{,}936\\cdot 10^{-18}\\ \\mathrm{J} = 12{,}09\\ \\mathrm{eV} $$
 
-**Steg 2 — matcha mot nivåerna.** Vilket hopp ger $12{,}09\\ \\mathrm{eV}$? Eftersom det är UV-ljus med hög energi måste det sluta i grundtillståndet $(n = 1,\\ E_1 = -13{,}6\\ \\mathrm{eV})$. Pröva $n = 3 \\to n = 1$:
+**Steg 2: matcha mot nivåerna.** Vilket hopp ger $12{,}09\\ \\mathrm{eV}$? Eftersom det är UV-ljus med hög energi måste det sluta i grundtillståndet $(n = 1,\\ E_1 = -13{,}6\\ \\mathrm{eV})$. Pröva $n = 3 \\to n = 1$:
 
 $$ E_3 - E_1 = (-1{,}51) - (-13{,}6) = 12{,}09\\ \\mathrm{eV} \\;\\checkmark $$
 
 **Svar:** Övergången skedde från $n = 3$ till $n = 1$ (en linje i Lyman-serien).
 
-**Generell slutsats:** Man räknar baklänges — fotonens energi jämförs med nivåskillnaderna tills den matchar. UV-linjer från väte tillhör Lyman-serien (slutar i $n = 1$); synliga linjer tillhör Balmer-serien (slutar i $n = 2$).`,
+**Generell slutsats:** Man räknar baklänges: fotonens energi jämförs med nivåskillnaderna tills den matchar. UV-linjer från väte tillhör Lyman-serien (slutar i $n = 1$); synliga linjer tillhör Balmer-serien (slutar i $n = 2$).`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En väteatom exciteras till $n = 4$. När den deexciteras kan den ta olika "vägar" ner. Hur många **olika våglängder** kan atomen totalt sända ut, och vilken är den **kortaste** av dem?
 
 ${makeEnergyLevels({ levels: [1, 2, 3, 4], showValues: true })}`,
@@ -88452,7 +89767,718 @@ $$ \\lambda = \\frac{hc}{E} = \\frac{6{,}626\\cdot 10^{-34}\\cdot 2{,}998\\cdot 
 
 **Svar:** Atomen kan sända ut **6 olika våglängder**, och den kortaste är ungefär $97\\ \\mathrm{nm}$ (UV, övergången $4 \\to 1$).
 
-**Generell slutsats:** Antalet möjliga linjer från nivå $n$ är antalet sätt att välja två nivåer, alltså $\\binom{n}{2}$ — här $\\binom{4}{2} = 6$. Den kortaste våglängden kommer alltid från det djupaste fallet (störst energiskillnad), den längsta från det grundaste $(4 \\to 3)$.`,
+**Generell slutsats:** Antalet möjliga linjer från nivå $n$ är antalet sätt att välja två nivåer, alltså $\\binom{n}{2}$, här $\\binom{4}{2} = 6$. Den kortaste våglängden kommer alltid från det djupaste fallet (störst energiskillnad), den längsta från det grundaste $(4 \\to 3)$.`,
+        },
+        {
+            level: 1,
+            question: `Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$. Vilken av övergångarna nedan ger en foton med synligt ljus?`,
+            choices: [
+                '$n = 4 \\to n = 1$',
+                '$n = 5 \\to n = 2$',
+                '$n = 2 \\to n = 1$',
+                '$n = 5 \\to n = 3$',
+            ],
+            correct: 1,
+            solution: `Vätets spektrallinjer delas in i serier efter vilken nivå elektronen hamnar på:
+
+- Övergångar som slutar på $n = 1$ (Lyman-serien) har stora energihopp och ger ultraviolett ljus.
+- Övergångar som slutar på $n = 2$ (Balmer-serien) ger synligt ljus.
+- Övergångar som slutar på $n = 3$ (Paschen-serien) har små energihopp och ger infrarött ljus.
+
+Bara övergången $n = 5 \\to n = 2$ slutar på $n = 2$. Vi kontrollerar med en räkning:
+
+$$ E_5 = -\\frac{13{,}6}{5^2} = -0{,}544\\ \\mathrm{eV} \\qquad E_2 = -\\frac{13{,}6}{2^2} = -3{,}40\\ \\mathrm{eV} $$
+
+$$ E = E_5 - E_2 = -0{,}544 - (-3{,}40) = 2{,}856\\ \\mathrm{eV} = 2{,}856 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 4{,}575\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ \\lambda = \\frac{h \\cdot c}{E} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{4{,}575\\ldots \\cdot 10^{-19}} = 4{,}34\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 434\\ \\mathrm{nm} $$
+
+Det är violett ljus, som ligger inom det synliga området (ungefär $380$ till $750\\ \\mathrm{nm}$).
+
+**Svar:** Övergången $n = 5 \\to n = 2$.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar energinivåerna för ett grundämne X. En elektron i ett exciterat tillstånd faller från nivå $n = 3$ direkt till grundtillståndet $n = 1$. Beräkna frekvensen hos den foton som sänds ut. Ange svaret i Hz.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 242" width="482" height="354" role="img" aria-label="Energinivådiagram för grundämnet X med fyra nivåer: n = 1 vid −8,60 eV, n = 2 vid −5,30 eV, n = 3 vid −3,50 eV och n = 4 vid −2,20 eV. Jonisationsgränsen ligger vid 0 eV." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="70" y1="234" x2="70" y2="26" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="66,26 70,17 74,26" fill="#0f1620"/><text x="62" y="27" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">E</tspan> (eV)</text><line x1="78" y1="40" x2="246" y2="40" stroke="#5d6470" stroke-width="1.2" stroke-dasharray="5 4"/><text x="254" y="44.5" font-size="13" fill="#5d6470">0</text><text x="246" y="34" text-anchor="end" font-size="12" fill="#5d6470">jonisationsgräns</text><line x1="78" y1="212.0" x2="246" y2="212.0" stroke="#0f1620" stroke-width="1.8"/><text x="62" y="216.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">n</tspan> = 1</text><text x="254" y="216.5" font-size="13" fill="#0f1620">−8,60</text><line x1="78" y1="146.0" x2="246" y2="146.0" stroke="#0f1620" stroke-width="1.8"/><text x="62" y="150.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">n</tspan> = 2</text><text x="254" y="150.5" font-size="13" fill="#0f1620">−5,30</text><line x1="78" y1="110.0" x2="246" y2="110.0" stroke="#0f1620" stroke-width="1.8"/><text x="62" y="114.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">n</tspan> = 3</text><text x="254" y="114.5" font-size="13" fill="#0f1620">−3,50</text><line x1="78" y1="84.0" x2="246" y2="84.0" stroke="#0f1620" stroke-width="1.8"/><text x="62" y="88.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">n</tspan> = 4</text><text x="254" y="88.5" font-size="13" fill="#0f1620">−2,20</text></svg>`,
+            answer: { value: 1.23e15, unit: 'Hz', tol: 0.02 },
+            solution: `Fotonens energi är lika med skillnaden mellan nivåerna:
+
+$$ h \\cdot f = E_n - E_m \\quad\\Leftrightarrow\\quad f = \\frac{E_n - E_m}{h} $$
+
+Vi läser av nivåerna i diagrammet och omvandlar energiskillnaden till joule, eftersom Plancks konstant har enheten Js.
+
+$$
+\\left[ \\begin{array}{l}
+E_3 = -3{,}50\\ \\mathrm{eV} \\\\
+E_1 = -8{,}60\\ \\mathrm{eV} \\\\
+E_3 - E_1 = -3{,}50 - (-8{,}60) = 5{,}10\\ \\mathrm{eV} \\\\
+E_3 - E_1 = 5{,}10 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 8{,}1702 \\cdot 10^{-19}\\ \\mathrm{J} \\\\
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js}
+\\end{array} \\right]
+$$
+
+$$ f = \\frac{8{,}1702 \\cdot 10^{-19}}{6{,}626 \\cdot 10^{-34}} = 1{,}233\\ldots \\cdot 10^{15}\\ \\mathrm{Hz} \\approx 1{,}23 \\cdot 10^{15}\\ \\mathrm{Hz} $$
+
+**Svar:** Frekvensen är $1{,}23 \\cdot 10^{15}\\ \\mathrm{Hz}$.`,
+        },
+        {
+            level: 1,
+            question: `En elektron i en väteatom har energin $E_n = -1{,}51\\ \\mathrm{eV}$. Vilken energinivå $n$ befinner sig elektronen på? Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.`,
+            answer: { value: 3, unit: '', tol: 0.001 },
+            solution: `Vi löser ut $n$ ur formeln för väteatomens energinivåer:
+
+$$ E_n = -\\frac{13{,}6}{n^2} \\quad\\Leftrightarrow\\quad n^2 = -\\frac{13{,}6}{E_n} \\quad\\Leftrightarrow\\quad n = \\sqrt{-\\frac{13{,}6}{E_n}} $$
+
+Insättning av $E_n = -1{,}51\\ \\mathrm{eV}$ ger
+
+$$ n = \\sqrt{-\\frac{13{,}6}{-1{,}51}} = \\sqrt{9{,}006\\ldots} = 3{,}001\\ldots \\approx 3 $$
+
+Energinivåerna har heltalsnummer, så elektronen ligger på nivå 3. Det är atomens andra exciterade tillstånd.
+
+**Svar:** Elektronen befinner sig på nivå $n = 3$.`,
+        },
+        {
+            level: 1,
+            question: `Vätgas i ett urladdningsrör sänder bland annat ut violett ljus med våglängden $\\lambda = 434\\ \\mathrm{nm}$. Hur stor energi har en foton i det ljuset? Ange svaret i eV.`,
+            answer: { value: 2.86, unit: 'eV', tol: 0.02 },
+            solution: `Fotonens energi ges av
+
+$$ E = \\frac{h \\cdot c}{\\lambda} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+\\lambda = 434\\ \\mathrm{nm} = 434 \\cdot 10^{-9}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ E = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{434 \\cdot 10^{-9}} = 4{,}577\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+Vi omvandlar till elektronvolt genom att dividera med $1{,}602 \\cdot 10^{-19}$:
+
+$$ E = \\frac{4{,}577\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 2{,}857\\ldots\\ \\mathrm{eV} \\approx 2{,}86\\ \\mathrm{eV} $$
+
+**Svar:** Fotonen har energin $2{,}86\\ \\mathrm{eV}$.`,
+        },
+        {
+            level: 2,
+            question: `En väteatom befinner sig i sitt första exciterade tillstånd, $n = 2$. Den absorberar en foton med våglängden $\\lambda = 410\\ \\mathrm{nm}$. Till vilken energinivå $n$ exciteras elektronen? Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.`,
+            answer: { value: 6, unit: '', tol: 0.001 },
+            solution: `När atomen absorberar fotonen ökar elektronens energi med exakt fotonens energi. Elektronen hamnar då på en nivå med energin $E_n = E_2 + E$, där $E$ är fotonens energi.
+
+**Fotonens energi.**
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+\\lambda = 410\\ \\mathrm{nm} = 410 \\cdot 10^{-9}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ E = \\frac{h \\cdot c}{\\lambda} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{410 \\cdot 10^{-9}} = 4{,}845\\ldots \\cdot 10^{-19}\\ \\mathrm{J} = \\frac{4{,}845\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 3{,}024\\ldots\\ \\mathrm{eV} $$
+
+**Den nya nivåns energi.** Nivå 2 har energin $E_2 = -\\dfrac{13{,}6}{2^2} = -3{,}40\\ \\mathrm{eV}$.
+
+$$ E_n = E_2 + E = -3{,}40 + 3{,}024\\ldots = -0{,}3756\\ldots\\ \\mathrm{eV} $$
+
+**Nivåns nummer.** Vi löser ut $n$ ur $E_n = -\\dfrac{13{,}6}{n^2}$:
+
+$$ n = \\sqrt{-\\frac{13{,}6}{E_n}} = \\sqrt{\\frac{13{,}6}{0{,}3756\\ldots}} = \\sqrt{36{,}2\\ldots} = 6{,}01\\ldots \\approx 6 $$
+
+Svaret ligger mycket nära ett heltal, vilket är rimligt: en foton absorberas bara om dess energi passar exakt till ett hopp mellan två nivåer.
+
+**Svar:** Elektronen exciteras till nivå $n = 6$.`,
+        },
+        {
+            level: 2,
+            question: `Vätgas i grundtillståndet bestrålas med elektroner som alla har rörelseenergin $12{,}5\\ \\mathrm{eV}$. När en elektron krockar med en väteatom kan den lämna ifrån sig en del av sin rörelseenergi och excitera atomen.
+
+${makeEnergyLevels({ levels: [1, 2, 3, 4], showValues: true })}
+
+a) Vilken är den högsta energinivå $n$ som atomerna kan exciteras till?<br>b) Hur många olika spektrallinjer kan gasen sedan sända ut?`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: 'högsta nivå $n =$', tol: 0.001 },
+                { del: 'b', value: 3, unit: 'linjer', etikett: 'antal linjer', tol: 0.001 },
+            ],
+            solution: `**a)** En elektron som krockar med en atom kan, till skillnad från en foton, lämna ifrån sig bara en del av sin energi och behålla resten som rörelseenergi. Atomen kan därför exciteras till varje nivå vars avstånd till grundtillståndet är högst $12{,}5\\ \\mathrm{eV}$.
+
+Vi beräknar hur mycket energi som krävs för att lyfta elektronen från $n = 1$ till de första nivåerna:
+
+$$ E_2 - E_1 = -3{,}40 - (-13{,}6) = 10{,}2\\ \\mathrm{eV} \\qquad \\text{räcker} $$
+
+$$ E_3 - E_1 = -1{,}51 - (-13{,}6) = 12{,}09\\ \\mathrm{eV} \\qquad \\text{räcker} $$
+
+$$ E_4 - E_1 = -0{,}85 - (-13{,}6) = 12{,}75\\ \\mathrm{eV} \\qquad \\text{räcker inte} $$
+
+Nivå 4 kräver mer än $12{,}5\\ \\mathrm{eV}$, och de högre nivåerna kräver ännu mer.
+
+**Svar:** Atomerna kan exciteras högst till nivå $n = 3$.
+
+**b)** En atom på nivå 3 kan falla tillbaka antingen direkt till nivå 1 eller via nivå 2. Atomer som exciterats till nivå 2 faller från 2 till 1. De möjliga övergångarna är
+
+$$ 3 \\to 1, \\qquad 3 \\to 2, \\qquad 2 \\to 1 $$
+
+De har olika energi och ger därför tre olika våglängder: två i ultraviolett ($3 \\to 1$ och $2 \\to 1$) och den röda linjen $3 \\to 2$ i synligt ljus.
+
+**Svar:** Gasen kan sända ut 3 olika spektrallinjer.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar energinivåerna för ett grundämne Y. Atomerna exciteras till nivå $n = 4$ och faller sedan tillbaka till grundtillståndet, direkt eller i flera steg. Synligt ljus har våglängder mellan ungefär $380$ och $750\\ \\mathrm{nm}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 254" width="482" height="371" role="img" aria-label="Energinivådiagram för grundämnet Y med fyra nivåer: n = 1 vid −9,20 eV, n = 2 vid −6,10 eV, n = 3 vid −4,30 eV och n = 4 vid −2,40 eV. Jonisationsgränsen ligger vid 0 eV." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="70" y1="246" x2="70" y2="26" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="66,26 70,17 74,26" fill="#0f1620"/><text x="62" y="27" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">E</tspan> (eV)</text><line x1="78" y1="40" x2="246" y2="40" stroke="#5d6470" stroke-width="1.2" stroke-dasharray="5 4"/><text x="254" y="44.5" font-size="13" fill="#5d6470">0</text><text x="246" y="34" text-anchor="end" font-size="12" fill="#5d6470">jonisationsgräns</text><line x1="78" y1="224.0" x2="246" y2="224.0" stroke="#0f1620" stroke-width="1.8"/><text x="62" y="228.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">n</tspan> = 1</text><text x="254" y="228.5" font-size="13" fill="#0f1620">−9,20</text><line x1="78" y1="162.0" x2="246" y2="162.0" stroke="#0f1620" stroke-width="1.8"/><text x="62" y="166.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">n</tspan> = 2</text><text x="254" y="166.5" font-size="13" fill="#0f1620">−6,10</text><line x1="78" y1="126.0" x2="246" y2="126.0" stroke="#0f1620" stroke-width="1.8"/><text x="62" y="130.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">n</tspan> = 3</text><text x="254" y="130.5" font-size="13" fill="#0f1620">−4,30</text><line x1="78" y1="88.0" x2="246" y2="88.0" stroke="#0f1620" stroke-width="1.8"/><text x="62" y="92.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">n</tspan> = 4</text><text x="254" y="92.5" font-size="13" fill="#0f1620">−2,40</text></svg>
+
+a) Hur många av de utsända spektrallinjerna ligger i det synliga området?<br>b) Vilken våglängd har den synliga linje som har längst våglängd? Ange svaret i nm.`,
+            answer: { value: 689, unit: 'nm' },
+            delsvar: [
+                { del: 'a', value: 3, unit: 'linjer', etikett: 'antal synliga linjer', tol: 0.001 },
+                { del: 'b', value: 689, unit: 'nm', etikett: '$\\lambda =$', tol: 0.01 },
+            ],
+            solution: `**a)** Från nivå 4 är sex övergångar neråt möjliga: $4 \\to 3$, $4 \\to 2$, $4 \\to 1$, $3 \\to 2$, $3 \\to 1$ och $2 \\to 1$. För varje övergång beräknar vi fotonens energi $E = E_n - E_m$ och sedan våglängden
+
+$$ \\lambda = \\frac{h \\cdot c}{E} $$
+
+med $h \\cdot c = 6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8} = 1{,}9864\\ldots \\cdot 10^{-25}\\ \\mathrm{Jm}$. Energin omvandlas till joule genom multiplikation med $1{,}602 \\cdot 10^{-19}$.
+
+| Övergång | $E_n - E_m$ (eV) | $E$ (J) | $\\lambda$ (nm) |
+|---|---|---|---|
+| $2 \\to 1$ | $-6{,}10 - (-9{,}20) = 3{,}10$ | $4{,}966 \\cdot 10^{-19}$ | $400$ |
+| $3 \\to 1$ | $-4{,}30 - (-9{,}20) = 4{,}90$ | $7{,}850 \\cdot 10^{-19}$ | $253$ |
+| $4 \\to 1$ | $-2{,}40 - (-9{,}20) = 6{,}80$ | $1{,}089 \\cdot 10^{-18}$ | $182$ |
+| $3 \\to 2$ | $-4{,}30 - (-6{,}10) = 1{,}80$ | $2{,}884 \\cdot 10^{-19}$ | $689$ |
+| $4 \\to 2$ | $-2{,}40 - (-6{,}10) = 3{,}70$ | $5{,}927 \\cdot 10^{-19}$ | $335$ |
+| $4 \\to 3$ | $-2{,}40 - (-4{,}30) = 1{,}90$ | $3{,}044 \\cdot 10^{-19}$ | $653$ |
+
+Som exempel räknas den första raden ut så här:
+
+$$ \\lambda = \\frac{1{,}9864\\ldots \\cdot 10^{-25}}{3{,}10 \\cdot 1{,}602 \\cdot 10^{-19}} = 3{,}99\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 400\\ \\mathrm{nm} $$
+
+Linjerna $400\\ \\mathrm{nm}$, $653\\ \\mathrm{nm}$ och $689\\ \\mathrm{nm}$ ligger mellan $380$ och $750\\ \\mathrm{nm}$. De övriga tre ligger i ultraviolett.
+
+**Svar:** Tre av linjerna är synliga.
+
+**b)** Längst våglängd har den synliga linje som har minst energi. Av de tre synliga linjerna har $3 \\to 2$ minst energi, $1{,}80\\ \\mathrm{eV}$:
+
+$$ \\lambda = \\frac{1{,}9864\\ldots \\cdot 10^{-25}}{1{,}80 \\cdot 1{,}602 \\cdot 10^{-19}} = 6{,}888\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 689\\ \\mathrm{nm} $$
+
+Det minsta steget i diagrammet ger här inte den längsta våglängden: $4 \\to 3$ har energin $1{,}90\\ \\mathrm{eV}$, alltså mer än $3 \\to 2$. Därför är det $3 \\to 2$ som ger den längsta våglängden. Det är rött ljus.
+
+**Svar:** Våglängden är $689\\ \\mathrm{nm}$.`,
+        },
+        {
+            level: 2,
+            question: `Paschen-serien är de linjer i vätets spektrum som uppstår när elektronen faller ned till nivå $n = 3$ från en högre nivå. Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.<br>a) Beräkna den längsta våglängden i Paschen-serien.<br>b) Beräkna den kortaste våglängd som en linje i Paschen-serien kan ha.<br>c) Visa att hela serien ligger i det infraröda området (våglängder över ungefär $750\\ \\mathrm{nm}$).<br>Ange våglängderna i nm.`,
+            answer: { value: 1880, unit: 'nm' },
+            delsvar: [
+                { del: 'a', value: 1880, unit: 'nm', etikett: 'längsta $\\lambda$', tol: 0.01 },
+                { del: 'b', value: 821, unit: 'nm', etikett: 'kortaste $\\lambda$', tol: 0.01 },
+                { del: 'c' },
+            ],
+            solution: `Våglängden ges av fotonens energi:
+
+$$ \\frac{h \\cdot c}{\\lambda} = E_n - E_3 \\quad\\Leftrightarrow\\quad \\lambda = \\frac{h \\cdot c}{E_n - E_3} $$
+
+Nivå 3 har energin $E_3 = -\\dfrac{13{,}6}{3^2} = -1{,}511\\ldots\\ \\mathrm{eV}$, och $h \\cdot c = 6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8} = 1{,}9864\\ldots \\cdot 10^{-25}\\ \\mathrm{Jm}$.
+
+**a)** Längst våglängd har den linje som har minst energi, alltså det minsta hoppet. Det är hoppet från den närmaste nivån ovanför, $n = 4$, med $E_4 = -\\dfrac{13{,}6}{4^2} = -0{,}85\\ \\mathrm{eV}$.
+
+$$ E_4 - E_3 = -0{,}85 - (-1{,}511\\ldots) = 0{,}6611\\ldots\\ \\mathrm{eV} $$
+
+$$ E_4 - E_3 = 0{,}6611\\ldots \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 1{,}059\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ \\lambda = \\frac{1{,}9864\\ldots \\cdot 10^{-25}}{1{,}059\\ldots \\cdot 10^{-19}} = 1{,}875\\ldots \\cdot 10^{-6}\\ \\mathrm{m} \\approx 1{,}88 \\cdot 10^{3}\\ \\mathrm{nm} $$
+
+**Svar:** Den längsta våglängden är $1{,}88 \\cdot 10^{3}\\ \\mathrm{nm}$.
+
+**b)** Ju högre nivå elektronen kommer från, desto större blir hoppet och desto kortare våglängden. Den högsta tänkbara startpunkten är jonisationsgränsen, $E = 0$, som nivåerna närmar sig när $n$ blir mycket stort. Det största möjliga hoppet är därför
+
+$$ 0 - E_3 = 1{,}511\\ldots\\ \\mathrm{eV} = 1{,}511\\ldots \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 2{,}420\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ \\lambda = \\frac{1{,}9864\\ldots \\cdot 10^{-25}}{2{,}420\\ldots \\cdot 10^{-19}} = 8{,}205\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 821\\ \\mathrm{nm} $$
+
+**Svar:** Ingen linje i serien kan ha kortare våglängd än $821\\ \\mathrm{nm}$.
+
+**c)** Alla linjer i Paschen-serien har våglängder mellan den kortaste, $821\\ \\mathrm{nm}$, och den längsta, $1{,}88 \\cdot 10^{3}\\ \\mathrm{nm}$. Även den kortaste är längre än $750\\ \\mathrm{nm}$.
+
+**Svar:** Hela serien ligger över $750\\ \\mathrm{nm}$ och alltså i det infraröda området.`,
+        },
+        {
+            level: 2,
+            question: `Väte i grundtillståndet bestrålas med ultraviolett ljus av fyra olika våglängder. Vilken av våglängderna kan absorberas av gasen? Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.`,
+            choices: [
+                '$656\\ \\mathrm{nm}$',
+                '$110\\ \\mathrm{nm}$',
+                '$97{,}3\\ \\mathrm{nm}$',
+                '$486\\ \\mathrm{nm}$',
+            ],
+            correct: 2,
+            solution: `Atomerna ligger i grundtillståndet $n = 1$ med $E_1 = -13{,}6\\ \\mathrm{eV}$. En foton absorberas bara om dess energi exakt räcker till ett hopp från $n = 1$ till en annan nivå, alltså om $E_1 + E$ är en av energinivåerna.
+
+Vi beräknar fotonenergin för varje våglängd med $E = \\dfrac{h \\cdot c}{\\lambda}$, där $h \\cdot c = 1{,}9864\\ldots \\cdot 10^{-25}\\ \\mathrm{Jm}$, och omvandlar till eV.
+
+$$ \\lambda = 656\\ \\mathrm{nm}: \\quad E = \\frac{1{,}9864\\ldots \\cdot 10^{-25}}{656 \\cdot 10^{-9} \\cdot 1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 1{,}89\\ \\mathrm{eV} $$
+
+$$ \\lambda = 486\\ \\mathrm{nm}: \\quad E = 2{,}55\\ \\mathrm{eV} $$
+
+De två synliga våglängderna har alldeles för lite energi. Det minsta hoppet från grundtillståndet är $E_2 - E_1 = 10{,}2\\ \\mathrm{eV}$. (Linjerna $656\\ \\mathrm{nm}$ och $486\\ \\mathrm{nm}$ kan bara absorberas av atomer som redan ligger på $n = 2$.)
+
+$$ \\lambda = 110\\ \\mathrm{nm}: \\quad E = 11{,}27\\ \\mathrm{eV}, \\qquad E_1 + E = -13{,}6 + 11{,}27 = -2{,}33\\ \\mathrm{eV} $$
+
+Det är ingen energinivå: $E_2 = -3{,}40\\ \\mathrm{eV}$ och $E_3 = -1{,}51\\ \\mathrm{eV}$.
+
+$$ \\lambda = 97{,}3\\ \\mathrm{nm}: \\quad E = 12{,}74\\ \\mathrm{eV}, \\qquad E_1 + E = -13{,}6 + 12{,}74 = -0{,}86\\ \\mathrm{eV} $$
+
+Det stämmer med $E_4 = -\\dfrac{13{,}6}{4^2} = -0{,}85\\ \\mathrm{eV}$ inom avrundningen. Fotonen lyfter elektronen från $n = 1$ till $n = 4$.
+
+**Svar:** Bara $97{,}3\\ \\mathrm{nm}$ kan absorberas.`,
+        },
+        {
+            level: 3,
+            question: `Ljuset från ett vätgasrör får passera ett gitter vars antal ritsar per millimeter är okänt. Den röda linjen, som är den linje i Balmer-serien som har längst våglängd, syns i första ordningen under vinkeln $19{,}0^\\circ$ mot centralmaximum. En blågrön linje syns i första ordningen under vinkeln $14{,}0^\\circ$. Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.<br>a) Hur många ritsar per millimeter har gittret?<br>b) Vilken övergång i väteatomen ger den blågröna linjen?`,
+            answer: { value: 496, unit: 'ritsar/mm' },
+            delsvar: [
+                { del: 'a', value: 496, unit: 'ritsar/mm', etikett: 'antal ritsar per mm', tol: 0.02 },
+                { del: 'b', value: 4, unit: '', etikett: 'från nivå $n =$', tol: 0.001 },
+                { del: 'b', value: 2, unit: '', etikett: 'till nivå $n =$', tol: 0.001 },
+            ],
+            solution: `Gitterkonstanten $d$ är okänd, så vinkeln för den blågröna linjen räcker inte ensam. Den röda linjen har däremot en våglängd som vi kan räkna ut ur energinivåerna. Den ger gitterkonstanten, och gitterkonstanten ger sedan den blågröna linjens våglängd.
+
+**a)** Balmer-serien är övergångarna som slutar på $n = 2$. Längst våglängd har det minsta hoppet, alltså $3 \\to 2$.
+
+$$ E_3 - E_2 = -\\frac{13{,}6}{3^2} - \\left(-\\frac{13{,}6}{2^2}\\right) = -1{,}511\\ldots + 3{,}40 = 1{,}888\\ldots\\ \\mathrm{eV} $$
+
+$$ E_3 - E_2 = 1{,}888\\ldots \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 3{,}026 \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ \\lambda_\\text{röd} = \\frac{h \\cdot c}{E_3 - E_2} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{3{,}026 \\cdot 10^{-19}} = 6{,}564\\ldots \\cdot 10^{-7}\\ \\mathrm{m} $$
+
+Gitterformeln för första ordningen är
+
+$$ d \\cdot \\sin \\alpha = \\lambda \\tag{1} $$
+
+och ger
+
+$$ d = \\frac{\\lambda_\\text{röd}}{\\sin 19{,}0^\\circ} = \\frac{6{,}564\\ldots \\cdot 10^{-7}}{0{,}3255\\ldots} = 2{,}016\\ldots \\cdot 10^{-6}\\ \\mathrm{m} = 2{,}016\\ldots \\cdot 10^{-3}\\ \\mathrm{mm} $$
+
+Antalet ritsar per millimeter är
+
+$$ \\frac{1}{d} = \\frac{1}{2{,}016\\ldots \\cdot 10^{-3}\\ \\mathrm{mm}} = 495{,}9\\ldots\\ \\mathrm{ritsar/mm} \\approx 496\\ \\mathrm{ritsar/mm} $$
+
+**Svar:** Gittret har $496$ ritsar per millimeter.
+
+**b)** Ekvation (1), $d \\cdot \\sin \\alpha = \\lambda$, ger den blågröna linjens våglängd:
+
+$$ \\lambda = 2{,}016\\ldots \\cdot 10^{-6} \\cdot \\sin 14{,}0^\\circ = 4{,}878\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 488\\ \\mathrm{nm} $$
+
+Fotonens energi blir
+
+$$ E = \\frac{h \\cdot c}{\\lambda} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{4{,}878\\ldots \\cdot 10^{-7}} = 4{,}072\\ldots \\cdot 10^{-19}\\ \\mathrm{J} = 2{,}541\\ldots\\ \\mathrm{eV} $$
+
+Linjen är synlig, så den hör till Balmer-serien och slutar på $n = 2$. Startnivåns energi är då
+
+$$ E_n = E_2 + E = -3{,}40 + 2{,}541\\ldots = -0{,}858\\ldots\\ \\mathrm{eV} $$
+
+och nivåns nummer blir
+
+$$ n = \\sqrt{-\\frac{13{,}6}{E_n}} = \\sqrt{\\frac{13{,}6}{0{,}858\\ldots}} = \\sqrt{15{,}8\\ldots} = 3{,}98\\ldots \\approx 4 $$
+
+Rimlighet: nästa linje i serien, $5 \\to 2$, har våglängden $434\\ \\mathrm{nm}$ och skulle synas under $12{,}4^\\circ$. Vinkeln $14{,}0^\\circ$ kan alltså bara höra till $4 \\to 2$, och avvikelsen från heltalet beror på avrundningen i de uppmätta vinklarna.
+
+**Svar:** Den blågröna linjen kommer från övergången $n = 4 \\to n = 2$.`,
+        },
+        {
+            level: 3,
+            question: `Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.<br>a) Visa att våglängden $\\lambda$ för en övergång från nivå $n$ till en lägre nivå $m$ kan skrivas $\\dfrac{1}{\\lambda} = R \\left( \\dfrac{1}{m^2} - \\dfrac{1}{n^2} \\right)$, och bestäm konstanten $R$. Ange $R$ i enheten 1/m.<br>b) Använd sambandet för att visa att ingen linje i Balmer-serien har kortare våglängd än en viss gränsvåglängd, och beräkna den i nm.`,
+            answer: { value: 1.10e7, unit: '1/m' },
+            delsvar: [
+                { del: 'a', value: 1.10e7, unit: '1/m', etikett: '$R =$', tol: 0.01 },
+                { del: 'b', value: 365, unit: 'nm', etikett: 'gränsvåglängd', tol: 0.01 },
+            ],
+            solution: `**a)** Fotonens energi är skillnaden mellan nivåerna:
+
+$$ \\frac{h \\cdot c}{\\lambda} = E_n - E_m $$
+
+Vi sätter in uttrycket för energinivåerna, där $E_0 = 13{,}6\\ \\mathrm{eV}$ är jonisationsenergin från grundtillståndet:
+
+$$ \\frac{h \\cdot c}{\\lambda} = -\\frac{E_0}{n^2} - \\left(-\\frac{E_0}{m^2}\\right) = E_0 \\left( \\frac{1}{m^2} - \\frac{1}{n^2} \\right) $$
+
+Division av båda leden med $h \\cdot c$ ger
+
+$$ \\frac{1}{\\lambda} = \\frac{E_0}{h \\cdot c} \\left( \\frac{1}{m^2} - \\frac{1}{n^2} \\right) $$
+
+Sambandet har alltså den sökta formen, med $R = \\dfrac{E_0}{h \\cdot c}$. Eftersom $n > m$ är parentesen positiv, som den ska.
+
+$$
+\\left[ \\begin{array}{l}
+E_0 = 13{,}6\\ \\mathrm{eV} \\\\
+E_0 = 13{,}6 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 2{,}178\\ldots \\cdot 10^{-18}\\ \\mathrm{J} \\\\
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ R = \\frac{2{,}178\\ldots \\cdot 10^{-18}}{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}} = 1{,}096\\ldots \\cdot 10^{7}\\ \\mathrm{m^{-1}} \\approx 1{,}10 \\cdot 10^{7}\\ \\mathrm{m^{-1}} $$
+
+Enheten blir J/(Js · m/s) = 1/m, som den ska för $\\dfrac{1}{\\lambda}$.
+
+**Svar:** Sambandet gäller med $R = \\dfrac{13{,}6\\ \\mathrm{eV}}{h \\cdot c} \\approx 1{,}10 \\cdot 10^{7}\\ \\mathrm{m^{-1}}$.
+
+**b)** I Balmer-serien är $m = 2$ och $n = 3, 4, 5, \\ldots$, så
+
+$$ \\frac{1}{\\lambda} = R \\left( \\frac{1}{4} - \\frac{1}{n^2} \\right) $$
+
+Termen $\\dfrac{1}{n^2}$ är positiv och minskar mot noll när $n$ växer. Parentesen är därför alltid mindre än $\\dfrac{1}{4}$ men kommer godtyckligt nära. Det ger
+
+$$ \\frac{1}{\\lambda} < \\frac{R}{4} \\quad\\Leftrightarrow\\quad \\lambda > \\frac{4}{R} $$
+
+Ingen linje kan alltså ha kortare våglängd än
+
+$$ \\lambda_\\text{gräns} = \\frac{4}{R} = \\frac{4}{1{,}096\\ldots \\cdot 10^{7}} = 3{,}647\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 365\\ \\mathrm{nm} $$
+
+Linjerna packas allt tätare mot denna gräns. Gränsen motsvarar ett hopp från jonisationsgränsen till $n = 2$, alltså fotonenergin $3{,}40\\ \\mathrm{eV}$, vilket stämmer med att $\\dfrac{1{,}9864 \\cdot 10^{-25}}{3{,}40 \\cdot 1{,}602 \\cdot 10^{-19}} \\approx 365\\ \\mathrm{nm}$.
+
+**Svar:** Alla linjer i Balmer-serien har längre våglängd än $365\\ \\mathrm{nm}$.`,
+        },
+        {
+            level: 3,
+            question: `En fri väteatom är i vila och befinner sig på nivå $n = 2$. Den faller till grundtillståndet och sänder ut en foton. Atomens massa är $m = 1{,}674 \\cdot 10^{-27}\\ \\mathrm{kg}$, och väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.<br>a) Med vilken fart rör sig atomen efter att fotonen sänts ut? Ange svaret i m/s.<br>b) Formeln $h \\cdot f = E_n - E_m$ förutsätter att hela energiskillnaden går till fotonen. Bestäm hur stor andel av energiskillnaden som i stället blir atomens rörelseenergi, och kommentera hur väl formeln gäller.`,
+            answer: { value: 3.26, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 3.26, unit: 'm/s', etikett: '$v =$', tol: 0.02 },
+                { del: 'b', value: 5.4e-9, unit: '', etikett: 'andel', tol: 0.03 },
+            ],
+            solution: `**a)** Atomen är i vila före utsändningen, så den totala rörelsemängden är noll. Rörelsemängden bevaras, och efteråt måste atomen och fotonen därför ha lika stora rörelsemängder i motsatta riktningar:
+
+$$ m \\cdot v = p_\\text{foton} \\tag{1} $$
+
+Fotonens rörelsemängd är $p = \\dfrac{h}{\\lambda} = \\dfrac{h \\cdot f}{c} = \\dfrac{E}{c}$. Energin är, med god noggrannhet, skillnaden mellan nivåerna:
+
+$$ E = E_2 - E_1 = -\\frac{13{,}6}{2^2} - \\left(-\\frac{13{,}6}{1^2}\\right) = -3{,}40 + 13{,}6 = 10{,}2\\ \\mathrm{eV} $$
+
+$$ E = 10{,}2 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 1{,}634\\ldots \\cdot 10^{-18}\\ \\mathrm{J} $$
+
+$$ p_\\text{foton} = \\frac{E}{c} = \\frac{1{,}634\\ldots \\cdot 10^{-18}}{2{,}998 \\cdot 10^{8}} = 5{,}450\\ldots \\cdot 10^{-27}\\ \\mathrm{kg \\cdot m/s} $$
+
+Ekvation (1), $m \\cdot v = p_\\text{foton}$, ger
+
+$$ v = \\frac{p_\\text{foton}}{m} = \\frac{5{,}450\\ldots \\cdot 10^{-27}}{1{,}674 \\cdot 10^{-27}} = 3{,}255\\ldots\\ \\mathrm{m/s} \\approx 3{,}26\\ \\mathrm{m/s} $$
+
+Atomen får en rekyl åt motsatt håll mot fotonen, ungefär som en kanon som skjuter.
+
+**Svar:** Atomen rör sig med farten $3{,}26\\ \\mathrm{m/s}$.
+
+**b)** Atomens rörelseenergi blir
+
+$$ E_\\mathrm{k} = \\frac{m \\cdot v^2}{2} = \\frac{1{,}674 \\cdot 10^{-27} \\cdot (3{,}255\\ldots)^2}{2} = 8{,}873\\ldots \\cdot 10^{-27}\\ \\mathrm{J} $$
+
+Andelen av energiskillnaden är
+
+$$ \\frac{E_\\mathrm{k}}{E} = \\frac{8{,}873\\ldots \\cdot 10^{-27}}{1{,}634\\ldots \\cdot 10^{-18}} = 5{,}43\\ldots \\cdot 10^{-9} \\approx 5{,}4 \\cdot 10^{-9} $$
+
+Fotonens energi blir alltså mindre än nivåskillnaden, men bara med ungefär fem miljarddelar. Det påverkar inte någon av de värdesiffror vi räknar med, så antagandet att fotonen får hela energin är mycket bra. Det är också därför det inte gjorde något att vi använde hela $10{,}2\\ \\mathrm{eV}$ i a).
+
+**Svar:** Andelen är ungefär $5{,}4 \\cdot 10^{-9}$, så formeln $h \\cdot f = E_n - E_m$ gäller med mycket god noggrannhet.`,
+        },
+        {
+            level: 3,
+            question: `Joniserat helium, $\\mathrm{He}^{+}$, har bara en elektron kvar, precis som väte. Kärnan har dubbelt så stor laddning, och energinivåerna blir $E_n \\approx -\\dfrac{54{,}4}{n^2}\\ \\mathrm{eV}$. För väte gäller $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.<br>a) Visa att varje spektrallinje hos väte också finns i spektrumet från $\\mathrm{He}^{+}$.<br>b) Vilken övergång i $\\mathrm{He}^{+}$ ger samma våglängd som vätets röda linje, $3 \\to 2$?<br>c) Beräkna våglängden för övergången $4 \\to 3$ i $\\mathrm{He}^{+}$ i nm, och visa att den linjen inte finns i vätets spektrum.`,
+            answer: { value: 469, unit: 'nm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 6, unit: '', etikett: 'från nivå $n =$', tol: 0.001 },
+                { del: 'b', value: 4, unit: '', etikett: 'till nivå $n =$', tol: 0.001 },
+                { del: 'c', value: 469, unit: 'nm', etikett: '$\\lambda =$', tol: 0.01 },
+            ],
+            solution: `Vi skriver energinivåerna med samma konstant: $54{,}4 = 4 \\cdot 13{,}6$, så för $\\mathrm{He}^{+}$ gäller
+
+$$ E_n^{\\mathrm{He}} = -\\frac{4 \\cdot 13{,}6}{n^2} = -\\frac{13{,}6}{(n/2)^2} \\tag{1} $$
+
+**a)** Ekvation (1) visar att nivå $n$ i $\\mathrm{He}^{+}$ har samma energi som nivå $\\dfrac{n}{2}$ i väte, när $\\dfrac{n}{2}$ är ett heltal. Nivå 2 i $\\mathrm{He}^{+}$ har alltså samma energi som nivå 1 i väte, nivå 4 som nivå 2, nivå 6 som nivå 3 och så vidare:
+
+$$ E_{2k}^{\\mathrm{He}} = -\\frac{54{,}4}{(2k)^2} = -\\frac{54{,}4}{4k^2} = -\\frac{13{,}6}{k^2} = E_k^{\\mathrm{H}} $$
+
+En linje i väte från nivå $n$ till nivå $m$ har energin $E_n^{\\mathrm{H}} - E_m^{\\mathrm{H}}$. Övergången från $2n$ till $2m$ i $\\mathrm{He}^{+}$ har då exakt samma energi, $E_{2n}^{\\mathrm{He}} - E_{2m}^{\\mathrm{He}} = E_n^{\\mathrm{H}} - E_m^{\\mathrm{H}}$, och därmed samma våglängd, eftersom $\\lambda = \\dfrac{h \\cdot c}{E}$.
+
+**Svar:** Varje vätelinje $n \\to m$ finns i $\\mathrm{He}^{+}$ som övergången $2n \\to 2m$, med exakt samma energi och våglängd.
+
+**b)** Enligt a) motsvaras vätets $3 \\to 2$ av $6 \\to 4$ i $\\mathrm{He}^{+}$. Kontroll:
+
+$$ E_6^{\\mathrm{He}} - E_4^{\\mathrm{He}} = -\\frac{54{,}4}{36} + \\frac{54{,}4}{16} = -1{,}511\\ldots + 3{,}40 = 1{,}888\\ldots\\ \\mathrm{eV} $$
+
+som är samma energi som $E_3^{\\mathrm{H}} - E_2^{\\mathrm{H}} = -1{,}511\\ldots + 3{,}40 = 1{,}888\\ldots\\ \\mathrm{eV}$.
+
+**Svar:** Övergången $6 \\to 4$ i $\\mathrm{He}^{+}$.
+
+**c)** Energin för övergången $4 \\to 3$:
+
+$$ E = E_4^{\\mathrm{He}} - E_3^{\\mathrm{He}} = -\\frac{54{,}4}{16} + \\frac{54{,}4}{9} = -3{,}40 + 6{,}044\\ldots = 2{,}644\\ldots\\ \\mathrm{eV} $$
+
+$$ E = 2{,}644\\ldots \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 4{,}236\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ \\lambda = \\frac{h \\cdot c}{E} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{4{,}236\\ldots \\cdot 10^{-19}} = 4{,}689\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 469\\ \\mathrm{nm} $$
+
+Fanns linjen i väte skulle det finnas heltal $n > m$ med
+
+$$ 13{,}6 \\left( \\frac{1}{m^2} - \\frac{1}{n^2} \\right) = 2{,}644\\ldots \\quad\\Leftrightarrow\\quad \\frac{1}{m^2} - \\frac{1}{n^2} = \\frac{2{,}644\\ldots}{13{,}6} = 0{,}1944\\ldots $$
+
+Vi prövar de möjliga $m$:
+
+- $m = 1$: $\\dfrac{1}{n^2} = 1 - 0{,}1944\\ldots = 0{,}8055\\ldots$ ger $n = 1{,}11\\ldots$, inget heltal.
+- $m = 2$: $\\dfrac{1}{n^2} = 0{,}25 - 0{,}1944\\ldots = 0{,}0555\\ldots$ ger $n^2 = 18$, inget heltal.
+- $m \\geq 3$: då är $\\dfrac{1}{m^2} \\leq \\dfrac{1}{9} = 0{,}111\\ldots$, och skillnaden kan aldrig bli så stor som $0{,}1944\\ldots$.
+
+Ingen kombination fungerar. Det stämmer med a): bara övergångar mellan två jämna nivåer i $\\mathrm{He}^{+}$ har en motsvarighet i väte, och nivå 3 är udda.
+
+**Svar:** Våglängden är $469\\ \\mathrm{nm}$, och ingen övergång i väte har den energin, så linjen finns inte i vätets spektrum.`,
+        },
+        {
+            level: 3,
+            question: `I ett rör med kvicksilverånga accelereras elektroner av en spänning $U$ och krockar med kvicksilveratomerna på vägen mot en uppsamlingselektrod. När spänningen ökas från noll ökar strömmen till elektroden, men den sjunker kraftigt vid $U = 4{,}9\\ \\mathrm{V}$, och sedan igen vid $9{,}8\\ \\mathrm{V}$ och $14{,}7\\ \\mathrm{V}$. Samtidigt som strömmen sjunker första gången börjar gasen sända ut ultraviolett ljus med våglängden $253{,}7\\ \\mathrm{nm}$.<br>a) Förklara med Bohrs atommodell varför strömmen sjunker vid $4{,}9\\ \\mathrm{V}$ och varför ljuset börjar sändas ut.<br>b) Bestäm ett experimentellt värde på Plancks konstant ur mätningarna. Ange svaret i Js.<br>c) Förklara varför strömmen sjunker igen vid $9{,}8\\ \\mathrm{V}$.`,
+            answer: { value: 6.6e-34, unit: 'Js' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 6.6e-34, unit: 'Js', etikett: '$h =$', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** En elektron som accelereras av spänningen $U$ får rörelseenergin $E_\\mathrm{k} = e \\cdot U$. Enligt Bohrs modell kan en kvicksilveratom bara ta upp energi i bestämda portioner, lika med skillnaden mellan två energinivåer. Så länge elektronernas rörelseenergi är mindre än avståndet från grundtillståndet till första exciterade tillståndet kan de inte lämna ifrån sig energi i krockarna, och de når elektroden.
+
+Vid $4{,}9\\ \\mathrm{V}$ har elektronerna precis så mycket energi att de kan excitera en atom. De förlorar då nästan all sin rörelseenergi i krocken och orkar inte fram till elektroden, så strömmen sjunker. De exciterade atomerna faller sedan tillbaka till grundtillståndet och sänder ut en foton med energin $4{,}9\\ \\mathrm{eV}$ var. Det är det ultravioletta ljuset.
+
+**Svar:** Vid $4{,}9\\ \\mathrm{V}$ räcker elektronernas energi för att excitera kvicksilveratomerna, så elektronerna bromsas och strömmen sjunker. Atomerna deexciteras och sänder ut fotoner med just den energin.
+
+**b)** Fotonens energi är lika med energiskillnaden, som är lika med den energi elektronen lämnade ifrån sig:
+
+$$ \\frac{h \\cdot c}{\\lambda} = e \\cdot U \\quad\\Leftrightarrow\\quad h = \\frac{e \\cdot U \\cdot \\lambda}{c} $$
+
+$$
+\\left[ \\begin{array}{l}
+e = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+U = 4{,}9\\ \\mathrm{V} \\\\
+\\lambda = 253{,}7\\ \\mathrm{nm} = 253{,}7 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ h = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 4{,}9 \\cdot 253{,}7 \\cdot 10^{-9}}{2{,}998 \\cdot 10^{8}} = 6{,}642\\ldots \\cdot 10^{-34}\\ \\mathrm{Js} \\approx 6{,}6 \\cdot 10^{-34}\\ \\mathrm{Js} $$
+
+Spänningen är given med två värdesiffror, så svaret får två. Tabellvärdet $6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js}$ stämmer inom mätnoggrannheten, vilket stöder både tolkningen i a) och Bohrs bild av bestämda energinivåer.
+
+**Svar:** Mätningarna ger $h \\approx 6{,}6 \\cdot 10^{-34}\\ \\mathrm{Js}$.
+
+**c)** Vid $9{,}8\\ \\mathrm{V} = 2 \\cdot 4{,}9\\ \\mathrm{V}$ hinner en elektron få $4{,}9\\ \\mathrm{eV}$, excitera en atom, accelereras på nytt och få $4{,}9\\ \\mathrm{eV}$ till innan den når elektroden. Den kan då excitera en andra atom och förlorar sin energi en gång till, så strömmen sjunker igen. Vid $14{,}7\\ \\mathrm{V} = 3 \\cdot 4{,}9\\ \\mathrm{V}$ räcker energin till tre excitationer på vägen.
+
+**Svar:** Vid $9{,}8\\ \\mathrm{V}$ räcker energin till två excitationer efter varandra, så elektronerna bromsas två gånger och strömmen sjunker på nytt.`,
+        },
+        {
+            level: 3,
+            question: `Med radioteleskop kan man se väte i stora gasmoln i Vintergatan, där elektroner fångas in i mycket högt liggande nivåer och sedan faller nedåt ett steg i taget. En sådan linje kommer från övergången $n = 110 \\to n = 109$. Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.<br>a) Beräkna strålningens frekvens. Ange svaret i Hz.<br>b) Visa att energiskillnaden mellan två grannivåer $n + 1$ och $n$ ungefär är $\\Delta E \\approx \\dfrac{27{,}2}{n^3}\\ \\mathrm{eV}$ när $n$ är stort. Hur många procent avviker detta närmevärde från den exakta energin för övergången $110 \\to 109$?`,
+            answer: { value: 5.01e9, unit: 'Hz' },
+            delsvar: [
+                { del: 'a', value: 5.01e9, unit: 'Hz', etikett: '$f =$', tol: 0.01 },
+                { del: 'b', value: 1.4, unit: '%', etikett: 'avvikelse', tol: 0.05 },
+            ],
+            solution: `**a)** Fotonens energi är skillnaden mellan nivåerna, och frekvensen fås ur $h \\cdot f = E_n - E_m$:
+
+$$ E_{110} - E_{109} = -\\frac{13{,}6}{110^2} + \\frac{13{,}6}{109^2} = 13{,}6 \\left( \\frac{1}{11\\,881} - \\frac{1}{12\\,100} \\right) = 2{,}071\\ldots \\cdot 10^{-5}\\ \\mathrm{eV} $$
+
+Nivåerna ligger så tätt att skillnaden måste räknas utan att energinivåerna avrundas först.
+
+$$ E = 2{,}071\\ldots \\cdot 10^{-5} \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 3{,}319\\ldots \\cdot 10^{-24}\\ \\mathrm{J} $$
+
+$$ f = \\frac{E}{h} = \\frac{3{,}319\\ldots \\cdot 10^{-24}}{6{,}626 \\cdot 10^{-34}} = 5{,}009\\ldots \\cdot 10^{9}\\ \\mathrm{Hz} \\approx 5{,}01 \\cdot 10^{9}\\ \\mathrm{Hz} $$
+
+Våglängden blir $\\lambda = \\dfrac{c}{f} = \\dfrac{2{,}998 \\cdot 10^{8}}{5{,}009 \\cdot 10^{9}} \\approx 0{,}060\\ \\mathrm{m}$, alltså radiovågor med våglängden cirka $6\\ \\mathrm{cm}$, vilket stämmer med att linjen observeras med radioteleskop.
+
+**Svar:** Frekvensen är $5{,}01 \\cdot 10^{9}\\ \\mathrm{Hz}$.
+
+**b)** Energiskillnaden mellan grannivåerna är
+
+$$ \\Delta E = 13{,}6 \\left( \\frac{1}{n^2} - \\frac{1}{(n+1)^2} \\right) = 13{,}6 \\cdot \\frac{(n+1)^2 - n^2}{n^2 (n+1)^2} = 13{,}6 \\cdot \\frac{2n + 1}{n^2 (n+1)^2} $$
+
+När $n$ är stort är $2n + 1 \\approx 2n$ och $(n + 1)^2 \\approx n^2$. Då blir
+
+$$ \\Delta E \\approx 13{,}6 \\cdot \\frac{2n}{n^2 \\cdot n^2} = \\frac{2 \\cdot 13{,}6}{n^3} = \\frac{27{,}2}{n^3}\\ \\mathrm{eV} $$
+
+Nivåavståndet minskar alltså som $\\dfrac{1}{n^3}$, vilket förklarar att nivåerna i energinivådiagrammet packas tätt mot jonisationsgränsen.
+
+För $n = 109$ ger närmevärdet
+
+$$ \\Delta E \\approx \\frac{27{,}2}{109^3} = \\frac{27{,}2}{1\\,295\\,029} = 2{,}100\\ldots \\cdot 10^{-5}\\ \\mathrm{eV} $$
+
+Den relativa avvikelsen från det exakta värdet i a) är
+
+$$ \\frac{2{,}100\\ldots \\cdot 10^{-5} - 2{,}071\\ldots \\cdot 10^{-5}}{2{,}071\\ldots \\cdot 10^{-5}} = 0{,}0137\\ldots \\approx 1{,}4\\ \\% $$
+
+Närmevärdet blir för stort, eftersom vi ersatte $(n + 1)^2$ med det mindre $n^2$ i nämnaren, vilket väger tyngre än att $2n + 1$ ersattes med $2n$.
+
+**Svar:** Närmevärdet $\\Delta E \\approx \\dfrac{27{,}2}{n^3}\\ \\mathrm{eV}$ avviker med ungefär $1{,}4\\ \\%$ från den exakta energin för övergången $110 \\to 109$.`,
+        },
+        {
+            level: 3,
+            question: `I ett urladdningsrör med vätgas accelereras elektroner från vila genom spänningen $U$. Sedan krockar de med väteatomer i grundtillståndet. Ljuset från röret studeras med ett spektroskop som bara visar synligt ljus, med våglängder mellan ungefär $380$ och $750\\ \\mathrm{nm}$. Väteatomens energinivåer ges av $E_n \\approx -\\dfrac{13{,}6}{n^2}\\ \\mathrm{eV}$.<br>a) Bestäm den lägsta spänningen $U$ som gör att spektroskopet visar exakt tre olika spektrallinjer. Motivera med beräkningar varför det blir just tre.<br>b) Hur mycket kan spänningen sedan ökas innan en fjärde synlig linje dyker upp?`,
+            answer: { value: 13.06, unit: 'V' },
+            delsvar: [
+                { del: 'a', value: 13.06, unit: 'V', etikett: '$U =$', tol: 0.005 },
+                { del: 'b', value: 0.17, unit: 'V', etikett: 'ökning', tol: 0.05 },
+            ],
+            solution: `Vi antar att varje elektron krockar med en atom i taget och att atomerna hinner falla tillbaka till grundtillståndet innan de träffas igen, så att alla excitationer startar från $n = 1$.
+
+**a)** Först tar vi reda på vilka övergångar som alls kan ge synligt ljus. Våglängden ges av
+
+$ \\frac{h \\cdot c}{\\lambda} = E_n - E_m \\quad\\Leftrightarrow\\quad \\lambda = \\frac{h \\cdot c}{E_n - E_m} $$
+
+med $h \\cdot c = 6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8} = 1{,}9864\\ldots \\cdot 10^{-25}\\ \\mathrm{Jm}$. Stor energi ger kort våglängd.
+
+*Övergångar till $n = 1$.* Den minsta energin har $2 \\to 1$:
+
+$$ E_2 - E_1 = -3{,}40 - (-13{,}6) = 10{,}2\\ \\mathrm{eV} $$
+
+$$ \\lambda = \\frac{1{,}9864\\ldots \\cdot 10^{-25}}{10{,}2 \\cdot 1{,}602 \\cdot 10^{-19}} = 1{,}215\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 122\\ \\mathrm{nm} $$
+
+Alla andra övergångar till $n = 1$ har ännu större energi och ännu kortare våglängd. Ingen av dem är synlig.
+
+*Övergångar till $n = 3$ eller högre.* Den största energin en sådan övergång kan ha är avståndet från $n = 3$ upp till jonisationsgränsen, $1{,}511\\ldots\\ \\mathrm{eV}$:
+
+$$ \\lambda = \\frac{1{,}9864\\ldots \\cdot 10^{-25}}{1{,}511\\ldots \\cdot 1{,}602 \\cdot 10^{-19}} = 8{,}205\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 821\\ \\mathrm{nm} $$
+
+Alla övergångar till $n = 3$ har alltså längre våglängd än $750\\ \\mathrm{nm}$, och övergångar till $n = 4, 5, \\ldots$ har ännu mindre energi. Ingen av dem är synlig.
+
+*Övergångar till $n = 2$.* Bara de kan vara synliga. Vi räknar ut de första:
+
+| Övergång | $E_n - E_2$ (eV) | $\\lambda$ (nm) |
+|---|---|---|
+| $3 \\to 2$ | $1{,}889$ | $656$ |
+| $4 \\to 2$ | $2{,}550$ | $486$ |
+| $5 \\to 2$ | $2{,}856$ | $434$ |
+| $6 \\to 2$ | $3{,}022$ | $410$ |
+
+Alla fyra är synliga. Om atomerna kan exciteras högst till nivå $n$ finns alltså en synlig linje för varje nivå från $3$ upp till $n$, och det blir exakt tre synliga linjer när den högsta nivån atomerna når är $n = 5$.
+
+En elektron kan lämna ifrån sig en del av sin rörelseenergi i en krock, så när den når upp till nivå 5 kan andra atomer också exciteras till nivå 3 och 4. Alla tre linjerna $3 \\to 2$, $4 \\to 2$ och $5 \\to 2$ syns då.
+
+Elektronen får rörelseenergin $e \\cdot U$ av spänningen. Den ska räcka till att lyfta atomen från $n = 1$ till $n = 5$:
+
+$$ e \\cdot U \\geq E_5 - E_1 $$
+
+$$ E_5 - E_1 = -\\frac{13{,}6}{5^2} - \\left(-\\frac{13{,}6}{1^2}\\right) = -0{,}544 + 13{,}6 = 13{,}056\\ \\mathrm{eV} $$
+
+En elektron med energin $13{,}056\\ \\mathrm{eV}$ har fått den genom spänningen $13{,}056\\ \\mathrm{V}$. Efter en sådan excitation har den nästan ingen energi kvar, så den kan inte excitera en atom till.
+
+**Svar:** Den lägsta spänningen är ungefär $13{,}06\\ \\mathrm{V}$.
+
+**b)** En fjärde synlig linje, $6 \\to 2$ med $410\\ \\mathrm{nm}$, dyker upp när elektronerna kan lyfta atomerna till $n = 6$:
+
+$$ E_6 - E_1 = -\\frac{13{,}6}{6^2} - \\left(-\\frac{13{,}6}{1^2}\\right) = -0{,}3777\\ldots + 13{,}6 = 13{,}222\\ldots\\ \\mathrm{eV} $$
+
+Det motsvarar spänningen $13{,}222\\ldots\\ \\mathrm{V}$. Ökningen från a) är
+
+$$ 13{,}222\\ldots - 13{,}056 = 0{,}166\\ldots\\ \\mathrm{V} \\approx 0{,}17\\ \\mathrm{V} $$
+
+Rimlighet: nivåerna ligger allt tätare närmare jonisationsgränsen, så det är rimligt att intervallet är så smalt. Den som vill se precis tre linjer måste ställa in spänningen med god noggrannhet.
+
+**Svar:** Spänningen kan ökas med ungefär $0{,}17\\ \\mathrm{V}$, till cirka $13{,}22\\ \\mathrm{V}$, innan en fjärde synlig linje dyker upp.`,
+        },
+        {
+            level: 3,
+            question: `En gas består av atomer som bara har tre energinivåer. När gasen hettas upp sänder den ut tre spektrallinjer. Två av dem har uppmätts till $400\\ \\mathrm{nm}$ och $700\\ \\mathrm{nm}$. Vilka våglängder kan den tredje linjen ha? Ange alla möjligheter i nm och motivera.`,
+            answer: { value: 255, unit: 'nm' },
+            delsvar: [
+                { values: [255, 933], unit: 'nm', etikett: 'möjliga våglängder' },
+            ],
+            solution: `Kalla nivåerna $E_1 < E_2 < E_3$. De tre linjerna kommer från de tre möjliga hoppen nedåt: $E_3 \\to E_2$, $E_2 \\to E_1$ och $E_3 \\to E_1$. Hoppet från översta till nedersta nivån är lika stort som de två mindre hoppen tillsammans:
+
+$$ E_3 - E_1 = (E_3 - E_2) + (E_2 - E_1) \\tag{1} $$
+
+Varje hopp ger en foton med energin $E = \\dfrac{h \\cdot c}{\\lambda}$. Insättning i (1) ger, med $\\lambda_{31}$, $\\lambda_{32}$ och $\\lambda_{21}$ för de tre linjerna,
+
+$$ \\dfrac{h \\cdot c}{\\lambda_{31}} = \\dfrac{h \\cdot c}{\\lambda_{32}} + \\dfrac{h \\cdot c}{\\lambda_{21}} $$
+
+$$ \\dfrac{h \\cdot c}{\\lambda_{31}} \\mathbin{\\boldsymbol{/}} \\boldsymbol{(h \\cdot c)} = \\dfrac{h \\cdot c}{\\lambda_{32}} \\mathbin{\\boldsymbol{/}} \\boldsymbol{(h \\cdot c)} + \\dfrac{h \\cdot c}{\\lambda_{21}} \\mathbin{\\boldsymbol{/}} \\boldsymbol{(h \\cdot c)} $$
+
+$$ \\dfrac{1}{\\lambda_{31}} = \\dfrac{1}{\\lambda_{32}} + \\dfrac{1}{\\lambda_{21}} \\tag{2} $$
+
+Plancks konstant och ljusets hastighet stryks alltså, och vi behöver inte räkna ut några energier. Det återstår att avgöra vilka hopp de uppmätta linjerna hör till. Linjen $\\lambda_{31}$ har störst energi och därmed kortast våglängd av de tre, så $700\\ \\mathrm{nm}$ kan aldrig vara den linjen. Två fall återstår:
+
+<svg viewBox="0 0 560 208" width="664" height="247" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två energinivådiagram med tre nivåer vardera. I fall 1 är 700 nm och 400 nm de två korta hoppen och den okända linjen går från översta till nedersta nivån. I fall 2 är 400 nm hoppet från översta till nedersta nivån, 700 nm hoppet från översta till mellersta och den okända linjen går från mellersta till nedersta nivån."><text x="150" y="18" text-anchor="middle" font-size="14" font-weight="600" fill="#0f1620">Fall 1</text><line x1="50" y1="200.0" x2="260" y2="200.0" stroke="#0f1620" stroke-width="1.8"/><text x="42" y="204.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">E</tspan><tspan font-size="10" dy="4">1</tspan></text><line x1="50" y1="100.8" x2="260" y2="100.8" stroke="#0f1620" stroke-width="1.8"/><text x="42" y="105.3" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">E</tspan><tspan font-size="10" dy="4">2</tspan></text><line x1="50" y1="44.1" x2="260" y2="44.1" stroke="#0f1620" stroke-width="1.8"/><text x="42" y="48.6" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">E</tspan><tspan font-size="10" dy="4">3</tspan></text><line x1="80" y1="44.1" x2="80" y2="91.8" stroke="#0f1620" stroke-width="2" stroke-linecap="butt"/><polygon points="75,91.8 80,100.8 85,91.8" fill="#0f1620"/><text x="89" y="77.0" font-size="13" fill="#0f1620">700 nm</text><line x1="80" y1="100.8" x2="80" y2="191.0" stroke="#0f1620" stroke-width="2" stroke-linecap="butt"/><polygon points="75,191.0 80,200.0 85,191.0" fill="#0f1620"/><text x="89" y="154.9" font-size="13" fill="#0f1620">400 nm</text><line x1="190" y1="44.1" x2="190" y2="191.0" stroke="#c8324a" stroke-width="2" stroke-linecap="butt" stroke-dasharray="5 3"/><polygon points="185,191.0 190,200.0 195,191.0" fill="#c8324a"/><text x="199" y="126.6" font-size="13" fill="#c8324a">?</text><text x="420" y="18" text-anchor="middle" font-size="14" font-weight="600" fill="#0f1620">Fall 2</text><line x1="320" y1="200.0" x2="530" y2="200.0" stroke="#0f1620" stroke-width="1.8"/><text x="312" y="204.5" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">E</tspan><tspan font-size="10" dy="4">1</tspan></text><line x1="320" y1="157.5" x2="530" y2="157.5" stroke="#0f1620" stroke-width="1.8"/><text x="312" y="162.0" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">E</tspan><tspan font-size="10" dy="4">2</tspan></text><line x1="320" y1="100.8" x2="530" y2="100.8" stroke="#0f1620" stroke-width="1.8"/><text x="312" y="105.3" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">E</tspan><tspan font-size="10" dy="4">3</tspan></text><line x1="350" y1="100.8" x2="350" y2="191.0" stroke="#0f1620" stroke-width="2" stroke-linecap="butt"/><polygon points="345,191.0 350,200.0 355,191.0" fill="#0f1620"/><text x="359" y="133.6" font-size="13" fill="#0f1620">400 nm</text><line x1="450" y1="100.8" x2="450" y2="148.5" stroke="#0f1620" stroke-width="2" stroke-linecap="butt"/><polygon points="445,148.5 450,157.5 455,148.5" fill="#0f1620"/><text x="459" y="133.6" font-size="13" fill="#0f1620">700 nm</text><line x1="450" y1="157.5" x2="450" y2="191.0" stroke="#c8324a" stroke-width="2" stroke-linecap="butt" stroke-dasharray="5 3"/><polygon points="445,191.0 450,200.0 455,191.0" fill="#c8324a"/><text x="459" y="183.2" font-size="13" fill="#c8324a">?</text></svg>
+
+**Fall 1:** $400\\ \\mathrm{nm}$ och $700\\ \\mathrm{nm}$ är de två mindre hoppen, och den okända linjen är $\\lambda_{31}$. Ur (2), $\\dfrac{1}{\\lambda_{31}} = \\dfrac{1}{\\lambda_{32}} + \\dfrac{1}{\\lambda_{21}}$, fås
+
+$$ \\dfrac{1}{\\lambda_{31}} = \\dfrac{1}{400} + \\dfrac{1}{700} = \\dfrac{700 + 400}{400 \\cdot 700} = \\dfrac{1\\,100}{280\\,000} $$
+
+$$ \\lambda_{31} = \\dfrac{280\\,000}{1\\,100}\\ \\mathrm{nm} = 254{,}5\\ \\mathrm{nm} \\approx 255\\ \\mathrm{nm} $$
+
+**Fall 2:** $400\\ \\mathrm{nm}$ är det största hoppet $\\lambda_{31}$, $700\\ \\mathrm{nm}$ är ett av de mindre hoppen, och den okända linjen är det andra mindre hoppet, som vi kallar $\\lambda_x$. Det spelar ingen roll vilket av de mindre hoppen som är vilket, eftersom de står symmetriskt i (2). Ur (2), $\\dfrac{1}{\\lambda_{31}} = \\dfrac{1}{\\lambda_{32}} + \\dfrac{1}{\\lambda_{21}}$, fås
+
+$$ \\dfrac{1}{400} = \\dfrac{1}{700} + \\dfrac{1}{\\lambda_x} $$
+
+$$ \\dfrac{1}{400} \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\dfrac{1}{700}} = \\dfrac{1}{700} + \\dfrac{1}{\\lambda_x} \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\dfrac{1}{700}} $$
+
+$$ \\dfrac{1}{\\lambda_x} = \\dfrac{1}{400} - \\dfrac{1}{700} = \\dfrac{700 - 400}{400 \\cdot 700} = \\dfrac{300}{280\\,000} $$
+
+$$ \\lambda_x = \\dfrac{280\\,000}{300}\\ \\mathrm{nm} = 933{,}3\\ \\mathrm{nm} \\approx 933\\ \\mathrm{nm} $$
+
+Rimlighet: i fall 1 har den okända linjen mer energi än båda de kända, och kortare våglängd än båda, vilket stämmer. I fall 2 har den mindre energi än $400$-linjen, och längre våglängd. Ingen av de två möjliga linjerna syns för ögat: den ena är ultraviolett och den andra infraröd.
+
+**Svar:** Den tredje linjen har antingen våglängden $255\\ \\mathrm{nm}$ eller $933\\ \\mathrm{nm}$.`,
+        },
+        {
+            level: 3,
+            question: `En atom har energinivåerna i tabellen.
+
+| Nivå | Energi (eV) |
+|---|---|
+| $E_4$ | $-0{,}40$ |
+| $E_3$ | $-1{,}00$ |
+| $E_2$ | $-3{,}10$ |
+| $E_1$ | $-7{,}50$ |
+
+En het gas av sådana atomer sänder ut ett emissionsspektrum. Sedan låter en elev vitt ljus passera en kall gas av samma atomer, där alla atomer befinner sig i grundtillståndet, och tittar på det synliga området, $400$ till $700\\ \\mathrm{nm}$, med ett gitter. Eleven väntar sig mörka linjer på samma ställen som de synliga emissionslinjerna, men ser inga mörka linjer alls.<br>a) Vilka våglängder har de synliga linjerna i den heta gasens emissionsspektrum? Ange dem i nm.<br>b) Vilka våglängder har den kalla gasens absorptionslinjer? Ange dem i nm.<br>c) Förklara elevens iakttagelse, och förklara varför den inte motsäger att atomer absorberar samma våglängder som de sänder ut.`,
+            answer: { value: 590, unit: 'nm' },
+            delsvar: [
+                { del: 'a', values: [590, 459], unit: 'nm', etikett: 'synliga emissionslinjer' },
+                { del: 'b', values: [282, 191, 175], unit: 'nm', etikett: 'absorptionslinjer' },
+                { del: 'c' },
+            ],
+            solution: `Vi använder att en foton som sänds ut eller absorberas har energin $E = \\dfrac{h \\cdot c}{\\lambda}$, lika med skillnaden mellan två nivåer, och löser ut våglängden:
+
+$$ \\lambda = \\dfrac{h \\cdot c}{E} \\tag{1} $$
+
+med $h \\cdot c = 6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8} = 1{,}9865 \\cdot 10^{-25}\\ \\mathrm{Jm}$ och energin omräknad till joule genom multiplikation med $1{,}602 \\cdot 10^{-19}$.
+
+**a)** I den heta gasen finns atomer i alla nivåer, och alla sex hoppen nedåt förekommer. Insättning i (1), $\\lambda = \\dfrac{h \\cdot c}{E}$, ger
+
+| Hopp | $E$ (eV) | $\\lambda$ (nm) |
+|---|---|---|
+| $E_4 \\to E_3$ | $0{,}60$ | $2\\,070$ |
+| $E_4 \\to E_2$ | $2{,}70$ | $459$ |
+| $E_4 \\to E_1$ | $7{,}10$ | $175$ |
+| $E_3 \\to E_2$ | $2{,}10$ | $590$ |
+| $E_3 \\to E_1$ | $6{,}50$ | $191$ |
+| $E_2 \\to E_1$ | $4{,}40$ | $282$ |
+
+Som exempel på raden för $E_3 \\to E_2$:
+
+$$ E = -1{,}00 - (-3{,}10) = 2{,}10\\ \\mathrm{eV} = 2{,}10 \\cdot 1{,}602 \\cdot 10^{-19} = 3{,}3642 \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ \\lambda = \\dfrac{1{,}9865 \\cdot 10^{-25}}{3{,}3642 \\cdot 10^{-19}} = 5{,}905 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 590\\ \\mathrm{nm} $$
+
+Bara två linjer ligger mellan $400$ och $700\\ \\mathrm{nm}$, och båda slutar på nivån $E_2$.
+
+**Svar:** $590\\ \\mathrm{nm}$ och $459\\ \\mathrm{nm}$
+
+**b)** I den kalla gasen sitter alla elektroner i grundtillståndet. En foton kan bara absorberas om den lyfter en elektron från $E_1$ till en högre nivå, så bara de tre hoppen som börjar i $E_1$ är möjliga. Enligt tabellen i a) har de våglängderna $282$, $191$ och $175\\ \\mathrm{nm}$.
+
+**Svar:** $282\\ \\mathrm{nm}$, $191\\ \\mathrm{nm}$ och $175\\ \\mathrm{nm}$
+
+**c)** De synliga emissionslinjerna kommer från hopp som slutar i $E_2$. För att absorbera de våglängderna måste en elektron redan sitta i $E_2$ och lyftas därifrån. I den kalla gasen finns nästan inga atomer i $E_2$, så ljuset med $590$ och $459\\ \\mathrm{nm}$ passerar gasen nästan utan att absorberas. Alla absorptionslinjer i den kalla gasen ligger i det ultravioletta området, under $400\\ \\mathrm{nm}$, och syns därför inte i det område eleven tittar på.
+
+Detta motsäger inte att atomer absorberar samma våglängder som de sänder ut. Varje absorptionslinje ($282$, $191$ och $175\\ \\mathrm{nm}$) finns också i emissionsspektrumet, eftersom samma hopp kan ske åt båda hållen. Det som skiljer är att den kalla gasen bara visar de linjer vars hopp börjar i grundtillståndet, medan den heta gasen visar alla. Absorptionsspektrumet har alltså en del av emissionslinjerna, inte alla.
+
+**Svar:** I den kalla gasen sitter elektronerna i grundtillståndet, så bara hoppen från $E_1$ kan absorbera ljus, och de ger ultravioletta linjer. De synliga emissionslinjerna slutar i $E_2$ och kan bara absorberas av atomer som redan är exciterade.`,
         },
     ],
 
@@ -88496,13 +90522,13 @@ $$ (-8) \\cdot (-6) = 48 $$
 
 - $-4$ är ett heltal men inte naturligt (det är negativt).
 - $7$ och $0$ är både naturliga tal och heltal.
-- $\\dfrac{2}{3}$ är inget heltal alls — det är ett rationellt tal.
+- $\\dfrac{2}{3}$ är inget heltal alls. Det är ett rationellt tal.
 
 **Svar:** $-4$`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Beräkna $\\dfrac{-36}{-4} + 5 \\cdot (-3)$.`,
             answer: { value: -6, unit: '' },
             solution: `Ta ett steg i taget och använd teckenreglerna.
@@ -88531,11 +90557,11 @@ $$ 9 + (-15) = 9 - 15 = -6 $$
                 `$-0{,}25$ är ett rationellt tal.`,
             ],
             correct: 2,
-            solution: `Talmängderna ligger inuti varandra: $\\mathbb{N}$ ligger i $\\mathbb{Z}$, som ligger i $\\mathbb{Q}$, som ligger i $\\mathbb{R}$ — men **inte** omvänt.
+            solution: `Talmängderna ligger inuti varandra: $\\mathbb{N}$ ligger i $\\mathbb{Z}$, som ligger i $\\mathbb{Q}$, som ligger i $\\mathbb{R}$, men **inte** omvänt.
 
 - Alla naturliga tal är rationella: sant, till exempel $5 = \\dfrac{5}{1}$.
-- π är reellt: sant — π är ett irrationellt tal, och de irrationella talen ingår i de reella.
-- **Alla rationella tal är heltal: falskt** — till exempel $\\dfrac{1}{3}$ är rationellt men inget heltal.
+- π är reellt: sant. π är ett irrationellt tal, och de irrationella talen ingår i de reella.
+- **Alla rationella tal är heltal: falskt**, till exempel $\\dfrac{1}{3}$ är rationellt men inget heltal.
 - $-0{,}25$ är rationellt: sant, eftersom $-0{,}25 = -\\dfrac{1}{4}$.
 
 **Svar:** "Alla rationella tal är heltal" är falskt.`,
@@ -88563,7 +90589,446 @@ $$ 9 + (-15) = 9 - 15 = -6 $$
 
 **Svar:** a och d.
 
-**Generell slutsats:** $x - y > 0$ precis när $x > y$, oavsett tecken på talen — och en produkt av två tal med lika tecken är alltid positiv.`,
+**Generell slutsats:** $x - y > 0$ precis när $x > y$, oavsett tecken på talen, och en produkt av två tal med lika tecken är alltid positiv.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Punkterna A och B är markerade på tallinjen.
+
+<svg viewBox="22 16 414 62" width="562" height="84" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En tallinje från minus 3 till 3 med streck för varje halv enhet. Punkten A och punkten B är markerade på linjen."><line x1="28" y1="48" x2="420" y2="48" stroke="#0f1620" stroke-width="1.6"/><polygon points="430,48 419,43.5 419,52.5" fill="#0f1620"/><line x1="40" y1="41" x2="40" y2="55" stroke="#0f1620" stroke-width="1.4"/><line x1="100" y1="41" x2="100" y2="55" stroke="#0f1620" stroke-width="1.4"/><line x1="160" y1="41" x2="160" y2="55" stroke="#0f1620" stroke-width="1.4"/><line x1="220" y1="39" x2="220" y2="57" stroke="#0f1620" stroke-width="1.8"/><line x1="280" y1="41" x2="280" y2="55" stroke="#0f1620" stroke-width="1.4"/><line x1="340" y1="41" x2="340" y2="55" stroke="#0f1620" stroke-width="1.4"/><line x1="400" y1="41" x2="400" y2="55" stroke="#0f1620" stroke-width="1.4"/><line x1="70" y1="44" x2="70" y2="52" stroke="#0f1620" stroke-width="1.1"/><line x1="130" y1="44" x2="130" y2="52" stroke="#0f1620" stroke-width="1.1"/><line x1="190" y1="44" x2="190" y2="52" stroke="#0f1620" stroke-width="1.1"/><line x1="250" y1="44" x2="250" y2="52" stroke="#0f1620" stroke-width="1.1"/><line x1="310" y1="44" x2="310" y2="52" stroke="#0f1620" stroke-width="1.1"/><line x1="370" y1="44" x2="370" y2="52" stroke="#0f1620" stroke-width="1.1"/><text x="40" y="72" font-size="14" text-anchor="middle" fill="#0f1620">−3</text><text x="100" y="72" font-size="14" text-anchor="middle" fill="#0f1620">−2</text><text x="160" y="72" font-size="14" text-anchor="middle" fill="#0f1620">−1</text><text x="220" y="72" font-size="14" font-weight="600" text-anchor="middle" fill="#0f1620">0</text><text x="280" y="72" font-size="14" text-anchor="middle" fill="#0f1620">1</text><text x="340" y="72" font-size="14" text-anchor="middle" fill="#0f1620">2</text><text x="400" y="72" font-size="14" text-anchor="middle" fill="#0f1620">3</text><circle cx="130" cy="48" r="4.6" fill="#c8324a"/><circle cx="340" cy="48" r="4.6" fill="#c8324a"/><text x="130" y="33" font-size="15" font-weight="600" text-anchor="middle" fill="#c8324a">A</text><text x="340" y="33" font-size="15" font-weight="600" text-anchor="middle" fill="#c8324a">B</text></svg>
+
+a) Vilket tal markerar punkten A?<br>b) Hur långt är det mellan A och B på tallinjen?`,
+            answer: { value: -1.5, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: -1.5, unit: '', etikett: 'A' },
+                { del: 'b', value: 3.5, unit: '', etikett: 'avstånd' },
+            ],
+            solution: `**a)** Mellan två heltal finns ett extra streck, så varje litet steg är en halv enhet. A ligger ett halvt steg till vänster om −1, alltså på $-1 - 0{,}5 = -1{,}5$.
+
+**Svar:** −1,5
+
+**b)** B ligger på 2. Avståndet är det större talet minus det mindre:
+
+$$ 2 - (-1{,}5) = 2 + 1{,}5 = 3{,}5 $$
+
+Kontroll på tallinjen: från A till 0 är det 1,5 och från 0 till B är det 2, sammanlagt 3,5.
+
+**Svar:** 3,5`,
+        },
+        {
+            level: 1,
+            question: `Beräkna<br>a)&nbsp;$(-7) + (-5)$&emsp;&emsp;b)&nbsp;$(-4) \\cdot 5$&emsp;&emsp;c)&nbsp;$\\dfrac{(-56)}{(-8)}$`,
+            answer: { value: -12, unit: '' },
+            delsvar: [
+                { del: 'a', value: -12, unit: '' },
+                { del: 'b', value: -20, unit: '' },
+                { del: 'c', value: 7, unit: '' },
+            ],
+            solution: `**a)** Plus och minus ihop ersätts med ett minustecken:
+
+$$ (-7) + (-5) = -7 - 5 = -12 $$
+
+**Svar:** −12
+
+**b)** Olika tecken multiplicerat med varandra ger ett negativt värde:
+
+$$ (-4) \\cdot 5 = -20 $$
+
+**Svar:** −20
+
+**c)** Lika tecken dividerat med varandra ger ett positivt värde:
+
+$$ \\frac{(-56)}{(-8)} = 7 $$
+
+**Svar:** 7`,
+        },
+        {
+            level: 1,
+            question: `Vilket av talen är ett irrationellt tal?`,
+            choices: [
+                `$\\sqrt{9}$`,
+                `$-\\dfrac{7}{2}$`,
+                `$0{,}25$`,
+                `$\\sqrt{5}$`,
+            ],
+            correct: 3,
+            solution: `Ett irrationellt tal går inte att skriva som ett bråk med heltal i täljare och nämnare.
+
+- $\\sqrt{9} = 3$, ett heltal och därmed rationellt.
+- $-\\dfrac{7}{2}$ är redan skrivet som ett bråk, alltså rationellt.
+- $0{,}25 = \\dfrac{1}{4}$, rationellt.
+- $\\sqrt{5}$: inget heltal gånger sig självt blir 5, och decimalutvecklingen $2{,}2360679\\ldots$ fortsätter utan att upprepa sig. Talet är irrationellt.
+
+**Svar:** $\\sqrt{5}$`,
+        },
+        {
+            level: 1,
+            question: `En vintermorgon visar termometern −6 °C. Under förmiddagen stiger temperaturen med 9 grader, och till kvällen sjunker den med 11 grader från det värdet. Vad visar termometern på kvällen? Ange svaret i °C.`,
+            answer: { value: -8, unit: '°C', tol: 0.005 },
+            solution: `En temperatur som stiger adderas och en temperatur som sjunker subtraheras:
+
+$$ (-6) + 9 - 11 $$
+
+Räkna från vänster:
+
+$$ (-6) + 9 = 3 $$
+
+$$ 3 - 11 = -8 $$
+
+Rimlighet: på förmiddagen hamnar temperaturen 3 grader över noll, och när den sjunker 11 grader passerar den noll och hamnar 8 grader under.
+
+**Svar:** −8 °C`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Ett läge under vattnet anges med ett tal i meter, där havsytan är 0 och uppåt är positiv riktning. En ubåt befinner sig på läget −180 m och stiger rakt uppåt med 15 m per minut. I samma ögonblick befinner sig en dykare på läget −30 m och dyker rakt nedåt med 10 m per minut.<br>a) Vilket läge har ubåten efter 4 minuter? Ange svaret i m.<br>b) Efter hur många minuter befinner sig ubåten och dykaren på samma djup, och vilket läge har de då?`,
+            answer: { value: -120, unit: 'm', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: -120, unit: 'm', etikett: 'läge' },
+                { del: 'b', value: 6, unit: 'min', etikett: 'tid' },
+            ],
+            solution: `**a)** Ubåten stiger, så läget ökar med 15 m varje minut. På 4 minuter stiger den $4 \\cdot 15 = 60$ m:
+
+$$ -180 + 60 = -120 $$
+
+**Svar:** −120 m
+
+**b)** Avståndet mellan dykaren och ubåten från början är det högre läget minus det lägre:
+
+$$ (-30) - (-180) = -30 + 180 = 150 $$
+
+Ubåten rör sig mot dykaren med 15 m per minut och dykaren rör sig mot ubåten med 10 m per minut. Avståndet minskar därför med $15 + 10 = 25$ m varje minut. Tiden tills avståndet är 0:
+
+$$ \\frac{150}{25} = 6 $$
+
+Läget efter 6 minuter, räknat för ubåten:
+
+$$ -180 + 6 \\cdot 15 = -180 + 90 = -90 $$
+
+Kontroll med dykaren: $-30 - 6 \\cdot 10 = -30 - 60 = -90$. Båda är på läget −90 m.
+
+**Svar:** Efter 6 minuter, på läget −90 m`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar temperaturen klockan 07.00 en januarimorgon på fem orter.
+
+| Ort | Temperatur (°C) |
+|---|---|
+| Kiruna | −14 |
+| Östersund | −8 |
+| Stockholm | −2 |
+| Göteborg | 1 |
+| Malmö | 3 |
+
+a) Hur många grader skiljer det mellan den varmaste och den kallaste orten?<br>b) Bestäm medeltemperaturen för de fem orterna. Ange svaret i °C.`,
+            answer: { value: 17, unit: 'grader', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 17, unit: 'grader', etikett: 'skillnad' },
+                { del: 'b', value: -4, unit: '°C', etikett: 'medeltemperatur' },
+            ],
+            solution: `**a)** Varmast är Malmö med 3 °C och kallast Kiruna med −14 °C. Skillnaden är den högre temperaturen minus den lägre:
+
+$$ 3 - (-14) = 3 + 14 = 17 $$
+
+**Svar:** 17 grader
+
+**b)** Medeltemperaturen är summan av temperaturerna dividerad med antalet orter:
+
+$$ \\frac{(-14) + (-8) + (-2) + 1 + 3}{5} = \\frac{-24 + 4}{5} = \\frac{-20}{5} = -4 $$
+
+Rimlighet: tre av orterna har minusgrader och Kiruna drar ned medelvärdet kraftigt, så ett medelvärde under noll är rimligt.
+
+**Svar:** −4 °C`,
+        },
+        {
+            level: 2,
+            question: `Här är fem tal: $-\\dfrac{12}{4}$&emsp;$\\sqrt{16}$&emsp;$0{,}333\\ldots$ (treor i all oändlighet)&emsp;$\\sqrt{7}$&emsp;$-2{,}5$<br>a) Vilka av talen är naturliga tal?<br>b) Vilka av talen är heltal?<br>c) Vilka av talen är irrationella?`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `Skriv först om de tal som kan förenklas:
+
+- $-\\dfrac{12}{4} = -3$, eftersom bråket går jämnt ut.
+- $\\sqrt{16} = 4$, eftersom $4 \\cdot 4 = 16$.
+- $0{,}333\\ldots = \\dfrac{1}{3}$. Decimalerna upprepar sig, så talet är rationellt.
+- $\\sqrt{7}$: inget bråk gånger sig självt blir 7, så talet är irrationellt.
+- $-2{,}5 = -\\dfrac{5}{2}$, rationellt men inget heltal.
+
+**a)** De naturliga talen är 0, 1, 2, 3 och så vidare. Bara $\\sqrt{16} = 4$ hör dit.
+
+**Svar:** $\\sqrt{16}$
+
+**b)** Heltalen innehåller även de negativa heltalen, så både $-\\dfrac{12}{4} = -3$ och $\\sqrt{16} = 4$ är heltal.
+
+**Svar:** $-\\dfrac{12}{4}$ och $\\sqrt{16}$
+
+**c)** Bara $\\sqrt{7}$ går inte att skriva som ett bråk. Observera att $0{,}333\\ldots$ har oändligt många decimaler men ändå är rationellt, eftersom decimalerna upprepar sig.
+
+**Svar:** $\\sqrt{7}$`,
+        },
+        {
+            level: 2,
+            question: `Vilket tal ska stå i rutan för att likheten ska stämma?<br>a)&nbsp;$(-6) - \\square = 4$&emsp;&emsp;b)&nbsp;$\\square \\cdot (-7) = 42$`,
+            answer: { value: -10, unit: '' },
+            delsvar: [
+                { del: 'a', value: -10, unit: '' },
+                { del: 'b', value: -6, unit: '' },
+            ],
+            solution: `**a)** Från −6 ska vi komma upp till 4. Det är en ökning med $4 - (-6) = 10$. Att subtrahera ett tal och samtidigt öka betyder att talet i rutan är negativt, eftersom minus minus ger plus. Talet är alltså −10.
+
+Kontroll:
+
+$$ (-6) - (-10) = -6 + 10 = 4 $$
+
+**Svar:** −10
+
+**b)** Produkten 42 är positiv och den ena faktorn, −7, är negativ. Lika tecken ger positivt, så talet i rutan måste också vara negativt. Eftersom $6 \\cdot 7 = 42$ är talet −6.
+
+Kontroll:
+
+$$ (-6) \\cdot (-7) = 42 $$
+
+**Svar:** −6`,
+        },
+        {
+            level: 2,
+            question: `Ett bankkonto har saldot 350 kr. Kontoinnehavaren handlar tre gånger för 120 kr varje gång, och banken drar dessutom en avgift på 45 kr.<br>a) Vilket saldo har kontot efter köpen och avgiften? Ange svaret i kr.<br>b) Hur mycket pengar måste sättas in för att saldot ska bli 200 kr? Ange svaret i kr.`,
+            answer: { value: -55, unit: 'kr', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: -55, unit: 'kr', etikett: 'saldo' },
+                { del: 'b', value: 255, unit: 'kr', etikett: 'insättning' },
+            ],
+            solution: `**a)** Köpen kostar sammanlagt $3 \\cdot 120 = 360$ kr. Både köpen och avgiften dras från saldot:
+
+$$ 350 - 360 - 45 = -10 - 45 = -55 $$
+
+Ett negativt saldo betyder att kontot är övertrasserat: innehavaren är skyldig banken 55 kr.
+
+**Svar:** −55 kr
+
+**b)** Insättningen är skillnaden mellan det saldo man vill ha och det saldo som finns:
+
+$$ 200 - (-55) = 200 + 55 = 255 $$
+
+Rimlighet: först behövs 55 kr för att komma upp till noll, och sedan 200 kr till.
+
+**Svar:** 255 kr`,
+        },
+        {
+            level: 2,
+            question: `Medeltemperaturen under en vecka i februari var −2 °C. Under veckans fem första dagar var medeltemperaturen −5 °C. De två sista dagarna hade samma medeltemperatur. Vilken medeltemperatur hade de två sista dagarna? Ange svaret i °C.`,
+            answer: { value: 5.5, unit: '°C', tol: 0.005 },
+            solution: `Medeltemperaturen gånger antalet dagar ger summan av dagarnas temperaturer. Det gör att delarna går att jämföra med helheten.
+
+Hela veckan, sju dagar:
+
+$$ 7 \\cdot (-2) = -14 $$
+
+De fem första dagarna:
+
+$$ 5 \\cdot (-5) = -25 $$
+
+De två sista dagarna står för det som återstår av veckans summa:
+
+$$ -14 - (-25) = -14 + 25 = 11 $$
+
+Summan 11 fördelas lika på två dagar:
+
+$$ \\frac{11}{2} = 5{,}5 $$
+
+Rimlighet: veckans medelvärde, −2 °C, ligger närmare −5 °C än 5,5 °C, vilket stämmer eftersom fem dagar väger tyngre än två. Kontroll: $\\dfrac{-25 + 2 \\cdot 5{,}5}{7} = \\dfrac{-14}{7} = -2$.
+
+**Svar:** 5,5 °C`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Betrakta produkten av de 25 första negativa heltalen:
+
+$$ (-1) \\cdot (-2) \\cdot (-3) \\cdot \\ldots \\cdot (-25) $$
+
+a) Avgör, utan att räkna ut produkten, om den är positiv eller negativ. Motivera.<br>b) Produkten $(-1) \\cdot (-2) \\cdot \\ldots \\cdot (-n)$ har $n$ faktorer. För vilka positiva heltal $n$ är produkten positiv? Motivera ditt svar.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Para ihop faktorerna två och två från vänster: $(-1) \\cdot (-2)$, $(-3) \\cdot (-4)$ och så vidare. Varje par består av två negativa tal, och lika tecken ger positivt, så varje par är positivt.
+
+25 faktorer ger 12 par och en faktor över, $(-25)$. Produkten blir alltså
+
+$$ (\\text{positivt tal}) \\cdot (-25) $$
+
+och olika tecken ger negativt.
+
+**Svar:** Produkten är negativ.
+
+**b)** Samma resonemang gäller för alla $n$. Är $n$ jämnt går alla faktorer att para ihop, och produkten av positiva par är positiv. Är $n$ udda blir en negativ faktor över, och den gör produkten negativ. Ingen faktor är 0, så produkten kan aldrig bli 0.
+
+Kontroll: $n = 2$ ger $(-1) \\cdot (-2) = 2$, positivt. $n = 3$ ger $2 \\cdot (-3) = -6$, negativt.
+
+**Svar:** Produkten är positiv precis när $n$ är ett jämnt tal.`,
+        },
+        {
+            level: 3,
+            question: `Talen $a$, $b$ och $c$ är markerade på tallinjen. Bara nollan är utmärkt, och tallinjen saknar skala.
+
+<svg viewBox="22 14 414 64" width="562" height="87" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En tallinje där bara nollan är utmärkt. Talet a ligger långt till vänster om noll, talet b ligger strax till vänster om noll och talet c ligger till höger om noll, närmare noll än a."><line x1="28" y1="48" x2="420" y2="48" stroke="#0f1620" stroke-width="1.6"/><polygon points="430,48 419,43.5 419,52.5" fill="#0f1620"/><line x1="250" y1="39" x2="250" y2="57" stroke="#0f1620" stroke-width="1.8"/><text x="250" y="73" font-size="14" font-weight="600" text-anchor="middle" fill="#0f1620">0</text><circle cx="70" cy="48" r="4.6" fill="#2563c9"/><circle cx="205" cy="48" r="4.6" fill="#2563c9"/><circle cx="350" cy="48" r="4.6" fill="#2563c9"/><text x="70" y="33" font-size="16" font-style="italic" text-anchor="middle" fill="#2563c9">a</text><text x="205" y="33" font-size="16" font-style="italic" text-anchor="middle" fill="#2563c9">b</text><text x="350" y="33" font-size="16" font-style="italic" text-anchor="middle" fill="#2563c9">c</text></svg>
+
+Avgör för vart och ett av uttrycken om värdet är positivt eller negativt. Motivera.<br>a)&nbsp;$a \\cdot c$&emsp;&emsp;b)&nbsp;$\\dfrac{b \\cdot c}{a}$&emsp;&emsp;c)&nbsp;$b - a$&emsp;&emsp;d)&nbsp;$a + c$`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+                { del: 'd' },
+            ],
+            solution: `Ur figuren: $a$ och $b$ ligger till vänster om 0 och är negativa, $c$ ligger till höger om 0 och är positivt. Dessutom ligger $a$ längre från 0 än $c$ gör.
+
+**a)** $a$ är negativt och $c$ positivt. Olika tecken ger negativt.
+
+**Svar:** Negativt
+
+**b)** Täljaren $b \\cdot c$ har olika tecken och är alltså negativ. Bråket blir $\\dfrac{\\text{negativt}}{\\text{negativt}}$, och lika tecken ger positivt.
+
+**Svar:** Positivt
+
+**c)** $b$ ligger till höger om $a$, så $b > a$. Det större talet minus det mindre är alltid positivt, oavsett tecken. Med till exempel $a = -4$ och $b = -1$ blir $b - a = -1 - (-4) = 3$.
+
+**Svar:** Positivt
+
+**d)** Här räcker inte tecknen, eftersom ett negativt och ett positivt tal läggs ihop. Börja i $a$ och gå sträckan $c$ åt höger. Sträckan från 0 till $c$ är kortare än sträckan från $a$ till 0, så vi når aldrig fram till 0. Summan blir negativ.
+
+**Svar:** Negativt`,
+        },
+        {
+            level: 3,
+            question: `Undersök om påståendena stämmer. Motivera när ett påstående stämmer, och ge ett motexempel när det inte stämmer.<br>a) Differensen av två naturliga tal är alltid ett naturligt tal.<br>b) Produkten av två negativa heltal är alltid ett naturligt tal.<br>c) Summan av två irrationella tal är alltid ett irrationellt tal.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Ett motexempel räcker för att visa att ett påstående inte alltid stämmer. 3 och 5 är naturliga tal, men
+
+$$ 3 - 5 = -2 $$
+
+och −2 är negativt och alltså inget naturligt tal.
+
+**Svar:** Påståendet stämmer inte.
+
+**b)** Produkten av två heltal är alltid ett heltal. Två negativa faktorer har lika tecken, så produkten är positiv. Ett positivt heltal är ett naturligt tal. Till exempel är $(-3) \\cdot (-4) = 12$.
+
+**Svar:** Påståendet stämmer.
+
+**c)** Både $\\sqrt{2}$ och $-\\sqrt{2}$ är irrationella, men
+
+$$ \\sqrt{2} + (-\\sqrt{2}) = \\sqrt{2} - \\sqrt{2} = 0 $$
+
+och 0 är ett heltal, alltså rationellt.
+
+**Svar:** Påståendet stämmer inte.`,
+        },
+        {
+            level: 3,
+            question: `Betrakta kvoten $\\dfrac{x - 3}{x + 2}$, där $x$ är ett heltal.<br>a) För vilka heltal $x$ är kvoten negativ? Motivera att det inte finns några fler.<br>b) För vilka heltal $x$ är kvoten positiv?`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `En kvot är negativ när täljare och nämnare har olika tecken, och positiv när de har lika tecken. Nämnaren får inte vara 0, så $x = -2$ är inte tillåtet. Är täljaren 0, när $x = 3$, blir kvoten 0, som varken är positiv eller negativ.
+
+Undersök tecknen med hjälp av tallinjen:
+
+- Täljaren $x - 3$ är negativ när $x$ ligger till vänster om 3, och positiv när $x$ ligger till höger om 3.
+- Nämnaren $x + 2$ är negativ när $x$ ligger till vänster om −2, och positiv när $x$ ligger till höger om −2.
+
+**a)** Olika tecken kan uppstå på två sätt.
+
+Täljaren positiv och nämnaren negativ: då ska $x$ ligga till höger om 3 och samtidigt till vänster om −2. Inget tal gör båda, så det fallet ger inga lösningar.
+
+Täljaren negativ och nämnaren positiv: då ska $x$ ligga till vänster om 3 och till höger om −2, alltså mellan −2 och 3. Heltalen där är −1, 0, 1 och 2.
+
+Kontroll med $x = 2$ och $x = -1$:
+
+$$ \\frac{2 - 3}{2 + 2} = \\frac{-1}{4} = -\\frac{1}{4} \\qquad \\frac{-1 - 3}{-1 + 2} = \\frac{-4}{1} = -4 $$
+
+**Svar:** $x = -1$, $x = 0$, $x = 1$ och $x = 2$
+
+**b)** Lika tecken kan också uppstå på två sätt. Båda positiva kräver att $x$ ligger till höger om 3, alltså heltalen 4, 5, 6 och så vidare. Båda negativa kräver att $x$ ligger till vänster om −2, alltså heltalen −3, −4, −5 och så vidare. Talen −2 och 3 är uteslutna enligt ovan, och −1, 0, 1, 2 ger negativ kvot.
+
+Kontroll med $x = -3$:
+
+$$ \\frac{-3 - 3}{-3 + 2} = \\frac{-6}{-1} = 6 $$
+
+**Svar:** Alla heltal $x \\leq -3$ och alla heltal $x \\geq 4$`,
+        },
+        {
+            level: 3,
+            question: `a) Ange ett rationellt tal som ligger mellan $-\\dfrac{3}{4}$ och $-\\dfrac{2}{3}$. Skriv talet som ett bråk.<br>b) Visa att det mellan två olika rationella tal alltid finns ett tredje rationellt tal.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Skriv båda bråken med samma nämnare, 12:
+
+$$ -\\frac{3}{4} = -\\frac{9}{12} \\qquad -\\frac{2}{3} = -\\frac{8}{12} $$
+
+Mellan täljarna −9 och −8 finns inget heltal, så förläng till nämnaren 24 i stället:
+
+$$ -\\frac{9}{12} = -\\frac{18}{24} \\qquad -\\frac{8}{12} = -\\frac{16}{24} $$
+
+Talet $-\\dfrac{17}{24}$ ligger mittemellan. Kontroll i decimalform: $-0{,}75 < -0{,}708\\ldots < -0{,}666\\ldots$
+
+**Svar:** Till exempel $-\\dfrac{17}{24}$ (även $-0{,}7 = -\\dfrac{7}{10}$ är ett rätt svar)
+
+**b)** Låt de två rationella talen vara $\\dfrac{p}{q}$ och $\\dfrac{r}{s}$, där $p$, $q$, $r$ och $s$ är heltal och $q \\neq 0$, $s \\neq 0$. Medelvärdet av två olika tal ligger alltid mittemellan dem. Skriv medelvärdet med gemensam nämnare:
+
+$$ \\frac{\\dfrac{p}{q} + \\dfrac{r}{s}}{2} = \\frac{\\dfrac{p \\cdot s + r \\cdot q}{q \\cdot s}}{2} = \\frac{p \\cdot s + r \\cdot q}{2 \\cdot q \\cdot s} $$
+
+Täljaren $p \\cdot s + r \\cdot q$ är ett heltal, eftersom produkter och summor av heltal är heltal. Nämnaren $2 \\cdot q \\cdot s$ är ett heltal som inte är 0, eftersom varken $q$ eller $s$ är 0. Medelvärdet kan alltså skrivas som ett bråk av två heltal och är ett rationellt tal mellan de två talen.
+
+**Svar:** Medelvärdet av de två talen är alltid ett rationellt tal mellan dem.`,
+        },
+        {
+            level: 3,
+            question: `I summan nedan har vartannat tal plustecken och vartannat minustecken:
+
+$$ 1 - 2 + 3 - 4 + 5 - 6 + \\ldots + 99 - 100 $$
+
+a) Beräkna summan.<br>b) Bestäm ett uttryck för summan $1 - 2 + 3 - 4 + \\ldots + (2n - 1) - 2n$, som har $2n$ termer.<br>c) Beräkna $1 - 2 + 3 - 4 + \\ldots - 100 + 101$.`,
+            answer: { value: -50, unit: '' },
+            delsvar: [
+                { del: 'a', value: -50, unit: '' },
+                { del: 'b' },
+                { del: 'c', value: 51, unit: '' },
+            ],
+            solution: `**a)** Att lägga ihop alla tal ett i taget tar lång tid. Gruppera i stället termerna två och två:
+
+$$ (1 - 2) + (3 - 4) + (5 - 6) + \\ldots + (99 - 100) $$
+
+Varje parentes är ett udda tal minus nästa heltal, och blir $-1$. Talen 1 till 100 bildar 50 par, så summan är
+
+$$ 50 \\cdot (-1) = -50 $$
+
+**Svar:** −50
+
+**b)** Med $2n$ termer bildas $n$ par av samma slag. Varje par har formen $(2k - 1) - 2k = -1$, där $k$ går från 1 till $n$. Summan blir därför
+
+$$ n \\cdot (-1) = -n $$
+
+Kontroll: $n = 2$ ger $1 - 2 + 3 - 4 = -2$, och $n = 50$ ger −50 som i a).
+
+**Svar:** $-n$
+
+**c)** Summan är summan i a) med termen 101 tillagd sist:
+
+$$ -50 + 101 = 51 $$
+
+**Svar:** 51`,
         },
     ],
 
@@ -88583,7 +91048,7 @@ $$ 9 + (-15) = 9 - 15 = -6 $$
 
 $$ \\frac{12}{18} = \\frac{12/6}{18/6} = \\frac{2}{3} $$
 
-$\\dfrac{6}{9}$ och $\\dfrac{4}{6}$ är visserligen lika stora som $\\dfrac{12}{18}$, men de går att förkorta vidare — de är inte förkortade så långt det går.
+$\\dfrac{6}{9}$ och $\\dfrac{4}{6}$ är visserligen lika stora som $\\dfrac{12}{18}$, men de går att förkorta vidare. De är inte förkortade så långt det går.
 
 **Svar:** $\\dfrac{2}{3}$`,
         },
@@ -88597,7 +91062,7 @@ $\\dfrac{6}{9}$ och $\\dfrac{4}{6}$ är visserligen lika stora som $\\dfrac{12}{
                 `$\\dfrac{60}{20}$`,
             ],
             correct: 1,
-            solution: `Nämnaren 5 ska bli 20, så vi multiplicerar med 4 — och då måste **både** täljare och nämnare multipliceras med 4 för att bråkets värde inte ska ändras:
+            solution: `Nämnaren 5 ska bli 20, så vi multiplicerar med 4, och då måste **både** täljare och nämnare multipliceras med 4 för att bråkets värde inte ska ändras:
 
 $$ \\frac{3}{5} = \\frac{3 \\cdot 4}{5 \\cdot 4} = \\frac{12}{20} $$
 
@@ -88619,7 +91084,7 @@ $$ \\frac{3}{5} = \\frac{3 \\cdot 4}{5 \\cdot 4} = \\frac{12}{20} $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Vilket bråk är störst: $\\dfrac{5}{8}$ eller $\\dfrac{7}{11}$?`,
             choices: [
                 `$\\dfrac{5}{8}$`,
@@ -88655,7 +91120,7 @@ De tre första är alltså förlängningar av $\\dfrac{3}{4}$ (med 2, 3 respekti
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Vilket av följande bråk ligger **mellan** $\\dfrac{1}{3}$ och $\\dfrac{1}{2}$?`,
             choices: [
                 `$\\dfrac{1}{4}$`,
@@ -88668,13 +91133,446 @@ De tre första är alltså förlängningar av $\\dfrac{3}{4}$ (med 2, 3 respekti
 
 $$ \\frac{1}{3} = \\frac{4}{12} \\qquad\\qquad \\frac{1}{2} = \\frac{6}{12} $$
 
-Vi söker alltså ett bråk mellan $\\dfrac{4}{12}$ och $\\dfrac{6}{12}$ — och där ligger precis $\\dfrac{5}{12}$.
+Vi söker alltså ett bråk mellan $\\dfrac{4}{12}$ och $\\dfrac{6}{12}$, och där ligger precis $\\dfrac{5}{12}$.
 
-Kontroll av de övriga: $\\dfrac{1}{4} = \\dfrac{3}{12}$ är för litet, $\\dfrac{3}{5} = \\dfrac{36}{60} > \\dfrac{30}{60} = \\dfrac{1}{2}$ är för stort, och $\\dfrac{2}{6} = \\dfrac{4}{12} = \\dfrac{1}{3}$ ligger inte *mellan* gränserna — det är lika med den undre.
+Kontroll av de övriga: $\\dfrac{1}{4} = \\dfrac{3}{12}$ är för litet, $\\dfrac{3}{5} = \\dfrac{36}{60} > \\dfrac{30}{60} = \\dfrac{1}{2}$ är för stort, och $\\dfrac{2}{6} = \\dfrac{4}{12} = \\dfrac{1}{3}$ ligger inte *mellan* gränserna, utan är lika med den undre.
 
 **Svar:** $\\dfrac{5}{12}$
 
-**Generell slutsats:** mellan två bråk finns alltid fler bråk — gör om till gemensam nämnare (förläng mer vid behov) så syns de direkt.`,
+**Generell slutsats:** mellan två bråk finns alltid fler bråk. Gör om till gemensam nämnare (förläng mer vid behov) så syns de direkt.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Rektangeln är indelad i lika stora rutor.
+
+<svg viewBox="0 0 210 170" width="378" height="306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="En rektangel indelad i fyra rader med fem lika stora rutor i varje rad. En del av rutorna är skuggade."><rect x="5" y="5" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="45" y="5" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="85" y="5" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="125" y="5" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="165" y="5" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="5" y="45" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="45" y="45" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="85" y="45" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="125" y="45" width="40" height="40" fill="#f3eee4" stroke="#1f2530" stroke-width="1.2"/><rect x="165" y="45" width="40" height="40" fill="#f3eee4" stroke="#1f2530" stroke-width="1.2"/><rect x="5" y="85" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="45" y="85" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="85" y="85" width="40" height="40" fill="#f3eee4" stroke="#1f2530" stroke-width="1.2"/><rect x="125" y="85" width="40" height="40" fill="#f3eee4" stroke="#1f2530" stroke-width="1.2"/><rect x="165" y="85" width="40" height="40" fill="#f3eee4" stroke="#1f2530" stroke-width="1.2"/><rect x="5" y="125" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="45" y="125" width="40" height="40" fill="#8fb8d8" stroke="#1f2530" stroke-width="1.2"/><rect x="85" y="125" width="40" height="40" fill="#f3eee4" stroke="#1f2530" stroke-width="1.2"/><rect x="125" y="125" width="40" height="40" fill="#f3eee4" stroke="#1f2530" stroke-width="1.2"/><rect x="165" y="125" width="40" height="40" fill="#f3eee4" stroke="#1f2530" stroke-width="1.2"/><rect x="5" y="5" width="200" height="160" fill="none" stroke="#1f2530" stroke-width="2"/></svg>
+
+Hur stor andel av rektangeln är skuggad? Svara med ett bråk i enklaste form.`,
+            answer: { value: 0.6, unit: '', tol: 0.01 },
+            solution: `Rektangeln har 4 rader med 5 rutor i varje, alltså $4 \\cdot 5 = 20$ rutor. Räkna de skuggade rutorna rad för rad: $5 + 3 + 2 + 2 = 12$.
+
+Andelen skuggade rutor är därför $\\dfrac{12}{20}$. Både 12 och 20 är delbara med 4, så vi förkortar med 4:
+
+$$ \\frac{12}{20} = \\frac{12/4}{20/4} = \\frac{3}{5} $$
+
+Talen 3 och 5 har ingen gemensam faktor, så bråket går inte att förkorta mer.
+
+**Svar:** $\\dfrac{3}{5}$`,
+        },
+        {
+            level: 1,
+            question: `Vilket tal ska stå i rutan?<br>a)&nbsp;$\\dfrac{5}{6} = \\dfrac{\\square}{42}$&emsp;&emsp;b)&nbsp;$\\dfrac{36}{48} = \\dfrac{3}{\\square}$`,
+            answer: { value: 35, unit: '' },
+            delsvar: [
+                { del: 'a', value: 35, unit: '' },
+                { del: 'b', value: 4, unit: '' },
+            ],
+            solution: `**a)** Nämnaren 6 ska bli 42. Eftersom $6 \\cdot 7 = 42$ förlänger vi bråket med 7, och då multipliceras både täljaren och nämnaren med 7:
+
+$$ \\frac{5}{6} = \\frac{5 \\cdot 7}{6 \\cdot 7} = \\frac{35}{42} $$
+
+**Svar:** 35
+
+**b)** Täljaren 36 ska bli 3. Eftersom $36 / 12 = 3$ förkortar vi bråket med 12, och då divideras både täljaren och nämnaren med 12:
+
+$$ \\frac{36}{48} = \\frac{36/12}{48/12} = \\frac{3}{4} $$
+
+**Svar:** 4`,
+        },
+        {
+            level: 1,
+            question: `Vilket av bråken är **inte** lika stort som $\\dfrac{2}{5}$?`,
+            choices: [
+                `$\\dfrac{4}{10}$`,
+                `$\\dfrac{10}{25}$`,
+                `$\\dfrac{6}{15}$`,
+                `$\\dfrac{8}{25}$`,
+            ],
+            correct: 3,
+            solution: `Ett bråk är lika stort som $\\dfrac{2}{5}$ om det är en förlängning av $\\dfrac{2}{5}$, alltså om både täljaren och nämnaren är multiplicerade med samma tal:
+
+$$ \\frac{2 \\cdot 2}{5 \\cdot 2} = \\frac{4}{10} \\qquad \\frac{2 \\cdot 5}{5 \\cdot 5} = \\frac{10}{25} \\qquad \\frac{2 \\cdot 3}{5 \\cdot 3} = \\frac{6}{15} $$
+
+Bråket $\\dfrac{8}{25}$ har nämnaren 25, och $\\dfrac{2}{5}$ med nämnaren 25 är $\\dfrac{10}{25}$. Eftersom täljarna 8 och 10 är olika är $\\dfrac{8}{25}$ inte lika stort som $\\dfrac{2}{5}$. Det är mindre.
+
+**Svar:** $\\dfrac{8}{25}$`,
+        },
+        {
+            level: 1,
+            question: `Ellen har läst 45 av bokens 60 sidor. Omar har läst $\\dfrac{5}{8}$ av samma bok. Vem av dem har läst störst andel av boken?`,
+            choices: [
+                `Ellen`,
+                `Omar`,
+                `De har läst lika stor andel`,
+            ],
+            correct: 0,
+            solution: `Ellen har läst $\\dfrac{45}{60}$ av boken. Både 45 och 60 är delbara med 15, så vi förkortar med 15:
+
+$$ \\frac{45}{60} = \\frac{45/15}{60/15} = \\frac{3}{4} $$
+
+Nu jämför vi $\\dfrac{3}{4}$ med Omars $\\dfrac{5}{8}$. Vi förlänger $\\dfrac{3}{4}$ med 2, så att bråken får samma nämnare:
+
+$$ \\frac{3}{4} = \\frac{3 \\cdot 2}{4 \\cdot 2} = \\frac{6}{8} $$
+
+Eftersom $\\dfrac{6}{8}$ är större än $\\dfrac{5}{8}$ har Ellen läst störst andel.
+
+**Svar:** Ellen`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 1,
+            question: `Förkorta så långt det går.<br>a)&nbsp;$\\dfrac{84}{126}$&emsp;&emsp;b)&nbsp;$\\dfrac{105}{180}$`,
+            answer: { value: 0.6667, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 0.6667, unit: '', tol: 0.005 },
+                { del: 'b', value: 0.5833, unit: '', tol: 0.005 },
+            ],
+            solution: `Det går att förkorta i flera steg. Vi letar efter ett tal som både täljaren och nämnaren är delbara med, förkortar, och fortsätter tills det inte går längre.
+
+**a)** Båda talen är jämna, så vi förkortar med 2. Sedan är både 42 och 63 delbara med 7, och till sist är både 6 och 9 delbara med 3:
+
+$$ \\frac{84}{126} = \\frac{84/2}{126/2} = \\frac{42}{63} = \\frac{42/7}{63/7} = \\frac{6}{9} = \\frac{6/3}{9/3} = \\frac{2}{3} $$
+
+2 och 3 har ingen gemensam faktor, så bråket kan inte förkortas mer. (Det hade gått att förkorta med $2 \\cdot 7 \\cdot 3 = 42$ på en gång.)
+
+**Svar:** $\\dfrac{2}{3}$
+
+**b)** Talen slutar på 5 och 0, så båda är delbara med 5. Därefter är både 21 och 36 delbara med 3:
+
+$$ \\frac{105}{180} = \\frac{105/5}{180/5} = \\frac{21}{36} = \\frac{21/3}{36/3} = \\frac{7}{12} $$
+
+7 är ett primtal som inte går jämnt upp i 12, så bråket kan inte förkortas mer.
+
+**Svar:** $\\dfrac{7}{12}$`,
+        },
+        {
+            level: 2,
+            question: `Skriv bråken i storleksordning med det minsta först.
+
+$$ \\frac{5}{6} \\qquad \\frac{3}{4} \\qquad \\frac{7}{9} \\qquad \\frac{2}{3} $$`,
+            solution: `Vi gör om alla fyra bråken till samma nämnare. Nämnaren ska vara ett tal som 6, 4, 9 och 3 alla går jämnt upp i. Det minsta sådana talet är 36.
+
+Varje bråk förlängs med det tal som gör nämnaren till 36:
+
+$$ \\frac{5}{6} = \\frac{5 \\cdot 6}{6 \\cdot 6} = \\frac{30}{36} \\qquad \\frac{3}{4} = \\frac{3 \\cdot 9}{4 \\cdot 9} = \\frac{27}{36} $$
+
+$$ \\frac{7}{9} = \\frac{7 \\cdot 4}{9 \\cdot 4} = \\frac{28}{36} \\qquad \\frac{2}{3} = \\frac{2 \\cdot 12}{3 \\cdot 12} = \\frac{24}{36} $$
+
+När nämnarna är lika avgör täljarna: $24 < 27 < 28 < 30$.
+
+**Svar:** $\\dfrac{2}{3}$, $\\dfrac{3}{4}$, $\\dfrac{7}{9}$, $\\dfrac{5}{6}$`,
+        },
+        {
+            level: 2,
+            question: `Två klasser röstade om en klassresa. I klass A röstade 18 av 24 elever ja, och i klass B röstade 20 av 28 elever ja. I vilken klass var andelen ja-röster störst?`,
+            solution: `Andelen ja-röster är antalet ja-röster delat med antalet elever i klassen. Vi förkortar först båda bråken:
+
+$$ \\text{Klass A:}\\quad \\frac{18}{24} = \\frac{18/6}{24/6} = \\frac{3}{4} \\qquad\\qquad \\text{Klass B:}\\quad \\frac{20}{28} = \\frac{20/4}{28/4} = \\frac{5}{7} $$
+
+För att jämföra $\\dfrac{3}{4}$ och $\\dfrac{5}{7}$ förlänger vi varje bråk med det andra bråkets nämnare, så att båda får nämnaren 28:
+
+$$ \\frac{3}{4} = \\frac{3 \\cdot 7}{4 \\cdot 7} = \\frac{21}{28} \\qquad \\frac{5}{7} = \\frac{5 \\cdot 4}{7 \\cdot 4} = \\frac{20}{28} $$
+
+Eftersom $\\dfrac{21}{28}$ är större än $\\dfrac{20}{28}$ var andelen störst i klass A. Lägg märke till att klass B hade fler ja-röster (20 mot 18), men också fler elever, så andelen blev ändå mindre.
+
+**Svar:** I klass A`,
+        },
+        {
+            level: 2,
+            question: `Bestäm talet $x$.<br>a)&nbsp;$\\dfrac{x}{15} = \\dfrac{28}{35}$&emsp;&emsp;b)&nbsp;$\\dfrac{9}{x} = \\dfrac{15}{25}$`,
+            answer: { value: 12, unit: '' },
+            delsvar: [
+                { del: 'a', value: 12, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 15, unit: '', etikett: '$x =$' },
+            ],
+            solution: `Nämnaren 35 går inte att göra om till 15 genom att multiplicera eller dividera med ett heltal. Vi förkortar därför först det kända bråket så långt det går, och förlänger sedan.
+
+**a)** Både 28 och 35 är delbara med 7:
+
+$$ \\frac{28}{35} = \\frac{28/7}{35/7} = \\frac{4}{5} $$
+
+Nämnaren 5 ska bli 15, så vi förlänger med 3:
+
+$$ \\frac{4}{5} = \\frac{4 \\cdot 3}{5 \\cdot 3} = \\frac{12}{15} $$
+
+Alltså är $\\dfrac{x}{15} = \\dfrac{12}{15}$, och då måste $x = 12$.
+
+**Svar:** $x = 12$
+
+**b)** Både 15 och 25 är delbara med 5:
+
+$$ \\frac{15}{25} = \\frac{15/5}{25/5} = \\frac{3}{5} $$
+
+Här är det täljaren som är känd: 3 ska bli 9, så vi förlänger med 3:
+
+$$ \\frac{3}{5} = \\frac{3 \\cdot 3}{5 \\cdot 3} = \\frac{9}{15} $$
+
+Alltså är $\\dfrac{9}{x} = \\dfrac{9}{15}$, och då måste $x = 15$.
+
+**Svar:** $x = 15$`,
+        },
+        {
+            level: 2,
+            question: `Moa ska förkorta $\\dfrac{3 + 5}{3 + 7}$. Hon stryker de båda treorna och får $\\dfrac{5}{7}$.<br>a) Har Moa räknat rätt? Motivera.<br>b) Förkorta $\\dfrac{3 + 5}{3 + 7}$ så långt det går.<br>c) Vilket räknesätt ska stå i stället för plus i både täljaren och nämnaren för att Moas metod ska ge rätt svar?`,
+            answer: { value: 0.8, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.8, unit: '', tol: 0.01 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Att stryka likadana tal i täljaren och nämnaren betyder att man dividerar båda med samma tal, alltså förkortar. Det går bara när talen är **faktorer**, det vill säga när det står gångertecken mellan dem. Här står det plustecken, så treorna får inte strykas.
+
+Räknar vi ut täljaren och nämnaren först ser vi att bråket är
+
+$$ \\frac{3 + 5}{3 + 7} = \\frac{8}{10} $$
+
+och $\\dfrac{8}{10}$ är inte lika med $\\dfrac{5}{7}$: med nämnaren 70 blir de $\\dfrac{56}{70}$ och $\\dfrac{50}{70}$.
+
+**Svar:** Nej. Treorna får inte strykas, eftersom det står plustecken mellan talen.
+
+**b)** Täljaren och nämnaren räknas ut först, och sedan förkortar vi med 2:
+
+$$ \\frac{3 + 5}{3 + 7} = \\frac{8}{10} = \\frac{8/2}{10/2} = \\frac{4}{5} $$
+
+**Svar:** $\\dfrac{4}{5}$
+
+**c)** Med gångertecken är 3 en faktor i både täljaren och nämnaren, och då är strykningen samma sak som att förkorta med 3:
+
+$$ \\frac{3 \\cdot 5}{3 \\cdot 7} = \\frac{15}{21} = \\frac{15/3}{21/3} = \\frac{5}{7} $$
+
+**Svar:** Multiplikation`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ida påstår: ”Det finns inget bråk mellan $\\dfrac{1}{3}$ och $\\dfrac{3}{8}$. Med nämnaren 24 blir de $\\dfrac{8}{24}$ och $\\dfrac{9}{24}$, och det finns inget heltal mellan 8 och 9.”<br>a) Visa att Ida har gjort om bråken till nämnaren 24 på rätt sätt.<br>b) Har Ida rätt i sin slutsats? Om inte, ange två olika bråk som ligger mellan $\\dfrac{1}{3}$ och $\\dfrac{3}{8}$, och visa att de gör det.<br>c) Visa att det mellan två olika positiva bråk alltid finns ett tredje bråk.`,
+            solution: `**a)** Vi förlänger $\\dfrac{1}{3}$ med 8 och $\\dfrac{3}{8}$ med 3:
+
+$$ \\frac{1}{3} = \\frac{1 \\cdot 8}{3 \\cdot 8} = \\frac{8}{24} \\qquad \\frac{3}{8} = \\frac{3 \\cdot 3}{8 \\cdot 3} = \\frac{9}{24} $$
+
+**Svar:** Omskrivningarna stämmer: $\\dfrac{1}{3} = \\dfrac{8}{24}$ och $\\dfrac{3}{8} = \\dfrac{9}{24}$.
+
+**b)** Ida har bara visat att det inte finns något bråk med nämnaren **24** mellan dem. Förlänger vi båda bråken ännu mer, till exempel med 3, så att nämnaren blir 72, uppstår det plats mellan täljarna:
+
+$$ \\frac{8}{24} = \\frac{8 \\cdot 3}{24 \\cdot 3} = \\frac{24}{72} \\qquad \\frac{9}{24} = \\frac{9 \\cdot 3}{24 \\cdot 3} = \\frac{27}{72} $$
+
+Mellan täljarna 24 och 27 finns heltalen 25 och 26. Eftersom alla fyra bråken har samma nämnare gäller
+
+$$ \\frac{24}{72} < \\frac{25}{72} < \\frac{26}{72} < \\frac{27}{72} $$
+
+så både $\\dfrac{25}{72}$ och $\\dfrac{26}{72}$ ligger mellan $\\dfrac{1}{3}$ och $\\dfrac{3}{8}$.
+
+**Svar:** Nej, Ida har fel. Till exempel ligger $\\dfrac{25}{72}$ och $\\dfrac{26}{72}$ mellan bråken.
+
+**c)** Vi gör som i b), men med bokstäver. Kalla de två bråken $\\dfrac{a}{b}$ och $\\dfrac{c}{d}$, där $a$, $b$, $c$ och $d$ är positiva heltal och $\\dfrac{a}{b}$ är det mindre bråket.
+
+Först ger vi bråken samma nämnare $b \\cdot d$, genom att förlänga $\\dfrac{a}{b}$ med $d$ och $\\dfrac{c}{d}$ med $b$:
+
+$$ \\frac{a}{b} = \\frac{a \\cdot d}{b \\cdot d} \\qquad \\frac{c}{d} = \\frac{c \\cdot b}{d \\cdot b} $$
+
+Täljarna $a \\cdot d$ och $c \\cdot b$ är heltal, och eftersom nämnarna är lika och $\\dfrac{a}{b}$ är mindre är $a \\cdot d < c \\cdot b$. Två olika heltal skiljer sig med minst 1, men det kan vara precis 1, som för Ida. Därför förlänger vi båda bråken med 2:
+
+$$ \\frac{a}{b} = \\frac{2 \\cdot a \\cdot d}{2 \\cdot b \\cdot d} \\qquad \\frac{c}{d} = \\frac{2 \\cdot c \\cdot b}{2 \\cdot b \\cdot d} $$
+
+Nu skiljer sig täljarna med minst 2, så heltalet $2 \\cdot a \\cdot d + 1$ ligger mellan dem. Bråket
+
+$$ \\frac{2 \\cdot a \\cdot d + 1}{2 \\cdot b \\cdot d} $$
+
+har samma nämnare som de båda andra och en täljare mellan deras täljare, så det ligger mellan $\\dfrac{a}{b}$ och $\\dfrac{c}{d}$. Kontroll med Idas bråk: $a = 1$, $b = 3$, $c = 3$ och $d = 8$ ger $\\dfrac{2 \\cdot 1 \\cdot 8 + 1}{2 \\cdot 3 \\cdot 8} = \\dfrac{17}{48}$, och med nämnaren 48 är $\\dfrac{1}{3} = \\dfrac{16}{48}$ och $\\dfrac{3}{8} = \\dfrac{18}{48}$.
+
+Därmed är det visat att det mellan två olika positiva bråk alltid finns ett tredje bråk. Upprepar man resonemanget finns det till och med oändligt många.`,
+        },
+        {
+            level: 3,
+            question: `Om man adderar 1 till både täljaren och nämnaren i $\\dfrac{2}{5}$ får man $\\dfrac{3}{6}$.<br>a) Visa att $\\dfrac{3}{6}$ är större än $\\dfrac{2}{5}$.<br>b) Visa att det gäller generellt: om $a$ och $b$ är positiva heltal och $a < b$, så är $\\dfrac{a + 1}{b + 1}$ större än $\\dfrac{a}{b}$.<br>c) Gäller det också när täljaren är större än nämnaren? Undersök med bråket $\\dfrac{7}{4}$.`,
+            solution: `**a)** Vi förlänger varje bråk med det andra bråkets nämnare, så att båda får nämnaren 30:
+
+$$ \\frac{2}{5} = \\frac{2 \\cdot 6}{5 \\cdot 6} = \\frac{12}{30} \\qquad \\frac{3}{6} = \\frac{3 \\cdot 5}{6 \\cdot 5} = \\frac{15}{30} $$
+
+Täljaren 15 är större än 12, så $\\dfrac{3}{6}$ är större.
+
+**Svar:** $\\dfrac{3}{6} = \\dfrac{15}{30}$ är större än $\\dfrac{2}{5} = \\dfrac{12}{30}$.
+
+**b)** Vi gör precis som i a), men med bokstäver. Vi förlänger $\\dfrac{a}{b}$ med $b + 1$ och $\\dfrac{a + 1}{b + 1}$ med $b$, så att båda får nämnaren $b \\cdot (b + 1)$:
+
+$$ \\frac{a}{b} = \\frac{a \\cdot (b + 1)}{b \\cdot (b + 1)} = \\frac{a \\cdot b + a}{b \\cdot (b + 1)} \\qquad \\frac{a + 1}{b + 1} = \\frac{(a + 1) \\cdot b}{(b + 1) \\cdot b} = \\frac{a \\cdot b + b}{b \\cdot (b + 1)} $$
+
+Nämnarna är lika, så det är täljarna som avgör. Båda täljarna innehåller $a \\cdot b$. Det enda som skiljer är att den första har $+\\,a$ och den andra $+\\,b$. Eftersom $a < b$ är $a \\cdot b + a < a \\cdot b + b$, och därför är $\\dfrac{a + 1}{b + 1}$ större än $\\dfrac{a}{b}$.
+
+Kontroll med a): $a = 2$ och $b = 5$ ger täljarna $2 \\cdot 5 + 2 = 12$ och $2 \\cdot 5 + 5 = 15$, precis som där.
+
+**Svar:** När nämnarna görs lika blir täljarna $a \\cdot b + a$ och $a \\cdot b + b$, och eftersom $a < b$ är $\\dfrac{a + 1}{b + 1}$ alltid störst.
+
+**c)** Bråket $\\dfrac{7}{4}$ blir $\\dfrac{8}{5}$. Med nämnaren 20:
+
+$$ \\frac{7}{4} = \\frac{7 \\cdot 5}{4 \\cdot 5} = \\frac{35}{20} \\qquad \\frac{8}{5} = \\frac{8 \\cdot 4}{5 \\cdot 4} = \\frac{32}{20} $$
+
+Här blev bråket mindre. Det stämmer med b): när $a > b$ är $a \\cdot b + a$ större än $a \\cdot b + b$, så olikheten vänder.
+
+**Svar:** Nej. $\\dfrac{7}{4}$ blir $\\dfrac{8}{5}$, som är mindre, eftersom $\\dfrac{32}{20} < \\dfrac{35}{20}$.`,
+        },
+        {
+            level: 3,
+            question: `a) Vilket bråk med nämnaren 7 ligger närmast $\\dfrac{5}{9}$?<br>b) Visa att inget bråk med en nämnare mindre än 9 ligger närmare $\\dfrac{5}{9}$ än bråket du fick i a).`,
+            answer: { value: 0.5714, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 0.5714, unit: '', tol: 0.005 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Bråken med nämnaren 7 är $\\dfrac{1}{7}, \\dfrac{2}{7}, \\ldots, \\dfrac{6}{7}$. För att kunna jämföra dem med $\\dfrac{5}{9}$ gör vi om allt till nämnaren $7 \\cdot 9 = 63$:
+
+$$ \\frac{5}{9} = \\frac{5 \\cdot 7}{9 \\cdot 7} = \\frac{35}{63} $$
+
+Ett bråk med nämnaren 7 förlängs med 9, så täljaren blir 9 gånger så stor. Täljarna blir då 9, 18, 27, 36, 45 och 54. Närmast 35 ligger 36 (skillnaden 1). Näst närmast är 27 (skillnaden 8). Bråket är alltså
+
+$$ \\frac{36}{63} = \\frac{36/9}{63/9} = \\frac{4}{7} $$
+
+och det skiljer sig från $\\dfrac{5}{9}$ med $\\dfrac{1}{63}$.
+
+**Svar:** $\\dfrac{4}{7}$
+
+**b)** Att pröva alla bråk ett i taget tar lång tid. I stället tar vi ett godtyckligt bråk $\\dfrac{n}{d}$, där $n$ och $d$ är heltal, $n \\geq 0$ och nämnaren $d$ är 1, 2, 3, 4, 5, 6, 7 eller 8. Med den gemensamma nämnaren $9 \\cdot d$ blir
+
+$$ \\frac{n}{d} = \\frac{9 \\cdot n}{9 \\cdot d} \\qquad \\frac{5}{9} = \\frac{5 \\cdot d}{9 \\cdot d} $$
+
+Avståndet mellan bråken är alltså ett bråk med nämnaren $9 \\cdot d$ och en täljare som är skillnaden mellan heltalen $9 \\cdot n$ och $5 \\cdot d$.
+
+Den skillnaden kan inte vara 0. Då vore $9 \\cdot n = 5 \\cdot d$, och eftersom 5 och 9 saknar gemensam faktor måste då $d$ vara delbart med 9, vilket ingen av nämnarna 1 till 8 är. Täljaren i avståndet är därför minst 1, och avståndet är minst $\\dfrac{1}{9 \\cdot d}$.
+
+- **Nämnare 1 till 6:** avståndet är minst $\\dfrac{1}{9 \\cdot 6} = \\dfrac{1}{54}$. Det är större än $\\dfrac{1}{63}$, eftersom delarna blir större när en hel delas i färre delar.
+- **Nämnare 7:** det närmaste bråket är $\\dfrac{4}{7}$ enligt a).
+- **Nämnare 8:** avståndet $\\dfrac{1}{72}$ hade varit mindre än $\\dfrac{1}{63}$. Det kräver att $9 \\cdot n$ skiljer sig från $5 \\cdot 8 = 40$ med exakt 1, alltså att $9 \\cdot n$ är 39 eller 41. Ingen av dem är delbar med 9, så det går inte. Nästa möjliga skillnad är redan 2, och $\\dfrac{2}{72} = \\dfrac{1}{36}$ är större än $\\dfrac{1}{63}$. (Det närmaste bråket med nämnaren 8 är i själva verket $\\dfrac{4}{8} = \\dfrac{36}{72}$, med skillnaden 4.)
+
+Alltså finns det inget bråk med en nämnare mindre än 9 som ligger närmare $\\dfrac{5}{9}$ än $\\dfrac{4}{7}$, och därmed är påståendet visat.`,
+        },
+        {
+            level: 3,
+            question: `För vilka positiva heltal $n$ ligger $\\dfrac{n}{12}$ mellan $\\dfrac{2}{5}$ och $\\dfrac{3}{4}$? Motivera att du har hittat alla.`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { values: [5, 6, 7, 8], unit: '', etikett: '$n =$' },
+            ],
+            solution: `Vi gör om alla tre bråken till samma nämnare. Talet 60 är delbart med både 12, 5 och 4:
+
+$$ \\frac{2}{5} = \\frac{2 \\cdot 12}{5 \\cdot 12} = \\frac{24}{60} \\qquad \\frac{n}{12} = \\frac{n \\cdot 5}{12 \\cdot 5} = \\frac{5 \\cdot n}{60} \\qquad \\frac{3}{4} = \\frac{3 \\cdot 15}{4 \\cdot 15} = \\frac{45}{60} $$
+
+När nämnarna är lika avgör täljarna. Bråket $\\dfrac{n}{12}$ ligger alltså mellan de två andra precis när
+
+$$ 24 < 5 \\cdot n < 45 $$
+
+Talet $5 \\cdot n$ är en multipel av 5. Multiplerna av 5 som är större än 24 och mindre än 45 är 25, 30, 35 och 40, alltså $n = 5$, 6, 7 och 8.
+
+Fler finns inte: $n = 4$ ger $5 \\cdot 4 = 20$, som är mindre än 24, och $n = 9$ ger $5 \\cdot 9 = 45$, som är lika med $\\dfrac{3}{4}$ och alltså inte ligger mellan. Mindre och större $n$ hamnar ännu längre utanför.
+
+Kontroll: $\\dfrac{5}{12} = \\dfrac{25}{60}$ och $\\dfrac{8}{12} = \\dfrac{40}{60}$ ligger båda mellan $\\dfrac{24}{60}$ och $\\dfrac{45}{60}$.
+
+**Svar:** $n = 5$, 6, 7 och 8`,
+        },
+        {
+            level: 3,
+            question: `Vilket av bråken är störst? Lös uppgiften utan att skriva om bråken i decimalform.`,
+            choices: [
+                `$\\dfrac{12}{13}$`,
+                `$\\dfrac{10}{11}$`,
+                `$\\dfrac{13}{14}$`,
+                `$\\dfrac{11}{12}$`,
+            ],
+            correct: 2,
+            solution: `**Insikten:** i varje bråk är täljaren exakt 1 mindre än nämnaren. Varje bråk är alltså en hel minus en enda del:
+
+$$ \\frac{10}{11} = \\frac{11}{11} - \\frac{1}{11} \\qquad \\frac{11}{12} = \\frac{12}{12} - \\frac{1}{12} \\qquad \\frac{12}{13} = \\frac{13}{13} - \\frac{1}{13} \\qquad \\frac{13}{14} = \\frac{14}{14} - \\frac{1}{14} $$
+
+Det bråk som saknar minst för att bli en hel är störst. Delarna $\\dfrac{1}{11}$, $\\dfrac{1}{12}$, $\\dfrac{1}{13}$ och $\\dfrac{1}{14}$ har samma täljare, och ju fler delar en hel delas i, desto mindre är varje del. Minst är alltså $\\dfrac{1}{14}$, och därför är $\\dfrac{13}{14}$ störst.
+
+Kontroll mot det näst största: med nämnaren $13 \\cdot 14 = 182$ blir $\\dfrac{13}{14} = \\dfrac{169}{182}$ och $\\dfrac{12}{13} = \\dfrac{168}{182}$.
+
+**Svar:** $\\dfrac{13}{14}$`,
+        },
+        {
+            level: 2,
+            question: `Två saftblandningar står på bänken. Blandning A består av 2 dl saft och 7 dl vatten, och blandning B består av 3 dl saft och 10 dl vatten.
+
+<svg viewBox="0 42 360 243" width="489" height="330" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två glas med saftblandning. Glas A innehåller 2 dl saft och 7 dl vatten, glas B innehåller 3 dl saft och 10 dl vatten."><line x1="10" y1="211" x2="350" y2="211" stroke="#8a7a60" stroke-width="2"/><rect x="52" y="111" width="76" height="97" rx="4" fill="#e7a3b0" opacity="0.85"/><line x1="52" y1="111" x2="128" y2="111" stroke="#b5485c" stroke-width="1.4"/><path d="M 44 50 Q 50 50 50 58 L 50 204 Q 50 210 56 210 L 124 210 Q 130 210 130 204 L 130 50" fill="none" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="62" y1="123" x2="62" y2="194" stroke="#f6d3da" stroke-width="3" stroke-linecap="round"/><text x="90" y="236" font-size="14" font-weight="600" text-anchor="middle" fill="#0f1620">Blandning A</text><text x="90" y="256" font-size="14" text-anchor="middle" fill="#0f1620">2 dl saft</text><text x="90" y="275" font-size="14" text-anchor="middle" fill="#0f1620">7 dl vatten</text><rect x="232" y="67" width="76" height="141" rx="4" fill="#e7a3b0" opacity="0.85"/><line x1="232" y1="67" x2="308" y2="67" stroke="#b5485c" stroke-width="1.4"/><path d="M 224 50 Q 230 50 230 58 L 230 204 Q 230 210 236 210 L 304 210 Q 310 210 310 204 L 310 50" fill="none" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="242" y1="79" x2="242" y2="194" stroke="#f6d3da" stroke-width="3" stroke-linecap="round"/><text x="270" y="236" font-size="14" font-weight="600" text-anchor="middle" fill="#0f1620">Blandning B</text><text x="270" y="256" font-size="14" text-anchor="middle" fill="#0f1620">3 dl saft</text><text x="270" y="275" font-size="14" text-anchor="middle" fill="#0f1620">10 dl vatten</text></svg>
+
+a) Vilken blandning har störst andel saft?<br>b) Båda blandningarna hälls ihop i en stor kanna. Visa att andelen saft i kannan ligger mellan andelarna i blandning A och blandning B.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Andelen saft är mängden saft delat med hela blandningens mängd, inte med mängden vatten. Blandning A rymmer $2 + 7 = 9\\ \\mathrm{dl}$ och blandning B $3 + 10 = 13\\ \\mathrm{dl}$:
+
+$$ \\text{A:}\\quad \\frac{2}{9} \\qquad\\qquad \\text{B:}\\quad \\frac{3}{13} $$
+
+Vi förlänger varje bråk med det andra bråkets nämnare, så att båda får nämnaren $9 \\cdot 13 = 117$:
+
+$$ \\frac{2}{9} = \\frac{2 \\cdot 13}{9 \\cdot 13} = \\frac{26}{117} \\qquad \\frac{3}{13} = \\frac{3 \\cdot 9}{13 \\cdot 9} = \\frac{27}{117} $$
+
+Nämnarna är lika och täljaren 27 är större än 26, så andelen saft är störst i B.
+
+**Svar:** Blandning B har störst andel saft.
+
+**b)** I kannan finns $2 + 3 = 5\\ \\mathrm{dl}$ saft av sammanlagt $9 + 13 = 22\\ \\mathrm{dl}$, alltså andelen $\\dfrac{5}{22}$.
+
+Jämför med A, med nämnaren $9 \\cdot 22 = 198$:
+
+$$ \\frac{2}{9} = \\frac{2 \\cdot 22}{9 \\cdot 22} = \\frac{44}{198} \\qquad \\frac{5}{22} = \\frac{5 \\cdot 9}{22 \\cdot 9} = \\frac{45}{198} $$
+
+Jämför med B, med nämnaren $22 \\cdot 13 = 286$:
+
+$$ \\frac{5}{22} = \\frac{5 \\cdot 13}{22 \\cdot 13} = \\frac{65}{286} \\qquad \\frac{3}{13} = \\frac{3 \\cdot 22}{13 \\cdot 22} = \\frac{66}{286} $$
+
+Alltså är $\\dfrac{2}{9} < \\dfrac{5}{22}$ och $\\dfrac{5}{22} < \\dfrac{3}{13}$. Det är rimligt: när en svagare och en starkare blandning hälls ihop blir resultatet starkare än den svaga men svagare än den starka.
+
+**Svar:** Andelen i kannan är $\\dfrac{5}{22}$, och eftersom $\\dfrac{44}{198} < \\dfrac{45}{198}$ och $\\dfrac{65}{286} < \\dfrac{66}{286}$ ligger den mellan $\\dfrac{2}{9}$ och $\\dfrac{3}{13}$.`,
+        },
+        {
+            level: 3,
+            question: `För vilka positiva heltal $n$ går bråket $\\dfrac{n}{n + 4}$ att förkorta? Motivera att svaret gäller för alla $n$.`,
+            solution: `Ett bråk går att förkorta när täljaren och nämnaren har en gemensam faktor, alltså ett heltal större än 1 som går jämnt upp i båda. Vi delar upp i två fall.
+
+**$n$ är jämnt.** Då är också $n + 4$ jämnt, eftersom ett jämnt tal plus 4 är jämnt. Både täljaren och nämnaren är delbara med 2, så bråket går att förkorta med 2. Till exempel ger $n = 6$ bråket
+
+$$ \\frac{6}{10} = \\frac{6/2}{10/2} = \\frac{3}{5} $$
+
+**$n$ är udda.** Anta att ett heltal $t$ större än 1 går jämnt upp i både $n$ och $n + 4$. Då är båda talen multipler av $t$, och skillnaden mellan två multipler av $t$ är också en multipel av $t$ (till exempel är $35 - 21 = 14$ en multipel av 7). Skillnaden mellan nämnaren och täljaren är
+
+$$ (n + 4) - n = 4 $$
+
+så $t$ går jämnt upp i 4, och då är $t$ antingen 2 eller 4. Men $n$ är udda, så varken 2 eller 4 går jämnt upp i $n$. Någon gemensam faktor finns alltså inte, och bråket går inte att förkorta. Till exempel kan $\\dfrac{9}{13}$ inte förkortas.
+
+Varje positivt heltal är antingen jämnt eller udda, så de två fallen täcker alla $n$.
+
+**Svar:** Bråket går att förkorta precis när $n$ är ett jämnt tal.`,
+        },
+        {
+            level: 3,
+            question: `Elin vet att ett bråk inte ändras när täljaren och nämnaren multipliceras med samma tal. Hon påstår att bråket inte heller ändras om man multiplicerar täljaren med sig själv och nämnaren med sig själv, så att $\\dfrac{a}{b}$ blir $\\dfrac{a^2}{b^2}$.<br>a) Pröva Elins påstående med bråket $\\dfrac{2}{3}$.<br>b) Undersök för vilka positiva heltal $a$ och $b$ Elins påstående stämmer. Avgör också i de övriga fallen om bråket blir större eller mindre.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Bråket $\\dfrac{2}{3}$ blir $\\dfrac{2^2}{3^2} = \\dfrac{4}{9}$. Vi förlänger $\\dfrac{2}{3}$ med 3, så att båda bråken får nämnaren 9:
+
+$$ \\frac{2}{3} = \\frac{2 \\cdot 3}{3 \\cdot 3} = \\frac{6}{9} $$
+
+Eftersom $\\dfrac{4}{9}$ är mindre än $\\dfrac{6}{9}$ har bråket blivit mindre.
+
+**Svar:** Påståendet stämmer inte för $\\dfrac{2}{3}$, eftersom $\\dfrac{4}{9}$ är mindre än $\\dfrac{2}{3} = \\dfrac{6}{9}$.
+
+**b)** Vi gör som i a), men med bokstäver. Vi förlänger $\\dfrac{a}{b}$ med $b$, så att det får samma nämnare $b^2 = b \\cdot b$ som det nya bråket:
+
+$$ \\frac{a}{b} = \\frac{a \\cdot b}{b \\cdot b} \\qquad \\frac{a^2}{b^2} = \\frac{a \\cdot a}{b \\cdot b} $$
+
+Nämnarna är lika, så det är täljarna $a \\cdot b$ och $a \\cdot a$ som avgör. Båda är $a$ gånger något, och eftersom $a$ är positivt är det den andra faktorn som avgör:
+
+- Om $a < b$ är $a \\cdot a < a \\cdot b$, så det nya bråket är **mindre**.
+- Om $a = b$ är täljarna lika, så bråket är **oförändrat**. Då är bråket lika med 1, och $1^2 = 1$.
+- Om $a > b$ är $a \\cdot a > a \\cdot b$, så det nya bråket är **större**. Till exempel blir $\\dfrac{3}{2} = \\dfrac{6}{4}$ till $\\dfrac{9}{4}$.
+
+Felet i Elins resonemang syns också direkt: täljaren multipliceras med $a$ och nämnaren med $b$. Det är samma tal bara när $a = b$, och det är bara då det är en förlängning.
+
+**Svar:** Påståendet stämmer bara när $a = b$, alltså när bråket är lika med 1. När täljaren är mindre än nämnaren blir bråket mindre, och när täljaren är större blir det större.`,
         },
     ],
 
@@ -88690,11 +91588,11 @@ Kontroll av de övriga: $\\dfrac{1}{4} = \\dfrac{3}{12}$ är för litet, $\\dfra
                 `$\\dfrac{3}{9}$`,
             ],
             correct: 1,
-            solution: `Bråken har samma nämnare — addera täljarna och behåll nämnaren:
+            solution: `Bråken har samma nämnare. Addera täljarna och behåll nämnaren:
 
 $$ \\frac{2}{9} + \\frac{5}{9} = \\frac{2 + 5}{9} = \\frac{7}{9} $$
 
-Nämnarna ska **inte** adderas — nämnaren anger bara hur stora delarna är.
+Nämnarna ska **inte** adderas: nämnaren anger bara hur stora delarna är.
 
 **Svar:** $\\dfrac{7}{9}$`,
         },
@@ -88745,7 +91643,7 @@ $$ 2\\frac{3}{4} = \\frac{2 \\cdot 4 + 3}{4} = \\frac{11}{4} $$
 
 $$ \\frac{3}{4} + \\frac{5}{6} = \\frac{3 \\cdot 3}{4 \\cdot 3} + \\frac{5 \\cdot 2}{6 \\cdot 2} = \\frac{9}{12} + \\frac{10}{12} = \\frac{19}{12} $$
 
-Att addera täljare och nämnare var för sig ($\\dfrac{8}{10}$) är fel — bråken måste först få samma nämnare.
+Att addera täljare och nämnare var för sig ($\\dfrac{8}{10}$) är fel: bråken måste först få samma nämnare.
 
 **Svar:** $\\dfrac{19}{12}$`,
         },
@@ -88780,7 +91678,7 @@ Kontroll: $120 = 20 \\cdot 6 = 24 \\cdot 5$, så 120 är delbart med båda nämn
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Beräkna $\\dfrac{5}{6} + \\dfrac{3}{8} - \\dfrac{7}{12}$. Svara i enklaste bråkform.`,
             choices: [
                 `$\\dfrac{1}{24}$`,
@@ -88805,10 +91703,10 @@ $$ \\frac{15}{24} = \\frac{15/3}{24/3} = \\frac{5}{8} $$
 
 **Svar:** $\\dfrac{5}{8}$
 
-**Generell slutsats:** med fler än två bråk lönar det sig alltid att hitta EN gemensam nämnare för alla på en gång — och kom ihåg att förkorta svaret.`,
+**Generell slutsats:** med fler än två bråk lönar det sig alltid att hitta EN gemensam nämnare för alla på en gång, och kom ihåg att förkorta svaret.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Beräkna $\\dfrac{7}{36} - \\dfrac{5}{54}$. Bestäm den minsta gemensamma nämnaren med primtalsfaktorisering och svara i enklaste bråkform.`,
             choices: [
                 `$\\dfrac{2}{18}$`,
@@ -88832,6 +91730,450 @@ $$ \\frac{7}{36} - \\frac{5}{54} = \\frac{7 \\cdot 3}{36 \\cdot 3} - \\frac{5 \\
 11 är ett primtal som inte går jämnt upp i 108, så bråket går inte att förkorta. Att i stället multiplicera nämnarna ($36 \\cdot 54 = 1\\,944$) ger $\\dfrac{198}{1\\,944}$, som är samma tal men måste förkortas med 18 för att bli enklaste form.
 
 **Svar:** $\\dfrac{11}{108}$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Beräkna och svara i blandad form.<br>a)&nbsp;$2\\frac{3}{5} + 1\\frac{4}{5}$&emsp;&emsp;b)&nbsp;$3 - \\dfrac{5}{8}$`,
+            answer: { value: 22 / 5, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 22 / 5, unit: '', tol: 0.001 },
+                { del: 'b', value: 19 / 8, unit: '', tol: 0.001 },
+            ],
+            solution: `**a)** Vid beräkningar används bråkform, så vi gör först om båda talen. Multiplicera heltalet med nämnaren och addera täljaren:
+
+$$ 2\\frac{3}{5} = \\frac{2 \\cdot 5 + 3}{5} = \\frac{13}{5} \\qquad 1\\frac{4}{5} = \\frac{1 \\cdot 5 + 4}{5} = \\frac{9}{5} $$
+
+Bråken har samma nämnare, så täljarna adderas och nämnaren behålls:
+
+$$ \\frac{13}{5} + \\frac{9}{5} = \\frac{13 + 9}{5} = \\frac{22}{5} $$
+
+Till blandad form: $4 \\cdot 5 = 20$ ryms i 22, och kvar blir $22 - 20 = 2$ femtedelar, alltså $\\dfrac{22}{5} = 4\\frac{2}{5}$.
+
+**Svar:** $4\\frac{2}{5}$, det vill säga $\\dfrac{22}{5}$
+
+**b)** Skriv heltalet 3 som ett bråk med nämnaren 8. En hel är åtta åttondelar, så tre hela är $3 \\cdot 8 = 24$ åttondelar:
+
+$$ 3 - \\frac{5}{8} = \\frac{24}{8} - \\frac{5}{8} = \\frac{24 - 5}{8} = \\frac{19}{8} $$
+
+Till blandad form: $2 \\cdot 8 = 16$ ryms i 19, och kvar blir $19 - 16 = 3$ åttondelar, alltså $\\dfrac{19}{8} = 2\\frac{3}{8}$.
+
+Rimlighet: $\\dfrac{5}{8}$ är lite mer än en halv, och 3 minus lite mer än en halv är lite mindre än $2\\frac{1}{2}$.
+
+**Svar:** $2\\frac{3}{8}$, det vill säga $\\dfrac{19}{8}$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en chokladkaka med 12 lika stora bitar. Bitarna som Ali åt är blå och bitarna som Bea åt är orange.
+
+<svg viewBox="6 2 302 180" width="384" height="229" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En chokladkaka med 12 lika stora bitar i tre rader och fyra kolumner. Tre bitar är blå och markerar Alis bitar, fem bitar är orange och markerar Beas bitar. Fyra bitar är omarkerade."><rect x="12" y="8" width="220" height="168" rx="7" fill="#5e3720" stroke="#0f1620" stroke-width="1.6"/><rect x="20" y="16" width="48" height="48" rx="4" fill="#8fb8d8" stroke="#2563c9" stroke-width="1.4"/><rect x="20" y="68" width="48" height="48" rx="4" fill="#8fb8d8" stroke="#2563c9" stroke-width="1.4"/><rect x="20" y="120" width="48" height="48" rx="4" fill="#8fb8d8" stroke="#2563c9" stroke-width="1.4"/><rect x="72" y="16" width="48" height="48" rx="4" fill="#f2c48d" stroke="#c56a1a" stroke-width="1.4"/><rect x="72" y="68" width="48" height="48" rx="4" fill="#f2c48d" stroke="#c56a1a" stroke-width="1.4"/><rect x="72" y="120" width="48" height="48" rx="4" fill="#f2c48d" stroke="#c56a1a" stroke-width="1.4"/><rect x="124" y="16" width="48" height="48" rx="4" fill="#f2c48d" stroke="#c56a1a" stroke-width="1.4"/><rect x="124" y="68" width="48" height="48" rx="4" fill="#f2c48d" stroke="#c56a1a" stroke-width="1.4"/><rect x="124" y="120" width="48" height="48" rx="4" fill="#8a5634" stroke="#4e2c18" stroke-width="1.4"/><rect x="131" y="127" width="34" height="34" rx="3" fill="none" stroke="#a8714a" stroke-width="1.2"/><rect x="176" y="16" width="48" height="48" rx="4" fill="#8a5634" stroke="#4e2c18" stroke-width="1.4"/><rect x="183" y="23" width="34" height="34" rx="3" fill="none" stroke="#a8714a" stroke-width="1.2"/><rect x="176" y="68" width="48" height="48" rx="4" fill="#8a5634" stroke="#4e2c18" stroke-width="1.4"/><rect x="183" y="75" width="34" height="34" rx="3" fill="none" stroke="#a8714a" stroke-width="1.2"/><rect x="176" y="120" width="48" height="48" rx="4" fill="#8a5634" stroke="#4e2c18" stroke-width="1.4"/><rect x="183" y="127" width="34" height="34" rx="3" fill="none" stroke="#a8714a" stroke-width="1.2"/><rect x="252" y="60" width="18" height="18" rx="3" fill="#8fb8d8" stroke="#2563c9" stroke-width="1.4"/><text x="278" y="75" font-size="15" fill="#0f1620">Ali</text><rect x="252" y="100" width="18" height="18" rx="3" fill="#f2c48d" stroke="#c56a1a" stroke-width="1.4"/><text x="278" y="115" font-size="15" fill="#0f1620">Bea</text></svg>
+
+a) Hur stor del av chokladkakan åt Ali och Bea tillsammans?<br>b) Hur stor del av chokladkakan är kvar?
+
+Svara i enklaste bråkform.`,
+            answer: { value: 2 / 3, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 2 / 3, unit: '', tol: 0.001, etikett: 'tillsammans' },
+                { del: 'b', value: 1 / 3, unit: '', tol: 0.001, etikett: 'kvar' },
+            ],
+            solution: `**a)** Varje bit är en tolftedel av kakan. Ali åt 3 bitar och Bea åt 5 bitar, alltså $\\dfrac{3}{12}$ och $\\dfrac{5}{12}$. Bråken har samma nämnare, så täljarna adderas:
+
+$$ \\frac{3}{12} + \\frac{5}{12} = \\frac{3 + 5}{12} = \\frac{8}{12} = \\frac{8/4}{12/4} = \\frac{2}{3} $$
+
+**Svar:** $\\dfrac{2}{3}$
+
+**b)** Hela kakan är $\\dfrac{12}{12}$. Det som är kvar är hela kakan minus det som har ätits:
+
+$$ \\frac{12}{12} - \\frac{8}{12} = \\frac{12 - 8}{12} = \\frac{4}{12} = \\frac{4/4}{12/4} = \\frac{1}{3} $$
+
+Kontroll i figuren: 4 bitar av 12 är omarkerade, och 4 av 12 är en tredjedel.
+
+**Svar:** $\\dfrac{1}{3}$`,
+        },
+        {
+            level: 1,
+            question: `En flaska innehåller $\\dfrac{3}{4}$ liter saft. Lina häller upp $\\dfrac{2}{5}$ liter i en kanna. Hur mycket saft finns kvar i flaskan? Svara i liter.`,
+            answer: { value: 0.35, unit: 'liter', tol: 0.001 },
+            solution: `Det som finns kvar är det som fanns från början minus det som hälldes upp:
+
+$$ \\frac{3}{4} - \\frac{2}{5} $$
+
+Nämnarna är 4 och 5. Det finns inget heltal som 4 kan multipliceras med för att bli 5, så metod 1 fungerar inte. Med metod 2 förlänger vi $\\dfrac{3}{4}$ med 5 och $\\dfrac{2}{5}$ med 4:
+
+$$ \\frac{3}{4} - \\frac{2}{5} = \\frac{3 \\cdot 5}{4 \\cdot 5} - \\frac{2 \\cdot 4}{5 \\cdot 4} = \\frac{15}{20} - \\frac{8}{20} = \\frac{15 - 8}{20} = \\frac{7}{20} $$
+
+**Svar:** $\\dfrac{7}{20}$ liter (det vill säga 0,35 liter)`,
+        },
+        {
+            level: 1,
+            question: `a) Skriv $\\dfrac{23}{6}$ i blandad form.<br>b) Vilket tal är störst, $\\dfrac{17}{5}$ eller $3\\frac{1}{3}$? Motivera ditt svar.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Hur många hela sjättedelar ryms i 23? Sex sjättedelar är en hel, och $3 \\cdot 6 = 18$ är den största multipeln av 6 som är högst 23. Det blir 3 hela, och kvar blir $23 - 18 = 5$ sjättedelar:
+
+$$ \\frac{23}{6} = \\frac{18}{6} + \\frac{5}{6} = 3\\frac{5}{6} $$
+
+**Svar:** $3\\frac{5}{6}$
+
+**b)** Skriv först $\\dfrac{17}{5}$ i blandad form. $3 \\cdot 5 = 15$ ryms i 17, och kvar blir $17 - 15 = 2$ femtedelar:
+
+$$ \\frac{17}{5} = 3\\frac{2}{5} $$
+
+Båda talen har alltså 3 hela, och då räcker det att jämföra $\\dfrac{2}{5}$ med $\\dfrac{1}{3}$. Ge dem samma nämnare genom att förlänga med varandras nämnare:
+
+$$ \\frac{2}{5} = \\frac{2 \\cdot 3}{5 \\cdot 3} = \\frac{6}{15} \\qquad \\frac{1}{3} = \\frac{1 \\cdot 5}{3 \\cdot 5} = \\frac{5}{15} $$
+
+Sex femtondelar är mer än fem femtondelar, så $\\dfrac{2}{5}$ är större än $\\dfrac{1}{3}$.
+
+**Svar:** $\\dfrac{17}{5}$ är störst, eftersom $\\dfrac{17}{5} = 3\\frac{6}{15}$ och $3\\frac{1}{3} = 3\\frac{5}{15}$.`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Till en tårta behövs $1\\frac{3}{4}$ dl socker i botten och $\\dfrac{2}{3}$ dl socker i fyllningen. Hur mycket socker behövs sammanlagt? Svara i dl, både i bråkform och i blandad form.`,
+            answer: { value: 29 / 12, unit: 'dl', tol: 0.001 },
+            solution: `Vid beräkningar används bråkform, så vi gör först om den blandade formen:
+
+$$ 1\\frac{3}{4} = \\frac{1 \\cdot 4 + 3}{4} = \\frac{7}{4} $$
+
+Nu ska $\\dfrac{7}{4} + \\dfrac{2}{3}$ beräknas. Nämnarna 4 och 3 är inte multiplar av varandra, så vi förlänger med varandras nämnare (metod 2): $\\dfrac{7}{4}$ med 3 och $\\dfrac{2}{3}$ med 4.
+
+$$ \\frac{7}{4} + \\frac{2}{3} = \\frac{7 \\cdot 3}{4 \\cdot 3} + \\frac{2 \\cdot 4}{3 \\cdot 4} = \\frac{21}{12} + \\frac{8}{12} = \\frac{21 + 8}{12} = \\frac{29}{12} $$
+
+Till blandad form: $2 \\cdot 12 = 24$ ryms i 29, och kvar blir $29 - 24 = 5$ tolftedelar.
+
+$$ \\frac{29}{12} = \\frac{24}{12} + \\frac{5}{12} = 2\\frac{5}{12} $$
+
+Rimlighet: knappt 2 dl plus knappt 1 dl ger knappt 3 dl, och $2\\frac{5}{12}$ dl är knappt två och en halv deciliter.
+
+**Svar:** $\\dfrac{29}{12}$ dl, det vill säga $2\\frac{5}{12}$ dl`,
+        },
+        {
+            level: 2,
+            question: `Emil läser en bok. På måndagen läser han $\\dfrac{3}{8}$ av boken och på tisdagen $\\dfrac{1}{6}$ av boken.<br>a) Hur stor del av boken har han kvar att läsa? Svara i bråkform.<br>b) Boken har 240 sidor. Hur många sidor har han kvar?`,
+            answer: { value: 11 / 24, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 11 / 24, unit: '', tol: 0.001, etikett: 'del kvar' },
+                { del: 'b', value: 110, unit: 'sidor', tol: 0.001 },
+            ],
+            solution: `**a)** Först beräknas hur stor del han har läst. Nämnarna är 8 och 6. Minsta gemensamma nämnaren hittas med multiplar:
+
+| Multiplar av 8 | Multiplar av 6 |
+| --- | --- |
+| 8 | 6 |
+| 16 | 12 |
+| **24** | 18 |
+| 32 | **24** |
+
+MGN = 24. Eftersom $8 \\cdot 3 = 24$ och $6 \\cdot 4 = 24$ förlänger vi $\\dfrac{3}{8}$ med 3 och $\\dfrac{1}{6}$ med 4:
+
+$$ \\frac{3}{8} + \\frac{1}{6} = \\frac{3 \\cdot 3}{8 \\cdot 3} + \\frac{1 \\cdot 4}{6 \\cdot 4} = \\frac{9}{24} + \\frac{4}{24} = \\frac{13}{24} $$
+
+Hela boken är $\\dfrac{24}{24}$, så det som är kvar är
+
+$$ \\frac{24}{24} - \\frac{13}{24} = \\frac{24 - 13}{24} = \\frac{11}{24} $$
+
+**Svar:** $\\dfrac{11}{24}$ av boken
+
+**b)** Delas boken i 24 lika stora delar blir varje del
+
+$$ \\frac{240}{24} = 10 \\text{ sidor} $$
+
+Kvar är 11 sådana delar:
+
+$$ 11 \\cdot 10 = 110 $$
+
+Kontroll: han har läst $13 \\cdot 10 = 130$ sidor, och $130 + 110 = 240$.
+
+**Svar:** 110 sidor`,
+        },
+        {
+            level: 2,
+            question: `Mira beräknar $\\dfrac{3}{10} + \\dfrac{4}{15}$ genom att addera täljarna för sig och nämnarna för sig. Hon skriver täljaren $3 + 4$ över nämnaren $10 + 15$ och får svaret $\\dfrac{7}{25}$.
+
+a) Förklara varför svaret inte kan vara rätt, utan att räkna ut den rätta summan.<br>b) Beräkna summan rätt. Svara i enklaste bråkform.`,
+            answer: { value: 17 / 30, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 17 / 30, unit: '', tol: 0.001 },
+            ],
+            solution: `**a)** Mira har adderat både täljarna och nämnarna. Nämnaren anger hur stora delarna är, och den ska inte adderas.
+
+Att svaret är orimligt syns också på storleken. Summan av två positiva tal måste vara större än vart och ett av dem. Men $\\dfrac{7}{25} = \\dfrac{28}{100}$ är mindre än det första talet $\\dfrac{3}{10} = \\dfrac{30}{100}$.
+
+**Svar:** Summan av två positiva bråk kan inte vara mindre än det ena bråket, och $\\dfrac{7}{25}$ är mindre än $\\dfrac{3}{10}$. Felet är att nämnarna har adderats.
+
+**b)** Minsta gemensamma nämnaren till 10 och 15 hittas med multiplar:
+
+| Multiplar av 10 | Multiplar av 15 |
+| --- | --- |
+| 10 | 15 |
+| 20 | **30** |
+| **30** | 45 |
+
+MGN = 30. Förläng $\\dfrac{3}{10}$ med 3 och $\\dfrac{4}{15}$ med 2:
+
+$$ \\frac{3}{10} + \\frac{4}{15} = \\frac{3 \\cdot 3}{10 \\cdot 3} + \\frac{4 \\cdot 2}{15 \\cdot 2} = \\frac{9}{30} + \\frac{8}{30} = \\frac{9 + 8}{30} = \\frac{17}{30} $$
+
+17 är ett primtal som inte går jämnt upp i 30, så bråket kan inte förkortas.
+
+**Svar:** $\\dfrac{17}{30}$`,
+        },
+        {
+            level: 2,
+            question: `Vilket tal ska stå i rutan för att likheten ska stämma?
+
+$$ \\frac{3}{8} + \\square = \\frac{5}{6} $$`,
+            choices: [
+                `$\\dfrac{1}{3}$`,
+                `$\\dfrac{29}{24}$`,
+                `$\\dfrac{1}{12}$`,
+                `$\\dfrac{11}{24}$`,
+            ],
+            correct: 3,
+            solution: `Det som fattas är skillnaden mellan summan och den kända termen:
+
+$$ \\square = \\frac{5}{6} - \\frac{3}{8} $$
+
+Minsta gemensamma nämnaren till 6 och 8: multiplarna av 6 är 6, 12, 18, **24** och multiplarna av 8 är 8, 16, **24**, så MGN = 24. Förläng $\\dfrac{5}{6}$ med 4 och $\\dfrac{3}{8}$ med 3:
+
+$$ \\frac{5}{6} - \\frac{3}{8} = \\frac{5 \\cdot 4}{6 \\cdot 4} - \\frac{3 \\cdot 3}{8 \\cdot 3} = \\frac{20}{24} - \\frac{9}{24} = \\frac{20 - 9}{24} = \\frac{11}{24} $$
+
+Kontroll: $\\dfrac{3}{8} + \\dfrac{11}{24} = \\dfrac{9}{24} + \\dfrac{11}{24} = \\dfrac{20}{24} = \\dfrac{5}{6}$.
+
+Alternativet $\\dfrac{29}{24}$ får den som adderar i stället för att subtrahera, och det är större än $\\dfrac{5}{6}$ på egen hand.
+
+**Svar:** $\\dfrac{11}{24}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `a) Visa att $\\dfrac{1}{n} - \\dfrac{1}{n + 1} = \\dfrac{1}{n \\cdot (n + 1)}$ för alla positiva heltal $n$.<br>b) Använd likheten i a) för att beräkna summan nedan. Svara i enklaste bråkform.
+
+$$ \\frac{1}{1 \\cdot 2} + \\frac{1}{2 \\cdot 3} + \\frac{1}{3 \\cdot 4} + \\ldots + \\frac{1}{9 \\cdot 10} $$`,
+            answer: { value: 0.9, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.9, unit: '', tol: 0.001 },
+            ],
+            solution: `**a)** Bråken $\\dfrac{1}{n}$ och $\\dfrac{1}{n + 1}$ har nämnarna $n$ och $n + 1$. Som i metod 2 förlänger vi vart och ett med det andras nämnare, så att båda får nämnaren $n \\cdot (n + 1)$:
+
+$$ \\frac{1}{n} - \\frac{1}{n + 1} = \\frac{1 \\cdot (n + 1)}{n \\cdot (n + 1)} - \\frac{1 \\cdot n}{(n + 1) \\cdot n} = \\frac{(n + 1) - n}{n \\cdot (n + 1)} = \\frac{1}{n \\cdot (n + 1)} $$
+
+Räkningen gäller för varje positivt heltal $n$, eftersom ingen nämnare då blir 0. Därmed är likheten visad.
+
+**Svar:** Likheten är visad ovan.
+
+**b)** Enligt a) kan varje term skrivas som en skillnad, med $n = 1, 2, 3, \\ldots, 9$:
+
+$$ \\frac{1}{1 \\cdot 2} = \\frac{1}{1} - \\frac{1}{2}, \\qquad \\frac{1}{2 \\cdot 3} = \\frac{1}{2} - \\frac{1}{3}, \\qquad \\ldots, \\qquad \\frac{1}{9 \\cdot 10} = \\frac{1}{9} - \\frac{1}{10} $$
+
+Summan blir
+
+$$ \\left(\\frac{1}{1} - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\ldots + \\left(\\frac{1}{9} - \\frac{1}{10}\\right) $$
+
+Varje bråk från $\\dfrac{1}{2}$ till $\\dfrac{1}{9}$ förekommer en gång med plustecken och en gång med minustecken och tar därför ut sig självt. Kvar blir bara den första och den sista termen:
+
+$$ \\frac{1}{1} - \\frac{1}{10} = \\frac{10}{10} - \\frac{1}{10} = \\frac{9}{10} $$
+
+Rimlighet: summan består av nio positiva termer som blir allt mindre, och den första är $\\dfrac{1}{2}$. Ett svar strax under 1 är rimligt.
+
+**Svar:** $\\dfrac{9}{10}$`,
+        },
+        {
+            level: 3,
+            question: `Ett bråk med täljaren 1 kallas ett stambråk, till exempel $\\dfrac{1}{4}$ och $\\dfrac{1}{15}$. Bråket $\\dfrac{1}{6}$ kan skrivas som en summa av två stambråk, till exempel $\\dfrac{1}{6} = \\dfrac{1}{12} + \\dfrac{1}{12}$.
+
+På hur många sätt kan $\\dfrac{1}{6}$ skrivas som $\\dfrac{1}{a} + \\dfrac{1}{b}$, där $a$ och $b$ är positiva heltal med $a \\leq b$? Motivera att du har hittat alla sätt.`,
+            answer: { value: 5, unit: 'sätt', tol: 0.001 },
+            solution: `**Begränsa $a$.** Båda termerna är positiva, så var och en är mindre än $\\dfrac{1}{6}$. Alltså är $\\dfrac{1}{a} < \\dfrac{1}{6}$, och då måste $a > 6$.
+
+Eftersom $a \\leq b$ är $\\dfrac{1}{a}$ den större av de två termerna (eller lika stor som den andra). Den större termen är minst hälften av summan, så $\\dfrac{1}{a} \\geq \\dfrac{1}{12}$, och då är $a \\leq 12$.
+
+Det räcker alltså att pröva $a = 7, 8, 9, 10, 11, 12$.
+
+**Pröva varje $a$.** För varje värde beräknas den andra termen som $\\dfrac{1}{6} - \\dfrac{1}{a}$, med den gemensamma nämnaren $6a$:
+
+$$ \\frac{1}{6} - \\frac{1}{a} = \\frac{a}{6a} - \\frac{6}{6a} = \\frac{a - 6}{6a} $$
+
+| $a$ | $\\dfrac{a - 6}{6a}$ | Förkortat | Stambråk? |
+| --- | --- | --- | --- |
+| 7 | $\\dfrac{1}{42}$ | $\\dfrac{1}{42}$ | ja, $b = 42$ |
+| 8 | $\\dfrac{2}{48}$ | $\\dfrac{1}{24}$ | ja, $b = 24$ |
+| 9 | $\\dfrac{3}{54}$ | $\\dfrac{1}{18}$ | ja, $b = 18$ |
+| 10 | $\\dfrac{4}{60}$ | $\\dfrac{1}{15}$ | ja, $b = 15$ |
+| 11 | $\\dfrac{5}{66}$ | $\\dfrac{5}{66}$ | nej |
+| 12 | $\\dfrac{6}{72}$ | $\\dfrac{1}{12}$ | ja, $b = 12$ |
+
+För $a = 11$ går 5 inte jämnt upp i 66, så $\\dfrac{5}{66}$ kan inte förkortas till ett stambråk.
+
+Kontroll av ett fall: $\\dfrac{1}{9} + \\dfrac{1}{18} = \\dfrac{2}{18} + \\dfrac{1}{18} = \\dfrac{3}{18} = \\dfrac{1}{6}$.
+
+Sätten är $\\dfrac{1}{7} + \\dfrac{1}{42}$, $\\dfrac{1}{8} + \\dfrac{1}{24}$, $\\dfrac{1}{9} + \\dfrac{1}{18}$, $\\dfrac{1}{10} + \\dfrac{1}{15}$ och $\\dfrac{1}{12} + \\dfrac{1}{12}$. Fler finns inte, eftersom alla tänkbara värden på $a$ är prövade.
+
+**Svar:** 5 sätt`,
+        },
+        {
+            level: 3,
+            question: `Bestäm det minsta positiva heltalet $n$ som gör summan $\\dfrac{n}{24} + \\dfrac{n}{36}$ till ett heltal. Motivera att inget mindre positivt heltal fungerar.`,
+            answer: { value: 72, unit: '', tol: 0.001 },
+            solution: `**Skriv summan som ett bråk.** Primtalsfaktorisera nämnarna:
+
+$$ 24 = 2 \\cdot 2 \\cdot 2 \\cdot 3 \\qquad 36 = 2 \\cdot 2 \\cdot 3 \\cdot 3 $$
+
+Tvåan förekommer som flest tre gånger och trean som flest två gånger, så
+
+$$ \\text{MGN} = 2 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 3 = 72 $$
+
+Eftersom $24 \\cdot 3 = 72$ och $36 \\cdot 2 = 72$ förlänger vi med 3 respektive 2:
+
+$$ \\frac{n}{24} + \\frac{n}{36} = \\frac{3n}{72} + \\frac{2n}{72} = \\frac{5n}{72} $$
+
+**När är $\\dfrac{5n}{72}$ ett heltal?** Det är ett heltal precis när $5n$ är delbart med $72 = 2 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 3$. Då måste $5n$ innehålla tre tvåor och två treor bland sina primtalsfaktorer. Femman bidrar inte med någon tvåa eller trea, så alla tre tvåorna och båda treorna måste finnas i $n$. Alltså måste $n$ vara en multipel av 72, och det minsta positiva värdet är $n = 72$.
+
+Kontroll:
+
+$$ \\frac{72}{24} + \\frac{72}{36} = 3 + 2 = 5 $$
+
+som är ett heltal. Prövar vi till exempel $n = 24$ blir summan $1 + \\dfrac{2}{3}$, och $n = 36$ ger $\\dfrac{3}{2} + 1$, inga heltal, vilket stämmer med resonemanget.
+
+**Svar:** $n = 72$`,
+        },
+        {
+            level: 3,
+            question: `En bassäng har tre rör. Rör A fyller ensamt den tomma bassängen på 4 timmar och rör B fyller den ensamt på 6 timmar. Rör C är ett avlopp som ensamt tömmer en full bassäng på 12 timmar.<br>a) Bassängen är tom och alla tre rören öppnas samtidigt. Hur lång tid tar det innan bassängen är full? Svara i timmar.<br>b) Två rör fyller ensamma bassängen på $a$ respektive $b$ timmar. Visa att de tillsammans fyller den på $\\dfrac{a \\cdot b}{a + b}$ timmar.`,
+            answer: { value: 3, unit: 'h', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 3, unit: 'h', tol: 0.001 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Räkna med hur stor del av bassängen som fylls varje timme. Rör A fyller $\\dfrac{1}{4}$ av bassängen per timme, rör B $\\dfrac{1}{6}$ och rör C tömmer $\\dfrac{1}{12}$. Tillsammans fylls per timme:
+
+$$ \\frac{1}{4} + \\frac{1}{6} - \\frac{1}{12} $$
+
+Minsta gemensamma nämnaren till 4, 6 och 12 är 12, eftersom både 4 och 6 går jämnt upp i 12. Förläng med 3 respektive 2:
+
+$$ \\frac{1}{4} + \\frac{1}{6} - \\frac{1}{12} = \\frac{3}{12} + \\frac{2}{12} - \\frac{1}{12} = \\frac{3 + 2 - 1}{12} = \\frac{4}{12} = \\frac{1}{3} $$
+
+Varje timme fylls en tredjedel av bassängen, så det tar 3 timmar att fylla den.
+
+Rimlighet: rör A fyller ensamt bassängen på 4 timmar, och tillsammans fyller A och B mer än A gör ensamt. Avloppet tömmer bara en tolftedel per timme, alltså mindre än vad rör B fyller ($\\dfrac{1}{6} = \\dfrac{2}{12}$). Med alla tre rören fylls bassängen därför fortare än med A ensamt, och 3 timmar är mindre än 4 timmar.
+
+**Svar:** 3 timmar
+
+**b)** Röret som fyller bassängen på $a$ timmar fyller $\\dfrac{1}{a}$ av den per timme, och det andra röret $\\dfrac{1}{b}$. Tillsammans fyller de per timme
+
+$$ \\frac{1}{a} + \\frac{1}{b} = \\frac{1 \\cdot b}{a \\cdot b} + \\frac{1 \\cdot a}{b \\cdot a} = \\frac{b + a}{a \\cdot b} = \\frac{a + b}{a \\cdot b} $$
+
+Varje timme fylls alltså $a + b$ delar av en bassäng som är indelad i $a \\cdot b$ lika stora delar. Hela bassängen består av $a \\cdot b$ delar, så det tar
+
+$$ \\frac{a \\cdot b}{a + b} \\text{ timmar} $$
+
+Kontroll med rören A och B ovan: $\\dfrac{4 \\cdot 6}{4 + 6} = \\dfrac{24}{10} = 2{,}4$ timmar, och då fylls per timme $\\dfrac{1}{4} + \\dfrac{1}{6} = \\dfrac{5}{12}$, och $2{,}4 \\cdot 5 = 12$ tolftedelar, alltså hela bassängen.
+
+**Svar:** Tiden $\\dfrac{a \\cdot b}{a + b}$ timmar är visad ovan.`,
+        },
+        {
+            level: 3,
+            question: `a) Bestäm det bråk med nämnaren 48 som ligger mellan $\\dfrac{3}{8}$ och $\\dfrac{5}{12}$.<br>b) Visa att det mellan två olika positiva bråk $\\dfrac{p}{q}$ och $\\dfrac{r}{s}$, där $p$, $q$, $r$ och $s$ är positiva heltal, alltid finns ett tredje bråk.`,
+            answer: { value: 19 / 48, unit: '', tol: 0.0005 },
+            delsvar: [
+                { del: 'a', value: 19 / 48, unit: '', tol: 0.0005 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Skriv båda bråken med nämnaren 48. Eftersom $8 \\cdot 6 = 48$ och $12 \\cdot 4 = 48$ förlänger vi med 6 respektive 4:
+
+$$ \\frac{3}{8} = \\frac{3 \\cdot 6}{8 \\cdot 6} = \\frac{18}{48} \\qquad \\frac{5}{12} = \\frac{5 \\cdot 4}{12 \\cdot 4} = \\frac{20}{48} $$
+
+Mellan 18 och 20 finns bara heltalet 19, så det enda bråket med nämnaren 48 mellan dem är $\\dfrac{19}{48}$.
+
+**Svar:** $\\dfrac{19}{48}$
+
+**b)** Anta att $\\dfrac{p}{q}$ är det mindre bråket. Ge båda bråken nämnaren $q \\cdot s$ genom att förlänga med varandras nämnare:
+
+$$ \\frac{p}{q} = \\frac{p \\cdot s}{q \\cdot s} \\qquad \\frac{r}{s} = \\frac{r \\cdot q}{s \\cdot q} $$
+
+Täljarna $p \\cdot s$ och $r \\cdot q$ är heltal, och $p \\cdot s < r \\cdot q$ eftersom bråken har samma nämnare och det första är mindre. Men täljarna kan skilja sig med bara 1, och då finns inget heltal mellan dem. Med $\\dfrac{1}{3}$ och $\\dfrac{1}{2}$ blir de till exempel $\\dfrac{2}{6}$ och $\\dfrac{3}{6}$. Förläng därför båda en gång till, med 2:
+
+$$ \\frac{p}{q} = \\frac{2ps}{2qs} \\qquad \\frac{r}{s} = \\frac{2rq}{2qs} $$
+
+Nu skiljer täljarna sig med minst 2, eftersom $2rq - 2ps = 2 \\cdot (rq - ps)$ och $rq - ps$ är ett positivt heltal. Då ligger heltalet $2ps + 1$ strikt mellan täljarna, och bråket
+
+$$ \\frac{2ps + 1}{2qs} $$
+
+ligger strikt mellan $\\dfrac{p}{q}$ och $\\dfrac{r}{s}$. Det fungerar för alla val av bråk, så det finns alltid ett tredje bråk mellan två olika bråk.
+
+Exempel: med $\\dfrac{1}{3}$ och $\\dfrac{1}{2}$ blir nämnaren $2 \\cdot 3 \\cdot 2 = 12$, bråken blir $\\dfrac{4}{12}$ och $\\dfrac{6}{12}$, och $\\dfrac{5}{12}$ ligger mellan dem.
+
+**Svar:** Påståendet är visat ovan.`,
+        },
+        {
+            level: 3,
+            question: `Bestäm de positiva heltalen $a$ och $b$ så att
+
+$$ \\frac{a}{5} + \\frac{b}{7} = \\frac{31}{35} $$
+
+Motivera att det inte finns någon annan lösning.`,
+            solution: `**Ge bråken samma nämnare.** Nämnarna 5 och 7 är olika primtal, så den minsta gemensamma nämnaren är $5 \\cdot 7 = 35$. Förläng $\\dfrac{a}{5}$ med 7 och $\\dfrac{b}{7}$ med 5:
+
+$$ \\frac{a}{5} + \\frac{b}{7} = \\frac{7a}{35} + \\frac{5b}{35} = \\frac{7a + 5b}{35} $$
+
+Två bråk med samma nämnare är lika precis när täljarna är lika. Likheten gäller alltså precis när
+
+$$ 7a + 5b = 31 $$
+
+**Begränsa $a$.** Eftersom $b$ är ett positivt heltal är $5b$ minst 5. Då är $7a$ högst $31 - 5 = 26$, och eftersom $7 \\cdot 4 = 28$ är för stort kan $a$ bara vara 1, 2 eller 3.
+
+**Pröva varje värde.** För varje $a$ ska $5b = 31 - 7a$, och det går bara om $31 - 7a$ är delbart med 5:
+
+| $a$ | $31 - 7a$ | Delbart med 5? |
+| --- | --- | --- |
+| 1 | 24 | nej |
+| 2 | 17 | nej |
+| 3 | 10 | ja, $b = 2$ |
+
+Alla tänkbara värden på $a$ är prövade, så det finns bara en lösning.
+
+Kontroll:
+
+$$ \\frac{3}{5} + \\frac{2}{7} = \\frac{21}{35} + \\frac{10}{35} = \\frac{31}{35} $$
+
+**Svar:** $a = 3$ och $b = 2$`,
+        },
+        {
+            level: 3,
+            question: `Ett bråk med nämnaren 4 och ett bråk med nämnaren 6 ska adderas. Båda bråken är skrivna i enklaste form, alltså så långt förkortade som det går.<br>a) Beräkna $\\dfrac{1}{4} + \\dfrac{5}{6}$ och svara i enklaste form.<br>b) Visa att summan av ett sådant par av bråk, skriven i enklaste form, alltid har nämnaren 12.`,
+            answer: { value: 13 / 12, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 13 / 12, unit: '', tol: 0.001 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Minsta gemensamma nämnaren till 4 och 6 är 12, eftersom $4 = 2 \\cdot 2$ och $6 = 2 \\cdot 3$ ger $\\text{MGN} = 2 \\cdot 2 \\cdot 3 = 12$. Förläng med 3 respektive 2:
+
+$$ \\frac{1}{4} + \\frac{5}{6} = \\frac{1 \\cdot 3}{4 \\cdot 3} + \\frac{5 \\cdot 2}{6 \\cdot 2} = \\frac{3}{12} + \\frac{10}{12} = \\frac{13}{12} $$
+
+13 är ett primtal som inte går jämnt upp i 12, så bråket kan inte förkortas.
+
+**Svar:** $\\dfrac{13}{12}$
+
+**b)** Kalla bråken $\\dfrac{a}{4}$ och $\\dfrac{b}{6}$, där $a$ och $b$ är heltal.
+
+**Vad betyder enklaste form?** Eftersom $4 = 2 \\cdot 2$ kan $\\dfrac{a}{4}$ förkortas om $a$ är jämnt. Bråket står i enklaste form, så $a$ är udda. Eftersom $6 = 2 \\cdot 3$ kan $\\dfrac{b}{6}$ förkortas om $b$ är delbart med 2 eller med 3. Alltså är $b$ varken jämnt eller delbart med 3.
+
+**Addera.** Med samma förlängning som i a) blir summan
+
+$$ \\frac{a}{4} + \\frac{b}{6} = \\frac{3a}{12} + \\frac{2b}{12} = \\frac{3a + 2b}{12} $$
+
+Nämnaren är $12 = 2 \\cdot 2 \\cdot 3$. Bråket går att förkorta bara om täljaren $3a + 2b$ är delbar med 2 eller med 3. Vi visar att den inte är det.
+
+- **Inte delbar med 2:** $3a$ är udda, eftersom både 3 och $a$ är udda. $2b$ är jämnt. Ett udda tal plus ett jämnt tal är udda, så $3a + 2b$ är udda.
+- **Inte delbar med 3:** $3a$ är delbart med 3. Om $3a + 2b$ också vore delbart med 3 skulle skillnaden $(3a + 2b) - 3a = 2b$ vara delbar med 3. Men $2b = 2 \\cdot b$ innehåller ingen trea bland sina primtalsfaktorer, eftersom varken 2 eller $b$ gör det. Alltså är $3a + 2b$ inte delbart med 3.
+
+Täljaren har alltså ingen primtalsfaktor gemensam med nämnaren 12, och bråket $\\dfrac{3a + 2b}{12}$ kan inte förkortas. Summan har därför alltid nämnaren 12 i enklaste form. Det stämmer med a), där $a = 1$ och $b = 5$ gav $\\dfrac{13}{12}$.
+
+**Svar:** Påståendet är visat ovan.`,
         },
     ],
 
@@ -89536,7 +92878,7 @@ $$ 4 \\cdot 6 - 9 = 24 - 9 = 15 $$
             level: 2,
             question: `Beräkna $\\dfrac{24}{10 - 2 \\cdot 3}$.`,
             answer: { value: 6, unit: '' },
-            solution: `I divisioner finns "osynliga" parenteser kring täljare och nämnare — hela nämnaren beräknas först, med prioriteringsreglerna inuti:
+            solution: `I divisioner finns "osynliga" parenteser kring täljare och nämnare. Hela nämnaren beräknas först, med prioriteringsreglerna inuti:
 
 $$ \\frac{24}{10 - 2 \\cdot 3} = \\frac{24}{10 - 6} = \\frac{24}{4} = 6 $$
 
@@ -89544,7 +92886,7 @@ $$ \\frac{24}{10 - 2 \\cdot 3} = \\frac{24}{10 - 6} = \\frac{24}{4} = 6 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Sätt ut EN parentes i uttrycket $12 - 4 \\cdot 2 + 6$ så att uttryckets värde blir 22. Vilken placering är rätt?`,
             choices: [
                 `$(12 - 4 \\cdot 2) + 6$`,
@@ -89553,7 +92895,7 @@ $$ \\frac{24}{10 - 2 \\cdot 3} = \\frac{24}{10 - 6} = \\frac{24}{4} = 6 $$
                 `$12 - (4 \\cdot 2) + 6$`,
             ],
             correct: 1,
-            solution: `**Insikten:** en parentes ändrar beräkningsordningen — testa systematiskt vad varje placering ger.
+            solution: `**Insikten:** en parentes ändrar beräkningsordningen. Testa systematiskt vad varje placering ger.
 
 Utan parentes: $12 - 4 \\cdot 2 + 6 = 12 - 8 + 6 = 10$.
 
@@ -89561,13 +92903,438 @@ $$ (12 - 4) \\cdot 2 + 6 = 8 \\cdot 2 + 6 = 16 + 6 = 22 \\quad \\text{(stämmer!
 
 $$ 12 - 4 \\cdot (2 + 6) = 12 - 4 \\cdot 8 = 12 - 32 = -20 $$
 
-$$ 12 - (4 \\cdot 2) + 6 = 12 - 8 + 6 = 10 \\quad \\text{(parentesen ändrar inget — multiplikationen prioriteras ändå)} $$
+$$ 12 - (4 \\cdot 2) + 6 = 12 - 8 + 6 = 10 \\quad \\text{(parentesen ändrar inget, multiplikationen prioriteras ändå)} $$
 
-$$ (12 - 4 \\cdot 2) + 6 = 4 + 6 = 10 \\quad \\text{(samma sak — ordningen var redan denna)} $$
+$$ (12 - 4 \\cdot 2) + 6 = 4 + 6 = 10 \\quad \\text{(samma sak, ordningen var redan denna)} $$
 
 **Svar:** $(12 - 4) \\cdot 2 + 6$
 
 **Generell slutsats:** en parentes gör bara skillnad om den tvingar fram en ordning som prioriteringsreglerna inte redan ger.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Beräkna<br>a)&nbsp;$20 - 12 / 4$&emsp;&emsp;b)&nbsp;$2 \\cdot 3^2$&emsp;&emsp;c)&nbsp;$(2 \\cdot 3)^2$`,
+            answer: { value: 17, unit: '' },
+            delsvar: [
+                { del: 'a', value: 17, unit: '' },
+                { del: 'b', value: 18, unit: '' },
+                { del: 'c', value: 36, unit: '' },
+            ],
+            solution: `**a)** Division prioriteras före subtraktion:
+
+$$ 20 - 12 / 4 = 20 - 3 = 17 $$
+
+**Svar:** 17
+
+**b)** Potensen beräknas före multiplikationen. Bara trean är upphöjd till 2:
+
+$$ 2 \\cdot 3^2 = 2 \\cdot 9 = 18 $$
+
+**Svar:** 18
+
+**c)** Nu står produkten inom parentes, så parentesen beräknas först och sedan potensen:
+
+$$ (2 \\cdot 3)^2 = 6^2 = 36 $$
+
+**Svar:** 36
+
+Jämför b) och c): parentesen gör att hela produkten upphöjs, och därför blir svaren olika.`,
+        },
+        {
+            level: 1,
+            question: `Vilket värde har $18 / 3 \\cdot 2$?`,
+            choices: [
+                `3`,
+                `9`,
+                `12`,
+                `36`,
+            ],
+            correct: 2,
+            solution: `Division och multiplikation har samma prioritet. Då räknar man från vänster till höger. Divisionen står först, $18 / 3 = 6$, och sedan kommer multiplikationen:
+
+$$ 6 \\cdot 2 = 12 $$
+
+Svaret 3 får den som räknar $3 \\cdot 2$ först, men det vore att räkna $18 / (3 \\cdot 2)$, som är ett annat uttryck.
+
+**Svar:** 12`,
+        },
+        {
+            level: 1,
+            question: `Skriv ett uttryck för differensen mellan 50 och produkten av 6 och 7. Beräkna sedan uttryckets värde.`,
+            answer: { value: 8, unit: '' },
+            solution: `Produkten av 6 och 7 är $6 \\cdot 7$. Differensen mellan 50 och produkten skrivs därför
+
+$$ 50 - 6 \\cdot 7 $$
+
+Ingen parentes behövs, eftersom multiplikationen ändå beräknas före subtraktionen:
+
+$$ 50 - 6 \\cdot 7 = 50 - 42 = 8 $$
+
+**Svar:** Uttrycket är $50 - 6 \\cdot 7$ och värdet är 8.`,
+        },
+        {
+            level: 1,
+            question: `Beräkna $-2 \\cdot 5 + 3 \\cdot (-4)$.`,
+            answer: { value: -22, unit: '' },
+            solution: `Båda multiplikationerna beräknas före additionen:
+
+$$ -2 \\cdot 5 + 3 \\cdot (-4) = -10 + (-12) $$
+
+Att addera ett negativt tal är samma sak som att subtrahera talet:
+
+$$ -10 + (-12) = -10 - 12 = -22 $$
+
+**Svar:** $-22$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Beräkna $\\dfrac{4 + 2 \\cdot 7}{3^2 - 3}$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Bråkstrecket fungerar som en osynlig parentes kring täljaren och kring nämnaren. Täljaren och nämnaren beräknas därför var för sig först, med prioriteringsreglerna inuti:
+
+$$ \\frac{4 + 2 \\cdot 7}{3^2 - 3} = \\frac{4 + 14}{9 - 3} = \\frac{18}{6} = 3 $$
+
+I täljaren kommer multiplikationen före additionen, och i nämnaren potensen före subtraktionen.
+
+**Svar:** 3`,
+        },
+        {
+            level: 2,
+            question: `Hugo och Tilda beräknar $2 + 6^2 / 3 \\cdot 2$. Hugo får 26 och Tilda får 8. Vem har räknat rätt? Förklara vad den andra har gjort fel.`,
+            answer: { value: 26, unit: '' },
+            solution: `Först potensen, $6^2 = 36$, så uttrycket blir $2 + 36 / 3 \\cdot 2$.
+
+Sedan division och multiplikation från vänster till höger. Divisionen står först, $36 / 3 = 12$, och därefter multiplikationen, $12 \\cdot 2 = 24$. Sist additionen:
+
+$$ 2 + 24 = 26 $$
+
+Tilda har räknat $3 \\cdot 2$ först, som om det stod $2 + 36 / (3 \\cdot 2)$:
+
+$$ 2 + 36 / (3 \\cdot 2) = 2 + 36 / 6 = 2 + 6 = 8 $$
+
+Multiplikation och division har samma prioritet, så de ska utföras i den ordning de står, från vänster till höger. Divisionen står först och ska alltså göras först.
+
+**Svar:** Hugo har rätt, värdet är 26. Tilda multiplicerade före divisionen fast divisionen stod till vänster.`,
+        },
+        {
+            level: 2,
+            question: `Tre vänner går på bio. Biljetterna kostar 110 kr styck. De köper också en stor popcorn för 75 kr att dela på och var sin läsk för 25 kr. De delar lika på hela kostnaden. Skriv ETT uttryck för vad var och en ska betala, och beräkna uttryckets värde. Ange svaret i kr.`,
+            answer: { value: 160, unit: 'kr' },
+            solution: `Den totala kostnaden är tre biljetter, en popcorn och tre läsk:
+
+$$ 3 \\cdot 110 + 75 + 3 \\cdot 25 $$
+
+Hela summan ska delas med 3. Därför måste summan stå inom parentes, eller i täljaren på ett bråk, annars delas bara den sista termen:
+
+$$ \\frac{3 \\cdot 110 + 75 + 3 \\cdot 25}{3} = \\frac{330 + 75 + 75}{3} = \\frac{480}{3} = 160 $$
+
+Rimlighet: en biljett kostar 110 kr och en läsk 25 kr, och sedan tillkommer en tredjedel av popcornen, 25 kr. Det blir $110 + 25 + 25 = 160$ kr, samma svar.
+
+**Svar:** Uttrycket är $\\dfrac{3 \\cdot 110 + 75 + 3 \\cdot 25}{3}$, och var och en betalar 160 kr.`,
+        },
+        {
+            level: 2,
+            question: `Beräkna<br>a)&nbsp;$-3^2 + (-3)^2$&emsp;&emsp;b)&nbsp;$(5 - 8)^3 - 2 \\cdot (-4)$`,
+            answer: { value: 0, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0, unit: '' },
+                { del: 'b', value: -19, unit: '' },
+            ],
+            solution: `**a)** I $-3^2$ är det bara 3 som är upphöjt till 2, eftersom potensen beräknas före minustecknet. I $(-3)^2$ är hela det negativa talet upphöjt:
+
+$$ -3^2 = -(3 \\cdot 3) = -9 \\qquad (-3)^2 = (-3) \\cdot (-3) = 9 $$
+
+$$ -3^2 + (-3)^2 = -9 + 9 = 0 $$
+
+**Svar:** 0
+
+**b)** Parentesen först, sedan potensen, sedan multiplikationen och sist subtraktionen:
+
+$$ (5 - 8)^3 - 2 \\cdot (-4) = (-3)^3 - 2 \\cdot (-4) = -27 - (-8) = -27 + 8 = -19 $$
+
+Ett negativt tal upphöjt till 3 blir negativt, eftersom det är tre negativa faktorer.
+
+**Svar:** $-19$`,
+        },
+        {
+            level: 2,
+            question: `Vilket av uttrycken har värdet 2?`,
+            choices: [
+                `$\\dfrac{12 - 4}{2 \\cdot 2}$`,
+                `$12 - 4 / 2 \\cdot 2$`,
+                `$(12 - 4) / 2 \\cdot 2$`,
+                `$12 - 4 / (2 \\cdot 2)$`,
+            ],
+            correct: 0,
+            solution: `Beräkna vart och ett med prioriteringsreglerna.
+
+I bråket beräknas täljaren och nämnaren var för sig:
+
+$$ \\frac{12 - 4}{2 \\cdot 2} = \\frac{8}{4} = 2 $$
+
+I $12 - 4 / 2 \\cdot 2$ kommer divisionen och multiplikationen först, från vänster till höger: $4 / 2 = 2$ och $2 \\cdot 2 = 4$. Sist subtraktionen, $12 - 4 = 8$.
+
+I $(12 - 4) / 2 \\cdot 2$ beräknas parentesen först, $12 - 4 = 8$. Sedan från vänster till höger: $8 / 2 = 4$ och $4 \\cdot 2 = 8$.
+
+Med parentes kring produkten:
+
+$$ 12 - 4 / (2 \\cdot 2) = 12 - 4 / 4 = 12 - 1 = 11 $$
+
+Bara bråket har värdet 2. Bråkstrecket grupperar hela täljaren och hela nämnaren, vilket de andra skrivsätten inte gör.
+
+**Svar:** $\\dfrac{12 - 4}{2 \\cdot 2}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Talen 2, 5, 3, 4 och 6 står i den ordningen. I de fyra rutorna mellan talen ska tecknen +, −, · och · placeras, ett tecken i varje ruta. Gångertecknet används alltså två gånger. Inga parenteser får användas.
+
+<svg viewBox="0 0 428 104" width="428" height="104" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fem talkort 2, 5, 3, 4 och 6 med en tom ruta mellan varje par, och under dem fyra brickor med tecknen plus, minus, gånger och gånger.">
+<g fill="#fbf8f1" stroke="#0f1620" stroke-width="1.4">
+<rect x="8" y="8" width="44" height="44" rx="6"/><rect x="100" y="8" width="44" height="44" rx="6"/><rect x="192" y="8" width="44" height="44" rx="6"/><rect x="284" y="8" width="44" height="44" rx="6"/><rect x="376" y="8" width="44" height="44" rx="6"/>
+</g>
+<g fill="none" stroke="#2f6fb0" stroke-width="1.4" stroke-dasharray="4 3">
+<rect x="62" y="16" width="28" height="28" rx="4"/><rect x="154" y="16" width="28" height="28" rx="4"/><rect x="246" y="16" width="28" height="28" rx="4"/><rect x="338" y="16" width="28" height="28" rx="4"/>
+</g>
+<g font-size="22" fill="#0f1620" text-anchor="middle">
+<text x="30" y="38">2</text><text x="122" y="38">5</text><text x="214" y="38">3</text><text x="306" y="38">4</text><text x="398" y="38">6</text>
+</g>
+<text x="8" y="87" font-size="15" fill="#0f1620">Tecken att placera:</text>
+<g fill="#e8eef6" stroke="#2f6fb0" stroke-width="1.4">
+<rect x="176" y="66" width="32" height="32" rx="5"/><rect x="220" y="66" width="32" height="32" rx="5"/><rect x="264" y="66" width="32" height="32" rx="5"/><rect x="308" y="66" width="32" height="32" rx="5"/>
+</g>
+<g font-size="22" fill="#2f6fb0" text-anchor="middle">
+<text x="192" y="90">+</text><text x="236" y="90">−</text><text x="280" y="93" font-size="34">·</text><text x="324" y="93" font-size="34">·</text>
+</g>
+</svg>
+
+a) Hur ska tecknen placeras för att värdet ska bli så stort som möjligt?<br>b) Hur ska tecknen placeras för att värdet ska bli så litet som möjligt?<br>Motivera att det inte går att få ett större respektive mindre värde.`,
+            answer: { value: 69, unit: '' },
+            delsvar: [
+                { del: 'a', value: 69, unit: '', etikett: 'största värdet' },
+                { del: 'b', value: -65, unit: '', etikett: 'minsta värdet' },
+            ],
+            solution: `**Insikten:** multiplikationerna beräknas först. Uttrycket blir därför några **termer** som adderas eller subtraheras, där en term är ett ensamt tal eller en produkt. Värdet avgörs av vilka termer som bildas och vilken term som får minustecknet framför sig.
+
+Står de två gångertecknen i rutor bredvid varandra bildas en produkt av tre tal. Annars bildas två produkter av två tal var.
+
+**En produkt av tre tal.** Produkten kan vara $2 \\cdot 5 \\cdot 3 = 30$, $5 \\cdot 3 \\cdot 4 = 60$ eller $3 \\cdot 4 \\cdot 6 = 72$. Plustecknet och minustecknet hamnar i de två andra rutorna, i någon av två ordningar:
+
+| Termer | De två möjliga värdena |
+|---|---|
+| $2 \\cdot 5 \\cdot 3$, 4 och 6 | $30 + 4 - 6 = 28$ och $30 - 4 + 6 = 32$ |
+| 2, $5 \\cdot 3 \\cdot 4$ och 6 | $2 + 60 - 6 = 56$ och $2 - 60 + 6 = -52$ |
+| 2, 5 och $3 \\cdot 4 \\cdot 6$ | $2 + 5 - 72 = -65$ och $2 - 5 + 72 = 69$ |
+
+**Två produkter av två tal.** Gångertecknen står då i ruta 1 och 3, i ruta 1 och 4 eller i ruta 2 och 4. Termerna blir
+
+$$ 2 \\cdot 5 = 10,\\ 3 \\cdot 4 = 12 \\text{ och } 6 \\qquad 10,\\ 3 \\text{ och } 4 \\cdot 6 = 24 \\qquad 2,\\ 5 \\cdot 3 = 15 \\text{ och } 24 $$
+
+Summan av alla tre termerna är som mest $2 + 15 + 24 = 41$. Värdet kan därför aldrig bli större än 41, och aldrig mindre än $-41$, när gångertecknen inte står bredvid varandra.
+
+Därmed är alla 12 placeringar undersökta: 6 med en produkt av tre tal och 6 med två produkter.
+
+**a)** Det största värdet i tabellen är 69, och med två produkter blir värdet som mest 41:
+
+$$ 2 - 5 + 3 \\cdot 4 \\cdot 6 = 2 - 5 + 72 = 69 $$
+
+**Svar:** $2 - 5 + 3 \\cdot 4 \\cdot 6 = 69$
+
+**b)** Det minsta värdet i tabellen är $-65$, och med två produkter blir värdet aldrig mindre än $-41$:
+
+$$ 2 + 5 - 3 \\cdot 4 \\cdot 6 = 7 - 72 = -65 $$
+
+**Svar:** $2 + 5 - 3 \\cdot 4 \\cdot 6 = -65$`,
+        },
+        {
+            level: 3,
+            question: `Elin ska beräkna medelvärdet av talen 12 och 4 och skriver $12 + 4 / 2$.<br>a) Vilket värde har det Elin skrev, och vilket är det rätta medelvärdet?<br>b) Elin gör samma fel med två andra tal. Förklara varför skillnaden mellan hennes värde och medelvärdet alltid är hälften av det första talet, vilka två tal det än är.<br>c) Finns det något första tal som gör att Elins skrivsätt ändå ger rätt medelvärde? Motivera.`,
+            answer: { value: 14, unit: '' },
+            delsvar: [
+                { del: 'a', value: 14, unit: '', etikett: 'Elins uttryck' },
+                { del: 'a', value: 8, unit: '', etikett: 'medelvärdet' },
+                { del: 'b' },
+                { del: 'c', value: 0, unit: '', etikett: 'första talet' },
+            ],
+            solution: `**a)** I Elins uttryck kommer divisionen före additionen, så bara 4 delas med 2:
+
+$$ 12 + 4 / 2 = 12 + 2 = 14 $$
+
+Medelvärdet är summan delad med antalet tal. Hela summan ska delas, så den står i täljaren:
+
+$$ \\frac{12 + 4}{2} = \\frac{16}{2} = 8 $$
+
+**Svar:** Elins uttryck har värdet 14, och medelvärdet är 8.
+
+**b)** Att dela en summa med 2 är samma sak som att dela varje term med 2 och sedan addera. Med talen i a):
+
+$$ \\frac{12 + 4}{2} = \\frac{12}{2} + \\frac{4}{2} = 6 + 2 = 8 $$
+
+Medelvärdet av två tal är alltså **halva första talet plus halva andra talet**.
+
+I Elins uttryck delas bara det andra talet med 2. Hon räknar alltså **hela första talet plus halva andra talet**.
+
+Båda innehåller halva andra talet. Skillnaden ligger i det första talet: Elin tar med hela talet, medan medelvärdet bara innehåller halva. Elins värde innehåller därför en halva av det första talet för mycket, vilka två tal det än är.
+
+Kontroll med a): $14 - 8 = 6$, och hälften av 12 är 6. Det stämmer.
+
+**Svar:** Medelvärdet är halva första talet plus halva andra talet, medan Elin räknar hela första talet plus halva andra talet. Hennes värde skiljer sig därför alltid från medelvärdet med hälften av det första talet.
+
+**c)** Enligt b) är skillnaden hälften av det första talet. Elins skrivsätt ger rätt svar bara när den skillnaden är 0, och det är den bara när det första talet är 0. Till exempel är medelvärdet av 0 och 6 lika med 3, och $0 + 6 / 2 = 3$.
+
+**Svar:** Ja, men bara när det första talet är 0.`,
+        },
+        {
+            level: 3,
+            question: `Inom samma prioritetsnivå räknar man från vänster till höger.<br>a) Beräkna $40 - 12 - 8$ och jämför med värdet av $40 - (12 - 8)$.<br>b) Förklara varför skillnaden mellan de två värdena i a) är dubbla det sista talet, och varför det gäller vilka tre tal det än är.<br>c) Förklara varför regeln om vänster till höger inte behövs för ett uttryck som bara innehåller addition, till exempel $40 + 12 + 8$. Avgör också med ett exempel om den behövs för division.`,
+            answer: { value: 20, unit: '' },
+            delsvar: [
+                { del: 'a', value: 20, unit: '', etikett: '$40 - 12 - 8 =$' },
+                { del: 'a', value: 36, unit: '', etikett: '$40 - (12 - 8) =$' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Från vänster till höger:
+
+$$ 40 - 12 - 8 = 28 - 8 = 20 $$
+
+Med parentesen beräknas $12 - 8$ först:
+
+$$ 40 - (12 - 8) = 40 - 4 = 36 $$
+
+**Svar:** $40 - 12 - 8 = 20$ men $40 - (12 - 8) = 36$. Ordningen spelar roll.
+
+**b)** Jämför båda uttrycken med $40 - 12 = 28$.
+
+I $40 - 12 - 8$ dras 8 bort från 28, så värdet blir 8 **mindre** än 28.
+
+I $40 - (12 - 8)$ dras inte hela 12 bort, utan bara $12 - 8 = 4$, ett tal som är 8 mindre än 12. Man drar alltså bort 8 för lite, och värdet blir 8 **större** än 28.
+
+Det ena värdet ligger 8 under 28 och det andra 8 över, så skillnaden är $8 + 8 = 16$, dubbla det sista talet. Resonemanget använder aldrig att talen är just 40, 12 och 8: det sista talet dras bort i det ena uttrycket och läggs tillbaka i det andra, vilka tal det än är.
+
+**Svar:** Det sista talet dras bort i det ena uttrycket men läggs till i det andra, jämfört med de två första talens differens. Därför skiljer sig värdena alltid med dubbla det sista talet, här $2 \\cdot 8 = 16$.
+
+**c)** Vid addition spelar det ingen roll vilka två termer som läggs ihop först, eftersom alla termer ändå läggs till:
+
+$$ (40 + 12) + 8 = 52 + 8 = 60 \\qquad 40 + (12 + 8) = 40 + 20 = 60 $$
+
+Därför behövs ingen regel om ordningen. Division fungerar däremot som subtraktion. Ett exempel:
+
+$$ (48 / 8) / 2 = 6 / 2 = 3 \\qquad 48 / (8 / 2) = 48 / 4 = 12 $$
+
+**Svar:** Vid addition blir summan densamma hur termerna än grupperas, så ordningen behöver inte bestämmas. Vid division ändras värdet ($(48 / 8) / 2 = 3$ men $48 / (8 / 2) = 12$), så där behövs regeln.`,
+        },
+        {
+            level: 3,
+            question: `I uttrycket $10 - 6 - 2 - 1$ får man sätta in parenteser på valfritt sätt, men ordningen på talen och tecknen får inte ändras. Vilka olika värden kan uttrycket få? Motivera att det inte finns fler.`,
+            answer: { value: 4, unit: 'värden' },
+            delsvar: [
+                { values: [1, 3, 5, 7], unit: '', etikett: 'värden' },
+            ],
+            solution: `**Insikten:** en parentes ändrar inga tal, bara vilka tal som får plus eller minus framför sig när uttrycket skrivs om utan parenteser. Ett minustecken framför en parentes byter tecken på allt inuti den.
+
+Talet 10 står först och kan aldrig hamna efter ett minustecken, så det har alltid plus. Talet 6 står direkt efter det första minustecknet. Oavsett var en parentes börjar är 6 alltid det första talet efter det minustecknet, så det dras alltid ifrån. Talen 2 och 1 kan däremot hamna inuti en parentes som har minus framför, och då byter de tecken.
+
+Det ger högst $2 \\cdot 2 = 4$ möjligheter, eftersom 2 och 1 var för sig kan få plus eller minus. Alla fyra går att få:
+
+$$ 10 - 6 - 2 - 1 = 1 $$
+
+$$ 10 - 6 - (2 - 1) = 10 - 6 - 1 = 3 $$
+
+$$ 10 - (6 - 2) - 1 = 10 - 4 - 1 = 5 $$
+
+$$ 10 - (6 - 2 - 1) = 10 - 3 = 7 $$
+
+I de fyra raderna blir uttrycket $10 - 6 - 2 - 1$, $10 - 6 - 2 + 1$, $10 - 6 + 2 - 1$ och $10 - 6 + 2 + 1$. Fler teckenkombinationer finns inte, så fler värden kan inte uppstå.
+
+**Svar:** Uttrycket kan få 4 olika värden: 1, 3, 5 och 7.`,
+        },
+        {
+            level: 3,
+            question: `Mira påstår: "Om man byter plats på två tal som står bredvid varandra i ett uttryck med bara addition och multiplikation, så ändras aldrig värdet."<br>a) Visa med ett exempel att påståendet är fel.<br>b) Formulera en korrekt regel för när två tal får byta plats utan att värdet ändras. Använd orden term och faktor.`,
+            solution: `**a)** Ett motexempel är $2 + 3 \\cdot 4$. Byt plats på 2 och 3:
+
+$$ 2 + 3 \\cdot 4 = 2 + 12 = 14 \\qquad 3 + 2 \\cdot 4 = 3 + 8 = 11 $$
+
+Värdena är olika, så påståendet stämmer inte. Felet är att 2 är en term, medan 3 är en faktor i termen $3 \\cdot 4$. När talen byter plats hamnar 2 i produkten i stället, och då ändras vad som multipliceras.
+
+**Svar:** $2 + 3 \\cdot 4 = 14$ men $3 + 2 \\cdot 4 = 11$, så värdet ändras.
+
+**b)** Två faktorer i samma produkt får byta plats, eftersom $3 \\cdot 4 = 4 \\cdot 3$. Två termer i en summa får också byta plats, men då ska hela termen flyttas, med alla sina faktorer. Till exempel är
+
+$$ 2 + 3 \\cdot 4 = 3 \\cdot 4 + 2 = 14 $$
+
+Det som inte får göras är att byta en term mot en faktor, eftersom talet då byter roll i beräkningen.
+
+**Svar:** Två faktorer i samma produkt får byta plats, och två hela termer i en summa får byta plats. Ett tal som är en term får inte byta plats med ett tal som är en faktor i en annan term.`,
+        },
+        {
+            level: 3,
+            question: `Samma heltal ska skrivas i alla tre rutorna i uttrycket $\\square + \\square \\cdot \\square$.<br>a) Bestäm alla heltal som ger uttrycket värdet 30. Motivera att det inte finns fler.<br>b) Rutorna står i stället i uttrycket $(\\square + \\square) \\cdot \\square$. Finns det något heltal som ger värdet 30? Motivera.`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { del: 'a', values: [-6, 5], unit: '', etikett: 'heltalen' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Multiplikationen beräknas först. Uttrycket blir alltså talet plus talet gånger sig självt. Pröva några positiva tal:
+
+| Tal | Värde |
+|---|---|
+| 4 | $4 + 4 \\cdot 4 = 4 + 16 = 20$ |
+| 5 | $5 + 5 \\cdot 5 = 5 + 25 = 30$ |
+| 6 | $6 + 6 \\cdot 6 = 6 + 36 = 42$ |
+
+När ett positivt tal blir större växer både termen och produkten, så värdet växer hela tiden. Under 5 blir värdet därför mindre än 30 och över 5 större än 30. Bland de positiva talen ger bara 5 värdet 30, och talet 0 ger $0 + 0 \\cdot 0 = 0$.
+
+För ett negativt tal är produkten positiv, eftersom två negativa faktorer ger en positiv produkt. Talet själv gör däremot att något dras ifrån:
+
+| Tal | Värde |
+|---|---|
+| $-5$ | $-5 + (-5) \\cdot (-5) = -5 + 25 = 20$ |
+| $-6$ | $-6 + (-6) \\cdot (-6) = -6 + 36 = 30$ |
+| $-7$ | $-7 + (-7) \\cdot (-7) = -7 + 49 = 42$ |
+
+När det negativa talet flyttas ett steg längre från 0 växer produkten med mer än 1 (från 25 till 36 är 11, från 36 till 49 är 13), medan det som dras ifrån bara växer med 1. Värdet växer alltså hela tiden ju längre från 0 talet ligger, och bara $-6$ ger 30.
+
+**Svar:** 5 och $-6$
+
+**b)** Parentesen beräknas först och blir dubbla talet. Uttrycket är alltså 2 gånger talet gånger talet. För att få 30 måste talet gånger sig självt bli $30 / 2 = 15$.
+
+Men $3 \\cdot 3 = 9$ och $4 \\cdot 4 = 16$, så inget positivt heltal gånger sig självt blir 15. Ett negativt heltal ger samma produkter, till exempel $(-4) \\cdot (-4) = 16$, och talet 0 ger 0.
+
+**Svar:** Nej. Talet gånger sig självt skulle behöva bli 15, och det blir inget heltal.`,
+        },
+        {
+            level: 3,
+            question: `Talen 2, 3, 4 och 5 ska användas exakt en gång var, i valfri ordning. Mellan talen får räknesätten $+$, $-$, $\\cdot$ och $/$ användas, och parenteser får sättas ut fritt. Talen får inte sättas ihop till tal med flera siffror, och potenser får inte användas.<br>a) Vilket är det största värde som kan bildas?<br>b) Talet 2 byts mot talet 1. Vilket är nu det största värde som kan bildas med 1, 3, 4 och 5?<br>Motivera att det inte går att få större värden.`,
+            answer: { value: 120, unit: '' },
+            delsvar: [
+                { del: 'a', value: 120, unit: '', etikett: 'största värdet' },
+                { del: 'b', value: 80, unit: '', etikett: 'största värdet' },
+            ],
+            solution: `**Subtraktion och division lönar sig inte.** Alla tal är positiva. Att subtrahera ett tal ger ett mindre värde än att addera det, och att dividera med ett tal som är 1 eller större ger aldrig mer än att multiplicera med det. Att dividera med en kvot, till exempel $5 / (3 / 4) = 5 / 0{,}75 \\approx 6{,}7$, ger visserligen mer än 5, men samma tal ger $5 \\cdot 3 \\cdot 4 = 60$ med bara multiplikation. Det räcker därför att undersöka addition och multiplikation.
+
+**a)** För två tal som båda är minst 2 är produkten minst lika stor som summan. Det gäller för $2 + 2 = 4 = 2 \\cdot 2$, och om det ena talet ökar med 1 ökar summan bara med 1, medan produkten ökar med det andra talet, alltså med minst 2. Alla delar som kan bildas av 2, 3, 4 och 5 är minst 2, så det lönar sig aldrig att addera två delar i stället för att multiplicera dem. Det största värdet får man när alla fyra talen multipliceras:
+
+$$ 2 \\cdot 3 \\cdot 4 \\cdot 5 = 120 $$
+
+**Svar:** 120
+
+**b)** Att multiplicera med 1 ändrar ingenting: $1 \\cdot 3 \\cdot 4 \\cdot 5 = 60$. Ettan gör mer nytta om den adderas. Talen 3, 4 och 5 är alla minst 2, så enligt a) ska de multipliceras med varandra, och frågan är var ettan ska läggas till:
+
+| Uttryck | Värde |
+|---|---|
+| $1 + 3 \\cdot 4 \\cdot 5$ | $1 + 60 = 61$ |
+| $(1 + 3 \\cdot 4) \\cdot 5$ | $13 \\cdot 5 = 65$ |
+| $(1 + 5) \\cdot 3 \\cdot 4$ | $6 \\cdot 12 = 72$ |
+| $(1 + 4) \\cdot 3 \\cdot 5$ | $5 \\cdot 15 = 75$ |
+| $(1 + 3) \\cdot 4 \\cdot 5$ | $4 \\cdot 20 = 80$ |
+
+Ettan ger störst ökning när den läggs till det minsta talet, eftersom ökningen då multipliceras med de två största talen, $4 \\cdot 5 = 20$. Läggs ettan till en produkt av två tal multipliceras ökningen bara med det tredje talet, och läggs den till sist multipliceras den inte alls.
+
+**Svar:** 80, med $(1 + 3) \\cdot 4 \\cdot 5$`,
         },
     ],
 
@@ -89578,7 +93345,7 @@ $$ (12 - 4 \\cdot 2) + 6 = 4 + 6 = 10 \\quad \\text{(samma sak — ordningen var
             level: 1,
             question: `Använd räknaren och beräkna $\\sqrt[3]{85}$. Avrunda till två decimaler.`,
             answer: { value: 4.4, unit: '', tol: 0.01 },
-            solution: `Slå tredjeroten på räknaren (ofta via en rot-knapp eller genom att skriva $85^{1/3}$ — glöm inte parentesen kring exponenten: \`85^(1/3)\`):
+            solution: `Slå tredjeroten på räknaren (ofta via en rot-knapp eller genom att skriva $85^{1/3}$, och då behövs parentesen kring exponenten: \`85^(1/3)\`):
 
 $$ \\sqrt[3]{85} \\approx 4{,}40 $$
 
@@ -89609,7 +93376,7 @@ $$ 6{,}1\\mathrm{E}9 = 6{,}1 \\cdot 10^9 = 6\\ 100\\ 000\\ 000 $$
             choices: [
                 `Hon skulle ha använt decimalkomma i stället för punkt`,
                 `Nämnaren måste skrivas inom parentes: \`480/(4*6)\``,
-                `Räknaren är trasig — uttrycket är rätt inslaget`,
+                `Räknaren är trasig, uttrycket är rätt inslaget`,
                 `Divisionstecknet ska slås före täljaren`,
             ],
             correct: 1,
@@ -89622,6 +93389,487 @@ eftersom division och multiplikation har samma prioritet och utförs från väns
 $$ 480/(4 \\cdot 6) = \\frac{480}{24} = 20 $$
 
 **Svar:** Nämnaren måste skrivas inom parentes: \`480/(4*6)\`.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Använd räknaren och beräkna $\\sqrt[4]{200}$. Avrunda till två decimaler.`,
+            answer: { value: 3.76, unit: '', tol: 0.005 },
+            solution: `Fjärderoten slås med rot-knappen för $n$-te rot, eller som potensen $200^{1/4}$. Skriv då exponenten inom parentes: \`200^(1/4)\`.
+
+$$ \\sqrt[4]{200} \\approx 3{,}7606 $$
+
+Avrundat till två decimaler blir det 3,76.
+
+Kontroll: $3{,}76^4 \\approx 199{,}9$, alltså nästan 200.
+
+**Svar:** 3,76`,
+        },
+        {
+            level: 1,
+            question: `Beräkna med räknaren. Avrunda till två decimaler i a) och ge det exakta värdet i b).<br>a)&nbsp;$1{,}08^{12}$&emsp;&emsp;b)&nbsp;$2^{-5}$`,
+            answer: { value: 2.52, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 2.52, unit: '', tol: 0.005, etikett: '$1{,}08^{12} \\approx$' },
+                { del: 'b', value: 0.03125, unit: '', tol: 0.000005, etikett: '$2^{-5} =$' },
+            ],
+            solution: `**a)** Slå \`1.08^12\` (med decimalpunkt eller decimalkomma, beroende på räknaren):
+
+$$ 1{,}08^{12} \\approx 2{,}5182 $$
+
+**Svar:** 2,52
+
+**b)** En negativ exponent slås med minustecknet för negativa tal, inte med subtraktionsknappen: \`2^(-5)\`. Räknaren ger
+
+$$ 2^{-5} = 0{,}03125 $$
+
+Det stämmer med att $2^{-5} = \\dfrac{1}{2^5} = \\dfrac{1}{32}$.
+
+**Svar:** 0,03125`,
+        },
+        {
+            level: 1,
+            question: `En räknare visar resultatet \`4,2E-5\`. Skriv talet i decimalform.`,
+            answer: { value: 0.000042, unit: '', tol: 0.0000000005 },
+            solution: `E betyder "gånger 10 upphöjt till", så
+
+$$ 4{,}2\\mathrm{E}{-5} = 4{,}2 \\cdot 10^{-5} $$
+
+Exponenten $-5$ betyder att decimaltecknet flyttas fem steg åt vänster:
+
+$$ 4{,}2 \\cdot 10^{-5} = 0{,}000\\,042 $$
+
+**Svar:** 0,000 042`,
+        },
+        {
+            level: 1,
+            question: `a) Beräkna $(-4{,}5)^2$ med räknaren.<br>b) Vilket svar visar räknaren om du i stället slår \`-4,5^2\` utan parentes?`,
+            answer: { value: 20.25, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 20.25, unit: '', tol: 0.005, etikett: '$(-4{,}5)^2 =$' },
+                { del: 'b', value: -20.25, unit: '', tol: 0.005, etikett: 'räknaren visar' },
+            ],
+            solution: `**a)** Med parentesen upphöjs hela talet $-4{,}5$, och minus gånger minus blir plus:
+
+$$ (-4{,}5)^2 = (-4{,}5) \\cdot (-4{,}5) = 20{,}25 $$
+
+**Svar:** 20,25
+
+**b)** Utan parentes räknar räknaren potensen först och sätter minustecknet framför resultatet:
+
+$$ -4{,}5^2 = -(4{,}5 \\cdot 4{,}5) = -20{,}25 $$
+
+**Svar:** $-20{,}25$`,
+        },
+        {
+            level: 1,
+            question: `Använd räknarens bråkläge och förenkla $\\dfrac{18}{48}$ så långt som möjligt.`,
+            choices: [
+                `$\\dfrac{3}{8}$`,
+                `$\\dfrac{9}{24}$`,
+                `$\\dfrac{2}{5}$`,
+                `$\\dfrac{3}{7}$`,
+            ],
+            correct: 0,
+            solution: `Räknaren förkortar bråket så långt det går. Både 18 och 48 är delbara med 6:
+
+$$ \\frac{18}{48} = \\frac{6 \\cdot 3}{6 \\cdot 8} =\\frac{3}{8} $$
+
+Bråket $\\dfrac{9}{24}$ är lika stort, men det går att förkorta vidare med 3, så det är inte förenklat så långt som möjligt.
+
+**Svar:** $\\dfrac{3}{8}$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `a) Beräkna $\\dfrac{12{,}6 + 3{,}4}{2{,}5 \\cdot 0{,}8}$ med räknaren.<br>b) Kim slår \`12.6+3.4/2.5*0.8\`. Vilket värde visar räknaren då? Avrunda till två decimaler.`,
+            answer: { value: 8, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 8, unit: '', tol: 0.005, etikett: 'rätt värde' },
+                { del: 'b', value: 13.69, unit: '', tol: 0.005, etikett: 'Kims värde' },
+            ],
+            solution: `**a)** Både täljaren och nämnaren består av flera tal, så båda ska stå inom parentes: \`(12.6+3.4)/(2.5*0.8)\`.
+
+$$ \\frac{12{,}6 + 3{,}4}{2{,}5 \\cdot 0{,}8} = \\frac{16}{2} = 8 $$
+
+**Svar:** 8
+
+**b)** Utan parenteser följer räknaren prioriteringsreglerna. Division och multiplikation görs före addition, och från vänster till höger:
+
+$$ 3{,}4 / 2{,}5 = 1{,}36 $$
+
+$$ 1{,}36 \\cdot 0{,}8 = 1{,}088 $$
+
+$$ 12{,}6 + 1{,}088 = 13{,}688 $$
+
+Räknaren har alltså beräknat $12{,}6 + \\dfrac{3{,}4}{2{,}5} \\cdot 0{,}8$, ett helt annat uttryck.
+
+**Svar:** 13,69`,
+        },
+        {
+            level: 2,
+            question: `Vilket inslag på räknaren ger värdet av $20^{3/4}$?`,
+            choices: [
+                `\`20^3/4\``,
+                `\`20^(4/3)\``,
+                `\`20^0.34\``,
+                `\`20^(3/4)\``,
+            ],
+            correct: 3,
+            solution: `Exponenten är bråket $\\dfrac{3}{4}$, och hela bråket måste stå inom parentes: \`20^(3/4)\`. Det ger
+
+$$ 20^{3/4} \\approx 9{,}46 $$
+
+De andra inslagen räknar något annat:
+
+- \`20^3/4\` beräknar $\\dfrac{20^3}{4} = 2\\,000$, eftersom potensen räknas före divisionen.
+- \`20^(4/3)\` har täljare och nämnare i exponenten omkastade.
+- \`20^0.34\` använder 0,34, som inte är lika med $\\dfrac{3}{4} = 0{,}75$.
+
+**Svar:** \`20^(3/4)\``,
+        },
+        {
+            level: 2,
+            question: `En kubformad behållare rymmer $500\\ \\mathrm{cm^3}$.<br>a) Hur lång är kubens kant? Ange svaret i cm.<br>b) Hur stor är kubens totala begränsningsarea, alltså summan av de sex sidornas area? Ange svaret i cm².`,
+            answer: { value: 7.94, unit: 'cm', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 7.94, unit: 'cm', tol: 0.01, etikett: 'kanten' },
+                { del: 'b', value: 378, unit: 'cm²', tol: 1, etikett: 'arean' },
+            ],
+            solution: `**a)** Kalla kantlängden $s$. Volymen av en kub är $s^3$, så
+
+$$ s^3 = 500 $$
+
+$$ s = \\sqrt[3]{500} \\approx 7{,}937\\ \\mathrm{cm} $$
+
+**Svar:** Cirka 7,94 cm
+
+**b)** Varje sida är en kvadrat med arean $s^2$, och kuben har sex sidor. Med det oavrundade värdet på $s$:
+
+$$ A = 6 \\cdot s^2 = 6 \\cdot \\left(\\sqrt[3]{500}\\right)^2 = 6 \\cdot 500^{2/3} $$
+
+På räknaren: \`6*500^(2/3)\`.
+
+$$ A \\approx 6 \\cdot 62{,}996 \\approx 377{,}98\\ \\mathrm{cm^2} $$
+
+Rimlighet: en kub med kanten 8 cm har arean $6 \\cdot 64 = 384\\ \\mathrm{cm^2}$, lite mer än svaret, vilket stämmer eftersom kanten är något kortare än 8 cm.
+
+**Svar:** Cirka 378 cm²`,
+        },
+        {
+            level: 2,
+            question: `Ett uppslagsverk anger jordens massa som \`5,97E24\` kg och månens massa som \`7,35E22\` kg. Hur många gånger större är jordens massa än månens? Svara med två värdesiffror.`,
+            answer: { value: 81, unit: 'gånger', tol: 0.5 },
+            solution: `Skriv om E-notationen till grundpotensform:
+
+$$ m_\\text{jorden} = 5{,}97 \\cdot 10^{24}\\ \\mathrm{kg} \\qquad m_\\text{månen} = 7{,}35 \\cdot 10^{22}\\ \\mathrm{kg} $$
+
+Antalet gånger är kvoten mellan massorna. På räknaren: \`5.97E24/7.35E22\`.
+
+$$ \\frac{5{,}97 \\cdot 10^{24}}{7{,}35 \\cdot 10^{22}} = \\frac{5{,}97}{7{,}35} \\cdot 10^{2} \\approx 0{,}8122 \\cdot 100 \\approx 81{,}2 $$
+
+Rimlighet: $10^{24}$ är hundra gånger $10^{22}$, och $5{,}97$ är lite mindre än $7{,}35$. Svaret ska alltså vara lite mindre än 100.
+
+**Svar:** Jordens massa är cirka 81 gånger större.`,
+        },
+        {
+            level: 2,
+            question: `Beräkna $\\left(\\dfrac{2}{3} + \\dfrac{1}{4}\\right) \\Big/ \\dfrac{5}{6}$ och svara exakt i bråkform. Visa också hur uttrycket ska slås på räknaren.`,
+            answer: { value: 1.1, unit: '', tol: 0.001 },
+            solution: `Hela summan ska delas med $\\dfrac{5}{6}$. Både summan och bråket i nämnaren måste därför stå inom parentes:
+
+\`(2/3+1/4)/(5/6)\`
+
+Utan den sista parentesen skulle räknaren dela med 5 och sedan multiplicera med 6.
+
+För hand: först summan med gemensam nämnare 12,
+
+$$ \\frac{2}{3} + \\frac{1}{4} = \\frac{8}{12} + \\frac{3}{12} = \\frac{11}{12} $$
+
+Att dela med ett bråk är att multiplicera med det inverterade bråket:
+
+$$ \\frac{11}{12} \\cdot \\frac{6}{5} = \\frac{66}{60} = \\frac{11}{10} $$
+
+Räknaren i bråkläge visar samma sak, $\\dfrac{11}{10}$, som i decimalform är 1,1.
+
+**Svar:** $\\dfrac{11}{10}$`,
+        },
+        {
+            level: 2,
+            question: `Beräkna $\\dfrac{2{,}4 \\cdot 10^{5} \\cdot 3{,}0 \\cdot 10^{-2}}{1{,}6 \\cdot 10^{-3}}$ med räknaren. Skriv svaret i grundpotensform.`,
+            answer: { value: 4500000, unit: '', tol: 1 },
+            solution: `Med E-notation slås talen in som \`2.4E5\`, \`3.0E-2\` och \`1.6E-3\`. Täljaren är en produkt av två tal och kan skrivas inom parentes för säkerhets skull:
+
+\`(2.4E5*3.0E-2)/1.6E-3\`
+
+Räknaren visar \`4500000\` (eller \`4,5E6\`). Räkningen steg för steg:
+
+$$ 2{,}4 \\cdot 10^{5} \\cdot 3{,}0 \\cdot 10^{-2} = 7{,}2 \\cdot 10^{3} $$
+
+$$ \\frac{7{,}2 \\cdot 10^{3}}{1{,}6 \\cdot 10^{-3}} = 4{,}5 \\cdot 10^{6} $$
+
+Svaret skrivs i grundpotensform, aldrig med E.
+
+**Svar:** $4{,}5 \\cdot 10^{6}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `a) Beräkna med räknaren vad \`-2^4\` och \`(-2)^4\` ger.<br>b) För vilka positiva heltal $n$ ger \`-2^n\` och \`(-2)^n\` samma resultat? Motivera ditt svar så att det gäller för alla $n$, inte bara för några exempel.`,
+            answer: { value: -16, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: -16, unit: '', tol: 0.001, etikett: 'utan parentes' },
+                { del: 'a', value: 16, unit: '', tol: 0.001, etikett: 'med parentes' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Utan parentes räknas potensen först och minustecknet sätts framför: $-2^4 = -(2^4) = -16$. Med parentes upphöjs hela talet $-2$:
+
+$$ (-2)^4 = (-2) \\cdot (-2) \\cdot (-2) \\cdot (-2) = 16 $$
+
+**Svar:** \`-2^4\` ger $-16$ och \`(-2)^4\` ger 16.
+
+**b)** Inslaget \`-2^n\` betyder alltid $-(2^n)$, som är negativt för varje $n$.
+
+Inslaget \`(-2)^n\` är en produkt av $n$ faktorer, där varje faktor är $-2$. Faktorerna kan paras ihop två och två, och varje par ger $(-2) \\cdot (-2) = 4$, som är positivt.
+
+- Om $n$ är jämnt går alla faktorer upp i par. Produkten är positiv: $(-2)^n = 2^n$. Den skiljer sig då från $-(2^n)$, som är negativt.
+- Om $n$ är udda blir en faktor $-2$ över när paren bildats. Produkten är då negativ, och beloppet är fortfarande $2^n$: $(-2)^n = -(2^n)$. De två inslagen ger samma resultat.
+
+Kontroll med räknaren: $n = 3$ ger $-8$ i båda fallen, och $n = 4$ ger $-16$ och 16 som i a).
+
+**Svar:** De ger samma resultat precis när $n$ är udda.`,
+        },
+        {
+            level: 3,
+            question: `Elin vill beräkna kubikroten ur ett tal $a$ och slår \`a^1/3\` utan parentes kring exponenten.<br>a) Vilket värde visar räknaren när $a = 64$? Avrunda till två decimaler.<br>b) Finns det något positivt tal $a$ där Elins felaktiga inslag ändå ger det rätta värdet $\\sqrt[3]{a}$? Bestäm i så fall $a$ exakt och med två decimaler.`,
+            answer: { value: 21.33, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 21.33, unit: '', tol: 0.01, etikett: 'räknaren visar' },
+                { del: 'b', value: 5.2, unit: '', tol: 0.01, etikett: '$a \\approx$' },
+            ],
+            solution: `**a)** Potensen räknas före divisionen, så \`64^1/3\` betyder $\\dfrac{64^1}{3} = \\dfrac{64}{3}$:
+
+$$ \\frac{64}{3} \\approx 21{,}33 $$
+
+Det rätta värdet är $\\sqrt[3]{64} = 4$.
+
+**Svar:** 21,33
+
+**b)** Elins inslag beräknar alltid $\\dfrac{a}{3}$. Det ger rätt värde om
+
+$$ \\frac{a}{3} = \\sqrt[3]{a} $$
+
+Upphöj båda leden till 3, så försvinner kubikroten:
+
+$$ \\frac{a^3}{27} = a $$
+
+Eftersom $a$ är positivt går det att dela båda leden med $a$:
+
+$$ \\frac{a^2}{27} = 1 $$
+
+$$ a^2 = 27 $$
+
+$$ a = \\sqrt{27} \\approx 5{,}196 $$
+
+(Den negativa roten $-\\sqrt{27}$ förkastas, eftersom $a$ ska vara positivt.)
+
+Kontroll med räknaren: $\\dfrac{5{,}196}{3} \\approx 1{,}732$ och $\\sqrt[3]{5{,}196} \\approx 1{,}732$. Båda inslagen ger alltså samma värde.
+
+**Svar:** Ja, $a = \\sqrt{27} \\approx 5{,}20$`,
+        },
+        {
+            level: 3,
+            question: `Uttrycket \`48/6-2*3\` slås på en räknare. Du får lägga till exakt ett par parenteser någonstans i uttrycket.<br>a) Var ska parentesen stå för att resultatet ska bli så stort som möjligt, och vilket blir värdet?<br>b) Uttrycket \`a/b-c*d\` slås in, där $a$, $b$, $c$ och $d$ är positiva tal och $b > c$. Visa att \`a/(b-c)*d\` alltid ger ett större värde än \`(a/b-c)*d\`, oavsett vilka talen är.`,
+            answer: { value: 36, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 36, unit: '', tol: 0.001, etikett: 'största värdet' },
+                { del: 'b' },
+            ],
+            solution: `Utan parenteser räknas division och multiplikation först: $8 - 6 = 2$. En parentes måste omsluta minst två tal för att ändra något. Undersök alla placeringar:
+
+| Inslag | Uträkning | Värde |
+|---|---|---|
+| \`(48/6)-2*3\` | $8 - 6$ | 2 |
+| \`48/6-(2*3)\` | $8 - 6$ | 2 |
+| \`(48/6-2)*3\` | $(8 - 2) \\cdot 3 = 6 \\cdot 3$ | 18 |
+| \`48/(6-2)*3\` | $\\dfrac{48}{4} \\cdot 3 = 12 \\cdot 3$ | 36 |
+| \`48/(6-2*3)\` | $\\dfrac{48}{6 - 6} = \\dfrac{48}{0}$ | inte definierat |
+| \`(48/6-2*3)\` | $8 - 6$ | 2 |
+
+**a)** Det största värdet fås när parentesen omsluter $6 - 2$. Då blir nämnaren liten (4 i stället för 6), och resultatet multipliceras dessutom med 3 i stället för att 6 dras bort.
+
+**Svar:** \`48/(6-2)*3\`, som ger 36.
+
+Placeringen \`48/(6-2*3)\` ger nämnaren $6 - 2 \\cdot 3 = 0$, och division med noll är inte definierad. Räknaren visar då ett felmeddelande.
+
+**b)** Skriv de två inslagen som uttryck. Inslaget \`(a/b-c)*d\` betyder
+
+$$ \\left(\\frac{a}{b} - c\\right) \\cdot d = \\frac{a \\cdot d}{b} - c \\cdot d $$
+
+Eftersom $c$ och $d$ är positiva är $c \\cdot d > 0$, så
+
+$$ \\frac{a \\cdot d}{b} - c \\cdot d < \\frac{a \\cdot d}{b} \\tag{1} $$
+
+Inslaget \`a/(b-c)*d\` betyder $\\dfrac{a}{b - c} \\cdot d = \\dfrac{a \\cdot d}{b - c}$. Eftersom $b > c > 0$ gäller $0 < b - c < b$. Täljaren $a \\cdot d$ är positiv, och en positiv täljare delad med en mindre positiv nämnare ger ett större tal:
+
+$$ \\frac{a \\cdot d}{b - c} > \\frac{a \\cdot d}{b} \\tag{2} $$
+
+Olikheterna (1), $\\dfrac{a \\cdot d}{b} - c \\cdot d < \\dfrac{a \\cdot d}{b}$, och (2), $\\dfrac{a \\cdot d}{b - c} > \\dfrac{a \\cdot d}{b}$, ger tillsammans
+
+$$ \\frac{a \\cdot d}{b - c} > \\frac{a \\cdot d}{b} > \\left(\\frac{a}{b} - c\\right) \\cdot d $$
+
+Kontroll med a): $a = 48$, $b = 6$, $c = 2$ och $d = 3$ ger 36 och 18, och $36 > 18$.
+
+Därmed är det visat att \`a/(b-c)*d\` alltid ger ett större värde än \`(a/b-c)*d\` när talen är positiva och $b > c$.`,
+        },
+        {
+            level: 3,
+            question: `Ett positivt tal $x$ visas på räknaren som \`3,2E5\`.<br>a) Vad visar räknaren för $\\dfrac{1}{x}$? Ange talet i grundpotensform.<br>b) Anta att ett tal $x$ visas som $a\\mathrm{E}n$, det vill säga $x = a \\cdot 10^{n}$, där $1 < a < 10$ och $n$ är ett heltal. Visa att $\\dfrac{1}{x}$ då alltid visas med exponenten $-n - 1$, och bestäm talet framför E uttryckt i $a$.`,
+            answer: { value: 0.000003125, unit: '', tol: 0.0000000005 },
+            delsvar: [
+                { del: 'a', value: 0.000003125, unit: '', tol: 0.0000000005, etikett: '$\\dfrac{1}{x} =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** På räknaren: \`1/3.2E5\`, som visar \`3,125E-6\`. Räkningen:
+
+$$ \\frac{1}{3{,}2 \\cdot 10^{5}} = \\frac{1}{3{,}2} \\cdot 10^{-5} = 0{,}3125 \\cdot 10^{-5} = 3{,}125 \\cdot 10^{-6} $$
+
+Talet $0{,}3125$ är mindre än 1, så ett steg av tiopotensen flyttas över för att få grundpotensform.
+
+**Svar:** $3{,}125 \\cdot 10^{-6}$
+
+**b)** Med $x = a \\cdot 10^{n}$ blir
+
+$$ \\frac{1}{x} = \\frac{1}{a \\cdot 10^{n}} = \\frac{1}{a} \\cdot 10^{-n} $$
+
+Eftersom $a > 1$ är $\\dfrac{1}{a} < 1$, så det är ännu inte grundpotensform. Skriv $\\dfrac{1}{a} = \\dfrac{10}{a} \\cdot 10^{-1}$:
+
+$$ \\frac{1}{x} = \\frac{10}{a} \\cdot 10^{-1} \\cdot 10^{-n} = \\frac{10}{a} \\cdot 10^{-n-1} $$
+
+Nu gäller $1 < a < 10$, vilket ger $1 < \\dfrac{10}{a} < 10$. Talet framför tiopotensen ligger alltså mellan 1 och 10, och uttrycket är i grundpotensform. Räknaren visar därför $\\dfrac{10}{a}$ följt av E och exponenten $-n - 1$.
+
+Kontroll med a): $a = 3{,}2$ och $n = 5$ ger $\\dfrac{10}{3{,}2} = 3{,}125$ och exponenten $-6$. Det stämmer.
+
+(Om $a = 1$ exakt blir $\\dfrac{1}{x} = 1 \\cdot 10^{-n}$, och då är exponenten $-n$. Därför krävs $a > 1$.)
+
+**Svar:** Räknaren visar $\\dfrac{10}{a}\\mathrm{E}(-n-1)$, det vill säga $\\dfrac{1}{x} = \\dfrac{10}{a} \\cdot 10^{-n-1}$.`,
+        },
+        {
+            level: 3,
+            question: `Ju högre rot man drar ur 1 000, desto mindre blir resultatet: $\\sqrt{1\\,000} \\approx 31{,}6$ och $\\sqrt[3]{1\\,000} = 10$.<br>a) Bestäm det minsta positiva heltalet $n$ sådant att $\\sqrt[n]{1\\,000} < 2$. Motivera att inget mindre $n$ fungerar.<br>b) Bestäm på samma sätt det minsta heltalet $n$ sådant att $\\sqrt[n]{1\\,000\\,000} < 2$. Använd gärna resultatet i a).`,
+            answer: { value: 10, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 10, unit: '', tol: 0.001, etikett: '$n =$' },
+                { del: 'b', value: 20, unit: '', tol: 0.001, etikett: '$n =$' },
+            ],
+            solution: `**a)** Att pröva ett $n$ i taget på räknaren fungerar, men det visar inte att inget mindre $n$ fungerar. Skriv i stället om villkoret. Båda leden är positiva, och att upphöja båda leden till $n$ bevarar olikheten:
+
+$$ \\sqrt[n]{1\\,000} < 2 \\iff 1\\,000 < 2^{n} $$
+
+Potenserna av 2 växer för varje steg: $2^9 = 512$ och $2^{10} = 1\\,024$. För alla $n \\leq 9$ är $2^n \\leq 512 < 1\\,000$, så villkoret är inte uppfyllt. För $n = 10$ är $2^{10} = 1\\,024 > 1\\,000$.
+
+Kontroll med räknaren: $\\sqrt[9]{1\\,000} \\approx 2{,}15$ och $\\sqrt[10]{1\\,000} \\approx 1{,}995$.
+
+**Svar:** $n = 10$
+
+**b)** På samma sätt gäller
+
+$$ \\sqrt[n]{1\\,000\\,000} < 2 \\iff 1\\,000\\,000 < 2^{n} $$
+
+Talet $1\\,000\\,000 = 1\\,000^2$. Från a) vet vi att $2^{10} = 1\\,024$, så
+
+$$ 2^{20} = \\left(2^{10}\\right)^2 = 1\\,024^2 = 1\\,048\\,576 > 1\\,000\\,000 $$
+
+men
+
+$$ 2^{19} = \\frac{2^{20}}{2} = 524\\,288 < 1\\,000\\,000 $$
+
+Alla mindre $n$ ger ännu mindre potenser av 2, så $n = 20$ är det minsta.
+
+Kontroll med räknaren: $\\sqrt[19]{1\\,000\\,000} \\approx 2{,}07$ och $\\sqrt[20]{1\\,000\\,000} \\approx 1{,}995$.
+
+**Svar:** $n = 20$`,
+        },
+        {
+            level: 3,
+            question: `Räknaren kan inte visa alla siffror i stora tal. När $7^{20}$ beräknas visar den:
+
+<svg viewBox="0 0 300 92" width="317" height="97" style="display:block;margin:16px auto;max-width:100%;height:auto" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Räknarens fönster med inslaget 7 upphöjt till 20 och resultatet 7,979226630E16"><rect x="2" y="2" width="296" height="88" rx="12" fill="#3b4552"/><rect x="14" y="12" width="272" height="68" rx="6" fill="#dfe6d2" stroke="#0f1620" stroke-width="1.2"/><text x="26" y="36" font-size="14" fill="#0f1620" font-family="Consolas, 'Courier New', monospace">7^20</text><text x="274" y="66" font-size="19" fill="#0f1620" text-anchor="end" font-family="Consolas, 'Courier New', monospace">7,979226630E16</text></svg>
+
+a) Hur många siffror har $7^{20}$ när talet skrivs ut helt?<br>b) Använd räknarens visning för $7^{20}$ och visa, utan att beräkna $7^{40}$ direkt, hur många siffror $7^{40}$ har.<br>c) Ett positivt heltal $x$ har 17 siffror. Hur många siffror kan $x^2$ ha? Motivera.`,
+            answer: { value: 17, unit: 'siffror', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 17, unit: 'siffror', tol: 0.001, etikett: '$7^{20}$ har' },
+                { del: 'b', value: 34, unit: 'siffror', tol: 0.001, etikett: '$7^{40}$ har' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Visningen betyder $7^{20} \\approx 7{,}979 \\cdot 10^{16}$. Talet $10^{16}$ är en etta följd av 16 nollor och har 17 siffror. Att multiplicera med 7,979 ger ett tal mellan $10^{16}$ och $10^{17}$, och alla sådana heltal har 17 siffror.
+
+**Svar:** 17 siffror
+
+**b)** Enligt potenslagen är $7^{40} = \\left(7^{20}\\right)^2$:
+
+$$ 7^{40} \\approx \\left(7{,}979 \\cdot 10^{16}\\right)^2 = 7{,}979^2 \\cdot 10^{32} \\approx 63{,}66 \\cdot 10^{32} $$
+
+Skriv om till grundpotensform:
+
+$$ 63{,}66 \\cdot 10^{32} = 6{,}366 \\cdot 10^{33} $$
+
+Talet ligger mellan $10^{33}$ och $10^{34}$, och har därför $33 + 1 = 34$ siffror. Avrundningen av 7,979 påverkar inte detta, eftersom $6{,}366$ ligger långt från både 1 och 10.
+
+**Svar:** 34 siffror
+
+**c)** Ett heltal med 17 siffror ligger mellan $10^{16}$ (det minsta, en etta och 16 nollor) och $10^{17}$:
+
+$$ 10^{16} \\leq x < 10^{17} $$
+
+Kvadrera alla led (alla är positiva):
+
+$$ 10^{32} \\leq x^2 < 10^{34} $$
+
+Ett tal mellan $10^{32}$ och $10^{33}$ har 33 siffror, och ett tal mellan $10^{33}$ och $10^{34}$ har 34 siffror. Båda fallen förekommer: $x = 10^{16}$ ger $x^2 = 10^{32}$ med 33 siffror, och $x = 7^{20}$ ger 34 siffror enligt b).
+
+**Svar:** $x^2$ har 33 eller 34 siffror.`,
+        },
+        {
+            level: 3,
+            question: `Arvid avrundar $\\sqrt{7}$ till 2,65 och använder sedan det avrundade värdet för att beräkna $\\left(\\sqrt{7}\\right)^8$.<br>a) Vilket värde får Arvid, och vilket är det exakta värdet av $\\left(\\sqrt{7}\\right)^8$?<br>b) Hur många procent för stort blir Arvids svar? Svara med två värdesiffror.<br>c) Arvids värde på $\\left(\\sqrt{7}\\right)^2$ blir bara 0,3 % för stort. Förklara varför felet blir större när exponenten är 8.`,
+            answer: { value: 2432, unit: '', tol: 1 },
+            delsvar: [
+                { del: 'a', value: 2432, unit: '', tol: 1, etikett: 'Arvids värde' },
+                { del: 'a', value: 2401, unit: '', tol: 0.001, etikett: 'exakt värde' },
+                { del: 'b', value: 1.3, unit: '%', tol: 0.05, etikett: 'för stort' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Arvid slår \`2.65^8\`:
+
+$$ 2{,}65^8 \\approx 2\\,432{,}0 $$
+
+Det exakta värdet fås med potenslagarna, eftersom $\\left(\\sqrt{7}\\right)^2 = 7$:
+
+$$ \\left(\\sqrt{7}\\right)^8 = \\left(\\left(\\sqrt{7}\\right)^2\\right)^4 = 7^4 = 2\\,401 $$
+
+**Svar:** Arvid får cirka 2 432, det exakta värdet är 2 401.
+
+**b)** Jämför Arvids värde med det exakta:
+
+$$ \\frac{2\\,432{,}0}{2\\,401} \\approx 1{,}0129 $$
+
+Förändringsfaktorn 1,0129 betyder att svaret är cirka 1,29 % för stort.
+
+**Svar:** Cirka 1,3 % för stort
+
+**c)** Avrundningen gör att 2,65 är lite större än $\\sqrt{7}$:
+
+$$ \\frac{2{,}65}{\\sqrt{7}} \\approx 1{,}001606 $$
+
+Det avrundade värdet är alltså $2{,}65 \\approx 1{,}001606 \\cdot \\sqrt{7}$. När det upphöjs till 8 multipliceras också faktorn 1,001606 med sig själv åtta gånger:
+
+$$ 2{,}65^8 \\approx 1{,}001606^8 \\cdot \\left(\\sqrt{7}\\right)^8 \\approx 1{,}0129 \\cdot 2\\,401 $$
+
+Med exponenten 2 multipliceras faktorn bara två gånger, $1{,}001606^2 \\approx 1{,}0032$, vilket ger 0,3 %. Varje ny faktor i potensen gör felet lite större, så ju högre exponent, desto större procentuellt fel. Därför ska man räkna med räknarens oavrundade värde och avrunda först i sista steget.
+
+**Svar:** Faktorn 1,0016, som 2,65 är för stort med, kommer med en gång för varje faktor i potensen. Med två faktorer blir felet cirka 0,3 %, med åtta faktorer cirka 1,3 %.`,
         },
     ],
 
@@ -94360,9 +98608,9 @@ Den lägre räntan i bank B sparar $6\\,250 - 5\\,729{,}17 = 520{,}83$ kr, men a
                 `Priset är 132 kr`,
             ],
             correct: 0,
-            solution: `Basåret har alltid index 100. Indextalet 132 ligger $132 - 100 = 32$ enheter över basåret — priset är alltså 32 % högre än år 2015 (förändringsfaktorn är $\\dfrac{132}{100} = 1{,}32$).
+            solution: `Basåret har alltid index 100. Indextalet 132 ligger $132 - 100 = 32$ enheter över basåret, så priset är alltså 32 % högre än år 2015 (förändringsfaktorn är $\\dfrac{132}{100} = 1{,}32$).
 
-Ett indextal säger ingenting om priset i kronor — bara om förhållandet till basåret.
+Ett indextal säger ingenting om priset i kronor, bara om förhållandet till basåret.
 
 **Svar:** Priset är 32 % högre än år 2015.`,
         },
@@ -94374,7 +98622,7 @@ Ett indextal säger ingenting om priset i kronor — bara om förhållandet till
 
 $$ \\text{index} = \\frac{715}{550} \\cdot 100 = 1{,}30 \\cdot 100 = 130 $$
 
-**Svar:** Index 130 — priset är 30 % högre än under basåret.`,
+**Svar:** Index 130, det vill säga priset är 30 % högre än under basåret.`,
         },
         {
             level: 1,
@@ -94388,7 +98636,7 @@ $$ \\text{index} = \\frac{715}{550} \\cdot 100 = 1{,}30 \\cdot 100 = 130 $$
             correct: 1,
             solution: `Basåret 1980 har index 100. Indextalet 335,9 ligger $335{,}9 - 100 = 235{,}9$ enheter över basåret, så prisnivån var 235,9 % högre. Det som kostade 100 kr år 1980 kostade alltså i genomsnitt knappt 336 kr år 2020.
 
-Den vanligaste felläsningen är att ta hela indextalet som procentuell ökning — men de första 100 enheterna är basårets egen nivå.
+Den vanligaste felläsningen är att ta hela indextalet som procentuell ökning, men de första 100 enheterna är basårets egen nivå.
 
 **Svar:** Prisnivån år 2020 var 235,9 % högre än år 1980.`,
         },
@@ -94406,7 +98654,7 @@ $$ x = \\frac{65}{1{,}25} = 52\\ \\mathrm{kr} $$
 **Svar:** 52 kr`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En bok kostade 249 kr år 2010, när KPI var 303,5. Vad motsvarar det priset i 2023 års penningvärde, när KPI var 403,7? Avrunda till hela kronor.`,
             answer: { value: 331, unit: 'kr', tol: 0.005 },
             solution: `Kvoten mellan årens indextal är förändringsfaktorn mellan åren:
@@ -94420,7 +98668,7 @@ $$ 249 \\cdot \\frac{403{,}7}{303{,}5} = 249 \\cdot 1{,}3301\\ldots = 331{,}2\\l
             level: 3,
             question: `Linneas månadslön höjdes från 28 000 kr år 2020 till 30 000 kr år 2023. Under samma tid steg KPI från 335,9 till 403,7. Med hur många procent minskade hennes köpkraft (reallön)? Avrunda till tiondels procent.`,
             answer: { value: 10.9, unit: '%', tol: 0.02 },
-            solution: `**Insikten:** lönen ska jämföras med prisnivån — köpkraften ändras med kvoten mellan lönens och prisernas förändringsfaktorer.
+            solution: `**Insikten:** lönen ska jämföras med prisnivån. Köpkraften ändras med kvoten mellan lönens och prisernas förändringsfaktorer.
 
 Lönens förändringsfaktor:
 
@@ -94434,11 +98682,444 @@ Reallönens förändringsfaktor är kvoten:
 
 $$ \\frac{1{,}0714\\ldots}{1{,}2018\\ldots} = 0{,}8914\\ldots $$
 
-Faktorn 0,891 ligger under 1 — köpkraften minskade med $1 - 0{,}8914\\ldots = 0{,}1085\\ldots \\approx 10{,}9\\ \\%$.
+Faktorn 0,891 ligger under 1, så köpkraften minskade med $1 - 0{,}8914\\ldots = 0{,}1085\\ldots \\approx 10{,}9\\ \\%$.
 
 **Svar:** Ungefär 10,9 %.
 
-**Generell slutsats:** en lönehöjning i kronor kan ändå vara en sänkning i köpkraft — det är kvoten mot prisutvecklingen som avgör. Höjs priserna snabbare än lönen sjunker reallönen.`,
+**Generell slutsats:** en lönehöjning i kronor kan ändå vara en sänkning i köpkraft. Det är kvoten mot prisutvecklingen som avgör. Höjs priserna snabbare än lönen sjunker reallönen.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Under basåret kostade el 1,20 kr per kWh för ett hushåll. I dag har elpriset indextalet 85. Vad kostar elen i dag? Ange svaret i kr per kWh.`,
+            answer: { value: 1.02, unit: 'kr/kWh', tol: 0.005 },
+            solution: `Index 85 betyder att förändringsfaktorn från basåret är
+
+$$ \\frac{85}{100} = 0{,}85 $$
+
+Dagens pris är basårets pris multiplicerat med förändringsfaktorn:
+
+$$ 1{,}20 \\cdot 0{,}85 = 1{,}02\\ \\mathrm{kr/kWh} $$
+
+Indextalet ligger under 100, så priset ska ha sjunkit. Det stämmer: 1,02 kr är lägre än 1,20 kr.
+
+**Svar:** 1,02 kr per kWh`,
+        },
+        {
+            level: 1,
+            question: `Tabellen visar indextalet för priset på en kopp kaffe på ett kafé.
+
+| År | Index |
+|---|---|
+| 2018 | 100 |
+| 2019 | 104 |
+| 2020 | 109 |
+| 2021 | 117 |
+| 2022 | 126 |
+
+a) Vilket år är basår?&emsp;&emsp;b) Med hur många procent var priset år 2022 högre än under basåret?`,
+            answer: { value: 26, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 2018, unit: '', etikett: 'basår' },
+                { del: 'b', value: 26, unit: '%', etikett: 'ökning' },
+            ],
+            solution: `**a)** Basåret är det år som har indextalet 100. I tabellen är det år 2018.
+
+**Svar:** 2018
+
+**b)** Index 126 ligger $126 - 100 = 26$ enheter över basåret. Ett indextal är en procentuell jämförelse med basåret, så priset var 26 % högre.
+
+**Svar:** 26 %`,
+        },
+        {
+            level: 1,
+            question: `En tv kostade 6 400 kr år 2019. I dag kostar samma modell 4 800 kr. Använd 2019 som basår.<br>a) Bestäm prisets indextal i dag.<br>b) Med hur många procent har priset sjunkit sedan basåret?`,
+            answer: { value: 75, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 75, unit: '', etikett: 'index' },
+                { del: 'b', value: 25, unit: '%', etikett: 'minskning' },
+            ],
+            solution: `**a)** Insättning i formeln för indextal:
+
+$$ \\text{index} = \\frac{\\text{värdet}}{\\text{värdet under basåret}} \\cdot 100 $$
+
+$$ \\text{index} = \\frac{4\\,800}{6\\,400} \\cdot 100 = 0{,}75 \\cdot 100 = 75 $$
+
+**Svar:** Index 75
+
+**b)** Basåret har index 100. Index 75 ligger $100 - 75 = 25$ enheter under basåret, så priset är 25 % lägre.
+
+**Svar:** Priset har sjunkit med 25 %.`,
+        },
+        {
+            level: 1,
+            question: `Hyran för en lägenhet har förändringsfaktorn 1,06 från basåret. Vilket indextal har hyran?`,
+            choices: [
+                `6`,
+                `1,06`,
+                `94`,
+                `106`,
+            ],
+            correct: 3,
+            solution: `Förändringsfaktorn fås genom att dividera indextalet med 100. Omvänt fås indextalet genom att multiplicera förändringsfaktorn med 100:
+
+$$ 1{,}06 \\cdot 100 = 106 $$
+
+Hyran är alltså 6 % högre än under basåret. Talet 6 är den procentuella ökningen, inte indextalet.
+
+**Svar:** 106`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Diagrammet visar indextalet för priset på en cykelservice, med 2015 som basår.
+
+${makeDiagram({
+    xMin: 2015, xMax: 2023, yMin: 80, yMax: 160,
+    xTicks: [2015, 2017, 2019, 2021, 2023], yTicks: [80, 90, 100, 110, 120, 130, 140, 150, 160],
+    xLabel: 'År', yLabel: 'Index',
+    paths: [{ points: [[2015, 100], [2017, 106], [2019, 112], [2021, 120], [2023, 150]] }],
+})}
+
+Med hur många procent ökade priset mellan 2021 och 2023? Ange svaret i procent.`,
+            answer: { value: 25, unit: '%', tol: 0.005 },
+            solution: `Avläsning i diagrammet: år 2021 är indextalet 120 och år 2023 är det 150.
+
+Indextalen är inte procent av år 2021, utan av basåret 2015. Därför ger skillnaden $150 - 120 = 30$ inte den procentuella ökningen. Kvoten mellan de två årens indextal är förändringsfaktorn mellan åren:
+
+$$ \\frac{150}{120} = 1{,}25 $$
+
+Förändringsfaktorn 1,25 betyder en ökning med 25 %.
+
+**Svar:** 25 %`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar indextalet för priset på en busstur, med 2015 som basår.
+
+| År | Index (basår 2015) |
+|---|---|
+| 2015 | 100 |
+| 2018 | 112 |
+| 2020 | 128 |
+| 2023 | 160 |
+
+Trafikbolaget vill i stället använda 2020 som basår. Bestäm de nya indextalen för 2015, 2018 och 2023. Avrunda till en decimal.`,
+            answer: { value: 125, unit: '', tol: 0.005 },
+            delsvar: [
+                { value: 78.1, unit: '', etikett: 'index 2015' },
+                { value: 87.5, unit: '', etikett: 'index 2018' },
+                { value: 125, unit: '', etikett: 'index 2023' },
+            ],
+            solution: `Med 2020 som basår ska år 2020 få indextalet 100. Varje nytt indextal är kvoten mellan årets gamla indextal och 2020 års gamla indextal, multiplicerad med 100. Det är samma formel som förut, eftersom indextalen står i proportion till priserna:
+
+$$ \\text{index} = \\frac{\\text{värdet}}{\\text{värdet under basåret}} \\cdot 100 $$
+
+År 2015:
+
+$$ \\frac{100}{128} \\cdot 100 = 78{,}125 \\approx 78{,}1 $$
+
+År 2018:
+
+$$ \\frac{112}{128} \\cdot 100 = 87{,}5 $$
+
+År 2023:
+
+$$ \\frac{160}{128} \\cdot 100 = 125 $$
+
+Rimlighet: år före 2020 ska få index under 100 och år efter 2020 index över 100, och så är det.
+
+**Svar:** 2015: 78,1&emsp;&emsp;2018: 87,5&emsp;&emsp;2023: 125`,
+        },
+        {
+            level: 2,
+            question: `En familj betalade 4 200 kr i månaden i hyra år 2000. År 2023 var hyran för samma lägenhet 9 100 kr. KPI var 260,7 år 2000 och 403,7 år 2023.<br>a) Vad motsvarar 4 200 kr år 2000 i 2023 års penningvärde? Avrunda till hundratal kronor.<br>b) Har hyran ökat mer eller mindre än den allmänna prisnivån? Motivera.`,
+            answer: { value: 6500, unit: 'kr', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 6500, unit: 'kr', etikett: 'belopp' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Omräkning med index:
+
+$$ \\text{nytt belopp} = \\text{gammalt belopp} \\cdot \\frac{\\text{index nya året}}{\\text{index gamla året}} $$
+
+$$ 4\\,200 \\cdot \\frac{403{,}7}{260{,}7} = 6\\,503{,}7\\ldots\\ \\mathrm{kr} \\approx 6\\,500\\ \\mathrm{kr} $$
+
+**Svar:** Ungefär 6 500 kr
+
+**b)** Hade hyran följt den allmänna prisnivån skulle den år 2023 ha varit ungefär 6 500 kr. Den verkliga hyran var 9 100 kr, alltså betydligt mer. Samma slutsats fås med förändringsfaktorerna: hyran ökade med faktorn
+
+$$ \\frac{9\\,100}{4\\,200} = 2{,}166\\ldots $$
+
+medan prisnivån ökade med faktorn
+
+$$ \\frac{403{,}7}{260{,}7} = 1{,}548\\ldots $$
+
+**Svar:** Hyran har ökat mer än den allmänna prisnivån.`,
+        },
+        {
+            level: 2,
+            question: `KPI var 335,9 år 2020 och 403,7 år 2023. Anta att prisnivån ökade med lika många procent varje år. Hur stor var då inflationen per år? Avrunda till tiondels procent.`,
+            answer: { value: 6.3, unit: '%', tol: 0.02 },
+            solution: `Förändringsfaktorn för hela perioden är kvoten mellan indextalen:
+
+$$ \\frac{403{,}7}{335{,}9} = 1{,}2018\\ldots $$
+
+Från 2020 till 2023 är det tre år. Kalla förändringsfaktorn per år $x$. Tre lika stora ökningar efter varandra ger förändringsfaktorn $x^3$:
+
+$$ x^3 = 1{,}2018\\ldots $$
+
+$$ x = \\sqrt[3]{1{,}2018\\ldots} = 1{,}0632\\ldots $$
+
+Förändringsfaktorn 1,0632 betyder en ökning med cirka 6,3 % per år.
+
+Rimlighet: tre ökningar med 6,3 % ger $1{,}0632^3 \\approx 1{,}20$, det vill säga cirka 20 % totalt, vilket stämmer med kvoten ovan. Svaret är mindre än $\\dfrac{20}{3} \\approx 6{,}7$, som det ska vara, eftersom varje års ökning räknas på ett större belopp.
+
+**Svar:** Ungefär 6,3 % per år`,
+        },
+        {
+            level: 2,
+            question: `Priset på vara A har indextalet 120 år 2015 och 168 år 2023, med 2010 som basår. Priset på vara B har indextalet 140 år 2023, med 2015 som basår. Vilket påstående stämmer om prisökningen mellan 2015 och 2023?`,
+            choices: [
+                `Vara A ökade mest i procent`,
+                `Vara B ökade mest i procent`,
+                `Båda ökade lika många procent`,
+                `Det går inte att avgöra, eftersom basåren är olika`,
+            ],
+            correct: 2,
+            solution: `För vara A är förändringsfaktorn mellan 2015 och 2023 kvoten mellan de två årens indextal:
+
+$$ \\frac{168}{120} = 1{,}40 $$
+
+Vara A ökade alltså med 40 %.
+
+För vara B är 2015 basår, så index 140 år 2023 betyder direkt förändringsfaktorn $\\dfrac{140}{100} = 1{,}40$, en ökning med 40 %.
+
+Olika basår hindrar inte en jämförelse: kvoten mellan två indextal i samma serie ger alltid förändringsfaktorn mellan åren, oavsett vilket år som är basår.
+
+**Svar:** Båda ökade lika många procent.`,
+        },
+        {
+            level: 2,
+            question: `Ett företag redovisade priset på sin produkt med två indexserier. Den första har 2000 som basår och visar indextalet 130 år 2010. Den andra har 2010 som basår och visar indextalet 118 år 2023.<br>a) Bestäm produktens indextal år 2023 med 2000 som basår.<br>b) En elev påstår att priset har ökat med $30 + 18 = 48$ procent mellan 2000 och 2023. Förklara vad som är fel i resonemanget.`,
+            answer: { value: 153.4, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 153.4, unit: '', etikett: 'index 2023' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Index 130 år 2010 i den första serien ger förändringsfaktorn 1,30 från 2000 till 2010. Index 118 år 2023 i den andra serien ger förändringsfaktorn 1,18 från 2010 till 2023. Två förändringar efter varandra ger den totala förändringsfaktorn genom multiplikation:
+
+$ 1{,}30 \\cdot 1{,}18 = 1{,}534 $
+
+Med 2000 som basår blir indextalet
+
+$ 1{,}534 \\cdot 100 = 153{,}4 $
+
+**Svar:** 153,4
+
+**b)** Ökningen med 18 % räknas på priset år 2010, inte på priset år 2000. Priset år 2010 var redan 30 % högre än år 2000, så 18 % av det är mer än 18 % av 2000 års pris: $0{,}18 \\cdot 1{,}30 = 0{,}234$, alltså 23,4 % av 2000 års pris. Den totala ökningen blir $30 + 23{,}4 = 53{,}4$ procent, vilket stämmer med a). Procentuella förändringar efter varandra får inte adderas; förändringsfaktorerna ska multipliceras.
+
+**Svar:** Eleven adderar procentsatser som räknas på olika belopp. Den verkliga ökningen är 53,4 %.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Under ett år höjs lönerna i en bransch med 8 %, och KPI stiger med 5 %. En facklig företrädare säger: "Reallönen ökade alltså med $8 - 5 = 3$ procent."<br>a) Med hur många procent ökade reallönen egentligen? Avrunda till tiondels procent.<br>b) Lönen ökar med $p$ % och priserna med $q$ %, där $p > q > 0$. Visa att reallönen alltid ökar med färre än $p - q$ procent.`,
+            answer: { value: 2.9, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 2.9, unit: '%', etikett: 'ökning' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Reallönen är vad lönen räcker till. Dess förändringsfaktor är lönens förändringsfaktor dividerad med prisnivåns:
+
+$$ \\frac{1{,}08}{1{,}05} = 1{,}0285\\ldots $$
+
+Förändringsfaktorn 1,0285 betyder en ökning med cirka 2,9 %, alltså något mindre än 3 %.
+
+**Svar:** Ungefär 2,9 %
+
+**b)** Skriv förändringsfaktorerna som $1 + \\dfrac{p}{100}$ och $1 + \\dfrac{q}{100}$. För att slippa bråken sätter vi $P = \\dfrac{p}{100}$ och $Q = \\dfrac{q}{100}$. Reallönens förändringsfaktor är
+
+$$ \\frac{1 + P}{1 + Q} $$
+
+och reallönens ökning, skriven som decimaltal, är
+
+$$ \\frac{1 + P}{1 + Q} - 1 = \\frac{1 + P - (1 + Q)}{1 + Q} = \\frac{P - Q}{1 + Q} $$
+
+Täljaren $P - Q$ är positiv eftersom $p > q$, och nämnaren $1 + Q$ är större än 1 eftersom $q > 0$. Att dividera ett positivt tal med ett tal större än 1 ger ett mindre tal:
+
+$$ \\frac{P - Q}{1 + Q} < P - Q $$
+
+Multiplicerat med 100 betyder det att reallönen ökar med färre än $p - q$ procent. Företrädarens tumregel överskattar alltså alltid ökningen, men felet är litet när $q$ är litet, eftersom nämnaren då är nära 1.
+
+**Svar:** Visat. Den verkliga ökningen är $\\dfrac{p - q}{1 + \\frac{q}{100}}$ procent, som är mindre än $p - q$.`,
+        },
+        {
+            level: 3,
+            question: `Tre generationer i en familj jämför sina månadslöner:
+
+| Person | År | Månadslön | KPI det året |
+|---|---|---|---|
+| Morfar | 1980 | 5 800 kr | 100 |
+| Mamma | 2010 | 24 500 kr | 303,5 |
+| Kim | 2023 | 31 000 kr | 403,7 |
+
+Vilken av lönerna hade störst köpkraft, och hur många procent större köpkraft hade den lönen än lönen med minst köpkraft? Avrunda till hela procent.`,
+            answer: { value: 39, unit: '%', tol: 0.02 },
+            solution: `Lönerna är i olika års penningvärde och kan inte jämföras direkt. Vi uttrycker alla i 2023 års penningvärde med
+
+$$ \\text{nytt belopp} = \\text{gammalt belopp} \\cdot \\frac{\\text{index nya året}}{\\text{index gamla året}} $$
+
+Morfar:
+
+$$ 5\\,800 \\cdot \\frac{403{,}7}{100} = 23\\,414{,}6\\ \\mathrm{kr} $$
+
+Mamma:
+
+$$ 24\\,500 \\cdot \\frac{403{,}7}{303{,}5} = 32\\,588{,}6\\ldots\\ \\mathrm{kr} $$
+
+Kim: 31 000 kr, redan i 2023 års penningvärde.
+
+Mammas lön hade störst köpkraft och morfars minst. Kvoten mellan dem:
+
+$$ \\frac{32\\,588{,}6\\ldots}{23\\,414{,}6} = 1{,}3918\\ldots $$
+
+Mammas lön räckte alltså till cirka 39 % mer än morfars.
+
+Rimlighet: Kim har högst lön i kronor men inte högst köpkraft, eftersom priserna steg med $\\dfrac{403{,}7}{303{,}5} \\approx 1{,}33$ mellan 2010 och 2023, medan lönen bara är $\\dfrac{31\\,000}{24\\,500} \\approx 1{,}27$ gånger mammas.
+
+**Svar:** Mammas lön år 2010 hade störst köpkraft, cirka 39 % större än morfars lön år 1980.`,
+        },
+        {
+            level: 3,
+            question: `Ett pris har indextalet $a$ år 2018 och $b$ år 2023, i samma indexserie, där $b > a > 0$.<br>a) Visa att priset ökade med $\\dfrac{100(b - a)}{a}$ procent mellan 2018 och 2023.<br>b) För vilka värden på $a$ är skillnaden $b - a$ större än den procentuella ökningen? Motivera.`,
+            solution: `**a)** Kvoten mellan två indextal i samma serie är förändringsfaktorn mellan åren, eftersom indextalen står i proportion till priserna (basårets pris förkortas bort):
+
+$$ \\text{förändringsfaktor} = \\frac{b}{a} $$
+
+Den procentuella ökningen är förändringsfaktorn minus 1, multiplicerat med 100:
+
+$$ \\left(\\frac{b}{a} - 1\\right) \\cdot 100 = \\frac{b - a}{a} \\cdot 100 = \\frac{100(b - a)}{a} $$
+
+Exempel: $a = 120$ och $b = 150$ ger $\\dfrac{100 \\cdot 30}{120} = 25$ procent, medan skillnaden är 30.
+
+**Svar:** Visat.
+
+**b)** Vi söker de $a$ som uppfyller
+
+$$ b - a > \\frac{100(b - a)}{a} $$
+
+Eftersom $b - a > 0$ kan vi dividera båda led med $b - a$ utan att olikhetstecknet vänds:
+
+$$ 1 > \\frac{100}{a} $$
+
+Eftersom $a > 0$ kan vi multiplicera båda led med $a$:
+
+$$ a > 100 $$
+
+Tolkning: ligger det första året över basårets nivå (index över 100) räknas procenten på ett större tal än 100, och då blir procentökningen mindre än skillnaden i indexenheter. När $a = 100$ är det första året basåret, och då är skillnaden exakt lika med procentökningen.
+
+**Svar:** För $a > 100$`,
+        },
+        {
+            level: 3,
+            question: `Alex har 20 000 kr på ett sparkonto med räntan 2 % per år. Inflationen är 4 % per år, och båda antas vara konstanta. Efter hur många hela år har pengarnas köpkraft minskat med minst 10 % jämfört med i dag? Ange svaret i antal år.`,
+            answer: { value: 6, unit: 'år', tol: 0.005 },
+            solution: `Beloppet på kontot växer med faktorn 1,02 per år, men priserna växer med faktorn 1,04. Köpkraften är vad pengarna räcker till, så dess förändringsfaktor per år är kvoten:
+
+$$ \\frac{1{,}02}{1{,}04} = 0{,}9807\\ldots $$
+
+Efter $n$ år har köpkraften förändringsfaktorn $0{,}9807\\ldots^{\\,n}$. Att köpkraften har minskat med minst 10 % betyder att faktorn är högst 0,90:
+
+$$ 0{,}9807\\ldots^{\\,n} \\leq 0{,}90 $$
+
+Vi prövar hela år med räknaren:
+
+| År $n$ | Köpkraftens förändringsfaktor |
+|---|---|
+| 4 | 0,925 |
+| 5 | 0,907 |
+| 6 | 0,890 |
+
+Efter 5 år har köpkraften minskat med cirka 9,3 %, och efter 6 år med cirka 11,0 %. Gränsen 10 % passeras alltså under det sjätte året.
+
+Rimlighet: köpkraften minskar med knappt 2 % per år, så det borde ta drygt 5 år att tappa 10 %. Det stämmer.
+
+**Svar:** Efter 6 år`,
+        },
+        {
+            level: 3,
+            question: `KPI bygger på en varukorg där varje varugrupp väger lika mycket som hushållen lägger på den. En förenklad varukorg ser ut så här:
+
+| Varugrupp | Andel av utgifterna under basåret | Index i dag |
+|---|---|---|
+| Mat | 50 % | 120 |
+| Boende | 30 % | 110 |
+| Övrigt | 20 % | 95 |
+
+a) Bestäm varukorgens indextal i dag.<br>b) Hur högt måste matens indextal bli för att varukorgens indextal ska bli 115, om de andra indextalen inte ändras?`,
+            answer: { value: 112, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 112, unit: '', etikett: 'index' },
+                { del: 'b', value: 126, unit: '', etikett: 'matens index' },
+            ],
+            solution: `**a)** Anta att hushållet lade 100 kr under basåret. Då gick 50 kr till mat, 30 kr till boende och 20 kr till övrigt. I dag kostar samma varor
+
+$$ 50 \\cdot \\frac{120}{100} + 30 \\cdot \\frac{110}{100} + 20 \\cdot \\frac{95}{100} = 60 + 33 + 19 = 112\\ \\mathrm{kr} $$
+
+Varukorgen som kostade 100 kr kostar alltså 112 kr, och indextalet är
+
+$$ \\frac{112}{100} \\cdot 100 = 112 $$
+
+Rimlighet: indextalet ligger mellan det lägsta (95) och det högsta (120), närmast maten som väger tyngst.
+
+**Svar:** 112
+
+**b)** Kalla matens nya indextal $x$. Matens del av varukorgen kostar då $50 \\cdot \\dfrac{x}{100} = 0{,}5x$ kronor, och korgen ska kosta 115 kr:
+
+$$ 0{,}5x + 33 + 19 = 115 $$
+
+$$ 0{,}5x + 52 = 115 $$
+
+$$ 0{,}5x = 63 $$
+
+$$ x = \\frac{63}{0{,}5} = 126 $$
+
+**Svar:** Matens indextal måste bli 126.`,
+        },
+        {
+            level: 3,
+            question: `Priset på en vara hade indextalet 125 år 2015 och 150 år 2020. År 2020 kostade varan 90 kr.<br>a) Vad kostade varan under basåret?<br>b) Priset har ökat med lika många kronor varje år sedan basåret. Vilket år är basåret?`,
+            answer: { value: 60, unit: 'kr', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 60, unit: 'kr', etikett: 'pris' },
+                { del: 'b', value: 2010, unit: '', etikett: 'basår' },
+            ],
+            solution: `**a)** Index 150 betyder att priset år 2020 är basårets pris multiplicerat med förändringsfaktorn $\dfrac{150}{100} = 1{,}50$. Kalla basårets pris $x$:
+
+$$ 1{,}50 \cdot x = 90 $$
+
+$$ x = \frac{90}{1{,}50} = 60\ \mathrm{kr} $$
+
+**Svar:** 60 kr
+
+**b)** Indextalen står i proportion till priset. Basårets pris 60 kr motsvarar 100 indexenheter, så en indexenhet motsvarar
+
+$$ \frac{60}{100} = 0{,}60\ \mathrm{kr} $$
+
+Ökar priset med lika många kronor varje år, ökar alltså indextalet också med lika många enheter varje år. Mellan 2015 och 2020 ökade indextalet med $150 - 125 = 25$ enheter på 5 år, det vill säga
+
+$$ \frac{25}{5} = 5 $$
+
+enheter per år. Från basåret, med index 100, till år 2015, med index 125, ökade indextalet med $125 - 100 = 25$ enheter. Med 5 enheter per år tar det
+
+$$ \frac{25}{5} = 5\ \text{år} $$
+
+Basåret ligger alltså 5 år före 2015, det vill säga år 2010.
+
+Kontroll i kronor: år 2015 kostade varan $1{,}25 \cdot 60 = 75$ kr. Från 60 kr år 2010 till 75 kr år 2015 är en ökning med 15 kr på 5 år, och från 75 kr till 90 kr mellan 2015 och 2020 är också 15 kr på 5 år. Ökningen är 3 kr per år hela tiden, som det ska vara.
+
+**Svar:** 2010`,
         },
     ],
 
@@ -94454,7 +99135,7 @@ Faktorn 0,891 ligger under 1 — köpkraften minskade med $1 - 0{,}8914\\ldots =
                 `Cirkeldiagram`,
             ],
             correct: 2,
-            solution: `Aktiekursen är ett värde som följs **över tid** — då binds mätpunkterna samman med linjer så att utvecklingen syns som en kurva. Cirkeldiagram visar andelar av en helhet och stapeldiagram jämför kategorier; ingen av dem visar ett förlopp i tiden. En frekvenstabell är ingen bild alls.
+            solution: `Aktiekursen är ett värde som följs **över tid**, och då binds mätpunkterna samman med linjer så att utvecklingen syns som en kurva. Cirkeldiagram visar andelar av en helhet och stapeldiagram jämför kategorier; ingen av dem visar ett förlopp i tiden. En frekvenstabell är ingen bild alls.
 
 **Svar:** Linjediagram`,
         },
@@ -94487,7 +99168,7 @@ $$ 100 - 40 = 60 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `I ett cirkeldiagram över en enkät med 450 svarande motsvarar sektorn för "nej" 81 personer. Hur många procent av cirkeln upptar nej-sektorn?`,
             answer: { value: 18, unit: '%', tol: 0.005 },
             solution: `Sektorns andel av cirkeln är gruppens relativa frekvens:
@@ -94501,25 +99182,25 @@ $$ \\frac{81}{450} = 0{,}18 = 18\\ \\% $$
             question: `En tidning visar två staplar: 490 och 520 enheter. Diagrammets *y*-axel är avhuggen och börjar vid 480. Vilket påstående stämmer?`,
             choices: [
                 `Den verkliga ökningen är 300 %, precis som staplarna visar`,
-                `Diagrammet är fel ritat — staplar får aldrig börja vid 480`,
+                `Diagrammet är fel ritat: staplar får aldrig börja vid 480`,
                 `Den verkliga ökningen är 30 %`,
                 `Den verkliga ökningen är cirka 6 %, men staplarnas höjder får den att se ut som en fyrdubbling`,
             ],
             correct: 3,
-            solution: `Ovanför brytpunkten 480 blir staplarna $490 - 480 = 10$ respektive $520 - 480 = 40$ enheter höga — den andra ser $\\dfrac{40}{10} = 4$ gånger så hög ut. Den verkliga förändringsfaktorn är
+            solution: `Ovanför brytpunkten 480 blir staplarna $490 - 480 = 10$ respektive $520 - 480 = 40$ enheter höga, så den andra ser $\\dfrac{40}{10} = 4$ gånger så hög ut. Den verkliga förändringsfaktorn är
 
 $$ \\frac{520}{490} = 1{,}061\\ldots $$
 
-alltså en ökning med cirka 6 %. Diagrammet är inte "fel ritat" — en avhuggen axel kan vara motiverad — men den som läser måste se var axeln börjar.
+alltså en ökning med cirka 6 %. Diagrammet är inte "fel ritat" (en avhuggen axel kan vara motiverad), men den som läser måste se var axeln börjar.
 
 **Svar:** Den verkliga ökningen är cirka 6 %, men staplarna får den att se ut som en fyrdubbling.`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `I en enkät svarade 60 % av de 300 tillfrågade eleverna på Åskolan ja, och 40 % av de 700 tillfrågade på Bäckskolan. En rubrik påstår: "I snitt svarade hälften ja." Hur många procent av samtliga tillfrågade svarade egentligen ja?`,
             answer: { value: 46, unit: '%', tol: 0.005 },
-            solution: `**Insikten:** procentsatser från olika stora grupper kan inte medelvärdesbildas rakt av — de måste vägas med gruppernas storlek. Räkna i stället antal personer.
+            solution: `**Insikten:** procentsatser från olika stora grupper kan inte medelvärdesbildas rakt av. De måste vägas med gruppernas storlek. Räkna i stället antal personer.
 
 Antal ja-svar per skola:
 
@@ -94531,7 +99212,586 @@ $$ \\frac{460}{1\\ 000} = 0{,}46 = 46\\ \\% $$
 
 **Svar:** 46 %
 
-**Generell slutsats:** medelvärdet av två procentsatser ($\\dfrac{60 + 40}{2} = 50\\ \\%$) stämmer bara när grupperna är exakt lika stora. Här väger Bäckskolans 700 svar tyngre än Åskolans 300 — den viktade andelen hamnar närmare 40 % än 60 %.`,
+**Generell slutsats:** medelvärdet av två procentsatser ($\\dfrac{60 + 40}{2} = 50\\ \\%$) stämmer bara när grupperna är exakt lika stora. Här väger Bäckskolans 700 svar tyngre än Åskolans 300, så den viktade andelen hamnar närmare 40 % än 60 %.`,
+        },
+        {
+            level: 1,
+            question: `25 elever fick frågan hur många syskon de har. Tabellen visar svaren, men en frekvens saknas.
+
+| Antal syskon | Frekvens |
+|---|---|
+| 0 | 4 |
+| 1 | 11 |
+| 2 | ? |
+| 3 eller fler | 3 |
+| **Totalt** | **25** |
+
+a) Hur många elever har två syskon?<br>b) Vilken är den relativa frekvensen för svaret "1 syskon"? Ange svaret i procent.`,
+            answer: { value: 44, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 7, unit: 'elever', tol: 0.005 },
+                { del: 'b', value: 44, unit: '%', tol: 0.005 },
+            ],
+            solution: `**a)** Frekvenserna ska tillsammans bli det totala antalet, 25 elever. Det som saknas är alltså
+
+$$ 25 - 4 - 11 - 3 = 7 $$
+
+**Svar:** 7 elever har två syskon.
+
+**b)** Relativ frekvens är frekvensen delad med det totala antalet:
+
+$$ \\text{relativ frekvens} = \\frac{\\text{frekvensen}}{\\text{totala antalet}} $$
+
+$$ \\frac{11}{25} = 0{,}44 = 44\\ \\% $$
+
+**Svar:** 44 %`,
+        },
+        {
+            level: 1,
+            question: `Stapeldiagrammet visar hur många smoothies skolcaféet sålde varje dag under en vecka.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" role="img" aria-label="Stapeldiagram över antal sålda smoothies per veckodag." style="max-width:500px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="62" y1="247.3" x2="476" y2="247.3" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="218.5" x2="476" y2="218.5" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="189.8" x2="476" y2="189.8" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="161" x2="476" y2="161" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="132.3" x2="476" y2="132.3" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="103.5" x2="476" y2="103.5" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="74.8" x2="476" y2="74.8" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="46" x2="476" y2="46" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><rect x="80.6" y="189.8" width="45.5" height="86.3" fill="#c8324a"/><text x="103.4" y="296" font-size="13" text-anchor="middle" fill="#0f1620">Mån</text><rect x="163.4" y="132.3" width="45.5" height="143.8" fill="#c8324a"/><text x="186.2" y="296" font-size="13" text-anchor="middle" fill="#0f1620">Tis</text><rect x="246.2" y="161" width="45.5" height="115" fill="#c8324a"/><text x="269" y="296" font-size="13" text-anchor="middle" fill="#0f1620">Ons</text><rect x="329" y="74.8" width="45.5" height="201.3" fill="#c8324a"/><text x="351.8" y="296" font-size="13" text-anchor="middle" fill="#0f1620">Tor</text><rect x="411.8" y="218.5" width="45.5" height="57.5" fill="#c8324a"/><text x="434.6" y="296" font-size="13" text-anchor="middle" fill="#0f1620">Fre</text><text x="55" y="280.5" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="55" y="251.8" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="55" y="223" font-size="13" text-anchor="end" fill="#0f1620">10</text><text x="55" y="194.3" font-size="13" text-anchor="end" fill="#0f1620">15</text><text x="55" y="165.5" font-size="13" text-anchor="end" fill="#0f1620">20</text><text x="55" y="136.8" font-size="13" text-anchor="end" fill="#0f1620">25</text><text x="55" y="108" font-size="13" text-anchor="end" fill="#0f1620">30</text><text x="55" y="79.3" font-size="13" text-anchor="end" fill="#0f1620">35</text><text x="55" y="50.5" font-size="13" text-anchor="end" fill="#0f1620">40</text><line x1="62" y1="276" x2="476" y2="276" stroke="#0f1620" stroke-width="2"/><line x1="62" y1="276" x2="62" y2="32" stroke="#0f1620" stroke-width="2"/><polygon points="58,32 62,24 66,32" fill="#0f1620"/><text x="71" y="34" font-size="14" text-anchor="start" fill="#0f1620">Antal sålda smoothies</text></svg>
+
+a) Hur många smoothies såldes totalt under veckan?<br>b) Hur stor andel av veckans smoothies såldes på torsdagen? Ange svaret i procent.`,
+            answer: { value: 33, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 105, unit: 'smoothies', tol: 0.005 },
+                { del: 'b', value: 33, unit: '%', tol: 0.02 },
+            ],
+            solution: `**a)** Avläsning i diagrammet: måndag 15, tisdag 25, onsdag 20, torsdag 35 och fredag 10. Summan är
+
+$$ 15 + 25 + 20 + 35 + 10 = 105 $$
+
+**Svar:** 105 smoothies
+
+**b)** Andelen är torsdagens antal delat med veckans totala antal:
+
+$$ \\frac{35}{105} = 0{,}3333\\ldots \\approx 33\\ \\% $$
+
+**Svar:** Cirka 33 %`,
+        },
+        {
+            level: 1,
+            question: `Ett cirkeldiagram ska ritas för hand med gradskiva. Hela cirkeln är $360^\\circ$.<br>a) Hur stor vinkel ska sektorn få för en kategori som utgör 15 % av svaren?<br>b) En annan sektor har vinkeln $72^\\circ$. Hur många procent av svaren motsvarar den?`,
+            answer: { value: 20, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 54, unit: '°', tol: 0.005 },
+                { del: 'b', value: 20, unit: '%', tol: 0.005 },
+            ],
+            solution: `Hela cirkeln, $360^\\circ$, motsvarar 100 % av svaren. En sektor får lika stor andel av $360^\\circ$ som kategorin har av svaren.
+
+**a)** 15 % av $360^\\circ$:
+
+$$ 0{,}15 \\cdot 360^\\circ = 54^\\circ $$
+
+**Svar:** $54^\\circ$
+
+**b)** Sektorns andel av hela cirkeln:
+
+$$ \\frac{72^\\circ}{360^\\circ} = 0{,}2 = 20\\ \\% $$
+
+**Svar:** 20 %`,
+        },
+        {
+            level: 1,
+            question: `Linjediagrammet visar hur många som badade i en simhall vid olika klockslag under en lördag. Mellan vilka klockslag ökade antalet badande snabbast?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" role="img" aria-label="Linjediagram över antalet badande i en simhall under en dag." style="max-width:500px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="66" y1="247.8" x2="466" y2="247.8" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="227.6" x2="466" y2="227.6" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="207.5" x2="466" y2="207.5" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="187.3" x2="466" y2="187.3" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="167.1" x2="466" y2="167.1" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="146.9" x2="466" y2="146.9" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="126.7" x2="466" y2="126.7" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="106.5" x2="466" y2="106.5" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="86.4" x2="466" y2="86.4" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="66.2" x2="466" y2="66.2" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="46" x2="466" y2="46" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="80" y1="46" x2="80" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="154.4" y1="46" x2="154.4" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="228.8" y1="46" x2="228.8" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="303.2" y1="46" x2="303.2" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="377.6" y1="46" x2="377.6" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="452" y1="46" x2="452" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><polyline points="80,247.8 154.4,207.5 228.8,187.3 303.2,86.4 377.6,66.2 452,146.9" fill="none" stroke="#2b5ca8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="80" cy="247.8" r="3.6" fill="#2b5ca8"/><circle cx="154.4" cy="207.5" r="3.6" fill="#2b5ca8"/><circle cx="228.8" cy="187.3" r="3.6" fill="#2b5ca8"/><circle cx="303.2" cy="86.4" r="3.6" fill="#2b5ca8"/><circle cx="377.6" cy="66.2" r="3.6" fill="#2b5ca8"/><circle cx="452" cy="146.9" r="3.6" fill="#2b5ca8"/><text x="80" y="288" font-size="13" text-anchor="middle" fill="#0f1620">8</text><text x="154.4" y="288" font-size="13" text-anchor="middle" fill="#0f1620">10</text><text x="228.8" y="288" font-size="13" text-anchor="middle" fill="#0f1620">12</text><text x="303.2" y="288" font-size="13" text-anchor="middle" fill="#0f1620">14</text><text x="377.6" y="288" font-size="13" text-anchor="middle" fill="#0f1620">16</text><text x="452" y="288" font-size="13" text-anchor="middle" fill="#0f1620">18</text><text x="59" y="272.5" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="59" y="252.3" font-size="13" text-anchor="end" fill="#0f1620">10</text><text x="59" y="232.1" font-size="13" text-anchor="end" fill="#0f1620">20</text><text x="59" y="212" font-size="13" text-anchor="end" fill="#0f1620">30</text><text x="59" y="191.8" font-size="13" text-anchor="end" fill="#0f1620">40</text><text x="59" y="171.6" font-size="13" text-anchor="end" fill="#0f1620">50</text><text x="59" y="151.4" font-size="13" text-anchor="end" fill="#0f1620">60</text><text x="59" y="131.2" font-size="13" text-anchor="end" fill="#0f1620">70</text><text x="59" y="111" font-size="13" text-anchor="end" fill="#0f1620">80</text><text x="59" y="90.9" font-size="13" text-anchor="end" fill="#0f1620">90</text><text x="59" y="70.7" font-size="13" text-anchor="end" fill="#0f1620">100</text><text x="59" y="50.5" font-size="13" text-anchor="end" fill="#0f1620">110</text><line x1="66" y1="268" x2="470" y2="268" stroke="#0f1620" stroke-width="2"/><polygon points="470,264 478,268 470,272" fill="#0f1620"/><line x1="66" y1="268" x2="66" y2="32" stroke="#0f1620" stroke-width="2"/><polygon points="62,32 66,24 70,32" fill="#0f1620"/><text x="75" y="34" font-size="14" text-anchor="start" fill="#0f1620">Antal badande</text><text x="492" y="308" font-size="14" text-anchor="end" fill="#0f1620">Klockslag</text></svg>`,
+            choices: [
+                `Mellan 8 och 10`,
+                `Mellan 12 och 14`,
+                `Mellan 14 och 16`,
+                `Mellan 16 och 18`,
+            ],
+            correct: 1,
+            solution: `I ett linjediagram visar lutningen hur snabbt värdet ändras: ju brantare uppåt, desto snabbare ökning. Avläsning ger ökningen under varje tvåtimmarsperiod:
+
+- 8 till 10: från 10 till 30, en ökning med 20
+- 10 till 12: från 30 till 40, en ökning med 10
+- 12 till 14: från 40 till 90, en ökning med 50
+- 14 till 16: från 90 till 100, en ökning med 10
+- 16 till 18: antalet minskar från 100 till 60
+
+Linjen är brantast uppåt mellan 12 och 14.
+
+**Svar:** Mellan 12 och 14`,
+        },
+        {
+            level: 2,
+            question: `I en enkät fick några personer frågan "Hur ofta äter du frukost?". Tabellen visar de relativa frekvenserna. 36 personer svarade "ibland".
+
+| Svar | Relativ frekvens |
+|---|---|
+| Varje dag | 38 % |
+| Ibland | 24 % |
+| Sällan | 28 % |
+| Aldrig | ? |
+
+a) Hur många procent svarade "aldrig"?<br>b) Hur många personer svarade på enkäten?<br>c) Hur många personer svarade "aldrig"?`,
+            answer: { value: 15, unit: 'personer', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 10, unit: '%', tol: 0.005 },
+                { del: 'b', value: 150, unit: 'personer', tol: 0.005 },
+                { del: 'c', value: 15, unit: 'personer', tol: 0.005 },
+            ],
+            solution: `**a)** De relativa frekvenserna summerar alltid till 100 %:
+
+$$ 100 - 38 - 24 - 28 = 10 $$
+
+**Svar:** 10 %
+
+**b)** Antalet som svarade "ibland" är andelen gånger det totala antalet. Om det totala antalet är $N$ gäller
+
+$$ 0{,}24 \\cdot N = 36 $$
+
+$$ N = \\frac{36}{0{,}24} = 150 $$
+
+**Svar:** 150 personer
+
+**c)** 10 % av de 150 personerna:
+
+$$ 0{,}10 \\cdot 150 = 15 $$
+
+Kontroll: $0{,}38 \\cdot 150 = 57$, $0{,}28 \\cdot 150 = 42$ och $57 + 36 + 42 + 15 = 150$. Det stämmer.
+
+**Svar:** 15 personer`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar hur många elever som gick på en gymnasieskola och hur stor andel av eleverna som åkte buss till skolan, år 2020 och år 2024.
+
+| | 2020 | 2024 |
+|---|---|---|
+| Antal elever | 400 | 600 |
+| Andel som åker buss | 25 % | 20 % |
+
+Skoltidningen skriver: "Färre elever åker buss till skolan."<br>a) Hur många elever åkte buss år 2020 respektive år 2024?<br>b) Med hur många procent ändrades antalet elever som åker buss?<br>c) Granska skoltidningens påstående och skriv en mening som beskriver förändringen korrekt.`,
+            answer: { value: 20, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 100, unit: 'elever', tol: 0.005, etikett: '2020' },
+                { del: 'a', value: 120, unit: 'elever', tol: 0.005, etikett: '2024' },
+                { del: 'b', value: 20, unit: '%', tol: 0.005 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Antalet är andelen gånger det totala antalet elever:
+
+$$ \\text{2020:} \\quad 0{,}25 \\cdot 400 = 100 $$
+
+$$ \\text{2024:} \\quad 0{,}20 \\cdot 600 = 120 $$
+
+**Svar:** 100 elever år 2020 och 120 elever år 2024
+
+**b)** Förändringsfaktorn är kvoten mellan det nya och det gamla antalet:
+
+$$ \\frac{120}{100} = 1{,}2 $$
+
+Faktorn 1,2 betyder en ökning med 20 %.
+
+**Svar:** Antalet elever som åker buss ökade med 20 %.
+
+**c)** Andelen som åker buss har minskat, från 25 % till 20 %, alltså med 5 procentenheter. Men skolan har samtidigt vuxit från 400 till 600 elever, och 20 % av en större skola är fler elever än 25 % av en mindre. Antalet bussåkare har därför ökat. Påståendet "färre elever" handlar om antal, och det stämmer inte. Den som ska planera hur många bussar som behövs bryr sig om antalet, inte om andelen.
+
+**Svar:** Påståendet stämmer inte: antalet elever som åker buss ökade från 100 till 120. En korrekt mening är till exempel "En mindre andel av eleverna åker buss, men eftersom skolan har vuxit åker fler elever buss än förut."`,
+        },
+        {
+            level: 2,
+            question: `Ett mejeri gör reklam för att försäljningen har tredubblats sedan 2022. I reklamen är 2025 års mjölkpaket ritat tre gånger så högt och tre gånger så brett som 2022 års paket.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" role="img" aria-label="Två mjölkpaket. Paketet för 2025 är ritat tre gånger så högt och tre gånger så brett som paketet för 2022." style="max-width:380px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="86" y="200" width="38" height="58" fill="#f4f6fa" stroke="#0f1620" stroke-width="1.8"/><rect x="86" y="222" width="38" height="17.4" fill="#2b5ca8"/><polygon points="86,200 105,186 124,200" fill="#e3e8f1" stroke="#0f1620" stroke-width="1.8" stroke-linejoin="round"/><rect x="99.7" y="181" width="10.6" height="5" fill="#e3e8f1" stroke="#0f1620" stroke-width="1.6"/><text x="105" y="280" font-size="14" text-anchor="middle" fill="#0f1620">2022</text><rect x="193" y="84" width="114" height="174" fill="#f4f6fa" stroke="#0f1620" stroke-width="1.8"/><rect x="193" y="150.1" width="114" height="52.2" fill="#2b5ca8"/><polygon points="193,84 250,42 307,84" fill="#e3e8f1" stroke="#0f1620" stroke-width="1.8" stroke-linejoin="round"/><rect x="234" y="27" width="31.9" height="15" fill="#e3e8f1" stroke="#0f1620" stroke-width="1.6"/><text x="250" y="280" font-size="14" text-anchor="middle" fill="#0f1620">2025</text><line x1="30" y1="258" x2="350" y2="258" stroke="#0f1620" stroke-width="1.6"/></svg>
+
+a) Hur många gånger så stor yta har det stora paketet i bilden?<br>b) Hur många gånger så hög och bred skulle det stora paketet ha ritats för att ytan skulle visa en tredubbling? Svara med två värdesiffror.`,
+            answer: { value: 1.7, unit: 'gånger', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 9, unit: 'gånger', tol: 0.005 },
+                { del: 'b', value: 1.7, unit: 'gånger', tol: 0.02 },
+            ],
+            solution: `**a)** Hela bilden förstoras lika mycket på höjden som på bredden, och ytan växer med båda måtten. Både höjden och bredden blir 3 gånger så stora:
+
+$$ 3 \\cdot 3 = 9 $$
+
+Läsaren uppfattar alltså en niodubbling, fast försäljningen bara tredubblats.
+
+**Svar:** 9 gånger så stor yta
+
+**b)** Om höjden och bredden båda multipliceras med $k$ blir ytan $k \\cdot k = k^2$ gånger så stor. Ytan ska bli 3 gånger så stor:
+
+$$ k^2 = 3 $$
+
+$$ k = \\sqrt{3} = 1{,}732\\ldots \\approx 1{,}7 $$
+
+**Svar:** Cirka 1,7 gånger så hög och 1,7 gånger så bred`,
+        },
+        {
+            level: 2,
+            question: `En nyhetssajt skriver i oktober "Elpriset har rusat med 50 procent!" och jämför då priset i maj med priset i augusti. Diagrammet visar elpriset månad för månad under hela året.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" role="img" aria-label="Linjediagram över elpriset månad för månad under ett år." style="max-width:540px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="66" y1="253.2" x2="506" y2="253.2" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="238.4" x2="506" y2="238.4" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="223.6" x2="506" y2="223.6" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="208.8" x2="506" y2="208.8" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="194" x2="506" y2="194" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="179.2" x2="506" y2="179.2" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="164.4" x2="506" y2="164.4" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="149.6" x2="506" y2="149.6" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="134.8" x2="506" y2="134.8" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="120" x2="506" y2="120" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="105.2" x2="506" y2="105.2" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="90.4" x2="506" y2="90.4" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="75.6" x2="506" y2="75.6" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="60.8" x2="506" y2="60.8" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="66" y1="46" x2="506" y2="46" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="80" y1="46" x2="80" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="117.5" y1="46" x2="117.5" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="154.9" y1="46" x2="154.9" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="192.4" y1="46" x2="192.4" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="229.8" y1="46" x2="229.8" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="267.3" y1="46" x2="267.3" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="304.7" y1="46" x2="304.7" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="342.2" y1="46" x2="342.2" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="379.6" y1="46" x2="379.6" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="417.1" y1="46" x2="417.1" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="454.5" y1="46" x2="454.5" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="492" y1="46" x2="492" y2="268" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><polyline points="80,90.4 117.5,105.2 154.9,120 192.4,134.8 229.8,149.6 267.3,134.8 304.7,120 342.2,90.4 379.6,75.6 417.1,75.6 454.5,60.8 492,75.6" fill="none" stroke="#2b5ca8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="80" cy="90.4" r="3.6" fill="#2b5ca8"/><circle cx="117.5" cy="105.2" r="3.6" fill="#2b5ca8"/><circle cx="154.9" cy="120" r="3.6" fill="#2b5ca8"/><circle cx="192.4" cy="134.8" r="3.6" fill="#2b5ca8"/><circle cx="229.8" cy="149.6" r="3.6" fill="#2b5ca8"/><circle cx="267.3" cy="134.8" r="3.6" fill="#2b5ca8"/><circle cx="304.7" cy="120" r="3.6" fill="#2b5ca8"/><circle cx="342.2" cy="90.4" r="3.6" fill="#2b5ca8"/><circle cx="379.6" cy="75.6" r="3.6" fill="#2b5ca8"/><circle cx="417.1" cy="75.6" r="3.6" fill="#2b5ca8"/><circle cx="454.5" cy="60.8" r="3.6" fill="#2b5ca8"/><circle cx="492" cy="75.6" r="3.6" fill="#2b5ca8"/><text x="80" y="288" font-size="13" text-anchor="middle" fill="#0f1620">jan</text><text x="117.5" y="288" font-size="13" text-anchor="middle" fill="#0f1620">feb</text><text x="154.9" y="288" font-size="13" text-anchor="middle" fill="#0f1620">mar</text><text x="192.4" y="288" font-size="13" text-anchor="middle" fill="#0f1620">apr</text><text x="229.8" y="288" font-size="13" text-anchor="middle" fill="#0f1620">maj</text><text x="267.3" y="288" font-size="13" text-anchor="middle" fill="#0f1620">jun</text><text x="304.7" y="288" font-size="13" text-anchor="middle" fill="#0f1620">jul</text><text x="342.2" y="288" font-size="13" text-anchor="middle" fill="#0f1620">aug</text><text x="379.6" y="288" font-size="13" text-anchor="middle" fill="#0f1620">sep</text><text x="417.1" y="288" font-size="13" text-anchor="middle" fill="#0f1620">okt</text><text x="454.5" y="288" font-size="13" text-anchor="middle" fill="#0f1620">nov</text><text x="492" y="288" font-size="13" text-anchor="middle" fill="#0f1620">dec</text><text x="59" y="272.5" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="59" y="257.7" font-size="13" text-anchor="end" fill="#0f1620">10</text><text x="59" y="242.9" font-size="13" text-anchor="end" fill="#0f1620">20</text><text x="59" y="228.1" font-size="13" text-anchor="end" fill="#0f1620">30</text><text x="59" y="213.3" font-size="13" text-anchor="end" fill="#0f1620">40</text><text x="59" y="198.5" font-size="13" text-anchor="end" fill="#0f1620">50</text><text x="59" y="183.7" font-size="13" text-anchor="end" fill="#0f1620">60</text><text x="59" y="168.9" font-size="13" text-anchor="end" fill="#0f1620">70</text><text x="59" y="154.1" font-size="13" text-anchor="end" fill="#0f1620">80</text><text x="59" y="139.3" font-size="13" text-anchor="end" fill="#0f1620">90</text><text x="59" y="124.5" font-size="13" text-anchor="end" fill="#0f1620">100</text><text x="59" y="109.7" font-size="13" text-anchor="end" fill="#0f1620">110</text><text x="59" y="94.9" font-size="13" text-anchor="end" fill="#0f1620">120</text><text x="59" y="80.1" font-size="13" text-anchor="end" fill="#0f1620">130</text><text x="59" y="65.3" font-size="13" text-anchor="end" fill="#0f1620">140</text><text x="59" y="50.5" font-size="13" text-anchor="end" fill="#0f1620">150</text><line x1="66" y1="268" x2="510" y2="268" stroke="#0f1620" stroke-width="2"/><polygon points="510,264 518,268 510,272" fill="#0f1620"/><line x1="66" y1="268" x2="66" y2="32" stroke="#0f1620" stroke-width="2"/><polygon points="62,32 66,24 70,32" fill="#0f1620"/><text x="75" y="34" font-size="14" text-anchor="start" fill="#0f1620">Elpris (öre/kWh)</text><text x="532" y="308" font-size="14" text-anchor="end" fill="#0f1620">Månad</text></svg>
+
+a) Visa att påståendet stämmer för perioden maj till augusti.<br>b) Med hur många procent ändrades priset från januari till december?<br>c) Varför ger valet av period en missvisande bild?`,
+            answer: { value: 8.3, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 8.3, unit: '%', tol: 0.02 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Avläsning: maj 80 öre/kWh och augusti 120 öre/kWh.
+
+$$ \\frac{120}{80} = 1{,}5 $$
+
+Förändringsfaktorn 1,5 betyder en ökning med 50 %, så påståendet stämmer för just den perioden.
+
+**Svar:** $\\dfrac{120}{80} = 1{,}5$, alltså en ökning med 50 %.
+
+**b)** Avläsning: januari 120 öre/kWh och december 130 öre/kWh.
+
+$$ \\frac{130}{120} = 1{,}0833\\ldots $$
+
+Faktorn motsvarar en ökning med $0{,}0833\\ldots \\approx 8{,}3\\ \\%$.
+
+**Svar:** Priset ökade med cirka 8,3 %.
+
+**c)** Maj är årets lägsta punkt. Elpriset sjunker varje vår och stiger igen mot hösten, så en jämförelse som börjar i svackan får en vanlig säsongsvariation att se ut som en rusning. Över hela året ökade priset bara med cirka 8 %. En rättvisare jämförelse är samma månad året innan, eller hela årets kurva.
+
+**Svar:** Perioden börjar i årets lägsta punkt, så en normal säsongsuppgång ser ut som en kraftig prisökning.`,
+        },
+        {
+            level: 2,
+            question: `Diagrammet visar hur stor andel av en kommuns högstadieelever som åt skolfrukost respektive skollunch åren 2023 och 2024.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" role="img" aria-label="Stapeldiagram över andelen elever som äter skolfrukost och skollunch åren 2023 och 2024." style="max-width:500px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="62" y1="230" x2="476" y2="230" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="184" x2="476" y2="184" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="138" x2="476" y2="138" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="92" x2="476" y2="92" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="46" x2="476" y2="46" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><rect x="111" y="257.6" width="50" height="18.4" fill="#c8324a"/><text x="136" y="251.6" font-size="13" text-anchor="middle" fill="#0f1620">8&#160;%</text><rect x="169" y="248.4" width="50" height="27.6" fill="#2b5ca8"/><text x="194" y="242.4" font-size="13" text-anchor="middle" fill="#0f1620">12&#160;%</text><rect x="318" y="92" width="50" height="184" fill="#c8324a"/><text x="343" y="86" font-size="13" text-anchor="middle" fill="#0f1620">80&#160;%</text><rect x="376" y="82.8" width="50" height="193.2" fill="#2b5ca8"/><text x="401" y="76.8" font-size="13" text-anchor="middle" fill="#0f1620">84&#160;%</text><text x="165" y="296" font-size="13" text-anchor="middle" fill="#0f1620">Skolfrukost</text><text x="372" y="296" font-size="13" text-anchor="middle" fill="#0f1620">Skollunch</text><text x="55" y="280.5" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="55" y="234.5" font-size="13" text-anchor="end" fill="#0f1620">20</text><text x="55" y="188.5" font-size="13" text-anchor="end" fill="#0f1620">40</text><text x="55" y="142.5" font-size="13" text-anchor="end" fill="#0f1620">60</text><text x="55" y="96.5" font-size="13" text-anchor="end" fill="#0f1620">80</text><text x="55" y="50.5" font-size="13" text-anchor="end" fill="#0f1620">100</text><rect x="96" y="92" width="14" height="14" fill="#c8324a"/><text x="116" y="104" font-size="13" fill="#0f1620">2023</text><rect x="96" y="116" width="14" height="14" fill="#2b5ca8"/><text x="116" y="128" font-size="13" fill="#0f1620">2024</text><line x1="62" y1="276" x2="476" y2="276" stroke="#0f1620" stroke-width="2"/><line x1="62" y1="276" x2="62" y2="32" stroke="#0f1620" stroke-width="2"/><polygon points="58,32 62,24 66,32" fill="#0f1620"/><text x="71" y="34" font-size="14" text-anchor="start" fill="#0f1620">Andel elever (%)</text></svg>
+
+Kommunens nyhetsbrev skriver: "Både skolfrukosten och skollunchen ökade med 4 procent."<br>a) Med hur många procentenheter ökade varje andel?<br>b) Med hur många procent ökade andelen elever som äter skolfrukost respektive skollunch?<br>c) Skriv om meningen i nyhetsbrevet så att den blir korrekt.`,
+            answer: { value: 50, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 4, unit: 'procentenheter', tol: 0.005, etikett: 'Skolfrukost' },
+                { del: 'a', value: 4, unit: 'procentenheter', tol: 0.005, etikett: 'Skollunch' },
+                { del: 'b', value: 50, unit: '%', tol: 0.005, etikett: 'Skolfrukost' },
+                { del: 'b', value: 5, unit: '%', tol: 0.005, etikett: 'Skollunch' },
+                { del: 'c' },
+            ],
+            solution: `**a)** En skillnad mellan två andelar i procent mäts i procentenheter:
+
+$$ \\text{Skolfrukost:} \\quad 12 - 8 = 4 \\qquad \\text{Skollunch:} \\quad 84 - 80 = 4 $$
+
+**Svar:** Båda andelarna ökade med 4 procentenheter.
+
+**b)** Den procentuella ökningen räknas med förändringsfaktorn, den nya andelen delad med den gamla:
+
+$$ \\text{Skolfrukost:} \\quad \\frac{12}{8} = 1{,}5 \\qquad \\text{Skollunch:} \\quad \\frac{84}{80} = 1{,}05 $$
+
+Faktorn 1,5 betyder en ökning med 50 % och faktorn 1,05 en ökning med 5 %. Samma ökning i procentenheter blir en mycket större procentuell ökning när andelen är liten från början.
+
+**Svar:** Andelen som äter skolfrukost ökade med 50 % och andelen som äter skollunch med 5 %.
+
+**c)** Nyhetsbrevet blandar ihop procent och procentenheter. Båda andelarna ökade med lika många procentenheter, men inte med lika många procent.
+
+**Svar:** Till exempel "Andelen som äter skolfrukost och andelen som äter skollunch ökade båda med 4 procentenheter. För skolfrukosten är det en ökning med 50 %, för skollunchen en ökning med 5 %."`,
+        },
+        {
+            level: 3,
+            question: `I ett stapeldiagram har två staplar värdena $a$ och $b$, där $0 < a < b$. *y*-axeln är avhuggen och börjar vid värdet $c$, där $0 < c < a$.<br>a) Visa att den högra stapeln ser $\\dfrac{b - c}{a - c}$ gånger så hög ut som den vänstra, och visa att detta alltid är mer än den verkliga kvoten $\\dfrac{b}{a}$.<br>b) Ett företag vill visa sin omsättning, 480 miljoner kr och 540 miljoner kr, så att den högra stapeln ser exakt tre gånger så hög ut. Vid vilket värde ska *y*-axeln börja? Ange svaret i miljoner kr.`,
+            answer: { value: 450, unit: 'miljoner kr', tol: 0.005 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 450, unit: 'miljoner kr', tol: 0.005 },
+            ],
+            solution: `**a)** När axeln börjar vid $c$ syns bara den del av varje stapel som ligger ovanför $c$. De synliga höjderna är $a - c$ och $b - c$, så den högra stapeln ser
+
+$$ \\frac{b - c}{a - c} $$
+
+gånger så hög ut som den vänstra.
+
+Jämför med den verkliga kvoten. Båda nämnarna $a - c$ och $a$ är positiva, så olikheten får multipliceras med $a(a - c)$ utan att vändas:
+
+$$ \\frac{b - c}{a - c} > \\frac{b}{a} \\iff a(b - c) > b(a - c) $$
+
+$$ \\iff ab - ac > ab - bc \\iff bc > ac \\iff b > a $$
+
+I sista steget delades båda led med $c > 0$. Eftersom $b > a$ är given är den första olikheten sann för alla tillåtna värden.
+
+**Svar:** Med en avhuggen axel ser den högra stapeln alltid större ut i förhållande till den vänstra än den verkligen är.
+
+**b)** Den högra stapelns synliga höjd ska vara tre gånger den vänstras:
+
+$$ 540 - c = 3(480 - c) $$
+
+$$ 540 - c = 1\\,440 - 3c $$
+
+$$ 2c = 900 $$
+
+$$ c = 450 $$
+
+Kontroll: $540 - 450 = 90$ och $480 - 450 = 30$, och $\\dfrac{90}{30} = 3$. Den verkliga ökningen är $\\dfrac{540}{480} = 1{,}125$, alltså 12,5 %, vilket bekräftar a): bilden överdriver.
+
+**Svar:** *y*-axeln ska börja vid 450 miljoner kr.`,
+        },
+        {
+            level: 3,
+            question: `Två kaféer har frågat sina gäster om de är nöjda. Tabellen visar antalet nöjda av antalet tillfrågade.
+
+| | Vardagar | Helger |
+|---|---|---|
+| Kafé Lönnen | 90 av 100 | 140 av 400 |
+| Kafé Eken | 340 av 400 | 30 av 100 |
+
+Lönnen gör reklam med "Nöjdast gäster både på vardagar och helger!", medan Eken skriver "Vi har nöjdast gäster!".<br>a) Hur stor andel av alla tillfrågade gäster var nöjda på respektive kafé? Ange svaren i procent.<br>b) Kan båda kaféerna ha rätt? Förklara hur det som syns i tabellen kan uppstå.`,
+            answer: { value: 74, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 46, unit: '%', tol: 0.005, etikett: 'Lönnen' },
+                { del: 'a', value: 74, unit: '%', tol: 0.005, etikett: 'Eken' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Lönnen hade $90 + 140 = 230$ nöjda av $100 + 400 = 500$ tillfrågade, och Eken $340 + 30 = 370$ nöjda av $400 + 100 = 500$:
+
+$$ \\text{Lönnen:} \\quad \\frac{230}{500} = 0{,}46 = 46\\ \\% $$
+
+$$ \\text{Eken:} \\quad \\frac{370}{500} = 0{,}74 = 74\\ \\% $$
+
+**Svar:** Lönnen 46 % och Eken 74 %
+
+**b)** Andelarna i varje grupp är
+
+$$ \\text{Lönnen:} \\quad \\frac{90}{100} = 90\\ \\% \\qquad \\frac{140}{400} = 35\\ \\% $$
+
+$$ \\text{Eken:} \\quad \\frac{340}{400} = 85\\ \\% \\qquad \\frac{30}{100} = 30\\ \\% $$
+
+Lönnen har alltså högre andel nöjda både på vardagar (90 % mot 85 %) och på helger (35 % mot 30 %). Ändå har Eken högre andel totalt. Båda påståendena stämmer, men de svarar på olika frågor.
+
+Förklaringen är att grupperna är olika stora på de två kaféerna. På båda ställena är gästerna mycket mindre nöjda på helgerna, kanske för att det är trångt och kö då. Fyra av fem tillfrågade på Lönnen kom en helg, medan fyra av fem på Eken kom en vardag. Lönnens totala andel dras därför ned mot helgernas låga värde, och Ekens dras upp mot vardagarnas höga. Totalandelen är ett vägt medelvärde, och vikterna skiljer sig.
+
+Vilken jämförelse som är rättvis beror på vad gästen undrar. Den som ska välja kafé en lördag har mest nytta av jämförelsen per grupp, och då är Lönnen bättre. Ekens reklam är sann men döljer att skillnaden beror på när gästerna kommer, inte på hur bra kaféet är.
+
+**Svar:** Ja, båda har rätt. Lönnen är bättre i varje grupp, men eftersom de flesta av Lönnens gäster tillfrågades på helger, då alla är mindre nöjda, blir Lönnens totala andel lägre än Ekens.`,
+        },
+        {
+            level: 3,
+            question: `En affärstidning visar diagrammet nedan med rubriken "Företag B gick om företag A år 2022". Tabellen visar siffrorna bakom diagrammet.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" role="img" aria-label="Linjediagram med två y-axlar. Företag A mot vänster axel, företag B mot höger axel. Kurvorna korsar varandra år 2022." style="max-width:520px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="72" y1="217" x2="448" y2="217" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="72" y1="162" x2="448" y2="162" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="72" y1="107" x2="448" y2="107" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="72" y1="52" x2="448" y2="52" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><text x="65" y="276.5" font-size="13" text-anchor="end" fill="#c8324a">54</text><text x="455" y="276.5" font-size="13" text-anchor="start" fill="#2b5ca8">6</text><text x="65" y="221.5" font-size="13" text-anchor="end" fill="#c8324a">60</text><text x="455" y="221.5" font-size="13" text-anchor="start" fill="#2b5ca8">9</text><text x="65" y="166.5" font-size="13" text-anchor="end" fill="#c8324a">66</text><text x="455" y="166.5" font-size="13" text-anchor="start" fill="#2b5ca8">12</text><text x="65" y="111.5" font-size="13" text-anchor="end" fill="#c8324a">72</text><text x="455" y="111.5" font-size="13" text-anchor="start" fill="#2b5ca8">15</text><text x="65" y="56.5" font-size="13" text-anchor="end" fill="#c8324a">78</text><text x="455" y="56.5" font-size="13" text-anchor="start" fill="#2b5ca8">18</text><polyline points="96,217 178,189.5 260,162 342,134.5 424,107" fill="none" stroke="#c8324a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="96" cy="217" r="3.6" fill="#c8324a"/><circle cx="178" cy="189.5" r="3.6" fill="#c8324a"/><circle cx="260" cy="162" r="3.6" fill="#c8324a"/><circle cx="342" cy="134.5" r="3.6" fill="#c8324a"/><circle cx="424" cy="107" r="3.6" fill="#c8324a"/><polyline points="96,235.3 178,198.7 260,162 342,125.3 424,88.7" fill="none" stroke="#2b5ca8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 4"/><rect x="92.4" y="231.7" width="7.2" height="7.2" fill="#2b5ca8"/><rect x="174.4" y="195.1" width="7.2" height="7.2" fill="#2b5ca8"/><rect x="256.4" y="158.4" width="7.2" height="7.2" fill="#2b5ca8"/><rect x="338.4" y="121.7" width="7.2" height="7.2" fill="#2b5ca8"/><rect x="420.4" y="85.1" width="7.2" height="7.2" fill="#2b5ca8"/><text x="96" y="292" font-size="13" text-anchor="middle" fill="#0f1620">2020</text><text x="178" y="292" font-size="13" text-anchor="middle" fill="#0f1620">2021</text><text x="260" y="292" font-size="13" text-anchor="middle" fill="#0f1620">2022</text><text x="342" y="292" font-size="13" text-anchor="middle" fill="#0f1620">2023</text><text x="424" y="292" font-size="13" text-anchor="middle" fill="#0f1620">2024</text><line x1="72" y1="272" x2="448" y2="272" stroke="#0f1620" stroke-width="2"/><line x1="72" y1="272" x2="72" y2="38" stroke="#c8324a" stroke-width="2"/><polygon points="68,38 72,30 76,38" fill="#c8324a"/><line x1="448" y1="272" x2="448" y2="38" stroke="#2b5ca8" stroke-width="2"/><polygon points="444,38 448,30 452,38" fill="#2b5ca8"/><text x="81" y="40" font-size="14" text-anchor="start" fill="#c8324a">Företag A (miljoner kr)</text><text x="439" y="40" font-size="14" text-anchor="end" fill="#2b5ca8">Företag B (miljoner kr)</text><line x1="140" y1="317" x2="172" y2="317" stroke="#c8324a" stroke-width="2.5"/><circle cx="156" cy="317" r="3.6" fill="#c8324a"/><text x="180" y="322" font-size="13" fill="#0f1620">Företag A</text><line x1="290" y1="317" x2="322" y2="317" stroke="#2b5ca8" stroke-width="2.5" stroke-dasharray="7 4"/><rect x="302.4" y="313.4" width="7.2" height="7.2" fill="#2b5ca8"/><text x="330" y="322" font-size="13" fill="#0f1620">Företag B</text></svg>
+
+| År | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|
+| Företag A (miljoner kr) | 60 | 63 | 66 | 69 | 72 |
+| Företag B (miljoner kr) | 8 | 10 | 12 | 14 | 16 |
+
+a) Med hur många procent ökade försäljningen för vardera företaget från 2020 till 2024?<br>b) Med hur många miljoner kronor ökade försäljningen för vardera företaget under samma tid?<br>c) Granska rubriken. Vilket företag växer snabbast, och hur borde diagrammet ritas för att ge en ärlig bild?`,
+            answer: { value: 100, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 20, unit: '%', tol: 0.005, etikett: 'Företag A' },
+                { del: 'a', value: 100, unit: '%', tol: 0.005, etikett: 'Företag B' },
+                { del: 'b', value: 12, unit: 'miljoner kr', tol: 0.005, etikett: 'Företag A' },
+                { del: 'b', value: 8, unit: 'miljoner kr', tol: 0.005, etikett: 'Företag B' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Förändringsfaktorerna är
+
+$$ \\text{A:} \\quad \\frac{72}{60} = 1{,}2 \\qquad \\text{B:} \\quad \\frac{16}{8} = 2 $$
+
+Faktorn 1,2 betyder en ökning med 20 % och faktorn 2 en ökning med 100 %.
+
+**Svar:** A ökade med 20 % och B med 100 %.
+
+**b)** Ökningen i kronor är skillnaden mellan värdena:
+
+$$ \\text{A:} \\quad 72 - 60 = 12 \\qquad \\text{B:} \\quad 16 - 8 = 8 $$
+
+**Svar:** A ökade med 12 miljoner kr och B med 8 miljoner kr.
+
+**c)** Rubriken stämmer inte. Kurvorna korsar varandra bara för att de är ritade mot varsin *y*-axel med olika skalor, och båda axlarna är dessutom avhuggna (54 respektive 6). År 2022 sålde A för 66 miljoner kr och B för 12 miljoner kr, så A var mer än fem gånger så stort. Inget år har B varit i närheten av A.
+
+Frågan om vem som växer snabbast har två svar. Räknat i procent växer B snabbast (100 % mot 20 %), eftersom B utgår från ett litet värde. Räknat i kronor växer A snabbast (12 miljoner kr mot 8 miljoner kr). Ett ärligt påstående måste säga vilket mått som avses.
+
+Två ärliga sätt att rita diagrammet:
+
+- Båda kurvorna mot **samma** *y*-axel som börjar på 0. Då syns att A är mycket större och att B växer från en låg nivå.
+- Ett **indexdiagram** där båda företagens värde år 2020 sätts till 100. Då visar kurvorna den procentuella utvecklingen (A når 120 och B når 200), och rubriken kan ärligt säga att B har vuxit snabbast i procent.
+
+**Svar:** B har inte gått om A, kurvorna korsar varandra bara för att de har olika skalor. B växer snabbast i procent och A snabbast i kronor. Ett ärligt diagram har en gemensam axel som börjar på 0, eller visar båda företagen som index med 2020 = 100.`,
+        },
+        {
+            level: 3,
+            question: `När ett värde visas med en bild som förstoras i alla led, uppfattar läsaren bildens yta (eller, om bilden är tredimensionell, dess volym) som värdet.<br>a) Visa att om höjden och bredden i en bild båda multipliceras med $k$, så blir ytan $k^2$ gånger så stor.<br>b) Ett värde minskar med 36 %. Med hur många procent ska bildens höjd och bredd minskas för att ytan ska visa minskningen rätt?<br>c) En tidning ritar ett värde som en kub i perspektiv, och läsaren uppfattar kubens volym. Värdet fördubblas. Med hur många procent ska kubens sida ökas? Svara med två värdesiffror.`,
+            answer: { value: 26, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 20, unit: '%', tol: 0.005 },
+                { del: 'c', value: 26, unit: '%', tol: 0.02 },
+            ],
+            solution: `**a)** Dela upp bilden i mycket små rutor med höjden $h$ och bredden $w$. Varje ruta har ytan $h \\cdot w$. När bilden förstoras blir varje ruta $k \\cdot h$ hög och $k \\cdot w$ bred, så dess yta blir
+
+$$ (k \\cdot h) \\cdot (k \\cdot w) = k^2 \\cdot h \\cdot w $$
+
+Varje ruta, och därmed hela bilden oavsett form, får alltså $k^2$ gånger så stor yta.
+
+**b)** Ytan ska bli $1 - 0{,}36 = 0{,}64$ gånger så stor. Med förstoringsfaktorn $k$ för höjd och bredd gäller enligt a)
+
+$$ k^2 = 0{,}64 $$
+
+$$ k = \\sqrt{0{,}64} = 0{,}8 $$
+
+Faktorn 0,8 betyder att höjden och bredden ska minskas med 20 %, inte med 36 %. Generellt ska de multipliceras med $\\sqrt{1 + \\dfrac{p}{100}}$ när värdet ändras med $p$ % (negativt $p$ för en minskning).
+
+**Svar:** Med 20 %
+
+**c)** En kub med sidan $s$ har volymen $s^3$. Multipliceras sidan med $k$ blir volymen $(k \\cdot s)^3 = k^3 \\cdot s^3$, alltså $k^3$ gånger så stor. Volymen ska fördubblas:
+
+$$ k^3 = 2 $$
+
+$$ k = \\sqrt[3]{2} = 1{,}2599\\ldots \\approx 1{,}26 $$
+
+Sidan ska alltså ökas med cirka 26 %. Rimlighet: en tidning som i stället fördubblar sidan visar en volym som är $2^3 = 8$ gånger så stor, en kraftig överdrift.
+
+**Svar:** Med cirka 26 %`,
+        },
+        {
+            level: 3,
+            question: `I en skolrapport visas cirkeldiagrammet nedan över elevernas favoritlunch. Andelarna är avrundade till hela procent (en andel som slutar på exakt ,5 avrundas uppåt).
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" role="img" aria-label="Cirkeldiagram över favoritlunch: pasta 38 procent, gryta 27 procent, soppa 21 procent och sallad 16 procent." style="max-width:500px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><text x="250" y="28" font-size="16" font-weight="600" text-anchor="middle" fill="#0f1620">Favoritlunch</text><path d="M 250 162 L 250 64 A 98 98 0 0 1 320.4 230.2 Z" fill="#c8324a" stroke="#fff" stroke-width="1.6"/><text x="353.1" y="123.3" font-size="14" text-anchor="start" fill="#0f1620">Pasta 38 %</text><path d="M 250 162 L 320.4 230.2 A 98 98 0 0 1 175.6 225.8 Z" fill="#2b5ca8" stroke="#fff" stroke-width="1.6"/><text x="246.6" y="284.9" font-size="14" text-anchor="end" fill="#0f1620">Gryta 27 %</text><path d="M 250 162 L 175.6 225.8 A 98 98 0 0 1 168.3 107.9 Z" fill="#3e7d4f" stroke="#fff" stroke-width="1.6"/><text x="138.2" y="173.9" font-size="14" text-anchor="end" fill="#0f1620">Soppa 21 %</text><path d="M 250 162 L 168.3 107.9 A 98 98 0 0 1 250 64 Z" fill="#c78a2d" stroke="#fff" stroke-width="1.6"/><text x="197" y="68.3" font-size="14" text-anchor="end" fill="#0f1620">Sallad 16 %</text></svg>
+
+a) Andelarna summerar till 102 %. Visa att de ändå kan vara korrekt avrundade, men bara om varje verklig andel slutar på exakt ,5.<br>b) Enligt rapporten svarade 200 elever. Hur många valde pasta, gryta, soppa och sallad?<br>c) Kan 150 elever ha svarat? Motivera.`,
+            answer: { value: 75, unit: 'elever', tol: 0.005 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 75, unit: 'elever', tol: 0.005, etikett: 'Pasta' },
+                { del: 'b', value: 53, unit: 'elever', tol: 0.005, etikett: 'Gryta' },
+                { del: 'b', value: 41, unit: 'elever', tol: 0.005, etikett: 'Soppa' },
+                { del: 'b', value: 31, unit: 'elever', tol: 0.005, etikett: 'Sallad' },
+                { del: 'c' },
+            ],
+            solution: `**a)** De verkliga andelarna summerar till exakt 100 %. En andel som avrundats till 38 % ligger i intervallet $37{,}5 \\leq x < 38{,}5$, så avrundningen kan höja ett värde med högst 0,5 procentenheter. Fyra avrundningar kan tillsammans höja summan med högst
+
+$$ 4 \\cdot 0{,}5 = 2 $$
+
+procentenheter. Summan 102 % kräver alltså att alla fyra höjts med precis 0,5, det vill säga att de verkliga andelarna var
+
+$$ 37{,}5 + 26{,}5 + 20{,}5 + 15{,}5 = 100 $$
+
+Summan blir 100, så andelarna kan vara korrekt avrundade, men inget annat val av verkliga andelar fungerar.
+
+**Svar:** Varje avrundning höjer högst 0,5 procentenheter, så summan 102 % går bara att få om de verkliga andelarna var 37,5 %, 26,5 %, 20,5 % och 15,5 %.
+
+**b)** Andelen gånger det totala antalet ger antalet:
+
+$$ 0{,}375 \\cdot 200 = 75 \\qquad 0{,}265 \\cdot 200 = 53 $$
+
+$$ 0{,}205 \\cdot 200 = 41 \\qquad 0{,}155 \\cdot 200 = 31 $$
+
+Kontroll: $75 + 53 + 41 + 31 = 200$.
+
+**Svar:** Pasta 75, gryta 53, soppa 41 och sallad 31 elever
+
+**c)** Enligt a) måste exakt 37,5 % ha valt pasta. Med 150 elever blir det
+
+$$ 0{,}375 \\cdot 150 = 56{,}25 $$
+
+vilket inte är ett helt antal elever. Även $0{,}265 \\cdot 150 = 39{,}75$ blir fel. Andelen 26,5 % är $\\dfrac{53}{200}$ i förkortad form, så antalet svarande måste vara en multipel av 200.
+
+**Svar:** Nej. Med 150 elever skulle 56,25 elever ha valt pasta, vilket är omöjligt. Antalet svarande måste vara 200, 400, 600 och så vidare, annars är diagrammet felaktigt.`,
+        },
+        {
+            level: 3,
+            question: `En lokaltidning publicerar diagrammet nedan över anmälda cykelstölder under ett år. Tabellen visar fler uppgifter om de tre städerna.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" role="img" aria-label="Stapeldiagram: anmälda cykelstölder, Ålund 240, Berga 150, Credby 90." style="max-width:500px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><text x="250" y="26" font-size="16" font-weight="600" text-anchor="middle" fill="#0f1620">Ålund värst för cyklister</text><line x1="62" y1="258.3" x2="476" y2="258.3" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="220.7" x2="476" y2="220.7" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="183" x2="476" y2="183" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="145.3" x2="476" y2="145.3" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="107.7" x2="476" y2="107.7" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="70" x2="476" y2="70" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><rect x="103" y="115.2" width="56" height="180.8" fill="#c78a2d"/><text x="131" y="316" font-size="13" text-anchor="middle" fill="#0f1620">Ålund</text><text x="131" y="109.2" font-size="13" text-anchor="middle" fill="#0f1620">240</text><rect x="241" y="183" width="56" height="113" fill="#c78a2d"/><text x="269" y="316" font-size="13" text-anchor="middle" fill="#0f1620">Berga</text><text x="269" y="177" font-size="13" text-anchor="middle" fill="#0f1620">150</text><rect x="379" y="228.2" width="56" height="67.8" fill="#c78a2d"/><text x="407" y="316" font-size="13" text-anchor="middle" fill="#0f1620">Credby</text><text x="407" y="222.2" font-size="13" text-anchor="middle" fill="#0f1620">90</text><text x="55" y="300.5" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="55" y="262.8" font-size="13" text-anchor="end" fill="#0f1620">50</text><text x="55" y="225.2" font-size="13" text-anchor="end" fill="#0f1620">100</text><text x="55" y="187.5" font-size="13" text-anchor="end" fill="#0f1620">150</text><text x="55" y="149.8" font-size="13" text-anchor="end" fill="#0f1620">200</text><text x="55" y="112.2" font-size="13" text-anchor="end" fill="#0f1620">250</text><text x="55" y="74.5" font-size="13" text-anchor="end" fill="#0f1620">300</text><line x1="62" y1="296" x2="476" y2="296" stroke="#0f1620" stroke-width="2"/><line x1="62" y1="296" x2="62" y2="56" stroke="#0f1620" stroke-width="2"/><polygon points="58,56 62,48 66,56" fill="#0f1620"/><text x="71" y="58" font-size="14" text-anchor="start" fill="#0f1620">Anmälda cykelstölder</text></svg>
+
+| Stad | Anmälda stölder | Invånare | Cyklar |
+|---|---|---|---|
+| Ålund | 240 | 60 000 | 30 000 |
+| Berga | 150 | 25 000 | 7 500 |
+| Credby | 90 | 12 000 | 9 000 |
+
+a) Beräkna antalet stölder per 1 000 invånare i varje stad.<br>b) Beräkna antalet stölder per 1 000 cyklar i varje stad.<br>c) Granska rubriken. I vilken stad är risken störst att en cykelägare får sin cykel stulen, och vilka andra förklaringar kan finnas till skillnaderna?`,
+            answer: { value: 20, unit: 'stölder', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 4, unit: 'stölder', tol: 0.005, etikett: 'Ålund' },
+                { del: 'a', value: 6, unit: 'stölder', tol: 0.005, etikett: 'Berga' },
+                { del: 'a', value: 7.5, unit: 'stölder', tol: 0.005, etikett: 'Credby' },
+                { del: 'b', value: 8, unit: 'stölder', tol: 0.005, etikett: 'Ålund' },
+                { del: 'b', value: 20, unit: 'stölder', tol: 0.005, etikett: 'Berga' },
+                { del: 'b', value: 10, unit: 'stölder', tol: 0.005, etikett: 'Credby' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Antalet stölder delat med antalet tusental invånare:
+
+$$ \\text{Ålund:} \\quad \\frac{240}{60} = 4{,}0 \\qquad \\text{Berga:} \\quad \\frac{150}{25} = 6{,}0 \\qquad \\text{Credby:} \\quad \\frac{90}{12} = 7{,}5 $$
+
+**Svar:** Ålund 4,0, Berga 6,0 och Credby 7,5 stölder per 1 000 invånare
+
+**b)** Antalet stölder delat med antalet tusental cyklar:
+
+$$ \\text{Ålund:} \\quad \\frac{240}{30} = 8{,}0 \\qquad \\text{Berga:} \\quad \\frac{150}{7{,}5} = 20 \\qquad \\text{Credby:} \\quad \\frac{90}{9} = 10 $$
+
+**Svar:** Ålund 8,0, Berga 20 och Credby 10 stölder per 1 000 cyklar
+
+**c)** Diagrammet visar antal stölder, och Ålund har flest bara för att staden är störst. Räknat per invånare har Ålund i stället lägst värde och Credby högst. Rangordningen vänds alltså helt när storleken tas med.
+
+För en cykelägare är det mest relevanta måttet stölder per cykel, eftersom det är risken för den egna cykeln. Då är Berga värst: av 1 000 cyklar anmäls 20 stulna, mot 8 i Ålund. Credby, som såg värst ut per invånare, har många cyklar per person och hamnar i mitten.
+
+Även detta mått har svagheter som bör vägas in:
+
+- Det gäller **anmälda** stölder. Om benägenheten att anmäla skiljer sig, till exempel för att försäkringsbolaget kräver en anmälan, kan antalet verkliga stölder vara annorlunda.
+- Antalet cyklar är troligen en uppskattning, och cyklar från andra orter (pendlare, studenter) stjäls också i staden.
+- Siffrorna gäller ett enda år, och små tal som 90 kan variera mycket av slump.
+
+**Svar:** Rubriken bygger på antal och säger inget om risken. Per cykel är risken störst i Berga (20 stölder per 1 000 cyklar), medan Ålund har lägst risk både per invånare och per cykel. Skillnader i hur ofta stölder anmäls och osäkra uppgifter om antalet cyklar kan också påverka jämförelsen.`,
+        },
+        {
+            level: 3,
+            question: `Diagrammet visar hur medelpriset för en villa i en kommun ändrades i procent jämfört med året innan. År 2021 var medelpriset 4,0 miljoner kr.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" role="img" aria-label="Stapeldiagram över den procentuella förändringen av medelpriset för en villa jämfört med året innan, åren 2022 till 2024." style="max-width:500px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="62" y1="276" x2="476" y2="276" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="247.3" x2="476" y2="247.3" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="218.5" x2="476" y2="218.5" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="189.8" x2="476" y2="189.8" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="161" x2="476" y2="161" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="103.5" x2="476" y2="103.5" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="74.8" x2="476" y2="74.8" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="62" y1="46" x2="476" y2="46" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><rect x="120" y="74.8" width="60" height="57.5" fill="#2b5ca8"/><text x="150" y="151.3" font-size="13" text-anchor="middle" fill="#0f1620">2022</text><rect x="240" y="74.8" width="60" height="57.5" fill="#2b5ca8"/><text x="270" y="151.3" font-size="13" text-anchor="middle" fill="#0f1620">2023</text><rect x="360" y="132.3" width="60" height="115" fill="#c8324a"/><text x="390" y="124.3" font-size="13" text-anchor="middle" fill="#0f1620">2024</text><text x="55" y="280.5" font-size="13" text-anchor="end" fill="#0f1620">−25</text><text x="55" y="251.8" font-size="13" text-anchor="end" fill="#0f1620">−20</text><text x="55" y="223" font-size="13" text-anchor="end" fill="#0f1620">−15</text><text x="55" y="194.3" font-size="13" text-anchor="end" fill="#0f1620">−10</text><text x="55" y="165.5" font-size="13" text-anchor="end" fill="#0f1620">−5</text><text x="55" y="136.8" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="55" y="108" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="55" y="79.3" font-size="13" text-anchor="end" fill="#0f1620">10</text><text x="55" y="50.5" font-size="13" text-anchor="end" fill="#0f1620">15</text><line x1="62" y1="132.3" x2="476" y2="132.3" stroke="#0f1620" stroke-width="2"/><line x1="62" y1="276" x2="62" y2="32" stroke="#0f1620" stroke-width="2"/><polygon points="58,32 62,24 66,32" fill="#0f1620"/><text x="71" y="34" font-size="14" text-anchor="start" fill="#0f1620">Förändring jämfört med året innan (%)</text></svg>
+
+a) Vilket år var medelpriset som högst? Motivera.<br>b) Beräkna medelpriset år 2024. Med hur många procent skiljer det sig från medelpriset år 2021?<br>c) En läsare menar att priset år 2024 är tillbaka där det var år 2021, eftersom $10 + 10 - 20 = 0$. Förklara varför det inte stämmer.<br>d) Ett pris ökar med $p$ % två år i rad och minskar sedan med $2p$ % det tredje året, där $0 < p < 50$. Visa att priset efter de tre åren alltid är lägre än från början.`,
+            answer: { value: 3.2, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 2023, unit: '', tol: 0.0001, etikett: 'År' },
+                { del: 'b', value: 3.872, unit: 'miljoner kr', tol: 0.02, etikett: 'Medelpris 2024' },
+                { del: 'b', value: 3.2, unit: '%', tol: 0.02, etikett: 'Lägre än 2021' },
+                { del: 'c' },
+                { del: 'd' },
+            ],
+            solution: `**a)** Diagrammet visar inte priset, utan hur mycket priset ändrades jämfört med året innan. Staplarna för 2022 och 2023 är lika höga, men det betyder inte att priset var lika högt båda åren: priset steg med 10 % både 2022 och 2023, så det var högre 2023 än 2022. År 2024 sjönk priset.
+
+**Svar:** År 2023, eftersom priset steg varje år till och med 2023 och sjönk först 2024.
+
+**b)** En ökning med 10 % ger förändringsfaktorn 1,10 och en minskning med 20 % faktorn 0,80. Medelpriset år 2024 i miljoner kr är
+
+$$ 4{,}0 \\cdot 1{,}10 \\cdot 1{,}10 \\cdot 0{,}80 = 3{,}872 $$
+
+Jämfört med år 2021 är förändringsfaktorn
+
+$$ \\frac{3{,}872}{4{,}0} = 0{,}968 $$
+
+Faktorn 0,968 betyder en minskning med $1 - 0{,}968 = 0{,}032 = 3{,}2\\ \\%$.
+
+**Svar:** Medelpriset år 2024 var 3,872 miljoner kr, alltså cirka 3,9 miljoner kr. Det är 3,2 % lägre än år 2021.
+
+**c)** Varje procentsats räknas på priset året innan, och det priset är olika stort olika år. Ökningarna på 10 % räknas på 4,0 och 4,4 miljoner kr, men minskningen på 20 % räknas på det högre priset 4,84 miljoner kr. Minskningen blir därför större i kronor än de två ökningarna tillsammans:
+
+$$ \\text{Ökningar:} \\quad 4{,}84 - 4{,}0 = 0{,}84 \\qquad \\text{Minskning:} \\quad 4{,}84 - 3{,}872 = 0{,}968 $$
+
+**Svar:** Procentsatserna går inte att addera, eftersom de räknas på olika stora belopp. Minskningen på 20 % räknas på det högsta priset och blir 0,968 miljoner kr, mer än de två ökningarna på sammanlagt 0,84 miljoner kr.
+
+**d)** Låt $x = \\dfrac{p}{100}$, så att $0 < x < 0{,}5$. De två ökningarna har förändringsfaktorn $1 + x$ och minskningen faktorn $1 - 2x$, som är positiv eftersom $x < 0{,}5$. Den totala förändringsfaktorn är
+
+$$ (1 + x)(1 + x)(1 - 2x) $$
+
+Multiplicera först ihop de två första parenteserna:
+
+$$ (1 + x)(1 + x) = 1 + x + x + x^2 = 1 + 2x + x^2 $$
+
+Multiplicera sedan in den tredje parentesen:
+
+$$ (1 + 2x + x^2)(1 - 2x) = 1 - 2x + 2x - 4x^2 + x^2 - 2x^3 = 1 - 3x^2 - 2x^3 $$
+
+Eftersom $x > 0$ är både $3x^2$ och $2x^3$ positiva, så
+
+$$ 1 - 3x^2 - 2x^3 < 1 $$
+
+Den totala förändringsfaktorn är alltså mindre än 1 för varje tillåtet värde på $p$. Kontroll med $p = 10$, alltså $x = 0{,}1$: $1 - 3 \\cdot 0{,}01 - 2 \\cdot 0{,}001 = 0{,}968$, samma faktor som i b).
+
+**Svar:** Den totala förändringsfaktorn är $1 - 3x^2 - 2x^3$ med $x = \\dfrac{p}{100}$, och den är mindre än 1 för alla $0 < p < 50$. Priset blir alltså alltid lägre än från början.`,
         },
     ],
 
@@ -120792,6 +126052,4070 @@ Kontroll: $3(2,\\ -1) + 2(1,\\ 3) = (6,\\ -3) + (2,\\ 6) = (8,\\ 3)$.
 **Svar:** $s = 3$ och $t = 2$
 
 **Generell slutsats:** eftersom $\\vec{u}$ och $\\vec{v}$ inte är parallella kan varje vektor i planet skrivas på precis ett sätt som $s\\vec{u} + t\\vec{v}$. Paret $\\vec{u}$, $\\vec{v}$ är alltså en bas, fast ingen ON-bas, och $(3,\\ 2)$ är koordinaterna för $\\vec{w}$ i den basen.`,
+        },
+    ],
+    'fy2-5.1': [
+        // ── Nivå 1 (Grund) ───────────────────────────────────────────────
+        {
+            level: 1,
+            question: `Den närmaste stjärnan efter solen, Proxima Centauri, ligger $4{,}2\\ \\text{ljusår}$ från jorden. Hur långt är det i meter? Räkna med att $1\\ \\text{ljusår} = 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$.
+
+Ange svaret i meter.`,
+            answer: { value: 4.0e16, unit: 'm', tol: 0.02 },
+            solution: `Ett ljusår är en sträcka, så avståndet i meter fås genom att multiplicera antalet ljusår med längden av ett ljusår:
+
+$$
+\\left[ \\begin{array}{l}
+\\text{avstånd} = 4{,}2\\ \\text{ljusår} \\\\
+1\\ \\text{ljusår} = 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ 4{,}2 \\cdot 9{,}5 \\cdot 10^{15} = 3{,}99 \\cdot 10^{16}\\ \\mathrm{m} $$
+
+Avståndet är givet med två värdesiffror, så svaret avrundas till två.
+
+**Svar:** Avståndet är ungefär $4{,}0 \\cdot 10^{16}\\ \\mathrm{m}$.`,
+        },
+        {
+            level: 1,
+            question: `Vilken sorts storhet mäts med enheten ljusår?`,
+            choices: ['En tid', 'Ett avstånd', 'En hastighet', 'En ljusstyrka'],
+            correct: 1,
+            solution: `Ett ljusår är den **sträcka** som ljuset färdas på ett år:
+
+$$ 1\\ \\text{ljusår} = c \\cdot t \\approx 9{,}5 \\cdot 10^{15}\\ \\mathrm{m} $$
+
+Ordet "år" lurar många att tro att det är en tid, men en hastighet gånger en tid ger en sträcka. Ljusåret används för att talen i meter blir ohanterligt stora i rymden.
+
+**Svar:** Ett avstånd.`,
+        },
+        {
+            level: 1,
+            question: `Vid ett tillfälle är avståndet mellan jorden och Mars $2{,}28 \\cdot 10^{11}\\ \\mathrm{m}$. En rover på Mars skickar en radiosignal till jorden. Radiovågor färdas med ljusets hastighet, $c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}$. Hur lång tid tar det innan signalen når jorden?
+
+Ange svaret i minuter.`,
+            answer: { value: 12.7, unit: 'min', tol: 0.02 },
+            solution: `Signalen färdas med konstant fart, så tiden är sträckan delad med farten:
+
+$$ v = \\dfrac{s}{t} \\quad \\Leftrightarrow \\quad t = \\dfrac{s}{c} $$
+
+$$
+\\left[ \\begin{array}{l}
+s = 2{,}28 \\cdot 10^{11}\\ \\mathrm{m} \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ t = \\dfrac{2{,}28 \\cdot 10^{11}}{3{,}00 \\cdot 10^{8}} = 760\\ \\mathrm{s} $$
+
+Omvandla till minuter:
+
+$$ \\dfrac{760}{60} = 12{,}67\\ \\mathrm{min} $$
+
+**Svar:** Det tar ungefär $12{,}7$ minuter. Den som styr roveren från jorden kan alltså aldrig reagera direkt på det roveren ser.`,
+        },
+        {
+            level: 1,
+            question: `Vilket alternativ räknar upp nivåerna i universum i ordning från den minsta till den största?`,
+            choices: [
+                'Solsystemet, Lokala gruppen, Vintergatan, Laniakea',
+                'Vintergatan, solsystemet, Laniakea, Lokala gruppen',
+                'Solsystemet, Vintergatan, Laniakea, Lokala gruppen',
+                'Solsystemet, Vintergatan, Lokala gruppen, Laniakea',
+            ],
+            correct: 3,
+            solution: `Nivåerna ligger som lådor inuti lådor:
+
+- **Solsystemet**: en stjärna med sina planeter, ungefär $0{,}001\\ \\text{ljusår}$ brett.
+- **Vintergatan**: vår galax, med hundratals miljarder stjärnor, ungefär $100\\,000\\ \\text{ljusår}$ bred.
+- **Lokala gruppen**: drygt 50 galaxer, bland dem Vintergatan och Andromeda, inom ungefär $10$ miljoner ljusår.
+- **Laniakea**: superhopen som Lokala gruppen ingår i, omkring $500$ miljoner ljusår.
+
+**Svar:** Solsystemet, Vintergatan, Lokala gruppen, Laniakea.`,
+        },
+        {
+            level: 1,
+            question: `En galax ligger på avståndet $6{,}6 \\cdot 10^{23}\\ \\mathrm{m}$ från jorden. Räkna med att $1\\ \\text{ljusår} = 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$.<br>a) Hur långt bort ligger galaxen, mätt i ljusår?<br>b) Hur länge sedan lämnade ljuset som vi ser i dag galaxen?`,
+            answer: { value: 6.9e7, unit: 'ljusår', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 6.9e7, unit: 'ljusår', tol: 0.02 },
+                { del: 'b', value: 6.9e7, unit: 'år', tol: 0.02 },
+            ],
+            solution: `**a)** Antalet ljusår är avståndet delat med längden av ett ljusår:
+
+$$ \\dfrac{6{,}6 \\cdot 10^{23}}{9{,}5 \\cdot 10^{15}} = 6{,}947 \\cdot 10^{7} $$
+
+**Svar:** Galaxen ligger ungefär $6{,}9 \\cdot 10^{7}\\ \\text{ljusår}$ bort, alltså 69 miljoner ljusår.
+
+**b)** Ljuset färdas ett ljusår på ett år. Ett avstånd på $6{,}9 \\cdot 10^{7}\\ \\text{ljusår}$ tar därför $6{,}9 \\cdot 10^{7}$ år för ljuset. Vi ser galaxen som den såg ut när ljuset lämnade den.
+
+**Svar:** Ljuset lämnade galaxen för ungefär $6{,}9 \\cdot 10^{7}$ år sedan, alltså 69 miljoner år sedan.`,
+        },
+        {
+            level: 1,
+            question: `Ett ljusår är sträckan ljuset färdas på ett år. På samma sätt kan man definiera ett **ljusdygn**. Beräkna hur lång sträcka ett ljusdygn är. Räkna med $c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}$.
+
+Ange svaret i meter.`,
+            answer: { value: 2.59e13, unit: 'm', tol: 0.02 },
+            solution: `Sträckan är farten gånger tiden, precis som för ljusåret:
+
+$$ s = c \\cdot t $$
+
+$$
+\\left[ \\begin{array}{l}
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+t = 1\\ \\text{dygn} = 24 \\cdot 3\\,600\\ \\mathrm{s} = 86\\,400\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ s = 3{,}00 \\cdot 10^{8} \\cdot 86\\,400 = 2{,}592 \\cdot 10^{13}\\ \\mathrm{m} $$
+
+Rimlighet: ett år har ungefär 365 dygn, och $365 \\cdot 2{,}59 \\cdot 10^{13} \\approx 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$, vilket är ett ljusår.
+
+**Svar:** Ett ljusdygn är ungefär $2{,}59 \\cdot 10^{13}\\ \\mathrm{m}$.`,
+        },
+        {
+            level: 1,
+            question: `Solen har massan $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$. Anta att solen står för $99{,}8\\ \\%$ av hela solsystemets massa. Hur stor massa har allt det andra i solsystemet tillsammans, alltså planeterna, månarna, asteroiderna och kometerna?
+
+Ange svaret i kilogram.`,
+            answer: { value: 4.0e27, unit: 'kg', tol: 0.03 },
+            solution: `Solen står för $99{,}8\\ \\%$ av massan, så allt det andra står för
+
+$$ 100\\ \\% - 99{,}8\\ \\% = 0{,}2\\ \\% $$
+
+Resten är alltså $\\dfrac{0{,}2}{99{,}8}$ av solens massa:
+
+$$
+\\left[ \\begin{array}{l}
+m_\\text{sol} = 1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$ m_\\text{rest} = \\dfrac{0{,}2}{99{,}8} \\cdot 1{,}99 \\cdot 10^{30} = 3{,}99 \\cdot 10^{27}\\ \\mathrm{kg} $$
+
+Rimlighet: resten är ungefär en femhundradel av solens massa, och $\\dfrac{1{,}99 \\cdot 10^{30}}{500} \\approx 4 \\cdot 10^{27}\\ \\mathrm{kg}$.
+
+**Svar:** Allt det andra i solsystemet har tillsammans massan ungefär $4{,}0 \\cdot 10^{27}\\ \\mathrm{kg}$.`,
+        },
+
+        // ── Nivå 2 (Mellan) ──────────────────────────────────────────────
+        {
+            level: 2,
+            question: `Solen ligger omkring $27\\,000\\ \\text{ljusår}$ från Vintergatans centrum och åker ett varv runt centrum på $230$ miljoner år. Anta att banan är en cirkel och att farten är konstant. Beräkna solens fart runt galaxens centrum. Räkna med att $1\\ \\text{ljusår} = 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$ och att ett år är $3{,}16 \\cdot 10^{7}\\ \\mathrm{s}$.
+
+Ange svaret i km/s.`,
+            answer: { value: 220, unit: 'km/s', tol: 0.03 },
+            solution: `Under ett varv åker solen en cirkels omkrets. Farten är sträckan delad med tiden:
+
+$$ v = \\dfrac{s}{t} = \\dfrac{2\\pi r}{T} $$
+
+$$
+\\left[ \\begin{array}{l}
+r = 27\\,000\\ \\text{ljusår} = 27\\,000 \\cdot 9{,}5 \\cdot 10^{15}\\ \\mathrm{m} \\\\
+T = 230 \\cdot 10^{6}\\ \\text{år} = 230 \\cdot 10^{6} \\cdot 3{,}16 \\cdot 10^{7}\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+Sträckan under ett varv:
+
+$$ s = 2\\pi \\cdot 27\\,000 \\cdot 9{,}5 \\cdot 10^{15} = 1{,}612 \\cdot 10^{21}\\ \\mathrm{m} $$
+
+Tiden för ett varv:
+
+$$ T = 230 \\cdot 10^{6} \\cdot 3{,}16 \\cdot 10^{7} = 7{,}268 \\cdot 10^{15}\\ \\mathrm{s} $$
+
+$$ v = \\dfrac{1{,}612 \\cdot 10^{21}}{7{,}268 \\cdot 10^{15}} = 2{,}218 \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+Det är $222\\ \\mathrm{km/s}$. Givna data har två värdesiffror.
+
+**Svar:** Solen färdas runt galaxens centrum med ungefär $220\\ \\mathrm{km/s}$.`,
+        },
+        {
+            level: 2,
+            question: `Solsystemet bildades för ungefär $4{,}6$ miljarder år sedan. Ett varv runt Vintergatans centrum, ett galaktiskt år, tar omkring $230$ miljoner år, och solens avstånd till centrum är ungefär $27\\,000\\ \\text{ljusår}$. Anta att avståndet har varit detsamma hela tiden.<br>a) Hur många varv runt galaxens centrum har solen gjort sedan solsystemet bildades?<br>b) Hur lång sträcka har solen färdats runt centrum under den tiden? Ange svaret i ljusår.`,
+            answer: { value: 3.4e6, unit: 'ljusår', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 20, unit: 'varv', tol: 0.03 },
+                { del: 'b', value: 3.4e6, unit: 'ljusår', tol: 0.03 },
+            ],
+            solution: `**a)** Antalet varv är solsystemets ålder delad med tiden för ett varv:
+
+$$ \\dfrac{4{,}6 \\cdot 10^{9}}{230 \\cdot 10^{6}} = 20 $$
+
+**Svar:** Solen har gjort ungefär 20 varv.
+
+**b)** Under ett varv åker solen en omkrets:
+
+$$ s_\\text{varv} = 2\\pi r = 2\\pi \\cdot 27\\,000 = 1{,}696 \\cdot 10^{5}\\ \\text{ljusår} $$
+
+Under 20 varv blir sträckan
+
+$$ s = 20 \\cdot 1{,}696 \\cdot 10^{5} = 3{,}39 \\cdot 10^{6}\\ \\text{ljusår} $$
+
+Rimlighet: ett varv är ungefär 1,7 gånger Vintergatans diameter på $100\\,000\\ \\text{ljusår}$, och 20 varv blir då ungefär 34 diametrar, alltså 3,4 miljoner ljusår.
+
+**Svar:** Solen har färdats ungefär $3{,}4 \\cdot 10^{6}\\ \\text{ljusår}$, alltså 3,4 miljoner ljusår.`,
+        },
+        {
+            level: 2,
+            question: `I en skalmodell av rymden krymps solen till ett sandkorn med diametern $1{,}0\\ \\mathrm{mm}$. Solens verkliga diameter är $1{,}39 \\cdot 10^{9}\\ \\mathrm{m}$, avståndet mellan solen och jorden är $1{,}50 \\cdot 10^{11}\\ \\mathrm{m}$ och avståndet till närmaste stjärnan, Proxima Centauri, är $4{,}0 \\cdot 10^{16}\\ \\mathrm{m}$. Alla avstånd krymps lika mycket.<br>a) Hur långt från sandkornet ska jorden ligga i modellen? Ange svaret i centimeter.<br>b) Hur långt bort ska Proxima Centauri ligga i modellen? Ange svaret i kilometer.`,
+            answer: { value: 29, unit: 'km', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 11, unit: 'cm', tol: 0.03 },
+                { del: 'b', value: 29, unit: 'km', tol: 0.03 },
+            ],
+            solution: `I en skalmodell är förhållandet mellan två längder detsamma som i verkligheten. Modellens skala är förhållandet mellan sandkornets och solens diameter:
+
+$$ \\text{skala} = \\dfrac{1{,}0 \\cdot 10^{-3}\\ \\mathrm{m}}{1{,}39 \\cdot 10^{9}\\ \\mathrm{m}} $$
+
+**a)** Avståndet till jorden i modellen:
+
+$$ 1{,}50 \\cdot 10^{11} \\cdot \\dfrac{1{,}0 \\cdot 10^{-3}}{1{,}39 \\cdot 10^{9}} = 0{,}1079\\ \\mathrm{m} $$
+
+**Svar:** Jorden ska ligga ungefär $11\\ \\mathrm{cm}$ från sandkornet.
+
+**b)** Avståndet till Proxima Centauri i modellen:
+
+$$ 4{,}0 \\cdot 10^{16} \\cdot \\dfrac{1{,}0 \\cdot 10^{-3}}{1{,}39 \\cdot 10^{9}} = 28\\,777\\ \\mathrm{m} $$
+
+**Svar:** Proxima Centauri ska ligga ungefär $29\\ \\mathrm{km}$ bort. Jorden är ett dammkorn en decimeter från sandkornet, och nästa sandkorn ligger flera mil bort: mellan stjärnorna är rymden nästan tom.`,
+        },
+        {
+            level: 2,
+            question: `Andromedagalaxen ligger $2{,}5$ miljoner ljusår från Vintergatan, och avståndet mellan galaxerna minskar i dag med farten $110\\ \\mathrm{km/s}$. Räkna med att $1\\ \\text{ljusår} = 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$ och att ett år är $3{,}16 \\cdot 10^{7}\\ \\mathrm{s}$.<br>a) Hur lång tid skulle det ta innan galaxernas centrum möts om farten var konstant? Ange svaret i miljarder år.<br>b) Astronomerna räknar med att galaxerna smälter samman redan om 4 till 5 miljarder år. Ge två skäl till att det går fortare än svaret i a).`,
+            answer: { value: 6.8, unit: 'miljarder år', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 6.8, unit: 'miljarder år', tol: 0.03 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Med konstant fart är tiden sträckan delad med farten:
+
+$$ t = \\dfrac{s}{v} $$
+
+$$
+\\left[ \\begin{array}{l}
+s = 2{,}5 \\cdot 10^{6} \\cdot 9{,}5 \\cdot 10^{15}\\ \\mathrm{m} = 2{,}375 \\cdot 10^{22}\\ \\mathrm{m} \\\\
+v = 110\\ \\mathrm{km/s} = 1{,}1 \\cdot 10^{5}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ t = \\dfrac{2{,}375 \\cdot 10^{22}}{1{,}1 \\cdot 10^{5}} = 2{,}159 \\cdot 10^{17}\\ \\mathrm{s} $$
+
+Omvandla till år:
+
+$$ \\dfrac{2{,}159 \\cdot 10^{17}}{3{,}16 \\cdot 10^{7}} = 6{,}83 \\cdot 10^{9}\\ \\text{år} $$
+
+**Svar:** Det skulle ta ungefär $6{,}8$ miljarder år.
+
+**b)** Två skäl:
+
+1. **Farten är inte konstant.** Galaxerna dras mot varandra av gravitationen. Kraften växer när avståndet minskar, så de accelererar mot varandra och medelfarten blir större än $110\\ \\mathrm{km/s}$.
+2. **Galaxerna är stora.** Var och en är omkring $100\\,000\\ \\text{ljusår}$ bred, så de yttre delarna börjar blandas långt innan centrumen möts.
+
+**Svar:** Gravitationen ökar farten under vägen, och galaxernas utsträckning gör att de möts innan centrumen gör det.`,
+        },
+        {
+            level: 2,
+            question: `Vintergatans skiva kan i en enkel modell ses som en cylinder med diametern $100\\,000\\ \\text{ljusår}$ och tjockleken $1\\,000\\ \\text{ljusår}$. Den innehåller ungefär $3{,}0 \\cdot 10^{11}$ stjärnor, som antas vara jämnt utspridda.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 176" width="638" height="239" role="img" aria-label="Vintergatans skiva sedd från sidan med en central utbuktning. En måttlinje under skivan anger diametern 100 000 ljusår och en måttlinje vid skivans kant anger tjockleken 1 000 ljusår." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><defs><radialGradient id="ovn-fy251-bulb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fbe7a6"/><stop offset="1" stop-color="#e8c873"/></radialGradient><linearGradient id="ovn-fy251-disk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9dcc0"/><stop offset="0.5" stop-color="#f1dfae"/><stop offset="1" stop-color="#e9dcc0"/></linearGradient></defs><path d="M 40 86 L 44.8 81.8 L 49.5 80.7 L 54.3 79.9 L 59 79.3 L 63.8 78.8 L 68.5 78.3 L 73.3 78 L 78 77.6 L 82.8 77.3 L 87.5 77 L 92.3 76.8 L 97 76.5 L 101.8 76.3 L 106.5 76.1 L 111.3 75.9 L 116 75.7 L 120.8 75.6 L 125.5 75.4 L 130.3 75.3 L 135 75.1 L 139.8 75 L 144.5 74.9 L 149.3 74.8 L 154 74.7 L 158.8 74.6 L 163.5 74.5 L 168.3 74.5 L 173 74.4 L 177.8 74.3 L 182.5 74.3 L 187.3 74.2 L 192 74.2 L 196.8 74.1 L 201.5 74.1 L 206.3 74.1 L 211 74 L 215.8 74 L 220.5 74 L 225.3 74 L 230 74 L 234.8 74 L 239.5 74 L 244.3 74 L 249 74 L 253.8 74.1 L 258.5 74.1 L 263.3 74.1 L 268 74.2 L 272.8 74.2 L 277.5 74.3 L 282.3 74.3 L 287 74.4 L 291.8 74.5 L 296.5 74.5 L 301.3 74.6 L 306 74.7 L 310.8 74.8 L 315.5 74.9 L 320.3 75 L 325 75.1 L 329.8 75.3 L 334.5 75.4 L 339.3 75.6 L 344 75.7 L 348.8 75.9 L 353.5 76.1 L 358.3 76.3 L 363 76.5 L 367.8 76.8 L 372.5 77 L 377.3 77.3 L 382 77.6 L 386.8 78 L 391.5 78.3 L 396.3 78.8 L 401 79.3 L 405.8 79.9 L 410.5 80.7 L 415.3 81.8 L 420 86 L 420 86 L 415.3 90.2 L 410.5 91.3 L 405.8 92.1 L 401 92.7 L 396.3 93.2 L 391.5 93.7 L 386.8 94 L 382 94.4 L 377.3 94.7 L 372.5 95 L 367.8 95.2 L 363 95.5 L 358.3 95.7 L 353.5 95.9 L 348.8 96.1 L 344 96.3 L 339.3 96.4 L 334.5 96.6 L 329.8 96.7 L 325 96.9 L 320.3 97 L 315.5 97.1 L 310.8 97.2 L 306 97.3 L 301.3 97.4 L 296.5 97.5 L 291.8 97.5 L 287 97.6 L 282.3 97.7 L 277.5 97.7 L 272.8 97.8 L 268 97.8 L 263.3 97.9 L 258.5 97.9 L 253.8 97.9 L 249 98 L 244.3 98 L 239.5 98 L 234.8 98 L 230 98 L 225.3 98 L 220.5 98 L 215.8 98 L 211 98 L 206.3 97.9 L 201.5 97.9 L 196.8 97.9 L 192 97.8 L 187.3 97.8 L 182.5 97.7 L 177.8 97.7 L 173 97.6 L 168.3 97.5 L 163.5 97.5 L 158.8 97.4 L 154 97.3 L 149.3 97.2 L 144.5 97.1 L 139.8 97 L 135 96.9 L 130.3 96.7 L 125.5 96.6 L 120.8 96.4 L 116 96.3 L 111.3 96.1 L 106.5 95.9 L 101.8 95.7 L 97 95.5 L 92.3 95.2 L 87.5 95 L 82.8 94.7 L 78 94.4 L 73.3 94 L 68.5 93.7 L 63.8 93.2 L 59 92.7 L 54.3 92.1 L 49.5 91.3 L 44.8 90.2 L 40 86 Z" fill="url(#ovn-fy251-disk)" stroke="#8a6d3b" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="230" cy="86" rx="38" ry="20" fill="url(#ovn-fy251-bulb)" stroke="#8a6d3b" stroke-width="1.2"/><line x1="70" y1="86" x2="390" y2="86" stroke="#8a6d3b" stroke-width="1.6" opacity="0.45"/><line x1="40" y1="90" x2="40" y2="144" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="420" y1="90" x2="420" y2="144" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="48" y1="138" x2="412" y2="138" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="40,138 48,134.4 48,141.6" fill="#0f1620"/><polygon points="420,138 412,141.6 412,134.4" fill="#0f1620"/><text x="230" y="160" text-anchor="middle" font-size="14" fill="#0f1620">100 000 ljusår</text><line x1="335" y1="75.4" x2="385" y2="75.4" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="335" y1="96.6" x2="385" y2="96.6" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="379" y1="49.4" x2="379" y2="67.4" stroke="#0f1620" stroke-width="1.2"/><polygon points="379,75.4 375.8,68.4 382.2,68.4" fill="#0f1620"/><line x1="379" y1="104.6" x2="379" y2="118.6" stroke="#0f1620" stroke-width="1.2"/><polygon points="379,96.6 382.2,103.6 375.8,103.6" fill="#0f1620"/><text x="387" y="59.4" text-anchor="start" font-size="14" fill="#0f1620">1 000 ljusår</text><text x="12" y="24" text-anchor="start" font-size="12" fill="#5a5449">Sedd från sidan, tjockleken överdriven</text></svg>
+a) Beräkna skivans volym i kubikljusår (ljusår³).<br>b) Hur stor volym har varje stjärna i genomsnitt för sig själv?<br>c) Tänk dig att varje stjärna sitter i mitten av en egen kub med den volymen. Uppskatta det genomsnittliga avståndet mellan två grannstjärnor. Ange svaret i ljusår.`,
+            answer: { value: 3.0, unit: 'ljusår', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 7.9e12, unit: 'kubikljusår', tol: 0.03 },
+                { del: 'b', value: 26, unit: 'kubikljusår', tol: 0.04 },
+                { del: 'c', value: 3.0, unit: 'ljusår', tol: 0.05 },
+            ],
+            solution: `**a)** En cylinders volym är bottenarean gånger höjden:
+
+$$ V = \\pi r^2 h $$
+
+$$
+\\left[ \\begin{array}{l}
+r = 50\\,000\\ \\text{ljusår} \\\\
+h = 1\\,000\\ \\text{ljusår}
+\\end{array} \\right]
+$$
+
+$$ V = \\pi \\cdot 50\\,000^2 \\cdot 1\\,000 = 7{,}854 \\cdot 10^{12}\\ \\text{kubikljusår} $$
+
+**Svar:** Volymen är ungefär $7{,}9 \\cdot 10^{12}\\ \\text{kubikljusår}$.
+
+**b)** Volymen delas lika mellan alla stjärnorna:
+
+$$ V_1 = \\dfrac{7{,}854 \\cdot 10^{12}}{3{,}0 \\cdot 10^{11}} = 26{,}2\\ \\text{kubikljusår} $$
+
+**Svar:** Varje stjärna har i genomsnitt ungefär $26\\ \\text{kubikljusår}$.
+
+**c)** Kubens sida är avståndet mellan mittpunkterna i två grannkuber, alltså avståndet mellan två grannstjärnor. Sidan är kubikroten ur volymen:
+
+$$ a = \\sqrt[3]{26{,}2} = 2{,}97\\ \\text{ljusår} $$
+
+Rimlighet: närmaste stjärnan från solen ligger $4{,}2\\ \\text{ljusår}$ bort, alltså samma storleksordning. Solen ligger dessutom en bit ut i skivan där stjärnorna står glesare än i genomsnitt.
+
+**Svar:** Det genomsnittliga avståndet mellan grannstjärnor är ungefär $3\\ \\text{ljusår}$.`,
+        },
+        {
+            level: 2,
+            question: `En stjärna ligger $50\\ \\text{ljusår}$ från jorden. Anta att stjärnan exploderade som en supernova för 30 år sedan, räknat i jordens tid. När kommer vi att se explosionen från jorden?`,
+            choices: [
+                'Vi såg den för 30 år sedan',
+                'Om 80 år',
+                'Om 20 år',
+                'Om 50 år',
+            ],
+            correct: 2,
+            solution: `Ljuset från explosionen färdas ett ljusår per år. För att nå jorden behöver det alltså
+
+$$ 50\\ \\text{år} $$
+
+Explosionen skedde för 30 år sedan, så ljuset har redan färdats $30\\ \\text{ljusår}$ av vägen. Det återstår
+
+$$ 50 - 30 = 20\\ \\text{ljusår} $$
+
+och det tar ljuset 20 år till.
+
+**Svar:** Om 20 år.`,
+        },
+        {
+            level: 2,
+            question: `Ljuset från Andromedagalaxen har färdats $2{,}5$ miljoner ljusår när det når oss, så vi ser galaxen där den befann sig när ljuset lämnade den. Under tiden har galaxen fortsatt att närma sig oss med farten $110\\ \\mathrm{km/s}$. Räkna med $c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}$.<br>a) Visa att galaxen under ljusets restid har flyttat sig sträckan $\\Delta d = \\dfrac{v}{c} \\cdot d$, där $d$ är avståndet ljuset har färdats.<br>b) Hur mycket närmare ligger Andromeda i själva verket nu än där vi ser den? Ange svaret i ljusår.<br>c) Hur stor del av avståndet är det, i procent? Behöver man ta hänsyn till skillnaden när man anger Andromedas avstånd?`,
+            answer: { value: 920, unit: 'ljusår', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 920, unit: 'ljusår', tol: 0.03 },
+                { del: 'c', value: 0.037, unit: '%', tol: 0.05 },
+            ],
+            solution: `**a)** Ljuset har färdats sträckan $d$ med farten $c$, så restiden är
+
+$$ t = \\dfrac{d}{c} $$
+
+Under samma tid har galaxen rört sig med farten $v$:
+
+$$ \\Delta d = v \\cdot t = v \\cdot \\dfrac{d}{c} = \\dfrac{v}{c} \\cdot d $$
+
+Det var det som skulle visas. Sträckan $\\Delta d$ får samma enhet som $d$, så avståndet kan stå kvar i ljusår.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+v = 110\\ \\mathrm{km/s} = 1{,}1 \\cdot 10^{5}\\ \\mathrm{m/s} \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+d = 2{,}5 \\cdot 10^{6}\\ \\text{ljusår}
+\\end{array} \\right]
+$$
+
+$$ \\Delta d = \\dfrac{1{,}1 \\cdot 10^{5}}{3{,}00 \\cdot 10^{8}} \\cdot 2{,}5 \\cdot 10^{6} = 917\\ \\text{ljusår} $$
+
+**Svar:** Andromeda ligger i själva verket ungefär $920\\ \\text{ljusår}$ närmare än där vi ser den.
+
+**c)** Andelen är
+
+$$ \\dfrac{917}{2{,}5 \\cdot 10^{6}} = 3{,}67 \\cdot 10^{-4} = 0{,}0367\\ \\% $$
+
+Avståndet $2{,}5$ miljoner ljusår är bara känt med två värdesiffror, alltså på ungefär $100\\,000\\ \\text{ljusår}$ när. En skillnad på knappt tusen ljusår försvinner i den osäkerheten.
+
+**Svar:** Skillnaden är ungefär $0{,}04\\ \\%$ av avståndet. Den behöver man inte ta hänsyn till, eftersom den är mycket mindre än osäkerheten i avståndet.`,
+        },
+
+        // ── Nivå 3 (Avancerad) ───────────────────────────────────────────
+        {
+            level: 3,
+            question: `Olbers paradox handlar om varför natthimlen är mörk. Anta att universum är oändligt stort och oändligt gammalt och att stjärnorna är jämnt utspridda med i genomsnitt $n$ stjärnor per volymenhet. Varje stjärna strålar effekten $P$ jämnt åt alla håll. Figuren visar ett tunt skal med radien $r$ och tjockleken $\\Delta r$ runt en observatör.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 300" width="418" height="380" role="img" aria-label="En observatör i mitten omgiven av jämnt utspridda stjärnor. Ett tunt skal med radien r och tjockleken delta r är skuggat, och stjärnorna i skalet är markerade i rött." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><circle cx="160" cy="150" r="103" fill="none" stroke="#e3d3ad" stroke-width="22"/><circle cx="160" cy="150" r="92" fill="none" stroke="#8a6d3b" stroke-width="1.1"/><circle cx="160" cy="150" r="114" fill="none" stroke="#8a6d3b" stroke-width="1.1"/><circle cx="10" cy="267.8" r="2.1" fill="#6b6f78"/><circle cx="99.7" cy="69" r="2.8" fill="#c8324a"/><circle cx="112.1" cy="220.6" r="2.1" fill="#6b6f78"/><circle cx="222.2" cy="188.1" r="2.1" fill="#6b6f78"/><circle cx="263.2" cy="77.8" r="2.1" fill="#6b6f78"/><circle cx="126" cy="208.2" r="2.1" fill="#6b6f78"/><circle cx="226.4" cy="25.1" r="2.1" fill="#6b6f78"/><circle cx="295.9" cy="236.1" r="2.1" fill="#6b6f78"/><circle cx="48.1" cy="153.7" r="2.8" fill="#c8324a"/><circle cx="296.2" cy="202.8" r="2.1" fill="#6b6f78"/><circle cx="292.7" cy="264.3" r="2.1" fill="#6b6f78"/><circle cx="125.4" cy="103.9" r="2.1" fill="#6b6f78"/><circle cx="269.5" cy="103" r="2.1" fill="#6b6f78"/><circle cx="57.3" cy="93.3" r="2.1" fill="#6b6f78"/><circle cx="142.8" cy="92.6" r="2.1" fill="#6b6f78"/><circle cx="300.6" cy="166.1" r="2.1" fill="#6b6f78"/><circle cx="236.1" cy="255.8" r="2.1" fill="#6b6f78"/><circle cx="28.2" cy="86.6" r="2.1" fill="#6b6f78"/><circle cx="140.6" cy="64" r="2.1" fill="#6b6f78"/><circle cx="291.8" cy="25.4" r="2.1" fill="#6b6f78"/><circle cx="216" cy="268.8" r="2.1" fill="#6b6f78"/><circle cx="169.6" cy="56.4" r="2.8" fill="#c8324a"/><circle cx="123" cy="128.7" r="2.1" fill="#6b6f78"/><circle cx="200.4" cy="75.3" r="2.1" fill="#6b6f78"/><circle cx="277.5" cy="187.8" r="2.1" fill="#6b6f78"/><circle cx="166.5" cy="202.9" r="2.1" fill="#6b6f78"/><circle cx="301.3" cy="121.1" r="2.1" fill="#6b6f78"/><circle cx="229.6" cy="80.3" r="2.8" fill="#c8324a"/><circle cx="191.9" cy="108.2" r="2.1" fill="#6b6f78"/><circle cx="256.4" cy="255.7" r="2.1" fill="#6b6f78"/><circle cx="44.4" cy="239.4" r="2.1" fill="#6b6f78"/><circle cx="34.1" cy="123.9" r="2.1" fill="#6b6f78"/><circle cx="57.6" cy="31.8" r="2.1" fill="#6b6f78"/><circle cx="318.8" cy="71.6" r="2.1" fill="#6b6f78"/><circle cx="206" cy="50.4" r="2.8" fill="#c8324a"/><circle cx="52.7" cy="268.1" r="2.1" fill="#6b6f78"/><circle cx="245.9" cy="87.1" r="2.8" fill="#c8324a"/><circle cx="13.3" cy="79.5" r="2.1" fill="#6b6f78"/><circle cx="33.6" cy="10.4" r="2.1" fill="#6b6f78"/><circle cx="283.4" cy="75.8" r="2.1" fill="#6b6f78"/><circle cx="125.9" cy="260.4" r="2.1" fill="#6b6f78"/><circle cx="68.3" cy="281.2" r="2.1" fill="#6b6f78"/><circle cx="185.2" cy="200.2" r="2.1" fill="#6b6f78"/><circle cx="74.8" cy="168" r="2.1" fill="#6b6f78"/><circle cx="26.2" cy="225.4" r="2.1" fill="#6b6f78"/><circle cx="227.2" cy="209.9" r="2.1" fill="#6b6f78"/><circle cx="164.4" cy="19.2" r="2.1" fill="#6b6f78"/><circle cx="50.5" cy="202.6" r="2.1" fill="#6b6f78"/><circle cx="317.7" cy="277.2" r="2.1" fill="#6b6f78"/><circle cx="247.1" cy="127.5" r="2.1" fill="#6b6f78"/><circle cx="86.9" cy="213.7" r="2.8" fill="#c8324a"/><circle cx="283.5" cy="121.5" r="2.1" fill="#6b6f78"/><circle cx="82.8" cy="123.4" r="2.1" fill="#6b6f78"/><circle cx="118.9" cy="184" r="2.1" fill="#6b6f78"/><circle cx="237.8" cy="103.8" r="2.1" fill="#6b6f78"/><circle cx="206" cy="254.2" r="2.1" fill="#6b6f78"/><circle cx="249.1" cy="274.8" r="2.1" fill="#6b6f78"/><circle cx="242.8" cy="17.3" r="2.1" fill="#6b6f78"/><circle cx="102.6" cy="161.7" r="2.1" fill="#6b6f78"/><circle cx="307.3" cy="17.1" r="2.1" fill="#6b6f78"/><circle cx="246.2" cy="178.3" r="2.1" fill="#6b6f78"/><circle cx="21.5" cy="48.1" r="2.1" fill="#6b6f78"/><circle cx="197.6" cy="274.8" r="2.1" fill="#6b6f78"/><circle cx="69.5" cy="47.4" r="2.1" fill="#6b6f78"/><circle cx="72.7" cy="199" r="2.8" fill="#c8324a"/><circle cx="318.1" cy="128.3" r="2.1" fill="#6b6f78"/><circle cx="218.9" cy="226.8" r="2.8" fill="#c8324a"/><circle cx="94.5" cy="191" r="2.1" fill="#6b6f78"/><circle cx="318.1" cy="31.1" r="2.1" fill="#6b6f78"/><circle cx="11.3" cy="11.7" r="2.1" fill="#6b6f78"/><circle cx="160" cy="150" r="4" fill="#0f1620"/><text x="160" y="172" text-anchor="middle" font-size="14" fill="#0f1620">Observatör</text><line x1="160" y1="150" x2="244" y2="150" stroke="#0f1620" stroke-width="1.3"/><polygon points="252,150 244,153.6 244,146.4" fill="#0f1620"/><text x="220" y="142" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">r</tspan></text><line x1="252" y1="145" x2="252" y2="155" stroke="#0f1620" stroke-width="1"/><line x1="274" y1="145" x2="274" y2="155" stroke="#0f1620" stroke-width="1"/><line x1="252" y1="150" x2="274" y2="150" stroke="#0f1620" stroke-width="1.2"/><text x="282" y="155" text-anchor="start" font-size="15" fill="#0f1620">Δ<tspan font-style="italic">r</tspan></text></svg>
+a) Visa att alla stjärnor i skalet tillsammans ger samma intensitet hos observatören, oavsett hur stort $r$ är.<br>b) Förklara varför resultatet i a) betyder att hela himlen borde lysa i modellen.<br>c) Natthimlen är ändå mörk. Vilket antagande i modellen är fel, och hur löser det paradoxen?`,
+            solution: `**a)** Skalets volym är ungefär dess area gånger tjockleken, eftersom skalet är tunt:
+
+$$ V = 4\\pi r^2 \\cdot \\Delta r $$
+
+Antalet stjärnor i skalet är tätheten gånger volymen:
+
+$$ N = n \\cdot 4\\pi r^2 \\cdot \\Delta r $$
+
+En stjärnas effekt sprids över en sfär med arean $4\\pi r^2$, så intensiteten från en stjärna hos observatören är
+
+$$ I_1 = \\dfrac{P}{4\\pi r^2} $$
+
+Hela skalet ger
+
+$$ I_\\text{skal} = N \\cdot I_1 = n \\cdot 4\\pi r^2 \\cdot \\Delta r \\cdot \\dfrac{P}{4\\pi r^2} = n \\cdot P \\cdot \\Delta r $$
+
+$r$ har förkortats bort. Ett skal långt bort innehåller fler stjärnor, och antalet växer som $r^2$, precis lika snabbt som ljuset från varje stjärna försvagas. Därför ger alla skal med samma tjocklek samma bidrag. Det var det som skulle visas.
+
+**b)** Ett oändligt universum består av oändligt många sådana skal. Om varje skal ger samma bidrag $n \\cdot P \\cdot \\Delta r$ och de läggs ihop, växer intensiteten utan gräns. I verkligheten skymmer de närmare stjärnorna de som ligger bakom, så i stället träffar varje synriktning till slut ytan på en stjärna. Hela himlen skulle då vara lika ljus som en stjärnyta, även på natten.
+
+**Svar:** Oändligt många skal med lika stora bidrag ger en himmel där varje riktning slutar på en stjärna, så himlen borde lysa som solens yta.
+
+**c)** Antagandet att universum är **oändligt gammalt** är fel. Universum är omkring 13,8 miljarder år gammalt. Ljuset har bara hunnit nå oss från ett ändligt antal skal, och stjärnorna har inte funnits i all evighet. Summan av skalens bidrag blir därför ändlig och liten. Dessutom sträcker universums utvidgning ut ljuset från de mest avlägsna galaxerna, så att det hamnar utanför det synliga området.
+
+**Svar:** Universum har en ändlig ålder, så ljus når oss bara från ett begränsat område. Den mörka natthimlen talar alltså för att universum har en början.`,
+        },
+        {
+            level: 3,
+            question: `En obemannad sond ska skickas till Proxima Centauri, som ligger $4{,}2\\ \\text{ljusår}$ bort. När sonden kommer fram skickar den genast en radiosignal hem, och forskarna vill få signalen senast $40$ år efter uppskjutningen. Bortse från relativistiska effekter och räkna med $c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}$ och att ett år är $3{,}16 \\cdot 10^{7}\\ \\mathrm{s}$.<br>a) Visa att sondens medelfart $v$ måste vara $v = c \\cdot \\dfrac{d}{T - d}$, där $d$ är avståndet i ljusår och $T$ den totala tiden i år, räknade som tal utan enhet.<br>b) Beräkna den medelfart som krävs. Ange svaret i m/s.<br>c) Sonden startar från vila och accelererar jämnt under första halvan av restiden. Under andra halvan bromsar den jämnt, så att den kommer fram med farten noll. Bestäm den högsta fart sonden når och accelerationens storlek.`,
+            answer: { value: 3.5e7, unit: 'm/s', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3.5e7, unit: 'm/s', tol: 0.03 },
+                { del: 'c', value: 7.0e7, unit: 'm/s', tol: 0.03, etikett: 'högsta fart' },
+                { del: 'c', value: 0.12, unit: 'm/s²', tol: 0.05, etikett: 'acceleration' },
+            ],
+            solution: `**a)** Den totala tiden består av två delar: sondens resa och signalens resa hem.
+
+Signalen färdas med ljusets fart, och ljuset färdas ett ljusår på ett år. Signalen behöver därför $d$ år för att komma hem.
+
+Sonden färdas sträckan $d$ ljusår med farten $v$. Farten uttryckt i ljusår per år är $\\dfrac{v}{c}$, eftersom ljusets fart är exakt ett ljusår per år. Sondens restid i år är därför
+
+$$ t_\\text{sond} = \\dfrac{d}{v/c} $$
+
+Hela tiden är summan av de två delarna:
+
+$$ T = \\dfrac{d}{v/c} + d $$
+
+Lös ut $v$:
+
+$$ T - d = \\dfrac{d}{v/c} \\quad \\Leftrightarrow \\quad \\dfrac{v}{c} = \\dfrac{d}{T - d} \\quad \\Leftrightarrow \\quad v = c \\cdot \\dfrac{d}{T - d} $$
+
+Det var det som skulle visas.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+d = 4{,}2 \\\\
+T = 40 \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ v = 3{,}00 \\cdot 10^{8} \\cdot \\dfrac{4{,}2}{40 - 4{,}2} = 3{,}00 \\cdot 10^{8} \\cdot \\dfrac{4{,}2}{35{,}8} = 3{,}52 \\cdot 10^{7}\\ \\mathrm{m/s} $$
+
+Rimlighet: farten är ungefär $12\\ \\%$ av ljusets fart. Om sonden färdades med ljusets fart skulle hela resan ta $4{,}2 + 4{,}2 = 8{,}4$ år, och för att hinna på 40 år räcker en bråkdel av den farten.
+
+**Svar:** Medelfarten måste vara ungefär $3{,}5 \\cdot 10^{7}\\ \\mathrm{m/s}$.
+
+**c)** Sondens restid är
+
+$$ t_\\text{sond} = T - d = 40 - 4{,}2 = 35{,}8\\ \\text{år} $$
+
+Farten ökar jämnt från noll till den högsta farten $v_{\\max}$ och minskar sedan jämnt till noll igen. I ett *v*–*t*-diagram blir det en triangel, och sträckan är triangelns area:
+
+$$ s = \\dfrac{v_{\\max} \\cdot t_\\text{sond}}{2} $$
+
+Med medelfarten från b) är sträckan också $s = v \\cdot t_\\text{sond}$. Sätt de två uttrycken lika:
+
+$$ \\dfrac{v_{\\max} \\cdot t_\\text{sond}}{2} = v \\cdot t_\\text{sond} \\quad \\Leftrightarrow \\quad v_{\\max} = 2v $$
+
+$$ v_{\\max} = 2 \\cdot 3{,}52 \\cdot 10^{7} = 7{,}04 \\cdot 10^{7}\\ \\mathrm{m/s} $$
+
+Accelerationen är fartökningen delad med tiden det tar, alltså halva restiden:
+
+$$
+\\left[ \\begin{array}{l}
+\\Delta v = 7{,}04 \\cdot 10^{7}\\ \\mathrm{m/s} \\\\
+\\Delta t = \\dfrac{35{,}8}{2}\\ \\text{år} = 17{,}9 \\cdot 3{,}16 \\cdot 10^{7}\\ \\mathrm{s} = 5{,}656 \\cdot 10^{8}\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ a = \\dfrac{\\Delta v}{\\Delta t} = \\dfrac{7{,}04 \\cdot 10^{7}}{5{,}656 \\cdot 10^{8}} = 0{,}124\\ \\mathrm{m/s^2} $$
+
+Rimlighet: accelerationen är bara ungefär en åttiondel av $g = 9{,}82\\ \\mathrm{m/s^2}$, men den måste pågå i nästan 18 år.
+
+**Svar:** Den högsta farten är ungefär $7{,}0 \\cdot 10^{7}\\ \\mathrm{m/s}$, och accelerationen är ungefär $0{,}12\\ \\mathrm{m/s^2}$.`,
+        },
+        {
+            level: 3,
+            question: `I solens närhet är medelavståndet mellan två grannstjärnor ungefär $4{,}0\\ \\text{ljusår}$, och ett solsystem är ungefär $0{,}0010\\ \\text{ljusår}$ brett. Gör en modell där varje stjärna sitter i mitten av en egen kub med sidan $4{,}0\\ \\text{ljusår}$ och där solsystemet är ett klot med diametern $0{,}0010\\ \\text{ljusår}$.<br>a) Hur stor andel av rymden i galaxen upptas av solsystemen enligt modellen?<br>b) En elev påstår att Vintergatan är "full av solsystem". Bedöm påståendet med hjälp av svaret i a).`,
+            answer: { value: 8.2e-12, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 8.2e-12, unit: '', tol: 0.03, etikett: 'andel' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Andelen är solsystemets volym delad med kubens volym. Ett klot med diametern $D$ har volymen $\\dfrac{4\\pi}{3} \\left(\\dfrac{D}{2}\\right)^3 = \\dfrac{\\pi D^3}{6}$, och kuben har volymen $a^3$:
+
+$$ \\text{andel} = \\dfrac{\\pi D^3 / 6}{a^3} = \\dfrac{\\pi}{6} \\cdot \\left(\\dfrac{D}{a}\\right)^3 $$
+
+$$
+\\left[ \\begin{array}{l}
+D = 0{,}0010\\ \\text{ljusår} \\\\
+a = 4{,}0\\ \\text{ljusår}
+\\end{array} \\right]
+$$
+
+$$ \\dfrac{D}{a} = \\dfrac{0{,}0010}{4{,}0} = 2{,}5 \\cdot 10^{-4} $$
+
+$$ \\text{andel} = \\dfrac{\\pi}{6} \\cdot \\left(2{,}5 \\cdot 10^{-4}\\right)^3 = 0{,}5236 \\cdot 1{,}5625 \\cdot 10^{-11} = 8{,}18 \\cdot 10^{-12} $$
+
+**Svar:** Solsystemen upptar ungefär $8{,}2 \\cdot 10^{-12}$ av rymden, alltså knappt en hundramiljarddel.
+
+**b)** Det finns visserligen hundratals miljarder stjärnor, och de flesta har egna planeter. Men andelen i a) visar att bara ungefär åtta biljondelar av galaxens volym ligger inom något solsystem. Avståndet mellan stjärnorna är omkring 4 000 gånger större än ett solsystems bredd, och eftersom volymen växer med kuben blir tomrummet enormt. Påståendet stämmer alltså om antalet men inte om utrymmet: Vintergatan består nästan bara av tom rymd.
+
+**Svar:** Påståendet är fel om man menar att solsystemen fyller galaxen. Nästan hela volymen är tom rymd mellan solsystemen.`,
+        },
+        {
+            level: 3,
+            question: `När Andromeda och Vintergatan smälter samman kommer stjärnor från den ena galaxen att passera genom den andra galaxens skiva. Gör följande modell: stjärnorna i skivan är jämnt utspridda med medelavståndet $4{,}0\\ \\text{ljusår}$, så att varje stjärna har en kub med sidan $4{,}0\\ \\text{ljusår}$ för sig själv. Skivan är $1\\,000\\ \\text{ljusår}$ tjock, och en stjärna passerar rakt igenom den. Alla stjärnor har samma diameter som solen, $1{,}4 \\cdot 10^{9}\\ \\mathrm{m}$. Två stjärnor krockar om deras medelpunkter passerar närmare varandra än en diameter. Räkna med att $1\\ \\text{ljusår} = 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$.<br>a) Uppskatta sannolikheten att en enskild stjärna krockar med någon stjärna under passagen.<br>b) Andromeda innehåller ungefär $1 \\cdot 10^{12}$ stjärnor. Anta att alla passerar genom Vintergatans skiva. Ungefär hur många krockar blir det?<br>c) Nämn ett skäl till att modellen kan ge för få krockar.`,
+            answer: { value: 1.1e-12, unit: '', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 1.1e-12, unit: '', tol: 0.05, etikett: 'sannolikhet' },
+                { del: 'b', value: 1, unit: 'krockar', tol: 0.15 },
+                { del: 'c' },
+            ],
+            solution: `**a)** En stjärna krockar om någon annan stjärnas medelpunkt hamnar inom en cirkel med radien $D$ (en diameter) runt den rörliga stjärnans bana. Under passagen sveper cirkeln alltså ut en cylinder:
+
+$$ V_\\text{svep} = \\pi D^2 \\cdot L $$
+
+Varje stjärna i skivan har volymen $a^3$ för sig själv. Ryms bara en liten bråkdel av en stjärna i cylindern är sannolikheten för krock antalet stjärnor man väntar sig i cylindern:
+
+$$ p = \\dfrac{\\pi D^2 \\cdot L}{a^3} $$
+
+$$
+\\left[ \\begin{array}{l}
+D = \\dfrac{1{,}4 \\cdot 10^{9}}{9{,}5 \\cdot 10^{15}}\\ \\text{ljusår} = 1{,}474 \\cdot 10^{-7}\\ \\text{ljusår} \\\\
+L = 1\\,000\\ \\text{ljusår} \\\\
+a = 4{,}0\\ \\text{ljusår}
+\\end{array} \\right]
+$$
+
+Cylinderns tvärsnittsarea:
+
+$$ \\pi D^2 = \\pi \\cdot \\left(1{,}474 \\cdot 10^{-7}\\right)^2 = 6{,}82 \\cdot 10^{-14}\\ \\text{kvadratljusår} $$
+
+$$ p = \\dfrac{6{,}82 \\cdot 10^{-14} \\cdot 1\\,000}{4{,}0^3} = \\dfrac{6{,}82 \\cdot 10^{-11}}{64} = 1{,}066 \\cdot 10^{-12} $$
+
+**Svar:** Sannolikheten är ungefär $1{,}1 \\cdot 10^{-12}$ för en enskild stjärna.
+
+**b)** Antalet krockar är antalet stjärnor gånger sannolikheten för var och en:
+
+$$ N = 1 \\cdot 10^{12} \\cdot 1{,}066 \\cdot 10^{-12} = 1{,}066 $$
+
+**Svar:** Det blir ungefär en enda krock, trots att en biljon stjärnor passerar.
+
+**c)** Några skäl till att modellen kan ge för få krockar:
+
+- Stjärnorna står mycket tätare i galaxernas centrum än i solens närhet.
+- Gravitationen böjer av stjärnornas banor mot varandra, så att de i praktiken har en större träffyta än sin diameter.
+- Galaxerna passerar genom varandra flera gånger innan de har smält ihop helt.
+- Jättestjärnor är många gånger större än solen.
+
+**Svar:** Till exempel att stjärnorna står mycket tätare i centrum än i solens närhet. Ändå blir krockarna sällsynta, eftersom avståndet mellan stjärnorna är så enormt mycket större än stjärnorna.`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar Vintergatan uppifrån. Solen ligger på avståndet $r_1 = 27\\,000\\ \\text{ljusår}$ från centrum och åker ett varv på $230$ miljoner år. Stjärnan B ligger på avståndet $r_2 = 13\\,500\\ \\text{ljusår}$ och har samma banfart som solen. Båda rör sig i cirkelbanor åt samma håll. Vid ett tillfälle står solen och B på en rät linje ut från centrum, som i figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="481" height="380" role="img" aria-label="Vintergatan sedd uppifrån. Solen och stjärnan B ligger på en rät linje ut från centrum, solen på avståndet r1 och B på avståndet r2. Båda banorna är streckade cirklar och pilar visar att båda rör sig moturs." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><defs><radialGradient id="ovn-fy251-karna" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fbe7a6"/><stop offset="1" stop-color="#e8c873"/></radialGradient></defs><circle cx="170" cy="150" r="120" fill="none" stroke="#8a6d3b" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="170" cy="150" r="60" fill="none" stroke="#8a6d3b" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="170" cy="150" r="13" fill="url(#ovn-fy251-karna)" stroke="#8a6d3b" stroke-width="1.1"/><text x="170" y="128" text-anchor="middle" font-size="14" fill="#0f1620">Centrum</text><path d="M 236 35.7 A 132 132 0 0 0 160.8 18.3" fill="none" stroke="#1c3d6b" stroke-width="1.8"/><polygon points="147.1,20 155.6,22.2 154.3,15.1" fill="#1c3d6b"/><path d="M 210.2 92.7 A 70 70 0 0 0 159 80.9" fill="none" stroke="#1c3d6b" stroke-width="1.8"/><polygon points="151.9,82.4 160.5,83.8 158.7,76.8" fill="#1c3d6b"/><circle cx="290" cy="150" r="6" fill="#f2c744" stroke="#d9832a" stroke-width="1.5"/><text x="301" y="155" text-anchor="start" font-size="14" fill="#0f1620">Solen</text><circle cx="230" cy="150" r="5" fill="#f4d9a0" stroke="#c8324a" stroke-width="1.5"/><text x="239" y="141" text-anchor="start" font-size="14" fill="#0f1620">B</text><line x1="230" y1="157" x2="230" y2="180" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="170" y1="165" x2="170" y2="210" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="178" y1="176" x2="222" y2="176" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="170,176 178,172.4 178,179.6" fill="#0f1620"/><polygon points="230,176 222,179.6 222,172.4" fill="#0f1620"/><text x="200" y="170" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">r</tspan>₂</text><line x1="290" y1="158" x2="290" y2="210" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="178" y1="206" x2="282" y2="206" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="170,206 178,202.4 178,209.6" fill="#0f1620"/><polygon points="290,206 282,209.6 282,202.4" fill="#0f1620"/><text x="236" y="225" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">r</tspan>₁</text></svg>
+a) Visa att B:s omloppstid är $T_2 = T_1 \\cdot \\dfrac{r_2}{r_1}$, och beräkna den.<br>b) Hur många fler varv än solen har B gjort under solsystemets ålder, $4{,}6$ miljarder år?<br>c) Hur långt från varandra står solen och B när B har gjort ett helt varv från läget i figuren? Ange svaret i ljusår.`,
+            answer: { value: 40500, unit: 'ljusår', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 1.15e8, unit: 'år', tol: 0.03, etikett: '$T_2$' },
+                { del: 'b', value: 20, unit: 'varv', tol: 0.05 },
+                { del: 'c', value: 40500, unit: 'ljusår', tol: 0.02 },
+            ],
+            solution: `**a)** I en cirkelbana är farten omkretsen delad med omloppstiden:
+
+$$ v = \\dfrac{2\\pi r}{T} \\quad \\Leftrightarrow \\quad T = \\dfrac{2\\pi r}{v} $$
+
+Solen och B har samma fart $v$, så kvoten mellan omloppstiderna blir
+
+$$ \\dfrac{T_2}{T_1} = \\dfrac{2\\pi r_2 / v}{2\\pi r_1 / v} = \\dfrac{r_2}{r_1} \\quad \\Leftrightarrow \\quad T_2 = T_1 \\cdot \\dfrac{r_2}{r_1} $$
+
+Det var det som skulle visas. Insättning:
+
+$$ T_2 = 230 \\cdot \\dfrac{13\\,500}{27\\,000} = 115\\ \\text{miljoner år} $$
+
+**Svar:** B:s omloppstid är ungefär $115$ miljoner år.
+
+**b)** Antalet varv är tiden delad med omloppstiden:
+
+$$ \\text{solen:} \\quad \\dfrac{4\\,600}{230} = 20\\ \\text{varv} \\qquad \\text{B:} \\quad \\dfrac{4\\,600}{115} = 40\\ \\text{varv} $$
+
+$$ 40 - 20 = 20 $$
+
+**Svar:** B har gjort ungefär 20 fler varv än solen.
+
+**c)** B har gjort ett varv efter $115$ miljoner år och står då på samma plats som i figuren. Solen har under samma tid gjort
+
+$$ \\dfrac{115}{230} = 0{,}5\\ \\text{varv} $$
+
+och står alltså på andra sidan centrum. Avståndet mellan dem är då summan av radierna:
+
+$$ r_1 + r_2 = 27\\,000 + 13\\,500 = 40\\,500\\ \\text{ljusår} $$
+
+**Svar:** Solen och B står ungefär $40\\,500\\ \\text{ljusår}$ från varandra, på var sin sida om centrum. Ett mönster som börjar som en rät linje ut från centrum vrids alltså snabbt sönder, eftersom de inre stjärnorna hinner runt fortare.`,
+        },
+        {
+            level: 3,
+            question: `Ett rymdteleskop fotograferar en liten, till synes tom fläck på himlen som är $3{,}0$ bågminuter gånger $3{,}0$ bågminuter, där en bågminut är en sextiondels grad. På bilden räknar astronomerna $5\\,500$ galaxer.<br>a) Tänk dig himlen som en sfär med radien $R$ runt observatören. En vinkel på $1^\\circ$ motsvarar då båglängden $R \\cdot \\dfrac{\\pi}{180}$ på sfären. Visa att hela himlen har arean $\\dfrac{4 \\cdot 180^2}{\\pi} \\approx 41\\,000$ kvadratgrader.<br>b) Uppskatta antalet galaxer på hela himlen.<br>c) Vilket antagande bygger uppskattningen på? Ange också ett skäl till att det verkliga antalet galaxer i det observerbara universum är större än uppskattningen.`,
+            answer: { value: 9.1e10, unit: 'galaxer', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 9.1e10, unit: 'galaxer', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Sfärens area är
+
+$$ A = 4\\pi R^2 $$
+
+En kvadratgrad är en liten ruta som är $1^\\circ$ bred och $1^\\circ$ hög. På sfären är rutan $R \\cdot \\dfrac{\\pi}{180}$ bred och lika hög, så dess area är
+
+$$ A_1 = \\left(R \\cdot \\dfrac{\\pi}{180}\\right)^2 = \\dfrac{R^2 \\cdot \\pi^2}{180^2} $$
+
+Antalet kvadratgrader på hela himlen är sfärens area delad med en kvadratgrads area:
+
+$$ \\dfrac{A}{A_1} = \\dfrac{4\\pi R^2}{R^2 \\cdot \\pi^2 / 180^2} = \\dfrac{4 \\cdot 180^2}{\\pi} = 41\\,253 $$
+
+Radien $R$ förkortas bort, så resultatet gäller hur stor sfären än tänks vara. Det var det som skulle visas.
+
+**b)** En kvadratgrad är $60 \\cdot 60 = 3\\,600$ kvadratbågminuter. Hela himlens area i kvadratbågminuter är därför
+
+$$ 41\\,253 \\cdot 3\\,600 = 1{,}485 \\cdot 10^{8}\\ \\text{kvadratbågminuter} $$
+
+Fläckens area är
+
+$$ 3{,}0 \\cdot 3{,}0 = 9{,}0\\ \\text{kvadratbågminuter} $$
+
+Antalet lika stora fläckar på hela himlen:
+
+$$ \\dfrac{1{,}485 \\cdot 10^{8}}{9{,}0} = 1{,}650 \\cdot 10^{7} $$
+
+Om varje fläck innehåller lika många galaxer:
+
+$$ 1{,}650 \\cdot 10^{7} \\cdot 5\\,500 = 9{,}08 \\cdot 10^{10} $$
+
+**Svar:** Det finns ungefär $9{,}1 \\cdot 10^{10}$ galaxer på hela himlen, alltså omkring 90 miljarder.
+
+**c)** Uppskattningen bygger på att universum ser **likadant ut åt alla håll**, så att den lilla fläcken är ett representativt stickprov av hela himlen.
+
+Det verkliga antalet är större, eftersom teleskopet bara ser galaxer som är tillräckligt ljusstarka. Små och avlägsna galaxer är för ljussvaga för att synas, och åt det håll där Vintergatans skiva ligger skymmer stoft och stjärnor det mesta bakom.
+
+**Svar:** Antagandet är att universum ser likadant ut åt alla håll. Det verkliga antalet är större, eftersom de ljussvagaste galaxerna inte syns på bilden.`,
+        },
+        {
+            level: 3,
+            question: `Astronomer mäter hur fort gas och stjärnor rör sig runt Vintergatans centrum. På avståndet $r_1 = 27\\,000\\ \\text{ljusår}$, där solen ligger, är banfarten $220\\ \\mathrm{km/s}$. Gasmoln på det dubbla avståndet, $r_2 = 54\\,000\\ \\text{ljusår}$, har nästan samma banfart, $220\\ \\mathrm{km/s}$. Anta att banorna är cirklar och att massan innanför en bana drar i den som om den var samlad i centrum, medan massan utanför inte påverkar. Räkna med $G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{Nm^2/kg^2}$, $1\\ \\text{ljusår} = 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$ och att solens massa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.<br>a) Visa att massan innanför en bana med radien $r$ och banfarten $v$ är $M = \\dfrac{v^2 \\cdot r}{G}$.<br>b) Beräkna massan innanför solens bana. Ange svaret i solmassor.<br>c) Hur stor massa ligger mellan $r_1$ och $r_2$? De flesta av Vintergatans stjärnor ligger närmare centrum än solen. Vad tyder resultatet på?`,
+            answer: { value: 9.4e10, unit: 'solmassor', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 9.4e10, unit: 'solmassor', tol: 0.03 },
+                { del: 'c', value: 9.4e10, unit: 'solmassor', tol: 0.03 },
+            ],
+            solution: `**a)** En stjärna med massan $m$ i en cirkelbana behöver en centripetalkraft riktad mot centrum. Den enda kraft som drar den mot centrum är gravitationen från massan $M$ innanför banan, så gravitationskraften är centripetalkraften:
+
+$$ F_G = F_C $$
+
+$$ G \\cdot \\dfrac{M \\cdot m}{r^2} = \\dfrac{m \\cdot v^2}{r} $$
+
+Stjärnans massa $m$ förkortas bort. Multiplicera båda led med $r^2$ och dividera med $G$:
+
+$$ M = \\dfrac{v^2 \\cdot r}{G} $$
+
+Det var det som skulle visas. Stjärnans egen massa spelar alltså ingen roll, och därför går massan innanför banan att väga med bara fart och radie.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+v = 220\\ \\mathrm{km/s} = 2{,}2 \\cdot 10^{5}\\ \\mathrm{m/s} \\\\
+r_1 = 27\\,000 \\cdot 9{,}5 \\cdot 10^{15}\\ \\mathrm{m} = 2{,}565 \\cdot 10^{20}\\ \\mathrm{m} \\\\
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{Nm^2/kg^2}
+\\end{array} \\right]
+$$
+
+$$ M_1 = \\dfrac{\\left(2{,}2 \\cdot 10^{5}\\right)^2 \\cdot 2{,}565 \\cdot 10^{20}}{6{,}67 \\cdot 10^{-11}} = 1{,}861 \\cdot 10^{41}\\ \\mathrm{kg} $$
+
+Omvandla till solmassor:
+
+$$ \\dfrac{1{,}861 \\cdot 10^{41}}{1{,}99 \\cdot 10^{30}} = 9{,}35 \\cdot 10^{10} $$
+
+**Svar:** Massan innanför solens bana är ungefär $9{,}4 \\cdot 10^{10}$ solmassor, alltså nästan hundra miljarder solmassor.
+
+**c)** Banfarten är densamma, så enligt a) är massan innanför banan proportionell mot radien. Dubbla radien ger dubbla massan:
+
+$$ M_2 = \\dfrac{v^2 \\cdot r_2}{G} = \\dfrac{v^2 \\cdot 2r_1}{G} = 2M_1 $$
+
+Massan mellan de två banorna är skillnaden:
+
+$$ M_2 - M_1 = 2M_1 - M_1 = M_1 \\approx 9{,}4 \\cdot 10^{10}\\ \\text{solmassor} $$
+
+Mellan $r_1$ och $r_2$ finns alltså lika mycket massa som i hela galaxen innanför solens bana, fast de flesta stjärnorna ligger innanför $r_1$. Stjärnorna utanför solens bana räcker inte till för en så stor massa.
+
+**Svar:** Mellan $r_1$ och $r_2$ ligger ungefär $9{,}4 \\cdot 10^{10}$ solmassor. Det tyder på att galaxen innehåller mycket massa som inte lyser, utöver stjärnorna. Astronomerna kallar den mörk materia.`,
+        },
+    ],
+    'fy2-5.2': [
+        {
+            level: 1,
+            question: `En stjärna har parallaxvinkeln $p = 0{,}25''$. Hur långt bort ligger stjärnan? Ange svaret i parsec.`,
+            solution: `Parallaxmetoden ger avståndet direkt i parsec när parallaxen anges i bågsekunder:
+
+$$r = \\frac{1}{p}$$
+
+$$\\left[ \\begin{array}{l} p = 0{,}25'' \\end{array} \\right]$$
+
+$$r = \\frac{1}{0{,}25} = 4{,}0\\ \\mathrm{pc}$$
+
+**Svar:** Stjärnan ligger $4{,}0\\ \\mathrm{pc}$ bort.`,
+            answer: { value: 4.0, unit: 'pc', tol: 0.02 },
+        },
+        {
+            level: 1,
+            question: `En stjärna ligger på avståndet $8{,}0\\ \\mathrm{pc}$ från oss. Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår och att 1 ljusår $\\approx 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$.<br>a) Hur många ljusår är det till stjärnan?<br>b) Hur många meter är det till stjärnan?`,
+            solution: `**a)** En parsec är ungefär 3,26 ljusår:
+
+$$r = 8{,}0 \\cdot 3{,}26 = 26{,}08\\ \\text{ljusår} \\approx 26\\ \\text{ljusår}$$
+
+**Svar:** Cirka 26 ljusår.
+
+**b)** Varje ljusår är $9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$. Vi räknar med det oavrundade värdet från a):
+
+$$r = 26{,}08 \\cdot 9{,}5 \\cdot 10^{15} = 2{,}4776 \\cdot 10^{17}\\ \\mathrm{m} \\approx 2{,}5 \\cdot 10^{17}\\ \\mathrm{m}$$
+
+**Svar:** Cirka $2{,}5 \\cdot 10^{17}\\ \\mathrm{m}$.`,
+            answer: { value: 2.5e17, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 26, unit: 'ljusår', tol: 0.03 },
+                { del: 'b', value: 2.5e17, unit: 'm', tol: 0.03 },
+            ],
+        },
+        {
+            level: 1,
+            question: `Tabellen visar uppmätta parallaxer för fyra ljusstarka stjärnor. Vilken av stjärnorna ligger längst bort från oss?
+
+| Stjärna | Parallax |
+| --- | --- |
+| Sirius | $0{,}379''$ |
+| Vega | $0{,}130''$ |
+| Altair | $0{,}195''$ |
+| Arcturus | $0{,}0887''$ |`,
+            choices: ['Sirius', 'Vega', 'Altair', 'Arcturus'],
+            correct: 3,
+            solution: `Avståndet är $r = \\dfrac{1}{p}$, så **ju mindre parallax, desto större avstånd**. En avlägsen stjärna flyttar sig nästan ingenting mot bakgrunden när jorden byter sida om solen.
+
+Arcturus har den minsta parallaxen, $0{,}0887''$, och ligger därför längst bort:
+
+$$r = \\frac{1}{0{,}0887} \\approx 11{,}3\\ \\mathrm{pc}$$
+
+Sirius har den största parallaxen och ligger närmast av de fyra.
+
+**Svar:** Arcturus`,
+        },
+        {
+            level: 1,
+            question: `En vinkel är $0{,}0025^{\\circ}$. Hur många bågsekunder är det?`,
+            solution: `En grad är 60 bågminuter, och varje bågminut är 60 bågsekunder:
+
+$$1^{\\circ} = 60' = 60 \\cdot 60'' = 3\\,600''$$
+
+Alltså multiplicerar vi antalet grader med 3 600:
+
+$$0{,}0025 \\cdot 3\\,600 = 9{,}0''$$
+
+**Svar:** Vinkeln är $9{,}0''$ (bågsekunder).`,
+            answer: { value: 9.0, unit: 'bågsekunder', tol: 0.02 },
+        },
+        {
+            level: 1,
+            question: `En stjärna ligger 50 ljusår från oss. Hur stor parallaxvinkel kommer en astronom att mäta upp? Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår, och ange svaret i bågsekunder.`,
+            solution: `Formeln $r = \\dfrac{1}{p}$ kräver avståndet i parsec. Först räknar vi om:
+
+$$r = \\frac{50}{3{,}26} = 15{,}337\\ldots\\ \\mathrm{pc}$$
+
+Sedan löser vi ut parallaxen:
+
+$$r = \\frac{1}{p} \\quad \\Longleftrightarrow \\quad p = \\frac{1}{r}$$
+
+$$p = \\frac{1}{15{,}337} = 0{,}0652'' \\approx 0{,}065''$$
+
+**Svar:** Parallaxvinkeln blir cirka $0{,}065''$.`,
+            answer: { value: 0.065, unit: 'bågsekunder', tol: 0.03 },
+        },
+        {
+            level: 1,
+            question: `Planeten Jupiter går i en bana med radien $5{,}2\\ \\mathrm{AU}$ runt solen. Räkna med att $1\\ \\mathrm{AU} = 1{,}50 \\cdot 10^{11}\\ \\mathrm{m}$ och att ljusets fart är $c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}$.<br>a) Hur stor är banradien i meter?<br>b) Hur lång tid tar det för solljuset att nå Jupiter? Ange svaret i minuter.`,
+            solution: `**a)** Vi multiplicerar antalet AU med längden av en AU:
+
+$$r = 5{,}2 \\cdot 1{,}50 \\cdot 10^{11} = 7{,}8 \\cdot 10^{11}\\ \\mathrm{m}$$
+
+**Svar:** Cirka $7{,}8 \\cdot 10^{11}\\ \\mathrm{m}$.
+
+**b)** Ljuset rör sig med konstant fart, så tiden är sträckan delad med farten:
+
+$$t = \\frac{r}{c}$$
+
+$$t = \\frac{7{,}8 \\cdot 10^{11}}{3{,}00 \\cdot 10^{8}} = 2\\,600\\ \\mathrm{s}$$
+
+$$t = \\frac{2\\,600}{60} = 43{,}3\\ \\mathrm{min} \\approx 43\\ \\mathrm{min}$$
+
+**Svar:** Det tar cirka 43 minuter.`,
+            answer: { value: 43, unit: 'min', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 7.8e11, unit: 'm', tol: 0.02 },
+                { del: 'b', value: 43, unit: 'min', tol: 0.03 },
+            ],
+        },
+        {
+            level: 1,
+            question: `Astronomer anger ofta stjärnors avstånd i parsec. Vad är en parsec?`,
+            choices: [
+                'Det avstånd där 1 AU ses under vinkeln 1 bågsekund',
+                'Den sträcka ljuset hinner på ett år',
+                'Jordens medelavstånd till solen',
+                'Den tid det tar för jorden att gå halva varvet runt solen',
+            ],
+            correct: 0,
+            solution: `En parsec är ett **avstånd**: det avstånd där jordbanans radie, 1 AU, ses under vinkeln 1 bågsekund. Namnet kommer av **par**allax och **sec**und. Det är därför formeln $r = \\dfrac{1}{p}$ ger avståndet i parsec när parallaxen anges i bågsekunder.
+
+Sträckan ljuset hinner på ett år är ett ljusår, och jordens medelavstånd till solen är en astronomisk enhet. En parsec är ingen tid.
+
+**Svar:** Det avstånd där 1 AU ses under vinkeln 1 bågsekund`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar två fotografier av samma del av himlen, tagna i januari och i juli och inlagda i samma bild. De avlägsna bakgrundsstjärnorna (grå) ligger still, medan en närbelägen stjärna (orange) har flyttat sig. Skalan under bilden visar vinkelavstånd på himlen.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 232" width="664" height="335" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="20" y="16" width="420" height="132" rx="4" fill="#f7f4ec" stroke="#0f1620" stroke-width="1.2"/><polygon points="48,123 49.1,126.9 53,128 49.1,129.1 48,133 46.9,129.1 43,128 46.9,126.9" fill="#9aa0a6"/><polygon points="150,35 151.1,38.9 155,40 151.1,41.1 150,45 148.9,41.1 145,40 148.9,38.9" fill="#9aa0a6"/><polygon points="205,119 206.1,122.9 210,124 206.1,125.1 205,129 203.9,125.1 200,124 203.9,122.9" fill="#9aa0a6"/><polygon points="255,47 256.1,50.9 260,52 256.1,53.1 255,57 253.9,53.1 250,52 253.9,50.9" fill="#9aa0a6"/><polygon points="300,129 301.1,132.9 305,134 301.1,135.1 300,139 298.9,135.1 295,134 298.9,132.9" fill="#9aa0a6"/><polygon points="408,37 409.1,40.9 413,42 409.1,43.1 408,47 406.9,43.1 403,42 406.9,40.9" fill="#9aa0a6"/><polygon points="418,107 419.1,110.9 423,112 419.1,113.1 418,117 416.9,113.1 413,112 416.9,110.9" fill="#9aa0a6"/><polygon points="228,87 229.1,90.9 233,92 229.1,93.1 228,97 226.9,93.1 223,92 226.9,90.9" fill="#9aa0a6"/><polygon points="70,41 71.1,44.9 75,46 71.1,47.1 70,51 68.9,47.1 65,46 68.9,44.9" fill="#9aa0a6"/><polygon points="97,89 98.8,96.2 106,98 98.8,99.8 97,107 95.2,99.8 88,98 95.2,96.2" fill="#d9832a"/><polygon points="349,89 350.8,96.2 358,98 350.8,99.8 349,107 347.2,99.8 340,98 347.2,96.2" fill="#d9832a"/><text x="97" y="80" font-size="13" fill="#0f1620" text-anchor="middle">Januari</text><text x="349" y="80" font-size="13" fill="#0f1620" text-anchor="middle">Juli</text><line x1="97" y1="110" x2="97" y2="180" stroke="#6b675e" stroke-width="1" stroke-dasharray="3 3"/><line x1="349" y1="110" x2="349" y2="180" stroke="#6b675e" stroke-width="1" stroke-dasharray="3 3"/><line x1="55" y1="182" x2="405" y2="182" stroke="#0f1620" stroke-width="1.4"/><line x1="55" y1="182" x2="55" y2="191" stroke="#0f1620" stroke-width="1.3"/><text x="55" y="206" font-size="13" fill="#0f1620" text-anchor="middle">0</text><line x1="69" y1="182" x2="69" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="83" y1="182" x2="83" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="97" y1="182" x2="97" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="111" y1="182" x2="111" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="125" y1="182" x2="125" y2="191" stroke="#0f1620" stroke-width="1.3"/><text x="125" y="206" font-size="13" fill="#0f1620" text-anchor="middle">0,1″</text><line x1="139" y1="182" x2="139" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="153" y1="182" x2="153" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="167" y1="182" x2="167" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="181" y1="182" x2="181" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="195" y1="182" x2="195" y2="191" stroke="#0f1620" stroke-width="1.3"/><text x="195" y="206" font-size="13" fill="#0f1620" text-anchor="middle">0,2″</text><line x1="209" y1="182" x2="209" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="223" y1="182" x2="223" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="237" y1="182" x2="237" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="251" y1="182" x2="251" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="265" y1="182" x2="265" y2="191" stroke="#0f1620" stroke-width="1.3"/><text x="265" y="206" font-size="13" fill="#0f1620" text-anchor="middle">0,3″</text><line x1="279" y1="182" x2="279" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="293" y1="182" x2="293" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="307" y1="182" x2="307" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="321" y1="182" x2="321" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="335" y1="182" x2="335" y2="191" stroke="#0f1620" stroke-width="1.3"/><text x="335" y="206" font-size="13" fill="#0f1620" text-anchor="middle">0,4″</text><line x1="349" y1="182" x2="349" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="363" y1="182" x2="363" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="377" y1="182" x2="377" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="391" y1="182" x2="391" y2="187" stroke="#0f1620" stroke-width="0.9"/><line x1="405" y1="182" x2="405" y2="191" stroke="#0f1620" stroke-width="1.3"/><text x="405" y="206" font-size="13" fill="#0f1620" text-anchor="middle">0,5″</text></svg>
+
+a) Bestäm stjärnans parallaxvinkel.<br>b) Bestäm avståndet till stjärnan i ljusår. Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår.`,
+            solution: `**a)** På skalan står stjärnan vid $0{,}06''$ i januari och vid $0{,}42''$ i juli. Den skenbara förskjutningen är:
+
+$$0{,}42 - 0{,}06 = 0{,}36''$$
+
+Mellan januari och juli har jorden flyttat sig till motsatt sida av solen, en bas på 2 AU. Parallaxvinkeln är **halva** förskjutningen, eftersom den hör till basen 1 AU:
+
+$$p = \\frac{0{,}36}{2} = 0{,}18''$$
+
+**Svar:** Parallaxvinkeln är $0{,}18''$.
+
+**b)** Parallaxmetoden ger avståndet i parsec:
+
+$$r = \\frac{1}{p} = \\frac{1}{0{,}18} = 5{,}556\\ \\mathrm{pc}$$
+
+Omräknat till ljusår:
+
+$$r = 5{,}556 \\cdot 3{,}26 = 18{,}11\\ \\text{ljusår} \\approx 18\\ \\text{ljusår}$$
+
+Hade vi glömt att halvera förskjutningen hade vi fått halva avståndet, cirka 9 ljusår.
+
+**Svar:** Stjärnan ligger cirka 18 ljusår bort.`,
+            answer: { value: 18, unit: 'ljusår', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 0.18, unit: 'bågsekunder', tol: 0.05 },
+                { del: 'b', value: 18, unit: 'ljusår', tol: 0.05 },
+            ],
+        },
+        {
+            level: 2,
+            question: `En stjärna ligger $4{,}6 \\cdot 10^{17}\\ \\mathrm{m}$ från oss. Hur stor parallax har stjärnan? Räkna med att 1 ljusår $\\approx 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$ och att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår, och ange svaret i bågsekunder.`,
+            solution: `Formeln $r = \\dfrac{1}{p}$ gäller med avståndet i parsec, så avståndet måste först räknas om från meter.
+
+Först till ljusår:
+
+$$r = \\frac{4{,}6 \\cdot 10^{17}}{9{,}5 \\cdot 10^{15}} = 48{,}42\\ \\text{ljusår}$$
+
+Sedan till parsec:
+
+$$r = \\frac{48{,}42}{3{,}26} = 14{,}85\\ \\mathrm{pc}$$
+
+Parallaxen fås när formeln löses ut:
+
+$$r = \\frac{1}{p} \\quad \\Longleftrightarrow \\quad p = \\frac{1}{r}$$
+
+$$p = \\frac{1}{14{,}85} = 0{,}0673'' \\approx 0{,}067''$$
+
+**Svar:** Parallaxen är cirka $0{,}067''$.`,
+            answer: { value: 0.067, unit: 'bågsekunder', tol: 0.03 },
+        },
+        {
+            level: 2,
+            question: `Två stjärnor syns nära varandra på himlen. Stjärna A har parallaxen $0{,}12''$ och stjärna B har parallaxen $0{,}030''$. Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår.<br>a) Hur många gånger längre bort ligger stjärna B än stjärna A?<br>b) Hur många ljusår längre bort ligger stjärna B än stjärna A?`,
+            solution: `**a)** Avståndet är omvänt proportionellt mot parallaxen, $r = \\dfrac{1}{p}$. Kvoten mellan avstånden blir därför den omvända kvoten mellan parallaxerna:
+
+$$\\frac{r_\\mathrm{B}}{r_\\mathrm{A}} = \\frac{p_\\mathrm{A}}{p_\\mathrm{B}} = \\frac{0{,}12}{0{,}030} = 4{,}0$$
+
+**Svar:** Stjärna B ligger 4,0 gånger längre bort.
+
+**b)** Vi räknar ut båda avstånden i parsec:
+
+$$r_\\mathrm{A} = \\frac{1}{0{,}12} = 8{,}333\\ \\mathrm{pc}$$
+
+$$r_\\mathrm{B} = \\frac{1}{0{,}030} = 33{,}333\\ \\mathrm{pc}$$
+
+Skillnaden:
+
+$$r_\\mathrm{B} - r_\\mathrm{A} = 33{,}333 - 8{,}333 = 25{,}0\\ \\mathrm{pc}$$
+
+Omräknat till ljusår:
+
+$$25{,}0 \\cdot 3{,}26 = 81{,}5\\ \\text{ljusår} \\approx 82\\ \\text{ljusår}$$
+
+Att stjärnorna syns nära varandra på himlen betyder alltså inte att de ligger nära varandra i rymden.
+
+**Svar:** Stjärna B ligger cirka 82 ljusår längre bort.`,
+            answer: { value: 82, unit: 'ljusår', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 4.0, unit: 'gånger', tol: 0.02 },
+                { del: 'b', value: 82, unit: 'ljusår', tol: 0.03 },
+            ],
+        },
+        {
+            level: 2,
+            question: `En astronom mäter år 2026 parallaxen $0{,}0625''$ för en stjärna. Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår.<br>a) Hur många år har ljuset som astronomen ser varit på väg?<br>b) Ungefär vilket år lämnade ljuset stjärnan?`,
+            solution: `**a)** Avståndet i parsec:
+
+$$r = \\frac{1}{p} = \\frac{1}{0{,}0625} = 16{,}0\\ \\mathrm{pc}$$
+
+Omräknat till ljusår:
+
+$$r = 16{,}0 \\cdot 3{,}26 = 52{,}16\\ \\text{ljusår}$$
+
+Ett ljusår är den sträcka ljuset hinner på ett år. Ljuset har alltså varit på väg i lika många år som avståndet är i ljusår, cirka 52 år.
+
+**Svar:** Ljuset har varit på väg i cirka 52 år.
+
+**b)** Ljuset lämnade stjärnan 52 år före 2026:
+
+$$2026 - 52 = 1974$$
+
+Astronomen ser alltså stjärnan som den såg ut i mitten av 1970-talet.
+
+**Svar:** Omkring år 1974.`,
+            answer: { value: 1974, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 52, unit: 'år', tol: 0.03 },
+                { del: 'b', value: 1974, unit: '', tol: 0.001, etikett: 'år' },
+            ],
+        },
+        {
+            level: 2,
+            question: `Rymdteleskopet Gaia anger parallaxer i millibågsekunder (mas), där $1\\ \\mathrm{mas} = 0{,}001''$. För en stjärna i stjärnbilden Svanen anger Gaia parallaxen $2{,}5\\ \\mathrm{mas}$. Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår.<br>a) Bestäm avståndet till stjärnan i parsec.<br>b) Bestäm avståndet i ljusår.`,
+            solution: `**a)** Formeln $r = \\dfrac{1}{p}$ kräver parallaxen i bågsekunder:
+
+$$p = 2{,}5\\ \\mathrm{mas} = 2{,}5 \\cdot 0{,}001'' = 0{,}0025''$$
+
+$$r = \\frac{1}{0{,}0025} = 400\\ \\mathrm{pc}$$
+
+**Svar:** Cirka 400 pc.
+
+**b)** Omräknat till ljusår:
+
+$$r = 400 \\cdot 3{,}26 = 1\\,304\\ \\text{ljusår} \\approx 1{,}3 \\cdot 10^{3}\\ \\text{ljusår}$$
+
+Det är långt bortom de cirka 100 ljusår som parallaxmätningar från jordytan räcker till. Därför krävs ett teleskop ovanför atmosfären.
+
+**Svar:** Cirka $1{,}3 \\cdot 10^{3}$ ljusår.`,
+            answer: { value: 1300, unit: 'ljusår', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 400, unit: 'pc', tol: 0.02 },
+                { del: 'b', value: 1300, unit: 'ljusår', tol: 0.03 },
+            ],
+        },
+        {
+            level: 2,
+            question: `En stjärnas parallax mäts till $(0{,}020 \\pm 0{,}002)''$, alltså någonstans mellan $0{,}018''$ och $0{,}022''$. Mellan vilka avstånd ligger stjärnan? Ange det minsta och det största möjliga avståndet i parsec.`,
+            solution: `Avståndet är $r = \\dfrac{1}{p}$. Den **största** parallaxen ger det **minsta** avståndet, och tvärtom.
+
+Minsta avstånd:
+
+$$r_\\mathrm{min} = \\frac{1}{0{,}022} = 45{,}45\\ \\mathrm{pc} \\approx 45\\ \\mathrm{pc}$$
+
+Största avstånd:
+
+$$r_\\mathrm{max} = \\frac{1}{0{,}018} = 55{,}56\\ \\mathrm{pc} \\approx 56\\ \\mathrm{pc}$$
+
+Mätvärdet $0{,}020''$ ger $r = \\dfrac{1}{0{,}020} = 50\\ \\mathrm{pc}$. Intervallet är inte symmetriskt kring 50 pc: det sträcker sig längre utåt än inåt, eftersom $\\dfrac{1}{p}$ växer allt snabbare ju mindre $p$ blir. En osäkerhet på 10 % i parallaxen ger alltså ungefär 10 % osäkerhet i avståndet.
+
+**Svar:** Stjärnan ligger mellan cirka 45 pc och 56 pc bort.`,
+            answer: { value: 56, unit: 'pc', tol: 0.03 },
+            delsvar: [
+                { value: 45, unit: 'pc', tol: 0.03, etikett: 'minsta avstånd' },
+                { value: 56, unit: 'pc', tol: 0.03, etikett: 'största avstånd' },
+            ],
+        },
+        {
+            level: 2,
+            question: `Tänk dig att jorden gick i en bana med radien 2 AU i stället för 1 AU runt solen. Hur skulle då parallaxvinkeln till en viss stjärna bli, jämfört med i dag?`,
+            choices: [
+                'Hälften så stor',
+                'Lika stor',
+                'Dubbelt så stor',
+                'Fyra gånger så stor',
+            ],
+            correct: 2,
+            solution: `För små vinklar är parallaxen ungefär basen delad med avståndet:
+
+$$p \\approx \\frac{\\text{banradien}}{r}$$
+
+Stjärnans avstånd *r* är detsamma, men basen blir dubbelt så lång. Då blir vinkeln också dubbelt så stor. Tänk på fingret framför ögonen: med ögonen längre isär hoppar fingret mer.
+
+Det skulle göra metoden bättre, eftersom större vinklar är lättare att mäta. Formeln $r = \\dfrac{1}{p}$ skulle däremot inte gälla längre, eftersom en parsec är definierad med basen 1 AU.
+
+**Svar:** Dubbelt så stor`,
+        },
+        {
+            level: 3,
+            question: `Formeln $r = \\dfrac{1}{p}$ bygger på att parallaxvinkeln är mycket liten.<br>a) Utgå från den rätvinkliga triangeln med basen 1 AU och visa att avståndet till en stjärna, mätt i AU, är ungefär $r = \\dfrac{206\\,265}{p}$ när parallaxen *p* anges i bågsekunder. Använd att $\\tan p \\approx p$ när *p* är en liten vinkel uttryckt i radianer.<br>b) Hur många AU är en parsec?<br>c) Visa att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår. Räkna med att $1\\ \\mathrm{AU} = 1{,}50 \\cdot 10^{11}\\ \\mathrm{m}$ och att 1 ljusår $\\approx 9{,}5 \\cdot 10^{15}\\ \\mathrm{m}$.`,
+            solution: `**a)** I triangeln med solen, jorden och stjärnan är basen 1 AU motstående katet till vinkeln *p*, och avståndet *r* är närliggande katet:
+
+$$\\tan p = \\frac{1\\ \\mathrm{AU}}{r}$$
+
+För en liten vinkel i radianer gäller $\\tan p \\approx p$, så
+
+$$p_\\mathrm{rad} \\approx \\frac{1\\ \\mathrm{AU}}{r} \\quad \\Longleftrightarrow \\quad r \\approx \\frac{1\\ \\mathrm{AU}}{p_\\mathrm{rad}}$$
+
+Ett helt varv är $360^{\\circ} = 2\\pi$ radianer, och $1^{\\circ} = 3\\,600''$. En bågsekund är alltså
+
+$$1'' = \\frac{2\\pi}{360 \\cdot 3\\,600}\\ \\mathrm{rad} = \\frac{1}{206\\,265}\\ \\mathrm{rad}$$
+
+En parallax på *p* bågsekunder är därför $p_\\mathrm{rad} = \\dfrac{p}{206\\,265}$. Insättning i $r \\approx \\dfrac{1\\ \\mathrm{AU}}{p_\\mathrm{rad}}$ ger
+
+$$r \\approx \\frac{206\\,265}{p}\\ \\mathrm{AU}$$
+
+vilket skulle visas.
+
+**b)** En parsec är avståndet där $p = 1''$:
+
+$$r = \\frac{206\\,265}{1} = 206\\,265\\ \\mathrm{AU} \\approx 2{,}06 \\cdot 10^{5}\\ \\mathrm{AU}$$
+
+Det är just denna faktor som gör att $r = \\dfrac{1}{p}$ blir så enkel: med parsec som längdenhet försvinner talet 206 265.
+
+**Svar:** En parsec är cirka $2{,}06 \\cdot 10^{5}\\ \\mathrm{AU}$.
+
+**c)** Vi omvandlar 206 265 AU till meter och sedan till ljusår:
+
+$$1\\ \\mathrm{pc} = 206\\,265 \\cdot 1{,}50 \\cdot 10^{11} = 3{,}094 \\cdot 10^{16}\\ \\mathrm{m}$$
+
+$$\\frac{3{,}094 \\cdot 10^{16}}{9{,}5 \\cdot 10^{15}} = 3{,}257 \\approx 3{,}26\\ \\text{ljusår}$$
+
+vilket skulle visas.`,
+            answer: { value: 206265, unit: 'AU', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 206265, unit: 'AU', tol: 0.02 },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 3,
+            question: `När jorden går runt solen ser en närbelägen stjärna ut att röra sig i en liten sluten bana mot bakgrundsstjärnorna, ett varv per år.<br>a) Beskriv hur den skenbara banan ser ut för en stjärna som ligger rakt ovanför jordbanans plan, och för en stjärna som ligger i jordbanans plan. Motivera.<br>b) En stjärna nära rakt ovanför jordbanans plan ser ut att röra sig i en cirkel med diametern $0{,}62''$. Hur långt bort ligger stjärnan? Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår, och ange svaret i ljusår.`,
+            solution: `**a)** Stjärnans skenbara bana är en avbild av jordens egen bana, sedd från stjärnan. Det jorden gör under året syns som en spegelvänd rörelse hos stjärnan på himlen.
+
+- **Rakt ovanför banplanet** ser stjärnan jordbanan rakt uppifrån, som en cirkel. Stjärnan ser därför ut att gå runt i en **cirkel**. Avståndet mellan jorden och solen är hela tiden 1 AU vinkelrätt mot siktlinjen, så cirkelns vinkelradie är parallaxvinkeln *p*.
+- **I banplanet** ser stjärnan jordbanan från kanten, som ett rakt streck. Stjärnan ser då ut att gå **fram och tillbaka längs ett streck**, med störst utslag åt var sitt håll med ett halvårs mellanrum. Streckets halva längd är *p*.
+- Mellan de två lägena blir banan en **ellips**, som blir plattare ju närmare banplanet stjärnan ligger.
+
+**b)** Cirkelns radie är parallaxvinkeln, alltså halva diametern:
+
+$$p = \\frac{0{,}62}{2} = 0{,}31''$$
+
+$$r = \\frac{1}{p} = \\frac{1}{0{,}31} = 3{,}226\\ \\mathrm{pc}$$
+
+$$r = 3{,}226 \\cdot 3{,}26 = 10{,}52\\ \\text{ljusår} \\approx 11\\ \\text{ljusår}$$
+
+Rimlighet: parallaxen är mindre än Proxima Centauris, så stjärnan ska ligga längre bort än 4,2 ljusår, vilket den gör.
+
+**Svar:** Stjärnan ligger cirka 11 ljusår bort.`,
+            answer: { value: 11, unit: 'ljusår', tol: 0.05 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 11, unit: 'ljusår', tol: 0.05 },
+            ],
+        },
+        {
+            level: 3,
+            question: `En rymdsond befinner sig långt ute i solsystemet. Vid ett tillfälle fotograferar sonden och ett teleskop på jorden samma närbelägna stjärna samtidigt. Avståndet mellan jorden och sonden är då $46\\ \\mathrm{AU}$, och stjärnan ligger nästan vinkelrätt mot linjen mellan dem. Stjärnan ligger $2{,}5\\ \\mathrm{pc}$ bort. Figuren är inte skalenlig.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 290" width="545" height="367" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="50" y1="210" x2="380" y2="210" stroke="#6b675e" stroke-width="1" stroke-dasharray="4 4"/><line x1="100" y1="210" x2="240" y2="40" stroke="#0f1620" stroke-width="1.3"/><line x1="380" y1="210" x2="240" y2="40" stroke="#0f1620" stroke-width="1.3"/><path d="M 266.7 72.4 A 42 42 0 0 1 213.3 72.4" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="240" y="104" font-size="15" fill="#0f1620" text-anchor="middle" font-style="italic">α</text><polygon points="240,29 242.1,37.9 251,40 242.1,42.1 240,51 237.9,42.1 229,40 237.9,37.9" fill="#d9832a"/><text x="256" y="45" font-size="13" fill="#0f1620" text-anchor="start">Stjärnan</text><circle cx="50" cy="210" r="8" fill="#f2c744" stroke="#d9832a" stroke-width="1.4"/><circle cx="100" cy="210" r="5.5" fill="#2e7fc2" stroke="#1f5a8f" stroke-width="1.2"/><rect x="373" y="204" width="14" height="12" fill="#c9ced4" stroke="#0f1620" stroke-width="1.1"/><path d="M 371 196 Q 380 188 389 196 Z" fill="#e8e4da" stroke="#0f1620" stroke-width="1.1"/><line x1="380" y1="204" x2="380" y2="193" stroke="#0f1620" stroke-width="1.1"/><line x1="387" y1="210" x2="395" y2="210" stroke="#0f1620" stroke-width="1.1"/><rect x="395" y="206" width="16" height="8" fill="#3d5a80" stroke="#0f1620" stroke-width="1"/><text x="50" y="236" font-size="13" fill="#0f1620" text-anchor="middle">Solen</text><text x="106" y="236" font-size="13" fill="#0f1620" text-anchor="middle">Jorden</text><text x="388" y="236" font-size="13" fill="#0f1620" text-anchor="middle">Rymdsonden</text><line x1="107" y1="260" x2="373" y2="260" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="107,256.8 100,260 107,263.2" fill="#0f1620"/><polygon points="373,263.2 380,260 373,256.8" fill="#0f1620"/><text x="240" y="280" font-size="13" fill="#0f1620" text-anchor="middle">46 AU</text></svg>
+
+a) Visa att vinkeln α mellan de två siktlinjerna, mätt i bågsekunder, är ungefär $\\alpha = \\dfrac{b}{r}$, där *b* är avståndet mellan jorden och sonden i AU och *r* är stjärnans avstånd i parsec.<br>b) Bestäm vinkeln α.<br>c) Ge två fördelar med att mäta på det här sättet i stället för med jordens årliga parallax.`,
+            solution: `**a)** En parsec är det avstånd där 1 AU ses under vinkeln $1''$. För små vinklar är vinkeln proportionell mot basen och omvänt proportionell mot avståndet. En bas på *b* AU sedd från 1 pc ger därför vinkeln *b* bågsekunder. På avståndet *r* pc delas den vinkeln med *r*:
+
+$$\\alpha = \\frac{b}{r}$$
+
+med α i bågsekunder, *b* i AU och *r* i parsec. Med $b = 1$ blir det den vanliga formeln $p = \\dfrac{1}{r}$, vilket skulle visas.
+
+**b)**
+
+$$\\left[ \\begin{array}{l} b = 46\\ \\mathrm{AU} \\\\ r = 2{,}5\\ \\mathrm{pc} \\end{array} \\right]$$
+
+$$\\alpha = \\frac{46}{2{,}5} = 18{,}4'' \\approx 18''$$
+
+**Svar:** Vinkeln är cirka $18''$.
+
+**c)** Jämför med den årliga parallaxen, $p = \\dfrac{1}{2{,}5} = 0{,}40''$, och den totala förskjutningen $0{,}80''$ mellan januari och juli:
+
+- Basen är 46 AU i stället för 2 AU, så vinkeln blir 23 gånger större. En större vinkel kan mätas med mindre relativ osäkerhet.
+- Bilderna tas **samtidigt**. Mätningen kräver inget halvårs mellanrum, och stjärnans egen rörelse i rymden hinner inte flytta den mellan bilderna.
+
+**Svar:** Vinkeln blir mycket större, och mätningen görs vid ett och samma tillfälle.`,
+            answer: { value: 18, unit: 'bågsekunder', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 18, unit: 'bågsekunder', tol: 0.03 },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 3,
+            question: `En stjärna ligger i jordbanans plan. Dess läge mot bakgrundsstjärnorna mäts längs den riktning där parallaxförskjutningen är störst. Parallaxen flyttar stjärnan i positiv riktning i januari och i negativ riktning i juli. Dessutom rör sig stjärnan med jämn fart i förhållande till bakgrunden (egenrörelse). Tabellen visar de uppmätta lägena i millibågsekunder (mas), där $1\\ \\mathrm{mas} = 0{,}001''$.
+
+| Tidpunkt | Läge (mas) |
+| --- | --- |
+| Januari 2025 | $+10{,}0$ |
+| Juli 2025 | $-6{,}0$ |
+| Januari 2026 | $+14{,}0$ |
+
+a) Bestäm stjärnans egenrörelse i mas per år.<br>b) Bestäm parallaxen.<br>c) Bestäm avståndet till stjärnan i ljusår. Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår.`,
+            solution: `Läget är summan av tre delar: ett startläge $x_0$, egenrörelsen $\\mu t$ som växer jämnt med tiden, och parallaxen som ger $+p$ i januari och $-p$ i juli.
+
+**a)** Mellan januari 2025 och januari 2026 har jorden gått ett helt varv och står på samma plats. Parallaxbidraget är då detsamma, och hela förändringen beror på egenrörelsen:
+
+$$\\mu = \\frac{14{,}0 - 10{,}0}{1\\ \\text{år}} = 4{,}0\\ \\mathrm{mas/år}$$
+
+**Svar:** Egenrörelsen är $4{,}0\\ \\mathrm{mas/år}$.
+
+**b)** Med *t* i år från januari 2025 ställer vi upp lägena:
+
+$$\\begin{cases} x_0 + p = 10{,}0 & (1) \\\\ x_0 + 4{,}0 \\cdot 0{,}5 - p = -6{,}0 & (2) \\end{cases}$$
+
+Ekvation (2) förenklas till $x_0 + 2{,}0 - p = -6{,}0$. Ekvation (1) minus ekvation (2) ger, när $x_0$ tar ut sig:
+
+$$p - (2{,}0 - p) = 10{,}0 - (-6{,}0)$$
+
+$$2p - 2{,}0 = 16{,}0$$
+
+$$2p = 18{,}0$$
+
+$$p = 9{,}0\\ \\mathrm{mas}$$
+
+Kontroll med januari 2026: $x_0 = 10{,}0 - 9{,}0 = 1{,}0$, och $1{,}0 + 4{,}0 + 9{,}0 = 14{,}0$, som i tabellen.
+
+Halverar man bara skillnaden mellan januari och juli får man $8{,}0\\ \\mathrm{mas}$. Det blir fel, eftersom egenrörelsen hunnit flytta stjärnan $2{,}0\\ \\mathrm{mas}$ på det halvåret.
+
+**Svar:** Parallaxen är $9{,}0\\ \\mathrm{mas} = 0{,}0090''$.
+
+**c)**
+
+$$r = \\frac{1}{p} = \\frac{1}{0{,}0090} = 111{,}1\\ \\mathrm{pc}$$
+
+$$r = 111{,}1 \\cdot 3{,}26 = 362{,}2\\ \\text{ljusår} \\approx 3{,}6 \\cdot 10^{2}\\ \\text{ljusår}$$
+
+Rimlighet: så små parallaxer går inte att mäta från jordytan, men de ligger väl inom vad ett rymdteleskop som Gaia klarar.
+
+**Svar:** Stjärnan ligger cirka $3{,}6 \\cdot 10^{2}$ ljusår bort.`,
+            answer: { value: 360, unit: 'ljusår', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 4.0, unit: 'mas/år', tol: 0.02 },
+                { del: 'b', value: 9.0, unit: 'mas', tol: 0.02 },
+                { del: 'c', value: 360, unit: 'ljusår', tol: 0.03 },
+            ],
+        },
+        {
+            level: 3,
+            question: `Parallaxen *p* kan aldrig mätas exakt utan har en osäkerhet $\\Delta p$. Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår.<br>a) Visa att osäkerheten i avståndet blir ungefär $\\Delta r \\approx r^2 \\cdot \\Delta p$, med *r* i parsec och $\\Delta p$ i bågsekunder, när $\\Delta p$ är liten jämfört med *p*.<br>b) Från jordytan mäts parallaxer med osäkerheten $0{,}01''$. Hur långt bort kan en stjärna högst ligga om osäkerheten i avståndet ska vara högst 10 %? Ange svaret i ljusår.<br>c) Rymdteleskopet Gaia mäter parallaxer med osäkerheten $2 \\cdot 10^{-5}\\,''$. Hur långt räcker Gaia med samma krav? Ange svaret i ljusår.`,
+            solution: `**a)** Om parallaxen i själva verket är $p - \\Delta p$ blir avståndet $\\dfrac{1}{p - \\Delta p}$ i stället för $\\dfrac{1}{p}$. Skillnaden är
+
+$$\\Delta r = \\frac{1}{p - \\Delta p} - \\frac{1}{p} = \\frac{p - (p - \\Delta p)}{p\\,(p - \\Delta p)} = \\frac{\\Delta p}{p\\,(p - \\Delta p)}$$
+
+När $\\Delta p$ är litet jämfört med *p* är $p - \\Delta p \\approx p$, så
+
+$$\\Delta r \\approx \\frac{\\Delta p}{p^2}$$
+
+Eftersom $r = \\dfrac{1}{p}$ är $\\dfrac{1}{p^2} = r^2$, och
+
+$$\\Delta r \\approx r^2 \\cdot \\Delta p$$
+
+vilket skulle visas. Osäkerheten växer alltså med **kvadraten** på avståndet: dubbla avståndet ger fyra gånger så stor osäkerhet.
+
+**b)** Den relativa osäkerheten är
+
+$$\\frac{\\Delta r}{r} \\approx \\frac{r^2 \\cdot \\Delta p}{r} = r \\cdot \\Delta p$$
+
+Kravet $\\dfrac{\\Delta r}{r} \\leq 0{,}10$ ger
+
+$$r \\cdot \\Delta p \\leq 0{,}10 \\quad \\Longleftrightarrow \\quad r \\leq \\frac{0{,}10}{\\Delta p}$$
+
+$$r \\leq \\frac{0{,}10}{0{,}01} = 10\\ \\mathrm{pc}$$
+
+$$10 \\cdot 3{,}26 = 32{,}6\\ \\text{ljusår} \\approx 30\\ \\text{ljusår}$$
+
+Godtar man 30 % osäkerhet räcker metoden tre gånger så långt, cirka 100 ljusår, vilket stämmer med den gräns som brukar anges för mätningar från jordytan.
+
+**Svar:** Högst cirka 30 ljusår.
+
+**c)** Samma krav med Gaias osäkerhet:
+
+$$r \\leq \\frac{0{,}10}{2 \\cdot 10^{-5}} = 5\\,000\\ \\mathrm{pc}$$
+
+$$5\\,000 \\cdot 3{,}26 = 16\\,300\\ \\text{ljusår} \\approx 2 \\cdot 10^{4}\\ \\text{ljusår}$$
+
+Det stämmer med att Gaia når tiotusentals ljusår.
+
+**Svar:** Cirka $2 \\cdot 10^{4}$ ljusår.`,
+            answer: { value: 2e4, unit: 'ljusår', tol: 0.2 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 30, unit: 'ljusår', tol: 0.1 },
+                { del: 'c', value: 2e4, unit: 'ljusår', tol: 0.2 },
+            ],
+        },
+        {
+            level: 3,
+            question: `Innan man kunde mäta avstånd med radar bestämde man längden av en astronomisk enhet med hjälp av planeten Mars. Två observatörer på jorden, $7\\,800\\ \\mathrm{km}$ från varandra, mäter samtidigt Mars läge mot bakgrundsstjärnorna när Mars står så nära jorden som möjligt. Siktlinjerna bildar vinkeln $\\alpha = 22''$. Figuren är inte skalenlig.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 222" width="532" height="281" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><circle cx="80" cy="112" r="50" fill="none" stroke="#2e7fc2" stroke-width="1.6"/><line x1="112.1" y1="73.7" x2="360" y2="112" stroke="#0f1620" stroke-width="1.3"/><line x1="112.1" y1="150.3" x2="360" y2="112" stroke="#0f1620" stroke-width="1.3"/><line x1="112.1" y1="73.7" x2="112.1" y2="150.3" stroke="#6b675e" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M 285.9 100.5 A 75 75 0 0 0 285.9 123.5" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="255" y="117" font-size="15" fill="#0f1620" text-anchor="middle" font-style="italic">α</text><circle cx="112.1" cy="73.7" r="3.2" fill="#0f1620"/><circle cx="112.1" cy="150.3" r="3.2" fill="#0f1620"/><text x="122.1" y="65.7" font-size="12" fill="#0f1620" text-anchor="start">Observatör 1</text><text x="122.1" y="168.3" font-size="12" fill="#0f1620" text-anchor="start">Observatör 2</text><text x="106.1" y="117" font-size="12" fill="#0f1620" text-anchor="end">7 800 km</text><circle cx="360" cy="112" r="8" fill="#c8503a" stroke="#8f3424" stroke-width="1.2"/><text x="374" y="117" font-size="13" fill="#0f1620" text-anchor="start">Mars</text><text x="80" y="184" font-size="13" fill="#0f1620" text-anchor="middle">Jorden</text></svg>
+
+Planeternas banor kan räknas som cirklar runt solen, och man vet att Mars banradie är 1,524 gånger jordens. När Mars står närmast jorden ligger solen, jorden och Mars på en rät linje.<br>a) Bestäm avståndet mellan jorden och Mars.<br>b) Bestäm längden av en astronomisk enhet i meter.<br>c) Jämför med det nutida värdet $1{,}50 \\cdot 10^{11}\\ \\mathrm{m}$ och diskutera vad som kan förklara skillnaden.`,
+            solution: `**a)** Vinkeln är så liten att basen och avståndet hänger ihop som för parallaxen: vinkeln i radianer är basen delad med avståndet. Ett helt varv är $360^{\\circ} = 2\\pi$ radianer och $1^{\\circ} = 3\\,600''$, så en bågsekund är
+
+$$1'' = \\frac{2\\pi}{360 \\cdot 3\\,600}\\ \\mathrm{rad} = \\frac{1}{206\\,265}\\ \\mathrm{rad}$$
+
+Vinkeln α i radianer blir därför
+
+$$\\alpha = \\frac{22}{206\\,265}\\ \\mathrm{rad} = 1{,}0666 \\cdot 10^{-4}\\ \\mathrm{rad}$$
+
+$$\\alpha \\approx \\frac{b}{r} \\quad \\Longleftrightarrow \\quad r \\approx \\frac{b}{\\alpha}$$
+
+$$\\left[ \\begin{array}{l} b = 7\\,800\\ \\mathrm{km} = 7{,}8 \\cdot 10^{6}\\ \\mathrm{m} \\\\ \\alpha = 1{,}0666 \\cdot 10^{-4}\\ \\mathrm{rad} \\end{array} \\right]$$
+
+$$r = \\frac{7{,}8 \\cdot 10^{6}}{1{,}0666 \\cdot 10^{-4}} = 7{,}313 \\cdot 10^{10}\\ \\mathrm{m} \\approx 7{,}3 \\cdot 10^{10}\\ \\mathrm{m}$$
+
+**Svar:** Avståndet är cirka $7{,}3 \\cdot 10^{10}\\ \\mathrm{m}$.
+
+**b)** När solen, jorden och Mars ligger på en rät linje är avståndet mellan jorden och Mars skillnaden mellan banradierna:
+
+$$1{,}524\\ \\mathrm{AU} - 1\\ \\mathrm{AU} = 0{,}524\\ \\mathrm{AU}$$
+
+Alltså är $0{,}524\\ \\mathrm{AU} = 7{,}313 \\cdot 10^{10}\\ \\mathrm{m}$, och
+
+$$1\\ \\mathrm{AU} = \\frac{7{,}313 \\cdot 10^{10}}{0{,}524} = 1{,}396 \\cdot 10^{11}\\ \\mathrm{m} \\approx 1{,}4 \\cdot 10^{11}\\ \\mathrm{m}$$
+
+**Svar:** En astronomisk enhet blir cirka $1{,}4 \\cdot 10^{11}\\ \\mathrm{m}$.
+
+**c)** Mätningen ger ett värde som är cirka 7 % för litet ($\\dfrac{1{,}396}{1{,}50} = 0{,}93$). Möjliga förklaringar:
+
+- Vinkeln är mycket liten. En avvikelse på bara $1{,}5''$ ändrar resultatet med 7 %, och atmosfären gör att stjärnornas och planetens lägen fladdrar.
+- Mars bana är inte en cirkel utan en ellips, så avståndet vid närmaste läget är inte exakt 0,524 AU.
+- Basen står inte exakt vinkelrätt mot siktlinjen, och observatörerna mäter kanske inte helt samtidigt medan jorden roterar.
+
+**Svar:** Värdet är cirka 7 % för litet, främst på grund av den svårmätta lilla vinkeln och förenklingen med cirkulära banor.`,
+            answer: { value: 1.4e11, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 7.3e10, unit: 'm', tol: 0.03 },
+                { del: 'b', value: 1.4e11, unit: 'm', tol: 0.03 },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 3,
+            question: `Stjärna A har parallaxen $0{,}25''$ och stjärna B har parallaxen $0{,}50''$. Sett från solen är vinkeln mellan riktningarna till de två stjärnorna $60^{\\circ}$, som i figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 72 410 190" width="599" height="278" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="70" y1="215" x2="350" y2="215" stroke="#0f1620" stroke-width="1.3"/><line x1="70" y1="215" x2="140" y2="93.8" stroke="#0f1620" stroke-width="1.3"/><line x1="350" y1="215" x2="140" y2="93.8" stroke="#6b675e" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M 106 215 A 36 36 0 0 0 88 183.8" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="121" y="194" font-size="13" fill="#0f1620" text-anchor="middle">60°</text><circle cx="70" cy="215" r="8" fill="#f2c744" stroke="#d9832a" stroke-width="1.4"/><polygon points="350,205 352,213 360,215 352,217 350,225 348,217 340,215 348,213" fill="#d9832a"/><polygon points="140,83.8 142,91.8 150,93.8 142,95.7 140,103.8 138,95.7 130,93.8 138,91.8" fill="#d9832a"/><text x="70" y="243" font-size="13" fill="#0f1620" text-anchor="middle">Solen</text><text x="350" y="243" font-size="13" fill="#0f1620" text-anchor="middle">Stjärna A</text><text x="124" y="98.8" font-size="13" fill="#0f1620" text-anchor="end">Stjärna B</text></svg>
+
+Räkna med att $1\\ \\mathrm{pc} \\approx 3{,}26$ ljusår.<br>a) Hur långt är det mellan stjärnorna? Ange svaret i ljusår.<br>b) Kring stjärna B går en planet i en cirkelbana med radien $0{,}50\\ \\mathrm{AU}$. Astronomer på planeten mäter parallaxer på samma sätt som vi, med ett halvt varv mellan observationerna. Hur stor parallax mäter de för stjärna A?`,
+            solution: `**a)** Först avstånden från solen, med parallaxformeln:
+
+$$r_\\mathrm{A} = \\frac{1}{0{,}25} = 4{,}0\\ \\mathrm{pc}$$
+
+$$r_\\mathrm{B} = \\frac{1}{0{,}50} = 2{,}0\\ \\mathrm{pc}$$
+
+Solen och de två stjärnorna bildar en triangel där vi känner två sidor och vinkeln mellan dem. Den tredje sidan *d*, avståndet mellan stjärnorna, ges av cosinussatsen:
+
+$$d^2 = r_\\mathrm{A}^2 + r_\\mathrm{B}^2 - 2 \\cdot r_\\mathrm{A} \\cdot r_\\mathrm{B} \\cdot \\cos 60^{\\circ}$$
+
+$$d^2 = 4{,}0^2 + 2{,}0^2 - 2 \\cdot 4{,}0 \\cdot 2{,}0 \\cdot 0{,}5 = 16 + 4 - 8 = 12$$
+
+$$d = \\sqrt{12} = 3{,}464\\ \\mathrm{pc}$$
+
+Omräknat till ljusår:
+
+$$d = 3{,}464 \\cdot 3{,}26 = 11{,}29\\ \\text{ljusår} \\approx 11\\ \\text{ljusår}$$
+
+Rimlighet: avståndet ska vara större än skillnaden mellan avstånden från solen, 2,0 pc, och mindre än summan, 6,0 pc. Det är det. Faktum är att triangeln är rätvinklig vid stjärna B, eftersom $2{,}0^2 + 12 = 16 = 4{,}0^2$.
+
+**Svar:** Det är cirka 11 ljusår mellan stjärnorna.
+
+**b)** Formeln $r = \\dfrac{1}{p}$ gäller inte här, eftersom den bygger på basen 1 AU. Vi går tillbaka till definitionen: en parsec är det avstånd där 1 AU ses under vinkeln $1''$. För små vinklar är vinkeln proportionell mot basen och omvänt proportionell mot avståndet. En bas på *b* AU sedd från avståndet *d* pc ger därför vinkeln
+
+$$p = \\frac{b}{d}$$
+
+med *p* i bågsekunder, *b* i AU och *d* i parsec. Basen är planetens banradie, och avståndet är det mellan stjärnorna som beräknades i a):
+
+$$\\left[ \\begin{array}{l} b = 0{,}50\\ \\mathrm{AU} \\\\ d = 3{,}464\\ \\mathrm{pc} \\end{array} \\right]$$
+
+$$p = \\frac{0{,}50}{3{,}464} = 0{,}1443'' \\approx 0{,}14''$$
+
+Rimlighet: från jorden har stjärna A parallaxen $0{,}25''$. Halva basen ger halva vinkeln, $0{,}125''$, men från planeten ligger stjärna A något närmare (3,46 pc i stället för 4,0 pc), så vinkeln blir lite större än så.
+
+**Svar:** De mäter parallaxen cirka $0{,}14''$.`,
+            answer: { value: 0.14, unit: 'bågsekunder', tol: 0.04 },
+            delsvar: [
+                { del: 'a', value: 11, unit: 'ljusår', tol: 0.04 },
+                { del: 'b', value: 0.14, unit: 'bågsekunder', tol: 0.04 },
+            ],
+        },
+    ],
+    'fy2-5.3': [
+        // ── Nivå 1 (Grund) ───────────────────────────────────────────────
+        {
+            level: 1,
+            question: `Vid vilken av månens faser kan en solförmörkelse inträffa?`,
+            choices: ['Fullmåne', 'Första kvarteret', 'Tredje kvarteret', 'Nymåne'],
+            correct: 3,
+            solution: `Vid en solförmörkelse skymmer månen solen. Då måste månen stå **mellan** solen och jorden, så att den kastar sin skugga på jordytan.
+
+När månen står mellan solen och jorden är det den belysta sidan som vetter bort från oss, och vi ser ingenting av månen. Det är just den fasen som kallas nymåne.
+
+Vid fullmåne står i stället jorden mellan solen och månen. Då kan det bli en **månförmörkelse**, men aldrig en solförmörkelse.
+
+**Svar:** Nymåne.`,
+        },
+        {
+            level: 1,
+            question: `Bilden visar månen en klar natt, sedd från Sverige.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="288" height="288" role="img" aria-label="Månen på natthimlen. En smal belyst skära syns längs månskivans vänstra kant, resten av skivan är mörk." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="0" y="0" width="160" height="160" rx="6" fill="#1d2738"/><circle cx="18" cy="22" r="1.1" fill="#c9cfdc" opacity="0.8"/><circle cx="140" cy="30" r="1.1" fill="#c9cfdc" opacity="0.8"/><circle cx="28" cy="130" r="1.1" fill="#c9cfdc" opacity="0.8"/><circle cx="132" cy="140" r="1.1" fill="#c9cfdc" opacity="0.8"/><circle cx="150" cy="92" r="1.1" fill="#c9cfdc" opacity="0.8"/><circle cx="12" cy="78" r="1.1" fill="#c9cfdc" opacity="0.8"/><circle cx="110" cy="12" r="1.1" fill="#c9cfdc" opacity="0.8"/><circle cx="80" cy="80" r="56" fill="#394152"/><path d="M 80 24 A 56 56 0 0 0 80 136 A 30.800000000000004 56 0 0 1 80 24 Z" fill="#f1e4b3"/></svg>
+
+Vilken fas har månen?`,
+            choices: ['Tilltagande månskära', 'Avtagande månskära', 'Första kvarteret', 'Tredje kvarteret'],
+            correct: 1,
+            solution: `Det är bara en smal skära som är belyst, så månen är nära nymåne. Det utesluter första och tredje kvarteret, där halva skivan är belyst.
+
+Ljuset sitter på den **vänstra** sidan. Skäran ser alltså ut som ett **C**, och på norra halvklotet betyder ett C att månen är avtagande: den belysta delen krymper mot nymåne.
+
+En tilltagande månskära är belyst från höger och ser ut som början på ett D.
+
+**Svar:** Avtagande månskära.`,
+        },
+        {
+            level: 1,
+            question: `När Venus står som närmast jorden är avståndet ungefär $d = 4{,}14 \\cdot 10^{10}\\ \\mathrm{m}$. Venus radie är $R = 6{,}05 \\cdot 10^{6}\\ \\mathrm{m}$. Beräkna Venus vinkeldiameter sedd från jorden.
+
+Ange svaret i radianer.`,
+            answer: { value: 2.92e-4, unit: 'rad', tol: 0.02 },
+            solution: `Venus är mycket liten jämfört med avståndet, så formeln för små vinklar gäller:
+
+$$ \\alpha \\approx \\dfrac{2R}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+R = 6{,}05 \\cdot 10^{6}\\ \\mathrm{m} \\\\
+d = 4{,}14 \\cdot 10^{10}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ \\alpha \\approx \\dfrac{2 \\cdot 6{,}05 \\cdot 10^{6}}{4{,}14 \\cdot 10^{10}} = 2{,}9227 \\cdot 10^{-4}\\ \\mathrm{rad} $$
+
+Båda givna värden har tre värdesiffror.
+
+**Svar:** Vinkeldiametern är ungefär $2{,}92 \\cdot 10^{-4}\\ \\mathrm{rad}$. Det är ungefär en trettiondel av månens vinkeldiameter, och därför syns Venus som en lysande punkt för blotta ögat.`,
+        },
+        {
+            level: 1,
+            question: `Fullmånen har vinkeldiametern $0{,}52^\\circ$. Hur långt från ögat ska man hålla ett mynt med diametern $2{,}0\\ \\mathrm{cm}$ för att myntet precis ska täcka fullmånen?
+
+Ange svaret i meter.`,
+            answer: { value: 2.2, unit: 'm', tol: 0.03 },
+            solution: `Myntet täcker månen precis när det har samma vinkeldiameter som månen. Formeln $\\alpha \\approx \\dfrac{2R}{d}$ gäller med vinkeln i radianer, och $2R$ är myntets diameter.
+
+Först görs vinkeln om till radianer:
+
+$$ 0{,}52^\\circ \\cdot \\dfrac{\\pi}{180^\\circ} = 9{,}0757 \\cdot 10^{-3}\\ \\mathrm{rad} $$
+
+Sedan löses avståndet ut:
+
+$$ \\alpha \\approx \\dfrac{2R}{d} \\quad \\Leftrightarrow \\quad d \\approx \\dfrac{2R}{\\alpha} $$
+
+$$
+\\left[ \\begin{array}{l}
+2R = 2{,}0\\ \\mathrm{cm} = 0{,}020\\ \\mathrm{m} \\\\
+\\alpha = 9{,}0757 \\cdot 10^{-3}\\ \\mathrm{rad}
+\\end{array} \\right]
+$$
+
+$$ d \\approx \\dfrac{0{,}020}{9{,}0757 \\cdot 10^{-3}} = 2{,}2037\\ \\mathrm{m} $$
+
+**Svar:** Myntet ska hållas ungefär $2{,}2\\ \\mathrm{m}$ från ögat. Det går alltså inte med utsträckt arm: fullmånen är mindre på himlen än de flesta tror.`,
+        },
+        {
+            level: 1,
+            question: `I dag är det nymåne. Den synodiska månaden är $29{,}5$ dygn.<br>a) Hur många dygn dröjer det till första kvarteret?<br>b) Hur många dygn dröjer det till fullmåne?
+
+Ange svaren i dygn.`,
+            answer: { value: 14.8, unit: 'dygn', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 7.38, unit: 'dygn', tol: 0.02 },
+                { del: 'b', value: 14.8, unit: 'dygn', tol: 0.02 },
+            ],
+            solution: `Den synodiska månaden är tiden från nymåne till nymåne. Under den tiden går månen igenom alla faser i ordning: nymåne, första kvarteret, fullmåne, tredje kvarteret och tillbaka till nymåne.
+
+**a)** Första kvarteret kommer efter en fjärdedels synodisk månad:
+
+$$ \\dfrac{29{,}5}{4} = 7{,}375\\ \\text{dygn} $$
+
+**Svar:** Det dröjer ungefär $7{,}38$ dygn.
+
+**b)** Fullmånen kommer efter en halv synodisk månad:
+
+$$ \\dfrac{29{,}5}{2} = 14{,}75\\ \\text{dygn} $$
+
+**Svar:** Det dröjer ungefär $14{,}8$ dygn, alltså ungefär två veckor.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en solförmörkelse sedd från sidan. Figuren är inte skalenlig. Tre platser på jordytan är markerade med A, B och C.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 480 228" width="651" height="309" role="img" aria-label="Solen till vänster, månen i mitten och jordytan till höger, sedda från sidan. Bakom månen finns en mörk avsmalnande skugga och runt den en ljusare grå skugga som vidgas. Tre punkter A, B och C är markerade på jordytan." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><defs><radialGradient id="ovn-fy253-sol" cx="0.45" cy="0.45" r="0.6"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f2c744"/></radialGradient><clipPath id="ovn-fy253-utom"><path d="M 0 0 H 480 V 300 H 0 Z M 575 -72 A 222 222 0 0 0 575 372 A 222 222 0 0 0 575 -72 Z" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#ovn-fy253-utom)"><path d="M 255.2 133.8 L 470 62.2 L 470 237.8 L 255.2 166.2 Z" fill="#d6d9de"/><path d="M 247.9 133.1 L 389 150 L 247.9 166.9 Z" fill="#5d6470"/><line x1="57.1" y1="110.3" x2="389" y2="150" stroke="#d9a020" stroke-width="1" opacity="0.85"/><line x1="57.1" y1="189.7" x2="389" y2="150" stroke="#d9a020" stroke-width="1" opacity="0.85"/><line x1="74.1" y1="188.1" x2="470" y2="62.2" stroke="#d9a020" stroke-width="1" opacity="0.85"/><line x1="74.1" y1="111.9" x2="470" y2="237.8" stroke="#d9a020" stroke-width="1" opacity="0.85"/></g><path d="M 575 -72 A 222 222 0 0 0 575 372" fill="none" stroke="#2f6b4f" stroke-width="2"/><circle cx="62" cy="150" r="40" fill="url(#ovn-fy253-sol)" stroke="#d9832a" stroke-width="1.4"/><circle cx="250" cy="150" r="17" fill="#9aa0a8" stroke="#5a5f68" stroke-width="1.2"/><text x="62" y="210" text-anchor="middle" font-size="14" fill="#0f1620">Solen</text><text x="250" y="216" text-anchor="middle" font-size="14" fill="#0f1620">Månen</text><text x="445" y="262" text-anchor="middle" font-size="14" fill="#0f1620">Jorden</text><circle cx="368.7" cy="68" r="3.2" fill="#0f1620"/><text x="377.7" y="73" text-anchor="start" font-size="15" fill="#0f1620">A</text><circle cx="355.6" cy="116" r="3.2" fill="#0f1620"/><text x="364.6" y="121" text-anchor="start" font-size="15" fill="#0f1620">B</text><circle cx="353" cy="150" r="3.2" fill="#0f1620"/><text x="362" y="155" text-anchor="start" font-size="15" fill="#0f1620">C</text></svg>
+
+På vilken av platserna är solförmörkelsen total?`,
+            choices: ['Punkt A', 'Punkt B', 'Punkt C', 'På ingen av platserna'],
+            correct: 2,
+            solution: `Bakom månen finns två sorters skugga:
+
+- **Kärnskuggan** (den mörka, avsmalnande delen) dit inget direkt solljus alls når. Där är solen helt skymd, och förmörkelsen är total.
+- **Halvskuggan** (den ljusare, vidgade delen) dit ljus från en del av solskivan når. Där är förmörkelsen partiell.
+
+Punkt C ligger där kärnskuggans spets når jordytan. Punkt B ligger i halvskuggan och ser en partiell förmörkelse. Punkt A ligger utanför skuggan, och där syns ingen förmörkelse alls.
+
+**Svar:** Punkt C.`,
+        },
+        {
+            level: 1,
+            question: `Under en total månförmörkelse ligger månen helt i jordens kärnskugga. Ändå blir månen inte svart utan lyser svagt kopparröd. Förklara kort varför.`,
+            solution: `Solljus som passerar strax förbi jordranden går genom jordens atmosfär. Atmosfären gör två saker med ljuset:
+
+1. Den **bryter** ljuset, så att det böjs av och styr in i kärnskuggan i stället för att fortsätta rakt fram.
+2. Den **sprider bort det blå** ljuset åt alla håll (Rayleighspridning), medan det röda ljuset tar sig igenom.
+
+Det ljus som når månen är därför i huvudsak rött. Det är samma ljus som ger röda soluppgångar och solnedgångar på jorden.
+
+**Svar:** Jordens atmosfär bryter in solljus i kärnskuggan och sprider bort det blå ljuset, så att det främst är rött ljus som lyser upp månen.`,
+        },
+        // ── Nivå 2 (Mellan) ──────────────────────────────────────────────
+        {
+            level: 2,
+            question: `Den sideriska månaden är $27{,}3$ dygn och jordens omloppstid kring solen är $365{,}25$ dygn. Under en siderisk månad hinner jorden flytta sig en bit längs sin bana, och månen måste därför gå en extra vinkel för att åter stå i samma fas.<br>a) Hur många grader rör sig jorden längs sin bana under en siderisk månad?<br>b) Hur lång tid behöver månen för att gå den extra vinkeln? Räkna med att månen rör sig lika många grader varje dygn.<br>c) Uppskattningen i a) och b) ger en synodisk månad som är något kortare än $29{,}5$ dygn. Förklara varför.
+
+Ange svaren i grader och dygn.`,
+            answer: { value: 2.04, unit: 'dygn', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 26.9, unit: '°', tol: 0.02 },
+                { del: 'b', value: 2.04, unit: 'dygn', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Jorden går $360^\\circ$ på $365{,}25$ dygn. Under $27{,}3$ dygn hinner den gå
+
+$$ 360^\\circ \\cdot \\dfrac{27{,}3}{365{,}25} = 26{,}908^\\circ $$
+
+**Svar:** Jorden flyttar sig ungefär $26{,}9^\\circ$.
+
+**b)** Månen går ett varv, $360^\\circ$, på en siderisk månad. Varje dygn rör den sig alltså
+
+$$ \\dfrac{360^\\circ}{27{,}3\\ \\text{dygn}} = 13{,}187^\\circ\\ \\text{per dygn} $$
+
+Den extra vinkeln från a) tar då
+
+$$ \\dfrac{26{,}908^\\circ}{13{,}187^\\circ\\ \\text{per dygn}} = 2{,}0405\\ \\text{dygn} $$
+
+**Svar:** Månen behöver ungefär $2{,}04$ dygn för den extra vinkeln.
+
+**c)** Uppskattningen ger $27{,}3 + 2{,}04 = 29{,}34$ dygn. Men medan månen går den extra vinkeln under drygt två dygn fortsätter jorden att röra sig längs sin bana, ungefär $2^\\circ$ till. Månen måste alltså gå ännu en liten bit, och under den tiden flyttar sig jorden lite till. Räknar man med alla dessa små tillägg blir den synodiska månaden $29{,}5$ dygn.
+
+**Svar:** Jorden hinner flytta sig ytterligare medan månen tar igen den extra vinkeln, så månen behöver lite mer tid än uppskattningen säger.`,
+        },
+        {
+            level: 2,
+            question: `Förmörkelser upprepas med sarosperioden, $6\\,585{,}321$ dygn (18 år, 11 dygn och ungefär 8 timmar). För att samma förmörkelse ska återkomma måste två saker upprepas samtidigt: månens **fas** och månens läge i förhållande till **noderna**. Fasen upprepas varje synodisk månad, $29{,}5306$ dygn. Läget i förhållande till noderna upprepas varje drakonisk månad, $27{,}2122$ dygn, som är tiden mellan två passager genom samma nod.<br>a) Visa att sarosperioden nästan exakt är ett helt antal synodiska månader och samtidigt ett helt antal drakoniska månader. Hur många av varje?<br>b) Förklara varför det inte räcker att fasen upprepas för att en förmörkelse ska återkomma.<br>c) Nästa förmörkelse i samma serie syns längre västerut på jorden. Beräkna hur många grader längre västerut, och förklara varför den hamnar åt väster och inte åt öster.
+
+Ange vinkeln i grader.`,
+            answer: { value: 116, unit: '°', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 223, unit: 'synodiska månader', tol: 0.001 },
+                { del: 'a', value: 242, unit: 'drakoniska månader', tol: 0.001 },
+                { del: 'b' },
+                { del: 'c', value: 116, unit: '°', tol: 0.03 },
+            ],
+            solution: `**a)** Dela sarosperioden med de två månadslängderna:
+
+$$ \\dfrac{6\\,585{,}321}{29{,}5306} = 223{,}000 $$
+
+$$ \\dfrac{6\\,585{,}321}{27{,}2122} = 241{,}999 $$
+
+Kontroll åt andra hållet:
+
+$$ 223 \\cdot 29{,}5306 = 6\\,585{,}32\\ \\text{dygn} $$
+
+$$ 242 \\cdot 27{,}2122 = 6\\,585{,}35\\ \\text{dygn} $$
+
+De två produkterna skiljer sig bara med ungefär $0{,}03$ dygn, alltså mindre än en timme.
+
+**Svar:** Sarosperioden är 223 synodiska månader och samtidigt 242 drakoniska månader.
+
+**b)** Månens bana lutar mot ekliptikan, så en nymåne ger bara en förmörkelse om den inträffar när månen står nära en nod. Efter ett helt antal synodiska månader är det åter nymåne, men månen kan då stå långt ovanför eller under ekliptikan, och skuggan missar jorden. Bara när även läget i förhållande till noden har upprepats står sol, jord och måne åter på nästan samma linje.
+
+**Svar:** Fasen säger bara att månen står mellan solen och jorden i sidled, inte att den står i ekliptikans plan. Förmörkelsen kräver båda.
+
+**c)** Sarosperioden är ett helt antal dygn plus $6\\,585{,}321 - 6\\,585 = 0{,}321$ dygn. Under den extra tiden hinner jorden vrida sig
+
+$$ 0{,}321 \\cdot 360^\\circ = 115{,}56^\\circ $$
+
+Jorden roterar österut. När förmörkelsen inträffar 0,32 dygn ”för sent” har varje plats flyttat sig drygt $115^\\circ$ österut, och skuggan träffar i stället en plats som vid den förra förmörkelsen låg lika långt **västerut**.
+
+**Svar:** Förmörkelsen syns ungefär $116^\\circ$ längre västerut, eftersom jorden hunnit rotera en tredjedels varv österut under de extra timmarna.`,
+        },
+        {
+            level: 2,
+            question: `Rymdstationen ISS är ungefär $109\\ \\mathrm{m}$ bred och kretsar $420\\ \\mathrm{km}$ ovanför jordytan. Med ett teleskop kan man fotografera stationen när den passerar rakt framför solskivan. Solens vinkeldiameter är $0{,}53^\\circ$.<br>a) Beräkna stationens vinkelbredd när den passerar rakt ovanför fotografen.<br>b) Hur många gånger större än stationen ser solskivan ut?
+
+Ange vinkeln i grader.`,
+            answer: { value: 0.0149, unit: '°', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 0.0149, unit: '°', tol: 0.02 },
+                { del: 'b', value: 36, unit: 'gånger', tol: 0.03 },
+            ],
+            solution: `**a)** Formeln $\\alpha \\approx \\dfrac{2R}{d}$ gäller för en kropp med diametern $2R$. Här är $2R$ stationens bredd och $d$ avståndet från fotografen.
+
+$$
+\\left[ \\begin{array}{l}
+2R = 109\\ \\mathrm{m} \\\\
+d = 420\\ \\mathrm{km} = 4{,}20 \\cdot 10^{5}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ \\alpha \\approx \\dfrac{109}{4{,}20 \\cdot 10^{5}} = 2{,}5952 \\cdot 10^{-4}\\ \\mathrm{rad} $$
+
+$$ 2{,}5952 \\cdot 10^{-4} \\cdot \\dfrac{180^\\circ}{\\pi} = 0{,}014870^\\circ $$
+
+**Svar:** Stationens vinkelbredd är ungefär $0{,}0149^\\circ$.
+
+**b)** Jämför de två vinklarna:
+
+$$ \\dfrac{0{,}53^\\circ}{0{,}014870^\\circ} = 35{,}64 $$
+
+Solens vinkeldiameter är given med två värdesiffror.
+
+**Svar:** Solskivan ser ungefär 36 gånger bredare ut än stationen, som alltså syns som en liten svart siluett mot solen.`,
+        },
+        {
+            level: 2,
+            question: `Under en total solförmörkelse sveper månens kärnskugga fram över jorden. I förhållande till jordens medelpunkt rör sig skuggan österut med farten $3\\,400\\ \\mathrm{km/h}$. Där en observatör står rör sig jordytan också österut, med farten $1\\,500\\ \\mathrm{km/h}$, eftersom jorden roterar. Kärnskuggans fläck är $160\\ \\mathrm{km}$ lång i rörelseriktningen. Hur länge varar totaliteten för observatören om skuggans mitt passerar rakt över henne?
+
+Ange svaret i minuter.`,
+            answer: { value: 5.1, unit: 'min', tol: 0.03 },
+            solution: `Det som avgör tiden är hur snabbt skuggan rör sig **i förhållande till observatören**. Båda rör sig österut, så den relativa farten är skillnaden mellan farterna:
+
+$$ v_\\text{rel} = 3\\,400 - 1\\,500 = 1\\,900\\ \\mathrm{km/h} $$
+
+Totaliteten varar så länge det tar för skuggfläcken att glida förbi, alltså en sträcka lika med fläckens längd:
+
+$$ t = \\dfrac{s}{v_\\text{rel}} $$
+
+$$
+\\left[ \\begin{array}{l}
+s = 160\\ \\mathrm{km} \\\\
+v_\\text{rel} = 1\\,900\\ \\mathrm{km/h}
+\\end{array} \\right]
+$$
+
+$$ t = \\dfrac{160}{1\\,900} = 0{,}084211\\ \\mathrm{h} $$
+
+$$ 0{,}084211 \\cdot 60 = 5{,}0526\\ \\mathrm{min} $$
+
+Rimlighet: totaliteten varar enligt genomgången som mest ungefär $7{,}5$ minuter, oftast några minuter. Fem minuter är rimligt.
+
+**Svar:** Totaliteten varar ungefär $5{,}1$ minuter.`,
+        },
+        {
+            level: 2,
+            question: `En astronaut står på månens framsida och tittar upp mot jorden, som alltid står på nästan samma plats på månens himmel.<br>a) Det är nymåne sett från jorden. Hur ser jorden ut för astronauten? Motivera.<br>b) Beräkna jordens vinkeldiameter sedd från månen. Jordens radie är $6{,}37 \\cdot 10^{6}\\ \\mathrm{m}$ och avståndet mellan jorden och månen är $3{,}84 \\cdot 10^{8}\\ \\mathrm{m}$.<br>c) Från jorden har månen vinkeldiametern $0{,}52^\\circ$. Hur många gånger bredare ser jorden ut från månen än månen ser ut från jorden?
+
+Ange vinkeln i grader.`,
+            answer: { value: 1.90, unit: '°', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1.90, unit: '°', tol: 0.02 },
+                { del: 'c', value: 3.7, unit: 'gånger', tol: 0.03 },
+            ],
+            solution: `**a)** Vid nymåne står månen mellan solen och jorden. Astronauten på månens framsida tittar då mot jorden i riktning bort från solen, och ser jordens sida som vetter mot solen, alltså den belysta sidan. Faserna är omvända: när jorden har nymåne har månen ”fulljord”.
+
+**Svar:** Astronauten ser en helt belyst jord, eftersom jordens dagsida vetter mot månen vid nymåne.
+
+**b)**
+
+$$ \\alpha \\approx \\dfrac{2R}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+R = 6{,}37 \\cdot 10^{6}\\ \\mathrm{m} \\\\
+d = 3{,}84 \\cdot 10^{8}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ \\alpha \\approx \\dfrac{2 \\cdot 6{,}37 \\cdot 10^{6}}{3{,}84 \\cdot 10^{8}} = 0{,}033177\\ \\mathrm{rad} $$
+
+$$ 0{,}033177 \\cdot \\dfrac{180^\\circ}{\\pi} = 1{,}9009^\\circ $$
+
+**Svar:** Jordens vinkeldiameter är ungefär $1{,}90^\\circ$.
+
+**c)**
+
+$$ \\dfrac{1{,}9009^\\circ}{0{,}52^\\circ} = 3{,}656 $$
+
+Avståndet är detsamma åt båda hållen, så kvoten är i stort sett kvoten mellan jordens och månens radie.
+
+**Svar:** Jorden ser ungefär 3,7 gånger bredare ut från månen.`,
+        },
+        {
+            level: 2,
+            question: `Svara på frågorna för en observatör i Sverige.<br>a) Vid vilken tid på dygnet står fullmånen högst på himlen? Motivera med hur solen, jorden och månen står i förhållande till varandra.<br>b) Vid vilken tid på dygnet står månen högst på himlen när det är första kvarteret? Motivera.<br>c) En vän i Australien tittar på samma första kvarter. Vilken sida av månskivan är belyst för henne?`,
+            solution: `**a)** Vid fullmåne står jorden mellan solen och månen, så månen står på motsatt sida om jorden jämfört med solen. När solen står lägst, mitt på natten, vetter observatören rakt mot månen.
+
+**Svar:** Fullmånen står högst omkring midnatt.
+
+**b)** Vid första kvarteret har månen gått en fjärdedels varv från nymåne. Sett från jorden står den då $90^\\circ$ öster om solen på himlen, en fjärdedels dygnsvarv efter solen. Solen står högst vid tolvtiden, så månen står högst ungefär sex timmar senare.
+
+**Svar:** Månen står högst omkring klockan 18, kring solnedgången, och syns därför bäst på kvällen.
+
+**c)** Från norra halvklotet ser första kvarteret ut som ett **D**: den högra halvan är belyst. På södra halvklotet står observatören ”upp och ned” jämfört med oss och ser månen i norr, så höger och vänster byter plats.
+
+**Svar:** För vännen i Australien är den vänstra halvan belyst.`,
+        },
+        {
+            level: 2,
+            question: `Månens bana lutar $5{,}1^\\circ$ mot ekliptikan. En nymåne inträffar när månen står så långt från noderna det går, alltså så högt ovanför ekliptikan som möjligt. Avståndet mellan jorden och månen är $3{,}84 \\cdot 10^{8}\\ \\mathrm{m}$ och jordens radie är $6{,}37 \\cdot 10^{6}\\ \\mathrm{m}$.<br>a) Hur långt ovanför ekliptikans plan står månen då?<br>b) Hur många jordradier är det?<br>c) Kan det bli en solförmörkelse vid den här nymånen? Motivera.
+
+Ange avståndet i meter.`,
+            answer: { value: 3.4e7, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 3.4e7, unit: 'm', tol: 0.03 },
+                { del: 'b', value: 5.4, unit: 'jordradier', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Månen står längst från ekliptikan en fjärdedels varv efter en nod. Där bildar avståndet till jorden hypotenusan i en rätvinklig triangel, och höjden över ekliptikans plan är den motstående kateten till vinkeln $5{,}1^\\circ$:
+
+$$ h = d \\cdot \\sin 5{,}1^\\circ $$
+
+$$
+\\left[ \\begin{array}{l}
+d = 3{,}84 \\cdot 10^{8}\\ \\mathrm{m} \\\\
+\\text{lutning} = 5{,}1^\\circ
+\\end{array} \\right]
+$$
+
+$$ h = 3{,}84 \\cdot 10^{8} \\cdot \\sin 5{,}1^\\circ = 3{,}4135 \\cdot 10^{7}\\ \\mathrm{m} $$
+
+**Svar:** Månen står ungefär $3{,}4 \\cdot 10^{7}\\ \\mathrm{m}$ ovanför ekliptikans plan.
+
+**b)**
+
+$$ \\dfrac{3{,}4135 \\cdot 10^{7}}{6{,}37 \\cdot 10^{6}} = 5{,}359 $$
+
+**Svar:** Det är ungefär 5,4 jordradier.
+
+**c)** Månens skugga pekar bort från solen, längs ekliptikans plan. När månen står drygt fem jordradier ovanför planet passerar skuggan förbi ovanför jorden och träffar den inte alls.
+
+**Svar:** Nej. Skuggan missar jorden med flera jordradier, så det blir ingen solförmörkelse vid den nymånen.`,
+        },
+        // ── Nivå 3 (Avancerad) ───────────────────────────────────────────
+        {
+            level: 3,
+            question: `Låt $T_\\text{sid}$ vara den sideriska månaden, $T_\\text{syn}$ den synodiska månaden och $T_\\text{år}$ jordens omloppstid kring solen. Månen och jorden rör sig åt samma håll.<br>a) Visa att $T_\\text{syn} = \\dfrac{T_\\text{sid} \\cdot T_\\text{år}}{T_\\text{år} - T_\\text{sid}}$.<br>b) Beräkna $T_\\text{syn}$ med $T_\\text{sid} = 27{,}32$ dygn och $T_\\text{år} = 365{,}25$ dygn.<br>c) Tänk dig att månen gick runt jorden åt motsatt håll, med samma sideriska månad. Hur lång skulle den synodiska månaden bli då?
+
+Ange svaren i dygn.`,
+            answer: { value: 29.5, unit: 'dygn', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 29.53, unit: 'dygn', tol: 0.005 },
+                { del: 'c', value: 25.42, unit: 'dygn', tol: 0.005 },
+            ],
+            solution: `**a)** Mät vinklar runt jorden i förhållande till fixstjärnorna. Månen vrider sig $\\dfrac{360^\\circ}{T_\\text{sid}}$ per dygn. Riktningen från jorden mot solen vrider sig också, eftersom jorden går runt solen: $\\dfrac{360^\\circ}{T_\\text{år}}$ per dygn, åt samma håll.
+
+Fasen bestäms av vinkeln mellan riktningen mot månen och riktningen mot solen. Den vinkeln ökar med skillnaden mellan de två vinkelhastigheterna:
+
+$$ \\dfrac{360^\\circ}{T_\\text{sid}} - \\dfrac{360^\\circ}{T_\\text{år}} \\quad \\text{per dygn} $$
+
+En synodisk månad har gått när vinkeln ökat med ett helt varv, $360^\\circ$:
+
+$$ \\left( \\dfrac{360^\\circ}{T_\\text{sid}} - \\dfrac{360^\\circ}{T_\\text{år}} \\right) \\cdot T_\\text{syn} = 360^\\circ $$
+
+Dividera båda led med $360^\\circ$:
+
+$$ \\left( \\dfrac{1}{T_\\text{sid}} - \\dfrac{1}{T_\\text{år}} \\right) \\cdot T_\\text{syn} = 1 $$
+
+Skriv parentesen på gemensamt bråkstreck:
+
+$$ \\dfrac{T_\\text{år} - T_\\text{sid}}{T_\\text{sid} \\cdot T_\\text{år}} \\cdot T_\\text{syn} = 1 $$
+
+Multiplicera båda led med $\\dfrac{T_\\text{sid} \\cdot T_\\text{år}}{T_\\text{år} - T_\\text{sid}}$:
+
+$$ T_\\text{syn} = \\dfrac{T_\\text{sid} \\cdot T_\\text{år}}{T_\\text{år} - T_\\text{sid}} $$
+
+vilket skulle visas.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+T_\\text{sid} = 27{,}32\\ \\text{dygn} \\\\
+T_\\text{år} = 365{,}25\\ \\text{dygn}
+\\end{array} \\right]
+$$
+
+$$ T_\\text{syn} = \\dfrac{27{,}32 \\cdot 365{,}25}{365{,}25 - 27{,}32} = \\dfrac{9\\,978{,}63}{337{,}93} = 29{,}529\\ \\text{dygn} $$
+
+**Svar:** Den synodiska månaden är $29{,}53$ dygn, i överensstämmelse med genomgångens $29{,}5$ dygn.
+
+**c)** Går månen åt motsatt håll vrider sig riktningarna mot månen och mot solen åt olika håll, och vinkeln mellan dem ökar med **summan** av vinkelhastigheterna. Samma räkning med plus i stället för minus ger
+
+$$ T_\\text{syn} = \\dfrac{T_\\text{sid} \\cdot T_\\text{år}}{T_\\text{år} + T_\\text{sid}} = \\dfrac{9\\,978{,}63}{365{,}25 + 27{,}32} = \\dfrac{9\\,978{,}63}{392{,}57} = 25{,}419\\ \\text{dygn} $$
+
+Rimlighet: nu möter månen solens riktning i stället för att jaga den, så den synodiska månaden blir kortare än den sideriska.
+
+**Svar:** Den synodiska månaden skulle bli ungefär $25{,}42$ dygn.`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar solen, månen och månens kärnskugga sedda från sidan. Figuren är inte skalenlig. Solens radie är $R_\\text{sol}$, månens radie $R_\\text{måne}$ och avståndet mellan solens och månens medelpunkter $D$. Kärnskuggans längd $L$ räknas från månens medelpunkt till spetsen.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 478 186" width="605" height="236" role="img" aria-label="Solen till vänster och månen till höger, sedda från sidan. Strålar från solens övre och nedre kant tangerar månen och möts i en spets bakom månen, så att kärnskuggan bildar en mörk triangel. Måttlinjer visar solens radie R sol, månens radie R måne, avståndet D mellan solens och månens medelpunkter och kärnskuggans längd L från månens medelpunkt till spetsen." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><defs><radialGradient id="ovn-fy253-sol2" cx="0.45" cy="0.45" r="0.6"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f2c744"/></radialGradient></defs><path d="M 327.4 104.2 L 427.8 120 L 327.4 135.8 Z" fill="#5d6470"/><line x1="101.5" y1="68.7" x2="427.8" y2="120" stroke="#d9a020" stroke-width="1.2"/><line x1="101.5" y1="171.3" x2="427.8" y2="120" stroke="#d9a020" stroke-width="1.2"/><line x1="110" y1="120" x2="441.8" y2="120" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.6"/><circle cx="110" cy="120" r="52" fill="url(#ovn-fy253-sol2)" stroke="#d9832a" stroke-width="1.4"/><circle cx="330" cy="120" r="16" fill="#9aa0a8" stroke="#5a5f68" stroke-width="1.2"/><line x1="110" y1="68" x2="38" y2="68" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="58" y1="120" x2="38" y2="120" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="42" y1="75" x2="42" y2="113" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="42,68 38.6,75 45.4,75" fill="#0f1620"/><polygon points="42,120 38.6,113 45.4,113" fill="#0f1620"/><text x="36" y="98" text-anchor="end" font-size="15" fill="#0f1620"><tspan font-style="italic">R</tspan><tspan font-size="11" dy="4">sol</tspan></text><line x1="330" y1="104" x2="296" y2="104" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="300" y1="111" x2="300" y2="113" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="300,104 296.6,111 303.4,111" fill="#0f1620"/><polygon points="300,120 296.6,113 303.4,113" fill="#0f1620"/><text x="295" y="121" text-anchor="end" font-size="15" fill="#0f1620"><tspan font-style="italic">R</tspan><tspan font-size="11" dy="4">måne</tspan></text><line x1="110" y1="124" x2="110" y2="204" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="330" y1="138" x2="330" y2="204" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="427.8" y1="122" x2="427.8" y2="204" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/><line x1="117" y1="198" x2="323" y2="198" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="110,198 117,201.4 117,194.6" fill="#0f1620"/><polygon points="330,198 323,201.4 323,194.6" fill="#0f1620"/><line x1="337" y1="198" x2="420.8" y2="198" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="330,198 337,201.4 337,194.6" fill="#0f1620"/><polygon points="427.8,198 420.8,201.4 420.8,194.6" fill="#0f1620"/><text x="220" y="218" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">D</tspan></text><text x="378.8888888888889" y="218" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">L</tspan></text><text x="433.8" y="112" text-anchor="start" font-size="13" fill="#5a5449">spets</text><text x="110" y="58" text-anchor="middle" font-size="14" fill="#0f1620">Solen</text><text x="336" y="78" text-anchor="middle" font-size="14" fill="#0f1620">Månen</text></svg>
+
+a) Visa att $L = \\dfrac{R_\\text{måne} \\cdot D}{R_\\text{sol} - R_\\text{måne}}$.<br>b) Vid en viss nymåne är $D = 1{,}49 \\cdot 10^{11}\\ \\mathrm{m}$. Beräkna $L$ med $R_\\text{sol} = 6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$ och $R_\\text{måne} = 1{,}74 \\cdot 10^{6}\\ \\mathrm{m}$.<br>c) Månens medelavstånd till jorden är $3{,}84 \\cdot 10^{8}\\ \\mathrm{m}$ och jordens radie $6{,}37 \\cdot 10^{6}\\ \\mathrm{m}$. Blir en central solförmörkelse vid medelavståndet total eller ringformig? Motivera.<br>d) Hur långt från jordens medelpunkt får månens medelpunkt högst vara för att förmörkelsen ska bli total på den plats som ligger rakt under månen?
+
+Ange längderna i meter.`,
+            answer: { value: 3.73e8, unit: 'm', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3.73e8, unit: 'm', tol: 0.01 },
+                { del: 'c' },
+                { del: 'd', value: 3.80e8, unit: 'm', tol: 0.005 },
+            ],
+            solution: `**a)** Strålen från solens övre kant tangerar månens övre kant och når axeln i spetsen. Avståndet från strålen till axeln minskar då likformigt från $R_\\text{sol}$ vid solen till $R_\\text{måne}$ vid månen och till $0$ vid spetsen. (Tangeringspunkterna ligger en aning från medelpunkterna, men eftersom vinkeln är mycket liten kan radierna räknas vid medelpunkterna.)
+
+Den stora triangeln från solens kant till spetsen och den lilla triangeln från månens kant till spetsen är likformiga. Höjderna förhåller sig som baserna:
+
+$$ \\dfrac{R_\\text{sol}}{D + L} = \\dfrac{R_\\text{måne}}{L} $$
+
+Multiplicera båda led med $L \\cdot (D + L)$:
+
+$$ R_\\text{sol} \\cdot L = R_\\text{måne} \\cdot (D + L) $$
+
+$$ R_\\text{sol} \\cdot L = R_\\text{måne} \\cdot D + R_\\text{måne} \\cdot L $$
+
+Subtrahera $R_\\text{måne} \\cdot L$ från båda led:
+
+$$ R_\\text{sol} \\cdot L - R_\\text{måne} \\cdot L = R_\\text{måne} \\cdot D $$
+
+$$ L \\cdot (R_\\text{sol} - R_\\text{måne}) = R_\\text{måne} \\cdot D $$
+
+Dividera båda led med $R_\\text{sol} - R_\\text{måne}$:
+
+$$ L = \\dfrac{R_\\text{måne} \\cdot D}{R_\\text{sol} - R_\\text{måne}} $$
+
+vilket skulle visas.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+R_\\text{sol} = 6{,}96 \\cdot 10^{8}\\ \\mathrm{m} \\\\
+R_\\text{måne} = 1{,}74 \\cdot 10^{6}\\ \\mathrm{m} \\\\
+D = 1{,}49 \\cdot 10^{11}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ L = \\dfrac{1{,}74 \\cdot 10^{6} \\cdot 1{,}49 \\cdot 10^{11}}{6{,}96 \\cdot 10^{8} - 1{,}74 \\cdot 10^{6}} = \\dfrac{2{,}5926 \\cdot 10^{17}}{6{,}9426 \\cdot 10^{8}} = 3{,}7343 \\cdot 10^{8}\\ \\mathrm{m} $$
+
+**Svar:** Kärnskuggan är ungefär $3{,}73 \\cdot 10^{8}\\ \\mathrm{m}$ lång.
+
+**c)** Platsen rakt under månen ligger en jordradie närmare månen än jordens medelpunkt:
+
+$$ 3{,}84 \\cdot 10^{8} - 6{,}37 \\cdot 10^{6} = 3{,}7763 \\cdot 10^{8}\\ \\mathrm{m} $$
+
+Det är längre än kärnskuggan, $3{,}7343 \\cdot 10^{8}\\ \\mathrm{m}$. Spetsen slutar alltså ungefär $4 \\cdot 10^{6}\\ \\mathrm{m}$ ovanför jordytan, och ingen plats hamnar i kärnskuggan.
+
+**Svar:** Förmörkelsen blir ringformig, eftersom kärnskuggan inte når ned till jordytan vid medelavståndet.
+
+**d)** Kärnskuggans spets måste minst nå jordytan, så avståndet mellan jordens och månens medelpunkter får högst vara $L$ plus en jordradie:
+
+$$ d = L + R_\\text{jord} = 3{,}7343 \\cdot 10^{8} + 6{,}37 \\cdot 10^{6} = 3{,}7980 \\cdot 10^{8}\\ \\mathrm{m} $$
+
+Att $D$ ändras något när månen flyttar sig påverkar inte $L$ märkbart, eftersom månens avstånd är så litet jämfört med avståndet till solen.
+
+Rimlighet: avståndet ligger mellan månens närmaste och mest avlägsna avstånd. Både totala och ringformiga förmörkelser förekommer alltså, precis som genomgången beskriver.
+
+**Svar:** Månens medelpunkt får vara högst ungefär $3{,}80 \\cdot 10^{8}\\ \\mathrm{m}$ från jordens medelpunkt.`,
+        },
+        {
+            level: 3,
+            question: `Månen avlägsnar sig från jorden med ungefär $3{,}8\\ \\mathrm{cm}$ per år. En total solförmörkelse kräver att månskivan är minst lika stor på himlen som solskivan. Det gynnsammaste fallet är när månen står som närmast jorden, $3{,}56 \\cdot 10^{8}\\ \\mathrm{m}$ (mellan medelpunkterna), samtidigt som jorden står som längst bort från solen, $1{,}52 \\cdot 10^{11}\\ \\mathrm{m}$. Solens radie är $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$, månens $1{,}74 \\cdot 10^{6}\\ \\mathrm{m}$ och jordens $6{,}37 \\cdot 10^{6}\\ \\mathrm{m}$.<br>a) Uppskatta om hur många år det inte längre kan bli några totala solförmörkelser. Räkna med avstånden mellan medelpunkterna.<br>b) En observatör som står rakt under månen är en jordradie närmare månen än jordens medelpunkt. Hur ändras svaret i a) om man tar hänsyn till det?<br>c) Vilka antaganden bygger uppskattningen på? Ge minst två och diskutera hur de påverkar svaret.
+
+Ange svaren i år.`,
+            answer: { value: 6.3e8, unit: 'år', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 6.3e8, unit: 'år', tol: 0.03 },
+                { del: 'b', value: 8.0e8, unit: 'år', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Solens vinkeldiameter är som minst när jorden står som längst bort:
+
+$$ \\alpha_\\text{sol} \\approx \\dfrac{2R_\\text{sol}}{d_\\text{sol}} = \\dfrac{2 \\cdot 6{,}96 \\cdot 10^{8}}{1{,}52 \\cdot 10^{11}} = 9{,}1579 \\cdot 10^{-3}\\ \\mathrm{rad} $$
+
+Total förmörkelse kräver att månens vinkeldiameter är minst lika stor:
+
+$$ \\dfrac{2R_\\text{måne}}{d_\\text{måne}} \\geq \\alpha_\\text{sol} \\quad \\Leftrightarrow \\quad d_\\text{måne} \\leq \\dfrac{2R_\\text{måne}}{\\alpha_\\text{sol}} $$
+
+Det största tillåtna avståndet är
+
+$$ d_\\text{gräns} = \\dfrac{2 \\cdot 1{,}74 \\cdot 10^{6}}{9{,}1579 \\cdot 10^{-3}} = 3{,}8000 \\cdot 10^{8}\\ \\mathrm{m} $$
+
+Månens närmaste avstånd måste alltså öka med
+
+$$ \\Delta d = 3{,}8000 \\cdot 10^{8} - 3{,}56 \\cdot 10^{8} = 2{,}400 \\cdot 10^{7}\\ \\mathrm{m} $$
+
+Med $3{,}8\\ \\mathrm{cm} = 0{,}038\\ \\mathrm{m}$ per år tar det
+
+$$ t = \\dfrac{2{,}400 \\cdot 10^{7}}{0{,}038} = 6{,}316 \\cdot 10^{8}\\ \\text{år} $$
+
+**Svar:** Om ungefär $6{,}3 \\cdot 10^{8}$ år, alltså drygt 600 miljoner år, kan det inte längre bli några totala solförmörkelser.
+
+**b)** För observatören är avståndet till månen $d_\\text{måne} - R_\\text{jord}$. Villkoret blir
+
+$$ d_\\text{måne} - R_\\text{jord} \\leq d_\\text{gräns} \\quad \\Leftrightarrow \\quad d_\\text{måne} \\leq d_\\text{gräns} + R_\\text{jord} $$
+
+$$ d_\\text{gräns} + R_\\text{jord} = 3{,}8000 \\cdot 10^{8} + 6{,}37 \\cdot 10^{6} = 3{,}8637 \\cdot 10^{8}\\ \\mathrm{m} $$
+
+$$ \\Delta d = 3{,}8637 \\cdot 10^{8} - 3{,}56 \\cdot 10^{8} = 3{,}037 \\cdot 10^{7}\\ \\mathrm{m} $$
+
+$$ t = \\dfrac{3{,}037 \\cdot 10^{7}}{0{,}038} = 7{,}992 \\cdot 10^{8}\\ \\text{år} $$
+
+**Svar:** Tiden blir längre, ungefär $8{,}0 \\cdot 10^{8}$ år, eftersom observatören står närmare månen och ser den lite större.
+
+**c)** Några antaganden:
+
+- **Att månen avlägsnar sig lika fort hela tiden.** Hastigheten beror på tidvattnet och på hur haven ligger, och den har varierat genom jordens historia. Minskar den blir tiden längre.
+- **Att solen behåller sin storlek.** Solen blir långsamt större och starkare när den åldras. Ett större $R_\\text{sol}$ gör solskivan större, och då upphör de totala förmörkelserna tidigare.
+- **Att banans form är densamma.** Uppskattningen förutsätter att skillnaden mellan månens närmaste och medelavstånd inte ändras.
+
+Rimlighet: genomgången säger att alla solförmörkelser blir ringformiga om några hundra miljoner år. Båda svaren stämmer med det.
+
+**Svar:** Uppskattningen bygger bland annat på att månen avlägsnar sig med konstant fart och att solens storlek och månbanans form inte ändras. Svaret är därför bara en storleksordning.`,
+        },
+        {
+            level: 3,
+            question: `Marsbilen Perseverance har filmat hur Mars måne Phobos passerar framför solen. Anta att passagen sker rakt ovanför marsbilen, som står vid Mars ekvator, och att Phobos går rakt över solskivans mitt.
+
+| Storhet | Värde |
+| --- | --- |
+| Phobos medelradie | $11{,}1\\ \\mathrm{km}$ |
+| Phobos banradie, räknad från Mars medelpunkt | $9\\,376\\ \\mathrm{km}$ |
+| Phobos omloppstid, i samma riktning som Mars roterar | $7{,}65\\ \\mathrm{h}$ |
+| Mars radie | $3\\,390\\ \\mathrm{km}$ |
+| Mars rotationstid | $24{,}6\\ \\mathrm{h}$ |
+| Avståndet mellan Mars och solen | $2{,}28 \\cdot 10^{11}\\ \\mathrm{m}$ |
+| Solens radie | $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$ |
+
+a) Kan Phobos ge en total solförmörkelse för marsbilen? Motivera med beräkningar.<br>b) Hur stor andel av solskivans area täcks som mest?<br>c) Uppskatta hur länge passagen varar, från första till sista kontakt mellan skivorna. Ange de antaganden du gör.
+
+Ange andelen i procent och tiden i sekunder.`,
+            answer: { value: 25, unit: 's', tol: 0.06 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 37, unit: '%', tol: 0.03 },
+                { del: 'c', value: 25, unit: 's', tol: 0.06 },
+            ],
+            solution: `**a)** Jämför skivornas vinkeldiametrar sedda från marsbilen, med $\\alpha \\approx \\dfrac{2R}{d}$ i radianer.
+
+Phobos står rakt ovanför marsbilen. Avståndet är då banradien minus Mars radie:
+
+$$ h = 9\\,376 - 3\\,390 = 5\\,986\\ \\mathrm{km} $$
+
+$$ \\alpha_\\text{Ph} \\approx \\dfrac{2 \\cdot 11{,}1}{5\\,986} = 3{,}7087 \\cdot 10^{-3}\\ \\mathrm{rad} $$
+
+För solen:
+
+$$ \\alpha_\\text{sol} \\approx \\dfrac{2 \\cdot 6{,}96 \\cdot 10^{8}}{2{,}28 \\cdot 10^{11}} = 6{,}1053 \\cdot 10^{-3}\\ \\mathrm{rad} $$
+
+Omräknat till grader är det $0{,}212^\\circ$ och $0{,}350^\\circ$. Phobos skiva är mindre än solskivan, så den kan aldrig täcka hela solen.
+
+**Svar:** Nej. Phobos ser bara ut att vara $0{,}212^\\circ$ bred, mot solens $0{,}350^\\circ$, så en ring av solskivan blir alltid kvar.
+
+**b)** Som mest ligger hela Phobos skiva framför solskivan. Areorna förhåller sig som kvadraten på diametrarna, och det gäller även för vinkeldiametrarna:
+
+$$ \\left( \\dfrac{\\alpha_\\text{Ph}}{\\alpha_\\text{sol}} \\right)^2 = \\left( \\dfrac{3{,}7087 \\cdot 10^{-3}}{6{,}1053 \\cdot 10^{-3}} \\right)^2 = 0{,}36901 $$
+
+**Svar:** Som mest täcks ungefär $37\\ \\%$ av solskivans area.
+
+**c)** Passagen varar så länge skivorna överlappar. Från första till sista kontakt måste Phobos flytta sig, i förhållande till solen, vinkeln
+
+$$ \\alpha_\\text{sol} + \\alpha_\\text{Ph} = 6{,}1053 \\cdot 10^{-3} + 3{,}7087 \\cdot 10^{-3} = 9{,}8140 \\cdot 10^{-3}\\ \\mathrm{rad} $$
+
+Det som avgör tiden är hur snabbt den vinkeln ändras sedd från marsbilen, och då rör sig både Phobos och solen över himlen.
+
+*Phobos.* Phobos fart i banan och marsbilens fart vid ekvatorn är
+
+$$ v_\\text{Ph} = \\dfrac{2\\pi \\cdot 9\\,376}{7{,}65} = 7\\,700{,}9\\ \\mathrm{km/h} \\qquad v_\\text{bil} = \\dfrac{2\\pi \\cdot 3\\,390}{24{,}6} = 865{,}86\\ \\mathrm{km/h} $$
+
+Båda rör sig åt samma håll, österut. Phobos går fortare, så sedd från marsbilen rör den sig österut med den relativa farten $7\\,700{,}9 - 865{,}86 = 6\\,835{,}0\\ \\mathrm{km/h}$. På avståndet $5\\,986\\ \\mathrm{km}$ ger det vinkelhastigheten
+
+$$ \\omega_\\text{Ph} = \\dfrac{6\\,835{,}0}{5\\,986} = 1{,}14183\\ \\mathrm{rad/h} $$
+
+*Solen.* När Mars roterar österut ser solen ut att vandra västerut, ett varv per rotation:
+
+$$ \\omega_\\text{sol} = \\dfrac{2\\pi}{24{,}6} = 0{,}25541\\ \\mathrm{rad/h} $$
+
+Phobos och solen rör sig alltså åt **motsatta** håll över himlen, och vinkeln mellan dem ändras med summan:
+
+$$ \\omega_\\text{rel} = 1{,}14183 + 0{,}25541 = 1{,}39724\\ \\mathrm{rad/h} $$
+
+$$ t = \\dfrac{9{,}8140 \\cdot 10^{-3}}{1{,}39724} = 7{,}0238 \\cdot 10^{-3}\\ \\mathrm{h} = 25{,}29\\ \\mathrm{s} $$
+
+Antaganden: Phobos är ett klot med radien $11{,}1\\ \\mathrm{km}$ (i själva verket är den avlång), avståndet till Phobos ändras inte under de få sekunderna, och Mars rörelse runt solen är försumbar jämfört med rotationen.
+
+Rimlighet: Phobos går ett varv på mindre än ett tredjedels marsdygn, så en kort passage är väntad. Perseverances filmer visar passager på under en minut.
+
+**Svar:** Passagen varar ungefär $25$ sekunder.`,
+        },
+        {
+            level: 3,
+            question: `Under en total månförmörkelse passerar månen genom jordens kärnskugga. Använd samma modell som för månens skugga: strålar från solens övre och nedre kant som tangerar jorden. Solens radie är $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$, jordens radie $6{,}37 \\cdot 10^{6}\\ \\mathrm{m}$, avståndet mellan solen och jorden $1{,}50 \\cdot 10^{11}\\ \\mathrm{m}$ och avståndet mellan jorden och månen $3{,}84 \\cdot 10^{8}\\ \\mathrm{m}$. Månens diameter är $3{,}48 \\cdot 10^{6}\\ \\mathrm{m}$.<br>a) Ta fram ett uttryck för kärnskuggans diameter på månens avstånd bakom jorden och beräkna den.<br>b) Hur många gånger större än månens diameter är kärnskuggans diameter där?<br>c) Månen rör sig genom skuggan med farten $3\\,400\\ \\mathrm{km/h}$ och passerar rakt genom skuggans mitt. Hur länge varar totaliteten?
+
+Ange diametern i meter och tiden i timmar.`,
+            answer: { value: 9.21e6, unit: 'm', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 9.21e6, unit: 'm', tol: 0.01 },
+                { del: 'b', value: 2.65, unit: 'gånger', tol: 0.01 },
+                { del: 'c', value: 1.7, unit: 'h', tol: 0.03 },
+            ],
+            solution: `**a)** Kalla solens radie $R_\\text{sol}$, jordens radie $R_\\text{jord}$, avståndet mellan solen och jorden $D$ och avståndet mellan jorden och månen $d$.
+
+Strålen från solens övre kant till jordens övre kant närmar sig axeln. Vid solen ligger den $R_\\text{sol}$ från axeln och vid jorden $R_\\text{jord}$ från axeln, så på sträckan $D$ minskar avståndet till axeln med $R_\\text{sol} - R_\\text{jord}$. Strålen är rak, så avståndet minskar lika mycket per meter även bakom jorden. På sträckan $d$ bakom jorden minskar det med
+
+$$ (R_\\text{sol} - R_\\text{jord}) \\cdot \\dfrac{d}{D} $$
+
+Kärnskuggans radie på månens avstånd blir därför
+
+$$ r = R_\\text{jord} - (R_\\text{sol} - R_\\text{jord}) \\cdot \\dfrac{d}{D} $$
+
+och diametern är $2r$.
+
+$$
+\\left[ \\begin{array}{l}
+R_\\text{sol} = 6{,}96 \\cdot 10^{8}\\ \\mathrm{m} \\\\
+R_\\text{jord} = 6{,}37 \\cdot 10^{6}\\ \\mathrm{m} \\\\
+D = 1{,}50 \\cdot 10^{11}\\ \\mathrm{m} \\\\
+d = 3{,}84 \\cdot 10^{8}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ (R_\\text{sol} - R_\\text{jord}) \\cdot \\dfrac{d}{D} = 6{,}8963 \\cdot 10^{8} \\cdot \\dfrac{3{,}84 \\cdot 10^{8}}{1{,}50 \\cdot 10^{11}} = 1{,}76545 \\cdot 10^{6}\\ \\mathrm{m} $$
+
+$$ r = 6{,}37 \\cdot 10^{6} - 1{,}76545 \\cdot 10^{6} = 4{,}60455 \\cdot 10^{6}\\ \\mathrm{m} $$
+
+$$ 2r = 9{,}2091 \\cdot 10^{6}\\ \\mathrm{m} $$
+
+**Svar:** Kärnskuggans diameter på månens avstånd är ungefär $9{,}21 \\cdot 10^{6}\\ \\mathrm{m}$.
+
+**b)**
+
+$$ \\dfrac{9{,}2091 \\cdot 10^{6}}{3{,}48 \\cdot 10^{6}} = 2{,}6463 $$
+
+**Svar:** Kärnskuggan är ungefär 2,65 gånger så bred som månen, vilket stämmer med genomgångens ”ungefär 2,5 gånger”.
+
+**c)** Totaliteten börjar när månens bakre kant passerat in i skuggan och slutar när dess främre kant når ut på andra sidan. Under den tiden flyttar sig månen skuggans diameter minus sin egen diameter:
+
+$$ s = 9{,}2091 \\cdot 10^{6} - 3{,}48 \\cdot 10^{6} = 5{,}7291 \\cdot 10^{6}\\ \\mathrm{m} = 5\\,729{,}1\\ \\mathrm{km} $$
+
+$$ t = \\dfrac{s}{v} = \\dfrac{5\\,729{,}1}{3\\,400} = 1{,}685\\ \\mathrm{h} $$
+
+Farten har två värdesiffror. Rimlighet: $1{,}685\\ \\mathrm{h}$ är ungefär 1 timme och 41 minuter, vilket stämmer med genomgångens längsta totalitet på 1 timme och 40 minuter.
+
+**Svar:** Totaliteten varar ungefär $1{,}7$ timmar.`,
+        },
+        {
+            level: 3,
+            question: `Månens bana lutar $\\beta = 5{,}1^\\circ$ mot ekliptikan. När månen har gått vinkeln $\\gamma$ längs sin bana från en nod ligger den på höjden $h$ ovanför ekliptikans plan. Avståndet mellan jorden och månen är $d = 3{,}84 \\cdot 10^{8}\\ \\mathrm{m}$. Använd den enkla modellen att skuggans mittlinje är parallell med ekliptikan och träffar jorden om $h$ är mindre än jordens radie, $6{,}37 \\cdot 10^{6}\\ \\mathrm{m}$.<br>a) Visa att $h = d \\cdot \\sin \\beta \\cdot \\sin \\gamma$.<br>b) Hur stor får $\\gamma$ högst vara vid nymåne för att skuggans mittlinje ska träffa jorden?<br>c) Vid nymåne står solen i samma riktning som månen. Räkna med att noderna står still i förhållande till stjärnorna. Hur många dygn varar det tidsfönster då en nymåne ger en förmörkelse vid noden?<br>d) Blir det säkert en sådan förmörkelse under varje förmörkelsesäsong? Motivera med en jämförelse.
+
+Ange vinkeln i grader och tiden i dygn.`,
+            answer: { value: 10.8, unit: '°', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 10.8, unit: '°', tol: 0.02 },
+                { del: 'c', value: 21.8, unit: 'dygn', tol: 0.02 },
+                { del: 'd' },
+            ],
+            solution: `**a)** Nodlinjen är skärningslinjen mellan månbanans plan och ekliptikans plan, och den går genom jorden. Dela upp månens läge i månbanans plan i en del längs nodlinjen, $d \\cdot \\cos \\gamma$, och en del vinkelrätt mot den, $d \\cdot \\sin \\gamma$.
+
+Delen längs nodlinjen ligger i båda planen och ger ingen höjd. Delen vinkelrätt mot nodlinjen ligger i månbanans plan, som är vridet vinkeln $\\beta$ kring nodlinjen. Den delen är alltså hypotenusan i en rätvinklig triangel, och höjden över ekliptikans plan är kateten mittemot vinkeln $\\beta$:
+
+$$ h = (d \\cdot \\sin \\gamma) \\cdot \\sin \\beta = d \\cdot \\sin \\beta \\cdot \\sin \\gamma $$
+
+vilket skulle visas.
+
+**b)** Villkoret är att höjden är mindre än jordens radie:
+
+$$ d \\cdot \\sin \\beta \\cdot \\sin \\gamma < R_\\text{jord} $$
+
+Dividera båda led med $d \\cdot \\sin \\beta$:
+
+$$ \\sin \\gamma < \\dfrac{R_\\text{jord}}{d \\cdot \\sin \\beta} $$
+
+$$
+\\left[ \\begin{array}{l}
+R_\\text{jord} = 6{,}37 \\cdot 10^{6}\\ \\mathrm{m} \\\\
+d = 3{,}84 \\cdot 10^{8}\\ \\mathrm{m} \\\\
+\\beta = 5{,}1^\\circ
+\\end{array} \\right]
+$$
+
+$$ \\sin \\gamma < \\dfrac{6{,}37 \\cdot 10^{6}}{3{,}84 \\cdot 10^{8} \\cdot \\sin 5{,}1^\\circ} = \\dfrac{6{,}37 \\cdot 10^{6}}{3{,}4135 \\cdot 10^{7}} = 0{,}18661 $$
+
+$$ \\gamma < 10{,}755^\\circ $$
+
+**Svar:** Nymånen måste inträffa högst ungefär $10{,}8^\\circ$ från en nod.
+
+**c)** Fönstret sträcker sig från $10{,}755^\\circ$ före noden till $10{,}755^\\circ$ efter, alltså över vinkeln
+
+$$ 2 \\cdot 10{,}755^\\circ = 21{,}510^\\circ $$
+
+Jorden går ett varv runt solen på ett år. Sett från jorden vandrar därför solen, och med den nymånens riktning, ett varv per år bland stjärnorna. Noderna står still, så i förhållande till dem blir det
+
+$$ \\dfrac{360^\\circ}{365{,}25\\ \\text{dygn}} = 0{,}98563^\\circ\\ \\text{per dygn} $$
+
+Fönstret varar därför
+
+$$ \\dfrac{21{,}510^\\circ}{0{,}98563^\\circ\\ \\text{per dygn}} = 21{,}824\\ \\text{dygn} $$
+
+**Svar:** Tidsfönstret varar ungefär $21{,}8$ dygn.
+
+**d)** Nymånar kommer med en synodisk månads mellanrum, $29{,}5$ dygn. Fönstret, $21{,}8$ dygn, är kortare än så. Det kan därför hända att en nymåne inträffar strax före fönstret och nästa strax efter, och då träffar skuggans mittlinje aldrig jorden under den säsongen.
+
+Modellen räknar bara med skuggans mittlinje. Halvskuggan är mycket bredare än jorden, så fönstret för en **partiell** förmörkelse är längre än en synodisk månad. Därför blir det minst en solförmörkelse varje säsong, men inte alltid en total eller ringformig.
+
+**Svar:** Nej. Fönstret på $21{,}8$ dygn är kortare än en synodisk månad på $29{,}5$ dygn, så en säsong kan passera utan att skuggans mittlinje träffar jorden.`,
+        },
+        {
+            level: 3,
+            question: `Genomgången säger att en och samma plats på jorden i genomsnitt ser en total solförmörkelse ungefär vart 375:e år. Kontrollera påståendet med en egen uppskattning. Under ett sekel inträffar ungefär 66 totala solförmörkelser. Ett typiskt totalitetsband är $160\\ \\mathrm{km}$ brett och $12\\,000\\ \\mathrm{km}$ långt. Jordens radie är $6\\,370\\ \\mathrm{km}$.<br>a) Uppskatta hur många år det i genomsnitt dröjer mellan två totala solförmörkelser på en given plats.<br>b) Ange två skäl till att verkliga platser kan få vänta betydligt längre eller kortare än medelvärdet.
+
+Ange svaret i år.`,
+            answer: { value: 400, unit: 'år', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 400, unit: 'år', tol: 0.1 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Idén är att räkna ut hur stor andel av jordytan som hamnar i totalitetsbanden under ett år. Om banden fördelas jämnt över jorden är det också sannolikheten att en viss plats träffas samma år.
+
+Jordytans area:
+
+$$ A = 4\\pi R^2 = 4\\pi \\cdot 6\\,370^2 = 5{,}0990 \\cdot 10^{8}\\ \\mathrm{km^2} $$
+
+Arean av ett band:
+
+$$ A_\\text{band} = 160 \\cdot 12\\,000 = 1{,}92 \\cdot 10^{6}\\ \\mathrm{km^2} $$
+
+Antal totala förmörkelser per år:
+
+$$ \\dfrac{66}{100} = 0{,}66\\ \\text{per år} $$
+
+Andelen av jordytan som täcks per år:
+
+$$ \\dfrac{0{,}66 \\cdot 1{,}92 \\cdot 10^{6}}{5{,}0990 \\cdot 10^{8}} = 2{,}4852 \\cdot 10^{-3} $$
+
+En plats träffas alltså i genomsnitt en gång på
+
+$$ \\dfrac{1}{2{,}4852 \\cdot 10^{-3}} = 402{,}4\\ \\text{år} $$
+
+Uppgifterna är ungefärliga, så svaret anges som en storleksordning. Rimlighet: $400$ år ligger nära genomgångens 375 år, så påståendet håller.
+
+**Svar:** Ungefär vart 400:e år, vilket stämmer bra med genomgångens 375 år.
+
+**b)** Några skäl:
+
+- **Banden är inte jämnt fördelade.** Förmörkelser sker bara under förmörkelsesäsongerna, och banden tenderar att hamna på olika breddgrader beroende på årstid. Platser nära polerna träffas annorlunda än platser nära ekvatorn.
+- **Banden har olika bredd och längd.** När skuggan träffar jordytan snett blir bandet bredare, och en förmörkelse med månen nära jorden ger ett bredare band. Medelvärdet döljer stora variationer.
+- **Slumpen.** Ett medelvärde på 400 år betyder inte att förmörkelserna kommer regelbundet. En plats kan få två totala förmörkelser inom några år och sedan inte få någon på tusen år.
+
+**Svar:** Banden är ojämnt fördelade över jorden och har olika storlek, och förmörkelserna kommer slumpmässigt, så den verkliga väntetiden varierar kraftigt kring medelvärdet.`,
+        },
+    ],
+    'fy2-5.4': [
+        {
+            level: 1,
+            question: `Grönt ljus med våglängden $520\\ \\mathrm{nm}$ och rött ljus med våglängden $650\\ \\mathrm{nm}$ passerar samma luftlager. Hur många gånger mer sprids det gröna ljuset än det röda?`,
+            solution: `Rayleighspridningen är omvänt proportionell mot våglängden i fjärde potens:
+
+$$\\sigma \\propto \\frac{1}{\\lambda^{4}}$$
+
+$$\\left[ \\begin{array}{l} \\lambda_\\text{grön} = 520\\ \\mathrm{nm} \\\\ \\lambda_\\text{röd} = 650\\ \\mathrm{nm} \\end{array} \\right]$$
+
+Kvoten mellan spridningarna blir därför kvoten mellan våglängderna, upp och ned, i fjärde potens. Proportionalitetskonstanten stryks:
+
+$$\\frac{\\sigma_\\text{grön}}{\\sigma_\\text{röd}} = \\frac{1/\\lambda_\\text{grön}^{4}}{1/\\lambda_\\text{röd}^{4}} = \\left( \\frac{\\lambda_\\text{röd}}{\\lambda_\\text{grön}} \\right)^{4} = \\left( \\frac{650}{520} \\right)^{4} = 1{,}25^{4} = 2{,}44\\ldots \\approx 2{,}4$$
+
+Rimligt: grönt har kortare våglängd än rött och ska spridas mer, men mindre än blått, som sprids ungefär sex gånger mer än rött.
+
+**Svar:** Det gröna ljuset sprids ungefär 2,4 gånger mer.`,
+            answer: { value: 2.4, unit: 'gånger', tol: 0.03 },
+        },
+        {
+            level: 1,
+            question: `Varför ser himlen blå ut åt nästan alla håll en klar dag?`,
+            choices: [
+                'Havet speglar sitt blå ljus mot atmosfären',
+                'Solen sänder ut mer blått ljus än någon annan färg',
+                'Blått ljus sprids mer än rött mot luftens molekyler och når oss från hela himlen',
+                'Luften absorberar det röda ljuset och sänder ut blått i stället',
+            ],
+            correct: 2,
+            solution: `Luftens molekyler, mest kväve och syre, sprider ljus med spridningen $\\sigma \\propto \\dfrac{1}{\\lambda^{4}}$. Blått ljus har kort våglängd och sprids därför mycket mer än rött. Det blå ljuset som sprids ut ur den direkta solstrålen går åt alla håll, och en del av det når ögat från varje riktning på himlen.
+
+Havet kan inte förklara att himlen är blå också över land, och solens spektrum har visserligen sin topp i det blågröna området, men solen sänder ut alla synliga färger. Luften absorberar inte rött och sänder ut blått: ljuset byter riktning, inte färg.
+
+**Svar:** Blått ljus sprids mer än rött mot luftens molekyler och når oss från hela himlen`,
+        },
+        {
+            level: 1,
+            question: `Spektrumet från en stjärna som liknar solen har sitt maximum vid våglängden $480\\ \\mathrm{nm}$. Bestäm stjärnans yttemperatur med Wiens förskjutningslag. Ange svaret i kelvin.`,
+            solution: `Wiens förskjutningslag kopplar ihop toppvåglängden och temperaturen:
+
+$$\\lambda_\\mathrm{max} \\cdot T = 2{,}8978 \\cdot 10^{-3}\\ \\mathrm{m \\cdot K}$$
+
+$$\\left[ \\begin{array}{l} \\lambda_\\mathrm{max} = 480\\ \\mathrm{nm} = 480 \\cdot 10^{-9}\\ \\mathrm{m} \\end{array} \\right]$$
+
+Vi löser ut temperaturen:
+
+$$T = \\frac{2{,}8978 \\cdot 10^{-3}}{480 \\cdot 10^{-9}} = 6\\,037\\ldots\\ \\mathrm{K} \\approx 6\\,040\\ \\mathrm{K}$$
+
+Rimligt: toppen ligger på kortare våglängd än solens (ungefär $500\\ \\mathrm{nm}$), så stjärnan ska vara något varmare än solens $5\\,800\\ \\mathrm{K}$.
+
+**Svar:** Yttemperaturen är ungefär $6\\,040\\ \\mathrm{K}$.`,
+            answer: { value: 6040, unit: 'K', tol: 0.02 },
+        },
+        {
+            level: 1,
+            question: `När solen står rakt ovanför oss passerar ljuset en luftmassa, $M = 1$. För grönt ljus är atmosfärens optiska tjocklek $\\tau = 0{,}10$. Andelen av ljuset som når marken i den direkta solstrålen är $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$.<br>a) Hur stor andel av det gröna ljuset når marken? Ange svaret i procent.<br>b) Hur stor andel sprids bort ur strålen på vägen? Ange svaret i procent.`,
+            solution: `**a)** Vi sätter in i uttrycket för andelen som når marken:
+
+$$T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$$
+
+$$\\left[ \\begin{array}{l} \\tau = 0{,}10 \\\\ M = 1 \\end{array} \\right]$$
+
+$$T(\\lambda) = e^{-0{,}10 \\cdot 1} = 0{,}9048\\ldots \\approx 90\\ \\%$$
+
+**Svar:** Ungefär 90 % av det gröna ljuset når marken.
+
+**b)** Det som inte når marken i strålen har spridits bort ur den:
+
+$$1 - 0{,}9048\\ldots = 0{,}0951\\ldots \\approx 9{,}5\\ \\%$$
+
+**Svar:** Ungefär 9,5 % sprids bort.`,
+            answer: { value: 90, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 90, unit: '%', tol: 0.02 },
+                { del: 'b', value: 9.5, unit: '%', tol: 0.03 },
+            ],
+        },
+        {
+            level: 1,
+            question: `Ljus med en viss våglängd sprids mot luftens molekyler. Hur ändras spridningen om våglängden halveras?`,
+            choices: [
+                'Den fördubblas',
+                'Den blir 4 gånger så stor',
+                'Den halveras',
+                'Den blir 16 gånger så stor',
+            ],
+            correct: 3,
+            solution: `Spridningen är omvänt proportionell mot våglängden i fjärde potens, $\\sigma \\propto \\dfrac{1}{\\lambda^{4}}$. När våglängden halveras blir nämnaren
+
+$$\\left( \\frac{\\lambda}{2} \\right)^{4} = \\frac{\\lambda^{4}}{16}$$
+
+alltså en sextondel så stor, och då blir spridningen 16 gånger större.
+
+**Svar:** Den blir 16 gånger så stor`,
+        },
+        {
+            level: 1,
+            question: `En astronaut på rymdstationen ISS ser solen som vit. En person på marken ser den mitt på dagen som vit med en gulaktig ton, och vid solnedgången som orange eller röd. Förklara skillnaderna.`,
+            solution: `**Utanför atmosfären.** Solens yta strålar nästan som en svart kropp vid omkring $5\\,800\\ \\mathrm{K}$. Spektrumet har sin topp vid ungefär $500\\ \\mathrm{nm}$, men solen sänder ut alla synliga våglängder, och blandningen av alla färger uppfattas som vit. Astronauten ser ljuset innan något har spridits bort.
+
+**Mitt på dagen.** Ljuset passerar ungefär en luftmassa. Luftens molekyler sprider korta våglängder mest, $\\sigma \\propto \\dfrac{1}{\\lambda^{4}}$, så lite av det blå ljuset sprids ut ur strålen. Resten av spektrumet går rakt igenom, och solen ser nästan vit ut med en svagt gulaktig ton.
+
+**Vid solnedgången.** Ljuset går snett genom atmosfären och passerar mycket mer luft, upp till omkring 38 luftmassor. På den långa vägen sprids nästan allt blått och mycket av det gröna bort, medan det röda ljuset slipper igenom. Solen ser då orange eller röd ut.
+
+**Svar:** Solen sänder ut alla synliga färger och är vit utanför atmosfären. Luften sprider bort det blå ljuset ur solstrålen, lite när vägen genom atmosfären är kort och nästan allt när den är lång, så solen blir mer gul, orange och röd ju lägre den står.`,
+        },
+        {
+            level: 1,
+            question: `Hur mycket luft solljuset passerar beror på hur högt solen står. I en enkel modell är atmosfären ett jämntjockt lager, och luftmassan blir då
+
+$$M = \\frac{1}{\\sin \\alpha}$$
+
+där $\\alpha$ är solens höjd över horisonten.
+
+<svg viewBox="0 0 440 220" width="643" height="321" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett platt lager av atmosfär mellan marken och en streckad överkant. En lodrät streckad linje visar lagrets tjocklek H ovanför en betraktare. Solljus kommer snett uppifrån vänster och når betraktaren under vinkeln alfa mot marken."><rect x="20" y="50" width="400" height="140" fill="#eaf2f9"/><line x1="20" y1="50" x2="420" y2="50" stroke="#7fa9cc" stroke-width="1.6" stroke-dasharray="6 4"/><line x1="20" y1="190" x2="420" y2="190" stroke="#8a9a6f" stroke-width="3"/><circle cx="34" cy="30" r="11" fill="#f2c744" stroke="#d9832a" stroke-width="1.6"/><line x1="45" y1="37" x2="57.5" y2="50" stroke="#d9832a" stroke-width="2" stroke-dasharray="3 3"/><line x1="57.5" y1="50" x2="290.5" y2="184.5" stroke="#d9832a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="287.0,188.8 298.0,188.8 291.4,180.0" fill="#d9832a"/><line x1="320" y1="50" x2="320" y2="190" stroke="#5b6472" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="300" cy="190" r="4" fill="#0f1620"/><path d="M 260 190 A 40 40 0 0 1 265.36 170" fill="none" stroke="#0f1620" stroke-width="1.6"/><text x="243" y="181" text-anchor="middle" font-size="14" font-style="italic" fill="#0f1620">α</text><text x="328" y="125" text-anchor="start" font-size="14" font-style="italic" fill="#0f1620">H</text><text x="415" y="42" text-anchor="end" font-size="13" fill="#0f1620">Atmosfärens överkant</text><text x="150" y="88" text-anchor="start" font-size="13" fill="#0f1620">Solljus</text><text x="300" y="209" text-anchor="middle" font-size="13" fill="#0f1620">Betraktare</text></svg>
+
+Hur stor är luftmassan när solen står $30^{\\circ}$ över horisonten?`,
+            solution: `Vi sätter in solens höjd i modellen:
+
+$$M = \\frac{1}{\\sin \\alpha}$$
+
+$$\\left[ \\begin{array}{l} \\alpha = 30^{\\circ} \\end{array} \\right]$$
+
+$$M = \\frac{1}{\\sin 30^{\\circ}} = \\frac{1}{0{,}50} = 2{,}0$$
+
+Ljuset går alltså dubbelt så lång väg genom luften som när solen står rakt ovanför oss ($\\alpha = 90^{\\circ}$ ger $M = 1$). I figuren är den sneda vägen genom lagret dubbelt så lång som tjockleken $H$.
+
+**Svar:** Luftmassan är 2,0.`,
+            answer: { value: 2.0, unit: '', tol: 0.02 },
+        },
+        {
+            level: 2,
+            question: `För blått ljus ($450\\ \\mathrm{nm}$) är atmosfärens optiska tjocklek $\\tau = 0{,}21$ och för rött ljus ($650\\ \\mathrm{nm}$) är den $\\tau = 0{,}048$. Andelen som når marken i den direkta solstrålen är $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$. Kvällssolen står så lågt att ljuset passerar luftmassan $M = 10$.<br>a) Hur stor andel av det blå ljuset når marken? Ange svaret i procent.<br>b) Hur stor andel av det röda ljuset når marken? Ange svaret i procent.<br>c) Hur många gånger större är andelen rött än andelen blått som når marken?`,
+            solution: `Andelen som når marken är
+
+$$T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$$
+
+$$\\left[ \\begin{array}{l} \\tau_\\text{blå} = 0{,}21 \\\\ \\tau_\\text{röd} = 0{,}048 \\\\ M = 10 \\end{array} \\right]$$
+
+**a)**
+
+$$T_\\text{blå} = e^{-0{,}21 \\cdot 10} = e^{-2{,}1} = 0{,}1224\\ldots \\approx 12\\ \\%$$
+
+**Svar:** Ungefär 12 % av det blå ljuset når marken.
+
+**b)**
+
+$$T_\\text{röd} = e^{-0{,}048 \\cdot 10} = e^{-0{,}48} = 0{,}6187\\ldots \\approx 62\\ \\%$$
+
+**Svar:** Ungefär 62 % av det röda ljuset når marken.
+
+**c)** Vi jämför de oavrundade andelarna:
+
+$$\\frac{T_\\text{röd}}{T_\\text{blå}} = \\frac{0{,}6187\\ldots}{0{,}1224\\ldots} = 5{,}05\\ldots \\approx 5{,}1$$
+
+Solljuset som når fram innehåller alltså fem gånger så stor andel av det ursprungliga röda ljuset som av det blå. Det är därför kvällssolen ser orange ut.
+
+**Svar:** Andelen rött är ungefär 5,1 gånger större.`,
+            answer: { value: 5.1, unit: 'gånger', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 12, unit: '%', tol: 0.04 },
+                { del: 'b', value: 62, unit: '%', tol: 0.02 },
+                { del: 'c', value: 5.1, unit: 'gånger', tol: 0.03 },
+            ],
+        },
+        {
+            level: 2,
+            question: `För ljus med våglängden $550\\ \\mathrm{nm}$ är atmosfärens optiska tjocklek $\\tau = 0{,}098$. Den optiska tjockleken är proportionell mot $\\dfrac{1}{\\lambda^{4}}$, precis som spridningen.<br>a) Bestäm den optiska tjockleken för violett ljus med våglängden $400\\ \\mathrm{nm}$.<br>b) Solen står $20^{\\circ}$ över horisonten. Hur stor andel av det violetta ljuset når marken i den direkta solstrålen? Använd $M = \\dfrac{1}{\\sin \\alpha}$, där $\\alpha$ är solens höjd över horisonten, och $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$. Ange svaret i procent.`,
+            solution: `**a)** Eftersom $\\tau \\propto \\dfrac{1}{\\lambda^{4}}$ gäller för två våglängder
+
+$$\\frac{\\tau_{400}}{\\tau_{550}} = \\left( \\frac{550}{400} \\right)^{4}$$
+
+$$\\tau_{400} = 0{,}098 \\cdot \\left( \\frac{550}{400} \\right)^{4} = 0{,}098 \\cdot 3{,}574\\ldots = 0{,}3502\\ldots \\approx 0{,}35$$
+
+**Svar:** Den optiska tjockleken är ungefär 0,35.
+
+**b)** Först luftmassan:
+
+$$M = \\frac{1}{\\sin 20^{\\circ}} = \\frac{1}{0{,}3420\\ldots} = 2{,}923\\ldots$$
+
+Sedan andelen som når marken, med de oavrundade värdena:
+
+$$T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M} = e^{-0{,}3502\\ldots \\cdot 2{,}923\\ldots} = e^{-1{,}024\\ldots} = 0{,}3590\\ldots \\approx 36\\ \\%$$
+
+Rimligt: violett har kortast våglängd i det synliga området, och redan vid måttligt låg sol sprids mer än hälften av det bort ur strålen.
+
+**Svar:** Ungefär 36 % av det violetta ljuset når marken.`,
+            answer: { value: 36, unit: '%', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 0.35, unit: '', tol: 0.03 },
+                { del: 'b', value: 36, unit: '%', tol: 0.03 },
+            ],
+        },
+        {
+            level: 2,
+            question: `Grafen visar hur stor andel av det blå ljuset i den direkta solstrålen som når marken, som funktion av luftmassan $M$. Andelen följer $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$.
+
+${makeDiagram({
+    xMin: 0, xMax: 12, yMin: 0, yMax: 100,
+    xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    yTicks: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+    xLabel: '<tspan font-style="italic">M</tspan>',
+    yLabel: 'Andel som når marken (%)',
+    paths: [{ points: Array.from({ length: 121 }, (_, i) => [i / 10, 100 * Math.exp(-Math.LN2 / 3 * i / 10)]), color: '#2563c9' }],
+})}
+
+a) Bestäm atmosfärens optiska tjocklek $\\tau$ för det blå ljuset.<br>b) Hur stor andel av det blå ljuset når marken vid luftmassan $M = 12$? Ange svaret i procent.`,
+            solution: `**a)** Vi läser av en punkt där kurvan går genom ett hörn i rutnätet: vid $M = 3$ är andelen $50\\ \\%$, alltså $T(\\lambda) = 0{,}50$. Vi sätter in i sambandet och löser ut den optiska tjockleken genom att logaritmera båda led:
+
+$$e^{-\\tau \\cdot M} = 0{,}50$$
+
+$$-\\tau \\cdot M = \\ln 0{,}50$$
+
+$$\\tau = \\frac{-\\ln 0{,}50}{M} = \\frac{0{,}6931\\ldots}{3} = 0{,}2310\\ldots \\approx 0{,}23$$
+
+**Svar:** Den optiska tjockleken är ungefär 0,23.
+
+**b)** Vi använder det oavrundade värdet:
+
+$$T(\\lambda) = e^{-0{,}2310\\ldots \\cdot 12} = e^{-2{,}772\\ldots} = 0{,}0625 = 6{,}25\\ \\%$$
+
+Det går att se utan räknare också: varje gång luftmassan ökar med 3 halveras andelen. Från $M = 0$ till $M = 12$ halveras den fyra gånger, och $\\left( \\dfrac{1}{2} \\right)^{4} = \\dfrac{1}{16} = 6{,}25\\ \\%$.
+
+**Svar:** Ungefär 6,3 % av det blå ljuset når marken.`,
+            answer: { value: 6.3, unit: '%', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 0.23, unit: '', tol: 0.03 },
+                { del: 'b', value: 6.3, unit: '%', tol: 0.03 },
+            ],
+        },
+        {
+            level: 2,
+            question: `Vid havsytan är atmosfärens optiska tjocklek för blått ljus $\\tau = 0{,}21$. På en hög bergstopp finns bara 60 % så mycket luft ovanför observatören, och den optiska tjockleken är proportionell mot mängden luft. Solen står $10^{\\circ}$ över horisonten. Använd $M = \\dfrac{1}{\\sin \\alpha}$ och $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$.<br>a) Hur stor andel av det blå ljuset når fram vid havsytan? Ange svaret i procent.<br>b) Hur stor andel når fram på bergstoppen? Ange svaret i procent.<br>c) Förklara med hjälp av resultaten varför solen ser vitare ut på höga berg, även när den står lågt.`,
+            solution: `Solen står $\\alpha = 10^{\\circ}$ över horisonten, så luftmassan är
+
+$$M = \\frac{1}{\\sin 10^{\\circ}} = \\frac{1}{0{,}1736\\ldots} = 5{,}758\\ldots$$
+
+**a)** Vid havsytan:
+
+$$T(\\lambda) = e^{-0{,}21 \\cdot 5{,}758\\ldots} = e^{-1{,}209\\ldots} = 0{,}2983\\ldots \\approx 30\\ \\%$$
+
+**Svar:** Ungefär 30 % av det blå ljuset når fram.
+
+**b)** På bergstoppen är den optiska tjockleken 60 % av värdet vid havsytan:
+
+$$\\tau_\\text{berg} = 0{,}60 \\cdot 0{,}21 = 0{,}126$$
+
+$$T(\\lambda) = e^{-0{,}126 \\cdot 5{,}758\\ldots} = e^{-0{,}7256\\ldots} = 0{,}4840\\ldots \\approx 48\\ \\%$$
+
+**Svar:** Ungefär 48 % av det blå ljuset når fram.
+
+**c)** På berget når ungefär $\\dfrac{0{,}4840\\ldots}{0{,}2983\\ldots} \\approx 1{,}6$ gånger så stor andel av det blå ljuset fram. Det röda ljuset sprids lite på båda platserna, så skillnaden mellan rött och blått i solstrålen blir mindre på berget. Färgerna i solljuset är då jämnare blandade, och solen ser vitare ut.
+
+**Svar:** Med mindre luft ovanför sprids mindre av det blå ljuset bort ur strålen, så solljuset behåller mer av sitt blå och ser vitare ut.`,
+            answer: { value: 48, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 30, unit: '%', tol: 0.02 },
+                { del: 'b', value: 48, unit: '%', tol: 0.02 },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 2,
+            question: `Solens yta strålar nästan som en svart kropp med temperaturen $5\\,778\\ \\mathrm{K}$.<br>a) Bestäm våglängden där solens utstrålning är störst. Ange svaret i nanometer.<br>b) Hur många gånger mer sprids ljus med den våglängden än rött ljus med våglängden $700\\ \\mathrm{nm}$?`,
+            solution: `**a)** Wiens förskjutningslag:
+
+$$\\lambda_\\mathrm{max} \\cdot T = 2{,}8978 \\cdot 10^{-3}\\ \\mathrm{m \\cdot K}$$
+
+$$\\left[ \\begin{array}{l} T = 5\\,778\\ \\mathrm{K} \\end{array} \\right]$$
+
+$$\\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{5\\,778} = 5{,}015\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 502\\ \\mathrm{nm}$$
+
+**Svar:** Utstrålningen är störst vid ungefär $502\\ \\mathrm{nm}$.
+
+**b)** Rayleighspridningen är omvänt proportionell mot $\\lambda^{4}$, så
+
+$$\\frac{\\sigma_{502}}{\\sigma_{700}} = \\left( \\frac{700}{501{,}5\\ldots} \\right)^{4} = 3{,}795\\ldots \\approx 3{,}8$$
+
+Rimligt: $502\\ \\mathrm{nm}$ ligger mellan blått ($450\\ \\mathrm{nm}$, ungefär sex gånger mer spridning än rött) och rött.
+
+**Svar:** Ljuset vid toppen sprids ungefär 3,8 gånger mer än det röda.`,
+            answer: { value: 3.8, unit: 'gånger', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 502, unit: 'nm', tol: 0.01 },
+                { del: 'b', value: 3.8, unit: 'gånger', tol: 0.03 },
+            ],
+        },
+        {
+            level: 2,
+            question: `Vilken våglängd har ljus som sprids 5,0 gånger mer än rött ljus med våglängden $700\\ \\mathrm{nm}$? Vilken färg har det ljuset? Ange våglängden i nanometer.`,
+            solution: `Spridningen är omvänt proportionell mot $\\lambda^{4}$:
+
+$$\\frac{\\sigma}{\\sigma_\\text{röd}} = \\left( \\frac{\\lambda_\\text{röd}}{\\lambda} \\right)^{4}$$
+
+$$\\left[ \\begin{array}{l} \\dfrac{\\sigma}{\\sigma_\\text{röd}} = 5{,}0 \\\\ \\lambda_\\text{röd} = 700\\ \\mathrm{nm} \\end{array} \\right]$$
+
+Vi tar fjärde roten ur båda led och löser ut $\\lambda$:
+
+$$\\frac{\\lambda_\\text{röd}}{\\lambda} = \\sqrt[4]{5{,}0} = 1{,}495\\ldots$$
+
+$$\\lambda = \\frac{700}{1{,}495\\ldots} = 468{,}1\\ldots\\ \\mathrm{nm} \\approx 470\\ \\mathrm{nm}$$
+
+Ljus med våglängden omkring $470\\ \\mathrm{nm}$ är blått. Rimligt: blått vid $450\\ \\mathrm{nm}$ sprids ungefär sex gånger mer än rött, och fem gånger ska ge en något längre våglängd.
+
+**Svar:** Våglängden är ungefär $470\\ \\mathrm{nm}$, och ljuset är blått.`,
+            answer: { value: 470, unit: 'nm', tol: 0.02 },
+        },
+        {
+            level: 2,
+            question: `När solen står rakt ovanför oss ($M = 1$) sprids 19 % av det blå ljuset bort ur den direkta solstrålen. Andelen som når marken är $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$. Hur stor andel av det blå ljuset når marken när ljuset passerar luftmassan $M = 5$? Ange svaret i procent.`,
+            solution: `Vid $M = 1$ når $100\\ \\% - 19\\ \\% = 81\\ \\%$ fram:
+
+$$e^{-\\tau} = 0{,}81$$
+
+Vid luftmassan $M$ kan andelen skrivas med en potenslag:
+
+$$T(\\lambda) = e^{-\\tau \\cdot M} = \\left( e^{-\\tau} \\right)^{M}$$
+
+Varje luftmassa släpper alltså igenom 81 % av det som når in i den. Med $M = 5$:
+
+$$T(\\lambda) = 0{,}81^{5} = 0{,}3486\\ldots \\approx 35\\ \\%$$
+
+Rimligt: fem lager som vart och ett tar bort en femtedel lämnar betydligt mindre än hälften kvar, men inte nära noll.
+
+**Svar:** Ungefär 35 % av det blå ljuset når marken.`,
+            answer: { value: 35, unit: '%', tol: 0.03 },
+        },
+        {
+            level: 3,
+            question: `För ljus med våglängden $550\\ \\mathrm{nm}$ är atmosfärens optiska tjocklek $\\tau = 0{,}098$, och den optiska tjockleken är proportionell mot $\\dfrac{1}{\\lambda^{4}}$. Utanför atmosfären har solljuset ett visst förhållande mellan intensiteten vid $650\\ \\mathrm{nm}$ (rött) och vid $450\\ \\mathrm{nm}$ (blått). En kväll mäter en observatör att detta förhållande i den direkta solstrålen är 3,0 gånger så stort som utanför atmosfären.<br>a) Hur stor är luftmassan $M$ som ljuset passerat?<br>b) Hur högt över horisonten står solen? Använd modellen $M = \\dfrac{1}{\\sin \\alpha}$. Ange svaret i grader.<br>c) Modellen $M = \\dfrac{1}{\\sin \\alpha}$ bygger på en platt atmosfär. Bedöm om den går att använda här.`,
+            solution: `**a)** Den optiska tjockleken för de två våglängderna, skalad från $550\\ \\mathrm{nm}$:
+
+$$\\tau_\\text{blå} = 0{,}098 \\cdot \\left( \\frac{550}{450} \\right)^{4} = 0{,}2186\\ldots \\qquad \\tau_\\text{röd} = 0{,}098 \\cdot \\left( \\frac{550}{650} \\right)^{4} = 0{,}05023\\ldots$$
+
+Kalla intensiteterna utanför atmosfären $I_\\text{röd,0}$ och $I_\\text{blå,0}$. I solstrålen vid marken har var och en multiplicerats med sin andel $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$, så förhållandet vid marken är
+
+$$\\frac{I_\\text{röd}}{I_\\text{blå}} = \\frac{I_\\text{röd,0} \\cdot e^{-\\tau_\\text{röd} M}}{I_\\text{blå,0} \\cdot e^{-\\tau_\\text{blå} M}} = \\frac{I_\\text{röd,0}}{I_\\text{blå,0}} \\cdot e^{(\\tau_\\text{blå} - \\tau_\\text{röd}) M}$$
+
+Förhållandet har alltså vuxit med faktorn $e^{(\\tau_\\text{blå} - \\tau_\\text{röd}) M}$, och den ska vara 3,0. De okända intensiteterna utanför atmosfären stryks. Vi logaritmerar båda led:
+
+$$e^{(\\tau_\\text{blå} - \\tau_\\text{röd}) M} = 3{,}0$$
+
+$$(\\tau_\\text{blå} - \\tau_\\text{röd}) \\cdot M = \\ln 3{,}0$$
+
+$$M = \\frac{\\ln 3{,}0}{0{,}2186\\ldots - 0{,}05023\\ldots} = \\frac{1{,}0986\\ldots}{0{,}1684\\ldots} = 6{,}521\\ldots \\approx 6{,}5$$
+
+**Svar:** Luftmassan är ungefär 6,5.
+
+**b)** Vi löser ut solens höjd ur modellen:
+
+$$M = \\frac{1}{\\sin \\alpha} \\quad \\Longleftrightarrow \\quad \\sin \\alpha = \\frac{1}{M} = \\frac{1}{6{,}521\\ldots} = 0{,}1533\\ldots$$
+
+$$\\alpha = 8{,}82\\ldots^{\\circ} \\approx 8{,}8^{\\circ}$$
+
+**Svar:** Solen står ungefär $8{,}8^{\\circ}$ över horisonten.
+
+**c)** Den platta modellen ger oändlig luftmassa vid horisonten, där den verkliga luftmassan bara är omkring 38. Felet är alltså stort nära horisonten men minskar snabbt när solen stiger, eftersom jordens krökning bara märks när ljuset går nästan vågrätt. Vid $M \\approx 6{,}5$ ligger vi långt under 38, så modellen bör ge en rimlig vinkel. Eftersom den platta modellen räknar med något för mycket luft vid låg sol ger den en något för stor vinkel: en modell som tar hänsyn till jordens krökning ger ungefär $8{,}5^{\\circ}$ i stället för $8{,}8^{\\circ}$. Störst osäkerhet ger i stället antagandet att bara Rayleighspridning påverkar färgen: stoft och dis i luften ändrar också förhållandet.
+
+**Svar:** Modellen är rimlig vid knappt $9^{\\circ}$ höjd, men den blir oanvändbar nära horisonten, och stoft i luften gör beräkningen osäkrare än modellen gör.`,
+            answer: { value: 8.8, unit: '°', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 6.5, unit: '', tol: 0.03 },
+                { del: 'b', value: 8.8, unit: '°', tol: 0.03 },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 3,
+            question: `När solen ligger precis vid horisonten passerar ljuset omkring 38 luftmassor. För ljus med våglängden $550\\ \\mathrm{nm}$ är atmosfärens optiska tjocklek $\\tau = 0{,}098$, och den optiska tjockleken är proportionell mot $\\dfrac{1}{\\lambda^{4}}$. Andelen som når marken är $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$.<br>a) Vid vilken våglängd når andelen $\\dfrac{1}{e} \\approx 37\\ \\%$ fram när solen ligger vid horisonten? Ange svaret i nanometer.<br>b) Det synliga området sträcker sig ungefär från $380\\ \\mathrm{nm}$ till $750\\ \\mathrm{nm}$. Vad säger resultatet om färgen hos solen vid horisonten, och om hur ljusstark den är jämfört med mitt på dagen?`,
+            solution: `**a)** Andelen är $\\dfrac{1}{e} = e^{-1}$ när exponenten är $-1$:
+
+$$\\tau(\\lambda) \\cdot M = 1 \\quad \\Longleftrightarrow \\quad \\tau(\\lambda) = \\frac{1}{M} = \\frac{1}{38} = 0{,}02631\\ldots$$
+
+Eftersom $\\tau \\propto \\dfrac{1}{\\lambda^{4}}$ gäller
+
+$$\\frac{\\tau(\\lambda)}{\\tau_{550}} = \\left( \\frac{550}{\\lambda} \\right)^{4}$$
+
+Vi löser ut $\\lambda$:
+
+$$\\lambda = 550 \\cdot \\sqrt[4]{\\frac{\\tau_{550}}{\\tau(\\lambda)}} = 550 \\cdot \\sqrt[4]{\\frac{0{,}098}{0{,}02631\\ldots}} = 550 \\cdot 1{,}389\\ldots = 764{,}0\\ldots\\ \\mathrm{nm} \\approx 760\\ \\mathrm{nm}$$
+
+**Svar:** Vid ungefär $760\\ \\mathrm{nm}$.
+
+**b)** Våglängden $760\\ \\mathrm{nm}$ ligger strax utanför den röda änden av det synliga området. Alla synliga våglängder är kortare och har därför större optisk tjocklek, så **varje** synlig färg dämpas till mindre än 37 %. Dämpningen växer snabbt mot kortare våglängder: vid $550\\ \\mathrm{nm}$ är exponenten $0{,}098 \\cdot 38 = 3{,}7$ och andelen $e^{-3{,}7} \\approx 2{,}4\\ \\%$, och för blått är den ännu mycket mindre. Bara den röda änden av spektrumet slipper igenom i någon större mängd, så solen ser mörkt orange eller röd ut. Den är dessutom mycket ljussvagare än mitt på dagen, eftersom även det röda ljuset har dämpats kraftigt.
+
+**Svar:** Alla synliga färger dämpas till under 37 %, och de korta våglängderna nästan helt, så solen vid horisonten är röd och mycket ljussvagare än mitt på dagen.`,
+            answer: { value: 760, unit: 'nm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 760, unit: 'nm', tol: 0.02 },
+                { del: 'b' },
+            ],
+        },
+        {
+            level: 3,
+            question: `En forskargrupp mäter atmosfärens optiska tjocklek $\\tau$ vid fyra våglängder en mycket klar dag.
+
+| Våglängd $\\lambda$ (nm) | Optisk tjocklek $\\tau$ |
+| --- | --- |
+| 400 | 0,350 |
+| 500 | 0,143 |
+| 600 | 0,0692 |
+| 700 | 0,0374 |
+
+a) Anta att $\\tau = k \\cdot \\lambda^{-n}$, där $k$ och $n$ är konstanter. Bestäm $n$ och visa att mätningarna stämmer med Rayleighspridning.<br>b) En disig dag i en stad, med mycket stoft och små vattendroppar i luften, ger mätningarna i stället $n \\approx 1{,}3$. Hur påverkar det himlens färg? Motivera.`,
+            solution: `**a)** Konstanten $k$ försvinner om vi bildar kvoten mellan två mätningar:
+
+$$\\frac{\\tau_1}{\\tau_2} = \\frac{k \\cdot \\lambda_1^{-n}}{k \\cdot \\lambda_2^{-n}} = \\left( \\frac{\\lambda_2}{\\lambda_1} \\right)^{n}$$
+
+Vi logaritmerar båda led och löser ut $n$:
+
+$$\\ln \\frac{\\tau_1}{\\tau_2} = n \\cdot \\ln \\frac{\\lambda_2}{\\lambda_1} \\quad \\Longleftrightarrow \\quad n = \\frac{\\ln (\\tau_1 / \\tau_2)}{\\ln (\\lambda_2 / \\lambda_1)}$$
+
+Med ytterpunkterna $400\\ \\mathrm{nm}$ och $700\\ \\mathrm{nm}$ blir mätfelen minst betydelsefulla:
+
+$$n = \\frac{\\ln (0{,}350 / 0{,}0374)}{\\ln (700 / 400)} = \\frac{2{,}236\\ldots}{0{,}5596\\ldots} = 3{,}996\\ldots \\approx 4{,}0$$
+
+Som kontroll ger mittpunkterna $500\\ \\mathrm{nm}$ och $600\\ \\mathrm{nm}$:
+
+$$n = \\frac{\\ln (0{,}143 / 0{,}0692)}{\\ln (600 / 500)} = \\frac{0{,}7258\\ldots}{0{,}1823\\ldots} = 3{,}98\\ldots \\approx 4{,}0$$
+
+Båda paren ger $n \\approx 4$, alltså $\\tau \\propto \\dfrac{1}{\\lambda^{4}}$, precis som Rayleighspridning.
+
+**Svar:** $n \\approx 4{,}0$, vilket stämmer med Rayleighspridningens $\\dfrac{1}{\\lambda^{4}}$.
+
+**b)** Med $n \\approx 1{,}3$ beror spridningen mycket svagare på våglängden. Blått ljus vid $450\\ \\mathrm{nm}$ sprids då bara $\\left( \\dfrac{700}{450} \\right)^{1{,}3} \\approx 1{,}8$ gånger mer än rött, i stället för omkring 6 gånger med $n = 4$. Det spridda ljuset innehåller då nästan alla färger i ungefär samma proportioner som solljuset, och en blandning av alla färger uppfattas som vit. Himlen blir blekt blåvit eller grå i stället för klarblå.
+
+**Svar:** Himlen blir blekare och vitare, eftersom stoftet och dropparna sprider alla färger nästan lika mycket.`,
+            answer: { value: 4.0, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 4.0, unit: '', etikett: '$n =$', tol: 0.03 },
+                { del: 'b' },
+            ],
+        },
+        {
+            level: 3,
+            question: `Violett ljus sprids ännu mer än blått, ändå ser vi himlen som blå. Uppmätt vid marken är solens strålning per nanometer vid $400\\ \\mathrm{nm}$ (violett) 0,85 gånger så stor som vid $450\\ \\mathrm{nm}$ (blått). Ögats känslighet för ljus är 0,038 vid $450\\ \\mathrm{nm}$ och 0,0004 vid $400\\ \\mathrm{nm}$, uttryckt som andelar av känsligheten där ögat är som känsligast.<br>a) Hur många gånger mer violett än blått ljus innehåller det spridda himmelsljuset, räknat per nanometer?<br>b) Hur många gånger starkare uppfattar ögat det blå bidraget än det violetta?<br>c) Förklara med hjälp av resultaten varför himlen ser blå ut och inte violett.`,
+            solution: `**a)** Det spridda ljuset vid en våglängd är solljuset vid den våglängden gånger spridningen, som är proportionell mot $\\dfrac{1}{\\lambda^{4}}$. Kvoten mellan violett och blått blir
+
+$$\\frac{I_{400}}{I_{450}} = 0{,}85 \\cdot \\left( \\frac{450}{400} \\right)^{4} = 0{,}85 \\cdot 1{,}601\\ldots = 1{,}361\\ldots \\approx 1{,}4$$
+
+**Svar:** Himmelsljuset innehåller ungefär 1,4 gånger mer violett än blått ljus.
+
+**b)** Ögat väger varje våglängd med sin känslighet. Det uppfattade förhållandet mellan blått och violett är
+
+$$\\frac{0{,}038 \\cdot 1}{0{,}0004 \\cdot 1{,}361\\ldots} = \\frac{0{,}038}{0{,}000544\\ldots} = 69{,}7\\ldots \\approx 70$$
+
+Känsligheten vid $400\\ \\mathrm{nm}$ har bara en värdesiffra, så svaret är en uppskattning.
+
+**Svar:** Ögat uppfattar det blå bidraget ungefär 70 gånger starkare.
+
+**c)** Det spridda ljuset innehåller faktiskt mer violett än blått, trots att solen sänder ut mindre violett, eftersom spridningen ökar så kraftigt med kortare våglängd. Men ögat är nästan blint för violett vid $400\\ \\mathrm{nm}$, så det violetta bidraget märks knappt. Dessutom innehåller himmelsljuset en del grönt och lite rött, och tillsammans med det dominerande blå ger blandningen intrycket av en ljusblå himmel.
+
+**Svar:** Himlen sprider mest violett, men ögat är så okänsligt för violett att det blå ljuset dominerar det vi uppfattar.`,
+            answer: { value: 70, unit: 'gånger', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 1.4, unit: 'gånger', tol: 0.04 },
+                { del: 'b', value: 70, unit: 'gånger', tol: 0.05 },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 3,
+            question: `Teorin säger att solljuset vid horisonten passerar omkring 38 luftmassor. Det går att uppskatta det talet med en enkel modell: atmosfären är ett lager med jämn täthet och tjockleken $H = 8{,}0\\ \\mathrm{km}$, och jordens radie är $R = 6\\,371\\ \\mathrm{km}$. Ljuset från solen vid horisonten går vågrätt in till betraktaren genom lagret. Figuren är inte skalenlig.
+
+<svg viewBox="20 0 400 300" width="555" height="438" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Jorden ritad som en cirkel med radien R kring medelpunkten. Utanför ligger atmosfären som ett skal med tjockleken H. En betraktare står överst på jorden. En vågrät stråle av solljus kommer in från höger, där den korsar atmosfärens yttre kant, och går fram till betraktaren. En linje från medelpunkten till betraktaren är R, och en linje från medelpunkten till punkten där strålen går in i atmosfären är R plus H. Vid betraktaren är vinkeln rät."><circle cx="130" cy="270" r="260" fill="#eaf2f9" stroke="#7fa9cc" stroke-width="1.6" stroke-dasharray="6 4"/><circle cx="130" cy="270" r="200" fill="#f1f3e8" stroke="#8a9a6f" stroke-width="2.4"/><line x1="130" y1="270" x2="130" y2="70" stroke="#0f1620" stroke-width="1.6"/><line x1="130" y1="270" x2="296.1" y2="70" stroke="#0f1620" stroke-width="1.6"/><polyline points="130,80 140,80 140,70" fill="none" stroke="#0f1620" stroke-width="1.3"/><line x1="296.1" y1="70" x2="146" y2="70" stroke="#d9832a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="146,65.5 136,70 146,74.5" fill="#d9832a"/><line x1="130" y1="16" x2="130" y2="64" stroke="#5b6472" stroke-width="1.3"/><polygon points="126.5,19 130,11 133.5,19" fill="#5b6472"/><polygon points="126.5,61 130,69 133.5,61" fill="#5b6472"/><circle cx="130" cy="70" r="3.6" fill="#0f1620"/><circle cx="296.1" cy="70" r="3" fill="#d9832a"/><circle cx="130" cy="270" r="3" fill="#0f1620"/><text x="122" y="44" text-anchor="end" font-size="14" font-style="italic" fill="#0f1620">H</text><text x="122" y="175" text-anchor="end" font-size="14" font-style="italic" fill="#0f1620">R</text><text x="226" y="182" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">R</tspan> + <tspan font-style="italic">H</tspan></text><text x="214" y="60" text-anchor="middle" font-size="14" font-style="italic" fill="#0f1620">L</text><text x="304" y="66" text-anchor="start" font-size="13" fill="#0f1620">Solljus</text><text x="100" y="64" text-anchor="end" font-size="13" fill="#0f1620">Betraktare</text><text x="300" y="150" text-anchor="start" font-size="13" fill="#0f1620">Atmosfär</text><text x="130" y="292" text-anchor="middle" font-size="13" fill="#0f1620">Jordens medelpunkt</text></svg>
+
+a) Visa att ljusets väg genom atmosfären är $L \\approx \\sqrt{2 R H}$ och beräkna den.<br>b) Luftmassan är vägen genom lagret delad med lagrets tjocklek, $M = \\dfrac{L}{H}$. Beräkna luftmassan vid horisonten och jämför med teorins 38.<br>c) Den verkliga atmosfären är tätast nära marken och blir tunnare uppåt. Hur påverkar det jämförelsen?`,
+            solution: `**a)** Strålen går vågrätt in till betraktaren, alltså längs en tangent till jordytan. En tangent är vinkelrät mot radien i tangeringspunkten, så triangeln med hörnen i jordens medelpunkt, betraktaren och punkten där strålen går in i atmosfären är rätvinklig vid betraktaren. Pythagoras sats ger
+
+$$L^{2} + R^{2} = (R + H)^{2}$$
+
+$$L^{2} + R^{2} = R^{2} + 2RH + H^{2}$$
+
+$$L^{2} \\mathbin{\\boldsymbol{-}} \\boldsymbol{R^{2}} = R^{2} + 2RH + H^{2} \\mathbin{\\boldsymbol{-}} \\boldsymbol{R^{2}}$$
+
+$$L^{2} = 2RH + H^{2}$$
+
+Eftersom $H$ är mycket mindre än $R$ är $H^{2}$ försumbart mot $2RH$ (kvoten är $\\dfrac{H}{2R} \\approx 0{,}0006$), och
+
+$$L \\approx \\sqrt{2RH}$$
+
+$$\\left[ \\begin{array}{l} R = 6\\,371\\ \\mathrm{km} \\\\ H = 8{,}0\\ \\mathrm{km} \\end{array} \\right]$$
+
+$$L \\approx \\sqrt{2 \\cdot 6\\,371 \\cdot 8{,}0} = \\sqrt{101\\,936} = 319{,}2\\ldots\\ \\mathrm{km} \\approx 320\\ \\mathrm{km}$$
+
+**Svar:** Vägen genom atmosfären är ungefär $320\\ \\mathrm{km}$.
+
+**b)**
+
+$$M = \\frac{L}{H} = \\frac{319{,}2\\ldots}{8{,}0} = 39{,}9\\ldots \\approx 40$$
+
+Det kan också skrivas $M = \\dfrac{\\sqrt{2RH}}{H} = \\sqrt{\\dfrac{2R}{H}}$, så luftmassan vid horisonten beror bara på kvoten mellan jordens radie och atmosfärens tjocklek. Modellen ger 40, mycket nära teorins 38.
+
+**Svar:** Luftmassan blir ungefär 40, nästan samma som teorins 38.
+
+**c)** Den vågräta strålen går nära marken bara alldeles intill betraktaren. Längre bort ligger den högt över marken, där luften är tunn. I en verklig atmosfär har den långa yttre delen av vägen därför mindre luft än i modellens jämntjocka lager, så den verkliga luftmassan bör bli något mindre än 40. Det stämmer med teorins 38. Dessutom böjer atmosfären ljuset något (brytning), vilket ändrar vägen lite.
+
+**Svar:** Tätheten avtar uppåt, så den långa yttre delen av vägen innehåller mindre luft än modellen räknar med, och den verkliga luftmassan blir något mindre än 40.`,
+            answer: { value: 40, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 320, unit: 'km', tol: 0.02 },
+                { del: 'b', value: 40, unit: '', tol: 0.03 },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 3,
+            question: `Vid en total månförmörkelse ligger jorden mellan solen och månen. Månen blir då ofta kopparröd i stället för att försvinna helt. Det enda solljus som når månen har passerat jorden längs linjer som nästan nuddar jordytan, och atmosfären böjer det in i jordens skugga. För en person som står där en sådan linje nuddar marken ligger solen precis vid horisonten, och solljuset vid horisonten passerar omkring 38 luftmassor. För blått ljus ($450\\ \\mathrm{nm}$) är den optiska tjockleken $\\tau = 0{,}22$ och för rött ljus ($650\\ \\mathrm{nm}$) är den $\\tau = 0{,}050$. Andelen som tar sig igenom är $T(\\lambda) = e^{-\\tau(\\lambda) \\cdot M}$.<br>a) Hur stor andel av det blå respektive det röda ljuset tar sig igenom atmosfären på väg till månen?<br>b) Förhållandet mellan rött och blått ljus är större i ljuset som når månen än i solljuset vid horisonten sett från marken. Hur många gånger större?<br>c) Förklara varför månen blir kopparröd, och varför färgen kan skilja sig mellan olika förmörkelser.`,
+            solution: `**a)** Följ en ljusstråle som når månen. Den går först genom atmosfären fram till punkten där den nuddar marken. Den delen av vägen är precis den väg solljuset tar till en person som ser solen vid horisonten, alltså omkring 38 luftmassor. Efter punkten fortsätter strålen ut ur atmosfären på andra sidan, och av symmetriskäl passerar den lika mycket luft till. Luftmassan blir därför ungefär
+
+$$M = 2 \\cdot 38 = 76$$
+
+För blått ljus:
+
+$$T_\\text{blå} = e^{-0{,}22 \\cdot 76} = e^{-16{,}72} = 5{,}48\\ldots \\cdot 10^{-8} \\approx 5 \\cdot 10^{-8}$$
+
+För rött ljus:
+
+$$T_\\text{röd} = e^{-0{,}050 \\cdot 76} = e^{-3{,}8} = 0{,}0223\\ldots \\approx 2{,}2\\ \\%$$
+
+Kvoten mellan dem är $\\dfrac{0{,}0223\\ldots}{5{,}48\\ldots \\cdot 10^{-8}} \\approx 4 \\cdot 10^{5}$. Det blå ljuset är i praktiken helt borta, men ett par procent av det röda tar sig fram.
+
+**Svar:** Ungefär $5 \\cdot 10^{-8}$ av det blå ljuset och 2,2 % av det röda ljuset tar sig igenom.
+
+**b)** Kalla förhållandet mellan rött och blått i solljuset utanför atmosfären $k_0$. Efter luftmassan $M$ har det röda ljuset multiplicerats med $e^{-\\tau_\\text{röd} M}$ och det blå med $e^{-\\tau_\\text{blå} M}$, så förhållandet har blivit
+
+$$k(M) = k_0 \\cdot \\frac{e^{-\\tau_\\text{röd} M}}{e^{-\\tau_\\text{blå} M}} = k_0 \\cdot e^{(\\tau_\\text{blå} - \\tau_\\text{röd}) M}$$
+
+Vid horisonten ($M = 38$) och vid månen ($M = 76$) blir kvoten mellan förhållandena
+
+$$\\frac{k(76)}{k(38)} = \\frac{k_0 \\cdot e^{(\\tau_\\text{blå} - \\tau_\\text{röd}) \\cdot 76}}{k_0 \\cdot e^{(\\tau_\\text{blå} - \\tau_\\text{röd}) \\cdot 38}} = e^{(\\tau_\\text{blå} - \\tau_\\text{röd}) \\cdot 38} = e^{0{,}17 \\cdot 38} = e^{6{,}46} = 639{,}0\\ldots \\approx 640$$
+
+Det okända $k_0$ stryks. Den dubbla vägen gör alltså inte ljuset dubbelt så rött: förhållandet multipliceras en gång till med samma faktor, omkring 640, som solljuset vid horisonten redan fått.
+
+**Svar:** Förhållandet mellan rött och blått är ungefär 640 gånger större i ljuset som når månen.
+
+**c)** Allt ljus som når månen i jordens skugga har passerat atmosfären i kanten av jordskivan, som om det gått genom alla jordens solnedgångar och soluppgångar på en gång. På den långa vägen sprids det blå och gröna ljuset nästan helt bort, medan några procent av det röda slipper igenom och böjs in i skuggan. Månen lyses därför upp svagt av rött ljus och ser kopparröd ut. Färgen och ljusstyrkan beror på hur mycket stoft, moln och vattendroppar som finns i atmosfären längs jordens kant: efter ett stort vulkanutbrott kan förmörkelsen bli mycket mörk och djupt röd, och med klar luft blir den ljusare och mer orange. Uppskattningen ovan är grov, eftersom luftmassan 76 och de optiska tjocklekarna bara är ungefärliga.
+
+**Svar:** Bara det röda ljuset tar sig igenom den långa vägen i atmosfären, så månen lyses upp av rött ljus. Mängden stoft och moln längs jordens kant avgör hur mörk och röd den blir.`,
+            answer: { value: 640, unit: 'gånger', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 5e-8, unit: '', etikett: 'andel blått', tol: 0.15 },
+                { del: 'a', value: 2.2, unit: '%', etikett: 'andel rött', tol: 0.03 },
+                { del: 'b', value: 640, unit: 'gånger', tol: 0.03 },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 3,
+            question: `Spridningen ut ur solstrålen ger både den blå himlen och den röda solnedgången. Med optisk tjocklek $\\tau$ och luftmassa $M$ är andelen av ljuset som sprids bort ur strålen $1 - e^{-\\tau \\cdot M}$. Den optiska tjockleken är $0{,}22$ för blått ljus ($450\\ \\mathrm{nm}$) och $0{,}050$ för rött ljus ($650\\ \\mathrm{nm}$).<br>a) Visa att kvoten mellan andelarna blått och rött ljus som sprids bort närmar sig $\\dfrac{\\tau_\\text{blå}}{\\tau_\\text{röd}}$ när $\\tau \\cdot M$ är litet, och beräkna kvoten när solen står rakt ovanför oss ($M = 1$).<br>b) Beräkna samma kvot när ljuset passerar luftmassan $M = 38$.<br>c) Vad betyder resultaten för färgen hos himlen nära den nedgående solen, jämfört med himlen rakt uppåt mitt på dagen?`,
+            solution: `**a)** För små $x$ är $e^{-x} \\approx 1 - x$ (exponentialfunktionens kurva är nästan en rät linje nära $x = 0$). Med $x = \\tau \\cdot M$ blir andelen som sprids bort
+
+$$1 - e^{-\\tau M} \\approx 1 - (1 - \\tau M) = \\tau M$$
+
+Kvoten mellan blått och rött blir då
+
+$$\\frac{1 - e^{-\\tau_\\text{blå} M}}{1 - e^{-\\tau_\\text{röd} M}} \\approx \\frac{\\tau_\\text{blå} M}{\\tau_\\text{röd} M} = \\frac{\\tau_\\text{blå}}{\\tau_\\text{röd}}$$
+
+Luftmassan stryks, och kvoten följer Rayleighspridningens $\\dfrac{1}{\\lambda^{4}}$. Med $M = 1$ räknar vi exakt:
+
+$$\\frac{1 - e^{-0{,}22}}{1 - e^{-0{,}050}} = \\frac{0{,}1974\\ldots}{0{,}04877\\ldots} = 4{,}04\\ldots \\approx 4{,}0$$
+
+Det är nära $\\dfrac{0{,}22}{0{,}050} = 4{,}4$, eftersom $\\tau M$ är litet.
+
+**Svar:** Kvoten är ungefär 4,0 vid $M = 1$.
+
+**b)** Med $M = 38$:
+
+$$\\frac{1 - e^{-0{,}22 \\cdot 38}}{1 - e^{-0{,}050 \\cdot 38}} = \\frac{1 - e^{-8{,}36}}{1 - e^{-1{,}9}} = \\frac{0{,}99976\\ldots}{0{,}8504\\ldots} = 1{,}175\\ldots \\approx 1{,}2$$
+
+**Svar:** Kvoten är ungefär 1,2 vid $M = 38$.
+
+**c)** Mitt på dagen sprids fyra gånger så stor andel blått som rött ur strålen, och himlen rakt uppåt blir klart blå. Vid horisonten sprids nästan allt blått bort, men också det mesta av det röda: andelarna är nästan lika, och kvoten närmar sig 1. Spridningen mättas, eftersom en andel aldrig kan bli större än 100 %. Längs den långa vägen sprids därför alla färger ut, och himlen nära den nedgående solen domineras av gult, orange och rött, eftersom det blå redan spridits bort tidigt på vägen. Färgerna blir varmare och mer blandade än himlens klara blå rakt uppåt.
+
+**Svar:** Nära horisonten sprids både blått och rött nästan helt bort ur strålen, så spridningen gynnar inte längre blått. Himlen nära den nedgående solen blir därför gul, orange och röd i stället för blå.`,
+            answer: { value: 1.2, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 4.0, unit: '', tol: 0.03 },
+                { del: 'b', value: 1.2, unit: '', tol: 0.03 },
+                { del: 'c' },
+            ],
+        },
+    ],
+    'fy2-5.5': [
+        {
+            level: 1,
+            question: `Månen har massan $M = 7{,}35 \\cdot 10^{22}\\ \\mathrm{kg}$ och radien $r = 1{,}74 \\cdot 10^{6}\\ \\mathrm{m}$. Hur stor fart måste en raket minst ha vid månens yta för att helt lämna månen? Månen saknar atmosfär, så du kan bortse från luftmotstånd. Ange svaret i km/s.`,
+            solution: `Den minsta fart som räcker för att helt lämna en himlakropp är flykthastigheten:
+
+$$v_\\mathrm{f} = \\sqrt{\\dfrac{2GM}{r}}$$
+
+$$\\left[ \\begin{array}{l}
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\
+M = 7{,}35 \\cdot 10^{22}\\ \\mathrm{kg} \\\\
+r = 1{,}74 \\cdot 10^{6}\\ \\mathrm{m}
+\\end{array} \\right]$$
+
+$$v_\\mathrm{f} = \\sqrt{\\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 7{,}35 \\cdot 10^{22}}{1{,}74 \\cdot 10^{6}}} = \\sqrt{\\dfrac{9{,}8049 \\cdot 10^{12}}{1{,}74 \\cdot 10^{6}}} = \\sqrt{5{,}635 \\cdot 10^{6}} = 2\\,374\\ \\mathrm{m/s}$$
+
+Omräknat till km/s blir det $2{,}374\\ \\mathrm{km/s} \\approx 2{,}37\\ \\mathrm{km/s}$. Det är ungefär en femtedel av jordens flykthastighet, vilket är rimligt eftersom månen är både lättare och mindre än jorden.
+
+**Svar:** Cirka $2{,}37\\ \\mathrm{km/s}$.`,
+            answer: { value: 2.37, unit: 'km/s', tol: 0.02 },
+        },
+        {
+            level: 1,
+            question: `Ett stjärnmassivt svart hål har massan 12 solmassor. En solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$. Hur stor är hålets Schwarzschildradie? Ange svaret i km.`,
+            solution: `Först massan i kilogram:
+
+$$M = 12 \\cdot 1{,}99 \\cdot 10^{30} = 2{,}388 \\cdot 10^{31}\\ \\mathrm{kg}$$
+
+Schwarzschildradien är
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}}$$
+
+$$\\left[ \\begin{array}{l}
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\
+M = 2{,}388 \\cdot 10^{31}\\ \\mathrm{kg} \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]$$
+
+$$r_\\mathrm{s} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 2{,}388 \\cdot 10^{31}}{(3{,}00 \\cdot 10^{8})^{2}} = \\dfrac{3{,}1856 \\cdot 10^{21}}{9{,}00 \\cdot 10^{16}} = 3{,}540 \\cdot 10^{4}\\ \\mathrm{m}$$
+
+Det är $35{,}4\\ \\mathrm{km}$. Massan är given med två värdesiffror (12), så svaret avrundas till två.
+
+**Svar:** Cirka $35\\ \\mathrm{km}$.`,
+            answer: { value: 35, unit: 'km', tol: 0.03 },
+        },
+        {
+            level: 1,
+            question: `Vad menas med ett svart håls händelsehorisont?`,
+            choices: [
+                'Den fasta yta där hålets massa ligger samlad',
+                'Det avstånd där ackretionsskivan börjar lysa',
+                'Gränsytan innanför vilken inte ens ljus kan ta sig ut',
+                'Punkten i centrum där tätheten blir oändlig',
+            ],
+            correct: 2,
+            solution: `Händelsehorisonten är den klotformiga ytan på avståndet $r_\\mathrm{s}$ (Schwarzschildradien) från centrum. Där är flykthastigheten lika stor som ljushastigheten, så innanför den kan ingenting, inte ens ljus, ta sig ut.
+
+Den är ingen fast yta man kan ta på, utan en gräns för information. Punkten i centrum med oändlig täthet kallas singulariteten, och ackretionsskivan är den heta gasen som lyser **utanför** horisonten.
+
+**Svar:** Gränsytan innanför vilken inte ens ljus kan ta sig ut`,
+        },
+        {
+            level: 1,
+            question: `En stjärna med massan 5 solmassor har gjort slut på bränslet i kärnan, och strålningstrycket som höll emot gravitationen upphör. Vad blir kvar av stjärnan?`,
+            choices: [
+                'Ett stjärnmassivt svart hål',
+                'En vit dvärg',
+                'En neutronstjärna',
+                'Ett supermassivt svart hål',
+            ],
+            correct: 1,
+            solution: `Vad som blir kvar beror på stjärnans massa:
+
+- Stjärnor lättare än ungefär 8 solmassor slutar som en **vit dvärg**.
+- Tyngre stjärnor kollapsar i en supernova, och kvar blir en neutronstjärna eller, om resten är tillräckligt tung, ett svart hål.
+
+En stjärna på 5 solmassor ligger under gränsen på 8 solmassor. Supermassiva svarta hål väger miljoner till miljarder solmassor och bildas inte av en enskild stjärna.
+
+**Svar:** En vit dvärg`,
+        },
+        {
+            level: 1,
+            question: `Jordens massa är $5{,}97 \\cdot 10^{24}\\ \\mathrm{kg}$. Tänk dig att hela jorden pressades ihop till ett svart hål. Hur stor skulle Schwarzschildradien bli? Ange svaret i mm.`,
+            solution: `Schwarzschildradien är
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}}$$
+
+$$\\left[ \\begin{array}{l}
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\
+M = 5{,}97 \\cdot 10^{24}\\ \\mathrm{kg} \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]$$
+
+$$r_\\mathrm{s} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 5{,}97 \\cdot 10^{24}}{(3{,}00 \\cdot 10^{8})^{2}} = \\dfrac{7{,}96398 \\cdot 10^{14}}{9{,}00 \\cdot 10^{16}} = 8{,}849 \\cdot 10^{-3}\\ \\mathrm{m}$$
+
+Det är $8{,}849\\ \\mathrm{mm} \\approx 8{,}85\\ \\mathrm{mm}$. Hela jordens massa skulle alltså rymmas i ett klot ungefär lika stort som en spelkula.
+
+**Svar:** Cirka $8{,}85\\ \\mathrm{mm}$.`,
+            answer: { value: 8.85, unit: 'mm', tol: 0.02 },
+        },
+        {
+            level: 1,
+            question: `Ett svart hål har Schwarzschildradien $r_\\mathrm{s} = 30\\ \\mathrm{km}$. Hur stor är hålets massa? Ange svaret i solmassor, där en solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.`,
+            solution: `Vi löser ut massan ur formeln för Schwarzschildradien:
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}} \\quad \\Longleftrightarrow \\quad M = \\dfrac{r_\\mathrm{s} \\cdot c^{2}}{2G}$$
+
+$$\\left[ \\begin{array}{l}
+r_\\mathrm{s} = 30 \\cdot 10^{3}\\ \\mathrm{m} \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2}
+\\end{array} \\right]$$
+
+$$M = \\dfrac{30 \\cdot 10^{3} \\cdot (3{,}00 \\cdot 10^{8})^{2}}{2 \\cdot 6{,}67 \\cdot 10^{-11}} = \\dfrac{2{,}70 \\cdot 10^{21}}{1{,}334 \\cdot 10^{-10}} = 2{,}024 \\cdot 10^{31}\\ \\mathrm{kg}$$
+
+Antalet solmassor:
+
+$$\\dfrac{2{,}024 \\cdot 10^{31}}{1{,}99 \\cdot 10^{30}} = 10{,}17 \\approx 10$$
+
+Det är ett typiskt stjärnmassivt svart hål (3 till 100 solmassor).
+
+**Svar:** Cirka 10 solmassor.`,
+            answer: { value: 10, unit: 'solmassor', tol: 0.03 },
+        },
+        {
+            level: 1,
+            question: `Förklara varför ett svart hål ser svart ut, och beskriv två olika sätt som astronomer ändå kan upptäcka ett svart hål på.`,
+            solution: `Innanför händelsehorisonten är flykthastigheten större än ljushastigheten. Inte ens ljus kan därför ta sig ut, och ingen strålning når oss från själva hålet. Det är därför det ser svart ut.
+
+Astronomer kan ändå upptäcka svarta hål på flera sätt, till exempel:
+
+- **Ackretionsskivan.** Gas som faller in virvlar runt hålet och hettas upp av friktion så kraftigt att den lyser i röntgen innan den passerar horisonten.
+- **Stjärnors banor.** Stjärnor som kretsar kring något osynligt avslöjar genom sina banor hur stor massa det osynliga föremålet har.
+- **Gravitationsvågor.** När två svarta hål smälter samman sänds krusningar i rumtiden ut, och de kan mätas på jorden (första gången av LIGO år 2015).
+
+**Svar:** Inget ljus kan lämna området innanför händelsehorisonten. Hålet kan upptäckas genom röntgenstrålningen från ackretionsskivan, genom banorna hos stjärnor som kretsar kring det eller genom gravitationsvågor.`,
+        },
+        {
+            level: 2,
+            question: `Tänk dig att hela jordens massa, $5{,}97 \\cdot 10^{24}\\ \\mathrm{kg}$, pressas ihop till ett klot så litet att flykthastigheten vid ytan blir $v_\\mathrm{f} = 1{,}00 \\cdot 10^{5}\\ \\mathrm{m/s}$.<br>a) Vilken radie har klotet? Ange svaret i km.<br>b) Vilken medeldensitet har klotet? Ange svaret i kg/m³.`,
+            solution: `**a)** Vi löser ut radien ur formeln för flykthastigheten. Kvadrera båda led:
+
+$$v_\\mathrm{f} = \\sqrt{\\dfrac{2GM}{r}} \\quad \\Longleftrightarrow \\quad v_\\mathrm{f}^{2} = \\dfrac{2GM}{r} \\quad \\Longleftrightarrow \\quad r = \\dfrac{2GM}{v_\\mathrm{f}^{2}}$$
+
+$$\\left[ \\begin{array}{l}
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\
+M = 5{,}97 \\cdot 10^{24}\\ \\mathrm{kg} \\\\
+v_\\mathrm{f} = 1{,}00 \\cdot 10^{5}\\ \\mathrm{m/s}
+\\end{array} \\right]$$
+
+$$r = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 5{,}97 \\cdot 10^{24}}{(1{,}00 \\cdot 10^{5})^{2}} = \\dfrac{7{,}96398 \\cdot 10^{14}}{1{,}00 \\cdot 10^{10}} = 7{,}964 \\cdot 10^{4}\\ \\mathrm{m}$$
+
+Det är $79{,}64\\ \\mathrm{km} \\approx 79{,}6\\ \\mathrm{km}$.
+
+**Svar:** Cirka $79{,}6\\ \\mathrm{km}$.
+
+**b)** Densiteten är massan delad med klotets volym, $V = \\dfrac{4\\pi r^{3}}{3}$. Vi räknar med det oavrundade värdet från a):
+
+$$V = \\dfrac{4\\pi \\cdot (7{,}964 \\cdot 10^{4})^{3}}{3} = 2{,}116 \\cdot 10^{15}\\ \\mathrm{m^3}$$
+
+$$\\rho = \\dfrac{M}{V} = \\dfrac{5{,}97 \\cdot 10^{24}}{2{,}116 \\cdot 10^{15}} = 2{,}822 \\cdot 10^{9}\\ \\mathrm{kg/m^3} \\approx 2{,}82 \\cdot 10^{9}\\ \\mathrm{kg/m^3}$$
+
+Det är ungefär en halv miljon gånger jordens verkliga medeldensitet (cirka $5\\,500\\ \\mathrm{kg/m^3}$), och ändå är flykthastigheten bara en tredjedel av en promille av ljushastigheten.
+
+**Svar:** Cirka $2{,}82 \\cdot 10^{9}\\ \\mathrm{kg/m^3}$.`,
+            answer: { value: 2.82e9, unit: 'kg/m³', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 79.6, unit: 'km', tol: 0.02, etikett: '$r =$' },
+                { del: 'b', value: 2.82e9, unit: 'kg/m³', tol: 0.02, etikett: '$\\rho =$' },
+            ],
+        },
+        {
+            level: 2,
+            question: `Det supermassiva svarta hålet Sagittarius A* i Vintergatans mitt har massan 4,0 miljoner solmassor. En solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.<br>a) Hur stor är hålets Schwarzschildradie? Ange svaret i meter.<br>b) Planeten Merkurius går runt solen på avståndet $0{,}39\\ \\mathrm{AU}$, där $1\\ \\mathrm{AU} = 1{,}50 \\cdot 10^{11}\\ \\mathrm{m}$. Hur många gånger större än Schwarzschildradien är Merkurius banradie?`,
+            solution: `**a)** Massan i kilogram:
+
+$$M = 4{,}0 \\cdot 10^{6} \\cdot 1{,}99 \\cdot 10^{30} = 7{,}96 \\cdot 10^{36}\\ \\mathrm{kg}$$
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}}$$
+
+$$\\left[ \\begin{array}{l}
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\
+M = 7{,}96 \\cdot 10^{36}\\ \\mathrm{kg} \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]$$
+
+$$r_\\mathrm{s} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 7{,}96 \\cdot 10^{36}}{(3{,}00 \\cdot 10^{8})^{2}} = \\dfrac{1{,}0619 \\cdot 10^{27}}{9{,}00 \\cdot 10^{16}} = 1{,}180 \\cdot 10^{10}\\ \\mathrm{m}$$
+
+**Svar:** Cirka $1{,}2 \\cdot 10^{10}\\ \\mathrm{m}$.
+
+**b)** Merkurius banradie i meter:
+
+$$0{,}39 \\cdot 1{,}50 \\cdot 10^{11} = 5{,}85 \\cdot 10^{10}\\ \\mathrm{m}$$
+
+Kvoten mellan banradien och Schwarzschildradien (oavrundad från a):
+
+$$\\dfrac{5{,}85 \\cdot 10^{10}}{1{,}180 \\cdot 10^{10}} = 4{,}96 \\approx 5{,}0$$
+
+Händelsehorisonten kring ett hål med fyra miljoner solmassor skulle alltså nå ungefär en femtedel av vägen ut till Merkurius bana.
+
+**Svar:** Cirka 5,0 gånger större.`,
+            answer: { value: 5.0, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 1.2e10, unit: 'm', tol: 0.03, etikett: '$r_\\mathrm{s} =$' },
+                { del: 'b', value: 5.0, unit: 'gånger', tol: 0.03 },
+            ],
+        },
+        {
+            level: 2,
+            question: `Ett svart hål har massan $M = 1{,}99 \\cdot 10^{31}\\ \\mathrm{kg}$ (10,0 solmassor).<br>a) Hur stor är hålets Schwarzschildradie? Ange svaret i km.<br>b) Hur stor är flykthastigheten på avståndet $100\\ \\mathrm{km}$ från hålets centrum? Ange svaret i m/s.<br>c) En sond befinner sig $100\\ \\mathrm{km}$ från centrum och rör sig rakt utåt med farten $1{,}5 \\cdot 10^{8}\\ \\mathrm{m/s}$, alltså halva ljushastigheten. Kommer sonden att lämna hålet? Motivera.`,
+            solution: `**a)**
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}}$$
+
+$$\\left[ \\begin{array}{l}
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\
+M = 1{,}99 \\cdot 10^{31}\\ \\mathrm{kg} \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]$$
+
+$$r_\\mathrm{s} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 1{,}99 \\cdot 10^{31}}{(3{,}00 \\cdot 10^{8})^{2}} = \\dfrac{2{,}6547 \\cdot 10^{21}}{9{,}00 \\cdot 10^{16}} = 2{,}950 \\cdot 10^{4}\\ \\mathrm{m}$$
+
+**Svar:** Cirka $29{,}5\\ \\mathrm{km}$.
+
+**b)** Avståndet $r = 100\\ \\mathrm{km} = 1{,}00 \\cdot 10^{5}\\ \\mathrm{m}$ ligger utanför horisonten, så vi kan använda formeln för flykthastigheten:
+
+$$v_\\mathrm{f} = \\sqrt{\\dfrac{2GM}{r}} = \\sqrt{\\dfrac{2{,}6547 \\cdot 10^{21}}{1{,}00 \\cdot 10^{5}}} = \\sqrt{2{,}6547 \\cdot 10^{16}} = 1{,}629 \\cdot 10^{8}\\ \\mathrm{m/s} \\approx 1{,}63 \\cdot 10^{8}\\ \\mathrm{m/s}$$
+
+Det är drygt halva ljushastigheten, vilket är rimligt: punkten ligger bara drygt tre gånger längre ut än horisonten, där flykthastigheten är $c$.
+
+**Svar:** Cirka $1{,}63 \\cdot 10^{8}\\ \\mathrm{m/s}$.
+
+**c)** För att lämna hålet måste sonden minst ha flykthastigheten på det avstånd där den befinner sig. Den har $1{,}5 \\cdot 10^{8}\\ \\mathrm{m/s}$, men flykthastigheten där är $1{,}63 \\cdot 10^{8}\\ \\mathrm{m/s}$. Sonden bromsas därför in, vänder och faller tillbaka mot hålet.
+
+**Svar:** Nej. Sondens fart är mindre än flykthastigheten på det avståndet, så den faller tillbaka.`,
+            answer: { value: 1.63e8, unit: 'm/s', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 29.5, unit: 'km', tol: 0.02, etikett: '$r_\\mathrm{s} =$' },
+                { del: 'b', value: 1.63e8, unit: 'm/s', tol: 0.02, etikett: '$v_\\mathrm{f} =$' },
+                { del: 'c' },
+            ],
+        },
+        {
+            level: 2,
+            question: `Grafen visar flykthastigheten $v_\\mathrm{f}$ som funktion av avståndet $r$ från centrum för ett svart hål. Räkna med att ljushastigheten är $c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}$.
+
+${makeDiagram({
+    xMin: 0, xMax: 60, yMin: 0, yMax: 6,
+    xTicks: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+    yTicks: [0, 1, 2, 3, 4, 5, 6],
+    xLabel: '<tspan font-style="italic">r</tspan> (km)',
+    yLabel: '<tspan font-style="italic">v</tspan><tspan font-size="10" dy="4">f</tspan><tspan dy="-4"> (10</tspan><tspan font-size="10" dy="-6">8</tspan><tspan dy="6"> m/s)</tspan>',
+    paths: [{ points: Array.from({ length: 221 }, (_, i) => { const r = 5 + i * 0.25; return [r, 3 * Math.sqrt(15 / r)]; }) }],
+})}
+
+a) Bestäm hålets Schwarzschildradie med hjälp av grafen.<br>b) Beräkna hålets massa. Ange svaret i solmassor, där en solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.`,
+            solution: `**a)** Vid händelsehorisonten är flykthastigheten lika stor som ljushastigheten, $c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}$. I grafen motsvarar det värdet 3 på den lodräta axeln. Kurvan når det värdet vid $r = 15\\ \\mathrm{km}$.
+
+**Svar:** $r_\\mathrm{s} = 15\\ \\mathrm{km}$
+
+**b)** Vi löser ut massan ur formeln för Schwarzschildradien:
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}} \\quad \\Longleftrightarrow \\quad M = \\dfrac{r_\\mathrm{s} \\cdot c^{2}}{2G}$$
+
+$$\\left[ \\begin{array}{l}
+r_\\mathrm{s} = 15 \\cdot 10^{3}\\ \\mathrm{m} \\\\
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2}
+\\end{array} \\right]$$
+
+$$M = \\dfrac{15 \\cdot 10^{3} \\cdot (3{,}00 \\cdot 10^{8})^{2}}{2 \\cdot 6{,}67 \\cdot 10^{-11}} = \\dfrac{1{,}35 \\cdot 10^{21}}{1{,}334 \\cdot 10^{-10}} = 1{,}012 \\cdot 10^{31}\\ \\mathrm{kg}$$
+
+Antalet solmassor:
+
+$$\\dfrac{1{,}012 \\cdot 10^{31}}{1{,}99 \\cdot 10^{30}} = 5{,}09 \\approx 5{,}1$$
+
+Kontroll mot grafen: på avståndet $60\\ \\mathrm{km}$, fyra gånger $r_\\mathrm{s}$, ska flykthastigheten vara $\\dfrac{c}{\\sqrt{4}} = 1{,}5 \\cdot 10^{8}\\ \\mathrm{m/s}$, och det stämmer med kurvan.
+
+**Svar:** Cirka 5,1 solmassor.`,
+            answer: { value: 5.1, unit: 'solmassor', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 15, unit: 'km', tol: 0.04, etikett: '$r_\\mathrm{s} =$' },
+                { del: 'b', value: 5.1, unit: 'solmassor', tol: 0.03, etikett: '$M =$' },
+            ],
+        },
+        {
+            level: 2,
+            question: `Gasen i ackretionsskivan runt ett stjärnmassivt svart hål kan hettas upp till temperaturen $T = 1{,}0 \\cdot 10^{7}\\ \\mathrm{K}$. Behandla gasen som en svartkropp.<br>a) Vid vilken våglängd strålar gasen mest? Ange svaret i meter.<br>b) Vilket slags elektromagnetisk strålning är det? Förklara varför den strålningen är en ledtråd när astronomer letar efter svarta hål.`,
+            solution: `**a)** Våglängden där strålningen är störst ges av Wiens förskjutningslag:
+
+$$\\lambda_\\mathrm{max} \\cdot T = 2{,}8978 \\cdot 10^{-3} \\quad \\Longleftrightarrow \\quad \\lambda_\\mathrm{max} = \\dfrac{2{,}8978 \\cdot 10^{-3}}{T}$$
+
+$$\\left[ \\begin{array}{l}
+T = 1{,}0 \\cdot 10^{7}\\ \\mathrm{K}
+\\end{array} \\right]$$
+
+$$\\lambda_\\mathrm{max} = \\dfrac{2{,}8978 \\cdot 10^{-3}}{1{,}0 \\cdot 10^{7}} = 2{,}8978 \\cdot 10^{-10}\\ \\mathrm{m} \\approx 2{,}9 \\cdot 10^{-10}\\ \\mathrm{m}$$
+
+**Svar:** Cirka $2{,}9 \\cdot 10^{-10}\\ \\mathrm{m}$, det vill säga $0{,}29\\ \\mathrm{nm}$.
+
+**b)** Synligt ljus har våglängder mellan ungefär 400 och 700 nm, och ultraviolett strålning ner till omkring 10 nm. En våglängd på $0{,}29\\ \\mathrm{nm}$ är mycket kortare än så och ligger i **röntgenområdet**.
+
+Vanliga stjärnor har yttemperaturer på några tusen till några tiotusen kelvin och strålar mest i synligt eller ultraviolett ljus. Gas som blir så het att den strålar mest i röntgen behöver en extrem energikälla, till exempel friktionen i gas som virvlar in mot ett kompakt föremål. En stark röntgenkälla utan någon synlig stjärna i mitten är därför ett tecken på att ett svart hål kan finnas där.
+
+**Svar:** Röntgenstrålning. Så het gas bildas när materia virvlar in mot ett mycket kompakt föremål, så en röntgenkälla pekar ut var ett svart hål kan finnas.`,
+            answer: { value: 2.9e-10, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 2.9e-10, unit: 'm', tol: 0.03, etikett: '$\\lambda_\\mathrm{max} =$' },
+                { del: 'b' },
+            ],
+        },
+        {
+            level: 2,
+            question: `En stjärna går i en nästan cirkulär bana runt en osynlig kropp i mitten av en galax. Banradien är $8{,}0 \\cdot 10^{13}\\ \\mathrm{m}$ och omloppstiden är 30 år.<br>a) Bestäm stjärnans fart i banan.<br>b) Bestäm den osynliga kroppens massa. Ange svaret i solmassor, där en solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.<br>c) Hur stor är Schwarzschildradien för en kropp med den massan? Ange svaret i meter.`,
+            solution: `**a)** Omloppstiden i sekunder:
+
+$$T = 30 \\cdot 365{,}25 \\cdot 24 \\cdot 3\\,600 = 9{,}467 \\cdot 10^{8}\\ \\mathrm{s}$$
+
+Under ett varv går stjärnan en omkrets, $2\\pi r$:
+
+$$v = \\dfrac{2\\pi r}{T} = \\dfrac{2\\pi \\cdot 8{,}0 \\cdot 10^{13}}{9{,}467 \\cdot 10^{8}} = \\dfrac{5{,}027 \\cdot 10^{14}}{9{,}467 \\cdot 10^{8}} = 5{,}309 \\cdot 10^{5}\\ \\mathrm{m/s}$$
+
+**Svar:** Cirka $5{,}3 \\cdot 10^{5}\\ \\mathrm{m/s}$.
+
+**b)** Det är gravitationskraften från den osynliga kroppen som håller stjärnan i banan, så den är centripetalkraften. Med stjärnans massa $m$:
+
+$$G \\cdot \\dfrac{M \\cdot m}{r^{2}} = \\dfrac{m \\cdot v^{2}}{r} \\quad \\Longleftrightarrow \\quad M = \\dfrac{v^{2} \\cdot r}{G}$$
+
+Stjärnans massa $m$ stryks, så den behöver vi inte känna till.
+
+$$M = \\dfrac{(5{,}309 \\cdot 10^{5})^{2} \\cdot 8{,}0 \\cdot 10^{13}}{6{,}67 \\cdot 10^{-11}} = \\dfrac{2{,}255 \\cdot 10^{25}}{6{,}67 \\cdot 10^{-11}} = 3{,}381 \\cdot 10^{35}\\ \\mathrm{kg}$$
+
+$$\\dfrac{3{,}381 \\cdot 10^{35}}{1{,}99 \\cdot 10^{30}} = 1{,}699 \\cdot 10^{5} \\approx 1{,}7 \\cdot 10^{5}$$
+
+**Svar:** Cirka $1{,}7 \\cdot 10^{5}$ solmassor.
+
+**c)**
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 3{,}381 \\cdot 10^{35}}{(3{,}00 \\cdot 10^{8})^{2}} = \\dfrac{4{,}510 \\cdot 10^{25}}{9{,}00 \\cdot 10^{16}} = 5{,}011 \\cdot 10^{8}\\ \\mathrm{m}$$
+
+Stjärnans banradie är omkring 160 000 gånger större än horisontens radie, så stjärnan kretsar på tryggt avstånd.
+
+**Svar:** Cirka $5{,}0 \\cdot 10^{8}\\ \\mathrm{m}$.`,
+            answer: { value: 5.0e8, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 5.3e5, unit: 'm/s', tol: 0.03, etikett: '$v =$' },
+                { del: 'b', value: 1.7e5, unit: 'solmassor', tol: 0.03, etikett: '$M =$' },
+                { del: 'c', value: 5.0e8, unit: 'm', tol: 0.03, etikett: '$r_\\mathrm{s} =$' },
+            ],
+        },
+        {
+            level: 2,
+            question: `Tänk dig att solen plötsligt ersattes av ett svart hål med exakt samma massa som solen. Vad skulle hända med jordens bana?`,
+            choices: [
+                'Jorden skulle sugas in i det svarta hålet',
+                'Jorden skulle slungas ut ur solsystemet',
+                'Banan skulle bli mindre men fortfarande stabil',
+                'Banan skulle vara oförändrad',
+            ],
+            correct: 3,
+            solution: `Gravitationskraften mellan jorden och den kropp den kretsar kring är
+
+$$F_\\mathrm{G} = G \\cdot \\dfrac{M \\cdot m}{r^{2}}$$
+
+Den beror bara på massorna och avståndet mellan tyngdpunkterna. Om massan $M$ i mitten är densamma och jorden befinner sig på samma avstånd blir kraften exakt densamma, oavsett om massan är utspridd i en stjärna eller samlad i ett svart hål. Banan ändras alltså inte.
+
+Ett svart hål "suger" inte in något mer än en stjärna med samma massa gör. Det som skiljer är att man kan komma mycket nära massan, ända in till horisonten, där gravitationen blir extrem. Jordens bana ligger långt utanför. (Däremot skulle jorden bli mörk och kall, eftersom solljuset försvann.)
+
+**Svar:** Banan skulle vara oförändrad`,
+        },
+        {
+            level: 3,
+            question: `Röntgenstrålningen från ett kompakt föremål i en dubbelstjärna varierar kraftigt i styrka på tider så korta som $\\Delta t = 0{,}50\\ \\mathrm{ms}$. Ur följeslagarens bana har man bestämt föremålets massa till 8,0 solmassor, där en solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.<br>a) Gör en motiverad uppskattning av hur stort det strålande området högst kan vara. Ange diametern i km.<br>b) Kan föremålet vara en vit dvärg (radie omkring 7 000 km), en neutronstjärna (högst omkring 3 solmassor) eller ett svart hål? Motivera med beräkningar.`,
+            solution: `**a)** Ett område kan inte ändra sin ljusstyrka snabbare än ljuset hinner färdas tvärs över det. Ljus från den bortre kanten har en längre väg till oss än ljus från den närmaste kanten, så även om hela området ändrar sig samtidigt kommer ändringen att smetas ut över ljusets gångtid tvärs över området. Med diametern $D$ gäller därför ungefär
+
+$$\\Delta t \\geq \\dfrac{D}{c} \\quad \\Longleftrightarrow \\quad D \\leq c \\cdot \\Delta t$$
+
+$$D \\leq 3{,}00 \\cdot 10^{8} \\cdot 0{,}50 \\cdot 10^{-3} = 1{,}5 \\cdot 10^{5}\\ \\mathrm{m}$$
+
+**Svar:** Området kan högst vara omkring $150\\ \\mathrm{km}$ i diameter.
+
+**b)** Vi prövar de tre möjligheterna en i taget.
+
+- **Vit dvärg:** en radie på omkring $7\\,000\\ \\mathrm{km}$ ger en diameter på omkring $14\\,000\\ \\mathrm{km}$, nästan hundra gånger större än de $150\\ \\mathrm{km}$ som strålningen tillåter. Det går inte.
+- **Neutronstjärna:** 8,0 solmassor är mycket mer än de omkring 3 solmassor en neutronstjärna kan ha. Det går inte heller.
+- **Svart hål:** Massan i kilogram är $M = 8{,}0 \\cdot 1{,}99 \\cdot 10^{30} = 1{,}592 \\cdot 10^{31}\\ \\mathrm{kg}$, och
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 1{,}592 \\cdot 10^{31}}{(3{,}00 \\cdot 10^{8})^{2}} = 2{,}360 \\cdot 10^{4}\\ \\mathrm{m} \\approx 24\\ \\mathrm{km}$$
+
+Horisonten har alltså diametern omkring $47\\ \\mathrm{km}$. Strålningen kommer från den heta gasen i ackretionsskivan, som ligger utanför horisonten men nära den. Ett strålande område på högst $150\\ \\mathrm{km}$ runt ett hål med diametern $47\\ \\mathrm{km}$ stämmer därför bra.
+
+Uppskattningen i a) är bara en storleksordning: den säger att området inte kan vara mycket större än $150\\ \\mathrm{km}$. Slutsatsen påverkas ändå inte, eftersom den vita dvärgen är nästan hundra gånger för stor.
+
+**Svar:** Föremålet kan varken vara en vit dvärg (för stor) eller en neutronstjärna (för tung). Ett svart hål med Schwarzschildradien omkring 24 km stämmer med både massan och storleken.`,
+            answer: { value: 150, unit: 'km', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 150, unit: 'km', tol: 0.03, etikett: '$D \\leq$' },
+                { del: 'b' },
+            ],
+        },
+        {
+            level: 3,
+            question: `En stjärna kretsar kring en osynlig följeslagare i en nästan cirkulär bana. Mätningar av dopplereffekten i stjärnans spektrum visar att dess fart i banan är $v = 4{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}$, och omloppstiden är 5,6 dygn. Banradien går inte att mäta direkt.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="489" height="326" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><circle cx="180" cy="120" r="85" fill="none" stroke="#6b675e" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="180" cy="120" r="6" fill="#0a0c10"/><text x="180" y="150" font-size="13" fill="#0f1620" text-anchor="middle">Osynlig följeslagare</text><circle cx="265" cy="120" r="11" fill="#e8a23a" stroke="#0f1620" stroke-width="1.2"/><text x="282" y="140" font-size="13" fill="#0f1620" text-anchor="start">Stjärna</text><line x1="265" y1="109" x2="265" y2="60" stroke="#1f5fa8" stroke-width="3" stroke-linecap="butt"/><polygon points="258.5,60 265,48 271.5,60" fill="#1f5fa8"/><text x="274" y="64" font-size="14" fill="#0f1620" text-anchor="start"><tspan font-style="italic">v</tspan></text></svg>
+
+a) Bestäm följeslagarens massa. Redovisa de antaganden du gör, och ange svaret i solmassor, där en solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.<br>b) Följeslagaren sänder ut röntgenstrålning men inget synligt ljus. Avgör med stöd av ditt resultat vad följeslagaren kan vara, och beräkna i så fall storleken på dess händelsehorisont. Ange svaret i km.`,
+            solution: `**a)** Antaganden:
+
+- Stjärnans massa är liten jämfört med följeslagarens. Då står följeslagaren i stort sett still i banans centrum, och stjärnan kretsar runt den.
+- Banan är en cirkel, så farten är konstant.
+
+Banradien är okänd, men den går att få ur farten och omloppstiden. Under ett varv går stjärnan omkretsen $2\\pi r$ på tiden $T$:
+
+$$v = \\dfrac{2\\pi r}{T} \\quad \\Longleftrightarrow \\quad r = \\dfrac{v \\cdot T}{2\\pi} \\tag{1}$$
+
+Gravitationskraften från följeslagaren är centripetalkraften. Stjärnans massa $m$ stryks:
+
+$$G \\cdot \\dfrac{M \\cdot m}{r^{2}} = \\dfrac{m \\cdot v^{2}}{r} \\quad \\Longleftrightarrow \\quad M = \\dfrac{v^{2} \\cdot r}{G} \\tag{2}$$
+
+Detta i (2), med $r = \\dfrac{v \\cdot T}{2\\pi}$ från (1), ger
+
+$$M = \\dfrac{v^{2}}{G} \\cdot \\dfrac{v \\cdot T}{2\\pi} = \\dfrac{v^{3} \\cdot T}{2\\pi G}$$
+
+$$\\left[ \\begin{array}{l}
+v = 4{,}0 \\cdot 10^{5}\\ \\mathrm{m/s} \\\\
+T = 5{,}6 \\cdot 24 \\cdot 3\\,600 = 4{,}838 \\cdot 10^{5}\\ \\mathrm{s} \\\\
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2}
+\\end{array} \\right]$$
+
+$$M = \\dfrac{(4{,}0 \\cdot 10^{5})^{3} \\cdot 4{,}838 \\cdot 10^{5}}{2\\pi \\cdot 6{,}67 \\cdot 10^{-11}} = \\dfrac{3{,}097 \\cdot 10^{22}}{4{,}191 \\cdot 10^{-10}} = 7{,}389 \\cdot 10^{31}\\ \\mathrm{kg}$$
+
+$$\\dfrac{7{,}389 \\cdot 10^{31}}{1{,}99 \\cdot 10^{30}} = 37{,}1 \\approx 37$$
+
+(Banradien blir $r = \\dfrac{4{,}0 \\cdot 10^{5} \\cdot 4{,}838 \\cdot 10^{5}}{2\\pi} = 3{,}1 \\cdot 10^{10}\\ \\mathrm{m}$, ungefär en femtedel av avståndet mellan jorden och solen.)
+
+Om stjärnans massa inte är försumbar kretsar båda kropparna kring en gemensam tyngdpunkt, och då blir den verkliga massan något annorlunda. Storleksordningen ändras ändå inte så länge stjärnan är betydligt lättare.
+
+**Svar:** Cirka 37 solmassor.
+
+**b)** En vanlig stjärna med 37 solmassor skulle lysa mycket starkt i synligt ljus, och en neutronstjärna kan inte väga mer än omkring 3 solmassor. En osynlig kropp på 37 solmassor som omges av röntgenstrålande gas är därför ett stjärnmassivt svart hål. Dess Schwarzschildradie är
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 7{,}389 \\cdot 10^{31}}{(3{,}00 \\cdot 10^{8})^{2}} = \\dfrac{9{,}857 \\cdot 10^{21}}{9{,}00 \\cdot 10^{16}} = 1{,}095 \\cdot 10^{5}\\ \\mathrm{m}$$
+
+**Svar:** Ett svart hål, vars händelsehorisont har radien cirka $110\\ \\mathrm{km}$.`,
+            answer: { value: 110, unit: 'km', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 37, unit: 'solmassor', tol: 0.03, etikett: '$M =$' },
+                { del: 'b', value: 110, unit: 'km', tol: 0.03, etikett: '$r_\\mathrm{s} =$' },
+            ],
+        },
+        {
+            level: 3,
+            question: `a) Visa att flykthastigheten på avståndet $r$ från centrum av ett svart hål kan skrivas $v_\\mathrm{f} = c \\cdot \\sqrt{\\dfrac{r_\\mathrm{s}}{r}}$, där $r_\\mathrm{s}$ är hålets Schwarzschildradie.<br>b) En obemannad sond kan som mest få farten $0{,}60c$ rakt utåt. Hur nära centrum av ett svart hål med massan 8,0 solmassor kan sonden befinna sig och ändå kunna lämna hålet? En solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$. Ange avståndet i km.`,
+            solution: `**a)** Ur formeln för Schwarzschildradien löser vi ut produkten $2GM$:
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}} \\quad \\Longleftrightarrow \\quad 2GM = r_\\mathrm{s} \\cdot c^{2}$$
+
+Detta insatt i formeln för flykthastigheten, $v_\\mathrm{f} = \\sqrt{\\dfrac{2GM}{r}}$, ger
+
+$$v_\\mathrm{f} = \\sqrt{\\dfrac{r_\\mathrm{s} \\cdot c^{2}}{r}} = c \\cdot \\sqrt{\\dfrac{r_\\mathrm{s}}{r}}$$
+
+vilket skulle visas. Kontroll: vid $r = r_\\mathrm{s}$ blir $v_\\mathrm{f} = c$, precis som vid horisonten.
+
+**b)** Sonden kan fly om dess fart är minst lika stor som flykthastigheten där den befinner sig. Gränsfallet är $v_\\mathrm{f} = 0{,}60c$:
+
+$$c \\cdot \\sqrt{\\dfrac{r_\\mathrm{s}}{r}} = 0{,}60c \\quad \\Longleftrightarrow \\quad \\dfrac{r_\\mathrm{s}}{r} = 0{,}60^{2} = 0{,}36 \\quad \\Longleftrightarrow \\quad r = \\dfrac{r_\\mathrm{s}}{0{,}36}$$
+
+Längre in än så är flykthastigheten större än $0{,}60c$. Hålets Schwarzschildradie, med $M = 8{,}0 \\cdot 1{,}99 \\cdot 10^{30} = 1{,}592 \\cdot 10^{31}\\ \\mathrm{kg}$:
+
+$$r_\\mathrm{s} = \\dfrac{2GM}{c^{2}} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 1{,}592 \\cdot 10^{31}}{(3{,}00 \\cdot 10^{8})^{2}} = 2{,}360 \\cdot 10^{4}\\ \\mathrm{m}$$
+
+$$r = \\dfrac{2{,}360 \\cdot 10^{4}}{0{,}36} = 6{,}555 \\cdot 10^{4}\\ \\mathrm{m} \\approx 66\\ \\mathrm{km}$$
+
+Sonden får alltså gå knappt tre gånger Schwarzschildradien in mot centrum. Rimligt, eftersom farten är drygt halva ljushastigheten. (Så nära ett svart hål ger allmän relativitetsteori en något annan bild, men formeln från genomgången ger rätt storleksordning.)
+
+**Svar:** Inte närmare än cirka $66\\ \\mathrm{km}$ från centrum.`,
+            answer: { value: 66, unit: 'km', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 66, unit: 'km', tol: 0.03, etikett: '$r =$' },
+            ],
+        },
+        {
+            level: 3,
+            question: `Två svarta hål med massorna 41 och 23 solmassor kretsar kring varandra och smälter samman till ett enda svart hål med massan 61 solmassor. Massan som försvinner sänds ut som energi i form av gravitationsvågor. En solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.<br>a) Hur mycket energi sänds ut? Ange svaret i joule.<br>b) Huvuddelen av energin sänds ut under ungefär $0{,}20\\ \\mathrm{s}$. Vilken medeleffekt motsvarar det? Ange svaret i watt.<br>c) Händelsehorisonten är en sfär med arean $A = 4\\pi r_\\mathrm{s}^{2}$. Visa att den sammanlagda horisontarean ökar vid sammanslagningen, trots att den sammanlagda massan minskar, och bestäm hur många procent den ökar.`,
+            solution: `**a)** Massan som försvinner:
+
+$$\\Delta m = (41 + 23 - 61) \\cdot 1{,}99 \\cdot 10^{30} = 3 \\cdot 1{,}99 \\cdot 10^{30} = 5{,}97 \\cdot 10^{30}\\ \\mathrm{kg}$$
+
+Den omvandlas till energi enligt $E = mc^{2}$:
+
+$$E = \\Delta m \\cdot c^{2} = 5{,}97 \\cdot 10^{30} \\cdot (3{,}00 \\cdot 10^{8})^{2} = 5{,}373 \\cdot 10^{47}\\ \\mathrm{J} \\approx 5{,}4 \\cdot 10^{47}\\ \\mathrm{J}$$
+
+**Svar:** Cirka $5{,}4 \\cdot 10^{47}\\ \\mathrm{J}$.
+
+**b)** Medeleffekten är energin delad med tiden:
+
+$$P = \\dfrac{E}{t} = \\dfrac{5{,}373 \\cdot 10^{47}}{0{,}20} = 2{,}687 \\cdot 10^{48}\\ \\mathrm{W} \\approx 2{,}7 \\cdot 10^{48}\\ \\mathrm{W}$$
+
+Som jämförelse strålar solen med omkring $4 \\cdot 10^{26}\\ \\mathrm{W}$, så sammanslagningen ger under en bråkdel av en sekund mer än $10^{21}$ gånger solens effekt.
+
+**Svar:** Cirka $2{,}7 \\cdot 10^{48}\\ \\mathrm{W}$.
+
+**c)** Vi uttrycker arean i hålets massa genom att sätta in $r_\\mathrm{s} = \\dfrac{2GM}{c^{2}}$:
+
+$$A = 4\\pi \\cdot \\left(\\dfrac{2GM}{c^{2}}\\right)^{2} = \\dfrac{16\\pi G^{2}}{c^{4}} \\cdot M^{2}$$
+
+Faktorn $\\dfrac{16\\pi G^{2}}{c^{4}}$ är densamma för alla svarta hål, så arean är proportionell mot massan i kvadrat. Med massorna i solmassor räcker det därför att jämföra kvadraterna:
+
+$$\\text{före:}\\quad 41^{2} + 23^{2} = 1\\,681 + 529 = 2\\,210$$
+
+$$\\text{efter:}\\quad 61^{2} = 3\\,721$$
+
+$$\\dfrac{A_\\text{efter}}{A_\\text{före}} = \\dfrac{3\\,721}{2\\,210} = 1{,}684$$
+
+Massan minskar med 3 solmassor, men arean växer med massan i kvadrat. Slås två massor ihop blir kvadraten större än summan av de två kvadraterna, eftersom $(41 + 23)^{2} = 41^{2} + 23^{2} + 2 \\cdot 41 \\cdot 23$. Den extra termen $2 \\cdot 41 \\cdot 23 = 1\\,886$ är mycket större än det som massförlusten tar bort, $64^{2} - 61^{2} = 375$. Därför ökar arean.
+
+**Svar:** Den sammanlagda horisontarean ökar med cirka 68 %.`,
+            answer: { value: 68, unit: '%', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 5.4e47, unit: 'J', tol: 0.03, etikett: '$E =$' },
+                { del: 'b', value: 2.7e48, unit: 'W', tol: 0.03, etikett: '$P =$' },
+                { del: 'c', value: 68, unit: '%', tol: 0.03 },
+            ],
+        },
+        {
+            level: 3,
+            question: `Gas som faller in mot ett svart hål kan stråla ut energi innan den passerar händelsehorisonten. Gör följande modell: gas släpps från vila mycket långt bort och faller in till avståndet $r = 3r_\\mathrm{s}$ från centrum. Där kan den rörelseenergi som gasen fått omvandlas till strålning.<br>a) Använd sambandet som formeln för flykthastigheten bygger på för att visa att den energi som frigörs per kilogram gas är $\\dfrac{c^{2}}{6}$, oberoende av hålets massa.<br>b) Vid fusion i en stjärnas kärna omvandlas omkring 0,7 % av massan till energi, alltså $0{,}007c^{2}$ per kilogram. Hur många gånger mer energi per kilogram ger infallet mot hålet?<br>c) Ett svart hål slukar $1{,}0 \\cdot 10^{15}\\ \\mathrm{kg}$ gas per sekund, och hälften av den frigjorda energin sänds ut som strålning. Hur stor effekt strålar gasen ut? Hur många gånger solens effekt, $3{,}83 \\cdot 10^{26}\\ \\mathrm{W}$, är det?`,
+            solution: `**a)** Formeln för flykthastigheten kommer av att rörelseenergin vid avståndet $r$ är lika stor som det arbete gravitationen gör när föremålet tar sig från $r$ ut till mycket långt bort:
+
+$$\\dfrac{m v_\\mathrm{f}^{2}}{2} = \\dfrac{GMm}{r}$$
+
+Samma arbete gör gravitationen åt andra hållet, när gasen faller från vila långt bort in till $r$. Den rörelseenergi gasen har fått där är alltså
+
+$$E_\\mathrm{k} = \\dfrac{GMm}{r} \\quad \\Longleftrightarrow \\quad \\dfrac{E_\\mathrm{k}}{m} = \\dfrac{GM}{r}$$
+
+Nu sätter vi in $r = 3r_\\mathrm{s} = 3 \\cdot \\dfrac{2GM}{c^{2}} = \\dfrac{6GM}{c^{2}}$:
+
+$$\\dfrac{E_\\mathrm{k}}{m} = \\dfrac{GM}{\\dfrac{6GM}{c^{2}}} = \\dfrac{GM \\cdot c^{2}}{6GM} = \\dfrac{c^{2}}{6}$$
+
+Massan $M$ förkortas bort, så resultatet gäller för alla svarta hål.
+
+**Svar:** Energin per kilogram är $\\dfrac{c^{2}}{6}$, oberoende av hålets massa.
+
+**b)** Vi jämför energin per kilogram:
+
+$$\\dfrac{\\dfrac{c^{2}}{6}}{0{,}007c^{2}} = \\dfrac{1}{6 \\cdot 0{,}007} = 23{,}8 \\approx 24$$
+
+Infallet frigör omkring 17 % av viloenergin $mc^{2}$, jämfört med 0,7 % för fusion. Det förklarar varför gas kring svarta hål hör till de ljusstarkaste föremålen i universum.
+
+**Svar:** Omkring 24 gånger mer energi per kilogram.
+
+**c)** Per sekund frigörs $\\dfrac{c^{2}}{6}$ per kilogram, och hälften strålar ut:
+
+$$P = 0{,}5 \\cdot 1{,}0 \\cdot 10^{15} \\cdot \\dfrac{(3{,}00 \\cdot 10^{8})^{2}}{6} = 0{,}5 \\cdot 1{,}0 \\cdot 10^{15} \\cdot 1{,}5 \\cdot 10^{16} = 7{,}5 \\cdot 10^{30}\\ \\mathrm{W}$$
+
+Jämfört med solen:
+
+$$\\dfrac{7{,}5 \\cdot 10^{30}}{3{,}83 \\cdot 10^{26}} = 1{,}96 \\cdot 10^{4} \\approx 2{,}0 \\cdot 10^{4}$$
+
+Modellen är förenklad: den bygger på Newtons gravitationslag ända in mot horisonten, och den antar att hälften av energin strålar ut. Storleksordningen visar ändå att ett slukande svart hål kan lysa som tiotusentals solar.
+
+**Svar:** Cirka $7{,}5 \\cdot 10^{30}\\ \\mathrm{W}$, vilket är omkring $2{,}0 \\cdot 10^{4}$ gånger solens effekt.`,
+            answer: { value: 7.5e30, unit: 'W', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 24, unit: 'gånger', tol: 0.03 },
+                { del: 'c', value: 7.5e30, unit: 'W', tol: 0.03, etikett: '$P =$' },
+                { del: 'c', value: 2.0e4, unit: 'gånger', tol: 0.03, etikett: 'jämfört med solen' },
+            ],
+        },
+        {
+            level: 3,
+            question: `Event Horizon Telescope har fotograferat omgivningen kring två svarta hål: Sagittarius A* i Vintergatans mitt (4,0 miljoner solmassor, avståndet $8{,}2\\ \\mathrm{kpc}$) och hålet i galaxen M87 (6,5 miljarder solmassor, avståndet $16{,}8\\ \\mathrm{Mpc}$). Figuren (inte skalenlig) visar vinkeln $\\alpha$ som händelsehorisonten upptar på himlen sett från jorden.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 190" width="664" height="252" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="50" y1="85" x2="380" y2="30" stroke="#0f1620" stroke-width="1.2"/><line x1="50" y1="85" x2="380" y2="140" stroke="#0f1620" stroke-width="1.2"/><circle cx="50" cy="85" r="11" fill="#3b7dc4" stroke="#0f1620" stroke-width="1"/><text x="50" y="62" font-size="13" fill="#0f1620" text-anchor="middle">Jorden</text><circle cx="380" cy="85" r="55" fill="#0a0c10"/><text x="380" y="18" font-size="13" fill="#0f1620" text-anchor="middle">Svart hål</text><path d="M 119.05 73.49 A 70 70 0 0 1 119.05 96.51" fill="none" stroke="#c8324a" stroke-width="1.6"/><text x="126" y="90" font-size="14" fill="#0f1620" text-anchor="start"><tspan font-style="italic">α</tspan></text><line x1="380" y1="30" x2="462" y2="30" stroke="#6b675e" stroke-width="1" stroke-dasharray="3 3"/><line x1="380" y1="140" x2="462" y2="140" stroke="#6b675e" stroke-width="1" stroke-dasharray="3 3"/><line x1="455" y1="39" x2="455" y2="131" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="455,30 451,39 459,39" fill="#0f1620"/><polygon points="455,140 451,131 459,131" fill="#0f1620"/><text x="463" y="90" font-size="14" fill="#0f1620" text-anchor="start">2<tspan font-style="italic">r</tspan><tspan font-size="10" dy="4">s</tspan></text><line x1="50" y1="99" x2="50" y2="176" stroke="#6b675e" stroke-width="1" stroke-dasharray="3 3"/><line x1="380" y1="140" x2="380" y2="176" stroke="#6b675e" stroke-width="1" stroke-dasharray="3 3"/><line x1="59" y1="168" x2="371" y2="168" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="50,168 59,164 59,172" fill="#0f1620"/><polygon points="380,168 371,164 371,172" fill="#0f1620"/><text x="215" y="161" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">d</tspan></text></svg>
+
+Räkna med att en solmassa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$ och att $1\\ \\mathrm{pc} = 3{,}086 \\cdot 10^{16}\\ \\mathrm{m}$.<br>a) Visa att vinkeln i radianer är ungefär $\\alpha = \\dfrac{4GM}{c^{2} \\cdot d}$ när den är liten.<br>b) Beräkna $\\alpha$ för Sagittarius A*. Ange svaret i bågsekunder.<br>c) Bestäm kvoten mellan vinklarna för hålet i M87 och för Sagittarius A*, utan att först räkna ut vinkeln för M87. Vad säger resultatet om varför just dessa två hål valdes ut?`,
+            solution: `**a)** För en liten vinkel är bågen nästan lika lång som den raka sträckan tvärs över hålet, alltså diametern $2r_\\mathrm{s}$. En vinkel i radianer är båglängden delad med radien, här avståndet $d$:
+
+$$\\alpha \\approx \\dfrac{2r_\\mathrm{s}}{d}$$
+
+Med $r_\\mathrm{s} = \\dfrac{2GM}{c^{2}}$ insatt:
+
+$$\\alpha \\approx \\dfrac{2}{d} \\cdot \\dfrac{2GM}{c^{2}} = \\dfrac{4GM}{c^{2} \\cdot d}$$
+
+vilket skulle visas.
+
+**b)** Massan och avståndet i SI-enheter:
+
+$$\\left[ \\begin{array}{l}
+M = 4{,}0 \\cdot 10^{6} \\cdot 1{,}99 \\cdot 10^{30} = 7{,}96 \\cdot 10^{36}\\ \\mathrm{kg} \\\\
+d = 8{,}2 \\cdot 10^{3} \\cdot 3{,}086 \\cdot 10^{16} = 2{,}531 \\cdot 10^{20}\\ \\mathrm{m}
+\\end{array} \\right]$$
+
+$$\\alpha = \\dfrac{4 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 7{,}96 \\cdot 10^{36}}{(3{,}00 \\cdot 10^{8})^{2} \\cdot 2{,}531 \\cdot 10^{20}} = \\dfrac{2{,}1237 \\cdot 10^{27}}{2{,}2775 \\cdot 10^{37}} = 9{,}325 \\cdot 10^{-11}\\ \\mathrm{rad}$$
+
+En radian är $\\dfrac{180^{\\circ}}{\\pi}$, och en grad är $3\\,600''$:
+
+$$\\alpha = 9{,}325 \\cdot 10^{-11} \\cdot \\dfrac{180 \\cdot 3\\,600}{\\pi} = 1{,}923 \\cdot 10^{-5}{}'' \\approx 1{,}9 \\cdot 10^{-5}{}''$$
+
+Det motsvarar ungefär storleken på en golfboll på månen sett från jorden, och därför krävdes ett teleskop stort som hela jorden.
+
+**Svar:** Cirka $1{,}9 \\cdot 10^{-5}$ bågsekunder.
+
+**c)** Enligt a) är $\\alpha = \\dfrac{4G}{c^{2}} \\cdot \\dfrac{M}{d}$. Faktorn $\\dfrac{4G}{c^{2}}$ är densamma för båda hålen och stryks i kvoten:
+
+$$\\dfrac{\\alpha_\\mathrm{M87}}{\\alpha_\\mathrm{SgrA}} = \\dfrac{M_\\mathrm{M87}}{M_\\mathrm{SgrA}} \\cdot \\dfrac{d_\\mathrm{SgrA}}{d_\\mathrm{M87}} = \\dfrac{6{,}5 \\cdot 10^{9}}{4{,}0 \\cdot 10^{6}} \\cdot \\dfrac{8{,}2 \\cdot 10^{3}}{16{,}8 \\cdot 10^{6}}$$
+
+$$\\dfrac{\\alpha_\\mathrm{M87}}{\\alpha_\\mathrm{SgrA}} = 1\\,625 \\cdot 4{,}881 \\cdot 10^{-4} = 0{,}793 \\approx 0{,}79$$
+
+Hålet i M87 är omkring 1 600 gånger tyngre men också omkring 2 000 gånger längre bort, och de två faktorerna tar nästan ut varandra. Båda hålen ser därför nästan lika stora ut på himlen, och de är de två svarta hål som ser störst ut sett från jorden. Därför gick det att avbilda just dem.
+
+**Svar:** Kvoten är cirka 0,79. Hålen ser ungefär lika stora ut på himlen, och de är de största vi kan se. Därför är de lättast att avbilda.`,
+            answer: { value: 0.79, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1.9e-5, unit: 'bågsekunder', tol: 0.03, etikett: '$\\alpha =$' },
+                { del: 'c', value: 0.79, unit: '', tol: 0.03, etikett: 'kvot' },
+            ],
+        },
+        {
+            level: 3,
+            question: `Det sägs ofta att ett svart hål alltid är något extremt tätt. Undersök påståendet med en enkel modell: ett klot med radien $R$ och konstant densitet $\\rho$.<br>a) Visa att flykthastigheten vid klotets yta är $v_\\mathrm{f} = R \\cdot \\sqrt{\\dfrac{8\\pi G \\rho}{3}}$, alltså proportionell mot radien när densiteten är fast.<br>b) Hur stor radie måste ett klot med samma densitet som vatten, $\\rho = 1{,}00 \\cdot 10^{3}\\ \\mathrm{kg/m^3}$, ha för att flykthastigheten vid ytan ska bli lika stor som ljushastigheten? Ange svaret i AU, där $1\\ \\mathrm{AU} = 1{,}50 \\cdot 10^{11}\\ \\mathrm{m}$.<br>c) Hur stor är massan hos ett sådant klot, uttryckt i solmassor ($1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$)? Vilket slags svart hål motsvarar det, och vad säger resultatet om påståendet?`,
+            solution: `**a)** Klotets massa är densiteten gånger volymen:
+
+$$M = \\rho \\cdot V = \\rho \\cdot \\dfrac{4\\pi R^{3}}{3}$$
+
+Detta insatt i formeln för flykthastigheten vid ytan, $v_\\mathrm{f} = \\sqrt{\\dfrac{2GM}{R}}$, ger
+
+$$v_\\mathrm{f} = \\sqrt{\\dfrac{2G}{R} \\cdot \\dfrac{4\\pi \\rho R^{3}}{3}} = \\sqrt{\\dfrac{8\\pi G \\rho R^{2}}{3}} = R \\cdot \\sqrt{\\dfrac{8\\pi G \\rho}{3}}$$
+
+vilket skulle visas. Med samma densitet ger ett dubbelt så stort klot alltså dubbelt så stor flykthastighet.
+
+**Svar:** $v_\\mathrm{f} = R \\cdot \\sqrt{\\dfrac{8\\pi G \\rho}{3}}$, som är proportionell mot $R$.
+
+**b)** Vi sätter $v_\\mathrm{f} = c$ och löser ut radien:
+
+$$c = R \\cdot \\sqrt{\\dfrac{8\\pi G \\rho}{3}} \\quad \\Longleftrightarrow \\quad R = \\dfrac{c}{\\sqrt{\\dfrac{8\\pi G \\rho}{3}}}$$
+
+$$\\left[ \\begin{array}{l}
+c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\
+\\rho = 1{,}00 \\cdot 10^{3}\\ \\mathrm{kg/m^3}
+\\end{array} \\right]$$
+
+$$\\dfrac{8\\pi G \\rho}{3} = \\dfrac{8\\pi \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 1{,}00 \\cdot 10^{3}}{3} = 5{,}588 \\cdot 10^{-7}\\ \\mathrm{s^{-2}}$$
+
+$$R = \\dfrac{3{,}00 \\cdot 10^{8}}{\\sqrt{5{,}588 \\cdot 10^{-7}}} = \\dfrac{3{,}00 \\cdot 10^{8}}{7{,}475 \\cdot 10^{-4}} = 4{,}013 \\cdot 10^{11}\\ \\mathrm{m}$$
+
+$$\\dfrac{4{,}013 \\cdot 10^{11}}{1{,}50 \\cdot 10^{11}} = 2{,}68\\ \\mathrm{AU}$$
+
+**Svar:** Cirka $2{,}68\\ \\mathrm{AU}$, större än Mars bana.
+
+**c)** Massan, med den oavrundade radien från b):
+
+$$M = \\rho \\cdot \\dfrac{4\\pi R^{3}}{3} = 1{,}00 \\cdot 10^{3} \\cdot \\dfrac{4\\pi \\cdot (4{,}013 \\cdot 10^{11})^{3}}{3} = 2{,}708 \\cdot 10^{38}\\ \\mathrm{kg}$$
+
+$$\\dfrac{2{,}708 \\cdot 10^{38}}{1{,}99 \\cdot 10^{30}} = 1{,}361 \\cdot 10^{8} \\approx 1{,}36 \\cdot 10^{8}$$
+
+Drygt hundra miljoner solmassor är ett **supermassivt** svart hål, av samma slag som de som finns i mitten av galaxer. Kontroll: $r_\\mathrm{s} = \\dfrac{2GM}{c^{2}} = \\dfrac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 2{,}708 \\cdot 10^{38}}{(3{,}00 \\cdot 10^{8})^{2}} = 4{,}01 \\cdot 10^{11}\\ \\mathrm{m}$, samma radie som i b).
+
+Påståendet stämmer alltså inte generellt. Eftersom flykthastigheten växer med radien räcker det med en tillräckligt stor massa för att bli ett svart hål, även vid vattnets densitet. Små svarta hål är extremt täta, men ett supermassivt hål har en medeldensitet innanför horisonten som är jämförbar med vattens eller ännu lägre.
+
+**Svar:** Cirka $1{,}36 \\cdot 10^{8}$ solmassor, ett supermassivt svart hål. Ett svart hål behöver alltså inte vara extremt tätt: ju större massan är, desto lägre medeldensitet räcker.`,
+            answer: { value: 1.36e8, unit: 'solmassor', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.68, unit: 'AU', tol: 0.02, etikett: '$R =$' },
+                { del: 'c', value: 1.36e8, unit: 'solmassor', tol: 0.02, etikett: '$M =$' },
+            ],
+        },
+    ],
+    'fy2-5.6': [
+        {
+            level: 1,
+            question: `En färdig stjärna på huvudserien varken krymper eller växer, trots att gravitationen hela tiden drar all gas inåt. Vad är det som håller stjärnan i jämvikt?`,
+            choices: [
+                'Fusionen tar bort gravitationen i kärnan',
+                'Rotationen slungar ut gasen lika snabbt som den faller in',
+                'Trycket utåt balanserar gravitationen inåt',
+                'Kylan i rymden hindrar gasen från att utvidga sig',
+            ],
+            correct: 2,
+            solution: `En färdig stjärna är i **hydrostatisk jämvikt**. Fusionen i kärnan frigör energi som håller gasen het, och den heta gasen har ett högt **gastryck**. Strålningen ger dessutom ett **strålningstryck**. Tillsammans trycker de utåt lika mycket som gravitationen drar inåt, och då slutar stjärnan att krympa.
+
+Gravitationen finns kvar hela tiden, även i kärnan. Det är just därför trycket behövs. Rotationen är för långsam för att bära stjärnan, och rymdens kyla påverkar inte jämvikten i stjärnans inre.
+
+**Svar:** Trycket utåt balanserar gravitationen inåt`,
+        },
+        {
+            level: 1,
+            question: `Diagrammet visar hur strålningen från ett kallt molekylmoln fördelar sig på olika våglängder. Molnet strålar som en svart kropp.
+
+${makeDiagram({
+    xMin: 0, xMax: 1000, yMin: 0, yMax: 1.2,
+    xTicks: [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000],
+    yTicks: [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2],
+    xLabel: '<tspan font-style="italic">λ</tspan> (µm)',
+    yLabel: 'relativ strålning',
+    paths: [{ points: (function () {
+        const T = 14.489, hck = 14388, lp = 2897.8 / T;
+        const B = l => Math.pow(l, -5) / (Math.exp(hck / (l * T)) - 1);
+        const top = B(lp), pts = [];
+        for (let l = 40; l <= 940; l += 4) pts.push([l, B(l) / top]);
+        return pts;
+    })() }],
+})}
+
+a) Bestäm molnets temperatur.<br>b) I vilket våglängdsområde strålar molnet mest, och varför går molnet inte att se med ett vanligt teleskop för synligt ljus?`,
+            answer: { value: 14, unit: 'K', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 14, unit: 'K', tol: 0.05 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kurvans topp ligger vid den våglängd där molnet strålar mest. Vi läser av toppen vid $\\lambda_\\mathrm{max} = 200\\ \\mathrm{µm} = 200 \\cdot 10^{-6}\\ \\mathrm{m}$.
+
+Wiens förskjutningslag:
+
+$$\\lambda_\\mathrm{max} \\cdot T = 2{,}8978 \\cdot 10^{-3}\\ \\mathrm{m \\cdot K} \\quad \\Leftrightarrow \\quad T = \\frac{2{,}8978 \\cdot 10^{-3}}{\\lambda_\\mathrm{max}}$$
+
+$$T = \\frac{2{,}8978 \\cdot 10^{-3}}{200 \\cdot 10^{-6}} = 14{,}489\\ \\mathrm{K} \\approx 14\\ \\mathrm{K}$$
+
+Avläsningen ger två värdesiffror. Temperaturen stämmer med att molekylmoln är omkring 10 till $20\\ \\mathrm{K}$ kalla.
+
+**Svar:** Molnets temperatur är cirka $14\\ \\mathrm{K}$.
+
+**b)** Toppen vid $200\\ \\mathrm{µm}$ ligger långt bortom det synliga ljuset ($0{,}4$ till $0{,}7\\ \\mathrm{µm}$), i det långvågiga infraröda området nära mikrovågorna. Så kall gas sänder i praktiken inte ut något synligt ljus alls, och stoftet i molnet skymmer dessutom stjärnorna bakom. Molnet syns därför som en mörk fläck i ett vanligt teleskop, och man måste observera det med instrument för infraröd strålning eller radiovågor.
+
+**Svar:** Molnet strålar mest långvågig infraröd strålning. Det sänder nästan inget synligt ljus, så det syns inte i ett teleskop för synligt ljus.`,
+        },
+        {
+            level: 1,
+            question: `I en stjärnas kärna slås fyra vätekärnor samman till en heliumkärna. Räkna med atommassorna $m_\\mathrm{H} = 1{,}007825\\ \\mathrm{u}$ för väte och $m_\\mathrm{He} = 4{,}002603\\ \\mathrm{u}$ för helium, och med att $1\\ \\mathrm{u}$ motsvarar $931{,}49\\ \\mathrm{MeV}$.<br>a) Hur stor är massdefekten vid reaktionen? Ange svaret i u.<br>b) Hur mycket energi frigörs vid en reaktion? Ange svaret i MeV.`,
+            answer: { value: 26.73, unit: 'MeV', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.028697, unit: 'u', tol: 0.01 },
+                { del: 'b', value: 26.73, unit: 'MeV', tol: 0.01 },
+            ],
+            solution: `**a)** Massdefekten är skillnaden mellan massan före och massan efter reaktionen:
+
+$$\\Delta m = 4 \\cdot m_\\mathrm{H} - m_\\mathrm{He}$$
+
+$$\\Delta m = 4 \\cdot 1{,}007825 - 4{,}002603 = 4{,}031300 - 4{,}002603 = 0{,}028697\\ \\mathrm{u}$$
+
+Heliumkärnan väger alltså något mindre än de fyra vätekärnorna tillsammans.
+
+**Svar:** Massdefekten är $0{,}028697\\ \\mathrm{u}$.
+
+**b)** Massdefekten frigörs som energi enligt $E = m c^{2}$. Eftersom $1\\ \\mathrm{u}$ motsvarar $931{,}49\\ \\mathrm{MeV}$ multiplicerar vi direkt:
+
+$$E = 0{,}028697 \\cdot 931{,}49 = 26{,}731\\ \\mathrm{MeV} \\approx 26{,}73\\ \\mathrm{MeV}$$
+
+**Svar:** Det frigörs cirka $26{,}73\\ \\mathrm{MeV}$ per reaktion.`,
+        },
+        {
+            level: 1,
+            question: `Fyra protostjärnor A, B, C och D håller på att bildas i samma gasmoln. Tabellen visar hur mycket massa var och en till slut samlar ihop.
+
+| Protostjärna | Massa (solmassor) |
+| --- | --- |
+| A | 0,05 |
+| B | 0,3 |
+| C | 1,0 |
+| D | 15 |
+
+Vilken av dem blir en stjärna som lyser längst tid?`,
+            choices: ['A', 'B', 'C', 'D'],
+            correct: 1,
+            solution: `**A** har mindre massa än ungefär $0{,}08$ solmassor. Trycket och temperaturen i mitten blir aldrig tillräckligt höga för vätefusion, så A blir en **brun dvärg** och tänds aldrig riktigt som en stjärna.
+
+Bland de övriga gäller att **ju lättare stjärnan är, desto längre lever den**. En tung stjärna har visserligen mer bränsle, men den förbränner det så enormt mycket snabbare att det tar slut först:
+
+- **D** (15 solmassor) blir en het blå jätte som lever bara några miljoner år.
+- **C** (1,0 solmassa) blir en gul stjärna som solen, med en livslängd på omkring 10 miljarder år.
+- **B** (0,3 solmassor) blir en liten röd dvärg som kan lysa i biljoner år.
+
+**Svar:** B`,
+        },
+        {
+            level: 1,
+            question: `Diagrammet visar i en datormodell hur temperaturen $T$ i mitten av en protostjärna stiger med tiden $t$ medan gas faller in mot den.
+
+${makeDiagram({
+    xMin: 0, xMax: 1000, yMin: 0, yMax: 14,
+    xTicks: [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000],
+    yTicks: [0, 2, 4, 6, 8, 10, 12, 14],
+    xLabel: '<tspan font-style="italic">t</tspan> (tusen år)',
+    yLabel: '<tspan font-style="italic">T</tspan> (miljoner K)',
+    paths: [{ points: (function () {
+        const pts = [];
+        for (let t = 0; t <= 1000; t += 5) pts.push([t, 14 * (1 - Math.exp(-t / 400))]);
+        return pts;
+    })() }],
+})}
+
+Hur lång tid efter modellens start börjar vätefusionen i protostjärnans mitt? Ange svaret i år.`,
+            answer: { value: 5.0e5, unit: 'år', tol: 0.08 },
+            solution: `Vätefusionen startar när temperaturen i mitten når omkring **10 miljoner kelvin**. Vi letar upp $T = 10$ miljoner K på den lodräta axeln, går vågrätt till kurvan och läser av tiden rakt nedanför.
+
+Kurvan når 10 miljoner K vid $t \\approx 500$ tusen år, alltså
+
+$$t \\approx 500 \\cdot 10^{3}\\ \\text{år} = 5{,}0 \\cdot 10^{5}\\ \\text{år}$$
+
+Det stämmer med att en protostjärna blir hetare och tätare under hundratusentals år innan den tänds.
+
+**Svar:** Fusionen startar efter cirka $5{,}0 \\cdot 10^{5}\\ \\text{år}$.`,
+        },
+        {
+            level: 1,
+            question: `När väte fusioneras till helium omvandlas $0{,}71\\ \\%$ av massan till energi.<br>a) Hur mycket energi frigörs när $1{,}0\\ \\mathrm{kg}$ väte fusioneras? Ange svaret i J.<br>b) Vid förbränning av kol frigörs ungefär $3{,}3 \\cdot 10^{7}\\ \\mathrm{J}$ per kilogram. Hur många kilogram kol måste förbrännas för att frigöra lika mycket energi som i a)?`,
+            answer: { value: 6.4e14, unit: 'J', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 6.4e14, unit: 'J', tol: 0.02 },
+                { del: 'b', value: 1.9e7, unit: 'kg', tol: 0.03 },
+            ],
+            solution: `**a)** Den massa som försvinner är $0{,}71\\ \\%$ av $1{,}0\\ \\mathrm{kg}$:
+
+$$\\Delta m = 0{,}0071 \\cdot 1{,}0 = 0{,}0071\\ \\mathrm{kg}$$
+
+Massan omvandlas till energi enligt
+
+$$E = m c^{2}$$
+
+$$\\left[ \\begin{array}{l} m = 0{,}0071\\ \\mathrm{kg} \\\\ c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s} \\end{array} \\right]$$
+
+$$E = 0{,}0071 \\cdot (3{,}00 \\cdot 10^{8})^{2} = 6{,}39 \\cdot 10^{14}\\ \\mathrm{J} \\approx 6{,}4 \\cdot 10^{14}\\ \\mathrm{J}$$
+
+**Svar:** Det frigörs cirka $6{,}4 \\cdot 10^{14}\\ \\mathrm{J}$.
+
+**b)** Varje kilogram kol ger $3{,}3 \\cdot 10^{7}\\ \\mathrm{J}$, så massan kol är energin delad med energin per kilogram. Vi räknar med det oavrundade värdet från a):
+
+$$m = \\frac{6{,}39 \\cdot 10^{14}}{3{,}3 \\cdot 10^{7}} = 1{,}936 \\cdot 10^{7}\\ \\mathrm{kg} \\approx 1{,}9 \\cdot 10^{7}\\ \\mathrm{kg}$$
+
+Det är omkring 19 000 ton kol för samma energi som ett enda kilogram väte ger i en stjärna.
+
+**Svar:** Det krävs cirka $1{,}9 \\cdot 10^{7}\\ \\mathrm{kg}$ kol.`,
+        },
+        {
+            level: 1,
+            question: `En ung protostjärna har yttemperaturen $T = 4\\,000\\ \\mathrm{K}$. Hur stor är emittansen från dess yta? Räkna med att protostjärnan strålar som en svart kropp, och ange svaret i W/m².`,
+            answer: { value: 1.5e7, unit: 'W/m²', tol: 0.03 },
+            solution: `Emittansen från en svart kropp ges av Stefan–Boltzmanns lag:
+
+$$M = \\sigma \\cdot T^{4}$$
+
+$$\\left[ \\begin{array}{l} \\sigma = 5{,}67 \\cdot 10^{-8}\\ \\mathrm{W/(m^2 \\cdot K^4)} \\\\ T = 4\\,000\\ \\mathrm{K} \\end{array} \\right]$$
+
+$$M = 5{,}67 \\cdot 10^{-8} \\cdot 4\\,000^{4} = 1{,}4515 \\cdot 10^{7}\\ \\mathrm{W/m^2} \\approx 1{,}5 \\cdot 10^{7}\\ \\mathrm{W/m^2}$$
+
+**Svar:** Emittansen är cirka $1{,}5 \\cdot 10^{7}\\ \\mathrm{W/m^2}$.`,
+        },
+        {
+            level: 2,
+            question: `Solen strålar ut effekten $P = 3{,}83 \\cdot 10^{26}\\ \\mathrm{W}$. Energin kommer från vätefusion, där $0{,}71\\ \\%$ av massan omvandlas till energi.<br>a) Hur mycket massa omvandlas till energi i solen varje sekund?<br>b) Hur mycket väte fusioneras till helium i solen varje sekund?<br>Ange svaren i kg.`,
+            answer: { value: 6.0e11, unit: 'kg', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 4.26e9, unit: 'kg', tol: 0.02 },
+                { del: 'b', value: 6.0e11, unit: 'kg', tol: 0.03 },
+            ],
+            solution: `**a)** Effekten är den energi som strålas ut per sekund. Under en sekund strålar solen alltså ut energin
+
+$$E = P \\cdot t = 3{,}83 \\cdot 10^{26} \\cdot 1 = 3{,}83 \\cdot 10^{26}\\ \\mathrm{J}$$
+
+Energin motsvarar en massa enligt
+
+$$E = m c^{2} \\quad \\Leftrightarrow \\quad m = \\frac{E}{c^{2}}$$
+
+$$m = \\frac{3{,}83 \\cdot 10^{26}}{(3{,}00 \\cdot 10^{8})^{2}} = 4{,}256 \\cdot 10^{9}\\ \\mathrm{kg} \\approx 4{,}26 \\cdot 10^{9}\\ \\mathrm{kg}$$
+
+**Svar:** Varje sekund omvandlas cirka $4{,}26 \\cdot 10^{9}\\ \\mathrm{kg}$ till energi.
+
+**b)** Bara $0{,}71\\ \\%$ av vätets massa blir energi. Den massa som försvinner är alltså $0{,}0071$ gånger den massa väte som fusioneras:
+
+$$\\Delta m = 0{,}0071 \\cdot m_\\text{väte} \\quad \\Leftrightarrow \\quad m_\\text{väte} = \\frac{\\Delta m}{0{,}0071}$$
+
+$$m_\\text{väte} = \\frac{4{,}256 \\cdot 10^{9}}{0{,}0071} = 5{,}99 \\cdot 10^{11}\\ \\mathrm{kg} \\approx 6{,}0 \\cdot 10^{11}\\ \\mathrm{kg}$$
+
+Rimlighet: drygt 600 miljoner ton väte i sekunden låter enormt, men solens massa är $2 \\cdot 10^{30}\\ \\mathrm{kg}$, så bränslet räcker ändå i miljarder år.
+
+**Svar:** Varje sekund fusioneras cirka $6{,}0 \\cdot 10^{11}\\ \\mathrm{kg}$ väte.`,
+        },
+        {
+            level: 1,
+            question: `Vid varje fullständig vätefusion i solen, där fyra vätekärnor blir en heliumkärna, frigörs $26{,}7\\ \\mathrm{MeV}$. Solen strålar ut effekten $3{,}83 \\cdot 10^{26}\\ \\mathrm{W}$, och $1\\ \\mathrm{MeV} = 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J}$.<br>a) Hur många heliumkärnor bildas i solen varje sekund?<br>b) Hur många vätekärnor (protoner) förbrukas i solen varje sekund?`,
+            answer: { value: 8.95e37, unit: 'st', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 8.95e37, unit: 'st', tol: 0.02 },
+                { del: 'b', value: 3.58e38, unit: 'st', tol: 0.02 },
+            ],
+            solution: `**a)** Först räknar vi om energin per reaktion till joule:
+
+$$E_1 = 26{,}7 \\cdot 1{,}602 \\cdot 10^{-13} = 4{,}277 \\cdot 10^{-12}\\ \\mathrm{J}$$
+
+Under en sekund strålar solen ut $3{,}83 \\cdot 10^{26}\\ \\mathrm{J}$. Antalet reaktioner per sekund är den totala energin delad med energin per reaktion:
+
+$$N = \\frac{3{,}83 \\cdot 10^{26}}{4{,}277 \\cdot 10^{-12}} = 8{,}955 \\cdot 10^{37} \\approx 8{,}95 \\cdot 10^{37}$$
+
+Varje reaktion ger en heliumkärna.
+
+**Svar:** Det bildas cirka $8{,}95 \\cdot 10^{37}$ heliumkärnor varje sekund.
+
+**b)** Varje reaktion förbrukar fyra vätekärnor:
+
+$$4 \\cdot 8{,}955 \\cdot 10^{37} = 3{,}582 \\cdot 10^{38} \\approx 3{,}58 \\cdot 10^{38}$$
+
+**Svar:** Det förbrukas cirka $3{,}58 \\cdot 10^{38}$ protoner varje sekund.`,
+        },
+        {
+            level: 2,
+            question: `Ett klotformat molekylmoln har radien 2,0 ljusår. Molnet innehåller i genomsnitt $1{,}0 \\cdot 10^{9}$ vätemolekyler per kubikmeter, och varje vätemolekyl har massan $3{,}35 \\cdot 10^{-27}\\ \\mathrm{kg}$. Hur stor är molnets massa uttryckt i solmassor? Räkna med att 1 ljusår är $9{,}46 \\cdot 10^{15}\\ \\mathrm{m}$ och att solens massa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$.`,
+            answer: { value: 48, unit: 'solmassor', tol: 0.03 },
+            solution: `Molnets massa är antalet molekyler gånger massan per molekyl. Antalet molekyler är antalet per kubikmeter gånger molnets volym, så vi börjar med volymen.
+
+Radien i meter:
+
+$$r = 2{,}0 \\cdot 9{,}46 \\cdot 10^{15} = 1{,}892 \\cdot 10^{16}\\ \\mathrm{m}$$
+
+Ett klots volym:
+
+$$V = \\frac{4 \\pi r^{3}}{3} = \\frac{4 \\pi \\cdot (1{,}892 \\cdot 10^{16})^{3}}{3} = 2{,}837 \\cdot 10^{49}\\ \\mathrm{m^3}$$
+
+Massan:
+
+$$m = 1{,}0 \\cdot 10^{9} \\cdot 3{,}35 \\cdot 10^{-27} \\cdot 2{,}837 \\cdot 10^{49} = 9{,}504 \\cdot 10^{31}\\ \\mathrm{kg}$$
+
+I solmassor:
+
+$$\\frac{9{,}504 \\cdot 10^{31}}{1{,}99 \\cdot 10^{30}} = 47{,}76 \\approx 48$$
+
+Rimlighet: gasen är oerhört tunn, en miljard molekyler per kubikmeter är mycket mindre än i det bästa vakuum vi kan göra på jorden. Men molnet är så stort att massan ändå räcker till många stjärnor.
+
+**Svar:** Molnets massa är cirka 48 solmassor.`,
+        },
+        {
+            level: 2,
+            question: `En protostjärna har yttemperaturen $4\\,000\\ \\mathrm{K}$, men den strålar ut en effekt som är 5 gånger så stor som solens. Solen strålar ut $3{,}83 \\cdot 10^{26}\\ \\mathrm{W}$ och har radien $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$. Räkna med att protostjärnan är ett klot som strålar som en svart kropp.<br>a) Hur stor är protostjärnans radie?<br>b) Hur många gånger större är protostjärnans radie än solens?`,
+            answer: { value: 3.2e9, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 3.2e9, unit: 'm', tol: 0.03 },
+                { del: 'b', value: 4.7, unit: 'gånger', tol: 0.03 },
+            ],
+            solution: `**a)** Emittansen från ytan ges av Stefan–Boltzmanns lag:
+
+$$M = \\sigma \\cdot T^{4} = 5{,}67 \\cdot 10^{-8} \\cdot 4\\,000^{4} = 1{,}4515 \\cdot 10^{7}\\ \\mathrm{W/m^2}$$
+
+Den utstrålade effekten:
+
+$$P = 5 \\cdot 3{,}83 \\cdot 10^{26} = 1{,}915 \\cdot 10^{27}\\ \\mathrm{W}$$
+
+Emittansen är effekt per area, så arean är
+
+$$M = \\frac{P}{A} \\quad \\Leftrightarrow \\quad A = \\frac{P}{M}$$
+
+$$A = \\frac{1{,}915 \\cdot 10^{27}}{1{,}4515 \\cdot 10^{7}} = 1{,}3193 \\cdot 10^{20}\\ \\mathrm{m^2}$$
+
+Ytan på ett klot är $A = 4 \\pi R^{2}$, och vi löser ut radien:
+
+$$A = 4 \\pi R^{2} \\quad \\Leftrightarrow \\quad R = \\sqrt{\\frac{A}{4 \\pi}}$$
+
+$$R = \\sqrt{\\frac{1{,}3193 \\cdot 10^{20}}{4 \\pi}} = 3{,}240 \\cdot 10^{9}\\ \\mathrm{m} \\approx 3{,}2 \\cdot 10^{9}\\ \\mathrm{m}$$
+
+**Svar:** Protostjärnans radie är cirka $3{,}2 \\cdot 10^{9}\\ \\mathrm{m}$.
+
+**b)**
+
+$$\\frac{3{,}240 \\cdot 10^{9}}{6{,}96 \\cdot 10^{8}} = 4{,}655 \\approx 4{,}7$$
+
+Rimlighet: protostjärnan är svalare än solen och strålar mindre per kvadratmeter. Att den ändå lyser starkare betyder att den måste vara mycket större, vilket stämmer med att den inte har dragit ihop sig färdigt.
+
+**Svar:** Radien är cirka 4,7 gånger så stor som solens.`,
+        },
+        {
+            level: 2,
+            question: `En protostjärna har massan 0,80 solmassor och radien 3,0 gånger solens radie. En gasklump börjar i vila mycket långt bort och faller sedan fritt in mot protostjärnan. Med vilken fart slår gasklumpen ned på protostjärnans yta? Räkna med att solens massa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$ och solens radie $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$, och ange svaret i m/s.`,
+            answer: { value: 3.2e5, unit: 'm/s', tol: 0.03 },
+            solution: `Under fallet omvandlas gasklumpens lägesenergi i gravitationsfältet till rörelseenergi. Det är samma energiomvandling som när ett föremål skjuts ut med flykthastigheten, fast baklänges: ett föremål som skjuts ut med flykthastigheten stannar precis när det är oändligt långt bort. Gasklumpen som startar i vila oändligt långt bort når därför ytan med just flykthastigheten:
+
+$$v = \\sqrt{\\frac{2 G M}{r}}$$
+
+$$\\left[ \\begin{array}{l} G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\ M = 0{,}80 \\cdot 1{,}99 \\cdot 10^{30} = 1{,}592 \\cdot 10^{30}\\ \\mathrm{kg} \\\\ r = 3{,}0 \\cdot 6{,}96 \\cdot 10^{8} = 2{,}088 \\cdot 10^{9}\\ \\mathrm{m} \\end{array} \\right]$$
+
+$$v = \\sqrt{\\frac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 1{,}592 \\cdot 10^{30}}{2{,}088 \\cdot 10^{9}}} = 3{,}189 \\cdot 10^{5}\\ \\mathrm{m/s} \\approx 3{,}2 \\cdot 10^{5}\\ \\mathrm{m/s}$$
+
+Farten är över 300 km/s. När gasen bromsas in vid ytan blir rörelseenergin värme, och det är ett skäl till att en protostjärna lyser redan innan fusionen har startat.
+
+**Svar:** Gasklumpen slår ned med farten cirka $3{,}2 \\cdot 10^{5}\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 2,
+            question: `En stjärnas livslängd kan uppskattas som bränslemängden delad med hur snabbt bränslet förbrukas. Bränslemängden är proportionell mot stjärnans massa, och förbrukningen är proportionell mot den utstrålade effekten. Solen lever i omkring $1{,}0 \\cdot 10^{10}$ år. En blå jättestjärna har 20 gånger så stor massa som solen och strålar ut 50 000 gånger så stor effekt. Hur länge lever jättestjärnan? Ange svaret i år.`,
+            answer: { value: 4.0e6, unit: 'år', tol: 0.03 },
+            solution: `Livslängden är bränslemängden delad med förbrukningen. Med massan $m$ och effekten $P$ är alltså
+
+$$t \\sim \\frac{m}{P}$$
+
+Vi jämför jättestjärnan med solen. Bränslet är 20 gånger så stort, men det förbrukas 50 000 gånger så snabbt:
+
+$$\\frac{t_\\text{jätte}}{t_\\text{sol}} = \\frac{20}{50\\,000} = 4{,}0 \\cdot 10^{-4}$$
+
+$$t_\\text{jätte} = 4{,}0 \\cdot 10^{-4} \\cdot 1{,}0 \\cdot 10^{10} = 4{,}0 \\cdot 10^{6}\\ \\text{år}$$
+
+Det stämmer med att heta blå jättestjärnor bara lever några miljoner år. Trots att jättestjärnan har mest bränsle tar det slut först, eftersom förbrukningen växer mycket snabbare än massan.
+
+**Svar:** Jättestjärnan lever i cirka $4{,}0 \\cdot 10^{6}$ år.`,
+        },
+        {
+            level: 2,
+            question: `Ett molekylmoln med temperaturen $15\\ \\mathrm{K}$ är precis i balans, så att det varken kollapsar eller utvidgar sig. Då tänds en het stjärna i närheten, och dess strålning värmer molnet till $30\\ \\mathrm{K}$. Molnets massa och storlek är till att börja med oförändrade. Vilket påstående stämmer?`,
+            choices: [
+                'Gravitationen blir starkare, så molnet kollapsar',
+                'Ingenting ändras, eftersom molnets massa är densamma',
+                'Fusion startar i molnets mitt',
+                'Gastrycket ökar, så molnet kollapsar inte',
+            ],
+            correct: 3,
+            solution: `Gravitationen beror bara på massan och avstånden i molnet. Eftersom de är oförändrade är gravitationen lika stark som förut.
+
+Gastrycket beror däremot på temperaturen. När temperaturen fördubblas rör sig molekylerna snabbare och stöter hårdare mot varandra, så trycket ökar. Molnet var i balans från början, men nu trycker gasen utåt mer än gravitationen drar inåt. Molnet kollapsar därför inte, utan börjar snarare utvidga sig. Det är därför ett moln måste vara **kallt** för att gravitationen ska vinna.
+
+Fusion kräver omkring 10 miljoner kelvin, och $30\\ \\mathrm{K}$ är långt därifrån.
+
+**Svar:** Gastrycket ökar, så molnet kollapsar inte`,
+        },
+        {
+            level: 2,
+            question: `En enkel modell för hur en protostjärna värms upp: när en vätekärna (proton) faller in mot mitten får den en rörelseenergi som är ungefär lika stor som den lägesenergi den förlorar, $E = \\dfrac{G \\cdot M \\cdot m}{R}$. Här är $M$ protostjärnans massa, $R$ dess radie och $m = 1{,}67 \\cdot 10^{-27}\\ \\mathrm{kg}$ protonens massa. Gasens temperatur $T$ hänger ihop med partiklarnas medelrörelseenergi genom $E = \\dfrac{3}{2} k T$, där $k = 1{,}38 \\cdot 10^{-23}\\ \\mathrm{J/K}$. Protostjärnan har massan 1,0 solmassa ($1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$), och solens radie är $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$.<br>a) Vilken temperatur har gasen i mitten enligt modellen när protostjärnans radie är 10 gånger solens radie?<br>b) Protostjärnan fortsätter att dra ihop sig. Hur liten måste radien bli för att vätefusionen ska kunna starta? Ange svaret i solradier.`,
+            answer: { value: 1.5, unit: 'solradier', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 1.5e6, unit: 'K', tol: 0.03 },
+                { del: 'b', value: 1.5, unit: 'solradier', tol: 0.03 },
+            ],
+            solution: `**a)** I modellen blir den lägesenergi som protonen förlorar till rörelseenergi, och rörelseenergin bestämmer temperaturen. Vi sätter de två energierna lika:
+
+$$\\frac{3}{2} k T = \\frac{G \\cdot M \\cdot m}{R}$$
+
+Vi multiplicerar båda led med $\\dfrac{2}{3 k}$ och får temperaturen:
+
+$$T = \\frac{2 G \\cdot M \\cdot m}{3 k R}$$
+
+$$\\left[ \\begin{array}{l} G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\ M = 1{,}99 \\cdot 10^{30}\\ \\mathrm{kg} \\\\ m = 1{,}67 \\cdot 10^{-27}\\ \\mathrm{kg} \\\\ k = 1{,}38 \\cdot 10^{-23}\\ \\mathrm{J/K} \\\\ R = 10 \\cdot 6{,}96 \\cdot 10^{8} = 6{,}96 \\cdot 10^{9}\\ \\mathrm{m} \\end{array} \\right]$$
+
+$$T = \\frac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 1{,}99 \\cdot 10^{30} \\cdot 1{,}67 \\cdot 10^{-27}}{3 \\cdot 1{,}38 \\cdot 10^{-23} \\cdot 6{,}96 \\cdot 10^{9}} = 1{,}539 \\cdot 10^{6}\\ \\mathrm{K} \\approx 1{,}5 \\cdot 10^{6}\\ \\mathrm{K}$$
+
+Gasen är alltså redan över en miljon kelvin, fast ingen fusion har startat. Det är gravitationen som har levererat värmen.
+
+**Svar:** Temperaturen i mitten är cirka $1{,}5 \\cdot 10^{6}\\ \\mathrm{K}$.
+
+**b)** Fusionen startar när temperaturen i mitten når omkring 10 miljoner kelvin. Vi löser ut radien ur sambandet i a):
+
+$$T = \\frac{2 G \\cdot M \\cdot m}{3 k R} \\quad \\Leftrightarrow \\quad R = \\frac{2 G \\cdot M \\cdot m}{3 k T}$$
+
+$$R = \\frac{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 1{,}99 \\cdot 10^{30} \\cdot 1{,}67 \\cdot 10^{-27}}{3 \\cdot 1{,}38 \\cdot 10^{-23} \\cdot 1{,}0 \\cdot 10^{7}} = 1{,}071 \\cdot 10^{9}\\ \\mathrm{m}$$
+
+I solradier:
+
+$$\\frac{1{,}071 \\cdot 10^{9}}{6{,}96 \\cdot 10^{8}} = 1{,}539 \\approx 1{,}5$$
+
+Rimlighet: temperaturen är omvänt proportionell mot radien, så när radien krymper från 10 till 1,5 solradier ökar temperaturen lika många gånger, från 1,5 till 10 miljoner kelvin. Att radien hamnar nära solens egen stämmer med att solen är en färdig stjärna med fusion i kärnan.
+
+**Svar:** Radien måste krympa till cirka 1,5 solradier.`,
+        },
+        {
+            level: 3,
+            question: `Innan man kände till fusionen trodde en del forskare att solen lyser av den energi som frigjordes när den drog ihop sig ur ett gasmoln. Den lägesenergi som frigörs när gas samlas ihop till ett klot med massan $M$ och radien $R$ är i storleksordningen $E \\approx \\dfrac{G \\cdot M^{2}}{R}$. Solens massa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$, radien $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$ och den utstrålade effekten $3{,}83 \\cdot 10^{26}\\ \\mathrm{W}$. Ett år är $3{,}156 \\cdot 10^{7}\\ \\mathrm{s}$.<br>a) Hur länge skulle solen kunna lysa med sin nuvarande effekt på enbart denna energi? Ange svaret i år.<br>b) Solen är omkring 4,6 miljarder år gammal. Vilken slutsats kan man dra om varifrån solens energi kommer?<br>c) Bara den innersta delen av solen, som rymmer andelen $f = 10\\ \\%$ av massan, blir tillräckligt het för fusion. Vid vätefusion omvandlas andelen $\\eta = 0{,}71\\ \\%$ av massan till energi. Visa att kvoten mellan den tid fusionen räcker och den tid sammandragningen räcker inte beror på solens effekt, och bestäm kvoten. Använd sedan kvoten för att avgöra om fusionen kan förklara solens ålder, och uppskatta solens totala livslängd i år.`,
+            answer: { value: 1.1e10, unit: 'år', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 3.1e7, unit: 'år', tol: 0.03 },
+                { del: 'b' },
+                { del: 'c', value: 1.1e10, unit: 'år', tol: 0.05 },
+            ],
+            solution: `**a)** Den energi som frigjorts vid sammandragningen:
+
+$$E = \\frac{G \\cdot M^{2}}{R} = \\frac{6{,}67 \\cdot 10^{-11} \\cdot (1{,}99 \\cdot 10^{30})^{2}}{6{,}96 \\cdot 10^{8}} = 3{,}795 \\cdot 10^{41}\\ \\mathrm{J}$$
+
+Effekten är energi per tid, så tiden är energin delad med effekten:
+
+$$P = \\frac{E}{t} \\quad \\Leftrightarrow \\quad t = \\frac{E}{P}$$
+
+$$t = \\frac{3{,}795 \\cdot 10^{41}}{3{,}83 \\cdot 10^{26}} = 9{,}909 \\cdot 10^{14}\\ \\mathrm{s}$$
+
+I år:
+
+$$t = \\frac{9{,}909 \\cdot 10^{14}}{3{,}156 \\cdot 10^{7}} = 3{,}140 \\cdot 10^{7}\\ \\text{år} \\approx 3{,}1 \\cdot 10^{7}\\ \\text{år}$$
+
+**Svar:** Solen skulle kunna lysa i cirka $3{,}1 \\cdot 10^{7}$ år, alltså några tiotals miljoner år.
+
+**b)** Solen har redan lyst ungefär 150 gånger längre än vad sammandragningen räcker till ($4{,}6 \\cdot 10^{9}$ år mot $3{,}1 \\cdot 10^{7}$ år). Även om uppskattningen bara gäller storleksordningen är skillnaden alldeles för stor. Gravitationens energi räcker till att värma upp protostjärnan och tända den, men den kan inte vara det som håller solen lysande i dag. Det måste finnas en annan, mycket större energikälla.
+
+**Svar:** Sammandragningen kan inte förklara att solen lyst i 4,6 miljarder år. Solens energi måste i huvudsak komma från en annan källa, nämligen fusionen i kärnan.
+
+**c)** Den massa som kan fusioneras är $f \\cdot M$, och av den omvandlas andelen $\\eta$ till energi. Enligt $E = m c^{2}$ ger fusionen energin
+
+$$E_\\text{fusion} = \\eta \\cdot f \\cdot M \\cdot c^{2}$$
+
+Med samma effekt $P$ räcker en energi $E$ tiden $t = \\dfrac{E}{P}$. Kvoten mellan tiderna blir därför
+
+$$\\frac{t_\\text{fusion}}{t_\\text{sammandragning}} = \\frac{E_\\text{fusion} / P}{E_\\text{sammandragning} / P} = \\frac{\\eta \\cdot f \\cdot M \\cdot c^{2}}{G \\cdot M^{2} / R} = \\frac{\\eta \\cdot f \\cdot c^{2} \\cdot R}{G \\cdot M}$$
+
+Effekten $P$ förkortas bort, så kvoten beror inte på hur starkt solen lyser, bara på solens massa och radie.
+
+$$\\left[ \\begin{array}{l} \\eta = 0{,}0071 \\\\ f = 0{,}10 \\\\ c = 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\ R = 6{,}96 \\cdot 10^{8}\\ \\mathrm{m} \\\\ G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\\\ M = 1{,}99 \\cdot 10^{30}\\ \\mathrm{kg} \\end{array} \\right]$$
+
+$$\\frac{t_\\text{fusion}}{t_\\text{sammandragning}} = \\frac{0{,}0071 \\cdot 0{,}10 \\cdot (3{,}00 \\cdot 10^{8})^{2} \\cdot 6{,}96 \\cdot 10^{8}}{6{,}67 \\cdot 10^{-11} \\cdot 1{,}99 \\cdot 10^{30}} = 335{,}1$$
+
+Fusionen räcker alltså omkring 340 gånger längre än sammandragningen. Med tiden från a):
+
+$$t_\\text{fusion} = 335{,}1 \\cdot 3{,}140 \\cdot 10^{7} = 1{,}052 \\cdot 10^{10}\\ \\text{år} \\approx 1{,}1 \\cdot 10^{10}\\ \\text{år}$$
+
+Det är mer än dubbelt så länge som solens ålder, 4,6 miljarder år. Fusionen kan därför förklara att solen lyst så länge, och solen har ungefär halva livet kvar.
+
+**Svar:** Kvoten är $\\dfrac{\\eta \\cdot f \\cdot c^{2} \\cdot R}{G \\cdot M} \\approx 340$, oberoende av effekten. Fusionen räcker till en total livslängd på cirka $1{,}1 \\cdot 10^{10}$ år, vilket är längre än solens ålder.`,
+        },
+        {
+            level: 3,
+            question: `En enkel modell för när ett moln kollapsar: ett klotformat moln med massan $M$ och radien $R$ kollapsar om gravitationens energi $\\dfrac{G \\cdot M^{2}}{R}$ är större än molekylernas sammanlagda rörelseenergi $N \\cdot \\dfrac{3}{2} k T$. Här är $N$ antalet molekyler i molnet, $T$ temperaturen och $k = 1{,}38 \\cdot 10^{-23}\\ \\mathrm{J/K}$ Boltzmanns konstant.<br>a) Visa att molnet kollapsar om $M > \\dfrac{3 k T R}{2 G m}$, där $m$ är massan hos en molekyl.<br>b) Ett område i ett molekylmoln har temperaturen $10\\ \\mathrm{K}$ och innehåller $1{,}0 \\cdot 10^{10}$ vätemolekyler per kubikmeter. En vätemolekyl har massan $3{,}35 \\cdot 10^{-27}\\ \\mathrm{kg}$. Hur stor massa måste en klump i området minst ha för att kollapsa? Ange svaret i solmassor ($1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$).<br>c) Hur många gånger större blir den minsta massan i b) om temperaturen i stället är $20\\ \\mathrm{K}$? Förklara med hjälp av resultatet varför bara moln som är både massiva och kalla kollapsar.`,
+            answer: { value: 1.2, unit: 'solmassor', tol: 0.05 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1.2, unit: 'solmassor', tol: 0.05 },
+                { del: 'c', value: 2.8, unit: 'gånger', tol: 0.03 },
+            ],
+            solution: `**a)** Antalet molekyler är molnets massa delad med massan per molekyl, $N = \\dfrac{M}{m}$. Villkoret för kollaps blir
+
+$$\\frac{G \\cdot M^{2}}{R} > \\frac{M}{m} \\cdot \\frac{3}{2} k T$$
+
+Vi multiplicerar båda led med $\\dfrac{R}{G \\cdot M}$, som är positivt:
+
+$$M > \\frac{3 k T R}{2 G m}$$
+
+**Svar:** Insättningen av $N = \\dfrac{M}{m}$ och omskrivningen ger $M > \\dfrac{3 k T R}{2 G m}$, vilket skulle visas.
+
+**b)** Villkoret innehåller radien $R$, men den är inte given. Det vi känner är gasens densitet, och massan och radien hänger ihop genom den. Densiteten är antalet molekyler per kubikmeter gånger massan per molekyl:
+
+$$\\rho = 1{,}0 \\cdot 10^{10} \\cdot 3{,}35 \\cdot 10^{-27} = 3{,}35 \\cdot 10^{-17}\\ \\mathrm{kg/m^3}$$
+
+För ett klot är
+
+$$M = \\rho \\cdot \\frac{4 \\pi R^{3}}{3} \\quad \\Leftrightarrow \\quad R = \\left( \\frac{3 M}{4 \\pi \\rho} \\right)^{1/3}$$
+
+Detta insatt i villkoret från a) ger
+
+$$M > \\frac{3 k T}{2 G m} \\cdot \\left( \\frac{3 M}{4 \\pi \\rho} \\right)^{1/3}$$
+
+Vi delar båda led med $M^{1/3}$:
+
+$$M^{2/3} > \\frac{3 k T}{2 G m} \\cdot \\left( \\frac{3}{4 \\pi \\rho} \\right)^{1/3}$$
+
+och upphöjer båda led till $\\dfrac{3}{2}$:
+
+$$M > \\left( \\frac{3 k T}{2 G m} \\right)^{3/2} \\cdot \\left( \\frac{3}{4 \\pi \\rho} \\right)^{1/2}$$
+
+Insättning, faktor för faktor:
+
+$$\\frac{3 k T}{2 G m} = \\frac{3 \\cdot 1{,}38 \\cdot 10^{-23} \\cdot 10}{2 \\cdot 6{,}67 \\cdot 10^{-11} \\cdot 3{,}35 \\cdot 10^{-27}} = 9{,}264 \\cdot 10^{14}\\ \\mathrm{kg/m}$$
+
+$$\\frac{3}{4 \\pi \\rho} = \\frac{3}{4 \\pi \\cdot 3{,}35 \\cdot 10^{-17}} = 7{,}126 \\cdot 10^{15}\\ \\mathrm{m^3/kg}$$
+
+$$M > (9{,}264 \\cdot 10^{14})^{3/2} \\cdot (7{,}126 \\cdot 10^{15})^{1/2} = 2{,}820 \\cdot 10^{22} \\cdot 8{,}442 \\cdot 10^{7} = 2{,}380 \\cdot 10^{30}\\ \\mathrm{kg}$$
+
+I solmassor:
+
+$$\\frac{2{,}380 \\cdot 10^{30}}{1{,}99 \\cdot 10^{30}} = 1{,}196 \\approx 1{,}2$$
+
+Rimlighet: en klump på drygt en solmassa räcker för att bilda en stjärna som solen, vilket stämmer med att sådana stjärnor bildas i kalla moln.
+
+**Svar:** Klumpen måste minst ha massan cirka 1,2 solmassor.
+
+**c)** Densiteten är densamma, så den minsta massan beror bara på temperaturen genom faktorn $T^{3/2}$:
+
+$$\\frac{M_{20}}{M_{10}} = \\left( \\frac{20}{10} \\right)^{3/2} = 2^{3/2} = 2{,}828 \\approx 2{,}8$$
+
+En varmare gas har större rörelseenergi och därmed högre tryck, så det krävs mer massa, och därmed starkare gravitation, för att trycket ska övervinnas. Villkoret $M > \\dots$ visar båda delarna: för en given temperatur kollapsar bara klumpar med tillräckligt stor massa, och ju lägre temperaturen är, desto mindre massa räcker. Molnet måste alltså vara både massivt och kallt.
+
+**Svar:** Den minsta massan blir cirka 2,8 gånger större. En högre temperatur ger ett högre tryck som kräver mer massa för att gravitationen ska vinna.`,
+        },
+        {
+            level: 3,
+            question: `En klump i ett molekylmoln har massan $M = 1{,}0$ solmassa ($1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$) och radien $R = 0{,}10$ ljusår ($1$ ljusår $= 9{,}46 \\cdot 10^{15}\\ \\mathrm{m}$). Trycket i klumpen är så litet att den kollapsar fritt. Ett år är $3{,}156 \\cdot 10^{7}\\ \\mathrm{s}$.<br>a) Gör en enkel modell av kollapsen: gas vid klumpens kant faller ända in till mitten med en konstant acceleration lika med den som gravitationen ger vid kanten i början. Visa att tiden för kollapsen i modellen blir $t = \\sqrt{\\dfrac{2 R^{3}}{G M}}$.<br>b) Beräkna tiden i a) i år.<br>c) Blir den verkliga kollapstiden längre eller kortare än modellens? Motivera.<br>d) Visa att kollapstiden i modellen bara beror på klumpens medeldensitet $\\rho$, och inte på massan och radien var för sig.`,
+            answer: { value: 1.1e5, unit: 'år', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1.1e5, unit: 'år', tol: 0.03 },
+                { del: 'c' },
+                { del: 'd' },
+            ],
+            solution: `**a)** Gravitationskraften på en liten gasmassa $m$ vid kanten ges av gravitationslagen, och Newtons andra lag ger accelerationen:
+
+$$m \\cdot a = G \\cdot \\frac{M \\cdot m}{R^{2}} \\quad \\Leftrightarrow \\quad a = \\frac{G M}{R^{2}}$$
+
+Med konstant acceleration från vila blir sträckan $s = \\dfrac{a t^{2}}{2}$. Gasen ska falla sträckan $R$ in till mitten:
+
+$$R = \\frac{a t^{2}}{2} \\quad \\Leftrightarrow \\quad t = \\sqrt{\\frac{2 R}{a}}$$
+
+Vi sätter in accelerationen:
+
+$$t = \\sqrt{\\frac{2 R}{G M / R^{2}}} = \\sqrt{\\frac{2 R^{3}}{G M}}$$
+
+**Svar:** Modellen ger $t = \\sqrt{\\dfrac{2 R^{3}}{G M}}$, vilket skulle visas.
+
+**b)**
+
+$$\\left[ \\begin{array}{l} R = 0{,}10 \\cdot 9{,}46 \\cdot 10^{15} = 9{,}46 \\cdot 10^{14}\\ \\mathrm{m} \\\\ M = 1{,}99 \\cdot 10^{30}\\ \\mathrm{kg} \\\\ G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N \\cdot m^2/kg^2} \\end{array} \\right]$$
+
+$$t = \\sqrt{\\frac{2 \\cdot (9{,}46 \\cdot 10^{14})^{3}}{6{,}67 \\cdot 10^{-11} \\cdot 1{,}99 \\cdot 10^{30}}} = 3{,}572 \\cdot 10^{12}\\ \\mathrm{s}$$
+
+$$t = \\frac{3{,}572 \\cdot 10^{12}}{3{,}156 \\cdot 10^{7}} = 1{,}132 \\cdot 10^{5}\\ \\text{år} \\approx 1{,}1 \\cdot 10^{5}\\ \\text{år}$$
+
+Rimlighet: drygt hundratusen år stämmer med att stjärnbildningen tar hundratusentals år.
+
+**Svar:** Kollapsen tar cirka $1{,}1 \\cdot 10^{5}$ år i modellen.
+
+**c)** Modellen räknar med accelerationen i början hela vägen. Men när klumpen dras ihop kommer gasen allt närmare mitten, medan massan innanför den är densamma. Gravitationen, och därmed accelerationen, växer då som $\\dfrac{1}{r^{2}}$ när avståndet $r$ till mitten minskar. Gasen accelererar alltså mer och mer, och den verkliga kollapsen går snabbare än i modellen. (Trycket, som modellen bortser från, verkar åt andra hållet, men det har vi antagit är litet.)
+
+**Svar:** Den verkliga kollapstiden blir kortare, eftersom accelerationen ökar under fallet.
+
+**d)** Medeldensiteten är
+
+$$\\rho = \\frac{M}{V} = \\frac{3 M}{4 \\pi R^{3}} \\quad \\Leftrightarrow \\quad \\frac{R^{3}}{M} = \\frac{3}{4 \\pi \\rho}$$
+
+Detta insatt i uttrycket från a):
+
+$$t = \\sqrt{\\frac{2}{G} \\cdot \\frac{R^{3}}{M}} = \\sqrt{\\frac{2}{G} \\cdot \\frac{3}{4 \\pi \\rho}} = \\sqrt{\\frac{3}{2 \\pi G \\rho}}$$
+
+Uttrycket innehåller bara konstanter och densiteten. Två klumpar med samma densitet kollapsar alltså lika snabbt, oavsett hur stora de är, och en tätare klump kollapsar snabbare.
+
+**Svar:** Modellen ger $t = \\sqrt{\\dfrac{3}{2 \\pi G \\rho}}$, som bara beror på medeldensiteten.`,
+        },
+        {
+            level: 3,
+            question: `I en vätska eller gas i vila ökar trycket nedåt enligt $\\Delta p = \\rho \\cdot g \\cdot \\Delta h$, eftersom varje lager måste bära tyngden av allt som ligger ovanför. Samma sak gäller i en stjärna i hydrostatisk jämvikt, där trycket ökar inåt mot mitten. Solens massa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$ och radien $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$.<br>a) Uppskatta trycket i solens mitt med en enkel modell: solen har samma densitet överallt, och tyngdfaktorn ökar jämnt från noll i mitten till sitt värde vid ytan, så att medelvärdet är hälften av värdet vid ytan.<br>b) Mer noggranna beräkningar ger trycket $2{,}5 \\cdot 10^{16}\\ \\mathrm{Pa}$ i solens mitt. Förklara varför modellen ger ett för litet värde.<br>c) Förklara varför trycket i mitten av en stjärna måste vara så stort, och vad det har med fusionen att göra.`,
+            answer: { value: 1.3e14, unit: 'Pa', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 1.3e14, unit: 'Pa', tol: 0.05 },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Solens medeldensitet är massan delad med volymen:
+
+$$V = \\frac{4 \\pi R^{3}}{3} = \\frac{4 \\pi \\cdot (6{,}96 \\cdot 10^{8})^{3}}{3} = 1{,}4123 \\cdot 10^{27}\\ \\mathrm{m^3}$$
+
+$$\\rho = \\frac{1{,}99 \\cdot 10^{30}}{1{,}4123 \\cdot 10^{27}} = 1\\,409\\ \\mathrm{kg/m^3}$$
+
+Tyngdfaktorn vid ytan är gravitationskraften per kilogram:
+
+$$g_\\text{yta} = \\frac{G M}{R^{2}} = \\frac{6{,}67 \\cdot 10^{-11} \\cdot 1{,}99 \\cdot 10^{30}}{(6{,}96 \\cdot 10^{8})^{2}} = 274{,}0\\ \\mathrm{N/kg}$$
+
+I modellen är tyngdfaktorns medelvärde hälften av detta, $137{,}0\\ \\mathrm{N/kg}$. Trycket vid ytan är nästan noll, och från ytan in till mitten är sträckan $\\Delta h = R$. Trycket i mitten blir
+
+$$p = \\rho \\cdot g_\\text{medel} \\cdot R = 1\\,409 \\cdot 137{,}0 \\cdot 6{,}96 \\cdot 10^{8} = 1{,}344 \\cdot 10^{14}\\ \\mathrm{Pa} \\approx 1{,}3 \\cdot 10^{14}\\ \\mathrm{Pa}$$
+
+Det är omkring en miljard gånger lufttrycket på jorden.
+
+**Svar:** Modellen ger trycket cirka $1{,}3 \\cdot 10^{14}\\ \\mathrm{Pa}$ i solens mitt.
+
+**b)** Solen har inte samma densitet överallt. Gasen är sammanpressad mot mitten, så densiteten i kärnan är mer än hundra gånger medeldensiteten, medan de yttre lagren är mycket tunna. Eftersom så mycket av massan ligger nära mitten är tyngdfaktorn i det inre också större än modellens jämna ökning. Båda faktorerna i $\\rho \\cdot g$ är alltså större just i de djupa lager som bidrar mest, och trycket växer därför mycket mer på vägen in än modellen räknar med.
+
+**Svar:** Modellen räknar med jämn densitet, men i verkligheten är gasen mycket tätare och tyngdfaktorn större i det inre, så trycket blir mycket större än modellens.
+
+**c)** I hydrostatisk jämvikt måste trycket i varje lager bära tyngden av allt som ligger utanför. Längst in ligger hela stjärnans massa utanför, och den dras inåt av en enorm gravitation, så trycket måste vara enormt för att stjärnan inte ska falla ihop. Ett så högt gastryck kräver att gasen är både mycket tät och mycket het, flera miljoner kelvin. Vid sådana temperaturer rör sig vätekärnorna så snabbt att de kan slås samman, och fusionen frigör i sin tur den värme som håller temperaturen, och därmed trycket, uppe.
+
+**Svar:** Trycket i mitten måste bära tyngden av hela stjärnan. Det kräver tät och het gas, och samma höga temperatur gör att fusionen kan ske, som sedan håller värmen och trycket uppe.`,
+        },
+        {
+            level: 3,
+            question: `Tabellen visar hur den utstrålade effekten $P$ beror på massan $m$ för stjärnor på huvudserien. Båda storheterna är angivna i förhållande till solens värde.
+
+| Massa (solmassor) | Effekt (solens effekt) |
+| --- | --- |
+| 1,0 | 1,0 |
+| 2,0 | 11 |
+| 4,0 | 130 |
+| 8,0 | 1 400 |
+
+a) Visa att sambandet kan skrivas $P = m^{n}$ och bestäm exponenten $n$ med en decimal.<br>b) Bränslemängden är proportionell mot massan och förbrukningen mot effekten. Visa att livslängden $t$ är proportionell mot $m^{1-n}$.<br>c) Solen lever i omkring $1{,}0 \\cdot 10^{10}$ år. Hur länge lever en stjärna med 15 solmassor, och hur länge lever en stjärna med 0,50 solmassor? Ange svaren i år.`,
+            answer: { value: 1.1e7, unit: 'år', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 3.5, unit: '', etikett: '$n =$', tol: 0.03 },
+                { del: 'b' },
+                { del: 'c', value: 1.1e7, unit: 'år', etikett: '15 solmassor', tol: 0.05 },
+                { del: 'c', value: 5.7e10, unit: 'år', etikett: '0,50 solmassor', tol: 0.05 },
+            ],
+            solution: `**a)** Om $P = m^{n}$ ska gälla, får vi $n$ genom att logaritmera båda led:
+
+$$P = m^{n} \\quad \\Leftrightarrow \\quad \\lg P = n \\cdot \\lg m \\quad \\Leftrightarrow \\quad n = \\frac{\\lg P}{\\lg m}$$
+
+Vi prövar varje rad i tabellen (raden med massan 1,0 ger $1{,}0 = 1{,}0^{n}$ för alla $n$):
+
+$$\\frac{\\lg 11}{\\lg 2{,}0} = 3{,}46 \\qquad \\frac{\\lg 130}{\\lg 4{,}0} = 3{,}51 \\qquad \\frac{\\lg 1\\,400}{\\lg 8{,}0} = 3{,}48$$
+
+Alla rader ger nästan samma exponent, så sambandet $P = m^{n}$ stämmer med tabellen, med $n \\approx 3{,}5$.
+
+**Svar:** Sambandet är $P = m^{3{,}5}$, alltså $n \\approx 3{,}5$.
+
+**b)** Livslängden är bränslemängden delad med förbrukningen. Bränslet är proportionellt mot $m$ och förbrukningen mot $P = m^{n}$:
+
+$$t \\sim \\frac{m}{P} = \\frac{m}{m^{n}} = m^{1-n}$$
+
+**Svar:** $t \\sim \\dfrac{m}{m^{n}} = m^{1-n}$, vilket skulle visas.
+
+**c)** Med $n = 3{,}5$ är $t \\sim m^{-2{,}5}$. Solen har $m = 1$ och $t = 1{,}0 \\cdot 10^{10}$ år, så i förhållande till solen är $t = 1{,}0 \\cdot 10^{10} \\cdot m^{-2{,}5}$ år.
+
+Stjärnan med 15 solmassor:
+
+$$t = 1{,}0 \\cdot 10^{10} \\cdot 15^{-2{,}5} = 1{,}15 \\cdot 10^{7}\\ \\text{år} \\approx 1{,}1 \\cdot 10^{7}\\ \\text{år}$$
+
+Stjärnan med 0,50 solmassor:
+
+$$t = 1{,}0 \\cdot 10^{10} \\cdot 0{,}50^{-2{,}5} = 5{,}66 \\cdot 10^{10}\\ \\text{år} \\approx 5{,}7 \\cdot 10^{10}\\ \\text{år}$$
+
+Rimlighet: den tunga stjärnan lever bara drygt tio miljoner år och den lätta många gånger längre än universums nuvarande ålder. Det stämmer med att tunga stjärnor lever kort och röda dvärgar mycket länge.
+
+**Svar:** Stjärnan med 15 solmassor lever cirka $1{,}1 \\cdot 10^{7}$ år och stjärnan med 0,50 solmassor cirka $5{,}7 \\cdot 10^{10}$ år.`,
+        },
+        {
+            level: 3,
+            question: `En protostjärna med massan $M = 0{,}50$ solmassor och radien $R$ lika med 4,0 gånger solens radie har ännu inte börjat fusionera. Gas faller fortfarande in mot den från långt bort, i takten $2{,}0 \\cdot 10^{-6}$ solmassor per år. Den energi som frigörs när en massa $m$ faller in från mycket långt bort till avståndet $R$ från mitten är $\\dfrac{G \\cdot M \\cdot m}{R}$. Solens massa är $1{,}99 \\cdot 10^{30}\\ \\mathrm{kg}$, radien $6{,}96 \\cdot 10^{8}\\ \\mathrm{m}$ och den utstrålade effekten $3{,}83 \\cdot 10^{26}\\ \\mathrm{W}$. Ett år är $3{,}156 \\cdot 10^{7}\\ \\mathrm{s}$.<br>a) Anta att all energi från den infallande gasen strålas ut från protostjärnans yta. Hur många gånger större är protostjärnans utstrålade effekt än solens?<br>b) Vilken yttemperatur får protostjärnan om den strålar som en svart kropp?<br>c) Vid vilken våglängd strålar protostjärnans yta mest? Sådana protostjärnor upptäcks ändå nästan alltid med teleskop för infraröd strålning. Förklara varför.`,
+            answer: { value: 7.8, unit: 'gånger', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 7.8, unit: 'gånger', tol: 0.03 },
+                { del: 'b', value: 4800, unit: 'K', tol: 0.03 },
+                { del: 'c', value: 6.0e-7, unit: 'm', tol: 0.03 },
+            ],
+            solution: `**a)** Effekten är den energi som frigörs per sekund. Varje sekund faller massan $\\dfrac{\\Delta m}{\\Delta t}$ in, och den frigör energin $\\dfrac{G \\cdot M}{R} \\cdot \\dfrac{\\Delta m}{\\Delta t}$. Effekten blir alltså
+
+$$P = \\frac{G \\cdot M}{R} \\cdot \\frac{\\Delta m}{\\Delta t}$$
+
+Massan som faller in per sekund:
+
+$$\\frac{\\Delta m}{\\Delta t} = \\frac{2{,}0 \\cdot 10^{-6} \\cdot 1{,}99 \\cdot 10^{30}}{3{,}156 \\cdot 10^{7}} = 1{,}2611 \\cdot 10^{17}\\ \\mathrm{kg/s}$$
+
+$$\\left[ \\begin{array}{l} M = 0{,}50 \\cdot 1{,}99 \\cdot 10^{30} = 9{,}95 \\cdot 10^{29}\\ \\mathrm{kg} \\\\ R = 4{,}0 \\cdot 6{,}96 \\cdot 10^{8} = 2{,}784 \\cdot 10^{9}\\ \\mathrm{m} \\end{array} \\right]$$
+
+$$P = \\frac{6{,}67 \\cdot 10^{-11} \\cdot 9{,}95 \\cdot 10^{29}}{2{,}784 \\cdot 10^{9}} \\cdot 1{,}2611 \\cdot 10^{17} = 3{,}006 \\cdot 10^{27}\\ \\mathrm{W}$$
+
+Jämfört med solen:
+
+$$\\frac{3{,}006 \\cdot 10^{27}}{3{,}83 \\cdot 10^{26}} = 7{,}85 \\approx 7{,}8$$
+
+**Svar:** Protostjärnan strålar ut cirka 7,8 gånger så stor effekt som solen, trots att fusionen inte har startat.
+
+**b)** Emittansen är effekten delad med ytan, och ytan på ett klot är $A = 4 \\pi R^{2}$:
+
+$$A = 4 \\pi \\cdot (2{,}784 \\cdot 10^{9})^{2} = 9{,}740 \\cdot 10^{19}\\ \\mathrm{m^2}$$
+
+$$M_\\text{emittans} = \\frac{P}{A} = \\frac{3{,}006 \\cdot 10^{27}}{9{,}740 \\cdot 10^{19}} = 3{,}087 \\cdot 10^{7}\\ \\mathrm{W/m^2}$$
+
+Stefan–Boltzmanns lag ger temperaturen:
+
+$$M_\\text{emittans} = \\sigma \\cdot T^{4} \\quad \\Leftrightarrow \\quad T = \\sqrt[4]{\\frac{M_\\text{emittans}}{\\sigma}}$$
+
+$$T = \\sqrt[4]{\\frac{3{,}087 \\cdot 10^{7}}{5{,}67 \\cdot 10^{-8}}} = 4\\,830\\ \\mathrm{K} \\approx 4{,}8 \\cdot 10^{3}\\ \\mathrm{K}$$
+
+**Svar:** Yttemperaturen blir cirka $4{,}8 \\cdot 10^{3}\\ \\mathrm{K}$.
+
+**c)** Wiens förskjutningslag:
+
+$$\\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{T} = \\frac{2{,}8978 \\cdot 10^{-3}}{4\\,830} = 6{,}00 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 6{,}0 \\cdot 10^{-7}\\ \\mathrm{m}$$
+
+Det är synligt ljus. Men protostjärnan ligger fortfarande inbäddad i det moln av gas och stoft som den bildas ur. Stoftet absorberar nästan allt synligt ljus från ytan och värms upp, men bara till låga temperaturer, kanske några tiotals kelvin. Det varma stoftet strålar i sin tur ut energin igen, och vid så låga temperaturer ger Wiens lag våglängder som ligger långt in i det infraröda. Det vi ser utifrån är därför stoftets infraröda strålning, inte ytans synliga ljus.
+
+**Svar:** Ytan strålar mest vid cirka $6{,}0 \\cdot 10^{-7}\\ \\mathrm{m}$, alltså synligt ljus. Det omgivande stoftet absorberar ljuset och strålar ut energin igen som infraröd strålning, eftersom stoftet är kallt.`,
+        },
+        {
+            level: 3,
+            question: `En stjärna på huvudserien är i hydrostatisk jämvikt. Fusionen i kärnan går snabbare ju högre temperaturen och tätheten där är. Anta att fusionen av någon anledning tillfälligt går lite snabbare än vanligt.<br>a) Beskriv steg för steg vad som händer med kärnans tryck, storlek och temperatur, och förklara varför stjärnan av sig själv återvänder till jämvikten.<br>b) Beskriv på samma sätt vad som händer om fusionen i stället tillfälligt går lite långsammare än vanligt.<br>c) Förklara med hjälp av a) och b) varför en stjärna kan lysa stabilt under miljarder år.`,
+            solution: `**a)** Kedjan av händelser:
+
+1. Fusionen frigör mer energi än vanligt, så gasen i kärnan blir varmare.
+2. Varmare gas har högre tryck. Trycket utåt blir nu större än gravitationen inåt, och jämvikten är bruten.
+3. Kärnan utvidgar sig. När en gas utvidgar sig svalnar den (det omvända mot att en gas värms när den pressas ihop, som i en cykelpump), och dessutom blir den mindre tät.
+4. Lägre temperatur och lägre täthet gör att fusionen går långsammare igen.
+5. Kärnan utvidgar sig tills trycket och gravitationen åter balanserar varandra, och fusionen är tillbaka på sin vanliga takt.
+
+Störningen motverkar alltså sig själv: ökad fusion leder till förändringar som minskar fusionen.
+
+**Svar:** Trycket ökar, kärnan utvidgar sig och svalnar, och då minskar fusionen tills jämvikten är tillbaka.
+
+**b)** Nu blir det tvärtom:
+
+1. Fusionen frigör mindre energi, så gasen svalnar och trycket sjunker.
+2. Gravitationen är nu starkare än trycket, och kärnan dras ihop.
+3. När gasen pressas ihop omvandlas lägesenergi till värme, så temperaturen stiger, och tätheten ökar.
+4. Högre temperatur och täthet gör att fusionen går snabbare igen, tills jämvikten är tillbaka.
+
+**Svar:** Trycket sjunker, kärnan dras ihop och blir varmare, och då ökar fusionen tills jämvikten är tillbaka.
+
+**c)** I båda fallen leder en störning till förändringar som verkar åt motsatt håll mot störningen. Jämvikten fungerar som en termostat: blir kärnan för het utvidgar den sig och svalnar, blir den för kall dras den ihop och värms. Fusionen hålls därför av sig själv på precis den takt som behövs för att trycket ska bära stjärnan, och den varken skenar iväg eller slocknar. Så länge det finns vätebränsle kvar i kärnan kan stjärnan därför lysa med nästan samma effekt, för solens del i omkring 10 miljarder år.
+
+**Svar:** Den hydrostatiska jämvikten är självreglerande: varje ändring i fusionstakten motverkas av att kärnan utvidgar sig eller dras ihop. Därför håller stjärnan en jämn fusionstakt och lyser stabilt så länge bränslet räcker.`,
         },
     ],
 };

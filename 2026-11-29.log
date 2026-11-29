@@ -1,0 +1,65 @@
+03:15:03  [idag] === Nyhetsjobb: start (2026-11-29) ===
+03:15:10  [idag] Dagens nyhet finns (förberedd i går).
+03:15:10  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:03  [imorgon] === Nyhetsjobb: start (2026-11-29) ===
+03:20:04  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+03:20:04  [imorgon] === Nyhetsjobb: slut ===
+03:27:00  [idag] I've written and committed tomorrow's news article (2026-11-30) on the `nyhetsjobb` branch. It is not pushed and no email has been sent, as the task said.
+03:27:00  [idag] 
+03:27:00  [idag] **The article:** "Ett ord skickat genom en tegelvägg med hjälp av gravitationen" (Mekanik). It is the story that last Sunday's newsletter promised as next week's article (physicists at the University of Queensland sending a message using gravity), and Monday 30 November is the first day it was allowed to run. Yesterday's article was on particle physics, so two days in a row don't share a subject area.
+03:27:00  [idag] - **The story:** physicists at the University of Queensland moved a lift counterweight of about 1.8 tonnes between two floors. A gravimeter on the other side of a brick wall picked up the change in gravity, about 50 nanometres per second squared, and decoded the word "Gravity" at one bit per minute.
+03:27:00  [idag] - **Original source:** read in full in the arXiv preprint (2511.16710) with its supplementary material. The published version in Science Advances (12(47), eaee0802, 20 November 2026) couldn't be opened because science.org returned 403. Its abstract, read via Crossref, gives the same figures.
+03:27:00  [idag] - **Review:** the editorial reviewer (utgivare) and the physics reviewer (fysikgranskare) both returned "correct first" (RÄTTA FÖRST). Their points included:
+03:27:00  [idag]   - the 100 kg example described the change in the total gravitational acceleration rather than the weight's own pull;
+03:27:00  [idag]   - the 500 m range also requires accepting a weaker signal;
+03:27:00  [idag]   - the error rate was calculated, not measured;
+03:27:00  [idag]   - Voyager's distance was wrong;
+03:27:00  [idag]   - the cast iron is an assumption;
+03:27:00  [idag]   - the two new glossary entries had errors.
+03:27:00  [idag]   
+03:27:00  [idag]   I made every correction, and both reviewers approved the revised version.
+03:27:00  [idag] - **Image:** a photo of the Parnell Building, where the experiment took place (Wikimedia Commons, CC BY-SA 4.0, cropped). I didn't use the university's press photo because it has no licence stated, and no AI image was generated.
+03:27:00  [idag] - **Glossary:** two new entries, "gravimeter" and "Faradays bur".
+03:27:00  [idag] - **"Try it yourself" link:** to the Newtons gravitationslag simulation.
+03:27:00  [idag] - **Checks:** `verify-navigation`, `verify-begrepp` and `verify-sitemap` pass, and the language and non-breaking-space checks found no errors in the new text.
+03:27:00  [idag] 
+03:27:00  [idag] **Queue and logs:** the promised story is removed from `ko.md`. The new pick for the next newsletter's "coming next week" story is the protein droplets that move tiny particles without a motor (Princeton, Physical Review X, open access). `publicerat.md` and `granskningar.md` are updated.
+03:27:00  [idag] 
+03:27:00  [idag] **What the commit contains:** only the news files. The build script also marked the other share pages (`nyheter/dela`, `katalog/dela`) and two files in `i18n/` as changed, but the only difference was line endings, so I reverted them.
+03:27:00  [idag] 
+03:27:00  [idag] **An error found elsewhere on the site:** the physics reviewer found two mistakes in the Faradays bur lesson (`data/teori/fy1-7.13.md`), which I haven't fixed because only news files belong in this commit:
+03:27:00  [idag] - St Elmo's fire is called "an discharge of photons", but it is a corona discharge.
+03:27:00  [idag] - The field inside the cage is said to form "at the speed of light", which is not what decides it.
+03:27:02  [idag] Claude avslutade med kod 0
+03:27:05  [idag] Auto-merging feed.xml
+03:27:05  [idag] CONFLICT (content): Merge conflict in feed.xml
+03:27:05  [idag] Auto-merging sitemap.xml
+03:27:05  [idag] error: could not apply d3a254de... Nyhet 2026-11-30: ett ord skickat genom en tegelvägg med hjälp av gravitationen
+03:27:05  [idag] hint: Resolve all conflicts manually, mark them as resolved with
+03:27:05  [idag] hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+03:27:05  [idag] hint: You can instead skip this commit: run "git rebase --skip".
+03:27:05  [idag] hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+03:27:05  [idag] hint: Disable this message with "git config set advice.mergeConflict false"
+03:27:05  [idag] Could not apply d3a254de... # Nyhet 2026-11-30: ett ord skickat genom en tegelvägg med hjälp av gravitationen
+03:27:07  [idag] OG-delningssidor: 176 skrivna i nyheter/dela/
+03:27:08  [idag] Avsnittsdelning: 511 skrivna i katalog/dela/
+03:27:08  [idag] feed.xml: 20 artiklar i RSS-flödet
+03:27:08  [idag] sitemap.xml: 1288 URL:er (175 artiklar + 433 begrepp + 511 avsnitt + 14 prov + 14 repetitionspaket + sidorna)
+03:27:08  [idag] data/en/begrepp-sok.js: 328 begrepp
+03:27:08  [idag] i18n/manifest.js: 37 överlägg, 17 sidordlistor, 8 gemensamma
+03:27:08  [idag] data/begrepp-sok.js: 433 begrepp, 154 kB (hela ordlistan: 866 kB)
+03:27:09  [idag] warning: in the working copy of 'feed.xml', LF will be replaced by CRLF the next time Git touches it
+03:27:12  [idag] [detached HEAD b44ee6d2] Nyhet 2026-11-30: ett ord skickat genom en tegelvägg med hjälp av gravitationen
+03:27:12  [idag]  10 files changed, 153 insertions(+), 6 deletions(-)
+03:27:12  [idag]  create mode 100644 nyheter/bilder/2026-11-30-meddelandet-genom-gravitationen.jpg
+03:27:12  [idag]  create mode 100644 nyheter/dela/2026-11-30-meddelandet-genom-gravitationen.html
+03:27:12  [idag] Rebase-konflikt i genererade filer löst genom ombyggnad.
+03:27:18  [idag] Pushat till main.
+03:27:18  [idag] Artikel 2026-11-30 pushad: 2026-11-30-meddelandet-genom-gravitationen
+03:28:48  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-11-30-meddelandet-genom-gravitationen
+03:28:49  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-11-30).
+03:28:49  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:29:53  [idag] Mejlet skickat till [ägaren] med meddelande-id `1a225231c417f320`, och kvittofilen skriven.
+03:29:55  [idag] Claude avslutade med kod 0
+03:29:55  [idag] Mejlet till ägaren är skickat.
+03:29:55  [idag] === Nyhetsjobb: slut ===

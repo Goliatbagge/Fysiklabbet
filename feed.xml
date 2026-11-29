@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Sat, 28 Nov 2026 02:28:26 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 02:19:35 GMT</lastBuildDate>
+    <item>
+      <title>Partikelkrockar vid CERN kan bära spår av en dold struktur i tomrummet</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-29-vakuumets-dolda-backar</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-29-vakuumets-dolda-backar</guid>
+      <pubDate>Sun, 29 Nov 2026 04:00:00 GMT</pubDate>
+      <category>Partikelfysik</category>
+      <description>Detektorn ATLAS vid CERN har sett fler protonkrockar än väntat där partiklarna, sett från händelsens eget tyngdpunktssystem, sprutar ut nästan lika mycket åt alla håll. Det är det mönster som instantoner, tunnling mellan olika former av fältet som håller ihop kvarkarna, har förutsagts ge. Resultatet är ännu inte granskat av andra forskare och räcker inte för att kallas en upptäckt.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-29-vakuumets-dolda-backar.jpg" length="570660" type="image/jpeg"/>
+    </item>
     <item>
       <title>Kvantbitar av atomer som sitter till vänster eller till höger</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-11-28-atomen-till-vanster-eller-hoger</link>
@@ -177,15 +186,6 @@
       <category>Mekanik</category>
       <description>Forskare i Berkeley satte rörelsesensorer på en rockring och på benet som höll den i gång. Med en vanlig statistisk metod såg det ut som om kroppen och ringen inte hade med varandra att göra. En annan metod visade att samma benrörelser påverkar både ringens snurr och dess vickning, och att även foten är med och driver.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-10-rockringens-fysik.jpg" length="489071" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Uranus och Neptunus magnetfält kan ha vridit sig sedan Voyager 2 flög förbi</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-09-isjattarnas-vingliga-magnetfalt</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-09-isjattarnas-vingliga-magnetfalt</guid>
-      <pubDate>Mon, 09 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Magnetism</category>
-      <description>Uranus och Neptunus har solsystemets märkligaste magnetfält, kraftigt lutade och oordnade. Datorsimuleringar tyder på att förklaringen är vattnet djupt inne i planeterna, som leder ström allt bättre ju längre ner man kommer, och att fälten då kan ändras kraftigt på några årtionden.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-09-isjattarnas-vingliga-magnetfalt.jpg" length="92099" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

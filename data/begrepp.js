@@ -63,6 +63,30 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'gravimeter',
+    term: 'Gravimeter',
+    former: ['gravimeter', 'gravimetern', 'gravimetrar', 'gravimetrarna'],
+    kort: 'Ett instrument som mäter tyngdaccelerationen på den plats där det står, alltså hur snabbt ett föremål där skulle öka farten i fritt fall. De bästa kan märka ändringar på omkring en biljondel.',
+    relaterade: ['tidvattenkraft'],
+    body: [
+      { type: 'p', html: 'Tyngdaccelerationen är inte exakt lika stor överallt. Vid ekvatorn är den omkring 9,78&nbsp;m/s<sup>2</sup> och vid polerna omkring 9,83&nbsp;m/s<sup>2</sup>. Den är också lite mindre uppe på ett berg än nere i en dal, och lite större ovanför tung malm i berggrunden. En gravimeter är ett instrument som mäter just sådana små skillnader.' },
+      { type: 'p', html: 'Den vanligaste sortens gravimeter bygger på samma idé som en fjädervåg. En liten massa hänger i en mycket känslig fjäder. Drar gravitationen lite hårdare töjs fjädern lite mer, och den töjningen kan mätas. Andra gravimetrar släpper en spegel i vakuum och mäter med laserljus hur snabbt den faller, och de allra känsligaste låter ett klot av supraledande material sväva i ett magnetfält. De bästa instrumenten märker ändringar på en hundradels nanometer per sekundkvadrat, ungefär en biljondel av tyngdaccelerationen.' },
+      { type: 'p', html: 'Gravimetrar används för att leta efter malm, olja och hålrum under marken, för att följa hur grundvatten och is ändras och för att studera jordens inre. Eftersom månen och solen också drar i mätaren varierar mätvärdet under dygnet, och den variationen måste räknas bort innan man kan se något annat.' }
+    ]
+  },
+  {
+    id: 'faradays-bur',
+    term: 'Faradays bur',
+    former: ['faradays bur', 'faradays burar', 'faradaybur', 'faradayburen', 'faradayburar', 'faradayburarna'],
+    kort: 'Ett slutet hölje av metall, eller ett tätt metallnät, som stänger ute elektriska fält och radiovågor. Inne i buren märks inte elektriska fält utifrån.',
+    relaterade: ['gravimeter'],
+    body: [
+      { type: 'p', html: 'En metall innehåller elektroner som kan röra sig fritt. När ett elektriskt fält utifrån träffar ett metallhölje flyttar sig elektronerna tills laddningarna på höljets yta har fördelat sig så att de exakt tar ut fältet inuti. Därför är det fältfritt inne i ett slutet metallhölje, hur starkt fältet än är utanför. Fenomenet är uppkallat efter Michael Faraday, som visade det på 1830-talet genom att själv gå in i en stor bur med metallväggar som laddades upp.' },
+      { type: 'p', html: 'Samma sak gäller radiovågor, som ju är elektromagnetiska vågor. Därför kan mobilen tappa täckningen i en hiss med metallväggar, och därför har mikrovågsugnen ett metallnät i luckan: hålen är mycket mindre än mikrovågornas våglängd, omkring 12&nbsp;cm, så vågorna kommer inte ut, medan synligt ljus med sin mycket kortare våglängd går igenom. En bil eller ett flygplan fungerar ungefär som en Faradays bur vid ett blixtnedslag, eftersom strömmen går i metallskalet runt passagerarna.' },
+      { type: 'p', html: 'Det går att skärma av elektriska fält eftersom laddning finns i två sorter, positiv och negativ, som kan ta ut varandra. Gravitationen kan däremot inte skärmas av, eftersom all massa som någon har observerat är positiv. Det finns ingen negativ massa som kan ta ut dragningen.' }
+    ]
+  },
+  {
     id: 'instanton',
     term: 'Instanton',
     former: ['instanton', 'instantonen', 'instantoner', 'instantonerna', 'qcd-instanton', 'qcd-instantonen', 'qcd-instantoner', 'qcd-instantonerna', 'qcd-instantonprocess', 'instantonprocess', 'instantonprocesser'],

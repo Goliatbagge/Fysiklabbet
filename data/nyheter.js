@@ -103,6 +103,69 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-11-30-meddelandet-genom-gravitationen",
+    date: "2026-11-30",
+    title: "Ett ord skickat genom en tegelvägg med hjälp av gravitationen",
+    deck: "Fysiker i Australien har skickat ordet ”Gravity” genom en tegelvägg utan radiovågor, ljus eller ljud. I stället flyttade de en motvikt på 1,8 ton upp och ned i ett hisschakt, och en känslig mätare på andra sidan väggen kände av att tyngdkraften ändrades en aning. Varje läge hos motvikten var en etta eller en nolla.",
+    category: "Mekanik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-11-30-meddelandet-genom-gravitationen.jpg",
+    imageAlt: "En tvåvånings byggnad i ljus, randig sandsten med valvbågar i bottenvåningen, sedd över en stor grön gräsmatta i solsken. Till höger står ett stort träd med en rund bänk runt stammen, och bakom huset syns en byggkran mot en molnig himmel.",
+    imageCredit: "Foto: Kgbo (CC BY-SA 4.0), via Wikimedia Commons, beskuren. Parnell Building vid University of Queensland i Brisbane, där försöket gjordes.",
+    tags: ["mekanik", "gravitation", "gravitationslagen", "gravimeter", "tyngdacceleration", "kommunikation", "binära tal", "ascii", "faradays bur", "avskärmning", "elektromagnetism", "signal och brus", "university of queensland"],
+    sources: [
+      { name: "Phys.org (pressmeddelande från University of Queensland): Physicists send unblockable message using gravity (18 november 2026)", url: "https://phys.org/news/2026-11-physicists-unblockable-message-gravity.html" },
+      { name: "EurekAlert!: University of Queensland, pressmeddelande om försöket (18 november 2026)", url: "https://www.eurekalert.org/news-releases/1152152" },
+      { name: "A. J. Groszek med flera, förtrycket ”Unblockable Communication With Gravity” med tilläggsmaterial, arXiv:2511.16710", url: "https://arxiv.org/abs/2511.16710" }
+    ],
+    research: {
+      citation: "A. J. Groszek, C. W. Woffinden, M. D. Harvey, A. G. White och M. J. Davis, ”Unblockable communication with gravity”, Science Advances 12(47), eaee0802, publicerad 20 november 2026. Kollegialt granskad. Läst i fulltext i förtrycket arXiv:2511.16710v1 med tilläggsmaterial.",
+      url: "https://doi.org/10.1126/sciadv.aee0802"
+    },
+    simulering: {
+      href: "fysik1-newtons-gravitationslag.html",
+      name: "Newtons gravitationslag",
+      text: "Ändra de två massorna och avståndet mellan dem och se hur gravitationskraften förändras. Dubblar du avståndet blir kraften bara en fjärdedel så stor."
+    },
+    larare: {
+      moment: [
+        { label: "Gravitationslagen", href: "katalog.html?id=fy1-3.5" },
+        { label: "Faradays bur", href: "katalog.html?id=fy1-7.13" }
+      ],
+      fragor: [
+        "Beräkna med gravitationslagen hur mycket accelerationen som vikten ger vid en mätare ändras när en vikt på 100 kg flyttas från 1,0 m till 2,0 m bort från den. Hur stor del av jordens tyngdacceleration, $g = 9{,}82\\ \\mathrm{m/s^2}$, är ändringen?",
+        "Gravimetern mäter bara den lodräta delen av tyngdaccelerationen. I det nedre läget satt motviktens tyngdpunkt 0,39 m högre än mätaren och 0,56 m vid sidan av den. Rita krafterna på mätarens provmassa och förklara varför mätaren visade en större tyngdacceleration när motvikten åkte upp och bort.",
+        "Ett elektriskt fält kan skärmas av med en Faradays bur, men ett gravitationsfält går inte att skärma av. Vilken skillnad mellan elektrisk laddning och massa förklarar det?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Alla trådlösa meddelanden du skickar, med mobilen, wifi eller bluetooth, färdas som elektromagnetiska vågor. Sådana vågor går att stoppa. Täckningen försvinner i en tunnel, wifi har svårt att ta sig genom tjocka väggar, och i en Faradays bur, ett slutet hölje av metall, når radiovågorna knappt in. Finns det något sätt att skicka ett meddelande som ingenting kan stoppa?" },
+      { type: "p", html: "Fysiker vid University of Queensland i Australien menar att svaret är gravitationen, och nu har de visat att det fungerar. Med en gammal hiss och en mätare som känner av tyngdkraften skickade de ordet ”Gravity” genom en tegelvägg. Studien, med Andrew Groszek och Charles Woffinden som delade försteförfattare, publicerades i tidskriften <em>Science Advances</em> den 20&nbsp;november." },
+      { type: "h2", text: "Gravitationen går inte att skärma av" },
+      { type: "p", html: "Varför går ett elektriskt fält att stoppa men inte gravitationen? Elektrisk laddning finns i två sorter, positiv och negativ. I en metall flyttar sig de rörliga elektronerna tills deras eget fält tar ut fältet utifrån, och därför blir det fältfritt inne i en Faradays bur. All massa som någon har observerat är däremot positiv. Det finns inget känt material med negativ massa som kan ta ut dragningen, och därför går gravitationen inte att skärma av." },
+      { type: "p", html: "Idén är därför enkel. Om någon flyttar en tung massa inne i ett rum som är helt avstängt mot ljus, ljud och radio, ändras gravitationsfältet ändå utanför rummet. Enligt Newtons gravitationslag ger en massa $M$ på avståndet $r$ tyngdaccelerationen $g = \\dfrac{G \\cdot M}{r^2}$, där $G$ är gravitationskonstanten. Flyttas massan från ett läge till ett annat ändras fältet vid en mätare i närheten, och ett läge kan betyda 0 och det andra 1. Forskarna räknar med ett exempel: flyttas en vikt på 100&nbsp;kg från 1&nbsp;meter till 2&nbsp;meter bort från mätaren, ändras accelerationen som vikten ger där med omkring 5&nbsp;nanometer per sekundkvadrat, alltså ungefär en tvåmiljarddel av jordens tyngdacceleration. Det märker ingen människa, men en bra gravimeter kan mäta det." },
+      { type: "h2", text: "En hiss från 1950-talet som sändare" },
+      { type: "p", html: "Som sändare använde forskarna hissen i universitetets fysikhus, Parnell Building. En hiss har en motvikt som åker ned när hisskorgen åker upp och tvärtom. Motvikten är ett järnblock, troligen av gjutjärn, som forskarna uppskattade till 1&nbsp;800&nbsp;kilogram. När hissen kördes mellan två våningar flyttade sig motvikten 5,41&nbsp;meter i höjdled." },
+      { type: "p", html: "Mottagaren var en gravimeter av en klassisk typ, där en liten massa hänger i en fjäder och fjäderns töjning visar hur hårt massan dras nedåt. Den stod på bottenvåningen, i en toalett intill hisschaktet, med en tegelvägg emellan. Motviktens tyngdpunkt låg som närmast 0,68&nbsp;meter från mätaren, i det nedre läget, och det avståndet räknar forskarna som räckvidden. När motvikten åkte upp ändrades tyngdaccelerationen vid mätaren med omkring 50&nbsp;nanometer per sekundkvadrat, ungefär fem miljarddelar av jordens tyngdacceleration. Det stämde med forskarnas beräkning, som gav 50&nbsp;±&nbsp;15&nbsp;nanometer per sekundkvadrat." },
+      { type: "p", html: "Att signalen över huvud taget märktes beror på var motvikten satt. I det nedre läget låg dess tyngdpunkt 0,39&nbsp;meter högre än mätaren och drog därför provmassan lite snett uppåt, så att mätaren visade en aning mindre än vanligt. När motvikten åkte upp till nästan sex meter ovanför mätaren försvann det mesta av den dragningen, och mätaren visade mer." },
+      { type: "h2", text: "Ordet ”Gravity” på en timme" },
+      { type: "p", html: "Meddelandet skrevs med ASCII, den kod som datorer länge har använt för bokstäver, där varje tecken blir sju binära siffror. ”Gravity” blev 49 bitar, och G blev till exempel 1000111. Före och efter meddelandet skickade forskarna 1010101, så att mottagaren kunde se var meddelandet började och slutade och hur snabbt bitarna kom." },
+      { type: "p", html: "Varje bit tog en minut: omkring 25&nbsp;sekunder för motvikten att flytta sig, 10&nbsp;sekunder att vänta tills mätaren lugnat sig och 25&nbsp;sekunder att mäta. Före beräkningen drog forskarna bort jordens eget tidvatten, som också ändrar tyngdaccelerationen under dagen, och mätarens långsamma drift. Kvar blev tydliga trappsteg, och alla 49 bitarna stämde med det som skickats. Redan för en enstaka mätning var risken att hamna på fel sida om gränsen bara omkring en procent, och med medelvärdet över varje bit blir den enligt forskarnas beräkning ungefär en på en miljard, om bruset är slumpmässigt normalfördelat." },
+      { type: "quote", html: "Vår hiss var långsam som en snigel, den är från 1950-talet, så vårt försök skickade bara en bit per minut. Det tog alltså en timme att skicka ett enda ord.", cite: "Andrew White, professor vid University of Queensland (i universitetets pressmeddelande, översatt från engelska)" },
+      { type: "p", html: "För att utesluta att det var motviktens magnetfält som påverkade fjädern i mätaren, och inte gravitationen, gjorde forskarna om försöket med ännu ett lager magnetisk avskärmning runt gravimetern. Magnetfältet vid mätaren blev då bara ungefär en tiondel så starkt, men signalen var lika stor som förut." },
+      { type: "h2", text: "Långsamt, men omöjligt att stänga ute" },
+      { type: "p", html: "Forskarna är tydliga med att metoden inte ersätter mobilnätet. Med en modern hiss som flyttar motvikten på 5&nbsp;sekunder och en nyare gravimeter beräknar de att man skulle kunna skicka omkring 15 bitar per minut. Det är ändå långt mindre än de omkring 960 bitar per minut som går att skicka med radio till rymdsonden Voyager 1, som befinner sig mer än 20&nbsp;miljarder kilometer från jorden." },
+      { type: "p", html: "Räckvidden går däremot att öka mycket. En massa som är samlad i en kula i stället för ett avlångt block, en mycket större massa, en känsligare mätare och en svagare men fortfarande läsbar signal skulle enligt forskarnas beräkningar, med optimistiska antaganden, tillsammans kunna ge omkring 500&nbsp;meter, 700 gånger längre än i försöket. Tekniken passar enligt dem bäst för korta meddelanden över korta avstånd där inget annat går fram, till exempel in i eller ut ur ett avskärmat skyddsrum. De påpekar också att ett sådant meddelande kan störas av någon som flyttar andra massor i närheten, men inte stoppas med en vägg." },
+      { type: "p", html: "Idén kom ur ett annat projekt. Andrew Groszek berättar att gruppen ville väga lastbilar utan att de behövde köra upp på en våg, genom att mäta deras svaga dragningskraft. När det fungerade insåg de att samma fysik kunde användas för att skicka information." },
+      { type: "quote", html: "Det är inte ofta man får visa ett helt nytt sätt att kommunicera.", cite: "Matthew Davis, professor vid University of Queensland (i universitetets pressmeddelande, översatt från engelska)" },
+      { type: "fact", title: "Visste du?", items: [
+        "Gravitationen är den svagaste av naturens fyra grundläggande krafter. Mellan två protoner är den elektriska kraften omkring 10<sup>36</sup> gånger starkare än gravitationen.",
+        "Gravimetrar används för att leta efter malm, olja och hålrum under marken: en tät malmkropp drar lite mer än berget runt omkring, och ett hålrum drar lite mindre.",
+        "Under ett dygn ändrar månen och solen tyngdaccelerationen på en plats med upp till ett par tusen nanometer per sekundkvadrat, långt mer än signalen från hissens motvikt. Därför måste mätningar med en gravimeter rättas för tidvattnet."
+      ] }
+    ]
+  },
+  {
     id: "2026-11-29-vakuumets-dolda-backar",
     date: "2026-11-29",
     title: "Partikelkrockar vid CERN kan bära spår av en dold struktur i tomrummet",

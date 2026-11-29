@@ -3679,9 +3679,8 @@
                         {alla.map(g => (
                             <button key={g.num} type="button"
                                 className={'lab-ovningar-filter-btn' + (valt === g.num ? ' active' : '')}
-                                title={plainTitle(g.title)}
                                 onClick={() => setValt(g.num)}>
-                                {g.num} <span className="lab-ovningar-filter-count">{g.upp.length}</span>
+                                {g.num} {emTitle(g.title)} <span className="lab-ovningar-filter-count">{g.upp.length}</span>
                             </button>
                         ))}
                     </div>

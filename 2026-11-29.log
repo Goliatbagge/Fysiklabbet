@@ -63,3 +63,17 @@
 03:29:55  [idag] Claude avslutade med kod 0
 03:29:55  [idag] Mejlet till ägaren är skickat.
 03:29:55  [idag] === Nyhetsjobb: slut ===
+07:15:02  [idag] === Nyhetsjobb: start (2026-11-29) ===
+07:15:02  [idag] Dagens och morgondagens nyhet finns redan. Inget att göra.
+07:15:02  [idag] === Nyhetsjobb: slut ===
+07:20:02  [imorgon] === Nyhetsjobb: start (2026-11-29) ===
+07:20:02  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+07:20:02  [imorgon] === Nyhetsjobb: slut ===
+07:45:03  [svar] === Nyhetsjobb: start (2026-11-29) ===
+07:45:08  [svar] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+07:45:15  [svar] Failed to authenticate: OAuth session expired and could not be refreshed
+07:45:16  [svar] Claude avslutade med kod 1
+07:45:16  [svar] FEL: Kontrollen av dina svar på granskningsmejlen misslyckades (Claude Code kom inte in med den vanliga inloggningen (~\.claude\.credentials.json), som mejlstegen behöver för Gmail-kopplingen.) Larmar via GitHub.
+07:45:19  [svar] https://github.com/Goliatbagge/Fysiklabbet/actions/runs/46234902706
+07:45:19  [svar] Larmet skickat till GitHub (Nyhetsjobb-larm).
+07:45:19  [svar] === Nyhetsjobb: slut ===

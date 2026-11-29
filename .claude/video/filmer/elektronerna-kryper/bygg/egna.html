@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#f7f2e8}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// De egna scenerna i filmen "Elektronerna som kryper" (fy1-7.3). window.rita(scen, t)
+// ritar scenen vid tiden t (s). Fysiken är räknad:
+//   scen 4: närbild där 1 mm sladd är 800 px; elektronerna driver 0,1 mm/s
+//           (sajtens värde) = 80 px/s, och darrar av värmerörelsen;
+//   scen 5: skala 0–5 mm på 800 px; snigeln 1 mm/s, elektronen 0,1 mm/s;
+//   scen 11: varje kula flyttar sig en kuldiameter, knuffen går genom hela raden;
+//   scen 12: fältet startar vid båda polerna och når lampan samtidigt; i filmen
+//            tar det 0,4 s, i verkligheten några miljarddelar av en sekund;
+//   scen 13: alla elektroner börjar driva på en gång (farten förstorad).
+// Elektronerna går från minuspolen genom yttre kretsen till pluspolen, fältet
+// pekar åt motsatt håll. Inget ritas i bandet y 1370–1560 (undertexterna).
+const c = document.getElementById('c'), x = c.getContext('2d');
+const BLA = '#2b5ca8', INK = '#0f1620', ROD = '#c8324a', RUT = 'rgba(147,174,199,.55)', GRA = '#3f4a5c';
+const HUD = '#fbf3e6', VIT = '#ffffff', LJBLA = '#e3edf7', LJBLA2 = '#cfdeee', TRA = '#f6ebd5', TRA2 = '#eedfc2';
+const NB = ' ';
+let SLOT = {};
+window.satt = s => Object.assign(SLOT, s);
+
+// ---------- Verktyg ----------
+function slump(fro) { let a = fro >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const klamp = u => Math.min(1, Math.max(0, u));
+const tona = (t, t0, d) => klamp((t - t0) / (d || .5));
+const mjuk = u => u * u * (3 - 2 * u);
+const ut = u => 1 - (1 - u) ** 3;
+const lerp = (a, b, u) => a + (b - a) * u;
+
+function papper() {
+  const gr = x.createLinearGradient(0, 0, 0, 1920); gr.addColorStop(0, '#f7f2e8'); gr.addColorStop(1, '#ece3d2');
+  x.fillStyle = gr; x.fillRect(0, 0, 1080, 1920);
+  x.strokeStyle = RUT; x.lineWidth = 1.5;
+  for (let i = 0; i <= 1920; i += 27) { x.beginPath(); x.moveTo(0, i + .75); x.lineTo(1080, i + .75); x.stroke(); }
+  for (let i = 0; i <= 1080; i += 27) { x.beginPath(); x.moveTo(i + .75, 0); x.lineTo(i + .75, 1920); x.stroke(); }
+  // papperskorn
+  const r = slump(7); x.fillStyle = 'rgba(120,100,70,.05)';
+  for (let i = 0; i < 900; i++) x.fillRect(r() * 1080, r() * 1920, 2, 2);
+  x.lineCap = 'round'; x.lineJoin = 'round'; x.setLineDash([]);
+}
+// Kulspetslinje: huvudstreck + ett tunt, lätt förskjutet andra drag
+function blak(p, w, col, alfa) {
+  x.save(); x.globalAlpha *= (alfa === undefined ? 1 : alfa);
+  x.strokeStyle = col || BLA; x.lineWidth = w; x.stroke(p);
+  x.globalAlpha *= .32; x.lineWidth = w * .55; x.translate(1.1, .7); x.stroke(p);
+  x.restore();
+}
+function fyll(p, col, alfa) { x.save(); x.globalAlpha *= (alfa === undefined ? 1 : alfa); x.fillStyle = col; x.fill(p); x.restore(); }
+// Skraffering innanför en Path2D
+function skraff(p, vinkel, steg, col, w, alfa, bbox) {
+  const [x0, y0, x1, y1] = bbox || [0, 0, 1080, 1920];
+  x.save(); x.clip(p); x.strokeStyle = col; x.lineWidth = w; x.globalAlpha *= alfa;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(x1 - x0, y1 - y0) / 2 + 10;
+  const ux = Math.cos(vinkel), uy = Math.sin(vinkel), nx = -uy, ny = ux;
+  x.beginPath();
+  for (let s = -R; s <= R; s += steg) { x.moveTo(cx + nx * s - ux * R, cy + ny * s - uy * R); x.lineTo(cx + nx * s + ux * R, cy + ny * s + uy * R); }
+  x.stroke(); x.restore();
+}
+function poly(pts, sluten = true) { const p = new Path2D(); pts.forEach(([a, b], i) => i ? p.lineTo(a, b) : p.moveTo(a, b)); if (sluten) p.closePath(); return p; }
+function rundPoly(pts, r) {
+  const p = new Path2D(), n = pts.length;
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const s = mid(pts[n - 1], pts[0]); p.moveTo(s[0], s[1]);
+  for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; p.arcTo(a[0], a[1], b[0], b[1], r); }
+  p.closePath(); return p;
+}
+function text(s, px, py, size, col, align, vikt, stil) {
+  x.font = `${stil || ''} ${vikt || 600} ${size}px Poppins`; x.fillStyle = col || INK; x.textAlign = align || 'center'; x.textBaseline = 'alphabetic';
+  x.fillText(s, px, py);
+}
+function rubrik(s, alfa) { x.save(); x.globalAlpha = alfa === undefined ? 1 : alfa; text(s, 540, 300, 66, INK, 'center', 700); x.restore(); }
+// Liten skylt med ett värde
+function skylt(s, cx, cy, alfa, col) {
+  if (alfa <= 0) return;
+  x.save(); x.globalAlpha = alfa;
+  x.font = '700 46px Poppins'; const w = x.measureText(s).width + 44, h = 70;
+  const p = new Path2D(); p.roundRect(cx - w / 2, cy - h / 2, w, h, 16);
+  fyll(p, VIT); blak(p, 3.5, col || BLA);
+  text(s, cx, cy + 16, 46, INK, 'center', 700);
+  x.restore();
+}
+// Ring som ritas fram runt något (blåpennan)
+function ring(cx, cy, rx, ry, u, col) {
+  if (u <= 0) return;
+  const p = new Path2D(); const a0 = -2.2;
+  for (let i = 0; i <= 60; i++) {
+    const a = a0 + i / 60 * (2 * Math.PI + .35) * u, k = 1 + .04 * Math.sin(a * 3);
+    const px = cx + rx * k * Math.cos(a), py = cy + ry * k * Math.sin(a);
+    i ? p.lineTo(px, py) : p.moveTo(px, py);
+  }
+  blak(p, 5, col || BLA);
+}
+// Liten pil (värmeflöde): böjd, med huvud
+function flodesPil(pts, u, col, w) {
+  if (u <= 0) return;
+  const n = Math.max(2, Math.round(pts.length * u)); const del = pts.slice(0, n);
+  blak(poly(del, false), w || 7, col || ROD);
+  const [ax, ay] = del[del.length - 2], [bx, by] = del[del.length - 1];
+  const L = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / L, uy = (by - ay) / L, h = 26, b = 15;
+  fyll(poly([[bx + ux * 8, by + uy * 8], [bx - ux * h - uy * b, by - uy * h + ux * b], [bx - ux * h + uy * b, by - uy * h - ux * b]]), col || ROD);
+}
+function vagPil(x0, y0, x1, y1, amp, u, col, w) {
+  const pts = []; for (let i = 0; i <= 40; i++) { const s = i / 40; pts.push([lerp(x0, x1, s) + amp * Math.sin(s * Math.PI * 2.5), lerp(y0, y1, s)]); }
+  flodesPil(pts, u, col, w);
+}
+
+// ---------- Handen (Fylgias arm från sidan, liggande platt) ----------
+// Handloven i (x0, Y0), handflatan vilar på linjen y = Y0. Skala s.
+function hand(x0, Y0, s, opt) {
+  opt = opt || {}; const l = opt.lyft || 1;
+  x.save(); x.translate(x0, Y0); x.scale(s, s);
+  const lw = v => v / s;
+  const kropp = new Path2D();
+  kropp.moveTo(-360, -230 * l); kropp.quadraticCurveTo(-160, -60 * l, -22, -7); kropp.quadraticCurveTo(-6, 0, 20, 0);
+  kropp.lineTo(398, 0); kropp.bezierCurveTo(428, 0, 442, -12, 433, -25);
+  kropp.quadraticCurveTo(382, -42, 302, -55); kropp.quadraticCurveTo(266, -73, 228, -79);
+  kropp.quadraticCurveTo(128, -100, 42, -101); kropp.quadraticCurveTo(-130, -100 - 90 * l, -330, -101 - 249 * l);
+  kropp.closePath();
+  fyll(kropp, HUD);
+  // skugga längs undersidan
+  x.save(); x.clip(kropp);
+  const sk = new Path2D(); sk.moveTo(-360, -150 * l); sk.quadraticCurveTo(-150, -20 * l, 30, -18); sk.lineTo(420, -10); sk.lineTo(420, 10); sk.lineTo(-360, 10); sk.closePath();
+  skraff(sk, -.7, 9, BLA, lw(1.6), .45, [-400, -400, 460, 20]);
+  x.restore();
+  blak(kropp, lw(4.2), BLA);
+  // tummen
+  const tum = new Path2D();
+  tum.moveTo(66, -62); tum.quadraticCurveTo(150, -60, 226, -42); tum.bezierCurveTo(252, -36, 254, -14, 233, -10);
+  tum.quadraticCurveTo(160, -12, 88, -28); tum.quadraticCurveTo(70, -40, 66, -62); tum.closePath();
+  fyll(tum, HUD); blak(tum, lw(3.6), BLA);
+  const nagel = new Path2D(); nagel.moveTo(222, -34); nagel.quadraticCurveTo(240, -32, 241, -18); blak(nagel, lw(2.6), BLA);
+  // fingrarna, nageln och knogarna
+  const fl = new Path2D();
+  fl.moveTo(298, -36); fl.quadraticCurveTo(360, -30, 418, -22);
+  fl.moveTo(312, -20); fl.quadraticCurveTo(370, -14, 404, -10);
+  fl.moveTo(414, -30); fl.quadraticCurveTo(430, -28, 431, -17);
+  fl.moveTo(242, -70); fl.quadraticCurveTo(250, -62, 262, -66);
+  fl.moveTo(272, -63); fl.quadraticCurveTo(280, -56, 292, -59);
+  blak(fl, lw(2.6), BLA);
+  // ärmen: uppkavlad labbrock
+  const W = [-8, -52], E = [-330, -52 - 238 * l], L = Math.hypot(E[0] - W[0], E[1] - W[1]);
+  const u = [(E[0] - W[0]) / L, (E[1] - W[1]) / L], n = [-u[1], u[0]];
+  const pt = (d, b) => [W[0] + u[0] * d + n[0] * b, W[1] + u[1] * d + n[1] * b];
+  const arm = poly([pt(205, -70), pt(205, 66), pt(560, 110), pt(560, -110)]);
+  fyll(arm, VIT); blak(arm, lw(4), BLA);
+  const rull = rundPoly([pt(188, -76), pt(188, 72), pt(250, 82), pt(250, -86)], 14);
+  fyll(rull, VIT); blak(rull, lw(4), BLA);
+  const veck = new Path2D();
+  [[206, -60, 214, 40], [226, -70, 232, 58], [300, -90, 330, 20], [360, -60, 410, 70]].forEach(([a, b, cc, d]) => { const p1 = pt(a, b), p2 = pt(cc, d); veck.moveTo(p1[0], p1[1]); veck.quadraticCurveTo((p1[0] + p2[0]) / 2 + 6, (p1[1] + p2[1]) / 2, p2[0], p2[1]); });
+  blak(veck, lw(2.2), BLA, .7);
+  x.restore();
+  return [x0 + 20 * s, x0 + 400 * s];
+}
+
+
+// ---------- Kretsen: batteri nederst, lampa överst, sladdarna runt ----------
+const KV = 120, KH = 960, KT = 600, KB = 1250;   // sladdens rektangel
+const BAT = { cx: 540, cy: KB, w: 280, h: 126 }; // minus till vänster, plus till höger
+const LMP = { cx: 540, cy: KT - 128, r: 92 };   // glaskolven ovanför toppsladden
+const BAS_V = 503, BAS_H = 577;                  // sockelns kontakter på toppsladden
+// Elektronernas väg (yttre kretsen): från minuspolen, upp längs vänster sida,
+// genom lampan, ned längs höger sida och in i pluspolen.
+const VAG = [[BAT.cx - BAT.w / 2, KB], [KV, KB], [KV, KT], [BAS_V, KT],
+  [BAS_V + 6, KT - 40], [LMP.cx - 30, LMP.cy + 8], [LMP.cx - 18, LMP.cy - 14], [LMP.cx - 6, LMP.cy + 4],
+  [LMP.cx + 6, LMP.cy - 14], [LMP.cx + 18, LMP.cy + 4], [LMP.cx + 30, LMP.cy - 14], [BAS_H - 6, KT - 40],
+  [BAS_H, KT], [KH, KT], [KH, KB], [BAT.cx + BAT.w / 2 + 18, KB]];
+const SEG = []; let LANGD = 0;
+for (let i = 1; i < VAG.length; i++) { const [a, b] = VAG[i - 1], [c2, d2] = VAG[i]; const L = Math.hypot(c2 - a, d2 - b); SEG.push({ a, b, c: c2, d: d2, L, s0: LANGD }); LANGD += L; }
+function langs(s) {
+  s = Math.max(0, Math.min(LANGD - .01, s));
+  const g = SEG.find(g => s < g.s0 + g.L) || SEG[SEG.length - 1]; const u = (s - g.s0) / g.L;
+  return [lerp(g.a, g.c, u), lerp(g.b, g.d, u), (g.c - g.a) / g.L, (g.d - g.b) / g.L];
+}
+const I_LAMPA = [SEG[3].s0, SEG[11].s0 + SEG[11].L];   // sträckan inne i lampan
+function sladd(pts, glapp) {
+  const p = poly(pts, false);
+  x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+  x.strokeStyle = BLA; x.lineWidth = 30; x.stroke(p);
+  x.strokeStyle = LJBLA; x.lineWidth = 21; x.stroke(p);
+  x.restore();
+  blak(p, 1.6, BLA, .35);
+}
+function batteri() {
+  const { cx, cy, w, h } = BAT;
+  const k = new Path2D(); k.roundRect(cx - w / 2, cy - h / 2, w, h, 18); fyll(k, VIT);
+  const pl = new Path2D(); pl.rect(cx + w / 2 - 70, cy - h / 2, 70, h);
+  x.save(); x.clip(k); fyll(pl, LJBLA2); skraff(k, -.8, 13, BLA, 1.4, .25, [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]); x.restore();
+  blak(k, 4.5, BLA);
+  const sk = new Path2D(); sk.moveTo(cx + w / 2 - 70, cy - h / 2 + 4); sk.lineTo(cx + w / 2 - 70, cy + h / 2 - 4); blak(sk, 3, BLA);
+  const nb = new Path2D(); nb.roundRect(cx + w / 2, cy - 22, 18, 44, 6); fyll(nb, VIT); blak(nb, 4, BLA);
+  const ref = new Path2D(); ref.moveTo(cx - w / 2 + 26, cy - h / 2 + 18); ref.lineTo(cx + w / 2 - 90, cy - h / 2 + 18); blak(ref, 3, VIT, .9);
+  text('−', cx - w / 2 + 44, cy + 22, 64, INK, 'center', 700);
+  text('+', cx + w / 2 - 36, cy + 22, 58, INK, 'center', 700);
+}
+function lampa(ljus) {
+  const { cx, cy, r } = LMP;
+  if (ljus > 0) {
+    x.save(); x.globalAlpha = ljus;
+    const g = x.createRadialGradient(cx, cy, 10, cx, cy, r * 2.4); g.addColorStop(0, 'rgba(250,226,150,.75)'); g.addColorStop(1, 'rgba(250,226,150,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r * 2.4, 0, 7); x.fill();
+    const st = new Path2D();
+    for (let i = 0; i < 11; i++) { const a = -Math.PI * (.05 + .9 * i / 10) - .0; const r1 = r + 26, r2 = r + 70 + (i % 2) * 26; st.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 1.05); st.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2 * 1.05); }
+    blak(st, 5, BLA);
+    x.restore();
+  }
+  const glas = new Path2D();
+  glas.moveTo(cx - 34, KT - 50); glas.bezierCurveTo(cx - 40, cy + 40, cx - r, cy + 30, cx - r, cy - 10);
+  glas.arc(cx, cy - 10, r, Math.PI, 0); glas.bezierCurveTo(cx + r, cy + 30, cx + 40, cy + 40, cx + 34, KT - 50); glas.closePath();
+  fyll(glas, ljus > 0 ? `rgba(253,240,196,${.35 + .65 * ljus})` : 'rgba(255,255,255,.75)');
+  blak(glas, 4.5, BLA);
+  const ref = new Path2D(); ref.arc(cx, cy - 10, r - 18, Math.PI * 1.15, Math.PI * 1.45); blak(ref, 4, BLA, .45);
+  const sock = new Path2D(); sock.roundRect(cx - 40, KT - 52, 80, 46, 8); fyll(sock, LJBLA2); blak(sock, 4, BLA);
+  const gg = new Path2D(); [KT - 40, KT - 29, KT - 18].forEach(y => { gg.moveTo(cx - 38, y); gg.lineTo(cx + 38, y + 4); }); blak(gg, 2.4, BLA, .7);
+  // glödtråden och dess bärtrådar
+  const tr = poly(VAG.slice(4, 12), false); blak(tr, ljus > 0 ? 5 : 3.5, ljus > 0 ? ROD : BLA);
+}
+function krets(opt) {
+  opt = opt || {};
+  const g = opt.glapp || 0;   // 0 = sluten, annars hur långt klämman är från polen (0..1)
+  const ben = [[KV, KB], [KV, KT], [BAS_V, KT]];
+  if (g > 0) {
+    const kl = [lerp(BAT.cx - BAT.w / 2 - 8, 300, g), lerp(KB, KB - 150, g)];
+    sladd([kl, [KV + 60, KB], ...ben]);
+    const p = new Path2D(); p.moveTo(kl[0], kl[1]); p.quadraticCurveTo((kl[0] + KV) / 2 + 30, KB + 10 * (1 - g), KV + 60, KB);
+    klamma(kl[0], kl[1], g);
+  } else sladd([[BAT.cx - BAT.w / 2 - 6, KB], ...ben]);
+  sladd([[BAS_H, KT], [KH, KT], [KH, KB], [BAT.cx + BAT.w / 2 + 14, KB]]);
+  batteri(); lampa(opt.ljus || 0);
+  if (g <= 0) klamma(BAT.cx - BAT.w / 2 - 8, KB, 0);
+}
+function klamma(px, py, oppen) {     // röd krokodilklämma, käften åt höger
+  x.save(); x.translate(px, py); x.rotate(-.35 * oppen);
+  const k = new Path2D(); k.moveTo(-70, -16); k.lineTo(-6, -18 - 10 * oppen); k.lineTo(8, -8); k.lineTo(-6, 0); k.lineTo(8, 8); k.lineTo(-6, 18 + 10 * oppen); k.lineTo(-70, 16); k.closePath();
+  fyll(k, ROD); blak(k, 3.5, INK, .8);
+  const tand = new Path2D(); for (let i = 0; i < 4; i++) { tand.moveTo(-50 + i * 11, -10); tand.lineTo(-44 + i * 11, -4); } blak(tand, 2.2, VIT, .8);
+  x.restore();
+}
+// Elektronerna: jämnt fördelade längs vägen, med lite värmedarrning
+const AVST = 30;
+function elektroner(s0, alfa, opt) {
+  opt = opt || {};
+  if (alfa <= 0) return;
+  const n = Math.floor(LANGD / AVST), t = opt.t || 0;
+  x.save(); x.globalAlpha = alfa;
+  for (let i = 0; i < n; i++) {
+    let s = ((i * AVST + s0) % LANGD + LANGD) % LANGD;
+    const [px, py, ux, uy] = langs(s);
+    const r = slump(i * 17 + 3), j = 2.6;
+    const dx = j * Math.sin(t * 23 + r() * 9), dy = j * Math.cos(t * 19 + r() * 9);
+    const inne = s > I_LAMPA[0] && s < I_LAMPA[1];
+    if (opt.baraLampa && !inne) continue;
+    const e = new Path2D(); e.arc(px + dx, py + dy, inne ? 5.5 : 6.5, 0, 7); fyll(e, BLA);
+    const m = new Path2D(); m.moveTo(px + dx - 3, py + dy); m.lineTo(px + dx + 3, py + dy); blak(m, 1.6, VIT);
+    if (opt.pil && i % 4 === 1 && !inne) {
+      const L = 34 * opt.pil, bx = px + uy * 26, by = py - ux * 26;   // liten pil bredvid sladden, i rörelseriktningen
+      const pp = new Path2D(); pp.moveTo(bx - ux * L / 2, by - uy * L / 2); pp.lineTo(bx + ux * L / 2, by + uy * L / 2); blak(pp, 3.5, BLA);
+      fyll(poly([[bx + ux * (L / 2 + 9), by + uy * (L / 2 + 9)], [bx + ux * L / 2 - uy * 7, by + uy * L / 2 + ux * 7], [bx + ux * L / 2 + uy * 7, by + uy * L / 2 - ux * 7]]), BLA);
+    }
+  }
+  x.restore();
+}
+
+// ---------- Närbilden: en bit sladd med millimeterskala ----------
+const NB_Y = 820, NB_H = 420, NB_X0 = 60, NB_X1 = 1020;
+function sladdBit() {
+  const iso = new Path2D(); iso.roundRect(NB_X0, NB_Y - NB_H / 2, NB_X1 - NB_X0, NB_H, 40); fyll(iso, LJBLA);
+  skraff(iso, -.9, 18, BLA, 1.6, .22, [NB_X0, NB_Y - NB_H / 2, NB_X1, NB_Y + NB_H / 2]);
+  blak(iso, 5, BLA);
+  const kop = new Path2D(); kop.rect(NB_X0 + 10, NB_Y - NB_H / 2 + 34, NB_X1 - NB_X0 - 20, NB_H - 68); fyll(kop, VIT, .85); blak(kop, 3, BLA, .6);
+  return kop;
+}
+function linjal(x0, x1, y, delar, etiketter, alfa) {
+  x.save(); x.globalAlpha = alfa;
+  const l = new Path2D(); l.roundRect(x0 - 30, y, x1 - x0 + 60, 96, 10); fyll(l, VIT); blak(l, 4, BLA);
+  const tk = new Path2D();
+  for (let i = 0; i <= delar; i++) { const px = lerp(x0, x1, i / delar), L = i % (delar / (etiketter.length - 1)) === 0 ? 34 : 18; tk.moveTo(px, y); tk.lineTo(px, y + L); }
+  blak(tk, 3, INK);
+  etiketter.forEach((s, i) => text(s, lerp(x0, x1, i / (etiketter.length - 1)), y + 80, 34, INK, 'center', 600));
+  x.restore();
+}
+function elektron(px, py, r, col) {
+  const e = new Path2D(); e.arc(px, py, r, 0, 7); fyll(e, col || BLA); blak(e, 2, INK, .5);
+  const m = new Path2D(); m.moveTo(px - r * .45, py); m.lineTo(px + r * .45, py); blak(m, r * .22, VIT);
+}
+
+// ---------- Snigeln ----------
+function snigel(px, py, s, t) {
+  x.save(); x.translate(px, py); x.scale(s, s);
+  const v = Math.sin(t * 5) * 4;   // kroppen sträcker sig lite i takt
+  const k = new Path2D();
+  k.moveTo(-150, 0); k.quadraticCurveTo(-60, -4, 40 + v, -6); k.bezierCurveTo(90 + v, -8, 118 + v, -34, 112 + v, -62);
+  k.bezierCurveTo(104 + v, -88, 40, -96, -10, -78); k.bezierCurveTo(-70, -60, -120, -30, -150, 0); k.closePath();
+  fyll(k, LJBLA2); skraff(k, -.6, 11, BLA, 1.4, .35, [-160, -100, 130, 5]);
+  const mantel = new Path2D(); mantel.moveTo(-10, -78); mantel.bezierCurveTo(10, -102, 80, -100, 98, -74); mantel.bezierCurveTo(70, -58, 20, -56, -10, -78); fyll(mantel, LJBLA); blak(mantel, 3, BLA);
+  blak(k, 4, BLA);
+  const tent = new Path2D(); tent.moveTo(104 + v, -70); tent.quadraticCurveTo(118 + v, -110, 132 + v, -128); tent.moveTo(92 + v, -76); tent.quadraticCurveTo(96 + v, -112, 104 + v, -132);
+  blak(tent, 4, BLA);
+  [[132, -128], [104, -132]].forEach(([a, b]) => { const o = new Path2D(); o.arc(a + v, b, 7, 0, 7); fyll(o, INK); });
+  const le = new Path2D(); le.moveTo(100 + v, -40); le.quadraticCurveTo(108 + v, -32, 116 + v, -40); blak(le, 3, BLA);
+  const slem = new Path2D(); slem.moveTo(-150, 6); slem.lineTo(-900, 6); blak(slem, 3, BLA, .25);
+  x.restore();
+}
+
+// ---------- Röret med kulor ----------
+const R_Y = 820, R_X0 = 190, R_X1 = 890, KD = 78;   // 9 kulor
+const NKUL = Math.round((R_X1 - R_X0) / KD);
+function ror(fram) {
+  const r = new Path2D(); r.roundRect(R_X0 - 4, R_Y - KD / 2 - 10, R_X1 - R_X0 + 8, KD + 20, 14);
+  if (!fram) { fyll(r, 'rgba(227,237,247,.6)'); return; }
+  blak(r, 4.5, BLA);
+  const ref = new Path2D(); ref.moveTo(R_X0 + 30, R_Y - KD / 2 - 1); ref.lineTo(R_X1 - 60, R_Y - KD / 2 - 1); blak(ref, 4, VIT, .9);
+  const ref2 = new Path2D(); ref2.moveTo(R_X0 + 30, R_Y - KD / 2 + 8); ref2.lineTo(R_X0 + 220, R_Y - KD / 2 + 8); blak(ref2, 2.5, BLA, .35);
+}
+function kula(px, py, rod) {
+  const k = new Path2D(); k.arc(px, py, KD / 2 - 2, 0, 7); fyll(k, rod ? ROD : VIT); blak(k, 3.5, rod ? INK : BLA, rod ? .8 : 1);
+  const g = new Path2D(); g.arc(px - 11, py - 12, 9, Math.PI * 1.05, Math.PI * 1.7); blak(g, 3.5, rod ? VIT : BLA, rod ? .8 : .5);
+}
+
+function skal() {
+  const b = new Path2D(); b.moveTo(860, 960); b.quadraticCurveTo(870, 1080, 950, 1082); b.quadraticCurveTo(1030, 1080, 1040, 960); b.closePath();
+  fyll(b, LJBLA, .45); skraff(b, -.8, 12, BLA, 1.4, .18, [860, 960, 1040, 1085]); blak(b, 4.5, BLA);
+  const k = new Path2D(); k.ellipse(950, 960, 90, 16, 0, 0, 7); blak(k, 3.5, BLA);
+}
+// Pekfingret som trycker, spetsen i (fx, fy); handen och ärmen kommer in från vänster
+function pekfinger(fx, fy) {
+  x.save(); x.translate(fx, fy + 9);
+  const arm = poly([[-900, -150], [-330, -120], [-300, 120], [-900, 160]]); fyll(arm, VIT); blak(arm, 4, BLA);
+  const rull = rundPoly([[-360, -132], [-280, -126], [-270, 128], [-350, 136]], 14); fyll(rull, VIT); blak(rull, 4, BLA);
+  const nave = new Path2D(); nave.moveTo(-290, -90); nave.bezierCurveTo(-230, -112, -150, -60, -150, -30); nave.lineTo(-150, 66); nave.bezierCurveTo(-170, 110, -260, 112, -292, 84); nave.closePath();
+  fyll(nave, HUD); blak(nave, 4, BLA);
+  [-8, 26, 58].forEach(yy => { const f = new Path2D(); f.roundRect(-210, yy, 80, 32, 16); fyll(f, HUD); blak(f, 3.2, BLA); });
+  const fin = new Path2D(); fin.roundRect(-168, -30, 168, 42, 21); fyll(fin, HUD); blak(fin, 4, BLA);
+  const ng = new Path2D(); ng.roundRect(-34, -26, 26, 22, 8); blak(ng, 2.6, BLA);
+  const kn = new Path2D(); kn.moveTo(-96, -26); kn.quadraticCurveTo(-90, -10, -96, 8); kn.moveTo(-104, -24); kn.quadraticCurveTo(-98, -10, -104, 6); blak(kn, 2.2, BLA, .7);
+  const tum = new Path2D(); tum.moveTo(-230, -84); tum.quadraticCurveTo(-170, -96, -120, -70); tum.quadraticCurveTo(-112, -52, -140, -48); tum.quadraticCurveTo(-190, -56, -232, -52); fyll(tum, HUD); blak(tum, 3.4, BLA);
+  x.restore();
+}
+// ---------- Scenerna ----------
+window.rita = (n, t) => {
+  papper();
+  const d = SLOT[n] || 4;
+  if (n === 2) {
+    // Klämman kopplas till minuspolen, och lampan tänds i samma ögonblick.
+    const tk = .75, g = 1 - mjuk(tona(t, .1, tk - .1));
+    krets({ glapp: t < tk ? Math.max(g, .001) : 0, ljus: t < tk ? 0 : 1 });
+    elektroner(0, 1, { t });
+    if (t >= tk && t < tk + .25) { x.save(); x.globalAlpha = 1 - (t - tk) / .25; ring(BAT.cx - BAT.w / 2 - 8, KB, 60, 60, 1, ROD); x.restore(); }
+    x.save(); x.globalAlpha = mjuk(tona(t, 1.1, .35));
+    text('?', 860, 470, 170, BLA, 'center', 700);
+    const p = new Path2D(); p.moveTo(800, 440); p.quadraticCurveTo(700, 470, 640, 600); blak(p, 4, BLA);
+    fyll(poly([[630, 622], [628, 590], [656, 604]]), BLA);
+    x.restore();
+  }
+  if (n === 4 || n === 5) {
+    // Närbild: 1 mm sladd = 800 px. Elektronerna driver 0,1 mm/s = 80 px/s åt höger
+    // (från minuspolens sida), och darrar samtidigt av värmerörelsen.
+    rubrik(n === 4 ? 'Inuti sladden' : 'Kapplöpning', 1);
+    if (n === 4) {
+      const kop = sladdBit();
+      const v = 80, rr = slump(11), BR = NB_X1 - NB_X0 + 160;
+      x.save(); x.clip(kop);
+      for (let k = 0; k < 6; k++) for (let i = 0; i < 18; i++) {
+        const bx = NB_X0 - 80 + (i + .5 + (k % 2) * .5) * BR / 18 + (rr() - .5) * 30, by = NB_Y - 135 + k * 54 + (rr() - .5) * 22, f1 = rr() * 9, f2 = rr() * 9;
+        let px = bx + v * t; if (px > NB_X1 + 80) px -= BR;
+        elektron(px + 7 * Math.sin(t * 17 + f1), by + 7 * Math.cos(t * 13 + f2), 15);
+      }
+      x.restore();
+      // den röda elektronen startar vid skalans nolla
+      const X0 = 140, XR = X0 + v * t;
+      elektron(XR + 5 * Math.sin(t * 17), NB_Y + 5 * Math.cos(t * 13), 16, ROD);
+      linjal(140, 940, NB_Y + NB_H / 2 + 50, 10, ['0', `1${NB}mm`], 1);
+      const sp = new Path2D(); sp.moveTo(X0, NB_Y + NB_H / 2 + 40); sp.lineTo(XR, NB_Y + NB_H / 2 + 40); blak(sp, 6, ROD, .8);
+      skylt(`0,1${NB}mm/s`, 760, 470, mjuk(tona(t, 2.2, .35)), ROD);
+      x.save(); x.globalAlpha = mjuk(tona(t, .3, .4));
+      text('elektron', 250, 480, 46, GRA, 'center', 600);
+      const lp = new Path2D(); lp.moveTo(250, 498); lp.quadraticCurveTo(200, 620, XR - 8, NB_Y - 22); blak(lp, 3, GRA);
+      x.restore();
+      text(`förstorad bit av sladden`, 540, 1290, 40, GRA, 'center', 600);
+    } else {
+      // Skala 0–5 mm på 800 px (160 px/mm). Snigeln 1 mm/s, elektronen 0,1 mm/s.
+      const X0 = 140, PX = 160, Y1 = 900, Y2 = 1210;
+      const xs = X0 + PX * 1.0 * t, xe = X0 + PX * .1 * t;
+      linjal(X0, X0 + 5 * PX, Y1, 50, ['0', '1', '2', '3', '4', `5${NB}mm`], 1);
+      linjal(X0, X0 + 5 * PX, Y2, 50, ['0', '1', '2', '3', '4', `5${NB}mm`], 1);
+      snigel(xs - 112 * 1.3, Y1 - 4, 1.3, t);
+      elektron(xe, Y2 - 26, 22, ROD);
+      text('snigel', X0 - 10, 600, 52, GRA, 'start', 700);
+      text('elektron', X0 - 10, 1070, 52, GRA, 'start', 700);
+      const m = new Path2D(); m.moveTo(X0, 560); m.lineTo(X0, Y2 + 40); x.save(); x.setLineDash([10, 10]); blak(m, 3, BLA, .5); x.restore();
+    }
+  }
+  if (n === 8) {
+    // Sladden är redan full: elektronerna tonar fram överallt på en gång och ringas in.
+    krets({ ljus: 0 });
+    elektroner(0, mjuk(tona(t, .15, .5)), { t });
+    ring(KV, (KT + KB) / 2, 70, 250, mjuk(tona(t, .9, .5)), ROD);
+    ring(KH, (KT + KB) / 2, 70, 250, mjuk(tona(t, 1.2, .5)), ROD);
+    ring(LMP.cx, LMP.cy, 70, 60, mjuk(tona(t, 1.5, .45)), ROD);
+  }
+  if (n === 10 || n === 11) {
+    // Röret är fullt. En kula trycks in till vänster; i samma ögonblick trillar en ut till höger.
+    // Varje kula flyttar sig bara en kuldiameter.
+    const T0 = n === 10 ? null : .15;
+    const sk = n === 11 ? mjuk(klamp((t - T0) / .5)) * KD : 0;   // hur långt raden flyttats
+    const inX = n === 10 ? lerp(-60, R_X0 - KD / 2, mjuk(tona(t, .2, d - .6))) : R_X0 - KD / 2 + sk;
+    ror(false);
+    for (let i = 0; i < NKUL; i++) {
+      const px = R_X0 + KD / 2 + i * KD + sk;
+      if (i === NKUL - 1 && sk > 0) {   // den sista kulan lämnar röret och rullar ned i skålen
+        const ut2 = klamp((t - T0 - .5) / .6);
+        kula(px + (950 - px) * ut2, R_Y + (1020 - R_Y) * ut2 * ut2, false); continue;
+      }
+      kula(px, R_Y, i === 3);
+    }
+    kula(inX, R_Y, false);
+    ror(true);
+    // skålen under rörets högra ände
+    skal();
+    // handen: fingertoppen mot kulans vänstra kant
+    pekfinger(inX - KD / 2 + 1, R_Y);
+    // markering av den röda kulans startläge
+    const s0 = R_X0 + KD / 2 + 3 * KD; const m = new Path2D(); m.moveTo(s0, R_Y + KD / 2 + 24); m.lineTo(s0, R_Y + KD / 2 + 60); blak(m, 4, ROD);
+    if (n === 11) {
+      const u = mjuk(tona(t, .2, .35));
+      // knuffen går genom hela raden på en gång
+      x.save(); x.globalAlpha = u;
+      const b = new Path2D(); b.moveTo(R_X0 + 20, R_Y - 90); b.quadraticCurveTo(540, R_Y - 230, R_X1 - 20, R_Y - 90); blak(b, 6, BLA);
+      fyll(poly([[R_X1 - 10, R_Y - 80], [R_X1 - 46, R_Y - 108], [R_X1 - 18, R_Y - 122]]), BLA);
+      text('knuffen', 540, R_Y - 200, 50, BLA, 'center', 700);
+      x.restore();
+      const v2 = mjuk(tona(t, 1.0, .4));
+      x.save(); x.globalAlpha = v2;
+      const pm = new Path2D(); pm.moveTo(s0, R_Y + KD / 2 + 42); pm.lineTo(s0 + sk, R_Y + KD / 2 + 42); blak(pm, 4, ROD);
+      text('bara en kula', s0 + KD / 2, R_Y + KD / 2 + 120, 42, ROD, 'center', 700);
+      x.restore();
+    }
+  }
+  if (n === 12) {
+    // Fältet sprider sig från batteriet längs sladden, nästan med ljusets fart.
+    // I filmen tar det 0,4 s (i verkligheten några miljarddelar av en sekund för en meter).
+    const T0 = .7, DT = .4, fr = klamp((t - T0) / DT);
+    krets({ ljus: fr >= 1 ? 1 : 0 });
+    elektroner(0, 1, { t });
+    // fältpilar mot elektronernas rörelseriktning, spetsen mitt på varje pil
+    const pilar = 16;
+    for (let i = 0; i < pilar; i++) {
+      const s = (i + .5) / pilar * LANGD; if (s > I_LAMPA[0] - 20 && s < I_LAMPA[1] + 20) continue;
+      const nadd = Math.min(s, LANGD - s) / (LANGD / 2);   // fronten startar vid båda polerna
+      if (fr < nadd) continue;
+      const [px, py, ux, uy] = langs(s); const L = 70, ox = uy * 46, oy = -ux * 46;
+      const a = 1 - klamp((fr - nadd) * 0) ;
+      const p = new Path2D(); p.moveTo(px + ox + ux * L / 2, py + oy + uy * L / 2); p.lineTo(px + ox - ux * L / 2, py + oy - uy * L / 2);
+      x.save(); x.setLineDash([12, 9]); blak(p, 4.5, BLA, a); x.restore();
+      fyll(poly([[px + ox - ux * 12, py + oy - uy * 12], [px + ox + ux * 10 - uy * 10, py + oy + uy * 10 + ux * 10], [px + ox + ux * 10 + uy * 10, py + oy + uy * 10 - ux * 10]]), BLA);
+    }
+    x.save(); x.globalAlpha = mjuk(tona(t, .2, .4)); text('fältet', 760, 360, 60, BLA, 'center', 700); x.restore();
+  }
+  if (n === 13) {
+    // Alla elektroner börjar driva på en gång, även de inne i lampan. Farten är
+    // förstorad här så att rörelsen syns; den är lika liten överallt.
+    const s0 = 14 * Math.max(0, t - .4);
+    krets({ ljus: 1 });
+    elektroner(s0, 1, { t, pil: mjuk(tona(t, .4, .3)) });
+    ring(LMP.cx, LMP.cy, 76, 66, mjuk(tona(t, 1.6, .45)), ROD);
+    x.save(); x.globalAlpha = mjuk(tona(t, 2.0, .4)); text('även här', 830, 400, 50, ROD, 'center', 700);
+    const p = new Path2D(); p.moveTo(780, 415); p.quadraticCurveTo(700, 450, 630, 500); blak(p, 3.5, ROD); x.restore();
+  }
+};
+window.info = () => ({ kretslangd_px: Math.round(LANGD), elektroner: Math.floor(LANGD / AVST) });
+</script></body></html>

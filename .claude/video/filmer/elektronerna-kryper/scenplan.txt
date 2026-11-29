@@ -1,0 +1,60 @@
+Scen 1 · 4 s · AI-SCEN
+"Koppla lampan till batteriet. Den tänds direkt."
+
+Scen 2 · 4 s · EGEN INSPELNING
+"Hur snabbt rusar elektronerna genom sladden?"
+
+Egen animation: kretsen ritad i kulspets på rutpapper (35–60 % av höjden): batteri till vänster, lampa till höger, två sladdar. Sista sladden kopplas, och lampan tänds i samma ögonblick (gula strålar i kulspets). Sladdarna fylls av små blå elektronprickar, och ett frågetecken svävar över sladden.
+
+Scen 3 · 4 s · AI-SCEN
+"Vad tror du?"
+
+Scen 4 · 4 s · EGEN INSPELNING
+"De kryper. Cirka 0,1 mm/s."
+
+Egen animation: närbild på en bit av sladden (40–60 % av höjden) med en millimeterskala under. De blå elektronerna driver långsamt från minuspolens sida mot pluspolens, en tiondels millimeter per sekund, och skalan visar hur kort sträckan blir på 4 sekunder (0,4 mm). Texten 0,1 mm/s tonar in ovanför.
+
+Scen 5 · 4 s · EGEN INSPELNING
+"En snigel är snabbare än så."
+
+Egen animation: kapplöpning längs samma millimeterskala. En snigel i kulspets och en elektron startar vid noll. Under scenens 4 sekunder hinner snigeln 4 mm (1 mm/s) och elektronen 0,4 mm. Snigeln glider ifrån.
+
+Scen 6 · 4 s · AI-SCEN
+"De behöver flera timmar för en meter sladd."
+
+Scen 7 · 4 s · AI-SCEN
+"Så varför tänds lampan direkt?"
+
+Scen 8 · 4 s · EGEN INSPELNING
+"Sladden är redan full av elektroner."
+
+Egen animation: sladden i genomskärning (35–60 % av höjden), tätt fylld av blå elektronprickar hela vägen från batteriet till lampan. Prickarna står nästan stilla och darrar bara lite.
+
+Scen 9 · 4 s · AI-SCEN
+"Som ett rör fullt av kulor."
+
+Scen 10 · 4 s · EGEN INSPELNING
+"Trycker du in en kula i ena änden,"
+
+Egen animation: ett genomskinligt rör fullt av kulor i kulspets, på rad (45 % av höjden). En hand till vänster trycker in en ny kula i vänstra änden.
+
+Scen 11 · 4 s · EGEN INSPELNING
+"kommer en kula ut i andra änden direkt."
+
+Egen animation: samma rör. I samma ögonblick som kulan trycks in trillar en kula ut ur högra änden. Varje kula har bara flyttat sig en kuldiameter. En kort blå båge visar knuffen som går genom hela raden.
+
+Scen 12 · 4 s · EGEN INSPELNING
+"Det elektriska fältet sprider sig nästan med ljusets fart"
+
+Egen animation: kretsen från scen 2. En blå fältfront (streckad, pilspetsar mitt på linjerna) sveper från batteriet längs båda sladdarna fram till lampan på en bråkdel av en sekund, och lampan tänds.
+
+Scen 13 · 4 s · EGEN INSPELNING
+"och knuffar igång alla elektronerna nästan samtidigt."
+
+Egen animation: samma krets i närbild på sladden. Alla elektronprickar börjar driva samtidigt, även de inne i lampan, lika långsamt som i scen 4. Lampan lyser.
+
+Scen 14 · 4 s · AI-SCEN
+"Elektronerna rusar inte. Knuffen gör det."
+
+Scen 15 · 4 s · AI-SCEN
+"(inget tal, slutskylten läggs på i redigeringen)"

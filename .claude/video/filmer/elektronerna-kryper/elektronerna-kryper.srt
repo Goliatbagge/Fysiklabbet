@@ -1,0 +1,64 @@
+1
+00:00:00,300 --> 00:00:03,660
+Koppla lampan till batteriet.
+Den tänds direkt.
+
+2
+00:00:03,910 --> 00:00:06,870
+Hur snabbt rusar elektronerna
+genom sladden?
+
+3
+00:00:07,120 --> 00:00:08,240
+Vad tror du?
+
+4
+00:00:09,440 --> 00:00:15,200
+De kryper. Cirka 0,1 mm/s.
+
+5
+00:00:15,450 --> 00:00:17,690
+En snigel är snabbare än så.
+
+6
+00:00:17,940 --> 00:00:21,460
+De behöver flera timmar för en
+meter sladd.
+
+7
+00:00:21,710 --> 00:00:24,350
+Så varför tänds lampan direkt?
+
+8
+00:00:24,600 --> 00:00:27,080
+Sladden är redan full av
+elektroner.
+
+9
+00:00:27,330 --> 00:00:29,970
+Som ett rör fullt av kulor.
+
+10
+00:00:30,220 --> 00:00:32,700
+Trycker du in en kula i ena
+änden,
+
+11
+00:00:32,950 --> 00:00:36,230
+kommer en kula ut i andra änden
+direkt.
+
+12
+00:00:36,480 --> 00:00:40,320
+Det elektriska fältet sprider
+sig nästan med ljusets fart
+
+13
+00:00:40,570 --> 00:00:44,650
+och knuffar igång alla
+elektronerna nästan samtidigt.
+
+14
+00:00:44,900 --> 00:00:48,500
+Elektronerna rusar inte. Knuffen
+gör det.

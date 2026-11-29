@@ -1783,7 +1783,7 @@
         // --- Kursvy: kursens frisläppta prov (#kurs:<kod>) ---
         function KursView({ kurs: k }) {
             useEffect(() => { window.scrollTo(0, 0); }, [k.kod]);
-            const provNamn = p => k.kursprov ? 'Kursprov, ' + terminNamn(p.t).toLowerCase() : terminNamn(p.t);
+            const provNamn = p => k.kursprov ? (p.exempel ? 'Exempelprov, ' : 'Kursprov, ') + terminNamn(p.t).toLowerCase() : terminNamn(p.t);
             const delKnappar = p => Object.keys(p.delar).map(d => (
                 <a key={d} className="np-delknapp" href={p.delar[d]} target="_blank" rel="noopener"
                    title={'Öppna delprov ' + d + ' (pdf)'}>{d}</a>
@@ -1822,7 +1822,7 @@
                     </React.Fragment>
                 );
                 return (
-                    <li key={p.t} className={'np-provcell' + (los ? ' har-losning' : '')}>
+                    <li key={p.t + (p.exempel ? '-exempel' : '')} className={'np-provcell' + (los ? ' har-losning' : '')}>
                         <div className={'np-provknapp' + (fil ? ' har-fil' : p.delar ? ' har-delar' : ' is-utan-fil')}>{innehall}</div>
                         {losningsrad && (
                             <div className="np-losningsslot">
@@ -1872,9 +1872,9 @@
                     <p className="np-kallrad">
                         {k.kursprov ? (
                             <React.Fragment>
-                                Kursproven i fysik ges ut av Skolverket som bedömningsstöd. Här listas
-                                de kursprov vi har skrivit lösningar till. Läs mer hos <a href={k.kalla.url} target="_blank" rel="noopener">Umeå universitet</a>,
-                                som gör proven åt Skolverket.
+                                Kursproven i fysik ges ut av Skolverket som bedömningsstöd och görs av <a href={k.kalla.url} target="_blank" rel="noopener">Umeå universitet</a>.
+                                Delprov A är det skriftliga provet och delprov B laborationen. Har provet flera
+                                laborationer att välja mellan ligger alla i samma pdf.
                             </React.Fragment>
                         ) : (
                             <React.Fragment>

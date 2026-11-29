@@ -75072,16 +75072,16 @@ $$ d = \\frac{2{,}0\\cdot 10^{-7} \\cdot 8{,}0}{1{,}0\\cdot 10^{-4}} = 0{,}016\\
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En lång rak ledare står vinkelrätt mot pappret med strömmen $2{,}5\\ \\mathrm{A}$ **in i planet**. En punkt P ligger $4{,}0\\ \\mathrm{cm}$ rakt åt höger om ledaren. Bestäm magnetfältets storlek och riktning i punkten P. Räkna med $k = 2{,}0\\cdot 10^{-7}\\ \\mathrm{T\\cdot m/A}$.
 
 ${makeBField({ width: 280, height: 200, wireIn: { label: 'I = 2,5 A' } })}`,
             answer: { value: 1.25e-5, unit: 'T' },
-            solution: `**Steg 1 — fältets storlek.**
+            solution: `**Steg 1: fältets storlek.**
 
 $$ B = k \\cdot \\frac{I}{d} = 2{,}0\\cdot 10^{-7} \\cdot \\frac{2{,}5}{0{,}040} = 1{,}25\\cdot 10^{-5}\\ \\mathrm{T} = 12{,}5\\ \\mathrm{\\mu T} $$
 
-**Steg 2 — fältets riktning med tumregeln.** Tummen pekar i strömmens riktning (in i planet). Då pekar fingrarna *medurs* sett från läsarens sida. Vid punkten P (rakt åt höger om ledaren) blir fältets riktning **nedåt** (medurs cirkulation runt ledaren).
+**Steg 2: fältets riktning med tumregeln.** Tummen pekar i strömmens riktning (in i planet). Då pekar fingrarna *medurs* sett från läsarens sida. Vid punkten P (rakt åt höger om ledaren) blir fältets riktning **nedåt** (medurs cirkulation runt ledaren).
 
 **Svar:** Magnetfältet är ungefär $13\\ \\mathrm{\\mu T}$ riktat **nedåt**.
 
@@ -75091,7 +75091,7 @@ $$ B = k \\cdot \\frac{I}{d} = 2{,}0\\cdot 10^{-7} \\cdot \\frac{2{,}5}{0{,}040}
             level: 2,
             question: `Två parallella ledare står $6{,}0\\ \\mathrm{cm}$ från varandra. Den vänstra för strömmen $4{,}0\\ \\mathrm{A}$ **ut ur planet** och den högra för strömmen $3{,}0\\ \\mathrm{A}$ **in i planet**. Bestäm magnetfältets storlek vid mittpunkten P mellan ledarna (alltså $3{,}0\\ \\mathrm{cm}$ från vardera ledaren).`,
             answer: { value: 4.67e-5, unit: 'T' },
-            solution: `**Insikten är att fälten från de båda ledarna *samverkar* (pekar åt samma håll) vid mittpunkten** — vänster ledare har ström *ut* (moturs cirkulation) → fält *nedåt* vid P; höger ledare har ström *in* (medurs cirkulation) → fält också *nedåt* vid P.
+            solution: `**Insikten är att fälten från de båda ledarna *samverkar* (pekar åt samma håll) vid mittpunkten.** Vänster ledare har ström *ut* (moturs cirkulation) → fält *nedåt* vid P; höger ledare har ström *in* (medurs cirkulation) → fält också *nedåt* vid P.
 
 **Fält från vänstra ledaren vid P:**
 
@@ -75112,7 +75112,7 @@ $$ B = B_1 + B_2 = 2{,}67\\cdot 10^{-5} + 2{,}00\\cdot 10^{-5} = 4{,}67\\cdot 10
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Två parallella ledare $\\ell_1$ och $\\ell_2$ står $12\\ \\mathrm{cm}$ från varandra. Båda för ström **i samma riktning**: $\\ell_1$ har strömmen $6{,}0\\ \\mathrm{A}$ och $\\ell_2$ har $2{,}0\\ \\mathrm{A}$. På vilket avstånd från $\\ell_1$ (på linjen mellan ledarna) blir den totala magnetiska flödestätheten **noll**?`,
             answer: { value: 0.09, unit: 'm' },
             solution: `**Insikten är att eftersom båda strömmar går åt samma håll, kommer fälten från de två ledarna att vara *motsatt riktade* vid en punkt mellan dem.** För att den totala flödestätheten ska vara noll måste fälten ha lika stor magnitud.
@@ -75141,6 +75141,641 @@ $$ x = \\frac{6{,}0 \\cdot 0{,}12}{6{,}0 + 2{,}0} = \\frac{0{,}72}{8{,}0} = 0{,}
 
 **Generell slutsats:** Nollpunkten ligger **närmare den ledare som har mindre ström**, eftersom det krävs mindre avstånd för att försvaga den starkare ledarens fält till samma nivå som den svagare. För motsatta strömmar finns nollpunkten istället *utanför* ledarna, inte mellan dem.`,
         },
+        {
+            level: 1,
+            question: `En lång rak ledare står vinkelrätt mot papperet. Strömmen går **ut ur** papperet, mot dig. Punkten Q ligger rakt ovanför ledaren i figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 14 150 128" width="219" height="187" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="En ledare markerad med prick i cirkel, alltsa strom ut ur papperet. Punkten Q ligger rakt ovanfor ledaren."><circle cx="110.0" cy="108.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="110.0" cy="108.0" r="3.2" fill="#0f1620"/><text x="90.0" y="113.0" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan></text><circle cx="110.0" cy="44.0" r="3.6" fill="#c8324a"/><text x="118.0" y="40.0" text-anchor="start" font-size="13" fill="#0f1620">Q</text></svg>
+
+Åt vilket håll pekar magnetfältet i punkten Q?`,
+            choices: [
+                `Uppåt, bort från ledaren`,
+                `Åt höger`,
+                `Åt vänster`,
+                `Nedåt, mot ledaren`,
+            ],
+            correct: 2,
+            solution: `Vi använder högerhandsregeln. Tummen pekar i strömmens riktning, alltså ut ur papperet mot dig. Då kröker sig fingrarna **moturs** runt ledaren, sett från dig.
+
+Fältlinjerna är cirklar runt ledaren, och i varje punkt pekar fältet längs cirkeln, vinkelrätt mot linjen till ledaren. Högst upp på en cirkel som genomlöps moturs pekar riktningen åt vänster.
+
+Fältet pekar alltså aldrig rakt mot eller rakt bort från ledaren, eftersom fältlinjerna går runt den.
+
+**Svar:** Alternativ C, åt vänster.`,
+        },
+        {
+            level: 1,
+            question: `På avståndet $3{,}0\\ \\mathrm{cm}$ från en lång rak ledare är den magnetiska flödestätheten $24\\ \\mathrm{\\mu T}$. Strömmen ändras inte. Hur stor är flödestätheten på avståndet nedan? Ange svaren i μT.<br>a) $6{,}0\\ \\mathrm{cm}$&emsp;&emsp;b) $1{,}5\\ \\mathrm{cm}$`,
+            answer: { value: 12, unit: 'μT' },
+            delsvar: [
+                { del: 'a', value: 12, unit: 'μT' },
+                { del: 'b', value: 48, unit: 'μT' },
+            ],
+            solution: `Fältet kring en lång rak ledare är
+
+$$ B = k \\cdot \\frac{I}{d} $$
+
+Här är $k$ och $I$ desamma hela tiden, så $B$ är **omvänt proportionell** mot avståndet $d$. Blir avståndet till exempel dubbelt så stort blir fältet hälften så starkt. Vi kan därför räkna utan att känna strömmen:
+
+$$ B_2 = B_1 \\cdot \\frac{d_1}{d_2} $$
+
+**a)** Avståndet fördubblas, från $3{,}0\\ \\mathrm{cm}$ till $6{,}0\\ \\mathrm{cm}$, så fältet halveras.
+
+$$ B_2 = 24 \\cdot \\frac{3{,}0}{6{,}0} = 12\\ \\mathrm{\\mu T} $$
+
+**Svar:** $12\\ \\mathrm{\\mu T}$
+
+**b)** Avståndet halveras, så fältet fördubblas.
+
+$$ B_2 = 24 \\cdot \\frac{3{,}0}{1{,}5} = 48\\ \\mathrm{\\mu T} $$
+
+**Svar:** $48\\ \\mathrm{\\mu T}$`,
+        },
+        {
+            level: 1,
+            question: `När en bil startas går strömmen $150\\ \\mathrm{A}$ under en kort stund genom startkabeln från batteriet till startmotorn. Betrakta kabeln som en lång rak ledare. Hur stor är den magnetiska flödestätheten $4{,}0\\ \\mathrm{cm}$ från kabeln? Ange svaret i mT.`,
+            answer: { value: 0.75, unit: 'mT' },
+            solution: `Fältet kring en lång rak ledare är
+
+$$ B = k \\cdot \\frac{I}{d} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I = 150\\ \\mathrm{A} \\\\
+d = 4{,}0\\ \\mathrm{cm} = 0{,}040\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 2 \\cdot 10^{-7} \\cdot \\frac{150}{0{,}040} = 7{,}5 \\cdot 10^{-4}\\ \\mathrm{T} = 0{,}75\\ \\mathrm{mT} $$
+
+Det är ungefär femton gånger så starkt som jordens magnetfält, som är omkring $50\\ \\mathrm{\\mu T}$. En kompass nära kabeln skulle alltså slå ut kraftigt medan bilen startas.
+
+**Svar:** $0{,}75\\ \\mathrm{mT}$`,
+        },
+        {
+            level: 1,
+            question: `I en punkt P nära en lång rak ledare är den magnetiska flödestätheten $B$. Vilken av ändringarna gör flödestätheten i P dubbelt så stor?`,
+            choices: [
+                `Strömmen halveras.`,
+                `Avståndet till ledaren halveras.`,
+                `Avståndet till ledaren fördubblas.`,
+                `Både strömmen och avståndet fördubblas.`,
+            ],
+            correct: 1,
+            solution: `Enligt $B = k \\cdot \\dfrac{I}{d}$ är flödestätheten proportionell mot strömmen och omvänt proportionell mot avståndet. Vi prövar ändringarna en i taget.
+
+- Halverad ström ger halverad flödestäthet.
+- Halverat avstånd gör nämnaren hälften så stor, och då blir flödestätheten dubbelt så stor.
+- Fördubblat avstånd ger halverad flödestäthet.
+- Fördubblas både strömmen och avståndet blir kvoten $\\dfrac{2I}{2d} = \\dfrac{I}{d}$, och flödestätheten ändras inte.
+
+**Svar:** Alternativ B, avståndet halveras.`,
+        },
+        {
+            level: 2,
+            question: `Elever mäter den magnetiska flödestätheten $B$ på olika avstånd $d$ från en lång rak ledare. Strömmen i ledaren hålls konstant.
+
+| $d$ (cm) | 2,0 | 4,0 | 6,0 | 8,0 |
+|---|---|---|---|---|
+| $B$ (μT) | 60 | 30 | 20 | 15 |
+
+a) Visa att mätvärdena stämmer med sambandet $B = k \\cdot \\dfrac{I}{d}$.<br>b) Hur stor är strömmen i ledaren? Ange svaret i A.`,
+            answer: { value: 6.0, unit: 'A' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 6.0, unit: 'A' },
+            ],
+            solution: `**a)** Om $B = k \\cdot \\dfrac{I}{d}$ gäller är produkten
+
+$$ B \\cdot d = k \\cdot I $$
+
+lika stor i alla mätningar, eftersom både $k$ och $I$ är konstanta. Vi räknar ut produkten för varje mätning (i μT · cm):
+
+$$ 60 \\cdot 2{,}0 = 120 \\qquad 30 \\cdot 4{,}0 = 120 \\qquad 20 \\cdot 6{,}0 = 120 \\qquad 15 \\cdot 8{,}0 = 120 $$
+
+Produkten är densamma varje gång. Det syns också direkt i tabellen: när avståndet fördubblas från 2,0 cm till 4,0 cm halveras fältet från 60 μT till 30 μT.
+
+**Svar:** Produkten $B \\cdot d$ är $120\\ \\mathrm{\\mu T \\cdot cm}$ i alla mätningar, så $B$ är omvänt proportionell mot $d$ som sambandet säger.
+
+**b)** Vi löser ut strömmen och använder den första mätningen:
+
+$$ B = k \\cdot \\frac{I}{d} \\quad\\Leftrightarrow\\quad I = \\frac{B \\cdot d}{k} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 60\\ \\mathrm{\\mu T} = 6{,}0 \\cdot 10^{-5}\\ \\mathrm{T} \\\\
+d = 2{,}0\\ \\mathrm{cm} = 0{,}020\\ \\mathrm{m} \\\\
+k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{6{,}0 \\cdot 10^{-5} \\cdot 0{,}020}{2 \\cdot 10^{-7}} = 6{,}0\\ \\mathrm{A} $$
+
+Eftersom produkten $B \\cdot d$ är lika i alla mätningar ger de övriga mätningarna samma ström.
+
+**Svar:** $6{,}0\\ \\mathrm{A}$`,
+        },
+        {
+            level: 2,
+            question: `Två långa raka ledare står parallellt, vinkelrätt mot papperet, på avståndet $10\\ \\mathrm{cm}$ från varandra. Ledare 1 för strömmen $5{,}0\\ \\mathrm{A}$ och ledare 2 strömmen $3{,}0\\ \\mathrm{A}$, och båda strömmarna går ut ur papperet. Punkten P ligger på linjen genom ledarna, $4{,}0\\ \\mathrm{cm}$ till vänster om ledare 1.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 30 340 112" width="497" height="164" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Punkten P till vanster, sedan ledare 1 med strom ut ur papperet 4,0 cm till hoger om P och ledare 2 med strom ut ur papperet 10 cm till hoger om ledare 1."><circle cx="40.0" cy="78.0" r="3.6" fill="#c8324a"/><text x="40.0" y="66.0" text-anchor="middle" font-size="13" fill="#0f1620">P</text><circle cx="120.0" cy="78.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="120.0" cy="78.0" r="3.2" fill="#0f1620"/><circle cx="320.0" cy="78.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="320.0" cy="78.0" r="3.2" fill="#0f1620"/><text x="120.0" y="56.0" text-anchor="middle" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan>₁ = 5,0 A</text><text x="320.0" y="56.0" text-anchor="middle" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan>₂ = 3,0 A</text><line x1="40.0" y1="86.0" x2="40.0" y2="121.0" stroke="#5a6172" stroke-width="0.9"/><line x1="120.0" y1="86.0" x2="120.0" y2="121.0" stroke="#5a6172" stroke-width="0.9"/><line x1="47.0" y1="116.0" x2="113.0" y2="116.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="40.0,116.0 46.4,113.1 46.4,118.9" fill="#5a6172"/><polygon points="120.0,116.0 113.6,118.9 113.6,113.1" fill="#5a6172"/><text x="80.0" y="133.0" text-anchor="middle" font-size="13" fill="#5a6172">4,0 cm</text><line x1="120.0" y1="94.0" x2="120.0" y2="121.0" stroke="#5a6172" stroke-width="0.9"/><line x1="320.0" y1="94.0" x2="320.0" y2="121.0" stroke="#5a6172" stroke-width="0.9"/><line x1="127.0" y1="116.0" x2="313.0" y2="116.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="120.0,116.0 126.4,113.1 126.4,118.9" fill="#5a6172"/><polygon points="320.0,116.0 313.6,118.9 313.6,113.1" fill="#5a6172"/><text x="220.0" y="133.0" text-anchor="middle" font-size="13" fill="#5a6172">10 cm</text></svg>
+
+Bestäm den magnetiska flödestäthetens storlek och riktning i P. Ange storleken i μT.`,
+            answer: { value: 29, unit: 'μT' },
+            solution: `Vi räknar ut fältet från varje ledare för sig, bestämmer riktningarna med högerhandsregeln och lägger sedan ihop fälten.
+
+**Ledare 1.** Avståndet till P är $d_1 = 4{,}0\\ \\mathrm{cm} = 0{,}040\\ \\mathrm{m}$.
+
+$$ B_1 = k \\cdot \\frac{I_1}{d_1} = 2 \\cdot 10^{-7} \\cdot \\frac{5{,}0}{0{,}040} = 2{,}5 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+Strömmen går ut ur papperet, så fältet går moturs runt ledaren. I en punkt rakt till vänster om ledaren pekar ett moturs fält **nedåt**.
+
+**Ledare 2.** Avståndet till P är $d_2 = 4{,}0 + 10 = 14\\ \\mathrm{cm} = 0{,}14\\ \\mathrm{m}$.
+
+$$ B_2 = k \\cdot \\frac{I_2}{d_2} = 2 \\cdot 10^{-7} \\cdot \\frac{3{,}0}{0{,}14} \\approx 4{,}286 \\cdot 10^{-6}\\ \\mathrm{T} $$
+
+Även här går strömmen ut ur papperet, och P ligger till vänster om ledaren. Fältet pekar därför också **nedåt**.
+
+**Totalt.** Båda fälten pekar nedåt och samverkar, så vi adderar dem:
+
+$$ B = B_1 + B_2 = 2{,}5 \\cdot 10^{-5} + 4{,}286 \\cdot 10^{-6} \\approx 2{,}93 \\cdot 10^{-5}\\ \\mathrm{T} \\approx 29\\ \\mathrm{\\mu T} $$
+
+Rimlighet: ledare 1 ligger mycket närmare P och har större ström, så den står för det mesta av fältet.
+
+**Svar:** $29\\ \\mathrm{\\mu T}$, riktat nedåt.`,
+        },
+        {
+            level: 2,
+            question: `En sladd till en vattenkokare innehåller två ledare som ligger tätt intill varandra, $0{,}40\\ \\mathrm{cm}$ från centrum till centrum. Strömmen $10\\ \\mathrm{A}$ går fram i den ena ledaren och tillbaka i den andra. Punkten P ligger på linjen genom båda ledarna, $50\\ \\mathrm{cm}$ från den närmaste ledaren. Ange båda svaren i μT.<br>a) Hur stor skulle flödestätheten i P vara om bara den närmaste ledaren fanns?<br>b) Hur stor är den totala flödestätheten i P från båda ledarna?`,
+            answer: { value: 0.032, unit: 'μT' },
+            delsvar: [
+                { del: 'a', value: 4.0, unit: 'μT' },
+                { del: 'b', value: 0.032, unit: 'μT' },
+            ],
+            solution: `**a)** Den närmaste ledaren ligger på avståndet $d_1 = 0{,}50\\ \\mathrm{m}$ från P.
+
+$$ B_1 = k \\cdot \\frac{I}{d_1} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I = 10\\ \\mathrm{A} \\\\
+d_1 = 50\\ \\mathrm{cm} = 0{,}50\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B_1 = 2 \\cdot 10^{-7} \\cdot \\frac{10}{0{,}50} = 4{,}0 \\cdot 10^{-6}\\ \\mathrm{T} = 4{,}0\\ \\mathrm{\\mu T} $$
+
+**Svar:** $4{,}0\\ \\mathrm{\\mu T}$
+
+**b)** Strömmarna i de två ledarna är motriktade. Med högerhandsregeln går fältet runt den ena ledaren moturs och runt den andra medurs. I en punkt som ligger på samma sida om båda ledarna pekar fälten därför åt motsatta håll och **motverkar** varandra.
+
+Den bortre ledaren ligger på avståndet $d_2 = 0{,}50 + 0{,}0040 = 0{,}504\\ \\mathrm{m}$.
+
+$$ B_2 = 2 \\cdot 10^{-7} \\cdot \\frac{10}{0{,}504} \\approx 3{,}9683 \\cdot 10^{-6}\\ \\mathrm{T} $$
+
+Det totala fältet är skillnaden:
+
+$$ B = B_1 - B_2 = 4{,}0000 \\cdot 10^{-6} - 3{,}9683 \\cdot 10^{-6} = 3{,}17 \\cdot 10^{-8}\\ \\mathrm{T} \\approx 0{,}032\\ \\mathrm{\\mu T} $$
+
+Rimlighet: fälten från de två ledarna är nästan lika stora, eftersom avstånden nästan är lika. Skillnaden blir under en hundradel av fältet från en ensam ledare. Det är därför ledarna i en sladd ligger tätt intill varandra: fältet från sladden blir mycket svagare än jordens magnetfält på omkring $50\\ \\mathrm{\\mu T}$.
+
+**Svar:** $0{,}032\\ \\mathrm{\\mu T}$`,
+        },
+        {
+            level: 2,
+            question: `Två långa raka ledare är parallella och står $8{,}0\\ \\mathrm{cm}$ från varandra. Strömmarna är lika stora men motriktade: den ena går ut ur papperet och den andra in i papperet. Var på linjen genom ledarna är den totala magnetiska flödestätheten noll?`,
+            choices: [
+                `Mitt emellan ledarna`,
+                `Till vänster om båda ledarna`,
+                `Till höger om båda ledarna`,
+                `Ingenstans på linjen`,
+            ],
+            correct: 3,
+            solution: `Tänk dig att den vänstra ledaren har strömmen ut ur papperet och den högra strömmen in i papperet. Fälten tar bara ut varandra där de är lika stora **och** motriktade.
+
+**Mellan ledarna.** Den vänstra ledarens fält går moturs, och i en punkt till höger om den pekar det uppåt. Den högra ledarens fält går medurs, och i en punkt till vänster om den pekar det också uppåt. Fälten samverkar, så summan kan inte bli noll här.
+
+**Utanför ledarna.** Här är fälten motriktade, men punkten ligger alltid närmare den ena ledaren än den andra. Strömmarna är lika stora, så den närmaste ledaren ger alltid det starkaste fältet enligt $B = k \\cdot \\dfrac{I}{d}$. Fälten blir aldrig lika stora.
+
+Fältet blir alltså inte noll någonstans på linjen.
+
+**Svar:** Alternativ D, ingenstans på linjen.`,
+        },
+        {
+            level: 2,
+            question: `I en punkt på avståndet $d$ från en lång rak ledare är den magnetiska flödestätheten $30\\ \\mathrm{\\mu T}$. Strömmen ökas sedan med 50&nbsp;%, och mätaren flyttas $2{,}0\\ \\mathrm{cm}$ längre bort från ledaren. Där visar mätaren $36\\ \\mathrm{\\mu T}$.<br>a) Bestäm avståndet $d$. Ange svaret i cm.<br>b) Bestäm den ursprungliga strömmen. Ange svaret i A.`,
+            answer: { value: 12, unit: 'A' },
+            delsvar: [
+                { del: 'a', value: 8.0, unit: 'cm' },
+                { del: 'b', value: 12, unit: 'A' },
+            ],
+            solution: `**a)** Kalla den ursprungliga strömmen $I$. Efter ökningen är strömmen $1{,}5I$ och avståndet $d + 0{,}020$ (i meter). Formeln $B = k \\cdot \\dfrac{I}{d}$ ger två ekvationer:
+
+$$ 30 \\cdot 10^{-6} = k \\cdot \\frac{I}{d} \\tag{1} $$
+
+$$ 36 \\cdot 10^{-6} = k \\cdot \\frac{1{,}5I}{d + 0{,}020} \\tag{2} $$
+
+Vi dividerar ekvation (2), $36 \\cdot 10^{-6} = k \\cdot \\dfrac{1{,}5I}{d + 0{,}020}$, med ekvation (1), $30 \\cdot 10^{-6} = k \\cdot \\dfrac{I}{d}$. Då försvinner både $k$ och den okända strömmen $I$:
+
+$$ \\frac{36}{30} = \\frac{1{,}5 \\cdot d}{d + 0{,}020} $$
+
+$$ 1{,}2 \\cdot (d + 0{,}020) = 1{,}5 \\cdot d $$
+
+$$ 1{,}2d + 0{,}024 = 1{,}5d $$
+
+$$ 0{,}024 = 0{,}3d $$
+
+$$ d = \\frac{0{,}024}{0{,}3} = 0{,}080\\ \\mathrm{m} = 8{,}0\\ \\mathrm{cm} $$
+
+**Svar:** $8{,}0\\ \\mathrm{cm}$
+
+**b)** Ur ekvation (1), $30 \\cdot 10^{-6} = k \\cdot \\dfrac{I}{d}$, löser vi ut strömmen:
+
+$$ I = \\frac{B \\cdot d}{k} = \\frac{30 \\cdot 10^{-6} \\cdot 0{,}080}{2 \\cdot 10^{-7}} = 12\\ \\mathrm{A} $$
+
+Kontroll: efter ändringen är strömmen $1{,}5 \\cdot 12 = 18\\ \\mathrm{A}$ och avståndet $0{,}10\\ \\mathrm{m}$, vilket ger $2 \\cdot 10^{-7} \\cdot \\dfrac{18}{0{,}10} = 3{,}6 \\cdot 10^{-5}\\ \\mathrm{T} = 36\\ \\mathrm{\\mu T}$, precis som mätaren visade.
+
+**Svar:** $12\\ \\mathrm{A}$`,
+        },
+        {
+            level: 3,
+            question: `Två långa raka ledare A och B står vinkelrätt mot papperet på avståndet $5{,}0\\ \\mathrm{cm}$ från varandra. Båda för strömmen $6{,}0\\ \\mathrm{A}$, i A ut ur papperet och i B in i papperet. Punkten P ligger $3{,}0\\ \\mathrm{cm}$ från A och $4{,}0\\ \\mathrm{cm}$ från B.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 40 280 174" width="409" height="254" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Ledare A med strom ut ur papperet och ledare B med strom in i papperet, 5,0 cm fran varandra. Punkten P ligger ovanfor, 3,0 cm fran A och 4,0 cm fran B."><line x1="60.0" y1="170.0" x2="132.0" y2="74.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="260.0" y1="170.0" x2="132.0" y2="74.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="72.0" y1="170.0" x2="248.0" y2="170.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="60.0" cy="170.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="60.0" cy="170.0" r="3.2" fill="#0f1620"/><circle cx="260.0" cy="170.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><line x1="253.5" y1="163.5" x2="266.5" y2="176.5" stroke="#0f1620" stroke-width="1.8"/><line x1="253.5" y1="176.5" x2="266.5" y2="163.5" stroke="#0f1620" stroke-width="1.8"/><text x="60.0" y="203.0" text-anchor="middle" font-size="13" fill="#0f1620">A</text><text x="260.0" y="203.0" text-anchor="middle" font-size="13" fill="#0f1620">B</text><text x="160.0" y="188.0" text-anchor="middle" font-size="13" fill="#5a6172">5,0 cm</text><text x="86.0" y="116.0" text-anchor="end" font-size="13" fill="#5a6172">3,0 cm</text><text x="206.0" y="111.0" text-anchor="start" font-size="13" fill="#5a6172">4,0 cm</text><circle cx="132.0" cy="74.0" r="3.6" fill="#c8324a"/><text x="132.0" y="62.0" text-anchor="middle" font-size="13" fill="#0f1620">P</text></svg>
+
+a) Bestäm den totala magnetiska flödestäthetens storlek i P. Ange svaret i μT.<br>b) Vilken vinkel bildar fältet i P med linjen AB, och åt vilket håll pekar det?`,
+            answer: { value: 50, unit: 'μT' },
+            delsvar: [
+                { del: 'a', value: 50, unit: 'μT' },
+                { del: 'b', value: 74, unit: '°' },
+            ],
+            solution: `**a)** Sidorna i triangeln ABP är 3,0 cm, 4,0 cm och 5,0 cm. Eftersom
+
+$$ 3{,}0^2 + 4{,}0^2 = 9{,}0 + 16 = 25 = 5{,}0^2 $$
+
+är triangeln rätvinklig med den räta vinkeln i P (Pythagoras sats omvänt). Linjerna PA och PB är alltså vinkelräta mot varandra.
+
+Fältet från en ledare är alltid vinkelrätt mot linjen till ledaren. Fältet $B_\\mathrm{A}$ är vinkelrätt mot PA och fältet $B_\\mathrm{B}$ vinkelrätt mot PB. Då är också de två fälten vinkelräta mot varandra.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -14 280 228" width="409" height="333" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Faltvektorerna i P: B_A vinkelratt mot AP, B_B vinkelratt mot BP, och den streckade resultanten B snett uppat at vanster."><line x1="60.0" y1="170.0" x2="132.0" y2="74.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="260.0" y1="170.0" x2="132.0" y2="74.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="72.0" y1="170.0" x2="248.0" y2="170.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="60.0" cy="170.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="60.0" cy="170.0" r="3.2" fill="#0f1620"/><circle cx="260.0" cy="170.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><line x1="253.5" y1="163.5" x2="266.5" y2="176.5" stroke="#0f1620" stroke-width="1.8"/><line x1="253.5" y1="176.5" x2="266.5" y2="163.5" stroke="#0f1620" stroke-width="1.8"/><text x="60.0" y="203.0" text-anchor="middle" font-size="13" fill="#0f1620">A</text><text x="260.0" y="203.0" text-anchor="middle" font-size="13" fill="#0f1620">B</text><text x="160.0" y="188.0" text-anchor="middle" font-size="13" fill="#5a6172">5,0 cm</text><text x="86.0" y="116.0" text-anchor="end" font-size="13" fill="#5a6172">3,0 cm</text><text x="206.0" y="111.0" text-anchor="start" font-size="13" fill="#5a6172">4,0 cm</text><circle cx="132.0" cy="74.0" r="3.6" fill="#c8324a"/><polyline points="126.6,81.2 133.8,86.6 139.2,79.4" fill="none" stroke="#5a6172" stroke-width="1"/><line x1="132.0" y1="74.0" x2="94.4" y2="45.8" stroke="#2563a8" stroke-width="2.4" stroke-linecap="butt"/><polygon points="87.2,40.4 97.0,42.6 92.1,49.1" fill="#2563a8"/><line x1="132.0" y1="74.0" x2="151.8" y2="47.6" stroke="#1f7a4d" stroke-width="2.4" stroke-linecap="butt"/><polygon points="157.2,40.4 155.0,50.2 148.5,45.3" fill="#1f7a4d"/><line x1="132.0" y1="74.0" x2="114.9" y2="15.4" stroke="#c8324a" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="6 4"/><polygon points="112.4,6.8 118.9,14.4 111.0,16.7" fill="#c8324a"/><text x="81.2" y="42.4" text-anchor="end" font-size="13" fill="#2563a8"><tspan font-style="italic">B</tspan><tspan font-size="10" baseline-shift="sub">A</tspan></text><text x="163.2" y="42.4" text-anchor="start" font-size="13" fill="#1f7a4d"><tspan font-style="italic">B</tspan><tspan font-size="10" baseline-shift="sub">B</tspan></text><text x="116.4" y="-1.2" text-anchor="middle" font-size="13" fill="#c8324a"><tspan font-style="italic">B</tspan></text><text x="142.0" y="77.0" text-anchor="start" font-size="13" fill="#0f1620">P</text></svg>
+
+Fältens storlekar:
+
+$$ B_\\mathrm{A} = k \\cdot \\frac{I}{d_\\mathrm{A}} = 2 \\cdot 10^{-7} \\cdot \\frac{6{,}0}{0{,}030} = 4{,}0 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+$$ B_\\mathrm{B} = k \\cdot \\frac{I}{d_\\mathrm{B}} = 2 \\cdot 10^{-7} \\cdot \\frac{6{,}0}{0{,}040} = 3{,}0 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+Två vinkelräta vektorer adderas med Pythagoras sats:
+
+$$ B = \\sqrt{B_\\mathrm{A}^2 + B_\\mathrm{B}^2} = \\sqrt{(4{,}0 \\cdot 10^{-5})^2 + (3{,}0 \\cdot 10^{-5})^2} = 5{,}0 \\cdot 10^{-5}\\ \\mathrm{T} = 50\\ \\mathrm{\\mu T} $$
+
+Rimlighet: resultanten är större än vart och ett av fälten men mindre än summan av deras storlekar, $70\\ \\mathrm{\\mu T}$, som den ska vara för två vektorer som inte är parallella.
+
+**Svar:** $50\\ \\mathrm{\\mu T}$
+
+**b)** Riktningarna ges av högerhandsregeln.
+
+- I A går strömmen ut ur papperet, så fältet går moturs. I P pekar $B_\\mathrm{A}$ längs linjen BP, bort från B (snett uppåt åt vänster i figuren).
+- I B går strömmen in i papperet, så fältet går medurs. I P pekar $B_\\mathrm{B}$ längs linjen AP, bort från A (snett uppåt åt höger).
+
+Linjen AP bildar vinkeln $\\alpha$ med AB, där
+
+$$ \\cos \\alpha = \\frac{3{,}0}{5{,}0} = 0{,}60 \\quad\\Rightarrow\\quad \\alpha \\approx 53{,}13^\\circ $$
+
+Resultanten $B$ är vriden vinkeln $\\beta$ från $B_\\mathrm{B}$ mot $B_\\mathrm{A}$, där
+
+$$ \\tan \\beta = \\frac{B_\\mathrm{A}}{B_\\mathrm{B}} = \\frac{4{,}0}{3{,}0} \\quad\\Rightarrow\\quad \\beta \\approx 53{,}13^\\circ $$
+
+Räknat från riktningen A mot B är fältet alltså vridet $53{,}13^\\circ + 53{,}13^\\circ = 106{,}26^\\circ$. Vinkeln mot linjen AB blir då
+
+$$ 180^\\circ - 106{,}26^\\circ = 73{,}74^\\circ \\approx 74^\\circ $$
+
+räknat från AB:s förlängning åt A-sidan. Fältet pekar snett uppåt åt vänster i figuren.
+
+**Svar:** Fältet bildar vinkeln $74^\\circ$ med linjen AB och pekar snett uppåt åt vänster, bort från B.`,
+        },
+        {
+            level: 3,
+            question: `Två långa raka ledare står parallellt på avståndet $8{,}0\\ \\mathrm{cm}$ från varandra. Ledare 1 för strömmen $6{,}0\\ \\mathrm{A}$ ut ur papperet och ledare 2 strömmen $2{,}0\\ \\mathrm{A}$ in i papperet.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 34 350 112" width="512" height="164" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Ledare 1 med strommen 6,0 A ut ur papperet till vanster och ledare 2 med strommen 2,0 A in i papperet 8,0 cm till hoger. En streckad linje gar genom bada ledarna."><line x1="14.0" y1="74.0" x2="352.0" y2="74.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="90.0" cy="74.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="90.0" cy="74.0" r="3.2" fill="#0f1620"/><circle cx="250.0" cy="74.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><line x1="243.5" y1="67.5" x2="256.5" y2="80.5" stroke="#0f1620" stroke-width="1.8"/><line x1="243.5" y1="80.5" x2="256.5" y2="67.5" stroke="#0f1620" stroke-width="1.8"/><text x="90.0" y="52.0" text-anchor="middle" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan>₁ = 6,0 A</text><text x="250.0" y="52.0" text-anchor="middle" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan>₂ = 2,0 A</text><text x="90.0" y="107.0" text-anchor="middle" font-size="13" fill="#0f1620">Ledare 1</text><text x="250.0" y="107.0" text-anchor="middle" font-size="13" fill="#0f1620">Ledare 2</text><line x1="90.0" y1="114.0" x2="90.0" y2="131.0" stroke="#5a6172" stroke-width="0.9"/><line x1="250.0" y1="114.0" x2="250.0" y2="131.0" stroke="#5a6172" stroke-width="0.9"/><line x1="97.0" y1="126.0" x2="243.0" y2="126.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="90.0,126.0 96.4,123.1 96.4,128.9" fill="#5a6172"/><polygon points="250.0,126.0 243.6,128.9 243.6,123.1" fill="#5a6172"/><text x="170.0" y="143.0" text-anchor="middle" font-size="13" fill="#5a6172">8,0 cm</text></svg>
+
+På den streckade linjen genom ledarna finns en enda punkt där den totala magnetiska flödestätheten är noll. Bestäm var punkten ligger, och motivera varför den inte kan ligga någon annanstans på linjen. Ange punktens avstånd från ledare 2 i cm.`,
+            answer: { value: 4.0, unit: 'cm' },
+            solution: `Fälten tar bara ut varandra där de är **motriktade och lika stora**. Vi delar in linjen i tre områden.
+
+**Mellan ledarna.** Ledare 1 har strömmen ut ur papperet, så dess fält går moturs och pekar uppåt till höger om den. Ledare 2 har strömmen in i papperet, så dess fält går medurs och pekar också uppåt till vänster om den. Fälten samverkar, och summan kan inte bli noll.
+
+**Till vänster om ledare 1.** Här är fälten motriktade, men punkten ligger närmare ledare 1, som dessutom har den större strömmen. Enligt $B = k \\cdot \\dfrac{I}{d}$ blir fältet från ledare 1 alltid starkast, så fälten blir aldrig lika stora.
+
+**Till höger om ledare 2.** Fälten är motriktade, och nu ligger punkten närmare ledaren med den mindre strömmen. Det kortare avståndet kan väga upp den mindre strömmen, så här kan fälten bli lika stora.
+
+Kalla punktens avstånd från ledare 2 för $x$. Avståndet från ledare 1 är då $x + 0{,}080$ (i meter). Villkoret $B_1 = B_2$ ger
+
+$$ k \\cdot \\frac{I_1}{x + 0{,}080} = k \\cdot \\frac{I_2}{x} $$
+
+$$ \\left[ \\begin{array}{l}
+I_1 = 6{,}0\\ \\mathrm{A} \\\\
+I_2 = 2{,}0\\ \\mathrm{A}
+\\end{array} \\right] $$
+
+$k$ förkortas bort, och vi multiplicerar korsvis:
+
+$$ 6{,}0 \\cdot x = 2{,}0 \\cdot (x + 0{,}080) $$
+
+$$ 6{,}0x = 2{,}0x + 0{,}16 $$
+
+$$ 4{,}0x = 0{,}16 $$
+
+$$ x = \\frac{0{,}16}{4{,}0} = 0{,}040\\ \\mathrm{m} = 4{,}0\\ \\mathrm{cm} $$
+
+Kontroll: $B_1 = 2 \\cdot 10^{-7} \\cdot \\dfrac{6{,}0}{0{,}12} = 1{,}0 \\cdot 10^{-5}\\ \\mathrm{T}$ och $B_2 = 2 \\cdot 10^{-7} \\cdot \\dfrac{2{,}0}{0{,}040} = 1{,}0 \\cdot 10^{-5}\\ \\mathrm{T}$. Fälten är lika stora och motriktade.
+
+**Svar:** Punkten ligger $4{,}0\\ \\mathrm{cm}$ till höger om ledare 2 (och $12\\ \\mathrm{cm}$ från ledare 1), alltså utanför ledarna på samma sida som den mindre strömmen.`,
+        },
+        {
+            level: 3,
+            question: `En kompass ligger på ett bord, och nålen pekar mot norr. En lång rak ledare spänns upp vågrätt $4{,}0\\ \\mathrm{cm}$ rakt ovanför kompassens mittpunkt, längs nålens riktning. Figuren visar uppställningen sedd ovanifrån. När strömmen slås på, med strömmen riktad mot norr, vrids nålen $35^\\circ$ och stannar där. Jordmagnetiska fältets vågräta komposant är $17\\ \\mathrm{\\mu T}$ på platsen.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 12 140 206" width="205" height="301" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="En kompass sedd ovanifran med nalen mot norr. En ledare gar rakt over kompassens mittpunkt i riktningen soder till norr, och strommen I gar mot norr."><circle cx="150" cy="118" r="58" fill="#efe8d8" stroke="#1f2530" stroke-width="1.8"/><circle cx="150" cy="118" r="50" fill="none" stroke="#9aa0a6" stroke-width="0.8"/><text x="141.0" y="82.0" text-anchor="end" font-size="13" fill="#0f1620">N</text><text x="141.0" y="165.0" text-anchor="end" font-size="13" fill="#0f1620">S</text><text x="105.0" y="123.0" text-anchor="middle" font-size="13" fill="#0f1620">V</text><text x="195.0" y="123.0" text-anchor="middle" font-size="13" fill="#0f1620">Ö</text><polygon points="150,82 155,118 145,118" fill="#c8324a"/><polygon points="150,154 155,118 145,118" fill="#fff" stroke="#0f1620" stroke-width="1"/><circle cx="150" cy="118" r="2.4" fill="#0f1620"/><line x1="150" y1="28" x2="150" y2="212" stroke="rgba(107,113,120,0.5)" stroke-width="7" stroke-linecap="round"/><line x1="172" y1="210" x2="172" y2="190" stroke="#2563a8" stroke-width="2.2" stroke-linecap="butt"/><polygon points="172.0,181.0 175.7,189.2 168.3,189.2" fill="#2563a8"/><text x="182.0" y="200.0" text-anchor="start" font-size="13" fill="#2563a8"><tspan font-style="italic">I</tspan></text><text x="162.0" y="26.0" text-anchor="start" font-size="13" fill="#5a6172">Ledare</text></svg>
+
+a) Åt vilket håll vrids nålens nordända?<br>b) Bestäm strömmen i ledaren. Ange svaret i A.`,
+            answer: { value: 2.4, unit: 'A' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.4, unit: 'A' },
+            ],
+            solution: `**a)** Tänk dig att du står söder om ledaren och tittar mot norr. Då går strömmen rakt bort från dig, in i bilden, och fältet går medurs runt ledaren. Kompassen ligger under ledaren, och under en ledare med medurs fält pekar fältet åt vänster, vilket är mot väster när man tittar mot norr.
+
+Ledarens fält vid kompassen pekar alltså mot väster. Nålen ställer in sig längs det sammanlagda fältet och vrids därför mot väster.
+
+**Svar:** Nordändan vrids mot väster.
+
+**b)** Ledarens fält $B_\\mathrm{L}$ är vågrätt och pekar mot väster. Jordfältets vågräta komposant $B_\\mathrm{h}$ pekar mot norr. De två fälten är alltså vinkelräta. Jordfältets lodräta komposant påverkar inte nålen, eftersom nålen bara kan vridas i det vågräta planet.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 36 120 140" width="175" height="205" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Vektorfigur: jordfaltets vagrata komposant B_h mot norr, ledarens falt B_L mot vaster och den streckade resultanten B, som bildar vinkeln 35 grader med norr."><line x1="170.0" y1="150.0" x2="170.0" y2="74.0" stroke="#1f7a4d" stroke-width="2.4" stroke-linecap="butt"/><polygon points="170.0,65.0 174.1,74.1 165.9,74.1" fill="#1f7a4d"/><line x1="170.0" y1="150.0" x2="119.5" y2="150.0" stroke="#2563a8" stroke-width="2.4" stroke-linecap="butt"/><polygon points="110.5,150.0 119.6,145.9 119.6,154.1" fill="#2563a8"/><line x1="170.0" y1="150.0" x2="115.6" y2="72.4" stroke="#c8324a" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="6 4"/><polygon points="110.5,65.0 119.1,70.1 112.4,74.8" fill="#c8324a"/><line x1="110.5" y1="150.0" x2="110.5" y2="65.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="170.0" y1="65.0" x2="110.5" y2="65.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M 170.0 120.0 A 30 30 0 0 0 152.8 125.4" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="156.8" y="112.0" text-anchor="middle" font-size="12" fill="#0f1620">35°</text><text x="178.0" y="111.5" text-anchor="start" font-size="13" fill="#1f7a4d"><tspan font-style="italic">B</tspan><tspan font-size="10" baseline-shift="sub">h</tspan></text><text x="140.2" y="169.0" text-anchor="middle" font-size="13" fill="#2563a8"><tspan font-style="italic">B</tspan><tspan font-size="10" baseline-shift="sub">L</tspan></text><text x="104.5" y="61.0" text-anchor="end" font-size="13" fill="#c8324a"><tspan font-style="italic">B</tspan></text><text x="174.0" y="53.0" text-anchor="start" font-size="12" fill="#5a6172">N</text><text x="98.5" y="154.0" text-anchor="end" font-size="12" fill="#5a6172">V</text></svg>
+
+Nålen pekar längs resultanten $B$, som bildar vinkeln $35^\\circ$ med norr. I den rätvinkliga triangeln är $B_\\mathrm{L}$ motstående katet och $B_\\mathrm{h}$ närliggande katet till vinkeln:
+
+$$ \\tan 35^\\circ = \\frac{B_\\mathrm{L}}{B_\\mathrm{h}} \\quad\\Leftrightarrow\\quad B_\\mathrm{L} = B_\\mathrm{h} \\cdot \\tan 35^\\circ $$
+
+$$ B_\\mathrm{L} = 17 \\cdot 10^{-6} \\cdot \\tan 35^\\circ \\approx 1{,}1904 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+Ur $B_\\mathrm{L} = k \\cdot \\dfrac{I}{d}$ löser vi ut strömmen:
+
+$$ I = \\frac{B_\\mathrm{L} \\cdot d}{k} $$
+
+$$
+\\left[ \\begin{array}{l}
+B_\\mathrm{L} = 1{,}1904 \\cdot 10^{-5}\\ \\mathrm{T} \\\\
+d = 4{,}0\\ \\mathrm{cm} = 0{,}040\\ \\mathrm{m} \\\\
+k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{1{,}1904 \\cdot 10^{-5} \\cdot 0{,}040}{2 \\cdot 10^{-7}} \\approx 2{,}38\\ \\mathrm{A} \\approx 2{,}4\\ \\mathrm{A} $$
+
+Rimlighet: vinkeln är mindre än $45^\\circ$, så ledarens fält ska vara svagare än jordfältets komposant, och $12\\ \\mathrm{\\mu T} < 17\\ \\mathrm{\\mu T}$. En ström på några ampere är vanlig i en laboration.
+
+**Svar:** $2{,}4\\ \\mathrm{A}$`,
+        },
+        {
+            level: 3,
+            question: `Två långa raka ledare står parallellt på avståndet $2a$ från varandra. Båda för lika stor ström $I$ ut ur papperet. Punkten P ligger på mittnormalen till sträckan mellan ledarna, på avståndet $y$ från sträckans mittpunkt O.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 46 240 172" width="351" height="251" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Tva ledare med lika stor strom I ut ur papperet pa avstandet a pa var sida om mittpunkten O. Punkten P ligger pa mittnormalen pa avstandet y ovanfor O."><line x1="92.0" y1="160.0" x2="228.0" y2="160.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="160.0" y1="160.0" x2="160.0" y2="70.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="80.0" y1="160.0" x2="160.0" y2="70.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="240.0" y1="160.0" x2="160.0" y2="70.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="80.0" cy="160.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="80.0" cy="160.0" r="3.2" fill="#0f1620"/><circle cx="240.0" cy="160.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="240.0" cy="160.0" r="3.2" fill="#0f1620"/><text x="62.0" y="165.0" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan></text><text x="258.0" y="165.0" text-anchor="start" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan></text><circle cx="160" cy="160" r="2.4" fill="#0f1620"/><text x="166.0" y="154.0" text-anchor="start" font-size="12" fill="#0f1620">O</text><line x1="80.0" y1="174.0" x2="80.0" y2="199.0" stroke="#5a6172" stroke-width="0.9"/><line x1="160.0" y1="174.0" x2="160.0" y2="199.0" stroke="#5a6172" stroke-width="0.9"/><line x1="87.0" y1="194.0" x2="153.0" y2="194.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="80.0,194.0 86.4,191.1 86.4,196.9" fill="#5a6172"/><polygon points="160.0,194.0 153.6,196.9 153.6,191.1" fill="#5a6172"/><text x="120.0" y="211.0" text-anchor="middle" font-size="13" fill="#5a6172"><tspan font-style="italic">a</tspan></text><line x1="160.0" y1="166.0" x2="160.0" y2="199.0" stroke="#5a6172" stroke-width="0.9"/><line x1="240.0" y1="166.0" x2="240.0" y2="199.0" stroke="#5a6172" stroke-width="0.9"/><line x1="167.0" y1="194.0" x2="233.0" y2="194.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="160.0,194.0 166.4,191.1 166.4,196.9" fill="#5a6172"/><polygon points="240.0,194.0 233.6,196.9 233.6,191.1" fill="#5a6172"/><text x="200.0" y="211.0" text-anchor="middle" font-size="13" fill="#5a6172"><tspan font-style="italic">a</tspan></text><text x="166.0" y="122.0" text-anchor="start" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><circle cx="160.0" cy="70.0" r="3.6" fill="#c8324a"/><text x="160.0" y="58.0" text-anchor="middle" font-size="13" fill="#0f1620">P</text></svg>
+
+a) Visa att den totala magnetiska flödestätheten i P är $B = \\dfrac{2k \\cdot I \\cdot y}{a^2 + y^2}$.<br>b) För vilket värde på $y$ är flödestätheten störst, och hur stor är den då? Svara med ett uttryck i $k$, $I$ och $a$.<br>c) Beräkna den största flödestätheten på mittnormalen om $a = 3{,}0\\ \\mathrm{cm}$ och $I = 9{,}0\\ \\mathrm{A}$. Ange svaret i μT.`,
+            answer: { value: 60, unit: 'μT' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 60, unit: 'μT' },
+            ],
+            solution: `**a)** Avståndet $r$ från var och en av ledarna till P fås med Pythagoras sats:
+
+$$ r = \\sqrt{a^2 + y^2} $$
+
+Båda ledarna har samma ström och samma avstånd till P, så fälten är lika stora:
+
+$$ B_1 = B_2 = k \\cdot \\frac{I}{r} \\tag{1} $$
+
+Varje fält är vinkelrätt mot linjen från sin ledare till P. Båda strömmarna går ut ur papperet, så båda fälten går moturs.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 240 198" width="351" height="289" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Faltet fran var och en av ledarna i P ar vinkelratt mot linjen till ledaren. Komposanterna langs mittnormalen tar ut varandra och resultanten B ar parallell med strackan mellan ledarna."><line x1="92.0" y1="160.0" x2="228.0" y2="160.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="160.0" y1="160.0" x2="160.0" y2="70.0" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="80.0" y1="160.0" x2="160.0" y2="70.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="240.0" y1="160.0" x2="160.0" y2="70.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="80.0" cy="160.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="80.0" cy="160.0" r="3.2" fill="#0f1620"/><circle cx="240.0" cy="160.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="240.0" cy="160.0" r="3.2" fill="#0f1620"/><text x="62.0" y="165.0" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan></text><text x="258.0" y="165.0" text-anchor="start" font-size="13" fill="#0f1620"><tspan font-style="italic">I</tspan></text><circle cx="160" cy="160" r="2.4" fill="#0f1620"/><text x="166.0" y="154.0" text-anchor="start" font-size="12" fill="#0f1620">O</text><line x1="80.0" y1="174.0" x2="80.0" y2="199.0" stroke="#5a6172" stroke-width="0.9"/><line x1="160.0" y1="174.0" x2="160.0" y2="199.0" stroke="#5a6172" stroke-width="0.9"/><line x1="87.0" y1="194.0" x2="153.0" y2="194.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="80.0,194.0 86.4,191.1 86.4,196.9" fill="#5a6172"/><polygon points="160.0,194.0 153.6,196.9 153.6,191.1" fill="#5a6172"/><text x="120.0" y="211.0" text-anchor="middle" font-size="13" fill="#5a6172"><tspan font-style="italic">a</tspan></text><line x1="160.0" y1="166.0" x2="160.0" y2="199.0" stroke="#5a6172" stroke-width="0.9"/><line x1="240.0" y1="166.0" x2="240.0" y2="199.0" stroke="#5a6172" stroke-width="0.9"/><line x1="167.0" y1="194.0" x2="233.0" y2="194.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="160.0,194.0 166.4,191.1 166.4,196.9" fill="#5a6172"/><polygon points="240.0,194.0 233.6,196.9 233.6,191.1" fill="#5a6172"/><text x="200.0" y="211.0" text-anchor="middle" font-size="13" fill="#5a6172"><tspan font-style="italic">a</tspan></text><circle cx="160.0" cy="70.0" r="3.6" fill="#c8324a"/><line x1="160.0" y1="70.0" x2="127.9" y2="41.4" stroke="#2563a8" stroke-width="2.4" stroke-linecap="butt"/><polygon points="121.1,35.5 130.7,38.5 125.3,44.6" fill="#2563a8"/><line x1="160.0" y1="70.0" x2="127.9" y2="98.6" stroke="#1f7a4d" stroke-width="2.4" stroke-linecap="butt"/><polygon points="121.1,104.5 125.3,95.4 130.7,101.5" fill="#1f7a4d"/><line x1="160.0" y1="70.0" x2="91.3" y2="70.0" stroke="#c8324a" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="6 4"/><polygon points="82.3,70.0 91.4,65.9 91.4,74.1" fill="#c8324a"/><text x="117.2" y="29.5" text-anchor="middle" font-size="13" fill="#2563a8"><tspan font-style="italic">B</tspan>₁</text><text x="131.2" y="118.5" text-anchor="start" font-size="13" fill="#1f7a4d"><tspan font-style="italic">B</tspan>₂</text><text x="76.3" y="74.0" text-anchor="end" font-size="13" fill="#c8324a"><tspan font-style="italic">B</tspan></text><text x="170.0" y="64.0" text-anchor="start" font-size="13" fill="#0f1620">P</text></svg>
+
+Vi delar upp fälten i komposanter. Av symmetrin tar komposanterna längs mittnormalen ut varandra: $B_1$ pekar snett uppåt och $B_2$ lika mycket snett nedåt. Komposanterna parallella med sträckan mellan ledarna pekar åt samma håll och samverkar.
+
+Linjen från en ledare till P bildar vinkeln $\\alpha$ med mittnormalen. Eftersom fältet är vinkelrätt mot den linjen bildar fältet samma vinkel $\\alpha$ med sträckan mellan ledarna. I triangeln med sidorna $a$, $y$ och $r$ är
+
+$$ \\cos \\alpha = \\frac{y}{r} $$
+
+Den samverkande komposanten från varje ledare är därför $B_1 \\cdot \\cos \\alpha$. Med $B_1$ från ekvation (1), $B_1 = k \\cdot \\dfrac{I}{r}$, blir summan
+
+$$ B = 2 \\cdot k \\cdot \\frac{I}{r} \\cdot \\frac{y}{r} = \\frac{2k \\cdot I \\cdot y}{r^2} = \\frac{2k \\cdot I \\cdot y}{a^2 + y^2} $$
+
+vilket skulle visas. Fältet är parallellt med sträckan mellan ledarna.
+
+**b)** Vi deriverar $B(y) = \\dfrac{2k \\cdot I \\cdot y}{a^2 + y^2}$ med kvotregeln:
+
+$$ B'(y) = 2kI \\cdot \\frac{(a^2 + y^2) - y \\cdot 2y}{(a^2 + y^2)^2} = 2kI \\cdot \\frac{a^2 - y^2}{(a^2 + y^2)^2} $$
+
+Derivatan är noll när $a^2 - y^2 = 0$, alltså när $y = a$ (vi räknar bara positiva $y$). För $y < a$ är derivatan positiv och för $y > a$ negativ, så $y = a$ ger ett största värde:
+
+$$ B_\\mathrm{max} = \\frac{2k \\cdot I \\cdot a}{a^2 + a^2} = \\frac{2k \\cdot I \\cdot a}{2a^2} = k \\cdot \\frac{I}{a} $$
+
+Rimlighet: i O ($y = 0$) blir $B = 0$, eftersom de två fälten där är lika stora och motriktade. Långt bort ($y$ mycket större än $a$) blir $B \\approx \\dfrac{2k \\cdot I}{y}$, samma fält som från en enda ledare med strömmen $2I$. Någonstans däremellan måste fältet alltså ha ett största värde.
+
+**Svar:** Fältet är störst när $y = a$, och då är $B_\\mathrm{max} = k \\cdot \\dfrac{I}{a}$.
+
+**c)** Insättning i $B_\\mathrm{max} = k \\cdot \\dfrac{I}{a}$:
+
+$$ B_\\mathrm{max} = 2 \\cdot 10^{-7} \\cdot \\frac{9{,}0}{0{,}030} = 6{,}0 \\cdot 10^{-5}\\ \\mathrm{T} = 60\\ \\mathrm{\\mu T} $$
+
+**Svar:** $60\\ \\mathrm{\\mu T}$`,
+        },
+        {
+            level: 3,
+            question: `En grupp elever undersöker magnetfältet runt en lång rak ledare med konstant ström. De håller en magnetfältsgivare mot ledaren och mäter avståndet $d$ från ledaren till givarens framsida.
+
+| $d$ (cm) | 1,0 | 2,0 | 3,0 | 4,0 | 6,0 |
+|---|---|---|---|---|---|
+| $B$ (μT) | 55,6 | 35,7 | 26,3 | 20,8 | 14,7 |
+
+a) Visa att mätvärdena inte stämmer med $B = k \\cdot \\dfrac{I}{d}$ om $d$ är avståndet i formeln.<br>b) Eleverna misstänker att själva mätelementet sitter en bit in i givaren, bakom framsidan. Använd alla mätvärden och bestäm strömmen i ledaren och hur långt bakom framsidan mätelementet sitter. Ange strömmen i A och avståndet i cm.`,
+            answer: { value: 5.0, unit: 'A' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 5.0, unit: 'A', etikett: 'strömmen' },
+                { del: 'b', value: 0.80, unit: 'cm', etikett: 'avståndet' },
+            ],
+            solution: `**a)** Om $B = k \\cdot \\dfrac{I}{d}$ gällde skulle produkten $B \\cdot d = k \\cdot I$ vara lika stor i alla mätningar. Vi räknar ut den (i μT · cm):
+
+$$ 55{,}6 \\cdot 1{,}0 = 55{,}6 \\qquad 35{,}7 \\cdot 2{,}0 = 71{,}4 \\qquad 26{,}3 \\cdot 3{,}0 = 78{,}9 $$
+
+$$ 20{,}8 \\cdot 4{,}0 = 83{,}2 \\qquad 14{,}7 \\cdot 6{,}0 = 88{,}2 $$
+
+Produkten växer hela tiden. Det syns också i tabellen: när avståndet fördubblas från 1,0 cm till 2,0 cm minskar fältet bara från 55,6 μT till 35,7 μT, inte till hälften.
+
+**Svar:** Produkten $B \\cdot d$ ökar från $56$ till $88\\ \\mathrm{\\mu T \\cdot cm}$ i stället för att vara konstant, så $B$ är inte omvänt proportionell mot $d$.
+
+**b)** **Modell.** Sitter mätelementet avståndet $d_0$ bakom framsidan är det verkliga avståndet till ledaren $d + d_0$. Då gäller
+
+$$ B = k \\cdot \\frac{I}{d + d_0} \\tag{1} $$
+
+Vi inverterar båda led i ekvation (1):
+
+$$ \\frac{1}{B} = \\frac{d + d_0}{k \\cdot I} = \\frac{1}{k \\cdot I} \\cdot d + \\frac{d_0}{k \\cdot I} \\tag{2} $$
+
+Enligt ekvation (2) är $\\dfrac{1}{B}$ en rät linje som funktion av $d$, med lutningen $\\dfrac{1}{k \\cdot I}$ och skärningen $\\dfrac{d_0}{k \\cdot I}$ med den lodräta axeln. Stämmer modellen ska mätpunkterna alltså ligga på en rät linje när vi ritar $\\dfrac{1}{B}$ mot $d$.
+
+**Beräkning av $\\dfrac{1}{B}$.** Med $B$ i mT blir till exempel $\\dfrac{1}{0{,}0556} \\approx 17{,}99\\ \\mathrm{mT^{-1}}$.
+
+| $d$ (cm) | 1,0 | 2,0 | 3,0 | 4,0 | 6,0 |
+|---|---|---|---|---|---|
+| $B$ (mT) | 0,0556 | 0,0357 | 0,0263 | 0,0208 | 0,0147 |
+| $1/B$ (1/mT) | 17,99 | 28,01 | 38,02 | 48,08 | 68,03 |
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 448 284" width="655" height="415" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Diagram med 1/B pa lodratta axeln och d pa vagratta axeln. De fem matpunkterna ligger pa en rat linje som skar den lodratta axeln vid ungefar 8."><line x1="108" y1="260" x2="108" y2="36" stroke="rgba(15,22,32,0.13)"/><line x1="158" y1="260" x2="158" y2="36" stroke="rgba(15,22,32,0.13)"/><line x1="208" y1="260" x2="208" y2="36" stroke="rgba(15,22,32,0.13)"/><line x1="258" y1="260" x2="258" y2="36" stroke="rgba(15,22,32,0.13)"/><line x1="308" y1="260" x2="308" y2="36" stroke="rgba(15,22,32,0.13)"/><line x1="358" y1="260" x2="358" y2="36" stroke="rgba(15,22,32,0.13)"/><line x1="408" y1="260" x2="408" y2="36" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="232.0" x2="408" y2="232.0" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="204.0" x2="408" y2="204.0" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="176.0" x2="408" y2="176.0" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="148.0" x2="408" y2="148.0" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="120.0" x2="408" y2="120.0" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="92.0" x2="408" y2="92.0" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="64.0" x2="408" y2="64.0" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="36.0" x2="408" y2="36.0" stroke="rgba(15,22,32,0.13)"/><line x1="58" y1="260" x2="422" y2="260" stroke="#0f1620" stroke-width="1.8"/><polygon points="430.0,260.0 422.7,263.3 422.7,256.7" fill="#0f1620"/><line x1="58" y1="260" x2="58" y2="22.0" stroke="#0f1620" stroke-width="1.8"/><polygon points="58.0,14.0 61.3,21.3 54.7,21.3" fill="#0f1620"/><text x="58.0" y="278.0" text-anchor="middle" font-size="13" fill="#0f1620">0</text><text x="108.0" y="278.0" text-anchor="middle" font-size="13" fill="#0f1620">1</text><text x="158.0" y="278.0" text-anchor="middle" font-size="13" fill="#0f1620">2</text><text x="208.0" y="278.0" text-anchor="middle" font-size="13" fill="#0f1620">3</text><text x="258.0" y="278.0" text-anchor="middle" font-size="13" fill="#0f1620">4</text><text x="308.0" y="278.0" text-anchor="middle" font-size="13" fill="#0f1620">5</text><text x="358.0" y="278.0" text-anchor="middle" font-size="13" fill="#0f1620">6</text><text x="408.0" y="278.0" text-anchor="middle" font-size="13" fill="#0f1620">7</text><text x="51.0" y="237.0" text-anchor="end" font-size="13" fill="#0f1620">10</text><text x="51.0" y="209.0" text-anchor="end" font-size="13" fill="#0f1620">20</text><text x="51.0" y="181.0" text-anchor="end" font-size="13" fill="#0f1620">30</text><text x="51.0" y="153.0" text-anchor="end" font-size="13" fill="#0f1620">40</text><text x="51.0" y="125.0" text-anchor="end" font-size="13" fill="#0f1620">50</text><text x="51.0" y="97.0" text-anchor="end" font-size="13" fill="#0f1620">60</text><text x="51.0" y="69.0" text-anchor="end" font-size="13" fill="#0f1620">70</text><text x="51.0" y="41.0" text-anchor="end" font-size="13" fill="#0f1620">80</text><text x="430.0" y="250.0" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">d</tspan> (cm)</text><text x="66.0" y="18.0" text-anchor="start" font-size="13" fill="#0f1620">1/<tspan font-style="italic">B</tspan> (1/mT)</text><line x1="58" y1="237.7" x2="408" y2="41.5" stroke="#c8324a" stroke-width="2"/><circle cx="108.0" cy="209.6" r="3.8" fill="#0f1620"/><circle cx="158.0" cy="181.6" r="3.8" fill="#0f1620"/><circle cx="208.0" cy="153.5" r="3.8" fill="#0f1620"/><circle cx="258.0" cy="125.4" r="3.8" fill="#0f1620"/><circle cx="358.0" cy="69.5" r="3.8" fill="#0f1620"/></svg>
+
+Punkterna ligger mycket nära en rät linje, så modellen stämmer. Vi bestämmer linjen genom den första och den sista punkten:
+
+$$ \\text{lutning} = \\frac{68{,}03 - 17{,}99}{6{,}0 - 1{,}0} \\approx 10{,}008\\ \\mathrm{mT^{-1}/cm} $$
+
+$$ \\text{skärning} = 17{,}99 - 10{,}008 \\cdot 1{,}0 \\approx 7{,}98\\ \\mathrm{mT^{-1}} $$
+
+**Strömmen.** Lutningen är $\\dfrac{1}{k \\cdot I}$, så
+
+$$ k \\cdot I = \\frac{1}{10{,}008} \\approx 0{,}09992\\ \\mathrm{mT \\cdot cm} $$
+
+Med $1\\ \\mathrm{mT} = 10^{-3}\\ \\mathrm{T}$ och $1\\ \\mathrm{cm} = 10^{-2}\\ \\mathrm{m}$ blir det
+
+$$ k \\cdot I = 0{,}09992 \\cdot 10^{-3} \\cdot 10^{-2} = 9{,}992 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m} $$
+
+$$ I = \\frac{9{,}992 \\cdot 10^{-7}}{2 \\cdot 10^{-7}} \\approx 4{,}996\\ \\mathrm{A} \\approx 5{,}0\\ \\mathrm{A} $$
+
+**Avståndet.** Skärningen är $\\dfrac{d_0}{k \\cdot I}$ och lutningen $\\dfrac{1}{k \\cdot I}$, så kvoten mellan dem är $d_0$:
+
+$$ d_0 = \\frac{7{,}98}{10{,}008} \\approx 0{,}797\\ \\mathrm{cm} \\approx 0{,}80\\ \\mathrm{cm} $$
+
+Rimlighet: med linjen blir $\\dfrac{1}{B}$ vid $d = 3{,}0\\ \\mathrm{cm}$ lika med $7{,}98 + 10{,}008 \\cdot 3{,}0 \\approx 38{,}0\\ \\mathrm{mT^{-1}}$, vilket stämmer med den uppmätta punkten. Att mätelementet sitter knappt en centimeter in i ett plasthölje är rimligt.
+
+**Svar:** Strömmen är $5{,}0\\ \\mathrm{A}$, och mätelementet sitter $0{,}80\\ \\mathrm{cm}$ bakom givarens framsida.`,
+        },
+        {
+            level: 3,
+            question: `Tre långa raka ledare A, B och C står vinkelrätt mot papperet i hörnen av en liksidig triangel med sidan $s = 5{,}0\\ \\mathrm{cm}$. Alla tre för strömmen $3{,}0\\ \\mathrm{A}$. I A och B går strömmen ut ur papperet och i C in i papperet. Punkten M är triangelns mittpunkt, lika långt från alla tre hörnen.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 30 232 186" width="339" height="272" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Tre ledare i hornen av en liksidig triangel med sidan s. A nere till vanster och B nere till hoger har strom ut ur papperet, C overst har strom in i papperet. M ar triangelns mittpunkt."><line x1="80.0" y1="190.0" x2="240.0" y2="190.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="240.0" y1="190.0" x2="160.0" y2="51.4" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="160.0" y1="51.4" x2="80.0" y2="190.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="80.0" cy="190.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="80.0" cy="190.0" r="3.2" fill="#0f1620"/><circle cx="240.0" cy="190.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="240.0" cy="190.0" r="3.2" fill="#0f1620"/><circle cx="160.0" cy="51.4" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><line x1="153.5" y1="44.9" x2="166.5" y2="57.9" stroke="#0f1620" stroke-width="1.8"/><line x1="153.5" y1="57.9" x2="166.5" y2="44.9" stroke="#0f1620" stroke-width="1.8"/><text x="62.0" y="195.0" text-anchor="end" font-size="13" fill="#0f1620">A</text><text x="258.0" y="195.0" text-anchor="start" font-size="13" fill="#0f1620">B</text><text x="178.0" y="56.4" text-anchor="start" font-size="13" fill="#0f1620">C</text><text x="160.0" y="207.0" text-anchor="middle" font-size="13" fill="#5a6172"><tspan font-style="italic">s</tspan></text><circle cx="160.0" cy="143.8" r="3.6" fill="#c8324a"/><text x="169.0" y="137.8" text-anchor="start" font-size="13" fill="#0f1620">M</text></svg>
+
+a) Bestäm den totala magnetiska flödestäthetens storlek i M. Ange svaret i μT.<br>b) Åt vilket håll pekar fältet i M?`,
+            answer: { value: 42, unit: 'μT' },
+            delsvar: [
+                { del: 'a', value: 42, unit: 'μT' },
+                { del: 'b' },
+            ],
+            solution: `**a)** **Avståndet till hörnen.** Triangelns höjd är $h = \\dfrac{\\sqrt{3}}{2} \\cdot s$, och mittpunkten M ligger två tredjedelar av höjden från varje hörn. Avståndet från M till varje ledare är därför
+
+$$ r = \\frac{2}{3} \\cdot \\frac{\\sqrt{3}}{2} \\cdot s = \\frac{s}{\\sqrt{3}} = \\frac{0{,}050}{\\sqrt{3}} \\approx 0{,}028868\\ \\mathrm{m} $$
+
+Alla tre ledarna har samma ström och samma avstånd till M, så de tre fälten är lika stora:
+
+$$ B_0 = k \\cdot \\frac{I}{r} = 2 \\cdot 10^{-7} \\cdot \\frac{3{,}0}{0{,}028868} \\approx 2{,}0785 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+**Symmetri.** Om strömmen gick ut ur papperet i alla tre ledarna skulle de tre lika stora fälten bilda vinkeln $120^\\circ$ med varandra, och summan skulle bli noll. Fälten från A och B tillsammans är alltså lika stora som, och motriktade mot, det fält som C skulle ge med strömmen ut ur papperet. Men i C går strömmen in i papperet, så C:s fält pekar just åt det hållet, åt samma håll som summan av fälten från A och B.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 30 232 186" width="339" height="272" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Faltet fran var och en av de tre ledarna i M. B_A pekar snett uppat at vanster, B_B snett nedat at vanster och B_C rakt at vanster. Alla tre ar lika stora."><line x1="80.0" y1="190.0" x2="240.0" y2="190.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="240.0" y1="190.0" x2="160.0" y2="51.4" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="160.0" y1="51.4" x2="80.0" y2="190.0" stroke="#9aa0a6" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="80.0" cy="190.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="80.0" cy="190.0" r="3.2" fill="#0f1620"/><circle cx="240.0" cy="190.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="240.0" cy="190.0" r="3.2" fill="#0f1620"/><circle cx="160.0" cy="51.4" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><line x1="153.5" y1="44.9" x2="166.5" y2="57.9" stroke="#0f1620" stroke-width="1.8"/><line x1="153.5" y1="57.9" x2="166.5" y2="44.9" stroke="#0f1620" stroke-width="1.8"/><text x="62.0" y="195.0" text-anchor="end" font-size="13" fill="#0f1620">A</text><text x="258.0" y="195.0" text-anchor="start" font-size="13" fill="#0f1620">B</text><text x="178.0" y="56.4" text-anchor="start" font-size="13" fill="#0f1620">C</text><text x="160.0" y="207.0" text-anchor="middle" font-size="13" fill="#5a6172"><tspan font-style="italic">s</tspan></text><circle cx="160.0" cy="143.8" r="3.6" fill="#c8324a"/><line x1="160.0" y1="143.8" x2="142.5" y2="113.5" stroke="#2563a8" stroke-width="2.4" stroke-linecap="butt"/><polygon points="138.0,105.7 146.1,111.6 139.0,115.7" fill="#2563a8"/><line x1="160.0" y1="143.8" x2="142.5" y2="174.1" stroke="#1f7a4d" stroke-width="2.4" stroke-linecap="butt"/><polygon points="138.0,181.9 139.0,172.0 146.1,176.0" fill="#1f7a4d"/><line x1="160.0" y1="143.8" x2="125.0" y2="143.8" stroke="#b5541c" stroke-width="2.4" stroke-linecap="butt"/><polygon points="116.0,143.8 125.1,139.7 125.1,147.9" fill="#b5541c"/><text x="146.0" y="109.7" text-anchor="start" font-size="13" fill="#2563a8"><tspan font-style="italic">B</tspan><tspan font-size="10" baseline-shift="sub">A</tspan></text><text x="146.0" y="177.9" text-anchor="start" font-size="13" fill="#1f7a4d"><tspan font-style="italic">B</tspan><tspan font-size="10" baseline-shift="sub">B</tspan></text><text x="126.0" y="135.8" text-anchor="middle" font-size="13" fill="#b5541c"><tspan font-style="italic">B</tspan><tspan font-size="10" baseline-shift="sub">C</tspan></text><text x="169.0" y="147.8" text-anchor="start" font-size="13" fill="#0f1620">M</text></svg>
+
+Fälten från A och B ger tillsammans $B_0$, och C ger ytterligare $B_0$ åt samma håll:
+
+$$ B = 2 \\cdot B_0 = 2 \\cdot 2{,}0785 \\cdot 10^{-5} \\approx 4{,}157 \\cdot 10^{-5}\\ \\mathrm{T} \\approx 42\\ \\mathrm{\\mu T} $$
+
+Kontroll med komposanter: $B_\\mathrm{A}$ och $B_\\mathrm{B}$ bildar vardera vinkeln $60^\\circ$ med riktningen åt vänster, och deras lodräta komposanter tar ut varandra. De vågräta komposanterna blir tillsammans $2 \\cdot B_0 \\cdot \\cos 60^\\circ = B_0$, och med $B_\\mathrm{C}$ blir summan $2B_0$.
+
+**Svar:** $42\\ \\mathrm{\\mu T}$
+
+**b)** I C går strömmen in i papperet, så fältet går medurs runt C. M ligger rakt under C, och under en ledare med medurs fält pekar fältet åt vänster. Det totala fältet har samma riktning som C:s fält.
+
+**Svar:** Fältet pekar åt vänster i figuren, parallellt med sidan AB, från B mot A.`,
+        },
+        {
+            level: 3,
+            question: `Två långa raka ledare står parallellt, vinkelrätt mot papperet, på avståndet $10\\ \\mathrm{cm}$ från varandra. I båda ledarna går strömmen ut ur papperet, men strömmarnas storlek är okänd. En grupp elever mäter den magnetiska flödestätheten i två punkter på linjen genom ledarna. I mittpunkten M mellan ledarna är den $24\\ \\mathrm{\\mu T}$ och riktad uppåt i figuren. I punkten P, $5{,}0\\ \\mathrm{cm}$ till vänster om ledare 1, är den $40\\ \\mathrm{\\mu T}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 40 310 102" width="453" height="149" style="display:block;margin:16px auto;max-width:100%;height:auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,system-ui,sans-serif" role="img" aria-label="Punkten P till vanster, sedan ledare 1 med strom ut ur papperet 5,0 cm till hoger om P, mittpunkten M och ledare 2 med strom ut ur papperet 10 cm till hoger om ledare 1."><circle cx="40.0" cy="78.0" r="3.6" fill="#c8324a"/><text x="40.0" y="66.0" text-anchor="middle" font-size="13" fill="#0f1620">P</text><circle cx="200.0" cy="78.0" r="3.6" fill="#c8324a"/><text x="200.0" y="66.0" text-anchor="middle" font-size="13" fill="#0f1620">M</text><circle cx="120.0" cy="78.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="120.0" cy="78.0" r="3.2" fill="#0f1620"/><circle cx="280.0" cy="78.0" r="12" fill="#fff" stroke="#0f1620" stroke-width="1.8"/><circle cx="280.0" cy="78.0" r="3.2" fill="#0f1620"/><text x="120.0" y="56.0" text-anchor="middle" font-size="13" fill="#0f1620">Ledare 1</text><text x="280.0" y="56.0" text-anchor="middle" font-size="13" fill="#0f1620">Ledare 2</text><line x1="40.0" y1="86.0" x2="40.0" y2="121.0" stroke="#5a6172" stroke-width="0.9"/><line x1="120.0" y1="94.0" x2="120.0" y2="121.0" stroke="#5a6172" stroke-width="0.9"/><line x1="280.0" y1="94.0" x2="280.0" y2="121.0" stroke="#5a6172" stroke-width="0.9"/><line x1="47.0" y1="116.0" x2="113.0" y2="116.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="40.0,116.0 46.4,113.1 46.4,118.9" fill="#5a6172"/><polygon points="120.0,116.0 113.6,118.9 113.6,113.1" fill="#5a6172"/><text x="80.0" y="133.0" text-anchor="middle" font-size="13" fill="#5a6172">5,0 cm</text><line x1="127.0" y1="116.0" x2="273.0" y2="116.0" stroke="#5a6172" stroke-width="1.1" stroke-linecap="butt"/><polygon points="120.0,116.0 126.4,113.1 126.4,118.9" fill="#5a6172"/><polygon points="280.0,116.0 273.6,118.9 273.6,113.1" fill="#5a6172"/><text x="200.0" y="133.0" text-anchor="middle" font-size="13" fill="#5a6172">10 cm</text></svg>
+
+a) Vilken av ledarna för den största strömmen? Motivera ditt svar.<br>b) Bestäm strömmen i var och en av ledarna. Ange svaren i A.`,
+            answer: { value: 9.0, unit: 'A' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 9.0, unit: 'A', etikett: 'ledare 1' },
+                { del: 'b', value: 3.0, unit: 'A', etikett: 'ledare 2' },
+            ],
+            solution: `**a)** Båda strömmarna går ut ur papperet, så enligt högerhandsregeln går båda fälten moturs runt sin ledare.
+
+M ligger till höger om ledare 1, och där pekar ett moturs fält **uppåt**. M ligger till vänster om ledare 2, och där pekar ett moturs fält **nedåt**. I M är fälten alltså motriktade, och det uppmätta fältet pekar åt samma håll som det starkaste av dem.
+
+Fältet i M pekar uppåt, så fältet från ledare 1 är starkast där. M ligger lika långt från båda ledarna, och enligt $B = k \\cdot \\dfrac{I}{d}$ betyder det att ledare 1 har den största strömmen.
+
+**Svar:** Ledare 1 för den största strömmen.
+
+**b)** Kalla strömmarna $I_1$ och $I_2$, och låt $k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$.
+
+**Punkten M.** Avståndet till båda ledarna är $0{,}050\\ \\mathrm{m}$. Fälten är motriktade och fältet från ledare 1 är starkast, så det uppmätta fältet är skillnaden:
+
+$$ k \\cdot \\frac{I_1}{0{,}050} - k \\cdot \\frac{I_2}{0{,}050} = 24 \\cdot 10^{-6} $$
+
+Vi multiplicerar båda led med $\\dfrac{0{,}050}{k}$:
+
+$$ I_1 - I_2 = \\frac{24 \\cdot 10^{-6} \\cdot 0{,}050}{2 \\cdot 10^{-7}} = 6{,}0 $$
+
+**Punkten P.** P ligger till vänster om båda ledarna, och där pekar båda de moturs fälten **nedåt**. Fälten samverkar, så det uppmätta fältet är summan. Avstånden är $0{,}050\\ \\mathrm{m}$ till ledare 1 och $0{,}050 + 0{,}10 = 0{,}15\\ \\mathrm{m}$ till ledare 2:
+
+$$ k \\cdot \\frac{I_1}{0{,}050} + k \\cdot \\frac{I_2}{0{,}15} = 40 \\cdot 10^{-6} $$
+
+Vi dividerar båda led med $k$:
+
+$$ \\frac{I_1}{0{,}050} + \\frac{I_2}{0{,}15} = \\frac{40 \\cdot 10^{-6}}{2 \\cdot 10^{-7}} = 200 $$
+
+och multiplicerar båda led med $0{,}15$:
+
+$$ 3 I_1 + I_2 = 30 $$
+
+**Ekvationssystemet.** De två mätningarna ger
+
+$$
+\\begin{cases}
+I_1 - I_2 = 6{,}0 & (1) \\\\
+3 I_1 + I_2 = 30 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ I_1 = I_2 + 6{,}0 \\tag{3} $$
+
+Detta i ekvation (2), $3 I_1 + I_2 = 30$, ger
+
+$$ 3 \\cdot (I_2 + 6{,}0) + I_2 = 30 $$
+
+$$ 4 I_2 + 18 = 30 $$
+
+$$ 4 I_2 = 12 $$
+
+$$ I_2 = 3{,}0\\ \\mathrm{A} $$
+
+Detta i ekvation (3), $I_1 = I_2 + 6{,}0$, ger
+
+$$ I_1 = 3{,}0 + 6{,}0 = 9{,}0\\ \\mathrm{A} $$
+
+Kontroll: i M blir fältet $2 \\cdot 10^{-7} \\cdot \\dfrac{9{,}0 - 3{,}0}{0{,}050} = 2{,}4 \\cdot 10^{-5}\\ \\mathrm{T} = 24\\ \\mathrm{\\mu T}$, och i P blir det $2 \\cdot 10^{-7} \\cdot \\left(\\dfrac{9{,}0}{0{,}050} + \\dfrac{3{,}0}{0{,}15}\\right) = 4{,}0 \\cdot 10^{-5}\\ \\mathrm{T} = 40\\ \\mathrm{\\mu T}$. Båda stämmer med mätningarna, och ledare 1 har den större strömmen som i a).
+
+**Svar:** Ledare 1 för strömmen $9{,}0\\ \\mathrm{A}$ och ledare 2 strömmen $3{,}0\\ \\mathrm{A}$.`,
+        },
     ],
 
     'fy2-3.3': [
@@ -75167,7 +75802,7 @@ $$ B = 4\\pi\\cdot 10^{-7} \\cdot \\frac{500 \\cdot 2{,}0}{0{,}10} = 4\\pi\\cdot
 
 **Svar:** Den magnetiska flödestätheten är ungefär $13\\ \\mathrm{mT}$.
 
-**Generell slutsats:** Inuti en lång rak spole är fältet ungefär homogent — lika stort överallt. Detta är skillnaden mot en lång rak ledare, där fältet avtar som $1/d$ med avståndet.`,
+**Generell slutsats:** Inuti en lång rak spole är fältet ungefär homogent, alltså lika stort överallt. Detta är skillnaden mot en lång rak ledare, där fältet avtar som $1/d$ med avståndet.`,
         },
         {
             level: 1,
@@ -75216,7 +75851,7 @@ $$ I = \\frac{0{,}025 \\cdot 0{,}050}{4\\pi\\cdot 10^{-7} \\cdot 300} = \\frac{1
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En tråd lindas till en spole med $1\\,200$ varv på ett underlag som är $25\\ \\mathrm{cm}$ långt. Spolen ansluts till en strömkälla. Vid vilken ström blir magnetfältet inne i spolen lika starkt som jordens magnetfält vid ekvatorn ($30\\ \\mathrm{\\mu T}$)?`,
             answer: { value: 0.00497, unit: 'A' },
             solution: `Vi använder solenoid-formeln och löser ut strömmen:
@@ -75237,10 +75872,10 @@ $$ I = \\frac{3{,}0\\cdot 10^{-5} \\cdot 0{,}25}{4\\pi\\cdot 10^{-7} \\cdot 1\\,
 
 **Svar:** Strömmen är ungefär $5{,}0\\ \\mathrm{mA}$.
 
-**Generell slutsats:** Med många varv kan en liten ström ge ett anständigt magnetfält. Det är därför spolar (elektromagneter) är vanliga i tekniska sammanhang — man kan styra fältet utan att behöva stora strömmar.`,
+**Generell slutsats:** Med många varv kan en liten ström ge ett anständigt magnetfält. Det är därför spolar (elektromagneter) är vanliga i tekniska sammanhang: man kan styra fältet utan att behöva stora strömmar.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Två likadana spolar (samma längd, samma varvtal) ansluts till strömkällor. Den första har strömmen $2{,}0\\ \\mathrm{A}$ och ger magnetfältet $30\\ \\mathrm{mT}$. Den andra har $5{,}0\\ \\mathrm{A}$. Vilket magnetfält ger den?`,
             answer: { value: 0.075, unit: 'T' },
             solution: `Eftersom spolarna har **samma längd och varvtal**, är magnetfältet proportionellt mot strömmen:
@@ -75264,12 +75899,12 @@ $$ B_2 = 0{,}030 \\cdot \\frac{5{,}0}{2{,}0} = 0{,}075\\ \\mathrm{T} = 75\\ \\ma
 
 **Svar:** Magnetfältet blir $75\\ \\mathrm{mT}$.
 
-**Generell slutsats:** Linjärt samband mellan $B$ och $I$ för en spole gör det till en enkel **proportionalitetsuppgift** — bildning av kvot stryker $\\mu_0$, $n$ och $l$.`,
+**Generell slutsats:** Linjärt samband mellan $B$ och $I$ för en spole gör det till en enkel **proportionalitetsuppgift**. När kvoten bildas stryks $\\mu_0$, $n$ och $l$.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En spole har $n$ varv över längden $l$ och får magnetfältet $B = 50\\ \\mathrm{mT}$. Spolen **stretas ut** så att längden fördubblas (utan att lägga till varv), och strömmen **halveras** samtidigt. Hur stort blir det nya magnetfältet?`,
             answer: { value: 0.0125, unit: 'T' },
             solution: `**Insikten är att tre saker ändras samtidigt: längden $l$ fördubblas, antalet varv $n$ är konstant, och strömmen $I$ halveras.** Använd proportionalitet:
@@ -75296,7 +75931,646 @@ $$ B_2 = \\frac{B_1}{4} = \\frac{50}{4} = 12{,}5\\ \\mathrm{mT} $$
 
 **Svar:** Det nya magnetfältet är $12{,}5\\ \\mathrm{mT}$.
 
-**Generell slutsats:** Klassiskt kvotresonemang — bilda förhållandet innan insättning, så stryks gemensamma okända ($\\mu_0$, $n$). Två faktorer som båda halverar resultatet ger en *fjärdedel*, inte hälften.`,
+**Generell slutsats:** Klassiskt kvotresonemang: bilda förhållandet innan insättning, så stryks gemensamma okända ($\\mu_0$, $n$). Två faktorer som båda halverar resultatet ger en *fjärdedel*, inte hälften.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en spole sedd från sidan. De mörka delarna av varven ligger närmast dig, de ljusa ligger på spolens baksida. Strömmen $I$ går in genom den vänstra ledningen och nedåt längs varje varvs framsida.
+
+<svg viewBox="28 24 330 130" width="448" height="176" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En spole sedd fran sidan. Varvens framsidor ar morka och baksidorna ljusa. Strommen I gar in i vanstra ledningen, nedat langs varje framsida och ut genom hogra ledningen."><line x1="109" y1="128" x2="122" y2="44" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/><line x1="135" y1="128" x2="148" y2="44" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/><line x1="161" y1="128" x2="174" y2="44" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/><line x1="187" y1="128" x2="200" y2="44" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/><line x1="213" y1="128" x2="226" y2="44" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/><line x1="239" y1="128" x2="252" y2="44" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/><line x1="38" y1="44" x2="96" y2="44" stroke="#c87f3a" stroke-width="3.2" stroke-linecap="round"/><line x1="265" y1="128" x2="327" y2="128" stroke="#c87f3a" stroke-width="3.2" stroke-linecap="round"/><line x1="96" y1="44" x2="109" y2="128" stroke="#c87f3a" stroke-width="4.6" stroke-linecap="round"/><line x1="96" y1="44" x2="109" y2="128" stroke="#8a5220" stroke-width="1" stroke-opacity="0.5"/><line x1="122" y1="44" x2="135" y2="128" stroke="#c87f3a" stroke-width="4.6" stroke-linecap="round"/><line x1="122" y1="44" x2="135" y2="128" stroke="#8a5220" stroke-width="1" stroke-opacity="0.5"/><line x1="148" y1="44" x2="161" y2="128" stroke="#c87f3a" stroke-width="4.6" stroke-linecap="round"/><line x1="148" y1="44" x2="161" y2="128" stroke="#8a5220" stroke-width="1" stroke-opacity="0.5"/><line x1="174" y1="44" x2="187" y2="128" stroke="#c87f3a" stroke-width="4.6" stroke-linecap="round"/><line x1="174" y1="44" x2="187" y2="128" stroke="#8a5220" stroke-width="1" stroke-opacity="0.5"/><line x1="200" y1="44" x2="213" y2="128" stroke="#c87f3a" stroke-width="4.6" stroke-linecap="round"/><line x1="200" y1="44" x2="213" y2="128" stroke="#8a5220" stroke-width="1" stroke-opacity="0.5"/><line x1="226" y1="44" x2="239" y2="128" stroke="#c87f3a" stroke-width="4.6" stroke-linecap="round"/><line x1="226" y1="44" x2="239" y2="128" stroke="#8a5220" stroke-width="1" stroke-opacity="0.5"/><line x1="252" y1="44" x2="265" y2="128" stroke="#c87f3a" stroke-width="4.6" stroke-linecap="round"/><line x1="252" y1="44" x2="265" y2="128" stroke="#8a5220" stroke-width="1" stroke-opacity="0.5"/><polygon points="129.4,91.9 122.3,81.9 133.2,80.2" fill="#2f6fb0"/><polygon points="181.4,91.9 174.3,81.9 185.2,80.2" fill="#2f6fb0"/><polygon points="233.4,91.9 226.3,81.9 237.2,80.2" fill="#2f6fb0"/><polygon points="72,44 62,49 62,39" fill="#2f6fb0"/><polygon points="309,128 299,133 299,123" fill="#2f6fb0"/><text x="62" y="34" font-size="14" fill="#0f1620" text-anchor="middle" font-style="italic">I</text><text x="301" y="150" font-size="14" fill="#0f1620" text-anchor="middle" font-style="italic">I</text></svg>
+
+Åt vilket håll pekar magnetfältet inne i spolen?`,
+            choices: [
+                `Åt vänster`,
+                `Åt höger`,
+                `Uppåt`,
+                `Nedåt`,
+            ],
+            correct: 1,
+            solution: `Vi använder tumregeln för spolen: **fingrarna** på högerhanden följer strömmens riktning runt spolen, och **tummen** pekar då i magnetfältets riktning inne i spolen.
+
+Lägg högerhanden så att fingrarna går nedåt över spolens framsida (mot dig) och vidare uppåt på baksidan, precis som strömmen. Då pekar tummen åt höger, längs spolens axel.
+
+Fältet är riktat längs axeln, aldrig uppåt eller nedåt i spolen. Det är bara riktningen längs axeln som ska avgöras.
+
+**Svar:** Alternativ B, åt höger.`,
+        },
+        {
+            level: 1,
+            question: `En spole med $1\\,800$ varv ska ge den magnetiska flödestätheten $4{,}5\\ \\mathrm{mT}$ inne i sig när strömmen är $0{,}60\\ \\mathrm{A}$. Hur lång ska spolen vara? Svara i meter.`,
+            answer: { value: 0.30, unit: 'm', tol: 0.02 },
+            solution: `Vi löser ut spolens längd $l$ ur formeln för den magnetiska flödestätheten i en lång spole:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} \\quad\\Leftrightarrow\\quad l = \\frac{\\mu_0 \\cdot n \\cdot I}{B} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 1\\,800 \\\\
+I = 0{,}60\\ \\mathrm{A} \\\\
+B = 4{,}5\\ \\mathrm{mT} = 4{,}5 \\cdot 10^{-3}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ l = \\frac{4\\pi \\cdot 10^{-7} \\cdot 1\\,800 \\cdot 0{,}60}{4{,}5 \\cdot 10^{-3}} = 0{,}3016\\ldots\\ \\mathrm{m} \\approx 0{,}30\\ \\mathrm{m} $$
+
+**Svar:** Spolen ska vara $0{,}30\\ \\mathrm{m}$ lång.`,
+        },
+        {
+            level: 1,
+            question: `En lång spole är lindad med $15$ varv per centimeter. Strömmen genom spolen är $2{,}5\\ \\mathrm{A}$. Beräkna den magnetiska flödestätheten inne i spolen. Svara i mT.`,
+            answer: { value: 4.7, unit: 'mT', tol: 0.02 },
+            solution: `I formeln står kvoten $\\dfrac{n}{l}$, alltså antalet varv per meter. Här är den given per centimeter, så vi räknar först om den:
+
+$$ \\frac{n}{l} = \\frac{15}{0{,}01\\ \\mathrm{m}} = 1\\,500\\ \\text{varv per meter} $$
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} = \\mu_0 \\cdot \\frac{n}{l} \\cdot I $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+\\dfrac{n}{l} = 1\\,500\\ \\mathrm{m^{-1}} \\\\
+I = 2{,}5\\ \\mathrm{A}
+\\end{array} \\right]
+$$
+
+$$ B = 4\\pi \\cdot 10^{-7} \\cdot 1\\,500 \\cdot 2{,}5 = 4{,}712\\ldots \\cdot 10^{-3}\\ \\mathrm{T} \\approx 4{,}7\\ \\mathrm{mT} $$
+
+Spolens längd behövs alltså inte: det är varvtätheten som avgör fältet.
+
+**Svar:** Den magnetiska flödestätheten är $4{,}7\\ \\mathrm{mT}$.`,
+        },
+        {
+            level: 1,
+            question: `En strömslinga ligger i papperets plan. Strömmen $I$ går medurs runt slingan sett från ditt håll.
+
+<svg viewBox="40 22 140 178" width="190" height="242" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkular stromslinga i papperets plan. Strommen I gar medurs runt slingan, in genom vanstra ledningen och ut genom hogra."><path d="M 99.9 149.1 A 58 58 0 1 1 120.1 149.1" fill="none" stroke="#c87f3a" stroke-width="4.6" stroke-linecap="round"/><line x1="99.9" y1="149.1" x2="99.9" y2="194" stroke="#c87f3a" stroke-width="3.2" stroke-linecap="round"/><line x1="120.1" y1="149.1" x2="120.1" y2="194" stroke="#c87f3a" stroke-width="3.2" stroke-linecap="round"/><polygon points="52,86 58,98 46,98" fill="#2f6fb0"/><polygon points="116,34 104,40 104,28" fill="#2f6fb0"/><polygon points="168,98 162,86 174,86" fill="#2f6fb0"/><polygon points="99.9,174 104.9,184 94.9,184" fill="#2f6fb0"/><polygon points="120.1,184 115.1,174 125.1,174" fill="#2f6fb0"/><text x="89.9" y="180" font-size="14" fill="#0f1620" text-anchor="end" font-style="italic">I</text><text x="130.1" y="180" font-size="14" fill="#0f1620" text-anchor="start" font-style="italic">I</text></svg>
+
+a) Pekar magnetfältet i slingans mitt mot dig eller bort från dig?<br>b) Vilken sida av slingan fungerar som nordända: sidan som är vänd mot dig eller sidan som är vänd bort från dig?`,
+            solution: `**a)** Slingan är en spole med ett enda varv, så tumregeln för spolen gäller. Låt fingrarna på högerhanden följa strömmen medurs runt slingan. Tummen pekar då in i papperet, bort från dig.
+
+**Svar:** Bort från dig, in i papperet.
+
+**b)** Utanför en magnet går fältlinjerna från nordändan till sydändan, och inuti magneten går de tillbaka från sydändan till nordändan. Fältet i slingans mitt kommer alltså ut ur slingan på nordändans sida. Fältet pekar bort från dig, så det kommer ut på baksidan.
+
+**Svar:** Sidan som är vänd bort från dig är nordända (sidan mot dig är sydända).`,
+        },
+        {
+            level: 2,
+            question: `Alva lindar $40\\ \\mathrm{m}$ tunn koppartråd i ett enda lager runt ett papprör med diametern $2{,}0\\ \\mathrm{cm}$. Den färdiga spolen blir $20\\ \\mathrm{cm}$ lång. Hon kopplar spolen till en strömkälla som ger strömmen $1{,}2\\ \\mathrm{A}$. Hur stor blir den magnetiska flödestätheten inne i spolen? Bortse från trådens tjocklek. Svara i mT.`,
+            answer: { value: 4.8, unit: 'mT', tol: 0.02 },
+            solution: `Först behöver vi antalet varv $n$. Ett varv är lika långt som rörets omkrets, $\\pi \\cdot d$:
+
+$$ n = \\frac{\\text{trådens längd}}{\\pi \\cdot d} = \\frac{40}{\\pi \\cdot 0{,}020} = 636{,}6\\ldots $$
+
+Sedan använder vi formeln för den magnetiska flödestätheten i en lång spole:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 636{,}6\\ldots \\\\
+I = 1{,}2\\ \\mathrm{A} \\\\
+l = 20\\ \\mathrm{cm} = 0{,}20\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 4\\pi \\cdot 10^{-7} \\cdot \\frac{636{,}6 \\cdot 1{,}2}{0{,}20} = 4{,}80 \\cdot 10^{-3}\\ \\mathrm{T} \\approx 4{,}8\\ \\mathrm{mT} $$
+
+Rimlighet: drygt 600 varv och en ström på drygt en ampere ger några millitesla, samma storleksordning som i genomgångens exempel.
+
+**Svar:** Den magnetiska flödestätheten blir $4{,}8\\ \\mathrm{mT}$.`,
+        },
+        {
+            level: 2,
+            question: `En grupp mäter den magnetiska flödestätheten $B$ inne i en spole för olika strömmar $I$. Spolen är $15\\ \\mathrm{cm}$ lång. Resultatet visas i diagrammet.
+${makeDiagram({
+    xMin: 0, xMax: 5, yMin: 0, yMax: 40,
+    xTicks: [0, 1, 2, 3, 4, 5],
+    yTicks: [0, 5, 10, 15, 20, 25, 30, 35, 40],
+    xLabel: '<tspan font-style="italic">I</tspan> (A)',
+    yLabel: '<tspan font-style="italic">B</tspan> (mT)',
+    paths: [{ points: [[0, 0], [5, 37.5]] }],
+})}
+Bestäm antalet varv i spolen.`,
+            answer: { value: 900, unit: 'varv', tol: 0.03 },
+            solution: `Grafen är en rät linje genom origo, alltså är $B$ proportionell mot $I$, precis som formeln säger:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} $$
+
+Vi läser av en punkt där linjen går genom ett rutnätshörn: $I = 4{,}0\\ \\mathrm{A}$ ger $B = 30\\ \\mathrm{mT}$. Sedan löser vi ut $n$:
+
+$$ n = \\frac{B \\cdot l}{\\mu_0 \\cdot I} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 30\\ \\mathrm{mT} = 0{,}030\\ \\mathrm{T} \\\\
+l = 15\\ \\mathrm{cm} = 0{,}15\\ \\mathrm{m} \\\\
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I = 4{,}0\\ \\mathrm{A}
+\\end{array} \\right]
+$$
+
+$$ n = \\frac{0{,}030 \\cdot 0{,}15}{4\\pi \\cdot 10^{-7} \\cdot 4{,}0} = 895{,}2\\ldots \\approx 900 $$
+
+Avläsningen ger två värdesiffror, så antalet varv kan bara anges med två värdesiffror.
+
+**Svar:** Spolen har ungefär $900$ varv.`,
+        },
+        {
+            level: 2,
+            question: `Tre långa spolar har följande data.
+
+| Spole | Antal varv | Längd | Ström |
+|---|---|---|---|
+| A | $400$ | $10\\ \\mathrm{cm}$ | $1{,}5\\ \\mathrm{A}$ |
+| B | $900$ | $40\\ \\mathrm{cm}$ | $2{,}0\\ \\mathrm{A}$ |
+| C | $250$ | $5{,}0\\ \\mathrm{cm}$ | $1{,}0\\ \\mathrm{A}$ |
+
+Hur rangordnas spolarna efter den magnetiska flödestätheten inne i dem, från starkast till svagast?`,
+            choices: [
+                `A, B, C`,
+                `C, A, B`,
+                `A, C, B`,
+                `B, A, C`,
+            ],
+            correct: 2,
+            solution: `I formeln $B = \\mu_0 \\cdot \\dfrac{n \\cdot I}{l}$ är $\\mu_0$ samma för alla spolar. Det räcker därför att jämföra $\\dfrac{n \\cdot I}{l}$:
+
+$$ \\text{A:}\\quad \\frac{400 \\cdot 1{,}5}{0{,}10} = 6\\,000\\ \\mathrm{A/m} $$
+
+$$ \\text{B:}\\quad \\frac{900 \\cdot 2{,}0}{0{,}40} = 4\\,500\\ \\mathrm{A/m} $$
+
+$$ \\text{C:}\\quad \\frac{250 \\cdot 1{,}0}{0{,}050} = 5\\,000\\ \\mathrm{A/m} $$
+
+Spole B har flest varv och störst ström, men varven är utspridda på en lång sträcka, så den ger det svagaste fältet.
+
+**Svar:** Alternativ C, ordningen A, C, B.`,
+        },
+        {
+            level: 2,
+            question: `En spole med $500$ varv och längden $20\\ \\mathrm{cm}$ har strömmen $0{,}40\\ \\mathrm{A}$. Hur stor ström måste gå i en lång rak ledare för att magnetfältet $1{,}0\\ \\mathrm{cm}$ från ledaren ska bli lika starkt som fältet inne i spolen? Räkna med $k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$ för den raka ledaren.`,
+            answer: { value: 63, unit: 'A', tol: 0.02 },
+            solution: `Först beräknar vi fältet inne i spolen:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I_\\mathrm{s}}{l} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 500 \\\\
+I_\\mathrm{s} = 0{,}40\\ \\mathrm{A} \\\\
+l = 0{,}20\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 4\\pi \\cdot 10^{-7} \\cdot \\frac{500 \\cdot 0{,}40}{0{,}20} = 1{,}2566\\ldots \\cdot 10^{-3}\\ \\mathrm{T} $$
+
+Den raka ledaren ska ge samma fält på avståndet $d = 0{,}010\\ \\mathrm{m}$. Vi löser ut strömmen ur formeln för en lång rak ledare:
+
+$$ B = k \\cdot \\frac{I}{d} \\quad\\Leftrightarrow\\quad I = \\frac{B \\cdot d}{k} $$
+
+$$ I = \\frac{1{,}2566 \\cdot 10^{-3} \\cdot 0{,}010}{2 \\cdot 10^{-7}} = 62{,}83\\ldots\\ \\mathrm{A} \\approx 63\\ \\mathrm{A} $$
+
+Den raka ledaren behöver alltså en ström som är mer än hundra gånger större. Det visar varför man lindar spolar när man vill ha ett starkt fält: bidragen från alla varv samverkar.
+
+**Svar:** Strömmen i den raka ledaren måste vara ungefär $63\\ \\mathrm{A}$.`,
+        },
+        {
+            level: 2,
+            question: `En spole har $1\\,500$ varv och är $25\\ \\mathrm{cm}$ lång. Spolens tråd har resistansen $12\\ \\Omega$. Spolen kopplas till ett batteri med spänningen $9{,}0\\ \\mathrm{V}$. Hur stor blir den magnetiska flödestätheten inne i spolen? Bortse från batteriets inre resistans. Svara i mT.`,
+            answer: { value: 5.7, unit: 'mT', tol: 0.02 },
+            solution: `Strömmen är inte given, men den följer av Ohms lag:
+
+$$ I = \\frac{U}{R} = \\frac{9{,}0}{12} = 0{,}75\\ \\mathrm{A} $$
+
+Sedan beräknar vi fältet inne i spolen:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 1\\,500 \\\\
+I = 0{,}75\\ \\mathrm{A} \\\\
+l = 25\\ \\mathrm{cm} = 0{,}25\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 4\\pi \\cdot 10^{-7} \\cdot \\frac{1\\,500 \\cdot 0{,}75}{0{,}25} = 5{,}654\\ldots \\cdot 10^{-3}\\ \\mathrm{T} \\approx 5{,}7\\ \\mathrm{mT} $$
+
+**Svar:** Den magnetiska flödestätheten blir $5{,}7\\ \\mathrm{mT}$.`,
+        },
+        {
+            level: 2,
+            question: `Johan ska bygga en spole som ger den magnetiska flödestätheten $20\\ \\mathrm{mT}$ inne i sig. Labbaggregatet ger högst strömmen $2{,}5\\ \\mathrm{A}$, och han har tråd till $800$ varv. Spolen får vara högst $15\\ \\mathrm{cm}$ lång för att få plats i uppställningen.<br>a) Räcker det om han lindar de $800$ varven över hela längden $15\\ \\mathrm{cm}$? Motivera med en beräkning.<br>b) Johan lindar i stället de $800$ varven tätare, så att spolen blir kortare. Hur lång får spolen högst vara för att ge $20\\ \\mathrm{mT}$ med aggregatets största ström? Svara i cm.`,
+            delsvar: [
+                { del: 'a', value: 17, unit: 'mT', tol: 0.03 },
+                { del: 'b', value: 12.3, unit: 'cm', tol: 0.03 },
+            ],
+            answer: { value: 12.3, unit: 'cm', tol: 0.03 },
+            solution: `**a)** Den största flödestäthet spolen kan ge får vi med den största strömmen:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 800 \\\\
+I = 2{,}5\\ \\mathrm{A} \\\\
+l = 15\\ \\mathrm{cm} = 0{,}15\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 4\\pi \\cdot 10^{-7} \\cdot \\frac{800 \\cdot 2{,}5}{0{,}15} = 1{,}675\\ldots \\cdot 10^{-2}\\ \\mathrm{T} \\approx 17\\ \\mathrm{mT} $$
+
+Det är mindre än de $20\\ \\mathrm{mT}$ som behövs.
+
+**Svar:** Nej, spolen ger högst $17\\ \\mathrm{mT}$.
+
+**b)** Med samma antal varv och samma ström blir fältet starkare ju kortare spolen är, eftersom varvtätheten $\\dfrac{n}{l}$ ökar. Vi löser ut den längd som ger precis $20\\ \\mathrm{mT}$:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} \\quad\\Leftrightarrow\\quad l = \\frac{\\mu_0 \\cdot n \\cdot I}{B} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 800 \\\\
+I = 2{,}5\\ \\mathrm{A} \\\\
+B = 20\\ \\mathrm{mT} = 0{,}020\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ l = \\frac{4\\pi \\cdot 10^{-7} \\cdot 800 \\cdot 2{,}5}{0{,}020} = 0{,}1256\\ldots\\ \\mathrm{m} = 12{,}56\\ldots\\ \\mathrm{cm} $$
+
+En längre spole ger ett svagare fält, så detta är den största tillåtna längden. Värdet avrundas därför nedåt, till $12\\ \\mathrm{cm}$. En spole som är $13\\ \\mathrm{cm}$ lång skulle ge lite mindre än $20\\ \\mathrm{mT}$.
+
+Rimlighet: fältet är omvänt proportionellt mot längden. Fältet ska öka med faktorn $\\dfrac{20}{16{,}75} \\approx 1{,}19$, så längden ska minska med samma faktor: $\\dfrac{15}{1{,}19} \\approx 12{,}6\\ \\mathrm{cm}$.
+
+**Svar:** Spolen får vara högst $12\\ \\mathrm{cm}$ lång.`,
+        },
+        {
+            level: 3,
+            question: `En spole lindas av isolerad tråd med diametern $\\delta$. Varven ligger tätt intill varandra i ett enda lager, och spolen är lång jämfört med sin diameter.<br>a) Visa att den magnetiska flödestätheten inne i spolen kan skrivas $B = \\mu_0 \\cdot \\dfrac{I}{\\delta}$, oberoende av hur många varv spolen har.<br>b) Tråden har diametern $0{,}50\\ \\mathrm{mm}$ och strömmen är $2{,}0\\ \\mathrm{A}$. Beräkna den magnetiska flödestätheten.<br>c) Samma tråd lindas i stället i tre lager ovanpå varandra på samma rör. Vilken ström ger då fältet $12\\ \\mathrm{mT}$?`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 5.0, unit: 'mT', tol: 0.02 },
+                { del: 'c', value: 1.6, unit: 'A', tol: 0.03 },
+            ],
+            answer: { value: 1.6, unit: 'A', tol: 0.03 },
+            solution: `**a)** När varven ligger tätt intill varandra tar varje varv upp en bit av spolens längd som är lika stor som trådens diameter. Med $n$ varv blir spolens längd
+
+$$ l = n \\cdot \\delta \\quad\\Leftrightarrow\\quad \\frac{n}{l} = \\frac{1}{\\delta} $$
+
+Detta sätts in i formeln för den magnetiska flödestätheten i en lång spole, $B = \\mu_0 \\cdot \\dfrac{n \\cdot I}{l}$:
+
+$$ B = \\mu_0 \\cdot \\frac{n}{l} \\cdot I = \\mu_0 \\cdot \\frac{I}{\\delta} $$
+
+Antalet varv har försvunnit ur uttrycket. Fler varv gör spolen längre i samma takt, så varvtätheten och därmed fältet är densamma.
+
+**Svar:** $B = \\mu_0 \\cdot \\dfrac{I}{\\delta}$, som visat ovan.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I = 2{,}0\\ \\mathrm{A} \\\\
+\\delta = 0{,}50\\ \\mathrm{mm} = 5{,}0 \\cdot 10^{-4}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 4\\pi \\cdot 10^{-7} \\cdot \\frac{2{,}0}{5{,}0 \\cdot 10^{-4}} = 5{,}026\\ldots \\cdot 10^{-3}\\ \\mathrm{T} \\approx 5{,}0\\ \\mathrm{mT} $$
+
+**Svar:** Den magnetiska flödestätheten är $5{,}0\\ \\mathrm{mT}$.
+
+**c)** Med tre lager ligger det tre varv på varje längd $\\delta$ av spolen, så varvtätheten blir tre gånger så stor:
+
+$$ \\frac{n}{l} = \\frac{3}{\\delta} \\quad\\Rightarrow\\quad B = \\mu_0 \\cdot \\frac{3 \\cdot I}{\\delta} \\quad\\Leftrightarrow\\quad I = \\frac{B \\cdot \\delta}{3 \\cdot \\mu_0} $$
+
+Vi antar att spolen fortfarande är lång jämfört med sin diameter, så att formeln för en lång spole gäller även för de yttre lagren.
+
+$$
+\\left[ \\begin{array}{l}
+B = 12\\ \\mathrm{mT} = 0{,}012\\ \\mathrm{T} \\\\
+\\delta = 5{,}0 \\cdot 10^{-4}\\ \\mathrm{m} \\\\
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{0{,}012 \\cdot 5{,}0 \\cdot 10^{-4}}{3 \\cdot 4\\pi \\cdot 10^{-7}} = 1{,}591\\ldots\\ \\mathrm{A} \\approx 1{,}6\\ \\mathrm{A} $$
+
+Rimlighet: ett lager och $2{,}0\\ \\mathrm{A}$ gav $5{,}0\\ \\mathrm{mT}$. Tre lager ger tre gånger så mycket per ampere, alltså ungefär $7{,}5\\ \\mathrm{mT}$ per ampere, och $12\\ \\mathrm{mT}$ kräver då drygt $1{,}5\\ \\mathrm{A}$.
+
+**Svar:** Strömmen ska vara $1{,}6\\ \\mathrm{A}$.`,
+        },
+        {
+            level: 3,
+            question: `En lång spole ligger på ett bord med axeln i öst–västlig riktning. Mitt inne i spolen står en kompass. Utan ström pekar kompassnålen mot norr. När strömmen slås på vrids nålen vinkeln $\\alpha = 35^\\circ$ österut, som figuren visar.
+
+<svg viewBox="50 44 330 132" width="448" height="179" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En spole ovanifran med axeln i ost-vastlig riktning. Inuti spolen ligger en kompass. Kompassnalens nordanda pekar vinkeln alfa ost om norr. En pil till hoger visar norr."><rect x="60" y="50" width="240" height="100" fill="#e9dfcc" fill-opacity="0.45" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="66" y1="50" x2="72" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="78" y1="50" x2="84" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="90" y1="50" x2="96" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="102" y1="50" x2="108" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="114" y1="50" x2="120" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="126" y1="50" x2="132" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="138" y1="50" x2="144" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="150" y1="50" x2="156" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="162" y1="50" x2="168" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="174" y1="50" x2="180" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="186" y1="50" x2="192" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="198" y1="50" x2="204" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="210" y1="50" x2="216" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="222" y1="50" x2="228" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="234" y1="50" x2="240" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="246" y1="50" x2="252" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="258" y1="50" x2="264" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="270" y1="50" x2="276" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="282" y1="50" x2="288" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="294" y1="50" x2="300" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round"/><line x1="300" y1="52" x2="334" y2="52" stroke="#c87f3a" stroke-width="2.6" stroke-linecap="round"/><line x1="298" y1="150" x2="334" y2="150" stroke="#c87f3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="180" cy="100" r="40" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.8"/><line x1="180" y1="136" x2="180" y2="64" stroke="#0f1620" stroke-width="1.2" stroke-dasharray="4 3"/><polygon points="198.4,73.8 184.1,102.9 175.9,97.1" fill="#c0392b"/><polygon points="161.6,126.2 184.1,102.9 175.9,97.1" fill="#ffffff" stroke="#0f1620" stroke-width="1.2" stroke-linejoin="round"/><circle cx="180" cy="100" r="2.4" fill="#0f1620"/><path d="M 180 80 A 20 20 0 0 1 191.5 83.6" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="189" y="75.4" font-size="13" fill="#0f1620" text-anchor="middle" font-style="italic">α</text><line x1="352" y1="128" x2="352" y2="82" stroke="#0f1620" stroke-width="2" stroke-linecap="butt"/><polygon points="352,72 357.5,83 346.5,83" fill="#0f1620"/><text x="352" y="64" font-size="14" fill="#0f1620" text-anchor="middle">Norr</text><text x="64" y="170" font-size="13" fill="#0f1620" text-anchor="start">Väst</text><text x="296" y="170" font-size="13" fill="#0f1620" text-anchor="end">Öst</text><text x="340" y="155" font-size="14" fill="#0f1620" text-anchor="start" font-style="italic">I</text></svg>
+
+Spolen har $150$ varv och är $30\\ \\mathrm{cm}$ lång. Jordmagnetiska fältets vågräta komposant på platsen är $17\\ \\mathrm{\\mu T}$ och riktad mot norr. Bestäm strömmen genom spolen. Svara i mA.`,
+            answer: { value: 19, unit: 'mA', tol: 0.03 },
+            solution: `Kompassnålen ställer in sig i det **sammanlagda** vågräta fältets riktning. Två fält verkar på nålen:
+
+- jordfältets vågräta komposant $B_\\mathrm{j} = 17\\ \\mathrm{\\mu T}$, riktad mot norr,
+- spolens fält $B_\\mathrm{s}$, riktat längs spolens axel, alltså österut.
+
+De två fälten är vinkelräta mot varandra, så de bildar kateterna i en rätvinklig triangel där det sammanlagda fältet är hypotenusan. Vinkeln $\\alpha$ ligger mellan norrriktningen och hypotenusan. Då är $B_\\mathrm{s}$ motstående katet och $B_\\mathrm{j}$ närliggande katet:
+
+$$ \\tan \\alpha = \\frac{B_\\mathrm{s}}{B_\\mathrm{j}} \\quad\\Leftrightarrow\\quad B_\\mathrm{s} = B_\\mathrm{j} \\cdot \\tan \\alpha $$
+
+$$ B_\\mathrm{s} = 17 \\cdot 10^{-6} \\cdot \\tan 35^\\circ = 1{,}190\\ldots \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+Spolens fält ger strömmen:
+
+$$ B_\\mathrm{s} = \\mu_0 \\cdot \\frac{n \\cdot I}{l} \\quad\\Leftrightarrow\\quad I = \\frac{B_\\mathrm{s} \\cdot l}{\\mu_0 \\cdot n} $$
+
+$$
+\\left[ \\begin{array}{l}
+B_\\mathrm{s} = 1{,}190\\ldots \\cdot 10^{-5}\\ \\mathrm{T} \\\\
+l = 30\\ \\mathrm{cm} = 0{,}30\\ \\mathrm{m} \\\\
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 150
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{1{,}190 \\cdot 10^{-5} \\cdot 0{,}30}{4\\pi \\cdot 10^{-7} \\cdot 150} = 0{,}01894\\ldots\\ \\mathrm{A} \\approx 19\\ \\mathrm{mA} $$
+
+Rimlighet: spolens fält är mindre än jordfältet ($12\\ \\mathrm{\\mu T}$ mot $17\\ \\mathrm{\\mu T}$), och det stämmer med att nålen vrids mindre än $45^\\circ$.
+
+**Svar:** Strömmen är $19\\ \\mathrm{mA}$.`,
+        },
+        {
+            level: 3,
+            question: `En grupp mäter den magnetiska flödestätheten $B$ mitt inne i en $20\\ \\mathrm{cm}$ lång spole med en magnetfältsmätare som hålls längs spolens axel. Spolen står upprätt på bordet, med axeln lodrät. Spolens antal varv är okänt.
+
+| $I$ (A) | $0$ | $0{,}50$ | $1{,}00$ | $1{,}50$ | $2{,}00$ | $2{,}50$ |
+|---|---|---|---|---|---|---|
+| $B$ (mT) | $0{,}04$ | $1{,}92$ | $3{,}82$ | $5{,}69$ | $7{,}57$ | $9{,}47$ |
+
+a) Bestäm antalet varv i spolen ur mätningarna.<br>b) Mätaren visar inte noll när strömmen är noll. Ge en trolig förklaring och ange hur stort detta bidrag är. Påverkar det svaret i a)?`,
+            delsvar: [
+                { del: 'a', value: 600, unit: 'varv', tol: 0.03 },
+                { del: 'b', value: 40, unit: 'µT', tol: 0.3 },
+            ],
+            answer: { value: 600, unit: 'varv', tol: 0.03 },
+            solution: `**a)** Enligt formeln för en lång spole är spolens eget fält proportionellt mot strömmen:
+
+$$ B = \\mu_0 \\cdot \\frac{n}{l} \\cdot I $$
+
+Om vi ritar $B$ mot $I$ ska punkterna därför ligga på en rät linje med lutningen $\\mu_0 \\cdot \\dfrac{n}{l}$. Punkterna ligger mycket nära en rät linje, men den går inte genom origo. Därför ska vi använda **lutningen**, inte en enstaka kvot $\\dfrac{B}{I}$.
+
+En linje som anpassas till punkterna går ungefär genom $(0;\\ 0{,}04\\ \\mathrm{mT})$ och $(2{,}50\\ \\mathrm{A};\\ 9{,}46\\ \\mathrm{mT})$:
+
+$$ \\text{lutning} = \\frac{9{,}46 - 0{,}04}{2{,}50 - 0} = 3{,}768\\ \\mathrm{mT/A} = 3{,}768 \\cdot 10^{-3}\\ \\mathrm{T/A} $$
+
+Lutningen är lika med $\\mu_0 \\cdot \\dfrac{n}{l}$, så
+
+$$ n = \\frac{\\text{lutning} \\cdot l}{\\mu_0} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\text{lutning} = 3{,}768 \\cdot 10^{-3}\\ \\mathrm{T/A} \\\\
+l = 20\\ \\mathrm{cm} = 0{,}20\\ \\mathrm{m} \\\\
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ n = \\frac{3{,}768 \\cdot 10^{-3} \\cdot 0{,}20}{4\\pi \\cdot 10^{-7}} = 599{,}7\\ldots \\approx 600 $$
+
+**Svar:** Spolen har ungefär $600$ varv.
+
+**b)** Utan ström finns inget fält från spolen, men mätaren känner ändå av ett fält på $0{,}04\\ \\mathrm{mT}$. Det är troligen jordmagnetiska fältets komposant längs spolens axel. Axeln är lodrät, och jordfältets lodräta komposant är i Sverige ungefär $50\\ \\mathrm{\\mu T}$, alltså samma storleksordning. Dessutom kan det finnas ett litet bidrag från järnföremål i rummet eller mätarens nollpunkt. Detta fält finns kvar oförändrat vid alla strömmar och lägger sig ovanpå spolens fält:
+
+$$ B_\\text{mätt} = B_0 + \\mu_0 \\cdot \\frac{n}{l} \\cdot I $$
+
+Bidraget $B_0 = 0{,}04\\ \\mathrm{mT} = 40\\ \\mathrm{\\mu T}$ flyttar bara linjen uppåt och ändrar inte lutningen. Eftersom vi bestämde $n$ ur lutningen påverkas svaret i a) inte. Hade vi i stället räknat med en enda punkt, till exempel $\\dfrac{1{,}92}{0{,}50}$, hade bidraget gett ett för stort antal varv.
+
+**Svar:** Troligen jordmagnetiska fältets lodräta komposant, ungefär $40\\ \\mathrm{\\mu T}$. Det påverkar inte svaret i a), eftersom det bara flyttar linjen och inte ändrar lutningen.`,
+        },
+        {
+            level: 3,
+            question: `En kort spole skjuts in mitt i en längre spole så att de har gemensam axel. Den yttre spolen har $800$ varv på längden $40\\ \\mathrm{cm}$ och strömmen $1{,}5\\ \\mathrm{A}$. Den inre spolen har $300$ varv på längden $30\\ \\mathrm{cm}$, och dess ström går åt motsatt håll runt axeln. Båda spolarna kan räknas som långa, och fältet utanför en lång spole kan försummas.<br>a) Hur stor ska strömmen i den inre spolen vara för att magnetfältet mitt inne i den inre spolen ska bli noll?<br>b) Hur stor är då den magnetiska flödestätheten i mellanrummet mellan spolarna, alltså inne i den yttre spolen men utanför den inre? Svara i mT.`,
+            delsvar: [
+                { del: 'a', value: 3.0, unit: 'A', tol: 0.02 },
+                { del: 'b', value: 3.8, unit: 'mT', tol: 0.02 },
+            ],
+            answer: { value: 3.8, unit: 'mT', tol: 0.02 },
+            solution: `**a)** Inne i den inre spolen verkar båda spolarnas fält. Båda är homogena och riktade längs axeln, men eftersom strömmarna går åt motsatta håll runt axeln pekar fälten åt motsatta håll (tumregeln för spolen). Det sammanlagda fältet är därför skillnaden mellan fälten:
+
+$$ B = \\mu_0 \\cdot \\frac{n_\\mathrm{yttre} \\cdot I_\\mathrm{yttre}}{l_\\mathrm{yttre}} - \\mu_0 \\cdot \\frac{n_\\mathrm{inre} \\cdot I_\\mathrm{inre}}{l_\\mathrm{inre}} $$
+
+Fältet blir noll när de två termerna är lika stora. Vi dividerar båda led med $\\mu_0$:
+
+$$ \\frac{n_\\mathrm{inre} \\cdot I_\\mathrm{inre}}{l_\\mathrm{inre}} = \\frac{n_\\mathrm{yttre} \\cdot I_\\mathrm{yttre}}{l_\\mathrm{yttre}} $$
+
+Multiplikation av båda led med $\\dfrac{l_\\mathrm{inre}}{n_\\mathrm{inre}}$ ger
+
+$$ I_\\mathrm{inre} = I_\\mathrm{yttre} \\cdot \\frac{n_\\mathrm{yttre} \\cdot l_\\mathrm{inre}}{n_\\mathrm{inre} \\cdot l_\\mathrm{yttre}} $$
+
+Det är alltså varvtätheten gånger strömmen som ska vara lika för de två spolarna, inte antalet varv gånger strömmen.
+
+$$
+\\left[ \\begin{array}{l}
+I_\\mathrm{yttre} = 1{,}5\\ \\mathrm{A} \\\\
+n_\\mathrm{yttre} = 800 \\\\
+l_\\mathrm{yttre} = 0{,}40\\ \\mathrm{m} \\\\
+n_\\mathrm{inre} = 300 \\\\
+l_\\mathrm{inre} = 0{,}30\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ I_\\mathrm{inre} = 1{,}5 \\cdot \\frac{800 \\cdot 0{,}30}{300 \\cdot 0{,}40} = 3{,}0\\ \\mathrm{A} $$
+
+Rimlighet: den inre spolen har $1\\,000$ varv per meter mot den yttres $2\\,000$, så den behöver dubbelt så stor ström.
+
+**Svar:** Strömmen i den inre spolen ska vara $3{,}0\\ \\mathrm{A}$.
+
+**b)** I mellanrummet är man utanför den inre spolen, och där kan dess fält försummas. Bara den yttre spolens fält finns kvar:
+
+$$ B = \\mu_0 \\cdot \\frac{n_\\mathrm{yttre} \\cdot I_\\mathrm{yttre}}{l_\\mathrm{yttre}} = 4\\pi \\cdot 10^{-7} \\cdot \\frac{800 \\cdot 1{,}5}{0{,}40} = 3{,}769\\ldots \\cdot 10^{-3}\\ \\mathrm{T} \\approx 3{,}8\\ \\mathrm{mT} $$
+
+Fältet är alltså noll inne i den inre spolen men inte runt den. Spolarna har tillsammans skapat ett område utan fält inuti ett område med fält.
+
+**Svar:** Den magnetiska flödestätheten i mellanrummet är $3{,}8\\ \\mathrm{mT}$.`,
+        },
+        {
+            level: 3,
+            question: `Elin har lindat en spole i ett lager av lackerad koppartråd på ett rör med radien $r$. Spolen har längden $l$, och tråden har längden $L$ och resistansen $R'$ per meter. Spolen kopplas till en spänningskälla med den fasta spänningen $U$. För att få ett starkare fält lindar hon dubbelt så lång tråd på samma rör, i två lager, så att spolen blir lika lång som förut, och kopplar den till samma spänningskälla.<br>a) Utred med ett generellt uttryck för $B$ om fältet inne i spolen blir starkare. Försumma spänningskällans inre resistans och trådens tjocklek jämfört med rörets radie.<br>b) Beräkna den magnetiska flödestätheten när $U = 6{,}0\\ \\mathrm{V}$, $r = 1{,}5\\ \\mathrm{cm}$, $l = 25\\ \\mathrm{cm}$ och $R' = 0{,}034\\ \\Omega/\\mathrm{m}$. Svara i mT.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 9.4, unit: 'mT', tol: 0.02 },
+            ],
+            answer: { value: 9.4, unit: 'mT', tol: 0.02 },
+            solution: `**a)** Vi uttrycker varje storhet i formeln $B = \\mu_0 \\cdot \\dfrac{n \\cdot I}{l}$ med de givna storheterna.
+
+Ett varv har längden $2\\pi r$, så antalet varv är
+
+$$ n = \\frac{L}{2\\pi r} \\tag{1} $$
+
+Trådens resistans är $R = R' \\cdot L$, och Ohms lag ger strömmen
+
+$$ I = \\frac{U}{R' \\cdot L} \\tag{2} $$
+
+Ekvation (1), $n = \\dfrac{L}{2\\pi r}$, och ekvation (2), $I = \\dfrac{U}{R' \\cdot L}$, insatta i formeln för $B$ ger
+
+$$ B = \\mu_0 \\cdot \\frac{1}{l} \\cdot \\frac{L}{2\\pi r} \\cdot \\frac{U}{R' \\cdot L} = \\frac{\\mu_0 \\cdot U}{2\\pi \\cdot r \\cdot R' \\cdot l} $$
+
+Trådens längd $L$ har strukits: dubbelt så lång tråd ger dubbelt så många varv, men också dubbelt så stor resistans och därmed halva strömmen. Produkten $n \\cdot I$ blir densamma, och fältet ändras inte. Däremot halveras strömmen, och värmeeffekten $P = U \\cdot I$ i spolen halveras också.
+
+**Svar:** Nej, fältet blir lika starkt som förut, eftersom $B = \\dfrac{\\mu_0 \\cdot U}{2\\pi \\cdot r \\cdot R' \\cdot l}$ inte beror av trådens längd. Strömmen och värmeeffekten halveras.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+U = 6{,}0\\ \\mathrm{V} \\\\
+r = 1{,}5\\ \\mathrm{cm} = 0{,}015\\ \\mathrm{m} \\\\
+R' = 0{,}034\\ \\Omega/\\mathrm{m} \\\\
+l = 25\\ \\mathrm{cm} = 0{,}25\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{4\\pi \\cdot 10^{-7} \\cdot 6{,}0}{2\\pi \\cdot 0{,}015 \\cdot 0{,}034 \\cdot 0{,}25} = 9{,}411\\ldots \\cdot 10^{-3}\\ \\mathrm{T} \\approx 9{,}4\\ \\mathrm{mT} $$
+
+Rimlighet: med till exempel $L = 40\\ \\mathrm{m}$ tråd blir resistansen $1{,}4\\ \\Omega$ och strömmen drygt $4\\ \\mathrm{A}$, en rimlig ström för en spole av koppartråd.
+
+**Svar:** Den magnetiska flödestätheten blir $9{,}4\\ \\mathrm{mT}$.`,
+        },
+        {
+            level: 3,
+            question: `Formeln $B = \\mu_0 \\cdot \\dfrac{n \\cdot I}{l}$ gäller för en lång spole. För att undersöka vad "lång" betyder lindar Jonas fem spolar på rör med samma diameter, $4{,}0\\ \\mathrm{cm}$. Alla spolar har samma varvtäthet, och strömmen är $1{,}0\\ \\mathrm{A}$ i alla. Han mäter den magnetiska flödestätheten mitt i varje spole.
+
+| Spolens längd (cm) | $2{,}0$ | $5{,}0$ | $10$ | $20$ | $40$ |
+|---|---|---|---|---|---|
+| $B$ (mT) | $1{,}12$ | $1{,}96$ | $2{,}33$ | $2{,}46$ | $2{,}50$ |
+
+a) Uppskatta spolarnas varvtäthet $\\dfrac{n}{l}$ ur mätningarna. Svara i varv per meter.<br>b) Förklara varför de korta spolarna ger ett svagare fält än de långa, trots att varvtätheten är densamma.<br>c) Vilken är den kortaste av de undersökta spolarna där formeln stämmer inom $5\\ \\%$? Svara med spolens längd i cm.`,
+            delsvar: [
+                { del: 'a', value: 2000, unit: 'varv/m', tol: 0.03 },
+                { del: 'b' },
+                { del: 'c', value: 20, unit: 'cm', tol: 0.01 },
+            ],
+            answer: { value: 20, unit: 'cm', tol: 0.01 },
+            solution: `**a)** Enligt formeln beror fältet bara på varvtätheten och strömmen, så alla spolar borde ge samma fält. Mätvärdena växer i stället med längden men planar ut mot ungefär $2{,}5\\ \\mathrm{mT}$. Formeln gäller för en lång spole, så vi använder den längsta spolen, där värdet nästan har slutat växa:
+
+$$ B = \\mu_0 \\cdot \\frac{n}{l} \\cdot I \\quad\\Leftrightarrow\\quad \\frac{n}{l} = \\frac{B}{\\mu_0 \\cdot I} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 2{,}50\\ \\mathrm{mT} = 2{,}50 \\cdot 10^{-3}\\ \\mathrm{T} \\\\
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I = 1{,}0\\ \\mathrm{A}
+\\end{array} \\right]
+$$
+
+$$ \\frac{n}{l} = \\frac{2{,}50 \\cdot 10^{-3}}{4\\pi \\cdot 10^{-7} \\cdot 1{,}0} = 1\\,989\\ldots \\approx 2{,}0 \\cdot 10^{3}\\ \\text{varv per meter} $$
+
+Det motsvarar 20 varv per centimeter.
+
+**Svar:** Varvtätheten är ungefär $2{,}0 \\cdot 10^{3}$ varv per meter.
+
+**b)** Fältet mitt i en spole är summan av bidragen från alla varv. I en lång spole finns det varv på båda sidor om mittpunkten ända ut till avstånd som är stora jämfört med diametern, och bidragen samverkar till det homogena fält som formeln beskriver. En kort spole saknar de bortre varven: i en spole som är $2{,}0\\ \\mathrm{cm}$ lång ligger alla varv inom $1{,}0\\ \\mathrm{cm}$ från mitten, mindre än rörets radie. Dessutom sprider fältlinjerna ut sig genom spolens öppna ändar, så att färre fältlinjer går genom mitten. Formeln förutsätter att spolen är lång jämfört med sin diameter, och det är de korta spolarna inte.
+
+**Svar:** I en kort spole saknas bidraget från varv långt från mitten, och fältet sprider ut sig genom ändarna. Formeln förutsätter att längden är stor jämfört med diametern.
+
+**c)** Vi jämför varje mätvärde med värdet för en lång spole, $2{,}5\\ \\mathrm{mT}$ (gränsvärdet som mätningarna närmar sig):
+
+$$ 10\\ \\mathrm{cm}:\\quad \\frac{2{,}33}{2{,}50} = 0{,}932 $$
+
+$$ 20\\ \\mathrm{cm}:\\quad \\frac{2{,}46}{2{,}50} = 0{,}984 $$
+
+Spolen som är $10\\ \\mathrm{cm}$ lång ger ett fält som är ungefär $7\\ \\%$ för lågt, medan spolen som är $20\\ \\mathrm{cm}$ lång bara avviker med ungefär $2\\ \\%$. Den är fem gånger så lång som diametern.
+
+**Svar:** Spolen som är $20\\ \\mathrm{cm}$ lång.`,
+        },
+        {
+            level: 3,
+            question: `En lång spole har $600$ varv per meter och strömmen $0{,}20\\ \\mathrm{A}$. En lång rak ledare är spänd längs spolens axel, rakt igenom spolen, och har strömmen $8{,}0\\ \\mathrm{A}$.
+
+<svg viewBox="34 36 324 120" width="454" height="168" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En spole sedd fran sidan. En rak ledare gar langs spolens axel rakt igenom spolen och ut pa bada sidor. Pilar pa ledaren visar strommens riktning at hoger."><line x1="108" y1="128" x2="116" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="124" y1="128" x2="132" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="140" y1="128" x2="148" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="156" y1="128" x2="164" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="172" y1="128" x2="180" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="188" y1="128" x2="196" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="204" y1="128" x2="212" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="220" y1="128" x2="228" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="236" y1="128" x2="244" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="252" y1="128" x2="260" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="268" y1="128" x2="276" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="284" y1="128" x2="292" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="300" y1="128" x2="308" y2="52" stroke="#c87f3a" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/><line x1="40" y1="90" x2="350" y2="90" stroke="#0f1620" stroke-width="2.4" stroke-linecap="butt"/><polygon points="64,84 76,90 64,96" fill="#2f6fb0"/><polygon points="330,84 342,90 330,96" fill="#2f6fb0"/><line x1="100" y1="52" x2="108" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="116" y1="52" x2="124" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="132" y1="52" x2="140" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="148" y1="52" x2="156" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="164" y1="52" x2="172" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="180" y1="52" x2="188" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="196" y1="52" x2="204" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="212" y1="52" x2="220" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="228" y1="52" x2="236" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="244" y1="52" x2="252" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="260" y1="52" x2="268" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="276" y1="52" x2="284" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="292" y1="52" x2="300" y2="128" stroke="#c87f3a" stroke-width="4.2" stroke-linecap="round"/><line x1="100" y1="52" x2="70" y2="52" stroke="#c87f3a" stroke-width="3" stroke-linecap="round"/><line x1="300" y1="128" x2="330" y2="128" stroke="#c87f3a" stroke-width="3" stroke-linecap="round"/><text x="44" y="80" font-size="14" fill="#0f1620" text-anchor="start">Ledare</text><text x="200" y="146" font-size="14" fill="#0f1620" text-anchor="middle">Spole</text></svg>
+
+a) Bestäm den magnetiska flödestätheten inne i spolen i en punkt som ligger $1{,}5\\ \\mathrm{cm}$ från ledaren. Svara i mT.<br>b) På vilket avstånd från ledaren bildar magnetfältet inne i spolen vinkeln $45^\\circ$ med spolens axel? Svara i cm.<br>c) Beskriv hur magnetfältets fältlinjer går inne i spolen.`,
+            delsvar: [
+                { del: 'a', value: 0.18, unit: 'mT', tol: 0.03 },
+                { del: 'b', value: 1.1, unit: 'cm', tol: 0.04 },
+                { del: 'c' },
+            ],
+            answer: { value: 0.18, unit: 'mT', tol: 0.03 },
+            solution: `**a)** I punkten verkar två magnetfält samtidigt, och de ska läggas ihop som vektorer:
+
+- Spolens fält $B_\\mathrm{s}$ är homogent och riktat **längs spolens axel**.
+- Ledarens fält $B_\\mathrm{L}$ går i cirklar runt ledaren (tumregeln för rak ledare). I varje punkt är det riktat längs cirkeln, alltså **vinkelrätt mot axeln**.
+
+De två fälten är alltså vinkelräta mot varandra i varje punkt inne i spolen. Det sammanlagda fältet är hypotenusan i en rätvinklig triangel med $B_\\mathrm{s}$ och $B_\\mathrm{L}$ som kateter.
+
+Spolens fält:
+
+$$ B_\\mathrm{s} = \\mu_0 \\cdot \\frac{n}{l} \\cdot I_\\mathrm{s} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+\\dfrac{n}{l} = 600\\ \\mathrm{m^{-1}} \\\\
+I_\\mathrm{s} = 0{,}20\\ \\mathrm{A}
+\\end{array} \\right]
+$$
+
+$$ B_\\mathrm{s} = 4\\pi \\cdot 10^{-7} \\cdot 600 \\cdot 0{,}20 = 1{,}507\\ldots \\cdot 10^{-4}\\ \\mathrm{T} $$
+
+Ledarens fält:
+
+$$ B_\\mathrm{L} = k \\cdot \\frac{I_\\mathrm{L}}{d} \\tag{1} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I_\\mathrm{L} = 8{,}0\\ \\mathrm{A} \\\\
+d = 1{,}5\\ \\mathrm{cm} = 0{,}015\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B_\\mathrm{L} = 2 \\cdot 10^{-7} \\cdot \\frac{8{,}0}{0{,}015} = 1{,}066\\ldots \\cdot 10^{-4}\\ \\mathrm{T} $$
+
+Pythagoras sats ger det sammanlagda fältet:
+
+$$ B = \\sqrt{B_\\mathrm{s}^2 + B_\\mathrm{L}^2} $$
+
+$$ B = \\sqrt{(1{,}507\\ldots \\cdot 10^{-4})^2 + (1{,}066\\ldots \\cdot 10^{-4})^2}\\ \\mathrm{T} $$
+
+$$ B = 1{,}847\\ldots \\cdot 10^{-4}\\ \\mathrm{T} \\approx 0{,}18\\ \\mathrm{mT} $$
+
+Rimlighet: resultatet är större än vart och ett av fälten men mindre än deras summa $0{,}26\\ \\mathrm{mT}$, som det ska vara när fälten är vinkelräta.
+
+**Svar:** Den magnetiska flödestätheten är $0{,}18\\ \\mathrm{mT}$.
+
+**b)** Fältet bildar vinkeln $45^\\circ$ med axeln när de två kateterna är lika långa, alltså när $B_\\mathrm{L} = B_\\mathrm{s}$. Spolens fält är detsamma överallt inne i spolen, medan ledarens fält avtar med avståndet. Det finns därför precis ett avstånd där de är lika stora.
+
+Med (1), $B_\\mathrm{L} = k \\cdot \\dfrac{I_\\mathrm{L}}{d}$, blir villkoret
+
+$$ k \\cdot \\frac{I_\\mathrm{L}}{d} = B_\\mathrm{s} \\quad\\Leftrightarrow\\quad d = \\frac{k \\cdot I_\\mathrm{L}}{B_\\mathrm{s}} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I_\\mathrm{L} = 8{,}0\\ \\mathrm{A} \\\\
+B_\\mathrm{s} = 1{,}507\\ldots \\cdot 10^{-4}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ d = \\frac{2 \\cdot 10^{-7} \\cdot 8{,}0}{1{,}507\\ldots \\cdot 10^{-4}} = 0{,}01061\\ldots\\ \\mathrm{m} \\approx 1{,}1\\ \\mathrm{cm} $$
+
+Rimlighet: i a) var ledarens fält mindre än spolens på avståndet $1{,}5\\ \\mathrm{cm}$. För att det ska bli lika stort måste man alltså gå närmare ledaren, och $1{,}1\\ \\mathrm{cm}$ är närmare.
+
+**Svar:** På avståndet $1{,}1\\ \\mathrm{cm}$ från ledaren.
+
+**c)** I varje punkt har fältet en komposant längs axeln (från spolen) och en komposant runt ledaren (från ledaren). En fältlinje rör sig därför framåt längs axeln samtidigt som den går runt ledaren: fältlinjerna blir **skruvlinjer** (spiraler) runt ledaren, som gängorna på en skruv. Nära ledaren dominerar ledarens fält, så skruvlinjerna lindas tätt runt ledaren och bildar en stor vinkel med axeln. Längre ut dominerar spolens fält, och fältlinjerna blir nästan raka och parallella med axeln.
+
+**Svar:** Fältlinjerna är skruvlinjer runt ledaren. Nära ledaren lindas de tätt, och längre ut blir de nästan parallella med spolens axel.`,
         },
     ],
 
@@ -75359,16 +76633,16 @@ $$ B = \\frac{F}{q\\cdot v} = \\frac{4{,}0\\cdot 10^{-13}}{1{,}602\\cdot 10^{-19
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En elektron rör sig **nedåt** med hastigheten $4{,}0\\cdot 10^6\\ \\mathrm{m/s}$ i ett magnetfält $B = 0{,}25\\ \\mathrm{T}$ som är riktat **in i pappret**. Bestäm den magnetiska kraftens storlek och riktning på elektronen. Räkna med $q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C}$.
 
 ${makeBField({ width: 280, height: 200, bDir: 'in', bLabel: 'B = 0,25 T', particle: { sign: '−' }, velocity: { angle: -90, label: 'v' } })}`,
             answer: { value: 1.60e-13, unit: 'N' },
-            solution: `**Steg 1 — kraftens storlek.**
+            solution: `**Steg 1: kraftens storlek.**
 
 $$ F = q\\cdot v\\cdot B = 1{,}602\\cdot 10^{-19} \\cdot 4{,}0\\cdot 10^6 \\cdot 0{,}25 = 1{,}60\\cdot 10^{-13}\\ \\mathrm{N} $$
 
-**Steg 2 — kraftens riktning med högerhandsregeln.** Elektronen är *negativ* och rör sig *nedåt*, så **strömriktningen är uppåt** (positiv konvention).
+**Steg 2: kraftens riktning med högerhandsregeln.** Elektronen är *negativ* och rör sig *nedåt*, så **strömriktningen är uppåt** (positiv konvention).
 
 - Tummen (ström) → uppåt
 - Pekfinger (B) → in i planet
@@ -75376,7 +76650,7 @@ $$ F = q\\cdot v\\cdot B = 1{,}602\\cdot 10^{-19} \\cdot 4{,}0\\cdot 10^6 \\cdot
 
 **Svar:** Kraften är $1{,}6\\cdot 10^{-13}\\ \\mathrm{N}$ riktad **åt vänster**.
 
-**Generell slutsats:** För negativa laddningar är strömriktningen motsatt rörelseriktningen — viktigt att inte glömma vid högerhandsregeln. Resultatet blir att negativa laddningar avlänkas i *motsatt* riktning mot positiva laddningar i samma fält.`,
+**Generell slutsats:** För negativa laddningar är strömriktningen motsatt rörelseriktningen. Det är viktigt att inte glömma vid högerhandsregeln. Resultatet blir att negativa laddningar avlänkas i *motsatt* riktning mot positiva laddningar i samma fält.`,
         },
         {
             level: 2,
@@ -75412,29 +76686,586 @@ $$ v = \\frac{1{,}602\\cdot 10^{-19} \\cdot 0{,}40 \\cdot 0{,}035}{1{,}673\\cdot
             level: 3,
             question: `En **elektron** och en **proton** accelereras genom samma spänning $U$ och kommer sedan in i samma magnetfält $B$ vinkelrätt. Båda får cirkelbanor i fältet. Bestäm förhållandet mellan banradierna $r_\\text{p}/r_\\text{e}$, om $m_\\text{p}/m_\\text{e} = 1\\,836$.`,
             answer: { value: 42.85, unit: '' },
-            solution: `**Insikten är att hastigheterna *inte* är lika trots samma accelerationsspänning** — eftersom partiklarna har olika massa får de olika fart vid samma energitillförsel.
+            solution: `**Insikten är att hastigheterna *inte* är lika trots samma accelerationsspänning**, eftersom partiklarna har olika massa får de olika fart vid samma energitillförsel.
 
-**Steg 1 — hastighet efter acceleration.** Energiprincipen ger:
+**Steg 1: hastighet efter acceleration.** Energiprincipen ger:
 
 $$ q\\cdot U = \\frac{m\\cdot v^2}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2qU}{m}} $$
 
-**Steg 2 — banradie i magnetfält.** Från cirkelrörelse:
+**Steg 2: banradie i magnetfält.** Från cirkelrörelse:
 
 $$ r = \\frac{m\\cdot v}{q\\cdot B} $$
 
-**Steg 3 — kombinera.** Sätt in uttrycket för $v$:
+**Steg 3: kombinera.** Sätt in uttrycket för $v$:
 
 $$ r = \\frac{m}{qB} \\cdot \\sqrt{\\frac{2qU}{m}} = \\frac{1}{B} \\cdot \\sqrt{\\frac{2mU}{q}} $$
 
 Banradien är **proportionell mot $\\sqrt{m}$** (eftersom $q$, $U$ och $B$ är samma för båda).
 
-**Steg 4 — bilda kvoten.**
+**Steg 4: bilda kvoten.**
 
 $$ \\frac{r_\\text{p}}{r_\\text{e}} = \\sqrt{\\frac{m_\\text{p}}{m_\\text{e}}} = \\sqrt{1\\,836} \\approx 42{,}9 $$
 
 **Svar:** Protonens banradie är ungefär $43$ gånger så stor som elektronens.
 
-**Generell slutsats:** Klassisk fysik 2-kvotresonemang — bilda förhållandet innan insättning så stryks $q$, $U$ och $B$. Resultatet $r \\propto \\sqrt{m}$ är **icke-intuitivt** eftersom man kanske skulle gissa direkt proportionellt eller omvänt proportionellt mot massan. Detta är grunden för **masspektrometern** (se 3.12).`,
+**Generell slutsats:** Klassisk fysik 2-kvotresonemang: bilda förhållandet innan insättning så stryks $q$, $U$ och $B$. Resultatet $r \\propto \\sqrt{m}$ är **icke-intuitivt** eftersom man kanske skulle gissa direkt proportionellt eller omvänt proportionellt mot massan. Detta är grunden för **masspektrometern** (se 3.12).`,
+        },
+        // ── Påfyllning: Grund ───────────────────────────────────────
+        {
+            level: 1,
+            question: `En proton rör sig åt höger i ett magnetfält som är riktat ut ur papperet (prickarna i figuren). Åt vilket håll är den magnetiska kraften på protonen riktad?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 182" width="299" height="231" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><circle cx="28" cy="64" r="2.4" fill="#c0392b"/><circle cx="28" cy="100" r="2.4" fill="#c0392b"/><circle cx="28" cy="136" r="2.4" fill="#c0392b"/><circle cx="64" cy="28" r="2.4" fill="#c0392b"/><circle cx="64" cy="64" r="2.4" fill="#c0392b"/><circle cx="64" cy="100" r="2.4" fill="#c0392b"/><circle cx="64" cy="136" r="2.4" fill="#c0392b"/><circle cx="100" cy="28" r="2.4" fill="#c0392b"/><circle cx="100" cy="64" r="2.4" fill="#c0392b"/><circle cx="100" cy="136" r="2.4" fill="#c0392b"/><circle cx="136" cy="28" r="2.4" fill="#c0392b"/><circle cx="136" cy="64" r="2.4" fill="#c0392b"/><circle cx="136" cy="136" r="2.4" fill="#c0392b"/><circle cx="172" cy="28" r="2.4" fill="#c0392b"/><circle cx="172" cy="64" r="2.4" fill="#c0392b"/><circle cx="172" cy="136" r="2.4" fill="#c0392b"/><circle cx="208" cy="28" r="2.4" fill="#c0392b"/><circle cx="208" cy="64" r="2.4" fill="#c0392b"/><circle cx="208" cy="100" r="2.4" fill="#c0392b"/><circle cx="208" cy="136" r="2.4" fill="#c0392b"/><text x="18" y="22" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><circle cx="100" cy="92" r="10" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.8"/><line x1="95.5" y1="92" x2="104.5" y2="92" stroke="#0f1620" stroke-width="1.8"/><line x1="100" y1="87.5" x2="100" y2="96.5" stroke="#0f1620" stroke-width="1.8"/><line x1="110" y1="92" x2="159" y2="92" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="159,96.5 168,92 159,87.5" fill="#1f2530"/><text x="176" y="97" font-size="15" fill="#1f2530"><tspan font-style="italic">v</tspan></text></svg>`,
+            choices: ['Uppåt', 'In i papperet', 'Nedåt', 'Åt vänster'],
+            correct: 2,
+            solution: `Riktningen bestäms med högerhandsregeln: tummen är strömriktningen, pekfingret magnetfältet och långfingret kraften.
+
+Protonen är positiv, så strömriktningen är densamma som rörelseriktningen, alltså åt höger.
+
+- Tummen pekar åt höger.
+- Pekfingret pekar ut ur papperet, mot dig.
+- Långfingret pekar då nedåt.
+
+Kraften står vinkelrätt mot både hastigheten och fältet, så den kan aldrig vara riktad åt vänster eller in i papperet.
+
+**Svar:** Nedåt`,
+        },
+        {
+            level: 1,
+            question: `Vid ett radioaktivt sönderfall skickas en alfapartikel ut med farten $1{,}5 \\cdot 10^{7}\\ \\mathrm{m/s}$. Den kommer in i ett magnetfält med flödestätheten $0{,}20\\ \\mathrm{T}$ och rör sig vinkelrätt mot fältet. En alfapartikel består av två protoner och två neutroner och har därför laddningen $q = 2 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$. Hur stor är den magnetiska kraften på alfapartikeln? Svara i newton.`,
+            answer: { value: 9.6e-13, unit: 'N', tol: 0.02 },
+            solution: `Den magnetiska kraften på en laddad partikel som rör sig vinkelrätt mot ett magnetfält är
+
+$$ F = q \\cdot v \\cdot B $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+q = 2 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} = 3{,}204 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+v = 1{,}5 \\cdot 10^{7}\\ \\mathrm{m/s} \\\\
+B = 0{,}20\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ F = 3{,}204 \\cdot 10^{-19} \\cdot 1{,}5 \\cdot 10^{7} \\cdot 0{,}20 = 9{,}612 \\cdot 10^{-13}\\ \\mathrm{N} \\approx 9{,}6 \\cdot 10^{-13}\\ \\mathrm{N} $$
+
+**Svar:** Kraften är $9{,}6 \\cdot 10^{-13}\\ \\mathrm{N}$.`,
+        },
+        {
+            level: 1,
+            question: `En elektron befinner sig i ett homogent magnetfält. Vilket av påståendena är sant?`,
+            choices: ['Den magnetiska kraften ökar elektronens fart.', 'Ligger elektronen stilla påverkas den inte av någon magnetisk kraft.', 'Kraften på elektronen är riktad längs fältlinjerna.', 'Halveras flödestätheten blir kraften dubbelt så stor.'],
+            correct: 1,
+            solution: `Vi prövar påståendena ett i taget med $F = q \\cdot v \\cdot B$ och högerhandsregeln.
+
+- **Farten ökar:** falskt. Kraften står hela tiden vinkelrätt mot hastigheten. Den ändrar rörelsens riktning men inte farten.
+- **Stillastående elektron:** sant. Med $v = 0$ blir $F = q \\cdot 0 \\cdot B = 0$. Bara laddningar som rör sig påverkas av ett magnetfält.
+- **Längs fältlinjerna:** falskt. Högerhandsregeln ger en kraft som är vinkelrät mot fältet.
+- **Halverad flödestäthet:** falskt. Kraften är proportionell mot $B$, så en halverad flödestäthet ger en halverad kraft.
+
+**Svar:** Ligger elektronen stilla påverkas den inte av någon magnetisk kraft.`,
+        },
+        {
+            level: 1,
+            question: `En elektron rör sig uppåt i papperets plan genom ett homogent magnetfält. Fältet är vinkelrätt mot elektronens rörelse, och den magnetiska kraften på elektronen är riktad åt höger, se figuren. Åt vilket håll är magnetfältet riktat?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 24 140 104" width="196" height="146" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="90" y1="96" x2="90" y2="47" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="85.5,47 90,38 94.5,47" fill="#1f2530"/><text x="98" y="48" font-size="15" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="100" y1="106" x2="151" y2="106" stroke="#2563c9" stroke-width="2.4" stroke-linecap="butt"/><polygon points="151,101.5 160,106 151,110.5" fill="#2563c9"/><text x="166" y="111" font-size="15" fill="#2563c9"><tspan font-style="italic">F</tspan></text><circle cx="90" cy="106" r="10" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.8"/><line x1="85.5" y1="106" x2="94.5" y2="106" stroke="#0f1620" stroke-width="1.8"/></svg>`,
+            choices: ['Ut ur papperet', 'Åt vänster', 'Uppåt', 'In i papperet'],
+            correct: 3,
+            solution: `Riktningen bestäms med högerhandsregeln: tummen är strömriktningen, pekfingret magnetfältet och långfingret kraften. Här är tummen och långfingret kända, och pekfingret söks.
+
+Elektronen är negativ, så strömriktningen är motsatt rörelseriktningen, alltså nedåt.
+
+- Tummen pekar nedåt.
+- Långfingret pekar åt höger, i kraftens riktning.
+- Pekfingret pekar då in i papperet.
+
+Fältet står vinkelrätt mot både strömriktningen och kraften, så det kan varken vara riktat uppåt eller åt vänster. Den som glömmer att elektronen är negativ och låter tummen peka uppåt får fel svar, ut ur papperet.
+
+**Svar:** In i papperet`,
+        },
+        // ── Påfyllning: Mellan ──────────────────────────────────────
+        {
+            level: 2,
+            question: `En jon med laddningen $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ skjuts vinkelrätt in i ett homogent magnetfält, flera gånger med olika farter. Diagrammet visar den uppmätta magnetiska kraften *F* på jonen som funktion av farten *v*. Bestäm magnetfältets flödestäthet. Svara i tesla.
+
+${makeDiagram({
+    xMax: 5, yMax: 14,
+    xTicks: [0, 1, 2, 3, 4, 5],
+    yTicks: [0, 2, 4, 6, 8, 10, 12, 14],
+    xLabel: '<tspan font-style="italic">v</tspan> (Mm/s)',
+    yLabel: '<tspan font-style="italic">F</tspan> (10<tspan baseline-shift="super" font-size="9">−14</tspan> N)',
+    paths: [{ points: [[0, 0], [5, 12]] }]
+})}`,
+            answer: { value: 0.15, unit: 'T', tol: 0.03 },
+            solution: `Den magnetiska kraften är
+
+$$ F = q \\cdot v \\cdot B = (q \\cdot B) \\cdot v $$
+
+Laddningen och flödestätheten är desamma i alla försök, så kraften är proportionell mot farten. Grafen är därför en rät linje genom origo, och lutningen är $k = q \\cdot B$.
+
+Vi läser av en punkt långt ut på linjen: $v = 5{,}0\\ \\mathrm{Mm/s} = 5{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ ger $F = 12 \\cdot 10^{-14}\\ \\mathrm{N}$.
+
+Lutningen är
+
+$$ k = \\dfrac{\\Delta F}{\\Delta v} = \\frac{12 \\cdot 10^{-14}}{5{,}0 \\cdot 10^{6}} = 2{,}4 \\cdot 10^{-20}\\ \\mathrm{N/(m/s)} $$
+
+Eftersom $k = q \\cdot B$ får vi
+
+$$ B = \\frac{k}{q} = \\frac{2{,}4 \\cdot 10^{-20}}{1{,}602 \\cdot 10^{-19}} = 0{,}1498\\ \\mathrm{T} \\approx 0{,}15\\ \\mathrm{T} $$
+
+**Svar:** Flödestätheten är $0{,}15\\ \\mathrm{T}$.`,
+        },
+        {
+            level: 2,
+            question: `En elektron och en proton rör sig med samma fart $2{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ vinkelrätt mot samma magnetfält, med $B = 0{,}050\\ \\mathrm{T}$. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$, $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$ och $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$.<br>a) Hur stor är den magnetiska kraften på var och en av partiklarna? Svara i newton.<br>b) Hur många gånger större acceleration får elektronen än protonen?`,
+            answer: { value: 1.6e-14, unit: 'N', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 1.6e-14, unit: 'N', tol: 0.02 },
+                { del: 'b', value: 1837, unit: 'gånger', tol: 0.01 },
+            ],
+            solution: `**a)** Den magnetiska kraften är
+
+$$ F = q \\cdot v \\cdot B $$
+
+Elektronen och protonen har lika stor laddning (bara tecknet skiljer), samma fart och samma fält. Därför blir kraften lika stor på båda:
+
+$$ F = 1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{6} \\cdot 0{,}050 = 1{,}602 \\cdot 10^{-14}\\ \\mathrm{N} \\approx 1{,}6 \\cdot 10^{-14}\\ \\mathrm{N} $$
+
+Krafterna är däremot motriktade. För elektronen är strömriktningen motsatt rörelseriktningen, så högerhandsregeln ger en kraft åt motsatt håll mot protonens.
+
+**Svar:** Kraften är $1{,}6 \\cdot 10^{-14}\\ \\mathrm{N}$ på var och en av partiklarna.
+
+**b)** Newtons andra lag ger accelerationen $a = \\dfrac{F}{m}$. Kraften är lika stor på båda partiklarna, så kvoten mellan accelerationerna blir
+
+$$ \\frac{a_\\mathrm{e}}{a_\\mathrm{p}} = \\frac{F / m_\\mathrm{e}}{F / m_\\mathrm{p}} = \\frac{m_\\mathrm{p}}{m_\\mathrm{e}} = \\frac{1{,}673 \\cdot 10^{-27}}{9{,}109 \\cdot 10^{-31}} = 1\\,836{,}6 \\approx 1\\,837 $$
+
+Kraften är densamma, men protonen har drygt 1 800 gånger så stor massa som elektronen. Därför böjs elektronens bana av mycket kraftigare.
+
+**Svar:** Elektronen får cirka $1\\,837$ gånger större acceleration än protonen.`,
+        },
+        {
+            level: 2,
+            question: `En proton rör sig med farten $6{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}$ i ett homogent magnetfält med flödestätheten $0{,}40\\ \\mathrm{T}$. Hastigheten bildar vinkeln $\\alpha = 30^\\circ$ med fältlinjerna, se figuren. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 196" width="367" height="248" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="14" y1="30" x2="276" y2="30" stroke="#c0392b" stroke-width="1.6"/><polygon points="226,25 236,30 226,35" fill="#c0392b"/><line x1="14" y1="70" x2="276" y2="70" stroke="#c0392b" stroke-width="1.6"/><polygon points="226,65 236,70 226,75" fill="#c0392b"/><line x1="14" y1="130" x2="276" y2="130" stroke="#c0392b" stroke-width="1.6"/><polygon points="226,125 236,130 226,135" fill="#c0392b"/><line x1="14" y1="170" x2="276" y2="170" stroke="#c0392b" stroke-width="1.6"/><polygon points="226,165 236,170 226,175" fill="#c0392b"/><text x="262" y="22" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="102" y1="100" x2="162" y2="100" stroke="#7a8190" stroke-width="1.3" stroke-dasharray="4 3"/><circle cx="92" cy="100" r="10" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.8"/><line x1="87.5" y1="100" x2="96.5" y2="100" stroke="#0f1620" stroke-width="1.8"/><line x1="92" y1="95.5" x2="92" y2="104.5" stroke="#0f1620" stroke-width="1.8"/><line x1="100.7" y1="95" x2="151.8" y2="65.5" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="154,69.4 159.5,61 149.5,61.6" fill="#1f2530"/><text x="165.5" y="59" font-size="15" fill="#1f2530"><tspan font-style="italic">v</tspan></text><path d="M 126 100 A 34 34 0 0 0 121.4 83" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="136.4" y="93.1" font-size="14" fill="#0f1620"><tspan font-style="italic">α</tspan></text></svg>
+
+a) Hur stor är den magnetiska kraften på protonen? Svara i newton.<br>b) Vid vilken vinkel $\\alpha$ blir kraften så stor som möjligt, och hur stor är den då? Svara i newton.`,
+            answer: { value: 1.9e-14, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 1.9e-14, unit: 'N', tol: 0.03 },
+                { del: 'b', value: 90, unit: '°', etikett: '$\\alpha =$' },
+                { del: 'b', value: 3.8e-14, unit: 'N', tol: 0.02, etikett: '$F =$' },
+            ],
+            solution: `**a)** I formeln $F = q \\cdot v \\cdot B$ är $B$ flödestätheten **vinkelrätt** mot laddningens rörelse. Här är fältet snett mot hastigheten, så vi delar upp fältet i en komposant längs hastigheten och en komposant vinkelrätt mot den. Komposanten längs hastigheten ger ingen kraft.
+
+Komposanten vinkelrätt mot hastigheten är motstående katet till vinkeln $\\alpha$ i en rätvinklig triangel där $B$ är hypotenusan:
+
+$$ B_\\perp = B \\cdot \\sin \\alpha = 0{,}40 \\cdot \\sin 30^\\circ = 0{,}20\\ \\mathrm{T} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+v = 6{,}0 \\cdot 10^{5}\\ \\mathrm{m/s} \\\\
+B_\\perp = 0{,}20\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ F = 1{,}602 \\cdot 10^{-19} \\cdot 6{,}0 \\cdot 10^{5} \\cdot 0{,}20 = 1{,}9224 \\cdot 10^{-14}\\ \\mathrm{N} \\approx 1{,}9 \\cdot 10^{-14}\\ \\mathrm{N} $$
+
+Högerhandsregeln (tummen längs $v$, pekfingret åt höger längs $B$) ger att kraften är riktad in i papperet.
+
+**Svar:** Kraften är $1{,}9 \\cdot 10^{-14}\\ \\mathrm{N}$.
+
+**b)** Kraften är $F = q \\cdot v \\cdot B \\cdot \\sin \\alpha$. Den blir störst när $\\sin \\alpha$ är störst, det vill säga $\\sin \\alpha = 1$ och $\\alpha = 90^\\circ$. Då är hela fältet vinkelrätt mot rörelsen:
+
+$$ F_{\\max} = 1{,}602 \\cdot 10^{-19} \\cdot 6{,}0 \\cdot 10^{5} \\cdot 0{,}40 = 3{,}8448 \\cdot 10^{-14}\\ \\mathrm{N} \\approx 3{,}8 \\cdot 10^{-14}\\ \\mathrm{N} $$
+
+Vid $\\alpha = 0^\\circ$, när protonen rör sig längs fältlinjerna, blir kraften noll.
+
+**Svar:** Kraften blir störst vid $\\alpha = 90^\\circ$ och är då $3{,}8 \\cdot 10^{-14}\\ \\mathrm{N}$.`,
+        },
+        {
+            level: 2,
+            question: `En elektron med farten $3{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ kommer vinkelrätt in i ett magnetfält med flödestätheten $2{,}0\\ \\mathrm{mT}$. Den magnetiska kraften gör att elektronen rör sig i en cirkelbana. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$.<br>a) Bestäm banans radie. Svara i millimeter.<br>b) Hur lång tid tar ett varv? Svara i nanosekunder.`,
+            answer: { value: 8.5, unit: 'mm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 8.5, unit: 'mm', tol: 0.02 },
+                { del: 'b', value: 18, unit: 'ns', tol: 0.03 },
+            ],
+            solution: `**a)** Den magnetiska kraften står hela tiden vinkelrätt mot hastigheten och pekar in mot banans medelpunkt. Den är alltså centripetalkraften i cirkelrörelsen:
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi löser ut radien:
+
+$$ r = \\frac{m \\cdot v}{q \\cdot B} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+v = 3{,}0 \\cdot 10^{6}\\ \\mathrm{m/s} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+B = 2{,}0\\ \\mathrm{mT} = 2{,}0 \\cdot 10^{-3}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ r = \\frac{9{,}109 \\cdot 10^{-31} \\cdot 3{,}0 \\cdot 10^{6}}{1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{-3}} = 8{,}529 \\cdot 10^{-3}\\ \\mathrm{m} \\approx 8{,}5\\ \\mathrm{mm} $$
+
+**Svar:** Banans radie är $8{,}5\\ \\mathrm{mm}$.
+
+**b)** Under ett varv färdas elektronen omkretsen $2\\pi r$ med farten $v$:
+
+$$ T = \\frac{2\\pi \\cdot r}{v} = \\frac{2\\pi \\cdot 8{,}529 \\cdot 10^{-3}}{3{,}0 \\cdot 10^{6}} = 1{,}786 \\cdot 10^{-8}\\ \\mathrm{s} \\approx 18\\ \\mathrm{ns} $$
+
+**Svar:** Ett varv tar $18\\ \\mathrm{ns}$.`,
+        },
+        {
+            level: 2,
+            question: `Fyra partiklar skjuts en i taget in i punkten P med hastigheter åt höger. Magnetfältet är riktat in i papperet. Figuren visar partiklarnas banor.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 196" width="357" height="248" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="17" y1="47" x2="27" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="27" y1="47" x2="17" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="17" y1="77" x2="27" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="27" y1="77" x2="17" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="17" y1="137" x2="27" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="27" y1="137" x2="17" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="17" y1="167" x2="27" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="27" y1="167" x2="17" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="47" y1="17" x2="57" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57" y1="17" x2="47" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="47" y1="47" x2="57" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57" y1="47" x2="47" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="47" y1="77" x2="57" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57" y1="77" x2="47" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="47" y1="137" x2="57" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57" y1="137" x2="47" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="47" y1="167" x2="57" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57" y1="167" x2="47" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="77" y1="47" x2="87" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="87" y1="47" x2="77" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="77" y1="137" x2="87" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="87" y1="137" x2="77" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="77" y1="167" x2="87" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="87" y1="167" x2="77" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="107" y1="17" x2="117" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="117" y1="17" x2="107" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="107" y1="47" x2="117" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="117" y1="47" x2="107" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="107" y1="167" x2="117" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="117" y1="167" x2="107" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="137" y1="17" x2="147" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="147" y1="17" x2="137" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="137" y1="77" x2="147" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="147" y1="77" x2="137" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="137" y1="137" x2="147" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="147" y1="137" x2="137" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="167" y1="47" x2="177" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="47" x2="167" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="167" y1="77" x2="177" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="77" x2="167" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="167" y1="137" x2="177" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="137" x2="167" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="167" y1="167" x2="177" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="167" x2="167" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="197" y1="17" x2="207" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="207" y1="17" x2="197" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="197" y1="47" x2="207" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="207" y1="47" x2="197" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="197" y1="77" x2="207" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="207" y1="77" x2="197" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="197" y1="137" x2="207" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="207" y1="137" x2="197" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="197" y1="167" x2="207" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="207" y1="167" x2="197" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="227" y1="17" x2="237" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237" y1="17" x2="227" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="227" y1="47" x2="237" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237" y1="47" x2="227" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="227" y1="77" x2="237" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237" y1="77" x2="227" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="227" y1="137" x2="237" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237" y1="137" x2="227" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="227" y1="167" x2="237" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237" y1="167" x2="227" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="17" x2="267" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="267" y1="17" x2="257" y2="27" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="47" x2="267" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="267" y1="47" x2="257" y2="57" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="77" x2="267" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="267" y1="77" x2="257" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="137" x2="267" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="267" y1="137" x2="257" y2="147" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="167" x2="267" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="267" y1="167" x2="257" y2="177" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="14" y="26" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><polyline points="40,104 41.6,104 43.2,103.9 44.8,103.8 46.4,103.6 48,103.4 49.6,103.2 51.2,102.9 52.7,102.5 54.3,102.1 55.8,101.7 57.3,101.2 58.9,100.7 60.4,100.1 61.8,99.5 63.3,98.8 64.7,98.1 66.2,97.4 67.6,96.6 68.9,95.8 70.3,94.9 71.6,94 72.9,93.1 74.2,92.1 75.4,91.1 76.6,90 77.8,88.9 79,87.8 80.1,86.7 81.2,85.5 82.2,84.3 83.2,83 84.2,81.7 85.1,80.4 86,79.1 86.9,77.7 87.7,76.4 88.5,75 89.2,73.5 89.9,72.1 90.6,70.6 91.2,69.1 91.7,67.6 92.3,66.1 92.7,64.6 93.2,63 93.6,61.5 93.9,59.9 94.2,58.3 94.4,56.8 94.7,55.2 94.8,53.6 94.9,52 95,50.4 95,48.8 95,47.2 94.9,45.6 94.8,44 94.6,42.4 94.4,40.8 94.1,39.2" fill="none" stroke="#0f1620" stroke-width="1.9" stroke-linejoin="round"/><polyline points="40,104 42.4,104 44.7,103.9 47.1,103.8 49.5,103.7 51.9,103.5 54.2,103.3 56.6,103.1 58.9,102.8 61.3,102.5 63.7,102.1 66,101.7 68.3,101.3 70.7,100.8 73,100.3 75.3,99.8 77.6,99.2 79.9,98.6 82.2,97.9 84.4,97.3 86.7,96.5 89,95.8 91.2,95 93.4,94.2 95.6,93.3 97.8,92.4 100,91.5 102.2,90.5 104.3,89.5 106.5,88.5 108.6,87.4 110.7,86.3 112.8,85.2 114.9,84 116.9,82.8 118.9,81.6 120.9,80.3 122.9,79 124.9,77.7 126.8,76.3 128.8,74.9 130.7,73.5 132.6,72 134.4,70.6 136.2,69 138.1,67.5 139.8,65.9 141.6,64.3 143.3,62.7 145,61.1 146.7,59.4 148.4,57.7 150,56 151.6,54.2 153.2,52.4 154.7,50.6 156.2,48.8 157.7,46.9 159.2,45.1 160.6,43.2 162,41.3" fill="none" stroke="#0f1620" stroke-width="1.9" stroke-linejoin="round"/><polyline points="40,104 262,104" fill="none" stroke="#0f1620" stroke-width="1.9" stroke-linejoin="round"/><polyline points="40,104 41.8,104 43.6,104.1 45.5,104.2 47.3,104.3 49.1,104.4 50.9,104.6 52.7,104.9 54.5,105.1 56.3,105.4 58.1,105.7 59.9,106.1 61.7,106.5 63.4,106.9 65.2,107.4 66.9,107.9 68.7,108.4 70.4,109 72.1,109.6 73.8,110.2 75.5,110.9 77.2,111.6 78.9,112.3 80.5,113.1 82.2,113.9 83.8,114.7 85.4,115.6 87,116.4 88.6,117.4 90.1,118.3 91.7,119.3 93.2,120.3 94.7,121.3 96.2,122.4 97.6,123.5 99.1,124.6 100.5,125.7 101.9,126.9 103.2,128.1 104.6,129.3 105.9,130.6 107.2,131.9 108.5,133.2 109.7,134.5 111,135.8 112.1,137.2 113.3,138.6 114.5,140 115.6,141.4 116.7,142.9 117.7,144.4 118.8,145.9 119.8,147.4 120.7,148.9 121.7,150.5 122.6,152.1 123.5,153.7 124.3,155.3 125.2,156.9 126,158.5 126.7,160.2" fill="none" stroke="#0f1620" stroke-width="1.9" stroke-linejoin="round"/><circle cx="40" cy="104" r="3" fill="#0f1620"/><text x="32" y="109" font-size="14" fill="#0f1620" text-anchor="end">P</text><text x="90.1" y="31.2" font-size="14" fill="#0f1620" text-anchor="middle">1</text><text x="170" y="37.3" font-size="14" fill="#0f1620" text-anchor="start">2</text><text x="270" y="109" font-size="14" fill="#0f1620" text-anchor="start">3</text><text x="136.7" y="166.2" font-size="14" fill="#0f1620" text-anchor="start">4</text></svg>
+
+a) Vilka av banorna kan tillhöra en positivt laddad partikel? Motivera.<br>b) Vad kan du säga om partikeln som följer bana 3? Motivera.<br>c) Banorna 1 och 2 tillhör två protoner. Vilken av protonerna har störst fart? Motivera.`,
+            solution: `**a)** För en positiv partikel som rör sig åt höger är strömriktningen åt höger. Högerhandsregeln med tummen åt höger och pekfingret in i papperet ger en kraft uppåt i figuren. En positiv partikel böjer alltså av uppåt, som bana 1 och 2. Bana 4 böjer av nedåt och tillhör därför en negativ partikel.
+
+**Svar:** Bana 1 och bana 2.
+
+**b)** Bana 3 är rak, så partikeln påverkas inte av någon magnetisk kraft. Partikeln rör sig vinkelrätt mot fältet, så enligt $F = q \\cdot v \\cdot B$ måste laddningen vara noll.
+
+**Svar:** Partikeln är oladdad, till exempel en neutron.
+
+**c)** Den magnetiska kraften är centripetalkraften i cirkelbanan:
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v}{q \\cdot B} $$
+
+För två protoner i samma fält är $m$, $q$ och $B$ lika, så radien är proportionell mot farten. Bana 2 har större radie än bana 1 (den är mindre krökt).
+
+**Svar:** Protonen i bana 2 har störst fart.`,
+        },
+        {
+            level: 2,
+            question: `En proton rör sig vågrätt mot öster med farten $2{,}0\\ \\mathrm{km/s}$. Man vill att ett vågrätt magnetfält ska ge protonen en magnetisk kraft som precis bär upp dess tyngd, så att protonen fortsätter rakt fram i stället för att falla. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$, $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$ och $g = 9{,}82\\ \\mathrm{N/kg}$.<br>a) Hur stor flödestäthet behövs? Svara i tesla.<br>b) Åt vilket väderstreck ska fältet vara riktat? Motivera.<br>c) Jordens magnetfält är ungefär $50\\ \\mu\\mathrm{T}$. Ska man ta hänsyn till tyngdkraften när man räknar på protoner som rör sig i jordens magnetfält? Motivera med en beräkning.`,
+            answer: { value: 5.1e-11, unit: 'T', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 5.1e-11, unit: 'T', tol: 0.03 },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Protonen fortsätter rakt fram om den magnetiska kraften uppåt är lika stor som tyngdkraften nedåt. Då är den resulterande kraften noll:
+
+$$ q \\cdot v \\cdot B = m \\cdot g \\quad\\Leftrightarrow\\quad B = \\frac{m \\cdot g}{q \\cdot v} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+v = 2{,}0\\ \\mathrm{km/s} = 2{,}0 \\cdot 10^{3}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{1{,}673 \\cdot 10^{-27} \\cdot 9{,}82}{1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{3}} = 5{,}128 \\cdot 10^{-11}\\ \\mathrm{T} \\approx 5{,}1 \\cdot 10^{-11}\\ \\mathrm{T} $$
+
+**Svar:** Flödestätheten ska vara $5{,}1 \\cdot 10^{-11}\\ \\mathrm{T}$.
+
+**b)** Protonen är positiv, så strömriktningen är densamma som rörelseriktningen, mot öster. Kraften ska vara riktad uppåt. Med tummen mot öster och långfingret uppåt pekar pekfingret mot norr.
+
+**Svar:** Fältet ska vara riktat mot norr.
+
+**c)** I jordens magnetfält blir den magnetiska kraften på protonen
+
+$$ F = q \\cdot v \\cdot B = 1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{3} \\cdot 50 \\cdot 10^{-6} = 1{,}602 \\cdot 10^{-20}\\ \\mathrm{N} $$
+
+medan tyngdkraften är
+
+$$ F_G = m \\cdot g = 1{,}673 \\cdot 10^{-27} \\cdot 9{,}82 = 1{,}643 \\cdot 10^{-26}\\ \\mathrm{N} $$
+
+Kvoten är
+
+$$ \\frac{F}{F_G} = \\frac{1{,}602 \\cdot 10^{-20}}{1{,}643 \\cdot 10^{-26}} = 9{,}75 \\cdot 10^{5} $$
+
+Den magnetiska kraften är alltså nästan en miljon gånger större än tyngdkraften, redan vid en fart som är låg för en proton. Därför kan tyngdkraften försummas.
+
+**Svar:** Nej. Den magnetiska kraften är cirka $10^{6}$ gånger större än tyngdkraften, så tyngdkraften kan försummas.`,
+        },
+        // ── Påfyllning: Avancerad ───────────────────────────────────
+        {
+            level: 3,
+            question: `En elektron accelereras från vila genom spänningen $2{,}0\\ \\mathrm{kV}$ och skjuts sedan vinkelrätt in i ett område med ett homogent magnetfält, se figuren. Området är $d = 5{,}0\\ \\mathrm{cm}$ brett och fältet är riktat in i papperet. Hur stor måste flödestätheten minst vara för att elektronen inte ska ta sig igenom området utan vända tillbaka? Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$. Svara i millitesla.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 204" width="329" height="258" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="120" y="22" width="100" height="140" fill="#f3e6e2"/><line x1="120" y1="22" x2="120" y2="162" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="5 3"/><line x1="220" y1="22" x2="220" y2="162" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="5 3"/><line x1="132" y1="35" x2="142" y2="45" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="142" y1="35" x2="132" y2="45" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="132" y1="57.5" x2="142" y2="67.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="142" y1="57.5" x2="132" y2="67.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="132" y1="80" x2="142" y2="90" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="142" y1="80" x2="132" y2="90" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="132" y1="102.5" x2="142" y2="112.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="142" y1="102.5" x2="132" y2="112.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="132" y1="125" x2="142" y2="135" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="142" y1="125" x2="132" y2="135" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="154.5" y1="35" x2="164.5" y2="45" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="164.5" y1="35" x2="154.5" y2="45" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="154.5" y1="57.5" x2="164.5" y2="67.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="164.5" y1="57.5" x2="154.5" y2="67.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="154.5" y1="80" x2="164.5" y2="90" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="164.5" y1="80" x2="154.5" y2="90" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="154.5" y1="102.5" x2="164.5" y2="112.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="164.5" y1="102.5" x2="154.5" y2="112.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="154.5" y1="125" x2="164.5" y2="135" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="164.5" y1="125" x2="154.5" y2="135" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="35" x2="187" y2="45" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="187" y1="35" x2="177" y2="45" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="57.5" x2="187" y2="67.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="187" y1="57.5" x2="177" y2="67.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="80" x2="187" y2="90" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="187" y1="80" x2="177" y2="90" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="102.5" x2="187" y2="112.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="187" y1="102.5" x2="177" y2="112.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="177" y1="125" x2="187" y2="135" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="187" y1="125" x2="177" y2="135" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="199.5" y1="35" x2="209.5" y2="45" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="209.5" y1="35" x2="199.5" y2="45" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="199.5" y1="57.5" x2="209.5" y2="67.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="209.5" y1="57.5" x2="199.5" y2="67.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="199.5" y1="80" x2="209.5" y2="90" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="209.5" y1="80" x2="199.5" y2="90" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="199.5" y1="102.5" x2="209.5" y2="112.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="209.5" y1="102.5" x2="199.5" y2="112.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="199.5" y1="125" x2="209.5" y2="135" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="209.5" y1="125" x2="199.5" y2="135" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="170" y="15" font-size="15" fill="#c0392b" text-anchor="middle"><tspan font-style="italic">B</tspan></text><circle cx="56" cy="92" r="10" fill="#f7f2e8" stroke="#2563c9" stroke-width="1.8"/><line x1="51.5" y1="92" x2="60.5" y2="92" stroke="#2563c9" stroke-width="1.8"/><line x1="66" y1="92" x2="99" y2="92" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="99,96.5 108,92 99,87.5" fill="#1f2530"/><text x="86" y="80" font-size="15" fill="#1f2530" text-anchor="middle"><tspan font-style="italic">v</tspan></text><line x1="120" y1="162" x2="120" y2="183" stroke="#7a8190" stroke-width="1" stroke-dasharray="3 3"/><line x1="220" y1="162" x2="220" y2="183" stroke="#7a8190" stroke-width="1" stroke-dasharray="3 3"/><line x1="170" y1="178" x2="127.5" y2="178" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="127.5,174.5 120.5,178 127.5,181.5" fill="#0f1620"/><line x1="170" y1="178" x2="212.5" y2="178" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="212.5,181.5 219.5,178 212.5,174.5" fill="#0f1620"/><text x="170" y="196" font-size="15" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">d</tspan></text></svg>`,
+            answer: { value: 3, unit: 'mT', tol: 0.03 },
+            solution: `**Elektronens fart.** Det elektriska fältets arbete blir rörelseenergi:
+
+$$ q \\cdot U = \\frac{m \\cdot v^2}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} $$
+
+$$ v = \\sqrt{\\frac{2 \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{3}}{9{,}109 \\cdot 10^{-31}}} = 2{,}652 \\cdot 10^{7}\\ \\mathrm{m/s} $$
+
+Det är knappt 10 % av ljusets fart, så vi kan räkna klassiskt.
+
+**Banan i fältet.** Elektronen rör sig åt höger, så strömriktningen är åt vänster. Högerhandsregeln ger en kraft nedåt i figuren. Kraften är vinkelrät mot hastigheten och är centripetalkraften, så elektronen går i en cirkelbåge:
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v}{q \\cdot B} \\tag{1} $$
+
+Elektronen går in vinkelrätt mot områdets kant. Banans medelpunkt ligger då på kantlinjen, rakt under inträdespunkten. Elektronen går en halv cirkel och kommer som längst radien $r$ in i området innan den vänder tillbaka ut genom samma kant.
+
+**Villkoret.** Elektronen tar sig inte igenom om $r \\leq d$. Gränsfallet $r = d$ insatt i (1), $r = \\dfrac{m \\cdot v}{q \\cdot B}$, ger den minsta flödestätheten:
+
+$$ d = \\frac{m \\cdot v}{q \\cdot B} \\quad\\Leftrightarrow\\quad B = \\frac{m \\cdot v}{q \\cdot d} $$
+
+Ett större $B$ ger en mindre radie, så detta är det minsta värdet.
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+v = 2{,}652 \\cdot 10^{7}\\ \\mathrm{m/s} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+d = 5{,}0\\ \\mathrm{cm} = 0{,}050\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{9{,}109 \\cdot 10^{-31} \\cdot 2{,}652 \\cdot 10^{7}}{1{,}602 \\cdot 10^{-19} \\cdot 0{,}050} = 3{,}016 \\cdot 10^{-3}\\ \\mathrm{T} \\approx 3{,}0\\ \\mathrm{mT} $$
+
+Generellt gäller $B = \\dfrac{1}{d} \\cdot \\sqrt{\\dfrac{2 \\cdot m \\cdot U}{q}}$. Ett par millitesla är ett fält som en enkel spole i ett skollaboratorium kan ge, så svaret är rimligt.
+
+**Svar:** Flödestätheten måste vara minst $3{,}0\\ \\mathrm{mT}$.`,
+        },
+        {
+            level: 3,
+            question: `I en cyklotron rör sig protoner i halvcirklar i ett magnetfält med flödestätheten $1{,}2\\ \\mathrm{T}$. Varje halvvarv får protonerna en knuff av ett elektriskt fält, så att farten ökar och banan blir större. För att knuffarna ska komma i rätt ögonblick måste tiden för ett varv vara densamma hela tiden. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$.<br>a) Visa att tiden för ett varv inte beror på protonens fart.<br>b) Hur många varv per sekund gör protonerna? Svara i megahertz.<br>c) Cyklotronens största banradie är $30\\ \\mathrm{cm}$. Hur stor rörelseenergi har protonerna när de lämnar cyklotronen? Svara i joule.<br>d) Spänningen som ger knuffarna är $20\\ \\mathrm{kV}$. Protonerna startar nästan från vila i mitten. Hur många varv gör en proton innan den lämnar cyklotronen, och hur lång tid tar det? Svara med antal varv och tiden i mikrosekunder.`,
+            answer: { value: 18, unit: 'MHz', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 18, unit: 'MHz', tol: 0.03 },
+                { del: 'c', value: 9.9e-13, unit: 'J', tol: 0.02 },
+                { del: 'd', value: 155, unit: 'varv', tol: 0.02, etikett: 'Antal varv:' },
+                { del: 'd', value: 8.5, unit: 'μs', tol: 0.03, etikett: '$t =$' },
+            ],
+            solution: `**a)** Den magnetiska kraften står vinkelrätt mot hastigheten och är centripetalkraften i banan:
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v}{q \\cdot B} \\tag{1} $$
+
+Ett varv är omkretsen $2\\pi r$, som protonen färdas med farten $v$:
+
+$$ T = \\frac{2\\pi \\cdot r}{v} $$
+
+Insättning av (1), $r = \\dfrac{m \\cdot v}{q \\cdot B}$, ger
+
+$$ T = \\frac{2\\pi}{v} \\cdot \\frac{m \\cdot v}{q \\cdot B} = \\frac{2\\pi \\cdot m}{q \\cdot B} $$
+
+Farten $v$ har strukits. En snabbare proton går i en större cirkel, men eftersom radien växer i samma takt som farten tar varvet lika lång tid.
+
+**Svar:** $T = \\dfrac{2\\pi \\cdot m}{q \\cdot B}$, som inte innehåller farten.
+
+**b)** Antalet varv per sekund är frekvensen:
+
+$$ f = \\frac{1}{T} = \\frac{q \\cdot B}{2\\pi \\cdot m} = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 1{,}2}{2\\pi \\cdot 1{,}673 \\cdot 10^{-27}} = 1{,}829 \\cdot 10^{7}\\ \\mathrm{Hz} \\approx 18\\ \\mathrm{MHz} $$
+
+**Svar:** Protonerna gör cirka $18$ miljoner varv per sekund, $18\\ \\mathrm{MHz}$.
+
+**c)** Ur (1) får vi farten vid den största radien:
+
+$$ v = \\frac{q \\cdot B \\cdot r}{m} = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 1{,}2 \\cdot 0{,}30}{1{,}673 \\cdot 10^{-27}} = 3{,}447 \\cdot 10^{7}\\ \\mathrm{m/s} $$
+
+$$ E_\\mathrm{k} = \\frac{m \\cdot v^2}{2} = \\frac{1{,}673 \\cdot 10^{-27} \\cdot (3{,}447 \\cdot 10^{7})^2}{2} = 9{,}94 \\cdot 10^{-13}\\ \\mathrm{J} \\approx 9{,}9 \\cdot 10^{-13}\\ \\mathrm{J} $$
+
+Rimlighet: farten är ungefär 11 % av ljusets fart, så den klassiska formeln för rörelseenergi ger ett gott närmevärde. Energin motsvarar cirka 6 MeV, vilket är typiskt för en liten cyklotron.
+
+**Svar:** Rörelseenergin är $9{,}9 \\cdot 10^{-13}\\ \\mathrm{J}$.
+
+**d)** Varje gång protonen passerar mellan cyklotronens två halvor gör det elektriska fältet arbetet $q \\cdot U$ på den. Det sker två gånger per varv, en gång vid varje halvvarv. Magnetfältet uträttar inget arbete, eftersom kraften är vinkelrät mot hastigheten. All rörelseenergi kommer alltså från passagerna:
+
+$$ N \\cdot 2 \\cdot q \\cdot U = E_\\mathrm{k} \\quad\\Leftrightarrow\\quad N = \\frac{E_\\mathrm{k}}{2 \\cdot q \\cdot U} $$
+
+där $N$ är antalet varv.
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+E_\\mathrm{k} = 9{,}940 \\cdot 10^{-13}\\ \\mathrm{J} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+U = 20\\ \\mathrm{kV} = 2{,}0 \\cdot 10^{4}\\ \\mathrm{V}
+\\end{array} \\right]
+$$
+
+$$ N = \\frac{9{,}940 \\cdot 10^{-13}}{2 \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{4}} = 155{,}1 \\approx 155 $$
+
+Enligt a) tar varje varv lika lång tid, $T = \\dfrac{1}{f}$, där $f = 1{,}829 \\cdot 10^{7}\\ \\mathrm{Hz}$ från b). Den totala tiden blir
+
+$$ t = N \\cdot T = \\frac{N}{f} = \\frac{155{,}1}{1{,}829 \\cdot 10^{7}} = 8{,}480 \\cdot 10^{-6}\\ \\mathrm{s} \\approx 8{,}5\\ \\mu\\mathrm{s} $$
+
+Rimlighet: en spänning på några tiotals kilovolt räcker inte långt i ett enda steg, men eftersom knuffarna upprepas drygt 300 gånger når protonen ändå flera megaelektronvolt. Att varvtiden är konstant är det som gör det möjligt att ge alla knuffar med en växelspänning med fast frekvens.
+
+**Svar:** Protonen gör cirka $155$ varv, och det tar $8{,}5\\ \\mu\\mathrm{s}$.`,
+        },
+        {
+            level: 3,
+            question: `En grupp elever undersöker en okänd laddad partikel. De skjuter in partikeln vinkelrätt mot ett magnetfält med flödestätheten $0{,}50\\ \\mathrm{T}$ med olika farter *v* och mäter banans radie *r*. Tabellen visar resultaten.
+
+| *v* (Mm/s) | *r* (cm) |
+|---|---|
+| 0,50 | 1,0 |
+| 1,0 | 2,1 |
+| 1,5 | 3,2 |
+| 2,0 | 4,1 |
+| 2,5 | 5,2 |
+
+Partikeln är en elektron, en proton eller en alfapartikel. Använd alla mätvärden för att bestämma kvoten $\\dfrac{q}{m}$ mellan partikelns laddning och massa, och avgör vilken partikel det är. Räkna med $e = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$, $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$, $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$ och alfapartikelns massa $6{,}645 \\cdot 10^{-27}\\ \\mathrm{kg}$ (laddning $2e$). Svara med $\\dfrac{q}{m}$ i C/kg.`,
+            answer: { value: 96000000, unit: 'C/kg', tol: 0.04 },
+            solution: `**Modell.** Den magnetiska kraften är centripetalkraften:
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m}{q \\cdot B} \\cdot v $$
+
+Med samma partikel och samma fält är $\\dfrac{m}{q \\cdot B}$ en konstant. Radien ska alltså vara proportionell mot farten, och en graf med *r* mot *v* ska vara en rät linje genom origo med lutningen
+
+$$ k = \\frac{m}{q \\cdot B} \\quad\\Leftrightarrow\\quad \\frac{q}{m} = \\frac{1}{k \\cdot B} $$
+
+**Grafen.** Mätpunkterna ligger nära en rät linje genom origo. En linje som anpassas till alla punkterna (till exempel med ett digitalt verktyg) har lutningen $2{,}08\\ \\mathrm{cm}$ per $\\mathrm{Mm/s}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 262" width="444" height="383" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="52" y1="222" x2="280" y2="222" stroke="#e2d9c6" stroke-width="1"/><line x1="52" y1="192" x2="280" y2="192" stroke="#e2d9c6" stroke-width="1"/><line x1="52" y1="162" x2="280" y2="162" stroke="#e2d9c6" stroke-width="1"/><line x1="52" y1="132" x2="280" y2="132" stroke="#e2d9c6" stroke-width="1"/><line x1="52" y1="102" x2="280" y2="102" stroke="#e2d9c6" stroke-width="1"/><line x1="52" y1="72" x2="280" y2="72" stroke="#e2d9c6" stroke-width="1"/><line x1="52" y1="42" x2="280" y2="42" stroke="#e2d9c6" stroke-width="1"/><line x1="52" y1="222" x2="52" y2="42" stroke="#e2d9c6" stroke-width="1"/><line x1="90" y1="222" x2="90" y2="42" stroke="#e2d9c6" stroke-width="1"/><line x1="128" y1="222" x2="128" y2="42" stroke="#e2d9c6" stroke-width="1"/><line x1="166" y1="222" x2="166" y2="42" stroke="#e2d9c6" stroke-width="1"/><line x1="204" y1="222" x2="204" y2="42" stroke="#e2d9c6" stroke-width="1"/><line x1="242" y1="222" x2="242" y2="42" stroke="#e2d9c6" stroke-width="1"/><line x1="280" y1="222" x2="280" y2="42" stroke="#e2d9c6" stroke-width="1"/><line x1="52" y1="222" x2="290" y2="222" stroke="#0f1620" stroke-width="1.5" stroke-linecap="butt"/><polygon points="290,226 298,222 290,218" fill="#0f1620"/><line x1="52" y1="222" x2="52" y2="32" stroke="#0f1620" stroke-width="1.5" stroke-linecap="butt"/><polygon points="56,32 52,24 48,32" fill="#0f1620"/><text x="46" y="196" font-size="12" fill="#0f1620" text-anchor="end">1</text><text x="46" y="166" font-size="12" fill="#0f1620" text-anchor="end">2</text><text x="46" y="136" font-size="12" fill="#0f1620" text-anchor="end">3</text><text x="46" y="106" font-size="12" fill="#0f1620" text-anchor="end">4</text><text x="46" y="76" font-size="12" fill="#0f1620" text-anchor="end">5</text><text x="46" y="46" font-size="12" fill="#0f1620" text-anchor="end">6</text><text x="90" y="238" font-size="12" fill="#0f1620" text-anchor="middle">0,5</text><text x="128" y="238" font-size="12" fill="#0f1620" text-anchor="middle">1</text><text x="166" y="238" font-size="12" fill="#0f1620" text-anchor="middle">1,5</text><text x="204" y="238" font-size="12" fill="#0f1620" text-anchor="middle">2</text><text x="242" y="238" font-size="12" fill="#0f1620" text-anchor="middle">2,5</text><text x="280" y="238" font-size="12" fill="#0f1620" text-anchor="middle">3</text><text x="46" y="238" font-size="12" fill="#0f1620" text-anchor="end">0</text><text x="298" y="254" font-size="13" fill="#0f1620" text-anchor="end"><tspan font-style="italic">v</tspan> (Mm/s)</text><text x="62" y="28" font-size="13" fill="#0f1620"><tspan font-style="italic">r</tspan> (cm)</text><line x1="52" y1="222" x2="268.6" y2="44.2" stroke="#2563c9" stroke-width="2"/><circle cx="90" cy="192" r="3.6" fill="#0f1620"/><circle cx="128" cy="159" r="3.6" fill="#0f1620"/><circle cx="166" cy="126" r="3.6" fill="#0f1620"/><circle cx="204" cy="99" r="3.6" fill="#0f1620"/><circle cx="242" cy="66" r="3.6" fill="#0f1620"/></svg>
+
+Att använda en anpassad linje i stället för ett enda mätvärde minskar inverkan av mätfelen i de enskilda punkterna.
+
+$$ k = \\frac{2{,}08 \\cdot 10^{-2}\\ \\mathrm{m}}{1{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}} = 2{,}08 \\cdot 10^{-8}\\ \\mathrm{s} $$
+
+$$ \\frac{q}{m} = \\frac{1}{2{,}08 \\cdot 10^{-8} \\cdot 0{,}50} = 9{,}615 \\cdot 10^{7}\\ \\mathrm{C/kg} \\approx 9{,}6 \\cdot 10^{7}\\ \\mathrm{C/kg} $$
+
+**Jämförelse med de tre partiklarna.**
+
+$$ \\text{elektron: } \\frac{1{,}602 \\cdot 10^{-19}}{9{,}109 \\cdot 10^{-31}} = 1{,}759 \\cdot 10^{11}\\ \\mathrm{C/kg} $$
+
+$$ \\text{proton: } \\frac{1{,}602 \\cdot 10^{-19}}{1{,}673 \\cdot 10^{-27}} = 9{,}576 \\cdot 10^{7}\\ \\mathrm{C/kg} $$
+
+$$ \\text{alfapartikel: } \\frac{2 \\cdot 1{,}602 \\cdot 10^{-19}}{6{,}645 \\cdot 10^{-27}} = 4{,}822 \\cdot 10^{7}\\ \\mathrm{C/kg} $$
+
+Det uppmätta värdet avviker mindre än 1 % från protonens. Alfapartikelns kvot är bara hälften så stor och elektronens nästan 2 000 gånger större.
+
+**Svar:** $\\dfrac{q}{m} \\approx 9{,}6 \\cdot 10^{7}\\ \\mathrm{C/kg}$, och partikeln är en proton.`,
+        },
+        {
+            level: 3,
+            question: `I ett laboratorium i Sverige skjuter en elektronkanon elektroner vågrätt mot norr, mot en skärm $0{,}30\\ \\mathrm{m}$ bort. Elektronerna har accelererats från vila genom spänningen $1{,}5\\ \\mathrm{kV}$. Jordens magnetfält har flödestätheten $50\\ \\mu\\mathrm{T}$ och är riktat snett nedåt mot norr, med vinkeln $72^\\circ$ mot horisontalplanet. Figuren visar uppställningen från sidan. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 202" width="426" height="256" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="10" y1="172" x2="330" y2="172" stroke="#0f1620" stroke-width="1.6"/><line x1="16" y1="172" x2="9" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="28" y1="172" x2="21" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="40" y1="172" x2="33" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="52" y1="172" x2="45" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="64" y1="172" x2="57" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="76" y1="172" x2="69" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="88" y1="172" x2="81" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="100" y1="172" x2="93" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="112" y1="172" x2="105" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="124" y1="172" x2="117" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="136" y1="172" x2="129" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="148" y1="172" x2="141" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="160" y1="172" x2="153" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="172" y1="172" x2="165" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="184" y1="172" x2="177" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="196" y1="172" x2="189" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="208" y1="172" x2="201" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="220" y1="172" x2="213" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="232" y1="172" x2="225" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="244" y1="172" x2="237" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="256" y1="172" x2="249" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="268" y1="172" x2="261" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="280" y1="172" x2="273" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="292" y1="172" x2="285" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="304" y1="172" x2="297" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="316" y1="172" x2="309" y2="179" stroke="#7a8190" stroke-width="1"/><line x1="328" y1="172" x2="321" y2="179" stroke="#7a8190" stroke-width="1"/><rect x="54" y="104" width="6" height="68" fill="#b9ad97"/><rect x="40" y="166" width="34" height="6" fill="#8d8270"/><rect x="28" y="86" width="56" height="18" rx="3" fill="#d9d2c2" stroke="#0f1620" stroke-width="1.4"/><rect x="84" y="90" width="8" height="10" fill="#9aa1ad" stroke="#0f1620" stroke-width="1.2"/><line x1="38" y1="86" x2="38" y2="104" stroke="#0f1620" stroke-width="0.9"/><line x1="46" y1="86" x2="46" y2="104" stroke="#0f1620" stroke-width="0.9"/><text x="56" y="78" font-size="12" fill="#0f1620" text-anchor="middle">Elektronkanon</text><line x1="92" y1="95" x2="272" y2="95" stroke="#2563c9" stroke-width="1.6" stroke-dasharray="6 4"/><rect x="272" y="52" width="7" height="120" fill="#cfd6df" stroke="#0f1620" stroke-width="1.3"/><text x="276" y="44" font-size="12" fill="#0f1620" text-anchor="middle">Skärm</text><line x1="92" y1="104" x2="92" y2="155" stroke="#7a8190" stroke-width="1" stroke-dasharray="3 3"/><line x1="182" y1="150" x2="99.5" y2="150" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="99.5,146.5 92.5,150 99.5,153.5" fill="#0f1620"/><line x1="182" y1="150" x2="264.5" y2="150" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="264.5,153.5 271.5,150 264.5,146.5" fill="#0f1620"/><text x="182" y="143" font-size="13" fill="#0f1620" text-anchor="middle">0,30 m</text><line x1="150" y1="14" x2="202" y2="14" stroke="#7a8190" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="150" y1="14" x2="166.4" y2="64.4" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/><polygon points="162.1,65.8 169.2,73 170.7,63" fill="#c0392b"/><text x="177.2" y="75" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><path d="M 178 14 A 28 28 0 0 1 158.7 40.6" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="184" y="43.7" font-size="13" fill="#0f1620" text-anchor="middle">72°</text><text x="14" y="194" font-size="13" fill="#0f1620">Söder</text><line x1="268" y1="189" x2="311" y2="189" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="311,192.5 318,189 311,185.5" fill="#0f1620"/><text x="262" y="194" font-size="13" fill="#0f1620" text-anchor="end">Norr</text></svg>
+
+a) Hur stor är den magnetiska kraften på en elektron i strålen? Svara i newton.<br>b) Åt vilket väderstreck avlänkas strålen?<br>c) Hur långt från den punkt där strålen skulle ha träffat utan magnetfält träffar den skärmen? Svara i centimeter.`,
+            answer: { value: 1.7e-16, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 1.7e-16, unit: 'N', tol: 0.03 },
+                { del: 'b' },
+                { del: 'c', value: 1.6, unit: 'cm', tol: 0.04 },
+            ],
+            solution: `**a)** Elektronernas fart fås ur energiprincipen, $q \\cdot U = \\dfrac{m \\cdot v^2}{2}$:
+
+$$ v = \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} = \\sqrt{\\frac{2 \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 1{,}5 \\cdot 10^{3}}{9{,}109 \\cdot 10^{-31}}} = 2{,}297 \\cdot 10^{7}\\ \\mathrm{m/s} $$
+
+I $F = q \\cdot v \\cdot B$ ska bara den del av fältet som är vinkelrät mot hastigheten räknas. Hastigheten är vågrät mot norr, så fältet delas upp i en vågrät komposant mot norr (längs hastigheten, ger ingen kraft) och en lodrät komposant nedåt. Den lodräta komposanten är motstående katet till vinkeln $72^\\circ$:
+
+$$ B_\\perp = B \\cdot \\sin 72^\\circ = 50 \\cdot 10^{-6} \\cdot \\sin 72^\\circ = 4{,}755 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+$$ F = 1{,}602 \\cdot 10^{-19} \\cdot 2{,}297 \\cdot 10^{7} \\cdot 4{,}755 \\cdot 10^{-5} = 1{,}7498 \\cdot 10^{-16}\\ \\mathrm{N} \\approx 1{,}7 \\cdot 10^{-16}\\ \\mathrm{N} $$
+
+**Svar:** Kraften är $1{,}7 \\cdot 10^{-16}\\ \\mathrm{N}$.
+
+**b)** Elektronerna är negativa och rör sig mot norr, så strömriktningen är mot söder. Med tummen mot söder och pekfingret nedåt (den komposant som ger kraft) pekar långfingret mot öster.
+
+**Svar:** Strålen avlänkas mot öster.
+
+**c)** Kraften är hela tiden vinkelrät mot hastigheten, så strålen följer en cirkelbåge i horisontalplanet. Vi antar att avlänkningen är liten, så att det bara är den lodräta komposanten som böjer strålen. Radien fås ur $q \\cdot v \\cdot B_\\perp = \\dfrac{m \\cdot v^2}{r}$:
+
+$$ r = \\frac{m \\cdot v}{q \\cdot B_\\perp} = \\frac{9{,}109 \\cdot 10^{-31} \\cdot 2{,}297 \\cdot 10^{7}}{1{,}602 \\cdot 10^{-19} \\cdot 4{,}755 \\cdot 10^{-5}} = 2{,}747\\ \\mathrm{m} $$
+
+Banans medelpunkt ligger på avståndet $r$ rakt öster om kanonens mynning. När strålen har kommit $L = 0{,}30\\ \\mathrm{m}$ mot norr har den enligt Pythagoras sats böjt av sträckan
+
+$$ s = r - \\sqrt{r^2 - L^2} $$
+
+österut från den raka linjen:
+
+$$ s = 2{,}747 - \\sqrt{2{,}747^2 - 0{,}30^2} = 0{,}0164\\ \\mathrm{m} \\approx 1{,}6\\ \\mathrm{cm} $$
+
+Rimlighet: radien är mer än nio gånger så lång som avståndet till skärmen, så avlänkningen är liten och antagandet håller. En förskjutning på över en centimeter syns tydligt, och därför skärmar man av elektronstrålar i noggranna instrument.
+
+**Svar:** Strålen träffar $1{,}6\\ \\mathrm{cm}$ från den punkt den skulle ha träffat utan magnetfält.`,
+        },
+        {
+            level: 3,
+            question: `En proton i solvinden kommer in i jordens magnetfält högt över polarområdet, där flödestätheten är $30\\ \\mu\\mathrm{T}$. Protonen har farten $5{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}$, och hastigheten bildar vinkeln $40^\\circ$ med fältlinjerna. Protonen följer då en skruvlinje runt fältlinjerna, som en utdragen spiralfjäder. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$, och anta att fältet är homogent.<br>a) Hur stor radie har skruvlinjen? Svara i meter.<br>b) Hur långt förflyttar sig protonen längs fältlinjerna under ett varv? Svara i meter.<br>c) Förklara varför protonens fart inte ändras av magnetfältet.`,
+            answer: { value: 110, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 110, unit: 'm', tol: 0.03 },
+                { del: 'b', value: 840, unit: 'm', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi delar upp hastigheten i en komposant längs fältet och en komposant vinkelrätt mot fältet:
+
+$$ v_\\parallel = v \\cdot \\cos 40^\\circ = 5{,}0 \\cdot 10^{5} \\cdot \\cos 40^\\circ = 3{,}830 \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+$$ v_\\perp = v \\cdot \\sin 40^\\circ = 5{,}0 \\cdot 10^{5} \\cdot \\sin 40^\\circ = 3{,}214 \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+Rörelsen längs fältet ger ingen magnetisk kraft, så $v_\\parallel$ är konstant. Rörelsen vinkelrätt mot fältet ger kraften $F = q \\cdot v_\\perp \\cdot B$, som står vinkelrätt mot $v_\\perp$ och gör den delen av rörelsen till en cirkel. Cirkeln som samtidigt glider fram längs fältlinjerna blir en skruvlinje. Kraften är centripetalkraften:
+
+$$ q \\cdot v_\\perp \\cdot B = \\frac{m \\cdot v_\\perp^2}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v_\\perp}{q \\cdot B} \\tag{1} $$
+
+$$ r = \\frac{1{,}673 \\cdot 10^{-27} \\cdot 3{,}214 \\cdot 10^{5}}{1{,}602 \\cdot 10^{-19} \\cdot 30 \\cdot 10^{-6}} = 111{,}9\\ \\mathrm{m} \\approx 1{,}1 \\cdot 10^{2}\\ \\mathrm{m} $$
+
+**Svar:** Skruvlinjens radie är cirka $110\\ \\mathrm{m}$.
+
+**b)** Tiden för ett varv är omkretsen genom farten i cirkeln. Insättning av (1), $r = \\dfrac{m \\cdot v_\\perp}{q \\cdot B}$, ger
+
+$$ T = \\frac{2\\pi \\cdot r}{v_\\perp} = \\frac{2\\pi \\cdot m}{q \\cdot B} = \\frac{2\\pi \\cdot 1{,}673 \\cdot 10^{-27}}{1{,}602 \\cdot 10^{-19} \\cdot 30 \\cdot 10^{-6}} = 2{,}187 \\cdot 10^{-3}\\ \\mathrm{s} $$
+
+Under den tiden rör sig protonen med den konstanta farten $v_\\parallel$ längs fältet:
+
+$$ s = v_\\parallel \\cdot T = 3{,}830 \\cdot 10^{5} \\cdot 2{,}187 \\cdot 10^{-3} = 837{,}6\\ \\mathrm{m} \\approx 8{,}4 \\cdot 10^{2}\\ \\mathrm{m} $$
+
+Rimlighet: $s > r$ stämmer med att vinkeln mot fältet är mindre än $45^\\circ$, så protonen rör sig mer längs fältet än runt det.
+
+**Svar:** Protonen förflyttar sig cirka $840\\ \\mathrm{m}$ längs fältlinjerna per varv.
+
+**c)** Den magnetiska kraften står alltid vinkelrätt mot hastigheten. En kraft vinkelrätt mot rörelsen uträttar inget arbete, så protonens rörelseenergi och därmed farten är oförändrade. Kraften ändrar bara rörelsens riktning.
+
+**Svar:** Kraften är vinkelrät mot hastigheten och uträttar därför inget arbete, så rörelseenergin och farten är konstanta.`,
+        },
+        {
+            level: 3,
+            question: `När en gammafoton passerar nära en atomkärna kan den omvandlas till en elektron och en positron. Positronen har samma massa som elektronen men positiv laddning. I ett försök bildas ett sådant par i punkten P i ett magnetfält med flödestätheten $5{,}0\\ \\mathrm{mT}$, riktat in i papperet. Positronen rör sig åt höger och elektronen åt vänster, båda med farten $2{,}0 \\cdot 10^{7}\\ \\mathrm{m/s}$, se figuren. Partiklarna påverkar inte varandra. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" width="355" height="241" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="23" y1="55" x2="33" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="33" y1="55" x2="23" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="23" y1="87" x2="33" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="33" y1="87" x2="23" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="23" y1="119" x2="33" y2="129" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="33" y1="119" x2="23" y2="129" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="23" y1="151" x2="33" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="33" y1="151" x2="23" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="55" y1="23" x2="65" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="65" y1="23" x2="55" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="55" y1="55" x2="65" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="65" y1="55" x2="55" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="55" y1="87" x2="65" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="65" y1="87" x2="55" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="55" y1="151" x2="65" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="65" y1="151" x2="55" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="87" y1="23" x2="97" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="97" y1="23" x2="87" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="87" y1="55" x2="97" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="97" y1="55" x2="87" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="87" y1="87" x2="97" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="97" y1="87" x2="87" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="87" y1="151" x2="97" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="97" y1="151" x2="87" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="119" y1="23" x2="129" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="129" y1="23" x2="119" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="119" y1="55" x2="129" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="129" y1="55" x2="119" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="119" y1="87" x2="129" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="129" y1="87" x2="119" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="151" y1="23" x2="161" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="161" y1="23" x2="151" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="151" y1="55" x2="161" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="161" y1="55" x2="151" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="151" y1="87" x2="161" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="161" y1="87" x2="151" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="183" y1="23" x2="193" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="193" y1="23" x2="183" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="183" y1="55" x2="193" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="193" y1="55" x2="183" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="183" y1="87" x2="193" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="193" y1="87" x2="183" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="183" y1="151" x2="193" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="193" y1="151" x2="183" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="215" y1="23" x2="225" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="225" y1="23" x2="215" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="215" y1="55" x2="225" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="225" y1="55" x2="215" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="215" y1="87" x2="225" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="225" y1="87" x2="215" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="215" y1="151" x2="225" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="225" y1="151" x2="215" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="247" y1="23" x2="257" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="23" x2="247" y2="33" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="247" y1="55" x2="257" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="55" x2="247" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="247" y1="87" x2="257" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="87" x2="247" y2="97" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="247" y1="119" x2="257" y2="129" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="119" x2="247" y2="129" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="247" y1="151" x2="257" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="257" y1="151" x2="247" y2="161" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="16" y="26" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><circle cx="140" cy="132" r="3.2" fill="#0f1620"/><text x="140" y="154" font-size="14" fill="#0f1620" text-anchor="middle">P</text><line x1="144" y1="132" x2="191" y2="132" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="191,136.5 200,132 191,127.5" fill="#1f2530"/><line x1="136" y1="132" x2="89" y2="132" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="89,127.5 80,132 89,136.5" fill="#1f2530"/><text x="208" y="137" font-size="15" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="72" y="137" font-size="15" fill="#1f2530" text-anchor="end"><tspan font-style="italic">v</tspan></text><text x="174" y="120" font-size="13" fill="#0f1620" text-anchor="middle">positron</text><text x="106" y="120" font-size="13" fill="#0f1620" text-anchor="middle">elektron</text></svg>
+
+a) Visa att partiklarna möts igen. Hur långt från P möts de? Svara i centimeter.<br>b) Hur lång tid efter att paret bildats möts de? Svara i nanosekunder.`,
+            answer: { value: 4.5, unit: 'cm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 4.5, unit: 'cm', tol: 0.03 },
+                { del: 'b', value: 3.6, unit: 'ns', tol: 0.03 },
+            ],
+            solution: `**a)** **Krafternas riktning i P.** Positronen är positiv och rör sig åt höger, så strömriktningen är åt höger. Elektronen är negativ och rör sig åt vänster, så även dess strömriktning är åt höger. Högerhandsregeln med tummen åt höger och pekfingret in i papperet ger för båda partiklarna en kraft uppåt i figuren.
+
+**Banornas storlek.** Kraften är centripetalkraften, så båda går i cirklar med radien
+
+$$ r = \\frac{m \\cdot v}{q \\cdot B} $$
+
+Partiklarna har samma massa, lika stor laddning och samma fart i samma fält, så radierna är lika stora.
+
+**Banornas läge.** Varje cirkels medelpunkt ligger avståndet $r$ från P i kraftens riktning, alltså rakt ovanför P. Båda medelpunkterna hamnar i samma punkt, så partiklarna rör sig på **samma** cirkel: positronen moturs och elektronen medurs. De går lika fort åt var sitt håll, så de har gått en halv cirkel var när de möts i cirkelns högsta punkt, en diameter rakt ovanför P.
+
+$$ r = \\frac{9{,}109 \\cdot 10^{-31} \\cdot 2{,}0 \\cdot 10^{7}}{1{,}602 \\cdot 10^{-19} \\cdot 5{,}0 \\cdot 10^{-3}} = 0{,}02274\\ \\mathrm{m} $$
+
+$$ 2r = 2 \\cdot 0{,}02274 = 0{,}04549\\ \\mathrm{m} \\approx 4{,}5\\ \\mathrm{cm} $$
+
+**Svar:** De möts $4{,}5\\ \\mathrm{cm}$ rakt ovanför P i figuren.
+
+**b)** Partiklarna möts efter en halv omloppstid, när var och en har gått sträckan $\\pi r$ med farten $v$:
+
+$$ t = \\frac{\\pi \\cdot r}{v} = \\frac{\\pi \\cdot 0{,}02274}{2{,}0 \\cdot 10^{7}} = 3{,}572 \\cdot 10^{-9}\\ \\mathrm{s} \\approx 3{,}6\\ \\mathrm{ns} $$
+
+Rimlighet: farten är bara 7 % av ljusets fart, så den klassiska räkningen fungerar. I verkligheten bildas paret oftast med hastigheter som pekar ungefär åt samma håll som fotonens rörelse, eftersom fotonens rörelsemängd följer med. Då hamnar partiklarna på olika cirklar och möts inte.
+
+**Svar:** De möts $3{,}6\\ \\mathrm{ns}$ efter att paret bildats.`,
         },
     ],
 
@@ -75491,11 +77322,11 @@ $$ B = \\frac{F}{I\\cdot l} = \\frac{0{,}50}{2{,}5 \\cdot 0{,}25} = 0{,}80\\ \\m
 
 ${makeBField({ width: 300, height: 200, bDir: 'right', bLabel: 'B = 0,60 T', wireOut: { label: 'I = 2,5 A' } })}`,
             answer: { value: 0.225, unit: 'N' },
-            solution: `**Steg 1 — kraftens storlek.**
+            solution: `**Steg 1: kraftens storlek.**
 
 $$ F = B\\cdot I\\cdot l = 0{,}60 \\cdot 2{,}5 \\cdot 0{,}15 = 0{,}225\\ \\mathrm{N} $$
 
-**Steg 2 — kraftens riktning med högerhandsregeln.**
+**Steg 2: kraftens riktning med högerhandsregeln.**
 
 - Tumme (ström) → **ut ur planet**
 - Pekfinger (B) → **åt höger** (från N till S)
@@ -75503,10 +77334,10 @@ $$ F = B\\cdot I\\cdot l = 0{,}60 \\cdot 2{,}5 \\cdot 0{,}15 = 0{,}225\\ \\mathr
 
 **Svar:** Kraften är $0{,}23\\ \\mathrm{N}$ riktad **uppåt**.
 
-**Generell slutsats:** Det är denna kraftverkan på strömförande ledare i magnetfält som driver **elektriska motorer** — i en motor är ledaren formad till en slinga som tvingas att vrida sig av kraften.`,
+**Generell slutsats:** Det är denna kraftverkan på strömförande ledare i magnetfält som driver **elektriska motorer**. I en motor är ledaren formad till en slinga som tvingas att vrida sig av kraften.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Två långa parallella ledare ligger på avståndet $2{,}0\\ \\mathrm{cm}$ från varandra. Båda för strömmen $5{,}0\\ \\mathrm{A}$ i samma riktning. Hur stor blir kraften per meter ledare, och är den attraherande eller repellerande? Räkna med $k = 2{,}0\\cdot 10^{-7}\\ \\mathrm{T\\cdot m/A}$.`,
             answer: { value: 2.5e-4, unit: 'N' },
             solution: `Kraften mellan två parallella ledare:
@@ -75529,12 +77360,12 @@ $$ F = 2{,}0\\cdot 10^{-7} \\cdot \\frac{5{,}0 \\cdot 5{,}0 \\cdot 1{,}0}{0{,}02
 
 **Svar:** Kraften är $0{,}25\\ \\mathrm{mN}$ per meter, **attraherande**.
 
-**Generell slutsats:** Parallella strömmar **i samma riktning** attraherar varandra; parallella strömmar **i motsatt riktning** repellerar. Detta är motsatt till hur elektriska laddningar beter sig — som är ett ovanligt mönster värt att komma ihåg.`,
+**Generell slutsats:** Parallella strömmar **i samma riktning** attraherar varandra; parallella strömmar **i motsatt riktning** repellerar. Detta är motsatt till hur elektriska laddningar beter sig, vilket är ett ovanligt mönster värt att komma ihåg.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En rak ledare med längden $20\\ \\mathrm{cm}$ och massan $5{,}0\\ \\mathrm{g}$ ligger horisontellt över två parallella skenor i ett vågrätt magnetfält $B$ som är vinkelrätt mot ledaren. När strömmen $I = 2{,}5\\ \\mathrm{A}$ släpps på *svävar ledaren* (den magnetiska kraften balanserar tyngdkraften). Bestäm magnetfältets flödestäthet $B$. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
             answer: { value: 0.098, unit: 'T' },
             solution: `**Insikten är att ledaren svävar när den magnetiska kraften $F = BIl$ är *exakt lika med* tyngdkraften $F_G = mg$**, riktade åt motsatta håll.
@@ -75559,6 +77390,718 @@ $$ B = \\frac{0{,}0050 \\cdot 9{,}82}{2{,}5 \\cdot 0{,}20} = \\frac{0{,}0491}{0{
 
 **Generell slutsats:** Kraftbalans-uppgifter kräver att man identifierar *alla* krafter som verkar på objektet (här tyngd nedåt + magnetisk kraft uppåt) och sätter dem lika när systemet är i jämvikt. Lägg också märke till fältets riktning: kraften $F = BIl$ är vinkelrät mot både ledaren och fältet, så för att kraften ska kunna peka uppåt måste fältet vara vågrätt och vinkelrätt mot ledaren.`,
         },
+        {
+            level: 1,
+            question: `En rak ledare ligger i ett homogent magnetfält som är riktat ut ur planet, mot läsaren. Strömmen i ledaren går åt vänster enligt figuren. Åt vilket håll verkar den magnetiska kraften på ledaren?
+
+${makeBField({ width: 300, height: 180, bDir: 'out', bLabel: 'B', wireH: { dir: 'left', label: 'I' } })}`,
+            choices: [
+                `Nedåt`,
+                `Åt höger`,
+                `Uppåt`,
+                `In i planet`,
+            ],
+            correct: 2,
+            solution: `Vi använder högerhandsregeln: tummen i strömmens riktning, pekfingret i fältets riktning och långfingret visar kraften.
+
+- Tummen (strömmen *I*) pekar **åt vänster**.
+- Pekfingret (fältet *B*) pekar **ut ur planet**, mot oss.
+- Långfingret (kraften *F*) pekar då **uppåt**.
+
+Kraften är alltid vinkelrät mot både strömmen och fältet, så den kan aldrig peka in i planet eller längs ledaren. Det utesluter två av alternativen direkt.
+
+**Svar:** Uppåt`,
+        },
+        {
+            level: 1,
+            question: `I ett ställverk leds strömmen genom två raka, parallella kopparskenor som är $1{,}2\\ \\mathrm{m}$ långa och sitter $8{,}0\\ \\mathrm{cm}$ från varandra. Vid full last går strömmen $400\\ \\mathrm{A}$ genom båda skenorna, men åt motsatta håll.<br>a) Hur stor är den magnetiska kraften mellan skenorna?<br>b) Dras skenorna mot varandra eller stöts de bort från varandra?`,
+            answer: { value: 0.48, unit: 'N' },
+            delsvar: [
+                { del: 'a', value: 0.48, unit: 'N', etikett: '$F =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kraften mellan två parallella strömförande ledare:
+
+$$ F = k \\cdot \\frac{I_1 \\cdot I_2 \\cdot l}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I_1 = I_2 = 400\\ \\mathrm{A} \\\\
+l = 1{,}2\\ \\mathrm{m} \\\\
+d = 8{,}0\\ \\mathrm{cm} = 0{,}080\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ F = 2{,}0 \\cdot 10^{-7} \\cdot \\frac{400 \\cdot 400 \\cdot 1{,}2}{0{,}080} = 0{,}48\\ \\mathrm{N} $$
+
+**Svar:** $0{,}48\\ \\mathrm{N}$
+
+**b)** Strömmar åt samma håll ger attraktion, strömmar åt motsatta håll ger repulsion. Här går strömmarna åt motsatta håll.
+
+**Svar:** Skenorna stöts bort från varandra.`,
+        },
+        {
+            level: 1,
+            question: `I en högtalare sitter en liten spole, talspolen, i spalten hos en permanentmagnet. Fältet i spalten har flödestätheten $1{,}1\\ \\mathrm{T}$ och är vinkelrätt mot tråden i hela spolen. När strömmen genom spolen är $0{,}80\\ \\mathrm{A}$ verkar kraften $2{,}2\\ \\mathrm{N}$ på spolen. Hur lång är tråden i talspolen? Ange svaret i meter.`,
+            answer: { value: 2.5, unit: 'm' },
+            solution: `Hela tråden ligger vinkelrätt mot fältet, så vi kan använda formeln för kraften på en strömförande ledare och lösa ut längden:
+
+$$ F = B \\cdot I \\cdot l \\quad\\Leftrightarrow\\quad l = \\frac{F}{B \\cdot I} $$
+
+$$
+\\left[ \\begin{array}{l}
+F = 2{,}2\\ \\mathrm{N} \\\\
+B = 1{,}1\\ \\mathrm{T} \\\\
+I = 0{,}80\\ \\mathrm{A}
+\\end{array} \\right]
+$$
+
+$$ l = \\frac{2{,}2}{1{,}1 \\cdot 0{,}80} = 2{,}5\\ \\mathrm{m} $$
+
+Rimlighet: spolen har många varv, så några meter tråd ryms gott i en spole med en diameter på några centimeter.
+
+**Svar:** $2{,}5\\ \\mathrm{m}$`,
+        },
+        {
+            level: 1,
+            question: `Två långa parallella ledare ligger nära varandra. Strömmen i den ena är $2{,}0\\ \\mathrm{A}$ och strömmen i den andra $6{,}0\\ \\mathrm{A}$, åt motsatta håll. Vilket påstående stämmer?`,
+            choices: [
+                `Ledarna dras mot varandra med lika stora krafter.`,
+                `Ledarna stöts bort från varandra med lika stora krafter.`,
+                `Ledarna stöts bort, och ledaren med $6{,}0\\ \\mathrm{A}$ får tre gånger så stor kraft.`,
+                `Ledarna stöts bort, och ledaren med $2{,}0\\ \\mathrm{A}$ får tre gånger så stor kraft.`,
+            ],
+            correct: 1,
+            solution: `**Riktningen:** strömmar åt motsatta håll ger repulsion, så ledarna stöts bort från varandra.
+
+**Storleken:** formeln
+
+$$ F = k \\cdot \\frac{I_1 \\cdot I_2 \\cdot l}{d} $$
+
+innehåller båda strömmarna som en produkt, $I_1 \\cdot I_2$. Kraften blir därför densamma oavsett vilken av ledarna vi räknar på. Det följer också av Newtons tredje lag: kraften från ledare 1 på ledare 2 är lika stor och motriktad kraften från ledare 2 på ledare 1.
+
+**Svar:** Ledarna stöts bort från varandra med lika stora krafter.`,
+        },
+        {
+            level: 2,
+            question: `En rak ledare med längden $40\\ \\mathrm{cm}$ ligger i ett homogent magnetfält med flödestätheten $0{,}25\\ \\mathrm{T}$. Ledaren bildar vinkeln $\\alpha = 30^\\circ$ med fältlinjerna, och strömmen i den är $6{,}0\\ \\mathrm{A}$.
+
+<svg viewBox="10 16 345 180" width="468" height="244" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett homogent magnetfalt B med vagrata faltlinjer at hoger. En rak ledare med strommen I snett uppat at hoger bildar vinkeln alfa med faltlinjerna."><line x1="20" y1="30" x2="330" y2="30" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="45.5,34.2 54.5,30 45.5,25.8" fill="#c0392b"/><line x1="20" y1="70" x2="330" y2="70" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="45.5,74.2 54.5,70 45.5,65.8" fill="#c0392b"/><line x1="20" y1="110" x2="330" y2="110" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="45.5,114.2 54.5,110 45.5,105.8" fill="#c0392b"/><line x1="20" y1="150" x2="330" y2="150" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="45.5,154.2 54.5,150 45.5,145.8" fill="#c0392b"/><line x1="80" y1="185" x2="150" y2="185" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="80" y1="185" x2="270.5" y2="75" stroke="#46628a" stroke-width="8" stroke-linecap="butt"/><polygon points="172.4,135.1 180.5,127 169.4,129.9" fill="#dfe8f2"/><path d="M 124 185 A 44 44 0 0 0 118.1 163" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="135.1" y="175.2" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">α</tspan></text><text x="337" y="35" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text><text x="217.7" y="134.4" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">I</tspan></text></svg>
+
+a) Hur stor är den magnetiska kraften på ledaren?<br>b) Ledaren vrids i fältet. Hur stor kan kraften som mest bli, och vilken vinkel $\\alpha$ ger den största kraften?`,
+            answer: { value: 0.30, unit: 'N' },
+            delsvar: [
+                { del: 'a', value: 0.30, unit: 'N', etikett: '$F =$' },
+                { del: 'b', value: 0.60, unit: 'N', etikett: '$F_{\\max} =$' },
+                { del: 'b', value: 90, unit: '°', etikett: '$\\alpha =$' },
+            ],
+            solution: `I formeln $F = B \\cdot I \\cdot l$ är *B* den del av flödestätheten som är **vinkelrät mot ledaren**. Vi delar därför upp fältet i en del längs ledaren och en del vinkelrätt mot den. Delen längs ledaren ger ingen kraft alls.
+
+Den vinkelräta delen är motstående katet till vinkeln $\\alpha$ i den rätvinkliga triangel som fältet bildar med ledaren:
+
+$$ B_\\perp = B \\cdot \\sin \\alpha $$
+
+**a)**
+
+$$ F = B_\\perp \\cdot I \\cdot l = B \\cdot \\sin \\alpha \\cdot I \\cdot l $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 0{,}25\\ \\mathrm{T} \\\\
+\\alpha = 30^\\circ \\\\
+I = 6{,}0\\ \\mathrm{A} \\\\
+l = 40\\ \\mathrm{cm} = 0{,}40\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ F = 0{,}25 \\cdot \\sin 30^\\circ \\cdot 6{,}0 \\cdot 0{,}40 = 0{,}25 \\cdot 0{,}5 \\cdot 6{,}0 \\cdot 0{,}40 = 0{,}30\\ \\mathrm{N} $$
+
+**Svar:** $0{,}30\\ \\mathrm{N}$
+
+**b)** $\\sin \\alpha$ är som störst, 1, när $\\alpha = 90^\\circ$. Då är ledaren vinkelrät mot fältlinjerna och hela fältet räknas:
+
+$$ F_{\\max} = B \\cdot I \\cdot l = 0{,}25 \\cdot 6{,}0 \\cdot 0{,}40 = 0{,}60\\ \\mathrm{N} $$
+
+Rimlighet: vid $30^\\circ$ fick vi halva den största kraften, eftersom $\\sin 30^\\circ = 0{,}5$.
+
+**Svar:** Som mest $0{,}60\\ \\mathrm{N}$, när ledaren är vinkelrät mot fältet ($\\alpha = 90^\\circ$).`,
+        },
+        {
+            level: 2,
+            question: `En elev mäter kraften på en $5{,}0\\ \\mathrm{cm}$ lång ledare som ligger vinkelrätt mot fältet mellan två magneter. Hon ändrar strömmen och får grafen nedan. Bestäm magnetfältets flödestäthet med hjälp av grafen. Ange svaret i tesla.
+
+${makeDiagram({ xMin: 0, xMax: 5, yMin: 0, yMax: 70, xTicks: [0, 1, 2, 3, 4, 5], yTicks: [0, 10, 20, 30, 40, 50, 60, 70], xLabel: '<tspan font-style="italic">I</tspan> (A)', yLabel: '<tspan font-style="italic">F</tspan> (mN)', paths: [{ points: [[0, 0], [5, 60]] }] })}`,
+            answer: { value: 0.24, unit: 'T' },
+            solution: `Enligt $F = B \\cdot I \\cdot l$ är kraften proportionell mot strömmen, och grafen är en rät linje genom origo. Linjens lutning är
+
+$$ \\frac{F}{I} = B \\cdot l $$
+
+Vi läser av en punkt långt ut på linjen, där den skär en rutlinje: vid $I = 5{,}0\\ \\mathrm{A}$ är $F = 60\\ \\mathrm{mN}$.
+
+$$ B \\cdot l = \\frac{F}{I} \\quad\\Leftrightarrow\\quad B = \\frac{F}{I \\cdot l} $$
+
+$$
+\\left[ \\begin{array}{l}
+F = 60\\ \\mathrm{mN} = 0{,}060\\ \\mathrm{N} \\\\
+I = 5{,}0\\ \\mathrm{A} \\\\
+l = 5{,}0\\ \\mathrm{cm} = 0{,}050\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{0{,}060}{5{,}0 \\cdot 0{,}050} = 0{,}24\\ \\mathrm{T} $$
+
+Att använda en punkt långt ut på linjen, i stället för en nära origo, ger en noggrannare avläsning.
+
+Rimlighet: några tiondels tesla är typiskt för fältet mellan två starka permanentmagneter.
+
+**Svar:** $0{,}24\\ \\mathrm{T}$`,
+        },
+        {
+            level: 2,
+            question: `En hästskomagnet står på en digitalvåg. En rak ledare hålls fast av ett stativ så att den går genom fältet mellan polerna, vinkelrätt mot fältlinjerna. Den del av ledaren som ligger i fältet är $5{,}0\\ \\mathrm{cm}$ lång. Utan ström visar vågen $245{,}30\\ \\mathrm{g}$. När strömmen $3{,}0\\ \\mathrm{A}$ slås på visar vågen $247{,}14\\ \\mathrm{g}$.
+
+<svg viewBox="34 36 232 184" width="315" height="250" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En hastskomagnet star pa en digital vag. Vanstra benet ar nordandan och hogra sydandan. Mellan polerna, i magnetfaltet, gar en rak ledare vinkelratt mot bildens plan. Ledaren halls fast av ett stativ som inte ar ritat."><rect x="40" y="180" width="220" height="34" rx="5" fill="#d9d3c4" stroke="#0f1620" stroke-width="1.4"/><rect x="188" y="188" width="58" height="18" rx="2" fill="#2b3a2e"/><text x="241" y="202" text-anchor="end" font-size="11" fill="#cfe8c6">g</text><rect x="62" y="172" width="176" height="8" fill="#9aa1ab" stroke="#0f1620" stroke-width="1.1"/><path d="M 90 60 L 125 60 L 125 138 L 175 138 L 175 60 L 210 60 L 210 172 L 90 172 Z" fill="#5d646e" stroke="#0f1620" stroke-width="1.2"/><rect x="90" y="60" width="35" height="36" fill="#c0392b" stroke="#0f1620" stroke-width="1.2"/><rect x="175" y="60" width="35" height="36" fill="#ffffff" stroke="#0f1620" stroke-width="1.2"/><text x="107.5" y="83" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">N</text><text x="192.5" y="83" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff" stroke="#0f1620" stroke-width="1.1" paint-order="stroke">S</text><line x1="126" y1="65" x2="174" y2="65" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="145.5,69.2 154.5,65 145.5,60.8" fill="#c0392b"/><line x1="126" y1="91" x2="174" y2="91" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="145.5,95.2 154.5,91 145.5,86.8" fill="#c0392b"/><circle cx="150" cy="78" r="7" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.6"/><text x="150" y="50" text-anchor="middle" font-size="13" fill="#0f1620">ledare</text><text x="54" y="202" text-anchor="start" font-size="12" fill="#0f1620">våg</text></svg>
+
+a) Bestäm den magnetiska flödestätheten mellan polerna.<br>b) Går strömmen in i planet eller ut ur planet? Motivera ditt svar.`,
+            answer: { value: 0.12, unit: 'T' },
+            delsvar: [
+                { del: 'a', value: 0.12, unit: 'T', etikett: '$B =$' },
+                { del: 'b' },
+            ],
+            solution: `Magnetfältet utövar en kraft på ledaren. Enligt Newtons tredje lag utövar ledaren en lika stor och motriktad kraft på magneten. Det är den kraften som vågen känner av.
+
+**a)** Vågen visar $247{,}14 - 245{,}30 = 1{,}84\\ \\mathrm{g}$ mer. Det betyder att magneten trycks nedåt med en kraft lika stor som tyngden av $1{,}84\\ \\mathrm{g}$:
+
+$$ F = \\Delta m \\cdot g = 0{,}00184 \\cdot 9{,}82 = 0{,}0180688\\ \\mathrm{N} $$
+
+Samma kraft verkar på ledaren. Vi löser ut *B* ur formeln för kraften på en strömförande ledare:
+
+$$ F = B \\cdot I \\cdot l \\quad\\Leftrightarrow\\quad B = \\frac{F}{I \\cdot l} $$
+
+$$
+\\left[ \\begin{array}{l}
+F = 0{,}0180688\\ \\mathrm{N} \\\\
+I = 3{,}0\\ \\mathrm{A} \\\\
+l = 5{,}0\\ \\mathrm{cm} = 0{,}050\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{0{,}0180688}{3{,}0 \\cdot 0{,}050} = 0{,}12045\\ldots\\ \\mathrm{T} \\approx 0{,}12\\ \\mathrm{T} $$
+
+Strömmen och längden har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** $0{,}12\\ \\mathrm{T}$
+
+**b)** Magneten trycks **nedåt** (vågen visar mer), så kraften på ledaren är riktad **uppåt**. Fältet går från nordändan till sydändan, alltså åt höger i figuren. Med högerhandsregeln ska pekfingret peka åt höger och långfingret uppåt. Då pekar tummen ut ur planet, mot oss.
+
+**Svar:** Strömmen går ut ur planet.`,
+        },
+        {
+            level: 2,
+            question: `Tre långa, raka och parallella ledare A, B och C ligger i samma plan med avståndet $d = 2{,}0\\ \\mathrm{cm}$ mellan grannarna. Strömmen är $10\\ \\mathrm{A}$ i alla tre, men i C går den åt motsatt håll mot i A och B (se figuren).
+
+<svg viewBox="40 20 220 180" width="299" height="244" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre parallella lodrata ledare A, B och C med avstandet d mellan grannarna. Strommen gar uppat i A och B och nedat i C."><line x1="70" y1="30" x2="70" y2="170" stroke="#46628a" stroke-width="7" stroke-linecap="butt"/><polygon points="73,79.8 70,68.8 67,79.8" fill="#dfe8f2"/><line x1="150" y1="30" x2="150" y2="170" stroke="#46628a" stroke-width="7" stroke-linecap="butt"/><polygon points="153,79.8 150,68.8 147,79.8" fill="#dfe8f2"/><line x1="230" y1="30" x2="230" y2="170" stroke="#46628a" stroke-width="7" stroke-linecap="butt"/><polygon points="227,69.8 230,80.8 233,69.8" fill="#dfe8f2"/><text x="70" y="192" text-anchor="middle" font-size="14" fill="#0f1620">A</text><text x="150" y="192" text-anchor="middle" font-size="14" fill="#0f1620">B</text><text x="230" y="192" text-anchor="middle" font-size="14" fill="#0f1620">C</text><line x1="77" y1="120" x2="143" y2="120" stroke="#0f1620" stroke-width="1.1"/><polygon points="75,120 83,116.5 83,123.5" fill="#0f1620"/><polygon points="145,120 137,116.5 137,123.5" fill="#0f1620"/><text x="110" y="113" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">d</tspan></text><line x1="157" y1="120" x2="223" y2="120" stroke="#0f1620" stroke-width="1.1"/><polygon points="155,120 163,116.5 163,123.5" fill="#0f1620"/><polygon points="225,120 217,116.5 217,123.5" fill="#0f1620"/><text x="190" y="113" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">d</tspan></text></svg>
+
+a) Bestäm storlek och riktning på den resulterande kraften per meter på ledare B.<br>b) Bestäm storlek och riktning på den resulterande kraften per meter på ledare A.<br>Ange storleken i mN.`,
+            answer: { value: 2.0, unit: 'mN' },
+            delsvar: [
+                { del: 'a', value: 2.0, unit: 'mN', etikett: '$F_\\mathrm{B} =$' },
+                { del: 'b', value: 0.50, unit: 'mN', etikett: '$F_\\mathrm{A} =$' },
+            ],
+            solution: `Varje ledare påverkas av de två andra. Vi räknar ut varje kraft för sig med
+
+$$ F = k \\cdot \\frac{I_1 \\cdot I_2 \\cdot l}{d} $$
+
+och bestämmer riktningen med regeln att strömmar åt samma håll attraherar och strömmar åt motsatta håll repellerar. Sedan lägger vi ihop krafterna, som alla ligger längs samma linje.
+
+$$
+\\left[ \\begin{array}{l}
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I_1 = I_2 = 10\\ \\mathrm{A} \\\\
+l = 1{,}0\\ \\mathrm{m} \\\\
+d = 2{,}0\\ \\mathrm{cm} = 0{,}020\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+Kraften mellan två grannar (avståndet *d*):
+
+$$ F_d = 2{,}0 \\cdot 10^{-7} \\cdot \\frac{10 \\cdot 10 \\cdot 1{,}0}{0{,}020} = 1{,}0 \\cdot 10^{-3}\\ \\mathrm{N} = 1{,}0\\ \\mathrm{mN} $$
+
+Kraften mellan A och C (avståndet $2d$) blir hälften så stor, eftersom kraften är omvänt proportionell mot avståndet:
+
+$$ F_{2d} = 0{,}50\\ \\mathrm{mN} $$
+
+**a)** Ledare B:
+
+- A har ström åt samma håll som B, så B **dras mot A**, åt vänster, med $1{,}0\\ \\mathrm{mN}$.
+- C har ström åt motsatt håll, så B **stöts bort från C**, också åt vänster, med $1{,}0\\ \\mathrm{mN}$.
+
+Krafterna har samma riktning och adderas:
+
+$$ F_\\mathrm{B} = 1{,}0 + 1{,}0 = 2{,}0\\ \\mathrm{mN} $$
+
+**Svar:** $2{,}0\\ \\mathrm{mN}$ per meter, åt vänster (mot A)
+
+**b)** Ledare A:
+
+- B har ström åt samma håll, så A **dras mot B**, åt höger, med $1{,}0\\ \\mathrm{mN}$.
+- C har ström åt motsatt håll, så A **stöts bort från C**, åt vänster, med $0{,}50\\ \\mathrm{mN}$.
+
+Krafterna är motriktade, så vi tar skillnaden:
+
+$$ F_\\mathrm{A} = 1{,}0 - 0{,}50 = 0{,}50\\ \\mathrm{mN} $$
+
+**Svar:** $0{,}50\\ \\mathrm{mN}$ per meter, åt höger (mot B)`,
+        },
+        {
+            level: 2,
+            question: `En metallstav med massan $30\\ \\mathrm{g}$ ligger tvärs över två vågräta skenor som sitter $12\\ \\mathrm{cm}$ från varandra. Ett lodrätt magnetfält med flödestätheten $0{,}15\\ \\mathrm{T}$ går genom uppställningen. Friktionstalet mellan staven och skenorna är $0{,}20$. Hur stor ström måste skickas genom staven, via skenorna, för att staven ska börja glida? Ange svaret i ampere.`,
+            answer: { value: 3.3, unit: 'A' },
+            solution: `Fältet är lodrätt och staven vågrät, så fältet är vinkelrätt mot staven. Den magnetiska kraften $F = B \\cdot I \\cdot l$ blir då vågrät, längs skenorna. Staven börjar glida när den magnetiska kraften blir lika stor som den största friktionskraften.
+
+Staven ligger på vågrätt underlag, så normalkraften är lika stor som tyngdkraften, $F_\\mathrm{N} = F_\\mathrm{G} = m \\cdot g$. Den största friktionskraften är
+
+$$ F_\\mathrm{f} = \\mu \\cdot F_\\mathrm{N} = \\mu \\cdot m \\cdot g $$
+
+Villkoret för att staven ska börja glida:
+
+$$ B \\cdot I \\cdot l = \\mu \\cdot m \\cdot g \\quad\\Leftrightarrow\\quad I = \\frac{\\mu \\cdot m \\cdot g}{B \\cdot l} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu = 0{,}20 \\\\
+m = 30\\ \\mathrm{g} = 0{,}030\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+B = 0{,}15\\ \\mathrm{T} \\\\
+l = 12\\ \\mathrm{cm} = 0{,}12\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+Längden *l* är den del av staven som strömmen går igenom, alltså avståndet mellan skenorna.
+
+$$ I = \\frac{0{,}20 \\cdot 0{,}030 \\cdot 9{,}82}{0{,}15 \\cdot 0{,}12} = \\frac{0{,}05892}{0{,}018} = 3{,}2733\\ldots\\ \\mathrm{A} \\approx 3{,}3\\ \\mathrm{A} $$
+
+Rimlighet: några ampere är en ström som ett vanligt laboratorieaggregat kan ge.
+
+**Svar:** $3{,}3\\ \\mathrm{A}$`,
+        },
+        {
+            level: 3,
+            question: `En rak metallstav med längden $20\\ \\mathrm{cm}$ och massan $12\\ \\mathrm{g}$ hänger vågrätt i två lätta, ledande trådar, en i varje ände. Hela uppställningen befinner sig i ett lodrätt magnetfält med flödestätheten $0{,}30\\ \\mathrm{T}$. När en ström skickas genom staven svänger den ut och hänger stilla med trådarna i vinkeln $\\alpha = 25^\\circ$ mot lodlinjen. Figuren visar staven sedd längs sin egen längd.
+
+<svg viewBox="40 14 290 182" width="394" height="247" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Staven sedd langs sin egen langd. Den hanger i en trad fran en upphangning och har svangt ut at hoger sa att traden bildar vinkeln alfa med lodlinjen. Strommen i staven gar in i bildens plan. Magnetfaltet B ar lodratt uppat."><line x1="60" y1="190" x2="60" y2="20" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="64.2,114.5 60,105.5 55.8,114.5" fill="#c0392b"/><line x1="105" y1="190" x2="105" y2="20" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="109.2,114.5 105,105.5 100.8,114.5" fill="#c0392b"/><line x1="255" y1="190" x2="255" y2="20" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="259.2,114.5 255,105.5 250.8,114.5" fill="#c0392b"/><line x1="300" y1="190" x2="300" y2="20" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="304.2,114.5 300,105.5 295.8,114.5" fill="#c0392b"/><text x="308" y="34" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text><rect x="118" y="24" width="64" height="8" fill="#9aa1ab" stroke="#0f1620" stroke-width="1.1"/><line x1="150" y1="32" x2="150" y2="175" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="150" y1="32" x2="200.7" y2="140.8" stroke="#0f1620" stroke-width="1.4"/><path d="M 150 74 A 42 42 0 0 0 167.7 70.1" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="161.1" y="92.7" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">α</tspan></text><circle cx="200.7" cy="149.8" r="9" fill="#c8ccd2" stroke="#0f1620" stroke-width="1.6"/><line x1="195.3" y1="144.4" x2="206.1" y2="155.2" stroke="#0f1620" stroke-width="1.6"/><line x1="206.1" y1="144.4" x2="195.3" y2="155.2" stroke="#0f1620" stroke-width="1.6"/><text x="215.7" y="154.8" text-anchor="start" font-size="13" fill="#0f1620">stav</text></svg>
+
+a) Hur stor är strömmen genom staven?<br>b) Staven byts mot en stav som är dubbelt så lång men gjord av samma tråd, och den får samma ström. Visa att utslagsvinkeln blir densamma.<br>c) Staven från a) får samma ström som i a), men magnetfältet kan nu riktas om i bildens plan. Hur liten kan flödestätheten vara om staven ändå ska hänga stilla med trådarna i vinkeln $25^\\circ$ mot lodlinjen, och åt vilket håll ska fältet då peka?`,
+            answer: { value: 0.92, unit: 'A' },
+            delsvar: [
+                { del: 'a', value: 0.92, unit: 'A', etikett: '$I =$' },
+                { del: 'b' },
+                { del: 'c', value: 0.27, unit: 'T', etikett: '$B_{\\min} =$' },
+            ],
+            solution: `Staven påverkas av tre krafter: tyngdkraften $F_\\mathrm{G} = m \\cdot g$ lodrätt nedåt, trådkraften $F_\\mathrm{S}$ längs trådarna och den magnetiska kraften *F*. Fältet är lodrätt och staven vågrät, så hela fältet är vinkelrätt mot staven och den magnetiska kraften är **vågrät**:
+
+$$ F = B \\cdot I \\cdot l \\qquad (1) $$
+
+Staven hänger stilla, så krafterna tar ut varandra. Vi delar upp trådkraften i en lodrät och en vågrät del:
+
+- Lodrätt: $F_\\mathrm{S} \\cdot \\cos \\alpha = m \\cdot g \\qquad (2)$
+- Vågrätt: $F_\\mathrm{S} \\cdot \\sin \\alpha = F \\qquad (3)$
+
+Ekvation (3) delad med ekvation (2) ger, eftersom $F_\\mathrm{S}$ förkortas bort:
+
+$$ \\tan \\alpha = \\frac{F}{m \\cdot g} $$
+
+Insättning av (1), $F = B \\cdot I \\cdot l$, ger
+
+$$ \\tan \\alpha = \\frac{B \\cdot I \\cdot l}{m \\cdot g} \\qquad (4) $$
+
+**a)** Vi löser ut *I* ur (4):
+
+$$ I = \\frac{m \\cdot g \\cdot \\tan \\alpha}{B \\cdot l} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 12\\ \\mathrm{g} = 0{,}012\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+\\alpha = 25^\\circ \\\\
+B = 0{,}30\\ \\mathrm{T} \\\\
+l = 20\\ \\mathrm{cm} = 0{,}20\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{0{,}012 \\cdot 9{,}82 \\cdot \\tan 25^\\circ}{0{,}30 \\cdot 0{,}20} = \\frac{0{,}11784 \\cdot 0{,}46630\\ldots}{0{,}060} = 0{,}91582\\ldots\\ \\mathrm{A} \\approx 0{,}92\\ \\mathrm{A} $$
+
+Rimlighet: den magnetiska kraften blir $0{,}30 \\cdot 0{,}9158 \\cdot 0{,}20 \\approx 0{,}055\\ \\mathrm{N}$, knappt hälften av tyngdkraften $0{,}118\\ \\mathrm{N}$. Det stämmer med $\\tan 25^\\circ \\approx 0{,}47$.
+
+**Svar:** $0{,}92\\ \\mathrm{A}$
+
+**b)** En stav av samma tråd har samma massa per längdenhet. Vi kallar den $\\lambda$ (kg/m), så att $m = \\lambda \\cdot l$. Insättning i (4), $\\tan \\alpha = \\dfrac{B \\cdot I \\cdot l}{m \\cdot g}$, ger
+
+$$ \\tan \\alpha = \\frac{B \\cdot I \\cdot l}{\\lambda \\cdot l \\cdot g} = \\frac{B \\cdot I}{\\lambda \\cdot g} $$
+
+Längden *l* förkortas bort. En dubbelt så lång stav får dubbelt så stor magnetisk kraft, men också dubbelt så stor tyngd, och förhållandet mellan krafterna är detsamma. Med samma *B*, *I*, $\\lambda$ och *g* blir därför $\\tan \\alpha$ och vinkeln densamma.
+
+**Svar:** Utslagsvinkeln beror inte på stavens längd, eftersom både den magnetiska kraften och tyngdkraften är proportionella mot längden.
+
+**c)** Strömmen går fortfarande in i planet, så den magnetiska kraften är vinkelrät mot staven och ligger i bildens plan, men dess riktning beror nu på hur fältet pekar. Staven hänger stilla, så de tre krafterna bildar en sluten krafttriangel:
+
+- tyngdkraften $F_\\mathrm{G} = m \\cdot g$ är helt bestämd, lodrätt nedåt,
+- trådkraften $F_\\mathrm{S}$ har en bestämd **riktning**, längs trådarna med vinkeln $25^\\circ$ mot lodlinjen, men valfri storlek,
+- den magnetiska kraften *F* ska sluta triangeln från spetsen av $F_\\mathrm{G}$ till trådens linje.
+
+Den kortaste sträckan från en punkt till en linje är den som är **vinkelrät** mot linjen. Den magnetiska kraften blir alltså minst när den är vinkelrät mot trådarna. Då är $F_\\mathrm{G}$ hypotenusa och *F* motstående katet till vinkeln $\\alpha$ i krafttriangeln:
+
+$$ F_{\\min} = m \\cdot g \\cdot \\sin \\alpha \\qquad (5) $$
+
+Insättning av (1), $F = B \\cdot I \\cdot l$, i (5) ger
+
+$$ B_{\\min} \\cdot I \\cdot l = m \\cdot g \\cdot \\sin \\alpha \\quad\\Leftrightarrow\\quad B_{\\min} = \\frac{m \\cdot g \\cdot \\sin \\alpha}{I \\cdot l} $$
+
+Strömmen är den oavrundade från a), $I = 0{,}91582\\ldots\\ \\mathrm{A}$:
+
+$$ B_{\\min} = \\frac{0{,}012 \\cdot 9{,}82 \\cdot \\sin 25^\\circ}{0{,}91582\\ldots \\cdot 0{,}20} = \\frac{0{,}049801\\ldots}{0{,}18316\\ldots} = 0{,}27189\\ldots\\ \\mathrm{T} \\approx 0{,}27\\ \\mathrm{T} $$
+
+**Fältets riktning:** kraften ska vara vinkelrät mot trådarna och peka snett uppåt åt höger, bort från lodlinjen. Fältet är vinkelrätt mot både strömmen och kraften, så det måste ligga **längs trådarna**. Högerhandsregeln med tummen in i planet och långfingret snett uppåt åt höger ger pekfingret längs trådarna uppåt, mot upphängningen. Det stämmer med a): där pekade fältet rakt uppåt och kraften vågrätt åt höger, och nu är båda vridna $25^\\circ$ moturs.
+
+Rimlighet: $0{,}27\\ \\mathrm{T}$ är mindre än $0{,}30\\ \\mathrm{T}$ i a). Ett lodrätt fält ger en vågrät kraft, och bara en del av den behövs för att hålla staven ute; resten gör trådkraften större.
+
+**Svar:** Som minst $0{,}27\\ \\mathrm{T}$, med fältet riktat längs trådarna uppåt mot upphängningen ($25^\\circ$ från lodlinjen).`,
+        },
+        {
+            level: 3,
+            question: `En lång, rak ledare är fastsatt på ett vågrätt bord och för strömmen $80\\ \\mathrm{A}$. En lätt aluminiumremsa ligger parallellt med ledaren, rakt ovanför den. Remsan väger $1{,}5\\ \\mathrm{g}$ per meter och får strömmen $30\\ \\mathrm{A}$ via mjuka tilledningar. Remsan kan bara röra sig i höjdled och svävar fritt ovanför ledaren.<br>a) Åt vilket håll måste strömmen i remsan gå, jämfört med strömmen i ledaren?<br>b) På vilket avstånd från ledaren svävar remsan? Ange svaret i cm.<br>c) Är jämvikten stabil i höjdled, det vill säga återvänder remsan om den knuffas lite uppåt eller nedåt? Motivera ditt svar.`,
+            answer: { value: 3.3, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3.3, unit: 'cm', etikett: '$d =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Remsan ligger ovanför ledaren och tyngdkraften drar den nedåt. För att den ska sväva måste den magnetiska kraften peka uppåt, alltså bort från ledaren. Ledarna ska alltså stöta bort varandra, och det gör de när strömmarna går åt motsatta håll.
+
+**Svar:** Strömmen i remsan måste gå åt motsatt håll mot strömmen i ledaren.
+
+**b)** Remsan svävar när den magnetiska kraften är lika stor som tyngdkraften. Vi räknar på en meter av remsan, $l = 1{,}0\\ \\mathrm{m}$, som har massan $m = 1{,}5\\ \\mathrm{g}$:
+
+$$ k \\cdot \\frac{I_1 \\cdot I_2 \\cdot l}{d} = m \\cdot g \\quad\\Leftrightarrow\\quad d = \\frac{k \\cdot I_1 \\cdot I_2 \\cdot l}{m \\cdot g} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I_1 = 80\\ \\mathrm{A} \\\\
+I_2 = 30\\ \\mathrm{A} \\\\
+l = 1{,}0\\ \\mathrm{m} \\\\
+m = 1{,}5\\ \\mathrm{g} = 1{,}5 \\cdot 10^{-3}\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{N/kg}
+\\end{array} \\right]
+$$
+
+$$ d = \\frac{2{,}0 \\cdot 10^{-7} \\cdot 80 \\cdot 30 \\cdot 1{,}0}{1{,}5 \\cdot 10^{-3} \\cdot 9{,}82} = \\frac{4{,}8 \\cdot 10^{-4}}{0{,}01473} = 0{,}03258\\ldots\\ \\mathrm{m} \\approx 3{,}3\\ \\mathrm{cm} $$
+
+Lägg märke till att längden *l* inte spelar någon roll: både kraften och tyngden är proportionella mot längden.
+
+**Svar:** $3{,}3\\ \\mathrm{cm}$
+
+**c)** Tyngdkraften är konstant, men den magnetiska kraften är omvänt proportionell mot avståndet *d*.
+
+- Knuffas remsan **nedåt** minskar *d*, och den magnetiska kraften blir **större** än tyngdkraften. Den resulterande kraften pekar uppåt, tillbaka mot jämviktsläget.
+- Knuffas remsan **uppåt** ökar *d*, och den magnetiska kraften blir **mindre** än tyngdkraften. Den resulterande kraften pekar nedåt, tillbaka mot jämviktsläget.
+
+I båda fallen strävar den resulterande kraften tillbaka mot jämviktsläget. (Hade remsan i stället hängt **under** en ledare och hållits uppe av attraktion, hade det blivit tvärtom: en liten rörelse nedåt hade försvagat kraften och remsan hade fallit.)
+
+**Svar:** Ja, jämvikten är stabil i höjdled, eftersom den repellerande kraften växer när remsan närmar sig ledaren och avtar när den rör sig bort.`,
+        },
+        {
+            level: 3,
+            question: `En vågrät kraftledning är $100\\ \\mathrm{m}$ lång mellan två stolpar och för strömmen $500\\ \\mathrm{A}$. Jordens magnetfält har där flödestätheten $50\\ \\mathrm{\\mu T}$. Fältet pekar mot norr men lutar nedåt, så att det bildar vinkeln $72^\\circ$ med det vågräta markplanet.<br>a) Hur stor magnetisk kraft verkar på ledningen om den går i nord–sydlig riktning?<br>b) Hur stor magnetisk kraft verkar på ledningen om den i stället går i öst–västlig riktning, med strömmen mot öster? Bestäm också kraftens riktning.<br>Ange storleken i newton.`,
+            answer: { value: 2.4, unit: 'N' },
+            delsvar: [
+                { del: 'a', value: 2.4, unit: 'N', etikett: '$F =$' },
+                { del: 'b', value: 2.5, unit: 'N', etikett: '$F =$' },
+            ],
+            solution: `I $F = B \\cdot I \\cdot l$ är *B* den del av fältet som är **vinkelrät mot ledningen**. Vi delar därför upp jordens fält i en vågrät del, som pekar mot norr, och en lodrät del, som pekar nedåt:
+
+$$ B_\\mathrm{v} = B \\cdot \\cos 72^\\circ \\ \\text{(vågrät)} \\qquad B_\\mathrm{l} = B \\cdot \\sin 72^\\circ \\ \\text{(lodrät)} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 50\\ \\mathrm{\\mu T} = 50 \\cdot 10^{-6}\\ \\mathrm{T} \\\\
+I = 500\\ \\mathrm{A} \\\\
+l = 100\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+**a)** En ledning i nord–sydlig riktning är parallell med fältets vågräta del, som därför inte ger någon kraft. Bara den lodräta delen är vinkelrät mot ledningen:
+
+$$ F = B \\cdot \\sin 72^\\circ \\cdot I \\cdot l = 50 \\cdot 10^{-6} \\cdot \\sin 72^\\circ \\cdot 500 \\cdot 100 = 2{,}3776\\ldots\\ \\mathrm{N} \\approx 2{,}4\\ \\mathrm{N} $$
+
+**Svar:** $2{,}4\\ \\mathrm{N}$
+
+**b)** En ledning i öst–västlig riktning är vinkelrät mot **både** den vågräta och den lodräta delen av fältet. Hela fältet är alltså vinkelrätt mot ledningen:
+
+$$ F = B \\cdot I \\cdot l = 50 \\cdot 10^{-6} \\cdot 500 \\cdot 100 = 2{,}5\\ \\mathrm{N} $$
+
+Riktningen tar vi fram med högerhandsregeln för varje del av fältet, med tummen mot öster:
+
+- Den vågräta delen (pekfingret mot norr) ger en kraft **uppåt**: $B_\\mathrm{v} \\cdot I \\cdot l = 2{,}5 \\cdot \\cos 72^\\circ = 0{,}7725\\ldots\\ \\mathrm{N}$.
+- Den lodräta delen (pekfingret nedåt) ger en kraft **mot norr**: $B_\\mathrm{l} \\cdot I \\cdot l = 2{,}5 \\cdot \\sin 72^\\circ = 2{,}3776\\ldots\\ \\mathrm{N}$.
+
+Kraften pekar alltså snett uppåt mot norr. Vinkeln $\\beta$ mot det vågräta planet fås ur
+
+$$ \\tan \\beta = \\frac{0{,}7725\\ldots}{2{,}3776\\ldots} \\quad\\Leftrightarrow\\quad \\beta = 18^\\circ $$
+
+Kraften är alltså vinkelrät mot jordens fält, som den måste vara: fältet lutar $72^\\circ$ nedåt mot norr, och kraften lutar $18^\\circ$ uppåt mot norr, och $72^\\circ + 18^\\circ = 90^\\circ$.
+
+Rimlighet: en kraftledning väger ungefär ett kilogram per meter, alltså omkring $1\\,000\\ \\mathrm{N}$ för hela spannet. Den magnetiska kraften är bara några newton och har ingen praktisk betydelse.
+
+**Svar:** $2{,}5\\ \\mathrm{N}$, riktad mot norr och snett uppåt, $18^\\circ$ över det vågräta planet.`,
+        },
+        {
+            level: 3,
+            question: `För att bestämma flödestätheten mellan polerna på en stor elektromagnet hänger en grupp en rektangulär spole med 50 varv i en våg. Spolens undre sida, med längden $l = 4{,}0\\ \\mathrm{cm}$, ligger vågrätt och vinkelrätt mot fältet. Spolens övre sida ligger utanför fältet.
+
+<svg viewBox="74 2 186 244" width="252" height="331" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangular spole hanger i en vag. Spolens undre sida och en bit av de lodrata sidorna ligger i ett magnetfalt B riktat in i bildens plan. Spolens ovre sida ligger utanfor faltet. Den undre sidans langd ar l."><rect x="80" y="146" width="140" height="58" fill="rgba(192,57,43,0.07)" stroke="#c0392b" stroke-width="1" stroke-dasharray="5 3"/><line x1="90" y1="155" x2="98" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="98" y1="155" x2="90" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="118" y1="155" x2="126" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="126" y1="155" x2="118" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="146" y1="155" x2="154" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="154" y1="155" x2="146" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="174" y1="155" x2="182" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="182" y1="155" x2="174" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="202" y1="155" x2="210" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="210" y1="155" x2="202" y2="163" stroke="#c0392b" stroke-width="1.5"/><line x1="90" y1="189" x2="98" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="98" y1="189" x2="90" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="118" y1="189" x2="126" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="126" y1="189" x2="118" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="146" y1="189" x2="154" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="154" y1="189" x2="146" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="174" y1="189" x2="182" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="182" y1="189" x2="174" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="202" y1="189" x2="210" y2="197" stroke="#c0392b" stroke-width="1.5"/><line x1="210" y1="189" x2="202" y2="197" stroke="#c0392b" stroke-width="1.5"/><text x="226" y="160" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text><rect x="96" y="8" width="108" height="28" rx="4" fill="#d9d3c4" stroke="#0f1620" stroke-width="1.4"/><text x="150" y="27" text-anchor="middle" font-size="13" fill="#0f1620">våg</text><line x1="150" y1="36" x2="150" y2="58" stroke="#0f1620" stroke-width="1.6"/><rect x="110" y="58" width="80" height="112" fill="none" stroke="#b5651d" stroke-width="2"/><rect x="113" y="61" width="74" height="106" fill="none" stroke="#b5651d" stroke-width="2"/><text x="198" y="100" text-anchor="start" font-size="13" fill="#0f1620">spole</text><line x1="110" y1="214" x2="110" y2="226" stroke="#0f1620" stroke-width="0.9"/><line x1="190" y1="214" x2="190" y2="226" stroke="#0f1620" stroke-width="0.9"/><line x1="112" y1="222" x2="188" y2="222" stroke="#0f1620" stroke-width="1.1"/><polygon points="111,222 119,218.5 119,225.5" fill="#0f1620"/><polygon points="189,222 181,218.5 181,225.5" fill="#0f1620"/><text x="150" y="239" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">l</tspan></text></svg>
+
+Gruppen ändrar strömmen genom spolen och läser av vågen:
+
+| *I* (A) | 0 | 0,40 | 0,80 | 1,20 | 1,60 |
+|---|---|---|---|---|---|
+| Vågens utslag (g) | 62,40 | 69,38 | 76,21 | 83,22 | 90,05 |
+
+a) Spolens lodräta sidor ligger delvis i fältet. Förklara varför de ändå inte påverkar vågens utslag.<br>b) Bestäm flödestätheten *B* ur mätvärdena. Ange svaret i tesla.`,
+            answer: { value: 0.085, unit: 'T', tol: 0.05 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.085, unit: 'T', tol: 0.05, etikett: '$B =$' },
+            ],
+            solution: `**a)** Strömmen går runt i spolen, så den går uppåt i den ena lodräta sidan och nedåt i den andra. Lika långa delar av de två sidorna ligger i fältet. Krafterna på dem är därför lika stora men motriktade, och båda är vågräta (vinkelräta mot både sidan och fältet). De tar ut varandra och kan inte ändra vågens utslag, som bara känner av lodräta krafter. Den övre sidan ligger utanför fältet och påverkas inte.
+
+**Svar:** Krafterna på de lodräta sidorna är vågräta, lika stora och motriktade, så de tar ut varandra.
+
+**b)** Bara den undre sidan bidrar. Varje varv har en sådan sida, så med *N* varv är den magnetiska kraften
+
+$$ F = N \\cdot B \\cdot I \\cdot l \\qquad (1) $$
+
+Vågens utslag ökar med strömmen, så kraften på spolen är riktad nedåt. Ökningen av utslaget, $\\Delta m$, är kopplad till kraften genom $F = \\Delta m \\cdot g$. Insättning i (1) ger
+
+$$ \\Delta m \\cdot g = N \\cdot B \\cdot l \\cdot I \\quad\\Leftrightarrow\\quad \\Delta m = \\frac{N \\cdot B \\cdot l}{g} \\cdot I $$
+
+Utslaget ska alltså öka linjärt med strömmen. Tabellen visar det: för varje ökning med $0{,}40\\ \\mathrm{A}$ ökar utslaget med ungefär $6{,}9\\ \\mathrm{g}$. Linjens lutning *a* är
+
+$$ a = \\frac{N \\cdot B \\cdot l}{g} \\quad\\Leftrightarrow\\quad B = \\frac{a \\cdot g}{N \\cdot l} $$
+
+Små mätfel gör att punkterna inte ligger exakt på en linje. Vi räknar därför inte på två närliggande mätningar utan på lutningen mellan den första och den sista, som ligger längst ifrån varandra. (En rät linje anpassad till alla fem punkter med digitala hjälpmedel ger lutningen $17{,}285\\ \\mathrm{g/A}$, i praktiken samma värde.)
+
+$$ a = \\frac{90{,}05 - 62{,}40}{1{,}60 - 0} = 17{,}28\\ldots\\ \\mathrm{g/A} = 0{,}01728\\ldots\\ \\mathrm{kg/A} $$
+
+$$
+\\left[ \\begin{array}{l}
+a = 0{,}01728\\ldots\\ \\mathrm{kg/A} \\\\
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+N = 50 \\\\
+l = 4{,}0\\ \\mathrm{cm} = 0{,}040\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{0{,}01728\\ldots \\cdot 9{,}82}{50 \\cdot 0{,}040} = 0{,}08485\\ldots\\ \\mathrm{T} \\approx 0{,}085\\ \\mathrm{T} $$
+
+Att använda lutningen i stället för en enda mätpunkt gör att spolens egen massa (utslaget $62{,}40\\ \\mathrm{g}$ vid $I = 0$) inte behöver räknas bort, och att mätfelen i en enskild mätning får mindre betydelse.
+
+**Svar:** $0{,}085\\ \\mathrm{T}$`,
+        },
+        {
+            level: 3,
+            question: `Tre långa, raka och parallella ledare A, B och C sitter i hörnen av en liksidig triangel med sidan $a = 2{,}5\\ \\mathrm{cm}$. Strömmen är $15\\ \\mathrm{A}$ i alla tre och går ut ur planet.
+
+<svg viewBox="62 34 196 166" width="266" height="225" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre langa parallella ledare A, B och C sedda framifran, i hornen av en liksidig triangel med sidan a. Strommen i alla tre gar ut ur bildens plan."><polygon points="160,50.8 90,172 230,172" fill="none" stroke="#8a9099" stroke-width="1.2" stroke-dasharray="5 3"/><circle cx="160" cy="50.8" r="8" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.6"/><circle cx="160" cy="50.8" r="2.4" fill="#0f1620"/><text x="176" y="44.8" text-anchor="middle" font-size="14" fill="#0f1620">A</text><circle cx="90" cy="172" r="8" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.6"/><circle cx="90" cy="172" r="2.4" fill="#0f1620"/><text x="74" y="166" text-anchor="middle" font-size="14" fill="#0f1620">B</text><circle cx="230" cy="172" r="8" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.6"/><circle cx="230" cy="172" r="2.4" fill="#0f1620"/><text x="246" y="166" text-anchor="middle" font-size="14" fill="#0f1620">C</text><text x="160" y="192" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">a</tspan></text><text x="207" y="113.4" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">a</tspan></text><text x="113" y="113.4" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">a</tspan></text></svg>
+
+a) Bestäm storlek och riktning på den resulterande kraften per meter på ledare A.<br>b) Strömmen i C vänds, men behåller sin storlek. Bestäm storlek och riktning på den resulterande kraften per meter på ledare A nu.<br>Ange storleken i mN.`,
+            answer: { value: 3.1, unit: 'mN' },
+            delsvar: [
+                { del: 'a', value: 3.1, unit: 'mN', etikett: '$F_\\mathrm{A} =$' },
+                { del: 'b', value: 1.8, unit: 'mN', etikett: '$F_\\mathrm{A} =$' },
+            ],
+            solution: `Ledare A påverkas av B och av C. De två krafterna har samma storlek, eftersom strömmarna och avstånden är lika, men olika riktningar. Vi räknar ut storleken och lägger sedan ihop krafterna som vektorer.
+
+$$ F = k \\cdot \\frac{I_1 \\cdot I_2 \\cdot l}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I_1 = I_2 = 15\\ \\mathrm{A} \\\\
+l = 1{,}0\\ \\mathrm{m} \\\\
+d = a = 2{,}5\\ \\mathrm{cm} = 0{,}025\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ F = 2{,}0 \\cdot 10^{-7} \\cdot \\frac{15 \\cdot 15 \\cdot 1{,}0}{0{,}025} = 1{,}8 \\cdot 10^{-3}\\ \\mathrm{N} = 1{,}8\\ \\mathrm{mN} $$
+
+**a)** Alla strömmar går åt samma håll, så A **dras mot B** och **dras mot C**. Krafterna pekar längs triangelns sidor från A, och vinkeln mellan dem är triangelns vinkel, $60^\\circ$.
+
+Vi delar upp krafterna i en lodrät och en vågrät del. Varje kraft bildar vinkeln $30^\\circ$ med lodlinjen genom A (höjden i triangeln delar vinkeln mitt itu). De vågräta delarna, $F \\cdot \\sin 30^\\circ$, är motriktade och tar ut varandra. De lodräta delarna, $F \\cdot \\cos 30^\\circ$, pekar båda nedåt och adderas:
+
+$$ F_\\mathrm{A} = 2 \\cdot F \\cdot \\cos 30^\\circ = \\sqrt{3} \\cdot F = \\sqrt{3} \\cdot 1{,}8 = 3{,}117\\ldots\\ \\mathrm{mN} \\approx 3{,}1\\ \\mathrm{mN} $$
+
+Kraften pekar rakt nedåt, mot mitten av sidan BC, alltså mot triangelns mittpunkt.
+
+**Svar:** $3{,}1\\ \\mathrm{mN}$ per meter, riktad mot triangelns mittpunkt (vinkelrätt mot BC)
+
+**b)** Nu går strömmen i C åt motsatt håll mot strömmen i A. A **dras fortfarande mot B**, men **stöts bort från C**. Kraften från C pekar alltså längs linjen CA, bort från C, det vill säga snett uppåt åt vänster.
+
+- Vågrätt: båda krafterna har en vågrät del $F \\cdot \\sin 30^\\circ$ åt vänster. De adderas: $2 \\cdot F \\cdot \\sin 30^\\circ = F$.
+- Lodrätt: kraften mot B har en del $F \\cdot \\cos 30^\\circ$ nedåt och kraften från C en lika stor del uppåt. De tar ut varandra.
+
+$$ F_\\mathrm{A} = 2 \\cdot F \\cdot \\sin 30^\\circ = 2 \\cdot 1{,}8 \\cdot 0{,}5 = 1{,}8\\ \\mathrm{mN} $$
+
+Kraften är vågrät, parallell med sidan BC och riktad bort från C. Det stämmer med att två lika stora krafter med vinkeln $120^\\circ$ mellan sig har en resultant som är lika stor som var och en av dem.
+
+**Svar:** $1{,}8\\ \\mathrm{mN}$ per meter, parallell med BC och riktad från C mot B`,
+        },
+        {
+            level: 3,
+            question: `En enkel rälskanon består av två vågräta, parallella skenor med längden *s*. En lätt metallbit med massan *m* ligger tvärs över skenorna och sluter strömkretsen. Avståndet mellan skenorna är *l*. Ett lodrätt magnetfält med flödestätheten *B* går genom uppställningen, och strömmen *I* genom metallbiten hålls konstant. Bortse från friktion och luftmotstånd.<br>a) Visa att metallbiten lämnar skenorna med farten $v = \\sqrt{\\dfrac{2 \\cdot B \\cdot I \\cdot l \\cdot s}{m}}$ om den startar från vila.<br>b) I en laborationsuppställning är $m = 5{,}0\\ \\mathrm{g}$, $l = 2{,}0\\ \\mathrm{cm}$, $s = 1{,}0\\ \\mathrm{m}$ och $B = 0{,}80\\ \\mathrm{T}$. Hur stor ström krävs för att metallbiten ska få farten $25\\ \\mathrm{m/s}$?<br>c) I en riktig rälskanon finns inga magneter. Fältet skapas av strömmen i skenorna själva, så *B* är proportionell mot *I*. Med vilken faktor ökar utgångsfarten då om strömmen fördubblas? Jämför med modellen i a), där *B* är konstant.`,
+            answer: { value: 98, unit: 'A' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 98, unit: 'A', etikett: '$I =$' },
+                { del: 'c', value: 2, unit: '', etikett: 'faktor' },
+            ],
+            solution: `**a)** Fältet är lodrätt och metallbiten vågrät, så fältet är vinkelrätt mot den del av metallbiten där strömmen går, längden *l*. Den magnetiska kraften är vågrät, längs skenorna:
+
+$$ F = B \\cdot I \\cdot l \\qquad (1) $$
+
+Kraften är konstant längs hela sträckan *s*, eftersom *B*, *I* och *l* är konstanta. Arbetet som kraften uträttar blir metallbitens rörelseenergi, eftersom det inte finns någon friktion:
+
+$$ F \\cdot s = \\frac{m \\cdot v^2}{2} $$
+
+Insättning av (1), $F = B \\cdot I \\cdot l$, ger
+
+$$ B \\cdot I \\cdot l \\cdot s = \\frac{m \\cdot v^2}{2} $$
+
+$$ B \\cdot I \\cdot l \\cdot s \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{\\dfrac{2}{m}} = \\frac{m \\cdot v^2}{2} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{\\dfrac{2}{m}} $$
+
+$$ v^2 = \\frac{2 \\cdot B \\cdot I \\cdot l \\cdot s}{m} \\qquad (2) $$
+
+Farten är positiv, så vi tar den positiva roten:
+
+$$ v = \\sqrt{\\frac{2 \\cdot B \\cdot I \\cdot l \\cdot s}{m}} $$
+
+vilket skulle visas.
+
+**b)** Vi löser ut *I* ur (2), $v^2 = \\dfrac{2 \\cdot B \\cdot I \\cdot l \\cdot s}{m}$:
+
+$$ I = \\frac{m \\cdot v^2}{2 \\cdot B \\cdot l \\cdot s} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 5{,}0\\ \\mathrm{g} = 0{,}0050\\ \\mathrm{kg} \\\\
+v = 25\\ \\mathrm{m/s} \\\\
+B = 0{,}80\\ \\mathrm{T} \\\\
+l = 2{,}0\\ \\mathrm{cm} = 0{,}020\\ \\mathrm{m} \\\\
+s = 1{,}0\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{0{,}0050 \\cdot 25^2}{2 \\cdot 0{,}80 \\cdot 0{,}020 \\cdot 1{,}0} = \\frac{3{,}125}{0{,}032} = 97{,}65\\ldots\\ \\mathrm{A} \\approx 98\\ \\mathrm{A} $$
+
+Rimlighet: knappt hundra ampere är mycket för ett vanligt aggregat men går att få kortvarigt ur ett kraftigt batteri eller en kondensatorbank.
+
+**Svar:** $98\\ \\mathrm{A}$
+
+**c)** I modellen i a) är *B* konstant. Då är $v$ proportionell mot $\\sqrt{I}$, och en fördubbling av strömmen ger farten $\\sqrt{2} \\approx 1{,}4$ gånger så stor.
+
+I den riktiga rälskanonen är $B = c \\cdot I$ för någon konstant *c*. Insättning i (2) ger
+
+$$ v^2 = \\frac{2 \\cdot c \\cdot I \\cdot I \\cdot l \\cdot s}{m} = \\frac{2 \\cdot c \\cdot l \\cdot s}{m} \\cdot I^2 \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 \\cdot c \\cdot l \\cdot s}{m}} \\cdot I $$
+
+Farten är nu proportionell mot strömmen själv. Fördubblas strömmen fördubblas både fältet och strömmen i metallbiten, så kraften blir fyra gånger så stor, och farten två gånger så stor.
+
+**Svar:** Farten fördubblas (faktorn 2), jämfört med faktorn $\\sqrt{2} \\approx 1{,}4$ när fältet är konstant.`,
+        },
+        {
+            level: 3,
+            question: `Två raka, parallella skenor lutar uppåt med vinkeln $\\alpha = 20^\\circ$ mot det vågräta planet. En metallstav med massan $50\\ \\mathrm{g}$ ligger tvärs över skenorna, och avståndet mellan skenorna är $25\\ \\mathrm{cm}$. Ett lodrätt magnetfält med flödestätheten $0{,}40\\ \\mathrm{T}$ går genom uppställningen. Strömmen genom staven går in i bildens plan, så att den magnetiska kraften pekar vågrätt in mot lutningen. Friktionstalet mellan staven och skenorna är $0{,}15$, och staven kan glida men inte rulla.
+
+<svg viewBox="18 16 330 192" width="446" height="259" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Skenorna sedda fran sidan som ett lutande plan med lutningsvinkeln alfa. Staven ligger pa skenorna, sedd langs sin egen langd, och strommen i den gar in i bildens plan. Magnetfaltet B ar lodratt uppat."><line x1="62" y1="200" x2="62" y2="26" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="57.8,63 62,54 66.2,63" fill="#c0392b"/><line x1="112" y1="200" x2="112" y2="26" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="107.8,63 112,54 116.2,63" fill="#c0392b"/><line x1="240" y1="200" x2="240" y2="26" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="235.8,63 240,54 244.2,63" fill="#c0392b"/><line x1="290" y1="200" x2="290" y2="26" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt"/><polygon points="285.8,63 290,54 294.2,63" fill="#c0392b"/><polygon points="40,200 320,200 320,98.1" fill="#e3dccb" stroke="#0f1620" stroke-width="1.4"/><line x1="24" y1="200" x2="336" y2="200" stroke="#0f1620" stroke-width="1.4"/><path d="M 80 200 A 40 40 0 0 0 77.6 186.3" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="94" y="197" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">α</tspan></text><circle cx="176.9" cy="140.6" r="9" fill="#c8ccd2" stroke="#0f1620" stroke-width="1.6"/><line x1="171.5" y1="135.2" x2="182.3" y2="146" stroke="#0f1620" stroke-width="1.6"/><line x1="182.3" y1="135.2" x2="171.5" y2="146" stroke="#0f1620" stroke-width="1.6"/><text x="162.9" y="128.6" text-anchor="end" font-size="13" fill="#0f1620">stav</text><text x="298" y="36" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text></svg>
+
+a) Bestäm den minsta strömmen för vilken staven ligger still.<br>b) Bestäm den största strömmen för vilken staven ligger still.`,
+            answer: { value: 1.0, unit: 'A' },
+            delsvar: [
+                { del: 'a', value: 1.0, unit: 'A', etikett: '$I_{\\min} =$' },
+                { del: 'b', value: 2.7, unit: 'A', etikett: '$I_{\\max} =$' },
+            ],
+            solution: `Staven påverkas av fyra krafter: tyngdkraften $F_\\mathrm{G} = m \\cdot g$ lodrätt nedåt, normalkraften $F_\\mathrm{N}$ vinkelrätt mot skenorna, friktionskraften $F_\\mathrm{f}$ längs skenorna och den magnetiska kraften *F*. Fältet är lodrätt och staven vågrät, så hela fältet är vinkelrätt mot staven och
+
+$$ F = B \\cdot I \\cdot l \\qquad (1) $$
+
+Kraften är vinkelrät mot både fältet och staven, alltså **vågrät**. Den är inte parallell med skenorna, och det är det som gör uppgiften svår: vi måste dela upp den i en del längs skenorna och en del vinkelrätt mot dem.
+
+<svg viewBox="18 30 330 222.4" width="446" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Krafterna pa staven vid den storsta strommen: tyngdkraften lodratt nedat, normalkraften vinkelratt mot skenorna, den magnetiska kraften vagratt in mot lutningen och friktionskraften nedfor lutningen."><polygon points="40,200 320,200 320,98.1" fill="#e3dccb" stroke="#0f1620" stroke-width="1.4"/><line x1="24" y1="200" x2="336" y2="200" stroke="#0f1620" stroke-width="1.4"/><path d="M 80 200 A 40 40 0 0 0 77.6 186.3" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="94" y="197" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">α</tspan></text><circle cx="176.9" cy="140.6" r="9" fill="#c8ccd2" stroke="#0f1620" stroke-width="1.6"/><line x1="176.9" y1="140.6" x2="176.9" y2="221.4" stroke="#0f1620" stroke-width="2.6" stroke-linecap="butt"/><polygon points="172.4,221.4 176.9,230.4 181.4,221.4" fill="#0f1620"/><circle cx="176.9" cy="140.6" r="2.6" fill="#0f1620"/><line x1="180" y1="149" x2="148.5" y2="62.5" stroke="#0f1620" stroke-width="2.6" stroke-linecap="butt"/><polygon points="152.7,60.9 145.4,54 144.3,64" fill="#0f1620"/><line x1="176.9" y1="140.6" x2="216.8" y2="140.6" stroke="#2563c9" stroke-width="2.6" stroke-linecap="butt"/><polygon points="216.8,145.1 225.8,140.6 216.8,136.1" fill="#2563c9"/><line x1="180" y1="149" x2="172.3" y2="151.8" stroke="#0f1620" stroke-width="2.6" stroke-linecap="butt"/><polygon points="170.8,147.6 165.7,154.2 173.9,156.1" fill="#0f1620"/><text x="184.9" y="234.4" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">F</tspan><tspan font-size="10" dy="3">G</tspan></text><text x="139.4" y="60" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">F</tspan><tspan font-size="10" dy="3">N</tspan></text><text x="211.8" y="126.6" text-anchor="start" font-size="14" fill="#2563c9"><tspan font-style="italic">F</tspan></text><text x="157.7" y="142.2" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">F</tspan><tspan font-size="10" dy="3">f</tspan></text></svg>
+
+*Krafterna på staven vid den största strömmen, ritade i skala. Vid den minsta strömmen pekar friktionskraften i stället uppför skenorna.*
+
+Vinkeln mellan den vågräta kraften *F* och skenorna är lutningsvinkeln $\\alpha$, liksom vinkeln mellan tyngdkraften och normalens riktning. Uppdelningen blir:
+
+- Längs skenorna, uppför: $F \\cdot \\cos \\alpha$ från den magnetiska kraften och $m \\cdot g \\cdot \\sin \\alpha$ nedför från tyngdkraften.
+- Vinkelrätt mot skenorna: både $m \\cdot g \\cdot \\cos \\alpha$ och $F \\cdot \\sin \\alpha$ trycker staven mot skenorna. Normalkraften måste ta ut båda:
+
+$$ F_\\mathrm{N} = m \\cdot g \\cdot \\cos \\alpha + F \\cdot \\sin \\alpha \\qquad (2) $$
+
+Den magnetiska kraften ökar alltså normalkraften, och därmed den största friktionskraften $F_\\mathrm{f} = \\mu \\cdot F_\\mathrm{N}$.
+
+$$
+\\left[ \\begin{array}{l}
+m = 50\\ \\mathrm{g} = 0{,}050\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+\\alpha = 20^\\circ \\\\
+\\mu = 0{,}15 \\\\
+B = 0{,}40\\ \\mathrm{T} \\\\
+l = 25\\ \\mathrm{cm} = 0{,}25\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$m \\cdot g = 0{,}050 \\cdot 9{,}82 = 0{,}491\\ \\mathrm{N}$ och $B \\cdot l = 0{,}40 \\cdot 0{,}25 = 0{,}10\\ \\mathrm{T \\cdot m}$.
+
+**a)** Vid den minsta strömmen är staven på väg att glida **nedför**. Friktionen pekar då uppför och har sitt största värde. Kraftjämvikt längs skenorna, med (2) insatt i $F_\\mathrm{f} = \\mu \\cdot F_\\mathrm{N}$:
+
+$$ F \\cdot \\cos \\alpha + \\mu \\cdot (m \\cdot g \\cdot \\cos \\alpha + F \\cdot \\sin \\alpha) = m \\cdot g \\cdot \\sin \\alpha $$
+
+Vi flyttar termen utan *F* till högerledet:
+
+$$ F \\cdot \\cos \\alpha + \\mu \\cdot F \\cdot \\sin \\alpha + \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\mu \\cdot m \\cdot g \\cdot \\cos \\alpha} = m \\cdot g \\cdot \\sin \\alpha \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\mu \\cdot m \\cdot g \\cdot \\cos \\alpha} $$
+
+$$ F \\cdot (\\cos \\alpha + \\mu \\cdot \\sin \\alpha) = m \\cdot g \\cdot (\\sin \\alpha - \\mu \\cdot \\cos \\alpha) $$
+
+$$ F \\cdot (\\cos \\alpha + \\mu \\cdot \\sin \\alpha) \\mathbin{\\boldsymbol{/}} \\boldsymbol{(\\cos \\alpha + \\mu \\cdot \\sin \\alpha)} = m \\cdot g \\cdot (\\sin \\alpha - \\mu \\cdot \\cos \\alpha) \\mathbin{\\boldsymbol{/}} \\boldsymbol{(\\cos \\alpha + \\mu \\cdot \\sin \\alpha)} $$
+
+$$ F = m \\cdot g \\cdot \\frac{\\sin \\alpha - \\mu \\cdot \\cos \\alpha}{\\cos \\alpha + \\mu \\cdot \\sin \\alpha} = 0{,}491 \\cdot \\frac{\\sin 20^\\circ - 0{,}15 \\cdot \\cos 20^\\circ}{\\cos 20^\\circ + 0{,}15 \\cdot \\sin 20^\\circ} = 0{,}09962\\ldots\\ \\mathrm{N} $$
+
+Ur (1), $F = B \\cdot I \\cdot l$, får vi strömmen:
+
+$$ I_{\\min} = \\frac{F}{B \\cdot l} = \\frac{0{,}09962\\ldots}{0{,}10} = 0{,}9962\\ldots\\ \\mathrm{A} \\approx 1{,}0\\ \\mathrm{A} $$
+
+**Svar:** $1{,}0\\ \\mathrm{A}$
+
+**b)** Vid den största strömmen är staven på väg att glida **uppför**. Friktionen pekar då nedför, som i figuren. Kraftjämvikt längs skenorna:
+
+$$ F \\cdot \\cos \\alpha = m \\cdot g \\cdot \\sin \\alpha + \\mu \\cdot (m \\cdot g \\cdot \\cos \\alpha + F \\cdot \\sin \\alpha) $$
+
+Vi samlar termerna med *F* i vänsterledet:
+
+$$ F \\cdot \\cos \\alpha \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\mu \\cdot F \\cdot \\sin \\alpha} = m \\cdot g \\cdot \\sin \\alpha + \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha + \\mu \\cdot F \\cdot \\sin \\alpha \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\mu \\cdot F \\cdot \\sin \\alpha} $$
+
+$$ F \\cdot (\\cos \\alpha - \\mu \\cdot \\sin \\alpha) = m \\cdot g \\cdot (\\sin \\alpha + \\mu \\cdot \\cos \\alpha) $$
+
+$$ F \\cdot (\\cos \\alpha - \\mu \\cdot \\sin \\alpha) \\mathbin{\\boldsymbol{/}} \\boldsymbol{(\\cos \\alpha - \\mu \\cdot \\sin \\alpha)} = m \\cdot g \\cdot (\\sin \\alpha + \\mu \\cdot \\cos \\alpha) \\mathbin{\\boldsymbol{/}} \\boldsymbol{(\\cos \\alpha - \\mu \\cdot \\sin \\alpha)} $$
+
+$$ F = m \\cdot g \\cdot \\frac{\\sin \\alpha + \\mu \\cdot \\cos \\alpha}{\\cos \\alpha - \\mu \\cdot \\sin \\alpha} = 0{,}491 \\cdot \\frac{\\sin 20^\\circ + 0{,}15 \\cdot \\cos 20^\\circ}{\\cos 20^\\circ - 0{,}15 \\cdot \\sin 20^\\circ} = 0{,}26693\\ldots\\ \\mathrm{N} $$
+
+$$ I_{\\max} = \\frac{F}{B \\cdot l} = \\frac{0{,}26693\\ldots}{0{,}10} = 2{,}6693\\ldots\\ \\mathrm{A} \\approx 2{,}7\\ \\mathrm{A} $$
+
+Rimlighet: utan friktion skulle staven bara ligga still vid en enda ström, där $F \\cdot \\cos \\alpha = m \\cdot g \\cdot \\sin \\alpha$, alltså $I = \\dfrac{m \\cdot g \\cdot \\tan \\alpha}{B \\cdot l} = 1{,}787\\ldots\\ \\mathrm{A}$. Den strömmen ligger mellan de två gränserna, som den ska. Intervallet är inte symmetriskt kring den, eftersom en större magnetisk kraft också trycker staven hårdare mot skenorna och ger mer friktion.
+
+**Svar:** $2{,}7\\ \\mathrm{A}$`,
+        },
     ],
 
     'fy2-3.6': [
@@ -75570,7 +78113,7 @@ $$ B = \\frac{0{,}0050 \\cdot 9{,}82}{2{,}5 \\cdot 0{,}20} = \\frac{0{,}0491}{0{
                 'På exakt samma plats som geografiska nordpolen.',
                 'Knappt $500\\ \\mathrm{km}$ från geografiska nordpolen, i Norra ishavet på väg mot Sibirien.',
                 'På sydpolen (geografiskt).',
-                'Den finns inte — jorden har ingen norra magnetisk pol.',
+                'Den finns inte, jorden har ingen norra magnetisk pol.',
             ],
             correct: 1,
             solution: `Jordens norra magnetiska pol ligger inte vid den geografiska nordpolen. När den hittades år 1831 låg den i **norra Kanada**, men sedan dess har den vandrat över **Norra ishavet mot Sibirien**. I dag ligger den knappt $500\\ \\mathrm{km}$ från geografiska nordpolen. Vinkelavvikelsen mellan magnetisk och geografisk nordriktning kallas **deklination**, och navigatörer justerar kompassen efter den.
@@ -75587,7 +78130,7 @@ De magnetiska polerna **rör sig över tid** och kan till och med byta plats hel
                 'Vinkeln mellan jordens geografiska nordpol och den norra magnetiska polen (mätt från en plats på jorden).',
             ],
             correct: 3,
-            solution: `**Deklination** är den horisontella vinkeln mellan riktningen mot den **geografiska** nordpolen och riktningen mot den **norra magnetiska** polen — sett från en plats på jorden. Navigatörer behöver justera sina kompasser efter denna avvikelse för att hitta rätt riktning.
+            solution: `**Deklination** är den horisontella vinkeln mellan riktningen mot den **geografiska** nordpolen och riktningen mot den **norra magnetiska** polen, sett från en plats på jorden. Navigatörer behöver justera sina kompasser efter denna avvikelse för att hitta rätt riktning.
 
 **Inte att förväxla med inklination** (se nästa fråga), som är vinkeln mellan magnetfältet och horisontalplanet.`,
         },
@@ -75608,7 +78151,7 @@ De magnetiska polerna **rör sig över tid** och kan till och med byta plats hel
 - **Vid ekvatorn**: $i = 0^\\circ$ (fältet är horisontellt).
 - Vid **södra magnetiska polen**: $i = -90^\\circ$ (fältet pekar rakt upp).
 
-**Generell slutsats:** En kompass på det norra halvklotet vill alltså egentligen peka *snett ned* — det är därför kompassnålar ofta balanseras med en motvikt så att de ändå håller sig horisontella.`,
+**Generell slutsats:** En kompass på det norra halvklotet vill alltså egentligen peka *snett ned*. Det är därför kompassnålar ofta balanseras med en motvikt så att de ändå håller sig horisontella.`,
         },
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
@@ -75642,11 +78185,11 @@ $$ B_\\text{jv} = 50 \\cdot \\sin 71^\\circ = 50 \\cdot 0{,}946 \\approx 47{,}3\
 
 Räkna med $k = 2{,}0\\cdot 10^{-7}\\ \\mathrm{T\\cdot m/A}$.`,
             answer: { value: 2.60e-5, unit: 'T' },
-            solution: `**Steg 1 — magnetfältet från ledaren vid kompassen.** Strömmen i ledaren ger ett magnetfält *vinkelrätt mot $B_\\text{jh}$* (åt väster eller öster).
+            solution: `**Steg 1: magnetfältet från ledaren vid kompassen.** Strömmen i ledaren ger ett magnetfält *vinkelrätt mot $B_\\text{jh}$* (åt väster eller öster).
 
 $$ B = k\\cdot\\frac{I}{d} = 2{,}0\\cdot 10^{-7} \\cdot \\frac{3{,}0}{0{,}040} = 1{,}5\\cdot 10^{-5}\\ \\mathrm{T} $$
 
-**Steg 2 — kompassens vridning visar resultanten.** Kompassen ställer sig längs resultanten av $B$ och $B_\\text{jh}$. Vinkeln $30^\\circ$ är mellan resultanten och norr ($B_\\text{jh}$):
+**Steg 2: kompassens vridning visar resultanten.** Kompassen ställer sig längs resultanten av $B$ och $B_\\text{jh}$. Vinkeln $30^\\circ$ är mellan resultanten och norr ($B_\\text{jh}$):
 
 $$ \\tan\\alpha = \\frac{B}{B_\\text{jh}} \\quad\\Leftrightarrow\\quad B_\\text{jh} = \\frac{B}{\\tan\\alpha} $$
 
@@ -75662,31 +78205,670 @@ $$ B_\\text{jh} = \\frac{1{,}5\\cdot 10^{-5}}{\\tan 30^\\circ} = \\frac{1{,}5\\c
 
 **Svar:** Horisontalkomposanten är ungefär $26\\ \\mathrm{\\mu T}$.
 
-**Generell slutsats:** Detta är hur man **mäter** jordens magnetfält i praktiken — använd en känd störning (ledare med känd ström) som ger en känd vridning hos kompassen, och räkna baklänges.`,
+**Generell slutsats:** Detta är hur man **mäter** jordens magnetfält i praktiken: använd en känd störning (ledare med känd ström) som ger en känd vridning hos kompassen, och räkna baklänges.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En kompassnål i Sverige (där $i = 71^\\circ$) är balanserad horisontellt. När man tar med kompassen till **ekvatorn** (där $i = 0^\\circ$) ändras motverkan från fältets vertikalkomposant. Räkna med att jordmagnetiska fältets totala flödestäthet är ungefär densamma på båda platser ($B_j = 50\\ \\mathrm{\\mu T}$). Med vilken faktor ändras den vridande horisontalkomposanten på kompassen från Sverige till ekvatorn?`,
             answer: { value: 3.07, unit: '', tol: 0.03 },
-            solution: `**Insikten är att det är *horisontalkomposanten* $B_\\text{jh} = B_j\\cos i$ som vrider kompassnålen** — vertikalkomposanten verkar lodrätt och påverkar inte kompassens rotation kring vertikalaxeln.
+            solution: `**Insikten är att det är *horisontalkomposanten* $B_\\text{jh} = B_j\\cos i$ som vrider kompassnålen**. Vertikalkomposanten verkar lodrätt och påverkar inte kompassens rotation kring vertikalaxeln.
 
-**Steg 1 — horisontalkomposanten i Sverige.**
+**Steg 1: horisontalkomposanten i Sverige.**
 
 $$ B_\\text{jh,\\text{S}} = B_j \\cos 71^\\circ = 50 \\cdot 0{,}326 \\approx 16{,}3\\ \\mathrm{\\mu T} $$
 
-**Steg 2 — horisontalkomposanten vid ekvatorn.**
+**Steg 2: horisontalkomposanten vid ekvatorn.**
 
 $$ B_\\text{jh,\\text{ek}} = B_j \\cos 0^\\circ = 50 \\cdot 1 = 50\\ \\mathrm{\\mu T} $$
 
-**Steg 3 — faktor.**
+**Steg 3: faktor.**
 
 $$ \\frac{B_\\text{jh,\\text{ek}}}{B_\\text{jh,\\text{S}}} = \\frac{\\cos 0^\\circ}{\\cos 71^\\circ} = \\frac{1}{0{,}326} \\approx 3{,}07 $$
 
 **Svar:** Den vridande horisontalkomposanten är ungefär **$3$ gånger så stor** vid ekvatorn jämfört med i Sverige.
 
-**Generell slutsats:** Det är därför kompasser fungerar **bättre vid ekvatorn** än nära polerna — vid polerna är fältet nästan rakt ner och horisontalkomposanten försvinner helt, så kompassen "vet inte" vart norr är. Klassiskt kvotresonemang där $B_j$ stryks och kvoten av $\\cos i$-värdena gör hela jobbet.`,
+**Generell slutsats:** Det är därför kompasser fungerar **bättre vid ekvatorn** än nära polerna. Vid polerna är fältet nästan rakt ner och horisontalkomposanten försvinner helt, så kompassen "vet inte" vart norr är. Klassiskt kvotresonemang där $B_j$ stryks och kvoten av $\\cos i$-värdena gör hela jobbet.`,
+        },
+        {
+            level: 1,
+            question: `En kompassnål är en liten magnet som kan vrida sig fritt. Dess **nordända** (den röda änden) ställer in sig mot väderstrecket norr. Vilket påstående förklarar det?`,
+            choices: [
+                'Jordens norra magnetiska pol är en nordända, och lika poler attraherar varandra.',
+                'Nålen ställer in sig längs jordaxeln, oberoende av magnetfältet.',
+                'Jordens norra magnetiska pol är en sydända, och olika poler attraherar varandra.',
+                'Gravitationen drar nålens nordända mot den geografiska nordpolen.',
+            ],
+            correct: 2,
+            solution: `Kompassnålen påverkas av jordmagnetiska fältet. Precis som för två stavmagneter gäller att **olika poler attraherar** och **lika poler repellerar** varandra.
+
+Nålens nordända dras alltså mot en **sydända**. Eftersom nordändan ställer in sig mot norr måste jordens norra magnetiska pol i själva verket vara en sydända, av samma slag som stavmagnetens vita ända.
+
+Gravitationen verkar lika mycket på båda ändarna av nålen och kan inte vrida den mot norr, och utan magnetfält finns inget som riktar nålen längs jordaxeln.
+
+**Svar:** Jordens norra magnetiska pol är en sydända, och olika poler attraherar varandra.`,
+        },
+        {
+            level: 1,
+            question: `På en plats i Skottland har jordmagnetiska fältet horisontalkomposanten $B_\\mathrm{jh} = 17\\ \\mathrm{\\mu T}$ och vertikalkomposanten $B_\\mathrm{jv} = 46\\ \\mathrm{\\mu T}$. Bestäm inklinationen *i* på platsen. Ange svaret i grader.`,
+            answer: { value: 70, unit: '°' },
+            solution: `Komposanterna och fältet bildar en rätvinklig triangel. Inklinationen *i* är vinkeln mellan fältet och det vågräta planet. Sett från den vinkeln är $B_\\mathrm{jv}$ motstående katet och $B_\\mathrm{jh}$ närliggande katet:
+
+$$ \\tan i = \\frac{B_\\mathrm{jv}}{B_\\mathrm{jh}} $$
+
+$$
+\\left[ \\begin{array}{l}
+B_\\mathrm{jh} = 17\\ \\mathrm{\\mu T} \\\\
+B_\\mathrm{jv} = 46\\ \\mathrm{\\mu T}
+\\end{array} \\right]
+$$
+
+$$ \\tan i = \\frac{46}{17} = 2{,}705\\ldots $$
+
+$$ i = \\arctan 2{,}705\\ldots = 69{,}7\\ldots^\\circ \\approx 70^\\circ $$
+
+Enheten μT tar ut sig i kvoten, så komposanterna behöver inte göras om till tesla.
+
+**Svar:** Inklinationen är $70^\\circ$.`,
+        },
+        {
+            level: 1,
+            question: `En kompass ligger rakt under en ledare i nord–syd-riktning. När strömmen slås på är ledarens magnetfält vid kompassen $B = 6{,}0\\ \\mathrm{\\mu T}$, riktat åt väster. Jordmagnetiska fältets horisontalkomposant är $B_\\mathrm{jh} = 15\\ \\mathrm{\\mu T}$. Hur många grader vrider sig kompassnålen från norr? Ange svaret i grader.`,
+            answer: { value: 22, unit: '°' },
+            solution: `Nålen ställer in sig längs det resulterande vågräta fältet. $B_\\mathrm{jh}$ pekar mot norr och ledarens fält $B$ mot väster, alltså vinkelrätt mot varandra. Vinkeln $\\alpha$ mellan nålen och norr ges därför av
+
+$$ \\tan \\alpha = \\frac{B}{B_\\mathrm{jh}} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 6{,}0\\ \\mathrm{\\mu T} \\\\
+B_\\mathrm{jh} = 15\\ \\mathrm{\\mu T}
+\\end{array} \\right]
+$$
+
+$$ \\tan \\alpha = \\frac{6{,}0}{15} = 0{,}40 $$
+
+$$ \\alpha = \\arctan 0{,}40 = 21{,}8\\ldots^\\circ \\approx 22^\\circ $$
+
+**Svar:** Kompassnålen vrider sig $22^\\circ$ åt väster.`,
+        },
+        {
+            level: 1,
+            question: `I Kapstaden i Sydafrika hängs en magnetnål upp så att den kan vrida sig fritt i alla riktningar, även uppåt och nedåt. Hur ställer den in sig?`,
+            choices: [
+                'Vågrätt, med nordändan mot norr.',
+                'Snett, med nordändan uppåt mot norr.',
+                'Snett, med nordändan nedåt mot norr.',
+                'Lodrätt, med nordändan rakt nedåt.',
+            ],
+            correct: 1,
+            solution: `En fritt upphängd magnetnål ställer in sig längs jordmagnetiska fältet, med nordändan i fältets riktning.
+
+Kapstaden ligger på **södra halvklotet**. Där är fältet riktat snett **upp** från marken mot norr, och inklinationen är negativ. Nålens nordända pekar därför snett uppåt mot norr.
+
+Vågrätt läge gäller vid ekvatorn, nordändan snett nedåt gäller på norra halvklotet (till exempel i Sverige) och nordändan rakt nedåt gäller vid den norra magnetiska polen.
+
+**Svar:** Snett, med nordändan uppåt mot norr.`,
+        },
+        {
+            level: 2,
+            question: `I Kiruna är jordmagnetiska fältets horisontalkomposant $B_\\mathrm{jh} = 12\\ \\mathrm{\\mu T}$ och inklinationen $i = 77^\\circ$. Figuren visar fältet sett från sidan, med norr åt höger.<br>a) Bestäm vertikalkomposanten $B_\\mathrm{jv}$.<br>b) Bestäm fältets totala flödestäthet $B_\\mathrm{j}$.
+
+Ange svaren i μT.
+
+<svg viewBox="12 6 206 204" width="280" height="277" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Faltet sett fran sidan med norr at hoger. Fran en punkt pekar faltet Bj snett nedat mot norr. Den vagrata komposanten Bjh och den lodrata komposanten Bjv ar streckade. Vinkeln i mellan faltet och det vagrata planet ar markerad."><line x1="22" y1="50" x2="70" y2="50" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 3"/><text x="22.0" y="42.0" text-anchor="start" font-size="12" fill="#5a6170">vågrätt</text><line x1="103.7" y1="50" x2="103.7" y2="196.2" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="70" y1="196.2" x2="103.7" y2="196.2" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="70.0" y1="50.0" x2="94.7" y2="50.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt" stroke-dasharray="5 3"/><polygon points="94.7,54.5 103.7,50.0 94.7,45.5" fill="#c0392b"/><line x1="70.0" y1="50.0" x2="70.0" y2="187.2" stroke="#c0392b" stroke-width="2" stroke-linecap="butt" stroke-dasharray="5 3"/><polygon points="65.5,187.2 70.0,196.2 74.5,187.2" fill="#c0392b"/><line x1="70.0" y1="50.0" x2="101.7" y2="187.4" stroke="#c0392b" stroke-width="2.6" stroke-linecap="butt"/><polygon points="97.3,188.4 103.7,196.2 106.1,186.4" fill="#c0392b"/><text x="86.9" y="41.0" text-anchor="middle" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan><tspan font-size="11" dy="3">jh</tspan></text><text x="62.0" y="128.0" text-anchor="end" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan><tspan font-size="11" dy="3">jv</tspan></text><text x="111.7" y="194.2" text-anchor="start" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan><tspan font-size="11" dy="3">j</tspan></text><path d="M 94.0 50.0 A 24 24 0 0 1 75.4 73.4" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="95.8" y="75.5" text-anchor="middle" font-size="15" font-style="italic" fill="#0f1620">i</text><circle cx="70" cy="50" r="2.6" fill="#0f1620"/><line x1="150.0" y1="26.0" x2="196.0" y2="26.0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="196.0,30.5 205.0,26.0 196.0,21.5" fill="#0f1620"/><text x="150.0" y="18.0" text-anchor="start" font-size="13" fill="#0f1620">norr</text></svg>`,
+            answer: { value: 52, unit: 'μT' },
+            delsvar: [
+                { del: 'a', value: 52, unit: 'μT', etikett: '$B_\\mathrm{jv} =$' },
+                { del: 'b', value: 53, unit: 'μT', etikett: '$B_\\mathrm{j} =$' },
+            ],
+            solution: `Fältet $B_\\mathrm{j}$ är hypotenusa i en rätvinklig triangel med $B_\\mathrm{jh}$ och $B_\\mathrm{jv}$ som kateter. Sett från inklinationen *i* är $B_\\mathrm{jv}$ motstående och $B_\\mathrm{jh}$ närliggande katet.
+
+$$
+\\left[ \\begin{array}{l}
+B_\\mathrm{jh} = 12\\ \\mathrm{\\mu T} \\\\
+i = 77^\\circ
+\\end{array} \\right]
+$$
+
+**a)** Kvoten mellan motstående och närliggande katet är tangens:
+
+$$ \\tan i = \\frac{B_\\mathrm{jv}}{B_\\mathrm{jh}} \\quad\\Leftrightarrow\\quad B_\\mathrm{jv} = B_\\mathrm{jh} \\cdot \\tan i $$
+
+$$ B_\\mathrm{jv} = 12 \\cdot \\tan 77^\\circ = 51{,}9\\ldots\\ \\mathrm{\\mu T} \\approx 52\\ \\mathrm{\\mu T} $$
+
+**Svar:** Vertikalkomposanten är $52\\ \\mathrm{\\mu T}$.
+
+**b)** Kvoten mellan närliggande katet och hypotenusa är cosinus:
+
+$$ \\cos i = \\frac{B_\\mathrm{jh}}{B_\\mathrm{j}} \\quad\\Leftrightarrow\\quad B_\\mathrm{j} = \\frac{B_\\mathrm{jh}}{\\cos i} $$
+
+$$ B_\\mathrm{j} = \\frac{12}{\\cos 77^\\circ} = 53{,}3\\ldots\\ \\mathrm{\\mu T} \\approx 53\\ \\mathrm{\\mu T} $$
+
+Rimlighet: hypotenusan ska vara längre än båda kateterna, och med Pythagoras sats blir $\\sqrt{12^2 + 51{,}9\\ldots^2} = 53{,}3\\ldots$, samma värde. Eftersom inklinationen är stor ligger nästan hela fältet i vertikalkomposanten.
+
+**Svar:** Fältets totala flödestäthet är $53\\ \\mathrm{\\mu T}$.`,
+        },
+        {
+            level: 2,
+            question: `En kompass ligger på ett bord, och rakt ovanför den hålls en lång rak ledare i nord–syd-riktning, $2{,}5\\ \\mathrm{cm}$ ovanför kompassnålen. Jordmagnetiska fältets horisontalkomposant är $B_\\mathrm{jh} = 16\\ \\mathrm{\\mu T}$. Hur stor ström ska gå i ledaren för att kompassnålen ska vrida sig $35^\\circ$? Räkna med $k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$ och ange svaret i A.
+
+<svg viewBox="14 8 298 186" width="404" height="252" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Sidovy med norr at hoger. En kompass ligger pa ett bord och en lang rak ledare halls vagratt i nord-syd-riktning rakt ovanfor den. Avstandet mellan ledaren och kompassnalen ar 2,5 cm."><rect x="20" y="176" width="280" height="14" fill="#e2cfae" stroke="#8a6a44" stroke-width="1.2"/><line x1="40" y1="181" x2="240" y2="181" stroke="#c4a77c" stroke-width="0.9"/><line x1="80" y1="186" x2="285" y2="186" stroke="#c4a77c" stroke-width="0.9"/><rect x="120" y="150" width="80" height="26" rx="4" fill="#f3eee4" stroke="#0f1620" stroke-width="1.5"/><rect x="160" y="159" width="30" height="4" fill="#c0392b"/><rect x="130" y="159" width="30" height="4" fill="#ffffff"/><rect x="130" y="159" width="60" height="4" fill="none" stroke="#0f1620" stroke-width="0.8"/><circle cx="160" cy="161" r="2" fill="#0f1620"/><line x1="30" y1="86" x2="290" y2="86" stroke="#b87333" stroke-width="5" stroke-linecap="round"/><text x="40.0" y="74.0" text-anchor="start" font-size="13" fill="#0f1620">ledare</text><line x1="192" y1="161" x2="246" y2="161" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="238" y1="96" x2="238" y2="154" stroke="#0f1620" stroke-width="1.2"/><polygon points="234.5,96 238,89 241.5,96" fill="#0f1620"/><polygon points="234.5,154 238,161 241.5,154" fill="#0f1620"/><text x="246.0" y="129.0" text-anchor="start" font-size="13" fill="#0f1620">2,5 cm</text><line x1="210.0" y1="30.0" x2="261.0" y2="30.0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="261.0,34.5 270.0,30.0 261.0,25.5" fill="#0f1620"/><text x="210.0" y="22.0" text-anchor="start" font-size="13" fill="#0f1620">norr</text><text x="160.0" y="140.0" text-anchor="middle" font-size="12" fill="#5a6170">kompass</text></svg>`,
+            answer: { value: 1.4, unit: 'A' },
+            solution: `Ledaren går i nord–syd-riktning, så dess magnetfält vid kompassen är riktat åt öster eller väster, vinkelrätt mot $B_\\mathrm{jh}$. Nålen ställer in sig längs det resulterande fältet.
+
+**Steg 1: det fält som ledaren måste ge.** Vinkeln $\\alpha$ mellan nålen och norr ges av
+
+$$ \\tan \\alpha = \\frac{B}{B_\\mathrm{jh}} \\quad\\Leftrightarrow\\quad B = B_\\mathrm{jh} \\cdot \\tan \\alpha $$
+
+$$
+\\left[ \\begin{array}{l}
+B_\\mathrm{jh} = 16\\ \\mathrm{\\mu T} = 16 \\cdot 10^{-6}\\ \\mathrm{T} \\\\
+\\alpha = 35^\\circ
+\\end{array} \\right]
+$$
+
+$$ B = 16 \\cdot 10^{-6} \\cdot \\tan 35^\\circ = 1{,}120\\ldots \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+**Steg 2: strömmen som ger detta fält.** Fältet kring en lång rak ledare är
+
+$$ B = k \\cdot \\frac{I}{d} \\quad\\Leftrightarrow\\quad I = \\frac{B \\cdot d}{k} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 1{,}120\\ldots \\cdot 10^{-5}\\ \\mathrm{T} \\\\
+d = 2{,}5\\ \\mathrm{cm} = 0{,}025\\ \\mathrm{m} \\\\
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{1{,}120\\ldots \\cdot 10^{-5} \\cdot 0{,}025}{2{,}0 \\cdot 10^{-7}} = 1{,}40\\ldots\\ \\mathrm{A} \\approx 1{,}4\\ \\mathrm{A} $$
+
+**Svar:** Strömmen ska vara $1{,}4\\ \\mathrm{A}$.`,
+        },
+        {
+            level: 2,
+            question: `En lång rak ledare ligger på ett bord i nord–syd-riktning, och strömmen $4{,}0\\ \\mathrm{A}$ går mot norr. En kompass läggs **ovanpå** ledaren, så att nålens mitt är $1{,}5\\ \\mathrm{cm}$ ovanför ledarens mitt. Jordmagnetiska fältets horisontalkomposant är $B_\\mathrm{jh} = 17\\ \\mathrm{\\mu T}$. Figuren visar uppställningen sedd söderifrån, så strömmen går in i papperet.<br>a) Åt vilket håll vrider sig nålens nordända?<br>b) Hur många grader vrider sig nålen från norr?
+
+Räkna med $k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$.
+
+<svg viewBox="26 44 264 146" width="358" height="198" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Uppstallningen sedd soderifran. Ledaren ligger pa bordet och strommen gar in i papperet, mot norr. Kompassen ligger ovanpa ledaren med nalens mitt 1,5 cm ovanfor ledarens mitt. Vaster ar till vanster och oster till hoger."><rect x="30" y="170" width="240" height="14" fill="#e2cfae" stroke="#8a6a44" stroke-width="1.2"/><line x1="50" y1="175" x2="210" y2="175" stroke="#c4a77c" stroke-width="0.9"/><line x1="90" y1="180" x2="255" y2="180" stroke="#c4a77c" stroke-width="0.9"/><circle cx="150" cy="161" r="9" fill="#f3eee4" stroke="#0f1620" stroke-width="1.6"/><line x1="144.5" y1="155.5" x2="155.5" y2="166.5" stroke="#0f1620" stroke-width="1.6"/><line x1="144.5" y1="166.5" x2="155.5" y2="155.5" stroke="#0f1620" stroke-width="1.6"/><text x="134" y="166" text-anchor="end" font-size="15" font-style="italic" fill="#0f1620">I</text><rect x="108" y="126" width="84" height="26" rx="4" fill="#f3eee4" stroke="#0f1620" stroke-width="1.5"/><circle cx="150" cy="138" r="4" fill="#c0392b" stroke="#0f1620" stroke-width="0.8"/><text x="150.0" y="116.0" text-anchor="middle" font-size="12" fill="#5a6170">kompass</text><line x1="162" y1="161" x2="232" y2="161" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="194" y1="138" x2="232" y2="138" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="225" y1="145" x2="225" y2="154" stroke="#0f1620" stroke-width="1.2"/><polygon points="221.5,145 225,138 228.5,145" fill="#0f1620"/><polygon points="221.5,154 225,161 228.5,154" fill="#0f1620"/><text x="236.0" y="154.0" text-anchor="start" font-size="13" fill="#0f1620">1,5 cm</text><line x1="100.0" y1="70.0" x2="53.0" y2="70.0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="53.0,65.5 44.0,70.0 53.0,74.5" fill="#0f1620"/><text x="44.0" y="60.0" text-anchor="start" font-size="13" fill="#0f1620">väster</text><line x1="200.0" y1="70.0" x2="247.0" y2="70.0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="247.0,74.5 256.0,70.0 247.0,65.5" fill="#0f1620"/><text x="256.0" y="60.0" text-anchor="end" font-size="13" fill="#0f1620">öster</text></svg>`,
+            answer: { value: 72, unit: '°' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 72, unit: '°' },
+            ],
+            solution: `**a)** Med högerhandstumregeln låter vi tummen peka i strömmens riktning, in i papperet. Fingrarna böjer sig då medurs runt ledaren, sett söderifrån. Ovanför ledaren pekar fältet därför **åt höger** i figuren, och åt höger är öster.
+
+Ledarens fält vid kompassen pekar alltså mot öster, vinkelrätt mot $B_\\mathrm{jh}$ som pekar mot norr. Nålen ställer in sig längs det resulterande fältet, som pekar mot nordost.
+
+**Svar:** Nålens nordända vrider sig mot öster.
+
+**b)** Ledarens fält vid nålen:
+
+$$ B = k \\cdot \\frac{I}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I = 4{,}0\\ \\mathrm{A} \\\\
+d = 1{,}5\\ \\mathrm{cm} = 0{,}015\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 2{,}0 \\cdot 10^{-7} \\cdot \\frac{4{,}0}{0{,}015} = 5{,}33\\ldots \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+Vinkeln $\\alpha$ mellan nålen och norr:
+
+$$ \\tan \\alpha = \\frac{B}{B_\\mathrm{jh}} = \\frac{5{,}33\\ldots \\cdot 10^{-5}}{1{,}7 \\cdot 10^{-5}} = 3{,}13\\ldots $$
+
+$$ \\alpha = \\arctan 3{,}13\\ldots = 72{,}3\\ldots^\\circ \\approx 72^\\circ $$
+
+Rimlighet: ledarens fält är ungefär tre gånger så starkt som $B_\\mathrm{jh}$, så nålen vrids en bra bit förbi $45^\\circ$ men aldrig ända till $90^\\circ$.
+
+**Svar:** Nålen vrider sig $72^\\circ$ från norr, mot öster.`,
+        },
+        {
+            level: 2,
+            question: `En elektron från solvinden rör sig lodrätt nedåt mot jordytan med farten $5{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$.<br>a) Vid ekvatorn är jordmagnetiska fältet vågrätt och har flödestätheten $31\\ \\mathrm{\\mu T}$. Hur stor magnetisk kraft verkar på elektronen där? Ange svaret i N.<br>b) Nära den norra magnetiska polen pekar fältet rakt nedåt och har flödestätheten $58\\ \\mathrm{\\mu T}$. Hur stor magnetisk kraft verkar på elektronen där? Förklara med hjälp av svaren varför norrsken främst syns nära polerna.`,
+            answer: { value: 2.5e-17, unit: 'N' },
+            delsvar: [
+                { del: 'a', value: 2.5e-17, unit: 'N' },
+                { del: 'b' },
+            ],
+            solution: `Den magnetiska kraften på en laddning som rör sig **vinkelrätt** mot ett magnetfält är $F = q \\cdot v \\cdot B$. Rör sig laddningen **parallellt** med fältet verkar ingen magnetisk kraft alls.
+
+**a)** Vid ekvatorn är fältet vågrätt och elektronen rör sig lodrätt, alltså vinkelrätt mot fältet.
+
+$$ F = q \\cdot v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+v = 5{,}0 \\cdot 10^{6}\\ \\mathrm{m/s} \\\\
+B = 31\\ \\mathrm{\\mu T} = 31 \\cdot 10^{-6}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ F = 1{,}602 \\cdot 10^{-19} \\cdot 5{,}0 \\cdot 10^{6} \\cdot 31 \\cdot 10^{-6} = 2{,}48\\ldots \\cdot 10^{-17}\\ \\mathrm{N} \\approx 2{,}5 \\cdot 10^{-17}\\ \\mathrm{N} $$
+
+Kraften är vinkelrät mot rörelsen och böjer av elektronens bana.
+
+**Svar:** Kraften är $2{,}5 \\cdot 10^{-17}\\ \\mathrm{N}$.
+
+**b)** Nära polen pekar fältet rakt nedåt, och elektronen rör sig rakt nedåt. Hastigheten är parallell med fältet, och då verkar ingen magnetisk kraft, hur starkt fältet än är.
+
+Vid ekvatorn böjs elektronen av och hindras från att nå ned i atmosfären. Vid polerna fortsätter den rakt ned längs fältlinjerna, krockar med syre- och kväveatomer högt upp i atmosfären och exciterar dem. Ljuset de sänder ut när de deexciteras är norrskenet.
+
+**Svar:** Kraften är noll, eftersom elektronen rör sig parallellt med fältet. Därför når partiklarna ned i atmosfären nära polerna, och där uppstår norrskenet.`,
+        },
+        {
+            level: 2,
+            question: `En lång spole med $200$ varv och längden $0{,}40\\ \\mathrm{m}$ ligger vågrätt med sin axel i öst–väst-riktning. En liten kompass ligger mitt inne i spolen, och utan ström pekar nålen mot norr. Jordmagnetiska fältets horisontalkomposant är $B_\\mathrm{jh} = 16\\ \\mathrm{\\mu T}$. Hur stor ström behövs i spolen för att nålen ska vrida sig $60^\\circ$? Ange svaret i mA.`,
+            answer: { value: 44, unit: 'mA' },
+            solution: `Inne i spolen är fältet riktat längs spolens axel, alltså i öst–väst-riktning. Det är vinkelrätt mot $B_\\mathrm{jh}$, och nålen ställer in sig längs det resulterande fältet.
+
+**Steg 1: det fält som spolen måste ge.**
+
+$$ \\tan \\alpha = \\frac{B}{B_\\mathrm{jh}} \\quad\\Leftrightarrow\\quad B = B_\\mathrm{jh} \\cdot \\tan \\alpha $$
+
+$$ B = 16 \\cdot 10^{-6} \\cdot \\tan 60^\\circ = 2{,}771\\ldots \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+**Steg 2: strömmen.** Fältet i en lång spole är
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} \\quad\\Leftrightarrow\\quad I = \\frac{B \\cdot l}{\\mu_0 \\cdot n} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 2{,}771\\ldots \\cdot 10^{-5}\\ \\mathrm{T} \\\\
+l = 0{,}40\\ \\mathrm{m} \\\\
+n = 200 \\\\
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{2{,}771\\ldots \\cdot 10^{-5} \\cdot 0{,}40}{4\\pi \\cdot 10^{-7} \\cdot 200} = 0{,}0441\\ldots\\ \\mathrm{A} \\approx 44\\ \\mathrm{mA} $$
+
+Rimlighet: en spole med många varv ger ett starkt fält per ampere, så det räcker med en liten ström för att ge ett fält av samma storleksordning som jordfältet.
+
+**Svar:** Strömmen ska vara $44\\ \\mathrm{mA}$.`,
+        },
+        {
+            level: 3,
+            question: `En grupp vill bestämma jordmagnetiska fältets horisontalkomposant i skolans labbsal. De lägger en kompass $5{,}0\\ \\mathrm{cm}$ rakt under en lång rak ledare i nord–syd-riktning, ändrar strömmen *I* i ledaren och läser av hur många grader $\\alpha$ nålen vrids från norr.
+
+| $I$ (A) | $\\alpha$ |
+|---|---|
+| 0,50 | 7° |
+| 1,0 | 14° |
+| 1,5 | 20° |
+| 2,0 | 27° |
+| 2,5 | 32° |
+| 3,0 | 36° |
+
+Bestäm ett experimentellt värde på $B_\\mathrm{jh}$ med hjälp av en lämplig graf. Räkna med $k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$ och ange svaret i μT.`,
+            answer: { value: 16, unit: 'μT', tol: 0.06 },
+            solution: `**Vilken graf ska ritas?** Nålen ställer in sig längs resultanten av ledarens fält $B$ (åt öster eller väster) och $B_\\mathrm{jh}$ (mot norr):
+
+$$ \\tan \\alpha = \\frac{B}{B_\\mathrm{jh}} \\qquad (1) $$
+
+Ledarens fält är $B = k \\cdot \\dfrac{I}{d}$. Insatt i (1), $\\tan \\alpha = \\dfrac{B}{B_\\mathrm{jh}}$, ger det
+
+$$ \\tan \\alpha = \\frac{k}{d \\cdot B_\\mathrm{jh}} \\cdot I $$
+
+Det är alltså inte vinkeln utan $\\tan \\alpha$ som är proportionell mot strömmen. En graf med $\\tan \\alpha$ mot *I* ska bli en rät linje genom origo med lutningen
+
+$$ s = \\frac{k}{d \\cdot B_\\mathrm{jh}} \\quad\\Leftrightarrow\\quad B_\\mathrm{jh} = \\frac{k}{d \\cdot s} \\qquad (2) $$
+
+**Beräkna tan α för varje mätning.**
+
+| $I$ (A) | $\\alpha$ | $\\tan \\alpha$ |
+|---|---|---|
+| 0,50 | 7° | 0,123 |
+| 1,0 | 14° | 0,249 |
+| 1,5 | 20° | 0,364 |
+| 2,0 | 27° | 0,510 |
+| 2,5 | 32° | 0,625 |
+| 3,0 | 36° | 0,727 |
+
+${makeDiagram({
+    xMin: 0, xMax: 3.5, yMin: 0, yMax: 0.8,
+    xTicks: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5],
+    yTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+    xLabel: '<tspan font-style="italic">I</tspan> (A)',
+    yLabel: 'tan <tspan font-style="italic">α</tspan>',
+    paths: [
+        { points: [[0, 0], [3.2, 0.7904]], color: '#2563c9', width: 2 },
+        { points: [[0.45, 0.108], [0.55, 0.138]], color: '#c8324a', width: 2 },
+        { points: [[0.45, 0.138], [0.55, 0.108]], color: '#c8324a', width: 2 },
+        { points: [[0.95, 0.234], [1.05, 0.264]], color: '#c8324a', width: 2 },
+        { points: [[0.95, 0.264], [1.05, 0.234]], color: '#c8324a', width: 2 },
+        { points: [[1.45, 0.349], [1.55, 0.379]], color: '#c8324a', width: 2 },
+        { points: [[1.45, 0.379], [1.55, 0.349]], color: '#c8324a', width: 2 },
+        { points: [[1.95, 0.495], [2.05, 0.525]], color: '#c8324a', width: 2 },
+        { points: [[1.95, 0.525], [2.05, 0.495]], color: '#c8324a', width: 2 },
+        { points: [[2.45, 0.610], [2.55, 0.640]], color: '#c8324a', width: 2 },
+        { points: [[2.45, 0.640], [2.55, 0.610]], color: '#c8324a', width: 2 },
+        { points: [[2.95, 0.712], [3.05, 0.742]], color: '#c8324a', width: 2 },
+        { points: [[2.95, 0.742], [3.05, 0.712]], color: '#c8324a', width: 2 },
+    ],
+})}
+
+Punkterna ligger väl samlade kring en rät linje genom origo, vilket bekräftar modellen. Den linje som ansluter bäst går genom punkten $(3{,}0;\\ 0{,}74)$, så lutningen är
+
+$$ s = \\frac{0{,}74}{3{,}0\\ \\mathrm{A}} = 0{,}246\\ldots\\ \\mathrm{A^{-1}} $$
+
+**Beräkna $B_\\mathrm{jh}$.** Insättning i (2), $B_\\mathrm{jh} = \\dfrac{k}{d \\cdot s}$:
+
+$$
+\\left[ \\begin{array}{l}
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+d = 5{,}0\\ \\mathrm{cm} = 0{,}050\\ \\mathrm{m} \\\\
+s = 0{,}246\\ldots\\ \\mathrm{A^{-1}}
+\\end{array} \\right]
+$$
+
+$$ B_\\mathrm{jh} = \\frac{2{,}0 \\cdot 10^{-7}}{0{,}050 \\cdot 0{,}246\\ldots} = 1{,}62\\ldots \\cdot 10^{-5}\\ \\mathrm{T} \\approx 16\\ \\mathrm{\\mu T} $$
+
+Rimlighet: i Sverige är horisontalkomposanten ungefär $16\\ \\mathrm{\\mu T}$, så värdet stämmer bra. Grafen väger samman alla sex mätningarna, och vinklarna är bara avlästa på hela grader, så det blir säkrare än att räkna på en enda mätning.
+
+**Svar:** Horisontalkomposanten är ungefär $16\\ \\mathrm{\\mu T}$.`,
+        },
+        {
+            level: 3,
+            question: `En likströmsledning hänger vågrätt mellan två stolpar i Sverige och leder strömmen $500\\ \\mathrm{A}$. Jordmagnetiska fältet har där flödestätheten $B_\\mathrm{j} = 50\\ \\mathrm{\\mu T}$ och inklinationen $i = 71^\\circ$.<br>a) Ledningen går i öst–väst-riktning med strömmen mot öster. Bestäm storleken på den magnetiska kraften per meter ledning och beskriv kraftens riktning.<br>b) Ledningen går i stället i nord–syd-riktning med strömmen mot norr. Bestäm kraften per meter och dess riktning.
+
+Ange storlekarna i N/m.`,
+            answer: { value: 0.025, unit: 'N/m' },
+            delsvar: [
+                { del: 'a', value: 0.025, unit: 'N/m' },
+                { del: 'b', value: 0.024, unit: 'N/m' },
+            ],
+            solution: `Kraften på en ledare i ett magnetfält är $F = B \\cdot I \\cdot l$, där *B* är den del av fältet som är **vinkelrät** mot ledaren. En fältkomposant som är parallell med ledaren ger ingen kraft. Vi delar därför upp jordfältet i komposanter:
+
+$$ B_\\mathrm{jh} = B_\\mathrm{j} \\cdot \\cos i = 50 \\cdot \\cos 71^\\circ = 16{,}2\\ldots\\ \\mathrm{\\mu T} \\quad \\text{(mot norr)} $$
+
+$$ B_\\mathrm{jv} = B_\\mathrm{j} \\cdot \\sin i = 50 \\cdot \\sin 71^\\circ = 47{,}2\\ldots\\ \\mathrm{\\mu T} \\quad \\text{(nedåt)} $$
+
+**a)** En ledning i öst–väst-riktning är vinkelrät mot **både** norr och lodlinjen. Båda komposanterna, och alltså hela fältet $B_\\mathrm{j}$, är vinkelräta mot ledaren:
+
+$$ \\frac{F}{l} = B_\\mathrm{j} \\cdot I = 50 \\cdot 10^{-6} \\cdot 500 = 0{,}025\\ \\mathrm{N/m} $$
+
+Riktningen ger högerhandsregeln (tummen strömmen, pekfingret fältet, långfingret kraften) för varje komposant:
+
+- Strömmen mot öster och $B_\\mathrm{jh}$ mot norr ger en kraft **uppåt**, $16{,}2\\ldots \\cdot 10^{-6} \\cdot 500 = 0{,}0081\\ldots\\ \\mathrm{N/m}$.
+- Strömmen mot öster och $B_\\mathrm{jv}$ nedåt ger en kraft **mot norr**, $47{,}2\\ldots \\cdot 10^{-6} \\cdot 500 = 0{,}0236\\ldots\\ \\mathrm{N/m}$.
+
+Den resulterande kraften pekar alltså snett uppåt mot norr, vinkelrätt mot fältet. Fältet lutar $71^\\circ$ nedåt, så kraften lutar $90^\\circ - 71^\\circ = 19^\\circ$ uppåt från det vågräta planet.
+
+**Svar:** Kraften är $0{,}025\\ \\mathrm{N/m}$ och pekar mot norr, snett uppåt $19^\\circ$ över det vågräta planet.
+
+**b)** Nu är ledningen parallell med $B_\\mathrm{jh}$, som därför inte ger någon kraft. Bara vertikalkomposanten är vinkelrät mot ledaren:
+
+$$ \\frac{F}{l} = B_\\mathrm{jv} \\cdot I = 50 \\cdot 10^{-6} \\cdot \\sin 71^\\circ \\cdot 500 = 0{,}0236\\ldots\\ \\mathrm{N/m} \\approx 0{,}024\\ \\mathrm{N/m} $$
+
+Tummen mot norr och pekfingret nedåt ger långfingret mot **väster**. Kraften är vågrät.
+
+Rimlighet: en ledning för så stor ström väger omkring ett kilogram per meter, alltså ungefär $10\\ \\mathrm{N}$ per meter. Den magnetiska kraften är bara några tusendelar av tyngden och märks inte.
+
+**Svar:** Kraften är $0{,}024\\ \\mathrm{N/m}$ och pekar vågrätt mot väster.`,
+        },
+        {
+            level: 3,
+            question: `En kompass ligger rakt under en lång rak ledare i nord–syd-riktning. Med strömmen $I_1$ vrids nålen $30^\\circ$ från norr. En elev påstår: ”Fördubblas strömmen vrids nålen dubbelt så mycket, alltså $60^\\circ$.”<br>a) Visa att påståendet är fel, och bestäm nålens utslag när strömmen är $2I_1$.<br>b) Hur många gånger större än $I_1$ måste strömmen vara för att nålen ska vridas $60^\\circ$?<br>c) Visa att nålen aldrig kan vridas $90^\\circ$, hur stor strömmen än är.`,
+            answer: { value: 49, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 49, unit: '°' },
+                { del: 'b', value: 3, unit: 'gånger' },
+                { del: 'c' },
+            ],
+            solution: `**Ett generellt samband.** Nålen ställer in sig längs resultanten av ledarens fält $B$ (vågrätt, åt öster eller väster) och $B_\\mathrm{jh}$ (mot norr). Med ledarens fält $B = k \\cdot \\dfrac{I}{d}$ blir
+
+$$ \\tan \\alpha = \\frac{B}{B_\\mathrm{jh}} = \\frac{k \\cdot I}{d \\cdot B_\\mathrm{jh}} \\qquad (1) $$
+
+Avståndet *d* och $B_\\mathrm{jh}$ ändras inte, så $\\tan \\alpha$ är proportionell mot strömmen. Det är alltså $\\tan \\alpha$, och inte vinkeln själv, som fördubblas när strömmen fördubblas.
+
+**a)** Enligt (1) fördubblas $\\tan \\alpha$:
+
+$$ \\tan \\alpha_2 = 2 \\cdot \\tan 30^\\circ = 1{,}154\\ldots $$
+
+$$ \\alpha_2 = \\arctan 1{,}154\\ldots = 49{,}1\\ldots^\\circ \\approx 49^\\circ $$
+
+Utslaget blir $49^\\circ$ och inte $60^\\circ$, så elevens påstående är fel.
+
+**Svar:** Nålen vrids $49^\\circ$.
+
+**b)** Ur (1) är kvoten mellan strömmarna lika med kvoten mellan tangensvärdena, eftersom *k*, *d* och $B_\\mathrm{jh}$ tar ut varandra:
+
+$$ \\frac{I}{I_1} = \\frac{\\tan 60^\\circ}{\\tan 30^\\circ} = \\frac{1{,}732\\ldots}{0{,}577\\ldots} = 3{,}0 $$
+
+**Svar:** Strömmen måste vara $3$ gånger så stor som $I_1$.
+
+**c)** Ska nålen peka rakt åt väster eller öster måste det resulterande vågräta fältet sakna komposant mot norr. Men $B_\\mathrm{jh}$ finns kvar oförändrat hur stark strömmen än är, och ledarens fält är vinkelrätt mot det och kan inte ta ut det. Resultanten har därför alltid komposanten $B_\\mathrm{jh}$ mot norr.
+
+Samma sak syns i (1): $\\tan \\alpha$ växer obegränsat när $\\alpha$ närmar sig $90^\\circ$, så $\\alpha = 90^\\circ$ skulle kräva en oändligt stor ström. Vinkeln närmar sig $90^\\circ$ men når aldrig dit.
+
+**Svar:** Eftersom $B_\\mathrm{jh}$ alltid ger resultanten en komposant mot norr kan nålen aldrig peka rakt åt väster eller öster.`,
+        },
+        {
+            level: 3,
+            question: `En lång rak ledare är ingjuten i en tjock plexiglasskiva, så att avståndet mellan ledaren och en kompass under skivan inte går att mäta direkt. Ledaren går i nord–syd-riktning och leder strömmen $2{,}0\\ \\mathrm{A}$. Nålen vrids då $50^\\circ$ från norr. När kompassen flyttas $2{,}0\\ \\mathrm{cm}$ rakt nedåt, med samma ström, vrids nålen $30^\\circ$. Bestäm jordmagnetiska fältets horisontalkomposant på platsen. Räkna med $k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$ och ange svaret i μT.`,
+            answer: { value: 18, unit: 'μT' },
+            solution: `Två storheter är okända: avståndet *d* i det första läget och $B_\\mathrm{jh}$. Två mätningar ger två ekvationer.
+
+I båda lägena ställer sig nålen längs resultanten av ledarens fält $B = k \\cdot \\dfrac{I}{d}$ och $B_\\mathrm{jh}$, som är vinkelräta mot varandra:
+
+$$
+\\begin{cases}
+\\tan \\alpha_1 = \\dfrac{k \\cdot I}{d \\cdot B_\\mathrm{jh}} & (1) \\\\[10pt]
+\\tan \\alpha_2 = \\dfrac{k \\cdot I}{(d + \\Delta d) \\cdot B_\\mathrm{jh}} & (2)
+\\end{cases}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+I = 2{,}0\\ \\mathrm{A} \\\\
+\\alpha_1 = 50^\\circ \\\\
+\\alpha_2 = 30^\\circ \\\\
+\\Delta d = 2{,}0\\ \\mathrm{cm} = 0{,}020\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+**Steg 1: avståndet.** Ekvation (1) delad med ekvation (2) ger, eftersom *k*, *I* och $B_\\mathrm{jh}$ tar ut varandra,
+
+$$ \\frac{\\tan \\alpha_1}{\\tan \\alpha_2} = \\frac{d + \\Delta d}{d} = 1 + \\frac{\\Delta d}{d} $$
+
+$$ \\frac{\\Delta d}{d} = \\frac{\\tan \\alpha_1}{\\tan \\alpha_2} - 1 \\quad\\Leftrightarrow\\quad d = \\frac{\\Delta d}{\\dfrac{\\tan \\alpha_1}{\\tan \\alpha_2} - 1} $$
+
+$$ \\frac{\\tan 50^\\circ}{\\tan 30^\\circ} = \\frac{1{,}191\\ldots}{0{,}577\\ldots} = 2{,}064\\ldots $$
+
+$$ d = \\frac{0{,}020}{2{,}064\\ldots - 1} = 0{,}0187\\ldots\\ \\mathrm{m} $$
+
+**Steg 2: horisontalkomposanten.** Ur ekvation (1) fås
+
+$$ B_\\mathrm{jh} = \\frac{k \\cdot I}{d \\cdot \\tan \\alpha_1} $$
+
+$$ B_\\mathrm{jh} = \\frac{2{,}0 \\cdot 10^{-7} \\cdot 2{,}0}{0{,}0187\\ldots \\cdot 1{,}191\\ldots} = 1{,}78\\ldots \\cdot 10^{-5}\\ \\mathrm{T} \\approx 18\\ \\mathrm{\\mu T} $$
+
+Rimlighet: avståndet blir knappt $2\\ \\mathrm{cm}$, vilket passar en tjock skiva, och $B_\\mathrm{jh}$ är av samma storleksordning som i Sverige och Danmark, $15$ till $20\\ \\mathrm{\\mu T}$.
+
+**Svar:** Horisontalkomposanten är $18\\ \\mathrm{\\mu T}$.`,
+        },
+        {
+            level: 3,
+            question: `En lång ledare går lodrätt genom ett hål i en vågrät bordsskiva, och strömmen i ledaren går uppåt. En liten kompass kan placeras i punkterna $\\mathrm{P_1}$, $\\mathrm{P_2}$, $\\mathrm{P_3}$ och $\\mathrm{P_4}$, som alla ligger $4{,}0\\ \\mathrm{cm}$ från ledaren. Figuren visar bordet ovanifrån. Jordmagnetiska fältets horisontalkomposant är $B_\\mathrm{jh} = 16\\ \\mathrm{\\mu T}$.<br>a) I vilka punkter vrids nålen inte alls när en svag ström slås på? Motivera.<br>b) I en av punkterna kan nålen vända sig helt om och peka mot söder. Vilken punkt är det, och hur stor måste strömmen minst vara?<br>c) Strömmen är $2{,}0\\ \\mathrm{A}$. Hur många grader vrids nålen i $\\mathrm{P_1}$, och åt vilket håll?
+
+Räkna med $k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$.
+
+<svg viewBox="52 26 270 230" width="366" height="312" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Bordet sett ovanifran. I mitten en lodrat ledare med strommen uppat ur papperet. Pa en streckad cirkel med radien 4,0 cm runt ledaren ligger punkten P1 norr om ledaren, P2 oster om, P3 soder om och P4 vaster om ledaren. En pil visar norr uppat."><circle cx="160" cy="140" r="75" fill="none" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 4"/><circle cx="160" cy="140" r="9" fill="#f3eee4" stroke="#0f1620" stroke-width="1.6"/><circle cx="160" cy="140" r="2.6" fill="#0f1620"/><circle cx="160" cy="65" r="3.6" fill="#0f1620"/><text x="160" y="53" text-anchor="middle" font-size="15" fill="#0f1620">P<tspan font-size="11" dy="3">1</tspan></text><circle cx="235" cy="140" r="3.6" fill="#0f1620"/><text x="245" y="145" text-anchor="start" font-size="15" fill="#0f1620">P<tspan font-size="11" dy="3">2</tspan></text><circle cx="160" cy="215" r="3.6" fill="#0f1620"/><text x="160" y="237" text-anchor="middle" font-size="15" fill="#0f1620">P<tspan font-size="11" dy="3">3</tspan></text><circle cx="85" cy="140" r="3.6" fill="#0f1620"/><text x="75" y="145" text-anchor="end" font-size="15" fill="#0f1620">P<tspan font-size="11" dy="3">4</tspan></text><line x1="176" y1="128" x2="224" y2="128" stroke="#0f1620" stroke-width="1.2"/><polygon points="176,124.5 169,128 176,131.5" fill="#0f1620"/><polygon points="224,124.5 231,128 224,131.5" fill="#0f1620"/><text x="200.0" y="120.0" text-anchor="middle" font-size="13" fill="#0f1620">4,0 cm</text><line x1="300.0" y1="120.0" x2="300.0" y2="61.0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="304.5,61.0 300.0,52.0 295.5,61.0" fill="#0f1620"/><text x="300.0" y="42.0" text-anchor="middle" font-size="13" fill="#0f1620">norr</text></svg>`,
+            answer: { value: 3.2, unit: 'A' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3.2, unit: 'A' },
+                { del: 'c', value: 32, unit: '°' },
+            ],
+            solution: `**Fältets riktning runt ledaren.** Med högerhandstumregeln pekar tummen uppåt, ut ur papperet. Fingrarna böjer sig då moturs runt ledaren, sett ovanifrån. Fältlinjerna är cirklar runt ledaren, och i varje punkt är ledarens fält tangent till cirkeln:
+
+- i $\\mathrm{P_1}$ (norr om ledaren) pekar fältet mot **väster**,
+- i $\\mathrm{P_2}$ (öster om ledaren) mot **norr**,
+- i $\\mathrm{P_3}$ (söder om ledaren) mot **öster**,
+- i $\\mathrm{P_4}$ (väster om ledaren) mot **söder**.
+
+**a)** I $\\mathrm{P_2}$ har ledarens fält samma riktning som $B_\\mathrm{jh}$, och i $\\mathrm{P_4}$ motsatt riktning. Det resulterande fältet pekar då fortfarande mot norr (i $\\mathrm{P_2}$ blir det starkare, i $\\mathrm{P_4}$ svagare), så nålen vrids inte. I $\\mathrm{P_1}$ och $\\mathrm{P_3}$ är ledarens fält vinkelrätt mot $B_\\mathrm{jh}$ och vrider nålen.
+
+**Svar:** I $\\mathrm{P_2}$ och $\\mathrm{P_4}$, eftersom ledarens fält där har samma eller motsatt riktning som $B_\\mathrm{jh}$.
+
+**b)** I $\\mathrm{P_4}$ pekar ledarens fält mot söder. Blir det större än $B_\\mathrm{jh}$ pekar det resulterande fältet mot söder, och nålen vänder sig helt om. Gränsen är $B = B_\\mathrm{jh}$:
+
+$$ k \\cdot \\frac{I}{d} = B_\\mathrm{jh} \\quad\\Leftrightarrow\\quad I = \\frac{B_\\mathrm{jh} \\cdot d}{k} $$
+
+$$
+\\left[ \\begin{array}{l}
+B_\\mathrm{jh} = 16 \\cdot 10^{-6}\\ \\mathrm{T} \\\\
+d = 4{,}0\\ \\mathrm{cm} = 0{,}040\\ \\mathrm{m} \\\\
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{16 \\cdot 10^{-6} \\cdot 0{,}040}{2{,}0 \\cdot 10^{-7}} = 3{,}2\\ \\mathrm{A} $$
+
+Precis vid $3{,}2\\ \\mathrm{A}$ tar fälten ut varandra, och nålen saknar då en bestämd vågrät riktning. Vid en något större ström pekar nålen mot söder.
+
+**Svar:** I $\\mathrm{P_4}$, och strömmen måste vara större än $3{,}2\\ \\mathrm{A}$.
+
+**c)** I $\\mathrm{P_1}$ pekar ledarens fält mot väster:
+
+$$ B = k \\cdot \\frac{I}{d} = 2{,}0 \\cdot 10^{-7} \\cdot \\frac{2{,}0}{0{,}040} = 1{,}0 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+$$ \\tan \\alpha = \\frac{B}{B_\\mathrm{jh}} = \\frac{1{,}0 \\cdot 10^{-5}}{1{,}6 \\cdot 10^{-5}} = 0{,}625 $$
+
+$$ \\alpha = \\arctan 0{,}625 = 32{,}0\\ldots^\\circ \\approx 32^\\circ $$
+
+Rimlighet: ledarens fält är något svagare än $B_\\mathrm{jh}$, så vinkeln ska vara mindre än $45^\\circ$.
+
+**Svar:** Nålen vrids $32^\\circ$ mot väster.`,
+        },
+        {
+            level: 3,
+            question: `Nära den norra magnetiska polen är jordmagnetiska fältet nästan lodrätt. En elektron från solvinden med farten $1{,}0 \\cdot 10^{7}\\ \\mathrm{m/s}$ kommer in i ett område där fältet har flödestätheten $45\\ \\mathrm{\\mu T}$, och hastigheten bildar vinkeln $30^\\circ$ med fältlinjerna. Elektronens massa är $9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$.<br>a) Visa att elektronen följer en spiralbana runt fältlinjen, och bestäm spiralens radie.<br>b) Hur långt längs fältlinjen förflyttar sig elektronen under ett varv?<br>c) Förklara med hjälp av resultaten varför elektroner från solvinden lätt når ned i atmosfären nära polerna men inte vid ekvatorn.
+
+Ange svaren i a och b i meter.`,
+            answer: { value: 0.63, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 0.63, unit: 'm', etikett: 'radie' },
+                { del: 'b', value: 6.9, unit: 'm' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi delar upp hastigheten i en komposant vinkelrätt mot fältet och en parallell med det:
+
+$$ v_\\perp = v \\cdot \\sin 30^\\circ = 1{,}0 \\cdot 10^{7} \\cdot 0{,}5 = 5{,}0 \\cdot 10^{6}\\ \\mathrm{m/s} $$
+
+$$ v_\\parallel = v \\cdot \\cos 30^\\circ = 1{,}0 \\cdot 10^{7} \\cdot 0{,}866\\ldots = 8{,}66\\ldots \\cdot 10^{6}\\ \\mathrm{m/s} $$
+
+Bara den vinkelräta komposanten ger en magnetisk kraft, $F = q \\cdot v_\\perp \\cdot B$. Kraften är vinkelrät både mot fältet och mot $v_\\perp$, så den ändrar riktningen på $v_\\perp$ men inte dess storlek. Sett längs fältlinjen rör sig elektronen därför i en cirkel. Längs fältet verkar ingen kraft, och $v_\\parallel$ är konstant. En cirkelrörelse som samtidigt förflyttas med konstant fart längs fältlinjen är en spiral.
+
+Den magnetiska kraften är centripetalkraften i cirkelrörelsen:
+
+$$ q \\cdot v_\\perp \\cdot B = \\frac{m \\cdot v_\\perp^2}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v_\\perp}{q \\cdot B} \\qquad (1) $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+v_\\perp = 5{,}0 \\cdot 10^{6}\\ \\mathrm{m/s} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+B = 45 \\cdot 10^{-6}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ r = \\frac{9{,}109 \\cdot 10^{-31} \\cdot 5{,}0 \\cdot 10^{6}}{1{,}602 \\cdot 10^{-19} \\cdot 45 \\cdot 10^{-6}} = 0{,}631\\ldots\\ \\mathrm{m} \\approx 0{,}63\\ \\mathrm{m} $$
+
+**Svar:** Spiralens radie är $0{,}63\\ \\mathrm{m}$.
+
+**b)** Ett varv tar tiden $T = \\dfrac{2\\pi r}{v_\\perp}$. Med *r* från (1), $r = \\dfrac{m \\cdot v_\\perp}{q \\cdot B}$, blir
+
+$$ T = \\frac{2\\pi \\cdot m}{q \\cdot B} = \\frac{2\\pi \\cdot 9{,}109 \\cdot 10^{-31}}{1{,}602 \\cdot 10^{-19} \\cdot 45 \\cdot 10^{-6}} = 7{,}93\\ldots \\cdot 10^{-7}\\ \\mathrm{s} $$
+
+Under den tiden förflyttas elektronen sträckan $s = v_\\parallel \\cdot T$ längs fältlinjen:
+
+$$ s = 8{,}66\\ldots \\cdot 10^{6} \\cdot 7{,}93\\ldots \\cdot 10^{-7} = 6{,}87\\ldots\\ \\mathrm{m} \\approx 6{,}9\\ \\mathrm{m} $$
+
+**Svar:** Elektronen förflyttas $6{,}9\\ \\mathrm{m}$ längs fältlinjen per varv.
+
+**c)** Elektronen är bunden till en tunn spiral, mindre än en meter i radie, kring sin fältlinje, men den glider fritt längs linjen. Nära polerna går fältlinjerna nästan lodrätt ned i atmosfären, så elektronen leds längs dem ned mot marken. Där krockar den med syre- och kväveatomer, och de exciterade atomerna ger norrsken.
+
+Vid ekvatorn är fältet vågrätt. En elektron som kommer uppifrån kan inte ta sig nedåt tvärs mot fältlinjerna, eftersom den bara kan röra sig i små cirklar runt dem. Den följer i stället linjerna mot polerna, eller böjs tillbaka ut i rymden.
+
+**Svar:** Elektronen kan bara röra sig fritt längs fältlinjerna. Vid polerna leder linjerna rakt ned i atmosfären, men vid ekvatorn går de vågrätt och hindrar elektronen från att nå ned.`,
+        },
+        {
+            level: 3,
+            question: `På en plats i Norrbotten är deklinationen $\\alpha = 10^\\circ$ öster, det vill säga magnetisk norr ligger $10^\\circ$ öster om geografisk norr. Jordmagnetiska fältets horisontalkomposant är $B_\\mathrm{jh} = 13\\ \\mathrm{\\mu T}$. En lång rak ledare spänns vågrätt i **geografisk** nord–syd-riktning, $3{,}0\\ \\mathrm{cm}$ rakt ovanför en kompassnål. Figuren visar uppställningen ovanifrån.<br>a) Strömmen i ledaren ställs in så att nålen pekar exakt mot geografisk norr. Åt vilket håll går strömmen, och hur stor är den?<br>b) Strömmen vänds, med samma storlek. Hur många grader från geografisk norr pekar nålen nu, och åt vilket håll?
+
+Räkna med $k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$.
+
+<svg viewBox="0 30 425 215" width="540" height="273" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Uppstallningen ovanifran. En kompass ligger under en lang rak ledare som gar i geografisk nord-syd-riktning. Till hoger visar en pil geografisk norr rakt uppat och en streckad pil magnetisk norr, vriden vinkeln alfa at oster."><circle cx="130" cy="140" r="34" fill="#f3eee4" stroke="#0f1620" stroke-width="1.5"/><line x1="130" y1="40" x2="130" y2="240" stroke="#b87333" stroke-width="5" stroke-linecap="butt"/><text x="140" y="56" text-anchor="start" font-size="13" fill="#0f1620">ledare</text><text x="88" y="144" text-anchor="end" font-size="12" fill="#5a6170">kompass</text><line x1="290" y1="215" x2="290" y2="74" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="285.5,74 290,65 294.5,74" fill="#0f1620"/><line x1="290" y1="215" x2="314.48" y2="76.14" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="6 4"/><polygon points="318.91,76.92 316.05,67.28 310.05,75.36" fill="#0f1620"/><path d="M 290 115 A 100 100 0 0 1 307.37 116.52" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="299.9" y="106" text-anchor="middle" font-size="15" font-style="italic" fill="#0f1620">α</text><text x="284" y="60" text-anchor="end" font-size="13" fill="#0f1620">geografisk norr</text><text x="322" y="62" text-anchor="start" font-size="13" fill="#0f1620">magnetisk norr</text></svg>`,
+            answer: { value: 0.34, unit: 'A' },
+            delsvar: [
+                { del: 'a', value: 0.34, unit: 'A' },
+                { del: 'b', value: 19, unit: '°' },
+            ],
+            solution: `Ledaren går i **geografisk** nord–syd-riktning. Dess fält vid kompassen är vinkelrätt mot ledaren och pekar därför mot geografiskt öster eller väster. Horisontalkomposanten $B_\\mathrm{jh}$ pekar däremot mot **magnetisk** norr, $10^\\circ$ öster om geografisk norr. De två fälten är alltså inte vinkelräta mot varandra, och sambandet $\\tan \\alpha = \\dfrac{B}{B_\\mathrm{jh}}$ från genomgången gäller inte här.
+
+Vi delar därför upp $B_\\mathrm{jh}$ i en komposant mot geografisk norr och en komposant mot öster:
+
+$$ B_\\mathrm{N} = B_\\mathrm{jh} \\cdot \\cos \\alpha \\qquad (1) $$
+
+$$ B_\\mathrm{Ö} = B_\\mathrm{jh} \\cdot \\sin \\alpha \\qquad (2) $$
+
+**a)** Nålen ställer in sig längs det resulterande vågräta fältet. Den pekar mot geografisk norr när resultanten saknar komposant mot öster. Ledarens fält *B* måste därför peka mot **väster** och vara lika stort som östkomposanten i (2), $B_\\mathrm{Ö} = B_\\mathrm{jh} \\cdot \\sin \\alpha$:
+
+$$
+\\left[ \\begin{array}{l}
+B_\\mathrm{jh} = 13\\ \\mathrm{\\mu T} = 13 \\cdot 10^{-6}\\ \\mathrm{T} \\\\
+\\alpha = 10^\\circ
+\\end{array} \\right]
+$$
+
+$$ B = B_\\mathrm{jh} \\cdot \\sin \\alpha = 13 \\cdot 10^{-6} \\cdot \\sin 10^\\circ = 2{,}257\\ldots \\cdot 10^{-6}\\ \\mathrm{T} $$
+
+**Strömmens riktning.** Kompassen ligger under ledaren. Låt strömmen gå mot norr. Sett söderifrån går den då in i papperet, och med högerhandstumregeln böjer sig fingrarna medurs runt ledaren. Under ledaren pekar fältet alltså åt vänster, och sett söderifrån är vänster väster. Strömmen ska därför gå **mot norr**.
+
+**Strömmens storlek.** Fältet kring en lång rak ledare är
+
+$$ B = k \\cdot \\frac{I}{d} \\quad\\Leftrightarrow\\quad I = \\frac{B \\cdot d}{k} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 2{,}257\\ldots \\cdot 10^{-6}\\ \\mathrm{T} \\\\
+d = 3{,}0\\ \\mathrm{cm} = 0{,}030\\ \\mathrm{m} \\\\
+k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{2{,}257\\ldots \\cdot 10^{-6} \\cdot 0{,}030}{2{,}0 \\cdot 10^{-7}} = 0{,}338\\ldots\\ \\mathrm{A} \\approx 0{,}34\\ \\mathrm{A} $$
+
+Rimlighet: ledaren behöver bara ta ut den lilla östkomposanten av jordfältet, så strömmen blir liten.
+
+**Svar:** Strömmen går mot norr och är $0{,}34\\ \\mathrm{A}$.
+
+**b)** När strömmen vänds pekar ledarens fält mot öster i stället, med samma storlek $B = B_\\mathrm{jh} \\cdot \\sin \\alpha$. Det läggs till östkomposanten i (2), så resultantens komposanter blir
+
+$$ \\text{mot öster: } B_\\mathrm{Ö} + B = 2 \\cdot B_\\mathrm{jh} \\cdot \\sin \\alpha \\qquad \\text{mot norr: } B_\\mathrm{N} = B_\\mathrm{jh} \\cdot \\cos \\alpha $$
+
+där nordkomposanten är densamma som i (1), $B_\\mathrm{N} = B_\\mathrm{jh} \\cdot \\cos \\alpha$, eftersom ledarens fält inte har någon komposant mot norr. Vinkeln $\\beta$ mellan nålen och geografisk norr ges av kvoten mellan östkomposanten och nordkomposanten:
+
+$$ \\tan \\beta = \\frac{2 \\cdot B_\\mathrm{jh} \\cdot \\sin \\alpha}{B_\\mathrm{jh} \\cdot \\cos \\alpha} = 2 \\cdot \\tan \\alpha $$
+
+$B_\\mathrm{jh}$ tar ut sig, så svaret beror bara på deklinationen.
+
+$$ \\tan \\beta = 2 \\cdot \\tan 10^\\circ = 0{,}352\\ldots $$
+
+$$ \\beta = \\arctan 0{,}352\\ldots = 19{,}4\\ldots^\\circ \\approx 19^\\circ $$
+
+Rimlighet: utan ström pekar nålen $10^\\circ$ öster om geografisk norr, och ledarens fält fördubblar östkomposanten. Vinkeln blir därför nästan $20^\\circ$, men inte exakt, eftersom det är $\\tan \\beta$ och inte vinkeln som fördubblas.
+
+**Svar:** Nålen pekar $19^\\circ$ öster om geografisk norr.`,
         },
     ],
 
@@ -75741,11 +78923,11 @@ $$ B = \\frac{e}{l\\cdot v} = \\frac{0{,}15}{0{,}20 \\cdot 5{,}0} = 0{,}15\\ \\m
 
 ${makeBField({ width: 320, height: 200, bDir: 'in', bLabel: 'B = 0,20 T', wireH: { dir: 'right', label: '', lenLabel: 'l = 30 cm' }, velocity: { angle: 90, label: 'v' } })}`,
             answer: { value: 0.24, unit: 'V' },
-            solution: `**Steg 1 — beräkna inducerad spänning.**
+            solution: `**Steg 1: beräkna inducerad spänning.**
 
 $$ e = l\\cdot v\\cdot B = 0{,}30 \\cdot 4{,}0 \\cdot 0{,}20 = 0{,}24\\ \\mathrm{V} $$
 
-**Steg 2 — bestäm polaritet med högerhandsregeln.** I ledaren finns ledningselektroner som rör sig *uppåt* (samma som ledaren). Effektivt motsvarar det en *positiv* ström *uppåt*. Vi tillämpar högerhandsregeln för att se vilken riktning kraften på dessa fiktiva positiva laddningar har:
+**Steg 2: bestäm polaritet med högerhandsregeln.** I ledaren finns ledningselektroner som rör sig *uppåt* (samma som ledaren). Effektivt motsvarar det en *positiv* ström *uppåt*. Vi tillämpar högerhandsregeln för att se vilken riktning kraften på dessa fiktiva positiva laddningar har:
 
 - Tumme (ström) → uppåt
 - Pekfinger ($B$) → in i planet
@@ -75755,10 +78937,10 @@ Positiva laddningar trycks åt vänster → den **vänstra änden** blir positiv
 
 **Svar:** Den inducerade spänningen är $0{,}24\\ \\mathrm{V}$ och **vänstra änden** är positiv.
 
-**Generell slutsats:** Detta är grunden för all elektrisk generator-teknik — en mekanisk rörelse i ett magnetfält producerar en spänning. Riktningen på spänningen bestäms av tumregeln och **Lenz lag** (se 3.8).`,
+**Generell slutsats:** Detta är grunden för all elektrisk generator-teknik: en mekanisk rörelse i ett magnetfält producerar en spänning. Riktningen på spänningen bestäms av tumregeln och **Lenz lag** (se 3.8).`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En metallstav glider på två parallella skenor i ett magnetfält. Staven har längden $15\\ \\mathrm{cm}$ och magnetfältet $B = 0{,}80\\ \\mathrm{T}$ är vinkelrätt mot skenornas plan. Med vilken hastighet ska staven dras för att den inducerade spänningen ska bli $1{,}5\\ \\mathrm{V}$?`,
             answer: { value: 12.5, unit: 'm/s' },
             solution: `Vi använder samma formel:
@@ -75781,22 +78963,654 @@ $$ v = \\frac{1{,}5}{0{,}15 \\cdot 0{,}80} = \\frac{1{,}5}{0{,}12} = 12{,}5\\ \\
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En rak ledare med längden $0{,}40\\ \\mathrm{m}$ släpps från vila och faller fritt i ett horisontellt magnetfält $B = 0{,}50\\ \\mathrm{T}$ (vinkelrätt mot fallrörelsen och vinkelrätt mot ledarens längdaxel). Räkna med $g = 9{,}82\\ \\mathrm{m/s^2}$. Bestäm den inducerade spänningen $1{,}5\\ \\mathrm{s}$ efter att ledaren släppts.`,
             answer: { value: 2.95, unit: 'V' },
-            solution: `**Insikten är att ledarens hastighet *ökar med tiden* under fritt fall** — så den inducerade spänningen är inte konstant utan beror på *t* genom hastigheten.
+            solution: `**Insikten är att ledarens hastighet *ökar med tiden* under fritt fall**, så den inducerade spänningen är inte konstant utan beror på *t* genom hastigheten.
 
-**Steg 1 — hastighet vid $t = 1{,}5\\ \\mathrm{s}$.** Fritt fall från vila:
+**Steg 1: hastighet vid $t = 1{,}5\\ \\mathrm{s}$.** Fritt fall från vila:
 
 $$ v = g\\cdot t = 9{,}82 \\cdot 1{,}5 = 14{,}73\\ \\mathrm{m/s} $$
 
-**Steg 2 — inducerad spänning vid den hastigheten.**
+**Steg 2: inducerad spänning vid den hastigheten.**
 
 $$ e = l\\cdot v\\cdot B = 0{,}40 \\cdot 14{,}73 \\cdot 0{,}50 = 2{,}946\\ \\mathrm{V} \\approx 2{,}9\\ \\mathrm{V} $$
 
 **Svar:** Den inducerade spänningen är ungefär $2{,}9\\ \\mathrm{V}$.
 
-**Generell slutsats:** När hastigheten varierar med tiden får vi en **tidsberoende** inducerad spänning — det är detta som händer i en generator där rotationen ger en varierande spänningskurva. Detta är också nära kopplat till **virvelströmsbromsning** (se 3.13): en fallande metallplatta i ett fält genererar strömmar som motverkar fallet, så hastigheten ökar långsammare än vid fritt fall.`,
+**Generell slutsats:** När hastigheten varierar med tiden får vi en **tidsberoende** inducerad spänning. Det är detta som händer i en generator där rotationen ger en varierande spänningskurva. Detta är också nära kopplat till **virvelströmsbromsning** (se 3.13): en fallande metallplatta i ett fält genererar strömmar som motverkar fallet, så hastigheten ökar långsammare än vid fritt fall.`,
+        },
+        // ── Påfyllning: Grund ───────────────────────────────────────
+        {
+            level: 1,
+            question: `En stavmagnet hänger i en fjäder ovanför en spole som är kopplad till en känslig amperemeter. Magneten gungar upp och ned, så att dess nedre ände hela tiden rör sig in i och ut ur spolen. Vid vilket tillfälle visar amperemetern noll?`,
+            choices: ['När magneten är på väg ned i spolen', 'När magneten vänder i sitt nedersta läge', 'När magneten är på väg upp ur spolen', 'När magneten passerar mitten av sin rörelse'],
+            correct: 1,
+            solution: `En spänning induceras bara när magneten och spolen rör sig i förhållande till varandra. Hur nära magneten är spolen spelar ingen roll, det är rörelsen som avgör.
+
+- På väg ned och på väg upp rör sig magneten i förhållande till spolen, så amperemetern ger utslag.
+- Mitt i rörelsen rör sig magneten som snabbast, så där finns det också ett utslag.
+- I vändläget står magneten stilla ett ögonblick. Då finns ingen relativ rörelse och ingen spänning induceras.
+
+**Svar:** När magneten vänder i sitt nedersta läge.`,
+        },
+        {
+            level: 1,
+            question: `En lastbil med en vågrät metallstång på flaket kör med farten $54\\ \\mathrm{km/h}$. Stången är $1{,}2\\ \\mathrm{m}$ lång och ligger tvärs mot färdriktningen. Där bilen kör är jordens magnetfält $45\\ \\mathrm{\\mu T}$, och vi antar att fältet är vinkelrätt mot både stången och rörelsen. Hur stor spänning induceras mellan stångens ändar? Ange svaret i mV.`,
+            answer: { value: 0.81, unit: 'mV' },
+            solution: `Stången är en rak ledare som rör sig vinkelrätt mot fältet, så induktionslagen gäller:
+
+$$ e = l \\cdot v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+l = 1{,}2\\ \\mathrm{m} \\\\
+v = 54\\ \\mathrm{km/h} = \\dfrac{54}{3{,}6}\\ \\mathrm{m/s} = 15\\ \\mathrm{m/s} \\\\
+B = 45\\ \\mathrm{\\mu T} = 45 \\cdot 10^{-6}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ e = 1{,}2 \\cdot 15 \\cdot 45 \\cdot 10^{-6} = 8{,}1 \\cdot 10^{-4}\\ \\mathrm{V} = 0{,}81\\ \\mathrm{mV} $$
+
+**Svar:** Spänningen är $0{,}81\\ \\mathrm{mV}$.`,
+        },
+        {
+            level: 1,
+            question: `En lodrät metallstav PQ dras åt höger genom ett magnetfält som är riktat ut ur papperet (prickarna). Vilken ände av staven blir positivt laddad?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 200" width="299" height="253" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><circle cx="28" cy="64" r="2.4" fill="#c0392b"/><circle cx="28" cy="100" r="2.4" fill="#c0392b"/><circle cx="28" cy="136" r="2.4" fill="#c0392b"/><circle cx="28" cy="172" r="2.4" fill="#c0392b"/><circle cx="64" cy="28" r="2.4" fill="#c0392b"/><circle cx="64" cy="64" r="2.4" fill="#c0392b"/><circle cx="64" cy="100" r="2.4" fill="#c0392b"/><circle cx="64" cy="136" r="2.4" fill="#c0392b"/><circle cx="64" cy="172" r="2.4" fill="#c0392b"/><circle cx="136" cy="28" r="2.4" fill="#c0392b"/><circle cx="136" cy="64" r="2.4" fill="#c0392b"/><circle cx="136" cy="136" r="2.4" fill="#c0392b"/><circle cx="136" cy="172" r="2.4" fill="#c0392b"/><circle cx="172" cy="28" r="2.4" fill="#c0392b"/><circle cx="172" cy="64" r="2.4" fill="#c0392b"/><circle cx="172" cy="136" r="2.4" fill="#c0392b"/><circle cx="172" cy="172" r="2.4" fill="#c0392b"/><circle cx="208" cy="28" r="2.4" fill="#c0392b"/><circle cx="208" cy="64" r="2.4" fill="#c0392b"/><circle cx="208" cy="100" r="2.4" fill="#c0392b"/><circle cx="208" cy="136" r="2.4" fill="#c0392b"/><circle cx="208" cy="172" r="2.4" fill="#c0392b"/><text x="10" y="22" font-size="15" fill="#c0392b" text-anchor="start"><tspan font-style="italic">B</tspan></text><rect x="94" y="44" width="12" height="112" rx="3.5" fill="#d7dbe0" stroke="#5d646e" stroke-width="1.4"/><text x="100" y="36" font-size="15" fill="#1f2530" text-anchor="middle">P</text><text x="100" y="176" font-size="15" fill="#1f2530" text-anchor="middle">Q</text><line x1="106" y1="100" x2="153" y2="100" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="153,104.5 162,100 153,95.5" fill="#1f2530"/><text x="166" y="105" font-size="15" fill="#1f2530" text-anchor="start"><tspan font-style="italic">v</tspan></text></svg>`,
+            choices: ['Ände P', 'Ingen av ändarna', 'Ände Q'],
+            correct: 2,
+            solution: `Staven innehåller ledningselektroner och positiva joner som följer med staven åt höger. Vi tänker på de positiva laddningarna, eftersom högerhandsregeln gäller för strömriktningen, och strömriktningen är den riktning positiva laddningar rör sig.
+
+- Tumme (positiva laddningars rörelse): åt höger
+- Pekfinger ($B$): ut ur papperet
+- Långfinger (kraften $F_m$): nedåt
+
+Den magnetiska kraften på positiva laddningar är alltså riktad nedåt längs staven, och på elektronerna uppåt. Elektronerna samlas därför i den övre änden P, som blir negativ, och den nedre änden Q får ett underskott av elektroner och blir positiv.
+
+**Svar:** Ände Q blir positiv.`,
+        },
+        {
+            level: 1,
+            question: `En metallstav rör sig med farten $1{,}5\\ \\mathrm{m/s}$ vinkelrätt mot ett magnetfält med flödestätheten $0{,}060\\ \\mathrm{T}$. Staven är vinkelrät mot både fältet och rörelsen, och den inducerade spänningen mäts till $3{,}6\\ \\mathrm{mV}$. Hur lång är den del av staven som befinner sig i fältet? Ange svaret i cm.`,
+            answer: { value: 4.0, unit: 'cm' },
+            solution: `Vi löser ut längden ur induktionslagen:
+
+$$ e = l \\cdot v \\cdot B \\quad \\Leftrightarrow \\quad l = \\frac{e}{v \\cdot B} $$
+
+$$
+\\left[ \\begin{array}{l}
+e = 3{,}6\\ \\mathrm{mV} = 3{,}6 \\cdot 10^{-3}\\ \\mathrm{V} \\\\
+v = 1{,}5\\ \\mathrm{m/s} \\\\
+B = 0{,}060\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ l = \\frac{3{,}6 \\cdot 10^{-3}}{1{,}5 \\cdot 0{,}060} = 0{,}040\\ \\mathrm{m} = 4{,}0\\ \\mathrm{cm} $$
+
+**Svar:** Längden är $4{,}0\\ \\mathrm{cm}$.`,
+        },
+
+        // ── Påfyllning: Mellan ──────────────────────────────────────
+        {
+            level: 2,
+            question: `En $40\\ \\mathrm{cm}$ lång aluminiumstav rör sig med farten $3{,}0\\ \\mathrm{m/s}$ genom ett magnetfält med flödestätheten $0{,}25\\ \\mathrm{T}$. Stav, hastighet och fält är vinkelräta mot varandra. Laddningarna i staven har hunnit fördela sig, så att det råder kraftjämvikt för ledningselektronerna.<br>a) Hur stor är den elektriska fältstyrkan $\\mathbb{E}$ i staven?<br>b) Hur stor är den elektriska kraften på en ledningselektron? Elementarladdningen är $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.<br>c) Beräkna den inducerade spänningen ur fältstyrkan och kontrollera svaret med induktionslagen.`,
+            answer: { value: 0.75, unit: 'V/m' },
+            delsvar: [
+                { del: 'a', value: 0.75, unit: 'V/m', etikett: '$\\mathbb{E} =$' },
+                { del: 'b', value: 1.2e-19, unit: 'N', etikett: '$F_e =$' },
+                { del: 'c', value: 0.30, unit: 'V', etikett: '$e =$' },
+            ],
+            solution: `**a)** Vid kraftjämvikt är den elektriska kraften lika stor som den magnetiska:
+
+$$ F_e = F_m \\quad \\Leftrightarrow \\quad q \\cdot \\mathbb{E} = q \\cdot v \\cdot B $$
+
+Vi dividerar båda led med $q$ och får $\\mathbb{E} = v \\cdot B$:
+
+$$ \\mathbb{E} = 3{,}0 \\cdot 0{,}25 = 0{,}75\\ \\mathrm{V/m} $$
+
+**Svar:** Fältstyrkan är $0{,}75\\ \\mathrm{V/m}$.
+
+**b)** Den elektriska kraften på en elektron är
+
+$$ F_e = q \\cdot \\mathbb{E} = 1{,}602 \\cdot 10^{-19} \\cdot 0{,}75 = 1{,}2015 \\cdot 10^{-19}\\ \\mathrm{N} \\approx 1{,}2 \\cdot 10^{-19}\\ \\mathrm{N} $$
+
+**Svar:** Kraften är $1{,}2 \\cdot 10^{-19}\\ \\mathrm{N}$.
+
+**c)** Fältet är homogent längs staven, så spänningen mellan ändarna är fältstyrkan gånger längden, $e = \\mathbb{E} \\cdot l$:
+
+$$ e = 0{,}75 \\cdot 0{,}40 = 0{,}30\\ \\mathrm{V} $$
+
+Kontroll med induktionslagen:
+
+$$ e = l \\cdot v \\cdot B = 0{,}40 \\cdot 3{,}0 \\cdot 0{,}25 = 0{,}30\\ \\mathrm{V} $$
+
+Båda vägarna ger samma värde, vilket de ska: induktionslagen är just sambandet $\\mathbb{E} = v \\cdot B$ multiplicerat med längden.
+
+**Svar:** Spänningen är $0{,}30\\ \\mathrm{V}$.`,
+        },
+        {
+            level: 2,
+            question: `En metallstav dras längs två parallella skenor i ett magnetfält med flödestätheten $0{,}50\\ \\mathrm{T}$, riktat vinkelrätt mot skenornas plan. Avståndet mellan skenorna är $20\\ \\mathrm{cm}$. Staven startar från vila. Diagrammet visar hur den inducerade spänningen $e$ mellan skenorna varierar med tiden.
+
+${makeDiagram({
+    xMin: 0, xMax: 6, yMin: 0, yMax: 70,
+    xTicks: [0, 1, 2, 3, 4, 5, 6],
+    yTicks: [0, 10, 20, 30, 40, 50, 60, 70],
+    xLabel: '<tspan font-style="italic">t</tspan> (s)',
+    yLabel: '<tspan font-style="italic">e</tspan> (mV)',
+    paths: [{ points: [[0, 0], [4, 60], [6, 60]] }],
+})}
+
+a) Bestäm stavens acceleration under de första $4{,}0\\ \\mathrm{s}$.<br>b) Hur långt har staven rört sig efter $6{,}0\\ \\mathrm{s}$?`,
+            answer: { value: 0.15, unit: 'm/s²' },
+            delsvar: [
+                { del: 'a', value: 0.15, unit: 'm/s²', etikett: '$a =$' },
+                { del: 'b', value: 2.4, unit: 'm', etikett: '$s =$' },
+            ],
+            solution: `Enligt induktionslagen är $e = l \\cdot v \\cdot B$. Spänningen är alltså proportionell mot farten, och grafen visar i själva verket hur farten ändras.
+
+$$
+\\left[ \\begin{array}{l}
+l = 20\\ \\mathrm{cm} = 0{,}20\\ \\mathrm{m} \\\\
+B = 0{,}50\\ \\mathrm{T} \\\\
+e = 60\\ \\mathrm{mV} = 0{,}060\\ \\mathrm{V}\\ \\text{vid}\\ t = 4{,}0\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+**a)** Farten när spänningen är $60\\ \\mathrm{mV}$:
+
+$$ e = l \\cdot v \\cdot B \\quad \\Leftrightarrow \\quad v = \\frac{e}{l \\cdot B} = \\frac{0{,}060}{0{,}20 \\cdot 0{,}50} = 0{,}60\\ \\mathrm{m/s} $$
+
+Spänningen, och därmed farten, ökar linjärt från noll. Accelerationen är alltså konstant:
+
+$$ a = \\frac{\\Delta v}{\\Delta t} = \\frac{0{,}60}{4{,}0} = 0{,}15\\ \\mathrm{m/s^2} $$
+
+**Svar:** Accelerationen är $0{,}15\\ \\mathrm{m/s^2}$.
+
+**b)** Sträckan är arean under stavens $v$–$t$-graf, som har samma form som spänningsgrafen. De första $4{,}0\\ \\mathrm{s}$ ger en triangel och de sista $2{,}0\\ \\mathrm{s}$ en rektangel:
+
+$$ s = \\frac{4{,}0 \\cdot 0{,}60}{2} + 2{,}0 \\cdot 0{,}60 = 1{,}2 + 1{,}2 = 2{,}4\\ \\mathrm{m} $$
+
+**Svar:** Staven har rört sig $2{,}4\\ \\mathrm{m}$.`,
+        },
+        {
+            level: 2,
+            question: `En kopparstav dras med konstant fart längs två skenor som är kopplade till en voltmeter. Magnetfältet har flödestätheten $0{,}40\\ \\mathrm{T}$ och är riktat in i papperet. Staven flyttas $1{,}8\\ \\mathrm{m}$ på $1{,}2\\ \\mathrm{s}$. Vad visar voltmetern? Ange svaret i V.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 200" width="504" height="253" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="75.5" y1="15.5" x2="84.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="84.5" y1="15.5" x2="75.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="75.5" y1="81.5" x2="84.5" y2="90.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="84.5" y1="81.5" x2="75.5" y2="90.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="75.5" y1="114.5" x2="84.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="84.5" y1="114.5" x2="75.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="75.5" y1="180.5" x2="84.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="84.5" y1="180.5" x2="75.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="111.5" y1="15.5" x2="120.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="120.5" y1="15.5" x2="111.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="111.5" y1="81.5" x2="120.5" y2="90.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="120.5" y1="81.5" x2="111.5" y2="90.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="111.5" y1="114.5" x2="120.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="120.5" y1="114.5" x2="111.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="111.5" y1="180.5" x2="120.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="120.5" y1="180.5" x2="111.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="147.5" y1="15.5" x2="156.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="156.5" y1="15.5" x2="147.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="147.5" y1="81.5" x2="156.5" y2="90.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="156.5" y1="81.5" x2="147.5" y2="90.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="147.5" y1="114.5" x2="156.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="156.5" y1="114.5" x2="147.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="147.5" y1="180.5" x2="156.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="156.5" y1="180.5" x2="147.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="183.5" y1="15.5" x2="192.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="192.5" y1="15.5" x2="183.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="183.5" y1="180.5" x2="192.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="192.5" y1="180.5" x2="183.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="219.5" y1="15.5" x2="228.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="228.5" y1="15.5" x2="219.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="219.5" y1="114.5" x2="228.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="228.5" y1="114.5" x2="219.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="219.5" y1="180.5" x2="228.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="228.5" y1="180.5" x2="219.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="255.5" y1="15.5" x2="264.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="264.5" y1="15.5" x2="255.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="255.5" y1="114.5" x2="264.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="264.5" y1="114.5" x2="255.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="255.5" y1="180.5" x2="264.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="264.5" y1="180.5" x2="255.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="291.5" y1="15.5" x2="300.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="300.5" y1="15.5" x2="291.5" y2="24.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="291.5" y1="81.5" x2="300.5" y2="90.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="300.5" y1="81.5" x2="291.5" y2="90.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="291.5" y1="114.5" x2="300.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="300.5" y1="114.5" x2="291.5" y2="123.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="291.5" y1="180.5" x2="300.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="300.5" y1="180.5" x2="291.5" y2="189.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="14" y="26" font-size="15" fill="#c0392b" text-anchor="start"><tspan font-style="italic">B</tspan></text><rect x="30" y="47" width="300" height="6" rx="2" fill="#b9bec5" stroke="#5d646e" stroke-width="1.1"/><rect x="30" y="147" width="300" height="6" rx="2" fill="#b9bec5" stroke="#5d646e" stroke-width="1.1"/><line x1="42" y1="53" x2="42" y2="86" stroke="#0f1620" stroke-width="1.6"/><line x1="42" y1="114" x2="42" y2="147" stroke="#0f1620" stroke-width="1.6"/><circle cx="42" cy="100" r="14" fill="#fbf8f1" stroke="#0f1620" stroke-width="1.8"/><text x="42" y="105.5" font-size="15" fill="#0f1620" text-anchor="middle">V</text><rect x="194" y="42" width="10" height="116" rx="3" fill="#c98f4a" stroke="#7a4d1e" stroke-width="1.3"/><line x1="204" y1="100" x2="243" y2="100" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="243,104.5 252,100 243,95.5" fill="#1f2530"/><text x="240" y="90" font-size="15" fill="#1f2530" text-anchor="middle"><tspan font-style="italic">v</tspan></text><line x1="334" y1="50" x2="352" y2="50" stroke="#1b8a8f" stroke-width="1" stroke-dasharray="3 2"/><line x1="334" y1="150" x2="352" y2="150" stroke="#1b8a8f" stroke-width="1" stroke-dasharray="3 2"/><line x1="346" y1="57" x2="346" y2="143" stroke="#1b8a8f" stroke-width="1.4"/><polygon points="346,50 342.5,57 349.5,57" fill="#1b8a8f"/><polygon points="346,150 342.5,143 349.5,143" fill="#1b8a8f"/><text x="352" y="105" font-size="13" fill="#1b8a8f" text-anchor="start">25 cm</text></svg>`,
+            answer: { value: 0.15, unit: 'V' },
+            solution: `Den del av staven som leder ström mellan skenorna har samma längd som avståndet mellan dem, $l = 25\\ \\mathrm{cm}$. Först behövs stavens fart. Farten är konstant, så
+
+$$ v = \\frac{s}{t} = \\frac{1{,}8}{1{,}2} = 1{,}5\\ \\mathrm{m/s} $$
+
+Staven, rörelsen och fältet är vinkelräta mot varandra:
+
+$$ e = l \\cdot v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+l = 25\\ \\mathrm{cm} = 0{,}25\\ \\mathrm{m} \\\\
+v = 1{,}5\\ \\mathrm{m/s} \\\\
+B = 0{,}40\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ e = 0{,}25 \\cdot 1{,}5 \\cdot 0{,}40 = 0{,}15\\ \\mathrm{V} $$
+
+**Svar:** Voltmetern visar $0{,}15\\ \\mathrm{V}$.`,
+        },
+        {
+            level: 2,
+            question: `Fyra metallstavar rör sig i olika homogena magnetfält. I fallen P, Q och R är stav, hastighet och fält vinkelräta mot varandra. Stav S rör sig i sin egen längdriktning, vinkelrätt mot fältet.
+
+| Stav | Längd | Fart | Flödestäthet |
+|---|---|---|---|
+| P | $0{,}50\\ \\mathrm{m}$ | $2{,}0\\ \\mathrm{m/s}$ | $0{,}10\\ \\mathrm{T}$ |
+| Q | $0{,}25\\ \\mathrm{m}$ | $6{,}0\\ \\mathrm{m/s}$ | $0{,}10\\ \\mathrm{T}$ |
+| R | $1{,}0\\ \\mathrm{m}$ | $0{,}40\\ \\mathrm{m/s}$ | $0{,}20\\ \\mathrm{T}$ |
+| S | $0{,}80\\ \\mathrm{m}$ | $3{,}0\\ \\mathrm{m/s}$ | $0{,}30\\ \\mathrm{T}$ |
+
+Rangordna stavarna efter den inducerade spänningen, från störst till minst. Motivera med beräkningar.`,
+            solution: `För P, Q och R gäller induktionslagen $e = l \\cdot v \\cdot B$:
+
+$$ e_\\mathrm{P} = 0{,}50 \\cdot 2{,}0 \\cdot 0{,}10 = 0{,}10\\ \\mathrm{V} $$
+
+$$ e_\\mathrm{Q} = 0{,}25 \\cdot 6{,}0 \\cdot 0{,}10 = 0{,}15\\ \\mathrm{V} $$
+
+$$ e_\\mathrm{R} = 1{,}0 \\cdot 0{,}40 \\cdot 0{,}20 = 0{,}080\\ \\mathrm{V} $$
+
+Stav S rör sig i sin egen längdriktning. Den magnetiska kraften på laddningarna är då vinkelrät mot staven, så laddningarna trycks mot stavens sida och inte mot dess ändar. Ingen spänning uppstår mellan ändarna, $e_\\mathrm{S} = 0$, hur stora fart och fält än är.
+
+Lägg märke till att den kortaste staven, Q, ger störst spänning. Det är produkten av alla tre storheterna som avgör, inte någon av dem för sig.
+
+**Svar:** Q ($0{,}15\\ \\mathrm{V}$), P ($0{,}10\\ \\mathrm{V}$), R ($0{,}080\\ \\mathrm{V}$), S ($0\\ \\mathrm{V}$).`,
+        },
+        {
+            level: 2,
+            question: `Ett passagerarflygplan flyger rakt norrut på norra halvklotet med farten $820\\ \\mathrm{km/h}$. Vingspannet är $34\\ \\mathrm{m}$, och jordmagnetiska fältets lodräta komposant är $42\\ \\mathrm{\\mu T}$, riktad nedåt.<br>a) Hur stor spänning induceras mellan vingspetsarna?<br>b) Vilken vingspets, den vänstra eller den högra sett i färdriktningen, blir positiv? Motivera.`,
+            answer: { value: 0.33, unit: 'V' },
+            delsvar: [
+                { del: 'a', value: 0.33, unit: 'V', etikett: '$e =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vingarna är en vågrät ledare som rör sig vågrätt. Den del av jordfältet som är vinkelrät mot både vingarna och rörelsen är den lodräta komposanten, och det är den som ger spänningen:
+
+$$ e = l \\cdot v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+l = 34\\ \\mathrm{m} \\\\
+v = 820\\ \\mathrm{km/h} = \\dfrac{820}{3{,}6}\\ \\mathrm{m/s} = 227{,}8\\ \\mathrm{m/s} \\\\
+B = 42\\ \\mathrm{\\mu T} = 42 \\cdot 10^{-6}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ e = 34 \\cdot 227{,}8 \\cdot 42 \\cdot 10^{-6} = 0{,}3253\\ \\mathrm{V} \\approx 0{,}33\\ \\mathrm{V} $$
+
+**Svar:** Spänningen är $0{,}33\\ \\mathrm{V}$.
+
+**b)** Vi använder högerhandsregeln för de positiva laddningarna, som följer med planet norrut:
+
+- Tumme (rörelsen): norrut
+- Pekfinger ($B$): nedåt
+- Långfinger (kraften): västerut
+
+Positiva laddningar trycks alltså mot den västra vingspetsen. När planet flyger norrut är väster till vänster.
+
+**Svar:** Den vänstra vingspetsen blir positiv.`,
+        },
+
+        {
+            level: 2,
+            question: `En metallstav med längden $l = 0{,}50\\ \\mathrm{m}$ rör sig i ett magnetfält med flödestätheten $0{,}20\\ \\mathrm{T}$, riktat in i papperet. Staven ligger hela tiden vågrätt, men hastigheten $2{,}0\\ \\mathrm{m/s}$ bildar vinkeln $\\alpha$ med staven, i papperets plan.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 190" width="317" height="241" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="21.5" y1="57.5" x2="30.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="30.5" y1="57.5" x2="21.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="21.5" y1="93.5" x2="30.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="30.5" y1="93.5" x2="21.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="21.5" y1="129.5" x2="30.5" y2="138.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="30.5" y1="129.5" x2="21.5" y2="138.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="21.5" y1="165.5" x2="30.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="30.5" y1="165.5" x2="21.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57.5" y1="21.5" x2="66.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="66.5" y1="21.5" x2="57.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57.5" y1="57.5" x2="66.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="66.5" y1="57.5" x2="57.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57.5" y1="93.5" x2="66.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="66.5" y1="93.5" x2="57.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="57.5" y1="165.5" x2="66.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="66.5" y1="165.5" x2="57.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="93.5" y1="21.5" x2="102.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="102.5" y1="21.5" x2="93.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="93.5" y1="57.5" x2="102.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="102.5" y1="57.5" x2="93.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="93.5" y1="93.5" x2="102.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="102.5" y1="93.5" x2="93.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="93.5" y1="165.5" x2="102.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="102.5" y1="165.5" x2="93.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="129.5" y1="21.5" x2="138.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="138.5" y1="21.5" x2="129.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="129.5" y1="57.5" x2="138.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="138.5" y1="57.5" x2="129.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="129.5" y1="165.5" x2="138.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="138.5" y1="165.5" x2="129.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="165.5" y1="21.5" x2="174.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="174.5" y1="21.5" x2="165.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="165.5" y1="165.5" x2="174.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="174.5" y1="165.5" x2="165.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="201.5" y1="21.5" x2="210.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="210.5" y1="21.5" x2="201.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="201.5" y1="93.5" x2="210.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="210.5" y1="93.5" x2="201.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="201.5" y1="165.5" x2="210.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="210.5" y1="165.5" x2="201.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237.5" y1="21.5" x2="246.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="246.5" y1="21.5" x2="237.5" y2="30.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237.5" y1="57.5" x2="246.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="246.5" y1="57.5" x2="237.5" y2="66.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237.5" y1="93.5" x2="246.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="246.5" y1="93.5" x2="237.5" y2="102.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237.5" y1="129.5" x2="246.5" y2="138.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="246.5" y1="129.5" x2="237.5" y2="138.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="237.5" y1="165.5" x2="246.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="246.5" y1="165.5" x2="237.5" y2="174.5" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="10" y="22" font-size="15" fill="#c0392b" text-anchor="start"><tspan font-style="italic">B</tspan></text><rect x="40" y="124" width="170" height="12" rx="3.5" fill="#d7dbe0" stroke="#5d646e" stroke-width="1.4"/><line x1="120" y1="124" x2="177.5" y2="75.8" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="180.3,79.2 184.3,70 174.6,72.3" fill="#1f2530"/><text x="188.3" y="68" font-size="15" fill="#1f2530" text-anchor="start"><tspan font-style="italic">v</tspan></text><path d="M 148 124 A 28 28 0 0 0 141.4 106" fill="none" stroke="#2563c9" stroke-width="1.5"/><text x="155.7" y="116" font-size="14" fill="#2563c9" text-anchor="middle"><tspan font-style="italic">α</tspan></text><text x="125" y="160" font-size="15" fill="#1f2530" text-anchor="middle"><tspan font-style="italic">l</tspan></text><line x1="47" y1="150" x2="105" y2="150" stroke="#1b8a8f" stroke-width="1.4"/><polygon points="40,150 47,153.5 47,146.5" fill="#1b8a8f"/><polygon points="112,150 105,153.5 105,146.5" fill="#1b8a8f"/><line x1="145" y1="150" x2="203" y2="150" stroke="#1b8a8f" stroke-width="1.4"/><polygon points="138,150 145,153.5 145,146.5" fill="#1b8a8f"/><polygon points="210,150 203,153.5 203,146.5" fill="#1b8a8f"/></svg>
+
+a) Visa att den inducerade spänningen är $e = l \\cdot v \\cdot B \\cdot \\sin \\alpha$.<br>b) För vilken vinkel $\\alpha$ mellan $0^\\circ$ och $90^\\circ$ blir spänningen hälften av den största möjliga?<br>c) Hur stor är spänningen när $\\alpha = 40^\\circ$?`,
+            answer: { value: 30, unit: '°' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 30, unit: '°', etikett: '$\\alpha =$' },
+                { del: 'c', value: 0.13, unit: 'V', etikett: '$e =$' },
+            ],
+            solution: `**a)** Induktionslagen $e = l \\cdot v \\cdot B$ gäller när hastigheten är vinkelrät mot staven. Vi delar därför upp hastigheten i två komposanter:
+
+- längs staven: $v \\cdot \\cos \\alpha$
+- vinkelrätt mot staven: $v \\cdot \\sin \\alpha$ (motstående katet till $\\alpha$ i hastighetstriangeln)
+
+Komposanten längs staven ger en magnetisk kraft som är vinkelrät mot staven. Den trycker laddningarna mot stavens sida, inte mot dess ändar, och ger därför ingen spänning mellan ändarna. Bara den vinkelräta komposanten bidrar:
+
+$$ e = l \\cdot (v \\cdot \\sin \\alpha) \\cdot B = l \\cdot v \\cdot B \\cdot \\sin \\alpha $$
+
+vilket skulle visas. Kontroll av gränsfallen: $\\alpha = 90^\\circ$ ger den vanliga formeln och $\\alpha = 0^\\circ$ (rörelse längs staven) ger $e = 0$, precis som i genomgången.
+
+**b)** Den största spänningen fås när $\\sin \\alpha = 1$. Hälften av den kräver
+
+$$ \\sin \\alpha = 0{,}5 \\quad \\Leftrightarrow \\quad \\alpha = 30^\\circ $$
+
+Lägg märke till att svaret inte beror på $l$, $v$ eller $B$.
+
+**Svar:** $\\alpha = 30^\\circ$
+
+**c)**
+
+$$
+\\left[ \\begin{array}{l}
+l = 0{,}50\\ \\mathrm{m} \\\\
+v = 2{,}0\\ \\mathrm{m/s} \\\\
+B = 0{,}20\\ \\mathrm{T} \\\\
+\\alpha = 40^\\circ
+\\end{array} \\right]
+$$
+
+$$ e = 0{,}50 \\cdot 2{,}0 \\cdot 0{,}20 \\cdot \\sin 40^\\circ = 0{,}1286\\ \\mathrm{V} \\approx 0{,}13\\ \\mathrm{V} $$
+
+Rimlighet: $\\sin 40^\\circ \\approx 0{,}64$, så spänningen ska vara knappt två tredjedelar av maxvärdet $0{,}20\\ \\mathrm{V}$, och det stämmer.
+
+**Svar:** Spänningen är $0{,}13\\ \\mathrm{V}$.`,
+        },
+
+        // ── Påfyllning: Avancerad ───────────────────────────────────
+        {
+            level: 3,
+            question: `En helikopters rotorblad roterar i ett vågrätt plan. Bladen är metalliska och har längden $l$ räknat från rotoraxeln. Rotorn snurrar med vinkelhastigheten $\\omega$, och jordmagnetiska fältets lodräta komposant är $B$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" width="355" height="266" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="24" y1="60" x2="32" y2="68" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="32" y1="60" x2="24" y2="68" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="24" y1="168" x2="32" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="32" y1="168" x2="24" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="60" y1="24" x2="68" y2="32" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="68" y1="24" x2="60" y2="32" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="60" y1="60" x2="68" y2="68" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="68" y1="60" x2="60" y2="68" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="60" y1="168" x2="68" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="68" y1="168" x2="60" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="96" y1="168" x2="104" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="104" y1="168" x2="96" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="132" y1="168" x2="140" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="140" y1="168" x2="132" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="168" y1="168" x2="176" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="176" y1="168" x2="168" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="204" y1="168" x2="212" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="212" y1="168" x2="204" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="240" y1="24" x2="248" y2="32" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="248" y1="24" x2="240" y2="32" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="240" y1="60" x2="248" y2="68" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="248" y1="60" x2="240" y2="68" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="240" y1="168" x2="248" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="248" y1="168" x2="240" y2="176" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="10" y="22" font-size="15" fill="#c0392b" text-anchor="start"><tspan font-style="italic">B</tspan></text><path d="M 140 105 L 234 104 Q 240 104 240 110 Q 240 115 234 114 L 140 115 Z" fill="#c9ced6" stroke="#5d646e" stroke-width="1.3"/><path d="M 140 115 L 46 116 Q 40 116 40 110 Q 40 105 46 106 L 140 105 Z" fill="#c9ced6" stroke="#5d646e" stroke-width="1.3"/><circle cx="140" cy="110" r="9" fill="#8b929c" stroke="#0f1620" stroke-width="1.5"/><circle cx="140" cy="110" r="2.5" fill="#0f1620"/><path d="M 187.5 70.1 A 62 62 0 0 0 100.1 62.5" fill="none" stroke="#2563c9" stroke-width="1.8"/><polygon points="97.3,59.1 94,67.6 103,66" fill="#2563c9"/><text x="144" y="40" font-size="15" fill="#2563c9" text-anchor="middle"><tspan font-style="italic">ω</tspan></text><line x1="147" y1="136" x2="233" y2="136" stroke="#1b8a8f" stroke-width="1.4"/><polygon points="140,136 147,139.5 147,132.5" fill="#1b8a8f"/><polygon points="240,136 233,139.5 233,132.5" fill="#1b8a8f"/><text x="190" y="152" font-size="15" fill="#1b8a8f" text-anchor="middle"><tspan font-style="italic">l</tspan></text><line x1="240" y1="118" x2="240" y2="142" stroke="#1b8a8f" stroke-width="1" stroke-dasharray="3 2"/><line x1="140" y1="122" x2="140" y2="142" stroke="#1b8a8f" stroke-width="1" stroke-dasharray="3 2"/></svg>
+
+a) Farten är olika längs bladet. Visa att spänningen mellan rotoraxeln och en bladspets ändå kan skrivas $e = \\dfrac{B \\cdot \\omega \\cdot l^2}{2}$.<br>b) Beräkna spänningen för $l = 5{,}0\\ \\mathrm{m}$, $6{,}0$ varv per sekund och $B = 45\\ \\mathrm{\\mu T}$. Ange svaret i mV.<br>c) Hur stor är spänningen mellan de två bladspetsarna? Motivera.`,
+            answer: { value: 21, unit: 'mV' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 21, unit: 'mV', etikett: '$e =$' },
+                { del: 'c', value: 0, unit: 'V', etikett: '$e =$' },
+            ],
+            solution: `**a)** En bit av bladet på avståndet $r$ från axeln har farten $v = \\omega \\cdot r$. Farten växer alltså linjärt från $0$ vid axeln till $\\omega \\cdot l$ vid spetsen. Varje kort bit av bladet är en liten rak ledare som rör sig vinkelrätt mot både sig själv och fältet, och bitarnas spänningar läggs ihop längs bladet.
+
+Eftersom farten växer linjärt är summan densamma som om hela bladet rört sig med medelfarten
+
+$$ v_\\mathrm{medel} = \\frac{0 + \\omega \\cdot l}{2} = \\frac{\\omega \\cdot l}{2} $$
+
+Induktionslagen med medelfarten ger
+
+$$ e = l \\cdot v_\\mathrm{medel} \\cdot B = l \\cdot \\frac{\\omega \\cdot l}{2} \\cdot B = \\frac{B \\cdot \\omega \\cdot l^2}{2} $$
+
+vilket skulle visas.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+l = 5{,}0\\ \\mathrm{m} \\\\
+\\omega = 2\\pi \\cdot 6{,}0\\ \\mathrm{rad/s} = 37{,}70\\ \\mathrm{rad/s} \\\\
+B = 45\\ \\mathrm{\\mu T} = 45 \\cdot 10^{-6}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ e = \\frac{45 \\cdot 10^{-6} \\cdot 37{,}70 \\cdot 5{,}0^2}{2} = 0{,}02121\\ \\mathrm{V} \\approx 21\\ \\mathrm{mV} $$
+
+Rimlighet: spetsens fart är $\\omega \\cdot l \\approx 190\\ \\mathrm{m/s}$, alltså jämförbar med ett flygplans. Spänningen blir ändå liten, eftersom bladet bara är $5\\ \\mathrm{m}$ långt och medelfarten är hälften av spetsens.
+
+**Svar:** Spänningen är $21\\ \\mathrm{mV}$.
+
+**c)** Båda bladen är lika långa och roterar på samma sätt, så laddningarna förskjuts lika mycket i båda, till exempel utåt mot spetsarna. Båda spetsarna hamnar då på samma potential i förhållande till axeln, och spänningen mellan dem blir noll.
+
+**Svar:** Spänningen mellan bladspetsarna är $0\\ \\mathrm{V}$.`,
+        },
+        {
+            level: 2,
+            question: `En ingenjör föreslår en hastighetsmätare för tåg. En voltmeter kopplas mellan de två rälerna vid en mätstation, och tågets hjulaxel fungerar som en ledare som rör sig längs rälerna. Spårvidden är $1{,}435\\ \\mathrm{m}$ och jordmagnetiska fältets lodräta komposant är $48\\ \\mathrm{\\mu T}$. Anta att rälerna är isolerade från varandra och från marken.<br>a) Vad visar voltmetern när ett tåg passerar med $200\\ \\mathrm{km/h}$? Ange svaret i mV.<br>b) Hur noggrant måste voltmetern kunna mäta för att skilja $200\\ \\mathrm{km/h}$ från $205\\ \\mathrm{km/h}$? Ange svaret i mV.<br>c) Ett tåg har många hjulaxlar som alla rör sig samtidigt. Blir spänningen större med fler axlar? Motivera.`,
+            answer: { value: 3.8, unit: 'mV' },
+            delsvar: [
+                { del: 'a', value: 3.8, unit: 'mV', etikett: '$e =$' },
+                { del: 'b', value: 0.096, unit: 'mV', etikett: '$\\Delta e =$', tol: 0.05 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Axeln är en vågrät ledare med längden lika med spårvidden. Den rör sig vågrätt längs spåret, så den lodräta fältkomposanten är vinkelrät mot både axeln och rörelsen. Rälerna står stilla och leder bara spänningen fram till voltmetern.
+
+$$ e = l \\cdot v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+l = 1{,}435\\ \\mathrm{m} \\\\
+v = 200\\ \\mathrm{km/h} = \\dfrac{200}{3{,}6}\\ \\mathrm{m/s} = 55{,}56\\ \\mathrm{m/s} \\\\
+B = 48\\ \\mathrm{\\mu T} = 48 \\cdot 10^{-6}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ e = 1{,}435 \\cdot 55{,}56 \\cdot 48 \\cdot 10^{-6} = 3{,}827 \\cdot 10^{-3}\\ \\mathrm{V} \\approx 3{,}8\\ \\mathrm{mV} $$
+
+**Svar:** Voltmetern visar $3{,}8\\ \\mathrm{mV}$.
+
+**b)** Spänningen är proportionell mot farten. En skillnad i fart på $\\Delta v = 5\\ \\mathrm{km/h} = \\dfrac{5}{3{,}6}\\ \\mathrm{m/s} = 1{,}389\\ \\mathrm{m/s}$ ger skillnaden
+
+$$ \\Delta e = l \\cdot \\Delta v \\cdot B = 1{,}435 \\cdot 1{,}389 \\cdot 48 \\cdot 10^{-6} = 9{,}567 \\cdot 10^{-5}\\ \\mathrm{V} \\approx 0{,}096\\ \\mathrm{mV} $$
+
+Voltmetern måste alltså kunna skilja spänningar som avviker med mindre än en tiondels millivolt, cirka $2{,}5\\ \\%$ av mätvärdet. Det är möjligt med ett känsligt instrument, men små störningar (jordströmmar, andra tåg, variationer i jordfältet) gör mätaren osäker i praktiken.
+
+**Svar:** Voltmetern måste kunna skilja spänningar som skiljer sig med $0{,}096\\ \\mathrm{mV}$, alltså knappt en tiondels millivolt.
+
+**c)** Varje axel har samma längd och samma fart och ger därför samma spänning, $3{,}8\\ \\mathrm{mV}$. Alla axlar är kopplade mellan samma två räler, alltså parallellt. Parallellkopplade spänningskällor med samma spänning ger samma spänning som en enda källa.
+
+**Svar:** Nej, spänningen blir lika stor oavsett antalet axlar, eftersom axlarna är parallellkopplade.`,
+        },
+        {
+            level: 3,
+            question: `I en laboration dras en $0{,}40\\ \\mathrm{m}$ lång stav med olika konstanta farter genom ett homogent magnetfält. Stav, hastighet och fält är vinkelräta mot varandra. En elev mäter den inducerade spänningen $e$ vid varje fart $v$.
+
+| $v$ (m/s) | 0,50 | 1,0 | 1,5 | 2,0 | 2,5 |
+|---|---|---|---|---|---|
+| $e$ (mV) | 11,8 | 22,3 | 31,7 | 42,4 | 51,9 |
+
+a) Bestäm ett experimentellt värde på magnetfältets flödestäthet.<br>b) Mätpunkterna ligger på en rät linje som inte går genom origo. Ge en trolig förklaring, och förklara varför det inte påverkar värdet du fick i a).`,
+            answer: { value: 0.050, unit: 'T' },
+            delsvar: [
+                { del: 'a', value: 0.050, unit: 'T', etikett: '$B =$', tol: 0.04 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Enligt induktionslagen är $e = l \\cdot B \\cdot v$. Om spänningen avsätts mot farten blir grafen en rät linje med lutningen
+
+$$ k = l \\cdot B $$
+
+Flödestätheten bestäms därför ur lutningen, inte ur ett enskilt mätvärde. Mätpunkterna ligger mycket nära en rät linje, och lutningen kan bestämmas ur den första och den sista punkten (en anpassad linje i ett digitalt verktyg ger nästan samma lutning):
+
+$$ k = \\frac{\\Delta e}{\\Delta v} = \\frac{51{,}9 - 11{,}8}{2{,}5 - 0{,}50} = 20{,}05\\ \\mathrm{mV/(m/s)} $$
+
+Med $k = 20{,}05 \\cdot 10^{-3}\\ \\mathrm{V/(m/s)}$:
+
+$$ B = \\frac{k}{l} = \\frac{20{,}05 \\cdot 10^{-3}}{0{,}40} = 0{,}0501\\ \\mathrm{T} \\approx 0{,}050\\ \\mathrm{T} $$
+
+**Svar:** Flödestätheten är cirka $0{,}050\\ \\mathrm{T}$.
+
+**b)** Om linjen förlängs till $v = 0$ skär den spänningsaxeln vid ungefär $2\\ \\mathrm{mV}$. Utan rörelse ska ingen spänning induceras, så de $2\\ \\mathrm{mV}$ kommer inte från induktionen. En trolig förklaring är ett systematiskt fel som är lika stort i alla mätningar, till exempel att voltmetern inte är nollställd, eller en liten termospänning i kontakterna mellan staven och skenorna.
+
+Ett sådant fel lägger samma tal till varje mätvärde. Hela linjen flyttas då uppåt, men lutningen ändras inte. Eftersom $B$ bestämdes ur lutningen påverkas resultatet inte. Hade eleven i stället räknat $B = \\dfrac{e}{l \\cdot v}$ ur en enda mätpunkt hade felet slagit igenom, och mest vid de lägsta farterna.
+
+**Svar:** Troligen ett konstant mätfel, till exempel en voltmeter som inte är nollställd. Det flyttar linjen men ändrar inte lutningen, som är den som ger $B$.`,
+        },
+        {
+            level: 3,
+            question: `En vågrät stålstång med längden $2{,}0\\ \\mathrm{m}$ tappas från en bro, $12\\ \\mathrm{m}$ ovanför vattnet. Stången faller utan att vrida sig och ligger hela tiden i öst–västlig riktning. Jordmagnetiska fältet har på platsen flödestätheten $50\\ \\mathrm{\\mu T}$ och inklinationen $70^\\circ$ (fältet lutar $70^\\circ$ nedåt från det vågräta, mot norr). Bortse från luftmotståndet.<br>a) Hur stor är spänningen mellan stångens ändar precis innan den slår i vattnet? Ange svaret i mV.<br>b) Hur stor hade spänningen varit om stången i stället legat i nord–sydlig riktning? Motivera.`,
+            answer: { value: 0.53, unit: 'mV' },
+            delsvar: [
+                { del: 'a', value: 0.53, unit: 'mV', etikett: '$e =$' },
+                { del: 'b', value: 0, unit: 'V', etikett: '$e =$' },
+            ],
+            solution: `**a)** Induktionslagen kräver den del av fältet som är vinkelrät mot både stången och hastigheten. Stången ligger öst–väst och hastigheten är lodrät nedåt. Den riktning som är vinkelrät mot båda är nord–syd, alltså den vågräta komposanten av jordfältet:
+
+$$ B_\\mathrm{h} = B \\cdot \\cos 70^\\circ = 50 \\cdot 10^{-6} \\cdot \\cos 70^\\circ = 17{,}10 \\cdot 10^{-6}\\ \\mathrm{T} $$
+
+Den lodräta komposanten är parallell med hastigheten och bidrar inte.
+
+Farten vid nedslaget får vi ur energiprincipen, $m \\cdot g \\cdot h = \\dfrac{m \\cdot v^2}{2}$:
+
+$$ v = \\sqrt{2 \\cdot g \\cdot h} = \\sqrt{2 \\cdot 9{,}82 \\cdot 12} = 15{,}35\\ \\mathrm{m/s} $$
+
+Spänningen ökar med farten och är alltså störst precis före nedslaget:
+
+$$ e = l \\cdot v \\cdot B_\\mathrm{h} = 2{,}0 \\cdot 15{,}35 \\cdot 17{,}10 \\cdot 10^{-6} = 5{,}250 \\cdot 10^{-4}\\ \\mathrm{V} \\approx 0{,}53\\ \\mathrm{mV} $$
+
+Rimlighet: totalfältet hade gett $2{,}0 \\cdot 15{,}35 \\cdot 50 \\cdot 10^{-6} \\approx 1{,}5\\ \\mathrm{mV}$. Eftersom fältet lutar brant ned är den vågräta delen bara en dryg tredjedel av det, och svaret ska vara ungefär en tredjedel så stort, vilket det är.
+
+**Svar:** Spänningen är cirka $0{,}53\\ \\mathrm{mV}$.
+
+**b)** Nu ligger stången nord–syd och rör sig lodrätt. Den fältriktning som skulle behövas är vinkelrät mot båda, alltså öst–väst. Jordfältet har ingen komposant i öst–västlig riktning: dess vågräta del är parallell med stången och dess lodräta del är parallell med hastigheten. Ingen del av fältet ger någon spänning.
+
+**Svar:** Spänningen hade varit $0\\ \\mathrm{V}$.`,
+        },
+        {
+            level: 3,
+            question: `En rektangulär trådslinga dras med den konstanta farten $0{,}50\\ \\mathrm{m/s}$ rakt genom ett begränsat område med ett homogent magnetfält. Fältets flödestäthet är $0{,}40\\ \\mathrm{T}$ och det är riktat in i papperet. Utanför området är fältet noll. Slingans mått och områdets bredd framgår av figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 212" width="471" height="269" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="172" y="30" width="180" height="140" fill="rgba(192,57,43,0.05)" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="188" y1="79" x2="196" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="196" y1="79" x2="188" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="188" y1="112" x2="196" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="196" y1="112" x2="188" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="188" y1="145" x2="196" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="196" y1="145" x2="188" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="223" y1="46" x2="231" y2="54" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="231" y1="46" x2="223" y2="54" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="223" y1="79" x2="231" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="231" y1="79" x2="223" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="223" y1="112" x2="231" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="231" y1="112" x2="223" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="223" y1="145" x2="231" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="231" y1="145" x2="223" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="258" y1="46" x2="266" y2="54" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="266" y1="46" x2="258" y2="54" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="258" y1="79" x2="266" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="266" y1="79" x2="258" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="258" y1="112" x2="266" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="266" y1="112" x2="258" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="258" y1="145" x2="266" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="266" y1="145" x2="258" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="293" y1="46" x2="301" y2="54" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="301" y1="46" x2="293" y2="54" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="293" y1="79" x2="301" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="301" y1="79" x2="293" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="293" y1="112" x2="301" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="301" y1="112" x2="293" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="293" y1="145" x2="301" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="301" y1="145" x2="293" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="328" y1="46" x2="336" y2="54" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="336" y1="46" x2="328" y2="54" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="328" y1="79" x2="336" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="336" y1="79" x2="328" y2="87" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="328" y1="112" x2="336" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="336" y1="112" x2="328" y2="120" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="328" y1="145" x2="336" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="336" y1="145" x2="328" y2="153" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="180" y="48" font-size="15" fill="#c0392b" text-anchor="start"><tspan font-style="italic">B</tspan></text><rect x="62" y="76" width="72" height="48" fill="none" stroke="#b86a1e" stroke-width="3.2"/><line x1="135.6" y1="100" x2="159" y2="100" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="159,104.5 168,100 159,95.5" fill="#1f2530"/><text x="150" y="92" font-size="15" fill="#1f2530" text-anchor="middle"><tspan font-style="italic">v</tspan></text><line x1="50" y1="83" x2="50" y2="117" stroke="#1b8a8f" stroke-width="1.4"/><polygon points="50,76 46.5,83 53.5,83" fill="#1b8a8f"/><polygon points="50,124 46.5,117 53.5,117" fill="#1b8a8f"/><text x="44" y="105" font-size="13" fill="#1b8a8f" text-anchor="end">8,0 cm</text><line x1="69" y1="142" x2="127" y2="142" stroke="#1b8a8f" stroke-width="1.4"/><polygon points="62,142 69,145.5 69,138.5" fill="#1b8a8f"/><polygon points="134,142 127,145.5 127,138.5" fill="#1b8a8f"/><text x="98" y="158" font-size="13" fill="#1b8a8f" text-anchor="middle">12 cm</text><line x1="179" y1="186" x2="345" y2="186" stroke="#1b8a8f" stroke-width="1.4"/><polygon points="172,186 179,189.5 179,182.5" fill="#1b8a8f"/><polygon points="352,186 345,189.5 345,182.5" fill="#1b8a8f"/><text x="262" y="201" font-size="13" fill="#1b8a8f" text-anchor="middle">30 cm</text></svg>
+
+a) Bestäm den inducerade spänningen i slingan medan den är på väg in i fältet, medan den är helt inne i fältet och medan den är på väg ut. Motivera varje fall.<br>b) Hur länge varar var och en av de tre faserna?`,
+            answer: { value: 16, unit: 'mV' },
+            delsvar: [
+                { del: 'a', value: 16, unit: 'mV', etikett: 'på väg in: $e =$' },
+                { del: 'a', value: 0, unit: 'mV', etikett: 'helt inne: $e =$' },
+                { del: 'a', value: 16, unit: 'mV', etikett: 'på väg ut: $e =$' },
+                { del: 'b', value: 0.24, unit: 's', etikett: 'på väg in: $t =$' },
+                { del: 'b', value: 0.36, unit: 's', etikett: 'helt inne: $t =$' },
+                { del: 'b', value: 0.24, unit: 's', etikett: 'på väg ut: $t =$' },
+            ],
+            solution: `Vi ser varje sida av slingan som en rak ledare. De två vågräta sidorna rör sig i sin egen längdriktning och får ingen spänning. Bara de lodräta sidorna, med längden $l = 8{,}0\\ \\mathrm{cm}$, kan få en spänning, och bara när de befinner sig i fältet. En lodrät sida i fältet får
+
+$$ e_1 = l \\cdot v \\cdot B = 0{,}080 \\cdot 0{,}50 \\cdot 0{,}40 = 0{,}016\\ \\mathrm{V} = 16\\ \\mathrm{mV} $$
+
+**a)**
+
+*På väg in.* Bara den högra sidan är i fältet. Den fungerar som en spänningskälla på $16\\ \\mathrm{mV}$, och de övriga sidorna leder bara runt. Slingans spänning är $16\\ \\mathrm{mV}$.
+
+*Helt inne.* Båda lodräta sidorna är i fältet och får var sin spänning på $16\\ \\mathrm{mV}$. Laddningarna trycks åt samma håll i båda, till exempel uppåt. Går man runt slingan är den ena sidan riktad uppåt och den andra nedåt, så de två spänningarna motverkar varandra och tar ut varandra helt. Slingans spänning är $0$, och ingen ström går.
+
+*På väg ut.* Den högra sidan har lämnat fältet och bara den vänstra är kvar. Spänningen är åter $16\\ \\mathrm{mV}$, men nu i motsatt led runt slingan jämfört med när den var på väg in.
+
+**Svar:** På väg in $16\\ \\mathrm{mV}$, helt inne $0$, på väg ut $16\\ \\mathrm{mV}$ (i motsatt led).
+
+**b)** Slingan är på väg in från det att den högra sidan når fältets kant tills den vänstra sidan har gjort det, alltså medan slingan förflyttar sig sin egen bredd, $12\\ \\mathrm{cm}$:
+
+$$ t_\\mathrm{in} = \\frac{0{,}12}{0{,}50} = 0{,}24\\ \\mathrm{s} $$
+
+Helt inne är slingan från det att den vänstra sidan passerat den första kanten tills den högra sidan når den andra kanten. Förflyttningen är fältets bredd minus slingans bredd, $30 - 12 = 18\\ \\mathrm{cm}$:
+
+$$ t_\\mathrm{inne} = \\frac{0{,}18}{0{,}50} = 0{,}36\\ \\mathrm{s} $$
+
+På väg ut förflyttar sig slingan återigen sin egen bredd, så $t_\\mathrm{ut} = 0{,}24\\ \\mathrm{s}$.
+
+**Svar:** På väg in $0{,}24\\ \\mathrm{s}$, helt inne $0{,}36\\ \\mathrm{s}$, på väg ut $0{,}24\\ \\mathrm{s}$.`,
+        },
+        {
+            level: 3,
+            question: `Två parallella metallskenor lutar vinkeln $\\alpha$ mot det vågräta. En $0{,}40\\ \\mathrm{m}$ lång metallstav ligger tvärs över skenorna och kan glida friktionsfritt nedför dem. Ett homogent magnetfält med flödestätheten $0{,}30\\ \\mathrm{T}$ är riktat lodrätt uppåt. Mellan skenornas övre ändar sitter en voltmeter som inte drar någon ström, så staven bromsas inte av fältet. Staven släpps från vila, och spänningen avläses när staven har glidit $1{,}5\\ \\mathrm{m}$ längs skenorna. Figuren visar uppställningen från sidan.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" width="420" height="266" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="16" y1="168" x2="284" y2="168" stroke="#5d646e" stroke-width="1.6"/><line x1="234.9" y1="59.5" x2="234.9" y2="168" stroke="#8b929c" stroke-width="2"/><line x1="40" y1="168" x2="234.9" y2="55.5" stroke="#9aa1aa" stroke-width="5" stroke-linecap="round"/><circle cx="173.3" cy="78.9" r="8" fill="#c98f4a" stroke="#7a4d1e" stroke-width="1.4"/><line x1="166.4" y1="82.9" x2="129.1" y2="104.4" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="127,100.8 121.4,108.9 131.2,108" fill="#1f2530"/><text x="112.9" y="101.6" font-size="15" fill="#1f2530" text-anchor="middle"><tspan font-style="italic">v</tspan></text><line x1="28" y1="112" x2="28" y2="34" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="31.6,34 28,26 24.4,34" fill="#c0392b"/><line x1="58" y1="112" x2="58" y2="34" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="61.6,34 58,26 54.4,34" fill="#c0392b"/><line x1="88" y1="112" x2="88" y2="34" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="91.6,34 88,26 84.4,34" fill="#c0392b"/><text x="98" y="38" font-size="15" fill="#c0392b" text-anchor="start"><tspan font-style="italic">B</tspan></text><path d="M 74 168 A 34 34 0 0 0 69.4 151" fill="none" stroke="#2563c9" stroke-width="1.5"/><text x="84.4" y="161.1" font-size="14" fill="#2563c9" text-anchor="middle"><tspan font-style="italic">α</tspan></text></svg>
+
+a) Hur stor är spänningen när $\\alpha = 25^\\circ$?<br>b) En elev påstår att spänningen efter $1{,}5\\ \\mathrm{m}$ blir större ju brantare skenorna lutar. Undersök påståendet med beräkningar för $\\alpha = 50^\\circ$ och $\\alpha = 75^\\circ$, och förklara resultatet.`,
+            answer: { value: 0.38, unit: 'V' },
+            delsvar: [
+                { del: 'a', value: 0.38, unit: 'V', etikett: '$e =$' },
+                { del: 'b', value: 0.37, unit: 'V', etikett: '$50^\\circ$: $e =$' },
+                { del: 'b', value: 0.17, unit: 'V', etikett: '$75^\\circ$: $e =$' },
+            ],
+            solution: `Två saker måste redas ut: hur snabbt staven rör sig, och vilken del av rörelsen som ger en spänning.
+
+*Farten.* Skenorna är friktionsfria och staven bromsas inte, så den enda kraft längs skenorna är tyngdkraftens komposant $m \\cdot g \\cdot \\sin \\alpha$. Energiprincipen ger farten efter sträckan $s$, där staven har sjunkit höjden $h = s \\cdot \\sin \\alpha$:
+
+$$ m \\cdot g \\cdot s \\cdot \\sin \\alpha = \\frac{m \\cdot v^2}{2} \\quad \\Leftrightarrow \\quad v = \\sqrt{2 \\cdot g \\cdot s \\cdot \\sin \\alpha} $$
+
+*Spänningen.* Staven ligger vågrätt och är vinkelrät mot både fältet och hastigheten. Hastigheten pekar däremot snett nedåt längs skenorna, och fältet är lodrätt. Vi delar upp hastigheten i en vågrät komposant $v \\cdot \\cos \\alpha$ och en lodrät komposant $v \\cdot \\sin \\alpha$. Den lodräta komposanten är parallell med fältet och ger ingen magnetisk kraft. Bara den vågräta komposanten är vinkelrät mot fältet:
+
+$$ e = l \\cdot (v \\cdot \\cos \\alpha) \\cdot B $$
+
+**a)**
+
+$$
+\\left[ \\begin{array}{l}
+l = 0{,}40\\ \\mathrm{m} \\\\
+B = 0{,}30\\ \\mathrm{T} \\\\
+s = 1{,}5\\ \\mathrm{m} \\\\
+\\alpha = 25^\\circ
+\\end{array} \\right]
+$$
+
+$$ v = \\sqrt{2 \\cdot 9{,}82 \\cdot 1{,}5 \\cdot \\sin 25^\\circ} = 3{,}529\\ \\mathrm{m/s} $$
+
+$$ e = 0{,}40 \\cdot 3{,}529 \\cdot \\cos 25^\\circ \\cdot 0{,}30 = 0{,}3837\\ \\mathrm{V} \\approx 0{,}38\\ \\mathrm{V} $$
+
+**Svar:** Spänningen är $0{,}38\\ \\mathrm{V}$.
+
+**b)** Samma beräkning för de andra vinklarna:
+
+| $\\alpha$ | $v$ (m/s) | $v \\cdot \\cos \\alpha$ (m/s) | $e$ (V) |
+|---|---|---|---|
+| $25^\\circ$ | $3{,}529$ | $3{,}198$ | $0{,}38$ |
+| $50^\\circ$ | $4{,}751$ | $3{,}054$ | $0{,}37$ |
+| $75^\\circ$ | $5{,}334$ | $1{,}381$ | $0{,}17$ |
+
+Till exempel för $\\alpha = 75^\\circ$:
+
+$$ v = \\sqrt{2 \\cdot 9{,}82 \\cdot 1{,}5 \\cdot \\sin 75^\\circ} = 5{,}334\\ \\mathrm{m/s} $$
+
+$$ e = 0{,}40 \\cdot 5{,}334 \\cdot \\cos 75^\\circ \\cdot 0{,}30 = 0{,}1657\\ \\mathrm{V} \\approx 0{,}17\\ \\mathrm{V} $$
+
+Påståendet stämmer inte. En brantare lutning ger visserligen större fart, men en allt större del av hastigheten blir lodrät, alltså parallell med fältet, och den delen ger ingen spänning. Vid branta lutningar väger den minskande faktorn $\\cos \\alpha$ tyngre än den ökande farten. I gränsfallet $\\alpha = 90^\\circ$ faller staven rakt ned längs fältet och spänningen blir noll.
+
+**Svar:** Nej. Spänningen blir $0{,}37\\ \\mathrm{V}$ vid $50^\\circ$ och $0{,}17\\ \\mathrm{V}$ vid $75^\\circ$, alltså mindre än vid $25^\\circ$, eftersom bara den vågräta delen av hastigheten ger en spänning.`,
+        },
+        {
+            level: 3,
+            question: `I en dynamisk mikrofon sitter en lätt spole fäst vid membranet. Spolen har $80$ varv med radien $5{,}0\\ \\mathrm{mm}$ och sitter i en ringformad springa i en magnet. I springan är magnetfältet riktat rakt ut från mitten och har flödestätheten $0{,}50\\ \\mathrm{T}$. När ljud träffar membranet svänger spolen harmoniskt fram och tillbaka längs sin axel. Figuren visar spolen och fältet sedda längs spolens axel.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="420" height="280" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><circle cx="116" cy="100" r="85" fill="none" stroke="#8b929c" stroke-width="9"/><circle cx="116" cy="100" r="24" fill="#8b929c" stroke="#5d646e" stroke-width="1.4"/><line x1="145" y1="100" x2="185" y2="100" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="185,103.6 193,100 185,96.4" fill="#c0392b"/><line x1="136.5" y1="120.5" x2="164.8" y2="148.8" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="162.2,151.3 170.4,154.4 167.3,146.2" fill="#c0392b"/><line x1="116" y1="129" x2="116" y2="169" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="112.4,169 116,177 119.6,169" fill="#c0392b"/><line x1="95.5" y1="120.5" x2="67.2" y2="148.8" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="64.7,146.2 61.6,154.4 69.8,151.3" fill="#c0392b"/><line x1="87" y1="100" x2="47" y2="100" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="47,96.4 39,100 47,103.6" fill="#c0392b"/><line x1="95.5" y1="79.5" x2="67.2" y2="51.2" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="69.8,48.7 61.6,45.6 64.7,53.8" fill="#c0392b"/><line x1="116" y1="71" x2="116" y2="31" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="119.6,31 116,23 112.4,31" fill="#c0392b"/><line x1="136.5" y1="79.5" x2="164.8" y2="51.2" stroke="#c0392b" stroke-width="1.8" stroke-linecap="butt"/><polygon points="167.3,53.8 170.4,45.6 162.2,48.7" fill="#c0392b"/><circle cx="116" cy="100" r="54" fill="none" stroke="#b86a1e" stroke-width="4"/><text x="53.2" y="79" font-size="15" fill="#c0392b" text-anchor="middle"><tspan font-style="italic">B</tspan></text><line x1="165.9" y1="79.3" x2="222" y2="52" stroke="#1f2530" stroke-width="1"/><text x="226" y="56" font-size="13" fill="#1f2530" text-anchor="start">spole</text><line x1="198.2" y1="134.1" x2="222" y2="158" stroke="#1f2530" stroke-width="1"/><text x="226" y="162" font-size="13" fill="#1f2530" text-anchor="start">magnet</text></svg>
+
+a) En ton med frekvensen $500\\ \\mathrm{Hz}$ får membranet att svänga med amplituden $1{,}0\\ \\mathrm{\\mu m}$. Bestäm den största spänningen som induceras i spolen. Ange svaret i mV.<br>b) En ton med frekvensen $2\\,000\\ \\mathrm{Hz}$ får membranet att svänga med amplituden $0{,}25\\ \\mathrm{\\mu m}$. Ger den tonen en större, mindre eller lika stor största spänning som tonen i a)? Motivera.`,
+            answer: { value: 3.9, unit: 'mV' },
+            delsvar: [
+                { del: 'a', value: 3.9, unit: 'mV', etikett: '$e_{\\max} =$' },
+                { del: 'b', value: 3.9, unit: 'mV', etikett: '$e_{\\max} =$' },
+            ],
+            solution: `**a)** Spolen rör sig längs sin axel, alltså vinkelrätt mot figurens plan. Varje kort bit av tråden ligger längs spolens omkrets och är därmed vinkelrät både mot fältet, som pekar rakt ut från mitten, och mot hastigheten. Varje bit är alltså en liten rak ledare där induktionslagen gäller. Fältet ser likadant ut runt hela spolen, så alla bitar trycker laddningarna åt samma håll runt varvet, och bitarnas spänningar läggs ihop. Hela tråden fungerar som en rak ledare med trådens totala längd:
+
+$$ l = 80 \\cdot 2\\pi \\cdot 0{,}0050 = 2{,}513\\ \\mathrm{m} $$
+
+Spänningen är störst när farten är störst. Vid en harmonisk svängning är den största farten
+
+$$ v_{\\max} = \\omega \\cdot A = 2\\pi \\cdot f \\cdot A $$
+
+$$
+\\left[ \\begin{array}{l}
+f = 500\\ \\mathrm{Hz} \\\\
+A = 1{,}0\\ \\mathrm{\\mu m} = 1{,}0 \\cdot 10^{-6}\\ \\mathrm{m} \\\\
+B = 0{,}50\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ v_{\\max} = 2\\pi \\cdot 500 \\cdot 1{,}0 \\cdot 10^{-6} = 3{,}142 \\cdot 10^{-3}\\ \\mathrm{m/s} $$
+
+$$ e_{\\max} = l \\cdot v_{\\max} \\cdot B = 2{,}513 \\cdot 3{,}142 \\cdot 10^{-3} \\cdot 0{,}50 = 3{,}948 \\cdot 10^{-3}\\ \\mathrm{V} \\approx 3{,}9\\ \\mathrm{mV} $$
+
+Rimlighet: en mikrofon ger spänningar av storleksordningen millivolt, så värdet är rimligt.
+
+**Svar:** Den största spänningen är $3{,}9\\ \\mathrm{mV}$.
+
+**b)** Spänningen beror inte på hur långt spolen förflyttas, bara på hur snabbt den rör sig. Den största farten blir
+
+$$ v_{\\max} = 2\\pi \\cdot 2\\,000 \\cdot 0{,}25 \\cdot 10^{-6} = 3{,}142 \\cdot 10^{-3}\\ \\mathrm{m/s} $$
+
+alltså samma som i a). Frekvensen är fyra gånger så hög, men amplituden är en fjärdedel så stor, och produkten $f \\cdot A$ är densamma. Spolens längd och fältet är oförändrade, så även spänningen blir densamma, $3{,}9\\ \\mathrm{mV}$.
+
+**Svar:** Lika stor, eftersom membranets största fart är densamma i båda fallen.`,
+        },
+        {
+            level: 3,
+            question: `En metallstav dras med konstant acceleration längs två parallella skenor som ligger $30\\ \\mathrm{cm}$ från varandra. Ett homogent magnetfält är riktat vinkelrätt mot skenornas plan, men dess flödestäthet är okänd. En voltmeter är kopplad mellan skenorna. På skenorna finns två markeringar, P och Q, som ligger $0{,}69\\ \\mathrm{m}$ från varandra. När staven passerar P visar voltmetern $4{,}2\\ \\mathrm{mV}$, och när den passerar Q visar den $9{,}6\\ \\mathrm{mV}$. Det tar $0{,}60\\ \\mathrm{s}$ för staven att gå från P till Q.<br>a) Bestäm magnetfältets flödestäthet.<br>b) Bestäm stavens acceleration.`,
+            answer: { value: 0.020, unit: 'T' },
+            delsvar: [
+                { del: 'a', value: 0.020, unit: 'T', etikett: '$B =$' },
+                { del: 'b', value: 1.5, unit: 'm/s²', etikett: '$a =$' },
+            ],
+            solution: `**a)** Eftersom $B$ är okänt går farten inte att räkna ut direkt ur en spänning. Vi kallar farterna vid markeringarna $v_\\mathrm{P}$ och $v_\\mathrm{Q}$ och ställer upp två samband.
+
+*Spänningarnas kvot.* Enligt induktionslagen $e = l \\cdot v \\cdot B$ är spänningen proportionell mot farten, eftersom $l$ och $B$ är desamma vid båda markeringarna. Kvoten mellan spänningarna är därför kvoten mellan farterna:
+
+$$ \\frac{v_\\mathrm{Q}}{v_\\mathrm{P}} = \\frac{9{,}6}{4{,}2} = \\frac{16}{7} $$
+
+*Medelfarten.* Vid konstant acceleration ökar farten linjärt med tiden, och medelfarten är då medelvärdet av farten i början och i slutet. Medelfarten är också sträckan delad med tiden:
+
+$$ \\frac{v_\\mathrm{P} + v_\\mathrm{Q}}{2} = \\frac{0{,}69}{0{,}60} = 1{,}15\\ \\mathrm{m/s} $$
+
+Vi får ekvationssystemet
+
+$$
+\\begin{cases}
+v_\\mathrm{Q} = \\dfrac{16}{7} \\cdot v_\\mathrm{P} & (1) \\\\
+v_\\mathrm{P} + v_\\mathrm{Q} = 2{,}3 & (2)
+\\end{cases}
+$$
+
+Detta i ekvation (2), $v_\\mathrm{P} + v_\\mathrm{Q} = 2{,}3$, ger
+
+$$ v_\\mathrm{P} + \\frac{16}{7} \\cdot v_\\mathrm{P} = 2{,}3 \\quad \\Leftrightarrow \\quad \\frac{23}{7} \\cdot v_\\mathrm{P} = 2{,}3 \\quad \\Leftrightarrow \\quad v_\\mathrm{P} = 0{,}70\\ \\mathrm{m/s} $$
+
+Detta i ekvation (1), $v_\\mathrm{Q} = \\dfrac{16}{7} \\cdot v_\\mathrm{P}$, ger
+
+$$ v_\\mathrm{Q} = \\frac{16}{7} \\cdot 0{,}70 = 1{,}60\\ \\mathrm{m/s} $$
+
+Nu kan flödestätheten lösas ut ur induktionslagen vid P:
+
+$$ e = l \\cdot v \\cdot B \\quad \\Leftrightarrow \\quad B = \\frac{e}{l \\cdot v} = \\frac{4{,}2 \\cdot 10^{-3}}{0{,}30 \\cdot 0{,}70} = 0{,}020\\ \\mathrm{T} $$
+
+Kontroll vid Q: $\\dfrac{9{,}6 \\cdot 10^{-3}}{0{,}30 \\cdot 1{,}60} = 0{,}020\\ \\mathrm{T}$, samma värde.
+
+**Svar:** Flödestätheten är $0{,}020\\ \\mathrm{T}$.
+
+**b)** Farten ökar från $0{,}70\\ \\mathrm{m/s}$ till $1{,}60\\ \\mathrm{m/s}$ på $0{,}60\\ \\mathrm{s}$:
+
+$$ a = \\frac{\\Delta v}{\\Delta t} = \\frac{1{,}60 - 0{,}70}{0{,}60} = 1{,}5\\ \\mathrm{m/s^2} $$
+
+**Svar:** Accelerationen är $1{,}5\\ \\mathrm{m/s^2}$.`,
         },
     ],
 
@@ -75816,11 +79630,11 @@ $$ I = \\frac{e}{R} = \\frac{1{,}2}{3{,}0} = 0{,}40\\ \\mathrm{A} $$
             level: 1,
             question: `En $20\\ \\mathrm{cm}$ lång stav glider med hastigheten $3{,}0\\ \\mathrm{m/s}$ på två parallella skenor i ett magnetfält $B = 0{,}40\\ \\mathrm{T}$. Skenorna är förbundna med ett motstånd $R = 0{,}60\\ \\mathrm{\\Omega}$. Bestäm den inducerade strömmen i kretsen.`,
             answer: { value: 0.40, unit: 'A' },
-            solution: `**Steg 1 — inducerad spänning.**
+            solution: `**Steg 1: inducerad spänning.**
 
 $$ e = l\\cdot v\\cdot B = 0{,}20 \\cdot 3{,}0 \\cdot 0{,}40 = 0{,}24\\ \\mathrm{V} $$
 
-**Steg 2 — inducerad ström.**
+**Steg 2: inducerad ström.**
 
 $$ I = \\frac{e}{R} = \\frac{0{,}24}{0{,}60} = 0{,}40\\ \\mathrm{A} $$
 
@@ -75836,7 +79650,7 @@ $$ I = \\frac{e}{R} = \\frac{0{,}24}{0{,}60} = 0{,}40\\ \\mathrm{A} $$
                 'En inducerad ström är alltid lika stor som spänningen delat med tiden.',
             ],
             correct: 0,
-            solution: `**Lenz lag:** Inducerade strömmar får en sådan riktning att de **motverkar orsaken** till sin egen uppkomst. Detta är en konsekvens av energiprincipen — om strömmen istället förstärkte sin orsak skulle man få "gratis energi", vilket är fysiskt omöjligt.
+            solution: `**Lenz lag:** Inducerade strömmar får en sådan riktning att de **motverkar orsaken** till sin egen uppkomst. Detta är en konsekvens av energiprincipen: om strömmen istället förstärkte sin orsak skulle man få "gratis energi", vilket är fysiskt omöjligt.
 
 **Exempel:**
 - Om en magnet förs *mot* en slinga inducerar slingan en ström som motverkar magnetens närmande (genom att bilda en motriktad pol).
@@ -75850,37 +79664,37 @@ Minustecknet i induktionslagen ($e = -\\Delta\\Phi/\\Delta t$) är matematiskt u
             level: 2,
             question: `En metallstav med längden $15\\ \\mathrm{cm}$ dras med hastigheten $2{,}5\\ \\mathrm{m/s}$ på två parallella skenor i ett magnetfält $B = 0{,}80\\ \\mathrm{T}$ (vinkelrätt mot stavens rörelse och vinkelrätt mot fältet). Resistansen i hela kretsen är $0{,}75\\ \\mathrm{\\Omega}$. Bestäm den **magnetiska kraften på staven**.`,
             answer: { value: 0.048, unit: 'N' },
-            solution: `**Steg 1 — inducerad spänning.**
+            solution: `**Steg 1: inducerad spänning.**
 
 $$ e = l\\cdot v\\cdot B = 0{,}15 \\cdot 2{,}5 \\cdot 0{,}80 = 0{,}30\\ \\mathrm{V} $$
 
-**Steg 2 — inducerad ström.**
+**Steg 2: inducerad ström.**
 
 $$ I = \\frac{e}{R} = \\frac{0{,}30}{0{,}75} = 0{,}40\\ \\mathrm{A} $$
 
-**Steg 3 — magnetisk kraft på den strömförande staven.**
+**Steg 3: magnetisk kraft på den strömförande staven.**
 
 $$ F = B\\cdot I\\cdot l = 0{,}80 \\cdot 0{,}40 \\cdot 0{,}15 = 0{,}048\\ \\mathrm{N} = 48\\ \\mathrm{mN} $$
 
 **Svar:** Kraften är $48\\ \\mathrm{mN}$.
 
-**Generell slutsats:** Enligt Lenz lag är denna kraft riktad **motsatt rörelseriktningen** — den motverkar att man drar staven. Det är därför man måste anstränga sig för att dra en metallstav i ett magnetfält: en del av muskelenergin omvandlas till elektrisk energi (och vidare till värme i motståndet).`,
+**Generell slutsats:** Enligt Lenz lag är denna kraft riktad **motsatt rörelseriktningen**, så den motverkar att man drar staven. Det är därför man måste anstränga sig för att dra en metallstav i ett magnetfält: en del av muskelenergin omvandlas till elektrisk energi (och vidare till värme i motståndet).`,
         },
         {
             level: 2,
             question: `En magnet med nordändan framåt förs **mot** en cirkulär ledarslinga. Vilken är den inducerade strömmens riktning i slingan, sett från magnetens sida?`,
             choices: [
-                'Det induceras ingen ström — magneter ger inte strömmar i ledare.',
+                'Det induceras ingen ström, eftersom magneter inte ger strömmar i ledare.',
                 'Medurs, så att slingan får en nordända mot magneten (för att repellera).',
                 'Medurs, så att slingan får en sydända mot magneten (för att attrahera).',
                 'Moturs, så att slingan får en nordända mot magneten (för att repellera).',
             ],
             correct: 3,
-            solution: `Enligt **Lenz lag** ska den inducerade strömmen *motverka* orsaken till sin uppkomst. Eftersom magneten närmar sig med sin nordända måste slingan reagera så att den **repellerar** magneten — alltså bilda en nordända mot magneten.
+            solution: `Enligt **Lenz lag** ska den inducerade strömmen *motverka* orsaken till sin uppkomst. Eftersom magneten närmar sig med sin nordända måste slingan reagera så att den **repellerar** magneten, alltså bilda en nordända mot magneten.
 
 Med tumregeln för spole (fingrar = strömriktning, tumme = magnetfältets riktning): för att ge slingan en nordända *mot magneten* (utåt mot betraktaren från slingans sida) ska tummen peka utåt, vilket innebär att strömmen går **moturs** sett från magnetens sida.
 
-**Generell slutsats:** Detta repellerar magneten och gör att man måste anstränga sig att hålla den i rörelse — energiprincipen i praktiken. Om Lenz lag inte gällde skulle slingan attrahera magneten, vilket skulle accelerera den och ge mer ström, som accelererar mer... = gratis energi, vilket inte existerar.`,
+**Generell slutsats:** Detta repellerar magneten och gör att man måste anstränga sig att hålla den i rörelse. Det är energiprincipen i praktiken. Om Lenz lag inte gällde skulle slingan attrahera magneten, vilket skulle accelerera den och ge mer ström, som accelererar mer... = gratis energi, vilket inte existerar.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
@@ -75888,13 +79702,13 @@ Med tumregeln för spole (fingrar = strömriktning, tumme = magnetfältets riktn
             level: 3,
             question: `En metallstav med längden $20\\ \\mathrm{cm}$ och massan $50\\ \\mathrm{g}$ släpps från vila och faller utan friktion längs två parallella vertikala skenor i ett horisontellt magnetfält $B = 1{,}2\\ \\mathrm{T}$. Skenorna är förbundna med ett motstånd $R = 0{,}40\\ \\mathrm{\\Omega}$. Vilken **terminalhastighet** uppnår staven (då accelerationen blir noll)? Räkna med $g = 9{,}82\\ \\mathrm{m/s^2}$.`,
             answer: { value: 3.41, unit: 'm/s' },
-            solution: `**Insikten är att terminalhastighet uppnås när den inducerade magnetiska kraften (uppåt) exakt balanserar tyngdkraften (nedåt)** — då blir nettokraften noll och accelerationen upphör.
+            solution: `**Insikten är att terminalhastighet uppnås när den inducerade magnetiska kraften (uppåt) exakt balanserar tyngdkraften (nedåt).** Då blir nettokraften noll och accelerationen upphör.
 
-**Steg 1 — kraftbalans.** Vid terminalhastighet $v_t$:
+**Steg 1: kraftbalans.** Vid terminalhastighet $v_t$:
 
 $$ B\\cdot I\\cdot l = m\\cdot g $$
 
-**Steg 2 — uttryck för $I$.** Den inducerade spänningen är $e = lvB$, så strömmen är
+**Steg 2: uttryck för $I$.** Den inducerade spänningen är $e = lvB$, så strömmen är
 
 $$ I = \\frac{lvB}{R} $$
 
@@ -75902,7 +79716,7 @@ Sätt in i kraftbalansen:
 
 $$ B \\cdot \\frac{l\\cdot v_t \\cdot B}{R} \\cdot l = m\\cdot g \\quad\\Leftrightarrow\\quad \\frac{B^2\\cdot l^2 \\cdot v_t}{R} = m\\cdot g $$
 
-**Steg 3 — lös ut $v_t$.**
+**Steg 3: lös ut $v_t$.**
 
 $$ v_t = \\frac{m\\cdot g\\cdot R}{B^2\\cdot l^2} $$
 
@@ -75922,6 +79736,719 @@ $$ v_t = \\frac{0{,}050 \\cdot 9{,}82 \\cdot 0{,}40}{1{,}2^2 \\cdot 0{,}20^2} = 
 **Svar:** Terminalhastigheten är ungefär $3{,}4\\ \\mathrm{m/s}$.
 
 **Generell slutsats:** Detta är ett klassiskt **kraftbalans-problem** där tre principer kombineras: induktion ($e = lvB$), Ohms lag ($I = e/R$) och kraft på strömförande ledare ($F = BIl$). Insikten är att vid terminalhastighet är *acceleration noll*, inte att hastigheten är noll. Denna princip används praktiskt i **virvelströmsbromsar** på nöjesparkåkattraktioner.`,
+        },
+        {
+            level: 1,
+            question: `En stav med längden $l = 30\\ \\mathrm{cm}$ glider på två skenor i ett magnetfält med flödestätheten $B = 0{,}25\\ \\mathrm{T}$, se figuren. Kretsens resistans är $R = 1{,}5\\ \\mathrm{\\Omega}$. Med vilken fart måste staven röra sig för att den inducerade strömmen ska bli $0{,}12\\ \\mathrm{A}$? Ange svaret i m/s.
+
+<svg viewBox="-4 14 374 182" width="444" height="216" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tva vagrata skenor ar forbundna med ett motstand R till vanster. En stav med langden l mellan skenorna glider at hoger med farten v. Magnetfaltet B ar riktat in i planet."><line x1="71.4" y1="21.4" x2="80.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="80.6" y1="21.4" x2="71.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="107.4" y1="21.4" x2="116.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="116.6" y1="21.4" x2="107.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="143.4" y1="21.4" x2="152.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="152.6" y1="21.4" x2="143.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="179.4" y1="21.4" x2="188.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="188.6" y1="21.4" x2="179.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="251.4" y1="21.4" x2="260.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="260.6" y1="21.4" x2="251.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="287.4" y1="21.4" x2="296.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="296.6" y1="21.4" x2="287.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="71.4" y1="75.4" x2="80.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="80.6" y1="75.4" x2="71.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="107.4" y1="75.4" x2="116.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="116.6" y1="75.4" x2="107.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="143.4" y1="75.4" x2="152.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="152.6" y1="75.4" x2="143.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="179.4" y1="75.4" x2="188.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="188.6" y1="75.4" x2="179.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="71.4" y1="125.4" x2="80.6" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="80.6" y1="125.4" x2="71.4" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="143.4" y1="125.4" x2="152.6" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="152.6" y1="125.4" x2="143.4" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="179.4" y1="125.4" x2="188.6" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="188.6" y1="125.4" x2="179.4" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="71.4" y1="179.4" x2="80.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="80.6" y1="179.4" x2="71.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="107.4" y1="179.4" x2="116.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="116.6" y1="179.4" x2="107.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="143.4" y1="179.4" x2="152.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="152.6" y1="179.4" x2="143.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="179.4" y1="179.4" x2="188.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="188.6" y1="179.4" x2="179.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="251.4" y1="179.4" x2="260.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="260.6" y1="179.4" x2="251.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="287.4" y1="179.4" x2="296.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="296.6" y1="179.4" x2="287.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><text x="112" y="135" text-anchor="middle" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="37.5" y1="50" x2="330" y2="50" stroke="#c87f3a" stroke-width="5"/><line x1="37.5" y1="160" x2="330" y2="160" stroke="#c87f3a" stroke-width="5"/><line x1="40" y1="50" x2="40" y2="85" stroke="#c87f3a" stroke-width="5"/><line x1="40" y1="125" x2="40" y2="160" stroke="#c87f3a" stroke-width="5"/><rect x="32" y="85" width="16" height="40" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.8"/><text x="25" y="110" text-anchor="end" font-size="15" fill="#0f1620"><tspan font-style="italic">R</tspan></text><rect x="227" y="38" width="10" height="134" rx="3" fill="#c9ced4" stroke="#5d646e" stroke-width="1.3"/><line x1="237" y1="105" x2="280" y2="105" stroke="#3f8f4a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="280,109.5 289,105 280,100.5" fill="#3f8f4a"/><text x="267" y="96" text-anchor="middle" font-size="15" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text><line x1="348" y1="50" x2="348" y2="160" stroke="#0f1620" stroke-width="1.2" stroke-dasharray="4 3"/><polygon points="352,58 348,50 344,58" fill="#0f1620"/><polygon points="344,152 348,160 352,152" fill="#0f1620"/><text x="356" y="110" text-anchor="start" font-size="15" fill="#0f1620"><tspan font-style="italic">l</tspan></text></svg>`,
+            answer: { value: 2.4, unit: 'm/s' },
+            solution: `Först tar vi reda på vilken inducerad spänning som behövs. Ohms lag ger
+
+$$ e = R \\cdot I $$
+
+$$
+\\left[ \\begin{array}{l}
+R = 1{,}5\\ \\mathrm{\\Omega} \\\\
+I = 0{,}12\\ \\mathrm{A}
+\\end{array} \\right]
+$$
+
+$$ e = 1{,}5 \\cdot 0{,}12 = 0{,}18\\ \\mathrm{V} $$
+
+Den inducerade spänningen i en ledare som rör sig i ett magnetfält är $e = l \\cdot v \\cdot B$. Vi löser ut farten:
+
+$$ e = l \\cdot v \\cdot B \\quad\\Leftrightarrow\\quad v = \\frac{e}{l \\cdot B} $$
+
+$$
+\\left[ \\begin{array}{l}
+e = 0{,}18\\ \\mathrm{V} \\\\
+l = 30\\ \\mathrm{cm} = 0{,}30\\ \\mathrm{m} \\\\
+B = 0{,}25\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{0{,}18}{0{,}30 \\cdot 0{,}25} = \\frac{0{,}18}{0{,}075} = 2{,}4\\ \\mathrm{m/s} $$
+
+**Svar:** Staven måste röra sig med farten $2{,}4\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 1,
+            question: `En stark magnet släpps i fyra lodräta rör som är lika långa och lika vida: ett kopparrör, ett plaströr, ett kopparrör med en smal slits längs hela röret och ett glasrör. I vilket rör tar fallet längst tid?`,
+            choices: [
+                'Plaströret',
+                'Kopparröret med slits',
+                'Kopparröret utan slits',
+                'Fallet tar lika lång tid i alla fyra rören',
+            ],
+            correct: 2,
+            solution: `När magneten faller ändras magnetfältet i rörets väggar. I ett rör som leder ström induceras då **virvelströmmar** runt röret. Enligt Lenz lag får de en sådan riktning att de motverkar orsaken till sin uppkomst, alltså magnetens fall.
+
+- Plast och glas leder inte ström, så inga strömmar induceras. Magneten faller fritt.
+- I kopparröret med slits kan strömmen inte gå runt röret, eftersom slitsen bryter kretsen. Bromsverkan blir mycket liten.
+- I det hela kopparröret kan strömmarna gå runt hela röret, och bromsverkan blir stor.
+
+**Svar:** Kopparröret utan slits.`,
+        },
+        {
+            level: 1,
+            question: `En stav med längden $25\\ \\mathrm{cm}$ glider åt höger på två skenor i ett magnetfält med flödestätheten $0{,}40\\ \\mathrm{T}$. Fältet är vinkelrätt mot både staven och skenorna. Den inducerade strömmen i staven är $0{,}60\\ \\mathrm{A}$. Hur stor är den magnetiska kraften på staven, och åt vilket håll är den riktad? Ange kraftens storlek i N.`,
+            answer: { value: 0.060, unit: 'N' },
+            solution: `Den inducerade strömmen går genom staven, och en strömförande ledare i ett magnetfält påverkas av kraften
+
+$$ F = B \\cdot I \\cdot l $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 0{,}40\\ \\mathrm{T} \\\\
+I = 0{,}60\\ \\mathrm{A} \\\\
+l = 25\\ \\mathrm{cm} = 0{,}25\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ F = 0{,}40 \\cdot 0{,}60 \\cdot 0{,}25 = 0{,}060\\ \\mathrm{N} $$
+
+Orsaken till den inducerade strömmen är att staven rör sig åt höger. Enligt Lenz lag motverkar strömmen sin orsak, så kraften på staven är riktad mot rörelsen, alltså åt vänster.
+
+**Svar:** Kraften är $0{,}060\\ \\mathrm{N}$ och riktad åt vänster, motsatt rörelsen.`,
+        },
+        {
+            level: 1,
+            question: `En stavmagnet hålls med sydändan alldeles intill en ledarring. Sedan dras magneten snabbt bort från ringen, längs ringens axel. Vilket påstående stämmer medan magneten rör sig bort?`,
+            choices: [
+                'Ringens sida mot magneten blir en sydända, och ringen stöter bort magneten.',
+                'Ringens sida mot magneten blir en nordända, och ringen och magneten dras mot varandra.',
+                'Ringens sida mot magneten blir en nordända, och ringen stöter bort magneten.',
+                'Ingen ström induceras, eftersom magneten rör sig bort från ringen.',
+            ],
+            correct: 1,
+            solution: `Orsaken till den inducerade strömmen är att magneten rör sig **bort** från ringen. Enligt Lenz lag får strömmen en sådan riktning att den motverkar detta, alltså så att ringen försöker hålla kvar magneten.
+
+Ringen blir en liten elektromagnet. För att den ska dra till sig magnetens sydända måste ringens sida mot magneten vara en nordända, eftersom olika poler attraherar varandra.
+
+Att magneten rör sig bort i stället för mot ringen spelar ingen roll för att det induceras en ström. Det är ändringen av magnetfältet i ringen som räknas.
+
+**Svar:** Ringens sida mot magneten blir en nordända, och ringen och magneten dras mot varandra.`,
+        },
+        {
+            level: 2,
+            question: `En metallstav med längden $40\\ \\mathrm{cm}$ dras med den konstanta farten $5{,}0\\ \\mathrm{m/s}$ längs två vågräta skenor. Ett lodrätt magnetfält med flödestätheten $0{,}60\\ \\mathrm{T}$ är vinkelrätt mot skenornas plan. Skenorna är förbundna med ett motstånd, och hela kretsens resistans är $2{,}0\\ \\mathrm{\\Omega}$. Friktionen är försumbar.<br>a) Bestäm den inducerade strömmen.<br>b) Hur stor kraft måste du dra staven med för att farten ska vara konstant?<br>c) Bestäm den effekt du utvecklar när du drar staven, och jämför med effekten som utvecklas i kretsens resistans.`,
+            answer: { value: 0.14, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 0.60, unit: 'A', etikett: '$I =$' },
+                { del: 'b', value: 0.14, unit: 'N', tol: 0.03, etikett: '$F =$' },
+                { del: 'c', value: 0.72, unit: 'W', etikett: '$P =$' },
+            ],
+            solution: `**a)** Den inducerade spänningen i staven är
+
+$$ e = l \\cdot v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+l = 40\\ \\mathrm{cm} = 0{,}40\\ \\mathrm{m} \\\\
+v = 5{,}0\\ \\mathrm{m/s} \\\\
+B = 0{,}60\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ e = 0{,}40 \\cdot 5{,}0 \\cdot 0{,}60 = 1{,}2\\ \\mathrm{V} $$
+
+Ohms lag ger strömmen:
+
+$$ I = \\frac{e}{R} = \\frac{1{,}2}{2{,}0} = 0{,}60\\ \\mathrm{A} $$
+
+**Svar:** Den inducerade strömmen är $0{,}60\\ \\mathrm{A}$.
+
+**b)** Strömmen går genom staven, som då påverkas av en magnetisk kraft. Enligt Lenz lag är den riktad mot rörelsen. Farten är konstant, så den resulterande kraften är noll: din dragkraft är lika stor som den magnetiska kraften.
+
+$$ F = B \\cdot I \\cdot l = 0{,}60 \\cdot 0{,}60 \\cdot 0{,}40 = 0{,}144\\ \\mathrm{N} $$
+
+**Svar:** Du måste dra med kraften $0{,}14\\ \\mathrm{N}$.
+
+**c)** När en kraft *F* flyttar något med farten *v* är effekten $P = F \\cdot v$:
+
+$$ P_\\text{drag} = F \\cdot v = 0{,}144 \\cdot 5{,}0 = 0{,}72\\ \\mathrm{W} $$
+
+Effekten i kretsens resistans är $P = U \\cdot I$ med den inducerade spänningen:
+
+$$ P_\\text{krets} = e \\cdot I = 1{,}2 \\cdot 0{,}60 = 0{,}72\\ \\mathrm{W} $$
+
+Effekterna är lika stora. Allt arbete du uträttar omvandlas först till elektrisk energi och sedan till värme i kretsen. Det är energiprincipen, och det är därför den inducerade kraften måste vara riktad mot rörelsen.
+
+**Svar:** Du utvecklar effekten $0{,}72\\ \\mathrm{W}$, lika mycket som utvecklas i kretsens resistans.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar en stav som glider åt vänster på två skenor, mot motståndet. Magnetfältet är riktat ut ur planet.<br>a) Åt vilket håll verkar den magnetiska kraften på staven?<br>b) Åt vilket håll går den inducerade strömmen i staven, uppåt eller nedåt i figuren?<br>c) Åt vilket håll går strömmen genom motståndet?
+
+<svg viewBox="-4 14 374 182" width="444" height="216" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tva vagrata skenor ar forbundna med ett motstand R till vanster. En stav glider at vanster med farten v mot motstandet. Magnetfaltet B ar riktat ut ur planet."><circle cx="76" cy="26" r="2.8" fill="#c0392b"/><circle cx="112" cy="26" r="2.8" fill="#c0392b"/><circle cx="148" cy="26" r="2.8" fill="#c0392b"/><circle cx="184" cy="26" r="2.8" fill="#c0392b"/><circle cx="220" cy="26" r="2.8" fill="#c0392b"/><circle cx="292" cy="26" r="2.8" fill="#c0392b"/><circle cx="76" cy="80" r="2.8" fill="#c0392b"/><circle cx="112" cy="80" r="2.8" fill="#c0392b"/><circle cx="148" cy="80" r="2.8" fill="#c0392b"/><circle cx="184" cy="80" r="2.8" fill="#c0392b"/><circle cx="292" cy="80" r="2.8" fill="#c0392b"/><circle cx="76" cy="130" r="2.8" fill="#c0392b"/><circle cx="148" cy="130" r="2.8" fill="#c0392b"/><circle cx="184" cy="130" r="2.8" fill="#c0392b"/><circle cx="292" cy="130" r="2.8" fill="#c0392b"/><circle cx="76" cy="184" r="2.8" fill="#c0392b"/><circle cx="112" cy="184" r="2.8" fill="#c0392b"/><circle cx="148" cy="184" r="2.8" fill="#c0392b"/><circle cx="184" cy="184" r="2.8" fill="#c0392b"/><circle cx="220" cy="184" r="2.8" fill="#c0392b"/><circle cx="292" cy="184" r="2.8" fill="#c0392b"/><text x="112" y="135" text-anchor="middle" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="37.5" y1="50" x2="330" y2="50" stroke="#c87f3a" stroke-width="5"/><line x1="37.5" y1="160" x2="330" y2="160" stroke="#c87f3a" stroke-width="5"/><line x1="40" y1="50" x2="40" y2="85" stroke="#c87f3a" stroke-width="5"/><line x1="40" y1="125" x2="40" y2="160" stroke="#c87f3a" stroke-width="5"/><rect x="32" y="85" width="16" height="40" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.8"/><text x="25" y="110" text-anchor="end" font-size="15" fill="#0f1620"><tspan font-style="italic">R</tspan></text><rect x="245" y="38" width="10" height="134" rx="3" fill="#c9ced4" stroke="#5d646e" stroke-width="1.3"/><line x1="245" y1="105" x2="202" y2="105" stroke="#3f8f4a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="202,100.5 193,105 202,109.5" fill="#3f8f4a"/><text x="215" y="96" text-anchor="middle" font-size="15" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text><line x1="348" y1="50" x2="348" y2="160" stroke="#0f1620" stroke-width="1.2" stroke-dasharray="4 3"/><polygon points="352,58 348,50 344,58" fill="#0f1620"/><polygon points="344,152 348,160 352,152" fill="#0f1620"/><text x="356" y="110" text-anchor="start" font-size="15" fill="#0f1620"><tspan font-style="italic">l</tspan></text></svg>`,
+            solution: `**a)** Orsaken till den inducerade strömmen är att staven rör sig åt vänster. Enligt Lenz lag motverkar den inducerade strömmen sin orsak, så den magnetiska kraften på staven är riktad mot rörelsen.
+
+**Svar:** Kraften är riktad åt höger.
+
+**b)** Vi använder högerhandsregeln baklänges. Pekfingret ska peka i fältets riktning, alltså ut ur planet mot dig, och långfingret i kraftens riktning, åt höger. Då pekar tummen uppåt, och tummen visar strömmens riktning.
+
+Kontroll med fältet: kretsen som omsluts av skenorna, staven och motståndet blir mindre när staven rör sig åt vänster, så fältet ut ur planet genom kretsen minskar. Strömmen ska då skapa ett fält ut ur planet inne i kretsen. Det gör en ström som går moturs: uppåt i staven, åt vänster i den övre skenan och nedåt genom motståndet.
+
+**Svar:** Strömmen går uppåt i staven.
+
+**c)** Strömmen går runt kretsen moturs. Upp genom staven, åt vänster längs den övre skenan och ned genom motståndet.
+
+**Svar:** Strömmen går nedåt genom motståndet.`,
+        },
+        {
+            level: 2,
+            question: `En metallstav med längden $50\\ \\mathrm{cm}$ ligger på två skenor i ett magnetfält med flödestätheten $0{,}30\\ \\mathrm{T}$, vinkelrätt mot skenornas plan. Kretsens resistans är $0{,}25\\ \\mathrm{\\Omega}$. Staven dras i gång, och diagrammet visar hur dess hastighet ändras med tiden.<br>a) Bestäm den inducerade strömmen vid tiden $t = 1{,}0\\ \\mathrm{s}$. Ange svaret i A.<br>b) Bestäm den största magnetiska kraften på staven under förloppet. Ange svaret i N.
+
+${makeDiagram({
+    xMin: 0, xMax: 5, yMin: 0, yMax: 5,
+    xTicks: [0, 1, 2, 3, 4, 5],
+    yTicks: [0, 1, 2, 3, 4, 5],
+    paths: [{ points: [[0, 0], [2, 4], [5, 4]], color: '#c8324a', width: 2.5 }],
+    xLabel: '<tspan font-style="italic">t</tspan> (s)',
+    yLabel: '<tspan font-style="italic">v</tspan> (m/s)'
+})}`,
+            answer: { value: 0.36, unit: 'N' },
+            delsvar: [
+                { del: 'a', value: 1.2, unit: 'A', etikett: '$I =$' },
+                { del: 'b', value: 0.36, unit: 'N', etikett: '$F =$' },
+            ],
+            solution: `**a)** Vid $t = 1{,}0\\ \\mathrm{s}$ läser vi av farten $v = 2{,}0\\ \\mathrm{m/s}$ i diagrammet. Den inducerade spänningen är
+
+$$ e = l \\cdot v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+l = 50\\ \\mathrm{cm} = 0{,}50\\ \\mathrm{m} \\\\
+v = 2{,}0\\ \\mathrm{m/s} \\\\
+B = 0{,}30\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ e = 0{,}50 \\cdot 2{,}0 \\cdot 0{,}30 = 0{,}30\\ \\mathrm{V} $$
+
+$$ I = \\frac{e}{R} = \\frac{0{,}30}{0{,}25} = 1{,}2\\ \\mathrm{A} $$
+
+**Svar:** Strömmen är $1{,}2\\ \\mathrm{A}$.
+
+**b)** Strömmen, och därmed kraften $F = B \\cdot I \\cdot l$, är störst när farten är störst. Det är från $t = 2{,}0\\ \\mathrm{s}$ och framåt, då $v = 4{,}0\\ \\mathrm{m/s}$.
+
+$$ e = 0{,}50 \\cdot 4{,}0 \\cdot 0{,}30 = 0{,}60\\ \\mathrm{V} $$
+
+$$ I = \\frac{0{,}60}{0{,}25} = 2{,}4\\ \\mathrm{A} $$
+
+$$ F = B \\cdot I \\cdot l = 0{,}30 \\cdot 2{,}4 \\cdot 0{,}50 = 0{,}36\\ \\mathrm{N} $$
+
+Rimligt: dubbelt så stor fart ger dubbelt så stor ström som i a), och kraften är proportionell mot strömmen.
+
+**Svar:** Den största magnetiska kraften är $0{,}36\\ \\mathrm{N}$.`,
+        },
+        {
+            level: 2,
+            question: `I en laboration dras en stav med längden $8{,}0\\ \\mathrm{cm}$ med farten $1{,}5\\ \\mathrm{m/s}$ över två skenor mellan polerna på en stor magnet. Kretsens resistans är $0{,}20\\ \\mathrm{\\Omega}$, och en amperemeter visar att den inducerade strömmen är $45\\ \\mathrm{mA}$.<br>a) Bestäm magnetfältets flödestäthet. Ange svaret i T.<br>b) Försöket upprepas med dubbelt så stor fart. Samtidigt byts ledningarna mot längre ledningar, så att kretsens resistans blir dubbelt så stor. Hur ändras den inducerade strömmen och den magnetiska kraften på staven? Motivera.`,
+            answer: { value: 0.075, unit: 'T' },
+            delsvar: [
+                { del: 'a', value: 0.075, unit: 'T', etikett: '$B =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Ohms lag ger den inducerade spänningen:
+
+$$ e = R \\cdot I $$
+
+$$
+\\left[ \\begin{array}{l}
+R = 0{,}20\\ \\mathrm{\\Omega} \\\\
+I = 45\\ \\mathrm{mA} = 0{,}045\\ \\mathrm{A}
+\\end{array} \\right]
+$$
+
+$$ e = 0{,}20 \\cdot 0{,}045 = 0{,}0090\\ \\mathrm{V} $$
+
+Vi löser ut flödestätheten ur $e = l \\cdot v \\cdot B$:
+
+$$ e = l \\cdot v \\cdot B \\quad\\Leftrightarrow\\quad B = \\frac{e}{l \\cdot v} $$
+
+$$
+\\left[ \\begin{array}{l}
+e = 0{,}0090\\ \\mathrm{V} \\\\
+l = 8{,}0\\ \\mathrm{cm} = 0{,}080\\ \\mathrm{m} \\\\
+v = 1{,}5\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{0{,}0090}{0{,}080 \\cdot 1{,}5} = \\frac{0{,}0090}{0{,}12} = 0{,}075\\ \\mathrm{T} $$
+
+**Svar:** Flödestätheten är $0{,}075\\ \\mathrm{T}$.
+
+**b)** Vi skriver strömmen med de storheter som ändras:
+
+$$ I = \\frac{e}{R} = \\frac{l \\cdot v \\cdot B}{R} $$
+
+Den inducerade spänningen är proportionell mot farten och blir dubbelt så stor. Samtidigt blir resistansen dubbelt så stor. Täljaren och nämnaren fördubblas båda, så strömmen blir oförändrad.
+
+Kraften är $F = B \\cdot I \\cdot l$. Varken *B*, *I* eller *l* ändras, så kraften blir också oförändrad.
+
+**Svar:** Både strömmen och kraften blir oförändrade.`,
+        },
+        {
+            level: 2,
+            question: `En stavmagnet med nordändan nedåt faller rakt ned mot en vågrät ledarring av koppar, se figuren.<br>a) Åt vilket håll går den inducerade strömmen i ringen medan magneten närmar sig, medurs eller moturs sett ovanifrån?<br>b) Åt vilket håll verkar kraften från ringen på magneten?<br>c) Magneten faller igenom ringen och fortsätter nedåt. Åt vilket håll går strömmen nu, sett ovanifrån, och hur är kraften på magneten riktad?
+
+<svg viewBox="92 16 146 176" width="185" height="223" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En lodrat stavmagnet med nordandan nedat faller mot en vagrat ledarring av koppar som ligger under magneten."><ellipse cx="165" cy="168" rx="62" ry="15" fill="none" stroke="#8a5a28" stroke-width="10"/><ellipse cx="165" cy="168" rx="62" ry="15" fill="none" stroke="#c87f3a" stroke-width="6.5"/><rect x="150" y="26" width="30" height="44" fill="#ffffff" stroke="#5d646e" stroke-width="1.3"/><rect x="150" y="70" width="30" height="44" fill="#c0392b" stroke="#5d646e" stroke-width="1.3"/><text x="165" y="53" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff" stroke="#0f1620" stroke-width="1.1" paint-order="stroke">S</text><text x="165" y="97" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">N</text><line x1="202" y1="52" x2="202" y2="95" stroke="#3f8f4a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="197.5,95 202,104 206.5,95" fill="#3f8f4a"/><text x="212" y="84" text-anchor="start" font-size="15" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text></svg>`,
+            solution: `**a)** Utanför en magnet går fältet ut från nordändan. Under magneten är fältet därför riktat nedåt genom ringen, och det blir starkare när magneten närmar sig. Enligt Lenz lag ska den inducerade strömmen motverka ändringen. Den skapar alltså ett fält **uppåt** genom ringen.
+
+Tumregeln för en slinga: tummen i fältets riktning (uppåt), fingrarna i strömmens riktning. Sett ovanifrån går strömmen då moturs.
+
+**Svar:** Strömmen går moturs sett ovanifrån.
+
+**b)** Ringens fält är riktat uppåt, så ringens översida är en nordända. Den är vänd mot magnetens nordända, och lika poler repellerar varandra.
+
+**Svar:** Kraften på magneten är riktad uppåt, alltså mot fallet.
+
+**c)** Nu ligger magneten under ringen med sydändan uppåt. Utanför magneten går fältet in mot sydändan, så fältet genom ringen är fortfarande riktat nedåt. Men nu blir det svagare när magneten rör sig bort. Den inducerade strömmen ska motverka försvagningen och skapar ett fält **nedåt** genom ringen. Med tummen nedåt går strömmen medurs sett ovanifrån.
+
+Ringens fält går då ut från undersidan, så undersidan är en nordända. Den drar till sig magnetens sydända.
+
+**Svar:** Strömmen går medurs sett ovanifrån, och kraften på magneten är fortfarande riktad uppåt. Ringen bromsar alltså magneten både före och efter passagen, precis som Lenz lag kräver.`,
+        },
+        {
+            level: 2,
+            question: `En stav med längden *l* dras med den konstanta farten *v* på två skenor i ett homogent magnetfält med flödestätheten *B*, vinkelrätt mot skenornas plan. Kretsens resistans är *R*, och friktionen är försumbar.<br>a) Visa att den kraft som krävs för att hålla farten konstant är $F = \\dfrac{B^2 \\cdot l^2 \\cdot v}{R}$.<br>b) Farten fördubblas samtidigt som kretsens resistans halveras. Hur många gånger större blir den kraft som krävs, och hur många gånger större blir den effekt som krävs?`,
+            answer: { value: 4, unit: 'gånger' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 4, unit: 'gånger', etikett: 'kraften' },
+                { del: 'b', value: 8, unit: 'gånger', etikett: 'effekten' },
+            ],
+            solution: `**a)** Den inducerade spänningen i staven är
+
+$$ e = l \\cdot v \\cdot B $$
+
+Ohms lag ger strömmen i kretsen:
+
+$$ I = \\frac{e}{R} = \\frac{l \\cdot v \\cdot B}{R} $$
+
+Strömmen går genom staven, som därför påverkas av en magnetisk kraft. Enligt Lenz lag är den riktad mot rörelsen:
+
+$$ F_\\text{m} = B \\cdot I \\cdot l $$
+
+Strömmen insatt i uttrycket för kraften ger
+
+$$ F_\\text{m} = B \\cdot \\frac{l \\cdot v \\cdot B}{R} \\cdot l = \\frac{B^2 \\cdot l^2 \\cdot v}{R} $$
+
+Farten är konstant, så den resulterande kraften på staven är noll. Dragkraften är då lika stor som den magnetiska kraften:
+
+$$ F = \\frac{B^2 \\cdot l^2 \\cdot v}{R} $$
+
+vilket skulle visas.
+
+**b)** Kraften är proportionell mot *v* och omvänt proportionell mot *R*. Med farten $2v$ och resistansen $\\dfrac{R}{2}$ blir kraften
+
+$$ F_\\text{ny} = \\frac{B^2 \\cdot l^2 \\cdot 2v}{\\dfrac{R}{2}} = 4 \\cdot \\frac{B^2 \\cdot l^2 \\cdot v}{R} = 4F $$
+
+Effekten är kraft gånger fart, $P = F \\cdot v$:
+
+$$ P_\\text{ny} = F_\\text{ny} \\cdot 2v = 4F \\cdot 2v = 8 \\cdot F \\cdot v = 8P $$
+
+Kontroll med effekten i kretsen: $P = \\dfrac{e^2}{R}$, där *e* fördubblas och *R* halveras. Det ger $\\dfrac{2^2}{\\frac{1}{2}} = 8$ gånger större effekt, samma resultat.
+
+**Svar:** Kraften blir 4 gånger större och effekten 8 gånger större.`,
+        },
+        {
+            level: 3,
+            question: `En kvadratisk ram av koppartråd med sidan $l = 10\\ \\mathrm{cm}$ och massan $12\\ \\mathrm{g}$ hänger lodrätt ovanför ett område med ett vågrätt magnetfält, $B = 0{,}80\\ \\mathrm{T}$, riktat in i planet. Fältet börjar vid en vågrät gräns, se figuren. Ramens resistans är $0{,}050\\ \\mathrm{\\Omega}$. Ramen släpps från vila och faller rakt ned utan att vrida sig. Luftmotståndet är försumbart.<br>a) Från vilken höjd *h* över gränsen, räknat från ramens nedre kant, ska ramen släppas för att den ska falla med konstant fart när den börjar gå in i fältet? Ange svaret i cm.<br>b) Beskriv hur ramen rör sig medan den går in i fältet om den i stället släpps från en större höjd. Motivera.
+
+<svg viewBox="60 12 260 260" width="329" height="329" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadratisk kopparram med sidan l hanger i vila. Ramens nedre kant ligger hojden h ovanfor en vagrat streckad grans. Under gransen finns ett magnetfalt B in i planet."><line x1="75.4" y1="221.4" x2="84.6" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="84.6" y1="221.4" x2="75.4" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="147.4" y1="221.4" x2="156.6" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="156.6" y1="221.4" x2="147.4" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="183.4" y1="221.4" x2="192.6" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="192.6" y1="221.4" x2="183.4" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="219.4" y1="221.4" x2="228.6" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="228.6" y1="221.4" x2="219.4" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="255.4" y1="221.4" x2="264.6" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="264.6" y1="221.4" x2="255.4" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="291.4" y1="221.4" x2="300.6" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="300.6" y1="221.4" x2="291.4" y2="230.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="75.4" y1="257.4" x2="84.6" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="84.6" y1="257.4" x2="75.4" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="111.4" y1="257.4" x2="120.6" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="120.6" y1="257.4" x2="111.4" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="147.4" y1="257.4" x2="156.6" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="156.6" y1="257.4" x2="147.4" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="183.4" y1="257.4" x2="192.6" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="192.6" y1="257.4" x2="183.4" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="219.4" y1="257.4" x2="228.6" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="228.6" y1="257.4" x2="219.4" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="255.4" y1="257.4" x2="264.6" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="264.6" y1="257.4" x2="255.4" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="291.4" y1="257.4" x2="300.6" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="300.6" y1="257.4" x2="291.4" y2="266.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><text x="116" y="231" text-anchor="middle" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="64" y1="200" x2="316" y2="200" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="6 4"/><rect x="150" y="50" width="100" height="100" fill="none" stroke="#8a5a28" stroke-width="7"/><rect x="150" y="50" width="100" height="100" fill="none" stroke="#c87f3a" stroke-width="4"/><line x1="146" y1="150" x2="118" y2="150" stroke="#0f1620" stroke-width="1" stroke-dasharray="3 3"/><line x1="124" y1="150" x2="124" y2="200" stroke="#0f1620" stroke-width="1.2"/><polygon points="128,158 124,150 120,158" fill="#0f1620"/><polygon points="120,192 124,200 128,192" fill="#0f1620"/><text x="114" y="180" text-anchor="end" font-size="15" fill="#0f1620"><tspan font-style="italic">h</tspan></text><line x1="150" y1="45" x2="150" y2="30" stroke="#0f1620" stroke-width="1" stroke-dasharray="3 3"/><line x1="250" y1="45" x2="250" y2="30" stroke="#0f1620" stroke-width="1" stroke-dasharray="3 3"/><line x1="150" y1="35" x2="250" y2="35" stroke="#0f1620" stroke-width="1.2"/><polygon points="158,31 150,35 158,39" fill="#0f1620"/><polygon points="242,39 250,35 242,31" fill="#0f1620"/><text x="200" y="28" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">l</tspan></text></svg>`,
+            answer: { value: 4.3, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 4.3, unit: 'cm', etikett: '$h =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** När ramens nedre kant har kommit in i fältet rör sig den kanten genom fältet, medan den övre kanten fortfarande är utanför. Bara den nedre kanten får då en inducerad spänning:
+
+$$ e = l \\cdot v \\cdot B $$
+
+Strömmen i ramen blir $I = \\dfrac{e}{R}$, och den nedre kanten påverkas av den magnetiska kraften $F = B \\cdot I \\cdot l$. Enligt Lenz lag är kraften riktad uppåt, mot fallet. Krafterna på de lodräta sidorna är lika stora och motriktade och tar ut varandra.
+
+Strömmen insatt i uttrycket för kraften ger
+
+$$ F = B \\cdot \\frac{l \\cdot v \\cdot B}{R} \\cdot l = \\frac{B^2 \\cdot l^2 \\cdot v}{R} $$
+
+Ramen faller med konstant fart när den magnetiska kraften är lika stor som tyngdkraften:
+
+$$ \\frac{B^2 \\cdot l^2 \\cdot v}{R} = m \\cdot g \\quad\\Leftrightarrow\\quad v = \\frac{m \\cdot g \\cdot R}{B^2 \\cdot l^2} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 12\\ \\mathrm{g} = 0{,}012\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{m/s^2} \\\\
+R = 0{,}050\\ \\mathrm{\\Omega} \\\\
+B = 0{,}80\\ \\mathrm{T} \\\\
+l = 10\\ \\mathrm{cm} = 0{,}10\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{0{,}012 \\cdot 9{,}82 \\cdot 0{,}050}{0{,}80^2 \\cdot 0{,}10^2} = \\frac{0{,}005892}{0{,}0064} = 0{,}920625\\ \\mathrm{m/s} $$
+
+Ramen ska ha fått den farten efter fritt fall från höjden *h*. Lägesenergin blir rörelseenergi:
+
+$$ m \\cdot g \\cdot h = \\frac{m \\cdot v^2}{2} \\quad\\Leftrightarrow\\quad h = \\frac{v^2}{2g} $$
+
+$$ h = \\frac{0{,}920625^2}{2 \\cdot 9{,}82} = \\frac{0{,}84755}{19{,}64} = 0{,}043154\\ \\mathrm{m} \\approx 4{,}3\\ \\mathrm{cm} $$
+
+Rimlighetsbedömning: ramen är lätt och fältet starkt, så redan en låg fart ger en magnetisk kraft lika stor som tyngdkraften. Några centimeters fall är därför rimligt.
+
+**Svar:** Ramen ska släppas från höjden $4{,}3\\ \\mathrm{cm}$.
+
+**b)** Från en större höjd har ramen en större fart när den når gränsen. Den magnetiska kraften är proportionell mot farten och blir då större än tyngdkraften. Den resulterande kraften är riktad uppåt, och ramen bromsas in. Medan farten minskar minskar också den magnetiska kraften, så inbromsningen blir allt svagare och farten närmar sig $0{,}92\\ \\mathrm{m/s}$, så länge ramen är på väg in i fältet.
+
+**Svar:** Ramen bromsas in allt svagare medan den går in i fältet, och farten närmar sig den konstanta farten från a).`,
+        },
+        {
+            level: 3,
+            question: `En metallstav med massan $20\\ \\mathrm{g}$ ligger tvärs över två vågräta skenor med avståndet $25\\ \\mathrm{cm}$ i ett lodrätt magnetfält med flödestätheten $0{,}50\\ \\mathrm{T}$. Skenorna är förbundna med ett motstånd, och hela kretsens resistans är $0{,}10\\ \\mathrm{\\Omega}$. Friktionen är försumbar. Staven får en knuff så att den börjar glida med farten $3{,}0\\ \\mathrm{m/s}$. Därefter verkar inga andra vågräta krafter på den än den magnetiska.<br>a) Förklara med Lenz lag varför staven bromsas in.<br>b) Hur mycket värme har utvecklats i kretsen när staven har stannat? Ange svaret i J.<br>c) Hur lång sträcka glider staven innan den stannar? Ange svaret i m.`,
+            answer: { value: 0.38, unit: 'm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.090, unit: 'J', etikett: '$Q =$' },
+                { del: 'c', value: 0.38, unit: 'm', etikett: '$s =$' },
+            ],
+            solution: `**a)** När staven glider induceras en spänning i den, och strömmen går runt kretsen. Orsaken till strömmen är stavens rörelse. Enligt Lenz lag får strömmen en sådan riktning att den magnetiska kraften på staven motverkar rörelsen. Staven bromsas därför in, och dess rörelseenergi omvandlas till värme i kretsen.
+
+**Svar:** Den inducerade strömmen ger en magnetisk kraft mot rörelsen, och den bromsar staven.
+
+**b)** Ingen annan kraft uträttar arbete på staven, så hela rörelseenergin blir värme:
+
+$$ Q = \\frac{m \\cdot v_0^2}{2} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 20\\ \\mathrm{g} = 0{,}020\\ \\mathrm{kg} \\\\
+v_0 = 3{,}0\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ Q = \\frac{0{,}020 \\cdot 3{,}0^2}{2} = 0{,}090\\ \\mathrm{J} $$
+
+**Svar:** Det har utvecklats $0{,}090\\ \\mathrm{J}$ värme.
+
+**c)** Den bromsande kraften är inte konstant, eftersom den beror på farten. Med $e = l \\cdot v \\cdot B$, $I = \\dfrac{e}{R}$ och $F = B \\cdot I \\cdot l$ blir den
+
+$$ F = \\frac{B^2 \\cdot l^2 \\cdot v}{R} $$
+
+Under ett kort tidsintervall $\\Delta t$ ändras farten med $\\Delta v$. Newtons andra lag ger
+
+$$ m \\cdot \\frac{\\Delta v}{\\Delta t} = -\\frac{B^2 \\cdot l^2 \\cdot v}{R} $$
+
+Vi multiplicerar båda led med $\\Delta t$. Eftersom $v \\cdot \\Delta t$ är den sträcka $\\Delta s$ som staven glider under intervallet blir
+
+$$ m \\cdot \\Delta v = -\\frac{B^2 \\cdot l^2}{R} \\cdot \\Delta s $$
+
+Farten minskar alltså lika mycket för varje centimeter staven glider, oavsett hur fort den går. Summerar vi alla intervall tills farten har minskat från $v_0$ till noll, blir den totala sträckan *s*:
+
+$$ m \\cdot v_0 = \\frac{B^2 \\cdot l^2}{R} \\cdot s \\quad\\Leftrightarrow\\quad s = \\frac{m \\cdot v_0 \\cdot R}{B^2 \\cdot l^2} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 0{,}020\\ \\mathrm{kg} \\\\
+v_0 = 3{,}0\\ \\mathrm{m/s} \\\\
+R = 0{,}10\\ \\mathrm{\\Omega} \\\\
+B = 0{,}50\\ \\mathrm{T} \\\\
+l = 25\\ \\mathrm{cm} = 0{,}25\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ s = \\frac{0{,}020 \\cdot 3{,}0 \\cdot 0{,}10}{0{,}50^2 \\cdot 0{,}25^2} = \\frac{0{,}0060}{0{,}015625} = 0{,}384\\ \\mathrm{m} $$
+
+Farten avtar allt långsammare i tiden, så staven når i princip aldrig exakt farten noll. Sträckan blir ändå ändlig, eftersom farten minskar lika mycket per glidd sträcka.
+
+Rimlighetsbedömning: kraften i början är $\\dfrac{0{,}50^2 \\cdot 0{,}25^2 \\cdot 3{,}0}{0{,}10} \\approx 0{,}47\\ \\mathrm{N}$. Med en konstant kraft av den storleken hade bromssträckan blivit $\\dfrac{0{,}090}{0{,}47} \\approx 0{,}19\\ \\mathrm{m}$. Kraften avtar, så den verkliga sträckan ska vara längre, och det stämmer.
+
+**Svar:** Staven glider ungefär $0{,}38\\ \\mathrm{m}$.`,
+        },
+        {
+            level: 2,
+            question: `En magnet med massan $25\\ \\mathrm{g}$ släpps från vila i övre änden av ett lodrätt kopparrör som är $1{,}2\\ \\mathrm{m}$ långt. Efter en kort sträcka faller magneten med konstant fart, och den lämnar röret med farten $0{,}40\\ \\mathrm{m/s}$. Magneten nuddar inte rörets vägg.<br>a) Hur stor energi har omvandlats till värme i röret under fallet? Ange svaret i J.<br>b) Hur stor effekt omvandlas till värme i röret medan magneten faller med konstant fart? Ange svaret i W.<br>c) Förklara varför magneten når en konstant fart i stället för att fortsätta öka sin fart.`,
+            answer: { value: 0.098, unit: 'W' },
+            delsvar: [
+                { del: 'a', value: 0.29, unit: 'J', etikett: '$Q =$' },
+                { del: 'b', value: 0.098, unit: 'W', etikett: '$P =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Magneten förlorar lägesenergi och får lite rörelseenergi. Resten har omvandlats till värme i röret av de inducerade virvelströmmarna:
+
+$$ Q = m \\cdot g \\cdot h - \\frac{m \\cdot v^2}{2} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 25\\ \\mathrm{g} = 0{,}025\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{m/s^2} \\\\
+h = 1{,}2\\ \\mathrm{m} \\\\
+v = 0{,}40\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ Q = 0{,}025 \\cdot 9{,}82 \\cdot 1{,}2 - \\frac{0{,}025 \\cdot 0{,}40^2}{2} = 0{,}2946 - 0{,}0020 = 0{,}2926\\ \\mathrm{J} $$
+
+Nästan all lägesenergi har blivit värme, eftersom magneten faller långsamt.
+
+**Svar:** Ungefär $0{,}29\\ \\mathrm{J}$ har omvandlats till värme.
+
+**b)** Vid konstant fart är den resulterande kraften noll. Den bromsande kraften från virvelströmmarna är då lika stor som tyngdkraften, $F = m \\cdot g$. Effekten är kraft gånger fart:
+
+$$ P = F \\cdot v = m \\cdot g \\cdot v = 0{,}025 \\cdot 9{,}82 \\cdot 0{,}40 = 0{,}0982\\ \\mathrm{W} $$
+
+Samma sak ur energin: rörelseenergin är konstant, så all lägesenergi som magneten förlorar varje sekund blir värme, och den är $m \\cdot g \\cdot v$ per sekund.
+
+**Svar:** Effekten är ungefär $0{,}098\\ \\mathrm{W}$.
+
+**c)** När magneten faller ändras magnetfältet i rörets väggar, och det induceras virvelströmmar. Enligt Lenz lag får de en sådan riktning att de motverkar fallet. Ju fortare magneten faller, desto snabbare ändras fältet, desto större blir de inducerade strömmarna och desto större blir den bromsande kraften. I början är farten liten och tyngdkraften störst, så magneten accelererar. Farten ökar tills den bromsande kraften har blivit lika stor som tyngdkraften. Då är den resulterande kraften noll, och farten ändras inte längre.
+
+**Svar:** Den bromsande kraften växer med farten tills den är lika stor som tyngdkraften, och därefter är farten konstant.`,
+        },
+        {
+            level: 2,
+            question: `En aluminiumring är trädd över en järnkärna som står i en spole. Ringen ligger på spolen.<br>a) Strömmen genom spolen slås på. Förklara varför ringen skjuts uppåt.<br>b) Strömmen har gått en stund och är konstant, ringen har fallit tillbaka och ligger stilla på spolen. Förklara varför ringen inte påverkas av någon magnetisk kraft just då, och vad som händer med ringen när strömmen slås av.<br>c) Ringen kyls i flytande kväve, vilket minskar dess resistans kraftigt, och försöket i a) upprepas. Ringen skjuts nu mycket högre. Förklara varför.`,
+            solution: `**a)** När strömmen slås på växer spolens magnetfält, och järnkärnan leder fältet genom ringen. Fältet genom ringen ändras, och det induceras en ström i ringen. Enligt Lenz lag motverkar strömmen orsaken till sin uppkomst, alltså ökningen av fältet. Ringens eget fält blir därför motriktat spolens fält. Ringen blir en elektromagnet med omvänd polaritet: dess undersida är en pol av samma slag som spolens översida, och lika poler repellerar varandra.
+
+**Svar:** Den inducerade strömmen gör ringen till en magnet med omvänd polaritet mot spolen, och de repellerar varandra.
+
+**b)** När strömmen är konstant ändras inte fältet genom ringen. Då induceras ingen ström i ringen, och utan ström påverkas ringen inte av någon magnetisk kraft.
+
+När strömmen slås av minskar fältet genom ringen. Den inducerade strömmen ska då motverka minskningen och skapar ett fält i **samma** riktning som spolens. Ringen blir en magnet med samma polaritet som spolen, och de attraherar varandra. Ringen trycks alltså kort mot spolen. Eftersom den redan ligger på spolen syns ingen rörelse.
+
+**Svar:** Ett konstant fält inducerar ingen ström. När strömmen slås av dras ringen kortvarigt mot spolen.
+
+**c)** Den inducerade spänningen i ringen beror bara på hur snabbt fältet genom ringen ändras, och den är densamma som förut. Strömmen är $I = \\dfrac{e}{R}$, så med mindre resistans blir strömmen större. Kraften på ringen är proportionell mot strömmen, och ringen får en större kraft under den korta tid fältet växer. Ringens massa är densamma, så den får en större fart och skjuts högre.
+
+**Svar:** Lägre resistans ger större inducerad ström, större kraft och därmed större fart uppåt.`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar en enkel elektrisk motor på skenor. Ett batteri med polspänningen $U_0 = 1{,}5\\ \\mathrm{V}$ driver en ström genom en stav som ligger fritt på två skenor. Staven har längden $l = 15\\ \\mathrm{cm}$ mellan skenorna, magnetfältet har flödestätheten $B = 0{,}20\\ \\mathrm{T}$ och kretsens resistans är $0{,}50\\ \\mathrm{\\Omega}$. Friktionen är försumbar, och batteriets polspänning kan räknas som konstant.<br>a) Bestäm strömmen och den magnetiska kraften på staven i det ögonblick strömmen slås på och staven står stilla.<br>b) Förklara med Lenz lag varför strömmen minskar när staven får fart, och bestäm strömmen när staven har farten $20\\ \\mathrm{m/s}$.<br>c) Visa att stavens fart till slut blir $v = \\dfrac{U_0}{B \\cdot l}$, och beräkna den.
+
+<svg viewBox="-4 14 374 182" width="444" height="216" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tva vagrata skenor ar forbundna med ett batteri med polspanningen U0 till vanster, pluspolen uppat. En stav mellan skenorna ror sig at hoger med farten v. Magnetfaltet B ar riktat in i planet."><line x1="83.4" y1="21.4" x2="92.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="92.6" y1="21.4" x2="83.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="119.4" y1="21.4" x2="128.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="128.6" y1="21.4" x2="119.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="155.4" y1="21.4" x2="164.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="164.6" y1="21.4" x2="155.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="191.4" y1="21.4" x2="200.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="200.6" y1="21.4" x2="191.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="263.4" y1="21.4" x2="272.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="272.6" y1="21.4" x2="263.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="299.4" y1="21.4" x2="308.6" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="308.6" y1="21.4" x2="299.4" y2="30.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="83.4" y1="75.4" x2="92.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="92.6" y1="75.4" x2="83.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="119.4" y1="75.4" x2="128.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="128.6" y1="75.4" x2="119.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="155.4" y1="75.4" x2="164.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="164.6" y1="75.4" x2="155.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="191.4" y1="75.4" x2="200.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="200.6" y1="75.4" x2="191.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="299.4" y1="75.4" x2="308.6" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="308.6" y1="75.4" x2="299.4" y2="84.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="83.4" y1="125.4" x2="92.6" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="92.6" y1="125.4" x2="83.4" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="155.4" y1="125.4" x2="164.6" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="164.6" y1="125.4" x2="155.4" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="191.4" y1="125.4" x2="200.6" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="200.6" y1="125.4" x2="191.4" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="299.4" y1="125.4" x2="308.6" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="308.6" y1="125.4" x2="299.4" y2="134.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="83.4" y1="179.4" x2="92.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="92.6" y1="179.4" x2="83.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="119.4" y1="179.4" x2="128.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="128.6" y1="179.4" x2="119.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="155.4" y1="179.4" x2="164.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="164.6" y1="179.4" x2="155.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="191.4" y1="179.4" x2="200.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="200.6" y1="179.4" x2="191.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="263.4" y1="179.4" x2="272.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="272.6" y1="179.4" x2="263.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="299.4" y1="179.4" x2="308.6" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="308.6" y1="179.4" x2="299.4" y2="188.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><text x="124" y="135" text-anchor="middle" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="37.5" y1="50" x2="330" y2="50" stroke="#c87f3a" stroke-width="5"/><line x1="37.5" y1="160" x2="330" y2="160" stroke="#c87f3a" stroke-width="5"/><line x1="40" y1="50" x2="40" y2="99" stroke="#c87f3a" stroke-width="5"/><line x1="40" y1="111" x2="40" y2="160" stroke="#c87f3a" stroke-width="5"/><line x1="25" y1="99" x2="55" y2="99" stroke="#0f1620" stroke-width="2.4"/><line x1="33" y1="111" x2="47" y2="111" stroke="#0f1620" stroke-width="5"/><text x="61" y="99" text-anchor="start" font-size="15" font-weight="600" fill="#0f1620">+</text><text x="61" y="122" text-anchor="start" font-size="16" font-weight="600" fill="#0f1620">−</text><text x="19" y="110" text-anchor="end" font-size="15" fill="#0f1620"><tspan font-style="italic">U</tspan><tspan font-size="11" dy="3">0</tspan></text><rect x="227" y="38" width="10" height="134" rx="3" fill="#c9ced4" stroke="#5d646e" stroke-width="1.3"/><line x1="237" y1="105" x2="280" y2="105" stroke="#3f8f4a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="280,109.5 289,105 280,100.5" fill="#3f8f4a"/><text x="267" y="96" text-anchor="middle" font-size="15" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text><line x1="348" y1="50" x2="348" y2="160" stroke="#0f1620" stroke-width="1.2" stroke-dasharray="4 3"/><polygon points="352,58 348,50 344,58" fill="#0f1620"/><polygon points="344,152 348,160 352,152" fill="#0f1620"/><text x="356" y="110" text-anchor="start" font-size="15" fill="#0f1620"><tspan font-style="italic">l</tspan></text></svg>`,
+            answer: { value: 50, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 3.0, unit: 'A', etikett: '$I =$' },
+                { del: 'a', value: 0.090, unit: 'N', etikett: '$F =$' },
+                { del: 'b', value: 1.8, unit: 'A', etikett: '$I =$' },
+                { del: 'c', value: 50, unit: 'm/s', etikett: '$v =$' },
+            ],
+            solution: `**a)** När staven står stilla induceras ingen spänning, och strömmen bestäms bara av batteriet. Ohms lag ger
+
+$$ I_0 = \\frac{U_0}{R} = \\frac{1{,}5}{0{,}50} = 3{,}0\\ \\mathrm{A} $$
+
+Kraften på den strömförande staven är
+
+$$ F = B \\cdot I_0 \\cdot l $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 0{,}20\\ \\mathrm{T} \\\\
+I_0 = 3{,}0\\ \\mathrm{A} \\\\
+l = 15\\ \\mathrm{cm} = 0{,}15\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ F = 0{,}20 \\cdot 3{,}0 \\cdot 0{,}15 = 0{,}090\\ \\mathrm{N} $$
+
+**Svar:** Strömmen är $3{,}0\\ \\mathrm{A}$ och kraften $0{,}090\\ \\mathrm{N}$.
+
+**b)** När staven rör sig i magnetfältet induceras spänningen $e = l \\cdot v \\cdot B$ i den. Orsaken till den inducerade spänningen är stavens rörelse, och enligt Lenz lag motverkar den sin orsak. Den inducerade spänningen är alltså riktad mot batteriets spänning och försöker driva en ström åt motsatt håll. Den spänning som driver strömmen runt kretsen blir därför $U_0 - e$:
+
+$$ I = \\frac{U_0 - e}{R} = \\frac{U_0 - l \\cdot v \\cdot B}{R} $$
+
+Ju större fart, desto större *e* och desto mindre ström. Vid farten $20\\ \\mathrm{m/s}$:
+
+$$ e = 0{,}15 \\cdot 20 \\cdot 0{,}20 = 0{,}60\\ \\mathrm{V} $$
+
+$$ I = \\frac{1{,}5 - 0{,}60}{0{,}50} = \\frac{0{,}90}{0{,}50} = 1{,}8\\ \\mathrm{A} $$
+
+**Svar:** Den inducerade spänningen motverkar batteriets, och strömmen vid $20\\ \\mathrm{m/s}$ är $1{,}8\\ \\mathrm{A}$.
+
+**c)** Så länge det går en ström påverkas staven av en kraft framåt och fortsätter att öka sin fart. Strömmen minskar då, och kraften med den. Farten slutar öka först när strömmen är noll. Det inträffar när den inducerade spänningen är lika stor som batteriets polspänning:
+
+$$ l \\cdot v \\cdot B = U_0 \\quad\\Leftrightarrow\\quad v = \\frac{U_0}{B \\cdot l} $$
+
+vilket skulle visas. Insättning ger
+
+$$ v = \\frac{1{,}5}{0{,}20 \\cdot 0{,}15} = \\frac{1{,}5}{0{,}030} = 50\\ \\mathrm{m/s} $$
+
+Rimlighetsbedömning: sluthastigheten beror inte på resistansen eller stavens massa, bara på hur stor fart som krävs för att den inducerade spänningen ska ta ut batteriets. I verkligheten gör friktion och luftmotstånd att farten blir betydligt lägre.
+
+**Svar:** Stavens fart blir till slut $50\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 3,
+            question: `Två raka metallskenor lutar vinkeln $\\alpha = 25^\\circ$ mot marken och är förbundna med ett motstånd i nedre änden. En metallstav med massan $40\\ \\mathrm{g}$ ligger vågrätt tvärs över skenorna, som har avståndet $30\\ \\mathrm{cm}$. Hela uppställningen befinner sig i ett lodrätt magnetfält med flödestätheten $0{,}60\\ \\mathrm{T}$. Kretsens resistans är $0{,}15\\ \\mathrm{\\Omega}$, och friktionen är försumbar. Staven släpps från vila och glider nedför skenorna. Figuren visar uppställningen från sidan.<br>a) Bestäm den största fart staven kan få. Ange svaret i m/s.<br>b) Visa att den effekt som utvecklas i kretsens resistans vid denna fart är lika stor som den lägesenergi staven förlorar per sekund.
+
+<svg viewBox="16 12 320 186" width="405" height="236" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Skenorna sedda fran sidan lutar vinkeln alfa mot marken och ar forbundna med ett motstand R i nedre anden. Staven ligger pa skenorna och glider nedfor med farten v. Magnetfaltet B ar lodratt uppat."><line x1="30" y1="190" x2="330" y2="190" stroke="#1f2530" stroke-width="1.4"/><line x1="40" y1="190" x2="320" y2="59.4" stroke="#c87f3a" stroke-width="5" stroke-linecap="round"/><rect x="31" y="150" width="12" height="30" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.6"/><line x1="37" y1="180" x2="37" y2="188" stroke="#0f1620" stroke-width="1.6"/><text x="26" y="170" text-anchor="end" font-size="15" fill="#0f1620"><tspan font-style="italic">R</tspan></text><line x1="70" y1="166" x2="70" y2="22" stroke="#c0392b" stroke-width="1.5"/><polygon points="65.5,54 70,45 74.5,54" fill="#c0392b"/><line x1="215" y1="98.4" x2="215" y2="22" stroke="#c0392b" stroke-width="1.5"/><polygon points="210.5,54 215,45 219.5,54" fill="#c0392b"/><line x1="265" y1="75.1" x2="265" y2="22" stroke="#c0392b" stroke-width="1.5"/><polygon points="260.5,54 265,45 269.5,54" fill="#c0392b"/><text x="274" y="40" text-anchor="start" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><circle cx="161.6" cy="124.5" r="8" fill="#c9ced4" stroke="#5d646e" stroke-width="1.3"/><line x1="148.5" y1="115.2" x2="114.9" y2="130.8" stroke="#3f8f4a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="113,126.7 106.8,134.6 116.8,134.9" fill="#3f8f4a"/><text x="115.3" y="119.1" text-anchor="middle" font-size="15" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text><path d="M 84 190 A 44 44 0 0 0 79.9 171.4" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="96.6" y="182.4" text-anchor="middle" font-size="15" fill="#1f2530"><tspan font-style="italic">α</tspan></text></svg>`,
+            answer: { value: 0.94, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 0.94, unit: 'm/s', etikett: '$v =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Staven rör sig längs skenorna med farten *v*, men fältet är lodrätt och alltså inte vinkelrätt mot skenornas plan. Vi delar upp hastigheten i en vågrät och en lodrät komposant. Den lodräta komposanten är parallell med fältet och ger ingen inducerad spänning. Bara den vågräta komposanten, $v \\cdot \\cos\\alpha$, skär fältlinjerna:
+
+$$ e = l \\cdot v \\cdot \\cos\\alpha \\cdot B \\qquad (1) $$
+
+Strömmen i kretsen blir $I = \\dfrac{e}{R}$, och den går tvärs genom staven, som är vågrät. Den magnetiska kraften $F = B \\cdot I \\cdot l$ är vinkelrät mot både staven och det lodräta fältet, alltså **vågrät**. Enligt Lenz lag motverkar den rörelsen, så den är riktad vågrätt åt motsatt håll mot hastighetens vågräta komposant. Bara kraftens komposant längs skenorna, $F \\cdot \\cos\\alpha$, bromsar staven. Komposanten vinkelrätt mot skenorna trycker bara staven mot dem.
+
+Med (1) och Ohms lag blir den magnetiska kraften
+
+$$ F = B \\cdot \\frac{l \\cdot v \\cdot \\cos\\alpha \\cdot B}{R} \\cdot l = \\frac{B^2 \\cdot l^2 \\cdot v \\cdot \\cos\\alpha}{R} $$
+
+Längs skenorna verkar också tyngdkraftens komposant $m \\cdot g \\cdot \\sin\\alpha$ nedåt. Farten ökar tills de två komposanterna är lika stora, och därefter är farten konstant. Det är den största fart staven kan få:
+
+$$ \\frac{B^2 \\cdot l^2 \\cdot v \\cdot \\cos\\alpha}{R} \\cdot \\cos\\alpha = m \\cdot g \\cdot \\sin\\alpha \\quad\\Leftrightarrow\\quad v = \\frac{m \\cdot g \\cdot R \\cdot \\sin\\alpha}{B^2 \\cdot l^2 \\cdot \\cos^2\\alpha} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 40\\ \\mathrm{g} = 0{,}040\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{m/s^2} \\\\
+R = 0{,}15\\ \\mathrm{\\Omega} \\\\
+\\alpha = 25^\\circ \\\\
+B = 0{,}60\\ \\mathrm{T} \\\\
+l = 30\\ \\mathrm{cm} = 0{,}30\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{0{,}040 \\cdot 9{,}82 \\cdot 0{,}15 \\cdot \\sin 25^\\circ}{0{,}60^2 \\cdot 0{,}30^2 \\cdot \\cos^2 25^\\circ} = \\frac{0{,}024901}{0{,}026613} = 0{,}93565\\ \\mathrm{m/s} $$
+
+Rimlighetsbedömning: om fältet i stället hade varit vinkelrätt mot skenorna hade båda faktorerna $\\cos\\alpha$ försvunnit, och farten hade blivit $0{,}77\\ \\mathrm{m/s}$. Det lodräta fältet bromsar sämre, så farten ska bli större, och det stämmer.
+
+**Svar:** Den största farten är $0{,}94\\ \\mathrm{m/s}$.
+
+**b)** Vid den största farten är den inducerade spänningen enligt (1)
+
+$$ e = 0{,}30 \\cdot 0{,}93565 \\cdot \\cos 25^\\circ \\cdot 0{,}60 = 0{,}15264\\ \\mathrm{V} $$
+
+och strömmen $I = \\dfrac{e}{R} = \\dfrac{0{,}15264}{0{,}15} = 1{,}0176\\ \\mathrm{A}$. Effekten i resistansen är
+
+$$ P = e \\cdot I = 0{,}15264 \\cdot 1{,}0176 = 0{,}15532\\ \\mathrm{W} $$
+
+Stavens lodräta hastighetskomposant är $v \\cdot \\sin\\alpha$, så den sjunker så många meter per sekund. Den lägesenergi den förlorar per sekund är
+
+$$ m \\cdot g \\cdot v \\cdot \\sin\\alpha = 0{,}040 \\cdot 9{,}82 \\cdot 0{,}93565 \\cdot \\sin 25^\\circ = 0{,}15532\\ \\mathrm{W} $$
+
+Effekterna är lika stora. Farten är konstant, så rörelseenergin ändras inte, och all lägesenergi som staven förlorar blir värme i kretsen.
+
+**Svar:** Båda effekterna är $0{,}16\\ \\mathrm{W}$, så lägesenergin omvandlas helt till värme i kretsen.`,
+        },
+        {
+            level: 3,
+            question: `I en laboration dras en metallstav med olika konstanta farter längs två vågräta skenor i ett lodrätt magnetfält. Stavens längd mellan skenorna är $20\\ \\mathrm{cm}$, och kretsens resistans är $0{,}050\\ \\mathrm{\\Omega}$. Mellan staven och skenorna verkar en friktionskraft som inte beror på farten. En kraftgivare mäter den kraft *F* som krävs för att hålla farten *v* konstant:
+
+| $v$ (m/s) | 0,50 | 1,0 | 1,5 | 2,0 | 2,5 |
+|---|---|---|---|---|---|
+| $F$ (N) | 0,11 | 0,18 | 0,24 | 0,31 | 0,37 |
+
+a) Visa att *F* enligt teorin ska vara en linjär funktion av *v*, och förklara vad linjens lutning och dess skärning med *F*-axeln betyder.<br>b) Bestäm magnetfältets flödestäthet och friktionskraften ur mätvärdena.`,
+            answer: { value: 0.40, unit: 'T', tol: 0.04 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.40, unit: 'T', tol: 0.04, etikett: '$B =$' },
+                { del: 'b', value: 0.047, unit: 'N', tol: 0.012, etikett: '$F_f =$' },
+            ],
+            solution: `**a)** När staven rör sig med farten *v* induceras spänningen $e = l \\cdot v \\cdot B$, och Ohms lag ger strömmen $I = \\dfrac{e}{R}$. Den strömförande staven påverkas av den magnetiska kraften $F_\\text{m} = B \\cdot I \\cdot l$, som enligt Lenz lag är riktad mot rörelsen:
+
+$$ F_\\text{m} = B \\cdot \\frac{l \\cdot v \\cdot B}{R} \\cdot l = \\frac{B^2 \\cdot l^2}{R} \\cdot v $$
+
+Farten är konstant, så den resulterande kraften är noll. Dragkraften är då lika stor som friktionskraften och den magnetiska kraften tillsammans:
+
+$$ F = F_f + \\frac{B^2 \\cdot l^2}{R} \\cdot v \\qquad (1) $$
+
+Det är en rät linje i ett *F*–*v*-diagram. Lutningen $k = \\dfrac{B^2 \\cdot l^2}{R}$ visar hur mycket den magnetiska kraften ökar per m/s, och skärningen med *F*-axeln är friktionskraften $F_f$, den kraft som hade behövts om staven hade rört sig utan att det inducerades någon ström.
+
+**Svar:** Enligt (1) är *F* linjär i *v*. Lutningen är $\\dfrac{B^2 \\cdot l^2}{R}$, och skärningen med *F*-axeln är friktionskraften.
+
+**b)** Vi ritar mätvärdena i ett diagram. Punkterna ligger nära en rät linje, som vi anpassar till dem (till exempel med räknarens linjära regression):
+
+${makeDiagram({
+    xMin: 0, xMax: 3, yMin: 0, yMax: 0.5,
+    xTicks: [0, 0.5, 1, 1.5, 2, 2.5, 3],
+    yTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5],
+    paths: [
+        { points: [[0, 0.047], [3, 0.437]], color: '#2563c9', width: 2 },
+        { points: [[0.5, 0.11], [0.5, 0.11]], color: '#1f2530', width: 8 },
+        { points: [[1.0, 0.18], [1.0, 0.18]], color: '#1f2530', width: 8 },
+        { points: [[1.5, 0.24], [1.5, 0.24]], color: '#1f2530', width: 8 },
+        { points: [[2.0, 0.31], [2.0, 0.31]], color: '#1f2530', width: 8 },
+        { points: [[2.5, 0.37], [2.5, 0.37]], color: '#1f2530', width: 8 },
+    ],
+    xLabel: '<tspan font-style="italic">v</tspan> (m/s)',
+    yLabel: '<tspan font-style="italic">F</tspan> (N)'
+})}
+
+Linjen är $F = 0{,}047 + 0{,}13 \\cdot v$ (med *F* i N och *v* i m/s). Skärningen med *F*-axeln ger friktionskraften direkt, $F_f = 0{,}047\\ \\mathrm{N}$. Lutningen jämförs med (1):
+
+$$ \\frac{B^2 \\cdot l^2}{R} = k \\quad\\Leftrightarrow\\quad B = \\frac{\\sqrt{k \\cdot R}}{l} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 0{,}13\\ \\mathrm{N/(m/s)} \\\\
+R = 0{,}050\\ \\mathrm{\\Omega} \\\\
+l = 20\\ \\mathrm{cm} = 0{,}20\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{\\sqrt{0{,}13 \\cdot 0{,}050}}{0{,}20} = \\frac{0{,}080623}{0{,}20} = 0{,}40312\\ \\mathrm{T} $$
+
+Rimlighetsbedömning: flödestätheten är av samma storleksordning som hos en stor laborationsmagnet, och friktionskraften är liten jämfört med dragkraften vid de högre farterna.
+
+**Svar:** Flödestätheten är ungefär $0{,}40\\ \\mathrm{T}$ och friktionskraften ungefär $0{,}047\\ \\mathrm{N}$.`,
+        },
+        {
+            level: 3,
+            question: `En kvadratisk slinga av koppartråd med sidan $a = 10\\ \\mathrm{cm}$ och resistansen $0{,}020\\ \\mathrm{\\Omega}$ dras med den konstanta farten $2{,}0\\ \\mathrm{m/s}$ rakt igenom ett band där magnetfältet är $0{,}50\\ \\mathrm{T}$ och riktat in i planet, se figuren. Bandet är $d = 6{,}0\\ \\mathrm{cm}$ brett, alltså smalare än slingan. Utanför bandet finns inget magnetfält.<br>a) Under vilka delar av rörelsen går det en ström i slingan? Ange strömmens riktning, medurs eller moturs i figuren, under varje sådan del.<br>b) Hur stort arbete måste uträttas för att dra slingan genom hela bandet? Ange svaret i J.<br>c) Slingan dras i stället genom bandet med dubbelt så stor fart. Hur många gånger större blir arbetet?
+
+<svg viewBox="46 8 228 214" width="289" height="271" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadratisk slinga med sidan a ror sig at hoger med farten v mot ett lodratt band med bredden d dar magnetfaltet B ar riktat in i planet. Bandet ar smalare an slingan."><line x1="200" y1="40" x2="200" y2="215" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="260" y1="40" x2="260" y2="215" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="210.4" y1="50.4" x2="219.6" y2="59.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="219.6" y1="50.4" x2="210.4" y2="59.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="240.4" y1="50.4" x2="249.6" y2="59.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="249.6" y1="50.4" x2="240.4" y2="59.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="210.4" y1="80.4" x2="219.6" y2="89.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="219.6" y1="80.4" x2="210.4" y2="89.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="240.4" y1="80.4" x2="249.6" y2="89.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="249.6" y1="80.4" x2="240.4" y2="89.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="210.4" y1="110.4" x2="219.6" y2="119.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="219.6" y1="110.4" x2="210.4" y2="119.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="240.4" y1="110.4" x2="249.6" y2="119.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="249.6" y1="110.4" x2="240.4" y2="119.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="210.4" y1="140.4" x2="219.6" y2="149.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="219.6" y1="140.4" x2="210.4" y2="149.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="240.4" y1="140.4" x2="249.6" y2="149.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="249.6" y1="140.4" x2="240.4" y2="149.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="210.4" y1="170.4" x2="219.6" y2="179.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="219.6" y1="170.4" x2="210.4" y2="179.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="240.4" y1="170.4" x2="249.6" y2="179.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="249.6" y1="170.4" x2="240.4" y2="179.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="210.4" y1="200.4" x2="219.6" y2="209.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="219.6" y1="200.4" x2="210.4" y2="209.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="240.4" y1="200.4" x2="249.6" y2="209.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><line x1="249.6" y1="200.4" x2="240.4" y2="209.6" stroke="#c0392b" stroke-width="1.7" stroke-linecap="round"/><text x="230" y="135" text-anchor="middle" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><rect x="60" y="78" width="100" height="100" fill="none" stroke="#8a5a28" stroke-width="7"/><rect x="60" y="78" width="100" height="100" fill="none" stroke="#c87f3a" stroke-width="4"/><line x1="164" y1="128" x2="185" y2="128" stroke="#3f8f4a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="185,132.5 194,128 185,123.5" fill="#3f8f4a"/><text x="177" y="118" text-anchor="middle" font-size="15" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text><line x1="60" y1="186" x2="60" y2="200" stroke="#1f2530" stroke-width="1" stroke-dasharray="3 3"/><line x1="160" y1="186" x2="160" y2="200" stroke="#1f2530" stroke-width="1" stroke-dasharray="3 3"/><line x1="68" y1="196" x2="152" y2="196" stroke="#1f2530" stroke-width="1.2"/><polygon points="68,192 60,196 68,200" fill="#1f2530"/><polygon points="152,200 160,196 152,192" fill="#1f2530"/><text x="110" y="214" text-anchor="middle" font-size="15" fill="#1f2530"><tspan font-style="italic">a</tspan></text><line x1="208" y1="30" x2="252" y2="30" stroke="#1f2530" stroke-width="1.2"/><polygon points="208,26 200,30 208,34" fill="#1f2530"/><polygon points="252,34 260,30 252,26" fill="#1f2530"/><text x="230" y="22" text-anchor="middle" font-size="15" fill="#1f2530"><tspan font-style="italic">d</tspan></text></svg>`,
+            answer: { value: 0.030, unit: 'J' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.030, unit: 'J', etikett: '$W =$' },
+                { del: 'c', value: 2, unit: 'gånger', etikett: 'arbetet' },
+            ],
+            solution: `Vi mäter slingans läge med hur långt dess högra kant har kommit in i bandet.
+
+**a)** Det induceras en ström bara när flödet genom slingan ändras, alltså när en av de lodräta sidorna rör sig i fältet.
+
+- **Högra sidan i bandet** (de första $6{,}0\\ \\mathrm{cm}$): allt större del av bandet hamnar inne i slingan, och fältet in i planet genom slingan ökar. Enligt Lenz lag motverkar strömmen ökningen och skapar ett fält ut ur planet inne i slingan. Med tumregeln för en slinga (tummen ut ur planet) går strömmen **moturs**.
+- **Mellanläget** (de följande $4{,}0\\ \\mathrm{cm}$): högra sidan har lämnat bandet, men vänstra sidan har inte nått det. Hela bandet ligger inne i slingan, och flödet är konstant. Ingen ström induceras.
+- **Vänstra sidan i bandet** (de sista $6{,}0\\ \\mathrm{cm}$): fältet in i planet genom slingan minskar. Strömmen motverkar minskningen och skapar ett fält in i planet, och den går **medurs**.
+
+**Svar:** Moturs medan den högra sidan passerar bandet, ingen ström däremellan och medurs medan den vänstra sidan passerar bandet.
+
+**b)** Medan en sida är i bandet induceras spänningen
+
+$$ e = a \\cdot v \\cdot B = 0{,}10 \\cdot 2{,}0 \\cdot 0{,}50 = 0{,}10\\ \\mathrm{V} $$
+
+och strömmen blir
+
+$$ I = \\frac{e}{R} = \\frac{0{,}10}{0{,}020} = 5{,}0\\ \\mathrm{A} $$
+
+Sidan i bandet påverkas av den magnetiska kraften
+
+$$ F = B \\cdot I \\cdot a = 0{,}50 \\cdot 5{,}0 \\cdot 0{,}10 = 0{,}25\\ \\mathrm{N} $$
+
+som enligt Lenz lag är riktad mot rörelsen. Farten är konstant, så dragkraften är lika stor. Krafterna på slingans vågräta sidor tar ut varandra, och i mellanläget går ingen ström och behövs ingen kraft. Dragkraften verkar alltså bara längs två sträckor på vardera $d = 0{,}060\\ \\mathrm{m}$:
+
+$$ W = F \\cdot 2d = 0{,}25 \\cdot 2 \\cdot 0{,}060 = 0{,}030\\ \\mathrm{J} $$
+
+Kontroll med värmen: effekten i slingan är $e \\cdot I = 0{,}10 \\cdot 5{,}0 = 0{,}50\\ \\mathrm{W}$ under tiden $\\dfrac{2d}{v} = \\dfrac{0{,}12}{2{,}0} = 0{,}060\\ \\mathrm{s}$, vilket ger $0{,}50 \\cdot 0{,}060 = 0{,}030\\ \\mathrm{J}$. Allt arbete blir värme i slingan.
+
+**Svar:** Arbetet är $0{,}030\\ \\mathrm{J}$.
+
+**c)** Med $e = a \\cdot v \\cdot B$, $I = \\dfrac{e}{R}$ och $F = B \\cdot I \\cdot a$ blir kraften
+
+$$ F = \\frac{B^2 \\cdot a^2 \\cdot v}{R} $$
+
+Kraften är proportionell mot farten och blir dubbelt så stor. Sträckan $2d$ som kraften verkar längs är densamma, så arbetet $W = F \\cdot 2d$ blir också dubbelt så stort, $0{,}060\\ \\mathrm{J}$.
+
+Det stämmer med energin: effekten $\\dfrac{e^2}{R}$ blir fyra gånger större, men tiden i bandet halveras.
+
+**Svar:** Arbetet blir 2 gånger större.`,
         },
     ],
 
@@ -75989,45 +80516,45 @@ $$ e = 0\\ \\mathrm{V} $$
 
 **Svar:** (a) $-5{,}0\\ \\mathrm{mV}$, (b) $0\\ \\mathrm{V}$.
 
-**Generell slutsats:** Bara *ändringar* av flödet inducerar spänning — ett konstant flöde inducerar *ingenting*, oavsett hur stort det är. Detta är en grundläggande och ofta missförstådd princip i induktionsläran.`,
+**Generell slutsats:** Bara *ändringar* av flödet inducerar spänning. Ett konstant flöde inducerar *ingenting*, oavsett hur stort det är. Detta är en grundläggande och ofta missförstådd princip i induktionsläran.`,
         },
         {
             level: 2,
             question: `En cirkulär spole med $150$ varv och radien $5{,}0\\ \\mathrm{cm}$ befinner sig i ett magnetfält som ändrar sig från $0{,}40\\ \\mathrm{T}$ till $0$ på $0{,}30\\ \\mathrm{s}$ (linjärt). Spolen är vinkelrätt mot fältet. Bestäm den inducerade spänningens storlek.`,
             answer: { value: 1.57, unit: 'V' },
-            solution: `**Steg 1 — arean av spolen.**
+            solution: `**Steg 1: arean av spolen.**
 
 $$ A = \\pi r^2 = \\pi \\cdot 0{,}050^2 = 7{,}854\\cdot 10^{-3}\\ \\mathrm{m^2} $$
 
-**Steg 2 — flödesändring per varv.**
+**Steg 2: flödesändring per varv.**
 
 $$ |\\Delta\\Phi| = |B_2 - B_1|\\cdot A = 0{,}40 \\cdot 7{,}854\\cdot 10^{-3} = 3{,}142\\cdot 10^{-3}\\ \\mathrm{Wb} $$
 
-**Steg 3 — inducerad spänning i spolen.**
+**Steg 3: inducerad spänning i spolen.**
 
 $$ |e| = N\\cdot\\frac{|\\Delta\\Phi|}{\\Delta t} = 150 \\cdot \\frac{3{,}142\\cdot 10^{-3}}{0{,}30} \\approx 1{,}57\\ \\mathrm{V} $$
 
 **Svar:** Den inducerade spänningen är ungefär $1{,}6\\ \\mathrm{V}$.
 
-**Generell slutsats:** I en spole multipliceras den inducerade spänningen med antalet varv $N$ — det är hela poängen med spolar i induktiva tillämpningar (t.ex. transformatorer och generatorer).`,
+**Generell slutsats:** I en spole multipliceras den inducerade spänningen med antalet varv $N$. Det är hela poängen med spolar i induktiva tillämpningar (t.ex. transformatorer och generatorer).`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En kvadratisk slinga med sidan $0{,}10\\ \\mathrm{m}$ dras med konstant hastighet $v = 2{,}0\\ \\mathrm{m/s}$ ut ur ett magnetfält $B = 0{,}50\\ \\mathrm{T}$ (in i pappret). Slingan har resistansen $R = 0{,}20\\ \\mathrm{\\Omega}$. Beräkna **effekten** som omvandlas i slingan medan den fortfarande delvis är i fältet.`,
             answer: { value: 0.050, unit: 'W' },
             solution: `**Insikten är att tre principer kombineras: induktion ($e = lvB$), Ohms lag ($I = e/R$), och effekt ($P = U\\cdot I$).**
 
-**Steg 1 — inducerad spänning.** Endast den kant av slingan som korsar fältgränsen bidrar — den andra kanten (utanför fältet) ger ingen ems. Denna kant har längden $l = 0{,}10\\ \\mathrm{m}$:
+**Steg 1: inducerad spänning.** Endast den kant av slingan som korsar fältgränsen bidrar. Den andra kanten (utanför fältet) ger ingen ems. Denna kant har längden $l = 0{,}10\\ \\mathrm{m}$:
 
 $$ e = l\\cdot v\\cdot B = 0{,}10 \\cdot 2{,}0 \\cdot 0{,}50 = 0{,}10\\ \\mathrm{V} $$
 
-**Steg 2 — inducerad ström.**
+**Steg 2: inducerad ström.**
 
 $$ I = \\frac{e}{R} = \\frac{0{,}10}{0{,}20} = 0{,}50\\ \\mathrm{A} $$
 
-**Steg 3 — effekt.**
+**Steg 3: effekt.**
 
 $$ P = e\\cdot I = 0{,}10 \\cdot 0{,}50 = 0{,}050\\ \\mathrm{W} = 50\\ \\mathrm{mW} $$
 
@@ -76035,7 +80562,611 @@ $$ P = e\\cdot I = 0{,}10 \\cdot 0{,}50 = 0{,}050\\ \\mathrm{W} = 50\\ \\mathrm{
 
 **Svar:** Effekten är $50\\ \\mathrm{mW}$.
 
-**Generell slutsats:** Denna effekt motsvarar precis den **mekaniska effekt** som krävs för att dra slingan ut ur fältet — energiprincipen i praktiken: mekanisk energi → elektrisk → värme i motståndet. Insikten "bara en kant ger ems" är subtil; en slinga *helt inom* fältet ger noll ems eftersom de motsatta kanternas bidrag tar ut varandra.`,
+**Generell slutsats:** Denna effekt motsvarar precis den **mekaniska effekt** som krävs för att dra slingan ut ur fältet, alltså energiprincipen i praktiken: mekanisk energi → elektrisk → värme i motståndet. Insikten "bara en kant ger ems" är subtil; en slinga *helt inom* fältet ger noll ems eftersom de motsatta kanternas bidrag tar ut varandra.`,
+        },
+        {
+            level: 1,
+            question: `En rektangulär trådslinga är $12\\ \\mathrm{cm}$ lång och $8{,}0\\ \\mathrm{cm}$ bred. Den ligger med sitt plan vinkelrätt mot ett homogent magnetfält med flödestätheten $B = 45\\ \\mathrm{mT}$. Beräkna det magnetiska flödet genom slingan. Ange svaret i mWb.`,
+            answer: { value: 0.43, unit: 'mWb', tol: 0.02 },
+            solution: `Slingans plan är vinkelrätt mot fältlinjerna, så hela arean räknas som $A_\\perp$:
+
+$$ \\Phi = B \\cdot A_\\perp $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 45\\ \\mathrm{mT} = 0{,}045\\ \\mathrm{T} \\\\
+A_\\perp = 0{,}12 \\cdot 0{,}080\\ \\mathrm{m^2} = 0{,}0096\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+$$ \\Phi = 0{,}045 \\cdot 0{,}0096 = 4{,}32 \\cdot 10^{-4}\\ \\mathrm{Wb} $$
+
+Det är $0{,}432\\ \\mathrm{mWb}$, och med två värdesiffror blir det $0{,}43\\ \\mathrm{mWb}$.
+
+**Svar:** Flödet är $0{,}43\\ \\mathrm{mWb}$.`,
+        },
+        {
+            level: 1,
+            question: `En plan trådslinga ligger i ett homogent magnetfält med sitt plan vinkelrätt mot fältlinjerna. I vilket av fallen induceras en spänning i slingan?`,
+            choices: [
+                'Slingan ligger stilla och fältet är konstant.',
+                'Slingan flyttas i sidled utan att lämna det homogena fältet.',
+                'Slingan snurras i sitt eget plan, kring en axel parallell med fältlinjerna.',
+                'Fältets flödestäthet minskar medan slingan ligger stilla.',
+            ],
+            correct: 3,
+            solution: `Enligt induktionslagen, $e = -\\dfrac{\\Delta \\Phi}{\\Delta t}$, induceras en spänning bara när flödet $\\Phi = B \\cdot A_\\perp$ genom slingan ändras.
+
+- Stilla slinga i konstant fält: varken $B$ eller $A_\\perp$ ändras.
+- Förflyttning i sidled inom det homogena fältet: $B$ är lika stort överallt och arean vinkelrät mot fältet är densamma, så flödet ändras inte.
+- Snurr i det egna planet: slingan täcker hela tiden lika stor area vinkelrätt mot fältlinjerna, så flödet ändras inte.
+- Minskande flödestäthet: $B$ minskar, så flödet minskar. Då induceras en spänning.
+
+**Svar:** När fältets flödestäthet minskar medan slingan ligger stilla.`,
+        },
+        {
+            level: 1,
+            question: `Det magnetiska flödet genom en spole med $500$ varv minskar likformigt från $2{,}4\\ \\mathrm{mWb}$ till $0{,}60\\ \\mathrm{mWb}$ på $45\\ \\mathrm{ms}$. Bestäm den inducerade spänningen med tecken enligt induktionslagen. Ange svaret i V.`,
+            answer: { value: 20, unit: 'V', tol: 0.02 },
+            solution: `Induktionslagen för en spole vid likformig förändring av flödet:
+
+$$ e = -N \\cdot \\frac{\\Delta \\Phi}{\\Delta t} $$
+
+$$
+\\left[ \\begin{array}{l}
+N = 500 \\\\
+\\Delta \\Phi = (0{,}60 - 2{,}4)\\ \\mathrm{mWb} = -1{,}8 \\cdot 10^{-3}\\ \\mathrm{Wb} \\\\
+\\Delta t = 45\\ \\mathrm{ms} = 0{,}045\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ e = -500 \\cdot \\frac{-1{,}8 \\cdot 10^{-3}}{0{,}045} = 20\\ \\mathrm{V} $$
+
+Flödet minskar, så $\\Delta \\Phi$ är negativ och spänningen blir positiv.
+
+**Svar:** Den inducerade spänningen är $20\\ \\mathrm{V}$.`,
+        },
+        {
+            level: 1,
+            question: `Flödestätheten genom en slinga fördubblas samtidigt som slingans area vinkelrätt mot fältet halveras. Hur ändras det magnetiska flödet genom slingan?`,
+            choices: [
+                'Det fördubblas.',
+                'Det är oförändrat.',
+                'Det halveras.',
+                'Det blir fyra gånger så stort.',
+            ],
+            correct: 1,
+            solution: `Det magnetiska flödet är
+
+$$ \\Phi = B \\cdot A_\\perp $$
+
+Med flödestätheten $2B$ och arean $\\dfrac{A_\\perp}{2}$ blir det nya flödet
+
+$$ \\Phi_\\text{ny} = 2B \\cdot \\frac{A_\\perp}{2} = B \\cdot A_\\perp = \\Phi $$
+
+Flödestätheten säger hur tätt flödeslinjerna ligger. Linjerna ligger dubbelt så tätt, men arean som de ska passera är bara hälften så stor, så lika många linjer passerar slingan som förut.
+
+**Svar:** Flödet är oförändrat.`,
+        },
+        {
+            level: 2,
+            question: `Det magnetiska flödet genom en spole med $200$ varv varierar enligt diagrammet. Bestäm den inducerade spänningen, med tecken enligt induktionslagen, vid tidpunkterna<br>a) $t = 1{,}0\\ \\mathrm{s}$&emsp;&emsp;b) $t = 2{,}5\\ \\mathrm{s}$&emsp;&emsp;c) $t = 3{,}5\\ \\mathrm{s}$
+
+${(() => {
+    const pts = [[0, 0], [2, 4], [3, 4], [4, -2], [5, -2]];
+    return makeDiagram({
+        xMin: 0, xMax: 5, yMin: -3, yMax: 5,
+        xTicks: [0, 1, 2, 3, 4, 5],
+        yTicks: [-3, -2, -1, 0, 1, 2, 3, 4, 5],
+        paths: [{ points: pts, color: '#2563c9', width: 2.5 }],
+        xLabel: '<tspan font-style="italic">t</tspan> (s)',
+        yLabel: '<tspan font-style="italic">Φ</tspan> (mWb)'
+    });
+})()}`,
+            answer: { value: 1.2, unit: 'V' },
+            delsvar: [
+                { del: 'a', value: -0.40, unit: 'V', tol: 0.03 },
+                { del: 'b', value: 0, unit: 'V' },
+                { del: 'c', value: 1.2, unit: 'V', tol: 0.03 },
+            ],
+            solution: `Den inducerade spänningen ges av induktionslagen för en spole:
+
+$$ e = -N \\cdot \\frac{\\Delta \\Phi}{\\Delta t} $$
+
+Grafen består av raka delar, så på varje del är $\\dfrac{\\Delta \\Phi}{\\Delta t}$ lika med grafens lutning.
+
+**a)** Mellan $t = 0$ och $t = 2{,}0\\ \\mathrm{s}$ ökar flödet från $0$ till $4{,}0\\ \\mathrm{mWb}$.
+
+$$
+\\left[ \\begin{array}{l}
+N = 200 \\\\
+\\Delta \\Phi = (4{,}0 - 0)\\ \\mathrm{mWb} = 4{,}0 \\cdot 10^{-3}\\ \\mathrm{Wb} \\\\
+\\Delta t = 2{,}0\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ e = -200 \\cdot \\frac{4{,}0 \\cdot 10^{-3}}{2{,}0} = -0{,}40\\ \\mathrm{V} $$
+
+**Svar:** $-0{,}40\\ \\mathrm{V}$
+
+**b)** Mellan $t = 2{,}0\\ \\mathrm{s}$ och $t = 3{,}0\\ \\mathrm{s}$ är flödet konstant, så $\\Delta \\Phi = 0$ och ingen spänning induceras.
+
+**Svar:** $0\\ \\mathrm{V}$
+
+**c)** Mellan $t = 3{,}0\\ \\mathrm{s}$ och $t = 4{,}0\\ \\mathrm{s}$ minskar flödet från $4{,}0\\ \\mathrm{mWb}$ till $-2{,}0\\ \\mathrm{mWb}$. Det negativa flödet betyder att fältlinjerna går genom spolen åt andra hållet.
+
+$$
+\\left[ \\begin{array}{l}
+\\Delta \\Phi = (-2{,}0 - 4{,}0)\\ \\mathrm{mWb} = -6{,}0 \\cdot 10^{-3}\\ \\mathrm{Wb} \\\\
+\\Delta t = 1{,}0\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ e = -200 \\cdot \\frac{-6{,}0 \\cdot 10^{-3}}{1{,}0} = 1{,}2\\ \\mathrm{V} $$
+
+Vid $t = 3{,}5\\ \\mathrm{s}$ är flödet bara $1{,}0\\ \\mathrm{mWb}$, men det är ändringen som avgör, och den är som störst här.
+
+**Svar:** $1{,}2\\ \\mathrm{V}$`,
+        },
+        {
+            level: 2,
+            question: `En kvadratisk spole med $40$ varv och sidan $15\\ \\mathrm{cm}$ ligger med sitt plan vinkelrätt mot ett homogent magnetfält med $B = 0{,}25\\ \\mathrm{T}$. Spolen vrids en kvarts varv på $0{,}050\\ \\mathrm{s}$, så att dess plan blir parallellt med fältlinjerna. Bestäm medelvärdet av den inducerade spänningens storlek under vridningen. Ange svaret i V.`,
+            answer: { value: 4.5, unit: 'V', tol: 0.02 },
+            solution: `**Flödet före och efter.** Från början är hela arean vinkelrät mot fältlinjerna:
+
+$$ \\Phi_1 = B \\cdot A_\\perp = 0{,}25 \\cdot 0{,}15^2 = 5{,}625 \\cdot 10^{-3}\\ \\mathrm{Wb} $$
+
+När spolens plan är parallellt med fältlinjerna passerar inga linjer genom den. Arean vinkelrät mot fältet är då noll, så $\\Phi_2 = 0$.
+
+**Medelspänningen.** Induktionslagen för en spole ger medelvärdet:
+
+$$ e = -N \\cdot \\frac{\\Delta \\Phi}{\\Delta t} $$
+
+$$
+\\left[ \\begin{array}{l}
+N = 40 \\\\
+\\Delta \\Phi = (0 - 5{,}625 \\cdot 10^{-3})\\ \\mathrm{Wb} = -5{,}625 \\cdot 10^{-3}\\ \\mathrm{Wb} \\\\
+\\Delta t = 0{,}050\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ e = -40 \\cdot \\frac{-5{,}625 \\cdot 10^{-3}}{0{,}050} = 4{,}5\\ \\mathrm{V} $$
+
+**Svar:** Medelspänningen är $4{,}5\\ \\mathrm{V}$.`,
+        },
+        {
+            level: 2,
+            question: `En ring av ledande, töjbart material ligger i ett homogent magnetfält med $B = 0{,}60\\ \\mathrm{T}$, med ringens plan vinkelrätt mot fältlinjerna. Ringen dras ut likformigt så att radien ökar från $4{,}0\\ \\mathrm{cm}$ till $6{,}0\\ \\mathrm{cm}$ på $0{,}20\\ \\mathrm{s}$. Fältet är konstant hela tiden. Hur stor är den inducerade spänningen i ringen? Ange svaret i mV.`,
+            answer: { value: 19, unit: 'mV', tol: 0.03 },
+            solution: `Fältet är konstant, men flödet ändras ändå eftersom arean vinkelrätt mot fältet växer.
+
+**Arean före och efter.**
+
+$$ A_1 = \\pi \\cdot 0{,}040^2 = 5{,}027 \\cdot 10^{-3}\\ \\mathrm{m^2} $$
+
+$$ A_2 = \\pi \\cdot 0{,}060^2 = 1{,}131 \\cdot 10^{-2}\\ \\mathrm{m^2} $$
+
+**Flödesändringen.** Eftersom $\\Phi = B \\cdot A_\\perp$ och $B$ är konstant blir
+
+$$ \\Delta \\Phi = B \\cdot (A_2 - A_1) = 0{,}60 \\cdot \\pi \\cdot (0{,}060^2 - 0{,}040^2) = 3{,}770 \\cdot 10^{-3}\\ \\mathrm{Wb} $$
+
+**Spänningen.** Induktionslagen med beloppet:
+
+$$ |e| = \\frac{\\Delta \\Phi}{\\Delta t} = \\frac{3{,}770 \\cdot 10^{-3}}{0{,}20} = 0{,}01885\\ \\mathrm{V} $$
+
+Det är $18{,}85\\ \\mathrm{mV}$, och med två värdesiffror $19\\ \\mathrm{mV}$.
+
+**Svar:** Den inducerade spänningen är $19\\ \\mathrm{mV}$.`,
+        },
+        {
+            level: 2,
+            question: `En spole med $250$ varv och tvärsnittsarean $12\\ \\mathrm{cm^2}$ står med sin axel längs fältlinjerna i en elektromagnet. Spolens ändar är kopplade till ett motstånd, och hela kretsen har resistansen $5{,}0\\ \\mathrm{\\Omega}$. Elektromagnetens flödestäthet ökar likformigt från $0{,}10\\ \\mathrm{T}$ till $0{,}50\\ \\mathrm{T}$ på $80\\ \\mathrm{ms}$.<br>a) Hur stor är den inducerade spänningen?&emsp;&emsp;b) Hur stor blir strömmen i kretsen?`,
+            answer: { value: 0.30, unit: 'A' },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: 'V', tol: 0.02, ignoreSign: true },
+                { del: 'b', value: 0.30, unit: 'A', tol: 0.02 },
+            ],
+            solution: `**a)** Spolens axel är parallell med fältlinjerna, så spolens tvärsnitt är vinkelrätt mot dem och $A_\\perp$ är hela tvärsnittsarean. Arean är konstant och $B$ ändras, så
+
+$$ \\Delta \\Phi = \\Delta B \\cdot A_\\perp $$
+
+$$
+\\left[ \\begin{array}{l}
+N = 250 \\\\
+\\Delta B = (0{,}50 - 0{,}10)\\ \\mathrm{T} = 0{,}40\\ \\mathrm{T} \\\\
+A_\\perp = 12\\ \\mathrm{cm^2} = 12 \\cdot 10^{-4}\\ \\mathrm{m^2} \\\\
+\\Delta t = 80\\ \\mathrm{ms} = 0{,}080\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ \\Delta \\Phi = 0{,}40 \\cdot 12 \\cdot 10^{-4} = 4{,}8 \\cdot 10^{-4}\\ \\mathrm{Wb} $$
+
+Induktionslagen för en spole, med beloppet:
+
+$$ |e| = N \\cdot \\frac{\\Delta \\Phi}{\\Delta t} = 250 \\cdot \\frac{4{,}8 \\cdot 10^{-4}}{0{,}080} = 1{,}5\\ \\mathrm{V} $$
+
+**Svar:** Den inducerade spänningen är $1{,}5\\ \\mathrm{V}$.
+
+**b)** Den inducerade spänningen driver strömmen genom kretsens resistans. Ohms lag:
+
+$$ I = \\frac{e}{R} = \\frac{1{,}5}{5{,}0} = 0{,}30\\ \\mathrm{A} $$
+
+**Svar:** Strömmen blir $0{,}30\\ \\mathrm{A}$.`,
+        },
+        {
+            level: 2,
+            question: `En kvadratisk trådslinga med sidan $20\\ \\mathrm{cm}$ hålls snett i ett lodrätt, homogent magnetfält med $B = 0{,}50\\ \\mathrm{T}$. Figuren visar slingan från sidan: slingans plan bildar vinkeln $\\alpha = 35^\\circ$ med horisontalplanet. Bestäm det magnetiska flödet genom slingan. Ange svaret i mWb.
+
+<svg viewBox="40 14 260 182" width="330" height="231" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Sidovy. Lodrata roda fältlinjer med flodestatheten B riktade nedat. En tradslinga sedd fran kanten som ett snett blatt streck som bildar vinkeln alfa med en streckad vagrat linje."><line x1="60" y1="20" x2="60" y2="190" stroke="#c0392b" stroke-width="1.6"/><line x1="100" y1="20" x2="100" y2="190" stroke="#c0392b" stroke-width="1.6"/><line x1="140" y1="20" x2="140" y2="190" stroke="#c0392b" stroke-width="1.6"/><line x1="180" y1="20" x2="180" y2="190" stroke="#c0392b" stroke-width="1.6"/><line x1="220" y1="20" x2="220" y2="190" stroke="#c0392b" stroke-width="1.6"/><line x1="260" y1="20" x2="260" y2="190" stroke="#c0392b" stroke-width="1.6"/><polygon points="55.8,36 60,45 64.2,36" fill="#c0392b"/><polygon points="95.8,36 100,45 104.2,36" fill="#c0392b"/><polygon points="135.8,36 140,45 144.2,36" fill="#c0392b"/><polygon points="175.8,36 180,45 184.2,36" fill="#c0392b"/><polygon points="215.8,36 220,45 224.2,36" fill="#c0392b"/><polygon points="255.8,36 260,45 264.2,36" fill="#c0392b"/><text x="270" y="44" text-anchor="start" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="80" y1="160" x2="236" y2="160" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="80" y1="160" x2="202.9" y2="73.9" stroke="#2563c9" stroke-width="5" stroke-linecap="round"/><path d="M 114,160 A 34,34 0 0 0 107.85,140.50" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="126" y="153" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">α</tspan></text></svg>`,
+            answer: { value: 16, unit: 'mWb', tol: 0.03 },
+            solution: `Flödet beror bara på den del av arean som är vinkelrät mot fältlinjerna, $\\Phi = B \\cdot A_\\perp$. Fältet är lodrätt, så $A_\\perp$ är slingans ”skugga” på horisontalplanet om man belyser den rakt uppifrån.
+
+**Arean vinkelrätt mot fältet.** Slingans ena sida ligger vågrätt och påverkas inte av lutningen. Den andra sidan, som lutar vinkeln $\\alpha$ mot horisontalplanet, har den vågräta utsträckningen $0{,}20 \\cdot \\cos 35^\\circ$ (närliggande katet i en rätvinklig triangel med hypotenusan $0{,}20\\ \\mathrm{m}$):
+
+$$ A_\\perp = 0{,}20 \\cdot 0{,}20 \\cdot \\cos 35^\\circ = 0{,}03277\\ \\mathrm{m^2} $$
+
+**Flödet.**
+
+$$ \\Phi = B \\cdot A_\\perp = 0{,}50 \\cdot 0{,}03277 = 0{,}01638\\ \\mathrm{Wb} $$
+
+Det är $16{,}38\\ \\mathrm{mWb}$, och med två värdesiffror $16\\ \\mathrm{mWb}$. Rimligt: flödet är något mindre än de $20\\ \\mathrm{mWb}$ slingan hade gett om den legat vågrätt.
+
+**Svar:** Flödet är $16\\ \\mathrm{mWb}$.`,
+        },
+        {
+            level: 3,
+            question: `En magnet förs in i en spole med $100$ varv och dras sedan ut igen. Under tiden $0 \\leq t \\leq 3{,}0\\ \\mathrm{s}$ beskrivs flödet genom spolen av<br>$\\Phi(t) = 6{,}0\\, t^2 - 2{,}0\\, t^3$<br>där $\\Phi$ är i mWb och $t$ i sekunder.<br>a) Vid vilken tidpunkt under intervallet är den inducerade spänningen störst till beloppet, och hur stor är den då?<br>b) Vid vilken tidpunkt efter $t = 0$ är den inducerade spänningen noll? Vad gäller för flödet just då?`,
+            answer: { value: 1.8, unit: 'V' },
+            delsvar: [
+                { del: 'a', value: 3.0, unit: 's', etikett: 'tidpunkten', tol: 0.02 },
+                { del: 'a', value: 1.8, unit: 'V', etikett: 'spänningens belopp', tol: 0.03, ignoreSign: true },
+                { del: 'b', value: 2.0, unit: 's', etikett: 'tidpunkten', tol: 0.02 },
+            ],
+            solution: `Momentanspänningen i en spole ges av
+
+$$ e = -N \\cdot \\Phi'(t) $$
+
+Vi deriverar flödet (i mWb/s):
+
+$$ \\Phi'(t) = 12{,}0\\, t - 6{,}0\\, t^2 $$
+
+**a)** Spänningens belopp är proportionellt mot $|\\Phi'(t)|$. Vi letar efter det största beloppet av $\\Phi'(t)$ på intervallet och måste undersöka både punkter där $\\Phi'$ har en extrempunkt och intervallets ändpunkter.
+
+Extrempunkt för $\\Phi'(t)$: derivatan av $\\Phi'(t)$ är $12{,}0 - 12{,}0\\, t$, som är noll då $t = 1{,}0\\ \\mathrm{s}$.
+
+$$ \\Phi'(1{,}0) = 12{,}0 \\cdot 1{,}0 - 6{,}0 \\cdot 1{,}0^2 = 6{,}0\\ \\mathrm{mWb/s} $$
+
+Ändpunkterna:
+
+$$ \\Phi'(0) = 0 $$
+
+$$ \\Phi'(3{,}0) = 12{,}0 \\cdot 3{,}0 - 6{,}0 \\cdot 3{,}0^2 = -18\\ \\mathrm{mWb/s} $$
+
+Beloppet är alltså störst i slutet av intervallet, när magneten dras ut som snabbast, och inte i extrempunkten vid $t = 1{,}0\\ \\mathrm{s}$.
+
+$$ e = -100 \\cdot (-18 \\cdot 10^{-3}) = 1{,}8\\ \\mathrm{V} $$
+
+Jämför med $t = 1{,}0\\ \\mathrm{s}$: där är $e = -100 \\cdot 6{,}0 \\cdot 10^{-3} = -0{,}60\\ \\mathrm{V}$, som har mindre belopp.
+
+**Svar:** Vid $t = 3{,}0\\ \\mathrm{s}$, då beloppet är $1{,}8\\ \\mathrm{V}$.
+
+**b)** Spänningen är noll när $\\Phi'(t) = 0$:
+
+$$ 12{,}0\\, t - 6{,}0\\, t^2 = 0 \\quad\\Leftrightarrow\\quad 6{,}0\\, t \\cdot (2{,}0 - t) = 0 $$
+
+Lösningarna är $t = 0$ och $t = 2{,}0\\ \\mathrm{s}$. Vid $t = 2{,}0\\ \\mathrm{s}$ byter $\\Phi'$ tecken från positivt till negativt, så flödet har sitt största värde där:
+
+$$ \\Phi(2{,}0) = 6{,}0 \\cdot 2{,}0^2 - 2{,}0 \\cdot 2{,}0^3 = 8{,}0\\ \\mathrm{mWb} $$
+
+Att spänningen är noll betyder alltså inte att flödet är noll. Flödet är tvärtom som störst, men det ändras inte just i det ögonblicket.
+
+**Svar:** Vid $t = 2{,}0\\ \\mathrm{s}$. Flödet har då sitt största värde, $8{,}0\\ \\mathrm{mWb}$.`,
+        },
+        {
+            level: 3,
+            question: `En sökspole används för att mäta flödestätheten nära en magnet. Spolen har $N$ varv och arean $A$, och den är kopplad till en mätare som registrerar den totala laddningen $Q$ som passerar under en mätning. Hela kretsen har resistansen $R$. Spolen hålls först med sitt plan vinkelrätt mot fältet $B$ och vänds sedan snabbt ett halvt varv.<br>a) Visa att $Q = \\dfrac{2 N \\cdot B \\cdot A}{R}$, oberoende av hur snabbt och hur jämnt spolen vänds.<br>b) I en mätning är $N = 400$, $A = 2{,}0\\ \\mathrm{cm^2}$, $R = 25\\ \\mathrm{\\Omega}$ och $Q = 48\\ \\mathrm{\\mu C}$. Bestäm flödestätheten. Ange svaret i mT.`,
+            answer: { value: 7.5, unit: 'mT' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 7.5, unit: 'mT', tol: 0.02 },
+            ],
+            solution: `**a)** Före vändningen går fältlinjerna genom spolen åt ena hållet, $\\Phi_1 = B \\cdot A$. Efter ett halvt varv ligger spolen åter vinkelrätt mot fältet, men linjerna går genom den åt motsatt håll sett från spolen: $\\Phi_2 = -B \\cdot A$. Flödesändringens belopp är därför
+
+$$ |\\Delta \\Phi| = |\\Phi_2 - \\Phi_1| = 2 B \\cdot A \\qquad (1) $$
+
+Dela upp vändningen i korta tidsintervall $\\Delta t$, så korta att flödet ändras likformigt under vart och ett. Under ett sådant intervall ändras flödet med $\\Delta \\Phi_i$, och induktionslagen för en spole ger spänningens belopp $e_i = N \\cdot \\dfrac{|\\Delta \\Phi_i|}{\\Delta t}$. Strömmen ges av Ohms lag, och laddningen är ström gånger tid:
+
+$$ \\Delta Q_i = I_i \\cdot \\Delta t = \\frac{e_i}{R} \\cdot \\Delta t = \\frac{N \\cdot |\\Delta \\Phi_i|}{R} $$
+
+Tiden $\\Delta t$ har förkortats bort. Flödet minskar hela tiden under vändningen, så strömmen har samma riktning hela tiden och bidragen kan summeras. Summan av alla $|\\Delta \\Phi_i|$ är hela flödesändringen (1):
+
+$$ Q = \\frac{N}{R} \\cdot 2 B \\cdot A = \\frac{2 N \\cdot B \\cdot A}{R} $$
+
+Varken intervallens längd eller hur flödet varierade under vändningen finns kvar i uttrycket. En snabb vändning ger stor ström under kort tid, en långsam liten ström under lång tid, men laddningen blir densamma.
+
+**Svar:** Laddningen är $Q = \\dfrac{2 N \\cdot B \\cdot A}{R}$, oberoende av vändningens förlopp.
+
+**b)** Vi löser ut $B$:
+
+$$ Q = \\frac{2 N \\cdot B \\cdot A}{R} \\quad\\Leftrightarrow\\quad B = \\frac{Q \\cdot R}{2 N \\cdot A} $$
+
+$$
+\\left[ \\begin{array}{l}
+Q = 48\\ \\mathrm{\\mu C} = 48 \\cdot 10^{-6}\\ \\mathrm{C} \\\\
+R = 25\\ \\mathrm{\\Omega} \\\\
+N = 400 \\\\
+A = 2{,}0\\ \\mathrm{cm^2} = 2{,}0 \\cdot 10^{-4}\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{48 \\cdot 10^{-6} \\cdot 25}{2 \\cdot 400 \\cdot 2{,}0 \\cdot 10^{-4}} = 0{,}0075\\ \\mathrm{T} $$
+
+Det är $7{,}5\\ \\mathrm{mT}$. Rimligt: det är omkring 150 gånger jordens magnetfält, vilket passar en punkt nära en vanlig permanentmagnet.
+
+**Svar:** Flödestätheten är $7{,}5\\ \\mathrm{mT}$.`,
+        },
+        {
+            level: 3,
+            question: `En grupp vill bestämma antalet varv i en spole som saknar märkning. Spolens tvärsnittsarea är $4{,}0\\ \\mathrm{cm^2}$, och den placeras med sin axel längs fältlinjerna i en elektromagnet. Flödestätheten höjs likformigt från $0$ till $0{,}20\\ \\mathrm{T}$, och gruppen mäter den inducerade spänningen för olika tider $\\Delta t$ som höjningen tar.
+
+| $\\Delta t$ (s) | 0,10 | 0,15 | 0,20 | 0,30 | 0,40 |
+|---|---|---|---|---|---|
+| $e$ (V) | 0,25 | 0,16 | 0,115 | 0,082 | 0,059 |
+
+a) Använd alla mätvärden för att bestämma spolens antal varv.<br>b) Förklara varför den linje du anpassar till mätvärdena ska gå genom origo.`,
+            answer: { value: 300, unit: 'varv', tol: 0.06 },
+            delsvar: [
+                { del: 'a', value: 300, unit: 'varv', tol: 0.06 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Induktionslagen för en spole ger spänningens belopp
+
+$$ e = N \\cdot \\frac{\\Delta \\Phi}{\\Delta t} = N \\cdot \\Delta B \\cdot A_\\perp \\cdot \\frac{1}{\\Delta t} $$
+
+Produkten $N \\cdot \\Delta B \\cdot A_\\perp$ är densamma i alla mätningar. Spänningen ska därför vara proportionell mot $\\dfrac{1}{\\Delta t}$, och om vi ritar $e$ mot $\\dfrac{1}{\\Delta t}$ blir lutningen $k = N \\cdot \\Delta B \\cdot A_\\perp$. Vi räknar först om tiderna:
+
+| $\\dfrac{1}{\\Delta t}$ ($\\mathrm{s^{-1}}$) | 10,0 | 6,67 | 5,00 | 3,33 | 2,50 |
+|---|---|---|---|---|---|
+| $e$ (V) | 0,25 | 0,16 | 0,115 | 0,082 | 0,059 |
+
+Punkterna ligger nära en rät linje genom origo. Anpassas en sådan linje (för hand eller med minstakvadratmetoden på räknaren) blir lutningen
+
+$$ k \\approx 0{,}0244\\ \\mathrm{V \\cdot s} $$
+
+Kontroll med två av punkterna: $\\dfrac{0{,}25}{10{,}0} = 0{,}025$ och $\\dfrac{0{,}059}{2{,}50} = 0{,}0236$, så $0{,}0244$ ligger mitt i spridningen.
+
+Vi löser ut antalet varv ur $k = N \\cdot \\Delta B \\cdot A_\\perp$:
+
+$$ N = \\frac{k}{\\Delta B \\cdot A_\\perp} $$
+
+$$
+\\left[ \\begin{array}{l}
+k = 0{,}0244\\ \\mathrm{V \\cdot s} \\\\
+\\Delta B = 0{,}20\\ \\mathrm{T} \\\\
+A_\\perp = 4{,}0 \\cdot 10^{-4}\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+$$ N = \\frac{0{,}0244}{0{,}20 \\cdot 4{,}0 \\cdot 10^{-4}} = 305 $$
+
+Mätvärdena har två värdesiffror och spridningen kring linjen är några procent, så svaret anges som cirka $3{,}0 \\cdot 10^{2}$ varv. Rimligt: några hundra varv är ett vanligt antal i en spole för skolbruk.
+
+**Svar:** Spolen har cirka $300$ varv.
+
+**b)** Om höjningen tar mycket lång tid går $\\dfrac{1}{\\Delta t}$ mot noll, och flödet ändras då nästan inte alls per sekund. Enligt induktionslagen går spänningen då också mot noll. Modellen $e = k \\cdot \\dfrac{1}{\\Delta t}$ har därför ingen konstant term. En linje som inte går genom origo skulle betyda att det finns en spänning utan flödesändring, till exempel ett nollfel i mätaren.
+
+**Svar:** När $\\Delta t$ blir mycket stor ändras flödet nästan inte, och då induceras ingen spänning. Därför ska $e$ vara noll när $\\dfrac{1}{\\Delta t}$ är noll.`,
+        },
+        {
+            level: 3,
+            question: `Jordens magnetfält har på en viss ort flödestätheten $50\\ \\mathrm{\\mu T}$ och är riktat snett nedåt mot norr, så att fältlinjerna bildar vinkeln $70^\\circ$ med horisontalplanet. En platt spole med $500$ varv och arean $0{,}040\\ \\mathrm{m^2}$ ligger plant på ett bord och vänds upp och ned på $0{,}20\\ \\mathrm{s}$.<br>a) Bestäm medelvärdet av den inducerade spänningens storlek. Ange svaret i mV.<br>b) Hur ska spolen hållas från början för att samma vändning på samma tid ska ge största möjliga medelspänning? Hur stor blir den då?`,
+            answer: { value: 9.4, unit: 'mV' },
+            delsvar: [
+                { del: 'a', value: 9.4, unit: 'mV', tol: 0.02 },
+                { del: 'b', value: 10, unit: 'mV', tol: 0.03 },
+            ],
+            solution: `**a)** Spolen ligger vågrätt. Bara den del av fältet som går rakt genom spolens plan bidrar till flödet, alltså den lodräta komposanten. Den vågräta komposanten är parallell med spolens plan och går inte genom den.
+
+Fältlinjerna bildar vinkeln $70^\\circ$ med horisontalplanet. I den rätvinkliga triangel där $B$ är hypotenusa är den lodräta komposanten motstående katet till vinkeln:
+
+$$ B_\\text{lodrät} = B \\cdot \\sin 70^\\circ = 50 \\cdot 10^{-6} \\cdot \\sin 70^\\circ = 4{,}698 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+Före vändningen är flödet $\\Phi_1 = B_\\text{lodrät} \\cdot A$. När spolen ligger upp och ned går samma fältlinjer genom den åt motsatt håll sett från spolen, så $\\Phi_2 = -B_\\text{lodrät} \\cdot A$. Flödesändringens belopp blir dubbla flödet:
+
+$$ |\\Delta \\Phi| = 2 \\cdot B_\\text{lodrät} \\cdot A = 2 \\cdot 4{,}698 \\cdot 10^{-5} \\cdot 0{,}040 = 3{,}759 \\cdot 10^{-6}\\ \\mathrm{Wb} $$
+
+Induktionslagen för en spole, med beloppet:
+
+$$ |e| = N \\cdot \\frac{|\\Delta \\Phi|}{\\Delta t} = 500 \\cdot \\frac{3{,}759 \\cdot 10^{-6}}{0{,}20} = 9{,}397 \\cdot 10^{-3}\\ \\mathrm{V} $$
+
+**Svar:** Medelspänningen är $9{,}4\\ \\mathrm{mV}$.
+
+**b)** Flödet genom spolen är störst när hela fältet går vinkelrätt genom spolens plan. Spolen ska alltså hållas med planet vinkelrätt mot fältlinjerna: lutad $20^\\circ$ mot horisontalplanet, med ytan vänd mot fältets riktning snett nedåt mot norr. Då är $A_\\perp = A$ för hela fältet, och vändningen ger
+
+$$ |e| = N \\cdot \\frac{2 B \\cdot A}{\\Delta t} = 500 \\cdot \\frac{2 \\cdot 50 \\cdot 10^{-6} \\cdot 0{,}040}{0{,}20} = 0{,}010\\ \\mathrm{V} $$
+
+Rimligt: ökningen från $9{,}4\\ \\mathrm{mV}$ är liten, eftersom fältet redan är nästan lodrätt och $\\sin 70^\\circ \\approx 0{,}94$.
+
+**Svar:** Med planet vinkelrätt mot fältlinjerna, lutat $20^\\circ$ mot horisontalplanet. Medelspänningen blir då $10\\ \\mathrm{mV}$.`,
+        },
+        {
+            level: 3,
+            question: `En metallstav ligger tvärs över två parallella, vågräta skenor som är förbundna i vänstra änden, så att stav och skenor bildar en sluten krets. Avståndet mellan skenorna är $l = 0{,}40\\ \\mathrm{m}$. Kretsen ligger i ett magnetfält riktat in i planet. Vid $t = 0$ är staven $x = 0{,}20\\ \\mathrm{m}$ från den förbundna änden, och den rör sig åt höger med den konstanta farten $v = 0{,}50\\ \\mathrm{m/s}$. Samtidigt minskar flödestätheten enligt $B(t) = 0{,}80 - 0{,}10\\, t$, där $B$ är i tesla och $t$ i sekunder.
+
+<svg viewBox="0 30 372 172" width="472" height="218" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tva vagrata skenor forbundna i vanstra anden. En lodrat stav ligger tvars over skenorna och ror sig at hoger med hastigheten v. Kryss visar magnetfaltet B in i planet. Avstandet mellan skenorna ar l och stavens avstand fran den forbundna anden ar x."><rect x="40" y="47" width="320" height="6" rx="2" fill="#9aa1a9" stroke="#5d646e" stroke-width="1"/><rect x="40" y="147" width="320" height="6" rx="2" fill="#9aa1a9" stroke="#5d646e" stroke-width="1"/><rect x="37" y="47" width="6" height="106" rx="2" fill="#9aa1a9" stroke="#5d646e" stroke-width="1"/><g stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"><line x1="65.6" y1="70.6" x2="74.4" y2="79.4"/><line x1="74.4" y1="70.6" x2="65.6" y2="79.4"/><line x1="105.6" y1="70.6" x2="114.4" y2="79.4"/><line x1="114.4" y1="70.6" x2="105.6" y2="79.4"/><line x1="145.6" y1="70.6" x2="154.4" y2="79.4"/><line x1="154.4" y1="70.6" x2="145.6" y2="79.4"/><line x1="65.6" y1="120.6" x2="74.4" y2="129.4"/><line x1="74.4" y1="120.6" x2="65.6" y2="129.4"/><line x1="105.6" y1="120.6" x2="114.4" y2="129.4"/><line x1="114.4" y1="120.6" x2="105.6" y2="129.4"/><line x1="145.6" y1="120.6" x2="154.4" y2="129.4"/><line x1="154.4" y1="120.6" x2="145.6" y2="129.4"/><line x1="235.6" y1="70.6" x2="244.4" y2="79.4"/><line x1="244.4" y1="70.6" x2="235.6" y2="79.4"/><line x1="275.6" y1="70.6" x2="284.4" y2="79.4"/><line x1="284.4" y1="70.6" x2="275.6" y2="79.4"/><line x1="315.6" y1="70.6" x2="324.4" y2="79.4"/><line x1="324.4" y1="70.6" x2="315.6" y2="79.4"/><line x1="235.6" y1="120.6" x2="244.4" y2="129.4"/><line x1="244.4" y1="120.6" x2="235.6" y2="129.4"/><line x1="275.6" y1="120.6" x2="284.4" y2="129.4"/><line x1="284.4" y1="120.6" x2="275.6" y2="129.4"/><line x1="315.6" y1="120.6" x2="324.4" y2="129.4"/><line x1="324.4" y1="120.6" x2="315.6" y2="129.4"/></g><text x="336" y="80" text-anchor="start" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><rect x="196" y="40" width="8" height="120" rx="2.5" fill="#5b4a3a" stroke="#2e241b" stroke-width="1"/><line x1="204" y1="100" x2="246" y2="100" stroke="#3f8f4a" stroke-width="2.6" stroke-linecap="butt"/><polygon points="246,95 256,100 246,105" fill="#3f8f4a"/><text x="262" y="105" text-anchor="start" font-size="15" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text><line x1="40" y1="176" x2="200" y2="176" stroke="#0f1620" stroke-width="1.2"/><polygon points="48,172 40,176 48,180" fill="#0f1620"/><polygon points="192,180 200,176 192,172" fill="#0f1620"/><line x1="40" y1="157" x2="40" y2="182" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="200" y1="162" x2="200" y2="182" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><text x="120" y="195" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">x</tspan></text><line x1="20" y1="50" x2="20" y2="150" stroke="#0f1620" stroke-width="1.2"/><polygon points="16,58 20,50 24,58" fill="#0f1620"/><polygon points="24,142 20,150 16,142" fill="#0f1620"/><text x="12" y="105" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">l</tspan></text></svg>
+
+a) Hur stor är den inducerade spänningen vid $t = 0$?<br>b) Vid vilken tidpunkt är den inducerade spänningen noll?<br>c) Vad händer med strömmens riktning i kretsen efter den tidpunkten? Motivera.`,
+            answer: { value: 3.8, unit: 's' },
+            delsvar: [
+                { del: 'a', value: 0.15, unit: 'V', tol: 0.03, ignoreSign: true },
+                { del: 'b', value: 3.8, unit: 's', tol: 0.02 },
+                { del: 'c' },
+            ],
+            solution: `Flödet genom kretsen ändras av två skäl samtidigt: arean växer när staven rör sig utåt, och flödestätheten minskar. Vi ställer därför upp flödet som en funktion av tiden och deriverar.
+
+Arean innanför kretsen är $l \\cdot x(t)$, där $x(t) = 0{,}20 + 0{,}50\\, t$. Fältet är vinkelrätt mot kretsens plan, så
+
+$$ \\Phi(t) = B(t) \\cdot l \\cdot x(t) = (0{,}80 - 0{,}10\\, t) \\cdot 0{,}40 \\cdot (0{,}20 + 0{,}50\\, t) \\qquad (1) $$
+
+Momentanspänningen är $e = -\\Phi'(t)$. Med produktregeln, där $B'(t) = -0{,}10\\ \\mathrm{T/s}$ och $x'(t) = v = 0{,}50\\ \\mathrm{m/s}$:
+
+$$ \\Phi'(t) = l \\cdot \\left( B'(t) \\cdot x(t) + B(t) \\cdot v \\right) \\qquad (2) $$
+
+Första termen beskriver att fältet blir svagare (flödet minskar), andra termen att arean växer (flödet ökar).
+
+**a)** Vid $t = 0$ är $x = 0{,}20\\ \\mathrm{m}$ och $B = 0{,}80\\ \\mathrm{T}$. Insättning i (2), $\\Phi'(t) = l \\cdot ( B'(t) \\cdot x(t) + B(t) \\cdot v )$, ger
+
+$$ \\Phi'(0) = 0{,}40 \\cdot (-0{,}10 \\cdot 0{,}20 + 0{,}80 \\cdot 0{,}50) = 0{,}152\\ \\mathrm{Wb/s} $$
+
+$$ e = -\\Phi'(0) = -0{,}152\\ \\mathrm{V} $$
+
+Areaökningen dominerar i början, så flödet ökar.
+
+**Svar:** Spänningen har beloppet $0{,}15\\ \\mathrm{V}$.
+
+**b)** Spänningen är noll när de två effekterna tar ut varandra, alltså när parentesen i (2) är noll:
+
+$$ -0{,}10 \\cdot (0{,}20 + 0{,}50\\, t) + (0{,}80 - 0{,}10\\, t) \\cdot 0{,}50 = 0 $$
+
+$$ -0{,}020 - 0{,}050\\, t + 0{,}40 - 0{,}050\\, t = 0 $$
+
+$$ 0{,}38 - 0{,}10\\, t = 0 $$
+
+$$ t = \\frac{0{,}38}{0{,}10} = 3{,}8\\ \\mathrm{s} $$
+
+Kontroll av att modellen gäller då: $B(3{,}8) = 0{,}80 - 0{,}10 \\cdot 3{,}8 = 0{,}42\\ \\mathrm{T}$, som fortfarande är positivt, och staven har nått $x = 0{,}20 + 0{,}50 \\cdot 3{,}8 = 2{,}1\\ \\mathrm{m}$, vilket förutsätter tillräckligt långa skenor.
+
+**Svar:** Vid $t = 3{,}8\\ \\mathrm{s}$.
+
+**c)** Parentesen i (2) är $0{,}38 - 0{,}10\\, t$, som är positiv före $t = 3{,}8\\ \\mathrm{s}$ och negativ efter. Före tidpunkten ökar alltså flödet, efter den minskar det. Arean växer lika fort hela tiden, men eftersom den redan är stor blir den relativa ökningen allt mindre, medan fältets relativa minskning blir allt större när fältet försvagas. Spänningen $e = -\\Phi'(t)$ byter därmed tecken, och enligt Lenz lag motverkar strömmen nu en minskning i stället för en ökning.
+
+**Svar:** Strömmen byter riktning, eftersom flödet går från att öka till att minska.`,
+        },
+        {
+            level: 3,
+            question: `En lång, rak spole har $800$ varv, längden $40\\ \\mathrm{cm}$ och radien $2{,}0\\ \\mathrm{cm}$. Runt spolens mitt sitter en ensam ring av koppartråd med radien $5{,}0\\ \\mathrm{cm}$, med samma symmetriaxel som spolen. Strömmen i spolen ökar likformigt från $0$ till $3{,}0\\ \\mathrm{A}$ på $0{,}15\\ \\mathrm{s}$.<br>a) Bestäm den inducerade spänningen i ringen. Ange svaret i µV.<br>b) En elev påstår att spänningen i ringen blir fyra gånger så stor om ringens radie fördubblas till $10\\ \\mathrm{cm}$. Bedöm påståendet.`,
+            answer: { value: 63, unit: 'µV' },
+            delsvar: [
+                { del: 'a', value: 63, unit: 'µV', tol: 0.03, ignoreSign: true },
+                { del: 'b' },
+            ],
+            solution: `**a)** Inne i en lång spole är fältet homogent och riktat längs axeln, och utanför spolen är det mycket svagt. Flödet genom ringen passerar därför nästan bara genom den del av ringens yta som ligger innanför spolen. Arean som räknas är spolens tvärsnitt, inte ringens.
+
+Flödestätheten i spolen vid slutströmmen:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 800 \\\\
+I = 3{,}0\\ \\mathrm{A} \\\\
+l = 0{,}40\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 4\\pi \\cdot 10^{-7} \\cdot \\frac{800 \\cdot 3{,}0}{0{,}40} = 7{,}540 \\cdot 10^{-3}\\ \\mathrm{T} $$
+
+Spolens tvärsnitt:
+
+$$ A_\\perp = \\pi \\cdot 0{,}020^2 = 1{,}257 \\cdot 10^{-3}\\ \\mathrm{m^2} $$
+
+Flödet går från $0$ till $B \\cdot A_\\perp$:
+
+$$ \\Delta \\Phi = 7{,}540 \\cdot 10^{-3} \\cdot 1{,}257 \\cdot 10^{-3} = 9{,}478 \\cdot 10^{-6}\\ \\mathrm{Wb} $$
+
+Ringen är ett enda varv. Induktionslagen med beloppet:
+
+$$ |e| = \\frac{\\Delta \\Phi}{\\Delta t} = \\frac{9{,}478 \\cdot 10^{-6}}{0{,}15} = 6{,}319 \\cdot 10^{-5}\\ \\mathrm{V} $$
+
+Det är $63\\ \\mathrm{\\mu V}$. Rimligt: en liten spänning, eftersom ringen bara har ett varv och flödet är litet.
+
+**Svar:** Den inducerade spänningen är $63\\ \\mathrm{\\mu V}$.
+
+**b)** Eleven räknar med att flödet är proportionellt mot ringens area, $\\pi r^2$, så att dubbla radien ger fyra gånger så stort flöde. Men fältet finns i praktiken bara inne i spolen. När ringen görs större omsluter den mer yta utanför spolen, där $B \\approx 0$, och det tillför inget flöde. Flödet genom ringen är fortfarande $B \\cdot \\pi \\cdot 0{,}020^2$, och spänningen är densamma.
+
+**Svar:** Påståendet stämmer inte. Spänningen blir oförändrad, cirka $63\\ \\mathrm{\\mu V}$, eftersom flödet bara går genom spolens tvärsnitt.`,
+        },
+        {
+            level: 3,
+            question: `En kvadratisk trådslinga med sidan $a = 10\\ \\mathrm{cm}$ förs med den konstanta farten $v = 0{,}20\\ \\mathrm{m/s}$ in i ett homogent magnetfält med $B = 0{,}50\\ \\mathrm{T}$, riktat in i planet. Fältet har en rak gräns som är vinkelrät mot rörelseriktningen. Slingan är vriden så att en av dess diagonaler är parallell med hastigheten, och vid $t = 0$ når slingans främre hörn fältgränsen.
+
+<svg viewBox="0 10 380 200" width="481" height="253" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadratisk tradslinga vriden 45 grader, sa att ett horn pekar at hoger. Det framre hornet ligger precis vid en lodrat streckad faltgrans. Till hoger om gransen visar kryss magnetfaltet B in i planet. En gron pil fran det framre hornet visar hastigheten v at hoger. Slingans sida ar markerad a."><rect x="190" y="20" width="182" height="170" fill="rgba(192,57,43,0.05)"/><g stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"><line x1="220.6" y1="35.6" x2="229.4" y2="44.4"/><line x1="229.4" y1="35.6" x2="220.6" y2="44.4"/><line x1="220.6" y1="67.6" x2="229.4" y2="76.4"/><line x1="229.4" y1="67.6" x2="220.6" y2="76.4"/><line x1="220.6" y1="133.6" x2="229.4" y2="142.4"/><line x1="229.4" y1="133.6" x2="220.6" y2="142.4"/><line x1="220.6" y1="165.6" x2="229.4" y2="174.4"/><line x1="229.4" y1="165.6" x2="220.6" y2="174.4"/><line x1="260.6" y1="35.6" x2="269.4" y2="44.4"/><line x1="269.4" y1="35.6" x2="260.6" y2="44.4"/><line x1="260.6" y1="67.6" x2="269.4" y2="76.4"/><line x1="269.4" y1="67.6" x2="260.6" y2="76.4"/><line x1="260.6" y1="133.6" x2="269.4" y2="142.4"/><line x1="269.4" y1="133.6" x2="260.6" y2="142.4"/><line x1="260.6" y1="165.6" x2="269.4" y2="174.4"/><line x1="269.4" y1="165.6" x2="260.6" y2="174.4"/><line x1="300.6" y1="35.6" x2="309.4" y2="44.4"/><line x1="309.4" y1="35.6" x2="300.6" y2="44.4"/><line x1="300.6" y1="67.6" x2="309.4" y2="76.4"/><line x1="309.4" y1="67.6" x2="300.6" y2="76.4"/><line x1="300.6" y1="133.6" x2="309.4" y2="142.4"/><line x1="309.4" y1="133.6" x2="300.6" y2="142.4"/><line x1="300.6" y1="165.6" x2="309.4" y2="174.4"/><line x1="309.4" y1="165.6" x2="300.6" y2="174.4"/><line x1="340.6" y1="35.6" x2="349.4" y2="44.4"/><line x1="349.4" y1="35.6" x2="340.6" y2="44.4"/><line x1="340.6" y1="67.6" x2="349.4" y2="76.4"/><line x1="349.4" y1="67.6" x2="340.6" y2="76.4"/><line x1="340.6" y1="133.6" x2="349.4" y2="142.4"/><line x1="349.4" y1="133.6" x2="340.6" y2="142.4"/><line x1="340.6" y1="165.6" x2="349.4" y2="174.4"/><line x1="349.4" y1="165.6" x2="340.6" y2="174.4"/></g><text x="355" y="110" text-anchor="start" font-size="15" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="190" y1="20" x2="190" y2="190" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="6 4"/><text x="196" y="204" text-anchor="start" font-size="13" fill="#0f1620">fältgräns</text><polygon points="190,105 126.4,41.4 62.7,105 126.4,168.6" fill="none" stroke="#2563c9" stroke-width="3" stroke-linejoin="round"/><text x="84" y="66" text-anchor="middle" font-size="15" fill="#2563c9"><tspan font-style="italic">a</tspan></text><line x1="190" y1="105" x2="240" y2="105" stroke="#3f8f4a" stroke-width="2.6" stroke-linecap="butt"/><polygon points="240,100 250,105 240,110" fill="#3f8f4a"/><text x="256" y="110" text-anchor="start" font-size="15" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text></svg>
+
+a) Bestäm den inducerade spänningens storlek som funktion av tiden medan slingan förs in i fältet, och skissa en graf över den.<br>b) Hur stor är den största inducerade spänningen, och när uppträder den?<br>c) En elev påstår att det inte spelar någon roll för spänningen hur slingan är vriden, eftersom flödet till slut blir lika stort. Bedöm påståendet genom att jämföra med en lika stor slinga som förs in med en sida parallell med fältgränsen.`,
+            answer: { value: 14, unit: 'mV' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 14, unit: 'mV', etikett: 'största spänningen', tol: 0.03 },
+                { del: 'b', value: 0.35, unit: 's', etikett: 'tidpunkten', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `Bara den del av slingan som har kommit in i fältet bidrar till flödet. Fältet är vinkelrätt mot slingans plan, så
+$$ \\Phi = B \\cdot A_\\text{in} \\qquad (1) $$
+där $A_\\text{in}$ är den del av slingans area som ligger innanför fältgränsen. Uppgiften går ut på att se hur den arean växer med tiden.
+
+**a)** Slingans diagonal har längden
+$$ d = a \\cdot \\sqrt{2} = 0{,}10 \\cdot \\sqrt{2} = 0{,}1414\\ \\mathrm{m} $$
+Slingan är på väg in tills hela diagonalen har passerat gränsen, alltså under tiden $\\dfrac{d}{v} = \\dfrac{0{,}1414}{0{,}20} = 0{,}707\\ \\mathrm{s}$. Det främre hörnet har vid tiden $t$ kommit sträckan $s = v \\cdot t$ in i fältet.
+
+*Första halvan, $0 \\leq t \\leq \\dfrac{d}{2v} = 0{,}354\\ \\mathrm{s}$.* Delen innanför gränsen är en likbent, rätvinklig triangel med spetsen i det främre hörnet. Dess höjd är $s$, och eftersom slingans sidor bildar $45^\\circ$ med rörelseriktningen är dess bas längs gränsen $2s$:
+$$ A_\\text{in} = \\frac{2s \\cdot s}{2} = s^2 = v^2 \\cdot t^2 $$
+Insättning i (1), $\\Phi = B \\cdot A_\\text{in}$, ger $\\Phi(t) = B \\cdot v^2 \\cdot t^2$. Momentanspänningen är $e = -\\Phi'(t)$, och dess storlek blir
+$$ |e| = \\Phi'(t) = 2 B \\cdot v^2 \\cdot t = 2 \\cdot 0{,}50 \\cdot 0{,}20^2 \\cdot t = 0{,}040 \\cdot t $$
+med $e$ i volt och $t$ i sekunder. Samma sak fås med $e = l \\cdot v \\cdot B$, där $l = 2s = 2v \\cdot t$ är längden av den del av slingan som just nu korsar gränsen.
+
+*Andra halvan, $0{,}354\\ \\mathrm{s} \\leq t \\leq 0{,}707\\ \\mathrm{s}$.* Nu är det delen utanför fältet som är en sådan triangel, med höjden $d - s$:
+$$ A_\\text{in} = a^2 - (d - v \\cdot t)^2 $$
+Insättning i (1) och derivering ger storleken
+$$ |e| = \\Phi'(t) = 2 B \\cdot v \\cdot (d - v \\cdot t) $$
+
+$$ |e| = 2 \\cdot 0{,}50 \\cdot 0{,}20 \\cdot (0{,}1414 - 0{,}20 \\cdot t) = 0{,}040 \\cdot (0{,}707 - t) $$
+Spänningen växer alltså linjärt från noll, når en topp när diagonalen ligger i gränsen och avtar sedan linjärt till noll:
+
+${(() => {
+    return makeDiagram({
+        xMin: 0, xMax: 0.8, yMin: 0, yMax: 16,
+        xTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+        yTicks: [0, 2, 4, 6, 8, 10, 12, 14, 16],
+        paths: [{ points: [[0, 0], [0.3536, 14.14], [0.7071, 0]], color: '#2563c9', width: 2.5 }],
+        xLabel: '<tspan font-style="italic">t</tspan> (s)',
+        yLabel: '|<tspan font-style="italic">e</tspan>| (mV)'
+    });
+})()}
+
+**Svar:** $|e| = 0{,}040 \\cdot t$ för $0 \\leq t \\leq 0{,}35\\ \\mathrm{s}$ och $|e| = 0{,}040 \\cdot (0{,}71 - t)$ för $0{,}35\\ \\mathrm{s} \\leq t \\leq 0{,}71\\ \\mathrm{s}$, med $e$ i volt och $t$ i sekunder. Grafen är en triangel.
+
+**b)** Spänningen är störst när diagonalen ligger i gränsen, vid $t = \\dfrac{d}{2v} = 0{,}354\\ \\mathrm{s}$:
+$$ |e|_\\text{max} = 0{,}040 \\cdot 0{,}3536 = 0{,}01414\\ \\mathrm{V} $$
+Det är $14\\ \\mathrm{mV}$. Rimligt: då korsar hela diagonalen gränsen, och $|e| = d \\cdot v \\cdot B$.
+
+**Svar:** Den största spänningen är $14\\ \\mathrm{mV}$, vid $t = 0{,}35\\ \\mathrm{s}$.
+
+**c)** Med en sida parallell med gränsen korsar hela den främre sidan $a$ gränsen hela tiden, och spänningen är konstant medan slingan förs in:
+$$ |e| = a \\cdot v \\cdot B = 0{,}10 \\cdot 0{,}20 \\cdot 0{,}50 = 0{,}010\\ \\mathrm{V} $$
+under tiden $\\dfrac{a}{v} = \\dfrac{0{,}10}{0{,}20} = 0{,}50\\ \\mathrm{s}$.
+
+Den totala flödesändringen är densamma i båda fallen, $\\Delta \\Phi = B \\cdot a^2 = 0{,}50 \\cdot 0{,}10^2 = 5{,}0\\ \\mathrm{mWb}$, och det är arean under båda graferna. Men den vridna slingan tar längre tid på sig, $0{,}707\\ \\mathrm{s}$, så dess medelspänning blir
+$$ |e|_\\text{medel} = \\frac{\\Delta \\Phi}{\\Delta t} = \\frac{5{,}0 \\cdot 10^{-3}}{0{,}707} = 7{,}07 \\cdot 10^{-3}\\ \\mathrm{V} $$
+alltså $7{,}1\\ \\mathrm{mV}$ mot $10\\ \\mathrm{mV}$, medan toppvärdet är $14\\ \\mathrm{mV}$ mot $10\\ \\mathrm{mV}$. Spänningen beror på hur snabbt flödet ändras, och det beror på slingans form sett från gränsen, inte bara på hur stort flödet blir till slut.
+
+${(() => {
+    return makeDiagram({
+        xMin: 0, xMax: 0.8, yMin: 0, yMax: 16,
+        xTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+        yTicks: [0, 2, 4, 6, 8, 10, 12, 14, 16],
+        paths: [
+            { points: [[0, 0], [0.3536, 14.14], [0.7071, 0]], color: '#2563c9', width: 2.5 },
+            { points: [[0, 0], [0, 10], [0.5, 10], [0.5, 0]], color: '#5d646e', width: 2.2, dash: '6 4' },
+        ],
+        xLabel: '<tspan font-style="italic">t</tspan> (s)',
+        yLabel: '|<tspan font-style="italic">e</tspan>| (mV)'
+    });
+})()}
+
+Den blå grafen är den vridna slingan och den streckade slingan med en sida parallell med gränsen.
+
+**Svar:** Påståendet stämmer inte. Den vridna slingan ger en större toppspänning, $14\\ \\mathrm{mV}$ mot $10\\ \\mathrm{mV}$, men en mindre medelspänning, $7{,}1\\ \\mathrm{mV}$ mot $10\\ \\mathrm{mV}$. Bara den totala flödesändringen, $5{,}0\\ \\mathrm{mWb}$, är densamma.`,
         },
     ],
 
@@ -77568,7 +82699,7 @@ $$ v = \\frac{\\mathbb{E}}{B} = \\frac{2{,}0\\cdot 10^4}{0{,}010} = 2{,}0\\cdot 
 
 **Svar:** Hastigheten är $2{,}0\\cdot 10^6\\ \\mathrm{m/s}$.
 
-**Generell slutsats:** Endast de partiklar med exakt denna hastighet får sina elektriska och magnetiska krafter att balansera — alla andra avlänkas och tas bort av en skärm.`,
+**Generell slutsats:** Endast de partiklar med exakt denna hastighet får sina elektriska och magnetiska krafter att balansera. Alla andra avlänkas och tas bort av en skärm.`,
         },
         {
             level: 1,
@@ -77596,17 +82727,17 @@ $$ r = \\frac{m\\cdot v}{q\\cdot B} = \\frac{3{,}3\\cdot 10^{-26} \\cdot 2{,}0\\
             level: 2,
             question: `En jon med laddningen $q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C}$ filtreras ut av en hastighetsväljare med $\\mathbb{E} = 1{,}5\\cdot 10^4\\ \\mathrm{V/m}$ och $B = 0{,}10\\ \\mathrm{T}$. Den kommer sedan in i ett rent magnetfält $B = 0{,}10\\ \\mathrm{T}$ där den följer en cirkelbana med radien $r = 3{,}1\\ \\mathrm{cm}$. Bestäm jonens massa.`,
             answer: { value: 3.31e-26, unit: 'kg' },
-            solution: `**Steg 1 — jonens hastighet från hastighetsväljaren.**
+            solution: `**Steg 1: jonens hastighet från hastighetsväljaren.**
 
 $$ v = \\frac{\\mathbb{E}}{B} = \\frac{1{,}5\\cdot 10^4}{0{,}10} = 1{,}5\\cdot 10^5\\ \\mathrm{m/s} $$
 
-**Steg 2 — massan från masspektrometer-formeln.**
+**Steg 2: massan från masspektrometer-formeln.**
 
 $$ m = \\frac{q\\cdot B\\cdot r}{v} = \\frac{1{,}602\\cdot 10^{-19} \\cdot 0{,}10 \\cdot 0{,}031}{1{,}5\\cdot 10^5} = \\frac{4{,}97\\cdot 10^{-22}}{1{,}5\\cdot 10^5} \\approx 3{,}31\\cdot 10^{-26}\\ \\mathrm{kg} $$
 
-**Svar:** Jonens massa är ungefär $3{,}3\\cdot 10^{-26}\\ \\mathrm{kg}$ (motsvarar ungefär $20$ atommassenheter — en neon-jon).
+**Svar:** Jonens massa är ungefär $3{,}3\\cdot 10^{-26}\\ \\mathrm{kg}$ (motsvarar ungefär $20$ atommassenheter, alltså en neon-jon).
 
-**Generell slutsats:** Detta är hur en **masspektrometer** fungerar — den kan separera isotoper och identifiera okända ämnen genom att mäta deras massa-till-laddning-förhållande.`,
+**Generell slutsats:** Detta är hur en **masspektrometer** fungerar: den kan separera isotoper och identifiera okända ämnen genom att mäta deras massa-till-laddning-förhållande.`,
         },
         {
             level: 2,
@@ -77618,7 +82749,7 @@ $$ \\Delta r = \\frac{(m_2 - m_1)\\cdot v}{q\\cdot B} = \\frac{(6{,}80 - 6{,}47)
 
 $$ \\Delta r = \\frac{3{,}3\\cdot 10^{-27} \\cdot 1{,}0\\cdot 10^5}{4{,}005\\cdot 10^{-20}} = \\frac{3{,}3\\cdot 10^{-22}}{4{,}005\\cdot 10^{-20}} \\approx 8{,}24\\cdot 10^{-3}\\ \\mathrm{m} $$
 
-**Svar:** Skillnaden i banradie är ungefär $8{,}2\\ \\mathrm{mm}$ — fullt tillräckligt för att separera isotoperna på en fotografisk plåt.
+**Svar:** Skillnaden i banradie är ungefär $8{,}2\\ \\mathrm{mm}$, fullt tillräckligt för att separera isotoperna på en fotografisk plåt.
 
 **Generell slutsats:** Masspektrometri är så känslig att den kan särskilja isotoper som skiljer sig med bara *en* atommassenhet. Detta används praktiskt vid t.ex. åldersbestämning av arkeologiska fynd (kol-14-metoden).`,
         },
@@ -77634,15 +82765,15 @@ $$ \\Delta r = \\frac{3{,}3\\cdot 10^{-27} \\cdot 1{,}0\\cdot 10^5}{4{,}005\\cdo
 
 Kombinera dem för att eliminera $v$.
 
-**Steg 1 — uttryck för $v$ från cirkelrörelse:**
+**Steg 1: uttryck för $v$ från cirkelrörelse.**
 
 $$ v = \\frac{qBr}{m} $$
 
-**Steg 2 — sätt in i energiprincipen:**
+**Steg 2: sätt in i energiprincipen.**
 
 $$ qU = \\frac{m}{2}\\cdot\\left(\\frac{qBr}{m}\\right)^2 = \\frac{q^2 B^2 r^2}{2m} $$
 
-**Steg 3 — lös ut $m/q$:**
+**Steg 3: lös ut $m/q$.**
 
 $$ U = \\frac{qB^2r^2}{2m} \\quad\\Leftrightarrow\\quad \\frac{m}{q} = \\frac{B^2 r^2}{2U} $$
 
@@ -77661,6 +82792,519 @@ $$ \\frac{m}{q} = \\frac{0{,}050^2 \\cdot 0{,}064^2}{2 \\cdot 200} = \\frac{0{,}
 
 **Generell slutsats:** Genom att kombinera acceleration i ett elektriskt fält och cirkelrörelse i ett magnetfält kan man bestämma laddade partiklars *kvot* mellan massa och laddning, utan att veta något av dem separat. Det är principen bakom masspektrometern. Thomson bestämde elektronens kvot 1897 med en liknande idé, men han använde korsade elektriska och magnetiska fält. Elektronens kvot är cirka $5{,}7\\cdot 10^{-12}\\ \\mathrm{kg/C}$, alltså mycket mindre än jonens här.`,
         },
+        {
+            level: 1,
+            question: `En proton, en elektron och en alfapartikel skickas in i samma hastighetsväljare. Alla tre har exakt farten $v = \\dfrac{\\mathbb{E}}{B}$ som hastighetsväljaren är inställd på. Vilka av partiklarna går rakt igenom?`,
+            choices: [
+                'Bara protonen',
+                'Protonen och alfapartikeln, men inte elektronen',
+                'Alla tre',
+                'Bara alfapartikeln, eftersom den har störst laddning',
+            ],
+            correct: 2,
+            solution: `En partikel går rakt igenom när den elektriska och den magnetiska kraften är lika stora och motriktade:
+
+$$ F_\\mathrm{e} = F_\\mathrm{m} \\quad\\Leftrightarrow\\quad q \\cdot \\mathbb{E} = q \\cdot v \\cdot B $$
+
+Laddningen *q* finns i båda led och kan förkortas bort, och massan finns inte med alls. Kvar blir villkoret $v = \\dfrac{\\mathbb{E}}{B}$, som bara handlar om farten.
+
+För elektronen är laddningen negativ, så båda krafterna byter riktning. De är fortfarande lika stora och motriktade, och elektronen går också rakt igenom.
+
+**Svar:** Alla tre går rakt igenom, eftersom bara farten avgör.`,
+        },
+        {
+            level: 1,
+            question: `En hastighetsväljare ska släppa igenom protoner med farten $4{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}$. Den magnetiska flödestätheten är $B = 0{,}080\\ \\mathrm{T}$. Hur starkt elektriskt fält behövs? Ange svaret i V/m.`,
+            answer: { value: 3.2e4, unit: 'V/m' },
+            solution: `Vi löser ut det elektriska fältet ur sambandet för hastighetsväljaren:
+
+$$ v = \\frac{\\mathbb{E}}{B} \\quad\\Leftrightarrow\\quad \\mathbb{E} = v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+v = 4{,}0 \\cdot 10^{5}\\ \\mathrm{m/s} \\\\
+B = 0{,}080\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ \\mathbb{E} = 4{,}0 \\cdot 10^{5} \\cdot 0{,}080 = 3{,}2 \\cdot 10^{4}\\ \\mathrm{V/m} $$
+
+**Svar:** Det elektriska fältet ska vara $3{,}2 \\cdot 10^{4}\\ \\mathrm{V/m}$.`,
+        },
+        {
+            level: 1,
+            question: `I en masspektrometer kommer enkelt laddade joner (laddningen $1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$) in i ett magnetfält med $B = 0{,}50\\ \\mathrm{T}$. Jonerna har farten $2{,}4 \\cdot 10^{5}\\ \\mathrm{m/s}$ och följer en halvcirkel med krökningsradien $9{,}6\\ \\mathrm{cm}$. Bestäm jonernas massa. Ange svaret i kg.`,
+            answer: { value: 3.2e-26, unit: 'kg' },
+            solution: `Massan ges av formeln för masspektrometern:
+
+$$ m = \\frac{q \\cdot B \\cdot r}{v} $$
+
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+B = 0{,}50\\ \\mathrm{T} \\\\
+r = 9{,}6\\ \\mathrm{cm} = 0{,}096\\ \\mathrm{m} \\\\
+v = 2{,}4 \\cdot 10^{5}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ m = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 0{,}50 \\cdot 0{,}096}{2{,}4 \\cdot 10^{5}} = \\frac{7{,}6896 \\cdot 10^{-21}}{2{,}4 \\cdot 10^{5}} = 3{,}204 \\cdot 10^{-26}\\ \\mathrm{kg} $$
+
+Givna värden har två värdesiffror, så vi avrundar till två värdesiffror.
+
+**Svar:** Jonernas massa är $3{,}2 \\cdot 10^{-26}\\ \\mathrm{kg}$.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en hastighetsväljare. Den övre plattan är positivt laddad och den nedre negativt laddad, så att det elektriska fältet är riktat nedåt. Magnetfältet är riktat in i planet. En positiv jon rör sig åt höger och går rakt igenom. Åt vilket håll verkar den magnetiska kraften på jonen?
+
+<svg viewBox="4 18 368 168" width="467" height="213" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En hastighetsvaljare med positivt laddad ovre platta och negativt laddad nedre platta. Kryss visar magnetfaltet B in i planet. En positiv jon ror sig med hastigheten v at hoger mellan plattorna."><rect x="60" y="40" width="300" height="9" fill="#6b7178"/><rect x="60" y="151" width="300" height="9" fill="#6b7178"/><text x="90" y="33" text-anchor="middle" font-size="15" font-weight="600" fill="#c0392b">+</text><text x="90" y="178" text-anchor="middle" font-size="17" font-weight="600" fill="#2563c9">−</text><text x="150" y="33" text-anchor="middle" font-size="15" font-weight="600" fill="#c0392b">+</text><text x="150" y="178" text-anchor="middle" font-size="17" font-weight="600" fill="#2563c9">−</text><text x="210" y="33" text-anchor="middle" font-size="15" font-weight="600" fill="#c0392b">+</text><text x="210" y="178" text-anchor="middle" font-size="17" font-weight="600" fill="#2563c9">−</text><text x="270" y="33" text-anchor="middle" font-size="15" font-weight="600" fill="#c0392b">+</text><text x="270" y="178" text-anchor="middle" font-size="17" font-weight="600" fill="#2563c9">−</text><text x="330" y="33" text-anchor="middle" font-size="15" font-weight="600" fill="#c0392b">+</text><text x="330" y="178" text-anchor="middle" font-size="17" font-weight="600" fill="#2563c9">−</text><line x1="115.6" y1="67.6" x2="124.4" y2="76.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="124.4" y1="67.6" x2="115.6" y2="76.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="195.6" y1="67.6" x2="204.4" y2="76.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="204.4" y1="67.6" x2="195.6" y2="76.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="275.6" y1="67.6" x2="284.4" y2="76.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="284.4" y1="67.6" x2="275.6" y2="76.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="115.6" y1="123.6" x2="124.4" y2="132.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="124.4" y1="123.6" x2="115.6" y2="132.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="275.6" y1="123.6" x2="284.4" y2="132.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="284.4" y1="123.6" x2="275.6" y2="132.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="335.6" y1="95.6" x2="344.4" y2="104.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="344.4" y1="95.6" x2="335.6" y2="104.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="300" y="77" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="14" y1="100" x2="182" y2="100" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="190" cy="100" r="8" fill="#f3d9d4" stroke="#c0392b" stroke-width="1.7"/><line x1="186" y1="100" x2="194" y2="100" stroke="#c0392b" stroke-width="1.7"/><line x1="190" y1="96" x2="190" y2="104" stroke="#c0392b" stroke-width="1.7"/><line x1="198" y1="100" x2="236" y2="100" stroke="#0f1620" stroke-width="2.2" stroke-linecap="butt"/><polygon points="236,104.5 245,100 236,95.5" fill="#0f1620"/><text x="226" y="92" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">v</tspan></text></svg>`,
+            choices: [
+                'Nedåt',
+                'Uppåt',
+                'Åt höger, i rörelseriktningen',
+                'In i planet',
+            ],
+            correct: 1,
+            solution: `Den elektriska kraften på en positiv laddning är riktad längs det elektriska fältet, alltså **nedåt**, bort från den positiva plattan.
+
+Jonen går rakt igenom, så krafterna tar ut varandra: $F_\\mathrm{e} = F_\\mathrm{m}$ och de är motriktade. Den magnetiska kraften måste därför vara riktad **uppåt**.
+
+Högerhandsregeln bekräftar det: med rörelsen åt höger och magnetfältet in i planet blir kraften på en positiv laddning uppåt. Kraften är alltid vinkelrät mot både rörelsen och magnetfältet, så den kan varken vara riktad åt höger eller in i planet.
+
+**Svar:** Den magnetiska kraften verkar uppåt.`,
+        },
+        {
+            level: 2,
+            question: `I en hastighetsväljare sitter plattorna $1{,}2\\ \\mathrm{cm}$ från varandra, och spänningen mellan dem är $360\\ \\mathrm{V}$. Magnetfältet mellan plattorna har flödestätheten $0{,}060\\ \\mathrm{T}$.<br>a) Hur starkt är det elektriska fältet mellan plattorna?<br>b) Vilken fart har de partiklar som går rakt igenom?`,
+            answer: { value: 5.0e5, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 3.0e4, unit: 'V/m' },
+                { del: 'b', value: 5.0e5, unit: 'm/s' },
+            ],
+            solution: `**a)** Mellan två parallella plattor är det elektriska fältet homogent:
+
+$$ \\mathbb{E} = \\frac{U}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+U = 360\\ \\mathrm{V} \\\\
+d = 1{,}2\\ \\mathrm{cm} = 0{,}012\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ \\mathbb{E} = \\frac{360}{0{,}012} = 30\\,000\\ \\mathrm{V/m} $$
+
+**Svar:** Det elektriska fältet är $3{,}0 \\cdot 10^{4}\\ \\mathrm{V/m}$.
+
+**b)** Partiklarna som går rakt igenom har farten
+
+$$ v = \\frac{\\mathbb{E}}{B} = \\frac{30\\,000}{0{,}060} = 500\\,000\\ \\mathrm{m/s} $$
+
+**Svar:** Partiklarna har farten $5{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 2,
+            question: `En enkelt laddad jon (laddningen $1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$) passerar en hastighetsväljare med $\\mathbb{E} = 4{,}8 \\cdot 10^{4}\\ \\mathrm{V/m}$ och $B = 0{,}20\\ \\mathrm{T}$. Sedan kommer den in i masspektrometerns magnetfält, som har flödestätheten $0{,}40\\ \\mathrm{T}$. Jonen träffar den fotografiska plåten $28{,}6\\ \\mathrm{cm}$ från hålet, se figuren. Vilken av jonerna i tabellen är det? Atommassenheten är $1\\ \\mathrm{u} = 1{,}661 \\cdot 10^{-27}\\ \\mathrm{kg}$.
+
+<svg viewBox="22 22 296 300" width="402" height="407" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En masspektrometer. Jonen lamnar hastighetsvaljaren genom ett hal i en vagg och kommer in i ett magnetfalt B in i planet. Den foljer en halvcirkel och traffar en fotografisk plat pa vaggen 28,6 cm fran halet."><rect x="30" y="216" width="102" height="8" fill="#6b7178"/><rect x="30" y="276" width="102" height="8" fill="#6b7178"/><line x1="51.6" y1="230.6" x2="60.4" y2="239.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="60.4" y1="230.6" x2="51.6" y2="239.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="95.6" y1="230.6" x2="104.4" y2="239.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="104.4" y1="230.6" x2="95.6" y2="239.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="51.6" y1="258.6" x2="60.4" y2="267.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="60.4" y1="258.6" x2="51.6" y2="267.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="95.6" y1="258.6" x2="104.4" y2="267.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="104.4" y1="258.6" x2="95.6" y2="267.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="81" y="306" text-anchor="middle" font-size="12" fill="#0f1620">hastighetsväljare</text><rect x="140" y="26" width="8" height="214" fill="#6b7178"/><rect x="140" y="260" width="8" height="46" fill="#6b7178"/><rect x="139" y="44" width="10" height="52" fill="#3a3f47"/><text x="130" y="62" text-anchor="end" font-size="12" fill="#0f1620">fotografisk</text><text x="130" y="77" text-anchor="end" font-size="12" fill="#0f1620">plåt</text><line x1="36" y1="250" x2="150" y2="250" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 4"/><polyline points="150.0,250.0 153.9,249.9 157.8,249.7 161.7,249.2 165.6,248.6 169.5,247.9 173.3,246.9 177.1,245.8 180.8,244.6 184.4,243.1 188.0,241.6 191.6,239.8 195.0,237.9 198.4,235.9 201.6,233.7 204.8,231.4 207.9,228.9 210.8,226.4 213.6,223.6 216.4,220.8 218.9,217.9 221.4,214.8 223.7,211.6 225.9,208.4 227.9,205.0 229.8,201.6 231.6,198.0 233.1,194.4 234.6,190.8 235.8,187.1 236.9,183.3 237.9,179.5 238.6,175.6 239.2,171.7 239.7,167.8 239.9,163.9 240.0,160.0 239.9,156.1 239.7,152.2 239.2,148.3 238.6,144.4 237.9,140.5 236.9,136.7 235.8,132.9 234.6,129.2 233.1,125.6 231.6,122.0 229.8,118.4 227.9,115.0 225.9,111.6 223.7,108.4 221.4,105.2 218.9,102.1 216.4,99.2 213.6,96.4 210.8,93.6 207.9,91.1 204.8,88.6 201.6,86.3 198.4,84.1 195.0,82.1 191.6,80.2 188.0,78.4 184.4,76.9 180.8,75.4 177.1,74.2 173.3,73.1 169.5,72.1 165.6,71.4 161.7,70.8 157.8,70.3 153.9,70.1 150.0,70.0" fill="none" stroke="#2563c9" stroke-width="2.2"/><polygon points="244.5,169 240,160 235.5,169" fill="#2563c9"/><line x1="168" y1="244" x2="168" y2="76" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="4 3"/><polygon points="164.2,238.5 168,246 171.8,238.5" fill="#0f1620"/><polygon points="171.8,81.5 168,74 164.2,81.5" fill="#0f1620"/><text x="176" y="165" text-anchor="start" font-size="13" fill="#0f1620">28,6 cm</text><line x1="207.6" y1="103.6" x2="216.4" y2="112.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="216.4" y1="103.6" x2="207.6" y2="112.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="207.6" y1="207.6" x2="216.4" y2="216.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="216.4" y1="207.6" x2="207.6" y2="216.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="280.6" y1="85.6" x2="289.4" y2="94.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="289.4" y1="85.6" x2="280.6" y2="94.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="280.6" y1="155.6" x2="289.4" y2="164.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="289.4" y1="155.6" x2="280.6" y2="164.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="280.6" y1="225.6" x2="289.4" y2="234.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="289.4" y1="225.6" x2="280.6" y2="234.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="300" y="44" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text></svg>
+
+| Jon | Massa |
+|---|---|
+| neon-20 | $19{,}99\\ \\mathrm{u}$ |
+| natrium-23 | $22{,}99\\ \\mathrm{u}$ |
+| magnesium-24 | $23{,}99\\ \\mathrm{u}$ |
+| aluminium-27 | $26{,}98\\ \\mathrm{u}$ |`,
+            answer: { value: 22.99, unit: 'u', tol: 0.01 },
+            solution: `**Jonens fart.** Bara joner med rätt fart kommer igenom hastighetsväljaren:
+
+$$ v = \\frac{\\mathbb{E}}{B} = \\frac{4{,}8 \\cdot 10^{4}}{0{,}20} = 2{,}4 \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+**Banradien.** Jonen går en halvcirkel, så avståndet från hålet till träffpunkten är en diameter, $2r$:
+
+$$ r = \\frac{28{,}6}{2} = 14{,}3\\ \\mathrm{cm} = 0{,}143\\ \\mathrm{m} $$
+
+**Massan.** I masspektrometerns magnetfält är $B = 0{,}40\\ \\mathrm{T}$:
+
+$$ m = \\frac{q \\cdot B \\cdot r}{v} = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 0{,}40 \\cdot 0{,}143}{2{,}4 \\cdot 10^{5}} $$
+
+$$ m = \\frac{9{,}16344 \\cdot 10^{-21}}{2{,}4 \\cdot 10^{5}} = 3{,}8181 \\cdot 10^{-26}\\ \\mathrm{kg} $$
+
+I atommassenheter:
+
+$$ m = \\frac{3{,}8181 \\cdot 10^{-26}}{1{,}661 \\cdot 10^{-27}} = 22{,}99\\ \\mathrm{u} $$
+
+Det stämmer med natrium-23. Magnesium-24 är bara ungefär $4\\ \\%$ tyngre, men mätningen har tre värdesiffror och skiljer tydligt på $23{,}0$ och $24{,}0$.
+
+**Svar:** Jonens massa är $22{,}99\\ \\mathrm{u}$, så det är natrium-23.`,
+        },
+        {
+            level: 2,
+            question: `Tre joner går rakt igenom samma hastighetsväljare och kommer sedan in i samma magnetfält i en masspektrometer. Jon 1 har massan $m$ och laddningen $q$, jon 2 har massan $2m$ och laddningen $q$, och jon 3 har massan $2m$ och laddningen $2q$. Vilket påstående om banradierna stämmer?`,
+            choices: [
+                'Jon 3 får störst banradie, eftersom den både är tyngst och har störst laddning',
+                'Alla tre får samma banradie, eftersom de har samma fart',
+                'Jon 1 får störst banradie, eftersom den är lättast',
+                'Jon 2 får störst banradie, och jon 1 och jon 3 får lika stora banradier',
+            ],
+            correct: 3,
+            solution: `Ur formeln för masspektrometern löser vi ut banradien:
+
+$$ m = \\frac{q \\cdot B \\cdot r}{v} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v}{q \\cdot B} $$
+
+Alla tre jonerna har samma fart *v*, eftersom de har passerat samma hastighetsväljare, och de går i samma magnetfält *B*. Banradien är då proportionell mot kvoten $\\dfrac{m}{q}$:
+
+- Jon 1: $\\dfrac{m}{q}$
+- Jon 2: $\\dfrac{2m}{q} = 2 \\cdot \\dfrac{m}{q}$
+- Jon 3: $\\dfrac{2m}{2q} = \\dfrac{m}{q}$
+
+Jon 2 får dubbelt så stor banradie som de andra. Jon 3 är dubbelt så tung som jon 1, men den dubbla laddningen ger också dubbelt så stor magnetisk kraft, så banan böjs lika mycket.
+
+**Svar:** Jon 2 får störst banradie, och jon 1 och jon 3 får lika stora banradier.`,
+        },
+        {
+            level: 2,
+            question: `En hastighetsväljare är inställd så att protoner med farten $v = \\dfrac{\\mathbb{E}}{B}$ går rakt igenom. Det elektriska fältet är riktat nedåt och magnetfältet in i planet, och partiklarna rör sig åt höger.<br>a) En proton har en fart som är större än $\\dfrac{\\mathbb{E}}{B}$. Åt vilket håll böjs den av? Motivera.<br>b) En elektron har samma för höga fart. Åt vilket håll böjs den av? Motivera.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Den elektriska kraften $F_\\mathrm{e} = q \\cdot \\mathbb{E}$ beror inte på farten, men den magnetiska kraften $F_\\mathrm{m} = q \\cdot v \\cdot B$ växer med farten. Vid farten $\\dfrac{\\mathbb{E}}{B}$ är de lika stora. Är farten högre blir därför den magnetiska kraften störst, och partikeln böjs av åt det håll den magnetiska kraften verkar.
+
+**a)** På protonen verkar den elektriska kraften nedåt, längs fältet. Den magnetiska kraften är motriktad, alltså uppåt (högerhandsregeln ger samma sak). Den magnetiska kraften är nu störst, så den resulterande kraften pekar uppåt.
+
+**Svar:** Protonen böjs av uppåt.
+
+**b)** Elektronen har negativ laddning, så båda krafterna byter riktning. Den elektriska kraften verkar uppåt, mot den positiva plattan, och den magnetiska kraften nedåt. Den magnetiska kraften är störst, så den resulterande kraften pekar nedåt.
+
+**Svar:** Elektronen böjs av nedåt.`,
+        },
+        {
+            level: 2,
+            question: `Heliumjoner med massan $6{,}649 \\cdot 10^{-27}\\ \\mathrm{kg}$ och laddningen $1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ accelereras från vila genom spänningen $1{,}2\\ \\mathrm{kV}$. Därefter ska de passera en hastighetsväljare där det elektriska fältet är $2{,}5 \\cdot 10^{4}\\ \\mathrm{V/m}$. Vilken magnetisk flödestäthet ska hastighetsväljaren ha? Ange svaret i T.`,
+            answer: { value: 0.10, unit: 'T', tol: 0.05 },
+            solution: `**Jonernas fart.** Det elektriska fältet uträttar arbetet $q \\cdot U$ på jonerna, och det blir rörelseenergi:
+
+$$ q \\cdot U = \\frac{m \\cdot v^2}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} $$
+
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+U = 1{,}2\\ \\mathrm{kV} = 1\\,200\\ \\mathrm{V} \\\\
+m = 6{,}649 \\cdot 10^{-27}\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$ v = \\sqrt{\\frac{2 \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 1\\,200}{6{,}649 \\cdot 10^{-27}}} = \\sqrt{5{,}7825 \\cdot 10^{10}} = 2{,}4047 \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+**Flödestätheten.** Ur sambandet för hastighetsväljaren:
+
+$$ v = \\frac{\\mathbb{E}}{B} \\quad\\Leftrightarrow\\quad B = \\frac{\\mathbb{E}}{v} = \\frac{2{,}5 \\cdot 10^{4}}{2{,}4047 \\cdot 10^{5}} = 0{,}10396\\ \\mathrm{T} $$
+
+Spänningen och fältet har två värdesiffror, så vi avrundar till två värdesiffror.
+
+**Svar:** Flödestätheten ska vara $0{,}10\\ \\mathrm{T}$.`,
+        },
+        {
+            level: 3,
+            question: `I en masspektrometer har hastighetsväljaren det elektriska fältet $\\mathbb{E}$ och den magnetiska flödestätheten $B_1$. Jonerna kommer sedan in i ett annat magnetfält med flödestätheten $B_2$, går en halvcirkel och träffar en fotografisk plåt på avståndet $x$ från hålet.<br>a) Visa att jonens massa ges av $m = \\dfrac{q \\cdot B_1 \\cdot B_2 \\cdot x}{2\\mathbb{E}}$.<br>b) Hastighetsväljaren har $\\mathbb{E} = 6{,}0 \\cdot 10^{4}\\ \\mathrm{V/m}$ och $B_1 = 0{,}30\\ \\mathrm{T}$, och $B_2 = 0{,}45\\ \\mathrm{T}$. Hur långt från hålet träffar en klorjon $^{35}\\mathrm{Cl}^{-}$ med massan $34{,}97\\ \\mathrm{u}$ och laddningen $-1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$? Hamnar den på samma sida om hålet som positiva joner? Atommassenheten är $1\\ \\mathrm{u} = 1{,}661 \\cdot 10^{-27}\\ \\mathrm{kg}$.<br>c) Det elektriska fältet i hastighetsväljaren fördubblas, medan $B_1$ och $B_2$ behålls. Var träffar klorjonerna nu?`,
+            answer: { value: 0.32, unit: 'm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.32, unit: 'm', etikett: 'avstånd från hålet' },
+                { del: 'c', value: 0.64, unit: 'm', etikett: 'avstånd från hålet' },
+            ],
+            solution: `**a)** I hastighetsväljaren går bara joner med farten
+
+$$ v = \\frac{\\mathbb{E}}{B_1} \\tag{1} $$
+
+rakt igenom. I det andra magnetfältet är den magnetiska kraften centripetalkraft, och formeln för masspektrometern ger med $r = \\dfrac{x}{2}$, eftersom jonen går en halvcirkel och avståndet till träffpunkten är en diameter:
+
+$$ m = \\frac{q \\cdot B_2 \\cdot r}{v} = \\frac{q \\cdot B_2 \\cdot x}{2v} \\tag{2} $$
+
+Farten ur (1), $v = \\dfrac{\\mathbb{E}}{B_1}$, insatt i (2) ger
+
+$$ m = \\frac{q \\cdot B_2 \\cdot x}{2 \\cdot \\dfrac{\\mathbb{E}}{B_1}} = \\frac{q \\cdot B_1 \\cdot B_2 \\cdot x}{2\\mathbb{E}} $$
+
+vilket skulle visas.
+
+**b)** Vi löser ut *x* och räknar med laddningens belopp:
+
+$$ m = \\frac{q \\cdot B_1 \\cdot B_2 \\cdot x}{2\\mathbb{E}} \\quad\\Leftrightarrow\\quad x = \\frac{2 \\cdot m \\cdot \\mathbb{E}}{q \\cdot B_1 \\cdot B_2} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 34{,}97\\ \\mathrm{u} = 34{,}97 \\cdot 1{,}661 \\cdot 10^{-27} = 5{,}8085 \\cdot 10^{-26}\\ \\mathrm{kg} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+\\mathbb{E} = 6{,}0 \\cdot 10^{4}\\ \\mathrm{V/m} \\\\
+B_1 = 0{,}30\\ \\mathrm{T} \\\\
+B_2 = 0{,}45\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ x = \\frac{2 \\cdot 5{,}8085 \\cdot 10^{-26} \\cdot 6{,}0 \\cdot 10^{4}}{1{,}602 \\cdot 10^{-19} \\cdot 0{,}30 \\cdot 0{,}45} = \\frac{6{,}9702 \\cdot 10^{-21}}{2{,}1627 \\cdot 10^{-20}} = 0{,}3223\\ \\mathrm{m} $$
+
+Klorjonen kommer igenom hastighetsväljaren, eftersom villkoret $v = \\dfrac{\\mathbb{E}}{B_1}$ inte beror på laddningens tecken. I det andra magnetfältet är den magnetiska kraften däremot motriktad mot kraften på en positiv jon med samma rörelseriktning, så banan böjs åt andra hållet.
+
+**Svar:** Klorjonen träffar $0{,}32\\ \\mathrm{m}$ från hålet, på motsatt sida om hålet jämfört med positiva joner.
+
+**c)** Enligt uttrycket i b) är $x$ proportionellt mot $\\mathbb{E}$. Med dubbelt så starkt fält släpper hastighetsväljaren igenom joner med dubbelt så hög fart, och de böjs av mindre och går en dubbelt så stor halvcirkel:
+
+$$ x = 2 \\cdot 0{,}3223 = 0{,}6446\\ \\mathrm{m} $$
+
+**Svar:** Klorjonerna träffar nu $0{,}64\\ \\mathrm{m}$ från hålet.`,
+        },
+        {
+            level: 3,
+            question: `Litium finns som två isotoper, litium-6 med massan $6{,}015\\ \\mathrm{u}$ och litium-7 med massan $7{,}016\\ \\mathrm{u}$. Enkelt laddade litiumjoner (laddningen $1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$) passerar en hastighetsväljare inställd på farten $1{,}2 \\cdot 10^{5}\\ \\mathrm{m/s}$ och kommer sedan in i en masspektrometer. Träffpunkterna för de två isotoperna på den fotografiska plåten ska ligga $1{,}0\\ \\mathrm{cm}$ från varandra. Atommassenheten är $1\\ \\mathrm{u} = 1{,}661 \\cdot 10^{-27}\\ \\mathrm{kg}$.<br>a) Ställ upp ett allmänt uttryck för avståndet $\\Delta x$ mellan träffpunkterna och bestäm vilken flödestäthet masspektrometern ska ha.<br>b) Hur långt från hålet träffar de två isotoperna?<br>c) Avståndet mellan träffpunkterna ska fördubblas. Ge två olika sätt att göra det och motivera med uttrycket från a).`,
+            answer: { value: 0.25, unit: 'T' },
+            delsvar: [
+                { del: 'a', value: 0.25, unit: 'T', etikett: '$B =$' },
+                { del: 'b', value: 0.060, unit: 'm', etikett: 'litium-6' },
+                { del: 'b', value: 0.070, unit: 'm', etikett: 'litium-7' },
+                { del: 'c' },
+            ],
+            solution: `**a)** En jon går en halvcirkel, så den träffar plåten på avståndet $x = 2r$ från hålet. Ur formeln för masspektrometern:
+
+$$ m = \\frac{q \\cdot B \\cdot r}{v} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v}{q \\cdot B} \\quad\\Rightarrow\\quad x = \\frac{2 \\cdot m \\cdot v}{q \\cdot B} $$
+
+Isotoperna har samma laddning och samma fart och går i samma magnetfält. Skillnaden i träffpunkt kommer bara från skillnaden i massa, $\\Delta m$:
+
+$$ \\Delta x = \\frac{2 \\cdot \\Delta m \\cdot v}{q \\cdot B} \\quad\\Leftrightarrow\\quad B = \\frac{2 \\cdot \\Delta m \\cdot v}{q \\cdot \\Delta x} $$
+
+Massskillnaden är
+
+$$ \\Delta m = (7{,}016 - 6{,}015)\\ \\mathrm{u} = 1{,}001 \\cdot 1{,}661 \\cdot 10^{-27}\\ \\mathrm{kg} = 1{,}66266 \\cdot 10^{-27}\\ \\mathrm{kg} $$
+
+$$
+\\left[ \\begin{array}{l}
+\\Delta m = 1{,}66266 \\cdot 10^{-27}\\ \\mathrm{kg} \\\\
+v = 1{,}2 \\cdot 10^{5}\\ \\mathrm{m/s} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+\\Delta x = 1{,}0\\ \\mathrm{cm} = 0{,}010\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{2 \\cdot 1{,}66266 \\cdot 10^{-27} \\cdot 1{,}2 \\cdot 10^{5}}{1{,}602 \\cdot 10^{-19} \\cdot 0{,}010} = \\frac{3{,}99039 \\cdot 10^{-22}}{1{,}602 \\cdot 10^{-21}} = 0{,}24909\\ \\mathrm{T} $$
+
+**Svar:** $\\Delta x = \\dfrac{2 \\cdot \\Delta m \\cdot v}{q \\cdot B}$, och flödestätheten ska vara $0{,}25\\ \\mathrm{T}$.
+
+**b)** Med $B = 0{,}24909\\ \\mathrm{T}$ i uttrycket $x = \\dfrac{2 \\cdot m \\cdot v}{q \\cdot B}$, där nämnaren är $q \\cdot B = 1{,}602 \\cdot 10^{-19} \\cdot 0{,}24909 = 3{,}99042 \\cdot 10^{-20}$:
+
+$$ x_6 = \\frac{2 \\cdot 6{,}015 \\cdot 1{,}661 \\cdot 10^{-27} \\cdot 1{,}2 \\cdot 10^{5}}{3{,}99042 \\cdot 10^{-20}} = \\frac{2{,}39782 \\cdot 10^{-21}}{3{,}99042 \\cdot 10^{-20}} = 0{,}0601\\ \\mathrm{m} $$
+
+$$ x_7 = \\frac{2 \\cdot 7{,}016 \\cdot 1{,}661 \\cdot 10^{-27} \\cdot 1{,}2 \\cdot 10^{5}}{3{,}99042 \\cdot 10^{-20}} = \\frac{2{,}79686 \\cdot 10^{-21}}{3{,}99042 \\cdot 10^{-20}} = 0{,}0701\\ \\mathrm{m} $$
+
+Skillnaden är $0{,}0701 - 0{,}0601 = 0{,}0100\\ \\mathrm{m}$, som den ska vara.
+
+**Svar:** Litium-6 träffar $6{,}0\\ \\mathrm{cm}$ och litium-7 träffar $7{,}0\\ \\mathrm{cm}$ från hålet.
+
+**c)** I uttrycket $\\Delta x = \\dfrac{2 \\cdot \\Delta m \\cdot v}{q \\cdot B}$ är $\\Delta m$ och $q$ bestämda av jonerna. Avståndet är proportionellt mot farten *v* och omvänt proportionellt mot flödestätheten *B*.
+
+**Svar:** Man kan halvera flödestätheten i masspektrometern till cirka $0{,}12\\ \\mathrm{T}$, eller ställa in hastighetsväljaren på dubbla farten, $2{,}4 \\cdot 10^{5}\\ \\mathrm{m/s}$, till exempel genom att fördubbla det elektriska fältet. I båda fallen fördubblas också avståndet från hålet, så plåten måste räcka till cirka $14\\ \\mathrm{cm}$.`,
+        },
+        {
+            level: 3,
+            question: `En forskare undersöker ett okänt prov i en masspektrometer. Hastighetsväljaren har $\\mathbb{E} = 3{,}0 \\cdot 10^{4}\\ \\mathrm{V/m}$ och $B = 0{,}20\\ \\mathrm{T}$, och masspektrometerns magnetfält är $0{,}30\\ \\mathrm{T}$. Den kraftigaste fläcken på plåten ligger $12{,}4\\ \\mathrm{cm}$ från hålet. Atommassenheten är $1\\ \\mathrm{u} = 1{,}661 \\cdot 10^{-27}\\ \\mathrm{kg}$ och elementarladdningen $1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.<br>a) Bestäm kvoten $\\dfrac{m}{q}$ för jonerna i fläcken. Ange svaret i kg/C.<br>b) Forskaren tror att fläcken kommer från kol-12, $^{12}\\mathrm{C}^{+}$, men en kollega menar att det kan vara magnesium-24 som förlorat två elektroner, $^{24}\\mathrm{Mg}^{2+}$. Visa att båda förklaringarna stämmer med mätningen.<br>c) Magnesium består till $79\\ \\%$ av magnesium-24, $10\\ \\%$ magnesium-25 och $11\\ \\%$ magnesium-26, och en del av magnesiumjonerna förlorar bara en elektron. Kol består nästan bara av kol-12. Föreslå hur forskaren kan avgöra vilket ämne det är genom att leta efter fler fläckar på plåten, och beräkna var de ska ligga.`,
+            answer: { value: 1.24e-7, unit: 'kg/C' },
+            delsvar: [
+                { del: 'a', value: 1.24e-7, unit: 'kg/C', etikett: '$\\dfrac{m}{q} =$' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Farten ur hastighetsväljaren:
+
+$$ v = \\frac{\\mathbb{E}}{B} = \\frac{3{,}0 \\cdot 10^{4}}{0{,}20} = 1{,}5 \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+Jonerna går en halvcirkel, så banradien är halva avståndet till fläcken: $r = \\dfrac{12{,}4}{2} = 6{,}2\\ \\mathrm{cm} = 0{,}062\\ \\mathrm{m}$. Formeln för masspektrometern, med $B = 0{,}30\\ \\mathrm{T}$ i det andra magnetfältet, ger
+
+$$ m = \\frac{q \\cdot B \\cdot r}{v} \\quad\\Leftrightarrow\\quad \\frac{m}{q} = \\frac{B \\cdot r}{v} = \\frac{0{,}30 \\cdot 0{,}062}{1{,}5 \\cdot 10^{5}} = 1{,}24 \\cdot 10^{-7}\\ \\mathrm{kg/C} $$
+
+**Svar:** Kvoten är $\\dfrac{m}{q} = 1{,}24 \\cdot 10^{-7}\\ \\mathrm{kg/C}$.
+
+**b)** Masspektrometern mäter bara kvoten mellan massa och laddning. Vi räknar ut kvoten för de två förslagen.
+
+Kol-12 med en elementarladdning:
+
+$$ \\frac{m}{q} = \\frac{12{,}00 \\cdot 1{,}661 \\cdot 10^{-27}}{1{,}602 \\cdot 10^{-19}} = 1{,}244 \\cdot 10^{-7}\\ \\mathrm{kg/C} $$
+
+Magnesium-24 med två elementarladdningar:
+
+$$ \\frac{m}{q} = \\frac{23{,}99 \\cdot 1{,}661 \\cdot 10^{-27}}{2 \\cdot 1{,}602 \\cdot 10^{-19}} = 1{,}244 \\cdot 10^{-7}\\ \\mathrm{kg/C} $$
+
+Båda stämmer med det uppmätta $1{,}24 \\cdot 10^{-7}\\ \\mathrm{kg/C}$. Dubbel massa och dubbel laddning ger samma kvot och därför samma bana.
+
+**Svar:** Båda jonerna har $\\dfrac{m}{q} \\approx 1{,}24 \\cdot 10^{-7}\\ \\mathrm{kg/C}$, så båda ger fläcken $12{,}4\\ \\mathrm{cm}$ från hålet.
+
+**c)** Ur formeln för masspektrometern är $x = 2r = \\dfrac{2v}{B} \\cdot \\dfrac{m}{q}$, med samma *v* och *B* för alla joner. Avståndet till fläcken är alltså proportionellt mot kvoten $\\dfrac{m}{q}$. Fläcken för $^{24}\\mathrm{Mg}^{2+}$ hör till kvoten $12\\ \\mathrm{u}$ per elementarladdning och ligger på $12{,}4\\ \\mathrm{cm}$. Andra joner hamnar på avståndet $12{,}4\\ \\mathrm{cm}$ gånger kvoten mellan deras $\\dfrac{m}{q}$ och $12\\ \\mathrm{u}$ per elementarladdning:
+
+- $^{24}\\mathrm{Mg}^{+}$: kvoten är $24\\ \\mathrm{u}$ per elementarladdning, alltså dubbelt så stor, och fläcken hamnar på $2 \\cdot 12{,}4 = 24{,}8\\ \\mathrm{cm}$.
+- $^{25}\\mathrm{Mg}^{2+}$: kvoten är $12{,}5\\ \\mathrm{u}$ per elementarladdning, och fläcken hamnar på $12{,}4 \\cdot \\dfrac{12{,}5}{12} = 12{,}9\\ \\mathrm{cm}$.
+- $^{26}\\mathrm{Mg}^{2+}$: kvoten är $13\\ \\mathrm{u}$ per elementarladdning, och fläcken hamnar på $12{,}4 \\cdot \\dfrac{13}{12} = 13{,}4\\ \\mathrm{cm}$.
+
+Kol ger ingen fläck vid $12{,}9\\ \\mathrm{cm}$ eller $24{,}8\\ \\mathrm{cm}$. (Vid $13{,}4\\ \\mathrm{cm}$ kan kol-13 ge en svag fläck, så den fläcken avgör inget.) Är det magnesium ska fläcken vid $12{,}9\\ \\mathrm{cm}$ vara ungefär en åttondel så kraftig som huvudfläcken, eftersom $\\dfrac{10}{79} \\approx 0{,}13$.
+
+**Svar:** Forskaren letar efter fläckar $12{,}9\\ \\mathrm{cm}$ och $24{,}8\\ \\mathrm{cm}$ från hålet. Finns de är provet magnesium, och saknas de är det kol.`,
+        },
+        {
+            level: 3,
+            question: `Joner accelereras från vila genom spänningen *U* och går sedan in i en hastighetsväljare med ett fast elektriskt fält $\\mathbb{E}$. Den magnetiska flödestätheten *B* i hastighetsväljaren ställs in tills jonerna går rakt igenom.<br>a) Visa att den flödestäthet som släpper igenom jonerna är $B = \\mathbb{E} \\cdot \\sqrt{\\dfrac{m}{2 q U}}$.<br>b) Protoner går rakt igenom när $B = 40\\ \\mathrm{mT}$. Vid vilken flödestäthet går alfapartiklar igenom, om de accelereras genom samma spänning? Räkna med att en alfapartikel har fyra gånger protonens massa och dubbla protonens laddning. Ange svaret i mT.<br>c) Deuteroner har dubbelt så stor massa som protoner och samma laddning. Kan apparaten användas för att skilja deuteroner från alfapartiklar? Motivera.`,
+            answer: { value: 57, unit: 'mT' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 57, unit: 'mT', etikett: '$B =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vid accelerationen uträttar det elektriska fältet arbetet $q \\cdot U$, som blir rörelseenergi:
+
+$$ q \\cdot U = \\frac{m \\cdot v^2}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 q U}{m}} \\tag{1} $$
+
+Jonerna går rakt igenom hastighetsväljaren när
+
+$$ v = \\frac{\\mathbb{E}}{B} \\quad\\Leftrightarrow\\quad B = \\frac{\\mathbb{E}}{v} \\tag{2} $$
+
+Farten ur (1), $v = \\sqrt{\\dfrac{2 q U}{m}}$, insatt i (2) ger
+
+$$ B = \\frac{\\mathbb{E}}{\\sqrt{\\dfrac{2 q U}{m}}} = \\mathbb{E} \\cdot \\sqrt{\\frac{m}{2 q U}} $$
+
+vilket skulle visas.
+
+**b)** Med samma $\\mathbb{E}$ och *U* är *B* proportionell mot $\\sqrt{\\dfrac{m}{q}}$. För alfapartikeln är $m = 4 m_\\mathrm{p}$ och $q = 2e$, så
+
+$$ \\frac{B_\\alpha}{B_\\mathrm{p}} = \\sqrt{\\frac{4 m_\\mathrm{p} / (2e)}{m_\\mathrm{p} / e}} = \\sqrt{2} $$
+
+$$ B_\\alpha = \\sqrt{2} \\cdot 40 = 56{,}57\\ \\mathrm{mT} $$
+
+Rimligt: alfapartikeln får dubbelt så stor rörelseenergi men har fyra gånger massan, så den blir långsammare än protonen, och lägre fart kräver större *B* enligt (2).
+
+**Svar:** Alfapartiklarna går igenom vid $57\\ \\mathrm{mT}$.
+
+**c)** För deuteronen är $m = 2 m_\\mathrm{p}$ och $q = e$:
+
+$$ \\frac{B_\\mathrm{d}}{B_\\mathrm{p}} = \\sqrt{\\frac{2 m_\\mathrm{p} / e}{m_\\mathrm{p} / e}} = \\sqrt{2} $$
+
+Deuteroner och alfapartiklar har samma kvot $\\dfrac{m}{q}$ (med de avrundade massorna) och kommer därför igenom vid samma flödestäthet. De får också samma fart, eftersom farten i (1) bara beror på $\\dfrac{m}{q}$. De riktiga massorna skiljer sig med mindre än en procent, så skillnaden i *B* blir för liten för att mäta med en sådan apparat.
+
+**Svar:** Nej. Deuteroner och alfapartiklar har (nästan) samma kvot $\\dfrac{m}{q}$ och går igenom vid samma flödestäthet, så apparaten kan inte skilja dem åt.`,
+        },
+        {
+            level: 3,
+            question: `Ett okänt grundämne joniseras så att jonerna får laddningen $1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$. En hastighetsväljare släpper igenom jonerna med farten $6{,}0 \\cdot 10^{4}\\ \\mathrm{m/s}$. I masspektrometern ändras flödestätheten *B*, och för varje värde mäts avståndet *x* från hålet till fläcken på plåten:
+
+| $B$ (T) | 0,20 | 0,25 | 0,30 | 0,40 | 0,50 |
+|---|---|---|---|---|---|
+| $x$ (cm) | 24,7 | 20,0 | 18,3 | 12,5 | 9,9 |
+
+a) Visa att produkten $x \\cdot B$ teoretiskt ska vara lika stor i alla mätningar.<br>b) En av mätningarna är felaktig. Vilken? Motivera.<br>c) Bestäm jonernas massa med hjälp av de övriga mätningarna och avgör vilken av jonerna argon-40 ($39{,}96\\ \\mathrm{u}$), kalium-39 ($38{,}96\\ \\mathrm{u}$), kalium-41 ($40{,}96\\ \\mathrm{u}$) och klor-37 ($36{,}97\\ \\mathrm{u}$) det är. Atommassenheten är $1\\ \\mathrm{u} = 1{,}661 \\cdot 10^{-27}\\ \\mathrm{kg}$.`,
+            answer: { value: 40, unit: 'u', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 40, unit: 'u', tol: 0.02, etikett: '$m =$' },
+            ],
+            solution: `**a)** Jonen går en halvcirkel, så $x = 2r$. Formeln för masspektrometern ger
+
+$$ m = \\frac{q \\cdot B \\cdot r}{v} = \\frac{q \\cdot B \\cdot x}{2v} \\quad\\Leftrightarrow\\quad x \\cdot B = \\frac{2 \\cdot m \\cdot v}{q} $$
+
+Massan, farten och laddningen är desamma i alla mätningar, så högerledet är konstant. Produkten $x \\cdot B$ ska därför vara lika stor varje gång.
+
+**b)** Vi räknar ut produkten för varje mätning, med *x* i meter:
+
+| $B$ (T) | 0,20 | 0,25 | 0,30 | 0,40 | 0,50 |
+|---|---|---|---|---|---|
+| $x \\cdot B$ (T·m) | 0,0494 | 0,0500 | 0,0549 | 0,0500 | 0,0495 |
+
+Fyra av produkterna ligger mellan $0{,}0494$ och $0{,}0500\\ \\mathrm{T \\cdot m}$, inom ungefär en procent av varandra. Mätningen vid $0{,}30\\ \\mathrm{T}$ ger ungefär $10\\ \\%$ för mycket. Med medelvärdet av de övriga borde fläcken ha legat vid $\\dfrac{0{,}049725}{0{,}30} = 0{,}166\\ \\mathrm{m}$, alltså $16{,}6\\ \\mathrm{cm}$ och inte $18{,}3\\ \\mathrm{cm}$.
+
+**Svar:** Mätningen vid $B = 0{,}30\\ \\mathrm{T}$ är felaktig, eftersom dess produkt $x \\cdot B$ avviker tydligt från de övriga.
+
+**c)** Medelvärdet av de fyra godtagbara produkterna:
+
+$$ x \\cdot B = \\frac{0{,}0494 + 0{,}0500 + 0{,}0500 + 0{,}0495}{4} = 0{,}049725\\ \\mathrm{T \\cdot m} $$
+
+Ur uttrycket i a):
+
+$$ x \\cdot B = \\frac{2 \\cdot m \\cdot v}{q} \\quad\\Leftrightarrow\\quad m = \\frac{q \\cdot x \\cdot B}{2v} = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 0{,}049725}{2 \\cdot 6{,}0 \\cdot 10^{4}} = 6{,}6383 \\cdot 10^{-26}\\ \\mathrm{kg} $$
+
+$$ m = \\frac{6{,}6383 \\cdot 10^{-26}}{1{,}661 \\cdot 10^{-27}} = 39{,}97\\ \\mathrm{u} $$
+
+Det stämmer med argon-40. Hade den felaktiga mätningen tagits med hade medelvärdet blivit $0{,}05076\\ \\mathrm{T \\cdot m}$ och massan cirka $40{,}8\\ \\mathrm{u}$, vilket felaktigt pekar mot kalium-41. Därför var det viktigt att sortera bort den.
+
+**Svar:** Jonernas massa är ungefär $40\\ \\mathrm{u}$, så det är argon-40.`,
+        },
+        {
+            level: 3,
+            question: `I en masspektrometer täcker den fotografiska plåten väggen från $8{,}0\\ \\mathrm{cm}$ till $32\\ \\mathrm{cm}$ från hålet, se figuren. Hastighetsväljaren har $\\mathbb{E} = 4{,}0 \\cdot 10^{4}\\ \\mathrm{V/m}$ och $B_1 = 0{,}20\\ \\mathrm{T}$, och magnetfältet i masspektrometern är $B_2 = 0{,}50\\ \\mathrm{T}$. Jonerna är enkelt laddade (laddningen $1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$). Atommassenheten är $1\\ \\mathrm{u} = 1{,}661 \\cdot 10^{-27}\\ \\mathrm{kg}$.
+
+<svg viewBox="22 40 296 322" width="402" height="437" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En masspektrometer dar jonerna kommer in genom ett hal i en vagg i ett magnetfalt B in i planet. Den fotografiska platen tacker vaggen fran 8,0 cm till 32 cm fran halet."><rect x="30" y="256" width="102" height="8" fill="#6b7178"/><rect x="30" y="316" width="102" height="8" fill="#6b7178"/><line x1="51.6" y1="270.6" x2="60.4" y2="279.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="60.4" y1="270.6" x2="51.6" y2="279.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="95.6" y1="270.6" x2="104.4" y2="279.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="104.4" y1="270.6" x2="95.6" y2="279.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="51.6" y1="298.6" x2="60.4" y2="307.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="60.4" y1="298.6" x2="51.6" y2="307.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="95.6" y1="298.6" x2="104.4" y2="307.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="104.4" y1="298.6" x2="95.6" y2="307.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="81" y="346" text-anchor="middle" font-size="12" fill="#0f1620">hastighetsväljare</text><rect x="140" y="44" width="8" height="236" fill="#6b7178"/><rect x="140" y="300" width="8" height="46" fill="#6b7178"/><rect x="139" y="66" width="10" height="168" fill="#3a3f47"/><text x="130" y="150" text-anchor="end" font-size="12" fill="#0f1620">fotografisk</text><text x="130" y="165" text-anchor="end" font-size="12" fill="#0f1620">plåt</text><line x1="40" y1="290" x2="96" y2="290" stroke="#0f1620" stroke-width="2.2" stroke-linecap="butt"/><polygon points="96,294.5 105,290 96,285.5" fill="#0f1620"/><text x="72" y="282" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">v</tspan></text><line x1="150" y1="290" x2="250" y2="290" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="150" y1="234" x2="172" y2="234" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="150" y1="66" x2="250" y2="66" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="3 3"/><line x1="166" y1="283" x2="166" y2="241" stroke="#0f1620" stroke-width="1.1"/><polygon points="162.2,282.5 166,290 169.8,282.5" fill="#0f1620"/><polygon points="169.8,241.5 166,234 162.2,241.5" fill="#0f1620"/><text x="173" y="267" text-anchor="start" font-size="13" fill="#0f1620">8,0 cm</text><line x1="244" y1="283" x2="244" y2="73" stroke="#0f1620" stroke-width="1.1"/><polygon points="240.2,282.5 244,290 247.8,282.5" fill="#0f1620"/><polygon points="247.8,73.5 244,66 240.2,73.5" fill="#0f1620"/><text x="236" y="183" text-anchor="end" font-size="13" fill="#0f1620">32 cm</text><line x1="190.6" y1="95.6" x2="199.4" y2="104.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="199.4" y1="95.6" x2="190.6" y2="104.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="190.6" y1="155.6" x2="199.4" y2="164.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="199.4" y1="155.6" x2="190.6" y2="164.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="285.6" y1="105.6" x2="294.4" y2="114.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="294.4" y1="105.6" x2="285.6" y2="114.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="285.6" y1="185.6" x2="294.4" y2="194.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="294.4" y1="185.6" x2="285.6" y2="194.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="285.6" y1="257.6" x2="294.4" y2="266.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="294.4" y1="257.6" x2="285.6" y2="266.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="195.6" y1="233.6" x2="204.4" y2="242.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><line x1="204.4" y1="233.6" x2="195.6" y2="242.4" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><text x="300" y="62" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text></svg>
+
+a) Inom vilket massintervall kan joner registreras? Ange svaret i u.<br>b) Man vill undersöka xenon, vars isotoper har massor från $123{,}9\\ \\mathrm{u}$ (xenon-124) till $135{,}9\\ \\mathrm{u}$ (xenon-136). Jonerna är enkelt laddade, och alla isotoperna ska hamna på plåten samtidigt. Magnetfälten behålls, men det elektriska fältet i hastighetsväljaren får ändras. Inom vilket intervall ska det elektriska fältet ligga?<br>c) Fläckarna för de olika isotoperna ska ligga så långt isär som möjligt. Vilket elektriskt fält ska väljas, och hur långt från varandra hamnar då fläckarna för xenon-124 och xenon-136?`,
+            answer: { value: 0.028, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 9.6, unit: 'u', etikett: 'minsta massa' },
+                { del: 'a', value: 39, unit: 'u', etikett: 'största massa' },
+                { del: 'b', value: 3.1e3, unit: 'V/m', etikett: 'minsta fält' },
+                { del: 'b', value: 1.1e4, unit: 'V/m', tol: 0.05, etikett: 'största fält' },
+                { del: 'c', value: 0.028, unit: 'm', etikett: 'avstånd mellan fläckarna' },
+            ],
+            solution: `**a)** Jonerna som kommer igenom hastighetsväljaren har farten
+
+$$ v = \\frac{\\mathbb{E}}{B_1} = \\frac{4{,}0 \\cdot 10^{4}}{0{,}20} = 2{,}0 \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+En jon går en halvcirkel och träffar väggen på avståndet $x = 2r$. Formeln för masspektrometern ger
+
+$$ m = \\frac{q \\cdot B_2 \\cdot r}{v} = \\frac{q \\cdot B_2 \\cdot x}{2v} $$
+
+Massan är proportionell mot *x*, så plåtens närmaste kant ger den minsta massan och den bortre kanten den största.
+
+$$ m_\\mathrm{min} = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 0{,}50 \\cdot 0{,}080}{2 \\cdot 2{,}0 \\cdot 10^{5}} = \\frac{6{,}408 \\cdot 10^{-21}}{4{,}0 \\cdot 10^{5}} = 1{,}602 \\cdot 10^{-26}\\ \\mathrm{kg} $$
+
+$$ m_\\mathrm{max} = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 0{,}50 \\cdot 0{,}32}{2 \\cdot 2{,}0 \\cdot 10^{5}} = \\frac{2{,}5632 \\cdot 10^{-20}}{4{,}0 \\cdot 10^{5}} = 6{,}408 \\cdot 10^{-26}\\ \\mathrm{kg} $$
+
+I atommassenheter:
+
+$$ m_\\mathrm{min} = \\frac{1{,}602 \\cdot 10^{-26}}{1{,}661 \\cdot 10^{-27}} = 9{,}645\\ \\mathrm{u} \\qquad m_\\mathrm{max} = \\frac{6{,}408 \\cdot 10^{-26}}{1{,}661 \\cdot 10^{-27}} = 38{,}58\\ \\mathrm{u} $$
+
+**Svar:** Joner med massor från cirka $9{,}6\\ \\mathrm{u}$ till $39\\ \\mathrm{u}$ kan registreras.
+
+**b)** Farten ur hastighetsväljaren, $v = \\dfrac{\\mathbb{E}}{B_1}$, insatt i formeln ovan ger avståndet från hålet:
+
+$$ m = \\frac{q \\cdot B_2 \\cdot x}{2v} = \\frac{q \\cdot B_1 \\cdot B_2 \\cdot x}{2\\mathbb{E}} \\quad\\Leftrightarrow\\quad x = \\frac{2 \\cdot m \\cdot \\mathbb{E}}{q \\cdot B_1 \\cdot B_2} \\tag{1} $$
+
+Vid ett givet fält $\\mathbb{E}$ är *x* proportionellt mot massan, så xenon-136 hamnar längst bort och xenon-124 närmast hålet. Alla isotoper hamnar på plåten om båda dessa villkor är uppfyllda:
+
+- xenon-136 får inte hamna bortom plåtens bortre kant, $x_{136} \\leq 0{,}32\\ \\mathrm{m}$, vilket ger en övre gräns för $\\mathbb{E}$,
+- xenon-124 får inte hamna innanför plåtens närmaste kant, $x_{124} \\geq 0{,}080\\ \\mathrm{m}$, vilket ger en undre gräns för $\\mathbb{E}$.
+
+Vi löser ut $\\mathbb{E}$ ur (1), $\\mathbb{E} = \\dfrac{q \\cdot B_1 \\cdot B_2 \\cdot x}{2m}$, där $q \\cdot B_1 \\cdot B_2 = 1{,}602 \\cdot 10^{-19} \\cdot 0{,}20 \\cdot 0{,}50 = 1{,}602 \\cdot 10^{-20}$:
+
+$$
+\\left[ \\begin{array}{l}
+m_{136} = 135{,}9 \\cdot 1{,}661 \\cdot 10^{-27} = 2{,}25730 \\cdot 10^{-25}\\ \\mathrm{kg} \\\\
+m_{124} = 123{,}9 \\cdot 1{,}661 \\cdot 10^{-27} = 2{,}05798 \\cdot 10^{-25}\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$ \\mathbb{E}_\\mathrm{max} = \\frac{1{,}602 \\cdot 10^{-20} \\cdot 0{,}32}{2 \\cdot 2{,}25730 \\cdot 10^{-25}} = \\frac{5{,}1264 \\cdot 10^{-21}}{4{,}51460 \\cdot 10^{-25}} = 11\\,355\\ \\mathrm{V/m} $$
+
+$$ \\mathbb{E}_\\mathrm{min} = \\frac{1{,}602 \\cdot 10^{-20} \\cdot 0{,}080}{2 \\cdot 2{,}05798 \\cdot 10^{-25}} = \\frac{1{,}2816 \\cdot 10^{-21}}{4{,}11596 \\cdot 10^{-25}} = 3\\,114\\ \\mathrm{V/m} $$
+
+Rimligt: isotoperna skiljer sig bara med knappt $10\\ \\%$ i massa, medan plåtens bortre kant ligger fyra gånger så långt från hålet som den närmaste. Därför finns ett brett intervall av fält där alla får plats. Fälten är också mycket svagare än $4{,}0 \\cdot 10^{4}\\ \\mathrm{V/m}$, eftersom de tunga xenonjonerna måste vara långsamma för att inte hamna bortom plåten.
+
+**Svar:** Det elektriska fältet ska ligga mellan cirka $3{,}1 \\cdot 10^{3}\\ \\mathrm{V/m}$ och $1{,}1 \\cdot 10^{4}\\ \\mathrm{V/m}$.
+
+**c)** Ur (1) är avståndet mellan två fläckar
+
+$$ \\Delta x = x_{136} - x_{124} = \\frac{2 \\cdot (m_{136} - m_{124}) \\cdot \\mathbb{E}}{q \\cdot B_1 \\cdot B_2} $$
+
+Avståndet är proportionellt mot $\\mathbb{E}$, så fläckarna hamnar längst isär med det största tillåtna fältet från b), $\\mathbb{E}_\\mathrm{max} = 11\\,355\\ \\mathrm{V/m}$. Då ligger xenon-136 precis vid plåtens bortre kant, $x_{136} = 0{,}32\\ \\mathrm{m}$. Vid samma fält är *x* proportionellt mot massan, så
+
+$$ x_{124} = 0{,}32 \\cdot \\frac{123{,}9}{135{,}9} = 0{,}29174\\ \\mathrm{m} $$
+
+$$ \\Delta x = 0{,}32 - 0{,}29174 = 0{,}02826\\ \\mathrm{m} $$
+
+**Svar:** Fältet ska vara cirka $1{,}1 \\cdot 10^{4}\\ \\mathrm{V/m}$, och då ligger fläckarna för xenon-124 och xenon-136 cirka $2{,}8\\ \\mathrm{cm}$ från varandra.`,
+        },
     ],
 
     'fy2-3.13': [
@@ -77675,7 +83319,7 @@ $$ \\frac{m}{q} = \\frac{0{,}050^2 \\cdot 0{,}064^2}{2 \\cdot 200} = \\frac{0{,}
                 'En cirkulerande inducerad ström i en metallplatta, som motverkar orsaken till sin uppkomst (enligt Lenz lag).',
             ],
             correct: 3,
-            solution: `**Virvelströmmar** är cirkulerande strömmar som induceras i en metallplatta eller liknande när den befinner sig i ett varierande magnetfält (eller rör sig genom ett magnetfält). De får sin riktning enligt **Lenz lag** — de motverkar orsaken till sin egen uppkomst.
+            solution: `**Virvelströmmar** är cirkulerande strömmar som induceras i en metallplatta eller liknande när den befinner sig i ett varierande magnetfält (eller rör sig genom ett magnetfält). De får sin riktning enligt **Lenz lag**: de motverkar orsaken till sin egen uppkomst.
 
 **Exempel:**
 - En aluminiumpendel som svänger genom ett magnetfält bromsas av virvelströmmar.
@@ -77692,7 +83336,7 @@ $$ \\frac{m}{q} = \\frac{0{,}050^2 \\cdot 0{,}064^2}{2 \\cdot 200} = \\frac{0{,}
                 'För att tyngdkraften ökar mellan polerna.',
             ],
             correct: 2,
-            solution: `Aluminium är inte ferromagnetiskt — det dras alltså *inte* direkt av en magnet. Men när pendeln **rör sig** i magnetfältet induceras virvelströmmar i metallen (induktion), och dessa virvelströmmar skapar i sin tur ett magnetfält som **motverkar** orsaken — pendelrörelsen (Lenz lag).
+            solution: `Aluminium är inte ferromagnetiskt, och det dras alltså *inte* direkt av en magnet. Men när pendeln **rör sig** i magnetfältet induceras virvelströmmar i metallen (induktion), och dessa virvelströmmar skapar i sin tur ett magnetfält som **motverkar** orsaken, alltså pendelrörelsen (Lenz lag).
 
 Den mekaniska energin omvandlas till elektrisk energi i form av strömmarna, som sedan blir värme i metallens resistans. Pendeln stannar långsamt.`,
         },
@@ -77710,25 +83354,25 @@ Den mekaniska energin omvandlas till elektrisk energi i form av strömmarna, som
 
 **Rena aluminiumkastruller fungerar dåligt** på induktionshällar (för låg motståndsförlust), medan stålbottnade kastruller fungerar bra. Det är därför moderna kastruller ofta har en stålbotten gjuten i botten.
 
-**Generell slutsats:** Skillnaden gentemot en vanlig glaskeramikhäll: ingen direkt värmekontakt — energin överförs *trådlöst* via magnetfältet, och värmen genereras *inuti* kärlets botten genom virvelströmmar.`,
+**Generell slutsats:** Skillnaden gentemot en vanlig glaskeramikhäll: ingen direkt värmekontakt. Energin överförs *trådlöst* via magnetfältet, och värmen genereras *inuti* kärlets botten genom virvelströmmar.`,
         },
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Två aluminiumplattor med samma yttre dimensioner (samma längd, bredd och tjocklek) släpps från samma höjd i ett magnetfält. Den ena har **inga spår** och den andra har **slitsar** (snitt tvärs igenom) som skär av virvelströmsbanorna. Vilken faller långsammare?`,
             choices: [
-                'Plattan utan spår — för att virvelströmmarna kan röra sig fritt och därför ge större bromskraft.',
-                'Plattan med slitsar — för att slitsarna ger luftmotstånd.',
-                'De faller exakt lika snabbt — antalet slitsar påverkar inte fallhastigheten.',
-                'Plattan med slitsar — för att slitsarna ökar magnetiseringen.',
+                'Plattan utan spår, för att virvelströmmarna kan röra sig fritt och därför ge större bromskraft.',
+                'Plattan med slitsar, för att slitsarna ger luftmotstånd.',
+                'De faller exakt lika snabbt: antalet slitsar påverkar inte fallhastigheten.',
+                'Plattan med slitsar, för att slitsarna ökar magnetiseringen.',
             ],
             correct: 0,
             solution: `Plattan **utan spår** faller långsammast eftersom virvelströmmarna kan röra sig fritt i hela metallen och därför bli kraftiga. Detta ger en stark bromsande magnetisk kraft enligt Lenz lag.
 
 Plattan med slitsar bryter upp virvelströmsbanorna i mindre delar, vilket gör strömmarna mycket svagare och därmed bromskraften liten.
 
-**Generell slutsats:** Det är därför **transformator-kärnor** byggs upp av många tunna isolerade lameller istället för en massiv block — virvelströmsförluster (oönskade) minskas drastiskt utan att magnetfältets transport genom kärnan försämras.`,
+**Generell slutsats:** Det är därför **transformator-kärnor** byggs upp av många tunna isolerade lameller istället för en massiv block. Virvelströmsförlusterna (oönskade) minskas drastiskt utan att magnetfältets transport genom kärnan försämras.`,
         },
         {
             level: 2,
@@ -77742,33 +83386,686 @@ Plattan med slitsar bryter upp virvelströmsbanorna i mindre delar, vilket gör 
             correct: 2,
             solution: `När strömmen genom spolen slås på snabbt skapas ett snabbt växande magnetfält som fortplantas genom järnkärnan. Detta inducerar en stor virvelström i aluminiumringen (Lenz lag: motverkar orsaken).
 
-Den inducerade strömmen i ringen skapar ett eget magnetfält **motriktat** spolens fält — alltså blir ringen som en *omvänd elektromagnet*. Eftersom spolens och ringens magnetiska poler är motsatta (lika poler), repellerar de varandra → ringen skjuts uppåt.
+Den inducerade strömmen i ringen skapar ett eget magnetfält **motriktat** spolens fält. Ringen blir alltså som en *omvänd elektromagnet*. Eftersom spolens och ringens magnetiska poler är motsatta (lika poler), repellerar de varandra → ringen skjuts uppåt.
 
 **Demonstration "Thomsons ring":** Ett klassiskt försök som tydligt visar Lenz lag i praktiken. Om ringen har en *skåra* (så strömmen inte kan gå runt) händer inget. Och en *plastring* påverkas inte alls (kan inte leda ström).`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En kvadratisk aluminiumplatta med sidan $20\\ \\mathrm{cm}$, tjockleken $5{,}0\\ \\mathrm{mm}$ och resistivitet $\\rho_\\text{Al} = 2{,}65\\cdot 10^{-8}\\ \\mathrm{\\Omega\\cdot m}$ dras med hastigheten $0{,}50\\ \\mathrm{m/s}$ vinkelrätt ut ur ett magnetfält $B = 0{,}80\\ \\mathrm{T}$. Bara den kant ($l = 20\\ \\mathrm{cm}$) som korsar fältgränsen inducerar ström. Uppskatta den dragande kraften som krävs för att hålla konstant fart, om resistansen i den kortslutande virvelströms-banan är $R \\approx 5{,}3\\cdot 10^{-6}\\ \\mathrm{\\Omega}$.`,
             answer: { value: 2400, unit: 'N', tol: 0.03 },
-            solution: `**Insikten är att kraftbalans gäller vid konstant hastighet** — den dragande kraften är exakt lika med den bromsande magnetiska kraften.
+            solution: `**Insikten är att kraftbalans gäller vid konstant hastighet**: den dragande kraften är exakt lika med den bromsande magnetiska kraften.
 
-**Steg 1 — inducerad ems.**
+**Steg 1: inducerad ems.**
 
 $$ e = l\\cdot v\\cdot B = 0{,}20 \\cdot 0{,}50 \\cdot 0{,}80 = 0{,}080\\ \\mathrm{V} $$
 
-**Steg 2 — virvelström.**
+**Steg 2: virvelström.**
 
 $$ I = \\frac{e}{R} = \\frac{0{,}080}{5{,}3\\cdot 10^{-6}} \\approx 1{,}51\\cdot 10^4\\ \\mathrm{A} $$
 
-**Steg 3 — bromskraft = nödvändig dragkraft.**
+**Steg 3: bromskraft = nödvändig dragkraft.**
 
 $$ F = B\\cdot I\\cdot l = 0{,}80 \\cdot 1{,}51\\cdot 10^4 \\cdot 0{,}20 \\approx 2{,}4\\cdot 10^3\\ \\mathrm{N} $$
 
-**Svar:** Den dragande kraften måste vara ungefär $2{,}4\\ \\mathrm{kN}$ — nästan $250\\ \\mathrm{kg}$-tyngd!
+**Svar:** Den dragande kraften måste vara ungefär $2{,}4\\ \\mathrm{kN}$, nästan $250\\ \\mathrm{kg}$-tyngd!
 
-**Generell slutsats:** Virvelströmmarna i en *oskiktad* metallplatta är otroligt starka eftersom resistansen i den kortslutande banan är extremt liten — bara mikroohm. Det är därför **virvelströmsbromsar** kan vara så effektiva och varför man måste skikta transformator-kärnor i isolerade lameller för att minska virvelströmsförluster.`,
+**Generell slutsats:** Virvelströmmarna i en *oskiktad* metallplatta är otroligt starka eftersom resistansen i den kortslutande banan är extremt liten, bara mikroohm. Det är därför **virvelströmsbromsar** kan vara så effektiva och varför man måste skikta transformator-kärnor i isolerade lameller för att minska virvelströmsförluster.`,
+        },
+        {
+            level: 1,
+            question: `I vilket av fallen induceras **inga** virvelströmmar?`,
+            choices: [
+                'En aluminiumplatta som faller genom ett område med magnetfält',
+                'En kopparplatta som ligger stilla i ett konstant magnetfält',
+                'Järnkärnan i en transformator som är kopplad till växelspänning',
+                'Botten på en stålkastrull som står på en påslagen induktionshäll',
+            ],
+            correct: 1,
+            solution: `Virvelströmmar induceras när en metall **rör sig** i ett magnetfält eller när **magnetfältet genom metallen ändras**. Det är förändringen som driver strömmarna.
+
+- Aluminiumplattan rör sig genom fältet, så det induceras virvelströmmar som bromsar den.
+- I transformatorns järnkärna växlar fältet hela tiden, och då induceras oönskade virvelströmmar som värmer kärnan.
+- Induktionshällen ger ett snabbt växlande fält, och virvelströmmarna i kastrullens botten är det som värmer maten.
+- Kopparplattan ligger still i ett fält som inte ändras. Ingenting förändras, och därför induceras ingen ström alls.
+
+**Svar:** En kopparplatta som ligger stilla i ett konstant magnetfält.`,
+        },
+        {
+            level: 1,
+            question: `En aluminiumplatta hänger som en pendel och svänger åt vänster in i ett område där magnetfältet $B$ är riktat ut ur planet, se figuren.<br>a) Åt vilket håll går den inducerade strömmen i den del av plattan som är i fältet?<br>b) Åt vilket håll verkar den magnetiska kraften på plattan? Motivera ditt svar.
+
+<svg viewBox="0 0 380 214" width="570" height="321" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En upphängd aluminiumplatta rör sig åt vänster med hastigheten v. Plattans vänstra del har just kommit in i ett område med magnetfältet B riktat ut ur planet."><rect x="35" y="108" width="170" height="98" fill="rgba(192,57,43,0.06)" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="250" y1="16" x2="250" y2="74" stroke="#5d646e" stroke-width="3"/><circle cx="250" cy="14" r="4" fill="#5d646e"/><line x1="216" y1="10" x2="284" y2="10" stroke="#5d646e" stroke-width="2.4"/><rect x="172" y="74" width="148" height="108" rx="5" fill="#e3e7ea" stroke="#7c828c" stroke-width="1.6"/><circle cx="52" cy="128" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="52" cy="128" r="1.8" fill="#c0392b"/><circle cx="86" cy="128" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="86" cy="128" r="1.8" fill="#c0392b"/><circle cx="120" cy="128" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="120" cy="128" r="1.8" fill="#c0392b"/><circle cx="154" cy="128" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="154" cy="128" r="1.8" fill="#c0392b"/><circle cx="188" cy="128" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="188" cy="128" r="1.8" fill="#c0392b"/><circle cx="52" cy="158" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="52" cy="158" r="1.8" fill="#c0392b"/><circle cx="86" cy="158" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="86" cy="158" r="1.8" fill="#c0392b"/><circle cx="120" cy="158" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="120" cy="158" r="1.8" fill="#c0392b"/><circle cx="154" cy="158" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="154" cy="158" r="1.8" fill="#c0392b"/><circle cx="188" cy="158" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="188" cy="158" r="1.8" fill="#c0392b"/><circle cx="52" cy="188" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="52" cy="188" r="1.8" fill="#c0392b"/><circle cx="86" cy="188" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="86" cy="188" r="1.8" fill="#c0392b"/><circle cx="120" cy="188" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="120" cy="188" r="1.8" fill="#c0392b"/><circle cx="154" cy="188" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="154" cy="188" r="1.8" fill="#c0392b"/><circle cx="188" cy="188" r="5.5" fill="none" stroke="#c0392b" stroke-width="1.5"/><circle cx="188" cy="188" r="1.8" fill="#c0392b"/><text x="27" y="124" text-anchor="end" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="172" y1="92" x2="128" y2="92" stroke="#3f8f4a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="128,96.5 119,92 128,87.5" fill="#3f8f4a"/><text x="147" y="83" text-anchor="middle" font-size="14" fill="#3f8f4a"><tspan font-style="italic">v</tspan></text><text x="320" y="202" text-anchor="end" font-size="12" fill="#7c828c">aluminiumplatta</text></svg>`,
+            solution: `**a)** De fria laddningarna i plattan följer med i rörelsen åt vänster. Vi tänker oss positiva laddningar, som rör sig i strömmens riktning. Med högerhandsregeln för en laddning som rör sig åt vänster i ett fält som är riktat ut ur planet blir den magnetiska kraften på laddningarna riktad **uppåt**. Laddningarna drivs alltså uppåt i den del av plattan som är i fältet, och där går strömmen uppåt. Utanför fältet vänder strömmen tillbaka nedåt och sluter sig i virvlar.
+
+**Svar:** Strömmen går uppåt i den del av plattan som är i fältet.
+
+**b)** Enligt **Lenz lag** har den inducerade strömmen en sådan riktning att den motverkar orsaken till sin uppkomst. Orsaken är plattans rörelse åt vänster, så kraften på plattan ska vara riktad **åt höger**.
+
+Vi kontrollerar med högerhandsregeln: en ström som går uppåt i ett fält som är riktat ut ur planet får en kraft åt höger. Det stämmer med Lenz lag.
+
+**Svar:** Kraften verkar åt höger, motsatt plattans rörelse, så att pendeln bromsas.`,
+        },
+        {
+            level: 1,
+            question: `Ett tåg i en berg-och-dalbana har massan $4\\,800\\ \\mathrm{kg}$. På en vågrät sträcka före stationen bromsas det av magnetbromsar från farten $18\\ \\mathrm{m/s}$ till farten $4{,}0\\ \\mathrm{m/s}$. Hur mycket energi omvandlas till värme i bromsarna? Bortse från luftmotstånd och friktion. Ange svaret i kJ.`,
+            answer: { value: 740, unit: 'kJ', tol: 0.02 },
+            solution: `Banan är vågrät, så lägesenergin ändras inte. Den rörelseenergi som tåget förlorar driver virvelströmmarna i bromsarnas metall, och strömmarna blir värme i metallens resistans. Värmen är alltså lika stor som minskningen av rörelseenergin:
+
+$$ Q = E_{k1} - E_{k2} = \\frac{m \\cdot v_1^2}{2} - \\frac{m \\cdot v_2^2}{2} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 4\\,800\\ \\mathrm{kg} \\\\
+v_1 = 18\\ \\mathrm{m/s} \\\\
+v_2 = 4{,}0\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ Q = \\frac{4\\,800 \\cdot 18^2}{2} - \\frac{4\\,800 \\cdot 4{,}0^2}{2} = 777\\,600 - 38\\,400 = 739\\,200\\ \\mathrm{J} $$
+
+Farterna har två värdesiffror, så vi avrundar till två värdesiffror: $739\\,200\\ \\mathrm{J} \\approx 740\\ \\mathrm{kJ}$.
+
+**Svar:** Cirka $740\\ \\mathrm{kJ}$ omvandlas till värme.`,
+        },
+        {
+            level: 1,
+            question: `En aluminiumplatta förs med farten $2{,}5\\ \\mathrm{m/s}$ genom ett magnetfält med flödestätheten $0{,}36\\ \\mathrm{T}$. Fältet är vinkelrätt mot plattan. I den del av plattan som är i fältet induceras en spänning tvärs rörelseriktningen, och den spänningen driver virvelströmmarna. Hur stor är den inducerade spänningen över en sträcka av $6{,}0\\ \\mathrm{cm}$ vinkelrätt mot rörelsen? Ange svaret i mV.`,
+            answer: { value: 54, unit: 'mV', tol: 0.03 },
+            solution: `Sträckan i plattan fungerar som en ledare som rör sig vinkelrätt mot fältet. Den inducerade spänningen är då
+
+$$ e = l \\cdot v \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+l = 6{,}0\\ \\mathrm{cm} = 0{,}060\\ \\mathrm{m} \\\\
+v = 2{,}5\\ \\mathrm{m/s} \\\\
+B = 0{,}36\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ e = 0{,}060 \\cdot 2{,}5 \\cdot 0{,}36 = 0{,}054\\ \\mathrm{V} = 54\\ \\mathrm{mV} $$
+
+Spänningen är liten, men resistansen i en massiv metallplatta är ännu mindre. Därför blir virvelströmmarna ändå stora.
+
+**Svar:** Den inducerade spänningen är cirka $54\\ \\mathrm{mV}$.`,
+        },
+        {
+            level: 2,
+            question: `En induktionshäll tar effekten $2{,}3\\ \\mathrm{kW}$ från elnätet, och $85\\ \\%$ av effekten blir värme i stålkastrullens botten. I kastrullen finns $1{,}2\\ \\mathrm{kg}$ vatten med temperaturen $15\\ ^\\circ\\mathrm{C}$. Vattnets specifika värmekapacitet är $4{,}18\\ \\mathrm{kJ/(kg \\cdot K)}$.<br>a) Hur lång tid tar det att värma vattnet till $100\\ ^\\circ\\mathrm{C}$? Bortse från värmeförluster till omgivningen och från värmen som går åt till att värma själva kastrullen.<br>b) En kastrull av aluminium med samma form ställs på hällen. Förklara varför vattnet då värms mycket långsammare.`,
+            answer: { value: 220, unit: 's', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 220, unit: 's', tol: 0.03, etikett: '$t =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Den energi som behövs för att värma vattnet är
+
+$$ Q = c \\cdot m \\cdot \\Delta T $$
+
+$$
+\\left[ \\begin{array}{l}
+c = 4{,}18\\ \\mathrm{kJ/(kg \\cdot K)} = 4\\,180\\ \\mathrm{J/(kg \\cdot K)} \\\\
+m = 1{,}2\\ \\mathrm{kg} \\\\
+\\Delta T = 100 - 15 = 85\\ \\mathrm{K}
+\\end{array} \\right]
+$$
+
+$$ Q = 4\\,180 \\cdot 1{,}2 \\cdot 85 = 426\\,360\\ \\mathrm{J} $$
+
+Den effekt som blir värme i kastrullens botten är
+
+$$ P = 0{,}85 \\cdot 2\\,300 = 1\\,955\\ \\mathrm{W} $$
+
+Effekt är energi per tid, $P = \\dfrac{Q}{t}$, så
+
+$$ t = \\frac{Q}{P} = \\frac{426\\,360}{1\\,955} = 218{,}1\\ \\mathrm{s} \\approx 220\\ \\mathrm{s} $$
+
+Det är knappt fyra minuter, vilket är rimligt för en liter vatten på en kraftig platta.
+
+**Svar:** Det tar cirka $220\\ \\mathrm{s}$, knappt fyra minuter.
+
+**b)** Hällen värmer genom virvelströmmar i kastrullens botten, och värmeutvecklingen beror på hur stort det elektriska motståndet för strömmarna är. Stål är magnetiskt: det samlar och förstärker det växlande fältet, och på grund av skinneffekten koncentreras strömmarna till ett mycket tunt skikt nära ytan. Det tunna skiktet ger ett stort motstånd och därmed kraftig värmeutveckling. Aluminium är inte magnetiskt och leder dessutom ström mycket bra. Strömmarna sprids i ett tjockare skikt med litet motstånd, och då blir värmeutvecklingen liten.
+
+**Svar:** Aluminiumkastrullen har för litet elektriskt motstånd för virvelströmmarna, eftersom den inte är magnetisk och leder ström bra, så nästan ingen värme utvecklas i botten.`,
+        },
+        {
+            level: 2,
+            question: `Grafen visar farten som funktion av tiden för två vagnar som bromsas från samma fart. Den ena vagnen bromsas av en friktionsbroms med konstant bromskraft, den andra av en magnetbroms där virvelströmmar bromsar. Vilken kurva hör till magnetbromsen?
+
+<svg viewBox="0 0 500 320" width="625" height="400" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fart-tid-graf för två bromsförlopp som båda börjar vid 20 meter per sekund. Kurva A är en rät linje som når noll efter 4 sekunder. Kurva B sjunker brant i början och planar sedan ut mot noll."><g stroke="rgba(15,22,32,0.15)" stroke-width="1"><line x1="56" y1="34" x2="56" y2="268"/><line x1="124.3" y1="34" x2="124.3" y2="268"/><line x1="192.7" y1="34" x2="192.7" y2="268"/><line x1="261" y1="34" x2="261" y2="268"/><line x1="329.3" y1="34" x2="329.3" y2="268"/><line x1="397.7" y1="34" x2="397.7" y2="268"/><line x1="466" y1="34" x2="466" y2="268"/><line x1="56" y1="268" x2="466" y2="268"/><line x1="56" y1="229" x2="466" y2="229"/><line x1="56" y1="190" x2="466" y2="190"/><line x1="56" y1="151" x2="466" y2="151"/><line x1="56" y1="112" x2="466" y2="112"/><line x1="56" y1="73" x2="466" y2="73"/><line x1="56" y1="34" x2="466" y2="34"/></g><line x1="56" y1="268" x2="476" y2="268" stroke="#0f1620" stroke-width="2"/><polygon points="476,264 484,268 476,272" fill="#0f1620"/><line x1="56" y1="268" x2="56" y2="24" stroke="#0f1620" stroke-width="2"/><polygon points="52,24 56,16 60,24" fill="#0f1620"/><text x="56" y="286" text-anchor="middle" font-size="13" fill="#0f1620">0</text><text x="124.3" y="286" text-anchor="middle" font-size="13" fill="#0f1620">1</text><text x="192.7" y="286" text-anchor="middle" font-size="13" fill="#0f1620">2</text><text x="261" y="286" text-anchor="middle" font-size="13" fill="#0f1620">3</text><text x="329.3" y="286" text-anchor="middle" font-size="13" fill="#0f1620">4</text><text x="397.7" y="286" text-anchor="middle" font-size="13" fill="#0f1620">5</text><text x="466" y="286" text-anchor="middle" font-size="13" fill="#0f1620">6</text><text x="49" y="234" text-anchor="end" font-size="13" fill="#0f1620">4</text><text x="49" y="195" text-anchor="end" font-size="13" fill="#0f1620">8</text><text x="49" y="156" text-anchor="end" font-size="13" fill="#0f1620">12</text><text x="49" y="117" text-anchor="end" font-size="13" fill="#0f1620">16</text><text x="49" y="78" text-anchor="end" font-size="13" fill="#0f1620">20</text><text x="49" y="39" text-anchor="end" font-size="13" fill="#0f1620">24</text><text x="49" y="273" text-anchor="end" font-size="13" fill="#0f1620">0</text><text x="496" y="260" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">t</tspan> (s)</text><text x="64" y="26" font-size="14" fill="#0f1620"><tspan font-style="italic">v</tspan> (m/s)</text><path d="M 56 73 L 329.3 268" stroke="#c8324a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M 56 73 L 57.7 76 L 59.4 79 L 61.1 81.9 L 62.8 84.8 L 64.5 87.7 L 66.3 90.5 L 68 93.2 L 69.7 95.9 L 71.4 98.6 L 73.1 101.2 L 74.8 103.8 L 76.5 106.3 L 78.2 108.8 L 79.9 111.3 L 81.6 113.7 L 83.3 116.1 L 85 118.5 L 86.8 120.8 L 88.5 123.1 L 90.2 125.3 L 91.9 127.5 L 93.6 129.7 L 95.3 131.9 L 97 134 L 98.7 136.1 L 100.4 138.1 L 102.1 140.1 L 103.8 142.1 L 105.5 144.1 L 107.3 146 L 109 147.9 L 110.7 149.7 L 112.4 151.6 L 114.1 153.4 L 115.8 155.1 L 117.5 156.9 L 119.2 158.6 L 120.9 160.3 L 122.6 162 L 124.3 163.6 L 126 165.2 L 127.7 166.8 L 129.5 168.4 L 131.2 169.9 L 132.9 171.5 L 134.6 173 L 136.3 174.4 L 138 175.9 L 139.7 177.3 L 141.4 178.7 L 143.1 180.1 L 144.8 181.5 L 146.5 182.8 L 148.3 184.1 L 150 185.4 L 151.7 186.7 L 153.4 188 L 155.1 189.2 L 156.8 190.4 L 158.5 191.6 L 160.2 192.8 L 161.9 194 L 163.6 195.1 L 165.3 196.3 L 167 197.4 L 168.8 198.5 L 170.5 199.5 L 172.2 200.6 L 173.9 201.7 L 175.6 202.7 L 177.3 203.7 L 179 204.7 L 180.7 205.7 L 182.4 206.6 L 184.1 207.6 L 185.8 208.5 L 187.5 209.5 L 189.3 210.4 L 191 211.3 L 192.7 212.1 L 194.4 213 L 196.1 213.9 L 197.8 214.7 L 199.5 215.5 L 201.2 216.3 L 202.9 217.1 L 204.6 217.9 L 206.3 218.7 L 208 219.5 L 209.8 220.2 L 211.5 221 L 213.2 221.7 L 214.9 222.4 L 216.6 223.1 L 218.3 223.8 L 220 224.5 L 221.7 225.2 L 223.4 225.8 L 225.1 226.5 L 226.8 227.1 L 228.5 227.8 L 230.3 228.4 L 232 229 L 233.7 229.6 L 235.4 230.2 L 237.1 230.8 L 238.8 231.4 L 240.5 231.9 L 242.2 232.5 L 243.9 233 L 245.6 233.6 L 247.3 234.1 L 249 234.6 L 250.7 235.2 L 252.5 235.7 L 254.2 236.2 L 255.9 236.7 L 257.6 237.1 L 259.3 237.6 L 261 238.1 L 262.7 238.6 L 264.4 239 L 266.1 239.5 L 267.8 239.9 L 269.5 240.3 L 271.3 240.8 L 273 241.2 L 274.7 241.6 L 276.4 242 L 278.1 242.4 L 279.8 242.8 L 281.5 243.2 L 283.2 243.6 L 284.9 244 L 286.6 244.3 L 288.3 244.7 L 290 245.1 L 291.8 245.4 L 293.5 245.8 L 295.2 246.1 L 296.9 246.5 L 298.6 246.8 L 300.3 247.1 L 302 247.4 L 303.7 247.8 L 305.4 248.1 L 307.1 248.4 L 308.8 248.7 L 310.5 249 L 312.3 249.3 L 314 249.6 L 315.7 249.9 L 317.4 250.1 L 319.1 250.4 L 320.8 250.7 L 322.5 251 L 324.2 251.2 L 325.9 251.5 L 327.6 251.7 L 329.3 252 L 331 252.2 L 332.8 252.5 L 334.5 252.7 L 336.2 253 L 337.9 253.2 L 339.6 253.4 L 341.3 253.7 L 343 253.9 L 344.7 254.1 L 346.4 254.3 L 348.1 254.5 L 349.8 254.7 L 351.5 254.9 L 353.3 255.1 L 355 255.3 L 356.7 255.5 L 358.4 255.7 L 360.1 255.9 L 361.8 256.1 L 363.5 256.3 L 365.2 256.5 L 366.9 256.6 L 368.6 256.8 L 370.3 257 L 372 257.2 L 373.8 257.3 L 375.5 257.5 L 377.2 257.7 L 378.9 257.8 L 380.6 258 L 382.3 258.1 L 384 258.3 L 385.7 258.4 L 387.4 258.6 L 389.1 258.7 L 390.8 258.9 L 392.5 259 L 394.2 259.2 L 396 259.3 L 397.7 259.4 L 399.4 259.6 L 401.1 259.7 L 402.8 259.8 L 404.5 260 L 406.2 260.1 L 407.9 260.2 L 409.6 260.3 L 411.3 260.4 L 413 260.6 L 414.8 260.7 L 416.5 260.8 L 418.2 260.9 L 419.9 261 L 421.6 261.1 L 423.3 261.2 L 425 261.3 L 426.7 261.4 L 428.4 261.5 L 430.1 261.6 L 431.8 261.7 L 433.5 261.8 L 435.3 261.9 L 437 262 L 438.7 262.1 L 440.4 262.2 L 442.1 262.3 L 443.8 262.4 L 445.5 262.5 L 447.2 262.6 L 448.9 262.6 L 450.6 262.7 L 452.3 262.8 L 454 262.9 L 455.8 263 L 457.5 263 L 459.2 263.1 L 460.9 263.2 L 462.6 263.3 L 464.3 263.3 L 466 263.4" stroke="#2563c9" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="230.3" y="174.4" font-size="15" font-weight="600" fill="#c8324a">A</text><text x="356.7" y="234.8" font-size="15" font-weight="600" fill="#2563c9">B</text></svg>`,
+            choices: [
+                'Kurva A, eftersom bromskraften är lika stor hela tiden',
+                'Kurva A, eftersom bromskraften ökar när farten minskar',
+                'Kurva B, eftersom bromskraften ökar när farten minskar',
+                'Kurva B, eftersom bromskraften minskar när farten minskar',
+            ],
+            correct: 3,
+            solution: `Vi följer kedjan från fart till bromskraft för magnetbromsen. Den inducerade spänningen är $e = l \\cdot v \\cdot B$, alltså proportionell mot farten. Strömmen är $I = \\dfrac{e}{R}$, alltså också proportionell mot farten. Kraften på strömmen är $F = B \\cdot I \\cdot l$, så även bromskraften är proportionell mot farten.
+
+Bromskraften blir alltså mindre och mindre när vagnen saktar in. Då minskar också retardationen, och grafen blir **brant i början och planar sedan ut**. Det är kurva B.
+
+Friktionsbromsen har konstant bromskraft och därmed konstant retardation. Då minskar farten lika mycket varje sekund, och grafen är en rät linje, kurva A.
+
+**Svar:** Kurva B, eftersom bromskraften minskar när farten minskar.`,
+        },
+        {
+            level: 2,
+            question: `En magnetbroms på ett tåg ger bromskraften $6{,}0\\ \\mathrm{kN}$ när tåget har farten $20\\ \\mathrm{m/s}$.<br>a) Hur stor är bromskraften när farten har minskat till $5{,}0\\ \\mathrm{m/s}$? Motivera hur bromskraften beror på farten.<br>b) Beräkna bromsens effekt, alltså hur mycket rörelseenergi som omvandlas till värme per sekund, vid båda farterna. Hur många gånger större är effekten vid den högre farten?`,
+            answer: { value: 1.5, unit: 'kN', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: 'kN', tol: 0.02, etikett: '$F =$' },
+                { del: 'b', value: 120, unit: 'kW', tol: 0.02, etikett: 'effekt vid 20 m/s' },
+                { del: 'b', value: 7.5, unit: 'kW', tol: 0.02, etikett: 'effekt vid 5,0 m/s' },
+                { del: 'b', value: 16, unit: 'gånger', tol: 0.02, etikett: 'kvoten' },
+            ],
+            solution: `**a)** När bromsens metall rör sig förbi magneterna induceras spänningen $e = l \\cdot v \\cdot B$. Den driver virvelströmmen $I = \\dfrac{e}{R}$, och strömmen i magnetfältet får kraften $F = B \\cdot I \\cdot l$. Varje led är proportionellt mot farten, så bromskraften är proportionell mot farten: $F \\sim v$.
+
+Farten blir $\\dfrac{5{,}0}{20} = 0{,}25$ gånger så stor, och då blir kraften också $0{,}25$ gånger så stor:
+
+$$ F_2 = 0{,}25 \\cdot 6{,}0 = 1{,}5\\ \\mathrm{kN} $$
+
+**Svar:** Bromskraften är $1{,}5\\ \\mathrm{kN}$.
+
+**b)** Bromsens effekt är kraften gånger farten, $P = F \\cdot v$, eftersom arbetet per sekund är kraften gånger den sträcka tåget rör sig på en sekund.
+
+$$ P_1 = 6\\,000 \\cdot 20 = 120\\,000\\ \\mathrm{W} = 120\\ \\mathrm{kW} $$
+
+$$ P_2 = 1\\,500 \\cdot 5{,}0 = 7\\,500\\ \\mathrm{W} = 7{,}5\\ \\mathrm{kW} $$
+
+$$ \\frac{P_1}{P_2} = \\frac{120}{7{,}5} = 16 $$
+
+Kvoten är $4^2 = 16$: när farten blir fyra gånger större blir både kraften och farten fyra gånger större, så effekten är proportionell mot $v^2$.
+
+**Svar:** Effekten är $120\\ \\mathrm{kW}$ vid $20\\ \\mathrm{m/s}$ och $7{,}5\\ \\mathrm{kW}$ vid $5{,}0\\ \\mathrm{m/s}$, alltså $16$ gånger större vid den högre farten.`,
+        },
+        {
+            level: 2,
+            question: `En tunn metallring med radien $5{,}0\\ \\mathrm{cm}$ läggs på en påslagen induktionshäll. Under en kvarts period av hällens växlande fält ökar flödestätheten genom ringen jämnt från $0$ till $4{,}0\\ \\mathrm{mT}$ på tiden $5{,}0\\ \\mathrm{\\mu s}$. Fältet är vinkelrätt mot ringens plan, och ringens resistans är $0{,}050\\ \\mathrm{\\Omega}$.<br>a) Hur stor spänning induceras i ringen under denna tid?<br>b) Hur stor blir strömmen i ringen?<br>c) Hur stor effekt utvecklas som värme i ringen?`,
+            answer: { value: 6.3, unit: 'V', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 6.3, unit: 'V', tol: 0.03, etikett: '$e =$' },
+                { del: 'b', value: 130, unit: 'A', tol: 0.04, etikett: '$I =$' },
+                { del: 'c', value: 790, unit: 'W', tol: 0.03, etikett: '$P =$' },
+            ],
+            solution: `**a)** Ringen omsluter ett flöde $\\Phi = B \\cdot A$, där $A = \\pi r^2$. Enligt induktionslagen är den inducerade spänningen
+
+$$ e = -\\frac{\\Delta \\Phi}{\\Delta t} $$
+
+Vi räknar med beloppet. Arean är konstant, så $\\Delta \\Phi = A \\cdot \\Delta B$:
+
+$$
+\\left[ \\begin{array}{l}
+r = 5{,}0\\ \\mathrm{cm} = 0{,}050\\ \\mathrm{m} \\\\
+\\Delta B = 4{,}0\\ \\mathrm{mT} = 4{,}0 \\cdot 10^{-3}\\ \\mathrm{T} \\\\
+\\Delta t = 5{,}0\\ \\mathrm{\\mu s} = 5{,}0 \\cdot 10^{-6}\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ A = \\pi \\cdot 0{,}050^2 = 7{,}854 \\cdot 10^{-3}\\ \\mathrm{m^2} $$
+
+$$ e = \\frac{A \\cdot \\Delta B}{\\Delta t} = \\frac{7{,}854 \\cdot 10^{-3} \\cdot 4{,}0 \\cdot 10^{-3}}{5{,}0 \\cdot 10^{-6}} = 6{,}283\\ \\mathrm{V} \\approx 6{,}3\\ \\mathrm{V} $$
+
+**Svar:** Spänningen $6{,}3\\ \\mathrm{V}$ induceras.
+
+**b)** Strömmen ges av $e = R \\cdot I$:
+
+$$ I = \\frac{e}{R} = \\frac{6{,}283}{0{,}050} = 125{,}7\\ \\mathrm{A} \\approx 130\\ \\mathrm{A} $$
+
+**Svar:** Strömmen är cirka $130\\ \\mathrm{A}$.
+
+**c)** Effekten är spänningen gånger strömmen:
+
+$$ P = e \\cdot I = 6{,}283 \\cdot 125{,}7 = 789{,}6\\ \\mathrm{W} \\approx 790\\ \\mathrm{W} $$
+
+Fältet är svagt, men det ändras mycket snabbt, och därför blir spänningen ändå några volt. Med den lilla resistansen blir strömmen stor, och ringen blir snabbt het. Det är just så hällen värmer kastrullens botten.
+
+**Svar:** Effekten är cirka $790\\ \\mathrm{W}$.`,
+        },
+        {
+            level: 2,
+            question: `En motionscykel bromsas av en virvelströmsbroms. Ett svänghjul av aluminium roterar mellan polerna på en magnet, och magneten sitter på avståndet $0{,}20\\ \\mathrm{m}$ från hjulets centrum. Den del av hjulet som passerar mellan polerna kan ses som en ledare med längden $3{,}0\\ \\mathrm{cm}$, vinkelrätt mot rörelsen, i fältet $0{,}40\\ \\mathrm{T}$. Virvelströmmens bana genom resten av hjulet har resistansen $1{,}5 \\cdot 10^{-4}\\ \\mathrm{\\Omega}$. Svänghjulet roterar $8{,}0$ varv per sekund.<br>a) Hur stor är bromskraften från virvelströmmarna?<br>b) Hur stor effekt måste cyklisten utveckla för att hålla varvtalet konstant? Bortse från friktion.<br>c) Magneten flyttas till avståndet $0{,}10\\ \\mathrm{m}$ från centrum. Hur stor blir bromskraften vid samma varvtal? Motivera.`,
+            answer: { value: 9.7, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 9.7, unit: 'N', tol: 0.03, etikett: '$F =$' },
+                { del: 'b', value: 97, unit: 'W', tol: 0.03, etikett: '$P =$' },
+                { del: 'c', value: 4.8, unit: 'N', tol: 0.03, etikett: '$F =$' },
+            ],
+            solution: `**a)** Först behöver vi farten hos den del av hjulet som passerar magneten. Under ett varv rör sig den delen en omkrets, $2\\pi r$, och hjulet gör $n$ varv per sekund:
+
+$$ v = 2\\pi r \\cdot n $$
+
+$$
+\\left[ \\begin{array}{l}
+r = 0{,}20\\ \\mathrm{m} \\\\
+n = 8{,}0\\ \\mathrm{varv/s} \\\\
+l = 3{,}0\\ \\mathrm{cm} = 0{,}030\\ \\mathrm{m} \\\\
+B = 0{,}40\\ \\mathrm{T} \\\\
+R = 1{,}5 \\cdot 10^{-4}\\ \\mathrm{\\Omega}
+\\end{array} \\right]
+$$
+
+$$ v = 2\\pi \\cdot 0{,}20 \\cdot 8{,}0 = 10{,}05\\ \\mathrm{m/s} $$
+
+Ledaren rör sig vinkelrätt mot fältet, så den inducerade spänningen är
+
+$$ e = l \\cdot v \\cdot B = 0{,}030 \\cdot 10{,}05 \\cdot 0{,}40 = 0{,}1206\\ \\mathrm{V} $$
+
+Spänningen driver virvelströmmen
+
+$$ I = \\frac{e}{R} = \\frac{0{,}1206}{1{,}5 \\cdot 10^{-4}} = 804{,}2\\ \\mathrm{A} $$
+
+Strömmen går genom fältet och får där kraften $F = B \\cdot I \\cdot l$. Enligt Lenz lag är kraften riktad mot rörelsen, så den bromsar hjulet:
+
+$$ F = 0{,}40 \\cdot 804{,}2 \\cdot 0{,}030 = 9{,}650\\ \\mathrm{N} \\approx 9{,}7\\ \\mathrm{N} $$
+
+**Svar:** Bromskraften är cirka $9{,}7\\ \\mathrm{N}$.
+
+**b)** Vid konstant varvtal ändras inte hjulets rörelseenergi. Cyklisten måste då tillföra lika mycket energi per sekund som bromsen omvandlar till värme. Bromsens effekt är kraften gånger farten:
+
+$$ P = F \\cdot v = 9{,}650 \\cdot 10{,}05 = 97{,}0\\ \\mathrm{W} \\approx 97\\ \\mathrm{W} $$
+
+Ungefär $100\\ \\mathrm{W}$ är en lugn träningsnivå för en motionär, så resultatet är rimligt.
+
+**Svar:** Cyklisten måste utveckla cirka $97\\ \\mathrm{W}$.
+
+**c)** Med halva avståndet till centrum blir omkretsen, och därmed farten genom fältet, hälften så stor vid samma varvtal. Spänningen $e = l \\cdot v \\cdot B$ halveras, strömmen $I = \\dfrac{e}{R}$ halveras, och kraften $F = B \\cdot I \\cdot l$ halveras också:
+
+$$ F_2 = \\frac{9{,}650}{2} = 4{,}825\\ \\mathrm{N} \\approx 4{,}8\\ \\mathrm{N} $$
+
+Därför kan motståndet på en sådan cykel ställas in genom att magneten flyttas.
+
+**Svar:** Bromskraften blir cirka $4{,}8\\ \\mathrm{N}$, hälften så stor, eftersom farten genom fältet halveras.`,
+        },
+        {
+            level: 3,
+            question: `I en fritt fall-attraktion sitter en kopparfena under gondolen. I slutet av fallet passerar fenan mellan $24$ par permanentmagneter, och virvelströmmarna i fenan bromsar gondolen. Bromssystemet kan modelleras så: vid varje magnetpar finns en del av fenan med längden $l$, vinkelrätt mot rörelsen, i ett fält med flödestätheten $B$. Den delen fungerar som en ledare som rör sig genom fältet, och den inducerade strömmen sluter sig genom resten av fenan, där banans resistans är $R$.<br>a) Gondolen har massan $m$. Härled ett uttryck för den fart som gondolen närmar sig i bromszonen, uttryckt i $m$, $g$, $R$, $B$ och $l$.<br>b) Beräkna farten och den effekt som utvecklas som värme i fenan vid denna fart, om $m = 1\\,800\\ \\mathrm{kg}$, $B = 0{,}90\\ \\mathrm{T}$, $l = 0{,}30\\ \\mathrm{m}$ och $R = 4{,}0 \\cdot 10^{-4}\\ \\mathrm{\\Omega}$.<br>c) Gondolen lastas så att massan blir $25\\ \\%$ större. Hur många gånger större blir farten genom bromszonen och värmeeffekten i fenan?`,
+            answer: { value: 4.0, unit: 'm/s', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 4.0, unit: 'm/s', tol: 0.03, etikett: '$v =$' },
+                { del: 'b', value: 71, unit: 'kW', tol: 0.03, etikett: '$P =$' },
+                { del: 'c', value: 1.25, unit: 'gånger', tol: 0.02, etikett: 'farten' },
+                { del: 'c', value: 1.6, unit: 'gånger', tol: 0.03, etikett: 'effekten' },
+            ],
+            solution: `**a)** Vi följer kedjan vid ett magnetpar. Fenans del med längden $l$ rör sig med farten $v$ vinkelrätt mot fältet, så spänningen
+
+$$ e = l \\cdot v \\cdot B $$
+
+induceras. Den driver strömmen
+
+$$ I = \\frac{e}{R} = \\frac{l \\cdot v \\cdot B}{R} $$
+
+genom fenan. Strömmen går genom fältet och får där kraften $F = B \\cdot I \\cdot l$. Enligt Lenz lag är kraften riktad uppåt, motsatt rörelsen. Insättning av strömmen ger
+
+$$ F = B \\cdot \\frac{l \\cdot v \\cdot B}{R} \\cdot l = \\frac{B^2 \\cdot l^2 \\cdot v}{R} $$
+
+Alla $24$ magnetpar verkar på samma sätt, så den totala bromskraften är
+
+$$ F_\\text{broms} = \\frac{24 \\cdot B^2 \\cdot l^2 \\cdot v}{R} $$
+
+Bromskraften är proportionell mot farten. Kommer gondolen in i bromszonen snabbare än en viss fart är bromskraften större än tyngdkraften, och gondolen saktar in. När farten minskar, minskar också bromskraften, och farten närmar sig det värde där bromskraften är lika stor som tyngdkraften. Då är den resulterande kraften noll:
+
+$$ \\frac{24 \\cdot B^2 \\cdot l^2 \\cdot v}{R} = m \\cdot g $$
+
+Vi löser ut $v$ genom att multiplicera båda led med $R$ och dividera båda led med $24 \\cdot B^2 \\cdot l^2$:
+
+$$ v = \\frac{m \\cdot g \\cdot R}{24 \\cdot B^2 \\cdot l^2} \\tag{1} $$
+
+**Svar:** Gondolen närmar sig farten $v = \\dfrac{m \\cdot g \\cdot R}{24 \\cdot B^2 \\cdot l^2}$.
+
+**b)** Vi sätter in värdena i (1), $v = \\dfrac{m \\cdot g \\cdot R}{24 \\cdot B^2 \\cdot l^2}$:
+
+$$
+\\left[ \\begin{array}{l}
+m = 1\\,800\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{m/s^2} \\\\
+R = 4{,}0 \\cdot 10^{-4}\\ \\mathrm{\\Omega} \\\\
+B = 0{,}90\\ \\mathrm{T} \\\\
+l = 0{,}30\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{1\\,800 \\cdot 9{,}82 \\cdot 4{,}0 \\cdot 10^{-4}}{24 \\cdot 0{,}90^2 \\cdot 0{,}30^2} = \\frac{7{,}0704}{1{,}7496} = 4{,}041\\ \\mathrm{m/s} $$
+
+Vid denna fart är bromskraften lika stor som tyngdkraften, och all lägesenergi som gondolen förlorar blir värme. Värmeeffekten är därför bromskraften gånger farten:
+
+$$ P = m \\cdot g \\cdot v = 1\\,800 \\cdot 9{,}82 \\cdot 4{,}041 = 71\\,430\\ \\mathrm{W} \\approx 71\\ \\mathrm{kW} $$
+
+En fart på $4\\ \\mathrm{m/s}$ är ungefär $15\\ \\mathrm{km/h}$, en lugn fart att gå in i den sista inbromsningen med, så modellen ger ett rimligt resultat. Strömmen i varje bana blir $I = \\dfrac{0{,}30 \\cdot 4{,}041 \\cdot 0{,}90}{4{,}0 \\cdot 10^{-4}} \\approx 2\\,700\\ \\mathrm{A}$, vilket visar hur stora virvelströmmarna i en massiv kopparfena kan bli.
+
+**Svar:** Farten är cirka $4{,}0\\ \\mathrm{m/s}$, och värmeeffekten är cirka $71\\ \\mathrm{kW}$.
+
+**c)** Enligt (1) är farten proportionell mot massan, $v \\sim m$, så den blir $1{,}25$ gånger större. Värmeeffekten är $P = m \\cdot g \\cdot v$, där både $m$ och $v$ blir $1{,}25$ gånger större:
+
+$$ \\frac{P_2}{P_1} = 1{,}25 \\cdot 1{,}25 = 1{,}5625 \\approx 1{,}6 $$
+
+En tyngre gondol kommer alltså snabbare genom bromszonen, och fenan måste tåla betydligt mer värme. Bromszonen dimensioneras därför för den tyngsta tillåtna lasten.
+
+**Svar:** Farten blir $1{,}25$ gånger större och värmeeffekten cirka $1{,}6$ gånger större.`,
+        },
+        {
+            level: 3,
+            question: `En vagn med massan $650\\ \\mathrm{kg}$ rullar på en vågrät bana in i en zon med magnetbromsar. Bromskraften är proportionell mot farten, $F = k \\cdot v$, där $k$ är en konstant. Tabellen visar uppmätt fart på olika avstånd $x$ från bromszonens början.
+
+| $x$ (m) | $0$ | $5{,}0$ | $10{,}0$ | $15{,}0$ | $20{,}0$ |
+|---|---|---|---|---|---|
+| $v$ (m/s) | $18{,}0$ | $16{,}1$ | $13{,}9$ | $12{,}0$ | $10{,}0$ |
+
+a) Visa att en bromskraft $F = k \\cdot v$ ger att farten minskar lika mycket för varje meter vagnen rullar, och att tabellen stämmer med det.<br>b) Bestäm konstanten $k$.<br>c) En annan dag kommer vagnen in i bromszonen med farten $22\\ \\mathrm{m/s}$. Hur lång måste bromszonen vara för att farten ska ha minskat till $3{,}0\\ \\mathrm{m/s}$?`,
+            answer: { value: 48, unit: 'm', tol: 0.05 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 260, unit: 'Ns/m', tol: 0.05, etikett: '$k =$' },
+                { del: 'c', value: 48, unit: 'm', tol: 0.05, etikett: '$s =$' },
+            ],
+            solution: `**a)** Newtons andra lag ger under en kort tid $\\Delta t$, då farten ändras med $\\Delta v$:
+
+$$ m \\cdot \\frac{\\Delta v}{\\Delta t} = -k \\cdot v $$
+
+Minustecknet visar att kraften är riktad mot rörelsen. Vi multiplicerar båda led med $\\Delta t$:
+
+$$ m \\cdot \\Delta v = -k \\cdot v \\cdot \\Delta t $$
+
+Under den korta tiden rullar vagnen sträckan $\\Delta x = v \\cdot \\Delta t$. Insättning ger
+
+$$ m \\cdot \\Delta v = -k \\cdot \\Delta x \\quad\\Leftrightarrow\\quad \\Delta v = -\\frac{k}{m} \\cdot \\Delta x \\tag{1} $$
+
+Kvoten $\\dfrac{k}{m}$ är konstant, så farten minskar lika mycket för varje meter, oavsett hur fort vagnen rullar. Att bromskraften är mindre vid låg fart vägs upp av att vagnen då tar längre tid på sig för varje meter. Farten är alltså en linjär funktion av sträckan.
+
+I tabellen minskar farten med $1{,}9$, $2{,}2$, $1{,}9$ och $2{,}0\\ \\mathrm{m/s}$ för varje $5{,}0\\ \\mathrm{m}$. Det är nästan lika mycket varje gång, så mätningarna stämmer med modellen inom mätnoggrannheten.
+
+**Svar:** Enligt (1) är fartminskningen proportionell mot sträckan, och tabellens fart minskar med ungefär $2{,}0\\ \\mathrm{m/s}$ för varje $5{,}0\\ \\mathrm{m}$.
+
+**b)** Vi använder hela mätserien, från $x = 0$ till $x = 20{,}0\\ \\mathrm{m}$, för att minska inverkan av mätfelen. Ur (1), $\\Delta v = -\\dfrac{k}{m} \\cdot \\Delta x$, får vi
+
+$$ k = -\\frac{m \\cdot \\Delta v}{\\Delta x} = -\\frac{650 \\cdot (10{,}0 - 18{,}0)}{20{,}0} = 260\\ \\mathrm{Ns/m} $$
+
+**Svar:** $k \\approx 260\\ \\mathrm{Ns/m}$.
+
+**c)** Ur (1), $\\Delta v = -\\dfrac{k}{m} \\cdot \\Delta x$, löser vi ut sträckan:
+
+$$ \\Delta x = -\\frac{m \\cdot \\Delta v}{k} = -\\frac{650 \\cdot (3{,}0 - 22)}{260} = 47{,}5\\ \\mathrm{m} \\approx 48\\ \\mathrm{m} $$
+
+Rimlighet: i början av zonen är bromskraften $260 \\cdot 22 = 5\\,720\\ \\mathrm{N}$, vilket ger retardationen $\\dfrac{5\\,720}{650} \\approx 8{,}8\\ \\mathrm{m/s^2}$, knappt $1\\ g$. Det är kraftigt men möjligt för en attraktion, och en bromszon på knappt femtio meter är rimlig.
+
+**Svar:** Bromszonen måste vara cirka $48\\ \\mathrm{m}$ lång.`,
+        },
+        {
+            level: 3,
+            question: `En stark neodymmagnet släpps i lodräta kopparrör med olika längd $L$, och tiden $t$ från det att magneten släpps i rörets övre ände tills den kommer ut i den nedre mäts. Magneten har massan $25\\ \\mathrm{g}$.
+
+| $L$ (m) | $0{,}50$ | $1{,}00$ | $1{,}50$ |
+|---|---|---|---|
+| $t$ (s) | $2{,}32$ | $4{,}54$ | $6{,}77$ |
+
+a) Visa med hjälp av mätvärdena att magneten faller med konstant fart genom större delen av röret, och bestäm farten.<br>b) Hur stor effekt utvecklas som värme i röret medan magneten faller med konstant fart?<br>c) Försöket görs om med ett kopparrör med samma innerdiameter men dubbelt så tjock vägg. Uppskatta tiden för ett rör med längden $1{,}00\\ \\mathrm{m}$. Motivera med hur bromskraften beror på väggens tjocklek.`,
+            answer: { value: 0.22, unit: 'm/s', tol: 0.04 },
+            delsvar: [
+                { del: 'a', value: 0.22, unit: 'm/s', tol: 0.04, etikett: '$v =$' },
+                { del: 'b', value: 55, unit: 'mW', tol: 0.05, etikett: '$P =$' },
+                { del: 'c', value: 8.9, unit: 's', tol: 0.06, etikett: '$t =$' },
+            ],
+            solution: `**a)** Om farten är konstant ska varje extra meter rör ta lika lång tid. Vi jämför tidsskillnaderna:
+
+$$ 4{,}54 - 2{,}32 = 2{,}22\\ \\mathrm{s} \\qquad 6{,}77 - 4{,}54 = 2{,}23\\ \\mathrm{s} $$
+
+Varje extra halvmeter tar alltså lika lång tid, och tiden är en linjär funktion av längden. Farten är då konstant. Linjen går inte genom origo: $0{,}50\\ \\mathrm{m}$ skulle med samma fart ta $2{,}22\\ \\mathrm{s}$, men tar $2{,}32\\ \\mathrm{s}$. Skillnaden, cirka $0{,}1\\ \\mathrm{s}$, går åt i början, när magneten accelererar upp till den konstanta farten. Det sker alltså på en mycket kort sträcka.
+
+Farten ges av tidsskillnaden mellan längsta och kortaste röret, så att accelerationen i början tas bort:
+
+$$ v = \\frac{\\Delta L}{\\Delta t} = \\frac{1{,}50 - 0{,}50}{6{,}77 - 2{,}32} = \\frac{1{,}00}{4{,}45} = 0{,}2247\\ \\mathrm{m/s} \\approx 0{,}22\\ \\mathrm{m/s} $$
+
+Utan rör hade magneten fallit $1{,}0\\ \\mathrm{m}$ på knappt en halv sekund. Virvelströmmarna i röret bromsar alltså kraftigt.
+
+**Svar:** Tiden ökar lika mycket för varje halvmeter, så farten är konstant, cirka $0{,}22\\ \\mathrm{m/s}$.
+
+**b)** Vid konstant fart är bromskraften från virvelströmmarna lika stor som tyngdkraften, och rörelseenergin ändras inte. All lägesenergi som magneten förlorar blir då värme i röret. Effekten är tyngdkraften gånger farten:
+
+$$
+\\left[ \\begin{array}{l}
+m = 25\\ \\mathrm{g} = 0{,}025\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{m/s^2} \\\\
+v = 0{,}2247\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ P = m \\cdot g \\cdot v = 0{,}025 \\cdot 9{,}82 \\cdot 0{,}2247 = 0{,}05517\\ \\mathrm{W} \\approx 55\\ \\mathrm{mW} $$
+
+**Svar:** Effekten är cirka $55\\ \\mathrm{mW}$.
+
+**c)** Virvelströmmarna går runt i rörets vägg, som ringar runt magneten. Med dubbelt så tjock vägg får varje strömring dubbelt så stor tvärsnittsarea, och dess resistans halveras. Den inducerade spänningen beror bara på magneten och farten, så vid samma fart blir strömmen dubbelt så stor, och därmed bromskraften också. Bromskraften är proportionell mot farten. Vid konstant fart ska bromskraften fortfarande vara lika stor som tyngdkraften, och då räcker halva farten:
+
+$$ v_2 = \\frac{0{,}2247}{2} = 0{,}1124\\ \\mathrm{m/s} $$
+
+$$ t \\approx \\frac{L}{v_2} = \\frac{1{,}00}{0{,}1124} = 8{,}90\\ \\mathrm{s} $$
+
+Till detta kommer den korta accelerationen i början, som bara gör tiden några tiondels sekund längre.
+
+**Svar:** Tiden blir ungefär dubbelt så lång, cirka $8{,}9\\ \\mathrm{s}$.`,
+        },
+        {
+            level: 3,
+            question: `En transformatorkärna byggs av järnplåtar, så kallade lameller. Figuren visar tvärsnittet av en plåt med bredden $b$ och tjockleken $d$, där $b$ är mycket större än $d$. Plåtens längd längs fältet är $L$, och flödestätheten i plåten ändras med hastigheten $\\dfrac{\\Delta B}{\\Delta t}$.
+
+<svg viewBox="0 0 430 190" width="645" height="285" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tvärsnitt av en plåt med bredden b och tjockleken d. En virvelström I går runt längs plåtens kant. Magnetfältet B är riktat ut ur planet och växlar."><rect x="40" y="52" width="320" height="60" fill="#d7dbe0" stroke="#8d939c" stroke-width="1.6"/><rect x="52" y="64" width="296" height="36" rx="12" fill="none" stroke="#7b3fa0" stroke-width="2"/><polygon points="305,64 296,59.5 296,68.5" fill="#7b3fa0"/><polygon points="115,100 124,95.5 124,104.5" fill="#7b3fa0"/><text x="300" y="44" text-anchor="middle" font-size="14" fill="#7b3fa0"><tspan font-style="italic">I</tspan></text><line x1="40" y1="116" x2="40" y2="144" stroke="#7c828c" stroke-width="1" stroke-dasharray="3 3"/><line x1="360" y1="116" x2="360" y2="144" stroke="#7c828c" stroke-width="1" stroke-dasharray="3 3"/><line x1="48" y1="138" x2="352" y2="138" stroke="#0f1620" stroke-width="1.4"/><polygon points="40,138 49,134 49,142" fill="#0f1620"/><polygon points="360,138 351,134 351,142" fill="#0f1620"/><text x="200" y="158" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">b</tspan></text><line x1="364" y1="52" x2="390" y2="52" stroke="#7c828c" stroke-width="1" stroke-dasharray="3 3"/><line x1="364" y1="112" x2="390" y2="112" stroke="#7c828c" stroke-width="1" stroke-dasharray="3 3"/><line x1="384" y1="60" x2="384" y2="104" stroke="#0f1620" stroke-width="1.4"/><polygon points="384,52 380,61 388,61" fill="#0f1620"/><polygon points="384,112 380,103 388,103" fill="#0f1620"/><text x="394" y="87" font-size="14" fill="#0f1620"><tspan font-style="italic">d</tspan></text><circle cx="60" cy="24" r="7" fill="none" stroke="#c0392b" stroke-width="1.6"/><circle cx="60" cy="24" r="2" fill="#c0392b"/><text x="74" y="29" font-size="13" fill="#c0392b"><tspan font-style="italic">B</tspan> ut ur planet, växlande</text></svg>
+
+Använd följande enkla modell: virvelströmmen går i en enda slinga längs plåtens kant och omsluter arean $b \\cdot d$. Strömmen går åt ena hållet i plåtens övre halva och tillbaka i den undre, så slingan är en ledare med längden $2b$ och tvärsnittsarean $\\dfrac{d}{2} \\cdot L$. Resistansen är $R = \\dfrac{\\rho \\cdot \\text{längd}}{\\text{tvärsnittsarea}}$, där $\\rho$ är järnets resistivitet.<br>a) Härled ett uttryck för värmeeffekten per volymenhet, $\\dfrac{P}{V}$, i plåten.<br>b) En kärna som är $24\\ \\mathrm{mm}$ tjock byggs i stället av lameller som är $0{,}40\\ \\mathrm{mm}$ tjocka. Hur många gånger större är virvelströmsförlusten i den massiva kärnan än i den lamellerade, om fältet ändras på samma sätt?<br>c) Varför måste lamellerna vara elektriskt isolerade från varandra?`,
+            answer: { value: 3600, unit: 'gånger', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3600, unit: 'gånger', tol: 0.02, etikett: 'kvoten' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Slingan omsluter flödet $\\Phi = B \\cdot b \\cdot d$. Enligt induktionslagen är den inducerade spänningen (till beloppet)
+
+$$ e = \\frac{\\Delta \\Phi}{\\Delta t} = b \\cdot d \\cdot \\frac{\\Delta B}{\\Delta t} \\tag{1} $$
+
+Slingans resistans är
+
+$$ R = \\frac{\\rho \\cdot 2b}{\\dfrac{d}{2} \\cdot L} = \\frac{4\\rho \\cdot b}{d \\cdot L} \\tag{2} $$
+
+Värmeeffekten är $P = e \\cdot I = \\dfrac{e^2}{R}$, eftersom $I = \\dfrac{e}{R}$. Insättning av (1), $e = b \\cdot d \\cdot \\dfrac{\\Delta B}{\\Delta t}$, och (2), $R = \\dfrac{4\\rho \\cdot b}{d \\cdot L}$, ger
+
+$$ P = \\frac{b^2 \\cdot d^2 \\cdot \\left(\\dfrac{\\Delta B}{\\Delta t}\\right)^2}{\\dfrac{4\\rho \\cdot b}{d \\cdot L}} = \\frac{b \\cdot d^3 \\cdot L}{4\\rho} \\cdot \\left(\\frac{\\Delta B}{\\Delta t}\\right)^2 $$
+
+Plåtens volym är $V = b \\cdot d \\cdot L$. Vi dividerar båda led med $V$:
+
+$$ \\frac{P}{V} = \\frac{d^2}{4\\rho} \\cdot \\left(\\frac{\\Delta B}{\\Delta t}\\right)^2 $$
+
+Bredden $b$ och längden $L$ har strukits, så förlusten per volymenhet beror bara på tjockleken, materialet och hur snabbt fältet ändras. Spänningen växer med $d$ eftersom slingan omsluter mer flöde, och även ledarens tvärsnitt växer med $d$, så strömmen växer med $d^2$. Därför ökar förlusten per volymenhet med kvadraten på tjockleken.
+
+**Svar:** $\\dfrac{P}{V} = \\dfrac{d^2}{4\\rho} \\cdot \\left(\\dfrac{\\Delta B}{\\Delta t}\\right)^2$
+
+**b)** Hela kärnan har samma volym i båda fallen, och fältet ändras på samma sätt. Förlusten är då proportionell mot $d^2$:
+
+$$ \\frac{P_\\text{massiv}}{P_\\text{lameller}} = \\left(\\frac{24}{0{,}40}\\right)^2 = 60^2 = 3\\,600 $$
+
+Kärnan består nu av $60$ lameller, och den massiva kärnan har $3\\,600$ gånger större förlust per volymenhet än var och en av dem.
+
+**Svar:** Den massiva kärnan har cirka $3\\,600$ gånger större förlust än den lamellerade.
+
+**c)** Om lamellerna har elektrisk kontakt med varandra kan virvelströmmen gå från en lamell till nästa. Då beter sig kärnan som ett massivt block igen, med stora strömslingor genom hela tjockleken, och vinsten försvinner. Isoleringen tvingar varje virvelström att stanna i sin egen tunna plåt.
+
+**Svar:** Annars kan strömmen gå mellan lamellerna, och kärnan fungerar då som ett massivt block med stora virvelströmmar.`,
+        },
+        {
+            level: 3,
+            question: `Två aluminiumplattor med samma form hängs upp som pendlar och får svänga genom ett magnetfält. Den ena plattan är hel och den andra har spår. Båda släpps från amplituden $30{,}0^\\circ$, och amplituden mäts i samma vändläge efter varje hel svängning.
+
+| Svängning | $0$ | $1$ | $2$ | $3$ | $4$ |
+|---|---|---|---|---|---|
+| Hel platta | $30{,}0^\\circ$ | $21{,}0^\\circ$ | $14{,}7^\\circ$ | $10{,}3^\\circ$ | $7{,}2^\\circ$ |
+| Platta med spår | $30{,}0^\\circ$ | $28{,}8^\\circ$ | $27{,}6^\\circ$ | $26{,}4^\\circ$ | $25{,}2^\\circ$ |
+
+En bromskraft som är proportionell mot farten ger att amplituden minskar med **samma faktor** för varje svängning. En bromskraft som är lika stor hela tiden, till exempel friktion i upphängningen, ger att amplituden minskar med **lika många grader** för varje svängning.<br>a) Vilken typ av bromskraft dominerar för respektive platta? Motivera med mätvärdena och med vad du vet om virvelströmmar.<br>b) Hur stor andel av den hela plattans mekaniska energi omvandlas till värme under den första svängningen?<br>c) Efter hur många hela svängningar har den hela plattans amplitud blivit mindre än $1^\\circ$, om mönstret i tabellen fortsätter?`,
+            answer: { value: 50, unit: '%', tol: 0.04 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 50, unit: '%', tol: 0.04, etikett: 'andel' },
+                { del: 'c', value: 10, unit: 'svängningar', tol: 0.001, etikett: 'antal' },
+            ],
+            solution: `**a)** För den hela plattan beräknar vi kvoten mellan två amplituder i följd:
+
+$$ \\frac{21{,}0}{30{,}0} = 0{,}700 \\qquad \\frac{14{,}7}{21{,}0} = 0{,}700 \\qquad \\frac{10{,}3}{14{,}7} = 0{,}701 \\qquad \\frac{7{,}2}{10{,}3} = 0{,}699 $$
+
+Kvoten är densamma varje gång, så bromskraften är proportionell mot farten. Det stämmer med virvelströmmar: den inducerade spänningen $e = l \\cdot v \\cdot B$ och därmed strömmen och kraften $F = B \\cdot I \\cdot l$ är proportionella mot farten.
+
+För plattan med spår beräknar vi skillnaden mellan två amplituder i följd: $30{,}0 - 28{,}8 = 1{,}2^\\circ$, och likadant $1{,}2^\\circ$ för varje följande svängning. Amplituden minskar lika många grader varje gång, så här dominerar en bromskraft som är lika stor hela tiden, till exempel friktion. Spåren hindrar virvelströmmarna från att sluta sig i stora virvlar, så den magnetiska bromsningen blir så liten att friktionen tar över.
+
+**Svar:** Den hela plattan bromsas främst av virvelströmmar, en kraft proportionell mot farten, eftersom amplituden minskar med faktorn $0{,}70$ varje gång. Plattan med spår bromsas främst av en konstant kraft som friktion, eftersom amplituden minskar med $1{,}2^\\circ$ varje gång.
+
+**b)** I vändläget är pendelns mekaniska energi lika med lägesenergin $m \\cdot g \\cdot h$, där höjden över det lägsta läget är $h = l_p \\cdot (1 - \\cos \\alpha)$ för en pendel med längden $l_p$. Energin är alltså proportionell mot $1 - \\cos \\alpha$, och längd och massa stryks när vi bildar kvoten:
+
+$$ \\frac{E_1}{E_0} = \\frac{1 - \\cos 21{,}0^\\circ}{1 - \\cos 30{,}0^\\circ} = \\frac{0{,}06642}{0{,}13397} = 0{,}4958 $$
+
+Andelen som har blivit värme är
+
+$$ 1 - 0{,}4958 = 0{,}5042 \\approx 50\\ \\% $$
+
+Att energin halveras när amplituden bara minskar till $70\\ \\%$ beror på att energin för små vinklar är ungefär proportionell mot kvadraten på amplituden, och $0{,}70^2 \\approx 0{,}49$.
+
+**Svar:** Cirka $50\\ \\%$ av energin omvandlas till värme under första svängningen.
+
+**c)** Efter $n$ svängningar är amplituden $30{,}0 \\cdot 0{,}700^n$ grader. Den ska vara mindre än $1^\\circ$:
+
+$$ 30{,}0 \\cdot 0{,}700^n < 1 $$
+
+Vi dividerar båda led med $30{,}0$ och logaritmerar:
+
+$$ 0{,}700^n < \\frac{1}{30{,}0} \\quad\\Leftrightarrow\\quad n \\cdot \\lg 0{,}700 < \\lg \\frac{1}{30{,}0} $$
+
+Eftersom $\\lg 0{,}700$ är negativt vänds olikhetstecknet när vi dividerar båda led med det:
+
+$$ n > \\frac{\\lg \\dfrac{1}{30{,}0}}{\\lg 0{,}700} = \\frac{-1{,}477}{-0{,}1549} = 9{,}54 $$
+
+Kontroll: efter $9$ svängningar är amplituden $30{,}0 \\cdot 0{,}700^9 = 1{,}21^\\circ$ och efter $10$ svängningar $30{,}0 \\cdot 0{,}700^{10} = 0{,}85^\\circ$.
+
+**Svar:** Efter $10$ hela svängningar är amplituden mindre än $1^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `En myntautomat sorterar bort falska mynt genom att låta mynten rulla förbi en kraftig magnet. Virvelströmmarna i myntet bromsar det, och myntets fart efter magneten avgör om det godkänns. Automaten är byggd för mynt av mässing. Tabellen visar resistivitet och densitet för några metaller.
+
+| Metall | Resistivitet $\\rho$ ($\\mathrm{\\Omega \\cdot m}$) | Densitet ($\\mathrm{kg/m^3}$) |
+|---|---|---|
+| Mässing | $6{,}4 \\cdot 10^{-8}$ | $8\\,500$ |
+| Koppar | $1{,}7 \\cdot 10^{-8}$ | $8\\,960$ |
+| Aluminium | $2{,}7 \\cdot 10^{-8}$ | $2\\,700$ |
+| Zink | $5{,}9 \\cdot 10^{-8}$ | $7\\,140$ |
+
+a) Mynt med exakt samma form rullar förbi magneten med samma fart. Hur beror myntets retardation på metallens resistivitet och densitet? Motivera.<br>b) Rangordna mynt av mässing, koppar och aluminium med samma form efter hur kraftigt de bromsas av magneten. Hur många gånger större är retardationen för aluminiummyntet än för mässingsmyntet?<br>c) En förfalskare gör ett zinkmynt med exakt samma form som de äkta mässingsmynten. Med hur många procent större blir zinkmyntets retardation?`,
+            answer: { value: 7.5, unit: 'gånger', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 7.5, unit: 'gånger', tol: 0.03, etikett: '$a_\\text{Al}/a_\\text{mässing}$' },
+                { del: 'c', value: 29, unit: '%', tol: 0.05, etikett: 'större retardation' },
+            ],
+            solution: `**a)** När myntet rullar förbi magneten induceras spänningen $e = l \\cdot v \\cdot B$ i den del av myntet som är i fältet. Med samma form, samma fart och samma magnet blir spänningen lika stor för alla metaller.
+
+Virvelströmmarnas banor har samma längd och tvärsnitt i alla mynt med samma form. Resistansen $R = \\dfrac{\\rho \\cdot \\text{längd}}{\\text{tvärsnittsarea}}$ är därför proportionell mot resistiviteten, och strömmen $I = \\dfrac{e}{R}$ är omvänt proportionell mot den. Bromskraften $F = B \\cdot I \\cdot l$ är proportionell mot strömmen:
+
+$$ F \\sim \\frac{1}{\\rho} $$
+
+Myntens volym $V$ är lika stor, så massan är $m = D \\cdot V$, där $D$ är densiteten. Retardationen blir
+
+$$ a = \\frac{F}{m} \\sim \\frac{1}{\\rho \\cdot D} $$
+
+Storleken på myntet behöver vi inte känna till, eftersom den är densamma för alla.
+
+**Svar:** Retardationen är omvänt proportionell mot produkten av resistiviteten och densiteten, $a \\sim \\dfrac{1}{\\rho \\cdot D}$.
+
+**b)** Vi beräknar produkten $\\rho \\cdot D$ för varje metall:
+
+$$ \\text{Mässing: } 6{,}4 \\cdot 10^{-8} \\cdot 8\\,500 = 5{,}44 \\cdot 10^{-4} $$
+
+$$ \\text{Koppar: } 1{,}7 \\cdot 10^{-8} \\cdot 8\\,960 = 1{,}523 \\cdot 10^{-4} $$
+
+$$ \\text{Aluminium: } 2{,}7 \\cdot 10^{-8} \\cdot 2\\,700 = 7{,}29 \\cdot 10^{-5} $$
+
+Minst produkt ger störst retardation. Aluminium leder inte ström lika bra som koppar, men aluminiummyntet är så lätt att det ändå bromsas mest.
+
+$$ \\frac{a_\\text{Al}}{a_\\text{mässing}} = \\frac{5{,}44 \\cdot 10^{-4}}{7{,}29 \\cdot 10^{-5}} = 7{,}46 \\approx 7{,}5 $$
+
+**Svar:** Aluminiummyntet bromsas mest, sedan kopparmyntet och sist mässingsmyntet. Aluminiummyntets retardation är cirka $7{,}5$ gånger större.
+
+**c)** För zink är
+
+$$ \\rho \\cdot D = 5{,}9 \\cdot 10^{-8} \\cdot 7\\,140 = 4{,}213 \\cdot 10^{-4} $$
+
+$$ \\frac{a_\\text{zink}}{a_\\text{mässing}} = \\frac{5{,}44 \\cdot 10^{-4}}{4{,}213 \\cdot 10^{-4}} = 1{,}291 $$
+
+Zinkmyntets retardation är alltså cirka $29\\ \\%$ större. Det rullar märkbart långsammare efter magneten och kan sorteras bort, trots att det har exakt samma form som ett äkta mynt.
+
+**Svar:** Retardationen blir cirka $29\\ \\%$ större.`,
+        },
+        {
+            level: 3,
+            question: `I en induktionshäll går en växelström genom en spole med $20$ varv. Strömmens effektivvärde är $20\\ \\mathrm{A}$, och frekvensen är $25\\ \\mathrm{kHz}$. Spolen och kastrullens botten fungerar ungefär som en transformator där bottnen är en sekundärspole med ett enda varv, som är kortsluten i sig själv.
+
+Virvelströmmen går i ett tunt skikt nära bottnens yta. Skiktets tjocklek, inträngningsdjupet, är ungefär $\\delta = 503 \\cdot \\sqrt{\\dfrac{\\rho}{\\mu_r \\cdot f}}$ meter, där $\\rho$ är resistiviteten i $\\mathrm{\\Omega \\cdot m}$, $f$ är frekvensen i Hz och $\\mu_r$ är ett mått på hur magnetiskt materialet är. Modellera virvelströmmens bana som en ring med medelradien $6{,}0\\ \\mathrm{cm}$, bredden $4{,}0\\ \\mathrm{cm}$ och tjockleken $\\delta$.
+
+| Material | $\\rho$ ($\\mathrm{\\Omega \\cdot m}$) | $\\mu_r$ |
+|---|---|---|
+| Järn | $1{,}0 \\cdot 10^{-7}$ | $100$ |
+| Aluminium | $2{,}65 \\cdot 10^{-8}$ | $1$ |
+
+a) Beräkna inträngningsdjupet för en kastrull av järn och för en av aluminium.<br>b) Uppskatta virvelströmmen i kastrullens botten.<br>c) Uppskatta värmeeffekten i bottnen för båda kastrullerna och förklara med resultaten varför en induktionshäll kräver ett magnetiskt kärl.<br>d) Hur hög frekvens skulle krävas för att aluminiumkastrullen ska få samma värmeeffekt som järnkastrullen får vid $25\\ \\mathrm{kHz}$? Anta att strömmen i bottnen fortfarande är $400\\ \\mathrm{A}$.`,
+            answer: { value: 1.5, unit: 'kW', tol: 0.04 },
+            delsvar: [
+                { del: 'a', value: 0.10, unit: 'mm', tol: 0.03, etikett: '$\\delta_\\text{järn} =$' },
+                { del: 'a', value: 0.52, unit: 'mm', tol: 0.03, etikett: '$\\delta_\\text{Al} =$' },
+                { del: 'b', value: 400, unit: 'A', tol: 0.02, etikett: '$I =$' },
+                { del: 'c', value: 1.5, unit: 'kW', tol: 0.04, etikett: '$P_\\text{järn} =$' },
+                { del: 'c', value: 77, unit: 'W', tol: 0.04, etikett: '$P_\\text{Al} =$' },
+                { del: 'd', value: 9.4, unit: 'MHz', tol: 0.04, etikett: '$f =$' },
+            ],
+            solution: `**a)** Vi sätter in värdena i formeln för inträngningsdjupet, med $f = 25\\ \\mathrm{kHz} = 25\\,000\\ \\mathrm{Hz}$:
+
+$$ \\delta_\\text{järn} = 503 \\cdot \\sqrt{\\frac{1{,}0 \\cdot 10^{-7}}{100 \\cdot 25\\,000}} = 503 \\cdot 2{,}0 \\cdot 10^{-7} = 1{,}006 \\cdot 10^{-4}\\ \\mathrm{m} \\approx 0{,}10\\ \\mathrm{mm} $$
+
+$$ \\delta_\\text{Al} = 503 \\cdot \\sqrt{\\frac{2{,}65 \\cdot 10^{-8}}{1 \\cdot 25\\,000}} = 503 \\cdot 1{,}030 \\cdot 10^{-6} = 5{,}179 \\cdot 10^{-4}\\ \\mathrm{m} \\approx 0{,}52\\ \\mathrm{mm} $$
+
+**Svar:** Inträngningsdjupet är cirka $0{,}10\\ \\mathrm{mm}$ i järn och $0{,}52\\ \\mathrm{mm}$ i aluminium.
+
+**b)** I en transformator gäller $\\dfrac{N_1}{N_2} = \\dfrac{I_2}{I_1}$. Bottnen är en sekundärspole med $N_2 = 1$ varv, så
+
+$$ I_2 = \\frac{N_1}{N_2} \\cdot I_1 = \\frac{20}{1} \\cdot 20 = 400\\ \\mathrm{A} $$
+
+Strömmen i bottnen bestäms alltså av spolens ström och varvtal och blir ungefär lika stor oavsett materialet.
+
+**Svar:** Virvelströmmen är cirka $400\\ \\mathrm{A}$.
+
+**c)** Ringens längd är omkretsen $2\\pi \\cdot 0{,}060 = 0{,}3770\\ \\mathrm{m}$, och tvärsnittsarean är bredden gånger inträngningsdjupet. Resistansen blir
+
+$$ R_\\text{järn} = \\frac{\\rho \\cdot \\text{längd}}{\\text{tvärsnittsarea}} = \\frac{1{,}0 \\cdot 10^{-7} \\cdot 0{,}3770}{0{,}040 \\cdot 1{,}006 \\cdot 10^{-4}} = 9{,}369 \\cdot 10^{-3}\\ \\mathrm{\\Omega} $$
+
+$$ R_\\text{Al} = \\frac{2{,}65 \\cdot 10^{-8} \\cdot 0{,}3770}{0{,}040 \\cdot 5{,}179 \\cdot 10^{-4}} = 4{,}823 \\cdot 10^{-4}\\ \\mathrm{\\Omega} $$
+
+Strömmen är densamma i båda fallen, så värmeeffekten $P = R \\cdot I^2$ är proportionell mot resistansen:
+
+$$ P_\\text{järn} = 9{,}369 \\cdot 10^{-3} \\cdot 400^2 = 1\\,499\\ \\mathrm{W} \\approx 1{,}5\\ \\mathrm{kW} $$
+
+$$ P_\\text{Al} = 4{,}823 \\cdot 10^{-4} \\cdot 400^2 = 77{,}2\\ \\mathrm{W} \\approx 77\\ \\mathrm{W} $$
+
+Järnkastrullen får ungefär $\\dfrac{1\\,499}{77{,}2} \\approx 19$ gånger så stor värmeeffekt. Två saker samverkar: järn har större resistivitet, och eftersom järn är magnetiskt blir inträngningsdjupet mycket mindre. Strömmen pressas ihop i ett tunt skikt med stort motstånd. En effekt på $1{,}5\\ \\mathrm{kW}$ är vad en vanlig platta på en induktionshäll ger, medan $77\\ \\mathrm{W}$ knappt skulle värma vattnet.
+
+**Svar:** Värmeeffekten är cirka $1{,}5\\ \\mathrm{kW}$ i järnkastrullen och $77\\ \\mathrm{W}$ i aluminiumkastrullen. Samma virvelström ger nästan tjugo gånger mer värme i järnet, eftersom järnets magnetism gör strömskiktet tunt och motståndet stort.
+
+**d)** Strömmen hålls vid $400\\ \\mathrm{A}$, så värmeeffekten $P = R \\cdot I^2$ är proportionell mot resistansen. Resistansen är omvänt proportionell mot tvärsnittsarean och därmed mot inträngningsdjupet, $R \\sim \\dfrac{1}{\\delta}$. Enligt formeln är $\\delta \\sim \\dfrac{1}{\\sqrt{f}}$, så
+
+$$ P \\sim R \\sim \\frac{1}{\\delta} \\sim \\sqrt{f} $$
+
+Effekten i aluminiumkastrullen ska öka med faktorn $\\dfrac{1\\,499}{77{,}2} = 19{,}42$. Eftersom effekten är proportionell mot $\\sqrt{f}$ måste frekvensen öka med kvadraten på den faktorn:
+
+$$ \\frac{f_2}{f_1} = \\left(\\frac{P_\\text{järn}}{P_\\text{Al}}\\right)^2 = 19{,}42^2 = 377{,}1 $$
+
+$$ f_2 = 377{,}1 \\cdot 25\\,000 = 9{,}43 \\cdot 10^{6}\\ \\mathrm{Hz} \\approx 9{,}4\\ \\mathrm{MHz} $$
+
+Inträngningsdjupet i aluminiumet blir då bara $503 \\cdot \\sqrt{\\dfrac{2{,}65 \\cdot 10^{-8}}{9{,}43 \\cdot 10^{6}}} \\approx 0{,}027\\ \\mathrm{mm}$. En frekvens på flera megahertz kräver betydligt dyrare elektronik och ger större förluster i hällens egen spole, så det är enklare att använda ett magnetiskt kärl.
+
+**Svar:** Frekvensen skulle behöva vara cirka $9{,}4\\ \\mathrm{MHz}$, nästan $400$ gånger högre.`,
         },
     ],
 
@@ -77808,19 +84105,19 @@ $$ B = \\frac{U}{v\\cdot d} = \\frac{2{,}0\\cdot 10^{-6}}{8{,}0\\cdot 10^{-4} \\
 
 **Svar:** Magnetfältet är $0{,}50\\ \\mathrm{T}$.
 
-**Generell slutsats:** Detta är hur en **magnetfältsmätare** (Halleffekt-sensor) fungerar — den mäter Hallspänningen och räknar ut $B$ från sambandet $B = U/(vd)$ där $v$ och $d$ är kalibrerade i mätinstrumentet.`,
+**Generell slutsats:** Detta är hur en **magnetfältsmätare** (Halleffekt-sensor) fungerar: den mäter Hallspänningen och räknar ut $B$ från sambandet $B = U/(vd)$ där $v$ och $d$ är kalibrerade i mätinstrumentet.`,
         },
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En Hallsensor används för att mäta ett okänt magnetfält. Sensorns interna driftshastighet och bredd är inställda så att $v\\cdot d = 1{,}0\\cdot 10^{-5}\\ \\mathrm{m^2/s}$. Sensorn visar Hallspänningen $1{,}5\\ \\mathrm{\\mu V}$. Bestäm magnetfältets flödestäthet.`,
             answer: { value: 0.15, unit: 'T' },
             solution: `$$ B = \\frac{U}{v\\cdot d} = \\frac{1{,}5\\cdot 10^{-6}}{1{,}0\\cdot 10^{-5}} = 0{,}15\\ \\mathrm{T} $$
 
 **Svar:** Magnetfältet är $0{,}15\\ \\mathrm{T}$.
 
-**Generell slutsats:** Halleffekten används också i mycket vardagliga sammanhang — till exempel för att mäta varvtal i bilars och cyklars hjul, och i moderna smartphones där en Hallsensor används för att veta när luckan på ett mobilfodral stängs.`,
+**Generell slutsats:** Halleffekten används också i mycket vardagliga sammanhang, till exempel för att mäta varvtal i bilars och cyklars hjul, och i moderna smartphones där en Hallsensor används för att veta när luckan på ett mobilfodral stängs.`,
         },
         {
             level: 2,
@@ -77847,18 +84144,650 @@ $$ vB = \\frac{U}{d} \\quad\\Leftrightarrow\\quad U = v\\cdot d\\cdot B $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 1,
             question: `En tunn metallremsa med bredd $d = 10\\ \\mathrm{mm}$ och tvärsnittsarea $A = 2{,}0\\cdot 10^{-7}\\ \\mathrm{m^2}$ för strömmen $I = 5{,}0\\ \\mathrm{A}$ i ett magnetfält $B = 0{,}80\\ \\mathrm{T}$ vinkelrätt mot strömmen. Den uppmätta Hallspänningen är $U = 8{,}0\\ \\mathrm{\\mu V}$. Bestäm **driftshastigheten** för elektronerna i remsan, och visa att svaret är mycket lägre än elektronernas termiska hastighet (typ $10^5\\ \\mathrm{m/s}$ vid rumstemperatur).`,
             answer: { value: 0.001, unit: 'm/s' },
-            solution: `**Steg 1 — driftshastighet från Hallspänningen.**
+            solution: `**Steg 1: driftshastighet från Hallspänningen.**
 
 $$ U = v\\cdot d\\cdot B \\quad\\Leftrightarrow\\quad v = \\frac{U}{d\\cdot B} = \\frac{8{,}0\\cdot 10^{-6}}{0{,}010 \\cdot 0{,}80} = \\frac{8{,}0\\cdot 10^{-6}}{8{,}0\\cdot 10^{-3}} = 1{,}0\\cdot 10^{-3}\\ \\mathrm{m/s} = 1{,}0\\ \\mathrm{mm/s} $$
 
-**Steg 2 — jämför med termisk hastighet.** Termisk hastighet vid rumstemperatur är ungefär $10^5\\ \\mathrm{m/s}$. Driftshastigheten ($10^{-3}\\ \\mathrm{m/s}$) är bara **en hundramiljondel** av den termiska hastigheten!
+**Steg 2: jämför med termisk hastighet.** Termisk hastighet vid rumstemperatur är ungefär $10^5\\ \\mathrm{m/s}$. Driftshastigheten ($10^{-3}\\ \\mathrm{m/s}$) är bara **en hundramiljondel** av den termiska hastigheten!
 
-**Svar:** Driftshastigheten är ungefär $1\\ \\mathrm{mm/s}$ — extremt långsam.
+**Svar:** Driftshastigheten är ungefär $1\\ \\mathrm{mm/s}$, alltså extremt långsam.
 
-**Generell slutsats:** Det är en av elektrofysikens mest motintuitiva resultat: även när en stor ström flyter, är *enskilda elektroners* genomsnittliga driftshastighet bara några mm/s. Strömmen kommer från det enorma *antalet* elektroner (storleksordning $10^{28}$ per kubikmeter), inte från att de rör sig snabbt. Detta förklarar också varför ljus i ett rum tänds *omedelbart* när brytaren slås på — det är inte elektronernas rörelse som "går fram" snabbt utan **det elektriska fältet** som etableras med ljusets hastighet i ledaren.`,
+**Generell slutsats:** Det är en av elektrofysikens mest motintuitiva resultat: även när en stor ström flyter, är *enskilda elektroners* genomsnittliga driftshastighet bara några mm/s. Strömmen kommer från det enorma *antalet* elektroner (storleksordning $10^{28}$ per kubikmeter), inte från att de rör sig snabbt. Detta förklarar också varför ljus i ett rum tänds *omedelbart* när brytaren slås på. Det är inte elektronernas rörelse som "går fram" snabbt utan **det elektriska fältet** som etableras med ljusets hastighet i ledaren.`,
+        },
+        {
+            level: 1,
+            question: `En Hallsensor av halvledarmaterial har en platta med bredden $d = 4{,}0\\ \\mathrm{mm}$. Laddningsbärarna i plattan rör sig med drifthastigheten $v = 2{,}5\\ \\mathrm{m/s}$, och sensorn hålls vinkelrätt mot ett magnetfält med flödestätheten $B = 0{,}35\\ \\mathrm{T}$. Hur stor Hallspänning visar sensorn? Ange svaret i mV.`,
+            answer: { value: 3.5, unit: 'mV' },
+            solution: `Hallspänningen ges av
+
+$$ U = v \\cdot d \\cdot B $$
+
+$$
+\\left[ \\begin{array}{l}
+v = 2{,}5\\ \\mathrm{m/s} \\\\
+d = 4{,}0\\ \\mathrm{mm} = 4{,}0 \\cdot 10^{-3}\\ \\mathrm{m} \\\\
+B = 0{,}35\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ U = 2{,}5 \\cdot 4{,}0 \\cdot 10^{-3} \\cdot 0{,}35 = 3{,}5 \\cdot 10^{-3}\\ \\mathrm{V} = 3{,}5\\ \\mathrm{mV} $$
+
+**Svar:** Sensorn visar Hallspänningen $3{,}5\\ \\mathrm{mV}$.`,
+        },
+        {
+            level: 1,
+            question: `En magnetfältsmätare visar Hallspänningen $U$ när den hålls vinkelrätt mot ett magnetfält. Mätaren flyttas sedan till ett fält som är tre gånger så starkt och hålls på samma sätt. Strömmen genom plattan är densamma, så drifthastigheten är oförändrad. Vilken Hallspänning visar mätaren nu?`,
+            choices: [
+                '$\\dfrac{U}{3}$',
+                '$U$',
+                '$3U$',
+                '$9U$',
+            ],
+            correct: 2,
+            solution: `Hallspänningen är $U = v \\cdot d \\cdot B$. Drifthastigheten $v$ och plattans bredd $d$ ändras inte, så spänningen är proportionell mot flödestätheten $B$.
+
+Blir $B$ tre gånger så stor blir därför även spänningen tre gånger så stor. Det är just därför mätaren fungerar: skalan för $B$ blir linjär.
+
+**Svar:** Mätaren visar $3U$.`,
+        },
+        {
+            level: 1,
+            question: `Över kanterna på en Hallplatta med bredden $d = 6{,}0\\ \\mathrm{mm}$ mäts Hallspänningen $U = 2{,}4\\ \\mathrm{mV}$. Hur stor är den elektriska fältstyrkan $\\mathbb{E}$ i plattan, mellan de två kanterna? Ange svaret i V/m.`,
+            answer: { value: 0.40, unit: 'V/m' },
+            solution: `Laddningarna som samlats på kanterna ger ett elektriskt fält tvärs över plattan, som mellan två laddade plattor:
+
+$$ \\mathbb{E} = \\frac{U}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+U = 2{,}4\\ \\mathrm{mV} = 2{,}4 \\cdot 10^{-3}\\ \\mathrm{V} \\\\
+d = 6{,}0\\ \\mathrm{mm} = 6{,}0 \\cdot 10^{-3}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ \\mathbb{E} = \\frac{2{,}4 \\cdot 10^{-3}}{6{,}0 \\cdot 10^{-3}} = 0{,}40\\ \\mathrm{V/m} $$
+
+**Svar:** Den elektriska fältstyrkan är $0{,}40\\ \\mathrm{V/m}$.`,
+        },
+        {
+            level: 1,
+            question: `En tunn metallplatta ligger i papperets plan i ett magnetfält som är riktat rakt ut ur papperet, se figuren. Strömmen $I$ går åt höger genom plattan och leds av elektroner. Vilken av plattans kanter blir negativt laddad?
+
+<svg viewBox="0 0 360 210" width="489" height="285" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär metallplatta i ett magnetfält riktat ut ur papperet, markerat med ringar med en prick i mitten. Strömmen I går åt höger genom plattan."><g stroke="#c0392b" stroke-width="1.6" fill="none"><circle cx="60" cy="30" r="6"/><circle cx="140" cy="30" r="6"/><circle cx="220" cy="30" r="6"/><circle cx="300" cy="30" r="6"/><circle cx="60" cy="182" r="6"/><circle cx="140" cy="182" r="6"/><circle cx="220" cy="182" r="6"/><circle cx="300" cy="182" r="6"/></g><g fill="#c0392b"><circle cx="60" cy="30" r="1.9"/><circle cx="140" cy="30" r="1.9"/><circle cx="220" cy="30" r="1.9"/><circle cx="300" cy="30" r="1.9"/><circle cx="60" cy="182" r="1.9"/><circle cx="140" cy="182" r="1.9"/><circle cx="220" cy="182" r="1.9"/><circle cx="300" cy="182" r="1.9"/></g><text x="318" y="35" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text><rect x="100" y="60" width="160" height="90" rx="4" fill="#e3e7ea" stroke="#7c828c" stroke-width="1.6"/><line x1="30" y1="105" x2="100" y2="105" stroke="#1f2530" stroke-width="2.4"/><polygon points="56,100.5 65,105 56,109.5" fill="#1f2530"/><line x1="260" y1="105" x2="330" y2="105" stroke="#1f2530" stroke-width="2.4"/><polygon points="296,100.5 305,105 296,109.5" fill="#1f2530"/><text x="60" y="93" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">I</tspan></text><text x="300" y="93" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">I</tspan></text></svg>`,
+            choices: [
+                'Den övre kanten',
+                'Den nedre kanten',
+                'Båda kanterna lika mycket',
+                'Ingen av kanterna',
+            ],
+            correct: 1,
+            solution: `Strömriktningen är definierad som den riktning positiva laddningar skulle röra sig. Elektronerna är negativa och rör sig därför åt **vänster**, mot strömriktningen.
+
+En positiv laddning som rör sig åt vänster i ett fält ut ur papperet påverkas enligt högerhandsregeln av en kraft **uppåt**. Elektronen har negativ laddning, så den magnetiska kraften $F_\\mathrm{m}$ på den är riktad åt motsatt håll, **nedåt**.
+
+Elektronerna trycks alltså mot den nedre kanten, som blir negativ. Den övre kanten får elektronbrist och blir positiv. Laddningarna på kanterna ger en elektrisk kraft $F_\\mathrm{e}$ uppåt på elektronerna, och när $F_\\mathrm{e} = F_\\mathrm{m}$ slutar laddningen på kanterna att växa.
+
+**Svar:** Den nedre kanten blir negativt laddad.`,
+        },
+        {
+            level: 2,
+            question: `Diagrammet visar hur Hallspänningen $U$ från en magnetfältsmätare beror på flödestätheten $B$ när mätaren hålls vinkelrätt mot fältet. Mätarens platta har bredden $d = 5{,}0\\ \\mathrm{mm}$.
+
+${makeDiagram({
+    xMax: 250, xTicks: [0, 50, 100, 150, 200, 250],
+    yMax: 0.5, yTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5],
+    xLabel: '<tspan font-style="italic">B</tspan> (mT)',
+    yLabel: '<tspan font-style="italic">U</tspan> (mV)',
+    paths: [{ points: [[0, 0], [250, 0.5]] }],
+})}
+
+a) Mätaren visar $0{,}34\\ \\mathrm{mV}$ när den hålls nära en magnet. Hur stark är magnetens flödestäthet där? Ange svaret i mT.<br>b) Bestäm laddningsbärarnas drifthastighet i plattan. Ange svaret i m/s.`,
+            answer: { value: 0.40, unit: 'm/s', tol: 0.04 },
+            delsvar: [
+                { del: 'a', value: 170, unit: 'mT', tol: 0.04 },
+                { del: 'b', value: 0.40, unit: 'm/s', tol: 0.04 },
+            ],
+            solution: `**a)** Grafen är en rät linje genom origo, så $U$ är proportionell mot $B$. Vi läser av lutningen i en punkt där linjen går genom en rutnätskorsning, till exempel $(250\\ \\mathrm{mT};\\ 0{,}50\\ \\mathrm{mV})$:
+
+$$ \\frac{U}{B} = \\frac{0{,}50 \\cdot 10^{-3}\\ \\mathrm{V}}{0{,}250\\ \\mathrm{T}} = 2{,}0 \\cdot 10^{-3}\\ \\mathrm{V/T} $$
+
+Flödestätheten vid spänningen $0{,}34\\ \\mathrm{mV}$ blir då
+
+$$ B = \\frac{U}{2{,}0 \\cdot 10^{-3}} = \\frac{0{,}34 \\cdot 10^{-3}}{2{,}0 \\cdot 10^{-3}} = 0{,}17\\ \\mathrm{T} = 170\\ \\mathrm{mT} $$
+
+Samma värde fås genom att gå vågrätt från $0{,}34\\ \\mathrm{mV}$ till linjen och lodrätt ned till $B$-axeln.
+
+**Svar:** Magnetens flödestäthet är cirka $170\\ \\mathrm{mT}$.
+
+**b)** Ur $U = v \\cdot d \\cdot B$ är lutningen $\\dfrac{U}{B} = v \\cdot d$. Vi löser ut $v$:
+
+$$ v = \\frac{U/B}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+U/B = 2{,}0 \\cdot 10^{-3}\\ \\mathrm{V/T} \\\\
+d = 5{,}0\\ \\mathrm{mm} = 5{,}0 \\cdot 10^{-3}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{2{,}0 \\cdot 10^{-3}}{5{,}0 \\cdot 10^{-3}} = 0{,}40\\ \\mathrm{m/s} $$
+
+En så hög drifthastighet är rimlig för en halvledare, som har få laddningsbärare som därför måste röra sig snabbt.
+
+**Svar:** Drifthastigheten är $0{,}40\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 2,
+            question: `En kopparremsa med bredden $d = 4{,}5\\ \\mathrm{mm}$ ligger vinkelrätt mot ett magnetfält med flödestätheten $B = 0{,}75\\ \\mathrm{T}$. Hallspänningen över remsan är $U = 2{,}7\\ \\mathrm{\\mu V}$ när jämvikt har uppnåtts. Elementarladdningen är $e = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.<br>a) Hur stor är den elektriska kraften på en elektron i remsan? Ange svaret i N.<br>b) Hur stor är elektronernas drifthastighet? Ange svaret i m/s.`,
+            answer: { value: 8.0e-4, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 9.6e-23, unit: 'N' },
+                { del: 'b', value: 8.0e-4, unit: 'm/s' },
+            ],
+            solution: `**a)** Den elektriska fältstyrkan mellan kanterna är
+
+$$ \\mathbb{E} = \\frac{U}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+U = 2{,}7\\ \\mathrm{\\mu V} = 2{,}7 \\cdot 10^{-6}\\ \\mathrm{V} \\\\
+d = 4{,}5\\ \\mathrm{mm} = 4{,}5 \\cdot 10^{-3}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ \\mathbb{E} = \\frac{2{,}7 \\cdot 10^{-6}}{4{,}5 \\cdot 10^{-3}} = 6{,}0 \\cdot 10^{-4}\\ \\mathrm{V/m} $$
+
+Kraften på en elektron är
+
+$$ F_\\mathrm{e} = e \\cdot \\mathbb{E} = 1{,}602 \\cdot 10^{-19} \\cdot 6{,}0 \\cdot 10^{-4} = 9{,}612 \\cdot 10^{-23}\\ \\mathrm{N} \\approx 9{,}6 \\cdot 10^{-23}\\ \\mathrm{N} $$
+
+**Svar:** Den elektriska kraften på en elektron är $9{,}6 \\cdot 10^{-23}\\ \\mathrm{N}$.
+
+**b)** Vid jämvikt är den magnetiska kraften lika stor som den elektriska:
+
+$$ F_\\mathrm{m} = F_\\mathrm{e} \\quad\\Leftrightarrow\\quad e \\cdot v \\cdot B = e \\cdot \\mathbb{E} \\quad\\Leftrightarrow\\quad v = \\frac{\\mathbb{E}}{B} $$
+
+$$ v = \\frac{6{,}0 \\cdot 10^{-4}}{0{,}75} = 8{,}0 \\cdot 10^{-4}\\ \\mathrm{m/s} $$
+
+Elektronerna driver alltså bara knappt en millimeter per sekund, vilket är typiskt för en metall.
+
+**Svar:** Drifthastigheten är $8{,}0 \\cdot 10^{-4}\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 2,
+            question: `En elev vill mäta jordens magnetfält, som har flödestätheten $B = 50\\ \\mathrm{\\mu T}$, med en Hallplatta och en voltmeter som kan visa spänningar ned till $1\\ \\mathrm{\\mu V}$. Hon har två plattor med samma bredd, $d = 2{,}0\\ \\mathrm{mm}$:
+
+| Platta | Drifthastighet $v$ |
+|---|---|
+| Metall | $1{,}0 \\cdot 10^{-3}\\ \\mathrm{m/s}$ |
+| Halvledare | $25\\ \\mathrm{m/s}$ |
+
+a) Beräkna Hallspänningen för vardera plattan när den hålls vinkelrätt mot jordens fält. Ange svaren i V.<br>b) Vilken platta kan eleven använda? Motivera.`,
+            answer: { value: 2.5e-6, unit: 'V' },
+            delsvar: [
+                { del: 'a', value: 1.0e-10, unit: 'V', etikett: 'metallplattan' },
+                { del: 'a', value: 2.5e-6, unit: 'V', etikett: 'halvledarplattan' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Hallspänningen är $U = v \\cdot d \\cdot B$, med $d = 2{,}0 \\cdot 10^{-3}\\ \\mathrm{m}$ och $B = 50 \\cdot 10^{-6}\\ \\mathrm{T}$ för båda plattorna.
+
+Metallplattan:
+
+$$ U = 1{,}0 \\cdot 10^{-3} \\cdot 2{,}0 \\cdot 10^{-3} \\cdot 50 \\cdot 10^{-6} = 1{,}0 \\cdot 10^{-10}\\ \\mathrm{V} $$
+
+Halvledarplattan:
+
+$$ U = 25 \\cdot 2{,}0 \\cdot 10^{-3} \\cdot 50 \\cdot 10^{-6} = 2{,}5 \\cdot 10^{-6}\\ \\mathrm{V} $$
+
+**Svar:** Metallplattan ger $1{,}0 \\cdot 10^{-10}\\ \\mathrm{V}$ och halvledarplattan $2{,}5 \\cdot 10^{-6}\\ \\mathrm{V}$.
+
+**b)** Voltmetern kan visa ned till $1\\ \\mathrm{\\mu V} = 1 \\cdot 10^{-6}\\ \\mathrm{V}$. Metallplattans spänning är bara en tiotusendel av det och syns inte alls. Halvledarplattans spänning, $2{,}5\\ \\mathrm{\\mu V}$, är större än den minsta spänning voltmetern kan visa. Skillnaden kommer helt från drifthastigheten: i en halvledare finns få laddningsbärare, så de måste röra sig mycket snabbare för att ge samma ström.
+
+**Svar:** Eleven kan bara använda halvledarplattan, eftersom metallplattans Hallspänning är långt under vad voltmetern kan visa.`,
+        },
+        {
+            level: 2,
+            question: `En tångamperemeter mäter strömmen i en kabel utan att kabeln behöver kopplas isär. I tången sitter en Hallsensor på avståndet $a = 12\\ \\mathrm{mm}$ från kabelns mitt, vinkelrätt mot magnetfältet runt kabeln. Sensorns platta har bredden $d = 3{,}0\\ \\mathrm{mm}$ och drifthastigheten är $v = 0{,}80\\ \\mathrm{m/s}$. Sensorn visar $U = 4{,}0\\ \\mathrm{\\mu V}$. Behandla kabeln som en lång rak ledare.<br>a) Hur stor är flödestätheten vid sensorn? Ange svaret i mT.<br>b) Hur stor är strömmen i kabeln? Ange svaret i A.`,
+            answer: { value: 100, unit: 'A', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 1.7, unit: 'mT', tol: 0.03 },
+                { del: 'b', value: 100, unit: 'A', tol: 0.03 },
+            ],
+            solution: `**a)** Vi löser ut flödestätheten ur sambandet för Hallspänningen:
+
+$$ U = v \\cdot d \\cdot B \\quad\\Leftrightarrow\\quad B = \\frac{U}{v \\cdot d} $$
+
+$$
+\\left[ \\begin{array}{l}
+U = 4{,}0\\ \\mathrm{\\mu V} = 4{,}0 \\cdot 10^{-6}\\ \\mathrm{V} \\\\
+v = 0{,}80\\ \\mathrm{m/s} \\\\
+d = 3{,}0\\ \\mathrm{mm} = 3{,}0 \\cdot 10^{-3}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{4{,}0 \\cdot 10^{-6}}{0{,}80 \\cdot 3{,}0 \\cdot 10^{-3}} = 1{,}6667 \\cdot 10^{-3}\\ \\mathrm{T} \\approx 1{,}7\\ \\mathrm{mT} $$
+
+**Svar:** Flödestätheten vid sensorn är $1{,}7\\ \\mathrm{mT}$.
+
+**b)** Runt en lång rak ledare är flödestätheten $B = k \\cdot \\dfrac{I}{a}$, där $a$ är avståndet till ledaren och $k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$. (Avståndet skrivs här $a$ för att inte blandas ihop med plattans bredd $d$.) Vi löser ut strömmen och sätter in det oavrundade värdet från a):
+
+$$ I = \\frac{B \\cdot a}{k} = \\frac{1{,}6667 \\cdot 10^{-3} \\cdot 0{,}012}{2 \\cdot 10^{-7}} = 100\\ \\mathrm{A} $$
+
+En ström på $100\\ \\mathrm{A}$ är rimlig i en grov kabel, till exempel till en elmotor eller en laddstation.
+
+**Svar:** Strömmen i kabeln är $1{,}0 \\cdot 10^{2}\\ \\mathrm{A}$.`,
+        },
+        {
+            level: 2,
+            question: `En cykeldator mäter farten med en Hallsensor på framgaffeln och en liten magnet i en eker. Varje gång magneten passerar sensorn ger sensorn en kort spänningspuls. Diagrammet visar sensorns spänning $U$ under en stund när cykeln rullar med konstant fart. Hjulets omkrets är $2{,}2\\ \\mathrm{m}$, och sensorns platta har $v \\cdot d = 2{,}0 \\cdot 10^{-3}\\ \\mathrm{m^2/s}$.
+
+${makeDiagram({
+    xMax: 1.6, xTicks: [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6],
+    yMax: 0.12, yTicks: [0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12],
+    xLabel: '<tspan font-style="italic">t</tspan> (s)',
+    yLabel: '<tspan font-style="italic">U</tspan> (mV)',
+    paths: [{ points: Array.from({ length: 801 }, (_, i) => {
+        const t = i * 0.002;
+        let u = 0;
+        for (const t0 of [0.2, 0.6, 1.0, 1.4]) u += 0.10 * Math.exp(-((t - t0) * (t - t0)) / (2 * 0.018 * 0.018));
+        return [t, u];
+    }) }],
+})}
+
+a) Hur stor är cykelns fart? Ange svaret i m/s.<br>b) Hur stor är flödestätheten vid sensorn när magneten är som närmast? Ange svaret i mT.`,
+            answer: { value: 5.5, unit: 'm/s', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 5.5, unit: 'm/s', tol: 0.03 },
+                { del: 'b', value: 50, unit: 'mT', tol: 0.04 },
+            ],
+            solution: `**a)** Magneten passerar sensorn en gång per varv. Pulserna kommer vid $t = 0{,}20\\ \\mathrm{s}$, $0{,}60\\ \\mathrm{s}$, $1{,}00\\ \\mathrm{s}$ och $1{,}40\\ \\mathrm{s}$, alltså tre varv på $1{,}20\\ \\mathrm{s}$. Tiden för ett varv är
+
+$$ T = \\frac{1{,}20}{3} = 0{,}40\\ \\mathrm{s} $$
+
+På ett varv rullar cykeln en hjulomkrets framåt, så farten är sträckan delad med tiden:
+
+$$ v_\\text{cykel} = \\frac{2{,}2}{0{,}40} = 5{,}5\\ \\mathrm{m/s} $$
+
+Det motsvarar $5{,}5 \\cdot 3{,}6 = 19{,}8\\ \\mathrm{km/h}$, en vanlig cykelfart.
+
+**Svar:** Cykelns fart är $5{,}5\\ \\mathrm{m/s}$.
+
+**b)** Pulsernas topp är $U = 0{,}10\\ \\mathrm{mV} = 1{,}0 \\cdot 10^{-4}\\ \\mathrm{V}$. Ur $U = v \\cdot d \\cdot B$ får vi
+
+$$ B = \\frac{U}{v \\cdot d} = \\frac{1{,}0 \\cdot 10^{-4}}{2{,}0 \\cdot 10^{-3}} = 0{,}050\\ \\mathrm{T} = 50\\ \\mathrm{mT} $$
+
+**Svar:** Flödestätheten vid sensorn är $50\\ \\mathrm{mT}$ när magneten är som närmast.`,
+        },
+        {
+            level: 3,
+            question: `En halvledarplatta ligger i papperets plan i ett magnetfält som är riktat in i papperet, se figuren. En ström $I$ går åt höger genom plattan. En voltmeter kopplad mellan kanterna visar att den övre kanten P har **högre** potential än den nedre kanten Q.
+
+<svg viewBox="0 0 360 210" width="489" height="285" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär halvledarplatta i ett magnetfält riktat in i papperet, markerat med kryss. Strömmen I går åt höger. Övre kanten heter P och nedre kanten Q."><g stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"><line x1="55.4" y1="25.4" x2="64.6" y2="34.6"/><line x1="64.6" y1="25.4" x2="55.4" y2="34.6"/><line x1="135.4" y1="25.4" x2="144.6" y2="34.6"/><line x1="144.6" y1="25.4" x2="135.4" y2="34.6"/><line x1="215.4" y1="25.4" x2="224.6" y2="34.6"/><line x1="224.6" y1="25.4" x2="215.4" y2="34.6"/><line x1="295.4" y1="25.4" x2="304.6" y2="34.6"/><line x1="304.6" y1="25.4" x2="295.4" y2="34.6"/><line x1="55.4" y1="177.4" x2="64.6" y2="186.6"/><line x1="64.6" y1="177.4" x2="55.4" y2="186.6"/><line x1="135.4" y1="177.4" x2="144.6" y2="186.6"/><line x1="144.6" y1="177.4" x2="135.4" y2="186.6"/><line x1="215.4" y1="177.4" x2="224.6" y2="186.6"/><line x1="224.6" y1="177.4" x2="215.4" y2="186.6"/><line x1="295.4" y1="177.4" x2="304.6" y2="186.6"/><line x1="304.6" y1="177.4" x2="295.4" y2="186.6"/></g><text x="318" y="35" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text><rect x="100" y="60" width="160" height="90" rx="4" fill="#e3e7ea" stroke="#7c828c" stroke-width="1.6"/><line x1="30" y1="105" x2="100" y2="105" stroke="#1f2530" stroke-width="2.4"/><polygon points="56,100.5 65,105 56,109.5" fill="#1f2530"/><line x1="260" y1="105" x2="330" y2="105" stroke="#1f2530" stroke-width="2.4"/><polygon points="296,100.5 305,105 296,109.5" fill="#1f2530"/><text x="60" y="93" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">I</tspan></text><text x="300" y="93" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">I</tspan></text><text x="180" y="52" text-anchor="middle" font-size="14" fill="#1f2530">P</text><text x="180" y="169" text-anchor="middle" font-size="14" fill="#1f2530">Q</text></svg>
+
+I en halvledare kan strömmen ledas antingen av negativa laddningsbärare (elektroner) eller av positiva laddningsbärare (så kallade hål). Avgör vilket slag av laddningsbärare som leder strömmen i den här plattan. Motivera fullständigt.`,
+            solution: `Vi prövar båda möjligheterna och ser vilken som ger den uppmätta polariteten.
+
+**Möjlighet 1: positiva laddningsbärare.** Positiva laddningar rör sig i strömriktningen, alltså åt **höger**. Enligt högerhandsregeln ger fältet in i papperet en magnetisk kraft $F_\\mathrm{m}$ **uppåt** på en positiv laddning som rör sig åt höger. De positiva bärarna samlas då vid P, som blir positiv, medan Q får ett underskott och blir negativ. P får **högre** potential än Q.
+
+**Möjlighet 2: negativa laddningsbärare.** Elektroner rör sig mot strömriktningen, alltså åt **vänster**. En positiv laddning som rör sig åt vänster i samma fält skulle få kraften nedåt; elektronen har motsatt laddning och får därför kraften **uppåt**. Elektronerna samlas alltså också vid P, men nu blir P **negativ** och Q positiv. P får **lägre** potential än Q.
+
+I båda fallen trycks bärarna mot samma kant, eftersom både laddningens tecken och rörelseriktningen byter tecken. Men det är bärarnas eget tecken som bestämmer kantens laddning, och därför blir polariteten motsatt i de två fallen. Mätningen, att P har högre potential än Q, stämmer bara med möjlighet 1.
+
+Det är just så Halleffekten används i forskningen: tecknet på Hallspänningen avslöjar om ett material leder med elektroner eller med hål, något som en vanlig strömmätning aldrig kan visa.
+
+**Svar:** Strömmen leds av positiva laddningsbärare (hål), eftersom bara positiva bärare som rör sig åt höger samlas vid P och gör P positiv.`,
+        },
+        {
+            level: 3,
+            question: `En Hallplatta har bredden $d$ och tjockleken $h$. Strömmen $I$ genom plattan beror på drifthastigheten $v$ enligt $I = n \\cdot e \\cdot v \\cdot A$, där $A = d \\cdot h$ är plattans tvärsnittsarea, $e$ är elementarladdningen och $n$ är antalet fria laddningsbärare per kubikmeter.<br>a) Visa att Hallspänningen kan skrivas $U = \\dfrac{I \\cdot B}{n \\cdot e \\cdot h}$, och att den alltså inte beror på plattans bredd.<br>b) En remsa av en okänd metall har tjockleken $h = 0{,}10\\ \\mathrm{mm}$. Med strömmen $I = 10\\ \\mathrm{A}$ i fältet $B = 1{,}0\\ \\mathrm{T}$ blir Hallspänningen $7{,}3\\ \\mathrm{\\mu V}$. Bestäm $n$ för metallen. Ange svaret i $\\mathrm{m^{-3}}$. Räkna med $e = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.<br>c) Använd uttrycket i a) för att förklara varför magnetfältsmätare tillverkas av halvledare och inte av metall.`,
+            answer: { value: 8.6e28, unit: 'm⁻³', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 8.6e28, unit: 'm⁻³', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vid jämvikt gäller $U = v \\cdot d \\cdot B$ (1). Drifthastigheten löses ut ur strömmen, med $A = d \\cdot h$:
+
+$$ I = n \\cdot e \\cdot v \\cdot d \\cdot h \\quad\\Leftrightarrow\\quad v = \\frac{I}{n \\cdot e \\cdot d \\cdot h} $$
+
+Detta insatt i (1), $U = v \\cdot d \\cdot B$, ger
+
+$$ U = \\frac{I}{n \\cdot e \\cdot d \\cdot h} \\cdot d \\cdot B = \\frac{I \\cdot B}{n \\cdot e \\cdot h} $$
+
+Bredden $d$ förkortas bort. Det beror på att en bredare platta ger lägre drifthastighet vid samma ström, och de två effekterna tar exakt ut varandra.
+
+**b)** Vi löser ut $n$ ur uttrycket i a):
+
+$$ n = \\frac{I \\cdot B}{e \\cdot h \\cdot U} $$
+
+$$
+\\left[ \\begin{array}{l}
+I = 10\\ \\mathrm{A} \\\\
+B = 1{,}0\\ \\mathrm{T} \\\\
+e = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+h = 0{,}10\\ \\mathrm{mm} = 1{,}0 \\cdot 10^{-4}\\ \\mathrm{m} \\\\
+U = 7{,}3\\ \\mathrm{\\mu V} = 7{,}3 \\cdot 10^{-6}\\ \\mathrm{V}
+\\end{array} \\right]
+$$
+
+$$ n = \\frac{10 \\cdot 1{,}0}{1{,}602 \\cdot 10^{-19} \\cdot 1{,}0 \\cdot 10^{-4} \\cdot 7{,}3 \\cdot 10^{-6}} = 8{,}551 \\cdot 10^{28}\\ \\mathrm{m^{-3}} \\approx 8{,}6 \\cdot 10^{28}\\ \\mathrm{m^{-3}} $$
+
+Rimlighet: en metall har ungefär en fri elektron per atom, och en kubikmeter metall innehåller storleksordningen $10^{28}$ till $10^{29}$ atomer. Värdet stämmer bra med koppar.
+
+**Svar:** $n = 8{,}6 \\cdot 10^{28}\\ \\mathrm{m^{-3}}$.
+
+**c)** Enligt a) är $U$ omvänt proportionell mot $n$. En metall har enormt många fria elektroner per kubikmeter, så även med stor ström och starkt fält blir Hallspänningen bara några mikrovolt, som i b). En halvledare har många tiopotenser färre laddningsbärare, och då blir spänningen vid samma ström och samma fält lika många tiopotenser större. Det ger en mätare som kan visa även svaga fält.
+
+**Svar:** Hallspänningen är omvänt proportionell mot antalet laddningsbärare per volym, och halvledare har så få laddningsbärare att spänningen blir tillräckligt stor att mäta.`,
+        },
+        {
+            level: 3,
+            question: `Med en känslig magnetfältsmätare, där sensorns platta har $v \\cdot d = 0{,}050\\ \\mathrm{m^2/s}$, undersöker en elev jordens magnetfält på skolgården.
+
+Först håller hon sensorn så att plattan ligger **vågrätt**. Mätaren visar då $2{,}4\\ \\mathrm{\\mu V}$.
+
+Sedan ställer hon plattan **lodrätt** och vrider den runt en lodrät axel. Det största värdet, $0{,}80\\ \\mathrm{\\mu V}$, får hon när plattans yta är vänd mot norr.
+
+a) Bestäm flödestätheten för jordens magnetfält på skolgården. Ange svaret i µT.<br>b) Bestäm inklinationen, alltså vinkeln mellan magnetfältet och horisontalplanet. Ange svaret i grader.`,
+            answer: { value: 51, unit: 'µT', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 51, unit: 'µT', tol: 0.03 },
+                { del: 'b', value: 72, unit: '°', tol: 0.02 },
+            ],
+            solution: `**Vad sensorn mäter.** Hallspänningen kommer av den magnetiska kraften på laddningarna som rör sig i plattans plan. Bara den del av fältet som är **vinkelrät mot plattan** ger en kraft tvärs över plattan, i plattans plan. En fältkomposant längs plattan ger antingen ingen kraft (längs strömmen) eller en kraft ut ur plattan, som inte bygger upp någon spänning mellan kanterna. Sensorn mäter alltså fältets komposant vinkelrätt mot plattan.
+
+- Vågrät platta: sensorn mäter fältets **lodräta** komposant $B_\\mathrm{v}$.
+- Lodrät platta vänd mot norr: sensorn mäter fältets **vågräta** komposant $B_\\mathrm{h}$. Att värdet är störst just mot norr visar att den vågräta komposanten pekar i nord–sydlig riktning.
+
+Ur $U = v \\cdot d \\cdot B$ får vi komposanterna:
+
+$$ B_\\mathrm{v} = \\frac{U_1}{v \\cdot d} = \\frac{2{,}4 \\cdot 10^{-6}}{0{,}050} = 4{,}8 \\cdot 10^{-5}\\ \\mathrm{T} = 48\\ \\mathrm{\\mu T} $$
+
+$$ B_\\mathrm{h} = \\frac{U_2}{v \\cdot d} = \\frac{0{,}80 \\cdot 10^{-6}}{0{,}050} = 1{,}6 \\cdot 10^{-5}\\ \\mathrm{T} = 16\\ \\mathrm{\\mu T} $$
+
+**a)** Komposanterna är vinkelräta mot varandra, så fältets storlek fås med Pythagoras sats:
+
+$$ B = \\sqrt{B_\\mathrm{v}^2 + B_\\mathrm{h}^2} = \\sqrt{48^2 + 16^2}\\ \\mathrm{\\mu T} = \\sqrt{2\\,560}\\ \\mathrm{\\mu T} = 50{,}596\\ \\mathrm{\\mu T} \\approx 51\\ \\mathrm{\\mu T} $$
+
+Det stämmer med att jordens fält i Sverige är omkring $50\\ \\mathrm{\\mu T}$.
+
+**Svar:** Jordens magnetfält har flödestätheten $51\\ \\mathrm{\\mu T}$.
+
+**b)** I den rätvinkliga triangeln med $B$ som hypotenusa är $B_\\mathrm{v}$ motstående katet och $B_\\mathrm{h}$ närliggande katet till inklinationen $\\alpha$:
+
+$$ \\tan \\alpha = \\frac{B_\\mathrm{v}}{B_\\mathrm{h}} = \\frac{48}{16} = 3{,}0 \\quad\\Leftrightarrow\\quad \\alpha = \\arctan 3{,}0 = 71{,}57^\\circ \\approx 72^\\circ $$
+
+Fältet lutar alltså brant ned mot marken, vilket är typiskt på våra breddgrader.
+
+**Svar:** Inklinationen är $72^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `En elektromagnetisk flödesmätare används inom sjukvården för att mäta blodflödet i ett blodkärl. Kärlet med diametern $d = 4{,}0\\ \\mathrm{mm}$ placeras i ett magnetfält med flödestätheten $B = 0{,}060\\ \\mathrm{T}$, riktat vinkelrätt mot kärlet. Två elektroder på var sin sida om kärlet är kopplade till en voltmeter, se figuren. Blodet innehåller både positiva och negativa joner.
+
+<svg viewBox="0 0 380 220" width="516" height="299" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett vågrätt blodkärl där blodet strömmar åt höger med hastigheten v. Magnetfältet B är riktat in i papperet, markerat med kryss. Två elektroder på kärlets översida och undersida är kopplade till en voltmeter V. Kärlets diameter är d."><rect x="50" y="80" width="250" height="60" fill="rgba(192,57,43,0.07)" stroke="none"/><line x1="50" y1="80" x2="300" y2="80" stroke="#7c828c" stroke-width="1.8"/><line x1="50" y1="140" x2="300" y2="140" stroke="#7c828c" stroke-width="1.8"/><g stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"><line x1="75.4" y1="35.4" x2="84.6" y2="44.6"/><line x1="84.6" y1="35.4" x2="75.4" y2="44.6"/><line x1="135.4" y1="35.4" x2="144.6" y2="44.6"/><line x1="144.6" y1="35.4" x2="135.4" y2="44.6"/><line x1="195.4" y1="35.4" x2="204.6" y2="44.6"/><line x1="204.6" y1="35.4" x2="195.4" y2="44.6"/><line x1="75.4" y1="175.4" x2="84.6" y2="184.6"/><line x1="84.6" y1="175.4" x2="75.4" y2="184.6"/><line x1="135.4" y1="175.4" x2="144.6" y2="184.6"/><line x1="144.6" y1="175.4" x2="135.4" y2="184.6"/><line x1="195.4" y1="175.4" x2="204.6" y2="184.6"/><line x1="204.6" y1="175.4" x2="195.4" y2="184.6"/></g><text x="220" y="45" text-anchor="start" font-size="14" fill="#c0392b"><tspan font-style="italic">B</tspan></text><line x1="115" y1="110" x2="181" y2="110" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="181,105.5 190,110 181,114.5" fill="#1f2530"/><text x="196" y="115" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">v</tspan></text><rect x="244" y="73" width="12" height="7" fill="#0f1620"/><rect x="244" y="140" width="12" height="7" fill="#0f1620"/><polyline points="250,73 250,55 345,55 345,96" fill="none" stroke="#0f1620" stroke-width="1.6"/><polyline points="250,147 250,165 345,165 345,124" fill="none" stroke="#0f1620" stroke-width="1.6"/><circle cx="345" cy="110" r="14" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.6"/><text x="345" y="115" text-anchor="middle" font-size="14" fill="#0f1620">V</text><line x1="36" y1="80" x2="36" y2="140" stroke="#0f1620" stroke-width="1.2"/><polygon points="32,88 36,80 40,88" fill="#0f1620"/><polygon points="32,132 36,140 40,132" fill="#0f1620"/><line x1="31" y1="80" x2="48" y2="80" stroke="#9aa0a6" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="31" y1="140" x2="48" y2="140" stroke="#9aa0a6" stroke-width="0.9" stroke-dasharray="3 3"/><text x="22" y="115" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">d</tspan></text></svg>
+
+a) Anta att alla delar av blodet strömmar lika fort. Visa att blodvolymen som passerar per tidsenhet kan skrivas $\\dfrac{V}{t} = \\dfrac{\\pi \\cdot d \\cdot U}{4 \\cdot B}$, där $U$ är voltmeterns utslag.<br>b) Voltmetern visar $0{,}12\\ \\mathrm{mV}$. Hur många liter blod strömmar genom kärlet per minut?<br>c) En elev invänder att mätaren inte kan fungera, eftersom blodet är elektriskt neutralt och de positiva och negativa jonernas bidrag borde ta ut varandra. Förklara varför invändningen är fel.`,
+            answer: { value: 0.38, unit: 'l/min', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.38, unit: 'l/min', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Jonerna i blodet rör sig med blodets hastighet $v$ genom magnetfältet, precis som laddningsbärarna i en Hallplatta. De magnetiska krafterna samlar laddningar vid elektroderna tills den elektriska kraften tar ut den magnetiska. Då gäller samma samband som för Hallspänningen, med kärlets diameter som bredd:
+
+$$ U = v \\cdot d \\cdot B \\tag{1} $$
+
+Under tiden $t$ passerar en blodpelare med längden $v \\cdot t$ och kärlets tvärsnittsarea $A = \\pi \\cdot \\left(\\dfrac{d}{2}\\right)^2 = \\dfrac{\\pi \\cdot d^2}{4}$. Volymen per tidsenhet är därför
+
+$$ \\frac{V}{t} = \\frac{v \\cdot t \\cdot A}{t} = v \\cdot \\frac{\\pi \\cdot d^2}{4} \\tag{2} $$
+
+Ur (1), $U = v \\cdot d \\cdot B$, löser vi ut hastigheten:
+
+$$ v = \\frac{U}{d \\cdot B} $$
+
+Detta insatt i (2), $\\dfrac{V}{t} = v \\cdot \\dfrac{\\pi \\cdot d^2}{4}$, ger
+
+$$ \\frac{V}{t} = \\frac{U}{d \\cdot B} \\cdot \\frac{\\pi \\cdot d^2}{4} = \\frac{\\pi \\cdot d \\cdot U}{4 \\cdot B} $$
+
+En faktor $d$ förkortas bort. Voltmeterns utslag är alltså proportionellt mot blodflödet, och det är just den storheten läkaren vill veta.
+
+**b)** Vi sätter in värdena i uttrycket från a):
+
+$$
+\\left[ \\begin{array}{l}
+d = 4{,}0\\ \\mathrm{mm} = 4{,}0 \\cdot 10^{-3}\\ \\mathrm{m} \\\\
+U = 0{,}12\\ \\mathrm{mV} = 1{,}2 \\cdot 10^{-4}\\ \\mathrm{V} \\\\
+B = 0{,}060\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ \\frac{V}{t} = \\frac{\\pi \\cdot 4{,}0 \\cdot 10^{-3} \\cdot 1{,}2 \\cdot 10^{-4}}{4 \\cdot 0{,}060} = 6{,}2832 \\cdot 10^{-6}\\ \\mathrm{m^3/s} $$
+
+En kubikmeter är $1\\,000$ liter och en minut är $60$ sekunder:
+
+$$ 6{,}2832 \\cdot 10^{-6} \\cdot 1\\,000 \\cdot 60 = 0{,}37699\\ \\mathrm{l/min} \\approx 0{,}38\\ \\mathrm{l/min} $$
+
+Rimlighet: blodet strömmar då med $v = \\dfrac{U}{d \\cdot B} = 0{,}50\\ \\mathrm{m/s}$, och hjärtat pumpar ungefär fem liter per minut genom hela kroppen. Knappt en halv liter per minut i ett kärl med diametern fyra millimeter är rimligt.
+
+**Svar:** Cirka $0{,}38$ liter blod strömmar genom kärlet per minut.
+
+**c)** De positiva och negativa jonerna rör sig åt **samma håll**, med blodet. Den magnetiska kraften $F_\\mathrm{m} = q \\cdot v \\cdot B$ beror på laddningens tecken, så krafterna på de två slagen av joner är motsatt riktade. De positiva jonerna förs mot den ena elektroden och de negativa mot den andra. Båda förflyttningarna gör den ena sidan positiv och den andra negativ, så de förstärker varandra i stället för att ta ut varandra. Att blodet som helhet är neutralt spelar ingen roll: det är **separationen** av laddningarna som ger spänningen.
+
+**Svar:** Invändningen är fel, eftersom positiva och negativa joner som rör sig åt samma håll trycks åt motsatta sidor, och båda bidrar då till samma spänning mellan elektroderna.`,
+        },
+        {
+            level: 3,
+            question: `En elev kalibrerar en Hallsensor genom att placera den mitt i en lång spole, vinkelrätt mot spolens fält. Spolen har $500$ varv och längden $25\\ \\mathrm{cm}$. Hon mäter Hallspänningen $U$ för några olika strömmar $I$ i spolen:
+
+| $I$ (A) | $0{,}50$ | $1{,}00$ | $1{,}50$ | $2{,}00$ | $2{,}50$ |
+|---|---|---|---|---|---|
+| $U$ ($\\mathrm{\\mu V}$) | $3{,}5$ | $6{,}7$ | $9{,}8$ | $13{,}0$ | $16{,}1$ |
+
+a) Bestäm produkten $v \\cdot d$ för sensorn. Ange svaret i $\\mathrm{m^2/s}$.<br>b) Sensorn hålls sedan vinkelrätt mot fältet nära en svag magnet och visar $4{,}4\\ \\mathrm{\\mu V}$. Bestäm flödestätheten där. Ange svaret i mT.<br>c) En klasskamrat gör bara mätningen vid $I = 2{,}00\\ \\mathrm{A}$ och antar att $U$ är proportionell mot $I$. Vilken flödestäthet får klasskamraten i b)? Förklara varför hela mätserien ger ett bättre värde. Ange svaret i mT.`,
+            answer: { value: 1.6, unit: 'mT', tol: 0.04 },
+            delsvar: [
+                { del: 'a', value: 2.5e-3, unit: 'm²/s', tol: 0.03 },
+                { del: 'b', value: 1.6, unit: 'mT', tol: 0.04 },
+                { del: 'c', value: 1.7, unit: 'mT', tol: 0.04 },
+            ],
+            solution: `**Modell.** Flödestätheten i en lång spole är $B = \\mu_0 \\cdot \\dfrac{n \\cdot I}{l}$, med $n = 500$ varv, $l = 0{,}25\\ \\mathrm{m}$ och $\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$. Insättning i $U = v \\cdot d \\cdot B$ ger
+
+$$ U = v \\cdot d \\cdot \\mu_0 \\cdot \\frac{n}{l} \\cdot I $$
+
+Hallspänningen ska alltså vara en rät linje i $I$ med lutningen $v \\cdot d \\cdot \\mu_0 \\cdot \\dfrac{n}{l}$.
+
+**a)** Mätpunkterna ligger på en rät linje, men den går inte genom origo. Vi drar linjen genom den första och den sista punkten, som ligger väl på linjen. Lutningen är
+
+$$ \\frac{\\Delta U}{\\Delta I} = \\frac{16{,}1 - 3{,}5}{2{,}50 - 0{,}50}\\ \\mathrm{\\mu V/A} = \\frac{12{,}6}{2{,}00}\\ \\mathrm{\\mu V/A} = 6{,}3\\ \\mathrm{\\mu V/A} $$
+
+och linjen skär $U$-axeln vid $U_0 = 3{,}5 - 6{,}3 \\cdot 0{,}50 = 0{,}35\\ \\mathrm{\\mu V}$.
+
+Spolens fält per ampere är
+
+$$ \\mu_0 \\cdot \\frac{n}{l} = 4\\pi \\cdot 10^{-7} \\cdot \\frac{500}{0{,}25} = 2{,}5133 \\cdot 10^{-3}\\ \\mathrm{T/A} $$
+
+Lutningen är $v \\cdot d$ gånger detta, så
+
+$$ v \\cdot d = \\frac{6{,}3 \\cdot 10^{-6}}{2{,}5133 \\cdot 10^{-3}} = 2{,}5067 \\cdot 10^{-3}\\ \\mathrm{m^2/s} \\approx 2{,}5 \\cdot 10^{-3}\\ \\mathrm{m^2/s} $$
+
+**Svar:** $v \\cdot d = 2{,}5 \\cdot 10^{-3}\\ \\mathrm{m^2/s}$.
+
+**b)** Sensorn visar $0{,}35\\ \\mathrm{\\mu V}$ även när fältet är noll, så den delen av spänningen kommer inte från magneten. Bara skillnaden mot nollnivån beror på fältet:
+
+$$ B = \\frac{U - U_0}{v \\cdot d} = \\frac{(4{,}4 - 0{,}35) \\cdot 10^{-6}}{2{,}5067 \\cdot 10^{-3}} = \\frac{4{,}05 \\cdot 10^{-6}}{2{,}5067 \\cdot 10^{-3}} = 1{,}6157 \\cdot 10^{-3}\\ \\mathrm{T} \\approx 1{,}6\\ \\mathrm{mT} $$
+
+**Svar:** Flödestätheten vid magneten är $1{,}6\\ \\mathrm{mT}$.
+
+**c)** Klasskamraten räknar med att linjen går genom origo och använder bara kvoten $\\dfrac{U}{I}$ i en enda punkt. Med sambandet från modellen, $U = v \\cdot d \\cdot \\mu_0 \\cdot \\dfrac{n}{l} \\cdot I$, blir
+
+$$ v \\cdot d = \\frac{U}{\\mu_0 \\cdot \\dfrac{n}{l} \\cdot I} = \\frac{13{,}0 \\cdot 10^{-6}}{2{,}5133 \\cdot 10^{-3} \\cdot 2{,}00} = 2{,}5863 \\cdot 10^{-3}\\ \\mathrm{m^2/s} $$
+
+och vid magneten, utan någon nollnivå att dra bort,
+
+$$ B = \\frac{U}{v \\cdot d} = \\frac{4{,}4 \\cdot 10^{-6}}{2{,}5863 \\cdot 10^{-3}} = 1{,}7013 \\cdot 10^{-3}\\ \\mathrm{T} \\approx 1{,}7\\ \\mathrm{mT} $$
+
+Det är ungefär fem procent för mycket. Mätserien visar att sensorn har en nollnivå, $U_0 = 0{,}35\\ \\mathrm{\\mu V}$, till exempel för att kontakterna på plattans kanter inte sitter exakt mitt emot varandra. En enda punkt kan inte skilja nollnivån från lutningen, men med flera punkter kan båda bestämmas, och slumpmässiga mätfel i enskilda punkter vägs ut. Felet blir störst just för svaga fält, där nollnivån är en stor del av den uppmätta spänningen.
+
+**Svar:** Klasskamraten får cirka $1{,}7\\ \\mathrm{mT}$, alltså för mycket. Hela mätserien visar att linjen inte går genom origo, så både lutningen och sensorns nollnivå kan bestämmas och nollnivån dras bort.`,
+        },
+        {
+            level: 3,
+            question: `En Hallsensor används som beröringsfri avståndsgivare: den mäter hur långt bort en liten magnet är. Sensorn och magneten ligger på samma linje, och sensorn hålls vinkelrätt mot fältet. Tabellen visar Hallspänningen $U$ för tre avstånd $x$ mellan magnet och sensor.
+
+| $x$ (mm) | $10$ | $15$ | $20$ |
+|---|---|---|---|
+| $U$ (mV) | $0{,}80$ | $0{,}24$ | $0{,}10$ |
+
+a) Flödestätheten antas avta som en potens av avståndet, $B = \\dfrac{k}{x^m}$, där $k$ och $m$ är konstanter. Bestäm exponenten $m$ ur mätningarna.<br>b) Sensorn visar $0{,}30\\ \\mathrm{mV}$. Hur långt från sensorn är magneten? Ange svaret i mm.<br>c) Givaren ska kunna avgöra magnetens läge på $0{,}1\\ \\mathrm{mm}$ när, kring avståndet i b). Hur liten ändring av Hallspänningen måste voltmetern då kunna upptäcka? Ange svaret i µV.`,
+            answer: { value: 14, unit: 'mm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 3, unit: '' },
+                { del: 'b', value: 14, unit: 'mm', tol: 0.03 },
+                { del: 'c', value: 6.4, unit: 'µV', tol: 0.04 },
+            ],
+            solution: `**a)** Eftersom $U = v \\cdot d \\cdot B$ och $v \\cdot d$ är konstant för sensorn, är Hallspänningen proportionell mot flödestätheten. Med modellen gäller då
+
+$$ U = \\frac{C}{x^m} \\tag{1} $$
+
+där $C$ är en konstant. Vi jämför två mätpunkter, så att $C$ förkortas bort. Mellan $x_1 = 10\\ \\mathrm{mm}$ och $x_3 = 20\\ \\mathrm{mm}$ fördubblas avståndet, och spänningen sjunker från $0{,}80\\ \\mathrm{mV}$ till $0{,}10\\ \\mathrm{mV}$:
+
+$$ \\frac{U_1}{U_3} = \\left(\\frac{x_3}{x_1}\\right)^m \\quad\\Leftrightarrow\\quad \\frac{0{,}80}{0{,}10} = 2^m \\quad\\Leftrightarrow\\quad 8 = 2^m \\quad\\Leftrightarrow\\quad m = 3 $$
+
+Vi kontrollerar med den tredje mätpunkten. Med $m = 3$ ska spänningen vid $15\\ \\mathrm{mm}$ vara
+
+$$ U_2 = 0{,}80 \\cdot \\left(\\frac{10}{15}\\right)^3 = 0{,}237\\ \\mathrm{mV} \\approx 0{,}24\\ \\mathrm{mV} $$
+
+vilket stämmer med mätningen. Att fältet avtar med kuben på avståndet är typiskt för en liten magnet på långt avstånd, eftersom fälten från dess nordända och sydända nästan tar ut varandra.
+
+**Svar:** $m = 3$, alltså $B = \\dfrac{k}{x^3}$.
+
+**b)** Ur (1), $U = \\dfrac{C}{x^3}$, är $U \\cdot x^3$ konstant, så vi kan jämföra med mätpunkten vid $10\\ \\mathrm{mm}$:
+
+$$ U \\cdot x^3 = U_1 \\cdot x_1^3 \\quad\\Leftrightarrow\\quad x = x_1 \\cdot \\sqrt[3]{\\frac{U_1}{U}} $$
+
+$$
+\\left[ \\begin{array}{l}
+x_1 = 10\\ \\mathrm{mm} \\\\
+U_1 = 0{,}80\\ \\mathrm{mV} \\\\
+U = 0{,}30\\ \\mathrm{mV}
+\\end{array} \\right]
+$$
+
+$$ x = 10 \\cdot \\sqrt[3]{\\frac{0{,}80}{0{,}30}} = 10 \\cdot 1{,}3867 = 13{,}867\\ \\mathrm{mm} \\approx 14\\ \\mathrm{mm} $$
+
+Rimlighet: $0{,}30\\ \\mathrm{mV}$ ligger mellan $0{,}80\\ \\mathrm{mV}$ och $0{,}24\\ \\mathrm{mV}$, så avståndet ska ligga mellan $10\\ \\mathrm{mm}$ och $15\\ \\mathrm{mm}$, och närmare $15\\ \\mathrm{mm}$. Det gör det.
+
+**Svar:** Magneten är cirka $14\\ \\mathrm{mm}$ från sensorn.
+
+**c)** Flyttas magneten $0{,}1\\ \\mathrm{mm}$ längre bort, till $x = 13{,}867 + 0{,}1 = 13{,}967\\ \\mathrm{mm}$, blir spänningen enligt (1)
+
+$$ U = U_1 \\cdot \\left(\\frac{x_1}{x}\\right)^3 = 0{,}80 \\cdot \\left(\\frac{10}{13{,}967}\\right)^3 = 0{,}29360\\ \\mathrm{mV} $$
+
+Ändringen är
+
+$$ \\Delta U = 0{,}30 - 0{,}29360 = 0{,}0064\\ \\mathrm{mV} = 6{,}4\\ \\mathrm{\\mu V} $$
+
+Rimlighet: avståndet ändras med $\\dfrac{0{,}1}{13{,}9} \\approx 0{,}7\\ \\%$, och eftersom spänningen beror på avståndet i kubik ändras den ungefär tre gånger så mycket, med drygt $2\\ \\%$ av $0{,}30\\ \\mathrm{mV}$. Det ger samma värde.
+
+**Svar:** Voltmetern måste kunna upptäcka en ändring på $6{,}4\\ \\mathrm{\\mu V}$.`,
+        },
+        {
+            level: 2,
+            question: `En strömgivare består av en lång spole med $800$ varv och längden $20\\ \\mathrm{cm}$. Mitt i spolen sitter en Hallsensor, vinkelrätt mot spolens fält. Sensorns platta har $v \\cdot d = 4{,}0 \\cdot 10^{-3}\\ \\mathrm{m^2/s}$.<br>a) Sensorn visar $20\\ \\mathrm{\\mu V}$. Hur stor är strömmen genom spolen? Ange svaret i A.<br>b) Spolen byts mot en lika lång spole med $400$ varv, och samma ström går genom den. Vad visar sensorn nu? Motivera ditt svar. Ange svaret i µV.`,
+            answer: { value: 0.99, unit: 'A', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 0.99, unit: 'A', tol: 0.03 },
+                { del: 'b', value: 10, unit: 'µV', tol: 0.03 },
+            ],
+            solution: `**a)** Först bestämmer vi flödestätheten i spolen ur Hallspänningen:
+
+$$ U = v \\cdot d \\cdot B \\quad\\Leftrightarrow\\quad B = \\frac{U}{v \\cdot d} $$
+
+$$ B = \\frac{20 \\cdot 10^{-6}}{4{,}0 \\cdot 10^{-3}} = 5{,}0 \\cdot 10^{-3}\\ \\mathrm{T} $$
+
+Flödestätheten i en lång spole är $B = \\mu_0 \\cdot \\dfrac{n \\cdot I}{l}$, där $n$ är antalet varv, $l$ spolens längd och $\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$. Vi löser ut strömmen:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} \\quad\\Leftrightarrow\\quad I = \\frac{B \\cdot l}{\\mu_0 \\cdot n} $$
+
+$$
+\\left[ \\begin{array}{l}
+B = 5{,}0 \\cdot 10^{-3}\\ \\mathrm{T} \\\\
+l = 20\\ \\mathrm{cm} = 0{,}20\\ \\mathrm{m} \\\\
+n = 800
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{5{,}0 \\cdot 10^{-3} \\cdot 0{,}20}{4\\pi \\cdot 10^{-7} \\cdot 800} = 0{,}99472\\ \\mathrm{A} \\approx 0{,}99\\ \\mathrm{A} $$
+
+**Svar:** Strömmen genom spolen är $0{,}99\\ \\mathrm{A}$.
+
+**b)** Spolens fält är proportionellt mot antalet varv när strömmen och längden är desamma. Halva antalet varv ger alltså halva flödestätheten. Hallspänningen $U = v \\cdot d \\cdot B$ är i sin tur proportionell mot $B$, eftersom $v \\cdot d$ är densamma, så även spänningen halveras:
+
+$$ U = \\frac{20\\ \\mathrm{\\mu V}}{2} = 10\\ \\mathrm{\\mu V} $$
+
+**Svar:** Sensorn visar $10\\ \\mathrm{\\mu V}$, eftersom halva antalet varv ger halva flödestätheten och därmed halva Hallspänningen.`,
+        },
+        {
+            level: 3,
+            question: `En elektriker vill veta strömmen i en ledare som ligger dold i en plastlist på golvet. Hon vet inte hur långt ned i listen ledaren ligger. Hon håller magnetfältsmätaren mot listens ovansida, rakt ovanför ledaren och vinkelrätt mot fältet runt den, och mätaren visar $6{,}0\\ \\mathrm{\\mu V}$. Sedan lyfter hon mätaren $5{,}0\\ \\mathrm{mm}$ rakt uppåt, och mätaren visar $4{,}0\\ \\mathrm{\\mu V}$, se figuren. Mätarens platta har $v \\cdot d = 0{,}020\\ \\mathrm{m^2/s}$. Ledaren kan behandlas som en lång rak ledare.
+
+<svg viewBox="20 52 330 163" width="522" height="258" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Genomskärning av en plastlist på ett golv. Inne i listen, nära golvet, ligger en ledare. Ovanför ledaren, på listens ovansida, sitter mätarens sensor i mätning 1. Mätning 2 är gjord 5,0 millimeter rakt ovanför."><line x1="30" y1="200" x2="340" y2="200" stroke="#5b616b" stroke-width="1.6"/><g stroke="#9aa0a6" stroke-width="1"><line x1="40" y1="201" x2="32" y2="211"/><line x1="60" y1="201" x2="52" y2="211"/><line x1="80" y1="201" x2="72" y2="211"/><line x1="100" y1="201" x2="92" y2="211"/><line x1="120" y1="201" x2="112" y2="211"/><line x1="140" y1="201" x2="132" y2="211"/><line x1="160" y1="201" x2="152" y2="211"/><line x1="180" y1="201" x2="172" y2="211"/><line x1="200" y1="201" x2="192" y2="211"/><line x1="220" y1="201" x2="212" y2="211"/><line x1="240" y1="201" x2="232" y2="211"/><line x1="260" y1="201" x2="252" y2="211"/><line x1="280" y1="201" x2="272" y2="211"/><line x1="300" y1="201" x2="292" y2="211"/><line x1="320" y1="201" x2="312" y2="211"/><line x1="340" y1="201" x2="332" y2="211"/></g><path d="M100,200 L100,118 Q100,110 108,110 L252,110 Q260,110 260,118 L260,200" fill="#ece6d8" stroke="#7c828c" stroke-width="1.6"/><circle cx="180" cy="190" r="8" fill="#3b4250"/><circle cx="180" cy="190" r="4.5" fill="#c47a3a"/><circle cx="180" cy="190" r="1.4" fill="#1f2530"/><text x="196" y="194" text-anchor="start" font-size="12" fill="#1f2530">ledare</text><rect x="172" y="102" width="16" height="8" rx="1.5" fill="#1f2530"/><rect x="172" y="62" width="16" height="8" rx="1.5" fill="none" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="3 2"/><text x="196" y="105" text-anchor="start" font-size="12" fill="#1f2530">mätning 1</text><text x="196" y="69" text-anchor="start" font-size="12" fill="#1f2530">mätning 2</text><line x1="152" y1="66" x2="170" y2="66" stroke="#9aa0a6" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="152" y1="106" x2="170" y2="106" stroke="#9aa0a6" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="158" y1="73" x2="158" y2="99" stroke="#1f2530" stroke-width="1.2"/><polygon points="154,74 158,66 162,74" fill="#1f2530"/><polygon points="154,98 158,106 162,98" fill="#1f2530"/><text x="150" y="90" text-anchor="end" font-size="12" fill="#1f2530">5,0 mm</text></svg>
+
+a) Hur långt från ledarens mitt var sensorn vid den första mätningen? Ange svaret i mm.<br>b) Hur stor är strömmen i ledaren? Ange svaret i A.<br>c) I en vanlig lampsladd ligger två ledare tätt intill varandra, med lika stor ström åt motsatta håll. Förklara varför metoden inte fungerar på en sådan sladd.`,
+            answer: { value: 15, unit: 'A', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 10, unit: 'mm', tol: 0.03 },
+                { del: 'b', value: 15, unit: 'A', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Mätaren visar $U = v \\cdot d \\cdot B$, och $v \\cdot d$ är densamma vid båda mätningarna. Spänningen är alltså proportionell mot flödestätheten.
+
+Runt en lång rak ledare är flödestätheten $B = k \\cdot \\dfrac{I}{a}$, där $a$ är avståndet till ledarens mitt och $k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$. (Avståndet skrivs här $a$ för att inte blandas ihop med plattans bredd $d$.) Både strömmen $I$ och avståndet $a$ är okända, men strömmen är densamma vid båda mätningarna. Kallar vi avståndet vid den första mätningen $a$ är det $a + 5{,}0\\ \\mathrm{mm}$ vid den andra, och
+
+$$ U_1 = v \\cdot d \\cdot k \\cdot \\frac{I}{a} \\tag{1} $$
+
+$$ U_2 = v \\cdot d \\cdot k \\cdot \\frac{I}{a + 5{,}0} $$
+
+med $a$ i mm. Vi dividerar den första ekvationen med den andra, så att alla okända utom $a$ förkortas bort:
+
+$$ \\frac{U_1}{U_2} = \\frac{a + 5{,}0}{a} \\quad\\Leftrightarrow\\quad \\frac{6{,}0}{4{,}0} = \\frac{a + 5{,}0}{a} $$
+
+Vi multiplicerar båda led med $a$:
+
+$$ 1{,}5 \\cdot a = a + 5{,}0 $$
+
+Vi subtraherar $a$ från båda led:
+
+$$ 0{,}5 \\cdot a = 5{,}0 \\quad\\Leftrightarrow\\quad a = 10\\ \\mathrm{mm} $$
+
+**Svar:** Sensorn var $10\\ \\mathrm{mm}$ från ledarens mitt vid den första mätningen.
+
+**b)** Ur (1), $U_1 = v \\cdot d \\cdot k \\cdot \\dfrac{I}{a}$, löser vi ut strömmen:
+
+$$ I = \\frac{U_1 \\cdot a}{v \\cdot d \\cdot k} $$
+
+$$
+\\left[ \\begin{array}{l}
+U_1 = 6{,}0\\ \\mathrm{\\mu V} = 6{,}0 \\cdot 10^{-6}\\ \\mathrm{V} \\\\
+a = 10\\ \\mathrm{mm} = 0{,}010\\ \\mathrm{m} \\\\
+v \\cdot d = 0{,}020\\ \\mathrm{m^2/s} \\\\
+k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}
+\\end{array} \\right]
+$$
+
+$$ I = \\frac{6{,}0 \\cdot 10^{-6} \\cdot 0{,}010}{0{,}020 \\cdot 2 \\cdot 10^{-7}} = 15\\ \\mathrm{A} $$
+
+Rimlighet: en vanlig grupp i ett hus är säkrad med $10\\ \\mathrm{A}$ eller $16\\ \\mathrm{A}$, så $15\\ \\mathrm{A}$ är en stor men möjlig ström, till exempel till en spis eller en laddbox.
+
+**Svar:** Strömmen i ledaren är $15\\ \\mathrm{A}$.
+
+**c)** Båda ledarna ger ett magnetfält vid sensorn, men eftersom strömmarna går åt motsatta håll är fälten motsatt riktade. Ledarna ligger så nära varandra att avståndet till sensorn är nästan detsamma för båda, och strömmarna är lika stora, så fälten blir nästan lika starka. De tar därför nästan helt ut varandra, och mätaren visar nästan ingenting oavsett hur stor strömmen är. Därför mäter man på en enda ledare, till exempel med en tångamperemeter som bara omsluter den ena.
+
+**Svar:** Fälten från de två ledarna är nästan lika starka och motsatt riktade, så de tar nästan ut varandra och Hallspänningen säger ingenting om strömmen.`,
         },
     ],
 
@@ -77913,17 +84842,17 @@ $$ f = \\frac{c}{\\lambda} \\quad\\Leftrightarrow\\quad \\lambda = \\frac{c}{f} 
             level: 2,
             question: `En punktformig ljuskälla strålar jämnt åt alla håll. På avståndet $4{,}0\\ \\mathrm{m}$ är ljusintensiteten $1{,}5\\ \\mathrm{W/m^2}$. Beräkna ljusintensiteten på avståndet $12\\ \\mathrm{m}$.`,
             answer: { value: 0.167, unit: 'W/m²' },
-            solution: `**Steg 1 — källans effekt.** Ur $I = P/(4\\pi r^2)$:
+            solution: `**Steg 1: källans effekt.** Ur $I = P/(4\\pi r^2)$:
 
 $$ P = I_1 \\cdot 4\\pi r_1^2 = 1{,}5 \\cdot 4\\pi \\cdot (4{,}0)^2 = 302\\ \\mathrm{W} $$
 
-**Steg 2 — intensiteten på det nya avståndet.**
+**Steg 2: intensiteten på det nya avståndet.**
 
 $$ I_2 = \\frac{P}{4\\pi r_2^2} = \\frac{302}{4\\pi \\cdot (12)^2} = 0{,}167\\ \\mathrm{W/m^2} $$
 
 **Svar:** Ljusintensiteten är $0{,}17\\ \\mathrm{W/m^2}$.
 
-**Generell slutsats:** Avståndet tredubblades $(4 \\to 12\\ \\mathrm{m})$ och intensiteten blev en niondel så stor ($3^2 = 9$). Intensiteten avtar med **kvadraten** på avståndet — det är hela innebörden av att energin sprids över en sfär vars area växer som $r^2$.`,
+**Generell slutsats:** Avståndet tredubblades $(4 \\to 12\\ \\mathrm{m})$ och intensiteten blev en niondel så stor ($3^2 = 9$). Intensiteten avtar med **kvadraten** på avståndet. Det är hela innebörden av att energin sprids över en sfär vars area växer som $r^2$.`,
         },
         {
             level: 2,
@@ -77947,10 +84876,10 @@ $$ r = \\sqrt{\\frac{5{,}0\\cdot 10^{4}}{4\\pi \\cdot 1{,}0\\cdot 10^{-6}}} = \\
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Två stjärnor ser **exakt lika ljusstarka** ut från jorden. Stjärna B ligger $3{,}0$ gånger så långt bort som stjärna A. Hur många gånger större är stjärna B:s utstrålade effekt jämfört med stjärna A:s?`,
             answer: { value: 9, unit: 'ggr' },
-            solution: `**Insikten:** "lika ljusstarka från jorden" betyder att **ljusintensiteten är lika** vid jorden, $I_\\mathrm{A} = I_\\mathrm{B}$ — *inte* att effekterna är lika.
+            solution: `**Insikten:** "lika ljusstarka från jorden" betyder att **ljusintensiteten är lika** vid jorden, $I_\\mathrm{A} = I_\\mathrm{B}$, *inte* att effekterna är lika.
 
 Intensiteten vid jorden är $I = P/(4\\pi r^2)$. Sätt dem lika:
 
@@ -77962,7 +84891,647 @@ $$ \\frac{P_\\mathrm{B}}{P_\\mathrm{A}} = \\frac{r_\\mathrm{B}^2}{r_\\mathrm{A}^
 
 **Svar:** Stjärna B strålar ut $9$ gånger mer effekt.
 
-**Generell slutsats:** Den gemensamma okända faktorn (intensiteten, och $4\\pi$) stryks när man bildar kvoten *innan* insättning. Eftersom intensiteten avtar som $1/r^2$ måste en stjärna som ligger $3\\times$ längre bort lysa $3^2 = 9\\times$ starkare för att se lika klar ut — så fungerar astronomers resonemang om *skenbar* kontra *absolut* ljusstyrka.`,
+**Generell slutsats:** Den gemensamma okända faktorn (intensiteten, och $4\\pi$) stryks när man bildar kvoten *innan* insättning. Eftersom intensiteten avtar som $1/r^2$ måste en stjärna som ligger $3\\times$ längre bort lysa $3^2 = 9\\times$ starkare för att se lika klar ut. Så fungerar astronomers resonemang om *skenbar* kontra *absolut* ljusstyrka.`,
+        },
+        {
+            level: 1,
+            question: `En elektromagnetisk våg har frekvensen $f = 1{,}2 \\cdot 10^{15}\\ \\mathrm{Hz}$. Inom vilket område av det elektromagnetiska spektrumet ligger vågen?`,
+            choices: [
+                'Infrarött',
+                'Synligt ljus',
+                'Röntgenstrålning',
+                'Ultraviolett',
+            ],
+            correct: 3,
+            solution: `Spektrumets områden anges med våglängder, så vi räknar först ut våglängden. Ur $f = \\dfrac{c}{\\lambda}$ löser vi ut $\\lambda$:
+
+$$ f = \\frac{c}{\\lambda} \\quad\\Leftrightarrow\\quad \\lambda = \\frac{c}{f} $$
+
+$$
+\\left[ \\begin{array}{l}
+c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+f = 1{,}2 \\cdot 10^{15}\\ \\mathrm{Hz}
+\\end{array} \\right]
+$$
+
+$$ \\lambda = \\frac{2{,}998 \\cdot 10^{8}}{1{,}2 \\cdot 10^{15}} \\approx 2{,}5 \\cdot 10^{-7}\\ \\mathrm{m} = 250\\ \\mathrm{nm} $$
+
+Synligt ljus ligger mellan cirka $400\\ \\mathrm{nm}$ och $700\\ \\mathrm{nm}$. Våglängden $250\\ \\mathrm{nm}$ är kortare än violett ljus men längre än röntgenstrålningens $10\\ \\mathrm{nm}$, så vågen ligger i det ultravioletta området ($10$ till $400\\ \\mathrm{nm}$).
+
+**Svar:** Ultraviolett.`,
+        },
+        {
+            level: 1,
+            question: `En laserpekare har effekten $P = 5{,}0\\ \\mathrm{mW}$. Strålen träffar en vägg och bildar en ljusfläck med arean $A = 2{,}0\\ \\mathrm{mm^2}$. Beräkna ljusintensiteten i fläcken. Ange svaret i W/m².`,
+            answer: { value: 2500, unit: 'W/m²' },
+            solution: `Ljusintensiteten är effekten per area som träffas:
+
+$$ I = \\frac{P}{A} $$
+
+$$
+\\left[ \\begin{array}{l}
+P = 5{,}0\\ \\mathrm{mW} = 5{,}0 \\cdot 10^{-3}\\ \\mathrm{W} \\\\
+A = 2{,}0\\ \\mathrm{mm^2} = 2{,}0 \\cdot 10^{-6}\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+En millimeter är $10^{-3}$ meter, så en kvadratmillimeter är $(10^{-3})^{2} = 10^{-6}$ kvadratmeter.
+
+$$ I = \\frac{5{,}0 \\cdot 10^{-3}}{2{,}0 \\cdot 10^{-6}} = 2\\,500\\ \\mathrm{W/m^2} $$
+
+Det är nästan dubbelt så mycket som solljusets intensitet vid jorden, fast laserns effekt bara är några milliwatt. Därför ska man aldrig rikta en laserpekare mot ögat.
+
+**Svar:** $2\\,500\\ \\mathrm{W/m^2}$, alltså $2{,}5\\ \\mathrm{kW/m^2}$.`,
+        },
+        {
+            level: 1,
+            question: `På månen finns speglar som astronauter ställde ut på 1970-talet. En laserpuls skickas från jorden, reflekteras i en av speglarna och kommer tillbaka. Avståndet mellan jorden och månen är $3{,}84 \\cdot 10^{8}\\ \\mathrm{m}$. Hur lång tid tar det från att pulsen skickas tills den kommer tillbaka? Ange svaret i sekunder.`,
+            answer: { value: 2.56, unit: 's' },
+            solution: `Laserljuset färdas med ljusets hastighet $c$, och pulsen ska både dit och tillbaka. Sträckan är alltså dubbla avståndet:
+
+$$ s = 2 \\cdot 3{,}84 \\cdot 10^{8} = 7{,}68 \\cdot 10^{8}\\ \\mathrm{m} $$
+
+För konstant hastighet gäller
+
+$$ c = \\frac{s}{t} \\quad\\Leftrightarrow\\quad t = \\frac{s}{c} $$
+
+$$
+\\left[ \\begin{array}{l}
+s = 7{,}68 \\cdot 10^{8}\\ \\mathrm{m} \\\\
+c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ t = \\frac{7{,}68 \\cdot 10^{8}}{2{,}998 \\cdot 10^{8}} = 2{,}5617\\ldots\\ \\mathrm{s} \\approx 2{,}56\\ \\mathrm{s} $$
+
+**Svar:** Cirka $2{,}56\\ \\mathrm{s}$.`,
+        },
+        {
+            level: 1,
+            question: `Diagrammet visar det elektriska fältet i en elektromagnetisk våg vid ett visst ögonblick, som funktion av läget $x$ längs vågens utbredningsriktning.
+
+${makeDiagram({
+    xMax: 4.4, xTicks: [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8, 3.2, 3.6, 4.0, 4.4],
+    yMin: -1.25, yMax: 1.25, yTicks: [],
+    xLabel: '<tspan font-style="italic">x</tspan> (µm)',
+    yLabel: 'elektriskt fält',
+    paths: [{ points: Array.from({ length: 401 }, (_, i) => [i * 0.01, Math.sin(2 * Math.PI * i * 0.01 / 1.6)]) }],
+})}
+
+Bestäm vågens frekvens. Ange svaret i Hz.`,
+            answer: { value: 1.87e14, unit: 'Hz', tol: 0.03 },
+            solution: `**Avläsning.** Våglängden är avståndet mellan två närliggande vågtoppar. Den första toppen ligger vid $x = 0{,}4\\ \\mathrm{\\mu m}$ och nästa vid $x = 2{,}0\\ \\mathrm{\\mu m}$:
+
+$$ \\lambda = 2{,}0 - 0{,}4 = 1{,}6\\ \\mathrm{\\mu m} $$
+
+**Frekvensen.**
+
+$$ f = \\frac{c}{\\lambda} $$
+
+$$
+\\left[ \\begin{array}{l}
+c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+\\lambda = 1{,}6\\ \\mathrm{\\mu m} = 1{,}6 \\cdot 10^{-6}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ f = \\frac{2{,}998 \\cdot 10^{8}}{1{,}6 \\cdot 10^{-6}} = 1{,}873\\ldots \\cdot 10^{14}\\ \\mathrm{Hz} \\approx 1{,}9 \\cdot 10^{14}\\ \\mathrm{Hz} $$
+
+Våglängden $1\\,600\\ \\mathrm{nm}$ är längre än rött ljus, så vågen är infraröd strålning. Sådan strålning används till exempel i fiberoptiska kablar.
+
+**Svar:** Cirka $1{,}9 \\cdot 10^{14}\\ \\mathrm{Hz}$.`,
+        },
+        {
+            level: 2,
+            question: `En liten lampa strålar ljus lika mycket åt alla håll. På avståndet $3{,}0\\ \\mathrm{m}$ från lampan har ljusvågens amplitud ett visst värde. På vilket avstånd från lampan är amplituden hälften så stor? Ange svaret i meter.`,
+            answer: { value: 6.0, unit: 'm' },
+            solution: `Två samband behövs: hur intensiteten beror på amplituden och hur den beror på avståndet.
+
+**Amplituden.** Ljusintensiteten är proportionell mot kvadraten på amplituden. Blir amplituden hälften så stor blir intensiteten
+
+$$ \\left(\\frac{1}{2}\\right)^{2} = \\frac{1}{4} $$
+
+av den ursprungliga.
+
+**Avståndet.** För en punktkälla är $I = \\dfrac{P}{4\\pi \\cdot r^{2}}$. Effekten $P$ är densamma, så kvoten mellan intensiteterna på avstånden $r_1$ och $r_2$ blir
+
+$$ \\frac{I_2}{I_1} = \\frac{P/(4\\pi r_2^{2})}{P/(4\\pi r_1^{2})} = \\frac{r_1^{2}}{r_2^{2}} $$
+
+Vi sätter kvoten lika med $\\dfrac{1}{4}$:
+
+$$ \\frac{r_1^{2}}{r_2^{2}} = \\frac{1}{4} \\quad\\Leftrightarrow\\quad \\frac{r_1}{r_2} = \\frac{1}{2} \\quad\\Leftrightarrow\\quad r_2 = 2 \\cdot r_1 $$
+
+$$ r_2 = 2 \\cdot 3{,}0 = 6{,}0\\ \\mathrm{m} $$
+
+Amplituden avtar alltså omvänt proportionellt mot avståndet, medan intensiteten avtar med kvadraten på avståndet.
+
+**Svar:** På avståndet $6{,}0\\ \\mathrm{m}$.`,
+        },
+        {
+            level: 2,
+            question: `En solpanel har arean $1{,}6\\ \\mathrm{m^2}$ och verkningsgraden $21\\ \\%$, alltså omvandlar den $21\\ \\%$ av den infallande ljuseffekten till elektrisk effekt. Utanför jordens atmosfär är solljusets intensitet $1{,}36\\ \\mathrm{kW/m^2}$.<br>a) Vilken elektrisk effekt ger panelen när den är riktad mot solen utanför jordens atmosfär? Ange svaret i W.<br>b) Panelen förs till Mars, som ligger $1{,}52$ gånger så långt från solen som jorden. Vilken elektrisk effekt ger panelen där? Ange svaret i W.`,
+            answer: { value: 200, unit: 'W', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 460, unit: 'W', tol: 0.03 },
+                { del: 'b', value: 200, unit: 'W', tol: 0.03 },
+            ],
+            solution: `**a)** Ljuseffekten som träffar panelen fås ur $I = \\dfrac{P}{A}$:
+
+$$ I = \\frac{P}{A} \\quad\\Leftrightarrow\\quad P = I \\cdot A $$
+
+$$
+\\left[ \\begin{array}{l}
+I = 1{,}36\\ \\mathrm{kW/m^2} = 1\\,360\\ \\mathrm{W/m^2} \\\\
+A = 1{,}6\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+$$ P_\\mathrm{ljus} = 1\\,360 \\cdot 1{,}6 = 2\\,176\\ \\mathrm{W} $$
+
+Panelen omvandlar $21\\ \\%$ av detta till elektrisk effekt:
+
+$$ P_\\mathrm{el} = 0{,}21 \\cdot 2\\,176 = 456{,}96\\ \\mathrm{W} \\approx 460\\ \\mathrm{W} $$
+
+**Svar:** Cirka $460\\ \\mathrm{W}$.
+
+**b)** Solen är en punktkälla, så intensiteten är $I = \\dfrac{P_\\mathrm{sol}}{4\\pi \\cdot r^{2}}$. Avståndet blir $1{,}52$ gånger så stort, och då blir intensiteten
+
+$$ \\frac{1}{1{,}52^{2}} $$
+
+av intensiteten vid jorden. Panelens elektriska effekt är proportionell mot intensiteten, så den minskar lika mycket:
+
+$$ P_\\mathrm{el,Mars} = \\frac{456{,}96}{1{,}52^{2}} = 197{,}78\\ldots\\ \\mathrm{W} \\approx 2{,}0 \\cdot 10^{2}\\ \\mathrm{W} $$
+
+Det är under hälften av effekten vid jorden, vilket är rimligt eftersom $1{,}52^{2} \\approx 2{,}3$.
+
+**Svar:** Cirka $2{,}0 \\cdot 10^{2}\\ \\mathrm{W}$.`,
+        },
+        {
+            level: 2,
+            question: `En elev mäter ljusintensiteten $I$ på olika avstånd $r$ från en liten lampa i ett mörkt rum.
+
+| $r$ (m) | 0,50 | 1,00 | 1,50 | 2,00 |
+| --- | --- | --- | --- | --- |
+| $I$ (W/m²) | 12,8 | 3,17 | 1,42 | 0,79 |
+
+a) Visa att mätningarna stämmer med att lampan är en punktkälla som strålar lika mycket åt alla håll.<br>b) Bestäm den ljuseffekt som lampan strålar ut. Ange svaret i W.`,
+            answer: { value: 40, unit: 'W', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 40, unit: 'W', tol: 0.03 },
+            ],
+            solution: `**a)** För en punktkälla gäller
+
+$$ I = \\frac{P}{4\\pi \\cdot r^{2}} \\quad\\Leftrightarrow\\quad I \\cdot r^{2} = \\frac{P}{4\\pi} $$
+
+Högerledet är konstant, eftersom lampans effekt inte ändras. Är lampan en punktkälla ska alltså produkten $I \\cdot r^{2}$ bli densamma i alla mätningar. Vi räknar ut den:
+
+| $r$ (m) | 0,50 | 1,00 | 1,50 | 2,00 |
+| --- | --- | --- | --- | --- |
+| $I \\cdot r^{2}$ (W) | 3,20 | 3,17 | 3,20 | 3,16 |
+
+Till exempel är $12{,}8 \\cdot 0{,}50^{2} = 3{,}20$ och $1{,}42 \\cdot 1{,}50^{2} = 3{,}195$. Produkten varierar bara med någon procent, vilket är rimligt för mätfel.
+
+**Svar:** Produkten $I \\cdot r^{2}$ är nästan konstant, cirka $3{,}2\\ \\mathrm{W}$, så intensiteten avtar med kvadraten på avståndet precis som från en punktkälla.
+
+**b)** Vi använder medelvärdet av produkterna:
+
+$$ I \\cdot r^{2} = \\frac{3{,}20 + 3{,}17 + 3{,}195 + 3{,}16}{4} = 3{,}18125\\ \\mathrm{W} $$
+
+$$ P = 4\\pi \\cdot I \\cdot r^{2} = 4\\pi \\cdot 3{,}18125 = 39{,}97\\ldots\\ \\mathrm{W} \\approx 40\\ \\mathrm{W} $$
+
+**Svar:** Lampan strålar ut ungefär $40\\ \\mathrm{W}$ som ljus.`,
+        },
+        {
+            level: 2,
+            question: `En GPS-satellit befinner sig $2{,}02 \\cdot 10^{7}\\ \\mathrm{m}$ rakt ovanför en mottagare och sänder radiovågor med frekvensen $1\\,575{,}42\\ \\mathrm{MHz}$.<br>a) Beräkna radiovågornas våglängd. Ange svaret i cm.<br>b) Hur lång tid tar signalen från satelliten till mottagaren? Ange svaret i ms.<br>c) Hur många våglängder ryms på sträckan mellan satelliten och mottagaren?`,
+            answer: { value: 1.06e8, unit: 'st', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 19.0, unit: 'cm', tol: 0.02 },
+                { del: 'b', value: 67.4, unit: 'ms', tol: 0.02 },
+                { del: 'c', value: 1.06e8, unit: 'st', tol: 0.02 },
+            ],
+            solution: `Radiovågor är elektromagnetiska vågor och färdas med ljusets hastighet $c$.
+
+**a)** Vi löser ut våglängden ur $f = \\dfrac{c}{\\lambda}$:
+
+$$ \\lambda = \\frac{c}{f} $$
+
+$$
+\\left[ \\begin{array}{l}
+c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+f = 1\\,575{,}42\\ \\mathrm{MHz} = 1{,}57542 \\cdot 10^{9}\\ \\mathrm{Hz}
+\\end{array} \\right]
+$$
+
+$$ \\lambda = \\frac{2{,}998 \\cdot 10^{8}}{1{,}57542 \\cdot 10^{9}} = 0{,}19029\\ldots\\ \\mathrm{m} \\approx 19{,}0\\ \\mathrm{cm} $$
+
+**Svar:** Cirka $19{,}0\\ \\mathrm{cm}$.
+
+**b)** Med konstant hastighet är $c = \\dfrac{s}{t}$, alltså
+
+$$ t = \\frac{s}{c} = \\frac{2{,}02 \\cdot 10^{7}}{2{,}998 \\cdot 10^{8}} = 0{,}06737\\ldots\\ \\mathrm{s} \\approx 67{,}4\\ \\mathrm{ms} $$
+
+**Svar:** Cirka $67{,}4\\ \\mathrm{ms}$.
+
+**c)** Antalet våglängder $N$ är sträckan delad med en våglängd. Med $\\lambda = \\dfrac{c}{f}$ insatt slipper vi det avrundade värdet från a):
+
+$$ N = \\frac{s}{\\lambda} = \\frac{s \\cdot f}{c} = \\frac{2{,}02 \\cdot 10^{7} \\cdot 1{,}57542 \\cdot 10^{9}}{2{,}998 \\cdot 10^{8}} = 1{,}0614\\ldots \\cdot 10^{8} \\approx 1{,}06 \\cdot 10^{8} $$
+
+Över hundra miljoner våglängder ryms alltså mellan satelliten och mottagaren.
+
+**Svar:** Cirka $1{,}06 \\cdot 10^{8}$ våglängder.`,
+        },
+        {
+            level: 2,
+            question: `En lampa strålar ljus lika mycket åt alla håll. En ljusmätare på avståndet $2{,}0\\ \\mathrm{m}$ från lampan visar intensiteten $I$. Lampan byts mot en lampa med dubbelt så stor ljuseffekt, och mätaren flyttas till avståndet $5{,}0\\ \\mathrm{m}$. Vilken intensitet visar mätaren nu?`,
+            choices: [
+                '$0{,}16 \\cdot I$',
+                '$0{,}32 \\cdot I$',
+                '$0{,}40 \\cdot I$',
+                '$0{,}80 \\cdot I$',
+            ],
+            correct: 1,
+            solution: `Intensiteten från en punktkälla är
+
+$$ I = \\frac{P}{4\\pi \\cdot r^{2}} $$
+
+Den ökar i proportion mot effekten och minskar med kvadraten på avståndet. Kvoten mellan den nya och den gamla intensiteten blir
+
+$$ \\frac{I_2}{I_1} = \\frac{P_2}{P_1} \\cdot \\left(\\frac{r_1}{r_2}\\right)^{2} = 2 \\cdot \\left(\\frac{2{,}0}{5{,}0}\\right)^{2} = 2 \\cdot 0{,}16 = 0{,}32 $$
+
+Alternativet $0{,}16 \\cdot I$ får man om man glömmer att effekten fördubblas, och $0{,}80 \\cdot I$ om man glömmer kvadraten på avståndskvoten.
+
+**Svar:** $0{,}32 \\cdot I$.`,
+        },
+        {
+            level: 3,
+            question: `I en enkel modell av en radar sänder antennen ut effekten $P = 1{,}0\\ \\mathrm{MW}$ lika mycket åt alla håll. Ett flygplan på avståndet $r$ från antennen fångar upp strålningen på en yta med arean $A = 20\\ \\mathrm{m^2}$ som står vinkelrätt mot strålningen, och sänder sedan ut all den fångade effekten lika mycket åt alla håll. En del av den kommer tillbaka till antennen som ett eko.<br>a) Ta fram ett uttryck för ekots intensitet $I_\\mathrm{eko}$ vid antennen. Uttrycket ska bara innehålla $P$, $A$ och $r$.<br>b) Beräkna ekots intensitet vid antennen när flygplanet är $120\\ \\mathrm{km}$ bort. Ange svaret i W/m².<br>c) Radarn upptäcker flygplanet så länge ekots intensitet är minst det värde du fick i b). Effekten ökas till $5{,}0\\ \\mathrm{MW}$. På vilket avstånd kan flygplanet nu upptäckas? Ange svaret i km.`,
+            answer: { value: 180, unit: 'km', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 6.1e-16, unit: 'W/m²', tol: 0.03 },
+                { del: 'c', value: 180, unit: 'km', tol: 0.03 },
+            ],
+            solution: `**a)** Strålningen sprids ut två gånger: först från antennen till flygplanet, sedan från flygplanet tillbaka till antennen. Båda gångerna fungerar källan som en punktkälla.
+
+*Vägen ut.* Antennen är en punktkälla, så intensiteten vid flygplanet är
+
+$$ I_\\mathrm{plan} = \\frac{P}{4\\pi \\cdot r^{2}} \\qquad (1) $$
+
+Flygplanet fångar upp effekten på arean $A$. Ur $I = \\dfrac{P}{A}$ blir den fångade effekten
+
+$$ P_\\mathrm{plan} = I_\\mathrm{plan} \\cdot A \\qquad (2) $$
+
+*Vägen tillbaka.* Flygplanet sänder ut $P_\\mathrm{plan}$ lika mycket åt alla håll och är alltså en ny punktkälla på avståndet $r$ från antennen:
+
+$$ I_\\mathrm{eko} = \\frac{P_\\mathrm{plan}}{4\\pi \\cdot r^{2}} \\qquad (3) $$
+
+Detta, med $P_\\mathrm{plan}$ ur ekvation (2), $P_\\mathrm{plan} = I_\\mathrm{plan} \\cdot A$, och $I_\\mathrm{plan}$ ur ekvation (1), $I_\\mathrm{plan} = \\dfrac{P}{4\\pi \\cdot r^{2}}$, ger
+
+$$ I_\\mathrm{eko} = \\frac{P \\cdot A}{4\\pi \\cdot r^{2} \\cdot 4\\pi \\cdot r^{2}} = \\frac{P \\cdot A}{16\\pi^{2} \\cdot r^{4}} \\qquad (4) $$
+
+Ekot avtar alltså med fjärde potensen av avståndet, eftersom avståndskvadratlagen gäller både på vägen ut och på vägen tillbaka.
+
+**Svar:** $I_\\mathrm{eko} = \\dfrac{P \\cdot A}{16\\pi^{2} \\cdot r^{4}}$
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+P = 1{,}0\\ \\mathrm{MW} = 1{,}0 \\cdot 10^{6}\\ \\mathrm{W} \\\\
+A = 20\\ \\mathrm{m^2} \\\\
+r = 120\\ \\mathrm{km} = 1{,}20 \\cdot 10^{5}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ I_\\mathrm{eko} = \\frac{1{,}0 \\cdot 10^{6} \\cdot 20}{16\\pi^{2} \\cdot (1{,}20 \\cdot 10^{5})^{4}} = 6{,}107\\ldots \\cdot 10^{-16}\\ \\mathrm{W/m^2} \\approx 6{,}1 \\cdot 10^{-16}\\ \\mathrm{W/m^2} $$
+
+Ekot är alltså oerhört svagt. Det är därför en radar sänder ut en mycket stor effekt och har en känslig mottagare.
+
+**Svar:** Cirka $6{,}1 \\cdot 10^{-16}\\ \\mathrm{W/m^2}$.
+
+**c)** Den minsta intensitet som radarn kan upptäcka är densamma som förut. Vi kallar den gamla effekten och räckvidden $P_1$ och $r_1$, den nya $P_2$ och $r_2$. Ekvation (4), $I_\\mathrm{eko} = \\dfrac{P \\cdot A}{16\\pi^{2} \\cdot r^{4}}$, ska ge samma värde i båda fallen:
+
+$$ \\frac{P_1 \\cdot A}{16\\pi^{2} \\cdot r_1^{4}} = \\frac{P_2 \\cdot A}{16\\pi^{2} \\cdot r_2^{4}} $$
+
+$A$ och $16\\pi^{2}$ förkortas bort:
+
+$$ \\frac{P_1}{r_1^{4}} = \\frac{P_2}{r_2^{4}} \\quad\\Leftrightarrow\\quad r_2^{4} = r_1^{4} \\cdot \\frac{P_2}{P_1} \\quad\\Leftrightarrow\\quad r_2 = r_1 \\cdot \\sqrt[4]{\\frac{P_2}{P_1}} $$
+
+$$ r_2 = 120 \\cdot \\sqrt[4]{\\frac{5{,}0}{1{,}0}} = 120 \\cdot 1{,}4953\\ldots = 179{,}44\\ldots\\ \\mathrm{km} \\approx 1{,}8 \\cdot 10^{2}\\ \\mathrm{km} $$
+
+Fem gånger så stor effekt ger bara ungefär halvannan gång så lång räckvidd, eftersom räckvidden växer med fjärde roten ur effekten.
+
+**Svar:** Cirka $1{,}8 \\cdot 10^{2}\\ \\mathrm{km}$.`,
+        },
+        {
+            level: 3,
+            question: `Ett lysrör med längden $L = 1{,}2\\ \\mathrm{m}$ hänger vågrätt. En elev mäter ljusintensiteten $I$ rakt under rörets mitt på olika avstånd $r$ från röret.
+
+| $r$ (m) | 0,10 | 0,20 | 0,30 | 0,40 |
+| --- | --- | --- | --- | --- |
+| $I$ (W/m²) | 11,9 | 6,00 | 3,96 | 2,99 |
+
+a) Undersök om intensiteten avtar med avståndet som från en punktkälla. Föreslå en modell för hur ljuset sprids som stämmer bättre med mätningarna, och använd den för att bestämma rörets utstrålade ljuseffekt. Ange svaret i W.<br>b) Eleven mäter sedan på avståndet $20\\ \\mathrm{m}$ från röret i en idrottshall. Vilken modell bör stämma bäst där? Motivera ditt svar.`,
+            answer: { value: 9.0, unit: 'W', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 9.0, unit: 'W', tol: 0.03 },
+                { del: 'b' },
+            ],
+            solution: `**a)** *Prövar punktkällan.* För en punktkälla är $I \\cdot r^{2} = \\dfrac{P}{4\\pi}$ konstant. Men
+
+$$ 11{,}9 \\cdot 0{,}10^{2} = 0{,}119 \\qquad 2{,}99 \\cdot 0{,}40^{2} = 0{,}4784 $$
+
+Produkten fyrdubblas när avståndet fyrdubblas, så intensiteten avtar inte med kvadraten på avståndet. När avståndet dubblas från $0{,}20\\ \\mathrm{m}$ till $0{,}40\\ \\mathrm{m}$ halveras i stället intensiteten ungefär, från $6{,}00$ till $2{,}99\\ \\mathrm{W/m^2}$. Det tyder på att $I$ är omvänt proportionell mot $r$, alltså att $I \\cdot r$ är konstant:
+
+| $r$ (m) | 0,10 | 0,20 | 0,30 | 0,40 |
+| --- | --- | --- | --- | --- |
+| $I \\cdot r$ (W/m) | 1,19 | 1,20 | 1,188 | 1,196 |
+
+*En ny modell.* På så korta avstånd är röret mycket längre än avståndet till det. Ljuset sprids då inte ut över en sfär utan över en cylinder runt röret, med rörets längd $L$ och radien $r$. Cylinderns mantelarea är $2\\pi \\cdot r \\cdot L$ (ändarna bortser vi från), så
+
+$$ I = \\frac{P}{A} = \\frac{P}{2\\pi \\cdot r \\cdot L} \\quad\\Leftrightarrow\\quad I \\cdot r = \\frac{P}{2\\pi \\cdot L} $$
+
+Här är $I \\cdot r$ konstant, precis som i mätningarna. Medelvärdet är
+
+$$ I \\cdot r = \\frac{1{,}19 + 1{,}20 + 1{,}188 + 1{,}196}{4} = 1{,}1935\\ \\mathrm{W/m} $$
+
+$$ P = 2\\pi \\cdot L \\cdot I \\cdot r = 2\\pi \\cdot 1{,}2 \\cdot 1{,}1935 = 8{,}998\\ldots\\ \\mathrm{W} \\approx 9{,}0\\ \\mathrm{W} $$
+
+Ett vanligt lysrör drar omkring $36\\ \\mathrm{W}$ elektrisk effekt, så $9\\ \\mathrm{W}$ synligt ljus är en rimlig andel.
+
+**Svar:** Intensiteten avtar som $\\dfrac{1}{r}$ och inte som $\\dfrac{1}{r^{2}}$. En modell där ljuset sprids över en cylinder runt röret, $I = \\dfrac{P}{2\\pi \\cdot r \\cdot L}$, stämmer och ger ljuseffekten cirka $9{,}0\\ \\mathrm{W}$.
+
+**b)** På avståndet $20\\ \\mathrm{m}$ är röret mycket kort jämfört med avståndet ($1{,}2\\ \\mathrm{m}$ mot $20\\ \\mathrm{m}$). Sett därifrån ser röret ut som en punkt, och ljuset har hunnit spridas ut åt alla håll i stället för bara utåt från röret. Cylindermodellen skulle ge
+
+$$ I = \\frac{9{,}0}{2\\pi \\cdot 20 \\cdot 1{,}2} = 0{,}0596\\ldots\\ \\mathrm{W/m^2} $$
+
+medan punktkällemodellen ger
+
+$$ I = \\frac{9{,}0}{4\\pi \\cdot 20^{2}} = 0{,}00179\\ldots\\ \\mathrm{W/m^2} $$
+
+Cylindermodellen förutsätter att allt ljus stannar inom en cylinder som är lika lång som röret, och det gäller inte långt bort.
+
+**Svar:** Punktkällemodellen, $I = \\dfrac{P}{4\\pi \\cdot r^{2}}$, eftersom röret är litet jämfört med avståndet och ljuset där har spridits ut åt alla håll.`,
+        },
+        {
+            level: 3,
+            question: `En lampa hänger i taket i en idrottshall, och man vill veta hur högt den sitter. En ljusmätare som står på golvet rakt under lampan visar intensiteten $0{,}637\\ \\mathrm{W/m^2}$. När mätaren lyfts $1{,}00\\ \\mathrm{m}$ rakt uppåt visar den $0{,}995\\ \\mathrm{W/m^2}$, se figuren (som inte är skalenlig). Anta att lampan är en punktkälla som strålar lika mycket åt alla håll.
+
+<svg viewBox="0 0 476 268" width="646" height="364" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En lampa hänger från taket. Till vänster står en ljusmätare på golvet rakt under lampan, på avståndet h från lampan. Till höger står mätaren på ett stativ 1,00 m högre upp, fortfarande rakt under lampan."><line x1="30" y1="20" x2="220" y2="20" stroke="#0f1620" stroke-width="2"/><line x1="34" y1="20" x2="27" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="46" y1="20" x2="39" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="58" y1="20" x2="51" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="70" y1="20" x2="63" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="82" y1="20" x2="75" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="94" y1="20" x2="87" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="106" y1="20" x2="99" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="118" y1="20" x2="111" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="130" y1="20" x2="123" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="142" y1="20" x2="135" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="154" y1="20" x2="147" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="166" y1="20" x2="159" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="178" y1="20" x2="171" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="190" y1="20" x2="183" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="202" y1="20" x2="195" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="214" y1="20" x2="207" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="250" y1="20" x2="440" y2="20" stroke="#0f1620" stroke-width="2"/><line x1="254" y1="20" x2="247" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="266" y1="20" x2="259" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="278" y1="20" x2="271" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="290" y1="20" x2="283" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="302" y1="20" x2="295" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="314" y1="20" x2="307" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="326" y1="20" x2="319" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="338" y1="20" x2="331" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="350" y1="20" x2="343" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="362" y1="20" x2="355" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="374" y1="20" x2="367" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="386" y1="20" x2="379" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="398" y1="20" x2="391" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="410" y1="20" x2="403" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="422" y1="20" x2="415" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="434" y1="20" x2="427" y2="11" stroke="#5d646e" stroke-width="1.2"/><line x1="30" y1="236" x2="220" y2="236" stroke="#0f1620" stroke-width="2"/><line x1="34" y1="236" x2="27" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="46" y1="236" x2="39" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="58" y1="236" x2="51" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="70" y1="236" x2="63" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="82" y1="236" x2="75" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="94" y1="236" x2="87" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="106" y1="236" x2="99" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="118" y1="236" x2="111" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="130" y1="236" x2="123" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="142" y1="236" x2="135" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="154" y1="236" x2="147" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="166" y1="236" x2="159" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="178" y1="236" x2="171" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="190" y1="236" x2="183" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="202" y1="236" x2="195" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="214" y1="236" x2="207" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="250" y1="236" x2="440" y2="236" stroke="#0f1620" stroke-width="2"/><line x1="254" y1="236" x2="247" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="266" y1="236" x2="259" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="278" y1="236" x2="271" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="290" y1="236" x2="283" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="302" y1="236" x2="295" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="314" y1="236" x2="307" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="326" y1="236" x2="319" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="338" y1="236" x2="331" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="350" y1="236" x2="343" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="362" y1="236" x2="355" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="374" y1="236" x2="367" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="386" y1="236" x2="379" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="398" y1="236" x2="391" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="410" y1="236" x2="403" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="422" y1="236" x2="415" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="434" y1="236" x2="427" y2="245" stroke="#5d646e" stroke-width="1.2"/><line x1="125" y1="22" x2="125" y2="38" stroke="#5d646e" stroke-width="1.6"/><path d="M 109 52 Q 111 38 125 37 Q 139 38 141 52 Z" fill="#7c828c" stroke="#0f1620" stroke-width="1.2"/><circle cx="125" cy="58" r="8" fill="#f6d36b" stroke="#a8740e" stroke-width="1.3"/><line x1="345" y1="22" x2="345" y2="38" stroke="#5d646e" stroke-width="1.6"/><path d="M 329 52 Q 331 38 345 37 Q 359 38 361 52 Z" fill="#7c828c" stroke="#0f1620" stroke-width="1.2"/><circle cx="345" cy="58" r="8" fill="#f6d36b" stroke="#a8740e" stroke-width="1.3"/><rect x="108" y="219" width="34" height="16" rx="3" fill="#e3e7ea" stroke="#0f1620" stroke-width="1.4"/><ellipse cx="125" cy="218" rx="7" ry="2.6" fill="#fdfbf6" stroke="#0f1620" stroke-width="1.2"/><rect x="114" y="224" width="22" height="7" rx="1.5" fill="#cfe3d4" stroke="#5d646e" stroke-width="0.8"/><line x1="113" y1="58" x2="64" y2="58" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="116" y1="218" x2="64" y2="218" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="70" y1="65" x2="70" y2="211" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="66,65 70,58 74,65" fill="#0f1620"/><polygon points="66,211 70,218 74,211" fill="#0f1620"/><text x="62" y="143" font-size="14" fill="#0f1620" text-anchor="end"><tspan font-style="italic">h</tspan></text><rect x="315" y="230" width="60" height="6" rx="1.5" fill="#7c828c" stroke="#0f1620" stroke-width="1"/><line x1="367" y1="230" x2="367" y2="176" stroke="#5d646e" stroke-width="3"/><rect x="325" y="169" width="46" height="5" rx="1" fill="#7c828c" stroke="#0f1620" stroke-width="0.8"/><rect x="328" y="153" width="34" height="16" rx="3" fill="#e3e7ea" stroke="#0f1620" stroke-width="1.4"/><ellipse cx="345" cy="152" rx="7" ry="2.6" fill="#fdfbf6" stroke="#0f1620" stroke-width="1.2"/><rect x="334" y="158" width="22" height="7" rx="1.5" fill="#cfe3d4" stroke="#5d646e" stroke-width="0.8"/><line x1="375" y1="152" x2="412" y2="152" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="379" y1="218" x2="412" y2="218" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="412" y1="159" x2="412" y2="211" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="408,159 412,152 416,159" fill="#0f1620"/><polygon points="408,211 412,218 416,211" fill="#0f1620"/><text x="420" y="190" font-size="14" fill="#0f1620" text-anchor="start">1,00 m</text><text x="125" y="264" font-size="13" fill="#0f1620" text-anchor="middle">Mätning 1</text><text x="345" y="264" font-size="13" fill="#0f1620" text-anchor="middle">Mätning 2</text></svg>
+
+Bestäm avståndet $h$ från lampan till mätaren på golvet, och lampans utstrålade ljuseffekt. Ange avståndet i m och effekten i W.`,
+            answer: { value: 200, unit: 'W', tol: 0.03 },
+            delsvar: [
+                { value: 5.0, unit: 'm', etikett: '$h =$', tol: 0.03 },
+                { value: 200, unit: 'W', etikett: '$P =$', tol: 0.03 },
+            ],
+            solution: `Både avståndet och effekten är okända, men vi har två mätningar. Det ger två ekvationer:
+
+$$
+\\begin{cases}
+0{,}637 = \\dfrac{P}{4\\pi \\cdot h^{2}} & (1) \\\\[1.2em]
+0{,}995 = \\dfrac{P}{4\\pi \\cdot (h - 1{,}00)^{2}} & (2)
+\\end{cases}
+$$
+
+I mätning 2 är avståndet till lampan $h - 1{,}00\\ \\mathrm{m}$, eftersom mätaren har lyfts närmare lampan.
+
+**Effekten elimineras.** Vi dividerar (2) med (1). Då förkortas $P$ och $4\\pi$ bort:
+
+$$ \\frac{0{,}995}{0{,}637} = \\frac{h^{2}}{(h - 1{,}00)^{2}} $$
+
+Båda leden är positiva, så vi drar roten ur båda led:
+
+$$ \\frac{h}{h - 1{,}00} = \\sqrt{\\frac{0{,}995}{0{,}637}} = 1{,}24980\\ldots $$
+
+Vi kallar talet $k = 1{,}24980\\ldots$ och löser ut $h$:
+
+$$ h = k \\cdot (h - 1{,}00) $$
+
+$$ h - k \\cdot h = -k \\cdot 1{,}00 $$
+
+$$ h = \\frac{k \\cdot 1{,}00}{k - 1} = \\frac{1{,}24980}{0{,}24980} = 5{,}003\\ldots\\ \\mathrm{m} \\approx 5{,}0\\ \\mathrm{m} $$
+
+**Svar:** Avståndet är cirka $5{,}0\\ \\mathrm{m}$.
+
+**Effekten.** Ur ekvation (1), $0{,}637 = \\dfrac{P}{4\\pi \\cdot h^{2}}$, löser vi ut $P$ och sätter in det oavrundade värdet på $h$:
+
+$$ P = 4\\pi \\cdot h^{2} \\cdot 0{,}637 = 4\\pi \\cdot 5{,}0031^{2} \\cdot 0{,}637 = 200{,}37\\ldots\\ \\mathrm{W} \\approx 2{,}0 \\cdot 10^{2}\\ \\mathrm{W} $$
+
+**Kontroll.** Ekvation (2) med samma värden ger $\\dfrac{200{,}37}{4\\pi \\cdot 4{,}0031^{2}} = 0{,}995\\ \\mathrm{W/m^2}$, alltså mätning 2. En taklampa i en idrottshall på fem meters höjd och med några hundra watt i ljuseffekt är rimligt. (I verkligheten lyser en taklampa mest nedåt, så den verkliga effekten är mindre än punktkällemodellen säger.)
+
+**Svar:** Lampans ljuseffekt är cirka $2{,}0 \\cdot 10^{2}\\ \\mathrm{W}$.`,
+        },
+        {
+            level: 3,
+            question: `Solljusets intensitet utanför jordens atmosfär är $1{,}36\\ \\mathrm{kW/m^2}$ på en yta som står vinkelrätt mot ljuset. Jordens radie är $6\\,371\\ \\mathrm{km}$.<br>a) Bestäm hur stor ljuseffekt från solen som träffar jorden. Ange svaret i W.<br>b) Hela mänskligheten använder i dag en total effekt på ungefär $19\\ \\mathrm{TW}$. Hur många gånger större är solens ljuseffekt som träffar jorden?<br>c) Klimatforskare räknar ofta med att varje kvadratmeter av jordens yta i medeltal tar emot $340\\ \\mathrm{W}$ från solen, alltså en fjärdedel av $1{,}36\\ \\mathrm{kW/m^2}$. Förklara varför det blir just en fjärdedel.`,
+            answer: { value: 9.1e3, unit: 'ggr', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 1.7e17, unit: 'W', tol: 0.03 },
+                { del: 'b', value: 9.1e3, unit: 'ggr', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Ljuset från solen kommer från ett och samma håll. Den area som fångar ljuset är därför inte halva jordklotet utan den skugga jorden kastar: en cirkelskiva med jordens radie $R$, som står vinkelrätt mot ljuset. Den har arean $\\pi \\cdot R^{2}$.
+
+$$ I = \\frac{P}{A} \\quad\\Leftrightarrow\\quad P = I \\cdot \\pi \\cdot R^{2} $$
+
+$$
+\\left[ \\begin{array}{l}
+I = 1\\,360\\ \\mathrm{W/m^2} \\\\
+R = 6\\,371\\ \\mathrm{km} = 6{,}371 \\cdot 10^{6}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ P = 1\\,360 \\cdot \\pi \\cdot (6{,}371 \\cdot 10^{6})^{2} = 1{,}734\\ldots \\cdot 10^{17}\\ \\mathrm{W} \\approx 1{,}7 \\cdot 10^{17}\\ \\mathrm{W} $$
+
+**Svar:** Cirka $1{,}7 \\cdot 10^{17}\\ \\mathrm{W}$.
+
+**b)**
+
+$$ \\frac{1{,}734 \\cdot 10^{17}}{19 \\cdot 10^{12}} = 9\\,127\\ldots \\approx 9{,}1 \\cdot 10^{3} $$
+
+Solljuset som träffar jorden är alltså omkring niotusen gånger så stort som hela mänsklighetens energianvändning.
+
+**Svar:** Cirka $9{,}1 \\cdot 10^{3}$ gånger större.
+
+**c)** Den effekt som träffar jorden fångas upp av en cirkelskiva med arean $\\pi \\cdot R^{2}$. Men jorden roterar, och effekten fördelas över hela jordklotets yta, som har arean $4\\pi \\cdot R^{2}$. Medelvärdet per kvadratmeter blir då
+
+$$ \\frac{I \\cdot \\pi \\cdot R^{2}}{4\\pi \\cdot R^{2}} = \\frac{I}{4} = \\frac{1\\,360}{4} = 340\\ \\mathrm{W/m^2} $$
+
+Faktorn en fjärdedel kommer alltså av två saker: hälften av jorden har natt, och på dagsidan faller ljuset snett mot marken överallt utom där solen står rakt ovanför, vilket halverar medelvärdet en gång till.
+
+**Svar:** Jorden fångar ljuset med sin tvärsnittsarea $\\pi R^{2}$, men ytan som ljuset fördelas över är hela klotets yta $4\\pi R^{2}$, alltså fyra gånger större.`,
+        },
+        {
+            level: 3,
+            question: `Två radiostationer A och B sänder på samma frekvens från två master som står $150\\ \\mathrm{km}$ från varandra, se figuren. Station A sänder med effekten $50\\ \\mathrm{kW}$ och station B med $18\\ \\mathrm{kW}$, och båda sänder lika mycket åt alla håll. En bilradio på en rak väg mellan masterna tar in den station vars elektriska fält har störst amplitud $\\mathbb{E}_0$, men bara om amplituden är minst $1{,}5\\ \\mathrm{mV/m}$. På avståndet $8{,}0\\ \\mathrm{km}$ från mast A är amplituden från station A $12\\ \\mathrm{mV/m}$. Sändarna är av samma sort, så det enda som skiljer dem åt är effekten.
+
+<svg viewBox="0 0 520 122" width="664" height="156" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rak väg mellan radiomast A till vänster och radiomast B till höger. Avståndet mellan masterna är 150 km."><line x1="40" y1="70" x2="480" y2="70" stroke="#7c828c" stroke-width="4" stroke-linecap="butt"/><line x1="44" y1="70" x2="476" y2="70" stroke="#fdfbf6" stroke-width="1" stroke-dasharray="8 8"/><polygon points="31,70 40,24 49,70" fill="none" stroke="#0f1620" stroke-width="1.6" stroke-linejoin="round"/><line x1="34.5" y1="52" x2="45.5" y2="52" stroke="#0f1620" stroke-width="1.2"/><line x1="37" y1="38" x2="43" y2="38" stroke="#0f1620" stroke-width="1.2"/><line x1="34.5" y1="52" x2="43" y2="38" stroke="#0f1620" stroke-width="1"/><line x1="45.5" y1="52" x2="37" y2="38" stroke="#0f1620" stroke-width="1"/><circle cx="40" cy="24" r="3" fill="#c8102e"/><polygon points="471,70 480,24 489,70" fill="none" stroke="#0f1620" stroke-width="1.6" stroke-linejoin="round"/><line x1="474.5" y1="52" x2="485.5" y2="52" stroke="#0f1620" stroke-width="1.2"/><line x1="477" y1="38" x2="483" y2="38" stroke="#0f1620" stroke-width="1.2"/><line x1="474.5" y1="52" x2="483" y2="38" stroke="#0f1620" stroke-width="1"/><line x1="485.5" y1="52" x2="477" y2="38" stroke="#0f1620" stroke-width="1"/><circle cx="480" cy="24" r="3" fill="#c8102e"/><text x="58" y="34" font-size="14" fill="#0f1620" text-anchor="start">A (50 kW)</text><text x="462" y="34" font-size="14" fill="#0f1620" text-anchor="end">B (18 kW)</text><line x1="40" y1="74" x2="40" y2="98" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="480" y1="74" x2="480" y2="98" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="47" y1="94" x2="473" y2="94" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="47,90 40,94 47,98" fill="#0f1620"/><polygon points="473,90 480,94 473,98" fill="#0f1620"/><text x="260" y="114" font-size="14" fill="#0f1620" text-anchor="middle">150 km</text></svg>
+
+a) På vilket avstånd från mast A byter bilradion från station A till station B? Ange svaret i km.<br>b) Visa att det finns en sträcka på vägen där bilradion inte tar in någon av stationerna, och bestäm hur lång den sträckan är. Ange svaret i km.`,
+            answer: { value: 48, unit: 'km', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 94, unit: 'km', tol: 0.03 },
+                { del: 'b', value: 48, unit: 'km', tol: 0.03 },
+            ],
+            solution: `Två samband behövs. Intensiteten hos en elektromagnetisk våg är, precis som för ljus, proportionell mot kvadraten på amplituden: $I = k \\cdot \\mathbb{E}_0^{2}$, där $k$ är samma konstant för båda stationerna. För en punktkälla är dessutom $I = \\dfrac{P}{4\\pi \\cdot r^{2}}$.
+
+**a)** Bilradion byter station där amplituderna är lika stora. Eftersom $I = k \\cdot \\mathbb{E}_0^{2}$ är det samma ställe som där intensiteterna är lika stora. Vi kallar avståndet från mast A för $x$. Då är avståndet till mast B lika med $150 - x$ (i km):
+
+$$ \\frac{P_\\mathrm{A}}{4\\pi \\cdot x^{2}} = \\frac{P_\\mathrm{B}}{4\\pi \\cdot (150 - x)^{2}} $$
+
+$4\\pi$ förkortas bort, och vi samlar avstånden i ena ledet:
+
+$$ \\frac{x^{2}}{(150 - x)^{2}} = \\frac{P_\\mathrm{A}}{P_\\mathrm{B}} = \\frac{50}{18} $$
+
+Båda leden är positiva, så vi drar roten ur båda led:
+
+$$ \\frac{x}{150 - x} = \\sqrt{\\frac{50}{18}} = \\frac{5}{3} $$
+
+$$ 3x = 5 \\cdot (150 - x) $$
+
+$$ 3x + 5x = 750 $$
+
+$$ x = \\frac{750}{8} = 93{,}75\\ \\mathrm{km} \\approx 94\\ \\mathrm{km} $$
+
+Bytet sker närmare B än A, vilket är rimligt eftersom A är den starkare sändaren.
+
+**Svar:** Cirka $94\\ \\mathrm{km}$ från mast A.
+
+**b)** *Amplituden och avståndet.* Sätter vi de två uttrycken för intensiteten lika får vi
+
+$$ k \\cdot \\mathbb{E}_0^{2} = \\frac{P}{4\\pi \\cdot r^{2}} \\quad\\Leftrightarrow\\quad \\mathbb{E}_0 = \\sqrt{\\frac{P}{4\\pi k}} \\cdot \\frac{1}{r} \\quad\\Leftrightarrow\\quad \\mathbb{E}_0 \\cdot r = \\sqrt{\\frac{P}{4\\pi k}} \\qquad (1) $$
+
+För en viss sändare är produkten $\\mathbb{E}_0 \\cdot r$ alltså konstant, och den är proportionell mot $\\sqrt{P}$.
+
+*Station A.* Ur mätningen är
+
+$$ \\mathbb{E}_0 \\cdot r = 12 \\cdot 8{,}0 = 96\\ \\mathrm{mV/m \\cdot km} $$
+
+Räckvidden $r_\\mathrm{A}$ är avståndet där amplituden har sjunkit till $1{,}5\\ \\mathrm{mV/m}$:
+
+$$ 1{,}5 \\cdot r_\\mathrm{A} = 96 \\quad\\Leftrightarrow\\quad r_\\mathrm{A} = \\frac{96}{1{,}5} = 64\\ \\mathrm{km} $$
+
+*Station B.* Enligt (1), $\\mathbb{E}_0 \\cdot r = \\sqrt{\\dfrac{P}{4\\pi k}}$, är produkten för B lika med produkten för A gånger $\\sqrt{\\dfrac{P_\\mathrm{B}}{P_\\mathrm{A}}}$:
+
+$$ (\\mathbb{E}_0 \\cdot r)_\\mathrm{B} = 96 \\cdot \\sqrt{\\frac{18}{50}} = 96 \\cdot 0{,}60 = 57{,}6\\ \\mathrm{mV/m \\cdot km} $$
+
+$$ r_\\mathrm{B} = \\frac{57{,}6}{1{,}5} = 38{,}4\\ \\mathrm{km} $$
+
+*Sträckan utan mottagning.* Station A hörs från mast A ut till $64\\ \\mathrm{km}$. Station B hörs inom $38{,}4\\ \\mathrm{km}$ från mast B, alltså från $150 - 38{,}4 = 111{,}6\\ \\mathrm{km}$ från mast A. Mellan $64\\ \\mathrm{km}$ och $111{,}6\\ \\mathrm{km}$ från A är båda amplituderna mindre än $1{,}5\\ \\mathrm{mV/m}$. Bytespunkten från a), $94\\ \\mathrm{km}$, ligger mitt i den sträckan, så där hörs ingen av stationerna.
+
+$$ 111{,}6 - 64 = 47{,}6\\ \\mathrm{km} \\approx 48\\ \\mathrm{km} $$
+
+**Svar:** Mellan $64\\ \\mathrm{km}$ och $112\\ \\mathrm{km}$ från mast A tar bilradion inte in någon station. Sträckan är cirka $48\\ \\mathrm{km}$ lång.`,
+        },
+        {
+            level: 3,
+            question: `Ljusets hastighet kan mätas med ett snabbt roterande kugghjul. Ljus från en lampa passerar en lucka i hjulets kant, färdas sträckan $L = 6{,}00\\ \\mathrm{km}$ till en spegel och reflekteras tillbaka mot samma ställe på hjulets kant, se figuren. Kanten har $N = 500$ kuggar och lika många luckor, och kuggarna är lika breda som luckorna. När hjulet står stilla syns det reflekterade ljuset genom luckan. När varvtalet ökas försvinner det reflekterade ljuset för första gången vid varvtalet $n = 24{,}9$ varv/s.
+
+<svg viewBox="0 0 560 186" width="664" height="221" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ljus från en lampa går genom en lucka i kanten på ett roterande kugghjul, färdas sträckan L = 6,00 km till en spegel och reflekteras tillbaka mot samma ställe på hjulets kant."><circle cx="44" cy="92" r="15" fill="#f6d36b" stroke="#a8740e" stroke-width="1.4"/><rect x="20" y="84" width="10" height="16" rx="2" fill="#7c828c" stroke="#0f1620" stroke-width="1"/><text x="40" y="130" font-size="13" fill="#0f1620" text-anchor="middle">lampa</text><rect x="150" y="43" width="12" height="14" fill="#5d646e" stroke="#0f1620" stroke-width="1"/><rect x="150" y="71" width="12" height="14" fill="#5d646e" stroke="#0f1620" stroke-width="1"/><rect x="150" y="99" width="12" height="14" fill="#5d646e" stroke="#0f1620" stroke-width="1"/><rect x="150" y="127" width="12" height="14" fill="#5d646e" stroke="#0f1620" stroke-width="1"/><line x1="176" y1="40" x2="176" y2="62" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="172,62 176,70 180,62" fill="#0f1620"/><text x="156" y="24" font-size="13" fill="#0f1620" text-anchor="middle">kugghjulets kant</text><line x1="60" y1="89" x2="506" y2="89" stroke="#d9861a" stroke-width="2.2"/><line x1="128" y1="95" x2="506" y2="95" stroke="#d9861a" stroke-width="2.2" stroke-dasharray="6 4"/><polygon points="248,85 258,89 248,89.5" fill="#d9861a"/><polygon points="268,94.5 258,95 268,99" fill="#d9861a"/><rect x="352" y="78" width="14" height="28" fill="#fdfbf6"/><line x1="350" y1="104" x2="356" y2="80" stroke="#0f1620" stroke-width="1.4"/><line x1="362" y1="104" x2="368" y2="80" stroke="#0f1620" stroke-width="1.4"/><rect x="506" y="60" width="6" height="64" fill="#cfd9e0" stroke="#0f1620" stroke-width="1.3"/><line x1="512" y1="64" x2="519" y2="58" stroke="#5d646e" stroke-width="1.1"/><line x1="512" y1="72" x2="519" y2="66" stroke="#5d646e" stroke-width="1.1"/><line x1="512" y1="80" x2="519" y2="74" stroke="#5d646e" stroke-width="1.1"/><line x1="512" y1="88" x2="519" y2="82" stroke="#5d646e" stroke-width="1.1"/><line x1="512" y1="96" x2="519" y2="90" stroke="#5d646e" stroke-width="1.1"/><line x1="512" y1="104" x2="519" y2="98" stroke="#5d646e" stroke-width="1.1"/><line x1="512" y1="112" x2="519" y2="106" stroke="#5d646e" stroke-width="1.1"/><line x1="512" y1="120" x2="519" y2="114" stroke="#5d646e" stroke-width="1.1"/><text x="509" y="50" font-size="13" fill="#0f1620" text-anchor="middle">spegel</text><line x1="156" y1="150" x2="156" y2="150" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="506" y1="126" x2="506" y2="156" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="156" y1="152" x2="156" y2="156" stroke="#5d646e" stroke-width="1" stroke-dasharray="3 3"/><line x1="163" y1="150" x2="499" y2="150" stroke="#0f1620" stroke-width="1.3"/><polygon points="163,146 156,150 163,154" fill="#0f1620"/><polygon points="499,146 506,150 499,154" fill="#0f1620"/><text x="331" y="172" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">L</tspan> = 6,00 km</text></svg>
+
+a) Förklara varför ljuset försvinner vid ett visst varvtal, och ta fram ett uttryck för ljusets hastighet $c$ i $L$, $N$ och $n$.<br>b) Bestäm ett värde på ljusets hastighet ur mätningen. Ange svaret i m/s.<br>c) Hur många procent avviker värdet från det exakta värdet $299\\,792\\,458\\ \\mathrm{m/s}$? Ge också ett skäl till att en sådan mätning har svårt att bli exakt.`,
+            answer: { value: 2.988e8, unit: 'm/s', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.988e8, unit: 'm/s', tol: 0.01 },
+                { del: 'c', value: 0.33, unit: '%', tol: 0.05, ignoreSign: true },
+            ],
+            solution: `**a)** Ljuset går ut genom en lucka och behöver en viss tid för att hinna till spegeln och tillbaka. Under den tiden roterar hjulet en bit. Snurrar hjulet så fort att kuggen bredvid luckan hinner flytta sig in framför ljusets väg när ljuset kommer tillbaka, stoppas det reflekterade ljuset och försvinner.
+
+*Ljusets tid.* Ljuset färdas sträckan $2L$ med hastigheten $c$:
+
+$$ t_\\mathrm{ljus} = \\frac{2L}{c} \\qquad (1) $$
+
+*Hjulets tid.* Hjulet har $N$ kuggar och $N$ luckor runt kanten, alltså $2N$ lika breda delar. Ett varv tar tiden $\\dfrac{1}{n}$, så det tar tiden
+
+$$ t_\\mathrm{hjul} = \\frac{1}{2N \\cdot n} \\qquad (2) $$
+
+för kanten att flytta sig en del, från en lucka till nästa kugge.
+
+Ljuset försvinner första gången när de två tiderna är lika:
+
+$$ \\frac{2L}{c} = \\frac{1}{2N \\cdot n} \\quad\\Leftrightarrow\\quad c = 4 \\cdot L \\cdot N \\cdot n $$
+
+**Svar:** Ljuset stoppas när kuggen intill luckan hinner flytta sig in i ljusets väg medan ljuset färdas fram och tillbaka. Då är $c = 4 \\cdot L \\cdot N \\cdot n$.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+L = 6{,}00\\ \\mathrm{km} = 6\\,000\\ \\mathrm{m} \\\\
+N = 500 \\\\
+n = 24{,}9\\ \\mathrm{varv/s}
+\\end{array} \\right]
+$$
+
+$$ c = 4 \\cdot 6\\,000 \\cdot 500 \\cdot 24{,}9 = 2{,}988 \\cdot 10^{8}\\ \\mathrm{m/s} $$
+
+**Svar:** Cirka $2{,}988 \\cdot 10^{8}\\ \\mathrm{m/s}$.
+
+**c)**
+
+$$ \\frac{2{,}988 \\cdot 10^{8} - 2{,}99792458 \\cdot 10^{8}}{2{,}99792458 \\cdot 10^{8}} = -0{,}00331\\ldots \\approx -0{,}33\\ \\% $$
+
+Ljuset försvinner inte på en gång vid ett exakt varvtal. Det blir gradvis svagare när kuggen glider in i ljusets väg, eftersom ljusstrålen har en viss bredd, och det är svårt att avgöra exakt när det är som mörkast. Dessutom måste varvtalet hållas konstant och mätas noga. Ett fel på $0{,}1$ varv/s i $n$ ger ett fel på $0{,}4\\ \\%$ i $c$.
+
+**Svar:** Värdet är cirka $0{,}33\\ \\%$ för lågt. Ett skäl är att ljuset tonar bort gradvis, så det är svårt att bestämma exakt vid vilket varvtal det försvinner.`,
+        },
+        {
+            level: 3,
+            question: `En elev tar bort den roterande glasplattan ur en mikrovågsugn och lägger in en tallrik med ett jämnt lager riven ost. Efter några sekunder har osten smält bara i några fläckar längs en rak linje, medan osten mellan fläckarna är nästan opåverkad. Eleven mäter fläckarnas mittpunkter med en linjal:
+
+| Fläck | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Läge (cm) | 2,1 | 8,2 | 14,3 | 20,5 | 26,6 |
+
+På ugnens typskylt står att mikrovågorna har frekvensen $2{,}45\\ \\mathrm{GHz}$.<br>a) Förklara varför osten smälter i fläckar på lika avstånd från varandra, och hur avståndet mellan två fläckar hänger ihop med mikrovågornas våglängd.<br>b) Bestäm ett experimentellt värde på ljusets hastighet ur mätningen. Ange svaret i m/s.<br>c) Förklara varför det är bättre att använda avståndet mellan den första och den sista fläcken än avståndet mellan två fläckar som ligger bredvid varandra.`,
+            answer: { value: 3.0e8, unit: 'm/s', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3.0e8, unit: 'm/s', tol: 0.02 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Mikrovågorna reflekteras mot ugnens metallväggar. Den reflekterade vågen och den infallande vågen har samma frekvens och går åt motsatta håll, och då bildas en stående våg inne i ugnen. I en stående våg finns bukar, där fältet svänger med störst amplitud, och noder, där fältet hela tiden är nästan noll. Intensiteten är proportionell mot kvadraten på amplituden, så nästan all värme utvecklas vid bukarna. Det är där osten smälter.
+
+Två närliggande bukar i en stående våg ligger en halv våglängd från varandra. Avståndet $d$ mellan två närliggande fläckar är alltså
+
+$$ d = \\frac{\\lambda}{2} \\quad\\Leftrightarrow\\quad \\lambda = 2 \\cdot d $$
+
+Plattan har tagits bort eftersom den annars hade flyttat osten runt bukarna, så att den värmts jämnt.
+
+**Svar:** En stående våg bildas i ugnen, och osten smälter vid bukarna där amplituden är störst. Två närliggande bukar ligger en halv våglängd isär, så $\\lambda = 2 \\cdot d$.
+
+**b)** Mellan fläck 1 och fläck 5 finns fyra avstånd mellan närliggande fläckar. Medelavståndet är
+
+$$ d = \\frac{26{,}6 - 2{,}1}{4} = \\frac{24{,}5}{4} = 6{,}125\\ \\mathrm{cm} $$
+
+Våglängden blir
+
+$$ \\lambda = 2 \\cdot d = 2 \\cdot 6{,}125 = 12{,}25\\ \\mathrm{cm} = 0{,}1225\\ \\mathrm{m} $$
+
+Mikrovågor är elektromagnetiska vågor och färdas med ljusets hastighet. Ur $f = \\dfrac{c}{\\lambda}$ löser vi ut $c$:
+
+$$ f = \\frac{c}{\\lambda} \\quad\\Leftrightarrow\\quad c = f \\cdot \\lambda $$
+
+$$
+\\left[ \\begin{array}{l}
+f = 2{,}45\\ \\mathrm{GHz} = 2{,}45 \\cdot 10^{9}\\ \\mathrm{Hz} \\\\
+\\lambda = 0{,}1225\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ c = 2{,}45 \\cdot 10^{9} \\cdot 0{,}1225 = 3{,}00125 \\cdot 10^{8}\\ \\mathrm{m/s} \\approx 3{,}0 \\cdot 10^{8}\\ \\mathrm{m/s} $$
+
+Värdet ligger mycket nära det kända värdet $2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}$. Fläckarnas mittpunkter går bara att uppskatta ungefärligt (se c), så fler än två värdesiffror är inte meningsfullt.
+
+**Svar:** Cirka $3{,}0 \\cdot 10^{8}\\ \\mathrm{m/s}$.
+
+**c)** Varje läge är osäkert med ungefär samma belopp, kanske en halv centimeter, eftersom en smält fläck är flera centimeter bred och dess mittpunkt får uppskattas. Mellan två närliggande fläckar, ungefär $6\\ \\mathrm{cm}$, blir felet då närmare $10\\ \\%$ av avståndet. Mellan den första och den sista fläcken, $24{,}5\\ \\mathrm{cm}$, är felet lika stort men avståndet fyra gånger så långt, så det relativa felet blir bara en fjärdedel så stort.
+
+**Svar:** Osäkerheten i varje läge är ungefär lika stor oavsett avståndet. Över ett längre avstånd blir den därför en mindre andel av avståndet, och våglängden blir säkrare.`,
         },
     ],
 
@@ -78008,17 +85577,17 @@ $$ n\\lambda = d\\sin\\alpha_n \\quad\\Leftrightarrow\\quad d = \\frac{n\\lambda
 
 ${makeGratingScreen({ ellLabel: 'ℓ = 2,0 m', xLabel: 'x = 21 cm' })}`,
             answer: { value: 522, unit: 'nm' },
-            solution: `**Steg 1 — avböjningsvinkeln ur geometrin.** Vinkeln $\\alpha$ fås ur den räta triangeln (motstående katet $x$, närliggande katet $\\ell$):
+            solution: `**Steg 1: avböjningsvinkeln ur geometrin.** Vinkeln $\\alpha$ fås ur den räta triangeln (motstående katet $x$, närliggande katet $\\ell$):
 
 $$ \\tan\\alpha = \\frac{x}{\\ell} = \\frac{0{,}21}{2{,}0} = 0{,}105 \\quad\\Rightarrow\\quad \\alpha = 5{,}99^\\circ $$
 
-**Steg 2 — våglängden ur gitterformeln.** Spaltavstånd $d = \\dfrac{1}{200}\\ \\mathrm{mm} = 5{,}0\\cdot 10^{-6}\\ \\mathrm{m}$:
+**Steg 2: våglängden ur gitterformeln.** Spaltavstånd $d = \\dfrac{1}{200}\\ \\mathrm{mm} = 5{,}0\\cdot 10^{-6}\\ \\mathrm{m}$:
 
 $$ \\lambda = \\frac{d\\sin\\alpha}{n} = \\frac{5{,}0\\cdot 10^{-6} \\cdot \\sin 5{,}99^\\circ}{1} = 5{,}22\\cdot 10^{-7}\\ \\mathrm{m} $$
 
 **Svar:** Våglängden är $522\\ \\mathrm{nm}$ (grönt ljus).
 
-**Generell slutsats:** Avböjningsvinkeln avläses inte direkt — den måste först fås ur skärmgeometrin $(\\tan\\alpha = x/\\ell)$ innan gitterformeln kan användas. Detta är standardmetoden för att mäta en okänd våglängd.`,
+**Generell slutsats:** Avböjningsvinkeln avläses inte direkt. Den måste först fås ur skärmgeometrin $(\\tan\\alpha = x/\\ell)$ innan gitterformeln kan användas. Detta är standardmetoden för att mäta en okänd våglängd.`,
         },
         {
             level: 2,
@@ -78034,12 +85603,12 @@ Eftersom $n$ måste vara ett heltal är den högsta möjliga ordningen $n = 3$.
 
 **Svar:** Högsta ordningen är $n = 3$.
 
-**Generell slutsats:** Det går inte att få hur många maxima som helst — villkoret $\\sin\\alpha \\leq 1$ sätter en övre gräns. Bråkdelen $0{,}16$ "räcker inte" till en fjärde ordning, så den kastas.`,
+**Generell slutsats:** Det går inte att få hur många maxima som helst, eftersom villkoret $\\sin\\alpha \\leq 1$ sätter en övre gräns. Bråkdelen $0{,}16$ "räcker inte" till en fjärde ordning, så den kastas.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `I ett gitterspektrum kan ljus av olika våglängd och ordning hamna på **exakt samma plats** (samma avböjningsvinkel). Andra ordningens linje för rött ljus med $\\lambda = 660\\ \\mathrm{nm}$ sammanfaller med en linje av kortare våglängd i tredje ordningen. Vilken våglängd har det ljuset?`,
             answer: { value: 440, unit: 'nm' },
             solution: `**Insikten:** "samma plats" betyder **samma vinkel** $\\alpha$, alltså samma $d\\sin\\alpha$. Eftersom $d\\sin\\alpha = n\\lambda$ för varje linje måste produkten $n\\lambda$ vara densamma för de två sammanfallande linjerna:
@@ -78052,7 +85621,539 @@ $$ \\lambda_2 = \\frac{n_1 \\lambda_1}{n_2} = \\frac{2 \\cdot 660}{3} = 440\\ \\
 
 **Svar:** Ljuset har våglängden $440\\ \\mathrm{nm}$ (blått/violett).
 
-**Generell slutsats:** Man behöver varken känna $d$ eller $\\alpha$ — de stryks i kvoten. Detta överlapp mellan ordningar är ett verkligt problem i spektroskopi: höga ordningar av kortvågigt ljus "förorenar" låga ordningar av långvågigt, och måste filtreras bort.`,
+**Generell slutsats:** Man behöver varken känna $d$ eller $\\alpha$, eftersom de stryks i kvoten. Detta överlapp mellan ordningar är ett verkligt problem i spektroskopi: höga ordningar av kortvågigt ljus "förorenar" låga ordningar av långvågigt, och måste filtreras bort.`,
+        },
+        {
+            level: 1,
+            question: `Vilken av ljuskällorna ger **koherent** ljus, alltså ljus av samma våglängd och i fas?`,
+            choices: ['Solen', 'En glödlampa', 'En laser', 'Ett lysrör'],
+            correct: 2,
+            solution: `Koherent ljus har en enda våglängd, och vågorna ligger dessutom i fas med varandra. Solen, glödlampan och lysröret sänder ut ljus av många våglängder (icke-koherent ljus). En laser sänder ut ljus av en enda våglängd där vågorna svänger i takt.
+
+**Svar:** En laser`,
+        },
+        {
+            level: 1,
+            question: `En grön laser med våglängden $\\lambda = 532\\ \\mathrm{nm}$ belyser ett gitter med 650 linjer/mm. Beräkna avböjningsvinkeln till andra ordningens maximum.<br>Ange svaret i grader.`,
+            answer: { value: 43.8, unit: '°', tol: 0.01 },
+            solution: `Gitterformeln, löst för $\\sin\\alpha_n$:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\sin\\alpha_n = \\frac{n \\cdot \\lambda}{d} $$
+
+$$
+\\left[ \\begin{array}{l}
+n = 2 \\\\
+\\lambda = 532\\ \\mathrm{nm} = 532 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+d = \\dfrac{1}{650}\\ \\mathrm{mm} = \\dfrac{1}{650 \\cdot 10^{3}}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ \\sin\\alpha_2 = \\frac{2 \\cdot 532 \\cdot 10^{-9}}{\\dfrac{1}{650 \\cdot 10^{3}}} = 2 \\cdot 532 \\cdot 10^{-9} \\cdot 650 \\cdot 10^{3} = 0{,}6916 $$
+
+$$ \\alpha_2 = \\sin^{-1}(0{,}6916) = 43{,}756\\ldots^\\circ \\approx 43{,}8^\\circ $$
+
+**Svar:** Avböjningsvinkeln är $43{,}8^\\circ$.`,
+        },
+        {
+            level: 1,
+            question: `Laserljus passerar en smal enkelspalt och ger ett diffraktionsmönster på en skärm. Spalten byts mot en **smalare** spalt. Hur ändras det centrala maximumet på skärmen?`,
+            choices: ['Det blir smalare', 'Det blir bredare', 'Det ändras inte', 'Det försvinner helt'],
+            correct: 1,
+            solution: `Ljuset böjs av (diffrakteras) vid spaltens kanter, och ju smalare spalten är, desto mer böjs ljuset av. Ljuset sprids då över ett större område bakom spalten, så det centrala maximumet på skärmen blir bredare.
+
+**Svar:** Det blir bredare`,
+        },
+        {
+            level: 1,
+            question: `Gult ljus från en natriumlampa har våglängden $\\lambda = 589\\ \\mathrm{nm}$. När ljuset går genom ett gitter hamnar första ordningens maximum vid avböjningsvinkeln $\\alpha_1 = 20{,}7^\\circ$. Hur många linjer per millimeter har gittret?`,
+            answer: { value: 600, unit: 'linjer/mm', tol: 0.01 },
+            solution: `Gitterformeln, löst för spaltavståndet $d$:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad d = \\frac{n \\cdot \\lambda}{\\sin\\alpha_n} $$
+
+$$
+\\left[ \\begin{array}{l}
+n = 1 \\\\
+\\lambda = 589 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+\\alpha_1 = 20{,}7^\\circ
+\\end{array} \\right]
+$$
+
+$$ d = \\frac{1 \\cdot 589 \\cdot 10^{-9}}{\\sin 20{,}7^\\circ} = 1{,}6663\\ldots \\cdot 10^{-6}\\ \\mathrm{m} = 1{,}6663\\ldots \\cdot 10^{-3}\\ \\mathrm{mm} $$
+
+Antalet linjer per millimeter är antalet spaltavstånd som ryms på en millimeter:
+
+$$ N = \\frac{1\\ \\mathrm{mm}}{d} = \\frac{1}{1{,}6663\\ldots \\cdot 10^{-3}} = 600{,}1\\ldots \\approx 600\\ \\mathrm{linjer/mm} $$
+
+**Svar:** Gittret har 600 linjer/mm.`,
+        },
+        {
+            level: 2,
+            question: `En laser lyser genom ett gitter mot en skärm som står $1{,}50\\ \\mathrm{m}$ bakom gittret. Avståndet mellan de **två** andra ordningens maxima, på var sin sida om centralmax, är $1{,}80\\ \\mathrm{m}$. Se figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -16 440 384" width="596" height="520" role="img" aria-label="Laser till vänster, gitter och skärm till höger. På skärmen syns centralmax och de två andra ordningens maxima, 1,80 m från varandra. Skärmen står 1,50 m från gittret." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="28" y="160" width="50" height="20" rx="3" fill="#2b313a"/><rect x="78" y="165" width="6" height="10" fill="#4a515c"/><rect x="34" y="164" width="12" height="3" rx="1" fill="#c8324a"/><line x1="84.0" y1="170.0" x2="127.0" y2="170.0" stroke="#c8324a" stroke-width="2" stroke-linecap="butt"/><rect x="127" y="114" width="6" height="112" fill="#e7e2d6" stroke="#0f1620" stroke-width="1.2"/><line x1="127.0" y1="118.0" x2="133.0" y2="118.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="122.0" x2="133.0" y2="122.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="126.0" x2="133.0" y2="126.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="130.0" x2="133.0" y2="130.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="134.0" x2="133.0" y2="134.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="138.0" x2="133.0" y2="138.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="142.0" x2="133.0" y2="142.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="146.0" x2="133.0" y2="146.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="150.0" x2="133.0" y2="150.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="154.0" x2="133.0" y2="154.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="158.0" x2="133.0" y2="158.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="162.0" x2="133.0" y2="162.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="166.0" x2="133.0" y2="166.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="170.0" x2="133.0" y2="170.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="174.0" x2="133.0" y2="174.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="178.0" x2="133.0" y2="178.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="182.0" x2="133.0" y2="182.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="186.0" x2="133.0" y2="186.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="190.0" x2="133.0" y2="190.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="194.0" x2="133.0" y2="194.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="198.0" x2="133.0" y2="198.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="202.0" x2="133.0" y2="202.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="206.0" x2="133.0" y2="206.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="210.0" x2="133.0" y2="210.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="214.0" x2="133.0" y2="214.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="218.0" x2="133.0" y2="218.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="127.0" y1="222.0" x2="133.0" y2="222.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="133.0" y1="170.0" x2="370.0" y2="170.0" stroke="#c8324a" stroke-width="1.4" stroke-linecap="butt"/><line x1="133.0" y1="170.0" x2="370.0" y2="26.0" stroke="#c8324a" stroke-width="1.4" stroke-linecap="butt"/><line x1="133.0" y1="170.0" x2="370.0" y2="314.0" stroke="#c8324a" stroke-width="1.4" stroke-linecap="butt"/><rect x="370" y="8" width="6" height="324" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><circle cx="370.0" cy="170.0" r="4.2" fill="#c8324a"/><circle cx="370.0" cy="26.0" r="4.2" fill="#c8324a"/><circle cx="370.0" cy="314.0" r="4.2" fill="#c8324a"/><text x="53.0" y="200.0" font-size="13" fill="#0f1620" text-anchor="middle">laser</text><text x="130.0" y="104.0" font-size="13" fill="#0f1620" text-anchor="middle">gitter</text><text x="362" y="22" font-size="13" fill="#0f1620" text-anchor="end">2:a max</text><text x="362" y="328" font-size="13" fill="#0f1620" text-anchor="end">2:a max</text><text x="362" y="162" font-size="13" fill="#0f1620" text-anchor="end">centralmax</text><text x="373" y="0" font-size="13" fill="#0f1620" text-anchor="middle">skärm</text><line x1="378.0" y1="26.0" x2="404.0" y2="26.0" stroke="#8a8579" stroke-width="1" stroke-linecap="butt"/><line x1="378.0" y1="314.0" x2="404.0" y2="314.0" stroke="#8a8579" stroke-width="1" stroke-linecap="butt"/><line x1="398.0" y1="33.0" x2="398.0" y2="307.0" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="398.0,314.0 394.6,307.0 401.4,307.0" fill="#0f1620"/><polygon points="398.0,26.0 394.6,33.0 401.4,33.0" fill="#0f1620"/><text x="406" y="175" font-size="13" fill="#0f1620" text-anchor="start">1,80 m</text><line x1="130.0" y1="230.0" x2="130.0" y2="362.0" stroke="#8a8579" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="373.0" y1="334.0" x2="373.0" y2="362.0" stroke="#8a8579" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="137.0" y1="356.0" x2="366.0" y2="356.0" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="373.0,356.0 366.0,359.4 366.0,352.6" fill="#0f1620"/><polygon points="130.0,356.0 137.0,359.4 137.0,352.6" fill="#0f1620"/><text x="251.5" y="349" font-size="13" fill="#0f1620" text-anchor="middle">1,50 m</text></svg>
+
+a) Hur långt från centralmax ligger första ordningens maximum? Ange svaret i cm.<br>b) En elev påstår att första ordningens maximum borde ligga mitt emellan centralmax och andra ordningens maximum. Stämmer det? Förklara.`,
+            answer: { value: 39.9, unit: 'cm', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 39.9, unit: 'cm', etikett: 'första ordningens maximum från centralmax' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Varken våglängden eller gittrets linjetäthet är given, men det behövs inte. Gitterformeln ger $\\sin\\alpha_n = \\dfrac{n \\cdot \\lambda}{d}$, så för samma laser och samma gitter är $\\sin\\alpha_1$ precis hälften av $\\sin\\alpha_2$.
+
+**Andra ordningens vinkel ur figuren.** Maxima ligger symmetriskt, så andra ordningens maximum ligger $x_2 = \\dfrac{1{,}80}{2} = 0{,}90\\ \\mathrm{m}$ från centralmax. I den räta triangeln mellan gittret, centralmax och maximumet är $x_2$ motstående katet och $\\ell = 1{,}50\\ \\mathrm{m}$ närliggande katet:
+
+$$ \\tan\\alpha_2 = \\frac{x_2}{\\ell} = \\frac{0{,}90}{1{,}50} = 0{,}60 \\quad\\Rightarrow\\quad \\alpha_2 = 30{,}963\\ldots^\\circ $$
+
+**Första ordningens vinkel ur gitterformeln.** Med $n = 1$ och $n = 2$:
+
+$$ \\sin\\alpha_1 = \\frac{1 \\cdot \\lambda}{d} \\qquad \\sin\\alpha_2 = \\frac{2 \\cdot \\lambda}{d} \\quad\\Rightarrow\\quad \\sin\\alpha_1 = \\frac{\\sin\\alpha_2}{2} $$
+
+$$ \\sin\\alpha_1 = \\frac{\\sin 30{,}963\\ldots^\\circ}{2} = \\frac{0{,}5144\\ldots}{2} = 0{,}2572\\ldots \\quad\\Rightarrow\\quad \\alpha_1 = 14{,}906\\ldots^\\circ $$
+
+**Läget på skärmen:**
+
+$$ x_1 = \\ell \\cdot \\tan\\alpha_1 = 1{,}50 \\cdot \\tan 14{,}906\\ldots^\\circ = 0{,}3993\\ldots\\ \\mathrm{m} \\approx 39{,}9\\ \\mathrm{cm} $$
+
+**Svar:** Första ordningens maximum ligger cirka 39,9 cm från centralmax.
+
+**b)** Mitt emellan skulle vara $45\\ \\mathrm{cm}$, men maximumet ligger på $39{,}9\\ \\mathrm{cm}$. Det är **sinus** för vinkeln som fördubblas från första till andra ordningen, medan läget på skärmen ges av **tangens**, $x = \\ell \\cdot \\tan\\alpha$. Tangens växer snabbare än sinus när vinkeln ökar, så andra ordningens maximum hamnar mer än dubbelt så långt ut som det första. Elevens tanke stämmer bara ungefär för små vinklar, där sinus och tangens är nästan lika.
+
+**Svar:** Nej. Första ordningens maximum ligger cirka 39,9 cm från centralmax, inte 45 cm, eftersom avståndet på skärmen inte är proportionellt mot ordningen när vinklarna är stora.`,
+        },
+        {
+            level: 2,
+            question: `Vitt ljus, med våglängder från $400\\ \\mathrm{nm}$ till $700\\ \\mathrm{nm}$, faller vinkelrätt in mot ett gitter med 400 linjer/mm. På en skärm $1{,}2\\ \\mathrm{m}$ bakom gittret syns första ordningens spektrum som ett färgband.<br>a) Vilken färg har den del av färgbandet som ligger närmast centralmax?<br>b) Hur brett är färgbandet på skärmen? Ange svaret i cm.`,
+            answer: { value: 16, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 16, unit: 'cm', etikett: 'färgbandets bredd' },
+            ],
+            solution: `**a)** Gitterformeln med $n = 1$ ger $\\sin\\alpha_1 = \\dfrac{\\lambda}{d}$. Ju kortare våglängden är, desto mindre blir vinkeln, så den kortaste våglängden ($400\\ \\mathrm{nm}$) hamnar närmast centralmax. Det är violett ljus.
+
+**Svar:** Violett
+
+**b)** Spaltavståndet är $d = \\dfrac{1}{400}\\ \\mathrm{mm} = 2{,}5 \\cdot 10^{-6}\\ \\mathrm{m}$. Vi beräknar vinkeln och läget på skärmen för färgbandets två ändar, med $x = \\ell \\cdot \\tan\\alpha$ och $\\ell = 1{,}2\\ \\mathrm{m}$.
+
+Violett kant, $\\lambda = 400\\ \\mathrm{nm}$:
+
+$$ \\sin\\alpha_\\mathrm{v} = \\frac{400 \\cdot 10^{-9}}{2{,}5 \\cdot 10^{-6}} = 0{,}16 \\quad\\Rightarrow\\quad \\alpha_\\mathrm{v} = 9{,}206\\ldots^\\circ $$
+
+$$ x_\\mathrm{v} = 1{,}2 \\cdot \\tan 9{,}206\\ldots^\\circ = 0{,}1945\\ldots\\ \\mathrm{m} $$
+
+Röd kant, $\\lambda = 700\\ \\mathrm{nm}$:
+
+$$ \\sin\\alpha_\\mathrm{r} = \\frac{700 \\cdot 10^{-9}}{2{,}5 \\cdot 10^{-6}} = 0{,}28 \\quad\\Rightarrow\\quad \\alpha_\\mathrm{r} = 16{,}260\\ldots^\\circ $$
+
+$$ x_\\mathrm{r} = 1{,}2 \\cdot \\tan 16{,}260\\ldots^\\circ = 0{,}3500\\ldots\\ \\mathrm{m} $$
+
+Bredden är skillnaden mellan lägena:
+
+$$ x_\\mathrm{r} - x_\\mathrm{v} = 0{,}3500\\ldots - 0{,}1945\\ldots = 0{,}1554\\ldots\\ \\mathrm{m} \\approx 16\\ \\mathrm{cm} $$
+
+**Svar:** Färgbandet är cirka 16 cm brett.`,
+        },
+        {
+            level: 2,
+            question: `En elevgrupp vill bestämma våglängden hos en laser. De låter laserljuset gå genom ett gitter med 250 linjer/mm och mäter avböjningsvinkeln till de tre första ordningarnas maxima.
+
+| Ordning $n$ | 1 | 2 | 3 |
+|---|---|---|---|
+| Avböjningsvinkel $\\alpha_n$ | $7{,}6^\\circ$ | $15{,}4^\\circ$ | $23{,}5^\\circ$ |
+
+a) Beräkna våglängden ur var och en av mätningarna och bestäm ett medelvärde. Ange svaret i nm.<br>b) Vinklarna mäts med samma noggrannhet, ungefär $\\pm 0{,}1^\\circ$. Vilken av de tre mätningarna ger det säkraste värdet på våglängden? Motivera.`,
+            answer: { value: 531, unit: 'nm' },
+            delsvar: [
+                { del: 'a', value: 531, unit: 'nm', etikett: 'medelvärde' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Spaltavståndet är $d = \\dfrac{1}{250}\\ \\mathrm{mm} = 4{,}0 \\cdot 10^{-6}\\ \\mathrm{m}$. Gitterformeln löst för våglängden:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\lambda = \\frac{d \\cdot \\sin\\alpha_n}{n} $$
+
+$$ n = 1: \\quad \\lambda = \\frac{4{,}0 \\cdot 10^{-6} \\cdot \\sin 7{,}6^\\circ}{1} = 5{,}290\\ldots \\cdot 10^{-7}\\ \\mathrm{m} $$
+
+$$ n = 2: \\quad \\lambda = \\frac{4{,}0 \\cdot 10^{-6} \\cdot \\sin 15{,}4^\\circ}{2} = 5{,}311\\ldots \\cdot 10^{-7}\\ \\mathrm{m} $$
+
+$$ n = 3: \\quad \\lambda = \\frac{4{,}0 \\cdot 10^{-6} \\cdot \\sin 23{,}5^\\circ}{3} = 5{,}316\\ldots \\cdot 10^{-7}\\ \\mathrm{m} $$
+
+Medelvärdet:
+
+$$ \\lambda_\\mathrm{medel} = \\frac{5{,}290\\ldots + 5{,}311\\ldots + 5{,}316\\ldots}{3} \\cdot 10^{-7} = 5{,}306\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 531\\ \\mathrm{nm} $$
+
+**Svar:** Våglängden är cirka 531 nm (grönt ljus).
+
+**b)** Felet $\\pm 0{,}1^\\circ$ är lika stort i alla tre mätningarna, men vinkeln är störst i tredje ordningen. Där är felet en mycket mindre del av hela vinkeln ($0{,}1$ av $23{,}5^\\circ$ jämfört med $0{,}1$ av $7{,}6^\\circ$), så den relativa osäkerheten i $\\sin\\alpha_n$, och därmed i våglängden, blir minst.
+
+**Svar:** Mätningen i tredje ordningen, eftersom samma vinkelfel då är en mindre del av en större vinkel.`,
+        },
+        {
+            level: 2,
+            question: `På ett gitter i skolans samling har uppgiften om linjetätheten nötts bort. Gittret belyses därför först med en röd laser med våglängden $633\\ \\mathrm{nm}$, och första ordningens maximum hamnar vid avböjningsvinkeln $22{,}3^\\circ$. Sedan belyses samma gitter med en grön laser, och då hamnar **andra** ordningens maximum vid $38{,}0^\\circ$. Bestäm den gröna laserns våglängd.<br>Ange svaret i nm.`,
+            answer: { value: 514, unit: 'nm', tol: 0.01 },
+            solution: `Spaltavståndet $d$ är okänt, men det är samma för båda lasrarna. Vi bestämmer det först med den röda lasern och använder det sedan för den gröna.
+
+**Spaltavståndet ur mätningen med röd laser.** Gitterformeln löst för $d$, med $n = 1$:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad d = \\frac{n \\cdot \\lambda}{\\sin\\alpha_n} $$
+
+$$
+\\left[ \\begin{array}{l}
+n = 1 \\\\
+\\lambda_\\mathrm{r} = 633 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+\\alpha_1 = 22{,}3^\\circ
+\\end{array} \\right]
+$$
+
+$$ d = \\frac{1 \\cdot 633 \\cdot 10^{-9}}{\\sin 22{,}3^\\circ} = 1{,}6681\\ldots \\cdot 10^{-6}\\ \\mathrm{m} $$
+
+(Det motsvarar ungefär 600 linjer/mm.)
+
+**Den gröna våglängden ur gitterformeln.** Samma gitter, nu med $n = 2$ och $\\alpha_2 = 38{,}0^\\circ$:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\lambda = \\frac{d \\cdot \\sin\\alpha_n}{n} $$
+
+$$ \\lambda_\\mathrm{g} = \\frac{1{,}6681\\ldots \\cdot 10^{-6} \\cdot \\sin 38{,}0^\\circ}{2} = 5{,}135\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 514\\ \\mathrm{nm} $$
+
+**Rimlighet:** $514\\ \\mathrm{nm}$ ligger i den gröna delen av spektrumet, som väntat för en grön laser.
+
+**Svar:** Den gröna laserns våglängd är cirka 514 nm.`,
+        },
+        {
+            level: 2,
+            question: `Rött laserljus med våglängden $\\lambda = 650\\ \\mathrm{nm}$ belyser en dubbelspalt med spalterna A och B. Se figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 14 400 232" width="543" height="315" role="img" aria-label="Laserljus faller in mot en dubbelspalt med spalterna A och B. Från varje spalt går en linje till punkten P på skärmen. Linjen från B är längre än linjen från A." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="86" y="30" width="8" height="76" fill="#6b7178"/><rect x="86" y="114" width="8" height="22" fill="#6b7178"/><rect x="86" y="144" width="8" height="76" fill="#6b7178"/><line x1="40.0" y1="50.0" x2="40.0" y2="200.0" stroke="#c8324a" stroke-width="1.4" stroke-linecap="butt"/><line x1="54.0" y1="50.0" x2="54.0" y2="200.0" stroke="#c8324a" stroke-width="1.4" stroke-linecap="butt"/><line x1="68.0" y1="50.0" x2="68.0" y2="200.0" stroke="#c8324a" stroke-width="1.4" stroke-linecap="butt"/><text x="54.0" y="40.0" font-size="13" fill="#c8324a" text-anchor="middle">laserljus</text><rect x="380" y="22" width="6" height="202" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><line x1="94.0" y1="110.0" x2="380.0" y2="52.0" stroke="#2563c9" stroke-width="1.5" stroke-linecap="butt"/><line x1="94.0" y1="140.0" x2="380.0" y2="52.0" stroke="#c8324a" stroke-width="1.5" stroke-linecap="butt"/><circle cx="380.0" cy="52.0" r="3.6" fill="#0f1620"/><text x="370.0" y="42.0" font-size="14" fill="#0f1620" text-anchor="end">P</text><text x="102.0" y="104.0" font-size="14" fill="#0f1620" text-anchor="start">A</text><text x="102.0" y="156.0" font-size="14" fill="#0f1620" text-anchor="start">B</text><text x="383.0" y="238.0" font-size="13" fill="#0f1620" text-anchor="middle">skärm</text><text x="90.0" y="238.0" font-size="13" fill="#0f1620" text-anchor="middle">dubbelspalt</text></svg>
+
+a) Till punkten P på skärmen är vägskillnaden $\\Delta s = BP - AP = 1{,}95\\ \\mathrm{\\mu m}$. Är det ljust eller mörkt i P? Motivera.<br>b) Till en annan punkt Q är vägskillnaden $2{,}275\\ \\mathrm{\\mu m}$. Är det ljust eller mörkt i Q? Motivera.<br>c) Lasern byts mot en laser med en annan våglängd mellan $500\\ \\mathrm{nm}$ och $600\\ \\mathrm{nm}$. Nu blir det mörkt i P. Vilken våglängd har den nya lasern? Ange svaret i nm.`,
+            answer: { value: 557, unit: 'nm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 557, unit: 'nm', etikett: 'våglängd' },
+            ],
+            solution: `Det blir ljust (ett ljusmaximum) där vägskillnaden är ett helt antal våglängder, $\\Delta s = n \\cdot \\lambda$, och mörkt (ett ljusminimum) där vägskillnaden är ett halvt antal våglängder, $\\Delta s = \\left(n + \\dfrac{1}{2}\\right) \\cdot \\lambda$. Vi räknar därför ut hur många våglängder vägskillnaden motsvarar.
+
+**a)**
+
+$$ \\frac{\\Delta s}{\\lambda} = \\frac{1{,}95 \\cdot 10^{-6}}{650 \\cdot 10^{-9}} = 3{,}0 $$
+
+Vägskillnaden är exakt tre hela våglängder, så vågorna från A och B kommer fram i fas och förstärker varandra.
+
+**Svar:** Ljust. P ligger på tredje ordningens maximum.
+
+**b)**
+
+$$ \\frac{\\Delta s}{\\lambda} = \\frac{2{,}275 \\cdot 10^{-6}}{650 \\cdot 10^{-9}} = 3{,}5 $$
+
+Vägskillnaden är tre och en halv våglängd, så vågorna kommer fram i motfas och släcker ut varandra.
+
+**Svar:** Mörkt. Q ligger på ett ljusminimum.
+
+**c)** Vägskillnaden till P är fortfarande $1{,}95\\ \\mathrm{\\mu m}$, eftersom den bara beror på geometrin. Mörkt i P kräver
+
+$$ \\Delta s = \\left(n + \\frac{1}{2}\\right) \\cdot \\lambda \\quad\\Leftrightarrow\\quad \\lambda = \\frac{\\Delta s}{n + \\dfrac{1}{2}} $$
+
+Vi prövar heltalen $n$:
+
+$$ n = 2: \\quad \\lambda = \\frac{1{,}95 \\cdot 10^{-6}}{2{,}5} = 7{,}8 \\cdot 10^{-7}\\ \\mathrm{m} = 780\\ \\mathrm{nm} $$
+
+$$ n = 3: \\quad \\lambda = \\frac{1{,}95 \\cdot 10^{-6}}{3{,}5} = 5{,}571\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 557\\ \\mathrm{nm} $$
+
+$$ n = 4: \\quad \\lambda = \\frac{1{,}95 \\cdot 10^{-6}}{4{,}5} = 4{,}333\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 433\\ \\mathrm{nm} $$
+
+Bara $n = 3$ ger en våglängd mellan $500\\ \\mathrm{nm}$ och $600\\ \\mathrm{nm}$.
+
+**Svar:** Den nya lasern har våglängden cirka 557 nm (grönt ljus).`,
+        },
+        {
+            level: 3,
+            question: `En skola ska köpa gitter till en elevlaboration med vitt ljus ($400\\ \\mathrm{nm}$ till $700\\ \\mathrm{nm}$). Skärmen är $30\\ \\mathrm{cm}$ bred och står $0{,}50\\ \\mathrm{m}$ bakom gittret, med centralmax mitt på skärmen. Två krav ställs: hela första ordningens spektrum ska synas på **båda** sidor om centralmax, och **inget** av andra ordningens spektrum får hamna på skärmen, eftersom det skulle störa avläsningen. Motivera vilken del av spektrumet som bestämmer varje gräns.<br>a) Hur många linjer per millimeter får gittret högst ha?<br>b) Hur många linjer per millimeter måste gittret minst ha?`,
+            answer: { value: 410, unit: 'linjer/mm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 410, unit: 'linjer/mm', etikett: 'högst' },
+                { del: 'b', value: 360, unit: 'linjer/mm', etikett: 'minst' },
+            ],
+            solution: `**Skärmens kant.** Skärmen är $30\\ \\mathrm{cm}$ bred med centralmax i mitten, så ljuset får hamna högst $0{,}15\\ \\mathrm{m}$ från centralmax. I den räta triangeln mellan gittret, centralmax och skärmens kant är $0{,}15\\ \\mathrm{m}$ motstående katet och $\\ell = 0{,}50\\ \\mathrm{m}$ närliggande katet, så vinkeln till kanten är
+
+$$ \\tan\\alpha_\\mathrm{k} = \\frac{0{,}15}{0{,}50} = 0{,}30 \\quad\\Rightarrow\\quad \\alpha_\\mathrm{k} = 16{,}699\\ldots^\\circ \\quad\\Rightarrow\\quad \\sin\\alpha_\\mathrm{k} = 0{,}2873\\ldots $$
+
+Gitterformeln ger $\\sin\\alpha_n = \\dfrac{n \\cdot \\lambda}{d} = n \\cdot \\lambda \\cdot N$, där $N = \\dfrac{1}{d}$ är linjetätheten. Ett tätare gitter böjer alltså av allt ljus mer.
+
+**a) Krav 1: första ordningen ska rymmas.** I första ordningen böjs det röda ljuset ($700\\ \\mathrm{nm}$) av mest, så det är den röda änden som först når kanten. Kravet är att den hamnar innanför kanten:
+
+$$ 1 \\cdot 700 \\cdot 10^{-9} \\cdot N \\leq 0{,}2873\\ldots \\quad\\Leftrightarrow\\quad N \\leq \\frac{0{,}2873\\ldots}{700 \\cdot 10^{-9}}\\ \\mathrm{m^{-1}} = 4{,}104\\ldots \\cdot 10^{5}\\ \\mathrm{m^{-1}} = 410{,}4\\ldots\\ \\mathrm{linjer/mm} $$
+
+Detta är en **övre** gräns: ett tätare gitter skjuter ut den röda änden utanför skärmen. Vi avrundar nedåt, så att kravet säkert uppfylls.
+
+**Svar:** Gittret får ha högst cirka 410 linjer/mm. Gränsen bestäms av den röda änden av första ordningen.
+
+**b) Krav 2: andra ordningen ska hamna utanför.** I andra ordningen böjs det violetta ljuset ($400\\ \\mathrm{nm}$) av minst, så det är den violetta änden som ligger närmast centralmax. Hamnar den utanför kanten, gör hela andra ordningen det:
+
+$$ 2 \\cdot 400 \\cdot 10^{-9} \\cdot N \\geq 0{,}2873\\ldots \\quad\\Leftrightarrow\\quad N \\geq \\frac{0{,}2873\\ldots}{800 \\cdot 10^{-9}}\\ \\mathrm{m^{-1}} = 3{,}591\\ldots \\cdot 10^{5}\\ \\mathrm{m^{-1}} = 359{,}1\\ldots\\ \\mathrm{linjer/mm} $$
+
+Detta är en **nedre** gräns: ett glesare gitter drar in andra ordningen på skärmen.
+
+**Finns det något gitter som klarar båda?** Ja, eftersom den nedre gränsen är mindre än den övre. Att det går beror på att $2 \\cdot 400\\ \\mathrm{nm} = 800\\ \\mathrm{nm}$ är större än $700\\ \\mathrm{nm}$: andra ordningens innersta del ligger alltid längre ut än första ordningens yttersta. Den nedre gränsen avrundas uppåt, så att kravet säkert uppfylls.
+
+**Svar:** Gittret måste ha minst cirka 360 linjer/mm. Gränsen bestäms av den violetta änden av andra ordningen. Linjetätheten ska alltså ligga mellan cirka 360 och 410 linjer/mm.`,
+        },
+        {
+            level: 3,
+            question: `Ett gitter med spaltavståndet $d$ belyses med ljus av våglängden $\\lambda$. En skärm står på avståndet $\\ell$ bakom gittret.<br>a) Visa att avståndet från centralmax till maximum av ordningen $n$ på skärmen är
+$$ x_n = \\frac{\\ell \\cdot n \\cdot \\lambda}{\\sqrt{d^2 - n^2 \\cdot \\lambda^2}} $$
+b) För små vinklar används ofta närmevärdet $x_n \\approx \\dfrac{\\ell \\cdot n \\cdot \\lambda}{d}$. Ett gitter med 600 linjer/mm belyses med ljus med våglängden $550\\ \\mathrm{nm}$, och skärmen står $1{,}00\\ \\mathrm{m}$ bort. Beräkna $x_2$ exakt och med närmevärdet. Hur många procent för litet blir närmevärdet?`,
+            answer: { value: 25, unit: '%', tol: 0.05 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.88, unit: 'm', etikett: 'exakt $x_2$' },
+                { del: 'b', value: 0.66, unit: 'm', etikett: '$x_2$ med närmevärdet' },
+                { del: 'b', value: 25, unit: '%', etikett: 'för litet med' },
+            ],
+            solution: `**a)** I den räta triangeln mellan gittret, centralmax och maximumet är $x_n$ motstående katet och $\\ell$ närliggande katet till avböjningsvinkeln $\\alpha_n$:
+
+$$ x_n = \\ell \\cdot \\tan\\alpha_n = \\ell \\cdot \\frac{\\sin\\alpha_n}{\\cos\\alpha_n} $$
+
+Gitterformeln ger sinus för vinkeln:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\sin\\alpha_n = \\frac{n \\cdot \\lambda}{d} $$
+
+Vinkeln ligger mellan $0^\\circ$ och $90^\\circ$, så $\\cos\\alpha_n$ är positiv, och trigonometriska ettan ger
+
+$$ \\cos\\alpha_n = \\sqrt{1 - \\sin^2\\alpha_n} = \\sqrt{1 - \\frac{n^2 \\cdot \\lambda^2}{d^2}} = \\frac{\\sqrt{d^2 - n^2 \\cdot \\lambda^2}}{d} $$
+
+Insättning av $\\sin\\alpha_n$ och $\\cos\\alpha_n$ i $x_n = \\ell \\cdot \\dfrac{\\sin\\alpha_n}{\\cos\\alpha_n}$ ger
+
+$$ x_n = \\ell \\cdot \\frac{\\dfrac{n \\cdot \\lambda}{d}}{\\dfrac{\\sqrt{d^2 - n^2 \\cdot \\lambda^2}}{d}} = \\frac{\\ell \\cdot n \\cdot \\lambda}{\\sqrt{d^2 - n^2 \\cdot \\lambda^2}} $$
+
+vilket skulle visas. När vinkeln är liten är $n \\cdot \\lambda$ litet jämfört med $d$, och då är roten nästan lika med $d$. Det är därifrån närmevärdet i b) kommer.
+
+**b)** Med $d = \\dfrac{1}{600}\\ \\mathrm{mm} = 1{,}666\\ldots \\cdot 10^{-6}\\ \\mathrm{m}$, $n = 2$, $\\lambda = 550 \\cdot 10^{-9}\\ \\mathrm{m}$ och $\\ell = 1{,}00\\ \\mathrm{m}$ är
+
+$$ \\frac{n \\cdot \\lambda}{d} = \\frac{2 \\cdot 550 \\cdot 10^{-9}}{1{,}666\\ldots \\cdot 10^{-6}} = 0{,}66 $$
+
+Den exakta formeln, skriven med kvoten $\\dfrac{n \\cdot \\lambda}{d}$ (dela täljare och nämnare med $d$):
+
+$$ x_2 = \\frac{\\ell \\cdot \\dfrac{n \\cdot \\lambda}{d}}{\\sqrt{1 - \\left(\\dfrac{n \\cdot \\lambda}{d}\\right)^2}} = \\frac{1{,}00 \\cdot 0{,}66}{\\sqrt{1 - 0{,}66^2}} = 0{,}8785\\ldots\\ \\mathrm{m} \\approx 0{,}88\\ \\mathrm{m} $$
+
+Närmevärdet:
+
+$$ x_2 \\approx \\frac{\\ell \\cdot n \\cdot \\lambda}{d} = 1{,}00 \\cdot 0{,}66 = 0{,}66\\ \\mathrm{m} $$
+
+Hur mycket för litet närmevärdet blir, i förhållande till det exakta värdet:
+
+$$ \\frac{0{,}8785\\ldots - 0{,}66}{0{,}8785\\ldots} = 0{,}248\\ldots \\approx 25\\ \\% $$
+
+Avböjningsvinkeln är här $\\sin^{-1} 0{,}66 \\approx 41^\\circ$, som inte är någon liten vinkel. Därför duger inte närmevärdet.
+
+**Svar:** Exakt är $x_2 \\approx 0{,}88\\ \\mathrm{m}$ och med närmevärdet $0{,}66\\ \\mathrm{m}$. Närmevärdet blir cirka 25 % för litet.`,
+        },
+        {
+            level: 3,
+            question: `En elev vill bestämma våglängden hos en laser med ett gitter med 200 linjer/mm, men har inget måttband som räcker till avståndet mellan gittret och skärmen. Hon markerar i stället första ordningens maximum på skärmen, flyttar skärmen $0{,}50\\ \\mathrm{m}$ längre bort och markerar maximumet igen. Avståndet från centralmax till maximumet har då ökat med $6{,}8\\ \\mathrm{cm}$. Se figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 -8 424 266" width="575" height="361" role="img" aria-label="Laserljus går genom ett gitter. Skärmen flyttas från läge 1 till läge 2, 0,50 m längre bort. Avståndet från centralmax till första ordningens max är x1 i läge 1 och x2 i läge 2." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="67" y="140" width="6" height="100" fill="#e7e2d6" stroke="#0f1620" stroke-width="1.2"/><line x1="67.0" y1="144.0" x2="73.0" y2="144.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="148.0" x2="73.0" y2="148.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="152.0" x2="73.0" y2="152.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="156.0" x2="73.0" y2="156.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="160.0" x2="73.0" y2="160.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="164.0" x2="73.0" y2="164.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="168.0" x2="73.0" y2="168.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="172.0" x2="73.0" y2="172.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="176.0" x2="73.0" y2="176.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="180.0" x2="73.0" y2="180.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="184.0" x2="73.0" y2="184.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="188.0" x2="73.0" y2="188.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="192.0" x2="73.0" y2="192.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="196.0" x2="73.0" y2="196.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="200.0" x2="73.0" y2="200.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="204.0" x2="73.0" y2="204.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="208.0" x2="73.0" y2="208.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="212.0" x2="73.0" y2="212.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="216.0" x2="73.0" y2="216.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="220.0" x2="73.0" y2="220.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="224.0" x2="73.0" y2="224.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="228.0" x2="73.0" y2="228.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="232.0" x2="73.0" y2="232.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="67.0" y1="236.0" x2="73.0" y2="236.0" stroke="#8a8579" stroke-width="0.8" stroke-linecap="butt"/><line x1="30.0" y1="190.0" x2="67.0" y2="190.0" stroke="#c8324a" stroke-width="2" stroke-linecap="butt"/><text x="28.0" y="210.0" font-size="13" fill="#c8324a" text-anchor="start">laser</text><line x1="73.0" y1="190.0" x2="420.0" y2="190.0" stroke="#8a8579" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="73.0" y1="190.0" x2="420.0" y2="43.0" stroke="#c8324a" stroke-width="1.4" stroke-linecap="butt"/><rect x="260" y="84.2" width="6" height="139.8" fill="none" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="4 3"/><rect x="420" y="21" width="6" height="203" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><circle cx="263.0" cy="110.2" r="3.6" fill="#c8324a"/><circle cx="263.0" cy="190.0" r="3.6" fill="#0f1620"/><circle cx="423.0" cy="43.0" r="3.6" fill="#c8324a"/><circle cx="423.0" cy="190.0" r="3.6" fill="#0f1620"/><text x="70.0" y="130.0" font-size="13" fill="#0f1620" text-anchor="middle">gitter</text><text x="263.0" y="76.2" font-size="13" fill="#0f1620" text-anchor="middle">läge 1</text><text x="423.0" y="13.0" font-size="13" fill="#0f1620" text-anchor="middle">läge 2</text><line x1="248.0" y1="117.2" x2="248.0" y2="183.0" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="248.0,190.0 244.6,183.0 251.4,183.0" fill="#0f1620"/><polygon points="248.0,110.2 244.6,117.2 251.4,117.2" fill="#0f1620"/><text x="242.0" y="155.1" font-size="14" fill="#0f1620" text-anchor="end"><tspan font-style="italic">x</tspan>₁</text><line x1="408.0" y1="50.0" x2="408.0" y2="183.0" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="408.0,190.0 404.6,183.0 411.4,183.0" fill="#0f1620"/><polygon points="408.0,43.0 404.6,50.0 411.4,50.0" fill="#0f1620"/><text x="402.0" y="121.5" font-size="14" fill="#0f1620" text-anchor="end"><tspan font-style="italic">x</tspan>₂</text><line x1="263.0" y1="226.0" x2="263.0" y2="250.0" stroke="#8a8579" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="423.0" y1="226.0" x2="423.0" y2="250.0" stroke="#8a8579" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="270.0" y1="244.0" x2="416.0" y2="244.0" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="423.0,244.0 416.0,247.4 416.0,240.6" fill="#0f1620"/><polygon points="263.0,244.0 270.0,247.4 270.0,240.6" fill="#0f1620"/><text x="343.0" y="237.0" font-size="13" fill="#0f1620" text-anchor="middle">0,50 m</text></svg>
+
+Bestäm laserns våglängd. Ange svaret i nm.`,
+            answer: { value: 670, unit: 'nm', tol: 0.02 },
+            solution: `**Idén.** Avböjningsvinkeln $\\alpha_1$ beror bara på gittret och våglängden, inte på var skärmen står. Ljusstrålen till första ordningens maximum är alltså samma räta linje i båda lägena. Om skärmen i läge 1 står på det okända avståndet $\\ell$ gäller
+
+$$ x_1 = \\ell \\cdot \\tan\\alpha_1 \\qquad x_2 = (\\ell + 0{,}50) \\cdot \\tan\\alpha_1 $$
+
+Skillnaden mellan dem innehåller inte $\\ell$:
+
+$$ x_2 - x_1 = (\\ell + 0{,}50) \\cdot \\tan\\alpha_1 - \\ell \\cdot \\tan\\alpha_1 = 0{,}50 \\cdot \\tan\\alpha_1 $$
+
+**Vinkeln.**
+
+$$ \\tan\\alpha_1 = \\frac{x_2 - x_1}{0{,}50} = \\frac{0{,}068}{0{,}50} = 0{,}136 \\quad\\Rightarrow\\quad \\alpha_1 = 7{,}744\\ldots^\\circ $$
+
+**Våglängden ur gitterformeln** med $n = 1$ och $d = \\dfrac{1}{200}\\ \\mathrm{mm} = 5{,}0 \\cdot 10^{-6}\\ \\mathrm{m}$:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\lambda = \\frac{d \\cdot \\sin\\alpha_n}{n} $$
+
+$$ \\lambda = \\frac{5{,}0 \\cdot 10^{-6} \\cdot \\sin 7{,}744\\ldots^\\circ}{1} = 6{,}737\\ldots \\cdot 10^{-7}\\ \\mathrm{m} $$
+
+Flyttningen och ökningen har två värdesiffror, så svaret avrundas till $6{,}7 \\cdot 10^{-7}\\ \\mathrm{m} = 670\\ \\mathrm{nm}$.
+
+**Rimlighet:** $670\\ \\mathrm{nm}$ är rött ljus, och röda lasrar är vanliga i skolan. Metoden kräver att skärmen flyttas rakt bakåt, vinkelrätt mot gittret.
+
+**Svar:** Laserns våglängd är cirka 670 nm.`,
+        },
+        {
+            level: 3,
+            question: `En dubbelspalt med spaltavståndet $0{,}20\\ \\mathrm{mm}$ belyses samtidigt av en blå laser med våglängden $480\\ \\mathrm{nm}$ och en röd laser med våglängden $640\\ \\mathrm{nm}$. Ljuset faller vinkelrätt in, och en skärm står $2{,}0\\ \\mathrm{m}$ bakom spalterna.<br>a) Visa att det ingenstans på skärmen blir helt mörkt.<br>b) På vissa ställen syns bara blått ljus, eftersom det röda ljuset släcks ut där. Hur långt från centralmax ligger det närmaste sådana stället? Ange svaret i mm.<br>c) Finns det något ställe där bara rött ljus syns? Motivera.`,
+            answer: { value: 9.6, unit: 'mm', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 9.6, unit: 'mm', etikett: 'avstånd från centralmax' },
+                { del: 'c' },
+            ],
+            solution: `Vi beskriver varje punkt på skärmen med vägskillnaden $\\Delta s$ från de två spalterna. För en våglängd $\\lambda$ blir det ett ljusmaximum där $\\Delta s = n \\cdot \\lambda$ och ett ljusminimum där $\\Delta s = \\left(m + \\dfrac{1}{2}\\right) \\cdot \\lambda$, med heltal $n$ och $m$. Vägskillnaden är densamma för båda färgerna i en given punkt, eftersom den bara beror på geometrin.
+
+**a)** Helt mörkt kräver att **båda** färgerna har ett minimum i samma punkt:
+
+$$ \\left(m_\\mathrm{b} + \\frac{1}{2}\\right) \\cdot 480\\ \\mathrm{nm} = \\left(m_\\mathrm{r} + \\frac{1}{2}\\right) \\cdot 640\\ \\mathrm{nm} $$
+
+Multiplicera båda led med 2 och dela med $160\\ \\mathrm{nm}$:
+
+$$ (2m_\\mathrm{b} + 1) \\cdot 3 = (2m_\\mathrm{r} + 1) \\cdot 4 $$
+
+Vänster led är en produkt av två udda tal och alltså udda. Höger led innehåller faktorn 4 och är alltså jämnt. Ett udda tal kan aldrig vara lika med ett jämnt, så det finns inga heltal $m_\\mathrm{b}$ och $m_\\mathrm{r}$ som uppfyller villkoret.
+
+**Svar:** Blått och rött har aldrig minimum i samma punkt, så någon av färgerna lyser överallt och skärmen blir ingenstans helt mörk.
+
+**b)** Bara blått syns där blått har ett maximum och rött ett minimum:
+
+$$ n_\\mathrm{b} \\cdot 480 = \\left(m_\\mathrm{r} + \\frac{1}{2}\\right) \\cdot 640 \\quad\\Leftrightarrow\\quad 480 \\cdot n_\\mathrm{b} = 640 \\cdot m_\\mathrm{r} + 320 $$
+
+Dela med 160:
+
+$$ 3 n_\\mathrm{b} = 4 m_\\mathrm{r} + 2 $$
+
+Höger led är jämnt, så $n_\\mathrm{b}$ måste vara jämnt. Det minsta jämna $n_\\mathrm{b} \\geq 1$ är $n_\\mathrm{b} = 2$, som ger $6 = 4 m_\\mathrm{r} + 2$, alltså $m_\\mathrm{r} = 1$. Det stämmer. Vägskillnaden är där
+
+$$ \\Delta s = 2 \\cdot 480\\ \\mathrm{nm} = 960\\ \\mathrm{nm} $$
+
+Vägskillnaden mellan spalterna i riktningen $\\alpha$ är $d \\cdot \\sin\\alpha$ (samma samband som i gitterformeln). Med $d = 0{,}20 \\cdot 10^{-3}\\ \\mathrm{m}$:
+
+$$ \\sin\\alpha = \\frac{\\Delta s}{d} = \\frac{960 \\cdot 10^{-9}}{0{,}20 \\cdot 10^{-3}} = 4{,}8 \\cdot 10^{-3} \\quad\\Rightarrow\\quad \\alpha = 0{,}2750\\ldots^\\circ $$
+
+I den räta triangeln mellan spalterna, centralmax och punkten är avståndet $x$ motstående katet och $\\ell = 2{,}0\\ \\mathrm{m}$ närliggande katet:
+
+$$ x = \\ell \\cdot \\tan\\alpha = 2{,}0 \\cdot \\tan 0{,}2750\\ldots^\\circ = 9{,}600\\ldots \\cdot 10^{-3}\\ \\mathrm{m} \\approx 9{,}6\\ \\mathrm{mm} $$
+
+**Svar:** Det närmaste stället ligger cirka 9,6 mm från centralmax (på båda sidor).
+
+**c)** Bara rött kräver att rött har ett maximum och blått ett minimum:
+
+$$ n_\\mathrm{r} \\cdot 640 = \\left(m_\\mathrm{b} + \\frac{1}{2}\\right) \\cdot 480 \\quad\\Leftrightarrow\\quad 640 \\cdot n_\\mathrm{r} = 480 \\cdot m_\\mathrm{b} + 240 $$
+
+Dela med 80:
+
+$$ 8 n_\\mathrm{r} = 6 m_\\mathrm{b} + 3 $$
+
+Vänster led är jämnt och höger led udda, så villkoret kan aldrig uppfyllas.
+
+**Svar:** Nej. Överallt där det röda ljuset har ett maximum lyser även det blå, så det finns inget ställe med bara rött ljus.`,
+        },
+        {
+            level: 3,
+            question: `En lampa sänder ut ljus med två våglängder, $450\\ \\mathrm{nm}$ (blått) och $600\\ \\mathrm{nm}$ (orange). Ljuset går genom ett gitter, och runt gittret står en halvcirkelformad skärm som fångar upp ljus i alla riktningar framåt.<br>a) Gittret har 800 linjer/mm. Hur många ljusprickar syns på skärmen? Motivera.<br>b) Med ett annat gitter skulle en blå och en orange prick kunna hamna på samma plats, vid sidan av centralmax. Hur många linjer per millimeter får gittret högst ha för att det ska ske?`,
+            answer: { value: 555, unit: 'linjer/mm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 9, unit: 'st', etikett: 'antal prickar' },
+                { del: 'b', value: 555, unit: 'linjer/mm', etikett: 'högst' },
+            ],
+            solution: `**a)** Ett maximum av ordningen $n$ finns bara om $\\sin\\alpha_n = \\dfrac{n \\cdot \\lambda}{d} \\leq 1$, alltså om $n \\leq \\dfrac{d}{\\lambda}$. Spaltavståndet är $d = \\dfrac{1}{800}\\ \\mathrm{mm} = 1{,}25 \\cdot 10^{-6}\\ \\mathrm{m}$.
+
+$$ \\text{Blått:} \\quad \\frac{d}{\\lambda} = \\frac{1{,}25 \\cdot 10^{-6}}{450 \\cdot 10^{-9}} = 2{,}77\\ldots \\quad\\Rightarrow\\quad n = 1 \\text{ och } 2 $$
+
+$$ \\text{Orange:} \\quad \\frac{d}{\\lambda} = \\frac{1{,}25 \\cdot 10^{-6}}{600 \\cdot 10^{-9}} = 2{,}08\\ldots \\quad\\Rightarrow\\quad n = 1 \\text{ och } 2 $$
+
+Varje färg ger alltså två prickar på varje sida om centralmax. Två prickar sammanfaller bara om $n \\cdot \\lambda$ är lika, men produkterna $450$, $900$, $600$ och $1\\,200\\ \\mathrm{nm}$ är alla olika. I centralmax ($n = 0$) sammanfaller däremot båda färgerna till en enda prick. Totalt blir det
+
+$$ 1 + 2 \\cdot 2 + 2 \\cdot 2 = 9 \\text{ prickar} $$
+
+**Svar:** 9 ljusprickar: centralmax samt två blå och två orange prickar på var sida.
+
+**b)** En blå prick av ordningen $n_\\mathrm{b}$ och en orange av ordningen $n_\\mathrm{o}$ hamnar på samma vinkel när $d \\cdot \\sin\\alpha$ är lika för båda:
+
+$$ n_\\mathrm{b} \\cdot 450\\ \\mathrm{nm} = n_\\mathrm{o} \\cdot 600\\ \\mathrm{nm} \\quad\\Leftrightarrow\\quad \\frac{n_\\mathrm{b}}{n_\\mathrm{o}} = \\frac{600}{450} = \\frac{4}{3} $$
+
+De minsta heltalen är $n_\\mathrm{b} = 4$ och $n_\\mathrm{o} = 3$, alltså $n \\cdot \\lambda = 4 \\cdot 450 = 3 \\cdot 600 = 1\\,800\\ \\mathrm{nm}$. Alla andra sammanfall har större $n \\cdot \\lambda$ och kräver därför ännu större $d$. För att den gemensamma pricken ska finnas måste
+
+$$ \\sin\\alpha = \\frac{1\\,800 \\cdot 10^{-9}}{d} \\leq 1 \\quad\\Leftrightarrow\\quad d \\geq 1{,}8 \\cdot 10^{-6}\\ \\mathrm{m} $$
+
+$$ N = \\frac{1 \\cdot 10^{-3}\\ \\mathrm{m}}{d} \\leq \\frac{1 \\cdot 10^{-3}}{1{,}8 \\cdot 10^{-6}} = 555{,}5\\ldots\\ \\mathrm{linjer/mm} $$
+
+Vid exakt gränsen hamnar pricken rakt åt sidan ($\\alpha = 90^\\circ$), så i praktiken behövs ett något glesare gitter.
+
+**Svar:** Gittret får ha högst cirka 555 linjer/mm.`,
+        },
+        {
+            level: 3,
+            question: `Vitt ljus, med våglängder från $400\\ \\mathrm{nm}$ till $700\\ \\mathrm{nm}$, går genom ett gitter.<br>a) Förklara varför centralmax är vitt, medan ljuset i första ordningen är uppdelat i ett färgspektrum.<br>b) Visa att första och andra ordningens spektra aldrig överlappar varandra, men att andra och tredje ordningens spektra alltid gör det, oavsett hur många linjer per millimeter gittret har.`,
+            solution: `**a)** I centralmax är $n = 0$, och gitterformeln ger $d \\cdot \\sin\\alpha_0 = 0$, alltså $\\alpha_0 = 0^\\circ$ för **alla** våglängder. Vägskillnaden mellan spalterna är där noll, så alla färger förstärks i samma riktning rakt fram och blandas till vitt ljus igen.
+
+För $n = 1$ är $\\sin\\alpha_1 = \\dfrac{\\lambda}{d}$, som beror på våglängden. Varje färg förstärks i sin egen riktning, och ju längre våglängden är, desto större blir vinkeln. Violett hamnar därför närmast centralmax och rött längst ut, så ljuset delas upp i ett spektrum.
+
+**Svar:** I centralmax är vinkeln noll för alla våglängder, så färgerna sammanfaller och ger vitt. I första ordningen beror vinkeln på våglängden, så färgerna hamnar på olika platser.
+
+**b)** Vinkeln ökar med $\\sin\\alpha$, och $\\sin\\alpha = \\dfrac{n \\cdot \\lambda}{d}$. För samma gitter (samma $d$) räcker det därför att jämföra produkten $n \\cdot \\lambda$: ett större värde betyder en större vinkel. Ett spektrum av ordningen $n$ sträcker sig från $n \\cdot 400\\ \\mathrm{nm}$ (violett, innerst) till $n \\cdot 700\\ \\mathrm{nm}$ (rött, ytterst).
+
+| Ordning | Innerst, $n \\cdot 400\\ \\mathrm{nm}$ | Ytterst, $n \\cdot 700\\ \\mathrm{nm}$ |
+|---|---|---|
+| 1 | $400\\ \\mathrm{nm}$ | $700\\ \\mathrm{nm}$ |
+| 2 | $800\\ \\mathrm{nm}$ | $1\\,400\\ \\mathrm{nm}$ |
+| 3 | $1\\,200\\ \\mathrm{nm}$ | $2\\,100\\ \\mathrm{nm}$ |
+
+Första ordningens yttersta del ($700\\ \\mathrm{nm}$) har mindre $n \\cdot \\lambda$ än andra ordningens innersta ($800\\ \\mathrm{nm}$). Det finns alltså en lucka mellan dem, och de överlappar inte.
+
+Andra ordningens yttersta del ($1\\,400\\ \\mathrm{nm}$) har större $n \\cdot \\lambda$ än tredje ordningens innersta ($1\\,200\\ \\mathrm{nm}$). Den röda delen av andra ordningen hamnar alltså längre ut än den violetta delen av tredje ordningen, och spektra överlappar.
+
+Spaltavståndet $d$ förekommer inte i jämförelsen, eftersom samma $d$ delar båda leden. Slutsatsen gäller därför för alla gitter, så länge spektra över huvud taget får plats ($n \\cdot \\lambda \\leq d$).
+
+**Svar:** Eftersom $700 < 800\\ \\mathrm{nm}$ överlappar första och andra ordningen aldrig, och eftersom $1\\,400 > 1\\,200\\ \\mathrm{nm}$ överlappar andra och tredje ordningen alltid, oberoende av gittrets linjetäthet.`,
+        },
+        {
+            level: 3,
+            question: `Det gula ljuset från en natriumlampa består av två spektrallinjer som ligger mycket nära varandra, med våglängderna $589{,}0\\ \\mathrm{nm}$ och $589{,}6\\ \\mathrm{nm}$. En elev låter ljuset gå genom en smal spalt och sedan genom ett gitter med 300 linjer/mm. En stor skärm står $2{,}0\\ \\mathrm{m}$ bakom gittret, och eleven kan se två linjer som två skilda linjer om de ligger minst $1{,}0\\ \\mathrm{mm}$ från varandra på skärmen.<br>a) Kan eleven skilja de två linjerna åt i första ordningen? Visa med en beräkning.<br>b) I vilken ordning kan eleven först skilja linjerna åt? Hur långt från centralmax ligger linjerna då?`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.38, unit: 'mm', etikett: 'avstånd mellan linjerna i första ordningen' },
+                { del: 'b', value: 3, unit: '', etikett: 'ordning' },
+                { del: 'b', value: 1.3, unit: 'm', tol: 0.05, etikett: 'avstånd från centralmax' },
+            ],
+            solution: `**Metoden.** För varje linje ger gitterformeln vinkeln, och läget på skärmen fås ur den räta triangeln mellan gittret, centralmax och linjen, $x = \\ell \\cdot \\tan\\alpha$. Avståndet mellan linjerna är skillnaden mellan lägena. Skillnaden är liten jämfört med lägena själva, så vinklarna och lägena får **inte** avrundas förrän skillnaden är beräknad.
+
+Spaltavståndet är $d = \\dfrac{1}{300}\\ \\mathrm{mm} = 3{,}333\\ldots \\cdot 10^{-6}\\ \\mathrm{m}$, och $\\ell = 2{,}0\\ \\mathrm{m}$. Gitterformeln löst för sinus för vinkeln:
+
+$$ n \\cdot \\lambda = d \\cdot \\sin\\alpha_n \\quad\\Leftrightarrow\\quad \\sin\\alpha_n = \\frac{n \\cdot \\lambda}{d} $$
+
+**a)** Första ordningen, $n = 1$:
+
+$$ \\sin\\alpha_\\mathrm{A} = \\frac{589{,}0 \\cdot 10^{-9}}{3{,}333\\ldots \\cdot 10^{-6}} = 0{,}1767 $$
+
+$$ x_\\mathrm{A} = 2{,}0 \\cdot \\tan\\left(\\sin^{-1} 0{,}1767\\right) = 0{,}359\\,049\\ldots\\ \\mathrm{m} $$
+
+$$ \\sin\\alpha_\\mathrm{B} = \\frac{589{,}6 \\cdot 10^{-9}}{3{,}333\\ldots \\cdot 10^{-6}} = 0{,}176\\,88 $$
+
+$$ x_\\mathrm{B} = 2{,}0 \\cdot \\tan\\left(\\sin^{-1} 0{,}176\\,88\\right) = 0{,}359\\,427\\ldots\\ \\mathrm{m} $$
+
+$$ x_\\mathrm{B} - x_\\mathrm{A} = 0{,}359\\,427\\ldots - 0{,}359\\,049\\ldots = 0{,}000\\,377\\ldots\\ \\mathrm{m} \\approx 0{,}38\\ \\mathrm{mm} $$
+
+**Svar:** Nej. I första ordningen ligger linjerna bara cirka 0,38 mm isär, mindre än de 1,0 mm som krävs.
+
+**b)** Avståndet mellan linjerna växer med ordningen, eftersom $\\sin\\alpha_n$ är proportionell mot $n$ och dessutom tangens växer allt snabbare när vinkeln ökar. Vi prövar ordning för ordning.
+
+Andra ordningen, $n = 2$:
+
+$$ \\sin\\alpha_\\mathrm{A} = 2 \\cdot 0{,}1767 = 0{,}3534 $$
+
+$$ x_\\mathrm{A} = 2{,}0 \\cdot \\tan\\left(\\sin^{-1} 0{,}3534\\right) = 0{,}755\\,554\\ldots\\ \\mathrm{m} $$
+
+$$ \\sin\\alpha_\\mathrm{B} = 2 \\cdot 0{,}176\\,88 = 0{,}353\\,76 $$
+
+$$ x_\\mathrm{B} = 2{,}0 \\cdot \\tan\\left(\\sin^{-1} 0{,}353\\,76\\right) = 0{,}756\\,433\\ldots\\ \\mathrm{m} $$
+
+$$ x_\\mathrm{B} - x_\\mathrm{A} = 0{,}000\\,879\\ldots\\ \\mathrm{m} \\approx 0{,}88\\ \\mathrm{mm} $$
+
+Det räcker inte heller. Tredje ordningen, $n = 3$:
+
+$$ \\sin\\alpha_\\mathrm{A} = 3 \\cdot 0{,}1767 = 0{,}5301 $$
+
+$$ x_\\mathrm{A} = 2{,}0 \\cdot \\tan\\left(\\sin^{-1} 0{,}5301\\right) = 1{,}250\\,331\\ldots\\ \\mathrm{m} $$
+
+$$ \\sin\\alpha_\\mathrm{B} = 3 \\cdot 0{,}176\\,88 = 0{,}530\\,64 $$
+
+$$ x_\\mathrm{B} = 2{,}0 \\cdot \\tan\\left(\\sin^{-1} 0{,}530\\,64\\right) = 1{,}252\\,104\\ldots\\ \\mathrm{m} $$
+
+$$ x_\\mathrm{B} - x_\\mathrm{A} = 0{,}001\\,772\\ldots\\ \\mathrm{m} \\approx 1{,}8\\ \\mathrm{mm} $$
+
+Det är mer än $1{,}0\\ \\mathrm{mm}$. Tredje ordningen finns, eftersom $\\sin\\alpha_3 \\approx 0{,}53 < 1$ (den högsta möjliga ordningen är $n = 5$, eftersom $\\dfrac{d}{\\lambda} = 5{,}65\\ldots$).
+
+**Svar:** Linjerna kan först skiljas åt i tredje ordningen, $n = 3$, där de ligger cirka 1,8 mm isär och cirka 1,3 m från centralmax.`,
         },
     ],
 
@@ -78066,7 +86167,7 @@ $$ \\lambda_2 = \\frac{n_1 \\lambda_1}{n_2} = \\frac{2 \\cdot 660}{3} = 440\\ \\
 
 $$ \\lambda_\\mathrm{max}\\cdot T = 2{,}8978\\cdot 10^{-3} \\quad\\Leftrightarrow\\quad \\lambda_\\mathrm{max} = \\frac{2{,}8978\\cdot 10^{-3}}{T} = \\frac{2{,}8978\\cdot 10^{-3}}{2\\,500} = 1{,}16\\cdot 10^{-6}\\ \\mathrm{m} $$
 
-**Svar:** Toppvåglängden är ungefär $1\\,160\\ \\mathrm{nm}$ (infrarött — därför känns en glödlampa varm).`,
+**Svar:** Toppvåglängden är ungefär $1\\,160\\ \\mathrm{nm}$ (infrarött, och därför känns en glödlampa varm).`,
         },
         {
             level: 1,
@@ -78094,11 +86195,11 @@ $$ P = M \\cdot A = 460 \\cdot 0{,}020 = 9{,}2\\ \\mathrm{W} $$
             level: 2,
             question: `En glödtråd kan ses som en svart kropp med temperaturen $T = 2\\,800\\ \\mathrm{K}$ och total yta $A = 8{,}0\\cdot 10^{-5}\\ \\mathrm{m^2}$. Beräkna den effekt som tråden strålar ut.`,
             answer: { value: 279, unit: 'W' },
-            solution: `**Steg 1 — emittansen ur Stefan–Boltzmanns lag.**
+            solution: `**Steg 1: emittansen ur Stefan–Boltzmanns lag.**
 
 $$ M = \\sigma T^4 = 5{,}67\\cdot 10^{-8} \\cdot (2\\,800)^4 = 3{,}49\\cdot 10^{6}\\ \\mathrm{W/m^2} $$
 
-**Steg 2 — total effekt.** $M = P/A$ ger
+**Steg 2: total effekt.** $M = P/A$ ger
 
 $$ P = M \\cdot A = 3{,}49\\cdot 10^{6} \\cdot 8{,}0\\cdot 10^{-5} = 279\\ \\mathrm{W} $$
 
@@ -78110,17 +86211,17 @@ $$ P = M \\cdot A = 3{,}49\\cdot 10^{6} \\cdot 8{,}0\\cdot 10^{-5} = 279\\ \\mat
             level: 2,
             question: `En stjärna har sin maximala emittans vid våglängden $\\lambda_\\mathrm{max} = 480\\ \\mathrm{nm}$. Behandla stjärnan som en svart kropp och beräkna dess emittans $M$.`,
             answer: { value: 7.53e7, unit: 'W/m²', tol: 0.04 },
-            solution: `**Steg 1 — yttemperaturen ur Wiens lag.**
+            solution: `**Steg 1: yttemperaturen ur Wiens lag.**
 
 $$ T = \\frac{2{,}8978\\cdot 10^{-3}}{\\lambda_\\mathrm{max}} = \\frac{2{,}8978\\cdot 10^{-3}}{480\\cdot 10^{-9}} = 6\\,037\\ \\mathrm{K} $$
 
-**Steg 2 — emittansen ur Stefan–Boltzmanns lag.**
+**Steg 2: emittansen ur Stefan–Boltzmanns lag.**
 
 $$ M = \\sigma T^4 = 5{,}67\\cdot 10^{-8} \\cdot (6\\,037)^4 = 7{,}53\\cdot 10^{7}\\ \\mathrm{W/m^2} $$
 
 **Svar:** Emittansen är ungefär $7{,}5\\cdot 10^{7}\\ \\mathrm{W/m^2}$.
 
-**Generell slutsats:** Toppvåglängden ger temperaturen (Wien), temperaturen ger emittansen (Stefan–Boltzmann). Två svartkroppslagar i kedja — färgen på en stjärna avslöjar alltså både hur het och hur intensiv den är.`,
+**Generell slutsats:** Toppvåglängden ger temperaturen (Wien), temperaturen ger emittansen (Stefan–Boltzmann). Två svartkroppslagar i kedja: färgen på en stjärna avslöjar alltså både hur het och hur intensiv den är.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
@@ -78130,17 +86231,487 @@ $$ M = \\sigma T^4 = 5{,}67\\cdot 10^{-8} \\cdot (6\\,037)^4 = 7{,}53\\cdot 10^{
             answer: { value: 5.06, unit: 'ggr', tol: 0.03 },
             solution: `**Insikten:** kombinera Wien (temperaturen) med Stefan–Boltzmann (emittansen) som *kvoter*, så att konstanterna stryks.
 
-**Temperaturkvoten ur Wiens lag** $(\\lambda_\\mathrm{max} T = \\text{konst})$ — kortare toppvåglängd betyder högre temperatur:
+**Temperaturkvoten ur Wiens lag** $(\\lambda_\\mathrm{max} T = \\text{konst})$. Kortare toppvåglängd betyder högre temperatur:
 
 $$ \\frac{T_\\mathrm{B}}{T_\\mathrm{A}} = \\frac{\\lambda_\\mathrm{A}}{\\lambda_\\mathrm{B}} = \\frac{600}{400} = 1{,}5 $$
 
-**Emittanskvoten ur Stefan–Boltzmann** $(M = \\sigma T^4)$ — $\\sigma$ förkortas:
+**Emittanskvoten ur Stefan–Boltzmann** $(M = \\sigma T^4)$, där $\\sigma$ förkortas:
 
 $$ \\frac{M_\\mathrm{B}}{M_\\mathrm{A}} = \\left(\\frac{T_\\mathrm{B}}{T_\\mathrm{A}}\\right)^4 = 1{,}5^4 = 5{,}06 $$
 
 **Svar:** Kropp B strålar ut ungefär $5{,}1$ gånger mer per kvadratmeter.
 
-**Generell slutsats:** Varken temperaturerna eller $\\sigma$ behöver räknas ut — allt sker som kvoter där de okända faktorerna försvinner. En blåare kropp (kortare $\\lambda_\\mathrm{max}$) är alltid både hetare *och* intensivare, och $T^4$-beroendet förstärker skillnaden kraftigt.`,
+**Generell slutsats:** Varken temperaturerna eller $\\sigma$ behöver räknas ut, eftersom allt sker som kvoter där de okända faktorerna försvinner. En blåare kropp (kortare $\\lambda_\\mathrm{max}$) är alltid både hetare *och* intensivare, och $T^4$-beroendet förstärker skillnaden kraftigt.`,
+        },
+        {
+            level: 1,
+            question: `En värmekamera mäter den infraröda strålningen från huden på en persons kind, som har temperaturen $34\\ \\mathrm{^\\circ C}$. Anta att huden strålar som en svart kropp. Vid vilken våglängd är hudens emittans störst? Ange svaret i µm.`,
+            answer: { value: 9.4, unit: 'µm' },
+            solution: `Wiens förskjutningslag gäller med temperaturen i kelvin, så vi gör först om temperaturen:
+
+$$ T = 34 + 273 = 307\\ \\mathrm{K} $$
+
+Vi löser ut toppvåglängden ur Wiens förskjutningslag:
+
+$$ \\lambda_\\mathrm{max} \\cdot T = 2{,}8978 \\cdot 10^{-3} \\quad\\Leftrightarrow\\quad \\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{T} $$
+
+$$ \\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{307} = 9{,}439 \\cdot 10^{-6}\\ \\mathrm{m} \\approx 9{,}4\\ \\mathrm{\\mu m} $$
+
+Våglängden ligger långt inne i det infraröda området. Därför syns människor inte i mörker, men väl i en värmekamera.
+
+**Svar:** $9{,}4\\ \\mathrm{\\mu m}$`,
+        },
+        {
+            level: 1,
+            question: `Två lika stora metallplåtar har samma temperatur, $80\\ \\mathrm{^\\circ C}$, och hänger i ett kallt rum. Plåt 1 är matt svartmålad och plåt 2 är blankpolerad. Vilket påstående stämmer?`,
+            choices: [
+                'Plåt 2 svalnar fortast, eftersom blank metall släpper ifrån sig värme snabbt',
+                'Båda svalnar lika fort, eftersom de har samma temperatur',
+                'Plåt 1 svalnar fortast, eftersom en matt svart yta har stor strålningsförmåga',
+                'Plåt 1 svalnar fortast, eftersom en svart yta absorberar mindre strålning',
+            ],
+            correct: 2,
+            solution: `En yta med stor absorptionsförmåga har också stor strålningsförmåga. En matt svart yta både tar upp och sänder ut mycket strålning, medan en blank yta reflekterar det mesta och sänder ut lite.
+
+Vid samma temperatur sänder den svarta plåten därför ut mer strålning per sekund än den blanka, och den förlorar energi snabbare. Påståendet att en svart yta absorberar mindre strålning är fel: den absorberar mer, inte mindre.
+
+**Svar:** Plåt 1 svalnar fortast, eftersom en matt svart yta har stor strålningsförmåga.`,
+        },
+        {
+            level: 1,
+            question: `En glödhet spisplatta har emittansen $M = 20\\ \\mathrm{kW/m^2}$. Anta att plattan strålar som en svart kropp. Vilken temperatur har plattans yta? Ange svaret i kelvin.`,
+            answer: { value: 770, unit: 'K' },
+            solution: `Vi löser ut temperaturen ur Stefan–Boltzmanns lag:
+
+$$ M = \\sigma \\cdot T^{4} \\quad\\Leftrightarrow\\quad T = \\sqrt[4]{\\frac{M}{\\sigma}} $$
+
+$$
+\\left[ \\begin{array}{l}
+M = 20\\ \\mathrm{kW/m^2} = 2{,}0 \\cdot 10^{4}\\ \\mathrm{W/m^2} \\\\
+\\sigma = 5{,}67 \\cdot 10^{-8}\\ \\mathrm{W/(m^2 \\cdot K^4)}
+\\end{array} \\right]
+$$
+
+$$ T = \\sqrt[4]{\\frac{2{,}0 \\cdot 10^{4}}{5{,}67 \\cdot 10^{-8}}} = 770{,}7\\ \\mathrm{K} \\approx 770\\ \\mathrm{K} $$
+
+Det motsvarar knappt $500\\ \\mathrm{^\\circ C}$, vilket är rimligt för en platta som börjar glöda svagt rött.
+
+**Svar:** $770\\ \\mathrm{K}$`,
+        },
+        {
+            level: 1,
+            question: `En metallbit hettas upp i en ugn. Med en spektrometer mäts hur emittansen fördelar sig på olika våglängder, och resultatet visas i diagrammet. Anta att metallbiten strålar som en svart kropp. Läs av diagrammet och bestäm metallbitens temperatur. Ange svaret i kelvin.
+
+<svg viewBox="0 0 540 330" width="664" height="406" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Diagram över den relativa spektrala emittansen från en glödande metallbit som funktion av våglängden mellan 0 och 5 mikrometer. Kurvan stiger brant från noll, når en topp och avtar sedan långsamt."><line x1="58" y1="34" x2="58" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="103.6" y1="34" x2="103.6" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="149.2" y1="34" x2="149.2" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="194.8" y1="34" x2="194.8" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="240.4" y1="34" x2="240.4" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="286" y1="34" x2="286" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="331.6" y1="34" x2="331.6" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="377.2" y1="34" x2="377.2" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="422.8" y1="34" x2="422.8" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="468.4" y1="34" x2="468.4" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="514" y1="34" x2="514" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="278" x2="514" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="237.3" x2="514" y2="237.3" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="196.7" x2="514" y2="196.7" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="156" x2="514" y2="156" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="115.3" x2="514" y2="115.3" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="74.7" x2="514" y2="74.7" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="34" x2="514" y2="34" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><polyline points="60.3,278 61,278 61.8,278 62.6,278 63.3,278 64.1,278 64.8,278 65.6,278 66.4,278 67.1,278 67.9,278 68.6,278 69.4,278 70.2,278 70.9,278 71.7,278 72.4,278 73.2,278 74,278 74.7,278 75.5,278 76.2,278 77,278 77.8,278 78.5,278 79.3,278 80,278 80.8,278 81.6,278 82.3,278 83.1,278 83.8,278 84.6,278 85.4,278 86.1,278 86.9,278 87.6,278 88.4,278 89.2,278 89.9,278 90.7,278 91.4,277.9 92.2,277.9 93,277.9 93.7,277.9 94.5,277.8 95.2,277.8 96,277.7 96.8,277.6 97.5,277.5 98.3,277.4 99,277.2 99.8,277 100.6,276.8 101.3,276.6 102.1,276.3 102.8,276 103.6,275.6 104.4,275.2 105.1,274.7 105.9,274.2 106.6,273.6 107.4,273 108.2,272.3 108.9,271.5 109.7,270.6 110.4,269.7 111.2,268.7 112,267.7 112.7,266.5 113.5,265.3 114.2,264 115,262.6 115.8,261.1 116.5,259.6 117.3,258 118,256.3 118.8,254.5 119.6,252.7 120.3,250.7 121.1,248.8 121.8,246.7 122.6,244.5 123.4,242.3 124.1,240.1 124.9,237.7 125.6,235.4 126.4,232.9 127.2,230.4 127.9,227.9 128.7,225.3 129.4,222.7 130.2,220 131,217.3 131.7,214.5 132.5,211.8 133.2,209 134,206.1 134.8,203.3 135.5,200.4 136.3,197.6 137,194.7 137.8,191.8 138.6,188.9 139.3,186 140.1,183.2 140.8,180.3 141.6,177.4 142.4,174.6 143.1,171.7 143.9,168.9 144.6,166.1 145.4,163.3 146.2,160.6 146.9,157.9 147.7,155.2 148.4,152.5 149.2,149.9 150,147.3 150.7,144.7 151.5,142.2 152.2,139.7 153,137.2 153.8,134.8 154.5,132.5 155.3,130.1 156,127.9 156.8,125.6 157.6,123.4 158.3,121.3 159.1,119.2 159.8,117.2 160.6,115.2 161.4,113.3 162.1,111.4 162.9,109.5 163.6,107.7 164.4,106 165.2,104.3 165.9,102.7 166.7,101.1 167.4,99.6 168.2,98.1 169,96.6 169.7,95.2 170.5,93.9 171.2,92.6 172,91.4 172.8,90.2 173.5,89.1 174.3,88 175,86.9 175.8,85.9 176.6,85 177.3,84.1 178.1,83.2 178.8,82.4 179.6,81.7 180.4,80.9 181.1,80.3 181.9,79.6 182.6,79 183.4,78.5 184.2,78 184.9,77.5 185.7,77 186.4,76.7 187.2,76.3 188,76 188.7,75.7 189.5,75.4 190.2,75.2 191,75.1 191.8,74.9 192.5,74.8 193.3,74.7 194,74.7 194.8,74.7 195.6,74.7 196.3,74.7 197.1,74.8 197.8,74.9 198.6,75 199.4,75.2 200.1,75.4 200.9,75.6 201.6,75.8 202.4,76.1 203.2,76.3 203.9,76.7 204.7,77 205.4,77.3 206.2,77.7 207,78.1 207.7,78.5 208.5,78.9 209.2,79.4 210,79.8 210.8,80.3 211.5,80.8 212.3,81.3 213,81.9 213.8,82.4 214.6,83 215.3,83.6 216.1,84.2 216.8,84.8 217.6,85.4 218.4,86 219.1,86.7 219.9,87.3 220.6,88 221.4,88.7 222.2,89.4 222.9,90.1 223.7,90.8 224.4,91.5 225.2,92.2 226,92.9 226.7,93.7 227.5,94.4 228.2,95.2 229,96 229.8,96.7 230.5,97.5 231.3,98.3 232,99.1 232.8,99.9 233.6,100.7 234.3,101.5 235.1,102.3 235.8,103.1 236.6,104 237.4,104.8 238.1,105.6 238.9,106.4 239.6,107.3 240.4,108.1 241.2,108.9 241.9,109.8 242.7,110.6 243.4,111.5 244.2,112.3 245,113.2 245.7,114 246.5,114.9 247.2,115.7 248,116.6 248.8,117.4 249.5,118.3 250.3,119.1 251,120 251.8,120.9 252.6,121.7 253.3,122.6 254.1,123.4 254.8,124.3 255.6,125.1 256.4,126 257.1,126.8 257.9,127.7 258.6,128.5 259.4,129.4 260.2,130.2 260.9,131.1 261.7,131.9 262.4,132.7 263.2,133.6 264,134.4 264.7,135.2 265.5,136.1 266.2,136.9 267,137.7 267.8,138.6 268.5,139.4 269.3,140.2 270,141 270.8,141.8 271.6,142.6 272.3,143.4 273.1,144.3 273.8,145.1 274.6,145.9 275.4,146.7 276.1,147.4 276.9,148.2 277.6,149 278.4,149.8 279.2,150.6 279.9,151.4 280.7,152.1 281.4,152.9 282.2,153.7 283,154.4 283.7,155.2 284.5,156 285.2,156.7 286,157.5 286.8,158.2 287.5,159 288.3,159.7 289,160.4 289.8,161.2 290.6,161.9 291.3,162.6 292.1,163.3 292.8,164 293.6,164.8 294.4,165.5 295.1,166.2 295.9,166.9 296.6,167.6 297.4,168.3 298.2,169 298.9,169.6 299.7,170.3 300.4,171 301.2,171.7 302,172.3 302.7,173 303.5,173.7 304.2,174.3 305,175 305.8,175.6 306.5,176.3 307.3,176.9 308,177.6 308.8,178.2 309.6,178.8 310.3,179.5 311.1,180.1 311.8,180.7 312.6,181.3 313.4,182 314.1,182.6 314.9,183.2 315.6,183.8 316.4,184.4 317.2,185 317.9,185.6 318.7,186.1 319.4,186.7 320.2,187.3 321,187.9 321.7,188.5 322.5,189 323.2,189.6 324,190.2 324.8,190.7 325.5,191.3 326.3,191.8 327,192.4 327.8,192.9 328.6,193.4 329.3,194 330.1,194.5 330.8,195 331.6,195.6 332.4,196.1 333.1,196.6 333.9,197.1 334.6,197.6 335.4,198.2 336.2,198.7 336.9,199.2 337.7,199.7 338.4,200.2 339.2,200.6 340,201.1 340.7,201.6 341.5,202.1 342.2,202.6 343,203.1 343.8,203.5 344.5,204 345.3,204.5 346,204.9 346.8,205.4 347.6,205.9 348.3,206.3 349.1,206.8 349.8,207.2 350.6,207.6 351.4,208.1 352.1,208.5 352.9,209 353.6,209.4 354.4,209.8 355.2,210.3 355.9,210.7 356.7,211.1 357.4,211.5 358.2,211.9 359,212.3 359.7,212.8 360.5,213.2 361.2,213.6 362,214 362.8,214.4 363.5,214.8 364.3,215.2 365,215.5 365.8,215.9 366.6,216.3 367.3,216.7 368.1,217.1 368.8,217.5 369.6,217.8 370.4,218.2 371.1,218.6 371.9,218.9 372.6,219.3 373.4,219.7 374.2,220 374.9,220.4 375.7,220.7 376.4,221.1 377.2,221.4 378,221.8 378.7,222.1 379.5,222.5 380.2,222.8 381,223.1 381.8,223.5 382.5,223.8 383.3,224.1 384,224.5 384.8,224.8 385.6,225.1 386.3,225.4 387.1,225.8 387.8,226.1 388.6,226.4 389.4,226.7 390.1,227 390.9,227.3 391.6,227.6 392.4,227.9 393.2,228.2 393.9,228.5 394.7,228.8 395.4,229.1 396.2,229.4 397,229.7 397.7,230 398.5,230.3 399.2,230.6 400,230.9 400.8,231.1 401.5,231.4 402.3,231.7 403,232 403.8,232.3 404.6,232.5 405.3,232.8 406.1,233.1 406.8,233.3 407.6,233.6 408.4,233.9 409.1,234.1 409.9,234.4 410.6,234.6 411.4,234.9 412.2,235.1 412.9,235.4 413.7,235.6 414.4,235.9 415.2,236.1 416,236.4 416.7,236.6 417.5,236.9 418.2,237.1 419,237.4 419.8,237.6 420.5,237.8 421.3,238.1 422,238.3 422.8,238.5 423.6,238.7 424.3,239 425.1,239.2 425.8,239.4 426.6,239.7 427.4,239.9 428.1,240.1 428.9,240.3 429.6,240.5 430.4,240.7 431.2,241 431.9,241.2 432.7,241.4 433.4,241.6 434.2,241.8 435,242 435.7,242.2 436.5,242.4 437.2,242.6 438,242.8 438.8,243 439.5,243.2 440.3,243.4 441,243.6 441.8,243.8 442.6,244 443.3,244.2 444.1,244.4 444.8,244.6 445.6,244.8 446.4,244.9 447.1,245.1 447.9,245.3 448.6,245.5 449.4,245.7 450.2,245.9 450.9,246 451.7,246.2 452.4,246.4 453.2,246.6 454,246.8 454.7,246.9 455.5,247.1 456.2,247.3 457,247.4 457.8,247.6 458.5,247.8 459.3,247.9 460,248.1 460.8,248.3 461.6,248.4 462.3,248.6 463.1,248.8 463.8,248.9 464.6,249.1 465.4,249.2 466.1,249.4 466.9,249.6 467.6,249.7 468.4,249.9 469.2,250 469.9,250.2 470.7,250.3 471.4,250.5 472.2,250.6 473,250.8 473.7,250.9 474.5,251.1 475.2,251.2 476,251.4 476.8,251.5 477.5,251.6 478.3,251.8 479,251.9 479.8,252.1 480.6,252.2 481.3,252.3 482.1,252.5 482.8,252.6 483.6,252.8 484.4,252.9 485.1,253 485.9,253.2 486.6,253.3 487.4,253.4 488.2,253.5 488.9,253.7 489.7,253.8 490.4,253.9 491.2,254.1 492,254.2 492.7,254.3 493.5,254.4 494.2,254.6 495,254.7 495.8,254.8 496.5,254.9 497.3,255.1 498,255.2 498.8,255.3 499.6,255.4 500.3,255.5 501.1,255.6 501.8,255.8 502.6,255.9 503.4,256 504.1,256.1 504.9,256.2 505.6,256.3 506.4,256.4 507.2,256.6 507.9,256.7 508.7,256.8 509.4,256.9 510.2,257 511,257.1 511.7,257.2 512.5,257.3 513.2,257.4 514,257.5" fill="none" stroke="#c8324a" stroke-width="2.4" stroke-linejoin="round"/><line x1="58" y1="278" x2="524" y2="278" stroke="#0f1620" stroke-width="1.8"/><polygon points="524,274 532,278 524,282" fill="#0f1620"/><line x1="58" y1="278" x2="58" y2="24" stroke="#0f1620" stroke-width="1.8"/><polygon points="54,24 58,16 62,24" fill="#0f1620"/><text x="58" y="296" text-anchor="middle" font-size="13" fill="#0f1620">0</text><text x="149.2" y="296" text-anchor="middle" font-size="13" fill="#0f1620">1</text><text x="240.4" y="296" text-anchor="middle" font-size="13" fill="#0f1620">2</text><text x="331.6" y="296" text-anchor="middle" font-size="13" fill="#0f1620">3</text><text x="422.8" y="296" text-anchor="middle" font-size="13" fill="#0f1620">4</text><text x="514" y="296" text-anchor="middle" font-size="13" fill="#0f1620">5</text><text x="51" y="282.5" text-anchor="end" font-size="13" fill="#0f1620">0</text><text x="51" y="241.8" text-anchor="end" font-size="13" fill="#0f1620">0,2</text><text x="51" y="201.2" text-anchor="end" font-size="13" fill="#0f1620">0,4</text><text x="51" y="160.5" text-anchor="end" font-size="13" fill="#0f1620">0,6</text><text x="51" y="119.8" text-anchor="end" font-size="13" fill="#0f1620">0,8</text><text x="51" y="79.2" text-anchor="end" font-size="13" fill="#0f1620">1</text><text x="51" y="38.5" text-anchor="end" font-size="13" fill="#0f1620">1,2</text><text x="286" y="320" text-anchor="middle" font-size="14" fill="#0f1620">Våglängd <tspan font-style="italic">λ</tspan> (µm)</text><text x="66" y="22" text-anchor="start" font-size="14" fill="#0f1620">Spektral emittans (relativ)</text></svg>`,
+            answer: { value: 1900, unit: 'K', tol: 0.05 },
+            solution: `Kurvan har sin topp vid våglängden $\\lambda_\\mathrm{max} = 1{,}5\\ \\mathrm{\\mu m} = 1{,}5 \\cdot 10^{-6}\\ \\mathrm{m}$.
+
+Vi löser ut temperaturen ur Wiens förskjutningslag:
+
+$$ \\lambda_\\mathrm{max} \\cdot T = 2{,}8978 \\cdot 10^{-3} \\quad\\Leftrightarrow\\quad T = \\frac{2{,}8978 \\cdot 10^{-3}}{\\lambda_\\mathrm{max}} $$
+
+$$ T = \\frac{2{,}8978 \\cdot 10^{-3}}{1{,}5 \\cdot 10^{-6}} = 1\\,931{,}9\\ \\mathrm{K} \\approx 1\\,900\\ \\mathrm{K} $$
+
+Avläsningen ger två värdesiffror, så vi svarar med två värdesiffror.
+
+**Svar:** Cirka $1\\,900\\ \\mathrm{K}$`,
+        },
+        {
+            level: 2,
+            question: `Ett grillgaller av järn värms från $500\\ \\mathrm{^\\circ C}$ till $700\\ \\mathrm{^\\circ C}$. Anta att gallret strålar som en svart kropp och att dess yta inte ändras.<br>a) Hur många gånger större effekt strålar gallret ut vid den högre temperaturen?<br>b) Vid vilken våglängd har gallret sin största emittans vid $700\\ \\mathrm{^\\circ C}$? Ange svaret i µm.`,
+            answer: { value: 2.5, unit: 'gånger' },
+            delsvar: [
+                { del: 'a', value: 2.5, unit: 'gånger' },
+                { del: 'b', value: 3.0, unit: 'µm' },
+            ],
+            solution: `**a)** Den utstrålade effekten är $P = M \\cdot A = \\sigma \\cdot T^{4} \\cdot A$. Arean och $\\sigma$ är desamma, så kvoten mellan effekterna blir kvoten mellan temperaturerna upphöjd till fyra. Temperaturerna måste anges i kelvin:
+
+$$
+\\left[ \\begin{array}{l}
+T_1 = 500 + 273 = 773\\ \\mathrm{K} \\\\
+T_2 = 700 + 273 = 973\\ \\mathrm{K}
+\\end{array} \\right]
+$$
+
+$$ \\frac{P_2}{P_1} = \\frac{\\sigma \\cdot T_2^{4} \\cdot A}{\\sigma \\cdot T_1^{4} \\cdot A} = \\left( \\frac{T_2}{T_1} \\right)^{4} = \\left( \\frac{973}{773} \\right)^{4} = 2{,}510 \\approx 2{,}5 $$
+
+Räknar man i stället med grader Celsius får man $\\left( \\dfrac{700}{500} \\right)^{4} \\approx 3{,}8$, vilket är fel: Stefan–Boltzmanns lag gäller bara med absolut temperatur.
+
+**Svar:** Ungefär $2{,}5$ gånger större effekt
+
+**b)** Wiens förskjutningslag med $T_2 = 973\\ \\mathrm{K}$:
+
+$$ \\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{T_2} = \\frac{2{,}8978 \\cdot 10^{-3}}{973} = 2{,}978 \\cdot 10^{-6}\\ \\mathrm{m} \\approx 3{,}0\\ \\mathrm{\\mu m} $$
+
+Toppen ligger i det infraröda området, så det mesta av strålningen från gallret känns som värme. Bara den korta svansen av kurvan når in i det synliga, där gallret glöder mörkrött.
+
+**Svar:** $3{,}0\\ \\mathrm{\\mu m}$`,
+        },
+        {
+            level: 2,
+            question: `Ett elektriskt värmeelement har formen av en kub med sidan $10\\ \\mathrm{cm}$. Kubens alla sex sidor är matt svarta och kan ses som en svart kropp. Elementet ska stråla ut effekten $500\\ \\mathrm{W}$. Vilken yttemperatur måste kuben hålla? Ange svaret i kelvin.`,
+            answer: { value: 620, unit: 'K' },
+            solution: `Kuben strålar från alla sex sidor, så den strålande arean är
+
+$$ A = 6 \\cdot (0{,}10)^{2} = 0{,}060\\ \\mathrm{m^2} $$
+
+Emittansen är utstrålad effekt per area:
+
+$$ M = \\frac{P}{A} = \\frac{500}{0{,}060} = 8\\,333{,}3\\ \\mathrm{W/m^2} $$
+
+Temperaturen ur Stefan–Boltzmanns lag:
+
+$$ M = \\sigma \\cdot T^{4} \\quad\\Leftrightarrow\\quad T = \\sqrt[4]{\\frac{M}{\\sigma}} = \\sqrt[4]{\\frac{8\\,333{,}3}{5{,}67 \\cdot 10^{-8}}} = 619{,}2\\ \\mathrm{K} \\approx 620\\ \\mathrm{K} $$
+
+Det är omkring $350\\ \\mathrm{^\\circ C}$. Ett så litet element måste alltså vara mycket varmt för att stråla ut $500\\ \\mathrm{W}$, och därför byggs vanliga element stora och svala.
+
+**Svar:** Cirka $620\\ \\mathrm{K}$`,
+        },
+        {
+            level: 2,
+            question: `En stjärna har radien $1{,}7 \\cdot 10^{9}\\ \\mathrm{m}$ och strålar ut den totala effekten $9{,}5 \\cdot 10^{27}\\ \\mathrm{W}$. Behandla stjärnan som en svart kropp. Vid vilken våglängd har stjärnan sin största emittans? Ligger den våglängden i det synliga området? Ange våglängden i nm.`,
+            answer: { value: 350, unit: 'nm', tol: 0.03 },
+            solution: `**Steg 1: stjärnans yta.** Stjärnan är ett klot:
+
+$$ A = 4\\pi R^{2} = 4\\pi \\cdot (1{,}7 \\cdot 10^{9})^{2} = 3{,}632 \\cdot 10^{19}\\ \\mathrm{m^2} $$
+
+**Steg 2: emittansen.**
+
+$$ M = \\frac{P}{A} = \\frac{9{,}5 \\cdot 10^{27}}{3{,}632 \\cdot 10^{19}} = 2{,}616 \\cdot 10^{8}\\ \\mathrm{W/m^2} $$
+
+**Steg 3: temperaturen ur Stefan–Boltzmanns lag.**
+
+$$ T = \\sqrt[4]{\\frac{M}{\\sigma}} = \\sqrt[4]{\\frac{2{,}616 \\cdot 10^{8}}{5{,}67 \\cdot 10^{-8}}} = 8\\,242\\ \\mathrm{K} $$
+
+**Steg 4: toppvåglängden ur Wiens förskjutningslag.**
+
+$$ \\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{T} = \\frac{2{,}8978 \\cdot 10^{-3}}{8\\,242} = 3{,}516 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 350\\ \\mathrm{nm} $$
+
+Det synliga området sträcker sig ungefär från $380\\ \\mathrm{nm}$ till $750\\ \\mathrm{nm}$, så toppen ligger i det ultravioletta. Stjärnan är betydligt varmare än solen och ser blåvit ut.
+
+**Svar:** Cirka $350\\ \\mathrm{nm}$, vilket är ultraviolett strålning och alltså inte synligt ljus.`,
+        },
+        {
+            level: 2,
+            question: `Den absoluta temperaturen hos en svart kropp ökar med $10\\ \\%$. Med hur många procent ökar kroppens emittans?`,
+            choices: [
+                '$21\\ \\%$',
+                '$46\\ \\%$',
+                '$10\\ \\%$',
+                '$40\\ \\%$',
+            ],
+            correct: 1,
+            solution: `Enligt Stefan–Boltzmanns lag är $M = \\sigma \\cdot T^{4}$. Den nya temperaturen är $1{,}10 \\cdot T$, så kvoten mellan den nya och den gamla emittansen blir
+
+$$ \\frac{M_2}{M_1} = \\frac{\\sigma \\cdot (1{,}10 \\cdot T)^{4}}{\\sigma \\cdot T^{4}} = 1{,}10^{4} = 1{,}4641 $$
+
+Emittansen blir $1{,}46$ gånger så stor, det vill säga den ökar med $46\\ \\%$. Alternativet $21\\ \\%$ får man om temperaturen bara kvadreras, och $40\\ \\%$ om man tar fyra gånger tio procent.
+
+**Svar:** $46\\ \\%$`,
+        },
+        {
+            level: 2,
+            question: `En person sitter naken i ett rum där väggarna har temperaturen $20\\ \\mathrm{^\\circ C}$. Huden har temperaturen $33\\ \\mathrm{^\\circ C}$ och kroppens yta är $1{,}8\\ \\mathrm{m^2}$. Anta att både huden och väggarna strålar som svarta kroppar i det infraröda området, och att all strålning från väggarna som når personen träffar hela kroppsytan.<br>a) Hur stor effekt strålar personen ut?<br>b) Hur stor effekt absorberar personen från väggarnas strålning?<br>c) Hur stor effekt förlorar personen netto genom strålning?<br>Ange svaren i W.`,
+            answer: { value: 140, unit: 'W', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 890, unit: 'W', tol: 0.02 },
+                { del: 'b', value: 750, unit: 'W', tol: 0.02 },
+                { del: 'c', value: 140, unit: 'W', tol: 0.03 },
+            ],
+            solution: `Temperaturerna i kelvin:
+
+$$
+\\left[ \\begin{array}{l}
+T_\\mathrm{hud} = 33 + 273 = 306\\ \\mathrm{K} \\\\
+T_\\mathrm{vägg} = 20 + 273 = 293\\ \\mathrm{K} \\\\
+A = 1{,}8\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+**a)** Den utstrålade effekten är emittansen gånger arean, $P = M \\cdot A = \\sigma \\cdot T^{4} \\cdot A$:
+
+$$ P_\\mathrm{ut} = 5{,}67 \\cdot 10^{-8} \\cdot 306^{4} \\cdot 1{,}8 = 894{,}8\\ \\mathrm{W} \\approx 890\\ \\mathrm{W} $$
+
+**Svar:** Cirka $890\\ \\mathrm{W}$
+
+**b)** En svart kropp absorberar all strålning som träffar den. Strålningen från väggarna som träffar personen svarar mot emittansen hos en svart kropp med väggarnas temperatur, så personen tar upp
+
+$$ P_\\mathrm{in} = 5{,}67 \\cdot 10^{-8} \\cdot 293^{4} \\cdot 1{,}8 = 752{,}2\\ \\mathrm{W} \\approx 750\\ \\mathrm{W} $$
+
+**Svar:** Cirka $750\\ \\mathrm{W}$
+
+**c)** Nettoförlusten är skillnaden mellan utstrålad och absorberad effekt. Vi använder de oavrundade värdena:
+
+$$ P_\\mathrm{netto} = P_\\mathrm{ut} - P_\\mathrm{in} = 894{,}8 - 752{,}2 = 142{,}6\\ \\mathrm{W} \\approx 140\\ \\mathrm{W} $$
+
+Rimlighet: kroppen omsätter i vila ungefär $100\\ \\mathrm{W}$, så en naken person i ett rum med $20\\ \\mathrm{^\\circ C}$ förlorar mer värme än kroppen producerar och börjar frysa. Det stämmer med erfarenheten.
+
+**Svar:** Cirka $140\\ \\mathrm{W}$`,
+        },
+        {
+            level: 3,
+            question: `En exoplanet kretsar kring en stjärna med yttemperaturen $4\\,600\\ \\mathrm{K}$ och radien $5{,}2 \\cdot 10^{8}\\ \\mathrm{m}$. Avståndet mellan stjärnan och planeten är $4{,}8 \\cdot 10^{10}\\ \\mathrm{m}$. Stjärnan strålar som en svart kropp. Gör en enkel modell där planeten absorberar all strålning som träffar den, har samma temperatur överallt och strålar som en svart kropp.<br>a) Bestäm planetens temperatur enligt modellen.<br>b) Planetens medeltemperatur har uppmätts till $290\\ \\mathrm{K}$. Anta att skillnaden mot modellen enbart beror på att planeten reflekterar en del av den infallande strålningen. Hur stor andel reflekteras? Ange svaret i procent.`,
+            answer: { value: 340, unit: 'K', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 340, unit: 'K', tol: 0.03 },
+                { del: 'b', value: 46, unit: '%', tol: 0.05 },
+            ],
+            solution: `<svg viewBox="0 0 560 238" width="664" height="282" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En stjarna med radien R till vanster och en liten planet med radien r till hoger pa avstandet d. Parallella stralar fran stjarnan traffar planetens skuggade tvarsnittsskiva med arean pi r i kvadrat, medan planeten stralar ut fran hela sin yta 4 pi r i kvadrat."><defs><radialGradient id="stj" cx="45%" cy="42%" r="60%"><stop offset="0" stop-color="#ffe2a6"/><stop offset="0.7" stop-color="#f2a53a"/><stop offset="1" stop-color="#d9832a"/></radialGradient><radialGradient id="pl" cx="35%" cy="38%" r="70%"><stop offset="0" stop-color="#9cc3dd"/><stop offset="1" stop-color="#2f6a94"/></radialGradient></defs><circle cx="80" cy="110" r="52" fill="url(#stj)" stroke="#b5651d" stroke-width="1.2"/><line x1="80" y1="110" x2="112.32371835007456" y2="69.26700069937087" stroke="#0f1620" stroke-width="1.4"/><circle cx="80" cy="110" r="2.4" fill="#0f1620"/><text x="84" y="90" font-size="15" font-style="italic" fill="#0f1620">R</text><line x1="190" y1="98" x2="424" y2="98" stroke="#d9832a" stroke-width="1.6"/><polygon points="424,94 432,98 424,102" fill="#d9832a"/><line x1="190" y1="110" x2="424" y2="110" stroke="#d9832a" stroke-width="1.6"/><polygon points="424,106 432,110 424,114" fill="#d9832a"/><line x1="190" y1="122" x2="424" y2="122" stroke="#d9832a" stroke-width="1.6"/><polygon points="424,118 432,122 424,126" fill="#d9832a"/><text x="300" y="82" text-anchor="middle" font-size="13" fill="#0f1620">infallande strålning</text><ellipse cx="446" cy="110" rx="4" ry="16" fill="rgba(217,131,42,0.35)" stroke="#b5651d" stroke-width="1" stroke-dasharray="3 2"/><circle cx="470" cy="110" r="16" fill="url(#pl)" stroke="#1f4d6e" stroke-width="1"/><line x1="480" y1="92.7" x2="487" y2="80.6" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="3 2.5"/><line x1="488.8" y1="103.2" x2="501.9" y2="98.4" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="3 2.5"/><line x1="488.8" y1="116.8" x2="501.9" y2="121.6" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="3 2.5"/><line x1="480" y1="127.3" x2="487" y2="139.4" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="3 2.5"/><line x1="466.5" y1="129.7" x2="464.1" y2="143.5" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="3 2.5"/><line x1="454.7" y1="122.9" x2="444" y2="131.9" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="3 2.5"/><line x1="454.7" y1="97.1" x2="444" y2="88.1" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="3 2.5"/><line x1="466.5" y1="90.3" x2="464.1" y2="76.5" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="3 2.5"/><text x="470" y="48" text-anchor="middle" font-size="13" fill="#c8324a">utstrålning från</text><text x="470" y="64" text-anchor="middle" font-size="13" fill="#c8324a">hela ytan 4π<tspan font-style="italic">r</tspan>²</text><text x="442" y="154" text-anchor="end" font-size="13" fill="#b5651d">tvärsnitt π<tspan font-style="italic">r</tspan>²</text><text x="492" y="115" font-size="15" font-style="italic" fill="#0f1620">r</text><line x1="80" y1="166" x2="80" y2="212" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="470" y1="156" x2="470" y2="212" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="88" y1="206" x2="462" y2="206" stroke="#0f1620" stroke-width="1.3"/><polygon points="88,202 80,206 88,210" fill="#0f1620"/><polygon points="462,202 470,206 462,210" fill="#0f1620"/><text x="275" y="199" text-anchor="middle" font-size="15" font-style="italic" fill="#0f1620">d</text></svg>
+
+Figuren visar situationen. Planetens radie kallas $r$; den visar sig inte behövas.
+
+**a)** Stjärnans utstrålade effekt är emittansen gånger hela dess yta:
+
+$$ P_\\mathrm{stjärna} = \\sigma \\cdot T_\\mathrm{s}^{4} \\cdot 4\\pi R^{2} \\tag{1} $$
+
+På avståndet $d$ har effekten spridits ut över en sfär med arean $4\\pi d^{2}$. Intensiteten där är, med (1) insatt,
+
+$$ I = \\frac{P_\\mathrm{stjärna}}{4\\pi d^{2}} = \\frac{\\sigma \\cdot T_\\mathrm{s}^{4} \\cdot R^{2}}{d^{2}} \\tag{2} $$
+
+Strålningen kommer från ett håll, så planeten fångar upp den med sitt tvärsnitt $\\pi r^{2}$. Men planeten strålar ut från hela sin yta $4\\pi r^{2}$. I jämvikt är absorberad effekt lika med utstrålad effekt. Intensiteten (2), $I = \\dfrac{\\sigma \\cdot T_\\mathrm{s}^{4} \\cdot R^{2}}{d^{2}}$, insatt ger
+
+$$ \\frac{\\sigma \\cdot T_\\mathrm{s}^{4} \\cdot R^{2}}{d^{2}} \\cdot \\pi r^{2} = \\sigma \\cdot T_\\mathrm{p}^{4} \\cdot 4\\pi r^{2} $$
+
+Både $\\sigma$, $\\pi$ och $r^{2}$ kan förkortas bort:
+
+$$ T_\\mathrm{p}^{4} = \\frac{T_\\mathrm{s}^{4} \\cdot R^{2}}{4 d^{2}} \\quad\\Leftrightarrow\\quad T_\\mathrm{p} = T_\\mathrm{s} \\cdot \\sqrt{\\frac{R}{2d}} $$
+
+$$
+\\left[ \\begin{array}{l}
+T_\\mathrm{s} = 4\\,600\\ \\mathrm{K} \\\\
+R = 5{,}2 \\cdot 10^{8}\\ \\mathrm{m} \\\\
+d = 4{,}8 \\cdot 10^{10}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ T_\\mathrm{p} = 4\\,600 \\cdot \\sqrt{\\frac{5{,}2 \\cdot 10^{8}}{2 \\cdot 4{,}8 \\cdot 10^{10}}} = 4\\,600 \\cdot 0{,}073598 = 338{,}55\\ \\mathrm{K} \\approx 340\\ \\mathrm{K} $$
+
+Rimlighet: samma modell ger för jorden omkring $280\\ \\mathrm{K}$, och den här planeten ligger relativt sett närmare sin stjärna, så en något högre temperatur är rimlig.
+
+**Svar:** Cirka $340\\ \\mathrm{K}$
+
+**b)** Om andelen $a$ reflekteras absorberas bara andelen $1 - a$. Vänsterledet i jämviktsekvationen multipliceras då med $1 - a$, och samma förkortning ger
+
+$$ T_\\mathrm{uppmätt}^{4} = (1 - a) \\cdot T_\\mathrm{p}^{4} \\quad\\Leftrightarrow\\quad 1 - a = \\left( \\frac{T_\\mathrm{uppmätt}}{T_\\mathrm{p}} \\right)^{4} $$
+
+$$ 1 - a = \\left( \\frac{290}{338{,}55} \\right)^{4} = 0{,}5384 $$
+
+$$ a = 1 - 0{,}5384 = 0{,}4616 \\approx 46\\ \\% $$
+
+Modellen bortser också från en eventuell atmosfär. En växthuseffekt höjer temperaturen, så om planeten har en atmosfär måste den reflektera ännu mer än $46\\ \\%$ för att temperaturen ska bli $290\\ \\mathrm{K}$.
+
+**Svar:** Cirka $46\\ \\%$ av strålningen reflekteras.`,
+        },
+        {
+            level: 3,
+            question: `Två stjärnor, X och Y, kan ses som svarta kroppar. Stjärnan X har sin största emittans vid $290\\ \\mathrm{nm}$ och stjärnan Y vid $870\\ \\mathrm{nm}$. Mätningar visar att X strålar ut $4{,}0$ gånger så stor total effekt som Y. Hur många gånger större radie har Y än X?`,
+            answer: { value: 4.5, unit: 'gånger', tol: 0.03 },
+            solution: `Ingen av stjärnornas temperatur, radie eller effekt är given, så vi arbetar med kvoter där de okända storheterna och konstanterna kan förkortas bort.
+
+**Temperaturkvoten.** Wiens förskjutningslag säger att $\\lambda_\\mathrm{max} \\cdot T$ är samma konstant för båda stjärnorna:
+
+$$ \\lambda_\\mathrm{X} \\cdot T_\\mathrm{X} = \\lambda_\\mathrm{Y} \\cdot T_\\mathrm{Y} \\quad\\Leftrightarrow\\quad \\frac{T_\\mathrm{X}}{T_\\mathrm{Y}} = \\frac{\\lambda_\\mathrm{Y}}{\\lambda_\\mathrm{X}} = \\frac{870}{290} = 3{,}0 \\tag{1} $$
+
+**Effektkvoten.** En stjärnas totala effekt är emittansen gånger ytan, och emittansen ges av Stefan–Boltzmanns lag:
+
+$$ P = M \\cdot A = \\sigma \\cdot T^{4} \\cdot 4\\pi R^{2} $$
+
+Kvoten mellan stjärnornas effekter är given:
+
+$$ \\frac{P_\\mathrm{X}}{P_\\mathrm{Y}} = \\frac{\\sigma \\cdot T_\\mathrm{X}^{4} \\cdot 4\\pi R_\\mathrm{X}^{2}}{\\sigma \\cdot T_\\mathrm{Y}^{4} \\cdot 4\\pi R_\\mathrm{Y}^{2}} = \\left( \\frac{T_\\mathrm{X}}{T_\\mathrm{Y}} \\right)^{4} \\cdot \\left( \\frac{R_\\mathrm{X}}{R_\\mathrm{Y}} \\right)^{2} = 4{,}0 $$
+
+Vi löser ut radiekvoten. Eftersom frågan gäller hur mycket större Y är, vänder vi på kvoten:
+
+$$ \\left( \\frac{R_\\mathrm{Y}}{R_\\mathrm{X}} \\right)^{2} = \\frac{1}{4{,}0} \\cdot \\left( \\frac{T_\\mathrm{X}}{T_\\mathrm{Y}} \\right)^{4} \\quad\\Leftrightarrow\\quad \\frac{R_\\mathrm{Y}}{R_\\mathrm{X}} = \\sqrt{\\frac{1}{4{,}0} \\cdot \\left( \\frac{T_\\mathrm{X}}{T_\\mathrm{Y}} \\right)^{4}} $$
+
+Temperaturkvoten (1), $\\dfrac{T_\\mathrm{X}}{T_\\mathrm{Y}} = 3{,}0$, insatt ger
+
+$$ \\frac{R_\\mathrm{Y}}{R_\\mathrm{X}} = \\sqrt{\\frac{3{,}0^{4}}{4{,}0}} = \\sqrt{\\frac{81}{4{,}0}} = 4{,}5 $$
+
+Rimlighet: varje kvadratmeter av X strålar $3{,}0^{4} = 81$ gånger mer än en kvadratmeter av Y. Ändå strålar Y totalt en fjärdedel så mycket som X, så Y måste ha $\\dfrac{81}{4{,}0} \\approx 20$ gånger större yta, och ytan växer med radien i kvadrat: $4{,}5^{2} \\approx 20$. Den kallare stjärnan är alltså mycket större.
+
+**Svar:** Y har $4{,}5$ gånger större radie än X.`,
+        },
+        {
+            level: 3,
+            question: `En liten rymdsond har formen av ett klot med radien $5{,}0\\ \\mathrm{cm}$ och befinner sig på samma avstånd från solen som jorden, där solstrålningens intensitet är $1\\,361\\ \\mathrm{W/m^2}$. Elektroniken inne i klotet utvecklar hela tiden effekten $3{,}0\\ \\mathrm{W}$. Klotet leder värme så bra att hela ytan har samma temperatur, och det tar inte emot någon annan strålning än solens.<br>a) Hela ytan är matt svart och kan ses som en svart kropp. Vilken temperatur får ytan när temperaturen har slutat ändras? Ange svaret i kelvin.<br>b) Elektroniken tål inte temperaturer över $40\\ \\mathrm{^\\circ C}$. Konstruktörerna vill täcka en del av klotet med blank folie, som reflekterar all strålning och inte strålar ut något själv. Den svarta färgen och folien läggs i smala ränder, så att andelen svart yta är densamma över hela klotet, även på den sida som vetter mot solen. Hur stor andel av ytan måste minst vara svart? Ange svaret i procent.`,
+            answer: { value: 296, unit: 'K', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 296, unit: 'K', tol: 0.02 },
+                { del: 'b', value: 47, unit: '%', tol: 0.04 },
+            ],
+            solution: `Klotet tar emot effekt på två sätt: solstrålning och elektronikens effekt $P_\\mathrm{el}$. När temperaturen har slutat ändras är den tillförda effekten lika med den utstrålade.
+
+Solstrålningen kommer från ett håll, så klotet fångar upp den med sitt tvärsnitt, en cirkelskiva med arean $\\pi r^{2}$. Men klotet strålar ut från hela sin yta $4\\pi r^{2}$:
+
+$$
+\\left[ \\begin{array}{l}
+I = 1\\,361\\ \\mathrm{W/m^2} \\\\
+P_\\mathrm{el} = 3{,}0\\ \\mathrm{W} \\\\
+\\pi r^{2} = \\pi \\cdot 0{,}050^{2} = 0{,}0078540\\ \\mathrm{m^2} \\\\
+4\\pi r^{2} = 0{,}031416\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+**a)** Hela ytan är svart, så all solstrålning som träffar tvärsnittet absorberas, och hela ytan strålar enligt Stefan–Boltzmanns lag:
+
+$$ I \\cdot \\pi r^{2} + P_\\mathrm{el} = \\sigma \\cdot T^{4} \\cdot 4\\pi r^{2} \\quad\\Leftrightarrow\\quad T = \\sqrt[4]{\\frac{I \\cdot \\pi r^{2} + P_\\mathrm{el}}{\\sigma \\cdot 4\\pi r^{2}}} $$
+
+$$ T = \\sqrt[4]{\\frac{1\\,361 \\cdot 0{,}0078540 + 3{,}0}{5{,}67 \\cdot 10^{-8} \\cdot 0{,}031416}} = \\sqrt[4]{\\frac{10{,}689 + 3{,}0}{1{,}7813 \\cdot 10^{-9}}} = 296{,}08\\ \\mathrm{K} \\approx 296\\ \\mathrm{K} $$
+
+Det är omkring $23\\ \\mathrm{^\\circ C}$. Utan elektroniken hade klotet fått omkring $278\\ \\mathrm{K}$, så de tre wattens tillskott är märkbart men inte avgörande.
+
+**Svar:** Cirka $296\\ \\mathrm{K}$
+
+**b)** Låt andelen svart yta vara $f$. Folien reflekterar all strålning, så bara andelen $f$ av den infallande solstrålningen absorberas. Folien strålar inte heller ut något, så bara den svarta ytan $f \\cdot 4\\pi r^{2}$ strålar. Effekten från elektroniken är däremot densamma. Jämvikten blir
+
+$$ f \\cdot I \\cdot \\pi r^{2} + P_\\mathrm{el} = \\sigma \\cdot T^{4} \\cdot f \\cdot 4\\pi r^{2} \\tag{1} $$
+
+Folien minskar alltså både det klotet tar emot från solen och det klotet strålar ut, med samma faktor. Om elektroniken inte fanns skulle $f$ förkortas bort och temperaturen bli densamma oavsett folie. Det är elektronikens effekt, som inte minskar, som gör att temperaturen stiger när mindre yta är svart. Den högsta tillåtna temperaturen ger därför den minsta tillåtna andelen. Vi löser ut $f$ ur (1):
+
+$$ f \\cdot \\left( \\sigma \\cdot T^{4} \\cdot 4\\pi r^{2} - I \\cdot \\pi r^{2} \\right) = P_\\mathrm{el} \\quad\\Leftrightarrow\\quad f = \\frac{P_\\mathrm{el}}{\\sigma \\cdot T^{4} \\cdot 4\\pi r^{2} - I \\cdot \\pi r^{2}} $$
+
+Med $T = 40 + 273 = 313\\ \\mathrm{K}$:
+
+$$ \\sigma \\cdot T^{4} \\cdot 4\\pi r^{2} = 5{,}67 \\cdot 10^{-8} \\cdot 313^{4} \\cdot 0{,}031416 = 17{,}097\\ \\mathrm{W} $$
+
+$$ f = \\frac{3{,}0}{17{,}097 - 10{,}689} = \\frac{3{,}0}{6{,}407} = 0{,}4682 \\approx 47\\ \\% $$
+
+Kontroll: med $f = 0{,}4682$ insatt i (1) ger $T = \\sqrt[4]{\\dfrac{0{,}4682 \\cdot 10{,}689 + 3{,}0}{5{,}67 \\cdot 10^{-8} \\cdot 0{,}4682 \\cdot 0{,}031416}} = 313\\ \\mathrm{K}$, som det ska.
+
+**Svar:** Minst cirka $47\\ \\%$ av ytan måste vara svart.`,
+        },
+        {
+            level: 3,
+            question: `Stjärnan Betelgeuse i Orion har yttemperaturen omkring $3\\,600\\ \\mathrm{K}$ och ser rödaktig ut. Stjärnan Bellatrix i samma stjärnbild har yttemperaturen omkring $22\\,000\\ \\mathrm{K}$ och ser blåvit ut. Båda kan ses som svarta kroppar.<br>a) Beräkna toppvåglängden för var och en av stjärnorna och ange i vilket område av spektrumet den ligger. Ange våglängderna i nm.<br>b) Ingen av topparna ligger i det synliga området. Förklara ändå varför den ena stjärnan ser rödaktig ut och den andra blåvit.`,
+            answer: { value: 805, unit: 'nm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 805, unit: 'nm', tol: 0.03, etikett: 'Betelgeuse' },
+                { del: 'a', value: 132, unit: 'nm', tol: 0.05, etikett: 'Bellatrix' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Wiens förskjutningslag ger toppvåglängden:
+
+$$ \\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{T} $$
+
+För Betelgeuse:
+
+$$ \\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{3\\,600} = 8{,}049 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 805\\ \\mathrm{nm} $$
+
+För Bellatrix:
+
+$$ \\lambda_\\mathrm{max} = \\frac{2{,}8978 \\cdot 10^{-3}}{22\\,000} = 1{,}317 \\cdot 10^{-7}\\ \\mathrm{m} \\approx 132\\ \\mathrm{nm} $$
+
+Det synliga området sträcker sig ungefär från $380\\ \\mathrm{nm}$ till $750\\ \\mathrm{nm}$. Betelgeuses topp ligger i det infraröda och Bellatrix topp i det ultravioletta.
+
+**Svar:** Betelgeuse cirka $805\\ \\mathrm{nm}$ (infrarött), Bellatrix cirka $132\\ \\mathrm{nm}$ (ultraviolett)
+
+**b)** En svart kropp strålar inte bara vid toppvåglängden, utan sänder ut ett brett, sammanhängande spektrum. Figuren visar de två spektralkurvorna, var och en med sin topp satt till 1, tillsammans med det synliga området.
+
+<svg viewBox="0 0 540 330" width="664" height="406" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Relativa spektralkurvor for tva svarta kroppar, 3600 K och 22000 K, mellan 0 och 2 mikrometer, med det synliga omradet markerat som ett fargband. Kurvan for 3600 K har sin topp strax over 0,8 mikrometer och stiger genom hela det synliga omradet. Kurvan for 22000 K har sin topp i ultraviolett och sjunker genom det synliga omradet."><rect x="144.6" y="34" width="12.5" height="244" fill="#7a3f9d" opacity="0.22"/><rect x="157.2" y="34" width="10.3" height="244" fill="#4a4a9c" opacity="0.22"/><rect x="167.4" y="34" width="4.6" height="244" fill="#2e7fc2" opacity="0.22"/><rect x="172" y="34" width="4.6" height="244" fill="#2aa0a8" opacity="0.22"/><rect x="176.6" y="34" width="10.3" height="244" fill="#3f9d3f" opacity="0.22"/><rect x="186.8" y="34" width="5.7" height="244" fill="#f2c12e" opacity="0.22"/><rect x="192.5" y="34" width="8" height="244" fill="#e8792c" opacity="0.22"/><rect x="200.5" y="34" width="28.5" height="244" fill="#e03e2d" opacity="0.22"/><text x="186.8" y="49" text-anchor="middle" font-size="12" fill="#0f1620">Synligt ljus</text><line x1="58" y1="34" x2="58" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="103.6" y1="34" x2="103.6" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="149.2" y1="34" x2="149.2" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="194.8" y1="34" x2="194.8" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="240.4" y1="34" x2="240.4" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="286" y1="34" x2="286" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="331.6" y1="34" x2="331.6" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="377.2" y1="34" x2="377.2" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="422.8" y1="34" x2="422.8" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="468.4" y1="34" x2="468.4" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="514" y1="34" x2="514" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="278" x2="514" y2="278" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="237.3" x2="514" y2="237.3" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="196.7" x2="514" y2="196.7" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="156" x2="514" y2="156" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="115.3" x2="514" y2="115.3" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="74.7" x2="514" y2="74.7" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="58" y1="34" x2="514" y2="34" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><polyline points="63.3,278.0 64.1,278.0 64.8,278.0 65.6,278.0 66.3,278.0 67.1,278.0 67.9,278.0 68.6,278.0 69.4,278.0 70.1,278.0 70.9,278.0 71.7,278.0 72.4,278.0 73.2,278.0 73.9,278.0 74.7,278.0 75.5,278.0 76.2,278.0 77.0,278.0 77.7,278.0 78.5,278.0 79.3,278.0 80.0,278.0 80.8,278.0 81.5,278.0 82.3,278.0 83.1,278.0 83.8,278.0 84.6,278.0 85.3,278.0 86.1,278.0 86.9,278.0 87.6,278.0 88.4,278.0 89.1,278.0 89.9,278.0 90.7,278.0 91.4,278.0 92.2,278.0 92.9,278.0 93.7,278.0 94.5,278.0 95.2,278.0 96.0,278.0 96.7,278.0 97.5,278.0 98.3,278.0 99.0,278.0 99.8,278.0 100.5,278.0 101.3,278.0 102.1,278.0 102.8,278.0 103.6,277.9 104.3,277.9 105.1,277.9 105.9,277.9 106.6,277.8 107.4,277.8 108.1,277.8 108.9,277.7 109.7,277.6 110.4,277.6 111.2,277.5 111.9,277.4 112.7,277.3 113.5,277.2 114.2,277.0 115.0,276.9 115.7,276.7 116.5,276.5 117.3,276.3 118.0,276.0 118.8,275.8 119.5,275.5 120.3,275.1 121.1,274.8 121.8,274.4 122.6,274.0 123.3,273.6 124.1,273.1 124.9,272.6 125.6,272.0 126.4,271.4 127.1,270.8 127.9,270.1 128.7,269.4 129.4,268.7 130.2,267.9 130.9,267.0 131.7,266.1 132.5,265.2 133.2,264.3 134.0,263.3 134.7,262.2 135.5,261.1 136.3,260.0 137.0,258.8 137.8,257.5 138.5,256.3 139.3,255.0 140.1,253.6 140.8,252.2 141.6,250.8 142.3,249.3 143.1,247.8 143.9,246.2 144.6,244.6 145.4,243.0 146.1,241.3 146.9,239.6 147.7,237.9 148.4,236.1 149.2,234.3 149.9,232.4 150.7,230.6 151.5,228.7 152.2,226.8 153.0,224.8 153.7,222.9 154.5,220.9 155.3,218.9 156.0,216.8 156.8,214.8 157.5,212.7 158.3,210.7 159.1,208.6 159.8,206.5 160.6,204.3 161.3,202.2 162.1,200.1 162.9,198.0 163.6,195.8 164.4,193.7 165.1,191.5 165.9,189.4 166.7,187.2 167.4,185.1 168.2,182.9 168.9,180.8 169.7,178.6 170.5,176.5 171.2,174.4 172.0,172.3 172.7,170.2 173.5,168.1 174.3,166.0 175.0,163.9 175.8,161.8 176.5,159.8 177.3,157.8 178.1,155.8 178.8,153.8 179.6,151.8 180.3,149.8 181.1,147.9 181.9,146.0 182.6,144.1 183.4,142.2 184.1,140.3 184.9,138.5 185.7,136.7 186.4,134.9 187.2,133.1 187.9,131.4 188.7,129.7 189.5,128.0 190.2,126.3 191.0,124.6 191.7,123.0 192.5,121.4 193.3,119.9 194.0,118.3 194.8,116.8 195.5,115.4 196.3,113.9 197.1,112.5 197.8,111.1 198.6,109.7 199.3,108.4 200.1,107.1 200.9,105.8 201.6,104.5 202.4,103.3 203.1,102.1 203.9,100.9 204.7,99.8 205.4,98.6 206.2,97.6 206.9,96.5 207.7,95.5 208.5,94.5 209.2,93.5 210.0,92.5 210.7,91.6 211.5,90.7 212.3,89.9 213.0,89.0 213.8,88.2 214.5,87.4 215.3,86.6 216.1,85.9 216.8,85.2 217.6,84.5 218.3,83.9 219.1,83.2 219.9,82.6 220.6,82.0 221.4,81.5 222.1,80.9 222.9,80.4 223.7,79.9 224.4,79.5 225.2,79.0 225.9,78.6 226.7,78.2 227.5,77.9 228.2,77.5 229.0,77.2 229.7,76.9 230.5,76.6 231.3,76.3 232.0,76.1 232.8,75.9 233.5,75.7 234.3,75.5 235.1,75.3 235.8,75.2 236.6,75.1 237.3,75.0 238.1,74.9 238.9,74.8 239.6,74.8 240.4,74.7 241.1,74.7 241.9,74.7 242.7,74.7 243.4,74.8 244.2,74.8 244.9,74.9 245.7,75.0 246.5,75.0 247.2,75.2 248.0,75.3 248.7,75.4 249.5,75.6 250.3,75.8 251.0,75.9 251.8,76.1 252.5,76.3 253.3,76.6 254.1,76.8 254.8,77.0 255.6,77.3 256.3,77.6 257.1,77.9 257.9,78.1 258.6,78.4 259.4,78.8 260.1,79.1 260.9,79.4 261.7,79.8 262.4,80.1 263.2,80.5 263.9,80.9 264.7,81.3 265.5,81.7 266.2,82.1 267.0,82.5 267.7,82.9 268.5,83.3 269.3,83.7 270.0,84.2 270.8,84.6 271.5,85.1 272.3,85.6 273.1,86.0 273.8,86.5 274.6,87.0 275.3,87.5 276.1,88.0 276.9,88.5 277.6,89.0 278.4,89.5 279.1,90.0 279.9,90.6 280.7,91.1 281.4,91.6 282.2,92.2 282.9,92.7 283.7,93.3 284.5,93.8 285.2,94.4 286.0,95.0 286.7,95.5 287.5,96.1 288.3,96.7 289.0,97.3 289.8,97.9 290.5,98.4 291.3,99.0 292.1,99.6 292.8,100.2 293.6,100.8 294.3,101.4 295.1,102.0 295.9,102.6 296.6,103.2 297.4,103.9 298.1,104.5 298.9,105.1 299.7,105.7 300.4,106.3 301.2,106.9 301.9,107.6 302.7,108.2 303.5,108.8 304.2,109.4 305.0,110.1 305.7,110.7 306.5,111.3 307.3,112.0 308.0,112.6 308.8,113.2 309.5,113.9 310.3,114.5 311.1,115.1 311.8,115.8 312.6,116.4 313.3,117.0 314.1,117.7 314.9,118.3 315.6,118.9 316.4,119.6 317.1,120.2 317.9,120.9 318.7,121.5 319.4,122.1 320.2,122.8 320.9,123.4 321.7,124.0 322.5,124.7 323.2,125.3 324.0,125.9 324.7,126.6 325.5,127.2 326.3,127.8 327.0,128.5 327.8,129.1 328.5,129.7 329.3,130.4 330.1,131.0 330.8,131.6 331.6,132.2 332.3,132.9 333.1,133.5 333.9,134.1 334.6,134.7 335.4,135.4 336.1,136.0 336.9,136.6 337.7,137.2 338.4,137.8 339.2,138.5 339.9,139.1 340.7,139.7 341.5,140.3 342.2,140.9 343.0,141.5 343.7,142.1 344.5,142.7 345.3,143.3 346.0,143.9 346.8,144.5 347.5,145.1 348.3,145.7 349.1,146.3 349.8,146.9 350.6,147.5 351.3,148.1 352.1,148.7 352.9,149.3 353.6,149.8 354.4,150.4 355.1,151.0 355.9,151.6 356.7,152.2 357.4,152.7 358.2,153.3 358.9,153.9 359.7,154.4 360.5,155.0 361.2,155.6 362.0,156.1 362.7,156.7 363.5,157.3 364.3,157.8 365.0,158.4 365.8,158.9 366.5,159.5 367.3,160.0 368.1,160.6 368.8,161.1 369.6,161.7 370.3,162.2 371.1,162.7 371.9,163.3 372.6,163.8 373.4,164.3 374.1,164.9 374.9,165.4 375.7,165.9 376.4,166.5 377.2,167.0 377.9,167.5 378.7,168.0 379.5,168.5 380.2,169.0 381.0,169.6 381.7,170.1 382.5,170.6 383.3,171.1 384.0,171.6 384.8,172.1 385.5,172.6 386.3,173.1 387.1,173.6 387.8,174.1 388.6,174.6 389.3,175.0 390.1,175.5 390.9,176.0 391.6,176.5 392.4,177.0 393.1,177.5 393.9,177.9 394.7,178.4 395.4,178.9 396.2,179.3 396.9,179.8 397.7,180.3 398.5,180.7 399.2,181.2 400.0,181.7 400.7,182.1 401.5,182.6 402.3,183.0 403.0,183.5 403.8,183.9 404.5,184.4 405.3,184.8 406.1,185.3 406.8,185.7 407.6,186.1 408.3,186.6 409.1,187.0 409.9,187.4 410.6,187.9 411.4,188.3 412.1,188.7 412.9,189.1 413.7,189.6 414.4,190.0 415.2,190.4 415.9,190.8 416.7,191.2 417.5,191.6 418.2,192.0 419.0,192.4 419.7,192.9 420.5,193.3 421.3,193.7 422.0,194.1 422.8,194.5 423.5,194.9 424.3,195.2 425.1,195.6 425.8,196.0 426.6,196.4 427.3,196.8 428.1,197.2 428.9,197.6 429.6,197.9 430.4,198.3 431.1,198.7 431.9,199.1 432.7,199.5 433.4,199.8 434.2,200.2 434.9,200.6 435.7,200.9 436.5,201.3 437.2,201.6 438.0,202.0 438.7,202.4 439.5,202.7 440.3,203.1 441.0,203.4 441.8,203.8 442.5,204.1 443.3,204.5 444.1,204.8 444.8,205.2 445.6,205.5 446.3,205.9 447.1,206.2 447.9,206.5 448.6,206.9 449.4,207.2 450.1,207.5 450.9,207.9 451.7,208.2 452.4,208.5 453.2,208.8 453.9,209.2 454.7,209.5 455.5,209.8 456.2,210.1 457.0,210.4 457.7,210.8 458.5,211.1 459.3,211.4 460.0,211.7 460.8,212.0 461.5,212.3 462.3,212.6 463.1,212.9 463.8,213.2 464.6,213.5 465.3,213.8 466.1,214.1 466.9,214.4 467.6,214.7 468.4,215.0 469.1,215.3 469.9,215.6 470.7,215.9 471.4,216.2 472.2,216.5 472.9,216.7 473.7,217.0 474.5,217.3 475.2,217.6 476.0,217.9 476.7,218.1 477.5,218.4 478.3,218.7 479.0,219.0 479.8,219.2 480.5,219.5 481.3,219.8 482.1,220.0 482.8,220.3 483.6,220.6 484.3,220.8 485.1,221.1 485.9,221.4 486.6,221.6 487.4,221.9 488.1,222.1 488.9,222.4 489.7,222.6 490.4,222.9 491.2,223.1 491.9,223.4 492.7,223.6 493.5,223.9 494.2,224.1 495.0,224.4 495.7,224.6 496.5,224.9 497.3,225.1 498.0,225.3 498.8,225.6 499.5,225.8 500.3,226.1 501.1,226.3 501.8,226.5 502.6,226.8 503.3,227.0 504.1,227.2 504.9,227.5 505.6,227.7 506.4,227.9 507.1,228.1 507.9,228.4 508.7,228.6 509.4,228.8 510.2,229.0 510.9,229.2 511.7,229.5 512.5,229.7 513.2,229.9 514.0,230.1" fill="none" stroke="#c8324a" stroke-width="2.4" stroke-linejoin="round"/><text x="345" y="122" text-anchor="start" font-size="13" fill="#c8324a">3 600 K</text><polyline points="63.3,278.0 64.1,278.0 64.8,278.0 65.6,277.9 66.3,277.7 67.1,277.1 67.9,275.9 68.6,273.8 69.4,270.4 70.1,265.6 70.9,259.1 71.7,251.0 72.4,241.3 73.2,230.4 73.9,218.5 74.7,205.8 75.5,192.8 76.2,179.6 77.0,166.7 77.7,154.3 78.5,142.4 79.3,131.4 80.0,121.3 80.8,112.2 81.5,104.1 82.3,97.1 83.1,91.1 83.8,86.2 84.6,82.2 85.3,79.1 86.1,76.9 86.9,75.5 87.6,74.8 88.4,74.8 89.1,75.3 89.9,76.5 90.7,78.0 91.4,80.0 92.2,82.4 92.9,85.1 93.7,88.0 94.5,91.2 95.2,94.6 96.0,98.1 96.7,101.7 97.5,105.5 98.3,109.3 99.0,113.1 99.8,117.0 100.5,120.9 101.3,124.8 102.1,128.7 102.8,132.5 103.6,136.3 104.3,140.1 105.1,143.8 105.9,147.4 106.6,151.0 107.4,154.5 108.1,157.9 108.9,161.3 109.7,164.6 110.4,167.8 111.2,170.9 111.9,173.9 112.7,176.9 113.5,179.8 114.2,182.6 115.0,185.3 115.7,188.0 116.5,190.6 117.3,193.1 118.0,195.5 118.8,197.9 119.5,200.1 120.3,202.4 121.1,204.5 121.8,206.6 122.6,208.6 123.3,210.6 124.1,212.5 124.9,214.3 125.6,216.1 126.4,217.8 127.1,219.5 127.9,221.1 128.7,222.7 129.4,224.2 130.2,225.7 130.9,227.1 131.7,228.5 132.5,229.8 133.2,231.1 134.0,232.4 134.7,233.6 135.5,234.8 136.3,235.9 137.0,237.1 137.8,238.1 138.5,239.2 139.3,240.2 140.1,241.2 140.8,242.1 141.6,243.0 142.3,243.9 143.1,244.8 143.9,245.6 144.6,246.5 145.4,247.3 146.1,248.0 146.9,248.8 147.7,249.5 148.4,250.2 149.2,250.9 149.9,251.5 150.7,252.2 151.5,252.8 152.2,253.4 153.0,254.0 153.7,254.6 154.5,255.1 155.3,255.7 156.0,256.2 156.8,256.7 157.5,257.2 158.3,257.7 159.1,258.1 159.8,258.6 160.6,259.0 161.3,259.5 162.1,259.9 162.9,260.3 163.6,260.7 164.4,261.1 165.1,261.4 165.9,261.8 166.7,262.2 167.4,262.5 168.2,262.8 168.9,263.2 169.7,263.5 170.5,263.8 171.2,264.1 172.0,264.4 172.7,264.7 173.5,265.0 174.3,265.2 175.0,265.5 175.8,265.8 176.5,266.0 177.3,266.3 178.1,266.5 178.8,266.7 179.6,267.0 180.3,267.2 181.1,267.4 181.9,267.6 182.6,267.8 183.4,268.0 184.1,268.2 184.9,268.4 185.7,268.6 186.4,268.8 187.2,269.0 187.9,269.1 188.7,269.3 189.5,269.5 190.2,269.6 191.0,269.8 191.7,269.9 192.5,270.1 193.3,270.2 194.0,270.4 194.8,270.5 195.5,270.7 196.3,270.8 197.1,270.9 197.8,271.1 198.6,271.2 199.3,271.3 200.1,271.4 200.9,271.5 201.6,271.7 202.4,271.8 203.1,271.9 203.9,272.0 204.7,272.1 205.4,272.2 206.2,272.3 206.9,272.4 207.7,272.5 208.5,272.6 209.2,272.7 210.0,272.8 210.7,272.9 211.5,273.0 212.3,273.0 213.0,273.1 213.8,273.2 214.5,273.3 215.3,273.4 216.1,273.4 216.8,273.5 217.6,273.6 218.3,273.7 219.1,273.7 219.9,273.8 220.6,273.9 221.4,273.9 222.1,274.0 222.9,274.1 223.7,274.1 224.4,274.2 225.2,274.2 225.9,274.3 226.7,274.4 227.5,274.4 228.2,274.5 229.0,274.5 229.7,274.6 230.5,274.6 231.3,274.7 232.0,274.7 232.8,274.8 233.5,274.8 234.3,274.9 235.1,274.9 235.8,275.0 236.6,275.0 237.3,275.1 238.1,275.1 238.9,275.2 239.6,275.2 240.4,275.2 241.1,275.3 241.9,275.3 242.7,275.4 243.4,275.4 244.2,275.4 244.9,275.5 245.7,275.5 246.5,275.5 247.2,275.6 248.0,275.6 248.7,275.6 249.5,275.7 250.3,275.7 251.0,275.7 251.8,275.8 252.5,275.8 253.3,275.8 254.1,275.9 254.8,275.9 255.6,275.9 256.3,275.9 257.1,276.0 257.9,276.0 258.6,276.0 259.4,276.1 260.1,276.1 260.9,276.1 261.7,276.1 262.4,276.2 263.2,276.2 263.9,276.2 264.7,276.2 265.5,276.3 266.2,276.3 267.0,276.3 267.7,276.3 268.5,276.3 269.3,276.4 270.0,276.4 270.8,276.4 271.5,276.4 272.3,276.4 273.1,276.5 273.8,276.5 274.6,276.5 275.3,276.5 276.1,276.5 276.9,276.6 277.6,276.6 278.4,276.6 279.1,276.6 279.9,276.6 280.7,276.6 281.4,276.7 282.2,276.7 282.9,276.7 283.7,276.7 284.5,276.7 285.2,276.7 286.0,276.8 286.7,276.8 287.5,276.8 288.3,276.8 289.0,276.8 289.8,276.8 290.5,276.8 291.3,276.9 292.1,276.9 292.8,276.9 293.6,276.9 294.3,276.9 295.1,276.9 295.9,276.9 296.6,276.9 297.4,277.0 298.1,277.0 298.9,277.0 299.7,277.0 300.4,277.0 301.2,277.0 301.9,277.0 302.7,277.0 303.5,277.1 304.2,277.1 305.0,277.1 305.7,277.1 306.5,277.1 307.3,277.1 308.0,277.1 308.8,277.1 309.5,277.1 310.3,277.1 311.1,277.2 311.8,277.2 312.6,277.2 313.3,277.2 314.1,277.2 314.9,277.2 315.6,277.2 316.4,277.2 317.1,277.2 317.9,277.2 318.7,277.2 319.4,277.2 320.2,277.3 320.9,277.3 321.7,277.3 322.5,277.3 323.2,277.3 324.0,277.3 324.7,277.3 325.5,277.3 326.3,277.3 327.0,277.3 327.8,277.3 328.5,277.3 329.3,277.3 330.1,277.4 330.8,277.4 331.6,277.4 332.3,277.4 333.1,277.4 333.9,277.4 334.6,277.4 335.4,277.4 336.1,277.4 336.9,277.4 337.7,277.4 338.4,277.4 339.2,277.4 339.9,277.4 340.7,277.4 341.5,277.4 342.2,277.4 343.0,277.5 343.7,277.5 344.5,277.5 345.3,277.5 346.0,277.5 346.8,277.5 347.5,277.5 348.3,277.5 349.1,277.5 349.8,277.5 350.6,277.5 351.3,277.5 352.1,277.5 352.9,277.5 353.6,277.5 354.4,277.5 355.1,277.5 355.9,277.5 356.7,277.5 357.4,277.5 358.2,277.5 358.9,277.6 359.7,277.6 360.5,277.6 361.2,277.6 362.0,277.6 362.7,277.6 363.5,277.6 364.3,277.6 365.0,277.6 365.8,277.6 366.5,277.6 367.3,277.6 368.1,277.6 368.8,277.6 369.6,277.6 370.3,277.6 371.1,277.6 371.9,277.6 372.6,277.6 373.4,277.6 374.1,277.6 374.9,277.6 375.7,277.6 376.4,277.6 377.2,277.6 377.9,277.6 378.7,277.6 379.5,277.7 380.2,277.7 381.0,277.7 381.7,277.7 382.5,277.7 383.3,277.7 384.0,277.7 384.8,277.7 385.5,277.7 386.3,277.7 387.1,277.7 387.8,277.7 388.6,277.7 389.3,277.7 390.1,277.7 390.9,277.7 391.6,277.7 392.4,277.7 393.1,277.7 393.9,277.7 394.7,277.7 395.4,277.7 396.2,277.7 396.9,277.7 397.7,277.7 398.5,277.7 399.2,277.7 400.0,277.7 400.7,277.7 401.5,277.7 402.3,277.7 403.0,277.7 403.8,277.7 404.5,277.7 405.3,277.7 406.1,277.7 406.8,277.7 407.6,277.7 408.3,277.7 409.1,277.7 409.9,277.8 410.6,277.8 411.4,277.8 412.1,277.8 412.9,277.8 413.7,277.8 414.4,277.8 415.2,277.8 415.9,277.8 416.7,277.8 417.5,277.8 418.2,277.8 419.0,277.8 419.7,277.8 420.5,277.8 421.3,277.8 422.0,277.8 422.8,277.8 423.5,277.8 424.3,277.8 425.1,277.8 425.8,277.8 426.6,277.8 427.3,277.8 428.1,277.8 428.9,277.8 429.6,277.8 430.4,277.8 431.1,277.8 431.9,277.8 432.7,277.8 433.4,277.8 434.2,277.8 434.9,277.8 435.7,277.8 436.5,277.8 437.2,277.8 438.0,277.8 438.7,277.8 439.5,277.8 440.3,277.8 441.0,277.8 441.8,277.8 442.5,277.8 443.3,277.8 444.1,277.8 444.8,277.8 445.6,277.8 446.3,277.8 447.1,277.8 447.9,277.8 448.6,277.8 449.4,277.8 450.1,277.8 450.9,277.8 451.7,277.8 452.4,277.8 453.2,277.8 453.9,277.8 454.7,277.8 455.5,277.8 456.2,277.8 457.0,277.8 457.7,277.8 458.5,277.8 459.3,277.8 460.0,277.9 460.8,277.9 461.5,277.9 462.3,277.9 463.1,277.9 463.8,277.9 464.6,277.9 465.3,277.9 466.1,277.9 466.9,277.9 467.6,277.9 468.4,277.9 469.1,277.9 469.9,277.9 470.7,277.9 471.4,277.9 472.2,277.9 472.9,277.9 473.7,277.9 474.5,277.9 475.2,277.9 476.0,277.9 476.7,277.9 477.5,277.9 478.3,277.9 479.0,277.9 479.8,277.9 480.5,277.9 481.3,277.9 482.1,277.9 482.8,277.9 483.6,277.9 484.3,277.9 485.1,277.9 485.9,277.9 486.6,277.9 487.4,277.9 488.1,277.9 488.9,277.9 489.7,277.9 490.4,277.9 491.2,277.9 491.9,277.9 492.7,277.9 493.5,277.9 494.2,277.9 495.0,277.9 495.7,277.9 496.5,277.9 497.3,277.9 498.0,277.9 498.8,277.9 499.5,277.9 500.3,277.9 501.1,277.9 501.8,277.9 502.6,277.9 503.3,277.9 504.1,277.9 504.9,277.9 505.6,277.9 506.4,277.9 507.1,277.9 507.9,277.9 508.7,277.9 509.4,277.9 510.2,277.9 510.9,277.9 511.7,277.9 512.5,277.9 513.2,277.9 514.0,277.9" fill="none" stroke="#1d5fa8" stroke-width="2.4" stroke-linejoin="round"/><text x="254.1" y="217" text-anchor="start" font-size="13" fill="#1d5fa8">22 000 K</text><line x1="58" y1="278" x2="524" y2="278" stroke="#0f1620" stroke-width="1.8"/><polygon points="524,274 532,278 524,282" fill="#0f1620"/><line x1="58" y1="278" x2="58" y2="24" stroke="#0f1620" stroke-width="1.8"/><polygon points="54,24 58,16 62,24" fill="#0f1620"/><text x="58" y="296" text-anchor="middle" font-size="13" fill="#0f1620">0</text><text x="149.2" y="296" text-anchor="middle" font-size="13" fill="#0f1620">0,4</text><text x="240.4" y="296" text-anchor="middle" font-size="13" fill="#0f1620">0,8</text><text x="331.6" y="296" text-anchor="middle" font-size="13" fill="#0f1620">1,2</text><text x="422.8" y="296" text-anchor="middle" font-size="13" fill="#0f1620">1,6</text><text x="514" y="296" text-anchor="middle" font-size="13" fill="#0f1620">2</text><text x="51" y="282.5" text-anchor="end" font-size="13" fill="#0f1620">0</text><text x="51" y="241.8" text-anchor="end" font-size="13" fill="#0f1620">0,2</text><text x="51" y="201.2" text-anchor="end" font-size="13" fill="#0f1620">0,4</text><text x="51" y="160.5" text-anchor="end" font-size="13" fill="#0f1620">0,6</text><text x="51" y="119.8" text-anchor="end" font-size="13" fill="#0f1620">0,8</text><text x="51" y="79.2" text-anchor="end" font-size="13" fill="#0f1620">1</text><text x="51" y="38.5" text-anchor="end" font-size="13" fill="#0f1620">1,2</text><text x="286" y="320" text-anchor="middle" font-size="14" fill="#0f1620">Våglängd <tspan font-style="italic">λ</tspan> (µm)</text><text x="66" y="22" text-anchor="start" font-size="14" fill="#0f1620">Spektral emittans (relativ, toppen = 1)</text></svg>
+
+Ögat ser bara den del av kurvan som ligger inom det synliga bandet, och färgen avgörs av hur strålningen fördelar sig där:
+
+- För Betelgeuse ligger toppen strax till höger om det synliga området. Inom bandet **stiger** kurvan mot längre våglängder, så det sänds ut mer rött och orange än blått och violett. Blandningen ser rödaktig ut.
+- För Bellatrix ligger toppen långt till vänster. Inom bandet **sjunker** kurvan mot längre våglängder, så det sänds ut mer blått och violett än rött. Eftersom alla synliga våglängder ändå finns med i betydande mängd blir blandningen blåvit.
+
+Att toppen hamnar utanför det synliga betyder alltså inte att stjärnan är osynlig: det som räknas är kurvans lutning och storlek inom det synliga bandet.
+
+**Svar:** Båda stjärnorna sänder ut alla synliga våglängder. Betelgeuse sänder ut mest i den röda änden av det synliga området och ser rödaktig ut, Bellatrix mest i den blå änden och ser blåvit ut.`,
+        },
+        {
+            level: 3,
+            question: `I en vakuumlampa värms en volframtråd av en elektrisk ström. Eftersom tråden ligger i vakuum lämnar nästan all tillförd effekt tråden som strålning. Tabellen visar den tillförda effekten $P$ vid fyra temperaturer $T$, uppmätta med en pyrometer.
+
+| $T$ (K) | $1\\,600$ | $2\\,000$ | $2\\,400$ | $2\\,800$ |
+|---|---|---|---|---|
+| $P$ (W) | $13{,}2$ | $31{,}5$ | $66{,}3$ | $121{,}6$ |
+
+a) Visa att mätningarna stämmer med Stefan–Boltzmanns lag, alltså att effekten är proportionell mot $T^{4}$, och inte med att effekten är proportionell mot $T^{2}$.<br>b) Anta att tråden strålar som en svart kropp. Bestäm trådens strålande area. Ange svaret i m².`,
+            answer: { value: 3.5e-5, unit: 'm²', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3.5e-5, unit: 'm²', tol: 0.03 },
+            ],
+            solution: `**a)** Är effekten proportionell mot $T^{4}$ ska kvoten $\\dfrac{P}{T^{4}}$ vara densamma för alla mätningar. Vi beräknar både den kvoten och kvoten $\\dfrac{P}{T^{2}}$:
+
+| $T$ (K) | $T^{4}$ ($10^{12}\\ \\mathrm{K^4}$) | $\\dfrac{P}{T^{4}}$ ($10^{-12}\\ \\mathrm{W/K^4}$) | $\\dfrac{P}{T^{2}}$ ($10^{-6}\\ \\mathrm{W/K^2}$) |
+|---|---|---|---|
+| $1\\,600$ | $6{,}554$ | $2{,}01$ | $5{,}16$ |
+| $2\\,000$ | $16{,}00$ | $1{,}97$ | $7{,}88$ |
+| $2\\,400$ | $33{,}18$ | $2{,}00$ | $11{,}5$ |
+| $2\\,800$ | $61{,}47$ | $1{,}98$ | $15{,}5$ |
+
+Kvoten $\\dfrac{P}{T^{4}}$ är nästan konstant, med variationer på någon procent som kan förklaras av mätosäkerheten. Kvoten $\\dfrac{P}{T^{2}}$ tredubblas däremot över mätområdet. I ett diagram med $P$ mot $T^{4}$ ligger punkterna på en rät linje genom origo:
+
+<svg viewBox="0 0 520 330" width="664" height="421" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Diagram med utstralad effekt P i watt mot temperaturen upphojd till fyra, i enheten tio upphojt till tolv K upphojt till fyra. Fyra matpunkter ligger pa en rat linje genom origo."><line x1="60" y1="34" x2="60" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="121.4" y1="34" x2="121.4" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="182.9" y1="34" x2="182.9" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="244.3" y1="34" x2="244.3" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="305.7" y1="34" x2="305.7" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="367.1" y1="34" x2="367.1" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="428.6" y1="34" x2="428.6" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="490" y1="34" x2="490" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="276" x2="490" y2="276" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="241.4" x2="490" y2="241.4" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="206.9" x2="490" y2="206.9" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="172.3" x2="490" y2="172.3" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="137.7" x2="490" y2="137.7" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="103.1" x2="490" y2="103.1" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="68.6" x2="490" y2="68.6" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="34" x2="490" y2="34" stroke="rgba(15,22,32,0.13)"/><line x1="60" y1="276" x2="477.7" y2="42.1" stroke="#1d5fa8" stroke-width="2" stroke-dasharray="6 4"/><circle cx="100.3" cy="253.2" r="4.2" fill="#c8324a"/><circle cx="158.3" cy="221.6" r="4.2" fill="#c8324a"/><circle cx="263.8" cy="161.4" r="4.2" fill="#c8324a"/><circle cx="437.6" cy="65.8" r="4.2" fill="#c8324a"/><line x1="60" y1="276" x2="500" y2="276" stroke="#0f1620" stroke-width="1.8"/><polygon points="500,272 508,276 500,280" fill="#0f1620"/><line x1="60" y1="276" x2="60" y2="24" stroke="#0f1620" stroke-width="1.8"/><polygon points="56,24 60,16 64,24" fill="#0f1620"/><text x="60" y="294" text-anchor="middle" font-size="13" fill="#0f1620">0</text><text x="121.4" y="294" text-anchor="middle" font-size="13" fill="#0f1620">10</text><text x="182.9" y="294" text-anchor="middle" font-size="13" fill="#0f1620">20</text><text x="244.3" y="294" text-anchor="middle" font-size="13" fill="#0f1620">30</text><text x="305.7" y="294" text-anchor="middle" font-size="13" fill="#0f1620">40</text><text x="367.1" y="294" text-anchor="middle" font-size="13" fill="#0f1620">50</text><text x="428.6" y="294" text-anchor="middle" font-size="13" fill="#0f1620">60</text><text x="490" y="294" text-anchor="middle" font-size="13" fill="#0f1620">70</text><text x="53" y="280.5" text-anchor="end" font-size="13" fill="#0f1620">0</text><text x="53" y="245.9" text-anchor="end" font-size="13" fill="#0f1620">20</text><text x="53" y="211.4" text-anchor="end" font-size="13" fill="#0f1620">40</text><text x="53" y="176.8" text-anchor="end" font-size="13" fill="#0f1620">60</text><text x="53" y="142.2" text-anchor="end" font-size="13" fill="#0f1620">80</text><text x="53" y="107.6" text-anchor="end" font-size="13" fill="#0f1620">100</text><text x="53" y="73.1" text-anchor="end" font-size="13" fill="#0f1620">120</text><text x="53" y="38.5" text-anchor="end" font-size="13" fill="#0f1620">140</text><text x="275" y="320" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">T</tspan><tspan dy="-5" font-size="10">4</tspan><tspan dy="5"> (10</tspan><tspan dy="-5" font-size="10">12</tspan><tspan dy="5"> K</tspan><tspan dy="-5" font-size="10">4</tspan><tspan dy="5">)</tspan></text><text x="68" y="22" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">P</tspan> (W)</text></svg>
+
+**Svar:** Effekten är proportionell mot $T^{4}$, eftersom $\\dfrac{P}{T^{4}}$ är nästan konstant medan $\\dfrac{P}{T^{2}}$ ökar kraftigt.
+
+**b)** För en svart kropp är $P = \\sigma \\cdot T^{4} \\cdot A$, så kvoten $\\dfrac{P}{T^{4}}$ är linjens lutning och lika med $\\sigma \\cdot A$. Medelvärdet av de fyra kvoterna är
+
+$$ \\frac{2{,}014 + 1{,}969 + 1{,}998 + 1{,}978}{4} \\cdot 10^{-12} = 1{,}990 \\cdot 10^{-12}\\ \\mathrm{W/K^4} $$
+
+$$ \\sigma \\cdot A = 1{,}990 \\cdot 10^{-12} \\quad\\Leftrightarrow\\quad A = \\frac{1{,}990 \\cdot 10^{-12}}{\\sigma} $$
+
+$$ A = \\frac{1{,}990 \\cdot 10^{-12}}{5{,}67 \\cdot 10^{-8}} = 3{,}51 \\cdot 10^{-5}\\ \\mathrm{m^2} \\approx 3{,}5 \\cdot 10^{-5}\\ \\mathrm{m^2} $$
+
+Rimlighet: en tråd med diametern $0{,}10\\ \\mathrm{mm}$ har mantelytan $\\pi \\cdot d \\cdot L$, och arean motsvarar då en tråd som är ungefär $11\\ \\mathrm{cm}$ lång. Glödtrådar är tätt lindade spiraler, så det är en rimlig längd.
+
+**Svar:** Trådens strålande area är cirka $3{,}5 \\cdot 10^{-5}\\ \\mathrm{m^2}$.`,
+        },
+        {
+            level: 3,
+            question: `Strax utanför jordens atmosfär är solstrålningens intensitet $1\\,361\\ \\mathrm{W/m^2}$. Sedd från jorden har solskivan vinkeldiametern $0{,}533^\\circ$, det vill säga linjerna från jorden till solskivans motsatta kanter bildar vinkeln $0{,}533^\\circ$. Solen kan ses som en svart kropp.<br>a) Bestäm solens yttemperatur. Visa att du inte behöver känna till avståndet till solen eller solens radie.<br>b) En rymdsond nära Venus mäter solstrålningens intensitet till $2\\,601\\ \\mathrm{W/m^2}$. Hur stor är solskivans vinkeldiameter sedd från sonden?`,
+            answer: { value: 5770, unit: 'K', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 5770, unit: 'K', tol: 0.02 },
+                { del: 'b', value: 0.74, unit: '°', tol: 0.03 },
+            ],
+            solution: `<svg viewBox="0 40 540 162" width="664" height="199" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Solen med radien R till vanster och en observator till hoger pa avstandet d fran solens mitt. Tva linjer fran observatoren tangerar solskivans kanter och bildar vinkeln alfa. Radien till tangeringspunkten ar vinkelrat mot linjen."><defs><radialGradient id="sol43" cx="45%" cy="42%" r="60%"><stop offset="0" stop-color="#ffe2a6"/><stop offset="0.7" stop-color="#f2a53a"/><stop offset="1" stop-color="#d9832a"/></radialGradient></defs><circle cx="100" cy="110" r="60" fill="url(#sol43)" stroke="#b5651d" stroke-width="1.2"/><line x1="480" y1="110" x2="109.47" y2="50.75" stroke="#0f1620" stroke-width="1.4"/><line x1="480" y1="110" x2="109.47" y2="169.25" stroke="#0f1620" stroke-width="1.4"/><line x1="100" y1="110" x2="480" y2="110" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="100" y1="110" x2="109.47" y2="50.75" stroke="#1d5fa8" stroke-width="1.6"/><polyline points="108.21,58.65 116.11,59.91 117.37,52.01" fill="none" stroke="#0f1620" stroke-width="1"/><circle cx="100" cy="110" r="2.4" fill="#0f1620"/><circle cx="480" cy="110" r="3.2" fill="#0f1620"/><path d="M 420.75 100.53 A 60 60 0 0 0 420.75 119.47" fill="none" stroke="#c8324a" stroke-width="1.4"/><text x="410" y="94" text-anchor="middle" font-size="15" font-style="italic" fill="#c8324a">α</text><text x="88" y="80" text-anchor="middle" font-size="15" font-style="italic" fill="#1d5fa8">R</text><text x="250" y="128" text-anchor="middle" font-size="15" font-style="italic" fill="#0f1620">d</text><text x="480" y="134" text-anchor="middle" font-size="13" fill="#0f1620">observatör</text><text x="100" y="192" text-anchor="middle" font-size="13" fill="#0f1620">solen</text></svg>
+
+**a)** Figuren visar solen (radien $R$) sedd på avståndet $d$, med vinkeldiametern $\\alpha$ (vinkeln är kraftigt förstorad i figuren). Radien till punkten där synlinjen tangerar solskivan är vinkelrät mot synlinjen, så solens mitt, tangeringspunkten och observatören bildar en rätvinklig triangel med vinkeln $\\dfrac{\\alpha}{2}$ vid observatören. $R$ är motstående katet och $d$ hypotenusa:
+
+$$ \\sin \\frac{\\alpha}{2} = \\frac{R}{d} \\tag{1} $$
+
+Solens hela utstrålade effekt $P$ passerar varje sfär runt solen. Vid solens yta är den utspridd över arean $4\\pi R^{2}$ och på observatörens avstånd över arean $4\\pi d^{2}$:
+
+$$ P = M \\cdot 4\\pi R^{2} = I \\cdot 4\\pi d^{2} \\quad\\Leftrightarrow\\quad M = I \\cdot \\frac{d^{2}}{R^{2}} $$
+
+Med (1), $\\sin \\dfrac{\\alpha}{2} = \\dfrac{R}{d}$, insatt:
+
+$$ M = \\frac{I}{\\sin^{2} \\dfrac{\\alpha}{2}} \\tag{2} $$
+
+Emittansen beror alltså bara på intensiteten och vinkeldiametern. Varken $d$ eller $R$ behövs, bara deras kvot, och den ges av vinkeln.
+
+$$
+\\left[ \\begin{array}{l}
+I = 1\\,361\\ \\mathrm{W/m^2} \\\\
+\\alpha = 0{,}533^\\circ
+\\end{array} \\right]
+$$
+
+$$ M = \\frac{1\\,361}{\\sin^{2} 0{,}2665^\\circ} = \\frac{1\\,361}{(4{,}6513 \\cdot 10^{-3})^{2}} = 6{,}291 \\cdot 10^{7}\\ \\mathrm{W/m^2} $$
+
+Temperaturen ur Stefan–Boltzmanns lag:
+
+$$ M = \\sigma \\cdot T^{4} \\quad\\Leftrightarrow\\quad T = \\sqrt[4]{\\frac{M}{\\sigma}} = \\sqrt[4]{\\frac{6{,}291 \\cdot 10^{7}}{5{,}67 \\cdot 10^{-8}}} = 5\\,771\\ \\mathrm{K} \\approx 5\\,770\\ \\mathrm{K} $$
+
+Rimlighet: Wiens förskjutningslag ger då toppvåglängden omkring $500\\ \\mathrm{nm}$, mitt i det synliga området, precis som solens uppmätta spektrum visar.
+
+**Svar:** Cirka $5\\,770\\ \\mathrm{K}$
+
+**b)** Solens emittans $M$ är densamma oavsett varifrån den betraktas. Enligt (2) är då $I \\cdot \\dfrac{1}{\\sin^{2} (\\alpha/2)}$ lika stort vid jorden och vid sonden:
+
+$$ \\frac{I_\\mathrm{jord}}{\\sin^{2} \\dfrac{\\alpha_\\mathrm{jord}}{2}} = \\frac{I_\\mathrm{sond}}{\\sin^{2} \\dfrac{\\alpha_\\mathrm{sond}}{2}} \\quad\\Leftrightarrow\\quad \\sin \\frac{\\alpha_\\mathrm{sond}}{2} = \\sin \\frac{\\alpha_\\mathrm{jord}}{2} \\cdot \\sqrt{\\frac{I_\\mathrm{sond}}{I_\\mathrm{jord}}} $$
+
+$$ \\sin \\frac{\\alpha_\\mathrm{sond}}{2} = 4{,}6513 \\cdot 10^{-3} \\cdot \\sqrt{\\frac{2\\,601}{1\\,361}} = 4{,}6513 \\cdot 10^{-3} \\cdot 1{,}3824 = 6{,}430 \\cdot 10^{-3} $$
+
+$$ \\frac{\\alpha_\\mathrm{sond}}{2} = 0{,}3684^\\circ \\quad\\Leftrightarrow\\quad \\alpha_\\mathrm{sond} = 0{,}737^\\circ \\approx 0{,}74^\\circ $$
+
+Rimlighet: intensiteten är knappt dubbelt så stor, så sonden är närmare solen och solskivan ser större ut. Vinkeldiametern växer med kvadratroten ur intensitetskvoten, alltså med faktorn $1{,}38$.
+
+**Svar:** Cirka $0{,}74^\\circ$`,
         },
     ],
 
@@ -78192,11 +86763,11 @@ $$ b = \\sin^{-1}(0{,}665) = 41{,}7^\\circ $$
 
 ${makeRefraction({ i: 55, b: 33, iLabel: '55°', bLabel: 'b', medium1: 'Luft', medium2: 'Glas' })}`,
             answer: { value: 33.1, unit: '°' },
-            solution: `**Steg 1 — glasets brytningsindex.**
+            solution: `**Steg 1: glasets brytningsindex.**
 
 $$ n_2 = \\frac{c}{v} = \\frac{2{,}998\\cdot 10^{8}}{2{,}00\\cdot 10^{8}} = 1{,}50 $$
 
-**Steg 2 — brytningsvinkeln ur Snells lag** $(n_1 = 1{,}00)$:
+**Steg 2: brytningsvinkeln ur Snells lag** $(n_1 = 1{,}00)$:
 
 $$ \\sin b = \\frac{n_1\\sin i}{n_2} = \\frac{\\sin 55^\\circ}{1{,}50} = 0{,}546 \\quad\\Rightarrow\\quad b = 33{,}1^\\circ $$
 
@@ -78210,11 +86781,11 @@ $$ \\sin b = \\frac{n_1\\sin i}{n_2} = \\frac{\\sin 55^\\circ}{1{,}50} = 0{,}546
 
 ${makeRefraction({ i: 50, b: 35, iLabel: '50°', bLabel: '35°', medium1: 'Luft', medium2: 'Vätska' })}`,
             answer: { value: 2.25e8, unit: 'm/s' },
-            solution: `**Steg 1 — vätskans brytningsindex ur Snells lag.**
+            solution: `**Steg 1: vätskans brytningsindex ur Snells lag.**
 
 $$ n_2 = \\frac{n_1\\sin i}{\\sin b} = \\frac{1{,}00\\cdot\\sin 50^\\circ}{\\sin 35^\\circ} = \\frac{0{,}766}{0{,}574} = 1{,}34 $$
 
-**Steg 2 — ljusets hastighet i vätskan** $(n = c/v)$:
+**Steg 2: ljusets hastighet i vätskan** $(n = c/v)$:
 
 $$ v = \\frac{c}{n_2} = \\frac{2{,}998\\cdot 10^{8}}{1{,}34} = 2{,}25\\cdot 10^{8}\\ \\mathrm{m/s} $$
 
@@ -78223,8 +86794,8 @@ $$ v = \\frac{c}{n_2} = \\frac{2{,}998\\cdot 10^{8}}{1{,}34} = 2{,}25\\cdot 10^{
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
-            question: `En ljusstråle går från luft $(n = 1{,}00)$ genom ett lager glas $(n = 1{,}52)$ och vidare ner i vatten $(n = 1{,}33)$. Infallsvinkeln i luften är $i = 40^\\circ$. Bestäm brytningsvinkeln $b$ i vattnet — och förklara varför glasets brytningsindex inte påverkar svaret.
+            level: 2,
+            question: `En ljusstråle går från luft $(n = 1{,}00)$ genom ett lager glas $(n = 1{,}52)$ och vidare ner i vatten $(n = 1{,}33)$. Infallsvinkeln i luften är $i = 40^\\circ$. Bestäm brytningsvinkeln $b$ i vattnet och förklara varför glasets brytningsindex inte påverkar svaret.
 
 ${makeRefractionStack({ nTop: 1.00, nMid: 1.52, nBot: 1.33, i: 40, labelTop: 'Luft', labelMid: 'Glas', labelBot: 'Vatten', iLabel: '40°', bLabel: 'b' })}`,
             answer: { value: 28.9, unit: '°' },
@@ -78242,9 +86813,614 @@ Glaslagret har försvunnit ur ekvationen! Lös ut $b$:
 
 $$ \\sin b = \\frac{n_\\mathrm{luft}\\sin i}{n_\\mathrm{vatten}} = \\frac{1{,}00\\cdot\\sin 40^\\circ}{1{,}33} = 0{,}483 \\quad\\Rightarrow\\quad b = 28{,}9^\\circ $$
 
-**Svar:** Brytningsvinkeln i vattnet är ungefär $28{,}9^\\circ$ — exakt samma som om glaset inte hade funnits där.
+**Svar:** Brytningsvinkeln i vattnet är ungefär $28{,}9^\\circ$, exakt samma som om glaset inte hade funnits där.
 
 **Generell slutsats:** Slutvinkeln i vattnet beror bara på det **första** och det **sista** mediet. Ett mellanliggande planparallellt lager (oavsett brytningsindex) förskjuter strålen i sidled men ändrar inte dess riktning. Att genomskåda att mellanlagret stryks är hela poängen.`,
+        },
+        {
+            level: 1,
+            question: `En ljusstråle går snett från glas $(n = 1{,}52)$ in i vatten $(n = 1{,}33)$. Hur bryts strålen när den kommer in i vattnet?`,
+            choices: [
+                'Mot normalen, eftersom vatten har lägre brytningsindex än glas',
+                'Rakt igenom utan att brytas, eftersom båda ämnena är genomskinliga',
+                'Från normalen, eftersom vatten är optiskt tunnare än glas',
+                'Från normalen, eftersom vatten är optiskt tätare än glas',
+            ],
+            correct: 2,
+            solution: `Vatten har lägre brytningsindex än glas $(1{,}33 < 1{,}52)$, och lägre brytningsindex betyder att mediet är optiskt tunnare.
+
+En stråle som går från ett optiskt tätare medium till ett optiskt tunnare bryts **från** normalen. Brytningsvinkeln blir alltså större än infallsvinkeln. Det ser man också i brytningslagen: när $n_2 < n_1$ måste $\\sin b$ vara större än $\\sin i$ för att $n_1 \\cdot \\sin i = n_2 \\cdot \\sin b$ ska gälla.
+
+Strålen går bara rakt igenom om infallsvinkeln är $0^\\circ$, och här går strålen snett.
+
+**Svar:** Strålen bryts från normalen, eftersom vatten är optiskt tunnare än glas.`,
+        },
+        {
+            level: 1,
+            question: `Glasögonlinser tillverkas ofta av plasten polykarbonat. I polykarbonat är ljusets hastighet $v = 1{,}89 \\cdot 10^{8}\\ \\mathrm{m/s}$. Beräkna brytningsindex för polykarbonat. Räkna med $c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}$.`,
+            answer: { value: 1.59, unit: '' },
+            solution: `Brytningsindex är kvoten mellan ljusets hastighet i vakuum och i ämnet:
+
+$$ n = \\frac{c}{v} $$
+
+$$
+\\left[ \\begin{array}{l}
+c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+v = 1{,}89 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ n = \\frac{2{,}998 \\cdot 10^{8}}{1{,}89 \\cdot 10^{8}} = 1{,}5862\\ldots \\approx 1{,}59 $$
+
+Brytningsindex har ingen enhet, eftersom m/s står både i täljaren och i nämnaren. Värdet ligger nära glasets 1,52, vilket är rimligt för en genomskinlig plast.
+
+**Svar:** Brytningsindex för polykarbonat är 1,59.`,
+        },
+        {
+            level: 1,
+            question: `En laserstråle i luft träffar en lugn vattenyta $(n = 1{,}33)$ med infallsvinkeln $35^\\circ$. En del av ljuset reflekteras och en del bryts ned i vattnet.
+
+${makeRefraction({ i: 35, b: 25.5, iLabel: '35°', bLabel: 'b', medium1: 'Luft', medium2: 'Vatten', reflected: true })}
+
+a) Hur stor är reflexionsvinkeln?&emsp;&emsp;b) Hur stor är brytningsvinkeln?`,
+            answer: { value: 26, unit: '°', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 35, unit: '°' },
+                { del: 'b', value: 26, unit: '°', tol: 0.03 },
+            ],
+            solution: `**a)** Enligt reflexionslagen är reflexionsvinkeln lika stor som infallsvinkeln:
+
+$$ r = i = 35^\\circ $$
+
+**Svar:** Reflexionsvinkeln är $35^\\circ$.
+
+**b)** Brytningslagen löst för $\\sin b$:
+
+$$ n_1 \\cdot \\sin i = n_2 \\cdot \\sin b \\quad\\Leftrightarrow\\quad \\sin b = \\frac{n_1 \\cdot \\sin i}{n_2} $$
+
+$$
+\\left[ \\begin{array}{l}
+n_1 = 1{,}00\\ (\\text{luft}) \\\\
+i = 35^\\circ \\\\
+n_2 = 1{,}33\\ (\\text{vatten})
+\\end{array} \\right]
+$$
+
+$$ \\sin b = \\frac{1{,}00 \\cdot \\sin 35^\\circ}{1{,}33} = \\frac{0{,}5736}{1{,}33} = 0{,}4313 $$
+
+$$ b = \\sin^{-1}(0{,}4313) = 25{,}5\\ldots^\\circ \\approx 26^\\circ $$
+
+Brytningsvinkeln är mindre än infallsvinkeln, vilket stämmer: strålen går in i ett optiskt tätare medium och bryts mot normalen.
+
+**Svar:** Brytningsvinkeln är $26^\\circ$.`,
+        },
+        {
+            level: 1,
+            question: `I en laboration lyser en grupp elever med en laser från luft mot ett genomskinligt block av ett okänt material. De mäter infallsvinkeln $i = 60^\\circ$ och brytningsvinkeln $b = 36^\\circ$. Bestäm materialets brytningsindex.`,
+            answer: { value: 1.47, unit: '' },
+            solution: `Brytningslagen löst för brytningsindex i medium 2:
+
+$$ n_1 \\cdot \\sin i = n_2 \\cdot \\sin b \\quad\\Leftrightarrow\\quad n_2 = \\frac{n_1 \\cdot \\sin i}{\\sin b} $$
+
+$$
+\\left[ \\begin{array}{l}
+n_1 = 1{,}00\\ (\\text{luft}) \\\\
+i = 60^\\circ \\\\
+b = 36^\\circ
+\\end{array} \\right]
+$$
+
+$$ n_2 = \\frac{1{,}00 \\cdot \\sin 60^\\circ}{\\sin 36^\\circ} = \\frac{0{,}8660}{0{,}5878} = 1{,}473\\ldots \\approx 1{,}47 $$
+
+**Svar:** Materialets brytningsindex är 1,47.`,
+        },
+        {
+            level: 2,
+            question: `En elevgrupp undersöker en genomskinlig gelé. De skickar in en laserstråle från luft med fyra olika infallsvinklar och mäter brytningsvinkeln varje gång.
+
+| Infallsvinkel, *i* | Brytningsvinkel, *b* |
+| --- | --- |
+| 20° | 13,5° |
+| 35° | 23,5° |
+| 50° | 32,0° |
+| 65° | 38,5° |
+
+a) Bestäm geléns brytningsindex som medelvärdet av de fyra mätningarna.<br>b) Hur stor är ljusets hastighet i gelén? Ange svaret i m/s.`,
+            answer: { value: 2.07e8, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 1.45, unit: '' },
+                { del: 'b', value: 2.07e8, unit: 'm/s' },
+            ],
+            solution: `**a)** För varje mätning ger brytningslagen med $n_1 = 1{,}00$ för luft:
+
+$$ n_2 = \\frac{n_1 \\cdot \\sin i}{\\sin b} = \\frac{\\sin i}{\\sin b} $$
+
+| *i* | *b* | $\\sin i$ | $\\sin b$ | $n_2 = \\dfrac{\\sin i}{\\sin b}$ |
+| --- | --- | --- | --- | --- |
+| 20° | 13,5° | 0,3420 | 0,2334 | 1,465 |
+| 35° | 23,5° | 0,5736 | 0,3987 | 1,438 |
+| 50° | 32,0° | 0,7660 | 0,5299 | 1,446 |
+| 65° | 38,5° | 0,9063 | 0,6225 | 1,456 |
+
+Medelvärdet:
+
+$$ n_2 = \\frac{1{,}465 + 1{,}438 + 1{,}446 + 1{,}456}{4} = \\frac{5{,}805}{4} = 1{,}45125 \\approx 1{,}45 $$
+
+De fyra värdena skiljer sig bara i andra decimalen, så mätningarna stämmer bra med brytningslagen.
+
+**Svar:** Geléns brytningsindex är 1,45.
+
+**b)** Ljusets hastighet ur brytningsindex:
+
+$$ n = \\frac{c}{v} \\quad\\Leftrightarrow\\quad v = \\frac{c}{n} = \\frac{2{,}998 \\cdot 10^{8}}{1{,}45125} = 2{,}0658\\ldots \\cdot 10^{8}\\ \\mathrm{m/s} \\approx 2{,}07 \\cdot 10^{8}\\ \\mathrm{m/s} $$
+
+**Svar:** Ljusets hastighet i gelén är $2{,}07 \\cdot 10^{8}\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 2,
+            question: `En optisk fiber för internettrafik är $12\\ \\mathrm{km}$ lång och har brytningsindex $1{,}47$. Räkna med $c = 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}$ och anta att ljuset går rakt fram längs fibern.<br>a) Hur lång tid tar det för en ljuspuls att gå genom hela fibern?<br>b) Hur mycket längre tid tar det än om ljuset hade gått samma sträcka i vakuum?<br>Ange svaren i mikrosekunder (µs).`,
+            answer: { value: 19, unit: 'µs' },
+            delsvar: [
+                { del: 'a', value: 59, unit: 'µs' },
+                { del: 'b', value: 19, unit: 'µs' },
+            ],
+            solution: `**a)** Först ljusets hastighet i fibern ur brytningsindex:
+
+$$ n = \\frac{c}{v} \\quad\\Leftrightarrow\\quad v = \\frac{c}{n} = \\frac{2{,}998 \\cdot 10^{8}}{1{,}47} = 2{,}0394\\ldots \\cdot 10^{8}\\ \\mathrm{m/s} $$
+
+Tiden är sträckan delat med hastigheten:
+
+$$ t = \\frac{s}{v} $$
+
+$$
+\\left[ \\begin{array}{l}
+s = 12\\ \\mathrm{km} = 12\\,000\\ \\mathrm{m} \\\\
+v = 2{,}0394\\ldots \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ t = \\frac{12\\,000}{2{,}0394 \\cdot 10^{8}} = 5{,}884 \\cdot 10^{-5}\\ \\mathrm{s} = 58{,}84\\ \\mu\\mathrm{s} \\approx 59\\ \\mu\\mathrm{s} $$
+
+**Svar:** Ljuspulsen behöver $59\\ \\mu\\mathrm{s}$ genom fibern.
+
+**b)** I vakuum går ljuset med hastigheten *c*:
+
+$$ t_0 = \\frac{s}{c} = \\frac{12\\,000}{2{,}998 \\cdot 10^{8}} = 4{,}003 \\cdot 10^{-5}\\ \\mathrm{s} = 40{,}03\\ \\mu\\mathrm{s} $$
+
+Skillnaden:
+
+$$ \\Delta t = t - t_0 = 58{,}84 - 40{,}03 = 18{,}81\\ \\mu\\mathrm{s} \\approx 19\\ \\mu\\mathrm{s} $$
+
+Restiden i fibern blir alltså nästan 50 % längre, vilket stämmer med att ljuset är $1{,}47$ gånger så långsamt där.
+
+**Svar:** Det tar $19\\ \\mu\\mathrm{s}$ längre tid än i vakuum.`,
+        },
+        {
+            level: 2,
+            question: `En vattentät laserpekare ligger på botten av en bassäng, där vattnet $(n = 1{,}33)$ är $1{,}8\\ \\mathrm{m}$ djupt. Strålen är riktad så att den når vattenytan $1{,}2\\ \\mathrm{m}$ från laserpekaren, räknat i sidled. Strålen fortsätter upp i luften.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 16 420 250" style="display:block;margin:16px auto;max-width:567px;width:100%;height:auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:4px;font-family:Poppins,sans-serif"><rect x="40" y="80" width="360" height="144" fill="rgba(135,180,210,0.32)"/><line x1="40.0" y1="80.0" x2="400.0" y2="80.0" stroke="#4f7fa6" stroke-width="1.8" stroke-linecap="butt"/><line x1="38.0" y1="50.0" x2="38.0" y2="226.0" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><line x1="402.0" y1="50.0" x2="402.0" y2="226.0" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><line x1="37.0" y1="225.5" x2="403.0" y2="225.5" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><line x1="149.2" y1="190.5" x2="226.0" y2="80.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="195.3,124.2 193.9,134.2 186.4,128.9" fill="#c8324a"/><polygon points="153.4,193.3 145.1,187.6 125.9,215.7 134.1,221.3" fill="#3a3f47" stroke="#0f1620" stroke-width="1"/><polygon points="153.4,193.3 145.1,187.6 142.8,190.9 151.1,196.6" fill="#c9ccd1"/><line x1="226.0" y1="26.0" x2="226.0" y2="140.0" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="226.0" y1="80.0" x2="279.1" y2="31.4" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="255.2,53.3 251.7,62.7 245.5,55.9" fill="#c8324a"/><path d="M 226.0 52.0 A 28 28 0 0 1 246.7 61.1" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="242.5" y="47.0" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">b</tspan></text><line x1="320.0" y1="80.0" x2="320.0" y2="224.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="320.0,80.0 322.6,85.4 317.4,85.4" fill="#6b6658"/><polygon points="320.0,224.0 317.4,218.6 322.6,218.6" fill="#6b6658"/><text x="327.0" y="156.0" font-size="13" fill="#0f1620" text-anchor="start">1,8 m</text><line x1="130.0" y1="240.0" x2="226.0" y2="240.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="130.0,240.0 135.4,237.4 135.4,242.6" fill="#6b6658"/><polygon points="226.0,240.0 220.6,242.6 220.6,237.4" fill="#6b6658"/><text x="178.0" y="256.0" font-size="13" fill="#0f1620" text-anchor="middle">1,2 m</text><line x1="130.0" y1="228.0" x2="130.0" y2="246.0" stroke="#6b6658" stroke-width="0.9" stroke-linecap="butt"/><line x1="226.0" y1="84.0" x2="226.0" y2="246.0" stroke="#6b6658" stroke-width="0.9" stroke-dasharray="2 3" stroke-linecap="butt"/><text x="390.0" y="70.0" font-size="13" fill="#3a4250" text-anchor="end">Luft</text><text x="390.0" y="100.0" font-size="13" fill="#3a4250" text-anchor="end">Vatten</text></svg>
+
+Hur stor vinkel *b* bildar strålen i luften med lodlinjen? Ange svaret i grader.`,
+            answer: { value: 48, unit: '°' },
+            solution: `Normalen mot den vågräta vattenytan är lodrät. Infallsvinkeln *i* i vattnet är vinkeln mellan strålen och lodlinjen, och den får vi ur den rätvinkliga triangeln med djupet som närliggande katet och sidavståndet som motstående katet:
+
+$$ \\tan i = \\frac{1{,}2}{1{,}8} = 0{,}6667 \\quad\\Rightarrow\\quad i = 33{,}69^\\circ $$
+
+Brytningslagen vid vattenytan, med vattnet som medium 1 och luften som medium 2:
+
+$$ n_1 \\cdot \\sin i = n_2 \\cdot \\sin b \\quad\\Leftrightarrow\\quad \\sin b = \\frac{n_1 \\cdot \\sin i}{n_2} $$
+
+$$
+\\left[ \\begin{array}{l}
+n_1 = 1{,}33\\ (\\text{vatten}) \\\\
+i = 33{,}69^\\circ \\\\
+n_2 = 1{,}00\\ (\\text{luft})
+\\end{array} \\right]
+$$
+
+$$ \\sin b = \\frac{1{,}33 \\cdot \\sin 33{,}69^\\circ}{1{,}00} = 1{,}33 \\cdot 0{,}5547 = 0{,}7378 $$
+
+$$ b = \\sin^{-1}(0{,}7378) = 47{,}54^\\circ \\approx 48^\\circ $$
+
+Vinkeln i luften är större än i vattnet. Det är rimligt, eftersom strålen går från ett optiskt tätare till ett optiskt tunnare medium och bryts från normalen.
+
+**Svar:** Strålen bildar vinkeln $48^\\circ$ med lodlinjen.`,
+        },
+        {
+            level: 2,
+            question: `En ljusstråle går från ett okänt kristallmaterial X in i glas med brytningsindex $1{,}52$. Infallsvinkeln i kristallen är $40^\\circ$ och brytningsvinkeln i glaset är $48^\\circ$.<br>a) Bestäm brytningsindex för kristallen X.<br>b) Hur stor är ljusets hastighet i kristallen? Ange svaret i m/s.`,
+            answer: { value: 1.71e8, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 1.76, unit: '' },
+                { del: 'b', value: 1.71e8, unit: 'm/s' },
+            ],
+            solution: `**a)** Kristallen är medium 1 och glaset medium 2. Brytningslagen löst för $n_1$:
+
+$$ n_1 \\cdot \\sin i = n_2 \\cdot \\sin b \\quad\\Leftrightarrow\\quad n_1 = \\frac{n_2 \\cdot \\sin b}{\\sin i} $$
+
+$$
+\\left[ \\begin{array}{l}
+n_2 = 1{,}52\\ (\\text{glas}) \\\\
+b = 48^\\circ \\\\
+i = 40^\\circ
+\\end{array} \\right]
+$$
+
+$$ n_1 = \\frac{1{,}52 \\cdot \\sin 48^\\circ}{\\sin 40^\\circ} = \\frac{1{,}52 \\cdot 0{,}7431}{0{,}6428} = 1{,}757\\ldots \\approx 1{,}76 $$
+
+Rimlighet: strålen bryts från normalen $(b > i)$ när den går in i glaset. Då är glaset optiskt tunnare än kristallen, och mycket riktigt är $1{,}76 > 1{,}52$.
+
+**Svar:** Kristallens brytningsindex är 1,76.
+
+**b)** Ljusets hastighet i kristallen:
+
+$$ n = \\frac{c}{v} \\quad\\Leftrightarrow\\quad v = \\frac{c}{n} = \\frac{2{,}998 \\cdot 10^{8}}{1{,}7573} = 1{,}706\\ldots \\cdot 10^{8}\\ \\mathrm{m/s} \\approx 1{,}71 \\cdot 10^{8}\\ \\mathrm{m/s} $$
+
+**Svar:** Ljusets hastighet i kristallen är $1{,}71 \\cdot 10^{8}\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 2,
+            question: `Tre genomskinliga material A, B och C provas på samma sätt: en ljusstråle i luft träffar materialet med infallsvinkeln $45^\\circ$. Brytningsvinklarna blir $30^\\circ$ i A, $19^\\circ$ i B och $26^\\circ$ i C.<br>a) Rangordna materialen efter ljusets hastighet, från högst till lägst. Motivera utan att räkna ut några hastigheter.<br>b) Beräkna ljusets hastighet i det material där den är lägst. Ange svaret i m/s.`,
+            answer: { value: 1.4e8, unit: 'm/s', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1.4e8, unit: 'm/s', tol: 0.03 },
+            ],
+            solution: `**a)** Med samma infallsvinkel i luft är vänsterledet i brytningslagen lika stort för alla tre materialen:
+
+$$ 1{,}00 \\cdot \\sin 45^\\circ = n_2 \\cdot \\sin b $$
+
+Produkten $n_2 \\cdot \\sin b$ är alltså densamma. Ju mindre brytningsvinkeln är, desto större måste brytningsindex vara. Och eftersom $v = \\dfrac{c}{n}$ ger större brytningsindex lägre hastighet.
+
+Brytningsvinkeln är störst i A $(30^\\circ)$, sedan C $(26^\\circ)$ och minst i B $(19^\\circ)$. Hastigheten är då högst i A och lägst i B.
+
+**Svar:** A, C, B. Ljuset går snabbast i A och långsammast i B.
+
+**b)** Brytningsindex för B ur brytningslagen:
+
+$$ n_\\mathrm{B} = \\frac{1{,}00 \\cdot \\sin 45^\\circ}{\\sin 19^\\circ} = \\frac{0{,}7071}{0{,}3256} = 2{,}172 $$
+
+Hastigheten:
+
+$$ v = \\frac{c}{n_\\mathrm{B}} = \\frac{2{,}998 \\cdot 10^{8}}{2{,}172} = 1{,}380 \\cdot 10^{8}\\ \\mathrm{m/s} \\approx 1{,}4 \\cdot 10^{8}\\ \\mathrm{m/s} $$
+
+Vinklarna är givna med två värdesiffror, så svaret avrundas till två. Ett brytningsindex över 2 är högt men inte orimligt: diamant har 2,42.
+
+**Svar:** Ljusets hastighet i B är $1{,}4 \\cdot 10^{8}\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 3,
+            question: `En ljusstråle i luft träffar en planparallell glasskiva, alltså en skiva där de två ytorna är parallella. Skivan har tjockleken *t* och brytningsindex *n*. Infallsvinkeln är *i* och brytningsvinkeln i glaset *b*. Strålen kommer ut på andra sidan och har då förskjutits sträckan *d* i sidled, räknat vinkelrätt mot strålens riktning.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 18 400 262" style="display:block;margin:16px auto;max-width:540px;width:100%;height:auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:4px;font-family:Poppins,sans-serif"><rect x="20" y="100" width="380" height="100" fill="rgba(120,185,175,0.30)"/><line x1="20.0" y1="100.0" x2="400.0" y2="100.0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="20.0" y1="200.0" x2="400.0" y2="200.0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="150.0" y1="40.0" x2="150.0" y2="140.0" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="219.3" y1="160.0" x2="219.3" y2="258.0" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="63.4" y1="50.0" x2="150.0" y2="100.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="111.0,77.5 100.9,77.0 105.5,69.0" fill="#c8324a"/><line x1="150.0" y1="100.0" x2="219.3" y2="200.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="191.6,160.0 182.7,155.2 190.2,150.0" fill="#c8324a"/><line x1="219.3" y1="200.0" x2="299.0" y2="246.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="263.1,225.3 253.1,224.8 257.7,216.8" fill="#c8324a"/><line x1="150.0" y1="100.0" x2="444.4" y2="270.0" stroke="#c8324a" stroke-width="1.3" stroke-dasharray="6 4" stroke-linecap="butt"/><path d="M 150.0 70.0 A 30 30 0 0 0 124.0 85.0" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="128.0" y="66.4" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">i</tspan></text><path d="M 150.0 130.0 A 30 30 0 0 0 167.1 124.7" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="162.8" y="145.5" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">b</tspan></text><line x1="295.5" y1="184.0" x2="269.6" y2="229.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="295.5,184.0 295.1,190.0 290.6,187.4" fill="#6b6658"/><polygon points="269.6,229.0 270.0,223.0 274.5,225.6" fill="#6b6658"/><text x="294.5" y="208.5" font-size="14" fill="#0f1620" text-anchor="start"><tspan font-style="italic">d</tspan></text><line x1="48.0" y1="100.0" x2="48.0" y2="200.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="48.0,100.0 50.6,105.4 45.4,105.4" fill="#6b6658"/><polygon points="48.0,200.0 45.4,194.6 50.6,194.6" fill="#6b6658"/><text x="56.0" y="155.0" font-size="14" fill="#0f1620" text-anchor="start"><tspan font-style="italic">t</tspan></text><text x="392.0" y="90.0" font-size="13" fill="#3a4250" text-anchor="end">Luft</text><text x="392.0" y="120.0" font-size="13" fill="#3a4250" text-anchor="end">Glas</text><text x="392.0" y="220.0" font-size="13" fill="#3a4250" text-anchor="end">Luft</text></svg>
+
+a) Visa att strålen som kommer ut är parallell med den infallande strålen.<br>b) Visa att sidoförskjutningen är $d = \\dfrac{t \\cdot \\sin(i - b)}{\\cos b}$.<br>c) Beräkna *d* för en skiva med $t = 8{,}0\\ \\mathrm{mm}$ och $n = 1{,}52$ när $i = 60^\\circ$. Ange svaret i mm.`,
+            answer: { value: 4.2, unit: 'mm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 4.2, unit: 'mm' },
+            ],
+            solution: `**a)** Vid den övre ytan går strålen från luft till glas:
+
+$$ 1{,}00 \\cdot \\sin i = n \\cdot \\sin b \\tag{1} $$
+
+Ytorna är parallella, så normalerna vid de två träffpunkterna är också parallella. Strålen i glaset skär båda normalerna, och vinklarna mellan strålen och normalerna är alternatvinklar. Infallsvinkeln mot den undre ytan är därför också *b*.
+
+Vid den undre ytan går strålen från glas till luft. Kalla vinkeln i luften under skivan *e*:
+
+$$ n \\cdot \\sin b = 1{,}00 \\cdot \\sin e \\tag{2} $$
+
+Vänsterledet i (2) är samma produkt som högerledet i (1), $n \\cdot \\sin b$. Alltså är $\\sin e = \\sin i$, och eftersom båda vinklarna ligger mellan $0^\\circ$ och $90^\\circ$ är $e = i$. Den utgående strålen bildar samma vinkel med den lodräta normalen som den infallande, så de två strålarna är parallella.
+
+**Svar:** Strålen kommer ut med vinkeln *i* mot normalen, alltså parallell med den infallande strålen.
+
+**b)** Låt *s* vara sträckan som strålen går i glaset. Skivans tjocklek *t* är den närliggande kateten till vinkeln *b* i triangeln med *s* som hypotenusa:
+
+$$ \\cos b = \\frac{t}{s} \\quad\\Leftrightarrow\\quad s = \\frac{t}{\\cos b} $$
+
+Den streckade förlängningen av den infallande strålen bildar vinkeln *i* med normalen och strålen i glaset vinkeln *b*. Vinkeln mellan dem vid den övre träffpunkten är därför $i - b$. Sidoförskjutningen *d* är det vinkelräta avståndet från den undre träffpunkten till förlängningen, alltså den motstående kateten till vinkeln $i - b$ i en rätvinklig triangel med hypotenusan *s*:
+
+$$ d = s \\cdot \\sin(i - b) = \\frac{t \\cdot \\sin(i - b)}{\\cos b} $$
+
+**Svar:** Sidoförskjutningen är $d = \\dfrac{t \\cdot \\sin(i - b)}{\\cos b}$, vilket skulle visas.
+
+**c)** Först brytningsvinkeln ur (1):
+
+$$ \\sin b = \\frac{\\sin 60^\\circ}{1{,}52} = \\frac{0{,}8660}{1{,}52} = 0{,}5698 \\quad\\Rightarrow\\quad b = 34{,}73^\\circ $$
+
+$$
+\\left[ \\begin{array}{l}
+t = 8{,}0\\ \\mathrm{mm} \\\\
+i = 60^\\circ \\\\
+b = 34{,}73^\\circ
+\\end{array} \\right]
+$$
+
+$$ d = \\frac{8{,}0 \\cdot \\sin(60^\\circ - 34{,}73^\\circ)}{\\cos 34{,}73^\\circ} = \\frac{8{,}0 \\cdot 0{,}4268}{0{,}8218} = 4{,}155\\ \\mathrm{mm} \\approx 4{,}2\\ \\mathrm{mm} $$
+
+Rimlighet: förskjutningen är mindre än skivans tjocklek. Formeln ger också $d = 0$ när $i = 0^\\circ$ (då är $b = 0^\\circ$), vilket stämmer med att en stråle vinkelrätt mot skivan går rakt igenom.
+
+**Svar:** Sidoförskjutningen är $4{,}2\\ \\mathrm{mm}$.`,
+        },
+        {
+            level: 3,
+            question: `Ett mynt ligger på botten av en bassäng med vattendjupet *h*. Den som tittar nästan rakt uppifrån ser myntet på det mindre djupet *h*′. Figuren är ritad med överdrivna vinklar.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -36 360 260" style="display:block;margin:16px auto;max-width:486px;width:100%;height:auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:4px;font-family:Poppins,sans-serif"><rect x="30" y="70" width="340" height="140" fill="rgba(135,180,210,0.32)"/><line x1="30.0" y1="70.0" x2="370.0" y2="70.0" stroke="#4f7fa6" stroke-width="1.8" stroke-linecap="butt"/><line x1="28.0" y1="34.0" x2="28.0" y2="212.0" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><line x1="372.0" y1="34.0" x2="372.0" y2="212.0" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><line x1="27.0" y1="211.5" x2="373.0" y2="211.5" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><ellipse cx="150" cy="207" rx="11" ry="3" fill="#c79a3a" stroke="#8a6a22" stroke-width="1"/><ellipse cx="150" cy="169.1" rx="11" ry="3" fill="none" stroke="#8a6a22" stroke-width="1.2" stroke-dasharray="3 2"/><line x1="150.0" y1="44.0" x2="150.0" y2="204.0" stroke="#5a6172" stroke-width="1" stroke-dasharray="2 3" stroke-linecap="butt"/><line x1="150.0" y1="206.0" x2="203.7" y2="70.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="179.6,131.2 180.5,141.3 172.0,137.9" fill="#c8324a"/><line x1="203.7" y1="70.0" x2="243.8" y2="-3.8" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="223.8,33.1 223.5,43.2 215.4,38.8" fill="#c8324a"/><line x1="203.7" y1="70.0" x2="150.0" y2="169.1" stroke="#c8324a" stroke-width="1.3" stroke-dasharray="6 4" stroke-linecap="butt"/><line x1="203.7" y1="14.0" x2="203.7" y2="140.0" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="butt"/><path d="M 203.7 104.0 A 34 34 0 0 1 191.6 101.7" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="195.2" y="120.7" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">i</tspan></text><path d="M 203.7 40.0 A 30 30 0 0 1 218.0 43.6" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="214.3" y="32.8" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">b</tspan></text><g transform="translate(253.8 -11.8) rotate(118.5)"><path d="M -14 0 Q 0 -9 14 0 Q 0 9 -14 0 Z" fill="#fff" stroke="#0f1620" stroke-width="1.4"/><circle cx="0" cy="0" r="4.6" fill="#4f7197"/><circle cx="0" cy="0" r="2" fill="#0f1620"/></g><line x1="70.0" y1="70.0" x2="70.0" y2="210.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="70.0,70.0 72.6,75.4 67.4,75.4" fill="#6b6658"/><polygon points="70.0,210.0 67.4,204.6 72.6,204.6" fill="#6b6658"/><text x="64.0" y="144.0" font-size="14" fill="#0f1620" text-anchor="end"><tspan font-style="italic">h</tspan></text><line x1="105.0" y1="70.0" x2="105.0" y2="169.1" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="105.0,70.0 107.6,75.4 102.4,75.4" fill="#6b6658"/><polygon points="105.0,169.1 102.4,163.7 107.6,163.7" fill="#6b6658"/><text x="99.0" y="123.6" font-size="14" fill="#0f1620" text-anchor="end"><tspan font-style="italic">h</tspan>′</text><line x1="70.0" y1="169.1" x2="138.0" y2="169.1" stroke="#6b6658" stroke-width="0.8" stroke-dasharray="2 3" stroke-linecap="butt"/><line x1="70.0" y1="210.0" x2="138.0" y2="210.0" stroke="#6b6658" stroke-width="0.8" stroke-dasharray="2 3" stroke-linecap="butt"/><line x1="150.0" y1="58.0" x2="203.7" y2="58.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="150.0,58.0 155.4,55.4 155.4,60.6" fill="#6b6658"/><polygon points="203.7,58.0 198.3,60.6 198.3,55.4" fill="#6b6658"/><text x="176.9" y="52.0" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">x</tspan></text><text x="362.0" y="60.0" font-size="13" fill="#3a4250" text-anchor="end">Luft</text><text x="362.0" y="90.0" font-size="13" fill="#3a4250" text-anchor="end">Vatten</text></svg>
+
+a) Visa att $h' \\approx \\dfrac{h}{n}$ när man tittar nästan lodrätt ned, där *n* är vattnets brytningsindex. Utnyttja att $\\tan \\alpha \\approx \\sin \\alpha$ för små vinklar *α*.<br>b) Sett rakt uppifrån ser en bassäng ut att vara $1{,}5\\ \\mathrm{m}$ djup. Hur djup är den i verkligheten? Vattnets brytningsindex är $1{,}33$. Ange svaret i m.`,
+            answer: { value: 2.0, unit: 'm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.0, unit: 'm' },
+            ],
+            solution: `**a)** Strålen från myntet träffar ytan på avståndet *x* i sidled från lodlinjen genom myntet. Ögat följer strålen bakåt i rak linje, den streckade linjen i figuren, och ser därför myntet där linjen skär lodlinjen, på djupet *h*′.
+
+I vattnet bildar strålen infallsvinkeln *i* med normalen. Den rätvinkliga triangeln med kateterna *h* och *x* ger
+
+$$ x = h \\cdot \\tan i \\tag{1} $$
+
+Den streckade linjen har samma riktning som strålen i luften och bildar alltså vinkeln *b* med normalen. Triangeln med kateterna *h*′ och *x* ger
+
+$$ x = h' \\cdot \\tan b \\tag{2} $$
+
+Samma *x* i (1) och (2):
+
+$$ h \\cdot \\tan i = h' \\cdot \\tan b \\quad\\Leftrightarrow\\quad h' = h \\cdot \\frac{\\tan i}{\\tan b} $$
+
+När man tittar nästan lodrätt ned är båda vinklarna små, och då är $\\tan i \\approx \\sin i$ och $\\tan b \\approx \\sin b$:
+
+$$ h' \\approx h \\cdot \\frac{\\sin i}{\\sin b} $$
+
+Brytningslagen vid ytan, där ljuset går från vatten till luft:
+
+$$ n \\cdot \\sin i = 1{,}00 \\cdot \\sin b \\quad\\Leftrightarrow\\quad \\frac{\\sin i}{\\sin b} = \\frac{1}{n} $$
+
+Detta insatt ger
+
+$$ h' \\approx \\frac{h}{n} $$
+
+**Svar:** Det skenbara djupet är $h' \\approx \\dfrac{h}{n}$, vilket skulle visas.
+
+**b)** Sambandet från a) löst för det verkliga djupet:
+
+$$ h' = \\frac{h}{n} \\quad\\Leftrightarrow\\quad h = n \\cdot h' $$
+
+$$
+\\left[ \\begin{array}{l}
+n = 1{,}33 \\\\
+h' = 1{,}5\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ h = 1{,}33 \\cdot 1{,}5 = 1{,}995\\ \\mathrm{m} \\approx 2{,}0\\ \\mathrm{m} $$
+
+En bassäng är alltså ungefär en tredjedel djupare än den ser ut. Det är samma effekt som får en penna i ett vattenglas att se bruten ut.
+
+**Svar:** Bassängen är $2{,}0\\ \\mathrm{m}$ djup.`,
+        },
+        {
+            level: 3,
+            question: `Ljus går inifrån en glasskiva $(n = 1{,}52)$ mot glasets yta och vidare ut i luft.<br>a) Beräkna brytningsvinkeln i luften när infallsvinkeln i glaset är $30^\\circ$.<br>b) Använd brytningslagen för att undersöka vad som händer när infallsvinkeln i glaset är $50^\\circ$. Vad blir det av ljuset?<br>c) Bestäm den största infallsvinkel i glaset för vilken ljus kan komma ut i luften. Ange svaret i grader.`,
+            answer: { value: 41, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 49, unit: '°' },
+                { del: 'b' },
+                { del: 'c', value: 41, unit: '°' },
+            ],
+            solution: `Glaset är medium 1 och luften medium 2, och brytningslagen löst för $\\sin b$ är
+
+$$ n_1 \\cdot \\sin i = n_2 \\cdot \\sin b \\quad\\Leftrightarrow\\quad \\sin b = \\frac{n_1 \\cdot \\sin i}{n_2} = \\frac{1{,}52 \\cdot \\sin i}{1{,}00} \\tag{1} $$
+
+**a)** Med $i = 30^\\circ$ ger (1)
+
+$$ \\sin b = 1{,}52 \\cdot \\sin 30^\\circ = 1{,}52 \\cdot 0{,}500 = 0{,}760 \\quad\\Rightarrow\\quad b = \\sin^{-1}(0{,}760) = 49{,}46^\\circ \\approx 49^\\circ $$
+
+Strålen bryts från normalen, som den ska när den går till ett optiskt tunnare medium.
+
+**Svar:** Brytningsvinkeln är $49^\\circ$.
+
+**b)** Med $i = 50^\\circ$ ger (1)
+
+$$ \\sin b = 1{,}52 \\cdot \\sin 50^\\circ = 1{,}52 \\cdot 0{,}7660 = 1{,}164 $$
+
+Sinus för en vinkel kan aldrig vara större än 1, så det finns ingen brytningsvinkel som uppfyller brytningslagen. Det betyder att ingen bruten stråle kan uppstå, och inget ljus kommer ut i luften. Men en stråle mot en gränsyta reflekteras alltid till en del, och här blir reflexionen hela svaret: allt ljus reflekteras tillbaka in i glaset enligt reflexionslagen, med reflexionsvinkeln $50^\\circ$.
+
+**Svar:** Ingen stråle kommer ut i luften, utan allt ljus reflekteras tillbaka in i glaset.
+
+**c)** Gränsen går där brytningsvinkeln just når sitt största möjliga värde, $b = 90^\\circ$, så att strålen strycker längs ytan. Då är $\\sin b = 1$, och (1) ger
+
+$$ 1{,}52 \\cdot \\sin i = 1{,}00 \\cdot 1 \\quad\\Leftrightarrow\\quad \\sin i = \\frac{1}{1{,}52} = 0{,}6579 \\quad\\Rightarrow\\quad i = \\sin^{-1}(0{,}6579) = 41{,}14^\\circ \\approx 41^\\circ $$
+
+Rimlighet: $30^\\circ$ i a) ligger under gränsen och ger en bruten stråle, och $50^\\circ$ i b) ligger över gränsen och ger ingen. Svaret ligger mellan dem, som det ska.
+
+**Svar:** Den största infallsvinkeln är $41^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `En lampa sitter i punkten A, $3{,}0\\ \\mathrm{m}$ ovanför en lugn vattenyta $(n = 1{,}33)$. En dykare har ögat i punkten B, $2{,}0\\ \\mathrm{m}$ under ytan. Avståndet mellan A och B i sidled är $4{,}0\\ \\mathrm{m}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 410 278" style="display:block;margin:16px auto;max-width:533px;width:100%;height:auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:4px;font-family:Poppins,sans-serif"><rect x="30" y="178" width="370" height="120" fill="rgba(135,180,210,0.32)"/><line x1="30.0" y1="178.0" x2="400.0" y2="178.0" stroke="#4f7fa6" stroke-width="1.8" stroke-linecap="butt"/><circle cx="80" cy="40" r="4" fill="#0f1620"/><text x="70.0" y="45.0" font-size="14" fill="#0f1620" text-anchor="end">A</text><circle cx="264" cy="270" r="4" fill="#0f1620"/><text x="274.0" y="275.0" font-size="14" fill="#0f1620" text-anchor="start">B</text><line x1="80.0" y1="45.0" x2="80.0" y2="178.0" stroke="#6b6658" stroke-width="0.9" stroke-dasharray="2 3" stroke-linecap="butt"/><line x1="264.0" y1="178.0" x2="264.0" y2="265.0" stroke="#6b6658" stroke-width="0.9" stroke-dasharray="2 3" stroke-linecap="butt"/><line x1="58.0" y1="40.0" x2="58.0" y2="178.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="58.0,40.0 60.6,45.4 55.4,45.4" fill="#6b6658"/><polygon points="58.0,178.0 55.4,172.6 60.6,172.6" fill="#6b6658"/><text x="52.0" y="113.0" font-size="13" fill="#0f1620" text-anchor="end">3,0 m</text><line x1="286.0" y1="178.0" x2="286.0" y2="270.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="286.0,178.0 288.6,183.4 283.4,183.4" fill="#6b6658"/><polygon points="286.0,270.0 283.4,264.6 288.6,264.6" fill="#6b6658"/><text x="292.0" y="228.0" font-size="13" fill="#0f1620" text-anchor="start">2,0 m</text><line x1="80.0" y1="160.0" x2="264.0" y2="160.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="80.0,160.0 85.4,157.4 85.4,162.6" fill="#6b6658"/><polygon points="264.0,160.0 258.6,162.6 258.6,157.4" fill="#6b6658"/><text x="172.0" y="153.0" font-size="13" fill="#0f1620" text-anchor="middle">4,0 m</text><text x="392.0" y="168.0" font-size="13" fill="#3a4250" text-anchor="end">Luft</text><text x="392.0" y="198.0" font-size="13" fill="#3a4250" text-anchor="end">Vatten</text></svg>
+
+Ljuset från lampan som når dykarens öga bryts i en punkt på vattenytan. Hur långt i sidled från punkten rakt under A ligger den? Ange svaret i m.`,
+            answer: { value: 2.8, unit: 'm' },
+            solution: `Kalla avståndet i sidled från punkten rakt under A till träffpunkten P för *x*. Från P till punkten rakt ovanför B är det då $4{,}0 - x$.
+
+Infallsvinkeln *i* i luften är vinkeln mellan strålen AP och den lodräta normalen. I den rätvinkliga triangeln med kateterna 3,0 och *x* är *x* motstående katet och AP hypotenusa:
+
+$$ \\sin i = \\frac{x}{\\sqrt{x^2 + 3{,}0^2}} \\tag{1} $$
+
+På samma sätt i vattnet, med kateterna 2,0 och $4{,}0 - x$:
+
+$$ \\sin b = \\frac{4{,}0 - x}{\\sqrt{(4{,}0 - x)^2 + 2{,}0^2}} \\tag{2} $$
+
+Brytningslagen vid ytan, $1{,}00 \\cdot \\sin i = 1{,}33 \\cdot \\sin b$. Insättning av (1) och (2) ger en ekvation med bara *x* som obekant:
+
+$$ \\frac{x}{\\sqrt{x^2 + 9{,}0}} = 1{,}33 \\cdot \\frac{4{,}0 - x}{\\sqrt{(4{,}0 - x)^2 + 4{,}0}} $$
+
+Ekvationen löses med ett digitalt verktyg, till exempel genom att rita båda leden som funktioner av *x* och avläsa skärningspunkten:
+
+$$ x = 2{,}804\\ \\mathrm{m} $$
+
+Kontroll: med $x = 2{,}804$ blir vänsterledet $\\dfrac{2{,}804}{\\sqrt{2{,}804^2 + 9{,}0}} = 0{,}6828$ och högerledet $1{,}33 \\cdot \\dfrac{1{,}196}{\\sqrt{1{,}196^2 + 4{,}0}} = 1{,}33 \\cdot 0{,}5134 = 0{,}6828$. Ekvationen stämmer.
+
+Rimlighet: en rak linje från A till B hade skurit ytan vid $x = \\dfrac{3{,}0}{5{,}0} \\cdot 4{,}0 = 2{,}4\\ \\mathrm{m}$. Ljuset går en längre bit i luften, där det är snabbare, och en kortare bit i vattnet, där det är långsammare. Det stämmer med Fermats princip: ljuset tar den väg som tar kortast tid, och den vägen bryts så att *x* blir större än 2,4 m.
+
+**Svar:** Ljuset bryts $2{,}8\\ \\mathrm{m}$ i sidled från punkten rakt under lampan.`,
+        },
+        {
+            level: 3,
+            question: `Ett prisma av glas $(n = 1{,}52)$ har formen av en liksidig triangel, så att vinkeln mellan de två sidor som ljuset passerar är $60^\\circ$. En ljusstråle träffar den ena sidan med infallsvinkeln $45^\\circ$, går genom glaset och kommer ut genom den andra sidan.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 14 420 228.5255888325765" style="display:block;margin:16px auto;max-width:567px;width:100%;height:auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:4px;font-family:Poppins,sans-serif"><polygon points="220,34 110.0,224.5 330.0,224.5" fill="rgba(120,185,175,0.30)" stroke="#0f1620" stroke-width="1.6" stroke-linejoin="round"/><line x1="111.0" y1="110.8" x2="194.1" y2="158.8" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="331.8" y1="115.7" x2="248.7" y2="163.7" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="53.2" y1="167.3" x2="159.5" y2="138.8" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="111.7,151.6 104.2,158.4 101.8,149.5" fill="#c8324a"/><line x1="159.5" y1="138.8" x2="283.3" y2="143.7" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="227.6,141.5 218.4,145.7 218.8,136.5" fill="#c8324a"/><line x1="283.3" y1="143.7" x2="379.1" y2="186.9" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="336.0,167.4 325.9,167.9 329.7,159.6" fill="#c8324a"/><path d="M 133.5 123.8 A 30 30 0 0 0 130.5 146.6" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="109.9" y="136.8" font-size="13" fill="#0f1620" text-anchor="middle">45°</text><path d="M 309.3 128.7 A 30 30 0 0 1 310.7 156.0" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="328.3" y="146.0" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">b</tspan>₂</text><path d="M 207.0 56.5 A 26 26 0 0 0 233.0 56.5" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="220.0" y="78.0" font-size="13" fill="#0f1620" text-anchor="middle">60°</text></svg>
+
+a) Bestäm vinkeln $b_2$ mellan den utgående strålen och normalen mot den andra sidan.<br>b) Hur många grader har strålens riktning ändrats totalt när den har passerat prismat?<br>Ange svaren i grader.`,
+            answer: { value: 39, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 54, unit: '°' },
+                { del: 'b', value: 39, unit: '°' },
+            ],
+            solution: `**a)** Vid den första sidan går strålen från luft till glas:
+
+$$ 1{,}00 \\cdot \\sin 45^\\circ = 1{,}52 \\cdot \\sin b_1 \\quad\\Leftrightarrow\\quad \\sin b_1 = \\frac{0{,}7071}{1{,}52} = 0{,}4652 $$
+
+$$ b_1 = \\sin^{-1}(0{,}4652) = 27{,}72^\\circ $$
+
+Nu behövs infallsvinkeln $i_2$ mot den andra sidan. De två normalerna och strålen i glaset bildar tillsammans med prismats topp en fyrhörning: topphörnet $60^\\circ$, två räta vinklar där normalerna möter sidorna, och vinkeln mellan normalerna. Vinkelsumman i en fyrhörning är $360^\\circ$, så normalerna bildar vinkeln $360^\\circ - 90^\\circ - 90^\\circ - 60^\\circ = 120^\\circ$ med varandra. I triangeln som strålen i glaset bildar med de två normalerna är alltså
+
+$$ b_1 + i_2 + 120^\\circ = 180^\\circ \\quad\\Leftrightarrow\\quad i_2 = 60^\\circ - b_1 = 60^\\circ - 27{,}72^\\circ = 32{,}28^\\circ $$
+
+Vid den andra sidan går strålen från glas till luft:
+
+$$ 1{,}52 \\cdot \\sin i_2 = 1{,}00 \\cdot \\sin b_2 $$
+
+$$ \\sin b_2 = 1{,}52 \\cdot \\sin 32{,}28^\\circ = 1{,}52 \\cdot 0{,}5340 = 0{,}8117 \\quad\\Rightarrow\\quad b_2 = 54{,}26^\\circ \\approx 54^\\circ $$
+
+**Svar:** Den utgående strålen bildar vinkeln $54^\\circ$ med normalen.
+
+**b)** Vid den första sidan vrids strålen $45^\\circ - b_1$ mot normalen, och vid den andra sidan vrids den $b_2 - i_2$ från normalen. Båda vridningarna går åt samma håll, mot prismats bas, så de adderas:
+
+$$ \\delta = (45^\\circ - 27{,}72^\\circ) + (54{,}26^\\circ - 32{,}28^\\circ) = 17{,}28^\\circ + 21{,}98^\\circ = 39{,}26^\\circ \\approx 39^\\circ $$
+
+Rimlighet: strålen böjs av mot basen, där glaset är tjockast, som i alla prismor. Riktningsändringen är mindre än $90^\\circ$ och större än vid var och en av ytorna för sig.
+
+**Svar:** Strålens riktning har ändrats $39^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `En dykare simmar $3{,}0\\ \\mathrm{m}$ under en lugn vattenyta $(n = 1{,}33)$ och tittar rakt upp. Hela himlen ovanför vattnet syns då inom en cirkel på ytan med dykaren rakt under mitten. Utanför cirkeln ser ytan ut som en spegel.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 16 420 208" style="display:block;margin:16px auto;max-width:567px;width:100%;height:auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:4px;font-family:Poppins,sans-serif"><rect x="20" y="70" width="400" height="154" fill="rgba(135,180,210,0.32)"/><line x1="20.0" y1="70.0" x2="420.0" y2="70.0" stroke="#4f7fa6" stroke-width="1.8" stroke-linecap="butt"/><line x1="-20.5" y1="50.9" x2="87.8" y2="70.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="33.6,60.4 24.0,63.4 25.6,54.4" fill="#c8324a"/><line x1="87.8" y1="70.0" x2="214.1" y2="184.6" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="150.9,127.3 141.2,124.7 147.4,117.9" fill="#c8324a"/><line x1="460.5" y1="50.9" x2="352.2" y2="70.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="406.4,60.4 414.4,54.4 416.0,63.4" fill="#c8324a"/><line x1="352.2" y1="70.0" x2="225.9" y2="184.6" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="289.1,127.3 292.6,117.9 298.8,124.7" fill="#c8324a"/><line x1="220.0" y1="30.0" x2="220.0" y2="70.0" stroke="#c8324a" stroke-width="1.6" stroke-linecap="butt"/><line x1="220.0" y1="70.0" x2="220.0" y2="178.0" stroke="#c8324a" stroke-width="1.6" stroke-linecap="butt"/><polygon points="220.0,124.0 215.4,115.0 224.6,115.0" fill="#c8324a"/><polygon points="220.0,56.0 215.4,47.0 224.6,47.0" fill="#c8324a"/><line x1="83.1" y1="70.5" x2="356.9" y2="70.5" stroke="#d48b1a" stroke-width="3" stroke-linecap="butt" opacity="0.85"/><g transform="translate(220 194)"><path d="M -15 0 Q 0 -10 15 0 Q 0 10 -15 0 Z" fill="#fff" stroke="#0f1620" stroke-width="1.4"/><circle cx="0" cy="-1" r="4.8" fill="#4f7197"/><circle cx="0" cy="-1" r="2" fill="#0f1620"/></g><line x1="382.9" y1="70.0" x2="382.9" y2="190.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="382.9,70.0 385.5,75.4 380.2,75.4" fill="#6b6658"/><polygon points="382.9,190.0 380.2,184.6 385.5,184.6" fill="#6b6658"/><text x="388.9" y="134.0" font-size="13" fill="#0f1620" text-anchor="start">3,0 m</text><line x1="238.0" y1="190.0" x2="386.9" y2="190.0" stroke="#6b6658" stroke-width="0.8" stroke-dasharray="2 3" stroke-linecap="butt"/><line x1="220.0" y1="48.0" x2="356.9" y2="48.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="220.0,48.0 225.4,45.4 225.4,50.6" fill="#6b6658"/><polygon points="356.9,48.0 351.4,50.6 351.4,45.4" fill="#6b6658"/><text x="288.4" y="40.0" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">r</tspan></text><line x1="356.9" y1="68.0" x2="356.9" y2="42.0" stroke="#6b6658" stroke-width="0.9" stroke-linecap="butt"/><text x="30.0" y="32.0" font-size="13" fill="#3a4250" text-anchor="start">Luft</text><text x="30.0" y="90.0" font-size="13" fill="#3a4250" text-anchor="start">Vatten</text></svg>
+
+a) Förklara varför ljuset från himlen bara kan nå dykarens öga inifrån en sådan cirkel, och bestäm den största vinkel mot lodlinjen som ljuset kan ha i vattnet.<br>b) Visa att cirkelns radie är $r = \\dfrac{h}{\\sqrt{n^2 - 1}}$, där *h* är djupet, och beräkna radien. Ange svaret i m.`,
+            answer: { value: 3.4, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 49, unit: '°' },
+                { del: 'b', value: 3.4, unit: 'm' },
+            ],
+            solution: `**a)** Ljus från himlen går från luft in i vatten. Normalen mot ytan är lodrät, så infallsvinkeln *i* är vinkeln mot lodlinjen i luften och brytningsvinkeln *b* vinkeln mot lodlinjen i vattnet. Brytningslagen ger
+
+$$ 1{,}00 \\cdot \\sin i = 1{,}33 \\cdot \\sin b \\quad\\Leftrightarrow\\quad \\sin b = \\frac{\\sin i}{1{,}33} $$
+
+Infallsvinkeln kan som mest vara $90^\\circ$, för ljus som kommer in strykande längs ytan från horisonten. Då är $\\sin i = 1$, och brytningsvinkeln får sitt största värde:
+
+$$ \\sin b_\\mathrm{max} = \\frac{1}{1{,}33} = 0{,}7519 \\quad\\Rightarrow\\quad b_\\mathrm{max} = 48{,}75^\\circ \\approx 49^\\circ $$
+
+Allt ljus från himlen går alltså ned i vattnet inom $49^\\circ$ från lodlinjen. Ljus som når ögat måste därför ha passerat ytan i en punkt där linjen till ögat bildar högst $49^\\circ$ med lodlinjen, och de punkterna fyller en cirkel med dykaren i mitten. Utanför cirkeln kommer inget ljus uppifrån, och där ser dykaren bara ljus som reflekterats mot ytan nedifrån.
+
+**Svar:** Den största vinkeln mot lodlinjen i vattnet är $49^\\circ$.
+
+**b)** I den rätvinkliga triangeln från ögat till cirkelns kant är djupet *h* närliggande och radien *r* motstående katet till vinkeln $b_\\mathrm{max}$:
+
+$$ r = h \\cdot \\tan b_\\mathrm{max} $$
+
+Med $\\sin b_\\mathrm{max} = \\dfrac{1}{n}$ ger trigonometriska ettan
+
+$$ \\cos b_\\mathrm{max} = \\sqrt{1 - \\frac{1}{n^2}} = \\frac{\\sqrt{n^2 - 1}}{n} $$
+
+och därmed
+
+$$ \\tan b_\\mathrm{max} = \\frac{\\sin b_\\mathrm{max}}{\\cos b_\\mathrm{max}} = \\frac{\\dfrac{1}{n}}{\\dfrac{\\sqrt{n^2 - 1}}{n}} = \\frac{1}{\\sqrt{n^2 - 1}} $$
+
+Detta i sambandet för *r* ger
+
+$$ r = \\frac{h}{\\sqrt{n^2 - 1}} $$
+
+$$
+\\left[ \\begin{array}{l}
+h = 3{,}0\\ \\mathrm{m} \\\\
+n = 1{,}33
+\\end{array} \\right]
+$$
+
+$$ r = \\frac{3{,}0}{\\sqrt{1{,}33^2 - 1}} = \\frac{3{,}0}{\\sqrt{0{,}7689}} = \\frac{3{,}0}{0{,}8769} = 3{,}421\\ \\mathrm{m} \\approx 3{,}4\\ \\mathrm{m} $$
+
+Rimlighet: radien är ungefär lika stor som djupet, vilket stämmer med att $\\tan 49^\\circ$ är lite större än 1. Formeln visar också att cirkeln växer i proportion till djupet.
+
+**Svar:** Cirkelns radie är $r = \\dfrac{h}{\\sqrt{n^2 - 1}} = 3{,}4\\ \\mathrm{m}$.`,
+        },
+        {
+            level: 3,
+            question: `Ett akvarium innehåller $12{,}0\\ \\mathrm{cm}$ vatten $(n = 1{,}33)$, och ovanpå vattnet flyter ett $4{,}0\\ \\mathrm{cm}$ tjockt lager av en okänd matolja. En laserstråle i luft träffar oljeytan med infallsvinkeln $55^\\circ$. Ljusfläcken på akvariets botten hamnar $12{,}1\\ \\mathrm{cm}$ i sidled från punkten rakt under det ställe där strålen träffade oljan.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 420 306" style="display:block;margin:16px auto;max-width:567px;width:100%;height:auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:4px;font-family:Poppins,sans-serif"><rect x="40" y="70" width="360" height="48" fill="rgba(214,170,60,0.34)"/><rect x="40" y="118" width="360" height="144" fill="rgba(135,180,210,0.32)"/><line x1="40.0" y1="70.0" x2="400.0" y2="70.0" stroke="#a8842a" stroke-width="1.6" stroke-linecap="butt"/><line x1="40.0" y1="118.0" x2="400.0" y2="118.0" stroke="#4f7fa6" stroke-width="1.4" stroke-linecap="butt"/><line x1="38.0" y1="40.0" x2="38.0" y2="264.0" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><line x1="402.0" y1="40.0" x2="402.0" y2="264.0" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><line x1="37.0" y1="263.5" x2="403.0" y2="263.5" stroke="#8a9099" stroke-width="3" stroke-linecap="butt"/><line x1="150.0" y1="22.0" x2="150.0" y2="262.0" stroke="#5a6172" stroke-width="1.2" stroke-linecap="butt" stroke-dasharray="5 4"/><g transform="translate(88.6 27.0) rotate(35.0)"><rect x="-36" y="-5" width="36" height="10" rx="2" fill="#3a3f47" stroke="#0f1620" stroke-width="1"/><rect x="-4" y="-5" width="4" height="10" fill="#c9ccd1"/></g><line x1="88.6" y1="27.0" x2="150.0" y2="70.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="123.4,51.4 112.5,49.4 117.8,41.9" fill="#c8324a"/><line x1="150.0" y1="70.0" x2="182.2" y2="118.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="168.9,98.2 159.5,92.4 167.1,87.3" fill="#c8324a"/><line x1="182.2" y1="118.0" x2="294.8" y2="262.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="241.6,193.9 231.8,188.9 239.0,183.2" fill="#c8324a"/><circle cx="294.8" cy="260.0" r="3.6" fill="#c8324a"/><path d="M 150 40 A 30 30 0 0 0 125.4 52.8" stroke="#0f1620" stroke-width="1.2" fill="none"/><text x="128.8" y="34.2" font-size="13" fill="#0f1620" text-anchor="middle">55°</text><line x1="334.0" y1="70.0" x2="334.0" y2="118.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="334.0,70.0 331.4,75.4 336.6,75.4" fill="#6b6658"/><polygon points="334.0,118.0 336.6,112.6 331.4,112.6" fill="#6b6658"/><text x="341" y="99" font-size="13" fill="#0f1620" text-anchor="start">4,0 cm</text><line x1="334.0" y1="118.0" x2="334.0" y2="262.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="334.0,118.0 331.4,123.4 336.6,123.4" fill="#6b6658"/><polygon points="334.0,262.0 336.6,256.6 331.4,256.6" fill="#6b6658"/><text x="341" y="195" font-size="13" fill="#0f1620" text-anchor="start">12,0 cm</text><line x1="150.0" y1="266.0" x2="150.0" y2="288.0" stroke="#6b6658" stroke-width="0.9" stroke-linecap="butt"/><line x1="294.8" y1="266.0" x2="294.8" y2="288.0" stroke="#6b6658" stroke-width="0.9" stroke-linecap="butt"/><line x1="150.0" y1="282.0" x2="294.8" y2="282.0" stroke="#6b6658" stroke-width="1.2" stroke-linecap="butt"/><polygon points="150.0,282.0 155.4,284.6 155.4,279.4" fill="#6b6658"/><polygon points="294.8,282.0 289.4,279.4 289.4,284.6" fill="#6b6658"/><text x="222.4" y="299" font-size="13" fill="#0f1620" text-anchor="middle">12,1 cm</text><text x="392" y="60" font-size="13" fill="#3a4250" text-anchor="end">Luft</text><text x="50" y="99" font-size="13" fill="#3a4250" text-anchor="start">Olja</text><text x="50" y="140" font-size="13" fill="#3a4250" text-anchor="start">Vatten</text></svg>
+
+a) Bestäm oljans brytningsindex.<br>b) Ljusfläckens läge kan bara avläsas med noggrannheten $\\pm 0{,}1\\ \\mathrm{cm}$. Inom vilket intervall ligger oljans brytningsindex? Kan oljan vara olivolja, som har brytningsindex 1,47?`,
+            answer: { value: 1.46, unit: '' },
+            delsvar: [
+                { del: 'a', value: 1.46, unit: '' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kalla oljans brytningsindex $n_\\mathrm{o}$, brytningsvinkeln i oljan $b_\\mathrm{o}$ och vinkeln mot normalen i vattnet $b_\\mathrm{v}$. Alla gränsytor är vågräta, så normalen är lodrät överallt.
+
+Vid oljeytan går strålen från luft till olja:
+
+$$ 1{,}00 \\cdot \\sin 55^\\circ = n_\\mathrm{o} \\cdot \\sin b_\\mathrm{o} \\tag{1} $$
+
+Vid gränsytan mellan olja och vatten:
+
+$$ n_\\mathrm{o} \\cdot \\sin b_\\mathrm{o} = 1{,}33 \\cdot \\sin b_\\mathrm{v} \\tag{2} $$
+
+Både (1) och (2) innehåller produkten $n_\\mathrm{o} \\cdot \\sin b_\\mathrm{o}$, och den kan därför strykas. Vinkeln i vattnet beror alltså inte på oljan alls:
+
+$$ 1{,}00 \\cdot \\sin 55^\\circ = 1{,}33 \\cdot \\sin b_\\mathrm{v} \\quad\\Leftrightarrow\\quad \\sin b_\\mathrm{v} = \\frac{0{,}8192}{1{,}33} = 0{,}6159 $$
+
+$$ b_\\mathrm{v} = \\sin^{-1}(0{,}6159) = 38{,}02^\\circ $$
+
+Nu går sträckan i sidled att dela upp. I vattnet är djupet närliggande katet och sträckan i sidled motstående katet till $b_\\mathrm{v}$:
+
+$$ x_\\mathrm{v} = 12{,}0 \\cdot \\tan 38{,}02^\\circ = 12{,}0 \\cdot 0{,}7818 = 9{,}381\\ \\mathrm{cm} $$
+
+Resten av de $12{,}1\\ \\mathrm{cm}$ har strålen gått i sidled i oljan:
+
+$$ x_\\mathrm{o} = 12{,}1 - 9{,}381 = 2{,}719\\ \\mathrm{cm} $$
+
+I oljan är lagrets tjocklek närliggande katet till $b_\\mathrm{o}$:
+
+$$ \\tan b_\\mathrm{o} = \\frac{2{,}719}{4{,}0} = 0{,}6797 \\quad\\Rightarrow\\quad b_\\mathrm{o} = 34{,}20^\\circ $$
+
+Detta i (1), $1{,}00 \\cdot \\sin 55^\\circ = n_\\mathrm{o} \\cdot \\sin b_\\mathrm{o}$, ger
+
+$$ n_\\mathrm{o} = \\frac{\\sin 55^\\circ}{\\sin 34{,}20^\\circ} = \\frac{0{,}8192}{0{,}5621} = 1{,}457 \\approx 1{,}46 $$
+
+Rimlighet: brytningsvinkeln är mindre i oljan $(34^\\circ)$ än i vattnet $(38^\\circ)$, så oljan är optiskt tätare än vatten, och $1{,}46 > 1{,}33$ stämmer med det.
+
+**Svar:** Oljans brytningsindex är 1,46.
+
+**b)** Vattnets bidrag $x_\\mathrm{v} = 9{,}381\\ \\mathrm{cm}$ påverkas inte av avläsningen, så hela osäkerheten hamnar i sträckan i oljan. Samma räkning som i a), först $\\tan b_\\mathrm{o} = \\dfrac{x_\\mathrm{o}}{4{,}0}$ och sedan $n_\\mathrm{o} = \\dfrac{\\sin 55^\\circ}{\\sin b_\\mathrm{o}}$, med fläcken $12{,}0\\ \\mathrm{cm}$ respektive $12{,}2\\ \\mathrm{cm}$ bort:
+
+| Fläckens läge | $x_\\mathrm{o}$ | $b_\\mathrm{o}$ | $n_\\mathrm{o}$ |
+| --- | --- | --- | --- |
+| 12,0 cm | 2,619 cm | 33,21° | 1,496 |
+| 12,2 cm | 2,819 cm | 35,17° | 1,422 |
+
+En fläck längre bort betyder att strålen lutar mer i oljan, alltså att den bryts mindre och att brytningsindex är lägre.
+
+En millimeter i avläsningen ändrar brytningsindex med nästan 0,04. Det beror på att oljelagret är tunt: bara $2{,}7\\ \\mathrm{cm}$ av sträckan i sidled hör till oljan, så en millimeter är nästan fyra procent av den. Värdet 1,47 ligger inom intervallet, så mätningen kan inte skilja olivolja från andra oljor med brytningsindex mellan 1,42 och 1,50.
+
+**Svar:** Brytningsindex ligger mellan 1,42 och 1,50. Oljan kan vara olivolja, eftersom 1,47 ligger inom intervallet.`,
         },
     ],
 
@@ -78290,27 +87466,27 @@ $$ hf = W_\\mathrm{u} + E_\\mathrm{k} \\quad\\Leftrightarrow\\quad E_\\mathrm{k}
             level: 2,
             question: `Ljus med våglängden $\\lambda = 400\\ \\mathrm{nm}$ träffar en metallyta med utträdesarbetet $W_\\mathrm{u} = 2{,}0\\ \\mathrm{eV}$. Beräkna hastigheten hos den utslagna elektronen. Elektronens massa är $m = 9{,}11\\cdot 10^{-31}\\ \\mathrm{kg}$.`,
             answer: { value: 6.22e5, unit: 'm/s', tol: 0.03 },
-            solution: `**Steg 1 — fotonens energi.**
+            solution: `**Steg 1: fotonens energi.**
 
 $$ E = \\frac{hc}{\\lambda} = \\frac{6{,}626\\cdot 10^{-34}\\cdot 2{,}998\\cdot 10^{8}}{400\\cdot 10^{-9}} = 4{,}97\\cdot 10^{-19}\\ \\mathrm{J} = 3{,}10\\ \\mathrm{eV} $$
 
-**Steg 2 — elektronens rörelseenergi.**
+**Steg 2: elektronens rörelseenergi.**
 
 $$ E_\\mathrm{k} = hf - W_\\mathrm{u} = 3{,}10 - 2{,}0 = 1{,}10\\ \\mathrm{eV} = 1{,}76\\cdot 10^{-19}\\ \\mathrm{J} $$
 
-**Steg 3 — elektronens hastighet** ur $E_\\mathrm{k} = \\dfrac{mv^2}{2}$:
+**Steg 3: elektronens hastighet** ur $E_\\mathrm{k} = \\dfrac{mv^2}{2}$:
 
 $$ v = \\sqrt{\\frac{2E_\\mathrm{k}}{m}} = \\sqrt{\\frac{2\\cdot 1{,}76\\cdot 10^{-19}}{9{,}11\\cdot 10^{-31}}} = 6{,}22\\cdot 10^{5}\\ \\mathrm{m/s} $$
 
 **Svar:** Elektronens hastighet är ungefär $6{,}2\\cdot 10^{5}\\ \\mathrm{m/s}$.
 
-**Generell slutsats:** Tre steg — fotonens energi, överskottsenergin efter utträdesarbetet, och slutligen hastigheten. Glöm inte att omvandla eV till joule innan rörelseenergiformeln.`,
+**Generell slutsats:** Tre steg: fotonens energi, överskottsenergin efter utträdesarbetet, och slutligen hastigheten. Glöm inte att omvandla eV till joule innan rörelseenergiformeln.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En metall har utträdesarbetet $W_\\mathrm{u} = 2{,}3\\ \\mathrm{eV}$. Vilken är den **längsta** våglängd (gränsvåglängden) som precis kan slå loss elektroner ur metallen?`,
             answer: { value: 539, unit: 'nm' },
-            solution: `**Insikten:** vid gränsvåglängden är elektronens rörelseenergi precis noll $(E_\\mathrm{k} = 0)$ — fotonen har då exakt nog energi för att frigöra elektronen, inget mer. Då gäller $hf = W_\\mathrm{u}$, alltså:
+            solution: `**Insikten:** vid gränsvåglängden är elektronens rörelseenergi precis noll $(E_\\mathrm{k} = 0)$. Fotonen har då exakt nog energi för att frigöra elektronen, inget mer. Då gäller $hf = W_\\mathrm{u}$, alltså:
 
 $$ \\frac{hc}{\\lambda} = W_\\mathrm{u} \\quad\\Leftrightarrow\\quad \\lambda = \\frac{hc}{W_\\mathrm{u}} $$
 
@@ -78323,7 +87499,7 @@ $$
 
 $$ \\lambda = \\frac{1{,}986\\cdot 10^{-25}}{3{,}68\\cdot 10^{-19}} = 5{,}39\\cdot 10^{-7}\\ \\mathrm{m} $$
 
-**Svar:** Gränsvåglängden är $539\\ \\mathrm{nm}$. Ljus med *längre* våglängd (lägre energi) kan inte slå loss några elektroner — oavsett hur starkt det lyser.`,
+**Svar:** Gränsvåglängden är $539\\ \\mathrm{nm}$. Ljus med *längre* våglängd (lägre energi) kan inte slå loss några elektroner, oavsett hur starkt det lyser.`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
@@ -78347,9 +87523,664 @@ Energiskillnaden $(2{,}13 - 1{,}10 = 1{,}03\\ \\mathrm{eV} = 1{,}65\\cdot 10^{-1
 
 $$ h = \\frac{1{,}65\\cdot 10^{-19}}{(9{,}99 - 7{,}50)\\cdot 10^{14}} = \\frac{1{,}65\\cdot 10^{-19}}{2{,}50\\cdot 10^{14}} = 6{,}6\\cdot 10^{-34}\\ \\mathrm{Js} $$
 
-**Svar:** Plancks konstant blir ungefär $6{,}6\\cdot 10^{-34}\\ \\mathrm{Js}$ — nära tabellvärdet $6{,}626\\cdot 10^{-34}\\ \\mathrm{Js}$.
+**Svar:** Plancks konstant blir ungefär $6{,}6\\cdot 10^{-34}\\ \\mathrm{Js}$, nära tabellvärdet $6{,}626\\cdot 10^{-34}\\ \\mathrm{Js}$.
 
-**Generell slutsats:** Genom att mäta vid två våglängder slipper man känna utträdesarbetet — det stryks i differensen. Lutningen i en graf av $E_\\mathrm{k}$ mot $f$ *är* Plancks konstant; det var precis så Millikan bekräftade Einsteins teori. (Utträdesarbetet fås sedan ur en av ekvationerna: $W_\\mathrm{u} = hf_1 - E_{\\mathrm{k},1} = 2{,}0\\ \\mathrm{eV}$.)`,
+**Generell slutsats:** Genom att mäta vid två våglängder slipper man känna utträdesarbetet, eftersom det stryks i differensen. Lutningen i en graf av $E_\\mathrm{k}$ mot $f$ *är* Plancks konstant; det var precis så Millikan bekräftade Einsteins teori. (Utträdesarbetet fås sedan ur en av ekvationerna: $W_\\mathrm{u} = hf_1 - E_{\\mathrm{k},1} = 2{,}0\\ \\mathrm{eV}$.)`,
+        },
+        {
+            level: 1,
+            question: `En foton har energin $E = 3{,}2\\ \\mathrm{eV}$. Beräkna fotonens frekvens. Ange svaret i Hz.`,
+            answer: { value: 7.7e14, unit: 'Hz' },
+            solution: `Vi löser ut frekvensen ur formeln för fotonens energi:
+
+$$ E = h \\cdot f \\quad\\Leftrightarrow\\quad f = \\frac{E}{h} $$
+
+Energin måste först omvandlas till joule, eftersom Plancks konstant har enheten Js.
+
+$$
+\\left[ \\begin{array}{l}
+E = 3{,}2\\ \\mathrm{eV} = 3{,}2 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 5{,}1264 \\cdot 10^{-19}\\ \\mathrm{J} \\\\
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js}
+\\end{array} \\right]
+$$
+
+$$ f = \\frac{5{,}1264 \\cdot 10^{-19}}{6{,}626 \\cdot 10^{-34}} = 7{,}736\\ldots \\cdot 10^{14}\\ \\mathrm{Hz} \\approx 7{,}7 \\cdot 10^{14}\\ \\mathrm{Hz} $$
+
+Energin är given med två värdesiffror, så svaret avrundas till två.
+
+**Svar:** Frekvensen är $7{,}7 \\cdot 10^{14}\\ \\mathrm{Hz}$.`,
+        },
+        {
+            level: 1,
+            question: `En zinkplatta belyses med rött ljus, och inga elektroner lämnar plattan. Man byter till en lampa som ger tio gånger så starkt rött ljus med samma våglängd. Vad händer?`,
+            choices: [
+                'Elektroner lämnar plattan, men med låg fart',
+                'Tio gånger så många elektroner lämnar plattan',
+                'Fortfarande lämnar inga elektroner plattan',
+                'Elektroner lämnar plattan efter en stund, när tillräckligt mycket energi har samlats',
+            ],
+            correct: 2,
+            solution: `Ljuset består av fotoner, och varje foton har energin $E = h \\cdot f$. En elektron kan bara frigöras om **en enda foton** har minst lika mycket energi som utträdesarbetet $W_\\mathrm{u}$.
+
+Starkare ljus med samma våglängd betyder fler fotoner per sekund, men varje foton har samma energi som förut. Den energin räckte inte då, och den räcker inte nu. En elektron kan inte heller samla energi från flera fotoner efter varandra.
+
+**Svar:** Fortfarande lämnar inga elektroner plattan. Det är fotonens energi, alltså ljusets frekvens, som avgör, inte ljusets styrka.`,
+        },
+        {
+            level: 1,
+            question: `Den lägsta frekvens som kan slå loss elektroner ur en viss metall är $f = 1{,}04 \\cdot 10^{15}\\ \\mathrm{Hz}$. Hur stort är metallens utträdesarbete? Ange svaret i eV.`,
+            answer: { value: 4.30, unit: 'eV' },
+            solution: `Vid den lägsta frekvensen räcker fotonens energi precis till för att frigöra elektronen, och elektronen får ingen rörelseenergi, $E_\\mathrm{k} = 0$. Formeln för fotoelektrisk effekt ger då
+
+$$ h \\cdot f = W_\\mathrm{u} + E_\\mathrm{k} \\quad\\Leftrightarrow\\quad W_\\mathrm{u} = h \\cdot f $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+f = 1{,}04 \\cdot 10^{15}\\ \\mathrm{Hz}
+\\end{array} \\right]
+$$
+
+$$ W_\\mathrm{u} = 6{,}626 \\cdot 10^{-34} \\cdot 1{,}04 \\cdot 10^{15} = 6{,}891\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+Vi omvandlar till elektronvolt genom att dividera med $1{,}602 \\cdot 10^{-19}$:
+
+$$ W_\\mathrm{u} = \\frac{6{,}891\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 4{,}301\\ldots\\ \\mathrm{eV} \\approx 4{,}30\\ \\mathrm{eV} $$
+
+**Svar:** Utträdesarbetet är $4{,}30\\ \\mathrm{eV}$.`,
+        },
+        {
+            level: 1,
+            question: `En röntgenfoton har rörelsemängden $p = 3{,}3 \\cdot 10^{-24}\\ \\mathrm{kg \\cdot m/s}$. Beräkna fotonens våglängd. Ange svaret i nm.`,
+            answer: { value: 0.20, unit: 'nm' },
+            solution: `Vi löser ut våglängden ur formeln för fotonens rörelsemängd:
+
+$$ p = \\frac{h}{\\lambda} \\quad\\Leftrightarrow\\quad \\lambda = \\frac{h}{p} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+p = 3{,}3 \\cdot 10^{-24}\\ \\mathrm{kg \\cdot m/s}
+\\end{array} \\right]
+$$
+
+$$ \\lambda = \\frac{6{,}626 \\cdot 10^{-34}}{3{,}3 \\cdot 10^{-24}} = 2{,}007\\ldots \\cdot 10^{-10}\\ \\mathrm{m} \\approx 0{,}20\\ \\mathrm{nm} $$
+
+Det är en typisk våglängd för röntgenstrålning, ungefär lika stor som avståndet mellan atomerna i en kristall.
+
+**Svar:** Våglängden är $0{,}20\\ \\mathrm{nm}$.`,
+        },
+        {
+            level: 1,
+            question: `En grön laserpekare har effekten $P = 5{,}0\\ \\mathrm{mW}$ och sänder ut ljus med våglängden $532\\ \\mathrm{nm}$. Hur många fotoner sänder laserpekaren ut varje sekund?`,
+            answer: { value: 1.3e16, unit: 'fotoner/s' },
+            solution: `Effekten är den energi som sänds ut per sekund. Varje foton bär energin $E = \\dfrac{h \\cdot c}{\\lambda}$, så antalet fotoner per sekund är
+
+$$ N = \\frac{P}{E} = \\frac{P \\cdot \\lambda}{h \\cdot c} $$
+
+$$
+\\left[ \\begin{array}{l}
+P = 5{,}0\\ \\mathrm{mW} = 5{,}0 \\cdot 10^{-3}\\ \\mathrm{W} \\\\
+\\lambda = 532\\ \\mathrm{nm} = 532 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+Först fotonens energi:
+
+$$ E = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{532 \\cdot 10^{-9}} = 3{,}733\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+Sedan antalet fotoner per sekund:
+
+$$ N = \\frac{5{,}0 \\cdot 10^{-3}}{3{,}733\\ldots \\cdot 10^{-19}} = 1{,}339\\ldots \\cdot 10^{16} \\approx 1{,}3 \\cdot 10^{16} $$
+
+Även en svag laserpekare sänder alltså ut ett enormt antal fotoner varje sekund. Därför märker vi inte att ljuset kommer i små paket.
+
+**Svar:** Laserpekaren sänder ut ungefär $1{,}3 \\cdot 10^{16}$ fotoner per sekund.`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar utträdesarbetet för fyra metaller.
+
+| Metall | Utträdesarbete (eV) |
+|---|---|
+| Cesium | 2,1 |
+| Kalium | 2,3 |
+| Kalcium | 2,9 |
+| Zink | 4,3 |
+
+Alla fyra metallerna belyses med blått ljus med våglängden $450\\ \\mathrm{nm}$.<br>a) Vilka av metallerna sänder ut elektroner?<br>b) Hur stor är den största rörelseenergin som en utslagen elektron kan få? Ange svaret i eV.`,
+            answer: { value: 0.66, unit: 'eV' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.66, unit: 'eV', etikett: 'största $E_\\mathrm{k}$' },
+            ],
+            solution: `**a)** Vi beräknar först fotonens energi:
+
+$$ E = \\frac{h \\cdot c}{\\lambda} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+\\lambda = 450\\ \\mathrm{nm} = 450 \\cdot 10^{-9}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ E = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{450 \\cdot 10^{-9}} = 4{,}414\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ E = \\frac{4{,}414\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 2{,}755\\ldots\\ \\mathrm{eV} $$
+
+En elektron kan bara frigöras om fotonens energi är minst lika stor som utträdesarbetet. Fotonens energi $2{,}76\\ \\mathrm{eV}$ är större än utträdesarbetet för cesium (2,1 eV) och kalium (2,3 eV), men mindre än för kalcium (2,9 eV) och zink (4,3 eV).
+
+**Svar:** Cesium och kalium sänder ut elektroner.
+
+**b)** Störst rörelseenergi får elektronerna från den metall som har minst utträdesarbete, alltså cesium. Vi löser ut rörelseenergin ur formeln för fotoelektrisk effekt:
+
+$$ h \\cdot f = W_\\mathrm{u} + E_\\mathrm{k} \\quad\\Leftrightarrow\\quad E_\\mathrm{k} = h \\cdot f - W_\\mathrm{u} $$
+
+$$ E_\\mathrm{k} = 2{,}755\\ldots - 2{,}1 = 0{,}655\\ldots\\ \\mathrm{eV} \\approx 0{,}66\\ \\mathrm{eV} $$
+
+**Svar:** Den största rörelseenergin är $0{,}66\\ \\mathrm{eV}$.`,
+        },
+        {
+            level: 2,
+            question: `När en kaliumyta belyses med ljus av en viss våglängd får de snabbaste utslagna elektronerna farten $5{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}$. Utträdesarbetet för kalium är $2{,}3\\ \\mathrm{eV}$ och elektronens massa är $9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg}$. Vilken våglängd har ljuset? Ange svaret i nm.`,
+            answer: { value: 410, unit: 'nm', tol: 0.02 },
+            solution: `De snabbaste elektronerna har fått hela fotonens överskottsenergi. Vi går baklänges: elektronens fart ger rörelseenergin, och rörelseenergin plus utträdesarbetet ger fotonens energi.
+
+**Elektronens rörelseenergi.**
+
+$$ E_\\mathrm{k} = \\frac{m \\cdot v^{2}}{2} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+v = 5{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ E_\\mathrm{k} = \\frac{9{,}11 \\cdot 10^{-31} \\cdot (5{,}0 \\cdot 10^{5})^{2}}{2} = 1{,}13875 \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+**Fotonens energi** ur formeln för fotoelektrisk effekt, med utträdesarbetet i joule, $W_\\mathrm{u} = 2{,}3 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 3{,}6846 \\cdot 10^{-19}\\ \\mathrm{J}$:
+
+$$ h \\cdot f = W_\\mathrm{u} + E_\\mathrm{k} = 3{,}6846 \\cdot 10^{-19} + 1{,}13875 \\cdot 10^{-19} = 4{,}82335 \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+**Ljusets våglängd.** Fotonens energi är $E = \\dfrac{h \\cdot c}{\\lambda}$, så
+
+$$ \\lambda = \\frac{h \\cdot c}{E} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{4{,}82335 \\cdot 10^{-19}} = 4{,}118\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 410\\ \\mathrm{nm} $$
+
+Givna värden har två värdesiffror. Våglängden ligger i den violetta delen av spektrumet, vilket är rimligt: fotonen har lite mer energi än vad kalium kräver.
+
+**Svar:** Ljusets våglängd är ungefär $410\\ \\mathrm{nm}$.`,
+        },
+        {
+            level: 2,
+            question: `Diagrammet visar den största rörelseenergin $E_\\mathrm{k}$ hos de elektroner som slås ut ur en metall, som funktion av frekvensen $f$ hos ljuset som belyser metallen.
+
+${makeDiagram({
+    xMin: 0, xMax: 13, yMin: 0, yMax: 3,
+    xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    yTicks: [0, 0.5, 1, 1.5, 2, 2.5, 3],
+    xLabel: '<tspan font-style="italic">f</tspan> (10<tspan dy="-6" font-size="10">14</tspan><tspan dy="6"> Hz)</tspan>',
+    yLabel: '<tspan font-style="italic">E</tspan><tspan dy="4" font-size="10">k</tspan><tspan dy="-4"> (eV)</tspan>',
+    paths: [{ points: [[5.5, 0], [12.5, 2.895]] }],
+})}
+
+a) Läs av den lägsta frekvens som kan slå ut elektroner ur metallen.<br>b) Bestäm metallens utträdesarbete. Ange svaret i eV.<br>c) Metallen belyses med ljus med våglängden $400\\ \\mathrm{nm}$. Beräkna den största rörelseenergin hos de utslagna elektronerna. Ange svaret i eV.`,
+            answer: { value: 0.83, unit: 'eV' },
+            delsvar: [
+                { del: 'a', value: 5.5e14, unit: 'Hz', etikett: 'lägsta frekvens' },
+                { del: 'b', value: 2.3, unit: 'eV', etikett: '$W_\\mathrm{u}$' },
+                { del: 'c', value: 0.83, unit: 'eV', etikett: '$E_\\mathrm{k}$', tol: 0.05 },
+            ],
+            solution: `**a)** Linjen skär frekvensaxeln mitt emellan 5 och 6. Under den frekvensen får elektronerna ingen rörelseenergi, de slås inte ut alls.
+
+**Svar:** Den lägsta frekvensen är $5{,}5 \\cdot 10^{14}\\ \\mathrm{Hz}$.
+
+**b)** Vid den lägsta frekvensen är $E_\\mathrm{k} = 0$, och formeln för fotoelektrisk effekt ger
+
+$$ h \\cdot f = W_\\mathrm{u} + E_\\mathrm{k} \\quad\\Leftrightarrow\\quad W_\\mathrm{u} = h \\cdot f $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+f = 5{,}5 \\cdot 10^{14}\\ \\mathrm{Hz}
+\\end{array} \\right]
+$$
+
+$$ W_\\mathrm{u} = 6{,}626 \\cdot 10^{-34} \\cdot 5{,}5 \\cdot 10^{14} = 3{,}6443 \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ W_\\mathrm{u} = \\frac{3{,}6443 \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 2{,}274\\ldots\\ \\mathrm{eV} \\approx 2{,}3\\ \\mathrm{eV} $$
+
+**Svar:** Utträdesarbetet är $2{,}3\\ \\mathrm{eV}$.
+
+**c)** Ljusets frekvens fås ur vågekvationen $c = f \\cdot \\lambda$:
+
+$$ f = \\frac{c}{\\lambda} = \\frac{2{,}998 \\cdot 10^{8}}{400 \\cdot 10^{-9}} = 7{,}495 \\cdot 10^{14}\\ \\mathrm{Hz} $$
+
+Vi löser ut rörelseenergin ur formeln för fotoelektrisk effekt och sätter in $W_\\mathrm{u} = h \\cdot f_0$ från b), där $f_0 = 5{,}5 \\cdot 10^{14}\\ \\mathrm{Hz}$ är den lägsta frekvensen:
+
+$$ E_\\mathrm{k} = h \\cdot f - W_\\mathrm{u} = h \\cdot (f - f_0) $$
+
+$$ E_\\mathrm{k} = 6{,}626 \\cdot 10^{-34} \\cdot (7{,}495 - 5{,}5) \\cdot 10^{14} = 1{,}3218\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ E_\\mathrm{k} = \\frac{1{,}3218\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 0{,}825\\ldots\\ \\mathrm{eV} \\approx 0{,}83\\ \\mathrm{eV} $$
+
+Kontroll i diagrammet: vid $f \\approx 7{,}5 \\cdot 10^{14}\\ \\mathrm{Hz}$ ligger linjen strax under 1 eV, så svaret är rimligt.
+
+**Svar:** Den största rörelseenergin är $0{,}83\\ \\mathrm{eV}$.`,
+        },
+        {
+            level: 2,
+            question: `Vid laserkylning bromsar man atomer med fotoner. En natriumatom med massan $23{,}0\\ \\mathrm{u}$ rör sig med farten $6{,}00 \\cdot 10^{2}\\ \\mathrm{m/s}$ rakt mot en laser med våglängden $589\\ \\mathrm{nm}$. Varje gång atomen absorberar en foton bromsas den lite. Räkna med $1\\ \\mathrm{u} = 1{,}66 \\cdot 10^{-27}\\ \\mathrm{kg}$.
+
+<svg viewBox="80 36 452 96" width="613" height="130" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En natriumatom ror sig at hoger med hastigheten v rakt mot en laser som skickar fotoner at vanster mot atomen."><rect x="440" y="58" width="84" height="44" rx="5" fill="#3a4250" stroke="#0f1620" stroke-width="1.4"/><rect x="430" y="70" width="12" height="20" rx="2" fill="#7c828c" stroke="#0f1620" stroke-width="1.2"/><circle cx="508" cy="70" r="3" fill="#d9a400"/><text x="478" y="124" text-anchor="middle" font-size="14" fill="#0f1620">Laser, 589 nm</text><polyline points="242,80.0 242.5,80.0 243,80.0 243.5,80.0 244,80.1 244.5,80.1 245,80.2 245.5,80.3 246,80.4 246.5,80.4 247,80.4 247.5,80.4 248,80.3 248.5,80.1 249,79.9 249.5,79.6 250,79.2 250.5,78.9 251,78.5 251.5,78.2 252,77.9 252.5,77.7 253,77.7 253.5,77.8 254,78.1 254.5,78.6 255,79.2 255.5,80.0 256,80.9 256.5,81.8 257,82.6 257.5,83.5 258,84.1 258.5,84.6 259,84.9 259.5,84.9 260,84.5 260.5,83.9 261,83.1 261.5,82.0 262,80.7 262.5,79.3 263,77.9 263.5,76.5 264,75.3 264.5,74.3 265,73.7 265.5,73.3 266,73.3 266.5,73.7 267,74.5 267.5,75.5 268,76.9 268.5,78.4 269,80.0 269.5,81.6 270,83.1 270.5,84.5 271,85.5 271.5,86.3 272,86.7 272.5,86.7 273,86.3 273.5,85.7 274,84.7 274.5,83.5 275,82.1 275.5,80.7 276,79.3 276.5,78.0 277,76.9 277.5,76.1 278,75.5 278.5,75.1 279,75.1 279.5,75.4 280,75.9 280.5,76.5 281,77.4 281.5,78.2 282,79.1 282.5,80.0 283,80.8 283.5,81.4 284,81.9 284.5,82.2 285,82.3 285.5,82.3 286,82.1 286.5,81.8 287,81.5 287.5,81.1 288,80.8 288.5,80.4 289,80.1 289.5,79.9 290,79.7 290.5,79.6 291,79.6 291.5,79.6 292,79.6 292.5,79.7 293,79.8 293.5,79.9 294,79.9 294.5,80.0 295,80.0 295.5,80.0 296,80.0" fill="none" stroke="#d9a400" stroke-width="2"/><polygon points="240,80 249,75.5 249,84.5" fill="#d9a400"/><polyline points="309,80.0 309.5,80.0 310,80.0 310.5,80.0 311,80.1 311.5,80.1 312,80.2 312.5,80.3 313,80.4 313.5,80.4 314,80.4 314.5,80.4 315,80.3 315.5,80.1 316,79.9 316.5,79.6 317,79.2 317.5,78.9 318,78.5 318.5,78.2 319,77.9 319.5,77.7 320,77.7 320.5,77.8 321,78.1 321.5,78.6 322,79.2 322.5,80.0 323,80.9 323.5,81.8 324,82.6 324.5,83.5 325,84.1 325.5,84.6 326,84.9 326.5,84.9 327,84.5 327.5,83.9 328,83.1 328.5,82.0 329,80.7 329.5,79.3 330,77.9 330.5,76.5 331,75.3 331.5,74.3 332,73.7 332.5,73.3 333,73.3 333.5,73.7 334,74.5 334.5,75.5 335,76.9 335.5,78.4 336,80.0 336.5,81.6 337,83.1 337.5,84.5 338,85.5 338.5,86.3 339,86.7 339.5,86.7 340,86.3 340.5,85.7 341,84.7 341.5,83.5 342,82.1 342.5,80.7 343,79.3 343.5,78.0 344,76.9 344.5,76.1 345,75.5 345.5,75.1 346,75.1 346.5,75.4 347,75.9 347.5,76.5 348,77.4 348.5,78.2 349,79.1 349.5,80.0 350,80.8 350.5,81.4 351,81.9 351.5,82.2 352,82.3 352.5,82.3 353,82.1 353.5,81.8 354,81.5 354.5,81.1 355,80.8 355.5,80.4 356,80.1 356.5,79.9 357,79.7 357.5,79.6 358,79.6 358.5,79.6 359,79.6 359.5,79.7 360,79.8 360.5,79.9 361,79.9 361.5,80.0 362,80.0 362.5,80.0 363,80.0" fill="none" stroke="#d9a400" stroke-width="2"/><polygon points="307,80 316,75.5 316,84.5" fill="#d9a400"/><polyline points="376,80.0 376.5,80.0 377,80.0 377.5,80.0 378,80.1 378.5,80.1 379,80.2 379.5,80.3 380,80.4 380.5,80.4 381,80.4 381.5,80.4 382,80.3 382.5,80.1 383,79.9 383.5,79.6 384,79.2 384.5,78.9 385,78.5 385.5,78.2 386,77.9 386.5,77.7 387,77.7 387.5,77.8 388,78.1 388.5,78.6 389,79.2 389.5,80.0 390,80.9 390.5,81.8 391,82.6 391.5,83.5 392,84.1 392.5,84.6 393,84.9 393.5,84.9 394,84.5 394.5,83.9 395,83.1 395.5,82.0 396,80.7 396.5,79.3 397,77.9 397.5,76.5 398,75.3 398.5,74.3 399,73.7 399.5,73.3 400,73.3 400.5,73.7 401,74.5 401.5,75.5 402,76.9 402.5,78.4 403,80.0 403.5,81.6 404,83.1 404.5,84.5 405,85.5 405.5,86.3 406,86.7 406.5,86.7 407,86.3 407.5,85.7 408,84.7 408.5,83.5 409,82.1 409.5,80.7 410,79.3 410.5,78.0 411,76.9 411.5,76.1 412,75.5 412.5,75.1 413,75.1 413.5,75.4 414,75.9 414.5,76.5 415,77.4 415.5,78.2 416,79.1 416.5,80.0 417,80.8 417.5,81.4 418,81.9 418.5,82.2 419,82.3 419.5,82.3 420,82.1 420.5,81.8 421,81.5 421.5,81.1 422,80.8 422.5,80.4 423,80.1 423.5,79.9 424,79.7 424.5,79.6 425,79.6 425.5,79.6 426,79.6 426.5,79.7 427,79.8 427.5,79.9 428,79.9 428.5,80.0 429,80.0 429.5,80.0 430,80.0" fill="none" stroke="#d9a400" stroke-width="2"/><polygon points="374,80 383,75.5 383,84.5" fill="#d9a400"/><circle cx="130" cy="80" r="16" fill="#e8a33a" stroke="#9a6418" stroke-width="1.4"/><text x="130" y="124" text-anchor="middle" font-size="14" fill="#0f1620">Natriumatom</text><line x1="146" y1="80" x2="218" y2="80" stroke="#c8324a" stroke-width="3" stroke-linecap="butt"/><polygon points="218,74 232,80 218,86" fill="#c8324a"/><text x="190" y="68" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">v</tspan></text><text x="335" y="52" text-anchor="middle" font-size="14" fill="#0f1620">Fotoner</text></svg>
+
+a) Hur mycket minskar atomens fart när den absorberar en foton? Ange svaret i cm/s.<br>b) Hur många fotoner måste atomen absorbera för att stanna?`,
+            answer: { value: 2.04e4, unit: 'fotoner', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 2.95, unit: 'cm/s', etikett: 'fartminskning per foton' },
+                { del: 'b', value: 2.04e4, unit: 'fotoner', etikett: 'antal fotoner', tol: 0.03 },
+            ],
+            solution: `**a)** Rörelsemängden bevaras när atomen absorberar fotonen. Fotonen rör sig motsatt atomen, så fotonens rörelsemängd $\\dfrac{h}{\\lambda}$ minskar atomens rörelsemängd med lika mycket:
+
+$$ m \\cdot \\Delta v = \\frac{h}{\\lambda} \\quad\\Leftrightarrow\\quad \\Delta v = \\frac{h}{\\lambda \\cdot m} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+\\lambda = 589\\ \\mathrm{nm} = 589 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+m = 23{,}0\\ \\mathrm{u} = 23{,}0 \\cdot 1{,}66 \\cdot 10^{-27}\\ \\mathrm{kg} = 3{,}818 \\cdot 10^{-26}\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$ \\Delta v = \\frac{6{,}626 \\cdot 10^{-34}}{589 \\cdot 10^{-9} \\cdot 3{,}818 \\cdot 10^{-26}} = 0{,}02946\\ldots\\ \\mathrm{m/s} \\approx 2{,}95\\ \\mathrm{cm/s} $$
+
+**Svar:** Farten minskar med $2{,}95\\ \\mathrm{cm/s}$ per foton.
+
+**b)** Varje foton minskar farten med lika mycket, så antalet fotoner är
+
+$$ N = \\frac{v}{\\Delta v} = \\frac{6{,}00 \\cdot 10^{2}}{0{,}02946\\ldots} = 20\\,363\\ldots \\approx 2{,}04 \\cdot 10^{4} $$
+
+Atomen sänder ut fotonerna igen, men i slumpmässiga riktningar. I medel tar de utsända fotonernas rörelsemängd därför ut varandra, och det är absorptionerna som bromsar atomen.
+
+**Svar:** Atomen måste absorbera ungefär $2{,}04 \\cdot 10^{4}$ fotoner.`,
+        },
+        {
+            level: 2,
+            question: `En fotocell består av en metallplatta som belyses och en elektrod som samlar upp de utslagna elektronerna, så att det går en ström i kretsen. Fotocellen belyses med rött ljus med våglängden $650\\ \\mathrm{nm}$ och effekten $2{,}0\\ \\mathrm{mW}$. Strömmen blir då $0{,}52\\ \\mathrm{mA}$.<br>a) Hur stor andel av fotonerna slår ut en elektron som når elektroden? Ange svaret i procent.<br>b) Ljuset byts mot blått ljus med våglängden $450\\ \\mathrm{nm}$ och samma effekt. Andelen fotoner som ger en elektron antas vara densamma. Hur stor blir strömmen? Ange svaret i mA.`,
+            answer: { value: 0.36, unit: 'mA', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 50, unit: '%', etikett: 'andel', tol: 0.03 },
+                { del: 'b', value: 0.36, unit: 'mA', etikett: '$I$', tol: 0.03 },
+            ],
+            solution: `**a)** Vi jämför antalet fotoner per sekund med antalet elektroner per sekund.
+
+**Fotoner per sekund.** Varje foton har energin $\\dfrac{h \\cdot c}{\\lambda}$, och effekten är energin per sekund:
+
+$$ N_\\mathrm{f} = \\frac{P}{E} = \\frac{P \\cdot \\lambda}{h \\cdot c} $$
+
+$$
+\\left[ \\begin{array}{l}
+P = 2{,}0\\ \\mathrm{mW} = 2{,}0 \\cdot 10^{-3}\\ \\mathrm{W} \\\\
+\\lambda = 650\\ \\mathrm{nm} = 650 \\cdot 10^{-9}\\ \\mathrm{m} \\\\
+h \\cdot c = 6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}\\ \\mathrm{Jm} = 1{,}9864\\ldots \\cdot 10^{-25}\\ \\mathrm{Jm}
+\\end{array} \\right]
+$$
+
+$$ N_\\mathrm{f} = \\frac{2{,}0 \\cdot 10^{-3} \\cdot 650 \\cdot 10^{-9}}{1{,}9864\\ldots \\cdot 10^{-25}} = 6{,}544\\ldots \\cdot 10^{15}\\ \\mathrm{fotoner/s} $$
+
+**Elektroner per sekund.** Strömmen är laddningen per sekund, och varje elektron har laddningen $e = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$. Med $I = N_\\mathrm{e} \\cdot e$ får vi
+
+$$ N_\\mathrm{e} = \\frac{I}{e} = \\frac{0{,}52 \\cdot 10^{-3}}{1{,}602 \\cdot 10^{-19}} = 3{,}245\\ldots \\cdot 10^{15}\\ \\mathrm{elektroner/s} $$
+
+**Andelen:**
+
+$$ \\frac{N_\\mathrm{e}}{N_\\mathrm{f}} = \\frac{3{,}245\\ldots \\cdot 10^{15}}{6{,}544\\ldots \\cdot 10^{15}} = 0{,}495\\ldots \\approx 50\\ \\% $$
+
+**Svar:** Ungefär 50 % av fotonerna ger en elektron som når elektroden.
+
+**b)** Antalet fotoner per sekund är $N_\\mathrm{f} = \\dfrac{P \\cdot \\lambda}{h \\cdot c}$. Med samma effekt är antalet alltså proportionellt mot våglängden: blå fotoner har mer energi var, så det går färre av dem på samma effekt. Med samma andel är strömmen proportionell mot antalet fotoner:
+
+$$ \\frac{I_\\mathrm{blå}}{I_\\mathrm{röd}} = \\frac{\\lambda_\\mathrm{blå}}{\\lambda_\\mathrm{röd}} \\quad\\Leftrightarrow\\quad I_\\mathrm{blå} = I_\\mathrm{röd} \\cdot \\frac{\\lambda_\\mathrm{blå}}{\\lambda_\\mathrm{röd}} $$
+
+$$ I_\\mathrm{blå} = 0{,}52 \\cdot \\frac{450}{650} = 0{,}36\\ \\mathrm{mA} $$
+
+Strömmen blir alltså mindre trots att det blå ljuset har högre fotonenergi. Den extra energin hos varje foton blir rörelseenergi hos elektronerna, inte fler elektroner.
+
+**Svar:** Strömmen blir ungefär $0{,}36\\ \\mathrm{mA}$.`,
+        },
+        {
+            level: 2,
+            question: `En litiumplatta med utträdesarbetet $W_\\mathrm{u} = 2{,}90\\ \\mathrm{eV}$ belyses med ultraviolett ljus. Mittemot plattan sitter en elektrod med lägre potential än plattan, så att de utslagna elektronerna bromsas på väg dit. En elektron som rör sig mot spänningen $U$ förlorar energin $e \\cdot U$. Man ökar spänningen tills strömmen mellan plattan och elektroden precis upphör.<br>a) Hur stor är spänningen när strömmen upphör, om ljusets våglängd är $350\\ \\mathrm{nm}$?<br>b) Våglängden ändras till $250\\ \\mathrm{nm}$. Hur stor spänning krävs nu för att stoppa strömmen?`,
+            answer: { value: 2.06, unit: 'V', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 0.64, unit: 'V', etikett: '$U$ vid 350 nm', tol: 0.03 },
+                { del: 'b', value: 2.06, unit: 'V', etikett: '$U$ vid 250 nm', tol: 0.02 },
+            ],
+            solution: `**a)** Strömmen upphör när inte ens de snabbaste elektronerna når fram till elektroden. Då går hela deras rörelseenergi åt till att ta sig mot spänningen:
+
+$$ e \\cdot U = E_\\mathrm{k} $$
+
+Vi behöver alltså den största rörelseenergin. Först fotonens energi:
+
+$$ E = \\frac{h \\cdot c}{\\lambda} $$
+
+$$
+\\left[ \\begin{array}{l}
+h \\approx 6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+\\lambda = 350\\ \\mathrm{nm} = 350 \\cdot 10^{-9}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ E = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{350 \\cdot 10^{-9}} = 5{,}675\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ E = \\frac{5{,}675\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 3{,}542\\ldots\\ \\mathrm{eV} $$
+
+Sedan rörelseenergin ur formeln för fotoelektrisk effekt:
+
+$$ h \\cdot f = W_\\mathrm{u} + E_\\mathrm{k} \\quad\\Leftrightarrow\\quad E_\\mathrm{k} = h \\cdot f - W_\\mathrm{u} = 3{,}542\\ldots - 2{,}90 = 0{,}642\\ldots\\ \\mathrm{eV} $$
+
+Till sist spänningen. Rörelseenergin i joule är $0{,}642\\ldots \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J}$, och vi dividerar med elektronens laddning $e = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$:
+
+$$ U = \\frac{E_\\mathrm{k}}{e} = \\frac{0{,}642\\ldots \\cdot 1{,}602 \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{V} = 0{,}642\\ldots\\ \\mathrm{V} \\approx 0{,}64\\ \\mathrm{V} $$
+
+Talet $1{,}602 \\cdot 10^{-19}$ stryks, så spänningen i volt har samma mätetal som rörelseenergin i elektronvolt. Det är just så elektronvolt är definierad: energin en elektron får eller förlorar när den passerar spänningen $1\\ \\mathrm{V}$.
+
+**Svar:** Spänningen är $0{,}64\\ \\mathrm{V}$.
+
+**b)** Samma beräkning med $\\lambda = 250\\ \\mathrm{nm}$:
+
+$$ E = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{250 \\cdot 10^{-9}} = 7{,}945\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+$$ E = \\frac{7{,}945\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 4{,}959\\ldots\\ \\mathrm{eV} $$
+
+$$ E_\\mathrm{k} = h \\cdot f - W_\\mathrm{u} = 4{,}959\\ldots - 2{,}90 = 2{,}059\\ldots\\ \\mathrm{eV} $$
+
+$$ U = \\frac{E_\\mathrm{k}}{e} = 2{,}059\\ldots\\ \\mathrm{V} \\approx 2{,}06\\ \\mathrm{V} $$
+
+Spänningen ökade med $1{,}42\\ \\mathrm{V}$, lika mycket som fotonens energi ökade i elektronvolt. Ökningen beror alltså inte på vilken metall plattan är gjord av.
+
+**Svar:** Spänningen behöver vara $2{,}06\\ \\mathrm{V}$.`,
+        },
+        {
+            level: 3,
+            question: `Ett solsegel är ett tunt, blankt segel som driver en rymdsond med hjälp av solljusets rörelsemängd. Solljuset träffar seglet vinkelrätt och ger effekten $1\\,360\\ \\mathrm{W}$ per kvadratmeter.<br>a) Visa att kraften på en yta som absorberar allt ljus som träffar den är $F = \\dfrac{P}{c}$, där $P$ är den effekt som träffar ytan.<br>b) Seglet har arean $800\\ \\mathrm{m^2}$ och reflekterar allt ljus rakt tillbaka. Hur stor kraft verkar på seglet? Ange svaret i mN.<br>c) Sonden och seglet har tillsammans massan $50{,}0\\ \\mathrm{kg}$. Hur mycket ökar sondens fart på 30 dygn, om ljuset är lika starkt hela tiden? Ange svaret i m/s.`,
+            answer: { value: 376, unit: 'm/s', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 7.26, unit: 'mN', etikett: '$F$' },
+                { del: 'c', value: 376, unit: 'm/s', etikett: 'fartökning', tol: 0.02 },
+            ],
+            solution: `**a)** En foton med energin $E = h \\cdot f$ har rörelsemängden
+
+$$ p = \\frac{h \\cdot f}{c} = \\frac{E}{c} $$
+
+Om $N$ fotoner träffar ytan per sekund är den effekt som träffar ytan $P = N \\cdot E$. När ytan absorberar fotonerna tar den över all deras rörelsemängd. Ytan får alltså rörelsemängden $N \\cdot \\dfrac{E}{c}$ varje sekund. Enligt Newtons andra lag är kraften lika med rörelsemängdens ändring per tidsenhet:
+
+$$ F = \\frac{\\Delta p}{\\Delta t} = N \\cdot \\frac{E}{c} = \\frac{N \\cdot E}{c} = \\frac{P}{c} $$
+
+vilket skulle visas.
+
+**b)** När en foton reflekteras rakt tillbaka byter rörelsemängden riktning, från $+\\dfrac{E}{c}$ till $-\\dfrac{E}{c}$. Ändringen är då $\\dfrac{2E}{c}$, dubbelt så stor som vid absorption, så kraften blir
+
+$$ F = \\frac{2P}{c} $$
+
+$$
+\\left[ \\begin{array}{l}
+P = 1\\,360 \\cdot 800\\ \\mathrm{W} = 1{,}088 \\cdot 10^{6}\\ \\mathrm{W} \\\\
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ F = \\frac{2 \\cdot 1{,}088 \\cdot 10^{6}}{2{,}998 \\cdot 10^{8}} = 7{,}258\\ldots \\cdot 10^{-3}\\ \\mathrm{N} \\approx 7{,}26\\ \\mathrm{mN} $$
+
+**Svar:** Kraften på seglet är $7{,}26\\ \\mathrm{mN}$.
+
+**c)** Newtons andra lag ger accelerationen:
+
+$$ a = \\frac{F}{m} = \\frac{7{,}258\\ldots \\cdot 10^{-3}}{50{,}0} = 1{,}451\\ldots \\cdot 10^{-4}\\ \\mathrm{m/s^2} $$
+
+Med konstant acceleration ökar farten med $\\Delta v = a \\cdot t$, där $t = 30 \\cdot 24 \\cdot 3\\,600\\ \\mathrm{s} = 2{,}592 \\cdot 10^{6}\\ \\mathrm{s}$:
+
+$$ \\Delta v = 1{,}451\\ldots \\cdot 10^{-4} \\cdot 2{,}592 \\cdot 10^{6} = 376{,}2\\ldots\\ \\mathrm{m/s} \\approx 376\\ \\mathrm{m/s} $$
+
+Kraften är mindre än tyngden av ett gem, men eftersom den verkar hela tiden blir fartökningen ändå stor. I verkligheten avtar ljuset när sonden kommer längre från solen, så svaret är en övre gräns.
+
+**Svar:** Farten ökar med ungefär $376\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 3,
+            question: `Två metaller A och B belyses med samma ljus. Utträdesarbetet är $2{,}2\\ \\mathrm{eV}$ för A och $3{,}1\\ \\mathrm{eV}$ för B. De snabbaste elektronerna från A har dubbelt så stor fart som de snabbaste elektronerna från B. Bestäm ljusets våglängd. Ange svaret i nm.`,
+            answer: { value: 360, unit: 'nm', tol: 0.03 },
+            solution: `Vi kallar fotonens energi $hf$ och de största rörelseenergierna $E_\\mathrm{A}$ och $E_\\mathrm{B}$. Formeln för fotoelektrisk effekt gäller för båda metallerna:
+
+$$ E_\\mathrm{A} = hf - W_\\mathrm{A} \\tag{1} $$
+
+$$ E_\\mathrm{B} = hf - W_\\mathrm{B} \\tag{2} $$
+
+Rörelseenergin är $E_\\mathrm{k} = \\dfrac{m \\cdot v^{2}}{2}$. Dubbelt så stor fart ger fyra gånger så stor rörelseenergi, eftersom farten är i kvadrat:
+
+$$ E_\\mathrm{A} = \\frac{m \\cdot (2v)^{2}}{2} = 4 \\cdot \\frac{m \\cdot v^{2}}{2} = 4 \\cdot E_\\mathrm{B} $$
+
+Detta, med $E_\\mathrm{A} = hf - W_\\mathrm{A}$ från (1) och $E_\\mathrm{B} = hf - W_\\mathrm{B}$ från (2), ger
+
+$$ hf - W_\\mathrm{A} = 4 \\cdot (hf - W_\\mathrm{B}) $$
+
+$$ hf - W_\\mathrm{A} = 4hf - 4W_\\mathrm{B} $$
+
+$$ 4W_\\mathrm{B} - W_\\mathrm{A} = 3hf $$
+
+$$ hf = \\frac{4W_\\mathrm{B} - W_\\mathrm{A}}{3} = \\frac{4 \\cdot 3{,}1 - 2{,}2}{3} = 3{,}4\\ \\mathrm{eV} $$
+
+Kontroll: fotonens energi är större än båda utträdesarbetena, så båda metallerna sänder ut elektroner, och $E_\\mathrm{A} = 1{,}2\\ \\mathrm{eV}$ är fyra gånger $E_\\mathrm{B} = 0{,}3\\ \\mathrm{eV}$.
+
+Nu ger $E = \\dfrac{h \\cdot c}{\\lambda}$ våglängden, med energin i joule, $3{,}4 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 5{,}4468 \\cdot 10^{-19}\\ \\mathrm{J}$:
+
+$$ \\lambda = \\frac{h \\cdot c}{E} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{5{,}4468 \\cdot 10^{-19}} = 3{,}647\\ldots \\cdot 10^{-7}\\ \\mathrm{m} \\approx 360\\ \\mathrm{nm} $$
+
+Givna värden har två värdesiffror. Ljuset är ultraviolett, vilket är rimligt eftersom fotonen ska klara utträdesarbetet $3{,}1\\ \\mathrm{eV}$.
+
+**Svar:** Ljusets våglängd är ungefär $360\\ \\mathrm{nm}$.`,
+        },
+        {
+            level: 3,
+            question: `I en laboration belyses en metallyta med ljus av olika våglängder, och man mäter den största rörelseenergin hos de utslagna elektronerna.
+
+| Våglängd (nm) | 300 | 350 | 400 | 450 |
+|---|---|---|---|---|
+| Största rörelseenergi (eV) | 1,86 | 1,25 | 0,83 | 0,47 |
+
+Utträdesarbetet för några metaller:
+
+| Metall | Utträdesarbete (eV) |
+|---|---|
+| Cesium | 2,1 |
+| Natrium | 2,3 |
+| Litium | 2,9 |
+| Zink | 4,3 |
+
+a) Använd mätvärdena för att bestämma ett värde på Plancks konstant.<br>b) Bestäm metallens utträdesarbete, och avgör vilken av metallerna i tabellen det troligen är.<br>c) Kommer ljus med våglängden $600\\ \\mathrm{nm}$ att slå ut elektroner ur metallen? Motivera.`,
+            answer: { value: 6.6e-34, unit: 'Js', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 6.6e-34, unit: 'Js', etikett: '$h$', tol: 0.05 },
+                { del: 'b', value: 2.3, unit: 'eV', etikett: '$W_\\mathrm{u}$', tol: 0.05 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Formeln för fotoelektrisk effekt kan skrivas
+
+$$ E_\\mathrm{k} = h \\cdot f - W_\\mathrm{u} $$
+
+Det är en rät linje om $E_\\mathrm{k}$ ritas mot frekvensen $f$: lutningen är $h$ och linjen skär $E_\\mathrm{k}$-axeln i $-W_\\mathrm{u}$. Vi räknar därför om våglängderna till frekvenser med $f = \\dfrac{c}{\\lambda}$ och rörelseenergierna till joule.
+
+| $\\lambda$ (nm) | $f$ ($10^{14}$ Hz) | $E_\\mathrm{k}$ ($10^{-19}$ J) |
+|---|---|---|
+| 300 | 9,993 | 2,980 |
+| 350 | 8,566 | 2,003 |
+| 400 | 7,495 | 1,330 |
+| 450 | 6,662 | 0,753 |
+
+Ritar man punkterna i ett diagram ligger de mycket nära en rät linje, men inte exakt på den, eftersom varje mätvärde har en liten osäkerhet. Vi anpassar därför en rät linje efter alla fyra punkterna (för hand med linjal, eller med linjär regression i räknaren eller GeoGebra) i stället för att räkna med bara två av dem. Regressionen ger linjen
+
+$$ E_\\mathrm{k} = 6{,}648\\ldots \\cdot 10^{-34} \\cdot f - 3{,}671\\ldots \\cdot 10^{-19} $$
+
+med $E_\\mathrm{k}$ i joule och $f$ i hertz. Lutningen är Plancks konstant:
+
+$$ h \\approx 6{,}648\\ldots \\cdot 10^{-34}\\ \\mathrm{Js} \\approx 6{,}6 \\cdot 10^{-34}\\ \\mathrm{Js} $$
+
+Värdet ligger mindre än 1 % från tabellvärdet $6{,}626 \\cdot 10^{-34}\\ \\mathrm{Js}$, vilket är rimligt för mätvärden med några hundradels eV osäkerhet. (Räknar man bara med den första och den sista punkten blir lutningen $6{,}7 \\cdot 10^{-34}\\ \\mathrm{Js}$, så svaret är känsligt för hur linjen dras.)
+
+**Svar:** Plancks konstant blir ungefär $6{,}6 \\cdot 10^{-34}\\ \\mathrm{Js}$.
+
+**b)** Linjen skär $E_\\mathrm{k}$-axeln i $-W_\\mathrm{u}$, eftersom $E_\\mathrm{k} = h \\cdot f - W_\\mathrm{u}$ ger $E_\\mathrm{k} = -W_\\mathrm{u}$ när $f = 0$. Skärningen i linjen från a) är $-3{,}671\\ldots \\cdot 10^{-19}\\ \\mathrm{J}$, så
+
+$$ W_\\mathrm{u} = \\frac{3{,}671\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}}\\ \\mathrm{eV} = 2{,}29\\ldots\\ \\mathrm{eV} \\approx 2{,}3\\ \\mathrm{eV} $$
+
+**Svar:** Utträdesarbetet är ungefär $2{,}3\\ \\mathrm{eV}$, och metallen är troligen natrium.
+
+**c)** En foton med våglängden $600\\ \\mathrm{nm}$ har energin
+
+$$ E = \\frac{h \\cdot c}{\\lambda} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{600 \\cdot 10^{-9}} = 3{,}310\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+vilket är $\\dfrac{3{,}310\\ldots \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}} = 2{,}07\\ldots\\ \\mathrm{eV}$. Det är mindre än utträdesarbetet $2{,}3\\ \\mathrm{eV}$, så en enda foton räcker inte för att frigöra en elektron. Det hjälper inte att göra ljuset starkare, eftersom varje foton fortfarande har samma energi.
+
+**Svar:** Nej, fotonernas energi $2{,}1\\ \\mathrm{eV}$ är mindre än utträdesarbetet, så inga elektroner slås ut.`,
+        },
+        {
+            level: 3,
+            question: `En foton träffar en fri elektron i vila. Visa att elektronen inte kan absorbera hela fotonen, eftersom rörelsemängden och energin då inte båda kan bevaras. Räkna klassiskt, det vill säga med $E_\\mathrm{k} = \\dfrac{m \\cdot v^{2}}{2}$ och $p = m \\cdot v$ för elektronen.`,
+            solution: `Anta att elektronen absorberar hela fotonen och undersök om det går ihop.
+
+Fotonen har energin $E$ och rörelsemängden $p = \\dfrac{h \\cdot f}{c} = \\dfrac{E}{c}$. Efter absorptionen finns bara elektronen kvar, med massan $m$ och farten $v$.
+
+**Rörelsemängden bevaras:**
+
+$$ \\frac{E}{c} = m \\cdot v \\tag{1} $$
+
+**Energin bevaras:** all fotonens energi blir elektronens rörelseenergi.
+
+$$ E = \\frac{m \\cdot v^{2}}{2} \\tag{2} $$
+
+Ur ekvation (1) fås $E = m \\cdot v \\cdot c$. Detta i ekvation (2), $E = \\dfrac{m \\cdot v^{2}}{2}$, ger
+
+$$ m \\cdot v \\cdot c = \\frac{m \\cdot v^{2}}{2} $$
+
+Vi dividerar båda led med $m \\cdot v$, som inte är noll eftersom elektronen ska röra sig efteråt:
+
+$$ c = \\frac{v}{2} $$
+
+$$ v = 2c $$
+
+Elektronen skulle alltså behöva röra sig med dubbla ljusets hastighet, vilket är omöjligt. Antagandet att båda storheterna bevaras när en fri elektron absorberar en foton leder till en motsägelse.
+
+I stället sprids fotonen, som i Comptons försök: en ny foton med lägre energi och längre våglängd fortsätter i en annan riktning, och då går det att bevara både rörelsemängden och energin. I den fotoelektriska effekten fungerar absorptionen eftersom elektronen är bunden i metallen, och metallen som helhet kan ta upp rörelsemängd.
+
+**Svar:** En fri elektron kan inte absorbera en foton helt, eftersom den då skulle behöva farten $v = 2c$.`,
+        },
+        {
+            level: 3,
+            question: `En foton och en elektron har samma energi $E$. För elektronen är $E$ rörelseenergin.<br>a) Visa att kvoten mellan elektronens och fotonens rörelsemängd är $\\dfrac{p_\\mathrm{e}}{p_\\mathrm{f}} = c \\cdot \\sqrt{\\dfrac{2m}{E}}$, där $m$ är elektronens massa. Räkna klassiskt för elektronen.<br>b) Beräkna kvoten när $E = 10\\ \\mathrm{eV}$. Elektronens massa är $9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg}$.<br>c) Hur förändras kvoten om energin ökas? Förklara med formeln.`,
+            answer: { value: 320, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 320, unit: '', etikett: '$\\dfrac{p_\\mathrm{e}}{p_\\mathrm{f}}$', tol: 0.02 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Fotonens rörelsemängd är
+
+$$ p_\\mathrm{f} = \\frac{h \\cdot f}{c} = \\frac{E}{c} $$
+
+För elektronen gäller $E = \\dfrac{m \\cdot v^{2}}{2}$ och $p_\\mathrm{e} = m \\cdot v$. Vi löser ut farten ur energin:
+
+$$ v = \\sqrt{\\frac{2E}{m}} $$
+
+och sätter in den i rörelsemängden:
+
+$$ p_\\mathrm{e} = m \\cdot \\sqrt{\\frac{2E}{m}} = \\sqrt{2mE} $$
+
+Kvoten blir
+
+$$ \\frac{p_\\mathrm{e}}{p_\\mathrm{f}} = \\frac{\\sqrt{2mE}}{\\dfrac{E}{c}} = c \\cdot \\frac{\\sqrt{2mE}}{E} = c \\cdot \\sqrt{\\frac{2mE}{E^{2}}} = c \\cdot \\sqrt{\\frac{2m}{E}} $$
+
+vilket skulle visas.
+
+**b)**
+
+$$
+\\left[ \\begin{array}{l}
+c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s} \\\\
+m = 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+E = 10\\ \\mathrm{eV} = 10 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 1{,}602 \\cdot 10^{-18}\\ \\mathrm{J}
+\\end{array} \\right]
+$$
+
+$$ \\frac{p_\\mathrm{e}}{p_\\mathrm{f}} = 2{,}998 \\cdot 10^{8} \\cdot \\sqrt{\\frac{2 \\cdot 9{,}11 \\cdot 10^{-31}}{1{,}602 \\cdot 10^{-18}}} = 2{,}998 \\cdot 10^{8} \\cdot 1{,}066\\ldots \\cdot 10^{-6} = 319{,}7\\ldots \\approx 320 $$
+
+Elektronen har alltså drygt 300 gånger så stor rörelsemängd som en foton med samma energi.
+
+**Svar:** Kvoten är ungefär 320.
+
+**c)** Energin står i nämnaren under rottecknet, så kvoten minskar när energin ökar: fyra gånger så stor energi ger halva kvoten. Fotonens rörelsemängd växer proportionellt mot energin, medan elektronens bara växer med roten ur energin.
+
+**Svar:** Kvoten minskar när energin ökar, den är omvänt proportionell mot $\\sqrt{E}$.`,
+        },
+        {
+            level: 3,
+            question: `En fotocell består av en plan cesiumplatta och en plan elektrod parallell med plattan, på avståndet $d = 5{,}0\\ \\mathrm{mm}$. Plattan belyses med en violett laser med våglängden $405\\ \\mathrm{nm}$. Cesium har utträdesarbetet $W_\\mathrm{u} = 2{,}14\\ \\mathrm{eV}$. De utslagna elektronerna lämnar plattan åt alla möjliga håll, med farter upp till en största fart.
+
+<svg viewBox="0 22 410 132" width="599" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cesiumplatta nederst och en elektrod överst på avståndet d. Mellan dem ett magnetfält riktat in i papperet. Laserljus träffar plattan snett från höger."><rect x="40" y="30" width="260" height="8" fill="#9aa3ad" stroke="#0f1620" stroke-width="1.2"/><text x="308" y="38" font-size="13" fill="#0f1620">Elektrod</text><rect x="40" y="130" width="260" height="10" fill="#c9b27a" stroke="#0f1620" stroke-width="1.2"/><text x="308" y="140" font-size="13" fill="#0f1620">Cesiumplatta</text><line x1="18" y1="38" x2="38" y2="38" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="18" y1="130" x2="38" y2="130" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="24" y1="46" x2="24" y2="122" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="24,38 20,46 28,46" fill="#0f1620"/><polygon points="24,130 20,122 28,122" fill="#0f1620"/><text x="15" y="89" text-anchor="end" font-size="14" fill="#0f1620" font-style="italic">d</text><g stroke="#0f1620" stroke-width="1.2" fill="none"><circle cx="75" cy="66" r="7"/><path d="M70.1,61.1 L79.9,70.9 M79.9,61.1 L70.1,70.9"/><circle cx="130" cy="66" r="7"/><path d="M125.1,61.1 L134.9,70.9 M134.9,61.1 L125.1,70.9"/><circle cx="185" cy="66" r="7"/><path d="M180.1,61.1 L189.9,70.9 M189.9,61.1 L180.1,70.9"/><circle cx="75" cy="104" r="7"/><path d="M70.1,99.1 L79.9,108.9 M79.9,99.1 L70.1,108.9"/><circle cx="130" cy="104" r="7"/><path d="M125.1,99.1 L134.9,108.9 M134.9,99.1 L125.1,108.9"/><circle cx="185" cy="104" r="7"/><path d="M180.1,99.1 L189.9,108.9 M189.9,99.1 L180.1,108.9"/></g><text x="102.5" y="90" text-anchor="middle" font-size="14" fill="#0f1620" font-style="italic">B</text><line x1="285.1" y1="50.9" x2="221.7" y2="121.6" stroke="#6b3fa0" stroke-width="2.5" stroke-linecap="butt"/><polygon points="215,129 225.4,124.9 218,118.3" fill="#6b3fa0"/><text x="291" y="57" font-size="13" fill="#6b3fa0">405 nm</text></svg>
+
+Man vill hindra alla elektroner från att nå elektroden med hjälp av ett homogent magnetfält som är parallellt med plattan, som i figuren. Hur stor måste den magnetiska flödestätheten $B$ minst vara? Elektronens massa är $9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg}$ och dess laddning är $1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.`,
+            answer: { value: 1.3e-3, unit: 'T', tol: 0.04 },
+            solution: `Lösningen har tre delar: de snabbaste elektronernas fart, deras banradie i magnetfältet och till sist den riktning som för en elektron längst bort från plattan.
+
+**Den största farten.** Fotonens energi är
+
+$$ E = \\frac{h \\cdot c}{\\lambda} = \\frac{6{,}626 \\cdot 10^{-34} \\cdot 2{,}998 \\cdot 10^{8}}{405 \\cdot 10^{-9}} = 4{,}904\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+och utträdesarbetet i joule är $W_\\mathrm{u} = 2{,}14 \\cdot 1{,}602 \\cdot 10^{-19}\\ \\mathrm{J} = 3{,}428\\ldots \\cdot 10^{-19}\\ \\mathrm{J}$. Formeln för fotoelektrisk effekt ger den största rörelseenergin:
+
+$$ E_\\mathrm{k} = h \\cdot f - W_\\mathrm{u} = 4{,}904\\ldots \\cdot 10^{-19} - 3{,}428\\ldots \\cdot 10^{-19} = 1{,}476\\ldots \\cdot 10^{-19}\\ \\mathrm{J} $$
+
+Vi löser ut farten ur $E_\\mathrm{k} = \\dfrac{m \\cdot v^{2}}{2}$:
+
+$$ v = \\sqrt{\\frac{2 \\cdot E_\\mathrm{k}}{m}} = \\sqrt{\\frac{2 \\cdot 1{,}476\\ldots \\cdot 10^{-19}}{9{,}11 \\cdot 10^{-31}}} = 5{,}692\\ldots \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+**Banradien.** En elektron som rör sig vinkelrätt mot magnetfältet påverkas av den magnetiska kraften $F_\\mathrm{m} = q \\cdot v \\cdot B$, där $q$ är elektronens laddning till beloppet. Kraften är alltid vinkelrät mot hastigheten. Kraften är centripetalkraften, och elektronen går i en cirkelbana:
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^{2}}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v}{q \\cdot B} \\tag{1} $$
+
+En elektron som också har en fartkomposant längs fältet påverkas bara av den vinkelräta komposanten. Den får en mindre radie och kommer inte längre bort från plattan, så det räcker att undersöka elektroner med den största farten vinkelrätt mot fältet.
+
+**Vilken riktning är värst?** Det är inte elektronen som lämnar plattan rakt mot elektroden som kommer längst (bana 1 i figuren). Den böjs av direkt och vänder på höjden $r$. Den som kommer längst är elektronen som lämnar plattan längs ytan, åt det håll där kraften pekar mot elektroden (bana 2). Banans medelpunkt ligger då på höjden $r$ ovanför plattan, och elektronen når höjden $2r$.
+
+<svg viewBox="0 22 410 132" width="599" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två elektronbanor. Bana 1 lämnar plattan rakt uppåt och vänder på höjden r. Bana 2 lämnar plattan längs ytan och når höjden 2r, precis upp till elektroden."><rect x="40" y="30" width="260" height="8" fill="#9aa3ad" stroke="#0f1620" stroke-width="1.2"/><text x="308" y="38" font-size="13" fill="#0f1620">Elektrod</text><rect x="40" y="130" width="260" height="10" fill="#c9b27a" stroke="#0f1620" stroke-width="1.2"/><text x="308" y="140" font-size="13" fill="#0f1620">Cesiumplatta</text><path d="M60,130 A46,46 0 0 1 152,130" fill="none" stroke="#1f5fbf" stroke-width="2"/><circle cx="230" cy="84" r="46" fill="none" stroke="#1f5fbf" stroke-width="2"/><circle cx="60" cy="130" r="2.6" fill="#1f5fbf"/><circle cx="230" cy="130" r="2.6" fill="#1f5fbf"/><line x1="106" y1="130" x2="106" y2="84" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2"/><text x="111" y="112" font-size="14" fill="#0f1620" font-style="italic">r</text><text x="106" y="76" text-anchor="middle" font-size="13" fill="#1f5fbf">1</text><text x="283" y="89" font-size="13" fill="#1f5fbf">2</text><line x1="24" y1="46" x2="24" y2="122" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="24,38 20,46 28,46" fill="#0f1620"/><polygon points="24,130 20,122 28,122" fill="#0f1620"/><line x1="18" y1="38" x2="38" y2="38" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="18" y1="130" x2="38" y2="130" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 2"/><text x="15" y="89" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">d</tspan></text></svg>
+
+Figuren visar gränsfallet, där bana 2 precis når elektroden. Alla elektroner hålls borta om den högsta punkten ligger innanför elektroden:
+
+$$ 2r \\leq d \\tag{2} $$
+
+**Flödestätheten.** Radien från (1), $r = \\dfrac{m \\cdot v}{q \\cdot B}$, insatt i (2) ger
+
+$$ \\frac{2 \\cdot m \\cdot v}{q \\cdot B} \\leq d \\quad\\Leftrightarrow\\quad B \\geq \\frac{2 \\cdot m \\cdot v}{q \\cdot d} $$
+
+$$
+\\left[ \\begin{array}{l}
+m = 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+v = 5{,}692\\ldots \\cdot 10^{5}\\ \\mathrm{m/s} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+d = 5{,}0\\ \\mathrm{mm} = 5{,}0 \\cdot 10^{-3}\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{2 \\cdot 9{,}11 \\cdot 10^{-31} \\cdot 5{,}692\\ldots \\cdot 10^{5}}{1{,}602 \\cdot 10^{-19} \\cdot 5{,}0 \\cdot 10^{-3}} = 1{,}294\\ldots \\cdot 10^{-3}\\ \\mathrm{T} \\approx 1{,}3\\ \\mathrm{mT} $$
+
+Rimlighet: radien blir då $r = \\dfrac{d}{2} = 2{,}5\\ \\mathrm{mm}$, och fältet är ungefär 25 gånger jordens magnetfält, alltså lätt att åstadkomma med en liten spole. Hade vi bara räknat med elektronen som går rakt ut från plattan hade vi fått hälften så stor flödestäthet, och då hade elektroner som lämnar plattan snett nått elektroden.
+
+**Svar:** Flödestätheten måste vara minst $1{,}3\\ \\mathrm{mT}$.`,
         },
     ],
 

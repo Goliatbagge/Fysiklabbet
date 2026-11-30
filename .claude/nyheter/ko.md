@@ -15,8 +15,17 @@ Format per post:
 - **Proteindroppar driver mikropartiklar utan motor (Princeton, Sorkin och Wingreen)** **[BREVTEASER]** (nominerad 2026-11-29 när gravitationsteasern löstes in 2026-11-30: droppar av protein som knuffar mikroskopiska partiklar framåt utan någon motor, upp till 0,1 mm/s, lätt att sammanfatta; PRX är öppen, läs fulltexten före publicering) — biofysik/mjuk materia, teori och simuleringar; upp till 0,1 mm/s. Phys. Rev. X 16, 041056 (2026-11-25), DOI 10.1103/PhysRevX.16.041056, öppen (PRX). Källa (Physics Magazine): https://physics.aps.org/articles/v19/s157
   (tillagd 2026-11-27)
 
-- **Phoebe: ett möjligt urtida svart hål med tre månmassor, sett genom mikrolinsning mot Stora magellanska molnet (Swinburne, Renee Key)** — astronomi/gravitation; OBS omstritt: förtrycket arXiv 2605.19375 (maj 2026, inskickat till MNRAS, ej granskat) motsägs av en omanalys av Udalski och Mróz som menar att stjärnan är variabel; besläktat förtryck arXiv 2606.19442 (”Phoebe -- a Mirage of a Primordial Black Hole”). Kan bli en artikel om hur vetenskapen prövar ett påstående, om båda sidor läses i fulltext. Källa (ScienceDaily 2026-11-25): https://www.sciencedaily.com/releases/2026/11/261122060346.htm
-  (tillagd 2026-11-28)
+- **Att klämma en sten kan dra isär den (Carnegie Mellon, Maryam Khodadad)** — hållfasthet/mekanik; plattorna hindrar provet att utvidga sig i sidled, och den inre dragspänningen (cirka 1 % av trycket) kan spräcka provet på längden. PRL 2026, DOI 10.1103/j8x1-hy4t, ÖPPET förtryck arXiv:2609.22558. Valdes bort 2026-11-30 för att mekanik var uppe 2026-11-25, 11-27 och 11-30. Källa (Phys.org 2026-11-28): https://phys.org/news/2026-11-why-squeezing-a-rock-can.html
+  (tillagd 2026-11-30)
+
+- **Ljus som samlar sig i en enda mod när det når jämvikt, ”optisk termodynamik” (USC och Jena, Khajavikhan och Christodoulides)** — optik/termodynamik; fundamentala moden går från 50 % till cirka 82 % av effekten. Berman Bradley m.fl., ”Coherence enhancement through equilibration to near-zero optical temperatures”, Nature Physics 2026-11-27, DOI 10.1038/s41567-026-03520-z; BETALVÄGG, inget arXiv-förtryck hittat 2026-11-30. Källa (Phys.org 2026-11-27): https://phys.org/news/2026-11-nonlinear-optical-lattice-boosts-spatial.html
+  (tillagd 2026-11-30)
+
+- **Elektronerna i magnetisk rekonnektion får energi av lägre hybrid-driftvågor (PHASMA, West Virginia University, Sonu Yadav)** — plasmafysik; Yadav m.fl., ”Kinetic Pathway for Electron Energization during Strong Guide-Field Magnetic Reconnection”, PRL 137, 225103 (2026-11-25), DOI 10.1103/w5l7-jc9r; BETALVÄGG och inget arXiv-förtryck 2026-11-30, gick därför inte att skriva. Samma studie som Physics 19, 158 nedan. Källa (Phys.org 2026-11-28): https://phys.org/news/2026-11-lab-electrons-gain-energy-magnetic.html
+  (tillagd 2026-11-30)
+
+- **UV-chip av litiumniobat ger 4,2 mW vid 390 nm, 120 gånger mer än förut (Harvard, Marko Lončar)** — optik/frekvensfördubbling, öppen: Franken, Ghosh m.fl., Nature Communications 17, 3651, DOI 10.1038/s41467-026-68524-y. OBS: publicerad redan 21 april 2026, pressmeddelandet kom först i november; valdes bort 2026-11-30 som för gammal. Källa (ScienceDaily 2026-11-26): https://www.sciencedaily.com/releases/2026/11/261126063333.htm
+  (tillagd 2026-11-30)
 
 - **p-vågsmagnetism i den enkla metallen europiumsilicid (EuSi, MPI CPfS Dresden, Erjian Cheng)** — magnetism/kvantmaterial; elektroner som rör sig åt motsatta håll har motsatt spinnpolarisation, spiralordning 33–62 K. Cheng m.fl., Nature 2026-11-24, DOI 10.1038/s41586-026-11295-9; betalvägg trolig, leta förtryck. OBS magnetism 2026-11-09. Källa (ScienceDaily 2026-11-24): https://www.sciencedaily.com/releases/2026/11/261123005341.htm
   (tillagd 2026-11-27)

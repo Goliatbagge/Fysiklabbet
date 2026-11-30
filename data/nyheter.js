@@ -103,6 +103,72 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-01-svarta-halet-som-blev-en-stjarna",
+    date: "2026-12-01",
+    title: "Det svarta hålet från universums början kan ha varit en vanlig variabel stjärna",
+    deck: "Astronomer i Australien tror att en stjärna i Stora magellanska molnet lyste starkare i en timme därför att ett osynligt svart hål, ungefär tre gånger så tungt som månen, gled förbi framför den. Två polska astronomer har gått igenom samma bilder och fler till. De ser en vanlig stjärna som ljusnar och mörknar om och om igen.",
+    category: "Astronomi",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-01-svarta-halet-som-blev-en-stjarna.jpg",
+    imageAlt: "En vit teleskopkupol med öppen lucka står mot en natthimmel full av stjärnor, med Vintergatans ljusa band rakt ovanför. Till vänster om kupolen syns siluetten av ett träd, och nere till höger några människor i mörkret.",
+    imageCredit: "Foto: CTIO/NOIRLab/NSF/AURA (CC BY 4.0), via Wikimedia Commons, beskuren. Kupolen till Víctor M. Blanco-teleskopet på Cerro Tololo i Chile, där bilderna av stjärnan togs.",
+    tags: ["astronomi", "svarta hål", "urtida svarta hål", "mörk materia", "mikrolinsning", "gravitationslinsning", "allmän relativitetsteori", "variabla stjärnor", "magnitud", "stora magellanska molnet", "ogle", "vetenskaplig metod"],
+    sources: [
+      { name: "ScienceDaily: nyhet om det svarta hålet Phoebe (25 november 2026)", url: "https://www.sciencedaily.com/releases/2026/11/261122060346.htm" },
+      { name: "R. Key med flera, förtrycket ”AMPM II. A Lunar-Mass Primordial Black Hole Microlensing Candidate in the Milky Way Halo”, arXiv:2605.19375 (maj 2026)", url: "https://arxiv.org/abs/2605.19375" },
+      { name: "A. Udalski och P. Mróz, ”Eppur non si trovano Vol. 3: Phoebe, a Mirage of a Primordial Black Hole”, arXiv:2606.19442, godkänd för publicering i Acta Astronomica", url: "https://arxiv.org/abs/2606.19442" },
+      { name: "P. Mróz med flera, ”Limits on planetary-mass primordial black holes from the OGLE high-cadence survey of the Magellanic Clouds”, The Astrophysical Journal Letters 976, L19 (2024), arXiv:2410.06251", url: "https://arxiv.org/abs/2410.06251" }
+    ],
+    research: {
+      citation: "R. Key, E. N. Taylor, K. C. Freeman, J. Mould, A. Saha, A. Möller, T. M. C. Abbott och A. R. Duffy, ”AMPM II. A Lunar-Mass Primordial Black Hole Microlensing Candidate in the Milky Way Halo”, förtryck arXiv:2605.19375 (19 maj 2026), inskickat till Monthly Notices of the Royal Astronomical Society. Inte granskat. Motanalysen av A. Udalski och P. Mróz, arXiv:2606.19442, är godkänd för publicering i Acta Astronomica. Båda lästa i fulltext.",
+      url: "https://arxiv.org/abs/2605.19375"
+    },
+    simulering: {
+      href: "fysik2-svart-hal-app.html",
+      name: "Svart hål i 3D",
+      text: "Vrid runt ett svart hål och följ hur ljuset från stjärnorna bakom böjs när det passerar hålet. Det är samma ljusböjning som kan få en avlägsen stjärna att lysa starkare en stund."
+    },
+    larare: {
+      moment: [
+        { label: "Svarta hål", href: "katalog.html?id=fy2-5.5" },
+        { label: "Mäta avstånd i rymden", href: "katalog.html?id=fy2-5.2" },
+        { label: "Universums struktur", href: "katalog.html?id=fy2-5.1" }
+      ],
+      fragor: [
+        "Beräkna Schwarzschildradien $r_\\mathrm{s} = \\dfrac{2 \\cdot G \\cdot M}{c^2}$ för ett svart hål med tre gånger månens massa, $M = 2{,}2 \\cdot 10^{23}\\ \\mathrm{kg}$. Jämför med något du kan hålla i handen.",
+        "En stjärna blir 0,05 magnituder ljusare. Hur många procent ökar ljuset som når oss? Använd att en skillnad på 5 magnituder motsvarar en faktor 100 i ljusstyrka.",
+        "Varför räcker det inte att se en stjärna ljusna en enda gång för att påstå att ett svart hål passerat framför den? Vilka observationer skulle behövas för att skilja en gravitationslins från en variabel stjärna?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Ungefär fem sjättedelar av all materia i universum är mörk materia, något som drar med sin gravitation men varken sänder ut eller stoppar ljus. Ingen vet vad den består av. En gammal idé är att en del av den kan vara små svarta hål som bildades under universums allra första ögonblick, långt innan det fanns några stjärnor. De kallas urtida svarta hål." },
+      { type: "p", html: "I maj lade en grupp astronomer, de flesta vid Swinburne University of Technology i Melbourne, med Renee Key som försteförfattare, ut två förtryck där de beskriver vad de tror är ett sådant svart hål. En svag stjärna i Stora magellanska molnet, en liten grannegalax till Vintergatan, lyste starkare i ungefär en timme. Gruppen tolkar det som att ett svart hål med ungefär tre gånger månens massa passerade framför stjärnan. De gav det namnet Phoebe. I slutet av november spreds nyheten på nytt, bland annat på ScienceDaily." },
+      { type: "p", html: "Men två astronomer vid Warszawas universitet, Andrzej Udalski och Przemek Mróz, har gått igenom samma bilder och dessutom bilder från de följande två åren. Deras slutsats är att Phoebe är en vanlig stjärna som varierar i ljusstyrka av sig själv. Den polska motanalysen har godkänts för publicering i tidskriften <em>Acta Astronomica</em>. Den australiska studien är inskickad till tidskriften <em>Monthly Notices of the Royal Astronomical Society</em> men är ännu inte granskad." },
+      { type: "h2", text: "En osynlig massa som fungerar som förstoringsglas" },
+      { type: "p", html: "Enligt Einsteins allmänna relativitetsteori böjs ljus när det passerar nära en massa. Glider en kompakt massa nästan exakt framför en avlägsen stjärna, böjs stjärnans ljus runt massan och vi ser stjärnan lysa starkare. När massan glidit förbi blir stjärnan lika ljus som förut igen. Det kallas mikrolinsning, och det fungerar även om massan själv är helt osynlig, till exempel ett svart hål. Ljusstyrkan ökar och minskar då på samma sätt, så att kurvan blir symmetrisk kring toppen." },
+      { type: "p", html: "Hur länge en sådan händelse pågår beror bland annat på linsens massa: ju lättare lins, desto kortare händelse. En lins med samma massa som solen kan ge en ljusökning som pågår i månader. En lins med en månes massa ger en ljusökning som är över på någon timme, och för att hinna se den måste man fotografera samma stjärnor om och om igen med bara några minuters mellanrum." },
+      { type: "p", html: "Det var precis det som Key och hennes kolleger gjorde. Under fem nätter i december 2019 riktade de kameran DECam på det fyra&nbsp;meter stora Blancoteleskopet i Chile mot ett fält i Stora magellanska molnet och tog en bild ungefär var 50:e sekund. Bland miljontals stjärnor hittade de en enda som såg ut som en mikrolinsning. Stjärnan är så ljussvag att den syns först i stora teleskop, och under den fjärde natten blev den ungefär tio procent ljusare." },
+      { type: "image", src: "nyheter/bilder/2026-12-01-svarta-halet-som-blev-en-stjarna-2.jpg", alt: "En stor, blåvit och oregelbunden ansamling av stjärnor mot svart rymd, med ett ljusare avlångt band i mitten och flera rosa fläckar av glödande gas, den största uppe till vänster.", caption: "Stora magellanska molnet, en dvärggalax som kretsar kring Vintergatan, fotograferad med samma kamera, DECam, inom kartläggningen SMASH. Stjärnan som ljusnade ligger i molnets skiva, i en tät del en bit utanför det ljusa bandet i mitten, men i den här bilden går den inte att se, den är alldeles för svag.", credit: "Bild: CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University), bildbehandling T. Rector, M. Zamani och D. de Martin (CC BY 4.0), via Wikimedia Commons, beskuren" },
+      { type: "h2", text: "Tre månmassor i ett sandkorn" },
+      { type: "p", html: "Ur ljuskurvan och modeller av hur stjärnor och mörk materia är fördelade längs synlinjen räknade gruppen fram att linsens massa är ungefär tre gånger månens, även om osäkerheten är stor: från under en halv till omkring tjugo månmassor. Själva ljuskurvan kan inte avgöra vad linsen är. Den kan i princip vara en ensam planet som svävar fritt mellan stjärnorna. Men åt det här hållet på himlen finns det mycket mer mörk materia än stjärnor, och gruppens beräkning ger att linsen är omkring hundratusen gånger troligare att höra till Vintergatans mörka materia än till stjärnorna i Vintergatan eller Stora magellanska molnet. I så fall befinner den sig omkring 60&nbsp;000&nbsp;ljusår från oss, långt utanför Vintergatans skiva." },
+      { type: "p", html: "Ett svart hål med så liten massa kan inte ha bildats när en stjärna dog, för då blir det svarta hålet minst några gånger tyngre än solen. Därför skulle det vara urtida. Det skulle också vara mycket litet. Händelsehorisontens radie, Schwarzschildradien, är $r_\\mathrm{s} = \\dfrac{2 \\cdot G \\cdot M}{c^2}$, där $G$ är gravitationskonstanten och $c$ är ljusets hastighet. Med tre månmassor blir händelsehorisonten drygt en halv millimeter i diameter, ungefär som ett sandkorn." },
+      { type: "h2", text: "Samma stjärna ljusnade flera gånger" },
+      { type: "p", html: "Bilderna från Blancoteleskopet är fria för alla att ladda ned. Udalski och Mróz hämtade dem och upptäckte att samma forskargrupp hade fotograferat fältet igen under några nätter i februari 2020 och i december 2021. De bilderna ingick inte i den australiska analysen. De mätte stjärnans ljusstyrka med det beräkningsprogram som deras eget projekt, OGLE, har använt sedan 2001 och jämförde den med två andra stjärnor i närheten som är lika ljusstarka." },
+      { type: "p", html: "Resultatet ser annorlunda ut än i den australiska studien. Två nätter före händelsen var stjärnan omkring 0,05&nbsp;magnituder, ungefär fem procent, ljusare än under de övriga nätterna, och den varierade kanske även natten därpå. Ljusökningen två nätter före syns också i den australiska studiens egen ljuskurva, där gruppen förklarar den med störningar i atmosfären. I februari 2020 ljusnade stjärnan på nytt, och dess genomsnittliga ljusstyrka ändrades under hela perioden. Dessutom saknas andra halvan av händelsen i deras mätningar, så de kan inte kontrollera om ökningen och minskningen var symmetriska, vilket är ett av de viktigaste kännetecknen på en mikrolinsning. Den australiska gruppen beskriver däremot kurvan som symmetrisk." },
+      { type: "p", html: "Udalski och Mróz prövar också tanken att även den andra ljusökningen skulle vara en mikrolinsning. Ljusökningarna låg 63&nbsp;dygn isär, och om varje stjärna lyste upp så ofta borde de miljontals andra stjärnorna i bilderna från 2019 ha gett omkring 180&nbsp;000 liknande händelser. Bara en enda hittades. Deras slutsats är att Phoebe är en variabel stjärna, en stjärna vars ljusstyrka ändras av sig själv, och att det svarta hålet är en hägring." },
+      { type: "h2", text: "Varför ingen annan har sett något liknande" },
+      { type: "p", html: "Det finns ett tyngre skäl att tvivla. Från oktober 2022 till maj 2024 fotograferade OGLE nästan 35&nbsp;miljoner stjärnor i de båda magellanska molnen med 16 till 20&nbsp;minuters mellanrum, för att leta efter just sådana korta ljusökningar. De hittade ingen. Av det drog OGLE-gruppen slutsatsen att föremål med massor från en halv månmassa upp till gränsen mellan planeter och bruna dvärgar kan utgöra högst en procent av den mörka materian." },
+      { type: "p", html: "Om Phoebe var en äkta mikrolinsning borde OGLE, som har följt betydligt fler stjärnor under betydligt längre tid, ha sett omkring 700 liknande händelser. Udalski och Mróz påpekar att det inte är första gången som en variabel stjärna har tagits för en kort mikrolinsning, och att stjärnor måste följas i månader eller år för att skillnaden ska gå att se." },
+      { type: "quote", html: "De här egenskaperna i observationerna tyder på att Phoebe är en vanlig variabel stjärna, och därmed är påståendet om att ett urtida svart hål med en månes massa har upptäckts i den mörka materia som omger Vintergatan ogiltigt.", cite: "Andrzej Udalski och Przemek Mróz, Warszawas universitet (i motanalysen, översatt från engelska)" },
+      { type: "p", html: "Hur det slutar avgörs när den australiska studien har granskats av andra forskare. Striden visar hur vetenskapen fungerar: ett spektakulärt påstående prövas av andra, med samma data som utgångspunkt. Och den visar varför astronomerna ofta letar under mycket lång tid. En enda ljusökning hos en svag stjärna kan ha mer än en förklaring." },
+      { type: "fact", title: "Visste du?", items: [
+        "Den polske astronomen Bohdan Paczyński föreslog 1986 att man kunde leta efter mörk materia i form av mörka, kompakta föremål genom att följa miljontals stjärnor i Stora magellanska molnet och vänta på att någon av dem skulle ljusna. Kort därefter startade flera stora sökprojekt, bland dem OGLE.",
+        "Titeln på den polska motanalysen, ”Eppur non si trovano”, betyder ungefär ”och ändå hittas de inte”. Den anspelar på ”Eppur si muove”, ”och ändå rör den sig”, som Galileo Galilei enligt en sägen ska ha sagt om jorden.",
+        "Månens massa är omkring 7,3&nbsp;·&nbsp;10<sup>22</sup>&nbsp;kg, ungefär en åttiondel av jordens. Ett svart hål med den massan skulle ha en händelsehorisont som är ungefär en tiondels millimeter i radie."
+      ] }
+    ]
+  },
+  {
     id: "2026-11-30-meddelandet-genom-gravitationen",
     date: "2026-11-30",
     title: "Ett ord skickat genom en tegelvägg med hjälp av gravitationen",

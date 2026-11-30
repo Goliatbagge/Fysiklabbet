@@ -63,6 +63,42 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'mikrolinsning',
+    term: 'Mikrolinsning',
+    former: ['mikrolinsning', 'mikrolinsningen', 'mikrolinsningar', 'mikrolinsningarna', 'mikrolins', 'mikrolinsen'],
+    kort: 'När en osynlig massa glider nästan exakt framför en avlägsen stjärna böjs stjärnans ljus runt massan, och stjärnan lyser starkare en stund. På så sätt kan man upptäcka föremål som själva inte syns.',
+    relaterade: ['gravitationslinsning', 'ljuskurva', 'urtida-svart-hal'],
+    body: [
+      { type: 'p', html: 'Enligt Einsteins allmänna relativitetsteori böjs ljus när det passerar nära en massa, ungefär som ljus böjs i en glaslins. När en massa råkar hamna nästan exakt mellan oss och en stjärna långt bort samlas mer av stjärnans ljus mot oss än vanligt. Stjärnan ser då ljusare ut. Massan rör sig hela tiden i förhållande till stjärnan, så efter en stund glider den förbi och stjärnan blir lika ljus som förut.' },
+      { type: 'p', html: 'Vid mikrolinsning är linsen ett litet föremål som en stjärna, en planet eller ett svart hål, och de bilder av stjärnan som ljusböjningen skapar ligger så tätt att de nästan aldrig går att skilja åt, inte ens med de största teleskopen. Det enda som syns är att stjärnan blir ljusare och sedan svagare igen. När linsen är ett ensamt föremål ökar och minskar ljusstyrkan på samma sätt, så att kurvan blir symmetrisk kring toppen, och ju lättare linsen är, desto kortare tid pågår det. En lins med solens massa kan ge en ljusökning som varar i månader, medan en lins med en månes massa är förbi på någon timme.' },
+      { type: 'p', html: 'Det fina med metoden är att linsen inte behöver lysa själv. Astronomer har därför använt mikrolinsning för att hitta planeter som kretsar långt från sin stjärna eller svävar fritt i rymden, och för att leta efter mörk materia i form av kompakta föremål. Svårigheten är att det händer sällan. Man måste följa miljontals stjärnor, ofta många gånger per natt, och sedan skilja de äkta händelserna från stjärnor som ändrar ljusstyrka av sig själva.' }
+    ]
+  },
+  {
+    id: 'urtida-svart-hal',
+    term: 'Urtida svart hål',
+    former: ['urtida svart hål', 'urtida svarta hål', 'urtida svarta hålet', 'urtida svarta hålen', 'primordialt svart hål', 'primordiala svarta hål'],
+    kort: 'Ett svart hål som kan ha bildats under universums allra första ögonblick, innan det fanns några stjärnor. Om de finns kan de ha nästan vilken massa som helst, och en del forskare tror att de kan utgöra en del av den mörka materien.',
+    relaterade: ['svart-hal', 'mork-materia', 'mikrolinsning'],
+    body: [
+      { type: 'p', html: 'De svarta hål som vi vet finns har bildats när mycket tunga stjärnor dött och kollapsat, eller vuxit genom att svälja gas och andra svarta hål. Ett sådant svart hål är minst några gånger tyngre än solen. Men redan på 1960- och 1970-talen föreslog fysiker, bland dem Stephen Hawking, att svarta hål också kunde ha bildats direkt ur det unga universum.' },
+      { type: 'p', html: 'Strax efter big bang var materien mycket het och tät och nästan jämnt fördelad. Om ett litet område råkade vara tillräckligt mycket tätare än omgivningen kunde det kollapsa direkt till ett svart hål, utan att någon stjärna var inblandad. Sådana urtida svarta hål kan i teorin ha alla möjliga massor, från mycket mindre än ett berg till många gånger solens massa. Ett med tre gånger månens massa skulle ha en händelsehorisont som bara är drygt en halv millimeter i diameter.' },
+      { type: 'p', html: 'Ingen har ännu säkert hittat något urtida svart hål. Astronomer letar efter dem bland annat med mikrolinsning, alltså genom att vänta på att ett sådant hål ska glida förbi framför en avlägsen stjärna och få den att lysa starkare en stund. Hittills har sökandet mest gett gränser: för vissa massor kan urtida svarta hål utgöra högst en liten del av den mörka materien.' }
+    ]
+  },
+  {
+    id: 'variabel-stjarna',
+    term: 'Variabel stjärna',
+    former: ['variabel stjärna', 'variabla stjärnan', 'variabla stjärnor', 'variabla stjärnorna'],
+    kort: 'En stjärna vars ljusstyrka, sett från jorden, ändras med tiden. Det kan bero på bland annat att stjärnan pulserar, att den har utbrott eller att en annan stjärna skymmer den.',
+    relaterade: ['ljuskurva', 'magnitud', 'mikrolinsning'],
+    body: [
+      { type: 'p', html: 'De flesta stjärnor lyser nästan lika starkt år efter år, ungefär som solen. Men många stjärnor ändrar ljusstyrka, en del lite och en del mycket, en del på några minuter och andra under flera år. Sådana stjärnor kallas variabla. Astronomerna följer dem genom att mäta ljusstyrkan gång på gång och rita upp den mot tiden i en ljuskurva.' },
+      { type: 'p', html: 'Orsakerna är olika. En pulserande stjärna växer och krymper i takt, och blir ljusare och svagare med den. Andra stjärnor får plötsliga utbrott, till exempel när energi som lagrats i magnetfälten i stjärnans yttre lager plötsligt frigörs. I en förmörkelsevariabel kretsar två stjärnor runt varandra, och ljuset minskar varje gång den ena passerar framför den andra.' },
+      { type: 'p', html: 'Variabla stjärnor är mycket användbara. Hos vissa pulserande stjärnor, kefeiderna, hänger ljusstyrkan ihop med hur lång tid en pulsering tar. Mäter man den tiden vet man hur mycket ljus stjärnan egentligen sänder ut, och jämfört med hur svag den ser ut från jorden går det att räkna ut hur långt bort den är. Men de kan också ställa till det. En stjärna som ljusnar en enda gång kan se ut som en mikrolinsning, och därför måste astronomer följa en stjärna länge för att kunna säga vad en ljusökning beror på.' }
+    ]
+  },
+  {
     id: 'gravimeter',
     term: 'Gravimeter',
     former: ['gravimeter', 'gravimetern', 'gravimetrar', 'gravimetrarna'],

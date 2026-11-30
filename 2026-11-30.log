@@ -1,0 +1,28 @@
+03:15:03  [idag] === Nyhetsjobb: start (2026-11-30) ===
+03:15:18  [idag] Dagens nyhet finns (förberedd i går).
+03:15:19  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:03  [imorgon] === Nyhetsjobb: start (2026-11-30) ===
+03:20:03  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:30:44  [idag] Morgondagens nyhet är skriven, granskad och committad på grenen `nyhetsjobb` (commit `cdf860e7`). Jag har inte pushat och inte skickat något mejl.
+03:30:44  [idag] 
+03:30:44  [idag] **Artikel 2026-12-01:** "Det svarta hålet från universums början kan ha varit en vanlig variabel stjärna" (Astronomi). I maj rapporterade en grupp vid Swinburne i Australien att en stjärna i Stora magellanska molnet lyste starkare i ungefär en timme. De tolkar det som att ett urtida svart hål på ungefär tre månmassor gled förbi framför stjärnan, och kallar det Phoebe. Udalski och Mróz i Warszawa har gått igenom samma bilder och bilder från de följande åren. De ser en vanlig stjärna som varierar i ljus av sig själv. Den australiska studien är ett ogranskat förtryck, den polska motanalysen är godkänd i Acta Astronomica, och artikeln säger det. Nyhetskroken är ScienceDaily den 25 november. Båda studierna är lästa i fulltext.
+03:30:44  [idag] 
+03:30:44  [idag] - **Granne:** artikeln 2026-11-30 handlar om mekanik (gravitationen genom väggen). Astronomi var senast uppe 2026-11-22.
+03:30:44  [idag] - **Granskning:** både utgivaren och fysikgranskaren gav först "rätta först", med bland annat rubrikens "blinkade", en bildtext och påståendet om symmetri. Allt är rättat, och båda godkände sedan den nya versionen. Utslagen står i `granskningar.md`.
+03:30:44  [idag] - **Bilder:** Blancoteleskopet på Cerro Tololo som huvudbild och Stora magellanska molnet från samma kamera i brödtexten. Båda är CC BY 4.0 från CTIO/NOIRLab. Ingen AI-bild.
+03:30:44  [idag] - **Ordlistan:** tre nya begrepp, mikrolinsning, urtida svart hål och variabel stjärna. Simuleringsrutan pekar på "Svart hål i 3D".
+03:30:44  [idag] - **Verifiering:** `verify-navigation.js`, `verify-begrepp.js` och `verify-sitemap.js` är gröna, och bygget är kört. Mina egna NBSP-fel är rättade. `verify-nbsp-enhet.js` och `verify-sprak.js` hittar fortfarande fel i `data/nyheter.js`, men bara i äldre artiklar som jag inte rört.
+03:30:44  [idag] - **Kön:** Phoebe är borttagen ur `ko.md`. Fyra nya uppslag är tillagda: två ligger bakom betalvägg (magnetisk rekonnektion i PRL och optisk termodynamik i Nature Physics), Harvards UV-chip publicerades redan i april, och stenen som spricker av tryck sparas eftersom mekanik varit uppe tätt. Brevteasern (proteindropparna) rördes inte.
+03:30:44  [idag] 
+03:30:44  [idag] **Utanför committen:** bygget skrev om `nyheter/dela` och `katalog/dela`, men där ändrades bara radsluten, så bara den nya delningssidan är med. Bygget ändrade också `data/en/begrepp-sok.js`, `i18n/manifest.js` och `i18n/gemensamt.js`. De ligger kvar ocommittade i worktreen och skrivs över vid nästa körning.
+03:30:45  [idag] Claude avslutade med kod 0
+03:30:45  [idag] Kastar 690 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:30:53  [idag] Pushat till main.
+03:30:53  [idag] Artikel 2026-12-01 pushad: 2026-12-01-svarta-halet-som-blev-en-stjarna
+03:32:24  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-01-svarta-halet-som-blev-en-stjarna
+03:32:25  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-01).
+03:32:25  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:33:43  [idag] Mejlet skickat till [ägaren] (meddelande-id `1a22a4cf1f1a2b5f`), och kvittot skrivet till `mejl-kvitto.txt`.
+03:33:50  [idag] Claude avslutade med kod 0
+03:33:51  [idag] Mejlet till ägaren är skickat.
+03:33:51  [idag] === Nyhetsjobb: slut ===

@@ -77,6 +77,10 @@ matnyttigt att man tar med sig något in i klassrummet.
      klicka — inte en kopierad ingress. Länka till artikeln
      (`https://fysiklabbet.se/nyheter.html?id=<id>`). Resten av veckan blir
      "Läs även"-rader.
+   - **Årets Ig Nobel-artikel** (`category: "Ig Nobel"`, skrivs varje
+     september av nyhetsagenten, se steg 1b i `nyhetsagent.md`) är alltid
+     en av de tre lyfta nyheterna den vecka den publiceras, och gärna
+     brevets anslag och hjältebild. Den är årets mest delbara artikel.
    - **Nytt på sajten:** 1–4 punkter från steg 2, med direktlänk till
      simuleringen/avsnittet. Beskriv vad man kan *göra* ("dra i varvtalet och
      se gnistorna lämna cirkelbanan"), inte vad som committats.

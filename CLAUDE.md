@@ -4379,6 +4379,28 @@ molnrutin fungera som reserv måste miljöns nätverksåtkomst först vidgas
 (Custom med nyhetskällorna under Allowed domains), och rutinen skapas från
 claude.ai med repot som källa (se nästa avsnitt).
 
+## Årliga artiklar: Ig Nobelpriset varje september
+
+**Varje år ska det skrivas en utförlig artikel om årets Ig Nobelpris**
+(uttryckligt önskemål 2026-11-30), utan att användaren behöver påminna.
+Det sköts av den vanliga dagliga nyhetskedjan, inget eget schemaläggningsjobb:
+
+1. **Nyhetsagenten har en kalender** (steg 1b i `.claude/agents/nyhetsagent.md`).
+   Från 1 september till 31 oktober kollar den varje natt om årets
+   pristagare är offentliggjorda på improbable.com och om årets artikel
+   saknas. I så fall blir dagens nyhet Ig Nobel-artikeln: alla pristagare,
+   fysikpriset utförligast, `category: "Ig Nobel"` och taggen
+   `ig nobelpriset`.
+2. **Nyhetsbrevet lyfter den** som en av veckans tre nyheter
+   (`.claude/agents/nyhetsbrev.md`, steg 3).
+3. **`.github/workflows/arsbevakning.yml` är skyddsnätet.** 1 och 15 oktober
+   samt 1 november kontrollerar den att main har en artikel från i år med
+   taggen, och öppnar annars ett ärende som nämner @Goliatbagge.
+
+Ny årlig händelse: en rad i kalendertabellen i nyhetsagenten och en post i
+`HANDELSER` i arbetsflödet. Taggen är det som binder ihop dem, så ta aldrig
+bort `ig nobelpriset` från en sådan artikel.
+
 ## ⚠️ Schemalagda routines MÅSTE skapas via claude.ai — annars saknar de repot
 
 **En routine (schemalagd trigger) som ska arbeta i Fysiklabbet-repot måste

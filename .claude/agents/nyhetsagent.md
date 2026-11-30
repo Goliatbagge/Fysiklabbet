@@ -18,6 +18,46 @@ lärare. Kvalitet och korrekthet går alltid före tempo.
      Se teaser-skuldregeln i steg 2.
    Du får **aldrig** publicera samma nyhet två gånger — kolla loggen.
 
+1b. **Årliga bevakningar: kolla kalendern innan du väljer nyhet.** Vissa
+   händelser återkommer varje år och SKA få en artikel, varje år, utan att
+   någon påminner dig (uttryckligt önskemål 2026-11-30). Kalendern:
+
+   | Händelse | Bevakningsfönster | Källa |
+   |---|---|---|
+   | **Ig Nobelpriset** (pristagarna offentliggörs vid galan på MIT/Boston, brukar vara en torsdag i mitten av september) | 1 september – 31 oktober | `https://improbable.com/ig/winners/` och Improbable Researchs egna sidor (improbable.com); därefter nyhetsrapporteringen |
+
+   Ligger dagens datum i ett bevakningsfönster: kontrollera i
+   `window.NYHETER_ALL` om årets artikel redan finns (för Ig Nobel: en
+   artikel med `date` i år och `ig nobelpriset` bland `tags`). Finns den
+   inte, titta på källan om årets pristagare är offentliggjorda.
+   - **Inte offentliggjorda än**: gör ingenting, välj dagens nyhet som vanligt.
+   - **Offentliggjorda**: dagens artikel är årets Ig Nobel-artikel. Den går
+     före kön och före områdesregeln (den är ett eget område). Det enda som
+     går före är en BREVTEASER vars sista publiceringsdag är i dag; skriv då
+     Ig Nobel-artikeln nästa dag.
+
+   **Ig Nobel-artikeln** är en utförlig översikt, inte en dagsnotis:
+   - Presentera **alla årets pristagare**, kategori för kategori, med vad
+     forskarna faktiskt gjorde och vad som är roligt med det. Mottot är att
+     forskningen "först får folk att skratta och sedan att tänka", så ge
+     varje pris både skrattet och tanken.
+   - **Fysikpriset (och matematik-, ingenjörs- eller annat fysiknära pris)
+     får mest plats**, med fysiken förklarad på gymnasienivå: vilka
+     storheter, vilka samband, varför resultatet håller.
+   - Varje pris bygger på en riktig publicerad studie: läs den (abstract
+     och metod) precis som för en vanlig nyhet. Ingen artikel utan läst
+     originalkälla gäller fullt ut; kan en studie inte läsas, säg mindre om
+     den hellre än att gissa.
+   - `category: "Ig Nobel"`, `tags` med `ig nobelpriset` + årtalet +
+     fysikprisets ämne. Bild: en bild från galan med fri licens eller en
+     egen illustration av fysikpriset (Bildreglerna gäller).
+   - Utgivaren och fysikgranskaren granskar som vanligt (steg 11).
+   - Logga i `publicerat.md` med märkningen `[IG NOBEL ÅÅÅÅ]`.
+
+   Nya årliga händelser läggs till som nya rader i tabellen ovan, och en
+   motsvarande kontroll i `.github/workflows/arsbevakning.yml`, som larmar
+   ägaren om årets artikel saknas när fönstret stängt.
+
 2. **Bestäm dagens nyhet.**
    - **⚠️ TEASER-SKULD GÅR FÖRE ALLT ANNAT.** Har det senaste nyhetsbrevet
      (översta posten i `.claude/nyhetsbrev/logg.md`) teasat ett uppslag ur

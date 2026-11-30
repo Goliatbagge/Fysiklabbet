@@ -1,0 +1,104 @@
+# Årsbevakning: larmar om en årligen återkommande artikel saknas.
+#
+# VARFÖR DEN FINNS
+# Vissa händelser ska få en artikel varje år, utan att någon påminner om dem
+# (uttryckligt önskemål 2026-11-30). Nyhetsagenten har kalendern i steg 1b i
+# .claude/agents/nyhetsagent.md och skriver artikeln när händelsen inträffat.
+# Det här arbetsflödet är skyddsnätet: när bevakningsfönstret stängt
+# kontrollerar det att årets artikel finns på main, och öppnar annars ett
+# ärende som nämner ägaren (GitHub mejlar bara den som nämns med @).
+#
+# Händelser just nu:
+#   - Ig Nobelpriset: galan i mitten av september, fönstret stänger 31 oktober.
+#     Kontrolleras 1 och 15 oktober samt 1 november: en artikel med "date" i år
+#     och taggen "ig nobelpriset" i data/nyheter.js.
+#
+# Ny årlig händelse: lägg till en rad i tabellen i nyhetsagent.md och en post
+# i HANDELSER nedan.
+
+name: Årsbevakning
+
+on:
+  schedule:
+    # 07:37 UTC. Udda minut: kön är längst på :00.
+    - cron: '37 7 1,15 10 *'
+    - cron: '37 7 1 11 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vakt:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Stockholm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: data/nyheter.js
+          sparse-checkout-cone-mode: false
+
+      - name: Finns årets artiklar?
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const ar = new Date().getFullYear();
+            const kalla = fs.readFileSync('data/nyheter.js', 'utf8');
+
+            // Varje händelse: tagg som artikeln ska ha, och från vilket datum
+            // en saknad artikel räknas som ett fel.
+            const HANDELSER = [
+              { namn: 'Ig Nobelpriset', tagg: 'ig nobelpriset', larmFran: `${ar}-10-01` },
+            ];
+
+            // Plocka ut artikelobjekten grovt: ett datum och en taggrad inom
+            // samma artikel. Båda nyckelformerna förekommer (date: och "date":).
+            const artiklar = [];
+            const datumRe = /["']?date["']?\s*:\s*["'](\d{4}-\d{2}-\d{2})["']/g;
+            let m, pos = [];
+            while ((m = datumRe.exec(kalla))) pos.push({ i: m.index, datum: m[1] });
+            pos.forEach((p, k) => {
+              const slut = k + 1 < pos.length ? pos[k + 1].i : kalla.length;
+              artiklar.push({ datum: p.datum, text: kalla.slice(Math.max(0, p.i - 4000), slut).toLowerCase() });
+            });
+
+            const idag = new Date().toISOString().slice(0, 10);
+            const oppna = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100,
+            });
+
+            for (const h of HANDELSER) {
+              const titel = `Ingen artikel om ${h.namn} ${ar}`;
+              const finns = artiklar.some((a) => a.datum.startsWith(`${ar}-`) && a.text.includes(h.tagg));
+              const arenden = oppna.filter((i) => !i.pull_request && i.title === titel);
+
+              if (finns) {
+                core.info(`${h.namn} ${ar}: artikeln finns.`);
+                for (const i of arenden) {
+                  await github.rest.issues.update({
+                    owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number,
+                    state: 'closed', state_reason: 'completed',
+                  });
+                }
+                continue;
+              }
+              if (idag < h.larmFran) { core.info(`${h.namn}: fönstret är öppet än.`); continue; }
+              if (arenden.length) { core.info(`Ärendet #${arenden[0].number} finns redan.`); continue; }
+
+              const kropp = [
+                '@Goliatbagge',
+                '',
+                `Det finns ingen artikel om **${h.namn} ${ar}** i \`data/nyheter.js\` på main (letar efter en artikel daterad ${ar} med taggen \`${h.tagg}\`).`,
+                '',
+                'Nyhetsagenten ska skriva den av sig själv (steg 1b i `.claude/agents/nyhetsagent.md`). Möjliga orsaker: pristagarna har inte hittats på källan, artikeln stoppades i granskningen, eller taggen saknas.',
+                '',
+                'Be en session skriva artikeln, eller lägg till taggen om artikeln redan finns. Ärendet stängs automatiskt vid nästa kontroll när artikeln finns.',
+              ].join('\n');
+              const nytt = await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title: titel, body: kropp,
+              });
+              core.warning(`Öppnade ärende #${nytt.data.number}: ${titel}`);
+            }

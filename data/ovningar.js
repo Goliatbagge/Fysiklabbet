@@ -109429,7 +109429,7 @@ Den totala förändringsfaktorn är alltså mindre än 1 för varje tillåtet v�
                 `Fjärde`,
             ],
             correct: 1,
-            solution: `*x*-koordinaten är negativ och *y*-koordinaten positiv — punkten ligger uppe till vänster. Kvadranterna numreras moturs från övre högra hörnet: första (+, +), **andra (−, +)**, tredje (−, −), fjärde (+, −).
+            solution: `*x*-koordinaten är negativ och *y*-koordinaten positiv, så punkten ligger uppe till vänster. Kvadranterna numreras moturs från övre högra hörnet: första (+, +), **andra (−, +)**, tredje (−, −), fjärde (+, −).
 
 **Svar:** Andra kvadranten`,
         },
@@ -109451,7 +109451,7 @@ $$ y = 30 + 5x $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Den linjära modellen $y = 500 + 400x$ beskriver kostnaden hos en bilverkstad. Vad betyder talet 400 i modellen?`,
             choices: [
                 `Reparationen tar högst 400 minuter`,
@@ -109460,12 +109460,12 @@ $$ y = 30 + 5x $$
                 `Kostnaden ökar med 400 kr för varje arbetad timme`,
             ],
             correct: 3,
-            solution: `Talet 400 är koefficienten framför $x$ — det anger hur mycket $y$ ökar när $x$ ökar med 1, alltså kostnaden per timme. Den fasta avgiften är konstanttermen 500 kr.
+            solution: `Talet 400 är koefficienten framför $x$. Det anger hur mycket $y$ ökar när $x$ ökar med 1, alltså kostnaden per timme. Den fasta avgiften är konstanttermen 500 kr.
 
 **Svar:** Kostnaden ökar med 400 kr per arbetad timme.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Gör en värdetabell för $y = 200 + 150x$. Vilket *y*-värde hör till $x = 6$?`,
             answer: { value: 1100, unit: '' },
             solution: `Sätt in $x = 6$ i formeln:
@@ -109643,7 +109643,7 @@ Kontroll: 8 resor kostar $40 \\cdot 8 = 320$ kr hos A och $149 + 22{,}5 \\cdot
 **Generell slutsats:** en hög fast avgift lönar sig först när den rörliga delen är så stor att besparingen per gång hinner äta upp avgiften. Här sparar B $17{,}5$ kr per resa, och det tar 9 resor innan det är mer än 149 kr.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Två vattentankar börjar tömmas samtidigt, och båda töms i jämn takt. Tank A innehåller 210 liter efter 2 minuter och 120 liter efter 5 minuter. Tank B innehåller 200 liter från början och töms med 20 liter per minut.<br>a) Hur mycket vatten fanns i tank A från början? Ställ upp en formel för vattenmängden $y$ liter i tank A efter $x$ minuter.<br>b) Efter hur lång tid innehåller tankarna lika mycket vatten, och hur mycket är det då?<br>c) Vilken av tankarna blir tom först?`,
             answer: { value: 7, unit: 'min' },
             delsvar: [
@@ -109735,7 +109735,7 @@ Rimligt? Samma ökning räknas på en allt större befolkning, så procenten må
 **Generell slutsats:** i en linjär modell är ökningen i antal konstant, och därför blir ökningen i procent mindre och mindre ju större värdet blir. Konstant procent hör till en annan sorts modell.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Tabellen visar några värden ur en linjär modell. Värdena på $x$ ökar inte i jämna steg, och två av rutorna är tomma.<br>a) Bestäm de två tal som saknas.<br>b) Ange modellen som en formel.
 
 | $x$ | 2 | 5 | ? | 11 |
@@ -109835,6 +109835,403 @@ Upp till 11 km stämmer modellen bra, cirka $-56$ °C mot verklighetens cirka 
 
 **Generell slutsats:** en linjär modell fortsätter i samma takt hur långt man än går, men verkligheten gör sällan det. Därför ska en modell alltid användas inom de värden där den har visat sig stämma.`,
         },
+        {
+            level: 1,
+            question: `Koordinatsystemet visar fyra punkter $P$, $Q$, $R$ och $S$.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 296 290" width="402" height="394" style="display:block;margin:16px auto;max-width:100%;height:auto;font-family:Poppins,sans-serif" role="img" aria-label="Ett koordinatsystem med fyra punkter P, Q, R och S markerade."><line x1="20" y1="20" x2="20" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="280" x2="280" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="46" y1="20" x2="46" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="254" x2="280" y2="254" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="72" y1="20" x2="72" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="228" x2="280" y2="228" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="98" y1="20" x2="98" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="202" x2="280" y2="202" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="124" y1="20" x2="124" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="176" x2="280" y2="176" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="150" y1="20" x2="150" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="150" x2="280" y2="150" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="176" y1="20" x2="176" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="124" x2="280" y2="124" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="202" y1="20" x2="202" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="98" x2="280" y2="98" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="228" y1="20" x2="228" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="72" x2="280" y2="72" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="254" y1="20" x2="254" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="46" x2="280" y2="46" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="280" y1="20" x2="280" y2="280" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="20" x2="280" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="20" y1="150" x2="292" y2="150" stroke="#0f1620" stroke-width="1.6"/><polygon points="300,150 290,145.5 290,154.5" fill="#0f1620"/><line x1="150" y1="280" x2="150" y2="8" stroke="#0f1620" stroke-width="1.6"/><polygon points="150,0 145.5,10 154.5,10" fill="#0f1620"/><text x="300" y="168" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="159" y="12" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="20" y="165" font-size="11" text-anchor="middle" fill="#0f1620">−5</text><text x="145" y="284" font-size="11" text-anchor="end" fill="#0f1620">−5</text><text x="46" y="165" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><text x="145" y="258" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="72" y="165" font-size="11" text-anchor="middle" fill="#0f1620">−3</text><text x="145" y="232" font-size="11" text-anchor="end" fill="#0f1620">−3</text><text x="98" y="165" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><text x="145" y="206" font-size="11" text-anchor="end" fill="#0f1620">−2</text><text x="124" y="165" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><text x="145" y="180" font-size="11" text-anchor="end" fill="#0f1620">−1</text><text x="176" y="165" font-size="11" text-anchor="middle" fill="#0f1620">1</text><text x="145" y="128" font-size="11" text-anchor="end" fill="#0f1620">1</text><text x="202" y="165" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="145" y="102" font-size="11" text-anchor="end" fill="#0f1620">2</text><text x="228" y="165" font-size="11" text-anchor="middle" fill="#0f1620">3</text><text x="145" y="76" font-size="11" text-anchor="end" fill="#0f1620">3</text><text x="254" y="165" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="145" y="50" font-size="11" text-anchor="end" fill="#0f1620">4</text><text x="280" y="165" font-size="11" text-anchor="middle" fill="#0f1620">5</text><text x="145" y="24" font-size="11" text-anchor="end" fill="#0f1620">5</text><circle cx="228" cy="98" r="3.6" fill="#2563c9"/><text x="234" y="92" font-size="14" font-style="italic" fill="#0f1620">P</text><circle cx="46" cy="72" r="3.6" fill="#2563c9"/><text x="52" y="66" font-size="14" font-style="italic" fill="#0f1620">Q</text><circle cx="98" cy="228" r="3.6" fill="#2563c9"/><text x="104" y="222" font-size="14" font-style="italic" fill="#0f1620">R</text><circle cx="176" cy="254" r="3.6" fill="#2563c9"/><text x="182" y="248" font-size="14" font-style="italic" fill="#0f1620">S</text></svg>
+a) Ange koordinaterna för punkterna $P$ och $Q$.<br>b) Vilken av de fyra punkterna ligger i tredje kvadranten?`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: '$x$-koordinaten för $P$' },
+                { del: 'a', value: 2, unit: '', etikett: '$y$-koordinaten för $P$' },
+                { del: 'a', value: -4, unit: '', etikett: '$x$-koordinaten för $Q$' },
+                { del: 'a', value: 3, unit: '', etikett: '$y$-koordinaten för $Q$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** En koordinat skrivs $(x, y)$: först läget i sidled, sedan läget i höjdled. Börja i origo, räkna rutor längs *x*-axeln fram till punktens lodräta linje och sedan rutor upp eller ned till punkten.
+
+Punkten $P$ ligger 3 steg åt höger och 2 steg upp, så $P = (3, 2)$.
+
+Punkten $Q$ ligger 4 steg åt vänster och 3 steg upp. Åt vänster om origo är *x*-värdena negativa, så $Q = (-4, 3)$.
+
+**Svar:** $P = (3, 2)$ och $Q = (-4, 3)$
+
+**b)** I tredje kvadranten, nere till vänster, är både *x*- och *y*-koordinaten negativa. Punkten $R$ ligger 2 steg åt vänster och 3 steg ned, $R = (-2, -3)$. Punkten $S = (1, -4)$ ligger i fjärde kvadranten, eftersom dess *x*-koordinat är positiv.
+
+**Svar:** Punkten $R$`,
+        },
+        {
+            level: 1,
+            question: `En taxiresa kostar 45 kr i startavgift och sedan 12 kr per kilometer.<br>a) Ställ upp en formel för kostnaden $y$ kr för en resa på $x$ km.<br>b) Hur mycket kostar en resa på 8 km? Svara i kr.`,
+            answer: { value: 141, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 141, unit: 'kr' },
+            ],
+            solution: `**a)** Startavgiften 45 kr betalas alltid, hur kort resan än är. Den blir konstanttermen. Kostnaden 12 kr tillkommer för varje kilometer, så den multipliceras med $x$:
+
+$$ y = 45 + 12x $$
+
+**Svar:** $y = 45 + 12x$
+
+**b)** Sätt in $x = 8$ i formeln:
+
+$$ y = 45 + 12 \\cdot 8 = 45 + 96 = 141 $$
+
+Rimligt: åtta kilometer à 12 kr är knappt 100 kr, och startavgiften läggs till.
+
+**Svar:** 141 kr`,
+        },
+        {
+            level: 1,
+            question: `Var i koordinatsystemet ligger punkten $(0, -4)$?`,
+            choices: [
+                `I fjärde kvadranten`,
+                `I tredje kvadranten`,
+                `På *y*-axeln`,
+                `På *x*-axeln`,
+            ],
+            correct: 2,
+            solution: `*x*-koordinaten är 0, så punkten ligger varken till höger eller till vänster om origo. Den ligger alltså på *y*-axeln, 4 steg nedanför origo.
+
+En punkt på en av axlarna tillhör ingen kvadrant: i en kvadrant är både *x*- och *y*-koordinaten skilda från 0.
+
+**Svar:** På *y*-axeln`,
+        },
+        {
+            level: 1,
+            question: `Grafen visar kostnaden $y$ kr för att hyra en kajak i $x$ timmar. Kostnaden består av en fast avgift och en avgift per timme.
+${makeDiagram({
+    xMin: 0, xMax: 6, yMin: 0, yMax: 400,
+    xTicks: [0, 1, 2, 3, 4, 5, 6],
+    yTicks: [0, 50, 100, 150, 200, 250, 300, 350, 400],
+    xLabel: '<tspan font-style="italic">x</tspan> (h)',
+    yLabel: '<tspan font-style="italic">y</tspan> (kr)',
+    paths: [{ points: [[0, 100], [6, 400]], color: '#2563a8', width: 2.8 }],
+})}
+a) Hur stor är den fasta avgiften?<br>b) Hur mycket kostar det att hyra kajaken i 3 timmar?<br>c) Hur mycket ökar kostnaden för varje extra timme?`,
+            answer: { value: 50, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 100, unit: 'kr' },
+                { del: 'b', value: 250, unit: 'kr' },
+                { del: 'c', value: 50, unit: 'kr' },
+            ],
+            solution: `**a)** Den fasta avgiften betalas även om kajaken hyrs i 0 timmar. Den är alltså kostnaden där grafen skär *y*-axeln, vid $x = 0$. Där är $y = 100$.
+
+**Svar:** 100 kr
+
+**b)** Gå från $x = 3$ på *x*-axeln rakt upp till grafen och läs av *y*-värdet: $y = 250$.
+
+**Svar:** 250 kr
+
+**c)** Från $x = 0$ till $x = 3$ ökar kostnaden från 100 kr till 250 kr. Ökningen fördelas jämnt på de tre timmarna:
+
+$$ \\dfrac{250 - 100}{3} = \\dfrac{150}{3} = 50 $$
+
+Kontroll med en annan avläsning: vid $x = 6$ är $y = 400$, och $100 + 50 \\cdot 6 = 400$ stämmer.
+
+**Svar:** 50 kr`,
+        },
+        {
+            level: 2,
+            question: `Ett stearinljus brinner ned i jämn takt. Tabellen visar ljusets höjd $y$ cm efter $x$ timmar.
+
+| $x$ (timmar) | 0 | 2 | 4 | 6 |
+| --- | --- | --- | --- | --- |
+| $y$ (cm) | 18 | 15 | 12 | 9 |
+
+a) Ställ upp en formel för höjden $y$ cm efter $x$ timmar.<br>b) Efter hur många timmar har ljuset brunnit ned helt? Svara i timmar.`,
+            answer: { value: 12, unit: 'h' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 12, unit: 'h' },
+            ],
+            solution: `**a)** Från början, vid $x = 0$, är ljuset 18 cm högt. Det blir konstanttermen.
+
+På 2 timmar minskar höjden med $18 - 15 = 3$ cm. Det gäller för varje par av kolumner i tabellen, så minskningen är jämn. På en timme minskar höjden med
+
+$$ \\dfrac{3}{2} = 1{,}5\\ \\mathrm{cm} $$
+
+Höjden minskar, så termen $1{,}5x$ ska dras bort:
+
+$$ y = 18 - 1{,}5x $$
+
+Kontroll: $x = 6$ ger $y = 18 - 1{,}5 \\cdot 6 = 18 - 9 = 9$, som i tabellen.
+
+**Svar:** $y = 18 - 1{,}5x$
+
+**b)** Ljuset har brunnit ned helt när höjden är 0:
+
+$$ 18 - 1{,}5x = 0 $$
+
+Adderar $1{,}5x$ till båda led:
+
+$$ 18 - 1{,}5x \\mathbin{\\boldsymbol{+}} \\boldsymbol{1{,}5x} = 0 \\mathbin{\\boldsymbol{+}} \\boldsymbol{1{,}5x} $$
+
+$$ 18 = 1{,}5x $$
+
+Dividerar båda led med 1,5:
+
+$$ \\dfrac{18}{\\boldsymbol{1{,}5}} = \\dfrac{1{,}5x}{\\boldsymbol{1{,}5}} $$
+
+$$ x = 12 $$
+
+Rimligt: ljuset tappar 3 cm varannan timme, och 18 cm räcker till sex sådana omgångar, alltså 12 timmar.
+
+**Svar:** 12 timmar`,
+        },
+        {
+            level: 2,
+            question: `Ett gym tar ut en engångsavgift när man blir medlem och sedan en avgift per månad. Tre månaders medlemskap kostar totalt $1\\,150$ kr och sju månaders medlemskap kostar totalt $2\\,350$ kr.<br>a) Hur mycket kostar gymmet per månad?<br>b) Hur stor är engångsavgiften?<br>c) Ställ upp en formel för kostnaden $y$ kr för $x$ månaders medlemskap.`,
+            answer: { value: 250, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 300, unit: 'kr' },
+                { del: 'b', value: 250, unit: 'kr' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Engångsavgiften ingår i båda priserna. Skillnaden mellan priserna beror därför bara på de extra månaderna, och det är $7 - 3 = 4$ månader:
+
+$$ 2\\,350 - 1\\,150 = 1\\,200\\ \\mathrm{kr} $$
+
+Avgiften per månad är
+
+$$ \\dfrac{1\\,200}{4} = 300\\ \\mathrm{kr} $$
+
+**Svar:** 300 kr
+
+**b)** Av de $1\\,150$ kr för tre månader är $3 \\cdot 300 = 900$ kr månadsavgifter. Resten är engångsavgiften:
+
+$$ 1\\,150 - 900 = 250\\ \\mathrm{kr} $$
+
+Kontroll med sju månader: $250 + 7 \\cdot 300 = 250 + 2\\,100 = 2\\,350$ kr, som i uppgiften.
+
+**Svar:** 250 kr
+
+**c)** Den fasta delen, engångsavgiften, blir konstanttermen, och det som tillkommer varje månad blir koefficienten framför $x$:
+
+$$ y = 250 + 300x $$
+
+**Svar:** $y = 250 + 300x$`,
+        },
+        {
+            level: 2,
+            question: `Under en mild period i mars smälter snön på en gräsmatta i jämn takt. Grafen visar snödjupet $y$ cm efter $x$ dygn.
+${makeDiagram({
+    xMin: 0, xMax: 9, yMin: 0, yMax: 45,
+    xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    yTicks: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45],
+    xLabel: '<tspan font-style="italic">x</tspan> (dygn)',
+    yLabel: '<tspan font-style="italic">y</tspan> (cm)',
+    paths: [{ points: [[0, 40], [8, 0]], color: '#2563a8', width: 2.8 }],
+})}
+Vilken formel beskriver grafen?`,
+            choices: [
+                `$y = 40 - 5x$`,
+                `$y = 40 + 5x$`,
+                `$y = 5 - 40x$`,
+                `$y = 8 - 40x$`,
+            ],
+            correct: 0,
+            solution: `Vid $x = 0$ är snödjupet 40 cm. Det är startvärdet och blir konstanttermen.
+
+Grafen når $y = 0$ vid $x = 8$. På 8 dygn smälter alltså 40 cm snö bort, och varje dygn
+
+$$ \\dfrac{40}{8} = 5\\ \\mathrm{cm} $$
+
+Snödjupet minskar, så termen $5x$ dras bort: $y = 40 - 5x$.
+
+Kontroll: $x = 4$ ger $y = 40 - 5 \\cdot 4 = 20$, vilket stämmer med grafen. Formeln $y = 40 + 5x$ skulle beskriva ett snödjup som ökar.
+
+**Svar:** $y = 40 - 5x$`,
+        },
+        {
+            level: 2,
+            question: `Punkten $(a, b)$ ligger i tredje kvadranten. Avgör i vilken kvadrant var och en av punkterna ligger. Motivera dina svar.<br>a)&nbsp;$(-a, b)$&emsp;&emsp;b)&nbsp;$(b, -a)$&emsp;&emsp;c)&nbsp;$(a \\cdot b,\\ a + b)$`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `I tredje kvadranten är både *x*- och *y*-koordinaten negativa. Alltså är $a < 0$ och $b < 0$. Minustecknet framför ett negativt tal ger ett positivt tal, så $-a > 0$.
+
+Kontroll med ett exempel, $(a, b) = (-2, -5)$, som ligger i tredje kvadranten.
+
+**a)** *x*-koordinaten $-a$ är positiv och *y*-koordinaten $b$ är negativ. Tecknen är $(+, -)$. Med exemplet: $(2, -5)$.
+
+**Svar:** Fjärde kvadranten
+
+**b)** *x*-koordinaten $b$ är negativ och *y*-koordinaten $-a$ är positiv. Tecknen är $(-, +)$. Med exemplet: $(-5, 2)$.
+
+**Svar:** Andra kvadranten
+
+**c)** Produkten av två negativa tal är positiv, så $a \\cdot b > 0$. Summan av två negativa tal är negativ, så $a + b < 0$. Tecknen är $(+, -)$. Med exemplet: $\\bigl((-2) \\cdot (-5),\\ -2 + (-5)\\bigr) = (10, -7)$.
+
+**Svar:** Fjärde kvadranten`,
+        },
+        {
+            level: 2,
+            question: `Tre av hörnen i en rektangel är $A = (-3, -1)$, $B = (5, -1)$ och $C = (5, 4)$. Rektangelns sidor är parallella med koordinataxlarna.<br>a) Ange koordinaterna för det fjärde hörnet $D$.<br>b) Beräkna rektangelns area och omkrets. Längdenheten är en ruta i koordinatsystemet.`,
+            answer: { value: 26, unit: '' },
+            delsvar: [
+                { del: 'a', value: -3, unit: '', etikett: '$x$-koordinaten för $D$' },
+                { del: 'a', value: 4, unit: '', etikett: '$y$-koordinaten för $D$' },
+                { del: 'b', value: 40, unit: '', etikett: 'arean' },
+                { del: 'b', value: 26, unit: '', etikett: 'omkretsen' },
+            ],
+            solution: `**a)** $A$ och $B$ har samma *y*-koordinat, så sidan $AB$ är vågrät. $B$ och $C$ har samma *x*-koordinat, så sidan $BC$ är lodrät. Det fjärde hörnet $D$ ligger rakt ovanför $A$ och på samma höjd som $C$. Det får alltså *x*-koordinaten från $A$ och *y*-koordinaten från $C$.
+
+**Svar:** $D = (-3, 4)$
+
+**b)** Längden av en vågrät sida är skillnaden mellan *x*-koordinaterna, och längden av en lodrät sida är skillnaden mellan *y*-koordinaterna:
+
+$$ AB = 5 - (-3) = 8 $$
+
+$$ BC = 4 - (-1) = 5 $$
+
+Arean är bas gånger höjd:
+
+$$ 8 \\cdot 5 = 40 $$
+
+Omkretsen är summan av alla fyra sidor, två av varje längd:
+
+$$ 2 \\cdot 8 + 2 \\cdot 5 = 16 + 10 = 26 $$
+
+**Svar:** Arean är 40 areaenheter och omkretsen 26 längdenheter.`,
+        },
+        {
+            level: 3,
+            question: `Ett städföretag tar en fast framkörningsavgift på 360 kr för varje uppdrag och sedan 480 kr per timme. Genomsnittskostnaden per timme är hela kostnaden för uppdraget delad med antalet timmar.<br>a) Hur länge måste ett uppdrag minst pågå för att genomsnittskostnaden per timme ska vara högst 10 % högre än timpriset 480 kr?<br>b) Ett annat företag tar den fasta avgiften $F$ kr och timpriset $p$ kr. Visa att genomsnittskostnaden per timme är högst 10 % högre än timpriset precis när uppdraget pågår minst $\\dfrac{10F}{p}$ timmar.<br>c) Företaget i b) höjer både den fasta avgiften och timpriset med 20 %. Hur påverkar det den kortaste tiden i b)? Motivera.`,
+            answer: { value: 7.5, unit: 'h' },
+            delsvar: [
+                { del: 'a', value: 7.5, unit: 'h' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**Insikten:** den fasta avgiften delas på alla timmar. Ju längre uppdraget pågår, desto mindre blir den fasta avgiftens andel av varje timme, och genomsnittet närmar sig timpriset. Frågan blir en olikhet där tiden står i nämnaren.
+
+**a)** Låt $x$ vara uppdragets längd i timmar, $x > 0$. Hela kostnaden är $360 + 480x$ kr, så genomsnittskostnaden per timme är
+
+$$ \\dfrac{360 + 480x}{x}\\ \\mathrm{kr} $$
+
+Tio procent över timpriset är $1{,}10 \\cdot 480 = 528$ kr. Villkoret är
+
+$$ \\dfrac{360 + 480x}{x} \\leq 528 $$
+
+Multiplicerar båda led med $x$. Eftersom $x$ är positivt behåller olikheten sin riktning:
+
+$$ \\dfrac{360 + 480x}{x} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{x} \\leq 528 \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{x} $$
+
+$$ 360 + 480x \\leq 528x $$
+
+Subtraherar $480x$ från båda led:
+
+$$ 360 + 480x \\mathbin{\\boldsymbol{-}} \\boldsymbol{480x} \\leq 528x \\mathbin{\\boldsymbol{-}} \\boldsymbol{480x} $$
+
+$$ 360 \\leq 48x $$
+
+Dividerar båda led med 48:
+
+$$ \\dfrac{360}{\\boldsymbol{48}} \\leq \\dfrac{48x}{\\boldsymbol{48}} $$
+
+$$ 7{,}5 \\leq x $$
+
+Kontroll: ett uppdrag på 7,5 timmar kostar $360 + 480 \\cdot 7{,}5 = 3\\,960$ kr, och $\\dfrac{3\\,960}{7{,}5} = 528$ kr per timme, precis 10 % över timpriset.
+
+**Svar:** Minst 7,5 timmar
+
+**b)** Låt $x$ vara uppdragets längd i timmar, $x > 0$, och låt $F > 0$ och $p > 0$. Tio procent över timpriset är $1{,}1p$. Precis som i a):
+
+$$ \\dfrac{F + px}{x} \\leq 1{,}1p \\iff F + px \\leq 1{,}1px $$
+
+eftersom $x > 0$ (båda led multiplicerade med $x$). Subtraherar $px$ från båda led:
+
+$$ F + px \\mathbin{\\boldsymbol{-}} \\boldsymbol{px} \\leq 1{,}1px \\mathbin{\\boldsymbol{-}} \\boldsymbol{px} $$
+
+$$ F \\leq 0{,}1px $$
+
+Dividerar båda led med det positiva talet $0{,}1p$:
+
+$$ \\dfrac{F}{\\boldsymbol{0{,}1p}} \\leq \\dfrac{0{,}1px}{\\boldsymbol{0{,}1p}} $$
+
+$$ \\dfrac{10F}{p} \\leq x $$
+
+Varje steg är en ekvivalens, så villkoret gäller precis när $x \\geq \\dfrac{10F}{p}$.
+
+Kontroll med a): $\\dfrac{10 \\cdot 360}{480} = 7{,}5$ timmar, som där.
+
+**Svar:** Genomsnittskostnaden per timme är högst 10 % över timpriset precis när $x \\geq \\dfrac{10F}{p}$, vilket skulle visas.
+
+**c)** Efter höjningen är den fasta avgiften $1{,}2F$ och timpriset $1{,}2p$. Enligt b) blir den kortaste tiden
+
+$$ \\dfrac{10 \\cdot 1{,}2F}{1{,}2p} = \\dfrac{10F}{p} $$
+
+Faktorn 1,2 finns i både täljare och nämnare och tar ut sig själv.
+
+**Svar:** Den kortaste tiden blir densamma. Tiden beror bara på förhållandet mellan den fasta avgiften och timpriset, och det ändras inte när båda höjs med samma procent.
+
+**Generell slutsats:** i en linjär kostnadsmodell sprids den fasta avgiften ut över allt fler timmar. Hur snabbt genomsnittet närmar sig timpriset styrs av kvoten $\\dfrac{F}{p}$, inte av avgifternas storlek.`,
+        },
+        {
+            level: 3,
+            question: `Ett trästaket byggs av sektioner. Mellan två stolpar sitter tre brädor, och två sektioner som står intill varandra delar på stolpen mellan sig. Figuren visar ett staket med tre sektioner.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 14 342 156" width="499" height="228" style="display:block;margin:16px auto;max-width:100%;height:auto;font-family:Poppins,sans-serif" role="img" aria-label="Ett staket med tre sektioner. Fyra stolpar står i marken, och mellan varje par av stolpar sitter tre vågräta brädor."><rect x="10" y="130" width="342" height="10" fill="#dfe8cf"/><line x1="10" y1="130" x2="352" y2="130" stroke="#5b6b45" stroke-width="1.6"/><rect x="46" y="46" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="50" y1="52.5" x2="123" y2="52.5" stroke="#b8864f" stroke-width="0.7"/><rect x="46" y="74" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="50" y1="80.5" x2="123" y2="80.5" stroke="#b8864f" stroke-width="0.7"/><rect x="46" y="102" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="50" y1="108.5" x2="123" y2="108.5" stroke="#b8864f" stroke-width="0.7"/><rect x="139" y="46" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="143" y1="52.5" x2="216" y2="52.5" stroke="#b8864f" stroke-width="0.7"/><rect x="139" y="74" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="143" y1="80.5" x2="216" y2="80.5" stroke="#b8864f" stroke-width="0.7"/><rect x="139" y="102" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="143" y1="108.5" x2="216" y2="108.5" stroke="#b8864f" stroke-width="0.7"/><rect x="232" y="46" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="236" y1="52.5" x2="309" y2="52.5" stroke="#b8864f" stroke-width="0.7"/><rect x="232" y="74" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="236" y1="80.5" x2="309" y2="80.5" stroke="#b8864f" stroke-width="0.7"/><rect x="232" y="102" width="81" height="13" rx="1.5" fill="#d3a46a" stroke="#6b4423" stroke-width="1.1"/><line x1="236" y1="108.5" x2="309" y2="108.5" stroke="#b8864f" stroke-width="0.7"/><polygon points="33,130 33,34 40,24 47,34 47,130" fill="#9a6a3a" stroke="#5a3a1a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="126,130 126,34 133,24 140,34 140,130" fill="#9a6a3a" stroke="#5a3a1a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="219,130 219,34 226,24 233,34 233,130" fill="#9a6a3a" stroke="#5a3a1a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="312,130 312,34 319,24 326,34 326,130" fill="#9a6a3a" stroke="#5a3a1a" stroke-width="1.2" stroke-linejoin="round"/><line x1="40" y1="133" x2="40" y2="158" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="133" y1="133" x2="133" y2="158" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="47" y1="154" x2="126" y2="154" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="40,154 48,150.5 48,157.5" fill="#0f1620"/><polygon points="133,154 125,150.5 125,157.5" fill="#0f1620"/><text x="145" y="158.5" font-size="13" fill="#0f1620">en sektion</text></svg>
+En stolpe kostar 85 kr och en bräda kostar 32 kr.<br>a) Ställ upp en formel för materialkostnaden $y$ kr för ett staket med $x$ sektioner.<br>b) Ella har $3\\,000$ kr att köpa material för. Hur många sektioner kan staketet som mest ha?<br>c) Ellas granne ska bygga två fristående staket, ett med $a$ sektioner och ett med $b$ sektioner. Hur mycket mer kostar materialet än till ett enda staket med lika många sektioner sammanlagt? Visa att svaret inte beror på $a$ och $b$.`,
+            answer: { value: 16, unit: 'sektioner' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 16, unit: 'sektioner' },
+                { del: 'c', value: 85, unit: 'kr' },
+            ],
+            solution: `**Insikten:** antalet stolpar är inte lika stort som antalet sektioner. Ett staket har alltid en stolpe mer än det har sektioner, eftersom det börjar och slutar med en stolpe.
+
+**a)** Räkna i figuren: tre sektioner har fyra stolpar och $3 \\cdot 3 = 9$ brädor. Varje ny sektion kräver tre nya brädor och en ny stolpe i änden. Ett staket med $x$ sektioner har därför $x + 1$ stolpar och $3x$ brädor:
+
+$$ y = 85(x + 1) + 32 \\cdot 3x = 85x + 85 + 96x = 85 + 181x $$
+
+Kontroll med figuren: $x = 3$ ger $85 + 181 \\cdot 3 = 628$ kr, och fyra stolpar och nio brädor kostar $4 \\cdot 85 + 9 \\cdot 32 = 340 + 288 = 628$ kr.
+
+**Svar:** $y = 85 + 181x$, där $x$ är antalet sektioner och $y$ kostnaden i kr.
+
+**b)** Kostnaden får vara högst $3\\,000$ kr:
+
+$$ 85 + 181x \\leq 3\\,000 $$
+
+Subtraherar 85 från båda led:
+
+$$ 85 + 181x \\mathbin{\\boldsymbol{-}} \\boldsymbol{85} \\leq 3\\,000 \\mathbin{\\boldsymbol{-}} \\boldsymbol{85} $$
+
+$$ 181x \\leq 2\\,915 $$
+
+Dividerar båda led med 181:
+
+$$ \\dfrac{181x}{\\boldsymbol{181}} \\leq \\dfrac{2\\,915}{\\boldsymbol{181}} $$
+
+$$ x \\leq 16{,}10\\ldots $$
+
+Antalet sektioner är ett heltal, så det största möjliga är 16.
+
+Kontroll: 16 sektioner kostar $85 + 181 \\cdot 16 = 2\\,981$ kr, och 17 sektioner kostar $85 + 181 \\cdot 17 = 3\\,162$ kr, vilket är för mycket.
+
+**Svar:** 16 sektioner
+
+**c)** Två fristående staket med $a$ och $b$ sektioner kostar enligt formeln i a)
+
+$$ (85 + 181a) + (85 + 181b) = 170 + 181(a + b)\\ \\mathrm{kr} $$
+
+Ett enda staket med $a + b$ sektioner kostar
+
+$$ 85 + 181(a + b)\\ \\mathrm{kr} $$
+
+Skillnaden är
+
+$$ 170 + 181(a + b) - \\bigl(85 + 181(a + b)\\bigr) = 85\\ \\mathrm{kr} $$
+
+Termen $181(a + b)$ försvinner, så skillnaden är 85 kr vilka positiva heltal $a$ och $b$ än är. Det är priset för en stolpe: två fristående staket har tillsammans $(a + 1) + (b + 1) = a + b + 2$ stolpar, medan ett staket har $a + b + 1$.
+
+**Svar:** Det kostar 85 kr mer, priset för en extra stolpe. Skillnaden beror inte på $a$ och $b$ eftersom termerna med $a + b$ tar ut varandra.
+
+**Generell slutsats:** i en linjär modell är konstanttermen det som betalas en gång per staket. Delas samma längd på två staket betalas konstanttermen två gånger, och skillnaden blir exakt en konstantterm.`,
+        },
     ],
 
     'ma1c-4.2': [
@@ -109849,7 +110246,7 @@ Upp till 11 km stämmer modellen bra, cirka $-56$ °C mot verklighetens cirka 
                 `Den ska gå genom punkten (1, 1)`,
             ],
             correct: 0,
-            solution: `En proportionalitet skrivs $y = kx$ — grafen är en **rät linje** som **går genom origo** (startvärdet är 0). Båda kraven måste vara uppfyllda.
+            solution: `En proportionalitet skrivs $y = kx$, och grafen är en **rät linje** som **går genom origo** (startvärdet är 0). Båda kraven måste vara uppfyllda.
 
 **Svar:** Rät linje genom origo.`,
         },
@@ -109863,7 +110260,7 @@ Upp till 11 km stämmer modellen bra, cirka $-56$ °C mot verklighetens cirka 
                 `$y = 24x$`,
             ],
             correct: 3,
-            solution: `Priset är proportionellt mot vikten — ingen startavgift finns:
+            solution: `Priset är proportionellt mot vikten, och ingen startavgift finns:
 
 $$ y = 24x $$
 
@@ -109886,21 +110283,21 @@ $$ k = \\frac{y}{x} = \\frac{84}{12} = 7 $$
             level: 2,
             question: `Vilken av följande värdetabeller visar en proportionalitet?`,
             choices: [
-                `$x$: 2, 4, 6 — $y$: 7, 9, 11`,
-                `$x$: 2, 4, 6 — $y$: 10, 10, 10`,
-                `$x$: 2, 4, 6 — $y$: 4, 16, 36`,
-                `$x$: 2, 4, 6 — $y$: 5, 10, 15`,
+                `$x$: 2, 4, 6 och $y$: 7, 9, 11`,
+                `$x$: 2, 4, 6 och $y$: 10, 10, 10`,
+                `$x$: 2, 4, 6 och $y$: 4, 16, 36`,
+                `$x$: 2, 4, 6 och $y$: 5, 10, 15`,
             ],
             correct: 3,
             solution: `I en proportionalitet är förhållandet $\\dfrac{y}{x}$ konstant:
 
 $$ \\frac{5}{2} = 2{,}5 \\qquad \\frac{10}{4} = 2{,}5 \\qquad \\frac{15}{6} = 2{,}5 $$
 
-Alla kvoter är lika — proportionalitet med $k = 2{,}5$.
+Alla kvoter är lika. Det är en proportionalitet med $k = 2{,}5$.
 
-Tabell två ökar med samma mängd men har startvärde (linjär, ej proportionell), tabell tre är kvadratisk och tabell fyra konstant.
+Tabellen med $y$: 7, 9, 11 ökar lika mycket i varje steg men har ett startvärde skilt från 0 (linjär, men inte proportionell). Tabellen med $y$: 4, 16, 36 växer allt snabbare, och tabellen med $y$: 10, 10, 10 är konstant.
 
-**Svar:** $x$: 2, 4, 6 — $y$: 5, 10, 15`,
+**Svar:** $x$: 2, 4, 6 och $y$: 5, 10, 15`,
         },
         {
             level: 2,
@@ -110042,7 +110439,7 @@ Rimligt? $15\\ \\% + 20\\ \\% = 35\\ \\%$ är för lite, eftersom prishöjningen
 **Generell slutsats:** i en proportionalitet $y = kx$ ger en procentuell ändring av $k$ och en procentuell ändring av $x$ en total ändring som fås genom att förändringsfaktorerna multipliceras, $1{,}15 \\cdot 1{,}2$, aldrig genom att procenten adderas.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Familjen Berg betalade $2\\,000$ kr för $40\\ \\mathrm{m^3}$ vatten ett år och $3\\,000$ kr för $65\\ \\mathrm{m^3}$ året efter, med samma taxa båda åren. Linnea resonerar: ”Vattnet kostar $\\dfrac{2\\,000}{40} = 50$ kr per kubikmeter, så $100\\ \\mathrm{m^3}$ kostar $5\\,000$ kr.”<br>a) Visa att priset inte är proportionellt mot förbrukningen.<br>b) Anta att sambandet är linjärt. Vad kostar $100\\ \\mathrm{m^3}$?`,
             answer: { value: 4400, unit: 'kr' },
             delsvar: [
@@ -110243,6 +110640,418 @@ Rimligt? När Noah startar har Ella ett försprång på $18 \\cdot \\dfrac{1}{3}
 
 **Generell slutsats:** en rörelse med konstant fart är en proportionalitet mellan sträcka och tid bara om tiden räknas från starten. Mäts tiden från en annan händelse får formeln en konstantterm, och då är sambandet linjärt men inte proportionellt.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Diagrammet visar priset $y$ kr för $x$ kg jordgubbar i en gårdsbutik.<br>a) Bestäm proportionalitetskonstanten och förklara vad den betyder.<br>b) Vad kostar 3,5 kg jordgubbar? Svara i kronor.
+
+${makeDiagram({
+    xMin: 0, xMax: 5, yMin: 0, yMax: 400,
+    xTicks: [0, 1, 2, 3, 4, 5],
+    yTicks: [0, 40, 80, 120, 160, 200, 240, 280, 320, 360, 400],
+    xLabel: '<tspan font-style="italic">x</tspan> (kg)',
+    yLabel: '<tspan font-style="italic">y</tspan> (kr)',
+    paths: [
+        { points: [[0, 0], [5, 400]] },
+    ],
+})}`,
+            answer: { value: 280, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 80, unit: 'kr/kg', etikett: '$k =$' },
+                { del: 'b', value: 280, unit: 'kr' },
+            ],
+            solution: `**a)** Grafen är en rät linje genom origo, så priset är proportionellt mot vikten och kan skrivas $y = kx$. Linjen går genom rutnätets hörn i punkten $(1, 80)$. Proportionalitetskonstanten är kvoten mellan $y$ och $x$:
+
+$$ k = \\frac{y}{x} = \\frac{80}{1} = 80 $$
+
+Kontroll med en annan punkt: linjen går genom $(5, 400)$, och $\\dfrac{400}{5} = 80$.
+
+**Svar:** $k = 80$. Det är kilopriset: jordgubbarna kostar 80 kr/kg.
+
+**b)** Formeln är $y = 80x$. Med $x = 3{,}5$:
+
+$$ y = 80 \\cdot 3{,}5 = 280 $$
+
+Rimligt? 3,5 kg ligger mitt emellan 3 kg och 4 kg, och i diagrammet ligger linjen där mitt emellan 240 kr och 320 kr.
+
+**Svar:** 280 kr`,
+        },
+        {
+            level: 1,
+            question: `I tabellen är $y$ proportionell mot $x$. Bestäm de tal som saknas.
+
+| $x$ | 2 | 5 | ? | 12 |
+| --- | --- | --- | --- | --- |
+| $y$ | 7 | ? | 28 | ? |`,
+            answer: { value: 42, unit: '' },
+            delsvar: [
+                { value: 17.5, unit: '', etikett: '$y$ när $x = 5$' },
+                { value: 8, unit: '', etikett: '$x$ när $y = 28$' },
+                { value: 42, unit: '', etikett: '$y$ när $x = 12$' },
+            ],
+            solution: `Eftersom $y$ är proportionell mot $x$ gäller $y = kx$. Den första kolumnen är fullständig, så proportionalitetskonstanten beräknas ur den:
+
+$$ k = \\frac{y}{x} = \\frac{7}{2} = 3{,}5 $$
+
+Formeln är alltså $y = 3{,}5x$.
+
+När $x = 5$:
+
+$$ y = 3{,}5 \\cdot 5 = 17{,}5 $$
+
+När $y = 28$ söks $x$. Ett $y$-värde är $3{,}5$ gånger sitt $x$-värde, så $x$ fås genom division:
+
+$$ x = \\frac{y}{k} = \\frac{28}{3{,}5} = 8 $$
+
+När $x = 12$:
+
+$$ y = 3{,}5 \\cdot 12 = 42 $$
+
+Kontroll: alla kvoter ska vara lika, $\\dfrac{17{,}5}{5} = 3{,}5$, $\\dfrac{28}{8} = 3{,}5$ och $\\dfrac{42}{12} = 3{,}5$.
+
+**Svar:** $y = 17{,}5$ när $x = 5$, $x = 8$ när $y = 28$ och $y = 42$ när $x = 12$`,
+        },
+        {
+            level: 1,
+            question: `Vilket av sambanden är en proportionalitet?`,
+            choices: [
+                `Taxiresans pris: 45 kr i startavgift och 12 kr per kilometer`,
+                `En mobilräkning: 99 kr i månaden hur mycket man än ringer`,
+                `Kostnaden för att framkalla foton: 4 kr per foto`,
+                `Temperaturen i en kopp te som står och svalnar`,
+            ],
+            correct: 2,
+            solution: `I en proportionalitet $y = kx$ är startvärdet 0, och $y$ ändras lika många gånger som $x$.
+
+- Taxiresan kostar 45 kr redan vid 0 km. Sambandet är linjärt men inte proportionellt.
+- Mobilräkningen är densamma oavsett hur mycket man ringer. Den ändras inte alls.
+- Fotona kostar 0 kr för 0 foton, och två gånger så många foton kostar två gånger så mycket: $y = 4x$.
+- Teet svalnar snabbt i början och sedan allt långsammare. Grafen är ingen rät linje genom origo.
+
+**Svar:** Kostnaden för att framkalla foton, 4 kr per foto`,
+        },
+        {
+            level: 1,
+            question: `Tova har ett sommarjobb med lönen 135 kr per timme.<br>a) Skriv en formel för lönen $y$ kr när hon arbetar $x$ timmar.<br>b) Hur många timmar måste hon arbeta för att tjäna $2\\,700$ kr?`,
+            answer: { value: 20, unit: 'h' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 20, unit: 'h' },
+            ],
+            solution: `**a)** Lönen per timme multipliceras med antalet timmar, och det finns ingen fast del. Lönen är alltså proportionell mot tiden, med proportionalitetskonstanten 135.
+
+**Svar:** $y = 135x$
+
+**b)** Lönen ska vara $2\\,700$ kr:
+
+$$ 135x = 2\\,700 $$
+
+Dividerar båda led med 135:
+
+$$ \\frac{135x}{\\boldsymbol{135}} = \\frac{2\\,700}{\\boldsymbol{135}} $$
+
+$$ x = 20 $$
+
+Rimligt? 20 timmar ger $135 \\cdot 20 = 2\\,700$ kr.
+
+**Svar:** 20 timmar`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Elias väger olika volymer olivolja. Resultaten står i tabellen.
+
+| Volym $x$ ($\\mathrm{cm^3}$) | 20 | 50 | 80 |
+| --- | --- | --- | --- |
+| Massa $y$ (g) | 18,4 | 46,0 | 73,6 |
+
+a) Visa att massan är proportionell mot volymen.<br>b) Skriv en formel för massan $y$ g av $x$ $\\mathrm{cm^3}$ olivolja.<br>c) Hur stor volym har 500 g olivolja? Svara i $\\mathrm{cm^3}$ med tre värdesiffror.`,
+            answer: { value: 543, unit: 'cm³', tol: 0.002 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 543, unit: 'cm³', tol: 0.002 },
+            ],
+            solution: `**a)** Massan är proportionell mot volymen om kvoten $\\dfrac{y}{x}$ är densamma för alla mätningar:
+
+$$ \\frac{18{,}4}{20} = 0{,}92 \\qquad \\frac{46{,}0}{50} = 0{,}92 \\qquad \\frac{73{,}6}{80} = 0{,}92 $$
+
+Kvoten är densamma i alla tre mätningarna. Dessutom har 0 $\\mathrm{cm^3}$ olja massan 0 g.
+
+**Svar:** Kvoten mellan massa och volym är 0,92 i alla mätningarna, så massan är proportionell mot volymen.
+
+**b)** Proportionalitetskonstanten är kvoten från a), $k = 0{,}92$. Den betyder att varje kubikcentimeter olja väger 0,92 g.
+
+**Svar:** $y = 0{,}92x$
+
+**c)** Massan ska vara 500 g:
+
+$$ 0{,}92x = 500 $$
+
+Dividerar båda led med 0,92:
+
+$$ \\frac{0{,}92x}{\\boldsymbol{0{,}92}} = \\frac{500}{\\boldsymbol{0{,}92}} $$
+
+$$ x = 543{,}47\\ldots $$
+
+Rimligt? Oljan väger lite mindre än 1 g per kubikcentimeter, så 500 g olja ska ta lite mer plats än $500\\ \\mathrm{cm^3}$.
+
+**Svar:** $543\\ \\mathrm{cm^3}$`,
+        },
+        {
+            level: 2,
+            question: `Diagrammet visar priset $y$ kr för att hyra en kajak i $x$ timmar hos två företag. Den heldragna röda linjen gäller Paddelboden och den streckade blå linjen Sjöviken.<br>a) Hos vilket företag är priset proportionellt mot tiden? Motivera.<br>b) Skriv en formel för priset hos det företaget.<br>c) Ola ska hyra en kajak i 6 timmar. Vilket företag är billigast, och hur mycket billigare är det? Svara i kronor.
+
+${makeDiagram({
+    xMin: 0, xMax: 8, yMin: 0, yMax: 700,
+    xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    yTicks: [0, 100, 200, 300, 400, 500, 600, 700],
+    xLabel: '<tspan font-style="italic">x</tspan> (h)',
+    yLabel: '<tspan font-style="italic">y</tspan> (kr)',
+    paths: [
+        { points: [[0, 0], [7, 700]] },
+        { points: [[0, 200], [8, 600]], color: '#2563c9', dash: '8 6' },
+    ],
+})}`,
+            answer: { value: 100, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 100, unit: 'kr' },
+            ],
+            solution: `**a)** Grafen till en proportionalitet är en rät linje som går genom origo. Båda graferna är räta linjer, men bara Paddelbodens linje går genom origo. Sjövikens linje börjar på 200 kr: där kostar hyran 200 kr redan innan man har paddlat.
+
+**Svar:** Hos Paddelboden, eftersom dess graf är en rät linje genom origo.
+
+**b)** Paddelbodens linje går genom punkten $(1, 100)$. Proportionalitetskonstanten är
+
+$$ k = \\frac{y}{x} = \\frac{100}{1} = 100 $$
+
+Kontroll: linjen går också genom $(7, 700)$, och $\\dfrac{700}{7} = 100$.
+
+**Svar:** $y = 100x$
+
+**c)** Priset för 6 timmar läses av i diagrammet där $x = 6$. Paddelbodens linje går genom $(6, 600)$, och med formeln från b) blir det
+
+$$ y = 100 \\cdot 6 = 600 $$
+
+Sjövikens linje går genom $(6, 500)$. Den stiger 100 kr på 2 timmar, alltså 50 kr per timme efter avgiften 200 kr, och $200 + 50 \\cdot 6 = 500$.
+
+Skillnaden är
+
+$$ 600 - 500 = 100 $$
+
+**Svar:** Sjöviken är billigast, 100 kr billigare än Paddelboden.`,
+        },
+        {
+            level: 2,
+            question: `Storheten $y$ är proportionell mot $x$. När $x$ ökar med 3 ökar $y$ med 12. Vilket värde har $y$ när $x = 7$?`,
+            choices: [
+                `$y = 19$`,
+                `$y = 21$`,
+                `$y = 28$`,
+                `$y = 84$`,
+            ],
+            correct: 2,
+            solution: `I en proportionalitet $y = kx$ ökar $y$ med $k$ varje gång $x$ ökar med 1. En ökning av $x$ med 3 ger alltså en ökning av $y$ med $3k$:
+
+$$ 3k = 12 $$
+
+Dividerar båda led med 3:
+
+$$ \\frac{3k}{\\boldsymbol{3}} = \\frac{12}{\\boldsymbol{3}} $$
+
+$$ k = 4 $$
+
+Formeln är $y = 4x$, och när $x = 7$:
+
+$$ y = 4 \\cdot 7 = 28 $$
+
+Alternativet 19 fås om man adderar 12 till 7, men då har man glömt att sambandet ska gå genom origo.
+
+**Svar:** $y = 28$`,
+        },
+        {
+            level: 2,
+            question: `Kevin har fått tabellen nedan. Han påstår att $y$ är proportionell mot $x$, eftersom $y$ ökar lika mycket varje gång $x$ ökar med 1.
+
+| $x$ | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| $y$ | 7 | 11 | 15 | 19 |
+
+a) Har Kevin rätt? Motivera.<br>b) Samma tal subtraheras från alla $y$-värden, så att sambandet blir en proportionalitet. Vilket tal är det, och vilken formel får proportionaliteten?`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3, unit: '' },
+            ],
+            solution: `**a)** I en proportionalitet är kvoten $\\dfrac{y}{x}$ densamma för alla värdepar:
+
+$$ \\frac{7}{1} = 7 \\qquad \\frac{11}{2} = 5{,}5 \\qquad \\frac{15}{3} = 5 \\qquad \\frac{19}{4} = 4{,}75 $$
+
+Kvoterna är olika. Att $y$ ökar lika mycket, 4, varje gång $x$ ökar med 1 betyder bara att grafen är en rät linje. Den räta linjen måste också gå genom origo. Går man ett steg bakåt i tabellen, till $x = 0$, blir $y = 7 - 4 = 3$, och inte 0.
+
+**Svar:** Nej. Kvoten $\\dfrac{y}{x}$ är inte konstant, och när $x = 0$ är $y = 3$. Sambandet är linjärt men inte proportionellt.
+
+**b)** Linjen ska flyttas ned så att den går genom origo. Värdet vid $x = 0$ är 3, så 3 subtraheras från alla $y$-värden. Då blir de nya $y$-värdena 4, 8, 12 och 16, och kvoterna blir
+
+$$ \\frac{4}{1} = 4 \\qquad \\frac{8}{2} = 4 \\qquad \\frac{12}{3} = 4 \\qquad \\frac{16}{4} = 4 $$
+
+Proportionalitetskonstanten är 4.
+
+**Svar:** Talet 3, och formeln blir $y = 4x$.`,
+        },
+        {
+            level: 2,
+            question: `Priset för kaffe i lösvikt är proportionellt mot vikten. 250 g kaffe kostar 64,90 kr.<br>a) Bestäm kilopriset.<br>b) Hur många gram kaffe får man för 100 kr? Svara i hela gram.`,
+            answer: { value: 385, unit: 'g', tol: 0.003 },
+            delsvar: [
+                { del: 'a', value: 259.6, unit: 'kr/kg', tol: 0.001 },
+                { del: 'b', value: 385, unit: 'g', tol: 0.003 },
+            ],
+            solution: `**a)** Kilopriset är proportionalitetskonstanten när vikten räknas i kilogram. 250 g är 0,25 kg:
+
+$$ k = \\frac{y}{x} = \\frac{64{,}90}{0{,}25} = 259{,}6 $$
+
+Kontroll: 1 kg är fyra gånger 250 g, och $4 \\cdot 64{,}90 = 259{,}60$.
+
+**Svar:** 259,60 kr/kg
+
+**b)** Med $y = 259{,}6x$, där $x$ är vikten i kilogram, ska priset vara 100 kr:
+
+$$ 259{,}6x = 100 $$
+
+Dividerar båda led med 259,6:
+
+$$ \\frac{259{,}6x}{\\boldsymbol{259{,}6}} = \\frac{100}{\\boldsymbol{259{,}6}} $$
+
+$$ x = 0{,}3852\\ldots $$
+
+Vikten är alltså $0{,}3852\\ldots$ kg, och det är $385{,}2\\ldots$ g.
+
+Rimligt? 100 kr är lite mer än en och en halv gånger 64,90 kr, och lite mer än en och en halv gånger 250 g är knappt 400 g.
+
+**Svar:** 385 g`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ett samband kan ha egenskapen att $y$ ändras med lika många procent som $x$, oavsett vilket värde $x \\neq 0$ man utgår från och hur stor ändringen är.<br>a) Visa att varje proportionalitet $y = kx$ har egenskapen.<br>b) Visa att $y$ i ett linjärt samband $y = kx + m$ med $m \\neq 0$ aldrig ändras med lika många procent som $x$.<br>c) En taxiresa kostar 50 kr i startavgift och 15 kr per kilometer. Hur många procent dyrare är en resa på 20 km än en resa på 10 km?`,
+            answer: { value: 75, unit: '%' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 75, unit: '%' },
+            ],
+            solution: `**Insikten:** en procentuell ändring är en multiplikation med en förändringsfaktor. Kalla förändringsfaktorn för $x$ för $a$, där $a > 0$ och $a \\neq 1$ (en ökning med 20 % ger $a = 1{,}2$, en minskning med 10 % ger $a = 0{,}9$). Frågan är då om $y$ också multipliceras med $a$ när $x$ byts mot $ax$.
+
+**a)** Före ändringen är $y = kx$. Efter ändringen är $x$-värdet $ax$, och då blir $y$-värdet
+
+$$ k \\cdot ax = a \\cdot kx = a \\cdot y $$
+
+Det nya $y$-värdet är alltså det gamla multiplicerat med samma förändringsfaktor $a$. Det gäller för varje $x$ och varje $a$, så $y$ ändras med lika många procent som $x$.
+
+**Svar:** När $x$ multipliceras med $a$ blir $y = k \\cdot ax = a \\cdot kx$, alltså multipliceras även $y$ med $a$.
+
+**b)** Före ändringen är $y = kx + m$. När $x$ byts mot $ax$ blir det nya $y$-värdet
+
+$$ k \\cdot ax + m = akx + m $$
+
+Om $y$ hade ändrats med lika många procent som $x$ skulle det nya värdet i stället vara
+
+$$ a \\cdot y = a(kx + m) = akx + am $$
+
+De två uttrycken skiljer sig bara i den sista termen, $m$ respektive $am$. Skillnaden är
+
+$$ am - m = (a - 1)m $$
+
+Här är $a - 1 \\neq 0$ eftersom $a \\neq 1$, och $m \\neq 0$. En produkt av två tal som båda är skilda från 0 är skild från 0, så de två uttrycken är aldrig lika, vilket $x$ och vilket $a$ man än väljer.
+
+**Svar:** Det nya värdet $akx + m$ skiljer sig från $a(kx + m)$ med $(a - 1)m \\neq 0$, så $y$ ändras aldrig med lika många procent som $x$.
+
+**c)** Priset för $x$ km är $y = 15x + 50$ kr, ett linjärt samband med $m = 50 \\neq 0$. Enligt b) blir prisökningen alltså inte 100 % fast sträckan fördubblas.
+
+$$ 15 \\cdot 10 + 50 = 200 \\qquad 15 \\cdot 20 + 50 = 350 $$
+
+Förändringsfaktorn för priset är
+
+$$ \\frac{350}{200} = 1{,}75 $$
+
+Rimligt? Startavgiften betalas bara en gång, så bara de 150 kr som beror på sträckan fördubblas. Ökningen är $150$ kr av $200$ kr, alltså 75 %.
+
+**Svar:** 75 % dyrare
+
+**Generell slutsats:** proportionaliteterna är just de linjära samband där en procentuell ändring av $x$ ger samma procentuella ändring av $y$. Finns en fast del $m$ följer den inte med i ändringen.`,
+        },
+        {
+            level: 3,
+            question: `Punkterna $(2, a)$ och $(a, 8)$ ligger båda på grafen till samma proportionalitet.<br>a) Bestäm alla möjliga värden på $a$, och ange proportionalitetens formel i varje fall.<br>b) Punkterna $(p, q)$ och $(q, r)$, där $p$, $q$ och $r$ är positiva tal, ligger på grafen till samma proportionalitet. Visa att $q^2 = p \\cdot r$.`,
+            delsvar: [
+                { del: 'a', values: [4, -4], unit: '', etikett: '$a =$' },
+                { del: 'b' },
+            ],
+            solution: `**Insikten:** alla punkter på grafen till en proportionalitet $y = kx$ har samma kvot $k = \\dfrac{y}{x}$. Två punkter på samma graf ger alltså två uttryck för samma $k$, och de kan sättas lika.
+
+**a)** Punkten $(2, a)$ ger
+
+$$ k = \\frac{a}{2} \\qquad (1) $$
+
+Punkten $(a, 8)$ ligger på $y = kx$, så
+
+$$ 8 = k \\cdot a $$
+
+Insättning av (1), $k = \\dfrac{a}{2}$, ger
+
+$$ 8 = \\frac{a}{2} \\cdot a $$
+
+$$ 8 = \\frac{a^2}{2} $$
+
+Multiplicerar båda led med 2:
+
+$$ 8 \\cdot \\boldsymbol{2} = \\frac{a^2}{2} \\cdot \\boldsymbol{2} $$
+
+$$ 16 = a^2 $$
+
+Drar roten ur båda led. Både 4 och $-4$ ger 16 i kvadrat:
+
+$$ a = \\pm\\sqrt{16} $$
+
+$$ a = \\pm 4 $$
+
+$a = 4$: punkterna är $(2, 4)$ och $(4, 8)$, och $k = \\dfrac{4}{2} = 2$. Kontroll: $\\dfrac{8}{4} = 2$.
+
+$a = -4$: punkterna är $(2, -4)$ och $(-4, 8)$, och $k = \\dfrac{-4}{2} = -2$. Kontroll: $\\dfrac{8}{-4} = -2$.
+
+Andra värden finns inte, eftersom ekvationen $a^2 = 16$ bara har de två lösningarna.
+
+**Svar:** $a = 4$ ger $y = 2x$ och $a = -4$ ger $y = -2x$
+
+**b)** Punkten $(p, q)$ ger proportionalitetskonstanten
+
+$$ k = \\frac{q}{p} \\qquad (2) $$
+
+Punkten $(q, r)$ ligger på $y = kx$, så
+
+$$ r = k \\cdot q $$
+
+Insättning av (2), $k = \\dfrac{q}{p}$, ger
+
+$$ r = \\frac{q}{p} \\cdot q $$
+
+$$ r = \\frac{q^2}{p} $$
+
+Multiplicerar båda led med $p$, som är positivt och alltså inte 0:
+
+$$ r \\cdot \\boldsymbol{p} = \\frac{q^2}{p} \\cdot \\boldsymbol{p} $$
+
+$$ p \\cdot r = q^2 $$
+
+Exempel: $p = 1$, $q = 3$ och $r = 9$ ger punkterna $(1, 3)$ och $(3, 9)$ på $y = 3x$, och $3^2 = 1 \\cdot 9$.
+
+**Svar:** Av $k = \\dfrac{q}{p}$ och $r = kq$ följer $r = \\dfrac{q^2}{p}$, alltså $q^2 = p \\cdot r$ för alla positiva $p$, $q$ och $r$ som uppfyller villkoret.
+
+**Generell slutsats:** när $y$-värdet i den ena punkten är $x$-värdet i den andra måste talen bilda en följd där varje tal är lika många gånger större än det förra: $q$ är $k$ gånger $p$, och $r$ är $k$ gånger $q$.`,
+        },
     ],
 
     'ma1c-4.3': [
@@ -110303,7 +111112,7 @@ Raden ger koordinaten (−2, 7).
 **Svar:** *x*-axeln −2 till 2 och *y*-axeln −10 till 2.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Punkten $(5, a)$ ligger på grafen till $y = -2x + 3$. Bestäm $a$.`,
             answer: { value: -7, unit: '' },
             solution: `Att punkten ligger på grafen betyder att koordinaterna uppfyller ekvationen. Sätt in $x = 5$:
@@ -110334,7 +111143,7 @@ Kontroll: $-3 \\cdot 4 + 12 = 0$, så punkten (4, 0) ligger på linjen.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Linjen $y = -3x + 20$ är given.<br>a) Bestäm talet $a$ så att punkten $(a,\\ 2a + 5)$ ligger på linjen. Vilken punkt är det?<br>b) Finns det en punkt på linjen där *x*-koordinaten och *y*-koordinaten är lika stora men har olika tecken? Bestäm den i så fall.`,
             answer: { value: 3, unit: '' },
             delsvar: [
@@ -110661,7 +111470,7 @@ Kontroll av en punkt: $\\dfrac{2}{3} \\cdot 9 - 1 = 6 - 1 = 5$.
 **Generell slutsats:** för en linje $y = \\dfrac{p}{q}x + m$ med heltal $m$ och ett förkortat bråk $\\dfrac{p}{q}$ ligger heltalspunkterna med jämna mellanrum: $q$ steg åt höger och $p$ steg uppåt. Att välja de *x*-värdena gör grafen lätt att rita exakt.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Ett taxibolag tar betalt enligt $y = 12x + 45$, där $y$ kr är priset för en resa på $x$ km. Bolaget inför en ny taxa. I ett koordinatsystem ser man att den nya taxans graf ligger 15 enheter högre upp på *y*-axeln och är hälften så brant som den gamla.<br>a) Ange den nya taxans formel, och förklara vad ändringarna betyder för kunderna.<br>b) För vilka resor är den nya taxan billigare än den gamla?<br>c) Bolaget funderar på ett annat förslag: startavgiften ska vara kvar som i den gamla taxan, men en resa på 10 km ska bli 20 % billigare. Vilket pris per kilometer ger det?`,
             answer: { value: 2.5, unit: 'km' },
             delsvar: [
@@ -110732,6 +111541,413 @@ Lägg märke till att kilometerpriset sänks med mer än 20 %, från 12 kr til
 
 **Generell slutsats:** i $y = kx + m$ styr $m$ var grafen skär *y*-axeln och $k$ hur brant den är. En flackare graf med högre startpunkt blir alltid billigast till slut, och brytpunkten är där graferna skär varandra.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Fyll i värdetabellen för $y = 3x - 1$.
+
+| $x$ | $-2$ | 0 | 1 | 3 |
+| --- | --- | --- | --- | --- |
+| $y$ | ? | ? | ? | ? |
+
+Ange de fyra *y*-värdena.`,
+            answer: { value: -7, unit: '' },
+            delsvar: [
+                { value: -7, unit: '', etikett: '$x = -2$ ger $y =$' },
+                { value: -1, unit: '', etikett: '$x = 0$ ger $y =$' },
+                { value: 2, unit: '', etikett: '$x = 1$ ger $y =$' },
+                { value: 8, unit: '', etikett: '$x = 3$ ger $y =$' },
+            ],
+            solution: `Sätt in varje *x*-värde i $y = 3x - 1$. Tänk på teckenreglerna när $x$ är negativt:
+
+| $x$ | Beräkning ($y = 3x - 1$) | $y$ |
+| --- | --- | --- |
+| −2 | $3 \\cdot (-2) - 1 = -6 - 1$ | −7 |
+| 0 | $3 \\cdot 0 - 1 = 0 - 1$ | −1 |
+| 1 | $3 \\cdot 1 - 1 = 3 - 1$ | 2 |
+| 3 | $3 \\cdot 3 - 1 = 9 - 1$ | 8 |
+
+Raderna ger punkterna (−2, −7), (0, −1), (1, 2) och (3, 8), som sedan prickas in i ett koordinatsystem.
+
+**Svar:** $y = -7$, $y = -1$, $y = 2$ och $y = 8$`,
+        },
+        {
+            level: 1,
+            question: `Vilken av punkterna ligger på grafen till $y = 4 - x$?`,
+            choices: [
+                `$(-1,\\ 3)$`,
+                `$(2,\\ 2)$`,
+                `$(3,\\ 7)$`,
+                `$(0,\\ -4)$`,
+            ],
+            correct: 1,
+            solution: `En punkt ligger på grafen när dess *y*-koordinat är det värde som ekvationen ger för punktens *x*-koordinat. Pröva varje punkt:
+
+| Punkt | $y = 4 - x$ ger | Stämmer? |
+| --- | --- | --- |
+| (−1, 3) | $4 - (-1) = 5$ | Nej |
+| (2, 2) | $4 - 2 = 2$ | Ja |
+| (3, 7) | $4 - 3 = 1$ | Nej |
+| (0, −4) | $4 - 0 = 4$ | Nej |
+
+**Svar:** $(2,\\ 2)$`,
+        },
+        {
+            level: 1,
+            question: `Elin ska rita grafen till $y = 2x - 1$. Hon har räknat ut fem punkter och prickat in dem, men en av punkterna hamnade fel.
+
+<svg viewBox="-118 -142 234 328" width="318" height="445" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med fem inprickade punkter: minus 2 komma minus 5, minus 1 komma minus 3, 0 komma minus 1, 1 komma 3 och 2 komma 3."><line x1="-90" y1="-120" x2="-90" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-60" y1="-120" x2="-60" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-30" y1="-120" x2="-30" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-120" x2="0" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="-120" x2="30" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="-120" x2="60" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="-120" x2="90" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="180" x2="90" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="150" x2="90" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="120" x2="90" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="90" x2="90" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="60" x2="90" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="30" x2="90" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="0" x2="90" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="-30" x2="90" y2="-30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="-60" x2="90" y2="-60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="-90" x2="90" y2="-90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="-120" x2="90" y2="-120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-90" y1="0" x2="98" y2="0" stroke="#0f1620" stroke-width="1.6"/><polygon points="106,0 96,-4.5 96,4.5" fill="#0f1620"/><line x1="0" y1="180" x2="0" y2="-128" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-136 -4.5,-126 4.5,-126" fill="#0f1620"/><text x="106" y="19" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="9" y="-128" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="-90" y="16" font-size="13" text-anchor="middle" fill="#0f1620">−3</text><text x="-60" y="16" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="-30" y="16" font-size="13" text-anchor="middle" fill="#0f1620">−1</text><text x="30" y="16" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="60" y="16" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="90" y="16" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="-6" y="184.7" font-size="13" text-anchor="end" fill="#0f1620">−6</text><text x="-6" y="154.7" font-size="13" text-anchor="end" fill="#0f1620">−5</text><text x="-6" y="124.7" font-size="13" text-anchor="end" fill="#0f1620">−4</text><text x="-6" y="94.7" font-size="13" text-anchor="end" fill="#0f1620">−3</text><text x="-6" y="64.7" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="-6" y="34.7" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="-6" y="-25.3" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="-6" y="-55.3" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="-6" y="-85.3" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="-6" y="-115.3" font-size="13" text-anchor="end" fill="#0f1620">4</text><circle cx="-60" cy="150" r="3.6" fill="#2563c9"/><circle cx="-30" cy="90" r="3.6" fill="#2563c9"/><circle cx="0" cy="30" r="3.6" fill="#2563c9"/><circle cx="30" cy="-90" r="3.6" fill="#2563c9"/><circle cx="60" cy="-90" r="3.6" fill="#2563c9"/></svg>
+
+a) Vilken punkt är fel?<br>b) Vilken *y*-koordinat ska den punkten ha?`,
+            answer: { value: 1, unit: '' },
+            delsvar: [
+                { del: 'a', value: 1, unit: '', etikett: '$x$-koordinaten' },
+                { del: 'a', value: 3, unit: '', etikett: '$y$-koordinaten' },
+                { del: 'b', value: 1, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Läs av punkternas *x*-koordinater i figuren och räkna ut vilket *y*-värde ekvationen ger för var och en:
+
+| $x$ | Beräkning ($y = 2x - 1$) | $y$ | Elins punkt |
+| --- | --- | --- | --- |
+| −2 | $2 \\cdot (-2) - 1 = -4 - 1$ | −5 | (−2, −5) |
+| −1 | $2 \\cdot (-1) - 1 = -2 - 1$ | −3 | (−1, −3) |
+| 0 | $2 \\cdot 0 - 1 = 0 - 1$ | −1 | (0, −1) |
+| 1 | $2 \\cdot 1 - 1 = 2 - 1$ | 1 | (1, 3) |
+| 2 | $2 \\cdot 2 - 1 = 4 - 1$ | 3 | (2, 3) |
+
+**a)** Fyra av punkterna stämmer med tabellen. Punkten för $x = 1$ ligger på höjden 3, men ekvationen ger 1. Det syns också i figuren: de andra fyra punkterna ligger på en rät linje, och den här punkten ligger ovanför den.
+
+**Svar:** Punkten (1, 3)
+
+**b)** Ekvationen ger $y = 2 \\cdot 1 - 1 = 1$ för $x = 1$.
+
+**Svar:** $y = 1$, så punkten ska vara (1, 1).`,
+        },
+        {
+            level: 1,
+            question: `Vilket av koordinatsystemen A, B, C och D visar grafen till $y = x + 2$?
+
+<svg viewBox="0 0 354 340" width="448" height="431" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra koordinatsystem märkta A, B, C och D med en rät linje i varje."><line x1="30" y1="34" x2="30" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="45" y1="34" x2="45" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="34" x2="60" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="75" y1="34" x2="75" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="34" x2="90" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="105" y1="34" x2="105" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="34" x2="120" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="135" y1="34" x2="135" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="34" x2="150" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="154" x2="150" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="139" x2="150" y2="139" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="124" x2="150" y2="124" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="109" x2="150" y2="109" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="94" x2="150" y2="94" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="79" x2="150" y2="79" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="64" x2="150" y2="64" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="49" x2="150" y2="49" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="34" x2="150" y2="34" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="94" x2="158" y2="94" stroke="#0f1620" stroke-width="1.6"/><polygon points="166,94 156,89.5 156,98.5" fill="#0f1620"/><line x1="90" y1="154" x2="90" y2="26" stroke="#0f1620" stroke-width="1.6"/><polygon points="90,18 85.5,28 94.5,28" fill="#0f1620"/><text x="166" y="111" font-size="12" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="99" y="26" font-size="12" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="30" y="108" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><text x="150" y="108" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="84" y="158" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="84" y="38" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="60" y1="154" x2="150" y2="64" stroke="#2563c9" stroke-width="2.2"/><text x="14" y="28" font-size="15" font-weight="600" fill="#0f1620">A</text><line x1="212" y1="34" x2="212" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="227" y1="34" x2="227" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="34" x2="242" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="257" y1="34" x2="257" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272" y1="34" x2="272" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="287" y1="34" x2="287" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="302" y1="34" x2="302" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="317" y1="34" x2="317" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332" y1="34" x2="332" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="154" x2="332" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="139" x2="332" y2="139" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="124" x2="332" y2="124" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="109" x2="332" y2="109" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="94" x2="332" y2="94" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="79" x2="332" y2="79" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="64" x2="332" y2="64" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="49" x2="332" y2="49" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="34" x2="332" y2="34" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="94" x2="340" y2="94" stroke="#0f1620" stroke-width="1.6"/><polygon points="348,94 338,89.5 338,98.5" fill="#0f1620"/><line x1="272" y1="154" x2="272" y2="26" stroke="#0f1620" stroke-width="1.6"/><polygon points="272,18 267.5,28 276.5,28" fill="#0f1620"/><text x="348" y="111" font-size="12" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="281" y="26" font-size="12" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="212" y="108" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><text x="332" y="108" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="266" y="158" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="266" y="38" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="242" y1="34" x2="332" y2="124" stroke="#2563c9" stroke-width="2.2"/><text x="196" y="28" font-size="15" font-weight="600" fill="#0f1620">B</text><line x1="30" y1="206" x2="30" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="45" y1="206" x2="45" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="206" x2="60" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="75" y1="206" x2="75" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="206" x2="90" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="105" y1="206" x2="105" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="206" x2="120" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="135" y1="206" x2="135" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="206" x2="150" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="326" x2="150" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="311" x2="150" y2="311" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="296" x2="150" y2="296" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="281" x2="150" y2="281" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="266" x2="150" y2="266" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="251" x2="150" y2="251" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="236" x2="150" y2="236" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="221" x2="150" y2="221" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="206" x2="150" y2="206" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="266" x2="158" y2="266" stroke="#0f1620" stroke-width="1.6"/><polygon points="166,266 156,261.5 156,270.5" fill="#0f1620"/><line x1="90" y1="326" x2="90" y2="198" stroke="#0f1620" stroke-width="1.6"/><polygon points="90,190 85.5,200 94.5,200" fill="#0f1620"/><text x="166" y="283" font-size="12" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="99" y="198" font-size="12" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="30" y="280" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><text x="150" y="280" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="84" y="330" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="84" y="210" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="30" y1="296" x2="120" y2="206" stroke="#2563c9" stroke-width="2.2"/><text x="14" y="200" font-size="15" font-weight="600" fill="#0f1620">C</text><line x1="212" y1="206" x2="212" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="227" y1="206" x2="227" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="206" x2="242" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="257" y1="206" x2="257" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272" y1="206" x2="272" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="287" y1="206" x2="287" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="302" y1="206" x2="302" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="317" y1="206" x2="317" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332" y1="206" x2="332" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="326" x2="332" y2="326" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="311" x2="332" y2="311" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="296" x2="332" y2="296" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="281" x2="332" y2="281" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="266" x2="332" y2="266" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="251" x2="332" y2="251" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="236" x2="332" y2="236" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="221" x2="332" y2="221" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="206" x2="332" y2="206" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="212" y1="266" x2="340" y2="266" stroke="#0f1620" stroke-width="1.6"/><polygon points="348,266 338,261.5 338,270.5" fill="#0f1620"/><line x1="272" y1="326" x2="272" y2="198" stroke="#0f1620" stroke-width="1.6"/><polygon points="272,190 267.5,200 276.5,200" fill="#0f1620"/><text x="348" y="283" font-size="12" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="281" y="198" font-size="12" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="212" y="280" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><text x="332" y="280" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="266" y="330" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="266" y="210" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="227" y1="326" x2="287" y2="206" stroke="#2563c9" stroke-width="2.2"/><text x="196" y="200" font-size="15" font-weight="600" fill="#0f1620">D</text></svg>`,
+            choices: [
+                `A`,
+                `B`,
+                `C`,
+                `D`,
+            ],
+            correct: 2,
+            solution: `Gör en liten värdetabell för $y = x + 2$:
+
+| $x$ | $-2$ | 0 | 2 |
+| --- | --- | --- | --- |
+| $y$ | 0 | 2 | 4 |
+
+Grafen ska alltså gå genom punkterna (−2, 0), (0, 2) och (2, 4).
+
+- A går genom (0, −2), inte genom (0, 2).
+- B går genom (0, 2), men för $x = 2$ är $y = 0$, inte 4. Linjen lutar åt fel håll.
+- C går genom (−2, 0), (0, 2) och (2, 4).
+- D går genom (0, 2), men för $x = 1$ är redan $y = 4$. Linjen är för brant.
+
+**Svar:** C`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `En biluthyrare tar en fast avgift plus ett pris per kilometer. En resa på 80 km kostar 600 kr och en resa på 200 km kostar 900 kr.<br>a) Skriv en formel på formen $y = kx + m$ för priset $y$ kr när man kör $x$ km.<br>b) Hur långt kan man köra för 1&nbsp;000 kr?<br>c) Lisa tror att en resa på 160 km kostar dubbelt så mycket som en resa på 80 km. Visa att hon har fel, och förklara med hjälp av grafen varför.`,
+            answer: { value: 240, unit: 'km' },
+            delsvar: [
+                { del: 'a', value: 2.5, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 400, unit: '', etikett: '$m =$' },
+                { del: 'b', value: 240, unit: 'km' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Den fasta avgiften är densamma för båda resorna, så skillnaden i pris beror bara på de extra kilometerna. Resan på 200 km är $200 - 80 = 120$ km längre och kostar $900 - 600 = 300$ kr mer. Priset per kilometer är alltså
+
+$$ k = \\dfrac{300}{120} = 2{,}5 $$
+
+Resan på 80 km kostar 600 kr, och av det är $2{,}5 \\cdot 80 = 200$ kr kilometerpris. Resten är den fasta avgiften:
+
+$$ m = 600 - 200 = 400 $$
+
+Kontroll med den andra resan: $2{,}5 \\cdot 200 + 400 = 500 + 400 = 900$.
+
+**Svar:** $y = 2{,}5x + 400$
+
+**b)** Priset ska vara 1&nbsp;000 kr:
+
+$$ 2{,}5x + 400 = 1\\,000 $$
+
+Subtraherar 400 från båda led:
+
+$$ 2{,}5x + 400 \\mathbin{\\boldsymbol{-}} \\boldsymbol{400} = 1\\,000 \\mathbin{\\boldsymbol{-}} \\boldsymbol{400} $$
+
+$$ 2{,}5x = 600 $$
+
+Dividerar båda led med 2,5:
+
+$$ \\frac{2{,}5x}{\\boldsymbol{2{,}5}} = \\frac{600}{\\boldsymbol{2{,}5}} $$
+
+$$ x = 240 $$
+
+Kontroll: $2{,}5 \\cdot 240 + 400 = 600 + 400 = 1\\,000$.
+
+**Svar:** 240 km
+
+**c)** En resa på 160 km kostar
+
+$$ y = 2{,}5 \\cdot 160 + 400 = 400 + 400 = 800 $$
+
+Dubbelt så mycket som resan på 80 km vore $2 \\cdot 600 = 1\\,200$ kr. Resan kostar alltså bara 800 kr.
+
+Priset vore dubbelt så stort för dubbelt så lång resa bara om priset vore proportionellt mot sträckan, och då skulle grafen gå genom origo. Grafen till $y = 2{,}5x + 400$ skär *y*-axeln i 400 i stället: den fasta avgiften betalas en gång, hur långt man än kör. Bara kilometerpriset fördubblas, från 200 kr till 400 kr.
+
+**Svar:** Resan på 160 km kostar 800 kr, inte 1&nbsp;200 kr. Grafen går inte genom origo, eftersom den fasta avgiften på 400 kr inte fördubblas.`,
+        },
+        {
+            level: 2,
+            question: `Grafen till $3x + 2y = 12$ ska ritas för hand.<br>a) Skriv ekvationen på formen $y = kx + m$.<br>b) Välj tre *x*-värden som ger heltal som *y*-värden, och gör en värdetabell.<br>c) I vilken punkt skär grafen *x*-axeln?`,
+            answer: { value: 4, unit: '' },
+            delsvar: [
+                { del: 'a', value: -1.5, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 6, unit: '', etikett: '$m =$' },
+                { del: 'b' },
+                { del: 'c', value: 4, unit: '', etikett: '$x$-koordinaten' },
+            ],
+            solution: `**a)** Lös ut $y$. Subtraherar $3x$ från båda led:
+
+$$ 3x + 2y \\mathbin{\\boldsymbol{-}} \\boldsymbol{3x} = 12 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3x} $$
+
+$$ 2y = 12 - 3x $$
+
+Dividerar båda led med 2:
+
+$$ \\frac{2y}{\\boldsymbol{2}} = \\frac{12 - 3x}{\\boldsymbol{2}} $$
+
+$$ y = 6 - 1{,}5x $$
+
+Med termen med $x$ först blir det $y = -1{,}5x + 6$.
+
+**Svar:** $y = -1{,}5x + 6$
+
+**b)** Talet $1{,}5$ gånger ett jämnt tal blir ett heltal, till exempel $1{,}5 \\cdot 2 = 3$. Ett udda *x* ger däremot ett halvt tal: $1{,}5 \\cdot 1 = 1{,}5$. Välj därför jämna *x*-värden, till exempel 0, 2 och 4:
+
+| $x$ | Beräkning ($y = -1{,}5x + 6$) | $y$ |
+| --- | --- | --- |
+| 0 | $-1{,}5 \\cdot 0 + 6 = 0 + 6$ | 6 |
+| 2 | $-1{,}5 \\cdot 2 + 6 = -3 + 6$ | 3 |
+| 4 | $-1{,}5 \\cdot 4 + 6 = -6 + 6$ | 0 |
+
+**Svar:** Till exempel punkterna (0, 6), (2, 3) och (4, 0)
+
+**c)** På *x*-axeln är $y = 0$. Det gäller för $x = 4$ i tabellen. Kontroll i den ursprungliga ekvationen: $3 \\cdot 4 + 2 \\cdot 0 = 12$.
+
+**Svar:** I punkten (4, 0)`,
+        },
+        {
+            level: 2,
+            question: `Linjerna $y = 2x - 1$ och $y = -x + 5$ ska ritas i samma koordinatsystem.<br>a) Gör en värdetabell för båda linjerna med $x = 0, 1, 2$ och 3. Vilken punkt har linjerna gemensamt?<br>b) Förklara med hjälp av tabellen varför linjerna inte kan ha någon mer gemensam punkt.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: '$x$-koordinaten' },
+                { del: 'a', value: 3, unit: '', etikett: '$y$-koordinaten' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Sätt in *x*-värdena i båda ekvationerna:
+
+| $x$ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| $y = 2x - 1$ | −1 | 1 | 3 | 5 |
+| $y = -x + 5$ | 5 | 4 | 3 | 2 |
+
+Till exempel ger $x = 2$ värdena $2 \\cdot 2 - 1 = 3$ och $-2 + 5 = 3$. Båda linjerna går alltså genom (2, 3).
+
+**Svar:** (2, 3)
+
+**b)** Räkna ut skillnaden mellan linjernas *y*-värden, $(-x + 5) - (2x - 1)$, i varje kolumn:
+
+| $x$ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| Skillnad | 6 | 3 | 0 | −3 |
+
+För varje steg åt höger ökar $y = 2x - 1$ med 2 och $y = -x + 5$ minskar med 1. Skillnaden minskar därför med 3 för varje steg, hela tiden lika mycket. Den kan bara vara 0 en gång, för $x = 2$. Till vänster om $x = 2$ ligger $y = -x + 5$ högre, och till höger ligger $y = 2x - 1$ högre, och avståndet mellan linjerna växer åt båda hållen.
+
+**Svar:** Skillnaden mellan linjernas *y*-värden ändras med 3 för varje steg i *x* och blir 0 bara för $x = 2$. Därför har linjerna bara punkten (2, 3) gemensam.`,
+        },
+        {
+            level: 2,
+            question: `Sara ska rita grafen till $y = 3 - 0{,}5x$. Så här blev hennes graf:
+
+<svg viewBox="-70 -176 228 226" width="309" height="307" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Saras graf: en rät linje genom de inprickade punkterna 0 komma 3, 2 komma 4 och 4 komma 5."><line x1="-44" y1="-154" x2="-44" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-22" y1="-154" x2="-22" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-154" x2="0" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="-154" x2="22" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="-154" x2="44" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="-154" x2="66" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="-154" x2="88" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="-154" x2="110" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="-154" x2="132" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="44" x2="132" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="22" x2="132" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="0" x2="132" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="-22" x2="132" y2="-22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="-44" x2="132" y2="-44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="-66" x2="132" y2="-66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="-88" x2="132" y2="-88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="-110" x2="132" y2="-110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="-132" x2="132" y2="-132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="-154" x2="132" y2="-154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-44" y1="0" x2="140" y2="0" stroke="#0f1620" stroke-width="1.6"/><polygon points="148,0 138,-4.5 138,4.5" fill="#0f1620"/><line x1="0" y1="44" x2="0" y2="-162" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-170 -4.5,-160 4.5,-160" fill="#0f1620"/><text x="148" y="19" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="9" y="-162" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="-44" y="16" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="44" y="16" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="88" y="16" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="132" y="16" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="-6" y="48.7" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="-6" y="-39.3" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="-6" y="-83.3" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="-6" y="-127.3" font-size="13" text-anchor="end" fill="#0f1620">6</text><line x1="-44" y1="-44" x2="132" y2="-132" stroke="#2563c9" stroke-width="2.2"/><circle cx="0" cy="-66" r="3.6" fill="#2563c9"/><circle cx="44" cy="-88" r="3.6" fill="#2563c9"/><circle cx="88" cy="-110" r="3.6" fill="#2563c9"/></svg>
+
+a) Visa med en värdetabell att Saras graf inte är grafen till $y = 3 - 0{,}5x$, och förklara vad hon har gjort fel.<br>b) I vilken punkt skär den rätta grafen *x*-axeln?`,
+            answer: { value: 6, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 6, unit: '', etikett: '$x$-koordinaten' },
+            ],
+            solution: `**a)** Gör en värdetabell för $y = 3 - 0{,}5x$ med samma *x*-värden som Saras punkter:
+
+| $x$ | Beräkning ($y = 3 - 0{,}5x$) | $y$ | Saras punkt |
+| --- | --- | --- | --- |
+| 0 | $3 - 0{,}5 \\cdot 0 = 3 - 0$ | 3 | (0, 3) |
+| 2 | $3 - 0{,}5 \\cdot 2 = 3 - 1$ | 2 | (2, 4) |
+| 4 | $3 - 0{,}5 \\cdot 4 = 3 - 2$ | 1 | (4, 5) |
+
+Bara punkten (0, 3) stämmer. Saras punkter blir 1 högre för varje 2 steg åt höger, men den rätta grafen blir 1 lägre. Hon har räknat som om ekvationen vore $y = 0{,}5x + 3$. Minustecknet hör till termen $0{,}5x$, så talet framför $x$ är $-0{,}5$ och grafen ska luta nedåt.
+
+**Svar:** Den rätta grafen går genom (0, 3), (2, 2) och (4, 1). Sara har tappat minustecknet framför $0{,}5x$ och ritat $y = 0{,}5x + 3$.
+
+**b)** På *x*-axeln är $y = 0$:
+
+$$ 3 - 0{,}5x = 0 $$
+
+Adderar $0{,}5x$ till båda led:
+
+$$ 3 - 0{,}5x \\mathbin{\\boldsymbol{+}} \\boldsymbol{0{,}5x} = 0 \\mathbin{\\boldsymbol{+}} \\boldsymbol{0{,}5x} $$
+
+$$ 3 = 0{,}5x $$
+
+Dividerar båda led med 0,5:
+
+$$ \\frac{3}{\\boldsymbol{0{,}5}} = \\frac{0{,}5x}{\\boldsymbol{0{,}5}} $$
+
+$$ 6 = x $$
+
+Kontroll: $3 - 0{,}5 \\cdot 6 = 3 - 3 = 0$. Det stämmer också med tabellen, där *y* minskar med 1 för varje 2 steg: från (4, 1) når grafen 0 efter 2 steg till.
+
+**Svar:** I punkten (6, 0)`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Linjen $y = kx + 6$, där $k$ är ett negativt tal, bildar tillsammans med koordinataxlarna en triangel. Figuren visar en sådan linje.
+
+<svg viewBox="0 0 182 182" width="266" height="266" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rät linje som lutar nedåt och skär y-axeln i 6. Linjen och koordinataxlarna begränsar en skuggad triangel."><polygon points="30,150 30,30 110,150" fill="rgba(37,99,201,0.14)"/><line x1="10" y1="150" x2="170" y2="150" stroke="#0f1620" stroke-width="1.6"/><polygon points="178,150 168,145.5 168,154.5" fill="#0f1620"/><line x1="30" y1="175" x2="30" y2="12" stroke="#0f1620" stroke-width="1.6"/><polygon points="30,4 25.5,14 34.5,14" fill="#0f1620"/><text x="178" y="168" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="39" y="14" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="26" y1="30" x2="34" y2="30" stroke="#0f1620" stroke-width="1.4"/><text x="21" y="34.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><line x1="20" y1="15" x2="120" y2="165" stroke="#2563c9" stroke-width="2.2"/><text x="84" y="62" font-size="13" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">kx</tspan> + 6</text></svg>
+
+a) Beräkna triangelns area när $k = -2$.<br>b) Bestäm ett uttryck för triangelns area i $k$.<br>c) För vilka värden på $k$ är triangelns area större än 9 areaenheter?`,
+            answer: { value: 9, unit: 'a.e.' },
+            delsvar: [
+                { del: 'a', value: 9, unit: 'a.e.' },
+                { del: 'b' },
+                { del: 'c', value: -2, unit: '', etikett: '$k$ större än' },
+            ],
+            solution: `**Insikten:** triangelns sidor längs axlarna är linjens skärningar med axlarna. Skärningen med *y*-axeln är alltid 6, men skärningen med *x*-axeln beror på $k$. Ju flackare linjen är, desto längre bort skär den *x*-axeln.
+
+**a)** Med $k = -2$ är linjen $y = -2x + 6$. Den skär *y*-axeln i $(0, 6)$, och *x*-axeln där $y = 0$:
+
+$$ -2x + 6 = 0 $$
+
+Adderar $2x$ till båda led:
+
+$$ -2x + 6 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2x} = 0 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2x} $$
+
+$$ 6 = 2x $$
+
+Dividerar båda led med 2:
+
+$$ \\frac{6}{\\boldsymbol{2}} = \\frac{2x}{\\boldsymbol{2}} $$
+
+$$ 3 = x $$
+
+Triangeln är rätvinklig i origo, med kateterna 3 och 6 längs axlarna:
+
+$$ A = \\dfrac{3 \\cdot 6}{2} = 9 $$
+
+**Svar:** 9 areaenheter
+
+**b)** Skärningen med *x*-axeln för ett allmänt $k$:
+
+$$ kx + 6 = 0 $$
+
+Subtraherar 6 från båda led:
+
+$$ kx + 6 \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} $$
+
+$$ kx = -6 $$
+
+Dividerar båda led med $k$, som inte är 0:
+
+$$ \\frac{kx}{\\boldsymbol{k}} = \\frac{-6}{\\boldsymbol{k}} $$
+
+$$ x = -\\dfrac{6}{k} $$
+
+Eftersom $k$ är negativt är $-\\dfrac{6}{k}$ positivt, så triangelns bas längs *x*-axeln är $-\\dfrac{6}{k}$. Höjden längs *y*-axeln är 6. Arean blir
+
+$$ A = \\dfrac{1}{2} \\cdot \\left(-\\dfrac{6}{k}\\right) \\cdot 6 = -\\dfrac{18}{k} $$
+
+Kontroll med a): $k = -2$ ger $A = -\\dfrac{18}{-2} = 9$.
+
+**Svar:** $A = -\\dfrac{18}{k}$ areaenheter
+
+**c)** Arean ska vara större än 9:
+
+$$ -\\dfrac{18}{k} > 9 $$
+
+Multiplicerar båda led med $k$. Eftersom $k$ är negativt vänds olikhetstecknet:
+
+$$ -\\dfrac{18}{k} \\cdot \\boldsymbol{k} < 9 \\cdot \\boldsymbol{k} $$
+
+$$ -18 < 9k $$
+
+Dividerar båda led med det positiva talet 9:
+
+$$ \\frac{-18}{\\boldsymbol{9}} < \\frac{9k}{\\boldsymbol{9}} $$
+
+$$ -2 < k $$
+
+Tillsammans med villkoret att $k$ är negativt blir det $-2 < k < 0$.
+
+Det stämmer med insikten: $k = -2$ ger precis arean 9 enligt a). Ett $k$ mellan $-2$ och 0 ger en flackare linje, som skär *x*-axeln längre bort och därför ger en större triangel. Ett $k$ mindre än $-2$ ger en brantare linje och en mindre triangel. Kontroll: $k = -1$ ger $A = 18 > 9$, och $k = -3$ ger $A = 6 < 9$.
+
+**Svar:** För $-2 < k < 0$
+
+**Generell slutsats:** arean $-\\dfrac{18}{k}$ blir hur stor som helst när linjen närmar sig att bli vågrät ($k$ nära 0), och går mot 0 när linjen blir mycket brant.`,
+        },
+        {
+            level: 3,
+            question: `Elias har gjort en värdetabell för en rät linje $y = kx + m$, men han har tappat bort ekvationen. Han vet att exakt ett av de fyra *y*-värdena är felräknat.
+
+| $x$ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| $y$ | 5 | 8 | 12 | 14 |
+
+a) Vilket *y*-värde är fel, och vad ska det vara? Visa att inget av de andra värdena kan vara det felaktiga.<br>b) Tilde har en värdetabell med bara tre värden, $x = 0, 1$ och 2 med $y = 1, 4$ och 9, och vet också att exakt ett av dem är fel. Förklara varför hon inte kan avgöra vilket, och varför det aldrig går med bara tre värden.`,
+            answer: { value: 11, unit: '' },
+            delsvar: [
+                { del: 'a', value: 11, unit: '', etikett: 'rätt $y$-värde för $x = 2$' },
+                { del: 'b' },
+            ],
+            solution: `**Insikten:** på en rät linje ändras *y* lika mycket, $k$, för varje steg åt höger. Tre rätta värden måste alltså passa ihop med samma $k$. Pröva vart och ett av värdena som det felaktiga och se om de tre andra kan ligga på en rät linje.
+
+**a)** Vi går igenom alla fyra fall.
+
+- *Värdet 5 för $x = 0$ är fel.* Då är 8, 12 och 14 rätt. Från $x = 1$ till $x = 2$ ökar *y* med 4, men från $x = 2$ till $x = 3$ bara med 2. Ökningarna är olika, så det är omöjligt.
+- *Värdet 8 för $x = 1$ är fel.* Då är 5, 12 och 14 rätt. Från $x = 2$ till $x = 3$ ökar *y* med 2, så $k = 2$. Från $x = 0$ till $x = 2$ skulle *y* då öka med $2 \\cdot 2 = 4$, men det ökar med $12 - 5 = 7$. Omöjligt.
+- *Värdet 12 för $x = 2$ är fel.* Då är 5, 8 och 14 rätt. Från $x = 0$ till $x = 1$ ökar *y* med 3, så $k = 3$. Från $x = 1$ till $x = 3$ ska *y* då öka med $2 \\cdot 3 = 6$, och det gör det: $14 - 8 = 6$. Det går ihop.
+- *Värdet 14 för $x = 3$ är fel.* Då är 5, 8 och 12 rätt. Ökningarna är 3 och 4, olika. Omöjligt.
+
+Bara det tredje fallet fungerar. Linjen har $k = 3$ och skär *y*-axeln i 5, alltså $y = 3x + 5$. För $x = 2$ ska värdet vara
+
+$$ y = 3 \\cdot 2 + 5 = 6 + 5 = 11 $$
+
+**Svar:** Värdet 12 för $x = 2$ är fel. Det ska vara 11, och linjen är $y = 3x + 5$.
+
+**b)** Två punkter bestämmer alltid en rät linje. Vilket av Tildes tre värden hon än pekar ut som fel, så ligger de två andra på en linje, och då finns det ett rätt värde som passar:
+
+| Fel värde | De två rätta punkterna | Linjen | Rätt värde |
+| --- | --- | --- | --- |
+| $y = 1$ för $x = 0$ | (1, 4) och (2, 9) | $y = 5x - 1$ | $-1$ |
+| $y = 4$ för $x = 1$ | (0, 1) och (2, 9) | $y = 4x + 1$ | 5 |
+| $y = 9$ för $x = 2$ | (0, 1) och (1, 4) | $y = 3x + 1$ | 7 |
+
+Kontroll av första raden: $5 \\cdot 1 - 1 = 4$ och $5 \\cdot 2 - 1 = 9$.
+
+Alla tre fallen är möjliga, så tabellen räcker inte för att avgöra vilket värde som är fel. Samma resonemang gäller för vilka tre värden som helst: när ett värde stryks finns två punkter kvar, och genom två punkter går det alltid en linje.
+
+Med fyra värden finns tre punkter kvar när ett stryks, och tre punkter ligger inte alltid på en linje. Det var därför tre av fallen i a) kunde uteslutas.
+
+**Svar:** Varje gång ett av Tildes värden stryks finns två punkter kvar, och genom två punkter går det alltid en rät linje. Alla tre värdena kan därför vara det felaktiga, och så är det med varje tabell med tre värden.`,
+        },
     ],
 
     'ma1c-4.4': [
@@ -110746,7 +111962,7 @@ Lägg märke till att kilometerpriset sänks med mer än 20 %, från 12 kr til
                 `Linjens skärning med *x*-axeln`,
             ],
             correct: 2,
-            solution: `$m$-värdet är linjens skärning med *y*-axeln (*y*-intercept) — i linjära modeller "startvärdet". Lutningen är $k$-värdet.
+            solution: `$m$-värdet är linjens skärning med *y*-axeln (*y*-intercept), i linjära modeller "startvärdet". Lutningen är $k$-värdet.
 
 **Svar:** Linjens skärning med *y*-axeln.`,
         },
@@ -110787,7 +112003,7 @@ $$ \\Delta y = 3 - 11 = -8 \\qquad \\Delta x = 6 - 2 = 4 $$
 
 $$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{-8}{4} = -2 $$
 
-Linjen lutar nedåt — negativt $k$-värde.
+Linjen lutar nedåt, så $k$-värdet är negativt.
 
 **Svar:** $k = -2$`,
         },
@@ -111197,6 +112413,281 @@ Rimligt? Båda modellerna ger 44 miljoner kronor år 2021, men den exponentiella
 
 **Generell slutsats:** i en linjär modell är ökningen i kronor konstant, och därför minskar den procentuella ökningen år för år. Är det i stället procentsatsen som är konstant är modellen exponentiell, och då växer ökningen i kronor.`,
         },
+        {
+            level: 1,
+            question: `Bestäm ekvationen för linjen i figuren. Svara på formen $y = kx + m$.
+
+<svg viewBox="-26 -20 230 338" width="312" height="459" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rät linje i ett koordinatsystem." style="display:block;margin:16px auto;max-width:100%;height:auto"><line x1="0" y1="0" x2="0" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="312" x2="182" y2="312" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="286" x2="182" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="260" x2="182" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="182" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="182" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="182" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="182" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="182" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="182" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="182" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="182" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="182" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="182" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="190" y2="156" stroke="#1f2530" stroke-width="1.6"/><polygon points="198,156 188,151.5 188,160.5" fill="#1f2530"/><line x1="78" y1="312" x2="78" y2="-8" stroke="#1f2530" stroke-width="1.6"/><polygon points="78,-16 73.5,-6 82.5,-6" fill="#1f2530"/><text x="196" y="174" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="87" y="-6" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="0" y="172" font-size="12" text-anchor="middle" fill="#1f2530">−3</text><text x="26" y="172" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="52" y="172" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="104" y="172" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="130" y="172" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="156" y="172" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="182" y="172" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="72" y="316" font-size="12" text-anchor="end" fill="#1f2530">−6</text><text x="72" y="290" font-size="12" text-anchor="end" fill="#1f2530">−5</text><text x="87" y="264" font-size="12" text-anchor="start" fill="#1f2530">−4</text><text x="87" y="238" font-size="12" text-anchor="start" fill="#1f2530">−3</text><text x="87" y="212" font-size="12" text-anchor="start" fill="#1f2530">−2</text><text x="72" y="186" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="72" y="134" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="72" y="108" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="72" y="82" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="72" y="56" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="72" y="30" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="72" y="4" font-size="12" text-anchor="end" fill="#1f2530">6</text><line x1="43.3" y1="312" x2="147.3" y2="0" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/></svg>`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { value: 3, unit: '', etikett: '$k =$' },
+                { value: -2, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Vi tar fram linjens $k$- och $m$-värde och sätter in dem i räta linjens ekvation $y = kx + m$.
+
+Linjen skär *y*-axeln i punkten $(0, -2)$, så $m = -2$.
+
+Linjen går också genom punkten $(1, 1)$. Ett trappsteg från $(0, -2)$ till $(1, 1)$ är 1 steg åt höger och 3 steg uppåt, så $\\Delta x = 1$ och $\\Delta y = 3$:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{3}{1} = 3 $$
+
+Insättning av $k = 3$ och $m = -2$ i $y = kx + m$ ger $y = 3x - 2$.
+
+Kontroll med en tredje punkt på linjen, $(2, 4)$: $3 \\cdot 2 - 2 = 4$. Det stämmer.
+
+**Svar:** $y = 3x - 2$`,
+        },
+        {
+            level: 1,
+            question: `Vilken av linjerna lutar nedåt (sett från vänster till höger) och skär *y*-axeln ovanför origo?`,
+            choices: [
+                `$y = 2x - 3$`,
+                `$y = -3x + 2$`,
+                `$y = -2x - 3$`,
+                `$y = 3x + 2$`,
+            ],
+            correct: 1,
+            solution: `I $y = kx + m$ avgör tecknet på $k$ åt vilket håll linjen lutar, och $m$ är skärningen med *y*-axeln.
+
+- Linjen lutar nedåt om $k$ är negativt. Det gäller $y = -3x + 2$ och $y = -2x - 3$.
+- Linjen skär *y*-axeln ovanför origo om $m$ är positivt. Av de två linjerna ovan gäller det bara $y = -3x + 2$, som skär *y*-axeln i $(0, 2)$.
+
+**Svar:** $y = -3x + 2$`,
+        },
+        {
+            level: 1,
+            question: `Punkterna i tabellen ligger på en rät linje. Bestäm linjens ekvation.
+
+| $x$ | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| $y$ | 7 | 4 | 1 | $-2$ | $-5$ |`,
+            answer: { value: -3, unit: '' },
+            delsvar: [
+                { value: -3, unit: '', etikett: '$k =$' },
+                { value: 7, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Vi tar fram linjens $k$- och $m$-värde och sätter in dem i räta linjens ekvation $y = kx + m$.
+
+När $x = 0$ är $y = 7$. Linjen skär alltså *y*-axeln i $(0, 7)$, så $m = 7$.
+
+För varje steg åt höger, när $x$ ökar med 1, minskar $y$ med 3 (från 7 till 4, från 4 till 1 och så vidare). Mellan de två första punkterna är $\\Delta x = 1$ och $\\Delta y = 4 - 7 = -3$:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{-3}{1} = -3 $$
+
+Insättning av $k = -3$ och $m = 7$ i $y = kx + m$ ger $y = -3x + 7$.
+
+Kontroll med sista punkten i tabellen: $-3 \\cdot 4 + 7 = -12 + 7 = -5$. Det stämmer.
+
+**Svar:** $y = -3x + 7$`,
+        },
+        {
+            level: 1,
+            question: `En pool töms med en pump. Grafen visar vattenmängden $y$ m³ i poolen $x$ timmar efter att pumpen startade.
+
+${makeDiagram({
+    xMax: 12, xTicks: [0, 2, 4, 6, 8, 10, 12],
+    yMax: 70, yTicks: [0, 10, 20, 30, 40, 50, 60, 70],
+    xLabel: '<tspan font-style="italic">x</tspan> (h)',
+    yLabel: '<tspan font-style="italic">y</tspan> (m³)',
+    paths: [{ points: [[0, 60], [12, 0]], color: '#2563c9' }],
+})}
+
+a) Bestäm en ekvation för vattenmängden $y$ m³ efter $x$ timmar.<br>b) Vad betyder $k$-värdet i sammanhanget?`,
+            answer: { value: -5, unit: '' },
+            delsvar: [
+                { del: 'a', value: -5, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 60, unit: '', etikett: '$m =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Linjen skär *y*-axeln vid 60, så $m = 60$. Poolen innehöll alltså 60 m³ vatten när pumpen startade.
+
+Linjen går genom punkterna $(0, 60)$ och $(4, 40)$, där den korsar rutnätets linjer. Trappsteget mellan dem är 4 timmar åt höger och 20 m³ nedåt, så $\\Delta x = 4$ och $\\Delta y = 40 - 60 = -20$:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{-20}{4} = -5 $$
+
+Kontroll: efter 12 timmar ger ekvationen $-5 \\cdot 12 + 60 = 0$, och i grafen är poolen tom efter 12 timmar. Det stämmer.
+
+**Svar:** $y = -5x + 60$
+
+**b)** $k$-värdet är förändringshastigheten: hur mycket vattenmängden ändras per timme. $k = -5$ betyder att vattenmängden minskar med 5 m³ varje timme.
+
+**Svar:** Pumpen tömmer poolen på 5 m³ vatten per timme.`,
+        },
+        {
+            level: 2,
+            question: `Bestäm ekvationen för linjen i figuren. Svara på formen $y = kx + m$.
+
+<svg viewBox="-26 -20 334 260" width="453" height="353" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rät linje i ett koordinatsystem." style="display:block;margin:16px auto;max-width:100%;height:auto"><line x1="0" y1="0" x2="0" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="260" y1="0" x2="260" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="286" y1="0" x2="286" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="286" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="286" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="286" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="286" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="286" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="286" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="286" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="286" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="286" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="286" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="294" y2="156" stroke="#1f2530" stroke-width="1.6"/><polygon points="302,156 292,151.5 292,160.5" fill="#1f2530"/><line x1="130" y1="234" x2="130" y2="-8" stroke="#1f2530" stroke-width="1.6"/><polygon points="130,-16 125.5,-6 134.5,-6" fill="#1f2530"/><text x="300" y="174" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="139" y="-6" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="0" y="172" font-size="12" text-anchor="middle" fill="#1f2530">−5</text><text x="26" y="172" font-size="12" text-anchor="middle" fill="#1f2530">−4</text><text x="52" y="172" font-size="12" text-anchor="middle" fill="#1f2530">−3</text><text x="78" y="172" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="104" y="172" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="156" y="172" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="182" y="172" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="208" y="150" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="234" y="172" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="260" y="172" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="286" y="172" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="124" y="238" font-size="12" text-anchor="end" fill="#1f2530">−3</text><text x="124" y="212" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="124" y="186" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="124" y="134" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="139" y="105" font-size="12" text-anchor="start" fill="#1f2530">2</text><text x="124" y="82" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="124" y="56" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="124" y="30" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="124" y="4" font-size="12" text-anchor="end" fill="#1f2530">6</text><line x1="0" y1="6.5" x2="286" y2="221" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/></svg>`,
+            answer: { value: -0.75, unit: '' },
+            delsvar: [
+                { value: -0.75, unit: '', etikett: '$k =$' },
+                { value: 2, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Vi tar fram linjens $k$- och $m$-värde och sätter in dem i räta linjens ekvation $y = kx + m$.
+
+Linjen skär *y*-axeln i punkten $(0, 2)$, så $m = 2$.
+
+Ett steg åt höger ger ingen jämn punkt på rutnätet, så vi väljer två punkter längre ifrån varandra som ligger exakt i rutnätets hörn: $(0, 2)$ och $(4, -1)$. Trappsteget från den vänstra till den högra punkten är 4 steg åt höger och 3 steg nedåt, så $\\Delta x = 4$ och $\\Delta y = -1 - 2 = -3$:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{-3}{4} = -\\frac{3}{4} = -0{,}75 $$
+
+Insättning av $k = -\\dfrac{3}{4}$ och $m = 2$ i $y = kx + m$ ger $y = -\\dfrac{3}{4}x + 2$.
+
+Kontroll med punkten $(-4, 5)$, som också ligger i ett rutnätshörn: $-\\dfrac{3}{4} \\cdot (-4) + 2 = 3 + 2 = 5$. Det stämmer.
+
+Rimligt? Linjen lutar nedåt, så $k$ ska vara negativt, och den är flackare än 45°, så $k$ ska ligga mellan $-1$ och 0.
+
+**Svar:** $y = -\\dfrac{3}{4}x + 2$`,
+        },
+        {
+            level: 2,
+            question: `Grafen visar höjden $y$ cm hos en solrosplanta $x$ dygn efter att mätningarna började.
+
+${makeDiagram({
+    xMax: 14, xTicks: [0, 2, 4, 6, 8, 10, 12, 14],
+    yMax: 45, yTicks: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45],
+    xLabel: '<tspan font-style="italic">x</tspan> (dygn)',
+    yLabel: '<tspan font-style="italic">y</tspan> (cm)',
+    paths: [{ points: [[0, 5], [14, 40]], color: '#4a7d3a' }],
+})}
+
+a) Bestäm en ekvation för plantans höjd $y$ cm efter $x$ dygn.<br>b) Tolka $k$- och $m$-värdet i sammanhanget.<br>c) Efter hur många dygn är plantan 60 cm hög, om den fortsätter att växa i samma takt?`,
+            answer: { value: 22, unit: 'dygn' },
+            delsvar: [
+                { del: 'a', value: 2.5, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 5, unit: '', etikett: '$m =$' },
+                { del: 'b' },
+                { del: 'c', value: 22, unit: 'dygn' },
+            ],
+            solution: `**a)** Linjen skär *y*-axeln vid 5, så $m = 5$.
+
+Linjen går genom rutnätshörnen $(0, 5)$ och $(10, 30)$. Trappsteget mellan dem är 10 dygn åt höger och 25 cm uppåt:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{30 - 5}{10 - 0} = \\frac{25}{10} = 2{,}5 $$
+
+Kontroll med punkten $(14, 40)$: $2{,}5 \\cdot 14 + 5 = 35 + 5 = 40$. Det stämmer.
+
+**Svar:** $y = 2{,}5x + 5$
+
+**b)** $m$ är startvärdet: plantan var 5 cm hög när mätningarna började. $k$ är förändringshastigheten: plantan växer 2,5 cm per dygn.
+
+**Svar:** $m = 5$ betyder att plantan var 5 cm från början, och $k = 2{,}5$ betyder att den växer 2,5 cm per dygn.
+
+**c)** Höjden ska vara 60 cm, så vi sätter $y = 60$ i ekvationen:
+
+$$ 2{,}5x + 5 = 60 $$
+
+Subtraherar 5 i båda led:
+
+$$ 2{,}5x + 5 \\mathbin{\\boldsymbol{-}} \\boldsymbol{5} = 60 \\mathbin{\\boldsymbol{-}} \\boldsymbol{5} $$
+
+$$ 2{,}5x = 55 $$
+
+Dividerar båda led med 2,5:
+
+$$ \\frac{2{,}5x}{\\boldsymbol{2{,}5}} = \\frac{55}{\\boldsymbol{2{,}5}} $$
+
+$$ x = 22 $$
+
+Rimligt? Plantan ska växa $60 - 5 = 55$ cm, och med 2,5 cm per dygn tar det lite mer än 20 dygn.
+
+**Svar:** Efter 22 dygn`,
+        },
+        {
+            level: 2,
+            question: `En rät linje går genom punkten $(6, 1)$. När man går 3 steg åt höger längs linjen går man samtidigt 2 steg nedåt. Vilken är linjens ekvation?`,
+            choices: [
+                `$y = -\\dfrac{2}{3}x + 1$`,
+                `$y = -\\dfrac{3}{2}x + 10$`,
+                `$y = -\\dfrac{2}{3}x + 5$`,
+                `$y = \\dfrac{2}{3}x - 3$`,
+            ],
+            correct: 2,
+            solution: `Vi tar fram linjens $k$- och $m$-värde och sätter in dem i räta linjens ekvation $y = kx + m$.
+
+Trappsteget är 3 steg åt höger och 2 steg nedåt, så $\\Delta x = 3$ och $\\Delta y = -2$. Lutningen är trappstegets höjd delad med dess längd:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{-2}{3} = -\\frac{2}{3} $$
+
+Punkten $(6, 1)$ ligger inte på *y*-axeln, så $m$ är inte 1. För att hitta skärningen med *y*-axeln går vi trappstegen baklänges, åt vänster: 3 steg åt vänster ger 2 steg uppåt. Från $(6, 1)$ kommer vi då till $(3, 3)$ och sedan till $(0, 5)$. Där skär linjen *y*-axeln, så $m = 5$.
+
+Insättning av $k = -\\dfrac{2}{3}$ och $m = 5$ i $y = kx + m$ ger $y = -\\dfrac{2}{3}x + 5$.
+
+Kontroll med den givna punkten: $-\\dfrac{2}{3} \\cdot 6 + 5 = -4 + 5 = 1$. Det stämmer.
+
+De andra alternativen tar punktens *y*-värde 1 som $m$, har höjden och längden omkastade i bråket ($k = -\\dfrac{3}{2}$) eller har fel tecken på $k$ (linjen går nedåt, så $k$ är negativt).
+
+**Svar:** $y = -\\dfrac{2}{3}x + 5$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm $k$-värdet och $m$-värdet för linjerna.<br>a)&nbsp;$y = 5 - 2x$&emsp;&emsp;b)&nbsp;$y = \\dfrac{x + 6}{3}$&emsp;&emsp;c)&nbsp;$2y = 4x - 6$`,
+            answer: { value: -2, unit: '' },
+            delsvar: [
+                { del: 'a', value: -2, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 5, unit: '', etikett: '$m =$' },
+                { del: 'b', value: 0.3333, unit: '', tol: 0.01, etikett: '$k =$' },
+                { del: 'b', value: 2, unit: '', etikett: '$m =$' },
+                { del: 'c', value: 2, unit: '', etikett: '$k =$' },
+                { del: 'c', value: -3, unit: '', etikett: '$m =$' },
+            ],
+            solution: `**Insikten:** $k$ och $m$ kan bara läsas av direkt när ekvationen står på formen $y = kx + m$, med $y$ ensamt i vänster led, termen med $x$ först och konstanten sist. Skriv därför först om ekvationen till den formen.
+
+**a)** Termerna i högerledet kan byta plats: $y = 5 - 2x = -2x + 5$. Termen med $x$ har koefficienten $-2$ och konstanten är 5.
+
+**Svar:** $k = -2$ och $m = 5$
+
+**b)** Ett bråk med en summa i täljaren kan delas upp i två bråk:
+
+$$ y = \\frac{x + 6}{3} = \\frac{x}{3} + \\frac{6}{3} = \\frac{1}{3}x + 2 $$
+
+**Svar:** $k = \\dfrac{1}{3}$ och $m = 2$
+
+**c)** Här står $2y$ i vänster led, så vi löser först ut $y$. Dividerar båda led med 2:
+
+$$ \\frac{2y}{\\boldsymbol{2}} = \\frac{4x - 6}{\\boldsymbol{2}} $$
+
+$$ y = 2x - 3 $$
+
+Den som läser av $k = 4$ och $m = -6$ direkt får en linje som är dubbelt så brant och skär *y*-axeln på fel ställe.
+
+**Svar:** $k = 2$ och $m = -3$`,
+        },
+        {
+            level: 2,
+            question: `Punkterna i tabellen ligger på en rät linje.
+
+| $x$ | 2 | 4 | 6 | 8 |
+|---|---|---|---|---|
+| $y$ | 1 | 4 | 7 | 10 |
+
+a) Bestäm linjens ekvation.<br>b) Ligger punkten $(20, 29)$ på linjen? Motivera.`,
+            answer: { value: 1.5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: '', etikett: '$k =$' },
+                { del: 'a', value: -2, unit: '', etikett: '$m =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Mellan två punkter som står bredvid varandra i tabellen ökar $x$ med 2 och $y$ med 3. Trappsteget har alltså $\\Delta x = 2$ och $\\Delta y = 3$:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{3}{2} = 1{,}5 $$
+
+Tabellen saknar värdet för $x = 0$, så $m$ kan inte läsas av direkt. Men vi kan gå ett trappsteg åt vänster från punkten $(2, 1)$: när $x$ minskar med 2 minskar $y$ med 3. Det ger punkten $(0,\\ 1 - 3) = (0, -2)$, där linjen skär *y*-axeln. Alltså är $m = -2$.
+
+Insättning i $y = kx + m$ ger $y = 1{,}5x - 2$.
+
+Kontroll med sista punkten i tabellen: $1{,}5 \\cdot 8 - 2 = 12 - 2 = 10$. Det stämmer.
+
+**Svar:** $y = 1{,}5x - 2$
+
+**b)** En punkt ligger på linjen om dess koordinater uppfyller linjens ekvation. För $x = 20$ ger ekvationen
+
+$$ y = 1{,}5 \\cdot 20 - 2 = 30 - 2 = 28 $$
+
+Linjen går alltså genom $(20, 28)$, inte genom $(20, 29)$.
+
+**Svar:** Nej. För $x = 20$ är $y = 28$ på linjen, inte 29.`,
+        },
     ],
 
     'ma1c-4.5': [
@@ -111241,10 +112732,10 @@ $$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{y_2 - y_1}{x_2 - x_1} $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Beräkna riktningskoefficienten för linjen genom (−4, 5) och (2, −7).`,
             answer: { value: -2, unit: '' },
-            solution: `Insättning i formeln — håll ordning på tecknen:
+            solution: `Insättning i formeln. Håll ordning på tecknen:
 
 $$ k = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{-7 - 5}{2 - (-4)} = \\frac{-12}{6} = -2 $$
 
@@ -111675,6 +113166,334 @@ kronor. Ett negativt värde är omöjligt. Den procentuella modellen ger $240\\,
 
 **Generell slutsats:** en linjär modell passar när förändringen är lika många kronor varje år, men den slår förr eller senare igenom noll. När förändringen snarare är en andel av värdet är en modell med förändringsfaktor rimligare på lång sikt.`,
         },
+        {
+            level: 1,
+            question: `Den räta linjen $y = kx - 5$ går genom punkten (3, 7). Bestäm $k$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Punkten $(3, 7)$ ligger på linjen, så dess koordinater uppfyller linjens ekvation. Vi sätter in $x = 3$ och $y = 7$ i $y = kx - 5$:
+
+$$ 7 = k \\cdot 3 - 5 $$
+
+Adderar 5 i båda led:
+
+$$ 7 \\mathbin{\\boldsymbol{+}} \\boldsymbol{5} = 3k - 5 \\mathbin{\\boldsymbol{+}} \\boldsymbol{5} $$
+
+$$ 12 = 3k $$
+
+Dividerar båda led med 3:
+
+$$ \\frac{12}{\\boldsymbol{3}} = \\frac{3k}{\\boldsymbol{3}} $$
+
+$$ 4 = k $$
+
+Kontroll: $4 \\cdot 3 - 5 = 12 - 5 = 7$. Det stämmer.
+
+**Svar:** $k = 4$`,
+        },
+        {
+            level: 1,
+            question: `En rät linje har riktningskoefficienten 4 och går genom punkten (3, −1). Vilken av ekvationerna är linjens ekvation på enpunktsform?`,
+            choices: [
+                `$y - 1 = 4(x + 3)$`,
+                `$y + 1 = 4(x - 3)$`,
+                `$y - 3 = 4(x + 1)$`,
+                `$y + 1 = 4x - 3$`,
+            ],
+            correct: 1,
+            solution: `Enpunktsformen är
+
+$$ y - y_1 = k(x - x_1) $$
+
+Punkten är $(x_1, y_1) = (3, -1)$ och $k = 4$. Insättning ger
+
+$$ y - (-1) = 4(x - 3) $$
+
+Minus framför ett negativt tal blir plus:
+
+$$ y + 1 = 4(x - 3) $$
+
+I $y + 1 = 4x - 3$ saknas parentesen, så där multipliceras bara $x$ med 4.
+
+**Svar:** $y + 1 = 4(x - 3)$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en rät linje i ett koordinatsystem.
+
+<svg viewBox="0 0 264 324" width="334" height="410" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en rät linje som lutar nedåt åt höger. Linjen skär y-axeln och x-axeln i punkter där rutnätets linjer korsas."><g stroke="rgba(15,22,32,0.14)" stroke-width="1"><line x1="18" y1="22" x2="18" y2="310"/><line x1="50" y1="22" x2="50" y2="310"/><line x1="82" y1="22" x2="82" y2="310"/><line x1="114" y1="22" x2="114" y2="310"/><line x1="146" y1="22" x2="146" y2="310"/><line x1="178" y1="22" x2="178" y2="310"/><line x1="210" y1="22" x2="210" y2="310"/><line x1="242" y1="22" x2="242" y2="310"/><line x1="18" y1="310" x2="242" y2="310"/><line x1="18" y1="278" x2="242" y2="278"/><line x1="18" y1="246" x2="242" y2="246"/><line x1="18" y1="214" x2="242" y2="214"/><line x1="18" y1="182" x2="242" y2="182"/><line x1="18" y1="150" x2="242" y2="150"/><line x1="18" y1="118" x2="242" y2="118"/><line x1="18" y1="86" x2="242" y2="86"/><line x1="18" y1="54" x2="242" y2="54"/><line x1="18" y1="22" x2="242" y2="22"/></g><line x1="18" y1="246" x2="248" y2="246" stroke="#0f1620" stroke-width="1.8" stroke-linecap="butt"/><polygon points="248,241.5 257,246 248,250.5" fill="#0f1620"/><line x1="50" y1="310" x2="50" y2="16" stroke="#0f1620" stroke-width="1.8" stroke-linecap="butt"/><polygon points="45.5,16 50,7 54.5,16" fill="#0f1620"/><text x="246" y="238" font-size="15" font-style="italic" fill="#0f1620" text-anchor="middle">x</text><text x="60" y="18" font-size="15" font-style="italic" fill="#0f1620" text-anchor="start">y</text><text x="18" y="262" font-size="12.5" fill="#0f1620" text-anchor="middle">−1</text><text x="82" y="262" font-size="12.5" fill="#0f1620" text-anchor="middle">1</text><text x="114" y="262" font-size="12.5" fill="#0f1620" text-anchor="middle">2</text><text x="146" y="262" font-size="12.5" fill="#0f1620" text-anchor="middle">3</text><text x="210" y="262" font-size="12.5" fill="#0f1620" text-anchor="middle">5</text><text x="44" y="314.5" font-size="12.5" fill="#0f1620" text-anchor="end">−2</text><text x="44" y="282.5" font-size="12.5" fill="#0f1620" text-anchor="end">−1</text><text x="44" y="218.5" font-size="12.5" fill="#0f1620" text-anchor="end">1</text><text x="44" y="186.5" font-size="12.5" fill="#0f1620" text-anchor="end">2</text><text x="44" y="154.5" font-size="12.5" fill="#0f1620" text-anchor="end">3</text><text x="44" y="122.5" font-size="12.5" fill="#0f1620" text-anchor="end">4</text><text x="44" y="90.5" font-size="12.5" fill="#0f1620" text-anchor="end">5</text><text x="44" y="262" font-size="12.5" fill="#0f1620" text-anchor="end">0</text><line x1="32.4" y1="27.6" x2="216.4" y2="303.6" stroke="#c8324a" stroke-width="2.6" stroke-linecap="round"/></svg>
+
+Bestäm linjens ekvation på formen $y = kx + m$.`,
+            answer: { value: -1.5, unit: '' },
+            delsvar: [
+                { value: -1.5, unit: '', etikett: '$k =$' },
+                { value: 6, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Vi läser av två punkter där linjen går genom rutnätets korsningar. Linjen skär *y*-axeln i $(0, 6)$ och *x*-axeln i $(4, 0)$.
+
+$m$-värdet är *y*-koordinaten där linjen skär *y*-axeln, alltså $m = 6$.
+
+Riktningskoefficienten ur de två punkterna, med $(x_1, y_1) = (0, 6)$ och $(x_2, y_2) = (4, 0)$:
+
+$$ k = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{0 - 6}{4 - 0} = \\frac{-6}{4} = -1{,}5 $$
+
+Rimligt? Linjen lutar nedåt åt höger, så $k$ ska vara negativt. I rutnätet syns det också: två steg åt höger ger tre steg nedåt, och $\\dfrac{-3}{2} = -1{,}5$.
+
+**Svar:** $y = -1{,}5x + 6$`,
+        },
+        {
+            level: 1,
+            question: `Ett stearinljus brinner ned lika mycket varje timme. Efter 2 timmar är ljuset 18 cm långt och efter 5 timmar är det 12 cm långt. Längden $y$ cm efter $x$ timmar beskrivs av en rät linje.<br>Beräkna linjens riktningskoefficient och förklara vad den betyder för ljuset. Ange $k$ i cm per timme.`,
+            answer: { value: -2, unit: 'cm/h' },
+            solution: `De två mätningarna är två punkter på linjen: $(x_1, y_1) = (2, 18)$ och $(x_2, y_2) = (5, 12)$.
+
+$$ k = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{12 - 18}{5 - 2} = \\frac{-6}{3} = -2 $$
+
+$k$ är förändringen i längd per timme. Att $k$ är negativt betyder att längden minskar.
+
+**Svar:** $k = -2$, det vill säga ljuset blir 2 cm kortare varje timme`,
+        },
+        {
+            level: 2,
+            question: `Punkterna $A$ och $B$ ligger på den räta linjen i figuren.
+
+<svg viewBox="0 0 392 292" width="497" height="370" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en rät linje som lutar uppåt åt höger. På linjen är två punkter A och B markerade, båda i rutnätets korsningar."><g stroke="rgba(15,22,32,0.14)" stroke-width="1"><line x1="18" y1="22" x2="18" y2="278"/><line x1="50" y1="22" x2="50" y2="278"/><line x1="82" y1="22" x2="82" y2="278"/><line x1="114" y1="22" x2="114" y2="278"/><line x1="146" y1="22" x2="146" y2="278"/><line x1="178" y1="22" x2="178" y2="278"/><line x1="210" y1="22" x2="210" y2="278"/><line x1="242" y1="22" x2="242" y2="278"/><line x1="274" y1="22" x2="274" y2="278"/><line x1="306" y1="22" x2="306" y2="278"/><line x1="338" y1="22" x2="338" y2="278"/><line x1="370" y1="22" x2="370" y2="278"/><line x1="18" y1="278" x2="370" y2="278"/><line x1="18" y1="246" x2="370" y2="246"/><line x1="18" y1="214" x2="370" y2="214"/><line x1="18" y1="182" x2="370" y2="182"/><line x1="18" y1="150" x2="370" y2="150"/><line x1="18" y1="118" x2="370" y2="118"/><line x1="18" y1="86" x2="370" y2="86"/><line x1="18" y1="54" x2="370" y2="54"/><line x1="18" y1="22" x2="370" y2="22"/></g><line x1="18" y1="182" x2="376" y2="182" stroke="#0f1620" stroke-width="1.8" stroke-linecap="butt"/><polygon points="376,177.5 385,182 376,186.5" fill="#0f1620"/><line x1="210" y1="278" x2="210" y2="16" stroke="#0f1620" stroke-width="1.8" stroke-linecap="butt"/><polygon points="205.5,16 210,7 214.5,16" fill="#0f1620"/><text x="374" y="174" font-size="15" font-style="italic" fill="#0f1620" text-anchor="middle">x</text><text x="220" y="18" font-size="15" font-style="italic" fill="#0f1620" text-anchor="start">y</text><text x="18" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">−6</text><text x="50" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">−5</text><text x="82" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">−4</text><text x="146" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">−2</text><text x="178" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">−1</text><text x="242" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">1</text><text x="274" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">2</text><text x="306" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">3</text><text x="338" y="198" font-size="12.5" fill="#0f1620" text-anchor="middle">4</text><text x="204" y="282.5" font-size="12.5" fill="#0f1620" text-anchor="end">−3</text><text x="204" y="250.5" font-size="12.5" fill="#0f1620" text-anchor="end">−2</text><text x="204" y="218.5" font-size="12.5" fill="#0f1620" text-anchor="end">−1</text><text x="204" y="154.5" font-size="12.5" fill="#0f1620" text-anchor="end">1</text><text x="204" y="122.5" font-size="12.5" fill="#0f1620" text-anchor="end">2</text><text x="204" y="90.5" font-size="12.5" fill="#0f1620" text-anchor="end">3</text><text x="204" y="58.5" font-size="12.5" fill="#0f1620" text-anchor="end">4</text><text x="204" y="198" font-size="12.5" fill="#0f1620" text-anchor="end">0</text><line x1="24.4" y1="252.4" x2="360.4" y2="28.4" stroke="#c8324a" stroke-width="2.6" stroke-linecap="round"/><circle cx="82" cy="214" r="4.2" fill="#0f1620"/><text x="93" y="232" font-size="15" fill="#0f1620" text-anchor="middle">A</text><circle cx="274" cy="86" r="4.2" fill="#0f1620"/><text x="265" y="76" font-size="15" fill="#0f1620" text-anchor="middle">B</text></svg>
+
+Bestäm linjens ekvation på formen $y = kx + m$. Svara exakt.`,
+            answer: { value: 0.6667, unit: '', tol: 0.005 },
+            delsvar: [
+                { value: 0.6667, unit: '', tol: 0.005, etikett: '$k =$' },
+                { value: 1.6667, unit: '', tol: 0.005, etikett: '$m =$' },
+            ],
+            solution: `Linjen skär inte *y*-axeln i en rutnätskorsning, så $m$ går inte att läsa av. Vi räknar fram både $k$ och $m$ ur punkterna.
+
+Ur rutnätet läser vi av $A = (-4, -1)$ och $B = (2, 3)$. Med $(x_1, y_1) = (-4, -1)$ och $(x_2, y_2) = (2, 3)$:
+
+$$ k = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{3 - (-1)}{2 - (-4)} = \\frac{4}{6} = \\frac{2}{3} $$
+
+Linjen är $y = \\dfrac{2}{3}x + m$. Punkten $B = (2, 3)$ ligger på linjen, så vi sätter in $x = 2$ och $y = 3$:
+
+$$ 3 = \\frac{2}{3} \\cdot 2 + m $$
+
+$$ 3 = \\frac{4}{3} + m $$
+
+Subtraherar $\\dfrac{4}{3}$ i båda led:
+
+$$ 3 \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\frac{4}{3}} = \\frac{4}{3} + m \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\frac{4}{3}} $$
+
+$$ \\frac{9}{3} - \\frac{4}{3} = m $$
+
+$$ \\frac{5}{3} = m $$
+
+Kontroll med den andra punkten $A = (-4, -1)$:
+
+$$ \\frac{2}{3} \\cdot (-4) + \\frac{5}{3} = -\\frac{8}{3} + \\frac{5}{3} = -\\frac{3}{3} = -1 $$
+
+Det stämmer. Rimligt? $m = \\dfrac{5}{3} \\approx 1{,}7$, och i figuren skär linjen *y*-axeln mellan 1 och 2.
+
+**Svar:** $y = \\dfrac{2}{3}x + \\dfrac{5}{3}$`,
+        },
+        {
+            level: 2,
+            question: `En rät linje har ekvationen $y - 4 = -2(x + 3)$.<br>a) Ange linjens riktningskoefficient och en punkt som ligger på linjen.<br>b) Skriv linjens ekvation på formen $y = kx + m$.`,
+            answer: { value: -2, unit: '' },
+            delsvar: [
+                { del: 'a', value: -2, unit: '', etikett: '$k =$' },
+                { del: 'b', value: -2, unit: '', etikett: '$m =$' },
+            ],
+            solution: `**a)** Enpunktsformen är $y - y_1 = k(x - x_1)$. Vi skriver om parentesen så att den får minustecken, $x + 3 = x - (-3)$:
+
+$$ y - 4 = -2(x - (-3)) $$
+
+Nu kan vi jämföra med enpunktsformen: $k = -2$, $x_1 = -3$ och $y_1 = 4$. Punkten är alltså $(-3, 4)$.
+
+Kontroll: med $x = -3$ blir högerledet $-2 \\cdot 0 = 0$, och då är $y - 4 = 0$, alltså $y = 4$.
+
+**Svar:** $k = -2$ och punkten $(-3, 4)$
+
+**b)** Vi multiplicerar in $-2$ i parentesen:
+
+$$ y - 4 = -2x - 6 $$
+
+Adderar 4 i båda led:
+
+$$ y - 4 \\mathbin{\\boldsymbol{+}} \\boldsymbol{4} = -2x - 6 \\mathbin{\\boldsymbol{+}} \\boldsymbol{4} $$
+
+$$ y = -2x - 2 $$
+
+Kontroll med punkten $(-3, 4)$: $-2 \\cdot (-3) - 2 = 6 - 2 = 4$. Det stämmer.
+
+**Svar:** $y = -2x - 2$`,
+        },
+        {
+            level: 2,
+            question: `En regnvattentank fylls med en slang som ger lika mycket vatten varje minut. Efter 4 minuter innehåller tanken 70 liter och efter 10 minuter 160 liter. Mängden vatten $y$ liter efter $x$ minuter beskrivs av en rät linje.<br>a) Bestäm en ekvation för $y$.<br>b) Hur mycket vatten fanns i tanken när slangen sattes på?<br>c) Tanken rymmer 400 liter. Hur lång tid tar det från början tills den är full?`,
+            answer: { value: 26, unit: 'min' },
+            delsvar: [
+                { del: 'a', value: 15, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 10, unit: '', etikett: '$m =$' },
+                { del: 'b', value: 10, unit: 'liter' },
+                { del: 'c', value: 26, unit: 'min' },
+            ],
+            solution: `**a)** Mätningarna är två punkter på linjen: $(4, 70)$ och $(10, 160)$. Riktningskoefficienten är förändringen i liter delad med förändringen i minuter:
+
+$$ k = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{160 - 70}{10 - 4} = \\frac{90}{6} = 15 $$
+
+Linjen är $y = 15x + m$. Punkten $(4, 70)$ ligger på linjen:
+
+$$ 70 = 15 \\cdot 4 + m $$
+
+$$ 70 = 60 + m $$
+
+Subtraherar 60 i båda led:
+
+$$ 70 \\mathbin{\\boldsymbol{-}} \\boldsymbol{60} = 60 + m \\mathbin{\\boldsymbol{-}} \\boldsymbol{60} $$
+
+$$ 10 = m $$
+
+Kontroll med den andra punkten: $15 \\cdot 10 + 10 = 160$. Det stämmer.
+
+**Svar:** $y = 15x + 10$
+
+**b)** När slangen sattes på är $x = 0$, och då är $y = 15 \\cdot 0 + 10 = 10$. Det är $m$-värdet.
+
+**Svar:** 10 liter
+
+**c)** Tanken är full när $y = 400$:
+
+$$ 400 = 15x + 10 $$
+
+Subtraherar 10 i båda led:
+
+$$ 400 \\mathbin{\\boldsymbol{-}} \\boldsymbol{10} = 15x + 10 \\mathbin{\\boldsymbol{-}} \\boldsymbol{10} $$
+
+$$ 390 = 15x $$
+
+Dividerar båda led med 15:
+
+$$ \\frac{390}{\\boldsymbol{15}} = \\frac{15x}{\\boldsymbol{15}} $$
+
+$$ 26 = x $$
+
+Rimligt? På 6 minuter kom 90 liter. 390 liter är lite mer än fyra gånger så mycket, och fyra gånger 6 minuter är 24 minuter.
+
+**Svar:** 26 minuter`,
+        },
+        {
+            level: 2,
+            question: `En rät linje går genom punkterna (1, −1) och (4, 8). Punkten $(b, 26)$ ligger också på linjen. Bestäm $b$.`,
+            answer: { value: 10, unit: '' },
+            solution: `Först bestämmer vi linjens ekvation. Med $(x_1, y_1) = (1, -1)$ och $(x_2, y_2) = (4, 8)$:
+
+$$ k = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{8 - (-1)}{4 - 1} = \\frac{9}{3} = 3 $$
+
+Linjen är $y = 3x + m$. Punkten $(1, -1)$ ligger på linjen:
+
+$$ -1 = 3 \\cdot 1 + m $$
+
+Subtraherar 3 i båda led:
+
+$$ -1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3} = 3 + m \\mathbin{\\boldsymbol{-}} \\boldsymbol{3} $$
+
+$$ -4 = m $$
+
+Kontroll med $(4, 8)$: $3 \\cdot 4 - 4 = 8$. Det stämmer. Linjen är $y = 3x - 4$.
+
+Punkten $(b, 26)$ ligger på linjen, så vi sätter in $x = b$ och $y = 26$:
+
+$$ 26 = 3b - 4 $$
+
+Adderar 4 i båda led:
+
+$$ 26 \\mathbin{\\boldsymbol{+}} \\boldsymbol{4} = 3b - 4 \\mathbin{\\boldsymbol{+}} \\boldsymbol{4} $$
+
+$$ 30 = 3b $$
+
+Dividerar båda led med 3:
+
+$$ \\frac{30}{\\boldsymbol{3}} = \\frac{3b}{\\boldsymbol{3}} $$
+
+$$ 10 = b $$
+
+Kontroll: $3 \\cdot 10 - 4 = 26$. Det stämmer.
+
+**Svar:** $b = 10$`,
+        },
+        {
+            level: 2,
+            question: `Vilken av linjerna går genom båda punkterna (2, 1) och (−1, 7)?`,
+            choices: [
+                `$y = 2x - 3$`,
+                `$y = -0{,}5x + 2$`,
+                `$y = -2x - 3$`,
+                `$y = -2x + 5$`,
+            ],
+            correct: 3,
+            solution: `Med $(x_1, y_1) = (2, 1)$ och $(x_2, y_2) = (-1, 7)$:
+
+$$ k = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{7 - 1}{-1 - 2} = \\frac{6}{-3} = -2 $$
+
+Linjen är $y = -2x + m$. Punkten $(2, 1)$ ligger på linjen:
+
+$$ 1 = -2 \\cdot 2 + m $$
+
+$$ 1 = -4 + m $$
+
+Adderar 4 i båda led:
+
+$$ 1 \\mathbin{\\boldsymbol{+}} \\boldsymbol{4} = -4 + m \\mathbin{\\boldsymbol{+}} \\boldsymbol{4} $$
+
+$$ 5 = m $$
+
+Kontroll med $(-1, 7)$: $-2 \\cdot (-1) + 5 = 2 + 5 = 7$. Det stämmer.
+
+Linjen $y = -0{,}5x + 2$ går genom $(2, 1)$, eftersom $-0{,}5 \\cdot 2 + 2 = 1$, men inte genom $(-1, 7)$, där den ger $y = 2{,}5$. Därför räcker det aldrig att pröva bara en av punkterna.
+
+**Svar:** $y = -2x + 5$`,
+        },
+        {
+            level: 2,
+            question: `Linjen $L$ går genom punkten (−2, 3) och har samma riktningskoefficient som linjen genom punkterna (1, 4) och (5, −8). I vilken punkt skär $L$ *x*-axeln?`,
+            answer: { value: -1, unit: '' },
+            solution: `Först riktningskoefficienten för linjen genom $(x_1, y_1) = (1, 4)$ och $(x_2, y_2) = (5, -8)$:
+
+$$ k = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{-8 - 4}{5 - 1} = \\frac{-12}{4} = -3 $$
+
+$L$ har alltså $k = -3$ och går genom punkten $(-2, 3)$. Enpunktsformen $y - y_1 = k(x - x_1)$ med $(x_1, y_1) = (-2, 3)$ ger
+
+$$ y - 3 = -3(x - (-2)) $$
+
+$$ y - 3 = -3(x + 2) $$
+
+Vi multiplicerar in $-3$ i parentesen:
+
+$$ y - 3 = -3x - 6 $$
+
+Adderar 3 i båda led:
+
+$$ y - 3 \\mathbin{\\boldsymbol{+}} \\boldsymbol{3} = -3x - 6 \\mathbin{\\boldsymbol{+}} \\boldsymbol{3} $$
+
+$$ y = -3x - 3 $$
+
+På *x*-axeln är $y = 0$:
+
+$$ 0 = -3x - 3 $$
+
+Adderar $3x$ i båda led:
+
+$$ 0 \\mathbin{\\boldsymbol{+}} \\boldsymbol{3x} = -3x - 3 \\mathbin{\\boldsymbol{+}} \\boldsymbol{3x} $$
+
+$$ 3x = -3 $$
+
+Dividerar båda led med 3:
+
+$$ \\frac{3x}{\\boldsymbol{3}} = \\frac{-3}{\\boldsymbol{3}} $$
+
+$$ x = -1 $$
+
+Kontroll: punkten $(-2, 3)$ ligger på $y = -3x - 3$, eftersom $-3 \\cdot (-2) - 3 = 6 - 3 = 3$.
+
+**Svar:** I punkten $(-1, 0)$`,
+        },
     ],
 
     'ma1c-4.6': [
@@ -111689,7 +113508,7 @@ kronor. Ett negativt värde är omöjligt. Den procentuella modellen ger $240\\,
                 `$y = -4x + 2$`,
             ],
             correct: 1,
-            solution: `Parallella linjer har samma $k$-värde. Bara $y = 4x - 7$ har $k = 4$ — $m$-värdet får vara olika.
+            solution: `Parallella linjer har samma $k$-värde. Bara $y = 4x - 7$ har $k = 4$, och $m$-värdet får vara ett annat.
 
 **Svar:** $y = 4x - 7$`,
         },
@@ -111703,7 +113522,7 @@ kronor. Ett negativt värde är omöjligt. Den procentuella modellen ger $240\\,
                 `$x = 5y$`,
             ],
             correct: 0,
-            solution: `Vertikala linjer kan inte skrivas i k-form — de beskrivs av sitt läge i *x*-led:
+            solution: `Vertikala linjer kan inte skrivas i k-form. De beskrivs av sitt läge i *x*-led:
 
 $$ x = 5 $$
 
@@ -111727,7 +113546,7 @@ $$ 0 = 2x - y + 7 $$
 
 Skifta led: $2x - y + 7 = 0$.
 
-($y - 2x = 7$ och $2x - y = -7$ är korrekta likheter men inte allmän form — där ska ena ledet vara 0.)
+($y - 2x = 7$ och $2x - y = -7$ är korrekta likheter men inte allmän form, eftersom ena ledet där ska vara 0.)
 
 **Svar:** $2x - y + 7 = 0$`,
         },
@@ -111970,7 +113789,7 @@ Kontroll: områdets medelhöjd är $\\dfrac{4{,}6 + 6{,}6}{2} = 5{,}6$, och $5 \
 **Generell slutsats:** vertikala linjer $x = a$ och vågräta linjer $y = b$ ger raka kanter som är lätta att mäta längs. En sned linje i allmän form skrivs om till k-form, så att dess *y*-värde vid kanterna kan räknas ut.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Elin påstår att linjerna $3x - 2y + 4 = 0$ och $y = 3x - 1$ är parallella, eftersom båda har 3 framför $x$.<br>a) Har Elin rätt? Motivera.<br>b) Bestäm ekvationen för den linje som är parallell med $3x - 2y + 4 = 0$ och går genom punkten $(2, -1)$. Svara i allmän form med heltalskoefficienter.`,
             delsvar: [
                 { del: 'a' },
@@ -112215,6 +114034,433 @@ $k = -0{,}6$ skiljer sig från $-0{,}75$, så linjerna är inte parallella. Båd
 
 **Generell slutsats:** i en budgetlinje $ax + by - c = 0$ bestämmer priserna $a$ och $b$ lutningen och budgeten $c$ läget. En ändrad budget ger en parallell linje, medan ett ändrat pris vrider linjen. Modellen gäller bara för hela, icke-negativa tal $x$ och $y$.`,
         },
+        {
+            level: 1,
+            question: `Figuren visar två räta linjer, $L_1$ och $L_2$.
+
+<svg viewBox="-26 -20 308 264" width="418" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en lodrät blå linje L1 och en vågrät röd linje L2."><line x1="0" y1="0" x2="0" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="260" y1="0" x2="260" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="260" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="260" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="260" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="260" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="260" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="260" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="260" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="260" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="260" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="260" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="268" y2="130" stroke="#0f1620" stroke-width="1.6"/><polygon points="276,130 266,125.5 266,134.5" fill="#0f1620"/><line x1="130" y1="234" x2="130" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="130,-16 125.5,-6 134.5,-6" fill="#0f1620"/><text x="274" y="148" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="139" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="26" y="147" font-size="13" text-anchor="middle" fill="#0f1620">−4</text><text x="78" y="147" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="182" y="147" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="234" y="147" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="124" y="238.5" font-size="13" text-anchor="end" fill="#0f1620">−4</text><text x="124" y="186.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="124" y="82.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="124" y="30.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><line x1="52" y1="0" x2="52" y2="234" stroke="#2563c9" stroke-width="2.2"/><line x1="0" y1="52" x2="260" y2="52" stroke="#c8324a" stroke-width="2.2"/><text x="45" y="213" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">L</tspan><tspan font-size="10" dy="4">1</tspan></text><text x="247" y="44" font-size="14" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">L</tspan><tspan font-size="10" dy="4">2</tspan></text></svg>
+
+Ange ekvationen för<br>a) linjen $L_1$&emsp;&emsp;b) linjen $L_2$`,
+            answer: { value: -3, unit: '' },
+            delsvar: [
+                { del: 'a', value: -3, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 3, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**a)** $L_1$ är lodrät, alltså en vertikal linje. Alla dess punkter har samma *x*-koordinat. Linjen skär *x*-axeln tre rutor till vänster om origo, så alla punkter har $x = -3$.
+
+**Svar:** $x = -3$
+
+**b)** $L_2$ är vågrät. Alla dess punkter har samma *y*-koordinat. Linjen skär *y*-axeln tre rutor ovanför origo, så alla punkter har $y = 3$. Det är $y = kx + m$ med $k = 0$ och $m = 3$.
+
+**Svar:** $y = 3$`,
+        },
+        {
+            level: 1,
+            question: `En rät linje är parallell med linjen $y = -\\dfrac{1}{2}x + 3$ och skär *y*-axeln i punkten $(0, -4)$. Ange linjens ekvation.`,
+            answer: { value: -0.5, unit: '' },
+            delsvar: [
+                { value: -0.5, unit: '', etikett: '$k =$' },
+                { value: -4, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Parallella linjer har samma $k$-värde, så den sökta linjen har $k = -\\dfrac{1}{2}$.
+
+Linjen skär *y*-axeln i $(0, -4)$, så $m = -4$.
+
+Insättning av $k = -\\dfrac{1}{2}$ och $m = -4$ i $y = kx + m$ ger
+
+$$ y = -\\frac{1}{2}x - 4 $$
+
+**Svar:** $y = -\\dfrac{1}{2}x - 4$`,
+        },
+        {
+            level: 1,
+            question: `Skriv linjens ekvation i allmän form.<br>a) $y = -2$&emsp;&emsp;b) $x = 6$`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `I allmän form, $ax + by + c = 0$, står alla termer i ena ledet och det andra ledet är 0.
+
+**a)** Adderar 2 i båda led:
+
+$$ y \\mathbin{\\boldsymbol{+}} \\boldsymbol{2} = -2 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2} $$
+
+$$ y + 2 = 0 $$
+
+Här är $a = 0$, $b = 1$ och $c = 2$. Att $a = 0$ betyder att det inte finns någon $x$-term, och linjen är vågrät.
+
+**Svar:** $y + 2 = 0$
+
+**b)** Subtraherar 6 i båda led:
+
+$$ x \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} = 6 \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} $$
+
+$$ x - 6 = 0 $$
+
+Här är $a = 1$, $b = 0$ och $c = -6$. Att $b = 0$ betyder att det inte finns någon $y$-term, och linjen är vertikal. Den kan inte skrivas i *k*-form, men i allmän form går det bra.
+
+**Svar:** $x - 6 = 0$`,
+        },
+        {
+            level: 1,
+            question: `Linjen $L$ går genom punkterna $(-2, 1)$ och $(-2, 6)$.<br>a) Ange ekvationen för $L$.<br>b) Ange ekvationen för den linje som är parallell med $L$ och går genom punkten $(3, 4)$.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: -2, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 3, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Båda punkterna har *x*-koordinaten $-2$. Linjen genom dem är därför lodrät, alltså vertikal, och alla dess punkter har $x = -2$.
+
+Försöker man räkna ut $k$ blir $\\Delta x = -2 - (-2) = 0$, och man kan inte dividera med 0. Det är därför en vertikal linje saknar $k$-värde.
+
+**Svar:** $x = -2$
+
+**b)** En linje som är parallell med en vertikal linje är också vertikal. Den ska gå genom $(3, 4)$, så alla dess punkter har *x*-koordinaten 3. Talet 4 påverkar inte ekvationen, eftersom linjen innehåller punkter med alla *y*-värden.
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 2,
+            question: `En rät linje går genom punkterna $(-1, 4)$ och $(3, -2)$.<br>a) Bestäm linjens ekvation i allmän form med heltalskoefficienter.<br>b) Ligger punkten $(7, -8)$ på linjen?`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi bestämmer först linjen i *k*-form och skriver sedan om den. Lutningen:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{-2 - 4}{3 - (-1)} = \\frac{-6}{4} = -\\frac{3}{2} $$
+
+Linjen kan skrivas $y = -\\dfrac{3}{2}x + m$. Punkten $(-1, 4)$ ligger på linjen:
+
+$$ 4 = -\\frac{3}{2} \\cdot (-1) + m $$
+
+$$ 4 = \\frac{3}{2} + m $$
+
+Subtraherar $\\dfrac{3}{2}$ i båda led:
+
+$$ 4 \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\frac{3}{2}} = \\frac{3}{2} + m \\mathbin{\\boldsymbol{-}} \\boldsymbol{\\frac{3}{2}} $$
+
+$$ \\frac{5}{2} = m $$
+
+Linjen är $y = -\\dfrac{3}{2}x + \\dfrac{5}{2}$. Multiplicerar båda led med 2 för att få heltal:
+
+$$ \\boldsymbol{2} \\mathbin{\\boldsymbol{\\cdot}} y = \\boldsymbol{2} \\mathbin{\\boldsymbol{\\cdot}} \\left(-\\frac{3}{2}x + \\frac{5}{2}\\right) $$
+
+$$ 2y = -3x + 5 $$
+
+Adderar $3x$ och subtraherar 5 i båda led, så att det högra ledet blir 0:
+
+$$ 2y \\mathbin{\\boldsymbol{+}} \\boldsymbol{3x} \\mathbin{\\boldsymbol{-}} \\boldsymbol{5} = -3x + 5 \\mathbin{\\boldsymbol{+}} \\boldsymbol{3x} \\mathbin{\\boldsymbol{-}} \\boldsymbol{5} $$
+
+$$ 2y + 3x - 5 = 0 $$
+
+Vi sorterar termerna så att $x$-termen står först.
+
+Kontroll med den andra punkten, $(3, -2)$: $3 \\cdot 3 + 2 \\cdot (-2) - 5 = 9 - 4 - 5 = 0$. Det stämmer.
+
+**Svar:** $3x + 2y - 5 = 0$
+
+**b)** En punkt ligger på linjen om dess koordinater uppfyller ekvationen. Insättning av $x = 7$ och $y = -8$ i vänstra ledet:
+
+$$ 3 \\cdot 7 + 2 \\cdot (-8) - 5 = 21 - 16 - 5 = 0 $$
+
+Vänstra ledet blir 0, precis som det högra.
+
+**Svar:** Ja, punkten $(7, -8)$ ligger på linjen.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar linjen $L$ och punkten $P$. De två svarta punkterna ligger på $L$.
+
+<svg viewBox="-26 -20 334 290" width="453" height="394" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en blå linje L genom två markerade gitterpunkter och en röd punkt P."><line x1="0" y1="0" x2="0" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="260" y1="0" x2="260" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="286" y1="0" x2="286" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="260" x2="286" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="286" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="286" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="286" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="286" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="286" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="286" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="286" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="286" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="286" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="286" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="294" y2="156" stroke="#0f1620" stroke-width="1.6"/><polygon points="302,156 292,151.5 292,160.5" fill="#0f1620"/><line x1="130" y1="260" x2="130" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="130,-16 125.5,-6 134.5,-6" fill="#0f1620"/><text x="300" y="174" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="139" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="26" y="173" font-size="13" text-anchor="middle" fill="#0f1620">−4</text><text x="78" y="173" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="182" y="173" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="234" y="173" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="124" y="264.5" font-size="13" text-anchor="end" fill="#0f1620">−4</text><text x="124" y="212.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="124" y="108.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="124" y="56.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><line x1="34.66666666666667" y1="260" x2="208" y2="0" stroke="#2563c9" stroke-width="2.2"/><circle cx="52" cy="234" r="3.6" fill="#0f1620"/><circle cx="156" cy="78" r="3.6" fill="#0f1620"/><text x="176.79999999999998" y="20.799999999999997" font-size="15" text-anchor="end" fill="#2563c9"><tspan font-style="italic">L</tspan></text><circle cx="234" cy="130" r="4" fill="#c8324a"/><text x="242" y="122" font-size="15" text-anchor="start" fill="#c8324a"><tspan font-style="italic">P</tspan></text></svg>
+
+Bestäm ekvationen för den linje som går genom $P$ och är parallell med $L$.`,
+            answer: { value: -5, unit: '' },
+            delsvar: [
+                { value: 1.5, unit: '', etikett: '$k =$' },
+                { value: -5, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Vi läser av de två markerade punkterna på $L$: $(-3, -3)$ och $(1, 3)$. Punkten $P$ är $(4, 1)$.
+
+Lutningen för $L$:
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{3 - (-3)}{1 - (-3)} = \\frac{6}{4} = 1{,}5 $$
+
+Den sökta linjen är parallell med $L$ och har därför samma $k$-värde. Den kan skrivas $y = 1{,}5x + m$. Punkten $P = (4, 1)$ ligger på linjen:
+
+$$ 1 = 1{,}5 \\cdot 4 + m $$
+
+$$ 1 = 6 + m $$
+
+Subtraherar 6 i båda led:
+
+$$ 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} = 6 + m \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} $$
+
+$$ -5 = m $$
+
+Kontroll: $1{,}5 \\cdot 4 - 5 = 1$, så $P$ ligger på linjen.
+
+**Svar:** $y = 1{,}5x - 5$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm skärningspunkten mellan linjen $3x - 2y + 6 = 0$ och<br>a) linjen $x = 4$&emsp;&emsp;b) linjen $y = -3$`,
+            answer: { value: 9, unit: '' },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: '$x =$' },
+                { del: 'a', value: 9, unit: '', etikett: '$y =$' },
+                { del: 'b', value: -4, unit: '', etikett: '$x =$' },
+                { del: 'b', value: -3, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Skärningspunkten ligger på båda linjerna. Den vertikala eller vågräta linjen ger direkt den ena koordinaten, och den andra fås ur den sneda linjens ekvation.
+
+**a)** Alla punkter på $x = 4$ har $x$-koordinaten 4. Insättning av $x = 4$ i $3x - 2y + 6 = 0$:
+
+$$ 3 \\cdot 4 - 2y + 6 = 0 $$
+
+$$ 18 - 2y = 0 $$
+
+Adderar $2y$ i båda led:
+
+$$ 18 - 2y \\mathbin{\\boldsymbol{+}} \\boldsymbol{2y} = 0 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2y} $$
+
+$$ 18 = 2y $$
+
+Dividerar båda led med 2:
+
+$$ \\frac{18}{\\boldsymbol{2}} = \\frac{2y}{\\boldsymbol{2}} $$
+
+$$ 9 = y $$
+
+Kontroll: $3 \\cdot 4 - 2 \\cdot 9 + 6 = 12 - 18 + 6 = 0$.
+
+**Svar:** $(4, 9)$
+
+**b)** Alla punkter på $y = -3$ har $y$-koordinaten $-3$. Insättning av $y = -3$ i $3x - 2y + 6 = 0$:
+
+$$ 3x - 2 \\cdot (-3) + 6 = 0 $$
+
+$$ 3x + 12 = 0 $$
+
+Subtraherar 12 i båda led:
+
+$$ 3x + 12 \\mathbin{\\boldsymbol{-}} \\boldsymbol{12} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{12} $$
+
+$$ 3x = -12 $$
+
+Dividerar båda led med 3:
+
+$$ \\frac{3x}{\\boldsymbol{3}} = \\frac{-12}{\\boldsymbol{3}} $$
+
+$$ x = -4 $$
+
+Kontroll: $3 \\cdot (-4) - 2 \\cdot (-3) + 6 = -12 + 6 + 6 = 0$.
+
+**Svar:** $(-4, -3)$`,
+        },
+        {
+            level: 2,
+            question: `Fyra linjer är givna:
+
+$L_1$: $y = 2x - 3$<br>$L_2$: $4x - 2y + 7 = 0$<br>$L_3$: $x + 2y - 4 = 0$<br>$L_4$: $3x + 6y = 0$
+
+Vilka av linjerna är parallella med varandra? Motivera.`,
+            solution: `Parallella linjer har samma $k$-värde. Vi skriver om varje linje till *k*-form och jämför.
+
+$L_1$ står redan i *k*-form: $k = 2$.
+
+$L_2$: subtraherar $4x$ och 7 i båda led:
+
+$$ 4x - 2y + 7 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4x} \\mathbin{\\boldsymbol{-}} \\boldsymbol{7} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4x} \\mathbin{\\boldsymbol{-}} \\boldsymbol{7} $$
+
+$$ -2y = -4x - 7 $$
+
+Dividerar båda led med $-2$:
+
+$$ \\frac{-2y}{\\boldsymbol{-2}} = \\frac{-4x - 7}{\\boldsymbol{-2}} $$
+
+$$ y = 2x + 3{,}5 $$
+
+så $k = 2$.
+
+$L_3$: subtraherar $x$ och adderar 4 i båda led:
+
+$$ x + 2y - 4 \\mathbin{\\boldsymbol{-}} \\boldsymbol{x} \\mathbin{\\boldsymbol{+}} \\boldsymbol{4} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{x} \\mathbin{\\boldsymbol{+}} \\boldsymbol{4} $$
+
+$$ 2y = -x + 4 $$
+
+Dividerar båda led med 2:
+
+$$ \\frac{2y}{\\boldsymbol{2}} = \\frac{-x + 4}{\\boldsymbol{2}} $$
+
+$$ y = -\\frac{1}{2}x + 2 $$
+
+så $k = -\\dfrac{1}{2}$.
+
+$L_4$: subtraherar $3x$ i båda led:
+
+$$ 3x + 6y \\mathbin{\\boldsymbol{-}} \\boldsymbol{3x} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3x} $$
+
+$$ 6y = -3x $$
+
+Dividerar båda led med 6:
+
+$$ \\frac{6y}{\\boldsymbol{6}} = \\frac{-3x}{\\boldsymbol{6}} $$
+
+$$ y = -\\frac{1}{2}x $$
+
+så $k = -\\dfrac{1}{2}$.
+
+$L_1$ och $L_2$ har båda $k = 2$ men olika $m$-värden ($-3$ och $3{,}5$), så de är parallella och inte samma linje. $L_3$ och $L_4$ har båda $k = -\\dfrac{1}{2}$ och olika $m$-värden (2 och 0), så också de är parallella.
+
+**Svar:** $L_1$ är parallell med $L_2$ (båda har $k = 2$), och $L_3$ är parallell med $L_4$ (båda har $k = -\\dfrac{1}{2}$).`,
+        },
+        {
+            level: 2,
+            question: `Linjen $2x - 3y + c = 0$ går genom punkten $(3, -1)$.<br>a) Bestäm konstanten $c$.<br>b) Ange linjens $k$-värde och $m$-värde.`,
+            answer: { value: -9, unit: '' },
+            delsvar: [
+                { del: 'a', value: -9, unit: '', etikett: '$c =$' },
+                { del: 'b', value: 0.6667, unit: '', tol: 0.01, etikett: '$k =$' },
+                { del: 'b', value: -3, unit: '', etikett: '$m =$' },
+            ],
+            solution: `**a)** Punkten $(3, -1)$ ligger på linjen, så dess koordinater uppfyller ekvationen. Insättning av $x = 3$ och $y = -1$:
+
+$$ 2 \\cdot 3 - 3 \\cdot (-1) + c = 0 $$
+
+$$ 6 + 3 + c = 0 $$
+
+$$ 9 + c = 0 $$
+
+Subtraherar 9 i båda led:
+
+$$ 9 + c \\mathbin{\\boldsymbol{-}} \\boldsymbol{9} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{9} $$
+
+$$ c = -9 $$
+
+**Svar:** $c = -9$
+
+**b)** Linjen är $2x - 3y - 9 = 0$. Vi löser ut $y$. Subtraherar $2x$ och adderar 9 i båda led:
+
+$$ 2x - 3y - 9 \\mathbin{\\boldsymbol{-}} \\boldsymbol{2x} \\mathbin{\\boldsymbol{+}} \\boldsymbol{9} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{2x} \\mathbin{\\boldsymbol{+}} \\boldsymbol{9} $$
+
+$$ -3y = -2x + 9 $$
+
+Dividerar båda led med $-3$:
+
+$$ \\frac{-3y}{\\boldsymbol{-3}} = \\frac{-2x + 9}{\\boldsymbol{-3}} $$
+
+$$ y = \\frac{2}{3}x - 3 $$
+
+Kontroll: $x = 3$ ger $y = \\dfrac{2}{3} \\cdot 3 - 3 = 2 - 3 = -1$. Punkten ligger på linjen.
+
+**Svar:** $k = \\dfrac{2}{3}$ och $m = -3$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $(t + 1)x + (t - 1)y - 5t - 1 = 0$ beskriver en rät linje för varje värde på konstanten $t$.<br>a) Visa att alla linjerna går genom en och samma punkt, och bestäm den punkten.<br>b) Undersök vilka av de räta linjerna genom punkten som kan beskrivas med ekvationen.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: '$x =$' },
+                { del: 'a', value: 2, unit: '', etikett: '$y =$' },
+                { del: 'b' },
+            ],
+            solution: `**Insikten:** två väl valda värden på $t$ ger en vertikal och en vågrät linje, och de skär varandra i en punkt som går att läsa av direkt. Sedan visar en insättning med bokstaven $t$ kvar att punkten ligger på varje linje, inte bara på de två.
+
+**a)** Med $t = 1$ försvinner $y$-termen:
+
+$$ 2x + 0 \\cdot y - 5 - 1 = 0 $$
+
+$$ 2x - 6 = 0 $$
+
+Adderar 6 i båda led:
+
+$$ 2x - 6 \\mathbin{\\boldsymbol{+}} \\boldsymbol{6} = 0 \\mathbin{\\boldsymbol{+}} \\boldsymbol{6} $$
+
+$$ 2x = 6 $$
+
+Dividerar båda led med 2:
+
+$$ \\frac{2x}{\\boldsymbol{2}} = \\frac{6}{\\boldsymbol{2}} $$
+
+$$ x = 3 $$
+
+Det är den vertikala linjen $x = 3$.
+
+Med $t = -1$ försvinner $x$-termen:
+
+$$ 0 \\cdot x - 2y + 5 - 1 = 0 $$
+
+$$ -2y + 4 = 0 $$
+
+Subtraherar 4 i båda led:
+
+$$ -2y + 4 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4} $$
+
+$$ -2y = -4 $$
+
+Dividerar båda led med $-2$:
+
+$$ \\frac{-2y}{\\boldsymbol{-2}} = \\frac{-4}{\\boldsymbol{-2}} $$
+
+$$ y = 2 $$
+
+Det är den vågräta linjen $y = 2$.
+
+Linjerna $x = 3$ och $y = 2$ har bara punkten $(3, 2)$ gemensam. Om alla linjer går genom samma punkt måste det alltså vara $(3, 2)$.
+
+Nu visar vi att $(3, 2)$ ligger på linjen för varje $t$. Insättning av $x = 3$ och $y = 2$ i vänstra ledet:
+
+$$ (t + 1) \\cdot 3 + (t - 1) \\cdot 2 - 5t - 1 = 3t + 3 + 2t - 2 - 5t - 1 = 0 $$
+
+Vänstra ledet blir 0 vad $t$ än är, så punkten ligger på alla linjerna.
+
+**Svar:** Alla linjerna går genom punkten $(3, 2)$.
+
+**b)** Den vertikala linjen genom punkten, $x = 3$, fås med $t = 1$ enligt a).
+
+För $t \\neq 1$ löser vi ut $y$. Subtraherar $(t + 1)x$ och adderar $5t + 1$ i båda led:
+
+$$ (t + 1)x + (t - 1)y - 5t - 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{(t + 1)x} \\mathbin{\\boldsymbol{+}} \\boldsymbol{(5t + 1)} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{(t + 1)x} \\mathbin{\\boldsymbol{+}} \\boldsymbol{(5t + 1)} $$
+
+$$ (t - 1)y = -(t + 1)x + 5t + 1 $$
+
+Dividerar båda led med $t - 1$, som inte är 0:
+
+$$ \\frac{(t - 1)y}{\\boldsymbol{t - 1}} = \\frac{-(t + 1)x + 5t + 1}{\\boldsymbol{t - 1}} $$
+
+$$ y = -\\frac{t + 1}{t - 1}x + \\frac{5t + 1}{t - 1} $$
+
+Linjen har alltså $k = -\\dfrac{t + 1}{t - 1}$. En sned eller vågrät linje genom $(3, 2)$ bestäms helt av sitt $k$-värde. Frågan är därför vilka $k$-värden som går att få. Vi söker $t$ så att lutningen blir ett givet tal $k$:
+
+$$ -\\frac{t + 1}{t - 1} = k $$
+
+Multiplicerar båda led med $t - 1$:
+
+$$ \\boldsymbol{(t - 1)} \\mathbin{\\boldsymbol{\\cdot}} \\left(-\\frac{t + 1}{t - 1}\\right) = \\boldsymbol{(t - 1)} \\mathbin{\\boldsymbol{\\cdot}} k $$
+
+$$ -t - 1 = kt - k $$
+
+Adderar $t$ och $k$ i båda led:
+
+$$ -t - 1 \\mathbin{\\boldsymbol{+}} \\boldsymbol{t} \\mathbin{\\boldsymbol{+}} \\boldsymbol{k} = kt - k \\mathbin{\\boldsymbol{+}} \\boldsymbol{t} \\mathbin{\\boldsymbol{+}} \\boldsymbol{k} $$
+
+$$ k - 1 = (k + 1)t $$
+
+Om $k \\neq -1$ kan båda led divideras med $k + 1$, och vi får
+
+$$ t = \\frac{k - 1}{k + 1} $$
+
+Det värdet är aldrig 1, eftersom $k - 1$ och $k + 1$ aldrig är lika. Varje $k$-värde utom $-1$ går alltså att få.
+
+Om $k = -1$ blir ekvationen $-2 = 0 \\cdot t$, alltså $-2 = 0$, som inte gäller för något $t$. Linjen genom $(3, 2)$ med $k = -1$ är $y = -x + 5$, i allmän form $x + y - 5 = 0$, och den kan aldrig fås.
+
+Kontroll: $t = 0$ ger $x - y - 1 = 0$, alltså $y = x - 1$ med $k = 1$, och formeln ger $t = \\dfrac{1 - 1}{1 + 1} = 0$. Det stämmer.
+
+**Svar:** Alla räta linjer genom $(3, 2)$ kan beskrivas med ekvationen, utom linjen $x + y - 5 = 0$ (alltså $y = -x + 5$).
+
+**Generell slutsats:** att en punkt ligger på varje linje i en sådan samling visas genom insättning med parametern kvar, aldrig genom att pröva några värden. Vertikala och vågräta linjer är ofta de enklaste att använda för att hitta punkten.`,
+        },
     ],
 
     'ma1c-4.7': [
@@ -112366,6 +114612,534 @@ Kontroll: C = (3, 8) ger $k_\\mathrm{BC} = \\dfrac{8 - 4}{3 - 5} = \\dfrac{4}{-2
 
 **Svar:** $a = 3$`,
         },
+        {
+            level: 1,
+            question: `Bestäm $k$-värdet för en linje som är vinkelrät mot<br>a)&nbsp;$y = -5x + 2$&emsp;&emsp;b)&nbsp;$y = \\dfrac{2}{5}x - 1$`,
+            answer: { value: 0.2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.2, unit: '', etikett: '$k =$' },
+                { del: 'b', value: -2.5, unit: '', etikett: '$k =$' },
+            ],
+            solution: `För vinkelräta linjer gäller $k_2 = -\\dfrac{1}{k_1}$: vänd bråket upp och ned och byt tecken.
+
+**a)** Linjen har $k_1 = -5$, och $-5 = \\dfrac{-5}{1}$. Vänt upp och ned blir det $\\dfrac{1}{-5}$, och med bytt tecken
+
+$$ k_2 = -\\frac{1}{-5} = \\frac{1}{5} $$
+
+Kontroll: $-5 \\cdot \\dfrac{1}{5} = -1$.
+
+**Svar:** $k = \\dfrac{1}{5} = 0{,}2$
+
+**b)** Linjen har $k_1 = \\dfrac{2}{5}$. Vänt upp och ned blir det $\\dfrac{5}{2}$, och med bytt tecken
+
+$$ k_2 = -\\frac{5}{2} $$
+
+Kontroll: $\\dfrac{2}{5} \\cdot \\left(-\\dfrac{5}{2}\\right) = -1$.
+
+**Svar:** $k = -\\dfrac{5}{2} = -2{,}5$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar linjerna $L_1$ och $L_2$. De markerade punkterna ligger på linjerna och har heltalskoordinater.
+
+<svg viewBox="-26 -22 288 270" width="365" height="342" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med två räta linjer, L1 i blått och L2 i rött, med två markerade gitterpunkter på varje linje."><line x1="0" y1="0" x2="0" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="240" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="240" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="240" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="240" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="240" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="240" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="240" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="240" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="248" y2="150" stroke="#0f1620" stroke-width="1.6"/><polygon points="256,150 246,145.5 246,154.5" fill="#0f1620"/><line x1="90" y1="240" x2="90" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="90,-16 85.5,-6 94.5,-6" fill="#0f1620"/><text x="254" y="168" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="99" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="30" y="167" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="60" y="167" font-size="13" text-anchor="middle" fill="#0f1620">−1</text><text x="120" y="167" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="150" y="167" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="180" y="167" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="210" y="167" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="84" y="214.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="84" y="184.5" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="84" y="94.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><line x1="0" y1="165" x2="240" y2="45" stroke="#2563c9" stroke-width="2.2"/><line x1="60" y1="0" x2="180" y2="240" stroke="#c8324a" stroke-width="2.2"/><circle cx="90" cy="120" r="3.6" fill="#0f1620"/><circle cx="150" cy="90" r="3.6" fill="#0f1620"/><circle cx="90" cy="60" r="3.6" fill="#0f1620"/><circle cx="120" cy="120" r="3.6" fill="#0f1620"/><text x="219" y="47.5" font-size="15" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">L</tspan><tspan font-size="11" dy="4">1</tspan></text><text x="182" y="216" font-size="15" text-anchor="start" fill="#c8324a"><tspan font-style="italic">L</tspan><tspan font-size="11" dy="4">2</tspan></text></svg>
+
+a) Bestäm $k$-värdet för $L_1$ och för $L_2$.<br>b) Avgör om linjerna är vinkelräta.`,
+            answer: { value: 0.5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.5, unit: '', etikett: '$k_1 =$' },
+                { del: 'a', value: -2, unit: '', etikett: '$k_2 =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi läser av en lutningstrappa mellan de två markerade punkterna på varje linje.
+
+$L_1$ går genom (0, 1) och (2, 2). Från den ena punkten till den andra går linjen 2 steg åt höger och 1 steg upp:
+
+$$ k_1 = \\frac{\\Delta y}{\\Delta x} = \\frac{1}{2} $$
+
+$L_2$ går genom (0, 3) och (1, 1). Från den ena punkten till den andra går linjen 1 steg åt höger och 2 steg ned, så $\\Delta y = -2$:
+
+$$ k_2 = \\frac{\\Delta y}{\\Delta x} = \\frac{-2}{1} = -2 $$
+
+**Svar:** $k_1 = \\dfrac{1}{2}$ och $k_2 = -2$
+
+**b)** Linjerna är vinkelräta om produkten av $k$-värdena är $-1$:
+
+$$ k_1 \\cdot k_2 = \\frac{1}{2} \\cdot (-2) = -1 $$
+
+**Svar:** Ja, linjerna är vinkelräta eftersom $k_1 \\cdot k_2 = -1$.`,
+        },
+        {
+            level: 1,
+            question: `Vilken linje är vinkelrät mot $y = -2x + 7$ och skär *y*-axeln i punkten (0, 3)?`,
+            choices: [
+                `$y = \\dfrac{1}{2}x + 3$`,
+                `$y = -\\dfrac{1}{2}x + 3$`,
+                `$y = 2x + 3$`,
+                `$y = \\dfrac{1}{2}x - 3$`,
+            ],
+            correct: 0,
+            solution: `Den givna linjen har $k_1 = -2$. En vinkelrät linje har
+
+$$ k_2 = -\\frac{1}{-2} = \\frac{1}{2} $$
+
+Kontroll: $-2 \\cdot \\dfrac{1}{2} = -1$.
+
+Linjen skär *y*-axeln i (0, 3), så $m = 3$. Insättning av $k = \\dfrac{1}{2}$ och $m = 3$ i $y = kx + m$ ger $y = \\dfrac{1}{2}x + 3$.
+
+$y = 2x + 3$ har fel tecken på $k$-värdet, och $y = -\\dfrac{1}{2}x + 3$ har vänt bråket men inte bytt tecken.
+
+**Svar:** $y = \\dfrac{1}{2}x + 3$`,
+        },
+        {
+            level: 1,
+            question: `Avgör om linjerna är vinkelräta.<br>a)&nbsp;$y = 0{,}25x + 3$ och $y = -0{,}25x - 1$&emsp;&emsp;b)&nbsp;$y = -0{,}4x + 2$ och $y = 2{,}5x - 1$`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Linjerna är vinkelräta om produkten av $k$-värdena är $-1$.
+
+**a)** Här är $k_1 = 0{,}25$ och $k_2 = -0{,}25$:
+
+$$ k_1 \\cdot k_2 = 0{,}25 \\cdot (-0{,}25) = -0{,}0625 $$
+
+Produkten är inte $-1$. Linjerna lutar lika mycket åt var sitt håll, men de är så flacka att vinkeln mellan dem blir liten, långt ifrån rät.
+
+**Svar:** Nej, linjerna är inte vinkelräta.
+
+**b)** Här är $k_1 = -0{,}4$ och $k_2 = 2{,}5$:
+
+$$ k_1 \\cdot k_2 = -0{,}4 \\cdot 2{,}5 = -1 $$
+
+Det syns också om decimaltalen skrivs som bråk: $-0{,}4 = -\\dfrac{2}{5}$ och $2{,}5 = \\dfrac{5}{2}$, alltså vänt upp och ned med bytt tecken.
+
+**Svar:** Ja, linjerna är vinkelräta.`,
+        },
+        {
+            level: 2,
+            question: `Linjen $L$ går genom punkterna $(-3, 0)$ och $(3, 4)$. Bestäm ekvationen för den linje som är vinkelrät mot $L$ och skär $L$ i punkten $(3, 4)$.`,
+            solution: `Först behövs $L$:s $k$-värde. Med formeln $k = \\dfrac{y_2 - y_1}{x_2 - x_1}$ och $(-3, 0)$ som punkt 1:
+
+$$ k_1 = \\frac{4 - 0}{3 - (-3)} = \\frac{4}{6} = \\frac{2}{3} $$
+
+Den sökta linjen är vinkelrät mot $L$. Vi vänder bråket och byter tecken:
+
+$$ k_2 = -\\frac{3}{2} $$
+
+Kontroll: $\\dfrac{2}{3} \\cdot \\left(-\\dfrac{3}{2}\\right) = -1$.
+
+Insättning i RLE ger $y = -\\dfrac{3}{2}x + m$. Linjen ska gå genom $(3, 4)$, så
+
+$$ 4 = -\\frac{3}{2} \\cdot 3 + m $$
+
+$$ 4 = -\\frac{9}{2} + m $$
+
+Adderar $\\dfrac{9}{2}$ till båda led:
+
+$$ 4 + \\frac{9}{2} = -\\frac{9}{2} + m + \\frac{9}{2} $$
+
+$$ \\frac{17}{2} = m $$
+
+Insättning av $k = -\\dfrac{3}{2}$ och $m = \\dfrac{17}{2}$ i RLE ger linjens ekvation.
+
+**Svar:** $y = -\\dfrac{3}{2}x + \\dfrac{17}{2}$, det vill säga $y = -1{,}5x + 8{,}5$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm talet $a$ så att linjerna $y = 2x + 1$ och $ax + 4y - 3 = 0$ blir vinkelräta.`,
+            answer: { value: 2, unit: '' },
+            solution: `Den andra linjens $k$-värde syns först när $y$ är utlöst. Subtraherar $ax$ och adderar 3 i båda led:
+
+$$ ax + 4y - 3 - ax + 3 = 0 - ax + 3 $$
+
+$$ 4y = -ax + 3 $$
+
+Dividerar båda led med 4:
+
+$$ \\frac{4y}{4} = \\frac{-ax}{4} + \\frac{3}{4} $$
+
+$$ y = -\\frac{a}{4}x + \\frac{3}{4} $$
+
+Alltså är $k_2 = -\\dfrac{a}{4}$. Den första linjen har $k_1 = 2$, och vinkelräta linjer har $k_1 \\cdot k_2 = -1$:
+
+$$ 2 \\cdot \\left(-\\frac{a}{4}\\right) = -1 $$
+
+$$ -\\frac{a}{2} = -1 $$
+
+Multiplicerar båda led med $-2$:
+
+$$ -\\frac{a}{2} \\cdot (-2) = -1 \\cdot (-2) $$
+
+$$ a = 2 $$
+
+Kontroll: $2x + 4y - 3 = 0$ ger $y = -0{,}5x + 0{,}75$, och $2 \\cdot (-0{,}5) = -1$.
+
+**Svar:** $a = 2$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar linjen $L$ med ekvationen $y = 2x - 4$ och punkten $P(-1, 4)$. Linjen $N$ är vinkelrät mot $L$ och går genom $P$.
+
+<svg viewBox="-26 -22 282 316" width="357" height="400" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med den blå linjen L, y = 2x − 4, och den röda punkten P(−1, 4)."><line x1="0" y1="0" x2="0" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="286" x2="234" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="260" x2="234" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="234" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="234" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="234" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="234" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="234" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="234" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="234" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="234" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="234" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="234" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="242" y2="156" stroke="#0f1620" stroke-width="1.6"/><polygon points="250,156 240,151.5 240,160.5" fill="#0f1620"/><line x1="78" y1="286" x2="78" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="78,-16 73.5,-6 82.5,-6" fill="#0f1620"/><text x="248" y="174" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="87" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="26" y="173" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="182" y="173" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="72" y="264.5" font-size="13" text-anchor="end" fill="#0f1620">−4</text><text x="72" y="212.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="72" y="108.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="72" y="56.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><line x1="65" y1="286" x2="208" y2="0" stroke="#2563c9" stroke-width="2.2"/><circle cx="52" cy="52" r="4" fill="#c8324a"/><text x="44" y="44" font-size="15" text-anchor="end" fill="#c8324a"><tspan font-style="italic">P</tspan></text><text x="205.6" y="23.6" font-size="15" text-anchor="start" fill="#2563c9"><tspan font-style="italic">L</tspan></text></svg>
+
+a) Bestäm ekvationen för $N$.<br>b) Bestäm koordinaterna för skärningspunkten mellan $L$ och $N$.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 2, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**a)** $L$ har $k_1 = 2$, så $N$ har
+
+$$ k_2 = -\\frac{1}{2} $$
+
+eftersom $2 \\cdot \\left(-\\dfrac{1}{2}\\right) = -1$. Insättning i RLE ger $y = -\\dfrac{1}{2}x + m$. Att $P(-1, 4)$ ligger på $N$ ger
+
+$$ 4 = -\\frac{1}{2} \\cdot (-1) + m $$
+
+$$ 4 = \\frac{1}{2} + m $$
+
+Subtraherar $\\dfrac{1}{2}$ från båda led:
+
+$$ 4 - \\frac{1}{2} = \\frac{1}{2} + m - \\frac{1}{2} $$
+
+$$ \\frac{7}{2} = m $$
+
+**Svar:** $y = -\\dfrac{1}{2}x + \\dfrac{7}{2}$
+
+**b)** I skärningspunkten har linjerna samma $y$-värde. Vi sätter uttrycken lika:
+
+$$ 2x - 4 = -\\frac{1}{2}x + \\frac{7}{2} $$
+
+Adderar $\\dfrac{1}{2}x$ till båda led:
+
+$$ 2x - 4 + \\frac{1}{2}x = -\\frac{1}{2}x + \\frac{7}{2} + \\frac{1}{2}x $$
+
+$$ \\frac{5}{2}x - 4 = \\frac{7}{2} $$
+
+Adderar 4 till båda led:
+
+$$ \\frac{5}{2}x - 4 + 4 = \\frac{7}{2} + 4 $$
+
+$$ \\frac{5}{2}x = \\frac{15}{2} $$
+
+Multiplicerar båda led med $\\dfrac{2}{5}$:
+
+$$ \\frac{5}{2}x \\cdot \\frac{2}{5} = \\frac{15}{2} \\cdot \\frac{2}{5} $$
+
+$$ x = 3 $$
+
+Insättning av $x = 3$ i $L$:s ekvation, $y = 2x - 4$, ger
+
+$$ y = 2 \\cdot 3 - 4 = 2 $$
+
+Kontroll i $N$:s ekvation: $-\\dfrac{1}{2} \\cdot 3 + \\dfrac{7}{2} = \\dfrac{4}{2} = 2$. Stämmer. I figuren ligger (3, 2) också på $L$.
+
+**Svar:** Skärningspunkten är (3, 2).`,
+        },
+        {
+            level: 2,
+            question: `Triangeln $PQR$ har hörnen $P(-2, 1)$, $Q(2, -1)$ och $R(3, 1)$.
+
+<svg viewBox="-26 -22 336 222" width="426" height="281" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med triangeln PQR, där P = (−2, 1), Q = (2, −1) och R = (3, 1)."><line x1="0" y1="0" x2="0" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="32" y1="0" x2="32" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="192" x2="288" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="160" x2="288" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="128" x2="288" y2="128" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="288" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="64" x2="288" y2="64" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="32" x2="288" y2="32" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="288" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="296" y2="96" stroke="#0f1620" stroke-width="1.6"/><polygon points="304,96 294,91.5 294,100.5" fill="#0f1620"/><line x1="128" y1="192" x2="128" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="128,-16 123.5,-6 132.5,-6" fill="#0f1620"/><text x="302" y="114" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="137" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="32" y="113" font-size="13" text-anchor="middle" fill="#0f1620">−3</text><text x="64" y="113" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="96" y="113" font-size="13" text-anchor="middle" fill="#0f1620">−1</text><text x="224" y="113" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="256" y="113" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="122" y="164.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="122" y="132.5" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="122" y="36.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><polygon points="64,64 192,128 224,64" fill="rgba(37,99,201,0.08)" stroke="#2563c9" stroke-width="2" stroke-linejoin="round"/><circle cx="64" cy="64" r="3.4" fill="#0f1620"/><text x="49.4" y="65.7" font-size="15" text-anchor="end" fill="#0f1620"><tspan font-style="italic">P</tspan></text><circle cx="192" cy="128" r="3.4" fill="#0f1620"/><text x="201" y="145" font-size="15" text-anchor="start" fill="#0f1620"><tspan font-style="italic">Q</tspan></text><circle cx="224" cy="64" r="3.4" fill="#0f1620"/><text x="238.2" y="64.3" font-size="15" text-anchor="start" fill="#0f1620"><tspan font-style="italic">R</tspan></text></svg>
+
+Visa att triangeln är rätvinklig, och ange vid vilket hörn den räta vinkeln ligger.`,
+            solution: `En vinkel i triangeln är rät om de två sidor som möts i hörnet är vinkelräta. Vi bestämmer alla tre sidornas $k$-värden med formeln $k = \\dfrac{y_2 - y_1}{x_2 - x_1}$:
+
+$$ k_\\mathrm{PQ} = \\frac{-1 - 1}{2 - (-2)} = \\frac{-2}{4} = -\\frac{1}{2} $$
+
+$$ k_\\mathrm{QR} = \\frac{1 - (-1)}{3 - 2} = \\frac{2}{1} = 2 $$
+
+$$ k_\\mathrm{PR} = \\frac{1 - 1}{3 - (-2)} = \\frac{0}{5} = 0 $$
+
+Sidorna PQ och QR möts i hörnet Q, och
+
+$$ k_\\mathrm{PQ} \\cdot k_\\mathrm{QR} = -\\frac{1}{2} \\cdot 2 = -1 $$
+
+Alltså är PQ och QR vinkelräta, och vinkeln vid Q är rät.
+
+De andra vinklarna kan inte vara räta. Sidan PR är vågrät ($k = 0$), och en sida som är vinkelrät mot den skulle vara lodrät. Ingen av sidorna PQ och QR är lodrät.
+
+**Svar:** Triangeln är rätvinklig, med den räta vinkeln vid Q.`,
+        },
+        {
+            level: 2,
+            question: `Linjen $L$ går genom punkterna $A(-1, 3)$ och $B(3, 1)$. Vilket $k$-värde har en linje som är vinkelrät mot $L$?`,
+            choices: [
+                `$2$`,
+                `$-2$`,
+                `$\\dfrac{1}{2}$`,
+                `$-\\dfrac{1}{2}$`,
+            ],
+            correct: 0,
+            solution: `Först bestämmer vi $L$:s $k$-värde med $A$ som punkt 1:
+
+$$ k_1 = \\frac{1 - 3}{3 - (-1)} = \\frac{-2}{4} = -\\frac{1}{2} $$
+
+En vinkelrät linje får vi genom att vända bråket och byta tecken:
+
+$$ k_2 = -\\frac{2}{-1} = 2 $$
+
+Kontroll: $-\\dfrac{1}{2} \\cdot 2 = -1$. Alternativet $-\\dfrac{1}{2}$ är $L$:s eget $k$-värde, och en linje med det är parallell med $L$.
+
+**Svar:** $k = 2$`,
+        },
+        {
+            level: 3,
+            question: `Visa att linjerna $ax + by + c = 0$ och $bx - ay + d = 0$ är vinkelräta för alla tal $a$, $b$, $c$ och $d$ där $a \\neq 0$ och $b \\neq 0$.`,
+            solution: `Vi löser ut $y$ ur båda ekvationerna, så att $k$-värdena syns.
+
+**Den första linjen.** Subtraherar $ax$ och $c$ i båda led:
+
+$$ by = -ax - c $$
+
+Dividerar båda led med $b$, vilket går eftersom $b \\neq 0$:
+
+$$ y = -\\frac{a}{b}x - \\frac{c}{b} $$
+
+Alltså är $k_1 = -\\dfrac{a}{b}$.
+
+**Den andra linjen.** Subtraherar $bx$ och $d$ i båda led:
+
+$$ -ay = -bx - d $$
+
+Dividerar båda led med $-a$, vilket går eftersom $a \\neq 0$:
+
+$$ y = \\frac{b}{a}x + \\frac{d}{a} $$
+
+Alltså är $k_2 = \\dfrac{b}{a}$.
+
+**Produkten av $k$-värdena:**
+
+$$ k_1 \\cdot k_2 = -\\frac{a}{b} \\cdot \\frac{b}{a} = -\\frac{a \\cdot b}{b \\cdot a} = -1 $$
+
+Produkten är $-1$ vad talen $a$, $b$, $c$ och $d$ än är, så linjerna är alltid vinkelräta. Talen $c$ och $d$ påverkar bara var linjerna skär *y*-axeln, inte deras lutning.
+
+Villkoren behövs för att vi dividerar med $a$ och $b$. Är till exempel $a = 0$ blir den första linjen vågrät och den andra lodrät. De är då fortfarande vinkelräta, men regeln $k_1 \\cdot k_2 = -1$ går inte att använda.
+
+Exempel: $3x + 2y - 7 = 0$ och $2x - 3y + 1 = 0$ har $k_1 = -\\dfrac{3}{2}$ och $k_2 = \\dfrac{2}{3}$, och $-\\dfrac{3}{2} \\cdot \\dfrac{2}{3} = -1$.`,
+        },
+        {
+            level: 3,
+            question: `Sträckan $AB$, med $A(1, 1)$ och $B(5, 2)$, är en sida i kvadraten $ABCD$. Hörnen är namngivna i ordning runt kvadraten.
+
+<svg viewBox="-26 -22 260 330" width="330" height="419" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med sträckan AB, där A = (1, 1) och B = (5, 2)."><line x1="0" y1="0" x2="0" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="286" x2="208" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="260" x2="208" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="208" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="208" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="208" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="208" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="208" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="208" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="208" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="208" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="208" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="208" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="216" y2="182" stroke="#0f1620" stroke-width="1.6"/><polygon points="224,182 214,177.5 214,186.5" fill="#0f1620"/><line x1="26" y1="286" x2="26" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="26,-16 21.5,-6 30.5,-6" fill="#0f1620"/><text x="222" y="200" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="35" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="0" y="199" font-size="13" text-anchor="middle" fill="#0f1620">−1</text><text x="52" y="199" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="78" y="199" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="104" y="199" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="130" y="199" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="156" y="199" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="182" y="199" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="20" y="264.5" font-size="13" text-anchor="end" fill="#0f1620">−3</text><text x="20" y="238.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="20" y="134.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="20" y="108.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="20" y="82.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="20" y="56.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="20" y="30.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><line x1="52" y1="156" x2="156" y2="130" stroke="#2563c9" stroke-width="2.2"/><circle cx="52" cy="156" r="3.6" fill="#0f1620"/><circle cx="156" cy="130" r="3.6" fill="#0f1620"/><text x="48" y="147" font-size="15" text-anchor="end" fill="#0f1620"><tspan font-style="italic">A</tspan></text><text x="165" y="123" font-size="15" text-anchor="start" fill="#0f1620"><tspan font-style="italic">B</tspan></text></svg>
+
+Bestäm alla möjliga koordinater för hörnen $C$ och $D$.`,
+            solution: `**Sidan $BC$ är vinkelrät mot $AB$ och lika lång som $AB$.** Det är de två villkoren vi använder.
+
+$$ k_\\mathrm{AB} = \\frac{2 - 1}{5 - 1} = \\frac{1}{4} $$
+
+Den vinkelräta sidan $BC$ har då $k_\\mathrm{BC} = -4$, eftersom $\\dfrac{1}{4} \\cdot (-4) = -1$.
+
+Låt $t$ vara det antal steg som $C$ ligger från $B$ i $x$-led. Eftersom $k_\\mathrm{BC} = \\dfrac{\\Delta y}{\\Delta x} = -4$ ligger $C$ då $-4t$ steg från $B$ i $y$-led, så
+
+$$ C = (5 + t,\\ 2 - 4t) $$
+
+**Längderna** med Pythagoras sats. Sidan $AB$ går 4 steg i $x$-led och 1 steg i $y$-led:
+
+$$ |AB|^2 = 4^2 + 1^2 = 17 $$
+
+$$ |BC|^2 = t^2 + (-4t)^2 = t^2 + 16t^2 = 17t^2 $$
+
+Sidorna är lika långa:
+
+$$ 17t^2 = 17 $$
+
+Dividerar båda led med 17:
+
+$$ \\frac{17t^2}{17} = \\frac{17}{17} $$
+
+$$ t^2 = 1 $$
+
+$$ t = \\pm\\sqrt{1} $$
+
+$$ t = \\pm 1 $$
+
+Ekvationen har precis två lösningar, och de svarar mot att kvadraten kan ligga på var sin sida om $AB$. Fler lägen finns alltså inte.
+
+**Hörnet $D$.** Sidan $AD$ är parallell med $BC$ och lika lång, så man kommer från $A$ till $D$ med samma steg som från $B$ till $C$: $D = (1 + t,\\ 1 - 4t)$.
+
+- $t = -1$ ger $C = (5 - 1,\\ 2 + 4) = (4, 6)$ och $D = (1 - 1,\\ 1 + 4) = (0, 5)$.
+- $t = 1$ ger $C = (5 + 1,\\ 2 - 4) = (6, -2)$ och $D = (1 + 1,\\ 1 - 4) = (2, -3)$.
+
+Kontroll av det första fallet: $k_\\mathrm{CD} = \\dfrac{5 - 6}{0 - 4} = \\dfrac{1}{4}$, så $CD$ är parallell med $AB$, och $k_\\mathrm{AD} = \\dfrac{5 - 1}{0 - 1} = -4$, så $AD$ är vinkelrät mot $AB$.
+
+Det syns också med lutningstrappan: $AB$ går 4 steg åt höger och 1 steg upp. Vrids trappan ett kvarts varv moturs blir den 1 steg åt vänster och 4 steg upp, och vrids den medurs blir den 1 steg åt höger och 4 steg ned. Det är just de två stegen från $B$ till $C$.
+
+**Svar:** $C = (4, 6)$ och $D = (0, 5)$, eller $C = (6, -2)$ och $D = (2, -3)$`,
+        },
+        {
+            level: 3,
+            question: `Linjen $L_1$ har $k$-värdet $k_1$, där $k_1 \\neq 0$. Linjen $L_2$ är vinkelrät mot $L_1$, och linjen $L_3$ är vinkelrät mot $L_2$. Visa att $L_1$ och $L_3$ är parallella.`,
+            solution: `Två linjer är parallella om de har samma $k$-värde. Vi uttrycker därför $L_3$:s $k$-värde i $k_1$.
+
+$L_2$ är vinkelrät mot $L_1$. Eftersom $k_1 \\neq 0$ ger regeln $k_1 \\cdot k_2 = -1$
+
+$$ k_2 = -\\frac{1}{k_1} $$
+
+Talet $k_2$ är inte 0, eftersom $-1$ dividerat med ett tal aldrig blir 0. Regeln går alltså att använda en gång till. $L_3$ är vinkelrät mot $L_2$, så
+
+$$ k_3 = -\\frac{1}{k_2} $$
+
+Insättning av $k_2 = -\\dfrac{1}{k_1}$ ger
+
+$$ k_3 = -\\frac{1}{-\\frac{1}{k_1}} = \\frac{1}{\\frac{1}{k_1}} = k_1 $$
+
+eftersom två minustecken tar ut varandra och ett bråk som vänds två gånger blir det ursprungliga talet.
+
+$L_3$ har alltså samma $k$-värde som $L_1$, så linjerna är parallella (eller sammanfaller, om de också har samma $m$-värde).
+
+Med lutningstrappan: att gå till en vinkelrät linje är att vrida trappan ett kvarts varv. Två kvarts varv är ett halvt varv, och en linje som vrids ett halvt varv får tillbaka samma lutning.
+
+Exempel: $k_1 = 3$ ger $k_2 = -\\dfrac{1}{3}$ och $k_3 = -\\dfrac{1}{-\\frac{1}{3}} = 3$.
+
+**Svar:** $k_3 = k_1$, så $L_1$ och $L_3$ är parallella.`,
+        },
+        {
+            level: 3,
+            question: `En cirkel har medelpunkten $M(1, 2)$ och radien 5. Punkterna $P(4, 6)$ och $Q(4, -2)$ ligger på cirkeln. Tangenten till cirkeln i en punkt är den räta linje som nuddar cirkeln just där, och den är alltid vinkelrät mot radien till punkten.
+
+<svg viewBox="-26 -22 334 294" width="423" height="372" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en cirkel med medelpunkten M(1, 2) och radien 5. Punkterna P(4, 6) och Q(4, −2) ligger på cirkeln."><line x1="0" y1="0" x2="0" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="0" x2="242" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="286" y1="0" x2="286" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="264" x2="286" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="242" x2="286" y2="242" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="220" x2="286" y2="220" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="198" x2="286" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="286" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="154" x2="286" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="286" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="286" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="286" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="286" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="286" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="286" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="286" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="294" y2="176" stroke="#0f1620" stroke-width="1.6"/><polygon points="302,176 292,171.5 292,180.5" fill="#0f1620"/><line x1="110" y1="264" x2="110" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="110,-16 105.5,-6 114.5,-6" fill="#0f1620"/><text x="300" y="194" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="119" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="66" y="193" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="154" y="193" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="198" y="193" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="104" y="224.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="104" y="136.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="104" y="92.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="104" y="48.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><circle cx="132" cy="132" r="110" fill="rgba(37,99,201,0.05)" stroke="#2563c9" stroke-width="2.2"/><line x1="132" y1="132" x2="198" y2="44" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="132" y1="132" x2="198" y2="220" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="132" cy="132" r="3.6" fill="#0f1620"/><circle cx="198" cy="44" r="4" fill="#c8324a"/><circle cx="198" cy="220" r="4" fill="#c8324a"/><text x="126" y="148" font-size="15" text-anchor="end" fill="#0f1620"><tspan font-style="italic">M</tspan></text><text x="207" y="37" font-size="15" text-anchor="start" fill="#c8324a"><tspan font-style="italic">P</tspan></text><text x="207" y="237" font-size="15" text-anchor="start" fill="#c8324a"><tspan font-style="italic">Q</tspan></text></svg>
+
+Tangenterna i $P$ och i $Q$ skär varandra i punkten $S$. Bestäm koordinaterna för $S$.`,
+            answer: { value: 9.33, unit: '', tol: 0.01 },
+            delsvar: [
+                { value: 9.33, unit: '', tol: 0.01, etikett: '$x =$' },
+                { value: 2, unit: '', etikett: '$y =$' },
+            ],
+            solution: `$S$ är skärningspunkten mellan två linjer som vi inte känner ännu. Vi bestämmer därför först tangentens ekvation i $P$ och i $Q$, och sätter sedan uttrycken lika.
+
+**Tangenten i $P$.** Radien $MP$ har $k$-värdet
+
+$$ k_\\mathrm{MP} = \\frac{6 - 2}{4 - 1} = \\frac{4}{3} $$
+
+Tangenten är vinkelrät mot radien, så den har
+
+$$ k = -\\frac{3}{4} $$
+
+Insättning i RLE ger $y = -\\dfrac{3}{4}x + m$. Tangenten går genom $P(4, 6)$:
+
+$$ 6 = -\\frac{3}{4} \\cdot 4 + m $$
+
+$$ 6 = -3 + m $$
+
+Adderar 3 till båda led:
+
+$$ 6 + 3 = -3 + m + 3 $$
+
+$$ 9 = m $$
+
+Tangenten i $P$ är alltså $y = -\\dfrac{3}{4}x + 9$ (1).
+
+**Tangenten i $Q$.** Radien $MQ$ har
+
+$$ k_\\mathrm{MQ} = \\frac{-2 - 2}{4 - 1} = -\\frac{4}{3} $$
+
+så tangenten i $Q$ har $k = \\dfrac{3}{4}$. Den går genom $Q(4, -2)$:
+
+$$ -2 = \\frac{3}{4} \\cdot 4 + m $$
+
+$$ -2 = 3 + m $$
+
+Subtraherar 3 från båda led:
+
+$$ -2 - 3 = 3 + m - 3 $$
+
+$$ -5 = m $$
+
+Tangenten i $Q$ är alltså $y = \\dfrac{3}{4}x - 5$ (2).
+
+**Skärningspunkten $S$.** I $S$ har (1) och (2) samma $y$-värde:
+
+$$ -\\frac{3}{4}x + 9 = \\frac{3}{4}x - 5 $$
+
+Adderar $\\dfrac{3}{4}x$ till båda led:
+
+$$ 9 = \\frac{3}{2}x - 5 $$
+
+Adderar 5 till båda led:
+
+$$ 14 = \\frac{3}{2}x $$
+
+Multiplicerar båda led med $\\dfrac{2}{3}$:
+
+$$ 14 \\cdot \\frac{2}{3} = \\frac{3}{2}x \\cdot \\frac{2}{3} $$
+
+$$ \\frac{28}{3} = x $$
+
+Insättning av $x = \\dfrac{28}{3}$ i (2), $y = \\dfrac{3}{4}x - 5$, ger
+
+$$ y = \\frac{3}{4} \\cdot \\frac{28}{3} - 5 = 7 - 5 = 2 $$
+
+Rimlighet: $P$ och $Q$ ligger lika långt ovanför och under den vågräta linjen $y = 2$ genom $M$, så figuren är symmetrisk kring den linjen. Då måste $S$ ligga på $y = 2$, och det gör den. $S$ ligger dessutom till höger om cirkeln, där tangenterna i figuren skulle mötas.
+
+**Svar:** $S = \\left(\\dfrac{28}{3}, 2\\right)$, alltså $x \\approx 9{,}33$ och $y = 2$`,
+        },
+        {
+            level: 3,
+            question: `Triangeln $ABC$ har hörnen $A(-2, -1)$, $B(6, 3)$ och $C(1, 6)$. Bestäm det kortaste avståndet från hörnet $C$ till linjen genom $A$ och $B$. Svara exakt.
+
+<svg viewBox="-26 -22 328 282" width="415" height="357" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med triangeln ABC, där A = (−2, −1), B = (6, 3) och C = (1, 6)."><line x1="0" y1="0" x2="0" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="28" y1="0" x2="28" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="56" y1="0" x2="56" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="84" y1="0" x2="84" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="112" y1="0" x2="112" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="140" y1="0" x2="140" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="0" x2="168" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="196" y1="0" x2="196" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="224" y1="0" x2="224" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="252" y1="0" x2="252" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="280" y1="0" x2="280" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="252" x2="280" y2="252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="224" x2="280" y2="224" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="196" x2="280" y2="196" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="280" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="140" x2="280" y2="140" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="112" x2="280" y2="112" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="84" x2="280" y2="84" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="56" x2="280" y2="56" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="28" x2="280" y2="28" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="280" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="196" x2="288" y2="196" stroke="#0f1620" stroke-width="1.6"/><polygon points="296,196 286,191.5 286,200.5" fill="#0f1620"/><line x1="84" y1="252" x2="84" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="84,-16 79.5,-6 88.5,-6" fill="#0f1620"/><text x="294" y="214" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="93" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="112" y="213" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="140" y="213" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="168" y="213" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="196" y="213" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="224" y="213" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="252" y="213" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="78" y="228.5" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="78" y="172.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="78" y="144.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="78" y="60.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="78" y="32.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><polygon points="28,224 252,112 112,28" fill="rgba(37,99,201,0.08)" stroke="#2563c9" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="224" r="3.4" fill="#0f1620"/><text x="17.4" y="239.6" font-size="15" text-anchor="end" fill="#0f1620">A</text><circle cx="252" cy="112" r="3.4" fill="#0f1620"/><text x="267" y="115.8" font-size="15" text-anchor="start" fill="#0f1620">B</text><circle cx="112" cy="28" r="3.4" fill="#0f1620"/><text x="109.1" y="18.3" font-size="15" text-anchor="middle" fill="#0f1620">C</text></svg>`,
+            answer: { value: 4.92, unit: '', tol: 0.002 },
+            solution: `Det kortaste avståndet från en punkt till en linje mäts vinkelrätt mot linjen. Vi drar därför en linje genom $C$ som är vinkelrät mot $AB$, bestämmer punkten $F$ där den träffar $AB$ och mäter sedan sträckan $CF$ med Pythagoras sats. $CF$ är triangelns höjd mot sidan $AB$.
+
+**Linjen genom $A$ och $B$.**
+
+$$ k_\\mathrm{AB} = \\frac{3 - (-1)}{6 - (-2)} = \\frac{4}{8} = \\frac{1}{2} $$
+
+Att $A(-2, -1)$ ligger på $y = \\dfrac{1}{2}x + m$ ger $-1 = -1 + m$, alltså $m = 0$. Linjen $AB$ är $y = \\dfrac{1}{2}x$ (1).
+
+**Höjdens linje.** Den är vinkelrät mot $AB$ och har därför $k = -2$. Att $C(1, 6)$ ligger på den ger $6 = -2 + m$, alltså $m = 8$. Höjdens linje är $y = -2x + 8$ (2).
+
+**Höjdens fotpunkt $F$** är skärningspunkten mellan (1) och (2):
+
+$$ \\frac{1}{2}x = -2x + 8 $$
+
+Adderar $2x$ till båda led:
+
+$$ \\frac{5}{2}x = 8 $$
+
+Multiplicerar båda led med $\\dfrac{2}{5}$:
+
+$$ x = \\frac{16}{5} = 3{,}2 $$
+
+Insättning i (1), $y = \\dfrac{1}{2}x$, ger $y = 1{,}6$. Alltså är $F = (3{,}2;\\ 1{,}6)$.
+
+**Avståndet $CF$** med Pythagoras sats. Från $C(1, 6)$ till $F(3{,}2;\\ 1{,}6)$ är det $2{,}2$ steg i $x$-led och $-4{,}4$ steg i $y$-led:
+
+$$ |CF| = \\sqrt{2{,}2^2 + (-4{,}4)^2} = \\sqrt{4{,}84 + 19{,}36} = \\sqrt{24{,}2} $$
+
+Exakt form: $24{,}2 = \\dfrac{121}{5}$ och $121 = 11^2$, så
+
+$$ \\sqrt{24{,}2} = \\sqrt{\\frac{121}{5}} = \\frac{11}{\\sqrt{5}} \\approx 4{,}92 $$
+
+Kontroll med triangelns area, beräknad på två sätt. Rektangeln med hörnen $(-2, -1)$ och $(6, 6)$ har arean $8 \\cdot 7 = 56$. Runt triangeln ligger tre rätvinkliga trianglar med areorna $\\dfrac{8 \\cdot 4}{2} = 16$, $\\dfrac{5 \\cdot 3}{2} = 7{,}5$ och $\\dfrac{3 \\cdot 7}{2} = 10{,}5$, så triangeln har arean $56 - 16 - 7{,}5 - 10{,}5 = 22$. Med $AB$ som bas, $|AB| = \\sqrt{8^2 + 4^2} = \\sqrt{80}$, och $CF$ som höjd blir arean
+
+$$ \\frac{\\sqrt{80} \\cdot \\sqrt{24{,}2}}{2} = \\frac{\\sqrt{1936}}{2} = \\frac{44}{2} = 22 $$
+
+Samma area, så avståndet stämmer.
+
+**Svar:** Avståndet är $\\sqrt{24{,}2} = \\dfrac{11}{\\sqrt{5}}$ längdenheter, ungefär 4,92.`,
+        },
+        {
+            level: 3,
+            question: `Elin påstår: ”Om två linjer är vinkelräta mot varandra, så lutar alltid den ena linjen brantare än 45° och den andra flackare än 45°.”<br>Undersök om Elin har rätt. Tänk på alla slags linjer.`,
+            solution: `En linje som lutar 45° går lika många steg upp (eller ned) som åt höger. Den har $k = 1$ eller $k = -1$. En brantare linje har ett $k$-värde vars belopp är större än 1, till exempel $k = 3$ eller $k = -2$, och en flackare linje har ett $k$-värde mellan $-1$ och 1.
+
+**Två lutande linjer.** För vinkelräta linjer gäller
+
+$$ k_2 = -\\frac{1}{k_1} $$
+
+Bortsett från tecknet är alltså $k_2$ ett dividerat med $k_1$. Är $k_1$:s belopp större än 1 blir $k_2$:s belopp mindre än 1, och tvärtom. Till exempel ger $k_1 = 4$ att $k_2 = -\\dfrac{1}{4}$, och $k_1 = -\\dfrac{2}{3}$ ger $k_2 = \\dfrac{3}{2}$. Den ena linjen är då brantare än 45° och den andra flackare, precis som Elin säger.
+
+**Undantaget.** Är $k_1 = 1$ blir $k_2 = -1$, och är $k_1 = -1$ blir $k_2 = 1$. Båda linjerna lutar då exakt 45°. Till exempel är $y = x$ och $y = -x$ vinkelräta, eftersom $1 \\cdot (-1) = -1$, men ingen av dem är brantare än den andra.
+
+**Vågrät och lodrät linje.** De är vinkelräta, och här stämmer påståendet: den lodräta är brantare än 45° och den vågräta flackare.
+
+**Svar:** Elin har nästan rätt. Påståendet stämmer för alla par av vinkelräta linjer utom när linjerna har $k$-värdena 1 och $-1$. Då lutar båda exakt 45°.`,
+        },
     ],
     'ma1c-4.8': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
@@ -112389,7 +115163,7 @@ $$ f(6) = 3 \\cdot 6 + 4 = 18 + 4 = 22 $$
                 `Koefficienten`,
             ],
             correct: 0,
-            solution: `$x$ väljs fritt och kallas den **oberoende variabeln**. Värdet på $y$ beror på $x$ — $y$ är den beroende variabeln, och det värde funktionen ger kallas funktionsvärde.
+            solution: `$x$ väljs fritt och kallas den **oberoende variabeln**. Värdet på $y$ beror på $x$, så $y$ är den beroende variabeln, och det värde funktionen ger kallas funktionsvärde.
 
 **Svar:** Den oberoende variabeln`,
         },
@@ -112438,7 +115212,7 @@ $$ f(5) - f(3) = 21 - 13 = 8 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `$f$ är en linjär funktion där $f(2) = 7$ och $f(5) = -2$.<br>a) Bestäm $f(x)$.<br>b) Lös ekvationen $f(x) = x$ och förklara vad lösningen betyder för grafen.`,
             answer: { value: 3.25, unit: '' },
             delsvar: [
@@ -112758,7 +115532,7 @@ Rimligt? Under den första kvarten sjunker temperaturen från $T(0) = 90$ till c
 **Generell slutsats:** funktionsbeteckningen gör det möjligt att skriva ett påstående exakt och sedan pröva det mot en modell. Samma påstående kan vara sant i en modell och falskt i en annan.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Låt $f(x) = 4x - 3$ och $g(x) = 5 - x$.<br>a) Bestäm $f(g(2))$.<br>b) Bestäm $g(f(2))$.<br>c) För vilket värde på $x$ är $f(g(x)) = 9$?`,
             answer: { value: 2, unit: '' },
             delsvar: [
@@ -112800,6 +115574,369 @@ $$ x = 2 $$
 
 **Svar:** $x = 2$`,
         },
+        {
+            level: 1,
+            question: `Låt $f(x) = 7 - 3x$. Beräkna<br>a)&nbsp;$f(2)$&emsp;&emsp;b)&nbsp;$f(-1)$&emsp;&emsp;c)&nbsp;$f(0)$`,
+            answer: { value: 7, unit: '' },
+            delsvar: [
+                { del: 'a', value: 1, unit: '' },
+                { del: 'b', value: 10, unit: '' },
+                { del: 'c', value: 7, unit: '' },
+            ],
+            solution: `Vi ersätter $x$ med talet inom parentesen i $f(x) = 7 - 3x$.
+
+**a)**
+
+$$ f(2) = 7 - 3 \\cdot 2 = 7 - 6 = 1 $$
+
+**Svar:** $f(2) = 1$
+
+**b)** Minus gånger minus ger plus:
+
+$$ f(-1) = 7 - 3 \\cdot (-1) = 7 + 3 = 10 $$
+
+**Svar:** $f(-1) = 10$
+
+**c)**
+
+$$ f(0) = 7 - 3 \\cdot 0 = 7 - 0 = 7 $$
+
+Funktionsvärdet för $x = 0$ är konstanttermen, alltså där grafen skär *y*-axeln.
+
+**Svar:** $f(0) = 7$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar grafen till funktionen $f$.
+
+<svg viewBox="-26 -20 256 326" width="347" height="442" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en blå kurva som går nedåt, vänder i en lägsta punkt och sedan går uppåt igen."><line x1="0" y1="0" x2="0" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="286" x2="208" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="260" x2="208" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="208" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="208" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="208" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="208" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="208" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="208" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="208" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="208" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="208" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="208" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="216" y2="182" stroke="#0f1620" stroke-width="1.6"/><polygon points="224,182 214,177.5 214,186.5" fill="#0f1620"/><line x1="26" y1="286" x2="26" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="26,-16 21.5,-6 30.5,-6" fill="#0f1620"/><text x="222" y="200" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="35" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><path d="M21.8,0.4L22.2,2.6L22.5,4.7L22.9,6.9L23.2,9.1L23.6,11.2L23.9,13.4L24.3,15.5L24.6,17.6L25,19.7L25.3,21.8L25.7,23.9L26,26L26.3,28.1L26.7,30.1L27,32.2L27.4,34.2L27.7,36.3L28.1,38.3L28.4,40.3L28.8,42.3L29.1,44.3L29.5,46.3L29.8,48.3L30.2,50.3L30.5,52.3L30.9,54.2L31.2,56.2L31.5,58.1L31.9,60L32.2,61.9L32.6,63.9L32.9,65.8L33.3,67.6L33.6,69.5L34,71.4L34.3,73.3L34.7,75.1L35,77L35.4,78.8L35.7,80.6L36.1,82.4L36.4,84.2L36.7,86L37.1,87.8L37.4,89.6L37.8,91.4L38.1,93.1L38.5,94.9L38.8,96.6L39.2,98.4L39.5,100.1L39.9,101.8L40.2,103.5L40.6,105.2L40.9,106.9L41.3,108.6L41.6,110.2L41.9,111.9L42.3,113.5L42.6,115.2L43,116.8L43.3,118.4L43.7,120.1L44,121.7L44.4,123.3L44.7,124.8L45.1,126.4L45.4,128L45.8,129.5L46.1,131.1L46.5,132.6L46.8,134.2L47.1,135.7L47.5,137.2L47.8,138.7L48.2,140.2L48.5,141.7L48.9,143.1L49.2,144.6L49.6,146.1L49.9,147.5L50.3,149L50.6,150.4L51,151.8L51.3,153.2L51.7,154.6L52,156L52.3,157.4L52.7,158.8L53,160.1L53.4,161.5L53.7,162.8L54.1,164.2L54.4,165.5L54.8,166.8L55.1,168.1L55.5,169.4L55.8,170.7L56.2,172L56.5,173.2L56.9,174.5L57.2,175.8L57.5,177L57.9,178.2L58.2,179.5L58.6,180.7L58.9,181.9L59.3,183.1L59.6,184.3L60,185.4L60.3,186.6L60.7,187.8L61,188.9L61.4,190.1L61.7,191.2L62.1,192.3L62.4,193.4L62.7,194.5L63.1,195.6L63.4,196.7L63.8,197.8L64.1,198.9L64.5,199.9L64.8,201L65.2,202L65.5,203L65.9,204.1L66.2,205.1L66.6,206.1L66.9,207.1L67.3,208.1L67.6,209L67.9,210L68.3,211L68.6,211.9L69,212.8L69.3,213.8L69.7,214.7L70,215.6L70.4,216.5L70.7,217.4L71.1,218.3L71.4,219.2L71.8,220L72.1,220.9L72.5,221.7L72.8,222.6L73.1,223.4L73.5,224.2L73.8,225L74.2,225.8L74.5,226.6L74.9,227.4L75.2,228.2L75.6,228.9L75.9,229.7L76.3,230.4L76.6,231.2L77,231.9L77.3,232.6L77.7,233.3L78,234L78.3,234.7L78.7,235.4L79,236L79.4,236.7L79.7,237.4L80.1,238L80.4,238.6L80.8,239.3L81.1,239.9L81.5,240.5L81.8,241.1L82.2,241.7L82.5,242.2L82.9,242.8L83.2,243.4L83.5,243.9L83.9,244.5L84.2,245L84.6,245.5L84.9,246L85.3,246.5L85.6,247L86,247.5L86.3,248L86.7,248.4L87,248.9L87.4,249.4L87.7,249.8L88.1,250.2L88.4,250.6L88.7,251.1L89.1,251.5L89.4,251.8L89.8,252.2L90.1,252.6L90.5,253L90.8,253.3L91.2,253.7L91.5,254L91.9,254.3L92.2,254.7L92.6,255L92.9,255.3L93.3,255.6L93.6,255.8L93.9,256.1L94.3,256.4L94.6,256.6L95,256.9L95.3,257.1L95.7,257.3L96,257.6L96.4,257.8L96.7,258L97.1,258.2L97.4,258.3L97.8,258.5L98.1,258.7L98.5,258.8L98.8,259L99.1,259.1L99.5,259.2L99.8,259.3L100.2,259.4L100.5,259.5L100.9,259.6L101.2,259.7L101.6,259.8L101.9,259.8L102.3,259.9L102.6,259.9L103,260L103.3,260L103.7,260L104,260L104.3,260L104.7,260L105,260L105.4,259.9L105.7,259.9L106.1,259.8L106.4,259.8L106.8,259.7L107.1,259.6L107.5,259.5L107.8,259.4L108.2,259.3L108.5,259.2L108.9,259.1L109.2,259L109.5,258.8L109.9,258.7L110.2,258.5L110.6,258.3L110.9,258.2L111.3,258L111.6,257.8L112,257.6L112.3,257.3L112.7,257.1L113,256.9L113.4,256.6L113.7,256.4L114.1,256.1L114.4,255.8L114.7,255.6L115.1,255.3L115.4,255L115.8,254.7L116.1,254.3L116.5,254L116.8,253.7L117.2,253.3L117.5,253L117.9,252.6L118.2,252.2L118.6,251.8L118.9,251.5L119.3,251.1L119.6,250.6L119.9,250.2L120.3,249.8L120.6,249.4L121,248.9L121.3,248.4L121.7,248L122,247.5L122.4,247L122.7,246.5L123.1,246L123.4,245.5L123.8,245L124.1,244.5L124.5,243.9L124.8,243.4L125.1,242.8L125.5,242.2L125.8,241.7L126.2,241.1L126.5,240.5L126.9,239.9L127.2,239.3L127.6,238.6L127.9,238L128.3,237.4L128.6,236.7L129,236L129.3,235.4L129.7,234.7L130,234L130.3,233.3L130.7,232.6L131,231.9L131.4,231.2L131.7,230.4L132.1,229.7L132.4,228.9L132.8,228.2L133.1,227.4L133.5,226.6L133.8,225.8L134.2,225L134.5,224.2L134.9,223.4L135.2,222.6L135.5,221.7L135.9,220.9L136.2,220L136.6,219.2L136.9,218.3L137.3,217.4L137.6,216.5L138,215.6L138.3,214.7L138.7,213.8L139,212.8L139.4,211.9L139.7,211L140.1,210L140.4,209L140.7,208.1L141.1,207.1L141.4,206.1L141.8,205.1L142.1,204.1L142.5,203L142.8,202L143.2,201L143.5,199.9L143.9,198.9L144.2,197.8L144.6,196.7L144.9,195.6L145.3,194.5L145.6,193.4L145.9,192.3L146.3,191.2L146.6,190.1L147,188.9L147.3,187.8L147.7,186.6L148,185.4L148.4,184.3L148.7,183.1L149.1,181.9L149.4,180.7L149.8,179.5L150.1,178.2L150.5,177L150.8,175.8L151.1,174.5L151.5,173.2L151.8,172L152.2,170.7L152.5,169.4L152.9,168.1L153.2,166.8L153.6,165.5L153.9,164.2L154.3,162.8L154.6,161.5L155,160.1L155.3,158.8L155.7,157.4L156,156L156.3,154.6L156.7,153.2L157,151.8L157.4,150.4L157.7,149L158.1,147.5L158.4,146.1L158.8,144.6L159.1,143.1L159.5,141.7L159.8,140.2L160.2,138.7L160.5,137.2L160.9,135.7L161.2,134.2L161.5,132.6L161.9,131.1L162.2,129.5L162.6,128L162.9,126.4L163.3,124.8L163.6,123.3L164,121.7L164.3,120.1L164.7,118.4L165,116.8L165.4,115.2L165.7,113.5L166.1,111.9L166.4,110.2L166.7,108.6L167.1,106.9L167.4,105.2L167.8,103.5L168.1,101.8L168.5,100.1L168.8,98.4L169.2,96.6L169.5,94.9L169.9,93.1L170.2,91.4L170.6,89.6L170.9,87.8L171.3,86L171.6,84.2L171.9,82.4L172.3,80.6L172.6,78.8L173,77L173.3,75.1L173.7,73.3L174,71.4L174.4,69.5L174.7,67.6L175.1,65.8L175.4,63.9L175.8,61.9L176.1,60L176.5,58.1L176.8,56.2L177.1,54.2L177.5,52.3L177.8,50.3L178.2,48.3L178.5,46.3L178.9,44.3L179.2,42.3L179.6,40.3L179.9,38.3L180.3,36.3L180.6,34.2L181,32.2L181.3,30.1L181.7,28.1L182,26L182.3,23.9L182.7,21.8L183,19.7L183.4,17.6L183.7,15.5L184.1,13.4L184.4,11.2L184.8,9.1L185.1,6.9L185.5,4.7L185.8,2.6L186.2,0.4" fill="none" stroke="#2563c9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="199" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="78" y="199" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="104" y="199" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="130" y="199" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="156" y="199" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="182" y="199" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="20" y="264.5" font-size="13" text-anchor="end" fill="#0f1620">−3</text><text x="20" y="238.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="20" y="212.5" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="20" y="160.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="20" y="134.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="20" y="108.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="20" y="82.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="20" y="56.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="20" y="30.5" font-size="13" text-anchor="end" fill="#0f1620">6</text></svg>
+
+a)&nbsp;Bestäm $f(5)$&emsp;&emsp;b)&nbsp;Lös ekvationen $f(x) = -2$`,
+            answer: { value: 1, unit: '' },
+            delsvar: [
+                { del: 'a', value: 1, unit: '' },
+                { del: 'b', values: [2, 4], unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** $f(5)$ är funktionsvärdet (*y*-värdet) då $x = 5$. Vi går till $x = 5$ på *x*-axeln och sedan lodrätt till grafen. Där är *y*-koordinaten 1.
+
+**Svar:** $f(5) = 1$
+
+**b)** Nu är funktionsvärdet känt och vi söker *x*. Ekvationen $f(x) = -2$ frågar efter alla *x* där grafen har höjden $y = -2$. Vi följer den vågräta rutlinjen $y = -2$ och ser att den skär grafen på två ställen, där $x = 2$ och där $x = 4$.
+
+Ekvationen har alltså två lösningar. Det är tillåtet för en funktion: varje *x* ger ett enda *y*, men samma *y* kan komma från flera *x*.
+
+**Svar:** $x_1 = 2$ och $x_2 = 4$`,
+        },
+        {
+            level: 1,
+            question: `Det kostar $K(x)$ kronor att hyra en kanot i $x$ timmar, där $K(x) = 60 + 25x$.<br>a) Beräkna $K(4)$.<br>b) Förklara med ord vad ditt svar i a betyder.`,
+            answer: { value: 160, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 160, unit: 'kr' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi ersätter $x$ med 4:
+
+$$ K(4) = 60 + 25 \\cdot 4 = 60 + 100 = 160 $$
+
+**Svar:** $K(4) = 160$
+
+**b)** Talet inom parentesen är tiden i timmar och funktionsvärdet är kostnaden i kronor. Kostnaden består av en fast avgift på 60 kr och 25 kr per timme.
+
+**Svar:** Det kostar 160 kr att hyra kanoten i 4 timmar.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar tre grafer, A, B och C.
+
+<svg viewBox="-4 0 438 142" width="555" height="180" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre koordinatsystem A, B och C med var sin blå graf: en rät linje, en liggande parabel som öppnar sig åt höger och en parabel som öppnar sig nedåt."><line x1="0" y1="22" x2="0" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="18" y1="22" x2="18" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="36" y1="22" x2="36" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="54" y1="22" x2="54" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="22" x2="72" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="22" x2="90" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="108" y1="22" x2="108" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="108" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="112" x2="108" y2="112" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="94" x2="108" y2="94" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="76" x2="108" y2="76" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="58" x2="108" y2="58" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="40" x2="108" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="108" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="76" x2="114" y2="76" stroke="#0f1620" stroke-width="1.5"/><polygon points="121,76 112,72 112,80" fill="#0f1620"/><line x1="54" y1="130" x2="54" y2="16" stroke="#0f1620" stroke-width="1.5"/><polygon points="54,9 50,18 58,18" fill="#0f1620"/><text x="120" y="93" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="62" y="17" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><path d="M0,85L0.3,84.9L0.5,84.7L0.8,84.6L1.1,84.5L1.4,84.3L1.6,84.2L1.9,84.1L2.2,83.9L2.4,83.8L2.7,83.7L3,83.5L3.2,83.4L3.5,83.2L3.8,83.1L4.1,83L4.3,82.8L4.6,82.7L4.9,82.6L5.1,82.4L5.4,82.3L5.7,82.2L5.9,82L6.2,81.9L6.5,81.8L6.8,81.6L7,81.5L7.3,81.4L7.6,81.2L7.8,81.1L8.1,80.9L8.4,80.8L8.6,80.7L8.9,80.5L9.2,80.4L9.5,80.3L9.7,80.1L10,80L10.3,79.9L10.5,79.7L10.8,79.6L11.1,79.5L11.3,79.3L11.6,79.2L11.9,79.1L12.1,78.9L12.4,78.8L12.7,78.7L13,78.5L13.2,78.4L13.5,78.3L13.8,78.1L14,78L14.3,77.8L14.6,77.7L14.9,77.6L15.1,77.4L15.4,77.3L15.7,77.2L15.9,77L16.2,76.9L16.5,76.8L16.7,76.6L17,76.5L17.3,76.4L17.6,76.2L17.8,76.1L18.1,76L18.4,75.8L18.6,75.7L18.9,75.6L19.2,75.4L19.4,75.3L19.7,75.1L20,75L20.3,74.9L20.5,74.7L20.8,74.6L21.1,74.5L21.3,74.3L21.6,74.2L21.9,74.1L22.1,73.9L22.4,73.8L22.7,73.7L23,73.5L23.2,73.4L23.5,73.3L23.8,73.1L24,73L24.3,72.9L24.6,72.7L24.8,72.6L25.1,72.4L25.4,72.3L25.7,72.2L25.9,72L26.2,71.9L26.5,71.8L26.7,71.6L27,71.5L27.3,71.4L27.5,71.2L27.8,71.1L28.1,71L28.4,70.8L28.6,70.7L28.9,70.6L29.2,70.4L29.4,70.3L29.7,70.2L30,70L30.2,69.9L30.5,69.7L30.8,69.6L31.1,69.5L31.3,69.3L31.6,69.2L31.9,69.1L32.1,68.9L32.4,68.8L32.7,68.7L32.9,68.5L33.2,68.4L33.5,68.3L33.8,68.1L34,68L34.3,67.9L34.6,67.7L34.8,67.6L35.1,67.4L35.4,67.3L35.6,67.2L35.9,67L36.2,66.9L36.4,66.8L36.7,66.6L37,66.5L37.3,66.4L37.5,66.2L37.8,66.1L38.1,66L38.3,65.8L38.6,65.7L38.9,65.6L39.2,65.4L39.4,65.3L39.7,65.2L40,65L40.2,64.9L40.5,64.8L40.8,64.6L41,64.5L41.3,64.3L41.6,64.2L41.9,64.1L42.1,63.9L42.4,63.8L42.7,63.7L42.9,63.5L43.2,63.4L43.5,63.3L43.7,63.1L44,63L44.3,62.9L44.6,62.7L44.8,62.6L45.1,62.5L45.4,62.3L45.6,62.2L45.9,62.1L46.2,61.9L46.4,61.8L46.7,61.6L47,61.5L47.3,61.4L47.5,61.2L47.8,61.1L48.1,61L48.3,60.8L48.6,60.7L48.9,60.6L49.1,60.4L49.4,60.3L49.7,60.2L49.9,60L50.2,59.9L50.5,59.8L50.8,59.6L51,59.5L51.3,59.4L51.6,59.2L51.8,59.1L52.1,58.9L52.4,58.8L52.7,58.7L52.9,58.5L53.2,58.4L53.5,58.3L53.7,58.1L54,58L54.3,57.9L54.5,57.7L54.8,57.6L55.1,57.5L55.4,57.3L55.6,57.2L55.9,57.1L56.2,56.9L56.4,56.8L56.7,56.7L57,56.5L57.2,56.4L57.5,56.2L57.8,56.1L58.1,56L58.3,55.8L58.6,55.7L58.9,55.6L59.1,55.4L59.4,55.3L59.7,55.2L59.9,55L60.2,54.9L60.5,54.8L60.8,54.6L61,54.5L61.3,54.4L61.6,54.2L61.8,54.1L62.1,54L62.4,53.8L62.6,53.7L62.9,53.5L63.2,53.4L63.5,53.3L63.7,53.1L64,53L64.3,52.9L64.5,52.7L64.8,52.6L65.1,52.5L65.3,52.3L65.6,52.2L65.9,52.1L66.1,51.9L66.4,51.8L66.7,51.7L67,51.5L67.2,51.4L67.5,51.3L67.8,51.1L68,51L68.3,50.8L68.6,50.7L68.9,50.6L69.1,50.4L69.4,50.3L69.7,50.2L69.9,50L70.2,49.9L70.5,49.8L70.7,49.6L71,49.5L71.3,49.4L71.6,49.2L71.8,49.1L72.1,49L72.4,48.8L72.6,48.7L72.9,48.6L73.2,48.4L73.4,48.3L73.7,48.1L74,48L74.3,47.9L74.5,47.7L74.8,47.6L75.1,47.5L75.3,47.3L75.6,47.2L75.9,47.1L76.1,46.9L76.4,46.8L76.7,46.7L77,46.5L77.2,46.4L77.5,46.3L77.8,46.1L78,46L78.3,45.9L78.6,45.7L78.8,45.6L79.1,45.4L79.4,45.3L79.6,45.2L79.9,45L80.2,44.9L80.5,44.8L80.7,44.6L81,44.5L81.3,44.4L81.5,44.2L81.8,44.1L82.1,44L82.4,43.8L82.6,43.7L82.9,43.6L83.2,43.4L83.4,43.3L83.7,43.2L84,43L84.2,42.9L84.5,42.7L84.8,42.6L85.1,42.5L85.3,42.3L85.6,42.2L85.9,42.1L86.1,41.9L86.4,41.8L86.7,41.7L86.9,41.5L87.2,41.4L87.5,41.3L87.8,41.1L88,41L88.3,40.9L88.6,40.7L88.8,40.6L89.1,40.5L89.4,40.3L89.6,40.2L89.9,40L90.2,39.9L90.5,39.8L90.7,39.6L91,39.5L91.3,39.4L91.5,39.2L91.8,39.1L92.1,39L92.3,38.8L92.6,38.7L92.9,38.6L93.1,38.4L93.4,38.3L93.7,38.2L94,38L94.2,37.9L94.5,37.8L94.8,37.6L95,37.5L95.3,37.3L95.6,37.2L95.9,37.1L96.1,36.9L96.4,36.8L96.7,36.7L96.9,36.5L97.2,36.4L97.5,36.3L97.7,36.1L98,36L98.3,35.9L98.6,35.7L98.8,35.6L99.1,35.5L99.4,35.3L99.6,35.2L99.9,35.1L100.2,34.9L100.4,34.8L100.7,34.6L101,34.5L101.3,34.4L101.5,34.2L101.8,34.1L102.1,34L102.3,33.8L102.6,33.7L102.9,33.6L103.1,33.4L103.4,33.3L103.7,33.2L104,33L104.2,32.9L104.5,32.8L104.8,32.6L105,32.5L105.3,32.4L105.6,32.2L105.8,32.1L106.1,31.9L106.4,31.8L106.7,31.7L106.9,31.5L107.2,31.4L107.5,31.3L107.7,31.1L108,31" fill="none" stroke="#2563c9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="17" font-size="15" font-weight="600" text-anchor="start" fill="#0f1620">A</text><line x1="154" y1="22" x2="154" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="172" y1="22" x2="172" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190" y1="22" x2="190" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="22" x2="208" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="226" y1="22" x2="226" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="244" y1="22" x2="244" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="262" y1="22" x2="262" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="130" x2="262" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="112" x2="262" y2="112" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="94" x2="262" y2="94" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="76" x2="262" y2="76" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="58" x2="262" y2="58" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="40" x2="262" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="22" x2="262" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="76" x2="268" y2="76" stroke="#0f1620" stroke-width="1.5"/><polygon points="275,76 266,72 266,80" fill="#0f1620"/><line x1="208" y1="130" x2="208" y2="16" stroke="#0f1620" stroke-width="1.5"/><polygon points="208,9 204,18 212,18" fill="#0f1620"/><text x="274" y="93" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="216" y="17" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><path d="M250.3,129.1L249.5,128.8L248.8,128.6L248,128.3L247.2,128L246.5,127.8L245.7,127.5L244.9,127.2L244.2,127L243.4,126.7L242.7,126.4L241.9,126.2L241.2,125.9L240.5,125.6L239.7,125.4L239,125.1L238.3,124.9L237.6,124.6L236.9,124.3L236.1,124.1L235.4,123.8L234.7,123.5L234,123.3L233.3,123L232.7,122.7L232,122.5L231.3,122.2L230.6,121.9L229.9,121.7L229.3,121.4L228.6,121.1L227.9,120.9L227.3,120.6L226.6,120.3L226,120.1L225.3,119.8L224.7,119.5L224,119.3L223.4,119L222.8,118.7L222.1,118.5L221.5,118.2L220.9,117.9L220.3,117.7L219.7,117.4L219,117.2L218.4,116.9L217.8,116.6L217.2,116.4L216.6,116.1L216.1,115.8L215.5,115.6L214.9,115.3L214.3,115L213.7,114.8L213.2,114.5L212.6,114.2L212,114L211.5,113.7L210.9,113.4L210.4,113.2L209.8,112.9L209.3,112.6L208.8,112.4L208.2,112.1L207.7,111.8L207.2,111.6L206.6,111.3L206.1,111L205.6,110.8L205.1,110.5L204.6,110.2L204.1,110L203.6,109.7L203.1,109.5L202.6,109.2L202.1,108.9L201.6,108.7L201.1,108.4L200.7,108.1L200.2,107.9L199.7,107.6L199.3,107.3L198.8,107.1L198.3,106.8L197.9,106.5L197.4,106.3L197,106L196.6,105.7L196.1,105.5L195.7,105.2L195.3,104.9L194.8,104.7L194.4,104.4L194,104.1L193.6,103.9L193.2,103.6L192.8,103.3L192.4,103.1L192,102.8L191.6,102.6L191.2,102.3L190.8,102L190.4,101.8L190,101.5L189.7,101.2L189.3,101L188.9,100.7L188.6,100.4L188.2,100.2L187.9,99.9L187.5,99.6L187.2,99.4L186.8,99.1L186.5,98.8L186.1,98.6L185.8,98.3L185.5,98L185.2,97.8L184.8,97.5L184.5,97.2L184.2,97L183.9,96.7L183.6,96.4L183.3,96.2L183,95.9L182.7,95.6L182.4,95.4L182.2,95.1L181.9,94.9L181.6,94.6L181.3,94.3L181.1,94.1L180.8,93.8L180.5,93.5L180.3,93.3L180,93L179.8,92.7L179.5,92.5L179.3,92.2L179,91.9L178.8,91.7L178.6,91.4L178.4,91.1L178.1,90.9L177.9,90.6L177.7,90.3L177.5,90.1L177.3,89.8L177.1,89.5L176.9,89.3L176.7,89L176.5,88.7L176.3,88.5L176.1,88.2L176,87.9L175.8,87.7L175.6,87.4L175.5,87.2L175.3,86.9L175.1,86.6L175,86.4L174.8,86.1L174.7,85.8L174.5,85.6L174.4,85.3L174.3,85L174.1,84.8L174,84.5L173.9,84.2L173.8,84L173.6,83.7L173.5,83.4L173.4,83.2L173.3,82.9L173.2,82.6L173.1,82.4L173,82.1L172.9,81.8L172.9,81.6L172.8,81.3L172.7,81L172.6,80.8L172.6,80.5L172.5,80.2L172.4,80L172.4,79.7L172.3,79.5L172.3,79.2L172.2,78.9L172.2,78.7L172.2,78.4L172.1,78.1L172.1,77.9L172.1,77.6L172,77.3L172,77.1L172,76.8L172,76.5L172,76.3L172,76L172,75.7L172,75.5L172,75.2L172,74.9L172,74.7L172.1,74.4L172.1,74.1L172.1,73.9L172.2,73.6L172.2,73.3L172.2,73.1L172.3,72.8L172.3,72.5L172.4,72.3L172.4,72L172.5,71.8L172.6,71.5L172.6,71.2L172.7,71L172.8,70.7L172.9,70.4L172.9,70.2L173,69.9L173.1,69.6L173.2,69.4L173.3,69.1L173.4,68.8L173.5,68.6L173.6,68.3L173.8,68L173.9,67.8L174,67.5L174.1,67.2L174.3,67L174.4,66.7L174.5,66.4L174.7,66.2L174.8,65.9L175,65.6L175.1,65.4L175.3,65.1L175.5,64.8L175.6,64.6L175.8,64.3L176,64.1L176.1,63.8L176.3,63.5L176.5,63.3L176.7,63L176.9,62.7L177.1,62.5L177.3,62.2L177.5,61.9L177.7,61.7L177.9,61.4L178.1,61.1L178.4,60.9L178.6,60.6L178.8,60.3L179,60.1L179.3,59.8L179.5,59.5L179.8,59.3L180,59L180.3,58.7L180.5,58.5L180.8,58.2L181.1,57.9L181.3,57.7L181.6,57.4L181.9,57.1L182.2,56.9L182.4,56.6L182.7,56.4L183,56.1L183.3,55.8L183.6,55.6L183.9,55.3L184.2,55L184.5,54.8L184.8,54.5L185.2,54.2L185.5,54L185.8,53.7L186.1,53.4L186.5,53.2L186.8,52.9L187.2,52.6L187.5,52.4L187.9,52.1L188.2,51.8L188.6,51.6L188.9,51.3L189.3,51L189.7,50.8L190,50.5L190.4,50.2L190.8,50L191.2,49.7L191.6,49.5L192,49.2L192.4,48.9L192.8,48.7L193.2,48.4L193.6,48.1L194,47.9L194.4,47.6L194.8,47.3L195.3,47.1L195.7,46.8L196.1,46.5L196.6,46.3L197,46L197.4,45.7L197.9,45.5L198.3,45.2L198.8,44.9L199.3,44.7L199.7,44.4L200.2,44.1L200.7,43.9L201.1,43.6L201.6,43.3L202.1,43.1L202.6,42.8L203.1,42.5L203.6,42.3L204.1,42L204.6,41.8L205.1,41.5L205.6,41.2L206.1,41L206.6,40.7L207.2,40.4L207.7,40.2L208.2,39.9L208.8,39.6L209.3,39.4L209.8,39.1L210.4,38.8L210.9,38.6L211.5,38.3L212,38L212.6,37.8L213.2,37.5L213.7,37.2L214.3,37L214.9,36.7L215.5,36.4L216.1,36.2L216.6,35.9L217.2,35.6L217.8,35.4L218.4,35.1L219,34.8L219.7,34.6L220.3,34.3L220.9,34.1L221.5,33.8L222.1,33.5L222.8,33.3L223.4,33L224,32.7L224.7,32.5L225.3,32.2L226,31.9L226.6,31.7L227.3,31.4L227.9,31.1L228.6,30.9L229.3,30.6L229.9,30.3L230.6,30.1L231.3,29.8L232,29.5L232.7,29.3L233.3,29L234,28.7L234.7,28.5L235.4,28.2L236.1,27.9L236.9,27.7L237.6,27.4L238.3,27.1L239,26.9L239.7,26.6L240.5,26.4L241.2,26.1L241.9,25.8L242.7,25.6L243.4,25.3L244.2,25L244.9,24.8L245.7,24.5L246.5,24.2L247.2,24L248,23.7L248.8,23.4L249.5,23.2L250.3,22.9" fill="none" stroke="#2563c9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="154" y="17" font-size="15" font-weight="600" text-anchor="start" fill="#0f1620">B</text><line x1="308" y1="22" x2="308" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="326" y1="22" x2="326" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="344" y1="22" x2="344" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="362" y1="22" x2="362" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380" y1="22" x2="380" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="398" y1="22" x2="398" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="416" y1="22" x2="416" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="130" x2="416" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="112" x2="416" y2="112" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="94" x2="416" y2="94" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="76" x2="416" y2="76" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="58" x2="416" y2="58" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="40" x2="416" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="22" x2="416" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="76" x2="422" y2="76" stroke="#0f1620" stroke-width="1.5"/><polygon points="429,76 420,72 420,80" fill="#0f1620"/><line x1="362" y1="130" x2="362" y2="16" stroke="#0f1620" stroke-width="1.5"/><polygon points="362,9 358,18 366,18" fill="#0f1620"/><text x="428" y="93" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="370" y="17" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><path d="M309.8,115.7L310.1,114.9L310.3,114.2L310.6,113.4L310.8,112.7L311.1,112L311.4,111.2L311.6,110.5L311.9,109.8L312.1,109L312.4,108.3L312.7,107.6L312.9,106.9L313.2,106.2L313.5,105.5L313.7,104.8L314,104.1L314.2,103.4L314.5,102.7L314.8,102L315,101.3L315.3,100.6L315.5,100L315.8,99.3L316.1,98.6L316.3,98L316.6,97.3L316.8,96.6L317.1,96L317.4,95.3L317.6,94.7L317.9,94L318.2,93.4L318.4,92.8L318.7,92.1L318.9,91.5L319.2,90.9L319.5,90.3L319.7,89.7L320,89L320.2,88.4L320.5,87.8L320.8,87.2L321,86.6L321.3,86L321.5,85.5L321.8,84.9L322.1,84.3L322.3,83.7L322.6,83.1L322.9,82.6L323.1,82L323.4,81.4L323.6,80.9L323.9,80.3L324.2,79.8L324.4,79.2L324.7,78.7L324.9,78.2L325.2,77.6L325.5,77.1L325.7,76.6L326,76L326.2,75.5L326.5,75L326.8,74.5L327,74L327.3,73.5L327.5,73L327.8,72.5L328.1,72L328.3,71.5L328.6,71L328.9,70.5L329.1,70L329.4,69.6L329.6,69.1L329.9,68.6L330.2,68.2L330.4,67.7L330.7,67.2L330.9,66.8L331.2,66.3L331.5,65.9L331.7,65.5L332,65L332.2,64.6L332.5,64.2L332.8,63.7L333,63.3L333.3,62.9L333.6,62.5L333.8,62.1L334.1,61.7L334.3,61.3L334.6,60.9L334.9,60.5L335.1,60.1L335.4,59.7L335.6,59.3L335.9,58.9L336.2,58.5L336.4,58.2L336.7,57.8L336.9,57.4L337.2,57.1L337.5,56.7L337.7,56.4L338,56L338.2,55.7L338.5,55.3L338.8,55L339,54.7L339.3,54.3L339.6,54L339.8,53.7L340.1,53.4L340.3,53L340.6,52.7L340.9,52.4L341.1,52.1L341.4,51.8L341.6,51.5L341.9,51.2L342.2,50.9L342.4,50.6L342.7,50.4L342.9,50.1L343.2,49.8L343.5,49.5L343.7,49.3L344,49L344.3,48.7L344.5,48.5L344.8,48.2L345,48L345.3,47.8L345.6,47.5L345.8,47.3L346.1,47L346.3,46.8L346.6,46.6L346.9,46.4L347.1,46.1L347.4,45.9L347.6,45.7L347.9,45.5L348.2,45.3L348.4,45.1L348.7,44.9L349,44.7L349.2,44.5L349.5,44.4L349.7,44.2L350,44L350.3,43.8L350.5,43.7L350.8,43.5L351,43.3L351.3,43.2L351.6,43L351.8,42.9L352.1,42.7L352.3,42.6L352.6,42.5L352.9,42.3L353.1,42.2L353.4,42.1L353.6,41.9L353.9,41.8L354.2,41.7L354.4,41.6L354.7,41.5L355,41.4L355.2,41.3L355.5,41.2L355.7,41.1L356,41L356.3,40.9L356.5,40.8L356.8,40.8L357,40.7L357.3,40.6L357.6,40.5L357.8,40.5L358.1,40.4L358.3,40.4L358.6,40.3L358.9,40.3L359.1,40.2L359.4,40.2L359.7,40.2L359.9,40.1L360.2,40.1L360.4,40.1L360.7,40L361,40L361.2,40L361.5,40L361.7,40L362,40L362.3,40L362.5,40L362.8,40L363,40L363.3,40L363.6,40.1L363.8,40.1L364.1,40.1L364.3,40.2L364.6,40.2L364.9,40.2L365.1,40.3L365.4,40.3L365.7,40.4L365.9,40.4L366.2,40.5L366.4,40.5L366.7,40.6L367,40.7L367.2,40.8L367.5,40.8L367.7,40.9L368,41L368.3,41.1L368.5,41.2L368.8,41.3L369,41.4L369.3,41.5L369.6,41.6L369.8,41.7L370.1,41.8L370.4,41.9L370.6,42.1L370.9,42.2L371.1,42.3L371.4,42.5L371.7,42.6L371.9,42.7L372.2,42.9L372.4,43L372.7,43.2L373,43.3L373.2,43.5L373.5,43.7L373.7,43.8L374,44L374.3,44.2L374.5,44.4L374.8,44.5L375.1,44.7L375.3,44.9L375.6,45.1L375.8,45.3L376.1,45.5L376.4,45.7L376.6,45.9L376.9,46.1L377.1,46.4L377.4,46.6L377.7,46.8L377.9,47L378.2,47.3L378.4,47.5L378.7,47.8L379,48L379.2,48.2L379.5,48.5L379.7,48.7L380,49L380.3,49.3L380.5,49.5L380.8,49.8L381.1,50.1L381.3,50.4L381.6,50.6L381.8,50.9L382.1,51.2L382.4,51.5L382.6,51.8L382.9,52.1L383.1,52.4L383.4,52.7L383.7,53L383.9,53.4L384.2,53.7L384.4,54L384.7,54.3L385,54.7L385.2,55L385.5,55.3L385.8,55.7L386,56L386.3,56.4L386.5,56.7L386.8,57.1L387.1,57.4L387.3,57.8L387.6,58.2L387.8,58.5L388.1,58.9L388.4,59.3L388.6,59.7L388.9,60.1L389.1,60.5L389.4,60.9L389.7,61.3L389.9,61.7L390.2,62.1L390.4,62.5L390.7,62.9L391,63.3L391.2,63.7L391.5,64.2L391.8,64.6L392,65L392.3,65.5L392.5,65.9L392.8,66.3L393.1,66.8L393.3,67.2L393.6,67.7L393.8,68.2L394.1,68.6L394.4,69.1L394.6,69.6L394.9,70L395.1,70.5L395.4,71L395.7,71.5L395.9,72L396.2,72.5L396.5,73L396.7,73.5L397,74L397.2,74.5L397.5,75L397.8,75.5L398,76L398.3,76.6L398.5,77.1L398.8,77.6L399.1,78.2L399.3,78.7L399.6,79.2L399.8,79.8L400.1,80.3L400.4,80.9L400.6,81.4L400.9,82L401.2,82.6L401.4,83.1L401.7,83.7L401.9,84.3L402.2,84.9L402.5,85.5L402.7,86L403,86.6L403.2,87.2L403.5,87.8L403.8,88.4L404,89L404.3,89.7L404.5,90.3L404.8,90.9L405.1,91.5L405.3,92.1L405.6,92.8L405.8,93.4L406.1,94L406.4,94.7L406.6,95.3L406.9,96L407.2,96.6L407.4,97.3L407.7,98L407.9,98.6L408.2,99.3L408.5,100L408.7,100.6L409,101.3L409.2,102L409.5,102.7L409.8,103.4L410,104.1L410.3,104.8L410.5,105.5L410.8,106.2L411.1,106.9L411.3,107.6L411.6,108.3L411.9,109L412.1,109.8L412.4,110.5L412.6,111.2L412.9,112L413.2,112.7L413.4,113.4L413.7,114.2L413.9,114.9L414.2,115.7" fill="none" stroke="#2563c9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="308" y="17" font-size="15" font-weight="600" text-anchor="start" fill="#0f1620">C</text></svg>
+
+Vilken av graferna är **inte** grafen till en funktion?`,
+            choices: [
+                `Graf A`,
+                `Graf B`,
+                `Graf C`,
+                `Alla tre är funktioner`,
+            ],
+            correct: 1,
+            solution: `En graf är grafen till en funktion om varje *x*-värde ger exakt ett *y*-värde. Vi prövar genom att lägga en penna lodrätt över graferna: den får skära grafen högst en gång, var vi än lägger den.
+
+- **Graf A** (en rät linje): varje lodrät linje skär den en gång.
+- **Graf C** (en kulle): varje lodrät linje skär den högst en gång.
+- **Graf B** (en liggande båge): den lodräta linjen genom $x = 0$, alltså *y*-axeln, skär grafen två gånger, både ovanför och nedanför *x*-axeln. Där ger samma *x* två olika *y*-värden.
+
+**Svar:** Graf B`,
+        },
+        {
+            level: 2,
+            question: `Låt $f(x) = 6 - 2x$.<br>a) Lös ekvationen $f(x) = -8$.<br>b) Lös ekvationen $f(x + 1) = 0$.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 7, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 2, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Vi ersätter $f(x)$ med $6 - 2x$:
+
+$$ 6 - 2x = -8 $$
+
+$$ 6 - 2x \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} = -8 \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} $$
+
+$$ -2x = -14 $$
+
+$$ \\frac{-2x}{\\boldsymbol{-2}} = \\frac{-14}{\\boldsymbol{-2}} $$
+
+$$ x = 7 $$
+
+Kontroll: $f(7) = 6 - 2 \\cdot 7 = 6 - 14 = -8$. Stämmer.
+
+**Svar:** $x = 7$
+
+**b)** I $f(x + 1)$ byts $x$ mot hela uttrycket $x + 1$, så det måste stå inom parentes:
+
+$$ f(x + 1) = 6 - 2(x + 1) = 6 - 2x - 2 = 4 - 2x $$
+
+Ekvationen blir
+
+$$ 4 - 2x = 0 $$
+
+$$ 4 - 2x \\mathbin{\\boldsymbol{+}} \\boldsymbol{2x} = 0 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2x} $$
+
+$$ 4 = 2x $$
+
+$$ \\frac{4}{\\boldsymbol{2}} = \\frac{2x}{\\boldsymbol{2}} $$
+
+$$ 2 = x $$
+
+Kontroll: $x = 2$ ger $f(2 + 1) = f(3) = 6 - 2 \\cdot 3 = 0$. Stämmer.
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 2,
+            question: `Ett ljus är $24\\ \\mathrm{cm}$ långt när det tänds, och det blir lika mycket kortare varje timme. Längden efter $t$ timmar är $L(t)$ cm, och $L(5) = 14$.<br>a) Bestäm $L(t)$.<br>b) Lös ekvationen $L(t) = 0$ och förklara vad lösningen betyder.`,
+            answer: { value: 12, unit: 'h' },
+            delsvar: [
+                { del: 'a', value: -2, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 24, unit: '', etikett: '$m =$' },
+                { del: 'b', value: 12, unit: 'h', etikett: '$t =$' },
+            ],
+            solution: `**a)** Ljuset blir lika mycket kortare varje timme, så $L$ är en linjär funktion, $L(t) = kt + m$.
+
+När ljuset tänds är $t = 0$ och längden 24 cm, så $L(0) = 24$. Det ger $m = 24$.
+
+$L(0) = 24$ och $L(5) = 14$ betyder att grafen går genom punkterna $(0, 24)$ och $(5, 14)$. Lutningen är
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{14 - 24}{5 - 0} = \\frac{-10}{5} = -2 $$
+
+Ljuset blir alltså 2 cm kortare per timme.
+
+**Svar:** $L(t) = 24 - 2t$
+
+**b)** Vi ersätter $L(t)$ med $24 - 2t$:
+
+$$ 24 - 2t = 0 $$
+
+$$ 24 - 2t \\mathbin{\\boldsymbol{+}} \\boldsymbol{2t} = 0 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2t} $$
+
+$$ 24 = 2t $$
+
+$$ \\frac{24}{\\boldsymbol{2}} = \\frac{2t}{\\boldsymbol{2}} $$
+
+$$ 12 = t $$
+
+Längden 0 cm betyder att hela ljuset har brunnit ner.
+
+Rimligt? 24&nbsp;cm som minskar med 2&nbsp;cm i timmen räcker i $\\dfrac{24}{2} = 12$ timmar.
+
+**Svar:** $t = 12$. Ljuset har brunnit ut 12 timmar efter att det tändes.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till den linjära funktionen $f$.
+
+<svg viewBox="-26 -20 282 300" width="383" height="407" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en blå rät linje."><line x1="0" y1="0" x2="0" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="260" x2="234" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="234" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="234" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="234" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="234" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="234" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="234" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="234" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="234" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="234" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="234" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="242" y2="156" stroke="#0f1620" stroke-width="1.6"/><polygon points="250,156 240,151.5 240,160.5" fill="#0f1620"/><line x1="104" y1="260" x2="104" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="104,-16 99.5,-6 108.5,-6" fill="#0f1620"/><text x="248" y="174" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="113" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><path d="M91.3,259.5L91.6,258.7L92,257.9L92.4,257.1L92.8,256.4L93.2,255.6L93.6,254.8L94,254L94.4,253.2L94.8,252.5L95.2,251.7L95.6,250.9L95.9,250.1L96.3,249.3L96.7,248.6L97.1,247.8L97.5,247L97.9,246.2L98.3,245.4L98.7,244.7L99.1,243.9L99.5,243.1L99.8,242.3L100.2,241.5L100.6,240.8L101,240L101.4,239.2L101.8,238.4L102.2,237.6L102.6,236.9L103,236.1L103.4,235.3L103.7,234.5L104.1,233.7L104.5,233L104.9,232.2L105.3,231.4L105.7,230.6L106.1,229.8L106.5,229.1L106.9,228.3L107.3,227.5L107.6,226.7L108,225.9L108.4,225.2L108.8,224.4L109.2,223.6L109.6,222.8L110,222L110.4,221.3L110.8,220.5L111.2,219.7L111.5,218.9L111.9,218.1L112.3,217.4L112.7,216.6L113.1,215.8L113.5,215L113.9,214.2L114.3,213.5L114.7,212.7L115.1,211.9L115.4,211.1L115.8,210.3L116.2,209.6L116.6,208.8L117,208L117.4,207.2L117.8,206.4L118.2,205.7L118.6,204.9L119,204.1L119.3,203.3L119.7,202.5L120.1,201.8L120.5,201L120.9,200.2L121.3,199.4L121.7,198.6L122.1,197.9L122.5,197.1L122.9,196.3L123.2,195.5L123.6,194.7L124,194L124.4,193.2L124.8,192.4L125.2,191.6L125.6,190.8L126,190.1L126.4,189.3L126.8,188.5L127.1,187.7L127.5,186.9L127.9,186.2L128.3,185.4L128.7,184.6L129.1,183.8L129.5,183L129.9,182.3L130.3,181.5L130.7,180.7L131,179.9L131.4,179.1L131.8,178.4L132.2,177.6L132.6,176.8L133,176L133.4,175.2L133.8,174.5L134.2,173.7L134.5,172.9L134.9,172.1L135.3,171.3L135.7,170.6L136.1,169.8L136.5,169L136.9,168.2L137.3,167.4L137.7,166.7L138.1,165.9L138.5,165.1L138.8,164.3L139.2,163.5L139.6,162.8L140,162L140.4,161.2L140.8,160.4L141.2,159.6L141.6,158.9L142,158.1L142.4,157.3L142.7,156.5L143.1,155.7L143.5,155L143.9,154.2L144.3,153.4L144.7,152.6L145.1,151.8L145.5,151.1L145.9,150.3L146.3,149.5L146.6,148.7L147,147.9L147.4,147.2L147.8,146.4L148.2,145.6L148.6,144.8L149,144L149.4,143.3L149.8,142.5L150.2,141.7L150.5,140.9L150.9,140.1L151.3,139.4L151.7,138.6L152.1,137.8L152.5,137L152.9,136.2L153.3,135.5L153.7,134.7L154,133.9L154.4,133.1L154.8,132.3L155.2,131.6L155.6,130.8L156,130L156.4,129.2L156.8,128.4L157.2,127.7L157.6,126.9L158,126.1L158.3,125.3L158.7,124.5L159.1,123.8L159.5,123L159.9,122.2L160.3,121.4L160.7,120.6L161.1,119.9L161.5,119.1L161.9,118.3L162.2,117.5L162.6,116.7L163,116L163.4,115.2L163.8,114.4L164.2,113.6L164.6,112.8L165,112.1L165.4,111.3L165.8,110.5L166.1,109.7L166.5,108.9L166.9,108.2L167.3,107.4L167.7,106.6L168.1,105.8L168.5,105L168.9,104.3L169.3,103.5L169.7,102.7L170,101.9L170.4,101.1L170.8,100.4L171.2,99.6L171.6,98.8L172,98L172.4,97.2L172.8,96.5L173.2,95.7L173.5,94.9L173.9,94.1L174.3,93.3L174.7,92.6L175.1,91.8L175.5,91L175.9,90.2L176.3,89.4L176.7,88.7L177.1,87.9L177.5,87.1L177.8,86.3L178.2,85.5L178.6,84.8L179,84L179.4,83.2L179.8,82.4L180.2,81.6L180.6,80.9L181,80.1L181.4,79.3L181.7,78.5L182.1,77.7L182.5,77L182.9,76.2L183.3,75.4L183.7,74.6L184.1,73.8L184.5,73.1L184.9,72.3L185.3,71.5L185.6,70.7L186,69.9L186.4,69.2L186.8,68.4L187.2,67.6L187.6,66.8L188,66L188.4,65.3L188.8,64.5L189.2,63.7L189.5,62.9L189.9,62.1L190.3,61.4L190.7,60.6L191.1,59.8L191.5,59L191.9,58.2L192.3,57.5L192.7,56.7L193,55.9L193.4,55.1L193.8,54.3L194.2,53.6L194.6,52.8L195,52L195.4,51.2L195.8,50.4L196.2,49.7L196.6,48.9L197,48.1L197.3,47.3L197.7,46.5L198.1,45.8L198.5,45L198.9,44.2L199.3,43.4L199.7,42.6L200.1,41.9L200.5,41.1L200.9,40.3L201.2,39.5L201.6,38.7L202,38L202.4,37.2L202.8,36.4L203.2,35.6L203.6,34.8L204,34.1L204.4,33.3L204.8,32.5L205.1,31.7L205.5,30.9L205.9,30.2L206.3,29.4L206.7,28.6L207.1,27.8L207.5,27L207.9,26.3L208.3,25.5L208.7,24.7L209,23.9L209.4,23.1L209.8,22.4L210.2,21.6L210.6,20.8L211,20L211.4,19.2L211.8,18.5L212.2,17.7L212.6,16.9L212.9,16.1L213.3,15.3L213.7,14.6L214.1,13.8L214.5,13L214.9,12.2L215.3,11.4L215.7,10.7L216.1,9.9L216.5,9.1L216.8,8.3L217.2,7.5L217.6,6.8L218,6L218.4,5.2L218.8,4.4L219.2,3.6L219.6,2.9L220,2.1L220.4,1.3L220.7,0.5" fill="none" stroke="#2563c9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="173" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="156" y="173" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="208" y="173" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="98" y="212.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="98" y="108.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="98" y="56.5" font-size="13" text-anchor="end" fill="#0f1620">4</text></svg>
+
+a) Bestäm $f(x)$.<br>b) Beräkna $f(20)$.<br>c) För vilket värde på $x$ är funktionsvärdet tre gånger så stort som $x$?`,
+            answer: { value: -3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: '$k =$' },
+                { del: 'a', value: -3, unit: '', etikett: '$m =$' },
+                { del: 'b', value: 37, unit: '' },
+                { del: 'c', value: -3, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Funktionen är linjär, så $f(x) = kx + m$.
+
+Grafen skär *y*-axeln i $(0, -3)$, så $m = -3$.
+
+Grafen går också genom punkten $(2, 1)$. Lutningen är
+
+$$ k = \\frac{\\Delta y}{\\Delta x} = \\frac{1 - (-3)}{2 - 0} = \\frac{4}{2} = 2 $$
+
+Det stämmer med grafen: ett steg åt höger ger två steg uppåt.
+
+**Svar:** $f(x) = 2x - 3$
+
+**b)** Grafen räcker inte till $x = 20$, så vi använder uttrycket från a och ersätter $x$ med 20:
+
+$$ f(20) = 2 \\cdot 20 - 3 = 40 - 3 = 37 $$
+
+**Svar:** $f(20) = 37$
+
+**c)** Funktionsvärdet är $f(x)$, och tre gånger *x*-värdet är $3x$. Villkoret blir ekvationen $f(x) = 3x$. Vi ersätter $f(x)$ med $2x - 3$:
+
+$$ 2x - 3 = 3x $$
+
+$$ 2x - 3 \\mathbin{\\boldsymbol{-}} \\boldsymbol{2x} = 3x \\mathbin{\\boldsymbol{-}} \\boldsymbol{2x} $$
+
+$$ -3 = x $$
+
+Kontroll: $f(-3) = 2 \\cdot (-3) - 3 = -6 - 3 = -9$, och $-9 = 3 \\cdot (-3)$. Stämmer.
+
+Punkten $(-3, -9)$ ligger utanför den ritade delen av grafen, så svaret går inte att läsa av. Det är därför uttrycket från a behövs.
+
+**Svar:** $x = -3$`,
+        },
+        {
+            level: 2,
+            question: `Låt $g(x) = 3x - 5$ och $h(x) = 7 - x$.<br>a) Lös ekvationen $g(x) = 2 \\cdot h(x)$.<br>b) Beräkna $g(x) + 3 \\cdot h(x)$ för $x = 0$ och för $x = 10$.<br>c) Förklara varför $g(x) + 3 \\cdot h(x)$ får samma värde vilket $x$ du än väljer.`,
+            answer: { value: 16, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3.8, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 16, unit: '' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi ersätter $g(x)$ med $3x - 5$ och $h(x)$ med $7 - x$. Hela funktionsvärdet $h(x)$ ska multipliceras med 2, så det måste stå inom parentes:
+
+$$ 3x - 5 = 2(7 - x) $$
+
+$$ 3x - 5 = 14 - 2x $$
+
+$$ 3x - 5 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2x} = 14 - 2x \\mathbin{\\boldsymbol{+}} \\boldsymbol{2x} $$
+
+$$ 5x - 5 = 14 $$
+
+$$ 5x - 5 \\mathbin{\\boldsymbol{+}} \\boldsymbol{5} = 14 \\mathbin{\\boldsymbol{+}} \\boldsymbol{5} $$
+
+$$ 5x = 19 $$
+
+$$ \\frac{5x}{\\boldsymbol{5}} = \\frac{19}{\\boldsymbol{5}} $$
+
+$$ x = 3{,}8 $$
+
+Kontroll: $g(3{,}8) = 3 \\cdot 3{,}8 - 5 = 11{,}4 - 5 = 6{,}4$ och $2 \\cdot h(3{,}8) = 2 \\cdot (7 - 3{,}8) = 2 \\cdot 3{,}2 = 6{,}4$. Stämmer.
+
+**Svar:** $x = 3{,}8$
+
+**b)** För $x = 0$ är $g(0) = 3 \\cdot 0 - 5 = -5$ och $h(0) = 7 - 0 = 7$:
+
+$$ g(0) + 3 \\cdot h(0) = -5 + 3 \\cdot 7 = -5 + 21 = 16 $$
+
+För $x = 10$ är $g(10) = 3 \\cdot 10 - 5 = 25$ och $h(10) = 7 - 10 = -3$:
+
+$$ g(10) + 3 \\cdot h(10) = 25 + 3 \\cdot (-3) = 25 - 9 = 16 $$
+
+**Svar:** Båda gångerna blir värdet 16.
+
+**c)** Vi ersätter funktionsvärdena med sina uttryck, utan att välja något tal för $x$:
+
+$$ g(x) + 3 \\cdot h(x) = 3x - 5 + 3(7 - x) = 3x - 5 + 21 - 3x = 16 $$
+
+När $x$ ökar med 1 ökar $g(x)$ med 3, medan $3 \\cdot h(x)$ minskar med $3 \\cdot 1 = 3$. Termerna $3x$ och $-3x$ tar alltså ut varandra, och kvar blir bara konstanttermerna $-5 + 21 = 16$.
+
+**Svar:** Uttrycket kan förenklas till 16, eftersom *x*-termerna $3x$ och $-3x$ tar ut varandra. Värdet beror därför inte på $x$.`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $f(x) = ax + 4$, där $a$ är en konstant, uppfyller $f(3) = 19$.<br>a) Bestäm $a$.<br>b) Beräkna $f(-2)$.`,
+            answer: { value: -6, unit: '' },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$a =$' },
+                { del: 'b', value: -6, unit: '' },
+            ],
+            solution: `**a)** $f(3) = 19$ betyder att funktionsvärdet blir 19 när $x$ ersätts med 3:
+
+$$ f(3) = a \\cdot 3 + 4 = 3a + 4 $$
+
+Det ger ekvationen
+
+$$ 3a + 4 = 19 $$
+
+$$ 3a + 4 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4} = 19 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4} $$
+
+$$ 3a = 15 $$
+
+$$ \\frac{3a}{\\boldsymbol{3}} = \\frac{15}{\\boldsymbol{3}} $$
+
+$$ a = 5 $$
+
+Kontroll: med $a = 5$ är $f(3) = 5 \\cdot 3 + 4 = 19$. Stämmer.
+
+**Svar:** $a = 5$
+
+**b)** Nu är funktionen $f(x) = 5x + 4$. Vi ersätter $x$ med −2:
+
+$$ f(-2) = 5 \\cdot (-2) + 4 = -10 + 4 = -6 $$
+
+**Svar:** $f(-2) = -6$`,
+        },
+        {
+            level: 3,
+            question: `En linjär funktion $f(x) = kx + m$ uppfyller villkoret $f(f(x)) = 4x + 9$ för alla $x$.<br>a) Visa att $f(x) = 2x + 3$ uppfyller villkoret.<br>b) Bestäm alla linjära funktioner som uppfyller villkoret, och motivera att det inte finns fler.`,
+            answer: { value: -9, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [3, -9], unit: '', etikett: '$m =$' },
+            ],
+            solution: `**Insikten:** $f(f(x))$ räknas inifrån och ut. Det inre funktionsvärdet $f(x) = kx + m$ är ett uttryck, och hela uttrycket sätts in i stället för $x$ i den yttre funktionen. Två räta linjer som har samma värde för varje $x$ är samma linje, så de har samma lutning och samma konstantterm.
+
+**a)** Med $f(x) = 2x + 3$ är det inre funktionsvärdet $2x + 3$. Vi sätter in det i stället för $x$:
+
+$$ f(f(x)) = f(2x + 3) = 2(2x + 3) + 3 = 4x + 6 + 3 = 4x + 9 $$
+
+Det är precis villkoret, så $f(x) = 2x + 3$ uppfyller det.
+
+**b)** Samma räkning med bokstäver i stället för tal:
+
+$$ f(f(x)) = f(kx + m) = k(kx + m) + m = k^2x + km + m $$
+
+Uttrycket $k^2x + (km + m)$ är en linjär funktion med lutningen $k^2$ och konstanttermen $km + m$. Den ska vara samma linje som $4x + 9$, så lutningarna och konstanttermerna måste vara lika:
+
+$$ k^2 = 4 \\qquad \\text{och} \\qquad km + m = 9 $$
+
+Först lutningen. Vi drar roten ur båda led:
+
+$$ k = \\pm\\sqrt{4} $$
+
+$$ k = \\pm 2 $$
+
+Fall 1, $k = 2$. Insättning i $km + m = 9$ ger
+
+$$ 2m + m = 9 $$
+
+$$ 3m = 9 $$
+
+$$ \\frac{3m}{\\boldsymbol{3}} = \\frac{9}{\\boldsymbol{3}} $$
+
+$$ m = 3 $$
+
+Fall 2, $k = -2$. Insättning i $km + m = 9$ ger
+
+$$ -2m + m = 9 $$
+
+$$ -m = 9 $$
+
+$$ \\frac{-m}{\\boldsymbol{-1}} = \\frac{9}{\\boldsymbol{-1}} $$
+
+$$ m = -9 $$
+
+Kontroll av fall 2: $f(f(x)) = f(-2x - 9) = -2(-2x - 9) - 9 = 4x + 18 - 9 = 4x + 9$. Stämmer.
+
+Det finns inga fler: ekvationen $k^2 = 4$ har bara lösningarna $k = 2$ och $k = -2$, och för varje sådant $k$ ger ekvationen $km + m = 9$ exakt ett värde på $m$.
+
+**Svar:** $f(x) = 2x + 3$ och $f(x) = -2x - 9$
+
+**Generell slutsats:** ett villkor som ska gälla för alla $x$ ger en ekvation för varje koefficient. Här gav lutningen en andragradsekvation med två lösningar, och därför finns det två funktioner.`,
+        },
     ],
 
     'ma1c-4.9': [
@@ -112826,7 +115963,7 @@ $$ x = 2 $$
 
 $$ x = 2 $$
 
-Kontroll: $3 \\cdot 2 - 5 = 1$ och $-2 + 3 = 1$ — båda led lika.
+Kontroll: $3 \\cdot 2 - 5 = 1$ och $-2 + 3 = 1$. Båda led är lika.
 
 **Svar:** $x = 2$`,
         },
@@ -112846,11 +115983,11 @@ Kontroll: $3 \\cdot 2 - 5 = 1$ och $-2 + 3 = 1$ — båda led lika.
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Du ska lösa $s = 90t - 30$ och $s = 60t + 45$ grafiskt i GeoGebra. Vad måste du göra med ekvationerna först?`,
             choices: [
                 `Multiplicera båda ekvationerna med 10`,
-                `Ingenting — GeoGebra förstår alla variabelnamn i grafiska lösningar`,
+                `Ingenting, GeoGebra förstår alla variabelnamn i grafiska lösningar`,
                 `Skriva om dem i allmän form`,
                 `Byta variablerna till x och y: \`y = 90x - 30\` och \`y = 60x + 45\``,
             ],
@@ -112871,11 +116008,11 @@ Kontroll: $3 \\cdot 2 - 5 = 1$ och $-2 + 3 = 1$ — båda led lika.
                 `Alla $x$`,
             ],
             correct: 0,
-            solution: `$-2x + 5$ är STÖRRE än $x - 4$ när den fallande linjen $y = -2x + 5$ ligger ÖVER linjen $y = x - 4$ — det gör den till vänster om skärningspunkten:
+            solution: `$-2x + 5$ är STÖRRE än $x - 4$ när den fallande linjen $y = -2x + 5$ ligger ÖVER linjen $y = x - 4$. Det gör den till vänster om skärningspunkten:
 
 $$ x < 3 $$
 
-(Jämför genomgångens exempel, där $-2x + 5 < x - 4$ gav $x > 3$ — motsatt sida.)
+(Jämför genomgångens exempel, där $-2x + 5 < x - 4$ gav $x > 3$, alltså motsatt sida.)
 
 **Svar:** $x < 3$`,
         },
@@ -113076,7 +116213,7 @@ Kontroll med $x = 0$: VL $= 3 \\cdot (0 - 2) + 0 = -6$ och HL $= a \\cdot 0 - 6 
 **Generell slutsats:** två räta linjer kan skära varandra i en punkt (en lösning), vara parallella (ingen lösning) eller sammanfalla (oändligt många lösningar). Grafen visar direkt vilket fall det är.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Ekvationen $ax - 3 = 7 - 2x$, där $a$ är en konstant, löses grafiskt. Linjerna $y = ax - 3$ och $y = 7 - 2x$ skär varandra i en punkt med *y*-koordinaten 3.<br>a) Bestäm ekvationens lösning.<br>b) Bestäm $a$.`,
             answer: { value: 3, unit: '' },
             delsvar: [
@@ -113118,6 +116255,283 @@ Kontroll: med $a = 3$ är ekvationen $3x - 3 = 7 - 2x$. Insättning av $x = 2$ g
 **Svar:** $a = 3$
 
 **Generell slutsats:** skärningspunktens *y*-koordinat är inte lösningen, men den är det gemensamma värdet för båda leden. Det kan användas baklänges för att bestämma en okänd konstant.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar graferna till $y = 0{,}5x + 2$ och $y = -x + 5$.
+
+<svg viewBox="-30 -22 292 238" width="396" height="323" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en blå stigande linje och en röd fallande linje som skär varandra."><line x1="0" y1="0" x2="0" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="240" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="240" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="240" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="240" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="240" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="240" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="240" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="240" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="248" y2="180" stroke="#0f1620" stroke-width="1.6"/><polygon points="256,180 246,175.5 246,184.5" fill="#0f1620"/><line x1="30" y1="210" x2="30" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="30,-16 25.5,-6 34.5,-6" fill="#0f1620"/><text x="254" y="198" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="39" y="-4" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="0" y="196" font-size="13" text-anchor="middle" fill="#0f1620">−1</text><text x="60" y="196" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="90" y="196" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="120" y="196" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="150" y="196" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="180" y="196" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="210" y="196" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="24" y="214.5" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="24" y="154.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="24" y="124.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="24" y="94.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="24" y="64.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="24" y="34.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><line x1="0" y1="135" x2="240" y2="15" stroke="#2563c9" stroke-width="2.2"/><text x="237" y="4.5" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = 0,5<tspan font-style="italic">x</tspan> + 2</text><line x1="0" y1="0" x2="210" y2="210" stroke="#c8324a" stroke-width="2.2"/><text x="60" y="12" font-size="14" text-anchor="start" fill="#c8324a"><tspan font-style="italic">y</tspan> = −<tspan font-style="italic">x</tspan> + 5</text></svg>
+
+Använd figuren för att lösa ekvationen $0{,}5x + 2 = -x + 5$.`,
+            answer: { value: 2, unit: '' },
+            solution: `VL $= 0{,}5x + 2$ och HL $= -x + 5$. Graferna till $y = \\mathrm{VL}$ och $y = \\mathrm{HL}$ är de två linjerna i figuren.
+
+Linjerna skär varandra i punkten $(2, 3)$. I skärningspunkten har båda leden samma värde, och lösningen är skärningspunktens *x*-koordinat.
+
+Kontroll: VL $= 0{,}5 \\cdot 2 + 2 = 3$ och HL $= -2 + 5 = 3$. Leden är lika.
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 1,
+            question: `Ekvationen $1{,}5t + 4 = 10 - 0{,}5t$ ska lösas grafiskt i GeoGebra. Vad ska skrivas in?`,
+            choices: [
+                `\`y = 1,5t + 4\` och \`y = 10 - 0,5t\``,
+                `\`y = 1.5x + 4\` och \`y = 10 - 0.5x\``,
+                `\`y = 1.5t + 4\` och \`y = 10 - 0.5t\``,
+                `\`1.5x + 4 = 10 - 0.5x\``,
+            ],
+            correct: 1,
+            solution: `Två saker måste ändras innan ekvationen skrivs in i GeoGebra:
+
+- I grafiska lösningar förstår GeoGebra bara variablerna $x$ och $y$, så $t$ byts mot $x$.
+- Decimaltal skrivs med punkt, så 1,5 skrivs \`1.5\` och 0,5 skrivs \`0.5\`.
+
+Vänster och höger led ritas som var sin graf, \`y = 1.5x + 4\` och \`y = 10 - 0.5x\`. Skärningspunktens *x*-koordinat är lösningen, och den tolkas sedan tillbaka som $t$. (Här skär linjerna varandra i $(3;\\ 8{,}5)$, så $t = 3$.)
+
+**Svar:** \`y = 1.5x + 4\` och \`y = 10 - 0.5x\``,
+        },
+        {
+            level: 1,
+            question: `Figuren visar graferna till $y = x - 1$ och $y = -0{,}5x + 2$.
+
+<svg viewBox="-30 -22 292 268" width="396" height="364" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en blå stigande linje och en röd fallande linje som skär varandra."><line x1="0" y1="0" x2="0" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="240" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="240" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="240" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="240" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="240" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="240" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="240" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="240" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="248" y2="150" stroke="#0f1620" stroke-width="1.6"/><polygon points="256,150 246,145.5 246,154.5" fill="#0f1620"/><line x1="30" y1="240" x2="30" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="30,-16 25.5,-6 34.5,-6" fill="#0f1620"/><text x="254" y="168" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="39" y="-4" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="0" y="166" font-size="13" text-anchor="middle" fill="#0f1620">−1</text><text x="60" y="166" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="90" y="166" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="120" y="166" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="150" y="166" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="210" y="166" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="24" y="244.5" font-size="13" text-anchor="end" fill="#0f1620">−3</text><text x="24" y="214.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="24" y="184.5" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="24" y="124.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="24" y="64.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="24" y="34.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><line x1="0" y1="210" x2="210" y2="0" stroke="#2563c9" stroke-width="2.2"/><text x="141" y="21" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> − 1</text><line x1="0" y1="75" x2="240" y2="195" stroke="#c8324a" stroke-width="2.2"/><text x="237" y="228" font-size="14" text-anchor="end" fill="#c8324a"><tspan font-style="italic">y</tspan> = −0,5<tspan font-style="italic">x</tspan> + 2</text></svg>
+
+Använd figuren för att lösa olikheten $x - 1 > -0{,}5x + 2$.`,
+            delsvar: [
+                { olikhet: 'x > 2' },
+            ],
+            solution: `Linjerna skär varandra i punkten $(2, 1)$. Där är leden lika stora.
+
+Olikheten frågar när $x - 1$ är STÖRRE ÄN $-0{,}5x + 2$, alltså när den blå linjen $y = x - 1$ ligger *ovanför* den röda linjen $y = -0{,}5x + 2$. Det gör den till höger om skärningspunkten, det vill säga när $x > 2$. Själva skärningspunkten ingår inte, eftersom leden där är lika och inte det ena större än det andra.
+
+Kontroll med $x = 4$: VL $= 4 - 1 = 3$ och HL $= -0{,}5 \\cdot 4 + 2 = 0$. Eftersom $3 > 0$ gäller olikheten.
+
+**Svar:** $x > 2$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar graferna till $y = x^2 - 2$ och $y = x$.
+
+<svg viewBox="-30 -22 292 268" width="396" height="364" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en blå parabel och en röd rät linje genom origo som skär parabeln i två punkter."><line x1="0" y1="0" x2="0" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="240" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="240" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="240" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="240" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="240" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="240" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="240" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="240" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="248" y2="150" stroke="#0f1620" stroke-width="1.6"/><polygon points="256,150 246,145.5 246,154.5" fill="#0f1620"/><line x1="120" y1="240" x2="120" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="120,-16 115.5,-6 124.5,-6" fill="#0f1620"/><text x="254" y="168" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="129" y="-4" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="0" y="166" font-size="13" text-anchor="middle" fill="#0f1620">−4</text><text x="30" y="166" font-size="13" text-anchor="middle" fill="#0f1620">−3</text><text x="60" y="166" font-size="13" text-anchor="middle" fill="#0f1620">−2</text><text x="150" y="166" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="180" y="166" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="210" y="166" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="114" y="244.5" font-size="13" text-anchor="end" fill="#0f1620">−3</text><text x="114" y="184.5" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="114" y="124.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="114" y="94.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="114" y="64.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="114" y="34.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><polyline points="40.8,0.9 41.4,4.1 42,7.2 42.6,10.3 43.2,13.4 43.8,16.5 44.4,19.5 45,22.5 45.6,25.5 46.2,28.5 46.8,31.4 47.4,34.3 48,37.2 48.6,40.1 49.2,42.9 49.8,45.7 50.4,48.5 51,51.3 51.6,54 52.2,56.8 52.8,59.5 53.4,62.1 54,64.8 54.6,67.4 55.2,70 55.8,72.6 56.4,75.2 57,77.7 57.6,80.2 58.2,82.7 58.8,85.2 59.4,87.6 60,90 60.6,92.4 61.2,94.8 61.8,97.1 62.4,99.4 63,101.7 63.6,104 64.2,106.2 64.8,108.4 65.4,110.6 66,112.8 66.6,114.9 67.2,117.1 67.8,119.2 68.4,121.2 69,123.3 69.6,125.3 70.2,127.3 70.8,129.3 71.4,131.3 72,133.2 72.6,135.1 73.2,137 73.8,138.9 74.4,140.7 75,142.5 75.6,144.3 76.2,146.1 76.8,147.8 77.4,149.5 78,151.2 78.6,152.9 79.2,154.5 79.8,156.1 80.4,157.7 81,159.3 81.6,160.8 82.2,162.4 82.8,163.9 83.4,165.3 84,166.8 84.6,168.2 85.2,169.6 85.8,171 86.4,172.4 87,173.7 87.6,175 88.2,176.3 88.8,177.6 89.4,178.8 90,180 90.6,181.2 91.2,182.4 91.8,183.5 92.4,184.6 93,185.7 93.6,186.8 94.2,187.8 94.8,188.8 95.4,189.8 96,190.8 96.6,191.7 97.2,192.7 97.8,193.6 98.4,194.4 99,195.3 99.6,196.1 100.2,196.9 100.8,197.7 101.4,198.5 102,199.2 102.6,199.9 103.2,200.6 103.8,201.3 104.4,201.9 105,202.5 105.6,203.1 106.2,203.7 106.8,204.2 107.4,204.7 108,205.2 108.6,205.7 109.2,206.1 109.8,206.5 110.4,206.9 111,207.3 111.6,207.6 112.2,208 112.8,208.3 113.4,208.5 114,208.8 114.6,209 115.2,209.2 115.8,209.4 116.4,209.6 117,209.7 117.6,209.8 118.2,209.9 118.8,210 119.4,210 120,210 120.6,210 121.2,210 121.8,209.9 122.4,209.8 123,209.7 123.6,209.6 124.2,209.4 124.8,209.2 125.4,209 126,208.8 126.6,208.5 127.2,208.3 127.8,208 128.4,207.6 129,207.3 129.6,206.9 130.2,206.5 130.8,206.1 131.4,205.7 132,205.2 132.6,204.7 133.2,204.2 133.8,203.7 134.4,203.1 135,202.5 135.6,201.9 136.2,201.3 136.8,200.6 137.4,199.9 138,199.2 138.6,198.5 139.2,197.7 139.8,196.9 140.4,196.1 141,195.3 141.6,194.4 142.2,193.6 142.8,192.7 143.4,191.7 144,190.8 144.6,189.8 145.2,188.8 145.8,187.8 146.4,186.8 147,185.7 147.6,184.6 148.2,183.5 148.8,182.4 149.4,181.2 150,180 150.6,178.8 151.2,177.6 151.8,176.3 152.4,175 153,173.7 153.6,172.4 154.2,171 154.8,169.6 155.4,168.2 156,166.8 156.6,165.3 157.2,163.9 157.8,162.4 158.4,160.8 159,159.3 159.6,157.7 160.2,156.1 160.8,154.5 161.4,152.9 162,151.2 162.6,149.5 163.2,147.8 163.8,146.1 164.4,144.3 165,142.5 165.6,140.7 166.2,138.9 166.8,137 167.4,135.1 168,133.2 168.6,131.3 169.2,129.3 169.8,127.3 170.4,125.3 171,123.3 171.6,121.2 172.2,119.2 172.8,117.1 173.4,114.9 174,112.8 174.6,110.6 175.2,108.4 175.8,106.2 176.4,104 177,101.7 177.6,99.4 178.2,97.1 178.8,94.8 179.4,92.4 180,90 180.6,87.6 181.2,85.2 181.8,82.7 182.4,80.2 183,77.7 183.6,75.2 184.2,72.6 184.8,70 185.4,67.4 186,64.8 186.6,62.1 187.2,59.5 187.8,56.8 188.4,54 189,51.3 189.6,48.5 190.2,45.7 190.8,42.9 191.4,40.1 192,37.2 192.6,34.3 193.2,31.4 193.8,28.5 194.4,25.5 195,22.5 195.6,19.5 196.2,16.5 196.8,13.4 197.4,10.3 198,7.2 198.6,4.1 199.2,0.9" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="37.5" y="12" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan>² − 2</text><line x1="30" y1="240" x2="240" y2="30" stroke="#c8324a" stroke-width="2.2"/><text x="238.5" y="72" font-size="14" text-anchor="end" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan></text></svg>
+
+Använd figuren för att lösa ekvationen $x^2 - 2 = x$.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { values: [-1, 2], unit: '', etikett: '$x =$' },
+            ],
+            solution: `VL $= x^2 - 2$ ger parabeln och HL $= x$ ger den räta linjen. Linjen skär parabeln i två punkter, $(-1, -1)$ och $(2, 2)$, så ekvationen har två lösningar: skärningspunkternas *x*-koordinater.
+
+Kontroll:
+
+- $x = -1$: VL $= (-1)^2 - 2 = -1$ och HL $= -1$. Leden är lika.
+- $x = 2$: VL $= 2^2 - 2 = 2$ och HL $= 2$. Leden är lika.
+
+**Svar:** $x = -1$ och $x = 2$`,
+        },
+        {
+            level: 2,
+            question: `Taxibolag A tar $60\\ \\mathrm{kr}$ i startavgift och $11{,}50\\ \\mathrm{kr}$ per kilometer. Taxibolag B tar $35\\ \\mathrm{kr}$ i startavgift och $14\\ \\mathrm{kr}$ per kilometer.<br>a) Ställ upp en ekvation för hur lång en resa är när bolagen tar lika mycket betalt, och lös den grafiskt. Svara i km.<br>b) Vilket bolag är billigast för en resa på $15\\ \\mathrm{km}$? Motivera med hjälp av graferna.`,
+            answer: { value: 10, unit: 'km' },
+            delsvar: [
+                { del: 'a', value: 10, unit: 'km' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi låter $x$ vara resans längd i km. Då kostar resan
+
+- med bolag A: $60 + 11{,}5x$ kronor,
+- med bolag B: $35 + 14x$ kronor.
+
+Bolagen tar lika mycket betalt när
+
+$$ 60 + 11{,}5x = 35 + 14x $$
+
+I GeoGebra skriver vi \`y = 60 + 11.5x\` och \`y = 35 + 14x\` (decimalpunkt i stället för komma). Vi tar fram skärningspunkten med *Skärning mellan två objekt*:
+
+<svg viewBox="-34 -22 356 286" width="483" height="388" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två stigande linjer för taxibolagens kostnad. De skär varandra i punkten 10 komma 175."><line x1="0" y1="0" x2="0" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="15" y1="0" x2="15" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="45" y1="0" x2="45" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="75" y1="0" x2="75" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="105" y1="0" x2="105" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="135" y1="0" x2="135" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="165" y1="0" x2="165" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="195" y1="0" x2="195" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="225" y1="0" x2="225" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="255" y1="0" x2="255" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="270" y1="0" x2="270" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285" y1="0" x2="285" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300" y1="0" x2="300" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="300" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="220" x2="300" y2="220" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="200" x2="300" y2="200" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="300" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="160" x2="300" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="140" x2="300" y2="140" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="300" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="100" x2="300" y2="100" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="80" x2="300" y2="80" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="300" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="40" x2="300" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="20" x2="300" y2="20" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="300" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="308" y2="240" stroke="#0f1620" stroke-width="1.6"/><polygon points="316,240 306,235.5 306,244.5" fill="#0f1620"/><line x1="0" y1="240" x2="0" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-16 -4.5,-6 4.5,-6" fill="#0f1620"/><text x="314" y="258" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> (km)</text><text x="9" y="-4" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan> (kr)</text><text x="75" y="256" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="150" y="256" font-size="13" text-anchor="middle" fill="#0f1620">10</text><text x="225" y="256" font-size="13" text-anchor="middle" fill="#0f1620">15</text><text x="-6" y="204.5" font-size="13" text-anchor="end" fill="#0f1620">50</text><text x="-6" y="164.5" font-size="13" text-anchor="end" fill="#0f1620">100</text><text x="-6" y="124.5" font-size="13" text-anchor="end" fill="#0f1620">150</text><text x="-6" y="84.5" font-size="13" text-anchor="end" fill="#0f1620">200</text><text x="-6" y="44.5" font-size="13" text-anchor="end" fill="#0f1620">250</text><text x="-6" y="256" font-size="13" text-anchor="end" fill="#0f1620">0</text><line x1="0" y1="192" x2="300" y2="8" stroke="#2563c9" stroke-width="2.2"/><text x="18" y="144" font-size="14" text-anchor="start" fill="#2563c9">Bolag A</text><line x1="0" y1="212" x2="283.5" y2="0.3" stroke="#c8324a" stroke-width="2.2"/><text x="195" y="44" font-size="14" text-anchor="end" fill="#c8324a">Bolag B</text><circle cx="150" cy="100" r="3.8" fill="#2563c9"/><text x="160" y="114" font-size="13" text-anchor="start" fill="#2563c9">(10, 175)</text></svg>
+
+Skärningspunkten är $(10, 175)$. *x*-koordinaten är resans längd, och *y*-koordinaten visar att båda bolagen då tar $175\\ \\mathrm{kr}$.
+
+Kontroll: $60 + 11{,}5 \\cdot 10 = 175$ och $35 + 14 \\cdot 10 = 175$.
+
+**Svar:** $60 + 11{,}5x = 35 + 14x$, som ger $x = 10$. Bolagen tar lika mycket för en resa på $10\\ \\mathrm{km}$.
+
+**b)** Till höger om skärningspunkten ligger linjen för bolag B ovanför linjen för bolag A, eftersom B tar mer per kilometer. För alla resor längre än $10\\ \\mathrm{km}$ är alltså bolag A billigast.
+
+Kontroll med $15\\ \\mathrm{km}$: bolag A tar $60 + 11{,}5 \\cdot 15 = 232{,}50\\ \\mathrm{kr}$ och bolag B tar $35 + 14 \\cdot 15 = 245\\ \\mathrm{kr}$.
+
+**Svar:** Bolag A, eftersom dess linje ligger under linjen för bolag B för alla resor längre än $10\\ \\mathrm{km}$.`,
+        },
+        {
+            level: 2,
+            question: `Sara ska lösa ekvationen $2(x + 1) = 0{,}5x + 5$ grafiskt. Hon skriver in \`y = 2x + 1\` och \`y = 0.5x + 5\` i GeoGebra och får skärningspunkten $(2{,}67;\\ 6{,}33)$.<br>a) Vilket fel har Sara gjort?<br>b) Lös ekvationen grafiskt på rätt sätt och kontrollera svaret.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Vid en grafisk lösning ska graferna vara $y = \\mathrm{VL}$ och $y = \\mathrm{HL}$, och här är VL $= 2(x + 1)$. När parentesen multipliceras in multipliceras båda termerna med 2:
+
+$$ 2(x + 1) = 2 \\cdot x + 2 \\cdot 1 = 2x + 2 $$
+
+Sara har bara multiplicerat in tvåan i den första termen och fått $2x + 1$. Hennes linje är alltså inte grafen till VL, och hennes skärningspunkt löser en annan ekvation, $2x + 1 = 0{,}5x + 5$.
+
+Kontroll av Saras punkt: $x = 2{,}67$ ger $2(2{,}67 + 1) \\approx 7{,}3$ och $0{,}5 \\cdot 2{,}67 + 5 \\approx 6{,}3$. Leden är inte lika, så $x = 2{,}67$ är ingen lösning.
+
+**Svar:** Sara har multiplicerat in 2 bara i $x$. VL är $2x + 2$, inte $2x + 1$.
+
+**b)** GeoGebra förstår parenteser, så vi kan skriva in VL som det står: \`y = 2(x + 1)\` och \`y = 0.5x + 5\`. Med *Skärning mellan två objekt* får vi skärningspunkten $(2, 6)$. Lösningen är skärningspunktens *x*-koordinat.
+
+Kontroll: VL $= 2(2 + 1) = 6$ och HL $= 0{,}5 \\cdot 2 + 5 = 6$. Leden är lika.
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar graferna till $y = \\dfrac{6}{x}$ och $y = 5 - x$ för $x > 0$.
+
+<svg viewBox="-30 -22 292 298" width="396" height="404" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med en blå kurva som faller brant och planar ut, och en röd fallande rät linje som skär kurvan i två punkter."><line x1="0" y1="0" x2="0" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="270" x2="240" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="240" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="240" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="240" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="240" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="240" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="240" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="240" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="240" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="248" y2="210" stroke="#0f1620" stroke-width="1.6"/><polygon points="256,210 246,205.5 246,214.5" fill="#0f1620"/><line x1="30" y1="270" x2="30" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="30,-16 25.5,-6 34.5,-6" fill="#0f1620"/><text x="254" y="228" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="39" y="-4" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="0" y="226" font-size="13" text-anchor="middle" fill="#0f1620">−1</text><text x="60" y="226" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="90" y="226" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="120" y="226" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="150" y="226" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="180" y="226" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="210" y="226" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="24" y="274.5" font-size="13" text-anchor="end" fill="#0f1620">−2</text><text x="24" y="244.5" font-size="13" text-anchor="end" fill="#0f1620">−1</text><text x="24" y="184.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="24" y="154.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="24" y="124.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="24" y="94.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="24" y="64.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="24" y="34.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><polyline points="55.8,0.7 56.3,4.4 56.7,7.9 57.2,11.3 57.6,14.6 58.1,17.8 58.6,20.9 59,23.9 59.5,26.8 59.9,29.7 60.4,32.4 60.9,35 61.3,37.6 61.8,40.1 62.2,42.5 62.7,44.9 63.2,47.2 63.6,49.4 64.1,51.6 64.5,53.7 65,55.8 65.5,57.8 65.9,59.7 66.4,61.6 66.9,63.5 67.3,65.3 67.8,67 68.2,68.8 68.7,70.4 69.2,72.1 69.6,73.7 70.1,75.3 70.5,76.8 71,78.3 71.5,79.7 71.9,81.2 72.4,82.6 72.8,83.9 73.3,85.3 73.8,86.6 74.2,87.9 74.7,89.1 75.1,90.4 75.6,91.6 76.1,92.8 76.5,93.9 77,95.1 77.4,96.2 77.9,97.3 78.4,98.3 78.8,99.4 79.3,100.4 79.7,101.4 80.2,102.4 80.7,103.4 81.1,104.4 81.6,105.3 82,106.3 82.5,107.2 83,108.1 83.4,108.9 83.9,109.8 84.4,110.6 84.8,111.5 85.3,112.3 85.7,113.1 86.2,113.9 86.7,114.7 87.1,115.5 87.6,116.2 88,117 88.5,117.7 89,118.4 89.4,119.1 89.9,119.8 90.3,120.5 90.8,121.2 91.3,121.8 91.7,122.5 92.2,123.2 92.6,123.8 93.1,124.4 93.6,125 94,125.7 94.5,126.3 94.9,126.8 95.4,127.4 95.9,128 96.3,128.6 96.8,129.1 97.2,129.7 97.7,130.2 98.2,130.8 98.6,131.3 99.1,131.8 99.5,132.4 100,132.9 100.5,133.4 100.9,133.9 101.4,134.4 101.9,134.8 102.3,135.3 102.8,135.8 103.2,136.3 103.7,136.7 104.2,137.2 104.6,137.6 105.1,138.1 105.5,138.5 106,138.9 106.5,139.4 106.9,139.8 107.4,140.2 107.8,140.6 108.3,141 108.8,141.4 109.2,141.8 109.7,142.2 110.1,142.6 110.6,143 111.1,143.4 111.5,143.8 112,144.1 112.4,144.5 112.9,144.9 113.4,145.2 113.8,145.6 114.3,145.9 114.7,146.3 115.2,146.6 115.7,147 116.1,147.3 116.6,147.6 117,148 117.5,148.3 118,148.6 118.4,148.9 118.9,149.2 119.3,149.6 119.8,149.9 120.3,150.2 120.7,150.5 121.2,150.8 121.7,151.1 122.1,151.4 122.6,151.7 123,152 123.5,152.2 124,152.5 124.4,152.8 124.9,153.1 125.3,153.4 125.8,153.6 126.3,153.9 126.7,154.2 127.2,154.4 127.6,154.7 128.1,155 128.6,155.2 129,155.5 129.5,155.7 129.9,156 130.4,156.2 130.9,156.5 131.3,156.7 131.8,156.9 132.2,157.2 132.7,157.4 133.2,157.7 133.6,157.9 134.1,158.1 134.5,158.3 135,158.6 135.5,158.8 135.9,159 136.4,159.2 136.8,159.5 137.3,159.7 137.8,159.9 138.2,160.1 138.7,160.3 139.2,160.5 139.6,160.7 140.1,160.9 140.5,161.1 141,161.3 141.5,161.5 141.9,161.7 142.4,161.9 142.8,162.1 143.3,162.3 143.8,162.5 144.2,162.7 144.7,162.9 145.1,163.1 145.6,163.3 146.1,163.5 146.5,163.7 147,163.8 147.4,164 147.9,164.2 148.4,164.4 148.8,164.6 149.3,164.7 149.7,164.9 150.2,165.1 150.7,165.2 151.1,165.4 151.6,165.6 152,165.8 152.5,165.9 153,166.1 153.4,166.2 153.9,166.4 154.3,166.6 154.8,166.7 155.3,166.9 155.7,167.1 156.2,167.2 156.6,167.4 157.1,167.5 157.6,167.7 158,167.8 158.5,168 159,168.1 159.4,168.3 159.9,168.4 160.3,168.6 160.8,168.7 161.3,168.9 161.7,169 162.2,169.1 162.6,169.3 163.1,169.4 163.6,169.6 164,169.7 164.5,169.8 164.9,170 165.4,170.1 165.9,170.3 166.3,170.4 166.8,170.5 167.2,170.7 167.7,170.8 168.2,170.9 168.6,171 169.1,171.2 169.5,171.3 170,171.4 170.5,171.6 170.9,171.7 171.4,171.8 171.8,171.9 172.3,172.1 172.8,172.2 173.2,172.3 173.7,172.4 174.1,172.5 174.6,172.7 175.1,172.8 175.5,172.9 176,173 176.5,173.1 176.9,173.2 177.4,173.4 177.8,173.5 178.3,173.6 178.8,173.7 179.2,173.8 179.7,173.9 180.1,174 180.6,174.1 181.1,174.3 181.5,174.4 182,174.5 182.4,174.6 182.9,174.7 183.4,174.8 183.8,174.9 184.3,175 184.7,175.1 185.2,175.2 185.7,175.3 186.1,175.4 186.6,175.5 187,175.6 187.5,175.7 188,175.8 188.4,175.9 188.9,176 189.3,176.1 189.8,176.2 190.3,176.3 190.7,176.4 191.2,176.5 191.6,176.6 192.1,176.7 192.6,176.8 193,176.9 193.5,177 194,177.1 194.4,177.2 194.9,177.2 195.3,177.3 195.8,177.4 196.3,177.5 196.7,177.6 197.2,177.7 197.6,177.8 198.1,177.9 198.6,178 199,178.1 199.5,178.1 199.9,178.2 200.4,178.3 200.9,178.4 201.3,178.5 201.8,178.6 202.2,178.6 202.7,178.7 203.2,178.8 203.6,178.9 204.1,179 204.5,179.1 205,179.1 205.5,179.2 205.9,179.3 206.4,179.4 206.8,179.5 207.3,179.5 207.8,179.6 208.2,179.7 208.7,179.8 209.1,179.9 209.6,179.9 210.1,180 210.5,180.1 211,180.2 211.4,180.2 211.9,180.3 212.4,180.4 212.8,180.5 213.3,180.5 213.8,180.6 214.2,180.7 214.7,180.8 215.1,180.8 215.6,180.9 216.1,181 216.5,181 217,181.1 217.4,181.2 217.9,181.3 218.4,181.3 218.8,181.4 219.3,181.5 219.7,181.5 220.2,181.6 220.7,181.7 221.1,181.7 221.6,181.8 222,181.9 222.5,181.9 223,182 223.4,182.1 223.9,182.1 224.3,182.2 224.8,182.3 225.3,182.3 225.7,182.4 226.2,182.5 226.6,182.5 227.1,182.6 227.6,182.7 228,182.7 228.5,182.8 228.9,182.9 229.4,182.9 229.9,183 230.3,183 230.8,183.1 231.3,183.2 231.7,183.2 232.2,183.3 232.6,183.4 233.1,183.4 233.6,183.5 234,183.5 234.5,183.6 234.9,183.7 235.4,183.7 235.9,183.8 236.3,183.8 236.8,183.9 237.2,183.9 237.7,184 238.2,184.1 238.6,184.1 239.1,184.2 239.5,184.2 240,184.3" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="237" y="169.5" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = 6/<tspan font-style="italic">x</tspan></text><line x1="30" y1="60" x2="240" y2="270" stroke="#c8324a" stroke-width="2.2"/><text x="37.5" y="168" font-size="14" text-anchor="start" fill="#c8324a"><tspan font-style="italic">y</tspan> = 5 − <tspan font-style="italic">x</tspan></text></svg>
+
+a) Lös ekvationen $\\dfrac{6}{x} = 5 - x$ för $x > 0$.<br>b) För vilka $x > 0$ gäller olikheten $\\dfrac{6}{x} < 5 - x$?`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', values: [2, 3], unit: '', etikett: '$x =$' },
+                { del: 'b', olikhet: '2 < x < 3' },
+            ],
+            solution: `**a)** Den blå kurvan är $y = \\dfrac{6}{x}$ och den röda linjen är $y = 5 - x$. De skär varandra i två punkter, $(2, 3)$ och $(3, 2)$. Lösningarna är skärningspunkternas *x*-koordinater.
+
+Kontroll:
+
+- $x = 2$: VL $= \\dfrac{6}{2} = 3$ och HL $= 5 - 2 = 3$.
+- $x = 3$: VL $= \\dfrac{6}{3} = 2$ och HL $= 5 - 3 = 2$.
+
+**Svar:** $x = 2$ och $x = 3$
+
+**b)** Olikheten frågar när $\\dfrac{6}{x}$ är MINDRE ÄN $5 - x$, alltså när den blå kurvan ligger *under* den röda linjen. I figuren gör den det mellan skärningspunkterna. Till vänster om $x = 2$ och till höger om $x = 3$ ligger kurvan ovanför linjen.
+
+Kontroll med ett tal i varje del:
+
+- $x = 1$: VL $= 6$ och HL $= 4$. Olikheten gäller inte.
+- $x = 2{,}5$: VL $= \\dfrac{6}{2{,}5} = 2{,}4$ och HL $= 5 - 2{,}5 = 2{,}5$. Eftersom $2{,}4 < 2{,}5$ gäller olikheten.
+- $x = 4$: VL $= 1{,}5$ och HL $= 1$. Olikheten gäller inte.
+
+**Svar:** $2 < x < 3$`,
+        },
+        {
+            level: 2,
+            question: `Ljus A är $24\\ \\mathrm{cm}$ långt och brinner ned $2\\ \\mathrm{cm}$ per timme. Ljus B är $18\\ \\mathrm{cm}$ långt och brinner ned $1{,}2\\ \\mathrm{cm}$ per timme. Båda tänds samtidigt. Elin ritar ljusens längd som funktion av tiden i GeoGebra och får skärningspunkten $(7{,}5;\\ 9)$. Vad betyder skärningspunkten?`,
+            choices: [
+                `Efter 9 timmar är båda ljusen $7{,}5\\ \\mathrm{cm}$ långa.`,
+                `Ljus A brinner ut efter 7,5 timmar.`,
+                `Efter 7,5 timmar är båda ljusen $9\\ \\mathrm{cm}$ långa.`,
+                `Ljusen har brunnit ned 9 cm var efter 7,5 timmar.`,
+            ],
+            correct: 2,
+            solution: `Med $x$ timmar efter tändningen är ljusens längder $24 - 2x$ och $18 - 1{,}2x$ centimeter. Elin har ritat \`y = 24 - 2x\` och \`y = 18 - 1.2x\`, så *x* står för tiden i timmar och *y* för längden i centimeter.
+
+I skärningspunkten $(7{,}5;\\ 9)$ har graferna samma *y*-värde. Efter 7,5 timmar har ljusen alltså samma längd, 9 cm.
+
+Kontroll: $24 - 2 \\cdot 7{,}5 = 9$ och $18 - 1{,}2 \\cdot 7{,}5 = 9$.
+
+De andra alternativen stämmer inte: koordinaterna kan inte byta plats, ljus A är 9 cm långt och inte slut efter 7,5 timmar, och ljusen har brunnit ned olika mycket (A med 15 cm och B med 9 cm).
+
+**Svar:** Efter 7,5 timmar är båda ljusen $9\\ \\mathrm{cm}$ långa.`,
+        },
+        {
+            level: 2,
+            question: `En kopp kaffe svalnar. Kaffets temperatur $T$ °C efter $t$ minuter kan beskrivas med $T = 20 + 70 \\cdot 0{,}96^t$.<br>a) Efter hur lång tid är kaffet $55\\ \\mathrm{°C}$? Lös grafiskt och svara i hela minuter.<br>b) Hur länge är kaffets temperatur mellan $55\\ \\mathrm{°C}$ och $65\\ \\mathrm{°C}$? Svara i minuter med en decimal.`,
+            answer: { value: 17, unit: 'min' },
+            delsvar: [
+                { del: 'a', value: 17, unit: 'min' },
+                { del: 'b', value: 6.2, unit: 'min', tol: 0.01 },
+            ],
+            solution: `**a)** Kaffet är $55\\ \\mathrm{°C}$ när
+
+$$ 20 + 70 \\cdot 0{,}96^t = 55 $$
+
+GeoGebra förstår bara $x$ och $y$ och vill ha decimalpunkt, så vi skriver \`y = 20 + 70*0.96^x\` och \`y = 55\`. Den vågräta linjen skär kurvan i en punkt, som vi tar fram med *Skärning mellan två objekt*: $(16{,}98\\ldots;\\ 55)$. *x*-koordinaten är tiden i minuter.
+
+Kontroll: $20 + 70 \\cdot 0{,}96^{17} \\approx 54{,}97$, alltså mycket nära $55$.
+
+**Svar:** Efter cirka 17 minuter
+
+**b)** Vi ritar även \`y = 65\` och tar fram skärningen med kurvan: $(10{,}82\\ldots;\\ 65)$. Kaffet är $65\\ \\mathrm{°C}$ efter cirka 10,8 minuter och $55\\ \\mathrm{°C}$ efter cirka 17,0 minuter. Kurvan är fallande, så mellan de två tidpunkterna ligger temperaturen mellan $55\\ \\mathrm{°C}$ och $65\\ \\mathrm{°C}$.
+
+Vi räknar med de oavrundade värdena:
+
+$$ 16{,}979\\ldots - 10{,}823\\ldots \\approx 6{,}2 $$
+
+Rimligt? Kaffet svalnar 10 grader på drygt 6 minuter, knappt 2 grader per minut, vilket stämmer med att det svalnar fort när det är varmt.
+
+**Svar:** Cirka 6,2 minuter`,
+        },
+        {
+            level: 3,
+            question: `Tre gym tar så här mycket betalt per månad:
+
+| Gym | Månadskostnad |
+|---|---|
+| A | $400\\ \\mathrm{kr}$, oavsett antal besök |
+| B | $150\\ \\mathrm{kr}$ plus $25\\ \\mathrm{kr}$ per besök |
+| C | $60\\ \\mathrm{kr}$ per besök |
+
+a) Undersök med grafritande hjälpmedel vilket gym som är billigast för olika antal besök i månaden.<br>b) Gym C vill sänka sitt pris per besök så att det blir billigast av de tre för alla som tränar högst 12 gånger i månaden. Gym A och B behåller sina priser. Vad får priset per besök högst vara, i hela kronor?`,
+            answer: { value: 33, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 33, unit: 'kr' },
+            ],
+            solution: `**Insikten:** med tre gym räcker det inte med en skärningspunkt. Det billigaste gymmet är den linje som ligger *lägst* i figuren, och vilken linje det är ändras varje gång två linjer korsar varandra.
+
+**a)** Vi låter $x$ vara antalet besök i månaden. Då kostar
+
+- gym A: $400$ kronor,
+- gym B: $150 + 25x$ kronor,
+- gym C: $60x$ kronor.
+
+I GeoGebra skriver vi \`y = 400\`, \`y = 150 + 25x\` och \`y = 60x\`, och tar fram skärningspunkterna med *Skärning mellan två objekt*:
+
+<svg viewBox="-36 -22 364 286" width="491" height="386" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre linjer för gymmens månadskostnad: en vågrät för gym A, en stigande för gym B och en brantare stigande genom origo för gym C. C och B skär varandra vid 4,29 besök och B och A vid 10 besök."><line x1="0" y1="0" x2="0" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20" y1="0" x2="20" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="0" x2="40" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="80" y1="0" x2="80" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100" y1="0" x2="100" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="140" y1="0" x2="140" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200" y1="0" x2="200" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="260" y1="0" x2="260" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="280" y1="0" x2="280" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="280" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="220" x2="280" y2="220" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="200" x2="280" y2="200" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="280" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="160" x2="280" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="140" x2="280" y2="140" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="280" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="100" x2="280" y2="100" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="80" x2="280" y2="80" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="280" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="40" x2="280" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="20" x2="280" y2="20" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="280" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="288" y2="240" stroke="#0f1620" stroke-width="1.6"/><polygon points="296,240 286,235.5 286,244.5" fill="#0f1620"/><line x1="0" y1="240" x2="0" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-16 -4.5,-6 4.5,-6" fill="#0f1620"/><text x="300" y="230" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> (besök)</text><text x="9" y="-4" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan> (kr)</text><text x="40" y="256" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="80" y="256" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="120" y="256" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="160" y="256" font-size="13" text-anchor="middle" fill="#0f1620">8</text><text x="200" y="256" font-size="13" text-anchor="middle" fill="#0f1620">10</text><text x="240" y="256" font-size="13" text-anchor="middle" fill="#0f1620">12</text><text x="280" y="256" font-size="13" text-anchor="middle" fill="#0f1620">14</text><text x="-6" y="256" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="-6" y="204.5" font-size="13" text-anchor="end" fill="#0f1620">100</text><text x="-6" y="164.5" font-size="13" text-anchor="end" fill="#0f1620">200</text><text x="-6" y="124.5" font-size="13" text-anchor="end" fill="#0f1620">300</text><text x="-6" y="84.5" font-size="13" text-anchor="end" fill="#0f1620">400</text><text x="-6" y="44.5" font-size="13" text-anchor="end" fill="#0f1620">500</text><text x="-6" y="4.5" font-size="13" text-anchor="end" fill="#0f1620">600</text><line x1="0" y1="80" x2="280" y2="80" stroke="#4a7d3a" stroke-width="2.2"/><text x="8" y="72" font-size="14" text-anchor="start" fill="#4a7d3a">Gym A</text><line x1="0" y1="180" x2="280" y2="40" stroke="#2563c9" stroke-width="2.2"/><text x="280" y="28" font-size="14" text-anchor="end" fill="#2563c9">Gym B</text><line x1="0" y1="240" x2="200" y2="0" stroke="#c8324a" stroke-width="2.2"/><text x="146" y="38" font-size="14" text-anchor="end" fill="#c8324a">Gym C</text><circle cx="85.7" cy="137.1" r="3.8" fill="#0f1620"/><text x="93.7" y="155.1" font-size="13" text-anchor="start" fill="#0f1620">(4,29; 257)</text><circle cx="200" cy="80" r="3.8" fill="#0f1620"/><text x="208" y="98" font-size="13" text-anchor="start" fill="#0f1620">(10, 400)</text></svg>
+
+- C och B skär varandra i $(4{,}29;\\ 257)$. Före den punkten ligger C:s linje lägst, eftersom den börjar i origo.
+- B och A skär varandra i $(10, 400)$. Mellan $x = 4{,}29$ och $x = 10$ ligger B:s linje lägst.
+- Efter $x = 10$ ligger A:s vågräta linje lägst. (C och A skär varandra vid $x \\approx 6{,}67$, men där ligger B redan under båda, så den punkten byter inte vilket gym som är billigast.)
+
+Antalet besök är ett heltal. Vi kontrollerar gränserna med en tabell:
+
+| Besök | A (kr) | B (kr) | C (kr) |
+|---|---|---|---|
+| 4 | 400 | 250 | 240 |
+| 5 | 400 | 275 | 300 |
+| 9 | 400 | 375 | 540 |
+| 10 | 400 | 400 | 600 |
+| 11 | 400 | 425 | 660 |
+
+**Svar:** Gym C är billigast för 1 till 4 besök, gym B för 5 till 9 besök, A och B kostar lika mycket ($400\\ \\mathrm{kr}$) vid 10 besök, och gym A är billigast för fler än 10 besök.
+
+**b)** Med priset $p$ kronor per besök blir C:s linje $y = px$. Den går fortfarande genom origo, men lutar mindre. C är billigast för alla besök upp till 12 om linjen $y = px$ ligger under *både* A:s och B:s linje hela vägen från $x = 0$ till $x = 12$.
+
+Den lägsta av A:s och B:s linjer är först B:s linje och från $x = 10$ A:s vågräta linje. Den knäcker alltså av nedåt vid $x = 10$. En rät linje från origo, som startar under den, kan därför bara komma ikapp den vid den högra änden, $x = 12$. Där kostar A $400\\ \\mathrm{kr}$ och B $150 + 25 \\cdot 12 = 450\\ \\mathrm{kr}$, så C måste kosta mindre än $400\\ \\mathrm{kr}$:
+
+$$ 12p < 400 $$
+
+$$ \\frac{12p}{\\boldsymbol{12}} < \\frac{400}{\\boldsymbol{12}} $$
+
+$$ p < 33{,}33\\ldots $$
+
+Det största hela antalet kronor är $33$. I GeoGebra kan vi pröva med en glidare: skriver vi \`y = p*x\` skapas en glidare för $p$, och vid $p = 33$ ligger linjen under de andra hela vägen till $x = 12$, medan den vid $p = 34$ korsar A:s linje före $x = 12$.
+
+Kontroll med $p = 33$:
+
+- 4 besök: C $= 33 \\cdot 4 = 132\\ \\mathrm{kr}$ och B $= 250\\ \\mathrm{kr}$.
+- 10 besök: C $= 33 \\cdot 10 = 330\\ \\mathrm{kr}$, medan A och B kostar $400\\ \\mathrm{kr}$.
+- 12 besök: C $= 33 \\cdot 12 = 396\\ \\mathrm{kr}$ och A $= 400\\ \\mathrm{kr}$.
+
+Med $p = 34$ kostar 12 besök $34 \\cdot 12 = 408\\ \\mathrm{kr}$, mer än A.
+
+**Svar:** Högst $33\\ \\mathrm{kr}$ per besök
+
+**Generell slutsats:** när fler än två grafer jämförs är det den lägsta (eller högsta) grafen i varje intervall som avgör, och svaret byts vid de skärningspunkter där den lägsta grafen byts.`,
         },
     ],
 
@@ -113171,7 +116585,7 @@ $$ 0 \\leq x \\leq 8 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Funktionen $y = 50x$ har definitionsmängden $0 \\leq x \\leq 12$. Vilken är värdemängden?`,
             choices: [
                 `$0 \\leq y \\leq 12$`,
@@ -113187,7 +116601,7 @@ $$ 0 \\leq y \\leq 600 $$
 **Svar:** $0 \\leq y \\leq 600$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En graf börjar med en tom ring i (−3, 1) och slutar med en ifylld punkt i (5, 7), och däremellan stiger den hela tiden. Vilken är definitionsmängden?`,
             choices: [
                 `$-3 < x < 5$`,
@@ -113200,7 +116614,7 @@ $$ 0 \\leq y \\leq 600 $$
 
 $$ -3 < x \\leq 5 $$
 
-($1 < y \\leq 7$ är värdemängden — frågan gällde definitionsmängden.)
+($1 < y \\leq 7$ är värdemängden, men frågan gällde definitionsmängden.)
 
 **Svar:** $-3 < x \\leq 5$`,
         },
@@ -113500,6 +116914,295 @@ Kontroll med $y = -4$: formeln ger $x = 3 + \\dfrac{12}{-4} = 3 - 3 = 0$, och my
 
 **Generell slutsats:** den största möjliga definitionsmängden får man genom att utesluta de *x* som ger division med noll eller roten ur ett negativt tal. Värdemängden kräver ett eget resonemang om vilka värden funktionen kan anta.`,
         },
+        {
+            level: 1,
+            question: `Figuren visar grafen till en funktion.
+
+<svg viewBox="-24 -186 234 210" width="318" height="285" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rak sträcka som börjar med en ifylld ring i punkten 1 komma 5 och faller till en tom ring i punkten 6 komma 1."><line x1="0" y1="0" x2="0" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="182" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-26" x2="182" y2="-26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-52" x2="182" y2="-52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-78" x2="182" y2="-78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-104" x2="182" y2="-104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-130" x2="182" y2="-130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-156" x2="182" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="196" y2="0" stroke="#0f1620" stroke-width="1.6"/><polygon points="204,0 194,-4.5 194,4.5" fill="#0f1620"/><line x1="0" y1="0" x2="0" y2="-170" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-178 -4.5,-168 4.5,-168" fill="#0f1620"/><text x="202" y="-8" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="9" y="-172" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="-6" y="17" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="26" y="17" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="52" y="17" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="78" y="17" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="104" y="17" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="130" y="17" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="156" y="17" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="182" y="17" font-size="13" text-anchor="middle" fill="#0f1620">7</text><text x="-6" y="-21.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="-6" y="-47.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="-6" y="-73.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="-6" y="-99.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="-6" y="-125.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="-6" y="-151.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><polyline points="26,-130 156,-26" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="26" cy="-130" r="5" fill="#2563c9"/><circle cx="156" cy="-26" r="5" fill="#f7f2e8" stroke="#2563c9" stroke-width="2"/></svg>
+
+Bestäm funktionens<br>a) definitionsmängd&emsp;&emsp;b) värdemängd`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { del: 'a', olikhet: '1 <= x < 6' },
+                { del: 'b', value: 1, unit: '', etikett: 'undre gräns för $y$ (ingår inte)' },
+                { del: 'b', value: 5, unit: '', etikett: 'övre gräns för $y$ (ingår)' },
+            ],
+            solution: `**a)** Definitionsmängden läses av i sidled. Grafen börjar vid $x = 1$ med en ifylld ring, så $x = 1$ ingår och $x \\geq 1$. Den slutar vid $x = 6$ med en tom ring, så $x = 6$ ingår inte och $x < 6$.
+
+**Svar:** $1 \\leq x < 6$
+
+**b)** Värdemängden läses av i höjdled. Grafen faller hela tiden, så den högsta och den lägsta punkten är ändpunkterna.
+
+- Högsta punkten är $(1, 5)$. Ringen är ifylld, så $y = 5$ ingår och $y \\leq 5$.
+- Lägsta punkten är $(6, 1)$. Ringen är tom, så grafen når aldrig $y = 1$, men den kommer hur nära som helst. Alltså är $y > 1$.
+
+**Svar:** $1 < y \\leq 5$`,
+        },
+        {
+            level: 1,
+            question: `Ett nytt stearinljus är 24 cm högt. När ljuset brinner blir det 1,5 cm kortare varje timme, och efter 16 timmar har det brunnit ut helt. Ljusets höjd är $y$ cm efter $x$ timmar, där $y = 24 - 1{,}5x$. Bestäm funktionens<br>a) definitionsmängd&emsp;&emsp;b) värdemängd`,
+            answer: { value: 24, unit: 'cm' },
+            delsvar: [
+                { del: 'a', olikhet: '0 <= x <= 16' },
+                { del: 'b', value: 0, unit: 'cm', etikett: 'minsta värdet' },
+                { del: 'b', value: 24, unit: 'cm', etikett: 'största värdet' },
+            ],
+            solution: `**a)** Tiden $x$ räknas från att ljuset tänds, $x = 0$, till att det har brunnit ut efter 16 timmar. Däremellan kan tiden vara vilket tal som helst, till exempel 3,5 timmar.
+
+**Svar:** $0 \\leq x \\leq 16$
+
+**b)** Ljuset blir kortare hela tiden. Det största värdet på $y$ får vi därför då $x = 0$, och det minsta då $x = 16$:
+
+$$ y = 24 - 1{,}5 \\cdot 0 = 24 $$
+
+$$ y = 24 - 1{,}5 \\cdot 16 = 24 - 24 = 0 $$
+
+Höjden minskar jämnt, så den passerar varje värde mellan 24 cm och 0 cm. Höjden 0 betyder att ljuset har brunnit ut.
+
+**Svar:** $0 \\leq y \\leq 24$`,
+        },
+        {
+            level: 1,
+            question: `Funktionen $f(x) = 3x - 2$ har definitionsmängden $1 \\leq x \\leq 4$. Bestäm funktionens värdemängd.`,
+            answer: { value: 10, unit: '' },
+            delsvar: [
+                { value: 1, unit: '', etikett: 'minsta värdet' },
+                { value: 10, unit: '', etikett: 'största värdet' },
+            ],
+            solution: `Funktionen är linjär med $k = 3$. Eftersom $k$ är positivt är funktionen växande: ju större $x$, desto större $y$. Det minsta värdet får vi alltså i definitionsmängdens vänstra ände och det största i den högra:
+
+$$ f(1) = 3 \\cdot 1 - 2 = 3 - 2 = 1 $$
+
+$$ f(4) = 3 \\cdot 4 - 2 = 12 - 2 = 10 $$
+
+Både $x = 1$ och $x = 4$ ingår i definitionsmängden, så båda värdena ingår, och däremellan antas alla värden.
+
+**Svar:** $1 \\leq y \\leq 10$`,
+        },
+        {
+            level: 1,
+            question: `Funktionen $g$ har definitionsmängden $-4 < x \\leq 1$. Vilket av talen hör *inte* till definitionsmängden?`,
+            choices: [
+                `$-3{,}5$`,
+                `$1$`,
+                `$-4$`,
+                `$0$`,
+            ],
+            correct: 2,
+            solution: `Olikheten $-4 < x$ betyder att $x$ ska vara *större* än $-4$. Talet $-4$ själv ingår alltså inte. I en graf hade den ändpunkten markerats med en tom ring.
+
+Talet 1 ingår, eftersom $x \\leq 1$ betyder att $x$ får vara lika med 1. Talen $-3{,}5$ och $0$ ligger mellan $-4$ och 1 och ingår också.
+
+**Svar:** $-4$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till en funktion.
+
+<svg viewBox="-24 -212 286 236" width="388" height="320" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En bruten linje som börjar med en tom ring i punkten 1 komma 3, stiger till 3 komma 6, faller till 6 komma 1 och stiger till en ifylld ring i punkten 8 komma 4."><line x1="0" y1="0" x2="0" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="234" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-26" x2="234" y2="-26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-52" x2="234" y2="-52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-78" x2="234" y2="-78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-104" x2="234" y2="-104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-130" x2="234" y2="-130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-156" x2="234" y2="-156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-182" x2="234" y2="-182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="248" y2="0" stroke="#0f1620" stroke-width="1.6"/><polygon points="256,0 246,-4.5 246,4.5" fill="#0f1620"/><line x1="0" y1="0" x2="0" y2="-196" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-204 -4.5,-194 4.5,-194" fill="#0f1620"/><text x="254" y="-8" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="9" y="-198" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="-6" y="17" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="26" y="17" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="52" y="17" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="78" y="17" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="104" y="17" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="130" y="17" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="156" y="17" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="182" y="17" font-size="13" text-anchor="middle" fill="#0f1620">7</text><text x="208" y="17" font-size="13" text-anchor="middle" fill="#0f1620">8</text><text x="234" y="17" font-size="13" text-anchor="middle" fill="#0f1620">9</text><text x="-6" y="-21.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="-6" y="-47.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="-6" y="-73.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="-6" y="-99.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="-6" y="-125.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="-6" y="-151.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><text x="-6" y="-177.5" font-size="13" text-anchor="end" fill="#0f1620">7</text><polyline points="26,-78 78,-156 156,-26 208,-104" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="26" cy="-78" r="5" fill="#f7f2e8" stroke="#2563c9" stroke-width="2"/><circle cx="208" cy="-104" r="5" fill="#2563c9"/></svg>
+
+Bestäm funktionens<br>a) definitionsmängd&emsp;&emsp;b) värdemängd`,
+            answer: { value: 6, unit: '' },
+            delsvar: [
+                { del: 'a', olikhet: '1 < x <= 8' },
+                { del: 'b', value: 1, unit: '', etikett: 'minsta värdet' },
+                { del: 'b', value: 6, unit: '', etikett: 'största värdet' },
+            ],
+            solution: `**a)** Grafen börjar vid $x = 1$ med en tom ring, så $x = 1$ ingår inte och $x > 1$. Den slutar vid $x = 8$ med en ifylld ring, så $x \\leq 8$.
+
+**Svar:** $1 < x \\leq 8$
+
+**b)** Här är ändpunkterna inte grafens lägsta eller högsta punkter, så ringarna avgör inte värdemängden. Vi letar i stället efter grafens lägsta och högsta punkt.
+
+- Lägsta punkten är $(6, 1)$. Den ligger på grafen, så $y = 1$ ingår och $y \\geq 1$.
+- Högsta punkten är toppen $(3, 6)$, som också ligger på grafen. Alltså är $y \\leq 6$.
+
+Den tomma ringen i $(1, 3)$ påverkar inte värdemängden, eftersom grafen når $y = 3$ igen på vägen från toppen $(3, 6)$ ned mot $(6, 1)$.
+
+**Svar:** $1 \\leq y \\leq 6$`,
+        },
+        {
+            level: 2,
+            question: `En taxiresa kostar 45 kr i startavgift och 14 kr per kilometer. Lisa har ett presentkort på 465 kr, och hela resan ska betalas med kortet. Taxametern visar $y$ kr när taxin har kört $x$ km, där $y = 45 + 14x$. Bestäm, för Lisas resa, funktionens<br>a) definitionsmängd&emsp;&emsp;b) värdemängd`,
+            answer: { value: 465, unit: 'kr' },
+            delsvar: [
+                { del: 'a', olikhet: '0 <= x <= 30' },
+                { del: 'b', value: 45, unit: 'kr', etikett: 'minsta värdet' },
+                { del: 'b', value: 465, unit: 'kr', etikett: 'största värdet' },
+            ],
+            solution: `**a)** Sträckan $x$ räknas från att taxametern startar, $x = 0$. Resan får kosta högst 465 kr. Den längsta sträckan Lisa kan åka får vi när kostnaden är precis 465 kr:
+
+$$ 45 + 14x = 465 $$
+
+Vi subtraherar 45 från båda led:
+
+$$ 45 + 14x \\mathbin{\\boldsymbol{-}} \\boldsymbol{45} = 465 \\mathbin{\\boldsymbol{-}} \\boldsymbol{45} $$
+
+$$ 14x = 420 $$
+
+Vi dividerar båda led med 14:
+
+$$ \\frac{14x}{\\boldsymbol{14}} = \\frac{420}{\\boldsymbol{14}} $$
+
+$$ x = 30 $$
+
+Lisa kan alltså åka högst 30 km, och sträckan kan vara vilket tal som helst från 0 till 30 km.
+
+**Svar:** $0 \\leq x \\leq 30$
+
+**b)** Kostnaden ökar hela tiden. Det minsta värdet får vi när taxametern startar och det största efter 30 km:
+
+$$ y = 45 + 14 \\cdot 0 = 45 $$
+
+$$ y = 45 + 14 \\cdot 30 = 45 + 420 = 465 $$
+
+Det minsta värdet är inte 0 kr, eftersom startavgiften visas redan när taxametern startar.
+
+**Svar:** $45 \\leq y \\leq 465$`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $f(x) = 7 - 2x$ har definitionsmängden $-1 \\leq x < 3$. Bestäm funktionens värdemängd.`,
+            answer: { value: 9, unit: '' },
+            delsvar: [
+                { value: 1, unit: '', etikett: 'undre gräns för $y$ (ingår inte)' },
+                { value: 9, unit: '', etikett: 'övre gräns för $y$ (ingår)' },
+            ],
+            solution: `Funktionen är linjär med $k = -2$. Eftersom $k$ är negativt är funktionen avtagande: ju större $x$, desto *mindre* $y$. Det största värdet får vi alltså i definitionsmängdens vänstra ände och det minsta i den högra.
+
+Vänstra änden, $x = -1$, ingår:
+
+$$ f(-1) = 7 - 2 \\cdot (-1) = 7 + 2 = 9 $$
+
+Högra änden, $x = 3$, ingår inte:
+
+$$ f(3) = 7 - 2 \\cdot 3 = 7 - 6 = 1 $$
+
+Värdet 9 nås och ingår. Värdet 1 nås däremot aldrig, eftersom $x = 3$ inte ingår, men funktionen kommer hur nära 1 som helst. Kontroll med ett $x$ nära 3:
+
+$$ f(2{,}9) = 7 - 2 \\cdot 2{,}9 = 7 - 5{,}8 = 1{,}2 $$
+
+och det är strax över 1. Lägg märke till att den tomma ringen hamnar vid den *undre* gränsen för $y$, fast den sitter vid den övre gränsen för $x$.
+
+**Svar:** $1 < y \\leq 9$`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $f(x) = 4x + 3$ har värdemängden $-5 \\leq y \\leq 23$. Bestäm funktionens definitionsmängd.`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { olikhet: '-2 <= x <= 5' },
+            ],
+            solution: `Här är värdemängden given, och vi ska gå baklänges till *x*-värdena. Funktionen är linjär med $k = 4 > 0$, så den är växande. Det minsta *y*-värdet hör därför till definitionsmängdens vänstra ände och det största till den högra.
+
+Vänstra änden: vi löser $f(x) = -5$.
+
+$$ 4x + 3 = -5 $$
+
+Vi subtraherar 3 från båda led:
+
+$$ 4x + 3 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3} = -5 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3} $$
+
+$$ 4x = -8 $$
+
+Vi dividerar båda led med 4:
+
+$$ \\frac{4x}{\\boldsymbol{4}} = \\frac{-8}{\\boldsymbol{4}} $$
+
+$$ x = -2 $$
+
+Högra änden: vi löser $f(x) = 23$.
+
+$$ 4x + 3 = 23 $$
+
+Vi subtraherar 3 från båda led:
+
+$$ 4x + 3 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3} = 23 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3} $$
+
+$$ 4x = 20 $$
+
+Vi dividerar båda led med 4:
+
+$$ \\frac{4x}{\\boldsymbol{4}} = \\frac{20}{\\boldsymbol{4}} $$
+
+$$ x = 5 $$
+
+Båda gränserna i värdemängden ingår ($\\leq$), så båda ändpunkterna i definitionsmängden ingår också. Kontroll: $f(-2) = 4 \\cdot (-2) + 3 = -8 + 3 = -5$ och $f(5) = 4 \\cdot 5 + 3 = 20 + 3 = 23$.
+
+**Svar:** $-2 \\leq x \\leq 5$`,
+        },
+        {
+            level: 2,
+            question: `Ett bageri säljer kanelbullar i påsar. En bulle kostar 12 kr, och påsen kostar 5 kr. En påse rymmer högst 8 bullar, och ingen köper en tom påse. Priset för en påse med $x$ bullar är $y$ kr.<br>a) Skriv $y$ som en funktion av $x$.<br>b) Bestäm funktionens definitionsmängd.<br>c) Bestäm funktionens värdemängd.`,
+            answer: { value: 101, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [1, 2, 3, 4, 5, 6, 7, 8], unit: 'st', etikett: 'möjliga antal bullar' },
+                { del: 'c', values: [17, 29, 41, 53, 65, 77, 89, 101], unit: 'kr', etikett: 'möjliga priser' },
+            ],
+            solution: `**a)** Priset är påsens 5 kr plus 12 kr för varje bulle. Med $x$ bullar blir bullarnas pris $12 \\cdot x$ kr.
+
+**Svar:** $y = 12x + 5$
+
+**b)** Antalet bullar måste vara ett heltal: ingen köper 2,5 bullar. Påsen är inte tom, så minst 1 bulle, och den rymmer högst 8. Definitionsmängden är alltså inte ett helt intervall utan åtta enskilda tal.
+
+**Svar:** $x = 1, 2, 3, 4, 5, 6, 7$ eller $8$
+
+**c)** Vi sätter in varje tillåtet $x$. Priset ökar med 12 kr för varje bulle, så det räcker att räkna ut det första och sedan lägga till 12 kr i taget:
+
+$$ y = 12 \\cdot 1 + 5 = 17 $$
+
+$$ y = 12 \\cdot 8 + 5 = 96 + 5 = 101 $$
+
+Däremellan får vi $17 + 12 = 29$, sedan 41, 53, 65, 77 och 89. Ett pris som 20 kr är omöjligt, eftersom inget heltal $x$ ger $12x + 5 = 20$.
+
+**Svar:** Värdemängden består av talen 17, 29, 41, 53, 65, 77, 89 och 101 (kr).`,
+        },
+        {
+            level: 2,
+            question: `En rektangel har omkretsen 20 cm. Rektangelns bredd är $x$ cm och dess längd är $y$ cm.<br>a) Skriv $y$ som en funktion av $x$.<br>b) Bestäm funktionens definitionsmängd och värdemängd.<br>c) Förklara varför ingen av ändpunkterna i definitionsmängden ingår.`,
+            answer: { value: 10, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', olikhet: '0 < x < 10' },
+                { del: 'b', value: 0, unit: 'cm', etikett: 'undre gräns för $y$ (ingår inte)' },
+                { del: 'b', value: 10, unit: 'cm', etikett: 'övre gräns för $y$ (ingår inte)' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Omkretsen är summan av rektangelns fyra sidor, två bredder och två längder:
+
+$$ 2x + 2y = 20 $$
+
+Vi subtraherar $2x$ från båda led:
+
+$$ 2x + 2y \\mathbin{\\boldsymbol{-}} \\boldsymbol{2x} = 20 \\mathbin{\\boldsymbol{-}} \\boldsymbol{2x} $$
+
+$$ 2y = 20 - 2x $$
+
+Vi dividerar båda led med 2:
+
+$$ \\frac{2y}{\\boldsymbol{2}} = \\frac{20 - 2x}{\\boldsymbol{2}} $$
+
+$$ y = 10 - x $$
+
+**Svar:** $y = 10 - x$
+
+**b)** En sida i en rektangel måste vara längre än 0 cm. Bredden ger $x > 0$. Längden ger $y > 0$, alltså $10 - x > 0$, vilket betyder $x < 10$.
+
+Funktionen är avtagande ($k = -1$), så $y$ får sina gränser i definitionsmängdens ändar:
+
+$$ x = 0 \\text{ ger } y = 10 - 0 = 10 $$
+
+$$ x = 10 \\text{ ger } y = 10 - 10 = 0 $$
+
+Ingen av ändarna ingår, så inte heller gränserna för $y$ ingår. Längden kan alltså vara hur nära 10 cm som helst, men aldrig precis 10 cm.
+
+**Svar:** Definitionsmängd $0 < x < 10$ och värdemängd $0 < y < 10$
+
+**c)** Med $x = 0$ har rektangeln ingen bredd, och med $x = 10$ blir längden $y = 0$. I båda fallen återstår bara en sträcka på 10 cm, och någon rektangel finns inte.
+
+**Svar:** Vid $x = 0$ och $x = 10$ är en av sidorna 0 cm, och då är figuren ingen rektangel.`,
+        },
     ],
 
     'ma1c-4.11': [
@@ -113536,7 +117239,7 @@ $$ K(x) = 8\\ 000 \\cdot 1{,}03^x $$
         },
         {
             level: 1,
-            question: `I funktionen $y = Ca^x$ — vad står $C$ för?`,
+            question: `Vad står $C$ för i funktionen $y = Ca^x$?`,
             choices: [
                 `Förändringsfaktorn`,
                 `Tiden`,
@@ -113550,7 +117253,7 @@ $$ K(x) = 8\\ 000 \\cdot 1{,}03^x $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Antalet bakterier i en odling ges av $N(t) = 500 \\cdot 1{,}12^t$ där $t$ är tiden i timmar. Vad beskriver funktionen?`,
             choices: [
                 `112 bakterier från början som ökar med 500 % per timme`,
@@ -113559,19 +117262,19 @@ $$ K(x) = 8\\ 000 \\cdot 1{,}03^x $$
                 `500 bakterier som minskar med 12 % per timme`,
             ],
             correct: 1,
-            solution: `Jämför med $y = Ca^x$: $C = 500$ (ursprungligt antal) och $a = 1{,}12$, som motsvarar $100\\ \\% + 12\\ \\% $ — en ökning med 12 % per timme.
+            solution: `Jämför med $y = Ca^x$: $C = 500$ (ursprungligt antal) och $a = 1{,}12$, som motsvarar $100\\ \\% + 12\\ \\%$, alltså en ökning med 12 % per timme.
 
 **Svar:** 500 bakterier från början, ökning 12 % per timme.`,
         },
         {
             level: 2,
-            question: `En maskin köps för 240 000 kr och tappar 20 % av värdet varje år. Vad är maskinen värd efter 5 år? Avrunda till hela tusental kronor.`,
+            question: `En maskin köps för 240 000 kr och tappar 20 % av värdet varje år. Vad är maskinen värd efter 5 år? Avrunda till hela hundratal kronor.`,
             answer: { value: 78643, unit: 'kr', tol: 0.02 },
             solution: `Förändringsfaktorn är $1 - 0{,}20 = 0{,}80$ och funktionen $V(t) = 240\\ 000 \\cdot 0{,}80^t$:
 
 $$ V(5) = 240\\ 000 \\cdot 0{,}80^5 = 240\\ 000 \\cdot 0{,}32768 = 78\\ 643{,}2 \\approx 78\\ 600\\ \\mathrm{kr} $$
 
-**Svar:** cirka 78 600 kr`,
+**Svar:** Cirka 78 600 kr`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
@@ -113910,6 +117613,275 @@ $$ \\frac{9 \\cdot 1}{2} = 4{,}5 $$
 
 **Generell slutsats:** $0{,}5^x = 2^{-x}$, så grafen till $g$ är grafen till $y = 12 \\cdot 2^x$ speglad i *y*-axeln. Genom att skriva båda funktionerna med samma bas blir skärningsekvationen en ekvation mellan exponenter, som går att lösa utan räknare.`,
         },
+        {
+            level: 1,
+            question: `Tabellen visar några värden för en exponentialfunktion $y = Ca^x$.
+
+| $x$ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| $y$ | 5 | 15 | 45 | 135 |
+
+a) Bestäm startvärdet $C$ och förändringsfaktorn $a$.<br>b) Beräkna $y$ när $x = 5$.`,
+            answer: { value: 1215, unit: '' },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$C =$' },
+                { del: 'a', value: 3, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 1215, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**a)** Startvärdet är värdet när $x = 0$, eftersom $C \\cdot a^0 = C$. Tabellen ger $C = 5$.
+
+Förändringsfaktorn är det tal som $y$ multipliceras med varje gång $x$ ökar med 1:
+
+$$ \\frac{15}{5} = 3 \\qquad \\frac{45}{15} = 3 \\qquad \\frac{135}{45} = 3 $$
+
+Kvoten är densamma i varje steg, så $a = 3$.
+
+**Svar:** $C = 5$ och $a = 3$, alltså $y = 5 \\cdot 3^x$
+
+**b)** Insättning av $x = 5$ i $y = 5 \\cdot 3^x$ ger
+
+$$ y = 5 \\cdot 3^5 = 5 \\cdot 243 = 1\\,215 $$
+
+**Svar:** $y = 1\\,215$`,
+        },
+        {
+            level: 1,
+            question: `Mängden $m$ mg av ett läkemedel i en patients blod $t$ timmar efter en injektion beskrivs av $m(t) = 400 \\cdot 0{,}75^t$.<br>a) Hur mycket läkemedel finns i blodet efter 3 timmar? Avrunda till hela milligram.<br>b) Med hur många procent minskar mängden varje timme?`,
+            answer: { value: 25, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 169, unit: 'mg', tol: 0.01, etikett: '$m(3) \\approx$' },
+                { del: 'b', value: 25, unit: '%' },
+            ],
+            solution: `**a)** Insättning av $t = 3$ i funktionen ger
+
+$$ m(3) = 400 \\cdot 0{,}75^3 = 400 \\cdot 0{,}421875 = 168{,}75 \\approx 169 $$
+
+**Svar:** Cirka 169 mg
+
+**b)** Förändringsfaktorn är $a = 0{,}75$. Den är mindre än 1, så mängden minskar. Eftersom $0{,}75 = 1 - 0{,}25$ försvinner $25\\ \\%$ av läkemedlet varje timme.
+
+**Svar:** Med 25 % per timme`,
+        },
+        {
+            level: 1,
+            question: `Grafen visar exponentialfunktionen $y = Ca^x$.${makeDiagram({
+                xMin: 0, xMax: 5, yMin: 0, yMax: 9,
+                xTicks: [0, 1, 2, 3, 4, 5],
+                yTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                xLabel: '<tspan font-style="italic">x</tspan>',
+                yLabel: '<tspan font-style="italic">y</tspan>',
+                paths: [{ color: '#2563c9', points: Array.from({ length: 101 }, (_, i) => { const x = i * 0.05; return [x, 8 * Math.pow(0.5, x)]; }) }],
+            })}<br>a) Läs av startvärdet $C$ och bestäm förändringsfaktorn $a$.<br>b) Med hur många procent minskar $y$ när $x$ ökar med 1?`,
+            answer: { value: 50, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 8, unit: '', etikett: '$C =$' },
+                { del: 'a', value: 0.5, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 50, unit: '%' },
+            ],
+            solution: `**a)** Grafen skär *y*-axeln i $(0, 8)$, och där är $x = 0$. Eftersom $C \\cdot a^0 = C$ är startvärdet $C = 8$.
+
+Ur grafen läser vi också av punkterna $(1, 4)$ och $(2, 2)$. När $x$ ökar med 1 multipliceras $y$ med
+
+$$ \\frac{4}{8} = 0{,}5 \\qquad \\frac{2}{4} = 0{,}5 $$
+
+**Svar:** $C = 8$ och $a = 0{,}5$, alltså $y = 8 \\cdot 0{,}5^x$
+
+**b)** Förändringsfaktorn $0{,}5 = 1 - 0{,}50$, så $y$ minskar med $50\\ \\%$ i varje steg. Värdet halveras alltså varje gång $x$ ökar med 1.
+
+**Svar:** Med 50 %`,
+        },
+        {
+            level: 1,
+            question: `I vilken av situationerna förändras värdet exponentiellt?`,
+            choices: [
+                `En lön höjs med 500 kr varje år`,
+                `Ett träd växer 30 cm varje år`,
+                `Ett ljus brinner ned 2 cm varje timme`,
+                `Antalet följare ökar med 8 % varje månad`,
+            ],
+            correct: 3,
+            solution: `En exponentiell förändring betyder att värdet **multipliceras med samma tal** i varje steg, alltså att det ändras med samma procent.
+
+En ökning med $8\\ \\%$ per månad ger förändringsfaktorn $1{,}08$ varje månad: antalet följare multipliceras med $1{,}08$ varje månad.
+
+I de andra situationerna **adderas** eller subtraheras samma tal i varje steg (500 kr, 30 cm, 2 cm). Det är linjära förändringar.
+
+**Svar:** Antalet följare ökar med 8 % varje månad`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar några värden för en exponentiell minskning $y = Ca^x$, men två av värdena saknas.
+
+| $x$ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| $y$ | 2 000 | ? | 1 280 | ? |
+
+a) Bestäm förändringsfaktorn $a$.<br>b) Fyll i de två värden som saknas.<br>c) Med hur många procent minskar $y$ i varje steg?`,
+            answer: { value: 20, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 0.8, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 1600, unit: '', etikett: '$x = 1$:' },
+                { del: 'b', value: 1024, unit: '', etikett: '$x = 3$:' },
+                { del: 'c', value: 20, unit: '%' },
+            ],
+            solution: `**a)** Startvärdet är $C = 2\\,000$. Från $x = 0$ till $x = 2$ är det två steg, så värdet har multiplicerats med $a$ två gånger:
+
+$$ 2\\,000 \\cdot a^2 = 1\\,280 $$
+
+Dividerar båda led med 2 000:
+
+$$ \\frac{2\\,000 \\cdot a^2}{\\boldsymbol{2\\,000}} = \\frac{1\\,280}{\\boldsymbol{2\\,000}} $$
+
+$$ a^2 = 0{,}64 $$
+
+Drar roten ur båda led:
+
+$$ a = \\pm\\sqrt{0{,}64} = \\pm 0{,}8 $$
+
+En förändringsfaktor är alltid positiv, så $a = 0{,}8$.
+
+**Svar:** $a = 0{,}8$
+
+**b)** Varje steg multipliceras värdet med 0,8:
+
+$$ y(1) = 2\\,000 \\cdot 0{,}8 = 1\\,600 $$
+
+$$ y(3) = 1\\,280 \\cdot 0{,}8 = 1\\,024 $$
+
+Kontroll: $1\\,600 \\cdot 0{,}8 = 1\\,280$, som stämmer med tabellen.
+
+**Svar:** 1 600 när $x = 1$ och 1 024 när $x = 3$
+
+**c)** Eftersom $0{,}8 = 1 - 0{,}20$ minskar värdet med $20\\ \\%$ i varje steg.
+
+**Svar:** Med 20 %`,
+        },
+        {
+            level: 2,
+            question: `En begagnad bil tappar 12 % av sitt värde varje år. Efter 4 år är bilen värd 96 000 kr. Vad kostade bilen som ny? Avrunda till hela tusental kronor.`,
+            answer: { value: 160000, unit: 'kr', tol: 0.01 },
+            solution: `En minskning med $12\\ \\%$ per år ger förändringsfaktorn $a = 1 - 0{,}12 = 0{,}88$. Värdet $V$ kr efter $t$ år är $V(t) = C \\cdot 0{,}88^t$, där $C$ är priset som ny.
+
+Efter 4 år är värdet 96 000 kr:
+
+$$ C \\cdot 0{,}88^4 = 96\\,000 $$
+
+Dividerar båda led med $0{,}88^4$:
+
+$$ \\frac{C \\cdot 0{,}88^4}{\\boldsymbol{0{,}88^4}} = \\frac{96\\,000}{\\boldsymbol{0{,}88^4}} $$
+
+$$ C = \\frac{96\\,000}{0{,}59969536} = 160\\,081{,}27\\ldots \\approx 160\\,000 $$
+
+Rimligt? Bilen har tappat värde i fyra år, så nypriset ska vara högre än 96 000 kr. Den har tappat ungefär $40\\ \\%$, eftersom $0{,}88^4 \\approx 0{,}60$, och $0{,}60 \\cdot 160\\,000 = 96\\,000$. Det stämmer.
+
+**Svar:** Cirka 160 000 kr`,
+        },
+        {
+            level: 2,
+            question: `Företaget A har 200 anställda och anställer 40 nya personer varje år. Företaget B har 50 anställda, och antalet anställda ökar med 30 % per år. Efter hur många hela år har företaget B för första gången fler anställda än företaget A?`,
+            answer: { value: 10, unit: 'år' },
+            solution: `Låt $x$ vara antalet år från i dag.
+
+Företaget A ökar med **lika många** anställda varje år, en linjär modell:
+
+$$ f(x) = 200 + 40x $$
+
+Företaget B ökar med **lika många procent** varje år. Förändringsfaktorn är $1 + 0{,}30 = 1{,}3$, en exponentiell modell:
+
+$$ g(x) = 50 \\cdot 1{,}3^x $$
+
+Vi beräknar båda modellerna för några värden på $x$ (antalen hos B avrundas till två decimaler):
+
+| År $x$ | A: $200 + 40x$ | B: $50 \\cdot 1{,}3^x$ |
+| --- | --- | --- |
+| 6 | 440 | 241,34 |
+| 7 | 480 | 313,74 |
+| 8 | 520 | 407,87 |
+| 9 | 560 | 530,22 |
+| 10 | 600 | 689,29 |
+
+Efter 9 år har B fortfarande färre anställda än A (530 mot 560), men efter 10 år har B fler (689 mot 600).
+
+Det är typiskt: den exponentiella ökningen går långsamt i början men blir allt snabbare, och till slut går den om den linjära.
+
+**Svar:** Efter 10 år`,
+        },
+        {
+            level: 2,
+            question: `En bakteriekultur innehåller från början 300 bakterier. Antalet bakterier fördubblas var 20:e minut.<br>a) Skriv en funktion $N(t)$ för antalet bakterier efter $t$ timmar.<br>b) Hur många bakterier finns det efter 2,5 timmar? Avrunda till hela hundratal.`,
+            answer: { value: 54300, unit: 'bakterier', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 54300, unit: 'bakterier', tol: 0.01 },
+            ],
+            solution: `**a)** På en timme (60 minuter) hinner antalet fördubblas $\\dfrac{60}{20} = 3$ gånger. Under en timme multipliceras antalet alltså med
+
+$$ 2 \\cdot 2 \\cdot 2 = 2^3 = 8 $$
+
+Förändringsfaktorn per timme är $a = 8$ och startvärdet är $C = 300$.
+
+**Svar:** $N(t) = 300 \\cdot 8^t$
+
+**b)** Insättning av $t = 2{,}5$ ger
+
+$$ N(2{,}5) = 300 \\cdot 8^{2{,}5} = 300 \\cdot 181{,}019\\ldots = 54\\,305{,}8\\ldots \\approx 54\\,300 $$
+
+Kontroll: 2,5 timmar är 150 minuter, alltså $\\dfrac{150}{20} = 7{,}5$ fördubblingar. Efter 7 fördubblingar är antalet $300 \\cdot 2^7 = 38\\,400$ och efter 8 är det $300 \\cdot 2^8 = 76\\,800$. Svaret ligger mellan dem, så det är rimligt.
+
+**Svar:** Cirka 54 300 bakterier`,
+        },
+        {
+            level: 2,
+            question: `Priset på ett månadskort i kollektivtrafiken höjs med 5 % varje år. Ella säger: ”Om priset höjs med 5 % om året i 10 år har det totalt ökat med 50 %.”<br>Undersök om Ella har rätt. Hur många procent har priset ökat totalt efter 10 år? Avrunda till hela procent.`,
+            answer: { value: 63, unit: '%', tol: 0.02 },
+            solution: `En ökning med $5\\ \\%$ ger förändringsfaktorn $1{,}05$. Varje år multipliceras priset med $1{,}05$, och den nya höjningen räknas på det redan höjda priset. Om priset i dag är $C$ kr är det efter 10 år
+
+$$ C \\cdot 1{,}05^{10} $$
+
+Förändringsfaktorn för hela perioden är
+
+$$ 1{,}05^{10} = 1{,}6288\\ldots \\approx 1{,}63 $$
+
+och $1{,}63 = 1 + 0{,}63$, alltså en ökning med ungefär $63\\ \\%$.
+
+Ella har adderat $10 \\cdot 5\\ \\% = 50\\ \\%$. Det hade stämt om priset höjts med lika många kronor varje år, men nu räknas varje höjning på ett allt högre pris. Därför blir den totala ökningen större än 50 %.
+
+**Svar:** Ella har fel. Priset har ökat med cirka 63 %`,
+        },
+        {
+            level: 2,
+            question: `En lägenhet såldes för 2 400 000 kr år 2018 och för 3 000 000 kr år 2024. Anta att priset har ökat med lika många procent varje år.<br>a) Med hur många procent har priset ökat per år? Svara med en decimal.<br>b) Vad kostar lägenheten år 2028 om ökningen fortsätter i samma takt? Avrunda till hela hundratusental kronor.`,
+            answer: { value: 3500000, unit: 'kr', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 3.8, unit: '%', tol: 0.03 },
+                { del: 'b', value: 3500000, unit: 'kr', tol: 0.01 },
+            ],
+            solution: `**a)** Låt $a$ vara den årliga förändringsfaktorn. Från 2018 till 2024 är det 6 år, så priset har multiplicerats med $a$ sex gånger:
+
+$$ 2\\,400\\,000 \\cdot a^6 = 3\\,000\\,000 $$
+
+Dividerar båda led med 2 400 000:
+
+$$ \\frac{2\\,400\\,000 \\cdot a^6}{\\boldsymbol{2\\,400\\,000}} = \\frac{3\\,000\\,000}{\\boldsymbol{2\\,400\\,000}} $$
+
+$$ a^6 = 1{,}25 $$
+
+Drar sjätte roten ur båda led (förändringsfaktorn är positiv):
+
+$$ a = \\sqrt[6]{1{,}25} = 1{,}037\\,89\\ldots $$
+
+Förändringsfaktorn $1{,}0379$ betyder att priset ökar med cirka $3{,}8\\ \\%$ per år.
+
+Rimligt? Priset har ökat med $25\\ \\%$ på 6 år. Delat lika på åren hade det blivit drygt $4\\ \\%$ per år, men eftersom varje ökning räknas på ett högre pris räcker en något lägre procentsats.
+
+**Svar:** Med cirka 3,8 % per år
+
+**b)** Från 2024 till 2028 är det 4 år till. Med den oavrundade förändringsfaktorn blir priset
+
+$$ 3\\,000\\,000 \\cdot a^4 = 3\\,000\\,000 \\cdot 1{,}037\\,89\\ldots^4 =3\\,481\\,191{,}6\\ldots \\approx 3\\,500\\,000 $$
+
+**Svar:** Cirka 3 500 000 kr`,
+        },
     ],
 
     'ma1c-4.12': [
@@ -114022,7 +117994,7 @@ Kontroll med $f(x) = 5x^3$: $f(2) = 40$ och $f(4) = 5 \\cdot 4^3 = 5 \\cdot 64 =
 **Svar:** 8 gånger så stort`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Vilken graf hör till $y = \\dfrac{1}{x}$?`,
             choices: [
                 `En kurva som startar i origo och stiger allt flackare`,
@@ -114231,7 +118203,7 @@ Kontroll med exempel: $x^2 = 9$ ger $\\pm 3$ (två), $x^2 = -9$ saknar lösning,
 **Generell slutsats:** udda eller jämn exponent avgör både grafens form och antalet lösningar till potensekvationen. Skissa grafen och linjen $y = b$ för att se svaret direkt.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Pulsen $P$ slag per minut hos däggdjur i vila kan grovt beskrivas av modellen $P(m) = 240 \\cdot m^{-0{,}25}$, där $m$ är djurets massa i kg.<br>a) Beräkna enligt modellen pulsen hos en katt som väger 4 kg. Avrunda till tiotal.<br>b) Hur tungt är ett djur som enligt modellen har pulsen 60 slag per minut? Lös uppgiften utan räknare.<br>c) Hur ändras pulsen enligt modellen om massan blir 16 gånger så stor?`,
             answer: { value: 256, unit: 'kg' },
             delsvar: [
@@ -114344,6 +118316,367 @@ Kontroll: rektangeln har arean $4 \\cdot 0{,}5 = 2$. Stämmer.
 **Svar:** $P = (4;\\ 0{,}5)$
 
 **Generell slutsats:** för $y = C \\cdot x^a$ är rektangelns area $C \\cdot x^{a + 1}$. Grafen till $y = \\dfrac{C}{x}$ är den enda potensfunktion där alla sådana rektanglar har samma area. Det är ett kännetecken för omvänd proportionalitet: när $x$ fördubblas halveras $y$.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar grafen till potensfunktionen $y = f(x)$.
+
+<svg viewBox="-144 -298 298 346" width="377" height="438" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till en potensfunktion, en parabel med botten i origo, i ett koordinatsystem med rutnät."><line x1="-120" y1="42" x2="-120" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-90" y1="42" x2="-90" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-60" y1="42" x2="-60" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-30" y1="42" x2="-30" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="42" x2="0" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="30" y1="42" x2="30" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="60" y1="42" x2="60" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="90" y1="42" x2="90" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="120" y1="42" x2="120" y2="-282" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="30" x2="138" y2="30" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="0" x2="138" y2="0" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-30" x2="138" y2="-30" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-60" x2="138" y2="-60" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-90" x2="138" y2="-90" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-120" x2="138" y2="-120" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-150" x2="138" y2="-150" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-180" x2="138" y2="-180" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-210" x2="138" y2="-210" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-240" x2="138" y2="-240" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="-270" x2="138" y2="-270" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="-138" y1="0" x2="142" y2="0" stroke="#0f1620" stroke-width="2"/><polygon points="142,-4 150,0 142,4" fill="#0f1620"/><line x1="0" y1="42" x2="0" y2="-286" stroke="#0f1620" stroke-width="2"/><polygon points="-4,-286 0,-294 4,-286" fill="#0f1620"/><text x="148" y="-8" font-size="15" fill="#0f1620" text-anchor="end" font-style="italic">x</text><text x="8" y="-286" font-size="15" fill="#0f1620" font-style="italic">y</text><text x="-120" y="17" font-size="13" fill="#0f1620" text-anchor="middle">−4</text><text x="-90" y="17" font-size="13" fill="#0f1620" text-anchor="middle">−3</text><text x="-60" y="17" font-size="13" fill="#0f1620" text-anchor="middle">−2</text><text x="-30" y="17" font-size="13" fill="#0f1620" text-anchor="middle">−1</text><text x="30" y="17" font-size="13" fill="#0f1620" text-anchor="middle">1</text><text x="60" y="17" font-size="13" fill="#0f1620" text-anchor="middle">2</text><text x="90" y="17" font-size="13" fill="#0f1620" text-anchor="middle">3</text><text x="120" y="17" font-size="13" fill="#0f1620" text-anchor="middle">4</text><text x="-6" y="-25.5" font-size="13" fill="#0f1620" text-anchor="end">1</text><text x="-6" y="-55.5" font-size="13" fill="#0f1620" text-anchor="end">2</text><text x="-6" y="-85.5" font-size="13" fill="#0f1620" text-anchor="end">3</text><text x="-6" y="-115.5" font-size="13" fill="#0f1620" text-anchor="end">4</text><text x="-6" y="-145.5" font-size="13" fill="#0f1620" text-anchor="end">5</text><text x="-6" y="-175.5" font-size="13" fill="#0f1620" text-anchor="end">6</text><text x="-6" y="-205.5" font-size="13" fill="#0f1620" text-anchor="end">7</text><text x="-6" y="-235.5" font-size="13" fill="#0f1620" text-anchor="end">8</text><text x="-6" y="-265.5" font-size="13" fill="#0f1620" text-anchor="end">9</text><polyline points="-127.3,-270.0 -126.0,-264.6 -124.7,-259.3 -123.5,-254.0 -122.2,-248.8 -120.9,-243.7 -119.6,-238.6 -118.4,-233.5 -117.1,-228.5 -115.8,-223.6 -114.6,-218.7 -113.3,-213.9 -112.0,-209.1 -110.7,-204.4 -109.5,-199.7 -108.2,-195.1 -106.9,-190.5 -105.6,-186.0 -104.4,-181.5 -103.1,-177.1 -101.8,-172.8 -100.6,-168.5 -99.3,-164.3 -98.0,-160.1 -96.7,-156.0 -95.5,-151.9 -94.2,-147.9 -92.9,-143.9 -91.6,-140.0 -90.4,-136.1 -89.1,-132.3 -87.8,-128.5 -86.5,-124.8 -85.3,-121.2 -84.0,-117.6 -82.7,-114.1 -81.5,-110.6 -80.2,-107.2 -78.9,-103.8 -77.6,-100.5 -76.4,-97.2 -75.1,-94.0 -73.8,-90.8 -72.5,-87.7 -71.3,-84.7 -70.0,-81.7 -68.7,-78.7 -67.5,-75.8 -66.2,-73.0 -64.9,-70.2 -63.6,-67.5 -62.4,-64.8 -61.1,-62.2 -59.8,-59.6 -58.5,-57.1 -57.3,-54.7 -56.0,-52.3 -54.7,-49.9 -53.5,-47.6 -52.2,-45.4 -50.9,-43.2 -49.6,-41.1 -48.4,-39.0 -47.1,-37.0 -45.8,-35.0 -44.5,-33.1 -43.3,-31.2 -42.0,-29.4 -40.7,-27.6 -39.5,-25.9 -38.2,-24.3 -36.9,-22.7 -35.6,-21.2 -34.4,-19.7 -33.1,-18.3 -31.8,-16.9 -30.5,-15.6 -29.3,-14.3 -28.0,-13.1 -26.7,-11.9 -25.5,-10.8 -24.2,-9.7 -22.9,-8.7 -21.6,-7.8 -20.4,-6.9 -19.1,-6.1 -17.8,-5.3 -16.5,-4.6 -15.3,-3.9 -14.0,-3.3 -12.7,-2.7 -11.5,-2.2 -10.2,-1.7 -8.9,-1.3 -7.6,-1.0 -6.4,-0.7 -5.1,-0.4 -3.8,-0.2 -2.5,-0.1 -1.3,-0.0 0.0,0.0 1.3,-0.0 2.5,-0.1 3.8,-0.2 5.1,-0.4 6.4,-0.7 7.6,-1.0 8.9,-1.3 10.2,-1.7 11.5,-2.2 12.7,-2.7 14.0,-3.3 15.3,-3.9 16.5,-4.6 17.8,-5.3 19.1,-6.1 20.4,-6.9 21.6,-7.8 22.9,-8.7 24.2,-9.7 25.5,-10.8 26.7,-11.9 28.0,-13.1 29.3,-14.3 30.5,-15.6 31.8,-16.9 33.1,-18.3 34.4,-19.7 35.6,-21.2 36.9,-22.7 38.2,-24.3 39.5,-25.9 40.7,-27.6 42.0,-29.4 43.3,-31.2 44.5,-33.1 45.8,-35.0 47.1,-37.0 48.4,-39.0 49.6,-41.1 50.9,-43.2 52.2,-45.4 53.5,-47.6 54.7,-49.9 56.0,-52.3 57.3,-54.7 58.5,-57.1 59.8,-59.6 61.1,-62.2 62.4,-64.8 63.6,-67.5 64.9,-70.2 66.2,-73.0 67.5,-75.8 68.7,-78.7 70.0,-81.7 71.3,-84.7 72.5,-87.7 73.8,-90.8 75.1,-94.0 76.4,-97.2 77.6,-100.5 78.9,-103.8 80.2,-107.2 81.5,-110.6 82.7,-114.1 84.0,-117.6 85.3,-121.2 86.5,-124.8 87.8,-128.5 89.1,-132.3 90.4,-136.1 91.6,-140.0 92.9,-143.9 94.2,-147.9 95.5,-151.9 96.7,-156.0 98.0,-160.1 99.3,-164.3 100.6,-168.5 101.8,-172.8 103.1,-177.1 104.4,-181.5 105.6,-186.0 106.9,-190.5 108.2,-195.1 109.5,-199.7 110.7,-204.4 112.0,-209.1 113.3,-213.9 114.6,-218.7 115.8,-223.6 117.1,-228.5 118.4,-233.5 119.6,-238.6 120.9,-243.7 122.2,-248.8 123.5,-254.0 124.7,-259.3 126.0,-264.6 127.3,-270.0" fill="none" stroke="#1f5fa8" stroke-width="2.6" stroke-linejoin="round"/><text x="12" y="-222" font-size="15" fill="#1f5fa8"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+Använd grafen för att<br>a) bestämma $f(2)$&emsp;&emsp;b) lösa ekvationen $f(x) = 8$`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: '$f(2) =$' },
+                { del: 'b', values: [-4, 4], unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** $f(2)$ är funktionsvärdet när $x = 2$. Vi går från $x = 2$ på *x*-axeln rakt upp till grafen och läser av *y*-värdet där. Grafen går genom punkten $(2, 2)$.
+
+**Svar:** $f(2) = 2$
+
+**b)** Nu är funktionsvärdet känt och $x$ söks. Vi letar upp höjden $y = 8$ och ser var den vågräta linjen genom 8 skär grafen. Den skär grafen två gånger, i punkterna $(-4, 8)$ och $(4, 8)$.
+
+Att det blir två lösningar stämmer med grafens form: den är symmetrisk kring *y*-axeln, som grafen till $y = x^2$, så varje höjd över origo nås en gång till vänster och en gång till höger.
+
+**Svar:** $x = -4$ och $x = 4$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationerna.<br>a)&nbsp;$x^3 = 125$&emsp;&emsp;b)&nbsp;$x^4 = 625$&emsp;&emsp;c)&nbsp;$x^6 = -64$`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$x =$' },
+                { del: 'b', values: [5, -5], unit: '', etikett: '$x =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Exponenten 3 är udda, så ekvationen har exakt en lösning. Vi drar tredjeroten ur båda led:
+
+$$ x = \\sqrt[3]{125} $$
+
+$$ x = 5 $$
+
+Kontroll: $5^3 = 5 \\cdot 5 \\cdot 5 = 125$. Stämmer.
+
+**Svar:** $x = 5$
+
+**b)** Exponenten 4 är jämn och högerledet är positivt. Både ett positivt och ett negativt tal upphöjt till 4 ger 625, så ekvationen har två lösningar. Vi drar fjärderoten ur båda led:
+
+$$ x = \\pm\\sqrt[4]{625} $$
+
+$$ x = \\pm 5 $$
+
+Kontroll: $5^4 = 625$ och $(-5)^4 = 625$. Stämmer.
+
+**Svar:** $x = \\pm 5$
+
+**c)** Exponenten 6 är jämn. Ett tal upphöjt till en jämn exponent blir aldrig negativt, så $x^6$ kan inte bli $-64$. Grafen till $y = x^6$ ligger aldrig under *x*-axeln och skär därför inte linjen $y = -64$.
+
+**Svar:** Ekvationen saknar lösning.`,
+        },
+        {
+            level: 1,
+            question: `Tabellen visar några värden för en funktion.
+
+| $x$ | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| $y$ | 3 | 24 | 81 | 192 |
+
+Vilken av funktionerna ger värdena i tabellen?`,
+            choices: [
+                `$y = x^3 + 2$`,
+                `$y = 3^x$`,
+                `$y = 3x^3$`,
+                `$y = 21x - 18$`,
+            ],
+            correct: 2,
+            solution: `Alla fyra funktionerna ger $y = 3$ när $x = 1$, så vi måste pröva fler värden.
+
+Potensfunktionen $y = 3x^3$ ger
+
+$$ 3 \\cdot 2^3 = 3 \\cdot 8 = 24 \\qquad 3 \\cdot 3^3 = 3 \\cdot 27 = 81 \\qquad 3 \\cdot 4^3 = 3 \\cdot 64 = 192 $$
+
+Det stämmer med hela tabellen.
+
+De andra faller bort: $y = x^3 + 2$ ger 10 när $x = 2$, och $y = 3^x$ ger 9 när $x = 2$. Den räta linjen $y = 21x - 18$ ger 24 när $x = 2$, men 45 när $x = 3$.
+
+**Svar:** $y = 3x^3$`,
+        },
+        {
+            level: 1,
+            question: `Låt $f(x) = 2x^3$ och $g(x) = x^{1/2}$. Bestäm<br>a)&nbsp;$f(g(4))$&emsp;&emsp;b)&nbsp;$g(f(2))$`,
+            answer: { value: 16, unit: '' },
+            delsvar: [
+                { del: 'a', value: 16, unit: '' },
+                { del: 'b', value: 4, unit: '' },
+            ],
+            solution: `Vi räknar inifrån och ut: först den inre funktionen, sedan den yttre med det värdet. Exponenten $\\dfrac{1}{2}$ betyder kvadratroten, $x^{1/2} = \\sqrt{x}$.
+
+**a)** Den inre funktionen är $g$:
+
+$$ g(4) = 4^{1/2} = \\sqrt{4} = 2 $$
+
+Värdet 2 stoppas in i $f$:
+
+$$ f(g(4)) = f(2) = 2 \\cdot 2^3 = 2 \\cdot 8 = 16 $$
+
+**Svar:** 16
+
+**b)** Nu är $f$ den inre funktionen:
+
+$$ f(2) = 2 \\cdot 2^3 = 16 $$
+
+Värdet 16 stoppas in i $g$:
+
+$$ g(f(2)) = g(16) = 16^{1/2} = \\sqrt{16} = 4 $$
+
+Ordningen spelar alltså roll: $f(g(4))$ och $g(f(2))$ är olika saker.
+
+**Svar:** 4`,
+        },
+        {
+            level: 2,
+            question: `Belysningsstyrkan $E$ lux under en lampa beror på avståndet $d$ meter till lampan enligt potensfunktionen $E(d) = C \\cdot d^{-2}$. På avståndet $2{,}0\\ \\mathrm{m}$ är belysningsstyrkan 150 lux.<br>a) Bestäm konstanten $C$.<br>b) På vilket avstånd från lampan är belysningsstyrkan 24 lux? Svara i meter.`,
+            answer: { value: 5.0, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 600, unit: '', etikett: '$C =$' },
+                { del: 'b', value: 5.0, unit: 'm' },
+            ],
+            solution: `Exponenten $-2$ betyder att vi dividerar med kvadraten: $C \\cdot d^{-2} = \\dfrac{C}{d^2}$.
+
+**a)** Att belysningsstyrkan är 150 lux på avståndet 2,0 m betyder att $E(2{,}0) = 150$:
+
+$$ \\frac{C}{2{,}0^2} = 150 $$
+
+$$ \\frac{C}{4} = 150 $$
+
+Vi multiplicerar båda led med 4:
+
+$$ \\boldsymbol{4} \\mathbin{\\boldsymbol{\\cdot}} \\frac{C}{4} = 150 \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{4} $$
+
+$$ C = 600 $$
+
+**Svar:** $C = 600$
+
+**b)** Nu är modellen $E(d) = \\dfrac{600}{d^2}$. Vi sätter den lika med 24:
+
+$$ \\frac{600}{d^2} = 24 $$
+
+Vi multiplicerar båda led med $d^2$:
+
+$$ \\boldsymbol{d^2} \\mathbin{\\boldsymbol{\\cdot}} \\frac{600}{d^2} = 24 \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{d^2} $$
+
+$$ 600 = 24d^2 $$
+
+Vi dividerar båda led med 24:
+
+$$ \\frac{600}{\\boldsymbol{24}} = \\frac{24d^2}{\\boldsymbol{24}} $$
+
+$$ d^2 = 25 $$
+
+Exponenten är jämn, så $d = \\pm\\sqrt{25} = \\pm 5$. Ett avstånd kan inte vara negativt, så bara $d = 5{,}0$ har en mening här.
+
+Kontroll: $\\dfrac{600}{5{,}0^2} = \\dfrac{600}{25} = 24$. Stämmer.
+
+Rimligt? Belysningsstyrkan sjönk med faktorn $\\dfrac{150}{24} = 6{,}25$. Med exponenten $-2$ ska avståndet då ha ökat med faktorn $\\sqrt{6{,}25} = 2{,}5$, och $2{,}0 \\cdot 2{,}5 = 5{,}0$.
+
+**Svar:** $5{,}0\\ \\mathrm{m}$`,
+        },
+        {
+            level: 2,
+            question: `För en potensfunktion $f(x) = C \\cdot x^a$ gäller att $f(3) = 10$ och $f(6) = 80$.<br>a) Bestäm exponenten $a$.<br>b) Bestäm $f(12)$.`,
+            answer: { value: 640, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 640, unit: '', etikett: '$f(12) =$' },
+            ],
+            solution: `**a)** När $x$ fördubblas från 3 till 6 blir funktionsvärdet
+
+$$ \\frac{80}{10} = 8 $$
+
+gånger så stort. I en potensfunktion gäller $f(k \\cdot x) = k^a \\cdot f(x)$: när $x$ multipliceras med $k$ multipliceras funktionsvärdet med $k^a$. Här är $k = 2$, så
+
+$$ 2^a = 8 $$
+
+Eftersom $8 = 2^3$ är
+
+$$ a = 3 $$
+
+**Svar:** $a = 3$
+
+**b)** Från $x = 6$ till $x = 12$ fördubblas $x$ igen, så funktionsvärdet multipliceras återigen med $2^3 = 8$:
+
+$$ f(12) = 8 \\cdot f(6) = 8 \\cdot 80 = 640 $$
+
+Kontroll med konstanten: $C \\cdot 3^3 = 10$ ger $C = \\dfrac{10}{27}$, och $\\dfrac{10}{27} \\cdot 12^3 = \\dfrac{10 \\cdot 1\\,728}{27} = 640$. Stämmer.
+
+**Svar:** 640`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationerna.<br>a)&nbsp;$5x^4 - 12 = 393$&emsp;&emsp;b)&nbsp;$\\dfrac{x^3}{4} + 20 = 4$`,
+            answer: { value: -4, unit: '' },
+            delsvar: [
+                { del: 'a', values: [3, -3], unit: '', etikett: '$x =$' },
+                { del: 'b', value: -4, unit: '', etikett: '$x =$' },
+            ],
+            solution: `I båda ekvationerna står potensen inte ensam. Vi får den ensam först och avgör sedan antalet lösningar med exponenten.
+
+**a)** Vi adderar 12 till båda led:
+
+$$ 5x^4 - 12 \\mathbin{\\boldsymbol{+}} \\boldsymbol{12} = 393 \\mathbin{\\boldsymbol{+}} \\boldsymbol{12} $$
+
+$$ 5x^4 = 405 $$
+
+Vi dividerar båda led med 5:
+
+$$ \\frac{5x^4}{\\boldsymbol{5}} = \\frac{405}{\\boldsymbol{5}} $$
+
+$$ x^4 = 81 $$
+
+Exponenten 4 är jämn och högerledet positivt, så det finns två lösningar:
+
+$$ x = \\pm\\sqrt[4]{81} $$
+
+$$ x = \\pm 3 $$
+
+Kontroll: $5 \\cdot 3^4 - 12 = 5 \\cdot 81 - 12 = 405 - 12 = 393$, och $(-3)^4 = 81$ ger samma värde. Stämmer.
+
+**Svar:** $x = \\pm 3$
+
+**b)** Vi subtraherar 20 från båda led:
+
+$$ \\frac{x^3}{4} + 20 \\mathbin{\\boldsymbol{-}} \\boldsymbol{20} = 4 \\mathbin{\\boldsymbol{-}} \\boldsymbol{20} $$
+
+$$ \\frac{x^3}{4} = -16 $$
+
+Vi multiplicerar båda led med 4:
+
+$$ \\boldsymbol{4} \\mathbin{\\boldsymbol{\\cdot}} \\frac{x^3}{4} = -16 \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{4} $$
+
+$$ x^3 = -64 $$
+
+Exponenten 3 är udda, så det finns exakt en lösning, och den är negativ eftersom högerledet är negativt:
+
+$$ x = \\sqrt[3]{-64} $$
+
+$$ x = -4 $$
+
+Kontroll: $\\dfrac{(-4)^3}{4} + 20 = \\dfrac{-64}{4} + 20 = -16 + 20 = 4$. Stämmer.
+
+**Svar:** $x = -4$`,
+        },
+        {
+            level: 3,
+            question: `Låt $f(x) = C \\cdot x^a$ vara en potensfunktion, där $C \\neq 0$ och $x > 0$.<br>a) Visa att $f(s) \\cdot f(t) = C \\cdot f(s \\cdot t)$ för alla positiva tal $s$ och $t$.<br>b) Bestäm alla potensfunktioner som uppfyller $f(s) \\cdot f(t) = f(s \\cdot t)$ för alla positiva tal $s$ och $t$.<br>c) En potensfunktion uppfyller villkoret i b) och dessutom $f(4) = 8$. Bestäm funktionen utan räknare.`,
+            answer: { value: 1.5, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1, unit: '', etikett: '$C =$' },
+                { del: 'c', value: 1.5, unit: '', etikett: '$a =$' },
+            ],
+            solution: `**Insikten:** potenslagen $s^a \\cdot t^a = (s \\cdot t)^a$ gör att två funktionsvärden kan slås ihop till ett. Det enda som inte följer med är konstanten $C$, som kommer med två gånger i produkten men bara en gång i $f(s \\cdot t)$.
+
+**a)** Vi sätter in $s$ och $t$ i funktionsuttrycket och använder potenslagen:
+
+$$ f(s) \\cdot f(t) = C s^a \\cdot C t^a = C \\cdot C \\cdot (s \\cdot t)^a $$
+
+Den sista faktorn $C \\cdot (s \\cdot t)^a$ är just $f(s \\cdot t)$:
+
+$$ f(s) \\cdot f(t) = C \\cdot f(s \\cdot t) $$
+
+Kontroll med ett exempel, $f(x) = 2x^2$, $s = 2$ och $t = 3$: $f(2) \\cdot f(3) = 8 \\cdot 18 = 144$ och $2 \\cdot f(6) = 2 \\cdot 72 = 144$. Stämmer.
+
+**Svar:** $f(s) \\cdot f(t) = C^2 (s \\cdot t)^a = C \\cdot f(s \\cdot t)$ för alla positiva $s$ och $t$, vilket skulle visas.
+
+**b)** Enligt a) gäller alltid $f(s) \\cdot f(t) = C \\cdot f(s \\cdot t)$. Villkoret $f(s) \\cdot f(t) = f(s \\cdot t)$ är därför uppfyllt precis när
+
+$$ C \\cdot f(s \\cdot t) = f(s \\cdot t) $$
+
+för alla positiva $s$ och $t$. Funktionsvärdet $f(s \\cdot t) = C \\cdot (s \\cdot t)^a$ är aldrig 0, eftersom $C \\neq 0$ och en potens av ett positivt tal är positiv. Vi kan därför dividera båda led med $f(s \\cdot t)$:
+
+$$ \\frac{C \\cdot f(s \\cdot t)}{\\boldsymbol{f(s \\cdot t)}} = \\frac{f(s \\cdot t)}{\\boldsymbol{f(s \\cdot t)}} $$
+
+$$ C = 1 $$
+
+Omvänt fungerar varje exponent när $C = 1$: med $f(x) = x^a$ är $f(s) \\cdot f(t) = s^a \\cdot t^a = (s \\cdot t)^a = f(s \\cdot t)$. Inga andra potensfunktioner uppfyller villkoret, eftersom varje $C \\neq 1$ ger $f(s) \\cdot f(t) = C \\cdot f(s \\cdot t) \\neq f(s \\cdot t)$.
+
+**Svar:** Precis funktionerna $f(x) = x^a$, alltså $C = 1$ och $a$ en godtycklig konstant.
+
+**c)** Enligt b) är $f(x) = x^a$. Villkoret $f(4) = 8$ ger
+
+$$ 4^a = 8 $$
+
+Vi skriver båda led som potenser med basen 2, $4 = 2^2$ och $8 = 2^3$:
+
+$$ \\left(2^2\\right)^a = 2^3 $$
+
+$$ 2^{2a} = 2^3 $$
+
+Två potenser med samma bas är lika precis när exponenterna är lika:
+
+$$ 2a = 3 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\frac{2a}{\\boldsymbol{2}} = \\frac{3}{\\boldsymbol{2}} $$
+
+$$ a = 1{,}5 $$
+
+Kontroll: $4^{1{,}5} = 4 \\cdot 4^{0{,}5} = 4 \\cdot \\sqrt{4} = 4 \\cdot 2 = 8$. Stämmer.
+
+**Svar:** $f(x) = x^{1{,}5}$
+
+**Generell slutsats:** för potensfunktioner gäller alltid $f(s) \\cdot f(t) = C \\cdot f(s \\cdot t)$. Produkten av två funktionsvärden är ett funktionsvärde precis när $C = 1$, och då räcker ett enda känt funktionsvärde för att bestämma exponenten.`,
+        },
+        {
+            level: 3,
+            question: `Graferna till $y = x^a$ och $y = x^b$, där $a$ och $b$ är två olika positiva heltal, går båda genom origo och genom punkten $(1, 1)$.<br>a) Visa att graferna till $y = x^5$ och $y = x^3$ har exakt tre gemensamma punkter, och ange dem.<br>b) Undersök för vilka olika positiva heltal $a$ och $b$ graferna till $y = x^a$ och $y = x^b$ har fler gemensamma punkter än origo och $(1, 1)$. Ange i så fall punkterna och motivera att det inte finns fler.`,
+            answer: { value: -1, unit: '' },
+            delsvar: [
+                { del: 'a', values: [-1, 0, 1], unit: '', etikett: '$x =$' },
+                { del: 'b' },
+            ],
+            solution: `**Insikten:** en gemensam punkt är ett $x$ där $x^a = x^b$. För $x \\neq 0$ går det att dividera bort den mindre potensen, och kvar blir en potensekvation $x^n = 1$. Om den har en eller två lösningar avgörs av om exponenten $n$ är udda eller jämn.
+
+**a)** Graferna har en gemensam punkt där
+
+$$ x^5 = x^3 $$
+
+Talet $x = 0$ är en lösning, eftersom $0^5 = 0^3 = 0$. För $x \\neq 0$ är $x^3 \\neq 0$, och vi kan dividera båda led med $x^3$:
+
+$$ \\frac{x^5}{\\boldsymbol{x^3}} = \\frac{x^3}{\\boldsymbol{x^3}} $$
+
+$$ x^2 = 1 $$
+
+Exponenten 2 är jämn och högerledet positivt, så ekvationen har två lösningar:
+
+$$ x = \\pm\\sqrt{1} $$
+
+$$ x = \\pm 1 $$
+
+Andra lösningar finns inte: $x = 0$ är prövat, och varje $x \\neq 0$ måste uppfylla $x^2 = 1$. Punkterna är $(0, 0)$, $(1, 1)$ och $(-1, -1)$, eftersom $(-1)^5 = (-1)^3 = -1$.
+
+**Svar:** Exakt tre gemensamma punkter: $(0, 0)$, $(1, 1)$ och $(-1, -1)$
+
+**b)** Låt $a$ vara det större talet, $a > b$, och sätt $n = a - b$. Då är $n$ ett positivt heltal. Graferna har en gemensam punkt där
+
+$$ x^a = x^b $$
+
+$x = 0$ är alltid en lösning. För $x \\neq 0$ dividerar vi båda led med $x^b$ och använder potenslagen $\\dfrac{x^a}{x^b} = x^{a - b}$:
+
+$$ \\frac{x^a}{\\boldsymbol{x^b}} = \\frac{x^b}{\\boldsymbol{x^b}} $$
+
+$$ x^n = 1 $$
+
+- **$n$ udda:** ekvationen har exakt en lösning, $x = 1$. Graferna har bara origo och $(1, 1)$ gemensamt.
+- **$n$ jämnt:** ekvationen har två lösningar, $x = \\pm 1$. Den tredje gemensamma punkten är $x = -1$, där $y = (-1)^a$. Det är $(-1, 1)$ om $a$ är jämnt och $(-1, -1)$ om $a$ är udda.
+
+Differensen $a - b$ är jämn precis när $a$ och $b$ är båda jämna eller båda udda. Fler gemensamma punkter än tre kan det inte bli, eftersom varje $x \\neq 0$ måste lösa $x^n = 1$, och den ekvationen har högst två lösningar.
+
+Kontroll: $y = x^4$ och $y = x^2$ (båda jämna) möts i $(-1, 1)$, eftersom $(-1)^4 = (-1)^2 = 1$. $y = x^3$ och $y = x^2$ möts inte där, eftersom $(-1)^3 = -1$ men $(-1)^2 = 1$.
+
+**Svar:** Om $a$ och $b$ är båda jämna har graferna även punkten $(-1, 1)$ gemensam, och om båda är udda även punkten $(-1, -1)$. Annars är origo och $(1, 1)$ de enda gemensamma punkterna. Fler än tre gemensamma punkter finns aldrig.
+
+**Generell slutsats:** två potensfunktioner med positiva heltalsexponenter möts alltid i origo och i $(1, 1)$. Om de möts även till vänster om *y*-axeln avgörs av samma regel som för potensekvationer: en jämn exponent ger två lösningar, en udda en.`,
         },
     ],
 

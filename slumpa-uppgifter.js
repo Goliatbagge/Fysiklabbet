@@ -327,11 +327,43 @@
             '<button type="button" class="su-chip' + (a.kod === state.amne ? ' is-on' : '') +
             '" data-amne="' + a.kod + '" aria-pressed="' + (a.kod === state.amne) + '">' + a.namn + '</button>').join('');
     }
-    function ritaKurser() {
-        $('kurser').innerHTML = BANK.kurser.filter(k => k.amne === state.amne).map(k =>
-            '<button type="button" class="su-chip' + (k.kod === state.kurs ? ' is-on' : '') +
+    // Matematikkurserna grupperas efter spår, som på sidan Nationella prov
+    // (önskemål 2026-11-30): b-spåret med nivå 1b och 2b på en rad och
+    // fortsättning 1b under, sedan c-spåret med nivå 1c och 2c och under dem
+    // fortsättning 1c och 2. Fysiken har ett enda spår och en rad.
+    const SPAR = {
+        ma: [
+            { namn: 'b-spåret', rader: [['ma1b', 'ma2b'], ['ma3b']] },
+            { namn: 'c-spåret', rader: [['ma1c', 'ma2c'], ['ma3c', 'ma4']] },
+        ],
+    };
+    function kursKnapp(k) {
+        return '<button type="button" class="su-chip' + (k.kod === state.kurs ? ' is-on' : '') +
             '" data-kurs="' + k.kod + '" aria-pressed="' + (k.kod === state.kurs) + '" title="' + esc(k.namn) + '">' +
-            esc(KURSNAMN_KORT[k.kod] || k.namn) + '</button>').join('');
+            esc(KURSNAMN_KORT[k.kod] || k.namn) + '</button>';
+    }
+    function ritaKurser() {
+        const kurser = BANK.kurser.filter(k => k.amne === state.amne);
+        const spar = SPAR[state.amne];
+        if (!spar) {
+            $('kurser').innerHTML = '<div class="su-kursrad">' + kurser.map(kursKnapp).join('') + '</div>';
+            return;
+        }
+        const placerade = new Set();
+        let html = spar.map(sp => {
+            const rader = sp.rader.map(rad => rad.map(kod => kurser.find(k => k.kod === kod)).filter(Boolean))
+                .filter(rad => rad.length);
+            if (!rader.length) return '';
+            rader.forEach(rad => rad.forEach(k => placerade.add(k.kod)));
+            return '<div class="su-spar" role="group" aria-label="' + sp.namn + '">' +
+                '<p class="su-spar-etikett">' + sp.namn + '</p>' +
+                rader.map(rad => '<div class="su-kursrad">' + rad.map(kursKnapp).join('') + '</div>').join('') +
+                '</div>';
+        }).join('');
+        // En kurs som inte står i något spår ska ändå gå att välja.
+        const ovriga = kurser.filter(k => !placerade.has(k.kod));
+        if (ovriga.length) html += '<div class="su-kursrad">' + ovriga.map(kursKnapp).join('') + '</div>';
+        $('kurser').innerHTML = html;
     }
     function ritaKapitel() {
         const kurs = kursAv(state.kurs);

@@ -137,7 +137,14 @@
 }
 .su-chip:hover { border-color: var(--lab-ink); }
 .su-chip.is-on { background: var(--lab-ink); border-color: var(--lab-ink); color: var(--lab-bg-panel); }
-.su-kurser { display: flex; flex-wrap: wrap; gap: 6px; }
+.su-kurser { display: flex; flex-direction: column; gap: 6px; }
+.su-kursrad { display: flex; flex-wrap: wrap; gap: 6px; }
+.su-spar { display: flex; flex-direction: column; gap: 6px; }
+.su-spar + .su-spar { margin-top: 8px; }
+.su-spar-etikett {
+    margin: 0 0 0 2px; font-family: var(--lab-font-mono); font-size: 12px;
+    letter-spacing: 0.06em; color: var(--lab-ink-muted);
+}
 .su-lista { list-style: none; margin: 0; padding: 0; }
 .su-lista label {
     display: flex; align-items: baseline; gap: 9px;
@@ -427,7 +434,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <!-- Öka numret när skriptet ändras: GitHub Pages låter webbläsaren spara
      filerna i tio minuter. -->
-<script src="slumpa-uppgifter.js?v=202611301500"></script>
+<script src="slumpa-uppgifter.js?v=202611301700"></script>
 <script>document.write('<scr' + 'ipt src="feedback.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
 <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"

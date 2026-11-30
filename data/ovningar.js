@@ -105190,7 +105190,7 @@ Decimalformen 0,25 motsvarar 25 %.
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Hur många promille är 84 g av 24 kg?`,
             answer: { value: 3.5, unit: '‰', tol: 0.01 },
             solution: `Samma enhet på delen och det hela: $24\\ \\mathrm{kg} = 24\\ 000\\ \\mathrm{g}$.
@@ -105354,7 +105354,7 @@ Kontroll med en klass på 100 elever: 60 tjejer, varav 15 spelar fotboll, och 40
 **Generell slutsats:** "andelen tjejer som spelar fotboll" ($25\\ \\%$) och "andelen fotbollsspelare som är tjejer" ($48{,}4\\ \\%$) låter lika men har olika hela. Att tänka sig 100 elever gör det lätt att hålla isär.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Gränsvärdet för bly i dricksvatten är $10$ mikrogram per liter. Ett prov från en brunn innehåller $0{,}03$ ppm bly, räknat som massandel. En liter vatten väger $1$ kg. Hur många gånger högre än gränsvärdet är blyhalten i brunnen?`,
             answer: { value: 3, unit: 'gånger' },
             solution: `**Insikten:** halterna står i olika form, en andel (ppm) och en massa per volym (mikrogram per liter). De måste göras om till samma form innan de kan jämföras.
@@ -105422,6 +105422,273 @@ Kontroll med 1 000 elever: 150 cyklister blir 180, och skolan krymper till 800 e
 
 **Generell slutsats:** andelen har ändrats med faktorn $\\dfrac{1{,}20}{0{,}80} = 1{,}5$, alltså ökat med $50\\ \\%$. Den vanliga felräkningen, "$+20\\ \\%$ och $+20\\ \\%$ blir $+40\\ \\%$", missar att en minskning av nämnaren ger en DIVISION med $0{,}80$.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Skriv i decimalform.<br>a)&nbsp;$7\\ \\%$&emsp;&emsp;b)&nbsp;$7\\ \\text{‰}$&emsp;&emsp;c)&nbsp;$7\\ \\text{ppm}$`,
+            answer: { value: 0.000007, unit: '', tol: 0.0000001 },
+            delsvar: [
+                { del: 'a', value: 0.07, unit: '', tol: 0.0001 },
+                { del: 'b', value: 0.007, unit: '', tol: 0.00001 },
+                { del: 'c', value: 0.000007, unit: '', tol: 0.0000001 },
+            ],
+            solution: `**a)** Procent betyder hundradelar:
+
+$$ 7\\ \\% = \\frac{7}{100} = 0{,}07 $$
+
+**Svar:** 0,07
+
+**b)** Promille betyder tusendelar:
+
+$$ 7\\ \\text{‰} = \\frac{7}{1\\,000} = 0{,}007 $$
+
+**Svar:** 0,007
+
+**c)** ppm betyder miljondelar:
+
+$$ 7\\ \\text{ppm} = \\frac{7}{1\\,000\\,000} = 0{,}000\\,007 $$
+
+**Svar:** 0,000 007
+
+Lägg märke till mönstret: varje gång nämnaren blir tio gånger större flyttas sjuan ett steg åt höger i decimalformen. Från procent till promille är det ett steg, och från promille till ppm är det tre steg.`,
+        },
+        {
+            level: 1,
+            question: `Vilken av andelarna är störst?`,
+            choices: [
+                `$3\\ \\%$`,
+                `$25\\ \\text{‰}$`,
+                `$0{,}028$`,
+                `$35\\,000\\ \\text{ppm}$`,
+            ],
+            correct: 3,
+            solution: `Skriv alla andelarna i decimalform, så går de att jämföra direkt:
+
+$$ 3\\ \\% = \\frac{3}{100} = 0{,}030 $$
+
+$$ 25\\ \\text{‰} = \\frac{25}{1\\,000} = 0{,}025 $$
+
+$$ 0{,}028 = 0{,}028 $$
+
+$$ 35\\,000\\ \\text{ppm} = \\frac{35\\,000}{1\\,000\\,000} = 0{,}035 $$
+
+Den största decimalformen är $0{,}035$. Det stora talet 35 000 betyder inte att andelen är stor, eftersom ppm är så små delar.
+
+**Svar:** $35\\,000\\ \\text{ppm}$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar ett rutnät med lika stora rutor. Några av rutorna är färgade.
+
+<svg viewBox="0 0 324 164" width="583" height="295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ett rutnät med 20 kolumner och 10 rader där några av rutorna är färgade"><rect x="2" y="2" width="320" height="160" fill="#fdfaf3"/><rect x="2" y="2" width="320" height="32" fill="#8fb8d8"/><rect x="2" y="34" width="96" height="16" fill="#8fb8d8"/><path d="M2 2V162M18 2V162M34 2V162M50 2V162M66 2V162M82 2V162M98 2V162M114 2V162M130 2V162M146 2V162M162 2V162M178 2V162M194 2V162M210 2V162M226 2V162M242 2V162M258 2V162M274 2V162M290 2V162M306 2V162M322 2V162M2 2H322M2 18H322M2 34H322M2 50H322M2 66H322M2 82H322M2 98H322M2 114H322M2 130H322M2 146H322M2 162H322" stroke="#0f1620" stroke-width="0.8" fill="none"/></svg>
+
+Hur stor andel av rutorna är färgade?<br>a)&nbsp;Svara i procent.&emsp;&emsp;b)&nbsp;Svara i promille.`,
+            answer: { value: 230, unit: '‰' },
+            delsvar: [
+                { del: 'a', value: 23, unit: '%' },
+                { del: 'b', value: 230, unit: '‰' },
+            ],
+            solution: `Först räknar vi rutorna. Rutnätet har 20 kolumner och 10 rader, så det hela är
+
+$$ 20 \\cdot 10 = 200 \\text{ rutor} $$
+
+De färgade rutorna är två hela rader och 6 rutor till:
+
+$$ 2 \\cdot 20 + 6 = 46 \\text{ rutor} $$
+
+Andelen är delen genom det hela:
+
+$$ \\text{andel} = \\frac{\\text{delen}}{\\text{hela}} = \\frac{46}{200} = 0{,}23 $$
+
+**a)** Procent är hundradelar, så vi multiplicerar med 100:
+
+$$ 0{,}23 = 0{,}23 \\cdot 100\\ \\% = 23\\ \\% $$
+
+**Svar:** 23 %
+
+**b)** Promille är tusendelar, så vi multiplicerar med 1 000:
+
+$$ 0{,}23 = 0{,}23 \\cdot 1\\,000\\ \\text{‰} = 230\\ \\text{‰} $$
+
+**Svar:** 230 ‰`,
+        },
+        {
+            level: 1,
+            question: `Luften innehåller cirka $420\\ \\text{ppm}$ koldioxid, räknat i volym. Ett klassrum innehåller $200\\ \\mathrm{m^3}$ luft. Hur många liter koldioxid finns i klassrummets luft? ($1\\ \\mathrm{m^3} = 1\\,000$ liter.)`,
+            answer: { value: 84, unit: 'liter' },
+            solution: `Det frågas efter *delen*. Andelen skrivs i decimalform:
+
+$$ 420\\ \\text{ppm} = \\frac{420}{1\\,000\\,000} = 0{,}000\\,42 $$
+
+Det hela är luften i klassrummet, i liter:
+
+$$ 200\\ \\mathrm{m^3} = 200 \\cdot 1\\,000 \\text{ liter} = 200\\,000 \\text{ liter} $$
+
+$$ \\text{delen} = \\text{andelen} \\cdot \\text{hela} = 0{,}000\\,42 \\cdot 200\\,000 = 84 \\text{ liter} $$
+
+**Svar:** 84 liter`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Guld med halten $750\\ \\text{‰}$ kallas 18 karat. En ring av 18 karats guld innehåller $4{,}5\\ \\mathrm{g}$ rent guld. Hur mycket väger ringen? Svara i gram.`,
+            answer: { value: 6, unit: 'g' },
+            solution: `Det rena guldet är *delen*, och det är ringens massa, *det hela*, som söks. Vi löser ut det hela ur formeln för andelen:
+
+$$ \\text{andel} = \\frac{\\text{delen}}{\\text{hela}} \\quad\\Longleftrightarrow\\quad \\text{hela} = \\frac{\\text{delen}}{\\text{andelen}} $$
+
+Andelen i decimalform:
+
+$$ 750\\ \\text{‰} = \\frac{750}{1\\,000} = 0{,}75 $$
+
+Insättning av delen $= 4{,}5$ g och andelen $= 0{,}75$ ger
+
+$$ \\text{hela} = \\frac{4{,}5}{0{,}75} = 6{,}0\\ \\mathrm{g} $$
+
+Rimligt? Tre fjärdedelar av ringen är guld, och $4{,}5$ g är tre fjärdedelar av $6{,}0$ g.
+
+**Svar:** 6,0 g`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar antalet elever på tre skolor och hur många av eleverna som var sjukanmälda en viss dag.
+
+| Skola | Antal elever | Sjukanmälda |
+| --- | --- | --- |
+| Ekskolan | 1 240 | 31 |
+| Björkskolan | 860 | 25 |
+| Lönnskolan | 2 150 | 54 |
+
+Vilken skola hade störst andel sjukanmälda elever den dagen? Ange också den skolans andel i promille, avrundad till en decimal.`,
+            answer: { value: 29.1, unit: '‰', tol: 0.05 },
+            solution: `Lönnskolan har flest sjukanmälda, men den har också flest elever. Det är andelen, $\\dfrac{\\text{delen}}{\\text{hela}}$, som ska jämföras, inte antalet.
+
+Ekskolan:
+
+$$ \\frac{31}{1\\,240} = 0{,}025 = 25{,}0\\ \\text{‰} $$
+
+Björkskolan:
+
+$$ \\frac{25}{860} = 0{,}029\\,07\\ldots \\approx 29{,}1\\ \\text{‰} $$
+
+Lönnskolan:
+
+$$ \\frac{54}{2\\,150} = 0{,}025\\,12\\ldots \\approx 25{,}1\\ \\text{‰} $$
+
+Björkskolan har den största andelen, trots att den har minst antal sjukanmälda.
+
+**Svar:** Björkskolan, med cirka 29,1 ‰`,
+        },
+        {
+            level: 2,
+            question: `En burk läsk innehåller $340\\ \\mathrm{g}$ dryck, och $10\\ \\%$ av drycken är socker.<br>a) Hur många gram socker innehåller burken?<br>b) En rekommendation säger att man bör äta högst $50\\ \\mathrm{g}$ tillsatt socker per dag. Hur många procent av den mängden är sockret i en burk?`,
+            answer: { value: 68, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 34, unit: 'g' },
+                { del: 'b', value: 68, unit: '%' },
+            ],
+            solution: `**a)** Det frågas efter *delen*. Andelen är $10\\ \\% = 0{,}10$ och det hela är 340 g:
+
+$$ \\text{delen} = \\text{andelen} \\cdot \\text{hela} = 0{,}10 \\cdot 340 = 34\\ \\mathrm{g} $$
+
+**Svar:** 34 g
+
+**b)** Nu är det hela den rekommenderade mängden, 50 g, och delen är sockret i burken, 34 g:
+
+$$ \\text{andel} = \\frac{\\text{delen}}{\\text{hela}} = \\frac{34}{50} = 0{,}68 = 68\\ \\% $$
+
+Lägg märke till att det hela byter i b). I a) räknar vi procent av drycken, i b) procent av rekommendationen.
+
+**Svar:** 68 %`,
+        },
+        {
+            level: 2,
+            question: `I kommunen Ås satsas $0{,}4\\ \\%$ av en budget på $2{,}5$ miljoner kr på idrottsföreningar. I kommunen Berga satsas $350\\ \\text{ppm}$ av en budget på $30$ miljoner kr på samma sak. Vilken kommun satsar flest kronor, och hur många kronor mer?`,
+            answer: { value: 500, unit: 'kr' },
+            solution: `Andelarna är angivna på olika sätt och räknas av olika hela. Vi räknar därför ut delen i kronor för var och en.
+
+Ås, med andelen $0{,}4\\ \\% = \\dfrac{0{,}4}{100} = 0{,}004$:
+
+$$ \\text{delen} = 0{,}004 \\cdot 2\\,500\\,000 = 10\\,000\\ \\mathrm{kr} $$
+
+Berga, med andelen $350\\ \\text{ppm} = \\dfrac{350}{1\\,000\\,000} = 0{,}000\\,35$:
+
+$$ \\text{delen} = 0{,}000\\,35 \\cdot 30\\,000\\,000 = 10\\,500\\ \\mathrm{kr} $$
+
+Skillnaden:
+
+$$ 10\\,500 - 10\\,000 = 500\\ \\mathrm{kr} $$
+
+Berga satsar en mycket mindre andel, men andelen räknas av en tolv gånger större budget.
+
+**Svar:** Berga satsar 500 kr mer`,
+        },
+        {
+            level: 2,
+            question: `Tim ska räkna ut hur många procent $6\\ \\mathrm{g}$ är av $1{,}5\\ \\mathrm{kg}$. Han skriver
+
+$$ \\frac{6}{1{,}5} = 4, \\text{ alltså } 4\\ \\% $$
+
+Förklara vad Tim har gjort fel, och beräkna rätt svar.`,
+            answer: { value: 0.4, unit: '%', tol: 0.001 },
+            solution: `Tim har gjort två fel.
+
+1. Delen och det hela har olika enheter, gram och kilogram. Innan man dividerar måste båda ha samma enhet.
+2. Kvoten är andelen i decimalform. Talet 4 betyder 400 %, inte 4 %. För att få procent ska decimalformen multipliceras med 100.
+
+Rätt lösning: $1{,}5\\ \\mathrm{kg} = 1\\,500\\ \\mathrm{g}$, så
+
+$$ \\text{andel} = \\frac{\\text{delen}}{\\text{hela}} = \\frac{6}{1\\,500} = 0{,}004 $$
+
+$$ 0{,}004 = 0{,}004 \\cdot 100\\ \\% = 0{,}4\\ \\% $$
+
+Rimligt? 6 g är en mycket liten del av 1,5 kg, och då ska andelen vara långt under 100 %. Tims 4 betyder dessutom att delen skulle vara fyra gånger större än det hela, vilket är omöjligt.
+
+**Svar:** 0,4 %`,
+        },
+        // ── Nivå 3 (Avancerad), ny ───────────────────────────────────────
+        {
+            level: 3,
+            question: `Salthalten i en insjö nära kusten mäts i promille. Under ett år ökade salthalten med $40\ \%$, och mätvärdet steg då med $0{,}2$.<br>a) Hur hög var salthalten innan ökningen? Svara i ppm.<br>b) Året därpå ökade salthalten med $40\ \%$ igen. Hur mycket steg mätvärdet det året?`,
+            answer: { value: 0.28, unit: '‰', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 500, unit: 'ppm' },
+                { del: 'b', value: 0.28, unit: '‰', tol: 0.001 },
+            ],
+            solution: `**Insikten:** två olika slags tal beskriver samma ökning. Mätvärdet steg med $0{,}2$ promille, och det är $40\ \%$ *av den gamla halten*. Ökningen är alltså delen, och den gamla halten är det hela.
+
+**a)** Kalla salthalten innan ökningen för $h$ promille. Ökningen är $40\ \%$ av $h$:
+
+$$ \text{delen} = \text{andelen} \cdot \text{hela} $$
+
+$$ 0{,}2 = 0{,}40 \cdot h $$
+
+Vi dividerar båda led med $0{,}40$:
+
+$$ \frac{0{,}2}{\boldsymbol{0{,}40}} = \frac{0{,}40 \cdot h}{\boldsymbol{0{,}40}} $$
+
+$$ h = 0{,}5 $$
+
+Halten var alltså $0{,}5\ \text{‰}$. Promille är tusendelar och ppm miljondelar, så ett promille är $1\,000$ ppm:
+
+$$ 0{,}5\ \text{‰} = \frac{0{,}5}{1\,000} = 0{,}000\,5 = \frac{500}{1\,000\,000} = 500\ \text{ppm} $$
+
+Kontroll: $40\ \%$ av $0{,}5$ är $0{,}2$, och halten blev $0{,}7\ \text{‰}$.
+
+**Svar:** 500 ppm
+
+**b)** Det är lätt att tro att mätvärdet stiger med $0{,}2$ igen. Men nu räknas de $40\ \%$ av en ny, högre halt. Det hela är halten efter det första året:
+
+$$ 0{,}5 + 0{,}2 = 0{,}7\ \text{‰} $$
+
+Ökningen är $40\ \%$ av den:
+
+$$ \text{delen} = 0{,}40 \cdot 0{,}7 = 0{,}28 $$
+
+Rimligt? Samma procentsats av ett större hela ger en större ökning, och $0{,}28$ är större än $0{,}2$.
+
+**Svar:** Mätvärdet steg med 0,28 promille`,
+        },
     ],
 
     'ma1c-3.2': [
@@ -105487,13 +105754,13 @@ Jämfört med 100 % har hyran ökat med 6 %.
             level: 2,
             question: `Elsa tjänar 32 000 kr/månad och Karim tjänar 25 600 kr/månad. Hur många procent MER tjänar Elsa än Karim?`,
             answer: { value: 25, unit: '%' },
-            solution: `Vi jämför MED Karim — hans lön är "gamla värdet":
+            solution: `Vi jämför MED Karim, så hans lön är "gamla värdet":
 
 $$ \\text{förändringsfaktor} = \\frac{32\\ 000}{25\\ 600} = 1{,}25 = 125\\ \\% $$
 
 Elsa tjänar alltså 25 % mer än Karim.
 
-(Observera att Karim tjänar $\\dfrac{25\\ 600}{32\\ 000} = 0{,}80$, det vill säga 20 % MINDRE än Elsa — procentsatsen beror på vad man jämför med.)
+(Observera att Karim tjänar $\\dfrac{25\\ 600}{32\\ 000} = 0{,}80$, det vill säga 20 % MINDRE än Elsa. Procentsatsen beror på vad man jämför med.)
 
 **Svar:** 25 %`,
         },
@@ -105696,7 +105963,7 @@ Samma sak kortare: faktorn från gammalt till nytt kundpris är $\\dfrac{1{,}12}
 **Generell slutsats:** de två momssatserna verkar på samma pris utan moms, så kvoten $\\dfrac{1{,}12}{1{,}25}$ ger kundprisets förändring direkt. Att subtrahera procentsatserna ger fel, eftersom kunden betalar $125\\ \\%$ och inte $100\\ \\%$ från början.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En lampa och en matta kostar tillsammans $500$ kr. Lampans pris höjs med $10\\ \\%$ och mattans pris sänks med $20\\ \\%$. Efter prisändringarna kostar de tillsammans $460$ kr. Vad kostade lampan före höjningen?`,
             answer: { value: 200, unit: 'kr' },
             solution: `**Insikten:** det räcker med en obekant. Kallas lampans pris $x$ kr är mattans pris $(500 - x)$ kr, och förändringsfaktorerna ger de nya priserna.
@@ -105737,7 +106004,7 @@ Rimligt? Totalpriset sjönk med 40 kr. Hade båda varorna kostat 250 kr hade l
 **Svar:** 200 kr`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Ett pris höjs med $8\\ \\%$. Hade priset i stället sänkts med $8\\ \\%$, hade varan kostat $120$ kr mindre än den nu gör efter höjningen. Vad kostar varan efter höjningen?`,
             answer: { value: 810, unit: 'kr' },
             solution: `**Insikten:** båda prisen räknas från samma gamla pris. Skillnaden mellan dem motsvarar skillnaden mellan förändringsfaktorerna, $1{,}08 - 0{,}92$, gånger det gamla priset.
@@ -105764,6 +106031,273 @@ Kontroll: en sänkning hade gett $0{,}92 \\cdot 750 = 690$ kr, och $810 - 690 = 
 
 **Generell slutsats:** skillnaden mellan en höjning och en sänkning med samma procentsats är dubbla procentsatsen, här $16\\ \\%$, av det GAMLA priset. Den som delar 120 med $0{,}08$ eller räknar $16\\ \\%$ av det nya priset får fel.`,
         },
+        {
+            level: 1,
+            question: `Skriv förändringsfaktorn i decimalform för<br>a) en ökning med 8 %&emsp;&emsp;b) en minskning med 30 %&emsp;&emsp;c) en ökning med 150 %`,
+            answer: { value: 2.5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 1.08, unit: '' },
+                { del: 'b', value: 0.7, unit: '' },
+                { del: 'c', value: 2.5, unit: '' },
+            ],
+            solution: `Utgå från 100 %, som är det man har från början. Lägg till en ökning och dra ifrån en minskning. Gör sedan om till decimalform.
+
+**a)**
+
+$$ 100\\ \\% + 8\\ \\% = 108\\ \\% = 1{,}08 $$
+
+**Svar:** 1,08
+
+**b)**
+
+$$ 100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70 $$
+
+**Svar:** 0,70
+
+**c)**
+
+$$ 100\\ \\% + 150\\ \\% = 250\\ \\% = 2{,}50 $$
+
+En ökning med mer än 100 % betyder att värdet mer än fördubblas, så faktorn blir större än 2.
+
+**Svar:** 2,50`,
+        },
+        {
+            level: 1,
+            question: `Ett värde ändras med förändringsfaktorn $0{,}94$. Vilken förändring är det?`,
+            choices: [
+                `En ökning med 94 %`,
+                `En minskning med 6 %`,
+                `En minskning med 94 %`,
+                `En ökning med 6 %`,
+            ],
+            correct: 1,
+            solution: `Gör om faktorn till procentform och jämför med 100 %:
+
+$$ 0{,}94 = 94\\ \\% $$
+
+Faktorn är mindre än 1, alltså har värdet minskat. Det nya värdet är 94 % av det gamla, så minskningen är
+
+$$ 100\\ \\% - 94\\ \\% = 6\\ \\% $$
+
+**Svar:** En minskning med 6 %`,
+        },
+        {
+            level: 1,
+            question: `Prislappen visar priset på en jacka före och under en rea.
+
+<svg viewBox="0 0 280 130" width="333" height="155" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En prislapp. Förr kostade jackan 480 kronor, det priset är överstruket. Nu kostar den 408 kronor."><path d="M34 10 H270 V120 H34 L8 65 Z" fill="#fbf7ee" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="65" r="5" fill="none" stroke="#0f1620" stroke-width="1.6"/><text x="64" y="50" font-size="14" fill="#0f1620">Förr</text><text x="150" y="50" font-size="14" fill="#0f1620">480 kr</text><line x1="147" y1="45" x2="195" y2="45" stroke="#b23a2e" stroke-width="2" stroke-linecap="butt"/><text x="64" y="96" font-size="14" fill="#0f1620">Nu</text><text x="150" y="97" font-size="16" font-weight="700" fill="#1f5fa8">408 kr</text></svg>
+
+Hur många procent sänktes priset? Lös med förändringsfaktor.`,
+            answer: { value: 15, unit: '%' },
+            solution: `Det gamla priset är 480 kr och det nya 408 kr:
+
+$$ \\text{förändringsfaktor} = \\frac{\\text{nya värdet}}{\\text{gamla värdet}} = \\frac{408}{480} = 0{,}85 = 85\\ \\% $$
+
+Jackan kostar alltså 85 % av det gamla priset. Jämfört med 100 % har priset sänkts med
+
+$$ 100\\ \\% - 85\\ \\% = 15\\ \\% $$
+
+**Svar:** 15 %`,
+        },
+        {
+            level: 1,
+            question: `En kommun hade $18\\,500$ invånare. Under ett år ökade antalet invånare med 4 %. Hur många invånare hade kommunen efter ökningen? Lös med förändringsfaktor.`,
+            answer: { value: 19240, unit: 'invånare' },
+            solution: `Förändringsfaktorn är
+
+$$ 100\\ \\% + 4\\ \\% = 104\\ \\% = 1{,}04 $$
+
+Nya värdet:
+
+$$ \\text{nya värdet} = \\text{förändringsfaktor} \\cdot \\text{gamla värdet} = 1{,}04 \\cdot 18\\,500 = 19\\,240 $$
+
+**Svar:** $19\\,240$ invånare`,
+        },
+        {
+            level: 2,
+            question: `En butik höjer alla priser med 6 %. Efter höjningen kostar en kaffebryggare $31{,}80$ kr mer än förut. Vad kostar kaffebryggaren efter höjningen?`,
+            answer: { value: 561.8, unit: 'kr' },
+            solution: `Höjningen på $31{,}80$ kr är 6 % av det gamla priset. Skriv 6 % i decimalform, 0,06, och lös ut det gamla priset:
+
+$$ 0{,}06 \\cdot \\text{gamla värdet} = 31{,}80 $$
+
+Dividerar båda led med 0,06:
+
+$$ \\frac{0{,}06 \\cdot \\text{gamla värdet}}{\\boldsymbol{0{,}06}} = \\frac{31{,}80}{\\boldsymbol{0{,}06}} $$
+
+$$ \\text{gamla värdet} = 530\\ \\mathrm{kr} $$
+
+Förändringsfaktorn för höjningen är $100\\ \\% + 6\\ \\% = 106\\ \\% = 1{,}06$:
+
+$$ \\text{nya värdet} = \\text{förändringsfaktor} \\cdot \\text{gamla värdet} = 1{,}06 \\cdot 530 = 561{,}80\\ \\mathrm{kr} $$
+
+Kontroll: $561{,}80 - 530 = 31{,}80$ kr. Det stämmer.
+
+**Svar:** $561{,}80$ kr`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar antalet elever på tre gymnasieskolor.
+
+| Skola | Antal elever |
+| --- | --- |
+| Ekskolan | 840 |
+| Björkskolan | 630 |
+| Lindskolan | 1 050 |
+
+Hur många procent<br>a) fler elever har Lindskolan än Ekskolan?<br>b) färre elever har Björkskolan än Lindskolan?`,
+            answer: { value: 40, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 25, unit: '%' },
+                { del: 'b', value: 40, unit: '%' },
+            ],
+            solution: `Vid jämförelser är det vi jämför MED det gamla värdet, och det står i nämnaren.
+
+**a)** Vi jämför Lindskolan med Ekskolan, så Ekskolans 840 elever är det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\frac{\\text{nya värdet}}{\\text{gamla värdet}} = \\frac{1\\,050}{840} = 1{,}25 = 125\\ \\% $$
+
+Jämfört med 100 % är det $125\\ \\% - 100\\ \\% = 25\\ \\%$ fler.
+
+**Svar:** 25 % fler
+
+**b)** Nu jämför vi med Lindskolan, så Lindskolans $1\\,050$ elever är det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\frac{630}{1\\,050} = 0{,}60 = 60\\ \\% $$
+
+Björkskolan har alltså 60 % av Lindskolans elevantal, och det är $100\\ \\% - 60\\ \\% = 40\\ \\%$ färre.
+
+**Svar:** 40 % färre`,
+        },
+        {
+            level: 2,
+            question: `Värdet på Saras fondsparande minskade med 12 % under ett år. Efter minskningen var sparandet värt $52\\,800$ kr. Hur många kronor minskade värdet?`,
+            answer: { value: 7200, unit: 'kr' },
+            solution: `Förändringsfaktorn för minskningen är
+
+$$ 100\\ \\% - 12\\ \\% = 88\\ \\% = 0{,}88 $$
+
+Vi känner det nya värdet och förändringsfaktorn, så vi kan räkna ut värdet före minskningen:
+
+$$ \\text{gamla värdet} = \\frac{\\text{nya värdet}}{\\text{förändringsfaktor}} = \\frac{52\\,800}{0{,}88} = 60\\,000\\ \\mathrm{kr} $$
+
+Minskningen i kronor är skillnaden mellan värdena:
+
+$$ 60\\,000 - 52\\,800 = 7\\,200\\ \\mathrm{kr} $$
+
+Kontroll: 12 % av $60\\,000$ kr är $0{,}12 \\cdot 60\\,000 = 7\\,200$ kr. Det stämmer.
+
+**Svar:** $7\\,200$ kr`,
+        },
+        {
+            level: 2,
+            question: `En tröja kostar 450 kr efter att priset sänkts med 10 %. Kalle vill veta vad tröjan kostade före sänkningen och räknar så här:
+
+$$ 1{,}10 \\cdot 450 = 495\\ \\mathrm{kr} $$
+
+Förklara vad Kalle har gjort fel och beräkna vad tröjan kostade före sänkningen.`,
+            answer: { value: 500, unit: 'kr' },
+            solution: `Sänkningen med 10 % räknades på det GAMLA priset, inte på 450 kr. Kalle har i stället lagt till 10 % av det nya priset. Det gamla priset är okänt, så det går inte att räkna ut 10 % av det direkt.
+
+Förändringsfaktorn för sänkningen är
+
+$$ 100\\ \\% - 10\\ \\% = 90\\ \\% = 0{,}90 $$
+
+Vi känner det nya värdet och förändringsfaktorn:
+
+$$ \\text{gamla värdet} = \\frac{\\text{nya värdet}}{\\text{förändringsfaktor}} = \\frac{450}{0{,}90} = 500\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}90 \\cdot 500 = 450$ kr. Med Kalles pris hade sänkningen gett $0{,}90 \\cdot 495 = 445{,}50$ kr, och det stämmer inte.
+
+**Svar:** Kalle räknade 10 % av det nya priset i stället för av det gamla. Tröjan kostade 500 kr före sänkningen.`,
+        },
+        {
+            level: 3,
+            question: `Två arrangörer säljer biljetter till samma konsert och utgår från samma grundpris. Arrangör A höjer grundpriset med 15 % och lägger sedan till en serviceavgift på 40 kr. Arrangör B lägger först till serviceavgiften på 40 kr och höjer sedan hela det priset med 15 %.<br>a) Grundpriset är 300 kr. Vilken arrangör tar mest betalt, och hur stor är skillnaden?<br>b) Undersök om svaret i a) beror på grundpriset.`,
+            answer: { value: 6, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'kr' },
+                { del: 'b' },
+            ],
+            solution: `**Insikten:** hos B räknas höjningen med 15 % även på serviceavgiften, hos A gör den inte det. Ordningen mellan en procentuell och en fast ökning spelar alltså roll.
+
+Höjningen med 15 % har förändringsfaktorn $100\\ \\% + 15\\ \\% = 115\\ \\% = 1{,}15$.
+
+**a)** Arrangör A höjer först och lägger sedan till 40 kr:
+
+$$ 1{,}15 \\cdot 300 + 40 = 345 + 40 = 385\\ \\mathrm{kr} $$
+
+Arrangör B lägger först till 40 kr och höjer sedan:
+
+$$ 1{,}15 \\cdot (300 + 40) = 1{,}15 \\cdot 340 = 391\\ \\mathrm{kr} $$
+
+Skillnaden är $391 - 385 = 6$ kr.
+
+**Svar:** Arrangör B tar mest betalt, 6 kr mer än A.
+
+**b)** Låt grundpriset vara $x$ kr, där $x > 0$.
+
+Arrangör A tar $1{,}15x + 40$ kr.
+
+Arrangör B tar
+
+$$ 1{,}15(x + 40) = 1{,}15x + 1{,}15 \\cdot 40 = 1{,}15x + 46 $$
+
+kronor. Skillnaden mellan priserna är
+
+$$ (1{,}15x + 46) - (1{,}15x + 40) = 46 - 40 = 6 $$
+
+Termerna med $x$ tar ut varandra, så skillnaden är 6 kr vad grundpriset än är. Den är just 15 % av serviceavgiften, $0{,}15 \\cdot 40 = 6$ kr, eftersom det bara är hos B som avgiften höjs.
+
+Kontroll med a): $x = 300$ ger $345 + 40 = 385$ kr och $345 + 46 = 391$ kr.
+
+**Svar:** Nej. Arrangör B tar alltid 6 kr mer än A, oavsett grundpris.`,
+        },
+        {
+            level: 3,
+            question: `Färska kantareller består till 90 % av vatten, räknat på massan. När svampen torkas avdunstar bara vatten, och resten av svampen finns kvar.<br>a) Svampen torkas tills vattenhalten är 80 %. Hur många procent av massan har då försvunnit?<br>b) Vilken vattenhalt har svampen när massan har minskat med 75 %?`,
+            answer: { value: 60, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 50, unit: '%' },
+                { del: 'b', value: 60, unit: '%' },
+            ],
+            solution: `**Insikten:** procentsatserna räknas på olika massor, före och efter torkningen. Det som INTE ändras är massan av det som inte är vatten, och den knyter ihop de två tillstånden. Svaret i a) är inte 10 %.
+
+Kalla massan av den färska svampen $m$ kg. Vattenhalten är 90 %, så det som inte är vatten utgör $100\\ \\% - 90\\ \\% = 10\\ \\%$ av massan, alltså $0{,}10m$ kg. Den massan finns kvar efter torkningen.
+
+**a)** Kalla massan efter torkningen $M$ kg. Vattenhalten är då 80 %, så det som inte är vatten utgör 20 % av $M$:
+
+$$ 0{,}20M = 0{,}10m $$
+
+Dividerar båda led med $0{,}20$:
+
+$$ \\frac{0{,}20M}{\\boldsymbol{0{,}20}} = \\frac{0{,}10m}{\\boldsymbol{0{,}20}} $$
+
+$$ M = 0{,}5m $$
+
+Massan har ändrats med förändringsfaktorn
+
+$$ \\text{förändringsfaktor} = \\frac{\\text{nya värdet}}{\\text{gamla värdet}} = \\frac{0{,}5m}{m} = 0{,}5 = 50\\ \\% $$
+
+Det motsvarar en minskning med $100\\ \\% - 50\\ \\% = 50\\ \\%$.
+
+Kontroll med 10 kg färsk svamp: 1 kg är inte vatten. Efter torkningen ska 1 kg vara 20 % av massan, och $\\dfrac{1}{0{,}20} = 5$ kg. Massan har halverats.
+
+**Svar:** 50 %
+
+**b)** En minskning med 75 % har förändringsfaktorn $100\\ \\% - 75\\ \\% = 25\\ \\% = 0{,}25$, så massan efter torkningen är $0{,}25m$ kg. Andelen som inte är vatten blir
+
+$$ \\frac{0{,}10m}{0{,}25m} = \\frac{0{,}10}{0{,}25} = 0{,}40 = 40\\ \\% $$
+
+Resten är vatten: $100\\ \\% - 40\\ \\% = 60\\ \\%$.
+
+Kontroll med 10 kg färsk svamp: 2,5 kg finns kvar, varav 1 kg inte är vatten och 1,5 kg vatten. $\\dfrac{1{,}5}{2{,}5} = 0{,}60$.
+
+**Svar:** 60 %
+
+**Generell slutsats:** när vattenhalten sjunker från 90 % till 80 %, bara 10 procentenheter, fördubblas andelen som inte är vatten från 10 % till 20 %. Eftersom den massan är densamma måste hela massan halveras. Svaren beror inte på hur mycket svamp man börjar med, eftersom $m$ tar ut sig i varje kvot.`,
+        },
     ],
 
     'ma1c-3.3': [
@@ -105782,7 +106316,7 @@ Kontroll: en sänkning hade gett $0{,}92 \\cdot 750 = 690$ kr, och $810 - 690 = 
 
 $$ 1{,}10 \\cdot 1{,}20 = 1{,}32 $$
 
-Den totala ökningen är alltså 32 % — inte 30 % som man får om procentsatserna adderas.
+Den totala ökningen är alltså 32 %, inte 30 % som man får om procentsatserna adderas.
 
 **Svar:** $1{,}10 \\cdot 1{,}20 = 1{,}32$`,
         },
@@ -105796,7 +106330,7 @@ $$ 1{,}15 \\cdot 0{,}85 = 0{,}9775 $$
 
 $$ 500 \\cdot 0{,}9775 = 488{,}75\\ \\mathrm{kr} $$
 
-Priset återgår alltså INTE till 500 kr — värdet som 15 % räknas av har ändrats.
+Priset återgår alltså INTE till 500 kr, eftersom värdet som 15 % räknas av har ändrats.
 
 **Svar:** 488,75 kr`,
         },
@@ -105814,7 +106348,7 @@ Priset återgår alltså INTE till 500 kr — värdet som 15 % räknas av har 
 
 $$ 1{,}03 \\cdot 1{,}03 \\cdot 1{,}03 \\cdot 1{,}03 \\cdot 1{,}03 = 1{,}03^5 \\approx 1{,}159 $$
 
-$1{,}03 \\cdot 5 = 5{,}15$ vore en femdubbling plus 15 % — orimligt för 3 % ränta.
+$1{,}03 \\cdot 5 = 5{,}15$ vore en femdubbling plus 15 %, vilket är orimligt för 3 % ränta.
 
 **Svar:** $1{,}03^5$`,
         },
@@ -105843,13 +106377,13 @@ $$ 45\\ 000 \\cdot 1{,}032^{10} = 45\\ 000 \\cdot 1{,}3702\\ldots = 61\\ 637{,}6
 
 $$ 1{,}08 \\cdot 0{,}95 = 1{,}026 $$
 
-1,026 motsvarar en ökning med 2,6 %. Att addera procentsatserna ($8 - 5 = 3$ %) ger fel — faktorerna verkar på olika belopp.
+1,026 motsvarar en ökning med 2,6 %. Att addera procentsatserna ($8 - 5 = 3$ %) ger fel. Faktorerna verkar på olika belopp.
 
 **Svar:** + 2,6 %`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Antalet medlemmar i en förening ökar procentuellt lika mycket varje år. Under tre år ökar antalet med totalt $33{,}1\\ \\%$.<br>a) Med hur många procent ökar antalet varje år?<br>b) Efter hur många hela år, räknat från början av treårsperioden, har antalet medlemmar fördubblats om ökningen fortsätter i samma takt?`,
             answer: { value: 8, unit: 'år' },
             delsvar: [
@@ -105919,7 +106453,7 @@ Faktorn $0{,}8264\\ldots$ motsvarar en minskning med $1 - 0{,}8264\\ldots = 0{,}
 **Generell slutsats:** när en storhet står i kvadrat i en formel får dess förändringsfaktor också kvadreras. En ökning med $10\\ \\%$ av radien ökar arean av burkens botten med $21\\ \\%$, inte med $10\\ \\%$.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En boll släpps från höjden $2{,}0$ m. Efter varje studs når bollen $75\\ \\%$ av höjden före studsen.<br>a) Efter hur många studsar når bollen för första gången lägre än $30$ cm?<br>b) En annan boll av samma sort släpps från en okänd höjd. Efter tredje studsen når den $54$ cm. Från vilken höjd släpptes den? Svara i cm.`,
             answer: { value: 128, unit: 'cm' },
             delsvar: [
@@ -106032,7 +106566,7 @@ Kontroll: $1{,}0905^8 = 1{,}9998\\ldots$, som avrundas till 2.
 **Generell slutsats:** tumregeln fungerar bra för ökningar på några procent per år, men blir sämre för stora ökningar. Exakt löser man $a^T = 2$ med en rot när tiden är känd, och genom att pröva sig fram när ökningen är känd.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Ett kreditkortsföretag tar $2\\ \\%$ ränta per månad på obetalda skulder, och räntan läggs till skulden varje månad. I reklamen står det "bara $24\\ \\%$ om året". Hur många procent växer en obetald skuld på ett år? Avrunda till en decimal.`,
             answer: { value: 26.8, unit: '%', tol: 0.005 },
             solution: `**Insikten:** räntan läggs till skulden varje månad, så nästa månads ränta räknas på en större skuld. Det är ränta på ränta, och de tolv månadsfaktorerna ska multipliceras, inte adderas.
@@ -106074,6 +106608,409 @@ Kontroll med fondernas värden: efter 14 år är A värd $58\\,744$ kr och B $59
 **Svar:** Efter 15 år
 
 **Generell slutsats:** att två exponentiella förlopp jämförs blir enklare när man dividerar dem med varandra, eftersom kvoten då följer ett eget exponentiellt förlopp med faktorn $\\dfrac{1{,}08}{1{,}05}$.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `En cykel säljs på rea. Priset sänks först med 20 %, och några veckor senare sänks reapriset med ytterligare 10 %.<br>a) Vilken är den totala förändringsfaktorn?<br>b) Med hur många procent har priset sänkts totalt?`,
+            answer: { value: 28, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 0.72, unit: '' },
+                { del: 'b', value: 28, unit: '%', etikett: 'sänkning' },
+            ],
+            solution: `**a)** En sänkning med 20 % ger förändringsfaktorn $1 - 0{,}20 = 0{,}80$, och en sänkning med 10 % ger $1 - 0{,}10 = 0{,}90$. Den totala förändringsfaktorn är produkten av faktorerna:
+
+$$ \\text{total förändringsfaktor} = 0{,}80 \\cdot 0{,}90 = 0{,}72 $$
+
+**Svar:** 0,72
+
+**b)** Faktorn 0,72 betyder att priset är 72 % av det ursprungliga. Sänkningen är
+
+$$ 1 - 0{,}72 = 0{,}28 = 28\\ \\% $$
+
+Det blir alltså inte $20 + 10 = 30$ %, eftersom den andra sänkningen räknas på det lägre reapriset.
+
+**Svar:** Priset har sänkts med 28 %.`,
+        },
+        {
+            level: 1,
+            question: `En ort har 12 400 invånare. Antalet invånare beräknas öka med 1,5 % per år. Hur många invånare har orten efter 6 år, om ökningen fortsätter i samma takt? Avrunda till hundratal.`,
+            answer: { value: 13600, unit: 'invånare', tol: 0.001 },
+            solution: `Förändringsfaktorn per år är $1 + 0{,}015 = 1{,}015$. Samma faktor används sex gånger, så den totala förändringsfaktorn är $1{,}015^6$:
+
+$$ 12\\,400 \\cdot 1{,}015^6 = 12\\,400 \\cdot 1{,}0934\\ldots = 13\\,558{,}6\\ldots $$
+
+Avrundat till hundratal blir det 13 600 invånare.
+
+Rimlighet: 1,5 % av 12 400 är ungefär 190 invånare per år, och sex år gånger 190 är cirka 1 100. Ökningen blir lite större än så, eftersom varje år räknas på ett större antal.
+
+**Svar:** Cirka 13 600 invånare`,
+        },
+        {
+            level: 1,
+            question: `En bil köps för 240 000 kr. Bilens värde minskar med 12 % per år. Vilket uttryck ger bilens värde i kronor efter 4 år?`,
+            choices: [
+                `$240\\,000 \\cdot 0{,}12^4$`,
+                `$240\\,000 \\cdot (1 - 4 \\cdot 0{,}12)$`,
+                `$240\\,000 \\cdot 0{,}88^4$`,
+                `$240\\,000 \\cdot 1{,}12^4$`,
+            ],
+            correct: 2,
+            solution: `En minskning med 12 % ger förändringsfaktorn $1 - 0{,}12 = 0{,}88$. Varje år multipliceras värdet med 0,88, och efter fyra år har det multiplicerats med 0,88 fyra gånger:
+
+$$ 240\\,000 \\cdot 0{,}88 \\cdot 0{,}88 \\cdot 0{,}88 \\cdot 0{,}88 = 240\\,000 \\cdot 0{,}88^4 $$
+
+$1{,}12^4$ beskriver en ökning, och $0{,}12^4$ är ett mycket litet tal som skulle göra bilen nästan värdelös. Uttrycket $1 - 4 \\cdot 0{,}12$ adderar procentsatserna, men varje års minskning räknas på det värde bilen har just då.
+
+**Svar:** $240\\,000 \\cdot 0{,}88^4$`,
+        },
+        {
+            level: 1,
+            question: `Tabellen visar hur elpriset för ett hushåll ändrades under tre månader.
+
+| Månad | Förändring |
+|---|---|
+| Januari | ökning med 12 % |
+| Februari | minskning med 5 % |
+| Mars | ökning med 8 % |
+
+Med hur många procent har elpriset ändrats totalt under de tre månaderna? Avrunda till en decimal.`,
+            answer: { value: 14.9, unit: '%', tol: 0.005 },
+            solution: `Skriv förändringsfaktorn för varje månad:
+
+- januari: $1 + 0{,}12 = 1{,}12$
+- februari: $1 - 0{,}05 = 0{,}95$
+- mars: $1 + 0{,}08 = 1{,}08$
+
+Den totala förändringsfaktorn är produkten:
+
+$$ \\text{total förändringsfaktor} = 1{,}12 \\cdot 0{,}95 \\cdot 1{,}08 = 1{,}14912 $$
+
+Faktorn 1,14912 motsvarar en ökning med $1{,}14912 - 1 = 0{,}14912 \\approx 14{,}9\\ \\%$.
+
+**Svar:** Elpriset har ökat med cirka 14,9 %.`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `En jacka är nedsatt med 30 %. I kassan dras ytterligare 20 % av på det nedsatta priset, och jackan kostar då 672 kr.<br>a) Vad kostade jackan innan den sattes ned?<br>b) Med hur många procent har priset sänkts totalt?`,
+            answer: { value: 1200, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 1200, unit: 'kr', etikett: 'ursprungligt pris' },
+                { del: 'b', value: 44, unit: '%', etikett: 'sänkning' },
+            ],
+            solution: `**a)** Förändringsfaktorerna är $1 - 0{,}30 = 0{,}70$ och $1 - 0{,}20 = 0{,}80$. Den totala förändringsfaktorn är
+
+$$ 0{,}70 \\cdot 0{,}80 = 0{,}56 $$
+
+Kalla det ursprungliga priset $x$ kr. Efter båda sänkningarna är priset 672 kr:
+
+$$ 0{,}56x = 672 $$
+
+Dividerar båda led med 0,56:
+
+$$ \\frac{0{,}56x}{\\boldsymbol{0{,}56}} = \\frac{672}{\\boldsymbol{0{,}56}} $$
+
+$$ x = 1\\,200 $$
+
+Kontroll: $1\\,200 \\cdot 0{,}70 = 840$ kr och $840 \\cdot 0{,}80 = 672$ kr.
+
+**Svar:** 1 200 kr
+
+**b)** Den totala faktorn 0,56 betyder att jackan kostar 56 % av det ursprungliga priset. Sänkningen är $1 - 0{,}56 = 0{,}44 = 44\\ \\%$.
+
+**Svar:** Priset har sänkts med 44 %.`,
+        },
+        {
+            level: 2,
+            question: `Grafen visar hur mängden av ett läkemedel i blodet minskar efter en dos. Mängden minskar med lika många procent varje timme.<br>a) Med hur många procent minskar mängden per timme?<br>b) Hur stor mängd finns kvar efter 6 timmar? Avrunda till hela mg.
+
+${makeDiagram({
+    xMin: 0, xMax: 6, yMin: 0, yMax: 450,
+    xTicks: [0, 1, 2, 3, 4, 5, 6],
+    yTicks: [0, 50, 100, 150, 200, 250, 300, 350, 400, 450],
+    xLabel: '<tspan font-style="italic">t</tspan> (h)',
+    yLabel: '<tspan font-style="italic">m</tspan> (mg)',
+    paths: [{ points: Array.from({ length: 121 }, (_, i) => [i / 20, 400 * Math.pow(0.75, i / 20)]) }],
+})}`,
+            answer: { value: 71, unit: 'mg' },
+            delsvar: [
+                { del: 'a', value: 25, unit: '%', etikett: 'minskning' },
+                { del: 'b', value: 71, unit: 'mg', etikett: 'mängd' },
+            ],
+            solution: `**a)** Ur grafen läser vi av att mängden är 400 mg när $t = 0$ och 300 mg när $t = 1$ h. Förändringsfaktorn för en timme är
+
+$$ \\text{förändringsfaktor} = \\frac{\\text{nya värdet}}{\\text{gamla värdet}} = \\frac{300}{400} = 0{,}75 $$
+
+Faktorn 0,75 motsvarar en minskning med $1 - 0{,}75 = 0{,}25 = 25\\ \\%$.
+
+Kontroll i grafen: efter två timmar ska mängden vara $400 \\cdot 0{,}75^2 = 225$ mg, och kurvan går mycket riktigt mitt emellan 200 och 250 mg där.
+
+**Svar:** 25 % per timme
+
+**b)** På sex timmar används förändringsfaktorn 0,75 sex gånger:
+
+$$ 400 \\cdot 0{,}75^6 = 400 \\cdot 0{,}1779\\ldots = 71{,}19\\ldots \\approx 71\\ \\mathrm{mg} $$
+
+Rimlighet: vid $t = 6$ h ligger kurvan mellan 50 och 100 mg.
+
+**Svar:** Cirka 71 mg`,
+        },
+        {
+            level: 2,
+            question: `Lova ska spara 25 000 kr i 6 år och kan välja mellan två sparformer.
+
+- Sparform A: årsräntan 2,5 %, där räntan läggs till beloppet varje år.
+- Sparform B: ingen ränta under åren, men en bonus på 15 % av insatt belopp när de 6 åren har gått.
+
+a) Vilken sparform ger mest pengar efter 6 år, och hur många kronor mer ger den? Avrunda till hela kronor.<br>b) Hur stor måste bonusen i sparform B vara, i procent, för att sparformerna ska ge lika mycket? Avrunda till en decimal.`,
+            answer: { value: 16.0, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 242, unit: 'kr', etikett: 'mer med sparform A' },
+                { del: 'b', value: 16.0, unit: '%', etikett: 'bonus', tol: 0.005 },
+            ],
+            solution: `**a)** **Sparform A:** förändringsfaktorn per år är $1 + 0{,}025 = 1{,}025$. Samma faktor används sex gånger, så den totala förändringsfaktorn är $1{,}025^6$:
+
+$$ 25\\,000 \\cdot 1{,}025^6 = 25\\,000 \\cdot 1{,}15969\\ldots = 28\\,992{,}33\\ldots\\ \\mathrm{kr} $$
+
+**Sparform B:** bonusen ger förändringsfaktorn $1 + 0{,}15 = 1{,}15$ en enda gång:
+
+$$ 25\\,000 \\cdot 1{,}15 = 28\\,750\\ \\mathrm{kr} $$
+
+Skillnaden är
+
+$$ 28\\,992{,}33\\ldots - 28\\,750 = 242{,}33\\ldots \\approx 242\\ \\mathrm{kr} $$
+
+Sex gånger 2,5 % är 15 %, men sparform A ger ändå mer. Räntan läggs till varje år, så räntan de senare åren räknas på ett större belopp (ränta på ränta).
+
+**Svar:** Sparform A ger mest, cirka 242 kr mer.
+
+**b)** Bonusen ska ge samma totala förändringsfaktor som sex års ränta i sparform A, alltså $1{,}025^6 = 1{,}15969\\ldots$. Bonusens förändringsfaktor är 1 plus bonusen i decimalform, så bonusen är
+
+$$ 1{,}15969\\ldots - 1 = 0{,}15969\\ldots \\approx 16{,}0\\ \\% $$
+
+Kontroll: med bonusen 16,0 % blir beloppet $25\\,000 \\cdot 1{,}160 = 29\\,000$ kr, nästan precis lika mycket som i sparform A.
+
+**Svar:** Cirka 16,0 %`,
+        },
+        {
+            level: 2,
+            question: `Priset på kaffe höjs med 8 %. Samtidigt minskar familjen Berg mängden kaffe som de köper med 12 %. Med hur många procent ändras familjens utgift för kaffe? Avrunda till en decimal.`,
+            answer: { value: 5.0, unit: '%', tol: 0.01 },
+            solution: `Utgiften är priset per kilogram gånger antalet kilogram:
+
+$$ \\text{utgift} = \\text{pris per kg} \\cdot \\text{mängd} $$
+
+Båda faktorerna ändras. Priset får förändringsfaktorn $1 + 0{,}08 = 1{,}08$ och mängden förändringsfaktorn $1 - 0{,}12 = 0{,}88$. Den nya utgiften blir därför
+
+$$ 1{,}08 \\cdot \\text{pris per kg} \\cdot 0{,}88 \\cdot \\text{mängd} = 1{,}08 \\cdot 0{,}88 \\cdot \\text{utgift} $$
+
+Utgiftens förändringsfaktor är alltså
+
+$$ 1{,}08 \\cdot 0{,}88 = 0{,}9504 $$
+
+Faktorn 0,9504 motsvarar en minskning med $1 - 0{,}9504 = 0{,}0496 \\approx 5{,}0\\ \\%$.
+
+Kontroll med ett exempel: 10 kg kaffe för 100 kr per kg kostar 1 000 kr. Efter förändringarna köps 8,8 kg för 108 kr per kg, och det kostar $8{,}8 \\cdot 108 = 950{,}4$ kr, alltså 49,6 kr eller 4,96 % mindre.
+
+Att räkna $8 - 12 = -4$ ger fel, eftersom utgiften är en produkt av pris och mängd. Förändringsfaktorerna ska då multipliceras.
+
+**Svar:** Utgiften minskar med cirka 5,0 %.`,
+        },
+        {
+            level: 2,
+            question: `Antalet cyklister på en bro räknas varje år. Det första året ökade antalet med 12 %, och det andra året minskade det med 8 %. Kommunens mål är att antalet efter tre år ska vara 10 % större än från början. Med hur många procent måste antalet öka det tredje året för att målet ska nås precis? Avrunda till en decimal.`,
+            answer: { value: 6.8, unit: '%', tol: 0.008 },
+            solution: `Förändringsfaktorerna för de två första åren är $1{,}12$ och $1 - 0{,}08 = 0{,}92$. Kalla det tredje årets förändringsfaktor $f$. Målet är en ökning med 10 %, alltså den totala förändringsfaktorn $1{,}10$:
+
+$$ 1{,}12 \\cdot 0{,}92 \\cdot f = 1{,}10 $$
+
+$1{,}12 \\cdot 0{,}92 = 1{,}0304$, så
+
+$$ 1{,}0304f = 1{,}10 $$
+
+Dividerar båda led med 1,0304:
+
+$$ \\frac{1{,}0304f}{\\boldsymbol{1{,}0304}} = \\frac{1{,}10}{\\boldsymbol{1{,}0304}} $$
+
+$$ f = 1{,}0675\\ldots $$
+
+Faktorn $1{,}0675\\ldots$ motsvarar en ökning med $0{,}0675\\ldots \\approx 6{,}8\\ \\%$.
+
+Kontroll: $1{,}12 \\cdot 0{,}92 \\cdot 1{,}0675 = 1{,}0999\\ldots$, alltså nästan exakt 1,10.
+
+Att räkna $10 - 12 + 8 = 6$ % ger fel, eftersom procentsatserna räknas på olika antal.
+
+**Svar:** Med cirka 6,8 %`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ett pris höjs med $p\\ \\%$. Därefter ska det nya priset sänkas så att det blir lika stort som från början.<br>a) Visa att sänkningen ska vara $\\dfrac{100p}{100 + p}$ procent.<br>b) Förklara med hjälp av formeln varför sänkningen alltid är mindre än höjningen.<br>c) Hur stor ska höjningen vara för att sänkningen ska bli precis hälften så stor som höjningen?`,
+            answer: { value: 100, unit: '%' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 100, unit: '%', etikett: 'höjning' },
+            ],
+            solution: `**Insikten:** priset ska tillbaka till startvärdet, så den totala förändringsfaktorn ska vara 1.
+
+**a)** Höjningen ger förändringsfaktorn
+
+$$ 1 + \\frac{p}{100} = \\frac{100 + p}{100} $$
+
+Kalla sänkningen $s\\ \\%$. Den ger förändringsfaktorn $1 - \\dfrac{s}{100}$. Den totala förändringsfaktorn ska vara 1:
+
+$$ \\frac{100 + p}{100} \\cdot \\left(1 - \\frac{s}{100}\\right) = 1 $$
+
+Multiplicerar båda led med $\\dfrac{100}{100 + p}$:
+
+$$ 1 - \\frac{s}{100} = \\frac{100}{100 + p} $$
+
+Adderar $\\dfrac{s}{100}$ i båda led:
+
+$$ 1 = \\frac{100}{100 + p} + \\frac{s}{100} $$
+
+Subtraherar $\\dfrac{100}{100 + p}$ i båda led:
+
+$$ 1 - \\frac{100}{100 + p} = \\frac{s}{100} $$
+
+Ettan skrivs som $\\dfrac{100 + p}{100 + p}$, så att vänsterledet får ett gemensamt bråkstreck:
+
+$$ \\frac{100 + p - 100}{100 + p} = \\frac{s}{100} $$
+
+$$ \\frac{p}{100 + p} = \\frac{s}{100} $$
+
+Multiplicerar båda led med 100:
+
+$$ s = \\frac{100p}{100 + p} $$
+
+Kontroll med $p = 25$: formeln ger $s = \\dfrac{2\\,500}{125} = 20$, och mycket riktigt är $1{,}25 \\cdot 0{,}80 = 1$.
+
+Sänkningen ska alltså vara $\\dfrac{100p}{100 + p}$ procent, vilket skulle visas.
+
+**b)** Formeln kan skrivas
+
+$$ s = p \\cdot \\frac{100}{100 + p} $$
+
+Vid en höjning är $p > 0$. Då är nämnaren $100 + p$ större än täljaren 100, och bråket $\\dfrac{100}{100 + p}$ är mindre än 1. Sänkningen är alltså höjningen $p$ gånger ett tal som är mindre än 1, och därför mindre än $p$.
+
+Det stämmer med situationen: sänkningen räknas på det höjda priset, som är större än startpriset. Då räcker det med färre procent för att ta bort lika många kronor.
+
+**Svar:** Eftersom $\\dfrac{100}{100 + p} < 1$ är sänkningen alltid mindre än höjningen.
+
+**c)** Sänkningen ska vara $\\dfrac{p}{2}$ procent:
+
+$$ \\frac{100p}{100 + p} = \\frac{p}{2} $$
+
+Multiplicerar båda led med $2(100 + p)$:
+
+$$ 200p = p(100 + p) $$
+
+Eftersom $p > 0$ kan båda led divideras med $p$:
+
+$$ 200 = 100 + p $$
+
+Subtraherar 100 i båda led:
+
+$$ p = 100 $$
+
+Kontroll: en höjning med 100 % fördubblar priset, och en sänkning med 50 % halverar det igen. Den totala förändringsfaktorn är $2 \\cdot 0{,}5 = 1$.
+
+**Svar:** Höjningen ska vara 100 %.
+
+**Generell slutsats:** den sänkning som tar tillbaka en höjning räknas på ett större belopp och blir därför alltid mindre än höjningen, och skillnaden växer med höjningen.`,
+        },
+        {
+            level: 3,
+            question: `Ett företags omsättning ökade med totalt 44 % under två år. Elin säger att omsättningen i genomsnitt ökade med 22 % per år.<br>a) Visa att Elin har fel, och bestäm den genomsnittliga ökningen per år.<br>b) Visa att det gäller generellt: om ett värde ökar med totalt $R\\ \\%$ under två år, är den genomsnittliga ökningen per år alltid mindre än $\\dfrac{R}{2}\\ \\%$.`,
+            answer: { value: 20, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 20, unit: '%', etikett: 'per år' },
+                { del: 'b' },
+            ],
+            solution: `**Insikten:** den genomsnittliga ökningen per år är den lika stora ökning varje år som ger samma totala förändring. Årens förändringsfaktorer multipliceras, så procentsatserna kan inte delas lika mellan åren.
+
+**a)** Med en ökning på 22 % per år blir den totala förändringsfaktorn
+
+$$ 1{,}22 \\cdot 1{,}22 = 1{,}4884 $$
+
+Det är en ökning med 48,84 %, inte med 44 %. Elin har alltså fel.
+
+Kalla den genomsnittliga förändringsfaktorn per år $a$. Den totala förändringsfaktorn är $1 + 0{,}44 = 1{,}44$, och den ska vara $a \\cdot a$:
+
+$$ a^2 = 1{,}44 $$
+
+$$ a = \\sqrt{1{,}44} = 1{,}2 $$
+
+(Den negativa roten är ingen förändringsfaktor.) Faktorn 1,2 motsvarar en ökning med 20 % per år.
+
+Kontroll: $1{,}2 \\cdot 1{,}2 = 1{,}44$.
+
+**Svar:** Elin har fel. Den genomsnittliga ökningen är 20 % per år.
+
+**b)** Den totala förändringsfaktorn är $1 + \\dfrac{R}{100}$. Pröva vad en ökning med $\\dfrac{R}{2}\\ \\%$ per år ger. Faktorn per år är då $1 + \\dfrac{R}{200}$, och efter två år blir den totala förändringsfaktorn
+
+$$ \\left(1 + \\frac{R}{200}\\right)\\left(1 + \\frac{R}{200}\\right) $$
+
+Multiplicerar ihop parenteserna, term för term:
+
+$$ \\left(1 + \\frac{R}{200}\\right)\\left(1 + \\frac{R}{200}\\right) = 1 + \\frac{R}{200} + \\frac{R}{200} + \\left(\\frac{R}{200}\\right)^2 = 1 + \\frac{R}{100} + \\left(\\frac{R}{200}\\right)^2 $$
+
+Den sista termen, $\\left(\\frac{R}{200}\\right)^2$, är positiv när $R > 0$. En ökning med $\\dfrac{R}{2}\\ \\%$ per år ger alltså en total förändringsfaktor som är större än $1 + \\dfrac{R}{100}$, det vill säga en total ökning med mer än $R\\ \\%$.
+
+Ju större ökningen är varje år, desto större blir den totala ökningen. För att den totala ökningen ska bli precis $R\\ \\%$ måste ökningen per år därför vara mindre än $\\dfrac{R}{2}\\ \\%$, vilket skulle visas.
+
+Kontroll med talen i a): $R = 44$ ger $1 + 0{,}44 + 0{,}22^2 = 1{,}4884$, samma som $1{,}22^2$.
+
+**Generell slutsats:** den extra termen $\\left(\\frac{R}{200}\\right)^2$ är ränta på ränta. Det andra årets ökning räknas också på det första årets ökning, och därför räcker det med mindre än halva den totala ökningen per år.`,
+        },
+        {
+            level: 3,
+            question: `Ett belopp på 50 000 kr växer med 4 % per år, och ökningen läggs till beloppet varje år.<br>a) Hur många kronor växer beloppet under det första året och under det tionde året? Avrunda till hela kronor.<br>b) Visa att ökningen i kronor under ett år alltid är 4 % större än ökningen året innan.<br>c) Vilket år är ökningen i kronor för första gången mer än dubbelt så stor som under det första året?`,
+            answer: { value: 19, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2847, unit: 'kr', etikett: 'tionde året' },
+                { del: 'b' },
+                { del: 'c', value: 19, unit: '', etikett: 'år nummer' },
+            ],
+            solution: `**Insikten:** ökningen ett visst år är 4 % av beloppet i början av det året, och det beloppet växer själv med förändringsfaktorn 1,04 varje år.
+
+**a)** Under det första året är ökningen 4 % av 50 000 kr:
+
+$$ 50\\,000 \\cdot 0{,}04 = 2\\,000\\ \\mathrm{kr} $$
+
+I början av det tionde året har beloppet vuxit i nio år och är $50\\,000 \\cdot 1{,}04^9$ kr. Ökningen under det tionde året är 4 % av det:
+
+$$ 50\\,000 \\cdot 1{,}04^9 \\cdot 0{,}04 = 2\\,846{,}62\\ldots \\approx 2\\,847\\ \\mathrm{kr} $$
+
+**Svar:** 2 000 kr under det första året och cirka 2 847 kr under det tionde året.
+
+**b)** I början av år nummer $n$ har beloppet vuxit i $n - 1$ år och är $50\\,000 \\cdot 1{,}04^{n-1}$ kr. Ökningen under år $n$ är 4 % av det:
+
+$$ \\text{ökningen år } n = 50\\,000 \\cdot 1{,}04^{n-1} \\cdot 0{,}04 $$
+
+På samma sätt är ökningen under året efter, år $n + 1$,
+
+$$ \\text{ökningen år } n + 1 = 50\\,000 \\cdot 1{,}04^{n} \\cdot 0{,}04 $$
+
+Eftersom $1{,}04^{n} = 1{,}04 \\cdot 1{,}04^{n-1}$ kan det skrivas
+
+$$ \\text{ökningen år } n + 1 = 1{,}04 \\cdot 50\\,000 \\cdot 1{,}04^{n-1} \\cdot 0{,}04 = 1{,}04 \\cdot \\text{ökningen år } n $$
+
+Ökningen ett år är alltså 1,04 gånger ökningen året innan, det vill säga 4 % större. Det gäller för varje $n$, vilket skulle visas.
+
+**c)** Enligt b) växer ökningen med faktorn 1,04 per år, så ökningen år $n$ är $2\\,000 \\cdot 1{,}04^{n-1}$ kr. Den ska vara mer än $2 \\cdot 2\\,000 = 4\\,000$ kr, alltså ska $1{,}04^{n-1}$ vara större än 2. Vi prövar:
+
+$$ 1{,}04^{17} = 1{,}947\\ldots \\qquad 1{,}04^{18} = 2{,}025\\ldots $$
+
+Alltså är $n - 1 = 18$ och $n = 19$.
+
+Kontroll: år 18 är ökningen $2\\,000 \\cdot 1{,}04^{17} \\approx 3\\,896$ kr, och år 19 är den $2\\,000 \\cdot 1{,}04^{18} \\approx 4\\,052$ kr.
+
+**Svar:** Det 19:e året
+
+**Generell slutsats:** vid en procentuell förändring växer inte bara beloppet med förändringsfaktorn. Ökningen i kronor växer med samma faktor, och därför tar det lika lång tid för ökningen som för beloppet att fördubblas.`,
         },
     ],
 
@@ -106124,22 +107061,22 @@ Dollartecknet används för något annat: att "låsa" en cellreferens (till exem
             level: 2,
             question: `I ett kalkylblad står startbeloppet i B2 och förändringsfaktorn i B12. Cell B3 innehåller \`=B2*B12\` och ska kopieras nedåt med fyllnadshandtaget. Hur ska formeln skrivas för att fungera korrekt?`,
             choices: [
-                `\`=B3*B12\` — formeln ska peka på sin egen cell`,
-                `\`=$B$2*B12\` — startbeloppet låses`,
-                `\`=B2*B12\` — precis som den är`,
-                `\`=B2*$B$12\` — faktorcellen låses med dollartecken`,
+                `\`=B3*B12\`: formeln ska peka på sin egen cell`,
+                `\`=$B$2*B12\`: startbeloppet låses`,
+                `\`=B2*B12\`: precis som den är`,
+                `\`=B2*$B$12\`: faktorcellen låses med dollartecken`,
             ],
             correct: 3,
-            solution: `När formeln kopieras nedåt flyttas referenserna med: \`=B2*B12\` blir \`=B3*B13\`, \`=B4*B14\` och så vidare — men förändringsfaktorn ligger BARA i B12. Den referensen måste därför låsas med dollartecken:
+            solution: `När formeln kopieras nedåt flyttas referenserna med: \`=B2*B12\` blir \`=B3*B13\`, \`=B4*B14\` och så vidare. Men förändringsfaktorn ligger BARA i B12. Den referensen måste därför låsas med dollartecken:
 
 \`=B2*$B$12\`
 
-Då blir kopiorna \`=B3*$B$12\`, \`=B4*$B$12\` … — föregående års behållning gånger samma faktor.
+Då blir kopiorna \`=B3*$B$12\`, \`=B4*$B$12\` och så vidare, alltså föregående års behållning gånger samma faktor.
 
 **Svar:** \`=B2*$B$12\``,
         },
         {
-            level: 2,
+            level: 1,
             question: `Amir sparar 60 000 kr med räntan 2,4 % i 6 år. Hur mycket finns på kontot då? Avrunda till hela kronor.`,
             answer: { value: 69166, unit: 'kr', tol: 0.001 },
             solution: `Samma förändringsfaktor varje år ger den totala faktorn $1{,}024^6$:
@@ -106150,7 +107087,7 @@ $$ 60\\ 000 \\cdot 1{,}024^6 = 60\\ 000 \\cdot 1{,}1528\\ldots = 69\\ 166{,}0\\l
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Joel sätter in $10\\,000$ kr i slutet av varje år på ett konto med räntan $4\\ \\%$. Direkt efter vilken insättning är behållningen för första gången större än $100\\,000$ kr?`,
             answer: { value: 9, unit: '' },
             solution: `**Insikten:** inför varje ny insättning har hela den tidigare behållningen vuxit med $4\\ \\%$. Varje rad i beräkningen är alltså "förra behållningen gånger $1{,}04$, plus $10\\,000$". Det är mer än $10 \\cdot 10\\,000$, så svaret blir färre än tio insättningar.
@@ -106267,7 +107204,7 @@ Efter det 17:e uttaget finns $4\\,145{,}71$ kr kvar. Med ränta blir det $4\\,27
 **Generell slutsats:** utan ränta hade pengarna räckt till $\\dfrac{200\\,000}{15\\,000} \\approx 13{,}3$ uttag. Räntan förlänger tiden, men eftersom behållningen minskar blir räntan mindre för varje år, och de sista åren går det fort.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Vilken årsränta behövs för att $40\\,000$ kr ska växa till $50\\,000$ kr på 6 år, utan att några fler insättningar görs? Svara i procent med två decimaler.`,
             answer: { value: 3.79, unit: '%', tol: 0.002 },
             solution: `**Insikten:** räntan ger samma förändringsfaktor varje år. Den totala faktorn efter 6 år är den årliga faktorn upphöjd till 6, och den årliga faktorn fås med en sjätteroten. Att dela den totala ökningen med 6 ger fel, eftersom det missar ränta på ränta.
@@ -106362,6 +107299,299 @@ Kontroll med påhittade tal: $10\\,000$ kr växer till $10\\,000 \\cdot 1{,}03^{
 
 **Generell slutsats:** ett sparande kan växa i kronor och ändå bli värt mindre. Det som räknas är kvoten mellan sparandets förändringsfaktor och prisernas.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `<svg viewBox="0 0 288 137" width="421" height="200" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kalkylblad. A1 År, B1 Behållning i kronor. A2 0 och B2 15 000. A3 1. Cell B3 är markerad och formelfältet visar =B2*1,04."><rect x="4" y="4" width="280" height="22" fill="#ffffff" stroke="#b6b9bc" stroke-width="1"/><text x="13" y="19.5" font-size="12" font-style="italic" fill="#80868b">fx</text><line x1="30" y1="8" x2="30" y2="22" stroke="#b6b9bc" stroke-width="1"/><text x="38" y="19.5" font-size="13" fill="#0f1620">=B2*1,04</text><rect x="4" y="36" width="280" height="97" fill="#ffffff"/><rect x="4" y="36" width="280" height="22" fill="#f1f3f4"/><rect x="4" y="36" width="28" height="97" fill="#f1f3f4"/><rect x="88" y="36" width="132" height="22" fill="#d3e3fd"/><rect x="4" y="108" width="28" height="25" fill="#d3e3fd"/><line x1="32" y1="36" x2="32" y2="133" stroke="#b6b9bc" stroke-width="1"/><line x1="88" y1="36" x2="88" y2="133" stroke="#b6b9bc" stroke-width="1"/><line x1="220" y1="36" x2="220" y2="133" stroke="#b6b9bc" stroke-width="1"/><line x1="284" y1="36" x2="284" y2="133" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="36" x2="4" y2="133" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="36" x2="284" y2="36" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="58" x2="284" y2="58" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="83" x2="284" y2="83" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="108" x2="284" y2="108" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="133" x2="284" y2="133" stroke="#b6b9bc" stroke-width="1"/><text x="60" y="51.5" font-size="12" text-anchor="middle" fill="#5f6368">A</text><text x="154" y="51.5" font-size="12" text-anchor="middle" fill="#0b57d0" font-weight="700">B</text><text x="252" y="51.5" font-size="12" text-anchor="middle" fill="#5f6368">C</text><text x="18" y="75" font-size="12" text-anchor="middle" fill="#5f6368">1</text><text x="39" y="75" font-size="13" text-anchor="start" fill="#0f1620" font-weight="600">År</text><text x="95" y="75" font-size="13" text-anchor="start" fill="#0f1620" font-weight="600">Behållning (kr)</text><text x="18" y="100" font-size="12" text-anchor="middle" fill="#5f6368">2</text><text x="81" y="100" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="213" y="100" font-size="13" text-anchor="end" fill="#0f1620">15 000</text><text x="18" y="125" font-size="12" text-anchor="middle" fill="#0b57d0" font-weight="700">3</text><text x="81" y="125" font-size="13" text-anchor="end" fill="#0f1620">1</text><rect x="88" y="108" width="132" height="25" fill="none" stroke="#1a73e8" stroke-width="2.5"/></svg>
+
+Bilden visar ett kalkylblad där behållningen på ett sparkonto räknas ut. Cell B3 är markerad, och formelfältet visar formeln i den.<br>a) Vilken årsränta har kontot?<br>b) Vilket värde visas i cell B3? Svara i kronor.`,
+            answer: { value: 15600, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 4, unit: '%' },
+                { del: 'b', value: 15600, unit: 'kr' },
+            ],
+            solution: `**a)** Formeln \`=B2*1,04\` multiplicerar behållningen i B2 med förändringsfaktorn $1{,}04$. Förändringsfaktorn är 1 plus räntan i decimalform, så räntan är
+
+$$ 1{,}04 - 1 = 0{,}04 = 4\\ \\% $$
+
+**Svar:** 4 %
+
+**b)** Cell B3 räknar ut behållningen efter ett år: värdet i B2 gånger $1{,}04$.
+
+$$ 15\\,000 \\cdot 1{,}04 = 15\\,600\\ \\mathrm{kr} $$
+
+**Svar:** 15 600 kr`,
+        },
+        {
+            level: 1,
+            question: `Elias sätter in $18\\,000$ kr på ett konto med årsräntan $3\\ \\%$. Vilket uttryck ger behållningen i kronor efter 7 år, om inga fler insättningar görs?`,
+            choices: [
+                `$18\\,000 \\cdot 1{,}3^{7}$`,
+                `$18\\,000 \\cdot 1{,}03^{7}$`,
+                `$18\\,000 \\cdot 1{,}03 \\cdot 7$`,
+                `$18\\,000 \\cdot 0{,}03^{7}$`,
+            ],
+            correct: 1,
+            solution: `Räntan $3\\ \\%$ ger förändringsfaktorn $1 + 0{,}03 = 1{,}03$. Behållningen multipliceras med den faktorn en gång för varje år, alltså sju gånger:
+
+$$ 18\\,000 \\cdot 1{,}03 \\cdot 1{,}03 \\cdot \\ldots \\cdot 1{,}03 = 18\\,000 \\cdot 1{,}03^{7} $$
+
+De andra alternativen: $1{,}3$ motsvarar $30\\ \\%$ ränta, $1{,}03 \\cdot 7$ multiplicerar med 7 i stället för att upprepa förändringen, och $0{,}03^{7}$ är bara räntesatsen upphöjd och ger ett nästan försumbart belopp.
+
+**Svar:** $18\\,000 \\cdot 1{,}03^{7}$`,
+        },
+        {
+            level: 1,
+            question: `Noah hade $20\\,000$ kr på sitt sparkonto. Ett år senare, när räntan lagts till, var behållningen $20\\,700$ kr. Han hade inte gjort några insättningar eller uttag. Vilken årsränta har kontot? Svara i procent.`,
+            answer: { value: 3.5, unit: '%' },
+            solution: `Räntan i kronor är ökningen under året:
+
+$$ 20\\,700 - 20\\,000 = 700\\ \\mathrm{kr} $$
+
+Årsräntan är hur stor del räntan är av behållningen vid årets början:
+
+$$ \\frac{700}{20\\,000} = 0{,}035 = 3{,}5\\ \\% $$
+
+Kontroll: $20\\,000 \\cdot 1{,}035 = 20\\,700$ kr.
+
+**Svar:** 3,5 %`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Nora satte in pengar på ett sparkonto med årsräntan $2{,}5\\ \\%$ och lät dem stå orörda. Efter 4 år är behållningen $33\\,114$ kr. Hur mycket satte hon in från början? Avrunda till hela kronor.`,
+            answer: { value: 30000, unit: 'kr', tol: 0.001 },
+            solution: `Kalla det insatta beloppet $K$ kr. Varje år multipliceras behållningen med $1{,}025$, så efter 4 år gäller
+
+$$ K \\cdot 1{,}025^{4} = 33\\,114 $$
+
+Dividerar båda led med $1{,}025^{4}$:
+
+$$ \\frac{K \\cdot 1{,}025^{4}}{\\boldsymbol{1{,}025^{4}}} = \\frac{33\\,114}{\\boldsymbol{1{,}025^{4}}} $$
+
+$$ K = \\frac{33\\,114}{1{,}103\\,81\\ldots} = 29\\,999{,}6\\ldots \\approx 30\\,000 $$
+
+Kontroll: $30\\,000 \\cdot 1{,}025^{4} = 33\\,114{,}38\\ldots$ kr, alltså $33\\,114$ kr i hela kronor.
+
+En vanlig miss är att räkna bort räntan som $4 \\cdot 2{,}5\\ \\% = 10\\ \\%$ och dividera med $1{,}10$. Det ger $30\\,104$ kr, eftersom räntan på räntan då inte räknas med.
+
+**Svar:** 30 000 kr`,
+        },
+        {
+            level: 2,
+            question: `<svg viewBox="0 0 288 162" width="421" height="237" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kalkylblad. A1 År, B1 Behållning i kronor. A2 0 och B2 20 000. A3 1 och B3 22 600. A4 2 och B4 tom. Cell B3 är markerad och formelfältet visar =B2*1,03+2000."><rect x="4" y="4" width="280" height="22" fill="#ffffff" stroke="#b6b9bc" stroke-width="1"/><text x="13" y="19.5" font-size="12" font-style="italic" fill="#80868b">fx</text><line x1="30" y1="8" x2="30" y2="22" stroke="#b6b9bc" stroke-width="1"/><text x="38" y="19.5" font-size="13" fill="#0f1620">=B2*1,03+2000</text><rect x="4" y="36" width="280" height="122" fill="#ffffff"/><rect x="4" y="36" width="280" height="22" fill="#f1f3f4"/><rect x="4" y="36" width="28" height="122" fill="#f1f3f4"/><rect x="88" y="36" width="132" height="22" fill="#d3e3fd"/><rect x="4" y="108" width="28" height="25" fill="#d3e3fd"/><line x1="32" y1="36" x2="32" y2="158" stroke="#b6b9bc" stroke-width="1"/><line x1="88" y1="36" x2="88" y2="158" stroke="#b6b9bc" stroke-width="1"/><line x1="220" y1="36" x2="220" y2="158" stroke="#b6b9bc" stroke-width="1"/><line x1="284" y1="36" x2="284" y2="158" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="36" x2="4" y2="158" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="36" x2="284" y2="36" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="58" x2="284" y2="58" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="83" x2="284" y2="83" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="108" x2="284" y2="108" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="133" x2="284" y2="133" stroke="#b6b9bc" stroke-width="1"/><line x1="4" y1="158" x2="284" y2="158" stroke="#b6b9bc" stroke-width="1"/><text x="60" y="51.5" font-size="12" text-anchor="middle" fill="#5f6368">A</text><text x="154" y="51.5" font-size="12" text-anchor="middle" fill="#0b57d0" font-weight="700">B</text><text x="252" y="51.5" font-size="12" text-anchor="middle" fill="#5f6368">C</text><text x="18" y="75" font-size="12" text-anchor="middle" fill="#5f6368">1</text><text x="39" y="75" font-size="13" text-anchor="start" fill="#0f1620" font-weight="600">År</text><text x="95" y="75" font-size="13" text-anchor="start" fill="#0f1620" font-weight="600">Behållning (kr)</text><text x="18" y="100" font-size="12" text-anchor="middle" fill="#5f6368">2</text><text x="81" y="100" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="213" y="100" font-size="13" text-anchor="end" fill="#0f1620">20 000</text><text x="18" y="125" font-size="12" text-anchor="middle" fill="#0b57d0" font-weight="700">3</text><text x="81" y="125" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="213" y="125" font-size="13" text-anchor="end" fill="#0f1620">22 600</text><text x="18" y="150" font-size="12" text-anchor="middle" fill="#5f6368">4</text><text x="81" y="150" font-size="13" text-anchor="end" fill="#0f1620">2</text><rect x="88" y="108" width="132" height="25" fill="none" stroke="#1a73e8" stroke-width="2.5"/></svg>
+
+Ett kalkylblad beräknar behållningen på ett konto. Cell B3 är markerad, och formelfältet visar formeln i den.<br>a) Förklara vad talen $1{,}03$ och $2000$ i formeln betyder för kontot.<br>b) Formeln i B3 kopieras ned till B4. Vilken formel står då i B4, och vilket värde visas där? Svara i kronor.`,
+            answer: { value: 25278, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 25278, unit: 'kr' },
+            ],
+            solution: `**a)** Formeln \`=B2*1,03+2000\` tar förra årets behållning i B2, multiplicerar den med $1{,}03$ och lägger sedan till $2\\,000$.
+
+- $1{,}03$ är förändringsfaktorn. Behållningen växer med årsräntan $3\\ \\%$.
+- $2\\,000$ är en insättning som görs varje år, efter att räntan lagts till.
+
+**Svar:** Kontot har årsräntan 3 %, och i slutet av varje år sätts 2 000 kr in.
+
+**b)** När formeln kopieras en rad nedåt flyttas cellreferensen med, så B2 blir B3. Talen $1{,}03$ och $2000$ står kvar:
+
+\`=B3*1,03+2000\`
+
+Värdet i B3 är $22\\,600$ kr, så B4 visar
+
+$$ 22\\,600 \\cdot 1{,}03 + 2\\,000 = 23\\,278 + 2\\,000 = 25\\,278\\ \\mathrm{kr} $$
+
+Kontroll av B3: $20\\,000 \\cdot 1{,}03 + 2\\,000 = 22\\,600$ kr, precis som i bladet.
+
+**Svar:** \`=B3*1,03+2000\`, som visar 25 278 kr`,
+        },
+        {
+            level: 2,
+            question: `Saga har $50\\,000$ kr att spara i 5 år. Bank A erbjuder årsräntan $3{,}0\\ \\%$ alla fem åren. Bank B erbjuder $1{,}8\\ \\%$ de två första åren och sedan $4{,}0\\ \\%$ de tre sista åren. Vilken bank ger störst behållning efter 5 år, och hur mycket mer ger den? Avrunda till hela kronor.`,
+            answer: { value: 322, unit: 'kr', tol: 0.005 },
+            solution: `Varje år multipliceras behållningen med årets förändringsfaktor.
+
+**Bank A:** faktorn $1{,}03$ fem gånger:
+
+$$ 50\\,000 \\cdot 1{,}03^{5} = 57\\,963{,}70\\ldots\\ \\mathrm{kr} $$
+
+**Bank B:** faktorn $1{,}018$ två gånger och sedan $1{,}04$ tre gånger:
+
+$$ 50\\,000 \\cdot 1{,}018^{2} \\cdot 1{,}04^{3} = 50\\,000 \\cdot 1{,}036\\,324 \\cdot 1{,}124\\,864 = 58\\,286{,}17\\ldots\\ \\mathrm{kr} $$
+
+Skillnaden:
+
+$$ 58\\,286{,}17\\ldots - 57\\,963{,}70\\ldots = 322{,}47\\ldots \\approx 322\\ \\mathrm{kr} $$
+
+Rimligt? Medelvärdet av räntorna i bank B är $\\dfrac{2 \\cdot 1{,}8 + 3 \\cdot 4{,}0}{5} = 3{,}12\\ \\%$, lite mer än $3{,}0\\ \\%$. Skillnaden ska alltså bli liten, och det blir den.
+
+**Svar:** Bank B ger cirka 322 kr mer`,
+        },
+        {
+            level: 2,
+            question: `Kim sätter in $12\\,000$ kr på ett konto med årsräntan $6\\ \\%$ och gör sedan inga fler insättningar eller uttag. Efter hur många hela år har behållningen för första gången blivit minst dubbelt så stor som det insatta beloppet?`,
+            answer: { value: 12, unit: 'år' },
+            solution: `Behållningen är dubbelt så stor när den totala förändringsfaktorn $1{,}06^{n}$ är minst 2. Beloppet $12\\,000$ kr spelar ingen roll: $12\\,000 \\cdot 1{,}06^{n} \\geq 24\\,000$ är samma sak som $1{,}06^{n} \\geq 2$ efter division med $12\\,000$ i båda led.
+
+Vi prövar några värden på $n$ med räknaren:
+
+| År $n$ | $1{,}06^{n}$ |
+| --- | --- |
+| 10 | 1,791 |
+| 11 | 1,898 |
+| 12 | 2,012 |
+
+Efter 11 år är faktorn $1{,}898$, alltså ännu inte 2. Efter 12 år är den $2{,}012$.
+
+Kontroll: $12\\,000 \\cdot 1{,}06^{12} = 24\\,146{,}36\\ldots$ kr, som är mer än $24\\,000$ kr, medan $12\\,000 \\cdot 1{,}06^{11} = 22\\,779{,}58\\ldots$ kr är mindre.
+
+Rimligt? Utan ränta på ränta skulle det ta $\\dfrac{100}{6} \\approx 16{,}7$ år att få $100\\ \\%$ ränta. Ränta på ränta gör det snabbare.
+
+**Svar:** Efter 12 år`,
+        },
+        {
+            level: 2,
+            question: `<svg viewBox="0 0 402 150" width="588" height="219" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tidslinje från start till år 3. I slutet av år 1, år 2 och år 3 sätts 4 000 kronor in. Räntan är 5 procent per år."><line x1="30" y1="92" x2="385" y2="92" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="384,87 394,92 384,97" fill="#0f1620"/><line x1="30" y1="86" x2="30" y2="98" stroke="#0f1620" stroke-width="1.6"/><text x="30" y="116" font-size="13" text-anchor="middle" fill="#0f1620">Start</text><line x1="140" y1="86" x2="140" y2="98" stroke="#0f1620" stroke-width="1.6"/><text x="140" y="116" font-size="13" text-anchor="middle" fill="#0f1620">År 1</text><rect x="102" y="14" width="76" height="26" rx="5" fill="#e8f0fe" stroke="#1a5fb4" stroke-width="1.4"/><text x="140" y="31.5" font-size="13" text-anchor="middle" fill="#1a5fb4" font-weight="600">4 000 kr</text><line x1="140" y1="40" x2="140" y2="76" stroke="#1a5fb4" stroke-width="2" stroke-linecap="butt"/><polygon points="135,76 140,84 145,76" fill="#1a5fb4"/><line x1="250" y1="86" x2="250" y2="98" stroke="#0f1620" stroke-width="1.6"/><text x="250" y="116" font-size="13" text-anchor="middle" fill="#0f1620">År 2</text><rect x="212" y="14" width="76" height="26" rx="5" fill="#e8f0fe" stroke="#1a5fb4" stroke-width="1.4"/><text x="250" y="31.5" font-size="13" text-anchor="middle" fill="#1a5fb4" font-weight="600">4 000 kr</text><line x1="250" y1="40" x2="250" y2="76" stroke="#1a5fb4" stroke-width="2" stroke-linecap="butt"/><polygon points="245,76 250,84 255,76" fill="#1a5fb4"/><line x1="360" y1="86" x2="360" y2="98" stroke="#0f1620" stroke-width="1.6"/><text x="360" y="116" font-size="13" text-anchor="middle" fill="#0f1620">År 3</text><rect x="322" y="14" width="76" height="26" rx="5" fill="#e8f0fe" stroke="#1a5fb4" stroke-width="1.4"/><text x="360" y="31.5" font-size="13" text-anchor="middle" fill="#1a5fb4" font-weight="600">4 000 kr</text><line x1="360" y1="40" x2="360" y2="76" stroke="#1a5fb4" stroke-width="2" stroke-linecap="butt"/><polygon points="355,76 360,84 365,76" fill="#1a5fb4"/><text x="195" y="142" font-size="13" text-anchor="middle" fill="#5f6368">Räntan är 5 % per år</text></svg>
+
+Maja sätter in $4\\,000$ kr i slutet av varje år på ett konto med årsräntan $5\\ \\%$, som tidslinjen visar. Hur stor är behållningen direkt efter den tredje insättningen? Svara i kronor.`,
+            answer: { value: 12610, unit: 'kr' },
+            solution: `Varje insättning växer olika länge, så vi räknar ut vad var och en är värd direkt efter den tredje insättningen.
+
+Den första insättningen (slutet av år 1) växer under år 2 och år 3, alltså i 2 år:
+
+$$ 4\\,000 \\cdot 1{,}05^{2} = 4\\,410\\ \\mathrm{kr} $$
+
+Den andra insättningen (slutet av år 2) växer under år 3, alltså i 1 år:
+
+$$ 4\\,000 \\cdot 1{,}05 = 4\\,200\\ \\mathrm{kr} $$
+
+Den tredje insättningen har just gjorts och har inte fått någon ränta: $4\\,000$ kr.
+
+Behållningen är summan:
+
+$$ 4\\,410 + 4\\,200 + 4\\,000 = 12\\,610\\ \\mathrm{kr} $$
+
+Kontroll med samma metod som i ett kalkylblad, förra behållningen gånger $1{,}05$ plus $4\\,000$: efter andra insättningen $4\\,000 \\cdot 1{,}05 + 4\\,000 = 8\\,200$ kr, efter tredje $8\\,200 \\cdot 1{,}05 + 4\\,000 = 12\\,610$ kr.
+
+Rimligt? Maja har satt in $12\\,000$ kr, och räntan är $610$ kr. Det är lite, eftersom pengarna i genomsnitt bara stått inne ett år.
+
+**Svar:** 12 610 kr`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Konto A har årsräntan $4\\ \\%$, och räntan läggs till en gång per år. Konto B ger $2\\ \\%$ ränta per halvår, och räntan läggs till efter varje halvår. Lika stora belopp sätts in på de två kontona samtidigt, och sedan görs inga fler insättningar eller uttag.<br>a) Visa att konto B ger större behållning än konto A efter varje helt antal år, oavsett vilket belopp som satts in.<br>b) Efter hur många hela år är behållningen på konto B för första gången minst $1\\ \\%$ större än behållningen på konto A?`,
+            answer: { value: 26, unit: 'år' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 26, unit: 'år' },
+            ],
+            solution: `**Insikten:** jämför inte behållningarna i kronor, utan kvoten mellan dem. Kvoten beror bara på förändringsfaktorerna, inte på beloppet.
+
+**a)** Kalla det insatta beloppet $K$ kr och antalet hela år $n$.
+
+På konto A multipliceras behållningen med $1{,}04$ en gång per år. Efter $n$ år är den
+
+$$ K \\cdot 1{,}04^{n} $$
+
+På konto B multipliceras behållningen med $1{,}02$ två gånger per år. Under ett år blir faktorn
+
+$$ 1{,}02 \\cdot 1{,}02 = 1{,}0404 $$
+
+så efter $n$ år är behållningen
+
+$$ K \\cdot 1{,}0404^{n} $$
+
+Kvoten mellan behållningarna är
+
+$$ \\frac{K \\cdot 1{,}0404^{n}}{K \\cdot 1{,}04^{n}} = \\left( \\frac{1{,}0404}{1{,}04} \\right)^{n} = 1{,}000\\,384\\ldots^{\\,n} $$
+
+$K$ har förkortats bort, så kvoten är densamma för varje belopp. Talet $1{,}000\\,384\\ldots$ är större än 1, och en potens av ett tal som är större än 1 är också större än 1 för varje positivt heltal $n$. Behållningen på konto B är alltså alltid större.
+
+Skälet är ränta på ränta: på konto B får räntan från första halvåret ränta under andra halvåret.
+
+**b)** Behållningen på B är minst $1\\ \\%$ större när kvoten är minst $1{,}01$:
+
+$$ 1{,}000\\,384\\ldots^{\\,n} \\geq 1{,}01 $$
+
+Vi prövar med räknaren:
+
+| År $n$ | Kvoten $1{,}000\\,384\\ldots^{\\,n}$ |
+| --- | --- |
+| 24 | 1,009 27 |
+| 25 | 1,009 66 |
+| 26 | 1,010 05 |
+
+Efter 25 år är kvoten mindre än $1{,}01$, och efter 26 år är den större.
+
+Rimligt? Efter ett år ger B ungefär $0{,}038\\ \\%$ mer. Om skillnaden bara växte lika mycket varje år skulle det ta $\\dfrac{1}{0{,}038\\,46} \\approx 26$ år att nå $1\\ \\%$, och det stämmer med prövningen.
+
+**Svar:** Efter 26 år`,
+        },
+        {
+            level: 3,
+            question: `Två banker erbjuder sparkonton som binds i två år. Bank X ger årsräntan $3\\ \\%$ båda åren. Bank Y ger $(3 + d)\\ \\%$ det första året och $(3 - d)\\ \\%$ det andra året, där $d$ är ett positivt tal mindre än 3.<br>a) Visa att bank X alltid ger större behållning efter två år än bank Y, oavsett vilket belopp som sätts in och vilket värde $d$ har.<br>b) Bank Z ger $(3 - d)\\ \\%$ det första året och $(3 + d)\\ \\%$ det andra. Spelar det någon roll om man väljer bank Y eller bank Z?<br>c) Felix sätter in $250\\,000$ kr i bank Y. Efter två år har han $100$ kr mindre än han hade fått i bank X. Bestäm $d$.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 2, unit: '' },
+            ],
+            solution: `**Insikten:** skriv räntesatserna i Y som förändringsfaktorer med $d$ kvar som bokstav. Då syns skillnaden mot X direkt när parenteserna multipliceras ihop.
+
+**a)** Kalla det insatta beloppet $K$ kr. Räntan $d\\ \\%$ i decimalform är $\\dfrac{d}{100}$, som vi kallar $e$. Förändringsfaktorerna i bank Y blir då $1{,}03 + e$ och $1{,}03 - e$.
+
+Bank X efter två år:
+
+$$ K \\cdot 1{,}03 \\cdot 1{,}03 = K \\cdot 1{,}0609 $$
+
+Bank Y efter två år:
+
+$$ K \\cdot (1{,}03 + e)(1{,}03 - e) $$
+
+Vi multiplicerar varje term i första parentesen med varje term i den andra:
+
+$$ (1{,}03 + e)(1{,}03 - e) = 1{,}0609 - 1{,}03e + 1{,}03e - e^{2} = 1{,}0609 - e^{2} $$
+
+Bank Y ger alltså $K(1{,}0609 - e^{2})$ kr. Skillnaden mellan X och Y är
+
+$$ K \\cdot 1{,}0609 - K(1{,}0609 - e^{2}) = K e^{2} $$
+
+Eftersom $K > 0$ och $e > 0$ är $K e^{2} > 0$. Bank X ger alltså alltid mer.
+
+Det högre året i Y väger inte upp det lägre: räntan det andra året räknas på ett belopp som redan har ändrats, så vinsten och förlusten tar inte ut varandra.
+
+**Svar:** Bank X ger alltid $K e^{2}$ kr mer, där $e = \\dfrac{d}{100}$, och det är positivt för varje belopp och varje $d$.
+
+**b)** I bank Z blir behållningen efter två år
+
+$$ K \\cdot (1{,}03 - e)(1{,}03 + e) $$
+
+Det är samma faktorer som i bank Y, bara i omvänd ordning, och en produkt ändras inte när faktorerna byter plats.
+
+**Svar:** Nej, bank Y och bank Z ger samma behållning.
+
+**c)** Skillnaden är $K e^{2}$ kr enligt a). Med $K = 250\\,000$ och skillnaden $100$ kr:
+
+$$ 250\\,000 e^{2} = 100 $$
+
+Dividerar båda led med $250\\,000$:
+
+$$ \\frac{250\\,000 e^{2}}{\\boldsymbol{250\\,000}} = \\frac{100}{\\boldsymbol{250\\,000}} $$
+
+$$ e^{2} = 0{,}0004 $$
+
+$$ e = \\pm\\sqrt{0{,}0004} $$
+
+$$ e = \\pm 0{,}02 $$
+
+Bara den positiva lösningen gäller, eftersom $d$ är positivt. $e = 0{,}02$ betyder $d = 2$, alltså $5\\ \\%$ det första året och $1\\ \\%$ det andra.
+
+Kontroll: X ger $250\\,000 \\cdot 1{,}03^{2} = 265\\,225$ kr och Y ger $250\\,000 \\cdot 1{,}05 \\cdot 1{,}01 = 265\\,125$ kr. Skillnaden är $100$ kr.
+
+**Svar:** $d = 2$`,
+        },
     ],
 
     'ma1c-3.5': [
@@ -106376,7 +107606,7 @@ Kontroll med påhittade tal: $10\\,000$ kr växer till $10\\,000 \\cdot 1{,}03^{
                 `Amortera`,
             ],
             correct: 3,
-            solution: `Att betala tillbaka lånet kallas att **amortera**. Räntan är det man betalar extra — priset för lånet. Varje inbetalning består av amortering + ränta.
+            solution: `Att betala tillbaka lånet kallas att **amortera**. Räntan är det man betalar extra, alltså priset för lånet. Varje inbetalning består av amortering + ränta.
 
 **Svar:** Amortera`,
         },
@@ -106437,7 +107667,7 @@ $$ 2\\ 500 + 540 = 3\\ 040\\ \\mathrm{kr} $$
 
 \`=(B2*0,048)/12\`
 
-\`=B2*0,048\` ger räntan för ett HELT år, och \`=B2*1,048/12\` blandar in förändringsfaktorn som hör till sparkonton — här ska bara räntedelen beräknas.
+\`=B2*0,048\` ger räntan för ett HELT år, och \`=B2*1,048/12\` blandar in förändringsfaktorn som hör till sparkonton. Här ska bara räntedelen beräknas.
 
 **Svar:** \`=(B2*0,048)/12\``,
         },
@@ -106510,7 +107740,7 @@ Efter 11 månader är skulden $2\\,000 \\cdot 4{,}65 \\approx 9\\,305$ kr, och e
 **Generell slutsats:** en månadsränta som låter hanterbar blir enorm över ett år, eftersom faktorerna multipliceras. $15\\ \\%$ i månaden motsvarar en ökning med $435\\ \\%$ på ett år, inte $12 \\cdot 15\\ \\% = 180\\ \\%$.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Sam lånar $180\\,000$ kr med rak amortering varje månad i 5 år. Årsräntan är $4{,}2\\ \\%$. Hur mycket mindre är den sista inbetalningen än den första?`,
             answer: { value: 619.5, unit: 'kr', tol: 0.002 },
             solution: `**Insikten:** vid rak amortering är amorteringen lika stor varje månad. Skillnaden mellan två inbetalningar beror därför bara på räntan, och räntan beror bara på skulden.
@@ -106686,6 +107916,282 @@ Den lägre räntan i bank B sparar $6\\,250 - 5\\,729{,}17 = 520{,}83$ kr, men a
 **Svar:** Bank A är billigast, cirka 1 079 kr billigare.
 
 **Generell slutsats:** jämför alltid den totala kostnaden, ränta plus alla avgifter. Ett halvt procents lägre ränta på ett lån som i genomsnitt är $52\\,000$ kr i två år är värt drygt 500 kr, och det äts lätt upp av fasta avgifter.`,
+        },
+        {
+            level: 1,
+            question: `Johan har en skuld på $64\\,000$ kr till banken. Årsräntan är $5\\ \\%$, och räntan betalas en gång per kvartal. Hur mycket ränta betalar Johan för ett kvartal? Svara i kronor.`,
+            answer: { value: 800, unit: 'kr', tol: 0.001 },
+            solution: `Ett kvartal är tre månader, alltså ett kvarts år. Räntan för ett helt år är $5\\ \\%$ av skulden:
+
+$$ 0{,}05 \\cdot 64\\,000 = 3\\,200\\ \\mathrm{kr} $$
+
+Ett kvartal är en fjärdedel av ett år, så räntan för ett kvartal är
+
+$$ \\frac{3\\,200}{4} = 800\\ \\mathrm{kr} $$
+
+**Svar:** 800 kr`,
+        },
+        {
+            level: 1,
+            question: `Tilda lånar $24\\,000$ kr av sin storebror för att köpa en moped. Lånet är räntefritt, och hon amorterar $1\\,500$ kr varje månad. Hur många månader tar det innan lånet är återbetalt?`,
+            answer: { value: 16, unit: 'månader', tol: 0.001 },
+            solution: `Lånet är räntefritt, så hela inbetalningen varje månad är amortering. Antalet månader är lånet delat med amorteringen per månad:
+
+$$ \\frac{24\\,000}{1\\,500} = 16 $$
+
+**Svar:** 16 månader`,
+        },
+        {
+            level: 1,
+            question: `Ett lån betalas med rak amortering varje månad. Vilket påstående stämmer?`,
+            choices: [
+                `Inbetalningen är lika stor varje månad`,
+                `Räntan är lika stor varje månad`,
+                `Amorteringen är lika stor varje månad, och räntan minskar`,
+                `Amorteringen är lika stor varje månad, och räntan ökar`,
+            ],
+            correct: 2,
+            solution: `Rak amortering betyder att lånet betalas tillbaka med lika stora belopp varje gång, alltså att **amorteringen** är densamma varje månad.
+
+Räntan räknas på den skuld som återstår. Skulden minskar med en amortering varje månad, så räntan blir mindre för varje inbetalning. Därför blir också hela inbetalningen (amortering plus ränta) mindre för varje månad, och den första inbetalningen är störst.
+
+**Svar:** Amorteringen är lika stor varje månad, och räntan minskar.`,
+        },
+        {
+            level: 1,
+            question: `Amir hade under ett helt år en skuld på $18\\,000$ kr. Under året betalade han sammanlagt $1\\,260$ kr i ränta. Vilken räntesats hade lånet? Svara i procent.`,
+            answer: { value: 7, unit: '%', tol: 0.001 },
+            solution: `Räntesatsen är räntan som en andel av skulden:
+
+$$ \\frac{1\\,260}{18\\,000} = 0{,}07 = 7\\ \\% $$
+
+Kontroll: $0{,}07 \\cdot 18\\,000 = 1\\,260$ kr, som stämmer.
+
+**Svar:** 7 %`,
+        },
+        {
+            level: 2,
+            question: `Ida har ett billån med rak amortering varje månad. Tabellen visar en del av hennes inbetalningsavi för den här månaden.
+
+| Post | Belopp |
+| --- | --- |
+| Skuld före inbetalningen | 96 000 kr |
+| Amortering | 1 600 kr |
+| Ränta | 360 kr |
+| Att betala | 1 960 kr |
+
+a) Vilken årsränta har lånet? Svara i procent.<br>b) Hur många inbetalningar återstår efter den här?`,
+            answer: { value: 59, unit: 'inbetalningar', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 4.5, unit: '%', tol: 0.001 },
+                { del: 'b', value: 59, unit: 'inbetalningar', tol: 0.001 },
+            ],
+            solution: `**a)** Räntan på avin gäller en månad och räknas på skulden före inbetalningen. Räntan för ett helt år blir tolv gånger så stor:
+
+$$ 12 \\cdot 360 = 4\\,320\\ \\mathrm{kr} $$
+
+Årsräntan är den räntan som en andel av skulden:
+
+$$ \\frac{4\\,320}{96\\,000} = 0{,}045 = 4{,}5\\ \\% $$
+
+**Svar:** 4,5 %
+
+**b)** Efter den här inbetalningen har skulden minskat med en amortering:
+
+$$ 96\\,000 - 1\\,600 = 94\\,400\\ \\mathrm{kr} $$
+
+Varje kommande inbetalning amorterar lika mycket, $1\\,600$ kr, så antalet återstående inbetalningar är
+
+$$ \\frac{94\\,400}{1\\,600} = 59 $$
+
+Rimligt? Ett lån som har 60 inbetalningar kvar inklusive den här motsvarar fem år, en vanlig längd för ett billån.
+
+**Svar:** 59 inbetalningar`,
+        },
+        {
+            level: 2,
+            question: `Ett lån på $72\\,000$ kr ska betalas med rak amortering varje månad i 3 år. Årsräntan är $6\\ \\%$. Hur stor är den trettonde inbetalningen, alltså den första inbetalningen under det andra året?`,
+            choices: [
+                `2 360 kr`,
+                `2 240 kr`,
+                `4 880 kr`,
+                `2 230 kr`,
+            ],
+            correct: 1,
+            solution: `Lånet betalas med $3 \\cdot 12 = 36$ inbetalningar, så amorteringen varje månad är
+
+$$ \\frac{72\\,000}{36} = 2\\,000\\ \\mathrm{kr} $$
+
+Före den trettonde inbetalningen har tolv amorteringar gjorts. Skulden är då
+
+$$ 72\\,000 - 12 \\cdot 2\\,000 = 72\\,000 - 24\\,000 = 48\\,000\\ \\mathrm{kr} $$
+
+Räntan för en månad är en tolftedel av årsräntan på den skulden:
+
+$$ \\frac{0{,}06 \\cdot 48\\,000}{12} = \\frac{2\\,880}{12} = 240\\ \\mathrm{kr} $$
+
+Inbetalningen är amortering plus ränta:
+
+$$ 2\\,000 + 240 = 2\\,240\\ \\mathrm{kr} $$
+
+Räknar man räntan på hela lånet får man 2 360 kr, och glömmer man att dela årsräntan med 12 får man 4 880 kr.
+
+**Svar:** 2 240 kr`,
+        },
+        {
+            level: 2,
+            question: `Malin lånar $15\\,000$ kr i ett halvår. Hela lånet och räntan betalas tillbaka i en enda inbetalning när halvåret har gått. Årsräntan är $9{,}6\\ \\%$, och dessutom tar långivaren en uppläggningsavgift på $395$ kr som betalas samtidigt.<br>a) Hur mycket ska Malin betala när halvåret har gått?<br>b) Hur många procent av lånebeloppet kostar lånet sammanlagt? Avrunda till en decimal.`,
+            answer: { value: 7.4, unit: '%', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 16115, unit: 'kr', tol: 0.001 },
+                { del: 'b', value: 7.4, unit: '%', tol: 0.005 },
+            ],
+            solution: `**a)** Räntan för ett helt år vore $9{,}6\\ \\%$ av lånet:
+
+$$ 0{,}096 \\cdot 15\\,000 = 1\\,440\\ \\mathrm{kr} $$
+
+Ett halvår är hälften av ett år, så räntan blir
+
+$$ \\frac{1\\,440}{2} = 720\\ \\mathrm{kr} $$
+
+Malin betalar tillbaka lånet, räntan och avgiften:
+
+$$ 15\\,000 + 720 + 395 = 16\\,115\\ \\mathrm{kr} $$
+
+**Svar:** 16 115 kr
+
+**b)** Lånets kostnad är det hon betalar utöver själva lånet, alltså ränta plus avgift:
+
+$$ 720 + 395 = 1\\,115\\ \\mathrm{kr} $$
+
+Som andel av lånebeloppet:
+
+$$ \\frac{1\\,115}{15\\,000} = 0{,}0743\\ldots \\approx 7{,}4\\ \\% $$
+
+Rimligt? Bara räntan för ett halvår är $4{,}8\\ \\%$, och avgiften lägger till drygt $2{,}5\\ \\%$ av lånet. Ett kort lån med en fast avgift blir alltså dyrt i förhållande till sin storlek.
+
+**Svar:** Cirka 7,4 %`,
+        },
+        {
+            level: 2,
+            question: `Ett företag lånar till en ny maskin och betalar tillbaka lånet med rak amortering en gång per år. Diagrammet visar hur skulden förändras under lånets fem år.
+${makeDiagram({
+    xMin: 0, xMax: 5.5, yMin: 0, yMax: 70,
+    xTicks: [0, 1, 2, 3, 4, 5],
+    yTicks: [0, 10, 20, 30, 40, 50, 60, 70],
+    xLabel: '<tspan font-style="italic">t</tspan> (år)',
+    yLabel: 'Skuld (tusen kr)',
+    paths: [{ points: [[0, 60], [1, 60], [1, 48], [2, 48], [2, 36], [3, 36], [3, 24], [4, 24], [4, 12], [5, 12], [5, 0]], color: '#2563a8', width: 2.8 }],
+})}
+a) Hur stor är amorteringen varje år?<br>b) Årsräntan är $4\\ \\%$. Räntan betalas tillsammans med amorteringen i slutet av varje år, beräknad på den skuld som funnits under året. Hur stor är den tredje inbetalningen?`,
+            answer: { value: 13440, unit: 'kr', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 12000, unit: 'kr', tol: 0.001 },
+                { del: 'b', value: 13440, unit: 'kr', tol: 0.001 },
+            ],
+            solution: `**a)** Diagrammet visar att skulden från början är $60\\,000$ kr och att den sjunker med lika mycket vid varje årsskifte: från $60\\,000$ till $48\\,000$ kr, från $48\\,000$ till $36\\,000$ kr och så vidare. Varje trappsteg är en amortering:
+
+$$ 60\\,000 - 48\\,000 = 12\\,000\\ \\mathrm{kr} $$
+
+Det stämmer med att lånet betalas på fem år: $\\dfrac{60\\,000}{5} = 12\\,000$ kr.
+
+**Svar:** 12 000 kr
+
+**b)** Under det tredje året, mellan $t = 2$ och $t = 3$, är skulden $36\\,000$ kr enligt diagrammet. Räntan för det året är
+
+$$ 0{,}04 \\cdot 36\\,000 = 1\\,440\\ \\mathrm{kr} $$
+
+Den tredje inbetalningen är amortering plus ränta:
+
+$$ 12\\,000 + 1\\,440 = 13\\,440\\ \\mathrm{kr} $$
+
+Rimligt? Den första inbetalningen är $12\\,000 + 0{,}04 \\cdot 60\\,000 = 14\\,400$ kr, och räntan sjunker med $480$ kr per år. Den tredje blir då $14\\,400 - 2 \\cdot 480 = 13\\,440$ kr.
+
+**Svar:** 13 440 kr`,
+        },
+        {
+            level: 2,
+            question: `En cykel kostar $18\\,990$ kr om man betalar kontant. Butiken erbjuder också avbetalning: $849$ kr i månaden i 24 månader, plus en aviavgift på $29$ kr för varje månad.<br>a) Hur mycket dyrare blir cykeln med avbetalning än kontant?<br>b) Hur många procent dyrare är det? Avrunda till hela procent.`,
+            answer: { value: 11, unit: '%', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 2082, unit: 'kr', tol: 0.001 },
+                { del: 'b', value: 11, unit: '%', tol: 0.001 },
+            ],
+            solution: `**a)** Varje månad betalar man avbetalningen och aviavgiften:
+
+$$ 849 + 29 = 878\\ \\mathrm{kr} $$
+
+På 24 månader blir det
+
+$$ 24 \\cdot 878 = 21\\,072\\ \\mathrm{kr} $$
+
+Skillnaden mot kontantpriset är
+
+$$ 21\\,072 - 18\\,990 = 2\\,082\\ \\mathrm{kr} $$
+
+**Svar:** 2 082 kr dyrare
+
+**b)** Ökningen jämförs med kontantpriset, som är det ursprungliga värdet:
+
+$$ \\frac{2\\,082}{18\\,990} = 0{,}1096\\ldots \\approx 11\\ \\% $$
+
+Rimligt? $10\\ \\%$ av $18\\,990$ kr är knappt $1\\,900$ kr, och skillnaden är lite större än så.
+
+**Svar:** Cirka 11 % dyrare`,
+        },
+        {
+            level: 3,
+            question: `Hanna ska låna $200\,000$ kr till en renovering. Lånet betalas med rak amortering varje månad, och årsräntan är $4{,}5\ \%$. Hon har ännu inte bestämt hur många månader lånet ska löpa.<br>a) Teckna en formel för den totala räntekostnaden $R$ kr om lånet betalas på $n$ månader. Förenkla formeln så långt som möjligt.<br>b) Hanna vill att den totala räntekostnaden ska bli högst $30\,000$ kr. Hur många hela år får amorteringstiden högst vara?`,
+            answer: { value: 6, unit: 'år', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 6, unit: 'år', tol: 0.001 },
+            ],
+            solution: `**Insikten:** räntan räknas på skulden före varje inbetalning, och vid rak amortering är skulden ett helt antal amorteringar: först $n$ stycken, sedan $n - 1$, och sist en enda. Summan av alla skulder går att skriva generellt, och då behöver ingen inbetalning räknas ut för sig.
+
+**a)** Låt $n$ vara antalet månader. Amorteringen varje månad är $\dfrac{200\,000}{n}$ kr. Vid inbetalningarna är skulden
+
+$$ n \cdot \frac{200\,000}{n},\quad (n - 1) \cdot \frac{200\,000}{n},\quad \ldots,\quad 1 \cdot \frac{200\,000}{n} $$
+
+Summan $n + (n - 1) + \ldots + 2 + 1$ går att para ihop: den första och den sista termen ger $n + 1$, den andra och den näst sista ger också $n + 1$, och så vidare. Det finns $n$ termer, alltså $\dfrac{n}{2}$ par:
+
+$$ 1 + 2 + \ldots + n = \frac{n(n + 1)}{2} $$
+
+Summan av alla skulder blir då
+
+$$ \frac{200\,000}{n} \cdot \frac{n(n + 1)}{2} = 100\,000(n + 1)\ \mathrm{kr} $$
+
+Månadsräntan är $\dfrac{4{,}5\ \%}{12} = 0{,}375\ \%$ av skulden, så den totala räntekostnaden är
+
+$$ R = 0{,}003\,75 \cdot 100\,000(n + 1) = 375(n + 1) $$
+
+Kontroll med $n = 2$: skulderna är $200\,000$ och $100\,000$ kr, och räntan blir $0{,}003\,75 \cdot 300\,000 = 1\,125$ kr. Formeln ger $375 \cdot 3 = 1\,125$ kr.
+
+**Svar:** $R = 375(n + 1)$, där $n$ är antalet månader och $R$ räntekostnaden i kronor
+
+**b)** Räntekostnaden får vara högst $30\,000$ kr:
+
+$$ 375(n + 1) \leq 30\,000 $$
+
+Dividerar båda led med $375$:
+
+$$ \frac{375(n + 1)}{\boldsymbol{375}} \leq \frac{30\,000}{\boldsymbol{375}} $$
+
+$$ n + 1 \leq 80 $$
+
+Subtraherar $1$ från båda led:
+
+$$ n + 1 \mathbin{\boldsymbol{-}} \boldsymbol{1} \leq 80 \mathbin{\boldsymbol{-}} \boldsymbol{1} $$
+
+$$ n \leq 79 $$
+
+Lånet får alltså löpa högst 79 månader. Ett helt antal år är ett antal månader som är en multipel av 12: 72 månader är 6 år, och 84 månader (7 år) är för många.
+
+Kontroll: 6 år ger $R = 375 \cdot 73 = 27\,375$ kr, och 7 år ger $R = 375 \cdot 85 = 31\,875$ kr, som är mer än $30\,000$ kr.
+
+**Svar:** Högst 6 år
+
+**Generell slutsats:** vid rak amortering är den totala räntan månadsräntan gånger lånet gånger $\dfrac{n + 1}{2}$. Räntekostnaden växer alltså linjärt med amorteringstiden, med $375$ kr för varje extra månad i det här lånet.`,
         },
     ],
 

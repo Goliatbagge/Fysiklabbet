@@ -136,7 +136,7 @@
 <link rel="stylesheet" href="styles-laborans.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script type="importmap">
 {
   "imports": {
@@ -148,22 +148,22 @@
 </script>
 <style>
 :root {
-  --bg: #f3eee4;
-  --bg2: #ebe4d4;
-  --panel: #fffdf9;
-  --ink: #0f1620;
-  --soft: #3f4a5c;
-  --muted: #69655c;
-  --line: rgba(15, 22, 32, 0.10);
-  --line2: rgba(15, 22, 32, 0.20);
-  --accent: #c8324a;
-  --accent-soft: rgba(200, 50, 74, 0.08);
-  --blue: #1c3d6b;
+  --bg: #f4f5f1;
+  --bg2: #e8eae4;
+  --panel: #ffffff;
+  --ink: #121614;
+  --soft: #3b4440;
+  --muted: #5c6560;
+  --line: rgba(18, 22, 20, 0.12);
+  --line2: rgba(18, 22, 20, 0.24);
+  --accent: #c23a15;
+  --accent-soft: rgba(194, 58, 21, 0.08);
+  --blue: #1f3fbf;
   --felt: #1d5a43;
-  --shadow: 0 1px 2px rgba(15, 22, 32, 0.05), 0 12px 32px -18px rgba(15, 22, 32, 0.28);
-  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --serif: "Instrument Serif", Georgia, serif;
+  --shadow: 0 1px 0 rgba(18, 22, 20, 0.06), 0 14px 30px -22px rgba(18, 22, 20, 0.35);
+  --sans: "Schibsted Grotesk", "DM Sans", system-ui, -apple-system, sans-serif;
+  --mono: "Martian Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --serif: "Red Hat Display", "Schibsted Grotesk", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -183,8 +183,8 @@ button, input, select { font-family: inherit; }
 /* ---------- Sidhuvud för verktyget ---------- */
 .top { display: flex; align-items: center; gap: 22px; padding: 14px 22px 12px; flex-wrap: wrap; }
 .titles { flex: 1; min-width: 240px; }
-.titles h1 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; margin: 0; letter-spacing: -.01em; }
-.titles h1 em { color: var(--accent); }
+.titles h1 { font-family: var(--serif); font-weight: 900; font-size: 34px; line-height: 1; margin: 0; letter-spacing: -0.025em; }
+.titles h1 em { color: inherit; font-style: normal; }
 .titles p { margin: 5px 0 0; color: var(--soft); font-size: 13.5px; }
 .modes { display: inline-flex; padding: 4px; gap: 3px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
 .mode { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 11px; border: 0; border-radius: 10px; background: transparent; color: var(--soft); font: 600 13.5px var(--sans); cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; white-space: nowrap; }
@@ -205,7 +205,7 @@ button, input, select { font-family: inherit; }
 .tool:fullscreen { height: 100vh; background: var(--bg); }
 .app { flex: 1; min-height: 0; display: grid; grid-template-columns: 286px minmax(0, 1fr) 308px; gap: 14px; padding: 0 22px 20px; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: auto; scrollbar-width: thin; padding: 16px 16px 18px; }
-.eyebrow { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .grp + .grp { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .grp-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 7px 0; font-size: 13.5px; color: var(--soft); }
@@ -291,13 +291,13 @@ button, input, select { font-family: inherit; }
 .stage-top { position: absolute; left: 0; right: 0; top: 14px; display: flex; justify-content: center; pointer-events: none; padding: 0 64px; }
 .utfall { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; padding: 9px 20px 10px; border-radius: 16px; background: rgba(18, 14, 11, .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 240, 220, .12); color: #fbf3e6; box-shadow: 0 18px 40px -18px rgba(0,0,0,.8); opacity: 0; transform: translateY(-10px) scale(.97); transition: opacity .28s, transform .28s; flex-wrap: wrap; justify-content: center; }
 .utfall.on { opacity: 1; transform: none; }
-.utfall .u-lbl { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(251, 243, 230, .6); }
-.utfall .u-val { font-family: var(--serif); font-size: 34px; line-height: 1; }
+.utfall .u-lbl { font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: rgba(251, 243, 230, .6); }
+.utfall .u-val { font-family: var(--serif); font-weight: 700; font-size: 34px; line-height: 1; }
 .utfall .u-list { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .utfall .u-chip { font: 600 15px Poppins, var(--sans); padding: 3px 9px; border-radius: 8px; background: rgba(255, 240, 220, .1); display: inline-flex; align-items: center; gap: 6px; }
 .utfall .u-chip i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-.utfall .u-sum { font-family: var(--serif); font-size: 30px; line-height: 1; }
-.utfall .u-sum small { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(251,243,230,.6); margin-right: 8px; vertical-align: 6px; }
+.utfall .u-sum { font-family: var(--serif); font-weight: 700; font-size: 30px; line-height: 1; }
+.utfall .u-sum small { font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: rgba(251,243,230,.6); margin-right: 8px; vertical-align: 6px; }
 .utfall .rod { color: #ff8f9b; }
 .stage-bottom { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; align-items: center; gap: 10px; pointer-events: none; padding: 0 12px; }
 .go { pointer-events: auto; height: 52px; padding: 0 26px 0 20px; border-radius: 99px; border: 0; background: linear-gradient(180deg, #d63d56, #b52740); color: #fff; font: 700 16px var(--sans); letter-spacing: .01em; display: inline-flex; align-items: center; gap: 11px; cursor: pointer; box-shadow: 0 16px 34px -14px rgba(200, 50, 74, .9), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .15s, filter .15s, opacity .2s; }
@@ -313,10 +313,10 @@ button, input, select { font-family: inherit; }
 .stage-btn:hover { background: rgba(40, 32, 25, .85); }
 .stage-btn.fs { left: 14px; }
 .stage-btn.vy { right: 14px; }
-.stage-hint { position: absolute; left: 16px; bottom: 22px; font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(243, 233, 218, .42); pointer-events: none; }
+.stage-hint { position: absolute; left: 16px; bottom: 22px; font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: rgba(243, 233, 218, .42); pointer-events: none; }
 .stage-msg { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 30px; color: #f3e9da; font-size: 15px; line-height: 1.6; }
 .stage.fel .stage-msg { display: grid; }
-.laddar { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(243,233,218,.6); font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; transition: opacity .4s; pointer-events: none; }
+.laddar { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(243,233,218,.6); font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; transition: opacity .4s; pointer-events: none; }
 .stage.klar .laddar { opacity: 0; }
 
 /* ---------- Resultatpanelen ---------- */
@@ -327,7 +327,7 @@ button, input, select { font-family: inherit; }
 .res-last .tom { font-size: 12.5px; color: var(--muted); border: 0; background: none; padding: 0; font-family: var(--sans); font-weight: 400; animation: none; }
 @keyframes in { from { opacity: 0; transform: scale(.8); } }
 .antal { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 6px; }
-.antal b { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.antal b { font-family: var(--serif); font-weight: 800; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
 .antal span { font-size: 13px; color: var(--soft); }
 .chartwrap { position: relative; margin-top: 6px; }
 #chart { display: block; width: 100%; height: 190px; overflow: visible; font-family: Poppins, var(--sans); }
@@ -393,7 +393,7 @@ button, input, select { font-family: inherit; }
 /* ---------- Texten om verktyget ---------- */
 .seo { border-top: 1px solid var(--line2); background: var(--panel); }
 .seo-inner { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; color: var(--soft); font-size: 16.5px; line-height: 1.7; }
-.seo h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--ink); margin: 52px 0 14px; letter-spacing: -.01em; }
+.seo h2 { font-family: var(--serif); font-weight: 800; font-size: 32px; line-height: 1.15; color: var(--ink); margin: 52px 0 14px; letter-spacing: -0.025em; }
 .seo h2:first-of-type { margin-top: 10px; }
 .seo h3 { font: 600 17px var(--sans); color: var(--ink); margin: 26px 0 6px; }
 .seo p { margin: 0 0 14px; }
@@ -412,8 +412,10 @@ button, input, select { font-family: inherit; }
 .seo-links a:hover { color: var(--accent); }
 .seo-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 16px; border-radius: 11px; background: var(--ink); color: #fff; text-decoration: none; font: 600 14px var(--sans); }
 .seo-cta:hover { background: #22324a; }
-.sidfot { text-align: center; padding: 26px 16px 40px; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sidfot { text-align: center; padding: 26px 16px 40px; font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .sidfot a { color: inherit; text-decoration: none; margin: 0 8px; }
+.sidfot > span { margin: 0 8px; }
+.sidfot > span a { margin: 0; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .sidfot a:hover { color: var(--ink); }
 @media (max-width: 600px) {
   .seo-inner { padding: 40px 18px 56px; font-size: 16px; }
@@ -625,7 +627,7 @@ button, input, select { font-family: inherit; }
     </ul>
   </div>
 </article>
-<footer class="sidfot"><a href="index.html">Fysiklabbet</a>·<a href="om.html">Om</a>·<a href="kontakt.html">Kontakt</a></footer>
+<footer class="sidfot"><a href="index.html">Fysiklabbet</a>·<span>Skapad av <a class="lab-skapare" href="om.html">Sam Skoglund</a></span>·<a href="kontakt.html">Kontakt</a></footer>
 
 <!-- Versionsnumret gör att HTML och skript alltid hör ihop: GitHub Pages låter
      webbläsaren spara filerna i tio minuter. Öka numret när skriptet ändras. -->
@@ -635,5 +637,6 @@ button, input, select { font-family: inherit; }
         data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
 <!-- Glödlampan nere till höger: besökarens synpunkter på sidan. -->
 <script src="feedback.js" defer></script>
+<script src="sidhuvud.js" defer></script>
 </body>
 </html>

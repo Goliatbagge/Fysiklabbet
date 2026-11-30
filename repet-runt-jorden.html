@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="styles-laborans.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <style>
@@ -134,6 +134,8 @@ details.uppg[open] summary { margin-bottom: 8px; }
 .tillbaka:hover { text-decoration: underline; }
 .sidfot { text-align: center; color: var(--muted); font-size: 14px; padding: 10px 0 30px; }
 .sidfot a { color: var(--muted); margin: 0 6px; }
+.sidfot > span { margin: 0 8px; }
+.sidfot > span a { margin: 0; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .katex { font-size: 1.05em; }
 
 @media (max-width: 680px) {
@@ -383,7 +385,7 @@ details.uppg[open] summary { margin-bottom: 8px; }
     Tillbaka till Problemlösning med ekvationer
   </a>
 </main>
-<footer class="sidfot"><a href="index.html">Fysiklabbet</a>·<a href="om.html">Om</a>·<a href="kontakt.html">Kontakt</a></footer>
+<footer class="sidfot"><a href="index.html">Fysiklabbet</a>·<span>Skapad av <a class="lab-skapare" href="om.html">Sam Skoglund</a></span>·<a href="kontakt.html">Kontakt</a></footer>
 
 <script>
 (function () {
@@ -675,5 +677,6 @@ details.uppg[open] summary { margin-bottom: 8px; }
 <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+<script src="sidhuvud.js" defer></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script>window.__CB = String(Date.now());</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
@@ -802,8 +802,8 @@
         function Footer() {
             return (
                 <footer className="lab-section lab-footer">
-                    <span>© 2025 FYSIKLABBET</span>
-                    <span>SKAPAD FÖR GYMNASIEELEVER</span>
+                    <span>© 2025 Fysiklabbet</span>
+                    <span>Skapad av <a className="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever</span>
                 </footer>
             );
         }
@@ -896,7 +896,7 @@
 
             // meta hittades men teori saknas — visa en "kommer snart"-vy med simulering
             if (!raw) {
-                const chapterLabel = (meta.chapter || '').toUpperCase();
+                const chapterLabel = (meta.chapter || '');
                 const courseHash = meta.course === 'Fysik nivå 2' ? 'fy2' : 'fy1';
                 return (
                     <article className="lab-article">
@@ -904,11 +904,11 @@
                             ← Tillbaka till {meta.course}
                         </a>
                         <div className="lab-article-meta">
-                            {meta.course.toUpperCase()}
+                            {meta.course}
                             {' · '}
-                            KAPITEL {meta.chapterNumber} · {chapterLabel}
+                            Kapitel {meta.chapterNumber} · {chapterLabel}
                             {' · '}
-                            AVSNITT {meta.num}{meta.fordjupning ? ' · FÖRDJUPNING' : meta.overkurs ? ' · ÖVERKURS' : ''}
+                            Avsnitt {meta.num}{meta.fordjupning ? ' · Fördjupning' : meta.overkurs ? ' · Överkurs' : ''}
                         </div>
                         <h1 className="lab-article-title">
                             <span className="lab-article-title-num">{meta.num}{(meta.fordjupning || meta.overkurs) ? '*' : ''}</span>
@@ -933,7 +933,7 @@
 
             const courseSlug = meta.course.toLowerCase().replace(' ', '');
             // Ett delat avsnitt bär ägarens frontmatter (fel kapitel) — katalogen vinner då.
-            const chapterLabel = ((ALIAS[id] ? meta.chapter : fm.chapter) || meta.chapter || '').toUpperCase();
+            const chapterLabel = ((ALIAS[id] ? meta.chapter : fm.chapter) || meta.chapter || '');
             const courseHash = meta.course === 'Fysik nivå 2' ? 'fy2' : 'fy1';
 
             return (
@@ -943,11 +943,11 @@
                     </a>
 
                     <div className="lab-article-meta">
-                        {meta.course.toUpperCase()}
+                        {meta.course}
                         {' · '}
-                        KAPITEL {meta.chapterNumber} · {chapterLabel}
+                        Kapitel {meta.chapterNumber} · {chapterLabel}
                         {' · '}
-                        AVSNITT {meta.num}{meta.fordjupning ? ' · FÖRDJUPNING' : meta.overkurs ? ' · ÖVERKURS' : ''}
+                        Avsnitt {meta.num}{meta.fordjupning ? ' · Fördjupning' : meta.overkurs ? ' · Överkurs' : ''}
                     </div>
 
                     <h1 className="lab-article-title">
@@ -1045,5 +1045,6 @@
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+<script src="sidhuvud.js" defer></script>
 </body>
 </html>

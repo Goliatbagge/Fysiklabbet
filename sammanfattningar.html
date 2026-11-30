@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script>window.__CB = String(Date.now());</script>
 <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
@@ -97,7 +97,7 @@ body.laborans { overflow: hidden; }
     flex: 0 0 auto;
 }
 .rot-nr {
-    font-family: var(--lab-font-mono);
+    font-family: var(--lab-font-sans);
     font-size: clamp(14px, 1.6vw, 22px);
     color: var(--lab-accent);
     font-weight: 500;
@@ -107,15 +107,14 @@ body.laborans { overflow: hidden; }
     font-size: clamp(26px, 3.1vw, 46px);
     line-height: 1.1;
     margin: 0;
-    font-weight: 400;
-}
-.rot-titel em { font-style: italic; }
+    font-weight: 700; letter-spacing: -0.03em; }
+.rot-titel em { font-style: normal; }
 .rot-kapitel {
     margin-left: auto;
-    font-family: var(--lab-font-mono);
+    font-family: var(--lab-font-sans);
     font-size: clamp(10px, 0.9vw, 13px);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--lab-ink-muted);
     text-align: right;
     white-space: nowrap;
@@ -136,12 +135,11 @@ body.laborans { overflow: hidden; }
 .rot-tom {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--lab-font-display);
+    font-family: var(--lab-font-display); font-weight: 700;
     font-size: clamp(22px, 2.4vw, 34px);
     color: var(--lab-ink-muted);
     text-align: center;
-    padding: 0 6vw;
-}
+    padding: 0 6vw; letter-spacing: -0.03em; }
 
 /* --- Kontrollisten --- */
 .rot-lista {
@@ -151,8 +149,8 @@ body.laborans { overflow: hidden; }
     padding: 10px 3vw 12px;
     border-top: 1px solid var(--lab-line);
     background: var(--lab-bg-raised);
-    font-family: var(--lab-font-mono);
-    font-size: 12px;
+    font-family: var(--lab-font-sans);
+    font-size: 13px;
     color: var(--lab-ink-soft);
     position: relative;
 }
@@ -222,14 +220,13 @@ body.laborans { overflow: hidden; }
 .rot-val-topp { padding: 20px 22px 12px; border-bottom: 1px solid var(--lab-line); }
 .rot-val h2 {
     font-family: var(--lab-font-display);
-    font-weight: 400;
+    font-weight: 700;
     font-size: 30px;
-    margin: 0 0 4px;
-}
+    margin: 0 0 4px; letter-spacing: -0.03em; }
 .rot-val-ingress { margin: 0 0 14px; color: var(--lab-ink-soft); font-size: 15px; }
 .rot-val-kurs {
     display: flex; align-items: center; gap: 10px;
-    font-family: var(--lab-font-mono); font-size: 12px;
+    font-family: var(--lab-font-sans); font-size: 13px;
     color: var(--lab-ink-soft);
 }
 .rot-val-kurs select { flex: 1 1 auto; font-size: 14px; padding: 7px 8px; }
@@ -247,13 +244,13 @@ body.laborans { overflow: hidden; }
 }
 .rot-val-kapitel label:hover { background: var(--lab-bg); }
 .rot-val-kapitel input { accent-color: var(--lab-accent-2); transform: translateY(1px); }
-.rot-val-kapnr { font-family: var(--lab-font-mono); font-size: 13px; color: var(--lab-accent); min-width: 1.6em; }
-.rot-val-antal { margin-left: auto; font-family: var(--lab-font-mono); font-size: 12px; color: var(--lab-ink-muted); white-space: nowrap; }
+.rot-val-kapnr { font-family: var(--lab-font-sans); font-size: 13px; color: var(--lab-accent); min-width: 1.6em; }
+.rot-val-antal { margin-left: auto; font-family: var(--lab-font-sans); font-size: 13px; color: var(--lab-ink-muted); white-space: nowrap; }
 .rot-val-fot {
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     padding: 12px 22px 18px;
     border-top: 1px solid var(--lab-line);
-    font-family: var(--lab-font-mono); font-size: 12px;
+    font-family: var(--lab-font-sans); font-size: 13px;
 }
 .rot-val-fot .rot-lank {
     font: inherit; background: none; border: 0; padding: 0;

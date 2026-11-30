@@ -26,7 +26,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script>window.__CB = String(Date.now());</script>
     <script>
@@ -37,515 +37,377 @@
     </script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <style>
+        /* Startsidan i identiteten "Fält och skala" (se .claude/ny-design/KONCEPT.md).
+           Färger och typsnitt kommer från tokens i styles-laborans.css. */
         :root {
             --ns-max: 1280px;
             --ns-pad: 56px;
-            --ns-r-lg: 30px;
-            --ns-r-md: 20px;
-            --ns-r-sm: 12px;
-            --ns-papper: #f8f4ec;
-            --ns-rut: rgba(28, 61, 107, 0.075);
-            --ns-skugga: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
-                         0 2px 6px -2px rgba(15, 22, 32, 0.10),
-                         0 28px 60px -28px rgba(15, 22, 32, 0.38);
-            --ns-skugga-hog: 0 2px 8px -2px rgba(15, 22, 32, 0.12),
-                             0 44px 80px -32px rgba(15, 22, 32, 0.45);
             --ns-ease: cubic-bezier(.2, .7, .2, 1);
             --ns-ratt: #2f7d4f;
+            --ns-fy: var(--lab-accent);
+            --ns-ma: var(--lab-accent-2);
+            --ns-mf: var(--lab-signal);
         }
         html { scroll-behavior: smooth; }
         body.laborans { background: var(--lab-bg); overflow-x: hidden; }
         .ns-wrap { max-width: var(--ns-max); margin: 0 auto; padding: 0 var(--ns-pad); width: 100%; }
-        .ns-mono {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.16em;
-            text-transform: uppercase; color: var(--lab-ink-muted);
-        }
+        .ns-tal { font-family: var(--lab-font-mono); font-stretch: 85%; font-size: 12px; letter-spacing: 0; color: var(--lab-ink-muted); }
 
-        .ns-sok-ikon { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+        .ns-sok-ikon { width: 30px; height: 30px; border-radius: var(--lab-radie); display: grid; place-items: center;
             background: var(--lab-bg-raised); color: var(--lab-ink-soft); flex: 0 0 auto; }
 
-        /* ── Hjälten: en labbänk av rutat papper ────────────────────── */
-        .ns-hero { padding: 18px 0 0; }
-        .ns-stage {
-            position: relative; overflow: hidden; isolation: isolate;
-            border-radius: var(--ns-r-lg);
-            background: var(--ns-papper);
-            border: 1px solid rgba(15, 22, 32, 0.08);
-            box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 40px 90px -60px rgba(15, 22, 32, 0.45);
-            padding: 72px 64px 56px;
-            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 40px;
-            min-height: 640px;
-        }
-        /* Rutnätet tonar ut mot kanterna, som ett blad i ett kollegieblock. */
-        .ns-stage::before {
-            content: ''; position: absolute; inset: 0; z-index: -2;
-            background-image:
-                linear-gradient(var(--ns-rut) 1px, transparent 1px),
-                linear-gradient(90deg, var(--ns-rut) 1px, transparent 1px),
-                linear-gradient(rgba(28, 61, 107, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(28, 61, 107, 0.06) 1px, transparent 1px);
-            background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
-            -webkit-mask-image: radial-gradient(ellipse 85% 90% at 72% 42%, #000 35%, transparent 80%);
-            mask-image: radial-gradient(ellipse 85% 90% at 72% 42%, #000 35%, transparent 80%);
-        }
-        /* Mjukt ljus bakom kollaget: accentrött och djupblått. */
-        .ns-stage::after {
-            content: ''; position: absolute; z-index: -1; inset: -20%;
+        /* Skalan: graderingen på en linjal. Sajtens återkommande motiv. */
+        .ns-skala {
+            height: 12px; width: 100%;
             background:
-                radial-gradient(closest-side at 78% 30%, rgba(200, 50, 74, 0.16), transparent 70%),
-                radial-gradient(closest-side at 62% 82%, rgba(28, 61, 107, 0.16), transparent 70%),
-                radial-gradient(closest-side at 12% 8%, rgba(255, 255, 255, 0.9), transparent 70%);
-            filter: blur(10px);
-            pointer-events: none;
+                linear-gradient(var(--lab-ink), var(--lab-ink)) left bottom / 100% 1px no-repeat,
+                repeating-linear-gradient(90deg, var(--lab-ink) 0 1px, transparent 1px 80px) left bottom / 100% 12px no-repeat,
+                repeating-linear-gradient(90deg, var(--lab-ink) 0 1px, transparent 1px 40px) left bottom / 100% 8px no-repeat,
+                repeating-linear-gradient(90deg, rgba(18, 22, 20, 0.5) 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat;
         }
-        .ns-hero-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
-        .ns-nytt {
-            align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
-            padding: 5px 14px 5px 5px; border-radius: 999px;
-            background: rgba(255, 255, 255, 0.85); border: 1px solid var(--lab-line);
-            box-shadow: 0 6px 18px -10px rgba(15, 22, 32, 0.3);
-            font-size: 13px; color: var(--lab-ink-soft); text-decoration: none;
-            transition: transform 200ms var(--ns-ease), box-shadow 200ms ease;
-            max-width: 100%;
-        }
-        .ns-nytt:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -12px rgba(15, 22, 32, 0.4); color: var(--lab-ink); }
-        .ns-nytt-tag {
-            font-family: var(--lab-font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-            background: var(--lab-accent); color: #fff; padding: 4px 9px; border-radius: 999px; flex: 0 0 auto;
-        }
-        .ns-nytt-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ns-nytt svg { flex: 0 0 auto; }
+
+        /* ── Hjälten: ett levande elektriskt fält ─────────────────── */
+        .ns-hero { position: relative; isolation: isolate; overflow: hidden; }
+        .ns-falt { position: absolute; inset: 0; z-index: -1; }
+        .ns-falt canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+        .ns-falt canvas.drar { cursor: grabbing; }
+        .ns-falt canvas.over-laddning { cursor: grab; }
+        .ns-hero-inre { min-height: min(720px, calc(100vh - 80px)); display: flex; flex-direction: column; justify-content: center;
+            padding-top: 72px; padding-bottom: 40px; pointer-events: none; }
+        .ns-hero-text { max-width: 640px; pointer-events: auto; }
         .ns-h1 {
-            font-family: var(--lab-font-display); font-weight: 400;
-            font-size: clamp(54px, 7vw, 104px); line-height: 0.9; letter-spacing: -0.025em;
-            color: var(--lab-ink); margin: 30px 0 26px;
+            font-family: var(--lab-font-display); font-weight: 900;
+            font-size: clamp(44px, 6.4vw, 92px); line-height: 0.96; letter-spacing: -0.02em;
+            color: var(--lab-ink); margin: 0 0 28px; text-wrap: balance;
         }
-        .ns-h1 em { color: var(--lab-accent); position: relative; white-space: nowrap; }
-        .ns-h1 .ns-streck {
-            position: absolute; left: -2%; right: -4%; bottom: -0.1em; width: 106%; height: 0.32em;
-            overflow: visible; pointer-events: none;
-        }
-        .ns-h1 .ns-streck path {
-            fill: none; stroke: var(--lab-accent); stroke-width: 5; stroke-linecap: round;
-            stroke-dasharray: 520; stroke-dashoffset: 520; opacity: 0.85;
-            animation: ns-rita 1.1s 0.5s var(--ns-ease) forwards;
-        }
-        @keyframes ns-rita { to { stroke-dashoffset: 0; } }
-        .ns-lead { font-size: 18.5px; line-height: 1.6; color: var(--lab-ink-soft); max-width: 31em; margin: 0 0 32px; }
+        .ns-lead { font-size: 19px; line-height: 1.55; color: var(--lab-ink-soft); max-width: 30em; margin: 0 0 34px; }
         .ns-lead strong { color: var(--lab-ink); font-weight: 600; }
-        .ns-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+        .ns-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 12px; }
         .ns-knapp {
-            display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px;
-            border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;
-            transition: transform 200ms var(--ns-ease), box-shadow 200ms ease, background 200ms ease;
+            display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px;
+            border-radius: var(--lab-radie); font-size: 15.5px; font-weight: 600; text-decoration: none;
+            transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
         }
         .ns-knapp svg { transition: transform 200ms var(--ns-ease); }
         .ns-knapp:hover svg { transform: translateX(3px); }
-        .ns-knapp-primar { background: var(--lab-ink); color: var(--lab-bg) !important; box-shadow: 0 14px 30px -14px rgba(15, 22, 32, 0.7); }
-        .ns-knapp-primar:hover { transform: translateY(-2px); background: #1b2533; }
-        .ns-knapp-sekundar { background: rgba(255, 255, 255, 0.75); color: var(--lab-ink); border: 1px solid var(--lab-line-strong); }
-        .ns-knapp-sekundar:hover { transform: translateY(-2px); background: #fff; }
+        .ns-knapp-primar { background: var(--lab-ink); color: var(--lab-bg) !important; }
+        .ns-knapp-primar:hover { background: var(--lab-accent); }
+        .ns-knapp-sekundar { background: var(--lab-bg-panel); color: var(--lab-ink); border: 1px solid var(--lab-ink); }
+        .ns-knapp-sekundar:hover { background: var(--lab-ink); color: var(--lab-bg) !important; }
         .ns-filmlank {
-            display: inline-flex; align-items: center; gap: 10px; margin-left: 6px;
-            font-size: 14.5px; color: var(--lab-ink-soft); text-decoration: none; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px;
+            font-size: 15px; color: var(--lab-ink); text-decoration: none; font-weight: 500;
         }
-        .ns-filmlank span.ring {
-            width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-            border: 1px solid var(--lab-line-strong); background: rgba(255,255,255,.6); color: var(--lab-accent);
-            transition: transform 200ms var(--ns-ease);
+        .ns-filmlank .ring {
+            width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+            background: var(--lab-accent); color: #fff; transition: transform 200ms var(--ns-ease);
         }
-        .ns-filmlank:hover { color: var(--lab-ink); }
-        .ns-filmlank:hover span.ring { transform: scale(1.08); }
-        .ns-stats {
-            display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0;
-            margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--lab-line);
-        }
-        .ns-stat { padding: 0 28px; border-left: 1px solid var(--lab-line); }
-        .ns-stat:first-child { padding-left: 0; border-left: 0; }
-        .ns-stat b {
-            display: block; font-family: var(--lab-font-display); font-weight: 400;
-            font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--lab-ink);
-        }
-        .ns-stat span { display: block; white-space: nowrap; margin-top: 8px; font-family: var(--lab-font-mono); font-size: 10.5px;
-            letter-spacing: 0.14em; text-transform: uppercase; color: var(--lab-ink-muted); }
+        .ns-filmlank:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .ns-filmlank:hover .ring { transform: scale(1.08); }
 
-        /* Kollaget: riktiga skärmbilder från sajten, upplagda som blad på en bänk. */
-        .ns-kollage { position: relative; height: 600px; align-self: center; perspective: 1400px; }
-        .ns-blad {
-            position: absolute; margin: 0;
-            --rot: 0deg; --px: 0px; --py: 0px; --djup: 1;
-            transform: translate3d(var(--px), var(--py), 0) rotate(var(--rot));
-            transition: transform 600ms var(--ns-ease), box-shadow 300ms ease;
-            will-change: transform;
-        }
-        .ns-blad-kropp {
-            border-radius: var(--ns-r-md); overflow: hidden; background: #fff;
-            border: 1px solid rgba(15, 22, 32, 0.10); box-shadow: var(--ns-skugga);
-            animation: ns-sva 9s ease-in-out infinite alternate;
-        }
-        .ns-blad:hover { --rot: 0deg !important; z-index: 9; }
-        .ns-blad:hover .ns-blad-kropp { box-shadow: var(--ns-skugga-hog); }
-        .ns-blad img { display: block; width: 100%; height: auto; }
-        @keyframes ns-sva { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
-        .ns-blad-etikett {
-            position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px;
-            padding: 7px 12px 7px 10px; border-radius: 999px;
-            background: rgba(255, 255, 255, 0.92); border: 1px solid var(--lab-line);
-            -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-            font-size: 12.5px; font-weight: 500; color: var(--lab-ink);
-            box-shadow: 0 6px 18px -10px rgba(15, 22, 32, 0.45);
-        }
-        .ns-blad-etikett i { width: 8px; height: 8px; border-radius: 50%; background: var(--lab-accent); display: block;
-            box-shadow: 0 0 0 4px rgba(200, 50, 74, 0.16); animation: ns-puls 2.4s ease-in-out infinite; }
-        @keyframes ns-puls { 50% { box-shadow: 0 0 0 7px rgba(200, 50, 74, 0.04); } }
-        .ns-blad-etikett.mork { background: rgba(15, 22, 32, 0.78); color: #f3eee4; border-color: rgba(255,255,255,.12); }
-        .ns-a { top: 0; right: 0; width: 74%; --rot: 2.2deg; z-index: 2; }
-        .ns-a .ns-blad-kropp { animation-duration: 10s; }
-        .ns-b { left: 0; top: 196px; width: 44%; --rot: -4.5deg; z-index: 4; }
-        .ns-b .ns-blad-kropp { animation-duration: 8s; animation-delay: -3s; background: #f7f2e8; }
-        .ns-c { left: 30%; bottom: 0; width: 52%; --rot: -2deg; z-index: 3; }
-        .ns-c .ns-blad-kropp { animation-duration: 11s; animation-delay: -5s; background: #0f1620; border-color: rgba(255,255,255,.08); }
-        .ns-tejp {
-            position: absolute; width: 92px; height: 26px; z-index: 5;
-            background: rgba(250, 238, 200, 0.72);
-            box-shadow: 0 1px 3px rgba(15, 22, 32, 0.12);
-            -webkit-mask-image: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px));
-        }
-        .ns-formel {
-            position: absolute; z-index: 6; left: 4%; top: 22px;
-            --rot: -3deg; padding: 14px 20px 12px; border-radius: 16px;
-            background: #fff; border: 1px solid var(--lab-line); box-shadow: var(--ns-skugga);
-        }
-        .ns-formel .ns-mono { display: block; font-size: 9.5px; margin-bottom: 4px; color: var(--lab-accent); }
-        .ns-formel .katex { font-size: 1.45em; color: var(--lab-ink); }
+        .ns-hero-fot { position: relative; pointer-events: none; }
+        .ns-hero-fot-rad { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap;
+            padding-bottom: 14px; }
+        .ns-legend { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--lab-ink-soft); max-width: 44em; margin: 0;
+            background: var(--lab-bg); padding: 4px 8px 4px 0; }
+        .ns-legend i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
+            color: #fff; font-style: normal; font-weight: 700; font-size: 13px; line-height: 1; }
+        .ns-legend .plus { background: var(--lab-accent); }
+        .ns-legend .minus { background: var(--lab-accent-2); }
+        .ns-senast { pointer-events: auto; display: inline-flex; align-items: baseline; gap: 12px; max-width: 100%;
+            background: var(--lab-bg); padding: 4px 0 4px 8px; font-size: 14.5px; color: var(--lab-ink); text-decoration: none; }
+        .ns-senast b { font-weight: 600; }
+        .ns-senast .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-bottom: 1px solid var(--lab-accent); }
+        .ns-senast:hover .txt { color: var(--lab-accent); }
+        .ns-senast svg { align-self: center; flex: 0 0 auto; }
 
-        /* ── Rubriker för sektionerna ───────────────────────────────── */
+        /* ── Sektioner ─────────────────────────────────────────────── */
         .ns-sektion { padding: 120px 0 0; }
-        .ns-rubrikrad { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+        .ns-rubrik { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 56px; align-items: end;
+            padding-top: 26px; margin-bottom: 44px; }
         .ns-h2 {
-            font-family: var(--lab-font-display); font-weight: 400;
-            font-size: clamp(38px, 4.6vw, 62px); line-height: 1; letter-spacing: -0.02em;
-            color: var(--lab-ink); margin: 14px 0 0;
+            font-family: var(--lab-font-display); font-weight: 900;
+            font-size: clamp(34px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.02em; margin: 0; color: var(--lab-ink);
+            text-wrap: balance;
         }
-        .ns-h2 em { color: var(--lab-accent); }
-        .ns-ingress { font-size: 17px; line-height: 1.6; color: var(--lab-ink-soft); max-width: 30em; margin: 0; }
-        .ns-pil-lank {
-            display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600;
-            color: var(--lab-ink); text-decoration: none; padding-bottom: 3px;
-            border-bottom: 2px solid var(--lab-accent);
-        }
+        .ns-ingress { margin: 0; font-size: 17px; line-height: 1.6; color: var(--lab-ink-soft); max-width: 32em; }
+        .ns-pil-lank { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px;
+            color: var(--lab-ink); text-decoration: none; justify-self: start; border-bottom: 1px solid var(--lab-accent); padding-bottom: 2px; }
+        .ns-pil-lank:hover { color: var(--lab-accent); }
         .ns-pil-lank svg { transition: transform 200ms var(--ns-ease); }
         .ns-pil-lank:hover svg { transform: translateX(3px); }
 
-        /* ── Kurserna ───────────────────────────────────────────────── */
-        .ns-kurser { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-        .ns-kurs {
-            position: relative; overflow: hidden; border-radius: var(--ns-r-lg);
-            background: #fff; border: 1px solid var(--lab-line);
-            box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 50px -40px rgba(15, 22, 32, 0.5);
-            display: flex; flex-direction: column;
-            transition: transform 300ms var(--ns-ease), box-shadow 300ms ease;
-        }
-        .ns-kurs:hover { transform: translateY(-4px); box-shadow: var(--ns-skugga-hog); }
-        .ns-kurs-konst { position: relative; height: 190px; overflow: hidden; }
-        .ns-kurs-konst svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .ns-kurs[data-amne="fy"] .ns-kurs-konst { background: linear-gradient(140deg, #fbe9ea, #f6dadc); }
-        .ns-kurs[data-amne="ma"] .ns-kurs-konst { background: linear-gradient(140deg, #e6edf7, #d9e3f1); }
-        .ns-kurs[data-amne="mf"] .ns-kurs-konst { background: linear-gradient(140deg, #1a2433, #0f1620); }
-        .ns-kurs-kropp { padding: 26px 28px 28px; display: flex; flex-direction: column; flex: 1; }
-        .ns-kurs h3 { font-family: var(--lab-font-display); font-weight: 400; font-size: 38px; line-height: 1;
-            letter-spacing: -0.015em; margin: 8px 0 10px; color: var(--lab-ink); }
-        .ns-kurs p { font-size: 15px; line-height: 1.55; color: var(--lab-ink-soft); margin: 0 0 22px; }
-        .ns-nivaer { margin-top: auto; display: grid; gap: 8px; }
-        .ns-nivaer.tva { grid-template-columns: 1fr 1fr; }
-        .ns-niva {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            padding: 13px 16px; border-radius: 14px; text-decoration: none;
-            background: var(--lab-bg); border: 1px solid transparent; color: var(--lab-ink);
-            transition: background 180ms ease, border-color 180ms ease, transform 180ms var(--ns-ease);
-        }
-        .ns-niva b { font-weight: 600; font-size: 15px; }
-        .ns-niva small { display: block; font-family: var(--lab-font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--lab-ink-muted); margin-top: 2px; }
-        .ns-niva svg { color: var(--lab-ink-muted); transition: transform 180ms var(--ns-ease), color 180ms ease; }
-        .ns-niva:hover { background: #fff; border-color: var(--lab-accent); transform: translateY(-1px); }
-        .ns-niva:hover svg { color: var(--lab-accent); transform: translateX(2px); }
-
-        /* ── Bento: vad som finns ───────────────────────────────────── */
-        .ns-bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
-        .ns-ruta {
-            position: relative; overflow: hidden; border-radius: var(--ns-r-lg);
-            background: #fff; border: 1px solid var(--lab-line); padding: 32px;
-            text-decoration: none; color: var(--lab-ink); display: flex; flex-direction: column;
-            transition: transform 300ms var(--ns-ease), box-shadow 300ms ease;
-            box-shadow: 0 24px 50px -44px rgba(15, 22, 32, 0.5);
-        }
-        .ns-ruta:hover { transform: translateY(-4px); box-shadow: var(--ns-skugga-hog); }
-        .ns-ruta h3 { font-family: var(--lab-font-display); font-weight: 400; font-size: 32px; line-height: 1.02;
-            letter-spacing: -0.015em; margin: 10px 0 10px; }
-        .ns-ruta p { font-size: 15px; line-height: 1.55; color: var(--lab-ink-soft); margin: 0; max-width: 28em; }
-        .ns-ruta .ns-mono { color: var(--lab-accent); }
-        .ns-ruta-pil { position: absolute; top: 26px; right: 26px; width: 40px; height: 40px; border-radius: 50%;
-            display: grid; place-items: center; border: 1px solid var(--lab-line-strong); color: var(--lab-ink);
-            transition: background 200ms ease, color 200ms ease, transform 300ms var(--ns-ease); }
-        .ns-ruta:hover .ns-ruta-pil { background: var(--lab-ink); color: var(--lab-bg); transform: rotate(-45deg); }
-        .ns-r-penna { grid-column: span 3; grid-row: span 2; background: var(--ns-papper); padding-bottom: 0; }
-        .ns-r-sim { grid-column: span 3; }
-        .ns-r-np, .ns-r-ov, .ns-r-verktyg { grid-column: span 1; }
-        .ns-r-smal { grid-column: span 3; }
-        .ns-penna-ark {
-            margin: 30px -2px 0; flex: 1; min-height: 400px; position: relative;
-            border-radius: 18px 18px 0 0; overflow: hidden; border: 1px solid var(--lab-line); border-bottom: 0;
-            background: #f7f2e8; box-shadow: 0 -10px 40px -30px rgba(15,22,32,.4);
-        }
-        .ns-penna-ark img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
-        /* Den riktiga pennmotorn skriver i rutan. Arket flyttas uppåt så att
-           pennan hela tiden syns; motorns egna knappar behövs inte här. */
-        .ns-penna-yta { position: absolute; left: 0; right: 0; top: 0; will-change: transform;
-            transition: opacity 600ms ease; pointer-events: none; }
-        .ns-penna-yta.tonad { opacity: 0; }
-        .ns-penna-ark .hk-controls, .ns-penna-ark .hk-fsbtn, .ns-penna-ark .hk-settings,
-        .ns-penna-ark .hk-setbtn, .ns-penna-ark .hk-navrail, .ns-penna-ark .hk-vyval { display: none !important; }
-        .ns-penna-ark .hk-wrap { margin: 0; }
-        .ns-penna-ark .hk-paper { border: 0; border-radius: 0; box-shadow: none; cursor: inherit; }
-        .ns-penna-chip {
-            position: absolute; left: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
-            padding: 7px 12px 7px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.92);
-            border: 1px solid var(--lab-line); font-size: 12.5px; font-weight: 500; color: var(--lab-ink);
-            box-shadow: 0 6px 18px -10px rgba(15, 22, 32, 0.45);
-        }
-        .ns-penna-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--lab-accent); display: block;
-            box-shadow: 0 0 0 4px rgba(200, 50, 74, 0.16); animation: ns-puls 2.4s ease-in-out infinite; }
-        .ns-sim-mosaik { position: relative; height: 170px; margin-top: 26px; }
-        .ns-sim-mosaik img {
-            position: absolute; top: 0; height: 160px; width: auto; border-radius: 14px;
-            border: 1px solid var(--lab-line); box-shadow: 0 18px 30px -20px rgba(15,22,32,.5);
-            transition: transform 400ms var(--ns-ease);
-        }
-        .ns-sim-mosaik img:nth-child(1) { left: 0; transform: rotate(-3deg); }
-        .ns-sim-mosaik img:nth-child(2) { left: 30%; transform: rotate(1.5deg); z-index: 2; }
-        .ns-sim-mosaik img:nth-child(3) { left: 60%; transform: rotate(-1deg); }
-        .ns-ruta:hover .ns-sim-mosaik img:nth-child(1) { transform: rotate(-6deg) translateX(-8px); }
-        .ns-ruta:hover .ns-sim-mosaik img:nth-child(3) { transform: rotate(2deg) translateX(8px); }
-        .ns-tre { grid-column: span 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-        .ns-r-verktyg { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 340px; gap: 40px; align-items: center; padding: 36px 40px; }
-        .ns-verktyg-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-        .ns-verktyg-lista a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 14px; background: var(--lab-bg); color: var(--lab-ink) !important; text-decoration: none; font-weight: 600; font-size: 15px; transition: background 180ms ease, transform 180ms var(--ns-ease); }
-        .ns-verktyg-lista a small { display: block; font-weight: 400; font-size: 13px; color: var(--lab-ink-soft); margin-top: 2px; }
-        .ns-verktyg-lista a:hover { background: #fff; box-shadow: 0 0 0 1px var(--lab-accent) inset; transform: translateX(3px); }
-        .ns-tre .ns-ruta { padding: 26px; }
-        .ns-tre .ns-ruta h3 { font-size: 26px; }
-        .ns-tre .ns-ruta p { font-size: 14px; }
-        .ns-mini { margin-top: auto; padding-top: 22px; }
-        /* Provbladen i en liten hög. */
-        .ns-provhog { position: relative; height: 128px; }
-        .ns-provhog span {
-            position: absolute; left: 0; right: 10px; height: 66px; border-radius: 10px; padding: 10px 12px;
-            background: #fff; border: 1px solid var(--lab-line); box-shadow: 0 8px 18px -12px rgba(15,22,32,.45);
-            font-family: var(--lab-font-mono); font-size: 10px; letter-spacing: 0.06em; color: var(--lab-ink-soft);
-            transition: transform 300ms var(--ns-ease);
-        }
-        .ns-provhog span::after { content: ''; position: absolute; left: 12px; right: 30%; top: 32px; height: 3px; border-radius: 2px;
-            background: var(--lab-line); box-shadow: 0 9px 0 var(--lab-line), 0 18px 0 rgba(15,22,32,.06); }
-        .ns-provhog span:nth-child(1) { top: 0; transform: rotate(-4deg); }
-        .ns-provhog span:nth-child(2) { top: 26px; left: 14px; right: 0; transform: rotate(2deg); }
-        .ns-provhog span:nth-child(3) { top: 52px; transform: rotate(-1deg); }
-        .ns-ruta:hover .ns-provhog span:nth-child(1) { transform: rotate(-7deg) translateY(-6px); }
-        .ns-ruta:hover .ns-provhog span:nth-child(2) { transform: rotate(4deg) translateY(-3px); }
-        /* Flervalsfrågan. */
-        .ns-flerval { display: grid; gap: 6px; }
-        .ns-flerval div { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px;
-            background: var(--lab-bg); font-size: 12.5px; color: var(--lab-ink-soft); }
-        .ns-flerval div b { font-family: var(--lab-font-mono); font-weight: 500; font-size: 11px; color: var(--lab-ink-muted); }
-        .ns-flerval div.ratt { background: rgba(47, 125, 79, 0.12); color: var(--ns-ratt); font-weight: 600; }
-        .ns-flerval div.ratt b { color: var(--ns-ratt); }
-        .ns-flerval div.ratt svg { margin-left: auto; }
-        .ns-kurva svg { display: block; width: 100%; height: auto; overflow: visible; }
-
-        /* ── Filmen: sidans mörka ögonblick ─────────────────────────── */
-        .ns-film {
-            position: relative; overflow: hidden; isolation: isolate; border-radius: var(--ns-r-lg);
-            background: #0f1620; color: #f3eee4; padding: 64px;
-            display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.5fr); gap: 56px; align-items: center;
-        }
-        .ns-film::before {
-            content: ''; position: absolute; inset: 0; z-index: -1;
-            background-image:
-                linear-gradient(rgba(243, 238, 228, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(243, 238, 228, 0.045) 1px, transparent 1px);
-            background-size: 28px 28px;
-            -webkit-mask-image: radial-gradient(ellipse at 30% 50%, #000 20%, transparent 75%);
-            mask-image: radial-gradient(ellipse at 30% 50%, #000 20%, transparent 75%);
-        }
-        .ns-film::after {
-            content: ''; position: absolute; z-index: -1; width: 70%; height: 140%; right: -10%; top: -20%;
-            background: radial-gradient(closest-side, rgba(200, 50, 74, 0.32), transparent 70%);
-            filter: blur(20px);
-        }
-        .ns-film .ns-mono { color: rgba(243, 238, 228, 0.6); }
-        .ns-film .ns-h2 { color: #f3eee4; }
-        .ns-film .ns-h2 em { color: #ef6b80; }
-        .ns-film p { font-size: 16.5px; line-height: 1.6; color: rgba(243, 238, 228, 0.72); margin: 20px 0 0; }
-        .ns-film-video {
-            position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden;
-            box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 40px 80px -30px rgba(0,0,0,.7);
-        }
-        .ns-film-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-        .ns-spela {
-            position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0;
-            cursor: pointer; padding: 0;
-        }
-        .ns-spela span {
-            width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
-            background: rgba(243, 238, 228, 0.92); color: var(--lab-ink);
-            box-shadow: 0 0 0 10px rgba(243, 238, 228, 0.18), 0 20px 40px -10px rgba(0,0,0,.6);
-            transition: transform 260ms var(--ns-ease), box-shadow 260ms ease;
-        }
-        .ns-spela:hover span { transform: scale(1.07); box-shadow: 0 0 0 16px rgba(243, 238, 228, 0.14), 0 20px 40px -10px rgba(0,0,0,.6); }
-
-        /* ── Nyheterna ──────────────────────────────────────────────── */
-        .ns-nyheter { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 22px; }
-        .ns-nyhet-stor {
-            position: relative; overflow: hidden; border-radius: var(--ns-r-lg); min-height: 500px;
-            display: flex; align-items: flex-end; text-decoration: none; color: #fff !important; background: #0f1620;
-        }
-        .ns-nyhet-stor img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-            transition: transform 900ms var(--ns-ease); }
-        .ns-nyhet-stor:hover img { transform: scale(1.05); }
-        .ns-nyhet-stor::after { content: ''; position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(15,22,32,0) 18%, rgba(15,22,32,.62) 48%, rgba(15,22,32,.94) 100%); }
-        .ns-nyhet-stor-text { position: relative; z-index: 2; padding: 36px; max-width: 40em; }
-        .ns-nyhet-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--lab-font-mono);
-            font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
-        .ns-chip { padding: 5px 10px; border-radius: 999px; background: var(--lab-accent); color: #fff; }
-        .ns-nyhet-stor .ns-nyhet-meta span:last-child { color: rgba(255,255,255,.75); }
-        .ns-nyhet-stor h3 { font-family: var(--lab-font-display); font-weight: 400; font-size: clamp(30px, 3.2vw, 44px);
-            line-height: 1.02; letter-spacing: -0.015em; margin: 16px 0 12px; }
-        .ns-nyhet-stor p { font-size: 15.5px; line-height: 1.55; color: rgba(255,255,255,.82); margin: 0;
-            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-        .ns-nyhet-lista { display: grid; gap: 14px; grid-template-rows: repeat(3, 1fr); }
-        .ns-nyhet-liten {
-            display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 12px;
-            border-radius: var(--ns-r-md); background: #fff; border: 1px solid var(--lab-line);
-            text-decoration: none; color: var(--lab-ink);
-            transition: transform 260ms var(--ns-ease), box-shadow 260ms ease;
-        }
-        .ns-nyhet-liten:hover { transform: translateX(4px); box-shadow: 0 20px 40px -28px rgba(15,22,32,.5); }
-        .ns-nyhet-liten .bild { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--lab-bg-raised); }
-        .ns-nyhet-liten img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .ns-nyhet-liten .ns-nyhet-meta { color: var(--lab-ink-muted); font-size: 10.5px; }
-        .ns-nyhet-liten .ns-nyhet-meta b { color: var(--lab-accent); font-weight: 500; }
-        .ns-nyhet-liten h4 { font-family: var(--lab-font-display); font-weight: 400; font-size: 21px; line-height: 1.12;
-            letter-spacing: -0.01em; margin: 8px 0 0; }
-        .ns-nyhet-liten:hover h4 { color: var(--lab-accent); }
-
-        .ns-brev { padding-top: 72px; }
-        .ns-brev > .lab-section { padding: 0; max-width: none; }
-        .ns-brev .nb-box {
-            margin: 0; border: 1px solid var(--lab-line); border-radius: var(--ns-r-lg);
-            padding: 48px 56px 40px; position: relative; overflow: hidden;
-            background:
-                radial-gradient(520px 320px at 100% 0%, rgba(200, 50, 74, 0.12), transparent 70%),
-                radial-gradient(620px 260px at 75% 110%, rgba(28, 61, 107, 0.09), transparent 70%),
-                #fff;
-        }
-        .ns-brev .nb-box .nb-title { font-size: clamp(32px, 3.6vw, 46px); }
-        @media (max-width: 720px) { .ns-brev .nb-box { padding: 30px 22px 24px; } }
-
-        /* ── Senaste uppdateringar ──────────────────────────────────── */
-        .ns-uppd-nav { display: flex; gap: 8px; }
-        .ns-uppd-nav button {
-            width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--lab-line-strong);
-            background: transparent; color: var(--lab-ink); cursor: pointer; display: grid; place-items: center;
-            transition: background 180ms ease, color 180ms ease, opacity 180ms ease;
-        }
-        .ns-uppd-nav button:hover:not(:disabled) { background: var(--lab-ink); color: var(--lab-bg); }
-        .ns-uppd-nav button:disabled { opacity: 0.3; cursor: default; }
-        .ns-uppd-spar {
-            display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, calc((100% - 66px) / 4)); gap: 22px;
-            overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 0 30px;
-        }
-        .ns-uppd-spar::-webkit-scrollbar { display: none; }
-        .ns-uppd {
-            scroll-snap-align: start; display: flex; flex-direction: column; padding: 24px; border-radius: var(--ns-r-md);
-            background: #fff; border: 1px solid var(--lab-line); text-decoration: none; color: var(--lab-ink);
-            transition: transform 260ms var(--ns-ease), box-shadow 260ms ease;
-        }
-        .ns-uppd:hover { transform: translateY(-4px); box-shadow: 0 26px 46px -30px rgba(15,22,32,.5); }
-        .ns-uppd time { align-self: flex-start; font-family: var(--lab-font-mono); font-size: 10.5px; letter-spacing: 0.1em;
-            padding: 5px 10px; border-radius: 999px; background: var(--lab-bg); color: var(--lab-ink-muted); }
-        .ns-uppd h3 { font-family: var(--lab-font-display); font-weight: 400; font-size: 22px; line-height: 1.12;
-            letter-spacing: -0.01em; margin: 16px 0 10px; }
-        .ns-uppd p { font-size: 14px; line-height: 1.55; color: var(--lab-ink-soft); margin: 0 0 18px;
-            display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-        .ns-uppd .ns-pil-lank { margin-top: auto; align-self: flex-start; font-size: 13.5px; }
-
-        /* ── Sidfoten ───────────────────────────────────────────────── */
-        .ns-fot { margin-top: 120px; background: #0f1620; color: rgba(243, 238, 228, 0.7); padding: 72px 0 34px; }
-        .ns-fot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
-        .ns-fot .lab-logo { color: #f3eee4 !important; }
-        .ns-fot p { font-size: 14.5px; line-height: 1.6; margin: 18px 0 0; max-width: 24em; }
-        .ns-fot h4 { font-family: var(--lab-font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.16em;
-            text-transform: uppercase; color: rgba(243, 238, 228, 0.45); margin: 6px 0 16px; }
-        .ns-fot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-        .ns-fot a { color: rgba(243, 238, 228, 0.82) !important; text-decoration: none; font-size: 14.5px; }
-        .ns-fot a:hover { color: #fff !important; }
-        .ns-fot-botten { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(243, 238, 228, 0.12);
-            display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.14em; color: rgba(243, 238, 228, 0.45); }
-
         /* Sektionerna glider in när de kommer i bild. */
-        html.ns-anim .ns-in { opacity: 0; transform: translateY(26px); transition: opacity 800ms var(--ns-ease), transform 800ms var(--ns-ease); }
+        html.ns-anim .ns-in { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms var(--ns-ease); }
         html.ns-anim .ns-in.synlig { opacity: 1; transform: none; }
 
-        /* ── Smalare skärmar ────────────────────────────────────────── */
-        @media (max-width: 1100px) {
-            :root { --ns-pad: 40px; }
-            .ns-stage { grid-template-columns: minmax(0, 1fr); padding: 56px 44px 48px; }
-            .ns-kollage { min-height: 520px; max-width: 680px; width: 100%; margin: 10px auto 0; }
-            .ns-kurser { grid-template-columns: 1fr; }
-            .ns-kurs { display: grid; grid-template-columns: 280px 1fr; }
-            .ns-kurs-konst { height: auto; min-height: 220px; }
-            .ns-bento { grid-template-columns: 1fr; }
-            .ns-r-penna, .ns-r-sim, .ns-tre { grid-column: auto; grid-row: auto; }
-            .ns-r-verktyg { grid-template-columns: 1fr; gap: 24px; }
-            .ns-film { grid-template-columns: 1fr; padding: 48px 40px; gap: 32px; }
-            .ns-nyheter { grid-template-columns: 1fr; }
-            .ns-fot-grid { grid-template-columns: 1fr 1fr; }
+        /* ── Kursvalet: ett periodiskt system ─────────────────────── */
+        .ns-tabell { border-top: 1px solid var(--lab-ink); }
+        .ns-period { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 48px;
+            padding: 28px 0; border-bottom: 1px solid var(--lab-line-strong); align-items: start; }
+        .ns-period h3 { font-family: var(--lab-font-display); font-weight: 800; font-size: 28px;
+            letter-spacing: -0.015em; line-height: 1.05; margin: 0 0 10px; }
+        .ns-period p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--lab-ink-soft); max-width: 26em; }
+        .ns-period p.ns-tips { margin-top: 12px; font-size: 14px; color: var(--lab-ink); }
+        .ns-tips b { font-family: var(--lab-font-mono); font-stretch: 85%; font-weight: 500; font-size: 11.5px; color: var(--lab-accent); margin-right: 6px; }
+        .ns-rutor { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+        .ns-rutor > li { display: contents; }
+        .ns-grund {
+            position: relative; width: 148px; aspect-ratio: 1; padding: 12px 13px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            border-radius: var(--lab-radie); text-decoration: none; color: #fff !important;
+            transition: background 160ms ease, transform 200ms var(--ns-ease);
         }
-        @media (max-width: 720px) {
-            :root { --ns-pad: 24px; --ns-r-lg: 24px; }
-            .ns-stage { padding: 36px 22px 32px; min-height: 0; }
-            .ns-h1 { margin: 24px 0 18px; }
-            .ns-lead { font-size: 16.5px; }
-            .ns-stats { grid-template-columns: 1fr 1fr; row-gap: 20px; }
-            .ns-stat:nth-child(3) { padding-left: 0; border-left: 0; }
-            .ns-stat b { font-size: 34px; }
-            .ns-kollage { height: 360px; min-height: 0; margin-top: 6px; }
-            .ns-formel { display: none; }
-            .ns-a { width: 84%; }
-            .ns-b { top: 118px; width: 50%; }
-            .ns-c { left: 34%; width: 64%; }
-            .ns-blad-etikett { font-size: 11px; padding: 5px 9px 5px 8px; left: 8px; bottom: 8px; }
-            .ns-stage::after { opacity: 0.6; }
-            .ns-penna-ark { min-height: 360px; }
+        .ns-period[data-amne="fy"] .ns-grund { background: var(--ns-fy); }
+        .ns-period[data-amne="mb"] .ns-grund,
+        .ns-period[data-amne="mc"] .ns-grund { background: var(--ns-ma); }
+        .ns-period .ns-grund.mf { background: var(--ns-mf); color: var(--lab-ink) !important; }
+        .ns-grund:hover { background: var(--lab-ink) !important; color: #fff !important; transform: translateY(-3px); }
+        .ns-grund:focus-visible { outline: 3px solid var(--lab-accent-2); outline-offset: 3px; }
+        .ns-grund .nr { font-family: var(--lab-font-mono); font-stretch: 85%; font-size: 12px; line-height: 1.2; opacity: 0.92; }
+        .ns-grund .sym { font-family: var(--lab-font-display); font-weight: 900; font-size: 58px;
+            line-height: 0.9; letter-spacing: -0.03em; }
+        /* Kursnamnet i liten text står direkt ovanför den stora nivåbeteckningen,
+           antalet avsnitt längst ned. */
+        .ns-grund .topp { display: flex; flex-direction: column; gap: 6px; }
+        .ns-grund .namn { font-size: 12px; line-height: 1.25; font-weight: 600; padding-right: 18px;
+            min-height: 2.5em; display: flex; align-items: flex-end; }
+        .ns-grund .pil { position: absolute; top: 11px; right: 12px; opacity: 0; transition: opacity 160ms ease; }
+        .ns-grund:hover .pil { opacity: 1; }
+        .ns-period .ns-grund.mf:hover { color: #fff !important; }
+
+        /* ── Funktionerna: ett linjerat datablad ──────────────────── */
+        .ns-blad { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border: 1px solid var(--lab-ink);
+            background: var(--lab-bg-panel); }
+        .ns-cell { position: relative; padding: 30px 32px 32px; text-decoration: none; color: var(--lab-ink);
+            border-right: 1px solid var(--lab-line-strong); border-bottom: 1px solid var(--lab-line-strong); min-width: 0;
+            display: flex; flex-direction: column; transition: background 160ms ease; }
+        a.ns-cell:hover { background: #fafbf8; }
+        .ns-cell > * { flex-shrink: 0; }
+        .ns-cell h3 { font-family: var(--lab-font-display); font-weight: 800; font-size: 26px;
+            letter-spacing: -0.015em; line-height: 1.08; margin: 0 0 12px; }
+        .ns-cell p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--lab-ink-soft); max-width: 34em; }
+        /* Etiketten är en rad i ett datablad: löpnummer i mono + namn. */
+        .ns-cell .ns-tag { display: flex; align-items: baseline; gap: 12px; font-size: 13px; font-weight: 600;
+            color: var(--lab-ink); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--lab-line-strong);
+            padding-right: 40px; }
+        .ns-cell .ns-tag b { font-family: var(--lab-font-mono); font-stretch: 85%; font-weight: 500; font-size: 12px; color: var(--lab-accent); }
+        .ns-cell .ns-tag.bla b { color: var(--lab-accent-2); }
+        .ns-cell .ns-tag.gul b { color: var(--lab-ink); background: var(--lab-signal); padding: 0 4px; }
+        .ns-cell-pil { position: absolute; top: 27px; right: 32px; display: grid; place-items: center; color: var(--lab-ink);
+            transition: transform 200ms var(--ns-ease), color 160ms ease; }
+        a.ns-cell:hover .ns-cell-pil { transform: translateX(4px); color: var(--lab-accent); }
+        a.ns-cell:hover h3 { color: var(--lab-accent); }
+        .ns-c-penna { grid-column: span 7; }
+        .ns-c-sim { grid-column: span 5; border-right: 0; }
+        .ns-c-verktyg { grid-column: span 12; border-bottom: 0; border-right: 0; display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 220px; gap: 32px; align-items: center; }
+        .ns-c-np-ov { grid-column: span 12; display: grid; grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--lab-line-strong); }
+        .ns-c-np-ov .ns-cell { border-bottom: 0; }
+        .ns-c-np-ov .ns-cell:last-child { border-right: 0; }
+
+        /* Arket har en fast proportion, så att rutan aldrig blir ett stort
+           tomt papper: lika hög som simuleringsrutan bredvid. */
+        .ns-penna-ark {
+            position: relative; margin-top: 26px; aspect-ratio: 16 / 10; overflow: hidden;
+            border: 1px solid var(--lab-line-strong); background: #fbfaf5;
+        }
+        .ns-penna-ark > img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+        .ns-penna-yta { position: absolute; inset: 0; transition: opacity 600ms ease; }
+        .ns-penna-yta.tonad { opacity: 0; }
+        .ns-penna-yta > * { width: 100%; }
+        /* Pennmotorns egna reglage hör till genomgången, inte till smakprovet,
+           och på mobil gör motorn annars arket 160 % brett med sidledsskroll. */
+        .ns-penna-yta .hk-settings, .ns-penna-yta .hk-fsbtn, .ns-penna-yta .hk-controls,
+        .ns-penna-yta .hk-navrail, .ns-penna-yta .hk-nav, .ns-penna-yta .hk-setbtn,
+        .ns-penna-yta .hk-upg-btn { display: none !important; }
+        .ns-penna-yta .hk-wrap { max-width: none; margin: 0; }
+        .ns-penna-yta .hk-scroll { overflow: visible !important; }
+        .ns-penna-yta .hk-paper .hk-scroll svg { width: 100% !important; max-width: none; }
+        .ns-penna-chip { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 10px; background: var(--lab-ink); color: var(--lab-bg); font-size: 12.5px; font-weight: 600; border-radius: 2px; }
+        .ns-penna-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--lab-signal); display: block; }
+
+        .ns-sim-mosaik { margin-top: 26px; flex: 1 1 auto; min-height: 220px; display: grid; grid-template-columns: 1.4fr 1fr;
+            grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+        .ns-sim-mosaik img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; border: 1px solid var(--lab-line-strong); }
+        .ns-sim-mosaik img:first-child { grid-row: span 2; }
+
+        .ns-mini { margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; gap: 6px; }
+        /* Provhögen som en tabell: kurs, prov och antal uppgifter. */
+        .ns-provtabell { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 13.5px; }
+        .ns-provtabell th { font-family: var(--lab-font-mono); font-stretch: 85%; font-weight: 500; font-size: 11px;
+            color: var(--lab-ink-muted); text-align: left; padding: 0 8px 6px 0; border-bottom: 1px solid var(--lab-ink); }
+        .ns-provtabell td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--lab-line-strong); white-space: nowrap; font-weight: 600; }
+        .ns-provtabell td + td { font-weight: 400; color: var(--lab-ink-soft); }
+        .ns-provtabell th:last-child, .ns-provtabell td:last-child { text-align: right; padding-right: 0;
+            font-family: var(--lab-font-mono); font-stretch: 85%; }
+        .ns-flerval div { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--lab-line-strong);
+            font-size: 13.5px; background: var(--lab-bg); }
+        .ns-flerval b { width: 20px; height: 20px; display: grid; place-items: center; font-size: 11px; border: 1px solid var(--lab-ink-muted);
+            border-radius: 2px; flex: 0 0 auto; }
+        .ns-flerval .ratt { border-color: var(--ns-ratt); background: rgba(47, 125, 79, 0.08); color: #1f5a37; }
+        .ns-flerval .ratt b { background: var(--ns-ratt); border-color: var(--ns-ratt); color: #fff; }
+        .ns-flerval .ratt svg { margin-left: auto; }
+
+        .ns-verktyg-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lab-line-strong); }
+        .ns-verktyg-lista li { border-bottom: 1px solid var(--lab-line-strong); }
+        .ns-verktyg-lista a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 4px;
+            text-decoration: none; color: var(--lab-ink); font-weight: 600; font-size: 15.5px; }
+        .ns-verktyg-lista small { display: block; font-weight: 400; font-size: 13.5px; color: var(--lab-ink-muted); margin-top: 2px; }
+        .ns-verktyg-lista a:hover { color: var(--lab-accent); }
+        .ns-kurva svg { width: 100%; height: auto; display: block; }
+
+        /* ── Film ─────────────────────────────────────────────────── */
+        .ns-film { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 56px; align-items: center; }
+        .ns-film p { font-size: 17px; line-height: 1.6; color: var(--lab-ink-soft); margin: 20px 0 0; max-width: 28em; }
+        .ns-film-video { position: relative; margin: 0; }
+        .ns-film-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--lab-bg); border: 1px solid var(--lab-ink); cursor: pointer; }
+        .ns-film-rad { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; }
+        .ns-spela { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 8px;
+            background: var(--lab-ink); color: var(--lab-bg); border: 0; border-radius: var(--lab-radie); cursor: pointer;
+            font: inherit; font-size: 15.5px; font-weight: 600; transition: background 160ms ease; }
+        .ns-spela span { width: 36px; height: 36px; border-radius: 50%; background: var(--lab-accent); color: #fff; display: grid; place-items: center; padding-left: 2px; }
+        .ns-spela:hover { background: var(--lab-accent); }
+        .ns-spela:hover span { background: var(--lab-ink); }
+        .ns-spela:focus-visible { outline: 3px solid var(--lab-accent-2); outline-offset: 3px; }
+        .ns-film-rad .ns-tal { font-size: 13px; }
+
+        /* ── Nyheter ──────────────────────────────────────────────── */
+        .ns-nyheter { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0; border-top: 1px solid var(--lab-ink); }
+        .ns-nyhet-stor { display: block; text-decoration: none; color: var(--lab-ink); padding: 28px 40px 8px 0;
+            border-right: 1px solid var(--lab-line-strong); }
+        .ns-nyhet-stor img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+        .ns-nyhet-stor h3 { font-family: var(--lab-font-display); font-weight: 800; font-size: 30px;
+            letter-spacing: -0.015em; line-height: 1.1; margin: 10px 0 12px; }
+        .ns-nyhet-stor p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--lab-ink-soft); }
+        .ns-nyhet-stor:hover h3 { color: var(--lab-accent); }
+        .ns-nyhet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; font-size: 13px; color: var(--lab-ink-muted); }
+        .ns-chip { font-weight: 600; color: var(--lab-ink); background: var(--lab-signal); padding: 2px 8px; border-radius: 2px; }
+        .ns-nyhet-lista { display: flex; flex-direction: column; }
+        .ns-nyhet-liten { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 28px 0 24px 32px;
+            border-bottom: 1px solid var(--lab-line-strong); text-decoration: none; color: var(--lab-ink); }
+        .ns-nyhet-liten:last-child { border-bottom: 0; }
+        .ns-nyhet-liten .bild img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+        .ns-nyhet-liten .ns-nyhet-meta { margin-top: 0; }
+        .ns-nyhet-liten .ns-nyhet-meta b { color: var(--lab-ink); font-weight: 600; }
+        .ns-nyhet-liten h4 { margin: 6px 0 0; font-size: 17px; line-height: 1.35; font-weight: 600; }
+        .ns-nyhet-liten:hover h4 { color: var(--lab-accent); }
+
+        .ns-brev { margin-top: 120px; }
+        .ns-brev > .lab-section { padding: 0; max-width: none; }
+
+        /* ── Senaste uppdateringar ───────────────────────────────── */
+        .ns-uppd-nav { display: flex; gap: 8px; justify-self: end; }
+        .ns-uppd-nav button { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--lab-ink);
+            background: var(--lab-bg-panel); color: var(--lab-ink); border-radius: var(--lab-radie); cursor: pointer; }
+        .ns-uppd-nav button:hover:not(:disabled) { background: var(--lab-ink); color: var(--lab-bg); }
+        .ns-uppd-nav button:disabled { opacity: 0.35; cursor: default; }
+        .ns-uppd-spar { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 0px) / 3); overflow-x: auto;
+            scroll-snap-type: x mandatory; scrollbar-width: none; border-top: 1px solid var(--lab-ink); border-bottom: 1px solid var(--lab-line-strong); }
+        .ns-uppd-spar::-webkit-scrollbar { display: none; }
+        .ns-uppd { scroll-snap-align: start; padding: 24px 28px 26px; border-right: 1px solid var(--lab-line-strong);
+            text-decoration: none; color: var(--lab-ink); display: flex; flex-direction: column; min-width: 0; }
+        .ns-uppd:first-child { padding-left: 0; }
+        .ns-uppd time { font-family: var(--lab-font-mono); font-stretch: 85%; font-size: 12.5px; color: var(--lab-accent); text-transform: lowercase; }
+        .ns-uppd h3 { font-size: 19px; line-height: 1.3; font-weight: 700; margin: 10px 0 10px; text-wrap: balance; }
+        /* Inga ensamma ord på sista raden i löptexten. */
+        .ns-lead, .ns-ingress, .ns-period p, .ns-cell p, .ns-film p, .ns-uppd p, .ns-fot p, .ns-nyhet-stor p { text-wrap: pretty; }
+        .ns-nyhet-stor h3, .ns-nyhet-liten h4, .ns-cell h3 { text-wrap: balance; }
+        .ns-uppd p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.55; color: var(--lab-ink-soft);
+            display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+        .ns-uppd .ns-pil-lank { margin-top: auto; font-size: 14px; align-self: flex-start; }
+        .ns-uppd:hover h3 { color: var(--lab-accent); }
+
+        /* ── Sidfot ───────────────────────────────────────────────── */
+        .ns-fot { margin-top: 140px; background: var(--lab-ink); color: #dfe3dc; padding: 0 0 36px; }
+        .ns-fot .ns-skala { background:
+            linear-gradient(var(--lab-signal), var(--lab-signal)) left top / 100% 1px no-repeat,
+            repeating-linear-gradient(90deg, var(--lab-signal) 0 1px, transparent 1px 80px) left top / 100% 12px no-repeat,
+            repeating-linear-gradient(90deg, var(--lab-signal) 0 1px, transparent 1px 40px) left top / 100% 8px no-repeat,
+            repeating-linear-gradient(90deg, rgba(220, 234, 62, 0.55) 0 1px, transparent 1px 8px) left top / 100% 4px no-repeat; }
+        .ns-fot-ord { font-family: var(--lab-font-display); font-weight: 900; letter-spacing: -0.03em;
+            font-size: clamp(56px, 14.5vw, 210px); line-height: 0.85; color: #f4f5f1; margin: 56px 0 48px; white-space: nowrap; }
+        .ns-fot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px 40px;
+            padding-top: 32px; border-top: 1px solid rgba(244, 245, 241, 0.18); }
+        .ns-fot p { margin: 0; font-size: 15px; line-height: 1.6; color: #c3c9c2; max-width: 24em; }
+        .ns-fot h4 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--lab-signal); }
+        .ns-fot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+        .ns-fot ul a { color: #f4f5f1 !important; font-size: 15px; }
+        .ns-fot ul a:hover { text-decoration: underline !important; text-underline-offset: 3px; }
+        .ns-fot-botten { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 48px;
+            font-size: 14px; color: #c3c9c2; }
+        .ns-fot-botten .lab-skapare { color: #f4f5f1 !important; }
+        .ns-fot-botten .lab-skapare:hover { color: var(--lab-signal) !important; }
+
+        /* ── Mellanbredd ─────────────────────────────────────────── */
+        @media (max-width: 1100px) {
+            .ns-c-penna { grid-column: span 12; border-right: 0; }
+            .ns-c-sim { grid-column: span 12; }
+            .ns-sim-mosaik { min-height: 0; aspect-ratio: 2 / 1; flex: 0 0 auto; }
+            .ns-c-verktyg { grid-template-columns: 1fr 1fr; }
+            .ns-c-verktyg .ns-kurva { display: none; }
+            .ns-uppd-spar { grid-auto-columns: calc(100% / 2); }
+            /* Hjälten staplas: texten först, fältet för sig under. Bakom
+               texten blev det för trångt mellan rubriken och laddningarna. */
+            .ns-hero { overflow: visible; display: flex; flex-direction: column; }
+            .ns-hero-inre { order: 1; }
+            .ns-falt { order: 2; }
+            .ns-hero-fot { order: 3; }
+            .ns-hero > .ns-skala { order: 4; }
+            .ns-falt { position: relative; inset: auto; height: 420px; z-index: 0;
+                border-top: 1px solid var(--lab-line); }
+            .ns-hero-inre { min-height: 0; padding-top: 56px; padding-bottom: 32px; }
+            .ns-hero-text { max-width: 760px; }
+            .ns-hero-fot-rad { padding-top: 12px; }
+            .ns-legend { background: transparent; }
+            .ns-senast { padding-left: 0; background: transparent; }
+            .ns-period { grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 20px 32px; }
+            .ns-grund { width: 128px; }
+            .ns-grund .sym { font-size: 50px; }
+        }
+        @media (max-width: 860px) {
+            :root { --ns-pad: 20px; }
+            .ns-falt { height: 380px; }
+            .ns-hero-inre { padding-top: 40px; padding-bottom: 24px; }
+            .ns-lead { font-size: 17px; }
             .ns-sektion { padding-top: 84px; }
-            .ns-kurs { display: flex; }
-            .ns-kurs-konst { min-height: 0; height: 150px; }
-            .ns-tre { grid-template-columns: 1fr; }
-            .ns-film { padding: 36px 22px; }
-            .ns-nyhet-stor { min-height: 420px; }
-            .ns-nyhet-stor-text { padding: 24px; }
-            .ns-nyhet-liten { grid-template-columns: 104px 1fr; gap: 14px; }
-            .ns-nyhet-liten h4 { font-size: 18px; }
-            .ns-uppd-spar { grid-auto-columns: 84%; }
+            .ns-rubrik { grid-template-columns: 1fr; margin-bottom: 30px; }
+            .ns-uppd-nav { justify-self: start; }
+            .ns-period { grid-template-columns: 1fr; padding: 24px 0; }
+            .ns-film { grid-template-columns: 1fr; gap: 28px; }
+            .ns-nyheter { grid-template-columns: 1fr; }
+            .ns-nyhet-stor { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--lab-line-strong); padding-bottom: 28px; }
+            .ns-nyhet-liten { padding-left: 0; grid-template-columns: 92px minmax(0, 1fr); }
+            .ns-fot-grid { grid-template-columns: 1fr 1fr; }
+            .ns-fot-grid > div:first-child { grid-column: span 2; }
+        }
+        @media (max-width: 600px) {
+            .ns-grund { width: calc((100% - 10px) / 2); aspect-ratio: 1.45; padding: 10px 11px; }
+            .ns-cell h3 br { display: none; }
+            .ns-grund .sym { font-size: 40px; }
+            .ns-grund .namn { font-size: 11.5px; padding-right: 0; }
+            .ns-cell { padding: 24px 20px 26px; }
+            .ns-cell-pil { top: 21px; right: 20px; }
+            .ns-c-np-ov { grid-template-columns: 1fr; border-bottom: 0; }
+            .ns-c-np-ov .ns-cell { border-right: 0; border-bottom: 1px solid var(--lab-line-strong); }
+            .ns-c-verktyg { grid-template-columns: 1fr; gap: 20px; }
+            .ns-penna-ark { aspect-ratio: 1 / 1; }
+            .ns-sim-mosaik { aspect-ratio: 3 / 2; }
+            .ns-uppd-spar { grid-auto-columns: 86%; }
+            .ns-uppd { padding: 22px 20px 22px 0; margin-right: 20px; }
             .ns-fot-grid { grid-template-columns: 1fr; }
-            .ns-filmlank { margin-left: 0; }
+            .ns-fot-grid > div:first-child { grid-column: auto; }
+            .ns-senast .txt { white-space: normal; }
+        }
+        @media (max-width: 860px) {
+            .fb-btn { transition: opacity 200ms ease, transform 200ms ease; }
+            html.falt-under-lampan .fb-btn { opacity: 0; transform: scale(0.85); pointer-events: none; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .ns-blad-kropp, .ns-blad-etikett i, .ns-penna-chip i { animation: none !important; }
-            .ns-h1 .ns-streck path { animation: none; stroke-dashoffset: 0; }
-            html.ns-anim .ns-in { opacity: 1; transform: none; transition: none; }
             html { scroll-behavior: auto; }
+            .ns-grund, .ns-knapp svg, .ns-pil-lank svg { transition: none; }
         }
     </style>
 </head>
@@ -581,18 +443,18 @@
         };
         const kortDatum = (iso) => {
             const [y, m, d] = iso.split('-').map(Number);
-            return `${d} ${MONTHS_SV[m - 1].slice(0, 3)}`.toUpperCase();
+            return `${d} ${MONTHS_SV[m - 1].slice(0, 3)}`;
         };
         const antalAvsnitt = (kurs) => KATALOG.filter(a => a.course === kurs).length;
 
-        // Faktaraden i hjälten räknas fram ur datan, så att den aldrig blir
-        // inaktuell. Stora tal avrundas NEDÅT till tiotal med ett plustecken
-        // (318 blir 310+), små tal skrivs exakt. Genomgångar räknas utan
-        // kapitelsammanfattningar och utan de avsnitt som Matematik 1b/2b och
-        // Fysik 1 delar med en annan kurs. Simuleringar är simuleringssidorna;
-        // de inbäddade simuleringarna i genomgångarna räknas inte.
+        // Talen i hjältens ingress räknas fram ur datan, så att de aldrig blir
+        // inaktuella. Stora tal skrivs "över N" med N avrundat NEDÅT till
+        // tiotal (318 blir "över 310"), små tal skrivs exakt. Genomgångar
+        // räknas utan kapitelsammanfattningar och utan de avsnitt som
+        // Matematik 1b/2b och Fysik 1 delar med en annan kurs. Simuleringar är
+        // simuleringssidorna; de inbäddade simuleringarna räknas inte.
         const FAKTA = (() => {
-            const runda = n => n >= 50 ? (Math.floor(n / 10) * 10) + '+' : String(n);
+            const runda = n => n >= 50 ? 'över ' + (Math.floor((n - 1) / 10) * 10) : String(n);
             const alias = Object.assign({}, window.MA1B_ALIAS, window.MA2B_ALIAS, window.MA3B_ALIAS, window.FY1_ALIAS);
             const kod = window.SOK_COURSE_CODE;
             const genomgangar = kod ? KATALOG.filter(a => !alias[kod(a.course) + '-' + a.num] && !/S$/.test(a.num)).length : 0;
@@ -600,12 +462,7 @@
                 .filter(r => r.kind === 'sim' && !/repetition|enhetskoll/.test(r.resultHref))
                 .map(r => r.resultHref.split(/[?#]/)[0])).size;
             const prov = (window.NP_INDEX || []).length;
-            return [
-                { tal: runda(genomgangar), etikett: 'Genomgångar' },
-                { tal: runda(simsidor), etikett: 'Simuleringar' },
-                { tal: runda(prov), etikett: 'Nationella prov' },
-                { tal: runda(NYHETER.length), etikett: 'Fysiknyheter' },
-            ].filter(f => f.tal !== '0');
+            return { genomgangar: genomgangar ? runda(genomgangar) : '', simuleringar: simsidor ? runda(simsidor) : '', prov: prov ? String(prov) : '' };
         })();
 
         const UPDATES = [
@@ -956,255 +813,402 @@
             );
         }
 
-        function Formel({ tex }) {
+        // ── Hjältens fält ─────────────────────────────────────────────
+        // Ett elektriskt fält från tre punktladdningar, ritat som fältlinjer
+        // med bläck. Laddningarna går att dra (mus, finger), och pekaren är en
+        // positiv provladdning: pilen vid den visar kraftens riktning, och
+        // längden växer med fältstyrkan (logaritmiskt, så att den syns
+        // överallt). Fältlinjernas pilspets sitter MITT PÅ linjen, enligt
+        // sajtens regel för fältlinjer; provladdningens pil är en vektor och
+        // har spetsen i änden.
+        //
+        // Stillhet: fältet ritas om BARA när något ändras (en laddning dras,
+        // pekaren rör sig, ytan byter storlek). Ingenting animeras av sig
+        // självt, så pilarna står helt stilla i vila. Pilspetsarna skakade
+        // förut av tre skäl, som alla är åtgärdade här:
+        //  1. en laddning gled runt av sig själv, så att hela fältet ändrades
+        //     i varje bildruta (borttaget);
+        //  2. spetsen hoppade mellan linjens sampelpunkter (5 px isär) och
+        //     riktningen togs från ett enda kort segment. Nu interpoleras
+        //     läget vid exakt halva båglängden, och riktningen är fältets
+        //     egen riktning i den punkten;
+        //  3. linjens längd ändrades i hela steg, eftersom spårningen slutade
+        //     först när ett steg landat inne i den negativa laddningen eller
+        //     utanför ytan. Nu klipps sista steget exakt mot laddningens rand
+        //     och ytans kant, så att längden, och därmed mitten, ändras mjukt.
+        // Linjernas startpunkter ligger på fasta vinklar runt sin laddning.
+        // Med ?faltlogg i adressen sparas pilarnas lägen i window.__faltLogg.
+        //
+        // Prestanda: mittpunktsmetoden i steg om 5 px, 33 linjer, cirka 1-2 ms
+        // per omritning. Inget ritas när fältet inte syns.
+        function Falt() {
             const ref = useRef(null);
             useEffect(() => {
-                if (window.katex && ref.current) katex.render(tex, ref.current, { throwOnError: false, displayMode: false });
-            }, [tex]);
-            return <span ref={ref}>{tex}</span>;
+                const cv = ref.current;
+                if (!cv || !cv.getContext) return;
+                const ctx = cv.getContext('2d');
+                const RITA = '#121614', PLUS = '#c23a15', MINUS = '#1f3fbf';
+                const STEG = 5, MAXSTEG = 640, R = 14;
+                let W = 0, H = 0, dpr = 1, bakgrund = false, textHoger = 0, bg = '#f4f5f1';
+                let raf = 0, synlig = false, smutsig = true, drag = -1, pek = null;
+                // Lägen i andelar av ytan: [x, y, laddning]. Två uppsättningar:
+                // på bred skärm ligger fältet bakom texten och laddningarna
+                // till höger, på smal skärm står fältet för sig under texten.
+                const LAGE_BRED = [[0.70, 0.40, 2], [0.88, 0.70, -2], [0.62, 0.76, 1]];
+                const LAGE_SMAL = [[0.24, 0.36, 2], [0.76, 0.46, -2], [0.42, 0.78, 1]];
+                let Q = null;
+                const P = [{}, {}, {}];
+                const logg = /faltlogg/.test(location.search) ? (window.__faltLogg = []) : null;
+                const uppdatera = () => {
+                    for (let i = 0; i < 3; i++) {
+                        P[i].x = Q[i].rx * W; P[i].y = Q[i].ry * H; P[i].q = Q[i].q;
+                    }
+                };
+                const matt = () => {
+                    const r = cv.getBoundingClientRect();
+                    W = r.width; H = r.height;
+                    dpr = Math.min(2, window.devicePixelRatio || 1);
+                    const bw = Math.max(1, Math.round(W * dpr)), bh = Math.max(1, Math.round(H * dpr));
+                    // Att sätta canvasens storlek tömmer den, så det görs bara när
+                    // storleken faktiskt ändrats (och då ritas fältet om direkt).
+                    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+                    const nyttLage = getComputedStyle(cv.parentNode).position === 'absolute';
+                    if (!Q || nyttLage !== bakgrund) {
+                        Q = (nyttLage ? LAGE_BRED : LAGE_SMAL).map(([rx, ry, q]) => ({ rx, ry, q, flyttad: false }));
+                    }
+                    bakgrund = nyttLage;
+                    const text = document.querySelector('.ns-hero-text');
+                    textHoger = (bakgrund && text) ? text.getBoundingClientRect().right - r.left : 0;
+                    bg = getComputedStyle(document.body).backgroundColor || bg;
+                    if (typeof forra !== 'undefined') forra.clear();
+                    smutsig = true;
+                };
+
+                let ex = 0, ey = 0;
+                const falt = (x, y) => {
+                    ex = 0; ey = 0;
+                    for (let i = 0; i < 3; i++) {
+                        const dx = x - P[i].x, dy = y - P[i].y;
+                        const r2 = dx * dx + dy * dy + 1, r3 = r2 * Math.sqrt(r2);
+                        ex += P[i].q * dx / r3; ey += P[i].q * dy / r3;
+                    }
+                };
+                const KANT = 30, RR = R - 2;
+                const utanfor = (p0, d, lo, hi) => d > 0 ? (hi - p0) / d : d < 0 ? (lo - p0) / d : 2;
+                const spara = (x, y) => {
+                    const pts = [x, y];
+                    for (let s = 0; s < MAXSTEG; s++) {
+                        falt(x, y); let m = Math.hypot(ex, ey); if (m < 1e-14) break;
+                        const mx = x + ex / m * STEG * 0.5, my = y + ey / m * STEG * 0.5;
+                        falt(mx, my); m = Math.hypot(ex, ey); if (m < 1e-14) break;
+                        const x0 = x, y0 = y, dx = ex / m * STEG, dy = ey / m * STEG;
+                        x += dx; y += dy;
+                        // Steget når en negativ laddning: klipp exakt mot randen.
+                        let t = 2;
+                        for (let i = 0; i < 3; i++) {
+                            if (P[i].q >= 0) continue;
+                            const cx = x0 - P[i].x, cy = y0 - P[i].y;
+                            const a = dx * dx + dy * dy, b = 2 * (cx * dx + cy * dy), c = cx * cx + cy * cy - RR * RR;
+                            const D = b * b - 4 * a * c;
+                            if (D < 0) continue;
+                            const ti = (-b - Math.sqrt(D)) / (2 * a);
+                            if (ti >= 0 && ti <= 1 && ti < t) t = ti;
+                        }
+                        // Steget lämnar ytan: klipp exakt mot kanten.
+                        const tk = Math.min(utanfor(x0, dx, -KANT, W + KANT), utanfor(y0, dy, -KANT, H + KANT));
+                        if (tk >= 0 && tk <= 1 && tk < t) t = tk;
+                        if (t <= 1) { pts.push(x0 + dx * t, y0 + dy * t); break; }
+                        pts.push(x, y);
+                    }
+                    return pts;
+                };
+                // Pilspets på linjen, aldrig i änden: vid halva båglängden, men
+                // högst TAK px från startladdningen. Taket gör spetsen stabil när
+                // linjens SLUT byter väg (en linje nära gränsen mellan att gå in i
+                // den negativa laddningen och att lämna ytan kan bli flera hundra
+                // pixlar längre av en liten rörelse; med halva längden flög
+                // spetsen då iväg). Början av linjen ändras mjukt.
+                // Medan laddningarna flyttas följer varje spets sin linje: den
+                // läggs i den punkt på den nya linjen som ligger närmast förra
+                // läget (inom ett fönster längs linjen). Annars kunde en linje som
+                // passerar nära sadelpunkten mellan två positiva laddningar flytta
+                // sin spets tiotals pixlar på en bildruta.
+                const forra = new Map();
+                const mittpil = (pts, nyckel) => {
+                    const n = pts.length / 2; if (n < 4) return;
+                    let tot = 0; const L = [0];
+                    for (let i = 1; i < n; i++) { tot += Math.hypot(pts[2 * i] - pts[2 * i - 2], pts[2 * i + 1] - pts[2 * i - 1]); L.push(tot); }
+                    const tak = bakgrund ? 110 : 75;
+                    let mal = Math.min(tot / 2, tak);
+                    const f0 = forra.get(nyckel);
+                    if (f0) {
+                        const lo = Math.min(25, tot / 2), hi = Math.max(lo, Math.min(tot - 25, tak * 1.4));
+                        let basta = Infinity;
+                        for (let j = 1; j < n; j++) {
+                            if (L[j] < lo || L[j - 1] > hi) continue;
+                            const ax = pts[2 * j - 2], ay = pts[2 * j - 1], bx = pts[2 * j] - ax, by = pts[2 * j + 1] - ay;
+                            const ll = bx * bx + by * by || 1;
+                            const u = Math.max(0, Math.min(1, ((f0[0] - ax) * bx + (f0[1] - ay) * by) / ll));
+                            const dd = (ax + bx * u - f0[0]) ** 2 + (ay + by * u - f0[1]) ** 2;
+                            if (dd < basta) { basta = dd; mal = Math.max(lo, Math.min(hi, L[j - 1] + (L[j] - L[j - 1]) * u)); }
+                        }
+                    }
+                    let i = 1; while (i < n - 1 && L[i] < mal) i++;
+                    // Exakt läge, interpolerat inom segmentet.
+                    const f = Math.max(0, Math.min(1, (mal - L[i - 1]) / ((L[i] - L[i - 1]) || 1)));
+                    const x = pts[2 * i - 2] + (pts[2 * i] - pts[2 * i - 2]) * f;
+                    const y = pts[2 * i - 1] + (pts[2 * i + 1] - pts[2 * i - 1]) * f;
+                    forra.set(nyckel, [x, y]);
+                    if (logg) logg[logg.length - 1].push([x, y]);
+                    if (x < 4 || y < 4 || x > W - 4 || y > H - 4) return;
+                    // Riktningen är fältets riktning i punkten, inte ett kort segment.
+                    falt(x, y); const d = Math.hypot(ex, ey) || 1;
+                    const ux = ex / d, uy = ey / d, s = 5.5;
+                    ctx.beginPath();
+                    ctx.moveTo(x + ux * s, y + uy * s);
+                    ctx.lineTo(x - ux * s - uy * s * 0.8, y - uy * s + ux * s * 0.8);
+                    ctx.lineTo(x - ux * s + uy * s * 0.8, y - uy * s - ux * s * 0.8);
+                    ctx.closePath(); ctx.fill();
+                };
+                const rita = () => {
+                    uppdatera();
+                    if (logg) logg.push([]);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    ctx.clearRect(0, 0, W, H);
+                    ctx.lineWidth = 1.15; ctx.lineJoin = 'round';
+                    ctx.strokeStyle = 'rgba(18, 22, 20, 0.62)'; ctx.fillStyle = 'rgba(18, 22, 20, 0.78)';
+                    for (let i = 0; i < 3; i++) {
+                        if (P[i].q <= 0) continue;
+                        const antal = 11 * P[i].q;
+                        for (let k = 0; k < antal; k++) {
+                            const v = (k + 0.5) / antal * Math.PI * 2;
+                            const pts = spara(P[i].x + Math.cos(v) * (R + 1), P[i].y + Math.sin(v) * (R + 1));
+                            ctx.beginPath(); ctx.moveTo(pts[0], pts[1]);
+                            for (let j = 2; j < pts.length; j += 2) ctx.lineTo(pts[j], pts[j + 1]);
+                            ctx.stroke();
+                            mittpil(pts, i * 100 + k);
+                        }
+                    }
+                    // Bakom texten tonas linjerna ut, så att rubriken läses lätt.
+                    if (bakgrund && textHoger > 0) {
+                        const g = ctx.createLinearGradient(0, 0, textHoger + 140, 0);
+                        g.addColorStop(0, bg); g.addColorStop(textHoger / (textHoger + 140) * 0.82, bg);
+                        g.addColorStop(1, 'rgba(244, 245, 241, 0)');
+                        ctx.globalAlpha = 0.9; ctx.fillStyle = g; ctx.fillRect(0, 0, textHoger + 140, H); ctx.globalAlpha = 1;
+                    }
+                    // Laddningarna.
+                    for (let i = 0; i < 3; i++) {
+                        const p = P[i];
+                        const r = p.q === 1 ? R - 3 : R;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.q > 0 ? PLUS : MINUS; ctx.fill();
+                        // Tecknet ritas som ifyllda streck i ljust papper på den mörka cirkeln.
+                        ctx.fillStyle = '#f4f5f1';
+                        const s = r * 0.48;
+                        ctx.fillRect(p.x - s, p.y - 1, 2 * s, 2);
+                        if (p.q > 0) ctx.fillRect(p.x - 1, p.y - s, 2, 2 * s);
+                        if (drag === i) {
+                            ctx.beginPath(); ctx.arc(p.x, p.y, r + 6, 0, Math.PI * 2);
+                            ctx.strokeStyle = 'rgba(18, 22, 20, 0.5)'; ctx.lineWidth = 1; ctx.stroke();
+                        }
+                    }
+                    // Provladdningen vid pekaren och kraften på den.
+                    if (pek && drag < 0 && traff(pek.x, pek.y) < 0) {
+                        falt(pek.x, pek.y);
+                        const m = Math.hypot(ex, ey);
+                        if (m > 1e-12) {
+                            const ux = ex / m, uy = ey / m;
+                            const L = Math.max(22, Math.min(74, 22 + 13 * Math.log(m / 4e-6)));
+                            const hx = pek.x + ux * L, hy = pek.y + uy * L, h = 10;
+                            ctx.strokeStyle = RITA; ctx.fillStyle = RITA; ctx.lineWidth = 2.2; ctx.lineCap = 'butt';
+                            ctx.beginPath(); ctx.moveTo(pek.x, pek.y); ctx.lineTo(hx - ux * h, hy - uy * h); ctx.stroke();
+                            ctx.beginPath(); ctx.moveTo(hx, hy);
+                            ctx.lineTo(hx - ux * h - uy * 5, hy - uy * h + ux * 5);
+                            ctx.lineTo(hx - ux * h + uy * 5, hy - uy * h - ux * 5);
+                            ctx.closePath(); ctx.fill();
+                        }
+                        ctx.beginPath(); ctx.arc(pek.x, pek.y, 4.5, 0, Math.PI * 2);
+                        ctx.fillStyle = '#ffffff'; ctx.fill();
+                        ctx.strokeStyle = RITA; ctx.lineWidth = 1.6; ctx.stroke();
+                    }
+                    smutsig = false;
+                };
+                const traff = (x, y) => {
+                    for (let i = 0; i < 3; i++) if ((x - P[i].x) ** 2 + (y - P[i].y) ** 2 < 24 * 24) return i;
+                    return -1;
+                };
+                // Ritas bara när något ändrats; därefter står loopen still tills
+                // nästa händelse begär en ny bildruta.
+                const loop = () => {
+                    raf = 0;
+                    if (!synlig || document.hidden || !smutsig) return;
+                    rita();
+                };
+                const kor = () => { if (!raf && synlig && !document.hidden) raf = requestAnimationFrame(loop); };
+                const punkt = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+                const ned = (e) => {
+                    const p = punkt(e); uppdatera();
+                    const i = traff(p.x, p.y);
+                    if (i < 0) return;
+                    drag = i; Q[i].flyttad = true;
+                    cv.classList.add('drar');
+                    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+                    smutsig = true; kor();
+                };
+                const flytta = (e) => {
+                    const p = punkt(e);
+                    if (drag >= 0) {
+                        Q[drag].rx = Math.max(16, Math.min(W - 16, p.x)) / W;
+                        Q[drag].ry = Math.max(16, Math.min(H - 16, p.y)) / H;
+                        pek = null;
+                    } else {
+                        pek = e.pointerType === 'mouse' ? p : null;
+                        cv.classList.toggle('over-laddning', traff(p.x, p.y) >= 0);
+                    }
+                    smutsig = true; kor();
+                };
+                const upp = () => { if (drag >= 0) { drag = -1; cv.classList.remove('drar'); smutsig = true; kor(); } };
+                const ut = () => { pek = null; smutsig = true; kor(); };
+                // På pekskärm: ett finger på en laddning drar laddningen i
+                // stället för att rulla sidan. Annars rullar sidan som vanligt.
+                const pekStart = (e) => {
+                    const t = e.touches[0]; if (!t) return;
+                    const r = cv.getBoundingClientRect(); uppdatera();
+                    if (traff(t.clientX - r.left, t.clientY - r.top) >= 0) e.preventDefault();
+                };
+                cv.addEventListener('pointerdown', ned);
+                cv.addEventListener('pointermove', flytta);
+                cv.addEventListener('pointerup', upp);
+                cv.addEventListener('pointercancel', upp);
+                cv.addEventListener('pointerleave', ut);
+                cv.addEventListener('touchstart', pekStart, { passive: false });
+
+                const ro = new ResizeObserver(() => { matt(); if (synlig) rita(); });
+                ro.observe(cv);
+                const io = new IntersectionObserver(([p]) => { synlig = p.isIntersecting; if (synlig) { smutsig = true; kor(); } });
+                io.observe(cv);
+                // Feedback-lampan i nedre högra hörnet tonas bort medan fältet
+                // ligger under den (bara på smal skärm, se CSS:en).
+                const lampa = new IntersectionObserver(([p]) =>
+                    document.documentElement.classList.toggle('falt-under-lampan', p.isIntersecting),
+                    { rootMargin: '-82% 0px 0px 0px' });
+                lampa.observe(cv);
+                const syns = () => { if (!document.hidden) { smutsig = true; kor(); } };
+                document.addEventListener('visibilitychange', syns);
+                matt(); synlig = true; rita();
+                return () => {
+                    cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); lampa.disconnect();
+                    document.removeEventListener('visibilitychange', syns);
+                    cv.removeEventListener('touchstart', pekStart);
+                };
+            }, []);
+            return (
+                <div className="ns-falt">
+                    <canvas ref={ref} role="img"
+                        aria-label="Elektriskt fält från två positiva och en negativ laddning, ritat med fältlinjer. Laddningarna går att flytta." />
+                </div>
+            );
         }
 
-        // Bladen i kollaget följer muspekaren en aning, olika mycket
-        // beroende på hur "nära" de ligger.
-        function useParallax(ref) {
-            useEffect(() => {
-                const el = ref.current;
-                if (!el) return;
-                const lugn = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const fin = window.matchMedia('(pointer: fine)').matches;
-                if (lugn || !fin) return;
-                let raf = 0;
-                const flytta = (e) => {
-                    const r = el.getBoundingClientRect();
-                    const nx = (e.clientX - (r.left + r.width / 2)) / r.width;
-                    const ny = (e.clientY - (r.top + r.height / 2)) / r.height;
-                    cancelAnimationFrame(raf);
-                    raf = requestAnimationFrame(() => {
-                        el.querySelectorAll('[data-djup]').forEach(b => {
-                            const d = +b.dataset.djup;
-                            b.style.setProperty('--px', (-nx * d * 18).toFixed(1) + 'px');
-                            b.style.setProperty('--py', (-ny * d * 14).toFixed(1) + 'px');
-                        });
-                    });
-                };
-                const nolla = () => el.querySelectorAll('[data-djup]').forEach(b => {
-                    b.style.setProperty('--px', '0px'); b.style.setProperty('--py', '0px');
-                });
-                const scen = el.closest('.ns-stage') || el;
-                scen.addEventListener('pointermove', flytta);
-                scen.addEventListener('pointerleave', nolla);
-                return () => { scen.removeEventListener('pointermove', flytta); scen.removeEventListener('pointerleave', nolla); cancelAnimationFrame(raf); };
-            }, []);
-        }
+        const forsta = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 
         function Hero() {
-            const kollage = useRef(null);
-            useParallax(kollage);
             const nytt = UPDATES[0];
+            const lead = (FAKTA.genomgangar && FAKTA.simuleringar && FAKTA.prov)
+                ? `${forsta(FAKTA.genomgangar)} genomgångar, ${FAKTA.simuleringar} simuleringar och ${FAKTA.prov} nationella prov med lösningar för gymnasiets fysik och matematik.`
+                : 'Genomgångar, simuleringar, övningar och nationella prov med lösningar för gymnasiets fysik och matematik.';
             return (
                 <section className="ns-hero">
-                    <div className="ns-wrap">
-                        <div className="ns-stage">
-                            <div className="ns-hero-text">
-                                {nytt && (
-                                    <a className="ns-nytt" href={nytt.href}>
-                                        <span className="ns-nytt-tag">Nytt</span>
-                                        <span className="ns-nytt-text">{nytt.title}</span>
-                                        <Pil s={14} />
-                                    </a>
-                                )}
-                                <h1 className="ns-h1">
-                                    Förstå genom<br />att <em>utforska
-                                        <svg className="ns-streck" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true">
-                                            <path d="M4 20 C 60 8, 120 6, 180 12 S 270 22, 296 9" />
-                                        </svg>
-                                    </em>.
-                                </h1>
-                                <p className="ns-lead">
-                                    Genomgångar, simuleringar, övningar och nationella prov med lösningar
-                                    för gymnasiets <strong>fysik</strong> och <strong>matematik</strong>.
-                                    Fritt för alla, utan inloggning.
-                                </p>
-                                <div className="ns-cta">
-                                    <a className="ns-knapp ns-knapp-primar" href="#kurser">Välj din kurs <Pil /></a>
-                                    <a className="ns-knapp ns-knapp-sekundar" href="simuleringar.html">Simuleringarna</a>
-                                    <a className="ns-filmlank" href="#film">
-                                        <span className="ring"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></span>
-                                        Fysiklabbet på en minut
-                                    </a>
-                                </div>
-                                <div className="ns-stats">
-                                    {FAKTA.map(f => (
-                                        <div className="ns-stat" key={f.etikett}><b>{f.tal}</b><span>{f.etikett}</span></div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="ns-kollage" ref={kollage} aria-hidden="true">
-                                <figure className="ns-blad ns-a" data-djup="0.6">
-                                    <div className="ns-blad-kropp"><img src={BILD + 'satellit.webp'} alt="" /></div>
-                                    <span className="ns-blad-etikett" style={{ left: 'auto', right: 14, bottom: 'auto', top: 14 }}><i />Satellit i omloppsbana</span>
-                                </figure>
-                                <figure className="ns-blad ns-c" data-djup="1.1">
-                                    <div className="ns-blad-kropp"><img src={BILD + 'dubbelspalt.webp'} alt="" /></div>
-                                    <span className="ns-blad-etikett mork"><i />Dubbelspalten i 3D</span>
-                                </figure>
-                                <figure className="ns-blad ns-b" data-djup="1.5">
-                                    <span className="ns-tejp" style={{ top: -10, left: '34%', transform: 'rotate(-6deg)' }} />
-                                    <div className="ns-blad-kropp"><img src={BILD + 'penna-utdrag.webp'} alt="" /></div>
-                                    <span className="ns-blad-etikett"><i />Pennlösning, steg för steg</span>
-                                </figure>
-                                <div className="ns-blad ns-formel" data-djup="2">
-                                    <span className="ns-mono">Banhastighet</span>
-                                    <Formel tex={'v = \\sqrt{\\dfrac{G \\cdot M}{r}}'} />
-                                </div>
+                    <Falt />
+                    <div className="ns-wrap ns-hero-inre">
+                        <div className="ns-hero-text">
+                            <h1 className="ns-h1">Fysik och matematik som går att ta på.</h1>
+                            <p className="ns-lead">{lead} Fritt för alla, utan inloggning.</p>
+                            <div className="ns-cta">
+                                <a className="ns-knapp ns-knapp-primar" href="#kurser">Välj kurs <Pil /></a>
+                                <a className="ns-knapp ns-knapp-sekundar" href="simuleringar.html">Alla simuleringar</a>
+                                <a className="ns-filmlank" href="#film">
+                                    <span className="ring"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.8v8.4l7-4.2z" fill="currentColor"/></svg></span>
+                                    Fysiklabbet på en minut
+                                </a>
                             </div>
                         </div>
                     </div>
+                    <div className="ns-wrap ns-hero-fot">
+                        <div className="ns-hero-fot-rad">
+                            <p className="ns-legend">
+                                <i className="plus" aria-hidden="true">+</i><i className="minus" aria-hidden="true">−</i>
+                                Dra i laddningarna. Pilen vid pekaren visar kraften på en positiv laddning.
+                            </p>
+                            {nytt && (
+                                <a className="ns-senast" href={nytt.href}>
+                                    <span className="ns-tal">{kortDatum(nytt.date)}</span>
+                                    <span className="txt"><b>Senast:</b> {nytt.title}</span>
+                                    <Pil s={14} />
+                                </a>
+                            )}
+                        </div>
+                    </div>
+                    <div className="ns-skala" aria-hidden="true" />
                 </section>
             );
         }
 
-        // Kursernas omslag: små ritningar i sajtens egen stil.
-        // Banan är en lutad ellips kring planeten. Hastighetspilen följer
-        // tangenten och börjar vid kroppens kant; kraftpilen pekar mot
-        // planetens mitt och börjar i kroppens tyngdpunkt.
-        const KonstFysik = () => {
-            const cx = 290, cy = 96, rx = 120, ry = 43, fi = -18 * Math.PI / 180, t = 3.55;
-            const rot = (x, y) => [x * Math.cos(fi) - y * Math.sin(fi), x * Math.sin(fi) + y * Math.cos(fi)];
-            const [px0, py0] = rot(rx * Math.cos(t), ry * Math.sin(t));
-            const P = [cx + px0, cy + py0];
-            const [tx0, ty0] = rot(rx * Math.sin(t), -ry * Math.cos(t));
-            const tl = Math.hypot(tx0, ty0), T = [tx0 / tl, ty0 / tl];
-            const gl = Math.hypot(cx - P[0], cy - P[1]), G = [(cx - P[0]) / gl, (cy - P[1]) / gl];
-            const kr = 8, huvud = 13;
-            const pil = (start, dir, langd, farg) => {
-                const spets = [start[0] + dir[0] * langd, start[1] + dir[1] * langd];
-                const bas = [spets[0] - dir[0] * huvud, spets[1] - dir[1] * huvud];
-                const n = [-dir[1], dir[0]];
-                return (
-                    <g>
-                        <line x1={start[0]} y1={start[1]} x2={bas[0]} y2={bas[1]} stroke={farg} strokeWidth="3" strokeLinecap="butt" />
-                        <polygon points={`${spets[0]},${spets[1]} ${bas[0] + n[0] * 6},${bas[1] + n[1] * 6} ${bas[0] - n[0] * 6},${bas[1] - n[1] * 6}`} fill={farg} />
-                    </g>
-                );
-            };
-            return (
-                <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <g stroke="rgba(200,50,74,.26)" strokeWidth="1.2" fill="none">
-                        {[60, 90, 150, 180].map((r, i) => <ellipse key={i} cx={cx} cy={cy} rx={r} ry={r * 0.36} transform={`rotate(-18 ${cx} ${cy})`} />)}
-                    </g>
-                    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(-18 ${cx} ${cy})`} fill="none" stroke="#0f1620" strokeWidth="2" strokeDasharray="5 5" />
-                    <circle cx={cx} cy={cy} r="30" fill="#c8324a" />
-                    <circle cx={cx - 9} cy={cy - 10} r="9" fill="rgba(255,255,255,.35)" />
-                    {pil(P, G, 58, '#c8324a')}
-                    <circle cx={P[0]} cy={P[1]} r={kr} fill="#0f1620" />
-                    {pil([P[0] + T[0] * kr, P[1] + T[1] * kr], T, 54, '#2563c9')}
-                </svg>
-            );
-        };
-        const KonstMatte = () => {
-            const pts = [];
-            for (let x = -4; x <= 4.001; x += 0.05) pts.push([200 + x * 38, 150 - (x * x) * 7.5]);
-            const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
-            return (
-                <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <g stroke="rgba(28,61,107,.13)" strokeWidth="1">
-                        {Array.from({ length: 21 }, (_, i) => <line key={'v' + i} x1={i * 20} y1="0" x2={i * 20} y2="190" />)}
-                        {Array.from({ length: 10 }, (_, i) => <line key={'h' + i} x1="0" y1={10 + i * 20} x2="400" y2={10 + i * 20} />)}
-                    </g>
-                    <line x1="20" y1="150" x2="388" y2="150" stroke="#1c3d6b" strokeWidth="1.6" />
-                    <polygon points="388,145 398,150 388,155" fill="#1c3d6b" />
-                    <line x1="200" y1="186" x2="200" y2="14" stroke="#1c3d6b" strokeWidth="1.6" />
-                    <polygon points="195,14 200,4 205,14" fill="#1c3d6b" />
-                    <path d={d} fill="none" stroke="#2563c9" strokeWidth="3" />
-                    <circle cx="200" cy="150" r="5" fill="#c8324a" />
-                </svg>
-            );
-        };
-        const KonstFortsattning = () => {
-            const f = x => 120 - 46 * Math.sin((x - 40) / 52) - (x - 40) * 0.05;
-            const top = [];
-            for (let x = 30; x <= 380; x += 3) top.push([x, f(x)]);
-            const d = 'M' + top.map(p => p[0] + ' ' + p[1].toFixed(1)).join(' L');
-            const ytaPts = top.filter(p => p[0] >= 120 && p[0] <= 300);
-            const yta = 'M120 160 L' + ytaPts.map(p => p[0] + ' ' + p[1].toFixed(1)).join(' L') + ' L300 160 Z';
-            return (
-                <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                    <g stroke="rgba(243,238,228,.06)" strokeWidth="1">
-                        {Array.from({ length: 21 }, (_, i) => <line key={'v' + i} x1={i * 20} y1="0" x2={i * 20} y2="190" />)}
-                        {Array.from({ length: 10 }, (_, i) => <line key={'h' + i} x1="0" y1={10 + i * 20} x2="400" y2={10 + i * 20} />)}
-                    </g>
-                    <path d={yta} fill="rgba(239,107,128,.28)" />
-                    <line x1="20" y1="160" x2="388" y2="160" stroke="rgba(243,238,228,.55)" strokeWidth="1.4" />
-                    <polygon points="388,155.5 397,160 388,164.5" fill="rgba(243,238,228,.55)" />
-                    <path d={d} fill="none" stroke="#ef6b80" strokeWidth="3" />
-                    <text x="196" y="138" textAnchor="middle" fill="#f3eee4" fontFamily="KaTeX_Main, serif" fontSize="30">∫</text>
-                </svg>
-            );
-        };
-
-        function Niva({ href, namn, kurs }) {
-            const n = antalAvsnitt(kurs);
-            return (
-                <a className="ns-niva" href={href}>
-                    <span><b>{namn}</b>{n > 0 && <small>{n} avsnitt</small>}</span>
-                    <Pil />
-                </a>
-            );
-        }
+        // Matematiken ordnas efter spår: b-spåret och c-spåret, var och en
+        // från nivå 1 till fortsättningskurserna. Fortsättningsrutorna är gula
+        // (konceptets färg för Matematik fortsättning), så att 1b och
+        // fortsättning 1b går att skilja åt i samma rad.
+        const AMNEN = [
+            { id: 'fy', namn: 'Fysik', text: 'Rörelse och krafter, energi, ellära, vågor, astronomi och modern fysik.',
+              tidigare: 'Fysik 1 och Fysik 2.',
+              nivaer: [['fy1', '1', 'Fysik nivå 1', 'Nivå 1'], ['fy2', '2', 'Fysik nivå 2', 'Nivå 2']] },
+            { id: 'mb', namn: 'Matematik, b-spåret', text: 'För ekonomi-, samhälls-, humanistiska och estetiska programmet. Från algebra, funktioner och statistik till derivator, linjär optimering och geometrisk summa.',
+              tidigare: 'Matematik 1b, 2b och 3b.',
+              nivaer: [['ma1b', '1b', 'Matematik nivå 1b', 'Nivå 1b'], ['ma2b', '2b', 'Matematik nivå 2b', 'Nivå 2b'],
+                       ['ma3b', '1b', 'Matematik fortsättning nivå 1b', 'Fortsättning 1b', 'mf']] },
+            { id: 'mc', namn: 'Matematik, c-spåret', text: 'För natur- och teknikprogrammet. Från algebra, funktioner och statistik till derivator, integraler, trigonometri och komplexa tal.',
+              tidigare: 'Matematik 1c, 2c, 3c och 4.',
+              nivaer: [['ma1c', '1c', 'Matematik nivå 1c', 'Nivå 1c'], ['ma2c', '2c', 'Matematik nivå 2c', 'Nivå 2c'],
+                       ['ma3c', '1c', 'Matematik fortsättning nivå 1c', 'Fortsättning 1c', 'mf'],
+                       ['ma4', '2', 'Matematik fortsättning nivå 2', 'Fortsättning 2', 'mf']] },
+        ];
 
         function Kurser() {
             return (
                 <section id="kurser" className="ns-sektion ns-in">
                     <div className="ns-wrap">
-                        <div className="ns-rubrikrad">
-                            <div>
-                                <span className="ns-mono">Kurser</span>
-                                <h2 className="ns-h2">Börja där <em>du</em> är.</h2>
-                            </div>
-                            <p className="ns-ingress">Varje avsnitt har en genomgång, övningar i tre nivåer och en snabbkoll. Många har en simulering att prova själv.</p>
+                        <div className="ns-rubrik">
+                            <h2 className="ns-h2">Välj ämne och nivå</h2>
+                            <p className="ns-ingress">Varje avsnitt har en genomgång, övningar i tre nivåer och en snabbkoll. Många har dessutom en simulering att prova själv. Matematiken är ordnad i två spår, och talet i rutans hörn är antalet avsnitt.</p>
                         </div>
-                        <div className="ns-kurser">
-                            <article className="ns-kurs" data-amne="fy">
-                                <div className="ns-kurs-konst"><KonstFysik /></div>
-                                <div className="ns-kurs-kropp">
-                                    <span className="ns-mono">Ämne</span>
-                                    <h3>Fysik</h3>
-                                    <p>Rörelse och krafter, energi, ellära, vågor, astronomi och modern fysik.</p>
-                                    <div className="ns-nivaer">
-                                        <Niva href="katalog.html?id=fy1" namn="Nivå 1" kurs="Fysik nivå 1" />
-                                        <Niva href="katalog.html?id=fy2" namn="Nivå 2" kurs="Fysik nivå 2" />
+                        <div className="ns-tabell">
+                            {AMNEN.map(a => (
+                                <div className="ns-period" data-amne={a.id} key={a.id}>
+                                    <div>
+                                        <h3>{a.namn}</h3>
+                                        <p>{a.text}</p>
+                                        <p className="ns-tips"><b>Tidigare namn</b>{a.tidigare}</p>
                                     </div>
+                                    <ol className="ns-rutor">
+                                        {a.nivaer.map(([id, sym, kurs, namn, typ]) => {
+                                            const n = antalAvsnitt(kurs);
+                                            return (
+                                                <li key={id}>
+                                                    <a className={'ns-grund' + (typ === 'mf' ? ' mf' : '')} href={`katalog.html?id=${id}`} aria-label={`${kurs}, ${n} avsnitt`}>
+                                                        <span className="topp">
+                                                            <span className="namn">{kurs.slice(0, kurs.length - sym.length).trim()}</span>
+                                                            <span className="sym">{sym}</span>
+                                                        </span>
+                                                        <span className="nr">{n > 0 ? `${n} avsnitt` : ' '}</span>
+                                                        <span className="pil"><Pil s={14} /></span>
+                                                    </a>
+                                                </li>
+                                            );
+                                        })}
+                                    </ol>
                                 </div>
-                            </article>
-                            <article className="ns-kurs" data-amne="ma">
-                                <div className="ns-kurs-konst"><KonstMatte /></div>
-                                <div className="ns-kurs-kropp">
-                                    <span className="ns-mono">Ämne</span>
-                                    <h3>Matematik</h3>
-                                    <p>Tal och algebra, ekvationer, funktioner, geometri, statistik och sannolikhet.</p>
-                                    <div className="ns-nivaer tva">
-                                        <Niva href="katalog.html?id=ma1b" namn="Nivå 1b" kurs="Matematik nivå 1b" />
-                                        <Niva href="katalog.html?id=ma1c" namn="Nivå 1c" kurs="Matematik nivå 1c" />
-                                        <Niva href="katalog.html?id=ma2b" namn="Nivå 2b" kurs="Matematik nivå 2b" />
-                                        <Niva href="katalog.html?id=ma2c" namn="Nivå 2c" kurs="Matematik nivå 2c" />
-                                    </div>
-                                </div>
-                            </article>
-                            <article className="ns-kurs" data-amne="mf">
-                                <div className="ns-kurs-konst"><KonstFortsattning /></div>
-                                <div className="ns-kurs-kropp">
-                                    <span className="ns-mono">Ämne</span>
-                                    <h3>Matematik – fortsättning</h3>
-                                    <p>Derivator och integraler, trigonometri och komplexa tal.</p>
-                                    <div className="ns-nivaer">
-                                        <Niva href="katalog.html?id=ma3b" namn="Nivå 1b" kurs="Matematik fortsättning nivå 1b" />
-                                        <Niva href="katalog.html?id=ma3c" namn="Nivå 1c" kurs="Matematik fortsättning nivå 1c" />
-                                        <Niva href="katalog.html?id=ma4" namn="Nivå 2" kurs="Matematik fortsättning nivå 2" />
-                                    </div>
-                                </div>
-                            </article>
+                            ))}
                         </div>
                     </div>
                 </section>
@@ -1222,14 +1226,13 @@
             const yta = `M${mitt[0][0].toFixed(1)} ${H - 6} L` + mitt.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + ` L${mitt[mitt.length - 1][0].toFixed(1)} ${H - 6} Z`;
             return (
                 <svg viewBox={`0 0 ${W} ${H + 4}`} aria-hidden="true">
-                    <path d={yta} fill="rgba(200,50,74,.18)" />
-                    <line x1="4" y1={H - 6} x2={W - 4} y2={H - 6} stroke="rgba(15,22,32,.35)" strokeWidth="1" />
-                    <path d={d} fill="none" stroke="#c8324a" strokeWidth="2.2" />
-                    <text x={W / 2} y={H - 16} textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="12" fontWeight="600" fill="#ae243a">68&nbsp;%</text>
+                    <path d={yta} fill="rgba(220,234,62,.75)" />
+                    <line x1="4" y1={H - 6} x2={W - 4} y2={H - 6} stroke="#121614" strokeWidth="1" />
+                    <path d={d} fill="none" stroke="#121614" strokeWidth="2" />
+                    <text x={W / 2} y={H - 16} textAnchor="middle" fontFamily="Schibsted Grotesk, sans-serif" fontSize="12" fontWeight="700" fill="#121614">68&nbsp;%</text>
                 </svg>
             );
         }
-
         // Rutan Pennlösningar kör den riktiga pennmotorn (handskrift.js) på
         // Exempel 2 i fy2-1.6, rymdteleskopet Hubble: pennan ritar först
         // figuren och räknar sedan fram banhöjden. Motorn är stor (2 MB), så
@@ -1255,7 +1258,16 @@
             useEffect(() => {
                 const el = ark.current;
                 if (!el || !('IntersectionObserver' in window)) return;
-                if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                // Reducerad rörelse: den färdiga lösningen, utan penna.
+                if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    let av = false;
+                    laddaHandskrift().then(() => {
+                        if (av) return;
+                        window.HANDSKRIFT.mount(yta.current, { typ: 'hubble' }, { instant: true, stegvis: false });
+                        setIgang(true);
+                    }).catch(() => {});
+                    return () => { av = true; };
+                }
                 let ctl = null, raf = 0, synlig = false, y = 0, mal = null, senast = 0,
                     klarSedan = 0, borjarOm = false, avbruten = false;
                 // Arket följer pennan med en DÖDZON, som pennmotorns egen
@@ -1321,28 +1333,26 @@
             );
         }
 
-        function Bento() {
+        function Labbet() {
             return (
                 <section className="ns-sektion ns-in">
                     <div className="ns-wrap">
-                        <div className="ns-rubrikrad">
-                            <div>
-                                <span className="ns-mono">Allt på ett ställe</span>
-                                <h2 className="ns-h2">Se det. Testa det.<br /><em>Förstå</em> det.</h2>
-                            </div>
+                        <div className="ns-rubrik">
+                            <h2 className="ns-h2">Det här finns i labbet</h2>
+                            <p className="ns-ingress">Lösningar som skrivs fram för hand, försök som går att göra om, gamla prov med bedömning och verktyg för lektionen.</p>
                         </div>
-                        <div className="ns-bento">
-                            <a className="ns-ruta ns-r-penna" href="katalog.html?id=fy2-1.6&block=rymdteleskopet-hubble">
-                                <span className="ns-ruta-pil"><Pil /></span>
-                                <span className="ns-mono">Pennlösningar</span>
-                                <h3>Lösningen skrivs fram,<br />ett led i taget.</h3>
+                        <div className="ns-blad">
+                            <a className="ns-cell ns-c-penna" href="katalog.html?id=fy2-1.6&block=rymdteleskopet-hubble">
+                                <span className="ns-cell-pil"><Pil /></span>
+                                <span className="ns-tag"><b>01</b>Pennlösningar</span>
+                                <h3>Lösningen skrivs fram,{' '}<br />ett led i taget.</h3>
                                 <p>Varje exempel i genomgångarna löses för hand på rutat papper. Pennan ritar figuren, ställer upp formeln, sätter in värdena och räknar fram svaret, ett steg i taget.</p>
                                 <PennaLive />
                             </a>
-                            <a className="ns-ruta ns-r-sim" href="simuleringar.html">
-                                <span className="ns-ruta-pil"><Pil /></span>
-                                <span className="ns-mono">Simuleringar</span>
-                                <h3>Ändra, testa och se<br />vad som händer.</h3>
+                            <a className="ns-cell ns-c-sim" href="simuleringar.html">
+                                <span className="ns-cell-pil"><Pil /></span>
+                                <span className="ns-tag bla"><b>02</b>Simuleringar</span>
+                                <h3>Ändra, testa och se{' '}<br />vad som händer.</h3>
                                 <p>Laborationer som går att göra om hur många gånger som helst. Gissa först, och se sedan om du hade rätt.</p>
                                 <div className="ns-sim-mosaik" aria-hidden="true">
                                     <img src={BILD + 'brytning.webp'} alt="" />
@@ -1350,19 +1360,24 @@
                                     <img src={BILD + 'magnetror.webp'} alt="" />
                                 </div>
                             </a>
-                            <div className="ns-tre">
-                                <a className="ns-ruta" href="np.html">
-                                    <span className="ns-mono">Nationella prov</span>
+                            <div className="ns-c-np-ov">
+                                <a className="ns-cell" href="np.html">
+                                    <span className="ns-cell-pil"><Pil /></span>
+                                    <span className="ns-tag"><b>03</b>Nationella prov</span>
                                     <h3>Gamla prov, lösta.</h3>
-                                    <p>Varje uppgift med steg för steg-lösning och bedömning.</p>
-                                    <div className="ns-mini ns-provhog" aria-hidden="true">
-                                        <span>MA 2C · VÅREN 2022</span>
-                                        <span>FYSIK 1 · VÅREN 2017</span>
-                                        <span>MA 4 · VÅREN 2018</span>
-                                    </div>
+                                    <p>Varje uppgift med lösning steg för steg och bedömning.</p>
+                                    <table className="ns-provtabell" aria-hidden="true">
+                                        <thead><tr><th>Kurs</th><th>Prov</th><th>Uppgifter</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Fysik nivå 1</td><td>Våren 2017</td><td>21</td></tr>
+                                            <tr><td>Fysik nivå 2</td><td>Våren 2016</td><td>19</td></tr>
+                                            <tr><td>Matematik nivå 2c</td><td>Våren 2022</td><td>28</td></tr>
+                                        </tbody>
+                                    </table>
                                 </a>
-                                <a className="ns-ruta" href="katalog.html?id=fy2-1.6:ovningar">
-                                    <span className="ns-mono">Övningar</span>
+                                <a className="ns-cell" href="katalog.html?id=fy2-1.6:ovningar">
+                                    <span className="ns-cell-pil"><Pil /></span>
+                                    <span className="ns-tag bla"><b>04</b>Övningar</span>
                                     <h3>Träna och få svar direkt.</h3>
                                     <p>Tre nivåer och en snabbkoll till varje avsnitt.</p>
                                     <div className="ns-mini ns-flerval" aria-hidden="true">
@@ -1374,9 +1389,9 @@
                                     </div>
                                 </a>
                             </div>
-                            <div className="ns-ruta ns-r-verktyg">
+                            <div className="ns-cell ns-c-verktyg">
                                 <div>
-                                    <span className="ns-mono">Verktyg</span>
+                                    <span className="ns-tag gul"><b>05</b>Verktyg</span>
                                     <h3>Verktyg för lektionen.</h3>
                                     <p>Rita kopplingsscheman som går att klistra in i ett dokument, räkna sannolikheter under normalfördelningen och slumpa fram grupper ur klasslistan.</p>
                                 </div>
@@ -1396,26 +1411,30 @@
         function Film() {
             const vid = useRef(null);
             const [spelar, setSpelar] = useState(false);
+            const spela = () => { setSpelar(true); vid.current && vid.current.play(); };
             return (
                 <section id="film" className="ns-sektion ns-in">
                     <div className="ns-wrap">
                         <div className="ns-film">
                             <div>
-                                <span className="ns-mono">Fysiklabbet på en minut</span>
-                                <h2 className="ns-h2">Se vad du kan <em>göra här</em>.</h2>
+                                <h2 className="ns-h2">Fysiklabbet på en minut</h2>
                                 <p>Släpp en magnet i ett kopparrör, flyg till en neutronstjärna och se lösningen skrivas fram steg för steg. En kort film om det som finns på sajten.</p>
                             </div>
                             <figure className="ns-film-video">
                                 <video ref={vid} controls={spelar} playsInline preload="none"
-                                    poster="media/video/fysiklabbet-film.jpg" aria-label="Presentationsfilm om Fysiklabbet">
+                                    poster="media/video/fysiklabbet-film-affisch.jpg" aria-label="Presentationsfilm om Fysiklabbet"
+                                    onClick={() => { if (!spelar) spela(); }}>
                                     <source src="media/video/fysiklabbet-film.mp4" type="video/mp4" />
                                 </video>
-                                {!spelar && (
-                                    <button className="ns-spela" aria-label="Spela filmen"
-                                        onClick={() => { setSpelar(true); vid.current && vid.current.play(); }}>
-                                        <span><svg width="28" height="28" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.8v8.4l7-4.2z" fill="currentColor"/></svg></span>
-                                    </button>
-                                )}
+                                <figcaption className="ns-film-rad">
+                                    {!spelar ? (
+                                        <button className="ns-spela" onClick={spela}>
+                                            <span><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.8v8.4l7-4.2z" fill="currentColor"/></svg></span>
+                                            Spela filmen
+                                        </button>
+                                    ) : <span />}
+                                    <span className="ns-tal">1 min 8 s, med ljud</span>
+                                </figcaption>
                             </figure>
                         </div>
                     </div>
@@ -1430,24 +1449,22 @@
             return (
                 <section className="ns-sektion ns-in">
                     <div className="ns-wrap">
-                        <div className="ns-rubrikrad">
+                        <div className="ns-rubrik">
+                            <h2 className="ns-h2">Fysiknyheter</h2>
                             <div>
-                                <span className="ns-mono">En ny artikel varje dag</span>
-                                <h2 className="ns-h2">Fysiknyheter</h2>
+                                <p className="ns-ingress" style={{ marginBottom: 16 }}>En ny artikel om aktuell forskning varje dag, med begreppen förklarade.</p>
+                                <a className="ns-pil-lank" href="nyheter.html">Alla nyheter <Pil /></a>
                             </div>
-                            <a className="ns-pil-lank" href="nyheter.html">Alla nyheter <Pil /></a>
                         </div>
                         <div className="ns-nyheter">
                             <a className="ns-nyhet-stor" href={`nyheter.html?id=${forsta.id}`}>
                                 <img src={forsta.image} alt={forsta.imageAlt} loading="eager" />
-                                <div className="ns-nyhet-stor-text">
-                                    <div className="ns-nyhet-meta">
-                                        <span className="ns-chip">{forsta.category}</span>
-                                        <span>{formatNewsDate(forsta.date)}</span>
-                                    </div>
-                                    <h3>{forsta.title}</h3>
-                                    <p>{forsta.deck}</p>
+                                <div className="ns-nyhet-meta">
+                                    <span className="ns-chip">{forsta.category}</span>
+                                    <span>{formatNewsDate(forsta.date)}</span>
                                 </div>
+                                <h3>{forsta.title}</h3>
+                                <p>{forsta.deck}</p>
                             </a>
                             <div className="ns-nyhet-lista">
                                 {fler.map(a => (
@@ -1465,7 +1482,6 @@
                 </section>
             );
         }
-
         function NyhetsbrevRuta() {
             const holder = useRef(null);
             useEffect(() => {
@@ -1493,11 +1509,8 @@
             return (
                 <section id="senaste" className="ns-sektion ns-in">
                     <div className="ns-wrap">
-                        <div className="ns-rubrikrad">
-                            <div>
-                                <span className="ns-mono">Nytt på sajten</span>
-                                <h2 className="ns-h2">Senaste uppdateringar</h2>
-                            </div>
+                        <div className="ns-rubrik">
+                            <h2 className="ns-h2">Senaste uppdateringar</h2>
                             <div className="ns-uppd-nav">
                                 <button type="button" onClick={() => bladdra(-1)} disabled={start} aria-label="Visa nyare uppdateringar">
                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
@@ -1508,7 +1521,7 @@
                         <div className="ns-uppd-spar" ref={spar} onScroll={kolla}>
                             {UPDATES.map(u => (
                                 <a className="ns-uppd" key={u.href + u.title} href={u.href}>
-                                    <time dateTime={u.date}>{kortDatum(u.date)}</time>
+                                    <time dateTime={u.date}>{formatNewsDate(u.date)}</time>
                                     <h3>{u.title}</h3>
                                     <p>{u.text}</p>
                                     <span className="ns-pil-lank">Öppna <Pil s={14} /></span>
@@ -1523,10 +1536,11 @@
         function Fot() {
             return (
                 <footer className="ns-fot">
+                    <div className="ns-skala" aria-hidden="true" />
                     <div className="ns-wrap">
+                        <div className="ns-fot-ord" aria-hidden="true">Fysiklabbet</div>
                         <div className="ns-fot-grid">
                             <div>
-                                <a className="lab-logo" href="index.html"><Logo /><span className="lab-logo-text">Fysiklabbet</span></a>
                                 <p>Teori, simuleringar och övningar i fysik och matematik, skapat för gymnasieelever och deras lärare.</p>
                             </div>
                             <div>
@@ -1535,7 +1549,7 @@
                                     <li><a href="katalog.html?id=fy1">Fysik nivå 1</a></li>
                                     <li><a href="katalog.html?id=fy2">Fysik nivå 2</a></li>
                                     <li><a href="katalog.html?id=ma1c">Matematik</a></li>
-                                    <li><a href="katalog.html?id=ma3c">Matematik – fortsättning</a></li>
+                                    <li><a href="katalog.html?id=ma3c">Matematik fortsättning</a></li>
                                 </ul>
                             </div>
                             <div>
@@ -1562,8 +1576,8 @@
                             </div>
                         </div>
                         <div className="ns-fot-botten">
-                            <span>© 2025–2026 FYSIKLABBET</span>
-                            <span>SKAPAD FÖR GYMNASIEELEVER</span>
+                            <span>© 2025–2026 Fysiklabbet</span>
+                            <span>Skapad av <a className="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever och deras lärare</span>
                         </div>
                     </div>
                 </footer>
@@ -1589,7 +1603,7 @@
                     <Header />
                     <Hero />
                     <Kurser />
-                    <Bento />
+                    <Labbet />
                     <Film />
                     <Nyheter />
                     <NyhetsbrevRuta />
@@ -1598,7 +1612,6 @@
                 </div>
             );
         }
-
         ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script>document.write('<scr' + 'ipt src="feedback.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
@@ -1610,5 +1623,6 @@
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+<script src="sidhuvud.js" defer></script>
 </body>
 </html>

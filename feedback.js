@@ -63,7 +63,7 @@
         transition: transform 0.18s ease, background 0.18s ease,
                     color 0.18s ease, border-color 0.18s ease,
                     box-shadow 0.18s ease;
-        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: var(--lab-font-sans, "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif);
         padding: 0;
     }
     .fb-btn:hover {
@@ -95,9 +95,9 @@
         padding: 0.45rem 0.8rem;
         border-radius: 2px;
         font-size: 11px;
-        font-family: "JetBrains Mono", ui-monospace, "Menlo", monospace;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        font-family: var(--lab-font-sans, "DM Sans", sans-serif);
+        letter-spacing: 0;
+        text-transform: none;
         white-space: nowrap;
         opacity: 0;
         pointer-events: none;
@@ -118,7 +118,7 @@
         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
         padding: 1.25rem 1.25rem 1.1rem;
         color: #0f1620;
-        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: var(--lab-font-sans, "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif);
         z-index: 9999;
         display: none;
         opacity: 0;
@@ -139,9 +139,9 @@
         border-bottom: 1px solid rgba(15, 22, 32, 0.12);
     }
     .fb-title {
-        font-family: "Instrument Serif", "Times New Roman", serif;
+        font-family: var(--lab-font-display, "Red Hat Display", sans-serif);
         font-size: 22px;
-        font-weight: 400;
+        font-weight: 900;
         color: #0f1620;
         letter-spacing: -0.005em;
         line-height: 1.05;
@@ -162,20 +162,20 @@
     .fb-field { margin-bottom: 0.85rem; }
     .fb-label {
         display: block;
-        font-family: "JetBrains Mono", ui-monospace, "Menlo", monospace;
+        font-family: var(--lab-font-sans, "DM Sans", sans-serif);
         font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        letter-spacing: 0;
+        text-transform: none;
         color: #69655c;
         margin-bottom: 0.45rem;
     }
     .fb-optional {
-        font-family: "JetBrains Mono", ui-monospace, "Menlo", monospace;
+        font-family: var(--lab-font-sans, "DM Sans", sans-serif);
         font-size: 10px;
         font-weight: 500;
         color: #c8324a;
         margin-left: 0.5rem;
-        letter-spacing: 0.06em;
+        letter-spacing: 0;
         text-transform: none;
     }
     .fb-input, .fb-textarea {
@@ -212,9 +212,9 @@
         color: #0f1620;
         cursor: pointer;
         font-size: 12px;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-family: var(--lab-font-sans, "DM Sans", sans-serif);
+        letter-spacing: 0;
+        text-transform: none;
         transition: background 0.15s ease, border-color 0.15s ease,
                     color 0.15s ease;
     }
@@ -248,11 +248,11 @@
         color: #f3eee4;
         border: 1px solid #0f1620;
         border-radius: 0;
-        font-family: "JetBrains Mono", ui-monospace, "Menlo", monospace;
+        font-family: var(--lab-font-sans, "DM Sans", sans-serif);
         font-weight: 500;
         font-size: 12px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        letter-spacing: 0;
+        text-transform: none;
         cursor: pointer;
         margin-top: 0.45rem;
         transition: background 0.15s ease, border-color 0.15s ease,
@@ -288,8 +288,8 @@
     }
     .fb-success-text {
         color: #0f1620;
-        font-family: "Instrument Serif", "Times New Roman", serif;
-        font-style: italic;
+        font-family: var(--lab-font-sans, "DM Sans", sans-serif);
+        font-style: normal;
         font-size: 16px;
         line-height: 1.5;
         max-width: 28ch;

@@ -42,7 +42,7 @@
                + 'mejl i veckan. Utvalt och förklarat så att det går att ta med in i '
                + 'klassrummet.',
         finstilt: 'Du får ett bekräftelsemejl innan prenumerationen startar. '
-                + 'Avsluta när du vill — varje utskick har en avanmälningslänk.',
+                + 'Avsluta när du vill. Varje utskick har en avanmälningslänk.',
     };
 
     // Skriptets egna meddelanden är på engelska och går inte att ändra i
@@ -51,7 +51,7 @@
         'Your email address is required.':
             'Du behöver fylla i din e-postadress.',
         'Your email address looks incorrect, please try again.':
-            'E-postadressen ser inte riktig ut — kontrollera den och försök igen.',
+            'E-postadressen ser inte riktig ut. Kontrollera den och försök igen.',
         "This doesn't look like a human submission.":
             'Anmälan stoppades av skräppostskyddet. Ladda om sidan och försök igen.',
         'Please check the checkbox to indicate your consent.':
@@ -59,7 +59,7 @@
         'This form has missing or invalid fields.':
             'Något fält saknas eller är felaktigt ifyllt.',
         'This form is not connected to a list.':
-            'Formuläret är inte kopplat till någon lista — hör gärna av dig, så fixar vi det.',
+            'Formuläret är inte kopplat till någon lista. Hör gärna av dig, så fixar vi det.',
         'Sorry, an unknown error has occurred. Please try again later.':
             'Något gick fel. Försök gärna igen om en stund.',
     };
@@ -78,22 +78,22 @@
     var CSS = [
         '.nb-box {',
         '    margin: 44px 0 10px; padding: 30px 34px 24px;',
-        '    border: 1px solid var(--lab-line-strong);',
-        '    border-top: 3px solid var(--lab-accent);',
-        '    border-radius: 4px; background: var(--lab-bg-panel);',
+        '    border: 1px solid var(--lab-ink);',
+        '    border-radius: 3px; background: var(--lab-bg-panel);',
         '}',
         '.nb-box .nb-title {',
         '    font-family: var(--lab-font-display);',
         '    font-size: clamp(26px, 3.2vw, 34px); line-height: 1.06;',
-        '    letter-spacing: -0.01em; color: var(--lab-ink); margin: 9px 0 11px;',
+        '    font-weight: 900;',
+        '    letter-spacing: -0.015em; color: var(--lab-ink); margin: 9px 0 11px;',
         '}',
         '.nb-box .nb-lead {',
         '    font-size: 15.5px; line-height: 1.6; color: var(--lab-ink-soft);',
         '    max-width: 58ch; margin: 0 0 18px;',
         '}',
         '.nb-box .nb-fine {',
-        '    font-family: var(--lab-font-mono); font-size: 11px;',
-        '    letter-spacing: 0.04em; line-height: 1.6;',
+        '    font-family: var(--lab-font-sans); font-size: 13px;',
+        '    letter-spacing: 0; line-height: 1.55;',
         '    color: var(--lab-ink-muted); margin: 13px 0 0;',
         '}',
         /* Höjden reserveras så att sidan inte hoppar när formuläret laddas in. */
@@ -101,9 +101,9 @@
         '.nb-box .nb-klar {',
         '    font-size: 15.5px; line-height: 1.6; color: var(--lab-ink);',
         '    max-width: 62ch;',
-        '    padding: 14px 16px; border-radius: 4px;',
+        '    padding: 14px 16px; border-radius: 3px;',
         '    background: var(--lab-accent-soft);',
-        '    border-left: 3px solid var(--lab-accent);',
+        '    border: 1px solid var(--lab-accent);',
         '}',
         /* Formuläret är dolt efter anmälan — låt inte den reserverade
            höjden stå kvar som ett tomrum under kvittot. */
@@ -118,8 +118,7 @@
         '    height: 42px; padding: 0 22px; cursor: pointer;',
         '    border: 1px solid var(--lab-line-strong); border-radius: 4px;',
         '    background: var(--lab-bg); color: var(--lab-ink);',
-        '    font-family: var(--lab-font-mono); font-size: 12px;',
-        '    letter-spacing: 0.08em; text-transform: uppercase;',
+        '    font-family: var(--lab-font-sans); font-size: 15px; font-weight: 600;',
         '}',
         '.nb-box .nb-reserv-knapp:hover { border-color: var(--lab-accent); color: var(--lab-accent); }',
         /* På smal skärm äter 34 px sidopadding upp textspalten. */
@@ -149,7 +148,7 @@
         '    --label-colour: var(--lab-ink);',
         '    --field-colour: var(--lab-bg);',
         '    --field-border-colour: var(--lab-line-strong);',
-        '    --button-colour: var(--lab-accent);',
+        '    --button-colour: var(--lab-ink);',
         '    --button-text-colour: #ffffff;',
         '}',
         /* Deras rubrik, ingress och kvittotext — vi sätter egna ovanför.
@@ -186,11 +185,11 @@
         '.nb-box .nb-form [data-form] input[type="submit"] {',
         '    flex: 0 0 auto; width: auto !important;',
         '    height: 46px; padding: 0 28px; margin: 0 !important;',
-        '    border-radius: 4px; border: 1px solid var(--lab-accent);',
-        '    font-family: var(--lab-font-mono); font-size: 12px;',
-        '    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;',
+        '    border-radius: 3px; border: 1px solid var(--lab-ink);',
+        '    font-family: var(--lab-font-sans); font-size: 15px; font-weight: 600;',
+        '    letter-spacing: 0; cursor: pointer;',
         '}',
-        '.nb-box .nb-form [data-form] input[type="submit"]:hover { opacity: 0.9; }',
+        '.nb-box .nb-form [data-form] input[type="submit"]:hover { background: var(--lab-accent); border-color: var(--lab-accent); }',
         '.nb-box .nb-form [data-form] .emailoctopus-error-message {',
         '    font-size: 14.5px; line-height: 1.5; text-align: left !important;',
         '    color: var(--lab-accent); margin: 0 0 10px;',
@@ -202,8 +201,8 @@
            FÖRÄLDERNS centrering som måste slås ut — inte signaturens egen. */
         '.nb-box .nb-form [data-form] .text-center { text-align: left !important; }',
         '.nb-box .nb-form [data-form] .mastfoot {',
-        '    font-family: var(--lab-font-mono); font-size: 10px;',
-        '    letter-spacing: 0.04em; margin-top: 12px !important;',
+        '    font-family: var(--lab-font-sans); font-size: 11px;',
+        '    letter-spacing: 0; margin-top: 12px !important;',
         '}',
         /* font-size även på <p>: en sidas egen styckeregel (om.html har
            .lab-about-block p på 16 px) träffar stycket direkt och slår
@@ -212,6 +211,12 @@
         '    color: var(--lab-ink-muted); margin: 0; font-size: 10px; line-height: 1.5;',
         '}',
         '.nb-box .nb-form [data-form] .mastfoot a { color: var(--lab-ink-muted); }',
+        /* EmailOctopus märke står kvar (det hör till deras gratisplan), men i
+           gråskala, så att det inte blir sidans enda lila fläck. */
+        '.nb-box .nb-form [data-form] .mastfoot img, .nb-box .nb-form [data-form] .mastfoot svg,',
+        '.nb-box a[href*="emailoctopus.com"] {',
+        '    filter: grayscale(1); opacity: 0.75;',
+        '}',
     ].join('\n');
 
     var cssKlar = false;
@@ -368,7 +373,7 @@
             if (!e.detail || e.detail.form_id !== FORM_ID) return;
             box.classList.add('is-klar');
             lead.className = 'nb-klar';
-            lead.innerHTML = '<strong>Tack!</strong> Kolla din inkorg — vi har skickat '
+            lead.innerHTML = '<strong>Tack!</strong> Kolla din inkorg. Vi har skickat '
                 + 'ett mejl där du bekräftar din adress. Prenumerationen startar först '
                 + 'när du har klickat på länken i det.';
             fin.remove();

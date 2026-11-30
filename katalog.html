@@ -16,7 +16,7 @@
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <!-- OpenDyslexic — dyslexivänligt typsnitt (toggle på teori-sidorna) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/400.css">
@@ -880,14 +880,14 @@
             return (
                 <div className="lab-breadcrumb">
                     {course ? (
-                        <span className="lab-breadcrumb-current">{course.toUpperCase()}</span>
+                        <span className="lab-breadcrumb-current">{course}</span>
                     ) : (
-                        <span className="lab-breadcrumb-current">FYSIKLABBET</span>
+                        <span className="lab-breadcrumb-current">Fysiklabbet</span>
                     )}
                     {chapter && (
                         <React.Fragment>
                             <span className="lab-breadcrumb-sep">/</span>
-                            <span className="lab-breadcrumb-current">{chapter.toUpperCase()}</span>
+                            <span className="lab-breadcrumb-current">{chapter}</span>
                         </React.Fragment>
                     )}
                     {section && (
@@ -985,7 +985,7 @@
                 <div className="lab-course-intro">
                     <div className="lab-course-intro-head">
                         <span className="lab-mono-label">
-                            {courseName.toUpperCase()} · ÖVERSIKT
+                            {courseName} · Översikt
                         </span>
                         <span className="lab-mono-label">
                             {chapters.length} KAPITEL · {totalSections} AVSNITT
@@ -2649,7 +2649,7 @@
                     <div className="lab-pres-stage">
                         <div className="lab-pres-title">
                             <span className="lab-mono-label">
-                                {(course || '').toUpperCase()} · KAPITEL {chapterNumber} — {(chapter || '').toUpperCase()} · AVSNITT {num}
+                                {course || ''} · Kapitel {chapterNumber}: {chapter || ''} · Avsnitt {num}
                             </span>
                             <h1>{emTitle(title)}</h1>
                             <span className="lab-pres-rule" aria-hidden="true" />
@@ -2705,7 +2705,7 @@
                         <div className="lab-pres-vis" onClick={(e) => e.stopPropagation()}
                             role="dialog" aria-label={I18N.t('Visualisering:') + ' ' + vis.titel}>
                             <div className="lab-pres-vis-head">
-                                <span className="lab-mono-label">VISUALISERING · {vis.titel.toUpperCase()}</span>
+                                <span className="lab-mono-label">Visualisering · {vis.titel}</span>
                                 <button type="button" className="lab-pres-exit"
                                     onClick={() => setShowVis(false)}>
                                     Tillbaka till genomgången
@@ -4090,7 +4090,7 @@
                             )}
 
                             {/* Nivå 1: Kapitel */}
-                            <div className="lab-mono-label" style={{ marginBottom: 12 }}>KAPITEL</div>
+                            <div className="lab-mono-label" style={{ marginBottom: 12 }}>Kapitel</div>
                                 <div className="lab-tabs-3">
                                     {chapters.map((ch, i) => (
                                         <a key={ch} href={kapitelUrl(ch)}
@@ -4153,7 +4153,7 @@
                                             <React.Fragment>
                                                 <div className="lab-section-content-head">
                                                     <span className="lab-mono-label">
-                                                        Kapitel {chapterNumber} · {(chapter || '').toUpperCase()} · Avsnitt {activeSection.num}{activeSection.fordjupning ? ' · Fördjupning' : activeSection.overkurs ? ' · Överkurs' : ''}
+                                                        Kapitel {chapterNumber} · {chapter || ''} · Avsnitt {activeSection.num}{activeSection.fordjupning ? ' · Fördjupning' : activeSection.overkurs ? ' · Överkurs' : ''}
                                                     </span>
                                                     <span className="lab-mono-label">
                                                         {sectionIdx + 1} / {sections.length}
@@ -4431,7 +4431,7 @@
                                             <div className="lab-chapter-intro">
                                                 <div className="lab-section-content-head">
                                                     <span className="lab-mono-label">
-                                                        Kapitel {chapterNumber} · {(chapter || '').toUpperCase()}
+                                                        Kapitel {chapterNumber} · {chapter || ''}
                                                     </span>
                                                     <span className="lab-mono-label">
                                                         {sections.length} avsnitt
@@ -4461,8 +4461,8 @@
         function Footer() {
             return (
                 <footer className="lab-section lab-footer">
-                    <span>© 2025 FYSIKLABBET</span>
-                    <span>SKAPAD FÖR GYMNASIEELEVER</span>
+                    <span>© 2025 Fysiklabbet</span>
+                    <span>Skapad av <a className="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever</span>
                 </footer>
             );
         }
@@ -4788,5 +4788,6 @@
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+<script src="sidhuvud.js" defer></script>
 </body>
 </html>

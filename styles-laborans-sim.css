@@ -482,8 +482,8 @@ body.lab-sim h1.glow-text,
 body.lab-sim h1.text-cyan-400,
 body.lab-sim h1 {
     font-family: var(--lab-font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     color: var(--lab-ink);
     text-shadow: none;
 }
@@ -495,8 +495,8 @@ body.lab-sim .section-title {
     -webkit-text-fill-color: var(--lab-ink) !important;
     color: var(--lab-ink) !important;
     font-family: var(--lab-font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     text-shadow: none;
 }
 body.lab-sim .intro-text {
@@ -505,10 +505,10 @@ body.lab-sim .intro-text {
 }
 body.lab-sim .breadcrumb {
     color: var(--lab-ink-muted) !important;
-    font-family: var(--lab-font-mono);
+    font-family: var(--lab-font-sans);
     font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
 }
 body.lab-sim .breadcrumb a {
     color: var(--lab-accent) !important;
@@ -644,15 +644,15 @@ body.lab-sim .value-card {
 body.lab-sim .value-label {
     font-size: 0.7rem;
     color: var(--lab-ink-soft);
-    font-family: var(--lab-font-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-family: var(--lab-font-sans);
+    letter-spacing: 0;
+    text-transform: none;
     margin-bottom: 4px;
 }
 body.lab-sim .value-number {
     font-size: 1.25rem;
     font-weight: 500;
-    font-family: var(--lab-font-mono);
+    font-family: var(--lab-font-sans);
     color: var(--lab-ink);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
@@ -677,7 +677,7 @@ body.lab-sim .data-row:last-child { border-bottom: none; }
 body.lab-sim .data-label { color: var(--lab-ink-soft); font-size: 0.88rem; }
 body.lab-sim .data-value {
     color: var(--lab-ink);
-    font-family: var(--lab-font-mono);
+    font-family: var(--lab-font-sans);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
@@ -748,13 +748,13 @@ body.lab-sim .metal-btn:hover {
 }
 body.lab-sim .metal-btn.active {
     border-color: var(--lab-accent);
-    background: rgba(200, 50, 74, 0.08);
+    background: rgba(194, 58, 21, 0.08);
     box-shadow: none;
     color: var(--lab-ink);
 }
 body.lab-sim .metal-symbol { color: var(--lab-ink); }
 body.lab-sim .metal-name { color: var(--lab-ink-soft); }
-body.lab-sim .metal-w { color: var(--lab-ink-muted); font-family: var(--lab-font-mono); }
+body.lab-sim .metal-w { color: var(--lab-ink-muted); font-family: var(--lab-font-sans); }
 
 /* Fullskärms-flytande kontrollpanel — behåll mörk eftersom canvas ofta är mörk;
    .scene-wrap[data-theme="ljusPapper"] kommer få ljus variant via sin egen scope. */
@@ -1055,7 +1055,7 @@ body.lab-sim .font-mono.bg-gray-700 {
     background: var(--lab-bg);
     color: var(--lab-accent);
     border: 1px solid var(--lab-line-strong);
-    font-family: var(--lab-font-mono);
+    font-family: var(--lab-font-sans);
 }
 
 /* ─── 5. Pedagogiska accentfärger (dämpade) ────────────────── */
@@ -1097,9 +1097,9 @@ body.lab-sim .breadcrumb {
     margin-bottom: 1.5rem;
     color: var(--lab-ink-soft);
     font-size: 0.8rem;
-    font-family: var(--lab-font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-family: var(--lab-font-sans);
+    text-transform: none;
+    letter-spacing: 0;
 }
 body.lab-sim .breadcrumb a {
     color: var(--lab-accent);
@@ -1113,7 +1113,7 @@ body.lab-sim .breadcrumb a:hover {
 
 /* Formel-highlight (puls vid värdeändring) */
 @keyframes lab-highlight-pulse {
-    0% { background: rgba(200, 50, 74, 0.25); }
+    0% { background: rgba(194, 58, 21, 0.25); }
     100% { background: transparent; }
 }
 body.lab-sim .formula-highlight {
@@ -1128,7 +1128,7 @@ body.lab-sim .formula-highlight.changed { animation: lab-highlight-pulse 1.0s ea
 /* Footer på simuleringssida */
 body.lab-sim footer.text-gray-600 {
     color: var(--lab-ink-muted);
-    font-family: var(--lab-font-mono);
+    font-family: var(--lab-font-sans);
 }
 
 /* Scrollbar (subtil) */
@@ -1513,7 +1513,7 @@ body.lab-sim .scene-wrap:-webkit-full-screen .scene-canvas > canvas {
         gap: 10px;
         margin: 0 8px 6px;
         padding: 8px 12px;
-        background: rgba(243, 238, 228, 0.92);
+        background: rgba(244, 245, 241, 0.94);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
         border: 1px solid var(--lab-line-strong, rgba(15, 22, 32, 0.28));
@@ -1677,3 +1677,43 @@ body.lab-sim .scene-wrap:-webkit-full-screen .scene-canvas > canvas {
    likhetstecknet växer (användarkrav 2026-11-08, CLAUDE.md Formelpresentation
    punkt 8). Bredden 0 + centrering låter ordet flöda lika långt åt båda håll. */
 body .flbl.brak-etikett { width: 0; max-width: none; margin-left: 0; margin-right: 0; display: flex; flex-direction: column; align-items: center; white-space: nowrap; text-align: center; }
+
+/* ── Identiteten "Fält och skala" i simuleringarnas paneler ──────────────
+   Paneletiketter med Tailwinds uppercase + tracking-wide (MASSA, VOLYM i
+   densiteten) blir halvfet grotesk i normalt skiftläge, och siffervärden
+   med font-mono får sajtens smala mono. Scenerna rörs inte. Formelkortens
+   ord-etiketter (.flbl) behåller sin form. */
+body.lab-sim .uppercase.tracking-wide:not(.flbl) {
+    text-transform: none;
+    letter-spacing: 0 !important;
+    font-family: var(--lab-font-sans) !important;
+    font-weight: 600;
+}
+body.lab-sim .font-mono {
+    font-family: var(--lab-font-mono) !important;
+    font-stretch: 82%;
+    letter-spacing: 0;
+}
+body.lab-sim .scene-toggles .st-title,
+body.lab-sim .st-panel .st-title,
+body.lab-sim .scene-info .si-lbl,
+body.lab-sim .sim-switch-label,
+body.lab-sim .value-label,
+body.lab-sim .result-label,
+body.lab-sim .fs-sliders .fs-sliders-title,
+body.lab-sim .fs-sliders .fs-title,
+body.lab-sim .fs-sliders .fs-panel-title,
+body.lab-sim .fs-graphs-head,
+body.lab-sim .panel-rubrik,
+body.lab-sim .panel-kicker,
+body.lab-sim .fs-quick .fq-lbl,
+body .lab-lang-kort-tag {
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--lab-font-sans);
+    font-weight: 600;
+}
+body.lab-sim .scene-toggles .st-title,
+body.lab-sim .st-panel .st-title,
+body.lab-sim .sim-switch-label,
+body .lab-lang-kort-tag { font-size: 12px; }

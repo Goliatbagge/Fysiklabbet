@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <!-- OpenDyslexic — dyslexivänligt typsnitt (toggle i artikelvyn) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/400.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/700.css">
@@ -34,12 +34,12 @@
         /* ── Sidan Nyheter ─────────────────────────────────────────── */
         .news-hero { max-width: 1100px; margin: 0 auto; padding: 56px 56px 4px; width: 100%; }
         .news-hero-title {
-            font-family: var(--lab-font-display);
+            font-family: var(--lab-font-display); font-weight: 700;
             font-size: clamp(40px, 6vw, 64px);
-            line-height: 1.02; letter-spacing: -0.01em;
+            line-height: 1.02; letter-spacing: -0.025em;
             color: var(--lab-ink); margin: 10px 0 14px;
         }
-        .news-hero-title em { font-style: italic; color: var(--lab-accent); }
+        .news-hero-title em { font-style: normal; color: inherit; }
         .news-hero-lead {
             font-size: 17px; line-height: 1.6;
             color: var(--lab-ink-soft); max-width: 62ch;
@@ -65,26 +65,26 @@
         .news-featured:hover .news-featured-media img { transform: scale(1.03); }
         .news-featured-flag {
             position: absolute; top: 12px; left: 12px;
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.14em;
-            text-transform: uppercase; color: #fff; background: var(--lab-accent);
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: #fff; background: var(--lab-accent);
             padding: 5px 9px; border-radius: 2px;
         }
         .news-meta-row {
             display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.06em;
-            color: var(--lab-ink-muted); text-transform: uppercase; margin-bottom: 14px;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            color: var(--lab-ink-muted); text-transform: none; margin-bottom: 14px;
         }
         .news-meta-cat { color: var(--lab-accent); }
         .news-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--lab-ink-muted); }
         .news-featured-title {
-            font-family: var(--lab-font-display);
+            font-family: var(--lab-font-display); font-weight: 700;
             font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08;
-            letter-spacing: -0.01em; color: var(--lab-ink); margin: 0 0 14px;
+            letter-spacing: -0.025em; color: var(--lab-ink); margin: 0 0 14px;
         }
         .news-featured:hover .news-featured-title { color: var(--lab-accent); }
         .news-featured-deck { font-size: 16px; line-height: 1.6; color: var(--lab-ink-soft); margin: 0 0 16px; }
         .news-readmore {
-            font-family: var(--lab-font-mono); font-size: 12px; letter-spacing: 0.04em;
+            font-family: var(--lab-font-sans); font-size: 13px; letter-spacing: 0;
             color: var(--lab-ink); border-bottom: 2px solid var(--lab-accent);
             padding-bottom: 2px; align-self: flex-start;
         }
@@ -104,7 +104,7 @@
             transition: transform 500ms cubic-bezier(.2,.7,.2,1); }
         .news-card:hover .news-card-media img { transform: scale(1.04); }
         .news-card-title {
-            font-family: var(--lab-font-display); font-size: 21px; line-height: 1.12;
+            font-family: var(--lab-font-display); font-weight: 700; font-size: 21px; line-height: 1.12;
             margin: 4px 0 8px; color: var(--lab-ink);
         }
         .news-card:hover .news-card-title { color: var(--lab-accent); }
@@ -161,8 +161,8 @@
         @media (pointer: coarse) { .news-cats-nav { display: none; } }
         .news-cat-chip {
             flex: 0 0 auto; white-space: nowrap;
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.04em;
-            text-transform: uppercase; line-height: 1;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; line-height: 1;
             color: var(--lab-ink-soft); background: var(--lab-bg-raised);
             border: 1px solid var(--lab-line-strong); border-radius: 999px;
             padding: 3.5px 8px; cursor: pointer;
@@ -172,14 +172,14 @@
         .news-cat-chip.is-on:hover { color: var(--lab-bg); }
         .news-cat-chip .chip-n { opacity: 0.5; margin-left: 3px; }
         .news-clear {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.05em;
-            text-transform: uppercase; color: var(--lab-accent);
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-accent);
             background: none; border: none; cursor: pointer; padding: 6px 4px;
         }
         .news-rss {
             display: inline-block; margin-top: 14px;
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.05em;
-            text-transform: uppercase; color: var(--lab-ink-muted); text-decoration: none;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-ink-muted); text-decoration: none;
             border-bottom: 1px solid var(--lab-line-strong); padding-bottom: 2px;
         }
         .news-rss:hover { color: var(--lab-accent); border-color: var(--lab-accent); }
@@ -188,13 +188,13 @@
         /* ── Artikelvy ─────────────────────────────────────────────── */
         .article { max-width: 760px; margin: 0 auto; padding: 40px 28px 20px; width: 100%; }
         .article-back {
-            font-family: var(--lab-font-mono); font-size: 12px; letter-spacing: 0.04em;
+            font-family: var(--lab-font-sans); font-size: 13px; letter-spacing: 0;
             color: var(--lab-ink-muted); text-decoration: none; display: inline-block; margin-bottom: 26px;
         }
         .article-back:hover { color: var(--lab-accent); }
         .article-title {
-            font-family: var(--lab-font-display); font-size: clamp(32px, 5vw, 52px);
-            line-height: 1.06; letter-spacing: -0.01em; color: var(--lab-ink); margin: 12px 0 18px;
+            font-family: var(--lab-font-display); font-weight: 700; font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.06; letter-spacing: -0.025em; color: var(--lab-ink); margin: 12px 0 18px;
         }
         .article-deck {
             font-size: 19px; line-height: 1.55; color: var(--lab-ink-soft);
@@ -214,12 +214,12 @@
             background: var(--lab-accent-soft); color: var(--lab-accent);
         }
         .article-podcast-title {
-            font-family: var(--lab-font-display); font-size: 19px; line-height: 1.1;
+            font-family: var(--lab-font-display); font-weight: 700; font-size: 19px; line-height: 1.1;
             color: var(--lab-ink);
         }
         .article-podcast-sub {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.07em;
-            text-transform: uppercase; color: var(--lab-ink-muted); margin-top: 3px;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-ink-muted); margin-top: 3px;
         }
         .article-podcast-audio { width: 100%; height: 40px; accent-color: var(--lab-accent); }
         figure.article-figure { margin: 0 0 12px; }
@@ -228,7 +228,7 @@
             border: 1px solid var(--lab-line-strong);
         }
         figure.article-figure figcaption {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.03em;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
             color: var(--lab-ink-muted); margin-top: 8px; text-align: right;
         }
         /* Bild insprängd i brödtexten — body-block { type: 'image' }. Används när
@@ -244,7 +244,7 @@
             letter-spacing: 0; text-transform: none; color: var(--lab-ink);
         }
         .article-body figure.article-figure-inline .fig-credit {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.03em;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
             color: var(--lab-ink-muted);
         }
         /* Inbäddat fritt videoklipp — body-block { type: 'video' }. Ramen
@@ -297,8 +297,8 @@
         .article-felrapport-text strong { color: var(--lab-ink); font-weight: 600; }
         .article-felrapport-btn {
             flex: 0 0 auto;
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.06em;
-            text-transform: uppercase; color: var(--lab-ink);
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-ink);
             background: none; border: 1px solid var(--lab-ink); border-radius: 2px;
             padding: 8px 14px; cursor: pointer;
             transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -330,19 +330,19 @@
         }
         .article-body .katex-display > .katex { text-align: left; padding-left: 1.5em; }
         .article-body h2 {
-            font-family: var(--lab-font-display); font-size: 27px; line-height: 1.15;
-            color: var(--lab-ink); margin: 34px 0 14px; letter-spacing: -0.005em;
+            font-family: var(--lab-font-display); font-weight: 700; font-size: 27px; line-height: 1.15;
+            color: var(--lab-ink); margin: 34px 0 14px; letter-spacing: -0.025em;
         }
         .article-quote {
             margin: 30px 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--lab-accent);
         }
         .article-quote p {
-            font-family: var(--lab-font-display); font-size: 25px; line-height: 1.3;
-            color: var(--lab-ink); font-style: italic; margin: 0 0 8px;
+            font-family: var(--lab-font-display); font-weight: 700; font-size: 25px; line-height: 1.3;
+            color: var(--lab-ink); font-style: normal; margin: 0 0 8px;
         }
         .article-quote cite {
-            font-family: var(--lab-font-mono); font-size: 11.5px; letter-spacing: 0.06em;
-            color: var(--lab-ink-muted); font-style: normal; text-transform: uppercase;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            color: var(--lab-ink-muted); font-style: normal; text-transform: none;
         }
         /* Behållare för interaktiva widgetar i brödtexten (Block:
            { type: 'widget' } → ArticleWidget). Själva innehållets CSS
@@ -355,8 +355,8 @@
             box-shadow: 0 1px 0 var(--lab-line);
         }
         .article-fact-title {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.14em;
-            text-transform: uppercase; color: var(--lab-accent); margin-bottom: 12px;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-accent); margin-bottom: 12px;
         }
         .article-fact ul { margin: 0; padding-left: 20px; }
         .article-fact li { font-size: 15.5px; line-height: 1.6; color: var(--lab-ink-soft); margin-bottom: 9px; }
@@ -379,12 +379,12 @@
             margin: 38px 0 10px; padding-top: 22px; border-top: 2px solid var(--lab-line-strong);
         }
         .article-sources-label {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.14em;
-            text-transform: uppercase; color: var(--lab-ink-muted); margin-bottom: 12px;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-ink-muted); margin-bottom: 12px;
         }
         .article-sources-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
         .article-source-pill {
-            font-family: var(--lab-font-mono); font-size: 12px; letter-spacing: 0.02em;
+            font-family: var(--lab-font-sans); font-size: 13px; letter-spacing: 0;
             color: var(--lab-ink); text-decoration: none;
             border: 1px solid var(--lab-line-strong); border-radius: 999px; padding: 6px 13px;
         }
@@ -410,11 +410,11 @@
             margin-bottom: 4px;
         }
         .article-larare-label {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.14em;
-            text-transform: uppercase; color: var(--lab-accent);
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-accent);
         }
         .article-larare-note {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.06em;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
             color: var(--lab-ink-muted);
         }
         .article-larare-moment {
@@ -422,7 +422,7 @@
         }
         .article-larare-moment a,
         .article-larare-moment span {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.04em;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
             color: var(--lab-ink-soft); background: var(--lab-bg-panel);
             border: 1px solid var(--lab-line-strong); border-radius: 999px;
             padding: 5px 11px; text-decoration: none;
@@ -450,11 +450,11 @@
             border-radius: 5px; background: var(--lab-bg-raised);
         }
         .article-sim-label {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.14em;
-            text-transform: uppercase; color: var(--lab-accent); margin-bottom: 8px;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-accent); margin-bottom: 8px;
         }
         .article-sim-name {
-            font-family: var(--lab-font-display); font-size: 21px; line-height: 1.25;
+            font-family: var(--lab-font-display); font-weight: 700; font-size: 21px; line-height: 1.25;
             color: var(--lab-ink); margin: 0 0 8px;
         }
         .article-sim-text {
@@ -462,7 +462,7 @@
         }
         body.laborans .article-sim-link {
             display: inline-flex; align-items: center; gap: 8px;
-            font-family: var(--lab-font-mono); font-size: 12px; letter-spacing: 0.04em;
+            font-family: var(--lab-font-sans); font-size: 13px; letter-spacing: 0;
             color: var(--lab-accent); text-decoration: none;
             border: 1px solid var(--lab-accent); border-radius: 999px; padding: 8px 15px;
             transition: background 0.15s, color 0.15s;
@@ -482,13 +482,13 @@
             border-top: 2px solid var(--lab-line-strong);
         }
         .article-share-label {
-            font-family: var(--lab-font-mono); font-size: 11px; letter-spacing: 0.14em;
-            text-transform: uppercase; color: var(--lab-ink-muted); margin-bottom: 12px;
+            font-family: var(--lab-font-sans); font-size: 12.5px; letter-spacing: 0;
+            text-transform: none; color: var(--lab-ink-muted); margin-bottom: 12px;
         }
         .article-share-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
         .share-btn {
             display: inline-flex; align-items: center; gap: 8px;
-            font-family: var(--lab-font-mono); font-size: 12px; letter-spacing: 0.02em;
+            font-family: var(--lab-font-sans); font-size: 13px; letter-spacing: 0;
             color: var(--lab-ink); text-decoration: none; cursor: pointer;
             background: none; border: 1px solid var(--lab-line-strong);
             border-radius: 999px; padding: 7px 14px; line-height: 1;
@@ -832,8 +832,8 @@
         function Footer() {
             return (
                 <footer className="lab-section lab-footer">
-                    <span>© 2025 FYSIKLABBET</span>
-                    <span>SKAPAD FÖR GYMNASIEELEVER</span>
+                    <span>© 2025 Fysiklabbet</span>
+                    <span>Skapad av <a className="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever</span>
                 </footer>
             );
         }
@@ -1655,5 +1655,6 @@
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+<script src="sidhuvud.js" defer></script>
 </body>
 </html>

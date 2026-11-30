@@ -12,18 +12,20 @@
 
 :root {
     /* Färgpalett — pappersljust katalog */
-    --lab-bg:          #f3eee4;  /* pappersgul bakgrund */
-    --lab-bg-raised:   #ebe4d4;  /* upphöjda paneler, fliksystem */
+    --lab-bg:          #f4f5f1;  /* kalk: svalt, nästan vitt (identiteten Fält och skala, 2026-11) */
+    --lab-bg-raised:   #e8eae4;  /* upphöjda paneler, fliksystem */
     --lab-bg-panel:    #ffffff;  /* vita kort, aktiva paneler */
-    --lab-ink:         #0f1620;  /* primär text */
-    --lab-ink-soft:    #3f4a5c;  /* sekundär text */
-    --lab-ink-muted:   #69655c;  /* mono-etiketter, breadcrumb */
-    --lab-line:        rgba(15, 22, 32, 0.12);  /* tunna linjer */
-    --lab-line-strong: rgba(15, 22, 32, 0.28);  /* tydliga linjer, flikkanter */
-    --lab-accent:      #c8324a;  /* primär accent (italic, aktiva markeringar) */
-    --lab-accent-dark: #ae243a;  /* accent mot rosa botten (utvecklingsbannern) */
-    --lab-accent-soft: rgba(200, 50, 74, 0.10);
-    --lab-accent-2:    #1c3d6b;  /* djupblå sekundär */
+    --lab-ink:         #121614;  /* bläck: primär text */
+    --lab-ink-soft:    #3b4440;  /* sekundär text */
+    --lab-ink-muted:   #5c6560;  /* etiketter, breadcrumb (5,3:1 mot kalk) */
+    --lab-line:        rgba(18, 22, 20, 0.13);  /* tunna linjer */
+    --lab-line-strong: rgba(18, 22, 20, 0.32);  /* tydliga linjer, flikkanter */
+    --lab-accent:      #c23a15;  /* mätvisarens cinnober: aktiva markeringar (4,9:1 mot kalk) */
+    --lab-accent-dark: #9b2c0e;  /* accent mot ljusröd botten */
+    --lab-accent-soft: rgba(194, 58, 21, 0.10);
+    --lab-accent-2:    #1f3fbf;  /* kobolt, sekundär accent */
+    --lab-signal:      #dcea3e;  /* signalgul markering, alltid med bläcktext */
+    --lab-radie:       3px;
 
     /* Klippluft UNDER block-formler (.katex-display). KaTeX ritar bråkens
        nämnare en bit NEDANFÖR .katex egen ruta, samtidigt som
@@ -39,9 +41,9 @@
     --katex-luft-botten: 0.5em;
 
     /* Teckensnitt */
-    --lab-font-sans:    "DM Sans", "Söhne", -apple-system, system-ui, sans-serif;
-    --lab-font-mono:    "JetBrains Mono", ui-monospace, "Menlo", monospace;
-    --lab-font-display: "Instrument Serif", "Fraunces", "Times New Roman", serif;
+    --lab-font-sans:    "Schibsted Grotesk", "DM Sans", -apple-system, system-ui, sans-serif;
+    --lab-font-mono:    "Martian Mono", "JetBrains Mono", ui-monospace, "Menlo", monospace;
+    --lab-font-display: "Red Hat Display", "Schibsted Grotesk", system-ui, sans-serif;
 }
 
 /* Bas — endast aktivt när body har .laborans-klassen så att vi inte
@@ -476,8 +478,8 @@ body.laborans a:not(.lab-tab-3):not(.lab-section-item):not(.lab-btn):not(.artike
 }
 
 .lab-btn-primary:hover {
-    background: #b22a3f;
-    border-color: #b22a3f;
+    background: #9b2c0e;
+    border-color: #9b2c0e;
 }
 
 .lab-btn-quiet {
@@ -703,13 +705,13 @@ body.laborans a:not(.lab-tab-3):not(.lab-section-item):not(.lab-btn):not(.artike
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(243, 238, 228, 0.82);
+    background: rgba(244, 245, 241, 0.86);
     -webkit-backdrop-filter: saturate(1.4) blur(14px);
     backdrop-filter: saturate(1.4) blur(14px);
     border-bottom-color: transparent;
     transition: border-color 200ms ease, background 200ms ease;
 }
-.lab-header--klistrad.skrollad { border-bottom-color: var(--lab-line); background: rgba(243, 238, 228, 0.92); }
+.lab-header--klistrad.skrollad { border-bottom-color: var(--lab-line); background: rgba(244, 245, 241, 0.94); }
 
 /* Rymdsimuleringar: ljus text på mörk botten. */
 body.lab-sim.bg-black .lab-nav > a:hover,
@@ -828,9 +830,9 @@ body.lab-sim.bg-gray-950 .lab-nav > a.active { background: #e9edf3; color: var(-
     animation: we-pulse 2s ease-out infinite;
 }
 @keyframes we-pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(200, 50, 74, 0.45); }
-    70%  { box-shadow: 0 0 0 7px rgba(200, 50, 74, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(200, 50, 74, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(194, 58, 21, 0.45); }
+    70%  { box-shadow: 0 0 0 7px rgba(194, 58, 21, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(194, 58, 21, 0); }
 }
 .lab-welcome-eyebrow .we-title {
     font-size: 13px;
@@ -2286,7 +2288,7 @@ details.lab-forklaring.block-mal,
 
 @keyframes block-mal-puls {
     0%, 55% { box-shadow: 0 0 0 4px var(--lab-accent-soft); }
-    100%    { box-shadow: 0 0 0 4px rgba(200, 50, 74, 0); }
+    100%    { box-shadow: 0 0 0 4px rgba(194, 58, 21, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3685,7 +3687,7 @@ body.laborans :not(pre) > code {
 }
 
 .lab-term:hover {
-    background: rgba(200, 50, 74, 0.08);
+    background: rgba(194, 58, 21, 0.08);
 }
 
 /* Understrykning i löptext (<u>) lyfter fram en avgörande förutsättning,
@@ -4641,7 +4643,7 @@ body.laborans u .lab-term {
     justify-content: space-between;
     gap: 18px;
     padding: 10px 22px;
-    background: rgba(243, 238, 228, 0.92);
+    background: rgba(244, 245, 241, 0.94);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-top: 1px solid var(--lab-line);
@@ -4854,4 +4856,581 @@ body.lab-pres-active #fb-feedback-widget { display: none; }
     .lab-nav-dd-grupp:hover, .lab-nav-dd-grupp:focus-within { z-index: 3; }
     .lab-nav-dd-undermeny .lab-nav-dd-grupp:hover > .lab-nav-dd-undermeny,
     .lab-nav-dd-undermeny .lab-nav-dd-grupp:focus-within > .lab-nav-dd-undermeny { transform: translateX(0); }
+}
+
+/* =========================================================================
+   IDENTITETEN "FÄLT OCH SKALA" (november 2026)
+   -------------------------------------------------------------------------
+   Konceptet står i .claude/ny-design/KONCEPT.md. Färger och typsnitt bytes
+   som tokens i :root högst upp; det här lagret byter FORMEN på de delade
+   komponenterna: sidhuvudet med sin linjalskala, rubrikerna, etiketterna,
+   knapparna, korten och sidfoten. Det står sist så att det vinner över de
+   äldre reglerna med samma vikt, utan !important där det går att undvika.
+   Skyddsreglerna (.katex text-transform, .lab-block-figur svg, p:has(> svg),
+   .var-compound, .math-paren, .delupp-bokstav, --katex-luft-botten,
+   .lab-tabell) står kvar orörda längre upp.
+   ========================================================================= */
+
+:root {
+    /* Skalan: graderingen på en linjal, sajtens igenkänningstecken. */
+    --skala-farg: var(--lab-ink);
+    --skala-farg-fin: rgba(18, 22, 20, 0.45);
+}
+
+/* Fokus syns alltid, i kobolt. */
+body.laborans :focus-visible,
+body.lab-sim :focus-visible {
+    outline: 2px solid var(--lab-accent-2);
+    outline-offset: 2px;
+}
+
+/* ── Sidhuvudet ───────────────────────────────────────────────────────── */
+.lab-header {
+    position: relative;
+    border-bottom: 0 !important;
+}
+.lab-header::after,
+.lab-footer::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 10px;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--skala-farg), var(--skala-farg)) left bottom / 100% 1px no-repeat,
+        repeating-linear-gradient(90deg, var(--skala-farg) 0 1px, transparent 1px 80px) left bottom / 100% 10px no-repeat,
+        repeating-linear-gradient(90deg, var(--skala-farg) 0 1px, transparent 1px 40px) left bottom / 100% 7px no-repeat,
+        repeating-linear-gradient(90deg, var(--skala-farg-fin) 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat;
+}
+.lab-header-inner { padding-top: 16px; padding-bottom: 20px; }
+.lab-header .lab-logo { gap: 10px; }
+.lab-logo-text {
+    font-family: var(--lab-font-display);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+}
+.lab-header .lab-nav { font-size: 13.5px; font-weight: 500; gap: 0; }
+@media (min-width: 1181px) {
+    .lab-header .lab-search--in-header { flex: 0 1 210px; min-width: 150px; }
+    .lab-header .lab-search--in-header:focus-within { flex-basis: 300px; }
+}
+.lab-nav > a,
+.lab-nav-dd-trigger {
+    border-radius: var(--lab-radie);
+    padding: 8px 11px;
+}
+.lab-nav > a:hover,
+.lab-nav-dd:hover .lab-nav-dd-trigger,
+.lab-nav-dd:focus-within .lab-nav-dd-trigger { background: rgba(18, 22, 20, 0.07); }
+.lab-nav > a.active,
+.lab-nav > a[aria-current="page"],
+.lab-nav-dd-trigger.aktiv {
+    background: var(--lab-ink);
+    color: var(--lab-bg) !important;
+    box-shadow: inset 0 -3px 0 var(--lab-accent);
+}
+.lab-nav-dd:hover .lab-nav-dd-trigger.aktiv,
+.lab-nav-dd:focus-within .lab-nav-dd-trigger.aktiv { background: #262d29; }
+.lab-nav-dd-menu,
+.lab-nav-dd-undermeny {
+    border-radius: 4px;
+    border: 1px solid var(--lab-ink);
+    box-shadow: 0 18px 36px -22px rgba(18, 22, 20, 0.45);
+    padding: 5px;
+}
+.lab-nav .lab-nav-dd-menu a,
+.lab-nav-dd-grupp-trigger { border-radius: 2px; padding: 9px 13px; }
+.lab-nav .lab-nav-dd-menu a:hover,
+.lab-nav-dd-grupp:hover > .lab-nav-dd-grupp-trigger,
+.lab-nav-dd-grupp:focus-within > .lab-nav-dd-grupp-trigger { background: var(--lab-signal); color: var(--lab-ink); }
+
+.lab-search--in-header .lab-search-input-wrap {
+    border-radius: var(--lab-radie);
+    background: var(--lab-bg-panel);
+    border: 1px solid var(--lab-line-strong);
+}
+.lab-search--in-header .lab-search-input-wrap:focus-within { border-color: var(--lab-ink); background: var(--lab-bg-panel); }
+.lab-search--in-header .lab-search-input { min-width: 0; width: 100%; }
+.lab-search--in-header .lab-search-results {
+    border-radius: 4px;
+    border: 1px solid var(--lab-ink);
+    box-shadow: 0 24px 50px -28px rgba(18, 22, 20, 0.5);
+}
+.lab-search-input::placeholder { font-family: var(--lab-font-sans); letter-spacing: 0; text-transform: none; }
+.lab-search-result-title { font-family: var(--lab-font-sans); font-weight: 600; letter-spacing: 0; }
+.lab-search-result-kind,
+.lab-search-result-meta {
+    font-family: var(--lab-font-mono);
+    font-stretch: 85%;
+    letter-spacing: 0;
+}
+
+.lab-header--klistrad,
+.lab-header--klistrad.skrollad {
+    background: rgba(244, 245, 241, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Mörka simuleringar: skalan i ljust. */
+body.lab-sim.bg-black .lab-header,
+body.lab-sim.bg-slate-950 .lab-header,
+body.lab-sim.bg-gray-950 .lab-header {
+    --skala-farg: rgba(233, 237, 243, 0.75);
+    --skala-farg-fin: rgba(233, 237, 243, 0.4);
+}
+
+/* ── Rubriker: Red Hat Display, utan kursivt accentord ───────────────────────── */
+.lab-hero-title,
+.lab-welcome-title,
+.lab-katalog-title,
+.lab-course-intro-title,
+.lab-article-title,
+.lab-about-title,
+.lab-placeholder-title,
+.lab-article-missing-title,
+.lab-pres-title h1 {
+    font-family: var(--lab-font-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+}
+.lab-course-subject,
+.lab-update-item h3,
+.lab-tab-1,
+.lab-course-chapter-title,
+.lab-section-title,
+.lab-card-title,
+.lab-article-body-inline h2,
+.lab-article-body-inline h3,
+.lab-article-body h2,
+.lab-article-body h3,
+.lab-graf-title,
+.lab-about-block h2,
+.lab-form-success h3,
+.lab-ovningsblad-titel,
+.lab-ovningar-heading,
+.begrepp-popover-term {
+    font-family: var(--lab-font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.lab-article-body h2,
+.lab-article-body-inline h2 { font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+.lab-course-intro-tagline,
+.lab-article-sub,
+.lab-about-tagline,
+.lab-pullquote {
+    font-family: var(--lab-font-sans);
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: -0.01em;
+}
+/* Det kursiva accentordet i rubrikerna är borta: em i en rubrik är rak
+   och har rubrikens färg. */
+.lab-hero-title em,
+.lab-welcome-title em,
+.lab-katalog-title em,
+.lab-course-intro-title em,
+.lab-course-intro-tagline em,
+.lab-article-title em,
+.lab-about-title em,
+.lab-about-tagline em,
+.lab-section-title em,
+.lab-pres-title h1 em {
+    font-style: normal;
+    color: inherit;
+}
+/* Variabler i grafritarens etiketter är matematik: matematikens kursiv. */
+.lab-graf-lbl > em,
+.lab-graf-chip > em {
+    font-family: KaTeX_Math, "Times New Roman", serif;
+    font-style: italic;
+    letter-spacing: 0;
+}
+
+/* ── Etiketter: inga versala maskinskriftsrader ──────────────────────── */
+.lab-mono-label,
+.lab-breadcrumb,
+.lab-card-tag,
+.lab-course-chapter-meta,
+.lab-sections-fotnot,
+.lab-article-meta,
+.lab-article-sim-label,
+.lab-article-sim a,
+.lab-about-mono,
+.lab-form-group label,
+.lab-chapter-intro-hint,
+.lab-ovningsblad-meta,
+.lab-ovning-answer-label,
+.lab-exit-why-tag,
+.lab-pres-hint,
+.lab-pres-exit,
+.lab-pres-pennfs,
+.lab-bionic-toggle,
+.lab-article-back,
+.lab-video .lab-video-kalla,
+.begrepp-popover-label,
+.begrepp-popover-more,
+.lab-update-item time,
+.lab-footer {
+    font-family: var(--lab-font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+}
+.lab-mono-label,
+.lab-card-tag,
+.lab-article-meta,
+.lab-article-sim-label,
+.lab-about-mono,
+.lab-form-group label,
+.lab-ovning-answer-label,
+.lab-exit-why-tag,
+.begrepp-popover-label {
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.lab-breadcrumb { font-size: 13px; }
+/* Tal och nummer behåller ett smalt mono, men utan spärrning. */
+.lab-tab-1-num,
+.lab-tab-3-num,
+.lab-article-title .lab-num,
+.lab-section-item-num,
+.lab-course-chapter-num,
+.lab-article-title-num,
+.lab-ovningar-filter-count,
+.lab-ovning-choice-marker,
+.lab-vis-step,
+.lab-graf-num,
+.lab-graf-zbtn,
+.lab-graf-reset,
+.lab-graf-chip,
+.lab-pres-hint kbd,
+.lab-search-icon {
+    font-family: var(--lab-font-mono);
+    font-stretch: 82%;
+    letter-spacing: 0;
+}
+.lab-submit,
+.lab-ovning-feedback,
+.lab-section-item-arrow,
+.lab-course-intro-bullets li::before {
+    font-family: var(--lab-font-sans);
+    letter-spacing: 0;
+}
+
+/* Blockrubrikerna i teorin: halvfet grotesk i normalt skiftläge i stället
+   för spärrade versaler. Formeln i rubriken sätts lite större än texten
+   (1,12 em, avvägt i skärmdump mot rubrikens versalhöjd), och KaTeX
+   versaliseras fortfarande aldrig (regeln .katex ovan). */
+.lab-block-title,
+.formel-harledning > summary {
+    font-family: var(--lab-font-sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    text-transform: none;
+}
+.lab-block-title .katex,
+.lab-article-body .lab-block-title .katex,
+.formel-harledning > summary .katex {
+    font-size: 1.12em;
+}
+.lab-niva { font-weight: 500; color: var(--lab-ink-muted); }
+
+/* ── Knappar ──────────────────────────────────────────────────────────── */
+.lab-btn { border-radius: var(--lab-radie); border-color: var(--lab-ink); font-weight: 500; }
+.lab-btn:hover { background: var(--lab-ink); color: var(--lab-bg); }
+.lab-btn-primary { background: var(--lab-ink); border-color: var(--lab-ink); color: var(--lab-bg); }
+.lab-btn-primary:hover { background: var(--lab-accent); border-color: var(--lab-accent); color: #fff; }
+.lab-btn-quiet { border-color: var(--lab-line-strong); }
+.lab-btn-quiet:hover { background: var(--lab-bg-raised); color: var(--lab-ink); }
+
+/* ── Kort i katalogen (Teori, Snabbkoll, Övningar …) ──────────────────── */
+.lab-card { border-radius: var(--lab-radie); }
+.lab-card-active { box-shadow: inset 0 -4px 0 var(--lab-accent); }
+.lab-card-active .lab-card-tag { color: rgba(244, 245, 241, 0.72); }
+.lab-card-active .lab-card-meta { color: rgba(244, 245, 241, 0.8); }
+
+/* ── Sidfot ───────────────────────────────────────────────────────────── */
+.lab-footer {
+    position: relative;
+    border-top: 0;
+    font-size: 13px;
+    padding-top: 36px;
+}
+.lab-footer::before {
+    bottom: auto;
+    top: 0;
+    transform: scaleY(-1);
+}
+
+/* ── Katalogen ────────────────────────────────────────────────────────── */
+.lab-level-2 { border-radius: 4px 4px 0 0; border-color: var(--lab-line-strong); box-shadow: none; }
+.lab-level-3 { border-radius: 4px; border-color: var(--lab-line-strong); box-shadow: none; }
+.lab-tab-2 { border-radius: var(--lab-radie); }
+.lab-section-title {
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    font-size: 50px;
+    line-height: 1.02;
+}
+/* Avsnittets nummer som ett figurnummer: smalt mono, upphöjt, i cinnober. */
+.lab-section-title-num {
+    font-family: var(--lab-font-mono);
+    font-stretch: 75%;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.42em;
+    letter-spacing: 0;
+    vertical-align: 0.95em;
+    margin-right: 12px;
+}
+@media (max-width: 540px) {
+    .lab-section-title { font-size: 34px; }
+}
+
+/* ── Menyknappen och menyarket på smal skärm ─────────────────────────────
+   sidhuvud.js lägger knappen och sätter html.har-menyknapp. Utan skriptet
+   gäller de äldre mobilreglerna (menyn radbryts), så inget försvinner.
+   Raden blir: logga + Meny, och sökrutan på egen rad under. Arket hänger
+   under sidhuvudet med skalan som underkant. Undermenyerna fälls ut
+   nedåt i arket, precis som förut. */
+.lab-meny-knapp { display: none; }
+@media (max-width: 600px) {
+    html.har-menyknapp .lab-header .lab-logo { order: 0; }
+    html.har-menyknapp .lab-meny-knapp {
+        order: 1;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 0 14px 0 12px;
+        border: 1px solid var(--lab-ink);
+        border-radius: var(--lab-radie);
+        background: var(--lab-bg-panel);
+        color: var(--lab-ink);
+        font: 600 14px var(--lab-font-sans);
+        cursor: pointer;
+    }
+    html.har-menyknapp.meny-oppen .lab-meny-knapp { background: var(--lab-ink); color: var(--lab-bg); }
+    .lab-meny-ikon { position: relative; width: 16px; height: 10px; display: block; }
+    .lab-meny-ikon i {
+        position: absolute; left: 0; right: 0; height: 2px; background: currentColor;
+        transition: transform 180ms ease, top 180ms ease;
+    }
+    .lab-meny-ikon i:first-child { top: 0; }
+    .lab-meny-ikon i:last-child { top: 8px; }
+    html.meny-oppen .lab-meny-ikon i:first-child { top: 4px; transform: rotate(45deg); }
+    html.meny-oppen .lab-meny-ikon i:last-child { top: 4px; transform: rotate(-45deg); }
+
+    html.har-menyknapp .lab-header .lab-search--in-header { order: 2; flex-basis: 100%; }
+    html.har-menyknapp .lab-header-inner { padding-top: 12px; padding-bottom: 18px; row-gap: 10px; }
+
+    html.har-menyknapp .lab-header .lab-nav { display: none; }
+    html.har-menyknapp.meny-oppen .lab-header .lab-nav {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        position: absolute;
+        left: 0; right: 0; top: 100%;
+        z-index: 80;
+        margin: 0;
+        padding: 6px 20px 26px;
+        background:
+            linear-gradient(var(--skala-farg), var(--skala-farg)) left bottom / 100% 1px no-repeat,
+            repeating-linear-gradient(90deg, var(--skala-farg) 0 1px, transparent 1px 40px) left bottom / 100% 7px no-repeat,
+            repeating-linear-gradient(90deg, var(--skala-farg-fin) 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat,
+            var(--lab-bg);
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
+        font-size: 16px;
+        box-shadow: none;
+        border-top: 1px solid var(--lab-line);
+    }
+    html.har-menyknapp .lab-nav > a,
+    html.har-menyknapp .lab-nav-dd-trigger,
+    html.har-menyknapp .lab-nav > button {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 13px 10px;
+        border-radius: 0;
+        border-bottom: 1px solid var(--lab-line);
+        text-align: left;
+    }
+    html.har-menyknapp .lab-nav-dd { width: 100%; }
+    html.har-menyknapp .lab-nav > a.active,
+    html.har-menyknapp .lab-nav > a[aria-current="page"],
+    html.har-menyknapp .lab-nav-dd-trigger.aktiv { box-shadow: inset 4px 0 0 var(--lab-accent); }
+    /* Undermenyerna ligger i arkets flöde i stället för som svävande rutor. */
+    html.har-menyknapp .lab-nav-dd-menu {
+        position: static;
+        display: none;
+        min-width: 0;
+        width: auto;
+        margin: 0;
+        padding: 4px 0 10px 14px;
+        border: 0;
+        border-left: 2px solid var(--lab-signal);
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+    html.har-menyknapp .lab-nav-dd-menu::before { display: none; }
+    html.har-menyknapp .lab-nav-dd:hover > .lab-nav-dd-menu,
+    html.har-menyknapp .lab-nav-dd:focus-within > .lab-nav-dd-menu { display: block; transform: none; }
+    html.har-menyknapp .lab-nav-dd.lab-nav-dd-stangd > .lab-nav-dd-menu { display: none; }
+    html.har-menyknapp .lab-nav .lab-nav-dd-menu a,
+    html.har-menyknapp .lab-nav-dd-grupp-trigger { padding: 11px 10px; font-size: 15px; }
+}
+
+/* ── Sökikonen: förstoringsglas i stället för glyfen ⌕ ───────────────── */
+.lab-search-icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin-right: 2px;
+    font-size: 0;
+    color: transparent;
+    background: var(--lab-ink-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ── Teorins rutor ────────────────────────────────────────────────────────
+   Samma fyra familjer som förut, så att typerna går att skilja åt, men i
+   den nya paletten och med samma form: tunn kant, rak hörnradie och en
+   tjockare linje i överkant i rutans egen färg (som linjen över ett fält i
+   en teknisk ritning).
+     formel, tips          grönt   (det man räknar med)
+     demo, härledning,     cinnober (resonemang, introduktion, kuriosa)
+     kuriosa, förklaring
+     fördjupning           kobolt  (sidospår)
+     exempel, sammanfatt.  vitt med bläcklinje
+   Färgerna är valda för läsbarhet: rubrikfärgen har minst 6:1 mot rutans
+   botten, och bottnarna är ljusa nog för brödtext i bläck. */
+.lab-block {
+    --blk-bg: var(--lab-bg-panel);
+    --blk-kant: var(--lab-line-strong);
+    --blk-linje: var(--lab-ink);
+    --blk-titel: var(--lab-ink);
+}
+.lab-block:is(.lab-block-formel, .lab-block-tips, .lab-block-demo, .lab-block-harledning, .lab-block-härledning, .lab-block-kuriosa, .lab-block-fordjupning, .lab-block-fördjupning, .lab-block-exempel, .lab-block-sammanfattning, .lab-block-sampunkt) {
+    background: var(--blk-bg);
+    border: 1px solid var(--blk-kant);
+    border-top: 3px solid var(--blk-linje);
+    border-radius: var(--lab-radie);
+}
+.lab-block:is(.lab-block-formel, .lab-block-tips, .lab-block-demo, .lab-block-harledning, .lab-block-härledning, .lab-block-kuriosa, .lab-block-fordjupning, .lab-block-fördjupning, .lab-block-exempel, .lab-block-sammanfattning, .lab-block-sampunkt) > .lab-block-title { color: var(--blk-titel); }
+.lab-block-formel,
+.lab-block-tips {
+    --blk-bg: #e9f1e6;
+    --blk-kant: #a9c6a1;
+    --blk-linje: #3d7a37;
+    --blk-titel: #285223;
+}
+.lab-block-demo,
+.lab-block-harledning,
+.lab-block-härledning,
+.lab-block-kuriosa {
+    --blk-bg: #fbece4;
+    --blk-kant: #e6b9a5;
+    --blk-linje: var(--lab-accent);
+    --blk-titel: #8a2c0e;
+}
+.lab-block-fordjupning,
+.lab-block-fördjupning {
+    --blk-bg: #e8ecfb;
+    --blk-kant: #aeb9e6;
+    --blk-linje: var(--lab-accent-2);
+    --blk-titel: #1a338f;
+}
+.lab-block-exempel,
+.lab-block-sammanfattning {
+    --blk-bg: var(--lab-bg-panel);
+    --blk-kant: var(--lab-line-strong);
+    --blk-linje: var(--lab-ink);
+    --blk-titel: var(--lab-ink);
+}
+/* Härledningen i formelrutan och den fristående förklaringen. */
+.lab-block-formel > details.formel-harledning {
+    background: #fbece4;
+    border-top: 1px solid #e6b9a5;
+    border-radius: 0;
+    margin-bottom: -18px;
+}
+.formel-harledning > summary { color: #8a2c0e; }
+.formel-harledning > summary:focus-visible { outline-color: var(--lab-accent-2); }
+details.lab-forklaring {
+    background: #fbece4;
+    border: 1px solid #e6b9a5;
+    border-top: 3px solid var(--lab-accent);
+    border-radius: var(--lab-radie);
+}
+details.lab-forklaring[open] > summary { border-bottom-color: #ecc8b8; }
+/* Sammanfattningens kort. */
+.lab-block-sammanfattning .lab-block-sampunkt {
+    --blk-bg: var(--lab-bg);
+    --blk-kant: var(--lab-line);
+    --blk-linje: var(--lab-accent-2);
+    border-top-width: 2px;
+}
+.lab-block-sammanfattning .lab-block-sampunkt > .lab-block-title {
+    font-size: 0.82em;
+    color: var(--lab-accent-2);
+}
+
+/* "Skapad av Sam Skoglund" i sidfötterna: vanlig textlänk till om.html, samma
+   storlek som texten runt omkring och aldrig radbruten mitt i namnet. */
+.lab-skapare { white-space: nowrap; color: inherit; }
+a.lab-skapare {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 3px;
+}
+a.lab-skapare:hover { color: var(--lab-accent) !important; }
+
+/* Kvarvarande versaletiketter. */
+.lab-search-result-kind,
+.lab-graf-reset,
+.lab-submit,
+.lab-ovningsblad-niva { text-transform: none; letter-spacing: 0; }
+
+/* ── Menyer och sökruta i identiteten (granskningen 2026-11-30) ──────────
+   Rullgardinerna och sökrutan hade kvar den äldre stilen: pillerformer,
+   14 px hörn och mjuka skuggor. Konceptet säger 3 px hörn, inga piller
+   och hårfina linjer i stället för skuggor. */
+.lab-nav > a,
+.lab-nav-dd-trigger { border-radius: var(--lab-radie); }
+.lab-nav-dd-menu,
+.lab-nav-dd-undermeny {
+    border-radius: var(--lab-radie);
+    border: 1px solid var(--lab-ink);
+    box-shadow: none;
+    background: #fff;
+}
+.lab-nav .lab-nav-dd-menu a,
+.lab-nav-dd-grupp-trigger { border-radius: 0; }
+.lab-nav .lab-nav-dd-menu a:hover,
+.lab-nav-dd-grupp:hover > .lab-nav-dd-grupp-trigger,
+.lab-nav-dd-grupp:focus-within > .lab-nav-dd-grupp-trigger { background: var(--lab-bg); }
+.lab-search--in-header .lab-search-input-wrap { border-radius: var(--lab-radie); }
+.lab-search--in-header .lab-search-results {
+    border-radius: var(--lab-radie);
+    border-color: var(--lab-ink);
+    box-shadow: none;
+}
+@media (max-width: 600px) {
+    .lab-nav-dd-undermeny,
+    html.har-menyknapp .lab-nav .lab-nav-dd-menu { border: 0; background: transparent; }
+    html.har-menyknapp .lab-nav .lab-nav-dd-menu { border-left: 2px solid var(--lab-signal); }
 }

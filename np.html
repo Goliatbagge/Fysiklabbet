@@ -15,7 +15,7 @@
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script>window.__CB = String(Date.now());</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
@@ -33,9 +33,9 @@
             font-size: clamp(30px, 4.6vw, 44px);
             line-height: 1.08;
             margin: 18px 0 12px;
-            font-weight: 400;
+            font-weight: 700;
         }
-        .np-hero-title em { color: var(--lab-accent); }
+        .np-hero-title em { color: inherit; font-style: normal; }
         .np-lede {
             color: var(--lab-ink-soft);
             max-width: 62ch;
@@ -73,7 +73,7 @@
         }
         .np-kursrubrik {
             font-family: var(--lab-font-display);
-            font-weight: 400;
+            font-weight: 700;
             font-size: 22px;
             color: var(--lab-ink);
             margin: 0 0 16px;
@@ -114,7 +114,7 @@
         }
         .np-kurshopp a:hover { border-color: var(--lab-line-strong); color: var(--lab-ink) !important; }
         .np-amnesrubrik {
-            font-family: var(--lab-font-display); font-weight: 400;
+            font-family: var(--lab-font-display); font-weight: 700;
             font-size: clamp(26px, 3.4vw, 32px); margin: 8px 0 18px;
         }
         .np-kursrubrik .np-kurskort {
@@ -186,7 +186,7 @@
         }
         .np-provcell.har-losning .np-provknapp { border-color: var(--lab-ink); }
         .np-provknapp.is-utan-fil { background: none; border-style: dashed; }
-        .np-provknapp-namn { font-family: var(--lab-font-display); font-size: 19px; line-height: 1.2; }
+        .np-provknapp-namn { font-family: var(--lab-font-display); font-weight: 700; font-size: 19px; line-height: 1.2; }
         .np-provknapp-under {
             display: inline-flex; align-items: center; gap: 5px;
             font-size: 12.5px; color: var(--lab-ink-soft);
@@ -215,8 +215,8 @@
         .np-kursgrid + .np-kursgrid { margin-top: 12px; }
         /* Spåretiketten över varje rad med matematikkurser. */
         .np-spar-etikett {
-            margin: 22px 0 8px 2px; font-family: var(--lab-font-mono); font-size: 12px;
-            letter-spacing: 0.06em; color: var(--lab-ink-muted);
+            margin: 22px 0 8px 2px; font-family: var(--lab-font-sans); font-size: 13px;
+            letter-spacing: 0; color: var(--lab-ink-muted);
         }
         .np-amnesrubrik + .np-spar-etikett { margin-top: 0; }
         .np-kursgrid-spar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -228,7 +228,7 @@
             transition: transform .08s ease, box-shadow .08s ease, border-color .12s ease;
         }
         .np-kurskort-knapp:hover { transform: translateY(-1px); border-color: var(--lab-ink); box-shadow: 0 3px 10px rgba(15, 22, 32, 0.10); }
-        .np-kurskort-kort { font-family: var(--lab-font-display); font-size: 26px; line-height: 1.05; }
+        .np-kurskort-kort { font-family: var(--lab-font-display); font-weight: 700; font-size: 21px; line-height: 1.1; letter-spacing: -0.02em; }
         .np-kursniva { font-size: 15px; color: var(--lab-ink-soft); margin: 0 0 16px; }
         .np-kurskort-namn { font-size: 14px; color: var(--lab-ink-soft); line-height: 1.35; }
         .np-kurskort-meta { font-size: 12.5px; color: var(--lab-ink-muted); margin-top: 4px; }
@@ -348,7 +348,7 @@
         }
         .np-delprov-kort h3 {
             font-family: var(--lab-font-display);
-            font-weight: 400;
+            font-weight: 700;
             font-size: 20px;
             margin: 0 0 6px;
         }
@@ -394,7 +394,7 @@
             gap: 8px;
         }
         .np-uppgift-nr {
-            font-family: var(--lab-font-display);
+            font-family: var(--lab-font-display); font-weight: 700;
             font-size: 19px;
         }
         .np-uppgift-omrade {
@@ -402,9 +402,9 @@
             color: var(--lab-ink-soft);
         }
         .np-poang {
-            font-family: var(--lab-font-mono);
-            font-size: 11.5px;
-            letter-spacing: .04em;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
+            letter-spacing: 0;
             color: var(--lab-ink-muted);
             white-space: nowrap;
         }
@@ -418,10 +418,10 @@
             margin: 4px 0 14px;
         }
         .np-chip {
-            font-family: var(--lab-font-mono);
-            font-size: 11px;
-            letter-spacing: .06em;
-            text-transform: uppercase;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
+            letter-spacing: 0;
+            text-transform: none;
             border: 1px solid var(--lab-line-strong);
             border-radius: 999px;
             padding: 4px 11px;
@@ -526,10 +526,10 @@
             .np-fraga-fast .np-figur svg { max-height: 22vh; }
         }
         .np-kortlabel {
-            font-family: var(--lab-font-mono);
-            font-size: 11px;
-            letter-spacing: .09em;
-            text-transform: uppercase;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
+            letter-spacing: 0;
+            text-transform: none;
             display: block;
             margin-bottom: 10px;
         }
@@ -550,7 +550,7 @@
         }
         /* Markör när en ny deluppgift (a, b, …) börjar i flödet */
         .np-delmark {
-            font-family: var(--lab-font-display);
+            font-family: var(--lab-font-display); font-weight: 700;
             font-size: 19px;
             line-height: 1.2;
             margin: 2px 0 8px;
@@ -568,22 +568,22 @@
         }
         /* Uppgiftsnummer (t.ex. "17a") — liten, dämpad rad överst i steget */
         .np-steg-uppgnr {
-            font-family: var(--lab-font-mono);
-            font-size: 10px;
-            letter-spacing: .08em;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
+            letter-spacing: 0;
             color: var(--lab-ink-muted);
             white-space: nowrap;
         }
         .np-steg-nr {
-            font-family: var(--lab-font-mono);
-            font-size: 11px;
-            letter-spacing: .08em;
-            text-transform: uppercase;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
+            letter-spacing: 0;
+            text-transform: none;
             color: var(--lab-accent-2);
             white-space: nowrap;
         }
         .np-steg-titel {
-            font-family: var(--lab-font-display);
+            font-family: var(--lab-font-display); font-weight: 700;
             font-size: 19px;
             line-height: 1.2;
         }
@@ -615,10 +615,10 @@
             margin-top: 14px;
         }
         .np-delsvar .np-delsvar-label {
-            font-family: var(--lab-font-mono);
-            font-size: 10.5px;
-            letter-spacing: .08em;
-            text-transform: uppercase;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
+            letter-spacing: 0;
+            text-transform: none;
             color: var(--lab-accent);
             white-space: nowrap;
         }
@@ -646,8 +646,8 @@
             border: none;
         }
         .np-bedomning td:last-child {
-            font-family: var(--lab-font-mono);
-            font-size: 12px;
+            font-family: var(--lab-font-sans);
+            font-size: 13px;
             white-space: nowrap;
             color: var(--lab-accent-2);
             text-align: right;
@@ -719,14 +719,14 @@
         .np-kalkyl th {
             background: var(--lab-bg-raised);
             font-weight: 600;
-            font-family: var(--lab-font-mono);
-            font-size: 11.5px;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
             text-align: center;
         }
         .np-kalkyl td.np-kalkyl-radnr {
             background: var(--lab-bg-raised);
-            font-family: var(--lab-font-mono);
-            font-size: 11.5px;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
             text-align: center;
             min-width: 30px;
         }
@@ -776,7 +776,7 @@
 
         .np-sektionsrubrik {
             font-family: var(--lab-font-display);
-            font-weight: 400;
+            font-weight: 700;
             font-size: 24px;
             margin: 30px 0 6px;
         }
@@ -864,10 +864,10 @@
             margin: 0 0 14px;
         }
         .np-utgatt-rubrik {
-            font-family: var(--lab-font-mono);
-            font-size: 11px;
-            letter-spacing: .09em;
-            text-transform: uppercase;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
+            letter-spacing: 0;
+            text-transform: none;
             color: var(--lab-ink-muted);
             display: block;
             margin-bottom: 7px;
@@ -944,9 +944,9 @@
             color: var(--lab-accent);
         }
         .np-teori-num {
-            font-family: var(--lab-font-mono);
-            font-size: 11px;
-            letter-spacing: .04em;
+            font-family: var(--lab-font-sans);
+            font-size: 12.5px;
+            letter-spacing: 0;
             color: var(--lab-ink-muted);
         }
         .np-teori-lank:hover .np-teori-num { color: var(--lab-accent); }
@@ -1622,8 +1622,8 @@
         function Footer() {
             return (
                 <footer className="lab-section lab-footer">
-                    <span>© 2025 FYSIKLABBET</span>
-                    <span>SKAPAD FÖR GYMNASIEELEVER</span>
+                    <span>© 2025 Fysiklabbet</span>
+                    <span>Skapad av <a className="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever</span>
                 </footer>
             );
         }
@@ -2703,5 +2703,6 @@
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+<script src="sidhuvud.js" defer></script>
 </body>
 </html>

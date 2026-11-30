@@ -134,28 +134,28 @@
 <link rel="stylesheet" href="styles-laborans.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Poppins:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <style>
 :root {
-  --bg: #f3eee4;
-  --bg2: #ebe4d4;
-  --panel: #fffdf9;
-  --ink: #0f1620;
-  --soft: #3f4a5c;
-  --muted: #69655c;
-  --line: rgba(15, 22, 32, 0.10);
-  --line2: rgba(15, 22, 32, 0.20);
-  --accent: #c8324a;
-  --accent-soft: rgba(200, 50, 74, 0.08);
-  --blue: #1c3d6b;
+  --bg: #f4f5f1;
+  --bg2: #e8eae4;
+  --panel: #ffffff;
+  --ink: #121614;
+  --soft: #3b4440;
+  --muted: #5c6560;
+  --line: rgba(18, 22, 20, 0.12);
+  --line2: rgba(18, 22, 20, 0.24);
+  --accent: #c23a15;
+  --accent-soft: rgba(194, 58, 21, 0.08);
+  --blue: #1f3fbf;
   --area: #8fb8d8;
   --green: #3f7a34;
-  --shadow: 0 1px 2px rgba(15, 22, 32, 0.05), 0 12px 32px -18px rgba(15, 22, 32, 0.28);
-  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --serif: "Instrument Serif", Georgia, serif;
+  --shadow: 0 1px 0 rgba(18, 22, 20, 0.06), 0 14px 30px -22px rgba(18, 22, 20, 0.35);
+  --sans: "Schibsted Grotesk", "DM Sans", system-ui, -apple-system, sans-serif;
+  --mono: "Martian Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --serif: "Red Hat Display", "Schibsted Grotesk", system-ui, sans-serif;
   --math: Poppins, "DM Sans", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -179,8 +179,8 @@ i.v, .v i, .sym i { font-family: var(--math); font-style: italic; }
 /* ---------- Sidhuvud ---------- */
 .top { display: flex; align-items: center; gap: 22px; padding: 14px 22px 12px; }
 .titles { flex: 1; min-width: 0; }
-.titles h1 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; margin: 0; letter-spacing: -.01em; }
-.titles h1 em { color: var(--accent); }
+.titles h1 { font-family: var(--serif); font-weight: 900; font-size: 34px; line-height: 1; margin: 0; letter-spacing: -0.025em; }
+.titles h1 em { color: inherit; font-style: normal; }
 .titles p { margin: 5px 0 0; color: var(--soft); font-size: 13.5px; }
 .actions { display: flex; align-items: center; gap: 8px; }
 .tabs { display: inline-flex; background: var(--bg2); border-radius: 12px; padding: 3px; gap: 2px; }
@@ -216,7 +216,7 @@ body:not(.avancerad) .tabs { display: none; }
 .tool { height: calc(100vh - var(--hdr, 80px)); min-height: 640px; display: flex; flex-direction: column; }
 .app { flex: 1; min-height: 0; display: grid; grid-template-columns: 262px minmax(0, 1fr) 312px; gap: 14px; padding: 0 22px 20px; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: auto; scrollbar-width: thin; }
-.eyebrow { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .left { padding: 16px 14px 14px; }
 .right { padding: 16px 16px 18px; }
 .center { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -294,12 +294,12 @@ input[type=range] { width: 100%; margin: 8px 0 0; accent-color: var(--ink); heig
 .qsym { font: 400 13px/1.4 var(--sans); color: var(--muted); margin-top: 2px; }
 .qsym i { font-family: var(--math); }
 .qans { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; padding: 6px 4px 4px 18px; border-left: 1px solid var(--line); cursor: text; }
-.qans-l { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.qans-l { font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .qans-v { display: inline-flex; align-items: baseline; gap: 4px; }
-.qans-v input { width: 3.9em; border: 0; border-bottom: 2px dashed transparent; background: none; font: 400 46px/1 var(--serif); color: var(--blue); text-align: right; outline: none; padding: 0; transition: border-color .15s; }
+.qans-v input { width: 3.9em; border: 0; border-bottom: 2px dashed transparent; background: none; font: 700 46px/1 var(--serif); color: var(--blue); text-align: right; outline: none; padding: 0; transition: border-color .15s; }
 .qans:hover .qans-v input, .qans-v input:focus { border-bottom-color: rgba(28, 61, 107, .45); }
 .qans-v input.bad { color: var(--accent); }
-.qans-v .pc { font: 400 30px var(--serif); color: var(--blue); }
+.qans-v .pc { font: 700 30px var(--serif); color: var(--blue); }
 .qans-d { font-size: 12px; color: var(--muted); }
 .sbar-hint { font-size: 12px; color: var(--muted); margin: -2px 0 0 2px; }
 .sbar-hint.warn { color: var(--accent); }
@@ -316,7 +316,7 @@ input[type=range] { width: 100%; margin: 8px 0 0; accent-color: var(--ink); heig
 
 /* Högerpanelen */
 .res { padding: 4px 2px 14px; border-bottom: 1px solid var(--line); }
-.res .big { font: 400 46px/1 var(--serif); color: var(--ink); margin-top: 8px; letter-spacing: -.01em; }
+.res .big { font: 700 46px/1 var(--serif); color: var(--ink); margin-top: 8px; letter-spacing: -0.025em; }
 .res .big small { font: 600 15px var(--sans); color: var(--blue); margin-left: 8px; letter-spacing: 0; }
 .res p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--soft); }
 .res p.words { font-size: 15px; color: var(--ink); }
@@ -362,7 +362,7 @@ input[type=range] { width: 100%; margin: 8px 0 0; accent-color: var(--ink); heig
 .minlangd .cnt input { font-weight: 600; }
 .minrad { margin-top: 10px; }
 .minrad + .minrad { padding-top: 10px; border-top: 1px solid rgba(63, 122, 52, .2); }
-.minbig { font: 400 38px/1 var(--serif); color: var(--green); }
+.minbig { font: 700 38px/1 var(--serif); color: var(--green); }
 .mintxt { font-size: 14px; color: var(--ink); margin-top: 3px; }
 .minrad .note { margin-top: 4px; }
 .cnt-out { margin-top: 8px; font-size: 13.5px; color: var(--ink); line-height: 1.5; }
@@ -444,7 +444,7 @@ details.datab summary { cursor: pointer; font-size: 13px; font-weight: 600; colo
 /* ---------- Texten om verktyget ---------- */
 .seo { border-top: 1px solid var(--line2); background: var(--panel); }
 .seo-inner { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; color: var(--soft); font-size: 16.5px; line-height: 1.7; }
-.seo h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--ink); margin: 52px 0 14px; letter-spacing: -.01em; }
+.seo h2 { font-family: var(--serif); font-weight: 800; font-size: 32px; line-height: 1.15; color: var(--ink); margin: 52px 0 14px; letter-spacing: -0.025em; }
 .seo h2:first-of-type { margin-top: 10px; }
 .seo p { margin: 0 0 14px; }
 .seo b { color: var(--ink); font-weight: 600; }
@@ -468,8 +468,10 @@ details.datab summary { cursor: pointer; font-size: 13px; font-weight: 600; colo
 .seo-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 16px; border-radius: 11px; background: var(--ink); color: #fff; text-decoration: none; font: 600 14px var(--sans); }
 .seo-cta:hover { background: #22324a; }
 .kallor { font-size: 14px; }
-.sidfot { text-align: center; padding: 26px 16px 40px; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sidfot { text-align: center; padding: 26px 16px 40px; font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .sidfot a { color: inherit; text-decoration: none; margin: 0 8px; }
+.sidfot > span { margin: 0 8px; }
+.sidfot > span a { margin: 0; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .sidfot a:hover { color: var(--ink); }
 @media (max-width: 600px) {
   .seo-inner { padding: 40px 18px 56px; font-size: 16px; }
@@ -703,7 +705,7 @@ details.datab summary { cursor: pointer; font-size: 13px; font-weight: 600; colo
     </ul>
   </div>
 </article>
-<footer class="sidfot"><a href="index.html">Fysiklabbet</a>·<a href="om.html">Om</a>·<a href="kontakt.html">Kontakt</a></footer>
+<footer class="sidfot"><a href="index.html">Fysiklabbet</a>·<span>Skapad av <a class="lab-skapare" href="om.html">Sam Skoglund</a></span>·<a href="kontakt.html">Kontakt</a></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -715,5 +717,6 @@ details.datab summary { cursor: pointer; font-size: 13px; font-weight: 600; colo
         data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
 <!-- Glödlampan nere till höger: besökarens synpunkter på sidan. -->
 <script src="feedback.js" defer></script>
+<script src="sidhuvud.js" defer></script>
 </body>
 </html>

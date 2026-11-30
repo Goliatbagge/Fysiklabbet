@@ -80,16 +80,16 @@
     const style = document.createElement('style');
     style.textContent = [
         '.secnav{display:flex;gap:8px;flex-wrap:wrap;max-width:1400px;',
-        'margin:14px auto 0;padding:0 2rem;font-family:Poppins,sans-serif;box-sizing:border-box;}',
+        'margin:14px auto 0;padding:0 2rem;font-family:var(--lab-font-sans,Poppins,sans-serif);box-sizing:border-box;}',
         '.secnav a,.secnav .secnav-cur{display:flex;flex-direction:column;gap:1px;',
         'background:var(--lab-bg,#f3eee4);color:var(--lab-ink,#0f1620);',
-        'border:1px solid var(--lab-line-strong,rgba(15,22,32,0.28));border-radius:10px;',
+        'border:1px solid var(--lab-line-strong,rgba(15,22,32,0.28));border-radius:3px;',
         'padding:8px 18px;text-decoration:none;min-width:116px;transition:border-color .15s ease;}',
         '.secnav a:hover{border-color:var(--lab-accent,#c8324a);}',
         '.secnav .secnav-cur{background:var(--lab-ink,#0f1620);color:var(--lab-bg,#f3eee4);',
-        'border-color:var(--lab-ink,#0f1620);cursor:default;}',
-        '.secnav .secnav-tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;',
-        'opacity:.65;font-family:var(--lab-font-mono,monospace);}',
+        'border-color:var(--lab-ink,#0f1620);cursor:default;box-shadow:inset 0 -3px 0 var(--lab-accent,#c23a15);}',
+        '.secnav .secnav-tag{font-size:12px;font-weight:500;',
+        'opacity:.72;}',
         // overflow-wrap: ett långt simuleringsnamn utan mellanslag
         // ("Gaffelbalansen") ska brytas i stället för att spilla ut ur rutan.
         '.secnav .secnav-title{font-weight:600;font-size:15px;overflow-wrap:anywhere;}',

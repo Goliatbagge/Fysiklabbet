@@ -240,3 +240,24 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   `.shots/genomgang-video/fy2-1.5/yt/` eller en egen skärmdump av spelaren
   i avsnittet. Fler filmer i kapitlet kan teasas öppet, utan datumlöfte.
   Bocka av här när brevet är skrivet.
+
+- **Nytt verktyg, Slumpa uppgifter: SKA MED I BREVET 2026-12-06**
+  (uttryckligt önskemål 2026-11-30: "nämn det här nya verktyget i nästa
+  veckas nyhetsbrev"). Lanserat 2026-11-30 (commits 098270bd, 52e4d1b9,
+  9252353a): `https://fysiklabbet.se/slumpa-uppgifter.html`, i menyn under
+  Resurser > Verktyg > Matematik och > Fysik. Raden finns redan i UPDATES i
+  index.html. Ge det en egen punkt med bild under "Nytt på Fysiklabbet".
+  Det här ska fram:
+  - Välj kurs (matematiken grupperad i b-spåret och c-spåret, fysik nivå 1
+    och 2), kryssa i ett eller flera kapitel och en eller flera
+    svårighetsgrader (Grund, Mellan, Avancerad), så slumpas uppgifter fram
+    ur över 4 000 övningar på sajten.
+  - Varje uppgift har svar och lösningsförslag, och de flesta rättas direkt
+    när man skriver in sitt svar. Passar inte en uppgift byter man ut den
+    med Byt uppgift.
+  - För läraren: Kopiera länk ger hela klassen exakt samma uppgifter i samma
+    ordning, och uppgifterna går att skriva ut. Bra inför ett prov eller som
+    blandad repetition i slutet av en lektion.
+  Ta en egen skärmdump av sidan med några slumpade uppgifter (valpanelen
+  till vänster syns). Länka med `?amne=matematik` eller utan parameter, inte
+  till en adress med `&u=`. Bocka av här när brevet är skrivet.

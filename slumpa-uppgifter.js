@@ -30,7 +30,13 @@
     const BOKSTAV_NIVA = { g: 1, m: 2, a: 3 };
     const AMNEN = [{ kod: 'ma', namn: 'Matematik', param: 'matematik' }, { kod: 'fy', namn: 'Fysik', param: 'fysik' }];
     const KURS_ORDNING = ['ma1b', 'ma1c', 'ma2b', 'ma2c', 'ma3b', 'ma3c', 'ma4', 'fy1', 'fy2'];
-    const KORT = { fy1: 'Fysik 1', fy2: 'Fysik 2', ma1b: 'Ma 1b', ma1c: 'Ma 1c', ma2b: 'Ma 2b', ma2c: 'Ma 2c', ma3b: 'Ma 3b', ma3c: 'Ma 3c', ma4: 'Ma 4' };
+    // Kursnamnen som i Ämne-menyn. De gamla beteckningarna (Ma 3b, Fysik 1)
+    // används inte längre på sajten.
+    const KORT = {
+        fy1: 'Fysik nivå 1', fy2: 'Fysik nivå 2',
+        ma1b: 'Matematik nivå 1b', ma1c: 'Matematik nivå 1c', ma2b: 'Matematik nivå 2b', ma2c: 'Matematik nivå 2c',
+        ma3b: 'Matematik – fortsättning 1b', ma3c: 'Matematik – fortsättning 1c', ma4: 'Matematik – fortsättning 2',
+    };
     const KURSNAMN_KORT = {
         fy1: 'Nivå 1', fy2: 'Nivå 2',
         ma1b: 'Nivå 1b', ma1c: 'Nivå 1c', ma2b: 'Nivå 2b', ma2c: 'Nivå 2c',

@@ -129064,7 +129064,7 @@ $$`,
 
 $x = 3$, $y = 6$: första ekvationen ger $y = 2 \\cdot 3 = 6$ (stämmer), andra ger $y = 3 + 3 = 6$ (stämmer).
 
-Övriga par passar bara i den ena ekvationen — till exempel $x = 2$, $y = 4$ stämmer i $y = 2x$ men inte i $y = x + 3$ (som ger 5).
+Övriga par passar bara i den ena ekvationen. Till exempel $x = 2$, $y = 4$ stämmer i $y = 2x$ men inte i $y = x + 3$ (som ger 5).
 
 **Svar:** $x = 3$, $y = 6$`,
         },
@@ -129078,7 +129078,7 @@ y = 4x - 3
 \\end{cases}
 $$`,
             answer: { value: 0, unit: '' },
-            solution: `Båda linjerna har samma $k$-värde (4) men olika $m$-värden (1 respektive −3). Linjerna är alltså parallella och skär aldrig varandra — systemet saknar lösningar.
+            solution: `Båda linjerna har samma $k$-värde (4) men olika $m$-värden (1 respektive −3). Linjerna är alltså parallella och skär aldrig varandra, så systemet saknar lösningar.
 
 **Svar:** 0 lösningar (linjerna är parallella)`,
         },
@@ -129103,7 +129103,7 @@ $$`,
 
 $$ 2y = 4x + 6 \\iff y = 2x + 3 $$
 
-Det är **samma linje** som den första ekvationen — samma $k$-värde och samma $m$-värde. Varje punkt på linjen är en gemensam lösning, så systemet har oändligt många lösningar.
+Det är **samma linje** som den första ekvationen: samma $k$-värde och samma $m$-värde. Varje punkt på linjen är en gemensam lösning, så systemet har oändligt många lösningar.
 
 **Svar:** Oändligt många lösningar`,
         },
@@ -129126,16 +129126,16 @@ $$ a = 2a - 3 $$
 
 $$ 3 = 2a - a = a $$
 
-Kontroll: $a = 3$ ger linjerna $y = 3x - 1$ och $y = 3x + 4$ — parallella, inga gemensamma punkter.
+Kontroll: $a = 3$ ger linjerna $y = 3x - 1$ och $y = 3x + 4$, som är parallella och saknar gemensamma punkter.
 
 **Svar:** $a = 3$`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Linjerna $y = x + 1$, $y = 3 - x$ och $y = kx + 5$ skär varandra i **en och samma punkt**. Bestäm $k$.`,
             answer: { value: -3, unit: '' },
-            solution: `Nyckelinsikten: den gemensamma punkten måste vara skärningspunkten mellan de två första linjerna — den tredje linjen måste sedan gå genom just den punkten.
+            solution: `Nyckelinsikten: den gemensamma punkten måste vara skärningspunkten mellan de två första linjerna. Den tredje linjen måste sedan gå genom just den punkten.
 
 **Steg 1.** Skärningen mellan $y = x + 1$ och $y = 3 - x$:
 
@@ -129154,6 +129154,600 @@ $$ k = 2 - 5 = -3 $$
 Kontroll: $y = -3x + 5$ ger $y = -3 + 5 = 2$ vid $x = 1$. Stämmer!
 
 **Svar:** $k = -3$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar graferna till ekvationerna i ekvationssystemet
+$$
+\\begin{cases}
+y = x + 1 \\\\
+y = -2x - 5
+\\end{cases}
+$$
+Lös ekvationssystemet grafiskt.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 274 300" width="372" height="407" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två räta linjer i ett koordinatsystem: y lika med x plus 1 stiger och y lika med minus 2x minus 5 faller brant. Linjerna skär varandra i tredje kvadranten."><line x1="22" y1="270" x2="22" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="270" x2="48" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="74" y1="270" x2="74" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100" y1="270" x2="100" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="126" y1="270" x2="126" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="152" y1="270" x2="152" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="178" y1="270" x2="178" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204" y1="270" x2="204" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="230" y1="270" x2="230" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="270" x2="230" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="244" x2="230" y2="244" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="218" x2="230" y2="218" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="192" x2="230" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="166" x2="230" y2="166" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="140" x2="230" y2="140" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="114" x2="230" y2="114" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="88" x2="230" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="62" x2="230" y2="62" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="36" x2="230" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="140" x2="240" y2="140" stroke="#1f2530" stroke-width="1.6"/><polygon points="248,140 238,135.5 238,144.5" fill="#1f2530"/><line x1="152" y1="270" x2="152" y2="26" stroke="#1f2530" stroke-width="1.6"/><polygon points="152,18 147.5,28 156.5,28" fill="#1f2530"/><text x="248" y="158" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="161" y="28" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="48" y="156" font-size="12" text-anchor="middle" fill="#1f2530">−4</text><text x="74" y="156" font-size="12" text-anchor="middle" fill="#1f2530">−3</text><text x="100" y="134" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="178" y="156" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="204" y="156" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="230" y="156" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="158" y="248" font-size="12" text-anchor="start" fill="#1f2530">−4</text><text x="158" y="222" font-size="12" text-anchor="start" fill="#1f2530">−3</text><text x="158" y="196" font-size="12" text-anchor="start" fill="#1f2530">−2</text><text x="158" y="170" font-size="12" text-anchor="start" fill="#1f2530">−1</text><text x="146" y="118" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="146" y="92" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="146" y="66" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="146" y="40" font-size="12" text-anchor="end" fill="#1f2530">4</text><line x1="22" y1="244" x2="230" y2="36" stroke="#2563c9" stroke-width="2.2"/><text x="175.4" y="114" font-size="13" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> + 1</text><line x1="35" y1="36" x2="152" y2="270" stroke="#4a7d3a" stroke-width="2.2"/><text x="63.6" y="69.8" font-size="13" text-anchor="start" fill="#4a7d3a"><tspan font-style="italic">y</tspan> = −2<tspan font-style="italic">x</tspan> − 5</text></svg>`,
+            answer: { value: -2, unit: '' },
+            delsvar: [
+                { value: -2, unit: '', etikett: '$x =$' },
+                { value: -1, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Lösningen är skärningspunktens koordinater. Linjerna skär varandra i tredje kvadranten, två steg till vänster om $y$-axeln och ett steg nedanför $x$-axeln, alltså i punkten (−2, −1).
+
+Kontroll i båda ekvationerna med $x = -2$:
+
+$$ y = -2 + 1 = -1 $$
+
+$$ y = -2 \\cdot (-2) - 5 = 4 - 5 = -1 $$
+
+Båda ger $y = -1$, så talparet passar i båda ekvationerna.
+
+**Svar:** $x = -2$ och $y = -1$`,
+        },
+        {
+            level: 1,
+            question: `Hur många lösningar har ekvationssystemet
+$$
+\\begin{cases}
+y = -3x + 2 \\\\
+y = 2x + 2
+\\end{cases}
+$$`,
+            choices: [
+                `Ingen lösning`,
+                `Oändligt många lösningar`,
+                `Exakt en lösning`,
+                `Exakt två lösningar`,
+            ],
+            correct: 2,
+            solution: `Vi jämför $k$-värdena först. Den första linjen har $k = -3$ och den andra $k = 2$. Linjerna lutar alltså olika och skär varandra i exakt en punkt. Att $m$-värdena är lika (båda är 2) spelar ingen roll: det betyder bara att linjerna skär varandra på $y$-axeln, i punkten (0, 2).
+
+**Svar:** Exakt en lösning`,
+        },
+        {
+            level: 1,
+            question: `Tabellen visar några lösningar till var och en av ekvationerna $y = 2x + 1$ och $y = -x + 7$.
+
+| $x$ | −1 | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- | --- |
+| $y = 2x + 1$ | −1 | 1 | 3 | 5 | 7 |
+| $y = -x + 7$ | 8 | 7 | 6 | 5 | 4 |
+
+Använd tabellen för att lösa ekvationssystemet
+$$
+\\begin{cases}
+y = 2x + 1 \\\\
+y = -x + 7
+\\end{cases}
+$$`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { value: 2, unit: '', etikett: '$x =$' },
+                { value: 5, unit: '', etikett: '$y =$' },
+            ],
+            solution: `En lösning till ekvationssystemet är ett talpar som passar i **båda** ekvationerna. Vi letar efter den kolumn i tabellen där de två ekvationerna ger samma $y$-värde.
+
+För $x = 2$ ger båda ekvationerna $y = 5$. I alla andra kolumner skiljer sig $y$-värdena åt. I grafisk form är (2, 5) linjernas skärningspunkt.
+
+Kontroll: $2 \\cdot 2 + 1 = 5$ och $-2 + 7 = 5$.
+
+**Svar:** $x = 2$ och $y = 5$`,
+        },
+        {
+            level: 1,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+y = kx + m \\\\
+y = 4 - 3x
+\\end{cases}
+$$
+har oändligt många lösningar. Bestäm $k$ och $m$.`,
+            answer: { value: -3, unit: '' },
+            delsvar: [
+                { value: -3, unit: '', etikett: '$k =$' },
+                { value: 4, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Ett ekvationssystem har oändligt många lösningar när linjerna sammanfaller, alltså när de har samma $k$-värde **och** samma $m$-värde.
+
+Vi skriver den andra ekvationen på formen $y = kx + m$:
+
+$$ y = 4 - 3x \\iff y = -3x + 4 $$
+
+Den har $k = -3$ och $m = 4$. Den första linjen måste ha samma värden.
+
+**Svar:** $k = -3$ och $m = 4$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Skriv ekvationerna på formen $y = kx + m$ och lös sedan ekvationssystemet grafiskt.
+$$
+\\begin{cases}
+3y = 6x - 9 \\\\
+y + 2x = 5
+\\end{cases}
+$$`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { value: 2, unit: '', etikett: '$x =$' },
+                { value: 1, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**Steg 1. Skriv om ekvationerna.** Den första ekvationen divideras med 3 i båda led:
+
+$$ 3y = 6x - 9 $$
+
+$$ \\dfrac{3y}{3} = \\dfrac{6x - 9}{3} $$
+
+$$ y = 2x - 3 $$
+
+I den andra ekvationen subtraherar vi $2x$ i båda led:
+
+$$ y + 2x = 5 $$
+
+$$ y + 2x - 2x = 5 - 2x $$
+
+$$ y = -2x + 5 $$
+
+**Steg 2. Rita linjerna.** Linjen $y = 2x - 3$ skär $y$-axeln i −3 och går två steg upp för varje steg åt höger. Linjen $y = -2x + 5$ skär $y$-axeln i 5 och går två steg ned för varje steg åt höger.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 222 326" width="301" height="442" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Linjerna y lika med 2x minus 3 och y lika med minus 2x plus 5 skär varandra i punkten 2 komma 1."><line x1="22" y1="296" x2="22" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="296" x2="48" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="74" y1="296" x2="74" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100" y1="296" x2="100" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="126" y1="296" x2="126" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="152" y1="296" x2="152" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="178" y1="296" x2="178" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="296" x2="178" y2="296" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="270" x2="178" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="244" x2="178" y2="244" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="218" x2="178" y2="218" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="192" x2="178" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="166" x2="178" y2="166" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="140" x2="178" y2="140" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="114" x2="178" y2="114" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="88" x2="178" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="62" x2="178" y2="62" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="36" x2="178" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="192" x2="188" y2="192" stroke="#1f2530" stroke-width="1.6"/><polygon points="196,192 186,187.5 186,196.5" fill="#1f2530"/><line x1="48" y1="296" x2="48" y2="26" stroke="#1f2530" stroke-width="1.6"/><polygon points="48,18 43.5,28 52.5,28" fill="#1f2530"/><text x="196" y="210" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="57" y="28" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="22" y="208" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="74" y="208" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="100" y="208" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="126" y="208" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="152" y="208" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="178" y="208" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="42" y="248" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="42" y="222" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="42" y="170" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="42" y="144" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="42" y="118" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="42" y="92" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="42" y="66" font-size="12" text-anchor="end" fill="#1f2530">5</text><line x1="35" y1="296" x2="165" y2="36" stroke="#2563c9" stroke-width="2.2"/><text x="74" y="270" font-size="13" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan> = 2<tspan font-style="italic">x</tspan> − 3</text><line x1="35" y1="36" x2="165" y2="296" stroke="#4a7d3a" stroke-width="2.2"/><text x="71.4" y="72.4" font-size="13" text-anchor="start" fill="#4a7d3a"><tspan font-style="italic">y</tspan> = −2<tspan font-style="italic">x</tspan> + 5</text><circle cx="100" cy="166" r="3.6" fill="#c8324a"/><text x="109" y="181" font-size="12" text-anchor="start" fill="#c8324a">(2, 1)</text></svg>
+
+**Steg 3. Läs av skärningspunkten.** Linjerna skär varandra i (2, 1).
+
+Kontroll: $2 \\cdot 2 - 3 = 1$ och $-2 \\cdot 2 + 5 = 1$. Insatt i de ursprungliga ekvationerna: $3 \\cdot 1 = 3$ och $6 \\cdot 2 - 9 = 3$, samt $1 + 2 \\cdot 2 = 5$.
+
+**Svar:** $x = 2$ och $y = 1$`,
+        },
+        {
+            level: 2,
+            question: `Vilket av ekvationssystemen saknar lösningar?`,
+            choices: [
+                `$y = 2x + 1$ och $2y = 4x + 2$`,
+                `$y = 2x + 1$ och $y = -2x + 1$`,
+                `$y - 2x = 1$ och $y = x + 1$`,
+                `$y = 2x + 1$ och $4x - 2y = 6$`,
+            ],
+            correct: 3,
+            solution: `Ett system saknar lösningar när linjerna är parallella: samma $k$-värde men olika $m$-värden. Vi skriver alla ekvationer på formen $y = kx + m$.
+
+- $2y = 4x + 2 \\iff y = 2x + 1$. Samma linje som den första, alltså oändligt många lösningar.
+- $y = 2x + 1$ och $y = -2x + 1$ har olika $k$-värden, alltså en lösning.
+- $y - 2x = 1 \\iff y = 2x + 1$, och $y = x + 1$ har $k = 1$. Olika $k$-värden, alltså en lösning.
+- $4x - 2y = 6$: subtrahera $4x$ i båda led, $-2y = -4x + 6$, och dividera med −2 i båda led, $y = 2x - 3$. Samma $k$-värde som $y = 2x + 1$ men olika $m$-värden, alltså parallella linjer.
+
+**Svar:** $y = 2x + 1$ och $4x - 2y = 6$`,
+        },
+        {
+            level: 2,
+            question: `Två taxibolag tar betalt enligt diagrammet, där $y$ är kostnaden i kronor för en resa som är $x$ km lång. Bolag A tar en startavgift på 60 kr och 15 kr per kilometer. Bolag B tar en startavgift på 120 kr och 10 kr per kilometer.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 400 330" width="543" height="448" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Diagram över taxiresans kostnad y i kronor mot sträckan x i kilometer för bolag A och bolag B. Båda kostnaderna växer linjärt; bolag A startar lägre men växer snabbare."><line x1="34" y1="288" x2="34" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="288" x2="60" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="86" y1="288" x2="86" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="112" y1="288" x2="112" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="138" y1="288" x2="138" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="164" y1="288" x2="164" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190" y1="288" x2="190" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216" y1="288" x2="216" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="288" x2="242" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="268" y1="288" x2="268" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="294" y1="288" x2="294" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="288" x2="294" y2="288" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="264" x2="294" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="240" x2="294" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="216" x2="294" y2="216" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="192" x2="294" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="168" x2="294" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="144" x2="294" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="120" x2="294" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="96" x2="294" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="72" x2="294" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="48" x2="294" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34" y1="288" x2="304" y2="288" stroke="#1f2530" stroke-width="1.6"/><polygon points="312,288 302,283.5 302,292.5" fill="#1f2530"/><line x1="34" y1="288" x2="34" y2="38" stroke="#1f2530" stroke-width="1.6"/><polygon points="34,30 29.5,40 38.5,40" fill="#1f2530"/><text x="312" y="280" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan> (km)</text><text x="43" y="40" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan> (kr)</text><text x="60" y="304" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="86" y="304" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="112" y="304" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="138" y="304" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="164" y="304" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="190" y="304" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="216" y="304" font-size="12" text-anchor="middle" fill="#1f2530">14</text><text x="242" y="304" font-size="12" text-anchor="middle" fill="#1f2530">16</text><text x="268" y="304" font-size="12" text-anchor="middle" fill="#1f2530">18</text><text x="294" y="304" font-size="12" text-anchor="middle" fill="#1f2530">20</text><text x="28" y="268" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="28" y="244" font-size="12" text-anchor="end" fill="#1f2530">80</text><text x="28" y="220" font-size="12" text-anchor="end" fill="#1f2530">120</text><text x="28" y="196" font-size="12" text-anchor="end" fill="#1f2530">160</text><text x="28" y="172" font-size="12" text-anchor="end" fill="#1f2530">200</text><text x="28" y="148" font-size="12" text-anchor="end" fill="#1f2530">240</text><text x="28" y="124" font-size="12" text-anchor="end" fill="#1f2530">280</text><text x="28" y="100" font-size="12" text-anchor="end" fill="#1f2530">320</text><text x="28" y="76" font-size="12" text-anchor="end" fill="#1f2530">360</text><text x="28" y="52" font-size="12" text-anchor="end" fill="#1f2530">400</text><text x="28" y="304" font-size="12" text-anchor="end" fill="#1f2530">0</text><line x1="34" y1="252" x2="294" y2="72" stroke="#2563c9" stroke-width="2.2"/><text x="299.2" y="76.2" font-size="13" text-anchor="start" fill="#2563c9">Bolag A</text><line x1="34" y1="216" x2="294" y2="96" stroke="#c8324a" stroke-width="2.2"/><text x="299.2" y="100.2" font-size="13" text-anchor="start" fill="#c8324a">Bolag B</text></svg>
+
+a) Ställ upp det ekvationssystem som linjerna i diagrammet beskriver.<br>b) Lös ekvationssystemet grafiskt och tolka lösningen.<br>c) Vilket bolag är billigast för en resa på 20 km, och hur mycket billigare är det?`,
+            answer: { value: 12, unit: 'km' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 12, unit: 'km', etikett: '$x =$' },
+                { del: 'b', value: 240, unit: 'kr', etikett: '$y =$' },
+                { del: 'c', value: 40, unit: 'kr', etikett: 'billigare med' },
+            ],
+            solution: `**a)** Kostnaden är startavgiften plus priset per kilometer gånger antalet kilometer. Priset per kilometer är linjens $k$-värde och startavgiften dess $m$-värde.
+
+$$
+\\begin{cases}
+y = 15x + 60 \\\\
+y = 10x + 120
+\\end{cases}
+$$
+
+**Svar:** $y = 15x + 60$ (bolag A) och $y = 10x + 120$ (bolag B)
+
+**b)** Linjerna skär varandra där $x = 12$ och $y = 240$. Kontroll: $15 \\cdot 12 + 60 = 240$ och $10 \\cdot 12 + 120 = 240$.
+
+Lösningen betyder att en resa på 12 km kostar lika mycket, 240 kr, hos båda bolagen.
+
+**Svar:** $x = 12$ och $y = 240$, alltså kostar en resa på 12 km lika mycket (240 kr) hos båda bolagen
+
+**c)** För $x = 20$:
+
+$$ \\text{A: } y = 15 \\cdot 20 + 60 = 360 $$
+
+$$ \\text{B: } y = 10 \\cdot 20 + 120 = 320 $$
+
+Skillnaden är $360 - 320 = 40$ kr. Det stämmer med diagrammet: efter skärningspunkten ligger linjen för B under linjen för A, eftersom B har lägre pris per kilometer.
+
+**Svar:** Bolag B är billigast, 40 kr billigare`,
+        },
+        {
+            level: 2,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+y = kx + m \\\\
+y = -3x + 4
+\\end{cases}
+$$
+saknar lösningar. Linjen $y = kx + m$ går genom punkten (2, 1). Bestäm $k$ och $m$.`,
+            answer: { value: -3, unit: '' },
+            delsvar: [
+                { value: -3, unit: '', etikett: '$k =$' },
+                { value: 7, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Systemet saknar lösningar när linjerna är parallella, alltså när de har samma $k$-värde men olika $m$-värden. Därför är $k = -3$, och den första linjen är $y = -3x + m$.
+
+Linjen går genom (2, 1). Vi sätter in $x = 2$ och $y = 1$ i $y = -3x + m$:
+
+$$ 1 = -3 \\cdot 2 + m $$
+
+$$ 1 = -6 + m $$
+
+$$ 1 + 6 = -6 + m + 6 $$
+
+$$ m = 7 $$
+
+Kontroll: $m = 7$ skiljer sig från den andra linjens $m$-värde 4, så linjerna är verkligen parallella och inte samma linje.
+
+**Svar:** $k = -3$ och $m = 7$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar tre räta linjer A, B och C.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 340 300" width="461" height="407" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre räta linjer A, B och C i ett koordinatsystem. A och B stiger lika brant, C faller."><line x1="22" y1="270" x2="22" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="270" x2="48" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="74" y1="270" x2="74" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100" y1="270" x2="100" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="126" y1="270" x2="126" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="152" y1="270" x2="152" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="178" y1="270" x2="178" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204" y1="270" x2="204" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="230" y1="270" x2="230" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="256" y1="270" x2="256" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="282" y1="270" x2="282" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="270" x2="282" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="244" x2="282" y2="244" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="218" x2="282" y2="218" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="192" x2="282" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="166" x2="282" y2="166" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="140" x2="282" y2="140" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="114" x2="282" y2="114" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="88" x2="282" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="62" x2="282" y2="62" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="36" x2="282" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="192" x2="292" y2="192" stroke="#1f2530" stroke-width="1.6"/><polygon points="300,192 290,187.5 290,196.5" fill="#1f2530"/><line x1="100" y1="270" x2="100" y2="26" stroke="#1f2530" stroke-width="1.6"/><polygon points="100,18 95.5,28 104.5,28" fill="#1f2530"/><text x="300" y="210" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="109" y="28" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="22" y="208" font-size="12" text-anchor="middle" fill="#1f2530">−3</text><text x="48" y="208" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="74" y="208" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="126" y="186" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="152" y="208" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="178" y="208" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="204" y="208" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="230" y="208" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="256" y="208" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="282" y="208" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="94" y="274" font-size="12" text-anchor="end" fill="#1f2530">−3</text><text x="94" y="248" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="94" y="170" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="94" y="144" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="94" y="118" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="94" y="92" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="94" y="66" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="94" y="40" font-size="12" text-anchor="end" fill="#1f2530">6</text><line x1="22" y1="179" x2="282" y2="49" stroke="#2563c9" stroke-width="2.2"/><text x="287.2" y="54.2" font-size="15" text-anchor="start" fill="#2563c9">A</text><line x1="22" y1="257" x2="282" y2="127" stroke="#c8324a" stroke-width="2.2"/><text x="287.2" y="132.2" font-size="15" text-anchor="start" fill="#c8324a">B</text><line x1="74" y1="36" x2="282" y2="244" stroke="#4a7d3a" stroke-width="2.2"/><text x="287.2" y="251.8" font-size="15" text-anchor="start" fill="#4a7d3a">C</text></svg>
+
+a) Vilka två av linjerna bildar ett ekvationssystem som saknar lösningar? Motivera.<br>b) Lös grafiskt det ekvationssystem som linjerna A och C bildar.<br>c) Lös grafiskt det ekvationssystem som linjerna B och C bildar.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 3, unit: '', etikett: '$y =$' },
+                { del: 'c', value: 4, unit: '', etikett: '$x =$' },
+                { del: 'c', value: 1, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**a)** Linjerna A och B lutar lika mycket: båda går ett steg upp för varje två steg åt höger, så båda har $k = 0{,}5$. De skär $y$-axeln på olika ställen (i 2 respektive −1), alltså har de olika $m$-värden. Linjerna är parallella och har ingen gemensam punkt.
+
+**Svar:** Linjerna A och B, eftersom de är parallella (samma $k$-värde men olika $m$-värden)
+
+**b)** Linjerna A och C skär varandra i punkten (2, 3).
+
+**Svar:** $x = 2$ och $y = 3$
+
+**c)** Linjerna B och C skär varandra i punkten (4, 1).
+
+**Svar:** $x = 4$ och $y = 1$
+
+Kontroll ur figuren: A har ekvationen $y = 0{,}5x + 2$, B har $y = 0{,}5x - 1$ och C har $y = -x + 5$. För $x = 2$ ger A och C båda $y = 3$, och för $x = 4$ ger B och C båda $y = 1$.`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Betrakta ekvationssystemet
+$$
+\\begin{cases}
+y = ax + b \\\\
+y = bx + a
+\\end{cases}
+$$
+där $a$ och $b$ är konstanter.<br>a) Visa att $x = 1$ och $y = a + b$ är en lösning, oavsett vilka värden $a$ och $b$ har.<br>b) Undersök hur många lösningar systemet har för olika värden på $a$ och $b$. Kan systemet sakna lösningar?<br>c) För vilka värden på $a$ och $b$ ligger systemets enda lösning på $x$-axeln?`,
+            solution: `**a)** Vi sätter in $x = 1$ i båda ekvationerna.
+
+Första ekvationen: $y = a \\cdot 1 + b = a + b$.
+
+Andra ekvationen: $y = b \\cdot 1 + a = a + b$.
+
+Båda ekvationerna ger $y = a + b$ när $x = 1$. Talparet passar alltså i båda, och är en lösning för alla värden på $a$ och $b$. Grafiskt betyder det att båda linjerna alltid går genom punkten $(1,\\ a + b)$.
+
+**b)** Den första linjen har $k$-värdet $a$ och $m$-värdet $b$. Den andra har $k$-värdet $b$ och $m$-värdet $a$.
+
+- Om $a \\neq b$ är $k$-värdena olika. Linjerna skär varandra i exakt en punkt, och enligt a) är det punkten $(1,\\ a + b)$.
+- Om $a = b$ är $k$-värdena lika, och då är också $m$-värdena lika (de är samma två tal i omvänd ordning). Linjerna sammanfaller, och systemet har oändligt många lösningar.
+
+För att systemet ska sakna lösningar krävs samma $k$-värde men olika $m$-värden, alltså $a = b$ och samtidigt $b \\neq a$. Det är omöjligt. Det stämmer också med a): linjerna har alltid minst en gemensam punkt, så de kan aldrig vara parallella utan att sammanfalla.
+
+**Svar:** En lösning om $a \\neq b$ och oändligt många lösningar om $a = b$. Systemet kan aldrig sakna lösningar.
+
+**c)** Systemet har en enda lösning när $a \\neq b$, och den är $(1,\\ a + b)$. Den ligger på $x$-axeln när $y$-koordinaten är 0:
+
+$$ a + b = 0 \\iff b = -a $$
+
+Samtidigt krävs $a \\neq b$, alltså $a \\neq -a$, vilket ger $a \\neq 0$. Till exempel ger $a = 3$ och $b = -3$ linjerna $y = 3x - 3$ och $y = -3x + 3$, som skär varandra i (1, 0).
+
+**Svar:** När $b = -a$ och $a \\neq 0$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+y = (a + b)x + 3 \\\\
+y = 5x + a - b
+\\end{cases}
+$$
+innehåller konstanterna $a$ och $b$.<br>a) Bestäm $a$ och $b$ så att systemet har oändligt många lösningar.<br>b) Antag att $a = 2$. Bestäm $b$ så att systemet saknar lösningar.`,
+            answer: { value: 4, unit: '' },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: '$a =$' },
+                { del: 'a', value: 1, unit: '', etikett: '$b =$' },
+                { del: 'b', value: 3, unit: '', etikett: '$b =$' },
+            ],
+            solution: `**a)** Oändligt många lösningar kräver att linjerna sammanfaller, alltså samma $k$-värde och samma $m$-värde. Den första linjen har $k = a + b$ och $m = 3$, den andra har $k = 5$ och $m = a - b$. Villkoren blir
+
+$$
+\\begin{cases}
+a + b = 5 \\\\
+a - b = 3
+\\end{cases}
+$$
+
+Det är själv ett ekvationssystem. Vi löser ut $b$ ur båda ekvationerna:
+
+$$
+\\begin{cases}
+b = 5 - a \\\\
+b = a - 3
+\\end{cases}
+$$
+
+Båda uttrycken är lika med $b$, alltså är de lika med varandra (grafiskt söker vi skärningspunkten mellan två linjer):
+
+$$ 5 - a = a - 3 $$
+
+$$ 5 - a + a + 3 = a - 3 + a + 3 $$
+
+$$ 8 = 2a $$
+
+$$ a = 4 $$
+
+Insättning i $b = 5 - a$ ger $b = 5 - 4 = 1$.
+
+Kontroll: $a = 4$ och $b = 1$ ger linjerna $y = 5x + 3$ och $y = 5x + 4 - 1 = 5x + 3$. Samma linje.
+
+**Svar:** $a = 4$ och $b = 1$
+
+**b)** Systemet saknar lösningar när $k$-värdena är lika men $m$-värdena olika. Med $a = 2$ blir den första linjen $y = (2 + b)x + 3$ och den andra $y = 5x + 2 - b$.
+
+Lika $k$-värden: $2 + b = 5$, alltså $b = 3$.
+
+Då blir $m$-värdena 3 respektive $2 - 3 = -1$. De är olika, så linjerna $y = 5x + 3$ och $y = 5x - 1$ är parallella.
+
+**Svar:** $b = 3$`,
+        },
+        {
+            level: 3,
+            question: `Två stearinljus tänds samtidigt. Ljus A är 24 cm långt och blir 3 cm kortare för varje timme. Ljus B är 16 cm långt och blir 1 cm kortare för varje timme. Båda brinner med konstant hastighet tills de är helt nedbrunna.<br>a) Efter hur lång tid är ljusen lika långa, och hur långa är de då?<br>b) Ljus B byts mot ett ljus av samma sort med längden $L$ cm, som också blir 1 cm kortare per timme. Ljus A är oförändrat. För vilka längder $L$ blir ljusen **aldrig** lika långa medan båda fortfarande brinner? Motivera.`,
+            answer: { value: 4, unit: 'h' },
+            delsvar: [
+                { del: 'a', value: 4, unit: 'h', etikett: 'tid' },
+                { del: 'a', value: 12, unit: 'cm', etikett: 'längd' },
+                { del: 'b' },
+            ],
+            solution: `Låt $t$ vara tiden i timmar efter att ljusen tändes och $h$ ljusets längd i cm. Längden minskar lika mycket varje timme, så den är en linjär funktion av tiden:
+
+$$
+\\begin{cases}
+h = 24 - 3t & \\text{(ljus A)} \\\\
+h = 16 - t & \\text{(ljus B)}
+\\end{cases}
+$$
+
+Ljus A brinner ut när $24 - 3t = 0$, alltså efter 8 h. Ljus B brinner ut efter 16 h.
+
+**a)** Ljusen är lika långa i skärningspunkten mellan linjerna. Båda uttrycken är lika med $h$:
+
+$$ 24 - 3t = 16 - t $$
+
+$$ 24 - 3t + 3t - 16 = 16 - t + 3t - 16 $$
+
+$$ 8 = 2t $$
+
+$$ t = 4 $$
+
+Längden blir $h = 16 - 4 = 12$ cm. Kontroll: $24 - 3 \\cdot 4 = 12$. Rimligt: efter 4 h har A brunnit 12 cm och B 4 cm, och skillnaden 8 cm från början är borta.
+
+**Svar:** Efter 4 timmar, då båda är 12 cm långa
+
+**b)** Nu är systemet
+
+$$
+\\begin{cases}
+h = 24 - 3t \\\\
+h = L - t
+\\end{cases}
+$$
+
+Linjerna har olika $k$-värden (−3 och −1), så de skär alltid varandra i exakt en punkt:
+
+$$ 24 - 3t = L - t $$
+
+$$ 24 - L = 2t $$
+
+$$ t = \\dfrac{24 - L}{2} $$
+
+Skärningspunkten betyder att ljusen verkligen är lika långa medan de brinner bara om den inträffar efter att ljusen tänts och innan ljus A brunnit ut:
+
+- $t \\geq 0$ kräver $24 - L \\geq 0$, alltså $L \\leq 24$. Är B längre än 24 cm är B längst redan från början, och avståndet växer eftersom A brinner fortare.
+- $t < 8$ (A brinner fortfarande) kräver $24 - L < 16$, alltså $L > 8$. Då har ljusen den gemensamma längden $L - t > 8 - 8 = 0$, så också B brinner fortfarande.
+
+Ljusen blir alltså lika långa medan båda brinner precis när $8 < L \\leq 24$ (för $L = 24$ är de lika långa i startögonblicket). För $L = 8$ inträffar skärningen vid $t = 8$, när båda ljusen samtidigt har brunnit ut.
+
+**Svar:** När $L \\leq 8$ eller $L > 24$. Är B högst 8 cm brinner det ut innan (eller samtidigt som) A hinner ikapp, och är B längre än 24 cm är B längst hela tiden.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+y = 2x + 1 \\\\
+y = -x + c
+\\end{cases}
+$$
+innehåller konstanten $c$. För vilka värden på $c$ ligger systemets lösning i första kvadranten, alltså med både $x > 0$ och $y > 0$?`,
+            delsvar: [
+                { olikhet: 'c > 1', etikett: '$c$' },
+            ],
+            solution: `Linjerna har olika $k$-värden (2 och −1), så systemet har exakt en lösning för varje värde på $c$. Vi bestämmer skärningspunkten uttryckt i $c$. Båda uttrycken är lika med $y$:
+
+$$ 2x + 1 = -x + c $$
+
+$$ 2x + 1 + x - 1 = -x + c + x - 1 $$
+
+$$ 3x = c - 1 $$
+
+$$ x = \\dfrac{c - 1}{3} $$
+
+Insättning i $y = 2x + 1$ ger
+
+$$ y = 2 \\cdot \\dfrac{c - 1}{3} + 1 = \\dfrac{2c - 2}{3} + \\dfrac{3}{3} = \\dfrac{2c + 1}{3} $$
+
+Villkoren:
+
+- $x > 0$: $\\dfrac{c - 1}{3} > 0 \\iff c > 1$
+- $y > 0$: $\\dfrac{2c + 1}{3} > 0 \\iff c > -0{,}5$
+
+Båda villkoren gäller samtidigt när $c > 1$. Det andra villkoret ger alltså ingen ny begränsning, vilket också syns grafiskt: linjen $y = 2x + 1$ ligger ovanför $x$-axeln för alla $x > 0$, så så fort skärningspunkten har $x > 0$ har den också $y > 0$.
+
+Kontroll: $c = 4$ ger $x = 1$ och $y = 3$, i första kvadranten. $c = 1$ ger $x = 0$ och $y = 1$, på $y$-axeln och alltså inte i kvadranten.
+
+**Svar:** $c > 1$`,
+        },
+        {
+            level: 3,
+            question: `Två linjer har ekvationerna $y = k_1 x + m_1$ och $y = k_2 x + m_2$.<br>a) Visa att om $k_1 \\neq k_2$ så har ekvationssystemet som linjerna bildar exakt en lösning, med $x = \\dfrac{m_2 - m_1}{k_1 - k_2}$. Förklara också med hjälp av din härledning varför systemet saknar lösningar när $k_1 = k_2$ och $m_1 \\neq m_2$, och har oändligt många lösningar när $k_1 = k_2$ och $m_1 = m_2$.<br>b) Använd uttrycket i a) för att lösa ekvationssystemet $y = 3x - 4$ och $y = -x + 8$.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 5, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**a)** En gemensam lösning har samma $y$ i båda ekvationerna, alltså gäller
+
+$$ k_1 x + m_1 = k_2 x + m_2 $$
+
+Vi samlar $x$-termerna i vänsterledet och konstanterna i högerledet:
+
+$$ k_1 x + m_1 - k_2 x - m_1 = k_2 x + m_2 - k_2 x - m_1 $$
+
+$$ (k_1 - k_2)x = m_2 - m_1 \\qquad (1) $$
+
+**Fallet $k_1 \\neq k_2$.** Då är $k_1 - k_2 \\neq 0$, och vi får dividera båda led med $k_1 - k_2$:
+
+$$ x = \\dfrac{m_2 - m_1}{k_1 - k_2} $$
+
+Det ger exakt ett värde på $x$, och insättning i en av ekvationerna ger exakt ett värde på $y$. Systemet har alltså exakt en lösning.
+
+**Fallet $k_1 = k_2$.** Då är vänsterledet i (1), $(k_1 - k_2)x = m_2 - m_1$, lika med $0 \\cdot x = 0$ för alla $x$, och ekvationen blir
+
+$$ 0 = m_2 - m_1 $$
+
+- Om $m_1 \\neq m_2$ är högerledet inte 0, och likheten gäller inte för något $x$. Systemet saknar lösningar (parallella linjer).
+- Om $m_1 = m_2$ står det $0 = 0$, vilket gäller för alla $x$. Varje $x$ ger en lösning, så systemet har oändligt många lösningar (linjerna sammanfaller).
+
+Det är precis tabellen över antalet lösningar: olika $k$-värden ger en lösning, samma $k$ och olika $m$ ingen lösning, samma $k$ och samma $m$ oändligt många.
+
+**b)** Här är $k_1 = 3$, $m_1 = -4$, $k_2 = -1$ och $m_2 = 8$. Uttrycket ger
+
+$$ x = \\dfrac{m_2 - m_1}{k_1 - k_2} = \\dfrac{8 - (-4)}{3 - (-1)} = \\dfrac{12}{4} = 3 $$
+
+Insättning i $y = 3x - 4$: $y = 3 \\cdot 3 - 4 = 5$. Kontroll i den andra ekvationen: $y = -3 + 8 = 5$.
+
+**Svar:** $x = 3$ och $y = 5$`,
+        },
+        {
+            level: 3,
+            question: `Ett gym erbjuder två medlemskap. Tabellen visar den totala kostnaden $y$ kr efter $x$ månader.
+
+| Antal månader $x$ | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Medlemskap A, kostnad (kr) | 850 | 1 100 | 1 350 | 1 600 |
+| Medlemskap B, kostnad (kr) | 350 | 700 | 1 050 | 1 400 |
+
+Kostnaden växer lika mycket varje månad för båda medlemskapen.<br>a) Ställ upp ett ekvationssystem som beskriver kostnaderna, och bestäm efter hur många månader kostnaden är lika stor.<br>b) Gymmet vill att medlemskap B ska vara billigare än A, hur många månader man än är medlem. B ska fortfarande sakna startavgift. Vilken är den högsta månadsavgift B då kan ha? Motivera med hjälp av antalet lösningar till ett ekvationssystem.`,
+            answer: { value: 6, unit: 'månader' },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'månader', etikett: '$x =$' },
+                { del: 'b', value: 250, unit: 'kr', etikett: 'högsta månadsavgift' },
+            ],
+            solution: `**a)** Kostnaden för A ökar med $1\\,100 - 850 = 250$ kr per månad. Månadsavgiften är linjens $k$-värde, $k = 250$. Startavgiften är $m$-värdet: efter 1 månad är kostnaden 850 kr, så $m = 850 - 250 = 600$.
+
+Kostnaden för B ökar med $700 - 350 = 350$ kr per månad, och $m = 350 - 350 = 0$.
+
+$$
+\\begin{cases}
+y = 250x + 600 \\\\
+y = 350x
+\\end{cases}
+$$
+
+Kostnaden är lika stor där linjerna skär varandra. Båda uttrycken är lika med $y$:
+
+$$ 250x + 600 = 350x $$
+
+$$ 250x + 600 - 250x = 350x - 250x $$
+
+$$ 600 = 100x $$
+
+$$ x = 6 $$
+
+Kontroll: $250 \\cdot 6 + 600 = 2\\,100$ och $350 \\cdot 6 = 2\\,100$. Rimligt: B är 600 kr billigare från början, och skillnaden krymper med 100 kr per månad, så den är borta efter 6 månader.
+
+**Svar:** $y = 250x + 600$ och $y = 350x$. Kostnaden är lika stor, 2 100 kr, efter 6 månader.
+
+**b)** Låt B:s nya månadsavgift vara $p$ kr. Systemet blir
+
+$$
+\\begin{cases}
+y = 250x + 600 \\\\
+y = px
+\\end{cases}
+$$
+
+B är billigare så länge linjen $y = px$ ligger under linjen för A. Linjen för B startar 600 kr lägre (i origo).
+
+- Om $p > 250$ har linjerna olika $k$-värden och skär varandra, i $x = \\dfrac{600}{p - 250}$. Efter den tidpunkten är B dyrare, så B är inte billigare hur länge man än är medlem.
+- Om $p = 250$ har linjerna samma $k$-värde men olika $m$-värden (600 och 0). Systemet saknar lösningar: linjerna är parallella, och B är alltid exakt 600 kr billigare.
+- Om $p < 250$ skär linjerna varandra bara för ett negativt $x$, vilket saknar betydelse här, och B är billigare för alla $x > 0$.
+
+Den högsta månadsavgiften är alltså den som gör linjerna parallella, $p = 250$ kr, så att systemet saknar lösningar.
+
+**Svar:** 250 kr per månad`,
+        },
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+y = a^2 x + 3 \\\\
+y = 4x + 2a - 1
+\\end{cases}
+$$
+innehåller konstanten $a$. Undersök hur många lösningar systemet har för olika värden på $a$.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { value: 2, unit: '', etikett: 'oändligt många lösningar när $a =$' },
+                { value: -2, unit: '', etikett: 'inga lösningar när $a =$' },
+            ],
+            solution: `Antalet lösningar avgörs av linjernas $k$- och $m$-värden. Den första linjen har $k = a^2$ och $m = 3$. Den andra har $k = 4$ och $m = 2a - 1$.
+
+**Olika $k$-värden.** Om $a^2 \\neq 4$ skär linjerna varandra i exakt en punkt, och systemet har en lösning.
+
+**Samma $k$-värde.** Linjerna är parallella eller sammanfaller när
+
+$$ a^2 = 4 $$
+
+$$ a = \\pm\\sqrt{4} $$
+
+$$ a = \\pm 2 $$
+
+Det finns alltså **två** värden på $a$ som ger samma $k$-värde, och vi måste jämföra $m$-värdena i vart och ett av fallen.
+
+- $a = 2$: den andra linjens $m$-värde är $2 \\cdot 2 - 1 = 3$, samma som den första linjens. Linjerna $y = 4x + 3$ och $y = 4x + 3$ sammanfaller, och systemet har oändligt många lösningar.
+- $a = -2$: den andra linjens $m$-värde är $2 \\cdot (-2) - 1 = -5$, som skiljer sig från 3. Linjerna $y = 4x + 3$ och $y = 4x - 5$ är parallella, och systemet saknar lösningar.
+
+Den som bara prövar $a = 2$ missar att $a^2 = 4$ också gäller för $a = -2$, och det är just där systemet saknar lösningar.
+
+**Svar:** Oändligt många lösningar när $a = 2$, inga lösningar när $a = -2$ och exakt en lösning för alla andra värden på $a$.`,
         },
     ],
 
@@ -129174,7 +129768,7 @@ y = 2x - 3
 $$
 med substitutionsmetoden och ange $x$.`,
             answer: { value: 4, unit: '' },
-            solution: `Båda ekvationerna har $y$ utlöst — byt ut $y$ i den ena mot uttrycket från den andra:
+            solution: `Båda ekvationerna har $y$ utlöst. Byt ut $y$ i den ena mot uttrycket från den andra:
 
 $$ x + 1 = 2x - 3 $$
 
@@ -129226,7 +129820,7 @@ ska lösas med substitutionsmetoden. Vilken ekvation får man efter substitution
                 `$3(2y + 1) = 17$`,
             ],
             correct: 0,
-            solution: `Den övre ekvationen säger att $x$ är lika med uttrycket $2y + 1$. Byt ut $x$ mot **hela** uttrycket i den undre ekvationen — parentesen behövs eftersom hela uttrycket ska multipliceras med 3:
+            solution: `Den övre ekvationen säger att $x$ är lika med uttrycket $2y + 1$. Byt ut $x$ mot **hela** uttrycket i den undre ekvationen. Parentesen behövs eftersom hela uttrycket ska multipliceras med 3:
 
 $$ 3(2y + 1) + y = 17 $$
 
@@ -129234,7 +129828,7 @@ $$ 3(2y + 1) + y = 17 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationssystemet
 $$
 \\begin{cases}
@@ -129244,7 +129838,7 @@ x - y = 1
 $$
 och ange $x$.`,
             answer: { value: 3, unit: '' },
-            solution: `Lös ut $x$ ur den undre ekvationen (enklast — koefficienten är 1):
+            solution: `Lös ut $x$ ur den undre ekvationen (enklast, eftersom koefficienten är 1):
 
 $$ x = 1 + y $$
 
@@ -129287,7 +129881,7 @@ $$ a = 12 - 4 = 8 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `För vilket värde på $c$ har ekvationssystemet
 $$
 \\begin{cases}
@@ -129307,11 +129901,974 @@ $$ 4x + 10 - 4x = c $$
 
 $$ 10 = c $$
 
-Alla $x$-termer försvinner! Om $c = 10$ blir ekvationen $10 = 10$ — sant för **alla** $x$, så varje punkt på linjen $y = 5 - 2x$ är en lösning (oändligt många).
+Alla $x$-termer försvinner! Om $c = 10$ blir ekvationen $10 = 10$, som är sant för **alla** $x$, så varje punkt på linjen $y = 5 - 2x$ är en lösning (oändligt många).
 
-Om $c \\neq 10$ blir ekvationen en motsägelse (till exempel $10 = 7$) — då saknas lösningar helt (parallella linjer).
+Om $c \\neq 10$ blir ekvationen en motsägelse (till exempel $10 = 7$). Då saknas lösningar helt (parallella linjer).
 
 **Svar:** $c = 10$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationssystemet med substitutionsmetoden.
+$$
+\\begin{cases}
+x = 3y \\\\
+2x + y = 21
+\\end{cases}
+$$`,
+            answer: { value: 9, unit: '' },
+            delsvar: [
+                { value: 9, unit: '', etikett: '$x =$' },
+                { value: 3, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Vi sätter etiketter på ekvationerna.
+
+$$
+\\begin{cases}
+x = 3y & (1) \\\\
+2x + y = 21 & (2)
+\\end{cases}
+$$
+
+I ekvation (1) står $x$ redan ensamt. Vi byter ut $x$ mot $3y$ i ekvation (2):
+
+$$ 2 \\cdot 3y + y = 21 $$
+
+$$ 6y + y = 21 $$
+
+$$ 7y = 21 $$
+
+Division med 7 i båda led ger
+
+$$ y = 3 $$
+
+Insättning av $y = 3$ i ekvation (1) ger
+
+$$ x = 3 \\cdot 3 = 9 $$
+
+Kontroll i ekvation (2): $2 \\cdot 9 + 3 = 21$. Stämmer.
+
+**Svar:** $x = 9$ och $y = 3$`,
+        },
+        {
+            level: 1,
+            question: `På en teater kostar en vuxenbiljett $x$ kr och en barnbiljett $y$ kr. En vuxenbiljett kostar 40 kr mer än en barnbiljett, och en familj betalar 530 kr för två vuxenbiljetter och tre barnbiljetter. Det ger ekvationssystemet
+$$
+\\begin{cases}
+x = y + 40 \\\\
+2x + 3y = 530
+\\end{cases}
+$$
+Lös ekvationssystemet och ange vad de två biljetterna kostar. Svara i kr.`,
+            answer: { value: 130, unit: 'kr' },
+            delsvar: [
+                { value: 130, unit: 'kr', etikett: 'vuxenbiljett' },
+                { value: 90, unit: 'kr', etikett: 'barnbiljett' },
+            ],
+            solution: `Vi sätter etiketter på ekvationerna.
+
+$$
+\\begin{cases}
+x = y + 40 & (1) \\\\
+2x + 3y = 530 & (2)
+\\end{cases}
+$$
+
+Enligt ekvation (1) är $x = y + 40$. Vi byter ut $x$ mot hela uttrycket $y + 40$ i ekvation (2). Parentesen behövs, eftersom hela uttrycket ska multipliceras med 2:
+
+$$ 2(y + 40) + 3y = 530 $$
+
+$$ 2y + 80 + 3y = 530 $$
+
+$$ 5y + 80 = 530 $$
+
+Vi subtraherar 80 från båda led:
+
+$$ 5y = 450 $$
+
+Division med 5 i båda led ger
+
+$$ y = 90 $$
+
+Insättning av $y = 90$ i ekvation (1) ger
+
+$$ x = 90 + 40 = 130 $$
+
+Kontroll i ekvation (2): $2 \\cdot 130 + 3 \\cdot 90 = 260 + 270 = 530$. Stämmer.
+
+**Svar:** En vuxenbiljett kostar 130 kr och en barnbiljett 90 kr.`,
+        },
+        {
+            level: 1,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+4x - y = 9 \\\\
+3x + 5y = 1
+\\end{cases}
+$$
+ska lösas med substitutionsmetoden. Det enklaste första steget är att lösa ut $y$ ur den övre ekvationen. Vilket uttryck får man då för $y$?`,
+            choices: [
+                `$y = 9 - 4x$`,
+                `$y = 4x + 9$`,
+                `$y = 4x - 9$`,
+                `$y = \\dfrac{9 - 4x}{5}$`,
+            ],
+            correct: 2,
+            solution: `I den övre ekvationen har $y$ koefficienten $-1$, så den är lättast att lösa ut. Vi adderar $y$ till båda led:
+
+$$ 4x = 9 + y $$
+
+Sedan subtraherar vi 9 från båda led:
+
+$$ 4x - 9 = y $$
+
+Alternativet $y = 9 - 4x$ får man om man glömmer att $y$ har ett minustecken framför sig, och $\\dfrac{9 - 4x}{5}$ hör till den undre ekvationen.
+
+**Svar:** $y = 4x - 9$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationssystemet med substitutionsmetoden.
+$$
+\\begin{cases}
+y = -2x + 1 \\\\
+3x - 2y = 12
+\\end{cases}
+$$`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { value: 2, unit: '', etikett: '$x =$' },
+                { value: -3, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Vi sätter etiketter på ekvationerna.
+
+$$
+\\begin{cases}
+y = -2x + 1 & (1) \\\\
+3x - 2y = 12 & (2)
+\\end{cases}
+$$
+
+Vi byter ut $y$ mot $-2x + 1$ i ekvation (2). Hela uttrycket ska multipliceras med $-2$, så det behövs en parentes:
+
+$$ 3x - 2(-2x + 1) = 12 $$
+
+Minus gånger minus blir plus, så $-2 \\cdot (-2x) = 4x$, och $-2 \\cdot 1 = -2$:
+
+$$ 3x + 4x - 2 = 12 $$
+
+$$ 7x - 2 = 12 $$
+
+Vi adderar 2 till båda led:
+
+$$ 7x = 14 $$
+
+Division med 7 i båda led ger
+
+$$ x = 2 $$
+
+Insättning av $x = 2$ i ekvation (1) ger
+
+$$ y = -2 \\cdot 2 + 1 = -4 + 1 = -3 $$
+
+Kontroll i ekvation (2): $3 \\cdot 2 - 2 \\cdot (-3) = 6 + 6 = 12$. Stämmer.
+
+**Svar:** $x = 2$ och $y = -3$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Ett vandrarhem har 40 rum. Varje rum är antingen ett enkelrum med en bädd eller ett dubbelrum med två bäddar. Totalt finns det 64 bäddar. Hur många enkelrum och hur många dubbelrum har vandrarhemmet?`,
+            answer: { value: 16, unit: 'st' },
+            delsvar: [
+                { value: 16, unit: 'st', etikett: 'enkelrum' },
+                { value: 24, unit: 'st', etikett: 'dubbelrum' },
+            ],
+            solution: `Vi inför variabler:
+
+- $x$ = antal enkelrum
+- $y$ = antal dubbelrum
+
+Antalet rum ger den första ekvationen. Varje enkelrum har en bädd och varje dubbelrum två, så antalet bäddar ger den andra:
+
+$$
+\\begin{cases}
+x + y = 40 & (1) \\\\
+x + 2y = 64 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ x = 40 - y \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ 40 - y + 2y = 64 $$
+
+$$ 40 + y = 64 $$
+
+$$ y = 24 $$
+
+Detta i ekvation (3), $x = 40 - y$, ger
+
+$$ x = 40 - 24 = 16 $$
+
+Kontroll: $16 + 24 = 40$ rum och $16 + 2 \\cdot 24 = 64$ bäddar. Stämmer.
+
+**Svar:** Vandrarhemmet har 16 enkelrum och 24 dubbelrum.`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationssystemet med substitutionsmetoden.
+$$
+\\begin{cases}
+\\dfrac{x}{2} + y = 7 \\\\
+3x - 2y = 2
+\\end{cases}
+$$`,
+            answer: { value: 4, unit: '' },
+            delsvar: [
+                { value: 4, unit: '', etikett: '$x =$' },
+                { value: 5, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Vi sätter etiketter på ekvationerna.
+
+$$
+\\begin{cases}
+\\dfrac{x}{2} + y = 7 & (1) \\\\
+3x - 2y = 2 & (2)
+\\end{cases}
+$$
+
+I ekvation (1) har $y$ koefficienten 1, så den är enklast att lösa ut. Vi subtraherar $\\dfrac{x}{2}$ från båda led:
+
+$$ y = 7 - \\dfrac{x}{2} \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ 3x - 2\\left(7 - \\dfrac{x}{2}\\right) = 2 $$
+
+Vi multiplicerar in $-2$ i parentesen. Eftersom $-2 \\cdot \\left(-\\dfrac{x}{2}\\right) = x$ försvinner bråket:
+
+$$ 3x - 14 + x = 2 $$
+
+$$ 4x - 14 = 2 $$
+
+Vi adderar 14 till båda led:
+
+$$ 4x = 16 $$
+
+Division med 4 i båda led ger
+
+$$ x = 4 $$
+
+Detta i ekvation (3), $y = 7 - \\dfrac{x}{2}$, ger
+
+$$ y = 7 - \\dfrac{4}{2} = 7 - 2 = 5 $$
+
+Kontroll i ekvation (2): $3 \\cdot 4 - 2 \\cdot 5 = 12 - 10 = 2$. Stämmer.
+
+**Svar:** $x = 4$ och $y = 5$`,
+        },
+        {
+            level: 2,
+            question: `En taxiresa kostar en fast startavgift plus ett pris per kilometer. Tabellen visar vad två resor kostade.
+
+| Resans längd | Pris |
+|---|---|
+| 8 km | 236 kr |
+| 15 km | 362 kr |
+
+Hur mycket kostar en resa på 25 km? Svara i kr.`,
+            answer: { value: 542, unit: 'kr' },
+            solution: `Vi inför variabler:
+
+- $f$ = startavgiften i kr
+- $p$ = priset per kilometer i kr
+
+Varje resa i tabellen ger en ekvation:
+
+$$
+\\begin{cases}
+f + 8p = 236 & (1) \\\\
+f + 15p = 362 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ f = 236 - 8p \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ 236 - 8p + 15p = 362 $$
+
+$$ 236 + 7p = 362 $$
+
+Vi subtraherar 236 från båda led:
+
+$$ 7p = 126 $$
+
+Division med 7 i båda led ger
+
+$$ p = 18 $$
+
+Detta i ekvation (3), $f = 236 - 8p$, ger
+
+$$ f = 236 - 8 \\cdot 18 = 236 - 144 = 92 $$
+
+Startavgiften är 92 kr och kilometerpriset 18 kr. En resa på 25 km kostar då
+
+$$ 92 + 25 \\cdot 18 = 92 + 450 = 542 $$
+
+Rimlighet: resan på 15 km kostade 362 kr, och 10 km till kostar $10 \\cdot 18 = 180$ kr mer. $362 + 180 = 542$. Stämmer.
+
+**Svar:** Resan kostar 542 kr.`,
+        },
+        {
+            level: 2,
+            question: `Den räta linjen $y = kx + m$ går genom punkterna (1, 2) och (3, 8). Ställ upp ett ekvationssystem med $k$ och $m$ som obekanta och lös det med substitutionsmetoden.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { value: 3, unit: '', etikett: '$k =$' },
+                { value: -1, unit: '', etikett: '$m =$' },
+            ],
+            solution: `En punkt ligger på linjen när dess koordinater uppfyller $y = kx + m$. Vi sätter in de två punkterna.
+
+Punkten (1, 2): $2 = k \\cdot 1 + m$. Punkten (3, 8): $8 = k \\cdot 3 + m$.
+
+$$
+\\begin{cases}
+k + m = 2 & (1) \\\\
+3k + m = 8 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ m = 2 - k \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ 3k + 2 - k = 8 $$
+
+$$ 2k + 2 = 8 $$
+
+Vi subtraherar 2 från båda led:
+
+$$ 2k = 6 $$
+
+Division med 2 i båda led ger
+
+$$ k = 3 $$
+
+Detta i ekvation (3), $m = 2 - k$, ger
+
+$$ m = 2 - 3 = -1 $$
+
+Linjen är alltså $y = 3x - 1$. Kontroll med punkten (3, 8): $3 \\cdot 3 - 1 = 8$. Stämmer.
+
+**Svar:** $k = 3$ och $m = -1$, alltså $y = 3x - 1$`,
+        },
+        {
+            level: 2,
+            question: `Alva löser ekvationssystemet
+$$
+\\begin{cases}
+y = 2x - 1 \\\\
+3x - y = 5
+\\end{cases}
+$$
+Hon skriver:
+
+$$ 3x - 2x - 1 = 5 \\iff x = 6 $$
+
+a) Förklara vilket fel Alva har gjort.<br>b) Lös ekvationssystemet.`,
+            answer: { value: 4, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 4, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 7, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**a)** Alva byter ut $y$ mot $2x - 1$, men hon glömmer parentesen. Minustecknet framför $y$ ska gälla **hela** uttrycket:
+
+$$ 3x - (2x - 1) = 3x - 2x + 1 $$
+
+Hon har bara bytt tecken på $2x$, inte på $-1$. Därför får hon $-1$ i stället för $+1$.
+
+**Svar:** Hon har glömt parentesen runt $2x - 1$, så minustecknet påverkar inte $-1$, som borde ha blivit $+1$.
+
+**b)** Vi sätter etiketter på ekvationerna.
+
+$$
+\\begin{cases}
+y = 2x - 1 & (1) \\\\
+3x - y = 5 & (2)
+\\end{cases}
+$$
+
+Ekvation (1) i ekvation (2) ger
+
+$$ 3x - (2x - 1) = 5 $$
+
+$$ 3x - 2x + 1 = 5 $$
+
+$$ x + 1 = 5 $$
+
+Vi subtraherar 1 från båda led:
+
+$$ x = 4 $$
+
+Insättning av $x = 4$ i ekvation (1) ger
+
+$$ y = 2 \\cdot 4 - 1 = 7 $$
+
+Kontroll i ekvation (2): $3 \\cdot 4 - 7 = 12 - 7 = 5$. Stämmer. Alvas värde $x = 6$ ger $y = 11$ och $3 \\cdot 6 - 11 = 7$, alltså inte 5.
+
+**Svar:** $x = 4$ och $y = 7$`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+y = ax + 1 \\\\
+y = 2x + a
+\\end{cases}
+$$
+innehåller konstanten $a$.<br>a) Visa att $x = \\dfrac{a - 1}{a - 2}$ när $a \\neq 2$.<br>b) Undersök för vilka värden på $a$ systemet har exakt en lösning, ingen lösning respektive oändligt många lösningar.<br>c) Bestäm $a$ så att lösningen har $x = 3$.`,
+            answer: { value: 2.5, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 2.5, unit: '', etikett: '$a =$' },
+            ],
+            solution: `**a)** Vi sätter etiketter på ekvationerna.
+
+$$
+\\begin{cases}
+y = ax + 1 & (1) \\\\
+y = 2x + a & (2)
+\\end{cases}
+$$
+
+Båda ekvationerna har $y$ utlöst. Vi byter ut $y$ i ekvation (2) mot $ax + 1$ från ekvation (1):
+
+$$ ax + 1 = 2x + a $$
+
+Vi subtraherar $2x$ och 1 från båda led:
+
+$$ ax - 2x = a - 1 $$
+
+Vi bryter ut $x$ i vänsterledet:
+
+$$ (a - 2)x = a - 1 \\qquad (3) $$
+
+Om $a \\neq 2$ är $a - 2 \\neq 0$, och vi får dividera båda led med $a - 2$:
+
+$$ x = \\dfrac{a - 1}{a - 2} $$
+
+vilket skulle visas.
+
+**b)** Allt avgörs av ekvation (3), $(a - 2)x = a - 1$.
+
+- Om $a \\neq 2$ finns precis ett $x$ enligt a), och ekvation (1) ger precis ett $y$. Systemet har **exakt en lösning**.
+- Om $a = 2$ blir ekvation (3) $0 \\cdot x = 1$, alltså $0 = 1$, som inte gäller för något $x$. Systemet har **ingen lösning**. Linjerna är då $y = 2x + 1$ och $y = 2x + 2$, som är parallella.
+- Oändligt många lösningar kräver att ekvation (3) blir $0 = 0$, alltså att både $a - 2 = 0$ och $a - 1 = 0$. Det första ger $a = 2$ och det andra $a = 1$, och $a$ kan inte ha två värden samtidigt. Det finns alltså **inget** sådant $a$.
+
+**Svar:** Exakt en lösning för alla $a \\neq 2$, ingen lösning för $a = 2$ och aldrig oändligt många lösningar.
+
+**c)** Vi sätter $x = 3$ i ekvation (3):
+
+$$ (a - 2) \\cdot 3 = a - 1 $$
+
+$$ 3a - 6 = a - 1 $$
+
+Vi subtraherar $a$ från båda led och adderar 6:
+
+$$ 2a = 5 $$
+
+$$ a = 2{,}5 $$
+
+Kontroll: med $a = 2{,}5$ ger ekvation (1) $y = 2{,}5 \\cdot 3 + 1 = 8{,}5$ och ekvation (2) $y = 2 \\cdot 3 + 2{,}5 = 8{,}5$. Stämmer.
+
+**Svar:** $a = 2{,}5$`,
+        },
+        {
+            level: 3,
+            question: `I ett laboratorium finns en saltlösning med halten 12 % och en med halten 30 %.<br>a) Hur många liter av varje lösning ska blandas för att man ska få 9 liter med halten 20 %?<br>b) Man ska blanda till $V$ liter med halten $r$ ur två lösningar med halterna $p$ och $q$, skrivna i decimalform, där $p < q$. Visa att volymen av lösningen med halten $p$ ska vara $V \\cdot \\dfrac{q - r}{q - p}$.<br>c) Förklara med hjälp av uttrycket i b) varför blandningen bara går att göra när $p \\leq r \\leq q$.`,
+            answer: { value: 5, unit: 'liter' },
+            delsvar: [
+                { del: 'a', value: 5, unit: 'liter', etikett: 'av 12 %-lösningen' },
+                { del: 'a', value: 4, unit: 'liter', etikett: 'av 30 %-lösningen' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi inför variabler:
+
+- $x$ = volymen av 12 %-lösningen i liter
+- $y$ = volymen av 30 %-lösningen i liter
+
+Volymerna ska bli 9 liter tillsammans. Vi mäter mängden salt i en lösning som halten gånger volymen. Saltet i blandningen är summan av saltet i de två delarna, och 9 liter med halten 20 % ska innehålla saltmängden $0{,}20 \\cdot 9 = 1{,}8$:
+
+$$
+\\begin{cases}
+x + y = 9 & (1) \\\\
+0{,}12x + 0{,}30y = 1{,}8 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ x = 9 - y \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ 0{,}12(9 - y) + 0{,}30y = 1{,}8 $$
+
+$$ 1{,}08 - 0{,}12y + 0{,}30y = 1{,}8 $$
+
+$$ 1{,}08 + 0{,}18y = 1{,}8 $$
+
+Vi subtraherar 1,08 från båda led:
+
+$$ 0{,}18y = 0{,}72 $$
+
+Division med 0,18 i båda led ger
+
+$$ y = 4 $$
+
+Detta i ekvation (3), $x = 9 - y$, ger
+
+$$ x = 9 - 4 = 5 $$
+
+Rimlighet: 20 % ligger närmare 12 % än 30 %, så det ska vara mer av den svagare lösningen. 5 liter mot 4 liter stämmer med det.
+
+**Svar:** 5 liter av 12 %-lösningen och 4 liter av 30 %-lösningen.
+
+**b)** Låt $x$ vara volymen med halten $p$ och $y$ volymen med halten $q$. Samma resonemang som i a) ger
+
+$$
+\\begin{cases}
+x + y = V & (1) \\\\
+px + qy = rV & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ y = V - x \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ px + q(V - x) = rV $$
+
+$$ px + qV - qx = rV $$
+
+Vi subtraherar $qV$ från båda led:
+
+$$ px - qx = rV - qV $$
+
+Vi bryter ut $x$ i vänsterledet och $V$ i högerledet:
+
+$$ (p - q)x = (r - q)V $$
+
+Eftersom $p < q$ är $p - q \\neq 0$, och vi dividerar båda led med $p - q$:
+
+$$ x = V \\cdot \\dfrac{r - q}{p - q} $$
+
+Vi förlänger bråket med $-1$, vilket byter tecken i både täljare och nämnare:
+
+$$ x = V \\cdot \\dfrac{q - r}{q - p} $$
+
+vilket skulle visas. Kontroll med a): $9 \\cdot \\dfrac{0{,}30 - 0{,}20}{0{,}30 - 0{,}12} = 9 \\cdot \\dfrac{0{,}10}{0{,}18} = 5$. Stämmer.
+
+**c)** Båda volymerna måste vara större än eller lika med 0, alltså $0 \\leq x \\leq V$. Nämnaren $q - p$ är positiv.
+
+- Om $r > q$ blir täljaren $q - r$ negativ, och då blir $x < 0$. Det går inte att hälla i en negativ volym.
+- Om $r < p$ är $q - r > q - p$, så bråket blir större än 1 och $x > V$. Då blir $y = V - x < 0$, vilket inte heller går.
+- Om $p \\leq r \\leq q$ är $0 \\leq q - r \\leq q - p$, så bråket ligger mellan 0 och 1. Då är både $x$ och $y$ större än eller lika med 0.
+
+**Svar:** Uttrycket ger en negativ volym av någon av lösningarna när $r$ ligger utanför intervallet, så blandningen går bara att göra när $p \\leq r \\leq q$. En blandning kan aldrig bli starkare än den starkaste lösningen eller svagare än den svagaste.`,
+        },
+        {
+            level: 3,
+            question: `En motorbåt kör 24 km uppströms i en älv på 2,0 timmar. Tillbaka nedströms tar samma sträcka 1,5 timmar. Båtens fart i stilla vatten och strömmens fart är konstanta.<br>a) Bestäm båtens fart i stilla vatten och strömmens fart. Svara i km/h.<br>b) Båten kör sträckan $d$ uppströms på tiden $t_1$ och tillbaka på tiden $t_2$. Visa att strömmens fart är $\\dfrac{d(t_1 - t_2)}{2t_1 t_2}$.<br>c) Tar en tur och retur längre eller kortare tid i strömmande vatten än i stilla vatten? Undersök generellt för en båt med farten $v$ i stilla vatten och en ström med farten $s$, där $0 < s < v$.`,
+            answer: { value: 14, unit: 'km/h' },
+            delsvar: [
+                { del: 'a', value: 14, unit: 'km/h', etikett: 'båtens fart' },
+                { del: 'a', value: 2, unit: 'km/h', etikett: 'strömmens fart' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi inför variabler:
+
+- $v$ = båtens fart i stilla vatten i km/h
+- $s$ = strömmens fart i km/h
+
+Uppströms motverkar strömmen båten, så farten mot land blir $v - s$. Nedströms hjälper strömmen till, så farten blir $v + s$. Farten mot land är sträckan delad med tiden:
+
+$$ \\dfrac{24}{2{,}0} = 12 \\qquad \\dfrac{24}{1{,}5} = 16 $$
+
+Det ger ekvationssystemet
+
+$$
+\\begin{cases}
+v - s = 12 & (1) \\\\
+v + s = 16 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ v = 12 + s \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ 12 + s + s = 16 $$
+
+$$ 12 + 2s = 16 $$
+
+$$ 2s = 4 $$
+
+$$ s = 2 $$
+
+Detta i ekvation (3), $v = 12 + s$, ger
+
+$$ v = 12 + 2 = 14 $$
+
+Rimlighet: med 14 km/h i stilla vatten och 2 km/h ström blir farten 12 km/h uppströms, och 24 km tar då 2 timmar. Stämmer.
+
+**Svar:** Båtens fart i stilla vatten är 14 km/h och strömmens fart 2,0 km/h.
+
+**b)** Farten mot land är $\\dfrac{d}{t_1}$ uppströms och $\\dfrac{d}{t_2}$ nedströms:
+
+$$
+\\begin{cases}
+v - s = \\dfrac{d}{t_1} & (1) \\\\
+v + s = \\dfrac{d}{t_2} & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ v = \\dfrac{d}{t_1} + s \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ \\dfrac{d}{t_1} + s + s = \\dfrac{d}{t_2} $$
+
+Vi subtraherar $\\dfrac{d}{t_1}$ från båda led:
+
+$$ 2s = \\dfrac{d}{t_2} - \\dfrac{d}{t_1} $$
+
+Vi skriver bråken med gemensam nämnare $t_1 t_2$:
+
+$$ 2s = \\dfrac{d t_1}{t_1 t_2} - \\dfrac{d t_2}{t_1 t_2} = \\dfrac{d(t_1 - t_2)}{t_1 t_2} $$
+
+Division med 2 i båda led ger
+
+$$ s = \\dfrac{d(t_1 - t_2)}{2t_1 t_2} $$
+
+vilket skulle visas. Kontroll med a): $\\dfrac{24 \\cdot (2{,}0 - 1{,}5)}{2 \\cdot 2{,}0 \\cdot 1{,}5} = \\dfrac{12}{6} = 2$. Stämmer. Formeln ger också $s > 0$ precis när $t_1 > t_2$, alltså när det tar längre tid att köra uppströms, som det ska.
+
+**c)** Tiden är sträckan delad med farten. Låt sträckan åt ena hållet vara $d$.
+
+I stilla vatten är farten $v$ åt båda hållen, så tur och retur tar
+
+$$ T_0 = \\dfrac{d}{v} + \\dfrac{d}{v} = \\dfrac{2d}{v} $$
+
+I strömmande vatten är farten $v - s$ uppströms och $v + s$ nedströms. Villkoret $s < v$ gör att $v - s > 0$, så båten kommer fram. Tur och retur tar
+
+$$ T = \\dfrac{d}{v - s} + \\dfrac{d}{v + s} $$
+
+Vi skriver bråken med gemensam nämnare $(v - s)(v + s) = v^2 - s^2$ (konjugatregeln):
+
+$$ T = \\dfrac{d(v + s) + d(v - s)}{v^2 - s^2} = \\dfrac{2dv}{v^2 - s^2} $$
+
+Vi jämför med $T_0 = \\dfrac{2d}{v} = \\dfrac{2dv}{v^2}$, som har samma täljare $2dv$. Eftersom $s > 0$ är $v^2 - s^2 < v^2$, och båda nämnarna är positiva. Samma positiva täljare delad med en mindre nämnare ger ett större tal, så $T > T_0$.
+
+Förklaring i ord: båten kör lika långt åt båda hållen, men den kör längre **tid** med den låga farten $v - s$ än med den höga farten $v + s$. Tidsförlusten uppströms blir därför större än tidsvinsten nedströms. Kontroll med a): i stilla vatten tar 48 km med 14 km/h cirka 3,4 timmar, medan det med strömmen tar $2{,}0 + 1{,}5 = 3{,}5$ timmar.
+
+**Svar:** En tur och retur tar alltid längre tid i strömmande vatten än i stilla vatten, för varje strömfart $s$ med $0 < s < v$.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+y = kx + 3 \\\\
+2x - y = 1
+\\end{cases}
+$$
+innehåller konstanten $k$. Bestäm för vilka värden på $k$ systemet har en lösning där både $x$ och $y$ är positiva.`,
+            answer: { value: -6, unit: '' },
+            delsvar: [
+                { olikhet: '-6 < k < 2', etikett: '$k$' },
+            ],
+            solution: `Vi sätter etiketter på ekvationerna.
+
+$$
+\\begin{cases}
+y = kx + 3 & (1) \\\\
+2x - y = 1 & (2)
+\\end{cases}
+$$
+
+Vi byter ut $y$ i ekvation (2) mot $kx + 3$:
+
+$$ 2x - (kx + 3) = 1 $$
+
+$$ 2x - kx - 3 = 1 $$
+
+Vi adderar 3 till båda led och bryter ut $x$:
+
+$$ (2 - k)x = 4 \\qquad (3) $$
+
+Om $k = 2$ blir ekvation (3) $0 = 4$, och systemet saknar lösning. För $k \\neq 2$ dividerar vi med $2 - k$:
+
+$$ x = \\dfrac{4}{2 - k} $$
+
+**Villkoret $x > 0$.** Täljaren 4 är positiv, så bråket är positivt precis när nämnaren är positiv:
+
+$$ 2 - k > 0 \\iff k < 2 $$
+
+**Villkoret $y > 0$.** Ekvation (2) ger $y = 2x - 1$. Detta tillsammans med uttrycket för $x$ ger
+
+$$ y = \\dfrac{8}{2 - k} - 1 $$
+
+Vi vet redan att $2 - k > 0$. Då gäller
+
+$$ \\dfrac{8}{2 - k} - 1 > 0 \\iff \\dfrac{8}{2 - k} > 1 $$
+
+Vi multiplicerar båda led med det positiva talet $2 - k$, så olikhetstecknet behåller sin riktning:
+
+$$ 8 > 2 - k \\iff k > -6 $$
+
+Båda villkoren måste gälla samtidigt, så $-6 < k < 2$.
+
+Kontroll av gränserna: $k = -6$ ger $x = \\dfrac{4}{8} = 0{,}5$ och $y = 2 \\cdot 0{,}5 - 1 = 0$, som inte är positivt. Nära $k = 2$, till exempel $k = 1{,}9$, ger $x = 40$ och $y = 79$, båda positiva. Kontroll inne i intervallet: $k = 0$ ger $x = 2$ och $y = 3$.
+
+**Svar:** $-6 < k < 2$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar två räta linjer som skär varandra i punkten P.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 240 180" width="350" height="263" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två räta linjer i ett koordinatsystem. Den ena lutar uppåt och den andra nedåt åt höger. De skär varandra i punkten P till höger om y-axeln."><line x1="14" y1="160" x2="222" y2="160" stroke="#1f2530" stroke-width="1.6"/><polygon points="230,160 220,155.5 220,164.5" fill="#1f2530"/><line x1="60" y1="176" x2="60" y2="20" stroke="#1f2530" stroke-width="1.6"/><polygon points="60,12 55.5,22 64.5,22" fill="#1f2530"/><text x="228" y="176" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="69" y="21" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="20" y1="150" x2="220" y2="30" stroke="#c8324a" stroke-width="2"/><line x1="20" y1="50" x2="220" y2="120" stroke="#2563c9" stroke-width="2"/><circle cx="125.3" cy="86.8" r="3.2" fill="#1f2530"/><text x="125" y="73" font-size="13" text-anchor="middle" fill="#1f2530">P</text><text x="218" y="20" font-size="13" text-anchor="end" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">k</tspan>₁<tspan font-style="italic">x</tspan> + <tspan font-style="italic">m</tspan>₁</text><text x="218" y="142" font-size="13" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">k</tspan>₂<tspan font-style="italic">x</tspan> + <tspan font-style="italic">m</tspan>₂</text></svg>
+
+Linjerna har ekvationerna $y = k_1 x + m_1$ och $y = k_2 x + m_2$, där $k_1 \\neq k_2$.<br>a) Visa att punkten P har $x$-koordinaten $\\dfrac{m_2 - m_1}{k_1 - k_2}$.<br>b) Visa att punkten P har $y$-koordinaten $\\dfrac{k_1 m_2 - k_2 m_1}{k_1 - k_2}$.<br>c) Visa att P ligger på $y$-axeln om och endast om $m_1 = m_2$, och förklara varför villkoret $k_1 \\neq k_2$ behövs.`,
+            solution: `**a)** Skärningspunkten är lösningen till ekvationssystemet
+
+$$
+\\begin{cases}
+y = k_1 x + m_1 & (1) \\\\
+y = k_2 x + m_2 & (2)
+\\end{cases}
+$$
+
+Båda ekvationerna har $y$ utlöst. Vi byter ut $y$ i ekvation (2) mot $k_1 x + m_1$:
+
+$$ k_1 x + m_1 = k_2 x + m_2 $$
+
+Vi subtraherar $k_2 x$ och $m_1$ från båda led:
+
+$$ k_1 x - k_2 x = m_2 - m_1 $$
+
+Vi bryter ut $x$ i vänsterledet:
+
+$$ (k_1 - k_2)x = m_2 - m_1 $$
+
+Eftersom $k_1 \\neq k_2$ är $k_1 - k_2 \\neq 0$, och vi får dividera båda led med $k_1 - k_2$:
+
+$$ x = \\dfrac{m_2 - m_1}{k_1 - k_2} \\qquad (3) $$
+
+vilket skulle visas.
+
+**b)** Ekvation (3) i ekvation (1) ger
+
+$$ y = k_1 \\cdot \\dfrac{m_2 - m_1}{k_1 - k_2} + m_1 $$
+
+Vi skriver $m_1$ som ett bråk med samma nämnare och lägger ihop:
+
+$$ y = \\dfrac{k_1 m_2 - k_1 m_1}{k_1 - k_2} + \\dfrac{m_1(k_1 - k_2)}{k_1 - k_2} = \\dfrac{k_1 m_2 - k_1 m_1 + k_1 m_1 - k_2 m_1}{k_1 - k_2} $$
+
+Termerna $-k_1 m_1$ och $+k_1 m_1$ tar ut varandra:
+
+$$ y = \\dfrac{k_1 m_2 - k_2 m_1}{k_1 - k_2} $$
+
+vilket skulle visas.
+
+**c)** En punkt ligger på $y$-axeln precis när dess $x$-koordinat är 0. Enligt ekvation (3) gäller
+
+$$ \\dfrac{m_2 - m_1}{k_1 - k_2} = 0 \\iff m_2 - m_1 = 0 \\iff m_1 = m_2 $$
+
+eftersom ett bråk är 0 precis när täljaren är 0. Varje steg gäller åt båda hållen, så P ligger på $y$-axeln om och endast om $m_1 = m_2$. Det stämmer med att $m$ är $y$-koordinaten för den punkt där linjen skär $y$-axeln: har linjerna samma $m$ möts de just där.
+
+Villkoret $k_1 \\neq k_2$ behövs eftersom vi dividerar med $k_1 - k_2$. Om $k_1 = k_2$ blir ekvationen i a) $0 \\cdot x = m_2 - m_1$. Linjerna har då samma lutning, och antingen är de parallella och skär aldrig varandra ($m_1 \\neq m_2$, ingen lösning), eller så är de samma linje ($m_1 = m_2$, oändligt många gemensamma punkter). I inget av fallen finns en enda skärningspunkt P.
+
+**Svar:** P ligger på $y$-axeln precis när $m_1 = m_2$. Villkoret $k_1 \\neq k_2$ behövs för att linjerna ska ha exakt en skärningspunkt.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+2x + y = 10 \\\\
+x - y = d
+\\end{cases}
+$$
+innehåller konstanten $d$, som är ett heltal. Bestäm alla värden på $d$ för vilka både $x$ och $y$ blir positiva heltal.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { values: [-7, -4, -1, 2], unit: '', etikett: '$d =$' },
+            ],
+            solution: `Vi sätter etiketter på ekvationerna.
+
+$$
+\\begin{cases}
+2x + y = 10 & (1) \\\\
+x - y = d & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$ y = 10 - 2x \\qquad (3) $$
+
+Detta i ekvation (2) ger
+
+$$ x - (10 - 2x) = d $$
+
+$$ 3x - 10 = d $$
+
+$$ x = \\dfrac{d + 10}{3} $$
+
+Detta i ekvation (3), $y = 10 - 2x$, ger
+
+$$ y = 10 - \\dfrac{2(d + 10)}{3} = \\dfrac{30 - 2d - 20}{3} = \\dfrac{10 - 2d}{3} $$
+
+Nu ställer vi upp villkoren.
+
+**$x$ ska vara ett positivt heltal.** Då måste $d + 10$ vara delbart med 3, och $x \\geq 1$ ger
+
+$$ \\dfrac{d + 10}{3} \\geq 1 \\iff d + 10 \\geq 3 \\iff d \\geq -7 $$
+
+**$y$ ska vara ett positivt heltal.** Ur ekvation (3) är $y = 10 - 2x$ ett heltal så fort $x$ är det, så det räcker att $y \\geq 1$:
+
+$$ \\dfrac{10 - 2d}{3} \\geq 1 \\iff 10 - 2d \\geq 3 \\iff -2d \\geq -7 \\iff d \\leq 3{,}5 $$
+
+Division med det negativa talet $-2$ vänder olikhetstecknet. Eftersom $d$ är ett heltal betyder det $d \\leq 3$.
+
+Vi söker alltså heltal $d$ med $-7 \\leq d \\leq 3$ där $d + 10$ är delbart med 3, det vill säga $d + 10 = 3, 6, 9, 12$. Det ger $d = -7, -4, -1, 2$. Nästa möjlighet, $d + 10 = 15$, ger $d = 5$, som är större än 3.
+
+Kontroll av varje fall:
+
+| $d$ | $x$ | $y$ |
+|---|---|---|
+| $-7$ | 1 | 8 |
+| $-4$ | 2 | 6 |
+| $-1$ | 3 | 4 |
+| $2$ | 4 | 2 |
+
+I alla fyra fallen är $2x + y = 10$ och $x - y = d$.
+
+**Svar:** $d = -7$, $d = -4$, $d = -1$ och $d = 2$`,
+        },
+        {
+            level: 3,
+            question: `En inramningsfirma tar betalt för en ram med en fast avgift plus ett pris per centimeter list. Listen är 4 cm bred och sågas i 45° i hörnen, som i figuren. Firman räknar listens längd längs ramens ytterkant. Måtten $b$ och $h$ är bildens bredd och höjd.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 262 214" width="414" height="338" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär ram sedd framifrån. Listen är 4 cm bred och sågad i 45 grader i hörnen. Bildens bredd b är utmärkt under ramen och bildens höjd h till höger om ramen."><rect x="40" y="20" width="180" height="150" fill="#d9b98a" stroke="#1f2530" stroke-width="1.6"/><rect x="58" y="38" width="144" height="114" fill="#e6edf4" stroke="#1f2530" stroke-width="1.4"/><line x1="40" y1="20" x2="58" y2="38" stroke="#1f2530" stroke-width="1.2"/><line x1="220" y1="20" x2="202" y2="38" stroke="#1f2530" stroke-width="1.2"/><line x1="40" y1="170" x2="58" y2="152" stroke="#1f2530" stroke-width="1.2"/><line x1="220" y1="170" x2="202" y2="152" stroke="#1f2530" stroke-width="1.2"/><text x="130" y="100" font-size="12" text-anchor="middle" fill="#6b7280">bild</text><line x1="58" y1="152" x2="58" y2="194" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="202" y1="152" x2="202" y2="194" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="65" y1="188" x2="195" y2="188" stroke="#1f2530" stroke-width="1.2"/><polygon points="58,188 66,184.5 66,191.5" fill="#1f2530"/><polygon points="202,188 194,184.5 194,191.5" fill="#1f2530"/><text x="130" y="206" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><line x1="202" y1="38" x2="244" y2="38" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="202" y1="152" x2="244" y2="152" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="238" y1="45" x2="238" y2="145" stroke="#1f2530" stroke-width="1.2"/><polygon points="238,38 234.5,46 241.5,46" fill="#1f2530"/><polygon points="238,152 234.5,144 241.5,144" fill="#1f2530"/><text x="246" y="100" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">h</tspan></text><line x1="40" y1="95" x2="58" y2="95" stroke="#1f2530" stroke-width="1"/><polygon points="40,95 46,92.5 46,97.5" fill="#1f2530"/><polygon points="58,95 52,92.5 52,97.5" fill="#1f2530"/><text x="34" y="99" font-size="12" text-anchor="end" fill="#1f2530">4 cm</text></svg>
+
+En ram till en bild som är 40 cm × 50 cm kostar 378 kr, och en ram till en bild som är 30 cm × 30 cm kostar 288 kr.<br>a) Bestäm den fasta avgiften och priset per centimeter list.<br>b) Teckna ett så enkelt uttryck som möjligt för priset $P$ kr för en ram till en bild som är $b$ cm bred och $h$ cm hög.<br>c) Saga har 300 kr. Hur lång sida får en kvadratisk bild högst ha för att hon ska ha råd med ramen?`,
+            answer: { value: 60, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 60, unit: 'kr', etikett: 'fast avgift' },
+                { del: 'a', value: 1.5, unit: 'kr/cm', etikett: 'pris per cm list' },
+                { del: 'b' },
+                { del: 'c', value: 32, unit: 'cm', etikett: 'största sida' },
+            ],
+            solution: `**a)** Vi inför variabler:
+
+- $F$ = den fasta avgiften i kr
+- $p$ = priset per centimeter list i kr
+
+Först behövs listens längd. Listen är 4 cm bred på varje sida av bilden, så ramens yttermått är 8 cm större än bildens mått åt båda hållen. Listens längd är ramens omkrets längs ytterkanten.
+
+- Bilden 40 cm × 50 cm ger yttermåtten 48 cm × 58 cm och listlängden $2 \\cdot 48 + 2 \\cdot 58 = 212$ cm.
+- Bilden 30 cm × 30 cm ger yttermåtten 38 cm × 38 cm och listlängden $4 \\cdot 38 = 152$ cm.
+
+Priset är den fasta avgiften plus listlängden gånger priset per centimeter:
+
+$$
+\\begin{cases}
+F + 212p = 378 & (1) \\\\
+F + 152p = 288 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (2) fås
+
+$$ F = 288 - 152p \\qquad (3) $$
+
+Detta i ekvation (1) ger
+
+$$ 288 - 152p + 212p = 378 $$
+
+$$ 288 + 60p = 378 $$
+
+Vi subtraherar 288 från båda led:
+
+$$ 60p = 90 $$
+
+Division med 60 i båda led ger
+
+$$ p = 1{,}5 $$
+
+Detta i ekvation (3), $F = 288 - 152p$, ger
+
+$$ F = 288 - 152 \\cdot 1{,}5 = 288 - 228 = 60 $$
+
+Kontroll i ekvation (1): $60 + 212 \\cdot 1{,}5 = 60 + 318 = 378$. Stämmer.
+
+**Svar:** Den fasta avgiften är 60 kr och listen kostar 1,50 kr per centimeter.
+
+**b)** En bild som är $b$ cm bred och $h$ cm hög ger yttermåtten $(b + 8)$ cm och $(h + 8)$ cm. Listens längd i cm är omkretsen:
+
+$$ 2(b + 8) + 2(h + 8) = 2b + 2h + 32 $$
+
+Priset är den fasta avgiften plus listlängden gånger 1,5 kr:
+
+$$ P = 60 + 1{,}5(2b + 2h + 32) = 60 + 3b + 3h + 48 = 3b + 3h + 108 $$
+
+Kontroll med bilden 40 cm × 50 cm: $3 \\cdot 40 + 3 \\cdot 50 + 108 = 120 + 150 + 108 = 378$. Stämmer.
+
+**Svar:** $P = 3b + 3h + 108$
+
+**c)** En kvadratisk bild med sidan $s$ cm har $b = h = s$. Uttrycket i b) ger då
+
+$$ P = 3s + 3s + 108 = 6s + 108 $$
+
+Priset får vara högst 300 kr:
+
+$$ 6s + 108 \\leq 300 $$
+
+Vi subtraherar 108 från båda led:
+
+$$ 6s \\leq 192 $$
+
+Division med 6 i båda led ger
+
+$$ s \\leq 32 $$
+
+Kontroll: sidan 32 cm ger priset $6 \\cdot 32 + 108 = 192 + 108 = 300$ kr, alltså precis 300 kr.
+
+**Svar:** Bilden får högst ha sidan 32 cm.`,
         },
     ],
 
@@ -129374,13 +130931,13 @@ $$
 $$
 adderas ledvis?`,
             choices: [
-                `Båda variablerna elimineras — kvar blir $0 = 16$`,
-                `$x$-termerna elimineras — kvar blir $4y = 16$`,
-                `$y$-termerna elimineras — kvar blir $8x = 16$`,
-                `Ingen variabel elimineras — man måste multiplicera först`,
+                `Båda variablerna elimineras, kvar blir $0 = 16$`,
+                `$x$-termerna elimineras, kvar blir $4y = 16$`,
+                `$y$-termerna elimineras, kvar blir $8x = 16$`,
+                `Ingen variabel elimineras, man måste multiplicera först`,
             ],
             correct: 2,
-            solution: `Termerna $-2y$ och $+2y$ är samma variabelterm med olika tecken — de tar ut varandra vid ledvis addition:
+            solution: `Termerna $-2y$ och $+2y$ är samma variabelterm med olika tecken, så de tar ut varandra vid ledvis addition:
 
 $$ (5x - 2y) + (3x + 2y) = 4 + 12 $$
 
@@ -129388,11 +130945,11 @@ $$ 8x = 16 $$
 
 (vilket ger $x = 2$).
 
-**Svar:** $y$-termerna elimineras — kvar blir $8x = 16$`,
+**Svar:** $y$-termerna elimineras, kvar blir $8x = 16$`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationssystemet
 $$
 \\begin{cases}
@@ -129430,7 +130987,7 @@ $$
 $$
 och ange $y$.`,
             answer: { value: 4, unit: '' },
-            solution: `Här räcker det inte att multiplicera en ekvation — multiplicera båda. För att eliminera $x$: multiplicera den övre med 2 och den undre med −3 (varandras koefficienter, olika tecken):
+            solution: `Här räcker det inte att multiplicera en ekvation. Multiplicera båda. För att eliminera $x$: multiplicera den övre med 2 och den undre med −3 (varandras koefficienter, olika tecken):
 
 $$
 \\begin{cases}
@@ -129459,7 +131016,7 @@ ax + by = 7 \\\\
 $$
 har lösningen $x = 1$, $y = 2$. Bestäm talet $a$.`,
             answer: { value: 5, unit: '' },
-            solution: `Nyckelinsikten: sätt in den kända lösningen — då blir $a$ och $b$ de obekanta, och vi får ett **nytt ekvationssystem i $a$ och $b$**.
+            solution: `Nyckelinsikten: sätt in den kända lösningen. Då blir $a$ och $b$ de obekanta, och vi får ett **nytt ekvationssystem i $a$ och $b$**.
 
 Insättning av $x = 1$, $y = 2$:
 
@@ -129479,6 +131036,795 @@ $$ 3a = 15 \\iff a = 5 $$
 Kontroll i den undre ursprungsekvationen: $2 \\cdot 5 \\cdot 1 - 1 \\cdot 2 = 10 - 2 = 8$. Stämmer!
 
 **Svar:** $a = 5$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationssystemet med additionsmetoden.
+$$
+\\begin{cases}
+3x + 2y = 16 \\\\
+5x - 2y = 16
+\\end{cases}
+$$`,
+            answer: { value: 4, unit: '' },
+            delsvar: [
+                { value: 4, unit: '', etikett: '$x =$' },
+                { value: 2, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Termerna $+2y$ och $-2y$ har olika tecken, så de tar ut varandra när ekvationerna adderas ledvis:
+
+$$
+\\begin{array}{rcl}
+3x + 2y & = & 16 \\\\
++\\quad 5x - 2y & = & 16 \\\\
+\\hline
+8x & = & 32
+\\end{array}
+$$
+
+Division med 8 i båda led ger
+
+$$ x = 4 $$
+
+Insättning av $x = 4$ i den övre ekvationen ger
+
+$$ 3 \\cdot 4 + 2y = 16 $$
+
+$$ 12 + 2y = 16 $$
+
+Vi subtraherar 12 från båda led och dividerar sedan med 2:
+
+$$ 2y = 4 $$
+
+$$ y = 2 $$
+
+Kontroll i den undre ekvationen: $5 \\cdot 4 - 2 \\cdot 2 = 20 - 4 = 16$. Stämmer.
+
+**Svar:** $x = 4$ och $y = 2$`,
+        },
+        {
+            level: 1,
+            question: `I ekvationssystemet
+$$
+\\begin{cases}
+6x + 5y = 17 \\\\
+2x - y = 3
+\\end{cases}
+$$
+ska den undre ekvationen multipliceras med ett tal så att $x$-termerna tar ut varandra när ekvationerna sedan adderas. Vilket tal?`,
+            choices: [
+                `$3$`,
+                `$-3$`,
+                `$6$`,
+                `$-2$`,
+            ],
+            correct: 1,
+            solution: `I den övre ekvationen står $+6x$. I den undre står $2x$. För att $x$-termerna ska ta ut varandra ska den undre termen bli $-6x$, och $2x \\cdot (-3) = -6x$. Alla termer multipliceras:
+
+$$
+\\begin{cases}
+6x + 5y = 17 \\\\
+-6x + 3y = -9
+\\end{cases}
+$$
+
+Ledvis addition ger $8y = 8$, alltså $y = 1$. Insättning i den undre ursprungsekvationen ger $2x - 1 = 3$, alltså $x = 2$.
+
+Multiplicerar man med $3$ blir termen $+6x$, och då adderas $x$-termerna till $12x$ i stället för att försvinna.
+
+**Svar:** Alternativ B, $-3$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationssystemet med additionsmetoden.
+$$
+\\begin{cases}
+7x - 4y = 2 \\\\
+7x + 3y = 23
+\\end{cases}
+$$`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { value: 2, unit: '', etikett: '$x =$' },
+                { value: 3, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Båda ekvationerna har termen $+7x$. Adderar vi dem direkt blir det $14x$, så först multiplicerar vi den övre ekvationen med $-1$. Alla termer byter då tecken:
+
+$$
+\\begin{cases}
+-7x + 4y = -2 \\\\
+7x + 3y = 23
+\\end{cases}
+$$
+
+Nu adderar vi ekvationerna ledvis:
+
+$$
+\\begin{array}{rcl}
+-7x + 4y & = & -2 \\\\
++\\quad 7x + 3y & = & 23 \\\\
+\\hline
+7y & = & 21
+\\end{array}
+$$
+
+Division med 7 i båda led ger
+
+$$ y = 3 $$
+
+Insättning av $y = 3$ i den undre ursprungsekvationen ger
+
+$$ 7x + 3 \\cdot 3 = 23 $$
+
+$$ 7x + 9 = 23 $$
+
+Vi subtraherar 9 från båda led och dividerar sedan med 7:
+
+$$ 7x = 14 $$
+
+$$ x = 2 $$
+
+Kontroll i den övre ursprungsekvationen: $7 \\cdot 2 - 4 \\cdot 3 = 14 - 12 = 2$. Stämmer.
+
+**Svar:** $x = 2$ och $y = 3$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationssystemet med additionsmetoden.
+$$
+\\begin{cases}
+0{,}2x + 0{,}5y = 1{,}1 \\\\
+0{,}3x - 0{,}2y = 0{,}7
+\\end{cases}
+$$`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { value: 3, unit: '', etikett: '$x =$' },
+                { value: 1, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Med decimaltal blir räkningen lätt fel, så vi börjar med att få heltal. Vi multiplicerar **alla** termer i båda ekvationerna med 10:
+
+$$
+\\begin{cases}
+2x + 5y = 11 & (1) \\\\
+3x - 2y = 7 & (2)
+\\end{cases}
+$$
+
+Ingen koefficient är en multipel av den motsvarande i den andra ekvationen, så vi multiplicerar båda ekvationerna. För att eliminera $y$ multiplicerar vi (1) med 2 och (2) med 5, så att $y$-termerna blir $+10y$ och $-10y$:
+
+$$
+\\begin{array}{rcl}
+4x + 10y & = & 22 \\\\
++\\quad 15x - 10y & = & 35 \\\\
+\\hline
+19x & = & 57
+\\end{array}
+$$
+
+Division med 19 i båda led ger
+
+$$ x = 3 $$
+
+Insättning av $x = 3$ i (1), $2x + 5y = 11$, ger
+
+$$ 2 \\cdot 3 + 5y = 11 $$
+
+$$ 6 + 5y = 11 $$
+
+Vi subtraherar 6 från båda led och dividerar sedan med 5:
+
+$$ 5y = 5 $$
+
+$$ y = 1 $$
+
+Kontroll i den ursprungliga undre ekvationen: $0{,}3 \\cdot 3 - 0{,}2 \\cdot 1 = 0{,}9 - 0{,}2 = 0{,}7$. Stämmer.
+
+**Svar:** $x = 3$ och $y = 1$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationssystemet.
+$$
+\\begin{cases}
+2(x + y) = 3y + 4 \\\\
+\\dfrac{x}{3} + \\dfrac{y}{2} = 4
+\\end{cases}
+$$`,
+            answer: { value: 4.5, unit: '' },
+            delsvar: [
+                { value: 4.5, unit: '', etikett: '$x =$' },
+                { value: 5, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Innan additionsmetoden kan användas skriver vi båda ekvationerna på formen $ax + by = c$.
+
+Den övre ekvationen: vi multiplicerar in 2 i parentesen och subtraherar sedan $3y$ från båda led.
+
+$$ 2x + 2y = 3y + 4 $$
+
+$$ 2x - y = 4 $$
+
+Den undre ekvationen: vi multiplicerar båda led med 6, den minsta gemensamma nämnaren, så att bråken försvinner.
+
+$$ 6 \\cdot \\dfrac{x}{3} + 6 \\cdot \\dfrac{y}{2} = 6 \\cdot 4 $$
+
+$$ 2x + 3y = 24 $$
+
+Systemet är nu
+
+$$
+\\begin{cases}
+2x - y = 4 & (1) \\\\
+2x + 3y = 24 & (2)
+\\end{cases}
+$$
+
+Båda har termen $+2x$, så vi multiplicerar (1) med $-1$ och adderar:
+
+$$
+\\begin{array}{rcl}
+-2x + y & = & -4 \\\\
++\\quad 2x + 3y & = & 24 \\\\
+\\hline
+4y & = & 20
+\\end{array}
+$$
+
+$$ y = 5 $$
+
+Insättning av $y = 5$ i (1), $2x - y = 4$, ger
+
+$$ 2x - 5 = 4 $$
+
+$$ 2x = 9 $$
+
+$$ x = 4{,}5 $$
+
+Kontroll i den ursprungliga övre ekvationen: vänster led $2(4{,}5 + 5) = 19$ och höger led $3 \\cdot 5 + 4 = 19$. Stämmer.
+
+**Svar:** $x = 4{,}5$ och $y = 5$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar linjerna $3x + 2y = 6$ och $x - 4y = -8$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 232 210" width="339" height="307" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med två räta linjer som skär varandra strax till höger om y-axeln, ungefär på höjden 2."><line x1="22" y1="12" x2="22" y2="204" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="12" x2="52" y2="204" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="112" y1="12" x2="112" y2="204" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142" y1="12" x2="142" y2="204" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="172" y1="12" x2="172" y2="204" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="202" y1="12" x2="202" y2="204" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="16" y1="198" x2="208" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="16" y1="138" x2="208" y2="138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="16" y1="108" x2="208" y2="108" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="16" y1="78" x2="208" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="16" y1="48" x2="208" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="16" y1="18" x2="208" y2="18" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="16" y1="168" x2="216" y2="168" stroke="#1f2530" stroke-width="1.6"/><polygon points="224,168 214,163.5 214,172.5" fill="#1f2530"/><line x1="82" y1="204" x2="82" y2="6" stroke="#1f2530" stroke-width="1.6"/><polygon points="82,-2 77.5,8 86.5,8" fill="#1f2530"/><text x="222" y="184" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="91" y="10" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="22" y="182" font-size="11" text-anchor="middle" fill="#1f2530">−2</text><text x="52" y="182" font-size="11" text-anchor="middle" fill="#1f2530">−1</text><text x="112" y="182" font-size="11" text-anchor="middle" fill="#1f2530">1</text><text x="142" y="182" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="172" y="182" font-size="11" text-anchor="middle" fill="#1f2530">3</text><text x="202" y="182" font-size="11" text-anchor="middle" fill="#1f2530">4</text><text x="77" y="202" font-size="11" text-anchor="end" fill="#1f2530">−1</text><text x="77" y="142" font-size="11" text-anchor="end" fill="#1f2530">1</text><text x="77" y="112" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="77" y="82" font-size="11" text-anchor="end" fill="#1f2530">3</text><text x="77" y="52" font-size="11" text-anchor="end" fill="#1f2530">4</text><text x="77" y="22" font-size="11" text-anchor="end" fill="#1f2530">5</text><line x1="42.0" y1="18.0" x2="162.0" y2="198.0" stroke="#1d5fa8" stroke-width="2.2" stroke-linecap="round"/><line x1="22.0" y1="123.0" x2="202.0" y2="78.0" stroke="#b8432f" stroke-width="2.2" stroke-linecap="round"/><text x="158.5" y="145.5" font-size="12" fill="#1d5fa8">3<tspan font-style="italic">x</tspan> + 2<tspan font-style="italic">y</tspan> = 6</text><text x="137.5" y="67.5" font-size="12" fill="#b8432f"><tspan font-style="italic">x</tspan> − 4<tspan font-style="italic">y</tspan> = −8</text></svg>
+
+a) Läs av skärningspunkten ungefärligt i figuren.<br>b) Bestäm skärningspunkten exakt med additionsmetoden.`,
+            answer: { value: 0.571, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.571, unit: '', tol: 0.01, etikett: '$x \\approx$' },
+                { del: 'b', value: 2.143, unit: '', tol: 0.01, etikett: '$y \\approx$' },
+            ],
+            solution: `**a)** Linjerna skär varandra strax till höger om $y$-axeln, ungefär en halv ruta åt höger och lite över höjden 2.
+
+**Svar:** Ungefär $(0{,}5;\\ 2)$
+
+**b)** Skärningspunkten är den punkt som ligger på båda linjerna, alltså lösningen till systemet
+
+$$
+\\begin{cases}
+3x + 2y = 6 & (1) \\\\
+x - 4y = -8 & (2)
+\\end{cases}
+$$
+
+Vi multiplicerar (1) med 2 så att $y$-termerna blir $+4y$ och $-4y$:
+
+$$
+\\begin{array}{rcl}
+6x + 4y & = & 12 \\\\
++\\quad x - 4y & = & -8 \\\\
+\\hline
+7x & = & 4
+\\end{array}
+$$
+
+$$ x = \\dfrac{4}{7} $$
+
+Insättning av $x = \\dfrac{4}{7}$ i (1), $3x + 2y = 6$, ger
+
+$$ 3 \\cdot \\dfrac{4}{7} + 2y = 6 $$
+
+$$ \\dfrac{12}{7} + 2y = \\dfrac{42}{7} $$
+
+Vi subtraherar $\\dfrac{12}{7}$ från båda led och dividerar sedan med 2:
+
+$$ 2y = \\dfrac{30}{7} $$
+
+$$ y = \\dfrac{15}{7} $$
+
+Kontroll i (2): $\\dfrac{4}{7} - 4 \\cdot \\dfrac{15}{7} = \\dfrac{4 - 60}{7} = -\\dfrac{56}{7} = -8$. Stämmer.
+
+Rimlighet: $\\dfrac{4}{7} \\approx 0{,}57$ och $\\dfrac{15}{7} \\approx 2{,}14$, vilket stämmer med avläsningen i a). En avläsning ger bara ett närmevärde, och det exakta värdet får vi genom räkningen.
+
+**Svar:** $\\left(\\dfrac{4}{7};\\ \\dfrac{15}{7}\\right)$`,
+        },
+        {
+            level: 2,
+            question: `Ella löser ekvationssystemet
+$$
+\\begin{cases}
+2x + 5y = 1 \\\\
+3x - y = 10
+\\end{cases}
+$$
+Hon multiplicerar den undre ekvationen med 5 och får $15x - 5y = 10$. Sedan adderar hon ekvationerna och får $17x = 11$. Vad är fel, och vad är rätt värde på $x$?`,
+            choices: [
+                `Hon borde ha multiplicerat med $-5$, rätt är $x = -1$`,
+                `Additionen är fel, rätt är $x = 1$`,
+                `Inget är fel, $x = \\dfrac{11}{17}$`,
+                `Högerledet ska också multipliceras med 5, rätt är $x = 3$`,
+            ],
+            correct: 3,
+            solution: `När en ekvation multipliceras med ett tal ska **alla** termer multipliceras, även högerledet. Ella multiplicerade bara vänsterledet. Rätt blir
+
+$$ 5 \\cdot (3x - y) = 5 \\cdot 10 $$
+
+$$ 15x - 5y = 50 $$
+
+Valet av faktor var rätt: $-5y$ och $+5y$ i den övre ekvationen tar ut varandra vid addition. Ledvis addition ger
+
+$$
+\\begin{array}{rcl}
+2x + 5y & = & 1 \\\\
++\\quad 15x - 5y & = & 50 \\\\
+\\hline
+17x & = & 51
+\\end{array}
+$$
+
+$$ x = 3 $$
+
+Insättning i $3x - y = 10$ ger $9 - y = 10$, alltså $y = -1$. Kontroll i den övre ekvationen: $2 \\cdot 3 + 5 \\cdot (-1) = 6 - 5 = 1$. Stämmer.
+
+**Svar:** Alternativ D, högerledet ska också multipliceras med 5 och $x = 3$`,
+        },
+        {
+            level: 2,
+            question: `En rät linje $y = kx + m$ går genom punkterna $(2,\\ 7)$ och $(-3,\\ -8)$. Bestäm $k$ och $m$ med additionsmetoden.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { value: 3, unit: '', etikett: '$k =$' },
+                { value: 1, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Punkterna ligger på linjen, så deras koordinater uppfyller $y = kx + m$. Här är $k$ och $m$ de obekanta.
+
+Punkten $(2,\\ 7)$ ger $7 = 2k + m$ och punkten $(-3,\\ -8)$ ger $-8 = -3k + m$. Vi skriver systemet med de obekanta till vänster:
+
+$$
+\\begin{cases}
+2k + m = 7 & (1) \\\\
+-3k + m = -8 & (2)
+\\end{cases}
+$$
+
+Båda ekvationerna har termen $+m$. Vi multiplicerar (2) med $-1$ och adderar:
+
+$$
+\\begin{array}{rcl}
+2k + m & = & 7 \\\\
++\\quad 3k - m & = & 8 \\\\
+\\hline
+5k & = & 15
+\\end{array}
+$$
+
+$$ k = 3 $$
+
+Insättning av $k = 3$ i (1), $2k + m = 7$, ger
+
+$$ 2 \\cdot 3 + m = 7 $$
+
+$$ m = 1 $$
+
+Kontroll med den andra punkten: $3 \\cdot (-3) + 1 = -9 + 1 = -8$. Stämmer.
+
+**Svar:** $k = 3$ och $m = 1$, alltså $y = 3x + 1$`,
+        },
+        {
+            level: 2,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+2x - 3y = 4 \\\\
+-6x + 9y = -12
+\\end{cases}
+$$
+ska lösas med additionsmetoden.<br>a) Undersök med additionsmetoden hur många lösningar systemet har.<br>b) Ange två olika lösningar till systemet.`,
+            solution: `**a)**
+$$
+\\begin{cases}
+2x - 3y = 4 & (1) \\\\
+-6x + 9y = -12 & (2)
+\\end{cases}
+$$
+
+I (2) står $-6x$. Vi multiplicerar (1) med 3 så att $x$-termen blir $+6x$, och adderar:
+
+$$
+\\begin{array}{rcl}
+6x - 9y & = & 12 \\\\
++\\quad -6x + 9y & = & -12 \\\\
+\\hline
+0 & = & 0
+\\end{array}
+$$
+
+Båda variablerna försvann, och kvar blev likheten $0 = 0$, som är sann vad $x$ och $y$ än är. Det betyder att (2) bara är (1) multiplicerad med $-3$, så de två ekvationerna beskriver samma linje. Varje punkt på linjen är en lösning.
+
+**Svar:** Systemet har oändligt många lösningar.
+
+**b)** Vi väljer ett värde på $x$ och löser ut $y$ ur (1), $2x - 3y = 4$.
+
+$x = 2$ ger $4 - 3y = 4$, alltså $3y = 0$ och $y = 0$.
+
+$x = 5$ ger $10 - 3y = 4$, alltså $3y = 6$ och $y = 2$.
+
+Kontroll i (2): $-6 \\cdot 2 + 9 \\cdot 0 = -12$ och $-6 \\cdot 5 + 9 \\cdot 2 = -30 + 18 = -12$. Båda stämmer.
+
+**Svar:** Till exempel $x = 2,\ y = 0$ och $x = 5,\ y = 2$`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+3x + ay = 5 \\\\
+6x - 4y = 7
+\\end{cases}
+$$
+innehåller konstanten $a$.<br>a) För vilket värde på $a$ saknar systemet lösning?<br>b) Talet 7 i den undre ekvationen byts mot konstanten $c$. Bestäm $a$ och $c$ så att systemet får oändligt många lösningar.`,
+            answer: { value: -2, unit: '' },
+            delsvar: [
+                { del: 'a', value: -2, unit: '', etikett: '$a =$' },
+                { del: 'b', value: -2, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 10, unit: '', etikett: '$c =$' },
+            ],
+            solution: `**a)** Vi eliminerar $x$ med additionsmetoden och ser vad som blir kvar.
+
+$$
+\\begin{cases}
+3x + ay = 5 & (1) \\\\
+6x - 4y = 7 & (2)
+\\end{cases}
+$$
+
+Vi multiplicerar (1) med $-2$ och adderar (2):
+
+$$
+\\begin{array}{rcl}
+-6x - 2ay & = & -10 \\\\
++\\quad 6x - 4y & = & 7 \\\\
+\\hline
+(-2a - 4)y & = & -3
+\\end{array}
+$$
+
+Två fall:
+
+- Om $-2a - 4 \\neq 0$, det vill säga $a \\neq -2$, kan vi dividera med $-2a - 4$. Då får $y$ exakt ett värde, och insättning ger exakt ett värde på $x$. Systemet har en lösning.
+- Om $-2a - 4 = 0$, det vill säga $a = -2$, blir vänster led $0 \\cdot y = 0$ för alla $y$, medan höger led är $-3$. Ekvationen $0 = -3$ är aldrig sann, så systemet saknar lösning.
+
+Geometriskt: för $a = -2$ blir den övre ekvationen $3x - 2y = 5$, som är parallell med $6x - 4y = 7$ men inte samma linje.
+
+**Svar:** $a = -2$
+
+**b)** Med $c$ i stället för 7 ger samma addition
+
+$$ (-2a - 4)y = c - 10 $$
+
+Om $a \\neq -2$ finns som i a) exakt en lösning. För oändligt många lösningar måste därför $a = -2$. Då står det $0 = c - 10$, och den likheten är sann för varje $y$ precis när $c = 10$. Varje $y$ ger då ett $x$, så lösningarna är oändligt många.
+
+Kontroll: med $a = -2$ och $c = 10$ blir systemet $3x - 2y = 5$ och $6x - 4y = 10$. Den undre ekvationen är den övre multiplicerad med 2, alltså samma linje.
+
+**Svar:** $a = -2$ och $c = 10$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+ax + y = 1 \\\\
+x + ay = 1
+\\end{cases}
+$$
+innehåller konstanten $a$.<br>a) Lös systemet för $a \\neq \\pm 1$. Svara på enklaste form, uttryckt i $a$.<br>b) Undersök hur många lösningar systemet har när $a = 1$ och när $a = -1$.`,
+            solution: `**a)**
+$$
+\\begin{cases}
+ax + y = 1 & (1) \\\\
+x + ay = 1 & (2)
+\\end{cases}
+$$
+
+Vi eliminerar $x$: (2) multipliceras med $-a$ och adderas till (1).
+
+$$
+\\begin{array}{rcl}
+ax + y & = & 1 \\\\
++\\quad -ax - a^2 y & = & -a \\\\
+\\hline
+(1 - a^2)y & = & 1 - a
+\\end{array}
+$$
+
+Med konjugatregeln är $1 - a^2 = (1 - a)(1 + a)$:
+
+$$ (1 - a)(1 + a)\\,y = 1 - a $$
+
+Eftersom $a \\neq \\pm 1$ är både $1 - a \\neq 0$ och $1 + a \\neq 0$, så vi får dividera båda led med $(1 - a)(1 + a)$:
+
+$$ y = \\dfrac{1}{1 + a} $$
+
+På samma sätt eliminerar vi $y$: (1) multipliceras med $-a$ och adderas till (2).
+
+$$
+\\begin{array}{rcl}
+-a^2 x - ay & = & -a \\\\
++\\quad x + ay & = & 1 \\\\
+\\hline
+(1 - a^2)x & = & 1 - a
+\\end{array}
+$$
+
+som på samma sätt ger $x = \\dfrac{1}{1 + a}$.
+
+Kontroll i (1): $a \\cdot \\dfrac{1}{1 + a} + \\dfrac{1}{1 + a} = \\dfrac{a + 1}{1 + a} = 1$. Stämmer, och (2) ser likadan ut eftersom $x = y$.
+
+**Svar:** $x = y = \\dfrac{1}{1 + a}$
+
+**b)** Vi använder ekvationen $(1 - a^2)y = 1 - a$ från a), som gäller för alla $a$.
+
+- $a = 1$: ekvationen blir $0 \\cdot y = 0$, som är sann för alla $y$. Båda ursprungsekvationerna blir $x + y = 1$, alltså samma linje. Systemet har oändligt många lösningar.
+- $a = -1$: ekvationen blir $0 \\cdot y = 2$, som aldrig är sann. Systemet blir $-x + y = 1$ och $x - y = 1$, två parallella linjer som inte sammanfaller. Systemet saknar lösning.
+
+Därför måste $a = \\pm 1$ undantas i a): formeln $\\dfrac{1}{1 + a}$ ger värdet $\\dfrac{1}{2}$ för $a = 1$, men det är bara en av oändligt många lösningar, och för $a = -1$ är den inte definierad.
+
+**Svar:** Oändligt många lösningar när $a = 1$, ingen lösning när $a = -1$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationssystemet med tre obekanta.
+$$
+\\begin{cases}
+x + y + z = 6 \\\\
+2x - y + z = 3 \\\\
+x + 2y - z = 2
+\\end{cases}
+$$`,
+            answer: { value: 1, unit: '' },
+            delsvar: [
+                { value: 1, unit: '', etikett: '$x =$' },
+                { value: 2, unit: '', etikett: '$y =$' },
+                { value: 3, unit: '', etikett: '$z =$' },
+            ],
+            solution: `$$
+\\begin{cases}
+x + y + z = 6 & (1) \\\\
+2x - y + z = 3 & (2) \\\\
+x + 2y - z = 2 & (3)
+\\end{cases}
+$$
+
+Idén är att använda additionsmetoden två gånger för att eliminera samma variabel, så att det blir kvar ett vanligt system med två obekanta. Variabeln $z$ har koefficienten $+1$ i (1) och (2) och $-1$ i (3), så den är lättast att eliminera.
+
+(1) + (3):
+
+$$
+\\begin{array}{rcl}
+x + y + z & = & 6 \\\\
++\\quad x + 2y - z & = & 2 \\\\
+\\hline
+2x + 3y & = & 8
+\\end{array}
+\\qquad (4)
+$$
+
+(2) + (3):
+
+$$
+\\begin{array}{rcl}
+2x - y + z & = & 3 \\\\
++\\quad x + 2y - z & = & 2 \\\\
+\\hline
+3x + y & = & 5
+\\end{array}
+\\qquad (5)
+$$
+
+Nu löser vi (4) och (5). Vi multiplicerar (5) med $-3$ och adderar till (4):
+
+$$
+\\begin{array}{rcl}
+2x + 3y & = & 8 \\\\
++\\quad -9x - 3y & = & -15 \\\\
+\\hline
+-7x & = & -7
+\\end{array}
+$$
+
+$$ x = 1 $$
+
+Insättning av $x = 1$ i (5), $3x + y = 5$, ger $3 + y = 5$, alltså $y = 2$.
+
+Insättning av $x = 1$ och $y = 2$ i (1), $x + y + z = 6$, ger $1 + 2 + z = 6$, alltså $z = 3$.
+
+Kontroll i (2): $2 \\cdot 1 - 2 + 3 = 3$. Stämmer. Kontroll i (3): $1 + 2 \\cdot 2 - 3 = 2$. Stämmer.
+
+**Svar:** $x = 1$, $y = 2$ och $z = 3$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationssystemet.
+$$
+\\begin{cases}
+\\dfrac{2}{x} + \\dfrac{3}{y} = 2 \\\\[6pt]
+\\dfrac{4}{x} - \\dfrac{9}{y} = -1
+\\end{cases}
+$$`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { value: 2, unit: '', etikett: '$x =$' },
+                { value: 3, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Systemet är inte linjärt i $x$ och $y$, men det är linjärt i $\\dfrac{1}{x}$ och $\\dfrac{1}{y}$. Vi inför nya variabler, $u = \\dfrac{1}{x}$ och $v = \\dfrac{1}{y}$, där $x \\neq 0$ och $y \\neq 0$:
+
+$$
+\\begin{cases}
+2u + 3v = 2 & (1) \\\\
+4u - 9v = -1 & (2)
+\\end{cases}
+$$
+
+Vi multiplicerar (1) med 3 så att $v$-termerna blir $+9v$ och $-9v$, och adderar:
+
+$$
+\\begin{array}{rcl}
+6u + 9v & = & 6 \\\\
++\\quad 4u - 9v & = & -1 \\\\
+\\hline
+10u & = & 5
+\\end{array}
+$$
+
+$$ u = \\dfrac{1}{2} $$
+
+Insättning av $u = \\dfrac{1}{2}$ i (1), $2u + 3v = 2$, ger
+
+$$ 2 \\cdot \\dfrac{1}{2} + 3v = 2 $$
+
+$$ 1 + 3v = 2 $$
+
+$$ v = \\dfrac{1}{3} $$
+
+Tillbaka till $x$ och $y$: $\\dfrac{1}{x} = \\dfrac{1}{2}$ ger $x = 2$, och $\\dfrac{1}{y} = \\dfrac{1}{3}$ ger $y = 3$. Båda är skilda från noll, så lösningen är tillåten.
+
+Kontroll i den undre ekvationen: $\\dfrac{4}{2} - \\dfrac{9}{3} = 2 - 3 = -1$. Stämmer.
+
+**Svar:** $x = 2$ och $y = 3$`,
+        },
+        {
+            level: 3,
+            question: `För en linjär funktion $f(x) = kx + m$ gäller att
+$$
+f(1) + f(3) = 16 \\quad \\text{och} \\quad 3f(-1) + f(2) = 5
+$$
+Bestäm $f(x)$.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { value: 3, unit: '', etikett: '$k =$' },
+                { value: 2, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Vi uttrycker funktionsvärdena i $k$ och $m$:
+
+$$ f(1) = k + m,\\quad f(3) = 3k + m,\\quad f(-1) = -k + m,\\quad f(2) = 2k + m $$
+
+Det första villkoret ger
+
+$$ (k + m) + (3k + m) = 16 $$
+
+$$ 4k + 2m = 16 $$
+
+Det andra villkoret ger
+
+$$ 3(-k + m) + (2k + m) = 5 $$
+
+$$ -3k + 3m + 2k + m = 5 $$
+
+$$ -k + 4m = 5 $$
+
+Vi har nu ett ekvationssystem i $k$ och $m$:
+
+$$
+\\begin{cases}
+4k + 2m = 16 & (1) \\\\
+-k + 4m = 5 & (2)
+\\end{cases}
+$$
+
+Vi multiplicerar (2) med 4 så att $k$-termerna blir $+4k$ och $-4k$, och adderar:
+
+$$
+\\begin{array}{rcl}
+4k + 2m & = & 16 \\\\
++\\quad -4k + 16m & = & 20 \\\\
+\\hline
+18m & = & 36
+\\end{array}
+$$
+
+$$ m = 2 $$
+
+Insättning av $m = 2$ i (1), $4k + 2m = 16$, ger
+
+$$ 4k + 4 = 16 $$
+
+$$ 4k = 12 $$
+
+$$ k = 3 $$
+
+Kontroll med de ursprungliga villkoren, där $f(x) = 3x + 2$: $f(1) + f(3) = 5 + 11 = 16$ och $3f(-1) + f(2) = 3 \\cdot (-1) + 8 = 5$. Båda stämmer.
+
+**Svar:** $f(x) = 3x + 2$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationssystemet
+$$
+\\begin{cases}
+x + 2y = 4 \\\\
+3x + ay = 6
+\\end{cases}
+$$
+innehåller konstanten $a$. Bestäm alla värden på $a$ för vilka systemet har en lösning där både $x$ och $y$ är positiva.`,
+            solution: `Lösningen är skärningspunkten mellan två linjer. Vi löser systemet uttryckt i $a$ och undersöker sedan när båda koordinaterna är positiva.
+
+$$
+\\begin{cases}
+x + 2y = 4 & (1) \\\\
+3x + ay = 6 & (2)
+\\end{cases}
+$$
+
+Vi multiplicerar (1) med $-3$ och adderar (2):
+
+$$
+\\begin{array}{rcl}
+-3x - 6y & = & -12 \\\\
++\\quad 3x + ay & = & 6 \\\\
+\\hline
+(a - 6)y & = & -6
+\\end{array}
+$$
+
+**Fallet $a = 6$:** vänster led blir $0$ och ekvationen $0 = -6$ är falsk. Linjerna är parallella och systemet saknar lösning. Värdet $a = 6$ är alltså uteslutet.
+
+**Fallet $a \\neq 6$:** vi dividerar med $a - 6$:
+
+$$ y = \\dfrac{-6}{a - 6} = \\dfrac{6}{6 - a} $$
+
+Ur (1) får vi $x = 4 - 2y$:
+
+$$ x = 4 - \\dfrac{12}{6 - a} = \\dfrac{4(6 - a) - 12}{6 - a} = \\dfrac{12 - 4a}{6 - a} $$
+
+**Villkoret $y > 0$:** täljaren 6 är positiv, så $y > 0$ precis när nämnaren är positiv, $6 - a > 0$, alltså $a < 6$.
+
+**Villkoret $x > 0$:** när $a < 6$ är nämnaren $6 - a$ positiv, så $x > 0$ precis när täljaren är positiv:
+
+$$ 12 - 4a > 0 \\iff a < 3 $$
+
+Båda villkoren gäller alltså när $a < 3$.
+
+Gränsfallet $a = 3$ ger $x = 0$ och $y = 2$, en punkt på $y$-axeln, så där är $x$ inte positivt. För $3 < a < 6$ är $y$ positivt men $x$ negativt.
+
+Kontroll med $a = 0$: $y = \\dfrac{6}{6} = 1$ och $x = \\dfrac{12}{6} = 2$. Insättning i (2): $3 \\cdot 2 + 0 = 6$. Stämmer, och båda är positiva.
+
+**Svar:** $a < 3$`,
         },
     ],
 
@@ -129599,16 +131945,16 @@ $$ 2S = 20 \\iff S = 10 $$
 
 vilket ger $A = 4 \\cdot 10 = 40$.
 
-Kontroll: om 20 år är Anna 60 och sonen 30 — dubbelt så gammal. Stämmer!
+Kontroll: om 20 år är Anna 60 och sonen 30, alltså dubbelt så gammal. Stämmer!
 
 **Svar:** Anna är 40 år.`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En handlare blandar kaffe som kostar 80 kr/kg med kaffe som kostar 120 kr/kg. Blandningen ska väga 10 kg och kosta 95 kr/kg. Hur många kilogram av det dyrare kaffet ska handlaren ta? Svara i kg.`,
             answer: { value: 3.75, unit: 'kg' },
-            solution: `Nyckelinsikten: det finns **två** villkor gömda i texten — ett för vikten och ett för **totala värdet**. Blandningens pris per kg gäller hela blandningen, så totala värdet är $10 \\cdot 95 = 950$ kr.
+            solution: `Nyckelinsikten: det finns **två** villkor gömda i texten: ett för vikten och ett för **totala värdet**. Blandningens pris per kg gäller hela blandningen, så totala värdet är $10 \\cdot 95 = 950$ kr.
 
 Definiera variabler: $x$ = kg billigt kaffe, $y$ = kg dyrt kaffe.
 
@@ -129627,9 +131973,814 @@ $$ 800 - 80y + 120y = 950 $$
 
 $$ 40y = 150 \\iff y = 3{,}75 $$
 
-Rimlighet: 95 kr/kg ligger närmare 80 än 120, så det ska vara mindre än hälften dyrt kaffe — $3{,}75 < 5$. Stämmer!
+Rimlighet: 95 kr/kg ligger närmare 80 än 120, så det ska vara mindre än hälften dyrt kaffe, och $3{,}75 < 5$. Stämmer!
 
 **Svar:** $3{,}75$ kg av det dyrare kaffet`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Mobilabonnemang A kostar 150 kr i månaden plus 2 kr per samtalsminut. Abonnemang B kostar 50 kr i månaden plus 4 kr per samtalsminut. Låt $x$ vara antalet samtalsminuter under en månad och $y$ månadskostnaden i kr.<br>a) Ställ upp ett ekvationssystem som beskriver de två abonnemangen.<br>b) Vid hur många samtalsminuter kostar abonnemangen lika mycket, och vad är då månadskostnaden?`,
+            answer: { value: 50, unit: 'min' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 50, unit: 'min', etikett: 'samtalstid' },
+                { del: 'b', value: 250, unit: 'kr', etikett: 'månadskostnad' },
+            ],
+            solution: `**a)** Månadskostnaden är den fasta avgiften plus priset per minut gånger antalet minuter:
+
+$$
+\\begin{cases}
+y = 150 + 2x & (1) \\\\
+y = 50 + 4x & (2)
+\\end{cases}
+$$
+
+**Svar:** $y = 150 + 2x$ och $y = 50 + 4x$
+
+**b)** Abonnemangen kostar lika mycket när båda ekvationerna gäller samtidigt. Ekvation (2) har samma vänsterled som ekvation (1), så högerleden ska vara lika:
+
+$$ 150 + 2x = 50 + 4x $$
+
+Vi subtraherar $2x$ och 50 från båda led:
+
+$$ 100 = 2x $$
+
+Division med 2 i båda led ger
+
+$$ x = 50 $$
+
+Detta i ekvation (1), $y = 150 + 2x$, ger
+
+$$ y = 150 + 2 \\cdot 50 = 150 + 100 = 250 $$
+
+Kontroll i ekvation (2): $50 + 4 \\cdot 50 = 50 + 200 = 250$. Stämmer.
+
+**Svar:** Vid 50 samtalsminuter kostar båda abonnemangen 250 kr.`,
+        },
+        {
+            level: 1,
+            question: `En biobiljett kostar $b$ kr och en popcornbägare kostar $p$ kr. Två biobiljetter och en popcornbägare kostar tillsammans 280 kr, och en biobiljett kostar lika mycket som tre popcornbägare. Vilket ekvationssystem beskriver situationen?`,
+            choices: [
+                `$\\begin{cases} b + 2p = 280 \\\\ b = 3p \\end{cases}$`,
+                `$\\begin{cases} 2b + p = 280 \\\\ 3b = p \\end{cases}$`,
+                `$\\begin{cases} 2b + p = 280 \\\\ b = 3p \\end{cases}$`,
+                `$\\begin{cases} 2(b + p) = 280 \\\\ b = 3p \\end{cases}$`,
+            ],
+            correct: 2,
+            solution: `Två biobiljetter kostar $2b$ kr och en popcornbägare $p$ kr. Tillsammans blir det 280 kr:
+
+$$ 2b + p = 280 $$
+
+Tre popcornbägare kostar $3p$ kr, och det är lika mycket som en biobiljett:
+
+$$ b = 3p $$
+
+Vanlig fälla: att skriva $3b = p$. Det betyder att en popcornbägare kostar lika mycket som tre biobiljetter. Biljetten är den dyra varan, så det är popcornpriset som ska multipliceras med 3.
+
+(Löser man systemet får man $p = 40$ och $b = 120$. Kontroll: $2 \\cdot 120 + 40 = 280$ och $3 \\cdot 40 = 120$.)
+
+**Svar:** $2b + p = 280$ och $b = 3p$`,
+        },
+        {
+            level: 1,
+            question: `En rektangel har omkretsen 46 cm. Längden $l$ är 7 cm större än bredden $b$. Bestäm rektangelns längd. Svara i cm.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 300 160" width="380" height="203" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med längden l och bredden b."><rect x="40" y="20" width="200" height="100" fill="#e6edf5" stroke="#0f1620" stroke-width="2"/><text x="140" y="144" font-size="15" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">l</tspan></text><text x="252" y="75" font-size="15" text-anchor="start" fill="#0f1620"><tspan font-style="italic">b</tspan></text></svg>`,
+            answer: { value: 15, unit: 'cm' },
+            solution: `Omkretsen är summan av alla fyra sidorna, och längden är bredden plus 7 cm:
+
+$$
+\\begin{cases}
+2l + 2b = 46 & (1) \\\\
+l = b + 7 & (2)
+\\end{cases}
+$$
+
+Detta i ekvation (1), alltså $l = b + 7$ insatt i $2l + 2b = 46$, ger
+
+$$ 2(b + 7) + 2b = 46 $$
+
+$$ 2b + 14 + 2b = 46 $$
+
+$$ 4b + 14 = 46 $$
+
+Vi subtraherar 14 från båda led och dividerar sedan båda led med 4:
+
+$$ 4b = 32 $$
+
+$$ b = 8 $$
+
+Detta i ekvation (2), $l = b + 7$, ger
+
+$$ l = 8 + 7 = 15 $$
+
+Kontroll: $2 \\cdot 15 + 2 \\cdot 8 = 30 + 16 = 46$. Stämmer.
+
+**Svar:** Rektangelns längd är 15 cm.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar två balansvågar i jämvikt. Alla kuber väger lika mycket, och alla klot väger lika mycket. Låt $k$ vara massan av en kub och $c$ massan av ett klot, båda i gram.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 530 194" width="664" height="243" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två balansvågar i jämvikt. Våg 1: två kuber och ett klot väger lika mycket som en vikt på 500 gram. Våg 2: en kub och tre klot väger lika mycket som en vikt på 600 gram."><path d="M 96 168 L 106 156 L 154 156 L 164 168 Z" fill="#b08a5a" stroke="#0f1620" stroke-width="1.3"/><rect x="126" y="34" width="8" height="122" fill="#c9a676" stroke="#0f1620" stroke-width="1.3"/><rect x="46" y="30" width="168" height="8" rx="3" fill="#c9a676" stroke="#0f1620" stroke-width="1.3"/><path d="M 127 30 L 130 16 L 133 30 Z" fill="#0f1620"/><circle cx="130" cy="34" r="3.2" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.3"/><circle cx="50" cy="34" r="2.4" fill="#0f1620"/><line x1="50" y1="34" x2="6" y2="112" stroke="#0f1620" stroke-width="1.1"/><line x1="50" y1="34" x2="94" y2="112" stroke="#0f1620" stroke-width="1.1"/><path d="M 3 112 L 97 112 Q 91 124 50 124 Q 9 124 3 112 Z" fill="#d9dde3" stroke="#0f1620" stroke-width="1.3"/><rect x="17" y="92" width="20" height="20" rx="1.5" fill="#2f6fae" stroke="#0f1620" stroke-width="1.2"/><line x1="20" y1="95" x2="34" y2="95" stroke="#8fb6dc" stroke-width="1.2" stroke-linecap="round"/><rect x="40" y="92" width="20" height="20" rx="1.5" fill="#2f6fae" stroke="#0f1620" stroke-width="1.2"/><line x1="43" y1="95" x2="57" y2="95" stroke="#8fb6dc" stroke-width="1.2" stroke-linecap="round"/><circle cx="73" cy="102" r="10" fill="#c8324a" stroke="#0f1620" stroke-width="1.2"/><circle cx="69.5" cy="98.5" r="2.8" fill="#e9a0ac"/><circle cx="210" cy="34" r="2.4" fill="#0f1620"/><line x1="210" y1="34" x2="166" y2="112" stroke="#0f1620" stroke-width="1.1"/><line x1="210" y1="34" x2="254" y2="112" stroke="#0f1620" stroke-width="1.1"/><path d="M 163 112 L 257 112 Q 251 124 210 124 Q 169 124 163 112 Z" fill="#d9dde3" stroke="#0f1620" stroke-width="1.3"/><path d="M 182 112 L 187 86 L 233 86 L 238 112 Z" fill="#4a5361" stroke="#0f1620" stroke-width="1.2"/><rect x="203" y="80" width="14" height="6" rx="2" fill="#4a5361" stroke="#0f1620" stroke-width="1.2"/><text x="210" y="104" font-size="13" text-anchor="middle" fill="#f7f2e8">500 g</text><text x="130" y="186" font-size="13" text-anchor="middle" fill="#0f1620">Våg 1</text><path d="M 366 168 L 376 156 L 424 156 L 434 168 Z" fill="#b08a5a" stroke="#0f1620" stroke-width="1.3"/><rect x="396" y="34" width="8" height="122" fill="#c9a676" stroke="#0f1620" stroke-width="1.3"/><rect x="316" y="30" width="168" height="8" rx="3" fill="#c9a676" stroke="#0f1620" stroke-width="1.3"/><path d="M 397 30 L 400 16 L 403 30 Z" fill="#0f1620"/><circle cx="400" cy="34" r="3.2" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.3"/><circle cx="320" cy="34" r="2.4" fill="#0f1620"/><line x1="320" y1="34" x2="276" y2="112" stroke="#0f1620" stroke-width="1.1"/><line x1="320" y1="34" x2="364" y2="112" stroke="#0f1620" stroke-width="1.1"/><path d="M 273 112 L 367 112 Q 361 124 320 124 Q 279 124 273 112 Z" fill="#d9dde3" stroke="#0f1620" stroke-width="1.3"/><rect x="275.5" y="92" width="20" height="20" rx="1.5" fill="#2f6fae" stroke="#0f1620" stroke-width="1.2"/><line x1="278.5" y1="95" x2="292.5" y2="95" stroke="#8fb6dc" stroke-width="1.2" stroke-linecap="round"/><circle cx="308.5" cy="102" r="10" fill="#c8324a" stroke="#0f1620" stroke-width="1.2"/><circle cx="305" cy="98.5" r="2.8" fill="#e9a0ac"/><circle cx="331.5" cy="102" r="10" fill="#c8324a" stroke="#0f1620" stroke-width="1.2"/><circle cx="328" cy="98.5" r="2.8" fill="#e9a0ac"/><circle cx="354.5" cy="102" r="10" fill="#c8324a" stroke="#0f1620" stroke-width="1.2"/><circle cx="351" cy="98.5" r="2.8" fill="#e9a0ac"/><circle cx="480" cy="34" r="2.4" fill="#0f1620"/><line x1="480" y1="34" x2="436" y2="112" stroke="#0f1620" stroke-width="1.1"/><line x1="480" y1="34" x2="524" y2="112" stroke="#0f1620" stroke-width="1.1"/><path d="M 433 112 L 527 112 Q 521 124 480 124 Q 439 124 433 112 Z" fill="#d9dde3" stroke="#0f1620" stroke-width="1.3"/><path d="M 452 112 L 457 86 L 503 86 L 508 112 Z" fill="#4a5361" stroke="#0f1620" stroke-width="1.2"/><rect x="473" y="80" width="14" height="6" rx="2" fill="#4a5361" stroke="#0f1620" stroke-width="1.2"/><text x="480" y="104" font-size="13" text-anchor="middle" fill="#f7f2e8">600 g</text><text x="400" y="186" font-size="13" text-anchor="middle" fill="#0f1620">Våg 2</text></svg>
+
+a) Ställ upp ett ekvationssystem som beskriver de två vågarna.<br>b) Bestäm massan av en kub och massan av ett klot. Svara i gram.`,
+            answer: { value: 180, unit: 'g' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 180, unit: 'g', etikett: 'en kub' },
+                { del: 'b', value: 140, unit: 'g', etikett: 'ett klot' },
+            ],
+            solution: `**a)** På våg 1 väger två kuber och ett klot lika mycket som 500 g. På våg 2 väger en kub och tre klot lika mycket som 600 g:
+
+$$
+\\begin{cases}
+2k + c = 500 & (1) \\\\
+k + 3c = 600 & (2)
+\\end{cases}
+$$
+
+**Svar:** $2k + c = 500$ och $k + 3c = 600$
+
+**b)** Ur ekvation (2) fås
+
+$$ k = 600 - 3c \\qquad (3) $$
+
+Detta i ekvation (1), $2k + c = 500$, ger
+
+$$ 2(600 - 3c) + c = 500 $$
+
+$$ 1\\,200 - 6c + c = 500 $$
+
+$$ 1\\,200 - 5c = 500 $$
+
+Vi subtraherar 1 200 från båda led och dividerar sedan båda led med $-5$:
+
+$$ -5c = -700 $$
+
+$$ c = 140 $$
+
+Detta i ekvation (3), $k = 600 - 3c$, ger
+
+$$ k = 600 - 3 \\cdot 140 = 600 - 420 = 180 $$
+
+Kontroll: våg 1 ger $2 \\cdot 180 + 140 = 360 + 140 = 500$ och våg 2 ger $180 + 3 \\cdot 140 = 180 + 420 = 600$. Stämmer.
+
+**Svar:** En kub väger 180 g och ett klot väger 140 g.`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Ett kafé säljer kaffe och bullar till fasta priser. Tabellen visar försäljningen under två dagar.
+
+| Dag | Koppar kaffe | Bullar | Intäkt (kr) |
+|---|---|---|---|
+| Måndag | 40 | 25 | 1 330 |
+| Tisdag | 35 | 30 | 1 310 |
+
+Bestäm priset för en kopp kaffe och priset för en bulle. Svara i kr.`,
+            answer: { value: 22, unit: 'kr' },
+            delsvar: [
+                { value: 22, unit: 'kr', etikett: 'en kopp kaffe' },
+                { value: 18, unit: 'kr', etikett: 'en bulle' },
+            ],
+            solution: `Definiera variabler: $x$ = priset för en kopp kaffe (kr), $y$ = priset för en bulle (kr). Varje dag ger en ekvation:
+
+$$
+\\begin{cases}
+40x + 25y = 1\\,330 & (1) \\\\
+35x + 30y = 1\\,310 & (2)
+\\end{cases}
+$$
+
+Vi använder additionsmetoden. För att få samma koefficient framför $y$ multiplicerar vi båda led i (1) med 6 och båda led i (2) med 5:
+
+$$
+\\begin{cases}
+240x + 150y = 7\\,980 \\\\
+175x + 150y = 6\\,550
+\\end{cases}
+$$
+
+Den undre ekvationen subtraherad från den övre ger
+
+$$ 65x = 1\\,430 $$
+
+$$ x = 22 $$
+
+Detta i ekvation (1), $40x + 25y = 1\\,330$, ger
+
+$$ 40 \\cdot 22 + 25y = 1\\,330 $$
+
+$$ 880 + 25y = 1\\,330 $$
+
+$$ 25y = 450 $$
+
+$$ y = 18 $$
+
+Kontroll i ekvation (2): $35 \\cdot 22 + 30 \\cdot 18 = 770 + 540 = 1\\,310$. Stämmer.
+
+**Svar:** En kopp kaffe kostar 22 kr och en bulle kostar 18 kr.`,
+        },
+        {
+            level: 2,
+            question: `En turbåt kör 36 km nedströms längs en älv på 1,5 timmar. Samma sträcka tillbaka uppströms tar 2,0 timmar. Båtens fart i stillastående vatten och strömmens fart är båda konstanta. Bestäm båtens fart i stillastående vatten och strömmens fart. Svara i km/h.`,
+            answer: { value: 21, unit: 'km/h' },
+            delsvar: [
+                { value: 21, unit: 'km/h', etikett: 'båtens fart' },
+                { value: 3, unit: 'km/h', etikett: 'strömmens fart' },
+            ],
+            solution: `Definiera variabler: $v$ = båtens fart i stillastående vatten (km/h), $s$ = strömmens fart (km/h).
+
+Nedströms hjälper strömmen till, så farten är $v + s$. Uppströms motverkar strömmen, så farten är $v - s$. Farten är sträckan delad med tiden:
+
+$$ \\text{nedströms: } \\dfrac{36}{1{,}5} = 24 \\qquad \\text{uppströms: } \\dfrac{36}{2{,}0} = 18 $$
+
+Det ger
+
+$$
+\\begin{cases}
+v + s = 24 & (1) \\\\
+v - s = 18 & (2)
+\\end{cases}
+$$
+
+Additionsmetoden: (1) och (2) adderade ger
+
+$$ 2v = 42 $$
+
+$$ v = 21 $$
+
+Detta i ekvation (1), $v + s = 24$, ger
+
+$$ 21 + s = 24 $$
+
+$$ s = 3 $$
+
+Rimlighet: strömmen är mycket långsammare än båten, annars skulle båten knappt komma uppströms. Kontroll: $21 - 3 = 18$. Stämmer.
+
+**Svar:** Båtens fart i stillastående vatten är 21 km/h och strömmens fart är 3 km/h.`,
+        },
+        {
+            level: 2,
+            question: `Den räta linjen $y = kx + m$ går genom punkterna $(2, 7)$ och $(-1, -2)$. Bestäm $k$ och $m$ genom att ställa upp och lösa ett ekvationssystem.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { value: 3, unit: '', etikett: '$k =$' },
+                { value: 1, unit: '', etikett: '$m =$' },
+            ],
+            solution: `Båda punkterna ligger på linjen, så deras koordinater uppfyller $y = kx + m$. Insättning av punkterna ger
+
+$$
+\\begin{cases}
+7 = 2k + m & (1) \\\\
+-2 = -k + m & (2)
+\\end{cases}
+$$
+
+Vi subtraherar (2) från (1), led för led. Då försvinner $m$:
+
+$$ 7 - (-2) = 2k + m - (-k + m) $$
+
+$$ 9 = 3k $$
+
+$$ k = 3 $$
+
+Detta i ekvation (2), $-2 = -k + m$, ger
+
+$$ -2 = -3 + m $$
+
+$$ m = 1 $$
+
+Kontroll i ekvation (1): $2 \\cdot 3 + 1 = 7$. Stämmer.
+
+**Svar:** $k = 3$ och $m = 1$`,
+        },
+        {
+            level: 2,
+            question: `Ett taxibolag tar en fast startavgift plus ett pris per kilometer. En resa på 8 km kostar 254 kr, och en resa på 15 km kostar 401 kr. Vad kostar en resa på 20 km? Svara i kr.`,
+            answer: { value: 506, unit: 'kr' },
+            solution: `Definiera variabler: $s$ = startavgiften (kr), $p$ = priset per kilometer (kr/km).
+
+$$
+\\begin{cases}
+s + 8p = 254 & (1) \\\\
+s + 15p = 401 & (2)
+\\end{cases}
+$$
+
+Ekvation (1) subtraherad från ekvation (2) ger
+
+$$ 7p = 147 $$
+
+$$ p = 21 $$
+
+Detta i ekvation (1), $s + 8p = 254$, ger
+
+$$ s + 8 \\cdot 21 = 254 $$
+
+$$ s + 168 = 254 $$
+
+$$ s = 86 $$
+
+Kostnaden för 20 km blir
+
+$$ 86 + 21 \\cdot 20 = 86 + 420 = 506 $$
+
+Rimlighet: 20 km är 5 km längre än 15 km, och 5 km kostar $5 \\cdot 21 = 105$ kr. Det ger $401 + 105 = 506$ kr, samma svar.
+
+**Svar:** En resa på 20 km kostar 506 kr.`,
+        },
+        {
+            level: 2,
+            question: `En påse innehåller röda och blå kulor. Låt $r$ vara antalet röda kulor och $b$ antalet blå kulor. Vilken beskrivning passar ekvationssystemet nedan?
+
+$$
+\\begin{cases}
+r + b = 24 \\\\
+b = 3r
+\\end{cases}
+$$`,
+            choices: [
+                `Påsen innehåller 24 kulor, och det finns tre gånger så många röda som blå.`,
+                `Påsen innehåller 24 kulor, och det finns tre fler blå än röda.`,
+                `Det finns 24 fler blå än röda kulor, och tre gånger så många blå som röda.`,
+                `Påsen innehåller 24 kulor, och det finns tre gånger så många blå som röda.`,
+            ],
+            correct: 3,
+            solution: `Ekvationen $r + b = 24$ säger att de röda och de blå kulorna är 24 tillsammans, alltså att påsen innehåller 24 kulor.
+
+Ekvationen $b = 3r$ säger att antalet blå är tre gånger antalet röda: det finns tre gånger så många **blå** som röda. "Tre gånger så många röda som blå" hade gett $r = 3b$, och "tre fler blå" hade gett $b = r + 3$.
+
+(Systemet har lösningen $r = 6$ och $b = 18$: $6 + 18 = 24$ och $18 = 3 \\cdot 6$.)
+
+**Svar:** Påsen innehåller 24 kulor, och det finns tre gånger så många blå som röda.`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Ett bageri bakar plåtar med bullar och plåtar med kakor. En plåt bullar kräver 2 kg mjöl och 0,5 kg smör. En plåt kakor kräver 1 kg mjöl och 1 kg smör.<br>a) En dag har bageriet 30 kg mjöl och 18 kg smör och vill använda allt. Hur många plåtar av varje sort ska bakas?<br>b) En annan dag har bageriet $M$ kg mjöl och $S$ kg smör. Bestäm antalet plåtar av varje sort uttryckt i $M$ och $S$ om allt ska användas, och undersök för vilka värden på $M$ och $S$ det är möjligt.`,
+            answer: { value: 8, unit: 'plåtar' },
+            delsvar: [
+                { del: 'a', value: 8, unit: 'plåtar', etikett: 'bullar' },
+                { del: 'a', value: 14, unit: 'plåtar', etikett: 'kakor' },
+                { del: 'b' },
+            ],
+            solution: `Definiera variabler: $x$ = antalet plåtar bullar, $y$ = antalet plåtar kakor.
+
+**a)** Mjölet och smöret ger var sin ekvation:
+
+$$
+\\begin{cases}
+2x + y = 30 & (1) \\\\
+0{,}5x + y = 18 & (2)
+\\end{cases}
+$$
+
+Ekvation (2) subtraherad från ekvation (1) ger
+
+$$ 1{,}5x = 12 $$
+
+$$ x = 8 $$
+
+Detta i ekvation (1), $2x + y = 30$, ger
+
+$$ 16 + y = 30 $$
+
+$$ y = 14 $$
+
+Kontroll i ekvation (2): $0{,}5 \\cdot 8 + 14 = 4 + 14 = 18$. Stämmer.
+
+**Svar:** Bageriet ska baka 8 plåtar bullar och 14 plåtar kakor.
+
+**b)** Samma system med bokstäver i högerleden:
+
+$$
+\\begin{cases}
+2x + y = M & (3) \\\\
+0{,}5x + y = S & (4)
+\\end{cases}
+$$
+
+Ekvation (4) subtraherad från ekvation (3) ger
+
+$$ 1{,}5x = M - S $$
+
+$$ x = \\dfrac{2(M - S)}{3} $$
+
+Detta i ekvation (3), skriven som $y = M - 2x$, ger
+
+$$ y = M - \\dfrac{4(M - S)}{3} = \\dfrac{3M - 4M + 4S}{3} = \\dfrac{4S - M}{3} $$
+
+Kontroll mot a): $M = 30$ och $S = 18$ ger $x = \\dfrac{2 \\cdot 12}{3} = 8$ och $y = \\dfrac{72 - 30}{3} = 14$. Stämmer.
+
+Antalet plåtar kan inte vara negativt:
+
+- $x \\geq 0 \\iff M - S \\geq 0 \\iff M \\geq S$
+- $y \\geq 0 \\iff 4S - M \\geq 0 \\iff M \\leq 4S$
+
+Allt kan alltså användas precis när $S \\leq M \\leq 4S$, det vill säga när det finns mellan 1 och 4 gånger så mycket mjöl som smör. Tolkning: kakorna använder mjöl och smör i förhållandet $1 : 1$ och bullarna i förhållandet $2 : 0{,}5 = 4 : 1$. En blandning av de två kan bara ge ett förhållande som ligger mellan dessa. I gränsfallet $M = S$ blir det bara kakor, och i gränsfallet $M = 4S$ bara bullar.
+
+Ska bara hela plåtar bakas måste dessutom $x$ och $y$ bli heltal, vilket inte gäller för alla $M$ och $S$ i intervallet.
+
+**Svar:** $x = \\dfrac{2(M - S)}{3}$ plåtar bullar och $y = \\dfrac{4S - M}{3}$ plåtar kakor. Det är möjligt när $S \\leq M \\leq 4S$ (och, för hela plåtar, när $x$ och $y$ blir heltal).`,
+        },
+        {
+            level: 3,
+            question: `I en kassa finns bara 20-kronorssedlar och 50-kronorssedlar, sammanlagt 410 kr. Det finns minst en sedel av varje sort.<br>a) Undersök hur många sedlar det kan finnas i kassan. Ange alla möjligheter.<br>b) Det finns fler 50-kronorssedlar än 20-kronorssedlar. Hur många sedlar finns i kassan?`,
+            answer: { value: 10, unit: 'sedlar' },
+            delsvar: [
+                { del: 'a', values: [10, 13, 16, 19], unit: 'sedlar', etikett: 'antal sedlar' },
+                { del: 'b', value: 10, unit: 'sedlar', etikett: 'antal sedlar' },
+            ],
+            solution: `Definiera variabler: $x$ = antalet 20-kronorssedlar, $y$ = antalet 50-kronorssedlar. Här finns bara **en** uppgift om sedlarna, beloppet:
+
+$$ 20x + 50y = 410 $$
+
+Vi dividerar båda led med 10:
+
+$$ 2x + 5y = 41 $$
+
+En ekvation räcker inte för att bestämma två obekanta. Men $x$ och $y$ är positiva heltal, och det begränsar möjligheterna kraftigt.
+
+**a)** Talet $2x$ är jämnt och 41 är udda, så $5y$ måste vara udda. Det betyder att $y$ är udda. Dessutom måste $5y < 41$, eftersom $x \\geq 1$. Vi prövar alla udda $y$ från 1 och uppåt och löser ut $x = \\dfrac{41 - 5y}{2}$:
+
+| $y$ | $2x = 41 - 5y$ | $x$ | antal sedlar $x + y$ |
+|---|---|---|---|
+| 1 | 36 | 18 | 19 |
+| 3 | 26 | 13 | 16 |
+| 5 | 16 | 8 | 13 |
+| 7 | 6 | 3 | 10 |
+
+För $y = 9$ blir $5y = 45 > 41$, så $x$ blir negativt. Fler möjligheter finns alltså inte.
+
+Kontroll av till exempel den sista raden: $20 \\cdot 3 + 50 \\cdot 7 = 60 + 350 = 410$. Stämmer.
+
+**Svar:** Det kan finnas 10, 13, 16 eller 19 sedlar.
+
+**b)** Bara den sista raden i tabellen har $y > x$: 7 femtiolappar och 3 tjugolappar.
+
+**Svar:** Det finns 10 sedlar i kassan.`,
+        },
+        {
+            level: 3,
+            question: `Ella och Max bor 42 km från varandra längs samma väg. De cyklar mot varandra, var och en med sin egen konstanta fart. Om de startar samtidigt möts de efter 1 h 12 min. Om Max i stället startar 30 minuter före Ella möts de 1 h efter att Ella startat.<br>a) Bestäm Ellas fart och Max fart. Svara i km/h.<br>b) Max startar $t$ timmar före Ella. Bestäm hur långt från Ellas hem de möts, uttryckt i $t$, och ange för vilka värden på $t$ uttrycket gäller.<br>c) Hur lång tid före Ella ska Max starta för att de ska mötas 4,2 km från Ellas hem?`,
+            answer: { value: 21, unit: 'km/h' },
+            delsvar: [
+                { del: 'a', value: 21, unit: 'km/h', etikett: 'Ellas fart' },
+                { del: 'a', value: 14, unit: 'km/h', etikett: 'Max fart' },
+                { del: 'b' },
+                { del: 'c', value: 2.5, unit: 'h', etikett: 'tid' },
+            ],
+            solution: `Definiera variabler: $x$ = Ellas fart (km/h), $y$ = Max fart (km/h).
+
+Nyckeln är att de tillsammans har cyklat hela avståndet 42 km när de möts. Sträckan är fart gånger tid, och tiderna skrivs i timmar: 1 h 12 min = 1,2 h och 30 min = 0,5 h.
+
+**a)** I första fallet har båda cyklat 1,2 h. I andra fallet har Ella cyklat 1,0 h och Max $1{,}0 + 0{,}5 = 1{,}5$ h:
+
+$$
+\\begin{cases}
+1{,}2x + 1{,}2y = 42 & (1) \\\\
+x + 1{,}5y = 42 & (2)
+\\end{cases}
+$$
+
+Vi dividerar båda led i ekvation (1) med 1,2 och löser ut $x$:
+
+$$ x + y = 35 $$
+
+$$ x = 35 - y \\qquad (3) $$
+
+Detta i ekvation (2), $x + 1{,}5y = 42$, ger
+
+$$ 35 - y + 1{,}5y = 42 $$
+
+$$ 35 + 0{,}5y = 42 $$
+
+Vi subtraherar 35 från båda led och dividerar sedan båda led med 0,5:
+
+$$ 0{,}5y = 7 $$
+
+$$ y = 14 $$
+
+Detta i ekvation (3), $x = 35 - y$, ger
+
+$$ x = 35 - 14 = 21 $$
+
+Kontroll i ekvation (2): $21 + 1{,}5 \\cdot 14 = 21 + 21 = 42$. Stämmer. Farterna 21 km/h och 14 km/h är rimliga cykelfarter.
+
+**Svar:** Ella cyklar med farten 21 km/h och Max med farten 14 km/h.
+
+**b)** Inför två nya variabler: $s$ = avståndet från Ellas hem till mötesplatsen (km) och $T$ = den tid Ella cyklar fram till mötet (h). Max har då cyklat i $T + t$ timmar, och sträckan från hans hem till mötesplatsen är $42 - s$ km:
+
+$$
+\\begin{cases}
+s = 21T & (4) \\\\
+42 - s = 14(T + t) & (5)
+\\end{cases}
+$$
+
+Ur ekvation (4) fås
+
+$$ T = \\dfrac{s}{21} $$
+
+Detta i ekvation (5), $42 - s = 14(T + t)$, ger
+
+$$ 42 - s = \\dfrac{14s}{21} + 14t $$
+
+$$ 42 - s = \\dfrac{2s}{3} + 14t $$
+
+Vi adderar $s$ och subtraherar $14t$ i båda led:
+
+$$ 42 - 14t = \\dfrac{5s}{3} $$
+
+Vi multiplicerar båda led med $\\dfrac{3}{5}$:
+
+$$ s = \\dfrac{3(42 - 14t)}{5} = 25{,}2 - 8{,}4t $$
+
+Kontroll: $t = 0$ ger $s = 25{,}2$ km, vilket stämmer med första fallet ($21 \\cdot 1{,}2 = 25{,}2$), och $t = 0{,}5$ ger $s = 25{,}2 - 4{,}2 = 21$ km, vilket stämmer med andra fallet ($21 \\cdot 1{,}0 = 21$).
+
+För vilka $t$ gäller uttrycket? Max startar före Ella, så $t \\geq 0$. Uttrycket bygger på att Max fortfarande är på väg när Ella startar. Han hinner $14t$ km innan dess, och det får inte vara mer än hela vägen: $14t \\leq 42 \\iff t \\leq 3$. Vid $t = 3$ blir $s = 25{,}2 - 25{,}2 = 0$: Max kommer fram till Ellas hem precis när hon startar. Startar han ännu tidigare har han redan kommit fram, och då möts de inte på vägen.
+
+**Svar:** De möts $25{,}2 - 8{,}4t$ km från Ellas hem, vilket gäller för $0 \\leq t \\leq 3$.
+
+**c)** Mötesplatsen ska ligga 4,2 km från Ellas hem. Insättning av $s = 4{,}2$ i uttrycket från b), $s = 25{,}2 - 8{,}4t$, ger
+
+$$ 4{,}2 = 25{,}2 - 8{,}4t $$
+
+Vi adderar $8{,}4t$ och subtraherar 4,2 i båda led:
+
+$$ 8{,}4t = 21 $$
+
+$$ t = 2{,}5 $$
+
+Rimlighet: $t = 2{,}5$ ligger i intervallet $0 \\leq t \\leq 3$, och vid mötet har Max cyklat $42 - 4{,}2 = 37{,}8$ km, vilket med farten 14 km/h tar $\\dfrac{37{,}8}{14} = 2{,}7$ h, alltså 2,5 h före Ellas start plus 0,2 h efter. Ella hinner $21 \\cdot 0{,}2 = 4{,}2$ km på 0,2 h. Stämmer.
+
+**Svar:** Max ska starta 2,5 h, alltså 2 h 30 min, före Ella.`,
+        },
+        {
+            level: 3,
+            question: `Elin köpte 1 kopp te och 2 smörgåsar för 95 kr. Sam köpte 3 koppar te och 6 smörgåsar på samma kafé och betalade $p$ kr. Priserna var desamma vid båda köpen.<br>a) Förklara varför det inte går att bestämma priset för en kopp te och priset för en smörgås ur de här uppgifterna, oavsett värdet på $p$.<br>b) Bara ett värde på $p$ är möjligt. Bestäm det, och förklara vad som gäller för ekvationssystemet om $p$ har ett annat värde.<br>c) Man får dessutom veta att en smörgås kostar 25 kr mer än en kopp te. Bestäm priserna.`,
+            answer: { value: 285, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 285, unit: 'kr', etikett: '$p =$' },
+                { del: 'c', value: 15, unit: 'kr', etikett: 'en kopp te' },
+                { del: 'c', value: 40, unit: 'kr', etikett: 'en smörgås' },
+            ],
+            solution: `Definiera variabler: $t$ = priset för en kopp te (kr), $s$ = priset för en smörgås (kr).
+
+$$
+\\begin{cases}
+t + 2s = 95 & (1) \\\\
+3t + 6s = p & (2)
+\\end{cases}
+$$
+
+**a)** Vänsterledet i ekvation (2) är exakt 3 gånger vänsterledet i ekvation (1), eftersom $3t + 6s = 3(t + 2s)$. Sams köp är alltså tre gånger Elins köp, och det säger ingenting nytt om hur priset fördelas mellan te och smörgåsar. Antingen säger ekvation (2) samma sak som ekvation (1), eller så motsäger den den. I inget av fallen får vi två oberoende ekvationer, och det behövs för att bestämma två obekanta.
+
+**Svar:** Sams köp är tre gånger Elins köp, så ekvation (2) tillför ingen ny information om förhållandet mellan priserna.
+
+**b)** Eftersom $3t + 6s = 3(t + 2s)$ och $t + 2s = 95$ enligt ekvation (1) måste
+
+$$ p = 3 \\cdot 95 = 285 $$
+
+Då är ekvation (2) bara ekvation (1) multiplicerad med 3. Grafiskt är de två linjerna samma linje, och systemet har oändligt många lösningar.
+
+Är $p \\neq 285$ säger ekvation (2) att $t + 2s = \\dfrac{p}{3}$, medan ekvation (1) säger att $t + 2s = 95$. Det är en motsägelse: linjerna är parallella och skär aldrig varandra, så systemet saknar lösning. Sam kan alltså inte ha betalat något annat belopp.
+
+**Svar:** $p = 285$. För alla andra värden på $p$ saknar systemet lösning.
+
+**c)** Den nya uppgiften ger en oberoende ekvation:
+
+$$
+\\begin{cases}
+t + 2s = 95 & (1) \\\\
+s = t + 25 & (3)
+\\end{cases}
+$$
+
+Detta i ekvation (1), alltså $s = t + 25$ insatt i $t + 2s = 95$, ger
+
+$$ t + 2(t + 25) = 95 $$
+
+$$ 3t + 50 = 95 $$
+
+$$ 3t = 45 $$
+
+$$ t = 15 $$
+
+Detta i ekvation (3), $s = t + 25$, ger
+
+$$ s = 15 + 25 = 40 $$
+
+Kontroll: $15 + 2 \\cdot 40 = 15 + 80 = 95$. Stämmer.
+
+**Svar:** En kopp te kostar 15 kr och en smörgås kostar 40 kr.`,
+        },
+        {
+            level: 3,
+            question: `En elev konstruerar en egen temperaturskala med enheten grader X (°X). Sambandet mellan skalorna är linjärt, $x = kt + m$, där $t$ är temperaturen i grader Celsius och $x$ är termometerns visning i grader X. Vid 10 °C visar termometern 35 °X, och vid 60 °C visar den 135 °X.<br>a) Bestäm $k$ och $m$.<br>b) Vid vilken temperatur visar skalorna samma tal? Svara i °C.<br>c) Visa att en linjär skala $x = kt + m$ med $k \\neq 1$ alltid visar samma tal som Celsiusskalan vid exakt en temperatur. Undersök också vad som gäller när $k = 1$.`,
+            answer: { value: -15, unit: '°C' },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 15, unit: '', etikett: '$m =$' },
+                { del: 'b', value: -15, unit: '°C', etikett: 'temperatur' },
+                { del: 'c' },
+            ],
+            solution: `**a)** De två mätningarna ger var sin ekvation:
+
+$$
+\\begin{cases}
+35 = 10k + m & (1) \\\\
+135 = 60k + m & (2)
+\\end{cases}
+$$
+
+Ekvation (1) subtraherad från ekvation (2) ger
+
+$$ 100 = 50k $$
+
+$$ k = 2 $$
+
+Detta i ekvation (1), $35 = 10k + m$, ger
+
+$$ 35 = 20 + m $$
+
+$$ m = 15 $$
+
+**Svar:** $k = 2$ och $m = 15$, alltså $x = 2t + 15$.
+
+**b)** Skalorna visar samma tal när $x = t$. Det ger ekvationssystemet
+
+$$
+\\begin{cases}
+x = 2t + 15 \\\\
+x = t
+\\end{cases}
+$$
+
+Insättning av $x = t$ i den övre ekvationen ger
+
+$$ t = 2t + 15 $$
+
+$$ -t = 15 $$
+
+$$ t = -15 $$
+
+Kontroll: $2 \\cdot (-15) + 15 = -30 + 15 = -15$. Stämmer.
+
+**Svar:** Vid $-15\\ ^\\circ\\mathrm{C}$, då termometern också visar $-15$ °X.
+
+**c)** Skalorna visar samma tal när $x = t$, alltså när
+
+$$ t = kt + m $$
+
+$$ t - kt = m $$
+
+$$ (1 - k)t = m $$
+
+Om $k \\neq 1$ är $1 - k \\neq 0$, och vi kan dividera båda led med $1 - k$:
+
+$$ t = \\dfrac{m}{1 - k} $$
+
+Det är en enda temperatur, oavsett värdet på $m$. Kontroll med b): $\\dfrac{15}{1 - 2} = -15$. Stämmer.
+
+Om $k = 1$ blir ekvationen $0 \\cdot t = m$:
+
+- Är $m \\neq 0$ saknar ekvationen lösning. Skalan är Celsiusskalan förskjuten $m$ grader, och de visar aldrig samma tal.
+- Är $m = 0$ gäller likheten för alla $t$. Då är skalan samma som Celsiusskalan.
+
+Grafiskt: linjerna $x = kt + m$ och $x = t$ skär varandra i exakt en punkt när lutningarna är olika. När $k = 1$ är de parallella (ingen skärning) eller sammanfaller (oändligt många).
+
+**Svar:** Med $k \\neq 1$ visar skalorna samma tal vid exakt en temperatur, $t = \\dfrac{m}{1 - k}$. Med $k = 1$ visar de aldrig samma tal om $m \\neq 0$, och alltid samma tal om $m = 0$.`,
+        },
+        {
+            level: 3,
+            question: `Ali, Bea och Cem ställer sig på en våg två och två. Ali och Bea väger tillsammans 112 kg, Bea och Cem väger tillsammans 124 kg, och Ali och Cem väger tillsammans 118 kg.<br>a) Bestäm hur mycket var och en väger. Svara i kg.<br>b) Anta i stället att de tre paren väger $p$, $q$ och $r$ kg, i samma ordning som ovan. Visa att Ali väger $\\dfrac{p + r - q}{2}$ kg.`,
+            answer: { value: 53, unit: 'kg' },
+            delsvar: [
+                { del: 'a', value: 53, unit: 'kg', etikett: 'Ali' },
+                { del: 'a', value: 59, unit: 'kg', etikett: 'Bea' },
+                { del: 'a', value: 65, unit: 'kg', etikett: 'Cem' },
+                { del: 'b' },
+            ],
+            solution: `Definiera variabler: $a$, $b$ och $c$ = Alis, Beas och Cems massor (kg).
+
+**a)**
+
+$$
+\\begin{cases}
+a + b = 112 & (1) \\\\
+b + c = 124 & (2) \\\\
+a + c = 118 & (3)
+\\end{cases}
+$$
+
+Nyckelinsikten: varje person står på vågen exakt två gånger. Adderar vi alla tre ekvationerna får vi därför varje massa två gånger:
+
+$$ 2a + 2b + 2c = 112 + 124 + 118 = 354 $$
+
+Division av båda led med 2 ger
+
+$$ a + b + c = 177 \\qquad (4) $$
+
+Totalen minus ett par ger den som inte är med i paret. Ekvation (2) subtraherad från ekvation (4) ger
+
+$$ a = 177 - 124 = 53 $$
+
+Ekvation (3) subtraherad från ekvation (4) ger
+
+$$ b = 177 - 118 = 59 $$
+
+Ekvation (1) subtraherad från ekvation (4) ger
+
+$$ c = 177 - 112 = 65 $$
+
+Kontroll: $53 + 59 = 112$, $59 + 65 = 124$ och $53 + 65 = 118$. Stämmer.
+
+**Svar:** Ali väger 53 kg, Bea 59 kg och Cem 65 kg.
+
+**b)** Nu gäller $a + b = p$, $b + c = q$ och $a + c = r$. Addition av de tre ekvationerna ger
+
+$$ 2a + 2b + 2c = p + q + r $$
+
+$$ a + b + c = \\dfrac{p + q + r}{2} $$
+
+Ali är den som inte är med i paret som väger $q$, så vi subtraherar $b + c = q$:
+
+$$ a = \\dfrac{p + q + r}{2} - q = \\dfrac{p + q + r - 2q}{2} = \\dfrac{p + r - q}{2} $$
+
+Alltså väger Ali $\\dfrac{p + r - q}{2}$ kg. Kontroll med a): $\\dfrac{112 + 118 - 124}{2} = \\dfrac{106}{2} = 53$. Stämmer.`,
+        },
+        {
+            level: 3,
+            question: `Funktionen $f$ är linjär, $f(x) = kx + m$.<br>a) Bestäm $f(x)$ om $f(3) + f(5) = 22$ och $f(6) - 2f(1) = 5$.<br>b) Visa att $f(3) + f(5) = 2f(4)$ gäller för varje linjär funktion.<br>c) Avgör om det finns någon linjär funktion $g$ med $g(3) + g(5) = 22$ och $g(4) = 12$. För vilket värde på $g(4)$ finns det i stället oändligt många sådana funktioner?`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 3, unit: '', etikett: '$m =$' },
+                { del: 'b' },
+                { del: 'c', value: 11, unit: '', etikett: '$g(4) =$' },
+            ],
+            solution: `De två okända är konstanterna $k$ och $m$. Varje villkor på funktionsvärdena blir en ekvation i $k$ och $m$ när vi sätter in $x$-värdena i $f(x) = kx + m$.
+
+**a)** Funktionsvärdena är $f(1) = k + m$, $f(3) = 3k + m$, $f(5) = 5k + m$ och $f(6) = 6k + m$. Det första villkoret ger
+
+$$ (3k + m) + (5k + m) = 22 \\iff 8k + 2m = 22 $$
+
+och det andra
+
+$$ (6k + m) - 2(k + m) = 5 \\iff 4k - m = 5 $$
+
+Vi dividerar båda led i den första ekvationen med 2 och får systemet
+
+$$
+\\begin{cases}
+4k + m = 11 & (1) \\\\
+4k - m = 5 & (2)
+\\end{cases}
+$$
+
+Additionsmetoden: (1) och (2) adderade ger
+
+$$ 8k = 16 $$
+
+$$ k = 2 $$
+
+Detta i ekvation (1), $4k + m = 11$, ger
+
+$$ 8 + m = 11 $$
+
+$$ m = 3 $$
+
+Kontroll: $f(x) = 2x + 3$ ger $f(3) + f(5) = 9 + 13 = 22$ och $f(6) - 2f(1) = 15 - 2 \\cdot 5 = 5$. Stämmer.
+
+**Svar:** $f(x) = 2x + 3$
+
+**b)** För en godtycklig linjär funktion $f(x) = kx + m$ är
+
+$$ \\text{VL} = f(3) + f(5) = (3k + m) + (5k + m) = 8k + 2m $$
+
+$$ \\text{HL} = 2f(4) = 2(4k + m) = 8k + 2m $$
+
+VL = HL för alla värden på $k$ och $m$, vilket skulle visas. Tolkning: 4 ligger mitt emellan 3 och 5, och på en rät linje är funktionsvärdet mitt emellan också medelvärdet av de två funktionsvärdena.
+
+**c)** Med $g(x) = kx + m$ ger villkoren
+
+$$
+\\begin{cases}
+8k + 2m = 22 & (3) \\\\
+4k + m = 12 & (4)
+\\end{cases}
+$$
+
+Enligt b) är vänsterledet i (3) alltid $2g(4)$, alltså $2(4k + m)$. Ekvation (3) säger därför att $4k + m = 11$, medan ekvation (4) säger att $4k + m = 12$. Samma uttryck kan inte ha två olika värden, så systemet saknar lösning. Grafiskt är (3) och (4) två parallella linjer i ett $km$-system.
+
+Ska systemet i stället ha lösningar måste ekvation (4) säga samma sak som ekvation (3), alltså $g(4) = 4k + m = 11$. Då är (4) bara (3) dividerad med 2, och varje par $(k, m)$ med $m = 11 - 4k$ ger en funktion som uppfyller båda villkoren. Det är oändligt många funktioner, till exempel $g(x) = 2x + 3$ och $g(x) = x + 7$.
+
+**Svar:** Nej, det finns ingen sådan funktion. Med $g(4) = 11$ finns det i stället oändligt många.`,
         },
     ],
 
@@ -129667,11 +132818,11 @@ Vanligaste felet är att glömma den dubbla produkten $10x$.
                 `$x^2 - 36$`,
             ],
             correct: 3,
-            solution: `Parenteserna är lika sånär som på tecknet — konjugatregeln $(a + b)(a - b) = a^2 - b^2$:
+            solution: `Parenteserna är lika sånär som på tecknet, så vi använder konjugatregeln $(a + b)(a - b) = a^2 - b^2$:
 
 $$ (x + 6)(x - 6) = x^2 - 6^2 = x^2 - 36 $$
 
-Ingen mittenterm uppstår — de dubbla produkterna tar ut varandra.
+Ingen mittenterm uppstår, eftersom de dubbla produkterna tar ut varandra.
 
 **Svar:** $x^2 - 36$`,
         },
@@ -129689,13 +132840,13 @@ Ingen mittenterm uppstår — de dubbla produkterna tar ut varandra.
 
 $$ (x - 3)^2 = x^2 - 2 \\cdot x \\cdot 3 + 3^2 = x^2 - 6x + 9 $$
 
-Observera att sista termen är **plus** 9 — $(-3)^2$ är positivt.
+Observera att sista termen är **plus** 9, eftersom $(-3)^2$ är positivt.
 
 **Svar:** $x^2 - 6x + 9$`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Utveckla $(2x + 3)^2$.`,
             choices: [
                 `$4x^2 + 6x + 9$`,
@@ -129711,7 +132862,7 @@ $$ (2x + 3)^2 = (2x)^2 + 2 \\cdot 2x \\cdot 3 + 3^2 = 4x^2 + 12x + 9 $$
 **Svar:** $4x^2 + 12x + 9$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Utveckla $(5 - 2x)(5 + 2x)$.`,
             choices: [
                 `$25 - 4x^2$`,
@@ -129728,10 +132879,10 @@ $$ (5 - 2x)(5 + 2x) = 5^2 - (2x)^2 = 25 - 4x^2 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Beräkna $41^2 - 39^2$ **utan räknare** genom att utnyttja konjugatregeln.`,
             answer: { value: 160, unit: '' },
-            solution: `Nyckelinsikten: konjugatregeln baklänges — "kvadrat minus kvadrat är konjugat":
+            solution: `Nyckelinsikten är konjugatregeln baklänges ("kvadrat minus kvadrat är konjugat"):
 
 $$ 41^2 - 39^2 = (41 + 39)(41 - 39) $$
 
@@ -129740,6 +132891,469 @@ $$ = 80 \\cdot 2 = 160 $$
 Det som ser ut som ett tungt räknestycke blir en enkel huvudräkning.
 
 **Svar:** 160`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Utveckla<br>a)&nbsp;$(t + 9)^2$&emsp;&emsp;b)&nbsp;$(1 - p)^2$&emsp;&emsp;c)&nbsp;$(m + 12)(m - 12)$`,
+            solution: `**a)** Första kvadreringsregeln $(a + b)^2 = a^2 + 2ab + b^2$ med $a = t$ och $b = 9$:
+
+$$ (t + 9)^2 = t^2 + 2 \\cdot t \\cdot 9 + 9^2 = t^2 + 18t + 81 $$
+
+**Svar:** $t^2 + 18t + 81$
+
+**b)** Andra kvadreringsregeln $(a - b)^2 = a^2 - 2ab + b^2$ med $a = 1$ och $b = p$:
+
+$$ (1 - p)^2 = 1^2 - 2 \\cdot 1 \\cdot p + p^2 = 1 - 2p + p^2 $$
+
+**Svar:** $1 - 2p + p^2$
+
+**c)** Parenteserna har samma termer och skiljer sig bara i tecknet, så konjugatregeln $(a + b)(a - b) = a^2 - b^2$ gäller:
+
+$$ (m + 12)(m - 12) = m^2 - 12^2 = m^2 - 144 $$
+
+**Svar:** $m^2 - 144$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna utan räknare med hjälp av en kvadreringsregel.<br>a)&nbsp;$51^2$&emsp;&emsp;b)&nbsp;$29^2$`,
+            answer: { value: 2601, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2601, unit: '', etikett: '$51^2 =$' },
+                { del: 'b', value: 841, unit: '', etikett: '$29^2 =$' },
+            ],
+            solution: `**a)** Skriv 51 som $50 + 1$, ett tal som är lätt att kvadrera plus en liten rest. Första kvadreringsregeln ger
+
+$$ 51^2 = (50 + 1)^2 = 50^2 + 2 \\cdot 50 \\cdot 1 + 1^2 = 2\\,500 + 100 + 1 = 2\\,601 $$
+
+**Svar:** $2\\,601$
+
+**b)** Skriv 29 som $30 - 1$. Andra kvadreringsregeln ger
+
+$$ 29^2 = (30 - 1)^2 = 30^2 - 2 \\cdot 30 \\cdot 1 + 1^2 = 900 - 60 + 1 = 841 $$
+
+**Svar:** $841$`,
+        },
+        {
+            level: 1,
+            question: `Bestäm de positiva talen $a$ och $b$ så att $(x - a)^2 = x^2 - 14x + b$ gäller för alla $x$.<br>a) Bestäm $a$.&emsp;&emsp;b) Bestäm $b$.`,
+            answer: { value: 7, unit: '' },
+            delsvar: [
+                { del: 'a', value: 7, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 49, unit: '', etikett: '$b =$' },
+            ],
+            solution: `Utveckla vänsterledet med andra kvadreringsregeln:
+
+$$ (x - a)^2 = x^2 - 2ax + a^2 $$
+
+Jämför med högerledet $x^2 - 14x + b$, term för term.
+
+**a)** Mittentermerna ska vara lika: $-2ax = -14x$, alltså $2a = 14$ och $a = 7$.
+
+**Svar:** $a = 7$
+
+**b)** Sista termerna ska vara lika: $b = a^2 = 7^2 = 49$.
+
+Kontroll: $(x - 7)^2 = x^2 - 14x + 49$.
+
+**Svar:** $b = 49$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en kvadrat med sidan $(x + 3)$ cm som är uppdelad i fyra rektanglar.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 205 200" width="299" height="292" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadrat vars sidor är uppdelade i en del x och en del 3. Kvadraten är indelad i fyra rektanglar: en stor kvadrat uppe till vänster, två avlånga rektanglar och en liten kvadrat nere till höger."><rect x="30" y="28" width="120" height="120" fill="#dbe6f2"/><rect x="150" y="28" width="45" height="120" fill="#f3dde0"/><rect x="30" y="148" width="120" height="45" fill="#f3dde0"/><rect x="150" y="148" width="45" height="45" fill="#f5ead0"/><rect x="30" y="28" width="165" height="165" fill="none" stroke="#0f1620" stroke-width="1.6"/><line x1="150" y1="28" x2="150" y2="193" stroke="#0f1620" stroke-width="1.2"/><line x1="30" y1="148" x2="195" y2="148" stroke="#0f1620" stroke-width="1.2"/><line x1="150" y1="21" x2="150" y2="28" stroke="#0f1620" stroke-width="1.2"/><line x1="23" y1="148" x2="30" y2="148" stroke="#0f1620" stroke-width="1.2"/><text x="90" y="20" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="172.5" y="20" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="21" y="92" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="21" y="175" font-size="13" text-anchor="end" fill="#0f1620">3</text></svg>
+
+a) Skriv ett uttryck för arean av var och en av de fyra rektanglarna.<br>b) Använd rektanglarna för att skriva hela kvadratens area som ett uttryck utan parenteser.`,
+            solution: `**a)** Arean av en rektangel är bredd gånger höjd. Läs av sidorna i figuren:
+
+- uppe till vänster: $x \\cdot x = x^2$
+- uppe till höger: $3 \\cdot x = 3x$
+- nere till vänster: $x \\cdot 3 = 3x$
+- nere till höger: $3 \\cdot 3 = 9$
+
+**Svar:** $x^2$, $3x$, $3x$ och $9$ (cm²)
+
+**b)** Hela kvadratens area är summan av de fyra delarna:
+
+$$ x^2 + 3x + 3x + 9 = x^2 + 6x + 9 $$
+
+Figuren visar varför mittentermen blir $6x$: den består av de **två** avlånga rektanglarna, var och en med arean $3x$. Det är den dubbla produkten $2ab$ i första kvadreringsregeln, $(x + 3)^2 = x^2 + 2 \\cdot 3 \\cdot x + 3^2$.
+
+**Svar:** $x^2 + 6x + 9$ (cm²)`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Förenkla $(x + 4)^2 - (x - 4)^2$ så långt som möjligt.`,
+            choices: [
+                `$0$`,
+                `$32$`,
+                `$16x$`,
+                `$2x^2 + 32$`,
+            ],
+            correct: 2,
+            solution: `Utveckla varje kvadrat för sig med kvadreringsreglerna och behåll parentesen runt det som dras bort:
+
+$$ (x + 4)^2 - (x - 4)^2 = (x^2 + 8x + 16) - (x^2 - 8x + 16) $$
+
+Minustecknet framför den andra parentesen byter tecken på alla dess termer:
+
+$$ = x^2 + 8x + 16 - x^2 + 8x - 16 = 16x $$
+
+Kontroll med $x = 1$: $5^2 - (-3)^2 = 25 - 9 = 16$ och $16 \\cdot 1 = 16$.
+
+**Svar:** $16x$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $(x + 3)^2 = x^2 + 33$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Utveckla vänsterledet med första kvadreringsregeln:
+
+$$ x^2 + 6x + 9 = x^2 + 33 $$
+
+Subtrahera $x^2$ från båda led. Då försvinner andragradstermen och kvar blir en förstagradsekvation:
+
+$$ 6x + 9 = 33 $$
+
+Subtrahera 9 från båda led:
+
+$$ 6x = 24 $$
+
+Dividera båda led med 6:
+
+$$ x = 4 $$
+
+Kontroll: vänsterledet blir $(4 + 3)^2 = 49$ och högerledet $4^2 + 33 = 16 + 33 = 49$.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 2,
+            question: `Uttrycket $(2x - 1)^2 - (2x + 1)(2x - 1)$ är givet.<br>a) Förenkla uttrycket så långt som möjligt.<br>b) Beräkna uttryckets värde när $x = 25$.`,
+            answer: { value: -98, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -98, unit: '', etikett: 'Värde:' },
+            ],
+            solution: `**a)** Den första delen utvecklas med andra kvadreringsregeln och den andra med konjugatregeln:
+
+$$ (2x - 1)^2 = 4x^2 - 4x + 1 \\qquad (2x + 1)(2x - 1) = 4x^2 - 1 $$
+
+Sätt ihop dem och behåll parentesen runt det som dras bort:
+
+$$ (4x^2 - 4x + 1) - (4x^2 - 1) = 4x^2 - 4x + 1 - 4x^2 + 1 = -4x + 2 $$
+
+**Svar:** $-4x + 2$
+
+**b)** Sätt in $x = 25$ i det förenklade uttrycket:
+
+$$ -4 \\cdot 25 + 2 = -100 + 2 = -98 $$
+
+Kontroll i det ursprungliga uttrycket: $49^2 - 51 \\cdot 49 = 2\\,401 - 2\\,499 = -98$. Det förenklade uttrycket gör räkningen betydligt enklare.
+
+**Svar:** $-98$`,
+        },
+        {
+            level: 2,
+            question: `En kvadratisk gräsmatta har sidan $x$ m. Den görs om till en rektangel genom att den ena sidan förlängs med 5 m och den andra kortas med 5 m, som i figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 340 130" width="496" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Till vänster en kvadrat med sidan x. En pil pekar till en rektangel till höger med sidorna x plus 5 och x minus 5."><rect x="28" y="22" width="100" height="100" fill="#dcead2" stroke="#0f1620" stroke-width="1.6"/><text x="78" y="15" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="20" y="76" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><line x1="142" y1="72" x2="162" y2="72" stroke="#0f1620" stroke-width="1.6"/><polygon points="170,72 161,67.5 161,76.5" fill="#0f1620"/><rect x="180" y="32" width="120" height="80" fill="#dcead2" stroke="#0f1620" stroke-width="1.6"/><text x="240" y="25" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan> + 5</text><text x="307" y="76" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">x</tspan> − 5</text></svg>
+
+Blir gräsmattans area större eller mindre, och med hur många kvadratmeter? Ange ändringen i m².`,
+            answer: { value: 25, unit: 'm²' },
+            solution: `Kvadratens area är $x \\cdot x = x^2$.
+
+Rektangelns area är $(x + 5)(x - 5)$. Det är ett konjugat, så konjugatregeln ger
+
+$$ (x + 5)(x - 5) = x^2 - 5^2 = x^2 - 25 $$
+
+Rektangelns area är alltså $25\\ \\mathrm{m^2}$ mindre än kvadratens, oavsett hur stor gräsmattan är från början.
+
+Rimlighet: med $x = 10$ blir kvadraten $100\\ \\mathrm{m^2}$ och rektangeln $15 \\cdot 5 = 75\\ \\mathrm{m^2}$, en minskning med $25\\ \\mathrm{m^2}$.
+
+**Svar:** Arean blir mindre, den minskar med $25\\ \\mathrm{m^2}$.`,
+        },
+        {
+            level: 2,
+            question: `Vilket uttryck är lika med $(-x - 5)^2$?`,
+            choices: [
+                `$-x^2 - 10x - 25$`,
+                `$x^2 - 10x + 25$`,
+                `$x^2 + 10x + 25$`,
+                `$-x^2 + 25$`,
+            ],
+            correct: 2,
+            solution: `Bryt ut $-1$ ur parentesen: $-x - 5 = -(x + 5)$. En kvadrat av ett negativt tal är positiv, $(-1)^2 = 1$, så
+
+$$ (-x - 5)^2 = (-1)^2 \\cdot (x + 5)^2 = (x + 5)^2 = x^2 + 10x + 25 $$
+
+Samma resultat fås med andra kvadreringsregeln och $a = -x$, $b = 5$:
+
+$$ (-x)^2 - 2 \\cdot (-x) \\cdot 5 + 5^2 = x^2 + 10x + 25 $$
+
+**Svar:** $x^2 + 10x + 25$`,
+        },
+        {
+            level: 2,
+            question: `Ett kvadratiskt foto förstoras så att sidan blir 4&nbsp;cm längre. Fotots area ökar då med $96\\ \\mathrm{cm^2}$. Hur lång var fotots sida från början? Ange svaret i cm.`,
+            answer: { value: 10, unit: 'cm' },
+            solution: `Kalla fotots ursprungliga sida $x$ cm. Efter förstoringen är sidan $x + 4$ cm.
+
+Arean efter förstoringen minus arean före är ökningen, $96\\ \\mathrm{cm^2}$:
+
+$$ (x + 4)^2 - x^2 = 96 $$
+
+Utveckla kvadraten med första kvadreringsregeln och behåll parentesen:
+
+$$ (x^2 + 8x + 16) - x^2 = 96 $$
+
+Termerna $x^2$ och $-x^2$ tar ut varandra:
+
+$$ 8x + 16 = 96 $$
+
+Subtrahera 16 från båda led:
+
+$$ 8x = 80 $$
+
+Dividera båda led med 8:
+
+$$ x = 10 $$
+
+Kontroll: $14^2 - 10^2 = 196 - 100 = 96$.
+
+**Svar:** Sidan var 10 cm från början.`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Talet $x$ uppfyller $x + \\dfrac{1}{x} = 5$. Bestäm det exakta värdet av<br>a)&nbsp;$x^2 + \\dfrac{1}{x^2}$&emsp;&emsp;b)&nbsp;$x^4 + \\dfrac{1}{x^4}$`,
+            answer: { value: 23, unit: '' },
+            delsvar: [
+                { del: 'a', value: 23, unit: '' },
+                { del: 'b', value: 527, unit: '' },
+            ],
+            solution: `Man behöver inte lösa ut $x$. Kvadrera i stället det givna sambandet.
+
+**a)** Kvadrera båda led i $x + \\dfrac{1}{x} = 5$ och använd första kvadreringsregeln på vänsterledet:
+
+$$ \\left(x + \\frac{1}{x}\\right)^2 = x^2 + 2 \\cdot x \\cdot \\frac{1}{x} + \\frac{1}{x^2} = x^2 + 2 + \\frac{1}{x^2} $$
+
+Den dubbla produkten blir talet 2, eftersom $x \\cdot \\dfrac{1}{x} = 1$. Alltså
+
+$$ x^2 + 2 + \\frac{1}{x^2} = 5^2 = 25 $$
+
+Subtrahera 2 från båda led:
+
+$$ x^2 + \\frac{1}{x^2} = 23 $$
+
+**Svar:** $23$
+
+**b)** Samma idé en gång till: kvadrera resultatet från a).
+
+$$ \\left(x^2 + \\frac{1}{x^2}\\right)^2 = x^4 + 2 \\cdot x^2 \\cdot \\frac{1}{x^2} + \\frac{1}{x^4} = x^4 + 2 + \\frac{1}{x^4} $$
+
+Vänsterledet är $23^2 = 529$, så
+
+$$ x^4 + 2 + \\frac{1}{x^4} = 529 $$
+
+Subtrahera 2 från båda led:
+
+$$ x^4 + \\frac{1}{x^4} = 527 $$
+
+Rimlighet: $x + \\dfrac{1}{x} = 5$ ger ett $x$ nära 4,8, och $4{,}8^4 \\approx 530$ medan $\\dfrac{1}{x^4}$ är mycket litet. Det stämmer med 527.
+
+**Svar:** $527$`,
+        },
+        {
+            level: 3,
+            question: `Visa att produkten av fyra på varandra följande heltal, plus 1, alltid är kvadraten av ett heltal. Uttryck detta heltal i det minsta av de fyra talen.
+
+Exempel: $1 \\cdot 2 \\cdot 3 \\cdot 4 + 1 = 25 = 5^2$.`,
+            solution: `Kalla det minsta talet $n$, där $n$ är ett godtyckligt heltal. De fyra talen är då $n$, $n + 1$, $n + 2$ och $n + 3$, och uttrycket är
+
+$$ n(n + 1)(n + 2)(n + 3) + 1 $$
+
+Att multiplicera ihop alla fyra parenteserna direkt ger ett fjärdegradsuttryck som är svårt att känna igen. Para i stället ihop det yttersta paret och det innersta paret:
+
+$$ n(n + 3) = n^2 + 3n \\qquad (n + 1)(n + 2) = n^2 + 3n + 2 $$
+
+Båda produkterna innehåller $n^2 + 3n$. Inför beteckningen $m = n^2 + 3n$. Uttrycket blir då
+
+$$ m(m + 2) + 1 = m^2 + 2m + 1 $$
+
+Det är den utvecklade formen av en kvadrat enligt första kvadreringsregeln, $(a + b)^2 = a^2 + 2ab + b^2$ med $a = m$ och $b = 1$:
+
+$$ m^2 + 2m + 1 = (m + 1)^2 = (n^2 + 3n + 1)^2 $$
+
+Eftersom $n$ är ett heltal är även $n^2 + 3n + 1$ ett heltal. Påståendet gäller därmed för alla heltal $n$, inte bara för exemplet.
+
+Kontroll: $n = 1$ ger $1^2 + 3 \\cdot 1 + 1 = 5$ och $5^2 = 25$, som i exemplet. Med $n = 2$ blir produkten plus 1 lika med $2 \\cdot 3 \\cdot 4 \\cdot 5 + 1 = 121$, och $2^2 + 3 \\cdot 2 + 1 = 11$ med $11^2 = 121$.
+
+**Svar:** $n(n + 1)(n + 2)(n + 3) + 1 = (n^2 + 3n + 1)^2$. Heltalet är $n^2 + 3n + 1$.`,
+        },
+        {
+            level: 3,
+            question: `Summan av två reella tal är 10.<br>a) Visa att produkten av talen aldrig kan vara större än 25.<br>b) Produkten av talen är 21. Bestäm talen, och visa att det bara finns ett sådant talpar.`,
+            answer: { value: 7, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [3, 7], unit: '', etikett: 'talen' },
+            ],
+            solution: `**a)** Talen har summan 10, så deras medelvärde är 5. Det ena talet ligger då lika långt över 5 som det andra ligger under. Kalla avståndet $t$, där $t$ är ett reellt tal. Talen är då $5 + t$ och $5 - t$, och varje talpar med summan 10 kan skrivas så.
+
+Produkten är ett konjugat, och konjugatregeln ger
+
+$$ (5 + t)(5 - t) = 5^2 - t^2 = 25 - t^2 $$
+
+En kvadrat är aldrig negativ, $t^2 \\geq 0$. Från 25 dras alltså alltid ett tal som är noll eller positivt, så produkten är högst 25. Den blir exakt 25 bara när $t = 0$, det vill säga när båda talen är 5.
+
+**Svar:** Produkten är $25 - t^2 \\leq 25$, med likhet bara när båda talen är 5.
+
+**b)** Produkten ska vara 21:
+
+$$ 25 - t^2 = 21 $$
+
+Addera $t^2$ till båda led:
+
+$$ 25 = 21 + t^2 $$
+
+Subtrahera 21 från båda led:
+
+$$ 4 = t^2 $$
+
+Dra roten ur båda led:
+
+$$ t = \\pm\\sqrt{4} $$
+
+$$ t = \\pm 2 $$
+
+Med $t = 2$ blir talen $5 + 2 = 7$ och $5 - 2 = 3$. Med $t = -2$ blir de $3$ och $7$, alltså samma två tal i omvänd ordning. Det finns därför bara ett talpar.
+
+Kontroll: $7 + 3 = 10$ och $7 \\cdot 3 = 21$.
+
+**Svar:** Talen är 3 och 7.`,
+        },
+        {
+            level: 3,
+            question: `Talen i uttrycket nedan är för stora för att en vanlig räknare ska kunna räkna exakt, så räknaren ger ett felaktigt svar. Bestäm uttryckets exakta värde med hjälp av algebra.
+
+$$ 123\\,456\\,789^2 - 123\\,456\\,788 \\cdot 123\\,456\\,790 $$`,
+            answer: { value: 1, unit: '' },
+            solution: `Inför en beteckning för det stora talet: $n = 123\\,456\\,789$.
+
+De två faktorerna i produkten är då ett mindre och ett större än $n$:
+
+$$ 123\\,456\\,788 = n - 1 \\qquad 123\\,456\\,790 = n + 1 $$
+
+Uttrycket kan alltså skrivas
+
+$$ n^2 - (n - 1)(n + 1) $$
+
+Produkten är ett konjugat, och konjugatregeln ger $(n - 1)(n + 1) = n^2 - 1$:
+
+$$ n^2 - (n^2 - 1) = n^2 - n^2 + 1 = 1 $$
+
+Värdet beror inte alls på hur stort $n$ är. Prövning med små tal bekräftar mönstret: $5^2 - 4 \\cdot 6 = 25 - 24 = 1$.
+
+**Svar:** $1$`,
+        },
+        {
+            level: 3,
+            question: `Svara exakt.<br>a) Visa att $\\dfrac{1}{\\sqrt{2} + 1} = \\sqrt{2} - 1$.<br>b) Bestäm värdet av summan
+
+$$ \\frac{1}{\\sqrt{1} + \\sqrt{2}} + \\frac{1}{\\sqrt{2} + \\sqrt{3}} + \\dots + \\frac{1}{\\sqrt{99} + \\sqrt{100}} $$`,
+            answer: { value: 9, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 9, unit: '', etikett: 'Summan:' },
+            ],
+            solution: `**a)** Förläng bråket med $\\sqrt{2} - 1$. Då står nämnaren som ett konjugat, och konjugatregeln tar bort rottecknet:
+
+$$ \\frac{1}{\\sqrt{2} + 1} = \\frac{\\sqrt{2} - 1}{(\\sqrt{2} + 1)(\\sqrt{2} - 1)} = \\frac{\\sqrt{2} - 1}{(\\sqrt{2})^2 - 1^2} = \\frac{\\sqrt{2} - 1}{2 - 1} = \\sqrt{2} - 1 $$
+
+**Svar:** Förlängning med $\\sqrt{2} - 1$ ger nämnaren 1, och bråket är lika med $\\sqrt{2} - 1$.
+
+**b)** Samma idé fungerar för varje term. En term har formen $\\dfrac{1}{\\sqrt{k} + \\sqrt{k + 1}}$, där $k$ är ett heltal från 1 till 99. Förläng med $\\sqrt{k + 1} - \\sqrt{k}$:
+
+$$ \\frac{1}{\\sqrt{k} + \\sqrt{k + 1}} = \\frac{\\sqrt{k + 1} - \\sqrt{k}}{(\\sqrt{k + 1})^2 - (\\sqrt{k})^2} = \\frac{\\sqrt{k + 1} - \\sqrt{k}}{(k + 1) - k} = \\sqrt{k + 1} - \\sqrt{k} $$
+
+Nämnaren blir alltid 1. Skriv om varje term i summan på det sättet:
+
+$$ (\\sqrt{2} - \\sqrt{1}) + (\\sqrt{3} - \\sqrt{2}) + (\\sqrt{4} - \\sqrt{3}) + \\dots + (\\sqrt{100} - \\sqrt{99}) $$
+
+Varje rot utom $\\sqrt{1}$ och $\\sqrt{100}$ förekommer två gånger, en gång med plus och en gång med minus, och de två tar ut varandra. Kvar blir
+
+$$ \\sqrt{100} - \\sqrt{1} = 10 - 1 = 9 $$
+
+Rimlighet: summan har 99 termer, alla mellan cirka 0,05 (den sista) och cirka 0,41 (den första). Summan ligger alltså mellan cirka 5 och 41, och 9 ligger i det intervallet.
+
+**Svar:** $9$`,
+        },
+        {
+            level: 3,
+            question: `Det finns ett huvudräkningsknep för att kvadrera ett positivt heltal som slutar på siffran 5: ta talet som bildas av siffrorna före femman, multiplicera det med talet som är 1 större och skriv 25 efter resultatet. För $35^2$ blir det $3 \\cdot 4 = 12$, och mycket riktigt är $35^2 = 1\\,225$.<br>a) Visa att knepet fungerar för alla positiva heltal som slutar på 5.<br>b) Beräkna $105^2$ med knepet.`,
+            answer: { value: 11025, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 11025, unit: '', etikett: '$105^2 =$' },
+            ],
+            solution: `**a)** Kalla talet som bildas av siffrorna före femman för $n$, där $n$ är ett heltal som är 0 eller större. Femman står på entalsplatsen och $n$ är antalet tiotal, så hela talet kan skrivas $10n + 5$. (För 35 är $n = 3$, och $10 \\cdot 3 + 5 = 35$.)
+
+Kvadrera med första kvadreringsregeln, $(a + b)^2 = a^2 + 2ab + b^2$ med $a = 10n$ och $b = 5$:
+
+$$ (10n + 5)^2 = (10n)^2 + 2 \\cdot 10n \\cdot 5 + 5^2 = 100n^2 + 100n + 25 $$
+
+Bryt ut $100n$ ur de två första termerna:
+
+$$ 100n^2 + 100n + 25 = 100n(n + 1) + 25 $$
+
+Att multiplicera $n(n + 1)$ med 100 är att skriva två nollor efter talet. Eftersom 25 är mindre än 100 fyller 25 precis de två sista platserna. Kvadraten är alltså talet $n(n + 1)$ följt av 25, för varje heltal $n \\geq 0$.
+
+**Svar:** $(10n + 5)^2 = 100n(n + 1) + 25$, och det är just knepet.
+
+**b)** Siffrorna före femman bildar talet $n = 10$. Knepet ger $10 \\cdot 11 = 110$, följt av 25:
+
+$$ 105^2 = 100 \\cdot 10 \\cdot 11 + 25 = 11\\,000 + 25 = 11\\,025 $$
+
+Kontroll med första kvadreringsregeln: $(100 + 5)^2 = 10\\,000 + 1\\,000 + 25 = 11\\,025$.
+
+**Svar:** $11\\,025$`,
+        },
+        {
+            level: 3,
+            question: `Tre reella tal $a$, $b$ och $c$ uppfyller $a + b + c = 6$ och $a^2 + b^2 + c^2 = 14$. Bestäm det exakta värdet av $ab + bc + ac$.`,
+            answer: { value: 11, unit: '' },
+            solution: `Två ekvationer räcker inte för att bestämma tre tal var för sig, men det behövs inte heller. En kvadrat av en summa innehåller både kvadraterna och produkterna, så kvadrera summan $a + b + c$.
+
+Betrakta $a + b$ som en enda term och använd första kvadreringsregeln, först på hela summan och sedan på $(a + b)^2$:
+
+$$ (a + b + c)^2 = \\big((a + b) + c\\big)^2 = (a + b)^2 + 2(a + b)c + c^2 $$
+
+$$ = a^2 + 2ab + b^2 + 2ac + 2bc + c^2 $$
+
+Samla kvadraterna för sig och produkterna för sig:
+
+$$ (a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ac) $$
+
+Sätt in $a + b + c = 6$ och $a^2 + b^2 + c^2 = 14$:
+
+$$ 6^2 = 14 + 2(ab + bc + ac) $$
+
+$$ 36 = 14 + 2(ab + bc + ac) $$
+
+Subtrahera 14 från båda led:
+
+$$ 22 = 2(ab + bc + ac) $$
+
+Dividera båda led med 2:
+
+$$ 11 = ab + bc + ac $$
+
+Kontroll: talen $a = 1$, $b = 2$ och $c = 3$ uppfyller båda villkoren, eftersom $1 + 2 + 3 = 6$ och $1 + 4 + 9 = 14$. För dem är $1 \\cdot 2 + 2 \\cdot 3 + 1 \\cdot 3 = 2 + 6 + 3 = 11$.
+
+**Svar:** $ab + bc + ac = 11$`,
         },
     ],
 
@@ -129775,7 +133389,7 @@ $$ x^2 - 25 = (x + 5)(x - 5) $$
                 `$(x - 4)^2$`,
             ],
             correct: 1,
-            solution: `Tre termer där första ($x^2$) och sista ($16 = 4^2$) är kvadrater, plus framför mittentermen — första kvadreringsregeln baklänges:
+            solution: `Tre termer där första ($x^2$) och sista ($16 = 4^2$) är kvadrater, plus framför mittentermen. Det är första kvadreringsregeln baklänges:
 
 $$ x^2 + 8x + 16 = (x + 4)^2 $$
 
@@ -129793,11 +133407,11 @@ Kontroll av dubbla produkten: $2 \\cdot x \\cdot 4 = 8x$. Stämmer!
                 `$3x(2x + 3)$`,
             ],
             correct: 3,
-            solution: `Bryt ut största möjliga faktor: koefficienterna 6 och 9 har största delaren 3, och båda termerna innehåller $x$ — bryt ut $3x$:
+            solution: `Bryt ut största möjliga faktor: koefficienterna 6 och 9 har största delaren 3, och båda termerna innehåller $x$. Bryt ut $3x$:
 
 $$ 6x^2 + 9x = 3x(2x + 3) $$
 
-Alternativen $3(2x^2 + 3x)$ och $x(6x + 9)$ är inte färdigfaktoriserade — parentesen kan faktoriseras vidare.
+Alternativen $3(2x^2 + 3x)$ och $x(6x + 9)$ är inte färdigfaktoriserade: parentesen kan faktoriseras vidare.
 
 **Svar:** $3x(2x + 3)$`,
         },
@@ -129816,7 +133430,7 @@ Alternativen $3(2x^2 + 3x)$ och $x(6x + 9)$ är inte färdigfaktoriserade — pa
 
 $$ 2x^2 - 18 = 2(x^2 - 9) $$
 
-Parentesen är "kvadrat minus kvadrat" — konjugatregeln baklänges:
+Parentesen är "kvadrat minus kvadrat". Använd konjugatregeln baklänges:
 
 $$ 2(x^2 - 9) = 2(x + 3)(x - 3) $$
 
@@ -129844,7 +133458,7 @@ $$ \\frac{(x + 4)(x - 4)}{3(x + 4)} = \\frac{x - 4}{3} $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Förkorta $\\dfrac{x^2 - 6x + 9}{x^2 - 9}$ så långt som möjligt.`,
             choices: [
                 `$\\dfrac{x - 3}{x - 3} = 1$`,
@@ -129855,11 +133469,11 @@ $$ \\frac{(x + 4)(x - 4)}{3(x + 4)} = \\frac{x - 4}{3} $$
             correct: 3,
             solution: `Nyckelinsikten: täljare och nämnare kräver **olika** faktoriseringsregler.
 
-Täljaren har tre termer med minus framför mittentermen — andra kvadreringsregeln baklänges (kontroll: dubbla produkten $2 \\cdot x \\cdot 3 = 6x$ stämmer):
+Täljaren har tre termer med minus framför mittentermen. Det är andra kvadreringsregeln baklänges (kontroll: dubbla produkten $2 \\cdot x \\cdot 3 = 6x$ stämmer):
 
 $$ x^2 - 6x + 9 = (x - 3)^2 $$
 
-Nämnaren är "kvadrat minus kvadrat" — konjugat:
+Nämnaren är "kvadrat minus kvadrat", alltså ett konjugat:
 
 $$ x^2 - 9 = (x + 3)(x - 3) $$
 
@@ -129867,9 +133481,477 @@ Förkorta med $(x - 3)$:
 
 $$ \\frac{(x - 3)^2}{(x + 3)(x - 3)} = \\frac{x - 3}{x + 3} $$
 
-(Att "stryka" termer som $x^2$ eller 9 rakt av är fel — bara **faktorer** får förkortas.)
+(Att "stryka" termer som $x^2$ eller 9 rakt av är fel. Bara **faktorer** får förkortas.)
 
 **Svar:** $\\dfrac{x - 3}{x + 3}$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Faktorisera så långt som möjligt.<br>a)&nbsp;$4x^2 - 25$&emsp;&emsp;b)&nbsp;$x^2 - 10x + 25$&emsp;&emsp;c)&nbsp;$12x^3 + 8x^2$`,
+            solution: `**a)** Uttrycket har två termer med minus emellan, och båda är kvadrater: $4x^2 = (2x)^2$ och $25 = 5^2$. "Kvadrat minus kvadrat är konjugat!"
+
+$$ 4x^2 - 25 = (2x + 5)(2x - 5) $$
+
+**Svar:** $(2x + 5)(2x - 5)$
+
+**b)** Tre termer där den första och den sista är kvadrater: $x^2$ och $25 = 5^2$. Minus framför mittentermen ger andra kvadreringsregeln baklänges:
+
+$$ x^2 - 10x + 25 = (x - 5)^2 $$
+
+Kontroll av den dubbla produkten: $2 \\cdot x \\cdot 5 = 10x$. Det stämmer.
+
+**Svar:** $(x - 5)^2$
+
+**c)** Här bryter vi ut "som vanligt". Koefficienterna 12 och 8 har den största gemensamma delaren 4, och den lägsta exponenten på $x$ är 2. Vi bryter alltså ut $4x^2$:
+
+$$ 12x^3 + 8x^2 = 4x^2(3x + 2) $$
+
+Parentesen har inga kvadrater och kan inte faktoriseras vidare.
+
+**Svar:** $4x^2(3x + 2)$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna $53^2 - 47^2$ utan räknare genom att använda konjugatregeln baklänges.`,
+            answer: { value: 600, unit: '', tol: 0 },
+            solution: `Uttrycket är "kvadrat minus kvadrat", så konjugatregeln $a^2 - b^2 = (a + b)(a - b)$ kan användas baklänges med $a = 53$ och $b = 47$:
+
+$$ 53^2 - 47^2 = (53 + 47)(53 - 47) = 100 \\cdot 6 = 600 $$
+
+Det är mycket enklare än att räkna ut $53^2 = 2\\,809$ och $47^2 = 2\\,209$ var för sig, men det ger samma resultat: $2\\,809 - 2\\,209 = 600$.
+
+**Svar:** $600$`,
+        },
+        {
+            level: 1,
+            question: `Vilket tal ska stå i stället för $k$ för att likheten ska gälla?
+
+$$ x^2 + kx + 49 = (x + 7)^2 $$`,
+            answer: { value: 14, unit: '', tol: 0 },
+            solution: `Första kvadreringsregeln säger att $(a + b)^2 = a^2 + 2ab + b^2$. Med $a = x$ och $b = 7$ blir mittentermen den dubbla produkten:
+
+$$ 2 \\cdot x \\cdot 7 = 14x $$
+
+Alltså är
+
+$$ (x + 7)^2 = x^2 + 14x + 49 $$
+
+och koefficienten framför $x$ är 14.
+
+**Svar:** $k = 14$`,
+        },
+        {
+            level: 1,
+            question: `Förkorta $\\dfrac{5x - 20}{x^2 - 16}$ så långt som möjligt.`,
+            solution: `Vi faktoriserar täljare och nämnare så långt det går. I täljaren bryter vi ut 5. Nämnaren är "kvadrat minus kvadrat" och faktoriseras med konjugatregeln:
+
+$$ \\frac{5x - 20}{x^2 - 16} = \\frac{5(x - 4)}{(x + 4)(x - 4)} $$
+
+Faktorn $(x - 4)$ finns i både täljare och nämnare, så vi förkortar med den:
+
+$$ \\frac{5(x - 4)}{(x + 4)(x - 4)} = \\frac{5}{x + 4} $$
+
+**Svar:** $\\dfrac{5}{x + 4}$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Faktorisera så långt som möjligt.<br>a)&nbsp;$3x^3 - 12x$&emsp;&emsp;b)&nbsp;$2x^2 + 20x + 50$&emsp;&emsp;c)&nbsp;$x^4 - 81$`,
+            solution: `I alla tre uttrycken räcker det inte med ett steg. Vi bryter först ut det som går och undersöker sedan om parentesen kan faktoriseras med en kvadreringsregel eller konjugatregeln.
+
+**a)** Koefficienterna 3 och 12 har den största gemensamma delaren 3, och båda termerna innehåller $x$. Vi bryter ut $3x$:
+
+$$ 3x^3 - 12x = 3x(x^2 - 4) $$
+
+Parentesen är "kvadrat minus kvadrat", eftersom $4 = 2^2$:
+
+$$ 3x(x^2 - 4) = 3x(x + 2)(x - 2) $$
+
+**Svar:** $3x(x + 2)(x - 2)$
+
+**b)** Alla koefficienterna är delbara med 2:
+
+$$ 2x^2 + 20x + 50 = 2(x^2 + 10x + 25) $$
+
+Parentesen har tre termer, där $x^2$ och $25 = 5^2$ är kvadrater och mittentermen har plus. Den dubbla produkten är $2 \\cdot x \\cdot 5 = 10x$, vilket stämmer. Första kvadreringsregeln baklänges ger
+
+$$ 2(x^2 + 10x + 25) = 2(x + 5)^2 $$
+
+**Svar:** $2(x + 5)^2$
+
+**c)** Vi ser $x^4$ som $(x^2)^2$ och $81$ som $9^2$. Då är uttrycket "kvadrat minus kvadrat":
+
+$$ x^4 - 81 = (x^2 + 9)(x^2 - 9) $$
+
+Den andra parentesen är också ett konjugat, eftersom $9 = 3^2$:
+
+$$ (x^2 + 9)(x^2 - 9) = (x^2 + 9)(x + 3)(x - 3) $$
+
+Faktorn $x^2 + 9$ är en **summa** av två kvadrater, och den kan inte faktoriseras med reglerna.
+
+**Svar:** $(x^2 + 9)(x + 3)(x - 3)$`,
+        },
+        {
+            level: 2,
+            question: `En kvadratisk gräsmatta har sidan $a$ meter. I ett hörn av gräsmattan anläggs en kvadratisk rabatt med sidan $b$ meter, se figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 220 216" width="279" height="274" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadratisk gräsmatta med sidan a. I det övre högra hörnet ligger en kvadratisk rabatt med sidan b."><rect x="20" y="14" width="160" height="160" fill="#dbe8cf" stroke="#0f1620" stroke-width="1.8"/><path d="M 30 44 l -2 -5 M 30 44 l 0 -6 M 30 44 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 67 97 l -2 -5 M 67 97 l 0 -6 M 67 97 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 104 150 l -2 -5 M 104 150 l 0 -6 M 104 150 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 38 136 l -2 -5 M 38 136 l 0 -6 M 38 136 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 75 69 l -2 -5 M 75 69 l 0 -6 M 75 69 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 112 122 l -2 -5 M 112 122 l 0 -6 M 112 122 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 46 108 l -2 -5 M 46 108 l 0 -6 M 46 108 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 83 161 l -2 -5 M 83 161 l 0 -6 M 83 161 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 157 147 l -2 -5 M 157 147 l 0 -6 M 157 147 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 54 80 l -2 -5 M 54 80 l 0 -6 M 54 80 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 91 133 l -2 -5 M 91 133 l 0 -6 M 91 133 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 165 119 l -2 -5 M 165 119 l 0 -6 M 165 119 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 62 52 l -2 -5 M 62 52 l 0 -6 M 62 52 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 136 158 l -2 -5 M 136 158 l 0 -6 M 136 158 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 33 91 l -2 -5 M 33 91 l 0 -6 M 33 91 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 70 144 l -2 -5 M 70 144 l 0 -6 M 70 144 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 144 130 l -2 -5 M 144 130 l 0 -6 M 144 130 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 41 63 l -2 -5 M 41 63 l 0 -6 M 41 63 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 78 116 l -2 -5 M 78 116 l 0 -6 M 78 116 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><rect x="84" y="14" width="96" height="96" fill="#efd2c8" stroke="#0f1620" stroke-width="1.8"/><circle cx="106.0" cy="32.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="103.2" cy="35.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="98.8" cy="34.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="98.8" cy="29.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="103.2" cy="28.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="102" cy="32" r="2" fill="#e0a526"/><circle cx="136.0" cy="32.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="133.2" cy="35.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="128.8" cy="34.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="128.8" cy="29.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="133.2" cy="28.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="132" cy="32" r="2" fill="#e0a526"/><circle cx="166.0" cy="32.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="163.2" cy="35.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="158.8" cy="34.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="158.8" cy="29.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="163.2" cy="28.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="162" cy="32" r="2" fill="#e0a526"/><circle cx="106.0" cy="62.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="103.2" cy="65.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="98.8" cy="64.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="98.8" cy="59.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="103.2" cy="58.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="102" cy="62" r="2" fill="#e0a526"/><circle cx="136.0" cy="62.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="133.2" cy="65.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="128.8" cy="64.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="128.8" cy="59.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="133.2" cy="58.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="132" cy="62" r="2" fill="#e0a526"/><circle cx="166.0" cy="62.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="163.2" cy="65.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="158.8" cy="64.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="158.8" cy="59.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="163.2" cy="58.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="162" cy="62" r="2" fill="#e0a526"/><circle cx="106.0" cy="92.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="103.2" cy="95.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="98.8" cy="94.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="98.8" cy="89.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="103.2" cy="88.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="102" cy="92" r="2" fill="#e0a526"/><circle cx="136.0" cy="92.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="133.2" cy="95.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="128.8" cy="94.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="128.8" cy="89.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="133.2" cy="88.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="132" cy="92" r="2" fill="#e0a526"/><circle cx="166.0" cy="92.0" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="163.2" cy="95.8" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="158.8" cy="94.4" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="158.8" cy="89.6" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="163.2" cy="88.2" r="2.8" fill="#c8324a" opacity="0.85"/><circle cx="162" cy="92" r="2" fill="#e0a526"/><line x1="20" y1="177" x2="20" y2="195" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="180" y1="177" x2="180" y2="195" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="26" y1="190" x2="174" y2="190" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="20,190 26,186.5 26,193.5" fill="#0f1620"/><polygon points="180,190 174,186.5 174,193.5" fill="#0f1620"/><text x="100" y="209" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">a</tspan></text><line x1="183" y1="14" x2="201" y2="14" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="183" y1="110" x2="201" y2="110" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="196" y1="20" x2="196" y2="104" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="196,14 192.5,20 199.5,20" fill="#0f1620"/><polygon points="196,110 192.5,104 199.5,104" fill="#0f1620"/><text x="204" y="67" text-anchor="start" font-size="15" fill="#0f1620"><tspan font-style="italic">b</tspan></text></svg>
+
+a) Teckna ett uttryck för den area som är kvar av gräsmattan, och skriv det i faktoriserad form.<br>b) Använd det faktoriserade uttrycket och beräkna utan räknare den area som är kvar när $a = 12{,}5$ och $b = 7{,}5$. Svara i m².`,
+            answer: { value: 100, unit: 'm²', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 100, unit: 'm²', etikett: 'arean' },
+            ],
+            solution: `**a)** Hela gräsmattan har arean $a^2$, och rabatten tar upp arean $b^2$. Det som är kvar av gräsmattan är skillnaden:
+
+$$ A = a^2 - b^2 $$
+
+Det är "kvadrat minus kvadrat", så konjugatregeln baklänges ger
+
+$$ A = (a + b)(a - b) $$
+
+**Svar:** $A = (a + b)(a - b)$
+
+**b)** Vi sätter in $a = 12{,}5$ och $b = 7{,}5$ i det faktoriserade uttrycket:
+
+$$ A = (12{,}5 + 7{,}5)(12{,}5 - 7{,}5) = 20 \\cdot 5 = 100 $$
+
+Med den ofaktoriserade formen hade vi behövt räkna $12{,}5^2 = 156{,}25$ och $7{,}5^2 = 56{,}25$. Skillnaden blir också $100$, men den räkningen är betydligt svårare utan räknare.
+
+**Svar:** $100\\ \\mathrm{m^2}$`,
+        },
+        {
+            level: 2,
+            question: `Förkorta $\\dfrac{6 - 2x}{x^2 - 9}$ så långt som möjligt, och beräkna sedan uttryckets värde när $x = 7$.`,
+            answer: { value: -0.2, unit: '', tol: 0.001 },
+            solution: `Vi faktoriserar täljare och nämnare. Nämnaren är ett konjugat:
+
+$$ x^2 - 9 = (x + 3)(x - 3) $$
+
+I täljaren bryter vi ut $-2$ i stället för $2$. Då får parentesen samma utseende som en faktor i nämnaren:
+
+$$ 6 - 2x = -2(x - 3) $$
+
+(Kontroll: $-2 \\cdot x = -2x$ och $-2 \\cdot (-3) = 6$.) Nu kan vi förkorta med $(x - 3)$:
+
+$$ \\frac{6 - 2x}{x^2 - 9} = \\frac{-2(x - 3)}{(x + 3)(x - 3)} = \\frac{-2}{x + 3} $$
+
+**Svar:** $-\\dfrac{2}{x + 3}$
+
+Värdet när $x = 7$:
+
+$$ -\\frac{2}{7 + 3} = -\\frac{2}{10} = -0{,}2 $$
+
+Kontroll med det ursprungliga uttrycket: $\\dfrac{6 - 14}{49 - 9} = \\dfrac{-8}{40} = -0{,}2$. Det stämmer.
+
+**Svar:** $-0{,}2$`,
+        },
+        {
+            level: 2,
+            question: `Vilket av uttrycken kan skrivas på formen $(a - b)^2$?`,
+            choices: [
+                `$4x^2 - 6x + 9$`,
+                `$4x^2 + 12x - 9$`,
+                `$4x^2 - 12x + 9$`,
+                `$4x^2 - 9$`,
+            ],
+            correct: 2,
+            solution: `Ett uttryck som kan skrivas som $(a - b)^2 = a^2 - 2ab + b^2$ har **tre** termer, där den första och den sista är kvadrater med plustecken, och mittentermen är minus den dubbla produkten.
+
+I alla alternativen är $4x^2 = (2x)^2$ och $9 = 3^2$. Den dubbla produkten är då
+
+$$ 2 \\cdot 2x \\cdot 3 = 12x $$
+
+- $4x^2 - 6x + 9$: mittentermen är $6x$, inte $12x$. Går inte.
+- $4x^2 + 12x - 9$: sista termen har minustecken, så den är inte en kvadrat. Går inte.
+- $4x^2 - 12x + 9$: tre termer, kvadrater först och sist och mittentermen $-12x$. Alltså är $4x^2 - 12x + 9 = (2x - 3)^2$.
+- $4x^2 - 9$: bara två termer. Det är ett konjugat, $(2x + 3)(2x - 3)$, inte en kvadrat.
+
+**Svar:** $4x^2 - 12x + 9$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm alla värden på konstanten $c$ som gör att uttrycket $25x^2 + cx + 16$ kan skrivas som en kvadrat av ett förstagradsuttryck.`,
+            answer: { value: 40, unit: '', tol: 0, ignoreSign: true },
+            delsvar: [
+                { values: [40, -40], unit: '', etikett: '$c =$' },
+            ],
+            solution: `Den första och den sista termen ska vara kvadrater:
+
+$$ 25x^2 = (5x)^2 \\qquad 16 = 4^2 $$
+
+Uttrycket kan då vara antingen $(5x + 4)^2$ eller $(5x - 4)^2$. Mittentermen ska vara den dubbla produkten, med plus- respektive minustecken:
+
+$$ (5x + 4)^2 = 25x^2 + 2 \\cdot 5x \\cdot 4 + 16 = 25x^2 + 40x + 16 $$
+
+$$ (5x - 4)^2 = 25x^2 - 2 \\cdot 5x \\cdot 4 + 16 = 25x^2 - 40x + 16 $$
+
+Båda tecknen fungerar, så det finns två värden på $c$.
+
+**Svar:** $c = 40$ eller $c = -40$`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Visa att skillnaden mellan kvadraterna av två udda tal alltid är delbar med 8.`,
+            solution: `Vi kallar de två udda talen $2m + 1$ och $2n + 1$, där $m$ och $n$ är heltal. Talen behöver inte följa efter varandra, så vi använder två olika bokstäver. Vi ska visa att
+
+$$ (2m + 1)^2 - (2n + 1)^2 $$
+
+alltid är delbart med 8.
+
+Uttrycket är "kvadrat minus kvadrat", så vi faktoriserar med konjugatregeln $a^2 - b^2 = (a + b)(a - b)$, där $a = 2m + 1$ och $b = 2n + 1$:
+
+$$ (2m + 1)^2 - (2n + 1)^2 = \\big((2m + 1) + (2n + 1)\\big)\\big((2m + 1) - (2n + 1)\\big) $$
+
+Vi förenklar parenteserna var för sig och bryter ut 2 ur båda:
+
+$$ (2m + 1) + (2n + 1) = 2m + 2n + 2 = 2(m + n + 1) $$
+
+$$ (2m + 1) - (2n + 1) = 2m - 2n = 2(m - n) $$
+
+Alltså är
+
+$$ (2m + 1)^2 - (2n + 1)^2 = 2(m + n + 1) \\cdot 2(m - n) = 4(m + n + 1)(m - n) $$
+
+Hittills har vi bara visat att skillnaden är delbar med 4. Vi behöver en faktor 2 till. Summan av de två faktorerna är
+
+$$ (m + n + 1) + (m - n) = 2m + 1 $$
+
+som är ett udda tal. Om två heltal har en udda summa måste det ena vara jämnt och det andra udda: två jämna tal och två udda tal ger båda en jämn summa. Alltså är en av faktorerna $m + n + 1$ och $m - n$ alltid jämn, och produkten $(m + n + 1)(m - n)$ är jämn. Vi kan skriva den som $2k$, där $k$ är ett heltal, och då är
+
+$$ (2m + 1)^2 - (2n + 1)^2 = 4 \\cdot 2k = 8k $$
+
+som är delbart med 8, vilka två udda tal vi än väljer.
+
+Kontroll med två exempel: $9^2 - 7^2 = 81 - 49 = 32 = 8 \\cdot 4$ och $11^2 - 3^2 = 121 - 9 = 112 = 8 \\cdot 14$. Båda stämmer.
+
+**Svar:** Skillnaden kan skrivas $4(m + n + 1)(m - n)$, där en av faktorerna alltid är jämn. Den är därför alltid delbar med 8.`,
+        },
+        {
+            level: 3,
+            question: `Konstanten $k$ ska väljas så att bråket
+
+$$ \\frac{x^2 + kx - 12}{x^2 - 16} $$
+
+går att förkorta. Bestäm alla sådana värden på $k$, och ange det förkortade bråket för vart och ett av dem.`,
+            answer: { value: 1, unit: '', tol: 0, ignoreSign: true },
+            delsvar: [
+                { values: [1, -1], unit: '', etikett: '$k =$' },
+            ],
+            solution: `Ett bråk går att förkorta bara om täljaren och nämnaren har en gemensam faktor. Vi börjar därför med nämnaren, som är ett konjugat:
+
+$$ x^2 - 16 = (x + 4)(x - 4) $$
+
+Faktorerna $x + 4$ och $x - 4$ är av första graden och kan inte faktoriseras vidare. Täljaren måste alltså innehålla faktorn $x - 4$ eller faktorn $x + 4$. Eftersom täljaren börjar med $x^2$ är den andra faktorn då $x + m$ för något tal $m$.
+
+**Fall 1: täljaren innehåller $x - 4$.** Då är
+
+$$ x^2 + kx - 12 = (x - 4)(x + m) = x^2 + (m - 4)x - 4m $$
+
+Konstanttermerna ska vara lika: $-4m = -12$, alltså $m = 3$. Då är $k = m - 4 = -1$, och
+
+$$ \\frac{x^2 - x - 12}{x^2 - 16} = \\frac{(x - 4)(x + 3)}{(x + 4)(x - 4)} = \\frac{x + 3}{x + 4} $$
+
+**Fall 2: täljaren innehåller $x + 4$.** Då är
+
+$$ x^2 + kx - 12 = (x + 4)(x + m) = x^2 + (m + 4)x + 4m $$
+
+Konstanttermerna ger $4m = -12$, alltså $m = -3$. Då är $k = m + 4 = 1$, och
+
+$$ \\frac{x^2 + x - 12}{x^2 - 16} = \\frac{(x + 4)(x - 3)}{(x + 4)(x - 4)} = \\frac{x - 3}{x - 4} $$
+
+Täljaren kan inte innehålla båda faktorerna samtidigt, för då vore den $(x + 4)(x - 4) = x^2 - 16$, och konstanttermen är $-12$. Andra möjligheter finns inte, eftersom nämnaren bara har de två faktorerna.
+
+Kontroll med $x = 2$ och $k = 1$: $\\dfrac{4 + 2 - 12}{4 - 16} = \\dfrac{-6}{-12} = 0{,}5$ och $\\dfrac{2 - 3}{2 - 4} = 0{,}5$. Det stämmer.
+
+**Svar:** $k = -1$ ger $\\dfrac{x + 3}{x + 4}$ och $k = 1$ ger $\\dfrac{x - 3}{x - 4}$.`,
+        },
+        {
+            level: 3,
+            question: `Bestäm alla par av positiva heltal $x$ och $y$ som uppfyller ekvationen
+
+$$ x^2 - y^2 = 48 $$`,
+            solution: `Vänsterledet är "kvadrat minus kvadrat", så vi faktoriserar med konjugatregeln:
+
+$$ (x + y)(x - y) = 48 $$
+
+Eftersom $x$ och $y$ är positiva heltal är $x + y$ ett positivt heltal. Produkten är positiv, så även $x - y$ är ett positivt heltal, och $x + y > x - y$ eftersom $y > 0$.
+
+Det finns ett villkor till. Summan av de två faktorerna är
+
+$$ (x + y) + (x - y) = 2x $$
+
+som är jämn. Två heltal med jämn summa är antingen båda jämna eller båda udda. Produkten 48 är jämn, så båda kan inte vara udda. **Båda faktorerna måste alltså vara jämna.**
+
+Vi skriver 48 som en produkt av två positiva heltal där den första är störst:
+
+$$ 48 \\cdot 1, \\quad 24 \\cdot 2, \\quad 16 \\cdot 3, \\quad 12 \\cdot 4, \\quad 8 \\cdot 6 $$
+
+Uppdelningarna $48 \\cdot 1$ och $16 \\cdot 3$ har en udda faktor och faller bort. Kvar är tre fall, och i varje fall adderar vi ekvationerna för att få $2x$.
+
+**Fall 1:** $x + y = 24$ och $x - y = 2$. Då är $2x = 26$, alltså $x = 13$ och $y = 24 - 13 = 11$.
+
+**Fall 2:** $x + y = 12$ och $x - y = 4$. Då är $2x = 16$, alltså $x = 8$ och $y = 12 - 8 = 4$.
+
+**Fall 3:** $x + y = 8$ och $x - y = 6$. Då är $2x = 14$, alltså $x = 7$ och $y = 8 - 7 = 1$.
+
+Kontroll: $13^2 - 11^2 = 169 - 121 = 48$, $8^2 - 4^2 = 64 - 16 = 48$ och $7^2 - 1^2 = 49 - 1 = 48$. Alla stämmer.
+
+**Svar:** $x = 13,\\ y = 11$ och $x = 8,\\ y = 4$ och $x = 7,\\ y = 1$`,
+        },
+        {
+            level: 3,
+            question: `Talet $2^{16} - 1$ kan skrivas som en produkt av fyra primtal. Bestäm, utan räknare, det största av dem.`,
+            answer: { value: 257, unit: '', tol: 0 },
+            solution: `Vi skriver $2^{16}$ som en kvadrat, $2^{16} = (2^8)^2$, och $1 = 1^2$. Då är uttrycket "kvadrat minus kvadrat", och konjugatregeln ger
+
+$$ 2^{16} - 1 = (2^8 + 1)(2^8 - 1) $$
+
+Faktorn $2^8 - 1$ är också kvadrat minus kvadrat, eftersom $2^8 = (2^4)^2$:
+
+$$ 2^8 - 1 = (2^4 + 1)(2^4 - 1) $$
+
+På samma sätt är $2^4 - 1 = (2^2 + 1)(2^2 - 1)$. Sammantaget får vi
+
+$$ 2^{16} - 1 = (2^8 + 1)(2^4 + 1)(2^2 + 1)(2^2 - 1) = 257 \\cdot 17 \\cdot 5 \\cdot 3 $$
+
+Talen 17, 5 och 3 är primtal. Är 257 också ett primtal? Om 257 hade en faktor större än 1 skulle den minsta faktorn vara högst $\\sqrt{257}$, som ligger mellan 16 och 17. Vi behöver alltså bara pröva primtalen 2, 3, 5, 7, 11 och 13:
+
+- 257 är udda och slutar inte på 0 eller 5, så varken 2 eller 5 går.
+- Siffersumman $2 + 5 + 7 = 14$ är inte delbar med 3.
+- $7 \\cdot 36 = 252$, $11 \\cdot 23 = 253$ och $13 \\cdot 19 = 247$, $13 \\cdot 20 = 260$. Inget av dem ger 257.
+
+Alltså är 257 ett primtal, och $2^{16} - 1 = 3 \\cdot 5 \\cdot 17 \\cdot 257$ är en produkt av fyra primtal.
+
+**Svar:** $257$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar en kvadratisk tavla med ram. Tavlans yttre sida är $s$ och ramen har bredden $d$ runt om.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 210 242" width="266" height="307" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadratisk tavla med en ram. Tavlans yttre sida är s och ramen har bredden d."><rect x="16" y="30" width="170" height="170" fill="#c99a5e" stroke="#0f1620" stroke-width="1.8"/><line x1="16" y1="30" x2="42" y2="56" stroke="#0f1620" stroke-width="0.9" opacity="0.6"/><line x1="186" y1="30" x2="160" y2="56" stroke="#0f1620" stroke-width="0.9" opacity="0.6"/><line x1="16" y1="200" x2="42" y2="174" stroke="#0f1620" stroke-width="0.9" opacity="0.6"/><line x1="186" y1="200" x2="160" y2="174" stroke="#0f1620" stroke-width="0.9" opacity="0.6"/><rect x="22.5" y="36.5" width="157" height="157" fill="none" stroke="#8a6232" stroke-width="0.5" opacity="0.45"/><rect x="29" y="43" width="144" height="144" fill="none" stroke="#8a6232" stroke-width="0.5" opacity="0.45"/><rect x="35.5" y="49.5" width="131" height="131" fill="none" stroke="#8a6232" stroke-width="0.5" opacity="0.45"/><rect x="42" y="56" width="118" height="118" fill="#eef1f3" stroke="#0f1620" stroke-width="1.4"/><path d="M 42 140.95999999999998 Q 77.4 115 106.9 133.88 T 160 124.44 L 160 174 L 42 174 Z" fill="#a9c39a"/><path d="M 59.7 129.16 L 91.56 89.04 L 119.88000000000001 126.8 Z" fill="#8b98a6"/><circle cx="134.04000000000002" cy="85.5" r="9.44" fill="#e0a526"/><rect x="42" y="56" width="118" height="118" fill="none" stroke="#0f1620" stroke-width="1.4"/><line x1="160" y1="54" x2="160" y2="11" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="186" y1="27" x2="186" y2="11" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="166" y1="16" x2="180" y2="16" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="160,16 166,12.5 166,19.5" fill="#0f1620"/><polygon points="186,16 180,12.5 180,19.5" fill="#0f1620"/><text x="193" y="21" text-anchor="start" font-size="15" fill="#0f1620"><tspan font-style="italic">d</tspan></text><line x1="16" y1="203" x2="16" y2="221" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="186" y1="203" x2="186" y2="221" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="22" y1="216" x2="180" y2="216" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="16,216 22,212.5 22,219.5" fill="#0f1620"/><polygon points="186,216 180,212.5 180,219.5" fill="#0f1620"/><text x="101" y="235" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">s</tspan></text></svg>
+
+a) Teckna ett uttryck för ramens area, och skriv det i faktoriserad form så enkelt som möjligt.<br>b) Ramen ska ha lika stor area som bilden innanför ramen. Hur stor andel av tavlans yttre sida $s$ ska ramens bredd $d$ vara? Svara exakt och med ett närmevärde med tre decimaler.`,
+            answer: { value: 0.146, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.146, unit: '', tol: 0.001, etikett: '$d/s \\approx$' },
+            ],
+            solution: `**a)** Ramens area är hela tavlans area minus bildens area. Bilden är en kvadrat med sidan $s - 2d$, eftersom ramen tar bort $d$ på var sida. Alltså är ramens area
+
+$$ A = s^2 - (s - 2d)^2 $$
+
+Det är "kvadrat minus kvadrat", så vi faktoriserar med konjugatregeln i stället för att utveckla:
+
+$$ A = \\big(s + (s - 2d)\\big)\\big(s - (s - 2d)\\big) $$
+
+Vi förenklar parenteserna var för sig:
+
+$$ s + (s - 2d) = 2s - 2d = 2(s - d) \\qquad s - (s - 2d) = 2d $$
+
+Då blir
+
+$$ A = 2(s - d) \\cdot 2d = 4d(s - d) $$
+
+**Svar:** $A = 4d(s - d)$
+
+**b)** Ramen och bilden utgör tillsammans hela tavlan. Om de har lika stor area är bildens area alltså hälften av tavlans:
+
+$$ (s - 2d)^2 = \\frac{s^2}{2} $$
+
+Vi multiplicerar båda leden med 2:
+
+$$ 2(s - 2d)^2 = s^2 $$
+
+Både $s$ och $s - 2d$ är positiva längder, så vi kan dra roten ur båda leden utan att tappa någon lösning:
+
+$$ \\sqrt{2}\\,(s - 2d) = s $$
+
+Vi multiplicerar in $\\sqrt{2}$:
+
+$$ \\sqrt{2}\\,s - 2\\sqrt{2}\\,d = s $$
+
+Vi subtraherar $s$ och adderar $2\\sqrt{2}\\,d$ i båda leden:
+
+$$ \\sqrt{2}\\,s - s = 2\\sqrt{2}\\,d $$
+
+Vi bryter ut $s$ i vänsterledet:
+
+$$ s(\\sqrt{2} - 1) = 2\\sqrt{2}\\,d $$
+
+Vi dividerar båda leden med $2\\sqrt{2}\\,s$:
+
+$$ \\frac{d}{s} = \\frac{\\sqrt{2} - 1}{2\\sqrt{2}} $$
+
+Vi förlänger med $\\sqrt{2}$ för att få ett enklare uttryck:
+
+$$ \\frac{d}{s} = \\frac{(\\sqrt{2} - 1)\\sqrt{2}}{2\\sqrt{2} \\cdot \\sqrt{2}} = \\frac{2 - \\sqrt{2}}{4} \\approx 0{,}146 $$
+
+Kontroll med formeln från a): med $d = 0{,}1464s$ blir ramens area $4 \\cdot 0{,}1464s \\cdot 0{,}8536s \\approx 0{,}500s^2$, alltså hälften av tavlan. Rimligt är också att bildens sida blir $s - 2d \\approx 0{,}707s$, och $0{,}707^2 \\approx 0{,}5$.
+
+**Svar:** $\\dfrac{d}{s} = \\dfrac{2 - \\sqrt{2}}{4} \\approx 0{,}146$, alltså knappt 15 % av den yttre sidan.`,
+        },
+        {
+            level: 3,
+            question: `a) Förenkla $\\dfrac{x - 9}{\\sqrt{x} - 3}$ så långt som möjligt.<br>b) Beräkna utan räknare $\\dfrac{1\\,591}{\\sqrt{1\\,600} - 3}$.`,
+            answer: { value: 43, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 43, unit: '', etikett: 'värdet' },
+            ],
+            solution: `**a)** Täljaren ser inte ut som "kvadrat minus kvadrat", men det är den. För $x \\geq 0$ är $x = (\\sqrt{x})^2$, och $9 = 3^2$. Konjugatregeln baklänges ger
+
+$$ x - 9 = (\\sqrt{x})^2 - 3^2 = (\\sqrt{x} + 3)(\\sqrt{x} - 3) $$
+
+Nu har täljare och nämnare den gemensamma faktorn $\\sqrt{x} - 3$, och vi förkortar med den:
+
+$$ \\frac{x - 9}{\\sqrt{x} - 3} = \\frac{(\\sqrt{x} + 3)(\\sqrt{x} - 3)}{\\sqrt{x} - 3} = \\sqrt{x} + 3 $$
+
+Likheten gäller för $x \\geq 0$ och $x \\neq 9$, där det ursprungliga uttrycket är definierat.
+
+**Svar:** $\\sqrt{x} + 3$
+
+**b)** Täljaren är $1\\,591 = 1\\,600 - 9$. Uttrycket är alltså uttrycket i a) med $x = 1\\,600$:
+
+$$ \\frac{1\\,591}{\\sqrt{1\\,600} - 3} = \\frac{1\\,600 - 9}{\\sqrt{1\\,600} - 3} = \\sqrt{1\\,600} + 3 = 40 + 3 = 43 $$
+
+Kontroll: $43 \\cdot 37 = 1\\,591$, och nämnaren är $40 - 3 = 37$. Det stämmer.
+
+**Svar:** $43$`,
+        },
+        {
+            level: 3,
+            question: `Förkorta $\\dfrac{x^4 - 16}{x^3 + 2x^2 + 4x + 8}$ så långt som möjligt.`,
+            solution: `**Täljaren.** Vi ser $x^4$ som $(x^2)^2$ och $16$ som $4^2$. Konjugatregeln ger
+
+$$ x^4 - 16 = (x^2 + 4)(x^2 - 4) $$
+
+och den andra parentesen är också ett konjugat:
+
+$$ (x^2 + 4)(x^2 - 4) = (x^2 + 4)(x + 2)(x - 2) $$
+
+**Nämnaren.** Här finns ingen faktor som är gemensam för alla fyra termerna, och ingen av reglerna passar direkt. Men om vi delar upp termerna i två par går det att bryta ut något ur varje par:
+
+$$ x^3 + 2x^2 + 4x + 8 = x^2(x + 2) + 4(x + 2) $$
+
+Nu har båda termerna faktorn $(x + 2)$, och den bryter vi ut:
+
+$$ x^2(x + 2) + 4(x + 2) = (x + 2)(x^2 + 4) $$
+
+(Kontroll: $(x + 2)(x^2 + 4) = x^3 + 4x + 2x^2 + 8$. Det stämmer.)
+
+En ledtråd till uppdelningen fanns i täljaren: faktorerna $x^2 + 4$ och $x + 2$ ska gärna finnas även i nämnaren för att något ska gå att förkorta.
+
+**Förkortningen.** Faktorerna $(x^2 + 4)$ och $(x + 2)$ finns i både täljare och nämnare:
+
+$$ \\frac{(x^2 + 4)(x + 2)(x - 2)}{(x + 2)(x^2 + 4)} = x - 2 $$
+
+Likheten gäller för $x \\neq -2$, där det ursprungliga uttrycket inte är definierat.
+
+**Svar:** $x - 2$`,
         },
     ],
 
@@ -129911,7 +133993,7 @@ $$ x + 2 = 0 \\iff x = -2 $$
 
 $$ x - 9 = 0 \\iff x = 9 $$
 
-Observera teckenbytet — faktorn $(x + 2)$ blir 0 när $x = -2$, inte $+2$.
+Observera teckenbytet: faktorn $(x + 2)$ blir 0 när $x = -2$, inte $+2$.
 
 **Svar:** $x_1 = -2$ och $x_2 = 9$`,
         },
@@ -129931,7 +134013,7 @@ Observera teckenbytet — faktorn $(x + 2)$ blir 0 när $x = -2$, inte $+2$.
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Ekvationen $5x^2 = 30x$ har två lösningar. Ange den lösning som **inte** är 0.`,
             answer: { value: 6, unit: '' },
             solution: `Gör först om så att högra ledet blir 0:
@@ -129944,12 +134026,12 @@ $$ 5x(x - 6) = 0 $$
 
 Nollproduktmetoden ger $5x = 0$ (det vill säga $x = 0$) eller $x - 6 = 0$ (det vill säga $x = 6$).
 
-(Vanligt fel: att dividera båda led med $x$ — då tappas lösningen $x = 0$ bort.)
+(Vanligt fel: att dividera båda led med $x$. Då tappas lösningen $x = 0$ bort.)
 
 **Svar:** $x = 6$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Vilken ekvation har rötterna $x_1 = 4$ och $x_2 = -6$?`,
             choices: [
                 `$(x + 4)(x - 6) = 0$`,
@@ -129970,7 +134052,7 @@ Snabbkontroll: $x = 4$ gör första faktorn 0, $x = -6$ gör andra faktorn 0.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ange den **största** lösningen till ekvationen $x^3 = 16x$.`,
             answer: { value: 4, unit: '' },
             solution: `Nyckelinsikten: dividera INTE med $x$ (då försvinner en lösning). Gör om till nollprodukt:
@@ -129981,7 +134063,7 @@ Bryt ut $x$:
 
 $$ x(x^2 - 16) = 0 $$
 
-Parentesen är "kvadrat minus kvadrat" — faktorisera vidare med konjugatregeln:
+Parentesen är "kvadrat minus kvadrat". Faktorisera vidare med konjugatregeln:
 
 $$ x(x + 4)(x - 4) = 0 $$
 
@@ -129992,6 +134074,560 @@ $$ x_1 = 0, \\quad x_2 = -4, \\quad x_3 = 4 $$
 Den största är 4.
 
 **Svar:** $x = 4$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationerna.<br>a)&nbsp;$x^2 + 9x = 0$&emsp;&emsp;b)&nbsp;$(2x - 5)(x + 4) = 0$`,
+            answer: { value: -9, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [0, -9], unit: '', etikett: '$x =$' },
+                { del: 'b', values: [2.5, -4], unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Högra ledet är redan 0. Båda termerna i vänstra ledet innehåller $x$, så vi bryter ut $x$:
+
+$$ x(x + 9) = 0 $$
+
+En produkt är 0 bara om någon av faktorerna är 0:
+
+$$ x = 0 \\quad \\text{eller} \\quad x + 9 = 0 $$
+
+Den andra ekvationen ger $x = -9$.
+
+**Svar:** $x_1 = 0$ och $x_2 = -9$
+
+**b)** Vänstra ledet är redan faktoriserat och högra ledet är 0. Vi sätter varje faktor lika med 0:
+
+$$ 2x - 5 = 0 \\iff 2x = 5 \\iff x = \\dfrac{5}{2} = 2{,}5 $$
+
+$$ x + 4 = 0 \\iff x = -4 $$
+
+**Svar:** $x_1 = 2{,}5$ och $x_2 = -4$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $4x^2 - 10x = 0$.`,
+            answer: { value: 2.5, unit: '', tol: 0 },
+            delsvar: [
+                { values: [0, 2.5], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Högra ledet är redan 0. Vi faktoriserar vänstra ledet och bryter ut största möjliga faktor. Koefficienterna 4 och 10 har den största gemensamma delaren 2, och båda termerna innehåller $x$, så vi bryter ut $2x$:
+
+$$ 2x(2x - 5) = 0 $$
+
+Nollproduktmetoden ger
+
+$$ 2x = 0 \\iff x = 0 $$
+
+eller
+
+$$ 2x - 5 = 0 \\iff 2x = 5 \\iff x = \\dfrac{5}{2} = 2{,}5 $$
+
+**Svar:** $x_1 = 0$ och $x_2 = 2{,}5$`,
+        },
+        {
+            level: 1,
+            question: `Vilken ekvation har rötterna $x_1 = 0$ och $x_2 = 5$?`,
+            choices: [
+                `$x^2 + 5x = 0$`,
+                `$x^2 - 5 = 0$`,
+                `$x^2 = 5$`,
+                `$x^2 - 5x = 0$`,
+            ],
+            correct: 3,
+            solution: `Nollproduktmetoden baklänges: roten $x = 0$ ger faktorn $x$ och roten $x = 5$ ger faktorn $(x - 5)$. En ekvation med de rötterna är alltså
+
+$$ x(x - 5) = 0 $$
+
+Multiplicerar vi in $x$ i parentesen får vi
+
+$$ x^2 - 5x = 0 $$
+
+Kontroll: $x = 5$ ger $25 - 25 = 0$ och $x = 0$ ger $0 - 0 = 0$.
+
+De andra alternativen stämmer inte: $x^2 + 5x = x(x + 5)$ har rötterna 0 och $-5$, och i $x^2 - 5 = 0$ och $x^2 = 5$ är $x = 0$ ingen rot, eftersom insättning ger $-5 = 0$ respektive $0 = 5$.
+
+**Svar:** $x^2 - 5x = 0$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $x(x + 4)(x - 1) = 0$.`,
+            answer: { value: -4, unit: '', tol: 0 },
+            delsvar: [
+                { values: [0, -4, 1], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Vänstra ledet är en produkt av tre faktorer, och högra ledet är 0. Principen gäller för hur många faktorer som helst: produkten är 0 bara om minst en av faktorerna är 0.
+
+$$ x = 0 \\quad \\text{eller} \\quad x + 4 = 0 \\quad \\text{eller} \\quad x - 1 = 0 $$
+
+Det ger
+
+$$ x = 0, \\qquad x = -4, \\qquad x = 1 $$
+
+**Svar:** $x_1 = 0$, $x_2 = -4$ och $x_3 = 1$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationen $x(x - 3) = 2x$.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { values: [0, 5], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Ekvationen är inte på formen "produkt = 0", eftersom högra ledet är $2x$. Vi multiplicerar först in $x$ i parentesen:
+
+$$ x^2 - 3x = 2x $$
+
+Sedan ser vi till att högra ledet blir 0 genom att subtrahera $2x$ från båda led:
+
+$$ x^2 - 3x - 2x = 0 \\iff x^2 - 5x = 0 $$
+
+Nu bryter vi ut $x$:
+
+$$ x(x - 5) = 0 $$
+
+Nollproduktmetoden ger $x = 0$ eller $x - 5 = 0$, det vill säga $x = 5$.
+
+Kontroll med $x = 5$: vänstra ledet är $5 \\cdot 2 = 10$ och högra ledet är $2 \\cdot 5 = 10$. Det stämmer.
+
+(Dividerar man båda led med $x$ direkt får man $x - 3 = 2$ och bara lösningen $x = 5$. Roten $x = 0$ tappas då bort.)
+
+**Svar:** $x_1 = 0$ och $x_2 = 5$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $(x + 2)^2 = 4$ algebraiskt.`,
+            answer: { value: -4, unit: '', tol: 0 },
+            delsvar: [
+                { values: [0, -4], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Vi utvecklar vänstra ledet med första kvadreringsregeln:
+
+$$ x^2 + 4x + 4 = 4 $$
+
+Vi ser till att högra ledet blir 0 genom att subtrahera 4 från båda led:
+
+$$ x^2 + 4x = 0 $$
+
+Bryt ut $x$:
+
+$$ x(x + 4) = 0 $$
+
+Nollproduktmetoden ger $x = 0$ eller $x + 4 = 0$, det vill säga $x = -4$.
+
+Kontroll: $x = 0$ ger $(0 + 2)^2 = 4$ och $x = -4$ ger $(-4 + 2)^2 = (-2)^2 = 4$. Båda stämmer.
+
+**Svar:** $x_1 = 0$ och $x_2 = -4$`,
+        },
+        {
+            level: 2,
+            question: `En kvadrat har sidan $s$ cm, se figuren. Kvadratens area i kvadratcentimeter är lika med tre gånger dess omkrets i centimeter. Bestäm sidan $s$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 200 176" width="272" height="239" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadrat med sidan s."><rect x="40" y="12" width="140" height="140" fill="#e4ebf3" stroke="#0f1620" stroke-width="1.8"/><path d="M 40 140 L 52 140 L 52 152" fill="none" stroke="#0f1620" stroke-width="1"/><path d="M 168 12 L 168 24 L 180 24" fill="none" stroke="#0f1620" stroke-width="1"/><text x="110" y="170" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">s</tspan></text><text x="30" y="87" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">s</tspan></text></svg>
+
+Ange $s$ i cm.`,
+            answer: { value: 12, unit: 'cm', tol: 0 },
+            solution: `Kvadratens area är $s^2$ och omkretsen är $4s$. Villkoret "arean är lika med tre gånger omkretsen" ger ekvationen
+
+$$ s^2 = 3 \\cdot 4s \\iff s^2 = 12s $$
+
+Vi ser till att högra ledet blir 0 genom att subtrahera $12s$ från båda led:
+
+$$ s^2 - 12s = 0 $$
+
+Bryt ut $s$:
+
+$$ s(s - 12) = 0 $$
+
+Nollproduktmetoden ger $s = 0$ eller $s = 12$. En kvadrat med sidan 0 cm finns inte, så den roten förkastas.
+
+Kontroll: arean är $12^2 = 144\\ \\mathrm{cm^2}$ och omkretsen $4 \\cdot 12 = 48\\ \\mathrm{cm}$. Tre gånger omkretsen är $3 \\cdot 48 = 144$. Det stämmer.
+
+**Svar:** $s = 12\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $x^2 + bx + c = 0$ har rötterna $x_1 = -2$ och $x_2 = 5$. Bestäm konstanterna $b$ och $c$.`,
+            answer: { value: -3, unit: '', tol: 0 },
+            delsvar: [
+                { value: -3, unit: '', etikett: '$b =$' },
+                { value: -10, unit: '', etikett: '$c =$' },
+            ],
+            solution: `Vi använder nollproduktmetoden baklänges. Roten $x = -2$ ger faktorn $(x + 2)$ och roten $x = 5$ ger faktorn $(x - 5)$. En ekvation med just de rötterna, och med koefficienten 1 framför $x^2$, är
+
+$$ (x + 2)(x - 5) = 0 $$
+
+Vi multiplicerar ihop parenteserna för att få formen $x^2 + bx + c = 0$:
+
+$$ x^2 - 5x + 2x - 10 = 0 \\iff x^2 - 3x - 10 = 0 $$
+
+Jämför med $x^2 + bx + c = 0$: koefficienten framför $x$ är $-3$ och konstanttermen är $-10$.
+
+Kontroll med $x = 5$: $25 - 15 - 10 = 0$. Kontroll med $x = -2$: $4 + 6 - 10 = 0$.
+
+**Svar:** $b = -3$ och $c = -10$`,
+        },
+        {
+            level: 2,
+            question: `Elin löser ekvationen $3x^2 = 12x$ så här: hon dividerar båda led med $3x$ och får $x = 4$. Vilket påstående stämmer?`,
+            choices: [
+                `Hon har tappat lösningen $x = 0$`,
+                `Lösningen är fullständig`,
+                `Rätt lösning är bara $x = 0$`,
+                `Hon har tappat lösningen $x = -4$`,
+            ],
+            correct: 0,
+            solution: `Vi löser ekvationen med nollproduktmetoden. Subtrahera $12x$ från båda led så att högra ledet blir 0:
+
+$$ 3x^2 - 12x = 0 $$
+
+Bryt ut största möjliga faktor, $3x$:
+
+$$ 3x(x - 4) = 0 $$
+
+Nollproduktmetoden ger $3x = 0$, det vill säga $x = 0$, eller $x - 4 = 0$, det vill säga $x = 4$.
+
+Ekvationen har alltså två rötter. När Elin dividerar med $3x$ förutsätter hon att $3x \\neq 0$, och då försvinner just fallet $x = 0$. Hennes rot $x = 4$ är riktig, men lösningen är inte fullständig. Kontroll: $x = -4$ ger $3 \\cdot 16 = 48$ i vänstra ledet och $-48$ i högra, så $-4$ är ingen rot.
+
+**Svar:** Hon har tappat lösningen $x = 0$.`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $x(x + 6)^2 = 4x(x + 6)$ algebraiskt.`,
+            answer: { value: -2, unit: '', tol: 0 },
+            delsvar: [
+                { values: [0, -6, -2], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Det är frestande att dividera båda led med $x(x + 6)$, men då förutsätter man att $x \\neq 0$ och $x \\neq -6$, och två rötter kan försvinna. Vi samlar i stället allt i vänstra ledet:
+
+$$ x(x + 6)^2 - 4x(x + 6) = 0 $$
+
+Båda termerna innehåller faktorn $x(x + 6)$. Vi bryter ut den:
+
+$$ x(x + 6)\\big((x + 6) - 4\\big) = 0 \\iff x(x + 6)(x + 2) = 0 $$
+
+Produkten är 0 bara om någon faktor är 0:
+
+$$ x = 0 \\quad \\text{eller} \\quad x + 6 = 0 \\quad \\text{eller} \\quad x + 2 = 0 $$
+
+Det ger $x = 0$, $x = -6$ och $x = -2$.
+
+Kontroll med $x = -2$: vänstra ledet är $-2 \\cdot 4^2 = -32$ och högra ledet är $4 \\cdot (-2) \\cdot 4 = -32$. Med $x = 0$ och $x = -6$ blir båda leden 0.
+
+(Den som dividerar med $x(x + 6)$ får $x + 6 = 4$ och bara roten $x = -2$.)
+
+**Svar:** $x_1 = 0$, $x_2 = -6$ och $x_3 = -2$`,
+        },
+        {
+            level: 2,
+            question: `En boll kastas rakt upp från marken med utgångsfarten $v_0$ m/s. Om luftmotståndet försummas är bollens höjd $h$ meter över marken efter $t$ sekunder
+
+$$ h = v_0 t - 4{,}9t^2 $$
+
+a) Visa att bollen landar efter $\\dfrac{v_0}{4{,}9}$ sekunder.<br>b) Med vilken utgångsfart ska bollen kastas för att vara i luften i $3{,}0$ s? Ange farten i m/s.`,
+            answer: { value: 15, unit: 'm/s', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 15, unit: 'm/s', tol: 0.03, etikett: '$v_0 =$' },
+            ],
+            solution: `**a)** Bollen är på marken när $h = 0$:
+
+$$ v_0 t - 4{,}9t^2 = 0 $$
+
+Båda termerna innehåller $t$, så vi bryter ut $t$:
+
+$$ t(v_0 - 4{,}9t) = 0 $$
+
+Nollproduktmetoden ger $t = 0$ eller $v_0 - 4{,}9t = 0$. Roten $t = 0$ är kastögonblicket, när bollen lämnar marken. Den andra roten är landningen:
+
+$$ v_0 - 4{,}9t = 0 \\iff 4{,}9t = v_0 \\iff t = \\dfrac{v_0}{4{,}9} $$
+
+Eftersom bollen bara är på marken vid dessa två tidpunkter landar den efter $\\dfrac{v_0}{4{,}9}$ sekunder, vilket skulle visas.
+
+**b)** Flygtiden ska vara $3{,}0$ s. Med resultatet från a) gäller
+
+$$ \\dfrac{v_0}{4{,}9} = 3{,}0 $$
+
+Vi multiplicerar båda led med $4{,}9$:
+
+$$ v_0 = 4{,}9 \\cdot 3{,}0 = 14{,}7 $$
+
+Tiden är given med två värdesiffror, så vi avrundar till två värdesiffror: $v_0 \\approx 15\\ \\mathrm{m/s}$.
+
+Rimlighet: 15 m/s är ungefär 54 km/h, ett hårt men fullt möjligt kast rakt upp, och då bör bollen vara i luften några sekunder.
+
+**Svar:** Cirka 15 m/s`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Konstanten $a$ är skild från 0.<br>a) Lös ekvationen $(x - a)^2 = a^2$. Svara uttryckt i $a$.<br>b) För vilka värden på $a$ skiljer sig ekvationens två rötter åt med 3?`,
+            answer: { value: 1.5, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [1.5, -1.5], unit: '', etikett: '$a =$' },
+            ],
+            solution: `**a)** Vi utvecklar vänstra ledet med andra kvadreringsregeln:
+
+$$ x^2 - 2ax + a^2 = a^2 $$
+
+Vi subtraherar $a^2$ från båda led så att högra ledet blir 0:
+
+$$ x^2 - 2ax = 0 $$
+
+Båda termerna innehåller $x$, så vi bryter ut $x$:
+
+$$ x(x - 2a) = 0 $$
+
+Nollproduktmetoden ger $x = 0$ eller $x - 2a = 0$, det vill säga $x = 2a$. Eftersom $a \\neq 0$ är rötterna olika.
+
+Kontroll: $x = 2a$ ger $(2a - a)^2 = a^2$, och $x = 0$ ger $(-a)^2 = a^2$. Båda stämmer för alla $a$.
+
+**Svar:** $x_1 = 0$ och $x_2 = 2a$
+
+**b)** Rötterna är 0 och $2a$. Var roten $2a$ ligger beror på tecknet hos $a$, så vi måste ta med båda fallen. Är $a > 0$ ligger $2a$ till höger om 0 på tallinjen, och är $a < 0$ ligger den till vänster. Att rötterna skiljer sig åt med 3 betyder alltså
+
+$$ 2a = 3 \\quad \\text{eller} \\quad 2a = -3 $$
+
+$$ a = \\dfrac{3}{2} = 1{,}5 \\quad \\text{eller} \\quad a = -\\dfrac{3}{2} = -1{,}5 $$
+
+Kontroll: $a = 1{,}5$ ger rötterna 0 och 3, och $a = -1{,}5$ ger rötterna 0 och $-3$. I båda fallen skiljer sig rötterna åt med 3.
+
+**Svar:** $a = 1{,}5$ eller $a = -1{,}5$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $(2x - 1)^2 = (x + 4)^2$ algebraiskt.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { values: [5, -1], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Utvecklar vi båda leden får vi en ekvation med en konstantterm, som inte kan lösas genom att bara bryta ut $x$. Vi gör i stället så att högra ledet blir 0, och ser då att vänstra ledet är "kvadrat minus kvadrat":
+
+$$ (2x - 1)^2 - (x + 4)^2 = 0 $$
+
+Konjugatregeln baklänges, $A^2 - B^2 = (A - B)(A + B)$, med $A = 2x - 1$ och $B = x + 4$ ger
+
+$$ \\big((2x - 1) - (x + 4)\\big)\\big((2x - 1) + (x + 4)\\big) = 0 $$
+
+Vi förenklar i varje parentes. Minustecknet framför $(x + 4)$ byter tecken på båda termerna:
+
+$$ (2x - 1 - x - 4)(2x - 1 + x + 4) = 0 \\iff (x - 5)(3x + 3) = 0 $$
+
+Nollproduktmetoden ger
+
+$$ x - 5 = 0 \\iff x = 5 $$
+
+eller
+
+$$ 3x + 3 = 0 \\iff 3x = -3 \\iff x = -1 $$
+
+Kontroll: $x = 5$ ger $9^2 = 81$ och $9^2 = 81$. $x = -1$ ger $(-3)^2 = 9$ och $3^2 = 9$. Båda stämmer.
+
+**Svar:** $x_1 = 5$ och $x_2 = -1$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $x^3 + 4x^2 = 9x + 36$ algebraiskt.`,
+            answer: { value: -4, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-4, -3, 3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Ekvationen har en konstantterm, så det går inte att bryta ut $x$. Vi samlar ändå allt i vänstra ledet:
+
+$$ x^3 + 4x^2 - 9x - 36 = 0 $$
+
+Nyckeln är att dela upp vänstra ledet i två par och bryta ut ur varje par för sig. Ur de två första termerna bryter vi ut $x^2$ och ur de två sista bryter vi ut $-9$:
+
+$$ x^2(x + 4) - 9(x + 4) = 0 $$
+
+Nu har båda termerna den gemensamma faktorn $(x + 4)$, som vi bryter ut:
+
+$$ (x + 4)(x^2 - 9) = 0 $$
+
+Den andra faktorn är "kvadrat minus kvadrat", eftersom $9 = 3^2$, och konjugatregeln baklänges ger
+
+$$ (x + 4)(x + 3)(x - 3) = 0 $$
+
+Nollproduktmetoden ger $x = -4$, $x = -3$ eller $x = 3$.
+
+Kontroll med $x = 3$: vänstra ledet är $27 + 36 = 63$ och högra ledet $27 + 36 = 63$. Med $x = -3$: $-27 + 36 = 9$ och $-27 + 36 = 9$. Med $x = -4$: $-64 + 64 = 0$ och $-36 + 36 = 0$.
+
+**Svar:** $x_1 = -4$, $x_2 = -3$ och $x_3 = 3$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^2 - (a + 3)x + 3a = 0$ innehåller konstanten $a$.<br>a) Lös ekvationen algebraiskt. Svara uttryckt i $a$.<br>b) Undersök hur antalet lösningar beror på $a$. För vilket värde på $a$ har ekvationen bara en lösning?`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3, unit: '', etikett: '$a =$' },
+            ],
+            solution: `**a)** Ekvationen har en konstantterm, $3a$, så det går inte att bara bryta ut $x$. Vi multiplicerar först in $x$ i parentesen, så att vi ser alla termer:
+
+$$ x^2 - ax - 3x + 3a = 0 $$
+
+Nu delar vi upp vänstra ledet i två par. Ur de två första termerna bryter vi ut $x$, och ur de två sista bryter vi ut $-3$:
+
+$$ x(x - a) - 3(x - a) = 0 $$
+
+(Kontroll av det andra paret: $-3(x - a) = -3x + 3a$.) Båda termerna har nu den gemensamma faktorn $(x - a)$, som vi bryter ut:
+
+$$ (x - a)(x - 3) = 0 $$
+
+Nollproduktmetoden ger
+
+$$ x - a = 0 \\iff x = a $$
+
+eller
+
+$$ x - 3 = 0 \\iff x = 3 $$
+
+Kontroll: $(x - a)(x - 3) = x^2 - 3x - ax + 3a = x^2 - (a + 3)x + 3a$, alltså samma vänsterled som i ekvationen.
+
+**Svar:** $x_1 = 3$ och $x_2 = a$
+
+**b)** Ekvationen har lösningarna $3$ och $a$. Vi delar upp i två fall.
+
+- Om $a \\neq 3$ är lösningarna två olika tal, och ekvationen har två lösningar.
+- Om $a = 3$ sammanfaller de. Ekvationen blir då $(x - 3)(x - 3) = 0$, det vill säga $(x - 3)^2 = 0$, som bara har lösningen $x = 3$.
+
+Andra fall finns inte, eftersom varje lösning måste göra någon av faktorerna $(x - a)$ eller $(x - 3)$ lika med 0.
+
+**Svar:** $a = 3$. För alla andra värden på $a$ har ekvationen två lösningar.`,
+        },
+        {
+            level: 3,
+            question: `En kvadrat har sidan $s$ cm. Kvadratens bredd ökas med $2x$ cm och dess höjd minskas med $x$ cm, där $x > 0$. Då blir den en rektangel med samma area som kvadraten, se figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 10 330 132" width="448" height="179" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Till vänster en kvadrat med sidan s. Till höger en rektangel med bredden s plus 2x och höjden s minus x."><rect x="20" y="20" width="100" height="100" fill="#e4ebf3" stroke="#0f1620" stroke-width="1.8"/><text x="70" y="137" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">s</tspan></text><text x="13" y="75" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">s</tspan></text><rect x="176" y="36" width="150" height="67" fill="#f1e6d2" stroke="#0f1620" stroke-width="1.8"/><text x="251" y="120" text-anchor="middle" font-size="14" fill="#0f1620"><tspan font-style="italic">s</tspan> + 2<tspan font-style="italic">x</tspan></text><text x="169" y="74" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">s</tspan> − <tspan font-style="italic">x</tspan></text></svg>
+
+a) Bestäm $x$ uttryckt i $s$.<br>b) Hur många procent större är rektangelns omkrets än kvadratens?`,
+            answer: { value: 25, unit: '%', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 25, unit: '%', etikett: 'Omkretsen är större med' },
+            ],
+            solution: `**a)** Rektangeln har bredden $s + 2x$ och höjden $s - x$. Att arean är densamma som kvadratens, $s^2$, ger ekvationen
+
+$$ (s + 2x)(s - x) = s^2 $$
+
+Vi multiplicerar ihop parenteserna:
+
+$$ s^2 - sx + 2sx - 2x^2 = s^2 \\iff s^2 + sx - 2x^2 = s^2 $$
+
+Vi subtraherar $s^2$ från båda led så att högra ledet blir 0:
+
+$$ sx - 2x^2 = 0 $$
+
+Båda termerna innehåller $x$, så vi bryter ut $x$:
+
+$$ x(s - 2x) = 0 $$
+
+Nollproduktmetoden ger $x = 0$ eller
+
+$$ s - 2x = 0 \\iff 2x = s \\iff x = \\dfrac{s}{2} $$
+
+Roten $x = 0$ förkastas, eftersom $x > 0$ (då vore rektangeln samma kvadrat). Höjden blir $s - \\dfrac{s}{2} = \\dfrac{s}{2}$, som är positiv, så rektangeln finns för alla $s > 0$.
+
+Kontroll: $\\left(s + 2 \\cdot \\dfrac{s}{2}\\right)\\left(s - \\dfrac{s}{2}\\right) = 2s \\cdot \\dfrac{s}{2} = s^2$.
+
+**Svar:** $x = \\dfrac{s}{2}$
+
+**b)** Med $x = \\dfrac{s}{2}$ har rektangeln bredden $s + 2 \\cdot \\dfrac{s}{2} = 2s$ och höjden $\\dfrac{s}{2}$. Omkretsen är två bredder och två höjder:
+
+$$ 2 \\cdot 2s + 2 \\cdot \\dfrac{s}{2} = 4s + s = 5s $$
+
+Kvadratens omkrets är $4s$. Förändringsfaktorn är
+
+$$ \\dfrac{5s}{4s} = \\dfrac{5}{4} = 1{,}25 $$
+
+så rektangelns omkrets är 25 % större. Resultatet beror inte på $s$: det gäller för alla kvadrater.
+
+**Svar:** 25 % större`,
+        },
+        {
+            level: 3,
+            question: `Konstanterna $a$, $b$ och $c$ är reella tal. Undersök hur många lösningar ekvationen $(x - a)(x - b) = (x - a)(x - c)$ har. Vilket påstående stämmer?`,
+            choices: [
+                `Två lösningar: $x = a$ och $x = b$`,
+                `En lösning, $x = a$, för alla $a$, $b$ och $c$`,
+                `En lösning, $x = a$, om $b \\neq c$, men alla $x$ är lösningar om $b = c$`,
+                `Ingen lösning om $b \\neq c$, men alla $x$ är lösningar om $b = c$`,
+            ],
+            correct: 2,
+            solution: `Vi dividerar inte med $(x - a)$, eftersom den faktorn kan vara 0. I stället samlar vi allt i vänstra ledet:
+
+$$ (x - a)(x - b) - (x - a)(x - c) = 0 $$
+
+Båda termerna har den gemensamma faktorn $(x - a)$, som vi bryter ut:
+
+$$ (x - a)\\big((x - b) - (x - c)\\big) = 0 $$
+
+Vi förenklar i den andra parentesen. Minustecknet framför $(x - c)$ byter tecken på båda termerna, och $x$-termerna tar ut varandra:
+
+$$ x - b - x + c = c - b $$
+
+Ekvationen är alltså
+
+$$ (x - a)(c - b) = 0 $$
+
+Faktorn $c - b$ innehåller inget $x$. Vi delar upp i två fall.
+
+- **Om $b \\neq c$** är $c - b$ ett tal skilt från 0. Då måste $x - a = 0$, och ekvationen har den enda lösningen $x = a$.
+- **Om $b = c$** är $c - b = 0$. Då är vänstra ledet 0 vad $x$ än är, och alla $x$ är lösningar. (Det syns också direkt: med $b = c$ är leden identiska.)
+
+De andra påståendena bygger på vanliga misstag. Två lösningar, $a$ och $b$, får man om man bara löser vänstra ledet lika med 0 och glömmer högra ledet. "Ingen lösning om $b \\neq c$" får man om man dividerar bort $(x - a)$: då blir det $x - b = x - c$, och lösningen $x = a$ försvinner. Påståendet om en lösning för alla konstanter glömmer fallet $b = c$.
+
+**Svar:** En lösning, $x = a$, om $b \\neq c$, men alla $x$ är lösningar om $b = c$.`,
+        },
+        {
+            level: 3,
+            question: `En vattenstråle sprutar ut ur ett munstycke i marknivå och landar på marken 4,0 m från munstycket. På avståndet 1,0 m från munstycket är strålen 1,2 m över marken, se figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 30 340 170" width="461" height="231" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En vattenstråle i form av en båge från ett munstycke vid marken till en punkt 4,0 m bort. På avståndet 1,0 m är strålen 1,2 m hög. På avståndet 3,5 m är höjden okänd."><line x1="14" y1="140" x2="326" y2="140" stroke="#6b5a3e" stroke-width="2"/><rect x="33" y="134" width="14" height="9" rx="1.5" fill="#5b6470"/><path d="M 40 140 Q 160 -52 280 140" fill="none" stroke="#2f6fb0" stroke-width="2.6"/><line x1="100" y1="140" x2="100" y2="68" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><text x="106" y="112" font-size="13" fill="#0f1620">1,2 m</text><line x1="250" y1="140" x2="250" y2="98" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><text x="256" y="130" font-size="14" fill="#0f1620">?</text><g stroke="#0f1620" stroke-width="0.8" stroke-dasharray="2 2"><line x1="40" y1="146" x2="40" y2="192"/><line x1="100" y1="141" x2="100" y2="156"/><line x1="250" y1="141" x2="250" y2="174"/><line x1="280" y1="141" x2="280" y2="192"/></g><g stroke="#0f1620" stroke-width="1"><line x1="46" y1="156" x2="94" y2="156"/><line x1="46" y1="174" x2="244" y2="174"/><line x1="46" y1="192" x2="274" y2="192"/></g><g fill="#0f1620"><polygon points="40,156 46,153 46,159"/><polygon points="100,156 94,153 94,159"/><polygon points="40,174 46,171 46,177"/><polygon points="250,174 244,171 244,177"/><polygon points="40,192 46,189 46,195"/><polygon points="280,192 274,189 274,195"/></g><g font-size="12" fill="#0f1620" text-anchor="middle"><text x="70" y="152">1,0 m</text><text x="145" y="170">3,5 m</text><text x="160" y="188">4,0 m</text></g></svg>
+
+Strålens höjd $y$ meter över marken kan beskrivas med ett uttryck på formen $y = ax^2 + bx + c$, där $x$ meter är avståndet i sidled från munstycket. Hur högt över marken är strålen 3,5 m från munstycket?`,
+            answer: { value: 0.7, unit: 'm', tol: 0.02 },
+            solution: `Vi bestämmer först konstanterna $a$, $b$ och $c$ ur de tre upplysningarna och sätter sedan in $x = 3{,}5$.
+
+**Munstycket.** Vid munstycket är $x = 0$ och $y = 0$. Insättning i $y = ax^2 + bx + c$ ger $0 = 0 + 0 + c$, så $c = 0$ och
+
+$$ y = ax^2 + bx $$
+
+**Landningspunkten.** Strålen är på marken där $y = 0$, och vi bryter ut $x$:
+
+$$ ax^2 + bx = 0 \\iff x(ax + b) = 0 $$
+
+Nollproduktmetoden ger $x = 0$ (munstycket) eller $ax + b = 0$. Den andra roten ska vara landningspunkten $x = 4{,}0$:
+
+$$ a \\cdot 4{,}0 + b = 0 \\iff b = -4a $$
+
+Strålen kan alltså skrivas
+
+$$ y = ax^2 - 4ax = ax(x - 4) $$
+
+Det är nollproduktmetoden baklänges: uttrycket blir 0 just när $x = 0$ och när $x = 4$.
+
+**Punkten 1,0 m från munstycket.** Där är $y = 1{,}2$:
+
+$$ 1{,}2 = a \\cdot 1{,}0 \\cdot (1{,}0 - 4) \\iff 1{,}2 = -3a $$
+
+Vi dividerar båda led med $-3$:
+
+$$ a = \\dfrac{1{,}2}{-3} = -0{,}4 $$
+
+Modellen är $y = -0{,}4x(x - 4)$, det vill säga $y = -0{,}4x^2 + 1{,}6x$. Att $a$ är negativt stämmer med att strålen går upp och sedan ned.
+
+**Höjden 3,5 m från munstycket.** Insättning av $x = 3{,}5$:
+
+$$ y = -0{,}4 \\cdot 3{,}5 \\cdot (3{,}5 - 4) = -0{,}4 \\cdot 3{,}5 \\cdot (-0{,}5) = 0{,}7 $$
+
+Måtten är givna med två värdesiffror, så vi svarar med två: $0{,}70$ m.
+
+Rimlighet: 3,5 m från munstycket är strålen bara en halv meter från landningspunkten, så den bör vara betydligt lägre än de 1,2 m den har en meter från munstycket.
+
+**Svar:** Cirka 0,70 m över marken`,
         },
     ],
 
@@ -130023,7 +134659,7 @@ $$ x_1 = -1 - 3 = -4 \\qquad x_2 = -1 + 3 = 2 $$
                 `$p = 3$ och $q = 8$`,
             ],
             correct: 2,
-            solution: `Jämför med mallen $x^2 + px + q = 0$: koefficienten framför $x$-termen är $p$ och konstanttermen är $q$ — **med tecken**:
+            solution: `Jämför med mallen $x^2 + px + q = 0$: koefficienten framför $x$-termen är $p$ och konstanttermen är $q$, **med tecken**:
 
 $$ p = -6 \\qquad q = 8 $$
 
@@ -130048,7 +134684,7 @@ $$ x_1 = -3 \\qquad x_2 = 5 $$
             level: 2,
             question: `Ekvationen $3x^2 - 15x + 18 = 0$ har två lösningar. Ange den **minsta**.`,
             answer: { value: 2, unit: '' },
-            solution: `*pq*-formeln kräver att koefficienten framför $x^2$-termen är 1 — dividera först båda led med 3:
+            solution: `*pq*-formeln kräver att koefficienten framför $x^2$-termen är 1. Dividera därför först båda led med 3:
 
 $$ x^2 - 5x + 6 = 0 $$
 
@@ -130078,10 +134714,10 @@ $$ x_1 = -3 \\qquad x_2 = 8 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ekvationen $x^2 + px + 12 = 0$ har lösningen $x = 2$. Bestäm ekvationens **andra** lösning.`,
             answer: { value: 6, unit: '' },
-            solution: `Nyckelinsikten: en känd rot kan sättas in i ekvationen — då blir $p$ den obekanta.
+            solution: `Nyckelinsikten: en känd rot kan sättas in i ekvationen. Då blir $p$ den obekanta.
 
 Insättning av $x = 2$:
 
@@ -130098,6 +134734,629 @@ $$ x_1 = 2 \\qquad x_2 = 6 $$
 Den andra lösningen är 6.
 
 **Svar:** $x = 6$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Ett tal $x$ upphöjs till 2, och sedan subtraheras fyra gånger talet. Resultatet blir 21. Teckna en ekvation och lös den med *pq*-formeln. Vilka tal kan $x$ vara?`,
+            answer: { value: 7, unit: '', tol: 0 },
+            delsvar: [
+                { values: [7, -3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Talet i kvadrat är $x^2$, och fyra gånger talet är $4x$. Ekvationen blir
+
+$$ x^2 - 4x = 21 $$
+
+*pq*-formeln kräver att ena ledet är 0. Vi subtraherar därför 21 från båda led:
+
+$$ x^2 - 4x - 21 = 0 $$
+
+Nu står ekvationen på formen $x^2 + px + q = 0$, med $p = -4$ och $q = -21$.
+
+Insättning i *pq*-formeln, $x = -\\dfrac{p}{2} \\pm \\sqrt{\\left(\\dfrac{p}{2}\\right)^2 - q}$, ger
+
+$$ x = -\\frac{-4}{2} \\pm \\sqrt{\\left(\\frac{-4}{2}\\right)^2 - (-21)} $$
+
+$$ x = 2 \\pm \\sqrt{4 + 21} = 2 \\pm \\sqrt{25} = 2 \\pm 5 $$
+
+Detta ger lösningarna
+
+$$ x_1 = 2 - 5 = -3 $$
+
+$$ x_2 = 2 + 5 = 7 $$
+
+Kontroll med $x = 7$: $7^2 - 4 \\cdot 7 = 49 - 28 = 21$. Med $x = -3$: $(-3)^2 - 4 \\cdot (-3) = 9 + 12 = 21$. Båda stämmer.
+
+**Svar:** Talet är $-3$ eller $7$.`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $x^2 + 7x + 10 = 0$ med *pq*-formeln.`,
+            answer: { value: -2, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-2, -5], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Här är $p = 7$ och $q = 10$. Halva koefficienten framför $x$-termen är $3{,}5$, och med ombytt tecken blir den $-3{,}5$.
+
+*pq*-formeln ger
+
+$$ x = -3{,}5 \\pm \\sqrt{3{,}5^2 - 10} = -3{,}5 \\pm \\sqrt{12{,}25 - 10} $$
+
+$$ x = -3{,}5 \\pm \\sqrt{2{,}25} = -3{,}5 \\pm 1{,}5 $$
+
+Detta ger lösningarna
+
+$$ x_1 = -3{,}5 - 1{,}5 = -5 $$
+
+$$ x_2 = -3{,}5 + 1{,}5 = -2 $$
+
+Båda lösningarna är negativa. Det är rimligt: med bara plustecken i ekvationen kan ett positivt $x$ aldrig ge summan 0.
+
+**Svar:** $x_1 = -5$ och $x_2 = -2$`,
+        },
+        {
+            level: 1,
+            question: `Vilket uttryck ger lösningarna till ekvationen $x^2 - 8x - 9 = 0$?`,
+            choices: [
+                `$x = 4 \\pm \\sqrt{16 + 9}$`,
+                `$x = -4 \\pm \\sqrt{16 + 9}$`,
+                `$x = 4 \\pm \\sqrt{16 - 9}$`,
+                `$x = -4 \\pm \\sqrt{16 - 9}$`,
+            ],
+            correct: 0,
+            solution: `Vi jämför med $x^2 + px + q = 0$ och tar $p$ och $q$ med tecken: $p = -8$ och $q = -9$.
+
+- Halva koefficienten framför $x$-termen med ombytt tecken: $-\\dfrac{-8}{2} = 4$.
+- Under rottecknet: $4^2 = 16$ minus $q$, alltså $16 - (-9) = 16 + 9$.
+
+$$ x = 4 \\pm \\sqrt{16 + 9} = 4 \\pm \\sqrt{25} = 4 \\pm 5 $$
+
+Det ger lösningarna $x_1 = -1$ och $x_2 = 9$.
+
+De andra alternativen har fel tecken på $-\\dfrac{p}{2}$, fel tecken på $q$ under rottecknet, eller båda.
+
+**Svar:** $x = 4 \\pm \\sqrt{16 + 9}$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $x^2 - 6x + 4 = 0$. Svara exakt och ange sedan lösningarna med två decimaler.`,
+            answer: { value: 5.24, unit: '', tol: 0.002 },
+            delsvar: [
+                { values: [5.24, 0.76], unit: '', etikett: '$x \\approx$', tol: 0.002 },
+            ],
+            solution: `Här är $p = -6$ och $q = 4$. *pq*-formeln ger
+
+$$ x = 3 \\pm \\sqrt{3^2 - 4} = 3 \\pm \\sqrt{9 - 4} = 3 \\pm \\sqrt{5} $$
+
+Talet 5 är ingen kvadrat, så roten går inte att förenkla. De exakta lösningarna är
+
+$$ x_1 = 3 - \\sqrt{5} \\qquad x_2 = 3 + \\sqrt{5} $$
+
+Med räknare är $\\sqrt{5} = 2{,}2360\\ldots$, vilket ger
+
+$$ x_1 = 3 - 2{,}2360\\ldots \\approx 0{,}76 \\qquad x_2 = 3 + 2{,}2360\\ldots \\approx 5{,}24 $$
+
+**Svar:** $x = 3 \\pm \\sqrt{5}$, det vill säga $x_1 \\approx 0{,}76$ och $x_2 \\approx 5{,}24$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationen $(x + 2)(x - 4) = 3x - 2$.`,
+            answer: { value: 6, unit: '', tol: 0 },
+            delsvar: [
+                { values: [6, -1], unit: '', etikett: '$x =$' },
+            ],
+            solution: `*pq*-formeln kräver att ekvationen står på formen $x^2 + px + q = 0$. Vi multiplicerar därför först ihop parenteserna i vänsterledet:
+
+$$ (x + 2)(x - 4) = x^2 - 4x + 2x - 8 = x^2 - 2x - 8 $$
+
+Ekvationen blir
+
+$$ x^2 - 2x - 8 = 3x - 2 $$
+
+Vi subtraherar $3x$ från båda led:
+
+$$ x^2 - 5x - 8 = -2 $$
+
+och adderar 2 till båda led:
+
+$$ x^2 - 5x - 6 = 0 $$
+
+Nu är $p = -5$ och $q = -6$. *pq*-formeln ger
+
+$$ x = 2{,}5 \\pm \\sqrt{2{,}5^2 + 6} = 2{,}5 \\pm \\sqrt{6{,}25 + 6} $$
+
+$$ x = 2{,}5 \\pm \\sqrt{12{,}25} = 2{,}5 \\pm 3{,}5 $$
+
+$$ x_1 = 2{,}5 - 3{,}5 = -1 \\qquad x_2 = 2{,}5 + 3{,}5 = 6 $$
+
+Kontroll med $x = 6$ i den ursprungliga ekvationen: vänsterledet är $8 \\cdot 2 = 16$ och högerledet $3 \\cdot 6 - 2 = 16$. Det stämmer.
+
+**Svar:** $x_1 = -1$ och $x_2 = 6$`,
+        },
+        {
+            level: 2,
+            question: `Produkten av två på varandra följande positiva heltal är 156. Vilka är talen?`,
+            answer: { value: 12, unit: '', tol: 0 },
+            delsvar: [
+                { values: [12, 13], unit: '', etikett: 'talen' },
+            ],
+            solution: `Kalla det mindre talet $x$. Nästa heltal är då $x + 1$, och produkten ska vara 156:
+
+$$ x(x + 1) = 156 $$
+
+$$ x^2 + x = 156 $$
+
+Vi subtraherar 156 från båda led så att högerledet blir 0:
+
+$$ x^2 + x - 156 = 0 $$
+
+Här är $p = 1$ och $q = -156$. *pq*-formeln ger
+
+$$ x = -0{,}5 \\pm \\sqrt{0{,}5^2 + 156} = -0{,}5 \\pm \\sqrt{0{,}25 + 156} $$
+
+$$ x = -0{,}5 \\pm \\sqrt{156{,}25} = -0{,}5 \\pm 12{,}5 $$
+
+$$ x_1 = -0{,}5 - 12{,}5 = -13 \\qquad x_2 = -0{,}5 + 12{,}5 = 12 $$
+
+Talen ska vara positiva, så $x = -13$ förkastas. Det mindre talet är 12 och det större 13.
+
+Kontroll: $12 \\cdot 13 = 156$. Det stämmer.
+
+**Svar:** Talen är 12 och 13.`,
+        },
+        {
+            level: 2,
+            question: `En tavla är $30\\ \\mathrm{cm}$ bred och $20\\ \\mathrm{cm}$ hög. Runt tavlan sitter en ram som är lika bred, $x\\ \\mathrm{cm}$, på alla fyra sidor, se figuren. Tavlan och ramen tar tillsammans upp arean $1\\,064\\ \\mathrm{cm^2}$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 290 216" width="368" height="274" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär tavla med en ram som är lika bred på alla sidor. Ramens bredd är markerad med x upptill och till vänster."><rect x="20" y="40" width="228" height="168" fill="#d4a96a" stroke="#0f1620" stroke-width="1.6"/><path d="M 30 50 L 30 198 M 36 56 L 36 192 M 238 50 L 238 198 M 232 56 L 232 192 M 30 48 L 238 48 M 36 56 L 232 56 M 30 200 L 238 200 M 36 193 L 232 193" stroke="#a8783f" stroke-width="0.8" fill="none" opacity="0.55"/><line x1="20" y1="40" x2="44" y2="64" stroke="#0f1620" stroke-width="1.1"/><line x1="248" y1="40" x2="224" y2="64" stroke="#0f1620" stroke-width="1.1"/><line x1="20" y1="208" x2="44" y2="184" stroke="#0f1620" stroke-width="1.1"/><line x1="248" y1="208" x2="224" y2="184" stroke="#0f1620" stroke-width="1.1"/><rect x="44" y="64" width="180" height="120" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.6"/><path d="M 44 184 L 92 132 L 120 156 L 160 112 L 224 172 L 224 184 Z" fill="#c9dcc0" stroke="none"/><circle cx="182" cy="96" r="11" fill="#efcf7a"/><text x="134" y="82" text-anchor="middle" font-size="14" fill="#0f1620">30 cm</text><text x="50" y="128" text-anchor="start" font-size="14" fill="#0f1620">20 cm</text><line x1="20" y1="22" x2="20" y2="37" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="44" y1="22" x2="44" y2="61" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="26" y1="27" x2="38" y2="27" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="20,27 26,23.5 26,30.5" fill="#0f1620"/><polygon points="44,27 38,23.5 38,30.5" fill="#0f1620"/><text x="32" y="17" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">x</tspan></text><line x1="251" y1="40" x2="270" y2="40" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="227" y1="64" x2="270" y2="64" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="264" y1="46" x2="264" y2="58" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="264,40 260.5,46 267.5,46" fill="#0f1620"/><polygon points="264,64 260.5,58 267.5,58" fill="#0f1620"/><text x="273" y="57" text-anchor="start" font-size="15" fill="#0f1620"><tspan font-style="italic">x</tspan></text></svg>
+
+Hur bred är ramen? Svara i cm.`,
+            answer: { value: 4, unit: 'cm', tol: 0 },
+            solution: `Ramen gör tavlan $2x$ bredare och $2x$ högre, eftersom den sitter på båda sidor. Hela rektangeln är alltså $(30 + 2x)\\ \\mathrm{cm}$ bred och $(20 + 2x)\\ \\mathrm{cm}$ hög, och dess area ska vara $1\\,064\\ \\mathrm{cm^2}$:
+
+$$ (30 + 2x)(20 + 2x) = 1\\,064 $$
+
+Vi multiplicerar ihop parenteserna:
+
+$$ 600 + 60x + 40x + 4x^2 = 1\\,064 $$
+
+$$ 4x^2 + 100x + 600 = 1\\,064 $$
+
+Vi subtraherar $1\\,064$ från båda led:
+
+$$ 4x^2 + 100x - 464 = 0 $$
+
+och dividerar båda led med 4, så att koefficienten framför $x^2$ blir 1:
+
+$$ x^2 + 25x - 116 = 0 $$
+
+*pq*-formeln med $p = 25$ och $q = -116$ ger
+
+$$ x = -12{,}5 \\pm \\sqrt{12{,}5^2 + 116} = -12{,}5 \\pm \\sqrt{156{,}25 + 116} $$
+
+$$ x = -12{,}5 \\pm \\sqrt{272{,}25} = -12{,}5 \\pm 16{,}5 $$
+
+$$ x_1 = -12{,}5 - 16{,}5 = -29 \\qquad x_2 = -12{,}5 + 16{,}5 = 4 $$
+
+En bredd kan inte vara negativ, så $x = -29$ förkastas.
+
+Kontroll: med $x = 4$ blir hela rektangeln $38\\ \\mathrm{cm}$ bred och $28\\ \\mathrm{cm}$ hög, och $38 \\cdot 28 = 1\\,064$. Det stämmer.
+
+**Svar:** Ramen är $4\\ \\mathrm{cm}$ bred.`,
+        },
+        {
+            level: 2,
+            question: `Parabeln $y = x^2 + 3x$ och linjen $y = 5x + 15$ skär varandra i två punkter. Bestäm skärningspunkternas koordinater.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { values: [5, -3], unit: '', etikett: '$x$-koordinater' },
+                { values: [40, 0], unit: '', etikett: '$y$-koordinater' },
+            ],
+            solution: `I en skärningspunkt har parabeln och linjen samma $y$-värde. Vi sätter därför uttrycken lika:
+
+$$ x^2 + 3x = 5x + 15 $$
+
+Vi subtraherar $5x$ och $15$ från båda led så att högerledet blir 0:
+
+$$ x^2 - 2x - 15 = 0 $$
+
+*pq*-formeln med $p = -2$ och $q = -15$ ger
+
+$$ x = 1 \\pm \\sqrt{1^2 + 15} = 1 \\pm \\sqrt{16} = 1 \\pm 4 $$
+
+$$ x_1 = 1 - 4 = -3 \\qquad x_2 = 1 + 4 = 5 $$
+
+Nu behövs $y$-koordinaterna. Vi sätter in $x$-värdena i linjens ekvation, som är enklast:
+
+$$ x = -3: \\quad y = 5 \\cdot (-3) + 15 = 0 $$
+
+$$ x = 5: \\quad y = 5 \\cdot 5 + 15 = 40 $$
+
+Kontroll i parabelns ekvation: $(-3)^2 + 3 \\cdot (-3) = 9 - 9 = 0$ och $5^2 + 3 \\cdot 5 = 25 + 15 = 40$. Båda punkterna ligger alltså på båda graferna.
+
+**Svar:** Skärningspunkterna är $(-3,\\ 0)$ och $(5,\\ 40)$.`,
+        },
+        {
+            level: 2,
+            question: `En boll kastas rakt upp. Bollens höjd över marken, $h$ meter, efter $t$ sekunder beskrivs av modellen
+
+$$ h(t) = 2 + 15t - 5t^2 $$
+
+a) Vid vilka tidpunkter är bollen $12\\ \\mathrm{m}$ över marken?<br>b) Efter hur lång tid slår bollen i marken? Svara med en decimal.`,
+            answer: { value: 3.1, unit: 's', tol: 0.02 },
+            delsvar: [
+                { del: 'a', values: [1, 2], unit: 's', etikett: '$t =$' },
+                { del: 'b', value: 3.1, unit: 's', etikett: '$t \\approx$', tol: 0.02 },
+            ],
+            solution: `**a)** Vi söker de $t$ där $h(t) = 12$:
+
+$$ 2 + 15t - 5t^2 = 12 $$
+
+Vi subtraherar 12 från båda led:
+
+$$ -5t^2 + 15t - 10 = 0 $$
+
+och dividerar båda led med $-5$, så att koefficienten framför $t^2$ blir 1:
+
+$$ t^2 - 3t + 2 = 0 $$
+
+*pq*-formeln med $p = -3$ och $q = 2$ ger
+
+$$ t = 1{,}5 \\pm \\sqrt{1{,}5^2 - 2} = 1{,}5 \\pm \\sqrt{2{,}25 - 2} $$
+
+$$ t = 1{,}5 \\pm \\sqrt{0{,}25} = 1{,}5 \\pm 0{,}5 $$
+
+$$ t_1 = 1{,}5 - 0{,}5 = 1 \\qquad t_2 = 1{,}5 + 0{,}5 = 2 $$
+
+Båda lösningarna gäller: bollen passerar $12\\ \\mathrm{m}$ en gång på väg upp och en gång på väg ned.
+
+**Svar:** Efter $1\\ \\mathrm{s}$ och efter $2\\ \\mathrm{s}$
+
+**b)** Bollen slår i marken när $h(t) = 0$:
+
+$$ 2 + 15t - 5t^2 = 0 $$
+
+Vi dividerar båda led med $-5$:
+
+$$ t^2 - 3t - 0{,}4 = 0 $$
+
+*pq*-formeln med $p = -3$ och $q = -0{,}4$ ger
+
+$$ t = 1{,}5 \\pm \\sqrt{1{,}5^2 + 0{,}4} = 1{,}5 \\pm \\sqrt{2{,}25 + 0{,}4} = 1{,}5 \\pm \\sqrt{2{,}65} $$
+
+$$ t_1 = 1{,}5 - \\sqrt{2{,}65} \\approx -0{,}128 \\qquad t_2 = 1{,}5 + \\sqrt{2{,}65} \\approx 3{,}128 $$
+
+Bollen kastas vid $t = 0$, så den negativa tiden förkastas.
+
+Rimlighet: enligt a) är bollen på samma höjd vid $1\\ \\mathrm{s}$ och $2\\ \\mathrm{s}$, så den vänder mitt emellan, vid $1{,}5\\ \\mathrm{s}$. Utan startens $2\\ \\mathrm{m}$ hade den landat vid $3\\ \\mathrm{s}$. Nu kastas den från $2\\ \\mathrm{m}$ höjd och faller en bit längre, så en landningstid strax över $3\\ \\mathrm{s}$ är rimlig.
+
+**Svar:** Efter cirka $3{,}1\\ \\mathrm{s}$`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Konstanten $a$ är ett positivt tal. Vilka är lösningarna till ekvationen $x^2 - 2ax - 3a^2 = 0$?`,
+            choices: [
+                `$x = -3a$ och $x = a$`,
+                `$x = 2a$ och $x = -2a$`,
+                `Ekvationen saknar reella lösningar`,
+                `$x = 3a$ och $x = -a$`,
+            ],
+            correct: 3,
+            solution: `Ekvationen står på formen $x^2 + px + q = 0$ med $p = -2a$ och $q = -3a^2$. Konstanten $a$ behandlas precis som ett tal.
+
+*pq*-formeln ger
+
+$$ x = -\\frac{-2a}{2} \\pm \\sqrt{\\left(\\frac{-2a}{2}\\right)^2 - (-3a^2)} $$
+
+$$ x = a \\pm \\sqrt{a^2 + 3a^2} = a \\pm \\sqrt{4a^2} $$
+
+Eftersom $a > 0$ är $\\sqrt{4a^2} = 2a$. (Var $a$ negativt hade roten blivit $-2a$, men det ger samma två lösningar.)
+
+$$ x = a \\pm 2a $$
+
+$$ x_1 = a - 2a = -a \\qquad x_2 = a + 2a = 3a $$
+
+Kontroll med $x = 3a$: $(3a)^2 - 2a \\cdot 3a - 3a^2 = 9a^2 - 6a^2 - 3a^2 = 0$. Det stämmer.
+
+De felaktiga alternativen kommer av vanliga misstag: fel tecken på $-\\dfrac{p}{2}$ ger $-3a$ och $a$, att glömma termen $-\\dfrac{p}{2}$ ger $\\pm 2a$, och att ta $q$ utan dess minustecken ger $a^2 - 3a^2 < 0$ under rottecknet.
+
+**Svar:** $x = 3a$ och $x = -a$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen
+
+$$ (x^2 - 2x)^2 - 11(x^2 - 2x) + 24 = 0 $$
+
+Svara exakt.`,
+            answer: { value: 4, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-2, -1, 3, 4], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Att utveckla parenteserna ger en ekvation av fjärde graden, som vi inte kan lösa med *pq*-formeln. Men uttrycket $x^2 - 2x$ förekommer två gånger. Vi inför därför en ny variabel för det:
+
+$$ t = x^2 - 2x $$
+
+Då blir ekvationen en andragradsekvation i $t$:
+
+$$ t^2 - 11t + 24 = 0 $$
+
+*pq*-formeln med $p = -11$ och $q = 24$ ger
+
+$$ t = 5{,}5 \\pm \\sqrt{5{,}5^2 - 24} = 5{,}5 \\pm \\sqrt{30{,}25 - 24} $$
+
+$$ t = 5{,}5 \\pm \\sqrt{6{,}25} = 5{,}5 \\pm 2{,}5 $$
+
+$$ t_1 = 5{,}5 - 2{,}5 = 3 \\qquad t_2 = 5{,}5 + 2{,}5 = 8 $$
+
+Nu går vi tillbaka till $x$. Varje värde på $t$ ger en egen andragradsekvation.
+
+**Fallet $t = 3$:**
+
+$$ x^2 - 2x = 3 \\iff x^2 - 2x - 3 = 0 $$
+
+$$ x = 1 \\pm \\sqrt{1 + 3} = 1 \\pm 2 \\quad \\Rightarrow \\quad x = -1 \\ \\text{eller}\\ x = 3 $$
+
+**Fallet $t = 8$:**
+
+$$ x^2 - 2x = 8 \\iff x^2 - 2x - 8 = 0 $$
+
+$$ x = 1 \\pm \\sqrt{1 + 8} = 1 \\pm 3 \\quad \\Rightarrow \\quad x = -2 \\ \\text{eller}\\ x = 4 $$
+
+Kontroll med $x = -2$: $x^2 - 2x = 4 + 4 = 8$, och $8^2 - 11 \\cdot 8 + 24 = 64 - 88 + 24 = 0$. Det stämmer.
+
+En ekvation av fjärde graden kan ha högst fyra lösningar, så vi har hittat alla.
+
+**Svar:** $x_1 = -2$, $x_2 = -1$, $x_3 = 3$ och $x_4 = 4$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^2 + 6x + q = 0$ har två olika lösningar.
+
+a) Bestäm $q$ så att skillnaden mellan lösningarna är 4.<br>b) Bestäm $q$ så att den ena lösningen är lika med tre gånger den andra.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$q =$' },
+                { del: 'b', value: 6.75, unit: '', etikett: '$q =$' },
+            ],
+            solution: `*pq*-formeln ger lösningarna uttryckta i $q$:
+
+$$ x = -3 \\pm \\sqrt{9 - q} $$
+
+Vi skriver $s = \\sqrt{9 - q}$. Eftersom lösningarna är olika är $s > 0$, och lösningarna är
+
+$$ x_1 = -3 - s \\qquad x_2 = -3 + s $$
+
+där $x_1$ är den mindre.
+
+**a)** Skillnaden mellan lösningarna är
+
+$$ x_2 - x_1 = (-3 + s) - (-3 - s) = 2s $$
+
+Villkoret ger
+
+$$ 2s = 4 \\iff s = 2 $$
+
+$$ \\sqrt{9 - q} = 2 \\iff 9 - q = 4 \\iff q = 5 $$
+
+Kontroll: $x^2 + 6x + 5 = 0$ ger $x = -3 \\pm 2$, alltså $-5$ och $-1$. Skillnaden är 4.
+
+**Svar:** $q = 5$
+
+**b)** Här måste vi pröva båda fallen, eftersom vi inte vet vilken av lösningarna som är lika med tre gånger den andra.
+
+*Fall 1:* $x_2 = 3x_1$
+
+$$ -3 + s = 3(-3 - s) \\iff -3 + s = -9 - 3s \\iff 4s = -6 \\iff s = -1{,}5 $$
+
+Men $s$ är en kvadratrot och kan inte vara negativ, så fall 1 är omöjligt.
+
+*Fall 2:* $x_1 = 3x_2$
+
+$$ -3 - s = 3(-3 + s) \\iff -3 - s = -9 + 3s \\iff 6 = 4s \\iff s = 1{,}5 $$
+
+$$ \\sqrt{9 - q} = 1{,}5 \\iff 9 - q = 2{,}25 \\iff q = 6{,}75 $$
+
+Kontroll: $x^2 + 6x + 6{,}75 = 0$ ger $x = -3 \\pm 1{,}5$, alltså $-4{,}5$ och $-1{,}5$, och $-4{,}5 = 3 \\cdot (-1{,}5)$. Det stämmer.
+
+Att det är den mindre lösningen som är lika med tre gånger den andra beror på att båda lösningarna är negativa: tre gånger ett negativt tal är ett ännu mindre tal.
+
+**Svar:** $q = 6{,}75$`,
+        },
+        {
+            level: 3,
+            question: `Betrakta ekvationen $x^2 + px - 1 = 0$.
+
+a) Visa att ekvationen har en positiv och en negativ lösning, vilket värde $p$ än har.<br>b) Bestäm $p$ så att den positiva lösningen är 4, och bestäm då den negativa lösningen.`,
+            answer: { value: -3.75, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -3.75, unit: '', etikett: '$p =$' },
+                { del: 'b', value: -0.25, unit: '', etikett: 'den negativa lösningen' },
+            ],
+            solution: `**a)** Här är $q = -1$. *pq*-formeln ger
+
+$$ x = -\\frac{p}{2} \\pm \\sqrt{\\left(\\frac{p}{2}\\right)^2 + 1} $$
+
+Kalla roten $R = \\sqrt{\\left(\\dfrac{p}{2}\\right)^2 + 1}$. Uttrycket under rottecknet är en kvadrat plus 1, alltså minst 1, så roten finns för alla $p$ och $R \\geq 1$. Ekvationen har därför två olika lösningar:
+
+$$ x_1 = -\\frac{p}{2} - R \\qquad x_2 = -\\frac{p}{2} + R $$
+
+Under rottecknet står något som är **större** än $\\left(\\dfrac{p}{2}\\right)^2$, så $R$ är större än $\\sqrt{\\left(\\dfrac{p}{2}\\right)^2}$. Den roten är $\\dfrac{p}{2}$ om $p \\geq 0$ och $-\\dfrac{p}{2}$ om $p < 0$, och den är aldrig mindre än något av dessa två tal. Alltså gäller både
+
+$$ R > \\frac{p}{2} \\qquad \\text{och} \\qquad R > -\\frac{p}{2} $$
+
+Den första olikheten ger $x_2 = R - \\dfrac{p}{2} > 0$. Den andra ger $x_1 = -\\dfrac{p}{2} - R < 0$.
+
+Ekvationen har alltså alltid en positiv och en negativ lösning. (Det syns också av att produkten av lösningarna är $q = -1$, som är negativ.)
+
+**b)** Att $x = 4$ är en lösning betyder att ekvationen stämmer när 4 sätts in:
+
+$$ 4^2 + 4p - 1 = 0 \\iff 15 + 4p = 0 \\iff p = -\\frac{15}{4} = -3{,}75 $$
+
+Ekvationen är då
+
+$$ x^2 - \\frac{15}{4}x - 1 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = \\frac{15}{8} \\pm \\sqrt{\\left(\\frac{15}{8}\\right)^2 + 1} = \\frac{15}{8} \\pm \\sqrt{\\frac{225}{64} + \\frac{64}{64}} = \\frac{15}{8} \\pm \\sqrt{\\frac{289}{64}} = \\frac{15}{8} \\pm \\frac{17}{8} $$
+
+$$ x_1 = \\frac{15}{8} - \\frac{17}{8} = -\\frac{2}{8} = -\\frac{1}{4} \\qquad x_2 = \\frac{15}{8} + \\frac{17}{8} = \\frac{32}{8} = 4 $$
+
+Som väntat är den ena lösningen 4. Kontroll med a): produkten $4 \\cdot \\left(-\\dfrac{1}{4}\\right) = -1$.
+
+**Svar:** $p = -3{,}75$ och den negativa lösningen är $-0{,}25$.`,
+        },
+        {
+            level: 3,
+            question: `Lina ska bygga en rektangulär hage åt sina får längs en lång vägg. Väggen bildar hagens ena sida, och de tre andra sidorna består av staket. Hon har $40\\ \\mathrm{m}$ staket, och allt ska användas.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 320 184" width="406" height="234" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär hage längs en vägg. Väggen är hagens ena sida, och staket bildar de tre andra sidorna."><rect x="20" y="24" width="280" height="16" fill="#c9c1b4" stroke="#0f1620" stroke-width="1.4"/><path d="M 20 32 L 300 32 M 40 24 L 40 32 M 70 24 L 70 32 M 100 24 L 100 32 M 130 24 L 130 32 M 160 24 L 160 32 M 190 24 L 190 32 M 220 24 L 220 32 M 250 24 L 250 32 M 280 24 L 280 32 M 55 32 L 55 40 M 85 32 L 85 40 M 115 32 L 115 40 M 145 32 L 145 40 M 175 32 L 175 40 M 205 32 L 205 40 M 235 32 L 235 40 M 265 32 L 265 40 M 295 32 L 295 40" stroke="#8d8578" stroke-width="0.8" fill="none"/><text x="160" y="16" text-anchor="middle" font-size="14" fill="#0f1620">Vägg</text><rect x="70" y="40" width="180" height="110" fill="#dbe8cf"/><path d="M 92 72 l -2 -5 M 92 72 l 0 -6 M 92 72 l 2 -5 M 138 118 l -2 -5 M 138 118 l 0 -6 M 138 118 l 2 -5 M 196 84 l -2 -5 M 196 84 l 0 -6 M 196 84 l 2 -5 M 226 130 l -2 -5 M 226 130 l 0 -6 M 226 130 l 2 -5 M 110 136 l -2 -5 M 110 136 l 0 -6 M 110 136 l 2 -5 M 168 60 l -2 -5 M 168 60 l 0 -6 M 168 60 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><polyline points="70,40 70,150 250,150 250,40" fill="none" stroke="#8a5a2b" stroke-width="2.4" stroke-linejoin="miter"/><rect x="67" y="73" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="67" y="109" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="67" y="147" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="103" y="147" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="139" y="147" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="175" y="147" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="211" y="147" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="247" y="147" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="247" y="109" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><rect x="247" y="73" width="6" height="6" fill="#8a5a2b" stroke="#0f1620" stroke-width="0.6"/><text x="160" y="174" text-anchor="middle" font-size="14" fill="#0f1620">Staket</text></svg>
+
+a) Vilka mått kan hagen ha om dess area ska vara $150\\ \\mathrm{m^2}$? Ange längden av de sidor som går ut från väggen, i m.<br>b) Hur stor area kan hagen högst få? Motivera algebraiskt, utan att pröva dig fram. Svara i m².`,
+            answer: { value: 200, unit: 'm²', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [5, 15], unit: 'm', etikett: 'sidan som går ut från väggen' },
+                { del: 'b', value: 200, unit: 'm²', etikett: 'största arean' },
+            ],
+            solution: `Kalla längden av var och en av de två sidorna som går ut från väggen för $x$ meter. Staketet räcker då till $40 - 2x$ meter för sidan som är parallell med väggen. Hagens area är
+
+$$ A = x(40 - 2x) $$
+
+Sidorna måste vara positiva, så $0 < x < 20$.
+
+**a)** Arean ska vara $150\\ \\mathrm{m^2}$:
+
+$$ x(40 - 2x) = 150 \\iff 40x - 2x^2 = 150 $$
+
+Vi subtraherar 150 från båda led och dividerar sedan båda led med $-2$:
+
+$$ -2x^2 + 40x - 150 = 0 \\iff x^2 - 20x + 75 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 10 \\pm \\sqrt{10^2 - 75} = 10 \\pm \\sqrt{25} = 10 \\pm 5 $$
+
+$$ x_1 = 10 - 5 = 5 \\qquad x_2 = 10 + 5 = 15 $$
+
+Båda ligger mellan 0 och 20, så båda är möjliga:
+
+- $x = 5$: sidan längs väggen är $40 - 2 \\cdot 5 = 30\\ \\mathrm{m}$, och $5 \\cdot 30 = 150$.
+- $x = 15$: sidan längs väggen är $40 - 2 \\cdot 15 = 10\\ \\mathrm{m}$, och $15 \\cdot 10 = 150$.
+
+**Svar:** Hagen kan vara $5\\ \\mathrm{m} \\times 30\\ \\mathrm{m}$ eller $15\\ \\mathrm{m} \\times 10\\ \\mathrm{m}$, alltså med sidorna $5\\ \\mathrm{m}$ eller $15\\ \\mathrm{m}$ ut från väggen.
+
+**b)** Att pröva några värden på $x$ visar inte att ingen annan hage blir större. I stället för ett bestämt tal låter vi därför arean vara $A$ och undersöker för vilka $A$ ekvationen har någon lösning. Samma omskrivning som i a) ger
+
+$$ x(40 - 2x) = A \\iff x^2 - 20x + \\frac{A}{2} = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 10 \\pm \\sqrt{100 - \\frac{A}{2}} $$
+
+En hage med arean $A$ går att bygga bara om roten finns, alltså om uttrycket under rottecknet inte är negativt:
+
+$$ 100 - \\frac{A}{2} \\geq 0 \\iff \\frac{A}{2} \\leq 100 \\iff A \\leq 200 $$
+
+När $A = 200$ blir roten 0, och då är $x = 10$. Det ligger mellan 0 och 20, så den största arean går faktiskt att få: sidorna är $10\\ \\mathrm{m}$ ut från väggen och $40 - 20 = 20\\ \\mathrm{m}$ längs väggen, och $10 \\cdot 20 = 200$.
+
+Rimlighet: 150 m² i a) gav två olika hagar, en smal och en kort. Ju större arean görs, desto närmare varandra hamnar de två lösningarna, och vid den största arean smälter de ihop till en enda.
+
+**Svar:** Hagen kan högst få arean $200\\ \\mathrm{m^2}$.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^2 + px + q = 0$ har lösningarna $x_1$ och $x_2$.
+
+a) Visa med hjälp av *pq*-formeln att $x_1 + x_2 = -p$ och $x_1 \\cdot x_2 = q$.<br>b) Ekvationen $x^2 - 6x + 2 = 0$ har lösningarna $x_1$ och $x_2$. Bestäm det exakta värdet av $x_1^2 + x_2^2$ utan att beräkna lösningarna.`,
+            answer: { value: 32, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 32, unit: '', etikett: '$x_1^2 + x_2^2 =$' },
+            ],
+            solution: `**a)** Vi kallar roten $R = \\sqrt{\\left(\\dfrac{p}{2}\\right)^2 - q}$. Enligt *pq*-formeln är
+
+$$ x_1 = -\\frac{p}{2} + R \\qquad x_2 = -\\frac{p}{2} - R $$
+
+*Summan:* rötterna tar ut varandra.
+
+$$ x_1 + x_2 = \\left(-\\frac{p}{2} + R\\right) + \\left(-\\frac{p}{2} - R\\right) = -\\frac{p}{2} - \\frac{p}{2} = -p $$
+
+*Produkten:* parenteserna är ett konjugatpar, så konjugatregeln $(a + b)(a - b) = a^2 - b^2$ kan användas med $a = -\\dfrac{p}{2}$ och $b = R$:
+
+$$ x_1 \\cdot x_2 = \\left(-\\frac{p}{2} + R\\right)\\left(-\\frac{p}{2} - R\\right) = \\left(-\\frac{p}{2}\\right)^2 - R^2 $$
+
+Eftersom $R^2 = \\left(\\dfrac{p}{2}\\right)^2 - q$ blir det
+
+$$ x_1 \\cdot x_2 = \\left(\\frac{p}{2}\\right)^2 - \\left(\\left(\\frac{p}{2}\\right)^2 - q\\right) = q $$
+
+Därmed är $x_1 + x_2 = -p$ och $x_1 \\cdot x_2 = q$, vilket skulle visas.
+
+**b)** Här är $p = -6$ och $q = 2$. Enligt a) är då
+
+$$ x_1 + x_2 = -p = 6 \\qquad x_1 \\cdot x_2 = q = 2 $$
+
+Uttrycket $x_1^2 + x_2^2$ innehåller varken summan eller produkten direkt. Men kvadreringsregeln ger
+
+$$ (x_1 + x_2)^2 = x_1^2 + 2x_1x_2 + x_2^2 $$
+
+Där finns $x_1^2 + x_2^2$, och resten är produkten. Vi subtraherar $2x_1x_2$ från båda led:
+
+$$ (x_1 + x_2)^2 - 2x_1x_2 = x_1^2 + x_2^2 $$
+
+Insättning av summan och produkten ger
+
+$$ x_1^2 + x_2^2 = 6^2 - 2 \\cdot 2 = 36 - 4 = 32 $$
+
+Kontroll med *pq*-formeln: lösningarna är $x = 3 \\pm \\sqrt{9 - 2} = 3 \\pm \\sqrt{7}$, och
+
+$$ (3 + \\sqrt{7})^2 + (3 - \\sqrt{7})^2 = (9 + 6\\sqrt{7} + 7) + (9 - 6\\sqrt{7} + 7) = 32 $$
+
+Det stämmer. Rottermerna tar ut varandra, och det är just därför svaret blir ett heltal fast lösningarna inte är det.
+
+**Svar:** $x_1^2 + x_2^2 = 32$`,
+        },
+        {
+            level: 3,
+            question: `Ett tåg kör en sträcka på $240\\ \\mathrm{km}$. Efter att banan rustats upp kan tåget hålla en medelfart som är $20\\ \\mathrm{km/h}$ högre än förut, och resan tar då en timme kortare tid. Vilken medelfart hade tåget före upprustningen? Lös uppgiften algebraiskt.`,
+            answer: { value: 60, unit: 'km/h', tol: 0 },
+            solution: `Kalla tågets medelfart före upprustningen $v\\ \\mathrm{km/h}$, där $v > 0$. Efter upprustningen är medelfarten $(v + 20)\\ \\mathrm{km/h}$.
+
+Tiden för resan är sträckan delad med medelfarten:
+
+- före upprustningen: $\\dfrac{240}{v}$ timmar
+- efter upprustningen: $\\dfrac{240}{v + 20}$ timmar
+
+Resan tar en timme kortare efter upprustningen, så skillnaden mellan tiderna är 1:
+
+$$ \\frac{240}{v} - \\frac{240}{v + 20} = 1 $$
+
+Vi multiplicerar båda led med $v(v + 20)$, som är positivt och därför inte noll, för att bli av med nämnarna:
+
+$$ 240(v + 20) - 240v = v(v + 20) $$
+
+$$ 240v + 4\\,800 - 240v = v^2 + 20v $$
+
+$$ 4\\,800 = v^2 + 20v $$
+
+Vi subtraherar $4\\,800$ från båda led:
+
+$$ 0 = v^2 + 20v - 4\\,800 $$
+
+*pq*-formeln med $p = 20$ och $q = -4\\,800$ ger
+
+$$ v = -10 \\pm \\sqrt{10^2 + 4\\,800} = -10 \\pm \\sqrt{4\\,900} = -10 \\pm 70 $$
+
+$$ v_1 = -10 - 70 = -80 \\qquad v_2 = -10 + 70 = 60 $$
+
+En medelfart är positiv, så $v = -80$ förkastas.
+
+Kontroll: med $60\\ \\mathrm{km/h}$ tar resan $\\dfrac{240}{60} = 4$ timmar, och med $80\\ \\mathrm{km/h}$ tar den $\\dfrac{240}{80} = 3$ timmar. Skillnaden är en timme.
+
+**Svar:** Tågets medelfart var $60\\ \\mathrm{km/h}$ före upprustningen.`,
         },
     ],
 
@@ -130121,7 +135380,7 @@ Den andra lösningen är 6.
 
 $$ a = 3, \\quad b = -5, \\quad c = 2 $$
 
-($a$, $b$ och $c$ är talen — inte hela termerna.)
+($a$, $b$ och $c$ är talen, inte hela termerna.)
 
 **Svar:** $a = 3$, $b = -5$, $c = 2$`,
         },
@@ -130149,7 +135408,7 @@ $$ x_1 = 1 \\qquad x_2 = 2 $$
                 `Den kräver ingen kvadratrot`,
             ],
             correct: 0,
-            solution: `*abc*-formeln är gjord för den allmänna formen $ax^2 + bx + c = 0$ — koefficienten $a$ ingår i formeln, så ingen division behövs innan. *pq*-formeln kräver att ekvationen först skrivs om till $x^2 + px + q = 0$.
+            solution: `*abc*-formeln är gjord för den allmänna formen $ax^2 + bx + c = 0$. Koefficienten $a$ ingår i formeln, så ingen division behövs innan. *pq*-formeln kräver att ekvationen först skrivs om till $x^2 + px + q = 0$.
 
 Båda formlerna ger samma lösningar och båda kräver att ena ledet är 0.
 
@@ -130157,7 +135416,7 @@ Båda formlerna ger samma lösningar och båda kräver att ena ledet är 0.
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationen $3x^2 + 5x - 2 = 0$ med *abc*-formeln och ange den **minsta** lösningen.`,
             answer: { value: -2, unit: '' },
             solution: `Med $a = 3$, $b = 5$ och $c = -2$:
@@ -130169,7 +135428,7 @@ $$ x_1 = \\frac{-5 - 7}{6} = -2 \\qquad x_2 = \\frac{-5 + 7}{6} = \\frac{1}{3} $
 **Svar:** $x = -2$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationen $5x^2 = 2x + 3$ och ange den **största** lösningen.`,
             answer: { value: 1, unit: '' },
             solution: `Gör om så att ena ledet blir 0:
@@ -130186,7 +135445,7 @@ $$ x_1 = -0{,}6 \\qquad x_2 = 1 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `För vilka värden på $c$ saknar ekvationen $2x^2 + 4x + c = 0$ lösningar? Ange det **minsta heltal** $c$ som gör att lösningar saknas.`,
             answer: { value: 3, unit: '' },
             solution: `Nyckelinsikten: i *abc*-formeln avgör uttrycket under rottecknet, $b^2 - 4ac$, om lösningar finns. Lösningar saknas när det är **negativt**:
@@ -130201,9 +135460,573 @@ $$ 16 < 8c \\iff c > 2 $$
 
 Ekvationen saknar alltså lösningar för alla $c > 2$. Det minsta heltalet större än 2 är 3.
 
-(Kontroll: $c = 2$ ger $16 - 16 = 0$ — exakt en lösning, inte noll.)
+(Kontroll: $c = 2$ ger $16 - 16 = 0$, alltså exakt en lösning, inte noll.)
 
 **Svar:** $c = 3$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationen $2x^2 - 4x - 1 = 0$ med *abc*-formeln. Svara exakt och ange också lösningarna avrundade till två decimaler.`,
+            answer: { value: 2.22, unit: '', tol: 0.01 },
+            delsvar: [
+                { values: [-0.22, 2.22], unit: '', tol: 0.03, etikett: '$x \\approx$' },
+            ],
+            solution: `Vi ställer upp *abc*-formeln:
+
+$$ x = -\\frac{b}{2a} \\pm \\frac{\\sqrt{b^2 - 4ac}}{2a} $$
+
+Vi jämför med $ax^2 + bx + c = 0$ och ser att $a = 2$, $b = -4$ och $c = -1$ (alla med tecken). Insättning ger
+
+$$ x = -\\frac{-4}{2 \\cdot 2} \\pm \\frac{\\sqrt{(-4)^2 - 4 \\cdot 2 \\cdot (-1)}}{2 \\cdot 2} $$
+
+$$ x = \\frac{4}{4} \\pm \\frac{\\sqrt{16 + 8}}{4} = 1 \\pm \\frac{\\sqrt{24}}{4} $$
+
+Roten går att förenkla, eftersom $24 = 4 \\cdot 6$ och $\\sqrt{4} = 2$:
+
+$$ \\sqrt{24} = \\sqrt{4 \\cdot 6} = 2\\sqrt{6} $$
+
+$$ x = 1 \\pm \\frac{2\\sqrt{6}}{4} = 1 \\pm \\frac{\\sqrt{6}}{2} $$
+
+Med räknare blir $\\dfrac{\\sqrt{6}}{2} \\approx 1{,}2247$, så
+
+$$ x_1 = 1 - \\frac{\\sqrt{6}}{2} \\approx -0{,}22 \\qquad x_2 = 1 + \\frac{\\sqrt{6}}{2} \\approx 2{,}22 $$
+
+**Svar:** $x = 1 \\pm \\dfrac{\\sqrt{6}}{2}$, det vill säga $x_1 \\approx -0{,}22$ och $x_2 \\approx 2{,}22$`,
+        },
+        {
+            level: 1,
+            question: `Vilken insättning i *abc*-formeln är rätt för ekvationen $3x^2 + 7x - 6 = 0$?`,
+            choices: [
+                `$x = -\\dfrac{7}{6} \\pm \\dfrac{\\sqrt{49 - 72}}{6}$`,
+                `$x = \\dfrac{7}{6} \\pm \\dfrac{\\sqrt{49 + 72}}{6}$`,
+                `$x = -\\dfrac{7}{6} \\pm \\dfrac{\\sqrt{49 + 72}}{6}$`,
+                `$x = -\\dfrac{7}{3} \\pm \\dfrac{\\sqrt{49 + 72}}{3}$`,
+            ],
+            correct: 2,
+            solution: `Här är $a = 3$, $b = 7$ och $c = -6$. Vi sätter in i formeln och håller ordning på tecknen:
+
+$$ x = -\\frac{7}{2 \\cdot 3} \\pm \\frac{\\sqrt{7^2 - 4 \\cdot 3 \\cdot (-6)}}{2 \\cdot 3} = -\\frac{7}{6} \\pm \\frac{\\sqrt{49 + 72}}{6} $$
+
+De andra alternativen innehåller vanliga fel: minustecknet framför $\\dfrac{b}{2a}$ har tappats, tecknet på $c$ har glömts så att det blir $49 - 72$, eller så har nämnaren $2a$ skrivits som $a$.
+
+Räknar vi vidare får vi $\\sqrt{121} = 11$ och lösningarna $x_1 = \\dfrac{-7 - 11}{6} = -3$ och $x_2 = \\dfrac{-7 + 11}{6} = \\dfrac{2}{3}$.
+
+**Svar:** $x = -\\dfrac{7}{6} \\pm \\dfrac{\\sqrt{49 + 72}}{6}$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $2x^2 + 3 = 7x$ med *abc*-formeln.`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { values: [0.5, 3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `*abc*-formeln kräver att ena ledet är 0. Vi subtraherar $7x$ från båda led:
+
+$$ 2x^2 - 7x + 3 = 0 $$
+
+Nu är $a = 2$, $b = -7$ och $c = 3$. Insättning i *abc*-formeln ger
+
+$$ x = -\\frac{-7}{2 \\cdot 2} \\pm \\frac{\\sqrt{(-7)^2 - 4 \\cdot 2 \\cdot 3}}{2 \\cdot 2} $$
+
+$$ x = \\frac{7}{4} \\pm \\frac{\\sqrt{49 - 24}}{4} = \\frac{7}{4} \\pm \\frac{\\sqrt{25}}{4} = \\frac{7}{4} \\pm \\frac{5}{4} $$
+
+$$ x_1 = \\frac{7}{4} - \\frac{5}{4} = \\frac{2}{4} = 0{,}5 \\qquad x_2 = \\frac{7}{4} + \\frac{5}{4} = \\frac{12}{4} = 3 $$
+
+Kontroll med $x = 3$: vänster led $2 \\cdot 9 + 3 = 21$ och höger led $7 \\cdot 3 = 21$. Det stämmer.
+
+**Svar:** $x_1 = 0{,}5$ och $x_2 = 3$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $-x^2 + 4x + 5 = 0$ med *abc*-formeln.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-1, 5], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Koefficienten framför $x^2$ är $-1$, så $a = -1$, $b = 4$ och $c = 5$. Vi sätter in i *abc*-formeln och är noga med tecknet på $a$:
+
+$$ x = -\\frac{4}{2 \\cdot (-1)} \\pm \\frac{\\sqrt{4^2 - 4 \\cdot (-1) \\cdot 5}}{2 \\cdot (-1)} $$
+
+$$ x = \\frac{-4}{-2} \\pm \\frac{\\sqrt{16 + 20}}{-2} = 2 \\pm \\frac{6}{-2} = 2 \\pm 3 $$
+
+(Att nämnaren är negativ byter bara ordning på de två lösningarna, eftersom formeln ändå ger både plus och minus.)
+
+$$ x_1 = 2 - 3 = -1 \\qquad x_2 = 2 + 3 = 5 $$
+
+Kontroll med $x = 5$: $-25 + 20 + 5 = 0$. Det stämmer.
+
+**Svar:** $x_1 = -1$ och $x_2 = 5$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationen $(2x - 1)(x + 3) = 4x$.`,
+            answer: { value: 1, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-1.5, 1], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Ekvationen står inte på formen $ax^2 + bx + c = 0$, och högerledet är inte 0, så nollproduktmetoden går inte att använda direkt. Vi multiplicerar först ihop parenteserna i vänster led:
+
+$$ (2x - 1)(x + 3) = 2x^2 + 6x - x - 3 = 2x^2 + 5x - 3 $$
+
+Ekvationen blir
+
+$$ 2x^2 + 5x - 3 = 4x $$
+
+Vi subtraherar $4x$ från båda led:
+
+$$ 2x^2 + x - 3 = 0 $$
+
+Nu är $a = 2$, $b = 1$ och $c = -3$. *abc*-formeln ger
+
+$$ x = -\\frac{1}{2 \\cdot 2} \\pm \\frac{\\sqrt{1^2 - 4 \\cdot 2 \\cdot (-3)}}{2 \\cdot 2} = -\\frac{1}{4} \\pm \\frac{\\sqrt{1 + 24}}{4} = -\\frac{1}{4} \\pm \\frac{5}{4} $$
+
+$$ x_1 = -\\frac{1}{4} - \\frac{5}{4} = -\\frac{6}{4} = -1{,}5 \\qquad x_2 = -\\frac{1}{4} + \\frac{5}{4} = \\frac{4}{4} = 1 $$
+
+Kontroll med $x = 1$: vänster led $(2 - 1)(1 + 3) = 4$ och höger led $4 \\cdot 1 = 4$. Det stämmer.
+
+**Svar:** $x_1 = -1{,}5$ och $x_2 = 1$`,
+        },
+        {
+            level: 2,
+            question: `En rektangulär köksträdgård har bredden $x$ meter. Längden är 3 meter längre än dubbla bredden, se figuren. Trädgårdens area är 44 m².
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 300 152" width="380" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär köksträdgård med bredden x och längden 2x plus 3."><rect x="30" y="16" width="220" height="80" fill="#e4d6bd" stroke="#0f1620" stroke-width="1.8"/><g fill="#5e8a4a"><circle cx="50" cy="34" r="3.2"/><circle cx="70" cy="34" r="3.2"/><circle cx="90" cy="34" r="3.2"/><circle cx="110" cy="34" r="3.2"/><circle cx="130" cy="34" r="3.2"/><circle cx="150" cy="34" r="3.2"/><circle cx="170" cy="34" r="3.2"/><circle cx="190" cy="34" r="3.2"/><circle cx="210" cy="34" r="3.2"/><circle cx="230" cy="34" r="3.2"/><circle cx="50" cy="56" r="3.2"/><circle cx="70" cy="56" r="3.2"/><circle cx="90" cy="56" r="3.2"/><circle cx="110" cy="56" r="3.2"/><circle cx="130" cy="56" r="3.2"/><circle cx="150" cy="56" r="3.2"/><circle cx="170" cy="56" r="3.2"/><circle cx="190" cy="56" r="3.2"/><circle cx="210" cy="56" r="3.2"/><circle cx="230" cy="56" r="3.2"/><circle cx="50" cy="78" r="3.2"/><circle cx="70" cy="78" r="3.2"/><circle cx="90" cy="78" r="3.2"/><circle cx="110" cy="78" r="3.2"/><circle cx="130" cy="78" r="3.2"/><circle cx="150" cy="78" r="3.2"/><circle cx="170" cy="78" r="3.2"/><circle cx="190" cy="78" r="3.2"/><circle cx="210" cy="78" r="3.2"/><circle cx="230" cy="78" r="3.2"/></g><g stroke="#8a6a44" stroke-width="0.9" stroke-dasharray="2 3"><line x1="40" y1="45" x2="240" y2="45"/><line x1="40" y1="67" x2="240" y2="67"/></g><line x1="30" y1="99" x2="30" y2="122" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="250" y1="99" x2="250" y2="122" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="36" y1="116" x2="244" y2="116" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="30,116 36,112.5 36,119.5" fill="#0f1620"/><polygon points="250,116 244,112.5 244,119.5" fill="#0f1620"/><text x="140" y="138" text-anchor="middle" font-size="15" fill="#0f1620">2<tspan font-style="italic">x</tspan> + 3</text><line x1="253" y1="16" x2="276" y2="16" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="253" y1="96" x2="276" y2="96" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="270" y1="22" x2="270" y2="90" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="270,16 266.5,22 273.5,22" fill="#0f1620"/><polygon points="270,96 266.5,90 273.5,90" fill="#0f1620"/><text x="279" y="61" text-anchor="start" font-size="15" fill="#0f1620"><tspan font-style="italic">x</tspan></text></svg>
+
+Bestäm trädgårdens längd. Svara i meter.`,
+            answer: { value: 11, unit: 'm', tol: 0 },
+            solution: `Arean av en rektangel är bredd gånger längd. Med bredden $x$ och längden $2x + 3$ får vi ekvationen
+
+$$ x(2x + 3) = 44 $$
+
+Vi multiplicerar in $x$ och subtraherar 44 från båda led, så att ena ledet blir 0:
+
+$$ 2x^2 + 3x = 44 $$
+
+$$ 2x^2 + 3x - 44 = 0 $$
+
+Här är $a = 2$, $b = 3$ och $c = -44$. *abc*-formeln ger
+
+$$ x = -\\frac{3}{2 \\cdot 2} \\pm \\frac{\\sqrt{3^2 - 4 \\cdot 2 \\cdot (-44)}}{2 \\cdot 2} = -\\frac{3}{4} \\pm \\frac{\\sqrt{9 + 352}}{4} $$
+
+$$ x = -\\frac{3}{4} \\pm \\frac{\\sqrt{361}}{4} = -\\frac{3}{4} \\pm \\frac{19}{4} $$
+
+$$ x_1 = -\\frac{3}{4} - \\frac{19}{4} = -\\frac{22}{4} = -5{,}5 \\qquad x_2 = -\\frac{3}{4} + \\frac{19}{4} = \\frac{16}{4} = 4 $$
+
+En bredd kan inte vara negativ, så $x_1 = -5{,}5$ förkastas. Bredden är alltså 4 m, och längden blir
+
+$$ 2 \\cdot 4 + 3 = 11 $$
+
+Rimlighet: $4 \\cdot 11 = 44$, vilket är den givna arean.
+
+**Svar:** Längden är 11 m.`,
+        },
+        {
+            level: 2,
+            question: `En boll kastas snett uppåt från en balkong. Bollens höjd över marken, $h$ meter, efter $t$ sekunder beskrivs av
+
+$$ h(t) = -4{,}9t^2 + 12t + 1{,}8 $$
+
+Efter hur lång tid slår bollen i marken? Svara i sekunder med två värdesiffror.`,
+            answer: { value: 2.6, unit: 's', tol: 0.02 },
+            solution: `Bollen är vid marken när höjden är 0, så vi löser ekvationen
+
+$$ -4{,}9t^2 + 12t + 1{,}8 = 0 $$
+
+Här är $a = -4{,}9$, $b = 12$ och $c = 1{,}8$. Vi räknar ut de två delarna i *abc*-formeln var för sig:
+
+$$ -\\frac{b}{2a} = -\\frac{12}{2 \\cdot (-4{,}9)} = \\frac{12}{9{,}8} $$
+
+$$ b^2 - 4ac = 12^2 - 4 \\cdot (-4{,}9) \\cdot 1{,}8 = 144 + 35{,}28 = 179{,}28 $$
+
+Nämnaren $2a = -9{,}8$ är negativ, men eftersom formeln ger både plus och minus byter det bara ordning på lösningarna:
+
+$$ t = \\frac{12}{9{,}8} \\pm \\frac{\\sqrt{179{,}28}}{9{,}8} $$
+
+$$ t_1 = \\frac{12 - \\sqrt{179{,}28}}{9{,}8} \\approx -0{,}142 \\qquad t_2 = \\frac{12 + \\sqrt{179{,}28}}{9{,}8} \\approx 2{,}591 $$
+
+Lösningen $t_1$ är negativ, alltså en tidpunkt före kastet, och förkastas. Bollen slår i marken efter ungefär 2,591 s. De givna talen har två värdesiffror, så vi avrundar till 2,6 s.
+
+Rimlighet: bollen är som högst ungefär när $t = \\dfrac{12}{9{,}8} \\approx 1{,}2$ s och faller sedan en längre sträcka än den steg, så det är rimligt att fallet tar något längre tid än stigningen.
+
+**Svar:** Efter ungefär 2,6 s`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $3x^2 + kx - 10 = 0$, där $k$ är en konstant, har lösningen $x = 2$.<br>a) Bestäm $k$.<br>b) Bestäm ekvationens andra lösning med *abc*-formeln.`,
+            answer: { value: -1, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: -1, unit: '', etikett: '$k =$' },
+                { del: 'b', value: -5/3, unit: '', tol: 0.01, etikett: '$x =$' },
+            ],
+            solution: `**a)** Att $x = 2$ är en lösning betyder att ekvationen stämmer när vi sätter in $x = 2$:
+
+$$ 3 \\cdot 2^2 + k \\cdot 2 - 10 = 0 $$
+
+$$ 12 + 2k - 10 = 0 $$
+
+$$ 2 + 2k = 0 $$
+
+Vi subtraherar 2 från båda led och dividerar sedan båda led med 2:
+
+$$ 2k = -2 \\iff k = -1 $$
+
+**Svar:** $k = -1$
+
+**b)** Med $k = -1$ blir ekvationen
+
+$$ 3x^2 - x - 10 = 0 $$
+
+där $a = 3$, $b = -1$ och $c = -10$. *abc*-formeln ger
+
+$$ x = -\\frac{-1}{2 \\cdot 3} \\pm \\frac{\\sqrt{(-1)^2 - 4 \\cdot 3 \\cdot (-10)}}{2 \\cdot 3} = \\frac{1}{6} \\pm \\frac{\\sqrt{1 + 120}}{6} = \\frac{1}{6} \\pm \\frac{11}{6} $$
+
+$$ x_1 = \\frac{1}{6} - \\frac{11}{6} = -\\frac{10}{6} = -\\frac{5}{3} \\qquad x_2 = \\frac{1}{6} + \\frac{11}{6} = \\frac{12}{6} = 2 $$
+
+Den ena lösningen är den givna, $x = 2$. Det bekräftar att $k$ är rätt bestämt.
+
+**Svar:** $x = -\\dfrac{5}{3}$`,
+        },
+        {
+            level: 2,
+            question: `Vilken av ekvationerna har lösningarna $x = \\dfrac{3 \\pm \\sqrt{17}}{4}$?`,
+            choices: [
+                `$2x^2 - 3x + 1 = 0$`,
+                `$2x^2 - 3x - 1 = 0$`,
+                `$2x^2 + 3x - 1 = 0$`,
+                `$4x^2 - 3x - 1 = 0$`,
+            ],
+            correct: 1,
+            solution: `Vi skriver lösningarna i samma form som *abc*-formeln:
+
+$$ x = \\frac{3}{4} \\pm \\frac{\\sqrt{17}}{4} $$
+
+Jämför med $x = -\\dfrac{b}{2a} \\pm \\dfrac{\\sqrt{b^2 - 4ac}}{2a}$. Nämnaren $2a = 4$ ger $a = 2$, och $-\\dfrac{b}{4} = \\dfrac{3}{4}$ ger $b = -3$. Under rottecknet ska det stå 17:
+
+$$ b^2 - 4ac = 17 $$
+
+$$ (-3)^2 - 4 \\cdot 2 \\cdot c = 17 $$
+
+$$ 9 - 8c = 17 $$
+
+Vi subtraherar 9 från båda led och dividerar sedan båda led med $-8$:
+
+$$ -8c = 8 \\iff c = -1 $$
+
+Ekvationen är alltså $2x^2 - 3x - 1 = 0$. I de andra alternativen är tecknet på $c$ fel, tecknet på $b$ fel, eller $a$ fel (med $a = 4$ blir nämnaren 8).
+
+**Svar:** $2x^2 - 3x - 1 = 0$`,
+        },
+        {
+            level: 2,
+            question: `a) Visa att ekvationen $ax^2 + bx + c = 0$ alltid har två olika reella lösningar om $a$ och $c$ har olika tecken.<br>b) Gäller det omvända, det vill säga måste $a$ och $c$ ha olika tecken för att ekvationen ska ha två lösningar? Motivera ditt svar.`,
+            solution: `**a)** Enligt *abc*-formeln är lösningarna
+
+$$ x = -\\frac{b}{2a} \\pm \\frac{\\sqrt{b^2 - 4ac}}{2a} $$
+
+Uttrycket under rottecknet, $b^2 - 4ac$, avgör hur många lösningar det finns. Är det positivt blir roten ett positivt tal, och plus och minus ger två olika lösningar.
+
+Om $a$ och $c$ har olika tecken är produkten $ac$ negativ, $ac < 0$. Då är $-4ac > 0$. Dessutom är $b^2 \\geq 0$ för alla $b$, eftersom en kvadrat aldrig är negativ. Alltså gäller
+
+$$ b^2 - 4ac = \\underbrace{b^2}_{\\geq\\, 0} + \\underbrace{(-4ac)}_{>\\, 0} > 0 $$
+
+Uttrycket under rottecknet är positivt för alla $b$, och ekvationen har därför två olika reella lösningar.
+
+**b)** Nej, det omvända gäller inte. Ett motexempel räcker för att visa det. Ekvationen
+
+$$ x^2 - 5x + 4 = 0 $$
+
+har $a = 1$ och $c = 4$, alltså samma tecken. Ändå är
+
+$$ b^2 - 4ac = (-5)^2 - 4 \\cdot 1 \\cdot 4 = 25 - 16 = 9 > 0 $$
+
+och *abc*-formeln ger två lösningar, $x = \\dfrac{5}{2} \\pm \\dfrac{3}{2}$, det vill säga $x_1 = 1$ och $x_2 = 4$.
+
+När $a$ och $c$ har samma tecken är $-4ac$ negativt, och då beror antalet lösningar på om $b^2$ är större än, lika med eller mindre än $4ac$. Villkoret i a) är alltså tillräckligt men inte nödvändigt.
+
+**Svar:** Nej. Till exempel har $x^2 - 5x + 4 = 0$ två lösningar fast $a$ och $c$ har samma tecken.`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Ekvationen $ax^2 + bx + c = 0$ har de reella lösningarna $x_1$ och $x_2$.<br>a) Visa med *abc*-formeln att $x_1 + x_2 = -\\dfrac{b}{a}$ och $x_1 \\cdot x_2 = \\dfrac{c}{a}$.<br>b) Bestäm, utan att lösa ekvationen, summan och produkten av lösningarna till $5x^2 - 13x - 6 = 0$.`,
+            answer: { value: 2.6, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.6, unit: '', etikett: 'summan' },
+                { del: 'b', value: -1.2, unit: '', etikett: 'produkten' },
+            ],
+            solution: `**a)** För att slippa skriva rotuttrycket många gånger inför vi beteckningen $D = b^2 - 4ac$. Eftersom lösningarna är reella är $D \\geq 0$. *abc*-formeln ger
+
+$$ x_1 = -\\frac{b}{2a} - \\frac{\\sqrt{D}}{2a} \\qquad x_2 = -\\frac{b}{2a} + \\frac{\\sqrt{D}}{2a} $$
+
+*Summan.* Rottermerna har olika tecken och tar ut varandra:
+
+$$ x_1 + x_2 = -\\frac{b}{2a} - \\frac{\\sqrt{D}}{2a} - \\frac{b}{2a} + \\frac{\\sqrt{D}}{2a} = -\\frac{2b}{2a} = -\\frac{b}{a} $$
+
+*Produkten.* Faktorerna har formen $(u - v)(u + v)$ med $u = -\\dfrac{b}{2a}$ och $v = \\dfrac{\\sqrt{D}}{2a}$, så konjugatregeln ger $u^2 - v^2$:
+
+$$ x_1 \\cdot x_2 = \\left(-\\frac{b}{2a}\\right)^2 - \\left(\\frac{\\sqrt{D}}{2a}\\right)^2 = \\frac{b^2}{4a^2} - \\frac{D}{4a^2} $$
+
+Vi sätter in $D = b^2 - 4ac$:
+
+$$ x_1 \\cdot x_2 = \\frac{b^2 - (b^2 - 4ac)}{4a^2} = \\frac{4ac}{4a^2} = \\frac{c}{a} $$
+
+Därmed är båda sambanden visade.
+
+**b)** Här är $a = 5$, $b = -13$ och $c = -6$. Sambanden från a) ger
+
+$$ x_1 + x_2 = -\\frac{-13}{5} = \\frac{13}{5} = 2{,}6 $$
+
+$$ x_1 \\cdot x_2 = \\frac{-6}{5} = -1{,}2 $$
+
+Kontroll: *abc*-formeln ger $x = \\dfrac{13}{10} \\pm \\dfrac{\\sqrt{169 + 120}}{10} = \\dfrac{13}{10} \\pm \\dfrac{17}{10}$, alltså $x_1 = -0{,}4$ och $x_2 = 3$. Summan är $2{,}6$ och produkten $-1{,}2$. Det stämmer.
+
+**Svar:** Summan är 2,6 och produkten är −1,2.`,
+        },
+        {
+            level: 3,
+            question: `Betrakta ekvationen $ax^2 - (a + 1)x + 1 = 0$, där $a$ är en konstant.<br>a) Lös ekvationen när $a \\neq 0$. Svara uttryckt i $a$ och förenkla så långt som möjligt.<br>b) För vilka värden på $a$ har ekvationen exakt en lösning?`,
+            answer: { value: 1, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [0, 1], unit: '', etikett: '$a =$' },
+            ],
+            solution: `**a)** Konstanten heter redan $a$, så vi skriver *abc*-formelns koefficienter med versaler: jämför med $Ax^2 + Bx + C = 0$. Här är $A = a$, $B = -(a + 1)$ och $C = 1$, och formeln $x = -\\dfrac{B}{2A} \\pm \\dfrac{\\sqrt{B^2 - 4AC}}{2A}$ ger först
+
+$$ -\\frac{B}{2A} = \\frac{a + 1}{2a} $$
+
+Uttrycket under rottecknet blir
+
+$$ (a + 1)^2 - 4 \\cdot a \\cdot 1 = a^2 + 2a + 1 - 4a = a^2 - 2a + 1 = (a - 1)^2 $$
+
+där vi i sista steget använt andra kvadreringsregeln baklänges. Eftersom $\\sqrt{(a - 1)^2}$ är $a - 1$ eller $-(a - 1)$, och formeln ändå innehåller $\\pm$, kan vi skriva $a - 1$:
+
+$$ x = \\frac{a + 1}{2a} \\pm \\frac{a - 1}{2a} $$
+
+$$ x_1 = \\frac{(a + 1) + (a - 1)}{2a} = \\frac{2a}{2a} = 1 \\qquad x_2 = \\frac{(a + 1) - (a - 1)}{2a} = \\frac{2}{2a} = \\frac{1}{a} $$
+
+Kontroll med $x = 1$: $a - (a + 1) + 1 = 0$. Det stämmer för alla $a$.
+
+**Svar:** $x_1 = 1$ och $x_2 = \\dfrac{1}{a}$
+
+**b)** Vi måste behandla två fall.
+
+*Fallet $a \\neq 0$.* Enligt a) är lösningarna $1$ och $\\dfrac{1}{a}$. De sammanfaller precis när $\\dfrac{1}{a} = 1$, det vill säga $a = 1$. Då är också $(a - 1)^2 = 0$, så rottermen försvinner. För alla andra $a \\neq 0$ finns två olika lösningar.
+
+*Fallet $a = 0$.* Då är ekvationen inte längre en andragradsekvation, och *abc*-formeln kan inte användas eftersom nämnaren $2a$ blir 0. Ekvationen blir
+
+$$ 0 \\cdot x^2 - (0 + 1)x + 1 = 0 \\iff -x + 1 = 0 \\iff x = 1 $$
+
+som har exakt en lösning.
+
+**Svar:** $a = 0$ eller $a = 1$`,
+        },
+        {
+            level: 3,
+            question: `Undersök hur antalet reella lösningar till ekvationen $kx^2 + 4x + k = 0$ beror på konstanten $k$. Ange för vilka $k$ ekvationen har två lösningar, en lösning och ingen lösning.`,
+            solution: `*Fallet $k = 0$.* Då försvinner $x^2$-termen och ekvationen blir linjär:
+
+$$ 4x = 0 \\iff x = 0 $$
+
+Det är exakt en lösning. *abc*-formeln kan inte användas här, eftersom nämnaren $2a$ skulle bli 0.
+
+*Fallet $k \\neq 0$.* Ekvationen är en andragradsekvation med $a = k$, $b = 4$ och $c = k$. *abc*-formeln ger
+
+$$ x = -\\frac{4}{2k} \\pm \\frac{\\sqrt{16 - 4k^2}}{2k} $$
+
+Antalet lösningar avgörs av uttrycket under rottecknet:
+
+- Två lösningar när $16 - 4k^2 > 0$, det vill säga $k^2 < 4$, alltså $-2 < k < 2$.
+- En lösning när $16 - 4k^2 = 0$, det vill säga $k^2 = 4$, alltså $k = -2$ eller $k = 2$. Då är $x = -\\dfrac{4}{2k}$, vilket ger $x = 1$ för $k = -2$ och $x = -1$ för $k = 2$.
+- Ingen lösning när $16 - 4k^2 < 0$, det vill säga $k^2 > 4$, alltså $k < -2$ eller $k > 2$.
+
+I intervallet $-2 < k < 2$ ligger också $k = 0$, som enligt första fallet bara ger en lösning. Det värdet måste därför undantas från två lösningar.
+
+**Svar:** Två lösningar när $-2 < k < 2$ och $k \\neq 0$. En lösning när $k = -2$, $k = 0$ eller $k = 2$. Ingen lösning när $k < -2$ eller $k > 2$.`,
+        },
+        {
+            level: 3,
+            question: `En rektangulär tavla har längden $l$ och höjden $h$. Den ska få en ram med samma bredd $x$ runt om, och ramen ska ha lika stor area som själva tavlan, se figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 242 210" width="307" height="266" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En tavla med längden l och höjden h omges av en ram med bredden x."><rect x="34" y="14" width="190" height="155" fill="#cfa877" stroke="#0f1620" stroke-width="1.8"/><g stroke="#a88152" stroke-width="0.8" fill="none"><path d="M 40 22 Q 120 18 218 23"/><path d="M 40 160 Q 130 164 218 159"/><path d="M 41 50 Q 44 100 41 150"/><path d="M 216 50 Q 213 100 216 150"/></g><rect x="59" y="39" width="140" height="105" fill="#e9eef2" stroke="#0f1620" stroke-width="1.3"/><circle cx="168" cy="64" r="11" fill="#e8c96a"/><path d="M 59 144 L 59 118 Q 85 96 112 114 Q 140 94 170 110 Q 186 104 199 112 L 199 144 Z" fill="#b9cda6"/><line x1="56" y1="39" x2="12" y2="39" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="56" y1="144" x2="12" y2="144" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="18" y1="45" x2="18" y2="138" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="18,39 14.5,45 21.5,45" fill="#0f1620"/><polygon points="18,144 14.5,138 21.5,138" fill="#0f1620"/><text x="11" y="97" text-anchor="end" font-size="15" fill="#0f1620"><tspan font-style="italic">h</tspan></text><line x1="59" y1="147" x2="59" y2="190" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="199" y1="147" x2="199" y2="190" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="65" y1="184" x2="193" y2="184" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="59,184 65,180.5 65,187.5" fill="#0f1620"/><polygon points="199,184 193,180.5 193,187.5" fill="#0f1620"/><text x="129" y="204" text-anchor="middle" font-size="15" fill="#0f1620"><tspan font-style="italic">l</tspan></text><line x1="205" y1="91" x2="218" y2="91" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="199,91 205,87.5 205,94.5" fill="#0f1620"/><polygon points="224,91 218,87.5 218,94.5" fill="#0f1620"/><text x="229" y="96" text-anchor="start" font-size="15" fill="#0f1620"><tspan font-style="italic">x</tspan></text></svg>
+
+a) Visa att ramens bredd är $x = \\dfrac{\\sqrt{l^2 + 6lh + h^2} - (l + h)}{4}$.<br>b) Bestäm ramens bredd när tavlan är 40 cm lång och 30 cm hög. Svara i cm med två värdesiffror.`,
+            answer: { value: 7.1, unit: 'cm', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 7.1, unit: 'cm', tol: 0.02, etikett: 'ramens bredd' },
+            ],
+            solution: `**a)** Tavlan med ram är en större rektangel. Ramen lägger till $x$ på båda sidor, så den yttre rektangeln har längden $l + 2x$ och höjden $h + 2x$.
+
+Ramens area är den yttre rektangelns area minus tavlans area. Att den ska vara lika stor som tavlans area $lh$ ger
+
+$$ (l + 2x)(h + 2x) - lh = lh $$
+
+Vi adderar $lh$ till båda led och multiplicerar ihop parenteserna:
+
+$$ (l + 2x)(h + 2x) = 2lh $$
+
+$$ lh + 2lx + 2hx + 4x^2 = 2lh $$
+
+Vi subtraherar $2lh$ från båda led och samlar $x$-termerna:
+
+$$ 4x^2 + 2(l + h)x - lh = 0 $$
+
+Det är en andragradsekvation i $x$ med koefficienterna $4$, $2(l + h)$ och $-lh$ (bokstäverna $l$ och $h$ är konstanter här). *abc*-formeln ger
+
+$$ x = -\\frac{2(l + h)}{2 \\cdot 4} \\pm \\frac{\\sqrt{4(l + h)^2 - 4 \\cdot 4 \\cdot (-lh)}}{2 \\cdot 4} = -\\frac{l + h}{4} \\pm \\frac{\\sqrt{4(l + h)^2 + 16lh}}{8} $$
+
+Under rottecknet bryter vi ut 4 och drar roten ur den:
+
+$$ \\sqrt{4(l + h)^2 + 16lh} = \\sqrt{4\\left((l + h)^2 + 4lh\\right)} = 2\\sqrt{(l + h)^2 + 4lh} $$
+
+och med första kvadreringsregeln är $(l + h)^2 + 4lh = l^2 + 2lh + h^2 + 4lh = l^2 + 6lh + h^2$. Alltså
+
+$$ x = -\\frac{l + h}{4} \\pm \\frac{2\\sqrt{l^2 + 6lh + h^2}}{8} = \\frac{-(l + h) \\pm \\sqrt{l^2 + 6lh + h^2}}{4} $$
+
+Med minustecknet blir båda termerna i täljaren negativa och $x < 0$, vilket är omöjligt för en bredd. Med plustecknet är $x > 0$, eftersom $l^2 + 6lh + h^2 > l^2 + 2lh + h^2 = (l + h)^2$ och roten därför är större än $l + h$. Ramens bredd är alltså
+
+$$ x = \\frac{\\sqrt{l^2 + 6lh + h^2} - (l + h)}{4} $$
+
+vilket skulle visas.
+
+**b)** Vi sätter in $l = 40$ och $h = 30$:
+
+$$ l^2 + 6lh + h^2 = 1\\,600 + 7\\,200 + 900 = 9\\,700 $$
+
+$$ x = \\frac{\\sqrt{9\\,700} - 70}{4} \\approx \\frac{98{,}489 - 70}{4} \\approx 7{,}122 $$
+
+Rimlighet: den yttre rektangeln blir ungefär $54{,}2 \\cdot 44{,}2 \\approx 2\\,400$ cm², vilket är dubbla tavlans area $40 \\cdot 30 = 1\\,200$ cm². Då är ramens area lika stor som tavlans, precis som det ska vara.
+
+**Svar:** Ramens bredd är ungefär 7,1 cm.`,
+        },
+        {
+            level: 3,
+            question: `Låt $x_1$ och $x_2$ vara lösningarna till ekvationen $2x^2 - 6x + 1 = 0$. Bestäm det exakta värdet av $x_1^2 + x_2^2$.`,
+            answer: { value: 8, unit: '', tol: 0 },
+            solution: `Lösningarna är irrationella, så vi räknar med de exakta uttrycken i stället för med avrundade tal. Med $a = 2$, $b = -6$ och $c = 1$ ger *abc*-formeln
+
+$$ x = -\\frac{-6}{2 \\cdot 2} \\pm \\frac{\\sqrt{(-6)^2 - 4 \\cdot 2 \\cdot 1}}{2 \\cdot 2} = \\frac{6}{4} \\pm \\frac{\\sqrt{36 - 8}}{4} = \\frac{3}{2} \\pm \\frac{\\sqrt{28}}{4} $$
+
+Eftersom $\\sqrt{28} = \\sqrt{4 \\cdot 7} = 2\\sqrt{7}$ blir
+
+$$ x = \\frac{3}{2} \\pm \\frac{2\\sqrt{7}}{4} = \\frac{3 \\pm \\sqrt{7}}{2} $$
+
+Vi kvadrerar båda lösningarna med kvadreringsreglerna:
+
+$$ x_1^2 = \\left(\\frac{3 - \\sqrt{7}}{2}\\right)^2 = \\frac{9 - 6\\sqrt{7} + 7}{4} \\qquad x_2^2 = \\left(\\frac{3 + \\sqrt{7}}{2}\\right)^2 = \\frac{9 + 6\\sqrt{7} + 7}{4} $$
+
+När vi adderar tar termerna $-6\\sqrt{7}$ och $+6\\sqrt{7}$ ut varandra:
+
+$$ x_1^2 + x_2^2 = \\frac{9 + 7 + 9 + 7}{4} = \\frac{32}{4} = 8 $$
+
+Rimlighet: $x_1 \\approx 0{,}18$ och $x_2 \\approx 2{,}82$ ger $x_1^2 + x_2^2 \\approx 0{,}03 + 7{,}97 = 8{,}00$.
+
+(Den som känner till sambanden $x_1 + x_2 = -\\dfrac{b}{a} = 3$ och $x_1 \\cdot x_2 = \\dfrac{c}{a} = \\dfrac{1}{2}$ kan också räkna $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 9 - 1 = 8$.)
+
+**Svar:** $x_1^2 + x_2^2 = 8$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $3x^2 + bx - 2 = 0$, där $b$ är en konstant, har två lösningar som skiljer sig åt med $\\dfrac{7}{3}$. Bestäm $b$.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-5, 5], unit: '', etikett: '$b =$' },
+            ],
+            solution: `Vi löser ekvationen med *abc*-formeln och låter $b$ stå kvar som en bokstav. Här är $a = 3$, $b = b$ och $c = -2$:
+
+$$ x = -\\frac{b}{2 \\cdot 3} \\pm \\frac{\\sqrt{b^2 - 4 \\cdot 3 \\cdot (-2)}}{2 \\cdot 3} = -\\frac{b}{6} \\pm \\frac{\\sqrt{b^2 + 24}}{6} $$
+
+Eftersom $b^2 + 24 > 0$ för alla $b$ finns alltid två olika lösningar. Nämnaren 6 är positiv, så den största lösningen får plustecknet och den minsta minustecknet:
+
+$$ x_1 = -\\frac{b}{6} - \\frac{\\sqrt{b^2 + 24}}{6} \\qquad x_2 = -\\frac{b}{6} + \\frac{\\sqrt{b^2 + 24}}{6} $$
+
+Skillnaden mellan lösningarna är den största minus den minsta. Termerna $-\\dfrac{b}{6}$ tar ut varandra, och kvar blir två rottermer:
+
+$$ x_2 - x_1 = \\frac{\\sqrt{b^2 + 24}}{6} + \\frac{\\sqrt{b^2 + 24}}{6} = \\frac{2\\sqrt{b^2 + 24}}{6} = \\frac{\\sqrt{b^2 + 24}}{3} $$
+
+Skillnaden ska vara $\\dfrac{7}{3}$, vilket ger ekvationen
+
+$$ \\frac{\\sqrt{b^2 + 24}}{3} = \\frac{7}{3} $$
+
+Vi multiplicerar båda led med 3:
+
+$$ \\sqrt{b^2 + 24} = 7 $$
+
+Båda led är positiva, så vi kan kvadrera båda led:
+
+$$ b^2 + 24 = 49 $$
+
+Vi subtraherar 24 från båda led:
+
+$$ b^2 = 25 $$
+
+$$ b = \\pm\\sqrt{25} $$
+
+$$ b = \\pm 5 $$
+
+Kontroll med $b = 5$: ekvationen $3x^2 + 5x - 2 = 0$ har lösningarna $x = -\\dfrac{5}{6} \\pm \\dfrac{7}{6}$, alltså $-2$ och $\\dfrac{1}{3}$, och $\\dfrac{1}{3} - (-2) = \\dfrac{7}{3}$. Med $b = -5$ blir lösningarna $2$ och $-\\dfrac{1}{3}$, med samma skillnad. Båda värdena fungerar.
+
+**Svar:** $b = -5$ eller $b = 5$`,
+        },
+        {
+            level: 3,
+            question: `Betrakta ekvationen $(x - m)(x - n) = 1$, där $m$ och $n$ är konstanter.<br>a) Visa att ekvationen har två olika reella lösningar för alla värden på $m$ och $n$.<br>b) Visa att den största lösningen alltid är större än både $m$ och $n$.<br>c) Lös ekvationen exakt när $m = 1$ och $n = 4$. Ange också lösningarna avrundade till två decimaler.`,
+            answer: { value: 4.30, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', values: [0.70, 4.30], unit: '', tol: 0.01, etikett: '$x \\approx$' },
+            ],
+            solution: `**a)** Vi multiplicerar ihop parenteserna i vänster led:
+
+$$ x^2 - nx - mx + mn = 1 $$
+
+Vi subtraherar 1 från båda led och samlar $x$-termerna, så att ekvationen får formen $ax^2 + bx + c = 0$:
+
+$$ x^2 - (m + n)x + (mn - 1) = 0 $$
+
+Här är $a = 1$, $b = -(m + n)$ och $c = mn - 1$. *abc*-formeln ger
+
+$$ x = \\frac{m + n}{2} \\pm \\frac{\\sqrt{(m + n)^2 - 4(mn - 1)}}{2} $$
+
+Vi förenklar uttrycket under rottecknet med första kvadreringsregeln:
+
+$$ (m + n)^2 - 4(mn - 1) = m^2 + 2mn + n^2 - 4mn + 4 = m^2 - 2mn + n^2 + 4 $$
+
+De tre första termerna är andra kvadreringsregeln baklänges:
+
+$$ m^2 - 2mn + n^2 + 4 = (m - n)^2 + 4 $$
+
+En kvadrat är aldrig negativ, så $(m - n)^2 \\geq 0$ och uttrycket under rottecknet är minst 4. Det är alltså positivt för alla $m$ och $n$, och ekvationen har två olika reella lösningar:
+
+$$ x = \\frac{m + n}{2} \\pm \\frac{\\sqrt{(m - n)^2 + 4}}{2} $$
+
+**b)** Den största lösningen är den med plustecknet:
+
+$$ x_2 = \\frac{m + n}{2} + \\frac{\\sqrt{(m - n)^2 + 4}}{2} $$
+
+Eftersom $(m - n)^2 + 4 > (m - n)^2$ är roten större än $\\sqrt{(m - n)^2} = |m - n|$. Alltså gäller
+
+$$ x_2 > \\frac{m + n}{2} + \\frac{|m - n|}{2} $$
+
+Högerledet är det största av talen $m$ och $n$. Om $m \\geq n$ är $|m - n| = m - n$, och högerledet blir $\\dfrac{m + n + m - n}{2} = m$. Om $m < n$ är $|m - n| = n - m$, och högerledet blir $\\dfrac{m + n + n - m}{2} = n$. I båda fallen är $x_2$ större än det största av $m$ och $n$, och därmed större än båda.
+
+(På samma sätt är den minsta lösningen mindre än både $m$ och $n$.)
+
+**c)** Med $m = 1$ och $n = 4$ blir $\\dfrac{m + n}{2} = \\dfrac{5}{2}$ och $(m - n)^2 + 4 = 9 + 4 = 13$. Formeln från a) ger
+
+$$ x = \\frac{5}{2} \\pm \\frac{\\sqrt{13}}{2} = \\frac{5 \\pm \\sqrt{13}}{2} $$
+
+Med räknare är $\\sqrt{13} \\approx 3{,}6056$, så
+
+$$ x_1 = \\frac{5 - \\sqrt{13}}{2} \\approx 0{,}70 \\qquad x_2 = \\frac{5 + \\sqrt{13}}{2} \\approx 4{,}30 $$
+
+Den största lösningen, ungefär 4,30, är större än både 1 och 4, som b) säger. Kontroll: $(4{,}30 - 1)(4{,}30 - 4) = 3{,}30 \\cdot 0{,}30 \\approx 0{,}99$, vilket är 1 inom avrundningen.
+
+**Svar:** $x = \\dfrac{5 \\pm \\sqrt{13}}{2}$, det vill säga $x_1 \\approx 0{,}70$ och $x_2 \\approx 4{,}30$`,
         },
     ],
 
@@ -130221,7 +136044,7 @@ Ekvationen saknar alltså lösningar för alla $c > 2$. Det minsta heltalet stö
 
 $$ x = -3 \\pm \\sqrt{3^2 - 10} = -3 \\pm \\sqrt{-1} $$
 
-Diskriminanten är **negativ** (−1) — roten ur ett negativt tal saknar (reellt) värde, så ekvationen saknar lösningar.
+Diskriminanten är **negativ** (−1). Roten ur ett negativt tal saknar (reellt) värde, så ekvationen saknar lösningar.
 
 **Svar:** 0 lösningar`,
         },
@@ -130247,15 +136070,15 @@ Diskriminanten är **positiv** (9), så ekvationen har två lösningar ($x = -1$
                 `Ekvationen har två lösningar`,
             ],
             correct: 1,
-            solution: `Med diskriminanten 0 blir *pq*-formeln $x = -\\dfrac{p}{2} \\pm \\sqrt{0}$ — plus och minus ger samma värde, så det finns exakt en lösning (en dubbelrot).
+            solution: `Med diskriminanten 0 blir *pq*-formeln $x = -\\dfrac{p}{2} \\pm \\sqrt{0}$. Plus och minus ger samma värde, så det finns exakt en lösning (en dubbelrot).
 
-Att diskriminanten är 0 betyder inte att lösningen är 0 — lösningen är $-\\dfrac{p}{2}$.
+Att diskriminanten är 0 betyder inte att lösningen är 0. Lösningen är $-\\dfrac{p}{2}$.
 
 **Svar:** Ekvationen har exakt en lösning (dubbelrot).`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Hur många lösningar har ekvationen $2x^2 + 4x + 2 = 0$?`,
             answer: { value: 1, unit: '' },
             solution: `Dividera båda led med 2 för att kunna använda *pq*-formeln:
@@ -130264,7 +136087,7 @@ $$ x^2 + 2x + 1 = 0 $$
 
 $$ x = -1 \\pm \\sqrt{1^2 - 1} = -1 \\pm \\sqrt{0} $$
 
-Diskriminanten är **noll** — ekvationen har exakt en lösning ($x = -1$, en dubbelrot).
+Diskriminanten är **noll**, så ekvationen har exakt en lösning ($x = -1$, en dubbelrot).
 
 **Svar:** 1 lösning`,
         },
@@ -130286,10 +136109,10 @@ $$ 25 - a = 0 \\iff a = 25 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ekvationen $x^2 + 6x + q = 0$ har **två** lösningar. Ange det största heltal $q$ som är möjligt.`,
             answer: { value: 8, unit: '' },
-            solution: `Nyckelinsikten: "två lösningar" är ett villkor på diskriminantens **tecken**, inte ett enskilt värde — det ger en olikhet.
+            solution: `Nyckelinsikten: "två lösningar" är ett villkor på diskriminantens **tecken**, inte ett enskilt värde. Det ger en olikhet.
 
 *pq*-formeln ger
 
@@ -130301,9 +136124,594 @@ $$ 9 - q > 0 \\iff q < 9 $$
 
 Största heltalet mindre än 9 är 8.
 
-(Kontroll: $q = 9$ ger diskriminanten 0 — bara EN lösning, så 9 duger inte.)
+(Kontroll: $q = 9$ ger diskriminanten 0, alltså bara EN lösning, så 9 duger inte.)
 
 **Svar:** $q = 8$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `I hur många punkter möter grafen till $y = x^2 + 3x + 2{,}25$ $x$-axeln?`,
+            answer: { value: 1, unit: '', tol: 0 },
+            solution: `På $x$-axeln är $y = 0$. Grafens punkter på $x$-axeln är alltså lösningarna till ekvationen
+
+$$ x^2 + 3x + 2{,}25 = 0 $$
+
+Den står redan på formen $x^2 + px + q = 0$ med $p = 3$ och $q = 2{,}25$. Vi påbörjar en lösning med *pq*-formeln:
+
+$$ x = -1{,}5 \\pm \\sqrt{1{,}5^2 - 2{,}25} = -1{,}5 \\pm \\sqrt{2{,}25 - 2{,}25} = -1{,}5 \\pm \\sqrt{0} $$
+
+Diskriminanten (talet under rottecknet) är **noll**. Plus och minus ger då samma värde, så ekvationen har en enda lösning, $x = -1{,}5$, en så kallad dubbelrot. Grafen nuddar $x$-axeln i en enda punkt, $(-1{,}5,\\ 0)$.
+
+**Svar:** 1 punkt`,
+        },
+        {
+            level: 1,
+            question: `Vilken av ekvationerna saknar lösningar?`,
+            choices: [
+                `$x^2 + 4x - 5 = 0$`,
+                `$x^2 + 4x + 4 = 0$`,
+                `$x^2 + 4x + 7 = 0$`,
+                `$x^2 - 4x + 3 = 0$`,
+            ],
+            correct: 2,
+            solution: `Vi räknar bara ut diskriminanten $\\left(\\dfrac{p}{2}\\right)^2 - q$ för varje ekvation och tittar på tecknet.
+
+- $x^2 + 4x - 5 = 0$: $\\;2^2 - (-5) = 4 + 5 = 9$, positiv, två lösningar.
+- $x^2 + 4x + 4 = 0$: $\\;2^2 - 4 = 0$, noll, en lösning.
+- $x^2 + 4x + 7 = 0$: $\\;2^2 - 7 = 4 - 7 = -3$, negativ, inga lösningar.
+- $x^2 - 4x + 3 = 0$: $\\;(-2)^2 - 3 = 4 - 3 = 1$, positiv, två lösningar.
+
+Bara den tredje ekvationen har en negativ diskriminant.
+
+**Svar:** $x^2 + 4x + 7 = 0$`,
+        },
+        {
+            level: 1,
+            question: `Ange antalet lösningar till<br>a)&nbsp;$x^2 + 8x + 15 = 0$&emsp;&emsp;b)&nbsp;$x^2 - 2x + 6 = 0$&emsp;&emsp;c)&nbsp;$x^2 + 14x + 49 = 0$`,
+            answer: { value: 2, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', tol: 0, etikett: 'antal lösningar' },
+                { del: 'b', value: 0, unit: '', tol: 0, etikett: 'antal lösningar' },
+                { del: 'c', value: 1, unit: '', tol: 0, etikett: 'antal lösningar' },
+            ],
+            solution: `I alla tre deluppgifterna påbörjar vi en lösning med *pq*-formeln, men räknar bara ut talet under rottecknet.
+
+**a)** Här är $p = 8$ och $q = 15$:
+
+$$ x = -4 \\pm \\sqrt{4^2 - 15} = -4 \\pm \\sqrt{16 - 15} = -4 \\pm \\sqrt{1} $$
+
+Diskriminanten är **positiv** (1), så ekvationen har två lösningar.
+
+**Svar:** 2
+
+**b)** Här är $p = -2$ och $q = 6$:
+
+$$ x = 1 \\pm \\sqrt{1^2 - 6} = 1 \\pm \\sqrt{1 - 6} = 1 \\pm \\sqrt{-5} $$
+
+Diskriminanten är **negativ** (−5), så ekvationen saknar lösningar.
+
+**Svar:** 0
+
+**c)** Här är $p = 14$ och $q = 49$:
+
+$$ x = -7 \\pm \\sqrt{7^2 - 49} = -7 \\pm \\sqrt{49 - 49} = -7 \\pm \\sqrt{0} $$
+
+Diskriminanten är **noll**, så ekvationen har en lösning (en dubbelrot).
+
+**Svar:** 1`,
+        },
+        {
+            level: 1,
+            question: `Diskriminanten till ekvationen $x^2 - 6x + c = 0$ är $-2$.<br>a) Hur många gånger skär grafen till $y = x^2 - 6x + c$ $x$-axeln?<br>b) Bestäm konstanten $c$.`,
+            answer: { value: 11, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 0, unit: '', tol: 0, etikett: 'antal skärningspunkter' },
+                { del: 'b', value: 11, unit: '', tol: 0, etikett: '$c =$' },
+            ],
+            solution: `**a)** Grafen skär $x$-axeln där $y = 0$, alltså i ekvationens lösningar. Diskriminanten är negativ, så ekvationen $x^2 - 6x + c = 0$ saknar lösningar. Då skär grafen aldrig $x$-axeln.
+
+**Svar:** 0 gånger
+
+**b)** *pq*-formeln med $p = -6$ och $q = c$ ger
+
+$$ x = 3 \\pm \\sqrt{3^2 - c} = 3 \\pm \\sqrt{9 - c} $$
+
+Diskriminanten är alltså $9 - c$, och den ska vara $-2$:
+
+$$ 9 - c = -2 $$
+
+$$ 9 - c + c = -2 + c $$
+
+$$ 9 = -2 + c $$
+
+$$ 9 + 2 = -2 + c + 2 $$
+
+$$ 11 = c $$
+
+Kontroll: $9 - 11 = -2$. Det stämmer.
+
+**Svar:** $c = 11$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Hur många lösningar har ekvationen $(x - 3)^2 = 2x - 10$?`,
+            answer: { value: 0, unit: '', tol: 0 },
+            solution: `För att kunna använda *pq*-formeln måste ekvationen först skrivas på formen $x^2 + px + q = 0$. Vi utvecklar kvadraten med andra kvadreringsregeln:
+
+$$ x^2 - 6x + 9 = 2x - 10 $$
+
+Vi samlar alla termer i vänsterledet:
+
+$$ x^2 - 6x + 9 - 2x + 10 = 2x - 10 - 2x + 10 $$
+
+$$ x^2 - 8x + 19 = 0 $$
+
+*pq*-formeln med $p = -8$ och $q = 19$ ger
+
+$$ x = 4 \\pm \\sqrt{4^2 - 19} = 4 \\pm \\sqrt{16 - 19} = 4 \\pm \\sqrt{-3} $$
+
+Diskriminanten är **negativ** (−3), så ekvationen saknar lösningar.
+
+**Svar:** 0 lösningar`,
+        },
+        {
+            level: 2,
+            question: `För vilka värden på $k$ har ekvationen $x^2 + kx + 9 = 0$ en dubbelrot?`,
+            answer: { value: 6, unit: '', tol: 0, ignoreSign: true },
+            delsvar: [
+                { values: [6, -6], unit: '', tol: 0, etikett: '$k =$' },
+            ],
+            solution: `En dubbelrot betyder exakt en lösning, och det kräver att diskriminanten är noll. *pq*-formeln med $p = k$ och $q = 9$ ger
+
+$$ x = -\\frac{k}{2} \\pm \\sqrt{\\left(\\frac{k}{2}\\right)^2 - 9} $$
+
+Vi sätter diskriminanten lika med 0:
+
+$$ \\left(\\frac{k}{2}\\right)^2 - 9 = 0 $$
+
+$$ \\frac{k^2}{4} - 9 + 9 = 0 + 9 $$
+
+$$ \\frac{k^2}{4} = 9 $$
+
+$$ \\frac{k^2}{4} \\cdot 4 = 9 \\cdot 4 $$
+
+$$ k^2 = 36 $$
+
+$$ k = \\pm\\sqrt{36} $$
+
+$$ k = \\pm 6 $$
+
+Kontroll: $k = 6$ ger $x^2 + 6x + 9 = (x + 3)^2 = 0$ med dubbelroten $x = -3$, och $k = -6$ ger $(x - 3)^2 = 0$ med dubbelroten $x = 3$.
+
+**Svar:** $k = 6$ eller $k = -6$`,
+        },
+        {
+            level: 2,
+            question: `En rektangel har omkretsen $20\\ \\mathrm{cm}$.<br>a) Visa med hjälp av en diskriminant att rektangelns area inte kan vara $30\\ \\mathrm{cm^2}$.<br>b) Bestäm rektangelns sidor om arean är $21\\ \\mathrm{cm^2}$.`,
+            answer: { value: 7, unit: 'cm', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [3, 7], unit: 'cm', tol: 0, etikett: 'sidorna' },
+            ],
+            solution: `Vi kallar rektangelns ena sida $x$ cm. Två sidor tillsammans är halva omkretsen, $10\\ \\mathrm{cm}$, så den andra sidan är $(10 - x)$ cm. Arean är då $x(10 - x)$ cm².
+
+**a)** Arean är $30\\ \\mathrm{cm^2}$ om ekvationen
+
+$$ x(10 - x) = 30 $$
+
+har någon lösning. Vi multiplicerar in $x$ och skriver ekvationen på formen $x^2 + px + q = 0$:
+
+$$ 10x - x^2 = 30 $$
+
+$$ 10x - x^2 - 30 = 30 - 30 $$
+
+$$ -x^2 + 10x - 30 = 0 $$
+
+$$ \\frac{-x^2}{-1} + \\frac{10x}{-1} - \\frac{30}{-1} = \\frac{0}{-1} $$
+
+$$ x^2 - 10x + 30 = 0 $$
+
+*pq*-formeln med $p = -10$ och $q = 30$ ger
+
+$$ x = 5 \\pm \\sqrt{5^2 - 30} = 5 \\pm \\sqrt{25 - 30} = 5 \\pm \\sqrt{-5} $$
+
+Diskriminanten är **negativ** (−5), så ekvationen saknar lösningar. Det finns alltså ingen sida $x$ som ger arean $30\\ \\mathrm{cm^2}$.
+
+**Svar:** Ekvationen $x^2 - 10x + 30 = 0$ har negativ diskriminant och saknar lösningar, så arean kan inte vara $30\\ \\mathrm{cm^2}$.
+
+**b)** Samma omskrivning med arean 21 ger
+
+$$ x^2 - 10x + 21 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 5 \\pm \\sqrt{5^2 - 21} = 5 \\pm \\sqrt{4} = 5 \\pm 2 $$
+
+$$ x_1 = 3 \\qquad x_2 = 7 $$
+
+Om den ena sidan är 3 cm är den andra $10 - 3 = 7$ cm, och tvärtom. Båda lösningarna beskriver alltså samma rektangel. Kontroll: omkretsen är $2 \\cdot 3 + 2 \\cdot 7 = 20$ cm och arean $3 \\cdot 7 = 21$ cm².
+
+**Svar:** $3\\ \\mathrm{cm}$ och $7\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till $f(x) = x^2 - 4x + 3$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 196 244" width="286" height="357" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till f(x) i ett koordinatsystem. Parabeln öppnar sig uppåt och skär x-axeln i två punkter."><line x1="26" y1="22" x2="26" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="74" y1="22" x2="74" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="98" y1="22" x2="98" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="122" y1="22" x2="122" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="146" y1="22" x2="146" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170" y1="22" x2="170" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="226" x2="182" y2="226" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="202" x2="182" y2="202" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="154" x2="182" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="130" x2="182" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="106" x2="182" y2="106" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="82" x2="182" y2="82" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="58" x2="182" y2="58" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="34" x2="182" y2="34" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="178" x2="182" y2="178" stroke="#1f2530" stroke-width="1.6"/><polygon points="190,178 180,173.5 180,182.5" fill="#1f2530"/><line x1="50" y1="238" x2="50" y2="22" stroke="#1f2530" stroke-width="1.6"/><polygon points="50,14 45.5,24 54.5,24" fill="#1f2530"/><text x="188" y="194" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="59" y="21" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="23" y="192" font-size="11" text-anchor="middle" fill="#1f2530">−1</text><text x="68" y="192" font-size="11" text-anchor="middle" fill="#1f2530">1</text><text x="98" y="192" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="128" y="192" font-size="11" text-anchor="middle" fill="#1f2530">3</text><text x="146" y="192" font-size="11" text-anchor="middle" fill="#1f2530">4</text><text x="170" y="192" font-size="11" text-anchor="middle" fill="#1f2530">5</text><text x="45" y="230" font-size="11" text-anchor="end" fill="#1f2530">−2</text><text x="45" y="206" font-size="11" text-anchor="end" fill="#1f2530">−1</text><text x="45" y="158" font-size="11" text-anchor="end" fill="#1f2530">1</text><text x="45" y="134" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="45" y="110" font-size="11" text-anchor="end" fill="#1f2530">3</text><text x="55" y="86" font-size="11" text-anchor="start" fill="#1f2530">4</text><text x="55" y="62" font-size="11" text-anchor="start" fill="#1f2530">5</text><text x="55" y="38" font-size="11" text-anchor="start" fill="#1f2530">6</text><path d="M 33.2,26.8 L 34.0,31.2 L 34.8,35.5 L 35.6,39.7 L 36.4,43.9 L 37.2,48.0 L 38.0,52.1 L 38.8,56.1 L 39.6,60.1 L 40.5,64.0 L 41.3,67.9 L 42.1,71.7 L 42.9,75.4 L 43.7,79.1 L 44.5,82.8 L 45.3,86.3 L 46.1,89.9 L 46.9,93.3 L 47.7,96.8 L 48.6,100.1 L 49.4,103.4 L 50.2,106.7 L 51.0,109.9 L 51.8,113.1 L 52.6,116.2 L 53.4,119.2 L 54.2,122.2 L 55.0,125.1 L 55.9,128.0 L 56.7,130.8 L 57.5,133.6 L 58.3,136.3 L 59.1,138.9 L 59.9,141.5 L 60.7,144.1 L 61.5,146.6 L 62.3,149.0 L 63.1,151.4 L 64.0,153.7 L 64.8,156.0 L 65.6,158.2 L 66.4,160.4 L 67.2,162.5 L 68.0,164.5 L 68.8,166.5 L 69.6,168.5 L 70.4,170.4 L 71.3,172.2 L 72.1,174.0 L 72.9,175.7 L 73.7,177.4 L 74.5,179.0 L 75.3,180.5 L 76.1,182.0 L 76.9,183.5 L 77.7,184.9 L 78.5,186.2 L 79.4,187.5 L 80.2,188.8 L 81.0,189.9 L 81.8,191.1 L 82.6,192.1 L 83.4,193.1 L 84.2,194.1 L 85.0,195.0 L 85.8,195.8 L 86.7,196.6 L 87.5,197.4 L 88.3,198.1 L 89.1,198.7 L 89.9,199.3 L 90.7,199.8 L 91.5,200.2 L 92.3,200.7 L 93.1,201.0 L 93.9,201.3 L 94.8,201.6 L 95.6,201.8 L 96.4,201.9 L 97.2,202.0 L 98.0,202.0 L 98.8,202.0 L 99.6,201.9 L 100.4,201.8 L 101.2,201.6 L 102.1,201.3 L 102.9,201.0 L 103.7,200.7 L 104.5,200.2 L 105.3,199.8 L 106.1,199.3 L 106.9,198.7 L 107.7,198.1 L 108.5,197.4 L 109.3,196.6 L 110.2,195.8 L 111.0,195.0 L 111.8,194.1 L 112.6,193.1 L 113.4,192.1 L 114.2,191.1 L 115.0,189.9 L 115.8,188.8 L 116.6,187.5 L 117.5,186.2 L 118.3,184.9 L 119.1,183.5 L 119.9,182.0 L 120.7,180.5 L 121.5,179.0 L 122.3,177.4 L 123.1,175.7 L 123.9,174.0 L 124.7,172.2 L 125.6,170.4 L 126.4,168.5 L 127.2,166.5 L 128.0,164.5 L 128.8,162.5 L 129.6,160.4 L 130.4,158.2 L 131.2,156.0 L 132.0,153.7 L 132.9,151.4 L 133.7,149.0 L 134.5,146.6 L 135.3,144.1 L 136.1,141.5 L 136.9,138.9 L 137.7,136.3 L 138.5,133.6 L 139.3,130.8 L 140.1,128.0 L 141.0,125.1 L 141.8,122.2 L 142.6,119.2 L 143.4,116.2 L 144.2,113.1 L 145.0,109.9 L 145.8,106.7 L 146.6,103.4 L 147.4,100.1 L 148.3,96.8 L 149.1,93.3 L 149.9,89.9 L 150.7,86.3 L 151.5,82.8 L 152.3,79.1 L 153.1,75.4 L 153.9,71.7 L 154.7,67.9 L 155.5,64.0 L 156.4,60.1 L 157.2,56.1 L 158.0,52.1 L 158.8,48.0 L 159.6,43.9 L 160.4,39.7 L 161.2,35.5 L 162.0,31.2 L 162.8,26.8" fill="none" stroke="#2563a8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+
+a) För vilket värde på $k$ har ekvationen $f(x) = k$ exakt en lösning?<br>b) För vilka värden på $k$ har ekvationen $f(x) = k$ två lösningar?`,
+            answer: { value: -1, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: -1, unit: '', tol: 0, etikett: '$k =$' },
+                { del: 'b', olikhet: 'x > -1', etikett: '$k$' },
+            ],
+            solution: `Ekvationen $f(x) = k$ betyder att vi söker de $x$ där grafen har höjden $k$. Grafiskt är det skärningspunkterna mellan parabeln och den vågräta linjen $y = k$. Algebraiskt skriver vi ekvationen på formen $x^2 + px + q = 0$:
+
+$$ x^2 - 4x + 3 = k $$
+
+$$ x^2 - 4x + 3 - k = k - k $$
+
+$$ x^2 - 4x + (3 - k) = 0 $$
+
+*pq*-formeln med $p = -4$ och $q = 3 - k$ ger
+
+$$ x = 2 \\pm \\sqrt{2^2 - (3 - k)} = 2 \\pm \\sqrt{4 - 3 + k} = 2 \\pm \\sqrt{1 + k} $$
+
+**a)** Exakt en lösning kräver att diskriminanten är noll:
+
+$$ 1 + k = 0 $$
+
+$$ 1 + k - 1 = 0 - 1 $$
+
+$$ k = -1 $$
+
+Det stämmer med grafen: parabelns minimipunkt ligger i $(2,\\ -1)$, och den vågräta linjen $y = -1$ nuddar parabeln just där.
+
+**Svar:** $k = -1$
+
+**b)** Två lösningar kräver att diskriminanten är positiv:
+
+$$ 1 + k > 0 $$
+
+$$ 1 + k - 1 > 0 - 1 $$
+
+$$ k > -1 $$
+
+I figuren ser vi samma sak: varje vågrät linje ovanför minimipunkten skär parabeln två gånger, en gång på var sida om symmetrilinjen $x = 2$.
+
+**Svar:** $k > -1$`,
+        },
+        {
+            level: 2,
+            question: `I ekvationen $x^2 + px + q = 0$ är $p$ ett godtyckligt tal och $q$ ett negativt tal. Vilket påstående är sant?`,
+            choices: [
+                `Ekvationen saknar alltid lösningar`,
+                `Antalet lösningar beror på värdet av $p$`,
+                `Ekvationen kan ha exakt en lösning`,
+                `Ekvationen har alltid två lösningar`,
+            ],
+            correct: 3,
+            solution: `Diskriminanten till ekvationen är
+
+$$ \\left(\\frac{p}{2}\\right)^2 - q $$
+
+Vi undersöker de två termerna var för sig.
+
+- $\\left(\\dfrac{p}{2}\\right)^2$ är en kvadrat, och en kvadrat är aldrig negativ. Den är alltså större än eller lika med 0.
+- $q$ är negativt, så $-q$ är **positivt**.
+
+Diskriminanten är summan av ett tal som är minst 0 och ett positivt tal. Den är därför alltid positiv, vilket värde $p$ än har, och ekvationen har alltid två lösningar.
+
+Exempel: $x^2 + 0x - 4 = 0$ har diskriminanten $0 + 4 = 4$ och lösningarna $x = \\pm 2$.
+
+**Svar:** Ekvationen har alltid två lösningar`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Ekvationen $x^2 + kx + k + 3 = 0$ innehåller konstanten $k$ på två ställen.<br>a) För vilka värden på $k$ har ekvationen exakt en lösning?<br>b) För vilka värden på $k$ saknar ekvationen lösningar?`,
+            answer: { value: 6, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [6, -2], unit: '', tol: 0, etikett: '$k =$' },
+                { del: 'b', olikhet: '-2 < x < 6', etikett: '$k$' },
+            ],
+            solution: `Ekvationen står på formen $x^2 + px + q = 0$ med $p = k$ och $q = k + 3$. *pq*-formeln ger
+
+$$ x = -\\frac{k}{2} \\pm \\sqrt{\\left(\\frac{k}{2}\\right)^2 - (k + 3)} $$
+
+Diskriminanten är alltså
+
+$$ D(k) = \\frac{k^2}{4} - k - 3 $$
+
+Antalet lösningar beror på tecknet hos $D(k)$, och $D(k)$ är själv ett andragradsuttryck i $k$. Vi tar först reda på var det är noll.
+
+**a)** Exakt en lösning kräver $D(k) = 0$:
+
+$$ \\frac{k^2}{4} - k - 3 = 0 $$
+
+$$ 4 \\cdot \\frac{k^2}{4} - 4 \\cdot k - 4 \\cdot 3 = 4 \\cdot 0 $$
+
+$$ k^2 - 4k - 12 = 0 $$
+
+*pq*-formeln (nu med $k$ som variabel) ger
+
+$$ k = 2 \\pm \\sqrt{2^2 + 12} = 2 \\pm \\sqrt{16} = 2 \\pm 4 $$
+
+$$ k_1 = -2 \\qquad k_2 = 6 $$
+
+Kontroll: $k = 6$ ger $x^2 + 6x + 9 = (x + 3)^2 = 0$ och $k = -2$ ger $x^2 - 2x + 1 = (x - 1)^2 = 0$. Båda har en dubbelrot.
+
+**Svar:** $k = -2$ eller $k = 6$
+
+**b)** Ekvationen saknar lösningar när $D(k) < 0$. Uttrycket $D(k) = \\dfrac{1}{4}(k^2 - 4k - 12) = \\dfrac{1}{4}(k + 2)(k - 6)$ har nollställena $-2$ och $6$. Som funktion av $k$ är det en parabel som öppnar sig uppåt (koefficienten framför $k^2$ är positiv), så den är negativ **mellan** nollställena och positiv utanför dem.
+
+Kontroll med ett värde i intervallet: $k = 0$ ger ekvationen $x^2 + 3 = 0$, som saknar lösningar eftersom $x^2 + 3 \\geq 3$. Med ett värde utanför: $k = 10$ ger $D = 25 - 10 - 3 = 12 > 0$, alltså två lösningar.
+
+**Svar:** $-2 < k < 6$`,
+        },
+        {
+            level: 3,
+            question: `Undersök hur antalet lösningar till ekvationen $kx^2 + 4x + 1 = 0$ beror på konstanten $k$, där $k \\neq 0$.<br>a) För vilket värde på $k$ har ekvationen exakt en lösning?<br>b) För vilka värden på $k$ saknar ekvationen lösningar?<br>c) För vilka värden på $k$ har ekvationen två lösningar?`,
+            answer: { value: 4, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', tol: 0, etikett: '$k =$' },
+                { del: 'b', olikhet: 'x > 4', etikett: '$k$' },
+                { del: 'c', olikhet: 'x < 0 eller 0 < x < 4', etikett: '$k$' },
+            ],
+            solution: `För att kunna använda *pq*-formeln måste koefficienten framför $x^2$ vara 1. Eftersom $k \\neq 0$ får vi dividera båda led med $k$:
+
+$$ \\frac{kx^2}{k} + \\frac{4x}{k} + \\frac{1}{k} = \\frac{0}{k} $$
+
+$$ x^2 + \\frac{4}{k}x + \\frac{1}{k} = 0 $$
+
+Här är $p = \\dfrac{4}{k}$, så $\\dfrac{p}{2} = \\dfrac{2}{k}$, och $q = \\dfrac{1}{k}$. Diskriminanten blir
+
+$$ D = \\left(\\frac{2}{k}\\right)^2 - \\frac{1}{k} = \\frac{4}{k^2} - \\frac{k}{k^2} = \\frac{4 - k}{k^2} $$
+
+Nämnaren $k^2$ är alltid positiv när $k \\neq 0$. Diskriminantens tecken bestäms därför helt av täljaren $4 - k$.
+
+**a)** En lösning kräver $D = 0$, alltså $4 - k = 0$, vilket ger $k = 4$. Ekvationen blir då $4x^2 + 4x + 1 = (2x + 1)^2 = 0$ med dubbelroten $x = -0{,}5$.
+
+**Svar:** $k = 4$
+
+**b)** Inga lösningar kräver $D < 0$, alltså $4 - k < 0$, vilket ger $k > 4$. Kontroll: $k = 5$ ger $D = \\dfrac{-1}{25} < 0$.
+
+**Svar:** $k > 4$
+
+**c)** Två lösningar kräver $D > 0$, alltså $4 - k > 0$, vilket ger $k < 4$. Värdet $k = 0$ är uteslutet i uppgiften (då är ekvationen $4x + 1 = 0$, som inte är en andragradsekvation). Det gäller alltså alla negativa $k$ och alla $k$ mellan 0 och 4. Kontroll: $k = -1$ ger $D = \\dfrac{5}{1} = 5 > 0$.
+
+**Svar:** $k < 0$ eller $0 < k < 4$`,
+        },
+        {
+            level: 3,
+            question: `Bestäm ekvationerna för alla räta linjer genom punkten $(0,\\ 2)$ som tangerar parabeln $y = x^2 + 4x + 6$. Ange också tangeringspunkterna.`,
+            answer: { value: 8, unit: '', tol: 0 },
+            delsvar: [
+                { values: [0, 8], unit: '', tol: 0, etikett: 'linjernas lutning $k$' },
+            ],
+            solution: `En rät linje genom $(0,\\ 2)$ skär $y$-axeln i $y = 2$, så den kan skrivas $y = kx + 2$, där lutningen $k$ är okänd. (Den lodräta linjen $x = 0$ går också genom punkten, men den skär parabeln i exakt en punkt, $(0,\\ 6)$, utan att tangera den, så den räknas inte.) En linje som inte är lodrät tangerar parabeln när den har exakt en gemensam punkt med den.
+
+I en gemensam punkt har linjen och parabeln samma $y$-värde för samma $x$. De gemensamma punkterna är alltså lösningarna till
+
+$$ x^2 + 4x + 6 = kx + 2 $$
+
+Vi skriver ekvationen på formen $x^2 + px + q = 0$:
+
+$$ x^2 + 4x + 6 - kx - 2 = kx + 2 - kx - 2 $$
+
+$$ x^2 + (4 - k)x + 4 = 0 \\tag{1} $$
+
+Linjen tangerar parabeln precis när ekvation (1) har exakt en lösning, det vill säga när diskriminanten är noll. Med $p = 4 - k$ är $\\dfrac{p}{2} = \\dfrac{4 - k}{2}$, och *pq*-formeln ger
+
+$$ x = -\\frac{4 - k}{2} \\pm \\sqrt{\\left(\\frac{4 - k}{2}\\right)^2 - 4} $$
+
+Vi sätter diskriminanten lika med 0:
+
+$$ \\left(\\frac{4 - k}{2}\\right)^2 - 4 = 0 $$
+
+$$ \\left(\\frac{4 - k}{2}\\right)^2 = 4 $$
+
+$$ \\frac{4 - k}{2} = \\pm\\sqrt{4} $$
+
+$$ \\frac{4 - k}{2} = \\pm 2 $$
+
+$$ 4 - k = \\pm 4 $$
+
+$$ k = 0 \\quad \\text{eller} \\quad k = 8 $$
+
+Tangeringspunkterna: med diskriminanten 0 är lösningen till (1), $x^2 + (4 - k)x + 4 = 0$, bara $x = -\\dfrac{4 - k}{2}$.
+
+- $k = 0$: $x = -\\dfrac{4}{2} = -2$ och $y = 0 \\cdot (-2) + 2 = 2$. Punkten är $(-2,\\ 2)$.
+- $k = 8$: $x = -\\dfrac{4 - 8}{2} = 2$ och $y = 8 \\cdot 2 + 2 = 18$. Punkten är $(2,\\ 18)$.
+
+Kontroll i parabelns ekvation: $(-2)^2 + 4 \\cdot (-2) + 6 = 4 - 8 + 6 = 2$ och $2^2 + 4 \\cdot 2 + 6 = 4 + 8 + 6 = 18$. Båda punkterna ligger på parabeln.
+
+Rimlighet: punkten $(0,\\ 2)$ ligger under parabeln (där är parabelns höjd 6), och från en punkt under en parabel som öppnar sig uppåt kan man dra en tangent åt vardera hållet. Att vi får två linjer är alltså rimligt.
+
+**Svar:** $y = 2$ med tangeringspunkten $(-2,\\ 2)$ och $y = 8x + 2$ med tangeringspunkten $(2,\\ 18)$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^2 - 2ax + 2a - 1 = 0$ innehåller konstanten $a$. Vilket påstående om antalet lösningar är sant?`,
+            choices: [
+                `Två lösningar för alla $a$ utom $a = 1$, då en lösning`,
+                `Två lösningar för $a > 1$ och inga för $a < 1$`,
+                `Två lösningar för alla värden på $a$`,
+                `En lösning för $a = 1$ och inga för övriga $a$`,
+            ],
+            correct: 0,
+            solution: `Ekvationen står på formen $x^2 + px + q = 0$ med $p = -2a$ och $q = 2a - 1$. Då är $\\dfrac{p}{2} = -a$, och *pq*-formeln ger
+
+$$ x = a \\pm \\sqrt{(-a)^2 - (2a - 1)} = a \\pm \\sqrt{a^2 - 2a + 1} $$
+
+Diskriminanten $a^2 - 2a + 1$ känner vi igen från andra kvadreringsregeln:
+
+$$ a^2 - 2a + 1 = (a - 1)^2 $$
+
+En kvadrat är aldrig negativ. Diskriminanten kan alltså aldrig vara negativ, så ekvationen har **alltid** minst en lösning, och fallet "inga lösningar" förekommer inte. Det utesluter det andra och det fjärde påståendet.
+
+- Om $a = 1$ är diskriminanten $(1 - 1)^2 = 0$: en lösning, $x = 1$.
+- Om $a \\neq 1$ är $(a - 1)^2 > 0$: två lösningar.
+
+Det utesluter också det tredje påståendet, eftersom $a = 1$ bara ger en lösning.
+
+Vi kan till och med lösa ekvationen generellt. Roten ur $(a - 1)^2$ är $a - 1$ eller $1 - a$, och med $\\pm$ framför ger båda samma två lösningar:
+
+$$ x = a \\pm (a - 1) \\iff x = 2a - 1 \\quad \\text{eller} \\quad x = 1 $$
+
+De två lösningarna sammanfaller precis när $2a - 1 = 1$, alltså när $a = 1$. Det bekräftar slutsatsen.
+
+**Svar:** Två lösningar för alla $a$ utom $a = 1$, då en lösning`,
+        },
+        {
+            level: 3,
+            question: `En boll kastas rakt uppåt. Dess höjd $h$ meter över marken $t$ sekunder efter kastet ges av
+
+$$ h = -5t^2 + 20t + 1{,}5 $$
+
+a) Visa, med hjälp av en diskriminant, att bollen aldrig når höjden 25 meter.<br>b) Bestäm den största höjd som bollen når genom att undersöka för vilka höjder $H$ ekvationen $h = H$ har lösningar. Svara i meter.`,
+            answer: { value: 21.5, unit: 'm', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 21.5, unit: 'm', tol: 0.001, etikett: 'största höjden' },
+            ],
+            solution: `**a)** Bollen når höjden 25 m om ekvationen $-5t^2 + 20t + 1{,}5 = 25$ har någon lösning. Vi skriver den på formen $t^2 + pt + q = 0$:
+
+$$ -5t^2 + 20t + 1{,}5 - 25 = 25 - 25 $$
+
+$$ -5t^2 + 20t - 23{,}5 = 0 $$
+
+$$ \\frac{-5t^2}{-5} + \\frac{20t}{-5} - \\frac{23{,}5}{-5} = \\frac{0}{-5} $$
+
+$$ t^2 - 4t + 4{,}7 = 0 $$
+
+*pq*-formeln ger
+
+$$ t = 2 \\pm \\sqrt{2^2 - 4{,}7} = 2 \\pm \\sqrt{4 - 4{,}7} = 2 \\pm \\sqrt{-0{,}7} $$
+
+Diskriminanten är negativ, så ekvationen saknar lösningar. Det finns alltså ingen tidpunkt då bollen är 25 m över marken.
+
+**Svar:** Ekvationen saknar lösningar, så bollen når aldrig 25 m.
+
+**b)** Vi gör samma sak med en godtycklig höjd $H$. Ekvationen $h = H$ blir
+
+$$ -5t^2 + 20t + 1{,}5 = H $$
+
+$$ -5t^2 + 20t + 1{,}5 - H = 0 $$
+
+$$ t^2 - 4t + \\frac{H - 1{,}5}{5} = 0 $$
+
+*pq*-formeln ger
+
+$$ t = 2 \\pm \\sqrt{4 - \\frac{H - 1{,}5}{5}} $$
+
+Bollen når höjden $H$ bara om ekvationen har minst en lösning, alltså om diskriminanten är större än eller lika med 0. När $H$ växer minskar diskriminanten, så den största höjden är den där diskriminanten är exakt noll. Där finns bara en tidpunkt: bollen nuddar höjden och vänder.
+
+$$ 4 - \\frac{H - 1{,}5}{5} = 0 $$
+
+$$ 4 \\cdot 5 - \\frac{H - 1{,}5}{5} \\cdot 5 = 0 \\cdot 5 $$
+
+$$ 20 - (H - 1{,}5) = 0 $$
+
+$$ 21{,}5 - H = 0 $$
+
+$$ H = 21{,}5 $$
+
+Den enda lösningen är då $t = 2 \\pm \\sqrt{0} = 2$, alltså når bollen sin högsta punkt 2 sekunder efter kastet. Kontroll: $h = -5 \\cdot 2^2 + 20 \\cdot 2 + 1{,}5 = -20 + 40 + 1{,}5 = 21{,}5$.
+
+Rimlighet: 21,5 m är lägre än 25 m, vilket stämmer med a), och ett kast som tar 2 s upp till toppen är rimligt för ett hårt kast rakt uppåt.
+
+**Svar:** $21{,}5\\ \\mathrm{m}$`,
+        },
+        {
+            level: 3,
+            question: `Betrakta de två ekvationerna
+
+$$ x^2 + 4x + q = 0 \\qquad \\text{och} \\qquad x^2 - 2x - q = 0 $$
+
+där $q$ är samma konstant i båda.<br>a) Visa att minst en av ekvationerna har lösningar, vilket värde $q$ än har.<br>b) För vilka värden på $q$ har båda ekvationerna två lösningar var?<br>c) Finns det något värde på $q$ där båda ekvationerna har exakt en lösning var? Motivera.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', olikhet: '-1 < x < 4', etikett: '$q$' },
+                { del: 'c' },
+            ],
+            solution: `Vi kallar diskriminanterna $D_1$ och $D_2$. *pq*-formeln ger för den första ekvationen ($p = 4$)
+
+$$ x = -2 \\pm \\sqrt{2^2 - q} \\quad \\Rightarrow \\quad D_1 = 4 - q $$
+
+och för den andra ($p = -2$ och konstanttermen $-q$)
+
+$$ x = 1 \\pm \\sqrt{1^2 - (-q)} \\quad \\Rightarrow \\quad D_2 = 1 + q $$
+
+**a)** En ekvation saknar lösningar bara om dess diskriminant är negativ. Om båda skulle sakna lösningar skulle både $D_1 < 0$ och $D_2 < 0$, och då vore även summan negativ. Men summan är
+
+$$ D_1 + D_2 = (4 - q) + (1 + q) = 5 $$
+
+som är positiv för alla $q$. Två negativa tal kan inte ha summan 5, så minst en av diskriminanterna är positiv (eller noll), och den ekvationen har lösningar.
+
+**Svar:** Eftersom $D_1 + D_2 = 5 > 0$ kan inte båda diskriminanterna vara negativa samtidigt. Minst en av ekvationerna har alltså lösningar för varje $q$.
+
+**b)** Båda ekvationerna har två lösningar när båda diskriminanterna är positiva:
+
+$$ 4 - q > 0 \\iff q < 4 $$
+
+$$ 1 + q > 0 \\iff q > -1 $$
+
+Båda villkoren gäller samtidigt när $-1 < q < 4$. Kontroll: $q = 0$ ger $x^2 + 4x = 0$ med lösningarna $0$ och $-4$, och $x^2 - 2x = 0$ med lösningarna $0$ och $2$.
+
+**Svar:** $-1 < q < 4$
+
+**c)** Exakt en lösning kräver diskriminanten 0. Den första ekvationen kräver $4 - q = 0$, alltså $q = 4$, och den andra kräver $1 + q = 0$, alltså $q = -1$. Konstanten $q$ kan inte vara både 4 och $-1$ samtidigt. (Det följer också av a): om båda diskriminanterna vore 0 skulle summan vara 0, inte 5.)
+
+**Svar:** Nej, det skulle kräva att $q = 4$ och $q = -1$ på samma gång.`,
+        },
+        {
+            level: 3,
+            question: `För vilka värden på $q$ har ekvationen $x^2 - 6x + q = 0$ två lösningar som båda är positiva?`,
+            delsvar: [
+                { olikhet: '0 < x < 9', etikett: '$q$' },
+            ],
+            solution: `Två villkor ska vara uppfyllda samtidigt: ekvationen ska ha två lösningar, och den minsta av dem ska vara positiv (då är den största det också).
+
+*pq*-formeln med $p = -6$ ger
+
+$$ x = 3 \\pm \\sqrt{3^2 - q} = 3 \\pm \\sqrt{9 - q} $$
+
+**Villkor 1, två lösningar.** Diskriminanten ska vara positiv:
+
+$$ 9 - q > 0 $$
+
+$$ 9 - q + q > 0 + q $$
+
+$$ 9 > q $$
+
+**Villkor 2, båda lösningarna positiva.** Den största lösningen, $3 + \\sqrt{9 - q}$, är alltid positiv. Det räcker alltså att den minsta lösningen är positiv:
+
+$$ 3 - \\sqrt{9 - q} > 0 $$
+
+$$ 3 - \\sqrt{9 - q} + \\sqrt{9 - q} > 0 + \\sqrt{9 - q} $$
+
+$$ 3 > \\sqrt{9 - q} $$
+
+Båda leden är positiva, så olikheten behåller sin riktning när båda led kvadreras:
+
+$$ 9 > 9 - q $$
+
+$$ 9 + q > 9 - q + q $$
+
+$$ 9 + q > 9 $$
+
+$$ 9 + q - 9 > 9 - 9 $$
+
+$$ q > 0 $$
+
+Båda villkoren gäller samtidigt när $0 < q < 9$.
+
+Kontroll av gränserna: $q = 0$ ger $x^2 - 6x = x(x - 6) = 0$ med lösningarna $0$ och $6$, och 0 är inte positivt. $q = 9$ ger $(x - 3)^2 = 0$, bara en lösning. Ett värde inuti: $q = 5$ ger $x = 3 \\pm \\sqrt{4}$, alltså $1$ och $5$, båda positiva. Ett negativt $q$, till exempel $q = -7$, ger $x = 3 \\pm 4$, alltså $-1$ och $7$, och där är den ena lösningen negativ.
+
+**Svar:** $0 < q < 9$`,
         },
     ],
 
@@ -130317,7 +136725,7 @@ Största heltalet mindre än 9 är 8.
             level: 1,
             question: `Produkten av två på varandra följande positiva heltal är 72. Vilket är det **mindre** talet?`,
             answer: { value: 8, unit: '' },
-            solution: `Kalla det mindre talet $x$ — då är nästa heltal $x + 1$:
+            solution: `Kalla det mindre talet $x$. Då är nästa heltal $x + 1$:
 
 $$ x(x + 1) = 72 $$
 
@@ -130337,7 +136745,7 @@ Talen skulle vara positiva, så $x = 8$ (talen är 8 och 9; kontroll $8 \\cdot 9
             level: 1,
             question: `En rektangels bas är 5 cm längre än höjden. Arean är $84$ cm². Bestäm höjden. Svara i cm.`,
             answer: { value: 7, unit: 'cm' },
-            solution: `Kalla höjden $h$ cm — då är basen $(h + 5)$ cm. Arean ger
+            solution: `Kalla höjden $h$ cm. Då är basen $(h + 5)$ cm. Arean ger
 
 $$ h(h + 5) = 84 $$
 
@@ -130400,7 +136808,7 @@ Kontroll: $12 - 7 = 5$ och $7 \\cdot 12 = 84$. Stämmer!
 **Svar:** 12`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En kvadrats sida förkortas med 4 cm. Den nya arean är $121$ cm². Bestäm den ursprungliga sidan. Svara i cm.`,
             answer: { value: 15, unit: 'cm' },
             solution: `Kalla den ursprungliga sidan $s$ cm. Den nya sidan är $(s - 4)$ cm och den nya arean
@@ -130419,10 +136827,10 @@ En sträcka kan inte vara negativ, så $s = 15$ cm.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En rektangel har omkretsen 46 cm och arean $120$ cm². Bestäm den **längre** sidan. Svara i cm.`,
             answer: { value: 15, unit: 'cm' },
-            solution: `Nyckelinsikten: omkrets och area ger ett ekvationssystem där den ena ekvationen är linjär och den andra innehåller en produkt — tillsammans ger de en andragradsekvation.
+            solution: `Nyckelinsikten: omkrets och area ger ett ekvationssystem där den ena ekvationen är linjär och den andra innehåller en produkt. Tillsammans ger de en andragradsekvation.
 
 Kalla sidorna $x$ och $y$ cm. Omkretsen ger $2x + 2y = 46$, det vill säga
 
@@ -130444,11 +136852,737 @@ $$ x = 11{,}5 \\pm \\sqrt{132{,}25 - 120} = 11{,}5 \\pm 3{,}5 $$
 
 $$ x_1 = 8 \\qquad x_2 = 15 $$
 
-Båda är giltiga — de är rektangelns två sidor (8 cm och 15 cm). Den längre är 15 cm.
+Båda är giltiga: de är rektangelns två sidor (8 cm och 15 cm). Den längre är 15 cm.
 
 Kontroll: $2(8 + 15) = 46$ och $8 \\cdot 15 = 120$. Stämmer!
 
 **Svar:** 15 cm`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Kvadraten av ett positivt tal är 30 större än talet självt. Bestäm talet.`,
+            answer: { value: 6, unit: '', tol: 0 },
+            solution: `**1. Inför en variabel.** Kalla talet $x$, där $x > 0$.
+
+**2. Ställ upp en ekvation.** Kvadraten av talet är $x^2$, och den är 30 större än talet:
+
+$$ x^2 = x + 30 $$
+
+**3. Lös ekvationen.** Vi subtraherar $x$ och 30 från båda led så att högra ledet blir 0:
+
+$$ x^2 - x - 30 = 0 $$
+
+*pq*-formeln med $p = -1$ och $q = -30$ ger
+
+$$ x = 0{,}5 \\pm \\sqrt{0{,}25 + 30} = 0{,}5 \\pm \\sqrt{30{,}25} = 0{,}5 \\pm 5{,}5 $$
+
+$$ x_1 = 0{,}5 - 5{,}5 = -5 \\qquad x_2 = 0{,}5 + 5{,}5 = 6 $$
+
+**4. Tolka svaret.** Talet skulle vara positivt, så roten $x_1 = -5$ förkastas. Kontroll: $6^2 = 36$ och $6 + 30 = 36$. Det stämmer.
+
+**Svar:** Talet är 6.`,
+        },
+        {
+            level: 1,
+            question: `I den rätvinkliga triangeln i figuren är hypotenusan 10 cm. Den ena kateten är $x$ cm och den andra är 2 cm längre. Bestäm kateternas längder. Svara i cm.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 8 190 214" width="277" height="312" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel. Den vågräta kateten är x, den lodräta kateten är x plus 2 och hypotenusan är 10."><polygon points="40,20 40,196 172,196" fill="#dbe6f2" stroke="#0f1620" stroke-width="1.8" stroke-linejoin="round"/><path d="M 40 184 H 52 V 196" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="106" y="215" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="32" y="112" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> + 2</text><text x="118" y="100" font-size="13" text-anchor="start" fill="#0f1620">10</text><text x="182" y="40" font-size="12" text-anchor="end" fill="#0f1620">(cm)</text></svg>`,
+            answer: { value: 6, unit: 'cm', tol: 0 },
+            delsvar: [
+                { value: 6, unit: 'cm', etikett: 'den kortare kateten' },
+                { value: 8, unit: 'cm', etikett: 'den längre kateten' },
+            ],
+            solution: `Kateterna är $x$ cm och $(x + 2)$ cm, och hypotenusan är 10 cm. Pythagoras sats ger
+
+$$ x^2 + (x + 2)^2 = 10^2 $$
+
+Vi utvecklar kvadraten med första kvadreringsregeln:
+
+$$ x^2 + x^2 + 4x + 4 = 100 $$
+
+$$ 2x^2 + 4x + 4 = 100 $$
+
+Vi subtraherar 100 från båda led och dividerar sedan båda led med 2:
+
+$$ 2x^2 + 4x - 96 = 0 \\iff x^2 + 2x - 48 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = -1 \\pm \\sqrt{1 + 48} = -1 \\pm 7 $$
+
+$$ x_1 = -1 - 7 = -8 \\qquad x_2 = -1 + 7 = 6 $$
+
+En sträcka kan inte vara negativ, så $x_1 = -8$ förkastas. Alltså är $x = 6$ och den andra kateten $6 + 2 = 8$ cm.
+
+Kontroll: $6^2 + 8^2 = 36 + 64 = 100 = 10^2$. Det stämmer.
+
+**Svar:** Kateterna är 6 cm och 8 cm.`,
+        },
+        {
+            level: 1,
+            question: `Lisa löser ett problem om en rektangulär hage, där $x$ är hagens bredd i meter. Hon får ekvationen $x^2 + 4x - 96 = 0$ med rötterna $x_1 = 8$ och $x_2 = -12$. Vilken slutsats är rätt?`,
+            choices: [
+                `Bredden är 8 m eller $-12$ m.`,
+                `Bredden är 8 m.`,
+                `Bredden är 12 m.`,
+                `Problemet saknar lösning, eftersom en rot är negativ.`,
+            ],
+            correct: 1,
+            solution: `Det fjärde steget i problemlösningen är att tolka svaret: vad står variabeln för, och vilka rötter är rimliga?
+
+Variabeln $x$ är en bredd, och en bredd kan inte vara negativ. Roten $x_2 = -12$ förkastas därför. Den negativa roten gör inte att problemet saknar lösning, den andra roten $x_1 = 8$ är en fullt godtagbar bredd.
+
+Kontroll: $8^2 + 4 \\cdot 8 - 96 = 64 + 32 - 96 = 0$.
+
+Att svara "12 m" är att byta tecken på den förkastade roten, och det är inte en lösning till ekvationen: $12^2 + 4 \\cdot 12 - 96 = 96 \\neq 0$.
+
+**Svar:** Bredden är 8 m.`,
+        },
+        {
+            level: 1,
+            question: `En sten kastas snett uppåt från en klippa. Stenens höjd $h$ meter över havsytan efter $t$ sekunder ges av
+
+$$ h = 20 + 15t - 5t^2 $$
+
+a) Vid vilka tidpunkter är stenen 30 m över havsytan?<br>b) Efter hur lång tid slår stenen i vattnet?<br>Svara i sekunder.`,
+            answer: { value: 4, unit: 's', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [1, 2], unit: 's', etikett: '$t =$' },
+                { del: 'b', value: 4, unit: 's', etikett: '$t =$' },
+            ],
+            solution: `**a)** Stenen är 30 m över havsytan när $h = 30$:
+
+$$ 20 + 15t - 5t^2 = 30 $$
+
+Vi subtraherar 30 från båda led:
+
+$$ -5t^2 + 15t - 10 = 0 $$
+
+Vi dividerar båda led med $-5$, så att $t^2$-termen får koefficienten 1:
+
+$$ t^2 - 3t + 2 = 0 $$
+
+*pq*-formeln ger
+
+$$ t = 1{,}5 \\pm \\sqrt{2{,}25 - 2} = 1{,}5 \\pm \\sqrt{0{,}25} = 1{,}5 \\pm 0{,}5 $$
+
+$$ t_1 = 1 \\qquad t_2 = 2 $$
+
+Båda rötterna är rimliga: stenen passerar höjden 30 m en gång på väg upp och en gång på väg ned.
+
+**Svar:** Efter 1 s och efter 2 s
+
+**b)** Stenen slår i vattnet när $h = 0$:
+
+$$ 20 + 15t - 5t^2 = 0 $$
+
+Vi dividerar båda led med $-5$:
+
+$$ t^2 - 3t - 4 = 0 $$
+
+*pq*-formeln ger
+
+$$ t = 1{,}5 \\pm \\sqrt{2{,}25 + 4} = 1{,}5 \\pm \\sqrt{6{,}25} = 1{,}5 \\pm 2{,}5 $$
+
+$$ t_1 = -1 \\qquad t_2 = 4 $$
+
+Stenen kastas vid $t = 0$, så en negativ tid har ingen betydelse här. Roten $t_1 = -1$ förkastas.
+
+Kontroll: $20 + 15 \\cdot 4 - 5 \\cdot 16 = 20 + 60 - 80 = 0$.
+
+**Svar:** Efter 4 s`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Summan av ett positivt tal och dess inverterade värde (1 delat med talet) är $\\dfrac{26}{5}$. Vilket kan talet vara?`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { values: [5, 0.2], unit: '', etikett: '$x =$' },
+            ],
+            solution: `**1. Inför en variabel.** Kalla talet $x$, där $x > 0$. Dess inverterade värde är $\\dfrac{1}{x}$.
+
+**2. Ställ upp en ekvation.**
+
+$$ x + \\dfrac{1}{x} = \\dfrac{26}{5} $$
+
+**3. Lös ekvationen.** Vi multiplicerar båda led med $5x$ för att bli av med nämnarna (det går eftersom $x \\neq 0$):
+
+$$ 5x^2 + 5 = 26x $$
+
+Vi subtraherar $26x$ från båda led och dividerar sedan båda led med 5:
+
+$$ 5x^2 - 26x + 5 = 0 \\iff x^2 - 5{,}2x + 1 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 2{,}6 \\pm \\sqrt{2{,}6^2 - 1} = 2{,}6 \\pm \\sqrt{6{,}76 - 1} = 2{,}6 \\pm \\sqrt{5{,}76} = 2{,}6 \\pm 2{,}4 $$
+
+$$ x_1 = 2{,}6 - 2{,}4 = 0{,}2 \\qquad x_2 = 2{,}6 + 2{,}4 = 5 $$
+
+**4. Tolka svaret.** Båda rötterna är positiva, så ingen av dem förkastas. Det är ingen slump: $0{,}2 = \\dfrac{1}{5}$, så de två rötterna är varandras inverterade värden och ger samma summa.
+
+Kontroll: $5 + \\dfrac{1}{5} = 5{,}2 = \\dfrac{26}{5}$ och $0{,}2 + \\dfrac{1}{0{,}2} = 0{,}2 + 5 = 5{,}2$.
+
+**Svar:** Talet är 5 eller 0,2.`,
+        },
+        {
+            level: 2,
+            question: `En rektangulär gräsmatta är 12 m lång och 8 m bred. Runt hela gräsmattan läggs en grusgång som är lika bred överallt, se figuren. Gången ska täcka $44\\ \\mathrm{m^2}$. Hur bred blir gången? Svara i meter.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 6 280 228" width="409" height="333" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär gräsmatta, 12 meter lång och 8 meter bred, omgiven av en grusgång med bredden x runt om."><rect x="20" y="40" width="204" height="148" fill="#e6dcc8" stroke="#0f1620" stroke-width="1.6"/><circle cx="29" cy="49" r="1.1" fill="#9c8a6a"/><circle cx="80" cy="47" r="1.1" fill="#9c8a6a"/><circle cx="140" cy="50" r="1.1" fill="#9c8a6a"/><circle cx="196" cy="46" r="1.1" fill="#9c8a6a"/><circle cx="215" cy="90" r="1.1" fill="#9c8a6a"/><circle cx="213" cy="150" r="1.1" fill="#9c8a6a"/><circle cx="170" cy="180" r="1.1" fill="#9c8a6a"/><circle cx="104" cy="178" r="1.1" fill="#9c8a6a"/><circle cx="46" cy="181" r="1.1" fill="#9c8a6a"/><circle cx="27" cy="128" r="1.1" fill="#9c8a6a"/><circle cx="30" cy="84" r="1.1" fill="#9c8a6a"/><circle cx="58" cy="179" r="1.1" fill="#9c8a6a"/><circle cx="215" cy="120" r="1.1" fill="#9c8a6a"/><circle cx="110" cy="46" r="1.1" fill="#9c8a6a"/><rect x="38" y="58" width="168" height="112" fill="#dbe8cf" stroke="#0f1620" stroke-width="1.4"/><path d="M 70 92 l -2 -5 M 70 92 l 0 -6 M 70 92 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 120 120 l -2 -5 M 120 120 l 0 -6 M 120 120 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 170 90 l -2 -5 M 170 90 l 0 -6 M 170 90 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 90 150 l -2 -5 M 90 150 l 0 -6 M 90 150 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 160 148 l -2 -5 M 160 148 l 0 -6 M 160 148 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M 120 78 l -2 -5 M 120 78 l 0 -6 M 120 78 l 2 -5" stroke="#5e8a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/><line x1="38" y1="56" x2="38" y2="22" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="20" y1="38" x2="20" y2="22" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="25" y1="28" x2="33" y2="28" stroke="#0f1620" stroke-width="1.2"/><polygon points="20,28 26,25 26,31" fill="#0f1620"/><polygon points="38,28 32,25 32,31" fill="#0f1620"/><text x="29" y="18" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><line x1="38" y1="172" x2="38" y2="214" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="206" y1="172" x2="206" y2="214" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="44" y1="208" x2="200" y2="208" stroke="#0f1620" stroke-width="1.2"/><polygon points="38,208 44,205 44,211" fill="#0f1620"/><polygon points="206,208 200,205 200,211" fill="#0f1620"/><text x="122" y="226" font-size="13" text-anchor="middle" fill="#0f1620">12 m</text><line x1="208" y1="58" x2="250" y2="58" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="208" y1="170" x2="250" y2="170" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="244" y1="64" x2="244" y2="164" stroke="#0f1620" stroke-width="1.2"/><polygon points="244,58 241,64 247,64" fill="#0f1620"/><polygon points="244,170 241,164 247,164" fill="#0f1620"/><text x="250" y="119" font-size="13" text-anchor="start" fill="#0f1620">8 m</text></svg>`,
+            answer: { value: 1, unit: 'm', tol: 0 },
+            solution: `**1. Inför en variabel.** Kalla gångens bredd $x$ m, där $x > 0$. Gången lägger till $x$ på varje sida, så gräsmattan och gången bildar tillsammans en rektangel som är $(12 + 2x)$ m lång och $(8 + 2x)$ m bred.
+
+**2. Ställ upp en ekvation.** Gångens area är den stora rektangelns area minus gräsmattans area:
+
+$$ (12 + 2x)(8 + 2x) - 12 \\cdot 8 = 44 $$
+
+**3. Lös ekvationen.** Vi multiplicerar ihop parenteserna:
+
+$$ 96 + 24x + 16x + 4x^2 - 96 = 44 $$
+
+$$ 4x^2 + 40x = 44 $$
+
+Vi subtraherar 44 från båda led och dividerar sedan båda led med 4:
+
+$$ 4x^2 + 40x - 44 = 0 \\iff x^2 + 10x - 11 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = -5 \\pm \\sqrt{25 + 11} = -5 \\pm \\sqrt{36} = -5 \\pm 6 $$
+
+$$ x_1 = -5 - 6 = -11 \\qquad x_2 = -5 + 6 = 1 $$
+
+**4. Tolka svaret.** En bredd kan inte vara negativ, så $x_1 = -11$ förkastas. Gången är alltså 1 m bred.
+
+Kontroll: den stora rektangeln är $14 \\cdot 10 = 140\\ \\mathrm{m^2}$, och $140 - 96 = 44\\ \\mathrm{m^2}$. Det stämmer.
+
+**Svar:** Gången blir 1 m bred.`,
+        },
+        {
+            level: 2,
+            question: `En rektangulär bildskärm har diagonalen 50 cm och omkretsen 140 cm. Bestäm skärmens bredd och höjd. Svara i cm.`,
+            answer: { value: 40, unit: 'cm', tol: 0 },
+            delsvar: [
+                { values: [40, 30], unit: 'cm', etikett: 'sidorna' },
+            ],
+            solution: `**1. Inför variabler.** Kalla skärmens sidor $x$ cm och $y$ cm.
+
+**2. Ställ upp ekvationer.** Omkretsen ger $2x + 2y = 140$, det vill säga $x + y = 70$. Diagonalen är hypotenusa i en rätvinklig triangel med sidorna som kateter, så Pythagoras sats ger
+
+$$
+\\begin{cases}
+x + y = 70 & (1) \\\\
+x^2 + y^2 = 2\\,500 & (2)
+\\end{cases}
+$$
+
+**3. Lös ekvationssystemet.** Ur ekvation (1) fås $y = 70 - x$. Detta i ekvation (2), $x^2 + y^2 = 2\\,500$, ger
+
+$$ x^2 + (70 - x)^2 = 2\\,500 $$
+
+Vi utvecklar kvadraten med andra kvadreringsregeln:
+
+$$ x^2 + 4\\,900 - 140x + x^2 = 2\\,500 $$
+
+$$ 2x^2 - 140x + 4\\,900 = 2\\,500 $$
+
+Vi subtraherar 2 500 från båda led och dividerar sedan båda led med 2:
+
+$$ 2x^2 - 140x + 2\\,400 = 0 \\iff x^2 - 70x + 1\\,200 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 35 \\pm \\sqrt{1\\,225 - 1\\,200} = 35 \\pm \\sqrt{25} = 35 \\pm 5 $$
+
+$$ x_1 = 30 \\qquad x_2 = 40 $$
+
+**4. Tolka svaret.** Med $x = 30$ blir $y = 70 - 30 = 40$, och med $x = 40$ blir $y = 30$. Båda rötterna beskriver alltså samma skärm, bara med sidorna i olika ordning.
+
+Kontroll: $30 + 40 = 70$ och $30^2 + 40^2 = 900 + 1\\,600 = 2\\,500 = 50^2$.
+
+**Svar:** Skärmen är 40 cm bred och 30 cm hög.`,
+        },
+        {
+            level: 2,
+            question: `Anna är 4 år äldre än sin bror. Om tre år är produkten av deras åldrar 165. Hur gamla är Anna och hennes bror nu? Svara i år.`,
+            answer: { value: 12, unit: 'år', tol: 0 },
+            delsvar: [
+                { value: 12, unit: 'år', etikett: 'Anna' },
+                { value: 8, unit: 'år', etikett: 'brodern' },
+            ],
+            solution: `**1. Inför en variabel.** Kalla broderns ålder i dag $b$ år. Då är Anna $(b + 4)$ år. Om tre år är brodern $(b + 3)$ år och Anna $(b + 7)$ år.
+
+**2. Ställ upp en ekvation.**
+
+$$ (b + 3)(b + 7) = 165 $$
+
+**3. Lös ekvationen.** Vi multiplicerar ihop parenteserna:
+
+$$ b^2 + 7b + 3b + 21 = 165 \\iff b^2 + 10b + 21 = 165 $$
+
+Vi subtraherar 165 från båda led:
+
+$$ b^2 + 10b - 144 = 0 $$
+
+*pq*-formeln ger
+
+$$ b = -5 \\pm \\sqrt{25 + 144} = -5 \\pm \\sqrt{169} = -5 \\pm 13 $$
+
+$$ b_1 = -18 \\qquad b_2 = 8 $$
+
+**4. Tolka svaret.** En ålder kan inte vara negativ, så $b_1 = -18$ förkastas. Brodern är 8 år och Anna $8 + 4 = 12$ år.
+
+Kontroll: om tre år är de 11 och 15 år, och $11 \\cdot 15 = 165$. Det stämmer.
+
+**Svar:** Anna är 12 år och hennes bror 8 år.`,
+        },
+        {
+            level: 2,
+            question: `Ett kafé säljer smoothies. Om priset är $x$ kr per smoothie säljer kaféet $(120 - 2x)$ smoothies per dag.<br>a) Vilka priser ger kaféet intäkten 1 600 kr per dag?<br>b) Varje smoothie kostar 10 kr att göra. Vilket av priserna i a) ger störst vinst, och hur stor blir vinsten per dag?`,
+            answer: { value: 40, unit: 'kr', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [20, 40], unit: 'kr', etikett: 'pris' },
+                { del: 'b', value: 40, unit: 'kr', etikett: 'pris' },
+                { del: 'b', value: 1200, unit: 'kr', etikett: 'vinst per dag' },
+            ],
+            solution: `**a)** Intäkten är priset gånger antalet sålda smoothies:
+
+$$ x(120 - 2x) = 1\\,600 $$
+
+Vi multiplicerar in $x$:
+
+$$ 120x - 2x^2 = 1\\,600 $$
+
+Vi samlar alla termer i högra ledet genom att addera $2x^2$ och subtrahera $120x$ i båda led, och dividerar sedan båda led med 2:
+
+$$ 0 = 2x^2 - 120x + 1\\,600 \\iff x^2 - 60x + 800 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 30 \\pm \\sqrt{900 - 800} = 30 \\pm \\sqrt{100} = 30 \\pm 10 $$
+
+$$ x_1 = 20 \\qquad x_2 = 40 $$
+
+Båda priserna är rimliga, eftersom kaféet säljer ett positivt antal i båda fallen: $120 - 2 \\cdot 20 = 80$ respektive $120 - 2 \\cdot 40 = 40$ smoothies.
+
+Kontroll: $20 \\cdot 80 = 1\\,600$ och $40 \\cdot 40 = 1\\,600$.
+
+**Svar:** 20 kr eller 40 kr
+
+**b)** Intäkten är 1 600 kr i båda fallen, men kostnaden beror på hur många smoothies som görs.
+
+Priset 20 kr: 80 smoothies kostar $80 \\cdot 10 = 800$ kr att göra, så vinsten blir $1\\,600 - 800 = 800$ kr.
+
+Priset 40 kr: 40 smoothies kostar $40 \\cdot 10 = 400$ kr att göra, så vinsten blir $1\\,600 - 400 = 1\\,200$ kr.
+
+Det högre priset ger samma intäkt med hälften så många smoothies, och därför lägre kostnad.
+
+**Svar:** Priset 40 kr, som ger vinsten 1 200 kr per dag.`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Två vattenslangar fyller tillsammans en pool på 6 timmar. Den ena slangen ger mer vatten och fyller ensam poolen på 5 timmar kortare tid än den andra slangen gör ensam. Hur lång tid tar det för den svagare slangen att ensam fylla poolen? Svara i timmar.`,
+            answer: { value: 15, unit: 'h', tol: 0 },
+            solution: `**1. Inför variabler.** Låt den svagare slangen ensam fylla poolen på $t$ timmar. Då fyller den starkare slangen poolen på $(t - 5)$ timmar. För att båda tiderna ska vara positiva krävs $t > 5$.
+
+På en timme fyller den svagare slangen $\\dfrac{1}{t}$ av poolen och den starkare $\\dfrac{1}{t - 5}$ av poolen. Tillsammans fyller de $\\dfrac{1}{6}$ av poolen per timme.
+
+**2. Ställ upp en ekvation.**
+
+$$ \\frac{1}{t} + \\frac{1}{t - 5} = \\frac{1}{6} $$
+
+**3. Lös ekvationen.** Vi multiplicerar båda led med $6t(t - 5)$, som inte är 0 eftersom $t > 5$:
+
+$$ 6(t - 5) + 6t = t(t - 5) $$
+
+$$ 6t - 30 + 6t = t^2 - 5t $$
+
+$$ 12t - 30 = t^2 - 5t $$
+
+Vi subtraherar $12t$ och adderar 30 i båda led:
+
+$$ 0 = t^2 - 17t + 30 $$
+
+*pq*-formeln ger
+
+$$ t = 8{,}5 \\pm \\sqrt{72{,}25 - 30} = 8{,}5 \\pm \\sqrt{42{,}25} = 8{,}5 \\pm 6{,}5 $$
+
+$$ t_1 = 2 \\qquad t_2 = 15 $$
+
+**4. Tolka svaret.** Roten $t_1 = 2$ är positiv men ger den starkare slangen tiden $2 - 5 = -3$ timmar, vilket saknar mening. Den uppfyller inte villkoret $t > 5$ och förkastas. (Det syns också på att en ensam slang aldrig kan vara snabbare än två slangar tillsammans, och 2 h är kortare än 6 h.)
+
+Alltså är $t = 15$, och den starkare slangen fyller poolen på 10 timmar.
+
+Kontroll: $\\dfrac{1}{15} + \\dfrac{1}{10} = \\dfrac{2}{30} + \\dfrac{3}{30} = \\dfrac{5}{30} = \\dfrac{1}{6}$. Det stämmer.
+
+**Svar:** Den svagare slangen behöver 15 timmar.`,
+        },
+        {
+            level: 3,
+            question: `En rektangel har den korta sidan 1 och den långa sidan $x$. Om en kvadrat med sidan 1 skärs bort från rektangeln, som i figuren, blir det kvar en mindre rektangel som är likformig med den ursprungliga. Bestäm $x$ exakt och ange ett närmevärde med tre decimaler.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 6 240 182" width="350" height="266" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med höjden 1 och längden x. En kvadrat med sidan 1 till vänster är avskild med en lodrät linje från en mindre rektangel till höger."><rect x="30" y="20" width="120" height="120" fill="#dbe6f2"/><rect x="150" y="20" width="74" height="120" fill="#f3dde0"/><rect x="30" y="20" width="194" height="120" fill="none" stroke="#0f1620" stroke-width="1.8"/><line x1="150" y1="20" x2="150" y2="140" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="6 4"/><text x="22" y="85" font-size="13" text-anchor="end" fill="#0f1620">1</text><line x1="30" y1="143" x2="30" y2="168" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="224" y1="143" x2="224" y2="168" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="36" y1="162" x2="218" y2="162" stroke="#0f1620" stroke-width="1.2"/><polygon points="30,162 36,159 36,165" fill="#0f1620"/><polygon points="224,162 218,159 218,165" fill="#0f1620"/><text x="127" y="181" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text></svg>`,
+            answer: { value: 1.618, unit: '', tol: 0.001 },
+            solution: `**1. Tolka problemet.** Den ursprungliga rektangeln har sidorna 1 och $x$, där $x > 1$. När kvadraten med sidan 1 skärs bort blir det kvar en rektangel med sidorna 1 och $x - 1$.
+
+Två rektanglar är likformiga om kvoten mellan lång sida och kort sida är densamma. Vilken sida som är längst i den mindre rektangeln beror på $x$, så vi delar upp i två fall.
+
+**Fall 1: $x \\geq 2$.** Då är $x - 1 \\geq 1$, och den mindre rektangelns långa sida är $x - 1$. Likformighet kräver
+
+$$ \\frac{x}{1} = \\frac{x - 1}{1} \\iff x = x - 1 $$
+
+vilket aldrig gäller. Inget $x \\geq 2$ fungerar.
+
+**Fall 2: $1 < x < 2$.** Då är $x - 1 < 1$, och den mindre rektangelns långa sida är 1. Likformighet kräver
+
+$$ \\frac{x}{1} = \\frac{1}{x - 1} $$
+
+Vi multiplicerar båda led med $x - 1$, som är positivt:
+
+$$ x(x - 1) = 1 \\iff x^2 - x = 1 $$
+
+Vi subtraherar 1 från båda led:
+
+$$ x^2 - x - 1 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = \\frac{1}{2} \\pm \\sqrt{\\frac{1}{4} + 1} = \\frac{1}{2} \\pm \\sqrt{\\frac{5}{4}} = \\frac{1}{2} \\pm \\frac{\\sqrt{5}}{2} $$
+
+**2. Tolka svaret.** Roten $\\dfrac{1 - \\sqrt{5}}{2}$ är negativ, eftersom $\\sqrt{5} > 1$, och förkastas. Den andra roten är
+
+$$ x = \\frac{1 + \\sqrt{5}}{2} \\approx 1{,}618 $$
+
+och den ligger mellan 1 och 2, så den uppfyller villkoret i fall 2.
+
+Kontroll: den mindre rektangeln har sidorna 1 och $x - 1 \\approx 0{,}618$, och $\\dfrac{1}{0{,}618} \\approx 1{,}618$, samma kvot som den stora rektangelns $\\dfrac{x}{1}$.
+
+(Kvoten kallas det gyllene snittet.)
+
+**Svar:** $x = \\dfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$`,
+        },
+        {
+            level: 2,
+            question: `En rektangulär pappskiva är 30 cm lång och 20 cm bred. I varje hörn klipps en kvadrat med sidan $x$ cm bort, och kanterna viks upp längs de streckade linjerna så att det blir en låda utan lock, se figuren. Lådans botten ska ha arean $336\\ \\mathrm{cm^2}$.<br>a) Hur stora kvadrater ska klippas bort?<br>b) Bestäm lådans volym.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 8 340 238" width="496" height="347" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär pappskiva, 30 centimeter lång och 20 centimeter bred. I varje hörn är en kvadrat med sidan x bortklippt, och streckade viklinjer bildar lådans botten."><polygon points="58,40 242,40 242,68 270,68 270,172 242,172 242,200 58,200 58,172 30,172 30,68 58,68" fill="#e3cfa8" stroke="#0f1620" stroke-width="1.6" stroke-linejoin="round"/><rect x="30" y="40" width="28" height="28" fill="none" stroke="#6b7280" stroke-width="0.9" stroke-dasharray="2 2"/><rect x="242" y="40" width="28" height="28" fill="none" stroke="#6b7280" stroke-width="0.9" stroke-dasharray="2 2"/><rect x="30" y="172" width="28" height="28" fill="none" stroke="#6b7280" stroke-width="0.9" stroke-dasharray="2 2"/><rect x="242" y="172" width="28" height="28" fill="none" stroke="#6b7280" stroke-width="0.9" stroke-dasharray="2 2"/><rect x="58" y="68" width="184" height="104" fill="#d6bf93" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="6 4"/><line x1="30" y1="66" x2="30" y2="22" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="58" y1="38" x2="58" y2="22" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="36" y1="30" x2="52" y2="30" stroke="#0f1620" stroke-width="1.2"/><polygon points="30,30 36,27 36,33" fill="#0f1620"/><polygon points="58,30 52,27 52,33" fill="#0f1620"/><text x="44" y="20" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><line x1="56" y1="40" x2="14" y2="40" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="28" y1="68" x2="14" y2="68" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="20" y1="46" x2="20" y2="62" stroke="#0f1620" stroke-width="1.2"/><polygon points="20,40 17,46 23,46" fill="#0f1620"/><polygon points="20,68 17,62 23,62" fill="#0f1620"/><text x="12" y="59" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><line x1="30" y1="174" x2="30" y2="226" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="270" y1="174" x2="270" y2="226" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="36" y1="220" x2="264" y2="220" stroke="#0f1620" stroke-width="1.2"/><polygon points="30,220 36,217 36,223" fill="#0f1620"/><polygon points="270,220 264,217 264,223" fill="#0f1620"/><text x="150" y="238" font-size="13" text-anchor="middle" fill="#0f1620">30 cm</text><line x1="244" y1="40" x2="300" y2="40" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="244" y1="200" x2="300" y2="200" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="294" y1="46" x2="294" y2="194" stroke="#0f1620" stroke-width="1.2"/><polygon points="294,40 291,46 297,46" fill="#0f1620"/><polygon points="294,200 291,194 297,194" fill="#0f1620"/><text x="300" y="125" font-size="13" text-anchor="start" fill="#0f1620">20 cm</text></svg>`,
+            answer: { value: 1008, unit: 'cm³', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 3, unit: 'cm', etikett: 'kvadratens sida' },
+                { del: 'b', value: 1008, unit: 'cm³', etikett: '$V =$' },
+            ],
+            solution: `**a)** Från varje kortsida och varje långsida försvinner $x$ cm i båda ändarna. Lådans botten blir därför $(30 - 2x)$ cm lång och $(20 - 2x)$ cm bred, och de uppvikta kanterna gör lådan $x$ cm hög.
+
+För att lådan ska gå att göra måste bottnens sidor vara positiva: $20 - 2x > 0$, det vill säga $x < 10$. Dessutom är $x > 0$. Villkoret är alltså $0 < x < 10$.
+
+Bottnens area ger ekvationen
+
+$$ (30 - 2x)(20 - 2x) = 336 $$
+
+Vi multiplicerar ihop parenteserna:
+
+$$ 600 - 60x - 40x + 4x^2 = 336 \\iff 4x^2 - 100x + 600 = 336 $$
+
+Vi subtraherar 336 från båda led och dividerar sedan båda led med 4:
+
+$$ 4x^2 - 100x + 264 = 0 \\iff x^2 - 25x + 66 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 12{,}5 \\pm \\sqrt{156{,}25 - 66} = 12{,}5 \\pm \\sqrt{90{,}25} = 12{,}5 \\pm 9{,}5 $$
+
+$$ x_1 = 3 \\qquad x_2 = 22 $$
+
+Roten $x_2 = 22$ är positiv och uppfyller faktiskt ekvationen: $(30 - 44)(20 - 44) = (-14) \\cdot (-24) = 336$. Men då är båda bottensidorna negativa, och skivan är ju bara 20 cm bred, så man kan inte klippa bort 22 cm i varje hörn. Roten ligger utanför villkoret $0 < x < 10$ och förkastas.
+
+Kontroll med $x = 3$: bottnen blir $24 \\cdot 14 = 336\\ \\mathrm{cm^2}$.
+
+**Svar:** Kvadrater med sidan 3 cm
+
+**b)** Lådan har bottenarean $336\\ \\mathrm{cm^2}$ och höjden 3 cm:
+
+$$ V = 336 \\cdot 3 = 1\\,008\\ \\mathrm{cm^3} $$
+
+Rimlighet: ungefär en liter ($1\\,000\\ \\mathrm{cm^3}$) är en rimlig volym för en låda som är $24 \\cdot 14 \\cdot 3$ cm.
+
+**Svar:** $1\\,008\\ \\mathrm{cm^3}$`,
+        },
+        {
+            level: 3,
+            question: `a) Det finns tre på varandra följande positiva heltal sådana att summan av kvadraterna av de två minsta talen är lika med kvadraten av det största. Bestäm talen, och visa att det bara finns en sådan talföljd med positiva tal.<br>b) Undersök om det finns fyra på varandra följande heltal sådana att summan av kvadraterna av de två minsta är lika med summan av kvadraterna av de två största.`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [3, 4, 5], unit: '', etikett: 'talen' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kalla det mittersta talet $n$. Då är talen $n - 1$, $n$ och $n + 1$. (Att välja det mittersta talet som variabel gör räkningen symmetrisk och kortare.) Villkoret ger
+
+$$ (n - 1)^2 + n^2 = (n + 1)^2 $$
+
+Vi utvecklar med kvadreringsreglerna:
+
+$$ n^2 - 2n + 1 + n^2 = n^2 + 2n + 1 $$
+
+$$ 2n^2 - 2n + 1 = n^2 + 2n + 1 $$
+
+Vi subtraherar $n^2 + 2n + 1$ från båda led:
+
+$$ n^2 - 4n = 0 $$
+
+Vi bryter ut $n$:
+
+$$ n(n - 4) = 0 $$
+
+Nollproduktmetoden ger $n = 0$ eller $n = 4$. Ekvationen har inga andra lösningar, så det finns högst två sådana talföljder:
+
+- $n = 0$ ger talen $-1$, 0 och 1, som inte alla är positiva.
+- $n = 4$ ger talen 3, 4 och 5.
+
+Alltså finns det exakt en talföljd med positiva tal. Kontroll: $3^2 + 4^2 = 9 + 16 = 25 = 5^2$.
+
+**Svar:** Talen är 3, 4 och 5.
+
+**b)** Kalla det minsta talet $m$. Då är talen $m$, $m + 1$, $m + 2$ och $m + 3$, och villkoret är
+
+$$ m^2 + (m + 1)^2 = (m + 2)^2 + (m + 3)^2 $$
+
+Vi utvecklar båda led:
+
+$$ m^2 + m^2 + 2m + 1 = m^2 + 4m + 4 + m^2 + 6m + 9 $$
+
+$$ 2m^2 + 2m + 1 = 2m^2 + 10m + 13 $$
+
+Vi subtraherar $2m^2 + 2m + 13$ från båda led:
+
+$$ -12 = 8m \\iff m = -\\dfrac{12}{8} = -1{,}5 $$
+
+Ekvationen har bara lösningen $m = -1{,}5$, och den är inget heltal. (Med $m = -1{,}5$ blir talen $-1{,}5$, $-0{,}5$, $0{,}5$ och $1{,}5$. Där är kvadratsummorna lika av symmetriskäl, men talen är inga heltal.)
+
+**Svar:** Nej, det finns inga sådana heltal, eftersom villkoret bara uppfylls när det minsta talet är $-1{,}5$.`,
+        },
+        {
+            level: 3,
+            question: `Ett rektangulärt område ska hägnas in mot en lång mur. Muren bildar den ena sidan, och de tre andra sidorna görs av 60 m staket, se figuren. Det inhägnade området ska ha arean $A\\ \\mathrm{m^2}$.<br>a) Bestäm måtten på alla rektanglar som ger arean $400\\ \\mathrm{m^2}$.<br>b) Undersök för vilka värden på $A$ det finns två olika rektanglar, exakt en rektangel respektive ingen rektangel med arean $A$.<br>c) Vilken är den största area som kan hägnas in?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 4 320 162" width="467" height="237" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En lång mur upptill. Under muren bildar ett staket tre sidor av en rektangel: två sidor vinkelräta mot muren med längden x och en sida parallell med muren."><rect x="20" y="22" width="280" height="12" fill="#c9b79c" stroke="#0f1620" stroke-width="1.4"/><line x1="40" y1="22" x2="40" y2="28" stroke="#8a7458" stroke-width="0.8"/><line x1="70" y1="28" x2="70" y2="34" stroke="#8a7458" stroke-width="0.8"/><line x1="100" y1="22" x2="100" y2="28" stroke="#8a7458" stroke-width="0.8"/><line x1="130" y1="28" x2="130" y2="34" stroke="#8a7458" stroke-width="0.8"/><line x1="160" y1="22" x2="160" y2="28" stroke="#8a7458" stroke-width="0.8"/><line x1="190" y1="28" x2="190" y2="34" stroke="#8a7458" stroke-width="0.8"/><line x1="220" y1="22" x2="220" y2="28" stroke="#8a7458" stroke-width="0.8"/><line x1="250" y1="28" x2="250" y2="34" stroke="#8a7458" stroke-width="0.8"/><line x1="280" y1="22" x2="280" y2="28" stroke="#8a7458" stroke-width="0.8"/><line x1="20" y1="28" x2="300" y2="28" stroke="#8a7458" stroke-width="0.8"/><text x="160" y="16" font-size="13" text-anchor="middle" fill="#0f1620">mur</text><rect x="70" y="34" width="180" height="106" fill="#dbe8cf"/><polyline points="70,34 70,140 250,140 250,34" fill="none" stroke="#8a6232" stroke-width="2.4" stroke-linejoin="miter"/><rect x="67" y="62" width="6" height="6" fill="#8a6232"/><rect x="67" y="98" width="6" height="6" fill="#8a6232"/><rect x="67" y="134" width="6" height="6" fill="#8a6232"/><rect x="247" y="62" width="6" height="6" fill="#8a6232"/><rect x="247" y="98" width="6" height="6" fill="#8a6232"/><rect x="247" y="134" width="6" height="6" fill="#8a6232"/><rect x="112" y="137" width="6" height="6" fill="#8a6232"/><rect x="157" y="137" width="6" height="6" fill="#8a6232"/><rect x="202" y="137" width="6" height="6" fill="#8a6232"/><text x="60" y="92" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="260" y="92" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="160" y="159" font-size="13" text-anchor="middle" fill="#0f1620">staket</text></svg>`,
+            answer: { value: 450, unit: 'm²', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [10, 20], unit: 'm', etikett: 'sidan vinkelrät mot muren' },
+                { del: 'b' },
+                { del: 'c', value: 450, unit: 'm²', etikett: 'största arean' },
+            ],
+            solution: `**Tolka problemet.** Låt de två sidorna som är vinkelräta mot muren vara $x$ m. Då återstår $(60 - 2x)$ m staket till sidan som är parallell med muren. Båda sidorna måste vara positiva: $x > 0$ och $60 - 2x > 0$, det vill säga $0 < x < 30$. Arean är
+
+$$ x(60 - 2x) = A $$
+
+Vi multiplicerar in $x$, samlar alla termer i högra ledet och dividerar båda led med 2:
+
+$$ 60x - 2x^2 = A \\iff 0 = 2x^2 - 60x + A \\iff x^2 - 30x + \\frac{A}{2} = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 15 \\pm \\sqrt{225 - \\frac{A}{2}} \\qquad (1) $$
+
+**a)** Med $A = 400$ i (1), $x = 15 \\pm \\sqrt{225 - \\dfrac{A}{2}}$, fås
+
+$$ x = 15 \\pm \\sqrt{225 - 200} = 15 \\pm \\sqrt{25} = 15 \\pm 5 $$
+
+$$ x_1 = 10 \\qquad x_2 = 20 $$
+
+Båda ligger i intervallet $0 < x < 30$, så båda ger en rektangel:
+
+- $x = 10$: sidan längs muren är $60 - 20 = 40$ m. Rektangeln är $10 \\cdot 40$ m.
+- $x = 20$: sidan längs muren är $60 - 40 = 20$ m. Rektangeln är $20 \\cdot 20$ m.
+
+Kontroll: $10 \\cdot 40 = 400$ och $20 \\cdot 20 = 400$, och staketet är $10 + 40 + 10 = 60$ m respektive $20 + 20 + 20 = 60$ m.
+
+**Svar:** $10 \\cdot 40$ m (10 m ut från muren) eller $20 \\cdot 20$ m
+
+**b)** Antalet rektanglar avgörs av uttrycket under rottecknet i (1), $225 - \\dfrac{A}{2}$, och av villkoret $0 < x < 30$.
+
+Först villkoret: arean är positiv, $A > 0$, så $225 - \\dfrac{A}{2} < 225$ och roten är mindre än 15. Då är $15 - \\sqrt{\\ldots} > 0$ och $15 + \\sqrt{\\ldots} < 30$. Varje reell rot ligger alltså i intervallet och ger en rektangel. Antalet rektanglar är därför lika med antalet reella rötter.
+
+- $225 - \\dfrac{A}{2} > 0$, det vill säga $A < 450$: två olika rötter och två olika rektanglar.
+- $225 - \\dfrac{A}{2} = 0$, det vill säga $A = 450$: en enda rot, $x = 15$, och en rektangel, $15 \\cdot 30$ m.
+- $225 - \\dfrac{A}{2} < 0$, det vill säga $A > 450$: inga reella rötter och ingen rektangel.
+
+**Svar:** Två rektanglar när $0 < A < 450$, exakt en när $A = 450$ och ingen när $A > 450$.
+
+**c)** Enligt b) finns det en rektangel bara när $A \\leq 450$. Den största arean är därför $450\\ \\mathrm{m^2}$, med rektangeln $15 \\cdot 30$ m.
+
+Kontroll: $15 \\cdot 30 = 450$, och staketet är $15 + 30 + 15 = 60$ m.
+
+**Svar:** $450\\ \\mathrm{m^2}$`,
+        },
+        {
+            level: 3,
+            question: `En rätvinklig triangel har omkretsen 30 cm och arean $30\\ \\mathrm{cm^2}$.<br>a) Bestäm hypotenusans längd.<br>b) Bestäm kateternas längder.`,
+            answer: { value: 13, unit: 'cm', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 13, unit: 'cm', etikett: 'hypotenusan' },
+                { del: 'b', values: [5, 12], unit: 'cm', etikett: 'kateterna' },
+            ],
+            solution: `**a)** Kalla kateterna $a$ och $b$ och hypotenusan $c$, alla i cm. De tre villkoren är
+
+$$
+\\begin{cases}
+a + b + c = 30 & (1) \\\\
+\\dfrac{ab}{2} = 30 & (2) \\\\
+a^2 + b^2 = c^2 & (3)
+\\end{cases}
+$$
+
+Det är tre obekanta, men vi behöver inte bestämma $a$ och $b$ var för sig för att få $c$. Ur (1) fås $a + b = 30 - c$, och ur (2) fås $ab = 60$. Kvadrerar vi $a + b$ får vi just de två storheter som (3) och (2) handlar om:
+
+$$ (a + b)^2 = a^2 + b^2 + 2ab $$
+
+Med $a + b = 30 - c$, $a^2 + b^2 = c^2$ från (3) och $ab = 60$ insatta får vi
+
+$$ (30 - c)^2 = c^2 + 2 \\cdot 60 $$
+
+$$ 900 - 60c + c^2 = c^2 + 120 $$
+
+Vi subtraherar $c^2$ från båda led. Andragradstermerna tar ut varandra:
+
+$$ 900 - 60c = 120 $$
+
+Vi subtraherar 900 från båda led och dividerar sedan båda led med $-60$:
+
+$$ -60c = -780 \\iff c = 13 $$
+
+**Svar:** Hypotenusan är 13 cm.
+
+**b)** Nu är $a + b = 30 - 13 = 17$ och $ab = 60$. Ur den första fås $b = 17 - a$, och detta i $ab = 60$ ger
+
+$$ a(17 - a) = 60 \\iff 17a - a^2 = 60 $$
+
+Vi samlar alla termer i högra ledet:
+
+$$ 0 = a^2 - 17a + 60 $$
+
+*pq*-formeln ger
+
+$$ a = 8{,}5 \\pm \\sqrt{72{,}25 - 60} = 8{,}5 \\pm \\sqrt{12{,}25} = 8{,}5 \\pm 3{,}5 $$
+
+$$ a_1 = 5 \\qquad a_2 = 12 $$
+
+Med $a = 5$ blir $b = 12$, och med $a = 12$ blir $b = 5$. Båda rötterna ger alltså samma triangel.
+
+Kontroll: omkretsen är $5 + 12 + 13 = 30$ cm, arean är $\\dfrac{5 \\cdot 12}{2} = 30\\ \\mathrm{cm^2}$ och $5^2 + 12^2 = 25 + 144 = 169 = 13^2$.
+
+**Svar:** Kateterna är 5 cm och 12 cm.`,
+        },
+        {
+            level: 3,
+            question: `En boll sparkas rakt uppåt. Bollens höjd $h$ meter över marken efter $t$ sekunder ges av
+
+$$ h = 1{,}5 + v_0 t - 5t^2 $$
+
+där $v_0$ är bollens utgångsfart i m/s.<br>a) Hur stor måste utgångsfarten minst vara för att bollen ska nå höjden 6,5 m?<br>b) Bollen sparkas med utgångsfarten 12 m/s. Hur länge befinner sig bollen högre än 6,5 m över marken?`,
+            answer: { value: 1.3, unit: 's', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 10, unit: 'm/s', etikett: '$v_0 =$' },
+                { del: 'b', value: 1.3, unit: 's', tol: 0.05, etikett: 'tid' },
+            ],
+            solution: `**a)** Bollen når höjden 6,5 m om det finns en tidpunkt $t$ då $h = 6{,}5$:
+
+$$ 1{,}5 + v_0 t - 5t^2 = 6{,}5 $$
+
+Vi subtraherar 6,5 från båda led:
+
+$$ -5t^2 + v_0 t - 5 = 0 $$
+
+Vi dividerar båda led med $-5$, så att $t^2$-termen får koefficienten 1:
+
+$$ t^2 - \\dfrac{v_0}{5} t + 1 = 0 $$
+
+*pq*-formeln med $p = -\\dfrac{v_0}{5}$ och $q = 1$ ger
+
+$$ t = \\dfrac{v_0}{10} \\pm \\sqrt{\\left(\\frac{v_0}{10}\\right)^2 - 1} \\qquad (1) $$
+
+Ekvationen har reella lösningar bara när uttrycket under rottecknet inte är negativt:
+
+$$ \\left(\\frac{v_0}{10}\\right)^2 - 1 \\geq 0 \\iff \\left(\\frac{v_0}{10}\\right)^2 \\geq 1 $$
+
+Utgångsfarten är positiv, så villkoret är $\\dfrac{v_0}{10} \\geq 1$, det vill säga $v_0 \\geq 10$.
+
+När $v_0 = 10$ är uttrycket under rottecknet 0, och ekvationen har bara roten $t = 1$. Bollen når då precis 6,5 m i sin högsta punkt, efter 1 s. Med en lägre utgångsfart vänder bollen innan den når 6,5 m.
+
+Kontroll: $1{,}5 + 10 \\cdot 1 - 5 \\cdot 1^2 = 6{,}5$.
+
+**Svar:** Minst 10 m/s
+
+**b)** Med $v_0 = 12$ i (1), $t = \\dfrac{v_0}{10} \\pm \\sqrt{\\left(\\frac{v_0}{10}\\right)^2 - 1}$, fås
+
+$$ t = 1{,}2 \\pm \\sqrt{1{,}44 - 1} = 1{,}2 \\pm \\sqrt{0{,}44} $$
+
+$$ t_1 = 1{,}2 - \\sqrt{0{,}44} \\approx 0{,}537 \\qquad t_2 = 1{,}2 + \\sqrt{0{,}44} \\approx 1{,}863 $$
+
+Båda rötterna är positiva och båda är rimliga: bollen passerar 6,5 m en gång på väg upp, vid $t_1$, och en gång på väg ned, vid $t_2$. Mellan de två tidpunkterna är bollen högre än 6,5 m. Tiden är skillnaden mellan rötterna, där $1{,}2$ tar ut sig självt:
+
+$$ t_2 - t_1 = 2\\sqrt{0{,}44} \\approx 1{,}33 $$
+
+Givna värden har två värdesiffror, så vi avrundar till 1,3 s.
+
+Rimlighet: bollen är i luften i ungefär 2,5 s, så drygt en sekund nära toppen är rimligt.
+
+**Svar:** Cirka 1,3 s`,
+        },
+        {
+            level: 3,
+            question: `En kvadrat och en rektangel har samma omkrets. Rektangelns långa sida är $d$ cm längre än kvadratens sida $s$ cm, se figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 6 300 120" width="438" height="175" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadrat med sidan s och en rektangel vars långa sida är s plus d."><rect x="30" y="30" width="72" height="72" fill="#dbe6f2" stroke="#0f1620" stroke-width="1.8"/><text x="66" y="120" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">s</tspan></text><text x="22" y="71" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">s</tspan></text><rect x="140" y="78" width="120" height="24" fill="#f3dde0" stroke="#0f1620" stroke-width="1.8"/><text x="200" y="120" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">s</tspan> + <tspan font-style="italic">d</tspan></text><text x="290" y="20" font-size="12" text-anchor="end" fill="#0f1620">(cm)</text></svg>
+
+a) Visa att rektangelns area alltid är $d^2\\ \\mathrm{cm^2}$ mindre än kvadratens area.<br>b) Antag att $d = 6$ och att kvadratens area är fyra gånger så stor som rektangelns. Bestäm kvadratens sida exakt.`,
+            answer: { value: 6.93, unit: 'cm', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 6.93, unit: 'cm', tol: 0.01, etikett: '$s =$' },
+            ],
+            solution: `**a)** Kvadratens omkrets är $4s$. Rektangelns långa sida är $s + d$, och den korta sidan kallar vi $b$. Lika omkrets ger
+
+$$ 2(s + d) + 2b = 4s $$
+
+Vi dividerar båda led med 2 och subtraherar sedan $s + d$ från båda led:
+
+$$ s + d + b = 2s \\iff b = s - d $$
+
+Rektangelns korta sida är alltså $s - d$. Det kräver $s > d$, annars finns ingen rektangel. Rektangelns area blir, med konjugatregeln,
+
+$$ (s + d)(s - d) = s^2 - d^2 $$
+
+Kvadratens area är $s^2$, så skillnaden är
+
+$$ s^2 - (s^2 - d^2) = d^2 $$
+
+Skillnaden beror inte på $s$, bara på $d$. Rektangelns area är alltså alltid $d^2\\ \\mathrm{cm^2}$ mindre än kvadratens, vilket skulle visas.
+
+**b)** Med $d = 6$ är rektangelns area enligt a) $s^2 - 6^2 = s^2 - 36$. Kvadratens area är fyra gånger så stor:
+
+$$ s^2 = 4(s^2 - 36) $$
+
+$$ s^2 = 4s^2 - 144 $$
+
+Vi subtraherar $4s^2$ från båda led och dividerar sedan båda led med $-3$:
+
+$$ -3s^2 = -144 \\iff s^2 = 48 $$
+
+Vi drar roten ur båda led:
+
+$$ s = \\pm\\sqrt{48} $$
+
+$$ s = \\pm 4\\sqrt{3} $$
+
+En sida kan inte vara negativ, så $s = -4\\sqrt{3}$ förkastas. Enligt a) måste dessutom $s > d = 6$, och $4\\sqrt{3} \\approx 6{,}93$ uppfyller det.
+
+Kontroll: rektangelns sidor är $4\\sqrt{3} + 6$ och $4\\sqrt{3} - 6$, och arean är $48 - 36 = 12\\ \\mathrm{cm^2}$. Kvadratens area $48\\ \\mathrm{cm^2}$ är $4 \\cdot 12$. Det stämmer.
+
+**Svar:** $s = 4\\sqrt{3}$ cm, cirka 6,93 cm`,
         },
     ],
 
@@ -130496,7 +137630,7 @@ Kontroll: $\\sqrt{39 - 3} = \\sqrt{36} = 6$. Stämmer!
                 `Rotekvationer saknar alltid lösningar`,
             ],
             correct: 1,
-            solution: `När båda led kvadreras kan extra rötter uppstå: ur $A = B$ följer $A^2 = B^2$, men $A^2 = B^2$ har även lösningen $A = -B$ — en falsk rot som inte uppfyller den ursprungliga ekvationen. Därför måste varje lösning sättas in i den ursprungliga ekvationen och kontrolleras.
+            solution: `När båda led kvadreras kan extra rötter uppstå: ur $A = B$ följer $A^2 = B^2$, men $A^2 = B^2$ har även lösningen $A = -B$, en falsk rot som inte uppfyller den ursprungliga ekvationen. Därför måste varje lösning sättas in i den ursprungliga ekvationen och kontrolleras.
 
 **Svar:** Kvadreringen kan skapa falska rötter som inte uppfyller den ursprungliga ekvationen.`,
         },
@@ -130515,7 +137649,7 @@ $$ x(x - 4) = 0 $$
 
 Nollproduktmetoden ger $x_1 = 0$ och $x_2 = 4$.
 
-Kontroll $x = 0$: $\\mathrm{VL} = \\sqrt{1} = 1$, $\\mathrm{HL} = -1$. Stämmer inte — falsk rot!
+Kontroll $x = 0$: $\\mathrm{VL} = \\sqrt{1} = 1$, $\\mathrm{HL} = -1$. Stämmer inte. Falsk rot!
 
 Kontroll $x = 4$: $\\mathrm{VL} = \\sqrt{9} = 3$, $\\mathrm{HL} = 3$. Stämmer!
 
@@ -130543,10 +137677,10 @@ Kontroll: $9 - \\sqrt{9} - 6 = 9 - 3 - 6 = 0$. Stämmer!
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Lös ekvationen $\\sqrt{x + 7} + x = 5$. (Ekvationen har exakt en giltig lösning.)`,
             answer: { value: 2, unit: '' },
-            solution: `Nyckelinsikten: lös först ut rotuttrycket **ensamt** — kvadrera aldrig ett led där roten står ihop med andra termer.
+            solution: `Nyckelinsikten: lös först ut rotuttrycket **ensamt**. Kvadrera aldrig ett led där roten står ihop med andra termer.
 
 $$ \\sqrt{x + 7} = 5 - x $$
 
@@ -130568,6 +137702,562 @@ Kontroll $x = 9$: $\\mathrm{VL} = \\sqrt{16} + 9 = 13 \\neq 5$. Falsk rot!
 
 **Svar:** $x = 2$`,
         },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationerna.<br>a)&nbsp;$\\sqrt{x} = 1{,}2$&emsp;&emsp;b)&nbsp;$\\sqrt{3x} = 9$`,
+            answer: { value: 27, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 1.44, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 27, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Rotuttrycket står redan ensamt i vänstra ledet. Vi kvadrerar båda led:
+
+$$ \\left(\\sqrt{x}\\right)^2 = 1{,}2^2 $$
+
+$$ x = 1{,}44 $$
+
+Kontroll: $\\mathrm{VL} = \\sqrt{1{,}44} = 1{,}2 = \\mathrm{HL}$. Stämmer!
+
+**Svar:** $x = 1{,}44$
+
+**b)** Vi kvadrerar båda led:
+
+$$ \\left(\\sqrt{3x}\\right)^2 = 9^2 $$
+
+$$ 3x = 81 $$
+
+Vi dividerar båda led med 3:
+
+$$ x = \\dfrac{81}{3} = 27 $$
+
+Kontroll: $\\mathrm{VL} = \\sqrt{3 \\cdot 27} = \\sqrt{81} = 9 = \\mathrm{HL}$. Stämmer!
+
+**Svar:** $x = 27$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $3\\sqrt{x} + 2 = 14$.`,
+            answer: { value: 16, unit: '', tol: 0 },
+            solution: `Först löser vi ut termen med rotuttrycket. Vi subtraherar 2 från båda led:
+
+$$ 3\\sqrt{x} = 12 $$
+
+Vi dividerar båda led med 3:
+
+$$ \\sqrt{x} = 4 $$
+
+Nu står rotuttrycket ensamt, och vi kvadrerar båda led:
+
+$$ x = 4^2 = 16 $$
+
+Kontroll: $\\mathrm{VL} = 3\\sqrt{16} + 2 = 3 \\cdot 4 + 2 = 14 = \\mathrm{HL}$. Stämmer!
+
+**Svar:** $x = 16$`,
+        },
+        {
+            level: 1,
+            question: `Hur många lösningar har ekvationen $\\sqrt{x + 5} = -3$?`,
+            choices: [
+                `Två lösningar`,
+                `En lösning, $x = 4$`,
+                `Ingen lösning`,
+                `En lösning, $x = -8$`,
+            ],
+            correct: 2,
+            solution: `Vi löser ekvationen på vanligt sätt och kvadrerar båda led:
+
+$$ x + 5 = (-3)^2 = 9 $$
+
+$$ x = 4 $$
+
+Kontroll: $\\mathrm{VL} = \\sqrt{4 + 5} = \\sqrt{9} = 3$, men $\\mathrm{HL} = -3$. Stämmer inte, så $x = 4$ är en falsk rot.
+
+Det går att se redan från början: en kvadratrot är aldrig negativ, så vänstra ledet kan aldrig bli $-3$. Kvadreringen gömde minustecknet, eftersom både $3$ och $-3$ ger 9 i kvadrat.
+
+**Svar:** Ingen lösning`,
+        },
+        {
+            level: 1,
+            question: `En bils hastighet $v$ km/h när den börjar bromsa kan uppskattas ur bromssträckan $s$ meter med formeln
+
+$$ v = 16\\sqrt{s} $$
+
+En bil hade hastigheten 80 km/h när den började bromsa. Hur lång var bromssträckan enligt formeln? Svara i meter.`,
+            answer: { value: 25, unit: 'm', tol: 0.01 },
+            solution: `Vi sätter in $v = 80$ i formeln och får en rotekvation:
+
+$$ 16\\sqrt{s} = 80 $$
+
+Vi dividerar båda led med 16, så att rotuttrycket står ensamt:
+
+$$ \\sqrt{s} = \\dfrac{80}{16} = 5 $$
+
+Vi kvadrerar båda led:
+
+$$ s = 5^2 = 25 $$
+
+Kontroll: $16\\sqrt{25} = 16 \\cdot 5 = 80$. Stämmer!
+
+**Svar:** Bromssträckan var 25 m.`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationerna.<br>a)&nbsp;$\\sqrt{x^2 + 7} = 1 - x$&emsp;&emsp;b)&nbsp;$\\sqrt{x^2 + 7} = x - 1$`,
+            answer: { value: -3, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: -3, unit: '', etikett: '$x =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Rotuttrycket står redan ensamt. Vi kvadrerar båda led och utvecklar högra ledet med kvadreringsregeln:
+
+$$ x^2 + 7 = (1 - x)^2 = 1 - 2x + x^2 $$
+
+$x^2$ finns i båda led. Vi subtraherar $x^2$ från båda led:
+
+$$ 7 = 1 - 2x $$
+
+Vi subtraherar 1 från båda led:
+
+$$ 6 = -2x $$
+
+Vi dividerar båda led med $-2$:
+
+$$ x = -3 $$
+
+Kontroll: $\\mathrm{VL} = \\sqrt{(-3)^2 + 7} = \\sqrt{16} = 4$ och $\\mathrm{HL} = 1 - (-3) = 4$. Stämmer!
+
+**Svar:** $x = -3$
+
+**b)** Vi kvadrerar båda led på samma sätt. Eftersom $(x - 1)^2 = (1 - x)^2$ blir den kvadrerade ekvationen exakt densamma som i a):
+
+$$ x^2 + 7 = x^2 - 2x + 1 $$
+
+Den har alltså samma enda rot, $x = -3$.
+
+Kontroll: $\\mathrm{VL} = \\sqrt{16} = 4$ men $\\mathrm{HL} = -3 - 1 = -4$. Falsk rot!
+
+Den enda kandidaten var falsk, och kvadreringen kan inte tappa bort någon riktig lösning. Ekvationen saknar därför lösning.
+
+**Svar:** Ekvationen saknar lösning.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar graferna till funktionerna $f(x) = \\sqrt{x + 4}$ och $g(x) = x - 2$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 330" width="584" height="448" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><g stroke="rgba(15,22,32,0.13)" stroke-width="1"><line x1="14" y1="322" x2="14" y2="22"/><line x1="44" y1="322" x2="44" y2="22"/><line x1="74" y1="322" x2="74" y2="22"/><line x1="104" y1="322" x2="104" y2="22"/><line x1="134" y1="322" x2="134" y2="22"/><line x1="164" y1="322" x2="164" y2="22"/><line x1="194" y1="322" x2="194" y2="22"/><line x1="224" y1="322" x2="224" y2="22"/><line x1="254" y1="322" x2="254" y2="22"/><line x1="284" y1="322" x2="284" y2="22"/><line x1="314" y1="322" x2="314" y2="22"/><line x1="344" y1="322" x2="344" y2="22"/><line x1="374" y1="322" x2="374" y2="22"/><line x1="404" y1="322" x2="404" y2="22"/><line x1="14" y1="322" x2="404" y2="322"/><line x1="14" y1="292" x2="404" y2="292"/><line x1="14" y1="262" x2="404" y2="262"/><line x1="14" y1="232" x2="404" y2="232"/><line x1="14" y1="202" x2="404" y2="202"/><line x1="14" y1="172" x2="404" y2="172"/><line x1="14" y1="142" x2="404" y2="142"/><line x1="14" y1="112" x2="404" y2="112"/><line x1="14" y1="82" x2="404" y2="82"/><line x1="14" y1="52" x2="404" y2="52"/><line x1="14" y1="22" x2="404" y2="22"/></g><line x1="14" y1="202" x2="411" y2="202" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="420,202 410,197.5 410,206.5" fill="#0f1620"/><line x1="164" y1="322" x2="164" y2="17" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="164,8 159.5,18 168.5,18" fill="#0f1620"/><text x="418" y="193" font-size="14" fill="#0f1620" text-anchor="end"><tspan font-style="italic">x</tspan></text><text x="173" y="17" font-size="14" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="44" y="219" font-size="13" fill="#0f1620" text-anchor="middle">−4</text><text x="104" y="219" font-size="13" fill="#0f1620" text-anchor="middle">−2</text><text x="224" y="219" font-size="13" fill="#0f1620" text-anchor="middle">2</text><text x="284" y="219" font-size="13" fill="#0f1620" text-anchor="middle">4</text><text x="344" y="219" font-size="13" fill="#0f1620" text-anchor="middle">6</text><text x="404" y="219" font-size="13" fill="#0f1620" text-anchor="middle">8</text><text x="158" y="326.5" font-size="13" fill="#0f1620" text-anchor="end">−4</text><text x="158" y="86.5" font-size="13" fill="#0f1620" text-anchor="end">4</text><text x="158" y="26.5" font-size="13" fill="#0f1620" text-anchor="end">6</text><path d="M44 202 L44 201.6 L44 201.1 L44.1 200.7 L44.1 200.3 L44.2 199.8 L44.2 199.4 L44.3 199 L44.4 198.5 L44.5 198.1 L44.6 197.7 L44.8 197.2 L44.9 196.8 L45.1 196.4 L45.2 195.9 L45.4 195.5 L45.6 195.1 L45.8 194.6 L46 194.2 L46.3 193.8 L46.5 193.3 L46.8 192.9 L47 192.5 L47.3 192 L47.6 191.6 L47.9 191.2 L48.2 190.7 L48.6 190.3 L48.9 189.9 L49.3 189.4 L49.6 189 L50 188.6 L50.4 188.1 L50.8 187.7 L51.2 187.3 L51.7 186.8 L52.1 186.4 L52.6 186 L53 185.5 L53.5 185.1 L54 184.7 L54.5 184.2 L55 183.8 L55.6 183.4 L56.1 182.9 L56.7 182.5 L57.2 182.1 L57.8 181.6 L58.4 181.2 L59 180.8 L59.6 180.3 L60.3 179.9 L60.9 179.5 L61.6 179.1 L62.2 178.6 L62.9 178.2 L63.6 177.8 L64.3 177.3 L65 176.9 L65.8 176.5 L66.5 176 L67.3 175.6 L68 175.2 L68.8 174.7 L69.6 174.3 L70.4 173.9 L71.2 173.4 L72.1 173 L72.9 172.6 L73.8 172.1 L74.6 171.7 L75.5 171.3 L76.4 170.8 L77.3 170.4 L78.2 170 L79.2 169.5 L80.1 169.1 L81.1 168.7 L82 168.2 L83 167.8 L84 167.4 L85 166.9 L86 166.5 L87.1 166.1 L88.1 165.6 L89.2 165.2 L90.2 164.8 L91.3 164.3 L92.4 163.9 L93.5 163.5 L94.6 163 L95.8 162.6 L96.9 162.2 L98.1 161.7 L99.2 161.3 L100.4 160.9 L101.6 160.4 L102.8 160 L104 159.6 L105.3 159.1 L106.5 158.7 L107.8 158.3 L109 157.8 L110.3 157.4 L111.6 157 L112.9 156.5 L114.2 156.1 L115.6 155.7 L116.9 155.2 L118.3 154.8 L119.6 154.4 L121 153.9 L122.4 153.5 L123.8 153.1 L125.2 152.6 L126.7 152.2 L128.1 151.8 L129.6 151.3 L131 150.9 L132.5 150.5 L134 150 L135.5 149.6 L137 149.2 L138.6 148.7 L140.1 148.3 L141.7 147.9 L143.2 147.4 L144.8 147 L146.4 146.6 L148 146.1 L149.6 145.7 L151.3 145.3 L152.9 144.8 L154.6 144.4 L156.2 144 L157.9 143.5 L159.6 143.1 L161.3 142.7 L163 142.2 L164.8 141.8 L166.5 141.4 L168.3 140.9 L170 140.5 L171.8 140.1 L173.6 139.6 L175.4 139.2 L177.2 138.8 L179.1 138.3 L180.9 137.9 L182.8 137.5 L184.6 137 L186.5 136.6 L188.4 136.2 L190.3 135.7 L192.2 135.3 L194.2 134.9 L196.1 134.5 L198.1 134 L200 133.6 L202 133.2 L204 132.7 L206 132.3 L208 131.9 L210.1 131.4 L212.1 131 L214.2 130.6 L216.2 130.1 L218.3 129.7 L220.4 129.3 L222.5 128.8 L224.6 128.4 L226.8 128 L228.9 127.5 L231.1 127.1 L233.2 126.7 L235.4 126.2 L237.6 125.8 L239.8 125.4 L242 124.9 L244.3 124.5 L246.5 124.1 L248.8 123.6 L251 123.2 L253.3 122.8 L255.6 122.3 L257.9 121.9 L260.2 121.5 L262.6 121 L264.9 120.6 L267.3 120.2 L269.6 119.7 L272 119.3 L274.4 118.9 L276.8 118.4 L279.2 118 L281.7 117.6 L284.1 117.1 L286.6 116.7 L289 116.3 L291.5 115.8 L294 115.4 L296.5 115 L299 114.5 L301.6 114.1 L304.1 113.7 L306.7 113.2 L309.2 112.8 L311.8 112.4 L314.4 111.9 L317 111.5 L319.6 111.1 L322.3 110.6 L324.9 110.2 L327.6 109.8 L330.2 109.3 L332.9 108.9 L335.6 108.5 L338.3 108 L341 107.6 L343.8 107.2 L346.5 106.7 L349.3 106.3 L352 105.9 L354.8 105.4 L357.6 105 L360.4 104.6 L363.2 104.1 L366.1 103.7 L368.9 103.3 L371.8 102.8 L374.6 102.4 L377.5 102 L380.4 101.5 L383.3 101.1 L386.2 100.7 L389.2 100.2 L392.1 99.8 L395.1 99.4 L398 98.9 L401 98.5 L404 98.1" fill="none" stroke="#c8324a" stroke-width="2.5" stroke-linejoin="round"/><line x1="104" y1="322" x2="404" y2="22" stroke="#1f5fa8" stroke-width="2.5" stroke-linecap="butt"/><text x="341" y="131.5" font-size="14" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="239" y="250" font-size="14" fill="#1f5fa8"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+a) Bestäm skärningspunkten mellan graferna algebraiskt.<br>b) När ekvationen $f(x) = g(x)$ löses med kvadrering får man två rötter, men graferna skär varandra bara en gång. Förklara med hjälp av figuren varför.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$x =$' },
+                { del: 'a', value: 3, unit: '', etikett: '$y =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** I skärningspunkten har graferna samma $y$-värde, så vi löser ekvationen $f(x) = g(x)$:
+
+$$ \\sqrt{x + 4} = x - 2 $$
+
+Rotuttrycket står redan ensamt. Vi kvadrerar båda led:
+
+$$ x + 4 = (x - 2)^2 = x^2 - 4x + 4 $$
+
+$$ 0 = x^2 - 5x $$
+
+$$ x(x - 5) = 0 $$
+
+Nollproduktmetoden ger $x_1 = 0$ och $x_2 = 5$.
+
+Kontroll $x = 5$: $\\mathrm{VL} = \\sqrt{9} = 3$ och $\\mathrm{HL} = 5 - 2 = 3$. Stämmer!
+
+Kontroll $x = 0$: $\\mathrm{VL} = \\sqrt{4} = 2$ men $\\mathrm{HL} = 0 - 2 = -2$. Falsk rot!
+
+$y$-koordinaten får vi ur $g(5) = 5 - 2 = 3$.
+
+**Svar:** Skärningspunkten är $(5, 3)$.
+
+**b)** Kvadreringen ger samma ekvation $x + 4 = (x - 2)^2$ oavsett om vi startar i $\\sqrt{x + 4} = x - 2$ eller i $-\\sqrt{x + 4} = x - 2$. Rötterna till den kvadrerade ekvationen är därför både skärningarna mellan linjen och grafen $y = \\sqrt{x + 4}$ och skärningarna mellan linjen och spegelbilden $y = -\\sqrt{x + 4}$ under $x$-axeln.
+
+I figuren ligger grafen till $f$ helt på eller ovanför $x$-axeln. För $x = 0$ är $f(0) = 2$ medan linjen går genom $(0, -2)$, så där skär linjen inte grafen. Punkten $(0, -2)$ ligger i stället på spegelbilden, eftersom $-\\sqrt{0 + 4} = -2$.
+
+**Svar:** Den falska roten $x = 0$ är skärningen mellan linjen och spegelbilden $y = -\\sqrt{x + 4}$, som kvadreringen också fångar upp. Grafen till $f$ träffas bara i $(5, 3)$.`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $\\sqrt{5x - 6} = x$.`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { values: [2, 3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Rotuttrycket står redan ensamt. Vi kvadrerar båda led:
+
+$$ 5x - 6 = x^2 $$
+
+Vi samlar alla termer i högra ledet och byter plats på leden:
+
+$$ x^2 - 5x + 6 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 2{,}5 \\pm \\sqrt{2{,}5^2 - 6} = 2{,}5 \\pm \\sqrt{0{,}25} = 2{,}5 \\pm 0{,}5 $$
+
+$$ x_1 = 2{,}5 - 0{,}5 = 2 \\qquad x_2 = 2{,}5 + 0{,}5 = 3 $$
+
+Kontroll $x = 2$: $\\mathrm{VL} = \\sqrt{10 - 6} = \\sqrt{4} = 2 = \\mathrm{HL}$. Stämmer!
+
+Kontroll $x = 3$: $\\mathrm{VL} = \\sqrt{15 - 6} = \\sqrt{9} = 3 = \\mathrm{HL}$. Stämmer!
+
+Här är ingen av rötterna falsk. Kontrollen behövs ändå, eftersom det inte går att veta i förväg.
+
+**Svar:** $x_1 = 2$ och $x_2 = 3$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $2x + \\sqrt{x} - 6 = 0$.`,
+            answer: { value: 2.25, unit: '', tol: 0 },
+            solution: `Vi använder variabelsubstitution. Sätt $\\sqrt{x} = t$. Då är $x = t^2$, och ekvationen blir
+
+$$ 2t^2 + t - 6 = 0 $$
+
+Vi dividerar båda led med 2 för att kunna använda *pq*-formeln:
+
+$$ t^2 + 0{,}5t - 3 = 0 $$
+
+$$ t = -0{,}25 \\pm \\sqrt{0{,}25^2 + 3} = -0{,}25 \\pm \\sqrt{3{,}0625} = -0{,}25 \\pm 1{,}75 $$
+
+$$ t_1 = -0{,}25 + 1{,}75 = 1{,}5 \\qquad t_2 = -0{,}25 - 1{,}75 = -2 $$
+
+$\\sqrt{x} = -2$ är omöjligt, eftersom en kvadratrot aldrig är negativ. $\\sqrt{x} = 1{,}5$ ger
+
+$$ x = 1{,}5^2 = 2{,}25 $$
+
+Kontroll: $\\mathrm{VL} = 2 \\cdot 2{,}25 + \\sqrt{2{,}25} - 6 = 4{,}5 + 1{,}5 - 6 = 0 = \\mathrm{HL}$. Stämmer!
+
+**Svar:** $x = 2{,}25$`,
+        },
+        {
+            level: 2,
+            question: `Om man adderar 6 till ett tal och drar kvadratroten ur summan, får man samma resultat som om man halverar talet och subtraherar 1. Vilket är talet?`,
+            answer: { value: 10, unit: '', tol: 0 },
+            solution: `Kalla talet $x$. Kvadratroten ur summan är $\\sqrt{x + 6}$, och talet halverat minus 1 är $\\dfrac{x}{2} - 1$. Villkoret ger ekvationen
+
+$$ \\sqrt{x + 6} = \\dfrac{x}{2} - 1 $$
+
+Rotuttrycket står ensamt. Vi kvadrerar båda led och utvecklar högra ledet med kvadreringsregeln:
+
+$$ x + 6 = \\dfrac{x^2}{4} - x + 1 $$
+
+Vi multiplicerar båda led med 4 för att bli av med bråket:
+
+$$ 4x + 24 = x^2 - 4x + 4 $$
+
+Vi samlar alla termer i högra ledet och byter plats på leden:
+
+$$ x^2 - 8x - 20 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 4 \\pm \\sqrt{4^2 + 20} = 4 \\pm \\sqrt{36} = 4 \\pm 6 $$
+
+$$ x_1 = 4 + 6 = 10 \\qquad x_2 = 4 - 6 = -2 $$
+
+Kontroll $x = 10$: $\\mathrm{VL} = \\sqrt{16} = 4$ och $\\mathrm{HL} = \\dfrac{10}{2} - 1 = 4$. Stämmer!
+
+Kontroll $x = -2$: $\\mathrm{VL} = \\sqrt{4} = 2$ men $\\mathrm{HL} = \\dfrac{-2}{2} - 1 = -2$. Falsk rot!
+
+**Svar:** Talet är 10.`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Lös ekvationen $\\sqrt{2x + 3} - \\sqrt{x + 1} = 1$.`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { values: [3, -1], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Ekvationen har två rotuttryck. Kvadrerar vi direkt får vi en produkt av två rötter, så vi låter först ett av rotuttrycken stå ensamt:
+
+$$ \\sqrt{2x + 3} = 1 + \\sqrt{x + 1} $$
+
+Vi kvadrerar båda led. Högra ledet utvecklas med kvadreringsregeln:
+
+$$ 2x + 3 = 1 + 2\\sqrt{x + 1} + (x + 1) $$
+
+$$ 2x + 3 = x + 2 + 2\\sqrt{x + 1} $$
+
+Vi subtraherar $x + 2$ från båda led, så att det återstående rotuttrycket står ensamt i högra ledet:
+
+$$ x + 1 = 2\\sqrt{x + 1} $$
+
+Vi kvadrerar båda led en gång till:
+
+$$ (x + 1)^2 = 4(x + 1) $$
+
+$$ x^2 + 2x + 1 = 4x + 4 $$
+
+$$ x^2 - 2x - 3 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 1 \\pm \\sqrt{1^2 + 3} = 1 \\pm 2 $$
+
+$$ x_1 = 3 \\qquad x_2 = -1 $$
+
+Båda rötterna kommer ur två kvadreringar, så båda måste kontrolleras i den ursprungliga ekvationen.
+
+Kontroll $x = 3$: $\\mathrm{VL} = \\sqrt{9} - \\sqrt{4} = 3 - 2 = 1 = \\mathrm{HL}$. Stämmer!
+
+Kontroll $x = -1$: $\\mathrm{VL} = \\sqrt{1} - \\sqrt{0} = 1 - 0 = 1 = \\mathrm{HL}$. Stämmer!
+
+Att $x = -1$ är negativt gör den inte till en falsk rot. Det som avgör är att båda rotuttrycken är definierade ($2x + 3 = 1$ och $x + 1 = 0$) och att leden blir lika.
+
+**Svar:** $x_1 = 3$ och $x_2 = -1$`,
+        },
+        {
+            level: 3,
+            question: `Undersök hur antalet lösningar till ekvationen
+
+$$ \\sqrt{x} = x + k $$
+
+beror på värdet av konstanten $k$.`,
+            solution: `Vi använder variabelsubstitution. Sätt $t = \\sqrt{x}$, där $t \\geq 0$. Varje $t \\geq 0$ ger exakt ett $x = t^2$, och omvänt. Antalet lösningar $x$ är alltså lika med antalet lösningar $t \\geq 0$ till
+
+$$ t = t^2 + k \\iff t^2 - t + k = 0 $$
+
+*pq*-formeln ger
+
+$$ t = 0{,}5 \\pm \\sqrt{0{,}25 - k} $$
+
+Nu delar vi upp i fall efter tecknet under rottecknet och efter tecknet på den mindre roten $t_1 = 0{,}5 - \\sqrt{0{,}25 - k}$. Den större roten $t_2 = 0{,}5 + \\sqrt{0{,}25 - k}$ är alltid positiv när den finns.
+
+- **$k > 0{,}25$:** Talet under rottecknet är negativt. Inga reella $t$, alltså ingen lösning.
+- **$k = 0{,}25$:** $t = 0{,}5$ (dubbelrot) ger $x = 0{,}25$. En lösning.
+- **$0 \\leq k < 0{,}25$:** $0 < 0{,}25 - k \\leq 0{,}25$, så $0 < \\sqrt{0{,}25 - k} \\leq 0{,}5$. Då är $t_1 \\geq 0$ och $t_2 > t_1$. Två olika $t \\geq 0$ ger två lösningar. (För $k = 0$ är $t_1 = 0$ och $t_2 = 1$, alltså $x = 0$ och $x = 1$.)
+- **$k < 0$:** $0{,}25 - k > 0{,}25$, så $\\sqrt{0{,}25 - k} > 0{,}5$ och $t_1 < 0$. Den roten förkastas, eftersom $\\sqrt{x}$ aldrig är negativ. Bara $t_2$ återstår: en lösning.
+
+Grafiskt: ekvationen frågar var linjen $y = x + k$ skär kurvan $y = \\sqrt{x}$. För $k = 0{,}25$ tangerar linjen kurvan i $(0{,}25;\\ 0{,}5)$. Sänks linjen skär den kurvan två gånger, ända tills den passerar origo ($k = 0$). Därunder skär den kurvan bara en gång.
+
+**Svar:** Ingen lösning om $k > 0{,}25$, två lösningar om $0 \\leq k < 0{,}25$ och en lösning om $k = 0{,}25$ eller $k < 0$.`,
+        },
+        {
+            level: 3,
+            question: `Ida vill bestämma hur djup en brunn är. Hon släpper en sten från brunnens kant och hör plasket 3,0 s senare. Tiden från att stenen släpps tills den träffar vattenytan $h$ meter längre ned är $\\sqrt{\\dfrac{h}{4{,}91}}$ sekunder, och ljudet färdas sedan upp till Ida med farten 340 m/s.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 290" width="335" height="324" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="6" y="62" width="82" height="220" fill="#e6d8bf"/><rect x="188" y="62" width="106" height="220" fill="#e6d8bf"/><rect x="88" y="272" width="100" height="10" fill="#e6d8bf"/><g fill="#b9a27c"><circle cx="46.3" cy="185.5" r="1.1"/><circle cx="203.3" cy="161.3" r="1.6"/><circle cx="17.5" cy="251" r="1.7"/><circle cx="209.6" cy="128.6" r="1.9"/><circle cx="58" cy="85.8" r="1.6"/><circle cx="202.9" cy="208.4" r="1.2"/><circle cx="51.2" cy="170.4" r="1.2"/><circle cx="195.9" cy="263.5" r="2.2"/><circle cx="20.5" cy="161.5" r="2.1"/><circle cx="201.2" cy="156.4" r="1.7"/><circle cx="59" cy="127.9" r="1.2"/><circle cx="231.5" cy="161.8" r="1.3"/><circle cx="50.3" cy="138.1" r="1.2"/><circle cx="223.4" cy="142.4" r="1.4"/><circle cx="17.6" cy="260.8" r="1.3"/><circle cx="227.6" cy="167" r="1.3"/><circle cx="54.2" cy="152.8" r="1.9"/><circle cx="218.8" cy="98" r="1.3"/><circle cx="43.5" cy="88.6" r="1.1"/><circle cx="209.7" cy="210.3" r="1.8"/><circle cx="78.9" cy="136.9" r="1.5"/><circle cx="212.8" cy="160.4" r="2"/><circle cx="43.6" cy="160.5" r="1.3"/><circle cx="203" cy="223.1" r="1.2"/><circle cx="30.9" cy="227.9" r="2"/><circle cx="230.8" cy="260.9" r="2"/><circle cx="64.3" cy="201.9" r="1.7"/><circle cx="194.9" cy="136.7" r="1.4"/><circle cx="27.1" cy="151.1" r="1.8"/><circle cx="222" cy="124.9" r="2.1"/><circle cx="12.5" cy="144.1" r="1.7"/><circle cx="210.8" cy="88.4" r="2.2"/><circle cx="43.9" cy="249.7" r="1.7"/><circle cx="211.8" cy="95.8" r="2"/><circle cx="74.7" cy="124.5" r="1"/><circle cx="199.9" cy="215.7" r="1.8"/><circle cx="58.2" cy="249.1" r="1.3"/><circle cx="225.6" cy="104.7" r="1"/><circle cx="17.7" cy="74.3" r="1.6"/><circle cx="225.6" cy="243.7" r="1.2"/><circle cx="46.6" cy="80.7" r="1.3"/><circle cx="212.6" cy="83.2" r="1.4"/><circle cx="28.1" cy="131" r="1.9"/><circle cx="199.2" cy="103.9" r="1"/><circle cx="55.7" cy="87.8" r="1.5"/><circle cx="198.1" cy="168.5" r="1.5"/><circle cx="12.6" cy="225.8" r="1.5"/><circle cx="222.1" cy="139.6" r="2.1"/><circle cx="62.2" cy="201.7" r="1.3"/><circle cx="207.7" cy="85.9" r="2.1"/><circle cx="17.8" cy="84.1" r="1.2"/><circle cx="205.6" cy="76.1" r="1.7"/><circle cx="42.8" cy="147.7" r="1.6"/><circle cx="228.4" cy="178.8" r="1.5"/><circle cx="20.4" cy="255.2" r="1.8"/><circle cx="213" cy="256.7" r="1.8"/><circle cx="44.1" cy="269.2" r="2.1"/><circle cx="209.8" cy="172.5" r="1.8"/><circle cx="67.1" cy="258.4" r="1.7"/><circle cx="231.6" cy="200.8" r="2"/><circle cx="42.8" cy="85.5" r="2.2"/><circle cx="215.1" cy="204.4" r="1.5"/><circle cx="64.5" cy="231.2" r="1.6"/><circle cx="210.9" cy="251.8" r="1.9"/><circle cx="15.6" cy="146" r="1.6"/><circle cx="231.6" cy="205.7" r="1.2"/><circle cx="59.4" cy="104.7" r="1.2"/><circle cx="214.1" cy="134.9" r="1"/><circle cx="79.2" cy="176" r="1"/><circle cx="208.8" cy="107.9" r="1.8"/></g><line x1="6" y1="62" x2="88" y2="62" stroke="#4f7a3a" stroke-width="3"/><line x1="188" y1="62" x2="294" y2="62" stroke="#4f7a3a" stroke-width="3"/><rect x="88" y="52" width="16" height="220" fill="#b8b1a6" stroke="#0f1620" stroke-width="1.2"/><line x1="88" y1="52" x2="104" y2="52" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="52" x2="92" y2="64" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="64" x2="104" y2="64" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="64" x2="96" y2="76" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="76" x2="104" y2="76" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="76" x2="92" y2="88" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="88" x2="104" y2="88" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="88" x2="96" y2="100" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="100" x2="104" y2="100" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="100" x2="92" y2="112" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="112" x2="104" y2="112" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="112" x2="96" y2="124" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="124" x2="104" y2="124" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="124" x2="92" y2="136" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="136" x2="104" y2="136" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="136" x2="96" y2="148" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="148" x2="104" y2="148" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="148" x2="92" y2="160" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="160" x2="104" y2="160" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="160" x2="96" y2="172" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="172" x2="104" y2="172" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="172" x2="92" y2="184" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="184" x2="104" y2="184" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="184" x2="96" y2="196" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="196" x2="104" y2="196" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="196" x2="92" y2="208" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="208" x2="104" y2="208" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="208" x2="96" y2="220" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="220" x2="104" y2="220" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="220" x2="92" y2="232" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="232" x2="104" y2="232" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="232" x2="96" y2="244" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="244" x2="104" y2="244" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="244" x2="92" y2="256" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="256" x2="104" y2="256" stroke="#7d756a" stroke-width="0.8"/><line x1="96" y1="256" x2="96" y2="268" stroke="#7d756a" stroke-width="0.8"/><line x1="88" y1="268" x2="104" y2="268" stroke="#7d756a" stroke-width="0.8"/><line x1="92" y1="268" x2="92" y2="272" stroke="#7d756a" stroke-width="0.8"/><rect x="172" y="52" width="16" height="220" fill="#b8b1a6" stroke="#0f1620" stroke-width="1.2"/><line x1="172" y1="52" x2="188" y2="52" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="52" x2="176" y2="64" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="64" x2="188" y2="64" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="64" x2="180" y2="76" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="76" x2="188" y2="76" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="76" x2="176" y2="88" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="88" x2="188" y2="88" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="88" x2="180" y2="100" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="100" x2="188" y2="100" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="100" x2="176" y2="112" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="112" x2="188" y2="112" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="112" x2="180" y2="124" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="124" x2="188" y2="124" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="124" x2="176" y2="136" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="136" x2="188" y2="136" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="136" x2="180" y2="148" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="148" x2="188" y2="148" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="148" x2="176" y2="160" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="160" x2="188" y2="160" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="160" x2="180" y2="172" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="172" x2="188" y2="172" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="172" x2="176" y2="184" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="184" x2="188" y2="184" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="184" x2="180" y2="196" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="196" x2="188" y2="196" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="196" x2="176" y2="208" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="208" x2="188" y2="208" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="208" x2="180" y2="220" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="220" x2="188" y2="220" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="220" x2="176" y2="232" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="232" x2="188" y2="232" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="232" x2="180" y2="244" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="244" x2="188" y2="244" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="244" x2="176" y2="256" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="256" x2="188" y2="256" stroke="#7d756a" stroke-width="0.8"/><line x1="180" y1="256" x2="180" y2="268" stroke="#7d756a" stroke-width="0.8"/><line x1="172" y1="268" x2="188" y2="268" stroke="#7d756a" stroke-width="0.8"/><line x1="176" y1="268" x2="176" y2="272" stroke="#7d756a" stroke-width="0.8"/><rect x="104" y="236" width="68" height="36" fill="#8fb8dc"/><line x1="104" y1="236" x2="172" y2="236" stroke="#1f5fa8" stroke-width="1.8"/><line x1="104" y1="272" x2="172" y2="272" stroke="#0f1620" stroke-width="1.2"/><line x1="138" y1="68" x2="138" y2="230" stroke="#0f1620" stroke-width="1.2" stroke-dasharray="4 4"/><polygon points="138,234 133.5,225 142.5,225" fill="#0f1620"/><ellipse cx="138" cy="58" rx="8" ry="6.5" fill="#857d72" stroke="#0f1620" stroke-width="1.2"/><line x1="148" y1="58" x2="256" y2="58" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="188" y1="236" x2="256" y2="236" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="250" y1="67" x2="250" y2="227" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="250,58 246,68 254,68" fill="#0f1620"/><polygon points="250,236 246,226 254,226" fill="#0f1620"/><text x="259" y="150" font-size="17" fill="#0f1620"><tspan font-style="italic">h</tspan></text><text x="138" y="272" dy="-12" font-size="13" fill="#123a63" text-anchor="middle">vatten</text></svg>
+
+a) Bestäm avståndet $h$ från brunnens kant ned till vattenytan. Svara i meter.<br>b) Hur stort hade $h$ blivit om Ida hade bortsett från ljudets färdtid? Svara i meter.`,
+            answer: { value: 41, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 41, unit: 'm', tol: 0.03, etikett: '$h =$' },
+                { del: 'b', value: 44, unit: 'm', tol: 0.03, etikett: '$h =$' },
+            ],
+            solution: `**a)** Den totala tiden är stenens falltid plus ljudets färdtid upp:
+
+$$ \\sqrt{\\dfrac{h}{4{,}91}} + \\dfrac{h}{340} = 3{,}0 $$
+
+Ekvationen innehåller både $h$ och $\\sqrt{h}$, eftersom $\\sqrt{\\dfrac{h}{4{,}91}} = \\dfrac{1}{\\sqrt{4{,}91}} \\cdot \\sqrt{h}$. Vi använder därför variabelsubstitution: sätt $u = \\sqrt{h}$, där $u \\geq 0$ och $h = u^2$. Med $\\dfrac{1}{\\sqrt{4{,}91}} \\approx 0{,}45129$ blir ekvationen
+
+$$ 0{,}45129u + \\dfrac{u^2}{340} = 3{,}0 $$
+
+Vi multiplicerar båda led med 340:
+
+$$ u^2 + 153{,}44u = 1\\,020 $$
+
+$$ u^2 + 153{,}44u - 1\\,020 = 0 $$
+
+*pq*-formeln ger
+
+$$ u = -76{,}72 \\pm \\sqrt{76{,}72^2 + 1\\,020} = -76{,}72 \\pm \\sqrt{6\\,905{,}96} \\approx -76{,}72 \\pm 83{,}102 $$
+
+Den negativa roten förkastas, eftersom $u = \\sqrt{h}$ inte kan vara negativ. Kvar blir
+
+$$ u = -76{,}72 + 83{,}102 = 6{,}382 $$
+
+$$ h = u^2 = 6{,}382^2 \\approx 40{,}73 $$
+
+Kontroll: falltiden är $\\sqrt{\\dfrac{40{,}73}{4{,}91}} \\approx 2{,}880\\ \\mathrm{s}$ och ljudets tid är $\\dfrac{40{,}73}{340} \\approx 0{,}120\\ \\mathrm{s}$. Summan blir $3{,}000\\ \\mathrm{s}$. Stämmer!
+
+Rimlighet: ljudet tar bara en dryg tiondels sekund, så nästan hela tiden går åt till fallet. Ett djup på drygt 40 m är rimligt för en djup brunn. Tiden 3,0 s har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** $h \\approx 41$ m
+
+**b)** Bortser Ida från ljudet antar hon att stenen faller hela tiden 3,0 s:
+
+$$ \\sqrt{\\dfrac{h}{4{,}91}} = 3{,}0 $$
+
+Vi kvadrerar båda led:
+
+$$ \\dfrac{h}{4{,}91} = 9{,}0 $$
+
+$$ h = 4{,}91 \\cdot 9{,}0 = 44{,}19 $$
+
+Det är cirka 3,5 m för djupt, eftersom ljudets färdtid då räknas som falltid.
+
+**Svar:** $h \\approx 44$ m`,
+        },
+        {
+            level: 3,
+            question: `Låt $a$ vara en positiv konstant.<br>a) Lös ekvationen $\\sqrt{x + a^2} = x - a$. Svara i $a$.<br>b) Lös ekvationen när $a = 0$. Förklara varför antalet lösningar blir ett annat än i a).`,
+            answer: { value: 1, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [0, 1], unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Rotuttrycket står redan ensamt. Vi kvadrerar båda led och utvecklar högra ledet med kvadreringsregeln:
+
+$$ x + a^2 = (x - a)^2 = x^2 - 2ax + a^2 $$
+
+$a^2$ finns i båda led och tar ut varandra:
+
+$$ x = x^2 - 2ax $$
+
+$$ 0 = x^2 - (2a + 1)x $$
+
+$$ 0 = x\\bigl(x - (2a + 1)\\bigr) $$
+
+Nollproduktmetoden ger $x_1 = 0$ och $x_2 = 2a + 1$.
+
+Kontroll $x = 0$: $\\mathrm{VL} = \\sqrt{a^2} = a$ eftersom $a > 0$, men $\\mathrm{HL} = 0 - a = -a$. Eftersom $a > 0$ är $a \\neq -a$. Falsk rot!
+
+Kontroll $x = 2a + 1$: $\\mathrm{VL} = \\sqrt{2a + 1 + a^2} = \\sqrt{(a + 1)^2} = a + 1$, eftersom $a + 1 > 0$. $\\mathrm{HL} = 2a + 1 - a = a + 1$. Stämmer för alla $a > 0$!
+
+**Svar:** $x = 2a + 1$
+
+**b)** Med $a = 0$ blir ekvationen $\\sqrt{x} = x$. Kvadrering ger $x = x^2$, alltså $x(x - 1) = 0$ med rötterna $x = 0$ och $x = 1$.
+
+Kontroll $x = 0$: $\\sqrt{0} = 0$. Stämmer!
+
+Kontroll $x = 1$: $\\sqrt{1} = 1$. Stämmer!
+
+Roten $x = 0$ var falsk i a) eftersom vänstra ledet blev $a$ och högra ledet $-a$. Två tal $a$ och $-a$ är lika bara när $a = 0$. Därför blir $x = 0$ en riktig lösning just då. Den andra roten, $2a + 1$, blir 1.
+
+**Svar:** $x_1 = 0$ och $x_2 = 1$. Roten $x = 0$ är falsk för varje $a > 0$ men giltig när $a = 0$, eftersom $a = -a$ bara gäller för $a = 0$.`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen
+
+$$ x^2 + 3x - 2\\sqrt{x^2 + 3x + 1} = 2 $$
+
+Svara exakt och med två decimaler.`,
+            answer: { value: 1.70, unit: '', tol: 0.005 },
+            delsvar: [
+                { values: [1.70, -4.70], unit: '', tol: 0.005, etikett: '$x =$' },
+            ],
+            solution: `Löser vi ut rotuttrycket och kvadrerar direkt får vi en fjärdegradsekvation. Men uttrycket $x^2 + 3x$ står både utanför och under rottecknet, så vi substituerar hela rotuttrycket. Sätt
+
+$$ t = \\sqrt{x^2 + 3x + 1}, \\qquad t \\geq 0 $$
+
+Då är $t^2 = x^2 + 3x + 1$, alltså $x^2 + 3x = t^2 - 1$. Ekvationen blir
+
+$$ t^2 - 1 - 2t = 2 $$
+
+$$ t^2 - 2t - 3 = 0 $$
+
+*pq*-formeln ger
+
+$$ t = 1 \\pm \\sqrt{1 + 3} = 1 \\pm 2 $$
+
+$$ t_1 = 3 \\qquad t_2 = -1 $$
+
+$t = -1$ förkastas, eftersom ett rotuttryck aldrig är negativt. $t = 3$ ger
+
+$$ \\sqrt{x^2 + 3x + 1} = 3 $$
+
+$$ x^2 + 3x + 1 = 9 $$
+
+$$ x^2 + 3x - 8 = 0 $$
+
+$$ x = -\\dfrac{3}{2} \\pm \\sqrt{\\dfrac{9}{4} + 8} = -\\dfrac{3}{2} \\pm \\sqrt{\\dfrac{41}{4}} = \\dfrac{-3 \\pm \\sqrt{41}}{2} $$
+
+Kontroll: för båda rötterna gäller $x^2 + 3x = 8$, eftersom $x^2 + 3x - 8 = 0$. Insättning ger
+
+$$ \\mathrm{VL} = 8 - 2\\sqrt{8 + 1} = 8 - 2 \\cdot 3 = 2 = \\mathrm{HL} $$
+
+Stämmer för båda!
+
+**Svar:** $x = \\dfrac{-3 + \\sqrt{41}}{2} \\approx 1{,}70$ och $x = \\dfrac{-3 - \\sqrt{41}}{2} \\approx -4{,}70$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $\\sqrt{x - 3} + \\sqrt{x} = 1$ saknar lösning.<br>a) Visa det genom att lösa ekvationen algebraiskt.<br>b) Visa det på ett annat sätt, utan att lösa ekvationen.`,
+            solution: `**a)** Vi låter ett av rotuttrycken stå ensamt genom att subtrahera $\\sqrt{x}$ från båda led:
+
+$$ \\sqrt{x - 3} = 1 - \\sqrt{x} $$
+
+Vi kvadrerar båda led och utvecklar högra ledet med kvadreringsregeln:
+
+$$ x - 3 = 1 - 2\\sqrt{x} + x $$
+
+$x$ tar ut varandra. Vi adderar $2\\sqrt{x}$ och 3 till båda led:
+
+$$ 2\\sqrt{x} = 4 $$
+
+$$ \\sqrt{x} = 2 $$
+
+$$ x = 4 $$
+
+Kontroll: $\\mathrm{VL} = \\sqrt{4 - 3} + \\sqrt{4} = 1 + 2 = 3 \\neq 1$. Falsk rot!
+
+Kvadreringen kan bara lägga till rötter, aldrig ta bort riktiga lösningar. Den enda kandidaten var falsk, så ekvationen saknar lösning.
+
+**Svar:** Den enda roten $x = 4$ är falsk, alltså saknas lösning.
+
+**b)** Rotuttrycket $\\sqrt{x - 3}$ är bara definierat när $x - 3 \\geq 0$, det vill säga $x \\geq 3$. För varje sådant $x$ gäller
+
+$$ \\sqrt{x - 3} \\geq 0 \\quad \\text{och} \\quad \\sqrt{x} \\geq \\sqrt{3} > 1 $$
+
+eftersom $\\sqrt{3} \\approx 1{,}73$. Vänstra ledet är alltså alltid större än 1 och kan aldrig bli lika med 1.
+
+**Svar:** För alla tillåtna $x$ är $\\sqrt{x - 3} + \\sqrt{x} \\geq \\sqrt{3} > 1$, så likheten kan aldrig gälla.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $\\sqrt{x + a} = x + b$, där $a$ och $b$ är konstanter, löses genom att båda led kvadreras. Den kvadrerade ekvationen får rötterna $x = 3$ och $x = -2$.<br>Bestäm $a$ och $b$, och avgör vilken av rötterna som är en lösning till den ursprungliga ekvationen.`,
+            answer: { value: 6, unit: '', tol: 0 },
+            delsvar: [
+                { value: 6, unit: '', etikett: '$a =$' },
+                { value: 0, unit: '', etikett: '$b =$' },
+            ],
+            solution: `Kvadrering av båda led ger ekvationen
+
+$$ x + a = (x + b)^2 $$
+
+Båda rötterna uppfyller den kvadrerade ekvationen. Insättning av $x = 3$ och $x = -2$ ger två ekvationer med de obekanta $a$ och $b$:
+
+$$ 3 + a = (3 + b)^2 \\tag{1} $$
+
+$$ -2 + a = (b - 2)^2 \\tag{2} $$
+
+Konstanten $a$ försvinner om vi subtraherar ekvation (2), $-2 + a = (b - 2)^2$, från ekvation (1), $3 + a = (3 + b)^2$. Vi utvecklar kvadraterna med kvadreringsreglerna:
+
+$$ 3 + a - (-2 + a) = (9 + 6b + b^2) - (b^2 - 4b + 4) $$
+
+$$ 5 = 10b + 5 $$
+
+Vi subtraherar 5 från båda led:
+
+$$ 0 = 10b $$
+
+$$ b = 0 $$
+
+Detta i ekvation (1), $3 + a = (3 + b)^2$, ger
+
+$$ 3 + a = 3^2 = 9 $$
+
+$$ a = 6 $$
+
+Kontroll av konstanterna: med $a = 6$ och $b = 0$ blir den kvadrerade ekvationen $x + 6 = x^2$, alltså $x^2 - x - 6 = 0$, som har rötterna $x = 3$ och $x = -2$, eftersom $(x - 3)(x + 2) = x^2 - x - 6$. Stämmer!
+
+Den ursprungliga ekvationen är $\\sqrt{x + 6} = x$.
+
+Kontroll $x = 3$: $\\mathrm{VL} = \\sqrt{9} = 3 = \\mathrm{HL}$. Stämmer!
+
+Kontroll $x = -2$: $\\mathrm{VL} = \\sqrt{4} = 2$ men $\\mathrm{HL} = -2$. Falsk rot!
+
+**Svar:** $a = 6$ och $b = 0$. Bara $x = 3$ är en lösning till den ursprungliga ekvationen, och $x = -2$ är en falsk rot.`,
+        },
     ],
 
     // ─────────────────────────────────────────────────────────────────
@@ -130586,7 +138276,7 @@ Kontroll $x = 9$: $\\mathrm{VL} = \\sqrt{16} + 9 = 13 \\neq 5$. Falsk rot!
                 `Grafen har en minimipunkt ("glad mun")`,
             ],
             correct: 3,
-            solution: `Minnesregeln: positiv $x^2$-term ger "glad mun" — parabeln öppnar sig uppåt och har en "dal" med en minimipunkt.
+            solution: `Minnesregeln: positiv $x^2$-term ger "glad mun". Parabeln öppnar sig uppåt och har en "dal" med en minimipunkt.
 
 **Svar:** Grafen har en minimipunkt.`,
         },
@@ -130600,7 +138290,7 @@ Kontroll $x = 9$: $\\mathrm{VL} = \\sqrt{16} + 9 = 13 \\neq 5$. Falsk rot!
                 `Koefficienter`,
             ],
             correct: 0,
-            solution: `Där grafen skär $x$-axeln är funktionens värde 0 — dessa $x$-värden kallas funktionens nollställen. En andragradsfunktion kan ha två, ett eller sakna nollställen.
+            solution: `Där grafen skär $x$-axeln är funktionens värde 0. Dessa $x$-värden kallas funktionens nollställen. En andragradsfunktion kan ha två, ett eller sakna nollställen.
 
 **Svar:** Nollställen`,
         },
@@ -130614,10 +138304,10 @@ Kontroll $x = 9$: $\\mathrm{VL} = \\sqrt{16} + 9 = 13 \\neq 5$. Falsk rot!
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En andragradsfunktion har nollställena $x = -2$ och $x = 6$. Ange symmetrilinjens $x$-värde.`,
             answer: { value: 2, unit: '' },
-            solution: `Symmetrilinjen ligger mitt emellan nollställena — deras medelvärde:
+            solution: `Symmetrilinjen ligger mitt emellan nollställena, alltså vid deras medelvärde:
 
 $$ x_s = \\frac{-2 + 6}{2} = \\frac{4}{2} = 2 $$
 
@@ -130633,18 +138323,18 @@ $$ x_s = \\frac{-2 + 6}{2} = \\frac{4}{2} = 2 $$
                 `Grafen har en minimipunkt, eftersom konstanttermen är negativ`,
             ],
             correct: 2,
-            solution: `Karaktären avgörs av tecknet framför $x^2$-termen: $-2x^2$ är negativ, vilket ger "sur mun" — en maximipunkt och därmed ett största värde.
+            solution: `Karaktären avgörs av tecknet framför $x^2$-termen: $-2x^2$ är negativ, vilket ger "sur mun": en maximipunkt och därmed ett största värde.
 
-Konstanttermens tecken påverkar inte karaktären, alla parabler har en symmetrilinje, och antalet nollställen avgörs av diskriminanten — inte av att en $x$-term finns.
+Konstanttermens tecken påverkar inte karaktären, alla parabler har en symmetrilinje, och antalet nollställen avgörs av diskriminanten, inte av att en $x$-term finns.
 
 **Svar:** Grafen har en maximipunkt, och funktionen har därmed ett största värde.`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En andragradsfunktion har symmetrilinjen $x_s = 3$ och ett nollställe i $x = -1$. Ange funktionens **andra** nollställe.`,
             answer: { value: 7, unit: '' },
-            solution: `Nyckelinsikten: nollställena ligger **symmetriskt** kring symmetrilinjen — lika långt från den på varsin sida.
+            solution: `Nyckelinsikten: nollställena ligger **symmetriskt** kring symmetrilinjen, lika långt från den på varsin sida.
 
 Avståndet från nollstället $x = -1$ till symmetrilinjen $x = 3$ är
 
@@ -130657,6 +138347,645 @@ $$ x = 3 + 4 = 7 $$
 Kontroll: medelvärdet av $-1$ och $7$ är $\\dfrac{-1 + 7}{2} = 3 = x_s$. Stämmer!
 
 **Svar:** $x = 7$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Fyll i värdetabellen för funktionen $f(x) = x^2 - 2x - 3$.
+
+| $x$ | $-2$ | $0$ | $1$ | $3$ |
+| --- | --- | --- | --- | --- |
+| $f(x)$ | | | | |`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { value: 5, unit: '', tol: 0, etikett: '$f(-2) =$' },
+                { value: -3, unit: '', tol: 0, etikett: '$f(0) =$' },
+                { value: -4, unit: '', tol: 0, etikett: '$f(1) =$' },
+                { value: 0, unit: '', tol: 0, etikett: '$f(3) =$' },
+            ],
+            solution: `Vi sätter in varje $x$-värde i funktionsuttrycket. Ett negativt tal sätts in inom parentes, så att kvadraten blir rätt.
+
+$$ f(-2) = (-2)^2 - 2 \\cdot (-2) - 3 = 4 + 4 - 3 = 5 $$
+
+$$ f(0) = 0^2 - 2 \\cdot 0 - 3 = -3 $$
+
+$$ f(1) = 1^2 - 2 \\cdot 1 - 3 = 1 - 2 - 3 = -4 $$
+
+$$ f(3) = 3^2 - 2 \\cdot 3 - 3 = 9 - 6 - 3 = 0 $$
+
+| $x$ | $-2$ | $0$ | $1$ | $3$ |
+| --- | --- | --- | --- | --- |
+| $f(x)$ | $5$ | $-3$ | $-4$ | $0$ |
+
+Eftersom $f(3) = 0$ är $x = 3$ ett nollställe: där skär grafen $x$-axeln.
+
+**Svar:** $f(-2) = 5$, $f(0) = -3$, $f(1) = -4$ och $f(3) = 0$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar grafen till andragradsfunktionen $f$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 -4 224 310" width="327" height="453" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till f: en parabel som öppnar sig uppåt, ritad i ett koordinatsystem med rutnät."><line x1="26" y1="284" x2="26" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="70" y1="284" x2="70" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="92" y1="284" x2="92" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="114" y1="284" x2="114" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="136" y1="284" x2="136" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="158" y1="284" x2="158" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="180" y1="284" x2="180" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="202" y1="284" x2="202" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="284" x2="202" y2="284" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="262" x2="202" y2="262" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="240" x2="202" y2="240" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="218" x2="202" y2="218" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="196" x2="202" y2="196" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="152" x2="202" y2="152" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="130" x2="202" y2="130" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="108" x2="202" y2="108" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="86" x2="202" y2="86" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="64" x2="202" y2="64" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="42" x2="202" y2="42" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="20" x2="202" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="22" y1="174" x2="210" y2="174" stroke="#0f1620" stroke-width="1.6"/><polygon points="218,174 208,169.5 208,178.5" fill="#0f1620"/><line x1="48" y1="288" x2="48" y2="12" stroke="#0f1620" stroke-width="1.6"/><polygon points="48,4 43.5,14 52.5,14" fill="#0f1620"/><text x="216" y="191" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="57" y="14" font-size="13" text-anchor="start" fill="#0f1620" font-style="italic">y</text><text x="26" y="188" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><text x="92" y="188" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="114" y="188" font-size="11" text-anchor="middle" fill="#0f1620">3</text><text x="136" y="188" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="180" y="188" font-size="11" text-anchor="middle" fill="#0f1620">6</text><text x="202" y="188" font-size="11" text-anchor="middle" fill="#0f1620">7</text><text x="43" y="266" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="43" y="222" font-size="11" text-anchor="end" fill="#0f1620">−2</text><text x="43" y="134" font-size="11" text-anchor="end" fill="#0f1620">2</text><text x="43" y="90" font-size="11" text-anchor="end" fill="#0f1620">4</text><text x="53" y="46" font-size="11" text-anchor="start" fill="#0f1620">6</text><path d="M42.0,26.4 L44.0,39.3 L46.0,51.8 L48.0,64.0 L50.0,75.8 L52.0,87.3 L54.0,98.4 L56.0,109.1 L58.0,119.5 L60.0,129.5 L62.0,139.1 L64.0,148.4 L66.0,157.3 L68.0,165.8 L70.0,174.0 L72.0,181.8 L74.0,189.3 L76.0,196.4 L78.0,203.1 L80.0,209.5 L82.0,215.5 L84.0,221.1 L86.0,226.4 L88.0,231.3 L90.0,235.8 L92.0,240.0 L94.0,243.8 L96.0,247.3 L98.0,250.4 L100.0,253.1 L102.0,255.5 L104.0,257.5 L106.0,259.1 L108.0,260.4 L110.0,261.3 L112.0,261.8 L114.0,262.0 L116.0,261.8 L118.0,261.3 L120.0,260.4 L122.0,259.1 L124.0,257.5 L126.0,255.5 L128.0,253.1 L130.0,250.4 L132.0,247.3 L134.0,243.8 L136.0,240.0 L138.0,235.8 L140.0,231.3 L142.0,226.4 L144.0,221.1 L146.0,215.5 L148.0,209.5 L150.0,203.1 L152.0,196.4 L154.0,189.3 L156.0,181.8 L158.0,174.0 L160.0,165.8 L162.0,157.3 L164.0,148.4 L166.0,139.1 L168.0,129.5 L170.0,119.5 L172.0,109.1 L174.0,98.4 L176.0,87.3 L178.0,75.8 L180.0,64.0 L182.0,51.8 L184.0,39.3 L186.0,26.4" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>
+
+Bestäm med hjälp av grafen<br>a) funktionens nollställen&emsp;&emsp;b) minimipunktens koordinater&emsp;&emsp;c) $f(6)$`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [1, 5], unit: '', tol: 0, etikett: '$x =$' },
+                { del: 'b', value: 3, unit: '', tol: 0, etikett: '$x$-koordinat' },
+                { del: 'b', value: -4, unit: '', tol: 0, etikett: '$y$-koordinat' },
+                { del: 'c', value: 5, unit: '', tol: 0, etikett: '$f(6) =$' },
+            ],
+            solution: `**a)** Nollställena är de $x$-värden där grafen skär $x$-axeln. Grafen skär $x$-axeln vid $x = 1$ och vid $x = 5$.
+
+**Svar:** $x = 1$ och $x = 5$
+
+**b)** Parabeln har en "dal", och dess lägsta punkt ligger vid $x = 3$, där $y = -4$. Kontroll med symmetrin: minimipunkten ligger mitt emellan nollställena, och $\\dfrac{1 + 5}{2} = 3$. Det stämmer.
+
+**Svar:** $(3, -4)$
+
+**c)** Vi går upp från $x = 6$ på $x$-axeln till grafen och läser av $y$-värdet där: grafen går genom punkten $(6, 5)$.
+
+**Svar:** $f(6) = 5$`,
+        },
+        {
+            level: 1,
+            question: `Vilken av funktionerna har en graf med en **maximipunkt**?`,
+            choices: [
+                `$f(x) = x^2 - 4x$`,
+                `$h(x) = 4x - x^2$`,
+                `$g(x) = -4 + x^2$`,
+                `$k(x) = 2x^2 - 8x - 1$`,
+            ],
+            correct: 1,
+            solution: `Det är tecknet på $x^2$-termen som avgör om grafen har en maximi- eller en minimipunkt, oavsett var i uttrycket termen står.
+
+- $f(x) = x^2 - 4x$: $x^2$-termen är positiv, minimipunkt.
+- $h(x) = 4x - x^2$: $x^2$-termen är $-x^2$, alltså negativ. Grafen har en "sur mun" och därmed en maximipunkt.
+- $g(x) = -4 + x^2$: minustecknet hör till konstanttermen $-4$. $x^2$-termen är positiv, minimipunkt.
+- $k(x) = 2x^2 - 8x - 1$: $x^2$-termen $2x^2$ är positiv, minimipunkt.
+
+**Svar:** $h(x) = 4x - x^2$`,
+        },
+        {
+            level: 1,
+            question: `Grafen till funktionen $f(x) = -2x^2 + 5x - 7$ skär $y$-axeln i en punkt.<br>a) Bestäm punktens $y$-koordinat.<br>b) Har grafen en maximipunkt eller en minimipunkt? Motivera.`,
+            answer: { value: -7, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: -7, unit: '', tol: 0, etikett: '$y =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** På $y$-axeln är $x = 0$. Vi sätter in $x = 0$ i funktionen:
+
+$$ f(0) = -2 \\cdot 0^2 + 5 \\cdot 0 - 7 = -7 $$
+
+Grafen skär alltså $y$-axeln i punkten $(0, -7)$. Det är konstanttermen som blir kvar, eftersom alla andra termer innehåller $x$.
+
+**Svar:** $y = -7$
+
+**b)** $x^2$-termen är $-2x^2$, som är negativ. En negativ $x^2$-term ger "sur mun", alltså en parabel med en topp.
+
+**Svar:** Grafen har en maximipunkt, eftersom $x^2$-termen är negativ.`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Figuren visar grafen till andragradsfunktionen $g$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 -4 224 266" width="327" height="389" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till g: en parabel som öppnar sig nedåt, ritad i ett koordinatsystem med rutnät."><line x1="26" y1="240" x2="26" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="48" y1="240" x2="48" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="70" y1="240" x2="70" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="114" y1="240" x2="114" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="136" y1="240" x2="136" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="158" y1="240" x2="158" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="180" y1="240" x2="180" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="202" y1="240" x2="202" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="240" x2="202" y2="240" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="218" x2="202" y2="218" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="196" x2="202" y2="196" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="174" x2="202" y2="174" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="130" x2="202" y2="130" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="108" x2="202" y2="108" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="86" x2="202" y2="86" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="64" x2="202" y2="64" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="42" x2="202" y2="42" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="20" x2="202" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="22" y1="152" x2="210" y2="152" stroke="#0f1620" stroke-width="1.6"/><polygon points="218,152 208,147.5 208,156.5" fill="#0f1620"/><line x1="92" y1="244" x2="92" y2="12" stroke="#0f1620" stroke-width="1.6"/><polygon points="92,4 87.5,14 96.5,14" fill="#0f1620"/><text x="216" y="169" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="101" y="14" font-size="13" text-anchor="start" fill="#0f1620" font-style="italic">y</text><text x="26" y="166" font-size="11" text-anchor="middle" fill="#0f1620">−3</text><text x="70" y="166" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><text x="114" y="166" font-size="11" text-anchor="middle" fill="#0f1620">1</text><text x="136" y="166" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="158" y="166" font-size="11" text-anchor="middle" fill="#0f1620">3</text><text x="202" y="166" font-size="11" text-anchor="middle" fill="#0f1620">5</text><text x="87" y="244" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="87" y="200" font-size="11" text-anchor="end" fill="#0f1620">−2</text><text x="87" y="112" font-size="11" text-anchor="end" fill="#0f1620">2</text><text x="87" y="24" font-size="11" text-anchor="end" fill="#0f1620">6</text><path d="M26.0,229.0 L28.0,221.1 L30.0,213.4 L32.0,205.8 L34.0,198.5 L36.0,191.3 L38.0,184.3 L40.0,177.5 L42.0,170.8 L44.0,164.4 L46.0,158.1 L48.0,152.0 L50.0,146.1 L52.0,140.4 L54.0,134.8 L56.0,129.5 L58.0,124.3 L60.0,119.3 L62.0,114.5 L64.0,109.8 L66.0,105.4 L68.0,101.1 L70.0,97.0 L72.0,93.1 L74.0,89.4 L76.0,85.8 L78.0,82.5 L80.0,79.3 L82.0,76.3 L84.0,73.5 L86.0,70.8 L88.0,68.4 L90.0,66.1 L92.0,64.0 L94.0,62.1 L96.0,60.4 L98.0,58.8 L100.0,57.5 L102.0,56.3 L104.0,55.3 L106.0,54.5 L108.0,53.8 L110.0,53.4 L112.0,53.1 L114.0,53.0 L116.0,53.1 L118.0,53.4 L120.0,53.8 L122.0,54.5 L124.0,55.3 L126.0,56.3 L128.0,57.5 L130.0,58.8 L132.0,60.4 L134.0,62.1 L136.0,64.0 L138.0,66.1 L140.0,68.4 L142.0,70.8 L144.0,73.5 L146.0,76.3 L148.0,79.3 L150.0,82.5 L152.0,85.8 L154.0,89.4 L156.0,93.1 L158.0,97.0 L160.0,101.1 L162.0,105.4 L164.0,109.8 L166.0,114.5 L168.0,119.3 L170.0,124.3 L172.0,129.5 L174.0,134.8 L176.0,140.4 L178.0,146.1 L180.0,152.0 L182.0,158.1 L184.0,164.4 L186.0,170.8 L188.0,177.5 L190.0,184.3 L192.0,191.3 L194.0,198.5 L196.0,205.8 L198.0,213.4 L200.0,221.1 L202.0,229.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>
+
+Använd grafen.<br>a) Lös ekvationen $g(x) = 4$.<br>b) För vilka $x$ gäller att $g(x) > 0$?`,
+            answer: { value: 2, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [0, 2], unit: '', tol: 0, etikett: '$x =$' },
+                { del: 'b', olikhet: '-2 < x < 4', etikett: '$x$' },
+            ],
+            solution: `**a)** Ekvationen $g(x) = 4$ frågar efter de $x$-värden där funktionens värde är 4. Vi tänker oss den vågräta linjen $y = 4$ och letar efter grafens skärningspunkter med den. Grafen går genom punkterna $(0, 4)$ och $(2, 4)$.
+
+Punkterna ligger symmetriskt kring parabelns topp, som ligger mitt emellan dem vid $x = 1$. Det är rimligt att en vågrät linje strax under toppen skär grafen två gånger.
+
+**Svar:** $x = 0$ och $x = 2$
+
+**b)** $g(x) > 0$ betyder att grafen ligger **ovanför** $x$-axeln. Grafen skär $x$-axeln i nollställena $x = -2$ och $x = 4$, och mellan dem ligger parabelns topp ovanför axeln. Utanför nollställena ligger grafen under $x$-axeln.
+
+**Svar:** $-2 < x < 4$`,
+        },
+        {
+            level: 2,
+            question: `En parabel går genom punkterna $(-1, 6)$ och $(5, 6)$. Funktionens minsta värde är $-3$.<br>a) Bestäm extrempunktens koordinater.<br>b) Parabeln går också genom punkten $(6, 13)$. Ange $x$-koordinaten för en annan punkt på parabeln som har $y$-koordinaten 13.`,
+            answer: { value: -2, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', tol: 0, etikett: '$x$-koordinat' },
+                { del: 'a', value: -3, unit: '', tol: 0, etikett: '$y$-koordinat' },
+                { del: 'b', value: -2, unit: '', tol: 0, etikett: '$x =$' },
+            ],
+            solution: `**a)** De två punkterna har samma $y$-koordinat. Parabeln är symmetrisk kring sin symmetrilinje, så punkterna ligger lika långt från symmetrilinjen på var sin sida. Symmetrilinjen går alltså mitt emellan deras $x$-koordinater:
+
+$$ x_s = \\dfrac{-1 + 5}{2} = \\dfrac{4}{2} = 2 $$
+
+Extrempunkten ligger på symmetrilinjen. Funktionen har ett minsta värde, så extrempunkten är en minimipunkt med $y$-koordinaten $-3$.
+
+**Svar:** $(2, -3)$
+
+**b)** Punkten $(6, 13)$ ligger $6 - 2 = 4$ steg till höger om symmetrilinjen $x = 2$. Spegelbilden ligger lika långt till vänster, och har samma $y$-koordinat:
+
+$$ x = 2 - 4 = -2 $$
+
+**Svar:** $x = -2$, alltså punkten $(-2, 13)$`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar några värden för en andragradsfunktion $f$.
+
+| $x$ | $-1$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $f(x)$ | $0$ | $-6$ | $-10$ | $-12$ | $-12$ | $-10$ |
+
+a) Ange symmetrilinjens ekvation.<br>b) Är funktionens minsta värde lika med $-12$, mindre än $-12$ eller större än $-12$? Motivera.<br>c) Bestäm $f(5)$ och $f(6)$ utan att först ta fram funktionsuttrycket.`,
+            answer: { value: 0, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 2.5, unit: '', tol: 0, etikett: '$x_s =$' },
+                { del: 'b' },
+                { del: 'c', value: -6, unit: '', tol: 0, etikett: '$f(5) =$' },
+                { del: 'c', value: 0, unit: '', tol: 0, etikett: '$f(6) =$' },
+            ],
+            solution: `**a)** I tabellen är $f(2) = f(3) = -12$ och $f(1) = f(4) = -10$. Två $x$-värden med samma funktionsvärde ligger lika långt från symmetrilinjen, på var sin sida om den. Symmetrilinjen går därför mitt emellan dem:
+
+$$ x_s = \\dfrac{2 + 3}{2} = 2{,}5 $$
+
+Paret $f(1) = f(4)$ ger samma sak: $\\dfrac{1 + 4}{2} = 2{,}5$.
+
+**Svar:** $x_s = 2{,}5$
+
+**b)** Funktionsvärdena minskar från $x = -1$ till $x = 2$ och växer igen efter $x = 3$. Grafen har alltså en "dal" med en minimipunkt, och minimipunkten ligger på symmetrilinjen, vid $x = 2{,}5$.
+
+En parabel har bara en lägsta punkt, minimipunkten. Alla andra punkter på grafen ligger högre, till exempel $(2, -12)$ och $(3, -12)$. Funktionsvärdet i $x = 2{,}5$ är därför mindre än $-12$.
+
+**Svar:** Det minsta värdet är mindre än $-12$, eftersom minimipunkten ligger vid $x = 2{,}5$ och inte vid något av $x$-värdena 2 och 3.
+
+**c)** Vi använder symmetrin kring $x_s = 2{,}5$. Värdet $x = 5$ ligger $5 - 2{,}5 = 2{,}5$ steg till höger om symmetrilinjen. Spegelpunkten ligger lika långt till vänster, i $x = 2{,}5 - 2{,}5 = 0$, och har samma funktionsvärde:
+
+$$ f(5) = f(0) = -6 $$
+
+På samma sätt ligger $x = 6$ på avståndet $6 - 2{,}5 = 3{,}5$ till höger om symmetrilinjen. Spegelpunkten är $x = 2{,}5 - 3{,}5 = -1$:
+
+$$ f(6) = f(-1) = 0 $$
+
+Alltså är $x = 6$ funktionens andra nollställe, spegelbilden av nollstället $x = -1$.
+
+**Svar:** $f(5) = -6$ och $f(6) = 0$`,
+        },
+        {
+            level: 2,
+            question: `Grafen till $f(x) = ax^2 + 3$ går genom punkten $(2, -5)$.<br>a) Bestäm konstanten $a$.<br>b) Har funktionen ett största eller ett minsta värde? Ange värdet.<br>c) Bestäm funktionens nollställen. Avrunda till två decimaler.`,
+            answer: { value: -2, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: -2, unit: '', tol: 0, etikett: '$a =$' },
+                { del: 'b', value: 3, unit: '', tol: 0, etikett: 'värdet' },
+                { del: 'c', values: [-1.22, 1.22], unit: '', tol: 0.005, etikett: '$x \\approx$' },
+            ],
+            solution: `**a)** Att punkten $(2, -5)$ ligger på grafen betyder att $f(2) = -5$. Vi sätter in $x = 2$:
+
+$$ a \\cdot 2^2 + 3 = -5 $$
+
+$$ 4a + 3 = -5 $$
+
+Vi subtraherar 3 från båda led:
+
+$$ 4a = -8 $$
+
+och dividerar båda led med 4:
+
+$$ a = -2 $$
+
+**Svar:** $a = -2$
+
+**b)** Funktionen är $f(x) = -2x^2 + 3$. $x^2$-termen är negativ, så grafen har en maximipunkt och funktionen har ett största värde.
+
+Funktionen saknar $x$-term, så $x$ och $-x$ ger samma värde: $f(-x) = -2(-x)^2 + 3 = -2x^2 + 3 = f(x)$. Grafen är alltså symmetrisk kring $y$-axeln, och symmetrilinjen är $x = 0$. Det största värdet är
+
+$$ f(0) = -2 \\cdot 0^2 + 3 = 3 $$
+
+**Svar:** Funktionen har ett största värde, och det är 3.
+
+**c)** Nollställena är lösningarna till $f(x) = 0$:
+
+$$ -2x^2 + 3 = 0 $$
+
+Vi subtraherar 3 från båda led:
+
+$$ -2x^2 = -3 $$
+
+och dividerar båda led med $-2$:
+
+$$ x^2 = 1{,}5 $$
+
+Vi drar roten ur båda led:
+
+$$ x = \\pm \\sqrt{1{,}5} $$
+
+$$ x \\approx \\pm 1{,}22 $$
+
+Nollställena ligger symmetriskt kring $x = 0$, precis som symmetrilinjen kräver.
+
+**Svar:** $x \\approx -1{,}22$ och $x \\approx 1{,}22$`,
+        },
+        {
+            level: 2,
+            question: `Vilken av funktionerna har grafen i figuren?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 -4 192 238" width="281" height="348" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En parabel som öppnar sig nedåt, ritad i ett koordinatsystem med rutnät."><line x1="26" y1="212" x2="26" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="74" y1="212" x2="74" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="98" y1="212" x2="98" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="122" y1="212" x2="122" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="146" y1="212" x2="146" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="170" y1="212" x2="170" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="212" x2="170" y2="212" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="188" x2="170" y2="188" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="164" x2="170" y2="164" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="140" x2="170" y2="140" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="116" x2="170" y2="116" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="68" x2="170" y2="68" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="44" x2="170" y2="44" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="20" x2="170" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="22" y1="92" x2="178" y2="92" stroke="#0f1620" stroke-width="1.6"/><polygon points="186,92 176,87.5 176,96.5" fill="#0f1620"/><line x1="50" y1="216" x2="50" y2="12" stroke="#0f1620" stroke-width="1.6"/><polygon points="50,4 45.5,14 54.5,14" fill="#0f1620"/><text x="184" y="109" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="59" y="14" font-size="13" text-anchor="start" fill="#0f1620" font-style="italic">y</text><text x="26" y="106" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><text x="98" y="106" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="146" y="106" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="170" y="106" font-size="11" text-anchor="middle" fill="#0f1620">5</text><text x="55" y="192" font-size="11" text-anchor="start" fill="#0f1620">−4</text><text x="45" y="144" font-size="11" text-anchor="end" fill="#0f1620">−2</text><text x="45" y="120" font-size="11" text-anchor="end" fill="#0f1620">−1</text><text x="45" y="72" font-size="11" text-anchor="end" fill="#0f1620">1</text><text x="45" y="48" font-size="11" text-anchor="end" fill="#0f1620">2</text><path d="M40.0,208.2 L42.0,198.7 L44.0,189.5 L46.0,180.7 L48.0,172.2 L50.0,164.0 L52.0,156.2 L54.0,148.7 L56.0,141.5 L58.0,134.7 L60.0,128.2 L62.0,122.0 L64.0,116.2 L66.0,110.7 L68.0,105.5 L70.0,100.7 L72.0,96.2 L74.0,92.0 L76.0,88.2 L78.0,84.7 L80.0,81.5 L82.0,78.7 L84.0,76.2 L86.0,74.0 L88.0,72.2 L90.0,70.7 L92.0,69.5 L94.0,68.7 L96.0,68.2 L98.0,68.0 L100.0,68.2 L102.0,68.7 L104.0,69.5 L106.0,70.7 L108.0,72.2 L110.0,74.0 L112.0,76.2 L114.0,78.7 L116.0,81.5 L118.0,84.7 L120.0,88.2 L122.0,92.0 L124.0,96.2 L126.0,100.7 L128.0,105.5 L130.0,110.7 L132.0,116.2 L134.0,122.0 L136.0,128.2 L138.0,134.7 L140.0,141.5 L142.0,148.7 L144.0,156.2 L146.0,164.0 L148.0,172.2 L150.0,180.7 L152.0,189.5 L154.0,198.7 L156.0,208.2" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            choices: [
+                `$y = x^2 - 4x + 3$`,
+                `$y = -x^2 + 4x + 3$`,
+                `$y = -x^2 - 4x - 3$`,
+                `$y = -x^2 + 4x - 3$`,
+            ],
+            correct: 3,
+            solution: `Vi jämför grafens kännetecken med uttrycken ett i taget.
+
+- Grafen har en topp, alltså en maximipunkt. Då är $x^2$-termen negativ, och $y = x^2 - 4x + 3$ faller bort.
+- Grafen skär $y$-axeln i $y = -3$. Skärningen med $y$-axeln är konstanttermen, så $y = -x^2 + 4x + 3$ faller bort.
+- Grafen skär $x$-axeln vid $x = 1$. Insättning av $x = 1$ i $y = -x^2 - 4x - 3$ ger $-1 - 4 - 3 = -8$, inte 0. Den faller också bort.
+- Insättning av $x = 1$ i $y = -x^2 + 4x - 3$ ger $-1 + 4 - 3 = 0$, och $x = 3$ ger $-9 + 12 - 3 = 0$. Båda nollställena stämmer, och toppen: $x = 2$ ger $-4 + 8 - 3 = 1$, som i figuren.
+
+**Svar:** $y = -x^2 + 4x - 3$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till andragradsfunktionen $f$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 -4 180 266" width="263" height="389" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till f: en parabel som öppnar sig nedåt, ritad i ett koordinatsystem med rutnät."><line x1="26" y1="240" x2="26" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="70" y1="240" x2="70" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="92" y1="240" x2="92" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="114" y1="240" x2="114" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="136" y1="240" x2="136" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="158" y1="240" x2="158" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="240" x2="158" y2="240" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="218" x2="158" y2="218" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="196" x2="158" y2="196" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="174" x2="158" y2="174" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="130" x2="158" y2="130" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="108" x2="158" y2="108" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="86" x2="158" y2="86" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="64" x2="158" y2="64" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="42" x2="158" y2="42" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="20" x2="158" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="22" y1="152" x2="166" y2="152" stroke="#0f1620" stroke-width="1.6"/><polygon points="174,152 164,147.5 164,156.5" fill="#0f1620"/><line x1="48" y1="244" x2="48" y2="12" stroke="#0f1620" stroke-width="1.6"/><polygon points="48,4 43.5,14 52.5,14" fill="#0f1620"/><text x="172" y="169" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="57" y="14" font-size="13" text-anchor="start" fill="#0f1620" font-style="italic">y</text><text x="26" y="166" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><text x="70" y="166" font-size="11" text-anchor="middle" fill="#0f1620">1</text><text x="92" y="166" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="114" y="166" font-size="11" text-anchor="middle" fill="#0f1620">3</text><text x="158" y="166" font-size="11" text-anchor="middle" fill="#0f1620">5</text><text x="43" y="244" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="53" y="200" font-size="11" text-anchor="start" fill="#0f1620">−2</text><text x="43" y="112" font-size="11" text-anchor="end" fill="#0f1620">2</text><text x="43" y="68" font-size="11" text-anchor="end" fill="#0f1620">4</text><text x="43" y="24" font-size="11" text-anchor="end" fill="#0f1620">6</text><path d="M26.0,240.0 L28.0,228.2 L30.0,216.7 L32.0,205.6 L34.0,194.9 L36.0,184.5 L38.0,174.5 L40.0,164.9 L42.0,155.6 L44.0,146.7 L46.0,138.2 L48.0,130.0 L50.0,122.2 L52.0,114.7 L54.0,107.6 L56.0,100.9 L58.0,94.5 L60.0,88.5 L62.0,82.9 L64.0,77.6 L66.0,72.7 L68.0,68.2 L70.0,64.0 L72.0,60.2 L74.0,56.7 L76.0,53.6 L78.0,50.9 L80.0,48.5 L82.0,46.5 L84.0,44.9 L86.0,43.6 L88.0,42.7 L90.0,42.2 L92.0,42.0 L94.0,42.2 L96.0,42.7 L98.0,43.6 L100.0,44.9 L102.0,46.5 L104.0,48.5 L106.0,50.9 L108.0,53.6 L110.0,56.7 L112.0,60.2 L114.0,64.0 L116.0,68.2 L118.0,72.7 L120.0,77.6 L122.0,82.9 L124.0,88.5 L126.0,94.5 L128.0,100.9 L130.0,107.6 L132.0,114.7 L134.0,122.2 L136.0,130.0 L138.0,138.2 L140.0,146.7 L142.0,155.6 L144.0,164.9 L146.0,174.5 L148.0,184.5 L150.0,194.9 L152.0,205.6 L154.0,216.7 L156.0,228.2 L158.0,240.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>
+
+Funktionen $g$ definieras som $g(x) = f(x) + k$, där $k$ är en konstant. Bestäm för vilka värden på $k$ som $g$ har<br>a) två nollställen&emsp;&emsp;b) exakt ett nollställe&emsp;&emsp;c) inga nollställen`,
+            answer: { value: -5, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', olikhet: 'k > -5', etikett: '$k$' },
+                { del: 'b', value: -5, unit: '', tol: 0, etikett: '$k =$' },
+                { del: 'c', olikhet: 'k < -5', etikett: '$k$' },
+            ],
+            solution: `Varje funktionsvärde i $g$ är funktionsvärdet i $f$ plus $k$. Grafen till $g$ är alltså grafen till $f$ förflyttad $k$ steg uppåt (nedåt om $k$ är negativt). Formen ändras inte, så $g$ har också en maximipunkt, rakt ovanför eller under maximipunkten till $f$.
+
+Ur figuren läser vi av maximipunkten till $f$: $(2, 5)$. Maximipunkten till $g$ blir då $(2,\\ 5 + k)$.
+
+En parabel med en topp skär $x$-axeln två gånger om toppen ligger ovanför $x$-axeln, nuddar den en gång om toppen ligger på $x$-axeln och skär den inte alls om toppen ligger under $x$-axeln. Det avgörs alltså bara av tecknet på det största värdet $5 + k$.
+
+**a)** Två nollställen när toppen ligger ovanför $x$-axeln:
+
+$$ 5 + k > 0 \\iff k > -5 $$
+
+**Svar:** $k > -5$
+
+**b)** Exakt ett nollställe när toppen ligger på $x$-axeln:
+
+$$ 5 + k = 0 \\iff k = -5 $$
+
+Då är nollstället $x = 2$.
+
+**Svar:** $k = -5$
+
+**c)** Inga nollställen när toppen ligger under $x$-axeln:
+
+$$ 5 + k < 0 \\iff k < -5 $$
+
+Kontroll: $k = 0$ ger $g = f$, och grafen i figuren skär mycket riktigt $x$-axeln två gånger. Det stämmer med a), eftersom $0 > -5$.
+
+**Svar:** $k < -5$`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `En fontän sprutar en vattenstråle från ett munstycke i marken. Strålen följer en parabel, når som högst $1{,}8\\ \\mathrm{m}$ över marken och landar $3{,}2\\ \\mathrm{m}$ från munstycket.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="6 12 338 192" width="494" height="281" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En vattenstråle lämnar ett munstycke i marken, stiger i en båge till 1,8 meters höjd och landar 3,2 meter bort."><rect x="14" y="150" width="310" height="10" fill="#d9cfbd"/><line x1="14" y1="150" x2="324" y2="150" stroke="#0f1620" stroke-width="1.6"/><line x1="30" y1="150" x2="30" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><line x1="64" y1="150" x2="64" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><line x1="98" y1="150" x2="98" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><line x1="132" y1="150" x2="132" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><line x1="166" y1="150" x2="166" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><line x1="200" y1="150" x2="200" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><line x1="234" y1="150" x2="234" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><line x1="268" y1="150" x2="268" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><line x1="302" y1="150" x2="302" y2="160" stroke="rgba(15,22,32,0.35)" stroke-width="1"/><rect x="43" y="145" width="14" height="6" rx="1.5" fill="#6b7280" stroke="#0f1620" stroke-width="1"/><rect x="47" y="141" width="6" height="5" fill="#4b5563" stroke="#0f1620" stroke-width="0.8"/><path d="M50.0,150.0 L51.5,146.7 L53.0,143.4 L54.5,140.1 L56.0,136.9 L57.5,133.8 L59.0,130.6 L60.5,127.6 L61.9,124.6 L63.4,121.6 L64.9,118.6 L66.4,115.8 L67.9,112.9 L69.4,110.1 L70.9,107.4 L72.4,104.6 L73.9,102.0 L75.4,99.4 L76.9,96.8 L78.4,94.2 L79.9,91.8 L81.4,89.3 L82.9,86.9 L84.3,84.6 L85.8,82.3 L87.3,80.0 L88.8,77.8 L90.3,75.6 L91.8,73.5 L93.3,71.4 L94.8,69.4 L96.3,67.4 L97.8,65.4 L99.3,63.5 L100.8,61.7 L102.3,59.8 L103.8,58.1 L105.3,56.3 L106.7,54.7 L108.2,53.0 L109.7,51.4 L111.2,49.9 L112.7,48.4 L114.2,46.9 L115.7,45.5 L117.2,44.2 L118.7,42.8 L120.2,41.6 L121.7,40.3 L123.2,39.1 L124.7,38.0 L126.2,36.9 L127.7,35.8 L129.1,34.8 L130.6,33.9 L132.1,33.0 L133.6,32.1 L135.1,31.3 L136.6,30.5 L138.1,29.7 L139.6,29.0 L141.1,28.4 L142.6,27.8 L144.1,27.2 L145.6,26.7 L147.1,26.2 L148.6,25.8 L150.1,25.4 L151.5,25.1 L153.0,24.8 L154.5,24.6 L156.0,24.4 L157.5,24.2 L159.0,24.1 L160.5,24.0 L162.0,24.0 L163.5,24.0 L165.0,24.1 L166.5,24.2 L168.0,24.4 L169.5,24.6 L171.0,24.8 L172.5,25.1 L173.9,25.4 L175.4,25.8 L176.9,26.2 L178.4,26.7 L179.9,27.2 L181.4,27.8 L182.9,28.4 L184.4,29.0 L185.9,29.7 L187.4,30.5 L188.9,31.3 L190.4,32.1 L191.9,33.0 L193.4,33.9 L194.9,34.8 L196.3,35.8 L197.8,36.9 L199.3,38.0 L200.8,39.1 L202.3,40.3 L203.8,41.6 L205.3,42.8 L206.8,44.2 L208.3,45.5 L209.8,46.9 L211.3,48.4 L212.8,49.9 L214.3,51.4 L215.8,53.0 L217.3,54.7 L218.7,56.3 L220.2,58.1 L221.7,59.8 L223.2,61.7 L224.7,63.5 L226.2,65.4 L227.7,67.4 L229.2,69.4 L230.7,71.4 L232.2,73.5 L233.7,75.6 L235.2,77.8 L236.7,80.0 L238.2,82.3 L239.7,84.6 L241.1,86.9 L242.6,89.3 L244.1,91.8 L245.6,94.2 L247.1,96.8 L248.6,99.4 L250.1,102.0 L251.6,104.6 L253.1,107.4 L254.6,110.1 L256.1,112.9 L257.6,115.8 L259.1,118.6 L260.6,121.6 L262.1,124.6 L263.5,127.6 L265.0,130.6 L266.5,133.8 L268.0,136.9 L269.5,140.1 L271.0,143.4 L272.5,146.7 L274.0,150.0" fill="none" stroke="#9cc3ee" stroke-width="6" stroke-linecap="round"/><path d="M50.0,150.0 L51.5,146.7 L53.0,143.4 L54.5,140.1 L56.0,136.9 L57.5,133.8 L59.0,130.6 L60.5,127.6 L61.9,124.6 L63.4,121.6 L64.9,118.6 L66.4,115.8 L67.9,112.9 L69.4,110.1 L70.9,107.4 L72.4,104.6 L73.9,102.0 L75.4,99.4 L76.9,96.8 L78.4,94.2 L79.9,91.8 L81.4,89.3 L82.9,86.9 L84.3,84.6 L85.8,82.3 L87.3,80.0 L88.8,77.8 L90.3,75.6 L91.8,73.5 L93.3,71.4 L94.8,69.4 L96.3,67.4 L97.8,65.4 L99.3,63.5 L100.8,61.7 L102.3,59.8 L103.8,58.1 L105.3,56.3 L106.7,54.7 L108.2,53.0 L109.7,51.4 L111.2,49.9 L112.7,48.4 L114.2,46.9 L115.7,45.5 L117.2,44.2 L118.7,42.8 L120.2,41.6 L121.7,40.3 L123.2,39.1 L124.7,38.0 L126.2,36.9 L127.7,35.8 L129.1,34.8 L130.6,33.9 L132.1,33.0 L133.6,32.1 L135.1,31.3 L136.6,30.5 L138.1,29.7 L139.6,29.0 L141.1,28.4 L142.6,27.8 L144.1,27.2 L145.6,26.7 L147.1,26.2 L148.6,25.8 L150.1,25.4 L151.5,25.1 L153.0,24.8 L154.5,24.6 L156.0,24.4 L157.5,24.2 L159.0,24.1 L160.5,24.0 L162.0,24.0 L163.5,24.0 L165.0,24.1 L166.5,24.2 L168.0,24.4 L169.5,24.6 L171.0,24.8 L172.5,25.1 L173.9,25.4 L175.4,25.8 L176.9,26.2 L178.4,26.7 L179.9,27.2 L181.4,27.8 L182.9,28.4 L184.4,29.0 L185.9,29.7 L187.4,30.5 L188.9,31.3 L190.4,32.1 L191.9,33.0 L193.4,33.9 L194.9,34.8 L196.3,35.8 L197.8,36.9 L199.3,38.0 L200.8,39.1 L202.3,40.3 L203.8,41.6 L205.3,42.8 L206.8,44.2 L208.3,45.5 L209.8,46.9 L211.3,48.4 L212.8,49.9 L214.3,51.4 L215.8,53.0 L217.3,54.7 L218.7,56.3 L220.2,58.1 L221.7,59.8 L223.2,61.7 L224.7,63.5 L226.2,65.4 L227.7,67.4 L229.2,69.4 L230.7,71.4 L232.2,73.5 L233.7,75.6 L235.2,77.8 L236.7,80.0 L238.2,82.3 L239.7,84.6 L241.1,86.9 L242.6,89.3 L244.1,91.8 L245.6,94.2 L247.1,96.8 L248.6,99.4 L250.1,102.0 L251.6,104.6 L253.1,107.4 L254.6,110.1 L256.1,112.9 L257.6,115.8 L259.1,118.6 L260.6,121.6 L262.1,124.6 L263.5,127.6 L265.0,130.6 L266.5,133.8 L268.0,136.9 L269.5,140.1 L271.0,143.4 L272.5,146.7 L274.0,150.0" fill="none" stroke="#2563c9" stroke-width="2" stroke-linecap="round"/><circle cx="267" cy="144" r="1.6" fill="#2563c9"/><circle cx="271" cy="141" r="1.6" fill="#2563c9"/><circle cx="278" cy="143" r="1.6" fill="#2563c9"/><circle cx="282" cy="146" r="1.6" fill="#2563c9"/><circle cx="264" cy="147" r="1.6" fill="#2563c9"/><line x1="162" y1="141" x2="162" y2="33" stroke="#0f1620" stroke-width="1.2"/><polygon points="162,24 158,33 166,33" fill="#0f1620"/><polygon points="162,150 158,141 166,141" fill="#0f1620"/><text x="169" y="92" font-size="13" fill="#0f1620">1,8 m</text><line x1="50" y1="162" x2="50" y2="182" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="274" y1="162" x2="274" y2="182" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="59" y1="176" x2="265" y2="176" stroke="#0f1620" stroke-width="1.2"/><polygon points="50,176 59,172 59,180" fill="#0f1620"/><polygon points="274,176 265,172 265,180" fill="#0f1620"/><rect x="142" y="167" width="40" height="16" fill="#fffdf8"/><text x="162" y="180" font-size="13" text-anchor="middle" fill="#0f1620">3,2 m</text></svg>
+
+a) Lägg in ett koordinatsystem och bestäm en andragradsfunktion som beskriver strålen.<br>b) Ett barn som är $1{,}2\\ \\mathrm{m}$ långt ställer sig rakt under strålen. Inom vilket område, räknat som vågrätt avstånd från munstycket, går strålen över barnets huvud? Svara i meter med två decimaler.`,
+            answer: { value: 2.52, unit: 'm', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', olikhet: '0.68 < x < 2.52', etikett: '$x$ (m)' },
+            ],
+            solution: `**a)** Vi lägger origo i munstycket, med $x$-axeln längs marken och $y$-axeln lodrätt uppåt. Låt $y$ vara strålens höjd över marken (m) på det vågräta avståndet $x$ (m) från munstycket.
+
+Strålen är vid marken, $y = 0$, i $x = 0$ och $x = 3{,}2$. Det är funktionens nollställen. En andragradsfunktion med nollställena 0 och 3,2 kan skrivas
+
+$$ y = k \\cdot x(x - 3{,}2) \\qquad (1) $$
+
+där $k$ är en konstant: enligt nollproduktmetoden är produkten noll precis när $x = 0$ eller $x = 3{,}2$.
+
+Toppen ligger på symmetrilinjen, mitt emellan nollställena:
+
+$$ x_s = \\dfrac{0 + 3{,}2}{2} = 1{,}6 $$
+
+Där är höjden 1,8 m, alltså går grafen genom punkten $(1{,}6;\\ 1{,}8)$. Insättning i (1), $y = k \\cdot x(x - 3{,}2)$, ger
+
+$$ 1{,}8 = k \\cdot 1{,}6 \\cdot (1{,}6 - 3{,}2) $$
+
+$$ 1{,}8 = k \\cdot 1{,}6 \\cdot (-1{,}6) $$
+
+$$ 1{,}8 = -2{,}56k $$
+
+Vi dividerar båda led med $-2{,}56$:
+
+$$ k = \\dfrac{1{,}8}{-2{,}56} = -0{,}703125 $$
+
+Konstanten $k$ är negativ, vilket stämmer med att parabeln har en topp. Utvecklat blir uttrycket
+
+$$ y = -0{,}703125x(x - 3{,}2) = -0{,}703125x^2 + 2{,}25x $$
+
+**Svar:** Med origo i munstycket är $y = -0{,}703125x^2 + 2{,}25x$, där $0 \\leq x \\leq 3{,}2$.
+
+**b)** Barnet står rakt under strålen på det vågräta avståndet $x$ från munstycket. Strålen går över barnets huvud där strålens höjd är större än $1{,}2\\ \\mathrm{m}$, alltså där $y > 1{,}2$. Gränserna ligger där strålen är precis $1{,}2\\ \\mathrm{m}$ över marken:
+
+$$ -0{,}703125x^2 + 2{,}25x = 1{,}2 $$
+
+Vi subtraherar 1,2 från båda led:
+
+$$ -0{,}703125x^2 + 2{,}25x - 1{,}2 = 0 $$
+
+och dividerar båda led med $-0{,}703125$ för att få ekvationen på formen $x^2 + px + q = 0$:
+
+$$ x^2 - 3{,}2x + 1{,}70666\\ldots = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 1{,}6 \\pm \\sqrt{1{,}6^2 - 1{,}70666\\ldots} = 1{,}6 \\pm \\sqrt{0{,}85333\\ldots} $$
+
+$$ x_1 = 1{,}6 - 0{,}92376\\ldots = 0{,}67624\\ldots $$
+
+$$ x_2 = 1{,}6 + 0{,}92376\\ldots = 2{,}52376\\ldots $$
+
+Strålens bana har en topp på 1,8 m, högre än barnet. Mellan $x_1$ och $x_2$ ligger strålen därför över höjden 1,2 m, och utanför dem ligger den lägre och träffar barnet.
+
+Rimlighet: gränserna ligger symmetriskt kring toppen vid $x = 1{,}6$, och båda ligger mellan munstycket och landningspunkten.
+
+**Svar:** Strålen går över barnets huvud mellan cirka $0{,}68\\ \\mathrm{m}$ och $2{,}52\\ \\mathrm{m}$ från munstycket.`,
+        },
+        {
+            level: 3,
+            question: `Låt $f(x) = ax^2 + bx + c$, där $a \\neq 0$.<br>a) Visa att grafen till $f$ har symmetrilinjen $x_s = -\\dfrac{b}{2a}$.<br>b) Använd resultatet för att bestämma extrempunkten till $g(x) = 2x^2 - 12x + 7$.`,
+            answer: { value: -11, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3, unit: '', tol: 0, etikett: '$x$-koordinat' },
+                { del: 'b', value: -11, unit: '', tol: 0, etikett: '$y$-koordinat' },
+            ],
+            solution: `**a)** Grafen skär $y$-axeln där $x = 0$:
+
+$$ f(0) = a \\cdot 0^2 + b \\cdot 0 + c = c $$
+
+Punkten $(0, c)$ ligger alltså på grafen. Vi letar efter alla punkter på grafen som har samma $y$-koordinat $c$, det vill säga lösningarna till ekvationen $f(x) = c$:
+
+$$ ax^2 + bx + c = c $$
+
+Vi subtraherar $c$ från båda led:
+
+$$ ax^2 + bx = 0 $$
+
+och bryter ut $x$:
+
+$$ x(ax + b) = 0 $$
+
+Enligt nollproduktmetoden är $x = 0$ eller $ax + b = 0$. Den andra ekvationen ger $ax = -b$, och eftersom $a \\neq 0$ får vi dividera båda led med $a$:
+
+$$ x = -\\dfrac{b}{a} $$
+
+Både $(0, c)$ och $\\left(-\\dfrac{b}{a}, c\\right)$ ligger alltså på grafen.
+
+Om $b \\neq 0$ är det två olika punkter med samma $y$-koordinat. En parabel är symmetrisk kring sin symmetrilinje, så två punkter med samma $y$-koordinat ligger lika långt från symmetrilinjen på var sin sida. Symmetrilinjen går därför mitt emellan dem:
+
+$$ x_s = \\dfrac{0 + \\left(-\\dfrac{b}{a}\\right)}{2} = -\\dfrac{b}{2a} $$
+
+Om $b = 0$ sammanfaller punkterna. Då är $f(x) = ax^2 + c$, och eftersom $f(-x) = f(x)$ är grafen symmetrisk kring $y$-axeln, alltså $x_s = 0$. Formeln ger också $x_s = -\\dfrac{0}{2a} = 0$, så den gäller i båda fallen. $\\blacksquare$
+
+**b)** För $g(x) = 2x^2 - 12x + 7$ är $a = 2$ och $b = -12$:
+
+$$ x_s = -\\dfrac{-12}{2 \\cdot 2} = \\dfrac{12}{4} = 3 $$
+
+Extrempunkten ligger på symmetrilinjen, så dess $y$-koordinat är
+
+$$ g(3) = 2 \\cdot 3^2 - 12 \\cdot 3 + 7 = 18 - 36 + 7 = -11 $$
+
+$x^2$-termen $2x^2$ är positiv, så extrempunkten är en minimipunkt.
+
+Kontroll med a): $g(0) = 7$ och $g(6) = 2 \\cdot 36 - 72 + 7 = 7$. Punkterna $(0, 7)$ och $(6, 7)$ ligger symmetriskt kring $x = 3$. Det stämmer.
+
+**Svar:** Extrempunkten är minimipunkten $(3, -11)$.`,
+        },
+        {
+            level: 3,
+            question: `Ge ett exempel på en andragradsfunktion $f(x) = ax^2 + bx + c$ vars graf
+
+- har symmetrilinjen $x = -2$,
+- skär $y$-axeln i punkten $(0, 6)$ och
+- saknar nollställen.
+
+Visa att ditt exempel uppfyller alla tre villkoren.`,
+            solution: `Grafen skär $y$-axeln i $(0, 6)$, så $f(0) = c = 6$.
+
+Punkten $(0, 6)$ ligger 2 steg till höger om symmetrilinjen $x = -2$. Spegelpunkten ligger 2 steg till vänster, i $x = -4$, och har samma $y$-koordinat. Alltså ska $f(-4) = 6$:
+
+$$ a \\cdot (-4)^2 + b \\cdot (-4) + 6 = 6 $$
+
+$$ 16a - 4b + 6 = 6 $$
+
+Vi subtraherar 6 från båda led:
+
+$$ 16a - 4b = 0 $$
+
+och adderar $4b$ till båda led:
+
+$$ 16a = 4b $$
+
+Vi dividerar båda led med 4:
+
+$$ b = 4a $$
+
+Varje val av $a \\neq 0$ ger nu en graf med rätt symmetrilinje och rätt skärning med $y$-axeln. För att grafen ska sakna nollställen måste extrempunkten ligga på rätt sida om $x$-axeln. Konstanttermen är positiv, så grafen går genom en punkt ovanför $x$-axeln. Väljer vi en "glad mun", $a > 0$, och ser till att minimipunkten ligger ovanför $x$-axeln, så hamnar hela grafen ovanför axeln.
+
+Vi provar $a = 1$, som ger $b = 4$ och $f(x) = x^2 + 4x + 6$.
+
+Kontroll av villkoren:
+
+- Skärningen med $y$-axeln: $f(0) = 6$.
+- Symmetrilinjen: $f(-4) = 16 - 16 + 6 = 6 = f(0)$. Punkterna $(-4, 6)$ och $(0, 6)$ har samma $y$-koordinat, och symmetrilinjen går mitt emellan dem, i $x = \\dfrac{-4 + 0}{2} = -2$.
+- Nollställen: $x^2$-termen är positiv, så extrempunkten är en minimipunkt, och den ligger på symmetrilinjen. Det minsta värdet är $f(-2) = 4 - 8 + 6 = 2$. Eftersom funktionens minsta värde är positivt ligger hela grafen ovanför $x$-axeln, och funktionen saknar nollställen.
+
+Villkoret om nollställen begränsar valet av $a$. Med $b = 4a$ och $c = 6$ är det minsta värdet $f(-2) = 4a - 8a + 6 = 6 - 4a$, som är positivt precis när $a < 1{,}5$. Varje $a$ med $0 < a < 1{,}5$ ger alltså ett exempel. Med $a = 2$ blir däremot $f(x) = 2x^2 + 8x + 6$, med det minsta värdet $f(-2) = 8 - 16 + 6 = -2$, och den funktionen har två nollställen. Ett negativt $a$ fungerar aldrig: då har grafen en topp ovanför $x$-axeln, ovanför punkten $(0, 6)$, och skär $x$-axeln två gånger.
+
+**Svar:** Till exempel $f(x) = x^2 + 4x + 6$`,
+        },
+        {
+            level: 3,
+            question: `Avgör om påståendena är sanna eller falska för en andragradsfunktion $f$. Motivera fullständigt, och ge ett motexempel om ett påstående är falskt.<br>a) Om grafen har en maximipunkt och $f(0) > 0$, så har $f$ två nollställen.<br>b) Om grafen har en minimipunkt och $f(0) > 0$, så saknar $f$ nollställen.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Grafen har en maximipunkt, så den är en parabel med en topp, och funktionen har ett största värde. Det största värdet är minst lika stort som varje annat funktionsvärde, alltså också minst $f(0)$. Eftersom $f(0) > 0$ ligger toppen ovanför $x$-axeln.
+
+Från toppen går grafen nedåt åt båda hållen, och längre bort från symmetrilinjen blir funktionsvärdena hur negativa som helst (den negativa $x^2$-termen växer snabbare än de andra termerna). Grafen måste därför korsa $x$-axeln en gång på var sin sida om toppen.
+
+**Svar:** Påståendet är sant.
+
+**b)** En parabel med minimipunkt kan ha sin "dal" under $x$-axeln även om den skär $y$-axeln ovanför $x$-axeln. Dalen behöver bara ligga en bit åt sidan om $y$-axeln.
+
+Motexempel: $f(x) = x^2 - 5x + 4$. Här är $x^2$-termen positiv, så grafen har en minimipunkt, och $f(0) = 4 > 0$. Men
+
+$$ f(1) = 1 - 5 + 4 = 0 \\qquad f(4) = 16 - 20 + 4 = 0 $$
+
+så funktionen har nollställena $x = 1$ och $x = 4$.
+
+**Svar:** Påståendet är falskt. Motexempel: $f(x) = x^2 - 5x + 4$ har en minimipunkt och $f(0) = 4$, men nollställena $x = 1$ och $x = 4$.`,
+        },
+        {
+            level: 3,
+            question: `För varje värde på konstanten $k$ är $f(x) = x^2 - 2kx + k + 2$ en andragradsfunktion.<br>a) Visa att grafen har symmetrilinjen $x = k$, oavsett värdet på $k$.<br>b) Bestäm för vilka värden på $k$ som funktionen saknar nollställen.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', olikhet: '-1 < k < 2', etikett: '$k$' },
+            ],
+            solution: `**a)** Grafen skär $y$-axeln i punkten $(0,\\ k + 2)$, eftersom $f(0) = k + 2$. Vi letar efter alla $x$-värden med samma funktionsvärde, det vill säga lösningarna till $f(x) = k + 2$:
+
+$$ x^2 - 2kx + k + 2 = k + 2 $$
+
+Vi subtraherar $k + 2$ från båda led:
+
+$$ x^2 - 2kx = 0 $$
+
+och bryter ut $x$:
+
+$$ x(x - 2k) = 0 $$
+
+Nollproduktmetoden ger $x = 0$ eller $x = 2k$. Punkterna $(0,\\ k + 2)$ och $(2k,\\ k + 2)$ ligger alltså båda på grafen.
+
+Om $k \\neq 0$ är det två olika punkter med samma $y$-koordinat. De ligger lika långt från symmetrilinjen på var sin sida om den, så symmetrilinjen går mitt emellan dem:
+
+$$ x = \\dfrac{0 + 2k}{2} = k $$
+
+Om $k = 0$ är $f(x) = x^2 + 2$. Då är $f(-x) = f(x)$, så grafen är symmetrisk kring $y$-axeln, alltså kring $x = 0 = k$. Symmetrilinjen är $x = k$ för alla värden på $k$. $\\blacksquare$
+
+**b)** $x^2$-termen är positiv, så grafen har en minimipunkt, och den ligger på symmetrilinjen $x = k$. Funktionens minsta värde är
+
+$$ f(k) = k^2 - 2k \\cdot k + k + 2 = -k^2 + k + 2 $$
+
+Funktionen saknar nollställen precis när hela grafen ligger ovanför $x$-axeln, alltså när det minsta värdet är positivt:
+
+$$ -k^2 + k + 2 > 0 $$
+
+Vänstra ledet är i sin tur en andragradsfunktion av $k$. Vi tar först reda på var den är noll:
+
+$$ -k^2 + k + 2 = 0 $$
+
+Vi multiplicerar båda led med $-1$:
+
+$$ k^2 - k - 2 = 0 $$
+
+*pq*-formeln ger
+
+$$ k = \\dfrac{1}{2} \\pm \\sqrt{\\left(\\frac{1}{2}\\right)^2 + 2} = \\dfrac{1}{2} \\pm \\sqrt{\\dfrac{9}{4}} = \\dfrac{1}{2} \\pm \\dfrac{3}{2} $$
+
+$$ k_1 = -1 \\qquad k_2 = 2 $$
+
+Uttrycket $-k^2 + k + 2$ har en negativ $k^2$-term. Som funktion av $k$ har det därför en "sur mun": det är positivt mellan nollställena och negativt utanför dem. Det minsta värdet av $f$ är alltså positivt precis när $-1 < k < 2$.
+
+Kontroll med tre värden:
+
+- $k = 0$ ger $f(x) = x^2 + 2$, som alltid är minst 2. Inga nollställen.
+- $k = 2$ (en gräns) ger $f(x) = x^2 - 4x + 4$ med minsta värdet $f(2) = 4 - 8 + 4 = 0$. Grafen nuddar $x$-axeln, ett nollställe.
+- $k = 3$ ger $f(x) = x^2 - 6x + 5$ med $f(1) = 1 - 6 + 5 = 0$. Två nollställen.
+
+**Svar:** Funktionen saknar nollställen när $-1 < k < 2$.`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar grafen till $f(x) = x^2 - 2x - 3$ och den räta linjen $g(x) = x + 1$. Graferna skär varandra i punkterna $A$ och $B$. Mellan $A$ och $B$ dras en lodrät sträcka från parabeln upp till linjen, till exempel den streckade sträckan i figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 -4 206 278" width="301" height="406" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln y = f(x) och den räta linjen y = g(x) skär varandra i punkterna A och B. Mellan dem är en lodrät streckad sträcka dragen från parabeln upp till linjen."><line x1="26" y1="262" x2="26" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="48" y1="262" x2="48" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="92" y1="262" x2="92" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="114" y1="262" x2="114" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="136" y1="262" x2="136" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="158" y1="262" x2="158" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="180" y1="262" x2="180" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="262" x2="180" y2="262" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="240" x2="180" y2="240" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="218" x2="180" y2="218" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="196" x2="180" y2="196" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="174" x2="180" y2="174" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="130" x2="180" y2="130" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="108" x2="180" y2="108" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="86" x2="180" y2="86" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="64" x2="180" y2="64" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="42" x2="180" y2="42" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="20" x2="180" y2="20" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="22" y1="152" x2="188" y2="152" stroke="#0f1620" stroke-width="1.6"/><polygon points="196,152 186,147.5 186,156.5" fill="#0f1620"/><line x1="70" y1="266" x2="70" y2="12" stroke="#0f1620" stroke-width="1.6"/><polygon points="70,4 65.5,14 74.5,14" fill="#0f1620"/><text x="194" y="169" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="79" y="10" font-size="13" text-anchor="start" fill="#0f1620" font-style="italic">y</text><text x="26" y="166" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><text x="92" y="166" font-size="11" text-anchor="middle" fill="#0f1620">1</text><text x="114" y="166" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="158" y="166" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="180" y="166" font-size="11" text-anchor="middle" fill="#0f1620">5</text><text x="65" y="244" font-size="11" text-anchor="end" fill="#0f1620">−4</text><text x="65" y="112" font-size="11" text-anchor="end" fill="#0f1620">2</text><text x="65" y="68" font-size="11" text-anchor="end" fill="#0f1620">4</text><text x="65" y="24" font-size="11" text-anchor="end" fill="#0f1620">6</text><text x="75" y="200" font-size="11" text-anchor="start" fill="#0f1620">−2</text><path d="M26,42 L27.1,48.5 L28.2,55 L29.3,61.3 L30.4,67.5 L31.5,73.6 L32.6,79.6 L33.7,85.5 L34.8,91.3 L35.9,96.9 L37,102.5 L38.1,107.9 L39.2,113.3 L40.3,118.5 L41.4,123.6 L42.5,128.6 L43.6,133.5 L44.7,138.3 L45.8,143 L46.9,147.5 L48,152 L49.1,156.3 L50.2,160.6 L51.3,164.7 L52.4,168.7 L53.5,172.6 L54.6,176.4 L55.7,180.1 L56.8,183.7 L57.9,187.1 L59,190.5 L60.1,193.7 L61.2,196.9 L62.3,199.9 L63.4,202.8 L64.5,205.6 L65.6,208.3 L66.7,210.9 L67.8,213.4 L68.9,215.7 L70,218 L71.1,220.1 L72.2,222.2 L73.3,224.1 L74.4,225.9 L75.5,227.6 L76.6,229.2 L77.7,230.7 L78.8,232.1 L79.9,233.3 L81,234.5 L82.1,235.5 L83.2,236.5 L84.3,237.3 L85.4,238 L86.5,238.6 L87.6,239.1 L88.7,239.5 L89.8,239.8 L90.9,239.9 L92,240 L93.1,239.9 L94.2,239.8 L95.3,239.5 L96.4,239.1 L97.5,238.6 L98.6,238 L99.7,237.3 L100.8,236.5 L101.9,235.5 L103,234.5 L104.1,233.3 L105.2,232.1 L106.3,230.7 L107.4,229.2 L108.5,227.6 L109.6,225.9 L110.7,224.1 L111.8,222.2 L112.9,220.1 L114,218 L115.1,215.7 L116.2,213.4 L117.3,210.9 L118.4,208.3 L119.5,205.6 L120.6,202.8 L121.7,199.9 L122.8,196.9 L123.9,193.7 L125,190.5 L126.1,187.1 L127.2,183.7 L128.3,180.1 L129.4,176.4 L130.5,172.6 L131.6,168.7 L132.7,164.7 L133.8,160.6 L134.9,156.3 L136,152 L137.1,147.5 L138.2,143 L139.3,138.3 L140.4,133.5 L141.5,128.6 L142.6,123.6 L143.7,118.5 L144.8,113.3 L145.9,107.9 L147,102.5 L148.1,96.9 L149.2,91.3 L150.3,85.5 L151.4,79.6 L152.5,73.6 L153.6,67.5 L154.7,61.3 L155.8,55 L156.9,48.5 L158,42 L159.1,35.3 L160.2,28.6 L161.3,21.7" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><line x1="26" y1="174" x2="180" y2="20" stroke="#c8324a" stroke-width="2.2"/><line x1="147" y1="102.5" x2="147" y2="53" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="48" cy="152" r="3" fill="#0f1620"/><circle cx="158" cy="42" r="3" fill="#0f1620"/><text x="42" y="146" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">A</text><text x="165" y="54" font-size="13" text-anchor="start" fill="#0f1620" font-style="italic">B</text><text x="20" y="46" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">f</text><text x="186" y="26" font-size="13" text-anchor="start" fill="#0f1620" font-style="italic">g</text></svg>
+
+Hur lång kan en sådan sträcka som längst bli, och för vilket $x$ är den så lång?`,
+            answer: { value: 6.25, unit: '', tol: 0.01 },
+            delsvar: [
+                { value: 6.25, unit: '', tol: 0.01, etikett: 'största längden' },
+                { value: 1.5, unit: '', tol: 0.01, etikett: '$x =$' },
+            ],
+            solution: `Mellan $A$ och $B$ ligger linjen ovanför parabeln. En lodrät sträcka vid $x$ går från punkten $(x,\\ f(x))$ på parabeln till punkten $(x,\\ g(x))$ på linjen. Dess längd $d(x)$ är skillnaden mellan $y$-koordinaterna:
+
+$$ d(x) = g(x) - f(x) = (x + 1) - (x^2 - 2x - 3) $$
+
+$$ d(x) = x + 1 - x^2 + 2x + 3 = -x^2 + 3x + 4 $$
+
+Längden är alltså själv en andragradsfunktion av $x$. Dess $x^2$-term är negativ, så grafen till $d$ har en maximipunkt, och sträckan är som längst där.
+
+Funktionen $d$ är noll där linjen och parabeln möts, alltså i $A$ och $B$:
+
+$$ -x^2 + 3x + 4 = 0 $$
+
+Vi multiplicerar båda led med $-1$:
+
+$$ x^2 - 3x - 4 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 1{,}5 \\pm \\sqrt{1{,}5^2 + 4} = 1{,}5 \\pm \\sqrt{6{,}25} = 1{,}5 \\pm 2{,}5 $$
+
+$$ x_1 = -1 \\qquad x_2 = 4 $$
+
+Maximipunkten ligger på symmetrilinjen, mitt emellan nollställena:
+
+$$ x_s = \\dfrac{-1 + 4}{2} = 1{,}5 $$
+
+Den största längden är
+
+$$ d(1{,}5) = -1{,}5^2 + 3 \\cdot 1{,}5 + 4 = -2{,}25 + 4{,}5 + 4 = 6{,}25 $$
+
+Kontroll: $g(1{,}5) = 2{,}5$ och $f(1{,}5) = 2{,}25 - 3 - 3 = -3{,}75$, och $2{,}5 - (-3{,}75) = 6{,}25$. Observera att sträckan inte är längst vid parabelns minimipunkt $x = 1$, där den bara är $d(1) = -1 + 3 + 4 = 6$.
+
+**Svar:** Sträckan är som längst 6,25 längdenheter, när $x = 1{,}5$.`,
+        },
+        {
+            level: 3,
+            question: `För varje konstant $a \\neq 0$ är $f(x) = ax^2 + (2 - 3a)x + 1$ en andragradsfunktion.<br>a) Visa att alla graferna, oavsett värdet på $a$, går genom två gemensamma punkter, och bestäm dem.<br>b) För ett av värdena på $a$ är grafen symmetrisk kring $y$-axeln. Bestäm det värdet på $a$ och grafens extrempunkt.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.667, unit: '', tol: 0.005, etikett: '$a \\approx$' },
+            ],
+            solution: `**a)** En gemensam punkt är en punkt vars $y$-koordinat blir densamma vilket värde $a$ än har. Vi samlar därför alla termer som innehåller $a$:
+
+$$ f(x) = ax^2 + 2x - 3ax + 1 = a(x^2 - 3x) + 2x + 1 $$
+
+Funktionsvärdet beror på $a$ bara genom termen $a(x^2 - 3x)$. Den termen är noll för alla $a$ precis när parentesen är noll:
+
+$$ x^2 - 3x = 0 $$
+
+$$ x(x - 3) = 0 $$
+
+Nollproduktmetoden ger $x = 0$ eller $x = 3$. I de punkterna är
+
+$$ f(0) = a \\cdot 0 + 2 \\cdot 0 + 1 = 1 $$
+
+$$ f(3) = a \\cdot 0 + 2 \\cdot 3 + 1 = 7 $$
+
+oavsett värdet på $a$. För alla andra $x$ är parentesen skild från noll, och då ger två olika värden på $a$ två olika funktionsvärden. Det finns alltså exakt två gemensamma punkter.
+
+**Svar:** Alla graferna går genom $(0, 1)$ och $(3, 7)$.
+
+**b)** Grafen är symmetrisk kring $y$-axeln när $x$ och $-x$ alltid ger samma funktionsvärde. Termen $ax^2$ och konstanttermen 1 ändras inte när $x$ byts mot $-x$, men $x$-termen byter tecken. Grafen är därför symmetrisk kring $y$-axeln precis när $x$-termen saknas, alltså när dess koefficient är noll:
+
+$$ 2 - 3a = 0 $$
+
+Vi subtraherar 2 från båda led:
+
+$$ -3a = -2 $$
+
+och dividerar båda led med $-3$:
+
+$$ a = \\dfrac{2}{3} $$
+
+Funktionen blir då $f(x) = \\dfrac{2}{3}x^2 + 1$. Extrempunkten ligger på symmetrilinjen $x = 0$, och $f(0) = 1$. $x^2$-termen är positiv, så det är en minimipunkt.
+
+Kontroll med a): grafen ska gå genom $(3, 7)$, och $f(3) = \\dfrac{2}{3} \\cdot 9 + 1 = 6 + 1 = 7$. Det stämmer.
+
+**Svar:** $a = \\dfrac{2}{3}$, och extrempunkten är minimipunkten $(0, 1)$.`,
         },
     ],
 
@@ -130706,10 +139035,10 @@ Konstanttermen är grafens skärning med *y*-axeln, medelvärdet av nollställen
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Bestäm det **minsta värdet** av funktionen $f(x) = x^2 - 4x + 1$.`,
             answer: { value: -3, unit: '' },
-            solution: `Nollställena ur $x^2 - 4x + 1 = 0$ ger via *pq*-formeln $x = 2 \\pm \\sqrt{3}$ — symmetrilinjen är "talet framför rottecknet":
+            solution: `Nollställena ur $x^2 - 4x + 1 = 0$ ger via *pq*-formeln $x = 2 \\pm \\sqrt{3}$. Symmetrilinjen är "talet framför rottecknet":
 
 $$ x_s = 2 $$
 
@@ -130722,14 +139051,14 @@ $$ f(2) = 2^2 - 4 \\cdot 2 + 1 = 4 - 8 + 1 = -3 $$
 **Svar:** $-3$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Funktionen $f(x) = x^2 + 8x + 20$ saknar nollställen. Bestäm ändå symmetrilinjens $x$-koordinat.`,
             answer: { value: -4, unit: '' },
             solution: `Påbörja en lösning av $x^2 + 8x + 20 = 0$ med *pq*-formeln:
 
 $$ x = -4 \\pm \\sqrt{16 - 20} = -4 \\pm \\sqrt{-4} $$
 
-Diskriminanten är negativ — nollställen saknas. Men symmetrilinjen fås ändå som "talet framför rottecknet":
+Diskriminanten är negativ, så nollställen saknas. Men symmetrilinjen fås ändå som "talet framför rottecknet":
 
 $$ x_s = -4 $$
 
@@ -130755,6 +139084,652 @@ Det positiva värdet är $p = 6$.
 Kontroll: $f(x) = x^2 + 6x + 11$ har $x_s = -3$ och $f(-3) = 9 - 18 + 11 = 2$. Stämmer!
 
 **Svar:** $p = 6$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Bestäm nollställena till $f(x) = x^2 + 2x - 15$.`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-5, 3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Nollställena är de $x$ där funktionsuttrycket är lika med 0:
+
+$$ x^2 + 2x - 15 = 0 $$
+
+Ekvationen står på formen $x^2 + px + q = 0$ med $p = 2$ och $q = -15$. *pq*-formeln, $x = -\\dfrac{p}{2} \\pm \\sqrt{\\left(\\frac{p}{2}\\right)^2 - q}$, ger
+
+$$ x = -1 \\pm \\sqrt{1^2 - (-15)} = -1 \\pm \\sqrt{16} = -1 \\pm 4 $$
+
+$$ x_1 = -1 - 4 = -5 $$
+
+$$ x_2 = -1 + 4 = 3 $$
+
+Kontroll med $x = 3$: $3^2 + 2 \\cdot 3 - 15 = 9 + 6 - 15 = 0$. Det stämmer.
+
+**Svar:** $x = -5$ och $x = 3$`,
+        },
+        {
+            level: 1,
+            question: `Funktionen $f(x) = x^2 - 10x + 21$ är given. Bestäm algebraiskt funktionens<br>a) symmetrilinje&emsp;&emsp;b) extrempunkt`,
+            answer: { value: -4, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$x_s =$' },
+                { del: 'b', value: 5, unit: '', etikett: '$x$-koordinat' },
+                { del: 'b', value: -4, unit: '', etikett: '$y$-koordinat' },
+            ],
+            solution: `**a)** Vi bestämmer först nollställena genom att sätta funktionsuttrycket lika med 0:
+
+$$ x^2 - 10x + 21 = 0 $$
+
+*pq*-formeln med $p = -10$ och $q = 21$ ger
+
+$$ x = 5 \\pm \\sqrt{5^2 - 21} = 5 \\pm \\sqrt{4} = 5 \\pm 2 $$
+
+Nollställena är alltså $x_1 = 3$ och $x_2 = 7$. Symmetrilinjen ligger mitt emellan dem:
+
+$$ x_s = \\frac{3 + 7}{2} = \\frac{10}{2} = 5 $$
+
+**Svar:** $x_s = 5$
+
+**b)** Extrempunkten ligger på symmetrilinjen, så dess $x$-koordinat är 5. Insättning av $x = 5$ i $f(x) = x^2 - 10x + 21$ ger $y$-koordinaten:
+
+$$ f(5) = 5^2 - 10 \\cdot 5 + 21 = 25 - 50 + 21 = -4 $$
+
+Termen $x^2$ har positivt tecken, så extrempunkten är en minimipunkt.
+
+**Svar:** $(5, -4)$`,
+        },
+        {
+            level: 1,
+            question: `Vilken av funktionerna har en **maximipunkt**?`,
+            choices: [
+                `$f(x) = 2x^2 - 3x$`,
+                `$g(x) = x^2 - 5$`,
+                `$h(x) = 4 - 2x + x^2$`,
+                `$k(x) = 3 + 2x - x^2$`,
+            ],
+            correct: 3,
+            solution: `Extrempunktens karaktär avgörs av tecknet framför $x^2$-termen. Ett negativt tecken ger en graf som öppnar sig nedåt, alltså en maximipunkt.
+
+- $f(x) = 2x^2 - 3x$: koefficienten framför $x^2$ är $2$, positiv.
+- $g(x) = x^2 - 5$: koefficienten är $1$, positiv.
+- $h(x) = 4 - 2x + x^2$: minustecknet står framför $2x$, inte framför $x^2$. Koefficienten är $1$, positiv.
+- $k(x) = 3 + 2x - x^2$: termen står sist, men koefficienten är $-1$, negativ.
+
+Bara $k$ har en maximipunkt. Det spelar ingen roll i vilken ordning termerna är skrivna.
+
+**Svar:** $k(x) = 3 + 2x - x^2$`,
+        },
+        {
+            level: 1,
+            question: `En boll kastas rakt upp. Bollens höjd över marken är $h$ meter efter $t$ sekunder, där $h(t) = -5t^2 + 20t + 1$. Bestäm bollens största höjd. Svara i meter.`,
+            answer: { value: 21, unit: 'm', tol: 0.01 },
+            solution: `Termen $-5t^2$ har negativt tecken, så grafen har en maximipunkt. Den största höjden är maximipunktens $h$-koordinat.
+
+Symmetrilinjen fås ur *pq*-formeln. Vi sätter funktionsuttrycket lika med 0:
+
+$$ -5t^2 + 20t + 1 = 0 $$
+
+Division av båda led med $-5$ ger
+
+$$ t^2 - 4t - 0{,}2 = 0 $$
+
+*pq*-formeln ger $t = 2 \\pm \\sqrt{2^2 + 0{,}2}$. Talet framför rottecknet ger symmetrilinjen:
+
+$$ t_s = 2 $$
+
+Insättning av $t = 2$ i $h(t)$:
+
+$$ h(2) = -5 \\cdot 2^2 + 20 \\cdot 2 + 1 = -20 + 40 + 1 = 21 $$
+
+Rimligt: bollen startar 1 m över marken och når sin högsta punkt efter 2 s.
+
+**Svar:** 21 m`,
+        },
+        {
+            level: 1,
+            question: `Funktionen $f(x) = -x^2 + 6x - 5$ är given. Vilket av påståendena stämmer?`,
+            choices: [
+                `Funktionens minsta värde är 4`,
+                `Funktionens största värde är 4`,
+                `Funktionens största värde är 3`,
+                `Extrempunkten är $(4, 3)$`,
+            ],
+            correct: 1,
+            solution: `Vi bestämmer nollställena. Multiplikation av båda led i $-x^2 + 6x - 5 = 0$ med $-1$ ger
+
+$$ x^2 - 6x + 5 = 0 $$
+
+$$ x = 3 \\pm \\sqrt{3^2 - 5} = 3 \\pm \\sqrt{4} = 3 \\pm 2 $$
+
+Nollställena är $x = 1$ och $x = 5$, så symmetrilinjen är $x_s = \\dfrac{1 + 5}{2} = 3$. Extrempunktens $y$-koordinat är
+
+$$ f(3) = -3^2 + 6 \\cdot 3 - 5 = -9 + 18 - 5 = 4 $$
+
+Extrempunkten är $(3, 4)$. Termen $-x^2$ är negativ, så det är en maximipunkt, och funktionens **största** värde är 4.
+
+Påståendet om minsta värdet har fel karaktär. Talet 3 är extrempunktens $x$-koordinat, inte ett värde på funktionen, och $(4, 3)$ har koordinaterna i omvänd ordning.
+
+**Svar:** Funktionens största värde är 4.`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Funktionen $f(x) = -2x^2 + 4x + 6$ är given.<br>a) För vilka $x$ ligger grafen ovanför $x$-axeln?<br>b) Bestäm funktionens största värde.`,
+            answer: { value: 8, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', olikhet: '-1 < x < 3' },
+                { del: 'b', value: 8, unit: '', etikett: 'största värde' },
+            ],
+            solution: `**a)** Grafen skär $x$-axeln i nollställena. Vi sätter funktionsuttrycket lika med 0:
+
+$$ -2x^2 + 4x + 6 = 0 $$
+
+Division av båda led med $-2$ ger
+
+$$ x^2 - 2x - 3 = 0 $$
+
+$$ x = 1 \\pm \\sqrt{1^2 + 3} = 1 \\pm \\sqrt{4} = 1 \\pm 2 $$
+
+Nollställena är $x_1 = -1$ och $x_2 = 3$.
+
+Termen $-2x^2$ är negativ, så grafen öppnar sig nedåt och har en maximipunkt. Grafen ligger då ovanför $x$-axeln mellan nollställena och under den utanför dem.
+
+**Svar:** $-1 < x < 3$
+
+**b)** Symmetrilinjen ligger mitt emellan nollställena:
+
+$$ x_s = \\frac{-1 + 3}{2} = 1 $$
+
+Det största värdet är maximipunktens $y$-koordinat:
+
+$$ f(1) = -2 \\cdot 1^2 + 4 \\cdot 1 + 6 = -2 + 4 + 6 = 8 $$
+
+**Svar:** 8`,
+        },
+        {
+            level: 2,
+            question: `Grafen till $f(x) = x^2 + bx + 7$ har symmetrilinjen $x = 3$.<br>a) Bestäm konstanten $b$.<br>b) Bestäm funktionens minsta värde.`,
+            answer: { value: -2, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: -6, unit: '', etikett: '$b =$' },
+                { del: 'b', value: -2, unit: '', etikett: 'minsta värde' },
+            ],
+            solution: `**a)** Sätter vi $x^2 + bx + 7 = 0$ och använder *pq*-formeln är $p = b$. Symmetrilinjen är talet framför rottecknet, $x_s = -\\dfrac{p}{2} = -\\dfrac{b}{2}$. Den ska vara 3:
+
+$$ -\\frac{b}{2} = 3 $$
+
+Multiplikation av båda led med $-2$ ger
+
+$$ b = -6 $$
+
+**Svar:** $b = -6$
+
+**b)** Funktionen är $f(x) = x^2 - 6x + 7$. Termen $x^2$ är positiv, så extrempunkten är en minimipunkt, och det minsta värdet är dess $y$-koordinat. Extrempunkten ligger på symmetrilinjen $x = 3$:
+
+$$ f(3) = 3^2 - 6 \\cdot 3 + 7 = 9 - 18 + 7 = -2 $$
+
+**Svar:** $-2$`,
+        },
+        {
+            level: 2,
+            question: `Emma har 60 meter staket och ska bygga en rektangulär hage mot en lång vägg. Väggen bildar hagens fjärde sida, så staketet behövs bara på tre sidor. De två sidor som går ut från väggen har längden $x$ meter.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 330 210" width="448" height="285" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär hage mot en lång vägg. Staket på tre sidor. De två sidorna som går ut från väggen har längden x."><rect x="20" y="22" width="290" height="16" fill="#b9a58a" stroke="#0f1620" stroke-width="1.4"/><line x1="20" y1="22" x2="20" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="38" y1="22" x2="38" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="56" y1="22" x2="56" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="74" y1="22" x2="74" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="92" y1="22" x2="92" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="110" y1="22" x2="110" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="128" y1="22" x2="128" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="146" y1="22" x2="146" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="164" y1="22" x2="164" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="182" y1="22" x2="182" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="200" y1="22" x2="200" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="218" y1="22" x2="218" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="236" y1="22" x2="236" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="254" y1="22" x2="254" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="272" y1="22" x2="272" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="290" y1="22" x2="290" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="308" y1="22" x2="308" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="29" y1="30" x2="29" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="47" y1="30" x2="47" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="65" y1="30" x2="65" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="83" y1="30" x2="83" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="101" y1="30" x2="101" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="119" y1="30" x2="119" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="137" y1="30" x2="137" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="155" y1="30" x2="155" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="173" y1="30" x2="173" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="191" y1="30" x2="191" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="209" y1="30" x2="209" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="227" y1="30" x2="227" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="245" y1="30" x2="245" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="263" y1="30" x2="263" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="281" y1="30" x2="281" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="299" y1="30" x2="299" y2="38" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><line x1="20" y1="30" x2="310" y2="30" stroke="#0f1620" stroke-opacity="0.35" stroke-width="1"/><text x="20" y="15" font-size="13" fill="#0f1620">Vägg</text><rect x="85" y="38" width="160" height="122" fill="rgba(90,150,80,0.14)" stroke="none"/><path d="M 85 38 L 85 160 L 245 160 L 245 38" fill="none" stroke="#7a5a32" stroke-width="2.6" stroke-linejoin="miter"/><rect x="82.5" y="55.5" width="5" height="5" fill="#5a3e1e"/><rect x="242.5" y="55.5" width="5" height="5" fill="#5a3e1e"/><rect x="82.5" y="75.5" width="5" height="5" fill="#5a3e1e"/><rect x="242.5" y="75.5" width="5" height="5" fill="#5a3e1e"/><rect x="82.5" y="95.5" width="5" height="5" fill="#5a3e1e"/><rect x="242.5" y="95.5" width="5" height="5" fill="#5a3e1e"/><rect x="82.5" y="115.5" width="5" height="5" fill="#5a3e1e"/><rect x="242.5" y="115.5" width="5" height="5" fill="#5a3e1e"/><rect x="82.5" y="135.5" width="5" height="5" fill="#5a3e1e"/><rect x="242.5" y="135.5" width="5" height="5" fill="#5a3e1e"/><rect x="82.5" y="155.5" width="5" height="5" fill="#5a3e1e"/><rect x="242.5" y="155.5" width="5" height="5" fill="#5a3e1e"/><rect x="102.5" y="157.5" width="5" height="5" fill="#5a3e1e"/><rect x="122.5" y="157.5" width="5" height="5" fill="#5a3e1e"/><rect x="142.5" y="157.5" width="5" height="5" fill="#5a3e1e"/><rect x="162.5" y="157.5" width="5" height="5" fill="#5a3e1e"/><rect x="182.5" y="157.5" width="5" height="5" fill="#5a3e1e"/><rect x="202.5" y="157.5" width="5" height="5" fill="#5a3e1e"/><rect x="222.5" y="157.5" width="5" height="5" fill="#5a3e1e"/><rect x="242.5" y="157.5" width="5" height="5" fill="#5a3e1e"/><text x="165" y="104" text-anchor="middle" font-size="13" fill="#0f1620" fill-opacity="0.7">Hage</text><text x="75" y="104" text-anchor="end" font-size="14" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="255" y="104" text-anchor="start" font-size="14" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="165" y="184" text-anchor="middle" font-size="13" fill="#0f1620">Staket</text></svg>
+
+a) Visa att hagens area i kvadratmeter kan skrivas $A(x) = x(60 - 2x)$.<br>b) Bestäm den största area hagen kan få. Svara i kvadratmeter.`,
+            answer: { value: 450, unit: 'm²', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 450, unit: 'm²', etikett: 'största area' },
+            ],
+            solution: `**a)** De två sidorna som går ut från väggen tar tillsammans $2x$ meter staket. Resten av staketet, $60 - 2x$ meter, blir sidan som är parallell med väggen. Hagens area är längd gånger bredd:
+
+$$ A(x) = x \\cdot (60 - 2x) = x(60 - 2x) $$
+
+**b)** Utvecklat är $A(x) = 60x - 2x^2$. Termen $-2x^2$ är negativ, så grafen har en maximipunkt, och den största arean är maximipunktens $y$-koordinat.
+
+Nollställena får vi direkt med nollproduktmetoden: $x(60 - 2x) = 0$ ger $x = 0$ eller $60 - 2x = 0$, det vill säga $x = 30$.
+
+Symmetrilinjen ligger mitt emellan nollställena:
+
+$$ x_s = \\frac{0 + 30}{2} = 15 $$
+
+$$ A(15) = 15 \\cdot (60 - 2 \\cdot 15) = 15 \\cdot 30 = 450 $$
+
+Hagen blir alltså 15 m bred och 30 m lång. Rimligt: med till exempel $x = 10$ blir arean $10 \\cdot 40 = 400$, vilket är mindre.
+
+**Svar:** 450 m²`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $f(x) = x^2 - 4x + c$ är given, där $c$ är en konstant.<br>a) Bestäm $c$ så att grafen har exakt en gemensam punkt med $x$-axeln.<br>b) För vilka värden på $c$ saknar funktionen nollställen?`,
+            answer: { value: 4, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: '$c =$' },
+                { del: 'b', olikhet: 'c > 4' },
+            ],
+            solution: `Sätter vi $x^2 - 4x + c = 0$ ger *pq*-formeln $x = 2 \\pm \\sqrt{4 - c}$. Talet framför rottecknet ger symmetrilinjen $x_s = 2$, oavsett värdet på $c$.
+
+Extrempunktens $y$-koordinat är
+
+$$ f(2) = 2^2 - 4 \\cdot 2 + c = 4 - 8 + c = c - 4 $$
+
+Termen $x^2$ är positiv, så extrempunkten är en minimipunkt och grafen öppnar sig uppåt.
+
+**a)** Grafen har exakt en gemensam punkt med $x$-axeln när minimipunkten ligger på $x$-axeln, alltså när dess $y$-koordinat är 0:
+
+$$ c - 4 = 0 \\iff c = 4 $$
+
+Kontroll: $x^2 - 4x + 4 = 0$ ger $x = 2 \\pm \\sqrt{0} = 2$, ett enda nollställe.
+
+**Svar:** $c = 4$
+
+**b)** Nollställen saknas när minimipunkten ligger ovanför $x$-axeln, för då ligger hela grafen ovanför axeln:
+
+$$ c - 4 > 0 \\iff c > 4 $$
+
+Det stämmer med *pq*-formeln: då är talet under rottecknet, $4 - c$, negativt.
+
+**Svar:** $c > 4$`,
+        },
+        {
+            level: 2,
+            question: `En andragradsfunktion $f(x) = ax^2 + bx + c$ uppfyller $f(-1) = 12$ och $f(5) = 12$. Funktionens minsta värde är 3. Bestäm $f(0)$.`,
+            answer: { value: 7, unit: '', tol: 0 },
+            solution: `Nyckeln är symmetrin. Ekvationen $f(x) = 12$, det vill säga $ax^2 + bx + c - 12 = 0$, har lösningarna $x = -1$ och $x = 5$. Den har samma $x^2$- och $x$-termer som $f$ och därför samma symmetrilinje, och symmetrilinjen ligger mitt emellan lösningarna:
+
+$$ x_s = \\frac{-1 + 5}{2} = 2 $$
+
+Det minsta värdet finns i minimipunkten, som ligger på symmetrilinjen. Alltså är $f(2) = 3$.
+
+Dividerar vi $ax^2 + bx + c = 0$ med $a$ blir talet framför rottecknet i *pq*-formeln $-\\dfrac{b}{2a}$. Det ska vara 2:
+
+$$ -\\frac{b}{2a} = 2 \\iff b = -4a \\tag{1} $$
+
+Villkoret $f(2) = 3$ ger $4a + 2b + c = 3$. Insättning av (1), $b = -4a$, ger
+
+$$ 4a - 8a + c = 3 \\iff c - 4a = 3 \\tag{2} $$
+
+Villkoret $f(5) = 12$ ger $25a + 5b + c = 12$. Insättning av (1), $b = -4a$, ger
+
+$$ 25a - 20a + c = 12 \\iff 5a + c = 12 \\tag{3} $$
+
+Subtraktion av (2), $c - 4a = 3$, från (3), $5a + c = 12$, ger
+
+$$ 9a = 9 \\iff a = 1 $$
+
+Insättning av $a = 1$ i (2) ger $c = 3 + 4 = 7$, och (1) ger $b = -4$. Funktionen är $f(x) = x^2 - 4x + 7$, så
+
+$$ f(0) = 7 $$
+
+Kontroll: $f(-1) = 1 + 4 + 7 = 12$, $f(5) = 25 - 20 + 7 = 12$ och $f(2) = 4 - 8 + 7 = 3$. Eftersom $a = 1$ är positivt är $(2, 3)$ en minimipunkt, så 3 är verkligen ett minsta värde.
+
+**Svar:** $f(0) = 7$`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $f(x) = x^2 + bx - 10$ har nollstället $x = -2$.<br>a) Bestäm funktionens andra nollställe.<br>b) Bestäm funktionens extrempunkt.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 1.5, unit: '', etikett: '$x$-koordinat' },
+                { del: 'b', value: -12.25, unit: '', etikett: '$y$-koordinat' },
+            ],
+            solution: `**a)** Att $x = -2$ är ett nollställe betyder att $f(-2) = 0$. Insättning av $x = -2$ ger en ekvation för konstanten $b$:
+
+$$ (-2)^2 + b \\cdot (-2) - 10 = 0 $$
+
+$$ 4 - 2b - 10 = 0 \\iff -2b - 6 = 0 $$
+
+Addition av 6 i båda led ger
+
+$$ -2b = 6 $$
+
+Division av båda led med $-2$ ger
+
+$$ b = -3 $$
+
+Funktionen är alltså $f(x) = x^2 - 3x - 10$. Nollställena fås ur $x^2 - 3x - 10 = 0$ med *pq*-formeln, där $p = -3$ och $q = -10$:
+
+$$ x = 1{,}5 \\pm \\sqrt{1{,}5^2 + 10} = 1{,}5 \\pm \\sqrt{12{,}25} = 1{,}5 \\pm 3{,}5 $$
+
+$$ x_1 = 1{,}5 - 3{,}5 = -2 $$
+
+$$ x_2 = 1{,}5 + 3{,}5 = 5 $$
+
+Det första nollstället är det givna, vilket bekräftar att $b$ är rätt.
+
+**Svar:** $x = 5$
+
+**b)** Symmetrilinjen ligger mitt emellan nollställena:
+
+$$ x_s = \\frac{-2 + 5}{2} = \\frac{3}{2} = 1{,}5 $$
+
+Insättning av $x = 1{,}5$ i $f(x) = x^2 - 3x - 10$ ger extrempunktens $y$-koordinat:
+
+$$ f(1{,}5) = 1{,}5^2 - 3 \\cdot 1{,}5 - 10 = 2{,}25 - 4{,}5 - 10 = -12{,}25 $$
+
+Termen $x^2$ är positiv, så extrempunkten är en minimipunkt.
+
+**Svar:** $(1{,}5;\\ -12{,}25)$, en minimipunkt`,
+        },
+        {
+            level: 2,
+            question: `Lina hoppar från en 10 meter hög plattform ned i en simbassäng. Hennes höjd över vattenytan är $h$ meter efter $t$ sekunder, där $h(t) = -5t^2 + 5t + 10$.<br>a) Hur högt över vattenytan är hon som högst?<br>b) Efter hur lång tid når hon vattenytan?`,
+            answer: { value: 2, unit: 's', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 11.25, unit: 'm', etikett: 'största höjd', tol: 0.01 },
+                { del: 'b', value: 2, unit: 's', etikett: 'tid' },
+            ],
+            solution: `Vi börjar med nollställena till $h$, eftersom båda frågorna bygger på dem. Vi sätter funktionsuttrycket lika med 0:
+
+$$ -5t^2 + 5t + 10 = 0 $$
+
+Division av båda led med $-5$ ger
+
+$$ t^2 - t - 2 = 0 $$
+
+*pq*-formeln med $p = -1$ och $q = -2$ ger
+
+$$ t = 0{,}5 \\pm \\sqrt{0{,}5^2 + 2} = 0{,}5 \\pm \\sqrt{2{,}25} = 0{,}5 \\pm 1{,}5 $$
+
+$$ t_1 = 0{,}5 - 1{,}5 = -1 $$
+
+$$ t_2 = 0{,}5 + 1{,}5 = 2 $$
+
+**a)** Termen $-5t^2$ är negativ, så grafen har en maximipunkt. Den ligger på symmetrilinjen, mitt emellan nollställena:
+
+$$ t_s = \\frac{-1 + 2}{2} = 0{,}5 $$
+
+Insättning av $t = 0{,}5$ i $h(t)$:
+
+$$ h(0{,}5) = -5 \\cdot 0{,}5^2 + 5 \\cdot 0{,}5 + 10 = -1{,}25 + 2{,}5 + 10 = 11{,}25 $$
+
+Rimligt: hon tar sats uppåt och kommer drygt en meter över plattformen.
+
+**Svar:** 11,25 m över vattenytan
+
+**b)** Hon når vattenytan när höjden är 0, alltså i ett nollställe. Nollstället $t = -1$ ligger före hoppet och saknar betydelse här, eftersom hoppet börjar vid $t = 0$. Det andra nollstället är $t = 2$.
+
+**Svar:** Efter 2 s`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `För varje värde på konstanten $a$ ger $f(x) = x^2 - 2ax + 2a + 3$ en andragradsfunktion. När $a$ ändras flyttar sig grafens extrempunkt.<br>a) Visa att alla extrempunkter ligger på en och samma parabel, och bestäm den parabelns ekvation.<br>b) För vilket värde på $a$ ligger extrempunkten så högt som möjligt? Ange också extrempunkten.`,
+            answer: { value: 1, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 4, unit: '', etikett: 'extrempunktens $y$-koordinat' },
+            ],
+            solution: `**a)** Sätter vi $f(x) = 0$ får vi $x^2 - 2ax + (2a + 3) = 0$, alltså $p = -2a$ och $q = 2a + 3$. *pq*-formeln ger
+
+$$ x = a \\pm \\sqrt{a^2 - (2a + 3)} $$
+
+Talet framför rottecknet ger symmetrilinjen $x_s = a$. Det gäller även när talet under rottecknet är negativt och nollställen saknas.
+
+Extrempunktens $y$-koordinat fås genom insättning av $x = a$:
+
+$$ f(a) = a^2 - 2a \\cdot a + 2a + 3 = a^2 - 2a^2 + 2a + 3 = -a^2 + 2a + 3 $$
+
+Extrempunkten är alltså $(a,\\ -a^2 + 2a + 3)$. Dess $x$-koordinat är $a$, så vi kan byta $a$ mot $x$ i $y$-koordinaten. Varje extrempunkt uppfyller därför
+
+$$ y = -x^2 + 2x + 3 $$
+
+**Svar:** Alla extrempunkter ligger på parabeln $y = -x^2 + 2x + 3$.
+
+**b)** Extrempunktens höjd är $y = -a^2 + 2a + 3$, en andragradsfunktion av $a$ med negativ $a^2$-term. Den är som störst i sin maximipunkt, mitt emellan sina nollställen:
+
+$$ -a^2 + 2a + 3 = 0 \\iff a^2 - 2a - 3 = 0 $$
+
+$$ a = 1 \\pm \\sqrt{1^2 + 3} = 1 \\pm 2 $$
+
+Nollställena är $a = -1$ och $a = 3$, så den högsta extrempunkten fås för $a = \\dfrac{-1 + 3}{2} = 1$. Höjden blir
+
+$$ y = -1^2 + 2 \\cdot 1 + 3 = -1 + 2 + 3 = 4 $$
+
+Kontroll: med $a = 1$ är $f(x) = x^2 - 2x + 5$ och $f(1) = 1 - 2 + 5 = 4$. Det stämmer.
+
+**Svar:** $a = 1$, och extrempunkten är $(1, 4)$`,
+        },
+        {
+            level: 3,
+            question: `Ett valv i en stadsmur har formen av en parabel. Valvet är $6{,}0\\ \\mathrm{m}$ brett vid marken och $4{,}5\\ \\mathrm{m}$ högt på mitten.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 340 250" width="497" height="365" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett parabelformat valv i en stadsmur. Valvet är 6,0 meter brett vid marken och 4,5 meter högt på mitten."><path d="M 40 30 L 300 30 L 300 190 L 40 190 Z M 80.00 190.00 L 81.50 185.54 L 83.00 181.15 L 84.50 176.84 L 86.00 172.60 L 87.50 168.44 L 89.00 164.35 L 90.50 160.34 L 92.00 156.40 L 93.50 152.54 L 95.00 148.75 L 96.50 145.04 L 98.00 141.40 L 99.50 137.84 L 101.00 134.35 L 102.50 130.94 L 104.00 127.60 L 105.50 124.34 L 107.00 121.15 L 108.50 118.04 L 110.00 115.00 L 111.50 112.04 L 113.00 109.15 L 114.50 106.34 L 116.00 103.60 L 117.50 100.94 L 119.00 98.35 L 120.50 95.84 L 122.00 93.40 L 123.50 91.04 L 125.00 88.75 L 126.50 86.54 L 128.00 84.40 L 129.50 82.34 L 131.00 80.35 L 132.50 78.44 L 134.00 76.60 L 135.50 74.84 L 137.00 73.15 L 138.50 71.54 L 140.00 70.00 L 141.50 68.54 L 143.00 67.15 L 144.50 65.84 L 146.00 64.60 L 147.50 63.44 L 149.00 62.35 L 150.50 61.34 L 152.00 60.40 L 153.50 59.54 L 155.00 58.75 L 156.50 58.04 L 158.00 57.40 L 159.50 56.84 L 161.00 56.35 L 162.50 55.94 L 164.00 55.60 L 165.50 55.34 L 167.00 55.15 L 168.50 55.04 L 170.00 55.00 L 171.50 55.04 L 173.00 55.15 L 174.50 55.34 L 176.00 55.60 L 177.50 55.94 L 179.00 56.35 L 180.50 56.84 L 182.00 57.40 L 183.50 58.04 L 185.00 58.75 L 186.50 59.54 L 188.00 60.40 L 189.50 61.34 L 191.00 62.35 L 192.50 63.44 L 194.00 64.60 L 195.50 65.84 L 197.00 67.15 L 198.50 68.54 L 200.00 70.00 L 201.50 71.54 L 203.00 73.15 L 204.50 74.84 L 206.00 76.60 L 207.50 78.44 L 209.00 80.35 L 210.50 82.34 L 212.00 84.40 L 213.50 86.54 L 215.00 88.75 L 216.50 91.04 L 218.00 93.40 L 219.50 95.84 L 221.00 98.35 L 222.50 100.94 L 224.00 103.60 L 225.50 106.34 L 227.00 109.15 L 228.50 112.04 L 230.00 115.00 L 231.50 118.04 L 233.00 121.15 L 234.50 124.34 L 236.00 127.60 L 237.50 130.94 L 239.00 134.35 L 240.50 137.84 L 242.00 141.40 L 243.50 145.04 L 245.00 148.75 L 246.50 152.54 L 248.00 156.40 L 249.50 160.34 L 251.00 164.35 L 252.50 168.44 L 254.00 172.60 L 255.50 176.84 L 257.00 181.15 L 258.50 185.54 L 260.00 190.00  Z" fill="#c9b79c" fill-rule="evenodd" stroke="none"/><defs><clipPath id="mur32"><path d="M 40 30 L 300 30 L 300 190 L 40 190 Z M 80.00 190.00 L 81.50 185.54 L 83.00 181.15 L 84.50 176.84 L 86.00 172.60 L 87.50 168.44 L 89.00 164.35 L 90.50 160.34 L 92.00 156.40 L 93.50 152.54 L 95.00 148.75 L 96.50 145.04 L 98.00 141.40 L 99.50 137.84 L 101.00 134.35 L 102.50 130.94 L 104.00 127.60 L 105.50 124.34 L 107.00 121.15 L 108.50 118.04 L 110.00 115.00 L 111.50 112.04 L 113.00 109.15 L 114.50 106.34 L 116.00 103.60 L 117.50 100.94 L 119.00 98.35 L 120.50 95.84 L 122.00 93.40 L 123.50 91.04 L 125.00 88.75 L 126.50 86.54 L 128.00 84.40 L 129.50 82.34 L 131.00 80.35 L 132.50 78.44 L 134.00 76.60 L 135.50 74.84 L 137.00 73.15 L 138.50 71.54 L 140.00 70.00 L 141.50 68.54 L 143.00 67.15 L 144.50 65.84 L 146.00 64.60 L 147.50 63.44 L 149.00 62.35 L 150.50 61.34 L 152.00 60.40 L 153.50 59.54 L 155.00 58.75 L 156.50 58.04 L 158.00 57.40 L 159.50 56.84 L 161.00 56.35 L 162.50 55.94 L 164.00 55.60 L 165.50 55.34 L 167.00 55.15 L 168.50 55.04 L 170.00 55.00 L 171.50 55.04 L 173.00 55.15 L 174.50 55.34 L 176.00 55.60 L 177.50 55.94 L 179.00 56.35 L 180.50 56.84 L 182.00 57.40 L 183.50 58.04 L 185.00 58.75 L 186.50 59.54 L 188.00 60.40 L 189.50 61.34 L 191.00 62.35 L 192.50 63.44 L 194.00 64.60 L 195.50 65.84 L 197.00 67.15 L 198.50 68.54 L 200.00 70.00 L 201.50 71.54 L 203.00 73.15 L 204.50 74.84 L 206.00 76.60 L 207.50 78.44 L 209.00 80.35 L 210.50 82.34 L 212.00 84.40 L 213.50 86.54 L 215.00 88.75 L 216.50 91.04 L 218.00 93.40 L 219.50 95.84 L 221.00 98.35 L 222.50 100.94 L 224.00 103.60 L 225.50 106.34 L 227.00 109.15 L 228.50 112.04 L 230.00 115.00 L 231.50 118.04 L 233.00 121.15 L 234.50 124.34 L 236.00 127.60 L 237.50 130.94 L 239.00 134.35 L 240.50 137.84 L 242.00 141.40 L 243.50 145.04 L 245.00 148.75 L 246.50 152.54 L 248.00 156.40 L 249.50 160.34 L 251.00 164.35 L 252.50 168.44 L 254.00 172.60 L 255.50 176.84 L 257.00 181.15 L 258.50 185.54 L 260.00 190.00  Z" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#mur32)" stroke="#0f1620" stroke-opacity="0.22" stroke-width="1"><line x1="40" y1="30" x2="300" y2="30"/><line x1="40" y1="30" x2="40" y2="46"/><line x1="68" y1="30" x2="68" y2="46"/><line x1="96" y1="30" x2="96" y2="46"/><line x1="124" y1="30" x2="124" y2="46"/><line x1="152" y1="30" x2="152" y2="46"/><line x1="180" y1="30" x2="180" y2="46"/><line x1="208" y1="30" x2="208" y2="46"/><line x1="236" y1="30" x2="236" y2="46"/><line x1="264" y1="30" x2="264" y2="46"/><line x1="292" y1="30" x2="292" y2="46"/><line x1="40" y1="46" x2="300" y2="46"/><line x1="54" y1="46" x2="54" y2="62"/><line x1="82" y1="46" x2="82" y2="62"/><line x1="110" y1="46" x2="110" y2="62"/><line x1="138" y1="46" x2="138" y2="62"/><line x1="166" y1="46" x2="166" y2="62"/><line x1="194" y1="46" x2="194" y2="62"/><line x1="222" y1="46" x2="222" y2="62"/><line x1="250" y1="46" x2="250" y2="62"/><line x1="278" y1="46" x2="278" y2="62"/><line x1="40" y1="62" x2="300" y2="62"/><line x1="40" y1="62" x2="40" y2="78"/><line x1="68" y1="62" x2="68" y2="78"/><line x1="96" y1="62" x2="96" y2="78"/><line x1="124" y1="62" x2="124" y2="78"/><line x1="152" y1="62" x2="152" y2="78"/><line x1="180" y1="62" x2="180" y2="78"/><line x1="208" y1="62" x2="208" y2="78"/><line x1="236" y1="62" x2="236" y2="78"/><line x1="264" y1="62" x2="264" y2="78"/><line x1="292" y1="62" x2="292" y2="78"/><line x1="40" y1="78" x2="300" y2="78"/><line x1="54" y1="78" x2="54" y2="94"/><line x1="82" y1="78" x2="82" y2="94"/><line x1="110" y1="78" x2="110" y2="94"/><line x1="138" y1="78" x2="138" y2="94"/><line x1="166" y1="78" x2="166" y2="94"/><line x1="194" y1="78" x2="194" y2="94"/><line x1="222" y1="78" x2="222" y2="94"/><line x1="250" y1="78" x2="250" y2="94"/><line x1="278" y1="78" x2="278" y2="94"/><line x1="40" y1="94" x2="300" y2="94"/><line x1="40" y1="94" x2="40" y2="110"/><line x1="68" y1="94" x2="68" y2="110"/><line x1="96" y1="94" x2="96" y2="110"/><line x1="124" y1="94" x2="124" y2="110"/><line x1="152" y1="94" x2="152" y2="110"/><line x1="180" y1="94" x2="180" y2="110"/><line x1="208" y1="94" x2="208" y2="110"/><line x1="236" y1="94" x2="236" y2="110"/><line x1="264" y1="94" x2="264" y2="110"/><line x1="292" y1="94" x2="292" y2="110"/><line x1="40" y1="110" x2="300" y2="110"/><line x1="54" y1="110" x2="54" y2="126"/><line x1="82" y1="110" x2="82" y2="126"/><line x1="110" y1="110" x2="110" y2="126"/><line x1="138" y1="110" x2="138" y2="126"/><line x1="166" y1="110" x2="166" y2="126"/><line x1="194" y1="110" x2="194" y2="126"/><line x1="222" y1="110" x2="222" y2="126"/><line x1="250" y1="110" x2="250" y2="126"/><line x1="278" y1="110" x2="278" y2="126"/><line x1="40" y1="126" x2="300" y2="126"/><line x1="40" y1="126" x2="40" y2="142"/><line x1="68" y1="126" x2="68" y2="142"/><line x1="96" y1="126" x2="96" y2="142"/><line x1="124" y1="126" x2="124" y2="142"/><line x1="152" y1="126" x2="152" y2="142"/><line x1="180" y1="126" x2="180" y2="142"/><line x1="208" y1="126" x2="208" y2="142"/><line x1="236" y1="126" x2="236" y2="142"/><line x1="264" y1="126" x2="264" y2="142"/><line x1="292" y1="126" x2="292" y2="142"/><line x1="40" y1="142" x2="300" y2="142"/><line x1="54" y1="142" x2="54" y2="158"/><line x1="82" y1="142" x2="82" y2="158"/><line x1="110" y1="142" x2="110" y2="158"/><line x1="138" y1="142" x2="138" y2="158"/><line x1="166" y1="142" x2="166" y2="158"/><line x1="194" y1="142" x2="194" y2="158"/><line x1="222" y1="142" x2="222" y2="158"/><line x1="250" y1="142" x2="250" y2="158"/><line x1="278" y1="142" x2="278" y2="158"/><line x1="40" y1="158" x2="300" y2="158"/><line x1="40" y1="158" x2="40" y2="174"/><line x1="68" y1="158" x2="68" y2="174"/><line x1="96" y1="158" x2="96" y2="174"/><line x1="124" y1="158" x2="124" y2="174"/><line x1="152" y1="158" x2="152" y2="174"/><line x1="180" y1="158" x2="180" y2="174"/><line x1="208" y1="158" x2="208" y2="174"/><line x1="236" y1="158" x2="236" y2="174"/><line x1="264" y1="158" x2="264" y2="174"/><line x1="292" y1="158" x2="292" y2="174"/><line x1="40" y1="174" x2="300" y2="174"/><line x1="54" y1="174" x2="54" y2="190"/><line x1="82" y1="174" x2="82" y2="190"/><line x1="110" y1="174" x2="110" y2="190"/><line x1="138" y1="174" x2="138" y2="190"/><line x1="166" y1="174" x2="166" y2="190"/><line x1="194" y1="174" x2="194" y2="190"/><line x1="222" y1="174" x2="222" y2="190"/><line x1="250" y1="174" x2="250" y2="190"/><line x1="278" y1="174" x2="278" y2="190"/></g><path d="M 40 30 L 300 30 L 300 190 M 40 190 L 40 30" fill="none" stroke="#0f1620" stroke-width="1.4"/><path d="M 80.00 190.00 L 81.50 185.54 L 83.00 181.15 L 84.50 176.84 L 86.00 172.60 L 87.50 168.44 L 89.00 164.35 L 90.50 160.34 L 92.00 156.40 L 93.50 152.54 L 95.00 148.75 L 96.50 145.04 L 98.00 141.40 L 99.50 137.84 L 101.00 134.35 L 102.50 130.94 L 104.00 127.60 L 105.50 124.34 L 107.00 121.15 L 108.50 118.04 L 110.00 115.00 L 111.50 112.04 L 113.00 109.15 L 114.50 106.34 L 116.00 103.60 L 117.50 100.94 L 119.00 98.35 L 120.50 95.84 L 122.00 93.40 L 123.50 91.04 L 125.00 88.75 L 126.50 86.54 L 128.00 84.40 L 129.50 82.34 L 131.00 80.35 L 132.50 78.44 L 134.00 76.60 L 135.50 74.84 L 137.00 73.15 L 138.50 71.54 L 140.00 70.00 L 141.50 68.54 L 143.00 67.15 L 144.50 65.84 L 146.00 64.60 L 147.50 63.44 L 149.00 62.35 L 150.50 61.34 L 152.00 60.40 L 153.50 59.54 L 155.00 58.75 L 156.50 58.04 L 158.00 57.40 L 159.50 56.84 L 161.00 56.35 L 162.50 55.94 L 164.00 55.60 L 165.50 55.34 L 167.00 55.15 L 168.50 55.04 L 170.00 55.00 L 171.50 55.04 L 173.00 55.15 L 174.50 55.34 L 176.00 55.60 L 177.50 55.94 L 179.00 56.35 L 180.50 56.84 L 182.00 57.40 L 183.50 58.04 L 185.00 58.75 L 186.50 59.54 L 188.00 60.40 L 189.50 61.34 L 191.00 62.35 L 192.50 63.44 L 194.00 64.60 L 195.50 65.84 L 197.00 67.15 L 198.50 68.54 L 200.00 70.00 L 201.50 71.54 L 203.00 73.15 L 204.50 74.84 L 206.00 76.60 L 207.50 78.44 L 209.00 80.35 L 210.50 82.34 L 212.00 84.40 L 213.50 86.54 L 215.00 88.75 L 216.50 91.04 L 218.00 93.40 L 219.50 95.84 L 221.00 98.35 L 222.50 100.94 L 224.00 103.60 L 225.50 106.34 L 227.00 109.15 L 228.50 112.04 L 230.00 115.00 L 231.50 118.04 L 233.00 121.15 L 234.50 124.34 L 236.00 127.60 L 237.50 130.94 L 239.00 134.35 L 240.50 137.84 L 242.00 141.40 L 243.50 145.04 L 245.00 148.75 L 246.50 152.54 L 248.00 156.40 L 249.50 160.34 L 251.00 164.35 L 252.50 168.44 L 254.00 172.60 L 255.50 176.84 L 257.00 181.15 L 258.50 185.54 L 260.00 190.00 " fill="none" stroke="#0f1620" stroke-width="2"/><line x1="20" y1="190" x2="320" y2="190" stroke="#0f1620" stroke-width="2"/><line x1="24" y1="191" x2="18" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="34" y1="191" x2="28" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="44" y1="191" x2="38" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="54" y1="191" x2="48" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="64" y1="191" x2="58" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="74" y1="191" x2="68" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="84" y1="191" x2="78" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="94" y1="191" x2="88" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="104" y1="191" x2="98" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="114" y1="191" x2="108" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="124" y1="191" x2="118" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="134" y1="191" x2="128" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="144" y1="191" x2="138" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="154" y1="191" x2="148" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="164" y1="191" x2="158" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="174" y1="191" x2="168" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="184" y1="191" x2="178" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="194" y1="191" x2="188" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="204" y1="191" x2="198" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="214" y1="191" x2="208" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="224" y1="191" x2="218" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="234" y1="191" x2="228" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="244" y1="191" x2="238" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="254" y1="191" x2="248" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="264" y1="191" x2="258" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="274" y1="191" x2="268" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="284" y1="191" x2="278" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="294" y1="191" x2="288" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="304" y1="191" x2="298" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="314" y1="191" x2="308" y2="197" stroke="#0f1620" stroke-opacity="0.45" stroke-width="1"/><line x1="170" y1="63" x2="170" y2="182" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="170,55 173.50,63.00 166.50,63.00" fill="#0f1620"/><polygon points="170,190 166.50,182.00 173.50,182.00" fill="#0f1620"/><text x="177" y="127.5" font-size="13" fill="#0f1620">4,5 m</text><line x1="80" y1="199" x2="80" y2="221" stroke="#0f1620" stroke-width="1" stroke-dasharray="3 3"/><line x1="260" y1="199" x2="260" y2="221" stroke="#0f1620" stroke-width="1" stroke-dasharray="3 3"/><line x1="88" y1="216" x2="252" y2="216" stroke="#0f1620" stroke-width="1.3" stroke-linecap="butt"/><polygon points="80,216 88.00,212.50 88.00,219.50" fill="#0f1620"/><polygon points="260,216 252.00,219.50 252.00,212.50" fill="#0f1620"/><text x="170" y="236" text-anchor="middle" font-size="13" fill="#0f1620">6,0 m</text></svg>
+
+a) En lastbil är $2{,}5\\ \\mathrm{m}$ bred och $3{,}6\\ \\mathrm{m}$ hög. Kan den köra igenom valvet om den håller sig mitt i öppningen? Motivera med en beräkning.<br>b) Hur bred får en lastbil som är $3{,}6\\ \\mathrm{m}$ hög högst vara för att kunna köra igenom valvet? Svara i hela centimeter.`,
+            answer: { value: 268, unit: 'cm', tol: 0.002 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 268, unit: 'cm', etikett: 'största bredd' },
+            ],
+            solution: `Vi lägger in ett koordinatsystem med origo på marken mitt under valvets högsta punkt, $x$-axeln längs marken och enheten meter. Valvet skär då marken i $x = -3{,}0$ och $x = 3{,}0$, och högsta punkten ligger på $y$-axeln på höjden 4,5.
+
+Valvet beskrivs av en andragradsfunktion $y = ax^2 + bx + c$. Symmetrilinjen är $y$-axeln, alltså $x_s = 0$. Dividerar vi $ax^2 + bx + c = 0$ med $a$ blir talet framför rottecknet i *pq*-formeln $-\\dfrac{b}{2a}$, och det ska vara 0. Alltså är $b = 0$ och
+
+$$ y = ax^2 + c $$
+
+Högsta punkten ger $y(0) = c = 4{,}5$. Nollstället $x = 3$ ger
+
+$$ a \\cdot 3^2 + 4{,}5 = 0 $$
+
+$$ 9a = -4{,}5 \\iff a = -0{,}5 $$
+
+Valvet beskrivs alltså av $y = -0{,}5x^2 + 4{,}5$.
+
+**a)** Lastbilens övre hörn ligger $\\dfrac{2{,}5}{2} = 1{,}25$ m från mitten. Valvets höjd där är
+
+$$ y(1{,}25) = -0{,}5 \\cdot 1{,}25^2 + 4{,}5 = -0{,}5 \\cdot 1{,}5625 + 4{,}5 $$
+
+$$ y(1{,}25) = -0{,}78125 + 4{,}5 = 3{,}71875 $$
+
+Valvet är cirka 3,7 m högt där hörnen passerar, och lastbilen är 3,6 m hög. Marginalen är ungefär 12 cm.
+
+**Svar:** Ja. Valvet är cirka 3,7 m högt där lastbilens hörn passerar, vilket är mer än lastbilens höjd 3,6 m.
+
+**b)** Vi söker de $x$ där valvet är exakt 3,6 m högt:
+
+$$ -0{,}5x^2 + 4{,}5 = 3{,}6 $$
+
+Subtraktion av 4,5 i båda led ger
+
+$$ -0{,}5x^2 = -0{,}9 $$
+
+Division av båda led med $-0{,}5$ ger
+
+$$ x^2 = 1{,}8 \\iff x = \\pm\\sqrt{1{,}8} \\approx \\pm 1{,}3416 $$
+
+Lastbilens bredd får alltså högst vara
+
+$$ 2\\sqrt{1{,}8} \\approx 2{,}6833\\ \\mathrm{m} \\approx 268{,}3\\ \\mathrm{cm} $$
+
+Här avrundar vi nedåt, eftersom en lastbil som är 269 cm bred skulle ta i valvet. Rimligt: svaret är större än 2,5 m, och lastbilen i a) kom igenom med marginal.
+
+**Svar:** Högst 268 cm`,
+        },
+        {
+            level: 3,
+            question: `Grafen till $f(x) = x^2 + px + q$ skär $x$-axeln i två punkter som ligger på avståndet $d$ från varandra.<br>a) Visa att funktionens minsta värde är $-\\dfrac{d^2}{4}$.<br>b) Funktionen $g(x) = x^2 + px + 20$ har två nollställen som ligger på avståndet 1 från varandra. Bestäm de möjliga värdena på $p$.`,
+            answer: { value: 9, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [-9, 9], unit: '', etikett: '$p =$' },
+            ],
+            solution: `**a)** Nollställena fås ur $x^2 + px + q = 0$ med *pq*-formeln:
+
+$$ x = -\\frac{p}{2} \\pm \\sqrt{\\left(\\frac{p}{2}\\right)^2 - q} $$
+
+Vi inför $r = \\sqrt{\\left(\\frac{p}{2}\\right)^2 - q}$, som är positivt eftersom det finns två nollställen. Nollställena är då $x_1 = -\\dfrac{p}{2} - r$ och $x_2 = -\\dfrac{p}{2} + r$, och avståndet mellan dem är
+
+$$ d = x_2 - x_1 = 2r \\iff r = \\frac{d}{2} $$
+
+Kvadrering ger
+
+$$ \\left(\\frac{p}{2}\\right)^2 - q = r^2 = \\frac{d^2}{4} \\tag{1} $$
+
+Termen $x^2$ är positiv, så funktionen har en minimipunkt, och det minsta värdet är dess $y$-koordinat. Symmetrilinjen är talet framför rottecknet, $x_s = -\\dfrac{p}{2}$:
+
+$$ f\\left(-\\frac{p}{2}\\right) = \\frac{p^2}{4} - \\frac{p^2}{2} + q = q - \\frac{p^2}{4} = -\\left(\\left(\\frac{p}{2}\\right)^2 - q\\right) $$
+
+Insättning av (1), $\\left(\\frac{p}{2}\\right)^2 - q = \\dfrac{d^2}{4}$, ger
+
+$$ f\\left(-\\frac{p}{2}\\right) = -\\frac{d^2}{4} $$
+
+Det minsta värdet är alltså $-\\dfrac{d^2}{4}$, vilket skulle visas.
+
+**b)** Här är $q = 20$ och $d = 1$. Enligt (1) gäller
+
+$$ \\left(\\frac{p}{2}\\right)^2 - 20 = \\frac{1^2}{4} $$
+
+$$ \\frac{p^2}{4} = 20{,}25 $$
+
+Multiplikation av båda led med 4 ger
+
+$$ p^2 = 81 \\iff p = \\pm 9 $$
+
+Kontroll med $p = 9$: $x^2 + 9x + 20 = 0$ ger $x = -4{,}5 \\pm \\sqrt{20{,}25 - 20} = -4{,}5 \\pm 0{,}5$, alltså $x = -5$ och $x = -4$. Avståndet är 1. Med $p = -9$ blir nollställena $4$ och $5$, också på avståndet 1.
+
+**Svar:** $p = -9$ eller $p = 9$`,
+        },
+        {
+            level: 3,
+            question: `Funktionen $f(x) = x^2 + 2kx + 4k - 3$ är given, där $k$ är en konstant. Undersök hur antalet nollställen beror på $k$. Ange för vilka värden på $k$ funktionen har<br>a) två nollställen&emsp;&emsp;b) exakt ett nollställe&emsp;&emsp;c) inga nollställen`,
+            answer: { value: 1, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', olikhet: 'k < 1 eller k > 3' },
+                { del: 'b', values: [1, 3], unit: '', etikett: '$k =$' },
+                { del: 'c', olikhet: '1 < k < 3' },
+            ],
+            solution: `Termen $x^2$ är positiv, så grafen öppnar sig uppåt och har en minimipunkt. Antalet nollställen avgörs av var minimipunkten ligger: under $x$-axeln ger två nollställen, på axeln ett och ovanför axeln inga.
+
+Sätter vi $f(x) = 0$ är $p = 2k$ och $q = 4k - 3$, och *pq*-formeln ger
+
+$$ x = -k \\pm \\sqrt{k^2 - (4k - 3)} $$
+
+Symmetrilinjen är $x_s = -k$. Minimipunktens $y$-koordinat är
+
+$$ f(-k) = (-k)^2 + 2k \\cdot (-k) + 4k - 3 = k^2 - 2k^2 + 4k - 3 = -k^2 + 4k - 3 $$
+
+Vi kallar den $m(k) = -k^2 + 4k - 3$ och undersöker dess tecken. Nollställena:
+
+$$ -k^2 + 4k - 3 = 0 \\iff k^2 - 4k + 3 = 0 $$
+
+$$ k = 2 \\pm \\sqrt{2^2 - 3} = 2 \\pm 1 $$
+
+alltså $k = 1$ och $k = 3$. Termen $-k^2$ är negativ, så grafen till $m$ öppnar sig nedåt: $m(k)$ är positivt mellan nollställena och negativt utanför dem.
+
+- $m(k) < 0$ för $k < 1$ eller $k > 3$: minimipunkten ligger under $x$-axeln, två nollställen.
+- $m(k) = 0$ för $k = 1$ och $k = 3$: minimipunkten ligger på $x$-axeln, ett nollställe.
+- $m(k) > 0$ för $1 < k < 3$: minimipunkten ligger ovanför $x$-axeln, inga nollställen.
+
+Kontroll med $k = 2$: $f(x) = x^2 + 4x + 5$ och *pq*-formeln ger $x = -2 \\pm \\sqrt{4 - 5}$, som saknar lösning. Med $k = 0$ blir $f(x) = x^2 - 3$, som har två nollställen.
+
+**a)** **Svar:** $k < 1$ eller $k > 3$
+
+**b)** **Svar:** $k = 1$ eller $k = 3$
+
+**c)** **Svar:** $1 < k < 3$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar graferna till $f(x) = -x^2 + 4x + 5$ och $g(x) = x + 1$. Mellan skärningspunkterna ligger grafen till $f$ ovanför grafen till $g$, och det lodräta avståndet $d$ mellan graferna varierar med $x$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 262 322" width="383" height="471" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graferna till en nedåtöppnande parabel f och en rät linje g som skär varandra i två punkter. Ett lodrätt streck d visar avståndet mellan graferna."><g stroke="rgba(31,37,48,0.15)" stroke-width="1"><line x1="30" y1="10.399999999999977" x2="30" y2="308"/><line x1="54" y1="10.399999999999977" x2="54" y2="308"/><line x1="102" y1="10.399999999999977" x2="102" y2="308"/><line x1="126" y1="10.399999999999977" x2="126" y2="308"/><line x1="150" y1="10.399999999999977" x2="150" y2="308"/><line x1="174" y1="10.399999999999977" x2="174" y2="308"/><line x1="198" y1="10.399999999999977" x2="198" y2="308"/><line x1="222" y1="10.399999999999977" x2="222" y2="308"/><line x1="30" y1="308" x2="229.2" y2="308"/><line x1="30" y1="284" x2="229.2" y2="284"/><line x1="30" y1="236" x2="229.2" y2="236"/><line x1="30" y1="212" x2="229.2" y2="212"/><line x1="30" y1="188" x2="229.2" y2="188"/><line x1="30" y1="164" x2="229.2" y2="164"/><line x1="30" y1="140" x2="229.2" y2="140"/><line x1="30" y1="116" x2="229.2" y2="116"/><line x1="30" y1="92" x2="229.2" y2="92"/><line x1="30" y1="68" x2="229.2" y2="68"/><line x1="30" y1="44" x2="229.2" y2="44"/><line x1="30" y1="20" x2="229.2" y2="20"/></g><line x1="30" y1="260" x2="233.2" y2="260" stroke="#0f1620" stroke-width="1.6"/><polygon points="241.2,260 231.2,255.5 231.2,264.5" fill="#0f1620"/><line x1="78" y1="308" x2="78" y2="6.399999999999977" stroke="#0f1620" stroke-width="1.6"/><polygon points="78,-1.6000000000000227 73.5,8.399999999999977 82.5,8.399999999999977" fill="#0f1620"/><text x="239.2" y="252" text-anchor="end" font-size="13" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="87" y="6.399999999999977" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="126" y="276" text-anchor="middle" font-size="12" fill="#0f1620">2</text><text x="174" y="276" text-anchor="middle" font-size="12" fill="#0f1620">4</text><text x="222" y="276" text-anchor="middle" font-size="12" fill="#0f1620">6</text><text x="72" y="120" text-anchor="end" font-size="12" fill="#0f1620">6</text><text x="72" y="72" text-anchor="end" font-size="12" fill="#0f1620">8</text><text x="72" y="24" text-anchor="end" font-size="12" fill="#0f1620">10</text><text x="84" y="216" text-anchor="start" font-size="12" fill="#0f1620">2</text><text x="84" y="168" text-anchor="start" font-size="12" fill="#0f1620">4</text><path d="M 46.40 308.00 L 47.20 302.75 L 47.99 297.55 L 48.79 292.40 L 49.58 287.30 L 50.38 282.26 L 51.18 277.27 L 51.97 272.33 L 52.77 267.45 L 53.56 262.62 L 54.36 257.84 L 55.16 253.11 L 55.95 248.44 L 56.75 243.82 L 57.54 239.25 L 58.34 234.74 L 59.14 230.28 L 59.93 225.87 L 60.73 221.51 L 61.52 217.21 L 62.32 212.96 L 63.12 208.76 L 63.91 204.62 L 64.71 200.53 L 65.50 196.49 L 66.30 192.50 L 67.10 188.57 L 67.89 184.69 L 68.69 180.86 L 69.48 177.08 L 70.28 173.36 L 71.08 169.69 L 71.87 166.07 L 72.67 162.51 L 73.46 159.00 L 74.26 155.54 L 75.06 152.13 L 75.85 148.78 L 76.65 145.48 L 77.44 142.23 L 78.24 139.04 L 79.04 135.90 L 79.83 132.81 L 80.63 129.77 L 81.42 126.79 L 82.22 123.86 L 83.02 120.98 L 83.81 118.16 L 84.61 115.39 L 85.40 112.67 L 86.20 110.00 L 87.00 107.39 L 87.79 104.83 L 88.59 102.32 L 89.38 99.86 L 90.18 97.46 L 90.98 95.11 L 91.77 92.81 L 92.57 90.57 L 93.36 88.38 L 94.16 86.24 L 94.96 84.15 L 95.75 82.12 L 96.55 80.14 L 97.34 78.21 L 98.14 76.34 L 98.94 74.52 L 99.73 72.75 L 100.53 71.03 L 101.32 69.37 L 102.12 67.76 L 102.92 66.20 L 103.71 64.70 L 104.51 63.25 L 105.30 61.85 L 106.10 60.50 L 106.90 59.21 L 107.69 57.97 L 108.49 56.78 L 109.28 55.64 L 110.08 54.56 L 110.88 53.53 L 111.67 52.55 L 112.47 51.63 L 113.26 50.76 L 114.06 49.94 L 114.86 49.17 L 115.65 48.46 L 116.45 47.80 L 117.24 47.19 L 118.04 46.64 L 118.84 46.14 L 119.63 45.69 L 120.43 45.29 L 121.22 44.95 L 122.02 44.66 L 122.82 44.42 L 123.61 44.24 L 124.41 44.11 L 125.20 44.03 L 126.00 44.00 L 126.80 44.03 L 127.59 44.11 L 128.39 44.24 L 129.18 44.42 L 129.98 44.66 L 130.78 44.95 L 131.57 45.29 L 132.37 45.69 L 133.16 46.14 L 133.96 46.64 L 134.76 47.19 L 135.55 47.80 L 136.35 48.46 L 137.14 49.17 L 137.94 49.94 L 138.74 50.76 L 139.53 51.63 L 140.33 52.55 L 141.12 53.53 L 141.92 54.56 L 142.72 55.64 L 143.51 56.78 L 144.31 57.97 L 145.10 59.21 L 145.90 60.50 L 146.70 61.85 L 147.49 63.25 L 148.29 64.70 L 149.08 66.20 L 149.88 67.76 L 150.68 69.37 L 151.47 71.03 L 152.27 72.75 L 153.06 74.52 L 153.86 76.34 L 154.66 78.21 L 155.45 80.14 L 156.25 82.12 L 157.04 84.15 L 157.84 86.24 L 158.64 88.38 L 159.43 90.57 L 160.23 92.81 L 161.02 95.11 L 161.82 97.46 L 162.62 99.86 L 163.41 102.32 L 164.21 104.83 L 165.00 107.39 L 165.80 110.00 L 166.60 112.67 L 167.39 115.39 L 168.19 118.16 L 168.98 120.98 L 169.78 123.86 L 170.58 126.79 L 171.37 129.77 L 172.17 132.81 L 172.96 135.90 L 173.76 139.04 L 174.56 142.23 L 175.35 145.48 L 176.15 148.78 L 176.94 152.13 L 177.74 155.54 L 178.54 159.00 L 179.33 162.51 L 180.13 166.07 L 180.92 169.69 L 181.72 173.36 L 182.52 177.08 L 183.31 180.86 L 184.11 184.69 L 184.90 188.57 L 185.70 192.50 L 186.50 196.49 L 187.29 200.53 L 188.09 204.62 L 188.88 208.76 L 189.68 212.96 L 190.48 217.21 L 191.27 221.51 L 192.07 225.87 L 192.86 230.28 L 193.66 234.74 L 194.46 239.25 L 195.25 243.82 L 196.05 248.44 L 196.84 253.11 L 197.64 257.84 L 198.44 262.62 L 199.23 267.45 L 200.03 272.33 L 200.82 277.27 L 201.62 282.26 L 202.42 287.30 L 203.21 292.40 L 204.01 297.55 L 204.80 302.75 L 205.60 308.00 " fill="none" stroke="#2563c9" stroke-width="2.4"/><line x1="30" y1="284" x2="222" y2="92" stroke="#c8324a" stroke-width="2.4" stroke-linecap="butt"/><line x1="150" y1="68" x2="150" y2="164" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="5 3"/><circle cx="150" cy="68" r="2.6" fill="#0f1620"/><circle cx="150" cy="164" r="2.6" fill="#0f1620"/><text x="156" y="121" font-size="13" fill="#0f1620"><tspan font-style="italic">d</tspan></text><text x="164.4" y="32" font-size="13" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="182.39999999999998" y="160.39999999999998" font-size="13" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+a) För vilket $x$ är avståndet $d$ som störst?<br>b) Bestäm det största avståndet exakt.`,
+            answer: { value: 6.25, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 6.25, unit: '', etikett: '$d =$' },
+            ],
+            solution: `Det lodräta avståndet är skillnaden mellan funktionsvärdena, eftersom $f$ ligger överst:
+
+$$ d(x) = f(x) - g(x) = -x^2 + 4x + 5 - (x + 1) = -x^2 + 3x + 4 $$
+
+Avståndet är alltså självt en andragradsfunktion. Termen $-x^2$ är negativ, så $d(x)$ har en maximipunkt, och det största avståndet finns på symmetrilinjen.
+
+**a)** Nollställena till $d$ är de $x$ där graferna skär varandra:
+
+$$ -x^2 + 3x + 4 = 0 \\iff x^2 - 3x - 4 = 0 $$
+
+$$ x = 1{,}5 \\pm \\sqrt{1{,}5^2 + 4} = 1{,}5 \\pm \\sqrt{6{,}25} = 1{,}5 \\pm 2{,}5 $$
+
+Graferna skär varandra i $x = -1$ och $x = 4$. Symmetrilinjen ligger mitt emellan:
+
+$$ x_s = \\frac{-1 + 4}{2} = 1{,}5 $$
+
+**Svar:** $x = 1{,}5$
+
+**b)** Insättning av $x = 1{,}5$ i $d(x)$:
+
+$$ d(1{,}5) = -1{,}5^2 + 3 \\cdot 1{,}5 + 4 = -2{,}25 + 4{,}5 + 4 = 6{,}25 $$
+
+Kontroll: $f(1{,}5) = -2{,}25 + 6 + 5 = 8{,}75$ och $g(1{,}5) = 2{,}5$, och $8{,}75 - 2{,}5 = 6{,}25$. Rimligt: i figuren är avståndet vid $x = 3$ lika med $8 - 4 = 4$, vilket är mindre.
+
+Observera att det största avståndet inte ligger rakt under parabelns högsta punkt, som har $x = 2$.
+
+**Svar:** $\\dfrac{25}{4} = 6{,}25$`,
+        },
+        {
+            level: 3,
+            question: `För varje värde på konstanten $a$ ger $f(x) = x^2 + ax - 2a - 4$ en andragradsfunktion.<br>a) Visa att alla graferna går genom en och samma punkt, och ange punkten.<br>b) Bestäm de värden på $a$ som ger funktionen det minsta värdet $-4$.<br>c) Förklara varför ingen av funktionerna kan ha ett minsta värde som är större än 0.`,
+            answer: { value: -8, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [-8, 0], unit: '', etikett: '$a =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi samlar termerna som innehåller $a$:
+
+$$ f(x) = x^2 - 4 + ax - 2a = x^2 - 4 + a(x - 2) $$
+
+Termen $a(x - 2)$ är 0 för $x = 2$, vilket värde $a$ än har. För $x = 2$ blir därför
+
+$$ f(2) = 2^2 - 4 + a \\cdot 0 = 0 $$
+
+för alla $a$. Alla graferna går alltså genom punkten $(2, 0)$, och det är den enda sådana punkten: för varje annat $x$ ändras $f(x)$ när $a$ ändras.
+
+**Svar:** Alla grafer går genom $(2, 0)$.
+
+**b)** Termen $x^2$ är positiv, så varje funktion har en minimipunkt, och det minsta värdet är dess $y$-koordinat. Sätter vi $f(x) = 0$ är $p = a$, så symmetrilinjen är talet framför rottecknet i *pq*-formeln:
+
+$$ x_s = -\\frac{a}{2} $$
+
+Insättning av $x = -\\dfrac{a}{2}$ ger det minsta värdet uttryckt i $a$:
+
+$$ f\\left(-\\frac{a}{2}\\right) = \\frac{a^2}{4} - \\frac{a^2}{2} - 2a - 4 = -\\frac{a^2}{4} - 2a - 4 $$
+
+Det minsta värdet ska vara $-4$:
+
+$$ -\\frac{a^2}{4} - 2a - 4 = -4 $$
+
+Addition av 4 i båda led ger
+
+$$ -\\frac{a^2}{4} - 2a = 0 $$
+
+Multiplikation av båda led med $-4$ ger
+
+$$ a^2 + 8a = 0 \\iff a(a + 8) = 0 $$
+
+Nollproduktmetoden ger $a = 0$ eller $a = -8$.
+
+Kontroll: $a = 0$ ger $f(x) = x^2 - 4$ med minimipunkten $(0, -4)$. $a = -8$ ger $f(x) = x^2 - 8x + 12$ med $x_s = 4$ och $f(4) = 16 - 32 + 12 = -4$. Båda stämmer.
+
+**Svar:** $a = -8$ eller $a = 0$
+
+**c)** Enligt a) har varje funktion värdet $f(2) = 0$. Det minsta värdet kan inte vara större än ett värde som funktionen faktiskt antar, så det minsta värdet är högst 0.
+
+Samma sak syns i uttrycket från b), som kan skrivas
+
+$$ -\\frac{a^2}{4} - 2a - 4 = -\\frac{a^2 + 8a + 16}{4} = -\\frac{(a + 4)^2}{4} $$
+
+En kvadrat är aldrig negativ, så uttrycket är aldrig positivt. Det är 0 bara för $a = -4$, och då är $f(x) = x^2 - 4x + 4$, vars minimipunkt är just den gemensamma punkten $(2, 0)$.
+
+**Svar:** Varje graf går genom $(2, 0)$, så varje funktion antar värdet 0, och det minsta värdet kan därför inte vara större än 0.`,
         },
     ],
 
@@ -131552,7 +140527,7 @@ Kontroll: för $k > 0$ är funktionens minsta värde $f(1) = k \\cdot 1 \\cdot (
                 `I skärningspunkternas *x*-koordinater`,
             ],
             correct: 3,
-            solution: `I en skärningspunkt har båda leden samma värde — likheten är uppfylld. Lösningen är det $x$-värde där det sker, alltså skärningens $x$-koordinat.
+            solution: `I en skärningspunkt har båda leden samma värde, och då är likheten uppfylld. Lösningen är det $x$-värde där det sker, alltså skärningens $x$-koordinat.
 
 **Svar:** I skärningspunkternas *x*-koordinater.`,
         },
@@ -131574,13 +140549,13 @@ Kontroll: för $k > 0$ är funktionens minsta värde $f(1) = k \\cdot 1 \\cdot (
                 `$(1, 3)$ och $(4, 6)$`,
             ],
             correct: 0,
-            solution: `Lösningarna är skärningarnas ***x*-koordinater**: $x_1 = 1$ och $x_2 = 4$. ($y$-koordinaterna 3 och 6 är ledens värden i skärningarna — inte lösningarna. En ekvation i en variabel har tal som lösningar, inte punkter.)
+            solution: `Lösningarna är skärningarnas ***x*-koordinater**: $x_1 = 1$ och $x_2 = 4$. ($y$-koordinaterna 3 och 6 är ledens värden i skärningarna, inte lösningarna. En ekvation i en variabel har tal som lösningar, inte punkter.)
 
 **Svar:** $x_1 = 1$ och $x_2 = 4$`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Olikheten $f(x) < g(x)$ löses grafiskt. Graferna skär varandra vid $x = -2$ och $x = 3$, och grafen till $f$ ligger **under** grafen till $g$ mellan skärningarna. Vilken är lösningen?`,
             choices: [
                 `$x = -2$ och $x = 3$`,
@@ -131589,14 +140564,14 @@ Kontroll: för $k > 0$ är funktionens minsta värde $f(1) = k \\cdot 1 \\cdot (
                 `$f(x) < g(x)$ saknar lösning`,
             ],
             correct: 1,
-            solution: `$f(x) < g(x)$ gäller där grafen till $f$ ligger under grafen till $g$ — enligt uppgiften mellan skärningarna. Skärningarnas $x$-koordinater ger intervallets gränser:
+            solution: `$f(x) < g(x)$ gäller där grafen till $f$ ligger under grafen till $g$, enligt uppgiften mellan skärningarna. Skärningarnas $x$-koordinater ger intervallets gränser:
 
 $$ -2 < x < 3 $$
 
 **Svar:** $-2 < x < 3$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Olikheten $x^2 - 9 > 0$ löses grafiskt genom att rita parabeln $y = x^2 - 9$ och avläsa var den ligger **över** $x$-axeln. Nollställena är $x = \\pm 3$. Ange den **positiva** intervallgränsen.`,
             answer: { value: 3, unit: '' },
             solution: `Parabeln (positiv $x^2$-term, "glad mun") ligger över $x$-axeln utanför nollställena. Olikheten gäller alltså för
@@ -131609,7 +140584,7 @@ Den positiva gränsen är $x = 3$.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Lös olikheten $x^2 + 2x - 8 > 0$.`,
             choices: [
                 `$x < -4$ och $x > 2$`,
@@ -131626,13 +140601,514 @@ $$ x = -1 \\pm \\sqrt{1 + 8} = -1 \\pm 3 $$
 
 det vill säga nollställena $x = -4$ och $x = 2$.
 
-Parabeln $y = x^2 + 2x - 8$ har positiv $x^2$-term ("glad mun") och ligger därför **över** $x$-axeln utanför nollställena — till vänster om $-4$ och till höger om $2$:
+Parabeln $y = x^2 + 2x - 8$ har positiv $x^2$-term ("glad mun") och ligger därför **över** $x$-axeln utanför nollställena, till vänster om $-4$ och till höger om $2$:
 
 $$ x < -4 \\quad \\text{och} \\quad x > 2 $$
 
-(Att svara $-4 < x < 2$ är det klassiska felet — det är där parabeln ligger UNDER axeln, det vill säga lösningen till $< 0$.)
+(Att svara $-4 < x < 2$ är det klassiska felet: det är där parabeln ligger UNDER axeln, det vill säga lösningen till $< 0$.)
 
 **Svar:** $x < -4$ och $x > 2$`,
+        },
+        // ── Nya uppgifter 2026-11: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar graferna till $f(x) = x^2 - 2$ och $g(x) = x$. Använd figuren för att lösa ekvationen $x^2 - 2 = x$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 224 254" width="304" height="345" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En parabel f med minimipunkt i 0 komma minus 2 och den räta linjen g genom origo med lutningen 1. Graferna skär varandra i två punkter."><line x1="0" y1="224" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="28" y1="224" x2="28" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="56" y1="224" x2="56" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="84" y1="224" x2="84" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="112" y1="224" x2="112" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="140" y1="224" x2="140" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="224" x2="168" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="196" y1="224" x2="196" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="224" x2="196" y2="224" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="196" x2="196" y2="196" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="196" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="140" x2="196" y2="140" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="112" x2="196" y2="112" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="84" x2="196" y2="84" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="56" x2="196" y2="56" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="28" x2="196" y2="28" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="196" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="140" x2="198" y2="140" stroke="#1f2530" stroke-width="1.6"/><polygon points="206,140 196,135.5 196,144.5" fill="#1f2530"/><line x1="84" y1="224" x2="84" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="84,-10 79.5,0 88.5,0" fill="#1f2530"/><text x="206" y="158" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="93" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="28" y="155" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="56" y="134" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="112" y="155" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="140" y="155" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="168" y="155" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="79" y="172" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="79" y="116" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="79" y="88" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="79" y="60" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="79" y="32" font-size="12" text-anchor="end" fill="#1f2530">4</text><path d="M10.1 0.9 L10.6 3.8 L11.2 6.7 L11.8 9.6 L12.3 12.5 L12.9 15.4 L13.4 18.2 L14 21 L14.6 23.8 L15.1 26.6 L15.7 29.3 L16.2 32 L16.8 34.7 L17.4 37.4 L17.9 40.1 L18.5 42.7 L19 45.3 L19.6 47.9 L20.2 50.4 L20.7 53 L21.3 55.5 L21.8 58 L22.4 60.5 L23 62.9 L23.5 65.4 L24.1 67.8 L24.6 70.2 L25.2 72.5 L25.8 74.9 L26.3 77.2 L26.9 79.5 L27.4 81.7 L28 84 L28.6 86.2 L29.1 88.4 L29.7 90.6 L30.2 92.8 L30.8 94.9 L31.4 97 L31.9 99.1 L32.5 101.2 L33 103.3 L33.6 105.3 L34.2 107.3 L34.7 109.3 L35.3 111.2 L35.8 113.2 L36.4 115.1 L37 117 L37.5 118.8 L38.1 120.7 L38.6 122.5 L39.2 124.3 L39.8 126.1 L40.3 127.9 L40.9 129.6 L41.4 131.3 L42 133 L42.6 134.7 L43.1 136.3 L43.7 137.9 L44.2 139.5 L44.8 141.1 L45.4 142.7 L45.9 144.2 L46.5 145.7 L47 147.2 L47.6 148.7 L48.2 150.1 L48.7 151.5 L49.3 152.9 L49.8 154.3 L50.4 155.7 L51 157 L51.5 158.3 L52.1 159.6 L52.6 160.9 L53.2 162.1 L53.8 163.3 L54.3 164.5 L54.9 165.7 L55.4 166.9 L56 168 L56.6 169.1 L57.1 170.2 L57.7 171.3 L58.2 172.3 L58.8 173.3 L59.4 174.3 L59.9 175.3 L60.5 176.2 L61 177.2 L61.6 178.1 L62.2 179 L62.7 179.8 L63.3 180.7 L63.8 181.5 L64.4 182.3 L65 183.1 L65.5 183.8 L66.1 184.5 L66.6 185.2 L67.2 185.9 L67.8 186.6 L68.3 187.2 L68.9 187.8 L69.4 188.4 L70 189 L70.6 189.5 L71.1 190.1 L71.7 190.6 L72.2 191.1 L72.8 191.5 L73.4 192 L73.9 192.4 L74.5 192.8 L75 193.1 L75.6 193.5 L76.2 193.8 L76.7 194.1 L77.3 194.4 L77.8 194.6 L78.4 194.9 L79 195.1 L79.5 195.3 L80.1 195.5 L80.6 195.6 L81.2 195.7 L81.8 195.8 L82.3 195.9 L82.9 196 L83.4 196 L84 196 L84.6 196 L85.1 196 L85.7 195.9 L86.2 195.8 L86.8 195.7 L87.4 195.6 L87.9 195.5 L88.5 195.3 L89 195.1 L89.6 194.9 L90.2 194.6 L90.7 194.4 L91.3 194.1 L91.8 193.8 L92.4 193.5 L93 193.1 L93.5 192.8 L94.1 192.4 L94.6 192 L95.2 191.5 L95.8 191.1 L96.3 190.6 L96.9 190.1 L97.4 189.5 L98 189 L98.6 188.4 L99.1 187.8 L99.7 187.2 L100.2 186.6 L100.8 185.9 L101.4 185.2 L101.9 184.5 L102.5 183.8 L103 183.1 L103.6 182.3 L104.2 181.5 L104.7 180.7 L105.3 179.8 L105.8 179 L106.4 178.1 L107 177.2 L107.5 176.2 L108.1 175.3 L108.6 174.3 L109.2 173.3 L109.8 172.3 L110.3 171.3 L110.9 170.2 L111.4 169.1 L112 168 L112.6 166.9 L113.1 165.7 L113.7 164.5 L114.2 163.3 L114.8 162.1 L115.4 160.9 L115.9 159.6 L116.5 158.3 L117 157 L117.6 155.7 L118.2 154.3 L118.7 152.9 L119.3 151.5 L119.8 150.1 L120.4 148.7 L121 147.2 L121.5 145.7 L122.1 144.2 L122.6 142.7 L123.2 141.1 L123.8 139.5 L124.3 137.9 L124.9 136.3 L125.4 134.7 L126 133 L126.6 131.3 L127.1 129.6 L127.7 127.9 L128.2 126.1 L128.8 124.3 L129.4 122.5 L129.9 120.7 L130.5 118.8 L131 117 L131.6 115.1 L132.2 113.2 L132.7 111.2 L133.3 109.3 L133.8 107.3 L134.4 105.3 L135 103.3 L135.5 101.2 L136.1 99.1 L136.6 97 L137.2 94.9 L137.8 92.8 L138.3 90.6 L138.9 88.4 L139.4 86.2 L140 84 L140.6 81.7 L141.1 79.5 L141.7 77.2 L142.2 74.9 L142.8 72.5 L143.4 70.2 L143.9 67.8 L144.5 65.4 L145 62.9 L145.6 60.5 L146.2 58 L146.7 55.5 L147.3 53 L147.8 50.4 L148.4 47.9 L149 45.3 L149.5 42.7 L150.1 40.1 L150.6 37.4 L151.2 34.7 L151.8 32 L152.3 29.3 L152.9 26.6 L153.4 23.8 L154 21 L154.6 18.2 L155.1 15.4 L155.7 12.5 L156.2 9.6 L156.8 6.7 L157.4 3.8 L157.9 0.9" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="1.399999999999995" y="39.199999999999996" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">f</tspan></text><path d="M0 224 L0.6 223.4 L1.1 222.9 L1.7 222.3 L2.2 221.8 L2.8 221.2 L3.4 220.6 L3.9 220.1 L4.5 219.5 L5 219 L5.6 218.4 L6.2 217.8 L6.7 217.3 L7.3 216.7 L7.8 216.2 L8.4 215.6 L9 215 L9.5 214.5 L10.1 213.9 L10.6 213.4 L11.2 212.8 L11.8 212.2 L12.3 211.7 L12.9 211.1 L13.4 210.6 L14 210 L14.6 209.4 L15.1 208.9 L15.7 208.3 L16.2 207.8 L16.8 207.2 L17.4 206.6 L17.9 206.1 L18.5 205.5 L19 205 L19.6 204.4 L20.2 203.8 L20.7 203.3 L21.3 202.7 L21.8 202.2 L22.4 201.6 L23 201 L23.5 200.5 L24.1 199.9 L24.6 199.4 L25.2 198.8 L25.8 198.2 L26.3 197.7 L26.9 197.1 L27.4 196.6 L28 196 L28.6 195.4 L29.1 194.9 L29.7 194.3 L30.2 193.8 L30.8 193.2 L31.4 192.6 L31.9 192.1 L32.5 191.5 L33 191 L33.6 190.4 L34.2 189.8 L34.7 189.3 L35.3 188.7 L35.8 188.2 L36.4 187.6 L37 187 L37.5 186.5 L38.1 185.9 L38.6 185.4 L39.2 184.8 L39.8 184.2 L40.3 183.7 L40.9 183.1 L41.4 182.6 L42 182 L42.6 181.4 L43.1 180.9 L43.7 180.3 L44.2 179.8 L44.8 179.2 L45.4 178.6 L45.9 178.1 L46.5 177.5 L47 177 L47.6 176.4 L48.2 175.8 L48.7 175.3 L49.3 174.7 L49.8 174.2 L50.4 173.6 L51 173 L51.5 172.5 L52.1 171.9 L52.6 171.4 L53.2 170.8 L53.8 170.2 L54.3 169.7 L54.9 169.1 L55.4 168.6 L56 168 L56.6 167.4 L57.1 166.9 L57.7 166.3 L58.2 165.8 L58.8 165.2 L59.4 164.6 L59.9 164.1 L60.5 163.5 L61 163 L61.6 162.4 L62.2 161.8 L62.7 161.3 L63.3 160.7 L63.8 160.2 L64.4 159.6 L65 159 L65.5 158.5 L66.1 157.9 L66.6 157.4 L67.2 156.8 L67.8 156.2 L68.3 155.7 L68.9 155.1 L69.4 154.6 L70 154 L70.6 153.4 L71.1 152.9 L71.7 152.3 L72.2 151.8 L72.8 151.2 L73.4 150.6 L73.9 150.1 L74.5 149.5 L75 149 L75.6 148.4 L76.2 147.8 L76.7 147.3 L77.3 146.7 L77.8 146.2 L78.4 145.6 L79 145 L79.5 144.5 L80.1 143.9 L80.6 143.4 L81.2 142.8 L81.8 142.2 L82.3 141.7 L82.9 141.1 L83.4 140.6 L84 140 L84.6 139.4 L85.1 138.9 L85.7 138.3 L86.2 137.8 L86.8 137.2 L87.4 136.6 L87.9 136.1 L88.5 135.5 L89 135 L89.6 134.4 L90.2 133.8 L90.7 133.3 L91.3 132.7 L91.8 132.2 L92.4 131.6 L93 131 L93.5 130.5 L94.1 129.9 L94.6 129.4 L95.2 128.8 L95.8 128.2 L96.3 127.7 L96.9 127.1 L97.4 126.6 L98 126 L98.6 125.4 L99.1 124.9 L99.7 124.3 L100.2 123.8 L100.8 123.2 L101.4 122.6 L101.9 122.1 L102.5 121.5 L103 121 L103.6 120.4 L104.2 119.8 L104.7 119.3 L105.3 118.7 L105.8 118.2 L106.4 117.6 L107 117 L107.5 116.5 L108.1 115.9 L108.6 115.4 L109.2 114.8 L109.8 114.2 L110.3 113.7 L110.9 113.1 L111.4 112.6 L112 112 L112.6 111.4 L113.1 110.9 L113.7 110.3 L114.2 109.8 L114.8 109.2 L115.4 108.6 L115.9 108.1 L116.5 107.5 L117 107 L117.6 106.4 L118.2 105.8 L118.7 105.3 L119.3 104.7 L119.8 104.2 L120.4 103.6 L121 103 L121.5 102.5 L122.1 101.9 L122.6 101.4 L123.2 100.8 L123.8 100.2 L124.3 99.7 L124.9 99.1 L125.4 98.6 L126 98 L126.6 97.4 L127.1 96.9 L127.7 96.3 L128.2 95.8 L128.8 95.2 L129.4 94.6 L129.9 94.1 L130.5 93.5 L131 93 L131.6 92.4 L132.2 91.8 L132.7 91.3 L133.3 90.7 L133.8 90.2 L134.4 89.6 L135 89 L135.5 88.5 L136.1 87.9 L136.6 87.4 L137.2 86.8 L137.8 86.2 L138.3 85.7 L138.9 85.1 L139.4 84.6 L140 84 L140.6 83.4 L141.1 82.9 L141.7 82.3 L142.2 81.8 L142.8 81.2 L143.4 80.6 L143.9 80.1 L144.5 79.5 L145 79 L145.6 78.4 L146.2 77.8 L146.7 77.3 L147.3 76.7 L147.8 76.2 L148.4 75.6 L149 75 L149.5 74.5 L150.1 73.9 L150.6 73.4 L151.2 72.8 L151.8 72.2 L152.3 71.7 L152.9 71.1 L153.4 70.6 L154 70 L154.6 69.4 L155.1 68.9 L155.7 68.3 L156.2 67.8 L156.8 67.2 L157.4 66.6 L157.9 66.1 L158.5 65.5 L159 65 L159.6 64.4 L160.2 63.8 L160.7 63.3 L161.3 62.7 L161.8 62.2 L162.4 61.6 L163 61 L163.5 60.5 L164.1 59.9 L164.6 59.4 L165.2 58.8 L165.8 58.2 L166.3 57.7 L166.9 57.1 L167.4 56.6 L168 56 L168.6 55.4 L169.1 54.9 L169.7 54.3 L170.2 53.8 L170.8 53.2 L171.4 52.6 L171.9 52.1 L172.5 51.5 L173 51 L173.6 50.4 L174.2 49.8 L174.7 49.3 L175.3 48.7 L175.8 48.2 L176.4 47.6 L177 47 L177.5 46.5 L178.1 45.9 L178.6 45.4 L179.2 44.8 L179.8 44.2 L180.3 43.7 L180.9 43.1 L181.4 42.6 L182 42 L182.6 41.4 L183.1 40.9 L183.7 40.3 L184.2 39.8 L184.8 39.2 L185.4 38.6 L185.9 38.1 L186.5 37.5 L187 37 L187.6 36.4 L188.2 35.8 L188.7 35.3 L189.3 34.7 L189.8 34.2 L190.4 33.6 L191 33 L191.5 32.5 L192.1 31.9 L192.6 31.4 L193.2 30.8 L193.8 30.2 L194.3 29.7 L194.9 29.1 L195.4 28.6 L196 28" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="182" y="64.39999999999999" font-size="14" text-anchor="start" fill="#4a7d3a"><tspan font-style="italic">g</tspan></text></svg>
+
+`,
+            answer: { value: 2, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-1, 2], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Ekvationen har formen VL = HL med $\\mathrm{VL} = x^2 - 2$ och $\\mathrm{HL} = x$. Graferna i figuren är just $y = \\mathrm{VL}$ och $y = \\mathrm{HL}$.
+
+Lösningarna är $x$-koordinaterna i de punkter där graferna skär varandra. Vi räknar rutor i figuren: graferna skär varandra i punkterna $(-1, -1)$ och $(2, 2)$.
+
+Kontroll med $x = 2$: $\\mathrm{VL} = 2^2 - 2 = 2$ och $\\mathrm{HL} = 2$. Det stämmer.
+
+Kontroll med $x = -1$: $\\mathrm{VL} = (-1)^2 - 2 = -1$ och $\\mathrm{HL} = -1$. Det stämmer också.
+
+**Svar:** $x_1 = -1$ och $x_2 = 2$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar grafen till $y = -x^2 + x + 6$. Lös ekvationen $-x^2 + x + 6 = 0$ med hjälp av figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 210 290" width="285" height="394" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En nedåtvänd parabel med maximipunkt strax till höger om y-axeln. Den skär x-axeln i två punkter, en på var sida om y-axeln."><line x1="0" y1="260" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="260" x2="26" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="260" x2="52" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="260" x2="78" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="260" x2="104" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="260" x2="130" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="260" x2="156" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="260" x2="182" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="260" x2="182" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="182" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="182" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="182" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="182" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="182" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="182" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="182" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="182" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="182" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="182" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="184" y2="182" stroke="#1f2530" stroke-width="1.6"/><polygon points="192,182 182,177.5 182,186.5" fill="#1f2530"/><line x1="78" y1="260" x2="78" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="78,-10 73.5,0 82.5,0" fill="#1f2530"/><text x="192" y="200" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="87" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="52" y="197" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="104" y="197" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="130" y="197" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="73" y="238" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="73" y="212" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="73" y="160" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="73" y="134" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="73" y="108" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="73" y="82" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="73" y="56" font-size="12" text-anchor="end" fill="#1f2530">5</text><path d="M11.4 263 L12 259.8 L12.5 256.6 L13 253.5 L13.5 250.4 L14 247.3 L14.6 244.2 L15.1 241.2 L15.6 238.2 L16.1 235.2 L16.6 232.2 L17.2 229.2 L17.7 226.3 L18.2 223.3 L18.7 220.4 L19.2 217.6 L19.8 214.7 L20.3 211.9 L20.8 209 L21.3 206.2 L21.8 203.5 L22.4 200.7 L22.9 198 L23.4 195.3 L23.9 192.6 L24.4 189.9 L25 187.2 L25.5 184.6 L26 182 L26.5 179.4 L27 176.8 L27.6 174.3 L28.1 171.8 L28.6 169.3 L29.1 166.8 L29.6 164.3 L30.2 161.9 L30.7 159.4 L31.2 157 L31.7 154.7 L32.2 152.3 L32.8 150 L33.3 147.6 L33.8 145.3 L34.3 143.1 L34.8 140.8 L35.4 138.6 L35.9 136.4 L36.4 134.2 L36.9 132 L37.4 129.8 L38 127.7 L38.5 125.6 L39 123.5 L39.5 121.4 L40 119.4 L40.6 117.4 L41.1 115.3 L41.6 113.4 L42.1 111.4 L42.6 109.4 L43.2 107.5 L43.7 105.6 L44.2 103.7 L44.7 101.9 L45.2 100 L45.8 98.2 L46.3 96.4 L46.8 94.6 L47.3 92.9 L47.8 91.1 L48.4 89.4 L48.9 87.7 L49.4 86.1 L49.9 84.4 L50.4 82.8 L51 81.2 L51.5 79.6 L52 78 L52.5 76.5 L53 74.9 L53.6 73.4 L54.1 71.9 L54.6 70.5 L55.1 69 L55.6 67.6 L56.2 66.2 L56.7 64.8 L57.2 63.4 L57.7 62.1 L58.2 60.8 L58.8 59.5 L59.3 58.2 L59.8 56.9 L60.3 55.7 L60.8 54.5 L61.4 53.3 L61.9 52.1 L62.4 51 L62.9 49.8 L63.4 48.7 L64 47.6 L64.5 46.6 L65 45.5 L65.5 44.5 L66 43.5 L66.6 42.5 L67.1 41.5 L67.6 40.6 L68.1 39.6 L68.6 38.7 L69.2 37.8 L69.7 37 L70.2 36.1 L70.7 35.3 L71.2 34.5 L71.8 33.7 L72.3 33 L72.8 32.2 L73.3 31.5 L73.8 30.8 L74.4 30.1 L74.9 29.5 L75.4 28.9 L75.9 28.2 L76.4 27.7 L77 27.1 L77.5 26.5 L78 26 L78.5 25.5 L79 25 L79.6 24.5 L80.1 24.1 L80.6 23.7 L81.1 23.3 L81.6 22.9 L82.2 22.5 L82.7 22.2 L83.2 21.8 L83.7 21.5 L84.2 21.3 L84.8 21 L85.3 20.8 L85.8 20.5 L86.3 20.3 L86.8 20.2 L87.4 20 L87.9 19.9 L88.4 19.8 L88.9 19.7 L89.4 19.6 L90 19.5 L90.5 19.5 L91 19.5 L91.5 19.5 L92 19.5 L92.6 19.6 L93.1 19.7 L93.6 19.8 L94.1 19.9 L94.6 20 L95.2 20.2 L95.7 20.3 L96.2 20.5 L96.7 20.8 L97.2 21 L97.8 21.3 L98.3 21.5 L98.8 21.8 L99.3 22.2 L99.8 22.5 L100.4 22.9 L100.9 23.3 L101.4 23.7 L101.9 24.1 L102.4 24.5 L103 25 L103.5 25.5 L104 26 L104.5 26.5 L105 27.1 L105.6 27.7 L106.1 28.2 L106.6 28.9 L107.1 29.5 L107.6 30.1 L108.2 30.8 L108.7 31.5 L109.2 32.2 L109.7 33 L110.2 33.7 L110.8 34.5 L111.3 35.3 L111.8 36.1 L112.3 37 L112.8 37.8 L113.4 38.7 L113.9 39.6 L114.4 40.6 L114.9 41.5 L115.4 42.5 L116 43.5 L116.5 44.5 L117 45.5 L117.5 46.6 L118 47.6 L118.6 48.7 L119.1 49.8 L119.6 51 L120.1 52.1 L120.6 53.3 L121.2 54.5 L121.7 55.7 L122.2 56.9 L122.7 58.2 L123.2 59.5 L123.8 60.8 L124.3 62.1 L124.8 63.4 L125.3 64.8 L125.8 66.2 L126.4 67.6 L126.9 69 L127.4 70.5 L127.9 71.9 L128.4 73.4 L129 74.9 L129.5 76.5 L130 78 L130.5 79.6 L131 81.2 L131.6 82.8 L132.1 84.4 L132.6 86.1 L133.1 87.7 L133.6 89.4 L134.2 91.1 L134.7 92.9 L135.2 94.6 L135.7 96.4 L136.2 98.2 L136.8 100 L137.3 101.9 L137.8 103.7 L138.3 105.6 L138.8 107.5 L139.4 109.4 L139.9 111.4 L140.4 113.4 L140.9 115.3 L141.4 117.4 L142 119.4 L142.5 121.4 L143 123.5 L143.5 125.6 L144 127.7 L144.6 129.8 L145.1 132 L145.6 134.2 L146.1 136.4 L146.6 138.6 L147.2 140.8 L147.7 143.1 L148.2 145.3 L148.7 147.6 L149.2 150 L149.8 152.3 L150.3 154.7 L150.8 157 L151.3 159.4 L151.8 161.9 L152.4 164.3 L152.9 166.8 L153.4 169.3 L153.9 171.8 L154.4 174.3 L155 176.8 L155.5 179.4 L156 182 L156.5 184.6 L157 187.2 L157.6 189.9 L158.1 192.6 L158.6 195.3 L159.1 198 L159.6 200.7 L160.2 203.5 L160.7 206.2 L161.2 209 L161.7 211.9 L162.2 214.7 L162.8 217.6 L163.3 220.4 L163.8 223.3 L164.3 226.3 L164.8 229.2 L165.4 232.2 L165.9 235.2 L166.4 238.2 L166.9 241.2 L167.4 244.2 L168 247.3 L168.5 250.4 L169 253.5 L169.5 256.6 L170 259.8 L170.6 263" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>
+
+`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-2, 3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Ekvationen är lika med 0. Då är lösningarna grafens **nollställen**, alltså $x$-koordinaterna i de punkter där grafen skär $x$-axeln.
+
+Vi räknar rutor i figuren: grafen skär $x$-axeln i $(-2, 0)$ och $(3, 0)$.
+
+Kontroll med $x = 3$: $-(3^2) + 3 + 6 = -9 + 3 + 6 = 0$. Det stämmer.
+
+Kontroll med $x = -2$: $-(-2)^2 + (-2) + 6 = -4 - 2 + 6 = 0$. Det stämmer också.
+
+**Svar:** $x_1 = -2$ och $x_2 = 3$`,
+        },
+        {
+            level: 1,
+            question: `Ebba ska lösa ekvationen $2x^2 - 3 = x + 7$ med grafritande hjälpmedel. Vilket av alternativen är ett korrekt sätt?`,
+            choices: [
+                `Rita $y = 2x^2$ och $y = x$ och läs av skärningarna`,
+                `Rita $y = 2x^2 - 3$ och $y = x + 7$ och läs av skärningarna`,
+                `Rita $y = 2x^2 - x + 4$ och läs av nollställena`,
+                `Rita $y = 2x^2 - 3$ och $y = x + 7$ och läs av var graferna skär *y*-axeln`,
+            ],
+            correct: 1,
+            solution: `Metoden för en ekvation VL = HL är att rita $y = \\mathrm{VL}$ och $y = \\mathrm{HL}$ och läsa av skärningarnas $x$-koordinater. Här är $\\mathrm{VL} = 2x^2 - 3$ och $\\mathrm{HL} = x + 7$.
+
+Varför de andra alternativen är fel:
+
+- $y = 2x^2$ och $y = x$: konstanterna $-3$ och $7$ har strukits, och då är det en annan ekvation.
+- Nollställena fungerar bara om ekvationen först skrivs om så att ena ledet är 0. Vi subtraherar $x$ och $7$ från båda led och får $2x^2 - x - 10 = 0$. Rätt funktion är alltså $y = 2x^2 - x - 10$, inte $y = 2x^2 - x + 4$.
+- Där graferna skär *y*-axeln är $x = 0$. Det säger ingenting om när de två leden är lika.
+
+**Svar:** Rita $y = 2x^2 - 3$ och $y = x + 7$ och läs av skärningarnas $x$-koordinater.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar graferna till $f(x) = x^2 - 4x + 5$ och $g(x) = 1$. Lös ekvationen $x^2 - 4x + 5 = 1$ grafiskt.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 208 240" width="282" height="326" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En uppåtvänd parabel f med minimipunkt i 2 komma 1 och den vågräta linjen g, y lika med 1, som går genom parabelns minimipunkt."><line x1="0" y1="210" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="210" x2="30" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="210" x2="60" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="210" x2="90" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="210" x2="120" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="210" x2="150" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="210" x2="180" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="180" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="180" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="180" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="180" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="180" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="180" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="180" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="180" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="182" y2="180" stroke="#1f2530" stroke-width="1.6"/><polygon points="190,180 180,175.5 180,184.5" fill="#1f2530"/><line x1="30" y1="210" x2="30" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="30,-10 25.5,0 34.5,0" fill="#1f2530"/><text x="190" y="198" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="39" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="60" y="195" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="90" y="195" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="120" y="195" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="150" y="195" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="25" y="145" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="25" y="124" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="25" y="94" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="25" y="64" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="25" y="34" font-size="12" text-anchor="end" fill="#1f2530">5</text><path d="M23.4 2.1 L24 4.8 L24.6 7.4 L25.2 10 L25.8 12.6 L26.4 15.2 L27 17.7 L27.6 20.2 L28.2 22.7 L28.8 25.2 L29.4 27.6 L30 30 L30.6 32.4 L31.2 34.8 L31.8 37.1 L32.4 39.4 L33 41.7 L33.6 44 L34.2 46.2 L34.8 48.4 L35.4 50.6 L36 52.8 L36.6 54.9 L37.2 57.1 L37.8 59.2 L38.4 61.2 L39 63.3 L39.6 65.3 L40.2 67.3 L40.8 69.3 L41.4 71.3 L42 73.2 L42.6 75.1 L43.2 77 L43.8 78.9 L44.4 80.7 L45 82.5 L45.6 84.3 L46.2 86.1 L46.8 87.8 L47.4 89.5 L48 91.2 L48.6 92.9 L49.2 94.5 L49.8 96.1 L50.4 97.7 L51 99.3 L51.6 100.8 L52.2 102.4 L52.8 103.9 L53.4 105.3 L54 106.8 L54.6 108.2 L55.2 109.6 L55.8 111 L56.4 112.4 L57 113.7 L57.6 115 L58.2 116.3 L58.8 117.6 L59.4 118.8 L60 120 L60.6 121.2 L61.2 122.4 L61.8 123.5 L62.4 124.6 L63 125.7 L63.6 126.8 L64.2 127.8 L64.8 128.8 L65.4 129.8 L66 130.8 L66.6 131.7 L67.2 132.7 L67.8 133.6 L68.4 134.4 L69 135.3 L69.6 136.1 L70.2 136.9 L70.8 137.7 L71.4 138.5 L72 139.2 L72.6 139.9 L73.2 140.6 L73.8 141.3 L74.4 141.9 L75 142.5 L75.6 143.1 L76.2 143.7 L76.8 144.2 L77.4 144.7 L78 145.2 L78.6 145.7 L79.2 146.1 L79.8 146.5 L80.4 146.9 L81 147.3 L81.6 147.6 L82.2 148 L82.8 148.3 L83.4 148.5 L84 148.8 L84.6 149 L85.2 149.2 L85.8 149.4 L86.4 149.6 L87 149.7 L87.6 149.8 L88.2 149.9 L88.8 150 L89.4 150 L90 150 L90.6 150 L91.2 150 L91.8 149.9 L92.4 149.8 L93 149.7 L93.6 149.6 L94.2 149.4 L94.8 149.2 L95.4 149 L96 148.8 L96.6 148.5 L97.2 148.3 L97.8 148 L98.4 147.6 L99 147.3 L99.6 146.9 L100.2 146.5 L100.8 146.1 L101.4 145.7 L102 145.2 L102.6 144.7 L103.2 144.2 L103.8 143.7 L104.4 143.1 L105 142.5 L105.6 141.9 L106.2 141.3 L106.8 140.6 L107.4 139.9 L108 139.2 L108.6 138.5 L109.2 137.7 L109.8 136.9 L110.4 136.1 L111 135.3 L111.6 134.4 L112.2 133.6 L112.8 132.7 L113.4 131.7 L114 130.8 L114.6 129.8 L115.2 128.8 L115.8 127.8 L116.4 126.8 L117 125.7 L117.6 124.6 L118.2 123.5 L118.8 122.4 L119.4 121.2 L120 120 L120.6 118.8 L121.2 117.6 L121.8 116.3 L122.4 115 L123 113.7 L123.6 112.4 L124.2 111 L124.8 109.6 L125.4 108.2 L126 106.8 L126.6 105.3 L127.2 103.9 L127.8 102.4 L128.4 100.8 L129 99.3 L129.6 97.7 L130.2 96.1 L130.8 94.5 L131.4 92.9 L132 91.2 L132.6 89.5 L133.2 87.8 L133.8 86.1 L134.4 84.3 L135 82.5 L135.6 80.7 L136.2 78.9 L136.8 77 L137.4 75.1 L138 73.2 L138.6 71.3 L139.2 69.3 L139.8 67.3 L140.4 65.3 L141 63.3 L141.6 61.2 L142.2 59.2 L142.8 57.1 L143.4 54.9 L144 52.8 L144.6 50.6 L145.2 48.4 L145.8 46.2 L146.4 44 L147 41.7 L147.6 39.4 L148.2 37.1 L148.8 34.8 L149.4 32.4 L150 30 L150.6 27.6 L151.2 25.2 L151.8 22.7 L152.4 20.2 L153 17.7 L153.6 15.2 L154.2 12.6 L154.8 10 L155.4 7.4 L156 4.8 L156.6 2.1" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="163.5" y="23.999999999999993" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">f</tspan></text><path d="M0 150 L0.6 150 L1.2 150 L1.8 150 L2.4 150 L3 150 L3.6 150 L4.2 150 L4.8 150 L5.4 150 L6 150 L6.6 150 L7.2 150 L7.8 150 L8.4 150 L9 150 L9.6 150 L10.2 150 L10.8 150 L11.4 150 L12 150 L12.6 150 L13.2 150 L13.8 150 L14.4 150 L15 150 L15.6 150 L16.2 150 L16.8 150 L17.4 150 L18 150 L18.6 150 L19.2 150 L19.8 150 L20.4 150 L21 150 L21.6 150 L22.2 150 L22.8 150 L23.4 150 L24 150 L24.6 150 L25.2 150 L25.8 150 L26.4 150 L27 150 L27.6 150 L28.2 150 L28.8 150 L29.4 150 L30 150 L30.6 150 L31.2 150 L31.8 150 L32.4 150 L33 150 L33.6 150 L34.2 150 L34.8 150 L35.4 150 L36 150 L36.6 150 L37.2 150 L37.8 150 L38.4 150 L39 150 L39.6 150 L40.2 150 L40.8 150 L41.4 150 L42 150 L42.6 150 L43.2 150 L43.8 150 L44.4 150 L45 150 L45.6 150 L46.2 150 L46.8 150 L47.4 150 L48 150 L48.6 150 L49.2 150 L49.8 150 L50.4 150 L51 150 L51.6 150 L52.2 150 L52.8 150 L53.4 150 L54 150 L54.6 150 L55.2 150 L55.8 150 L56.4 150 L57 150 L57.6 150 L58.2 150 L58.8 150 L59.4 150 L60 150 L60.6 150 L61.2 150 L61.8 150 L62.4 150 L63 150 L63.6 150 L64.2 150 L64.8 150 L65.4 150 L66 150 L66.6 150 L67.2 150 L67.8 150 L68.4 150 L69 150 L69.6 150 L70.2 150 L70.8 150 L71.4 150 L72 150 L72.6 150 L73.2 150 L73.8 150 L74.4 150 L75 150 L75.6 150 L76.2 150 L76.8 150 L77.4 150 L78 150 L78.6 150 L79.2 150 L79.8 150 L80.4 150 L81 150 L81.6 150 L82.2 150 L82.8 150 L83.4 150 L84 150 L84.6 150 L85.2 150 L85.8 150 L86.4 150 L87 150 L87.6 150 L88.2 150 L88.8 150 L89.4 150 L90 150 L90.6 150 L91.2 150 L91.8 150 L92.4 150 L93 150 L93.6 150 L94.2 150 L94.8 150 L95.4 150 L96 150 L96.6 150 L97.2 150 L97.8 150 L98.4 150 L99 150 L99.6 150 L100.2 150 L100.8 150 L101.4 150 L102 150 L102.6 150 L103.2 150 L103.8 150 L104.4 150 L105 150 L105.6 150 L106.2 150 L106.8 150 L107.4 150 L108 150 L108.6 150 L109.2 150 L109.8 150 L110.4 150 L111 150 L111.6 150 L112.2 150 L112.8 150 L113.4 150 L114 150 L114.6 150 L115.2 150 L115.8 150 L116.4 150 L117 150 L117.6 150 L118.2 150 L118.8 150 L119.4 150 L120 150 L120.6 150 L121.2 150 L121.8 150 L122.4 150 L123 150 L123.6 150 L124.2 150 L124.8 150 L125.4 150 L126 150 L126.6 150 L127.2 150 L127.8 150 L128.4 150 L129 150 L129.6 150 L130.2 150 L130.8 150 L131.4 150 L132 150 L132.6 150 L133.2 150 L133.8 150 L134.4 150 L135 150 L135.6 150 L136.2 150 L136.8 150 L137.4 150 L138 150 L138.6 150 L139.2 150 L139.8 150 L140.4 150 L141 150 L141.6 150 L142.2 150 L142.8 150 L143.4 150 L144 150 L144.6 150 L145.2 150 L145.8 150 L146.4 150 L147 150 L147.6 150 L148.2 150 L148.8 150 L149.4 150 L150 150 L150.6 150 L151.2 150 L151.8 150 L152.4 150 L153 150 L153.6 150 L154.2 150 L154.8 150 L155.4 150 L156 150 L156.6 150 L157.2 150 L157.8 150 L158.4 150 L159 150 L159.6 150 L160.2 150 L160.8 150 L161.4 150 L162 150 L162.6 150 L163.2 150 L163.8 150 L164.4 150 L165 150 L165.6 150 L166.2 150 L166.8 150 L167.4 150 L168 150 L168.6 150 L169.2 150 L169.8 150 L170.4 150 L171 150 L171.6 150 L172.2 150 L172.8 150 L173.4 150 L174 150 L174.6 150 L175.2 150 L175.8 150 L176.4 150 L177 150 L177.6 150 L178.2 150 L178.8 150 L179.4 150 L180 150" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="168" y="142.5" font-size="14" text-anchor="start" fill="#4a7d3a"><tspan font-style="italic">g</tspan></text></svg>
+
+`,
+            answer: { value: 2, unit: '', tol: 0 },
+            solution: `Vi letar efter de punkter där graferna till $f$ och $g$ möts. I figuren har graferna bara **en** gemensam punkt, $(2, 1)$: parabelns minimipunkt ligger precis på linjen $y = 1$, så graferna nuddar varandra utan att skära.
+
+Ekvationen har därför bara en lösning, $x = 2$. En andragradsekvation kan alltså ha två lösningar, en lösning eller ingen lösning, beroende på hur graferna ligger.
+
+Kontroll: $2^2 - 4 \\cdot 2 + 5 = 4 - 8 + 5 = 1$. Det stämmer.
+
+**Svar:** $x = 2$`,
+        },
+        // ── Nya uppgifter 2026-11: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Figuren visar graferna till $f(x) = x^2 - 2x - 3$ och $g(x) = x + 1$. Lös olikheten $x^2 - 2x - 3 < x + 1$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 226 316" width="307" height="429" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En uppåtvänd parabel f med minimipunkt i 1 komma minus 4 och en stigande rät linje g. Graferna skär varandra i två punkter."><line x1="0" y1="286" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="286" x2="22" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="286" x2="44" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="286" x2="66" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="286" x2="88" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="286" x2="110" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="286" x2="132" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="286" x2="154" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="286" x2="176" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="286" x2="198" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="286" x2="198" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="264" x2="198" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="242" x2="198" y2="242" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="220" x2="198" y2="220" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="198" x2="198" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="198" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="154" x2="198" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="198" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="198" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="198" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="198" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="198" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="198" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="200" y2="176" stroke="#1f2530" stroke-width="1.6"/><polygon points="208,176 198,171.5 198,180.5" fill="#1f2530"/><line x1="66" y1="286" x2="66" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="66,-10 61.5,0 70.5,0" fill="#1f2530"/><text x="208" y="194" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="75" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="22" y="191" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="88" y="191" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="110" y="191" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="154" y="191" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="176" y="191" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="61" y="268" font-size="12" text-anchor="end" fill="#1f2530">−4</text><text x="71" y="224" font-size="12" text-anchor="start" fill="#1f2530">−2</text><text x="61" y="136" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="61" y="92" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="61" y="48" font-size="12" text-anchor="end" fill="#1f2530">6</text><path d="M11.9 0.6 L12.3 3.7 L12.8 6.7 L13.2 9.7 L13.6 12.7 L14.1 15.6 L14.5 18.6 L15 21.5 L15.4 24.4 L15.8 27.3 L16.3 30.2 L16.7 33.1 L17.2 35.9 L17.6 38.7 L18 41.5 L18.5 44.3 L18.9 47.1 L19.4 49.8 L19.8 52.6 L20.2 55.3 L20.7 58 L21.1 60.7 L21.6 63.4 L22 66 L22.4 68.6 L22.9 71.2 L23.3 73.8 L23.8 76.4 L24.2 79 L24.6 81.5 L25.1 84 L25.5 86.6 L26 89 L26.4 91.5 L26.8 94 L27.3 96.4 L27.7 98.8 L28.2 101.2 L28.6 103.6 L29 106 L29.5 108.3 L29.9 110.7 L30.4 113 L30.8 115.3 L31.2 117.6 L31.7 119.8 L32.1 122.1 L32.6 124.3 L33 126.5 L33.4 128.7 L33.9 130.9 L34.3 133 L34.8 135.2 L35.2 137.3 L35.6 139.4 L36.1 141.5 L36.5 143.5 L37 145.6 L37.4 147.6 L37.8 149.6 L38.3 151.6 L38.7 153.6 L39.2 155.6 L39.6 157.5 L40 159.4 L40.5 161.4 L40.9 163.2 L41.4 165.1 L41.8 167 L42.2 168.8 L42.7 170.6 L43.1 172.4 L43.6 174.2 L44 176 L44.4 177.8 L44.9 179.5 L45.3 181.2 L45.8 182.9 L46.2 184.6 L46.6 186.2 L47.1 187.9 L47.5 189.5 L48 191.1 L48.4 192.7 L48.8 194.3 L49.3 195.9 L49.7 197.4 L50.2 198.9 L50.6 200.4 L51 201.9 L51.5 203.4 L51.9 204.8 L52.4 206.3 L52.8 207.7 L53.2 209.1 L53.7 210.5 L54.1 211.8 L54.6 213.2 L55 214.5 L55.4 215.8 L55.9 217.1 L56.3 218.4 L56.8 219.6 L57.2 220.9 L57.6 222.1 L58.1 223.3 L58.5 224.5 L59 225.7 L59.4 226.8 L59.8 228 L60.3 229.1 L60.7 230.2 L61.2 231.3 L61.6 232.3 L62 233.4 L62.5 234.4 L62.9 235.4 L63.4 236.4 L63.8 237.4 L64.2 238.3 L64.7 239.3 L65.1 240.2 L65.6 241.1 L66 242 L66.4 242.9 L66.9 243.7 L67.3 244.6 L67.8 245.4 L68.2 246.2 L68.6 247 L69.1 247.7 L69.5 248.5 L70 249.2 L70.4 249.9 L70.8 250.6 L71.3 251.3 L71.7 252 L72.2 252.6 L72.6 253.2 L73 253.8 L73.5 254.4 L73.9 255 L74.4 255.5 L74.8 256.1 L75.2 256.6 L75.7 257.1 L76.1 257.6 L76.6 258.1 L77 258.5 L77.4 258.9 L77.9 259.3 L78.3 259.7 L78.8 260.1 L79.2 260.5 L79.6 260.8 L80.1 261.1 L80.5 261.5 L81 261.7 L81.4 262 L81.8 262.3 L82.3 262.5 L82.7 262.7 L83.2 262.9 L83.6 263.1 L84 263.3 L84.5 263.4 L84.9 263.6 L85.4 263.7 L85.8 263.8 L86.2 263.9 L86.7 263.9 L87.1 264 L87.6 264 L88 264 L88.4 264 L88.9 264 L89.3 263.9 L89.8 263.9 L90.2 263.8 L90.6 263.7 L91.1 263.6 L91.5 263.4 L92 263.3 L92.4 263.1 L92.8 262.9 L93.3 262.7 L93.7 262.5 L94.2 262.3 L94.6 262 L95 261.7 L95.5 261.5 L95.9 261.1 L96.4 260.8 L96.8 260.5 L97.2 260.1 L97.7 259.7 L98.1 259.3 L98.6 258.9 L99 258.5 L99.4 258.1 L99.9 257.6 L100.3 257.1 L100.8 256.6 L101.2 256.1 L101.6 255.5 L102.1 255 L102.5 254.4 L103 253.8 L103.4 253.2 L103.8 252.6 L104.3 252 L104.7 251.3 L105.2 250.6 L105.6 249.9 L106 249.2 L106.5 248.5 L106.9 247.7 L107.4 247 L107.8 246.2 L108.2 245.4 L108.7 244.6 L109.1 243.7 L109.6 242.9 L110 242 L110.4 241.1 L110.9 240.2 L111.3 239.3 L111.8 238.3 L112.2 237.4 L112.6 236.4 L113.1 235.4 L113.5 234.4 L114 233.4 L114.4 232.3 L114.8 231.3 L115.3 230.2 L115.7 229.1 L116.2 228 L116.6 226.8 L117 225.7 L117.5 224.5 L117.9 223.3 L118.4 222.1 L118.8 220.9 L119.2 219.6 L119.7 218.4 L120.1 217.1 L120.6 215.8 L121 214.5 L121.4 213.2 L121.9 211.8 L122.3 210.5 L122.8 209.1 L123.2 207.7 L123.6 206.3 L124.1 204.8 L124.5 203.4 L125 201.9 L125.4 200.4 L125.8 198.9 L126.3 197.4 L126.7 195.9 L127.2 194.3 L127.6 192.7 L128 191.1 L128.5 189.5 L128.9 187.9 L129.4 186.2 L129.8 184.6 L130.2 182.9 L130.7 181.2 L131.1 179.5 L131.6 177.8 L132 176 L132.4 174.2 L132.9 172.4 L133.3 170.6 L133.8 168.8 L134.2 167 L134.6 165.1 L135.1 163.2 L135.5 161.4 L136 159.4 L136.4 157.5 L136.8 155.6 L137.3 153.6 L137.7 151.6 L138.2 149.6 L138.6 147.6 L139 145.6 L139.5 143.5 L139.9 141.5 L140.4 139.4 L140.8 137.3 L141.2 135.2 L141.7 133 L142.1 130.9 L142.6 128.7 L143 126.5 L143.4 124.3 L143.9 122.1 L144.3 119.8 L144.8 117.6 L145.2 115.3 L145.6 113 L146.1 110.7 L146.5 108.3 L147 106 L147.4 103.6 L147.8 101.2 L148.3 98.8 L148.7 96.4 L149.2 94 L149.6 91.5 L150 89 L150.5 86.6 L150.9 84 L151.4 81.5 L151.8 79 L152.2 76.4 L152.7 73.8 L153.1 71.2 L153.6 68.6 L154 66 L154.4 63.4 L154.9 60.7 L155.3 58 L155.8 55.3 L156.2 52.6 L156.6 49.8 L157.1 47.1 L157.5 44.3 L158 41.5 L158.4 38.7 L158.8 35.9 L159.3 33.1 L159.7 30.2 L160.2 27.3 L160.6 24.4 L161 21.5 L161.5 18.6 L161.9 15.6 L162.4 12.7 L162.8 9.7 L163.2 6.7 L163.7 3.7 L164.1 0.6" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="12.099999999999996" y="61.599999999999994" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">f</tspan></text><path d="M0 220 L0.4 219.6 L0.9 219.1 L1.3 218.7 L1.8 218.2 L2.2 217.8 L2.6 217.4 L3.1 216.9 L3.5 216.5 L4 216 L4.4 215.6 L4.8 215.2 L5.3 214.7 L5.7 214.3 L6.2 213.8 L6.6 213.4 L7 213 L7.5 212.5 L7.9 212.1 L8.4 211.6 L8.8 211.2 L9.2 210.8 L9.7 210.3 L10.1 209.9 L10.6 209.4 L11 209 L11.4 208.6 L11.9 208.1 L12.3 207.7 L12.8 207.2 L13.2 206.8 L13.6 206.4 L14.1 205.9 L14.5 205.5 L15 205 L15.4 204.6 L15.8 204.2 L16.3 203.7 L16.7 203.3 L17.2 202.8 L17.6 202.4 L18 202 L18.5 201.5 L18.9 201.1 L19.4 200.6 L19.8 200.2 L20.2 199.8 L20.7 199.3 L21.1 198.9 L21.6 198.4 L22 198 L22.4 197.6 L22.9 197.1 L23.3 196.7 L23.8 196.2 L24.2 195.8 L24.6 195.4 L25.1 194.9 L25.5 194.5 L26 194 L26.4 193.6 L26.8 193.2 L27.3 192.7 L27.7 192.3 L28.2 191.8 L28.6 191.4 L29 191 L29.5 190.5 L29.9 190.1 L30.4 189.6 L30.8 189.2 L31.2 188.8 L31.7 188.3 L32.1 187.9 L32.6 187.4 L33 187 L33.4 186.6 L33.9 186.1 L34.3 185.7 L34.8 185.2 L35.2 184.8 L35.6 184.4 L36.1 183.9 L36.5 183.5 L37 183 L37.4 182.6 L37.8 182.2 L38.3 181.7 L38.7 181.3 L39.2 180.8 L39.6 180.4 L40 180 L40.5 179.5 L40.9 179.1 L41.4 178.6 L41.8 178.2 L42.2 177.8 L42.7 177.3 L43.1 176.9 L43.6 176.4 L44 176 L44.4 175.6 L44.9 175.1 L45.3 174.7 L45.8 174.2 L46.2 173.8 L46.6 173.4 L47.1 172.9 L47.5 172.5 L48 172 L48.4 171.6 L48.8 171.2 L49.3 170.7 L49.7 170.3 L50.2 169.8 L50.6 169.4 L51 169 L51.5 168.5 L51.9 168.1 L52.4 167.6 L52.8 167.2 L53.2 166.8 L53.7 166.3 L54.1 165.9 L54.6 165.4 L55 165 L55.4 164.6 L55.9 164.1 L56.3 163.7 L56.8 163.2 L57.2 162.8 L57.6 162.4 L58.1 161.9 L58.5 161.5 L59 161 L59.4 160.6 L59.8 160.2 L60.3 159.7 L60.7 159.3 L61.2 158.8 L61.6 158.4 L62 158 L62.5 157.5 L62.9 157.1 L63.4 156.6 L63.8 156.2 L64.2 155.8 L64.7 155.3 L65.1 154.9 L65.6 154.4 L66 154 L66.4 153.6 L66.9 153.1 L67.3 152.7 L67.8 152.2 L68.2 151.8 L68.6 151.4 L69.1 150.9 L69.5 150.5 L70 150 L70.4 149.6 L70.8 149.2 L71.3 148.7 L71.7 148.3 L72.2 147.8 L72.6 147.4 L73 147 L73.5 146.5 L73.9 146.1 L74.4 145.6 L74.8 145.2 L75.2 144.8 L75.7 144.3 L76.1 143.9 L76.6 143.4 L77 143 L77.4 142.6 L77.9 142.1 L78.3 141.7 L78.8 141.2 L79.2 140.8 L79.6 140.4 L80.1 139.9 L80.5 139.5 L81 139 L81.4 138.6 L81.8 138.2 L82.3 137.7 L82.7 137.3 L83.2 136.8 L83.6 136.4 L84 136 L84.5 135.5 L84.9 135.1 L85.4 134.6 L85.8 134.2 L86.2 133.8 L86.7 133.3 L87.1 132.9 L87.6 132.4 L88 132 L88.4 131.6 L88.9 131.1 L89.3 130.7 L89.8 130.2 L90.2 129.8 L90.6 129.4 L91.1 128.9 L91.5 128.5 L92 128 L92.4 127.6 L92.8 127.2 L93.3 126.7 L93.7 126.3 L94.2 125.8 L94.6 125.4 L95 125 L95.5 124.5 L95.9 124.1 L96.4 123.6 L96.8 123.2 L97.2 122.8 L97.7 122.3 L98.1 121.9 L98.6 121.4 L99 121 L99.4 120.6 L99.9 120.1 L100.3 119.7 L100.8 119.2 L101.2 118.8 L101.6 118.4 L102.1 117.9 L102.5 117.5 L103 117 L103.4 116.6 L103.8 116.2 L104.3 115.7 L104.7 115.3 L105.2 114.8 L105.6 114.4 L106 114 L106.5 113.5 L106.9 113.1 L107.4 112.6 L107.8 112.2 L108.2 111.8 L108.7 111.3 L109.1 110.9 L109.6 110.4 L110 110 L110.4 109.6 L110.9 109.1 L111.3 108.7 L111.8 108.2 L112.2 107.8 L112.6 107.4 L113.1 106.9 L113.5 106.5 L114 106 L114.4 105.6 L114.8 105.2 L115.3 104.7 L115.7 104.3 L116.2 103.8 L116.6 103.4 L117 103 L117.5 102.5 L117.9 102.1 L118.4 101.6 L118.8 101.2 L119.2 100.8 L119.7 100.3 L120.1 99.9 L120.6 99.4 L121 99 L121.4 98.6 L121.9 98.1 L122.3 97.7 L122.8 97.2 L123.2 96.8 L123.6 96.4 L124.1 95.9 L124.5 95.5 L125 95 L125.4 94.6 L125.8 94.2 L126.3 93.7 L126.7 93.3 L127.2 92.8 L127.6 92.4 L128 92 L128.5 91.5 L128.9 91.1 L129.4 90.6 L129.8 90.2 L130.2 89.8 L130.7 89.3 L131.1 88.9 L131.6 88.4 L132 88 L132.4 87.6 L132.9 87.1 L133.3 86.7 L133.8 86.2 L134.2 85.8 L134.6 85.4 L135.1 84.9 L135.5 84.5 L136 84 L136.4 83.6 L136.8 83.2 L137.3 82.7 L137.7 82.3 L138.2 81.8 L138.6 81.4 L139 81 L139.5 80.5 L139.9 80.1 L140.4 79.6 L140.8 79.2 L141.2 78.8 L141.7 78.3 L142.1 77.9 L142.6 77.4 L143 77 L143.4 76.6 L143.9 76.1 L144.3 75.7 L144.8 75.2 L145.2 74.8 L145.6 74.4 L146.1 73.9 L146.5 73.5 L147 73 L147.4 72.6 L147.8 72.2 L148.3 71.7 L148.7 71.3 L149.2 70.8 L149.6 70.4 L150 70 L150.5 69.5 L150.9 69.1 L151.4 68.6 L151.8 68.2 L152.2 67.8 L152.7 67.3 L153.1 66.9 L153.6 66.4 L154 66 L154.4 65.6 L154.9 65.1 L155.3 64.7 L155.8 64.2 L156.2 63.8 L156.6 63.4 L157.1 62.9 L157.5 62.5 L158 62 L158.4 61.6 L158.8 61.2 L159.3 60.7 L159.7 60.3 L160.2 59.8 L160.6 59.4 L161 59 L161.5 58.5 L161.9 58.1 L162.4 57.6 L162.8 57.2 L163.2 56.8 L163.7 56.3 L164.1 55.9 L164.6 55.4 L165 55 L165.4 54.6 L165.9 54.1 L166.3 53.7 L166.8 53.2 L167.2 52.8 L167.6 52.4 L168.1 51.9 L168.5 51.5 L169 51 L169.4 50.6 L169.8 50.2 L170.3 49.7 L170.7 49.3 L171.2 48.8 L171.6 48.4 L172 48 L172.5 47.5 L172.9 47.1 L173.4 46.6 L173.8 46.2 L174.2 45.8 L174.7 45.3 L175.1 44.9 L175.6 44.4 L176 44 L176.4 43.6 L176.9 43.1 L177.3 42.7 L177.8 42.2 L178.2 41.8 L178.6 41.4 L179.1 40.9 L179.5 40.5 L180 40 L180.4 39.6 L180.8 39.2 L181.3 38.7 L181.7 38.3 L182.2 37.8 L182.6 37.4 L183 37 L183.5 36.5 L183.9 36.1 L184.4 35.6 L184.8 35.2 L185.2 34.8 L185.7 34.3 L186.1 33.9 L186.6 33.4 L187 33 L187.4 32.6 L187.9 32.1 L188.3 31.7 L188.8 31.2 L189.2 30.8 L189.6 30.4 L190.1 29.9 L190.5 29.5 L191 29 L191.4 28.6 L191.8 28.2 L192.3 27.7 L192.7 27.3 L193.2 26.8 L193.6 26.4 L194 26 L194.5 25.5 L194.9 25.1 L195.4 24.6 L195.8 24.2 L196.2 23.8 L196.7 23.3 L197.1 22.9 L197.6 22.4 L198 22" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="188.10000000000002" y="55" font-size="14" text-anchor="start" fill="#4a7d3a"><tspan font-style="italic">g</tspan></text></svg>
+
+`,
+            answer: { value: 4, unit: '', tol: 0 },
+            delsvar: [
+                { olikhet: '-1 < x < 4', etikett: '$x$' },
+            ],
+            solution: `Olikheten har formen $f(x) < g(x)$. Vi tar först fram gränserna, som är skärningarnas $x$-koordinater.
+
+I figuren skär graferna varandra i $(-1, 0)$ och $(4, 5)$. Gränserna är alltså $x = -1$ och $x = 4$.
+
+$f(x) < g(x)$ gäller där grafen till $f$ ligger **under** grafen till $g$. I figuren är det mellan skärningarna, alltså när $x$ ligger mellan $-1$ och $4$. I själva skärningarna är $f(x) = g(x)$, så gränserna ingår inte.
+
+Kontroll med ett värde i intervallet, $x = 0$: $f(0) = -3$ och $g(0) = 1$, och $-3 < 1$. Det stämmer.
+
+**Svar:** $-1 < x < 4$`,
+        },
+        {
+            level: 2,
+            question: `Lös olikheten $-x^2 + 2x + 5 < 2$ med grafritande hjälpmedel.`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { olikhet: 'x < -1 eller x > 3', etikett: '$x$' },
+            ],
+            solution: `Vi ritar $f(x) = -x^2 + 2x + 5$ och $g(x) = 2$ i Geogebra och tar fram skärningarna med verktyget "Skärning mellan två objekt".
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 220 270" width="299" height="366" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En nedåtvänd parabel f med maximipunkt i 1 komma 6 och den vågräta linjen g, y lika med 2. De skär varandra i minus 1 komma 2 och 3 komma 2."><line x1="0" y1="240" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="240" x2="24" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="240" x2="48" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="240" x2="72" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="240" x2="96" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="240" x2="120" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="240" x2="144" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="240" x2="168" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192" y1="240" x2="192" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="192" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="216" x2="192" y2="216" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="192" x2="192" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="192" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="144" x2="192" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="192" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="192" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="192" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="192" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="192" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="192" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="194" y2="168" stroke="#1f2530" stroke-width="1.6"/><polygon points="202,168 192,163.5 192,172.5" fill="#1f2530"/><line x1="72" y1="240" x2="72" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="72,-10 67.5,0 76.5,0" fill="#1f2530"/><text x="202" y="186" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="81" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="24" y="183" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="48" y="183" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="96" y="183" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="120" y="183" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="144" y="183" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="168" y="183" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="67" y="220" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="67" y="196" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="67" y="148" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="67" y="100" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="77" y="76" font-size="12" text-anchor="start" fill="#1f2530">4</text><text x="67" y="28" font-size="12" text-anchor="end" fill="#1f2530">6</text><path d="M23.5 242.9 L24 240 L24.5 237.1 L25 234.3 L25.4 231.4 L25.9 228.6 L26.4 225.8 L26.9 223.1 L27.4 220.3 L27.8 217.6 L28.3 214.9 L28.8 212.2 L29.3 209.5 L29.8 206.8 L30.2 204.2 L30.7 201.6 L31.2 199 L31.7 196.4 L32.2 193.8 L32.6 191.3 L33.1 188.7 L33.6 186.2 L34.1 183.8 L34.6 181.3 L35 178.8 L35.5 176.4 L36 174 L36.5 171.6 L37 169.2 L37.4 166.9 L37.9 164.6 L38.4 162.2 L38.9 159.9 L39.4 157.7 L39.8 155.4 L40.3 153.2 L40.8 151 L41.3 148.8 L41.8 146.6 L42.2 144.4 L42.7 142.3 L43.2 140.2 L43.7 138.1 L44.2 136 L44.6 133.9 L45.1 131.9 L45.6 129.8 L46.1 127.8 L46.6 125.8 L47 123.9 L47.5 121.9 L48 120 L48.5 118.1 L49 116.2 L49.4 114.3 L49.9 112.5 L50.4 110.6 L50.9 108.8 L51.4 107 L51.8 105.3 L52.3 103.5 L52.8 101.8 L53.3 100 L53.8 98.3 L54.2 96.7 L54.7 95 L55.2 93.4 L55.7 91.7 L56.2 90.1 L56.6 88.6 L57.1 87 L57.6 85.4 L58.1 83.9 L58.6 82.4 L59 80.9 L59.5 79.4 L60 78 L60.5 76.6 L61 75.2 L61.4 73.8 L61.9 72.4 L62.4 71 L62.9 69.7 L63.4 68.4 L63.8 67.1 L64.3 65.8 L64.8 64.6 L65.3 63.3 L65.8 62.1 L66.2 60.9 L66.7 59.7 L67.2 58.6 L67.7 57.4 L68.2 56.3 L68.6 55.2 L69.1 54.1 L69.6 53 L70.1 52 L70.6 51 L71 50 L71.5 49 L72 48 L72.5 47 L73 46.1 L73.4 45.2 L73.9 44.3 L74.4 43.4 L74.9 42.6 L75.4 41.8 L75.8 40.9 L76.3 40.1 L76.8 39.4 L77.3 38.6 L77.8 37.9 L78.2 37.1 L78.7 36.4 L79.2 35.8 L79.7 35.1 L80.2 34.5 L80.6 33.8 L81.1 33.2 L81.6 32.6 L82.1 32.1 L82.6 31.5 L83 31 L83.5 30.5 L84 30 L84.5 29.5 L85 29.1 L85.4 28.6 L85.9 28.2 L86.4 27.8 L86.9 27.5 L87.4 27.1 L87.8 26.8 L88.3 26.5 L88.8 26.2 L89.3 25.9 L89.8 25.6 L90.2 25.4 L90.7 25.2 L91.2 25 L91.7 24.8 L92.2 24.6 L92.6 24.5 L93.1 24.3 L93.6 24.2 L94.1 24.2 L94.6 24.1 L95 24 L95.5 24 L96 24 L96.5 24 L97 24 L97.4 24.1 L97.9 24.2 L98.4 24.2 L98.9 24.3 L99.4 24.5 L99.8 24.6 L100.3 24.8 L100.8 25 L101.3 25.2 L101.8 25.4 L102.2 25.6 L102.7 25.9 L103.2 26.2 L103.7 26.5 L104.2 26.8 L104.6 27.1 L105.1 27.5 L105.6 27.8 L106.1 28.2 L106.6 28.6 L107 29.1 L107.5 29.5 L108 30 L108.5 30.5 L109 31 L109.4 31.5 L109.9 32.1 L110.4 32.6 L110.9 33.2 L111.4 33.8 L111.8 34.5 L112.3 35.1 L112.8 35.8 L113.3 36.4 L113.8 37.1 L114.2 37.9 L114.7 38.6 L115.2 39.4 L115.7 40.1 L116.2 40.9 L116.6 41.8 L117.1 42.6 L117.6 43.4 L118.1 44.3 L118.6 45.2 L119 46.1 L119.5 47 L120 48 L120.5 49 L121 50 L121.4 51 L121.9 52 L122.4 53 L122.9 54.1 L123.4 55.2 L123.8 56.3 L124.3 57.4 L124.8 58.6 L125.3 59.7 L125.8 60.9 L126.2 62.1 L126.7 63.3 L127.2 64.6 L127.7 65.8 L128.2 67.1 L128.6 68.4 L129.1 69.7 L129.6 71 L130.1 72.4 L130.6 73.8 L131 75.2 L131.5 76.6 L132 78 L132.5 79.4 L133 80.9 L133.4 82.4 L133.9 83.9 L134.4 85.4 L134.9 87 L135.4 88.6 L135.8 90.1 L136.3 91.7 L136.8 93.4 L137.3 95 L137.8 96.7 L138.2 98.3 L138.7 100 L139.2 101.8 L139.7 103.5 L140.2 105.3 L140.6 107 L141.1 108.8 L141.6 110.6 L142.1 112.5 L142.6 114.3 L143 116.2 L143.5 118.1 L144 120 L144.5 121.9 L145 123.9 L145.4 125.8 L145.9 127.8 L146.4 129.8 L146.9 131.9 L147.4 133.9 L147.8 136 L148.3 138.1 L148.8 140.2 L149.3 142.3 L149.8 144.4 L150.2 146.6 L150.7 148.8 L151.2 151 L151.7 153.2 L152.2 155.4 L152.6 157.7 L153.1 159.9 L153.6 162.2 L154.1 164.6 L154.6 166.9 L155 169.2 L155.5 171.6 L156 174 L156.5 176.4 L157 178.8 L157.4 181.3 L157.9 183.8 L158.4 186.2 L158.9 188.7 L159.4 191.3 L159.8 193.8 L160.3 196.4 L160.8 199 L161.3 201.6 L161.8 204.2 L162.2 206.8 L162.7 209.5 L163.2 212.2 L163.7 214.9 L164.2 217.6 L164.6 220.3 L165.1 223.1 L165.6 225.8 L166.1 228.6 L166.6 231.4 L167 234.3 L167.5 237.1 L168 240 L168.5 242.9" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="120" y="24" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">f</tspan></text><path d="M0 120 L0.5 120 L1 120 L1.4 120 L1.9 120 L2.4 120 L2.9 120 L3.4 120 L3.8 120 L4.3 120 L4.8 120 L5.3 120 L5.8 120 L6.2 120 L6.7 120 L7.2 120 L7.7 120 L8.2 120 L8.6 120 L9.1 120 L9.6 120 L10.1 120 L10.6 120 L11 120 L11.5 120 L12 120 L12.5 120 L13 120 L13.4 120 L13.9 120 L14.4 120 L14.9 120 L15.4 120 L15.8 120 L16.3 120 L16.8 120 L17.3 120 L17.8 120 L18.2 120 L18.7 120 L19.2 120 L19.7 120 L20.2 120 L20.6 120 L21.1 120 L21.6 120 L22.1 120 L22.6 120 L23 120 L23.5 120 L24 120 L24.5 120 L25 120 L25.4 120 L25.9 120 L26.4 120 L26.9 120 L27.4 120 L27.8 120 L28.3 120 L28.8 120 L29.3 120 L29.8 120 L30.2 120 L30.7 120 L31.2 120 L31.7 120 L32.2 120 L32.6 120 L33.1 120 L33.6 120 L34.1 120 L34.6 120 L35 120 L35.5 120 L36 120 L36.5 120 L37 120 L37.4 120 L37.9 120 L38.4 120 L38.9 120 L39.4 120 L39.8 120 L40.3 120 L40.8 120 L41.3 120 L41.8 120 L42.2 120 L42.7 120 L43.2 120 L43.7 120 L44.2 120 L44.6 120 L45.1 120 L45.6 120 L46.1 120 L46.6 120 L47 120 L47.5 120 L48 120 L48.5 120 L49 120 L49.4 120 L49.9 120 L50.4 120 L50.9 120 L51.4 120 L51.8 120 L52.3 120 L52.8 120 L53.3 120 L53.8 120 L54.2 120 L54.7 120 L55.2 120 L55.7 120 L56.2 120 L56.6 120 L57.1 120 L57.6 120 L58.1 120 L58.6 120 L59 120 L59.5 120 L60 120 L60.5 120 L61 120 L61.4 120 L61.9 120 L62.4 120 L62.9 120 L63.4 120 L63.8 120 L64.3 120 L64.8 120 L65.3 120 L65.8 120 L66.2 120 L66.7 120 L67.2 120 L67.7 120 L68.2 120 L68.6 120 L69.1 120 L69.6 120 L70.1 120 L70.6 120 L71 120 L71.5 120 L72 120 L72.5 120 L73 120 L73.4 120 L73.9 120 L74.4 120 L74.9 120 L75.4 120 L75.8 120 L76.3 120 L76.8 120 L77.3 120 L77.8 120 L78.2 120 L78.7 120 L79.2 120 L79.7 120 L80.2 120 L80.6 120 L81.1 120 L81.6 120 L82.1 120 L82.6 120 L83 120 L83.5 120 L84 120 L84.5 120 L85 120 L85.4 120 L85.9 120 L86.4 120 L86.9 120 L87.4 120 L87.8 120 L88.3 120 L88.8 120 L89.3 120 L89.8 120 L90.2 120 L90.7 120 L91.2 120 L91.7 120 L92.2 120 L92.6 120 L93.1 120 L93.6 120 L94.1 120 L94.6 120 L95 120 L95.5 120 L96 120 L96.5 120 L97 120 L97.4 120 L97.9 120 L98.4 120 L98.9 120 L99.4 120 L99.8 120 L100.3 120 L100.8 120 L101.3 120 L101.8 120 L102.2 120 L102.7 120 L103.2 120 L103.7 120 L104.2 120 L104.6 120 L105.1 120 L105.6 120 L106.1 120 L106.6 120 L107 120 L107.5 120 L108 120 L108.5 120 L109 120 L109.4 120 L109.9 120 L110.4 120 L110.9 120 L111.4 120 L111.8 120 L112.3 120 L112.8 120 L113.3 120 L113.8 120 L114.2 120 L114.7 120 L115.2 120 L115.7 120 L116.2 120 L116.6 120 L117.1 120 L117.6 120 L118.1 120 L118.6 120 L119 120 L119.5 120 L120 120 L120.5 120 L121 120 L121.4 120 L121.9 120 L122.4 120 L122.9 120 L123.4 120 L123.8 120 L124.3 120 L124.8 120 L125.3 120 L125.8 120 L126.2 120 L126.7 120 L127.2 120 L127.7 120 L128.2 120 L128.6 120 L129.1 120 L129.6 120 L130.1 120 L130.6 120 L131 120 L131.5 120 L132 120 L132.5 120 L133 120 L133.4 120 L133.9 120 L134.4 120 L134.9 120 L135.4 120 L135.8 120 L136.3 120 L136.8 120 L137.3 120 L137.8 120 L138.2 120 L138.7 120 L139.2 120 L139.7 120 L140.2 120 L140.6 120 L141.1 120 L141.6 120 L142.1 120 L142.6 120 L143 120 L143.5 120 L144 120 L144.5 120 L145 120 L145.4 120 L145.9 120 L146.4 120 L146.9 120 L147.4 120 L147.8 120 L148.3 120 L148.8 120 L149.3 120 L149.8 120 L150.2 120 L150.7 120 L151.2 120 L151.7 120 L152.2 120 L152.6 120 L153.1 120 L153.6 120 L154.1 120 L154.6 120 L155 120 L155.5 120 L156 120 L156.5 120 L157 120 L157.4 120 L157.9 120 L158.4 120 L158.9 120 L159.4 120 L159.8 120 L160.3 120 L160.8 120 L161.3 120 L161.8 120 L162.2 120 L162.7 120 L163.2 120 L163.7 120 L164.2 120 L164.6 120 L165.1 120 L165.6 120 L166.1 120 L166.6 120 L167 120 L167.5 120 L168 120 L168.5 120 L169 120 L169.4 120 L169.9 120 L170.4 120 L170.9 120 L171.4 120 L171.8 120 L172.3 120 L172.8 120 L173.3 120 L173.8 120 L174.2 120 L174.7 120 L175.2 120 L175.7 120 L176.2 120 L176.6 120 L177.1 120 L177.6 120 L178.1 120 L178.6 120 L179 120 L179.5 120 L180 120 L180.5 120 L181 120 L181.4 120 L181.9 120 L182.4 120 L182.9 120 L183.4 120 L183.8 120 L184.3 120 L184.8 120 L185.3 120 L185.8 120 L186.2 120 L186.7 120 L187.2 120 L187.7 120 L188.2 120 L188.6 120 L189.1 120 L189.6 120 L190.1 120 L190.6 120 L191 120 L191.5 120 L192 120" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="182.39999999999998" y="111.60000000000001" font-size="14" text-anchor="start" fill="#4a7d3a"><tspan font-style="italic">g</tspan></text><circle cx="48" cy="120" r="3.6" fill="#c8324a"/><circle cx="144" cy="120" r="3.6" fill="#c8324a"/></svg>
+
+
+
+Skärningarna är $(-1, 2)$ och $(3, 2)$. Gränserna är alltså $x = -1$ och $x = 3$.
+
+Olikheten har formen $f(x) < g(x)$, så vi söker de $x$ där grafen till $f$ ligger **under** linjen $y = 2$. Parabeln är nedåtvänd (negativ $x^2$-term), så den ligger under linjen **utanför** skärningarna: till vänster om $x = -1$ och till höger om $x = 3$.
+
+Kontroll med $x = 4$: $-(4^2) + 2 \\cdot 4 + 5 = -16 + 8 + 5 = -3$, och $-3 < 2$. Det stämmer.
+
+**Svar:** $x < -1$ och $x > 3$`,
+        },
+        {
+            level: 2,
+            question: `En boll kastas uppåt. Bollens höjd över marken efter $t$ sekunder är
+
+$$ h(t) = -4{,}9t^2 + 12t + 1{,}5 $$
+
+meter. Hur länge befinner sig bollen högre än 6 meter över marken? Använd grafritande hjälpmedel och svara i sekunder.`,
+            answer: { value: 1.5, unit: 's', tol: 0.04 },
+            solution: `Bollen är högre än 6 meter när $h(t) > 6$. Det är en olikhet, och vi löser den grafiskt.
+
+I Geogebra ritar vi $y = -4{,}9x^2 + 12x + 1{,}5$ (där $x$ står för tiden $t$) och linjen $y = 6$, och tar fram skärningarna. Geogebra ger
+
+$$ A \\approx (0{,}462;\\ 6) \\qquad B \\approx (1{,}987;\\ 6) $$
+
+Parabeln är nedåtvänd, så den ligger **över** linjen $y = 6$ mellan skärningarna. Bollen är alltså högre än 6 meter från $t \\approx 0{,}462$ s till $t \\approx 1{,}987$ s.
+
+Tiden blir skillnaden mellan skärningarnas $x$-koordinater:
+
+$$ 1{,}987 - 0{,}462 = 1{,}525 $$
+
+Givna värden har två värdesiffror, så vi avrundar till $1{,}5\\ \\mathrm{s}$.
+
+Rimlighet: bollen landar när $h(t) = 0$, vilket Geogebra ger vid $t \\approx 2{,}6$ s. Att bollen är över 6 meter ungefär halva tiden i luften är rimligt, eftersom den rör sig långsamt nära toppen.
+
+**Svar:** Ungefär 1,5 sekunder`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till $y = x^2 - 6x + 11$. Ekvationen $x^2 - 6x + 11 = k$, där $k$ är en konstant, kan lösas grafiskt genom att man ritar den vågräta linjen $y = k$ i samma koordinatsystem.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 236 264" width="320" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En uppåtvänd parabel med minimipunkt i 3 komma 2."><line x1="0" y1="234" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="234" x2="26" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="234" x2="52" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="234" x2="78" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="234" x2="104" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="234" x2="130" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="234" x2="156" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="234" x2="182" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="234" x2="208" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="208" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="208" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="208" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="208" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="208" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="208" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="208" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="208" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="208" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="208" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="210" y2="208" stroke="#1f2530" stroke-width="1.6"/><polygon points="218,208 208,203.5 208,212.5" fill="#1f2530"/><line x1="26" y1="234" x2="26" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="26,-10 21.5,0 30.5,0" fill="#1f2530"/><text x="218" y="226" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="35" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="52" y="223" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="78" y="223" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="104" y="223" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="130" y="223" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="156" y="223" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="182" y="223" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="21" y="186" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="21" y="160" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="21" y="134" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="21" y="108" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="21" y="82" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="21" y="56" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="21" y="30" font-size="12" text-anchor="end" fill="#1f2530">7</text><path d="M41.6 6.2 L42.1 8.7 L42.6 11.2 L43.2 13.6 L43.7 16 L44.2 18.4 L44.7 20.8 L45.2 23.1 L45.7 25.5 L46.3 27.8 L46.8 30.1 L47.3 32.3 L47.8 34.6 L48.3 36.8 L48.8 39 L49.4 41.2 L49.9 43.4 L50.4 45.5 L50.9 47.6 L51.4 49.7 L52 51.8 L52.5 53.9 L53 55.9 L53.5 58 L54 60 L54.5 61.9 L55.1 63.9 L55.6 65.8 L56.1 67.8 L56.6 69.6 L57.1 71.5 L57.7 73.4 L58.2 75.2 L58.7 77 L59.2 78.8 L59.7 80.6 L60.2 82.4 L60.8 84.1 L61.3 85.8 L61.8 87.5 L62.3 89.2 L62.8 90.8 L63.3 92.4 L63.9 94.1 L64.4 95.6 L64.9 97.2 L65.4 98.8 L65.9 100.3 L66.5 101.8 L67 103.3 L67.5 104.7 L68 106.2 L68.5 107.6 L69 109 L69.6 110.4 L70.1 111.8 L70.6 113.1 L71.1 114.4 L71.6 115.7 L72.2 117 L72.7 118.2 L73.2 119.5 L73.7 120.7 L74.2 121.9 L74.7 123.1 L75.3 124.2 L75.8 125.4 L76.3 126.5 L76.8 127.6 L77.3 128.6 L77.8 129.7 L78.4 130.7 L78.9 131.7 L79.4 132.7 L79.9 133.7 L80.4 134.6 L81 135.6 L81.5 136.5 L82 137.4 L82.5 138.2 L83 139.1 L83.5 139.9 L84.1 140.7 L84.6 141.5 L85.1 142.3 L85.6 143 L86.1 143.7 L86.7 144.4 L87.2 145.1 L87.7 145.8 L88.2 146.4 L88.7 147 L89.2 147.6 L89.8 148.2 L90.3 148.8 L90.8 149.3 L91.3 149.8 L91.8 150.3 L92.3 150.8 L92.9 151.2 L93.4 151.7 L93.9 152.1 L94.4 152.5 L94.9 152.8 L95.5 153.2 L96 153.5 L96.5 153.8 L97 154.1 L97.5 154.4 L98 154.6 L98.6 154.9 L99.1 155.1 L99.6 155.3 L100.1 155.4 L100.6 155.6 L101.2 155.7 L101.7 155.8 L102.2 155.9 L102.7 155.9 L103.2 156 L103.7 156 L104.3 156 L104.8 156 L105.3 155.9 L105.8 155.9 L106.3 155.8 L106.8 155.7 L107.4 155.6 L107.9 155.4 L108.4 155.3 L108.9 155.1 L109.4 154.9 L110 154.6 L110.5 154.4 L111 154.1 L111.5 153.8 L112 153.5 L112.5 153.2 L113.1 152.8 L113.6 152.5 L114.1 152.1 L114.6 151.7 L115.1 151.2 L115.7 150.8 L116.2 150.3 L116.7 149.8 L117.2 149.3 L117.7 148.8 L118.2 148.2 L118.8 147.6 L119.3 147 L119.8 146.4 L120.3 145.8 L120.8 145.1 L121.3 144.4 L121.9 143.7 L122.4 143 L122.9 142.3 L123.4 141.5 L123.9 140.7 L124.5 139.9 L125 139.1 L125.5 138.2 L126 137.4 L126.5 136.5 L127 135.6 L127.6 134.6 L128.1 133.7 L128.6 132.7 L129.1 131.7 L129.6 130.7 L130.2 129.7 L130.7 128.6 L131.2 127.6 L131.7 126.5 L132.2 125.4 L132.7 124.2 L133.3 123.1 L133.8 121.9 L134.3 120.7 L134.8 119.5 L135.3 118.2 L135.8 117 L136.4 115.7 L136.9 114.4 L137.4 113.1 L137.9 111.8 L138.4 110.4 L139 109 L139.5 107.6 L140 106.2 L140.5 104.7 L141 103.3 L141.5 101.8 L142.1 100.3 L142.6 98.8 L143.1 97.2 L143.6 95.6 L144.1 94.1 L144.7 92.4 L145.2 90.8 L145.7 89.2 L146.2 87.5 L146.7 85.8 L147.2 84.1 L147.8 82.4 L148.3 80.6 L148.8 78.8 L149.3 77 L149.8 75.2 L150.3 73.4 L150.9 71.5 L151.4 69.6 L151.9 67.8 L152.4 65.8 L152.9 63.9 L153.5 61.9 L154 60 L154.5 58 L155 55.9 L155.5 53.9 L156 51.8 L156.6 49.7 L157.1 47.6 L157.6 45.5 L158.1 43.4 L158.6 41.2 L159.2 39 L159.7 36.8 L160.2 34.6 L160.7 32.3 L161.2 30.1 L161.7 27.8 L162.3 25.5 L162.8 23.1 L163.3 20.8 L163.8 18.4 L164.3 16 L164.8 13.6 L165.4 11.2 L165.9 8.7 L166.4 6.2" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>
+
+<br>a) Lös ekvationen när $k = 6$.<br>b) För vilket värde på $k$ har ekvationen exakt en lösning?<br>c) För vilka värden på $k$ har ekvationen två lösningar?`,
+            answer: { value: 2, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [1, 5], unit: '', etikett: '$x =$' },
+                { del: 'b', value: 2, unit: '', tol: 0, etikett: '$k =$' },
+                { del: 'c', olikhet: 'x > 2', etikett: '$k$' },
+            ],
+            solution: `Lösningarna till $x^2 - 6x + 11 = k$ är $x$-koordinaterna där parabeln och linjen $y = k$ skär varandra. Antalet lösningar är alltså antalet skärningspunkter.
+
+**a)** Vi tänker oss linjen $y = 6$ i figuren. Den skär parabeln där $x = 1$ och $x = 5$.
+
+Kontroll med $x = 1$: $1^2 - 6 \\cdot 1 + 11 = 1 - 6 + 11 = 6$. Kontroll med $x = 5$: $5^2 - 6 \\cdot 5 + 11 = 25 - 30 + 11 = 6$.
+
+**Svar:** $x_1 = 1$ och $x_2 = 5$
+
+**b)** Parabelns minimipunkt är $(3, 2)$. En vågrät linje har exakt en gemensam punkt med parabeln bara när den går genom minimipunkten, alltså när $k = 2$.
+
+**Svar:** $k = 2$
+
+**c)** Ligger linjen högre än minimipunkten skär den parabelns båda grenar, en gång till vänster och en gång till höger om symmetrilinjen $x = 3$. Ligger den lägre än minimipunkten skär den inte parabeln alls.
+
+**Svar:** $k > 2$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar graferna till $f(x) = x^2 - 1$ och $g(x) = -x^2 + 2x + 3$. Vilken av olikheterna har lösningen $x < -1$ och $x > 2$?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 210 264" width="285" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två parabler: f är uppåtvänd med minimipunkt i 0 komma minus 1, g är nedåtvänd med maximipunkt i 1 komma 4. De skär varandra i två punkter."><line x1="0" y1="234" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="234" x2="26" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="234" x2="52" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="234" x2="78" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="234" x2="104" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="234" x2="130" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="234" x2="156" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="234" x2="182" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="182" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="182" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="182" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="182" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="182" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="182" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="182" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="182" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="182" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="182" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="184" y2="156" stroke="#1f2530" stroke-width="1.6"/><polygon points="192,156 182,151.5 182,160.5" fill="#1f2530"/><line x1="78" y1="234" x2="78" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="78,-10 73.5,0 82.5,0" fill="#1f2530"/><text x="192" y="174" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="87" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="26" y="171" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="130" y="171" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="73" y="212" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="73" y="134" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="83" y="108" font-size="12" text-anchor="start" fill="#1f2530">2</text><text x="73" y="82" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="73" y="56" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="73" y="30" font-size="12" text-anchor="end" fill="#1f2530">5</text><path d="M9.4 0.8 L9.9 3.5 L10.4 6.2 L10.9 8.9 L11.4 11.6 L12 14.3 L12.5 16.9 L13 19.5 L13.5 22.1 L14 24.7 L14.6 27.2 L15.1 29.7 L15.6 32.2 L16.1 34.7 L16.6 37.2 L17.2 39.6 L17.7 42.1 L18.2 44.5 L18.7 46.8 L19.2 49.2 L19.8 51.5 L20.3 53.9 L20.8 56.2 L21.3 58.4 L21.8 60.7 L22.4 62.9 L22.9 65.1 L23.4 67.3 L23.9 69.5 L24.4 71.7 L25 73.8 L25.5 75.9 L26 78 L26.5 80.1 L27 82.1 L27.6 84.1 L28.1 86.2 L28.6 88.1 L29.1 90.1 L29.6 92.1 L30.2 94 L30.7 95.9 L31.2 97.8 L31.7 99.6 L32.2 101.5 L32.8 103.3 L33.3 105.1 L33.8 106.9 L34.3 108.6 L34.8 110.4 L35.4 112.1 L35.9 113.8 L36.4 115.4 L36.9 117.1 L37.4 118.7 L38 120.3 L38.5 121.9 L39 123.5 L39.5 125 L40 126.6 L40.6 128.1 L41.1 129.6 L41.6 131 L42.1 132.5 L42.6 133.9 L43.2 135.3 L43.7 136.7 L44.2 138.1 L44.7 139.4 L45.2 140.7 L45.8 142 L46.3 143.3 L46.8 144.6 L47.3 145.8 L47.8 147 L48.4 148.2 L48.9 149.4 L49.4 150.5 L49.9 151.7 L50.4 152.8 L51 153.9 L51.5 154.9 L52 156 L52.5 157 L53 158 L53.6 159 L54.1 160 L54.6 160.9 L55.1 161.9 L55.6 162.8 L56.2 163.7 L56.7 164.5 L57.2 165.4 L57.7 166.2 L58.2 167 L58.8 167.8 L59.3 168.5 L59.8 169.3 L60.3 170 L60.8 170.7 L61.4 171.4 L61.9 172 L62.4 172.6 L62.9 173.3 L63.4 173.8 L64 174.4 L64.5 175 L65 175.5 L65.5 176 L66 176.5 L66.6 177 L67.1 177.4 L67.6 177.8 L68.1 178.2 L68.6 178.6 L69.2 179 L69.7 179.3 L70.2 179.7 L70.7 180 L71.2 180.2 L71.8 180.5 L72.3 180.7 L72.8 181 L73.3 181.2 L73.8 181.3 L74.4 181.5 L74.9 181.6 L75.4 181.7 L75.9 181.8 L76.4 181.9 L77 182 L77.5 182 L78 182 L78.5 182 L79 182 L79.6 181.9 L80.1 181.8 L80.6 181.7 L81.1 181.6 L81.6 181.5 L82.2 181.3 L82.7 181.2 L83.2 181 L83.7 180.7 L84.2 180.5 L84.8 180.2 L85.3 180 L85.8 179.7 L86.3 179.3 L86.8 179 L87.4 178.6 L87.9 178.2 L88.4 177.8 L88.9 177.4 L89.4 177 L90 176.5 L90.5 176 L91 175.5 L91.5 175 L92 174.4 L92.6 173.8 L93.1 173.3 L93.6 172.6 L94.1 172 L94.6 171.4 L95.2 170.7 L95.7 170 L96.2 169.3 L96.7 168.5 L97.2 167.8 L97.8 167 L98.3 166.2 L98.8 165.4 L99.3 164.5 L99.8 163.7 L100.4 162.8 L100.9 161.9 L101.4 160.9 L101.9 160 L102.4 159 L103 158 L103.5 157 L104 156 L104.5 154.9 L105 153.9 L105.6 152.8 L106.1 151.7 L106.6 150.5 L107.1 149.4 L107.6 148.2 L108.2 147 L108.7 145.8 L109.2 144.6 L109.7 143.3 L110.2 142 L110.8 140.7 L111.3 139.4 L111.8 138.1 L112.3 136.7 L112.8 135.3 L113.4 133.9 L113.9 132.5 L114.4 131 L114.9 129.6 L115.4 128.1 L116 126.6 L116.5 125 L117 123.5 L117.5 121.9 L118 120.3 L118.6 118.7 L119.1 117.1 L119.6 115.4 L120.1 113.8 L120.6 112.1 L121.2 110.4 L121.7 108.6 L122.2 106.9 L122.7 105.1 L123.2 103.3 L123.8 101.5 L124.3 99.6 L124.8 97.8 L125.3 95.9 L125.8 94 L126.4 92.1 L126.9 90.1 L127.4 88.1 L127.9 86.2 L128.4 84.1 L129 82.1 L129.5 80.1 L130 78 L130.5 75.9 L131 73.8 L131.6 71.7 L132.1 69.5 L132.6 67.3 L133.1 65.1 L133.6 62.9 L134.2 60.7 L134.7 58.4 L135.2 56.2 L135.7 53.9 L136.2 51.5 L136.8 49.2 L137.3 46.8 L137.8 44.5 L138.3 42.1 L138.8 39.6 L139.4 37.2 L139.9 34.7 L140.4 32.2 L140.9 29.7 L141.4 27.2 L142 24.7 L142.5 22.1 L143 19.5 L143.5 16.9 L144 14.3 L144.6 11.6 L145.1 8.9 L145.6 6.2 L146.1 3.5 L146.6 0.8" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="150.79999999999998" y="26" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">f</tspan></text><path d="M34.8 236 L35.4 233.2 L35.9 230.5 L36.4 227.8 L36.9 225.1 L37.4 222.4 L38 219.7 L38.5 217.1 L39 214.5 L39.5 211.9 L40 209.3 L40.6 206.8 L41.1 204.3 L41.6 201.8 L42.1 199.3 L42.6 196.8 L43.2 194.4 L43.7 191.9 L44.2 189.5 L44.7 187.2 L45.2 184.8 L45.8 182.5 L46.3 180.1 L46.8 177.8 L47.3 175.6 L47.8 173.3 L48.4 171.1 L48.9 168.9 L49.4 166.7 L49.9 164.5 L50.4 162.3 L51 160.2 L51.5 158.1 L52 156 L52.5 153.9 L53 151.9 L53.6 149.9 L54.1 147.8 L54.6 145.9 L55.1 143.9 L55.6 141.9 L56.2 140 L56.7 138.1 L57.2 136.2 L57.7 134.4 L58.2 132.5 L58.8 130.7 L59.3 128.9 L59.8 127.1 L60.3 125.4 L60.8 123.6 L61.4 121.9 L61.9 120.2 L62.4 118.6 L62.9 116.9 L63.4 115.3 L64 113.7 L64.5 112.1 L65 110.5 L65.5 109 L66 107.4 L66.6 105.9 L67.1 104.4 L67.6 103 L68.1 101.5 L68.6 100.1 L69.2 98.7 L69.7 97.3 L70.2 95.9 L70.7 94.6 L71.2 93.3 L71.8 92 L72.3 90.7 L72.8 89.4 L73.3 88.2 L73.8 87 L74.4 85.8 L74.9 84.6 L75.4 83.5 L75.9 82.3 L76.4 81.2 L77 80.1 L77.5 79.1 L78 78 L78.5 77 L79 76 L79.6 75 L80.1 74 L80.6 73.1 L81.1 72.1 L81.6 71.2 L82.2 70.3 L82.7 69.5 L83.2 68.6 L83.7 67.8 L84.2 67 L84.8 66.2 L85.3 65.5 L85.8 64.7 L86.3 64 L86.8 63.3 L87.4 62.6 L87.9 62 L88.4 61.4 L88.9 60.7 L89.4 60.2 L90 59.6 L90.5 59 L91 58.5 L91.5 58 L92 57.5 L92.6 57 L93.1 56.6 L93.6 56.2 L94.1 55.8 L94.6 55.4 L95.2 55 L95.7 54.7 L96.2 54.3 L96.7 54 L97.2 53.8 L97.8 53.5 L98.3 53.3 L98.8 53 L99.3 52.8 L99.8 52.7 L100.4 52.5 L100.9 52.4 L101.4 52.3 L101.9 52.2 L102.4 52.1 L103 52 L103.5 52 L104 52 L104.5 52 L105 52 L105.6 52.1 L106.1 52.2 L106.6 52.3 L107.1 52.4 L107.6 52.5 L108.2 52.7 L108.7 52.8 L109.2 53 L109.7 53.3 L110.2 53.5 L110.8 53.8 L111.3 54 L111.8 54.3 L112.3 54.7 L112.8 55 L113.4 55.4 L113.9 55.8 L114.4 56.2 L114.9 56.6 L115.4 57 L116 57.5 L116.5 58 L117 58.5 L117.5 59 L118 59.6 L118.6 60.2 L119.1 60.7 L119.6 61.4 L120.1 62 L120.6 62.6 L121.2 63.3 L121.7 64 L122.2 64.7 L122.7 65.5 L123.2 66.2 L123.8 67 L124.3 67.8 L124.8 68.6 L125.3 69.5 L125.8 70.3 L126.4 71.2 L126.9 72.1 L127.4 73.1 L127.9 74 L128.4 75 L129 76 L129.5 77 L130 78 L130.5 79.1 L131 80.1 L131.6 81.2 L132.1 82.3 L132.6 83.5 L133.1 84.6 L133.6 85.8 L134.2 87 L134.7 88.2 L135.2 89.4 L135.7 90.7 L136.2 92 L136.8 93.3 L137.3 94.6 L137.8 95.9 L138.3 97.3 L138.8 98.7 L139.4 100.1 L139.9 101.5 L140.4 103 L140.9 104.4 L141.4 105.9 L142 107.4 L142.5 109 L143 110.5 L143.5 112.1 L144 113.7 L144.6 115.3 L145.1 116.9 L145.6 118.6 L146.1 120.2 L146.6 121.9 L147.2 123.6 L147.7 125.4 L148.2 127.1 L148.7 128.9 L149.2 130.7 L149.8 132.5 L150.3 134.4 L150.8 136.2 L151.3 138.1 L151.8 140 L152.4 141.9 L152.9 143.9 L153.4 145.9 L153.9 147.8 L154.4 149.9 L155 151.9 L155.5 153.9 L156 156 L156.5 158.1 L157 160.2 L157.6 162.3 L158.1 164.5 L158.6 166.7 L159.1 168.9 L159.6 171.1 L160.2 173.3 L160.7 175.6 L161.2 177.8 L161.7 180.1 L162.2 182.5 L162.8 184.8 L163.3 187.2 L163.8 189.5 L164.3 191.9 L164.8 194.4 L165.4 196.8 L165.9 199.3 L166.4 201.8 L166.9 204.3 L167.4 206.8 L168 209.3 L168.5 211.9 L169 214.5 L169.5 217.1 L170 219.7 L170.6 222.4 L171.1 225.1 L171.6 227.8 L172.1 230.5 L172.6 233.2 L173.2 236" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="161.20000000000002" y="218.4" font-size="14" text-anchor="end" fill="#4a7d3a"><tspan font-style="italic">g</tspan></text></svg>
+
+`,
+            choices: [
+                `$f(x) < g(x)$`,
+                `$g(x) > 0$`,
+                `$f(x) > 0$`,
+                `$f(x) > g(x)$`,
+            ],
+            correct: 3,
+            solution: `Graferna till $f$ och $g$ skär varandra i $(-1, 0)$ och $(2, 3)$. Utanför skärningarna, alltså när $x < -1$ och när $x > 2$, ligger grafen till $f$ **över** grafen till $g$. Där gäller $f(x) > g(x)$.
+
+Kontroll med $x = 3$: $f(3) = 9 - 1 = 8$ och $g(3) = -9 + 6 + 3 = 0$, och $8 > 0$. Det stämmer.
+
+De andra alternativen:
+
+- $f(x) < g(x)$ gäller mellan skärningarna, $-1 < x < 2$.
+- $g(x) > 0$ gäller där grafen till $g$ ligger över $x$-axeln, mellan nollställena $-1$ och $3$.
+- $f(x) > 0$ gäller utanför nollställena till $f$, alltså $x < -1$ och $x > 1$. Gränsen är 1, inte 2.
+
+**Svar:** $f(x) > g(x)$`,
+        },
+        {
+            level: 2,
+            question: `Linnea ritar grafen till $y = x^2 + px + q$ i Geogebra, där $p$ och $q$ är konstanter. Hon ser att olikheten $x^2 + px + q < 0$ har lösningen $-1 < x < 5$. Bestäm $p$ och $q$.`,
+            answer: { value: -5, unit: '', tol: 0 },
+            delsvar: [
+                { value: -4, unit: '', tol: 0, etikett: '$p =$' },
+                { value: -5, unit: '', tol: 0, etikett: '$q =$' },
+            ],
+            solution: `Olikheten $x^2 + px + q < 0$ gäller där grafen ligger **under** $x$-axeln. Parabeln är uppåtvänd ($x^2$-termen har koefficienten 1), så den ligger under $x$-axeln mellan sina nollställen. Intervallets gränser är alltså nollställena:
+
+$$ x_1 = -1 \\qquad x_2 = 5 $$
+
+En andragradsfunktion med koefficienten 1 framför $x^2$ och nollställena $-1$ och $5$ kan skrivas i faktorform:
+
+$$ y = (x + 1)(x - 5) $$
+
+Vi multiplicerar ihop parenteserna:
+
+$$ (x + 1)(x - 5) = x^2 - 5x + x - 5 = x^2 - 4x - 5 $$
+
+Vi jämför med $x^2 + px + q$ och ser att $p = -4$ och $q = -5$.
+
+Kontroll med $x = 0$, som ligger i intervallet: $0^2 - 4 \\cdot 0 - 5 = -5$, och $-5 < 0$. Kontroll med $x = 6$, som ligger utanför: $36 - 24 - 5 = 7$, och $7 > 0$. Det stämmer.
+
+**Svar:** $p = -4$ och $q = -5$`,
+        },
+        // ── Nya uppgifter 2026-11: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Lös olikheten $-2 < x^2 - 4x + 1 < 6$. Svara exakt.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { olikhet: '-1 < x < 1 eller 3 < x < 5', etikett: '$x$' },
+            ],
+            solution: `Den dubbla olikheten består av två villkor som båda ska gälla samtidigt:
+
+$$ x^2 - 4x + 1 > -2 \\quad \\text{och} \\quad x^2 - 4x + 1 < 6 $$
+
+Vi ritar $f(x) = x^2 - 4x + 1$, $g(x) = -2$ och $h(x) = 6$ i samma koordinatsystem. Villkoret säger att grafen till $f$ ska ligga **mellan** de två vågräta linjerna.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 204 294" width="277" height="399" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln f med minimipunkt i 2 komma minus 3 och två vågräta linjer: g, y lika med minus 2, och h, y lika med 6. Skärningarna är markerade med ringar."><line x1="0" y1="264" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="264" x2="22" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="264" x2="44" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="264" x2="66" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="264" x2="88" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="264" x2="110" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="264" x2="132" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="264" x2="154" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="264" x2="176" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="264" x2="176" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="242" x2="176" y2="242" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="220" x2="176" y2="220" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="198" x2="176" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="176" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="154" x2="176" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="176" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="176" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="176" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="176" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="176" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="176" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="178" y2="176" stroke="#1f2530" stroke-width="1.6"/><polygon points="186,176 176,171.5 176,180.5" fill="#1f2530"/><line x1="44" y1="264" x2="44" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="44,-10 39.5,0 48.5,0" fill="#1f2530"/><text x="186" y="194" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="53" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="22" y="191" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="66" y="191" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="88" y="191" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="110" y="191" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="132" y="191" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="154" y="191" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="39" y="246" font-size="12" text-anchor="end" fill="#1f2530">−3</text><text x="49" y="158" font-size="12" text-anchor="start" fill="#1f2530">1</text><text x="49" y="136" font-size="12" text-anchor="start" fill="#1f2530">2</text><text x="49" y="114" font-size="12" text-anchor="start" fill="#1f2530">3</text><text x="49" y="92" font-size="12" text-anchor="start" fill="#1f2530">4</text><text x="49" y="70" font-size="12" text-anchor="start" fill="#1f2530">5</text><text x="49" y="26" font-size="12" text-anchor="start" fill="#1f2530">7</text><path d="M15.4 2.4 L15.8 5.3 L16.3 8.2 L16.7 11.1 L17.2 13.9 L17.6 16.7 L18 19.5 L18.5 22.3 L18.9 25.1 L19.4 27.8 L19.8 30.6 L20.2 33.3 L20.7 36 L21.1 38.7 L21.6 41.4 L22 44 L22.4 46.6 L22.9 49.2 L23.3 51.8 L23.8 54.4 L24.2 57 L24.6 59.5 L25.1 62 L25.5 64.6 L26 67 L26.4 69.5 L26.8 72 L27.3 74.4 L27.7 76.8 L28.2 79.2 L28.6 81.6 L29 84 L29.5 86.3 L29.9 88.7 L30.4 91 L30.8 93.3 L31.2 95.6 L31.7 97.8 L32.1 100.1 L32.6 102.3 L33 104.5 L33.4 106.7 L33.9 108.9 L34.3 111 L34.8 113.2 L35.2 115.3 L35.6 117.4 L36.1 119.5 L36.5 121.5 L37 123.6 L37.4 125.6 L37.8 127.6 L38.3 129.6 L38.7 131.6 L39.2 133.6 L39.6 135.5 L40 137.4 L40.5 139.4 L40.9 141.2 L41.4 143.1 L41.8 145 L42.2 146.8 L42.7 148.6 L43.1 150.4 L43.6 152.2 L44 154 L44.4 155.8 L44.9 157.5 L45.3 159.2 L45.8 160.9 L46.2 162.6 L46.6 164.2 L47.1 165.9 L47.5 167.5 L48 169.1 L48.4 170.7 L48.8 172.3 L49.3 173.9 L49.7 175.4 L50.2 176.9 L50.6 178.4 L51 179.9 L51.5 181.4 L51.9 182.8 L52.4 184.3 L52.8 185.7 L53.2 187.1 L53.7 188.5 L54.1 189.8 L54.6 191.2 L55 192.5 L55.4 193.8 L55.9 195.1 L56.3 196.4 L56.8 197.6 L57.2 198.9 L57.6 200.1 L58.1 201.3 L58.5 202.5 L59 203.7 L59.4 204.8 L59.8 206 L60.3 207.1 L60.7 208.2 L61.2 209.3 L61.6 210.3 L62 211.4 L62.5 212.4 L62.9 213.4 L63.4 214.4 L63.8 215.4 L64.2 216.3 L64.7 217.3 L65.1 218.2 L65.6 219.1 L66 220 L66.4 220.9 L66.9 221.7 L67.3 222.6 L67.8 223.4 L68.2 224.2 L68.6 225 L69.1 225.7 L69.5 226.5 L70 227.2 L70.4 227.9 L70.8 228.6 L71.3 229.3 L71.7 230 L72.2 230.6 L72.6 231.2 L73 231.8 L73.5 232.4 L73.9 233 L74.4 233.5 L74.8 234.1 L75.2 234.6 L75.7 235.1 L76.1 235.6 L76.6 236.1 L77 236.5 L77.4 236.9 L77.9 237.3 L78.3 237.7 L78.8 238.1 L79.2 238.5 L79.6 238.8 L80.1 239.1 L80.5 239.5 L81 239.7 L81.4 240 L81.8 240.3 L82.3 240.5 L82.7 240.7 L83.2 240.9 L83.6 241.1 L84 241.3 L84.5 241.4 L84.9 241.6 L85.4 241.7 L85.8 241.8 L86.2 241.9 L86.7 241.9 L87.1 242 L87.6 242 L88 242 L88.4 242 L88.9 242 L89.3 241.9 L89.8 241.9 L90.2 241.8 L90.6 241.7 L91.1 241.6 L91.5 241.4 L92 241.3 L92.4 241.1 L92.8 240.9 L93.3 240.7 L93.7 240.5 L94.2 240.3 L94.6 240 L95 239.7 L95.5 239.5 L95.9 239.1 L96.4 238.8 L96.8 238.5 L97.2 238.1 L97.7 237.7 L98.1 237.3 L98.6 236.9 L99 236.5 L99.4 236.1 L99.9 235.6 L100.3 235.1 L100.8 234.6 L101.2 234.1 L101.6 233.5 L102.1 233 L102.5 232.4 L103 231.8 L103.4 231.2 L103.8 230.6 L104.3 230 L104.7 229.3 L105.2 228.6 L105.6 227.9 L106 227.2 L106.5 226.5 L106.9 225.7 L107.4 225 L107.8 224.2 L108.2 223.4 L108.7 222.6 L109.1 221.7 L109.6 220.9 L110 220 L110.4 219.1 L110.9 218.2 L111.3 217.3 L111.8 216.3 L112.2 215.4 L112.6 214.4 L113.1 213.4 L113.5 212.4 L114 211.4 L114.4 210.3 L114.8 209.3 L115.3 208.2 L115.7 207.1 L116.2 206 L116.6 204.8 L117 203.7 L117.5 202.5 L117.9 201.3 L118.4 200.1 L118.8 198.9 L119.2 197.6 L119.7 196.4 L120.1 195.1 L120.6 193.8 L121 192.5 L121.4 191.2 L121.9 189.8 L122.3 188.5 L122.8 187.1 L123.2 185.7 L123.6 184.3 L124.1 182.8 L124.5 181.4 L125 179.9 L125.4 178.4 L125.8 176.9 L126.3 175.4 L126.7 173.9 L127.2 172.3 L127.6 170.7 L128 169.1 L128.5 167.5 L128.9 165.9 L129.4 164.2 L129.8 162.6 L130.2 160.9 L130.7 159.2 L131.1 157.5 L131.6 155.8 L132 154 L132.4 152.2 L132.9 150.4 L133.3 148.6 L133.8 146.8 L134.2 145 L134.6 143.1 L135.1 141.2 L135.5 139.4 L136 137.4 L136.4 135.5 L136.8 133.6 L137.3 131.6 L137.7 129.6 L138.2 127.6 L138.6 125.6 L139 123.6 L139.5 121.5 L139.9 119.5 L140.4 117.4 L140.8 115.3 L141.2 113.2 L141.7 111 L142.1 108.9 L142.6 106.7 L143 104.5 L143.4 102.3 L143.9 100.1 L144.3 97.8 L144.8 95.6 L145.2 93.3 L145.6 91 L146.1 88.7 L146.5 86.3 L147 84 L147.4 81.6 L147.8 79.2 L148.3 76.8 L148.7 74.4 L149.2 72 L149.6 69.5 L150 67 L150.5 64.6 L150.9 62 L151.4 59.5 L151.8 57 L152.2 54.4 L152.7 51.8 L153.1 49.2 L153.6 46.6 L154 44 L154.4 41.4 L154.9 38.7 L155.3 36 L155.8 33.3 L156.2 30.6 L156.6 27.8 L157.1 25.1 L157.5 22.3 L158 19.5 L158.4 16.7 L158.8 13.9 L159.3 11.1 L159.7 8.2 L160.2 5.3 L160.6 2.4" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="13.200000000000003" y="66" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">f</tspan></text><path d="M0 44 L0.4 44 L0.9 44 L1.3 44 L1.8 44 L2.2 44 L2.6 44 L3.1 44 L3.5 44 L4 44 L4.4 44 L4.8 44 L5.3 44 L5.7 44 L6.2 44 L6.6 44 L7 44 L7.5 44 L7.9 44 L8.4 44 L8.8 44 L9.2 44 L9.7 44 L10.1 44 L10.6 44 L11 44 L11.4 44 L11.9 44 L12.3 44 L12.8 44 L13.2 44 L13.6 44 L14.1 44 L14.5 44 L15 44 L15.4 44 L15.8 44 L16.3 44 L16.7 44 L17.2 44 L17.6 44 L18 44 L18.5 44 L18.9 44 L19.4 44 L19.8 44 L20.2 44 L20.7 44 L21.1 44 L21.6 44 L22 44 L22.4 44 L22.9 44 L23.3 44 L23.8 44 L24.2 44 L24.6 44 L25.1 44 L25.5 44 L26 44 L26.4 44 L26.8 44 L27.3 44 L27.7 44 L28.2 44 L28.6 44 L29 44 L29.5 44 L29.9 44 L30.4 44 L30.8 44 L31.2 44 L31.7 44 L32.1 44 L32.6 44 L33 44 L33.4 44 L33.9 44 L34.3 44 L34.8 44 L35.2 44 L35.6 44 L36.1 44 L36.5 44 L37 44 L37.4 44 L37.8 44 L38.3 44 L38.7 44 L39.2 44 L39.6 44 L40 44 L40.5 44 L40.9 44 L41.4 44 L41.8 44 L42.2 44 L42.7 44 L43.1 44 L43.6 44 L44 44 L44.4 44 L44.9 44 L45.3 44 L45.8 44 L46.2 44 L46.6 44 L47.1 44 L47.5 44 L48 44 L48.4 44 L48.8 44 L49.3 44 L49.7 44 L50.2 44 L50.6 44 L51 44 L51.5 44 L51.9 44 L52.4 44 L52.8 44 L53.2 44 L53.7 44 L54.1 44 L54.6 44 L55 44 L55.4 44 L55.9 44 L56.3 44 L56.8 44 L57.2 44 L57.6 44 L58.1 44 L58.5 44 L59 44 L59.4 44 L59.8 44 L60.3 44 L60.7 44 L61.2 44 L61.6 44 L62 44 L62.5 44 L62.9 44 L63.4 44 L63.8 44 L64.2 44 L64.7 44 L65.1 44 L65.6 44 L66 44 L66.4 44 L66.9 44 L67.3 44 L67.8 44 L68.2 44 L68.6 44 L69.1 44 L69.5 44 L70 44 L70.4 44 L70.8 44 L71.3 44 L71.7 44 L72.2 44 L72.6 44 L73 44 L73.5 44 L73.9 44 L74.4 44 L74.8 44 L75.2 44 L75.7 44 L76.1 44 L76.6 44 L77 44 L77.4 44 L77.9 44 L78.3 44 L78.8 44 L79.2 44 L79.6 44 L80.1 44 L80.5 44 L81 44 L81.4 44 L81.8 44 L82.3 44 L82.7 44 L83.2 44 L83.6 44 L84 44 L84.5 44 L84.9 44 L85.4 44 L85.8 44 L86.2 44 L86.7 44 L87.1 44 L87.6 44 L88 44 L88.4 44 L88.9 44 L89.3 44 L89.8 44 L90.2 44 L90.6 44 L91.1 44 L91.5 44 L92 44 L92.4 44 L92.8 44 L93.3 44 L93.7 44 L94.2 44 L94.6 44 L95 44 L95.5 44 L95.9 44 L96.4 44 L96.8 44 L97.2 44 L97.7 44 L98.1 44 L98.6 44 L99 44 L99.4 44 L99.9 44 L100.3 44 L100.8 44 L101.2 44 L101.6 44 L102.1 44 L102.5 44 L103 44 L103.4 44 L103.8 44 L104.3 44 L104.7 44 L105.2 44 L105.6 44 L106 44 L106.5 44 L106.9 44 L107.4 44 L107.8 44 L108.2 44 L108.7 44 L109.1 44 L109.6 44 L110 44 L110.4 44 L110.9 44 L111.3 44 L111.8 44 L112.2 44 L112.6 44 L113.1 44 L113.5 44 L114 44 L114.4 44 L114.8 44 L115.3 44 L115.7 44 L116.2 44 L116.6 44 L117 44 L117.5 44 L117.9 44 L118.4 44 L118.8 44 L119.2 44 L119.7 44 L120.1 44 L120.6 44 L121 44 L121.4 44 L121.9 44 L122.3 44 L122.8 44 L123.2 44 L123.6 44 L124.1 44 L124.5 44 L125 44 L125.4 44 L125.8 44 L126.3 44 L126.7 44 L127.2 44 L127.6 44 L128 44 L128.5 44 L128.9 44 L129.4 44 L129.8 44 L130.2 44 L130.7 44 L131.1 44 L131.6 44 L132 44 L132.4 44 L132.9 44 L133.3 44 L133.8 44 L134.2 44 L134.6 44 L135.1 44 L135.5 44 L136 44 L136.4 44 L136.8 44 L137.3 44 L137.7 44 L138.2 44 L138.6 44 L139 44 L139.5 44 L139.9 44 L140.4 44 L140.8 44 L141.2 44 L141.7 44 L142.1 44 L142.6 44 L143 44 L143.4 44 L143.9 44 L144.3 44 L144.8 44 L145.2 44 L145.6 44 L146.1 44 L146.5 44 L147 44 L147.4 44 L147.8 44 L148.3 44 L148.7 44 L149.2 44 L149.6 44 L150 44 L150.5 44 L150.9 44 L151.4 44 L151.8 44 L152.2 44 L152.7 44 L153.1 44 L153.6 44 L154 44 L154.4 44 L154.9 44 L155.3 44 L155.8 44 L156.2 44 L156.6 44 L157.1 44 L157.5 44 L158 44 L158.4 44 L158.8 44 L159.3 44 L159.7 44 L160.2 44 L160.6 44 L161 44 L161.5 44 L161.9 44 L162.4 44 L162.8 44 L163.2 44 L163.7 44 L164.1 44 L164.6 44 L165 44 L165.4 44 L165.9 44 L166.3 44 L166.8 44 L167.2 44 L167.6 44 L168.1 44 L168.5 44 L169 44 L169.4 44 L169.8 44 L170.3 44 L170.7 44 L171.2 44 L171.6 44 L172 44 L172.5 44 L172.9 44 L173.4 44 L173.8 44 L174.2 44 L174.7 44 L175.1 44 L175.6 44 L176 44" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="174.9" y="36.30000000000001" font-size="14" text-anchor="end" fill="#4a7d3a"><tspan font-style="italic">h</tspan></text><path d="M0 220 L0.4 220 L0.9 220 L1.3 220 L1.8 220 L2.2 220 L2.6 220 L3.1 220 L3.5 220 L4 220 L4.4 220 L4.8 220 L5.3 220 L5.7 220 L6.2 220 L6.6 220 L7 220 L7.5 220 L7.9 220 L8.4 220 L8.8 220 L9.2 220 L9.7 220 L10.1 220 L10.6 220 L11 220 L11.4 220 L11.9 220 L12.3 220 L12.8 220 L13.2 220 L13.6 220 L14.1 220 L14.5 220 L15 220 L15.4 220 L15.8 220 L16.3 220 L16.7 220 L17.2 220 L17.6 220 L18 220 L18.5 220 L18.9 220 L19.4 220 L19.8 220 L20.2 220 L20.7 220 L21.1 220 L21.6 220 L22 220 L22.4 220 L22.9 220 L23.3 220 L23.8 220 L24.2 220 L24.6 220 L25.1 220 L25.5 220 L26 220 L26.4 220 L26.8 220 L27.3 220 L27.7 220 L28.2 220 L28.6 220 L29 220 L29.5 220 L29.9 220 L30.4 220 L30.8 220 L31.2 220 L31.7 220 L32.1 220 L32.6 220 L33 220 L33.4 220 L33.9 220 L34.3 220 L34.8 220 L35.2 220 L35.6 220 L36.1 220 L36.5 220 L37 220 L37.4 220 L37.8 220 L38.3 220 L38.7 220 L39.2 220 L39.6 220 L40 220 L40.5 220 L40.9 220 L41.4 220 L41.8 220 L42.2 220 L42.7 220 L43.1 220 L43.6 220 L44 220 L44.4 220 L44.9 220 L45.3 220 L45.8 220 L46.2 220 L46.6 220 L47.1 220 L47.5 220 L48 220 L48.4 220 L48.8 220 L49.3 220 L49.7 220 L50.2 220 L50.6 220 L51 220 L51.5 220 L51.9 220 L52.4 220 L52.8 220 L53.2 220 L53.7 220 L54.1 220 L54.6 220 L55 220 L55.4 220 L55.9 220 L56.3 220 L56.8 220 L57.2 220 L57.6 220 L58.1 220 L58.5 220 L59 220 L59.4 220 L59.8 220 L60.3 220 L60.7 220 L61.2 220 L61.6 220 L62 220 L62.5 220 L62.9 220 L63.4 220 L63.8 220 L64.2 220 L64.7 220 L65.1 220 L65.6 220 L66 220 L66.4 220 L66.9 220 L67.3 220 L67.8 220 L68.2 220 L68.6 220 L69.1 220 L69.5 220 L70 220 L70.4 220 L70.8 220 L71.3 220 L71.7 220 L72.2 220 L72.6 220 L73 220 L73.5 220 L73.9 220 L74.4 220 L74.8 220 L75.2 220 L75.7 220 L76.1 220 L76.6 220 L77 220 L77.4 220 L77.9 220 L78.3 220 L78.8 220 L79.2 220 L79.6 220 L80.1 220 L80.5 220 L81 220 L81.4 220 L81.8 220 L82.3 220 L82.7 220 L83.2 220 L83.6 220 L84 220 L84.5 220 L84.9 220 L85.4 220 L85.8 220 L86.2 220 L86.7 220 L87.1 220 L87.6 220 L88 220 L88.4 220 L88.9 220 L89.3 220 L89.8 220 L90.2 220 L90.6 220 L91.1 220 L91.5 220 L92 220 L92.4 220 L92.8 220 L93.3 220 L93.7 220 L94.2 220 L94.6 220 L95 220 L95.5 220 L95.9 220 L96.4 220 L96.8 220 L97.2 220 L97.7 220 L98.1 220 L98.6 220 L99 220 L99.4 220 L99.9 220 L100.3 220 L100.8 220 L101.2 220 L101.6 220 L102.1 220 L102.5 220 L103 220 L103.4 220 L103.8 220 L104.3 220 L104.7 220 L105.2 220 L105.6 220 L106 220 L106.5 220 L106.9 220 L107.4 220 L107.8 220 L108.2 220 L108.7 220 L109.1 220 L109.6 220 L110 220 L110.4 220 L110.9 220 L111.3 220 L111.8 220 L112.2 220 L112.6 220 L113.1 220 L113.5 220 L114 220 L114.4 220 L114.8 220 L115.3 220 L115.7 220 L116.2 220 L116.6 220 L117 220 L117.5 220 L117.9 220 L118.4 220 L118.8 220 L119.2 220 L119.7 220 L120.1 220 L120.6 220 L121 220 L121.4 220 L121.9 220 L122.3 220 L122.8 220 L123.2 220 L123.6 220 L124.1 220 L124.5 220 L125 220 L125.4 220 L125.8 220 L126.3 220 L126.7 220 L127.2 220 L127.6 220 L128 220 L128.5 220 L128.9 220 L129.4 220 L129.8 220 L130.2 220 L130.7 220 L131.1 220 L131.6 220 L132 220 L132.4 220 L132.9 220 L133.3 220 L133.8 220 L134.2 220 L134.6 220 L135.1 220 L135.5 220 L136 220 L136.4 220 L136.8 220 L137.3 220 L137.7 220 L138.2 220 L138.6 220 L139 220 L139.5 220 L139.9 220 L140.4 220 L140.8 220 L141.2 220 L141.7 220 L142.1 220 L142.6 220 L143 220 L143.4 220 L143.9 220 L144.3 220 L144.8 220 L145.2 220 L145.6 220 L146.1 220 L146.5 220 L147 220 L147.4 220 L147.8 220 L148.3 220 L148.7 220 L149.2 220 L149.6 220 L150 220 L150.5 220 L150.9 220 L151.4 220 L151.8 220 L152.2 220 L152.7 220 L153.1 220 L153.6 220 L154 220 L154.4 220 L154.9 220 L155.3 220 L155.8 220 L156.2 220 L156.6 220 L157.1 220 L157.5 220 L158 220 L158.4 220 L158.8 220 L159.3 220 L159.7 220 L160.2 220 L160.6 220 L161 220 L161.5 220 L161.9 220 L162.4 220 L162.8 220 L163.2 220 L163.7 220 L164.1 220 L164.6 220 L165 220 L165.4 220 L165.9 220 L166.3 220 L166.8 220 L167.2 220 L167.6 220 L168.1 220 L168.5 220 L169 220 L169.4 220 L169.8 220 L170.3 220 L170.7 220 L171.2 220 L171.6 220 L172 220 L172.5 220 L172.9 220 L173.4 220 L173.8 220 L174.2 220 L174.7 220 L175.1 220 L175.6 220 L176 220" fill="none" stroke="#c8324a" stroke-width="2.2" stroke-linejoin="round"/><text x="174.9" y="212.3" font-size="14" text-anchor="end" fill="#c8324a"><tspan font-style="italic">g</tspan></text><circle cx="22" cy="44" r="3.6" fill="#fffdf8" stroke="#1f2530" stroke-width="1.8"/><circle cx="154" cy="44" r="3.6" fill="#fffdf8" stroke="#1f2530" stroke-width="1.8"/><circle cx="66" cy="220" r="3.6" fill="#fffdf8" stroke="#1f2530" stroke-width="1.8"/><circle cx="110" cy="220" r="3.6" fill="#fffdf8" stroke="#1f2530" stroke-width="1.8"/></svg>
+
+
+
+Skärningarna läser vi av i grafen och kontrollerar algebraiskt, så att svaret blir exakt.
+
+Skärning med $g$: $x^2 - 4x + 1 = -2$. Vi adderar 2 till båda led:
+
+$$ x^2 - 4x + 3 = 0 $$
+
+*pq*-formeln ger $x = 2 \\pm \\sqrt{4 - 3} = 2 \\pm 1$, alltså $x = 1$ och $x = 3$.
+
+Skärning med $h$: $x^2 - 4x + 1 = 6$. Vi subtraherar 6 från båda led:
+
+$$ x^2 - 4x - 5 = 0 $$
+
+*pq*-formeln ger $x = 2 \\pm \\sqrt{4 + 5} = 2 \\pm 3$, alltså $x = -1$ och $x = 5$.
+
+Nu tolkar vi grafen:
+
+- $f(x) < 6$ gäller där parabeln ligger under $h$, alltså $-1 < x < 5$.
+- $f(x) > -2$ gäller där parabeln ligger över $g$. Parabeln går ned under $g$ mellan $x = 1$ och $x = 3$, så villkoret gäller när $x < 1$ och när $x > 3$.
+
+Båda villkoren gäller samtidigt på två skilda intervall: från $-1$ till $1$ och från $3$ till $5$. Gränserna ingår inte, eftersom olikheterna är stränga.
+
+Kontroll med $x = 4$: $16 - 16 + 1 = 1$, och $-2 < 1 < 6$. Kontroll med $x = 2$, som inte ska ingå: $4 - 8 + 1 = -3$, som är mindre än $-2$.
+
+**Svar:** $-1 < x < 1$ och $3 < x < 5$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar graferna till $f(x) = 4 - x^2$ och $g(x) = x^2 + x - 2$. Bestäm alla $x$ för vilka $f(x) > g(x) > 0$. Svara exakt.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 208 270" width="282" height="366" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två parabler: f är nedåtvänd med maximipunkt i 0 komma 4, g är uppåtvänd med minimipunkt strax till vänster om y-axeln. Graferna skär varandra i två punkter."><line x1="0" y1="240" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="240" x2="30" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="240" x2="60" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="240" x2="90" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="240" x2="120" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="240" x2="150" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="240" x2="180" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="180" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="180" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="180" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="180" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="180" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="180" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="180" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="180" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="180" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="182" y2="150" stroke="#1f2530" stroke-width="1.6"/><polygon points="190,150 180,145.5 180,154.5" fill="#1f2530"/><line x1="90" y1="240" x2="90" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="90,-10 85.5,0 94.5,0" fill="#1f2530"/><text x="190" y="168" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="99" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="0" y="165" font-size="12" text-anchor="middle" fill="#1f2530">−3</text><text x="60" y="165" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="85" y="184" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="85" y="124" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="85" y="94" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="85" y="64" font-size="12" text-anchor="end" fill="#1f2530">3</text><path d="M10.2 242.3 L10.8 239.1 L11.4 235.9 L12 232.8 L12.6 229.7 L13.2 226.6 L13.8 223.5 L14.4 220.5 L15 217.5 L15.6 214.5 L16.2 211.5 L16.8 208.6 L17.4 205.7 L18 202.8 L18.6 199.9 L19.2 197.1 L19.8 194.3 L20.4 191.5 L21 188.7 L21.6 186 L22.2 183.2 L22.8 180.5 L23.4 177.9 L24 175.2 L24.6 172.6 L25.2 170 L25.8 167.4 L26.4 164.8 L27 162.3 L27.6 159.8 L28.2 157.3 L28.8 154.8 L29.4 152.4 L30 150 L30.6 147.6 L31.2 145.2 L31.8 142.9 L32.4 140.6 L33 138.3 L33.6 136 L34.2 133.8 L34.8 131.6 L35.4 129.4 L36 127.2 L36.6 125.1 L37.2 122.9 L37.8 120.8 L38.4 118.8 L39 116.7 L39.6 114.7 L40.2 112.7 L40.8 110.7 L41.4 108.7 L42 106.8 L42.6 104.9 L43.2 103 L43.8 101.1 L44.4 99.3 L45 97.5 L45.6 95.7 L46.2 93.9 L46.8 92.2 L47.4 90.5 L48 88.8 L48.6 87.1 L49.2 85.5 L49.8 83.9 L50.4 82.3 L51 80.7 L51.6 79.2 L52.2 77.6 L52.8 76.1 L53.4 74.7 L54 73.2 L54.6 71.8 L55.2 70.4 L55.8 69 L56.4 67.6 L57 66.3 L57.6 65 L58.2 63.7 L58.8 62.4 L59.4 61.2 L60 60 L60.6 58.8 L61.2 57.6 L61.8 56.5 L62.4 55.4 L63 54.3 L63.6 53.2 L64.2 52.2 L64.8 51.2 L65.4 50.2 L66 49.2 L66.6 48.3 L67.2 47.3 L67.8 46.4 L68.4 45.6 L69 44.7 L69.6 43.9 L70.2 43.1 L70.8 42.3 L71.4 41.5 L72 40.8 L72.6 40.1 L73.2 39.4 L73.8 38.7 L74.4 38.1 L75 37.5 L75.6 36.9 L76.2 36.3 L76.8 35.8 L77.4 35.3 L78 34.8 L78.6 34.3 L79.2 33.9 L79.8 33.5 L80.4 33.1 L81 32.7 L81.6 32.4 L82.2 32 L82.8 31.7 L83.4 31.5 L84 31.2 L84.6 31 L85.2 30.8 L85.8 30.6 L86.4 30.4 L87 30.3 L87.6 30.2 L88.2 30.1 L88.8 30 L89.4 30 L90 30 L90.6 30 L91.2 30 L91.8 30.1 L92.4 30.2 L93 30.3 L93.6 30.4 L94.2 30.6 L94.8 30.8 L95.4 31 L96 31.2 L96.6 31.5 L97.2 31.7 L97.8 32 L98.4 32.4 L99 32.7 L99.6 33.1 L100.2 33.5 L100.8 33.9 L101.4 34.3 L102 34.8 L102.6 35.3 L103.2 35.8 L103.8 36.3 L104.4 36.9 L105 37.5 L105.6 38.1 L106.2 38.7 L106.8 39.4 L107.4 40.1 L108 40.8 L108.6 41.5 L109.2 42.3 L109.8 43.1 L110.4 43.9 L111 44.7 L111.6 45.6 L112.2 46.4 L112.8 47.3 L113.4 48.3 L114 49.2 L114.6 50.2 L115.2 51.2 L115.8 52.2 L116.4 53.2 L117 54.3 L117.6 55.4 L118.2 56.5 L118.8 57.6 L119.4 58.8 L120 60 L120.6 61.2 L121.2 62.4 L121.8 63.7 L122.4 65 L123 66.3 L123.6 67.6 L124.2 69 L124.8 70.4 L125.4 71.8 L126 73.2 L126.6 74.7 L127.2 76.1 L127.8 77.6 L128.4 79.2 L129 80.7 L129.6 82.3 L130.2 83.9 L130.8 85.5 L131.4 87.1 L132 88.8 L132.6 90.5 L133.2 92.2 L133.8 93.9 L134.4 95.7 L135 97.5 L135.6 99.3 L136.2 101.1 L136.8 103 L137.4 104.9 L138 106.8 L138.6 108.7 L139.2 110.7 L139.8 112.7 L140.4 114.7 L141 116.7 L141.6 118.8 L142.2 120.8 L142.8 122.9 L143.4 125.1 L144 127.2 L144.6 129.4 L145.2 131.6 L145.8 133.8 L146.4 136 L147 138.3 L147.6 140.6 L148.2 142.9 L148.8 145.2 L149.4 147.6 L150 150 L150.6 152.4 L151.2 154.8 L151.8 157.3 L152.4 159.8 L153 162.3 L153.6 164.8 L154.2 167.4 L154.8 170 L155.4 172.6 L156 175.2 L156.6 177.9 L157.2 180.5 L157.8 183.2 L158.4 186 L159 188.7 L159.6 191.5 L160.2 194.3 L160.8 197.1 L161.4 199.9 L162 202.8 L162.6 205.7 L163.2 208.6 L163.8 211.5 L164.4 214.5 L165 217.5 L165.6 220.5 L166.2 223.5 L166.8 226.6 L167.4 229.7 L168 232.8 L168.6 235.9 L169.2 239.1 L169.8 242.3" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="73.5" y="19.50000000000001" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">f</tspan></text><path d="M0 30 L0.6 33 L1.2 36 L1.8 38.9 L2.4 41.8 L3 44.7 L3.6 47.6 L4.2 50.4 L4.8 53.2 L5.4 56 L6 58.8 L6.6 61.5 L7.2 64.3 L7.8 67 L8.4 69.6 L9 72.3 L9.6 74.9 L10.2 77.5 L10.8 80.1 L11.4 82.7 L12 85.2 L12.6 87.7 L13.2 90.2 L13.8 92.7 L14.4 95.1 L15 97.5 L15.6 99.9 L16.2 102.3 L16.8 104.6 L17.4 106.9 L18 109.2 L18.6 111.5 L19.2 113.7 L19.8 115.9 L20.4 118.1 L21 120.3 L21.6 122.4 L22.2 124.6 L22.8 126.7 L23.4 128.7 L24 130.8 L24.6 132.8 L25.2 134.8 L25.8 136.8 L26.4 138.8 L27 140.7 L27.6 142.6 L28.2 144.5 L28.8 146.4 L29.4 148.2 L30 150 L30.6 151.8 L31.2 153.6 L31.8 155.3 L32.4 157 L33 158.7 L33.6 160.4 L34.2 162 L34.8 163.6 L35.4 165.2 L36 166.8 L36.6 168.3 L37.2 169.9 L37.8 171.4 L38.4 172.8 L39 174.3 L39.6 175.7 L40.2 177.1 L40.8 178.5 L41.4 179.9 L42 181.2 L42.6 182.5 L43.2 183.8 L43.8 185.1 L44.4 186.3 L45 187.5 L45.6 188.7 L46.2 189.9 L46.8 191 L47.4 192.1 L48 193.2 L48.6 194.3 L49.2 195.3 L49.8 196.3 L50.4 197.3 L51 198.3 L51.6 199.2 L52.2 200.2 L52.8 201.1 L53.4 201.9 L54 202.8 L54.6 203.6 L55.2 204.4 L55.8 205.2 L56.4 206 L57 206.7 L57.6 207.4 L58.2 208.1 L58.8 208.8 L59.4 209.4 L60 210 L60.6 210.6 L61.2 211.2 L61.8 211.7 L62.4 212.2 L63 212.7 L63.6 213.2 L64.2 213.6 L64.8 214 L65.4 214.4 L66 214.8 L66.6 215.1 L67.2 215.5 L67.8 215.8 L68.4 216 L69 216.3 L69.6 216.5 L70.2 216.7 L70.8 216.9 L71.4 217.1 L72 217.2 L72.6 217.3 L73.2 217.4 L73.8 217.5 L74.4 217.5 L75 217.5 L75.6 217.5 L76.2 217.5 L76.8 217.4 L77.4 217.3 L78 217.2 L78.6 217.1 L79.2 216.9 L79.8 216.7 L80.4 216.5 L81 216.3 L81.6 216 L82.2 215.8 L82.8 215.5 L83.4 215.1 L84 214.8 L84.6 214.4 L85.2 214 L85.8 213.6 L86.4 213.2 L87 212.7 L87.6 212.2 L88.2 211.7 L88.8 211.2 L89.4 210.6 L90 210 L90.6 209.4 L91.2 208.8 L91.8 208.1 L92.4 207.4 L93 206.7 L93.6 206 L94.2 205.2 L94.8 204.4 L95.4 203.6 L96 202.8 L96.6 201.9 L97.2 201.1 L97.8 200.2 L98.4 199.2 L99 198.3 L99.6 197.3 L100.2 196.3 L100.8 195.3 L101.4 194.3 L102 193.2 L102.6 192.1 L103.2 191 L103.8 189.9 L104.4 188.7 L105 187.5 L105.6 186.3 L106.2 185.1 L106.8 183.8 L107.4 182.5 L108 181.2 L108.6 179.9 L109.2 178.5 L109.8 177.1 L110.4 175.7 L111 174.3 L111.6 172.8 L112.2 171.4 L112.8 169.9 L113.4 168.3 L114 166.8 L114.6 165.2 L115.2 163.6 L115.8 162 L116.4 160.4 L117 158.7 L117.6 157 L118.2 155.3 L118.8 153.6 L119.4 151.8 L120 150 L120.6 148.2 L121.2 146.4 L121.8 144.5 L122.4 142.6 L123 140.7 L123.6 138.8 L124.2 136.8 L124.8 134.8 L125.4 132.8 L126 130.8 L126.6 128.7 L127.2 126.7 L127.8 124.6 L128.4 122.4 L129 120.3 L129.6 118.1 L130.2 115.9 L130.8 113.7 L131.4 111.5 L132 109.2 L132.6 106.9 L133.2 104.6 L133.8 102.3 L134.4 99.9 L135 97.5 L135.6 95.1 L136.2 92.7 L136.8 90.2 L137.4 87.7 L138 85.2 L138.6 82.7 L139.2 80.1 L139.8 77.5 L140.4 74.9 L141 72.3 L141.6 69.6 L142.2 67 L142.8 64.3 L143.4 61.5 L144 58.8 L144.6 56 L145.2 53.2 L145.8 50.4 L146.4 47.6 L147 44.7 L147.6 41.8 L148.2 38.9 L148.8 36 L149.4 33 L150 30 L150.6 27 L151.2 24 L151.8 20.9 L152.4 17.8 L153 14.7 L153.6 11.6 L154.2 8.4 L154.8 5.2 L155.4 2" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="160.5" y="17.99999999999999" font-size="14" text-anchor="start" fill="#4a7d3a"><tspan font-style="italic">g</tspan></text></svg>
+
+`,
+            answer: { value: 1.5, unit: '', tol: 0 },
+            delsvar: [
+                { olikhet: '1 < x < 1.5', etikett: '$x$' },
+            ],
+            solution: `Den dubbla olikheten innehåller två villkor som ska gälla samtidigt: $g(x) > 0$ och $f(x) > g(x)$. Vi bestämmer var vart och ett gäller och tar sedan det gemensamma.
+
+**Villkoret $g(x) > 0$.** Grafen till $g$ ska ligga över $x$-axeln. Nollställena får vi ur $x^2 + x - 2 = 0$, och *pq*-formeln ger
+
+$$ x = -0{,}5 \\pm \\sqrt{0{,}25 + 2} = -0{,}5 \\pm 1{,}5 $$
+
+alltså $x = -2$ och $x = 1$. Parabeln är uppåtvänd, så den ligger över $x$-axeln utanför nollställena: $x < -2$ och $x > 1$.
+
+**Villkoret $f(x) > g(x)$.** Grafen till $f$ ska ligga över grafen till $g$. Skärningarna får vi ur
+
+$$ 4 - x^2 = x^2 + x - 2 $$
+
+Vi subtraherar $4 - x^2$ från båda led och dividerar sedan båda led med 2:
+
+$$ 2x^2 + x - 6 = 0 $$
+
+$$ x^2 + 0{,}5x - 3 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = -0{,}25 \\pm \\sqrt{0{,}0625 + 3} = -0{,}25 \\pm 1{,}75 $$
+
+alltså $x = -2$ och $x = 1{,}5$. I figuren ligger $f$ över $g$ mellan skärningarna: $-2 < x < 1{,}5$.
+
+**Båda villkoren.** Till vänster om $x = -2$ är visserligen $g(x) > 0$, men där ligger $f$ under $g$. Det gemensamma området är bara $1 < x < 1{,}5$. Observera att alla tre graferna ($f$, $g$ och $x$-axeln) möts i $(-2, 0)$, så där finns inget intervall som uppfyller båda villkoren.
+
+Kontroll med $x = 1{,}2$: $f(1{,}2) = 4 - 1{,}44 = 2{,}56$ och $g(1{,}2) = 1{,}44 + 1{,}2 - 2 = 0{,}64$. Eftersom $2{,}56 > 0{,}64 > 0$ stämmer det.
+
+**Svar:** $1 < x < 1{,}5$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar graferna till $f(x) = x^2 + 1$ och $g(x) = -x^2 - 1$. Linjen $y = kx$ går genom origo. För vilka värden på $k$ skär linjen ingen av de två graferna?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 172 270" width="233" height="366" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två parabler: f är uppåtvänd med minimipunkt i 0 komma 1, g är nedåtvänd med maximipunkt i 0 komma minus 1. De är spegelbilder av varandra i origo."><line x1="0" y1="240" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="240" x2="24" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="240" x2="48" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="240" x2="72" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="240" x2="96" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="240" x2="120" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="240" x2="144" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="144" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="216" x2="144" y2="216" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="192" x2="144" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="144" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="144" x2="144" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="144" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="144" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="144" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="144" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="144" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="144" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="146" y2="120" stroke="#1f2530" stroke-width="1.6"/><polygon points="154,120 144,115.5 144,124.5" fill="#1f2530"/><line x1="72" y1="240" x2="72" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="72,-10 67.5,0 76.5,0" fill="#1f2530"/><text x="154" y="138" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="81" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="24" y="135" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="48" y="135" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="96" y="135" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="120" y="135" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="67" y="220" font-size="12" text-anchor="end" fill="#1f2530">−4</text><text x="67" y="196" font-size="12" text-anchor="end" fill="#1f2530">−3</text><text x="67" y="172" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="67" y="76" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="67" y="52" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="67" y="28" font-size="12" text-anchor="end" fill="#1f2530">4</text><path d="M24 0 L24.5 1.9 L25 3.8 L25.4 5.7 L25.9 7.5 L26.4 9.4 L26.9 11.2 L27.4 13 L27.8 14.7 L28.3 16.5 L28.8 18.2 L29.3 20 L29.8 21.7 L30.2 23.3 L30.7 25 L31.2 26.6 L31.7 28.3 L32.2 29.9 L32.6 31.4 L33.1 33 L33.6 34.6 L34.1 36.1 L34.6 37.6 L35 39.1 L35.5 40.6 L36 42 L36.5 43.4 L37 44.8 L37.4 46.2 L37.9 47.6 L38.4 49 L38.9 50.3 L39.4 51.6 L39.8 52.9 L40.3 54.2 L40.8 55.4 L41.3 56.7 L41.8 57.9 L42.2 59.1 L42.7 60.3 L43.2 61.4 L43.7 62.6 L44.2 63.7 L44.6 64.8 L45.1 65.9 L45.6 67 L46.1 68 L46.6 69 L47 70 L47.5 71 L48 72 L48.5 73 L49 73.9 L49.4 74.8 L49.9 75.7 L50.4 76.6 L50.9 77.4 L51.4 78.2 L51.8 79.1 L52.3 79.9 L52.8 80.6 L53.3 81.4 L53.8 82.1 L54.2 82.9 L54.7 83.6 L55.2 84.2 L55.7 84.9 L56.2 85.5 L56.6 86.2 L57.1 86.8 L57.6 87.4 L58.1 87.9 L58.6 88.5 L59 89 L59.5 89.5 L60 90 L60.5 90.5 L61 90.9 L61.4 91.4 L61.9 91.8 L62.4 92.2 L62.9 92.5 L63.4 92.9 L63.8 93.2 L64.3 93.5 L64.8 93.8 L65.3 94.1 L65.8 94.4 L66.2 94.6 L66.7 94.8 L67.2 95 L67.7 95.2 L68.2 95.4 L68.6 95.5 L69.1 95.7 L69.6 95.8 L70.1 95.8 L70.6 95.9 L71 96 L71.5 96 L72 96 L72.5 96 L73 96 L73.4 95.9 L73.9 95.8 L74.4 95.8 L74.9 95.7 L75.4 95.5 L75.8 95.4 L76.3 95.2 L76.8 95 L77.3 94.8 L77.8 94.6 L78.2 94.4 L78.7 94.1 L79.2 93.8 L79.7 93.5 L80.2 93.2 L80.6 92.9 L81.1 92.5 L81.6 92.2 L82.1 91.8 L82.6 91.4 L83 90.9 L83.5 90.5 L84 90 L84.5 89.5 L85 89 L85.4 88.5 L85.9 87.9 L86.4 87.4 L86.9 86.8 L87.4 86.2 L87.8 85.5 L88.3 84.9 L88.8 84.2 L89.3 83.6 L89.8 82.9 L90.2 82.1 L90.7 81.4 L91.2 80.6 L91.7 79.9 L92.2 79.1 L92.6 78.2 L93.1 77.4 L93.6 76.6 L94.1 75.7 L94.6 74.8 L95 73.9 L95.5 73 L96 72 L96.5 71 L97 70 L97.4 69 L97.9 68 L98.4 67 L98.9 65.9 L99.4 64.8 L99.8 63.7 L100.3 62.6 L100.8 61.4 L101.3 60.3 L101.8 59.1 L102.2 57.9 L102.7 56.7 L103.2 55.4 L103.7 54.2 L104.2 52.9 L104.6 51.6 L105.1 50.3 L105.6 49 L106.1 47.6 L106.6 46.2 L107 44.8 L107.5 43.4 L108 42 L108.5 40.6 L109 39.1 L109.4 37.6 L109.9 36.1 L110.4 34.6 L110.9 33 L111.4 31.4 L111.8 29.9 L112.3 28.3 L112.8 26.6 L113.3 25 L113.8 23.3 L114.2 21.7 L114.7 20 L115.2 18.2 L115.7 16.5 L116.2 14.7 L116.6 13 L117.1 11.2 L117.6 9.4 L118.1 7.5 L118.6 5.7 L119 3.8 L119.5 1.9 L120 0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="16.800000000000004" y="9.600000000000009" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">f</tspan></text><path d="M23.5 241.9 L24 240 L24.5 238.1 L25 236.2 L25.4 234.3 L25.9 232.5 L26.4 230.6 L26.9 228.8 L27.4 227 L27.8 225.3 L28.3 223.5 L28.8 221.8 L29.3 220 L29.8 218.3 L30.2 216.7 L30.7 215 L31.2 213.4 L31.7 211.7 L32.2 210.1 L32.6 208.6 L33.1 207 L33.6 205.4 L34.1 203.9 L34.6 202.4 L35 200.9 L35.5 199.4 L36 198 L36.5 196.6 L37 195.2 L37.4 193.8 L37.9 192.4 L38.4 191 L38.9 189.7 L39.4 188.4 L39.8 187.1 L40.3 185.8 L40.8 184.6 L41.3 183.3 L41.8 182.1 L42.2 180.9 L42.7 179.7 L43.2 178.6 L43.7 177.4 L44.2 176.3 L44.6 175.2 L45.1 174.1 L45.6 173 L46.1 172 L46.6 171 L47 170 L47.5 169 L48 168 L48.5 167 L49 166.1 L49.4 165.2 L49.9 164.3 L50.4 163.4 L50.9 162.6 L51.4 161.8 L51.8 160.9 L52.3 160.1 L52.8 159.4 L53.3 158.6 L53.8 157.9 L54.2 157.1 L54.7 156.4 L55.2 155.8 L55.7 155.1 L56.2 154.5 L56.6 153.8 L57.1 153.2 L57.6 152.6 L58.1 152.1 L58.6 151.5 L59 151 L59.5 150.5 L60 150 L60.5 149.5 L61 149.1 L61.4 148.6 L61.9 148.2 L62.4 147.8 L62.9 147.5 L63.4 147.1 L63.8 146.8 L64.3 146.5 L64.8 146.2 L65.3 145.9 L65.8 145.6 L66.2 145.4 L66.7 145.2 L67.2 145 L67.7 144.8 L68.2 144.6 L68.6 144.5 L69.1 144.3 L69.6 144.2 L70.1 144.2 L70.6 144.1 L71 144 L71.5 144 L72 144 L72.5 144 L73 144 L73.4 144.1 L73.9 144.2 L74.4 144.2 L74.9 144.3 L75.4 144.5 L75.8 144.6 L76.3 144.8 L76.8 145 L77.3 145.2 L77.8 145.4 L78.2 145.6 L78.7 145.9 L79.2 146.2 L79.7 146.5 L80.2 146.8 L80.6 147.1 L81.1 147.5 L81.6 147.8 L82.1 148.2 L82.6 148.6 L83 149.1 L83.5 149.5 L84 150 L84.5 150.5 L85 151 L85.4 151.5 L85.9 152.1 L86.4 152.6 L86.9 153.2 L87.4 153.8 L87.8 154.5 L88.3 155.1 L88.8 155.8 L89.3 156.4 L89.8 157.1 L90.2 157.9 L90.7 158.6 L91.2 159.4 L91.7 160.1 L92.2 160.9 L92.6 161.8 L93.1 162.6 L93.6 163.4 L94.1 164.3 L94.6 165.2 L95 166.1 L95.5 167 L96 168 L96.5 169 L97 170 L97.4 171 L97.9 172 L98.4 173 L98.9 174.1 L99.4 175.2 L99.8 176.3 L100.3 177.4 L100.8 178.6 L101.3 179.7 L101.8 180.9 L102.2 182.1 L102.7 183.3 L103.2 184.6 L103.7 185.8 L104.2 187.1 L104.6 188.4 L105.1 189.7 L105.6 191 L106.1 192.4 L106.6 193.8 L107 195.2 L107.5 196.6 L108 198 L108.5 199.4 L109 200.9 L109.4 202.4 L109.9 203.9 L110.4 205.4 L110.9 207 L111.4 208.6 L111.8 210.1 L112.3 211.7 L112.8 213.4 L113.3 215 L113.8 216.7 L114.2 218.3 L114.7 220 L115.2 221.8 L115.7 223.5 L116.2 225.3 L116.6 227 L117.1 228.8 L117.6 230.6 L118.1 232.5 L118.6 234.3 L119 236.2 L119.5 238.1 L120 240 L120.5 241.9" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="127.19999999999999" y="237.60000000000002" font-size="14" text-anchor="start" fill="#4a7d3a"><tspan font-style="italic">g</tspan></text></svg>
+
+`,
+            answer: { value: 2, unit: '', tol: 0 },
+            delsvar: [
+                { olikhet: '-2 < x < 2', etikett: '$k$' },
+            ],
+            solution: `En linje genom origo kan vridas från vågrät ($k = 0$) mot allt brantare lägen. Vågrät ligger den mellan graferna och skär ingen av dem, men blir den tillräckligt brant skär den båda. Vi söker gränsfallet, då linjen precis nuddar en parabel.
+
+**Linjen och $f$.** Gemensamma punkter finns när ekvationen $x^2 + 1 = kx$ har lösningar. Vi subtraherar $kx$ från båda led:
+
+$$ x^2 - kx + 1 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = \\frac{k}{2} \\pm \\sqrt{\\frac{k^2}{4} - 1} $$
+
+Ekvationen saknar lösning när uttrycket under rottecknet är negativt:
+
+$$ \\frac{k^2}{4} - 1 < 0 \\iff k^2 < 4 \\iff -2 < k < 2 $$
+
+**Linjen och $g$.** På samma sätt ger $-x^2 - 1 = kx$, efter att vi adderat $x^2 + 1$ till båda led, $x^2 + kx + 1 = 0$ och
+
+$$ x = -\\frac{k}{2} \\pm \\sqrt{\\frac{k^2}{4} - 1} $$
+
+Uttrycket under rottecknet är detsamma, så linjen missar $g$ för exakt samma värden på $k$. Det syns också i figuren: graferna är spegelbilder av varandra i origo, och det är linjen $y = kx$ också.
+
+**Gränsfallen.** När $k = 2$ blir rotuttrycket 0, och linjen $y = 2x$ nuddar $f$ i $(1, 2)$ och $g$ i $(-1, -2)$. Då har linjen gemensamma punkter med graferna, så $k = \\pm 2$ ingår inte.
+
+**Svar:** $-2 < k < 2$`,
+        },
+        {
+            level: 3,
+            question: `Funktionen $f(x) = -x^2 + 4x$ är definierad för $0 \\le x \\le 5$. Figuren visar grafen. Ändpunkterna ingår i grafen.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 -22 196 294" width="266" height="399" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till f på intervallet från 0 till 5: en nedåtvänd parabelbåge som börjar i origo, når maximipunkten 2 komma 4 och slutar i punkten 5 komma minus 5. Båda ändpunkterna är ifyllda."><line x1="0" y1="264" x2="0" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="264" x2="24" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="264" x2="48" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="264" x2="72" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="264" x2="96" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="264" x2="120" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="264" x2="144" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="264" x2="168" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="264" x2="168" y2="264" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="168" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="216" x2="168" y2="216" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="192" x2="168" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="168" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="144" x2="168" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="168" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="168" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="168" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="168" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="168" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="168" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="170" y2="120" stroke="#1f2530" stroke-width="1.6"/><polygon points="178,120 168,115.5 168,124.5" fill="#1f2530"/><line x1="24" y1="264" x2="24" y2="-2" stroke="#1f2530" stroke-width="1.6"/><polygon points="24,-10 19.5,0 28.5,0" fill="#1f2530"/><text x="178" y="138" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="33" y="-1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="48" y="135" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="72" y="135" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="96" y="135" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="144" y="135" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="19" y="244" font-size="12" text-anchor="end" fill="#1f2530">−5</text><text x="19" y="220" font-size="12" text-anchor="end" fill="#1f2530">−4</text><text x="19" y="196" font-size="12" text-anchor="end" fill="#1f2530">−3</text><text x="19" y="172" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="19" y="148" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="19" y="100" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="19" y="76" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="19" y="52" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="19" y="28" font-size="12" text-anchor="end" fill="#1f2530">4</text><path d="M24 120 L24.5 118.1 L25 116.2 L25.4 114.3 L25.9 112.5 L26.4 110.6 L26.9 108.8 L27.4 107 L27.8 105.3 L28.3 103.5 L28.8 101.8 L29.3 100 L29.8 98.3 L30.2 96.7 L30.7 95 L31.2 93.4 L31.7 91.7 L32.2 90.1 L32.6 88.6 L33.1 87 L33.6 85.4 L34.1 83.9 L34.6 82.4 L35 80.9 L35.5 79.4 L36 78 L36.5 76.6 L37 75.2 L37.4 73.8 L37.9 72.4 L38.4 71 L38.9 69.7 L39.4 68.4 L39.8 67.1 L40.3 65.8 L40.8 64.6 L41.3 63.3 L41.8 62.1 L42.2 60.9 L42.7 59.7 L43.2 58.6 L43.7 57.4 L44.2 56.3 L44.6 55.2 L45.1 54.1 L45.6 53 L46.1 52 L46.6 51 L47 50 L47.5 49 L48 48 L48.5 47 L49 46.1 L49.4 45.2 L49.9 44.3 L50.4 43.4 L50.9 42.6 L51.4 41.8 L51.8 40.9 L52.3 40.1 L52.8 39.4 L53.3 38.6 L53.8 37.9 L54.2 37.1 L54.7 36.4 L55.2 35.8 L55.7 35.1 L56.2 34.5 L56.6 33.8 L57.1 33.2 L57.6 32.6 L58.1 32.1 L58.6 31.5 L59 31 L59.5 30.5 L60 30 L60.5 29.5 L61 29.1 L61.4 28.6 L61.9 28.2 L62.4 27.8 L62.9 27.5 L63.4 27.1 L63.8 26.8 L64.3 26.5 L64.8 26.2 L65.3 25.9 L65.8 25.6 L66.2 25.4 L66.7 25.2 L67.2 25 L67.7 24.8 L68.2 24.6 L68.6 24.5 L69.1 24.3 L69.6 24.2 L70.1 24.2 L70.6 24.1 L71 24 L71.5 24 L72 24 L72.5 24 L73 24 L73.4 24.1 L73.9 24.2 L74.4 24.2 L74.9 24.3 L75.4 24.5 L75.8 24.6 L76.3 24.8 L76.8 25 L77.3 25.2 L77.8 25.4 L78.2 25.6 L78.7 25.9 L79.2 26.2 L79.7 26.5 L80.2 26.8 L80.6 27.1 L81.1 27.5 L81.6 27.8 L82.1 28.2 L82.6 28.6 L83 29.1 L83.5 29.5 L84 30 L84.5 30.5 L85 31 L85.4 31.5 L85.9 32.1 L86.4 32.6 L86.9 33.2 L87.4 33.8 L87.8 34.5 L88.3 35.1 L88.8 35.8 L89.3 36.4 L89.8 37.1 L90.2 37.9 L90.7 38.6 L91.2 39.4 L91.7 40.1 L92.2 40.9 L92.6 41.8 L93.1 42.6 L93.6 43.4 L94.1 44.3 L94.6 45.2 L95 46.1 L95.5 47 L96 48 L96.5 49 L97 50 L97.4 51 L97.9 52 L98.4 53 L98.9 54.1 L99.4 55.2 L99.8 56.3 L100.3 57.4 L100.8 58.6 L101.3 59.7 L101.8 60.9 L102.2 62.1 L102.7 63.3 L103.2 64.6 L103.7 65.8 L104.2 67.1 L104.6 68.4 L105.1 69.7 L105.6 71 L106.1 72.4 L106.6 73.8 L107 75.2 L107.5 76.6 L108 78 L108.5 79.4 L109 80.9 L109.4 82.4 L109.9 83.9 L110.4 85.4 L110.9 87 L111.4 88.6 L111.8 90.1 L112.3 91.7 L112.8 93.4 L113.3 95 L113.8 96.7 L114.2 98.3 L114.7 100 L115.2 101.8 L115.7 103.5 L116.2 105.3 L116.6 107 L117.1 108.8 L117.6 110.6 L118.1 112.5 L118.6 114.3 L119 116.2 L119.5 118.1 L120 120 L120.5 121.9 L121 123.9 L121.4 125.8 L121.9 127.8 L122.4 129.8 L122.9 131.9 L123.4 133.9 L123.8 136 L124.3 138.1 L124.8 140.2 L125.3 142.3 L125.8 144.4 L126.2 146.6 L126.7 148.8 L127.2 151 L127.7 153.2 L128.2 155.4 L128.6 157.7 L129.1 159.9 L129.6 162.2 L130.1 164.6 L130.6 166.9 L131 169.2 L131.5 171.6 L132 174 L132.5 176.4 L133 178.8 L133.4 181.3 L133.9 183.8 L134.4 186.2 L134.9 188.7 L135.4 191.3 L135.8 193.8 L136.3 196.4 L136.8 199 L137.3 201.6 L137.8 204.2 L138.2 206.8 L138.7 209.5 L139.2 212.2 L139.7 214.9 L140.2 217.6 L140.6 220.3 L141.1 223.1 L141.6 225.8 L142.1 228.6 L142.6 231.4 L143 234.3 L143.5 237.1 L144 240" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="98.39999999999999" y="19.199999999999996" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><circle cx="24" cy="120" r="3.6" fill="#2563c9"/><circle cx="144" cy="240" r="3.6" fill="#2563c9"/></svg>
+
+<br>a) För vilka värden på konstanten $a$ har ekvationen $f(x) = a$ exakt två lösningar?<br>b) För vilka värden på $a$ saknar ekvationen lösning?`,
+            answer: { value: 4, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', olikhet: '0 <= x < 4', etikett: '$a$' },
+                { del: 'b', olikhet: 'x < -5 eller x > 4', etikett: '$a$' },
+            ],
+            solution: `Lösningarna till $f(x) = a$ är $x$-koordinaterna där grafen och den vågräta linjen $y = a$ möts. Vi undersöker hur många gemensamma punkter det blir när linjen flyttas uppifrån och ned.
+
+Grafens viktiga punkter: startpunkten $f(0) = 0$, maximipunkten $(2, 4)$ (symmetrilinjen ligger mitt mellan nollställena 0 och 4) och slutpunkten $f(5) = -25 + 20 = -5$. Grafen stiger från $(0, 0)$ till $(2, 4)$ och sjunker sedan till $(5, -5)$.
+
+- $a > 4$: linjen ligger över maximipunkten. Ingen lösning.
+- $a = 4$: linjen nuddar maximipunkten. En lösning, $x = 2$.
+- $0 \\le a < 4$: linjen skär både den stigande och den sjunkande delen. Två lösningar. Även $a = 0$ ger två lösningar, $x = 0$ och $x = 4$, eftersom startpunkten ingår i grafen.
+- $-5 \\le a < 0$: den stigande delen ligger helt över linjen, så bara den sjunkande delen (mellan $x = 4$ och $x = 5$) skärs. En lösning. Även $a = -5$ ger en lösning, eftersom slutpunkten ingår.
+- $a < -5$: linjen ligger under hela grafen. Ingen lösning.
+
+**a)** Exakt två lösningar ges av fallet $0 \\le a < 4$.
+
+**Svar:** $0 \\le a < 4$
+
+**b)** Ingen lösning ges av fallen $a > 4$ och $a < -5$.
+
+**Svar:** $a < -5$ och $a > 4$`,
+        },
+        {
+            level: 3,
+            question: `Ett litet företag tillverkar $x$ lampor per vecka. Intäkten är $I(x) = 120x - 0{,}5x^2$ kronor och kostnaden är $K(x) = 2\\,000 + 20x$ kronor, där $2\\,000$ kr är en fast kostnad.<br>a) För vilka antal lampor går företaget med vinst?<br>b) Den fasta kostnaden ändras till $F$ kronor, medan resten av modellen är oförändrad. För vilka värden på $F$ är det möjligt för företaget att gå med vinst?`,
+            answer: { value: 5000, unit: 'kr', tol: 0 },
+            delsvar: [
+                { del: 'a', olikhet: '23 <= x <= 177', etikett: '$x$' },
+                { del: 'b', olikhet: 'x < 5000', etikett: '$F$' },
+            ],
+            solution: `Vinsten är intäkten minus kostnaden. Vi kallar den $V(x)$:
+
+$$ V(x) = I(x) - K(x) = 120x - 0{,}5x^2 - 2\\,000 - 20x = -0{,}5x^2 + 100x - 2\\,000 $$
+
+Företaget går med vinst när $V(x) > 0$.
+
+**a)** Vi ritar $y = -0{,}5x^2 + 100x - 2\\,000$ i Geogebra och tar fram nollställena:
+
+$$ x_1 \\approx 22{,}54 \\qquad x_2 \\approx 177{,}46 $$
+
+Parabeln är nedåtvänd, så $V(x) > 0$ mellan nollställena. Men $x$ är ett antal lampor och därför ett heltal. Det minsta heltalet över $22{,}54$ är 23 och det största under $177{,}46$ är 177.
+
+Kontroll vid gränserna:
+
+$$ V(22) = -0{,}5 \\cdot 484 + 2\\,200 - 2\\,000 = -42 \\qquad V(23) = -0{,}5 \\cdot 529 + 2\\,300 - 2\\,000 = 35{,}5 $$
+
+$$ V(177) = -0{,}5 \\cdot 31\\,329 + 17\\,700 - 2\\,000 = 35{,}5 \\qquad V(178) = -0{,}5 \\cdot 31\\,684 + 17\\,800 - 2\\,000 = -42 $$
+
+Med 22 och 178 lampor går företaget alltså med förlust, med 23 och 177 lampor med vinst.
+
+**Svar:** Från och med 23 till och med 177 lampor per vecka
+
+**b)** Med den fasta kostnaden $F$ blir vinsten
+
+$$ V(x) = -0{,}5x^2 + 100x - F $$
+
+Att ändra $F$ flyttar bara grafen uppåt eller nedåt; formen och symmetrilinjen är desamma. Vinst är möjlig om grafen någonstans ligger över $x$-axeln, alltså om **maximipunkten** ligger över $x$-axeln.
+
+Symmetrilinjen ligger mitt mellan nollställena från a):
+
+$$ x = \\frac{22{,}54 + 177{,}46}{2} = 100 $$
+
+Det största värdet på vinsten är därför
+
+$$ V(100) = -0{,}5 \\cdot 100^2 + 100 \\cdot 100 - F = 5\\,000 - F $$
+
+Vinst är möjlig när $5\\,000 - F > 0$, alltså när $F < 5\\,000$. Eftersom $x = 100$ är ett heltal går det att tillverka just det antalet. Är $F = 5\\,000$ blir den största vinsten 0 kr, och då går företaget inte med vinst.
+
+**Svar:** $F < 5\\,000$ kr`,
+        },
+        {
+            level: 3,
+            question: `Funktionerna $f(x) = x^2 + bx$ och $g(x) = cx$ är givna, där $b$ och $c$ är konstanter och $c > b$. Vilken är lösningen till olikheten $f(x) < g(x)$?`,
+            choices: [
+                `$x < 0$ och $x > c - b$`,
+                `$b < x < c$`,
+                `$0 < x < c - b$`,
+                `$0 < x < b - c$`,
+            ],
+            correct: 2,
+            solution: `Vi flyttar över allt till vänster led genom att subtrahera $cx$ från båda led:
+
+$$ x^2 + bx < cx \\iff x^2 + bx - cx < 0 \\iff x^2 - (c - b)x < 0 \\iff x\\bigl(x - (c - b)\\bigr) < 0 $$
+
+Vi inför $h(x) = x\\bigl(x - (c - b)\\bigr)$. Enligt nollproduktmetoden har $h$ nollställena $x = 0$ och $x = c - b$. Eftersom $c > b$ är $c - b > 0$, så nollstället $c - b$ ligger till höger om 0.
+
+Grafen till $h$ är en uppåtvänd parabel ($x^2$-termen har koefficienten 1), och den ligger **under** $x$-axeln mellan nollställena. Alltså gäller $h(x) < 0$, och därmed $f(x) < g(x)$, när $0 < x < c - b$.
+
+Samma sak syns om man ritar $f$ och $g$: båda graferna går genom origo och skär varandra igen där $x = c - b$. Mellan skärningarna ligger parabeln under linjen.
+
+Kontroll med $b = 1$ och $c = 4$: $x^2 + x < 4x \\iff x^2 - 3x < 0 \\iff 0 < x < 3$, och $c - b = 3$. Det stämmer.
+
+De andra alternativen: $x < 0$ och $x > c - b$ är lösningen till $f(x) > g(x)$. Intervallet $b < x < c$ har fel gränser (pröva $b = 1$, $c = 4$). Och eftersom $b - c < 0$ innehåller $0 < x < b - c$ inga tal alls.
+
+**Svar:** $0 < x < c - b$`,
+        },
+        {
+            level: 3,
+            question: `Olikheten $x^2 + mx + 4 < 0$, där $m$ är en konstant, har som lösning ett intervall $a < x < b$ vars längd $b - a$ är 3. Bestäm alla möjliga värden på $m$.`,
+            answer: { value: 5, unit: '', tol: 0 },
+            delsvar: [
+                { values: [-5, 5], unit: '', etikett: '$m =$' },
+            ],
+            solution: `Grafen till $f(x) = x^2 + mx + 4$ är en uppåtvänd parabel. Olikheten $f(x) < 0$ gäller där grafen ligger **under** $x$-axeln, alltså mellan nollställena. Intervallets gränser $a$ och $b$ är därför nollställena, och intervallets längd är avståndet mellan dem.
+
+Nollställena får vi ur $x^2 + mx + 4 = 0$. *pq*-formeln ger
+
+$$ x = -\\frac{m}{2} \\pm \\sqrt{\\frac{m^2}{4} - 4} $$
+
+För att det ska finnas ett intervall måste parabeln skära $x$-axeln i två punkter, alltså måste uttrycket under rottecknet vara positivt. Nollställena ligger lika långt från symmetrilinjen $x = -\\dfrac{m}{2}$, på var sin sida, så avståndet mellan dem är två gånger rotuttrycket:
+
+$$ b - a = 2\\sqrt{\\frac{m^2}{4} - 4} $$
+
+Längden ska vara 3:
+
+$$ 2\\sqrt{\\frac{m^2}{4} - 4} = 3 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\sqrt{\\frac{m^2}{4} - 4} = 1{,}5 $$
+
+Vi kvadrerar båda led:
+
+$$ \\frac{m^2}{4} - 4 = 2{,}25 $$
+
+Vi adderar 4 till båda led:
+
+$$ \\frac{m^2}{4} = 6{,}25 $$
+
+Vi multiplicerar båda led med 4:
+
+$$ m^2 = 25 $$
+
+Vi drar roten ur båda led:
+
+$$ m = \\pm\\sqrt{25} $$
+
+$$ m = \\pm 5 $$
+
+Rotuttrycket blir då $1{,}5 > 0$, så parabeln skär verkligen $x$-axeln två gånger för båda värdena.
+
+Kontroll med $m = 5$: $x^2 + 5x + 4 = (x + 1)(x + 4)$, med nollställena $-4$ och $-1$. Lösningen är $-4 < x < -1$, med längden 3. Kontroll med $m = -5$: $x^2 - 5x + 4 = (x - 1)(x - 4)$, med lösningen $1 < x < 4$ och längden 3. Båda stämmer. Graferna för $m = 5$ och $m = -5$ är spegelbilder av varandra i $y$-axeln, så det är rimligt att båda fungerar.
+
+**Svar:** $m = -5$ och $m = 5$`,
         },
     ],
 
@@ -131676,7 +141152,7 @@ Grafiskt: verktyget *Extrempunkt* i Geogebra.
                 `Nollställen`,
             ],
             correct: 2,
-            solution: `Största (eller minsta) värdet ligger i grafens extrempunkt — verktyget *Extrempunkt* markerar den och visar koordinaterna. *Nollställen* ger skärningar med *x*-axeln och *Skärning mellan två objekt* används när två grafer jämförs.
+            solution: `Största (eller minsta) värdet ligger i grafens extrempunkt. Verktyget *Extrempunkt* markerar den och visar koordinaterna. *Nollställen* ger skärningar med *x*-axeln och *Skärning mellan två objekt* används när två grafer jämförs.
 
 **Svar:** Extrempunkt`,
         },
@@ -131702,7 +141178,7 @@ det vill säga $t = 1$ (på väg upp) och $t = 5$ (på väg ner). Första gånge
 **Svar:** Efter 1 sekund.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En rektangulär inhägnad byggs mot en vägg med 40 meter staket till de tre öppna sidorna. Arean beskrivs av $A(x) = x(40 - 2x)$, där $x$ är de två lika sidorna. Bestäm den **maximala arean**. Svara i m².`,
             answer: { value: 200, unit: 'm²' },
             solution: `Grafen till $A(x) = x(40 - 2x)$ är en parabel med maximipunkt. Nollställena är $x = 0$ och $x = 20$, så maximum ligger vid $x = 10$:
@@ -131715,10 +141191,10 @@ Grafiskt: verktyget *Extrempunkt* ger maximipunkten (10, 200).
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Summan av två tal är 20. Hur stor kan talens **produkt** som mest bli?`,
             answer: { value: 100, unit: '' },
-            solution: `Nyckelinsikten: skriv produkten som en funktion av det ena talet — då blir "största produkten" en fråga om en parabels maximipunkt.
+            solution: `Nyckelinsikten: skriv produkten som en funktion av det ena talet. Då blir "största produkten" en fråga om en parabels maximipunkt.
 
 Kalla det ena talet $x$; det andra är då $20 - x$. Produkten är
 
@@ -131731,6 +141207,518 @@ $$ P(10) = 10(20 - 10) = 100 $$
 Den största produkten fås alltså när talen är lika ($10 + 10 = 20$).
 
 **Svar:** 100`,
+        },
+        {
+            level: 1,
+            question: `En boll sparkas rakt upp från marken. Grafen visar bollens höjd $h$ meter som funktion av tiden $t$ sekunder.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="4 2 250 252" width="365" height="368" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över bollens höjd h i meter som funktion av tiden t i sekunder: en parabel som börjar i origo, når en högsta punkt och sedan går ned till t-axeln igen."><line x1="61" y1="36" x2="61" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="82" y1="36" x2="82" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="103" y1="36" x2="103" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="124" y1="36" x2="124" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="145" y1="36" x2="145" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166" y1="36" x2="166" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="187" y1="36" x2="187" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="36" x2="208" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="229" y1="36" x2="229" y2="232" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="218" x2="233.2" y2="218" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="204" x2="233.2" y2="204" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="190" x2="233.2" y2="190" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="176" x2="233.2" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="162" x2="233.2" y2="162" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="148" x2="233.2" y2="148" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="134" x2="233.2" y2="134" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="120" x2="233.2" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="106" x2="233.2" y2="106" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="92" x2="233.2" y2="92" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="78" x2="233.2" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="64" x2="233.2" y2="64" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="50" x2="233.2" y2="50" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="36" x2="233.2" y2="36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="232" x2="239.2" y2="232" stroke="#1f2530" stroke-width="1.6"/><polygon points="247.2,232 237.2,227.5 237.2,236.5" fill="#1f2530"/><line x1="40" y1="232" x2="40" y2="28" stroke="#1f2530" stroke-width="1.6"/><polygon points="40,20 35.5,30 44.5,30" fill="#1f2530"/><text x="82" y="248" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="124" y="248" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="166" y="248" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="208" y="248" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="34" y="208" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="34" y="180" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="34" y="152" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="34" y="124" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="34" y="96" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="34" y="68" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="34" y="40" font-size="12" text-anchor="end" fill="#1f2530">14</text><text x="34" y="248" font-size="12" text-anchor="end" fill="#1f2530">0</text><text x="247.2" y="250" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (s)</text><text x="49" y="28" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">h</tspan> (m)</text><path d="M 40,232 L 41,227.8 L 42.1,223.7 L 43.1,219.6 L 44.2,215.6 L 45.3,211.7 L 46.3,207.7 L 47.4,203.9 L 48.4,200.1 L 49.5,196.3 L 50.5,192.6 L 51.5,189 L 52.6,185.4 L 53.6,181.8 L 54.7,178.3 L 55.8,174.9 L 56.8,171.5 L 57.8,168.2 L 58.9,164.9 L 60,161.7 L 61,158.5 L 62,155.4 L 63.1,152.3 L 64.2,149.3 L 65.2,146.3 L 66.3,143.4 L 67.3,140.5 L 68.3,137.7 L 69.4,135 L 70.5,132.3 L 71.5,129.6 L 72.6,127 L 73.6,124.5 L 74.7,122 L 75.7,119.5 L 76.8,117.2 L 77.8,114.8 L 78.8,112.5 L 79.9,110.3 L 80.9,108.1 L 82,106 L 83,103.9 L 84.1,101.9 L 85.2,99.9 L 86.2,98 L 87.3,96.2 L 88.3,94.3 L 89.3,92.6 L 90.4,90.9 L 91.5,89.2 L 92.5,87.6 L 93.5,86.1 L 94.6,84.6 L 95.7,83.1 L 96.7,81.7 L 97.8,80.4 L 98.8,79.1 L 99.8,77.9 L 100.9,76.7 L 102,75.6 L 103,74.5 L 104,73.5 L 105.1,72.5 L 106.1,71.6 L 107.2,70.7 L 108.3,69.9 L 109.3,69.1 L 110.4,68.4 L 111.4,67.8 L 112.5,67.2 L 113.5,66.6 L 114.5,66.1 L 115.6,65.7 L 116.6,65.3 L 117.7,64.9 L 118.8,64.7 L 119.8,64.4 L 120.9,64.2 L 121.9,64.1 L 123,64 L 124,64 L 125,64 L 126.1,64.1 L 127.2,64.2 L 128.2,64.4 L 129.3,64.7 L 130.3,64.9 L 131.3,65.3 L 132.4,65.7 L 133.4,66.1 L 134.5,66.6 L 135.6,67.2 L 136.6,67.8 L 137.7,68.4 L 138.7,69.1 L 139.8,69.9 L 140.8,70.7 L 141.8,71.6 L 142.9,72.5 L 143.9,73.5 L 145,74.5 L 146.1,75.6 L 147.1,76.7 L 148.2,77.9 L 149.2,79.1 L 150.3,80.4 L 151.3,81.7 L 152.3,83.1 L 153.4,84.6 L 154.4,86.1 L 155.5,87.6 L 156.6,89.2 L 157.6,90.9 L 158.7,92.6 L 159.7,94.3 L 160.8,96.2 L 161.8,98 L 162.8,99.9 L 163.9,101.9 L 164.9,103.9 L 166,106 L 167.1,108.1 L 168.1,110.3 L 169.2,112.5 L 170.2,114.8 L 171.3,117.2 L 172.3,119.5 L 173.3,122 L 174.4,124.5 L 175.5,127 L 176.5,129.6 L 177.5,132.3 L 178.6,135 L 179.7,137.7 L 180.7,140.5 L 181.8,143.4 L 182.8,146.3 L 183.8,149.3 L 184.9,152.3 L 186,155.4 L 187,158.5 L 188,161.7 L 189.1,164.9 L 190.2,168.2 L 191.2,171.5 L 192.3,174.9 L 193.3,178.3 L 194.3,181.8 L 195.4,185.4 L 196.5,189 L 197.5,192.6 L 198.5,196.3 L 199.6,200.1 L 200.7,203.9 L 201.7,207.7 L 202.8,211.7 L 203.8,215.6 L 204.8,219.6 L 205.9,223.7 L 207,227.8 L 208,232" fill="none" stroke="#2563c9" stroke-width="2.2"/></svg>
+
+Använd grafen och bestäm<br>a) bollens högsta höjd&emsp;&emsp;b) efter hur lång tid bollen landar.`,
+            answer: { value: 12, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 12, unit: 'm', etikett: 'högsta höjd' },
+                { del: 'b', value: 4, unit: 's', etikett: 'tid' },
+            ],
+            solution: `**a)** Bollen är som högst i grafens maximipunkt. Maximipunkten ligger vid $t = 2$, och dess $h$-koordinat är 12. (I Geogebra används verktyget *Extrempunkt*.)
+
+**Svar:** 12 meter
+
+**b)** Bollen landar när höjden är 0, det vill säga i nollstället längst till höger på $t$-axeln. Grafen skär $t$-axeln vid $t = 0$ (sparken) och vid $t = 4$ (landningen). (I Geogebra används verktyget *Nollställen*.)
+
+Rimligt: maximipunkten ligger mitt emellan nollställena, $\\dfrac{0 + 4}{2} = 2$.
+
+**Svar:** Efter 4 sekunder.`,
+        },
+        {
+            level: 1,
+            question: `Temperaturen i ett växthus under ett dygn beskrivs av en funktion $T(t)$. Du har ritat grafen i Geogebra och vill veta **när** temperaturen är 25 °C. Hur tar du reda på det?`,
+            choices: [
+                `Med verktyget *Extrempunkt* på grafen`,
+                `Du ritar linjen $y = 25$ och använder *Skärning mellan två objekt*`,
+                `Med verktyget *Nollställen* på grafen`,
+                `Du läser av funktionsvärdet $T(25)$`,
+            ],
+            correct: 1,
+            solution: `Frågan gäller när funktionen har ett bestämt värde, $T(t) = 25$. Då ritar man hjälplinjen $y = 25$ och tar fram skärningspunkterna mellan linjen och grafen. Skärningspunkternas $t$-koordinater är svaret.
+
+*Extrempunkt* ger den högsta eller lägsta temperaturen, *Nollställen* ger när temperaturen är 0 °C, och $T(25)$ är temperaturen vid tiden $t = 25$, inte tiden då temperaturen är 25 °C.
+
+**Svar:** Rita linjen $y = 25$ och använd *Skärning mellan två objekt*.`,
+        },
+        {
+            level: 1,
+            question: `Ett kafé säljer smörgåsar. När priset är $x$ kronor per smörgås blir vinsten per dag $V(x) = -2x^2 + 160x - 1\\,800$ kronor. Rita grafen med ett grafritande hjälpmedel och bestäm<br>a) vilket pris som ger störst vinst&emsp;&emsp;b) hur stor den största vinsten är.`,
+            answer: { value: 40, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 40, unit: 'kr', etikett: 'pris' },
+                { del: 'b', value: 1400, unit: 'kr', etikett: 'största vinst' },
+            ],
+            solution: `Grafen till $V(x)$ är en parabel med negativ $x^2$-term, så den har en maximipunkt. Verktyget *Extrempunkt* ger maximipunkten $(40;\\ 1\\,400)$.
+
+**a)** Det största värdet fås när $x = 40$.
+
+**Svar:** 40 kr per smörgås
+
+**b)** Den största vinsten är maximipunktens $y$-koordinat. Kontroll genom insättning:
+
+$$ V(40) = -2 \\cdot 40^2 + 160 \\cdot 40 - 1\\,800 = -3\\,200 + 6\\,400 - 1\\,800 = 1\\,400 $$
+
+**Svar:** 1 400 kr per dag`,
+        },
+        {
+            level: 1,
+            question: `Temperaturen utomhus en natt beskrivs av $T(t) = 0{,}5t^2 - 6t + 22$, där $T$ är temperaturen i °C och $t$ är antalet timmar efter klockan 18.00, $0 \\leq t \\leq 12$.<br>a) Vilken är nattens lägsta temperatur?<br>b) Efter hur många timmar är temperaturen 6 °C?`,
+            answer: { value: 4, unit: '°C' },
+            delsvar: [
+                { del: 'a', value: 4, unit: '°C', etikett: 'lägsta temperatur' },
+                { del: 'b', values: [4, 8], unit: 'h', etikett: '$t =$' },
+            ],
+            solution: `**a)** Grafen är en parabel med positiv $t^2$-term, så den har en minimipunkt. Verktyget *Extrempunkt* ger minimipunkten $(6, 4)$. Kontroll:
+
+$$ T(6) = 0{,}5 \\cdot 6^2 - 6 \\cdot 6 + 22 = 18 - 36 + 22 = 4 $$
+
+**Svar:** 4 °C (klockan 24.00)
+
+**b)** Vi ritar linjen $y = 6$ och använder *Skärning mellan två objekt*. Skärningspunkterna är $(4, 6)$ och $(8, 6)$. Algebraiskt:
+
+$$ 0{,}5t^2 - 6t + 22 = 6 $$
+
+$$ 0{,}5t^2 - 6t + 16 = 0 $$
+
+$$ t^2 - 12t + 32 = 0 $$
+
+$$ t = 6 \\pm \\sqrt{36 - 32} = 6 \\pm 2 $$
+
+Båda lösningarna ligger i intervallet $0 \\leq t \\leq 12$: temperaturen är 6 °C på väg ned, klockan 22.00, och på väg upp igen, klockan 02.00.
+
+**Svar:** Efter 4 timmar och efter 8 timmar.`,
+        },
+        {
+            level: 2,
+            question: `En bonde har 60 meter stängsel. Hon bygger en rektangulär inhägnad som delas i två lika stora fållor med ett mellanstaket, se figur. Hela stängslet används.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="14 14 270 176" width="366" height="239" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär inhägnad som är uppdelad i två lika stora fållor av ett mellanstaket. De tre kortsidorna har längden x och långsidan har längden y."><rect x="50" y="24" width="220" height="120" fill="rgba(74,125,58,0.10)" stroke="#1f2530" stroke-width="2"/><line x1="160" y1="24" x2="160" y2="144" stroke="#1f2530" stroke-width="2"/><text x="105" y="89" font-size="13" text-anchor="middle" fill="#5d6470">Fålla 1</text><text x="215" y="89" font-size="13" text-anchor="middle" fill="#5d6470">Fålla 2</text><line x1="34" y1="30" x2="34" y2="138" stroke="#1f2530" stroke-width="1.2"/><polygon points="34,24 30.8,31 37.2,31" fill="#1f2530"/><polygon points="34,144 30.8,137 37.2,137" fill="#1f2530"/><text x="26" y="89" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><line x1="56" y1="162" x2="264" y2="162" stroke="#1f2530" stroke-width="1.2"/><polygon points="50,162 57,158.8 57,165.2" fill="#1f2530"/><polygon points="270,162 263,158.8 263,165.2" fill="#1f2530"/><text x="160" y="182" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan></text></svg>
+
+Vilka mått ska inhägnaden ha för att den sammanlagda arean ska bli så stor som möjligt? Hur stor blir arean? Ange arean i m² som ditt numeriska svar.`,
+            answer: { value: 150, unit: 'm²' },
+            solution: `De tre kortsidorna har längden $x$ och de två långsidorna längden $y$. Stängslet ger
+
+$$ 3x + 2y = 60 \\iff y = 30 - 1{,}5x $$
+
+Arean är basen gånger höjden:
+
+$$ A(x) = x(30 - 1{,}5x) $$
+
+där $0 < x < 20$ (båda sidorna måste vara positiva). Vi ritar $A(x)$ och använder *Extrempunkt*. Maximipunkten är $(10, 150)$. Det stämmer med att maximipunkten ligger mitt emellan nollställena $x = 0$ och $x = 20$:
+
+$$ A(10) = 10 \\cdot (30 - 1{,}5 \\cdot 10) = 10 \\cdot 15 = 150 $$
+
+Långsidan blir
+
+$$ y = 30 - 1{,}5 \\cdot 10 = 30 - 15 = 15 $$
+
+Kontroll av stängslet: $3 \\cdot 10 + 2 \\cdot 15 = 60$.
+
+**Svar:** Inhägnaden ska vara 15 m lång och 10 m bred (mellanstaketet 10 m). Arean blir 150 m².`,
+        },
+        {
+            level: 2,
+            question: `En sten kastas uppåt från 1,5 meters höjd. Stenens höjd är $h(t) = 1{,}5 + 14t - 4{,}9t^2$ meter efter $t$ sekunder. Samtidigt lyfter en drönare från marken en bit bort och stiger rakt uppåt, så att dess höjd är $d(t) = 3t$ meter.<br>a) Efter hur lång tid är stenen och drönaren på samma höjd?<br>b) Vilken höjd har de då?`,
+            answer: { value: 2.4, unit: 's' },
+            delsvar: [
+                { del: 'a', value: 2.4, unit: 's', etikett: 'tid' },
+                { del: 'b', value: 7.1, unit: 'm', etikett: 'höjd' },
+            ],
+            solution: `Vi ritar båda funktionerna i samma koordinatsystem och använder *Skärning mellan två objekt*. Graferna skär varandra i två punkter:
+
+- $(-0{,}13;\\ -0{,}39)$, som har negativ tid och därför saknar mening (kastet har inte börjat),
+- $(2{,}374;\\ 7{,}122)$.
+
+Samma tid fås algebraiskt ur $h(t) = d(t)$:
+
+$$ 1{,}5 + 14t - 4{,}9t^2 = 3t $$
+
+$$ 4{,}9t^2 - 11t - 1{,}5 = 0 $$
+
+som har den positiva lösningen $t \\approx 2{,}374$.
+
+**a)** Rimligt: stenen når högst efter knappt 1,5 s och är på väg ned när drönaren hinner ikapp.
+
+**Svar:** Efter cirka 2,4 s.
+
+**b)** Höjden är skärningspunktens $y$-koordinat. Kontroll med drönarens höjd: $d(2{,}374) = 3 \\cdot 2{,}374 \\approx 7{,}12$.
+
+**Svar:** Cirka 7,1 m`,
+        },
+        {
+            level: 2,
+            question: `En teater säljer 600 biljetter per föreställning när priset är 120 kr. En undersökning visar att varje höjning av priset med 5 kr minskar antalet sålda biljetter med 20.<br>a) Teckna ett uttryck för intäkten $I(x)$ kronor när priset höjs $x$ gånger med 5 kr.<br>b) Vilket biljettpris ger störst intäkt?`,
+            answer: { value: 135, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 135, unit: 'kr', etikett: 'biljettpris' },
+            ],
+            solution: `**a)** Efter $x$ höjningar är priset $120 + 5x$ kronor och antalet sålda biljetter $600 - 20x$. Intäkten är pris gånger antal:
+
+**Svar:** $I(x) = (120 + 5x)(600 - 20x)$
+
+**b)** Vi ritar $I(x)$ och använder *Extrempunkt*. Maximipunkten är $(3;\\ 72\\,900)$. Det stämmer med att parabelns nollställen är $x = -24$ (där priset blir 0) och $x = 30$ (där ingen köper en biljett), och maximum ligger mitt emellan:
+
+$$ x = \\dfrac{-24 + 30}{2} = 3 $$
+
+Priset blir
+
+$$ 120 + 5 \\cdot 3 = 135 $$
+
+och intäkten $I(3) = 135 \\cdot 540 = 72\\,900$ kronor, att jämföra med $120 \\cdot 600 = 72\\,000$ kronor i dag.
+
+**Svar:** 135 kr`,
+        },
+        {
+            level: 2,
+            question: `En tunnel har ett tak som har formen av en parabel. Med origo mitt på vägen beskrivs taket av $y = 6 - 0{,}24x^2$, där $x$ och $y$ är i meter.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="24 14 310 210" width="453" height="307" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En tunnel med parabelformat tak, 10,0 meter bred vid vägen och 6,0 meter hög på mitten. En lastbil, 3,0 meter bred och 4,2 meter hög, sedd bakifrån, kör mitt i tunneln."><path d="M 30,170 L 30,20 L 290,20 L 290,170 L 270,170 L 270,170 L 268.2,165.6 L 266.3,161.3 L 264.5,157.1 L 262.7,153 L 260.8,148.9 L 259,144.9 L 257.2,141 L 255.3,137.1 L 253.5,133.4 L 251.7,129.7 L 249.8,126 L 248,122.5 L 246.2,119 L 244.3,115.6 L 242.5,112.3 L 240.7,109 L 238.8,105.8 L 237,102.7 L 235.2,99.6 L 233.3,96.7 L 231.5,93.8 L 229.7,90.9 L 227.8,88.2 L 226,85.5 L 224.2,82.9 L 222.3,80.4 L 220.5,77.9 L 218.7,75.5 L 216.8,73.2 L 215,71 L 213.2,68.8 L 211.3,66.7 L 209.5,64.7 L 207.7,62.8 L 205.8,60.9 L 204,59.1 L 202.2,57.4 L 200.3,55.7 L 198.5,54.2 L 196.7,52.7 L 194.8,51.2 L 193,49.9 L 191.2,48.6 L 189.3,47.4 L 187.5,46.3 L 185.7,45.2 L 183.8,44.2 L 182,43.3 L 180.2,42.4 L 178.3,41.7 L 176.5,41 L 174.7,40.3 L 172.8,39.8 L 171,39.3 L 169.2,38.9 L 167.3,38.6 L 165.5,38.3 L 163.7,38.1 L 161.8,38 L 160,38 L 158.2,38 L 156.3,38.1 L 154.5,38.3 L 152.7,38.6 L 150.8,38.9 L 149,39.3 L 147.2,39.8 L 145.3,40.3 L 143.5,41 L 141.7,41.7 L 139.8,42.4 L 138,43.3 L 136.2,44.2 L 134.3,45.2 L 132.5,46.3 L 130.7,47.4 L 128.8,48.6 L 127,49.9 L 125.2,51.2 L 123.3,52.7 L 121.5,54.2 L 119.7,55.7 L 117.8,57.4 L 116,59.1 L 114.2,60.9 L 112.3,62.8 L 110.5,64.7 L 108.7,66.7 L 106.8,68.8 L 105,71 L 103.2,73.2 L 101.3,75.5 L 99.5,77.9 L 97.7,80.4 L 95.8,82.9 L 94,85.5 L 92.2,88.2 L 90.3,90.9 L 88.5,93.8 L 86.7,96.7 L 84.8,99.6 L 83,102.7 L 81.2,105.8 L 79.3,109 L 77.5,112.3 L 75.7,115.6 L 73.8,119 L 72,122.5 L 70.2,126 L 68.3,129.7 L 66.5,133.4 L 64.7,137.1 L 62.8,141 L 61,144.9 L 59.2,148.9 L 57.3,153 L 55.5,157.1 L 53.7,161.3 L 51.8,165.6 L 50,170 Z" fill="rgba(31,37,48,0.10)" stroke="none"/><path d="M 50,170 L 51.4,166.7 L 52.8,163.5 L 54.1,160.3 L 55.5,157.1 L 56.9,154 L 58.3,150.9 L 59.6,147.9 L 61,144.9 L 62.4,142 L 63.8,139.1 L 65.1,136.2 L 66.5,133.4 L 67.9,130.6 L 69.3,127.8 L 70.6,125.1 L 72,122.5 L 73.4,119.9 L 74.8,117.3 L 76.1,114.7 L 77.5,112.3 L 78.9,109.8 L 80.3,107.4 L 81.6,105 L 83,102.7 L 84.4,100.4 L 85.8,98.1 L 87.1,95.9 L 88.5,93.8 L 89.9,91.6 L 91.3,89.6 L 92.6,87.5 L 94,85.5 L 95.4,83.6 L 96.8,81.6 L 98.1,79.8 L 99.5,77.9 L 100.9,76.1 L 102.3,74.4 L 103.6,72.7 L 105,71 L 106.4,69.4 L 107.8,67.8 L 109.1,66.2 L 110.5,64.7 L 111.9,63.3 L 113.3,61.8 L 114.6,60.5 L 116,59.1 L 117.4,57.8 L 118.8,56.6 L 120.1,55.3 L 121.5,54.2 L 122.9,53 L 124.3,51.9 L 125.6,50.9 L 127,49.9 L 128.4,48.9 L 129.8,48 L 131.1,47.1 L 132.5,46.3 L 133.9,45.4 L 135.3,44.7 L 136.6,44 L 138,43.3 L 139.4,42.6 L 140.8,42 L 142.1,41.5 L 143.5,41 L 144.9,40.5 L 146.3,40.1 L 147.6,39.7 L 149,39.3 L 150.4,39 L 151.8,38.7 L 153.1,38.5 L 154.5,38.3 L 155.9,38.2 L 157.3,38.1 L 158.6,38 L 160,38 L 161.4,38 L 162.8,38.1 L 164.1,38.2 L 165.5,38.3 L 166.9,38.5 L 168.3,38.7 L 169.6,39 L 171,39.3 L 172.4,39.7 L 173.8,40.1 L 175.1,40.5 L 176.5,41 L 177.9,41.5 L 179.3,42 L 180.6,42.6 L 182,43.3 L 183.4,44 L 184.8,44.7 L 186.1,45.4 L 187.5,46.3 L 188.9,47.1 L 190.3,48 L 191.6,48.9 L 193,49.9 L 194.4,50.9 L 195.8,51.9 L 197.1,53 L 198.5,54.2 L 199.9,55.3 L 201.3,56.6 L 202.6,57.8 L 204,59.1 L 205.4,60.5 L 206.8,61.8 L 208.1,63.3 L 209.5,64.7 L 210.9,66.2 L 212.3,67.8 L 213.6,69.4 L 215,71 L 216.4,72.7 L 217.8,74.4 L 219.1,76.1 L 220.5,77.9 L 221.9,79.8 L 223.3,81.6 L 224.6,83.6 L 226,85.5 L 227.4,87.5 L 228.8,89.6 L 230.1,91.6 L 231.5,93.8 L 232.9,95.9 L 234.3,98.1 L 235.6,100.4 L 237,102.7 L 238.4,105 L 239.8,107.4 L 241.1,109.8 L 242.5,112.3 L 243.9,114.7 L 245.3,117.3 L 246.6,119.9 L 248,122.5 L 249.4,125.1 L 250.8,127.8 L 252.1,130.6 L 253.5,133.4 L 254.9,136.2 L 256.3,139.1 L 257.6,142 L 259,144.9 L 260.4,147.9 L 261.8,150.9 L 263.1,154 L 264.5,157.1 L 265.9,160.3 L 267.3,163.5 L 268.6,166.7 L 270,170" fill="none" stroke="#1f2530" stroke-width="2"/><line x1="30" y1="170" x2="290" y2="170" stroke="#1f2530" stroke-width="2"/><rect x="124" y="159" width="14" height="11" rx="2" fill="#1f2530"/><rect x="182" y="159" width="14" height="11" rx="2" fill="#1f2530"/><rect x="127" y="77.6" width="66" height="83.4" rx="2" fill="#d9cdb6" stroke="#1f2530" stroke-width="1.6"/><line x1="160" y1="83.6" x2="160" y2="155" stroke="#1f2530" stroke-width="1.2"/><rect x="151" y="119.8" width="4" height="12" fill="#1f2530"/><rect x="165" y="119.8" width="4" height="12" fill="#1f2530"/><rect x="131" y="149" width="8" height="5" fill="#c8324a"/><rect x="181" y="149" width="8" height="5" fill="#c8324a"/><line x1="56" y1="186" x2="264" y2="186" stroke="#1f2530" stroke-width="1.2"/><polygon points="50,186 57,182.8 57,189.2" fill="#1f2530"/><polygon points="270,186 263,182.8 263,189.2" fill="#1f2530"/><text x="160" y="204" font-size="13" text-anchor="middle" fill="#1f2530">10,0 m</text><line x1="113" y1="83.6" x2="113" y2="164" stroke="#1f2530" stroke-width="1.2"/><polygon points="113,77.6 109.8,84.6 116.2,84.6" fill="#1f2530"/><polygon points="113,170 109.8,163 116.2,163" fill="#1f2530"/><text x="107" y="127.8" font-size="13" text-anchor="end" fill="#1f2530">4,2 m</text><line x1="133" y1="65.6" x2="187" y2="65.6" stroke="#1f2530" stroke-width="1.2"/><polygon points="127,65.6 134,62.39999999999999 134,68.8" fill="#1f2530"/><polygon points="193,65.6 186,62.39999999999999 186,68.8" fill="#1f2530"/><text x="160" y="59.599999999999994" font-size="13" text-anchor="middle" fill="#1f2530">3,0 m</text><line x1="274.4" y1="38" x2="166" y2="38" stroke="#5d6470" stroke-width="1" stroke-dasharray="4 3"/><line x1="283.2" y1="44" x2="283.2" y2="164" stroke="#1f2530" stroke-width="1.2"/><polygon points="283.2,38 280,45 286.4,45" fill="#1f2530"/><polygon points="283.2,170 280,163 286.4,163" fill="#1f2530"/><text x="291.2" y="108" font-size="13" text-anchor="start" fill="#1f2530">6,0 m</text></svg>
+
+a) En lastbil som är 3,0 m bred och 4,2 m hög kör mitt i tunneln. Hur stort är det lodräta avståndet mellan lastbilens övre hörn och taket?<br>b) Hur bred får en 4,2 m hög lastbil som kör mitt i tunneln högst vara?`,
+            answer: { value: 1.26, unit: 'm', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 1.26, unit: 'm', etikett: 'avstånd', tol: 0.05 },
+                { del: 'b', value: 5.48, unit: 'm', etikett: 'bredd' },
+            ],
+            solution: `**a)** Lastbilen kör mitt i tunneln, så dess övre hörn ligger vid $x = \\pm 1{,}5$. Takets höjd där är
+
+$$ y(1{,}5) = 6 - 0{,}24 \\cdot 1{,}5^2 = 6 - 0{,}24 \\cdot 2{,}25 = 6 - 0{,}54 = 5{,}46 $$
+
+Avståndet till lastbilens tak är
+
+$$ 5{,}46 - 4{,}2 = 1{,}26 $$
+
+**Svar:** Cirka 1,26 m (ungefär 1,3 m)
+
+**b)** Lastbilens övre hörn får nå högst upp till taket. Vi ritar linjen $y = 4{,}2$ och tar fram skärningarna med taket med *Skärning mellan två objekt*. Algebraiskt:
+
+$$ 6 - 0{,}24x^2 = 4{,}2 $$
+
+$$ 0{,}24x^2 = 1{,}8 $$
+
+$$ x^2 = 7{,}5 $$
+
+$$ x = \\pm\\sqrt{7{,}5} \\approx \\pm 2{,}739 $$
+
+Bredden är avståndet mellan skärningspunkterna:
+
+$$ 2 \\cdot 2{,}739 \\approx 5{,}48 $$
+
+Den bredden ger ingen marginal alls, så i praktiken måste lastbilen vara smalare. Rimligt: tunneln är 10,0 m bred vid vägen, och på 4,2 m höjd har den smalnat av.
+
+**Svar:** Högst 5,48 m, det vill säga knappt 5,5 m.`,
+        },
+        {
+            level: 2,
+            question: `En boll har höjden $h(t) = 25t - 4{,}9t^2$ meter efter $t$ sekunder. Hur tar man med ett grafritande hjälpmedel reda på **hur länge** bollen är högre än 20 meter?`,
+            choices: [
+                `Man läser av $h(20)$`,
+                `Man drar bort 20 från extrempunktens $y$-koordinat`,
+                `Man beräknar skillnaden mellan nollställena`,
+                `Man ritar $y = 20$ och beräknar skillnaden mellan skärningspunkternas $t$-koordinater`,
+            ],
+            correct: 3,
+            solution: `Bollen passerar höjden 20 meter två gånger, en gång på väg upp och en gång på väg ned. Däremellan är den högre än 20 meter. Linjen $y = 20$ skär grafen i två punkter, och tiden däremellan är skillnaden mellan deras $t$-koordinater.
+
+Med *Skärning mellan två objekt* får man $t \\approx 0{,}99$ och $t \\approx 4{,}11$, så bollen är högre än 20 meter i ungefär $4{,}11 - 0{,}99 = 3{,}12$ sekunder.
+
+$h(20)$ är höjden efter 20 sekunder, extrempunkten ger hur mycket högre än 20 meter bollen når, och nollställena ger hela flygtiden.
+
+**Svar:** Man ritar $y = 20$ och beräknar skillnaden mellan skärningspunkternas $t$-koordinater.`,
+        },
+        {
+            level: 3,
+            question: `En fontän sprutar en vattenstråle från ett munstycke som sitter 0,50 m över marken. Strålen når högst 2,3 m över marken, 1,5 m vågrätt från munstycket, se figur. Anta att strålen följer en parabel.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-14 40 316 206" width="462" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En vattenstråle lämnar ett munstycke 0,50 meter över marken. Strålens högsta punkt ligger 2,3 meter över marken, 1,5 meter vågrätt från munstycket. Sedan faller strålen ned mot marken."><line x1="20" y1="190" x2="300" y2="190" stroke="#1f2530" stroke-width="2"/><line x1="24" y1="190" x2="17" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="36" y1="190" x2="29" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="48" y1="190" x2="41" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="60" y1="190" x2="53" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="72" y1="190" x2="65" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="84" y1="190" x2="77" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="96" y1="190" x2="89" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="108" y1="190" x2="101" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="120" y1="190" x2="113" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="132" y1="190" x2="125" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="144" y1="190" x2="137" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="156" y1="190" x2="149" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="168" y1="190" x2="161" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="180" y1="190" x2="173" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="192" y1="190" x2="185" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="204" y1="190" x2="197" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="216" y1="190" x2="209" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="228" y1="190" x2="221" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="240" y1="190" x2="233" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="252" y1="190" x2="245" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="264" y1="190" x2="257" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="276" y1="190" x2="269" y2="197" stroke="#1f2530" stroke-width="1"/><line x1="288" y1="190" x2="281" y2="197" stroke="#1f2530" stroke-width="1"/><rect x="54" y="160" width="12" height="30" fill="#9aa3ad" stroke="#1f2530" stroke-width="1.4"/><rect x="51" y="156" width="18" height="5" rx="1.5" fill="#1f2530"/><path d="M 60,160 L 61.2,157.1 L 62.4,154.3 L 63.6,151.5 L 64.8,148.8 L 66,146.1 L 67.2,143.4 L 68.4,140.8 L 69.6,138.2 L 70.8,135.7 L 72,133.2 L 73.2,130.7 L 74.4,128.2 L 75.6,125.8 L 76.8,123.5 L 78,121.2 L 79.2,118.9 L 80.4,116.6 L 81.6,114.4 L 82.8,112.3 L 84,110.1 L 85.2,108 L 86.4,106 L 87.6,104 L 88.8,102 L 90,100.1 L 91.2,98.2 L 92.4,96.3 L 93.6,94.5 L 94.8,92.7 L 96,91 L 97.1,89.2 L 98.3,87.6 L 99.5,85.9 L 100.7,84.3 L 101.9,82.8 L 103.1,81.3 L 104.3,79.8 L 105.5,78.4 L 106.7,77 L 107.9,75.6 L 109.1,74.3 L 110.3,73 L 111.5,71.7 L 112.7,70.5 L 113.9,69.4 L 115.1,68.2 L 116.3,67.1 L 117.5,66.1 L 118.7,65 L 119.9,64.1 L 121.1,63.1 L 122.3,62.2 L 123.5,61.4 L 124.7,60.5 L 125.9,59.7 L 127.1,59 L 128.3,58.3 L 129.5,57.6 L 130.7,57 L 131.9,56.4 L 133.1,55.8 L 134.3,55.3 L 135.5,54.8 L 136.7,54.4 L 137.9,54 L 139.1,53.6 L 140.3,53.3 L 141.5,53 L 142.7,52.7 L 143.9,52.5 L 145.1,52.3 L 146.3,52.2 L 147.5,52.1 L 148.7,52 L 149.9,52 L 151.1,52 L 152.3,52.1 L 153.5,52.2 L 154.7,52.3 L 155.9,52.5 L 157.1,52.7 L 158.3,52.9 L 159.5,53.2 L 160.7,53.5 L 161.9,53.9 L 163.1,54.3 L 164.3,54.7 L 165.5,55.2 L 166.7,55.7 L 167.9,56.2 L 169,56.8 L 170.2,57.5 L 171.4,58.1 L 172.6,58.8 L 173.8,59.6 L 175,60.4 L 176.2,61.2 L 177.4,62 L 178.6,62.9 L 179.8,63.9 L 181,64.8 L 182.2,65.9 L 183.4,66.9 L 184.6,68 L 185.8,69.1 L 187,70.3 L 188.2,71.5 L 189.4,72.7 L 190.6,74 L 191.8,75.3 L 193,76.7 L 194.2,78.1 L 195.4,79.5 L 196.6,81 L 197.8,82.5 L 199,84 L 200.2,85.6 L 201.4,87.2 L 202.6,88.9 L 203.8,90.6 L 205,92.3 L 206.2,94.1 L 207.4,95.9 L 208.6,97.8 L 209.8,99.7 L 211,101.6 L 212.2,103.6 L 213.4,105.6 L 214.6,107.6 L 215.8,109.7 L 217,111.8 L 218.2,114 L 219.4,116.2 L 220.6,118.4 L 221.8,120.7 L 223,123 L 224.2,125.4 L 225.4,127.7 L 226.6,130.2 L 227.8,132.6 L 229,135.1 L 230.2,137.7 L 231.4,140.3 L 232.6,142.9 L 233.8,145.5 L 235,148.2 L 236.2,151 L 237.4,153.7 L 238.6,156.6 L 239.8,159.4 L 240.9,162.3 L 242.1,165.2 L 243.3,168.2 L 244.5,171.2 L 245.7,174.2 L 246.9,177.3 L 248.1,180.4 L 249.3,183.6 L 250.5,186.8 L 251.7,190" fill="none" stroke="#2563c9" stroke-width="3" stroke-linecap="round"/><line x1="150" y1="52" x2="150" y2="190" stroke="#5d6470" stroke-width="1" stroke-dasharray="4 3"/><line x1="150" y1="52" x2="15" y2="52" stroke="#5d6470" stroke-width="1" stroke-dasharray="4 3"/><line x1="27" y1="58" x2="27" y2="184" stroke="#1f2530" stroke-width="1.2"/><polygon points="27,52 23.8,59 30.2,59" fill="#1f2530"/><polygon points="27,190 23.8,183 30.2,183" fill="#1f2530"/><text x="20" y="125" font-size="13" text-anchor="end" fill="#1f2530">2,3 m</text><line x1="78" y1="166" x2="78" y2="184" stroke="#1f2530" stroke-width="1.2"/><polygon points="78,160 74.8,167 81.2,167" fill="#1f2530"/><polygon points="78,190 74.8,183 81.2,183" fill="#1f2530"/><text x="85" y="179" font-size="13" text-anchor="start" fill="#1f2530">0,50 m</text><line x1="66" y1="212" x2="144" y2="212" stroke="#1f2530" stroke-width="1.2"/><polygon points="60,212 67,208.8 67,215.2" fill="#1f2530"/><polygon points="150,212 143,208.8 143,215.2" fill="#1f2530"/><text x="105" y="230" font-size="13" text-anchor="middle" fill="#1f2530">1,5 m</text></svg>
+
+a) Hur långt från munstycket, räknat vågrätt, når strålen marken?<br>b) Ett barn som är 1,3 m långt vill stå under strålen utan att få vatten på huvudet. Inom vilket område, räknat vågrätt från munstycket, kan barnet stå?`,
+            answer: { value: 3.2, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 3.2, unit: 'm', etikett: 'avstånd' },
+                { del: 'b', values: [0.38, 2.6], unit: 'm', etikett: 'områdets gränser', tol: 0.05 },
+            ],
+            solution: `**Modell.** Vi lägger in ett koordinatsystem med origo på marken rakt under munstycket, $x$ vågrätt bort från munstycket och $y$ som höjden, båda i meter. Strålens högsta punkt är då $(1{,}5;\\ 2{,}3)$, så parabeln kan skrivas
+
+$$ y = a(x - 1{,}5)^2 + 2{,}3 $$
+
+Munstycket $(0;\\ 0{,}5)$ ligger på parabeln:
+
+$$ 0{,}5 = a(0 - 1{,}5)^2 + 2{,}3 $$
+
+$$ 2{,}25a = -1{,}8 $$
+
+$$ a = -0{,}8 $$
+
+Modellen är $y = -0{,}8(x - 1{,}5)^2 + 2{,}3$, och den gäller för $x \\geq 0$.
+
+**a)** Strålen når marken där $y = 0$. *Nollställen* ger $x \\approx -0{,}196$ och $x \\approx 3{,}196$. Algebraiskt:
+
+$$ -0{,}8(x - 1{,}5)^2 + 2{,}3 = 0 $$
+
+$$ (x - 1{,}5)^2 = 2{,}875 $$
+
+$$ x = 1{,}5 \\pm \\sqrt{2{,}875} \\approx 1{,}5 \\pm 1{,}696 $$
+
+Den negativa lösningen ligger bakom munstycket, där strålen inte finns, och förkastas.
+
+**Svar:** Cirka 3,2 m från munstycket.
+
+**b)** Barnets huvud är på höjden 1,3 m. Barnet klarar sig där strålen är högre än 1,3 m, det vill säga mellan skärningspunkterna med linjen $y = 1{,}3$:
+
+$$ -0{,}8(x - 1{,}5)^2 + 2{,}3 = 1{,}3 $$
+
+$$ (x - 1{,}5)^2 = 1{,}25 $$
+
+$$ x = 1{,}5 \\pm \\sqrt{1{,}25} \\approx 1{,}5 \\pm 1{,}118 $$
+
+det vill säga $x \\approx 0{,}382$ och $x \\approx 2{,}618$. Rimligt: området ligger symmetriskt kring högsta punkten $x = 1{,}5$, och det är ungefär 2,2 m brett, mindre än strålens hela längd 3,2 m.
+
+**Svar:** Mellan cirka 0,38 m och 2,6 m från munstycket.`,
+        },
+        {
+            level: 3,
+            question: `En rektangulär inhägnad byggs mot en lång mur, så att muren utgör den ena långsidan. Inhägnaden delas i $n$ lika stora fållor med mellanstaket som är vinkelräta mot muren. Det finns $L$ meter stängsel, och allt används.<br>a) Visa att den största möjliga arean är $\\dfrac{L^2}{4(n + 1)}$ m².<br>b) Stängslet är 120 m långt, och varje fålla ska ha arean minst 100 m². Hur många fållor kan inhägnaden som mest delas i?`,
+            answer: { value: 5, unit: 'fållor' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 5, unit: 'fållor', etikett: 'största antal' },
+            ],
+            solution: `Kalla längden på varje stängselbit som är vinkelrät mot muren för $x$ meter. Det finns $n + 1$ sådana bitar (två ytterkanter och $n - 1$ mellanstaket). Stängslet parallellt med muren blir då $L - (n + 1)x$ meter, och arean är
+
+$$ A(x) = x\\bigl(L - (n + 1)x\\bigr), \\qquad 0 < x < \\dfrac{L}{n + 1} $$
+
+**a)** $A(x)$ är en andragradsfunktion med $x^2$-koefficienten $-(n + 1) < 0$, så grafen har en maximipunkt. Nollställena är $x = 0$ och $x = \\dfrac{L}{n + 1}$, och maximipunkten ligger mitt emellan:
+
+$$ x = \\dfrac{L}{2(n + 1)} $$
+
+Stängslet parallellt med muren blir då
+
+$$ L - (n + 1) \\cdot \\dfrac{L}{2(n + 1)} = L - \\dfrac{L}{2} = \\dfrac{L}{2} $$
+
+och den största arean är
+
+$$ A_{\\max} = \\dfrac{L}{2(n + 1)} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{4(n + 1)} $$
+
+vilket skulle visas. Kontroll med en fålla, $n = 1$, och $L = 52$: den största arean blir $\\dfrac{52^2}{8} = 338$ m², samma som när hagen ritas i Geogebra.
+
+**Svar:** Den största arean är $\\dfrac{L^2}{4(n + 1)}$ m², och den fås när halva stängslet går till sidan längs muren.
+
+**b)** Fållorna är lika stora, så varje fålla får en $n$-tedel av den sammanlagda arean. Det går att ge varje fålla minst 100 m² precis när den största sammanlagda arean räcker till det, det vill säga när
+
+$$ \\dfrac{1}{n} \\cdot \\dfrac{L^2}{4(n + 1)} \\geq 100 $$
+
+Med $L = 120$ är $\\dfrac{120^2}{4} = 3\\,600$, så villkoret blir
+
+$$ \\dfrac{3\\,600}{n(n + 1)} \\geq 100 \\iff n(n + 1) \\leq 36 $$
+
+eftersom $n(n + 1) > 0$. Produkten $n(n + 1)$ växer med $n$: för $n = 5$ är den $5 \\cdot 6 = 30 \\leq 36$, och för $n = 6$ är den $6 \\cdot 7 = 42 > 36$.
+
+Kontroll: med 5 fållor är den största arean $\\dfrac{3\\,600}{6} = 600$ m², alltså 120 m² per fålla. Med 6 fållor är den $\\dfrac{3\\,600}{7} \\approx 514$ m², alltså cirka 86 m² per fålla, för lite.
+
+**Svar:** Som mest 5 fållor.`,
+        },
+        {
+            level: 3,
+            question: `En leksaksraket skjuts rakt upp med farten $v_0$ m/s. Dess höjd är $h(t) = v_0 t - 4{,}9t^2$ meter efter $t$ sekunder.<br>a) Visa att raketens högsta höjd är $\\dfrac{v_0^2}{19{,}6}$ meter.<br>b) Med hur många procent måste utgångsfarten öka för att den högsta höjden ska bli dubbelt så stor?`,
+            answer: { value: 41, unit: '%' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 41, unit: '%', etikett: 'ökning' },
+            ],
+            solution: `**a)** Nollställena fås ur
+
+$$ v_0 t - 4{,}9t^2 = 0 \\iff t(v_0 - 4{,}9t) = 0 $$
+
+det vill säga $t = 0$ och $t = \\dfrac{v_0}{4{,}9}$. Parabeln har negativ $t^2$-term, så maximipunkten ligger mitt emellan nollställena:
+
+$$ t = \\dfrac{v_0}{2 \\cdot 4{,}9} = \\dfrac{v_0}{9{,}8} $$
+
+Insättning ger den högsta höjden:
+
+$$ h\\left(\\dfrac{v_0}{9{,}8}\\right) = v_0 \\cdot \\dfrac{v_0}{9{,}8} - 4{,}9 \\cdot \\dfrac{v_0^2}{9{,}8^2} = \\dfrac{v_0^2}{9{,}8} - \\dfrac{v_0^2}{2 \\cdot 9{,}8} = \\dfrac{v_0^2}{19{,}6} $$
+
+eftersom $9{,}8^2 = 2 \\cdot 4{,}9 \\cdot 9{,}8$. Kontroll i Geogebra med $v_0 = 19{,}6$: *Extrempunkt* ger $(2;\\ 19{,}6)$, och formeln ger $\\dfrac{19{,}6^2}{19{,}6} = 19{,}6$.
+
+**b)** Kalla den nya farten $v_1$. Den högsta höjden ska bli dubbelt så stor:
+
+$$ \\dfrac{v_1^2}{19{,}6} = 2 \\cdot \\dfrac{v_0^2}{19{,}6} $$
+
+$$ v_1^2 = 2v_0^2 $$
+
+$$ v_1 = \\sqrt{2} \\cdot v_0 \\approx 1{,}414 \\cdot v_0 $$
+
+Förändringsfaktorn $1{,}414$ betyder en ökning med cirka 41 %, oberoende av hur stor $v_0$ var från början. Rimligt: höjden växer med farten i kvadrat, så det krävs mindre än en fördubbling av farten.
+
+**Svar:** Med cirka 41 %.`,
+        },
+        {
+            level: 3,
+            question: `En boll kastas från punkten där en rak backe börjar. Med origo i kastpunkten beskrivs bollens bana av $y = 1{,}2x - 0{,}1x^2$ och backen av $y = 0{,}4x$, där $x$ och $y$ är i meter, se figur.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="20 34 300 194" width="407" height="263" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En boll kastas från origo uppför en rak backe. Bollens bana är streckad och slutar på backen. Det lodräta avståndet d mellan bollen och backen är markerat."><path d="M 40,200 L 306,93.60000000000001 L 306,206 L 40,206 Z" fill="rgba(74,125,58,0.16)" stroke="none"/><line x1="40" y1="200" x2="306" y2="93.60000000000001" stroke="#4a7d3a" stroke-width="2.2"/><line x1="40" y1="200" x2="308.8" y2="200" stroke="#1f2530" stroke-width="1.6"/><polygon points="316.8,200 306.8,195.5 306.8,204.5" fill="#1f2530"/><line x1="40" y1="200" x2="40" y2="54.400000000000006" stroke="#1f2530" stroke-width="1.6"/><polygon points="40,46.400000000000006 35.5,56.400000000000006 44.5,56.400000000000006" fill="#1f2530"/><text x="316.8" y="220" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan> (m)</text><text x="49" y="52.400000000000006" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan> (m)</text><path d="M 40,200 L 41.4,198.3 L 42.8,196.7 L 44.2,195 L 45.6,193.4 L 47,191.8 L 48.4,190.2 L 49.8,188.6 L 51.2,187 L 52.6,185.4 L 54,183.9 L 55.4,182.4 L 56.8,180.8 L 58.2,179.3 L 59.6,177.9 L 61,176.4 L 62.4,174.9 L 63.8,173.5 L 65.2,172 L 66.6,170.6 L 68,169.2 L 69.4,167.8 L 70.8,166.4 L 72.2,165.1 L 73.6,163.7 L 75,162.4 L 76.4,161.1 L 77.8,159.7 L 79.2,158.4 L 80.6,157.2 L 82,155.9 L 83.4,154.6 L 84.8,153.4 L 86.2,152.2 L 87.6,151 L 89,149.8 L 90.4,148.6 L 91.8,147.4 L 93.2,146.3 L 94.6,145.1 L 96,144 L 97.4,142.9 L 98.8,141.8 L 100.2,140.7 L 101.6,139.6 L 103,138.6 L 104.4,137.5 L 105.8,136.5 L 107.2,135.5 L 108.6,134.5 L 110,133.5 L 111.4,132.5 L 112.8,131.6 L 114.2,130.6 L 115.6,129.7 L 117,128.8 L 118.4,127.9 L 119.8,127 L 121.2,126.1 L 122.6,125.2 L 124,124.4 L 125.4,123.6 L 126.8,122.7 L 128.2,121.9 L 129.6,121.2 L 131,120.4 L 132.4,119.6 L 133.8,118.9 L 135.2,118.1 L 136.6,117.4 L 138,116.7 L 139.4,116 L 140.8,115.3 L 142.2,114.7 L 143.6,114 L 145,113.4 L 146.4,112.8 L 147.8,112.1 L 149.2,111.5 L 150.6,111 L 152,110.4 L 153.4,109.8 L 154.8,109.3 L 156.2,108.8 L 157.6,108.3 L 159,107.8 L 160.4,107.3 L 161.8,106.8 L 163.2,106.4 L 164.6,105.9 L 166,105.5 L 167.4,105.1 L 168.8,104.7 L 170.2,104.3 L 171.6,103.9 L 173,103.6 L 174.4,103.2 L 175.8,102.9 L 177.2,102.6 L 178.6,102.3 L 180,102 L 181.4,101.7 L 182.8,101.5 L 184.2,101.2 L 185.6,101 L 187,100.8 L 188.4,100.6 L 189.8,100.4 L 191.2,100.2 L 192.6,100 L 194,99.9 L 195.4,99.8 L 196.8,99.6 L 198.2,99.5 L 199.6,99.5 L 201,99.4 L 202.4,99.3 L 203.8,99.3 L 205.2,99.2 L 206.6,99.2 L 208,99.2 L 209.4,99.2 L 210.8,99.2 L 212.2,99.3 L 213.6,99.3 L 215,99.4 L 216.4,99.5 L 217.8,99.5 L 219.2,99.6 L 220.6,99.8 L 222,99.9 L 223.4,100 L 224.8,100.2 L 226.2,100.4 L 227.6,100.6 L 229,100.8 L 230.4,101 L 231.8,101.2 L 233.2,101.5 L 234.6,101.7 L 236,102 L 237.4,102.3 L 238.8,102.6 L 240.2,102.9 L 241.6,103.2 L 243,103.6 L 244.4,103.9 L 245.8,104.3 L 247.2,104.7 L 248.6,105.1 L 250,105.5 L 251.4,105.9 L 252.8,106.4 L 254.2,106.8 L 255.6,107.3 L 257,107.8 L 258.4,108.3 L 259.8,108.8 L 261.2,109.3 L 262.6,109.8 L 264,110.4" fill="none" stroke="#2563c9" stroke-width="2" stroke-dasharray="6 4"/><circle cx="107.2" cy="129.5" r="6" fill="#c8324a" stroke="#1f2530" stroke-width="1"/><line x1="208" y1="105.20000000000003" x2="208" y2="126.79999999999998" stroke="#1f2530" stroke-width="1.2"/><polygon points="208,99.20000000000003 204.8,106.20000000000003 211.2,106.20000000000003" fill="#1f2530"/><polygon points="208,132.79999999999998 204.8,125.79999999999998 211.2,125.79999999999998" fill="#1f2530"/><text x="215" y="121" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">d</tspan></text><text x="252.79999999999998" y="140.88" font-size="12" text-anchor="middle" fill="#4a7d3a">backen</text><text x="54" y="79.60000000000001" font-size="12" text-anchor="start" fill="#2563c9">bollens bana</text></svg>
+
+a) Hur långt bort, räknat vågrätt, landar bollen i backen?<br>b) Hur stort är det största lodräta avståndet $d$ mellan bollen och backen under kastet?`,
+            answer: { value: 1.6, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 8, unit: 'm', etikett: 'vågrätt avstånd' },
+                { del: 'b', value: 1.6, unit: 'm', etikett: 'största $d$' },
+            ],
+            solution: `**a)** Bollen landar där banan skär backen. *Skärning mellan två objekt* ger punkterna $(0, 0)$ och $(8;\\ 3{,}2)$. Algebraiskt:
+
+$$ 1{,}2x - 0{,}1x^2 = 0{,}4x $$
+
+$$ 0{,}8x - 0{,}1x^2 = 0 $$
+
+$$ 0{,}1x(8 - x) = 0 $$
+
+Lösningen $x = 0$ är kastpunkten, så bollen landar vid $x = 8$.
+
+**Svar:** 8 m vågrätt från kastpunkten.
+
+**b)** Det lodräta avståndet mellan bollen och backen är skillnaden mellan funktionerna:
+
+$$ d(x) = (1{,}2x - 0{,}1x^2) - 0{,}4x = 0{,}8x - 0{,}1x^2, \\qquad 0 \\leq x \\leq 8 $$
+
+Vi ritar $d(x)$ och använder *Extrempunkt*, som ger $(4;\\ 1{,}6)$. Det stämmer med att maximipunkten ligger mitt emellan nollställena $x = 0$ och $x = 8$:
+
+$$ d(4) = 0{,}8 \\cdot 4 - 0{,}1 \\cdot 4^2 = 3{,}2 - 1{,}6 = 1{,}6 $$
+
+Observera att bollen är som högst vid $x = 6$ (där $y = 3{,}6$), men där är avståndet till backen bara $d(6) = 4{,}8 - 3{,}6 = 1{,}2$. Backen stiger, så det största avståndet kommer tidigare än banans högsta punkt.
+
+**Svar:** 1,6 m`,
+        },
+        {
+            level: 3,
+            question: `Funktionerna $f(x) = -x^2 + 2kx + k$ bildar en familj av parabler, en för varje värde på konstanten $k$. I Geogebra kan familjen ritas med en glidare för $k$, och då ser man maximipunkten flytta sig när $k$ ändras.<br>a) Visa att maximipunkterna för alla värden på $k$ ligger på parabeln $y = x^2 + x$.<br>b) För vilket värde på $k$ är funktionens största värde så litet som möjligt, och hur stort är det då?`,
+            answer: { value: -0.5, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -0.5, unit: '', etikett: '$k =$' },
+                { del: 'b', value: -0.25, unit: '', etikett: 'största värde' },
+            ],
+            solution: `**a)** Vi skriver om funktionen så att maximipunkten syns (kvadratkomplettering):
+
+$$ f(x) = -(x^2 - 2kx) + k = -\\bigl((x - k)^2 - k^2\\bigr) + k = -(x - k)^2 + k^2 + k $$
+
+Termen $-(x - k)^2$ är aldrig positiv och är 0 bara när $x = k$. Funktionen har alltså sitt största värde $k^2 + k$ när $x = k$, och maximipunkten är
+
+$$ (k,\\ k^2 + k) $$
+
+Maximipunktens $x$-koordinat är $x = k$, och dess $y$-koordinat är $y = k^2 + k$. Sätter vi in $k = x$ får vi
+
+$$ y = x^2 + x $$
+
+Det gäller för varje värde på $k$, så alla maximipunkter ligger på parabeln $y = x^2 + x$, vilket skulle visas. Kontroll med $k = 2$: $f(x) = -x^2 + 4x + 2$ har enligt *Extrempunkt* i Geogebra maximipunkten $(2, 6)$, och $2^2 + 2 = 6$.
+
+**Svar:** Maximipunkten är $(k,\\ k^2 + k)$, som alltid ligger på $y = x^2 + x$.
+
+**b)** Funktionens största värde är maximipunktens $y$-koordinat, $g(k) = k^2 + k$. Det är en andragradsfunktion i $k$ med positiv $k^2$-term, så den har en minimipunkt. Nollställena är
+
+$$ k^2 + k = 0 \\iff k(k + 1) = 0 \\iff k = 0 \\text{ eller } k = -1 $$
+
+och minimipunkten ligger mitt emellan:
+
+$$ k = \\dfrac{0 + (-1)}{2} = -0{,}5 $$
+
+Det minsta största värdet är
+
+$$ g(-0{,}5) = (-0{,}5)^2 + (-0{,}5) = 0{,}25 - 0{,}5 = -0{,}25 $$
+
+Det är den lägsta punkten på parabeln $y = x^2 + x$ från a), som maximipunkterna följer.
+
+**Svar:** När $k = -0{,}5$. Det största värdet är då $-0{,}25$.`,
+        },
+        {
+            level: 3,
+            question: `En rektangel ritas under parabeln $y = 9 - x^2$ så att den ena sidan ligger på $x$-axeln och de två övre hörnen ligger på parabeln, se figur.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 0 290 236" width="424" height="345" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln y = 9 minus x i kvadrat med en rektangel inskriven under bågen. Rektangelns bas ligger på x-axeln och dess övre hörn ligger på parabeln. Det övre högra hörnet är markerat P."><line x1="42" y1="14" x2="42" y2="214" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="14" x2="78" y2="214" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="114" y1="14" x2="114" y2="214" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="186" y1="14" x2="186" y2="214" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="222" y1="14" x2="222" y2="214" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="258" y1="14" x2="258" y2="214" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="194" x2="279.6" y2="194" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="174" x2="279.6" y2="174" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="154" x2="279.6" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="134" x2="279.6" y2="134" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="114" x2="279.6" y2="114" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="94" x2="279.6" y2="94" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="74" x2="279.6" y2="74" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="54" x2="279.6" y2="54" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="34" x2="279.6" y2="34" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.400000000000006" y1="14" x2="279.6" y2="14" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><rect x="103.19999999999999" y="67.80000000000001" width="93.60000000000001" height="146.2" fill="none" stroke="#c8324a" stroke-width="2"/><line x1="20.400000000000006" y1="214" x2="283.6" y2="214" stroke="#1f2530" stroke-width="1.6"/><polygon points="291.6,214 281.6,209.5 281.6,218.5" fill="#1f2530"/><line x1="150" y1="220" x2="150" y2="10" stroke="#1f2530" stroke-width="1.6"/><polygon points="150,2 145.5,12 154.5,12" fill="#1f2530"/><path d="M 42,214 L 43.4,209.5 L 44.7,205.1 L 46,200.8 L 47.4,196.5 L 48.8,192.2 L 50.1,188 L 51.5,183.9 L 52.8,179.8 L 54.1,175.8 L 55.5,171.8 L 56.9,167.9 L 58.2,164 L 59.5,160.3 L 60.9,156.5 L 62.3,152.8 L 63.6,149.2 L 65,145.6 L 66.3,142.1 L 67.6,138.7 L 69,135.3 L 70.4,131.9 L 71.7,128.6 L 73,125.4 L 74.4,122.2 L 75.8,119.1 L 77.1,116 L 78.5,113 L 79.8,110.1 L 81.1,107.2 L 82.5,104.3 L 83.9,101.5 L 85.2,98.8 L 86.6,96.1 L 87.9,93.5 L 89.3,91 L 90.6,88.5 L 91.9,86 L 93.3,83.6 L 94.7,81.3 L 96,79 L 97.3,76.8 L 98.7,74.6 L 100.1,72.5 L 101.4,70.4 L 102.8,68.5 L 104.1,66.5 L 105.4,64.6 L 106.8,62.8 L 108.2,61 L 109.5,59.3 L 110.8,57.7 L 112.2,56.1 L 113.6,54.5 L 114.9,53 L 116.3,51.6 L 117.6,50.2 L 119,48.9 L 120.3,47.6 L 121.7,46.4 L 123,45.3 L 124.3,44.2 L 125.7,43.1 L 127,42.1 L 128.4,41.2 L 129.8,40.3 L 131.1,39.5 L 132.5,38.8 L 133.8,38.1 L 135.2,37.4 L 136.5,36.8 L 137.8,36.3 L 139.2,35.8 L 140.5,35.4 L 141.9,35 L 143.3,34.7 L 144.6,34.5 L 146,34.3 L 147.3,34.1 L 148.7,34 L 150,34 L 151.3,34 L 152.7,34.1 L 154,34.3 L 155.4,34.5 L 156.8,34.7 L 158.1,35 L 159.5,35.4 L 160.8,35.8 L 162.2,36.3 L 163.5,36.8 L 164.8,37.4 L 166.2,38.1 L 167.5,38.8 L 168.9,39.5 L 170.3,40.3 L 171.6,41.2 L 173,42.1 L 174.3,43.1 L 175.7,44.2 L 177,45.3 L 178.3,46.4 L 179.7,47.6 L 181,48.9 L 182.4,50.2 L 183.8,51.6 L 185.1,53 L 186.4,54.5 L 187.8,56 L 189.2,57.7 L 190.5,59.3 L 191.8,61 L 193.2,62.8 L 194.6,64.6 L 195.9,66.5 L 197.3,68.5 L 198.6,70.4 L 199.9,72.5 L 201.3,74.6 L 202.7,76.8 L 204,79 L 205.3,81.3 L 206.7,83.6 L 208.1,86 L 209.4,88.5 L 210.8,91 L 212.1,93.5 L 213.4,96.1 L 214.8,98.8 L 216.2,101.5 L 217.5,104.3 L 218.8,107.2 L 220.2,110.1 L 221.6,113 L 222.9,116 L 224.3,119.1 L 225.6,122.2 L 226.9,125.4 L 228.3,128.6 L 229.7,131.9 L 231,135.3 L 232.3,138.7 L 233.7,142.1 L 235.1,145.6 L 236.4,149.2 L 237.8,152.8 L 239.1,156.5 L 240.4,160.3 L 241.8,164 L 243.2,167.9 L 244.5,171.8 L 245.8,175.8 L 247.2,179.8 L 248.6,183.9 L 249.9,188 L 251.3,192.2 L 252.6,196.4 L 253.9,200.8 L 255.3,205.1 L 256.6,209.5 L 258,214" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="42" y="230" font-size="12" text-anchor="middle" fill="#1f2530">−3</text><text x="78" y="230" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="114" y="230" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="186" y="230" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="222" y="230" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="258" y="230" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="144" y="178" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="144" y="138" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="144" y="98" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="144" y="58" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="291.6" y="206" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="159" y="8" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><circle cx="196.8" cy="67.80000000000001" r="3.5" fill="#c8324a"/><text x="204.8" y="60.80000000000001" font-size="13" text-anchor="start" fill="#c8324a">P</text><text x="63.60000000000001" y="28" font-size="13" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">y</tspan> = 9 − <tspan font-style="italic">x</tspan><tspan font-size="9" dy="-5">2</tspan></text></svg>
+
+a) Bestäm rektangelns största möjliga omkrets.<br>b) Bestäm med ett grafritande hjälpmedel rektangelns största möjliga area. Svara med en decimal.`,
+            answer: { value: 20, unit: '' },
+            delsvar: [
+                { del: 'a', value: 20, unit: '', etikett: 'största omkrets' },
+                { del: 'b', value: 20.8, unit: '', etikett: 'största area' },
+            ],
+            solution: `Kalla hörnet P:s $x$-koordinat för $x$, där $0 < x < 3$. Eftersom P ligger på parabeln är dess $y$-koordinat $9 - x^2$. Parabeln är symmetrisk kring $y$-axeln, så det övre vänstra hörnet ligger i $(-x,\\ 9 - x^2)$. Rektangelns bas är alltså $2x$ och dess höjd $9 - x^2$.
+
+**a)** Omkretsen är
+
+$$ O(x) = 2 \\cdot 2x + 2(9 - x^2) = -2x^2 + 4x + 18 $$
+
+Det är en andragradsfunktion med maximipunkt. Symmetrilinjen ligger vid
+
+$$ x = -\\dfrac{4}{2 \\cdot (-2)} = 1 $$
+
+och $x = 1$ ligger i intervallet $0 < x < 3$. (*Extrempunkt* ger $(1, 20)$.)
+
+$$ O(1) = -2 \\cdot 1^2 + 4 \\cdot 1 + 18 = 20 $$
+
+Rektangeln är då 2 längdenheter bred och 8 längdenheter hög.
+
+**Svar:** 20 längdenheter
+
+**b)** Arean är
+
+$$ A(x) = 2x(9 - x^2) = 18x - 2x^3 $$
+
+Det är en tredjegradsfunktion, så vi kan inte använda symmetrin hos en parabel. Vi ritar $A(x)$ för $0 < x < 3$ och använder *Extrempunkt*, som ger $(1{,}73;\\ 20{,}78)$.
+
+Rimlighetskontroll: rektangeln med störst omkrets har arean $2 \\cdot 8 = 16$, alltså mindre. Största arean fås för en bredare och lägre rektangel än största omkretsen, så de två frågorna har olika svar.
+
+**Svar:** Cirka 20,8 areaenheter`,
+        },
+        {
+            level: 3,
+            question: `Linjen $y = kx$ går genom origo, och parabeln $y = x^2 - x + 4$ ligger helt ovanför $x$-axeln. Hur många gemensamma punkter linjen och parabeln har beror på konstanten $k$.<br>a) Undersök för vilka värden på $k$ linjen och parabeln har två, en eller ingen gemensam punkt.<br>b) Bestäm koordinaterna för de punkter där en linje genom origo tangerar parabeln.<br>c) Avgör i vilka kvadranter skärningspunkterna ligger när linjen skär parabeln i två punkter.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', values: [-5, 3], unit: '', etikett: 'gränsvärden på $k$' },
+                { del: 'b', values: [-2, 2], unit: '', etikett: '$x$-koordinater' },
+                { del: 'c' },
+            ],
+            solution: `De gemensamma punkterna har $x$-koordinater som uppfyller
+
+$$ x^2 - x + 4 = kx \\iff x^2 - (1 + k)x + 4 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = \\dfrac{1 + k}{2} \\pm \\sqrt{\\left(\\frac{1 + k}{2}\\right)^2 - 4} $$
+
+**a)** Antalet lösningar avgörs av uttrycket under rottecknet, $D = \\dfrac{(1 + k)^2}{4} - 4$. Det är noll när
+
+$$ (1 + k)^2 = 16 \\iff 1 + k = \\pm 4 \\iff k = 3 \\text{ eller } k = -5 $$
+
+Som funktion av $k$ är $D$ en parabel med positiv $k^2$-term och nollställena $k = -5$ och $k = 3$. Den är alltså positiv utanför nollställena och negativ mellan dem. (Med en glidare för $k$ i Geogebra syns samma sak: linjen tangerar parabeln vid $k = 3$ och $k = -5$.)
+
+**Svar:** Två gemensamma punkter när $k < -5$ eller $k > 3$, en gemensam punkt när $k = -5$ eller $k = 3$, ingen gemensam punkt när $-5 < k < 3$.
+
+**b)** Vid tangering är $D = 0$, och då är $x = \\dfrac{1 + k}{2}$.
+
+$k = 3$ ger $x = \\dfrac{1 + 3}{2} = 2$ och $y = 3 \\cdot 2 = 6$. Kontroll i parabeln: $2^2 - 2 + 4 = 6$.
+
+$k = -5$ ger $x = \\dfrac{1 - 5}{2} = -2$ och $y = -5 \\cdot (-2) = 10$. Kontroll i parabeln: $(-2)^2 + 2 + 4 = 10$.
+
+**Svar:** $(2, 6)$ och $(-2, 10)$
+
+**c)** Båda skärningspunkterna ligger på parabeln, som ligger helt ovanför $x$-axeln, så båda har positiv $y$-koordinat. Det återstår att avgöra tecknet på $x$-koordinaterna.
+
+Eftersom $D = \\left(\\dfrac{1 + k}{2}\\right)^2 - 4$ är mindre än $\\left(\\dfrac{1 + k}{2}\\right)^2$ är $\\sqrt{D}$ mindre än avståndet mellan $\\dfrac{1 + k}{2}$ och 0. Att lägga till eller dra ifrån $\\sqrt{D}$ kan därför inte byta tecken på $\\dfrac{1 + k}{2}$, så båda $x$-koordinaterna har samma tecken som $\\dfrac{1 + k}{2}$.
+
+- $k > 3$: då är $\\dfrac{1 + k}{2} > 2 > 0$, så båda $x$-koordinaterna är positiva. Båda punkterna ligger i första kvadranten. Exempel: $k = 4$ ger $x = 1$ och $x = 4$.
+- $k < -5$: då är $\\dfrac{1 + k}{2} < -2 < 0$, så båda $x$-koordinaterna är negativa. Båda punkterna ligger i andra kvadranten. Exempel: $k = -6$ ger $x = -4$ och $x = -1$.
+
+Linjen kan alltså aldrig skära parabeln i två olika kvadranter.
+
+**Svar:** Båda skärningspunkterna ligger i första kvadranten när $k > 3$ och i andra kvadranten när $k < -5$.`,
         },
     ],
 

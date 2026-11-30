@@ -1747,8 +1747,10 @@ i `kopplingsschema.js`; läs dem innan du ändrar något.
   efter Nationella prov i huvudmenyn. Det är en rullgardin med tre grupper,
   byggda som Ämne-menyns grupper (`.lab-nav-dd-grupp`): **Verktyg**
   (sedan 2026-11-20 i tre undermenyer, en tredje menynivå: **Matematik** med
-  Sannolikhetskalkylator, Sannolikhetshörnan och Geobräda, **Fysik** med Rita
-  kopplingsschema och **Lärarverktyg** med Slumpa grupper; ett nytt verktyg
+  Sannolikhetskalkylator, Sannolikhetshörnan, Geobräda och Slumpa uppgifter,
+  **Fysik** med Rita kopplingsschema och Slumpa uppgifter (samma verktyg, med
+  `?amne=matematik` respektive `?amne=fysik`) och **Lärarverktyg** med Slumpa
+  grupper; ett nytt verktyg
   läggs i rätt undermeny på alla sidor, och verktygen står i bokstavsordning
   i varje undermeny (Geobräda före Sannolikhetshörnan och
   Sannolikhetskalkylator), på startsidan också; den
@@ -1906,6 +1908,33 @@ beskrivs i filhuvudet. Teoriavsnittet `ma2c-4.2` länkar hit.
   `fb-lansering.md`, `ig-lansering.md` och `nyhetsbrev.md`.
 - Öka `?v=` på skriptet när det ändras. FAQ:n i JSON-LD ska vara ordagrant
   samma som de synliga frågorna.
+
+### Slumpa uppgifter (slumpa-uppgifter.html)
+
+Verktyg för elever och lärare (2026-11-30): `slumpa-uppgifter.html` +
+`slumpa-uppgifter.js`, med uppgiftsbanken `data/uppgiftsbank.js`. Man väljer
+kurs, ett eller flera kapitel och en eller flera svårighetsgrader (Grund,
+Mellan, Avancerad), och sidan slumpar fram uppgifter ur `data/ovningar.js`.
+Verktyget ligger under Resurser > Verktyg > Matematik och > Fysik.
+
+- **Varje övning har ett id** i uppgiftsbanken, `<källavsnitt>-<g|m|a><nr>`
+  (`ma1c-4.8-m3` = tredje Mellan-övningen i ma1c-4.8), och en lista över
+  kurserna och avsnitten den visas i. Banken räknas fram vid sidladdning ur
+  övningarna och aliaskartorna, så ingenting skrivs för hand: en ny övning
+  blir slumpbar av sig själv, och 1b-kurserna och de delade
+  kraftmomentsavsnitten får sina övningar via källkursen. Lägg nya övningar
+  SIST i avsnittets lista, annars flyttas id:na efter dem (en delad länk
+  med `&u=` pekar då på andra uppgifter). Formatet står i filhuvudet.
+- **Renderingen och rättningen är kopior** av katalogens (markdown-kedjan,
+  `checkAnswer`, delsvar, värdesiffror). Ändras de i `katalog.html` ska
+  `slumpa-uppgifter.js` följa med. Olikhetssvar rättas inte, och
+  pennlösningarna nås via länken till avsnittet.
+- **Adressen speglar valet och uppgifterna** (`?kurs=ma1c&kap=4,5&niva=g,m
+  &antal=5&u=…`), så Kopiera länk ger hela klassen samma uppgifter.
+- `node .claude/verify-uppgiftsbank.js` kontrollerar id:na och varnar för
+  övningar som inte hör till någon kurs i katalogen.
+- FAQ:n i JSON-LD ska vara ordagrant samma som de synliga frågorna. Öka
+  `?v=` på skriptet när det ändras.
 
 ## Besöksstatistik
 

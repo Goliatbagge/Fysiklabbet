@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Slumpa uppgifter i matematik och fysik — Fysiklabbet</title>
+<meta name="description" content="Slumpa fram övningsuppgifter i matematik och fysik på gymnasienivå. Välj kurs, ett eller flera kapitel och svårighetsgrad, så väljs uppgifterna slumpvis ur över 4 000 övningar med svar och lösningsförslag.">
+<link rel="canonical" href="https://fysiklabbet.se/slumpa-uppgifter.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fysiklabbet">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Slumpa uppgifter i matematik och fysik">
+<meta property="og:description" content="Välj kurs, kapitel och svårighetsgrad, så slumpas övningsuppgifter fram med svar och lösningsförslag.">
+<meta property="og:url" content="https://fysiklabbet.se/slumpa-uppgifter.html">
+<meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slumpa uppgifter i matematik och fysik">
+<meta name="twitter:description" content="Välj kurs, kapitel och svårighetsgrad, så slumpas övningsuppgifter fram med svar och lösningsförslag.">
+<meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Slumpa uppgifter",
+   "alternateName": ["Uppgiftsslumpare", "Slumpade övningsuppgifter"],
+   "url": "https://fysiklabbet.se/slumpa-uppgifter.html",
+   "description": "Slumpa fram övningsuppgifter i matematik och fysik på gymnasienivå. Välj kurs, kapitel och svårighetsgrad, så väljs uppgifterna slumpvis med svar och lösningsförslag.",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Webbläsare",
+   "inLanguage": "sv",
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SEK" },
+   "audience": { "@type": "EducationalAudience", "educationalRole": ["student", "teacher"] }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Fysiklabbet", "item": "https://fysiklabbet.se/" },
+    { "@type": "ListItem", "position": 2, "name": "Slumpa uppgifter", "item": "https://fysiklabbet.se/slumpa-uppgifter.html" }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Var kommer uppgifterna ifrån?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Uppgifterna är övningarna som hör till genomgångarna på Fysiklabbet. Varje uppgift har ett svar och ett lösningsförslag, och de flesta rättas direkt när du skriver in ditt svar." }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan jag dela samma uppgifter med hela klassen?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Ja. Tryck på Kopiera länk när uppgifterna är slumpade. Alla som öppnar länken får exakt samma uppgifter i samma ordning." }
+    },
+    {
+     "@type": "Question",
+     "name": "Vad betyder Grund, Mellan och Avancerad?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Grund är uppgifter där du använder en formel eller ett begrepp i taget. Mellan kombinerar flera steg eller samband. Avancerad är längre problem som kräver att du själv lägger upp lösningen." }
+    },
+    {
+     "@type": "Question",
+     "name": "Kostar verktyget något?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Nej. Verktyget är gratis och kräver inget konto." }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script>window.__CB = String(Date.now());</script>
+<script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
+<!--
+  Slumpa uppgifter (2026-11-30). Nås via Resurser > Slumpa uppgifter >
+  Fysik/Matematik i huvudmenyn (?amne=fysik / ?amne=matematik).
+
+  Eleven eller läraren väljer kurs, ett eller flera kapitel och en eller
+  flera svårighetsgrader, och sidan slumpar fram uppgifter ur övningarna i
+  data/ovningar.js. Varje övning har ett id i uppgiftsbanken
+  (data/uppgiftsbank.js, se filhuvudet där), som också säger vilka kurser
+  och avsnitt den hör till. Logiken och renderingen finns i
+  slumpa-uppgifter.js. Öka ?v= på skriptet när det ändras.
+-->
+<style>
+[hidden] { display: none !important; }
+.su-sida { max-width: 1240px; margin: 0 auto; padding: 22px 22px 56px; }
+.su-topp h1 {
+    font-family: var(--lab-font-display); font-weight: 400;
+    font-size: clamp(32px, 4vw, 46px); line-height: 1.05; margin: 0;
+}
+.su-topp h1 em { color: var(--lab-accent); }
+.su-topp p { margin: 8px 0 0; color: var(--lab-ink-soft); max-width: 62ch; font-size: 16px; }
+.su-yta {
+    display: grid; grid-template-columns: 340px minmax(0, 1fr);
+    gap: 28px; margin-top: 26px; align-items: start;
+}
+
+/* --- Valpanelen --- */
+.su-val {
+    position: sticky; top: 14px;
+    max-height: calc(100vh - 28px); overflow-y: auto;
+    background: var(--lab-bg-panel);
+    border: 1px solid var(--lab-line-strong);
+    border-radius: 6px;
+    padding: 6px 18px 18px;
+}
+.su-steg { padding: 14px 0 12px; border-bottom: 1px solid var(--lab-line); }
+.su-steg:last-of-type { border-bottom: 0; }
+.su-steg-rubrik {
+    display: flex; align-items: baseline; gap: 10px;
+    font-family: var(--lab-font-mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--lab-ink-muted); margin: 0 0 10px;
+}
+.su-steg-nr { color: var(--lab-accent); font-weight: 500; }
+.su-steg-rubrik .su-lankar { margin-left: auto; letter-spacing: 0.04em; text-transform: none; }
+.su-lank {
+    font: inherit; background: none; border: 0; padding: 0 0 0 8px;
+    color: var(--lab-accent-2); text-decoration: underline; text-underline-offset: 3px;
+    cursor: pointer;
+}
+.su-amne { display: flex; gap: 6px; margin-bottom: 10px; }
+.su-chip {
+    font: 500 14px var(--lab-font-body, inherit);
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--lab-line-strong);
+    background: transparent; color: var(--lab-ink); cursor: pointer;
+}
+.su-chip:hover { border-color: var(--lab-ink); }
+.su-chip.is-on { background: var(--lab-ink); border-color: var(--lab-ink); color: var(--lab-bg-panel); }
+.su-kurser { display: flex; flex-wrap: wrap; gap: 6px; }
+.su-lista { list-style: none; margin: 0; padding: 0; }
+.su-lista label {
+    display: flex; align-items: baseline; gap: 9px;
+    padding: 6px 8px; margin: 0 -8px; border-radius: 4px;
+    cursor: pointer; font-size: 15px; line-height: 1.3;
+}
+.su-lista label:hover { background: var(--lab-bg); }
+.su-lista input { accent-color: var(--lab-accent-2); transform: translateY(1px); flex: none; }
+.su-lista .su-nr { font-family: var(--lab-font-mono); font-size: 12.5px; color: var(--lab-accent); min-width: 1.3em; }
+.su-lista .su-antal { margin-left: auto; padding-left: 8px; font-family: var(--lab-font-mono); font-size: 11.5px; color: var(--lab-ink-muted); white-space: nowrap; }
+.su-lista .is-tom { opacity: 0.45; }
+.su-niva-1 input { accent-color: #4a8757; }
+.su-niva-2 input { accent-color: #a85a1a; }
+.su-niva-3 input { accent-color: var(--lab-accent); }
+.su-antalrad { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.su-antalrad select {
+    font: inherit; color: var(--lab-ink); background: var(--lab-bg-panel);
+    border: 1px solid var(--lab-line-strong); border-radius: 3px; padding: 5px 6px;
+}
+.su-summa { font-family: var(--lab-font-mono); font-size: 12px; color: var(--lab-ink-muted); margin: 14px 0 10px; }
+.su-slumpa {
+    width: 100%;
+    font: 600 15px inherit; letter-spacing: 0.02em;
+    color: #fff; background: var(--lab-accent-2);
+    border: 1px solid var(--lab-accent-2); border-radius: 4px;
+    padding: 11px 16px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+}
+.su-slumpa:hover:not(:disabled) { filter: brightness(1.08); }
+.su-slumpa:disabled { opacity: 0.4; cursor: default; }
+
+/* --- Uppgifterna --- */
+.su-resultat-huvud {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    margin: 0 0 14px;
+}
+.su-resultat-huvud h2 {
+    font-family: var(--lab-font-display); font-weight: 400; font-size: 28px; margin: 0;
+    margin-right: auto;
+}
+.su-tom {
+    border: 1px dashed var(--lab-line-strong); border-radius: 6px;
+    padding: 44px 28px; text-align: center; color: var(--lab-ink-muted);
+    font-family: var(--lab-font-display); font-size: 24px; line-height: 1.3;
+}
+.su-kalla {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+    font-size: 13.5px; color: var(--lab-ink-soft); margin: -2px 0 12px;
+}
+.su-kalla a { color: var(--lab-accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.su-id { font-family: var(--lab-font-mono); font-size: 11.5px; color: var(--lab-ink-muted); margin-left: auto; }
+.su-penna { font-size: 13.5px; color: var(--lab-ink-muted); margin: 10px 0 0; }
+.su-penna a { color: var(--lab-accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.su-kort { scroll-margin-top: 16px; }
+.su-kort.is-ny { animation: su-in 0.45s ease; }
+@keyframes su-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* --- Text om verktyget --- */
+.su-om { border-top: 1px solid var(--lab-line-strong); background: var(--lab-bg-panel); }
+.su-om-inner { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; color: var(--lab-ink-soft); font-size: 16.5px; line-height: 1.7; }
+.su-om h2 { font-family: var(--lab-font-display); font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--lab-ink); margin: 44px 0 12px; }
+.su-om h2:first-child { margin-top: 0; }
+.su-om p { margin: 0 0 14px; }
+.su-om ol { padding-left: 1.3em; }
+.su-om li { margin-bottom: 8px; }
+.su-om details { border-bottom: 1px solid var(--lab-line); padding: 12px 0; }
+.su-om summary { cursor: pointer; color: var(--lab-ink); font-weight: 600; }
+.su-om details p { margin: 8px 0 0; }
+
+@media (max-width: 899px) {
+    .su-sida { padding: 16px 16px 40px; }
+    .su-yta { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .su-val { position: static; max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { .su-kort.is-ny { animation: none; } }
+@media print {
+    .lab-header, .su-val, .su-resultat-huvud button, .lab-ovning-buttons, .su-om, .lab-sidfot, .su-id { display: none !important; }
+    .su-yta { display: block; margin: 0; }
+    .su-sida { padding: 0; max-width: none; }
+    .su-topp p { display: none; }
+    .lab-ovning { break-inside: avoid; }
+}
+</style>
+</head>
+<body class="laborans">
+<div class="lab-header">
+  <div class="lab-header-inner">
+    <a class="lab-logo" href="index.html">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <g transform="rotate(-24 18 18)">
+          <ellipse cx="18" cy="18" rx="15" ry="6" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="28.04" cy="13.54" r="1.9" fill="var(--lab-accent)" />
+        </g>
+        <circle cx="18" cy="18" r="2.8" fill="var(--lab-accent)" />
+      </svg>
+      <span class="lab-logo-text">Fysiklabbet</span>
+    </a>
+    <nav class="lab-nav" aria-label="Huvudnavigation">
+      <a href="index.html">Start</a>
+      <div class="lab-nav-dd">
+        <button type="button" class="lab-nav-dd-trigger" aria-haspopup="true">Ämne <svg class="lab-nav-dd-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+        <div class="lab-nav-dd-menu">
+          <div class="lab-nav-dd-grupp">
+            <button type="button" class="lab-nav-dd-grupp-trigger">Fysik <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+            <div class="lab-nav-dd-undermeny">
+              <a href="katalog.html#fy1">Nivå 1</a>
+              <a href="katalog.html#fy2">Nivå 2</a>
+            </div>
+          </div>
+          <div class="lab-nav-dd-grupp">
+            <button type="button" class="lab-nav-dd-grupp-trigger">Matematik <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+            <div class="lab-nav-dd-undermeny">
+              <a href="katalog.html#ma1b">Nivå 1b</a>
+              <a href="katalog.html#ma1c">Nivå 1c</a>
+              <a href="katalog.html#ma2b">Nivå 2b</a>
+              <a href="katalog.html#ma2c">Nivå 2c</a>
+            </div>
+          </div>
+          <div class="lab-nav-dd-grupp">
+            <button type="button" class="lab-nav-dd-grupp-trigger">Matematik – fortsättning <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+            <div class="lab-nav-dd-undermeny">
+              <a href="katalog.html#ma3b">Nivå 1b</a>
+              <a href="katalog.html#ma3c">Nivå 1c</a>
+              <a href="katalog.html#ma4">Nivå 2</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="simuleringar.html">Simuleringar</a>
+      <div class="lab-nav-dd">
+          <button type="button" class="lab-nav-dd-trigger" aria-haspopup="true">
+              Nationella prov
+              <svg class="lab-nav-dd-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+          </button>
+          <div class="lab-nav-dd-menu lab-nav-dd-menu--kort">
+              <a href="np.html?amne=fysik">Fysik</a>
+              <a href="np.html?amne=matematik">Matematik</a>
+          </div>
+      </div>
+      <div class="lab-nav-dd">
+        <button type="button" class="lab-nav-dd-trigger aktiv" aria-haspopup="true">
+          Resurser
+          <svg class="lab-nav-dd-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <div class="lab-nav-dd-menu">
+          <div class="lab-nav-dd-grupp">
+            <button type="button" class="lab-nav-dd-grupp-trigger">
+              Verktyg
+              <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+            </button>
+            <div class="lab-nav-dd-undermeny">
+              <div class="lab-nav-dd-grupp">
+                  <button type="button" class="lab-nav-dd-grupp-trigger">Matematik <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+                  <div class="lab-nav-dd-undermeny">
+                      <a href="geobrada.html">Geobräda</a>
+                      <a href="sannolikhetshornan.html">Sannolikhetshörnan</a>
+                      <a href="sannolikhetskalkylator.html">Sannolikhetskalkylator</a>
+                      <a href="slumpa-uppgifter.html?amne=matematik">Slumpa uppgifter</a>
+                  </div>
+              </div>
+              <div class="lab-nav-dd-grupp">
+                  <button type="button" class="lab-nav-dd-grupp-trigger">Fysik <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+                  <div class="lab-nav-dd-undermeny">
+                      <a href="kopplingsschema.html">Rita kopplingsschema</a>
+                      <a href="slumpa-uppgifter.html?amne=fysik">Slumpa uppgifter</a>
+                  </div>
+              </div>
+              <div class="lab-nav-dd-grupp">
+                  <button type="button" class="lab-nav-dd-grupp-trigger">Lärarverktyg <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+                  <div class="lab-nav-dd-undermeny">
+                      <a href="slumpa-grupper.html">Slumpa grupper</a>
+                  </div>
+              </div>
+            </div>
+          </div>
+          <div class="lab-nav-dd-grupp">
+            <button type="button" class="lab-nav-dd-grupp-trigger">
+              Övningsblad
+              <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+            </button>
+            <div class="lab-nav-dd-undermeny">
+              <a href="ovningsblad.html#fysik">Fysik</a>
+              <a href="ovningsblad.html#matematik">Matematik</a>
+            </div>
+          </div>
+          <div class="lab-nav-dd-grupp">
+            <button type="button" class="lab-nav-dd-grupp-trigger">
+              Sammanfattningar
+              <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+            </button>
+            <div class="lab-nav-dd-undermeny">
+              <a href="sammanfattningar.html?amne=fysik">Fysik</a>
+              <a href="sammanfattningar.html?amne=matematik">Matematik</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="nyheter.html">Fysiknyheter</a>
+      <a href="om.html">Om</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </div>
+</div>
+
+<main class="su-sida" id="verktyget">
+  <header class="su-topp">
+    <h1>Slumpa <em>uppgifter</em></h1>
+    <p>Välj kurs, kapitel och svårighetsgrad, så slumpas uppgifter fram ur övningarna på Fysiklabbet. Varje uppgift har svar och lösningsförslag.</p>
+  </header>
+
+  <div class="su-yta">
+    <aside class="su-val" aria-label="Välj uppgifter">
+      <section class="su-steg">
+        <h2 class="su-steg-rubrik"><span class="su-steg-nr">1</span> Kurs</h2>
+        <div class="su-amne" id="amnen" role="group" aria-label="Ämne"></div>
+        <div class="su-kurser" id="kurser" role="group" aria-label="Kurs"></div>
+      </section>
+      <section class="su-steg">
+        <h2 class="su-steg-rubrik"><span class="su-steg-nr">2</span> Kapitel
+          <span class="su-lankar"><button type="button" class="su-lank" id="kapAlla">Alla</button><button type="button" class="su-lank" id="kapInga">Inga</button></span>
+        </h2>
+        <ul class="su-lista" id="kapitel"></ul>
+      </section>
+      <section class="su-steg">
+        <h2 class="su-steg-rubrik"><span class="su-steg-nr">3</span> Svårighetsgrad</h2>
+        <ul class="su-lista" id="nivaer"></ul>
+      </section>
+      <section class="su-steg">
+        <label class="su-antalrad">Antal uppgifter
+          <select id="antal">
+            <option value="1">1</option>
+            <option value="3">3</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="30">30</option>
+          </select>
+        </label>
+        <p class="su-summa" id="summa"></p>
+        <button type="button" class="su-slumpa" id="slumpa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
+          Slumpa uppgifter
+        </button>
+      </section>
+    </aside>
+
+    <section class="su-resultat" aria-live="polite">
+      <div class="su-resultat-huvud" id="resultatHuvud" hidden>
+        <h2 id="resultatRubrik">Uppgifter</h2>
+        <button type="button" class="lab-btn lab-btn-quiet" id="kopiera" title="Kopiera en länk till exakt de här uppgifterna">Kopiera länk</button>
+        <button type="button" class="lab-btn lab-btn-quiet" id="skrivUt">Skriv ut</button>
+        <button type="button" class="lab-btn lab-btn-primary" id="slumpaNya">Slumpa nya</button>
+      </div>
+      <div id="uppgifter"><p class="su-tom">Välj kurs, kapitel och svårighetsgrad och tryck på Slumpa uppgifter.</p></div>
+    </section>
+  </div>
+</main>
+
+<article class="su-om" id="om-verktyget">
+  <div class="su-om-inner">
+    <h2>Slumpade övningsuppgifter</h2>
+    <p>Slumpa uppgifter väljer övningsuppgifter åt dig ur alla övningar på Fysiklabbet, i matematik från nivå 1b till fortsättningskursen nivå 2 och i fysik nivå 1 och 2. Det passar när du vill repetera inför ett prov utan att själv välja uppgifter, eller när du som lärare vill ha ett blandat uppgiftspass till lektionen.</p>
+
+    <h2>Så använder du verktyget</h2>
+    <ol>
+      <li><b>Välj kurs.</b> Byt mellan matematik och fysik överst om du behöver.</li>
+      <li><b>Kryssa i kapitel.</b> Välj ett kapitel eller flera, till exempel alla kapitel som ingår i nästa prov.</li>
+      <li><b>Kryssa i svårighetsgrad:</b> Grund, Mellan, Avancerad eller flera av dem.</li>
+      <li><b>Välj hur många uppgifter du vill ha</b> och tryck på Slumpa uppgifter.</li>
+      <li><b>Räkna och kontrollera.</b> Skriv in ditt svar och tryck på Kontrollera, eller öppna svaret och lösningsförslaget. Är en uppgift inte rätt för dig byter du ut den mot en annan.</li>
+    </ol>
+
+    <h2>Vanliga frågor</h2>
+    <details><summary>Var kommer uppgifterna ifrån?</summary><p>Uppgifterna är övningarna som hör till genomgångarna på Fysiklabbet. Varje uppgift har ett svar och ett lösningsförslag, och de flesta rättas direkt när du skriver in ditt svar.</p></details>
+    <details><summary>Kan jag dela samma uppgifter med hela klassen?</summary><p>Ja. Tryck på Kopiera länk när uppgifterna är slumpade. Alla som öppnar länken får exakt samma uppgifter i samma ordning.</p></details>
+    <details><summary>Vad betyder Grund, Mellan och Avancerad?</summary><p>Grund är uppgifter där du använder en formel eller ett begrepp i taget. Mellan kombinerar flera steg eller samband. Avancerad är längre problem som kräver att du själv lägger upp lösningen.</p></details>
+    <details><summary>Kostar verktyget något?</summary><p>Nej. Verktyget är gratis och kräver inget konto.</p></details>
+  </div>
+</article>
+
+<script>document.write('<scr' + 'ipt src="data/katalog.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+<script>document.write('<scr' + 'ipt src="data/ovningar.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+<script>document.write('<scr' + 'ipt src="data/uppgiftsbank.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<!-- Öka numret när skriptet ändras: GitHub Pages låter webbläsaren spara
+     filerna i tio minuter. -->
+<script src="slumpa-uppgifter.js?v=202611301200"></script>
+<script>document.write('<scr' + 'ipt src="feedback.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
+<!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+</body>
+</html>

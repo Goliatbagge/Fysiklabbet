@@ -103,6 +103,650 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-01-svarta-halet-som-blev-en-stjarna",
+    date: "2026-12-01",
+    title: "Det svarta hålet från universums början kan ha varit en vanlig variabel stjärna",
+    deck: "Astronomer i Australien tror att en stjärna i Stora magellanska molnet lyste starkare i en timme därför att ett osynligt svart hål, ungefär tre gånger så tungt som månen, gled förbi framför den. Två polska astronomer har gått igenom samma bilder och fler till. De ser en vanlig stjärna som ljusnar och mörknar om och om igen.",
+    category: "Astronomi",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-01-svarta-halet-som-blev-en-stjarna.jpg",
+    imageAlt: "En vit teleskopkupol med öppen lucka står mot en natthimmel full av stjärnor, med Vintergatans ljusa band rakt ovanför. Till vänster om kupolen syns siluetten av ett träd, och nere till höger några människor i mörkret.",
+    imageCredit: "Foto: CTIO/NOIRLab/NSF/AURA (CC BY 4.0), via Wikimedia Commons, beskuren. Kupolen till Víctor M. Blanco-teleskopet på Cerro Tololo i Chile, där bilderna av stjärnan togs.",
+    tags: ["astronomi", "svarta hål", "urtida svarta hål", "mörk materia", "mikrolinsning", "gravitationslinsning", "allmän relativitetsteori", "variabla stjärnor", "magnitud", "stora magellanska molnet", "ogle", "vetenskaplig metod"],
+    sources: [
+      { name: "ScienceDaily: nyhet om det svarta hålet Phoebe (25 november 2026)", url: "https://www.sciencedaily.com/releases/2026/11/261122060346.htm" },
+      { name: "R. Key med flera, förtrycket ”AMPM II. A Lunar-Mass Primordial Black Hole Microlensing Candidate in the Milky Way Halo”, arXiv:2605.19375 (maj 2026)", url: "https://arxiv.org/abs/2605.19375" },
+      { name: "A. Udalski och P. Mróz, ”Eppur non si trovano Vol. 3: Phoebe, a Mirage of a Primordial Black Hole”, arXiv:2606.19442, godkänd för publicering i Acta Astronomica", url: "https://arxiv.org/abs/2606.19442" },
+      { name: "P. Mróz med flera, ”Limits on planetary-mass primordial black holes from the OGLE high-cadence survey of the Magellanic Clouds”, The Astrophysical Journal Letters 976, L19 (2024), arXiv:2410.06251", url: "https://arxiv.org/abs/2410.06251" }
+    ],
+    research: {
+      citation: "R. Key, E. N. Taylor, K. C. Freeman, J. Mould, A. Saha, A. Möller, T. M. C. Abbott och A. R. Duffy, ”AMPM II. A Lunar-Mass Primordial Black Hole Microlensing Candidate in the Milky Way Halo”, förtryck arXiv:2605.19375 (19 maj 2026), inskickat till Monthly Notices of the Royal Astronomical Society. Inte granskat. Motanalysen av A. Udalski och P. Mróz, arXiv:2606.19442, är godkänd för publicering i Acta Astronomica. Båda lästa i fulltext.",
+      url: "https://arxiv.org/abs/2605.19375"
+    },
+    simulering: {
+      href: "fysik2-svart-hal-app.html",
+      name: "Svart hål i 3D",
+      text: "Vrid runt ett svart hål och följ hur ljuset från stjärnorna bakom böjs när det passerar hålet. Det är samma ljusböjning som kan få en avlägsen stjärna att lysa starkare en stund."
+    },
+    larare: {
+      moment: [
+        { label: "Svarta hål", href: "katalog.html?id=fy2-5.5" },
+        { label: "Mäta avstånd i rymden", href: "katalog.html?id=fy2-5.2" },
+        { label: "Universums struktur", href: "katalog.html?id=fy2-5.1" }
+      ],
+      fragor: [
+        "Beräkna Schwarzschildradien $r_\\mathrm{s} = \\dfrac{2 \\cdot G \\cdot M}{c^2}$ för ett svart hål med tre gånger månens massa, $M = 2{,}2 \\cdot 10^{23}\\ \\mathrm{kg}$. Jämför med något du kan hålla i handen.",
+        "En stjärna blir 0,05 magnituder ljusare. Hur många procent ökar ljuset som når oss? Använd att en skillnad på 5 magnituder motsvarar en faktor 100 i ljusstyrka.",
+        "Varför räcker det inte att se en stjärna ljusna en enda gång för att påstå att ett svart hål passerat framför den? Vilka observationer skulle behövas för att skilja en gravitationslins från en variabel stjärna?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Ungefär fem sjättedelar av all materia i universum är mörk materia, något som drar med sin gravitation men varken sänder ut eller stoppar ljus. Ingen vet vad den består av. En gammal idé är att en del av den kan vara små svarta hål som bildades under universums allra första ögonblick, långt innan det fanns några stjärnor. De kallas urtida svarta hål." },
+      { type: "p", html: "I maj lade en grupp astronomer, de flesta vid Swinburne University of Technology i Melbourne, med Renee Key som försteförfattare, ut två förtryck där de beskriver vad de tror är ett sådant svart hål. En svag stjärna i Stora magellanska molnet, en liten grannegalax till Vintergatan, lyste starkare i ungefär en timme. Gruppen tolkar det som att ett svart hål med ungefär tre gånger månens massa passerade framför stjärnan. De gav det namnet Phoebe. I slutet av november spreds nyheten på nytt, bland annat på ScienceDaily." },
+      { type: "p", html: "Men två astronomer vid Warszawas universitet, Andrzej Udalski och Przemek Mróz, har gått igenom samma bilder och dessutom bilder från de följande två åren. Deras slutsats är att Phoebe är en vanlig stjärna som varierar i ljusstyrka av sig själv. Den polska motanalysen har godkänts för publicering i tidskriften <em>Acta Astronomica</em>. Den australiska studien är inskickad till tidskriften <em>Monthly Notices of the Royal Astronomical Society</em> men är ännu inte granskad." },
+      { type: "h2", text: "En osynlig massa som fungerar som förstoringsglas" },
+      { type: "p", html: "Enligt Einsteins allmänna relativitetsteori böjs ljus när det passerar nära en massa. Glider en kompakt massa nästan exakt framför en avlägsen stjärna, böjs stjärnans ljus runt massan och vi ser stjärnan lysa starkare. När massan glidit förbi blir stjärnan lika ljus som förut igen. Det kallas mikrolinsning, och det fungerar även om massan själv är helt osynlig, till exempel ett svart hål. Ljusstyrkan ökar och minskar då på samma sätt, så att kurvan blir symmetrisk kring toppen." },
+      { type: "p", html: "Hur länge en sådan händelse pågår beror bland annat på linsens massa: ju lättare lins, desto kortare händelse. En lins med samma massa som solen kan ge en ljusökning som pågår i månader. En lins med en månes massa ger en ljusökning som är över på någon timme, och för att hinna se den måste man fotografera samma stjärnor om och om igen med bara några minuters mellanrum." },
+      { type: "p", html: "Det var precis det som Key och hennes kolleger gjorde. Under fem nätter i december 2019 riktade de kameran DECam på det fyra&nbsp;meter stora Blancoteleskopet i Chile mot ett fält i Stora magellanska molnet och tog en bild ungefär var 50:e sekund. Bland miljontals stjärnor hittade de en enda som såg ut som en mikrolinsning. Stjärnan är så ljussvag att den syns först i stora teleskop, och under den fjärde natten blev den ungefär tio procent ljusare." },
+      { type: "image", src: "nyheter/bilder/2026-12-01-svarta-halet-som-blev-en-stjarna-2.jpg", alt: "En stor, blåvit och oregelbunden ansamling av stjärnor mot svart rymd, med ett ljusare avlångt band i mitten och flera rosa fläckar av glödande gas, den största uppe till vänster.", caption: "Stora magellanska molnet, en dvärggalax som kretsar kring Vintergatan, fotograferad med samma kamera, DECam, inom kartläggningen SMASH. Stjärnan som ljusnade ligger i molnets skiva, i en tät del en bit utanför det ljusa bandet i mitten, men i den här bilden går den inte att se, den är alldeles för svag.", credit: "Bild: CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University), bildbehandling T. Rector, M. Zamani och D. de Martin (CC BY 4.0), via Wikimedia Commons, beskuren" },
+      { type: "h2", text: "Tre månmassor i ett sandkorn" },
+      { type: "p", html: "Ur ljuskurvan och modeller av hur stjärnor och mörk materia är fördelade längs synlinjen räknade gruppen fram att linsens massa är ungefär tre gånger månens, även om osäkerheten är stor: från under en halv till omkring tjugo månmassor. Själva ljuskurvan kan inte avgöra vad linsen är. Den kan i princip vara en ensam planet som svävar fritt mellan stjärnorna. Men åt det här hållet på himlen finns det mycket mer mörk materia än stjärnor, och gruppens beräkning ger att linsen är omkring hundratusen gånger troligare att höra till Vintergatans mörka materia än till stjärnorna i Vintergatan eller Stora magellanska molnet. I så fall befinner den sig omkring 60&nbsp;000&nbsp;ljusår från oss, långt utanför Vintergatans skiva." },
+      { type: "p", html: "Ett svart hål med så liten massa kan inte ha bildats när en stjärna dog, för då blir det svarta hålet minst några gånger tyngre än solen. Därför skulle det vara urtida. Det skulle också vara mycket litet. Händelsehorisontens radie, Schwarzschildradien, är $r_\\mathrm{s} = \\dfrac{2 \\cdot G \\cdot M}{c^2}$, där $G$ är gravitationskonstanten och $c$ är ljusets hastighet. Med tre månmassor blir händelsehorisonten drygt en halv millimeter i diameter, ungefär som ett sandkorn." },
+      { type: "h2", text: "Samma stjärna ljusnade flera gånger" },
+      { type: "p", html: "Bilderna från Blancoteleskopet är fria för alla att ladda ned. Udalski och Mróz hämtade dem och upptäckte att samma forskargrupp hade fotograferat fältet igen under några nätter i februari 2020 och i december 2021. De bilderna ingick inte i den australiska analysen. De mätte stjärnans ljusstyrka med det beräkningsprogram som deras eget projekt, OGLE, har använt sedan 2001 och jämförde den med två andra stjärnor i närheten som är lika ljusstarka." },
+      { type: "p", html: "Resultatet ser annorlunda ut än i den australiska studien. Två nätter före händelsen var stjärnan omkring 0,05&nbsp;magnituder, ungefär fem procent, ljusare än under de övriga nätterna, och den varierade kanske även natten därpå. Ljusökningen två nätter före syns också i den australiska studiens egen ljuskurva, där gruppen förklarar den med störningar i atmosfären. I februari 2020 ljusnade stjärnan på nytt, och dess genomsnittliga ljusstyrka ändrades under hela perioden. Dessutom saknas andra halvan av händelsen i deras mätningar, så de kan inte kontrollera om ökningen och minskningen var symmetriska, vilket är ett av de viktigaste kännetecknen på en mikrolinsning. Den australiska gruppen beskriver däremot kurvan som symmetrisk." },
+      { type: "p", html: "Udalski och Mróz prövar också tanken att även den andra ljusökningen skulle vara en mikrolinsning. Ljusökningarna låg 63&nbsp;dygn isär, och om varje stjärna lyste upp så ofta borde de miljontals andra stjärnorna i bilderna från 2019 ha gett omkring 180&nbsp;000 liknande händelser. Bara en enda hittades. Deras slutsats är att Phoebe är en variabel stjärna, en stjärna vars ljusstyrka ändras av sig själv, och att det svarta hålet är en hägring." },
+      { type: "h2", text: "Varför ingen annan har sett något liknande" },
+      { type: "p", html: "Det finns ett tyngre skäl att tvivla. Från oktober 2022 till maj 2024 fotograferade OGLE nästan 35&nbsp;miljoner stjärnor i de båda magellanska molnen med 16 till 20&nbsp;minuters mellanrum, för att leta efter just sådana korta ljusökningar. De hittade ingen. Av det drog OGLE-gruppen slutsatsen att föremål med massor från en halv månmassa upp till gränsen mellan planeter och bruna dvärgar kan utgöra högst en procent av den mörka materian." },
+      { type: "p", html: "Om Phoebe var en äkta mikrolinsning borde OGLE, som har följt betydligt fler stjärnor under betydligt längre tid, ha sett omkring 700 liknande händelser. Udalski och Mróz påpekar att det inte är första gången som en variabel stjärna har tagits för en kort mikrolinsning, och att stjärnor måste följas i månader eller år för att skillnaden ska gå att se." },
+      { type: "quote", html: "De här egenskaperna i observationerna tyder på att Phoebe är en vanlig variabel stjärna, och därmed är påståendet om att ett urtida svart hål med en månes massa har upptäckts i den mörka materia som omger Vintergatan ogiltigt.", cite: "Andrzej Udalski och Przemek Mróz, Warszawas universitet (i motanalysen, översatt från engelska)" },
+      { type: "p", html: "Hur det slutar avgörs när den australiska studien har granskats av andra forskare. Striden visar hur vetenskapen fungerar: ett spektakulärt påstående prövas av andra, med samma data som utgångspunkt. Och den visar varför astronomerna ofta letar under mycket lång tid. En enda ljusökning hos en svag stjärna kan ha mer än en förklaring." },
+      { type: "fact", title: "Visste du?", items: [
+        "Den polske astronomen Bohdan Paczyński föreslog 1986 att man kunde leta efter mörk materia i form av mörka, kompakta föremål genom att följa miljontals stjärnor i Stora magellanska molnet och vänta på att någon av dem skulle ljusna. Kort därefter startade flera stora sökprojekt, bland dem OGLE.",
+        "Titeln på den polska motanalysen, ”Eppur non si trovano”, betyder ungefär ”och ändå hittas de inte”. Den anspelar på ”Eppur si muove”, ”och ändå rör den sig”, som Galileo Galilei enligt en sägen ska ha sagt om jorden.",
+        "Månens massa är omkring 7,3&nbsp;·&nbsp;10<sup>22</sup>&nbsp;kg, ungefär en åttiondel av jordens. Ett svart hål med den massan skulle ha en händelsehorisont som är ungefär en tiondels millimeter i radie."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-30-meddelandet-genom-gravitationen",
+    date: "2026-11-30",
+    title: "Ett ord skickat genom en tegelvägg med hjälp av gravitationen",
+    deck: "Fysiker i Australien har skickat ordet ”Gravity” genom en tegelvägg utan radiovågor, ljus eller ljud. I stället flyttade de en motvikt på 1,8 ton upp och ned i ett hisschakt, och en känslig mätare på andra sidan väggen kände av att tyngdkraften ändrades en aning. Varje läge hos motvikten var en etta eller en nolla.",
+    category: "Mekanik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-11-30-meddelandet-genom-gravitationen.jpg",
+    imageAlt: "En tvåvånings byggnad i ljus, randig sandsten med valvbågar i bottenvåningen, sedd över en stor grön gräsmatta i solsken. Till höger står ett stort träd med en rund bänk runt stammen, och bakom huset syns en byggkran mot en molnig himmel.",
+    imageCredit: "Foto: Kgbo (CC BY-SA 4.0), via Wikimedia Commons, beskuren. Parnell Building vid University of Queensland i Brisbane, där försöket gjordes.",
+    tags: ["mekanik", "gravitation", "gravitationslagen", "gravimeter", "tyngdacceleration", "kommunikation", "binära tal", "ascii", "faradays bur", "avskärmning", "elektromagnetism", "signal och brus", "university of queensland"],
+    sources: [
+      { name: "Phys.org (pressmeddelande från University of Queensland): Physicists send unblockable message using gravity (18 november 2026)", url: "https://phys.org/news/2026-11-physicists-unblockable-message-gravity.html" },
+      { name: "EurekAlert!: University of Queensland, pressmeddelande om försöket (18 november 2026)", url: "https://www.eurekalert.org/news-releases/1152152" },
+      { name: "A. J. Groszek med flera, förtrycket ”Unblockable Communication With Gravity” med tilläggsmaterial, arXiv:2511.16710", url: "https://arxiv.org/abs/2511.16710" }
+    ],
+    research: {
+      citation: "A. J. Groszek, C. W. Woffinden, M. D. Harvey, A. G. White och M. J. Davis, ”Unblockable communication with gravity”, Science Advances 12(47), eaee0802, publicerad 20 november 2026. Kollegialt granskad. Läst i fulltext i förtrycket arXiv:2511.16710v1 med tilläggsmaterial.",
+      url: "https://doi.org/10.1126/sciadv.aee0802"
+    },
+    simulering: {
+      href: "fysik1-newtons-gravitationslag.html",
+      name: "Newtons gravitationslag",
+      text: "Ändra de två massorna och avståndet mellan dem och se hur gravitationskraften förändras. Dubblar du avståndet blir kraften bara en fjärdedel så stor."
+    },
+    larare: {
+      moment: [
+        { label: "Gravitationslagen", href: "katalog.html?id=fy1-3.5" },
+        { label: "Faradays bur", href: "katalog.html?id=fy1-7.13" }
+      ],
+      fragor: [
+        "Beräkna med gravitationslagen hur mycket accelerationen som vikten ger vid en mätare ändras när en vikt på 100 kg flyttas från 1,0 m till 2,0 m bort från den. Hur stor del av jordens tyngdacceleration, $g = 9{,}82\\ \\mathrm{m/s^2}$, är ändringen?",
+        "Gravimetern mäter bara den lodräta delen av tyngdaccelerationen. I det nedre läget satt motviktens tyngdpunkt 0,39 m högre än mätaren och 0,56 m vid sidan av den. Rita krafterna på mätarens provmassa och förklara varför mätaren visade en större tyngdacceleration när motvikten åkte upp och bort.",
+        "Ett elektriskt fält kan skärmas av med en Faradays bur, men ett gravitationsfält går inte att skärma av. Vilken skillnad mellan elektrisk laddning och massa förklarar det?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Alla trådlösa meddelanden du skickar, med mobilen, wifi eller bluetooth, färdas som elektromagnetiska vågor. Sådana vågor går att stoppa. Täckningen försvinner i en tunnel, wifi har svårt att ta sig genom tjocka väggar, och i en Faradays bur, ett slutet hölje av metall, når radiovågorna knappt in. Finns det något sätt att skicka ett meddelande som ingenting kan stoppa?" },
+      { type: "p", html: "Fysiker vid University of Queensland i Australien menar att svaret är gravitationen, och nu har de visat att det fungerar. Med en gammal hiss och en mätare som känner av tyngdkraften skickade de ordet ”Gravity” genom en tegelvägg. Studien, med Andrew Groszek och Charles Woffinden som delade försteförfattare, publicerades i tidskriften <em>Science Advances</em> den 20&nbsp;november." },
+      { type: "h2", text: "Gravitationen går inte att skärma av" },
+      { type: "p", html: "Varför går ett elektriskt fält att stoppa men inte gravitationen? Elektrisk laddning finns i två sorter, positiv och negativ. I en metall flyttar sig de rörliga elektronerna tills deras eget fält tar ut fältet utifrån, och därför blir det fältfritt inne i en Faradays bur. All massa som någon har observerat är däremot positiv. Det finns inget känt material med negativ massa som kan ta ut dragningen, och därför går gravitationen inte att skärma av." },
+      { type: "p", html: "Idén är därför enkel. Om någon flyttar en tung massa inne i ett rum som är helt avstängt mot ljus, ljud och radio, ändras gravitationsfältet ändå utanför rummet. Enligt Newtons gravitationslag ger en massa $M$ på avståndet $r$ tyngdaccelerationen $g = \\dfrac{G \\cdot M}{r^2}$, där $G$ är gravitationskonstanten. Flyttas massan från ett läge till ett annat ändras fältet vid en mätare i närheten, och ett läge kan betyda 0 och det andra 1. Forskarna räknar med ett exempel: flyttas en vikt på 100&nbsp;kg från 1&nbsp;meter till 2&nbsp;meter bort från mätaren, ändras accelerationen som vikten ger där med omkring 5&nbsp;nanometer per sekundkvadrat, alltså ungefär en tvåmiljarddel av jordens tyngdacceleration. Det märker ingen människa, men en bra gravimeter kan mäta det." },
+      { type: "h2", text: "En hiss från 1950-talet som sändare" },
+      { type: "p", html: "Som sändare använde forskarna hissen i universitetets fysikhus, Parnell Building. En hiss har en motvikt som åker ned när hisskorgen åker upp och tvärtom. Motvikten är ett järnblock, troligen av gjutjärn, som forskarna uppskattade till 1&nbsp;800&nbsp;kilogram. När hissen kördes mellan två våningar flyttade sig motvikten 5,41&nbsp;meter i höjdled." },
+      { type: "p", html: "Mottagaren var en gravimeter av en klassisk typ, där en liten massa hänger i en fjäder och fjäderns töjning visar hur hårt massan dras nedåt. Den stod på bottenvåningen, i en toalett intill hisschaktet, med en tegelvägg emellan. Motviktens tyngdpunkt låg som närmast 0,68&nbsp;meter från mätaren, i det nedre läget, och det avståndet räknar forskarna som räckvidden. När motvikten åkte upp ändrades tyngdaccelerationen vid mätaren med omkring 50&nbsp;nanometer per sekundkvadrat, ungefär fem miljarddelar av jordens tyngdacceleration. Det stämde med forskarnas beräkning, som gav 50&nbsp;±&nbsp;15&nbsp;nanometer per sekundkvadrat." },
+      { type: "p", html: "Att signalen över huvud taget märktes beror på var motvikten satt. I det nedre läget låg dess tyngdpunkt 0,39&nbsp;meter högre än mätaren och drog därför provmassan lite snett uppåt, så att mätaren visade en aning mindre än vanligt. När motvikten åkte upp till nästan sex meter ovanför mätaren försvann det mesta av den dragningen, och mätaren visade mer." },
+      { type: "h2", text: "Ordet ”Gravity” på en timme" },
+      { type: "p", html: "Meddelandet skrevs med ASCII, den kod som datorer länge har använt för bokstäver, där varje tecken blir sju binära siffror. ”Gravity” blev 49 bitar, och G blev till exempel 1000111. Före och efter meddelandet skickade forskarna 1010101, så att mottagaren kunde se var meddelandet började och slutade och hur snabbt bitarna kom." },
+      { type: "p", html: "Varje bit tog en minut: omkring 25&nbsp;sekunder för motvikten att flytta sig, 10&nbsp;sekunder att vänta tills mätaren lugnat sig och 25&nbsp;sekunder att mäta. Före beräkningen drog forskarna bort jordens eget tidvatten, som också ändrar tyngdaccelerationen under dagen, och mätarens långsamma drift. Kvar blev tydliga trappsteg, och alla 49 bitarna stämde med det som skickats. Redan för en enstaka mätning var risken att hamna på fel sida om gränsen bara omkring en procent, och med medelvärdet över varje bit blir den enligt forskarnas beräkning ungefär en på en miljard, om bruset är slumpmässigt normalfördelat." },
+      { type: "quote", html: "Vår hiss var långsam som en snigel, den är från 1950-talet, så vårt försök skickade bara en bit per minut. Det tog alltså en timme att skicka ett enda ord.", cite: "Andrew White, professor vid University of Queensland (i universitetets pressmeddelande, översatt från engelska)" },
+      { type: "p", html: "För att utesluta att det var motviktens magnetfält som påverkade fjädern i mätaren, och inte gravitationen, gjorde forskarna om försöket med ännu ett lager magnetisk avskärmning runt gravimetern. Magnetfältet vid mätaren blev då bara ungefär en tiondel så starkt, men signalen var lika stor som förut." },
+      { type: "h2", text: "Långsamt, men omöjligt att stänga ute" },
+      { type: "p", html: "Forskarna är tydliga med att metoden inte ersätter mobilnätet. Med en modern hiss som flyttar motvikten på 5&nbsp;sekunder och en nyare gravimeter beräknar de att man skulle kunna skicka omkring 15 bitar per minut. Det är ändå långt mindre än de omkring 960 bitar per minut som går att skicka med radio till rymdsonden Voyager 1, som befinner sig mer än 20&nbsp;miljarder kilometer från jorden." },
+      { type: "p", html: "Räckvidden går däremot att öka mycket. En massa som är samlad i en kula i stället för ett avlångt block, en mycket större massa, en känsligare mätare och en svagare men fortfarande läsbar signal skulle enligt forskarnas beräkningar, med optimistiska antaganden, tillsammans kunna ge omkring 500&nbsp;meter, 700 gånger längre än i försöket. Tekniken passar enligt dem bäst för korta meddelanden över korta avstånd där inget annat går fram, till exempel in i eller ut ur ett avskärmat skyddsrum. De påpekar också att ett sådant meddelande kan störas av någon som flyttar andra massor i närheten, men inte stoppas med en vägg." },
+      { type: "p", html: "Idén kom ur ett annat projekt. Andrew Groszek berättar att gruppen ville väga lastbilar utan att de behövde köra upp på en våg, genom att mäta deras svaga dragningskraft. När det fungerade insåg de att samma fysik kunde användas för att skicka information." },
+      { type: "quote", html: "Det är inte ofta man får visa ett helt nytt sätt att kommunicera.", cite: "Matthew Davis, professor vid University of Queensland (i universitetets pressmeddelande, översatt från engelska)" },
+      { type: "fact", title: "Visste du?", items: [
+        "Gravitationen är den svagaste av naturens fyra grundläggande krafter. Mellan två protoner är den elektriska kraften omkring 10<sup>36</sup> gånger starkare än gravitationen.",
+        "Gravimetrar används för att leta efter malm, olja och hålrum under marken: en tät malmkropp drar lite mer än berget runt omkring, och ett hålrum drar lite mindre.",
+        "Under ett dygn ändrar månen och solen tyngdaccelerationen på en plats med upp till ett par tusen nanometer per sekundkvadrat, långt mer än signalen från hissens motvikt. Därför måste mätningar med en gravimeter rättas för tidvattnet."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-29-vakuumets-dolda-backar",
+    date: "2026-11-29",
+    title: "Partikelkrockar vid CERN kan bära spår av en dold struktur i tomrummet",
+    deck: "Detektorn ATLAS vid CERN har sett fler protonkrockar än väntat där partiklarna, sett från händelsens eget tyngdpunktssystem, sprutar ut nästan lika mycket åt alla håll. Det är det mönster som instantoner, tunnling mellan olika former av fältet som håller ihop kvarkarna, har förutsagts ge. Resultatet är ännu inte granskat av andra forskare och räcker inte för att kallas en upptäckt.",
+    category: "Partikelfysik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-11-29-vakuumets-dolda-backar.jpg",
+    imageAlt: "En väldig maskin i en hall, sedd längs dess mittaxel: åtta tjocka rör med orange band strålar ut som ekrar runt en rund, glänsande skiva i mitten. Allt omges av ställningar i aluminium, och nere i mitten står en person i skyddshjälm och ser liten ut.",
+    imageCredit: "Foto: Maximilien Brice, CERN (CC BY 4.0), via Wikimedia Commons, beskuren. Detektorn ATLAS under bygget i november 2005, med de åtta magneterna runt kalorimetern som senare flyttades in i mitten.",
+    tags: ["partikelfysik", "cern", "lhc", "atlas", "instanton", "stark växelverkan", "kvarkar", "gluoner", "tunneleffekt", "vakuum", "standardmodellen", "neuralt nätverk", "statistisk signifikans", "materia och antimateria"],
+    sources: [
+      { name: "Phys.org (pressmeddelande från universitetet i Bonn): ATLAS finds hints of the hidden structure of the vacuum (27 november 2026)", url: "https://phys.org/news/2026-11-atlas-hints-hidden-vacuum.html" },
+      { name: "ATLAS-samarbetet: sammanfattning med alla figurer och händelsebilder (STDM-2021-01)", url: "https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/STDM-2021-01/" }
+    ],
+    research: {
+      citation: "ATLAS-samarbetet, ”Search for the low-mass isotropic signature of QCD instantons in pp collisions at √s = 13 TeV using the ATLAS detector”, förtryck arXiv:2611.22092 (17 november 2026), inskickat till Physical Review Letters. Ännu inte kollegialt granskat.",
+      url: "https://arxiv.org/abs/2611.22092"
+    },
+    larare: {
+      moment: [
+        { label: "Standardmodellen", href: "katalog.html?id=fy1-9.6" },
+        { label: "Laddade partiklar i magnetfält", href: "katalog.html?id=fy2-3.4" },
+        { label: "Standardavvikelse", href: "katalog.html?id=ma2c-6.4" }
+      ],
+      fragor: [
+        "Spåren i ATLAS innersta del böjs av ett magnetfält med flödestätheten 2,0 T. Beräkna krökningsradien för en partikel med laddningen $e$ som rör sig vinkelrätt mot fältet med rörelsemängden $p = 2{,}7 \\cdot 10^{-19}\\ \\mathrm{kg \\cdot m/s}$ (den minsta som togs med i analysen). Hur ändras radien för en partikel med mindre rörelsemängd, och varför gör det att de långsammaste partiklarna är svåra att mäta?",
+        "Överskottet har signifikansen 3,5 standardavvikelser, men fem krävs för att kalla något en upptäckt. Varför är kravet så högt i partikelfysiken, där många forskargrupper letar efter många olika saker i samma mätdata?",
+        "Forskarna upprepade analysen för krockar där spåren tillsammans har mer rörelsemängd vinkelrätt mot strålen. Där bidrar instantonerna enligt teorin mycket lite, och där fanns inget överskott. Varför stärker en sådan kontroll resultatet, och vad kan den ändå inte utesluta?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Tomrummet låter som det enklaste som finns: ingenting alls. Men i partikelfysiken är tomrummet inte tomt. Fälten som förmedlar naturens krafter finns överallt, också där det inte finns några partiklar. Enligt teorin har fältet för den starka växelverkan, kraften som håller ihop kvarkarna inne i protoner och neutroner, en dold struktur även i sitt lägsta energitillstånd." },
+      { type: "p", html: "Nu har ATLAS-samarbetet vid CERN för första gången letat efter spår av den strukturen i protonkrockar vid partikelacceleratorn LHC. Forskare vid universiteten i Bonn, Oxford och Prag hade en ledande roll i analysen. Den lades ut som förtryck den 17&nbsp;november och är inskickad till tidskriften <em>Physical Review Letters</em>, men den har ännu inte granskats av andra forskare. Resultatet är att fler krockar än väntat har just det utseende som teorin förutsäger." },
+      { type: "h2", text: "Ett landskap med många dalar" },
+      { type: "p", html: "Fysiker beskriver gärna ett fälts möjliga tillstånd som ett landskap där höjden är energin. Ett fält i vila ligger i en dal, som en kula i botten av en skål. För den starka växelverkans fält finns det inte en enda dal utan oändligt många, alla lika djupa och åtskilda av berg. Dalarna skiljer sig inte i energi utan i hur fältet är tvinnat, ungefär som ett gummiband som kan vara lindat ett, två eller tre varv runt en stång. Från två varv till tre kommer man inte genom att bara dra och vrida i bandet." },
+      { type: "p", html: "Det som inte går i klassisk fysik kan ändå ske i kvantfysiken. Genom tunneleffekten kan fältet ta sig igenom berget i stället för över det. En sådan övergång kallas en instanton. Teorin för den starka växelverkan kallas kvantkromodynamik, förkortat QCD, och därför talar fysikerna om QCD-instantoner. Idén lades fram i mitten av 1970-talet, och standardmodellen har förutsagt övergångarna i omkring 50&nbsp;år. Ingen har ännu sett en direkt." },
+      { type: "p", html: "Enligt teorin bildas det vid varje sådan övergång ett par av en kvark och en antikvark av varje kvarksort som är lätt nog, i ATLAS simuleringar upp-, ned-, sär- och charmkvarkar, och dessutom ett antal gluoner. Eftersom instantonen inte har någon föredragen riktning bör partiklarna, sett från ett system som följer med händelsen, spruta ut nästan likformigt åt alla håll." },
+      { type: "h2", text: "Att leta bland vanliga krockar" },
+      { type: "p", html: "Svårigheten är att vanliga protonkrockar också kan ge många partiklar med låg energi åt olika håll. En proton består av kvarkar och gluoner, och i en enda krock kan flera av dem stöta ihop samtidigt. Just sådana mjuka krockar är dessutom de som teorin har svårast att räkna på." },
+      { type: "p", html: "ATLAS använde mätdata från 2015, då LHC kördes så att krockarna blev ovanligt glesa: i genomsnitt 0,028 kollisioner varje gång två protonpaket passerade varandra, långt färre än i vanliga körningar. Då kommer nästan varje registrerad händelse från en enda krock, och dess form går att bedöma. Forskarna mätte banorna för de laddade partiklarna, som böjs av ett magnetfält i detektorns innersta del, och tränade ett neuralt nätverk på simulerade krockar för att skilja instantonliknande händelser från vanliga. Nätverket fick fem mått på varje händelse: antalet spår, summan av beloppen av deras rörelsemängd vinkelrätt mot strålen och tre mått på hur spåren fördelar sig i olika riktningar. Hur många vanliga krockar som borde hamna bland de utvalda uppskattades så långt det gick ur mätdata själva, inte bara ur simuleringar." },
+      { type: "image", src: "nyheter/bilder/2026-11-29-vakuumets-dolda-backar-2.jpg", alt: "Datorbild mot svart bakgrund av en genomskuren cylinder i blågrönt och lila, med ett tunt rör längs mitten. Från en punkt på röret sprutar ett tiotal tunna orange linjer ut åt olika håll, en del raka och en del böjda.", caption: "En av de utvalda händelserna, registrerad den 10&nbsp;juni 2015. Tolv laddade partiklar (orange) lämnar kollisionspunkten på strålröret åt olika håll och böjs av magnetfältet. Om just den här händelsen är en instanton eller en vanlig krock går inte att avgöra.", credit: "Bild: ATLAS-samarbetet, CERN (CC BY 4.0), beskuren så att loggan och texten försvann" },
+      { type: "h2", text: "Överskottet är 3,5 standardavvikelser" },
+      { type: "p", html: "Bland de utvalda fanns 32&nbsp;789 händelser. Vanliga krockar förklarar omkring 28&nbsp;800 av dem, och överskottet är omkring 3&nbsp;900. Det är drygt dubbelt så många som den teoretiska förutsägelsen för instantoner, men den förutsägelsen är så osäker att den kan vara fel med flera tiopotenser. Överskottet har en signifikans på 3,5&nbsp;standardavvikelser. Om bara vanliga krockar fanns skulle ett minst lika stort överskott uppstå av en slump ungefär en gång på 4&nbsp;300. Inom partikelfysiken räcker tre standardavvikelser för att tala om belägg, men fem krävs för att tala om en upptäckt." },
+      { type: "p", html: "De extra händelserna är också rundare än de vanliga, precis som instantoner borde vara. Forskarna gjorde också om analysen för krockar där spåren tillsammans har mer rörelsemängd vinkelrätt mot strålen. Där är instantonernas andel enligt teorin högst en trettiondel så stor, och där fanns inget överskott." },
+      { type: "p", html: "Forskarna är ändå försiktiga. De skriver att ingen av modellerna med enbart vanliga krockar kan beskriva mätdata helt, och att tolkningen begränsas av hur väl de vanliga mjuka krockarna är förstådda. För att visa att det verkligen är instantoner behöver de bland annat undersöka vilka kvarksorter händelserna innehåller och hur mycket energi de har. Nästa steg är att leta i andra sorters krockar, till exempel sådana där den ena eller båda protonerna kommer ut hela, och med andra analysmetoder." },
+      { type: "quote", html: "För mig kan det här vara en av de mest spännande upptäckterna som fortfarande väntar på oss vid LHC.", cite: "Ynyr Harris, Humboldtstipendiat i forskargruppen vid universitetet i Bonn (i universitetets pressmeddelande, översatt från engelska)" },
+      { type: "h2", text: "Varför tomrummets form spelar roll" },
+      { type: "p", html: "Bekräftas instantonerna vore det första gången man direkt ser att tomrummets tvinnade struktur får mätbara följder i en partikelkrock. Det vore ett nytt sätt att pröva en förutsägelse som hittills bara prövats indirekt." },
+      { type: "quote", html: "Om vi kunde upptäcka en QCD-instantonprocess, alltså en av de här övergångarna mellan tillstånd, i en partikelkollision skulle vi kunna börja mäta tomrummets topologiska struktur.", cite: "Matthias Schott, professor i experimentell partikelfysik vid universitetet i Bonn (i universitetets pressmeddelande, översatt från engelska)" },
+      { type: "p", html: "Strukturen hänger också ihop med frågan om varför universum består av materia. Om materia och antimateria hade bildats i exakt samma mängd efter big bang skulle de ha förintat varandra. Liknande övergångar i fältet för den svaga växelverkan kan enligt teorin ändra överskottet av materia över antimateria, och sådana processer i det tidiga universum är en av de förklaringar som prövas. Att studera den starka växelverkans variant i laboratoriet vore ett sätt att undersöka samma sorts fysik." },
+      { type: "quote", html: "För att förstå varför det finns materia i universum i dag måste vi förstå hur processer i det tidiga universum kunde förskjuta balansen mellan materia och antimateria.", cite: "Alan Barr, professor i partikelfysik vid University of Oxford (i pressmeddelandet från universitetet i Bonn, översatt från engelska)" },
+      { type: "fact", title: "Visste du?", items: [
+        "Instantonerna i den starka växelverkans teori beskrevs 1975 av de sovjetiska forskarna Aleksandr Belavin, Aleksandr Poljakov, Albert Schwarz och Jurij Tjupkin. Året därpå visade Gerard ’t&nbsp;Hooft vad de betyder för partiklarna.",
+        "Tidigare sökningar gjordes vid acceleratorn HERA i Hamburg, där elektroner krockade med protoner, av experimenten H1 och ZEUS. Inga instantoner hittades där.",
+        "Det tvinnade tomrummet ligger bakom en olöst gåta, det starka CP-problemet. Teorin tillåter en parameter som skulle ge neutronen ett mätbart elektriskt dipolmoment, men mätningarna visar att parametern är mindre än en tiomiljarddel. Varför den är så liten vet ingen."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-28-atomen-till-vanster-eller-hoger",
+    date: "2026-11-28",
+    title: "Kvantbitar av atomer som sitter till vänster eller till höger",
+    deck: "Fysiker i Kina har byggt en kvantprocessor där varje qubit är en enda rubidiumatom som sitter i den vänstra eller den högra av två små gropar i ett gitter av laserljus. Med hjälp av tunneleffekten kopplade de ihop 123 sådana atomer i ett sammanflätat rutnät och tog med den här sortens qubitar de första stegen mot en kvantdator som räknar genom att mäta.",
+    category: "Kvantfysik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-11-28-atomen-till-vanster-eller-hoger.jpg",
+    imageAlt: "Närbild genom en stor kopparfärgad ring på en avlång glascell i ett laboratorium. Inne i glaset skimrar ett gyllene sken, och till höger syns ett genomskinligt glasprisma i rosa ljus.",
+    imageCredit: "Foto: Tomasz Kawalec (CC BY-SA 4.0), via Wikimedia Commons, beskuren. En glascell med laserkylda rubidiumatomer och magnetspolar i ett annat laboratorium. Bilden visar inte uppställningen i studien.",
+    tags: ["kvantfysik", "kvantdator", "qubit", "sammanflätning", "superposition", "tunneleffekt", "ljusgitter", "klustertillstånd", "kvantgrind", "ultrakalla atomer", "rubidium", "interferens", "kvantgasmikroskop", "jian-wei pan"],
+    sources: [
+      { name: "Physics Magazine (APS): Quantum Computing with Location-Based Bits (Rachel Berkowitz, 24 november 2026)", url: "https://physics.aps.org/articles/v19/163" },
+      { name: "Phys.org: New quantum network entangles 123 qubits that store information in atoms' positions (25 november 2026)", url: "https://phys.org/news/2026-11-quantum-network-entangles-qubits-atoms.html" }
+    ],
+    research: {
+      citation: "M.-G. He, W.-Y. Zhang, Z.-S. Yuan och J.-W. Pan, ”Orbit-Qubit Quantum Processor of Ultracold Atoms”, Physical Review Letters 137, 223402, publicerad 24 november 2026. Kollegialt granskad. Läst i fulltext i förtrycket med samma titel, arXiv:2509.10797v2.",
+      url: "https://doi.org/10.1103/fxpf-vzxx"
+    },
+    larare: {
+      moment: [
+        { label: "Reflexion, transmission och stående vågor", href: "katalog.html?id=fy2-2.8" },
+        { label: "Ljus, diffraktion och interferens", href: "katalog.html?id=fy2-4.2" },
+        { label: "Våg-partikeldualitet och de Broglies hypotes", href: "katalog.html?id=fy2-4.6" }
+      ],
+      fragor: [
+        "Två laserstrålar med våglängden 532 nm som möts rakt mot varandra bildar en stående våg där de ljusa ränderna ligger en halv våglängd från varandra. Beräkna det avståndet. I försöket korsades strålarna i stället under en vinkel, och avståndet blev 630 nm. Förklara med ord varför avståndet blir större när strålarna inte möts rakt mot varandra.",
+        "Beräkna de Broglievåglängden för en rubidiumatom (massan $m = 1{,}44 \\cdot 10^{-25}\\ \\mathrm{kg}$) som rör sig med farten 1 mm/s, och jämför med avståndet 630 nm mellan groparna. Vad säger jämförelsen om varför atomen kan bete sig som en våg i gittret?",
+        "Forskarna läser av resultatet genom att fotografera var varje atom sitter. Varför räcker det inte att mäta atomernas lägen en gång för att visa att de är sammanflätade, och varför måste försöket upprepas många gånger?"
+      ]
+    },
+    body: [
+      { type: "p", html: "En vanlig dator räknar med bitar som är antingen 0 eller 1. En kvantdator räknar med qubitar, som också kan vara i en superposition, en kombination av 0 och 1 som avgörs först när man mäter. Det finns många sätt att bygga en qubit: en elektrisk krets som kyls till nära absoluta nollpunkten, en jon som hålls fast av elektriska fält eller en atom vars elektroner kan vara i två olika tillstånd." },
+      { type: "p", html: "Forskare vid University of Science and Technology of China i Hefei har nu prövat en idé som är nästan löjligt enkel att beskriva. Qubiten är en enda atom som sitter antingen i en liten grop till vänster, och då är den 0, eller i en grop alldeles intill till höger, och då är den 1. Studien, med Ming-Gen He som försteförfattare och Jian-Wei Pan som gruppledare, publicerades i <em>Physical Review Letters</em> den 24 november." },
+      { type: "h2", text: "Ett gitter av laserljus" },
+      { type: "p", html: "Groparna är gjorda av ljus. När två laserstrålar korsar varandra interfererar ljuset och bildar ett regelbundet mönster av ljusa och mörka ränder. Med strålpar i två riktningar blir det ett rutnät av fläckar. Ultrakalla atomer, i det här fallet rubidiumatomer, fastnar i vissa delar av mönstret ungefär som ägg i en äggkartong. Ett sådant mönster av ljus kallas ett ljusgitter." },
+      { type: "p", html: "Forskarna lade två ljusgitter ovanpå varandra: ett av grönt laserljus med våglängden 532&nbsp;nanometer och ett av infrarött ljus med dubbelt så lång våglängd, 1&nbsp;064&nbsp;nanometer. Avståndet mellan groparna blev 630&nbsp;nanometer i det ena gittret och dubbelt så stort i det andra, och tillsammans gör de varannan grop lite djupare än grannarna. Över alltihop lade forskarna dessutom ett magnetfält som blir starkare åt ena hållet, så att golvet lutar en aning. Lutningen tar ut skillnaden i djup mellan två grannar, så att de bildar ett par där atomen kan röra sig fram och tillbaka. Ett sådant par är en qubit. De två groparna ligger 630&nbsp;nanometer från varandra, ungefär en hundradel av ett hårstrås tjocklek." },
+      { type: "p", html: "Mellan de två groparna finns en vägg av ljus. En boll som rullar i en skål kan inte ta sig över en kant som är för hög. En atom kan ändå hamna på andra sidan, genom tunneleffekten: den beter sig som en våg, och en del av vågen läcker igenom väggen. När forskarna gjorde väggen lagom låg pendlade atomerna fram och tillbaka mellan vänster och höger grop, ett helt varv på ungefär 9&nbsp;millisekunder. Stoppar man pendlingen efter ett kvarts varv är atomen i en superposition, lika mycket i båda groparna. Pendlingarna dämpades långsamt, med en avklingningstid på drygt 0,2&nbsp;sekunder, vilket betyder att atomerna behåller sin superposition förhållandevis länge." },
+      { type: "h2", text: "Ett varv runt som vänder tecknet" },
+      { type: "p", html: "En enda qubit räcker inte. För att räkna måste qubitarna påverka varandra, och då behövs sammanflätning: två atomer vars tillstånd hänger ihop så att det ena inte längre går att beskriva utan det andra." },
+      { type: "p", html: "Här använde forskarna ett trick. Varje atom kan vara i ett av två inre tillstånd, och de två tillstånden påverkas olika mycket av magnetfältet. Genom att ställa in gittret rätt kunde forskarna välja att bara atomerna i det ena tillståndet får tunnla, medan de andra sitter fast. De tunnlande atomerna kunde då ta sig in i en grop hos grannqubiten, men bara om den gropen var tom. Satt grannatomen där hade de två atomerna hamnat i samma grop, och eftersom de stöter bort varandra kostar det extra energi. Då stämmer energin inte längre för att tunnla, och atomen blev kvar där den var." },
+      { type: "p", html: "En atom som tunnlar ett helt varv, dit och tillbaka, är efteråt där den började. Men dess kvanttillstånd har bytt tecken. Det syns inte om man bara tittar var atomen sitter, men det avgör hur tillståndet interfererar senare. Eftersom varvet bara blir av när grannens grop är tom, beror tecknet på var grannatomen sitter. Det är en kvantgrind, en grundläggande räkneoperation mellan två qubitar, och när qubitarna är i superposition sammanflätar den dem. Grindens trohet, ett mått på hur nära den kommer den ideala operationen, var omkring 95&nbsp;procent i den del av gittret där den mättes. Operationen som sätter en ensam qubit i superposition nådde en trohet på drygt 99&nbsp;procent." },
+      { type: "h2", text: "123 atomer i ett rutnät" },
+      { type: "p", html: "Med två lager av sådana grindar, först för atomerna i det ena inre tillståndet och sedan för dem i det andra, kopplade forskarna ihop qubitarna i ett rutnät. Ett sådant rutnät av sammanflätade qubitar kallas ett klustertillstånd. För att kontrollera resultatet fotograferade de atomerna i ett kvantgasmikroskop, som visar var varje enskild atom sitter, och upprepade försöket många gånger." },
+      { type: "p", html: "I ett sammanhängande område med 123 qubitar visade mätningarna att grannar var parvis sammanflätade, så att rutnätet inte går att dela upp i två oberoende delar, hur man än delar det. Marginalen är dock knapp, bara en standardavvikelse över gränsen. Ett starkare bevis, att alla qubitarna i en grupp hänger ihop som en enda helhet, gav de för kedjor med upp till sju qubitar." },
+      { type: "image", src: "nyheter/bilder/2026-11-28-atomen-till-vanster-eller-hoger-2.jpg", alt: "En apparat av blank metall på ett svart stativ i en vit museisal: en liggande ståltank med bultade flänsar, ett långt rör som sticker ut åt vänster och ett kors med små runda fönster ovanpå. Under tanken sitter två svarta spolar lindade med koppartråd.", caption: "En apparat för att göra Bose–Einstein-kondensat, byggd vid Max-Planck-institutet för kvantoptik i Garching 1997 och i dag utställd på Deutsches Museum i München. Experiment med ultrakalla atomer bygger på vakuumkammare och magnetspolar som dessa.", credit: "Foto: Tiia Monto (CC BY 4.0), via Wikimedia Commons, beskuren" },
+      { type: "h2", text: "En dator som räknar genom att mäta" },
+      { type: "p", html: "Klustertillståndet är råmaterialet till en ovanlig sorts kvantdator, en som räknar genom att mäta. Först sammanflätas alla qubitar. Sedan mäter man dem en i taget, och genom att välja på vilket sätt varje qubit mäts styr man vilken räkneoperation som utförs. För varje mätning flyttas informationen ett steg vidare längs kedjan av qubitar. Forskarna visade principen med fyra enkla operationer, bland annat en som vrider tillståndet hos en qubit och en som sammanflätar två qubitar." },
+      { type: "p", html: "Idén är ett sätt att komma runt ett av de stora problemen med atomer i ljusgitter. Groparna ligger så tätt att det är svårt att rikta en laserstråle mot en enda atom utan att träffa grannarna. Här styr forskarna i stället alla atomer med samma inre tillstånd på en gång, med magnetfältet och gittret, och kan ändå välja vilka som deltar." },
+      { type: "quote", html: "Ett mycket originellt sätt att koda en qubit i ett gitter.", cite: "Konrad Viebahn, ETH Zürich, som inte deltog i studien (i Physics Magazine, översatt från engelska)" },
+      { type: "p", html: "Precisionen är ännu inte tillräcklig för riktiga beräkningar. De enklaste logiska operationerna gav rätt svar i omkring 77&nbsp;procent av försöken, och forskarna skriver att ojämnheter i gittret och tekniskt brus begränsar resultatet. Immanuel Bloch vid Max-Planck-institutet för kvantoptik, som inte heller deltog i studien, kallar troheten, alltså hur nära rutnätet i labbet kommer det ideala, ”inte bra ännu” men ser arbetet som ett nytt sätt att bygga kvantdatorer." },
+      { type: "quote", html: "De visar stegen. Nu handlar det om att förbättra troheten.", cite: "Immanuel Bloch, Max-Planck-institutet för kvantoptik (i Physics Magazine, översatt från engelska)" },
+      { type: "fact", title: "Visste du?", items: [
+        "Idén om en kvantdator som räknar genom att mäta i ett klustertillstånd lades fram 2001 av Robert Raussendorf och Hans Briegel.",
+        "Rubidium-87 var också den atomsort som det första Bose–Einstein-kondensatet gjordes av, 1995. Eric Cornell och Carl Wieman fick Nobelpriset i fysik för det 2001, tillsammans med Wolfgang Ketterle.",
+        "Groparna i ljusgittret ligger 630&nbsp;nanometer isär, alltså bara lite mer än en våglängd av det gröna laserljuset som bildar dem."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-27-kratern-efter-dart",
+    date: "2026-11-27",
+    title: "Smällen från DART lämnade en krater lika bred som hela asteroiden",
+    deck: "För fyra år sedan körde NASA:s rymdsond DART med flit in i den lilla asteroiden Dimorphos och knuffade den till en ny bana. Nu har den europeiska rymdsonden Hera kommit fram och tagit de första närbilderna av följderna: en tillplattad sida, en asteroid som tumlar och hundratals stenblock som kretsar runt asteroidparet.",
+    category: "Mekanik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-11-27-kratern-efter-dart.jpg",
+    imageAlt: "Två grå asteroider mot svart rymd. Uppe till vänster en liten, oval och knölig kropp, Dimorphos. Nere till höger en mycket större kropp, Didymos, täckt av grus och stenblock och med en skarp ås tvärs över ytan.",
+    imageCredit: "Foto: ESA/Hera Asteroid Framing Camera (©ESA, används enligt ESA:s villkor för utbildning och information), beskuren. Dimorphos uppe till vänster, Didymos nere till höger.",
+    tags: ["mekanik", "rörelsemängd", "rörelsemängdens bevarande", "impuls", "stöt", "asteroid", "dimorphos", "didymos", "dart", "hera", "esa", "nasa", "planetförsvar", "dubbelasteroid", "krater", "gravitation", "omloppstid", "keplers lagar", "lockne"],
+    sources: [
+      { name: "ESA: Hera reveals stadium-sized asteroid crater from spacecraft impact (25 november 2026)", url: "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact" },
+      { name: "ESA: Hera Media Kit (uppdaterad november 2026, pdf)", url: "https://media.esa.int/global/public/common/misc/2026/11/hera-media-kit-november-2026-updated-1795619216.pdf" },
+      { name: "Physics World: Close-up images reveal giant DART impact crater on asteroid Dimorphos (25 november 2026)", url: "https://physicsworld.com/a/close-up-images-reveal-giant-dart-impact-crater-on-asteroid-dimorphos/" },
+      { name: "Ormö m.fl., ”First known Terrestrial Impact of a Binary Asteroid from a Main Belt Breakup Event”, Scientific Reports 4, 6724 (2014)", url: "https://doi.org/10.1038/srep06724" }
+    ],
+    research: {
+      citation: "A. F. Cheng, H. F. Agrusa, B. W. Barbee m.fl., ”Momentum transfer from the DART mission kinetic impact on asteroid Dimorphos”, Nature 616, 457–460 (2023). Kollegialt granskad och öppet tillgänglig (CC BY 4.0). Bilderna från Hera är ännu inte publicerade i någon granskad studie; uppgifterna om dem kommer från ESA.",
+      url: "https://doi.org/10.1038/s41586-023-05878-z"
+    },
+    simulering: {
+      href: "fysik1-stotar-app.html",
+      name: "Elastisk och oelastisk stöt",
+      text: "Låt två kroppar krocka, elastiskt eller så att de fastnar i varandra, och se hur rörelsemängden fördelas mellan dem medan summan hela tiden är densamma."
+    },
+    larare: {
+      moment: [
+        { label: "Rörelsemängd och impuls", href: "katalog.html?id=fy1-4.7" },
+        { label: "Rörelsemängdens bevarande", href: "katalog.html?id=fy1-4.8" },
+        { label: "Gravitationslagen", href: "katalog.html?id=fy1-3.5" }
+      ],
+      fragor: [
+        "DART hade massan 579,4 kg och farten 6,1 km/s när den träffade. Beräkna sondens rörelsemängd. Hur kan Dimorphos ha fått ungefär 3,6 gånger så stor rörelsemängd som sonden hade, utan att rörelsemängden i systemet ökade?",
+        "DART bromsade Dimorphos i dess bana runt Didymos. Förklara varför omloppstiden då blev kortare och inte längre.",
+        "Faktorn β går inte att bestämma utan att man känner till Dimorphos massa. Hur kan man mäta massan hos en himlakropp genom att studera hur något annat rör sig i dess närhet?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Den 26 september 2022 körde NASA:s rymdsond DART med flit in i den lilla asteroiden Dimorphos, i drygt sex kilometer per sekund. Det var första gången människan försökt flytta en himlakropp, och det lyckades över förväntan: Dimorphos varv runt den större asteroiden Didymos blev 33&nbsp;minuter kortare. Teleskop på jorden kunde mäta den nya banan, men hur asteroiden själv klarat smällen har ingen kunnat se." },
+      { type: "p", html: "Nu har den europeiska rymdsonden Hera kommit fram. Den 25 november visade den europeiska rymdorganisationen ESA de första närbilderna av Dimorphos, och de bjöd på flera överraskningar. Sidan som DART träffade har plattats till av en krater stor som en idrottsarena, som sträcker sig över hela asteroidens bredd. Resten av ytan ser ut som på DART:s bilder från 2022, täckt av stenblock. Men Dimorphos tumlar nu oregelbundet i sin bana, och runt asteroidparet kretsar hundratals stenblock, bara några meter stora, som ingen kände till. Resultaten är ännu inte publicerade i någon granskad vetenskaplig studie." },
+      { type: "quote", html: "Forskarna diskuterade om Dimorphos hade fått en nedslagskrater, ändrat form eller förblivit som förut. Till vår stora förvåning visar det sig att svaret är alla tre på en gång!", cite: "Patrick Michel, CNRS och Observatoire de la Côte d’Azur, huvudforskare för Hera (i ESA:s pressmeddelande, översatt från engelska)" },
+      { type: "h2", text: "En asteroid som aldrig var ett hot" },
+      { type: "p", html: "Dimorphos är 151&nbsp;meter i diameter och kretsar runt Didymos, som är ungefär fem gånger så bred. Paret ligger i dag drygt 190&nbsp;miljoner kilometer från jorden och har aldrig varit på väg mot oss. Det valdes för att det är en dubbelasteroid: Dimorphos går ett varv runt Didymos på knappt tolv timmar, och en ändring av den omloppstiden går att mäta från jorden. Försöket skulle visa om man kan knuffa undan en farlig asteroid genom att helt enkelt köra in i den, något som kallas planetförsvar." },
+      { type: "h2", text: "Knuffen som blev större än stöten" },
+      { type: "p", html: "DART vägde 579,4&nbsp;kg när den träffade och hade farten 6,1&nbsp;km/s i förhållande till Dimorphos. Sondens rörelsemängd var alltså $p = m \\cdot v \\approx 579{,}4\\ \\mathrm{kg} \\cdot 6\\,145\\ \\mathrm{m/s} \\approx 3{,}6 \\cdot 10^{6}\\ \\mathrm{kg \\cdot m/s}$. Hade sonden bara fastnat i asteroiden, som en lerklump som fastnar på en vägg, hade det varit hela knuffen. Men smällen kastade ut stora mängder sten och stoft. Molnet av utkastat material sträckte sig mer än 10&nbsp;000&nbsp;kilometer ut i rymden och syntes i flera månader." },
+      { type: "p", html: "Materialet kastades ut bakåt, ungefär åt det håll som DART kom ifrån. Eftersom rörelsemängden i systemet bevaras fick asteroiden då en extra knuff i motsatt riktning, på samma sätt som ett gevär får en rekyl när kulan skjuts ut. Hur stor knuffen blev beskrivs med faktorn $\\beta$ (beta): hur många gånger större rörelsemängd asteroiden fick än sonden hade. Om $\\beta = 1$ hade allt kommit från sonden." },
+      { type: "p", html: "Ur den ändrade omloppstiden räknade forskare kring Andrew Cheng vid Johns Hopkins University i Maryland 2023 ut att Dimorphos fart i banans riktning minskade med 2,70&nbsp;millimeter per sekund, knappt tio meter i timmen. Om Dimorphos har samma densitet som Didymos, omkring 2&nbsp;400&nbsp;kg/m³, ger det $\\beta \\approx 3{,}6$. Asteroiden fick alltså ungefär 3,6 gånger så stor rörelsemängd som sonden hade, och nästan tre fjärdedelar av knuffen kom från det utkastade materialet." },
+      { type: "p", html: "Att omloppstiden blev kortare kan låta bakvänt, eftersom DART bromsade asteroiden. Men med lägre fart är Didymos dragningskraft större än vad som behövs för att hålla Dimorphos kvar i den gamla banan, så Dimorphos faller en aning inåt, till en mindre bana. En mindre bana har kortare omloppstid, så varvet minskade från 11&nbsp;timmar och 55&nbsp;minuter till ungefär 11&nbsp;timmar och 22&nbsp;minuter." },
+      { type: "h2", text: "Massan är den saknade pusselbiten" },
+      { type: "p", html: "Faktorn $\\beta$ är ändå osäker, eftersom ingen vet hur mycket Dimorphos väger. Med en densitet mellan 1&nbsp;500 och 3&nbsp;300&nbsp;kg/m³ hamnar $\\beta$ någonstans mellan 2,2 och 4,9. Att mäta massan är därför ett av Heras viktigaste uppdrag. Det ska göras på två sätt. Dels följer man stenblock på Didymos yta för att se hur den större asteroiden vickar fram och tillbaka när den och Dimorphos kretsar kring sin gemensamma tyngdpunkt. Dels mäter man små dopplerförskjutningar i Heras radiosignal, som visar hur mycket asteroiderna drar i rymdsonden." },
+      { type: "p", html: "Dragningen är mycket svag. Gravitationen på Didymos är omkring en fyrtiotusendel av den på jorden och på Dimorphos bara omkring en tvåhundratusendel. Hera går därför inte i en vanlig omloppsbana runt asteroiderna. I stället flyger sonden i rektangulära banor 25 till 30&nbsp;kilometer bort, med en medelfart på bara 12&nbsp;centimeter per sekund, och håller sig i dem med hjälp av sina små raketmotorer." },
+      { type: "image", src: "nyheter/bilder/2026-11-27-kratern-efter-dart-2.jpg", alt: "En svart bild full av små vita prickar som bildar korta, prickade spår i olika riktningar. Mitt i bilden finns några mörka, utslätade fält utan prickar.", caption: "En långexponerad bild från Heras kamera Hyperscout&nbsp;H. De prickade spåren är några av de hundratals stenblock, bara några meter stora, som kretsar runt asteroidparet.", credit: "Bild: ESA/Hera Hyperscout H (©ESA, används enligt ESA:s villkor för utbildning och information)" },
+      { type: "h2", text: "Närmare i december" },
+      { type: "p", html: "Bilderna är början på undersökningen, inte slutet. I december ska Hera gå in till omkring 13&nbsp;kilometer från asteroiderna, och i januari 2027 släpper sonden två små satelliter, så kallade cubesats, stora som skokartonger. Den ena, Juventas, ska med radar se in i en asteroid för första gången och till sist försöka landa. Den andra, Milani, ska undersöka asteroidernas material och stoftet runt dem. De nyupptäckta stenblocken måste teamet ta hänsyn till när sonderna flyttar närmare." },
+      { type: "quote", html: "För sextiosex miljoner år sedan ändrade ett asteroidnedslag livets utveckling på jorden. I dag prövar mänskligheten för första gången i historien hur man kan förhindra att en sådan händelse inträffar igen.", cite: "Ian Carnelli, ESA, ansvarig för Hera-uppdraget, när bilderna visades i dinosauriesalen på Museum für Naturkunde i Berlin (översatt från engelska)" },
+      { type: "fact", title: "Visste du?", items: [
+        "Hera sköts upp den 7 oktober 2024. Sonden är ungefär lika stor som en småbil och vägde omkring 1&nbsp;081&nbsp;kg med full tank.",
+        "Gravitationen på Dimorphos är bara omkring en tvåhundratusendel av den på jorden, ungefär 5&nbsp;·&nbsp;10<sup>−5</sup>&nbsp;m/s². En sten som släpps från en meters höjd skulle behöva drygt tre minuter för att nå marken, om man bortser från att asteroiden roterar.",
+        "Även Sverige har spår av en dubbelasteroid. Lockne- och Målingenkratrarna i Jämtland bildades samtidigt för omkring 458&nbsp;miljoner år sedan, när en asteroid och dess följeslagare slog ner i ett hav som var omkring 500&nbsp;meter djupt. Forskarna bakom upptäckten kallar det det första kända nedslaget av en dubbelasteroid på jorden."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-26-vattnet-som-slits-isar",
+    date: "2026-11-26",
+    title: "Vattenmolekylen slits isär innan elektronerna hunnit fylla hålet",
+    deck: "När en vattenmolekyl träffas av röntgenljus med rätt energi kan båda väteatomerna flyga iväg på några femtosekunder, innan elektronerna hunnit fylla det hål som ljuset gjort. Kvar blir en ensam syreatom. Det har forskare från Berlin, Uppsala, Lund, Hamburg och Kyoto visat genom att mäta energin hos de elektroner som syreatomen sänder ut.",
+    category: "Atomfysik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-11-26-vattnet-som-slits-isar.jpg",
+    imageAlt: "En stor hall med en orangemålad, rumsstor stålkur täckt av rör, kablar och kabelstegar. Till vänster står vita och svarta elektronikskåp, framför kuren en vagn med en dataskärm och en blank ståltank. På kuren sitter en skylt med texten NanoMAX.",
+    imageCredit: "Foto: Johan Wessman/News Øresund (CC BY 2.0), via Wikimedia Commons. Strållinjen NanoMAX vid MAX IV i Lund. Mätningarna i studien gjordes vid en annan strållinje på samma anläggning, FlexPES, och vid PETRA III i Hamburg.",
+    tags: ["atomfysik", "röntgenstrålning", "vatten", "augereffekten", "exciterat tillstånd", "energinivåer", "fotoelektrisk effekt", "elektronvolt", "femtosekund", "synkrotronljus", "ozon", "max iv", "petra iii", "desy", "uppsala universitet", "fritz-haber-institut"],
+    sources: [
+      { name: "Fritz-Haber-Institut der Max-Planck-Gesellschaft via idw: Röntgenstrahlen zerreißen Wasser, bevor sich seine Elektronen entspannen können (Jelena Tomovic, 18 november 2026)", url: "https://idw-online.de/en/news881079" },
+      { name: "Phys.org: X-rays tear water apart before its electrons can relax (19 november 2026)", url: "https://phys.org/news/2026-11-rays-electrons.html" }
+    ],
+    research: {
+      citation: "F. Trinter, S. Thürmer, Q. Zhou, U. Hergenhahn, B. Winter, O. Björneholm, M. Tchaplyguine, L. Inhester och G. Öhrwall, ”Ultrafast Dissociation of Water Producing Atomic Oxygen following Excitation above the O 1s Threshold”, Physical Review Letters 137, 193002, publicerad 5 november 2026. Kollegialt granskad och öppet tillgänglig (CC BY 4.0).",
+      url: "https://doi.org/10.1103/c1hm-82p2"
+    },
+    larare: {
+      moment: [
+        { label: "Fotoelektrisk effekt", href: "katalog.html?id=fy2-4.5" },
+        { label: "Spektrallinjer", href: "katalog.html?id=fy2-4.7" },
+        { label: "Bohrs atommodell och energinivåer", href: "katalog.html?id=fy2-4.8" }
+      ],
+      fragor: [
+        "Fotonerna i försöket hade energin 550 eV. Beräkna våglängden och jämför med synligt ljus. Varför kan inte en foton av synligt ljus slå loss en av syrets innersta elektroner?",
+        "Elektroner som slås loss av en foton får mer rörelseenergi ju större fotonens energi är. Varför ändrades inte energin hos elektronerna i de två topparna när forskarna ökade fotonernas energi?",
+        "Anta att en väteatom lämnar molekylen med rörelseenergin 5 eV. Hur långt hinner den på 4 femtosekunder? Jämför med avståndet mellan syreatomen och en väteatom i vattenmolekylen, ungefär 0,1 nm."
+      ]
+    },
+    body: [
+      { type: "p", html: "En vattenmolekyl består av en syreatom och två väteatomer. Träffas den av röntgenljus kan en foton ge sin energi till en av syrets två innersta elektroner, de som sitter närmast atomkärnan. Elektronen lämnar då sin plats, och kvar blir ett hål i det innersta skalet. Ett sådant hål finns bara kvar några femtosekunder, alltså några miljondelar av en miljarddels sekund. Sedan faller en elektron från ett yttre skal ner och fyller det." },
+      { type: "p", html: "En forskargrupp från Tyskland, Sverige och Japan har nu visat att vattenmolekylen ibland hinner gå sönder helt innan hålet har fyllts. Båda väteatomerna lossnar, och när hålet till slut fylls sker det i en ensam syreatom. Förstaförfattare är Florian Trinter vid Fritz-Haber-Institut i Berlin, och bland medförfattarna finns forskare från Uppsala universitet och synkrotronljuskällan MAX&nbsp;IV i Lund. Studien publicerades i <em>Physical Review Letters</em> den 5 november." },
+      { type: "h2", text: "Två elektroner i ett läge som driver isär atomerna" },
+      { type: "p", html: "Forskarna lyste med röntgenljus på vattenånga, alltså på enstaka vattenmolekyler i gasform. Fotonerna hade en energi på omkring 550&nbsp;elektronvolt, en bit över de knappt 540&nbsp;elektronvolt som krävs för att slå loss en av syrets innersta elektroner. Med sambandet $E = h \\cdot f$ motsvarar det en våglängd på ungefär 2,3&nbsp;nanometer, så kallad mjuk röntgenstrålning." },
+      { type: "p", html: "Vid just den energin händer ibland något ovanligt. Fotonen lyfter den innersta elektronen till en högre nivå i molekylen, och samtidigt får en av de yttre elektronerna också en knuff upp till samma nivå. Den nivån motverkar bindningen mellan syret och vätet, och med två elektroner där stöter atomerna bort varandra i stället för att hålla ihop. Molekylen är fortfarande elektriskt neutral, men båda väteatomerna slungas iväg nästan genast." },
+      { type: "p", html: "Det blir en kapplöpning. Normalt fylls hålet i syrets innersta skal inom några femtosekunder, och samtidigt skjuts en annan elektron ut ur molekylen. Det kallas augereffekten. Den här gången hinner väteatomerna lämna molekylen först, och när hålet fylls sker det i en fri syreatom." },
+      { type: "quote", html: "Det som gör resultatet särskilt spännande är att vi ser molekylen gå sönder redan innan elektronerna har ordnat om sig färdigt. Båda O–H-bindningarna går av medan hålet i syrets innersta skal fortfarande finns kvar, så atomkärnornas rörelse vinner i stort sett kapplöpningen mot elektronerna.", cite: "Florian Trinter, Fritz-Haber-Institut, Berlin (i pressmeddelandet, översatt från tyska)" },
+      { type: "h2", text: "Elektronerna som avslöjar vad som fanns kvar" },
+      { type: "p", html: "Atomerna går inte att se direkt. Det forskarna mäter är rörelseenergin hos de elektroner som kommer ut ur gasen, medan röntgenljusets energi ändras i små steg. Elektroner som slås loss direkt av en foton får mer rörelseenergi ju mer energi fotonen har, precis som vid den fotoelektriska effekten. Men forskarna såg också två smala toppar som låg stilla, på 511,4 och 513,1&nbsp;elektronvolt, hur fotonernas energi än ändrades. Sådana elektroner kommer inte direkt från fotonen. De skjuts ut när ett hål fylls, och deras energi bestäms av energinivåerna i den atom eller molekyl som de kommer ifrån." },
+      { type: "p", html: "Liknande toppar har setts förut, och då tolkades de som signaler från OH, alltså en vattenmolekyl som bara blivit av med en av sina väteatomer. Men en OH-molekyl vibrerar, och vibrationerna borde ha delat upp varje topp i flera mindre toppar med ungefär 0,4&nbsp;elektronvolts mellanrum. Mätinstrumenten var skarpa nog att se en sådan uppdelning, men topparna var enkla och smala. Avståndet mellan dem, 1,68&nbsp;elektronvolt, stämmer dessutom exakt med avståndet mellan två energinivåer i den syrejon som blir kvar när syreatomen har skjutit ut sin elektron, något som andra forskare har mätt tidigare. Beräkningar av hur en ensam syreatom i just det här exciterade tillståndet gör sig av med sin energi gav samma bild, och forskarna hittade två toppar till, vid omkring 477 och 490&nbsp;elektronvolt, som passar med samma förklaring." },
+      { type: "p", html: "Mätningarna gjordes vid två anläggningar: PETRA&nbsp;III vid forskningscentret DESY i Hamburg och strållinjen FlexPES vid MAX&nbsp;IV i Lund. Signalen syntes på båda ställena." },
+      { type: "quote", html: "Att se den karakteristiska signalen även vid MAX&nbsp;IV var en viktig del i att slå fast att det här verkligen är ett sätt för molekylen att gå sönder. Mätningarna vid de två anläggningarna ger en mycket samstämmig bild av vad som händer med vattenmolekylen efter röntgenexcitationen.", cite: "Gunnar Öhrwall, MAX IV, Lund (i pressmeddelandet, översatt från tyska)" },
+      { type: "image", src: "nyheter/bilder/2026-11-26-vattnet-som-slits-isar-2.jpg", alt: "Flygfoto över ett ringformat byggnadskomplex mitt bland åkrar, med en motorväg strax intill. Ringen har ett platt, rödbrunt tak och en blank, böjd yttervägg, och vid sidan står ett större rektangulärt hus. Runt byggnaden syns grushögar och arbetsmaskiner.", caption: "MAX&nbsp;IV i Lund fotograferad från luften i september 2014, under byggtiden. I den stora ringen kretsar elektroner som sänder ut röntgenljus till många av strållinjerna.", credit: "Foto: David Castor (allmän egendom, CC0), via Wikimedia Commons" },
+      { type: "h2", text: "En syreatom som gärna reagerar" },
+      { type: "p", html: "En fri syreatom är mycket reaktiv. Den kan slå sig ihop med en syremolekyl och bilda ozon, O + O<sub>2</sub> → O<sub>3</sub>, eller reagera med en vattenmolekyl och bilda väteperoxid eller två hydroxylradikaler, OH. Alla tre är själva starkt reaktiva och kan sätta igång nya kemiska reaktioner." },
+      { type: "p", html: "I levande vävnad brukar fritt syre inte anses spela någon stor roll för strålskadorna, skriver forskarna, eftersom en syreatom där genast reagerar med vattnet runt omkring. I tunnare och mer strålningsutsatta miljöer, som mesosfären och den nedre termosfären högt upp i jordens atmosfär, är fritt syre däremot viktigt för kemin och energibalansen. Studien gäller enstaka molekyler i gasform, men forskarna skriver att liknande snabba förlopp skulle kunna ske i små klumpar av vattenmolekyler eller i den övre atmosfären." },
+      { type: "p", html: "Hittills går förloppet bara att avläsa indirekt, ur elektronernas energi. För att följa det medan det pågår behövs röntgenpulser som är kortare än en femtosekund, alltså attosekundpulser, och sådana försök börjar först nu bli möjliga." },
+      { type: "fact", title: "Visste du?", items: [
+        "Augereffekten är uppkallad efter fransmannen Pierre Auger, som upptäckte den 1923. Lise Meitner hade beskrivit samma effekt redan året innan.",
+        "På 4&nbsp;femtosekunder, ungefär den tidsskala som forskarna anger för den ensamma syreatomens korta tillvaro, hinner ljuset bara drygt en mikrometer. Det är omkring en femtiondel av ett hårstrås tjocklek.",
+        "MAX&nbsp;IV i Lund invigdes 2016. Den största lagringsringen, där elektronerna kretsar och sänder ut röntgenljuset, är 528&nbsp;meter i omkrets."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-25-bepicolombo-fangas-av-merkurius",
+    date: "2026-11-25",
+    title: "Efter åtta år i rymden har BepiColombo fångats av Merkurius",
+    deck: "Den europeisk-japanska rymdsonden BepiColombo har gått in i omloppsbana runt Merkurius. Bromsningen avbröts i förtid av ett programfel, men den hann ändå ge sonden en stabil bana. Sonden kom så långsamt fram att planetens gravitation kunde hålla kvar den en tid även utan motorer, och det är första gången en rymdsond fångats på det sättet av en annan planet.",
+    category: "Mekanik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-11-25-bepicolombo-fangas-av-merkurius.jpg",
+    imageAlt: "Svartvitt foto av Merkurius som ett till större delen upplyst, kraterfyllt klot mot svart rymd. Till vänster syns en glänsande, skrynklig yta av rymdsondens isolering, och uppe till höger en bit av sondens antenn.",
+    imageCredit: "Bild: ESA/BepiColombo/MTM (CC BY-SA 3.0 IGO), beskuren. Merkurius fotograferad av en av BepiColombos övervakningskameror under den tredje förbiflygningen, 19 juni 2023.",
+    tags: ["bepicolombo", "merkurius", "rymdfart", "omloppsbana", "gravitation", "energiprincipen", "keplers lagar", "gravitationsslunga", "esa", "jaxa", "mekanik"],
+    sources: [
+      { name: "ESA: BepiColombo safely in Mercury orbit despite unexpected challenge (23 november 2026)", url: "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge" },
+      { name: "ESA: Latest updates: BepiColombo's arrival at Mercury (uppdaterad 23 november 2026)", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury" },
+      { name: "ESA: BepiColombo factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet" },
+      { name: "ESA: Why does it take so long to get to Mercury?", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Why_does_it_take_so_long_to_get_to_Mercury" },
+      { name: "ESA: Fourth Mercury flyby begins BepiColombo's new trajectory (2024)", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Fourth_Mercury_flyby_begins_BepiColombo_s_new_trajectory" },
+      { name: "ESA: BepiColombo monitoring cameras", url: "https://www.esa.int/ESA_Multimedia/Images/2018/10/BepiColombo_monitoring_cameras" },
+      { name: "Physics World: ESA's BepiColombo mission reaches Mercury despite software glitch (23 november 2026)", url: "https://physicsworld.com/a/esas-bepicolombo-mission-reaches-mercury-despite-software-glitch/" }
+    ],
+    research: null,
+    simulering: {
+      href: "fysik2-satellitbana-app.html",
+      name: "Satellit i omloppsbana",
+      text: "Skjut upp en satellit runt jorden med olika fart och se när banan blir en cirkel, en ellips eller en flykt. Är farten för stor flyr den i väg och kommer aldrig tillbaka."
+    },
+    larare: {
+      moment: [
+        { label: "Energiprincipen", href: "katalog.html?id=fy1-4.4" },
+        { label: "Gravitationslagen", href: "katalog.html?id=fy1-3.5" },
+        { label: "Energi och gravitation i cirkelbanor", href: "katalog.html?id=fy2-1.6" }
+      ],
+      fragor: [
+        "En rymdsond på väg från jorden in mot solen blir snabbare och snabbare utan att motorerna är igång. Förklara varför med energiprincipen. Varför är det ett problem för den som vill hamna i omloppsbana runt Merkurius?",
+        "BepiColombo hamnade i en bana med periodtiden 75 timmar i stället för 58. Använd Keplers tredje lag för att avgöra om banan blev större eller mindre, och ungefär hur mycket.",
+        "Rörelseenergin ändras mer av en viss fartändring när farten redan är stor. Varför vill man då bromsa när sonden är som närmast planeten och inte när den är som längst bort?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Klockan 19.24 svensk tid den 21 november tände rymdsonden BepiColombo sina fyra motorer. Den passerade då bara 635&nbsp;km över Merkurius yta, och motorerna skulle bromsa sonden i 37&nbsp;minuter så att planetens gravitation kunde hålla kvar den. Ingen på jorden kunde följa bromsningen. Sonden hade vänt sig så att kontakten var bruten, och alla kommandon var skickade i förväg." },
+      { type: "p", html: "När signalen kom tillbaka via ESA:s antenn i New Norcia i Australien syntes att något gått fel. Bromsningen hade avbrutits automatiskt, och sonden hade gått in i säkert läge: den hade stängt av allt som inte var nödvändigt och väntade på besked från jorden. Analysen visade att motorerna hade hunnit ge ungefär 77&nbsp;procent av den fartändring som var planerad. Frågan var om det räckte. Vid ettiden på natten, lokal tid i Darmstadt där ESA:s kontrollcentral ligger, kom svaret från gruppen som räknar ut sondens bana: ”Vi bekräftar infångning i bana runt Merkurius!”, sade Frank Budnik som leder den gruppen." },
+      { type: "p", html: "BepiColombo är ett samarbete mellan den europeiska rymdorganisationen ESA och den japanska JAXA, och det är Europas första resa till Merkurius. Felet har spårats till programvaran som styr sondens orientering och motorer, och enligt ESA är sonden säker och i en stabil bana." },
+      { type: "h2", text: "Svårare att nå Merkurius än Pluto" },
+      { type: "p", html: "Jupiter ligger i genomsnitt tio gånger längre bort från jorden än Merkurius. Ändå tar det ungefär lika lång tid att hamna i bana runt Merkurius, och enligt ESA krävs det mer energi än att skicka en sond till Pluto. Förklaringen är energiprincipen. En sond som rör sig in mot solen förlorar lägesenergi, och den energin blir rörelseenergi. Sonden blir alltså snabbare hela vägen in, ungefär som en bil som rullar nedför en backe. Kommer den fram till Merkurius med för stor fart drar planetens gravitation inte tillräckligt i den, och sonden far förbi." },
+      { type: "p", html: "Att bromsa bort all den farten med raketmotorer skulle kräva så mycket bränsle att sonden inte gick att skjuta upp. BepiColombo, som lyftte med en Ariane 5-raket från Kourou i Franska Guyana den 20 oktober 2018, har i stället lämnat ifrån sig energi till planeterna. Med nio gravitationsslungor, en förbi jorden, två förbi Venus och sex förbi Merkurius, har banan bromsats och böjts. Däremellan har elektriska motorer, som får sin ström från stora solpaneler, gett små och långvariga knuffar." },
+      { type: "image", src: "nyheter/bilder/2026-11-25-bepicolombo-fangas-av-merkurius-2.jpg", alt: "Svartvitt foto av en del av Merkurius mot svart rymd, med många kratrar. En lång, smal bom från rymdsonden sticker in i bilden uppifrån höger, och dess spets ser ut att nudda planetens kant.", caption: "Merkurius vid den sjätte och sista förbiflygningen den 8 januari 2025. Den smala bommen i förgrunden är en del av rymdsonden.", credit: "Bild: ESA/BepiColombo/MTM (CC BY-SA 3.0 IGO), beskuren" },
+      { type: "p", html: "I april 2024 började de elektriska motorerna ge mindre kraft än de skulle. Teknikerna hittade oväntade elektriska strömmar mellan solpanelerna och den enhet som fördelar strömmen i sonden, och det tycks ha gett motorerna mindre effekt. Banan fick ritas om, och vid den fjärde förbiflygningen i september 2024 gick sonden bara 165&nbsp;km över Merkurius yta för att få extra hjälp av planetens gravitation." },
+      { type: "h2", text: "Fångad, men bara tillfälligt" },
+      { type: "p", html: "Alla omvägar gjorde att BepiColombo kom fram ovanligt långsamt. Det gjorde det möjligt att använda en metod som kallas svag infångning (på engelska <em>weak stability capture</em>). När farten i förhållande till planeten är tillräckligt liten kan planetens gravitation, i samspel med solens, hålla kvar sonden några varv utan att någon motor tänds. Metoden har tidigare bara använts av några rymdsonder på väg till månen. BepiColombo är den första som fångats på det sättet av en annan planet." },
+      { type: "p", html: "Den svaga infångningen räcker dock inte i längden. ”Med den här svaga infångningen skulle BepiColombo hållas kvar några varv, men bara tillfälligt”, förklarar Frank Budnik. ”Därför är inbromsningen i omloppsbana nödvändig.” Det var den bromsningen som avbröts. De 77&nbsp;procenten räckte ändå för att sonden skulle stanna i bana, men banan blev större än planerat." },
+      { type: "h2", text: "Bromsa där farten är som störst" },
+      { type: "p", html: "Bromsningen den 21 november var bara den första av många. Fram till mars 2027 ska motorerna tändas gång på gång, och varje gång sker det när sonden är som närmast Merkurius. Där är farten störst, och då ger en viss fartändring störst ändring av rörelseenergin. Rörelseenergin är $E_\\mathrm{k} = \\dfrac{m \\cdot v^2}{2}$, och en liten fartändring $\\Delta v$ ändrar den med ungefär $\\Delta E_\\mathrm{k} \\approx m \\cdot v \\cdot \\Delta v$. Samma mängd bränsle tar alltså bort mer energi när $v$ är stor. En enda bromsning som pågick i flera timmar skulle föra sonden långt bort från den bästa punkten, och bränsle skulle gå till spillo. ESA kallar förlusten gravitationsförlust." },
+      { type: "p", html: "Att bromsningarna är många har också en annan fördel. Efter varje bromsning mäts den bana sonden faktiskt hamnat i, och nästa bromsning planeras utifrån den. Det kom väl till pass nu. I stället för en bana där ett varv tar 58&nbsp;timmar hamnade BepiColombo i en bana där ett varv tar 75&nbsp;timmar. Enligt Keplers tredje lag är $\\dfrac{T^2}{a^3}$ lika stort för alla banor runt samma himlakropp, där $T$ är periodtiden och $a$ är halva banans längsta diameter. Den längre periodtiden betyder alltså att banans halva längsta diameter blev knappt 19&nbsp;procent större än tänkt. Resten av bromsningarna har redan räknats om för den nya banan, och inga extra bromsningar behövs." },
+      { type: "h2", text: "Två sonder i en" },
+      { type: "p", html: "BepiColombo är egentligen två sonder som rest staplade på varandra. Den 9 december ska ESA:s MPO (Mercury Planetary Orbiter) och JAXA:s Mio (Mercury Magnetospheric Orbiter) skiljas åt. MPO ska gå i en låg bana nära ytan och kartlägga hur planeten ser ut och vad den består av, bland annat genom att se in i de kratrar vid polerna där det aldrig blir solljus och där det kan finnas is. Mio ska gå i en större, avlång bana och studera Merkurius magnetfält och hur det påverkas av solvinden. Mätningarna ska börja i april 2027 och pågå i minst ett år." },
+      { type: "p", html: "BepiColombo är bara den tredje rymdsonden som besöker Merkurius och den andra som går i bana runt den. Mariner 10 flög förbi tre gånger 1974 och 1975, och Nasas Messenger gick i bana runt planeten 2011–2015. ”Vår vetenskapliga grupp på nästan 600 personer kommer att bli glad att se BepiColombo klara det här viktiga steget och börja avslöja mer om Merkurius, från dess inre och yta till rymden runt omkring den”, säger Geraint Jones, ESA:s ledande projektforskare för BepiColombo." },
+      { type: "fact", title: "Visste du?", items: [
+        "Sonden är uppkallad efter den italienske matematikern och ingenjören Giuseppe ”Bepi” Colombo (1920–1984).",
+        "Vid uppskjutningen vägde BepiColombo 4&nbsp;100&nbsp;kg, varav 1&nbsp;400&nbsp;kg var bränsle.",
+        "Merkurius snurrar tre varv runt sin axel på samma tid som den går två varv runt solen. Ett år där är 88&nbsp;jorddygn, men från en middag till nästa går det 176&nbsp;jorddygn.",
+        "Bilderna av Merkurius under resan togs med enkla övervakningskameror, som egentligen skulle visa att sondens antenner och bommar fällts ut som de skulle."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-24-turbulensen-som-tammer-sig-sjalv",
+    date: "2026-11-24",
+    title: "Turbulensen tämjer sig själv när ett fusionsplasma plötsligt håller värmen bättre",
+    deck: "När ett fusionsplasma värms tillräckligt mycket stillnar virvlarna i dess ytterkant plötsligt, och plasmat håller värmen ungefär dubbelt så länge. Fenomenet upptäcktes 1982, men ingen har kunnat förklara varför det kräver olika mycket effekt vid olika förhållanden. Nu har forskare i Lausanne tagit fram en teori som ger svaret, och den förutsäger hur mycket uppvärmning framtidens stora fusionsanläggningar behöver.",
+    category: "Plasmafysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-11-24-turbulensen-som-tammer-sig-sjalv.jpg",
+    imageAlt: "Vidvinkelbild från insidan av en tokamak. En tjock, lodrät pelare klädd med grå plattor står mitt i en ringformad kammare. Väggarna runt omkring är också täckta av plattor och har runda öppningar för mätinstrument.",
+    imageCredit: "Foto: EPFL (CC&nbsp;BY-SA&nbsp;4.0). Insidan av tokamaken TCV vid Swiss Plasma Center i Lausanne.",
+    tags: ["plasmafysik", "fusion", "tokamak", "h-läge", "turbulens", "energiinneslutning", "iter", "sparc", "tcv", "epfl", "simulering", "magnetfält"],
+    sources: [
+      { name: "EPFL: Solving a 40-year puzzle in fusion energy (Nik Papageorgiou, 20 november 2026)", url: "https://actu.epfl.ch/news/solving-a-40-year-puzzle-in-fusion-energy/" },
+      { name: "Phys.org: Theory explains how fusion plasmas enter a state of improved energy confinement, solving a 40-year puzzle (20 november 2026)", url: "https://phys.org/news/2026-11-theory-fusion-plasmas-state-energy.html" },
+      { name: "arXiv: författarnas version av studien (öppet tillgänglig, CC BY 4.0)", url: "https://arxiv.org/abs/2605.00624" }
+    ],
+    research: {
+      citation: "B. De Lucca, P. Ricci, B. Labit, D. Mancini, L. N. Stenger och Z. Tecchiolli, ”Theory for the power threshold of the L–H transition in tokamaks”, Physical Review Letters 137, 205101, publicerad 13 november 2026. Kollegialt granskad.",
+      url: "https://doi.org/10.1103/rw25-wy15"
+    },
+    larare: {
+      moment: [
+        { label: "Effekt", href: "katalog.html?id=fy1-4.5" },
+        { label: "Massdefekt och bindningsenergi", href: "katalog.html?id=fy1-9.2" },
+        { label: "Laddade partiklar i magnetfält", href: "katalog.html?id=fy2-3.4" }
+      ],
+      fragor: [
+        "Plasmat i en tokamak består av laddade partiklar. Varför kan ett magnetfält hålla dem borta från väggen? Vad händer med en elektron som rör sig vinkelrätt mot ett magnetfält?",
+        "ITER beräknas behöva minst 43 MW uppvärmning för att nå H-läget. Hur mycket energi tillförs plasmat under en puls på 400 sekunder med den effekten?",
+        "Teorin förutsäger 26 ± 7 MW för SPARC, som planeras få 25 MW uppvärmning. Betyder det att SPARC inte kommer att nå H-läget? Resonera kring vad osäkerheten säger."
+      ]
+    },
+    body: [
+      { type: "p", html: "I en fusionsreaktor ska atomkärnor av väte slås samman och frigöra energi, på samma sätt som i solen. För att det ska hända måste vätet hettas upp till över hundra miljoner grader. Då har elektronerna slitits loss från kärnorna, och gasen har blivit ett plasma. Inget material tål den temperaturen, så i en tokamak hålls plasmat svävande i en ringformad kammare av starka magnetfält. Svårigheten är att hålla kvar värmen. Plasmat är turbulent, och virvlarna i det för hela tiden värme ut mot kanten." },
+      { type: "p", html: "Nu har forskare vid Swiss Plasma Center på EPFL i Lausanne tagit fram en teori för ett fenomen som fusionsforskarna har kunnat använda i över fyrtio år utan att förstå: att plasmat plötsligt börjar hålla värmen mycket bättre när det värms tillräckligt. Studien publicerades i <em>Physical Review Letters</em> den 13 november." },
+      { type: "h2", text: "Ett språng som upptäcktes 1982" },
+      { type: "p", html: "År 1982 upptäckte forskare vid tokamaken ASDEX i Tyskland att plasmat bytte beteende när uppvärmningen ökades över en viss gräns. Plasmat höll plötsligt energin ungefär dubbelt så länge som förut. Senare mätningar visade att turbulensen i ytterkanten dämpas nästan på en gång och att trycket nära kanten stiger brant. Det nya tillståndet kallas H-läge, efter engelskans <em>high confinement</em>, god inneslutning. Det vanliga tillståndet kallas L-läge." },
+      { type: "p", html: "H-läget anses nödvändigt för att framtidens reaktorer ska ge mer energi än de förbrukar. Men det har varit svårt att säga hur mycket uppvärmning som krävs för att nå dit. Gränsen beror nämligen på flera saker på ett sätt som ingen teori har kunnat förklara samtidigt. Om tätheten i plasmat ökas sjunker först den effekt som krävs, men över en viss täthet stiger den igen. Gränsen beror också på åt vilket håll magnetfältet går runt ringen: åt ena hållet räcker ungefär halva effekten jämfört med åt det andra. Däremot spelar det ingen roll åt vilket håll den elektriska strömmen i plasmat går. Hittills har forskarna fått nöja sig med formler som anpassats till mätningar från många tokamaker." },
+      { type: "h2", text: "Virvlarna skapar sina egna strömmar" },
+      { type: "p", html: "Forskarna använde datorprogrammet GBS, som räknar ut hur plasmat i en tokamaks ytterkant rör sig i tre dimensioner, och körde det på superdatorer i Schweiz och Bulgarien. Simuleringen började i L-läge, med virvlar som förde ut värme mot kanten. Sedan ökades uppvärmningen plötsligt med ungefär 40&nbsp;procent." },
+      { type: "image", src: "nyheter/bilder/2026-11-24-turbulensen-som-tammer-sig-sjalv-2.jpg", alt: "Datorbild av en tokamak som skurits upp så att man ser två tvärsnitt av plasmat. I tvärsnitten syns röda och blå virvelmönster runt en droppformad kontur, och mönstren är tätast i plasmats ytterkant och nertill där konturen korsar sig själv. Mellan tvärsnitten syns plasmats yta randig i rött och blått.", caption: "Turbulensen i ytterkanten av ett tokamakplasma i en av forskarnas simuleringar. Virvlarna för värme och partiklar från det heta inre ut mot kanten.", credit: "Bild: EPFL/Brenno De Lucca (CC&nbsp;BY-SA&nbsp;4.0)" },
+      { type: "p", html: "Med magnetfältet åt det gynnsamma hållet hände samma sak som i de riktiga försöken. Efter en kort stund dämpades turbulensen i kanten, och tiden som plasmat höll kvar energin fördubblades. Den sjönk sedan något och stannade på ungefär en och en halv gång det ursprungliga värdet. Med magnetfältet åt andra hållet och samma effekt hände ingenting. Först när forskarna körde om simuleringen med ungefär dubbelt så stor uppvärmning som i L-läget gick också det plasmat över i H-läge." },
+      { type: "p", html: "Simuleringarna visade vad som händer. Det är turbulensen själv som sätter igång ett flöde i plasmats ytterkant, där skikt som ligger bredvid varandra rör sig olika fort. Skillnaden i fart mellan skikten drar isär virvlarna innan de hinner bli stora och föra ut värme. När turbulensen dämpas blir det varmare i kanten, och då växer flödet ännu mer. Övergången förstärker alltså sig själv. När forskarna tog bort flödet ur simuleringen kom turbulensen tillbaka direkt." },
+      { type: "p", html: "Det visade sig också att de små störningar i magnetfältet som plasmat självt orsakar måste vara med i räkningen. När forskarna räknade utan dem uteblev övergången helt." },
+      { type: "h2", text: "Därför spelar riktningen roll" },
+      { type: "p", html: "Med en förenklad modell kunde forskarna också förklara varför magnetfältets riktning har betydelse. Om man vänder både fältet och strömmen och sedan spelar upp förloppet baklänges i tiden, borde plasmat bete sig likadant. Men partiklarna i plasmat krockar med varandra, och krockarna ger elektriskt motstånd som gör förloppet oåterkalleligt, ungefär som friktion. Tillsammans med flödet, att magnetfältslinjernas vridning ändras från skikt till skikt och att ringens tvärsnitt inte ser likadant ut uppåt och nedåt gör det att flödet kommer igång lättare med fältet åt ena hållet. Strömmens riktning påverkar däremot inte resultatet, precis som i försöken." },
+      { type: "p", html: "Ur teorin härledde forskarna formler för hur mycket effekt som krävs, både vid hög och låg täthet, och för den täthet där det krävs minst effekt. Exponenterna i formlerna, alltså hur starkt effekten beror på magnetfältets styrka, tätheten och reaktorns storlek, räknades fram ur teorin. Det enda som anpassades till mätningarna var konstanterna framför uttrycken. Ändå stämde formeln för hög täthet något bättre med en stor internationell databas med mätningar från många tokamaker än den formel som anpassats direkt till samma data." },
+      { type: "h2", text: "Liten marginal för den kompakta reaktorn" },
+      { type: "p", html: "Forskarna använde sedan formlerna för att räkna ut hur mycket uppvärmning två av de största projekten behöver. ITER, den internationella fusionsanläggningen som byggs i södra Frankrike, behöver enligt teorin minst 43&nbsp;megawatt, med en osäkerhet på 11&nbsp;megawatt, för att nå H-läget med fullt magnetfält. ITER planeras för 73&nbsp;megawatt, så marginalen är god. För SPARC, en kompakt tokamak med mycket starkt magnetfält som det amerikanska företaget Commonwealth Fusion Systems bygger, blir svaret 26&nbsp;megawatt, med en osäkerhet på 7&nbsp;megawatt. Den planeras få en uppvärmning på 25&nbsp;megawatt. Andra forskare har redan varnat för detta utifrån de äldre formlerna, och nu får varningen stöd av en teori." },
+      { type: "p", html: "Modellen är förenklad. Den beskriver plasmat som två vätskor, en av elektroner och en av joner, och i simuleringen var jonerna bara 800 gånger tyngre än elektronerna, mot drygt 3&nbsp;600 gånger för deuterium i verkligheten. Det gjordes för att beräkningarna skulle gå att genomföra, och enligt forskarna påverkar det inte resultatet. Teorin fångar inte heller fullt ut hur gränsen beror på vilken väteisotop som används, och i tokamaken TCV i Lausanne var den lägsta effekt som krävdes högre än teorin förutsäger. Forskarna tror att det beror på att en del av effekten där strålar bort utan att nå plasmats kant." },
+      { type: "fact", title: "Visste du?", items: [
+        "Den effekt som teorin räknar med är den som passerar ut genom plasmats kant. En del av den tillförda energin kan stråla bort innan den kommer så långt.",
+        "Tokamaken TCV i Lausanne, som syns i bilden överst, kan forma plasmats tvärsnitt på många olika sätt. Namnet är en fransk förkortning av <em>Tokamak à configuration variable</em>, tokamak med varierbar form.",
+        "SPARC har ett magnetfält på 12,2&nbsp;tesla, ungefär 250&nbsp;000 gånger starkare än jordens magnetfält vid Sveriges breddgrader."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-23-neutrinerna-som-provar-einstein",
+    date: "2026-11-23",
+    title: "Neutriner som rest genom jorden prövar relativitetsteorin på Medelhavets botten",
+    deck: "Ett neutrinoteleskop 2 450 meter under Medelhavets yta har registrerat 5 828 neutrinohändelser, nästan alla efter en färd genom jorden. Forskarna letade efter tecken på att Einsteins princip om att naturlagarna är desamma för alla observatörer som rör sig med konstant hastighet inte håller exakt. De hittade inga, men kunde sätta nya gränser för hur stort ett sådant brott kan vara.",
+    category: "Partikelfysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-11-23-neutrinerna-som-provar-einstein.jpg",
+    imageAlt: "Datorritad bild av ett neutrinoteleskop på havsbotten. Långa, tunna linor står lodrätt från botten upp mot ytan, och längs dem sitter små klot på jämna avstånd. Mitt i bilden hänger en gul boj, och till höger syns ett av kloten på nära håll, fullt av runda ljussensorer. På sandbotten står gula förankringar i rader.",
+    imageCredit: "Illustration: Edward Berbee/Nikhef, KM3NeT (CC BY-NC 4.0). Konstnärlig bild. På 2 450 meters djup är det helt mörkt.",
+    tags: ["partikelfysik", "neutriner", "neutrinooscillation", "lorentzinvarians", "relativitetsteori", "kvantgravitation", "rumtid", "km3net", "orca", "tjerenkovljus", "myonneutrino", "tauneutrino", "medelhavet", "neutrinoteleskop"],
+    sources: [
+      { name: "EurekAlert! (SISSA Medialab): Testing Einstein’s laws from the bottom of the Mediterranean Sea (4 november 2026)", url: "https://www.eurekalert.org/news-releases/1149873" },
+      { name: "Phys.org: Testing Einstein’s laws from the bottom of the Mediterranean Sea (4 november 2026)", url: "https://phys.org/news/2026-11-einstein-laws-bottom-mediterranean-sea.html" },
+      { name: "arXiv: KM3NeT-samarbetet, förtrycket av studien (öppet tillgängligt)", url: "https://arxiv.org/abs/2603.04264" }
+    ],
+    research: {
+      citation: "KM3NeT-samarbetet (O. Adriani med flera), ”Atmospheric neutrino constraints on Lorentz invariance violation with the first six detection units of KM3NeT/ORCA”, Journal of Cosmology and Astroparticle Physics 11 (2026) 012, publicerad 4 november 2026. Kollegialt granskad, öppet tillgänglig (CC BY 4.0).",
+      url: "https://doi.org/10.1088/1475-7516/2026/11/012"
+    },
+    larare: {
+      moment: [
+        { label: "Relativitetsteori", href: "katalog.html?id=fy1-8.1" },
+        { label: "Radioaktivt sönderfall", href: "katalog.html?id=fy1-9.3" }
+      ],
+      fragor: [
+        "Brytningsindex för havsvatten är ungefär 1,34. Hur fort går ljus i vattnet? En myon med farten 0,99 · c sänder ut tjerenkovljus, men en myon med farten 0,70 · c gör det inte. Förklara varför.",
+        "Teleskopet räknar bara partiklar som kommer underifrån, fast neutrinerna kommer från alla håll. Varför är det ett smart val? Vad säger det om hur ofta en neutrino krockar med något?",
+        "Studien hittade inget brott mot relativitetsteorin. Varför är det ändå värt att publicera? Kan ett försök någonsin bevisa att en princip håller exakt?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Är naturlagarna desamma för alla, hur fort man än rör sig? Enligt Einsteins relativitetsteori är de det. Lagarna har samma form för varje observatör som rör sig med konstant hastighet, och resultatet av ett försök beror varken på hur apparaten är vriden eller hur fort den färdas. Principen kallas lorentzinvarians och bär upp både relativitetsteorin och standardmodellen för partiklarna. Men några av de teorier som försöker förena gravitationen med kvantfysiken tillåter att principen bryts, om än bara en aning." },
+      { type: "p", html: "Nu har forskare i det internationella KM3NeT-samarbetet prövat principen med neutriner som fångats 2&nbsp;450&nbsp;meter under Medelhavets yta, omkring 40&nbsp;kilometer från Toulon i södra Frankrike. De fann inga tecken på något brott, men kunde räkna ut hur stort ett brott högst kan vara. Studien publicerades i <em>Journal of Cosmology and Astroparticle Physics</em> den 4 november." },
+      { type: "h2", text: "Kan rumtiden vara kornig?" },
+      { type: "p", html: "Vi brukar tänka på rumtiden som sammanhängande, som en slät yta. Flera försök att bygga en teori för kvantgravitation antyder i stället att den på den allra minsta skalan består av små, odelbara bitar. Ett sådant kornigt rum är svårt att förena med en princip som säger att allt ser likadant ut oavsett hur fort man rör sig." },
+      { type: "quote", html: "Vi vet fortfarande inte om vår rumtid är sammanhängande eller om den kanske är diskret. Att leta efter brott mot lorentzinvariansen är ett sätt att undersöka den möjligheten.", cite: "Alba Domi, forskare vid Erlangen Centre for Astroparticle Physics, Friedrich-Alexander-Universität Erlangen-Nürnberg" },
+      { type: "p", html: "Om principen bryts väntas det märkas tydligast vid den så kallade planckskalan, kring 10<sup>19</sup>&nbsp;GeV. Det är omkring tio miljarder miljarder gånger en protons viloenergi, och nästan en biljard gånger mer än i kollisionerna i världens största partikelaccelerator, LHC vid CERN. Så höga energier går inte att skapa. Men ett litet brott skulle kunna lämna spår också vid lägre energier, om man mäter tillräckligt noga och över tillräckligt långa sträckor." },
+      { type: "h2", text: "Neutriner som byter skepnad" },
+      { type: "p", html: "Det är där neutrinerna kommer in. Neutriner är elementarpartiklar med nästan ingen massa och ingen laddning, och de växelverkar så sällan med annan materia att de flesta far rakt igenom hela jordklotet. De finns i tre sorter: elektronneutrino, myonneutrino och tauneutrino. Under färden kan en neutrino byta sort, så att en neutrino som bildades som en myonneutrino upptäcks som en tauneutrino. Fenomenet kallas neutrinooscillation, och hur sannolikt bytet är beror på neutrinons energi och på hur långt den har färdats. Det går att räkna ut mycket noga." },
+      { type: "p", html: "De neutriner forskarna använde bildas när den kosmiska strålningen krockar med atomkärnor högt upp i atmosfären, över hela jorden. En myonneutrino som kommer rakt underifrån har färdats genom hela jordklotet, drygt 12&nbsp;700&nbsp;km. Med en energi kring 25&nbsp;GeV har den då störst chans att ha bytt sort. Ett brott mot lorentzinvariansen skulle fungera som ett litet extra bidrag till neutrinons energi som inte kommer från dess massa. Bytet mellan sorterna skulle då få en annan takt vid olika energier och sträckor, och mönstret i mätningarna skulle få en annan form än teorin förutsäger." },
+      { type: "h2", text: "Jorden som sköld" },
+      { type: "p", html: "Teleskopet heter KM3NeT/ORCA och är fortfarande under uppbyggnad. Det består av lodräta linor som är förankrade i havsbotten och hålls upprätta av flytkraften. Varje lina bär 18 glasklot, och varje klot rymmer 31 ljuskänsliga fotomultiplikatorrör. När en neutrino krockar med en atomkärna i vattnet bildas laddade partiklar som rör sig fortare än ljuset gör i vatten. Då sänds svagt blått tjerenkovljus ut, ungefär som överljudsknallen från ett flygplan som flyger fortare än ljudet. En myonneutrino ger en myon som drar ett ljusspår tiotals till hundratals meter genom vattnet, medan de andra sorterna ger korta ljusblixtar." },
+      { type: "p", html: "Svårigheten är att havet lyser av annat också. Radioaktivt kalium i havssaltet och självlysande mikroorganismer ger ett ständigt flimmer. Värre är myonerna från atmosfären, som når ner till detektorn ovanifrån. Efter de första sållningarna var de fortfarande omkring tio miljoner gånger fler än neutrinohändelserna. Forskarna räknade därför bara partiklar som kom underifrån. Myonerna stoppas av jordklotet, men neutrinerna går rakt igenom. Med maskininlärning rensades sedan de sista felklassade myonerna bort, tills de var färre än två procent av händelserna." },
+      { type: "p", html: "Mätningarna gjordes från januari 2020 till november 2021, när bara sex linor av de planerade drygt hundra var på plats. Efter sorteringen återstod 5&nbsp;828 neutrinohändelser. Forskarna sorterade dem efter energi och efter vilken riktning de kom från. Riktningen avslöjar sträckan genom jorden: från några hundra kilometer för de neutriner som kommer nästan vågrätt till hela jordens diameter för dem som kommer rakt underifrån." },
+      { type: "h2", text: "Inga avvikelser, men snävare gränser" },
+      { type: "p", html: "Mönstret stämde med vanlig neutrinooscillation. Forskarna sökte efter den enklaste sortens brott, ett som är lika stort i alla riktningar, och prövade en effekt i taget. Ingen av dem behövdes för att förklara mätningarna. I stället kunde forskarna ange hur stora effekterna högst kan vara utan att stå i strid med mätningarna. Trots den lilla detektorn och den korta mättiden är gränserna jämförbara med dem från japanska Super-Kamiokande, som samlat data i tolv år, och IceCube vid sydpolen." },
+      { type: "p", html: "Den skarpaste gränsen gäller en effekt som skulle blanda myonneutriner och tauneutriner direkt. Energibidraget från den effekten får vara högst i storleksordningen 10<sup>−24</sup>&nbsp;GeV, alltså några miljondels miljarddels elektronvolt. Forskarna satte också de första direkta gränserna för om ett brott påverkar myonneutriner och tauneutriner olika mycket, för sex olika sorters effekter, från en som är lika stor vid alla energier till sådana som växer allt snabbare med energin." },
+      { type: "quote", html: "De här resultaten visar att KM3NeT/ORCA kan pröva fysikens grundprinciper, även med en förhållandevis liten detektor. Med mer data och en detektor som växer kommer vi att kunna leta efter ännu mindre effekter.", cite: "Lukas Hennig, doktorand vid Erlangen Centre for Astroparticle Physics" },
+      { type: "p", html: "Nästa steg kan bli systerteleskopet ARCA, 3&nbsp;500&nbsp;meter under ytan utanför Sicilien, som fångar neutriner med mycket högre energi från avlägsna källor ute i rymden. Där borde ett brott synas tydligare, eftersom flera av effekterna växer med energin och med sträckan. ”Än så länge har vi inte tillräckligt många neutriner från rymden för att göra en sådan analys”, säger Alba Domi." },
+      { type: "fact", title: "Visste du?", items: [
+        "Ljuset går ungefär en fjärdedel långsammare i vatten än i vakuum, omkring 225&nbsp;000&nbsp;km/s. En partikel kan därför vara snabbare än ljuset i vattnet utan att bryta mot relativitetsteorin, eftersom ingenting kan gå fortare än ljusets fart i vakuum, $c \\approx 3{,}00 \\cdot 10^{8}\\ \\mathrm{m/s}$.",
+        "Planckskalan, 10<sup>19</sup>&nbsp;GeV, motsvarar omkring 2&nbsp;miljarder joule. Det är ungefär lika mycket energi som i en full tank bensin, men samlad i en enda partikel.",
+        "De neutriner som når detektorn nästan rakt underifrån har färdats genom jordens järnkärna. Vid de energier som mättes är hela jordklotet nästan genomskinligt för dem."
+      ] }
+    ]
+  },
+  {
+    id: "2026-11-22-voyager-ett-ljusdygn-bort",
+    date: "2026-11-22",
+    title: "SPECIAL: Voyager 1 är nu ett helt ljusdygn från jorden",
+    deck: "Den 18 november 2026 blev rymdsonden Voyager 1 det första föremål som människor har skickat ett helt ljusdygn bort, nästan 26 miljarder kilometer. En radiosignal behöver nu ett dygn för att nå sonden och ett dygn till för att svaret ska komma tillbaka.",
+    category: "Astronomi",
+    readingTime: "10 min",
+    image: "nyheter/bilder/2026-11-22-voyager-ett-ljusdygn-bort.jpg",
+    imageAlt: "Konstnärlig bild av rymden. Från vänster löper en lång, glödande orangeröd ljusstråle in mot rymdsonden Voyager 1 till höger, en liten farkost med en stor parabolantenn och en lång, tunn bom, mot en svart himmel med svaga stjärnor.",
+    imageCredit: "Illustration: NASA/JPL-Caltech (public domain).",
+    tags: ["astronomi", "voyager 1", "voyager 2", "ljusdygn", "ljusår", "ljusets hastighet", "rymdsond", "heliosfären", "interstellära rymden", "radiosignal", "deep space network", "radioisotopgenerator", "pale blue dot", "guldskivan", "io", "titan", "jupiter", "saturnus", "plasma", "nasa", "jpl"],
+    sources: [
+      { name: "NASA: NASA’s Voyager 1 Makes History Reaching One Light-Day From Earth (pressmeddelande 18 november 2026)", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" },
+      { name: "NASA Science: Voyager 1: What Is a Light-Day", url: "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/" },
+      { name: "NASA Science: November’s Night Sky Notes: Light-Day Away", url: "https://science.nasa.gov/solar-system/skywatching/night-sky-network/novembers-night-sky-notes-light-day-away/" },
+      { name: "NASA Science: Voyager 1 (uppdragets sida)", url: "https://science.nasa.gov/mission/voyager/voyager-1/" },
+      { name: "NASA: 40 Years Ago: Voyager 1 Explores Saturn", url: "https://www.nasa.gov/history/40-years-ago-voyager-1-explores-saturn" },
+      { name: "L. A. Morabito: Discovery of volcanic activity on Io. A historical review (arXiv:1211.2554)", url: "https://arxiv.org/abs/1211.2554" },
+      { name: "JPL: NASA Spacecraft Embarks on Historic Journey Into Interstellar Space (2013)", url: "https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space" },
+      { name: "Cornell Chronicle: Voyager spacecraft detects persistent ‘hum’ of interstellar space (2021)", url: "https://news.cornell.edu/node/321634" },
+      { name: "JPL: Two Voyagers Taught Us How to Listen to Space", url: "https://www.jpl.nasa.gov/news/two-voyagers-taught-us-how-to-listen-to-space/" },
+      { name: "JPL: NASA’s Voyager 1 Resumes Sending Engineering Updates to Earth (2024)", url: "https://www.jpl.nasa.gov/news/nasas-voyager-1-resumes-sending-engineering-updates-to-earth" },
+      { name: "NASA Voyager-bloggen: NASA’s Voyager 1 Revives Backup Thrusters Before Command Pause (2025)", url: "https://science.nasa.gov/blogs/voyager/2025/05/14/nasas-voyager-1-revives-backup-thrusters-before-command-pause/" },
+      { name: "NASA Voyager-bloggen: NASA Shuts Off Instrument on Voyager 1 to Keep Spacecraft Operating (april 2026)", url: "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/" },
+      { name: "NASA Voyager-bloggen: NASA’s Voyager 1 Conserves Power, Resolves Brief Communications Pause (oktober 2026)", url: "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/" },
+      { name: "NASA Voyager-bloggen: Voyager 1 Engineers Analyze Data Issue, Ready to Confirm Light-Day (18 november 2026)", url: "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/" },
+      { name: "NASA/JPL Photojournal: PIA00374, Io – One of at Least Four Simultaneous Erupting Volcanic Eruptions", url: "https://www.jpl.nasa.gov/images/pia00374-io-one-of-at-least-four-simultaneous-erupting-volcanic-eruptions/" },
+      { name: "NASA Science: Voyager 1 Returning Science Data From All Four Instruments (juni 2024)", url: "https://science.nasa.gov/blogs/voyager/2024/06/13/voyager-1-returning-science-data-from-all-four-instruments/" },
+      { name: "NASA Voyager-bloggen: After Pause, NASA’s Voyager 1 Communicating With Mission Team (oktober 2024)", url: "https://science.nasa.gov/blogs/voyager/2024/10/28/after-pause-nasas-voyager-1-communicating-with-mission-team/" },
+      { name: "NASA: NASA Turns Off 2 Voyager Science Instruments to Extend Mission (mars 2025)", url: "https://www.nasa.gov/missions/voyager-program/nasa-turns-off-2-voyager-science-instruments-to-extend-mission/" },
+      { name: "JPL DESCANSO: Voyager Telecommunications (sändareffekt, datatakt, upplänk)", url: "https://voyager.gsfc.nasa.gov/Library/DeepCommo_Chapter3--141029.pdf" },
+      { name: "NASA Science: The Golden Record Cover", url: "https://science.nasa.gov/mission/voyager/golden-record-cover/" },
+      { name: "NASA Science: Golden Record Contents", url: "https://science.nasa.gov/mission/voyager/golden-record-contents/" },
+      { name: "Space.com: Voyager 1 team, unbowed by communications glitch, celebrates epic 1-light-day distance milestone (19 november 2026)", url: "https://www.space.com/space-exploration/voyager/voyager-1-team-unbowed-by-communications-glitch-celebrates-epic-1-light-day-distance-milestone" }
+    ],
+    research: null,
+    larare: {
+      moment: [
+        { label: "Universums struktur", href: "katalog.html?id=fy2-5.1" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" },
+        { label: "Aktivitet och halveringstid", href: "katalog.html?id=fy1-9.4" }
+      ],
+      fragor: [
+        "Voyager 1 rör sig i dag med ungefär 17\u00a0km/s. Hur lång tid hade det tagit att komma ett ljusdygn bort om sonden hela tiden hållit den farten? Jämför med de drygt 49 år det verkligen tog. Vad kan skillnaden bero på?",
+        "Jorden går runt solen medan Voyager 1 är på väg bort från solsystemet. Hur mycket kan avståndet mellan jorden och sonden ändras under ett år bara på grund av jordens rörelse, och vad betyder det för frågan om exakt när sonden passerar ett ljusdygn?",
+        "Ett kommando till Voyager 1 behöver nu ett dygn för att komma fram, och svaret ett dygn till. Hur påverkar det sättet att felsöka sonden, jämfört med att felsöka en satellit i bana runt jorden?"
+      ]
+    },
+    simulering: {
+      href: "ljusresan.html",
+      name: "Ljusresan",
+      text: "Följ en ljusstråle från solens yta förbi planeterna och Pluto ända ut till Voyager 1, och se på ljusklockan hur lång tid varje del av resan tar i verkligheten."
+    },
+    body: [
+      { type: "p", html: "Onsdagen den 18 november 2026 klockan 11.16 svensk tid passerade NASA:s rymdsond Voyager 1 en gräns som inget annat föremål byggt av människor har nått. Sonden är nu ett ljusdygn från jorden, alltså så långt bort som ljuset hinner på 24&nbsp;timmar. Det är ungefär 25,9 miljarder kilometer. Teamet vid NASA:s Jet Propulsion Laboratory (JPL) i Kalifornien fick sondens signal först ett dygn senare, tidigt på torsdagen. Så lång tid behövde radiosignalen för att nå hem." },
+      { type: "p", html: "Milstolpen är ett bra tillfälle att se tillbaka på en av de mest framgångsrika resorna i rymdforskningens historia: vulkaner på en måne, en sond som lagas på miljarder kilometers avstånd, en radiosignal som är ofattbart svag när den når jorden och ett brev till den som kanske en dag hittar sonden." },
+      { type: "h2", text: "Ett avstånd, inte en tid" },
+      { type: "p", html: "Ljusdygnet är, precis som ljusåret, ett längdmått. Ljuset färdas knappt 300&nbsp;000&nbsp;km i sekunden i vakuum, och ett dygn har 86&nbsp;400 sekunder. Sträckan blir då $s = c \\cdot t \\approx 3{,}0 \\cdot 10^{8}\\ \\mathrm{m/s} \\cdot 86\\,400\\ \\mathrm{s} \\approx 2{,}6 \\cdot 10^{13}\\ \\mathrm{m}$. Det är drygt 170 gånger avståndet mellan jorden och solen." },
+      { type: "p", html: "Solljuset behöver drygt åtta minuter för att nå jorden. En ljusstråle som passerar jorden behöver sedan ungefär fyra timmar för att nå Neptunus, solsystemets yttersta planet, och därifrån ungefär 20&nbsp;timmar till för att komma ifatt Voyager 1. Till den närmaste stjärnan efter solen, Proxima Centauri, är det drygt fyra ljusår, alltså mer än 1&nbsp;500 ljusdygn." },
+      { type: "h2", text: "Ett halvt sekel på väg" },
+      { type: "p", html: "Voyager 1 sköts upp den 5 september 1977, drygt två veckor efter tvillingen Voyager 2. Jupiter, Saturnus, Uranus och Neptunus stod då i ett läge som bara återkommer ungefär vart 175:e år. Sonderna kunde därför använda planeternas gravitation för att slungas vidare från den ena planeten till nästa. Tekniken kallas gravitationsslunga. Voyager 1 fick en snabbare bana än sin tvilling och körde om den redan den 15 december 1977, trots att den startat sist." },
+      { type: "h2", text: "Vulkaner på Io och en dimhöljd måne" },
+      { type: "p", html: "Den 5 mars 1979 passerade Voyager 1 Jupiter på 280&nbsp;000&nbsp;km avstånd. Sonden upptäckte att Jupiter har en tunn, svag ring, något ingen hade sett från jorden. Den största överraskningen kom fyra dagar senare. Linda Morabito, som arbetade med sondens navigering vid JPL, gick igenom en bild av månen Io för att bestämma sondens läge mot stjärnorna. Vid månens kant syntes en ljus, paraplyformad sky som inte borde ha funnits där. Det var ett vulkanutbrott, och första gången som någon hade sett aktiv vulkanism utanför jorden. På bilderna från Voyager 1 hittades sedan minst fyra utbrott som pågick samtidigt." },
+      { type: "image", src: "nyheter/bilder/2026-11-22-voyager-ett-ljusdygn-bort-3.jpg", alt: "Jupitermånen Io i gulorange, vita och bruna toner, mot svart rymd. Vid månens vänstra kant stiger en blåaktigt lysande, paraplyformad sky från ett vulkanutbrott upp över horisonten.", caption: "Vulkanen Lokis utbrottsmoln reser sig över kanten på Jupitermånen Io, i en mosaik av bilder som Voyager 1 tog 1979 från ungefär 490&nbsp;000&nbsp;km avstånd. Den mörka fläcken med en ljus ring längre ned är nedfall från en annan vulkan, Pele, vars utbrottsmoln var det Linda Morabito upptäckte.", credit: "Foto: NASA/JPL/USGS (public domain)" },
+      { type: "p", html: "Io är ungefär lika stor som jordens måne, och en så liten himlakropp borde för länge sedan ha kallnat. Värmen kommer i stället från Jupiter. Månens bana är lätt avlång, så Jupiters gravitation drar olika hårt i den under varvet. Io knådas ständigt, ungefär som en stressboll som kläms och släpps, och friktionen i berget håller delar av månens inre smält. Kraften som gör det kallas tidvattenkraft, samma slags kraft som ger jordens ebb och flod." },
+      { type: "p", html: "Den 12 november 1980 nådde Voyager 1 Saturnus och passerade planeten på 126&nbsp;000&nbsp;km avstånd. Sonden hittade tre nya månar. Två av dem, Prometheus och Pandora, kretsar på var sin sida om den smala F-ringen och håller ringens partiklar på plats med sin gravitation, ungefär som fårhundar vallar en flock. Därför kallas de herdemånar." },
+      { type: "p", html: "Ungefär 18 timmar tidigare hade Voyager 1 passerat Saturnus största måne, Titan, på bara 6&nbsp;490&nbsp;km avstånd. Titan visade sig ha en tjock atmosfär som till största delen består av kväve, och trycket vid ytan är 60 procent högre än vid havsytan på jorden. Valet att flyga så nära Titan hade ett pris. För att nå månen fick sonden passera under Saturnus sydpol, och Saturnus gravitation slungade den då norrut, ut ur det plan där planeterna rör sig. Därefter fanns inga fler planeter att besöka. Eftersom Voyager 1 redan hade klarat av Titan kunde Voyager 2 skickas vidare till Uranus och Neptunus, och den är fortfarande den enda rymdsond som har besökt dem." },
+      { type: "h2", text: "Den blekblå pricken" },
+      { type: "p", html: "Den 14 februari 1990, ungefär sex miljarder kilometer hemifrån, vände Voyager 1 kamerorna bakåt och fotograferade jorden. Bilden kallas <em>Pale Blue Dot</em>, den blekblå pricken. Strax därefter stängdes kamerorna av för att spara energi." },
+      { type: "image", src: "nyheter/bilder/2026-11-22-voyager-ett-ljusdygn-bort-2.jpg", alt: "En nästan enfärgad, blågrå bild med en svagt ljusare, lodrät strimma. Mitt i strimman syns en enda liten ljus prick.", caption: "Jorden som en liten prick i en stråle av spritt solljus, fotograferad av Voyager 1 den 14 februari 1990 från ungefär sex miljarder kilometers avstånd. Utsnitt ur den nybearbetade versionen från 2020.", credit: "Foto: NASA/JPL-Caltech (public domain)" },
+      { type: "p", html: "Den 17 februari 1998 körde Voyager 1 om rymdsonden Pioneer 10 och blev det föremål som människor har skickat längst bort. Sonden var då 69 gånger så långt från solen som jorden är, och sedan dess har ingen annan rymdsond slagit rekordet." },
+      { type: "h2", text: "Ut ur solens bubbla" },
+      { type: "p", html: "Den 25 augusti 2012 lämnade Voyager 1 heliosfären, den bubbla av laddade partiklar och magnetfält som solvinden blåser upp kring solsystemet. Den blev då den första rymdsonden i den interstellära rymden. Voyager 2 gjorde samma sak 2018, och i dag är de två sonderna de enda som människor har där ute." },
+      { type: "p", html: "Det var inte självklart att sonden verkligen hade passerat gränsen. Instrumentet som skulle ha mätt den omgivande gasen direkt hade slutat fungera redan 1980. Hjälpen kom från solen. I mars 2012 slungade solen ut ett stort gasmoln i ett utbrott, och när stötvågen från utbrottet nådde Voyager 1 i april 2013 började gasen runt sonden svänga. Den laddade gasen kallas plasma. Ett annat instrument, som lyssnar efter vågor i plasman, fångade upp svängningarna. Hur snabbt en plasma svänger beror på hur tät den är, och frekvensen avslöjade att gasen var mer än 40 gånger tätare än innanför gränsen. Just så tät väntade sig forskarna att gasen mellan stjärnorna skulle vara." },
+      { type: "p", html: "Senare har samma instrument hittat något mer. Mellan utbrotten finns ett svagt vågbrus i plasman som aldrig upphör. Stella Ocker, doktorand i astronomi vid Cornell University, beskrev det 2021 som ett ihållande surr från gasen mellan stjärnorna. Bruset gör det möjligt att följa gasens täthet hela tiden, inte bara när solen råkar skicka en stöt." },
+      { type: "h2", text: "17 kilometer i sekunden är långsamt mot ljuset" },
+      { type: "p", html: "Voyager 1 färdas i dag med ungefär 61&nbsp;000&nbsp;km/h, eller 17&nbsp;km i sekunden. Det är snabbt med jordiska mått, men ljuset är nästan 18&nbsp;000 gånger snabbare. Varje år kommer sonden drygt 500 miljoner kilometer längre bort, och radiosignalens restid växer med ungefär en halvtimme. Ljuset klarar på ett dygn den resa som har tagit Voyager 1 drygt 49&nbsp;år." },
+      { type: "p", html: "Sonden är på väg i riktning mot stjärnan Gliese 445, som ligger drygt 17&nbsp;ljusår från jorden. Om ungefär 40&nbsp;000 år passerar den stjärnan på omkring 1,7&nbsp;ljusårs avstånd. Tvillingen Voyager 2 tog en annan väg genom solsystemet och beräknas vara ett ljusdygn från jorden i november 2035." },
+      { type: "h2", text: "En viskning från 26 miljarder kilometer" },
+      { type: "p", html: "Voyager 1 skickar hem sina data med en sändare som ger knappt 20&nbsp;watt till antennen, lägre effekt än en vanlig glödlampa. Signalen går ut från en parabolantenn som är 3,7&nbsp;meter i diameter, men inte ens en sådan antenn kan samla signalen i en helt smal stråle. Strålen vidgas på vägen, och effekten sprids ut över en allt större yta. Ytan växer med kvadraten på avståndet, och signalen blir svagare i samma takt: dubbelt så långt bort ger en fjärdedel så stark signal." },
+      { type: "p", html: "När signalen når jorden är den därför ofattbart svag. Varje kvadratmeter här tar emot en effekt i storleksordningen 10<sup>−22</sup>&nbsp;watt. Signalen fångas upp av antenner med 70&nbsp;meters diameter i Deep Space Network, NASA:s nät av stora antenner i Kalifornien, Spanien och Australien. Antennerna ligger utspridda runt jorden så att någon av dem alltid har sonden i sikte. Datatakten är 160 bitar per sekund, så ett sms på 160 tecken skulle ta ungefär sju sekunder att föra över. Åt andra hållet är det tvärtom: där sänder en 70-metersantenn med omkring 20&nbsp;kilowatt, så att sonden ska kunna uppfatta kommandot." },
+      { type: "h2", text: "Två dygn för varje fråga" },
+      { type: "p", html: "Avståndet märks varje gång teamet behöver något från sonden. NASA lyssnar efter Voyager 1 varje dag och skickar kommandon ungefär en gång i veckan. ”Även med ljusets hastighet behöver signalerna nu 24&nbsp;timmar för att nå rymdsonden och 24&nbsp;timmar för att nå oss”, sa projektledaren Suzanne Dodd vid JPL i NASA:s pressmeddelande." },
+      { type: "p", html: "Ändå har teamet lyckats laga sonden på håll gång på gång. I november 2023 började Voyager 1 skicka obegripliga data. Efter månader av felsökning hittade ingenjörerna orsaken: ett enda minneschip i datorn som paketerar sondens data hade gått sönder. Ett chip går inte att byta 24 miljarder kilometer bort, så ingenjörerna delade i stället upp programkoden och flyttade den till andra delar av minnet. I april 2024 kom de tekniska data tillbaka, och i juni samma år skickade alla fyra instrument som då var i gång vetenskapliga data igen." },
+      { type: "p", html: "I oktober 2024 slog sondens skyddssystem över till en reservsändare som inte hade använts för kontakt med jorden sedan 1981. I mars 2025 fick ingenjörerna i gång de huvudraketer som sonden använder för att vrida sig runt sin egen axel. De hade räknats som obrukbara sedan 2004, och sonden hade i stället använt reservraketer. Det var bråttom, eftersom bränsleledningarna till reservraketerna sakta täpps igen." },
+      { type: "p", html: "Just nu blir avståndet extra tydligt. När NASA höll pressträff den 19 november hade Voyager 1 sedan den 14 november inte skickat några vetenskapliga eller tekniska data, bara en radiosignal utan innehåll. Det var den signalen, tillsammans med beräkningar av sondens bana, som ingenjörerna använde för att bekräfta att sonden passerat ett ljusdygn. ”Det tar två dygn att undersöka vad som helst på rymdsonden”, sa Dodd till Space.com. Teamet har varit med om liknande fel förut, som felet i samma dator 2023, och räknar med att få tillbaka data." },
+      { type: "h2", text: "Energin sinar" },
+      { type: "p", html: "Sonden drivs av radioisotopgeneratorer, som gör om värme från sönderfallande plutonium till elektricitet. Eftersom allt mindre plutonium finns kvar tappar båda sonderna ungefär 4&nbsp;watt i effekt per år, och teamet har fått stänga av det ena instrumentet efter det andra. På Voyager 1 är bara två kvar i drift: magnetometern, som mäter magnetfältet, och instrumentet som lyssnar efter vågor i plasman." },
+      { type: "p", html: "I september 2026 stängde teamet av tre apparater som håller sonden varm och kopplade in tre snålare i stället. Utan den åtgärden hade ännu ett instrument kanske måst stängas av redan sommaren 2027. Nu hoppas teamet kunna hålla de nuvarande instrumenten i gång åtminstone till 50-årsdagarna av uppskjutningarna, i augusti och september 2027. Enligt NASA kan energin räcka till minst ett instrument en bit in på 2030-talet, men förr eller senare väntas ett tekniskt fel som inte går att lösa på avstånd." },
+      { type: "h2", text: "Ett brev till ingen vet vem" },
+      { type: "p", html: "Även när den sista signalen har tystnat fortsätter Voyager 1 utåt. Ombord finns en förgylld kopparskiva, guldskivan, som en kommitté under ledning av astronomen Carl Sagan fyllde med 115 bilder, ljud från naturen, 90 minuter musik och hälsningar på 55 språk. En av hälsningarna är på svenska: ”Hälsningar från en dataprogrammerare i den lilla universitetsstaden Ithaca på planeten Jorden.”" },
+      { type: "p", html: "Omslaget är en bruksanvisning i bilder, utan ord. Den visar hur skivan ska spelas, med 16&#8531; varv per minut, och var solen ligger i förhållande till pulsarer i Vintergatan. Omslaget har också en liten beläggning av uran-238, som har halveringstiden 4,5 miljarder år. Den som hittar skivan kan mäta hur mycket av uranet som har sönderfallit och därmed räkna ut hur länge skivan har varit på väg." },
+      { type: "fact", title: "Visste du?", items: [
+        "Ljusets hastighet i vakuum är exakt 299&nbsp;792&nbsp;458&nbsp;m/s. Ett ljusdygn blir därför 25&nbsp;902&nbsp;068&nbsp;371&nbsp;km, avrundat till hela kilometer.",
+        "Voyager 1 behövde 49&nbsp;år och drygt två månader för att komma ett ljusdygn bort.",
+        "Voyager-uppdraget var från början planerat att pågå i ungefär fem år.",
+        "Linda Morabito upptäckte det första vulkanutbrottet på Io i en bild som hade tagits för navigeringen, inte för att studera månen."
+      ] }
+    ]
+  },
+  {
     id: "2026-11-21-kulorna-som-minns",
     date: "2026-11-21",
     title: "Skakade stålkulor minns hur de svalnade",
@@ -271,7 +915,7 @@ const NYHETER_ALL = [
     id: "2026-11-18-karnan-som-sander-ut-tva-partiklar-pa-en-gang",
     date: "2026-11-18",
     title: "Atomkärnor kan sända ut alfa- och betastrålning i ett enda sönderfall, föreslår fysiker",
-    deck: "En atomkärna sönderfaller på ett av några få kända sätt: den skjuter ut en alfapartikel, en elektron eller en positron, eller en foton. Två fysiker i Kina och Sverige föreslår nu ett nytt sätt, där en alfapartikel och en positron eller elektron lämnar kärnan i en och samma händelse. Modellen kan förklara formen på de alfatoppar som har uppmätts hos kortlivade kärnor sedan 1970-talet, men den träffar inte toppens läge för alla kärnor, och mätningarna kan ännu inte avgöra vilken förklaring som är rätt.",
+    deck: "En instabil atomkärna sönderfaller oftast genom att skjuta ut en alfapartikel, en elektron eller en positron, eller genom att fånga in en av atomens egna elektroner. Två fysiker i Kina och Sverige föreslår nu ett nytt sätt, där en alfapartikel och en positron eller elektron lämnar kärnan i en och samma händelse. Modellen kan förklara formen på de alfatoppar som har uppmätts hos kortlivade kärnor sedan 1970-talet, men för de flesta av kärnorna hamnar den beräknade toppen på fel ställe, och mätningarna kan ännu inte avgöra vilken förklaring som är rätt.",
     category: "Kärnfysik",
     readingTime: "5 min",
     image: "nyheter/bilder/2026-11-18-karnan-som-sander-ut-tva-partiklar-pa-en-gang.jpg",
@@ -305,10 +949,10 @@ const NYHETER_ALL = [
       ]
     },
     body: [
-      { type: "p", html: "Sedan början av 1900-talet vet fysiker att en instabil atomkärna kan sönderfalla på tre huvudsakliga sätt. Vid alfasönderfall skjuter den ut en alfapartikel, två protoner och två neutroner som sitter ihop. Vid betasönderfall omvandlas en neutron till en proton eller en proton till en neutron, och kärnan skickar ut en elektron eller en positron tillsammans med en neutrino eller antineutrino. Vid gammasönderfall gör sig kärnan av med energi som en foton med mycket kort våglängd." },
+      { type: "p", html: "Redan kring år 1900 kände fysiker till tre sorters strålning från radioaktiva ämnen, alfa, beta och gamma. I dag vet man att en instabil atomkärna oftast sönderfaller på något av några få sätt. Vid alfasönderfall skjuter den ut en alfapartikel, två protoner och två neutroner som sitter ihop. Vid betasönderfall omvandlas en neutron till en proton eller en proton till en neutron, och kärnan skickar ut en elektron och en antineutrino, eller en positron och en neutrino. En kärna med för många protoner kan också fånga in en av atomens egna elektroner, så kallad elektroninfångning, och de tyngsta kärnorna kan klyvas av sig själva, så kallad spontan fission. Ofta blir den nya kärnan kvar i ett exciterat tillstånd, med ett överskott av energi som den oftast gör sig av med som gammastrålning, alltså en eller flera fotoner med mycket kort våglängd. Kärnan blir då inte en annan kärna: den har lika många protoner och neutroner som förut, bara mindre energi." },
       { type: "p", html: "Under de senaste årtiondena har forskare också hittat och letat efter sönderfall där två likadana partiklar lämnar kärnan samtidigt, till exempel två elektroner, två protoner eller två fotoner. Två <em>olika</em> sorters sönderfall i en och samma händelse har däremot nästan aldrig undersökts. Det gör nu Wenqiang Zhang vid Kinesiska vetenskapsakademien i Lanzhou och Chong Qi vid KTH i Stockholm, i en studie som har accepterats för publicering i <em>Physical Review Letters</em>." },
-      { type: "h2", text: "Två krafter i samma händelse" },
-      { type: "p", html: "I det sönderfall de föreslår lämnar en alfapartikel och en betapartikel kärnan i en enda kvantövergång. Alfapartikeln hålls kvar i kärnan av den starka växelverkan, medan betasönderfallet styrs av den svaga växelverkan. I det nya sönderfallet verkar alltså båda krafterna i samma händelse. Inga kända lagar hindrar det: antalet nukleoner, laddningen och energin bevaras precis som vid vanliga sönderfall." },
+      { type: "h2", text: "Flera krafter i samma händelse" },
+      { type: "p", html: "I det sönderfall de föreslår lämnar en alfapartikel och en betapartikel kärnan i en enda kvantövergång. Alfasönderfallet bestäms av två krafter: den starka växelverkan håller ihop kärnan, och den elektriska repulsionen mellan alfapartikeln och resten av kärnan bygger upp den barriär som alfapartikeln måste tunnla igenom. Betasönderfallet styrs av den svaga växelverkan. I det nya sönderfallet verkar alltså tre av naturens fyra grundläggande krafter i samma händelse. Inga kända lagar hindrar det: antalet nukleoner, laddningen och energin bevaras precis som vid vanliga sönderfall." },
       { type: "p", html: "Varken alfasönderfallet eller betasönderfallet kan ensamt ge det slutresultat som det nya sönderfallet leder till. I räkningen kopplas de därför ihop genom virtuella tillstånd, mellansteg som kärnan aldrig faktiskt befinner sig i. Kärnan går direkt från början till slut, och de två partiklarna lämnar den i samma ögonblick." },
       { type: "p", html: "Den frigjorda energin delas mellan alfapartikeln och leptonerna, alltså positronen eller elektronen och neutrinon. För att ta sig ut ur kärnan måste alfapartikeln tunnla genom en energibarriär, och ju mer energi den får, desto lättare går det. Men varje bit energi som alfapartikeln tar finns inte kvar åt leptonerna. ”De två faktorerna konkurrerar”, säger Wenqiang Zhang enligt Phys.org. Därför hamnar alfapartikelns energi oftast kring ett visst värde, och fördelningen blir en klockformad topp i stället för en skarp linje." },
       { type: "h2", text: "Kärnor som inte stämde med teorin" },
@@ -316,7 +960,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Mer intressanta är kärnor som också kan sönderfalla på vanligt sätt, men där det nya sönderfallet kan stå för en del av händelserna. Kandidaterna med positron ligger kring tenn-100, de med elektron kring tenn-132 och bly-208. Alla tre är dubbelmagiska kärnor, där både antalet protoner och antalet neutroner är så kallade magiska tal, och sådana kärnor är särskilt stabila jämfört med sina grannar." },
       { type: "p", html: "Sex av de tio bästa kandidaterna med positron, jod-110 och jod-112, xenon-113 samt cesium-114, cesium-116 och cesium-118, har redan uppmätts med en alfapartikel och en positron. Hittills har det tolkats som ett sönderfall i två steg: först ett betasönderfall till en exciterad kärna, och kort därefter skjuter den nya kärnan ut en alfapartikel. Alfapartiklarnas energier har dock inte stämt med de vanliga modellerna för den förklaringen. För fem av kärnorna finns uppmätta alfaspektrum, och mätningarna från 1970- och 1980-talen visar klockformade toppar med en bredd på omkring en MeV eller mer, och modellerna gav för breda toppar och för få alfapartiklar. För att få dem att stämma behövdes tre extra antaganden." },
       { type: "h2", text: "En förklaring utan extra antaganden" },
-      { type: "p", html: "Med det nya sönderfallet blir alfapartiklarnas energier klockformade av sig själva, och topparnas bredd stämmer i stort med mätningarna utan att forskarna behöver lägga till något. Toppens läge träffar dock inte rätt för alla kärnor: för fyra av de sex ligger den beräknade toppen omkring 1&nbsp;MeV fel. Forskarna skriver att det nya sönderfallet kan stå för en stor del av händelserna, kanske de flesta, men att mätningarna ännu inte kan avgöra vilken förklaring som är rätt." },
+      { type: "p", html: "Med det nya sönderfallet blir alfapartiklarnas energier klockformade av sig själva, och topparnas bredd stämmer i stort med mätningarna utan att forskarna behöver lägga till något. Toppens läge träffar dock inte rätt för alla kärnor: för fyra av de fem kärnor som har uppmätta spektrum, jod-110, jod-112, cesium-114 och cesium-116, ligger den beräknade toppen omkring 1&nbsp;MeV fel. För xenon-113 finns inget uppmätt spektrum att jämföra med. Forskarna skriver att det nya sönderfallet kan stå för en stor del av händelserna, kanske de flesta, men att mätningarna ännu inte kan avgöra vilken förklaring som är rätt." },
       { type: "p", html: "Svårigheten är att de två förklaringarna ser likadana ut i en detektor. I båda fallen kommer positronen och alfapartikeln så tätt efter varandra att de verkar samtidiga, och skillnaden syns främst i hur energin fördelas. Forskarna lyfter ändå fram ett problem för tvåstegsförklaringen. Om en sådan bred topp kommer från en enda exciterad kärna skulle kärnan ha en halveringstid på omkring 10<sup>−22</sup>&nbsp;sekunder, och då skulle alfapartikeln lämna den orimligt fort för sin energi. En mätning på cesium-116 vid Cerns anläggning Isolde, publicerad tidigare i år, kopplade ändå alfapartiklarna till ett enda sådant tillstånd. Vid samma energi syntes en mycket smalare topp bland protonerna som kärnan också sänder ut, men ingen motsvarande topp bland alfapartiklarna." },
       { type: "p", html: "Forskarna föreslår därför nya mätningar på de sex kärnorna, och en på iridium-170. Där förutsäger modellen en topp kring 13&nbsp;MeV, betydligt högre än i de kända fallen, och den kärnan ligger i en helt annan del av kärnkartan, där alla kända kärnor ordnas efter antalet protoner och neutroner. För att kunna räkna ut exakt hur ofta sönderfallet sker behövs dessutom mycket mer detaljerade beräkningar av kärnans inre." },
       { type: "fact", title: "Visste du?", items: [
@@ -577,7 +1221,7 @@ const NYHETER_ALL = [
     image: "nyheter/bilder/2026-11-13-magneten-vid-sidan-av-fibern.jpg",
     imageAlt: "En hoprullad genomskinlig optisk kabel på svart botten. Rött ljus lyser ur kontakterna i båda ändar och färgar kabeln svagt röd.",
     imageCredit: "Foto: Hustvedt, en optisk kabel med rött ljus, via Wikimedia Commons (CC BY-SA 3.0). Beskuren till bredformat. Bilden visar en vanlig ljusledande kabel, inte fibrerna i studien.",
-    tags: ["optik", "optisk fiber", "polarisation", "faradayeffekten", "magnetfält", "totalreflektion", "brytningsindex", "transversell våg", "speckle", "interferens", "laser", "wits university"],
+    tags: ["optik", "optisk fiber", "polarisation", "faradayeffekten", "magnetfält", "totalreflexion", "brytningsindex", "transversell våg", "speckle", "interferens", "laser", "wits university"],
     sources: [
       { name: "Phys.org: A standard shortcut, used since the 1970s, hides a magneto-optic effect in ordinary glass fiber (Wits University, november 2026)", url: "https://phys.org/news/2026-11-standard-shortcut-1970s-magneto-optic.html" },
       { name: "arXiv: förtrycket av studien i fulltext (29 september 2026)", url: "https://arxiv.org/abs/2609.36917" },
@@ -603,7 +1247,7 @@ const NYHETER_ALL = [
       { type: "p", html: "I dag används Faradayeffekten varje dag i optisk teknik, till exempel i komponenter som bara släpper igenom ljus åt ett håll och i mätare som läser av strömmen i en kraftledning via magnetfältet runt den. Men en sak har fiberforskare tagit för given: fältet måste gå längs med ljuset. Ett magnetfält som går tvärs över en fiber har ansetts ge bara en annan och mycket svagare effekt." },
       { type: "p", html: "Nu visar Mohammed Raiyan Sharif och Mitchell Cox vid University of the Witwatersrand (Wits) i Johannesburg att det inte stämmer. Studien är publicerad i tidskriften <em>Optics Letters</em>." },
       { type: "h2", text: "Förenklingen som tog bort en del av ljuset" },
-      { type: "p", html: "En optisk fiber består av en kärna av glas omgiven av en mantel med något lägre brytningsindex. Ljuset hålls kvar i kärnan genom totalreflektion och studsar i sicksack längs fibern. Skillnaden i brytningsindex är ofta bara omkring en procent, så strålarna går nästan parallellt med fibern. Därför räknar man sedan 1970-talet med en förenkling som behandlar brytningsindex som nästan konstant genom hela fibern. Förenklingen gör beräkningarna mycket enklare, och den fungerar så bra att få har ifrågasatt den." },
+      { type: "p", html: "En optisk fiber består av en kärna av glas omgiven av en mantel med något lägre brytningsindex. Ljuset hålls kvar i kärnan genom totalreflexion och studsar i sicksack längs fibern. Skillnaden i brytningsindex är ofta bara omkring en procent, så strålarna går nästan parallellt med fibern. Därför räknar man sedan 1970-talet med en förenkling som behandlar brytningsindex som nästan konstant genom hela fibern. Förenklingen gör beräkningarna mycket enklare, och den fungerar så bra att få har ifrågasatt den." },
       { type: "p", html: "Men den har ett pris. Ljus är en transversell våg: det elektriska fältet svänger alltid vinkelrätt mot den riktning strålen går. En stråle som går snett genom kärnan får därför ett elektriskt fält som delvis pekar längs med fibern. Ju brantare strålen går, desto större blir den delen. Förenklingen sätter den delen till noll." },
       { type: "p", html: "Faradayeffekten vrider det elektriska fältet runt magnetfältets riktning. Pekar fältet längs med fibern vrids polarisationen i fiberns tvärsnitt, det klassiska fallet. Går magnetfältet i stället tvärs över fibern skulle det elektriska fältet vridas i ett plan som innehåller fiberns längdriktning, och det kräver just den del av fältet som förenklingen tagit bort. Sharif och Cox räknade igenom problemet utan förenklingen och fann att vid en skarp gräns mellan kärna och mantel måste fältet ha en del längs med fibern. Då finns också en Faradayeffekt i ett tvärgående magnetfält." },
       { type: "h2", text: "Femtio magnetpar på en 3D-skriven skena" },
@@ -4874,7 +5518,7 @@ const NYHETER_ALL = [
     image: "nyheter/bilder/2026-09-14-lysdioden-som-slipper-fanga-sitt-ljus.jpg",
     imageAlt: "Svartvit elektronmikroskopbild av fyra upprättstående halvledartrådar sedda snett uppifrån. Från varje stam sticker det ut tiotals tunna, raka grenar åt alla håll, som barr på en gran. En vit måttstock nere till vänster är märkt 500 nm, och en infälld ruta uppe till höger visar samma trådar rakt ovanifrån som fyrkantiga stjärnor.",
     imageCredit: "Elektronmikroskopbild: Yue Zhao med flera, Nano Research 2026 (CC BY 4.0). Måttstocken är 500 nanometer. Den infällda rutan visar samma nanoträd rakt uppifrån.",
-    tags: ["halvledare", "lysdiod", "optik", "totalreflektion", "brytningsindex", "bandgap", "nanostrukturer", "nanotrådar", "elektroluminescens", "energieffektivitet", "fotonik"],
+    tags: ["halvledare", "lysdiod", "optik", "totalreflexion", "brytningsindex", "bandgap", "nanostrukturer", "nanotrådar", "elektroluminescens", "energieffektivitet", "fotonik"],
     sources: [
       { name: "Lunds universitet: A new type of LED light could bring significant efficiency gains (2026-09-04)", url: "https://www.lunduniversity.lu.se/article/new-type-led-light-could-bring-significant-efficiency-gains" },
       { name: "Phys.org: A new type of LED light could bring significant efficiency gains (2026-09-05)", url: "https://phys.org/news/2026-09-significant-efficiency-gains.html" },
@@ -4886,7 +5530,7 @@ const NYHETER_ALL = [
       { type: 'p', html: 'Ett forskarlag vid Lunds universitet angriper nu det steget från ett oväntat håll. I stället för att polera, rugga eller linsa ytan har de odlat själva ljuskällan som ett mikroskopiskt grenverk, där varje gren är smalare än den ljusvåg den ska sända ut. Arbetet är publicerat i tidskriften <em>Nano&nbsp;Research</em> och gjordes inom NanoLund av Yue Zhao, Kristi Adham, Haonan Chen och Magnus T. Borgström.' },
 
       { type: 'h2', text: 'Ljusfällan sitter i ytan' },
-      { type: 'p', html: 'Problemet heter totalreflektion, och det uppstår när ljus ska ta sig från ett tätt material ut i luften. Halvledaren har ett högt brytningsindex, kring $n = 3{,}3$, medan luften ligger på ungefär 1. En ljusstråle inifrån kan då bara passera ytan om den träffar den tillräckligt rakt. Lutar den mer än en viss gränsvinkel kastas hela strålen tillbaka in i materialet igen, som mot en spegel.' },
+      { type: 'p', html: 'Problemet heter totalreflexion, och det uppstår när ljus ska ta sig från ett tätt material ut i luften. Halvledaren har ett högt brytningsindex, kring $n = 3{,}3$, medan luften ligger på ungefär 1. En ljusstråle inifrån kan då bara passera ytan om den träffar den tillräckligt rakt. Lutar den mer än en viss gränsvinkel kastas hela strålen tillbaka in i materialet igen, som mot en spegel.' },
       { type: 'p', html: 'Gränsvinkeln ges av $\\sin v_\\mathrm{g} = \\dfrac{1}{n}$, och med $n = 3{,}3$ blir den ungefär 18° (egen räkning). Ljuset som bildas inne i en lysdiod går åt alla håll, och bara den lilla del som råkar peka inom en så smal kon kommer ut. Räknar man efter hur stor andel av alla riktningar som ryms där landar man på ett par procent per yta, också det en egen räkning, och det stämmer i storleksordning med de omkring 4&nbsp;% som forskarna anger att en obehandlad diod släpper ifrån sig. Resten studsar fram och tillbaka tills det absorberas och blir värme.' },
       { type: 'p', html: 'Industrin löser detta genom att bearbeta ytan efteråt: rugga upp den, etsa mönster i den eller gjuta en lins över den, så att fler strålar råkar träffa någon yta tillräckligt rakt. Det fungerar, men varje sådant moment kostar pengar i tillverkningen.' },
 
@@ -4913,7 +5557,7 @@ const NYHETER_ALL = [
       { type: 'p', html: 'Men en sak som ofta plågar vanliga lysdioder uteblev. Planära dioder tappar i verkningsgrad när man skruvar upp strömmen, ett välkänt fenomen på engelska kallat efficiency droop. Nanoträden visade i stället stigande relativ verkningsgrad med ökande strömtäthet inom det område som mättes. Nästa steg för gruppen är att passivera ytorna och förbättra kontakterna.' },
 
       { type: 'fact', title: 'Visste du?', items: [
-        'Totalreflektion är samma fenomen som gör en optisk fiber möjlig. Där är fällan önskad: ljuset studsar tusentals gånger utan att slippa ut, och kan därför bära information mil efter mil.',
+        'Totalreflexion är samma fenomen som gör en optisk fiber möjlig. Där är fällan önskad: ljuset studsar tusentals gånger utan att slippa ut, och kan därför bära information mil efter mil.',
         'Kisel, som hela elektronikindustrin vilar på, har indirekt bandgap. Det är därför kisel är utmärkt att räkna med men uselt på att lysa, och varför lysdioder och laserdioder görs av andra ämnen.',
         'Grenarna i studien lyser vid 810&nbsp;nm. Ögat ser ingenting där, men en mobilkamera gör det, vilket är samma skäl som att fjärrkontrollens lampa syns svagt lysande genom telefonens kamera.',
         'Blå lysdioder gav Nobelpriset i fysik 2014, just för att det var svårt att hitta ett material med tillräckligt brett bandgap. Utan dem hade det inte funnits något vitt lysdiodsljus alls.'
@@ -9096,7 +9740,7 @@ const NYHETER_ALL = [
   {
     id: "2026-07-02-cern-specialartikel",
     date: "2026-07-02",
-    title: "Inne i CERN: sju decennier av partiklar, Nobelpris och en och annan mård",
+    title: "SPECIAL: Inne i CERN, sju decennier av partiklar, Nobelpris och en och annan mård",
     deck: "Från ett fredsprojekt i krigets skugga till Higgspartikeln och World Wide Web — och en och annan baguette, mård och rädsla för svarta hål på vägen. Följ med på en resa genom sjuttio år vid världens största fysiklaboratorium.",
     category: "Fördjupning",
     readingTime: "13 min",

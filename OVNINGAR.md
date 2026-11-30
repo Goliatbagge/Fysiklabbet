@@ -210,6 +210,31 @@ uppgifter på en nivå.
   skärmdumpar av figurerna) och lägg in dem med
   `node .claude/ovningar-nya/merga.js <id>`. Se filhuvudena.
 
+### Varje övning får ett id i uppgiftsbanken (Slumpa uppgifter)
+
+**Alla övningar ska gå att filtrera fram i verktyget Slumpa uppgifter**
+(`slumpa-uppgifter.html`, användarkrav 2026-11-30). Uppgiftsbanken
+`data/uppgiftsbank.js` ger varje övning ett id,
+`<avsnitt>-<g|m|a><nr>` (`ma1c-2.4-m3` = tredje Mellan-övningen i
+`ma1c-2.4`), och verktyget filtrerar på kurs, kapitel och nivå. Id:t
+räknas fram ur tre saker, och de måste därför alltid stämma:
+
+1. **Avsnittet**: övningen står under rätt teori-id i `data/ovningar.js`,
+   aldrig under ett ma1b-/ma2b-/ma3b-id som finns i aliaskartorna (de
+   härledda kurserna får sina övningar via källkursen).
+2. **Nivån**: fältet `level` (1 = Grund, 2 = Mellan, 3 = Avancerad) finns
+   på varje övning. En övning utan giltig nivå får inget id och kan aldrig
+   slumpas fram.
+3. **Ordningen**: nya övningar läggs SIST i avsnittets lista (det gör
+   `merga.js`). En befintlig övning tas inte bort och flyttas inte, och
+   nivån på en befintlig övning ändras bara när den är tydligt fel: varje
+   sådan ändring flyttar id:na efter den på samma nivå, och en delad länk
+   (`&u=`) pekar då på en annan uppgift. `merga.js` skriver ut varje
+   id som ändras.
+
+Kör `node .claude/verify-uppgiftsbank.js` före commit när övningar lagts
+till eller ändrats.
+
 ### Minst en uppgift per formel
 
 För varje **formel som introduceras i avsnittet** (i en `::: formel`-box

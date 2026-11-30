@@ -757,6 +757,15 @@ Så här bygger du scenen:
    tecknets BÖRJAN med samma tal. `verify-handskrift.js` ger fel när
    bläck nuddar integraltecknet. Se REGEL "INTEGRALGRÄNSERNA BREDVID
    TECKNET" i filhuvudet.
+3v. **Understrykningen under svaret går aldrig igenom ett tecken.** Har
+   svarsraden ett bråk, en undre gräns eller något annat som hänger under
+   baslinjen (nämnaren i $-\dfrac{1}{3} \cdot e$, "x→2" under lim) läggs
+   understrykningen under det: `T.underline(xe, y + 0.95 * F)`, och
+   `lastBase` och nästa tankebubbla flyttas ned lika mycket (användarkrav
+   2026-11-26: linjen gick genom trean i `fy1-9.6` exempel 4b, och samma
+   fel fanns i `ma3c-3.5` och `ma3c-1.6`). `underlinePts()` märker
+   understrykningen och `verify-handskrift.js` ger fel när bläck går
+   igenom den. Se REGEL "UNDERSTRYKNINGEN UNDER BRÅKET" i filhuvudet.
 3r. **En ekvation som skrivs om rad för rad börjar på samma x varje rad.**
    `−3 = 2 · 4 + m` och raden under, `−3 = 8 + m`, ska stå rakt under
    varandra. Tidigare stod kedjans första rad på `padL` och resten på
@@ -848,8 +857,17 @@ Så här bygger du scenen:
    lägena (positionen bevaras via stegindex vid växling). Väggen gäller
    term-/faktoroperationer (+, −, ·, /) — rotdragningar och
    upphöjningar skrivs likadant i båda lägena, och ryms inte väggen på
-   raden (pilzonen!) får det steget behålla ledformen. Gäller ENDAST
-   matematik — fysikscener redovisar alltid med båda led.
+   raden (pilzonen!) får det steget behålla ledformen. **Gäller även
+   fysiken** (användarkrav 2026-11-24): en fysikscen som löser en
+   ekvation med en operation i båda led (multiplicera, subtrahera,
+   dividera) ska ha samma val, med `cfg.vagg`, `mkEkvOp(T, vagg)` och
+   `ekvval: 1`. Referens: `layoutTvaperiodtider` och
+   `layoutAmplitudurfart` (fy2-2.A). Äldre fysikscener som bara har
+   båda led byggs om när de ändå skrivs om. Omskrivningar med ⟺
+   (lös ut en storhet ur en formel) är inga ekvationsoperationer och
+   skrivs som förut. I fysikscener ritar `physTools.fracH` hela bråket
+   i en färg, så divisionsraden i båda led skrivs med en egen hjälpare
+   (`fracBla` i `mkKap2Avancerad`) som ger streck och nämnare i blått.
    `verify-handskrift.js` granskar båda lägena automatiskt, och
    ekvval-scener har en HÖGRE inställningsruta: inget bläck med x > 420
    får ligga ovanför y = 210 (i stället för 150).
@@ -1443,6 +1461,32 @@ användaren påpekat (2026-08-25).
    Ledordet är pedagogiskt: eleven ska hela tiden kunna följa med utan
    att leta.
 
+9. **Numrera bara en ekvation som hänvisas till med sitt nummer.**
+   Ett (3) efter en rad som aldrig nämns som "(3)" är brus: eleven
+   letar efter hänvisningen och hittar ingen (användarkrav 2026-11-24,
+   `fy2-2.A` exempel 1). Sätt numret först när texten faktiskt skriver
+   "insättning i (3)", "ur (1)" eller liknande, och ta bort ett nummer
+   som blivit oanvänt när en lösning skrivs om. Gäller teori, exempel,
+   textlösningar, pennlösningar och övningarnas lösningar.
+   Omvänt: ska ett värde senare sättas in i en rad, ska raden ha ett
+   nummer, så att det går att säga var det sätts in.
+
+10. **Ekvationssystem redovisas med klammer och med ord vid varje
+    insättning** (användarkrav 2026-11-24, referens: `fy2-2.A`
+    exempel 1). Det är så eleverna är vana vid från matematiken, och
+    utan orden blir det svårt att följa vart ett värde tar vägen:
+    - Systemet skrivs med klammer (`\begin{cases}` i text,
+      `systemKlammer` i pennan), med nummer på de ekvationer som
+      hänvisas till: (1), (2).
+    - Den utlösta storheten skrivs efter en egen rad, **"Ur ekvation (1) fås"**,
+      och får ett eget nummer om den används igen: $A = \dfrac{v_{\max}}{\omega}$ (3).
+    - Varje insättning inleds med en egen rad som säger var den görs:
+      **"Detta i ekvation (2) ger"**, och när den första obekanta är
+      beräknad **"Detta i ekvation (3) ger"**. Raden står ensam, och uttrycket
+      kommer på nästa rad.
+    - I textlösningen skrivs formeln ut efter numret (punkt 8):
+      "Detta i ekvation (3), $A = \dfrac{v_{\max}}{\omega}$, ger".
+
 9. **Håll inne med posterna när klassen kan resonera fram dem.** En tabell
    eller lista där varje post bygger på den förra (kapitalet år för år, en
    värdetabell, stegen i en metod) ska inte "slängas upp" i ett klick:
@@ -1703,8 +1747,10 @@ i `kopplingsschema.js`; läs dem innan du ändrar något.
   efter Nationella prov i huvudmenyn. Det är en rullgardin med tre grupper,
   byggda som Ämne-menyns grupper (`.lab-nav-dd-grupp`): **Verktyg**
   (sedan 2026-11-20 i tre undermenyer, en tredje menynivå: **Matematik** med
-  Sannolikhetskalkylator, Sannolikhetshörnan och Geobräda, **Fysik** med Rita
-  kopplingsschema och **Lärarverktyg** med Slumpa grupper; ett nytt verktyg
+  Sannolikhetskalkylator, Sannolikhetshörnan, Geobräda och Slumpa uppgifter,
+  **Fysik** med Rita kopplingsschema och Slumpa uppgifter (samma verktyg, med
+  `?amne=matematik` respektive `?amne=fysik`) och **Lärarverktyg** med Slumpa
+  grupper; ett nytt verktyg
   läggs i rätt undermeny på alla sidor, och verktygen står i bokstavsordning
   i varje undermeny (Geobräda före Sannolikhetshörnan och
   Sannolikhetskalkylator), på startsidan också; den
@@ -1725,6 +1771,14 @@ i `kopplingsschema.js`; läs dem innan du ändrar något.
   kapitelsammanfattning (K.S) i `katalog.html`, som öppnar valrutan med
   kapitlet förkryssat (`?kurs=…&kap=…&val=1`). Kurser och kapitel läses ur
   katalogen, så sidan behöver inte ändras när avsnitt läggs till.
+  **⛔ Avancerade exempel (avsnitt K.A, till exempel `fy2-2.A`) hör ALDRIG
+  till kapitlets sammanfattning** (användarkrav 2026-11-25): de visas inte
+  i bildspelet och nämns inte i kapitelsammanfattningen (K.S),
+  repetitionspaketet eller enhetskollen. `sammanfattningar.html` hoppar
+  över alla avsnitt vars nummer slutar på `.A`, och `katalog.html` räknar
+  inte med dem; ta inte bort de villkoren. Samlas lösta exempel i ett
+  eget avsnitt ska det därför numreras K.A. Avsnittets egen
+  `::: sammanfattning` visas bara i avsnittet självt.
 - **`ovningsblad.html`** listar alla övningsblad ämne för ämne och kurs för
   kurs, direkt ur `data/ovningsblad.js` + `data/katalog.js`. Ett blad som
   registreras där syns alltså både på avsnittets kort och på översikten,
@@ -1854,6 +1908,38 @@ beskrivs i filhuvudet. Teoriavsnittet `ma2c-4.2` länkar hit.
   `fb-lansering.md`, `ig-lansering.md` och `nyhetsbrev.md`.
 - Öka `?v=` på skriptet när det ändras. FAQ:n i JSON-LD ska vara ordagrant
   samma som de synliga frågorna.
+
+### Slumpa uppgifter (slumpa-uppgifter.html)
+
+Verktyg för elever och lärare (2026-11-30): `slumpa-uppgifter.html` +
+`slumpa-uppgifter.js`, med uppgiftsbanken `data/uppgiftsbank.js`. Man väljer
+kurs, ett eller flera kapitel och en eller flera svårighetsgrader (Grund,
+Mellan, Avancerad), och sidan slumpar fram uppgifter ur `data/ovningar.js`.
+Verktyget ligger under Resurser > Verktyg > Matematik och > Fysik.
+
+- **Varje övning har ett id** i uppgiftsbanken, `<källavsnitt>-<g|m|a><nr>`
+  (`ma1c-4.8-m3` = tredje Mellan-övningen i ma1c-4.8), och en lista över
+  kurserna och avsnitten den visas i. Banken räknas fram vid sidladdning ur
+  övningarna och aliaskartorna, så ingenting skrivs för hand: en ny övning
+  blir slumpbar av sig själv, och 1b-kurserna och de delade
+  kraftmomentsavsnitten får sina övningar via källkursen. Lägg nya övningar
+  SIST i avsnittets lista, annars flyttas id:na efter dem (en delad länk
+  med `&u=` pekar då på andra uppgifter). Formatet står i filhuvudet.
+- **Renderingen och rättningen är kopior** av katalogens (markdown-kedjan,
+  `checkAnswer`, delsvar, värdesiffror). Ändras de i `katalog.html` ska
+  `slumpa-uppgifter.js` följa med. Olikhetssvar rättas inte, och
+  pennlösningarna nås via länken till avsnittet.
+- **Adressen speglar valet och uppgifterna** (`?kurs=ma1c&kap=4,5&niva=g,m
+  &antal=5&u=…`), så Kopiera länk ger hela klassen samma uppgifter.
+- `node .claude/verify-uppgiftsbank.js` kontrollerar id:na och varnar för
+  övningar som inte hör till någon kurs i katalogen.
+- **Gäller varje ny övning** (användarkrav 2026-11-30): rätt avsnitt,
+  fältet `level` och placering sist i listan, så att den får ett stabilt id
+  och går att filtrera fram. Ändra nivån på en befintlig övning bara när den
+  är tydligt fel, eftersom id:na efter den då flyttas. Se OVNINGAR.md,
+  "Varje övning får ett id i uppgiftsbanken".
+- FAQ:n i JSON-LD ska vara ordagrant samma som de synliga frågorna. Öka
+  `?v=` på skriptet när det ändras.
 
 ## Besöksstatistik
 

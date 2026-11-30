@@ -54,8 +54,10 @@
  *   två redovisningssätt: "Båda led" (standard — operationen skrivs med
  *   blåpennan i båda led på en egen rad) och "Väggen" (ett lodrätt blått
  *   streck till höger om ekvationsraden med operationen efter, t.ex.
- *   "4x+7=35 | −7"; nästa rad är direkt resultatet). Gäller ENDAST
- *   matematik — fysikscener redovisar alltid med båda led. En scen som
+ *   "4x+7=35 | −7"; nästa rad är direkt resultatet). Gäller matematik
+ *   OCH fysik (användarkrav 2026-11-24: fysikscener som löser ekvationer
+ *   ska också ha valet; äldre fysikscener med bara båda led rättas när
+ *   de ändå skrivs om). En scen som
  *   stödjer båda lägena läser cfg.vagg i sin layoutfunktion, använder
  *   T.vaggOp() för väggstegen och sätter ekvval: 1 i sitt returobjekt —
  *   då får inställningsrutan en radiogrupp "Ekvationer". Valet sparas
@@ -710,6 +712,17 @@
  * ma3b-2.2 och i NP Ma 4.) verify-handskrift.js ger fel på en T.str()
  * på en ny rad efter 'Svar:' som inte skrivs på padL.
  *
+ * ⚠️ REGEL (UNDERSTRYKNINGEN UNDER BRÅKET, användarkrav 2026-11-26):
+ * understrykningen under svaret får ALDRIG gå igenom något tecken. Har
+ * svarsraden ett bråk (fracH, fracOp …) hänger nämnaren ned under
+ * baslinjen, och en understrykning på T.underline(xe, y) går då rakt
+ * igenom nämnaren (trean i −1/3 · e i fy1-9.6 exempel 4b). Lägg den
+ * under nämnaren: T.underline(xe, y + 0.95 * F), som alla andra
+ * svarsrader med bråk, och räkna med den extra höjden i lastBase. Samma
+ * sak med en undre gräns eller ett index som hänger lågt. underlinePts()
+ * märker punkterna (understrykning: true), och verify-handskrift.js ger
+ * fel när något annat bläck än en ring korsar understrykningen.
+ *
  * ⚠️ REGEL (ALLA RADER BÖRJAR VID VÄNSTERKANTEN, användarkrav 2026-10-19):
  * varje rad i en pennlösning börjar vid padL — följdrader också. En
  * "= …"-kedja, en omskrivning under en ekvation, operationsraden i läget
@@ -1139,6 +1152,7 @@
                              [58, 52]]] },
     /* upphöjt plus — för β⁺ */
     '⁺': { w: 52, strokes: [[[14, 30], [44, 30]], [[29, 16], [29, 45]]] },
+    '⁻': { w: 52, strokes: [[[14, 30], [44, 30]]] },   /* som ⁺ utan lodstrecket (β⁻) */
     /* rho (densitet): en rund ögla som skrivs i ETT drag nerifrån, med
      * ett SNETT ben som börjar under öglan till vänster. Benet når aldrig
      * upp över öglan, till skillnad från p:s raka stapel som börjar i
@@ -17005,6 +17019,1333 @@
              ekvval: 1 };
   }
 
+  /* ==================================================================
+   * AVANCERADE EXEMPEL i Matematik nivå 1c (ma1c-3.A och ma1c-4.A,
+   * inlagda 2026-11-25). Siffrorna är identiska med textlösningarna.
+   * ================================================================== */
+
+  /* ---------------- scen: två lika sänkningar (ma1c-3.A ex 1) ------- */
+  function layoutTvasankningar(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    y = 90;
+    T.str('Höjningens faktor: 1,60', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 1.2 * F;
+    T.str('Sänkningens faktor: x', padL, y, null, 0.62);
+    T.stepEnd();
+    tanke(y, [
+      [['Priset är till slut detsamma']],
+      [['som från början. Då är den']],
+      [['totala faktorn 1.']]
+    ]);
+    y += 3.6 * F;
+    T.str('Total förändringsfaktor', padL, y - 1.6 * F, null, 0.62);
+    T.str('1,60·x·x=1', padL, y);
+    T.stepEnd();
+    y += 2.3 * F;
+    T.str('1,60x^2=1', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/1,60', padL + T.adv('1,60x^2=1') + 0.9 * F, '1,60x^2=1', { dyVagg: 2.4 });
+    T.str('x^2=0,625', padL, y);
+    T.stepEnd();
+    y += 2.5 * F;
+    xx = T.str('x=±', padL, y);
+    T.rot('0,625', xx + 2, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('x=±0,790...', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['En förändringsfaktor kan']],
+      [['inte vara negativ.']]
+    ]);
+    y += 3.8 * F;
+    T.str('Bara den positiva är möjlig. Sänkningen är', padL, y - 1.6 * F, null, 0.62);
+    xx = T.str('1-0,790...=0,209...', padL, y);
+    T.stepEnd();
+    T.str('≈21 %', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: 21 %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: upp och ned (ma1c-3.A ex 2) --------------- */
+  function layoutUppochned(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    tanke(20, [
+      [['Det ska gälla alla procent-']],
+      [['satser. Då räknar jag med']],
+      [['en bokstav.']]
+    ], 0);
+    y = 130;
+    T.str('a) Andelen i decimalform', padL, y - 1.2 * F, null, 0.62);
+    T.str('är x, och x>0', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 3.9 * F;
+    T.str('Total förändringsfaktor', padL, y - 2.3 * F, null, 0.62);
+    xx = T.str('(', padL, y);
+    var a0 = xx; xx = T.str('1', xx, y); var a1 = xx;
+    var b0 = xx; xx = T.str('+x', xx, y); var b1 = xx;
+    xx = T.str(')(', xx, y);
+    var c0 = xx; xx = T.str('1', xx, y); var c1 = xx;
+    var d0 = xx; xx = T.str('-x', xx, y); var d1 = xx;
+    T.str(')', xx, y);
+    T.stepEnd();
+    var yk = y;
+    y += 3.1 * F;
+    xx = T.str('=', padL, y);
+    var delar = [
+      { fran: [a0, a1], till: [c0, c1], skriv: '1', hojd: 14 },
+      { fran: [a0, a1], till: [d0, d1], skriv: '-x', hojd: 22, dx: 3 },
+      { fran: [b0, b1], till: [c0, c1], skriv: '+x', hojd: 20, under: true },
+      { fran: [b0, b1], till: [d0, d1], skriv: '-x^2', hojd: 36, dx: 3, under: true }];
+    mkMultIn(T)(xx, y, yk - 0.95 * F, delar);
+    T.stepEnd();
+    tanke(y, [[['-x och +x tar ut varandra.']]]);
+    yk = y;
+    y += 2.4 * F;
+    xx = T.str('=', padL, y);
+    mkSamla(T)(xx, y, [
+      { skriv: '1' },
+      { ringar: [[delar[1].x0, delar[1].x1, yk], [delar[2].x0, delar[2].x1, yk]], skriv: '-x^2' }]);
+    T.stepEnd();
+    y += 2.0 * F;
+    T.str('x>0 ger att x^2>0', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 1.4 * F;
+    T.str('Då är förändringsfaktorn 1-x^2<1 ⇒ priset blir lägre', padL, y, null, 0.62);
+    T.stepEnd();
+    /* b) */
+    tanke(y, [
+      [['9 % lägre ger faktorn 0,91.']],
+      [['Den är också 1-x^2.']]
+    ]);
+    y += 4.0 * F;
+    T.str('b) Priset är 9 % lägre: totala förändringsfaktorn är 0,91', padL, y - 1.6 * F, null, 0.62);
+    T.str('1-x^2=0,91', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-1', padL + T.adv('1-x^2=0,91') + 0.9 * F, '1-x^2=0,91', { dyVagg: 2.4, dyRes: 2.4 });
+    T.str('-x^2=-0,09', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/(-1)', padL + T.adv('-x^2=-0,09') + 0.9 * F, '-x^2=-0,09', { dyVagg: 2.4 });
+    T.str('x^2=0,09', padL, y);
+    T.stepEnd();
+    y += 2.5 * F;
+    /* plus med minustecknet i parentes under: den negativa lösningen
+     * finns, men vi bortser från den (användarkrav 2026-11-25) */
+    function plusMinusParentes(x) {
+      var w = T.adv('(-)', 0.78);
+      T.str('+', x + (w - T.adv('+', 0.78)) / 2, y - 0.52 * F, null, 0.78);
+      return T.str('(-)', x, y + 0.26 * F, null, 0.78);
+    }
+    xx = plusMinusParentes(T.str('x=', padL, y) + 3);
+    T.rot('0,09', xx + 4, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xx = plusMinusParentes(T.str('x=', padL, y) + 3);
+    T.str('0,3', xx + 2, y);
+    T.stepEnd();
+    y += 2.1 * F;
+    T.str('x=0,3=30 %', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: 30 %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: räntesats ur total ränta (ma1c-3.A ex 3) -- */
+  function layoutRaklanranta(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    y = 150;
+    T.str('Amortering per år', padL, y - 2.1 * F, null, 0.62);
+    xx = T.fracH('240 000', '8', padL, y);
+    T.str('=30 000', xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Räntan är r gånger skulden.']],
+      [['Skulden minskar med 30 000 kr']],
+      [['varje år, från 240 000 kr till']],
+      [['30 000 kr det sista året.']]
+    ], 1.05);
+    y += 4.6 * F;
+    T.str('Räntesatsen i decimalform är r. Total ränta:', padL, y - 1.6 * F, null, 0.62);
+    T.str('r·240 000+r·210 000+...+r·30 000', padL, y, null, 0.86);
+    T.stepEnd();
+    tanke(y, [[['r finns i varje term. Jag']], [['bryter ut r.']]]);
+    y += 2.4 * F;
+    xx = T.str('=r·(', padL, y, null, 0.86);
+    T.stepEnd();
+    xx = T.str('240 000', xx, y, null, 0.86);
+    xx = T.str('+210 000', xx, y, null, 0.86);
+    xx = T.str('+...', xx, y, null, 0.86);
+    T.str('+30 000)', xx, y, null, 0.86);
+    T.stepEnd();
+    tanke(y, [
+      [['Första och sista termen är']],
+      [['tillsammans 270 000. Andra och']],
+      [['näst sista också. Åtta termer']],
+      [['blir fyra par.']]
+    ]);
+    y += 4.0 * F;
+    T.str('Summan i parentesen: 4 par', padL, y - 1.6 * F, null, 0.62);
+    T.str('4·270 000=1 080 000', padL, y);
+    T.stepEnd();
+    y += 4.0 * F;
+    T.str('Den totala räntan är 43 200 kr', padL, y - 1.6 * F, null, 0.62);
+    T.str('r·1 080 000=43 200', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/1 080 000', padL + T.adv('r·1 080 000=43 200') + 0.6 * F,
+              'r·1 080 000=43 200', { dyVagg: 2.4 });
+    xx = T.str('r=0,04', padL, y);
+    T.stepEnd();
+    T.str('=4 %', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: 4 %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: triangel med given area (ma1c-4.A ex 1) --- */
+  /* Ordningen (användarkrav 2026-11-26): först koordinatsystemet och de
+   * två linjerna genom (0, 6), som skär en ograderad x-axel, med den ena
+   * triangeln skuggad, så att eleven ser att höjden är 6 och vilket
+   * område som avses. Sedan räknas basen ut, och först därefter
+   * markeras (−4, 0) och (4, 0) på x-axeln. */
+  function layoutTriangellinje(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    var ox = 12 * RUTA, oy = 9 * RUTA;
+    var A = mkAxes(T, F, { ox: ox, oy: oy, u: RUTA, xmin: -6, xmax: 6,
+                           ymin: -1, ymax: 7 });
+    A.axes();
+    A.ticks([], [6], [], [6]);
+    T.stepEnd();
+    /* två linjer genom (0, 6), en åt vardera hållet */
+    A.linjalKM(-1.5, 6, null, -0.25, 4.4);
+    T.pause(200);
+    A.linjalKM(1.5, 6, null, -4.4, 0.25);
+    T.stepEnd();
+    /* skugga triangeln mellan axlarna och den högra linjen: tunna blå
+     * snedstreck, klippta mot triangelns sidor */
+    (function () {
+      var P = [[A.X(0), A.Y(0)], [A.X(4), A.Y(0)], [A.X(0), A.Y(6)]];
+      var c, steg = 9, cMin = Infinity, cMax = -Infinity;
+      P.forEach(function (p) { var v = p[0] - p[1];
+        if (v < cMin) cMin = v; if (v > cMax) cMax = v; });
+      for (c = cMin + steg / 2; c < cMax; c += steg) {
+        var pts = [];
+        for (var i = 0; i < 3; i++) {
+          var a = P[i], b = P[(i + 1) % 3];
+          var fa = a[0] - a[1] - c, fb = b[0] - b[1] - c;
+          if (fa === fb || fa * fb > 0) continue;
+          var t = fa / (fa - fb);
+          pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+        }
+        if (pts.length < 2) continue;
+        pts.sort(function (p, q) { return p[0] - q[0]; });
+        var p0 = pts[0], p1 = pts[pts.length - 1];
+        var d = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+        if (d < 3) continue;
+        var k = 1.6 / d;                       /* lite luft mot kanterna */
+        acts.push({ kind: 'stroke', color: 'rgba(43,92,168,0.55)',
+                    pts: [[p0[0] + (p1[0] - p0[0]) * k, p0[1] + (p1[1] - p0[1]) * k],
+                          [p1[0] - (p1[0] - p0[0]) * k, p1[1] - (p1[1] - p0[1]) * k]] });
+      }
+    })();
+    T.stepEnd();
+    /* basen b under triangeln */
+    T.str('b', (A.X(0) + A.X(4)) / 2 - T.adv('b', 0.5) / 2, oy + 0.95 * F, BLUE, 0.5);
+    T.stepEnd();
+    y = oy + 2.4 * F;
+    tanke(y, [
+      [['Triangeln har rät vinkel i origo.']],
+      [['Höjden är 6 och basen kallar']],
+      [['jag b.']]
+    ], 0);
+    y = Math.max(y + 2.6 * F, oy + 5.4 * F);
+    T.str('Triangelns area', padL, y - 2.1 * F, null, 0.62);
+    xx = T.fracH('b·6', '2', padL, y);
+    xx = T.str('=12', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    T.str('3b=12', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/3', padL + T.adv('3b=12') + 0.9 * F, '3b=12');
+    T.str('b=4', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Basen kan gå 4 steg åt höger,']],
+      [['men också 4 steg åt vänster.']]
+    ]);
+    A.dot(4, 0);
+    A.tag(4, 0, '(4, 0)', 10, -9);
+    T.pause(250);
+    A.dot(-4, 0);
+    A.tag(-4, 0, '(−4, 0)', -10 - T.adv('(−4, 0)', 0.5), -9);
+    T.stepEnd();
+    y += 4.4 * F;
+    T.str('Linjen genom (0, 6) och (4, 0)', padL, y - 2.1 * F, null, 0.62);
+    xx = T.str('k=', padL, y);
+    xx = T.fracH('0-6', '4-0', xx, y);
+    T.stepEnd();
+    xx = T.str('=-', xx, y);
+    xx = T.fracH('6', '4', xx, y);
+    T.stepEnd();
+    T.str('=-1,5', xx, y);
+    T.stepEnd();
+    y += 4.6 * F;
+    T.str('Linjen genom (0, 6) och (−4, 0)', padL, y - 2.1 * F, null, 0.62);
+    xx = T.str('k=', padL, y);
+    xx = T.fracH('0-6', '-4-0', xx, y);
+    T.stepEnd();
+    xx = T.str('=', xx, y);
+    xx = T.fracH('6', '4', xx, y);
+    T.stepEnd();
+    T.str('=1,5', xx, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    xe = T.str('Svar: k=-1,5 och k=1,5', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: f(x+2)-f(x)=6 (ma1c-4.A ex 2) ------------- */
+  function layoutSkillnadfunktion(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    y = 130;
+    T.str('Funktionen är linjär', padL, y - 1.6 * F, null, 0.62);
+    T.str('f(x)=kx+m', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Jag ersätter x med x+2.']]]);
+    y = Math.max(y + 3.0 * F, 240);
+    xx = T.str('f(x+2)=', padL, y);
+    var f0 = xx; xx = T.str('k', xx, y); var f1 = xx;
+    xx = T.str('(', xx, y);
+    var t0 = xx; xx = T.str('x', xx, y); var t1 = xx;
+    var u0 = xx; xx = T.str('+2', xx, y); var u1 = xx;
+    T.str(')+m', xx, y);
+    T.stepEnd();
+    var yk = y;
+    y += 2.3 * F;
+    xx = T.str('f(x+2)=', padL, y);
+    xx = mkMultIn(T)(xx, y, yk - 0.95 * F, [
+      { fran: [f0, f1], till: [t0, t1], skriv: 'kx', hojd: 20 },
+      { fran: [f0, f1], till: [u0, u1], skriv: '+2k', hojd: 34, dx: 3 }]);
+    T.str('+m', xx, y);
+    T.stepEnd();
+    y += 4.0 * F;
+    T.str('Skillnaden mellan funktionsvärdena', padL, y - 1.6 * F, null, 0.62);
+    T.str('f(x+2)-f(x)', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    T.str('=kx+2k+m-(kx+m)', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Minus framför parentesen']], [['byter tecken på båda termerna.']]]);
+    y += 2.4 * F;
+    xx = T.str('=', padL, y);
+    var a0 = xx; xx = T.str('kx', xx, y); var a1 = xx;
+    xx = T.str('+', xx, y);
+    xx = T.str('2k', xx, y);
+    xx = T.str('+', xx, y);
+    var b0 = xx; xx = T.str('m', xx, y); var b1 = xx;
+    var c0 = xx; xx = T.str('-', xx, y, BLUE) - 0.2 * F; xx = T.str('kx', xx, y); var c1 = xx;
+    var d0 = xx; xx = T.str('-', xx, y, BLUE) - 0.2 * F; xx = T.str('m', xx, y); var d1 = xx;
+    T.stepEnd();
+    tanke(y, [[['kx och m tar ut varandra.']]]);
+    yk = y;
+    y += 2.4 * F;
+    var r1 = T.ring(a0, a1, yk); T.pause(250);
+    var r2 = T.ring(c0, c1, yk); T.pause(400); T.fade(r1); T.fade(r2);
+    r1 = T.ring(b0, b1, yk); T.pause(250);
+    r2 = T.ring(d0, d1, yk); T.pause(400); T.fade(r1); T.fade(r2);
+    T.str('=2k', padL, y);
+    T.stepEnd();
+    y += 3.8 * F;
+    T.str('Skillnaden ska vara 6', padL, y - 1.6 * F, null, 0.62);
+    T.str('2k=6', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/2', padL + T.adv('2k=6') + 0.9 * F, '2k=6');
+    T.str('k=3', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Då är f(x)=3x+m. Nu använder']], [['jag att f(3)=4.']]]);
+    y += 3.8 * F;
+    T.str('f(x)=3x+m och f(3)=4 ger', padL, y - 1.6 * F, null, 0.62);
+    T.str('3·3+m=4', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    T.str('9+m=4', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-9', padL + T.adv('9+m=4') + 0.9 * F, '9+m=4');
+    T.str('m=-5', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: f(x)=3x-5', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: f(f(x))=9x+8 (ma1c-4.A ex 3) -------------- */
+  function layoutFunktionavsigsjalv(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    y = 130;
+    T.str('Funktionen är linjär', padL, y - 1.6 * F, null, 0.62);
+    T.str('f(x)=kx+m', padL, y);
+    T.stepEnd();
+    tanke(y, [[['I f(f(x)) står f(x) på']], [['platsen för x.']]]);
+    y = Math.max(y + 3.0 * F, 240);
+    T.str('f(f(x))=k·f(x)+m', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xx = T.str('f(f(x))=', padL, y);
+    var f0 = xx; xx = T.str('k', xx, y); var f1 = xx;
+    xx = T.str('(', xx, y);
+    var t0 = xx; xx = T.str('kx', xx, y); var t1 = xx;
+    var u0 = xx; xx = T.str('+m', xx, y); var u1 = xx;
+    T.str(')+m', xx, y);
+    T.stepEnd();
+    var yk = y;
+    y += 2.4 * F;
+    xx = T.str('f(f(x))=', padL, y);
+    xx = mkMultIn(T)(xx, y, yk - 0.95 * F, [
+      { fran: [f0, f1], till: [t0, t1], skriv: 'k^2x', hojd: 20 },
+      { fran: [f0, f1], till: [u0, u1], skriv: '+km', hojd: 34, dx: 3 }]);
+    T.str('+m', xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Det ska vara lika med 9x+8']],
+      [['för alla x. Då är talen']],
+      [['framför x lika, och resten']],
+      [['är också lika.']]
+    ]);
+    y += 4.0 * F;
+    T.str('Lika för alla x', padL, y - 1.6 * F, null, 0.62);
+    var p0 = padL; xx = T.str('k^2', padL, y); var p1 = xx;
+    xx = T.str('x+', xx, y);
+    var q0 = xx; xx = T.str('km+m', xx, y); var q1 = xx;
+    xx = T.str('=', xx, y);
+    var v0 = xx; xx = T.str('9', xx, y); var v1 = xx;
+    xx = T.str('x+', xx, y);
+    var w0 = xx; xx = T.str('8', xx, y); var w1 = xx;
+    T.stepEnd();
+    yk = y;
+    y += 2.6 * F;
+    var yTop = y;
+    var r1 = T.ring(p0, p1, yk); T.pause(250); var r2 = T.ring(v0, v1, yk);
+    T.pause(350);
+    T.str('k^2=9', padL + 24, y);
+    T.str('(1)', padL + 24 + T.adv('km+m=8') + 0.9 * F, y, null, 0.7);
+    T.fade(r1); T.fade(r2);
+    T.stepEnd();
+    y += 1.9 * F;
+    r1 = T.ring(q0, q1, yk); T.pause(250); r2 = T.ring(w0, w1, yk);
+    T.pause(350);
+    T.str('km+m=8', padL + 24, y);
+    T.str('(2)', padL + 24 + T.adv('km+m=8') + 0.9 * F, y, null, 0.7);
+    T.fade(r1); T.fade(r2);
+    /* klammern */
+    var ya = yTop - 0.95 * F, yb = y + 0.3 * F, ym = (ya + yb) / 2, xk = padL + 4;
+    acts.push({ kind: 'stroke', pts: [[xk + 10, ya], [xk + 3, ya + 8], [xk + 3, ym - 10],
+      [xk - 4, ym], [xk + 3, ym + 10], [xk + 3, yb - 8], [xk + 10, yb]] });
+    T.stepEnd();
+    y += 3.8 * F;
+    T.str('Ur ekvation (1) fås', padL, y - 1.6 * F, null, 0.62);
+    xx = T.str('k=±', padL, y);
+    T.rot('9', xx + 2, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('k=±3', padL, y);
+    T.stepEnd();
+    y += 3.8 * F;
+    T.str('Fall 1: k=3 i ekvation (2) ger', padL, y - 1.6 * F, null, 0.62);
+    T.str('3m+m=8', padL, y);
+    T.stepEnd();
+    function samla(sum, n1) {
+      var yr = y, e1 = padL + T.adv(n1), m0 = e1 + T.adv('+');
+      y += 2.4 * F;
+      mkSamla(T)(padL, y, [
+        { ringar: [[padL, e1, yr], [m0, m0 + T.adv('m'), yr]], skriv: sum },
+        { skriv: '=8' }]);
+      T.stepEnd();
+    }
+    samla('4m', '3m');
+    y = ekvOp(y, '/4', padL + T.adv('4m=8') + 0.9 * F, '4m=8');
+    T.str('m=2', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Glöm inte det andra fallet.']]]);
+    y += 3.8 * F;
+    T.str('Fall 2: k=-3 i ekvation (2) ger', padL, y - 1.6 * F, null, 0.62);
+    T.str('-3m+m=8', padL, y);
+    T.stepEnd();
+    samla('-2m', '-3m');
+    y = ekvOp(y, '/(-2)', padL + T.adv('-2m=8') + 0.9 * F, '-2m=8');
+    T.str('m=-4', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('Svar: f(x)=3x+2 och', padL, y);
+    y += 1.9 * F;
+    xe = T.str('f(x)=-3x-4', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: läkemedel i kroppen (ma1c-4.A ex 4) ------- */
+  function layoutLakemedel(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T);
+    tanke(20, [
+      [['Halva tiden ger inte halva']],
+      [['minskningen. Jag räknar med']],
+      [['förändringsfaktorer.']]
+    ], 0);
+    y = 130;
+    T.str('a) Faktorn för 1 timme är a', padL, y, null, 0.62);
+    y += 1.2 * F;
+    T.str('10 timmar: faktorn är 1-0,75=0,25', padL, y, null, 0.62);
+    y += 1.8 * F;
+    T.str('a^1^0=0,25', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['På 5 timmar är faktorn a^5.']],
+      [['Den används två gånger']],
+      [['på 10 timmar.']]
+    ]);
+    y += 2.6 * F;
+    T.str('(a^5)^2=0,25', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    xx = T.str('a^5=±', padL, y);
+    T.rot('0,25', xx + 2, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('a^5=±0,5', padL, y);
+    T.stepEnd();
+    tanke(y, [[['En förändringsfaktor kan']], [['inte vara negativ.']]]);
+    y += 3.8 * F;
+    T.str('Bara 0,5 är möjlig. Minskningen är', padL, y - 1.6 * F, null, 0.62);
+    T.str('1-0,5=0,5=50 %', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    xe = T.str('Svar: 50 %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    y += 4.4 * F;
+    T.str('b) Faktorn för 1 timme söks', padL, y - 1.6 * F, null, 0.62);
+    T.str('a^1^0=0,25', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Jag drar tionderoten ur båda']], [['led: upphöjt till en tiondel.']]]);
+    y += 3.2 * F;
+    xx = T.str('a=0,25', padL, y);
+    xx = T.fracSup('1', '10', xx + 2, y);
+    T.stepEnd();
+    T.str('=0,870...', xx + 4, y);
+    T.stepEnd();
+    y += 3.8 * F;
+    T.str('Minskningen är', padL, y - 1.6 * F, null, 0.62);
+    xx = T.str('1-0,870...=0,129...', padL, y);
+    T.stepEnd();
+    T.str('≈13 %', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: 13 %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL };
+  }
+
+  /* ---------------- scen: jämföra stora potenser (ma1c-4.A ex 5) ---- */
+  function layoutStorapotenser(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xe, r;
+    var tanke = mkTanke(T);
+    function kedja(led) {
+      var x = padL;
+      led.forEach(function (t) { x = T.str(t, x, y); T.stepEnd(); });
+    }
+    /* ring kring en exponent */
+    function expRing(x0, x1) { return [x0, x1, y, F, { cy: y - 0.92 * F, ry: 0.46 * F }]; }
+    tanke(20, [
+      [['Talen är för stora att räkna']],
+      [['ut. Får de samma exponent kan']],
+      [['jag jämföra baserna.']]
+    ], 0);
+    y = 245;
+    T.str('a) 100, 75 och 50 är delbara med 25', padL, y - 1.7 * F, null, 0.62);
+    kedja(['2^1^0^0', '=2^4^·^2^5', '=(2^4)^2^5', '=16^2^5']);
+    y += 2.6 * F;
+    kedja(['3^7^5', '=3^3^·^2^5', '=(3^3)^2^5', '=27^2^5']);
+    y += 2.6 * F;
+    kedja(['5^5^0', '=5^2^·^2^5', '=(5^2)^2^5', '=25^2^5']);
+    tanke(y, [
+      [['Samma exponent. Då är']],
+      [['potensen störst där basen']],
+      [['är störst.']]
+    ]);
+    y += 4.0 * F;
+    T.str('Samma exponent: jämför baserna, 16<25<27', padL, y - 1.7 * F, null, 0.62);
+    T.str('16^2^5<25^2^5<27^2^5', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: 2^1^0^0<5^5^0<3^7^5', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Samma idé. 200 och 300 är']],
+      [['båda delbara med 100.']]
+    ], 0.5);
+    y += 4.4 * F;
+    T.str('b) 200 och 300 är delbara med 100', padL, y - 1.7 * F, null, 0.62);
+    kedja(['n^2^0^0', '=n^2^·^1^0^0', '=(n^2)^1^0^0']);
+    y += 2.6 * F;
+    kedja(['5^3^0^0', '=5^3^·^1^0^0', '=(5^3)^1^0^0', '=125^1^0^0']);
+    y += 4.0 * F;
+    T.str('Olikheten blir', padL, y - 1.7 * F, null, 0.62);
+    T.str('(n^2)^1^0^0<125^1^0^0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Samma exponent. Det räcker']], [['att jämföra baserna.']]]);
+    var h = '(n^2)^1^0^0<125';
+    r = substRings(acts, [expRing(padL + T.adv('(n^2)'), padL + T.adv('(n^2)^1^0^0')),
+                          expRing(padL + T.adv(h), padL + T.adv(h + '^1^0^0'))]);
+    y += 2.6 * F;
+    T.str('n^2<125', padL, y);
+    fadeRings(acts, r);
+    T.stepEnd();
+    y += 4.0 * F;
+    T.str('Prövar heltal', padL, y - 1.7 * F, null, 0.62);
+    T.str('11^2=121<125', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('12^2=144>125', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: n=11', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL };
+  }
+
+  /* ==================================================================
+   * AVANCERADE EXEMPEL i Matematik nivå 1c, kapitel 1 och 2 (ma1c-1.A
+   * och ma1c-2.A, inlagda 2026-11-27). Siffrorna är identiska med
+   * textlösningarna.
+   * ================================================================== */
+
+  /* ---------------- scen: exponent i bråkform (ma1c-1.A ex 1) -------
+   * √8·4^x = 2^6. Allt skrivs om med basen 2: 2^(3/2)·2^(2x) = 2^6,
+   * exponenterna jämförs, 3/2 + 2x = 6, ·2 ger 3 + 4x = 12, x = 9/4. */
+  function layoutRotexponent(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    function expRing(x0, x1) { return [x0, x1, y, F, { cy: y - 0.95 * F, ry: 0.52 * F }]; }
+    tanke(20, [
+      [['8 och 4 är potenser av 2, och']],
+      [['en kvadratrot är exponenten']],
+      [['en halv. Jag skriver om allt']],
+      [['med basen 2.']]
+    ], 0);
+    y = 250;
+    xx = T.rot('8', padL, y);
+    T.str('·4^x=2^6', xx, y);
+    T.stepEnd();
+
+    y += 3.4 * F;
+    T.str('Roten som en potens', padL, y - 1.7 * F, null, 0.62);
+    xx = T.rot('8', padL, y);
+    xx = T.str('=8', xx, y);
+    xx = T.fracSup('1', '2', xx, y);
+    T.stepEnd();
+    xx = T.str('=(2^3)', xx + 2, y);
+    xx = T.fracSup('1', '2', xx, y);
+    T.stepEnd();
+    xx = T.str('=2', xx + 2, y);
+    T.fracSup('3', '2', xx, y);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    xx = T.str('4^x', padL, y);
+    T.stepEnd();
+    xx = T.str('=(2^2)^x', xx, y);
+    T.stepEnd();
+    T.str('=2^2^x', xx, y);
+    T.stepEnd();
+
+    y += 3.6 * F;
+    T.str('Ekvationen blir', padL, y - 1.7 * F, null, 0.62);
+    xx = T.str('2', padL, y);
+    xx = T.fracSup('3', '2', xx, y);
+    T.str('·2^2^x=2^6', xx + 2, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Samma bas. Vid multiplikation']],
+      [['adderas exponenterna.']]
+    ]);
+    y += 3.8 * F;
+    var xb = T.str('2', padL, y);
+    xx = T.fracSup('3', '2', xb, y);
+    var xe1 = T.str('^+^2^x', xx + 1, y);
+    var xs6 = T.str('=2', xe1, y);
+    var xe6 = T.str('^6', xs6, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Båda led är potenser av 2.']],
+      [['Då måste exponenterna vara']],
+      [['lika.']]
+    ]);
+    r = substRings(acts, [expRing(xb, xe1), expRing(xs6, xe6)]);
+    y += 4.4 * F;
+    xx = T.fracH('3', '2', padL, y);
+    T.str('+2x=6', xx, y);
+    fadeRings(acts, r);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Jag multiplicerar båda led']],
+      [['med 2, så försvinner bråket.']],
+      [['3/2 gånger 2 är 3.']]
+    ], 1.05);
+    var xw = padL + T.fracW('3', '2') + T.adv('+2x=6') + 0.9 * F;
+    y += 1.6 * F;
+    y = ekvOp(y, '·2', xw, function (yb) {
+      var x = bigParen(T, F, padL, yb);
+      x = T.fracH('3', '2', x + 2, yb);
+      x = T.str('+2x', x, yb);
+      x = bigParen(T, F, x + 0.2 * F, yb, true);
+      x = T.str('·2', x, yb, BLUE);
+      x = T.str('=6', x, yb);
+      T.str('·2', x, yb, BLUE);
+    }, { dy: 3.0, dyRes: 2.6, dyVagg: 2.4, vopt: { h0: 1.25, h1: 1.15 } });
+    T.str('3+4x=12', padL, y);
+    T.stepEnd();
+
+    var xw2 = padL + T.adv('3+4x=12') + 0.9 * F;
+    y = ekvOp(y, '-3', xw2, '3+4x=12');
+    T.str('4x=9', padL, y);
+    T.stepEnd();
+
+    y = ekvOp(y, '/4', xw2, '4x=9', { dyRes: 3.2, dyVagg: 2.9 });
+    xx = T.str('x=', padL, y);
+    T.fracH('9', '4', xx, y);
+    T.stepEnd();
+
+    y += 3.2 * F;
+    xx = T.str('Svar: x=', padL, y);
+    xe = T.fracH('9', '4', xx, y);
+    T.underline(xe, y + 0.95 * F);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.9 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: antal siffror (ma1c-1.A ex 2) -------------
+   * 4^10·5^25 = 2^20·5^20·5^5 = 10^20·3 125, alltså 24 siffror. */
+  function layoutAntalsiffror(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
+    var tanke = mkTanke(T);
+    function kedja(led, x0) {
+      var x = x0 == null ? padL : x0;
+      led.forEach(function (t) { x = T.str(t, x, y); T.stepEnd(); });
+      return x;
+    }
+    tanke(20, [
+      [['Talet är för stort att räkna']],
+      [['ut. Men 2·5 = 10, så jag parar']],
+      [['ihop faktorer 2 och 5.']]
+    ], 0);
+    y = 190;
+    T.str('4^1^0·5^2^5', padL, y);
+    T.stepEnd();
+
+    y += 3.4 * F;
+    T.str('Skriver 4 som en potens av 2', padL, y - 1.7 * F, null, 0.62);
+    kedja(['4^1^0', '=(2^2)^1^0', '=2^2^0']);
+
+    tanke(y, [
+      [['Det är 20 faktorer 2. Jag']],
+      [['delar upp femmorna så att 20']],
+      [['av dem står i en egen potens.']]
+    ]);
+    y += 4.0 * F;
+    kedja(['5^2^5', '=5^2^0·5^5']);
+
+    y += 3.4 * F;
+    T.str('Talet blir', padL, y - 1.7 * F, null, 0.62);
+    var x0 = T.str('4^1^0·5^2^5=', padL, y);
+    var xp = T.str('2^2^0·5^2^0', x0, y);
+    T.str('·5^5', xp, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Samma exponent: 2·5 slås']],
+      [['ihop till 10.']]
+    ]);
+    r = substRings(acts, [[x0, xp, y, F, { cy: y - 0.55 * F, ry: 0.85 * F }]]);
+    y += 4.0 * F;
+    xx = T.str('=(2·5)^2^0·5^5', padL, y);
+    fadeRings(acts, r);
+    T.stepEnd();
+    T.str('=10^2^0·5^5', xx, y);
+    T.stepEnd();
+
+    y += 3.4 * F;
+    T.str('5^5 går att räkna för hand', padL, y - 1.7 * F, null, 0.62);
+    kedja(['5^5', '=5·5·5·5·5', '=3 125']);
+
+    y += 2.6 * F;
+    kedja(['10^2^0·5^5', '=3 125·10^2^0']);
+
+    tanke(y, [
+      [['3 125 följt av 20 nollor.']],
+      [['Det blir 4 + 20 siffror.']]
+    ]);
+    y += 3.8 * F;
+    T.str('Antal siffror: 4+20=24', padL, y);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    xe = T.str('Svar: 24 siffror', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL };
+  }
+
+  /* ---------------- scen: två bråk nära 1 (ma1c-1.A ex 3) -----------
+   * 2 024/2 025 = 1 − 1/2 025 och 2 025/2 026 = 1 − 1/2 026; den minsta
+   * delen fattas för det andra talet, som därför är störst. */
+  function layoutBraknara1(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T);
+    function rad(a, b) {
+      xx = T.fracH(a, b, padL, y);
+      T.stepEnd();
+      xx = T.str('=', xx, y);
+      xx = T.fracH(b, b, xx, y);
+      xx = T.str('-', xx, y);
+      xx = T.fracH('1', b, xx, y);
+      T.stepEnd();
+      y += 3.0 * F;
+      xx = T.str('=1-', padL, y);
+      T.fracH('1', b, xx, y);
+      T.stepEnd();
+    }
+    tanke(20, [
+      [['Gemensam nämnare ger jätte-']],
+      [['stora tal. Jag jämför i stället']],
+      [['hur mycket som fattas till 1.']]
+    ], 0);
+    y = 220;
+    rad('2 024', '2 025');
+    y += 3.6 * F;
+    rad('2 025', '2 026');
+
+    tanke(y, [
+      [['Båda är 1 minus ett litet bråk.']],
+      [['Samma täljare: större nämnare']],
+      [['ger mindre bråk.']]
+    ], 1.05);
+    y += 5.0 * F;
+    T.str('Samma täljare, större nämnare', padL, y - 1.9 * F, null, 0.62);
+    xx = T.fracH('1', '2 026', padL, y);
+    xx = T.str('<', xx, y);
+    T.fracH('1', '2 025', xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Minst fattas till 1 för det']],
+      [['andra talet. Då är det störst.']]
+    ], 1.05);
+    y += 4.8 * F;
+    xx = T.str('Svar: ', padL, y);
+    xx = T.fracH('2 025', '2 026', xx, y);
+    xe = T.str(' är störst', xx, y);
+    T.underline(xe, y + 0.95 * F);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.9 * F, padL: padL };
+  }
+
+  /* ---------------- scen: teleskopsumma (ma1c-1.A ex 4) -------------
+   * a) 1/3 − 1/4 = 4/12 − 3/12 = 1/12 = 1/(3·4).
+   * b) Varje term skrivs som en skillnad, de mittersta bråken stryks och
+   *    kvar blir 1/1 − 1/10 = 9/10. */
+  function layoutTeleskopsumma(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T);
+    y = 200;
+    xx = T.str('a) ', padL, y);
+    xx = T.fracH('1', '3', xx, y);
+    xx = T.str('-', xx, y);
+    xx = T.fracH('1', '4', xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Gemensam nämnare 3·4 = 12.']],
+      [['Jag förlänger med 4 och 3.']]
+    ], 1.05);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('4', '12', xx, y);
+    xx = T.str('-', xx, y);
+    xx = T.fracH('3', '12', xx, y);
+    T.stepEnd();
+    xx = T.str('=', xx, y);
+    xx = T.fracH('1', '12', xx, y);
+    T.stepEnd();
+    xx = T.str('=', xx, y);
+    T.fracH('1', '3·4', xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('vilket skulle visas', padL, y, null, 0.62);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Samma mönster gäller varje']],
+      [['term: två tal i rad i nämnaren']],
+      [['ger en skillnad mellan två bråk']],
+      [['med täljaren 1.']]
+    ]);
+    y += 6.2 * F;
+    T.str('b) Varje term skrivs som en skillnad', padL, y - 1.9 * F, null, 0.62);
+    function term(a, b) {
+      xx = T.fracH('1', a + '·' + b, padL, y);
+      xx = T.str('=', xx, y);
+      xx = T.fracH('1', a, xx, y);
+      xx = T.str('-', xx, y);
+      T.fracH('1', b, xx, y);
+      T.stepEnd();
+    }
+    term('1', '2');
+    y += 3.0 * F;
+    term('2', '3');
+    y += 3.0 * F;
+    term('3', '4');
+    y += 2.0 * F;
+    T.str('...', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    term('9', '10');
+
+    y += 4.2 * F;
+    T.str('Summan', padL, y - 1.9 * F, null, 0.62);
+    var bitar = [], x = padL;
+    function br(op, d) {
+      var b = { x0: x };
+      if (op) x = T.str(op, x, y);
+      x = T.fracH('1', d, x, y);
+      b.x1 = x;
+      bitar.push(b);
+    }
+    br(null, '1'); br('-', '2'); br('+', '2'); br('-', '3'); br('+', '3');
+    x = T.str('-...', x, y);
+    br('+', '9'); br('-', '10');
+    T.stepEnd();
+    tanke(y, [
+      [['Varje bråk i mitten står med']],
+      [['plus och med minus. De tar ut']],
+      [['varandra.']]
+    ], 1.05);
+    [[1, 2], [3, 4], [5]].forEach(function (par) {
+      par.forEach(function (i) {
+        T.strike(bitar[i].x0 + 0.05 * F, bitar[i].x1 - 0.1 * F, y, 1.0, 1.2);
+        T.pause(200);
+      });
+      T.pause(260);
+    });
+    T.stepEnd();
+
+    y += 3.4 * F;
+    xx = T.fracH('1', '1', padL, y);
+    xx = T.str('-', xx, y);
+    xx = T.fracH('1', '10', xx, y);
+    T.stepEnd();
+    xx = T.str('=', xx, y);
+    xx = T.fracH('10', '10', xx, y);
+    xx = T.str('-', xx, y);
+    xx = T.fracH('1', '10', xx, y);
+    T.stepEnd();
+    xx = T.str('=', xx, y);
+    T.fracH('9', '10', xx, y);
+    T.stepEnd();
+
+    y += 3.4 * F;
+    xx = T.str('Svar: ', padL, y);
+    xe = T.fracH('9', '10', xx, y);
+    T.underline(xe, y + 0.95 * F);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.9 * F, padL: padL };
+  }
+
+  /* ---------------- scen: två jämna tal i rad (ma1c-2.A ex 1) -------
+   * 2n(2n + 2) = 4n² + 4n = 4n(n + 1). Ett av n och n + 1 är jämnt, så
+   * n(n + 1) = 2k och produkten är 8k. */
+  function layoutJamnaprodukt(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, r;
+    var tanke = mkTanke(T);
+    tanke(20, [
+      [['Det ska gälla alla jämna tal.']],
+      [['Då räknar jag med bokstäver.']]
+    ], 0);
+    y = 150;
+    T.str('Jämnt tal: 2n, där n är ett heltal', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 1.3 * F;
+    T.str('Nästa jämna tal: 2n+2', padL, y, null, 0.62);
+    T.stepEnd();
+
+    y += 4.0 * F;
+    T.str('Produkten', padL, y - 2.6 * F, null, 0.62);
+    var f0 = padL; xx = T.str('2n', f0, y); var f1 = xx;
+    xx = T.str('(', xx, y);
+    var t0 = xx; xx = T.str('2n', xx, y); var t1 = xx;
+    var u0 = xx; xx = T.str('+2', xx, y); var u1 = xx;
+    T.str(')', xx, y);
+    T.stepEnd();
+    var yk = y;
+    y += 2.4 * F;
+    xx = T.str('=', padL, y);
+    var delar = [
+      { fran: [f0, f1], till: [t0, t1], skriv: '4n^2', hojd: 22 },
+      { fran: [f0, f1], till: [u0, u1], skriv: '+4n', hojd: 36, dx: 4 }];
+    mkMultIn(T)(xx, y, yk - 0.95 * F, delar);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Båda termerna har faktorn 4n.']],
+      [['Jag bryter ut den.']]
+    ]);
+    r = substRings(acts, [
+      [delar[0].x0, delar[0].x0 + T.adv('4n'), y, F],
+      [delar[1].x0 + T.adv('+'), delar[1].x1, y, F]]);
+    var yr = y;
+    y += 3.6 * F;
+    xx = T.str('=4n(', padL, y);
+    fadeRings(acts, r);
+    T.stepEnd();
+    xx = T.str('n', xx, y);
+    T.stepEnd();
+    T.str('+1)', xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['4 ger delbarhet med 4. En']],
+      [['faktor 2 till behövs. Av två']],
+      [['heltal i rad är ett jämnt.']]
+    ]);
+    y += 4.4 * F;
+    T.str('n och n+1 är heltal i rad, så ett av dem är jämnt', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 1.3 * F;
+    T.str('Då är n(n+1) jämnt: n(n+1)=2k, där k är ett heltal', padL, y, null, 0.62);
+    T.stepEnd();
+
+    y += 2.8 * F;
+    xx = T.str('4n(n+1)', padL, y);
+    T.stepEnd();
+    xx = T.str('=4·2k', xx, y);
+    T.stepEnd();
+    T.str('=8k', xx, y);
+    T.stepEnd();
+
+    y += 2.2 * F;
+    T.str('Produkten är 8 gånger ett heltal och därför delbar med 8,', padL, y, null, 0.62);
+    y += 1.3 * F;
+    T.str('vilket skulle visas', padL, y, null, 0.62);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.4 * F, padL: padL };
+  }
+
+  /* ---------------- scen: summa och produkt (ma1c-2.A ex 2) ---------
+   * (x + y)(x + y) = 6·6 utvecklas till x² + 2xy + y² = 36; xy = 5
+   * sätts in och ger x² + y² = 26. */
+  function layoutSummaprodukt(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    tanke(20, [
+      [['Jag behöver inte x och y.']],
+      [['Produkten (x+y)(x+y) har både']],
+      [['summan och kvadraterna i sig.']]
+    ], 0);
+    y = 240;
+    var g1 = T.str('x+y', padL, y);
+    xx = T.str('=6', g1, y);
+    var p0 = xx + 1.2 * F;
+    var p1 = T.str('xy', p0, y);
+    T.str('=5', p1, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Jag multiplicerar summan']],
+      [['med sig själv. Då är högerledet']],
+      [['6 gånger 6.']]
+    ]);
+    r = substRings(acts, [[padL, xx, y, F]]);
+    y += 4.4 * F;
+    xx = T.str('(', padL, y);
+    var a0 = xx; xx = T.str('x', xx, y); var a1 = xx;
+    var b0 = xx; xx = T.str('+y', xx, y); var b1 = xx;
+    xx = T.str(')(', xx, y);
+    var c0 = xx; xx = T.str('x', xx, y); var c1 = xx;
+    var d0 = xx; xx = T.str('+y', xx, y); var d1 = xx;
+    T.str(')=6·6', xx, y);
+    fadeRings(acts, r);
+    T.stepEnd();
+
+    var yk = y;
+    y += 3.1 * F;
+    var delar = [
+      { fran: [a0, a1], till: [c0, c1], skriv: 'x^2', hojd: 14 },
+      { fran: [a0, a1], till: [d0, d1], skriv: '+xy', hojd: 24, dx: 3 },
+      { fran: [b0, b1], till: [c0, c1], skriv: '+yx', hojd: 20, under: true },
+      { fran: [b0, b1], till: [d0, d1], skriv: '+y^2', hojd: 36, dx: 3, under: true }];
+    xx = mkMultIn(T)(padL, y, yk - 0.95 * F, delar);
+    T.str('=36', xx, y);
+    T.stepEnd();
+
+    tanke(y, [[['xy och yx är samma sak.']]]);
+    var yr = y;
+    y += 3.0 * F;
+    var grupper = [
+      { skriv: 'x^2' },
+      { ringar: [[delar[1].x0 + T.adv('+'), delar[1].x1, yr],
+                 [delar[2].x0 + T.adv('+'), delar[2].x1, yr]], skriv: '+2xy' },
+      { skriv: '+y^2' }];
+    xx = mkSamla(T)(padL, y, grupper);
+    T.str('=36', xx, y);
+    T.stepEnd();
+
+    tanke(y, [[['Nu sätter jag in xy = 5.']]]);
+    var xg = grupper[1].x0 + T.adv('+2');
+    r = substRings(acts, [[p0, p1 + T.adv('=5'), 240, F],
+                          [xg, grupper[1].x1, y, F]]);
+    y += 3.6 * F;
+    T.str('x^2+2·5+y^2=36', padL, y);
+    fadeRings(acts, r);
+    T.stepEnd();
+
+    tanke(y, [[['2·5 är 10. Jag skriver talet sist.']]]);
+    y += 3.2 * F;
+    T.str('x^2+y^2+10=36', padL, y);
+    T.stepEnd();
+
+    var xw = padL + T.adv('x^2+y^2+10=36') + 0.9 * F;
+    y = ekvOp(y, '-10', xw, 'x^2+y^2+10=36');
+    T.str('x^2+y^2=26', padL, y);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    xe = T.str('Svar: x^2+y^2=26', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: välj konstanten (ma1c-2.A ex 3) -----------
+   * 5 − 2x ≤ a ger x ≥ (5 − a)/2. Gränsen ska vara −3, vilket ger
+   * 5 − a = −6, −a = −11 och a = 11. Division med −2 vänder tecknet. */
+  function layoutOlikhetkonstant(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, nVand;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    tanke(20, [
+      [['Jag löser olikheten och låter']],
+      [['a stå kvar som en bokstav.']]
+    ], 0);
+    y = 230;
+    T.str('5-2x≤a', padL, y);
+    T.stepEnd();
+
+    var xw = padL + T.adv('-2x≤a-5') + 0.9 * F;
+    tanke(y, [[['Subtraherar 5 från båda led.']]]);
+    y = ekvOp(y, '-5', xw, '5-2x≤a', { dyVagg: 2.4 });
+    T.str('-2x≤a-5', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Nu dividerar jag med −2. Vid']],
+      [['division med ett NEGATIVT']],
+      [['tal vänds olikhetstecknet!']]
+    ]);
+    if (vagg) {
+      T.vaggOp('/(-2)', xw, y);
+      T.stepEnd();
+      y += 2.9 * F;
+      xx = T.str('x≥', padL, y);
+      xx = T.fracH('a-5', '-2', xx, y);
+      nVand = regelNotT(T, F, OLIKHET_VAND_TEXT, xx + 1.2 * F, y);
+      T.stepEnd();
+      regelNotGom(T, nVand);
+    } else {
+      y += 4.0 * F;
+      xx = T.fracH('-2x', '-2', padL, y, null, BLUE);
+      xx = T.str('≥', xx, y, BLUE);
+      xx = T.fracH('a-5', '-2', xx, y, null, BLUE);
+      nVand = regelNotT(T, F, OLIKHET_VAND_TEXT, xx + 1.2 * F, y);
+      T.stepEnd();
+      regelNotGom(T, nVand);
+      y += 3.2 * F;
+      xx = T.str('x≥', padL, y);
+      T.fracH('a-5', '-2', xx, y);
+      T.stepEnd();
+    }
+
+    tanke(y, [
+      [['Jag förlänger med −1, så']],
+      [['försvinner minustecknet ur']],
+      [['nämnaren.']]
+    ], 1.05);
+    y += 4.6 * F;
+    xx = T.str('x≥', padL, y);
+    T.fracH('5-a', '2', xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Lösningarna ska vara x ≥ −3.']],
+      [['Då måste gränsen vara −3.']]
+    ], 1.05);
+    y += 4.8 * F;
+    T.str('Gränsen ska vara -3', padL, y - 1.9 * F, null, 0.62);
+    xx = T.fracH('5-a', '2', padL, y);
+    T.str('=-3', xx, y);
+    T.stepEnd();
+
+    var xw2 = padL + T.fracW('5-a', '2') + T.adv('=-3') + 0.9 * F;
+    y = ekvOp(y, '·2', xw2, function (yb) {
+      var x = T.fracH('5-a', '2', padL, yb);
+      x = T.str('·2', x, yb, BLUE);
+      x = T.str('=-3', x, yb);
+      T.str('·2', x, yb, BLUE);
+    }, { dy: 3.4, dyRes: 2.8, dyVagg: 2.6, vopt: { h0: 1.25, h1: 1.15 } });
+    T.str('5-a=-6', padL, y);
+    T.stepEnd();
+
+    var xw3 = padL + T.adv('5-a=-6') + 0.9 * F;
+    y = ekvOp(y, '-5', xw3, '5-a=-6');
+    T.str('-a=-11', padL, y);
+    T.stepEnd();
+
+    y = ekvOp(y, '/(-1)', xw3, '-a=-11');
+    T.str('a=11', padL, y);
+    T.stepEnd();
+
+    y += 2.2 * F;
+    T.str('Kontroll: 5-2x≤11 ger -2x≤6 och x≥-3', padL, y, null, 0.62);
+    T.stepEnd();
+
+    y += 2.4 * F;
+    xe = T.str('Svar: a=11', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* ---------------- scen: rutnät av stickor (ma1c-2.A ex 4) ---------
+   * a) Figur 3 ritas och de vågräta stickorna markeras: n + 1 rader med
+   *    n stickor, lika många lodräta, alltså 2n(n + 1).
+   * b) 2n(n + 1) ≤ 500 ger n(n + 1) ≤ 250; 15·16 = 240 och 16·17 = 272,
+   *    så figur 15 (480 stickor) är den största. */
+  function layoutStickrutnat(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = mkTanke(T), vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
+    tanke(20, [
+      [['Antalet ökar med 8 och sedan']],
+      [['med 12, inte lika mycket. Jag']],
+      [['räknar stickorna ordnat.']]
+    ], 0);
+    /* figur 3 i liten skala: stickor med glipa i varje knutpunkt */
+    var c = 1.3 * F, gx = padL + 10, gy = 232, g = 4;
+    function stick(x1, y1, x2, y2, col) {
+      var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+      T.line([x1 + dx / L * g, y1 + dy / L * g], [x2 - dx / L * g, y2 - dy / L * g], col);
+    }
+    var i, j;
+    for (i = 0; i <= 3; i++) for (j = 0; j < 3; j++) stick(gx + i * c, gy + j * c, gx + i * c, gy + (j + 1) * c);
+    for (i = 0; i <= 3; i++) for (j = 0; j < 3; j++) stick(gx + j * c, gy + i * c, gx + (j + 1) * c, gy + i * c);
+    T.str('Figur 3', gx + 1.5 * c - T.adv('Figur 3', 0.62) / 2, gy + 3 * c + 1.4 * F, null, 0.62);
+    T.stepEnd();
+    for (i = 0; i <= 3; i++) {
+      for (j = 0; j < 3; j++) stick(gx + j * c, gy + i * c, gx + (j + 1) * c, gy + i * c, BLUE);
+      T.pause(220);
+    }
+    var tx = gx + 3 * c + 1.4 * F;
+    T.str('4 vågräta rader med 3 stickor', tx, gy + 0.9 * F, null, 0.62);
+    T.stepEnd();
+    T.str('Figur n: n+1 rader med n stickor', tx, gy + 2.2 * F, null, 0.62);
+    T.stepEnd();
+
+    y = gy + 3 * c + 3.8 * F;
+    T.str('vågräta stickor=n(n+1)', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Vrids rutnätet ett kvarts varv']],
+      [['ser det likadant ut. Lodräta']],
+      [['stickor är lika många.']]
+    ]);
+    y += 4.2 * F;
+    xx = T.str('antal stickor=n(n+1)+n(n+1)', padL, y);
+    T.stepEnd();
+    y += 2.3 * F;
+    T.str('=2n(n+1)', padL + T.adv('antal stickor'), y);
+    T.stepEnd();
+
+    y += 2.2 * F;
+    T.str('Kontroll: 2·1·2=4, 2·2·3=12, 2·3·4=24', padL, y, null, 0.62);
+    T.stepEnd();
+
+    y += 2.4 * F;
+    xe = T.str('Svar: 2n(n+1)', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    /* ---- b) ---- */
+    tanke(y, [
+      [['Figuren går att bygga om den']],
+      [['kräver högst 500 stickor.']]
+    ]);
+    y += 4.6 * F;
+    T.str('b) Högst 500 stickor', padL, y - 1.7 * F, null, 0.62);
+    T.str('2n(n+1)≤500', padL, y);
+    T.stepEnd();
+
+    var xw = padL + T.adv('2n(n+1)≤500') + 0.9 * F;
+    y = ekvOp(y, '/2', xw, '2n(n+1)≤500', { dyRes: 2.9, dyVagg: 2.3 });
+    T.str('n(n+1)≤250', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Två heltal i rad med produkten']],
+      [['högst 250. Jag prövar tal nära']],
+      [['roten ur 250, ungefär 16.']]
+    ]);
+    y += 4.2 * F;
+    T.str('Prövar', padL, y - 1.7 * F, null, 0.62);
+    T.str('15·16=240≤250', padL, y);
+    T.stepEnd();
+    y += 2.3 * F;
+    T.str('16·17=272>250', padL, y);
+    T.stepEnd();
+    y += 2.0 * F;
+    T.str('Figur 15 kräver 2·240=480 stickor', padL, y, null, 0.62);
+    T.stepEnd();
+
+    y += 2.4 * F;
+    xe = T.str('Svar: Figur 15', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 640, lastBase: y + 1.7 * F, padL: padL, ekvval: 1 };
+  }
+
+  /* SLUT-MA1C-AVANCERAD */
+
   /* ---------------- scen: belysningen från en lampa (ma1c-4.12 ex 4) ---
    * Avancerad tillämpning: E(x) = C·x^a, E(1) = 180 lux och E(3) = 20 lux.
    * a) 1^a = 1 ger C = 180 direkt. 180·3^a = 20 ger 3^a = 1/9 = 1/3² =
@@ -26340,6 +27681,250 @@
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 
+  /* ---------------- verktyg för de avancerade exemplen i Fysik 2 kap 2
+   * (avsnittet fy2-2.A Avancerade exempel, inlagt 2026-11-24 inför
+   * provrepetitionen). Bygger på physTools().
+   *   sist(y, d)   — registrera senast skrivna radens baslinje och hur
+   *                  långt ned dess bläck når (i F), så att nästa tanke-
+   *                  bubbla läggs under den (se REGEL om bubblorna).
+   *   tk(rader)    — tankebubbla under senast skrivna rad.
+   *   fjader(x, y0, y1) — skruvfjäder i EN penndragning, som i
+   *                  layoutPeriodfjader.
+   *   rotFrac(t, n, x, y) — rottecken över ett bråk.
+   *   svar(text, y) — svarsrad; ryms den inte bryts den vid ord, och varje
+   *                  fortsättningsrad börjar vid padL (REGEL 3s). */
+  function mkKap2Avancerad(T, F) {
+    var acts = T.acts, padL = T.padL;
+    var pb = 300, pd = 0.28;
+    function sist(y, d) { pb = y; pd = d == null ? 0.28 : d; }
+    function tk(rader, x) {
+      T.tanke(T.bubble(x == null ? 140 : x, T.bubbleTop(pb, pd), 292, rader));
+    }
+    function fjader(x, y0, y1) {
+      var n = 7, yTop = y0 + 6, yBot = y1 - 6;
+      var step = (yBot - yTop) / (2 * n);
+      var pts = [[x, y0], [x, yTop]];
+      for (var k = 1; k <= 2 * n - 1; k++) {
+        pts.push([x + (k % 2 ? 13 : -13), yTop + k * step]);
+      }
+      pts.push([x, yBot]);
+      pts.push([x, y1]);
+      acts.push({ kind: 'stroke', pts: pts });
+    }
+    function rotFrac(num, den, x, y) {
+      var fw = T.fracW(num, den);
+      var xs = rootSign(acts, x, y, fw, F,
+                        { yTop: y - 1.55 * F, yBot: y + 1.3 * F });
+      return T.fracH(num, den, xs, y);
+    }
+    function svar(text, y) {
+      var max = PAPER_W - 34 - 10, ord = text.split(' '), rad = '';
+      var rader = [];
+      for (var i = 0; i < ord.length; i++) {
+        var prov = rad ? rad + ' ' + ord[i] : ord[i];
+        if (rad && padL + T.adv(prov) > max) { rader.push(rad); rad = ord[i]; }
+        else rad = prov;
+      }
+      rader.push(rad);
+      for (var j = 0; j < rader.length; j++) {
+        if (j) y += 1.75 * F;
+        T.underline(T.str(rader[j], padL, y), y);
+      }
+      return y;
+    }
+    /* DIVISION I BÅDA LED: täljaren i bläck, streck och nämnare med
+     * blåpennan (physTools.fracH har ingen egen färg för nämnaren, så
+     * mkEkvOp:s divisionsrad blev svart i fysikscenerna). */
+    function fracBla(numS, denS, x0, yb) {
+      var ybar = yb - 0.34 * F;
+      var nw = T.adv(numS), dw = T.adv(denS);
+      var w = Math.max(nw, dw) + 0.3 * F;
+      T.str(numS, x0 + (w - nw) / 2, ybar - 0.14 * F);
+      T.pause(130);
+      acts.push({ kind: 'stroke', pts: humanize([[x0, ybar], [x0 + w, ybar]]),
+                  color: BLUE });
+      T.pause(130);
+      T.str(denS, x0 + (w - dw) / 2, ybar + 1.04 * F, BLUE);
+      return x0 + w + 1.5;
+    }
+    return { sist: sist, tk: tk, fjader: fjader, rotFrac: rotFrac, svar: svar,
+             fracBla: fracBla };
+  }
+
+  /* ---------------- scen: amplitud ur största fart och största
+   * acceleration (fy2-2.A Ex 1, Avancerad) ------------------------------
+   * Två ekvationer med två obekanta: v_max = ω·A och a_max = ω²·A.
+   * Substitutionsmetoden: A = v_max/ω ur (1) insatt i (2) ger
+   * a_max = ω·v_max, så ω = a_max / v_max = 3,6 / 0,48 = 7,5 rad/s, sedan
+   * A = 0,48 / 7,5 = 0,064 m = 6,4 cm. (Periodtiden, b), ströks
+   * 2026-11-24: den tillförde inget på avancerad nivå.)
+   * Siffrorna är identiska med textlösningen i fy2-2.A.md. */
+  function layoutAmplitudurfart(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var K = mkKap2Avancerad(T, F);
+    /* EKVATIONSREDOVISNING (användarkrav 2026-11-24): fysikscener som
+     * löser ekvationer stödjer båda lägena precis som matten, Båda led
+     * och Väggen, efter elevens val i inställningsrutan (cfg.vagg). */
+    var vagg = !!cfg.vagg;
+    var ekvOp = mkEkvOp(T, vagg);
+    var adv = 1.7 * F, xx, y;
+    var fx = 220, takY = 56, eqY = 250, wc = eqY + 14, AP = 50;  /* vändläget under y = 210 (ekvval-zonen) */
+
+    /* ---- steg 1: fjädern, vikten och lägena (grafit) ---- */
+    T.tanke(T.figurBubble(280, [
+      [['Ritar fjädern med vikten. De']],
+      [['streckade linjerna visar jämvikts-']],
+      [['läget och de två vändlägena.']]
+    ], 350));
+    T.line([130, takY], [310, takY]);
+    T.hatch([138, takY], [310, takY], 11);
+    T.pause(140);
+    K.fjader(fx, takY, eqY);
+    T.pause(140);
+    T.rect(fx - 14, eqY, fx + 14, eqY + 28);
+    T.pause(140);
+    T.dash([fx + 20, wc - AP], [360, wc - AP]);
+    T.dash([fx + 20, wc], [360, wc]);
+    T.dash([fx + 20, wc + AP], [360, wc + AP]);
+    T.pause(120);
+    T.lbl('vändläge', 368, wc - AP + 5, null, 0.5);
+    T.lbl('jämviktsläge', 368, wc + 5, null, 0.5);
+    T.lbl('vändläge', 368, wc + AP + 5, null, 0.5);
+    T.stepEnd();
+
+    /* ---- steg 2: det givna (blått) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Farten är störst i jämviktsläget']],
+      [['och accelerationen störst i vänd-']],
+      [['lägena. Amplituden ', 0], ['A', 1], [' söker jag.', 0]]
+    ], 350));
+    T.lbl('v_m_a_x=0,48 m/s', 40, wc + 5, BLUE);
+    T.pause(150);
+    T.lbl('a_m_a_x=3,6 m/s^2', 40, wc - AP + 5, BLUE);
+    T.pause(150);
+    T.dblArrow([300, wc - AP + 3], [300, wc - 3], BLUE);
+    T.lbl('A', 308, wc - AP / 2 + 6, BLUE);
+    T.stepEnd();
+
+    /* ---- a) ---- */
+    y = 446;
+    K.sist(350);
+    K.tk([
+      [['Både ', 0], ['ω', 1], [' och ', 0], ['A', 1], [' är okända. Men', 0]],
+      [['båda finns i formlerna för']],
+      [['största fart och acceleration.']]
+    ], 120);
+    T.str('Två ekvationer med två obekanta', padL, y, null, 0.62);
+    T.pause(300);
+    /* EKVATIONSSYSTEM MED KLAMMER (användarkrav 2026-11-24): skrivs som
+     * eleverna är vana vid från matematiken, med systemKlammer. */
+    y += 2.3 * F;
+    xx = systemKlammer(T, F, padL, y - 1.0 * F, y + 2.9 * F);
+    T.str('v_m_a_x=ω·A', xx, y);
+    T.str('(1)', 330, y);
+    T.pause(240);
+    T.str('a_m_a_x=ω^2·A', xx, y + 2.2 * F);
+    T.str('(2)', 330, y + 2.2 * F);
+    T.stepEnd();
+    y += 2.2 * F;
+    K.sist(y, 0.7);
+
+    /* SUBSTITUTIONSMETODEN (användarkrav 2026-11-24): A löses ut ur (1)
+     * och sätts in i (2), sedan löses ω ut i båda led. "Ur ekvation (1) fås"
+     * på egen rad och A = v_max/ω under, så att (1) inte skrivs två
+     * gånger. */
+    y += adv + 0.9 * F;
+    K.tk([
+      [['Två ekvationer, två obekanta. Jag']],
+      [['använder substitutionsmetoden och']],
+      [['löser först ut ', 0], ['A', 1], [' ur (1).', 0]]
+    ]);
+    T.str('Ur ekvation (1) fås', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    /* (3) behövs: ω sätts in här på slutet ("Detta i ekvation (3) ger"). */
+    xx = T.fracH('v_m_a_x', 'ω', T.str('A=', padL, y), y);
+    T.str('(3)', Math.max(330, xx + 0.9 * F), y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.0 * F;
+    K.tk([
+      [['Jag sätter in ', 0], ['A', 1], [' i ekvation (2).', 0]],
+      [['ω', 1], ['2', 0], [' delat med ', 0], ['ω', 1], [' blir ', 0], ['ω', 1], ['.', 0]]
+    ]);
+    T.str('Detta i ekvation (2) ger', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    xx = T.str('a_m_a_x=ω^2·', padL, y);
+    xx = T.fracH('v_m_a_x', 'ω', xx, y);
+    var xRad = T.str('⟺a_m_a_x=ω·v_m_a_x', xx + 0.12 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    K.tk([
+      [['Jag dividerar båda led med ', 0], ['v', 1], ['max', 0]],
+      [['så att ', 0], ['ω', 1], [' står ensam.', 0]]
+    ]);
+    y = ekvOp(y, '/v_m_a_x', xRad + 0.5 * F, function (yb) {
+      var x = K.fracBla('a_m_a_x', 'v_m_a_x', padL, yb);
+      x = T.str('=', x + 0.10 * F, yb);
+      K.fracBla('ω·v_m_a_x', 'v_m_a_x', x, yb);
+    }, { dy: 3.2, dyRes: 2.9, dyVagg: 2.6, vopt: { h0: 1.25, h1: 1.15 } });
+    xx = T.str('ω=', padL, y);
+    T.fracH('a_m_a_x', 'v_m_a_x', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.6 * F;
+    K.tk([
+      [['Största acceleration och']],
+      [['största fart ur uppgiften.']]
+    ]);
+    var klam = valueBracket(acts, ['a_m_a_x=3,6 m/s^2', 'v_m_a_x=0,48 m/s'],
+                            padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern.']]
+    ]);
+    xx = T.fracH('3,6', '0,48', T.str('ω=', padL, y), y);
+    T.str('=7,5 rad/s', xx + 0.15 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    /* EKVATIONSSYSTEM: varje insättning får en egen rad som säger var
+     * värdet sätts in ("Detta i ekvation (3) ger"), användarkrav 2026-11-24. */
+    y += adv + 1.0 * F;
+    K.tk([
+      [['Nu när ', 0], ['ω', 1], [' är känd sätter jag in', 0]],
+      [['den i (3), där ', 0], ['A', 1], [' står ensam.', 0]]
+    ]);
+    T.str('Detta i ekvation (3) ger', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    xx = T.fracH('0,48', '7,5', T.str('A=', padL, y), y);
+    T.str('=0,064 m=6,4 cm', xx + 0.15 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.2 * F;
+    K.tk([
+      [['Några centimeter upp och ned är']],
+      [['en vanlig svängning för en vikt']],
+      [['i en fjäder. Rimligt!']]
+    ], 120);
+    y = K.svar('Svar: 6,4 cm', y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL,
+             ekvval: 1 };
+  }
+
   /* ---------------- scen: periodtid i fjäder (fy2-2.4 Ex 1) -----------
    * En 100-gramsvikt förlänger fjädern 9,0 cm; den dras ned ytterligare
    * 5,0 cm och släpps. Periodtiden söks. Figuren är samma fjäderfigur som
@@ -26795,6 +28380,270 @@
     stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: okänd massa ur två periodtider (fy2-2.A Ex 2,
+   * Avancerad) ----------------------------------------------------------
+   * T₁ = 0,60 s med massan m, T₂ = 0,75 s med m + 200 g. Kvoten T₂/T₁ gör
+   * att 2π och k tar ut sig: (T₂/T₁)² = (m + Δm)/m, (0,75/0,60)² = 1,5625,
+   * 0,5625·m = 0,200, m = 0,355… ≈ 0,36 kg. Ekvationsoperationerna
+   * följer elevens redovisningsval (mkEkvOp). Systemet skrivs med
+   * klammer, och inga ekvationsnummer behövs eftersom inget hänvisar
+   * till dem (b), fjäderkonstanten, ströks 2026-11-24). Siffrorna är
+   * identiska med textlösningen. */
+  function layoutTvaperiodtider(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var K = mkKap2Avancerad(T, F);
+    /* EKVATIONSREDOVISNING (användarkrav 2026-11-24): fysikscener som
+     * löser ekvationer stödjer båda lägena precis som matten, Båda led
+     * och Väggen, efter elevens val i inställningsrutan (cfg.vagg). */
+    var vagg = !!cfg.vagg;
+    var ekvOp = mkEkvOp(T, vagg);
+    var adv = 1.7 * F, xx, y, klam;
+    var x1 = 170, x2 = 330, takY = 56;
+
+    /* ---- steg 1: två likadana fjädrar (grafit) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Ritar samma fjäder två gånger:']],
+      [['först med vikten, sedan med']],
+      [['200 g extra hängt under den.']]
+    ], 310));
+    T.line([110, takY], [230, takY]);
+    T.hatch([118, takY], [230, takY], 8);
+    T.line([270, takY], [390, takY]);
+    T.hatch([278, takY], [390, takY], 8);
+    T.pause(140);
+    K.fjader(x1, takY, 160);
+    T.rect(x1 - 14, 160, x1 + 14, 188);
+    T.pause(140);
+    K.fjader(x2, takY, 190);
+    T.rect(x2 - 14, 190, x2 + 14, 218);
+    T.line([x2, 218], [x2, 224]);
+    T.rect(x2 - 10, 224, x2 + 10, 240);
+    T.stepEnd();
+
+    /* ---- steg 2: det givna (blått) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Skriver in periodtiderna. Massan']],
+      [['m', 1], [' och fjäderkonstanten ', 0], ['k', 1], [' är', 0]],
+      [['okända, och ', 0], ['k', 1], [' är lika i båda.', 0]]
+    ], 310));
+    T.lbl('m', x1 - 34, 180, BLUE);
+    T.lbl('T_1=0,60 s', 116, 230, BLUE);
+    T.pause(150);
+    T.lbl('m', x2 - 34, 210, BLUE);
+    T.lbl('200 g', x2 + 18, 238, BLUE);
+    T.lbl('T_2=0,75 s', 286, 272, BLUE);
+    T.stepEnd();
+
+    /* ---- a) ---- */
+    y = 406;
+    K.sist(310);
+    K.tk([
+      [['Formeln för periodtiden gäller']],
+      [['i båda fallen. Den tillagda']],
+      [['massan kallar jag Δ', 0], ['m', 1]]
+    ], 120);
+    T.str('Samma fjäder: periodtiden i båda fallen', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.4 * F;
+    /* ekvationssystem med klammer, som i matematiken */
+    xx = systemKlammer(T, F, padL, y - 1.5 * F, y + 4.0 * F);
+    K.rotFrac('m', 'k', T.str('T_1=2π', xx, y), y);
+    T.pause(240);
+    y += 2.7 * F;
+    K.rotFrac('m+Δm', 'k', T.str('T_2=2π', xx, y), y);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    /* KVOTEN I FEM LED (användarkrav 2026-11-24: "visas i flera steg så
+     * att eleverna hänger med"). Uttrycken byggs av små delar med mått
+     * (bredd, höjd över och djup under baslinjen), så att staplade bråk
+     * med rötter i täljare och nämnare kan ritas och raderna läggas utan
+     * att krocka:
+     *   T₂/T₁ = 2π√((m+Δm)/k) / 2π√(m/k)     (2) delat med (1)
+     *         = √((m+Δm)/k) / √(m/k)           2π tar ut sig
+     *         = √( ((m+Δm)/k) / (m/k) )        rot delat med rot
+     *         = √( (m+Δm)/k · k/m )            dela med bråk = gånga
+     *         = √((m+Δm)/m)                    k tar ut sig
+     * Varje rad skrivs som HELA ekvationen (REGEL 3c). */
+    function dS(s) {
+      return { w: T.adv(s), up: 0.82 * F, dn: 0.10 * F,
+               draw: function (x, yb) { T.str(s, x, yb); } };
+    }
+    function dFr(n, d) {
+      var w = Math.max(n.w, d.w) + 0.3 * F;
+      /* höga delar (rötter, inre bråk) får extra luft mot strecket */
+      var gn = 0.04 * F + (n.dn > 0.2 * F ? 0.22 * F : 0);
+      var gd = 0.22 * F + (d.up > 1.0 * F ? 0.18 * F : 0);
+      return { w: w, up: 0.34 * F + gn + n.dn + n.up,
+               dn: -0.34 * F + gd + d.up + d.dn,
+        draw: function (x, yb) {
+          var ybar = yb - 0.34 * F;
+          n.draw(x + (w - n.w) / 2, ybar - gn - n.dn);
+          T.pause(130);
+          acts.push({ kind: 'stroke',
+                      pts: humanize([[x, ybar], [x + w, ybar]]) });
+          T.pause(130);
+          d.draw(x + (w - d.w) / 2, ybar + gd + d.up);
+        } };
+    }
+    function dRt(inn) {
+      return { w: 0.46 * F + inn.w + 0.36 * F, up: inn.up + 0.22 * F,
+               dn: inn.dn + 0.06 * F,
+        draw: function (x, yb) {
+          var xs = rootSign(acts, x, yb, inn.w, F,
+                            { yTop: yb - inn.up - 0.15 * F, yBot: yb + inn.dn });
+          inn.draw(xs, yb);
+        } };
+    }
+    function dRad() {
+      var delar = [].slice.call(arguments), w = 0, up = 0, dn = 0;
+      delar.forEach(function (p) {
+        w += p.w + 0.08 * F; up = Math.max(up, p.up); dn = Math.max(dn, p.dn);
+      });
+      return { w: w, up: up, dn: dn, draw: function (x, yb) {
+        delar.forEach(function (p) { p.draw(x, yb); x += p.w + 0.08 * F; });
+      } };
+    }
+    var vl = dRad(dFr(dS('T_2'), dS('T_1')), dS('='));
+    var forraDn = 1.3;                       /* (2)-raden, i F */
+    function kvotRad(hl, bubbla, dynBubbla) {
+      var rad = dRad(vl, hl);
+      y += (forraDn + 0.95) * F + rad.up;
+      K.tk(bubbla);
+      rad.draw(padL, y);
+      T.stepEnd();
+      forraDn = rad.dn / F;
+      K.sist(y, forraDn + 0.1);
+    }
+    var mk = function () { return dFr(dS('m+Δm'), dS('k')); };
+    var bk = function () { return dFr(dS('m'), dS('k')); };
+    y += 0.4 * F;
+    kvotRad(dFr(dRad(dS('2π'), dRt(mk())), dRad(dS('2π'), dRt(bk()))), [
+      [['Jag dividerar den nedre ekvationen']],
+      [['med den övre: vänsterled med']],
+      [['vänsterled, högerled med högerled.']]
+    ]);
+    kvotRad(dFr(dRt(mk()), dRt(bk())), [
+      [['2π finns både i täljaren och i']],
+      [['nämnaren och tar ut sig.']]
+    ]);
+    kvotRad(dRt(dFr(mk(), bk())), [
+      [['En rot delat med en rot är roten']],
+      [['ur kvoten. Jag samlar allt under']],
+      [['ett rottecken.']]
+    ]);
+    kvotRad(dRt(dRad(mk(), dS('·'), dFr(dS('k'), dS('m')))), [
+      [['Att dividera med ett bråk är att']],
+      [['multiplicera med det inverterade']],
+      [['bråket. ', 0], ['m', 1], ['/', 0], ['k', 1], [' blir · ', 0], ['k', 1], ['/', 0], ['m', 1]]
+    ]);
+    kvotRad(dRt(dFr(dS('m+Δm'), dS('m'))), [
+      [['k', 1], [' finns både i täljaren och i', 0]],
+      [['nämnaren och tar ut sig.']]
+    ]);
+    y += (forraDn - 1.3) * F;
+
+    y += adv + 2.3 * F;
+    K.tk([
+      [['Jag kvadrerar båda led för att']],
+      [['få bort rottecknet.']]
+    ]);
+    xx = T.parenFrac('T_2', 'T_1', '2', padL, y);
+    xx = T.str('=', xx + 0.06 * F, y);
+    T.fracH('m+Δm', 'm', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Periodtiderna och den tillagda']],
+      [['massan ur uppgiften.']]
+    ]);
+    klam = valueBracket(acts, ['T_1=0,60 s', 'T_2=0,75 s',
+                               'Δm=200 g=0,200 kg'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 2.2 * F;
+    K.tk([
+      [['Jag sätter in värdena.']],
+      [['Kvoten 0,75/0,60 är exakt 1,25.']]
+    ]);
+    xx = T.parenFrac('0,75', '0,60', '2', padL, y);
+    xx = T.str('=', xx + 0.06 * F, y);
+    T.fracH('m+0,200', 'm', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Kvadraten av 1,25 är 1,5625.']]
+    ]);
+    var xRad2 = T.fracH('m+0,200', 'm', T.str('1,5625=', padL, y), y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+    /* en gemensam vägg för de tre stegen, efter den bredaste raden */
+    var xVagg = Math.max(xRad2, padL + T.adv('1,5625·m=m+0,200')) + 0.5 * F;
+
+    K.tk([
+      [['Jag multiplicerar båda led med ', 0], ['m', 1]]
+    ]);
+    y = ekvOp(y, '·m', xVagg, function (yb) {
+      var x = T.str('1,5625', padL, yb);
+      x = T.str('·m', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('m+0,200', 'm', x, yb);
+      T.str('·m', x, yb, BLUE);
+    }, { dy: 3.0, dyVagg: 2.6, vopt: { h0: 1.25, h1: 1.15 } });
+    xRad2 = T.str('1,5625·m=m+0,200', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    K.tk([
+      [['Jag samlar ', 0], ['m', 1], [' i vänstra ledet', 0]],
+      [['och subtraherar ', 0], ['m', 1], [' från båda led.', 0]]
+    ]);
+    y = ekvOp(y, '−m', xVagg, '1,5625·m=m+0,200');
+    xRad2 = T.str('0,5625·m=0,200', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    K.tk([
+      [['Jag dividerar båda led med']],
+      [['0,5625.']]
+    ]);
+    y = ekvOp(y, '/0,5625', xVagg, function (yb) {
+      var x = K.fracBla('0,5625·m', '0,5625', padL, yb);
+      x = T.str('=', x + 0.10 * F, yb);
+      K.fracBla('0,200', '0,5625', x, yb);
+    }, { dy: 3.0, dyRes: 2.9, dyVagg: 2.4 });
+    xx = T.fracH('0,200', '0,5625', T.str('m=', padL, y), y);
+    var xIns = T.str('=0,355... kg', xx + 0.15 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    K.tk([
+      [['Först nu avrundar jag. Periodtid-']],
+      [['erna har två värdesiffror, så']],
+      [['svaret får två.']]
+    ]);
+    T.str('≈0,36 kg', xIns, y);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    K.tk([
+      [['Kontroll: (0,36 + 0,20)/0,36 är']],
+      [['ungefär 1,56, och roten ur det']],
+      [['är 1,25. Stämmer!']]
+    ], 120);
+    y = K.svar('Svar: 0,36 kg', y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL,
+             ekvval: 1 };
   }
 
   /* ---------------- scen: sekundpendeln (fy2-2.5 Ex 1) ----------------
@@ -27388,6 +29237,221 @@
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 
+  /* ---------------- scen: pendel och fjäder i takt (fy2-2.A Ex 3,
+   * Avancerad) ----------------------------------------------------------
+   * a) Kraftjämvikten k·Δl = m·g ger m/k = Δl/g, så vikten i fjädern har
+   *    T = 2π√(Δl/g). Samma periodtid som pendeln kräver l = Δl = 18 cm:
+   *    massan och fjäderkonstanten behövs inte.
+   * b) Fjäderns periodtid innehåller inte g och är densamma på månen,
+   *    medan pendelns blir √(9,82/1,62) = 2,462… ≈ 2,5 gånger så lång.
+   * Siffrorna är identiska med textlösningen i fy2-2.A.md. */
+  function layoutPendelfjadertakt(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var K = mkKap2Avancerad(T, F);
+    var adv = 1.7 * F, xx, y, klam;
+    var fx = 170, takY = 56, endU = 96, endL = 168;
+    var px = 320, PL = 150, vin = 16 * Math.PI / 180;
+    var bob = [px, takY + PL];
+    function bagPts(R, a0, a1, n) {
+      var pts = [];
+      for (var i = 0; i <= n; i++) {
+        var a = a0 + (i / n) * (a1 - a0);
+        pts.push([px + Math.sin(a) * R, takY + Math.cos(a) * R]);
+      }
+      return pts;
+    }
+
+    /* ---- steg 1: fjädern och pendeln (grafit) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Ritar vikten i fjädern och en']],
+      [['pendel bredvid. Den streckade']],
+      [['linjen visar var fjädern slutar']],
+      [['utan vikt.']]
+    ], 300));
+    T.line([96, takY], [400, takY]);
+    T.hatch([104, takY], [400, takY], 18);
+    T.pause(140);
+    K.fjader(fx, takY, endL);
+    T.rect(fx - 14, endL, fx + 14, endL + 28);
+    T.pause(140);
+    T.dash([134, endU], [fx - 18, endU]);
+    T.dash([134, endL], [fx - 18, endL]);
+    T.pause(140);
+    T.line([px, takY], bob);
+    T.dot(px, takY);
+    T.circle(bob[0], bob[1], 10);
+    T.dot(bob[0], bob[1]);
+    T.pause(140);
+    T.dashPts(bagPts(PL, -vin, vin, 20));
+    T.stepEnd();
+
+    /* ---- steg 2: det givna (blått) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Skriver in förlängningen. Pendel-']],
+      [['längden ', 0], ['l', 1], [' är det jag söker.', 0]]
+    ], 300));
+    T.dblArrow([144, endU + 2], [144, endL - 2], BLUE);
+    T.lbl('Δl=18 cm', 24, (endU + endL) / 2 + 6, BLUE);
+    T.pause(150);
+    T.dblArrow([364, takY + 2], [364, bob[1] - 2], BLUE);
+    T.lbl('l', 374, takY + PL / 2 + 6, BLUE);
+    T.stepEnd();
+
+    /* ---- a) ---- */
+    y = 396;
+    K.tk([
+      [['I takt betyder samma periodtid.']],
+      [['Jag ställer upp periodtiden för']],
+      [['båda.']]
+    ], 120);
+    T.str('a) Samma periodtid för vikten och pendeln', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.4 * F;
+    K.rotFrac('m', 'k', T.str('T_f_j_ä_d_e_r=2π', padL, y), y);
+    T.str('(1)', 400, y);
+    y += 2.7 * F;
+    K.rotFrac('l', 'g', T.str('T_p_e_n_d_e_l=2π', padL, y), y);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    y += adv + 1.4 * F;
+    K.tk([
+      [['m', 1], [' och ', 0], ['k', 1], [' är inte givna. När vikten', 0]],
+      [['hänger still är fjäderkraften lika']],
+      [['stor som tyngdkraften.']]
+    ]);
+    T.str('Vikten hänger still: kraftjämvikt', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.2 * F;
+    xx = T.str('k·Δl=m·g⟺', padL, y);
+    xx = T.fracH('m', 'k', xx, y);
+    xx = T.str('=', xx + 0.10 * F, y);
+    T.fracH('Δl', 'g', xx, y);
+    T.str('(3)', 400, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 2.2 * F;
+    K.tk([
+      [['Jag sätter in (3) i (1).']]
+    ]);
+    K.rotFrac('Δl', 'g', T.str('T_f_j_ä_d_e_r=2π', padL, y), y);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    y += adv + 2.3 * F;
+    K.tk([
+      [['Periodtiderna ska vara lika']],
+      [['stora. 2π och ', 0], ['g', 1], [' finns i båda', 0]],
+      [['leden och tar ut sig.']]
+    ]);
+    xx = K.rotFrac('l', 'g', T.str('2π', padL, y), y);
+    xx = K.rotFrac('Δl', 'g', T.str('=2π', xx + 0.10 * F, y), y);
+    T.str('⟺l=Δl', xx + 0.12 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Förlängningen ur uppgiften.']]
+    ]);
+    klam = valueBracket(acts, ['Δl=18 cm'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 1.5 * F;
+    K.tk([
+      [['Nu sätter jag in värdet.']]
+    ]);
+    T.str('l=Δl=18 cm', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    y += adv + 1.0 * F;
+    K.tk([
+      [['Massan och fjäderkonstanten']],
+      [['behövdes inte alls. Båda svänger']],
+      [['knappt 1,2 gånger per sekund.']],
+      [['Rimligt!']]
+    ], 120);
+    y = K.svar('Svar: 18 cm', y);
+    T.stepEnd();
+    K.sist(y, 0.4);
+
+    /* ---- b) ---- */
+    y += adv + 1.4 * F;
+    K.tk([
+      [['Fjäderns periodtid innehåller']],
+      [['inte ', 0], ['g', 1], ['. Massan och ', 0], ['k', 1], [' är desamma', 0]],
+      [['på månen.']]
+    ], 120);
+    T.str('b) Vikten i fjädern på månen', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.4 * F;
+    xx = K.rotFrac('m', 'k', T.str('T_f_j_ä_d_e_r=2π', padL, y), y);
+    T.str('ingen g: samma periodtid', xx + 0.5 * F, y, null, 0.62);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    y += adv + 1.4 * F;
+    K.tk([
+      [['Pendelns periodtid beror av ', 0], ['g', 1], ['.', 0]],
+      [['Jag jämför månen (M) med jorden']],
+      [['(J). 2π och ', 0], ['l', 1], [' tar ut sig.', 0]]
+    ]);
+    T.str('Pendeln: jämför månen med jorden', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.4 * F;
+    xx = T.fracH('T_M', 'T_J', padL, y);
+    xx = T.str('=', xx + 0.10 * F, y);
+    K.rotFrac('g_J', 'g_M', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Tyngdaccelerationen på jorden']],
+      [['och på månen.']]
+    ]);
+    klam = valueBracket(acts, ['g_J=9,82 m/s^2', 'g_M=1,62 m/s^2'],
+                        padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Nu sätter jag in värdena.']]
+    ]);
+    xx = T.fracH('T_M', 'T_J', padL, y);
+    xx = T.str('=', xx + 0.10 * F, y);
+    xx = K.rotFrac('9,82', '1,62', xx, y);
+    var xIns = T.str('=2,462...', xx + 0.12 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    K.tk([
+      [['Först nu avrundar jag till två']],
+      [['värdesiffror.']]
+    ]);
+    T.str('≈2,5', xIns, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    K.tk([
+      [['Svagare tyngdkraft drar kulan']],
+      [['långsammare tillbaka, så pendeln']],
+      [['ska svänga långsammare på']],
+      [['månen. Stämmer!']]
+    ], 120);
+    y = K.svar('Svar: Nej. Vikten svänger lika fort som på jorden, ' +
+               'men pendelns periodtid blir 2,5 gånger så lång.', y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
   /* ---------------- scen: gitarrsträngens egenfrekvens (fy2-2.6 Ex 1) ---
    * 100 svängningar på 1,22 s ger periodtiden. Periodtiden är INTE given
    * — den räknas därför ut som en DELUTRÄKNING på sin rad inne i
@@ -27817,6 +29881,201 @@
       [['Rimligt!']]
     ]));
     T.underline(T.str('Svar: 84 Hz', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: två intilliggande frekvenser i en gitarr-
+   * sträng (fy2-2.A Ex 4, Avancerad) -----------------------------------
+   * Med n bukar ryms n halva våglängder: λ = 2l/n, och f = v/λ ger
+   * f_n = n·v/(2l) = n·f₁. Skillnaden mellan två intilliggande frekvenser
+   * är grundtonen: f₁ = 440 − 330 = 110 Hz, och n = 440/110 = 4.
+   * b) v = 2l·f₁ = 2·0,65·110 = 143 ≈ 140 m/s. Strängen ritas rak:
+   * antalet bukar är det som söks och får inte avslöjas i figuren.
+   * Siffrorna är identiska med textlösningen i fy2-2.A.md. */
+  function layoutTvafrekvenser(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var K = mkKap2Avancerad(T, F);
+    var adv = 1.7 * F, xx, y, klam;
+    var xa = 110, xb = 390, sy = 170;
+
+    /* ---- steg 1: strängen mellan fästpunkterna (grafit) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Ritar strängen mellan de två']],
+      [['fästpunkterna. Där är det alltid']],
+      [['noder.']]
+    ], 300));
+    T.line([xa, sy - 40], [xa, sy + 40]);
+    T.hatch([xa, sy + 40], [xa, sy - 40], 6);
+    T.line([xb, sy - 40], [xb, sy + 40]);
+    T.hatch([xb, sy - 40], [xb, sy + 40], 6);
+    T.pause(140);
+    T.line([xa, sy], [xb, sy]);
+    T.dot(xa, sy);
+    T.dot(xb, sy);
+    T.stepEnd();
+
+    /* ---- steg 2: det givna (blått) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Skriver in längden och de två']],
+      [['frekvenserna som ger stående']],
+      [['vågor, direkt efter varandra.']]
+    ], 300));
+    T.dblArrow([xa + 3, sy + 60], [xb - 3, sy + 60], BLUE);
+    T.lbl('l=0,65 m', 206, sy + 86, BLUE);
+    T.pause(150);
+    T.lbl('f=330 Hz och 440 Hz', 160, sy - 56, BLUE);
+    T.stepEnd();
+
+    /* ---- a) ---- */
+    y = 396;
+    K.tk([
+      [['Jag vet inte hur många bukar']],
+      [['vågen har. Med ', 0], ['n', 1], [' bukar ryms ', 0], ['n', 1]],
+      [['halva våglängder på strängen.']]
+    ], 120);
+    T.str('a) Frekvensen när strängen har n bukar', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.3 * F;
+    xx = T.fracH('λ', '2', T.str('l=n·', padL, y), y);
+    xx = T.str('⟺λ=', xx + 0.12 * F, y);
+    T.fracH('2l', 'n', xx, y);
+    T.str('(1)', 400, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Frekvensen får jag ur utbred-']],
+      [['ningshastigheten.']]
+    ]);
+    xx = T.str('v=f·λ⟺f=', padL, y);
+    T.fracH('v', 'λ', xx, y);
+    T.str('(2)', 400, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 2.9 * F;
+    K.tk([
+      [['Jag sätter in (1) i (2). Att dela']],
+      [['med ett bråk är att multiplicera']],
+      [['med det inverterade bråket.']]
+    ]);
+    xx = T.bigFrac('v', ['2l', 'n'], T.str('f_n=', padL, y), y);
+    xx = T.str('=n·', xx + 0.10 * F, y);
+    T.fracH('v', '2l', xx, y);
+    T.str('(3)', 400, y);
+    T.stepEnd();
+    K.sist(y, 2.4);
+
+    y += adv + 2.4 * F;
+    K.tk([
+      [['Med en buk, ', 0], ['n', 1], [' = 1, får jag grund-', 0]],
+      [['tonen. Varje ny buk lägger alltså']],
+      [['till grundtonens frekvens.']]
+    ]);
+    xx = T.fracH('v', '2l', T.str('f_1=', padL, y), y);
+    T.str('⟹f_n=n·f_1', xx + 0.12 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.5 * F;
+    K.tk([
+      [['Skillnaden mellan två intill-']],
+      [['liggande frekvenser är därför']],
+      [['grundtonens frekvens.']]
+    ]);
+    T.str('f_1=440 Hz−330 Hz=110 Hz', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    y += adv + 1.6 * F;
+    K.tk([
+      [['Antalet bukar löser jag ut ur']],
+      [['sambandet jag nyss fick fram.']]
+    ]);
+    xx = T.str('f_n=n·f_1⟺n=', padL, y);
+    T.fracH('f_n', 'f_1', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.6 * F;
+    K.tk([
+      [['Frekvensen vid den sökta vågen']],
+      [['och grundtonen.']]
+    ]);
+    klam = valueBracket(acts, ['f_n=440 Hz', 'f_1=110 Hz'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Nu sätter jag in värdena.']]
+    ]);
+    xx = T.fracH('440', '110', T.str('n=', padL, y), y);
+    T.str('=4', xx + 0.12 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.2 * F;
+    K.tk([
+      [['Då är 330 Hz = 3 · 110 Hz, alltså']],
+      [['tre bukar, och nästa frekvens ger']],
+      [['fyra. Stämmer!']]
+    ], 120);
+    y = K.svar('Svar: 4 bukar', y);
+    T.stepEnd();
+    K.sist(y, 0.4);
+
+    /* ---- b) ---- */
+    y += adv + 1.4 * F;
+    K.tk([
+      [['Utbredningshastigheten finns i']],
+      [['uttrycket för grundtonen.']]
+    ], 120);
+    T.str('b) Utbredningshastigheten ur grundtonen', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.3 * F;
+    xx = T.fracH('v', '2l', T.str('f_1=', padL, y), y);
+    T.str('⟺v=2l·f_1', xx + 0.12 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.6 * F;
+    K.tk([
+      [['Strängens längd och grund-']],
+      [['tonen från a).']]
+    ]);
+    klam = valueBracket(acts, ['l=0,65 m', 'f_1=110 Hz'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 1.5 * F;
+    K.tk([
+      [['Nu sätter jag in värdena.']]
+    ]);
+    var xIns = T.str('v=2·0,65·110=143 m/s', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    K.tk([
+      [['Först nu avrundar jag. 0,65 m']],
+      [['har två värdesiffror, så svaret']],
+      [['får två.']]
+    ]);
+    T.str('≈140 m/s', xIns, y);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    K.tk([
+      [['Drygt hundra meter per sekund']],
+      [['för en våg på en hårt spänd']],
+      [['sträng. Rimligt!']]
+    ], 120);
+    y = K.svar('Svar: 140 m/s', y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -28334,6 +30593,236 @@
       [['algebraiska lösningen.']]
     ]));
     T.underline(T.str('Svar: 2,0 mW/m^2', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: hur många högtalare behövs? (fy2-2.A Ex 5,
+   * Avancerad) ----------------------------------------------------------
+   * Ljudnivåer går inte att lägga ihop, men intensiteter gör det.
+   * 1) I₁ = 10⁻¹²·10^8,2 = 1,584…·10⁻⁴ W/m² (en högtalare på 5,0 m),
+   * 2) samma effekt: I₂ = I₁·r₁²/r₂² = 6,190…·10⁻⁵ W/m² på 8,0 m,
+   * 3) I_krav = 10⁻¹²·10⁹ = 1,0·10⁻³ W/m² för 90 dB,
+   * 4) n = I_krav/I₂ = 16,15… → avrundas UPPÅT till 17.
+   * Siffrorna är identiska med textlösningen i fy2-2.A.md. */
+  function layoutAntalhogtalare(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var K = mkKap2Avancerad(T, F);
+    var adv = 1.7 * F, xx, y, klam;
+    var hx = 104, hy = 186, k = 34;            /* 34 px per meter */
+    var x5 = hx + 5.0 * k + 14, x8 = hx + 8.0 * k + 14;
+    function bage(r) {
+      var pts = [];
+      for (var i = 0; i <= 10; i++) {
+        var a = -0.55 + 1.1 * i / 10;
+        pts.push([hx + 30 + r * Math.cos(a), hy + r * Math.sin(a)]);
+      }
+      acts.push({ kind: 'stroke', pts: pts });
+    }
+
+    /* ---- steg 1: högtalarna och mätpunkterna (grafit) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Ritar högtalarna samlade på ett']],
+      [['ställe och de två avstånden där']],
+      [['ljudnivån mäts.']]
+    ], 300));
+    T.rect(hx - 14, hy - 22, hx + 6, hy + 22);
+    T.line([hx + 6, hy - 10], [hx + 24, hy - 24]);
+    T.line([hx + 24, hy - 24], [hx + 24, hy + 24]);
+    T.line([hx + 24, hy + 24], [hx + 6, hy + 10]);
+    T.pause(140);
+    bage(14);
+    bage(28);
+    T.pause(140);
+    T.dash([hx + 24, hy], [x8 + 30, hy]);
+    T.dot(x5, hy);
+    T.dot(x8, hy);
+    T.stepEnd();
+
+    /* ---- steg 2: det givna (blått) ---- */
+    T.tanke(T.figurBubble(286, [
+      [['Skriver in avstånden och ljud-']],
+      [['nivåerna. Antalet högtalare ', 0], ['n', 1]],
+      [['är det jag söker.', 0]]
+    ], 300));
+    T.lbl('n st', hx - 22, hy + 48, BLUE);
+    T.pause(150);
+    T.lbl('82 dB', x5 - 50, hy - 18, BLUE);
+    T.lbl('minst 90 dB', x8 - 30, hy - 18, BLUE);
+    T.pause(150);
+    T.dblArrow([hx + 26, hy + 34], [x5 - 2, hy + 34], BLUE);
+    T.lbl('r_1=5,0 m', hx + 70, hy + 58, BLUE);
+    T.dblArrow([hx + 26, hy + 78], [x8 - 2, hy + 78], BLUE);
+    T.lbl('r_2=8,0 m', hx + 130, hy + 102, BLUE);
+    T.stepEnd();
+
+    /* ---- 1. intensiteten från en högtalare på 5,0 m ---- */
+    y = 396;
+    K.tk([
+      [['Ljudnivåer går inte att lägga']],
+      [['ihop, men intensiteter gör det.']],
+      [['Jag räknar om allt till intensitet.']]
+    ], 120);
+    T.str('1. Intensiteten från en högtalare på 5,0 m', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    T.parenFrac('I', 'I_0', null, T.str('L=10·lg', padL, y), y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 2.2 * F;
+    K.tk([
+      [['Jag dividerar båda led med 10']],
+      [['så att logaritmen står ensam.']]
+    ]);
+    T.parenFrac('I', 'I_0', null,
+                T.str('=lg', T.fracH('L', '10', padL, y), y) + 0.02 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 2.2 * F;
+    K.tk([
+      [['Jag skriver om på potensform och']],
+      [['löser ut ', 0], ['I', 1]]
+    ]);
+    xx = T.str('10^L^/^1^0=', padL, y);
+    xx = T.fracH('I', 'I_0', xx, y);
+    xx = T.str('⟺I=I_0·10^L^/^1^0', xx + 0.12 * F, y);
+    T.str('(1)', Math.max(xx + 0.8 * F, 430), y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Hörtröskeln är en konstant, och']],
+      [['ljudnivån på 5,0 m är given.']]
+    ]);
+    klam = valueBracket(acts, ['I_0=10^−^1^2 W/m^2 (hörtröskeln)',
+                               'L=82 dB'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Nu sätter jag in värdena. 82']],
+      [['delat med 10 är 8,2.']]
+    ]);
+    T.str('I_1=10^−^1^2·10^8^,^2=1,584...·10^−^4 W/m^2', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    /* ---- 2. samma effekt på 8,0 m ---- */
+    y += adv + 1.6 * F;
+    K.tk([
+      [['Högtalarens effekt ', 0], ['P', 1], [' är densamma', 0]],
+      [['på båda avstånden. För en punkt-']],
+      [['formig källa är ', 0], ['P', 1], [' = ', 0], ['I', 1], [' · 4π · ', 0],
+       ['r', 1], ['2', 0]]
+    ], 120);
+    T.str('2. Samma effekt: intensiteten på 8,0 m', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.2 * F;
+    T.str('I_1·4π·r_1^2=I_2·4π·r_2^2', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Jag löser ut ', 0], ['I', 1], ['2', 0], ['. 4π finns i båda', 0]],
+      [['leden och tar ut sig.']]
+    ]);
+    xx = T.str('I_2=I_1·', padL, y);
+    xx = T.fracH('r_1^2', 'r_2^2', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Intensiteten från 1. och de två']],
+      [['avstånden.']]
+    ]);
+    klam = valueBracket(acts, ['I_1=1,584...·10^−^4 W/m^2', 'r_1=5,0 m',
+                               'r_2=8,0 m'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Nu sätter jag in värdena.']]
+    ]);
+    xx = T.str('I_2=1,584...·10^−^4·', padL, y);
+    xx = T.fracH('5,0^2', '8,0^2', xx, y);
+    T.stepEnd();
+    y += adv + 1.0 * F;
+    T.str('=6,190...·10^−^5 W/m^2', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    /* ---- 3. intensiteten som krävs ---- */
+    y += adv + 1.6 * F;
+    K.tk([
+      [['Samma formel (1) igen, nu med']],
+      [['ljudnivån 90 dB.']]
+    ], 120);
+    T.str('3. Intensiteten som krävs för 90 dB', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.2 * F;
+    T.str('I=I_0·10^L^/^1^0', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    y += adv + 1.4 * F;
+    K.tk([
+      [['90 delat med 10 är 9.']]
+    ]);
+    T.str('I_k_r_a_v=10^−^1^2·10^9=1,0·10^−^3 W/m^2', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    /* ---- 4. antalet högtalare ---- */
+    y += adv + 1.6 * F;
+    K.tk([
+      [['n', 1], [' högtalare ger ', 0], ['n', 1], [' gånger så stor', 0]],
+      [['intensitet som en.']]
+    ], 120);
+    T.str('4. Antalet högtalare', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.3 * F;
+    xx = T.str('n·I_2=I_k_r_a_v⟺n=', padL, y);
+    T.fracH('I_k_r_a_v', 'I_2', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Nu sätter jag in intensiteterna']],
+      [['från 2. och 3.']]
+    ]);
+    xx = T.fracH('1,0·10^−^3', '6,190...·10^−^5', T.str('n=', padL, y), y);
+    T.str('=16,15...', xx + 0.12 * F, y);
+    T.stepEnd();
+    K.sist(y, 1.3);
+
+    y += adv + 1.4 * F;
+    K.tk([
+      [['16 högtalare ger en aning under']],
+      [['90 dB. Jag måste avrunda uppåt.']]
+    ]);
+    T.str('n=17', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    y += adv + 1.2 * F;
+    K.tk([
+      [['En högtalare ger knappt 78 dB på']],
+      [['8,0 m. Fyra fördubblingar ger']],
+      [['4 · 3 dB = 12 dB mer, och då']],
+      [['behövs runt 16. Rimligt!']]
+    ], 120);
+    y = K.svar('Svar: 17 högtalare', y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -32300,17 +34789,17 @@
     T.fracH('2·6,67·10^−^1^1·1,99·10^3^0', '(3,00·10^8)^2',
             T.str('r_s=', padL, y), y);
     y += 3.0 * F;
-    T.str('≈2,9·10^3 m', padL, y);
+    T.str('≈2,95·10^3 m=2,95 km', padL, y);
     T.stepEnd();
 
     y += adv + 2.0 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Tre kilometer! Hela solen —']],
-      [['1,99·10^3^0 kg — skulle rymmas']],
+      [['Knappt tre kilometer!']],
+      [['Hela solen skulle rymmas']],
       [['innanför en händelsehorisont']],
       [['stor som en småstad.']]
     ]));
-    T.underline(T.str('Svar: Cirka 3,0 km', padL, y), y);
+    T.underline(T.str('Svar: Cirka 2,95 km', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -43230,6 +45719,378 @@
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 
+  /* ---------------- scen: elementarpartikel eller inte (fy1-9.6 Ex 1) --
+   * En partikel i taget: vad den består av, och om den alltså är en
+   * elementarpartikel. Svaret står i blått till höger på varje rad. */
+  function layoutElementarpartiklar(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292, xs = 470;
+
+    var y = 104;
+    T.tanke(T.bubble(96, 44, bw, [
+      [['En elementarpartikel är inte']],
+      [['uppbyggd av några mindre']],
+      [['delar. Jag prövar en i taget.']]
+    ]));
+    T.str('Elementarpartikel?', padL, y, null, 0.62);
+    T.stepEnd();
+
+    var rader = [
+      ['elektron: en lepton', 'ja', 'Elektronen är en lepton.'],
+      ['neutron: kvarkarna udd', 'nej', 'Neutronen är byggd av tre kvarkar.'],
+      ['myon: en lepton', 'ja', 'Myonen är också en lepton.'],
+      ['proton: kvarkarna uud', 'nej', 'Protonen är byggd av tre kvarkar.'],
+      ['foton: kraftförmedlare', 'ja', 'Fotonen förmedlar den elektro-'],
+      ['nedkvark: en kvark', 'ja', 'Kvarkarna är elementarpartiklar.'],
+      ['heliumkärna: 2 p och 2 n', 'nej', 'Heliumkärnan är byggd av nukleoner.']
+    ];
+    y += 1.1 * F;
+    for (var i = 0; i < rader.length; i++) {
+      y += 1.45 * F;
+      if (i === 4) {
+        T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.4), bw, [
+          [['Fotonen förmedlar den']],
+          [['elektromagnetiska växelverkan.']],
+          [['Den är en elementarpartikel.']]
+        ]));
+      }
+      T.str(rader[i][0], padL, y, null, 0.7);
+      T.str(rader[i][1], xs, y, BLUE, 0.7);
+      T.stepEnd();
+    }
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Protonen och neutronen är']],
+      [['alltså inte elementarpartiklar,']],
+      [['fast de ofta kallas så i äldre']],
+      [['böcker.']]
+    ]));
+    T.underline(T.str('Svar: Elektronen, myonen, fotonen', padL, y), y);
+    y += 1.6 * F;
+    T.underline(T.str('och nedkvarken', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: protonens och neutronens laddning (fy1-9.6 Ex 2) --
+   * Laddningen är summan av kvarkarnas laddningar. Bråken skrivs med
+   * vågrätt bråkstreck, och e följer med i varje term. */
+  function layoutNukleonladdning(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292, g = 0.12 * F;
+
+    function term(x, y, tal, namn, sista) {
+      x = T.fracH(tal, '3', x, y);
+      return T.str(sista ? '·e=' : namn, x + g, y);
+    }
+
+    var y = 104;
+    T.tanke(T.bubble(96, 44, bw, [
+      [['Laddningen är summan av']],
+      [['kvarkarnas laddningar.']],
+      [['Uppkvarken har +2/3 e och']],
+      [['nedkvarken −1/3 e.']]
+    ]));
+    T.str('Summan av laddningarna', padL, y, null, 0.62);
+    T.stepEnd();
+
+    /* ---- a) protonen ---- */
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.4), bw, [
+      [['Protonen har två uppkvarkar']],
+      [['och en nedkvark: uud.']]
+    ]));
+    T.str('a) Protonen: uud', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    var x = T.str('q=', padL, y);
+    x = term(x, y, '2', '·e+');
+    x = term(x, y, '2', '·e−');
+    x = term(x, y, '1', '', true);
+    x = T.fracH('3', '3', x, y);
+    T.str('·e=e', x + g, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['e är elementarladdningen.']],
+      [['Protonen har precis en']],
+      [['elementarladdning.']]
+    ]));
+    T.str('q=1,602·10^−^19 C', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    T.underline(T.str('Svar: +1,602·10^−^19 C', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) neutronen ---- */
+    y += adv + 2.0 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.4), bw, [
+      [['Neutronen har en uppkvark']],
+      [['och två nedkvarkar: udd.']]
+    ]));
+    T.str('b) Neutronen: udd', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    x = T.str('q=', padL, y);
+    x = term(x, y, '2', '·e−');
+    x = term(x, y, '1', '·e−');
+    x = T.fracH('1', '3', x, y);
+    T.str('·e=0', x + g, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Laddningarna tar ut varandra.']],
+      [['Det stämmer med att neutronen']],
+      [['är oladdad.']]
+    ]));
+    T.underline(T.str('Svar: 0, neutronen är oladdad', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: tre kvarkar med laddningen −e (fy1-9.6 Ex 3) --
+   * Alla fyra kombinationer av u och d prövas. Laddningen räknas i
+   * enheten e, så att raderna blir korta. */
+  function layoutTredkvarkar(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292, g = 0.12 * F;
+
+    var y = 104;
+    T.tanke(T.bubble(96, 44, bw, [
+      [['Tre kvarkar som bara är u och']],
+      [['d går att sätta ihop på fyra']],
+      [['sätt. Jag prövar alla fyra.']]
+    ]));
+    T.str('Laddning i enheten e', padL, y, null, 0.62);
+    T.stepEnd();
+
+    var komb = [
+      ['uuu', ['2', '+'], ['2', '+'], ['2', '=2']],
+      ['uud', ['2', '+'], ['2', '−'], ['1', '=1']],
+      ['udd', ['2', '−'], ['1', '−'], ['1', '=0']],
+      ['ddd', ['1', '−'], ['1', '−'], ['1', '=−1']]
+    ];
+    var yDDD = 0, xDDD = 0;
+    y += 0.6 * F;
+    for (var i = 0; i < komb.length; i++) {
+      y += 2.5 * F;
+      if (i === 1) {
+        T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.4), bw, [
+          [['Varje gång en u byts mot en d']],
+          [['minskar laddningen med 1 e.']]
+        ]));
+      }
+      var xNamn = T.str(komb[i][0], padL, y);
+      var x = T.str(i === 3 ? ': −' : ': ', xNamn, y);
+      for (var j = 1; j <= 3; j++) {
+        x = T.fracH(komb[i][j][0], '3', x, y);
+        x = T.str(komb[i][j][1], x + g, y);
+      }
+      if (i === 3) { yDDD = y; xDDD = xNamn; }
+      T.stepEnd();
+    }
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Bara ddd ger laddningen −e.']],
+      [['Partikeln finns och kallas']],
+      [['delta minus.']]
+    ]));
+    T.ring(padL + 0.15 * F, xDDD + 0.05 * F, yDDD);
+    T.underline(T.str('Svar: Tre nedkvarkar, ddd', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: betasönderfall på kvarknivå (fy1-9.6 Ex 4) --
+   * a) udd blir uud: en d blir u. b) Laddningen före och efter i
+   * d → u + e⁻ + antineutrino. Antineutrinons streck ritas för hand
+   * över ν, eftersom glyfen saknar streck. */
+  function layoutBetakvark(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292, g = 0.12 * F;
+
+    var y = 104;
+    T.tanke(T.bubble(96, 44, bw, [
+      [['Neutronen är udd och']],
+      [['protonen är uud. Jag jämför']],
+      [['kvarkarna.']]
+    ]));
+    T.str('a) Neutron blir proton', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    var x = T.str('udd', padL, y);
+    x = T.str('→', x + 0.10 * F, y);
+    T.str('uud', x + 0.10 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Ett d har blivit ett u.']]
+    ]));
+    T.underline(T.str('Svar: En nedkvark blir en uppkvark', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) laddningen ---- */
+    y += adv + 2.0 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.4), bw, [
+      [['Samtidigt sänds en elektron']],
+      [['och en antineutrino ut.']]
+    ]));
+    T.str('b) Laddningen före och efter', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    x = T.str('d→u+e^−+', padL, y);
+    var xNu = T.str('ν', x, y);
+    T.line([x + 0.06 * F, y - 0.78 * F], [xNu - 0.04 * F, y - 0.78 * F]);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Före finns bara nedkvarken.']]
+    ]));
+    x = T.str('Före: q=−', padL, y);
+    x = T.fracH('1', '3', x, y);
+    T.str('·e', x + g, y);
+    T.stepEnd();
+
+    y += adv + 1.9 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Efter: uppkvarken, elektronen']],
+      [['med −e och den oladdade']],
+      [['antineutrinon.']]
+    ]));
+    x = T.str('Efter: q=', padL, y);
+    x = T.fracH('2', '3', x, y);
+    x = T.str('·e−e+0=−', x + g, y);
+    x = T.fracH('1', '3', x, y);
+    T.str('·e', x + g, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Samma laddning före och efter.']],
+      [['Laddningen bevaras.']]
+    ]));
+    x = T.str('Svar: −', padL, y);
+    x = T.fracH('1', '3', x, y);
+    /* raden har ett bråk: understrykningen läggs under nämnaren */
+    T.underline(T.str('·e både före och efter', x + g, y), y + 0.95 * F);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 0.95 * F + 40, padL: padL };
+  }
+
+  /* ---------------- scen: planera ett pendelförsök (fy1-1.3 Ex 1) --
+   * Figuren (stativ, snöre, vikt och längden l) ritas först. Sedan skrivs
+   * planeringens delar en i taget, i den ordning checklistan i avsnittet
+   * har dem. Texten är mindre än vanligt eftersom planeringen är löptext. */
+  function layoutPlanerapendel(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292, rs = 0.56, rad = 1.25 * F;
+
+    /* ---- figur: stativ med pendel ---- */
+    var bx = 70, by = 300, topY = 70, armX = 250, bobY = 250;
+    T.tanke(T.bubble(370, 180, bw, [
+      [['Ritar försöket: en vikt i ett']],
+      [['snöre som hänger i ett stativ.']]
+    ]));
+    T.line([bx - 30, by], [bx + 70, by]);
+    T.line([bx, by], [bx, topY]);
+    T.line([bx, topY + 10], [armX + 10, topY + 10]);
+    T.pause(150);
+    T.line([armX, topY + 10], [armX, bobY - 13]);
+    T.circle(armX, bobY, 13);
+    T.pause(150);
+    /* utslaget: viktens läge när den dras ut, streckat */
+    var ang = 16 * Math.PI / 180, L = bobY - topY - 10;
+    var ex = armX + Math.sin(ang) * L, ey = topY + 10 + Math.cos(ang) * L;
+    T.dash([armX, topY + 10], [ex - Math.sin(ang) * 13, ey - Math.cos(ang) * 13]);
+    T.circle(ex, ey, 13);
+    T.stepEnd();
+
+    T.tanke(T.bubble(370, 180, bw, [
+      [['Längden l mäts från upp-']],
+      [['hängningen till viktens mitt.']]
+    ]));
+    T.dblArrow([armX - 26, topY + 10], [armX - 26, bobY], BLUE);
+    T.lbl('l', armX - 46, (topY + bobY) / 2 + 8, BLUE);
+    T.stepEnd();
+
+    var y = by + 2.2 * F;
+    function rubrik(txt) {
+      y += 0.6 * F;
+      T.str(txt, padL, y, null, 0.62);
+      y += rad;
+    }
+    function rad1(txt) {
+      T.str(txt, padL + 20, y, null, rs);
+      y += rad;
+    }
+
+    T.tanke(T.bubble(120, y + 0.2 * F, bw, [
+      [['Först frågan, och vad som']],
+      [['ändras, mäts och hålls']],
+      [['konstant.']]
+    ]));
+    rubrik('Frågeställning');
+    rad1('Beror periodtiden T på längden l?');
+    T.stepEnd();
+
+    rubrik('Variabler');
+    rad1('Ändras: längden l (oberoende variabel)');
+    rad1('Mäts: periodtiden T (beroende variabel)');
+    rad1('Konstant: vikten och utslaget');
+    T.stepEnd();
+
+    T.tanke(T.bubble(120, y + 0.2 * F, bw, [
+      [['Numrerade steg, så att en']],
+      [['klasskamrat kan följa dem.']]
+    ]));
+    rubrik('Genomförande');
+    rad1('1. Mät l med måttbandet.');
+    rad1('2. Dra ut vikten 10 cm och släpp den.');
+    rad1('3. Mät tiden t för 10 svängningar.');
+    rad1('4. Upprepa tre gånger, ta medelvärdet.');
+    rad1('5. Gör om för l = 20, 40, 60, 80, 100 cm.');
+    T.stepEnd();
+
+    T.tanke(T.bubble(120, y + 0.2 * F, bw, [
+      [['En svängning är för kort att']],
+      [['mäta noga. Tio svängningar']],
+      [['minskar felet från reaktionen.']]
+    ]));
+    rubrik('Samband');
+    y += 0.6 * F;
+    var x = T.str('T=', padL + 20, y, null, 0.8);
+    T.fracH('t', '10', x, y);
+    y += 1.9 * F;
+    T.stepEnd();
+
+    T.tanke(T.bubble(120, y + 0.2 * F, bw, [
+      [['Hur ser jag svaret? I en graf']],
+      [['med l vågrätt och T lodrätt.']]
+    ]));
+    rubrik('Slutsats');
+    rad1('Rita T mot l. Ökar T när l ökar, beror');
+    rad1('periodtiden på längden. Lika T: inget beroende.');
+    T.stepEnd();
+
+    rubrik('Felkällor');
+    rad1('Reaktionstiden vid tidtagningen. Minskas med');
+    rad1('10 svängningar och upprepade mätningar.');
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
   /* ---------------- nuklidbeteckning med FÖRE-index ------------------
    * placeString sätter ^ och _ EFTER bastecknet, men en nuklid skrivs
    * med masstalet och atomnumret FÖRE symbolen. Helpern skriver därför
@@ -43431,8 +46292,8 @@
     y += adv + 2.0 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.4), bw, [
       [['a) Vid α-sönderfall sänds en']],
-      [['heliumkärna ut: 4 masstal och']],
-      [['2 atomnummer försvinner.']]
+      [['heliumkärna ut. Masstalet minskar']],
+      [['med 4 och atomnumret med 2.']]
     ]));
     T.str('a) α-sönderfall av Radium-226', padL, y, null, 0.62);
     T.pause(300);
@@ -43452,7 +46313,7 @@
       [['Masstalet står still men']],
       [['atomnumret ÖKAR med 1.']]
     ]));
-    T.str('b) β-sönderfall av Kol-14', padL, y, null, 0.62);
+    T.str('b) β⁻-sönderfall av Kol-14', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
     x = nuklid(T, F, 14, 6, 'C', padL, y);
@@ -43467,7 +46328,7 @@
     y += adv + 2.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.6), bw, [
       [['c) Vid β⁺-sönderfall blir en']],
-      [['proton till en neutron —']],
+      [['proton till en neutron, och']],
       [['atomnumret MINSKAR med 1 i']],
       [['stället.']]
     ]));
@@ -43485,22 +46346,27 @@
     /* d) gamma */
     y += adv + 2.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.6), bw, [
-      [['d) Vid γ-sönderfall ändras']],
-      [['ingenting i kärnan — bara']],
-      [['energin. Fotonen tar']],
-      [['mellanskillnaden.']]
+      [['d) Vid γ-sönderfall ändras inte']],
+      [['antalet protoner och neutroner,']],
+      [['bara kärnans energi. Fotonen']],
+      [['tar mellanskillnaden.']]
     ]));
-    T.str('d) γ-sönderfall av Kobolt-60', padL, y, null, 0.62);
+    T.str('d) γ-sönderfall av Nickel-60', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
-    T.str('Co (1,33 MeV)→Co (1,17 MeV)+γ (0,16 MeV)', padL, y, null, 0.8);
+    /* Nickel-60:s nivåer 2,506 och 1,333 MeV; fotonen 1,173 MeV (en av
+       kobolt-60-preparatens två gammalinjer). */
+    x = nuklid(T, F, 60, 28, 'Ni', padL, y);
+    x = T.str(' (2,506 MeV)→', x + 0.04 * F, y, null, 0.56);
+    x = nuklid(T, F, 60, 28, 'Ni', x + 0.04 * F, y);
+    T.str(' (1,333 MeV)+γ (1,173 MeV)', x + 0.04 * F, y, null, 0.56);
     T.stepEnd();
 
     /* e) neutroninfångning */
     y += adv + 2.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv, 0.4), bw, [
       [['e) Först fångas en neutron in,']],
-      [['sedan sker ett β-sönderfall. Jag']],
+      [['sedan β⁻-sönderfaller Co-60. Jag']],
       [['balanserar masstal och']],
       [['atomnummer som vanligt.']]
     ]));
@@ -43513,7 +46379,8 @@
     x = T.str('→', x + 0.10 * F, y);
     x = nuklid(T, F, 60, 28, 'Ni', x + 0.10 * F, y);
     x = T.str('+', x + 0.06 * F, y);
-    nuklid(T, F, 0, '−1', 'e', x + 0.06 * F, y);
+    x = nuklid(T, F, 0, '−1', 'e', x + 0.06 * F, y);
+    T.str('+ν', x + 0.06 * F, y);
     T.stepEnd();
 
     y += adv + 1.9 * F;
@@ -44267,6 +47134,9 @@
       }
     }
     pts.push([x0 + rnd(-0.4, 0.4), yTop + rnd(-0.4, 0.4)]);
+    /* märkning för verify-handskrift.js: inget bläck får korsa en
+     * understrykning (REGEL "UNDERSTRYKNINGEN UNDER BRÅKET") */
+    pts.understrykning = true;
     return pts;
   }
 
@@ -54975,7 +57845,7 @@
     xx = lim(padL, y, 'x→2');
     xx = T.str('(x+5)=2+5=', xx, y);
     xe = T.str('7', xx, y);
-    T.underline(xe, y);
+    T.underline(xe, y + 0.95 * F);   /* under x→2 */
     T.stepEnd();
 
     tanke(y, [
@@ -54983,10 +57853,10 @@
       [['i samma steg som värdet sätts']],
       [['in. Den hör till gränsvärdet,']],
       [['inte till svaret.']]
-    ], 0.7);
+    ], 1.45);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 5.2 * F, padL: padL };
+    return { acts: acts, contentW: 660, lastBase: y + 5.95 * F, padL: padL };
   }
 
   /* ---------------- scen: förkorta uttrycket (ma3c-1.6 ex 2) ---------
@@ -56391,10 +59261,10 @@
     xx = smallFrac(T, F, 'x', '3', xx, y - 0.52 * F, 0.62);
     xe = T.str('=4e', xx + 0.2 * F, y);
     xe = smallFrac(T, F, 'x', '3', xe, y - 0.52 * F, 0.62);
-    T.underline(xe, y);
+    T.underline(xe, y + 0.95 * F);   /* under nämnaren 3 */
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+    return { acts: acts, contentW: 660, lastBase: y + 1.85 * F, padL: padL };
   }
 
   /* ---------------- scen: annan bas än e (ma3c-3.5 ex 2) -------------
@@ -65699,6 +68569,22 @@
                    potensekvuddajamn: layoutPotensekvuddajamn,
                    potensbestamc: layoutPotensbestamc,
                    potensljus: layoutPotensljus,
+                   tvasankningar: layoutTvasankningar,
+                   uppochned: layoutUppochned,
+                   raklanranta: layoutRaklanranta,
+                   triangellinje: layoutTriangellinje,
+                   skillnadfunktion: layoutSkillnadfunktion,
+                   funktionavsigsjalv: layoutFunktionavsigsjalv,
+                   lakemedel: layoutLakemedel,
+                   storapotenser: layoutStorapotenser,
+                   rotexponent: layoutRotexponent,
+                   antalsiffror: layoutAntalsiffror,
+                   braknara1: layoutBraknara1,
+                   teleskopsumma: layoutTeleskopsumma,
+                   jamnaprodukt: layoutJamnaprodukt,
+                   summaprodukt: layoutSummaprodukt,
+                   olikhetkonstant: layoutOlikhetkonstant,
+                   stickrutnat: layoutStickrutnat,
                    funktionifunktion: layoutFunktionifunktion,
                    /* ma1c kapitel 5 — Statistik och sannolikhetslära */
                    enkatfraga: layoutEnkatfraga,
@@ -65754,17 +68640,22 @@
                    dampning: layoutDampning,
                    'kopplade-fjadrar': layoutKoppladeFjadrar, harmonisk: layoutHarmonisk,
                    periodfjader: layoutPeriodfjader,
+                   amplitudurfart: layoutAmplitudurfart,
                    massafjader: layoutMassafjader,
+                   tvaperiodtider: layoutTvaperiodtider,
                    sekundpendel: layoutSekundpendel,
                    pendelG: layoutPendelG,
+                   pendelfjadertakt: layoutPendelfjadertakt,
                    /* Fysik 2 kapitel 2 — Mekaniska vågor (2.6 och framåt) */
                    egenfrekvens: layoutEgenfrekvens,
                    superposition: layoutSuperposition,
                    staendevag: layoutStaendevag,
+                   tvafrekvenser: layoutTvafrekvenser,
                    halvoppenpipa: layoutHalvoppenpipa,
                    oppenpipa: layoutOppenpipa,
                    ljudintensitet: layoutLjudintensitet,
                    ljudniva: layoutLjudniva,
+                   antalhogtalare: layoutAntalhogtalare,
                    vattenbrytning: layoutVattenbrytning,
                    'vattenbrytning-grunt-djupt': layoutVattenbrytningGruntDjupt,
                    hogtalare: layoutHogtalare,
@@ -65906,7 +68797,7 @@
                    aktivitet: layoutAktivitet,
                    brandvarnare: layoutBrandvarnare,
                    skeppsvrak: layoutSkeppsvrak,
-                   straldos: layoutStraldos,
+                   straldos: layoutStraldos, elementarpartiklar: layoutElementarpartiklar, nukleonladdning: layoutNukleonladdning, tredkvarkar: layoutTredkvarkar, betakvark: layoutBetakvark, planerapendel: layoutPlanerapendel,
                    bindningsenergi: layoutBindningsenergi,
                    sonderfallsformler: layoutSonderfallsformler,
                    betaenergi: layoutBetaenergi,

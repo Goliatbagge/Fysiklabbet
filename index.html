@@ -295,9 +295,6 @@
         .ns-nyhet-liten h4 { margin: 6px 0 0; font-size: 17px; line-height: 1.35; font-weight: 600; }
         .ns-nyhet-liten:hover h4 { color: var(--lab-accent); }
 
-        .ns-brev { margin-top: 120px; }
-        .ns-brev > .lab-section { padding: 0; max-width: none; }
-
         /* ── Senaste uppdateringar ───────────────────────────────── */
         .ns-uppd-nav { display: flex; gap: 8px; justify-self: end; }
         .ns-uppd-nav button { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--lab-ink);
@@ -411,7 +408,7 @@
         }
     </style>
 </head>
-<body class="laborans" data-nyhetsbrev-slidein="lana">
+<body class="laborans">
     <div id="root"></div>
 
     <script src="data/katalog.js"></script>
@@ -420,10 +417,6 @@
     <script>document.write('<scr' + 'ipt src="data/sok.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/nyheter.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/np/index.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
-    <!-- Anmälningsrutan för nyhetsbrevet. Laddas UTAN defer, före React:
-         komponenten nedan monterar widgeten i sin useEffect och behöver
-         window.FYSIKNYHETSBREV redan då. -->
-    <script>document.write('<scr' + 'ipt src="nyhetsbrev.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -466,6 +459,9 @@
         })();
 
         const UPDATES = [
+            { date: '2026-11-30', href: 'slumpa-uppgifter.html', title: 'Nytt verktyg: slumpa uppgifter', text: 'Välj kurs, kryssa i ett eller flera kapitel och välj Grund, Mellan, Avancerad eller flera av dem, så slumpas uppgifter fram ur över 4 000 övningar i matematik och fysik. Skriv in ditt svar och kontrollera det direkt, eller öppna svaret och lösningsförslaget. Passar inför ett prov, och som lärare kan du kopiera en länk så att hela klassen får samma uppgifter. Verktyget finns under Resurser i menyn.' },
+            { date: '2026-11-24', href: 'fysik2-svart-hal-app.html', title: 'Ny simulering: svart hål i 3D', text: 'Vrid runt ett svart hål och se hur gravitationen böjer ljuset. Skivan av glödande gas reser sig som en båge över hålet, stjärnorna bakom dras ut till bågar och en galax blir en lysande ring. Klicka i bilden och se vilken väg ljuset tog, dra ljusböjningen upp och ned, byt hålets massa och se hur det skulle se ut i ett teleskop.' },
+            { date: '2026-11-21', href: 'katalog.html?id=fy1-1.1&block=minisim-1', title: 'Ny simulering: universums skala', text: 'Res genom mer än 60 tiopotenser, från plancklängden där rummet tros skumma, genom kvarkar, atomkärnor, DNA och celler, förbi en myra och Mount Everest, ut till solen, Vintergatan och hela det observerbara universum. Dra i linjalen och se hur bred bilden är just nu, och läs om varje föremål du passerar. Simuleringen finns i introduktionen till Fysik nivå 1.' },
             { date: '2026-11-19', href: 'fysik2-doserad-kurva-app.html', title: 'Ny simulering: doserad kurva', text: 'Kör en bil genom en kurva där vägbanan lutar in mot centrum, i 3D eller i ett tvärsnitt bakifrån. Se friktionen krympa, försvinna vid den friktionsfria farten och sedan växa åt andra hållet. Dra punkten på fartkartan, byt till is och se bilen glida utåt eller ned mot innerkanten när greppet inte räcker.' },
             { date: '2026-11-19', href: 'fysik2-elektromagnet-app.html', title: 'Ny simulering: elektromagneten', text: 'En spole och ett nätaggregat ligger på labbänken. Slå på strömmen och se kompassnålarna runt spolen svänga in sig i ett fält som ser ut precis som en stavmagnets. Mät flödestätheten med provkompassen, stoppa in en järnkärna så att gemen dras till, prova växelström och byt till en stavmagnet för att se att fälten är likadana. I läget Var är nordändan? följer du tråden från pluspolen och avgör själv var nordändan hamnar.' },
             { date: '2026-11-19', href: 'fysik1-trekropparsproblemet-app.html', title: 'Ny simulering: trekropparsproblemet', text: 'Släpp tre stjärnor från vila och se dem dra i varandra med gravitationslagen, slunga varandra runt vid nära passager och till sist kasta ut en av dem för gott. Trådarna mellan stjärnorna lyser starkare ju större kraften är. Flytta en stjärna en hundradels AU och se ett helt annat slut, och gissa sedan själv vilken stjärna som kastas ut.' },
@@ -708,12 +704,14 @@
                                                     <a href="geobrada.html">Geobräda</a>
                                                     <a href="sannolikhetshornan.html">Sannolikhetshörnan</a>
                                                     <a href="sannolikhetskalkylator.html">Sannolikhetskalkylator</a>
+                                                    <a href="slumpa-uppgifter.html?amne=matematik">Slumpa uppgifter</a>
                                                 </div>
                                             </div>
                                             <div className="lab-nav-dd-grupp">
                                                 <button type="button" className="lab-nav-dd-grupp-trigger">Fysik <svg className="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
                                                 <div className="lab-nav-dd-undermeny">
                                                     <a href="kopplingsschema.html">Rita kopplingsschema</a>
+                                                    <a href="slumpa-uppgifter.html?amne=fysik">Slumpa uppgifter</a>
                                                 </div>
                                             </div>
                                             <div className="lab-nav-dd-grupp">
@@ -1132,6 +1130,10 @@
                                     <span className="ring"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.8v8.4l7-4.2z" fill="currentColor"/></svg></span>
                                     Fysiklabbet på en minut
                                 </a>
+                                <a className="ns-filmlank" href="nyhetsbrev.html">
+                                    <span className="ring"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+                                    Veckans nyhetsbrev
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -1393,12 +1395,13 @@
                                 <div>
                                     <span className="ns-tag gul"><b>05</b>Verktyg</span>
                                     <h3>Verktyg för lektionen.</h3>
-                                    <p>Rita kopplingsscheman som går att klistra in i ett dokument, räkna sannolikheter under normalfördelningen och slumpa fram grupper ur klasslistan.</p>
+                                    <p>Rita kopplingsscheman som går att klistra in i ett dokument, räkna sannolikheter under normalfördelningen, slumpa fram grupper ur klasslistan och slumpa fram övningsuppgifter.</p>
                                 </div>
                                 <ul className="ns-verktyg-lista">
                                     <li><a href="kopplingsschema.html"><span>Rita kopplingsschema<small>Dra in komponenter, kopiera bilden</small></span><Pil /></a></li>
                                     <li><a href="sannolikhetskalkylator.html"><span>Sannolikhetskalkylator<small>Andelen som en area under kurvan</small></span><Pil /></a></li>
                                     <li><a href="slumpa-grupper.html"><span>Slumpa grupper<small>Grupper ur klasslistan, med dina villkor</small></span><Pil /></a></li>
+                                    <li><a href="slumpa-uppgifter.html"><span>Slumpa uppgifter<small>Övningar efter kurs, kapitel och nivå</small></span><Pil /></a></li>
                                 </ul>
                                 <div className="ns-kurva"><Normalkurva /></div>
                             </div>
@@ -1482,19 +1485,6 @@
                 </section>
             );
         }
-        function NyhetsbrevRuta() {
-            const holder = useRef(null);
-            useEffect(() => {
-                if (!window.FYSIKNYHETSBREV) return;
-                return window.FYSIKNYHETSBREV.mount(holder.current);
-            }, []);
-            return (
-                <div className="ns-wrap ns-brev ns-in">
-                    <section className="lab-section" ref={holder} />
-                </div>
-            );
-        }
-
         function Uppdateringar() {
             const spar = useRef(null);
             const [start, setStart] = useState(true);
@@ -1562,6 +1552,7 @@
                                     <li><a href="kopplingsschema.html">Rita kopplingsschema</a></li>
                                     <li><a href="sannolikhetskalkylator.html">Sannolikhetskalkylator</a></li>
                                     <li><a href="slumpa-grupper.html">Slumpa grupper</a></li>
+                                    <li><a href="slumpa-uppgifter.html">Slumpa uppgifter</a></li>
                                 </ul>
                             </div>
                             <div>
@@ -1606,7 +1597,6 @@
                     <Labbet />
                     <Film />
                     <Nyheter />
-                    <NyhetsbrevRuta />
                     <Uppdateringar />
                     <Fot />
                 </div>
@@ -1616,10 +1606,6 @@
     </script>
     <script>document.write('<scr' + 'ipt src="feedback.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
 
-    <!-- Nyhetsbrevets slide-in. Lånläget: modalen lyfter sidans egen
-         inline-ruta i stället för att bygga en andra — se filhuvudet i
-         nyhetsbrev-slidein.js. -->
-    <script>document.write('<scr' + 'ipt src="nyhetsbrev-slidein.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>

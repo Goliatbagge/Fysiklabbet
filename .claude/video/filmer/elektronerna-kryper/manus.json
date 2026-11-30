@@ -1,0 +1,80 @@
+{
+ "film": "Elektronerna som kryper",
+ "figur": "Fylgia",
+ "rost": "zyfJspwEDo0sxPeFmtsn",
+ "teori": "fy1-7.3",
+ "segment": [
+  {
+   "scen": 1,
+   "tal": "Koppla lampan till batteriet. Den tänds direkt.",
+   "undertext": "Koppla lampan till batteriet. Den tänds direkt.",
+   "tt_lage": 820
+  },
+  {
+   "scen": 2,
+   "tal": "[curious] Hur snabbt rusar elektronerna genom sladden?",
+   "undertext": "Hur snabbt rusar elektronerna genom sladden?"
+  },
+  {
+   "scen": 3,
+   "tal": "Vad tror du?",
+   "undertext": "Vad tror du?"
+  },
+  {
+   "scen": 4,
+   "tal": "Dom kryper. [pause] Cirka en tiondels millimeter per sekund.",
+   "undertext": "De kryper. Cirka 0,1 mm/s."
+  },
+  {
+   "scen": 5,
+   "tal": "En snigel är snabbare än så.",
+   "undertext": "En snigel är snabbare än så."
+  },
+  {
+   "scen": 6,
+   "tal": "Dom behöver flera timmar för en meter sladd.",
+   "undertext": "De behöver flera timmar för en meter sladd."
+  },
+  {
+   "scen": 7,
+   "tal": "[curious] Så varför tänds lampan direkt?",
+   "undertext": "Så varför tänds lampan direkt?",
+   "tt_lage": 820
+  },
+  {
+   "scen": 8,
+   "tal": "Sladden är redan full av elektroner.",
+   "undertext": "Sladden är redan full av elektroner."
+  },
+  {
+   "scen": 9,
+   "tal": "Som ett rör fullt av kulor.",
+   "undertext": "Som ett rör fullt av kulor."
+  },
+  {
+   "scen": 10,
+   "tal": "Trycker du in en kula i ena änden,",
+   "undertext": "Trycker du in en kula i ena änden,"
+  },
+  {
+   "scen": 11,
+   "tal": "kommer en kula ut i andra änden direkt.",
+   "undertext": "kommer en kula ut i andra änden direkt."
+  },
+  {
+   "scen": 12,
+   "tal": "Det elektriska fältet sprider sig nästan med ljusets fart,",
+   "undertext": "Det elektriska fältet sprider sig nästan med ljusets fart"
+  },
+  {
+   "scen": 13,
+   "tal": "och knuffar igång alla elektronerna nästan samtidigt.",
+   "undertext": "och knuffar igång alla elektronerna nästan samtidigt."
+  },
+  {
+   "scen": 14,
+   "tal": "[warm] Elektronerna rusar inte. [pause] KNUFFEN gör det.",
+   "undertext": "Elektronerna rusar inte. Knuffen gör det."
+  }
+ ]
+}

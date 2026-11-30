@@ -109,6 +109,44 @@ node .claude/some/spela-in-reel.js --url http://localhost:8000/<sim>.html \
 - Filen `.shots/<namn>-reel.mp4` är lokal arbetsdata (`.shots/` ligger
   i `.gitignore`); committa den aldrig.
 
+## Faktagranskning före publicering (obligatorisk)
+
+**Ingen text publiceras på Instagram utan att utgivaren OCH fysikgranskaren har godkänt den**
+(uttryckligt krav 2026-11-26). Inläggen granskades tidigare inte alls, och
+det märktes: när en artikel kortas ned till fyra meningar försvinner
+förbehållen, en uppräkning blir "bara en handfull sätt" och ett fel i
+ingressen följer med ut (inlägget om alfa-beta-sönderfallet 2026-11-18
+utelämnade elektroninfångning och spontan fission, påpekat av en
+fysiklärare i kommentarerna). Texten på Instagram läses av fler än
+artikeln och ska vara lika korrekt.
+
+1. **Skriv färdigt bildtexten (steg 2)** och starta sedan BÅDA granskarna parallellt, i samma meddelande:
+   agenterna **`utgivare`** och **`fysikgranskare`** (verktyget `Agent`,
+   `subagent_type` respektive namn). Utgivaren läser texten mot artikeln
+   och källorna, fysikgranskaren prövar att varje fysikaliskt påstående
+   är rätt, oberoende av artikeln (artikeln kan själv vara fel). Båda får
+   en prompt som börjar `SoMe-granskning.` och innehåller kanalen (Instagram), vad som lanserades (sidans filnamn, och avsnittets id om inlägget pekar på en genomgång)
+   och hela texten ordagrant, inklusive hashtags. Utgivaren följer
+   avsnittet "Granskning av inlägg i sociala medier" i
+   `.claude/agents/utgivare.md`, fysikgranskaren `.claude/agents/fysikgranskare.md`.
+2. **GODKÄND av båda** → publicera exakt den granskade texten. Ändra inte ett ord
+   efteråt; en ändring kräver en ny granskning.
+3. **RÄTTA FÖRST från någon av dem** → skriv om enligt rättningarna och
+   låt BÅDA granska den nya texten. Högst tre omgångar.
+4. **STOPPAD från någon av dem, eller fortfarande inte godkänd efter tre omgångar** →
+   publicera INGENTING i dag. Skriv i loggen
+   `ig-lansering: stoppad av granskningen (<granskare>: <skäl>)` och avsluta. Hellre ett
+   uteblivet inlägg än ett felaktigt.
+5. **Pekar någon av granskarna ut ett fel i själva artikeln eller på sajten**: för
+   inte felet vidare, skriv inlägget så att det är korrekt, och lägg en
+   egen rad i loggen, `artikelfel: <id eller fil>: <vad som är fel>`, så
+   att användaren kan rätta källan. Rätta aldrig artikeln själv här.
+6. **Saknas verktyget `Agent`** i körningen: gör båda protokollen själv
+   (utgivarens avsnitt och `fysikgranskare.md`), som två separata pass efter
+   att texten är skriven, och skriv `(utan oberoende agent)` i loggraden.
+7. Skriv utslaget i loggen, till exempel
+   `granskning: GODKÄND av utgivaren och fysikgranskaren (2 omgångar)`.
+
 ## 3. Publicera
 
 Chrome-verktygen via ToolSearch (tabs_context_mcp, tabs_close_mcp, navigate, computer,

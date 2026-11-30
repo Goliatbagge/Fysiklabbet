@@ -41,6 +41,7 @@ window.KATALOG = {
             sections: [
               { num: '1.1', title: 'Fysik som ämne', description: 'Vad fysiken är, hur man arbetar vetenskapligt och varför enheter är centrala.', href: 'fysik1-hypotesprovet-app.html', icon: '🔭', keywords: ['fysik','vetenskap','metod','introduktion','naturvetenskapliga metoden','hypotes','pröva en hypotes','försök','rättvist försök','pendel','svängningstid','falsifierbar','reproducerbar','mätosäkerhet'] },
               { num: '1.2', title: 'Storheter, enheter och prefix', description: 'SI-systemet, grundenheter och prefix från piko till tera.', href: 'fysik1-formelverkstaden-app.html', icon: '📏', keywords: ['si-enheter','enheter','storheter','prefix','beteckningar','formler','lösa ut','skriva om formler','båda led','formeltriangeln','enhetskontroll'] },
+              { num: '1.3', title: 'Planera en undersökning', description: 'Så planerar du ett experiment för full poäng: variabler, genomförande i steg, mätningar, samband, slutsats och felkällor.', href: null, icon: '📋', keywords: ['planera','planering','experiment','undersökning','laboration','försök','variabler','oberoende variabel','beroende variabel','kontrollerade variabler','rättvist försök','felkällor','mätosäkerhet','genomförande','naturvetenskapliga metoden'] },
               { num: '1.E', title: 'Enhetskoll', description: 'Quiz på kapitlets storheter, enheter och beteckningar — SI-systemets grundenheter från meter till candela.', href: 'fysik-enhetskoll.html#fy1-1', icon: '✓', keywords: ['enhetskoll','enheter','storheter','beteckningar','si-enheter','grundenheter','quiz'] },
               { num: '1.S', title: 'Sammanfattning', description: 'Kapitlets begrepp, formler och viktigaste samband — komprimerat inför provet, med repetitionsspel.', href: 'fysik-repetition.html#fy1-1', icon: '∑', keywords: ['sammanfattning','repetition','prov','provkoll','formler','si-enheter','prefix','storheter','enheter'] },
             ],
@@ -166,6 +167,7 @@ window.KATALOG = {
               { num: '9.3', title: 'Radioaktivt sönderfall', description: 'Alfa-, beta- och gammasönderfall av atomkärnor.', href: 'fysik1-sonderfall.html', icon: '☢️', keywords: ['kärnfysik','atomfysik','sönderfall','alfa','beta','gamma','strålning','radioaktivitet','atomkärna'] },
               { num: '9.4', title: 'Aktivitet och halveringstid', description: 'Exponentiellt sönderfall genom fem halveringstider.', href: 'fysik1-halveringstid.html', icon: '⏳', keywords: ['kärnfysik','atomfysik','halveringstid','aktivitet','radioaktivitet','exponentiell','sönderfall','kurva'] },
               { num: '9.5', title: 'Stråldoser', description: 'Alfa, beta och gamma genom textil, aluminium och bly.', href: 'fysik1-stralning-genomtranglighet.html', icon: '🛡️', keywords: ['kärnfysik','atomfysik','strålning','stråldos','alfa','beta','gamma','skärmning','gm-räknare','radioaktivitet'] },
+              { num: '9.6', title: 'Standardmodellen', description: 'Kvarkar, leptoner och kraftförmedlare: materiens minsta beståndsdelar och varför protonen inte är en elementarpartikel.', href: null, icon: '⚛️', keywords: ['kärnfysik','partikelfysik','standardmodellen','elementarpartikel','elementarpartiklar','kvark','kvarkar','uppkvark','nedkvark','lepton','leptoner','neutrino','myon','foton','gluon','higgsbosonen','antipartikel','positron','hadron','växelverkan','kraftförmedlare'] },
               { num: '9.E', title: 'Enhetskoll', description: 'Quiz på kapitlets storheter, enheter och beteckningar — aktivitet, halveringstid och stråldoser.', href: 'fysik-enhetskoll.html#fy1-9', icon: '✓', keywords: ['enhetskoll','enheter','storheter','beteckningar','si-enheter','kärnfysik','strålning','quiz'] },
               { num: '9.S', title: 'Sammanfattning', description: 'Atomkärnan, sönderfall, halveringstid och strålning — komprimerat inför provet, med repetitionsspel.', href: 'fysik-repetition.html#fy1-9', icon: '∑', keywords: ['sammanfattning','repetition','prov','provkoll','formler','kärnfysik','sönderfall','halveringstid','strålning'] },
             ],
@@ -220,10 +222,11 @@ window.KATALOG = {
               { num: '2.10', title: 'Ljudvågor och stående vågor i rör', description: 'Stående vågor i öppna, halvöppna och slutna pipor. Välj piptyp, ändra pipans längd och tonens ordningsnummer, se noderna och bukarna flytta sig — och spela tonen! Med luftpartiklarna framme syns att ljudvågen egentligen är longitudinell fast den ritas som transversell (l = n · λ/2 respektive l = (2n − 1) · λ/4).', href: 'fysik2-pipor-app.html', icon: '🎺', keywords: ['vågor','ljud','ljudvågor','rör','pipa','pipor','stående våg','resonans','blåsinstrument','grundton','överton','övertoner','nod','buk','frekvens','våglängd','flöjt','orgel','musik'] },
               { num: '2.11', title: 'Intensitet och ljudnivå', description: 'En rundstrålande högtalare och en ljudnivåmätare du drar runt i 3D. Se effekten spridas över en sfär med arean 4π · r² och hur mycket som går genom en kvadratmeter. Decibelstegen visar ljudnivån L bredvid intensiteten I: dubbla avståndet ger 6 dB lägre, och två likadana ljudkällor ger bara 3 dB mer.', href: 'fysik2-ljudniva-app.html', icon: '🔊', keywords: ['vågor','ljud','intensitet','ljudintensitet','decibel','ljudnivå','ljudstyrka','effekt','punktkälla','avstånd','hörbarhetsgräns','smärtgräns','logaritm','buller','hörselskada','ljudnivåmätare','decibelmätare','högtalare','kvadratlagen','3d'] },
               { num: '2.12', title: 'Ljudfrekvens och dopplereffekt', description: 'En vågkälla som rör sig genom en vågtank. Framför källan kommer vågfronterna tätare och frekvensen blir högre, bakom blir våglängden längre. Öka farten förbi vågornas fart och se fronterna bilda en kil, som en ljudbang.', href: 'fysik2-vagsimulator.html?lage=doppler', icon: '🚓', keywords: ['vågor','ljud','frekvens','doppler','dopplereffekt','rörelse','källa'] },
-              { num: '2.13', title: 'Vattenvågor och brytningslagen', description: 'En vågtank sedd uppifrån och i 3D. En punktkälla ger cirkulära vågor och en rak vågalstrare plana vågor. Där vattnet blir grundare går vågen långsammare, våglängden blir kortare och vågen bryts mot normalen.', href: 'fysik2-vagsimulator.html', icon: '🌊', keywords: ['vågor','vatten','brytning','snells lag','refraktion','huygens'] },
+              { num: '2.13', title: 'Vattenvågor och brytningslagen', description: 'En vågtank sedd uppifrån och i 3D. En punktkälla ger cirkulära vågor och en rak vågalstrare plana vågor. Där vattnet blir grundare går vågen långsammare, våglängden blir kortare och vågen bryts mot normalen. Från grunt till djupt vatten bryts den från normalen.', href: 'fysik2-vagsimulator.html', icon: '🌊', keywords: ['vågor','vatten','brytning','snells lag','refraktion','huygens'] },
               { num: '2.14', title: 'Diffraktion och interferens', description: 'Två vågkällor i fas och en plan våg genom en eller två öppningar i en vågtank. Slå på nodlinjerna och maximilinjerna, dra isär källorna och se hur vågen böjs av vid en smal öppning.', href: 'fysik2-vagsimulator.html?lage=interferens', icon: '〰️', keywords: ['vågor','diffraktion','interferens','dubbelspalt','huygens','nodlinjer'] },
               { num: '2.E', title: 'Enhetskoll', description: 'Quiz på kapitlets storheter, enheter och beteckningar — fjäderkonstant, våglängd, intensitet och ljudnivå.', href: 'fysik-enhetskoll.html#fy2-2', icon: '✓', keywords: ['enhetskoll','enheter','storheter','beteckningar','si-enheter','vågor','svängning','ljud','quiz'] },
               { num: '2.S', title: 'Sammanfattning', description: 'Svängningar, vågor, ljud och resonans — komprimerat inför provet, med repetitionsspel.', href: 'fysik-repetition.html#fy2-2', icon: '∑', keywords: ['sammanfattning','repetition','prov','provkoll','formler','vågor','svängning','ljud','resonans'] },
+              { num: '2.A', title: 'Avancerade exempel', description: 'Fem lösta exempel på nivån Avancerad inför provet: fjäder, pendel, stående våg i en sträng och ljudnivå, med pennlösningar.', href: null, icon: null, keywords: ['avancerad','avancerade exempel','exempel','prov','provkoll','repetition','svängning','fjäder','pendel','periodtid','stående våg','ljudnivå','intensitet','a-nivå'] },
             ],
           },
           'Elektromagnetism': {
@@ -255,7 +258,7 @@ window.KATALOG = {
               { num: '4.1', title: 'Elektromagnetiska vågor och ljus', description: 'Spektrumet från radiovågor till gammastrålning.', href: 'fysik2-em-stralning.html', icon: '📡', keywords: ['vågor','modern fysik','elektromagnetisk strålning','em-spektrum','våglängd','frekvens','energi','radio','ljus','gamma','röntgen','foton'] },
               { num: '4.2', title: 'Ljus, diffraktion och interferens', description: 'Dubbelspalten i 3D: vågytan visar hur de två vågsystemen möts, skärmen fångar mönstret som ljusband eller som partiklar en i taget, gitterformeln n · λ = d · sin α ritas i rummet, och en detektor vid spalterna visar hur banden försvinner så snart vägen observeras. Växla fritt mellan 3D och planvy ovanifrån.', href: 'fysik2-dubbelspalt.html', icon: '🔬', keywords: ['vågor','optik','ljus','diffraktion','interferens','dubbelspalt','huygens','gitterformeln','laser','våglängd','spaltavstånd','maxima','minima','nodlinje','observation','observatör','detektor','tankeexperiment','planvy','3d','2d'] },
               { num: '4.3', title: 'Svartkroppsstrålning', description: 'Hur strålningstoppen förskjuts när temperaturen ökar — Wiens lag.', href: 'fysik2-wiens-lag.html', icon: '🌡️', keywords: ['vågor','modern fysik','wien','förskjutningslag','strålning','temperatur','svartkropp','spektrum','termisk strålning'] },
-              { num: '4.4', title: 'Ljusets brytning', description: 'Snells lag — ljus som bryts vid gränsytan mellan medier.', href: 'fysik2-brytning-app.html', icon: '💎', keywords: ['vågor','optik','ljus','brytning','snells lag','refraktion','totalreflektion','brytningsindex'] },
+              { num: '4.4', title: 'Ljusets brytning', description: 'Snells lag — ljus som bryts vid gränsytan mellan medier.', href: 'fysik2-brytning-app.html', icon: '💎', keywords: ['vågor','optik','ljus','brytning','snells lag','refraktion','totalreflexion', 'totalreflektion','brytningsindex'] },
               { num: '4.5', title: 'Fotoelektrisk effekt', description: 'Ljusvågor mot en metallyta — Einsteins fotonteori.', href: 'fysik2-fotoelektrisk-effekt.html', icon: '💡', keywords: ['modern fysik','kvantfysik','fotoelektrisk effekt','einstein','foton','metall','utträdesarbete','våglängd','intensitet'] },
               { num: '4.6', title: 'Våg-partikeldualitet och de Broglies hypotes', description: 'Materievågor — alla partiklar är också vågor. Skjut elektroner en i taget mot dubbelspalten, i 3D eller i planvy ovanifrån, med eller utan detektor vid spalterna, och se mönstret växa fram partikel för partikel.', href: 'fysik2-dubbelspalt.html', icon: '🔬', keywords: ['modern fysik','kvantfysik','dubbelspalt','elektroner','interferens','våg-partikel','våg-partikeldualitet','de broglie','observation'] },
               { num: '4.7', title: 'Spektrallinjer', description: 'Grundämnenas fingeravtryck — emissions- och absorptionsspektrum.', href: 'fysik2-spektrallinjer.html', icon: '🌈', keywords: ['modern fysik','atomfysik','spektrallinjer','grundämnen','emission','absorption','spektrum','periodiska systemet','bohr'] },
@@ -272,7 +275,7 @@ window.KATALOG = {
               { num: '5.2', title: 'Mäta avstånd i rymden', description: 'Ljusår, astronomiska enheter och parallaxmetoden.', href: null, icon: '✦', keywords: ['astronomi','avstånd','parallax','parallaxmetoden','ljusår','astronomisk enhet','au','parsec','bågsekund','trigonometri','gaia','proxima centauri'] },
               { num: '5.3', title: 'Månens faser och förmörkelser', description: 'Månens position i banan ger de olika månfaserna — och när sol, jord och måne hamnar på linje blir det sol- eller månförmörkelse.', href: 'fysik2-manens-faser.html', href2: 'fysik2-solformorkelse.html', icon: '🌙', keywords: ['astronomi','måne','faser','omloppsbana','jorden','sol','3d','solförmörkelse','månförmörkelse','förmörkelse','korona','totalitet','kärnskugga','halvskugga','umbra','penumbra','blodmåne','ringformig','vinkeldiameter','nod','ekliptikan','saros'] },
               { num: '5.4', title: 'Solens färg', description: 'Rayleighspridning — varför solen skiftar färg över dagen.', href: 'fysik2-solens-farg.html', icon: '🌅', keywords: ['vågor','optik','sol','rayleigh','spridning','atmosfär','färg','ljus','himmel','solnedgång'] },
-              { num: '5.5', title: 'Svarta hål', description: 'Flykthastighet, händelsehorisont och Schwarzschildradien.', href: 'fysik2-neutronstjarna.html', icon: '🕳️', keywords: ['astronomi','svart hål','svarta hål','händelsehorisont','schwarzschild','flykthastighet','gravitation','singularitet','supernova','neutronstjärna','relativitet','gravitationsvågor'] },
+              { num: '5.5', title: 'Svarta hål', description: 'Flykthastighet, händelsehorisont och Schwarzschildradien.', href: 'fysik2-svart-hal-app.html', href2: 'fysik2-neutronstjarna.html', icon: '🕳️', keywords: ['astronomi','svart hål','svarta hål','händelsehorisont','schwarzschild','flykthastighet','gravitation','singularitet','supernova','neutronstjärna','relativitet','gravitationsvågor'] },
               { num: '5.6', title: 'Stjärnbildning', description: 'Från gasmoln till stjärna — gravitation mot tryck, fusion tänds. Simulering: tre stjärnor från vila, där en kastas ut och två blir en dubbelstjärna.', href: 'fysik1-trekropparsproblemet-app.html?kurs=fy2', icon: '✦', keywords: ['astronomi','stjärna','stjärnbildning','dubbelstjärna','trekropparsproblemet','stjärnhop','rymlingsstjärna','protostjärna','molekylmoln','gravitation','fusion','huvudserien','gasmoln','supernova','stjärnstoft','tryck'] },
               { num: '5.E', title: 'Enhetskoll', description: 'Quiz på kapitlets enheter — ljusår, astronomisk enhet, parsec och bågsekunder.', href: 'fysik-enhetskoll.html#fy2-5', icon: '✓', keywords: ['enhetskoll','enheter','storheter','beteckningar','ljusår','parsec','astronomi','quiz'] },
               { num: '5.S', title: 'Sammanfattning', description: 'Universums struktur, avstånd och stjärnors liv — komprimerat inför provet, med repetitionsspel.', href: 'fysik-repetition.html#fy2-5', icon: '∑', keywords: ['sammanfattning','repetition','prov','provkoll','formler','astronomi','universum','stjärnor','svarta hål'] },
@@ -322,6 +325,7 @@ window.KATALOG = {
               { num: '1.10', title: 'Prioriteringsregler', description: 'I vilken ordning räkneoperationer utförs — parenteser, potenser, multiplikation och addition.', href: null, icon: null, keywords: ['aritmetik','prioriteringsregler','räkneordning','parenteser','potenser','mattedjävulen','term','summa','differens','faktor','produkt','täljare','nämnare','kvot'] },
               { num: '1.11', title: 'Hur du slår på din räknare', description: 'Testberäkningar för räknaren — rötter, potenser, parenteser i bråk och E-notation.', href: null, icon: null, keywords: ['aritmetik','räknare','miniräknare','grafräknare','e-notation','tiopotens','parenteser','rot','bråk'] },
               { num: '1.S', title: 'Sammanfattning', description: 'Talmängder, bråkräkning, potenslagar och prefix — kapitlets begrepp, formler och metoder komprimerat inför provet.', href: null, icon: null, keywords: ['sammanfattning','repetition','prov','provkoll','formler','aritmetik','bråk','potenser','potenslagarna','prefix','grundpotensform'] },
+              { num: '1.A', title: 'Avancerade exempel', description: 'Fyra lösta exempel på nivån Avancerad inför provet: potenser med olika baser, antalet siffror i ett stort tal och smarta bråkberäkningar, med pennlösningar.', href: null, icon: null, keywords: ['avancerad','avancerade exempel','exempel','prov','provkoll','repetition','potenser','potenslagarna','rationella exponenter','grundpotensform','bråk','jämföra bråk','a-nivå'] },
             ],
           },
           'Algebra och ekvationer': {
@@ -342,6 +346,7 @@ window.KATALOG = {
               { num: '2.12', title: 'Använda formler', description: 'Sätt in värden, lös ut storheter — och håll koll på enheterna.', href: null, icon: null, keywords: ['algebra','formel','formler','storhet','lösa ut','insättning','enheter','hastighet'] },
               { num: '2.13', title: 'Mönster och formler', description: 'Talföljder och slutna formler — hitta mönstret och beräkna element nummer 1 000 direkt.', href: null, icon: null, keywords: ['algebra','talföljd','mönster','element','sluten formel','ordningsnummer','prickmönster'] },
               { num: '2.S', title: 'Sammanfattning', description: 'Uttryck, ekvationslösning, olikheter och formler — kapitlets begrepp och metoder komprimerat inför provet.', href: null, icon: null, keywords: ['sammanfattning','repetition','prov','provkoll','formler','algebra','ekvationer','ekvation','olikheter','faktorisera','balansmetoden'] },
+              { num: '2.A', title: 'Avancerade exempel', description: 'Fyra lösta exempel på nivån Avancerad inför provet: ett algebraiskt bevis, ett uttryck ur ett annat, en konstant i en olikhet och en formel ur ett mönster, med pennlösningar.', href: null, icon: null, keywords: ['avancerad','avancerade exempel','exempel','prov','provkoll','repetition','bevis','jämna tal','delbarhet','olikheter','konstant','mönster','formel','a-nivå'] },
             ],
           },
           'Procentuella förändringar': {
@@ -354,6 +359,7 @@ window.KATALOG = {
               { num: '3.4', title: 'Sparande och ränteberäkningar', description: 'Ränta, behållning och kalkylblad — låsta cellreferenser och årligt sparande.', href: null, icon: null, keywords: ['procent','ränta','årsränta','sparande','sparkonto','behållning','kalkylblad','kalkylark','excel','cell','fyllnadshandtag'] },
               { num: '3.5', title: 'Lån och ränteberäkningar', description: 'Amortering, ränta och total lånekostnad — rak amortering månad för månad i kalkylblad.', href: null, icon: null, keywords: ['procent','lån','ränta','räntesats','amortera','amortering','rak amortering','skuld','inbetalning','lånekostnad','privatekonomi'] },
               { num: '3.S', title: 'Sammanfattning', description: 'Procent, förändringsfaktor och ränteberäkningar — kapitlets begrepp, formler och metoder komprimerat inför provet.', href: null, icon: null, keywords: ['sammanfattning','repetition','prov','provkoll','formler','procent','förändringsfaktor','ränta','lån','sparande'] },
+              { num: '3.A', title: 'Avancerade exempel', description: 'Tre lösta exempel på nivån Avancerad inför provet: upprepade förändringar och lån, med pennlösningar.', href: null, icon: null, keywords: ['avancerad','avancerade exempel','exempel','prov','provkoll','repetition','procent','förändringsfaktor','upprepade förändringar','ränta','lån','amortering','a-nivå'] },
             ],
           },
           'Räta linjer och funktioner': {
@@ -373,6 +379,7 @@ window.KATALOG = {
               { num: '4.11', title: 'Exponentialfunktioner', description: 'y = C·aˣ — variabeln i exponenten, med tillväxt när a > 1 och avtagande när a < 1.', href: null, icon: null, keywords: ['funktioner','exponentialfunktion','exponentialfunktioner','exponentiell','tillväxt','avtagande','förändringsfaktor','ränta på ränta','sönderfall'] },
               { num: '4.12', title: 'Potensfunktioner', description: 'f(x) = C·xᵃ — variabeln i basen, från parabler och hyperblar till rotkurvor.', href: null, icon: null, keywords: ['funktioner','potensfunktion','potensfunktioner','parabel','hyperbel','rotfunktion','funktion i funktion','sammansatt funktion'] },
               { num: '4.S', title: 'Sammanfattning', description: 'Räta linjens ekvation, funktionsbegreppet och exponentialfunktioner — kapitlets begrepp, formler och metoder komprimerat inför provet.', href: null, icon: null, keywords: ['sammanfattning','repetition','prov','provkoll','formler','räta linjer','funktioner','k-värde','m-värde','exponentialfunktion','potensfunktion'] },
+              { num: '4.A', title: 'Avancerade exempel', description: 'Fem lösta exempel på nivån Avancerad inför provet: räta linjer, funktioner, exponentiell minskning och jämförelse av stora potenser, med pennlösningar.', href: null, icon: null, keywords: ['avancerad','avancerade exempel','exempel','prov','provkoll','repetition','räta linjer','funktion','exponentialfunktion','potenser','jämföra potenser','a-nivå'] },
             ],
           },
           'Statistik och sannolikhetslära': {
@@ -830,10 +837,10 @@ window.MA1B_ALIAS = {};
     { kapitel: 'Procentuella förändringar',
       intro: 'Procent i praktiken — från promille och ppm till förändringsfaktorer som gör upprepade höjningar och sänkningar till en enda multiplikation. Med indextal jämför vi priser och löner över tid, och kapitlet avslutas med privatekonomi: sparande, lån och ränta.',
       sektioner: ['3.1', '3.2', '3.3', NYA.kpi, '3.4', '3.5',
-                  { fran: '3.S', egenTeori: true }] },
+                  { fran: '3.S', egenTeori: true }, '3.A'] },
     { kapitel: 'Räta linjer och funktioner',
       sektioner: ['4.1', '4.2', '4.3', '4.4', '4.5', '4.8', '4.9', '4.10',
-                  '4.11', '4.12', { fran: '4.S', egenTeori: true }] },
+                  '4.11', '4.12', { fran: '4.S', egenTeori: true }, '4.A'] },
     { kapitel: 'Statistik och sannolikhetslära',
       intro: 'Att dra slutsatser av data — vi börjar med att tolka och granska tabeller och diagram, och går vidare till undersökningar, urval och felkällor, felmarginaler och skillnaden mellan korrelation och kausalitet. Sedan sannolikhetslärans grunder: den klassiska definitionen, experiment, produktregeln, träddiagram och komplementhändelser.',
       sektioner: [NYA.tolkaDiagram, '5.1', '5.2', '5.3', '5.4', '5.5',
@@ -859,9 +866,9 @@ window.MA1B_ALIAS = {};
       } else {
         sec = kopia(spec);
       }
-      // Specialavsnitt (K.S sammanfattning, K.E enhetskoll) behåller sin
+      // Specialavsnitt (K.S, K.E, K.A avancerade exempel) behåller sin
       // bokstav; övriga numreras löpande efter positionen i listan.
-      const suffix = spec.fran && /\.(S|E)$/.test(spec.fran)
+      const suffix = spec.fran && /\.(S|E|A)$/.test(spec.fran)
         ? spec.fran.split('.')[1] : null;
       sec.num = suffix ? nr + '.' + suffix : nr + '.' + (++lopnr);
       if (spec.fran && !spec.egenTeori) {
@@ -953,9 +960,9 @@ window.MA2B_ALIAS = {};
       } else {
         sec = kopia(spec);
       }
-      // Specialavsnitt (K.S sammanfattning, K.E enhetskoll) behåller sin
+      // Specialavsnitt (K.S, K.E, K.A avancerade exempel) behåller sin
       // bokstav; övriga numreras löpande efter positionen i listan.
-      const suffix = spec.fran && /\.(S|E)$/.test(spec.fran)
+      const suffix = spec.fran && /\.(S|E|A)$/.test(spec.fran)
         ? spec.fran.split('.')[1] : null;
       sec.num = suffix ? nr + '.' + suffix : nr + '.' + (++lopnr);
       if (spec.fran && !spec.egenTeori) {
@@ -1111,10 +1118,10 @@ window.MA3B_ALIAS = {};
       } else {
         sec = kopia(spec);
       }
-      // Specialavsnitt (K.S sammanfattning, K.E enhetskoll) behåller sin
+      // Specialavsnitt (K.S, K.E, K.A avancerade exempel) behåller sin
       // bokstav; övriga numreras löpande efter positionen i listan.
       const kalla = spec.fran || spec.num;
-      const suffix = kalla && /\.(S|E)$/.test(kalla) ? kalla.split('.')[1] : null;
+      const suffix = kalla && /\.(S|E|A)$/.test(kalla) ? kalla.split('.')[1] : null;
       sec.num = suffix ? nr + '.' + suffix : nr + '.' + (++lopnr);
       if (spec.fran && !spec.egenTeori) {
         window.MA3B_ALIAS['ma3b-' + sec.num] = 'ma3c-' + spec.fran;

@@ -12,11 +12,46 @@ Format per post:
 
 ## Kö
 
-- **KM3NeT/ORCA prövar Lorentzinvariansen med atmosfäriska neutriner från Medelhavets botten** **[BREVTEASER]** (nominerad 2026-11-16: Einsteins relativitetsteori prövad med neutriner som fångas av ljussensorer på havsbotten, lätt att sammanfatta; förtrycket arXiv 2603.04264 öppet, läs fulltexten före publicering) — partikelfysik/relativitet; 5 828 händelser på 1,4 år med sex detektorenheter, inga avvikelser. JCAP 2026, arXiv 2603.04264 (öppen). OBS partikelfysik 2026-11-05. Källa (Phys.org 2026-11-04): https://phys.org/news/2026-11-einstein-laws-bottom-mediterranean-sea.html
-  (tillagd 2026-11-05)
+- **Proteindroppar driver mikropartiklar utan motor (Princeton, Sorkin och Wingreen)** **[BREVTEASER]** (nominerad 2026-11-29 när gravitationsteasern löstes in 2026-11-30: droppar av protein som knuffar mikroskopiska partiklar framåt utan någon motor, upp till 0,1 mm/s, lätt att sammanfatta; PRX är öppen, läs fulltexten före publicering) — biofysik/mjuk materia, teori och simuleringar; upp till 0,1 mm/s. Phys. Rev. X 16, 041056 (2026-11-25), DOI 10.1103/PhysRevX.16.041056, öppen (PRX). Källa (Physics Magazine): https://physics.aps.org/articles/v19/s157
+  (tillagd 2026-11-27)
 
-- **Ett meddelande genom gravitationen: en hiss och en gravimeter skickade ordet ”Gravity” genom en tegelvägg (University of Queensland)** — gravitation/mekanik, perfekt gymnasiekoppling (Newtons gravitationslag, motvikten 1,8 ton som växlar mellan två våningar = 0 och 1). Valdes bort 2026-11-21 enbart för att 2026-11-20 också handlade om att skicka meddelanden (värmebrus); ta tidigast 2026-11-22. Woffinden med flera, Science Advances 2026, DOI 10.1126/sciadv.aee0802 (science.org ger 403 för curl); ÖPPET förtryck arXiv 2511.16710 (”Unblockable Communication With Gravity”). Källa (Phys.org 2026-11-18): https://phys.org/news/2026-11-physicists-unblockable-message-gravity.html
-  (tillagd 2026-11-20)
+- **Att klämma en sten kan dra isär den (Carnegie Mellon, Maryam Khodadad)** — hållfasthet/mekanik; plattorna hindrar provet att utvidga sig i sidled, och den inre dragspänningen (cirka 1 % av trycket) kan spräcka provet på längden. PRL 2026, DOI 10.1103/j8x1-hy4t, ÖPPET förtryck arXiv:2609.22558. Valdes bort 2026-11-30 för att mekanik var uppe 2026-11-25, 11-27 och 11-30. Källa (Phys.org 2026-11-28): https://phys.org/news/2026-11-why-squeezing-a-rock-can.html
+  (tillagd 2026-11-30)
+
+- **Ljus som samlar sig i en enda mod när det når jämvikt, ”optisk termodynamik” (USC och Jena, Khajavikhan och Christodoulides)** — optik/termodynamik; fundamentala moden går från 50 % till cirka 82 % av effekten. Berman Bradley m.fl., ”Coherence enhancement through equilibration to near-zero optical temperatures”, Nature Physics 2026-11-27, DOI 10.1038/s41567-026-03520-z; BETALVÄGG, inget arXiv-förtryck hittat 2026-11-30. Källa (Phys.org 2026-11-27): https://phys.org/news/2026-11-nonlinear-optical-lattice-boosts-spatial.html
+  (tillagd 2026-11-30)
+
+- **Elektronerna i magnetisk rekonnektion får energi av lägre hybrid-driftvågor (PHASMA, West Virginia University, Sonu Yadav)** — plasmafysik; Yadav m.fl., ”Kinetic Pathway for Electron Energization during Strong Guide-Field Magnetic Reconnection”, PRL 137, 225103 (2026-11-25), DOI 10.1103/w5l7-jc9r; BETALVÄGG och inget arXiv-förtryck 2026-11-30, gick därför inte att skriva. Samma studie som Physics 19, 158 nedan. Källa (Phys.org 2026-11-28): https://phys.org/news/2026-11-lab-electrons-gain-energy-magnetic.html
+  (tillagd 2026-11-30)
+
+- **UV-chip av litiumniobat ger 4,2 mW vid 390 nm, 120 gånger mer än förut (Harvard, Marko Lončar)** — optik/frekvensfördubbling, öppen: Franken, Ghosh m.fl., Nature Communications 17, 3651, DOI 10.1038/s41467-026-68524-y. OBS: publicerad redan 21 april 2026, pressmeddelandet kom först i november; valdes bort 2026-11-30 som för gammal. Källa (ScienceDaily 2026-11-26): https://www.sciencedaily.com/releases/2026/11/261126063333.htm
+  (tillagd 2026-11-30)
+
+- **p-vågsmagnetism i den enkla metallen europiumsilicid (EuSi, MPI CPfS Dresden, Erjian Cheng)** — magnetism/kvantmaterial; elektroner som rör sig åt motsatta håll har motsatt spinnpolarisation, spiralordning 33–62 K. Cheng m.fl., Nature 2026-11-24, DOI 10.1038/s41586-026-11295-9; betalvägg trolig, leta förtryck. OBS magnetism 2026-11-09. Källa (ScienceDaily 2026-11-24): https://www.sciencedaily.com/releases/2026/11/261123005341.htm
+  (tillagd 2026-11-27)
+
+- **Koherent elastisk neutrino–kärnspridning mätt med rekordprecision, skärper gränserna för nya krafter** — partikelfysik/neutriner; OBS neutriner 2026-11-23, vänta minst en vecka. Originalet ej kontrollerat. Källa (Phys.org 2026-11-26): https://phys.org/news/2026-11-precise-coherent-elastic-neutrinonucleus-date.html
+  (tillagd 2026-11-26)
+
+- **Magnetisk rekonnektion återskapad i labbet (Physics Magazine, Physics 19, 158)** — plasmafysik, kopplar till solutbrott och norrsken; OBS plasmafysik 2026-11-24, vänta några dagar. Originalet ej kontrollerat. Källa: https://link.aps.org/doi/10.1103/Physics.19.158
+  (tillagd 2026-11-26)
+
+- **Hall-effekt utan magnetfält: stark elektrisk spänning ger en tvärström i en topologisk halvmetall (Rice University och TU Wien, Qimiao Si)** — ellära/kvantmaterial, kopplar till Halleffekten och laddningar i magnetfält. Sur, Chen, Wang, Setty, Paschen och Si, ”Fully Nonequilibrium Hall Response from Berry Curvature”, PRL 2026, DOI 10.1103/cj8b-4sp4; ÖPPET förtryck arXiv 2411.16675 (läst 2026-11-24: ren teori om Berrykrökning, abstrakt för gymnasiet; behöver en konkret ingång). Källa (Phys.org 2026-11-24): https://phys.org/news/2026-11-magnets-extreme-voltage-kind-hall.html
+  (tillagd 2026-11-24)
+
+- **Relativitetsteorin suddar ut skillnaden mellan sigma- och pibindningar i en trippelbindning (CBi⁻, Brown University, Lai-Sheng Wang)** — atomfysik/relativitet i kemin, fotoelektronspektroskopi; OBS atomfysik 2026-11-26, vänta några dagar. Kahraman, Hui, Wang m.fl., ”Relativistic collapse of the classical triple bond in the CBi− molecular ion”, Science 393, 184 (2026), DOI 10.1126/science.aei1285; inget förtryck kontrollerat. Källa (ScienceDaily 2026-11-21): https://www.sciencedaily.com/releases/2026/11/261120075602.htm
+  (tillagd 2026-11-24)
+
+- **Masslösa excitoner i ett atomtunt lager hexagonal bornitrid (Yale, Diana Qiu och Cong Su)** — fasta tillståndets fysik; Liu m.fl., ”Direct observation of massless excitons and linear exciton dispersion”, Nature Physics 22, 521 (publicerad redan 16 mars 2026, betalvägg), DOI 10.1038/s41567-026-03193-8; förtrycket arXiv 2502.20454v2 är öppet MEN anger excitonhastigheten 8 · 10⁵ m/s medan pressmeddelandet säger 100 000 m/s: kontrollera mot slutversionen innan siffran används. Valdes bort 2026-11-24 för att studien är åtta månader gammal och slutversionen inte gick att läsa. Källa (Phys.org 2026-11-20): https://phys.org/news/2026-11-excitons-mimic-atom-thin-material.html
+
+- **Ultrakalla atomer visar för första gången hur bundna par rör sig i ett fraktonsystem** — kvantfysik/kondenserad materia, svår men ny; originalet ej kontrollerat. Källa (Phys.org 2026-11-24): https://phys.org/news/2026-11-ultracold-atoms-reveal-view-bound.html
+  (tillagd 2026-11-24)
+
+- **Ljussegel vid 75 % av ljusfarten bromsas av sitt eget spridda ljus (Harbin Institute of Technology, Chao Shen och Jiaze Li)** — relativistisk mekanik, strålningstryck, aberration och rödförskjutning; bra gymnasiekoppling. OBS: bara förtryck, arXiv 2606.04052 (”Relativistic Lightsail Propulsion Dynamics”, juni 2026), ej granskat; valdes bort 2026-11-23 eftersom 2026-11-23 handlade om lorentzinvarians. Källa (ScienceDaily 2026-11-22): https://www.sciencedaily.com/releases/2026/11/261120071305.htm
+  (tillagd 2026-11-23)
+
+- **Rekord: European XFEL levererar röntgenpulser på 0,04 nm (30 keV) pålitligt** — optik/röntgen; Optica 2026, DOI 10.1364/optica.610411. OBS attosekund-röntgen 2026-10-18 och optik 2026-11-16. Originalet ej kontrollerat. Källa (Phys.org 2026-11-20): https://phys.org/news/2026-11-ray-laser-reliably-generates-wavelengths.html
+  (tillagd 2026-11-23)
 
 - **Ihåliga kapslar med ett hål äter partiklar ur turbulent vätska som PAC-MAN (”turbulence shelters”, NYU/University of Chicago, Sacanna och Irvine)** — strömningslära; Science 2026, DOI 10.1126/science.aee9889 (inget arXiv-förtryck hittat 2026-11-20). OBS strömningslära 2026-11-19, vänta några dagar. Källa (Phys.org 2026-11-19): https://phys.org/news/2026-11-pac-capsules-gobble-particles-turbulent.html
   (tillagd 2026-11-20)

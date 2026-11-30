@@ -66,6 +66,18 @@ for (const id of Object.keys(fore)) {
     if (!ids.includes(id) && JSON.stringify(efter[id]) !== JSON.stringify(fore[id])) { console.log(`FEL ${id} ändrades oväntat`); fel++; }
 }
 if (fel) { fs.unlinkSync(tmp); console.log('Avbrutet, data/ovningar.js orörd.'); process.exit(1); }
+// Id:na i uppgiftsbanken (data/uppgiftsbank.js, verktyget Slumpa uppgifter)
+// räknas ur nivå och ordning: <avsnitt>-<g|m|a><nr>. Nya uppgifter läggs
+// sist, så befintliga id:n står kvar, men en nivåflytt av en befintlig
+// uppgift flyttar id:n. Skriv ut varje sådan ändring, så att den syns.
+const NB = { 1: 'g', 2: 'm', 3: 'a' };
+const idLista = lista => { const r = { 1: 0, 2: 0, 3: 0 }; return lista.map(u => NB[u.level] ? NB[u.level] + (++r[u.level]) : '?'); };
+const idAndringar = [];
+for (const id of ids) {
+    const fo = idLista(fore[id] || []), ef = idLista(efter[id] || []);
+    fo.forEach((x, i) => { if (ef[i] !== x) idAndringar.push(id + '-' + x + ' → ' + id + '-' + ef[i]); });
+}
+if (idAndringar.length) console.log('OBS id:n i uppgiftsbanken som ändras (nivåflyttar):\n  ' + idAndringar.join('\n  '));
 fs.renameSync(tmp, OVN);
 for (const id of ids) {
     for (const f of [id + '.js', id + '.rattelser.json']) {

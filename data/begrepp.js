@@ -63,6 +63,126 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'mikrolinsning',
+    term: 'Mikrolinsning',
+    former: ['mikrolinsning', 'mikrolinsningen', 'mikrolinsningar', 'mikrolinsningarna', 'mikrolins', 'mikrolinsen'],
+    kort: 'När en osynlig massa glider nästan exakt framför en avlägsen stjärna böjs stjärnans ljus runt massan, och stjärnan lyser starkare en stund. På så sätt kan man upptäcka föremål som själva inte syns.',
+    relaterade: ['gravitationslinsning', 'ljuskurva', 'urtida-svart-hal'],
+    body: [
+      { type: 'p', html: 'Enligt Einsteins allmänna relativitetsteori böjs ljus när det passerar nära en massa, ungefär som ljus böjs i en glaslins. När en massa råkar hamna nästan exakt mellan oss och en stjärna långt bort samlas mer av stjärnans ljus mot oss än vanligt. Stjärnan ser då ljusare ut. Massan rör sig hela tiden i förhållande till stjärnan, så efter en stund glider den förbi och stjärnan blir lika ljus som förut.' },
+      { type: 'p', html: 'Vid mikrolinsning är linsen ett litet föremål som en stjärna, en planet eller ett svart hål, och de bilder av stjärnan som ljusböjningen skapar ligger så tätt att de nästan aldrig går att skilja åt, inte ens med de största teleskopen. Det enda som syns är att stjärnan blir ljusare och sedan svagare igen. När linsen är ett ensamt föremål ökar och minskar ljusstyrkan på samma sätt, så att kurvan blir symmetrisk kring toppen, och ju lättare linsen är, desto kortare tid pågår det. En lins med solens massa kan ge en ljusökning som varar i månader, medan en lins med en månes massa är förbi på någon timme.' },
+      { type: 'p', html: 'Det fina med metoden är att linsen inte behöver lysa själv. Astronomer har därför använt mikrolinsning för att hitta planeter som kretsar långt från sin stjärna eller svävar fritt i rymden, och för att leta efter mörk materia i form av kompakta föremål. Svårigheten är att det händer sällan. Man måste följa miljontals stjärnor, ofta många gånger per natt, och sedan skilja de äkta händelserna från stjärnor som ändrar ljusstyrka av sig själva.' }
+    ]
+  },
+  {
+    id: 'urtida-svart-hal',
+    term: 'Urtida svart hål',
+    former: ['urtida svart hål', 'urtida svarta hål', 'urtida svarta hålet', 'urtida svarta hålen', 'primordialt svart hål', 'primordiala svarta hål'],
+    kort: 'Ett svart hål som kan ha bildats under universums allra första ögonblick, innan det fanns några stjärnor. Om de finns kan de ha nästan vilken massa som helst, och en del forskare tror att de kan utgöra en del av den mörka materien.',
+    relaterade: ['svart-hal', 'mork-materia', 'mikrolinsning'],
+    body: [
+      { type: 'p', html: 'De svarta hål som vi vet finns har bildats när mycket tunga stjärnor dött och kollapsat, eller vuxit genom att svälja gas och andra svarta hål. Ett sådant svart hål är minst några gånger tyngre än solen. Men redan på 1960- och 1970-talen föreslog fysiker, bland dem Stephen Hawking, att svarta hål också kunde ha bildats direkt ur det unga universum.' },
+      { type: 'p', html: 'Strax efter big bang var materien mycket het och tät och nästan jämnt fördelad. Om ett litet område råkade vara tillräckligt mycket tätare än omgivningen kunde det kollapsa direkt till ett svart hål, utan att någon stjärna var inblandad. Sådana urtida svarta hål kan i teorin ha alla möjliga massor, från mycket mindre än ett berg till många gånger solens massa. Ett med tre gånger månens massa skulle ha en händelsehorisont som bara är drygt en halv millimeter i diameter.' },
+      { type: 'p', html: 'Ingen har ännu säkert hittat något urtida svart hål. Astronomer letar efter dem bland annat med mikrolinsning, alltså genom att vänta på att ett sådant hål ska glida förbi framför en avlägsen stjärna och få den att lysa starkare en stund. Hittills har sökandet mest gett gränser: för vissa massor kan urtida svarta hål utgöra högst en liten del av den mörka materien.' }
+    ]
+  },
+  {
+    id: 'variabel-stjarna',
+    term: 'Variabel stjärna',
+    former: ['variabel stjärna', 'variabla stjärnan', 'variabla stjärnor', 'variabla stjärnorna'],
+    kort: 'En stjärna vars ljusstyrka, sett från jorden, ändras med tiden. Det kan bero på bland annat att stjärnan pulserar, att den har utbrott eller att en annan stjärna skymmer den.',
+    relaterade: ['ljuskurva', 'magnitud', 'mikrolinsning'],
+    body: [
+      { type: 'p', html: 'De flesta stjärnor lyser nästan lika starkt år efter år, ungefär som solen. Men många stjärnor ändrar ljusstyrka, en del lite och en del mycket, en del på några minuter och andra under flera år. Sådana stjärnor kallas variabla. Astronomerna följer dem genom att mäta ljusstyrkan gång på gång och rita upp den mot tiden i en ljuskurva.' },
+      { type: 'p', html: 'Orsakerna är olika. En pulserande stjärna växer och krymper i takt, och blir ljusare och svagare med den. Andra stjärnor får plötsliga utbrott, till exempel när energi som lagrats i magnetfälten i stjärnans yttre lager plötsligt frigörs. I en förmörkelsevariabel kretsar två stjärnor runt varandra, och ljuset minskar varje gång den ena passerar framför den andra.' },
+      { type: 'p', html: 'Variabla stjärnor är mycket användbara. Hos vissa pulserande stjärnor, kefeiderna, hänger ljusstyrkan ihop med hur lång tid en pulsering tar. Mäter man den tiden vet man hur mycket ljus stjärnan egentligen sänder ut, och jämfört med hur svag den ser ut från jorden går det att räkna ut hur långt bort den är. Men de kan också ställa till det. En stjärna som ljusnar en enda gång kan se ut som en mikrolinsning, och därför måste astronomer följa en stjärna länge för att kunna säga vad en ljusökning beror på.' }
+    ]
+  },
+  {
+    id: 'gravimeter',
+    term: 'Gravimeter',
+    former: ['gravimeter', 'gravimetern', 'gravimetrar', 'gravimetrarna'],
+    kort: 'Ett instrument som mäter tyngdaccelerationen på den plats där det står, alltså hur snabbt ett föremål där skulle öka farten i fritt fall. De bästa kan märka ändringar på omkring en biljondel.',
+    relaterade: ['tidvattenkraft'],
+    body: [
+      { type: 'p', html: 'Tyngdaccelerationen är inte exakt lika stor överallt. Vid ekvatorn är den omkring 9,78&nbsp;m/s<sup>2</sup> och vid polerna omkring 9,83&nbsp;m/s<sup>2</sup>. Den är också lite mindre uppe på ett berg än nere i en dal, och lite större ovanför tung malm i berggrunden. En gravimeter är ett instrument som mäter just sådana små skillnader.' },
+      { type: 'p', html: 'Den vanligaste sortens gravimeter bygger på samma idé som en fjädervåg. En liten massa hänger i en mycket känslig fjäder. Drar gravitationen lite hårdare töjs fjädern lite mer, och den töjningen kan mätas. Andra gravimetrar släpper en spegel i vakuum och mäter med laserljus hur snabbt den faller, och de allra känsligaste låter ett klot av supraledande material sväva i ett magnetfält. De bästa instrumenten märker ändringar på en hundradels nanometer per sekundkvadrat, ungefär en biljondel av tyngdaccelerationen.' },
+      { type: 'p', html: 'Gravimetrar används för att leta efter malm, olja och hålrum under marken, för att följa hur grundvatten och is ändras och för att studera jordens inre. Eftersom månen och solen också drar i mätaren varierar mätvärdet under dygnet, och den variationen måste räknas bort innan man kan se något annat.' }
+    ]
+  },
+  {
+    id: 'faradays-bur',
+    term: 'Faradays bur',
+    former: ['faradays bur', 'faradays burar', 'faradaybur', 'faradayburen', 'faradayburar', 'faradayburarna'],
+    kort: 'Ett slutet hölje av metall, eller ett tätt metallnät, som stänger ute elektriska fält och radiovågor. Inne i buren märks inte elektriska fält utifrån.',
+    relaterade: ['gravimeter'],
+    body: [
+      { type: 'p', html: 'En metall innehåller elektroner som kan röra sig fritt. När ett elektriskt fält utifrån träffar ett metallhölje flyttar sig elektronerna tills laddningarna på höljets yta har fördelat sig så att de exakt tar ut fältet inuti. Därför är det fältfritt inne i ett slutet metallhölje, hur starkt fältet än är utanför. Fenomenet är uppkallat efter Michael Faraday, som visade det på 1830-talet genom att själv gå in i en stor bur med metallväggar som laddades upp.' },
+      { type: 'p', html: 'Samma sak gäller radiovågor, som ju är elektromagnetiska vågor. Därför kan mobilen tappa täckningen i en hiss med metallväggar, och därför har mikrovågsugnen ett metallnät i luckan: hålen är mycket mindre än mikrovågornas våglängd, omkring 12&nbsp;cm, så vågorna kommer inte ut, medan synligt ljus med sin mycket kortare våglängd går igenom. En bil eller ett flygplan fungerar ungefär som en Faradays bur vid ett blixtnedslag, eftersom strömmen går i metallskalet runt passagerarna.' },
+      { type: 'p', html: 'Det går att skärma av elektriska fält eftersom laddning finns i två sorter, positiv och negativ, som kan ta ut varandra. Gravitationen kan däremot inte skärmas av, eftersom all massa som någon har observerat är positiv. Det finns ingen negativ massa som kan ta ut dragningen.' }
+    ]
+  },
+  {
+    id: 'instanton',
+    term: 'Instanton',
+    former: ['instanton', 'instantonen', 'instantoner', 'instantonerna', 'qcd-instanton', 'qcd-instantonen', 'qcd-instantoner', 'qcd-instantonerna', 'qcd-instantonprocess', 'instantonprocess', 'instantonprocesser'],
+    kort: 'En kvantfysikalisk övergång där ett kraftfält tunnlar mellan två olika sätt att vara tvinnat på i sitt lägsta energitillstånd. Instantoner förutsägs av standardmodellen men har aldrig observerats direkt.',
+    relaterade: ['stark-vaxelverkan', 'tunneleffekt', 'kvark', 'standardmodellen'],
+    body: [
+      { type: 'p', html: 'Tänk dig ett gummiband runt en stång. Bandet kan ligga ett varv runt stången, eller två, eller tre. Hur du än drar och vrider i det går det inte att ändra antalet varv utan att klippa av bandet. Antalet varv är en egenskap hos hela formen, inte hos någon enskild del av bandet. Matematiker kallar den sortens egenskaper topologiska.' },
+      { type: 'p', html: 'Fältet för den starka växelverkan, kraften som håller ihop kvarkarna i protoner och neutroner, har en liknande egenskap. Även när fältet har så lite energi som möjligt, i det som kallas vakuum, kan det vara tvinnat på olika sätt, ungefär som bandet med olika många varv. De olika sätten har exakt samma energi men är åtskilda av en energibarriär, som dalar åtskilda av berg. I klassisk fysik skulle fältet ligga kvar i sin dal för alltid. Kvantfysikens tunneleffekt gör att det ändå kan ta sig igenom berget till nästa dal. En sådan övergång kallas en instanton. Namnet kommer av engelskans instant, ögonblick, eftersom övergången i räkningarna är samlad kring ett enda ögonblick i tiden.' },
+      { type: 'p', html: 'Teorin säger att varje sådan övergång lämnar spår: par av kvarkar och antikvarkar av flera sorter bildas samtidigt, och partiklarna som sedan bildas sprutar, sett från händelsens eget tyngdpunktssystem, ut nästan lika mycket åt alla håll. Instantonerna beskrevs i mitten av 1970-talet, och fysiker har letat efter dem i partikelkrockar sedan dess, först vid acceleratorn HERA i Hamburg och nu vid LHC vid CERN. Liknande övergångar i den svaga växelverkans fält kan enligt teorin ändra överskottet av materia över antimateria, och därför hör de ihop med frågan om varför universum består av materia och inte lika mycket antimateria.' }
+    ]
+  },
+  {
+    id: 'neuralt-natverk',
+    term: 'Neuralt nätverk',
+    former: ['neuralt nätverk', 'neurala nätverket', 'neurala nätverk', 'neurala nätverken', 'artificiellt neuralt nätverk', 'artificiella neurala nätverk'],
+    kort: 'Ett datorprogram som lär sig känna igen mönster genom att tränas på många exempel, i stället för att följa regler som någon skrivit för hand. Det är tekniken bakom det mesta som i dag kallas AI.',
+    relaterade: ['statistisk-signifikans'],
+    body: [
+      { type: 'p', html: 'Hur skulle du skriva regler för att avgöra om en bild visar en katt? Spetsiga öron, morrhår, päls … och snart märker du att det finns hur många undantag som helst. Ett neuralt nätverk löser problemet på ett annat sätt. I stället för regler får det tusentals bilder där svaret redan är känt, och det justerar sig självt tills det oftast gissar rätt.' },
+      { type: 'p', html: 'Nätverket är byggt av många enkla räknesteg i lager, löst inspirerade av hur nervceller i hjärnan är kopplade. Varje steg tar emot tal, väger ihop dem och skickar ett nytt tal vidare. Vikterna är det nätverket lär sig: efter varje omgång exempel ändras de en aning, så att felen blir mindre nästa gång. Ett nätverk kan ha allt från några tusen till många miljarder sådana vikter.' },
+      { type: 'p', html: 'Inom fysiken används neurala nätverk bland annat för att sortera mätdata. I en partikeldetektor sker miljontals krockar, och nätverket kan tränas på simulerade krockar för att skilja de sällsynta händelser man letar efter från de vanliga. Svagheten är att nätverket bara blir så bra som exemplen det tränats på. Är simuleringarna fel lär sig nätverket fel, och därför kontrolleras resultatet mot riktiga mätdata.' }
+    ]
+  },
+  {
+    id: 'planetforsvar',
+    term: 'Planetförsvar',
+    former: ['planetförsvar', 'planetförsvaret', 'planetförsvarsuppdrag', 'planetförsvarsuppdraget'],
+    kort: 'Arbetet med att hitta asteroider och kometer som kan träffa jorden och att utveckla sätt att få dem att missa.',
+    relaterade: ['asteroid', 'dubbelasteroid', 'rorelsemangd'],
+    body: [
+      { type: 'p', html: 'Jorden träffas hela tiden av sten från rymden. Det mesta är små korn som brinner upp som stjärnfall, men ibland kommer något större. För 66&nbsp;miljoner år sedan slog en omkring tio kilometer stor kropp ner i nuvarande Mexiko och bidrog till att dinosaurierna dog ut. Planetförsvar handlar om att se nästa stora sten i god tid och om att ha en plan för vad man gör då.' },
+      { type: 'p', html: 'Första steget är att leta. Teleskop fotograferar himlen natt efter natt, och ett föremål som flyttar sig mellan bilderna mot stjärnorna i bakgrunden kan vara en asteroid. Ur flera mätningar av positionen räknar man ut banan och kan sedan räkna framåt i tiden: kommer den nära jorden, och hur nära? Ju tidigare en farlig asteroid upptäcks, desto mindre knuff behövs för att få den att missa, eftersom en liten ändring av farten hinner växa till ett stort avstånd under många varv runt solen.' },
+      { type: 'p', html: 'Det enklaste sättet att ge knuffen är att köra in i asteroiden med en tung rymdsond i hög fart. Rörelsemängden förs över vid smällen, och utkastat material ger asteroiden en extra skjuts åt samma håll. Metoden prövades för första gången 2022, när NASA:s sond DART körde in i den lilla asteroiden Dimorphos och ändrade dess bana. Andra idéer är att låta en tung rymdsond dra asteroiden åt sidan med sin gravitation eller att värma upp ytan så att material kokar bort. Inget av dem har prövats på riktigt.' }
+    ]
+  },
+  {
+    id: 'dubbelasteroid',
+    term: 'Dubbelasteroid',
+    former: ['dubbelasteroid', 'dubbelasteroiden', 'dubbelasteroider', 'dubbelasteroiderna', 'binär asteroid', 'binära asteroiden', 'binära asteroider', 'asteroidpar', 'asteroidparet', 'asteroidparen'],
+    kort: 'Två asteroider som kretsar runt varandra, ofta en stor och en mindre följeslagare, en asteroidmåne.',
+    relaterade: ['asteroid', 'planetforsvar'],
+    body: [
+      { type: 'p', html: 'Länge trodde man att asteroider var ensamma stenar. Men 1993 flög rymdsonden Galileo förbi asteroiden Ida på väg till Jupiter och fick syn på en liten måne som kretsade runt den. I dag tror man att omkring var sjätte eller sjunde asteroid har minst en följeslagare. Paret hålls ihop av sin gemensamma gravitation, precis som jorden och månen, fast krafterna är mycket svagare.' },
+      { type: 'p', html: 'Hur sådana par bildas är inte helt klarlagt. En förklaring är att solljuset får en asteroid att snurra allt fortare under miljontals år. Ytan värms av solen och strålar ut värmen igen, och eftersom asteroiden har en oregelbunden form strålar den ut lite mer åt ena hållet än åt det andra. Det ger ett litet vridande moment, som efter hand får den att snurra fortare. Snurrar den till slut tillräckligt fort kan grus och sten slungas ut från ekvatorn och samlas till en egen liten måne. Många större asteroider i par har därför formen av en snurra, med en ås runt midjan.' },
+      { type: 'p', html: 'För forskare är dubbelasteroider praktiska. Ur hur snabbt den lilla asteroiden går runt den stora och hur långt ifrån den befinner sig kan man räkna ut massan, på samma sätt som man bestämmer solens massa ur jordens bana. En ändring av banan går också att mäta från jorden, eftersom den lilla asteroiden regelbundet skymmer den stora eller hamnar i dess skugga. Därför valdes dubbelasteroiden Didymos och Dimorphos när NASA 2022 för första gången försökte knuffa en asteroid ur sin bana.' }
+    ]
+  },
+  {
+    id: 'dopplerforskjutning',
+    term: 'Dopplerförskjutning',
+    former: ['dopplerförskjutning', 'dopplerförskjutningen', 'dopplerförskjutningar', 'dopplerförskjutningarna', 'dopplereffekt', 'dopplereffekten', 'dopplerskift', 'dopplerskiftet'],
+    kort: 'Att frekvensen hos en våg ändras när källan och mottagaren rör sig mot eller från varandra. Ändringen avslöjar farten.',
+    relaterade: ['asteroid'],
+    body: [
+      { type: 'p', html: 'Alla har hört det: en ambulans som kör förbi låter ljusare när den kommer mot dig och mörkare när den åker bort. Sirenen ändras inte, men när ambulansen närmar sig hinner den köra en bit mellan varje våg den skickar ut. Vågorna packas tätare, fler hinner fram varje sekund, och frekvensen blir högre. När den åker bort dras vågorna ut, och frekvensen blir lägre. Fenomenet beskrevs av österrikaren Christian Doppler 1842.' },
+      { type: 'p', html: 'Samma sak händer med ljus och radiovågor. Rör sig en stjärna bort från oss förskjuts dess ljus mot längre våglängder, mot det röda, och rör den sig mot oss förskjuts det mot det blå. Ju större farten är, desto större blir förskjutningen. Det gör att man kan mäta hur fort något rör sig längs synlinjen utan att se det röra sig alls, bara genom att mäta frekvensen noga.' },
+      { type: 'p', html: 'Metoden används överallt: i polisens fartmätare, i väderradar som ser hur regnet blåser, i ultraljud som mäter blodets flöde och i astronomi, där den avslöjade att universum expanderar. Rymdsonder mäts på samma sätt. Ändras frekvensen i radiosignalen från en sond en aning har dess fart ändrats, till exempel för att en planet eller en asteroid drar i den med sin gravitation, och ur dragningen kan man räkna ut himlakroppens massa.' }
+    ]
+  },
+  {
     id: 'granulart-material',
     term: 'Granulärt material',
     former: ['granulärt material', 'granulära material', 'granulära materialet', 'granulära materialen', 'granulär gas', 'granulära gasen', 'granulär temperatur', 'granulära temperaturen'],
@@ -288,6 +408,18 @@ window.BEGREPP = [
       { type: 'p', html: 'För att atomkärnor av väte ska smälta samman och frigöra energi måste vätet vara så varmt att elektronerna slitits loss och gasen blivit ett plasma, och det behöver vara hundra miljoner grader eller mer. Inget material tål att röra vid något så hett. Plasmat består däremot av laddade partiklar, och laddade partiklar kan styras av magnetfält: de skruvar sig runt fältlinjerna i stället för att flyga rakt ut. En tokamak utnyttjar det. Plasmat hålls i en ring, formad som en munk, och starka spolar runt ringen ger ett magnetfält som går varvet runt.' },
       { type: 'p', html: 'Ett fält som bara går runt ringen räcker ändå inte, för då driver plasmat utåt mot väggen. Därför låter man också en kraftig elektrisk ström, ofta en miljon ampere eller mer, gå runt i själva plasmat. Strömmen skapar ett eget magnetfält, och tillsammans blir fältlinjerna vridna som gängorna på en skruv. De vridna fältlinjerna håller plasmat på plats. Strömmen drivs oftast av induktion: en spole mitt i ringen fungerar som primärlindning i en transformator och plasmaringen som sekundärlindning. Eftersom strömmen i spolen inte kan ändras hur länge som helst kan en sådan tokamak bara köras i pulser, och därför letar forskarna efter andra sätt att driva strömmen, till exempel med radiovågor.' },
       { type: 'p', html: 'Namnet är en rysk förkortning av ungefär ”toroidformad kammare med magnetspolar”, och konstruktionen utvecklades i Sovjetunionen på 1950- och 60-talen. I dag finns tokamaker i bland annat USA, Europa, Kina, Japan och Sydkorea, och den största hittills, ITER, byggs i Frankrike. Ett annat sätt att hålla plasmat i en ring är stellaratorn, där fältlinjerna i stället vrids av krångligt formade spolar och ingen ström i plasmat behövs.' }
+    ]
+  },
+  {
+    id: 'h-lage',
+    term: 'H-läge',
+    former: ['h-läge', 'h-läget'],
+    kort: 'Ett tillstånd i ett fusionsplasma där virvlarna i ytterkanten plötsligt dämpas, så att plasmat håller kvar värmen ungefär dubbelt så länge som i det vanliga L-läget.',
+    relaterade: ['tokamak', 'plasma', 'turbulens', 'karnfusion'],
+    body: [
+      { type: 'p', html: 'Tänk dig en kastrull med varmt vatten där du hela tiden rör om. Omrörningen för snabbt värme ut mot kastrullens kanter, och vattnet svalnar fortare än om det stod stilla. Ett fusionsplasma i en tokamak har samma problem: det är fullt av virvlar, och virvlarna för värme från det heta inre ut mot kanten. Det vanliga tillståndet kallas <em>L-läge</em>, efter engelskans <em>low confinement</em>, dålig inneslutning.' },
+      { type: 'p', html: 'År 1982 upptäckte forskare vid tokamaken ASDEX i Tyskland att något hände när de värmde plasmat tillräckligt mycket. Plasmat höll plötsligt energin ungefär dubbelt så länge. Senare mätningar visade att virvlarna i ytterkanten dämpas nästan på en gång och att trycket nära kanten stiger brant. Det nya tillståndet fick namnet <em>H-läge</em>, efter <em>high confinement</em>, god inneslutning. Förklaringen är att det uppstår ett flöde i kanten där skikt som ligger bredvid varandra rör sig olika fort. Skillnaden i fart drar isär virvlarna innan de hinner bli stora, ungefär som när en vindby river sönder en rökring.' },
+      { type: 'p', html: 'H-läget anses nödvändigt för att en fusionsreaktor ska kunna ge mer energi än den förbrukar, och de stora anläggningar som byggs i dag är konstruerade för att köras i det. Den effekt som krävs för att nå dit beror bland annat på plasmats täthet, magnetfältets styrka och reaktorns storlek, och även på åt vilket håll magnetfältet går runt ringen. Att förutsäga den gränsen har länge varit ett av fusionsforskningens svåra problem.' }
     ]
   },
   {
@@ -860,6 +992,18 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'augereffekten',
+    term: 'Augereffekten',
+    former: ['augereffekten', 'augereffekt', 'augerelektron', 'augerelektronen', 'augerelektroner', 'augerelektronerna', 'augersönderfall', 'augersönderfallet'],
+    kort: 'Ett sätt för en atom att göra sig av med överskottsenergi när ett hål i ett inre elektronskal fylls: i stället för att sända ut en röntgenfoton skjuter atomen ut en av sina egna elektroner.',
+    relaterade: ['exciterat-tillstand', 'foton', 'elektronvolt', 'partikelaccelerator'],
+    body: [
+      { type: 'p', html: 'Elektronerna i en atom sitter i skal, och de innersta är hårdast bundna. Slår röntgenstrålning eller en snabb partikel loss en elektron ur ett inre skal blir det ett tomt hål där. Ett sådant läge är mycket instabilt. Inom några femtosekunder, alltså några miljondelar av en miljarddels sekund, faller en elektron från ett yttre skal ner och fyller hålet. Den elektronen hamnar då på en lägre energinivå, och skillnaden i energi måste ta vägen någonstans.' },
+      { type: 'p', html: 'Ett sätt är att atomen sänder ut en röntgenfoton med en energi som är typisk för grundämnet. Sådan strålning finns bland annat i ljuset från ett röntgenrör. Det andra sättet är augereffekten: energin går i stället till en annan elektron i atomen, som skjuts ut. Det liknar en stege där någon hoppar ner ett par pinnbredder och samtidigt knuffar ut en granne ur stegen. Den utskjutna elektronen kallas en augerelektron. För lätta grundämnen som kol, kväve och syre är augereffekten det vanligaste sättet att fylla ett hål i det innersta skalet.' },
+      { type: 'p', html: 'Augerelektronens rörelseenergi bestäms av energinivåerna i atomen som den kommer från, inte av strålningen som skapade hålet. Det gör den till ett fingeravtryck. Genom att mäta elektronernas energi kan forskare avgöra vilka grundämnen som finns i ytan på ett material, och i vilket tillstånd atomerna var när hålet fylldes. Effekten är uppkallad efter fransmannen Pierre Auger, som upptäckte den 1923, men Lise Meitner hade beskrivit den redan året innan.' }
+    ]
+  },
+  {
     id: 'attosekund',
     term: 'Attosekund',
     former: ['attosekund', 'attosekunden', 'attosekunder', 'attosekunderna', 'attosekundpuls', 'attosekundpulsen', 'attosekundpulser', 'attosekundpulserna', 'attosekundfysik', 'attosekundfysiken'],
@@ -1299,7 +1443,7 @@ window.BEGREPP = [
     kort: 'Tre speglande ytor monterade som i ett kubhörn, vinkelrätt mot varandra. Ljus som träffar dem kastas tillbaka exakt samma väg som det kom, oavsett från vilket håll det kommer.',
     relaterade: [],
     body: [
-      { type: 'p', html: 'En vanlig spegel kastar tillbaka ljuset så att infallsvinkeln blir lika stor som reflektionsvinkeln. Håller man den lite snett åker ljuset åt ett helt annat håll än det kom ifrån. En hörnreflektor löser det genom att sätta ihop tre speglande ytor vinkelrätt mot varandra, precis som de tre väggarna i ett kubhörn. En ljusstråle studsar då mot alla tre i tur och ordning, och det kan visas att strålen efter tredje studsen går tillbaka parallellt med den den kom in i — oavsett hur reflektorn är vriden.' },
+      { type: 'p', html: 'En vanlig spegel kastar tillbaka ljuset så att infallsvinkeln blir lika stor som reflexionsvinkeln. Håller man den lite snett åker ljuset åt ett helt annat håll än det kom ifrån. En hörnreflektor löser det genom att sätta ihop tre speglande ytor vinkelrätt mot varandra, precis som de tre väggarna i ett kubhörn. En ljusstråle studsar då mot alla tre i tur och ordning, och det kan visas att strålen efter tredje studsen går tillbaka parallellt med den den kom in i — oavsett hur reflektorn är vriden.' },
       { type: 'p', html: 'Just okänsligheten för vinkel är hela poängen. Cykelreflexen på bakskärmen och de reflekterande punkterna i vägmarkeringar är fulla av små hörnreflektorer i plast, och därför lyser de upp när billyktorna träffar dem, hur bilen än står. Samma sak gäller reflexvästen: den kastar tillbaka ljuset mot föraren i stället för att sprida det åt alla håll.' },
       { type: 'p', html: 'Inom forskningen används de för att mäta avstånd med laser. Geodetiska satelliter är helt täckta av hörnreflektorer av glas, så att ett teleskop på marken kan skicka en kort laserpuls mot dem och få tillbaka ett eko. Ur tiden fram och åter beräknas avståndet, ofta med millimeternoggrannhet. Apollo-besättningarna och de sovjetiska Lunochod-farkosterna ställde upp likadana reflektorpaneler på månen, och de träffas fortfarande av laser från jorden — det är så man vet att månen avlägsnar sig omkring 3,8&nbsp;cm om året.' }
     ]
@@ -1720,7 +1864,7 @@ window.BEGREPP = [
   {
     id: 'neutrino',
     term: 'Neutrino',
-    former: ['neutrino', 'neutrinon', 'neutriner', 'neutrinerna', 'antineutrino', 'antineutrinon', 'antineutriner', 'antineutrinerna', 'reaktorantineutrin', 'reaktorantineutriner', 'solneutrin', 'solneutriner', 'elektronneutrino', 'myonneutrino', 'tauneutrino', 'tauneutrinon'],
+    former: ['neutrino', 'neutrinon', 'neutriner', 'neutrinerna', 'antineutrino', 'antineutrinon', 'antineutriner', 'antineutrinerna', 'reaktorantineutrin', 'reaktorantineutriner', 'solneutrin', 'solneutriner', 'elektronneutrino', 'myonneutrino', 'tauneutrino', 'tauneutrinon', 'myonneutriner', 'myonneutrinerna', 'tauneutriner', 'tauneutrinerna'],
     kort: 'Universums skyggaste partikel: elektriskt neutral, nästan masslös och passerar rakt genom hela jordklotet utan att märka det. Varje sekund far tiotals miljarder neutriner genom din tumnagel.',
     relaterade: ['lepton', 'betasonderfall', 'svag-vaxelverkan', 'standardmodellen'],
     body: [
@@ -2152,10 +2296,10 @@ window.BEGREPP = [
     id: 'optisk-fiber',
     term: 'Optisk fiber',
     former: ['optisk fiber', 'optiska fibern', 'optiska fibrer', 'optiska fibrerna', 'fiberoptik', 'fiberoptiken', 'fiberoptisk', 'fiberoptiska', 'fiberkabel', 'fiberkabeln', 'fiberkablar', 'fiberkommunikation', 'glasfiber', 'glasfibern'],
-    kort: 'En hårstråtunn tråd av mycket rent glas som leder ljus långa sträckor genom totalreflektion. Optiska fibrer bär i dag nästan all internettrafik mellan städer och över haven.',
+    kort: 'En hårstråtunn tråd av mycket rent glas som leder ljus långa sträckor genom totalreflexion. Optiska fibrer bär i dag nästan all internettrafik mellan städer och över haven.',
     relaterade: ['laser', 'vaglangd', 'fotonisk-kristall'],
     body: [
-      { type: 'p', html: 'Ljus går rakt fram — men i en optisk fiber kan det ledas runt hörn, kilometer efter kilometer. Tricket heter totalreflektion. Fibern har en kärna av mycket rent glas omgiven av en mantel med något lägre brytningsindex. Ljus som träffar gränsytan mellan kärna och mantel tillräckligt snett kastas helt och hållet tillbaka in i kärnan, utan att någon del läcker ut i manteln. Strålen studsar därför fram genom fibern som i en spegeltunnel, oavsett hur kabeln slingrar sig. I den vanligaste typen, enkelmodsfiber, är kärnan bara omkring 9&nbsp;µm i diameter och hela glastråden 125&nbsp;µm — tunnare än ett hårstrå.' },
+      { type: 'p', html: 'Ljus går rakt fram — men i en optisk fiber kan det ledas runt hörn, kilometer efter kilometer. Tricket heter totalreflexion. Fibern har en kärna av mycket rent glas omgiven av en mantel med något lägre brytningsindex. Ljus som träffar gränsytan mellan kärna och mantel tillräckligt snett kastas helt och hållet tillbaka in i kärnan, utan att någon del läcker ut i manteln. Strålen studsar därför fram genom fibern som i en spegeltunnel, oavsett hur kabeln slingrar sig. I den vanligaste typen, enkelmodsfiber, är kärnan bara omkring 9&nbsp;µm i diameter och hela glastråden 125&nbsp;µm — tunnare än ett hårstrå.' },
       { type: 'p', html: 'Hur bra en fiber är anges som dämpning i decibel per kilometer. Modernt fiberglas ligger runt 0,2&nbsp;dB/km, vilket betyder att ungefär hälften av ljuset finns kvar först efter 15&nbsp;km. Så lågt blir värdet bara vid en viss våglängd, 1550&nbsp;nm i det nära infraröda området, där glaset är som allra klarast — därför skickas fibersignaler med osynligt infrarött laserljus i stället för synligt. Sträckor på tio mil eller mer klaras utan att signalen behöver läsas om, och i sjökablarna sitter optiska förstärkare med jämna mellanrum.' },
       { type: 'p', html: 'En enda fiber kan bära dussintals våglängder samtidigt, var och en med sin egen datakanal, vilket ger kapaciteter i storleksordningen terabit per sekund. Fibrer används också som sensorer: ljuset som sprids tillbaka påverkas av töjning, temperatur och vibrationer, så en enda kabel kan känna av jordskalv, tågtrafik eller ett kabelbrott och tala om var längs sträckan det hände.' }
     ]
@@ -3670,7 +3814,7 @@ window.BEGREPP = [
     id: 'qubit',
     term: 'Qubit',
     former: ['qubit', 'qubiten', 'qubitar', 'qubitarna', 'kvantbit', 'kvantbiten', 'kvantbitar', 'kvantbitarna', 'logisk qubit', 'logiska qubitar', 'fysisk qubit', 'fysiska qubitar'],
-    kort: 'Kvantdatorns minnescell. Till skillnad från en vanlig bit, som är antingen noll eller ett, kan en qubit befinna sig i en blandning av båda, men bara fram till att den läses av.',
+    kort: 'Kvantdatorns minnescell. Till skillnad från en vanlig bit, som är antingen noll eller ett, kan en qubit befinna sig i en superposition av båda, men bara fram till att den läses av.',
     relaterade: ['kvantdator', 'dekoherens', 'kvantsammanflatning', 'kvantmekanik'],
     body: [
       { type: 'p', html: 'En vanlig dator lagrar allt som bitar, strömbrytare som står i ett av två lägen. En qubit är i stället ett kvantsystem med två tillstånd, och kvantmekaniken tillåter det att befinna sig i en superposition av båda samtidigt. Det betyder inte att qubiten i hemlighet är noll eller ett och att vi bara saknar upplysningen. Blandningen är verklig och går att mäta på indirekta sätt. Men i samma ögonblick som man läser av den faller den ihop till ett vanligt svar, noll eller ett, och blandningen är borta för gott.' },
@@ -4162,12 +4306,12 @@ window.BEGREPP = [
   },
   {
     id: 'totalreflektion',
-    term: 'Totalreflektion',
-    former: ['totalreflektion', 'totalreflektionen', 'totalreflexion', 'totalreflexionen', 'gränsvinkel', 'gränsvinkeln', 'gränsvinklar', 'kritisk vinkel', 'kritiska vinkeln'],
+    term: 'Totalreflexion',
+    former: ['totalreflexion', 'totalreflexionen', 'totalreflektion', 'totalreflektionen', 'gränsvinkel', 'gränsvinkeln', 'gränsvinklar', 'kritisk vinkel', 'kritiska vinkeln'],
     kort: 'Att ljus som ska lämna ett tätt material för ett tunnare kastas helt tillbaka, om det träffar ytan för snett. Gränsen mellan att komma ut och att studsa kallas gränsvinkeln.',
     relaterade: ['brytningsindex', 'optisk-fiber', 'vaglangd'],
     body: [
-      { type: 'p', html: 'Stå i en simbassäng och titta snett uppåt mot vattenytan underifrån. Rakt ovanför dig ser du himlen, men om du lutar blicken tillräckligt mycket åt sidan slutar ytan plötsligt att vara ett fönster och blir en spegel som visar bassängens botten. Något ljus uppifrån når dig inte längre alls. Det är totalreflektion, och den inträffar varje gång ljus försöker ta sig från ett optiskt tätare material ut i ett tunnare.' },
+      { type: 'p', html: 'Stå i en simbassäng och titta snett uppåt mot vattenytan underifrån. Rakt ovanför dig ser du himlen, men om du lutar blicken tillräckligt mycket åt sidan slutar ytan plötsligt att vara ett fönster och blir en spegel som visar bassängens botten. Något ljus uppifrån når dig inte längre alls. Det är totalreflexion, och den inträffar varje gång ljus försöker ta sig från ett optiskt tätare material ut i ett tunnare.' },
       { type: 'p', html: 'Förklaringen ligger i brytningen. När ljus går från tätt till tunt böjs strålen bort från ytans normal, alltså den tänkta linje som står vinkelrätt mot ytan. Ju snedare strålen kommer inifrån, desto mer böjs den, och vid en viss infallsvinkel har den böjts så mycket att den skulle gå längs med ytan i stället för ut genom den. Vid alla vinklar bortom den kan ingen stråle passera, och allt ljus kastas tillbaka in i materialet. Den vinkeln är gränsvinkeln, och den beror bara på hur mycket de två materialens brytningsindex skiljer sig åt. För vatten mot luft ligger den kring 49°, för vanligt glas kring 42°, och för en halvledare med brytningsindex omkring 3 bara kring 19°.' },
       { type: 'p', html: 'Fenomenet är ömsom en tillgång och ömsom ett bekymmer. I en optisk fiber är det hela poängen: ljuset studsar mot kärnans vägg om och om igen och kan därför färdas mil utan att läcka ut. Kikarprismor och cykelreflexer använder samma sak i stället för speglar, eftersom en totalreflekterande yta kastar tillbaka praktiskt taget allt medan en spegel alltid slukar något. För den som vill få ut ljus ur ett material är det däremot en fälla, och det är just därför ytan på en lysdiod måste ruggas upp eller mönstras: bara det ljus som råkar träffa ytan tillräckligt rakt kommer någonsin ut.' }
     ]
@@ -5087,6 +5231,162 @@ window.BEGREPP = [
       { type: 'p', html: 'Håll upp en tumme på armlängds avstånd och titta på den växelvis med höger och vänster öga. Tummen tycks hoppa fram och tillbaka mot det som finns längre bort. Det beror på att ögonen ser tummen från två olika platser. Flytta tummen närmare ansiktet, och hoppet blir större. Det skenbara hoppet kallas parallax, och hjärnan använder det hela tiden för att bedöma avstånd.' },
       { type: 'p', html: 'Astronomer gör samma sak, fast ögonen är jorden på två sidor om solen. På ett halvår flyttar sig jorden omkring 300 miljoner kilometer, och en närbelägen stjärna tycks då ha flyttat sig en aning mot de mycket avlägsnare stjärnorna och galaxerna bakom. Vinkeln är minimal: även för de närmaste stjärnorna är den mindre än en bågsekund, en 3&nbsp;600-del av en grad. Eftersom jordbanans storlek är känd ger vinkeln ändå avståndet med ren geometri, utan några antaganden om hur stjärnan fungerar.' },
       { type: 'p', html: 'Därför är parallaxen grunden för alla avståndsmätningar i rymden. Avståndsenheten parsec är definierad efter den: en stjärna med parallaxen en bågsekund ligger en parsec bort. Rymdteleskopet Gaia har mätt parallaxer för mer än en miljard stjärnor. För föremål som ligger mycket långt bort blir vinkeln till slut för liten att mäta, och då får astronomerna i stället uppskatta avståndet på andra sätt, till exempel genom att jämföra hur ljusstarkt föremålet ser ut med hur ljusstarka liknande föremål är.' }
+    ]
+  },
+  {
+    id: 'ljusdygn',
+    term: 'Ljusdygn',
+    former: ['ljusdygn', 'ljusdygnet', 'ljusdygnen'],
+    kort: 'Den sträcka ljuset hinner på ett dygn: nästan 26 miljarder kilometer. Precis som ljusåret är det ett längdmått, inte ett tidsmått.',
+    relaterade: ['ljusar', 'astronomisk-enhet', 'heliosfar'],
+    body: [
+      { type: 'p', html: 'Ljuset är det snabbaste som finns. I vakuum färdas det 299&nbsp;792&nbsp;458 meter varje sekund, så långt att det på en sekund skulle hinna drygt sju varv runt jorden. Får ljuset färdas ett helt dygn, 86&nbsp;400 sekunder, blir sträckan ungefär 25,9 miljarder kilometer. Den sträckan kallas ett ljusdygn.' },
+      { type: 'p', html: 'På samma sätt finns ljussekunder, ljusminuter och ljustimmar. Månen ligger drygt en ljussekund bort, solen ungefär åtta ljusminuter bort och Neptunus omkring fyra ljustimmar bort. Måtten är praktiska eftersom de samtidigt säger hur länge man får vänta på en radiosignal. Radiovågor är, precis som ljus, elektromagnetisk strålning och går lika fort som ljuset.' },
+      { type: 'p', html: 'Ett ljusdygn är ändå litet i rymdens skala. Den närmaste stjärnan efter solen ligger mer än 1&nbsp;500 ljusdygn bort. Ingen rymdsond har kommit längre än Voyager 1, som passerade ett ljusdygn från jorden den 18 november 2026, mer än 49 år efter uppskjutningen.' }
+    ]
+  },
+  {
+    id: 'heliosfar',
+    term: 'Heliosfär',
+    former: ['heliosfär', 'heliosfären', 'heliosfärer'],
+    kort: 'Den jättelika bubbla som solvinden blåser upp kring solsystemet. Utanför den börjar den interstellära rymden, rymden mellan stjärnorna.',
+    relaterade: ['ljusdygn'],
+    body: [
+      { type: 'p', html: 'Solen kastar hela tiden ut laddade partiklar, mest protoner och elektroner, åt alla håll. Strömmen kallas solvinden och har med sig solens magnetfält. Den rusar ut i rymden med flera hundra kilometer i sekunden och fyller ett enormt område kring solen. Det området kallas heliosfären, efter grekiskans <em>helios</em>, sol.' },
+      { type: 'p', html: 'Rymden mellan stjärnorna är inte helt tom. Där finns en tunn gas och ett svagt magnetfält som hör till Vintergatan. Långt bortom Neptunus och Pluto bromsas solvinden först tvärt, ungefär som när vattnet från en kran sprider sig i en diskho: strålen är snabb nära kranen, men en bit ut saktar den plötsligt in i en tydlig ring. Ännu längre ut, där solvindens tryck och gasens tryck tar ut varandra, går heliosfärens gräns, som kallas heliopausen.' },
+      { type: 'p', html: 'Heliosfären skyddar solsystemet mot en del av den kosmiska strålningen, laddade partiklar med mycket hög energi som kommer från resten av galaxen. Rymdsonderna Voyager 1 och Voyager 2 passerade heliopausen 2012 respektive 2018 och är de enda farkoster som har mätt hur gränsen ser ut på plats.' }
+    ]
+  },
+  {
+    id: 'radioisotopgenerator',
+    term: 'Radioisotopgenerator',
+    former: ['radioisotopgenerator', 'radioisotopgeneratorn', 'radioisotopgeneratorer', 'radioisotopgeneratorerna'],
+    kort: 'En strömkälla som gör om värmen från ett radioaktivt ämne till elektricitet. Den används i rymdsonder som är för långt från solen för att solpaneler ska räcka.',
+    relaterade: ['radioaktivt-sonderfall', 'halveringstid'],
+    body: [
+      { type: 'p', html: 'Långt ute i solsystemet är solljuset för svagt för solpaneler. Rymdsonder som ska dit tar därför med sig sin egen värmekälla: en klump av ett radioaktivt ämne, oftast plutonium-238. När atomkärnorna sönderfaller sänder de ut strålning som bromsas i materialet och värmer upp det. Klumpen håller sig varm år efter år, utan att något behöver tändas eller fyllas på.' },
+      { type: 'p', html: 'Värmen görs om till elektricitet utan några rörliga delar. Mellan den varma plutoniumklumpen och den kalla rymden sitter termoelement, par av olika metaller eller halvledare som ger en elektrisk spänning när den ena änden är varmare än den andra. Det är samma princip som i vissa termometrar, fast i stor skala.' },
+      { type: 'p', html: 'Effekten minskar långsamt. Plutonium-238 har en halveringstid på knappt 88 år, så det finns hela tiden mindre kvar av ämnet, och termoelementen slits också. Rymdsonderna Voyager 1 och Voyager 2 har haft sina generatorer igång sedan 1977 och tappar i dag ungefär 4&nbsp;watt effekt per år, vilket tvingar teamet att stänga av instrument efter hand.' }
+    ]
+  },
+  {
+    id: 'gravitationsslunga',
+    term: 'Gravitationsslunga',
+    former: ['gravitationsslunga', 'gravitationsslungan', 'gravitationsslungor', 'gravitationsslungorna'],
+    kort: 'Ett sätt att få en rymdsond att byta fart och riktning genom att låta den passera nära en planet. Planetens gravitation böjer banan, och sonden får med sig en del av planetens fart.',
+    relaterade: ['heliosfar'],
+    body: [
+      { type: 'p', html: 'En rymdsond har bara med sig lite bränsle. För att ändå komma långt kan den låna fart av planeterna. Sonden styrs så att den passerar nära en planet, och planetens gravitation drar i den och böjer av banan. Sett från planeten lämnar sonden planeten med samma fart som den kom med, bara i en annan riktning.' },
+      { type: 'p', html: 'Men planeten rör sig själv runt solen. Sett från solen kan sonden därför komma ut ur passagen betydligt snabbare än den kom in, om den passerar bakom planeten i dess färdriktning. Det liknar en tennisboll som studsar mot en racket som slås framåt: bollen får med sig en del av racketens fart. Planeten bromsas samtidigt en aning, men den är så tung att ändringen inte går att märka.' },
+      { type: 'p', html: 'Tekniken gjorde Voyager-sonderna möjliga. I slutet av 1970-talet stod Jupiter, Saturnus, Uranus och Neptunus så att en sond kunde slungas från den ena planeten till nästa. Ett sådant läge återkommer bara ungefär vart 175:e år. I dag används gravitationsslungor på nästan alla resor till de yttre planeterna, och även för att bromsa sonder på väg in mot solen.' }
+    ]
+  },
+  {
+    id: 'kvantgravitation',
+    term: 'Kvantgravitation',
+    former: ['kvantgravitation', 'kvantgravitationen', 'kvantgravitationsteori', 'kvantgravitationsteorin', 'kvantgravitationsteorier'],
+    kort: 'En teori som ännu inte finns men som många fysiker letar efter: en beskrivning av gravitationen som följer kvantfysikens regler. Den behövs för att förstå vad som händer i svarta hål och i universums allra första ögonblick.',
+    relaterade: ['rumtid', 'lorentzinvarians', 'planckskalan'],
+    body: [
+      { type: 'p', html: 'Fysiken vilar i dag på två stora teorier. Kvantfysiken beskriver atomer, ljus och elementarpartiklar, och den har klarat varje prov den utsatts för. Den allmänna relativitetsteorin beskriver gravitationen som en krökning av rum och tid, och den förutsäger allt från planeternas banor till gravitationsvågor. Problemet är att de två teorierna talar olika språk. I kvantfysiken kommer energin i bestämda portioner och mycket är osäkert, medan relativitetsteorin behandlar rum och tid som en jämn, sammanhängande yta.' },
+      { type: 'p', html: 'I vardagen gör det ingenting, eftersom gravitationen mellan enskilda partiklar är alldeles för svag för att märkas. Men i mitten av ett svart hål, eller i universums första bråkdel av en sekund, är både massorna och avstånden sådana att båda teorierna behövs på en gång. Där ger relativitetsteorin orimliga svar, som oändligt stora tätheter, och den går inte att foga ihop med kvantfysiken. En teori för kvantgravitation ska lösa det.' },
+      { type: 'p', html: 'Det finns flera förslag, bland annat strängteorin och slingkvantgravitationen, men inget av dem har kunnat prövas direkt. Effekterna väntas bli tydliga först vid ofantligt höga energier. Därför letar forskare efter små spår som skulle kunna synas redan nu, till exempel att ljus eller neutriner beter sig en aning annorlunda efter en mycket lång färd. Hittills har inga sådana spår hittats.' }
+    ]
+  },
+  {
+    id: 'planckskalan',
+    term: 'Planckskalan',
+    former: ['planckskalan', 'planckskala', 'planckenergin', 'planckenergi', 'plancklängden', 'plancklängd'],
+    kort: 'De extrema energier och små avstånd där gravitationen tros bli lika viktig som kvantfysiken. Energin är så hög att ingen partikelaccelerator kommer i närheten, och längden är mycket mindre än en atomkärna.',
+    relaterade: ['kvantgravitation', 'rumtid'],
+    body: [
+      { type: 'p', html: 'Max Planck lade märke till att tre naturkonstanter, ljusets hastighet <em>c</em>, gravitationskonstanten <em>G</em> och Plancks konstant <em>h</em>, kan kombineras så att de ger en längd, en tid och en energi. Längden är omkring 1,6&nbsp;·&nbsp;10<sup>−35</sup>&nbsp;meter. En proton är ungefär hundra miljarder miljarder gånger större. Energin är omkring 10<sup>19</sup>&nbsp;GeV. De här värdena kallas tillsammans planckskalan.' },
+      { type: 'p', html: 'Planckskalan är den skala där fysikerna tror att gravitationen inte längre går att beskriva utan kvantfysik. Vid så små avstånd kan rummet självt tänkas vara kornigt, ungefär som en bild som ser jämn ut på avstånd men består av pixlar när man går nära.' },
+      { type: 'p', html: 'Energin vid planckskalan är omkring tio miljarder miljarder gånger en protons viloenergi, och nästan en biljard gånger mer än i kollisionerna i partikelacceleratorn LHC. Därför prövas idéerna indirekt, med mätningar som är så noggranna att även en mycket liten effekt skulle synas.' }
+    ]
+  },
+  {
+    id: 'fotomultiplikatorror',
+    term: 'Fotomultiplikatorrör',
+    former: ['fotomultiplikatorrör', 'fotomultiplikatorröret', 'fotomultiplikatorrören', 'fotomultiplikator', 'fotomultiplikatorn', 'fotomultiplikatorer'],
+    kort: 'En ljusdetektor som är så känslig att den kan registrera en enda foton. Ljuset slår loss en elektron, och elektronen förstärks sedan i flera steg till en mätbar strömpuls.',
+    relaterade: ['foton', 'tjerenkovstralning', 'neutrino'],
+    body: [
+      { type: 'p', html: 'Ett fotomultiplikatorrör är ett lufttomt glasrör. Längst fram sitter en tunn, ljuskänslig beläggning. När en foton träffar beläggningen kan fotonen slå loss en elektron, precis som i den fotoelektriska effekten. En enda elektron är för lite för att mäta, så röret förstärker den.' },
+      { type: 'p', html: 'Inne i röret sitter en rad metallplattor med allt högre spänning. Elektronen accelereras mot den första plattan och slår loss några nya elektroner där. De accelereras mot nästa platta och slår loss ännu fler. Efter tio till tolv steg har en enda elektron blivit miljontals, och de ger en kort strömpuls som går att mäta.' },
+      { type: 'p', html: 'Därför används fotomultiplikatorrör där ljuset är extremt svagt: i neutrinoteleskop som fångar det blå tjerenkovljuset i vatten eller is, i medicinska kameror och i mätningar av radioaktivitet. Nackdelen är att rören är känsliga för magnetfält och inte tål starkt ljus medan spänningen är på.' }
+    ]
+  },
+  {
+    id: 'svag-infangning',
+    term: 'Svag infångning',
+    former: ['svag infångning', 'svaga infångningen', 'svag stabilitetsinfångning', 'weak stability capture'],
+    kort: 'Ett sätt för en rymdsond att fångas av en himlakropp utan stor inbromsning. Sonden kommer fram så långsamt att himlakroppens och solens gravitation tillsammans håller kvar den en tid.',
+    relaterade: ['gravitationsslunga', 'gravitationsforlust'],
+    body: [
+      { type: 'p', html: 'Den vanliga vägen in i en omloppsbana är att komma fram i hög fart och sedan bromsa hårt med raketmotorer. Utan inbromsning far sonden förbi, eftersom den har för mycket rörelseenergi för att planetens gravitation ska kunna hålla kvar den. Inbromsningen kräver mycket bränsle, och bränsle är tungt att skjuta upp.' },
+      { type: 'p', html: 'Vid svag infångning planeras resan i stället så att sonden kommer fram nästan i samma fart och riktning som planeten själv. Då rör den sig långsamt i förhållande till planeten, och i området där planetens och solens gravitation är ungefär lika starka kan sonden hänga kvar och gå några oregelbundna varv runt planeten. Det liknar en kula som rullat upp på kanten av en grop och stannar där en stund i stället för att rulla förbi.' },
+      { type: 'p', html: 'Infångningen är bara tillfällig. Efter några varv drar solen loss sonden igen, om den inte bromsas med motorerna medan den fortfarande är kvar. Den bromsningen kräver ändå mycket mindre bränsle än vanligt. Metoden har använts av rymdsonder på väg till månen, och 2026 fångades den europeisk-japanska sonden BepiColombo på det sättet av Merkurius, första gången vid en annan planet.' }
+    ]
+  },
+  {
+    id: 'gravitationsforlust',
+    term: 'Gravitationsförlust',
+    former: ['gravitationsförlust', 'gravitationsförlusten', 'gravitationsförluster', 'gravitationsförlusterna'],
+    kort: 'Det bränsle en raket eller rymdsond slösar bort när motorerna arbetar på ett ställe i banan där de gör mindre nytta, ofta för att gravitationen samtidigt drar i farkosten.',
+    relaterade: ['svag-infangning', 'gravitationsslunga'],
+    body: [
+      { type: 'p', html: 'En raket som lyfter från jorden måste först bära sin egen tyngd. Så länge den stiger långsamt går en stor del av motorernas kraft bara åt till att hålla emot tyngdkraften, i stället för att öka farten. Det bränslet är förlorat för själva resan, och därför försöker raketer komma upp i fart så snabbt de kan.' },
+      { type: 'p', html: 'För en rymdsond som ska bromsa in i en bana runt en planet finns en liknande förlust. Rörelseenergin är <em>m</em>&nbsp;·&nbsp;<em>v</em><sup>2</sup>/2, och en liten fartändring ändrar den ungefär med <em>m</em>&nbsp;·&nbsp;<em>v</em>&nbsp;·&nbsp;Δ<em>v</em>. Samma mängd bränsle tar alltså bort mest energi där farten är störst, och det är när sonden är som närmast planeten. Bromsar sonden länge hinner den glida bort från den punkten, och bromsningen gör mindre nytta.' },
+      { type: 'p', html: 'Därför delar man ofta upp en stor bromsning i flera kortare, som var och en görs när sonden passerar närmast planeten. Det tar längre tid, men sparar bränsle. Det ger också möjlighet att mäta banan efter varje bromsning och justera nästa.' }
+    ]
+  },
+  {
+    id: 'sakert-lage',
+    term: 'Säkert läge',
+    former: ['säkert läge', 'säkra läget'],
+    kort: 'Ett skyddsläge som en rymdsond går in i av sig själv när något oväntat händer. Den stänger av allt som inte är nödvändigt, vänder sig så att den får ström och väntar på besked från jorden.',
+    relaterade: [],
+    body: [
+      { type: 'p', html: 'En rymdsond långt ute i solsystemet kan inte styras i realtid. Radiosignalerna tar flera minuter, ibland timmar, att nå fram, och ibland är kontakten bruten för att sonden vänt sig bort från jorden. Sonden måste därför själv kunna känna igen när något går fel och skydda sig.' },
+      { type: 'p', html: 'När datorn ombord upptäcker något oväntat, till exempel en motor som inte beter sig som den ska eller ett värde som ligger utanför det tillåtna, avbryter den det pågående arbetet. Instrument som inte behövs stängs av, solpanelerna riktas mot solen så att batterierna laddas, och antennen riktas så att sonden kan höras från jorden. Det påminner om när en dator startar i felsäkert läge.' },
+      { type: 'p', html: 'Sedan får teknikerna på jorden ta reda på vad som hände och skicka nya kommandon. Säkert läge är alltså inget haveri, utan ett tecken på att sonden skyddat sig som den är byggd för. De flesta rymdsonder hamnar där några gånger under sin livstid.' }
+    ]
+  },
+  {
+    id: 'ljusgitter',
+    term: 'Ljusgitter',
+    former: ['ljusgitter', 'ljusgittret', 'ljusgittren'],
+    kort: 'Ett regelbundet mönster av ljusa och mörka fläckar som bildas där laserstrålar korsar varandra, och där ultrakalla atomer kan fångas en och en, som ägg i en äggkartong. Kallas också optiskt gitter.',
+    relaterade: ['kvantgasmikroskop', 'laserkylning', 'bose-einstein-kondensat', 'qubit'],
+    body: [
+      { type: 'p', html: 'När två laserstrålar möts lägger sig vågorna ovanpå varandra. På vissa ställen samverkar de och ljuset blir starkt, på andra tar de ut varandra och det blir mörkt. Möts strålarna rakt mot varandra uppstår en stående våg, där de ljusa ränderna ligger en halv våglängd isär. Med flera strålar i olika riktningar blir mönstret ett rutnät i två eller tre dimensioner, med några hundra nanometers mellanrum.' },
+      { type: 'p', html: 'Ljuset påverkar atomerna. Beroende på ljusets våglängd dras de mot de ljusa fläckarna eller trycks bort mot de mörka. Är atomerna tillräckligt kalla, en liten bråkdel av en grad över absoluta nollpunkten, har de för lite rörelseenergi för att ta sig ur sina gropar, och de blir liggande i mönstret som ägg i en äggkartong. Genom att ändra laserljusets styrka kan forskarna göra groparna djupare eller grundare och styra hur lätt atomerna tunnlar mellan dem.' },
+      { type: 'p', html: 'Ljusgitter används för att efterlikna hur elektroner rör sig i ett fast material, i de noggrannaste atomuren och som grund för kvantdatorer där varje atom är en qubit. Ordet gitter används i optiken också om en glasskiva med tätt liggande spår som delar upp ljus i färger. Det är något helt annat, därför kallas fällan för atomer här ljusgitter.' }
+    ]
+  },
+  {
+    id: 'kvantgrind',
+    term: 'Kvantgrind',
+    former: ['kvantgrind', 'kvantgrinden', 'kvantgrindar', 'kvantgrindarna', 'logisk kvantgrind', 'logiska kvantgrindar'],
+    kort: 'En räkneoperation i en kvantdator. Den ändrar tillståndet hos en eller några qubitar på ett bestämt sätt, och kvantdatorns program byggs av många sådana operationer efter varandra.',
+    relaterade: ['qubit', 'kvantdator', 'kvantsammanflatning', 'superposition'],
+    body: [
+      { type: 'p', html: 'I en vanlig dator bearbetas bitarna av logiska grindar, små kretsar som till exempel ger utsignalen 1 bara om båda insignalerna är 1. Alla beräkningar, från en miniräknare till en spelkonsol, byggs av sådana grindar, i en modern processor flera miljarder.' },
+      { type: 'p', html: 'En kvantgrind gör samma sak med qubitar, men den måste respektera kvantfysiken. En grind på en enda qubit kan till exempel vrida den från 0 till en superposition av 0 och 1. En grind på två qubitar kan ändra den ena qubiten beroende på den andras tillstånd, och det är så qubitar blir sammanflätade. Till skillnad från de flesta vanliga grindar kan en kvantgrind alltid köras baklänges, ingen information får gå förlorad på vägen.' },
+      { type: 'p', html: 'Hur bra en kvantdator är beror till stor del på hur ofta grindarna gör rätt. Ett fel på en procent i varje grind låter lite, men efter hundra grindar efter varandra har felen hunnit samlas så mycket att svaret inte går att lita på. Därför jagar forskarna grindar som gör rätt i mer än 99,9&nbsp;procent av fallen, och felrättning som kan laga de fel som ändå blir.' }
+    ]
+  },
+  {
+    id: 'klustertillstand',
+    term: 'Klustertillstånd',
+    former: ['klustertillstånd', 'klustertillståndet', 'klustertillstånden'],
+    kort: 'Ett rutnät eller en kedja av qubitar där varje qubit är sammanflätad med sina grannar. Det kan användas som råmaterial i en kvantdator som räknar genom att mäta.',
+    relaterade: ['qubit', 'kvantsammanflatning', 'kvantgrind', 'kvantdator'],
+    body: [
+      { type: 'p', html: 'Tänk dig ett rutat papper där varje ruta är en qubit, och där varje qubit är sammanflätad med sina närmaste grannar. Det är ett klustertillstånd. Man bygger det genom att först sätta alla qubitar i en superposition av 0 och 1 och sedan låta varje par av grannar gå igenom samma kvantgrind, som kopplar ihop dem.' },
+      { type: 'p', html: 'Det märkliga är vad man sedan kan göra med det. En vanlig kvantdator räknar genom att låta många grindar verka på qubitarna efter varandra. Med ett klustertillstånd gör man allt sammanflätande först, och räknar sedan bara genom att mäta qubitarna en i taget. Valet av hur varje qubit mäts styr vilken beräkning som utförs, och för varje mätning flyttas informationen ett steg vidare genom rutnätet. Idén lades fram 2001 och kallas mätbaserad eller enkelriktad kvantberäkning, eftersom klustret förbrukas medan man räknar.' },
+      { type: 'p', html: 'Fördelen är att den svåra delen, sammanflätningen, kan göras på en gång för alla qubitar, medan resten bara kräver mätningar på en qubit i taget. Klustertillstånd har byggts av ljuspartiklar, joner och atomer, och de används också för att pröva metoder som skyddar beräkningen mot fel.' }
     ]
   }
 ];

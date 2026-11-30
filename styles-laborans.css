@@ -2507,6 +2507,41 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
     margin-bottom: 0;
 }
 .lab-block-sammanfattning > p { grid-column: 1 / -1; margin: 0; }
+/* En animering direkt i sammanfattningen tar hela bredden som en egen remsa
+   mellan korten; dense låter nästa kort fylla luckan på raden ovanför. */
+.lab-block-sammanfattning > .lab-minisim { grid-column: 1 / -1; margin: 0; }
+.lab-block-sammanfattning:has(> .lab-minisim) { grid-auto-flow: row dense; }
+
+.lab-minisim[data-block="vagjamforelse"] { margin-bottom: 22px; }
+.lab-block-sammanfattning > .lab-minisim[data-block="vagjamforelse"] { margin-bottom: 0; }
+
+/* Transversell och longitudinell våg sida vid sida (minisim typ vagjamforelse):
+   bredvid varandra när det ryms, annars rakt ovanför varandra. */
+.ms-vj {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 10px 22px;
+    margin: 0;
+    padding: 0.6em 0.9em;
+    border: 1px solid var(--lab-line);
+    border-radius: 8px;
+    background: linear-gradient(#f7f2e8, #ece3d2);
+    color: #1f2530;
+    font-family: Poppins, system-ui, sans-serif;
+}
+.ms-vj-panel { min-width: 0; }
+.ms-vj-scen { display: block; width: 100%; height: auto; max-width: 620px; min-height: 84px; margin: 2px auto; }
+.ms-vj-rikt { color: #c0392b; font-size: 0.8em; line-height: 1.35; text-align: center; }
+.ms-vj-rikt svg { display: inline-block; vertical-align: middle; margin-left: 4px; }
+.ms-vj-rubrik { font-weight: 600; font-size: 0.9em; line-height: 1.3; text-align: center; }
+.ms-vj-text { font-size: 0.8em; line-height: 1.35; text-align: center; }
+.ms-vj-paus {
+    position: absolute; top: 6px; right: 6px; width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+    border: 1px solid rgba(15, 22, 32, 0.25); border-radius: 50%;
+    background: #fbf8f1; color: #1f2530; cursor: pointer;
+}
 .lab-block-sammanfattning .lab-block-sampunkt {
     margin: 0;
     padding: 12px 14px 10px;
@@ -3816,6 +3851,24 @@ body.laborans u .lab-term {
     font-weight: 500;
 }
 
+/* Avancerade exempel (K.A): kapitlets uppgifter på nivån Avancerad,
+   grupperade per avsnitt (AvanceradeOvningar i katalog.html). */
+.lab-ovningar-ingress {
+    margin: -8px 0 22px;
+    color: var(--lab-ink-soft, var(--lab-ink));
+}
+.lab-ovningar-grupp { margin-bottom: 28px; }
+.lab-ovningar-grupp-rubrik {
+    font-family: var(--lab-font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--lab-ink);
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--lab-rule, rgba(15,22,32,0.15));
+}
+.lab-ovningar-grupp-num { opacity: 0.6; margin-right: 4px; }
+
 .lab-ovningar-filter {
     display: flex;
     flex-wrap: wrap;
@@ -4080,6 +4133,11 @@ body.laborans u .lab-term {
     box-shadow: 0 0 0 1px #4a8757;
 }
 
+.lab-ovning-answer-input.is-varning {
+    border-color: #b8801f;
+    box-shadow: 0 0 0 1px #b8801f;
+}
+
 .lab-ovning-answer-input.is-wrong {
     border-color: var(--lab-accent);
     box-shadow: 0 0 0 1px var(--lab-accent);
@@ -4161,6 +4219,12 @@ body.laborans u .lab-term {
 
 .lab-ovning-feedback.is-correct { color: #4a8757; }
 .lab-ovning-feedback.is-wrong { color: var(--lab-accent); }
+.lab-ovning-feedback.is-varning { color: #9a6410; }
+/* Länken i värdesiffrebeskedet: kantlinje i stället för text-decoration,
+   som body.laborans a:not(…) nollställer. */
+.lab-ovning-feedback-lank { border-bottom: 1px solid currentColor; }
+.lab-ovning-feedback-lank:hover,
+.lab-ovning-feedback-lank:focus-visible { border-bottom-width: 2px; }
 .lab-ovning-feedback.is-ord { color: var(--lab-ink-muted); font-weight: 500; }
 
 /* Ett svarsfält per deluppgift (uppgift.delsvar i data/ovningar.js).

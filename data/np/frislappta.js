@@ -18,12 +18,14 @@
 //   finns bara som zip hos PRIM; de är tagna ur den lokala mappen NP/.
 // - Matematik nivå 2 och fortsättning (2a, 2b, 2c, 3b, 3c, 4): Umeå universitet.
 //   En pdf per prov (delprov B–D), filnamnet följer mönstret i `filmall`.
-// - Fysik: kursproven finns som bedömningsstöd hos Skolverket. Någon öppen
-//   provlista finns inte, så bara proven vi har lösningar till listas.
+// - Fysik: kursproven finns som bedömningsstöd hos Skolverket, gjorda av Umeå
+//   universitet. De som ligger i den lokala mappen NP/ är upplagda (önskemål
+//   2026-11-29): delprov A och delprov B (alla laborationsvarianter i en fil)
+//   i fältet delar, och exempelprovet från hösten 2012 (exempel: true).
 //
 // Fält per prov: t = termin ('vt22', 'ht16'), delar = { B, C, D } (pdf per
 // delprov), fil = full adress till en enda pdf (annars
-// byggs den ur kursens filmall), losning = prov-id i data/np/index.js.
+// byggs den ur kursens filmall), bedomning = adress (sätts sist i filen), losning = prov-id i data/np/index.js.
 // Ordning: nyast först. Bara proven från våren 2022 följer aktuell ämnesplan.
 
 (function () {
@@ -37,6 +39,11 @@
     // adress, så att huvudsajten håller sig under gränsen på 1 GB). Umeås
     // filer är klippta till elevdelarna (utan bedömningsanvisningar).
     var EGEN = 'https://goliatbagge.github.io/fysiklabbet-np/pdf/';
+
+    function fyDelar(id) {
+        // Kursproven i fysik: delprov A och delprov B (laborationerna).
+        return { A: EGEN + id + '-del-a.pdf', B: EGEN + id + '-del-b.pdf' };
+    }
 
     function umuTerminer(fran) {
         // Umeås serie: vt22, vt18, ht17, vt17 … ner till `fran`.
@@ -286,12 +293,32 @@
         {
             amne: 'fysik', kurs: 'Fysik nivå 1', kort: 'Fysik 1', kod: 'fy1', kursprov: true,
             kalla: SKOLVERKET,
-            prov: [{ t: 'vt17', losning: 'fy1-vt2017' }],
+            prov: [
+                { t: 'vt17', losning: 'fy1-vt2017', delar: fyDelar('fy1-vt17') },
+                { t: 'ht15', delar: fyDelar('fy1-ht15') },
+                { t: 'vt14', delar: fyDelar('fy1-vt14') },
+                { t: 'ht12', delar: fyDelar('fy1-ht12') },
+                { t: 'ht12', exempel: true, delar: fyDelar('fy1-ht12-exempel') },
+            ],
         },
         {
             amne: 'fysik', kurs: 'Fysik nivå 2', kort: 'Fysik 2', kod: 'fy2', kursprov: true,
             kalla: SKOLVERKET,
-            prov: [{ t: 'vt16', losning: 'fy2-vt2016' }],
+            prov: [
+                { t: 'vt16', losning: 'fy2-vt2016', delar: { A: EGEN + 'fy2-vt16-del-a.pdf' } },
+                { t: 'ht14', delar: fyDelar('fy2-ht14') },
+            ],
         },
     ];
+
+    // Bedömningsanvisningen till varje prov: <kurs>-<termin>-bedomning.pdf
+    // i samma mapp (önskemål 2026-11-24, fysiken 2026-11-29). Ma 1 våren 2017
+    // har två häften hos PRIM, hopslagna till en fil. Umeå är resten av
+    // provets pdf. I fysiken är lärarinformationen och alla delprovs
+    // bedömningsanvisningar hopslagna till en fil.
+    window.NP_FRISLAPPTA.forEach(function (k) {
+        k.prov.forEach(function (p) {
+            p.bedomning = EGEN + k.kod + '-' + p.t + (p.exempel ? '-exempel' : '') + '-bedomning.pdf';
+        });
+    });
 })();

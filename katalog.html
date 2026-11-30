@@ -826,12 +826,14 @@
                                                     <a href="geobrada.html">Geobräda</a>
                                                     <a href="sannolikhetshornan.html">Sannolikhetshörnan</a>
                                                     <a href="sannolikhetskalkylator.html">Sannolikhetskalkylator</a>
+                                                    <a href="slumpa-uppgifter.html?amne=matematik">Slumpa uppgifter</a>
                                                 </div>
                                             </div>
                                             <div className="lab-nav-dd-grupp">
                                                 <button type="button" className="lab-nav-dd-grupp-trigger">Fysik <svg className="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
                                                 <div className="lab-nav-dd-undermeny">
                                                     <a href="kopplingsschema.html">Rita kopplingsschema</a>
+                                                    <a href="slumpa-uppgifter.html?amne=fysik">Slumpa uppgifter</a>
                                                 </div>
                                             </div>
                                             <div className="lab-nav-dd-grupp">
@@ -1093,6 +1095,9 @@
                 if (li.tagName !== 'LI') continue;
                 if (li.querySelector('.vardef-sym')) continue;            // redan gjort
                 if (li.textContent.indexOf('=') < 0) continue;           // ingen variabeldef
+                // Ligger "=" bara inuti matten ($I_0 = 10^{-12}$) finns inget att
+                // dela vid: lämna raden orörd, annars försvinner den helt.
+                if (!Array.from(li.childNodes).some(n => n.nodeType === 3 && n.nodeValue.indexOf('=') >= 0)) continue;
                 const sym = document.createElement('span');
                 sym.className = 'vardef-sym';
                 for (const node of Array.from(li.childNodes)) {
@@ -1697,7 +1702,9 @@
                 // därför: texten före simuleringen är ett steg, och
                 // simuleringen tänds tillsammans med stycket direkt före den
                 // ("I simuleringen nedan …") som ett eget steg.
+                // (Sammanfattningen är alltid EN slide, även med animering i.)
                 if (el.classList.contains('lab-block') &&
+                    !el.classList.contains('lab-block-sammanfattning') &&
                     Array.from(el.children).some(c => c.classList.contains('lab-minisim'))) {
                     const subs = Array.from(el.children)
                         .filter(c => !c.classList.contains('lab-block-title'));
@@ -2842,6 +2849,61 @@
             return 'wrong';
         }
 
+        // ── Värdesiffror i fysikövningarna ──────────────────────────────
+        // Ett svar som är rätt räknat men har fler värdesiffror än lösningens
+        // svarsrad får ett eget besked i stället för bara "Rätt!" (önskemål
+        // 2026-11-28). Facit i data/ovningar.js är ett JS-tal och har tappat
+        // sina nollor (3.0 blir 3), så antalet värdesiffror läses ur
+        // svarsraden: talet där som stämmer med facit. Nollor sist i ett
+        // heltal ("180 km") kan vara värdesiffror, så de räknas med där,
+        // medan elevens heltal räknas utan dem: hellre inget besked än ett
+        // felaktigt. Saknas ett matchande tal i svarsraden görs ingen kontroll.
+        function svarsradVardesiffror(solution, value, tol) {
+            if (!solution || typeof value !== 'number' || !isFinite(value) || value === 0) return null;
+            const block = (solution.match(/\*\*(?:Svar|Answer)[^*\n]*:\*\*[\s\S]*?(?=\n\n|$)/g) || []).join(' ');
+            if (!block) return null;
+            const s = block
+                .replace(/\{,\}/g, ',')
+                .replace(/\\+(?:cdot|times)/g, '·')
+                .replace(/<sup>\s*([^<]*?)\s*<\/sup>/g, '^{$1}')
+                .replace(/\\+[,;: !]|~|&nbsp;|&thinsp;|&#8239;/g, ' ')
+                .replace(/[   ]/g, ' ')
+                .replace(/[−–]/g, '-')
+                .replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+            const re = /-?\d+(?:[.,]\d+)?(?:\s*[·⋅*×]\s*10\s*(?:\^\s*\{?\s*[-+]?\d+\s*\}?|[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+))?/g;
+            const marg = Math.abs(value) * Math.max(typeof tol === 'number' ? tol : 0.02, 0.02);
+            let bast = null, m;
+            while ((m = re.exec(s))) {
+                const p = parseAnswerParts(m[0]);
+                if (!p || !p.sig) continue;
+                if (Math.abs(Math.abs(p.value) - Math.abs(value)) > marg) continue;
+                const mant = m[0].match(/\d+(?:[.,]\d+)?/)[0];
+                const sig = /[.,]/.test(mant) ? p.sig : Math.max(mant.replace(/^0+/, '').length, 1);
+                bast = bast === null ? sig : Math.max(bast, sig);
+            }
+            return bast;
+        }
+        // true när ett rätt svar har fler värdesiffror än svarsraden
+        function forMangaVardesiffror(input, expected, solution) {
+            const p = parseAnswerParts(input);
+            if (!p || !p.sig) return false;
+            const tillatna = svarsradVardesiffror(solution, expected.value, expected.tol);
+            return tillatna !== null && p.sig > tillatna;
+        }
+        // Ordet värdesiffror länkar till rutan om värdesiffror i fy1-1.2, i en
+        // ny flik så att eleven inte tappar sitt svar i övningen.
+        const VARDESIFFROR_LANK = 'katalog.html?id=fy1-1.2&block=obs-2-vardesiffror';
+        function VardesiffrorBesked() {
+            return (
+                <span className="lab-ovning-feedback is-varning">
+                    ✓ Rätt räknat, men kontrollera antalet{' '}
+                    <a href={VARDESIFFROR_LANK} target="_blank" rel="noopener"
+                        className="lab-ovning-feedback-lank">värdesiffror</a>.
+                    {' '}Svaret ska inte ha fler värdesiffror än det minst noggranna givna värdet.
+                </span>
+            );
+        }
+
         // Deluppgift med flera lösningar (values: [8, -2]): eleven skriver EN
         // lösning per fält och lägger själv till fler fält ("Lägg till en
         // lösning"). Från början finns bara ett fält, så att antalet fält
@@ -3100,7 +3162,7 @@
             );
         }
 
-        function Ovning({ uppgift, index, total }) {
+        function Ovning({ uppgift, index, total, fysik }) {
             const isMC = Array.isArray(uppgift.choices) && typeof uppgift.correct === 'number';
             const [answer, setAnswer] = useState('');
             const [selected, setSelected] = useState(null); // för flerval: index av valt alternativ
@@ -3143,6 +3205,8 @@
                         const ordDel = typeof d.value !== 'number' && !Array.isArray(d.values);
                         if (!ordDel && !delSvar[i].trim()) return null;   // tomt fält: ingen dom
                         const r = checkDelsvar(delSvar[i], d);
+                        if (r === 'correct' && fysik && typeof d.value === 'number'
+                            && forMangaVardesiffror(delSvar[i], d, uppgift.solution)) return 'vardesiffror';
                         return r === null ? 'ord' : r;
                     }));
                     return;
@@ -3153,7 +3217,9 @@
                     return;
                 }
                 if (!uppgift.answer) return;
-                setFeedback(checkAnswer(answer, uppgift.answer));
+                const r = checkAnswer(answer, uppgift.answer);
+                setFeedback(r === 'correct' && fysik && forMangaVardesiffror(answer, uppgift.answer, uppgift.solution)
+                    ? 'vardesiffror' : r);
             };
             const handleChange = (e) => {
                 setAnswer(e.target.value);
@@ -3217,7 +3283,8 @@
 
             const inputClass = 'lab-ovning-answer-input'
                 + (feedback === 'correct' ? ' is-correct' : '')
-                + (feedback === 'wrong' ? ' is-wrong' : '');
+                + (feedback === 'wrong' ? ' is-wrong' : '')
+                + (feedback === 'vardesiffror' ? ' is-varning' : '');
 
             return (
                 <div className={`lab-ovning lab-ovning-level-${uppgift.level}`}>
@@ -3263,6 +3330,7 @@
                                     const fb = flera ? (delFb[i] && delFb[i].r) : delFb[i];
                                     const klass = (dom) => 'lab-ovning-answer-input'
                                         + (dom === 'correct' ? ' is-correct' : '')
+                                        + (dom === 'vardesiffror' ? ' is-varning' : '')
                                         + (dom === 'wrong' || dom === 'tecken' || dom === 'riktning' || dom === 'unparseable' && flera ? ' is-wrong' : '');
                                     const etikettText = d.etikett ? ', ' + d.etikett.replace(/\$/g, '') : '';
                                     const falt = (j, varde, dom) => (
@@ -3313,6 +3381,7 @@
                                                         onClick={() => laggTillFalt(i)}>{d.olikhet ? '+ Lägg till ett villkor' : '+ Lägg till en lösning'}</button>
                                                 )}
                                                 {fb === 'correct' && <span className="lab-ovning-feedback is-correct">✓ Rätt!</span>}
+                                                {fb === 'vardesiffror' && <VardesiffrorBesked />}
                                                 {fb === 'wrong' && <span className="lab-ovning-feedback is-wrong">✗ Inte riktigt, försök igen</span>}
                                                 {fb === 'ofullstandig' && <span className="lab-ovning-feedback is-wrong">{d.olikhet
                                                     ? 'Det du skrivit stämmer, men lösningen är inte komplett. Finns det fler delar av tallinjen där olikheten gäller?'
@@ -3410,6 +3479,7 @@
                             {feedback === 'correct' && (
                                 <span className="lab-ovning-feedback is-correct">✓ Rätt!</span>
                             )}
+                            {feedback === 'vardesiffror' && <VardesiffrorBesked />}
                             {feedback === 'wrong' && (
                                 <span className="lab-ovning-feedback is-wrong">✗ Inte riktigt — försök igen</span>
                             )}
@@ -3555,7 +3625,77 @@
                         ))}
                     </div>
                     {filtered.map((u, i) => (
-                        <Ovning key={`${selectedLevel}-${i}`} uppgift={u} index={i} total={filtered.length} />
+                        <Ovning key={`${selectedLevel}-${i}`} uppgift={u} index={i} total={filtered.length} fysik={/^fy/.test(id)} />
+                    ))}
+                </div>
+            );
+        }
+
+        // ── Övningar i avsnittet Avancerade exempel (K.A) ───────────
+        // K.A-avsnitten har inga egna övningar. Kortet Övningar samlar i
+        // stället kapitlets alla uppgifter på nivån Avancerad (level 3) ur
+        // de vanliga avsnitten, i avsnittsordning och med avsnittets namn
+        // som mellanrubrik (önskemål 2026-11-27). Uppgifterna KOPIERAS inte
+        // i data/ovningar.js: de läses direkt ur avsnitten, så en rättad
+        // uppgift rättas här också. Sammanfattning (K.S), enhetskoll (K.E)
+        // och K.A själv hoppas över.
+        function samladeAvancerade(course, sections) {
+            const grupper = [];
+            for (const s of sections || []) {
+                const num = String(s.num);
+                if (/\.(S|E|A)$/.test(num)) continue;
+                const list = OVNINGAR[teoriId(course, s.num)] || [];
+                const upp = list.filter(u => u.level === 3);
+                if (upp.length) grupper.push({ num: s.num, title: s.title, upp });
+            }
+            return grupper;
+        }
+
+        function AvanceradeOvningar({ course, sections }) {
+            const alla = samladeAvancerade(course, sections);
+            // Snabbknappar överst: Alla eller ett enskilt avsnitt.
+            const [valt, setValt] = useState(null);
+            const grupper = valt === null ? alla : alla.filter(g => g.num === valt);
+            const total = grupper.reduce((n, g) => n + g.upp.length, 0);
+            const totaltAlla = alla.reduce((n, g) => n + g.upp.length, 0);
+            if (!total) {
+                return (
+                    <div className="lab-block lab-block-bild" style={{ marginTop: 8 }}>
+                        <em>Övningar kommer snart.</em>
+                    </div>
+                );
+            }
+            let nr = 0;
+            return (
+                <div className="lab-ovningar">
+                    <h3 className="lab-ovningar-heading">Övningar på nivån Avancerad</h3>
+                    <p className="lab-ovningar-ingress">
+                        Kapitlets alla uppgifter på nivån Avancerad, samlade från avsnitten.
+                    </p>
+                    <div className="lab-ovningar-filter">
+                        <button type="button"
+                            className={'lab-ovningar-filter-btn' + (valt === null ? ' active' : '')}
+                            onClick={() => setValt(null)}>
+                            Alla <span className="lab-ovningar-filter-count">{totaltAlla}</span>
+                        </button>
+                        {alla.map(g => (
+                            <button key={g.num} type="button"
+                                className={'lab-ovningar-filter-btn' + (valt === g.num ? ' active' : '')}
+                                onClick={() => setValt(g.num)}>
+                                {g.num} {emTitle(g.title)} <span className="lab-ovningar-filter-count">{g.upp.length}</span>
+                            </button>
+                        ))}
+                    </div>
+                    {grupper.map(g => (
+                        <div key={g.num} className="lab-ovningar-grupp">
+                            <h4 className="lab-ovningar-grupp-rubrik">
+                                <span className="lab-ovningar-grupp-num">{g.num}</span> {emTitle(g.title)}
+                            </h4>
+                            {g.upp.map((u, i) => {
+                                const idx = nr++;
+                                return <Ovning key={valt + '-' + g.num + '-' + i} uppgift={u} index={idx} total={total} fysik={/^fy/.test(teoriId(course, g.num))} />;
+                            })}
+                        </div>
                     ))}
                 </div>
             );
@@ -3803,6 +3943,8 @@
             // läggas till. Kortet visas bara om kapitlet har sådana rutor.
             const antalAvsnittsSam = isSummary
                 ? sections.filter(s => {
+                    // Avancerade exempel (K.A) ingår inte i bildspelet.
+                    if (String(s.num).endsWith('.A')) return false;
                     const md = TEORI[teoriId(course, s.num)];
                     return md && /^:::\s*sammanfattning\b/m.test(md);
                 }).length
@@ -3813,8 +3955,16 @@
             // Enhetskollavsnitt (num 'K.E'): quiz på kapitlets storheter och
             // enheter (fysik-enhetskoll.html) — ingen teori, inga övningar.
             const isEnhetskoll = activeSection && String(activeSection.num).endsWith('.E');
+            // Avsnitt med avancerade exempel (num 'K.A', infört 2026-11-24
+            // för fy2-2.A): bara teori, inga "Kommer snart"-kort för
+            // simulering, snabbkoll och övningar.
+            const isAvancerad = activeSection && String(activeSection.num).endsWith('.A');
             const hasTeori = tid && TEORI[tid];
             const hasOvningar = tid && OVNINGAR[tid] && OVNINGAR[tid].length > 0;
+            // K.A: kortet Övningar samlar kapitlets uppgifter på nivån Avancerad.
+            const antalAvancerade = isAvancerad
+                ? samladeAvancerade(course, sections).reduce((n, g) => n + g.upp.length, 0)
+                : 0;
             const hasExit = tid && EXITTICKETS[tid] && EXITTICKETS[tid].length > 0;
             // Övningsblad-kortet renderas BARA när avsnittet har minst ett
             // blad i data/ovningsblad.js (inget "Kommer snart").
@@ -4171,7 +4321,7 @@
                                                         <div className="lab-card-tag">Läsning</div>
                                                         <div className="lab-card-title">Teori</div>
                                                         <div className="lab-card-meta">
-                                                            {hasTeori ? 'Genomgång' : 'Kommer snart'}
+                                                            {hasTeori ? (isAvancerad ? 'Lösta exempel' : 'Genomgång') : 'Kommer snart'}
                                                         </div>
                                                     </button>}
                                                     {harSammanfattning && (
@@ -4198,7 +4348,7 @@
                                                             <div className="lab-card-title">Snabbkoll</div>
                                                             <div className="lab-card-meta">{EXITTICKETS[tid].length} frågor</div>
                                                         </button>
-                                                    ) : (isSummary || isEnhetskoll) ? null : (
+                                                    ) : (isSummary || isEnhetskoll || isAvancerad) ? null : (
                                                         <div className="lab-card lab-card-disabled">
                                                             <div className="lab-card-tag">Testa</div>
                                                             <div className="lab-card-title">Snabbkoll</div>
@@ -4249,14 +4399,22 @@
                                                             <div className="lab-card-title">{isSummary ? 'Repetitionsspel' : isEnhetskoll ? 'Enhetskoll' : 'Simulering'}</div>
                                                             <div className="lab-card-meta">{isSummary ? 'Interaktivt' : isEnhetskoll ? 'Quiz' : 'Interaktiv'}</div>
                                                         </a>
-                                                    ) : (
+                                                    ) : isAvancerad ? null : (
                                                         <div className="lab-card lab-card-disabled">
                                                             <div className="lab-card-tag">Experiment</div>
                                                             <div className="lab-card-title">Simulering</div>
                                                             <div className="lab-card-meta">Kommer snart</div>
                                                         </div>
                                                     ))}
-                                                    {hasOvningar ? (
+                                                    {(isAvancerad && antalAvancerade > 0) ? (
+                                                        <button type="button"
+                                                            className={'lab-card ' + (view === 'ovningar' ? 'lab-card-active' : 'lab-card-clickable')}
+                                                            onClick={() => setView('ovningar')}>
+                                                            <div className="lab-card-tag">Räkna</div>
+                                                            <div className="lab-card-title">Övningar</div>
+                                                            <div className="lab-card-meta">{I18N.t('{n} st', { n: antalAvancerade })}</div>
+                                                        </button>
+                                                    ) : hasOvningar ? (
                                                         <button type="button"
                                                             className={'lab-card ' + (view === 'ovningar' ? 'lab-card-active' : 'lab-card-clickable')}
                                                             onClick={() => setView('ovningar')}>
@@ -4264,7 +4422,7 @@
                                                             <div className="lab-card-title">Övningar</div>
                                                             <div className="lab-card-meta">{I18N.t('{n} st', { n: OVNINGAR[tid].length })}</div>
                                                         </button>
-                                                    ) : (isSummary || isEnhetskoll) ? null : (
+                                                    ) : (isSummary || isEnhetskoll || isAvancerad) ? null : (
                                                         <div className="lab-card lab-card-disabled">
                                                             <div className="lab-card-tag">Räkna</div>
                                                             <div className="lab-card-title">Övningar</div>
@@ -4396,7 +4554,9 @@
                                                     <TeoriBody id={tid} del="sammanfattning"
                                                         bionic={bionic} dyslexia={dyslexia} textScale={textScale} />
                                                 )}
-                                                {view === 'ovningar' && <Ovningar id={tid} />}
+                                                {view === 'ovningar' && (isAvancerad
+                                                    ? <AvanceradeOvningar course={course} sections={sections} />
+                                                    : <Ovningar id={tid} />)}
                                                 {view === 'ovningsblad' && <Ovningsblad id={tid} />}
                                                 {view === 'exitticket' && <ExitTicket id={tid} onStudyAgain={() => setView('teori')} />}
                                                 {view === 'visualisering' && vis && <Visualisering id={tid} />}
@@ -4502,7 +4662,7 @@
             // befintliga länkar ändrar beteende.
             const hash = (window.location.hash || '').replace(/^#/, '')
                 || (params.get('id') || '');
-            const m = hash.match(/^(fy1|fy2|ma1b|ma1c|ma2b|ma2c|ma3b|ma3c|ma4|maspec)(?:-(\d+)(?:\.(\d+|S|E))?)?(?::(teori|ovningar|exitticket|visualisering|fordjupning|ovningsblad|sammanfattning))?$/);
+            const m = hash.match(/^(fy1|fy2|ma1b|ma1c|ma2b|ma2c|ma3b|ma3c|ma4|maspec)(?:-(\d+)(?:\.(\d+|S|E|A))?)?(?::(teori|ovningar|exitticket|visualisering|fordjupning|ovningsblad|sammanfattning))?$/);
             if (m && HASH_COURSES[m[1]] && K[HASH_COURSES[m[1]][0]]) {
                 out.subject = HASH_COURSES[m[1]][0];
             }
@@ -4781,10 +4941,6 @@
     })();
     </script>
 
-    <!-- Nyhetsbrevets slide-in. Villkoren för när den alls visas står i
-         nyhetsbrev-slidein.js; nyhetsbrev.js bygger själva formuläret. -->
-    <script>document.write('<scr' + 'ipt src="nyhetsbrev.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
-    <script>document.write('<scr' + 'ipt src="nyhetsbrev-slidein.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>

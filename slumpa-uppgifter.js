@@ -327,43 +327,55 @@
             '<button type="button" class="su-chip' + (a.kod === state.amne ? ' is-on' : '') +
             '" data-amne="' + a.kod + '" aria-pressed="' + (a.kod === state.amne) + '">' + a.namn + '</button>').join('');
     }
-    // Matematikkurserna grupperas efter spår, som på sidan Nationella prov
-    // (önskemål 2026-11-30): b-spåret med nivå 1b och 2b på en rad och
-    // fortsättning 1b under, sedan c-spåret med nivå 1c och 2c och under dem
-    // fortsättning 1c och 2. Fysiken har ett enda spår och en rad.
+    // Valet går i steg (önskemål 2026-11-30): Ämne, sedan Spår (bara
+    // matematiken: b-spåret eller c-spåret), sedan Nivå. I nivåsteget står
+    // spårets nivå 1 och 2 på en rad och fortsättningskurserna på raden
+    // under, som på sidan Nationella prov. Fysiken har inga spår, så där
+    // göms spårsteget och stegen numreras om.
     const SPAR = {
         ma: [
-            { namn: 'b-spåret', rader: [['ma1b', 'ma2b'], ['ma3b']] },
-            { namn: 'c-spåret', rader: [['ma1c', 'ma2c'], ['ma3c', 'ma4']] },
+            { kod: 'b', namn: 'b-spåret', rader: [['ma1b', 'ma2b'], ['ma3b']] },
+            { kod: 'c', namn: 'c-spåret', rader: [['ma1c', 'ma2c'], ['ma3c', 'ma4']] },
         ],
     };
+    // Spåren med de kurser som finns i banken.
+    function sparFor(amne) {
+        const kurser = BANK.kurser.filter(k => k.amne === amne);
+        return (SPAR[amne] || []).map(sp => Object.assign({}, sp, {
+            rader: sp.rader.map(rad => rad.map(kod => kurser.find(k => k.kod === kod)).filter(Boolean)).filter(rad => rad.length),
+        })).filter(sp => sp.rader.length);
+    }
+    function sparMedKurs(kod) {
+        return sparFor(state.amne).find(sp => sp.rader.some(rad => rad.some(k => k.kod === kod))) || null;
+    }
     function kursKnapp(k) {
         return '<button type="button" class="su-chip' + (k.kod === state.kurs ? ' is-on' : '') +
             '" data-kurs="' + k.kod + '" aria-pressed="' + (k.kod === state.kurs) + '" title="' + esc(k.namn) + '">' +
             esc(KURSNAMN_KORT[k.kod] || k.namn) + '</button>';
     }
+    function ritaSpar() {
+        const spar = sparFor(state.amne);
+        $('sparSteg').hidden = !spar.length;
+        const aktivt = sparMedKurs(state.kurs);
+        $('spar').innerHTML = spar.map(sp =>
+            '<button type="button" class="su-chip' + (aktivt && aktivt.kod === sp.kod ? ' is-on' : '') +
+            '" data-spar="' + sp.kod + '" aria-pressed="' + !!(aktivt && aktivt.kod === sp.kod) + '">' + sp.namn + '</button>').join('');
+        // Stegnumren följer de steg som syns.
+        let n = 0;
+        document.querySelectorAll('.su-val .su-steg').forEach(sec => {
+            const nr = sec.querySelector('.su-steg-nr');
+            if (nr && !sec.hidden) nr.textContent = ++n;
+        });
+    }
     function ritaKurser() {
         const kurser = BANK.kurser.filter(k => k.amne === state.amne);
-        const spar = SPAR[state.amne];
-        if (!spar) {
+        const spar = sparFor(state.amne);
+        if (!spar.length) {
             $('kurser').innerHTML = '<div class="su-kursrad">' + kurser.map(kursKnapp).join('') + '</div>';
             return;
         }
-        const placerade = new Set();
-        let html = spar.map(sp => {
-            const rader = sp.rader.map(rad => rad.map(kod => kurser.find(k => k.kod === kod)).filter(Boolean))
-                .filter(rad => rad.length);
-            if (!rader.length) return '';
-            rader.forEach(rad => rad.forEach(k => placerade.add(k.kod)));
-            return '<div class="su-spar" role="group" aria-label="' + sp.namn + '">' +
-                '<p class="su-spar-etikett">' + sp.namn + '</p>' +
-                rader.map(rad => '<div class="su-kursrad">' + rad.map(kursKnapp).join('') + '</div>').join('') +
-                '</div>';
-        }).join('');
-        // En kurs som inte står i något spår ska ändå gå att välja.
-        const ovriga = kurser.filter(k => !placerade.has(k.kod));
-        if (ovriga.length) html += '<div class="su-kursrad">' + ovriga.map(kursKnapp).join('') + '</div>';
-        $('kurser').innerHTML = html;
+        const sp = sparMedKurs(state.kurs) || spar[0];
+        $('kurser').innerHTML = sp.rader.map(rad => '<div class="su-kursrad">' + rad.map(kursKnapp).join('') + '</div>').join('');
     }
     function ritaKapitel() {
         const kurs = kursAv(state.kurs);
@@ -398,7 +410,7 @@
         $('slumpa').disabled = !n;
     }
     function ritaVal() {
-        ritaAmnen(); ritaKurser(); ritaKapitel(); ritaNivaer(); ritaSumma();
+        ritaAmnen(); ritaSpar(); ritaKurser(); ritaKapitel(); ritaNivaer(); ritaSumma();
     }
 
     function blanda(arr) {
@@ -677,6 +689,17 @@
         state.amne = b.dataset.amne;
         const forsta = BANK.kurser.find(k => k.amne === state.amne);
         state.kurs = forsta ? forsta.kod : null;
+        state.kap = [];
+        ritaVal();
+        history.replaceState(null, '', adress(false));
+    });
+    $('spar').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-spar]');
+        if (!b) return;
+        const sp = sparFor(state.amne).find(s => s.kod === b.dataset.spar);
+        const nu = sparMedKurs(state.kurs);
+        if (!sp || (nu && nu.kod === sp.kod)) return;
+        state.kurs = sp.rader[0][0].kod;
         state.kap = [];
         ritaVal();
         history.replaceState(null, '', adress(false));

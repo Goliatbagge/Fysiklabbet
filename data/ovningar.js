@@ -118696,7 +118696,7 @@ Kontroll: $y = x^4$ och $y = x^2$ (båda jämna) möts i $(-1, 1)$, eftersom $(-
                 `Stickprovsundersökning`,
             ],
             correct: 2,
-            solution: `Undersöks hela populationen är det en **totalundersökning** — exakt men tidskrävande. Undersöks bara en del är det en **stickprovsundersökning**.
+            solution: `Undersöks hela populationen är det en **totalundersökning**, som är exakt men tidskrävande. Undersöks bara en del är det en **stickprovsundersökning**.
 
 **Svar:** Totalundersökning`,
         },
@@ -118730,17 +118730,17 @@ Kontroll: $y = x^4$ och $y = x^2$ (båda jämna) möts i $(-1, 1)$, eftersom $(-
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `I en skola är 60 % av eleverna tjejer. Hamid gör ett stratifierat urval med 50 elever för en enkät om idrottsvanor. Hur många tjejer ska ingå i stickprovet?`,
             answer: { value: 30, unit: 'st' },
-            solution: `Vid stratifierat urval ska stickprovet spegla populationen — 60 % av 50 elever:
+            solution: `Vid stratifierat urval ska stickprovet spegla populationen. Vi tar alltså 60 % av 50 elever:
 
 $$ 0{,}60 \\cdot 50 = 30 $$
 
 **Svar:** 30 tjejer (och 20 killar)`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En enkät skickades till 500 personer och 450 svarade. Hur stort var svarsbortfallet procentuellt?`,
             answer: { value: 10, unit: '%' },
             solution: `Bortfallet är $500 - 450 = 50$ personer av 500 utskickade:
@@ -119095,6 +119095,296 @@ Kontroll med b): $q = \\dfrac{260}{400} = 0{,}65$ ger $p = 2 \\cdot 0{,}65 - 1 =
 
 **Generell slutsats:** genom att medvetet blanda in slump i varje enskilt svar skyddas den svarande, men gruppens andel går ändå att räkna fram. Priset är större osäkerhet: undersökningen behöver fler deltagare för att bli lika säker som en vanlig enkät med ärliga svar.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `En gymkedja vill veta hur många timmar i veckan svenskar tränar. Kedjan frågar 2&nbsp;000 av sina egna medlemmar och drar sedan en slutsats om alla svenskar. Vilken felkälla är störst i undersökningen?`,
+            choices: [
+                `Mätfel`,
+                `Urvalsfel`,
+                `Svarsbortfall`,
+                `Ledande fråga`,
+            ],
+            correct: 1,
+            solution: `Populationen är alla svenskar, men urvalet består bara av gymmedlemmar. Den som betalar för ett gymkort tränar troligen mer än genomsnittet, så urvalet representerar inte populationen. Ett fel som beror på att urvalet inte speglar populationen kallas **urvalsfel**.
+
+Undersökningen ger därför för höga värden, hur noga frågan än är formulerad och hur många som än svarar.
+
+**Svar:** Urvalsfel`,
+        },
+        {
+            level: 1,
+            question: `En idrottsförening har 240 medlemmar, och 90 av dem är juniorer. Föreningen gör ett stratifierat urval med 40 medlemmar för en enkät om träningstiderna. Hur många juniorer ska ingå i stickprovet?`,
+            answer: { value: 15, unit: 'st' },
+            solution: `I ett stratifierat urval ska stickprovet spegla populationen. Andelen juniorer i föreningen är
+
+$$ \\frac{90}{240} = 0{,}375 $$
+
+Samma andel av de 40 i stickprovet ska vara juniorer:
+
+$$ 0{,}375 \\cdot 40 = 15 $$
+
+**Svar:** 15 juniorer`,
+        },
+        {
+            level: 1,
+            question: `Saga vill undersöka hur mycket elever på hennes skola sover. Hon skriver följande fråga i en enkät:
+
+Hur många timmar sover du en vanlig natt?
+
+- 4–5 timmar
+- 6–7 timmar
+- 8–9 timmar
+
+Den som svarar ska kryssa i ett av alternativen.
+
+Vilka problem finns med svarsalternativen?`,
+            solution: `Svarsalternativen täcker inte in alla möjliga svar, och det leder till **mätfel**:
+
+- Den som sover mindre än 4 timmar eller mer än 9 timmar har inget alternativ att kryssa i.
+- Det finns luckor mellan alternativen. Den som sover 5,5 timmar eller 7,5 timmar passar inte in i något av dem.
+
+Alternativen kan i stället skrivas så att de tillsammans täcker alla tider utan luckor, till exempel "mindre än 6 timmar", "6 till 8 timmar" och "mer än 8 timmar".
+
+**Svar:** Alternativen täcker inte alla svar. Det saknas alternativ för mindre än 4 och mer än 9 timmar, och tider som 5,5 eller 7,5 timmar hamnar mellan alternativen.`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `En förening skickade en enkät till alla sina 400 medlemmar med frågan "Vill du att medlemstidningen bara ska ges ut digitalt?". Diagrammet visar hur de som svarade fördelade sig.
+
+<svg viewBox="0 0 360 216" width="526" height="316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stapeldiagram över svaren. Ja: 176 svar, Nej: 112 svar, Vet ej: 32 svar."><g stroke="#0f1620" stroke-opacity="0.14" stroke-width="1"><line x1="52" y1="30" x2="340" y2="30"/><line x1="52" y1="70" x2="340" y2="70"/><line x1="52" y1="110" x2="340" y2="110"/><line x1="52" y1="150" x2="340" y2="150"/></g><rect x="87" y="49.2" width="56" height="140.8" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="172" y="100.4" width="56" height="89.6" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="257" y="164.4" width="56" height="25.6" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><line x1="52" y1="30" x2="52" y2="190" stroke="#0f1620" stroke-width="1.5"/><line x1="52" y1="190" x2="340" y2="190" stroke="#0f1620" stroke-width="1.5"/><g font-size="13" fill="#0f1620" text-anchor="end"><text x="46" y="194.5">0</text><text x="46" y="154.5">50</text><text x="46" y="114.5">100</text><text x="46" y="74.5">150</text><text x="46" y="34.5">200</text></g><g font-size="13" fill="#0f1620" text-anchor="middle"><text x="115" y="43.2">176</text><text x="200" y="94.4">112</text><text x="285" y="158.4">32</text><text x="115" y="207">Ja</text><text x="200" y="207">Nej</text><text x="285" y="207">Vet ej</text></g><text x="8" y="13" font-size="13" fill="#0f1620">Antal svar</text></svg>
+
+a) Hur stor andel av dem som svarade ville att tidningen bara ska ges ut digitalt? Ange svaret i procent.<br>b) Hur stort var svarsbortfallet? Ange svaret i procent.<br>c) Styrelsen skriver: "En majoritet av alla medlemmar vill att tidningen bara ska ges ut digitalt." Ta hänsyn till bortfallet och bestäm mellan vilka värden andelen ja av alla 400 medlemmar kan ligga. Kan styrelsen dra sin slutsats?`,
+            answer: { value: 64, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 55, unit: '%', etikett: 'andel ja bland de svarande' },
+                { del: 'b', value: 20, unit: '%', etikett: 'bortfall' },
+                { del: 'c', value: 44, unit: '%', etikett: 'undre gräns' },
+                { del: 'c', value: 64, unit: '%', etikett: 'övre gräns' },
+            ],
+            solution: `Ur diagrammet: 176 svarade ja, 112 nej och 32 vet ej.
+
+**a)** Antalet som svarade är
+
+$$ 176 + 112 + 32 = 320 $$
+
+Andelen ja bland dem är
+
+$$ \\frac{176}{320} = 0{,}55 = 55\\ \\% $$
+
+**Svar:** 55&nbsp;%
+
+**b)** Av 400 medlemmar svarade 320, så bortfallet är
+
+$$ 400 - 320 = 80 $$
+
+$$ \\frac{80}{400} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** 20&nbsp;%
+
+**c)** Den undre gränsen får vi om ingen i bortfallet vill ha en digital tidning. Då är fortfarande 176 av 400 för:
+
+$$ \\frac{176}{400} = 0{,}44 = 44\\ \\% $$
+
+Den övre gränsen får vi om alla 80 i bortfallet vill ha en digital tidning:
+
+$$ 176 + 80 = 256 $$
+
+$$ \\frac{256}{400} = 0{,}64 = 64\\ \\% $$
+
+Rimlighet: andelen 55&nbsp;% från a) ligger mellan gränserna, som den ska.
+
+En majoritet betyder mer än 50&nbsp;%. Den övre gränsen ligger över 50&nbsp;%, men den undre gränsen 44&nbsp;% ligger under. Det beror alltså på hur de 80 som inte svarade tycker, och det vet vi inte.
+
+**Svar:** Andelen ja av alla medlemmar ligger mellan 44&nbsp;% och 64&nbsp;%. Styrelsen kan inte säkert påstå att en majoritet vill ha en digital tidning, eftersom andelen kan vara så låg som 44&nbsp;%.`,
+        },
+        {
+            level: 2,
+            question: `Ett företag har 300 anställda: 180 arbetar i produktionen, 75 på kontoret och 45 på lagret. Företaget gör ett stratifierat urval med 40 anställda efter arbetsplats.<br>a) Hur många anställda ska väljas från varje arbetsplats?<br>b) Varför kan ett stratifierat urval vara bättre än ett obundet slumpmässigt urval i den här undersökningen?`,
+            answer: { value: 24, unit: 'st' },
+            delsvar: [
+                { del: 'a', value: 24, unit: 'st', etikett: 'produktionen' },
+                { del: 'a', value: 10, unit: 'st', etikett: 'kontoret' },
+                { del: 'a', value: 6, unit: 'st', etikett: 'lagret' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Varje arbetsplats ska ha lika stor andel i stickprovet som bland alla anställda. Andelen av de 300 multipliceras med 40:
+
+$$ \\text{Produktionen:} \\quad \\frac{180}{300} \\cdot 40 = 24 $$
+
+$$ \\text{Kontoret:} \\quad \\frac{75}{300} \\cdot 40 = 10 $$
+
+$$ \\text{Lagret:} \\quad \\frac{45}{300} \\cdot 40 = 6 $$
+
+Kontroll: $24 + 10 + 6 = 40$. Stämmer.
+
+**Svar:** 24 från produktionen, 10 från kontoret och 6 från lagret.
+
+**b)** Anställda på olika arbetsplatser kan ha olika arbetsvillkor och därför svara olika. Med ett obundet slumpmässigt urval kan det av en slump bli till exempel bara två från lagret, och då väger lagrets svar för lite. Det stratifierade urvalet ser till att varje arbetsplats är med i rätt proportion.
+
+**Svar:** Om arbetsplatsen kan påverka svaren garanterar det stratifierade urvalet att varje arbetsplats är representerad i rätt proportion, vilket ett slumpmässigt urval inte gör.`,
+        },
+        {
+            level: 2,
+            question: `Elevrådet vill veta vad eleverna tycker om att skolan har tagit bort fruktstunden. Tre förslag på enkätfrågor:
+
+| Förslag | Fråga |
+| --- | --- |
+| 1 | "Visst är det dåligt att skolan har tagit bort fruktstunden?" |
+| 2 | "Är det dåligt att skolan har tagit bort fruktstunden?" |
+| 3 | "Vill du att skolan ska ha fruktstund och längre raster?" |
+
+a) Förklara vad som är problemet med varje förslag.<br>b) Skriv en bättre fråga med svarsalternativ som täcker in alla möjliga svar.`,
+            solution: `**a)**
+
+- Förslag 1 är **mycket ledande**. "Visst är det …" talar om vilket svar som förväntas, och den svarande styrs mot ja.
+- Förslag 2 är **ledande**. Frågan nämner bara ordet "dåligt", vilket gör det lättare att hålla med än att säga emot.
+- Förslag 3 är en **dubbelfråga**: den frågar om två saker på en gång. Den som vill ha fruktstund men inte längre raster kan inte svara rätt, och svaret går inte att tolka.
+
+Alla tre ger **mätfel**, eftersom svaren inte mäter det elevrådet vill veta.
+
+**Svar:** Förslag 1 är mycket ledande, förslag 2 är ledande och förslag 3 frågar om två saker samtidigt.
+
+**b)** Frågan ska vara neutral och bara handla om en sak, och alternativen ska täcka in alla svar. Till exempel:
+
+"Vad tycker du om att fruktstunden har tagits bort?"
+
+- Bra
+- Varken bra eller dåligt
+- Dåligt
+- Vet inte
+
+**Svar:** Till exempel "Vad tycker du om att fruktstunden har tagits bort?" med alternativen bra, varken bra eller dåligt, dåligt och vet inte.`,
+        },
+        {
+            level: 2,
+            question: `En butik har ett kundregister med 1&nbsp;200 kunder, numrerade från 1 till 1&nbsp;200. Butiken vill göra ett systematiskt urval med 80 kunder genom att välja var *n*:te kund i registret.<br>a) Vilket värde ska *n* ha?<br>b) Den första kunden som väljs har nummer 7. Vilket nummer har den sista av de 80 kunderna?<br>c) Kunderna i registret står i bokstavsordning efter efternamn. Förklara varför urvalet inte blir helt slumpmässigt.`,
+            answer: { value: 1192, unit: '' },
+            delsvar: [
+                { del: 'a', value: 15, unit: '', etikett: '$n =$' },
+                { del: 'b', value: 1192, unit: '', etikett: 'kundnummer' },
+                { del: 'c' },
+            ],
+            solution: `**a)** De 1&nbsp;200 kunderna ska räcka till 80 valda, så steget mellan två valda kunder är
+
+$$ \\frac{1\\,200}{80} = 15 $$
+
+**Svar:** $n = 15$
+
+**b)** Den första valda har nummer 7, den andra $7 + 15 = 22$, den tredje $7 + 2 \\cdot 15 = 37$ och så vidare. Den 80:e valda ligger alltså 79 steg efter den första:
+
+$$ 7 + 79 \\cdot 15 = 7 + 1\\,185 = 1\\,192 $$
+
+Rimlighet: 1&nbsp;192 är högst 1&nbsp;200, och nästa steg hade gett 1&nbsp;207, som ligger utanför registret. Det stämmer att det blir precis 80 kunder.
+
+**Svar:** Nummer 1&nbsp;192
+
+**c)** När startnumret väl är valt bestämmer systemet alla övriga 79 kunder. Två kunder som står bredvid varandra i registret kan aldrig båda komma med, eftersom de valda alltid ligger 15 platser isär. I ett register i bokstavsordning står ofta personer med samma efternamn, till exempel familjemedlemmar, intill varandra, och högst en av dem kan väljas. Alla urval av 80 kunder är alltså inte lika sannolika, som de är i ett obundet slumpmässigt urval.
+
+**Svar:** Systemet bestämmer hela urvalet när startnumret är valt, så kunder som står nära varandra i listan kan aldrig väljas tillsammans. Urvalet är därför systematiskt och inte helt slumpmässigt.`,
+        },
+        {
+            level: 2,
+            question: `En skola har 900 elever. I en stickprovsundersökning med 150 slumpmässigt valda elever svarade 48 att de cyklar till skolan.<br>a) Hur stor andel av eleverna i stickprovet cyklar till skolan? Ange svaret i procent.<br>b) Uppskatta hur många av skolans 900 elever som cyklar till skolan.<br>c) En annan elev gör samma undersökning men frågar bara eleverna som står vid cykelstället på morgonen. Vad händer med resultatet, och vad kallas felet?`,
+            answer: { value: 288, unit: 'st' },
+            delsvar: [
+                { del: 'a', value: 32, unit: '%', etikett: 'andel som cyklar' },
+                { del: 'b', value: 288, unit: 'st', etikett: 'antal elever' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Andelen i stickprovet är
+
+$$ \\frac{48}{150} = 0{,}32 = 32\\ \\% $$
+
+**Svar:** 32&nbsp;%
+
+**b)** Stickprovet är slumpmässigt valt, så vi antar att andelen är ungefär lika stor bland alla skolans elever:
+
+$$ 0{,}32 \\cdot 900 = 288 $$
+
+Ett stickprov ger bara en uppskattning, så det verkliga antalet kan skilja sig något från 288.
+
+**Svar:** Cirka 288 elever
+
+**c)** Vid cykelstället står nästan bara elever som cyklar. Andelen som cyklar blir därför mycket större i det urvalet än bland alla elever, och uppskattningen blir alldeles för hög. Urvalet representerar inte populationen, och det kallas **urvalsfel**.
+
+**Svar:** Andelen och antalet som cyklar blir för stora, eftersom urvalet bara når cyklister. Felet är ett urvalsfel.`,
+        },
+        {
+            level: 2,
+            question: `En kommun skickade en enkät om ett nytt badhus till 600 invånare. Bland dem som svarade var 45&nbsp;% positiva till badhuset, vilket motsvarade 216 personer.<br>a) Hur många svarade på enkäten?<br>b) Hur stort var svarsbortfallet? Ange svaret i procent.<br>c) Hur många av dem som inte svarade hade behövt vara positiva för att precis hälften av alla 600 tillfrågade skulle vara positiva?`,
+            answer: { value: 84, unit: 'st' },
+            delsvar: [
+                { del: 'a', value: 480, unit: 'st', etikett: 'antal svarande' },
+                { del: 'b', value: 20, unit: '%', etikett: 'bortfall' },
+                { del: 'c', value: 84, unit: 'st', etikett: 'positiva i bortfallet' },
+            ],
+            solution: `**a)** Antalet som svarade är okänt. Kalla det $x$. Andelen 45&nbsp;% av de svarande är 216 personer, så
+
+$$ 0{,}45x = 216 $$
+
+$$ \\frac{0{,}45x}{\\boldsymbol{0{,}45}} = \\frac{216}{\\boldsymbol{0{,}45}} $$
+
+$$ x = 480 $$
+
+Kontroll: $0{,}45 \\cdot 480 = 216$. Stämmer.
+
+**Svar:** 480 personer
+
+**b)** Bortfallet är de tillfrågade som inte svarade:
+
+$$ 600 - 480 = 120 $$
+
+Det procentuella bortfallet räknas av alla 600 som fick enkäten:
+
+$$ \\frac{120}{600} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** 20&nbsp;%
+
+**c)** Hälften av alla 600 tillfrågade är
+
+$$ 0{,}5 \\cdot 600 = 300 $$
+
+Av de svarande är 216 positiva. Resten av de 300 måste finnas bland dem som inte svarade:
+
+$$ 300 - 216 = 84 $$
+
+Rimlighet: bortfallet är 120 personer, så 84 av dem är möjligt. Det är 70&nbsp;% av bortfallet, alltså en betydligt större andel än de 45&nbsp;% bland de svarande.
+
+**Svar:** 84 personer`,
+        },
+        {
+            level: 2,
+            question: `En kommun vill veta hur stor andel av invånarna som vill ha fler laddplatser för elbilar. Två undersökningar görs.<br>Undersökning A: 200 slumpmässigt valda invånare får en enkät. 190 svarar, och 60&nbsp;% av dem svarar ja.<br>Undersökning B: Kommunen lägger ut frågan på sin webbplats, där vem som helst kan svara. 2&nbsp;400 svarar, och 80&nbsp;% av dem svarar ja.<br>a) Ta hänsyn till bortfallet i undersökning A. Mellan vilka värden kan andelen ja av de 200 tillfrågade ligga? Ange gränserna i procent.<br>b) Undersökning B har mer än tolv gånger så många svar som undersökning A. Vilken av undersökningarna ger ändå den säkraste bilden av alla invånare? Motivera.`,
+            answer: { value: 57, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 57, unit: '%', etikett: 'undre gräns' },
+                { del: 'a', value: 62, unit: '%', etikett: 'övre gräns' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Antalet ja bland de 190 som svarade är
+
+$$ 0{,}60 \\cdot 190 = 114 $$
+
+Bortfallet är $200 - 190 = 10$ personer.
+
+Den undre gränsen får vi om ingen i bortfallet skulle svara ja:
+
+$$ \\frac{114}{200} = 0{,}57 = 57\\ \\% $$
+
+Den övre gränsen får vi om alla 10 i bortfallet skulle svara ja:
+
+$$ \\frac{114 + 10}{200} = \\frac{124}{200} = 0{,}62 = 62\\ \\% $$
+
+**Svar:** Mellan 57&nbsp;% och 62&nbsp;%.
+
+**b)** I undersökning B väljer de svarande själva att delta. Den som bryr sig mycket om laddplatser, till exempel den som redan har en elbil, söker troligen upp frågan, medan den som inte bryr sig låter bli. De som svarar representerar därför inte alla invånare, och det är ett **urvalsfel**. Fler svar tar inte bort ett sådant fel: 2&nbsp;400 personer som valt sig själva ger fortfarande en skev bild.
+
+I undersökning A är urvalet slumpmässigt och bortfallet litet, bara 5&nbsp;%. Även med hänsyn till bortfallet ligger andelen ja mellan 57&nbsp;% och 62&nbsp;%.
+
+**Svar:** Undersökning A ger den säkraste bilden. Urvalet är slumpmässigt och bortfallet litet, medan de svarande i undersökning B har valt sig själva och därför inte representerar alla invånare.`,
+        },
     ],
 
     'ma1c-5.2': [
@@ -119109,7 +119399,7 @@ Kontroll med b): $q = \\dfrac{260}{400} = 0{,}65$ ger $p = 2 \\cdot 0{,}65 - 1 =
                 `Stickprov`,
             ],
             correct: 2,
-            solution: `Resultatet ± felmarginalen ger **konfidensintervallet** — det intervall som det verkliga värdet med 95 % säkerhet ligger i.
+            solution: `Resultatet ± felmarginalen ger **konfidensintervallet**, det intervall som det verkliga värdet med 95 % säkerhet ligger i.
 
 **Svar:** Konfidensintervall`,
         },
@@ -119141,30 +119431,30 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\frac{50(100 - 50)}{100}} = 1{,}96 \\cdot \\sqrt{25
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `I en undersökning med 400 tillfrågade svarade 60 % ja. Beräkna felmarginalen. Avrunda till en decimal.`,
             answer: { value: 4.8, unit: '%', tol: 0.01 },
             solution: `Insättning av $p = 60$ och $n = 400$:
 
 $$ f = 1{,}96 \\cdot \\sqrt{\\frac{60(100 - 60)}{400}} = 1{,}96 \\cdot \\sqrt{\\frac{2\\ 400}{400}} = 1{,}96 \\cdot \\sqrt{6} = 4{,}80\\ldots \\approx 4{,}8\\ \\% $$
 
-Jämför med genomgångens exempel ($n = 100$ gav 9,6 %) — fyra gånger fler tillfrågade halverade felmarginalen.
+Jämför med genomgångens exempel ($n = 100$ gav 9,6 %). Fyra gånger fler tillfrågade halverade felmarginalen.
 
 **Svar:** 4,8 %`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Ett parti fick 8,2 % i en väljarundersökning med felmarginalen 1,1 procentenheter. I nästa mätning fick partiet 9,0 %. Är ökningen statistiskt säkerställd?`,
             choices: [
-                `Nej — opinionsmätningar kan aldrig säkerställas`,
-                `Ja — 9,0 % är större än 8,2 %`,
-                `Nej — 9,0 % ligger inom konfidensintervallet 7,1–9,3 %`,
-                `Ja — alla förändringar över 0,5 procentenheter är signifikanta`,
+                `Nej, opinionsmätningar kan aldrig säkerställas`,
+                `Ja, 9,0 % är större än 8,2 %`,
+                `Nej, 9,0 % ligger inom konfidensintervallet 7,1–9,3 %`,
+                `Ja, alla förändringar över 0,5 procentenheter är signifikanta`,
             ],
             correct: 2,
-            solution: `Konfidensintervallet kring första mätningen är $8{,}2\\ \\% \\pm 1{,}1\\ \\%$, det vill säga 7,1 % till 9,3 %. Det nya värdet 9,0 % ligger INOM intervallet — förändringen kan bero på slumpen.
+            solution: `Konfidensintervallet kring första mätningen är $8{,}2\\ \\% \\pm 1{,}1\\ \\%$, det vill säga 7,1 % till 9,3 %. Det nya värdet 9,0 % ligger INOM intervallet, så förändringen kan bero på slumpen.
 
-**Svar:** Nej — förändringen är inte statistiskt säkerställd.`,
+**Svar:** Nej, förändringen är inte statistiskt säkerställd.`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
@@ -119473,6 +119763,362 @@ Ett mindre $n$ ger en större felmarginal, så vi avrundar **uppåt**. Kontroll:
 
 **Generell slutsats:** när resultatet inte är känt i förväg planerar man stickprovet för $p = 50\\ \\%$. Det är därför många opinionsmätningar har drygt 1&nbsp;000 svarande och anger felmarginalen ”högst 3 procentenheter”.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `En glassfabrik tar fram en ny smak och börjar bara sälja den om minst 5&nbsp;% av kunderna vill köpa den. I en undersökning med 2&nbsp;000 slumpvis utvalda kunder svarade 7,0&nbsp;% att de skulle köpa den nya smaken.<br>a) Beräkna felmarginalen. Svara i procentenheter med en decimal.<br>b) Kan fabriken med 95&nbsp;% säkerhet säga att minst 5&nbsp;% av kunderna vill köpa smaken? Motivera.`,
+            answer: { value: 1.1, unit: 'procentenheter' },
+            delsvar: [
+                { del: 'a', value: 1.1, unit: 'procentenheter', tol: 0.03 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi ställer upp formeln för felmarginal:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{p(100 - p)}{n}} $$
+
+$$ \\left[\\begin{array}{l} p = 7{,}0\\ \\% \\\\ n = 2\\ 000 \\end{array}\\right. $$
+
+Insättning ger
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{7{,}0(100 - 7{,}0)}{2\\ 000}} = 1{,}96 \\cdot \\sqrt{\\frac{651}{2\\ 000}} = 1{,}96 \\cdot \\sqrt{0{,}3255} = 1{,}118\\ldots \\approx 1{,}1 $$
+
+Felmarginalen räknas i procentenheter, eftersom $p$ sattes in i procent.
+
+**Svar:** 1,1 procentenheter
+
+**b)** Konfidensintervallet är resultatet plus och minus felmarginalen:
+
+$$ \\left[\\begin{array}{l} \\text{Undre gräns} = 7{,}0 - 1{,}1 = 5{,}9\\ \\% \\\\ \\text{Övre gräns} = 7{,}0 + 1{,}1 = 8{,}1\\ \\% \\end{array}\\right. $$
+
+Hela intervallet ligger över 5 %. Även den undre gränsen, 5,9 %, är större än 5 %.
+
+**Svar:** Ja. Andelen ligger med 95 % säkerhet mellan 5,9 % och 8,1 %, alltså över 5 %.`,
+        },
+        {
+            level: 1,
+            question: `Av 250 tillfrågade elever svarade 85 att de tränar minst tre gånger i veckan.<br>a) Hur många procent av de tillfrågade tränar minst tre gånger i veckan?<br>b) Beräkna felmarginalen. Svara i procentenheter med en decimal.`,
+            answer: { value: 5.9, unit: 'procentenheter' },
+            delsvar: [
+                { del: 'a', value: 34, unit: '%' },
+                { del: 'b', value: 5.9, unit: 'procentenheter', tol: 0.02 },
+            ],
+            solution: `**a)** Andelen är antalet som svarade ja delat med antalet tillfrågade:
+
+$$ \\frac{85}{250} = 0{,}34 = 34\\ \\% $$
+
+**Svar:** 34 %
+
+**b)** Vi ställer upp formeln för felmarginal:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{p(100 - p)}{n}} $$
+
+$$ \\left[\\begin{array}{l} p = 34\\ \\% \\\\ n = 250 \\end{array}\\right. $$
+
+Insättning ger
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{34(100 - 34)}{250}} = 1{,}96 \\cdot \\sqrt{\\frac{2\\ 244}{250}} = 1{,}96 \\cdot \\sqrt{8{,}976} = 5{,}872\\ldots \\approx 5{,}9 $$
+
+**Svar:** 5,9 procentenheter`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar resultatet av en undersökning som en punkt, och konfidensintervallet som ett streck med ändmarkeringar.
+
+<svg viewBox="0 0 460 88" width="664" height="127" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="En tallinje från 40 till 60 procent med ett markerat konfidensintervall. En punkt visar undersökningens resultat och strecket åt båda håll visar felmarginalen."><line x1="20" y1="62" x2="440" y2="62" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="440,57.5 450,62 440,66.5" fill="#0f1620"/><line x1="30" y1="56" x2="30" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="30" y="83" font-size="13" text-anchor="middle" fill="#0f1620">40</text><line x1="50" y1="58" x2="50" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="70" y1="56" x2="70" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="70" y="83" font-size="13" text-anchor="middle" fill="#0f1620">42</text><line x1="90" y1="58" x2="90" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="110" y1="56" x2="110" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="110" y="83" font-size="13" text-anchor="middle" fill="#0f1620">44</text><line x1="130" y1="58" x2="130" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="150" y1="56" x2="150" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="150" y="83" font-size="13" text-anchor="middle" fill="#0f1620">46</text><line x1="170" y1="58" x2="170" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="190" y1="56" x2="190" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="190" y="83" font-size="13" text-anchor="middle" fill="#0f1620">48</text><line x1="210" y1="58" x2="210" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="230" y1="56" x2="230" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="230" y="83" font-size="13" text-anchor="middle" fill="#0f1620">50</text><line x1="250" y1="58" x2="250" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="270" y1="56" x2="270" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="270" y="83" font-size="13" text-anchor="middle" fill="#0f1620">52</text><line x1="290" y1="58" x2="290" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="310" y1="56" x2="310" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="310" y="83" font-size="13" text-anchor="middle" fill="#0f1620">54</text><line x1="330" y1="58" x2="330" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="350" y1="56" x2="350" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="350" y="83" font-size="13" text-anchor="middle" fill="#0f1620">56</text><line x1="370" y1="58" x2="370" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="390" y1="56" x2="390" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="390" y="83" font-size="13" text-anchor="middle" fill="#0f1620">58</text><line x1="410" y1="58" x2="410" y2="66" stroke="#0f1620" stroke-width="1"/><line x1="430" y1="56" x2="430" y2="68" stroke="#0f1620" stroke-width="1.3"/><text x="430" y="83" font-size="13" text-anchor="middle" fill="#0f1620">60</text><line x1="90" y1="30" x2="290" y2="30" stroke="#2563c9" stroke-width="2.6" stroke-linecap="butt"/><line x1="90" y1="21" x2="90" y2="39" stroke="#2563c9" stroke-width="2.6"/><line x1="290" y1="21" x2="290" y2="39" stroke="#2563c9" stroke-width="2.6"/><circle cx="190" cy="30" r="5.5" fill="#2563c9"/><text x="452" y="46" font-size="13" text-anchor="end" fill="#0f1620">Andel (%)</text></svg>
+
+a) Vilket resultat fick undersökningen?&emsp;&emsp;b) Hur stor är felmarginalen?`,
+            answer: { value: 5, unit: 'procentenheter' },
+            delsvar: [
+                { del: 'a', value: 48, unit: '%' },
+                { del: 'b', value: 5, unit: 'procentenheter' },
+            ],
+            solution: `**a)** Resultatet är punkten mitt i intervallet. Den ligger vid 48 på tallinjen.
+
+**Svar:** 48 %
+
+**b)** Konfidensintervallet går från 43 % till 53 %. Felmarginalen är avståndet från resultatet till en av intervallets gränser:
+
+$$ 53 - 48 = 5 \\qquad 48 - 43 = 5 $$
+
+Båda gränserna ligger lika långt från resultatet, som de ska.
+
+**Svar:** 5 procentenheter`,
+        },
+        {
+            level: 1,
+            question: `I en mätning sa 45&nbsp;% av de tillfrågade att de litar på nyheterna i tv. Felmarginalen var 3 procentenheter. Ett år senare gjordes en ny mätning. Vilket av resultaten nedan skulle betyda en statistiskt säkerställd ökning?`,
+            choices: [
+                `46 %`,
+                `47,5 %`,
+                `48 %`,
+                `49 %`,
+            ],
+            correct: 3,
+            solution: `Enligt tumregeln är en förändring statistiskt säkerställd om den är större än felmarginalen, här 3 procentenheter. Ökningen jämfört med 45 % blir
+
+| Nytt resultat | Ökning | Större än 3? |
+|---|---|---|
+| 46 % | 1 procentenhet | Nej |
+| 47,5 % | 2,5 procentenheter | Nej |
+| 48 % | 3 procentenheter | Nej, lika stor |
+| 49 % | 4 procentenheter | Ja |
+
+Bara 49 % ligger utanför konfidensintervallet 42 % till 48 %.
+
+**Svar:** 49 %`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `En skola frågade 800 slumpvis utvalda gymnasieelever i kommunen om de äter frukost varje dag. 248 svarade ja. Rektorn säger att undersökningen visar att minst en tredjedel av kommunens gymnasieelever äter frukost varje dag.<br>a) Bestäm konfidensintervallet för andelen elever som äter frukost varje dag. Svara i procent med en decimal.<br>b) Har rektorn stöd för sitt påstående? Motivera.`,
+            answer: { value: 34.2, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 27.8, unit: '%', etikett: 'undre gräns', tol: 0.01 },
+                { del: 'a', value: 34.2, unit: '%', etikett: 'övre gräns', tol: 0.01 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Först behövs andelen i procent:
+
+$$ p = \\dfrac{248}{800} = 0{,}31 = 31\\ \\% $$
+
+Vi ställer upp formeln för felmarginal:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{p(100 - p)}{n}} $$
+
+$$ \\left[\\begin{array}{l} p = 31\\ \\% \\\\ n = 800 \\end{array}\\right. $$
+
+Insättning ger
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{31(100 - 31)}{800}} = 1{,}96 \\cdot \\sqrt{\\frac{2\\ 139}{800}} = 1{,}96 \\cdot \\sqrt{2{,}67375} = 3{,}204\\ldots $$
+
+Konfidensintervallet är resultatet plus och minus felmarginalen. Vi räknar med det oavrundade värdet:
+
+$$ \\left[\\begin{array}{l} \\text{Undre gräns} = 31 - 3{,}204\\ldots = 27{,}795\\ldots \\approx 27{,}8\\ \\% \\\\ \\text{Övre gräns} = 31 + 3{,}204\\ldots = 34{,}204\\ldots \\approx 34{,}2\\ \\% \\end{array}\\right. $$
+
+Rimlighet: 31 % ligger mitt i intervallet, och felmarginalen på drygt 3 procentenheter är rimlig för 800 svar.
+
+**Svar:** Mellan 27,8 % och 34,2 %.
+
+**b)** En tredjedel i procent är
+
+$$ \\dfrac{1}{3} = 0{,}333\\ldots \\approx 33{,}3\\ \\% $$
+
+Påståendet ”minst en tredjedel” betyder att andelen är 33,3 % eller mer. Andelen ligger med 95 % säkerhet någonstans mellan 27,8 % och 34,2 %. Det mesta av intervallet, från 27,8 % till 33,3 %, ligger under en tredjedel. Det verkliga värdet kan alltså mycket väl vara mindre än en tredjedel.
+
+**Svar:** Nej. En tredjedel, 33,3 %, ligger inom konfidensintervallet, men det gör också värden under en tredjedel. Undersökningen kan därför inte visa att minst en tredjedel äter frukost varje dag.`,
+        },
+        {
+            level: 2,
+            question: `En idrottsförening frågade 500 slumpvis utvalda invånare om de motionerar varje vecka, och 42&nbsp;% svarade ja. Ett år senare ska samma fråga ställas till 500 nya invånare. Föreningen hoppas kunna visa en statistiskt säkerställd ökning.<br>a) Hur många procent måste minst svara ja i den nya undersökningen?<br>b) Hur många av de 500 nya tillfrågade måste då minst svara ja?`,
+            answer: { value: 232, unit: 'personer' },
+            delsvar: [
+                { del: 'a', value: 46.3, unit: '%', tol: 0.01 },
+                { del: 'b', value: 232, unit: 'personer' },
+            ],
+            solution: `Enligt tumregeln är en ökning statistiskt säkerställd om den är större än felmarginalen i den första undersökningen. Vi börjar därför med att beräkna den felmarginalen.
+
+**a)** Vi ställer upp formeln för felmarginal:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{p(100 - p)}{n}} $$
+
+$$ \\left[\\begin{array}{l} p = 42\\ \\% \\\\ n = 500 \\end{array}\\right. $$
+
+Insättning ger
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{42(100 - 42)}{500}} = 1{,}96 \\cdot \\sqrt{\\frac{2\\ 436}{500}} = 1{,}96 \\cdot \\sqrt{4{,}872} = 4{,}326\\ldots $$
+
+Ökningen måste vara större än 4,326... procentenheter. Den nya andelen måste alltså ligga över konfidensintervallets övre gräns:
+
+$$ 42 + 4{,}326\\ldots = 46{,}326\\ldots \\approx 46{,}3 $$
+
+**Svar:** Mer än 46,3 %
+
+**b)** Antalet som svarar ja är andelen gånger antalet tillfrågade. Vi räknar med det oavrundade värdet:
+
+$$ 0{,}46326\\ldots \\cdot 500 = 231{,}6\\ldots $$
+
+Antalet personer måste vara ett heltal och större än 231,6... Med 231 personer blir andelen $\\dfrac{231}{500} = 46{,}2\\ \\%$, vilket är för lite. Med 232 personer blir andelen $\\dfrac{232}{500} = 46{,}4\\ \\%$, som ligger över gränsen.
+
+**Svar:** Minst 232 personer`,
+        },
+        {
+            level: 2,
+            question: `Tre undersökningar har gjorts med slumpvis utvalda personer.
+
+| Undersökning | Antal tillfrågade $n$ | Resultat $p$ |
+|---|---|---|
+| A | 400 | 50 % |
+| B | 1&nbsp;000 | 10 % |
+| C | 2&nbsp;500 | 50 % |
+
+a) Beräkna felmarginalen för varje undersökning. Svara i procentenheter med en decimal.<br>b) B har färre tillfrågade än C men ändå minst felmarginal. Förklara med hjälp av formeln varför.`,
+            answer: { value: 1.9, unit: 'procentenheter' },
+            delsvar: [
+                { del: 'a', value: 4.9, unit: 'procentenheter', etikett: 'A', tol: 0.02 },
+                { del: 'a', value: 1.9, unit: 'procentenheter', etikett: 'B', tol: 0.03 },
+                { del: 'a', value: 2.0, unit: 'procentenheter', etikett: 'C', tol: 0.03 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi använder formeln för felmarginal för varje undersökning:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{p(100 - p)}{n}} $$
+
+Undersökning A, med $p = 50$ och $n = 400$:
+
+$$ f_A = 1{,}96 \\cdot \\sqrt{\\frac{50(100 - 50)}{400}} = 1{,}96 \\cdot \\sqrt{6{,}25} = 1{,}96 \\cdot 2{,}5 = 4{,}9 $$
+
+Undersökning B, med $p = 10$ och $n = 1\\ 000$:
+
+$$ f_B = 1{,}96 \\cdot \\sqrt{\\frac{10(100 - 10)}{1\\ 000}} = 1{,}96 \\cdot \\sqrt{0{,}9} = 1{,}859\\ldots \\approx 1{,}9 $$
+
+Undersökning C, med $p = 50$ och $n = 2\\ 500$:
+
+$$ f_C = 1{,}96 \\cdot \\sqrt{\\frac{50(100 - 50)}{2\\ 500}} = 1{,}96 \\cdot \\sqrt{1} = 1{,}96 \\approx 2{,}0 $$
+
+**Svar:** A 4,9 procentenheter&emsp;&emsp;B 1,9 procentenheter&emsp;&emsp;C 2,0 procentenheter
+
+**b)** Felmarginalen beror inte bara på $n$ utan också på täljaren $p(100 - p)$. Den är som störst när $p = 50$, eftersom $50 \\cdot 50 = 2\\ 500$. För B är täljaren bara $10 \\cdot 90 = 900$, och det väger upp att B har färre tillfrågade än C:
+
+$$ \\frac{900}{1\\ 000} = 0{,}9 \\qquad \\frac{2\\ 500}{2\\ 500} = 1 $$
+
+Kvoten under rottecknet blir alltså mindre för B än för C.
+
+**Svar:** Täljaren $p(100 - p)$ är mycket mindre när $p = 10$ än när $p = 50$. Det gör kvoten under rottecknet mindre för B än för C, trots att B har färre tillfrågade.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar resultat och konfidensintervall från två undersökningar om hur stor andel av kommunens invånare som åker kollektivt till jobbet.
+
+<svg viewBox="0 0 500 126" width="664" height="167" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Två konfidensintervall ovanför en gemensam tallinje från 30 till 50 procent, ett för år 2024 och ett för år 2025. Punkterna visar resultaten."><line x1="60" y1="100" x2="480" y2="100" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="480,95.5 490,100 480,104.5" fill="#0f1620"/><line x1="70" y1="94" x2="70" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="70" y="121" font-size="13" text-anchor="middle" fill="#0f1620">30</text><line x1="90" y1="96" x2="90" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="110" y1="94" x2="110" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="110" y="121" font-size="13" text-anchor="middle" fill="#0f1620">32</text><line x1="130" y1="96" x2="130" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="150" y1="94" x2="150" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="150" y="121" font-size="13" text-anchor="middle" fill="#0f1620">34</text><line x1="170" y1="96" x2="170" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="190" y1="94" x2="190" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="190" y="121" font-size="13" text-anchor="middle" fill="#0f1620">36</text><line x1="210" y1="96" x2="210" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="230" y1="94" x2="230" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="230" y="121" font-size="13" text-anchor="middle" fill="#0f1620">38</text><line x1="250" y1="96" x2="250" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="270" y1="94" x2="270" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="270" y="121" font-size="13" text-anchor="middle" fill="#0f1620">40</text><line x1="290" y1="96" x2="290" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="310" y1="94" x2="310" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="310" y="121" font-size="13" text-anchor="middle" fill="#0f1620">42</text><line x1="330" y1="96" x2="330" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="350" y1="94" x2="350" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="350" y="121" font-size="13" text-anchor="middle" fill="#0f1620">44</text><line x1="370" y1="96" x2="370" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="390" y1="94" x2="390" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="390" y="121" font-size="13" text-anchor="middle" fill="#0f1620">46</text><line x1="410" y1="96" x2="410" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="430" y1="94" x2="430" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="430" y="121" font-size="13" text-anchor="middle" fill="#0f1620">48</text><line x1="450" y1="96" x2="450" y2="104" stroke="#0f1620" stroke-width="1"/><line x1="470" y1="94" x2="470" y2="106" stroke="#0f1620" stroke-width="1.3"/><text x="470" y="121" font-size="13" text-anchor="middle" fill="#0f1620">50</text><line x1="170" y1="28" x2="290" y2="28" stroke="#2563c9" stroke-width="2.6" stroke-linecap="butt"/><line x1="170" y1="19" x2="170" y2="37" stroke="#2563c9" stroke-width="2.6"/><line x1="290" y1="19" x2="290" y2="37" stroke="#2563c9" stroke-width="2.6"/><circle cx="230" cy="28" r="5.5" fill="#2563c9"/><line x1="310" y1="64" x2="430" y2="64" stroke="#2563c9" stroke-width="2.6" stroke-linecap="butt"/><line x1="310" y1="55" x2="310" y2="73" stroke="#2563c9" stroke-width="2.6"/><line x1="430" y1="55" x2="430" y2="73" stroke="#2563c9" stroke-width="2.6"/><circle cx="370" cy="64" r="5.5" fill="#2563c9"/><text x="50" y="33" font-size="13" text-anchor="end" fill="#0f1620">2024</text><text x="50" y="69" font-size="13" text-anchor="end" fill="#0f1620">2025</text><text x="496" y="86" font-size="13" text-anchor="end" fill="#0f1620">Andel (%)</text></svg>
+
+a) Läs av resultatet och felmarginalen för båda åren.<br>b) Är ökningen från 2024 till 2025 statistiskt säkerställd? Motivera.`,
+            answer: { value: 3, unit: 'procentenheter' },
+            delsvar: [
+                { del: 'a', value: 38, unit: '%', etikett: 'resultat 2024' },
+                { del: 'a', value: 3, unit: 'procentenheter', etikett: 'felmarginal 2024' },
+                { del: 'a', value: 45, unit: '%', etikett: 'resultat 2025' },
+                { del: 'a', value: 3, unit: 'procentenheter', etikett: 'felmarginal 2025' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Resultatet är punkten mitt i varje intervall. Felmarginalen är avståndet från punkten till en av gränserna.
+
+År 2024 går intervallet från 35 % till 41 % med punkten vid 38 %:
+
+$$ 41 - 38 = 3 $$
+
+År 2025 går intervallet från 42 % till 48 % med punkten vid 45 %:
+
+$$ 48 - 45 = 3 $$
+
+**Svar:** 2024: resultatet 38 % och felmarginalen 3 procentenheter. 2025: resultatet 45 % och felmarginalen 3 procentenheter.
+
+**b)** Ökningen är
+
+$$ 45 - 38 = 7 $$
+
+alltså 7 procentenheter, vilket är större än felmarginalen 3 procentenheter. Det syns också i figuren: resultatet 45 % ligger utanför 2024 års konfidensintervall, och de två intervallen överlappar inte alls.
+
+**Svar:** Ja. Ökningen på 7 procentenheter är större än felmarginalen, så den är statistiskt säkerställd.`,
+        },
+        {
+            level: 2,
+            question: `Av 1&nbsp;500 slumpvis utvalda personer svarade 82&nbsp;% ja och 18&nbsp;% nej på frågan om de har ett bibliotekskort.<br>a) Beräkna felmarginalen för andelen som svarade ja. Svara i procentenheter med en decimal.<br>b) Visa att felmarginalen för andelen som svarade nej blir lika stor, och förklara med hjälp av formeln varför det alltid blir så.`,
+            answer: { value: 1.9, unit: 'procentenheter' },
+            delsvar: [
+                { del: 'a', value: 1.9, unit: 'procentenheter', tol: 0.03 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi ställer upp formeln för felmarginal:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{p(100 - p)}{n}} $$
+
+$$ \\left[\\begin{array}{l} p = 82\\ \\% \\\\ n = 1\\ 500 \\end{array}\\right. $$
+
+Insättning ger
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{82(100 - 82)}{1\\ 500}} = 1{,}96 \\cdot \\sqrt{\\frac{1\\ 476}{1\\ 500}} = 1{,}96 \\cdot \\sqrt{0{,}984} = 1{,}944\\ldots \\approx 1{,}9 $$
+
+**Svar:** 1,9 procentenheter
+
+**b)** För andelen nej är $p = 18$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{18(100 - 18)}{1\\ 500}} = 1{,}96 \\cdot \\sqrt{\\frac{1\\ 476}{1\\ 500}} = 1{,}944\\ldots \\approx 1{,}9 $$
+
+Täljaren blir $18 \\cdot 82$ i stället för $82 \\cdot 18$, alltså samma produkt. Generellt gäller att om andelen ja är $p$ så är andelen nej $100 - p$. Sätter man in $100 - p$ i formeln blir täljaren
+
+$$ (100 - p)(100 - (100 - p)) = (100 - p) \\cdot p $$
+
+vilket är samma produkt som för andelen ja, bara med faktorerna i omvänd ordning.
+
+**Svar:** Felmarginalen för andelen nej blir också 1,9 procentenheter. Det blir alltid så, eftersom täljaren $p(100 - p)$ ger samma värde för $p$ och för $100 - p$.`,
+        },
+        {
+            level: 2,
+            question: `I en undersökning om läsvanor svarade 600 slumpvis utvalda personer, 400 kvinnor och 200 män. Av kvinnorna svarade 40&nbsp;% att de läst en bok den senaste månaden, och av männen 30&nbsp;%.<br>a) Hur många procent av alla 600 svarade att de läst en bok den senaste månaden? Svara med en decimal.<br>b) Beräkna felmarginalen för resultatet i a). Svara i procentenheter med en decimal.`,
+            answer: { value: 3.9, unit: 'procentenheter' },
+            delsvar: [
+                { del: 'a', value: 36.7, unit: '%', tol: 0.01 },
+                { del: 'b', value: 3.9, unit: 'procentenheter', tol: 0.03 },
+            ],
+            solution: `**a)** Grupperna är olika stora, så andelen för alla är inte medelvärdet av 40 % och 30 %. Vi räknar i stället ut hur många personer i varje grupp som svarade att de läst en bok:
+
+$$ \\left[\\begin{array}{l} \\text{Kvinnor: } 0{,}40 \\cdot 400 = 160 \\\\ \\text{Män: } 0{,}30 \\cdot 200 = 60 \\end{array}\\right. $$
+
+Sammanlagt svarade $160 + 60 = 220$ av de 600 tillfrågade att de läst en bok. Andelen är
+
+$$ p = \\dfrac{220}{600} = 0{,}3666\\ldots = 36{,}66\\ldots\\ \\% \\approx 36{,}7\\ \\% $$
+
+Rimlighet: andelen ligger närmare 40 % än 30 %, eftersom det finns dubbelt så många kvinnor som män i undersökningen.
+
+**Svar:** 36,7 %
+
+**b)** Vi ställer upp formeln för felmarginal:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{p(100 - p)}{n}} $$
+
+$$ \\left[\\begin{array}{l} p = 36{,}66\\ldots\\ \\% \\\\ n = 600 \\end{array}\\right. $$
+
+Insättning med det oavrundade värdet ger
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{36{,}66\\ldots(100 - 36{,}66\\ldots)}{600}} = 1{,}96 \\cdot \\sqrt{\\frac{2\\ 322{,}2\\ldots}{600}} = 1{,}96 \\cdot \\sqrt{3{,}870\\ldots} = 3{,}855\\ldots \\approx 3{,}9 $$
+
+**Svar:** 3,9 procentenheter`,
+        },
+        {
+            level: 2,
+            question: `På en skola gick eller cyklade 20&nbsp;% av eleverna till skolan år 2023. År 2024 var andelen 25&nbsp;%. Skoltidningen skriver: ”Andelen som går eller cyklar har ökat med 5&nbsp;%.”<br>a) Vad är fel i tidningens formulering? Ange ökningen både i procentenheter och i procent.<br>b) Andelen år 2023 byggde på en undersökning med 400 slumpvis utvalda elever. Är ökningen statistiskt säkerställd? Motivera.`,
+            answer: { value: 25, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 5, unit: 'procentenheter' },
+                { del: 'a', value: 25, unit: '%' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Skillnaden mellan andelarna räknas i procentenheter:
+
+$$ 25 - 20 = 5 $$
+
+Andelen har alltså ökat med 5 procentenheter. Den procentuella ökningen räknas i stället i förhållande till det gamla värdet 20 %. Förändringsfaktorn är
+
+$$ \\dfrac{25}{20} = 1{,}25 $$
+
+vilket betyder en ökning med 25 %.
+
+**Svar:** Tidningen blandar ihop procent och procentenheter. Andelen har ökat med 5 procentenheter, vilket är en ökning med 25 %.
+
+**b)** Vi ställer upp formeln för felmarginal för undersökningen år 2023:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{p(100 - p)}{n}} $$
+
+$$ \\left[\\begin{array}{l} p = 20\\ \\% \\\\ n = 400 \\end{array}\\right. $$
+
+Insättning ger
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\frac{20(100 - 20)}{400}} = 1{,}96 \\cdot \\sqrt{\\frac{1\\ 600}{400}} = 1{,}96 \\cdot \\sqrt{4} = 1{,}96 \\cdot 2 = 3{,}92 $$
+
+Felmarginalen är alltså 3,92 procentenheter. Ökningen ska jämföras med felmarginalen i samma enhet, procentenheter. Ökningen på 5 procentenheter är större än 3,92 procentenheter, och 25 % ligger utanför konfidensintervallet 16,08 % till 23,92 %.
+
+**Svar:** Ja. Ökningen på 5 procentenheter är större än felmarginalen 3,9 procentenheter, så den är statistiskt säkerställd.`,
+        },
     ],
 
     'ma1c-5.3': [
@@ -119487,7 +120133,7 @@ Ett mindre $n$ ger en större felmarginal, så vi avrundar **uppåt**. Kontroll:
                 `Spridningsdiagram`,
             ],
             correct: 3,
-            solution: `I ett **spridningsdiagram** prickas värdeparen in som punkter — mönstret avslöjar om (och hur starkt) variablerna samvarierar.
+            solution: `I ett **spridningsdiagram** prickas värdeparen in som punkter. Mönstret avslöjar om (och hur starkt) variablerna samvarierar.
 
 **Svar:** Spridningsdiagram`,
         },
@@ -119515,7 +120161,7 @@ Ett mindre $n$ ger en större felmarginal, så vi avrundar **uppåt**. Kontroll:
                 `Ett orsakssamband mellan två variabler`,
             ],
             correct: 3,
-            solution: `Kausalitet betyder att den ena variabeln ORSAKAR förändringen i den andra — som att mammans gener (delvis) avgör dotterns längd.
+            solution: `Kausalitet betyder att den ena variabeln ORSAKAR förändringen i den andra, som att mammans gener (delvis) avgör dotterns längd.
 
 **Svar:** Ett orsakssamband mellan två variabler.`,
         },
@@ -119527,12 +120173,12 @@ Ett mindre $n$ ger en större felmarginal, så vi avrundar **uppåt**. Kontroll:
                 `Drunkningsolyckor orsakar glassförsäljning`,
                 `Glassätande orsakar drunkningsolyckor`,
                 `Korrelationen bevisar kausalitet`,
-                `Ett skensamband — båda orsakas av en tredje variabel (varmt väder)`,
+                `Ett skensamband: båda orsakas av en tredje variabel (varmt väder)`,
             ],
             correct: 3,
-            solution: `Korrelationen är verklig men kausaliteten saknas — varmt väder får BÅDE glassförsäljningen och badandet (och därmed olyckorna) att öka. Ett klassiskt **skensamband** med en bakomliggande tredje variabel.
+            solution: `Korrelationen är verklig men kausaliteten saknas. Varmt väder får BÅDE glassförsäljningen och badandet (och därmed olyckorna) att öka. Ett klassiskt **skensamband** med en bakomliggande tredje variabel.
 
-**Svar:** Ett skensamband — båda orsakas av varmt väder.`,
+**Svar:** Ett skensamband: båda orsakas av varmt väder.`,
         },
         {
             level: 2,
@@ -119544,7 +120190,7 @@ Ett mindre $n$ ger en större felmarginal, så vi avrundar **uppåt**. Kontroll:
                 `Äggkonsumtion och kriminalitet`,
             ],
             correct: 0,
-            solution: `Mer träning ORSAKAR bättre kondition — positiv korrelation med kausalitet.
+            solution: `Mer träning ORSAKAR bättre kondition. Det är positiv korrelation med kausalitet.
 
 Skostorlek/ordförråd hos barn samvarierar (båda växer med åldern) men är ett skensamband. Vägbredd/olyckor var genomgångens exempel på svag NEGATIV korrelation, och äggkonsumtion/kriminalitet på ingen korrelation alls.
 
@@ -119552,7 +120198,7 @@ Skostorlek/ordförråd hos barn samvarierar (båda växer med åldern) men är e
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En studie visar stark positiv korrelation mellan antalet brandbilar på plats och skadekostnaden vid bränder. Kalle drar slutsatsen: ”Skicka färre brandbilar, så minskar skadorna!” Vad är felet i resonemanget?`,
             choices: [
                 `Korrelationen är negativ, inte positiv`,
@@ -119595,7 +120241,7 @@ Jämför man i stället samma elever före och efter är det eleven själv som �
 **Generell slutsats:** när två variabler korrelerar finns tre möjligheter att pröva. Den första kan orsaka den andra, den andra kan orsaka den första, eller så kan en tredje variabel orsaka båda.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Tabellen visar ett barns längd vid olika åldrar. Punkterna ligger nära en rät linje, och en trendlinje ritas genom punkterna $(2, 89)$ och $(10, 137)$, där *x* är åldern i år och *y* är längden i cm.
 
 | Ålder (år) | 2 | 4 | 6 | 8 | 10 |
@@ -119831,6 +120477,299 @@ $$ \\dfrac{388 + 70}{500} = \\dfrac{458}{500} = 0{,}916 = 91{,}6\\ \\% $$
 
 **Generell slutsats:** att en sammanslagen jämförelse kan peka åt motsatt håll mot jämförelserna inom varje grupp kallas Simpsons paradox. Dela upp data efter den tredje variabeln innan du drar en slutsats om orsak.`,
         },
+        {
+            level: 1,
+            question: `Diagrammen A, B och C visar tre olika datamängder.
+
+<svg viewBox="-10 -32 600 194" width="664" height="215" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre spridningsdiagram märkta A, B och C." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="0" y1="120" x2="158" y2="120" stroke="#0f1620" stroke-width="1.6"/><polygon points="166,120 157,115.5 157,124.5" fill="#0f1620"/><line x1="0" y1="120" x2="0" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-16 -4.5,-7 4.5,-7" fill="#0f1620"/><text x="166" y="154" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="10" y="-6" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><circle cx="13.6" cy="13.8" r="3.6" fill="#c8324a"/><circle cx="27.3" cy="27.6" r="3.6" fill="#c8324a"/><circle cx="40.9" cy="33.6" r="3.6" fill="#c8324a"/><circle cx="54.5" cy="42.0" r="3.6" fill="#c8324a"/><circle cx="68.2" cy="55.8" r="3.6" fill="#c8324a"/><circle cx="81.8" cy="64.8" r="3.6" fill="#c8324a"/><circle cx="95.5" cy="71.4" r="3.6" fill="#c8324a"/><circle cx="109.1" cy="85.2" r="3.6" fill="#c8324a"/><circle cx="122.7" cy="91.2" r="3.6" fill="#c8324a"/><circle cx="136.4" cy="101.4" r="3.6" fill="#c8324a"/><text x="75" y="-14" font-size="15" font-weight="700" text-anchor="middle" fill="#0f1620">A</text><line x1="210" y1="120" x2="368" y2="120" stroke="#0f1620" stroke-width="1.6"/><polygon points="376,120 367,115.5 367,124.5" fill="#0f1620"/><line x1="210" y1="120" x2="210" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="210,-16 205.5,-7 214.5,-7" fill="#0f1620"/><text x="376" y="154" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="220" y="-6" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><circle cx="223.6" cy="9.0" r="3.6" fill="#c8324a"/><circle cx="237.3" cy="50.4" r="3.6" fill="#c8324a"/><circle cx="250.9" cy="31.2" r="3.6" fill="#c8324a"/><circle cx="264.5" cy="24.0" r="3.6" fill="#c8324a"/><circle cx="278.2" cy="64.2" r="3.6" fill="#c8324a"/><circle cx="291.8" cy="79.2" r="3.6" fill="#c8324a"/><circle cx="305.5" cy="47.4" r="3.6" fill="#c8324a"/><circle cx="319.1" cy="68.4" r="3.6" fill="#c8324a"/><circle cx="332.7" cy="93.0" r="3.6" fill="#c8324a"/><circle cx="346.4" cy="66.0" r="3.6" fill="#c8324a"/><text x="285" y="-14" font-size="15" font-weight="700" text-anchor="middle" fill="#0f1620">B</text><line x1="420" y1="120" x2="578" y2="120" stroke="#0f1620" stroke-width="1.6"/><polygon points="586,120 577,115.5 577,124.5" fill="#0f1620"/><line x1="420" y1="120" x2="420" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="420,-16 415.5,-7 424.5,-7" fill="#0f1620"/><text x="586" y="154" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="430" y="-6" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><circle cx="433.6" cy="72.0" r="3.6" fill="#c8324a"/><circle cx="447.3" cy="98.4" r="3.6" fill="#c8324a"/><circle cx="460.9" cy="64.8" r="3.6" fill="#c8324a"/><circle cx="474.5" cy="92.4" r="3.6" fill="#c8324a"/><circle cx="488.2" cy="61.2" r="3.6" fill="#c8324a"/><circle cx="501.8" cy="40.8" r="3.6" fill="#c8324a"/><circle cx="515.5" cy="70.8" r="3.6" fill="#c8324a"/><circle cx="529.1" cy="38.4" r="3.6" fill="#c8324a"/><circle cx="542.7" cy="60.0" r="3.6" fill="#c8324a"/><circle cx="556.4" cy="24.0" r="3.6" fill="#c8324a"/><text x="495" y="-14" font-size="15" font-weight="700" text-anchor="middle" fill="#0f1620">C</text></svg>
+
+Vilket av diagrammen visar en svag negativ korrelation?`,
+            choices: [
+                `Diagram A`,
+                `Diagram B`,
+                `Diagram C`,
+                `Inget av diagrammen`,
+            ],
+            correct: 1,
+            solution: `Vi bedömer diagrammen ett i taget. Lutningen avgör om korrelationen är positiv eller negativ, och hur nära punkterna ligger linjen avgör om den är stark eller svag.
+
+- **A:** punkterna ligger tydligt på en linje som lutar nedåt. Det är en stark negativ korrelation.
+- **B:** punkterna ligger spridda kring en linje som lutar nedåt. Det är en svag negativ korrelation.
+- **C:** punkterna ligger spridda kring en linje som lutar uppåt. Det är en svag positiv korrelation.
+
+**Svar:** Diagram B`,
+        },
+        {
+            level: 1,
+            question: `Tabellen visar priset på begagnade bilar av samma modell och hur gamla bilarna är.
+
+| Bilens ålder (år) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Pris (tusen kr) | 245 | 222 | 200 | 181 | 163 | 140 | 124 | 105 |
+
+a) Vilken typ av korrelation råder mellan bilens ålder och priset?<br>b) Råder det kausalitet mellan bilens ålder och priset? Motivera.`,
+            solution: `**a)** När åldern ökar med ett år sjunker priset varje gång, med mellan 16 och 23 tusen kronor. Ökar den ena variabeln minskar alltså den andra, så korrelationen är negativ.
+
+Priset sjunker med ungefär lika mycket varje år, så i ett spridningsdiagram skulle punkterna ligga tydligt längs en linje med negativ lutning. Korrelationen är därför stark.
+
+**Svar:** Stark negativ korrelation.
+
+**b)** Vi frågar: är bilens ålder en orsak till att priset sjunker? En äldre bil har oftast körts längre, är mer sliten och har kortare tid kvar innan den behöver repareras. Därför är köparna beredda att betala mindre för den. Åldern påverkar alltså priset.
+
+**Svar:** Ja, kausalitet råder. En äldre bil är mer sliten, och det sänker priset.`,
+        },
+        {
+            level: 1,
+            question: `Spridningsdiagrammet visar hur många timmar tio elever studerade inför ett prov och hur många poäng de fick på provet.
+
+<svg viewBox="-24.936 -24 342.936 266" width="501" height="389" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Spridningsdiagram med studietid i timmar på x-axeln och provpoäng på y-axeln för tio elever." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="0.0" y1="0" x2="0.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="33.3" y1="0" x2="33.3" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="66.7" y1="0" x2="66.7" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="100.0" y1="0" x2="100.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="133.3" y1="0" x2="133.3" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="166.7" y1="0" x2="166.7" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="200.0" y1="0" x2="200.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="233.3" y1="0" x2="233.3" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="266.7" y1="0" x2="266.7" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="300.0" y1="0" x2="300.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="200.0" x2="300" y2="200.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="175.0" x2="300" y2="175.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="150.0" x2="300" y2="150.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="125.0" x2="300" y2="125.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="100.0" x2="300" y2="100.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="75.0" x2="300" y2="75.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="50.0" x2="300" y2="50.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="25.0" x2="300" y2="25.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="0.0" x2="300" y2="0.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="200" x2="308" y2="200" stroke="#0f1620" stroke-width="1.6"/><polygon points="316,200 307,195.5 307,204.5" fill="#0f1620"/><line x1="0" y1="200" x2="0" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-16 -4.5,-7 4.5,-7" fill="#0f1620"/><text x="0.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">0</text><text x="33.3" y="217" font-size="12" text-anchor="middle" fill="#0f1620">1</text><text x="66.7" y="217" font-size="12" text-anchor="middle" fill="#0f1620">2</text><text x="100.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">3</text><text x="133.3" y="217" font-size="12" text-anchor="middle" fill="#0f1620">4</text><text x="166.7" y="217" font-size="12" text-anchor="middle" fill="#0f1620">5</text><text x="200.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">6</text><text x="233.3" y="217" font-size="12" text-anchor="middle" fill="#0f1620">7</text><text x="266.7" y="217" font-size="12" text-anchor="middle" fill="#0f1620">8</text><text x="300.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">9</text><text x="-6" y="204.0" font-size="12" text-anchor="end" fill="#0f1620">0</text><text x="-6" y="179.0" font-size="12" text-anchor="end" fill="#0f1620">5</text><text x="-6" y="154.0" font-size="12" text-anchor="end" fill="#0f1620">10</text><text x="-6" y="129.0" font-size="12" text-anchor="end" fill="#0f1620">15</text><text x="-6" y="104.0" font-size="12" text-anchor="end" fill="#0f1620">20</text><text x="-6" y="79.0" font-size="12" text-anchor="end" fill="#0f1620">25</text><text x="-6" y="54.0" font-size="12" text-anchor="end" fill="#0f1620">30</text><text x="-6" y="29.0" font-size="12" text-anchor="end" fill="#0f1620">35</text><text x="-6" y="4.0" font-size="12" text-anchor="end" fill="#0f1620">40</text><text x="316" y="234" font-size="13" text-anchor="end" fill="#0f1620">Studietid (h)</text><text x="10" y="-6" font-size="13" text-anchor="start" fill="#0f1620">Poäng</text><circle cx="33.3" cy="140.0" r="3.6" fill="#c8324a"/><circle cx="66.7" cy="105.0" r="3.6" fill="#c8324a"/><circle cx="83.3" cy="135.0" r="3.6" fill="#c8324a"/><circle cx="100.0" cy="85.0" r="3.6" fill="#c8324a"/><circle cx="133.3" cy="110.0" r="3.6" fill="#c8324a"/><circle cx="150.0" cy="55.0" r="3.6" fill="#c8324a"/><circle cx="166.7" cy="90.0" r="3.6" fill="#c8324a"/><circle cx="200.0" cy="45.0" r="3.6" fill="#c8324a"/><circle cx="233.3" cy="65.0" r="3.6" fill="#c8324a"/><circle cx="266.7" cy="25.0" r="3.6" fill="#c8324a"/></svg>
+
+a) Hur många poäng fick eleven som studerade längst?<br>b) Hur många elever fick mer än 25 poäng?<br>c) Vilken typ av korrelation råder mellan studietid och poäng?`,
+            answer: { value: 35, unit: 'poäng' },
+            delsvar: [
+                { del: 'a', value: 35, unit: 'poäng', etikett: 'poäng' },
+                { del: 'b', value: 4, unit: 'elever', etikett: 'antal elever' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Eleven som studerade längst är punkten längst till höger, vid 8 timmar. Vi följer punkten vågrätt in till *y*-axeln och läser av 35 poäng.
+
+**Svar:** 35 poäng
+
+**b)** Vi letar efter punkter som ligger ovanför den vågräta rutlinjen vid 25 poäng. Sådana punkter finns vid 4,5 timmar, 6 timmar, 7 timmar och 8 timmar.
+
+**Svar:** 4 elever
+
+**c)** Punkterna ligger kring en linje som lutar uppåt: elever som studerat längre har oftast fått fler poäng. Punkterna är ganska spridda kring linjen, till exempel fick eleven som studerade 2,5 timmar färre poäng än eleven som studerade 2 timmar.
+
+**Svar:** Svag positiv korrelation.`,
+        },
+        {
+            level: 1,
+            question: `För ett antal bilresor med samma bil antecknas körsträckan och hur många liter bensin som gick åt. Avgör om det råder<br>a) korrelation, och i så fall vilken typ&emsp;&emsp;b) kausalitet.`,
+            solution: `**a)** En längre resa kräver mer bensin. Förbrukningen per kilometer varierar bara lite, med farten, vädret och hur mycket bilen är lastad. I ett spridningsdiagram ligger punkterna därför tydligt längs en linje med positiv lutning.
+
+**Svar:** Stark positiv korrelation.
+
+**b)** Vi frågar: är körsträckan orsaken till att bensinen går åt? Ja. Motorn förbränner bensin för varje kilometer bilen kör, så en längre körsträcka orsakar en större förbrukning.
+
+**Svar:** Ja, kausalitet råder.`,
+        },
+        {
+            level: 2,
+            question: `En skolsköterska frågar sex elever hur många timmar per dag de använder mobil eller dator på fritiden och hur många timmar de sover per natt.
+
+| Skärmtid (h per dag) | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Sömn (h per natt) | 9,0 | 8,4 | 8,6 | 7,6 | 7,2 | 6,5 |
+
+a) Är korrelationen mellan skärmtid och sömn positiv eller negativ?<br>b) En trendlinje dras genom punkterna $(1;\\ 9{,}0)$ och $(6;\\ 6{,}5)$. Hur mycket kortare sover eleverna enligt trendlinjen för varje extra timme skärmtid? Svara i minuter.<br>c) Skolsköterskan drar slutsatsen att skärmtiden gör att eleverna sover mindre. Ge två andra förklaringar till sambandet som också är möjliga.`,
+            answer: { value: 30, unit: 'min' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 30, unit: 'min', etikett: 'kortare sömn per timme' },
+                { del: 'c' },
+            ],
+            solution: `**a)** När skärmtiden ökar minskar sömnen i stort sett hela tiden. Ökar den ena variabeln minskar alltså den andra.
+
+**Svar:** Negativ korrelation.
+
+**b)** Trendlinjens lutning är förändringen i *y*-led delad med förändringen i *x*-led:
+
+$$ k = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{6{,}5 - 9{,}0}{6 - 1} = \\dfrac{-2{,}5}{5} = -0{,}5 $$
+
+För varje extra timme skärmtid blir sömnen alltså $0{,}5$ timmar kortare, och en halv timme är 30 minuter.
+
+**Svar:** 30 minuter kortare för varje extra timme skärmtid.
+
+**c)** Korrelationen visar bara att variablerna följs åt. Två andra möjligheter än att skärmtiden orsakar kortare sömn:
+
+- **Orsaken går åt andra hållet.** En elev som har svårt att somna ligger vaken och tar fram mobilen. Då är det den dåliga sömnen som ger mer skärmtid.
+- **En tredje variabel påverkar båda.** En elev som är stressad, till exempel inför prov, kan både sova sämre och sitta mer vid datorn. Äldre elever har ofta både mer skärmtid och kortare sömn än yngre, så åldern kan också vara en sådan variabel.
+
+**Svar:** Till exempel att elever som sover dåligt använder mobilen när de inte kan somna, eller att stress eller ålder påverkar både skärmtiden och sömnen.`,
+        },
+        {
+            level: 2,
+            question: `Ett kafé har under tolv dagar antecknat dygnets medeltemperatur och hur många koppar varm choklad som såldes. I spridningsdiagrammet är en trendlinje inritad.
+
+<svg viewBox="-31.404 -24 349.404 266" width="511" height="389" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Spridningsdiagram med dygnets medeltemperatur på x-axeln och antal sålda koppar varm choklad på y-axeln. En streckad trendlinje är inritad." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="0.0" y1="0" x2="0.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="60.0" y1="0" x2="60.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="120.0" y1="0" x2="120.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="180.0" y1="0" x2="180.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="240.0" y1="0" x2="240.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="300.0" y1="0" x2="300.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="200.0" x2="300" y2="200.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="180.0" x2="300" y2="180.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="160.0" x2="300" y2="160.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="140.0" x2="300" y2="140.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="120.0" x2="300" y2="120.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="100.0" x2="300" y2="100.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="80.0" x2="300" y2="80.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="60.0" x2="300" y2="60.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="40.0" x2="300" y2="40.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="20.0" x2="300" y2="20.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="0.0" x2="300" y2="0.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="200" x2="308" y2="200" stroke="#0f1620" stroke-width="1.6"/><polygon points="316,200 307,195.5 307,204.5" fill="#0f1620"/><line x1="0" y1="200" x2="0" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-16 -4.5,-7 4.5,-7" fill="#0f1620"/><text x="0.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">−10</text><text x="60.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">−5</text><text x="120.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">0</text><text x="180.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">5</text><text x="240.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">10</text><text x="300.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">15</text><text x="-6" y="204.0" font-size="12" text-anchor="end" fill="#0f1620">60</text><text x="-6" y="164.0" font-size="12" text-anchor="end" fill="#0f1620">100</text><text x="-6" y="124.0" font-size="12" text-anchor="end" fill="#0f1620">140</text><text x="-6" y="84.0" font-size="12" text-anchor="end" fill="#0f1620">180</text><text x="-6" y="44.0" font-size="12" text-anchor="end" fill="#0f1620">220</text><text x="-6" y="4.0" font-size="12" text-anchor="end" fill="#0f1620">260</text><text x="316" y="234" font-size="13" text-anchor="end" fill="#0f1620">Medeltemperatur (°C)</text><text x="10" y="-6" font-size="13" text-anchor="start" fill="#0f1620">Sålda koppar</text><line x1="0.0" y1="20.0" x2="300.0" y2="170.0" stroke="#2563c9" stroke-width="2" stroke-dasharray="7 5"/><circle cx="24.0" cy="20.0" r="3.6" fill="#c8324a"/><circle cx="48.0" cy="58.0" r="3.6" fill="#c8324a"/><circle cx="72.0" cy="47.0" r="3.6" fill="#c8324a"/><circle cx="96.0" cy="74.0" r="3.6" fill="#c8324a"/><circle cx="120.0" cy="65.0" r="3.6" fill="#c8324a"/><circle cx="132.0" cy="98.0" r="3.6" fill="#c8324a"/><circle cx="156.0" cy="94.0" r="3.6" fill="#c8324a"/><circle cx="180.0" cy="120.0" r="3.6" fill="#c8324a"/><circle cx="204.0" cy="109.0" r="3.6" fill="#c8324a"/><circle cx="228.0" cy="142.0" r="3.6" fill="#c8324a"/><circle cx="252.0" cy="140.0" r="3.6" fill="#c8324a"/><circle cx="276.0" cy="163.0" r="3.6" fill="#c8324a"/></svg>
+
+a) Är korrelationen mellan medeltemperaturen och antalet sålda koppar positiv eller negativ?<br>b) Använd trendlinjen för att uppskatta hur många koppar som säljs en dag då medeltemperaturen är $10\\ ^\\circ\\mathrm{C}$.<br>c) Hur många färre koppar säljs enligt trendlinjen för varje grad som medeltemperaturen stiger?`,
+            answer: { value: 120, unit: 'koppar', tol: 0.05 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 120, unit: 'koppar', etikett: 'antal koppar', tol: 0.05 },
+                { del: 'c', value: 6, unit: 'koppar', etikett: 'färre koppar per grad', tol: 0.05 },
+            ],
+            solution: `**a)** Trendlinjen lutar nedåt: varmare dagar säljs det färre koppar. När temperaturen ökar minskar alltså försäljningen.
+
+**Svar:** Negativ korrelation.
+
+**b)** Vi går lodrätt upp från $10\\ ^\\circ\\mathrm{C}$ på *x*-axeln till trendlinjen och sedan vågrätt in till *y*-axeln. Trendlinjen skär rutlinjen vid 120 koppar.
+
+**Svar:** Cirka 120 koppar.
+
+**c)** Vi läser av två punkter på trendlinjen där den går genom rutnätets hörn: vid $0\\ ^\\circ\\mathrm{C}$ säljs 180 koppar och vid $10\\ ^\\circ\\mathrm{C}$ säljs 120 koppar.
+
+Antalet koppar minskar med
+
+$$ 180 - 120 = 60 $$
+
+när temperaturen stiger med 10 grader. För varje grad blir minskningen
+
+$$ \\dfrac{60}{10} = 6 $$
+
+**Svar:** 6 koppar färre för varje grad.`,
+        },
+        {
+            level: 2,
+            question: `I ett skogsområde räknas varje vinter antalet rådjur och antalet lodjur. Lodjuren lever till stor del av att jaga rådjur.
+
+| År | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 |
+|---|---|---|---|---|---|---|
+| Rådjur | 200 | 260 | 320 | 280 | 220 | 250 |
+| Lodjur | 6 | 7 | 9 | 11 | 9 | 7 |
+
+a) Bilda par av antalet rådjur ett år och antalet lodjur året därpå, till exempel $(200, 7)$ för åren 2018 och 2019. Vilken typ av korrelation råder mellan talen i paren?<br>b) Någon påstår att det är lodjuren som gör att rådjuren blir fler. Använd tabellen för att förklara varför det är rimligare att orsakssambandet går från rådjuren till lodjuren.`,
+            solution: `**a)** De fem paren är
+
+$$ (200, 7),\\quad (260, 9),\\quad (320, 11),\\quad (280, 9),\\quad (220, 7) $$
+
+Ordnade efter antalet rådjur blir de $(200, 7)$, $(220, 7)$, $(260, 9)$, $(280, 9)$ och $(320, 11)$. Fler rådjur ett år följs hela tiden av fler lodjur året därpå, och lodjuren ökar med ungefär 1 för varje 30 fler rådjur. Punkterna ligger alltså tydligt längs en linje med positiv lutning.
+
+**Svar:** Stark positiv korrelation.
+
+**b)** En orsak måste komma före sin verkan. I tabellen ändras rådjuren först och lodjuren året därpå:
+
+- Rådjuren ökar fram till 2020, och lodjuren ökar fram till 2021.
+- Rådjuren minskar 2021 och 2022, och lodjuren minskar 2022 och 2023.
+
+Det stämmer med att många rådjur ger lodjuren mer mat, så att fler lodjursungar överlever och lodjuren blir fler året därpå.
+
+Om lodjuren i stället orsakade fler rådjur skulle rådjuren öka efter lodjuren. Men när lodjuren var som flest, 2021, minskade rådjuren året därpå från 280 till 220. Det passar med att många lodjur äter många rådjur, inte med att de gör rådjuren fler.
+
+**Svar:** Lodjuren ändras ett år efter rådjuren, och när lodjuren var som flest minskade rådjuren. Det är rådjuren som påverkar lodjuren: mer mat ger fler lodjur året därpå.`,
+        },
+        {
+            level: 2,
+            question: `Spridningsdiagrammet visar längd och hopphöjd för tolv basketspelare.
+
+<svg viewBox="-24.936 -24 342.936 266" width="501" height="389" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Spridningsdiagram med tolv basketspelares längd i centimeter på x-axeln och hopphöjd i centimeter på y-axeln." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="0.0" y1="0" x2="0.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="42.9" y1="0" x2="42.9" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="85.7" y1="0" x2="85.7" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="128.6" y1="0" x2="128.6" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="171.4" y1="0" x2="171.4" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="214.3" y1="0" x2="214.3" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="257.1" y1="0" x2="257.1" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="300.0" y1="0" x2="300.0" y2="200" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="200.0" x2="300" y2="200.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="171.4" x2="300" y2="171.4" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="142.9" x2="300" y2="142.9" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="114.3" x2="300" y2="114.3" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="85.7" x2="300" y2="85.7" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="57.1" x2="300" y2="57.1" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="28.6" x2="300" y2="28.6" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="0.0" x2="300" y2="0.0" stroke="rgba(15,22,32,0.13)" stroke-width="1"/><line x1="0" y1="200" x2="308" y2="200" stroke="#0f1620" stroke-width="1.6"/><polygon points="316,200 307,195.5 307,204.5" fill="#0f1620"/><line x1="0" y1="200" x2="0" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="0,-16 -4.5,-7 4.5,-7" fill="#0f1620"/><text x="0.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">170</text><text x="42.9" y="217" font-size="12" text-anchor="middle" fill="#0f1620">175</text><text x="85.7" y="217" font-size="12" text-anchor="middle" fill="#0f1620">180</text><text x="128.6" y="217" font-size="12" text-anchor="middle" fill="#0f1620">185</text><text x="171.4" y="217" font-size="12" text-anchor="middle" fill="#0f1620">190</text><text x="214.3" y="217" font-size="12" text-anchor="middle" fill="#0f1620">195</text><text x="257.1" y="217" font-size="12" text-anchor="middle" fill="#0f1620">200</text><text x="300.0" y="217" font-size="12" text-anchor="middle" fill="#0f1620">205</text><text x="-6" y="204.0" font-size="12" text-anchor="end" fill="#0f1620">40</text><text x="-6" y="175.4" font-size="12" text-anchor="end" fill="#0f1620">45</text><text x="-6" y="146.9" font-size="12" text-anchor="end" fill="#0f1620">50</text><text x="-6" y="118.3" font-size="12" text-anchor="end" fill="#0f1620">55</text><text x="-6" y="89.7" font-size="12" text-anchor="end" fill="#0f1620">60</text><text x="-6" y="61.1" font-size="12" text-anchor="end" fill="#0f1620">65</text><text x="-6" y="32.6" font-size="12" text-anchor="end" fill="#0f1620">70</text><text x="-6" y="4.0" font-size="12" text-anchor="end" fill="#0f1620">75</text><text x="316" y="234" font-size="13" text-anchor="end" fill="#0f1620">Längd (cm)</text><text x="10" y="-6" font-size="13" text-anchor="start" fill="#0f1620">Hopphöjd (cm)</text><circle cx="17.1" cy="171.4" r="3.6" fill="#c8324a"/><circle cx="42.9" cy="131.4" r="3.6" fill="#c8324a"/><circle cx="68.6" cy="154.3" r="3.6" fill="#c8324a"/><circle cx="94.3" cy="114.3" r="3.6" fill="#c8324a"/><circle cx="120.0" cy="137.1" r="3.6" fill="#c8324a"/><circle cx="137.1" cy="102.9" r="3.6" fill="#c8324a"/><circle cx="197.1" cy="108.6" r="3.6" fill="#c8324a"/><circle cx="205.7" cy="68.6" r="3.6" fill="#c8324a"/><circle cx="222.9" cy="74.3" r="3.6" fill="#c8324a"/><circle cx="248.6" cy="45.7" r="3.6" fill="#c8324a"/><circle cx="274.3" cy="62.9" r="3.6" fill="#c8324a"/><circle cx="291.4" cy="22.9" r="3.6" fill="#c8324a"/></svg>
+
+a) Hur många procent av spelarna som är längre än $190\\ \\mathrm{cm}$ hoppar högre än $60\\ \\mathrm{cm}$?<br>b) Är korrelationen mellan längd och hopphöjd positiv eller negativ?`,
+            answer: { value: 83, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 83, unit: '%', etikett: 'andel' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Spelarna som är längre än $190\\ \\mathrm{cm}$ är punkterna till höger om den lodräta rutlinjen vid 190. Det är 6 spelare.
+
+Av dem ligger 5 punkter ovanför den vågräta rutlinjen vid $60\\ \\mathrm{cm}$. Bara spelaren som är ungefär $193\\ \\mathrm{cm}$ lång hoppar lägre.
+
+Andelen är delen delad med det hela:
+
+$$ \\dfrac{5}{6} \\approx 0{,}83 $$
+
+vilket är cirka 83 %.
+
+**Svar:** Cirka 83 %
+
+**b)** Punkterna ligger kring en linje som lutar uppåt. Längre spelare hoppar alltså oftast högre.
+
+**Svar:** Positiv korrelation.`,
+        },
+        {
+            level: 2,
+            question: `Ge ett eget exempel på två variabler som<br>a) har en stark negativ korrelation och där det råder kausalitet<br>b) har en positiv korrelation utan att det råder kausalitet. Förklara vad som i stället ger sambandet.`,
+            solution: `Det finns många rätta svar. Här är ett exempel på varje.
+
+**a)** Hur länge ett stearinljus har brunnit och hur långt ljuset är. Ju längre ljuset brinner, desto kortare blir det, och det kortas av ungefär lika mycket varje timme. Punkterna ligger alltså tydligt längs en linje med negativ lutning. Det är förbränningen av stearinet som orsakar att ljuset blir kortare, så det råder kausalitet.
+
+**Svar:** Till exempel brinntid och ljusets längd.
+
+**b)** Antalet sålda solglasögon och antalet getingstick under olika veckor av året. Båda ökar på sommaren, så korrelationen är positiv. Solglasögonen orsakar inga getingstick, och getingsticken får ingen att köpa solglasögon. Det är varmt och soligt väder som ökar båda: folk köper solglasögon och är mer utomhus, samtidigt som getingarna är många.
+
+**Svar:** Till exempel sålda solglasögon och getingstick, där vädret är den bakomliggande orsaken till båda.`,
+        },
+        {
+            level: 3,
+            question: `En utbildning antar bara sökande som har minst 40 poäng på ett antagningsprov. Ett år fick, som ett försök, alla tio sökande gå utbildningen. Tabellen visar varje sökandes poäng på antagningsprovet och på slutexamen.
+
+| Antagningsprov | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 60 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Slutexamen | 22 | 30 | 28 | 40 | 44 | 62 | 55 | 66 | 58 | 64 |
+
+Tidigare år har utbildningen bara undersökt de sökande som antogs, och dragit slutsatsen: ”Antagningsprovet säger ingenting om hur det går på utbildningen, för det finns ingen korrelation.”<br>a) Vilken korrelation råder mellan poängen på antagningsprovet och på slutexamen bland de fem som skulle ha antagits?<br>b) Vilken korrelation råder när alla tio tas med?<br>c) Granska utbildningens slutsats. Förklara generellt varför en korrelation kan bli svag eller försvinna när man bara undersöker en del av mätvärdena.`,
+            solution: `**Insikten:** när bara de sökande med höga provpoäng undersöks varierar provpoängen inom ett smalt intervall. Där kan slumpmässiga skillnader mellan personerna dölja ett samband som är tydligt i hela gruppen.
+
+**a)** De som skulle ha antagits har minst 40 poäng på provet:
+
+$$ (40, 62),\\quad (45, 55),\\quad (50, 66),\\quad (55, 58),\\quad (60, 64) $$
+
+Slutexamen går upp och ned: 62, 55, 66, 58, 64. Den med 60 poäng på provet fick bara 2 poäng mer på slutexamen än den med 40 poäng, och den med 45 poäng fick lägst av alla. Punkterna visar inget tydligt mönster.
+
+**Svar:** Ingen tydlig korrelation.
+
+**b)** Med alla tio tas även de fem med 15 till 35 poäng på provet med, och de fick mellan 22 och 44 poäng på slutexamen. Medelvärdena för de två grupperna är
+
+$$ \\dfrac{22 + 30 + 28 + 40 + 44}{5} = \\dfrac{164}{5} = 32{,}8 $$
+
+$$ \\dfrac{62 + 55 + 66 + 58 + 64}{5} = \\dfrac{305}{5} = 61 $$
+
+De med höga provpoäng fick alltså i genomsnitt nästan dubbelt så många poäng på slutexamen. Hela vägen från 15 till 60 poäng ligger punkterna kring en linje med positiv lutning.
+
+**Svar:** Tydlig positiv korrelation.
+
+**c)** Slutsatsen är felaktig. Den bygger bara på de antagna, och de har redan valts ut för att de har höga provpoäng. Provet skiljer alltså tydligt mellan dem som klarar utbildningen bra och dem som klarar den sämre, men den skillnaden syns inte när de svagare redan är bortsorterade.
+
+Generellt gäller att slutexamen beror både på det provet mäter och på mycket annat, som arbetsinsats och hälsa. Om provpoängen bara varierar lite, som mellan 40 och 60, blir provets inverkan på slutexamen liten jämfört med de andra skillnaderna mellan personerna, och punkterna ser ut att ligga utan mönster. Först när provpoängen varierar mycket blir provets inverkan större än de andra skillnaderna, och korrelationen syns.
+
+**Svar:** Utbildningen har fel. Bland alla sökande finns en tydlig positiv korrelation, och provet förutsäger alltså resultatet. Korrelationen försvinner bland de antagna eftersom de valts ut så att deras provpoäng ligger inom ett smalt intervall, och där döljs sambandet av andra skillnader mellan personerna.
+
+**Generell slutsats:** en grupp som redan valts ut efter den ena variabeln är ett dåligt underlag för att undersöka en korrelation med den variabeln.`,
+        },
+        {
+            level: 3,
+            question: `I ett län har varje kommun 4 anmälda cykelstölder per år för varje 1&nbsp;000 invånare och 0,5 frisörsalonger för varje 1&nbsp;000 invånare, oavsett hur stor kommunen är.<br>a) Visa att alla kommuner i länet, oavsett invånarantal, hamnar på samma räta linje i ett spridningsdiagram med antalet frisörsalonger på *x*-axeln och antalet cykelstölder per år på *y*-axeln. Bestäm linjens ekvation.<br>b) En lokaltidning skriver: ”Varje ny frisörsalong i en kommun ger 8 fler cykelstölder per år.” Granska påståendet.<br>c) Hur kan uppgifterna redovisas för att undersöka om frisörsalonger och cykelstölder har något med varandra att göra, och vad skulle det visa här?`,
+            answer: { value: 8, unit: '' },
+            delsvar: [
+                { del: 'a', value: 8, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 0, unit: '', etikett: '$m =$' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**Insikten:** båda variablerna är proportionella mot invånarantalet. Det räcker för att ge en perfekt korrelation, utan att den ena har något med den andra att göra.
+
+**a)** Låt $N$ vara kommunens antal invånare i tusental, där $N > 0$. Då är antalet frisörsalonger $x$ och antalet cykelstölder per år $y$
+
+$$ x = 0{,}5N \\qquad y = 4N $$
+
+Vi löser ut $N$ ur den första likheten:
+
+$$ x = 0{,}5N \\iff N = \\dfrac{x}{0{,}5} = 2x $$
+
+Insättning av $N = 2x$ i $y = 4N$ ger
+
+$$ y = 4 \\cdot 2x = 8x $$
+
+Sambandet $y = 8x$ innehåller inte $N$. Varje kommun hamnar alltså på linjen $y = 8x$, hur många invånare den än har.
+
+**Svar:** Alla kommuner ligger på linjen $y = 8x$.
+
+**b)** Talet 8 i $y = 8x$ är bara kvoten mellan de två talen per 1&nbsp;000 invånare:
+
+$$ \\dfrac{4}{0{,}5} = 8 $$
+
+Korrelationen är så stark den kan bli, men den beror helt på att både salongerna och stölderna blir fler när invånarna blir fler. Invånarantalet är en tredje variabel som styr båda. En ny frisörsalong ger inga nya invånare och därför inga nya cykelstölder.
+
+**Svar:** Påståendet är fel. Sambandet är ett skensamband: både antalet frisörsalonger och antalet cykelstölder beror på invånarantalet, och lutningen 8 är bara kvoten $\\dfrac{4}{0{,}5}$.
+
+**c)** Invånarantalet tas bort ur jämförelsen om båda variablerna räknas per 1&nbsp;000 invånare. Varje kommun har då 0,5 frisörsalonger och 4 cykelstölder per 1&nbsp;000 invånare, så alla kommuner hamnar i samma punkt $(0{,}5;\\ 4)$. Kommuner med fler salonger per invånare har alltså inte fler stölder per invånare.
+
+**Svar:** Räkna om båda variablerna till antal per 1&nbsp;000 invånare. Då hamnar alla kommuner i samma punkt, och inget samband mellan frisörsalonger och cykelstölder finns kvar.
+
+**Generell slutsats:** när två antal båda växer med storleken på det som räknas, som invånare i en kommun, korrelerar de alltid. Jämför därför antal per invånare innan en korrelation tolkas.`,
+        },
     ],
 
     'ma1c-5.4': [
@@ -119892,7 +120831,7 @@ $$ P(\\text{ess}) = \\frac{4}{52} = \\frac{1}{13} $$
                 `$\\dfrac{1}{7}$`,
             ],
             correct: 0,
-            solution: `Rita upp utfallsrummet — summan 7 fås av (1,6), (2,5), (3,4), (4,3), (5,2) och (6,1), det vill säga 6 gynnsamma utfall av 36 möjliga:
+            solution: `Rita upp utfallsrummet. Summan 7 fås av (1,6), (2,5), (3,4), (4,3), (5,2) och (6,1), det vill säga 6 gynnsamma utfall av 36 möjliga:
 
 $$ P(\\text{summan 7}) = \\frac{6}{36} = \\frac{1}{6} $$
 
@@ -119912,7 +120851,7 @@ $$ P(\\text{inte gul}) = \\frac{12}{20} = 0{,}6 = 60\\ \\% $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Du singlar två mynt. Leia säger: "Det finns tre utfall: två kronor, två klavar eller en av varje. Så sannolikheten för en av varje är $\\dfrac{1}{3}$." Vad är rätt sannolikhet för en krona och en klave?`,
             choices: [
                 `$\\dfrac{1}{3}$, Leia har rätt`,
@@ -120193,6 +121132,288 @@ Kontroll: $\\dfrac{10 - 1}{2 \\cdot 10} = \\dfrac{9}{20} = 0{,}45$. Stämmer.
 
 **Generell slutsats:** sannolikheten $\\dfrac{n - 1}{2n}$ är alltid lite mindre än $\\dfrac{1}{2}$, eftersom utfallen med lika tal inte tillhör någon av de två. Ju fler sidor, desto mindre andel av utfallen visar lika tal, och desto närmare $\\dfrac{1}{2}$ kommer sannolikheten.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Ett lyckohjul har åtta lika stora fält, numrerade från 1 till 8. Hjulet snurras och stannar på ett slumpmässigt fält.
+
+<svg viewBox="0 2 220 222" width="246" height="248" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett lyckohjul med åtta lika stora fält numrerade 1 till 8 och en röd pil överst som pekar på fältet 1."><path d="M 110 122 L 73.65 34.23 A 95 95 0 0 1 146.35 34.23 Z" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.4"/><path d="M 110 122 L 146.35 34.23 A 95 95 0 0 1 197.77 85.65 Z" fill="#f6dcc4" stroke="#0f1620" stroke-width="1.4"/><path d="M 110 122 L 197.77 85.65 A 95 95 0 0 1 197.77 158.35 Z" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.4"/><path d="M 110 122 L 197.77 158.35 A 95 95 0 0 1 146.35 209.77 Z" fill="#f6dcc4" stroke="#0f1620" stroke-width="1.4"/><path d="M 110 122 L 146.35 209.77 A 95 95 0 0 1 73.65 209.77 Z" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.4"/><path d="M 110 122 L 73.65 209.77 A 95 95 0 0 1 22.23 158.35 Z" fill="#f6dcc4" stroke="#0f1620" stroke-width="1.4"/><path d="M 110 122 L 22.23 158.35 A 95 95 0 0 1 22.23 85.65 Z" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.4"/><path d="M 110 122 L 22.23 85.65 A 95 95 0 0 1 73.65 34.23 Z" fill="#f6dcc4" stroke="#0f1620" stroke-width="1.4"/><text x="110.0" y="64.0" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">1</text><text x="155.3" y="82.7" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">2</text><text x="174.0" y="128.0" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">3</text><text x="155.3" y="173.3" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">4</text><text x="110.0" y="192.0" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">5</text><text x="64.7" y="173.3" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">6</text><text x="46.0" y="128.0" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">7</text><text x="64.7" y="82.7" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">8</text><circle cx="110" cy="122" r="95" fill="none" stroke="#0f1620" stroke-width="2"/><circle cx="110" cy="122" r="7" fill="#0f1620"/><polygon points="100,6 120,6 110,31" fill="#c8324a" stroke="#0f1620" stroke-width="1.2" stroke-linejoin="round"/></svg>
+
+Vad är sannolikheten att hjulet stannar på ett tal större än 5? Ange svaret i decimalform.`,
+            answer: { value: 0.375, unit: '', tol: 0.01 },
+            solution: `Fälten är lika stora, så alla åtta utfall är lika sannolika och den klassiska sannolikhetsdefinitionen gäller.
+
+Talen större än 5 är 6, 7 och 8. Antalet gynnsamma utfall är 3 och antalet möjliga utfall är 8:
+
+$$ P(\\text{större än 5}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{3}{8} = 0{,}375 $$
+
+Observera att 5 inte räknas, eftersom 5 inte är större än 5.
+
+**Svar:** $0{,}375$`,
+        },
+        {
+            level: 1,
+            question: `Elevkåren säljer 200 lotter till ett lotteri. Av lotterna är 15 vinstlotter. Du köper en lott. Vad är sannolikheten att du vinner? Ange svaret i procent.`,
+            answer: { value: 7.5, unit: '%', tol: 0.01 },
+            solution: `Varje lott har samma chans att vara en vinstlott. Antalet gynnsamma utfall är 15 (vinstlotterna) och antalet möjliga utfall är 200 (alla lotter):
+
+$$ P(\\text{vinst}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{15}{200} = 0{,}075 = 7{,}5\\ \\% $$
+
+**Svar:** 7,5 %`,
+        },
+        {
+            level: 1,
+            question: `En tärning i ett rollspel har tolv lika stora sidor, numrerade från 1 till 12. Vad är sannolikheten att tärningen visar ett tal som är delbart med 3? Ange svaret i decimalform med två decimaler.`,
+            answer: { value: 0.33, unit: '', tol: 0.02 },
+            solution: `Alla tolv sidor är lika sannolika. Talen som är delbara med 3 är 3, 6, 9 och 12, alltså 4 gynnsamma utfall av 12 möjliga:
+
+$$ P(\\text{delbart med 3}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{4}{12} = \\frac{1}{3} \\approx 0{,}33 $$
+
+**Svar:** $\\dfrac{1}{3} \\approx 0{,}33$`,
+        },
+        {
+            level: 1,
+            question: `I vilken av situationerna kan sannolikheten beräknas med den klassiska sannolikhetsdefinitionen?`,
+            choices: [
+                `En basketspelare kastar ett straffkast. Träffar hon korgen?`,
+                `En tändsticksask kastas upp. Landar den på en kortsida?`,
+                `En lapp dras ur en burk med 25 lika lappar med elevernas namn. Står ditt namn på lappen?`,
+                `En fotbollsmatch spelas. Slutar den oavgjort?`,
+            ],
+            correct: 2,
+            solution: `Den klassiska sannolikhetsdefinitionen gäller bara när alla utfall är lika sannolika (likformig sannolikhetsfördelning).
+
+- Lapparna i burken är lika, så varje namn har samma chans att dras. Här gäller definitionen, och $P(\\text{ditt namn}) = \\dfrac{1}{25}$.
+- Straffkastet: träff och miss är inte lika sannolika, det beror på spelaren.
+- Tändsticksasken: en kortsida är mycket mindre än en stor sida, så asken landar sällan på den.
+- Fotbollsmatchen: vinst, oavgjort och förlust är inte lika sannolika.
+
+**Svar:** Lappen ur burken med 25 namn.`,
+        },
+        {
+            level: 1,
+            question: `Du singlar ett mynt och kastar en vanlig tärning samtidigt. Vad är sannolikheten att få klave och ett jämnt tal? Ange svaret i decimalform.`,
+            answer: { value: 0.25, unit: '', tol: 0.01 },
+            solution: `Vi ritar upp utfallsrummet. Myntet kan visa krona eller klave och tärningen 1 till 6:
+
+| | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| **Krona** | kr, 1 | kr, 2 | kr, 3 | kr, 4 | kr, 5 | kr, 6 |
+| **Klave** | kl, 1 | **kl, 2** | kl, 3 | **kl, 4** | kl, 5 | **kl, 6** |
+
+Det finns $2 \\cdot 6 = 12$ lika sannolika utfall. Klave och ett jämnt tal är (kl, 2), (kl, 4) och (kl, 6), alltså 3 gynnsamma utfall:
+
+$$ P(\\text{klave och jämnt}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{3}{12} = \\frac{1}{4} = 0{,}25 $$
+
+**Svar:** $0{,}25$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Två vanliga tärningar kastas. Vad är sannolikheten att<br>a) produkten av talen blir minst 20?<br>b) skillnaden mellan talen blir exakt 1?<br>Ange svaren i decimalform med två decimaler.`,
+            answer: { value: 0.22, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 0.22, unit: '', tol: 0.02, etikett: '$P(\\text{minst 20}) \\approx$' },
+                { del: 'b', value: 0.28, unit: '', tol: 0.02, etikett: '$P(\\text{skillnad 1}) \\approx$' },
+            ],
+            solution: `Två tärningar ger $6 \\cdot 6 = 36$ lika sannolika utfall. Vi ritar upp utfallsrummet för produkten, med tärning 1 i raderna och tärning 2 i kolumnerna, och fetmarkerar produkterna som är minst 20:
+
+| | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| **1** | 1 | 2 | 3 | 4 | 5 | 6 |
+| **2** | 2 | 4 | 6 | 8 | 10 | 12 |
+| **3** | 3 | 6 | 9 | 12 | 15 | 18 |
+| **4** | 4 | 8 | 12 | 16 | **20** | **24** |
+| **5** | 5 | 10 | 15 | **20** | **25** | **30** |
+| **6** | 6 | 12 | 18 | **24** | **30** | **36** |
+
+**a)** Det finns 8 utfall med produkten 20 eller mer:
+
+$$ P(\\text{produkt minst 20}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{8}{36} = \\frac{2}{9} \\approx 0{,}22 $$
+
+Observera att produkten 20 räknas med, eftersom "minst 20" betyder 20 eller mer.
+
+**Svar:** $\\dfrac{2}{9} \\approx 0{,}22$
+
+**b)** Skillnaden är 1 när talen ligger bredvid varandra på tallinjen. Tärningarna är åtskilda, så (1, 2) och (2, 1) är två olika utfall:
+
+(1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 5), (5, 4), (5, 6), (6, 5)
+
+Det är 10 gynnsamma utfall:
+
+$$ P(\\text{skillnad 1}) = \\frac{10}{36} = \\frac{5}{18} \\approx 0{,}28 $$
+
+**Svar:** $\\dfrac{5}{18} \\approx 0{,}28$`,
+        },
+        {
+            level: 2,
+            question: `Du drar ett kort ur en vanlig kortlek med 52 kort. Vad är sannolikheten att kortet är rött eller en kung (eller båda)? Ange svaret i decimalform med två decimaler.`,
+            answer: { value: 0.54, unit: '', tol: 0.02 },
+            solution: `En kortlek har 26 röda kort (hjärter och ruter) och 4 kungar. Två av kungarna, hjärter kung och ruter kung, är röda och finns alltså redan bland de 26 röda korten. De får inte räknas två gånger.
+
+Gynnsamma utfall: de 26 röda korten och de 2 svarta kungarna (spader kung och klöver kung):
+
+$$ 26 + 2 = 28 $$
+
+$$ P(\\text{rött eller kung}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{28}{52} = \\frac{7}{13} \\approx 0{,}54 $$
+
+Rimlighet: hälften av korten är röda, och några svarta kungar till gör sannolikheten lite större än $0{,}5$. Det stämmer.
+
+**Svar:** $\\dfrac{7}{13} \\approx 0{,}54$`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar hur många av eleverna i årskurs 3 på en skola som har körkort, fördelat på program.
+
+| Program | Körkort | Inget körkort |
+|---|---|---|
+| Naturvetenskap | 18 | 42 |
+| Samhällsvetenskap | 24 | 36 |
+| Teknik | 30 | 30 |
+
+En av eleverna lottas ut för att vinna en resa. Vad är sannolikheten att den utlottade eleven<br>a) går teknikprogrammet och har körkort? Ange svaret i decimalform med två decimaler.<br>b) inte har körkort? Ange svaret i decimalform.<br>c) Innan lottningen tar några av naturvetenskapseleverna körkort. Hur många av dem måste ta körkort för att sannolikheten att den utlottade eleven har körkort ska bli $0{,}5$?`,
+            answer: { value: 0.17, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 0.17, unit: '', tol: 0.03, etikett: '$P \\approx$' },
+                { del: 'b', value: 0.6, unit: '', tol: 0.02, etikett: '$P =$' },
+                { del: 'c', value: 18, unit: 'elever' },
+            ],
+            solution: `Varje elev har samma chans att lottas ut, så antalet möjliga utfall är antalet elever:
+
+$$ 18 + 42 + 24 + 36 + 30 + 30 = 180 $$
+
+**a)** Teknikprogrammet och körkort: 30 elever.
+
+$$ P(\\text{teknik och körkort}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{30}{180} = \\frac{1}{6} \\approx 0{,}17 $$
+
+**Svar:** $\\dfrac{1}{6} \\approx 0{,}17$
+
+**b)** Inget körkort: vi summerar kolumnen.
+
+$$ 42 + 36 + 30 = 108 $$
+
+$$ P(\\text{inget körkort}) = \\frac{108}{180} = \\frac{3}{5} = 0{,}6 $$
+
+**Svar:** $0{,}6$
+
+**c)** Sannolikheten $0{,}5$ betyder att hälften av eleverna ska ha körkort. Antalet elever är fortfarande 180, eftersom ingen tillkommer eller försvinner:
+
+$$ \\frac{180}{2} = 90 $$
+
+I dag har $18 + 24 + 30 = 72$ elever körkort. Det saknas
+
+$$ 90 - 72 = 18 $$
+
+elever med körkort. Det går, eftersom 42 naturvetenskapselever saknar körkort.
+
+Kontroll: $\\dfrac{72 + 18}{180} = \\dfrac{90}{180} = 0{,}5$. Stämmer.
+
+**Svar:** 18 elever`,
+        },
+        {
+            level: 2,
+            question: `Ett spel använder två tärningar formade som tetraedrar. Varje tärning har fyra lika sannolika sidor med talen 1, 2, 3 och 4. Båda tärningarna kastas och talen adderas.<br>a) Visa att sannolikheten att summan blir 5 är $\\dfrac{1}{4}$.<br>b) Vad är sannolikheten att summan blir högst 3? Ange svaret i decimalform med två decimaler.`,
+            answer: { value: 0.19, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.19, unit: '', tol: 0.03, etikett: '$P(\\text{högst 3}) \\approx$' },
+            ],
+            solution: `Vi ritar upp utfallsrummet för summan, med tärning 1 i raderna och tärning 2 i kolumnerna:
+
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| **1** | 2 | 3 | 4 | 5 |
+| **2** | 3 | 4 | 5 | 6 |
+| **3** | 4 | 5 | 6 | 7 |
+| **4** | 5 | 6 | 7 | 8 |
+
+Det finns $4 \\cdot 4 = 16$ lika sannolika utfall.
+
+**a)** Summan 5 fås av (1, 4), (2, 3), (3, 2) och (4, 1), alltså 4 gynnsamma utfall:
+
+$$ P(\\text{summan 5}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{4}{16} = \\frac{1}{4} $$
+
+Därmed är det visat att sannolikheten är $\\dfrac{1}{4}$.
+
+**b)** Summan högst 3 betyder summan 2 eller 3. Den fås av (1, 1), (1, 2) och (2, 1), alltså 3 gynnsamma utfall:
+
+$$ P(\\text{högst 3}) = \\frac{3}{16} = 0{,}1875 \\approx 0{,}19 $$
+
+**Svar:** $\\dfrac{3}{16} \\approx 0{,}19$`,
+        },
+        // ── Nivå 3 (Avancerad), ny ───────────────────────────────────────
+        {
+            level: 3,
+            question: `I ett spel kastas en vanlig tärning och en specialtärning samtidigt, och talen adderas. Specialtärningen har sex lika stora sidor. $k$ av sidorna visar talet 3 och de övriga visar talet 0. Man vinner om summan blir minst 6.<br>a) Bestäm sannolikheten att vinna när $k = 2$. Ange svaret i decimalform med två decimaler.<br>b) Visa att sannolikheten att vinna är $\\dfrac{k + 2}{12}$.<br>c) Hur många av specialtärningens sidor ska visa 3 för att sannolikheten att vinna ska bli $\\dfrac{1}{2}$?<br>d) Kan sannolikheten att vinna bli $0{,}7$ om $k$ väljs lämpligt? Motivera.`,
+            answer: { value: 4, unit: 'sidor' },
+            delsvar: [
+                { del: 'a', value: 0.33, unit: '', tol: 0.02, etikett: '$P(\\text{vinst}) \\approx$' },
+                { del: 'b' },
+                { del: 'c', value: 4, unit: 'sidor' },
+                { del: 'd' },
+            ],
+            solution: `**Insikten:** specialtärningens sex sidor är lika sannolika, även när flera av dem visar samma tal. Utfallsrummet har därför $6 \\cdot 6 = 36$ lika sannolika utfall, och sidorna med samma tal ska räknas var för sig.
+
+**a)** Med $k = 2$ visar två sidor talet 3 och fyra sidor talet 0. Vi ritar upp utfallsrummet för summan, med specialtärningens sidor i raderna och den vanliga tärningen i kolumnerna, och fetmarkerar summorna som är minst 6:
+
+| | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| **3** | 4 | 5 | **6** | **7** | **8** | **9** |
+| **3** | 4 | 5 | **6** | **7** | **8** | **9** |
+| **0** | 1 | 2 | 3 | 4 | 5 | **6** |
+| **0** | 1 | 2 | 3 | 4 | 5 | **6** |
+| **0** | 1 | 2 | 3 | 4 | 5 | **6** |
+| **0** | 1 | 2 | 3 | 4 | 5 | **6** |
+
+Varje rad med 3 ger 4 gynnsamma utfall och varje rad med 0 ger 1, alltså $2 \\cdot 4 + 4 \\cdot 1 = 12$ gynnsamma utfall:
+
+$$ P(\\text{vinst}) = \\frac{\\text{antalet gynnsamma utfall}}{\\text{antalet möjliga utfall}} = \\frac{12}{36} = \\frac{1}{3} \\approx 0{,}33 $$
+
+**Svar:** $\\dfrac{1}{3} \\approx 0{,}33$
+
+**b)** Vi räknar de gynnsamma utfallen rad för rad, som i a).
+
+- En sida som visar 3 ger summan minst 6 när den vanliga tärningen visar 3, 4, 5 eller 6, alltså 4 utfall. De $k$ sidorna ger tillsammans $4k$ utfall.
+- En sida som visar 0 ger summan minst 6 bara när den vanliga tärningen visar 6, alltså 1 utfall. De $6 - k$ sidorna ger tillsammans $6 - k$ utfall.
+
+Antalet gynnsamma utfall är
+
+$$ 4k + 6 - k = 3k + 6 $$
+
+och sannolikheten blir
+
+$$ P(\\text{vinst}) = \\frac{3k + 6}{36} = \\frac{3(k + 2)}{3 \\cdot 12} = \\frac{k + 2}{12} $$
+
+I sista steget förkortas bråket med 3. Kontroll: $k = 2$ ger $\\dfrac{4}{12} = \\dfrac{1}{3}$, som i a).
+
+**Svar:** Sannolikheten är $\\dfrac{k + 2}{12}$.
+
+**c)** Vi sätter uttrycket från b) lika med $\\dfrac{1}{2}$ och löser ut $k$:
+
+$$ \\frac{k + 2}{12} = \\frac{1}{2} $$
+
+$$ \\frac{k + 2}{12} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{12} = \\frac{1}{2} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{12} $$
+
+$$ k + 2 = 6 $$
+
+$$ k + 2 \\mathbin{\\boldsymbol{-}} \\boldsymbol{2} = 6 \\mathbin{\\boldsymbol{-}} \\boldsymbol{2} $$
+
+$$ k = 4 $$
+
+Kontroll: med fyra sidor som visar 3 är antalet gynnsamma utfall $4 \\cdot 4 + 2 \\cdot 1 = 18$, och $\\dfrac{18}{36} = \\dfrac{1}{2}$. Stämmer.
+
+**Svar:** 4 sidor
+
+**d)** Sannolikheten $\\dfrac{k + 2}{12}$ blir större ju större $k$ är. Specialtärningen har bara sex sidor, så det största möjliga värdet är $k = 6$, då alla sidor visar 3:
+
+$$ P(\\text{vinst}) = \\frac{6 + 2}{12} = \\frac{8}{12} = \\frac{2}{3} \\approx 0{,}67 $$
+
+Det är mindre än $0{,}7$. Även när alla sidor visar 3 förlorar man när den vanliga tärningen visar 1 eller 2, och det sker i en tredjedel av fallen.
+
+**Svar:** Nej. Den största möjliga sannolikheten är $\\dfrac{2}{3} \\approx 0{,}67$, som fås när alla sex sidor visar 3.
+
+**Generell slutsats:** sidor med samma tal är fortfarande olika utfall. Genom att räkna de gynnsamma utfallen för varje sorts sida går det att skriva sannolikheten som ett uttryck i $k$, och uttrycket visar både vilket $k$ som ger en viss sannolikhet och vilka sannolikheter som är omöjliga.`,
+        },
     ],
 
     'ma1c-5.5': [
@@ -120214,10 +121435,10 @@ $$ \\frac{132}{200} = 0{,}66 = 66\\ \\% $$
                 `Utfallen är inte lika sannolika`,
                 `Det finns fler än två utfall`,
                 `Häftstift är för små att räkna på`,
-                `Den kan visst användas — sannolikheten är 50 %`,
+                `Den kan visst användas: sannolikheten är 50 %`,
             ],
             correct: 0,
-            solution: `Klassiska definitionen kräver likformig sannolikhetsfördelning. Ett häftstift är osymmetriskt — spets upp och spets ner är INTE lika sannolika. Då måste sannolikheten bestämmas experimentellt genom upprepade kast.
+            solution: `Klassiska definitionen kräver likformig sannolikhetsfördelning. Ett häftstift är osymmetriskt, så spets upp och spets ner är INTE lika sannolika. Då måste sannolikheten bestämmas experimentellt genom upprepade kast.
 
 **Svar:** Utfallen är inte lika sannolika.`,
         },
@@ -120231,13 +121452,13 @@ $$ \\frac{132}{200} = 0{,}66 = 66\\ \\% $$
                 `Den påverkas inte av antalet försök`,
             ],
             correct: 0,
-            solution: `Ju fler försök, desto närmare den verkliga sannolikheten kommer den relativa frekvensen — i straffexemplet studsade frekvensen mellan 40 % och 100 % i början men stabiliserades kring 70 %.
+            solution: `Ju fler försök, desto närmare den verkliga sannolikheten kommer den relativa frekvensen. I straffexemplet studsade frekvensen mellan 40 % och 100 % i början men stabiliserades kring 70 %.
 
 **Svar:** Den blir mer exakt.`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En basketspelare satte 87 av 120 frikast under en säsong. Vad är sannolikheten (i procent, en decimal) att nästa frikast går i?`,
             answer: { value: 72.5, unit: '%', tol: 0.005 },
             solution: `Den experimentella sannolikheten är den relativa frekvensen:
@@ -120258,7 +121479,7 @@ $$ P(\\text{pojke}) = \\frac{2\\ 489}{4\\ 850} = 0{,}5132\\ldots \\approx 51{,}3
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 1,
             question: `Elvin kastar ett mynt 10 gånger och får 7 kronor. Han säger: "Myntet är skevt, sannolikheten för krona är 70&nbsp;%!" Vad är den viktigaste invändningen?`,
             choices: [
                 `Han har rätt, eftersom den relativa frekvensen alltid är lika med sannolikheten`,
@@ -120560,6 +121781,331 @@ Kontroll: $\\dfrac{9}{24} = 0{,}375 = 37{,}5\\ \\%$ och $\\dfrac{10}{25} = 0{,}4
 
 **Generell slutsats:** en exakt relativ frekvens bestämmer inte antalet försök, bara vilka antal som är möjliga. En upplysning till, här att ett enda skott ändrade frekvensen från 37,5&nbsp;% till 40&nbsp;%, kan räcka för att bestämma antalet helt.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Nils kastade en vanlig tärning 300 gånger och antecknade resultatet i tabellen.
+
+| Antal prickar | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Antal kast | 46 | 52 | 49 | 55 | 47 | 51 |
+
+Bestäm den relativa frekvensen för en sexa. Ange svaret i procent.`,
+            answer: { value: 17, unit: '%' },
+            solution: `Relativ frekvens är antalet gånger händelsen inträffat delat med antalet försök. Sexan kom 51 gånger på 300 kast:
+
+$$ \\frac{51}{300} = 0{,}17 = 17\\ \\% $$
+
+Rimlighet: med en symmetrisk tärning är sannolikheten $\\dfrac{1}{6} \\approx 16{,}7\\ \\%$, så 17&nbsp;% ligger nära.
+
+**Svar:** 17&nbsp;%`,
+        },
+        {
+            level: 1,
+            question: `Hampus kastar en kapsyl många gånger och noterar hur ofta den landar med taggarna uppåt. Grafen visar den relativa frekvensen för "taggarna uppåt" efter olika antal kast.
+
+${makeDiagram({
+    xMin: 0, xMax: 400, yMin: 0, yMax: 60,
+    xTicks: [0, 50, 100, 150, 200, 250, 300, 350, 400],
+    yTicks: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+    xLabel: 'Antal kast',
+    yLabel: 'Relativ frekvens (%)',
+    paths: [{ points: [[50, 20], [100, 40], [150, 30], [200, 40], [250, 35], [300, 35], [350, 35], [400, 35]], color: '#1f5f9e' }],
+})}
+
+a) Vad var den relativa frekvensen efter 100 kast?<br>b) Uppskatta sannolikheten att kapsylen landar med taggarna uppåt. Ange svaren i procent.`,
+            answer: { value: 35, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 40, unit: '%', etikett: 'efter 100 kast' },
+                { del: 'b', value: 35, unit: '%', etikett: '$P(\\text{taggarna uppåt}) \\approx$' },
+            ],
+            solution: `**a)** Gå upp från 100 på den vågräta axeln till grafen och läs av på den lodräta axeln. Grafen går genom 40&nbsp;%.
+
+**Svar:** 40&nbsp;%
+
+**b)** I början hoppar den relativa frekvensen mellan 20&nbsp;% och 40&nbsp;%. Efter ungefär 250 kast har den stabiliserat sig och ligger kvar på 35&nbsp;%. Ju fler försök, desto säkrare värde, så vi använder värdet efter flest kast.
+
+**Svar:** Ungefär 35&nbsp;%`,
+        },
+        {
+            level: 1,
+            question: `I vilken av situationerna måste sannolikheten bestämmas experimentellt, genom upprepade försök?`,
+            choices: [
+                `Att dra ett hjärter ur en vanlig kortlek`,
+                `Att få en etta med en vanlig tärning`,
+                `Att en tappad smörgås landar med smöret nedåt`,
+                `Att ett lyckohjul med åtta lika stora fält stannar på ett visst fält`,
+            ],
+            correct: 2,
+            solution: `Den klassiska sannolikhetsdefinitionen kräver att alla utfall är lika sannolika.
+
+- I kortleken är alla 52 kort lika sannolika att dras.
+- En vanlig tärning är symmetrisk, så alla sex sidor är lika sannolika.
+- Lyckohjulets åtta fält är lika stora och därför lika sannolika.
+
+En smörgås är inte symmetrisk: smöret gör den ena sidan tyngre, och hur den faller beror på höjden och hur den tappas. Smörsidan nedåt och smörsidan uppåt är alltså inte lika sannolika, och sannolikheten måste tas fram genom att man tappar många smörgåsar och räknar.
+
+**Svar:** Att en tappad smörgås landar med smöret nedåt`,
+        },
+        {
+            level: 1,
+            question: `En väderstation i en stad registrerade nederbörd under 146 av årets 365 dagar. Använd statistiken och bestäm sannolikheten för att det blir nederbörd en slumpvis vald dag i staden. Ange svaret i procent.`,
+            answer: { value: 40, unit: '%' },
+            solution: `Statistiken fungerar som ett stort försök med 365 dagar. Den experimentella sannolikheten är den relativa frekvensen, alltså antalet dagar med nederbörd delat med antalet dagar:
+
+$$ P(\\text{nederbörd}) = \\frac{146}{365} = 0{,}4 = 40\\ \\% $$
+
+**Svar:** 40&nbsp;%`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Ett plantskoleföretag provar en ny sort tomatfrön. Av 250 sådda frön grodde 180.<br>a) Bestäm den experimentella sannolikheten för att ett frö gror. Ange svaret i procent.<br>b) Företaget vill få ungefär 900 plantor. Hur många frön bör de så?`,
+            answer: { value: 1250, unit: 'frön' },
+            delsvar: [
+                { del: 'a', value: 72, unit: '%', etikett: '$P(\\text{gror}) \\approx$' },
+                { del: 'b', value: 1250, unit: 'frön' },
+            ],
+            solution: `**a)** Den experimentella sannolikheten är den relativa frekvensen, antalet frön som grodde delat med antalet sådda frön:
+
+$$ P(\\text{gror}) = \\frac{180}{250} = 0{,}72 = 72\\ \\% $$
+
+**Svar:** 72&nbsp;%
+
+**b)** Kalla antalet frön som ska sås för $n$. Ungefär 72&nbsp;% av dem gror, och det ska bli 900 plantor:
+
+$$ 0{,}72n = 900 $$
+
+$$ \\frac{0{,}72n}{\\boldsymbol{0{,}72}} = \\frac{900}{\\boldsymbol{0{,}72}} $$
+
+$$ n = 1\\,250 $$
+
+Kontroll: $0{,}72 \\cdot 1\\,250 = 900$. Stämmer.
+
+Rimlighet: eftersom inte alla frön gror måste de så fler än 900, och 1&nbsp;250 är knappt 40&nbsp;% fler. Det stämmer med att drygt en fjärdedel av fröna inte gror.
+
+**Svar:** Ungefär 1&nbsp;250 frön`,
+        },
+        {
+            level: 2,
+            question: `Fyra grupper i en klass undersöker hur ofta en plastmugg landar stående på botten när den kastas upp i luften. Resultatet står i tabellen.
+
+| Grupp | Antal kast | Landade på botten |
+| --- | --- | --- |
+| A | 50 | 18 |
+| B | 120 | 45 |
+| C | 80 | 29 |
+| D | 250 | 88 |
+
+a) Bestäm den relativa frekvensen för grupp A och för grupp D. Ange svaren i procent med en decimal.<br>b) Bestäm den bästa uppskattningen av sannolikheten med hjälp av alla gruppers kast. Ange svaret i procent.<br>c) Vilken av grupperna har det mest pålitliga resultatet? Motivera.`,
+            answer: { value: 36, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 36, unit: '%', etikett: 'grupp A' },
+                { del: 'a', value: 35.2, unit: '%', tol: 0.005, etikett: 'grupp D' },
+                { del: 'b', value: 36, unit: '%', etikett: '$P(\\text{botten}) \\approx$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Relativ frekvens är antalet gånger händelsen inträffat delat med antalet försök.
+
+Grupp A:
+
+$$ \\frac{18}{50} = 0{,}36 = 36{,}0\\ \\% $$
+
+Grupp D:
+
+$$ \\frac{88}{250} = 0{,}352 = 35{,}2\\ \\% $$
+
+**Svar:** Grupp A 36,0&nbsp;%, grupp D 35,2&nbsp;%
+
+**b)** Lägg ihop alla kast och alla gånger muggen landade på botten.
+
+Antal kast:
+
+$$ 50 + 120 + 80 + 250 = 500 $$
+
+Antal gånger på botten:
+
+$$ 18 + 45 + 29 + 88 = 180 $$
+
+Den relativa frekvensen för hela klassen blir
+
+$$ \\frac{180}{500} = 0{,}36 = 36\\ \\% $$
+
+**Svar:** 36&nbsp;%
+
+**c)** Grupp D har gjort flest kast, 250 stycken. Ju fler försök, desto mer stabiliserar sig den relativa frekvensen kring den verkliga sannolikheten. Ännu säkrare än grupp D är dock det sammanslagna resultatet från b), som bygger på 500 kast.
+
+**Svar:** Grupp D, eftersom den har gjort flest kast.`,
+        },
+        {
+            level: 2,
+            question: `Elsa och Hugo tränar straffkast i handboll. Elsa har gjort mål på 34 av 40 straffkast, och Hugo på 52 av 60. Vem av dem har störst experimentell sannolikhet för mål, och hur många procentenheter större är den? Ange skillnaden i procentenheter med en decimal.`,
+            answer: { value: 1.7, unit: 'procentenheter', tol: 0.02 },
+            solution: `Antalen går inte att jämföra direkt, eftersom de har lagt olika många straffkast. Vi jämför i stället de relativa frekvenserna, antalet mål delat med antalet straffkast.
+
+Elsa:
+
+$$ \\frac{34}{40} = 0{,}85 = 85\\ \\% $$
+
+Hugo:
+
+$$ \\frac{52}{60} = 0{,}8666\\ldots = 86{,}666\\ldots\\ \\% $$
+
+Hugo har den största experimentella sannolikheten. Skillnaden är
+
+$$ 86{,}666\\ldots - 85 = 1{,}666\\ldots \\approx 1{,}7 $$
+
+**Svar:** Hugo, med ungefär 1,7 procentenheter`,
+        },
+        {
+            level: 2,
+            question: `Ett försäkringsbolag hade 12&nbsp;500 försäkrade bilar under ett år. Under året anmäldes skador på 875 av bilarna.<br>a) Bestäm den experimentella sannolikheten för att en försäkrad bil inte får någon skada under ett år. Ange svaret i procent.<br>b) Nästa år räknar bolaget med 40&nbsp;000 försäkrade bilar. Hur många bilar kan bolaget vänta sig skadeanmälningar för?`,
+            answer: { value: 2800, unit: 'bilar' },
+            delsvar: [
+                { del: 'a', value: 93, unit: '%', etikett: '$P(\\text{ingen skada}) \\approx$' },
+                { del: 'b', value: 2800, unit: 'bilar' },
+            ],
+            solution: `**a)** Först sannolikheten för skada, som den relativa frekvensen:
+
+$$ P(\\text{skada}) = \\frac{875}{12\\,500} = 0{,}07 = 7\\ \\% $$
+
+En bil får antingen en skada eller ingen skada, så de två sannolikheterna är tillsammans 100&nbsp;%:
+
+$$ P(\\text{ingen skada}) = 100\\ \\% - 7\\ \\% = 93\\ \\% $$
+
+**Svar:** 93&nbsp;%
+
+**b)** Ungefär 7&nbsp;% av bilarna väntas få en skada:
+
+$$ 0{,}07 \\cdot 40\\,000 = 2\\,800 $$
+
+Rimlighet: 40&nbsp;000 bilar är 3,2 gånger så många som 12&nbsp;500, och $3{,}2 \\cdot 875 = 2\\,800$. Samma resultat.
+
+**Svar:** Cirka 2&nbsp;800 bilar`,
+        },
+        {
+            level: 2,
+            question: `Ett lyckohjul är indelat i fyra lika stora fält. Varje fält är rött, blått eller gult, men Ida vet inte hur många fält som har varje färg. Hon snurrar hjulet 400 gånger och får rött 205 gånger, blått 98 gånger och gult 97 gånger.<br>a) Bestäm den relativa frekvensen för rött. Ange svaret i procent, avrundat till heltal.<br>b) Hur många av de fyra fälten är troligen röda? Motivera.`,
+            answer: { value: 2, unit: 'fält' },
+            delsvar: [
+                { del: 'a', value: 51, unit: '%', etikett: 'rött' },
+                { del: 'b', value: 2, unit: 'fält', etikett: 'röda fält' },
+            ],
+            solution: `**a)** Relativ frekvens är antalet gånger händelsen inträffat delat med antalet försök:
+
+$$ \\frac{205}{400} = 0{,}5125 \\approx 51\\ \\% $$
+
+**Svar:** 51&nbsp;%
+
+**b)** Fälten är lika stora, så varje fält har sannolikheten $\\dfrac{1}{4} = 25\\ \\%$. Möjliga sannolikheter för rött är därför 25&nbsp;%, 50&nbsp;% eller 75&nbsp;%, beroende på om ett, två eller tre fält är röda.
+
+Efter 400 snurr ligger den relativa frekvensen 51&nbsp;% mycket nära 50&nbsp;%, men långt från både 25&nbsp;% och 75&nbsp;%. Det stämmer med två röda fält.
+
+Kontroll med de andra färgerna: $\\dfrac{98}{400} \\approx 25\\ \\%$ och $\\dfrac{97}{400} \\approx 24\\ \\%$, alltså ungefär ett fält var. Två röda, ett blått och ett gult fält blir tillsammans fyra fält. Stämmer.
+
+**Svar:** Troligen 2 fält, eftersom den relativa frekvensen för rött är nära 50&nbsp;%, alltså två av fyra fält.`,
+        },
+        {
+            level: 2,
+            question: `Det är känt att ett mynt som snurras på ett bord, i stället för att kastas, inte faller med krona upp i hälften av fallen. Wilma snurrar ett tvåkronorsmynt 80 gånger, och krona kommer upp i 45&nbsp;% av fallen. Hon snurrar myntet 120 gånger till. Efter alla 200 snurren är den relativa frekvensen för krona 39&nbsp;%.<br>a) Hur många gånger kom krona upp under de 120 senaste snurren?<br>b) Bestäm den relativa frekvensen för krona under de 120 senaste snurren. Ange svaret i procent.<br>c) Vilket av värdena 45&nbsp;%, 39&nbsp;% och det du fick i b) är den bästa uppskattningen av sannolikheten för krona? Motivera.`,
+            answer: { value: 39, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 42, unit: 'gånger', etikett: 'krona i de 120 senaste' },
+                { del: 'b', value: 35, unit: '%', etikett: 'de 120 senaste' },
+                { del: 'c', value: 39, unit: '%', etikett: '$P(\\text{krona}) \\approx$' },
+            ],
+            solution: `**a)** En procentsats går inte att dra ifrån en annan när de bygger på olika många snurr. Räkna därför om till antal. Antalet gånger krona kom upp är andelen gånger antalet snurr.
+
+Efter de första 80 snurren:
+
+$$ 0{,}45 \\cdot 80 = 36 $$
+
+Efter alla 200 snurren:
+
+$$ 0{,}39 \\cdot 200 = 78 $$
+
+Under de 120 senaste snurren kom krona alltså upp
+
+$$ 78 - 36 = 42 $$
+
+gånger.
+
+**Svar:** 42 gånger
+
+**b)** Relativ frekvens är antalet gånger händelsen inträffat delat med antalet försök:
+
+$$ \\frac{42}{120} = 0{,}35 = 35\\ \\% $$
+
+**Svar:** 35&nbsp;%
+
+**c)** Ju fler försök, desto säkrare är den relativa frekvensen. Värdet 45&nbsp;% bygger på 80 snurr och värdet 35&nbsp;% på 120 snurr, men 39&nbsp;% bygger på alla 200 snurren.
+
+**Svar:** 39&nbsp;%, eftersom det bygger på alla 200 snurren och alltså på flest försök.`,
+        },
+        {
+            level: 3,
+            question: `Ella skjuter pilar mot en tavla och räknar hur ofta hon träffar den innersta ringen. Efter 40 skott är den relativa frekvensen för träff 35&nbsp;%. Efter 60 skott är den 50&nbsp;%.<br>a) Hur många träffar fick Ella bland skott 41 till 60?<br>b) Bestäm alla möjliga värden på den relativa frekvensen efter 50 skott. Motivera varför inga andra värden är möjliga.<br>c) Efter 50 skott var den relativa frekvensen 44&nbsp;%. Hur många träffar fick Ella bland skott 51 till 60?`,
+            answer: { value: 8, unit: 'träffar' },
+            delsvar: [
+                { del: 'a', value: 16, unit: 'träffar', etikett: 'skott 41 till 60' },
+                { del: 'b' },
+                { del: 'c', value: 8, unit: 'träffar', etikett: 'skott 51 till 60' },
+            ],
+            solution: `**Insikten:** en relativ frekvens kan alltid räknas om till ett antal träffar. Antalet träffar under en serie skott begränsas både av hur många skott serien har och av vad som måste bli kvar till nästa serie.
+
+**a)** Antalet träffar är andelen gånger antalet skott.
+
+Efter 40 skott:
+
+$$ 0{,}35 \\cdot 40 = 14 $$
+
+Efter 60 skott:
+
+$$ 0{,}50 \\cdot 60 = 30 $$
+
+Bland skott 41 till 60 fick hon alltså
+
+$$ 30 - 14 = 16 $$
+
+träffar.
+
+**Svar:** 16 träffar
+
+**b)** Kalla antalet träffar bland skott 41 till 50 för $x$. Då fick hon $16 - x$ träffar bland skott 51 till 60.
+
+Skott 41 till 50 är 10 skott, så $x$ kan vara högst 10.
+
+Skott 51 till 60 är också 10 skott, så $16 - x$ kan vara högst 10. Det betyder att $x$ måste vara minst 6, eftersom $16 - 6 = 10$. Med färre än 6 träffar bland skott 41 till 50 skulle det behövas fler än 10 träffar på de 10 sista skotten, och det går inte.
+
+Alltså är $x$ något av talen 6, 7, 8, 9 och 10. Efter 50 skott har Ella $14 + x$ träffar, alltså mellan 20 och 24. Den relativa frekvensen efter 50 skott blir:
+
+| $x$ | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- |
+| Träffar efter 50 skott | 20 | 21 | 22 | 23 | 24 |
+| Relativ frekvens | 40&nbsp;% | 42&nbsp;% | 44&nbsp;% | 46&nbsp;% | 48&nbsp;% |
+
+Till exempel ger $x = 6$ den relativa frekvensen $\\dfrac{20}{50} = 0{,}40 = 40\\ \\%$.
+
+Den som bara ser att $x$ ligger mellan 0 och 10 får också värdena 28&nbsp;% till 38&nbsp;%, men de är omöjliga eftersom de 16 träffarna inte ryms på de 10 sista skotten.
+
+**Svar:** 40&nbsp;%, 42&nbsp;%, 44&nbsp;%, 46&nbsp;% eller 48&nbsp;%
+
+**c)** Efter 50 skott hade Ella
+
+$$ 0{,}44 \\cdot 50 = 22 $$
+
+träffar. Efter 60 skott hade hon 30 träffar, så bland skott 51 till 60 fick hon
+
+$$ 30 - 22 = 8 $$
+
+träffar.
+
+Kontroll: $x = 22 - 14 = 8$ ligger mellan 6 och 10, och $8 + 8 = 16$ stämmer med a).
+
+**Svar:** 8 träffar
+
+**Generell slutsats:** en relativ frekvens efter ett visst antal försök bestämmer antalet lyckade försök. Mellan två sådana värden ligger alla möjliga förlopp, men bara de där varje delserie ryms i sitt antal försök.`,
+        },
     ],
 
     'ma1c-5.6': [
@@ -120574,7 +122120,7 @@ Kontroll: $\\dfrac{9}{24} = 0{,}375 = 37{,}5\\ \\%$ och $\\dfrac{10}{25} = 0{,}4
                 `$\\dfrac{1}{4}$`,
             ],
             correct: 3,
-            solution: `Singlingarna är oberoende — produktregeln ger
+            solution: `Singlingarna är oberoende, så produktregeln ger
 
 $$ P(\\text{två kronor}) = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4} $$
 
@@ -120590,7 +122136,7 @@ $$ P(\\text{två kronor}) = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4} $$
                 `Att dra två kulor ur en skål utan återläggning`,
             ],
             correct: 1,
-            solution: `Tärningen har "inget minne" — sannolikheten $\\dfrac{1}{6}$ för en sexa är densamma i varje kast. Dragningar UTAN återläggning är däremot beroende: det som dras först ändrar förutsättningarna.
+            solution: `Tärningen har "inget minne": sannolikheten $\\dfrac{1}{6}$ för en sexa är densamma i varje kast. Dragningar UTAN återläggning är däremot beroende: det som dras först ändrar förutsättningarna.
 
 **Svar:** Två tärningskast efter varandra.`,
         },
@@ -120609,14 +122155,14 @@ $$ 0{,}2 \\cdot 0{,}2 = 0{,}04 = 4\\ \\% $$
             level: 2,
             question: `I en påse ligger 5 gröna och 3 gula karameller. Du tar två karameller utan återläggning. Vad är sannolikheten att båda är gröna? Svara i procent, avrundat till heltal.`,
             answer: { value: 36, unit: '%', tol: 0.02 },
-            solution: `Beroende händelser — nämnaren minskar i andra dragningen:
+            solution: `Beroende händelser. Nämnaren minskar i andra dragningen:
 
 $$ P(\\text{två gröna}) = \\frac{5}{8} \\cdot \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14} \\approx 0{,}357 \\approx 36\\ \\% $$
 
 **Svar:** cirka 36 %`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Vad är sannolikheten att slå tre sexor i rad med en tärning? Svara i bråkform.`,
             choices: [
                 `$\\dfrac{3}{6}$`,
@@ -120944,6 +122490,265 @@ $$ 0{,}24 + 0{,}56 + 0{,}06 + 0{,}14 = 1 $$
 
 **Generell slutsats:** produktregeln kan användas baklänges. Är produkterna kända blir de enskilda sannolikheterna obekanta i ett ekvationssystem, och en produkt som förekommer i båda ekvationerna kan ersättas med sitt kända värde.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `I burken i figuren ligger gula och lila kulor. Mira tar en kula utan att titta, noterar färgen och lägger tillbaka kulan. Sedan skakar hon burken och tar en kula till.
+
+<svg viewBox="0 0 200 196" width="288" height="282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="En glasburk med lock. I burken ligger åtta kulor: fem gula och tre lila."><rect x="52" y="8" width="96" height="22" rx="4" fill="#9aa3ad" stroke="#0f1620" stroke-width="1.6"/><line x1="60" y1="11" x2="60" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="68" y1="11" x2="68" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="76" y1="11" x2="76" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="84" y1="11" x2="84" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="92" y1="11" x2="92" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="100" y1="11" x2="100" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="108" y1="11" x2="108" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="116" y1="11" x2="116" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="124" y1="11" x2="124" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="132" y1="11" x2="132" y2="27" stroke="#6f7882" stroke-width="1"/><line x1="140" y1="11" x2="140" y2="27" stroke="#6f7882" stroke-width="1"/><path d="M58 30 L58 40 Q58 48 48 52 L40 56 Q22 62 22 82 L22 172 Q22 190 40 190 L160 190 Q178 190 178 172 L178 82 Q178 62 160 56 L152 52 Q142 48 142 40 L142 30 Z" fill="#dbe9f2" fill-opacity="0.55" stroke="#0f1620" stroke-width="1.8" stroke-linejoin="round"/><circle cx="50" cy="171" r="15" fill="#f2c94c" stroke="#b8860b" stroke-width="1.5"/><circle cx="45" cy="166" r="4.2" fill="#ffffff" fill-opacity="0.45"/><circle cx="82" cy="172" r="15" fill="#9b59b6" stroke="#5b2a78" stroke-width="1.5"/><circle cx="77" cy="167" r="4.2" fill="#ffffff" fill-opacity="0.45"/><circle cx="114" cy="171" r="15" fill="#f2c94c" stroke="#b8860b" stroke-width="1.5"/><circle cx="109" cy="166" r="4.2" fill="#ffffff" fill-opacity="0.45"/><circle cx="146" cy="171" r="15" fill="#f2c94c" stroke="#b8860b" stroke-width="1.5"/><circle cx="141" cy="166" r="4.2" fill="#ffffff" fill-opacity="0.45"/><circle cx="66" cy="143" r="15" fill="#9b59b6" stroke="#5b2a78" stroke-width="1.5"/><circle cx="61" cy="138" r="4.2" fill="#ffffff" fill-opacity="0.45"/><circle cx="98" cy="144" r="15" fill="#f2c94c" stroke="#b8860b" stroke-width="1.5"/><circle cx="93" cy="139" r="4.2" fill="#ffffff" fill-opacity="0.45"/><circle cx="130" cy="143" r="15" fill="#f2c94c" stroke="#b8860b" stroke-width="1.5"/><circle cx="125" cy="138" r="4.2" fill="#ffffff" fill-opacity="0.45"/><circle cx="84" cy="115" r="15" fill="#9b59b6" stroke="#5b2a78" stroke-width="1.5"/><circle cx="79" cy="110" r="4.2" fill="#ffffff" fill-opacity="0.45"/><path d="M34 92 L34 160" stroke="#ffffff" stroke-opacity="0.7" stroke-width="4" stroke-linecap="round"/></svg>
+
+Vad är sannolikheten att båda kulorna blir lila? Svara i bråkform.`,
+            answer: { value: 9 / 64, unit: '', tol: 0.01 },
+            solution: `Räkna kulorna i figuren: 5 gula och 3 lila, alltså 8 kulor totalt.
+
+Kulan läggs tillbaka, så burken ser likadan ut vid andra dragningen. Dragningarna är oberoende händelser, och båda gångerna är sannolikheten för lila $\\dfrac{3}{8}$. Produktregeln ger
+
+$$ P(\\text{två lila}) = P(\\text{lila}) \\cdot P(\\text{lila}) = \\frac{3}{8} \\cdot \\frac{3}{8} = \\frac{9}{64} $$
+
+Rimlighet: $\\dfrac{9}{64} \\approx 0{,}14$, alltså ungefär var sjunde gång. Det är mindre än $\\dfrac{3}{8}$ för en enda lila kula, som det ska vara när två saker måste inträffa.
+
+**Svar:** $\\dfrac{9}{64}$`,
+        },
+        {
+            level: 1,
+            question: `Elias singlar en slant och kastar en vanlig tärning. Vad är sannolikheten att han får<br>a)&nbsp;krona och en sexa&emsp;&emsp;b)&nbsp;krona och ett udda tal<br>Svara i bråkform i enklaste form.`,
+            answer: { value: 1 / 12, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 1 / 12, unit: '', tol: 0.01, etikett: '$P(\\text{krona och sexa}) =$' },
+                { del: 'b', value: 1 / 4, unit: '', tol: 0.01, etikett: '$P(\\text{krona och udda}) =$' },
+            ],
+            solution: `Slanten och tärningen påverkar inte varandra, så händelserna är oberoende och sannolikheterna multipliceras.
+
+**a)** Slanten har två lika sannolika sidor, och tärningen har sex sidor varav en är en sexa:
+
+$$ P(\\text{krona och sexa}) = P(\\text{krona}) \\cdot P(\\text{sexa}) = \\frac{1}{2} \\cdot \\frac{1}{6} = \\frac{1}{12} $$
+
+**Svar:** $\\dfrac{1}{12}$
+
+**b)** De udda talen på tärningen är 1, 3 och 5, alltså tre av sex sidor:
+
+$$ P(\\text{krona och udda}) = P(\\text{krona}) \\cdot P(\\text{udda}) = \\frac{1}{2} \\cdot \\frac{3}{6} = \\frac{3}{12} = \\frac{1}{4} $$
+
+Rimlighet: hälften av kasten ger krona, och hälften av dem ger ett udda tal. Hälften av hälften är en fjärdedel.
+
+**Svar:** $\\dfrac{1}{4}$`,
+        },
+        {
+            level: 1,
+            question: `Ett cykellås öppnas med en kod på tre ringar. Varje ring kan ställas på talen 0 till 9. Noah har glömt koden och ställer in ringarna helt slumpvis.<br>a) Vad är sannolikheten att koden blir rätt på första försöket?<br>b) Vad blir sannolikheten om låset i stället har fyra ringar?<br>Svara i decimalform.`,
+            answer: { value: 0.001, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.001, unit: '', tol: 0.01, etikett: 'tre ringar' },
+                { del: 'b', value: 0.0001, unit: '', tol: 0.01, etikett: 'fyra ringar' },
+            ],
+            solution: `Varje ring har 10 lägen, och bara ett av dem är rätt. Ringarna ställs in oberoende av varandra, så sannolikheten att en ring blir rätt är $\\dfrac{1}{10}$ för varje ring.
+
+**a)** Alla tre ringarna ska bli rätt. Produktregeln ger
+
+$$ P(\\text{rätt kod}) = \\frac{1}{10} \\cdot \\frac{1}{10} \\cdot \\frac{1}{10} = \\frac{1}{1\\,000} = 0{,}001 $$
+
+Det stämmer med att det finns $10 \\cdot 10 \\cdot 10 = 1\\,000$ olika koder, från 000 till 999.
+
+**Svar:** $0{,}001$
+
+**b)** Med fyra ringar tillkommer en faktor $\\dfrac{1}{10}$:
+
+$$ P(\\text{rätt kod}) = \\left(\\frac{1}{10}\\right)^4 = \\frac{1}{10\\,000} = 0{,}0001 $$
+
+Varje ny ring delar sannolikheten med 10.
+
+**Svar:** $0{,}0001$`,
+        },
+        {
+            level: 1,
+            question: `På väg till skolan passerar Hanna två trafikljus. Sannolikheten att det första visar grönt när hon kommer fram är 0,6, och för det andra är den 0,45. Ljusen fungerar oberoende av varandra. Vad är sannolikheten att båda visar grönt?`,
+            choices: [
+                `$0{,}27$`,
+                `$1{,}05$`,
+                `$0{,}525$`,
+                `$0{,}15$`,
+            ],
+            correct: 0,
+            solution: `Båda ljusen ska visa grönt, och händelserna är oberoende. Produktregeln ger
+
+$$ P(\\text{grönt och grönt}) = 0{,}6 \\cdot 0{,}45 = 0{,}27 $$
+
+$1{,}05$ är summan av sannolikheterna. En sannolikhet kan aldrig vara större än 1, så det svaret är omöjligt. $0{,}525$ är medelvärdet av de två sannolikheterna, och det beskriver inte händelsen att båda inträffar.
+
+**Svar:** $0{,}27$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Saras spellista har 12 låtar, och 3 av dem är hennes favoriter. Hon spelar listan i blandat läge, som spelar låtarna i slumpvis ordning och aldrig samma låt två gånger.<br>a) Vad är sannolikheten att de tre första låtarna är hennes tre favoriter?<br>b) Vad är sannolikheten att den första favoriten kommer som fjärde låt?<br>Svara i bråkform i enklaste form.`,
+            answer: { value: 1 / 220, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 1 / 220, unit: '', tol: 0.01, etikett: '$P(\\text{tre favoriter först}) =$' },
+                { del: 'b', value: 7 / 55, unit: '', tol: 0.01, etikett: '$P(\\text{första favoriten som fjärde låt}) =$' },
+            ],
+            solution: `En låt som redan har spelats kommer inte igen, så varje ny låt väljs bland de låtar som är kvar. Händelserna är beroende, och i varje faktor minskar nämnaren med 1.
+
+**a)** Den första låten ska vara en favorit: 3 favoriter av 12 låtar. Sedan finns 2 favoriter kvar av 11 låtar, och till sist 1 favorit av 10 låtar. Produktregeln ger
+
+$$ P(\\text{tre favoriter först}) = \\frac{3}{12} \\cdot \\frac{2}{11} \\cdot \\frac{1}{10} = \\frac{6}{1\\,320} = \\frac{1}{220} $$
+
+**Svar:** $\\dfrac{1}{220}$
+
+**b)** Att den första favoriten kommer som fjärde låt betyder att de tre första låtarna inte är favoriter och att den fjärde är det. Det finns $12 - 3 = 9$ låtar som inte är favoriter.
+
+Låt 1 är ingen favorit: 9 av 12. Låt 2 är ingen favorit: 8 av de 11 som är kvar. Låt 3 är ingen favorit: 7 av 10. Låt 4 är en favorit: alla 3 favoriter finns kvar bland de 9 låtar som återstår.
+
+$$ P(\\text{första favoriten som fjärde låt}) = \\frac{9}{12} \\cdot \\frac{8}{11} \\cdot \\frac{7}{10} \\cdot \\frac{3}{9} = \\frac{1\\,512}{11\\,880} = \\frac{7}{55} $$
+
+Rimlighet: $\\dfrac{7}{55} \\approx 0{,}13$. Det är ganska vanligt att den första favoriten dröjer några låtar när bara en fjärdedel av låtarna är favoriter, men att alla tre favoriter kommer först är mycket ovanligt.
+
+**Svar:** $\\dfrac{7}{55}$`,
+        },
+        {
+            level: 2,
+            question: `Alva tränar bågskytte. Hon träffar tavlan med sannolikheten 0,8 vid varje skott, oberoende av hur det gått med tidigare skott.<br>a) Vad är sannolikheten att hon träffar med de tre första skotten och missar med det fjärde? Svara i decimalform.<br>b) Hur många skott i rad kan hon högst skjuta om sannolikheten att alla skotten träffar ska vara minst 50&nbsp;%?`,
+            answer: { value: 3, unit: 'skott', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.1024, unit: '', tol: 0.01, etikett: '$P(\\text{tre träffar, sedan miss}) =$' },
+                { del: 'b', value: 3, unit: 'skott', tol: 0.01, etikett: 'högst' },
+            ],
+            solution: `Skotten är oberoende händelser, så sannolikheten för en följd av skott fås med produktregeln.
+
+**a)** Ett skott träffar eller missar, så sannolikheten för en miss är $1 - 0{,}8 = 0{,}2$. Tre träffar följda av en miss ger
+
+$$ P(\\text{tre träffar, sedan miss}) = 0{,}8 \\cdot 0{,}8 \\cdot 0{,}8 \\cdot 0{,}2 = 0{,}1024 $$
+
+**Svar:** $0{,}1024$
+
+**b)** Sannolikheten att $n$ skott i rad alla träffar är $0{,}8^n$, en faktor 0,8 för varje skott. Vi multiplicerar med 0,8 ett skott i taget tills produkten blir mindre än 0,5:
+
+| Antal skott | Sannolikhet att alla träffar |
+|---|---|
+| 1 | $0{,}8$ |
+| 2 | $0{,}8^2 = 0{,}64$ |
+| 3 | $0{,}8^3 = 0{,}512$ |
+| 4 | $0{,}8^4 = 0{,}4096$ |
+
+Med tre skott är sannolikheten 51,2&nbsp;%, alltså minst 50&nbsp;%. Med fyra skott har den sjunkit till ungefär 41&nbsp;%, och varje ytterligare skott gör den ännu mindre.
+
+**Svar:** Högst 3 skott`,
+        },
+        {
+            level: 2,
+            question: `En påse innehåller 20 kulor, några röda och resten gröna. Man drar en kula, lägger tillbaka den och drar en kula till. Sannolikheten att båda kulorna blir röda är 0,36.<br>a) Hur många röda kulor finns i påsen?<br>b) Vad är sannolikheten att båda kulorna blir gröna? Svara i decimalform.`,
+            answer: { value: 12, unit: 'kulor', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 12, unit: 'kulor', tol: 0.01, etikett: 'röda kulor' },
+                { del: 'b', value: 0.16, unit: '', tol: 0.01, etikett: '$P(\\text{två gröna}) =$' },
+            ],
+            solution: `**a)** Kalla sannolikheten att dra en röd kula för $p$. Kulan läggs tillbaka, så dragningarna är oberoende och $p$ är densamma båda gångerna. Produktregeln ger
+
+$$ P(\\text{två röda}) = p \\cdot p = p^2 $$
+
+Sannolikheten är given:
+
+$$ p^2 = 0{,}36 $$
+
+$p$ är en sannolikhet och alltså positiv, så vi drar den positiva roten ur båda led:
+
+$$ p = \\sqrt{0{,}36} = 0{,}6 $$
+
+Andelen röda kulor är alltså 0,6, och antalet röda kulor är
+
+$$ 0{,}6 \\cdot 20 = 12 $$
+
+Kontroll: $\\dfrac{12}{20} \\cdot \\dfrac{12}{20} = 0{,}6 \\cdot 0{,}6 = 0{,}36$.
+
+**Svar:** 12 röda kulor
+
+**b)** Det finns $20 - 12 = 8$ gröna kulor, så sannolikheten för grönt är $\\dfrac{8}{20} = 0{,}4$ vid varje dragning:
+
+$$ P(\\text{två gröna}) = 0{,}4 \\cdot 0{,}4 = 0{,}16 $$
+
+**Svar:** $0{,}16$`,
+        },
+        {
+            level: 2,
+            question: `I ett lotteri finns 200 lotter, och 20 av dem ger vinst. Moa köper två lotter, som tas slumpvis ur lotterilådan.<br>a) Vad är sannolikheten att båda lotterna ger vinst? Svara i procent med två decimaler.<br>b) Vad är sannolikheten att ingen av lotterna ger vinst? Svara i procent med en decimal.`,
+            answer: { value: 0.95, unit: '%', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.95, unit: '%', tol: 0.01, etikett: 'två vinster' },
+                { del: 'b', value: 81.0, unit: '%', tol: 0.005, etikett: 'ingen vinst' },
+            ],
+            solution: `En lott som Moa redan har fått finns inte kvar i lådan. Det är dragning utan återläggning, så den andra lotten dras bland 199 lotter.
+
+**a)** Först 20 vinstlotter av 200. Ger den första lotten vinst finns 19 vinstlotter kvar av 199:
+
+$$ P(\\text{två vinster}) = \\frac{20}{200} \\cdot \\frac{19}{199} = \\frac{380}{39\\,800} \\approx 0{,}009548 \\approx 0{,}95\\ \\% $$
+
+**Svar:** 0,95&nbsp;%
+
+**b)** Ingen vinst betyder att båda lotterna är nitlotter. Det finns $200 - 20 = 180$ nitlotter. Först 180 nitlotter av 200, sedan 179 av 199:
+
+$$ P(\\text{ingen vinst}) = \\frac{180}{200} \\cdot \\frac{179}{199} = \\frac{32\\,220}{39\\,800} \\approx 0{,}8095 \\approx 81{,}0\\ \\% $$
+
+Rimlighet: 90&nbsp;% av lotterna är nitlotter, och två nitlotter i rad bör ge ungefär $0{,}9 \\cdot 0{,}9 = 0{,}81$, vilket stämmer.
+
+**Svar:** 81,0&nbsp;%`,
+        },
+        {
+            level: 2,
+            question: `På en skolmarknad finns spelet i figuren. Båda snurrorna snurras en gång, och man vinner om snurra A stannar på ett tal större än 2 och snurra B stannar på blått. Alla sektorer på en snurra är lika stora.
+
+<svg viewBox="0 0 340 186" width="380" height="208" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två lyckohjul. Snurra A har fyra lika stora sektorer med talen 1, 2, 3 och 4. Snurra B har tre lika stora sektorer, en röd och två blå."><path d="M86 82 L86 16 A66 66 0 0 1 152 82 Z" fill="#f3eee4" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><path d="M86 82 L152 82 A66 66 0 0 1 86 148 Z" fill="#e3d6bd" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><path d="M86 82 L86 148 A66 66 0 0 1 20 82 Z" fill="#f3eee4" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><path d="M86 82 L20 82 A66 66 0 0 1 86 16 Z" fill="#e3d6bd" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><text x="117.1" y="56.9" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">1</text><text x="117.1" y="119.1" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">2</text><text x="54.9" y="119.1" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">3</text><text x="54.9" y="56.9" font-size="17" font-weight="600" text-anchor="middle" fill="#0f1620">4</text><line x1="86" y1="82" x2="63.4" y2="73.8" stroke="#0f1620" stroke-width="3" stroke-linecap="butt"/><polygon points="65.5,68.2 52.2,69.7 61.4,79.4" fill="#0f1620"/><circle cx="86" cy="82" r="5.5" fill="#5c6670" stroke="#0f1620" stroke-width="1.4"/><path d="M254 82 L254 16 A66 66 0 0 1 311.2 115 Z" fill="#efb3ad" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><path d="M254 82 L311.2 115 A66 66 0 0 1 196.8 115 Z" fill="#a9c8e8" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><path d="M254 82 L196.8 115 A66 66 0 0 1 254 16 Z" fill="#a9c8e8" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><text x="288.6" y="67" font-size="15" font-weight="600" text-anchor="middle" fill="#a8322a">röd</text><text x="254" y="127" font-size="15" font-weight="600" text-anchor="middle" fill="#2563c9">blå</text><text x="219.4" y="67" font-size="15" font-weight="600" text-anchor="middle" fill="#2563c9">blå</text><line x1="254" y1="82" x2="230.8" y2="88.2" stroke="#0f1620" stroke-width="3" stroke-linecap="butt"/><polygon points="229.3,82.4 219.2,91.3 232.4,94" fill="#0f1620"/><circle cx="254" cy="82" r="5.5" fill="#5c6670" stroke="#0f1620" stroke-width="1.4"/><text x="86" y="180" font-size="16" text-anchor="middle" fill="#0f1620">Snurra A</text><text x="254" y="180" font-size="16" text-anchor="middle" fill="#0f1620">Snurra B</text></svg>
+
+a) Visa att sannolikheten att vinna är $\\dfrac{1}{3}$.<br>b) Ungefär hur många vinster kan man vänta sig om spelet spelas 60 gånger?`,
+            answer: { value: 20, unit: 'vinster', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 20, unit: 'vinster', tol: 0.01 },
+            ],
+            solution: `**a)** Snurra A har fyra lika stora sektorer, och talen som är större än 2 är 3 och 4. Alltså är
+
+$$ P(\\text{A större än 2}) = \\frac{2}{4} $$
+
+Snurra B har tre lika stora sektorer, och två av dem är blå:
+
+$$ P(\\text{B blå}) = \\frac{2}{3} $$
+
+Snurrorna påverkar inte varandra, så händelserna är oberoende. För vinst ska båda inträffa, och produktregeln ger
+
+$$ P(\\text{vinst}) = \\frac{2}{4} \\cdot \\frac{2}{3} = \\frac{4}{12} = \\frac{1}{3} $$
+
+vilket skulle visas.
+
+**b)** Sannolikheten $\\dfrac{1}{3}$ betyder att man i det långa loppet vinner ungefär var tredje gång:
+
+$$ \\frac{1}{3} \\cdot 60 = 20 $$
+
+Det blir inte exakt 20 vinster varje gång, men ungefär så många.
+
+**Svar:** Ungefär 20 vinster`,
+        },
+        {
+            level: 2,
+            question: `Ett prov har 5 flervalsfrågor med 4 svarsalternativ var, och på varje fråga är exakt ett alternativ rätt. Max har inte pluggat och gissar helt slumpvis på alla frågorna.<br>a) Vad är sannolikheten att han får alla rätt? Svara i bråkform.<br>b) Vad är sannolikheten att han får alla fel? Svara i procent med en decimal.`,
+            answer: { value: 1 / 1024, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 1 / 1024, unit: '', tol: 0.01, etikett: '$P(\\text{alla rätt}) =$' },
+                { del: 'b', value: 23.7, unit: '%', tol: 0.005, etikett: '$P(\\text{alla fel}) \\approx$' },
+            ],
+            solution: `Gissningarna påverkar inte varandra, så de fem frågorna är oberoende händelser. På varje fråga är sannolikheten för rätt svar $\\dfrac{1}{4}$, eftersom ett av fyra alternativ är rätt.
+
+**a)** Alla fem frågorna ska bli rätt. Produktregeln ger fem lika faktorer:
+
+$$ P(\\text{alla rätt}) = \\frac{1}{4} \\cdot \\frac{1}{4} \\cdot \\frac{1}{4} \\cdot \\frac{1}{4} \\cdot \\frac{1}{4} = \\left(\\frac{1}{4}\\right)^5 = \\frac{1}{1\\,024} $$
+
+**Svar:** $\\dfrac{1}{1\\,024}$
+
+**b)** På varje fråga är tre av fyra alternativ fel, så sannolikheten för fel svar är $\\dfrac{3}{4}$:
+
+$$ P(\\text{alla fel}) = \\left(\\frac{3}{4}\\right)^5 = \\frac{3^5}{4^5} = \\frac{243}{1\\,024} \\approx 0{,}2373 \\approx 23{,}7\\ \\% $$
+
+Rimlighet: varje enskild fråga blir oftast fel, men att alla fem blir fel är ändå långt ifrån säkert. Ungefär var fjärde gång händer det.
+
+**Svar:** 23,7&nbsp;%`,
+        },
     ],
 
     'ma1c-5.7': [
@@ -120958,7 +122763,7 @@ $$ 0{,}24 + 0{,}56 + 0{,}06 + 0{,}14 = 1 $$
                 `Dividera sannolikheterna med varandra`,
             ],
             correct: 2,
-            solution: `Sannolikheten för en kombination fås genom att **multiplicera** sannolikheterna längs med den grenen — till exempel $\\dfrac{7}{10} \\cdot \\dfrac{7}{10} = \\dfrac{49}{100}$ för svart–svart med återläggning.
+            solution: `Sannolikheten för en kombination fås genom att **multiplicera** sannolikheterna längs med den grenen, till exempel $\\dfrac{7}{10} \\cdot \\dfrac{7}{10} = \\dfrac{49}{100}$ för svart–svart med återläggning.
 
 **Svar:** Multiplicera sannolikheterna längs grenen.`,
         },
@@ -120988,7 +122793,7 @@ $$ P(\\text{svart efter svart}) = \\frac{6}{9} $$
                 `Multiplicerar längs varje gren och adderar grenarnas sannolikheter`,
             ],
             correct: 3,
-            solution: `Varje gren ger sin sannolikhet (multiplikation längs grenen); när flera grenar är gynnsamma **adderas** de — som svart–vit och vit–svart i genomgången: $\\dfrac{21}{90} + \\dfrac{21}{90} = \\dfrac{42}{90}$.
+            solution: `Varje gren ger sin sannolikhet (multiplikation längs grenen); när flera grenar är gynnsamma **adderas** de, till exempel svart–vit och vit–svart i genomgången: $\\dfrac{21}{90} + \\dfrac{21}{90} = \\dfrac{42}{90}$.
 
 **Svar:** Multiplicera längs varje gren och addera grenarna.`,
         },
@@ -121012,7 +122817,7 @@ $$ \\frac{4}{10} \\cdot \\frac{3}{9} = \\frac{12}{90} = \\frac{2}{15} $$
 **Svar:** $\\dfrac{2}{15}$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Sannolikheten att Vera hinner med bussen är $\\dfrac{9}{10}$ en vanlig dag och $\\dfrac{6}{10}$ en regnig dag. I morgon är risken för regn $\\dfrac{3}{10}$. Vad är sannolikheten att det regnar OCH att hon hinner med bussen? Svara i procent.`,
             answer: { value: 18, unit: '%' },
             solution: `Följ grenen regn → hinner med bussen i träddiagrammet:
@@ -121066,7 +122871,7 @@ Med fyra sensorer är $0{,}9984$ fortfarande för lite, men med fem är $0{,}999
 **Generell slutsats:** när det står "minst en", räkna ut komplementhändelsen "ingen" och dra bort från 1. Sannolikheter för grenar som överlappar får inte adderas.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En basketspelare skjuter två straffkast. Det första går i med sannolikheten $0{,}7$. Spelaren påverkas av hur det första kastet gick: efter en träff går det andra kastet i med sannolikheten $0{,}8$, efter en miss med sannolikheten $0{,}5$. Svara i decimalform.<br>a) Hur stor är sannolikheten att båda kasten går i?<br>b) Hur stor är sannolikheten att precis ett av kasten går i?<br>c) En elev räknar $2 \\cdot 0{,}7 \\cdot 0{,}3 = 0{,}42$ i b). Förklara vad eleven har missat.`,
             answer: { value: 0.29, unit: '' },
             delsvar: [
@@ -121339,6 +123144,284 @@ Alla fyra grenar är lika sannolika: den vita kulan har samma chans att komma i 
 
 **Generell slutsats:** med en enda vit kula och ett jämnt antal kulor är spelet rättvist. Med två vita kulor kan den första vita komma tidigt, och då tjänar den som börjar på det.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Noor tar sig till skolan med cykel eller buss. Träddiagrammet visar sannolikheterna för hur hon reser och för att hon blir försenad.
+
+<svg viewBox="8 22 424 142" width="575" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Träddiagram. Första nivån: cykel 0,6 och buss 0,4. Efter cykel: försenad 0,1 och i tid 0,9. Efter buss: försenad 0,25 och i tid 0,75."><line x1="220" y1="28" x2="110" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="161" y="44" font-size="13" text-anchor="end" fill="#2563c9">0,6</text><text x="110" y="89" font-size="14" text-anchor="middle" fill="#0f1620">cykel</text><line x1="110" y1="95" x2="50" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="76" y="110.5" font-size="13" text-anchor="end" fill="#2563c9">0,1</text><text x="50" y="155" font-size="14" text-anchor="middle" fill="#0f1620">försenad</text><line x1="110" y1="95" x2="170" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="144" y="110.5" font-size="13" text-anchor="start" fill="#2563c9">0,9</text><text x="170" y="155" font-size="14" text-anchor="middle" fill="#0f1620">i tid</text><line x1="220" y1="28" x2="330" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="279" y="44" font-size="13" text-anchor="start" fill="#2563c9">0,4</text><text x="330" y="89" font-size="14" text-anchor="middle" fill="#0f1620">buss</text><line x1="330" y1="95" x2="270" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="296" y="110.5" font-size="13" text-anchor="end" fill="#2563c9">0,25</text><text x="270" y="155" font-size="14" text-anchor="middle" fill="#0f1620">försenad</text><line x1="330" y1="95" x2="390" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="364" y="110.5" font-size="13" text-anchor="start" fill="#2563c9">0,75</text><text x="390" y="155" font-size="14" text-anchor="middle" fill="#0f1620">i tid</text></svg>
+
+Hur stor är sannolikheten att Noor tar bussen och kommer i tid? Ange svaret i decimalform.`,
+            answer: { value: 0.3, unit: '', tol: 0.01 },
+            solution: `Vi följer grenen buss och sedan i tid. Längs en gren multipliceras sannolikheterna:
+
+$$ P(\\text{buss och i tid}) = 0{,}4 \\cdot 0{,}75 = 0{,}3 $$
+
+Rimlighet: Noor tar bussen i 4 fall av 10, och av dem kommer hon i tid i tre av fyra. Det blir 3 fall av 10.
+
+**Svar:** $0{,}3$`,
+        },
+        {
+            level: 1,
+            question: `Ett tomatfrö gror med sannolikheten $0{,}85$. Elsa sår två frön, som gror oberoende av varandra. Hur stor är sannolikheten att<br>a) båda fröna gror?&emsp;&emsp;b) inget av fröna gror?<br>Ange svaren i decimalform.`,
+            answer: { value: 0.7225, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.7225, unit: '' },
+                { del: 'b', value: 0.0225, unit: '' },
+            ],
+            solution: `Vi tänker oss ett träddiagram med två nivåer, en för varje frö. Varje frö gror med sannolikheten $0{,}85$ och gror inte med sannolikheten $1 - 0{,}85 = 0{,}15$.
+
+**a)** Grenen gror, gror. Vi multiplicerar längs grenen:
+
+$$ P(\\text{båda gror}) = 0{,}85 \\cdot 0{,}85 = 0{,}7225 $$
+
+**Svar:** $0{,}7225$
+
+**b)** Grenen gror inte, gror inte:
+
+$$ P(\\text{inget gror}) = 0{,}15 \\cdot 0{,}15 = 0{,}0225 $$
+
+**Svar:** $0{,}0225$`,
+        },
+        {
+            level: 1,
+            question: `Amir åker tåg och ska sedan byta till en buss. Träddiagrammet visar om tåget kommer i tid och om Amir hinner med bussen. Två sannolikheter, $x$ och $y$, saknas.
+
+<svg viewBox="8 22 424 142" width="575" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Träddiagram. Första nivån: tåget i tid 0,85 och sent x. Efter i tid: hinner 0,95 och missar y. Efter sent: hinner 0,4 och missar 0,6."><line x1="220" y1="28" x2="110" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="161" y="44" font-size="13" text-anchor="end" fill="#2563c9">0,85</text><text x="110" y="89" font-size="14" text-anchor="middle" fill="#0f1620">i tid</text><line x1="110" y1="95" x2="50" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="76" y="110.5" font-size="13" text-anchor="end" fill="#2563c9">0,95</text><text x="50" y="155" font-size="14" text-anchor="middle" fill="#0f1620">hinner</text><line x1="110" y1="95" x2="170" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="144" y="110.5" font-size="13" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan></text><text x="170" y="155" font-size="14" text-anchor="middle" fill="#0f1620">missar</text><line x1="220" y1="28" x2="330" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="279" y="44" font-size="13" text-anchor="start" fill="#2563c9"><tspan font-style="italic">x</tspan></text><text x="330" y="89" font-size="14" text-anchor="middle" fill="#0f1620">sent</text><line x1="330" y1="95" x2="270" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="296" y="110.5" font-size="13" text-anchor="end" fill="#2563c9">0,4</text><text x="270" y="155" font-size="14" text-anchor="middle" fill="#0f1620">hinner</text><line x1="330" y1="95" x2="390" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="364" y="110.5" font-size="13" text-anchor="start" fill="#2563c9">0,6</text><text x="390" y="155" font-size="14" text-anchor="middle" fill="#0f1620">missar</text></svg>
+
+a) Bestäm $x$.&emsp;&emsp;b) Bestäm $y$.<br>c) Hur stor är sannolikheten att tåget är sent och att Amir ändå hinner med bussen?<br>Ange svaren i decimalform.`,
+            answer: { value: 0.06, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.15, unit: '' },
+                { del: 'b', value: 0.05, unit: '' },
+                { del: 'c', value: 0.06, unit: '' },
+            ],
+            solution: `Grenarna som utgår från samma punkt i ett träddiagram täcker alla möjligheter, så deras sannolikheter ska tillsammans bli 1.
+
+**a)** Tåget är antingen i tid eller sent:
+
+$$ x = 1 - 0{,}85 = 0{,}15 $$
+
+**Svar:** $0{,}15$
+
+**b)** När tåget är i tid hinner Amir antingen med bussen eller missar den:
+
+$$ y = 1 - 0{,}95 = 0{,}05 $$
+
+**Svar:** $0{,}05$
+
+**c)** Vi följer grenen sent och sedan hinner, och multiplicerar längs grenen:
+
+$$ P(\\text{sent och hinner}) = 0{,}15 \\cdot 0{,}4 = 0{,}06 $$
+
+**Svar:** $0{,}06$`,
+        },
+        {
+            level: 1,
+            question: `I en skål ligger 5 äpplen och 4 päron. Ali tar en frukt utan att titta och äter upp den. Sedan tar Bea en frukt utan att titta. Vilket uttryck ger sannolikheten att båda tar ett päron?`,
+            choices: [
+                `$\\dfrac{4}{9} \\cdot \\dfrac{4}{9}$`,
+                `$\\dfrac{4}{9} \\cdot \\dfrac{3}{8}$`,
+                `$\\dfrac{4}{9} \\cdot \\dfrac{3}{9}$`,
+                `$\\dfrac{4}{9} + \\dfrac{3}{8}$`,
+            ],
+            correct: 1,
+            solution: `Ali äter upp sin frukt, så det är en dragning utan återläggning.
+
+Första frukten: 4 päron av 9 frukter, alltså $\\dfrac{4}{9}$.
+
+Om Ali tog ett päron finns 3 päron kvar av 8 frukter, alltså $\\dfrac{3}{8}$ för Bea.
+
+Längs grenen päron, päron multipliceras sannolikheterna:
+
+$$ P(\\text{två päron}) = \\frac{4}{9} \\cdot \\frac{3}{8} = \\frac{12}{72} = \\frac{1}{6} $$
+
+**Svar:** $\\dfrac{4}{9} \\cdot \\dfrac{3}{8}$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Emma och Jonas kastar var sin pil mot mitten av en piltavla. Emma träffar mitten med sannolikheten $0{,}6$ och Jonas med sannolikheten $0{,}75$, oberoende av varandra. Hur stor är sannolikheten att precis en av dem träffar mitten? Ange svaret i procent.`,
+            answer: { value: 45, unit: '%', tol: 0.01 },
+            solution: `Emma missar med sannolikheten $1 - 0{,}6 = 0{,}4$ och Jonas med $1 - 0{,}75 = 0{,}25$.
+
+I ett träddiagram med Emmas kast på första nivån och Jonas kast på andra nivån ger två grenar precis en träff:
+
+- Emma träffar, Jonas missar: $0{,}6 \\cdot 0{,}25 = 0{,}15$
+- Emma missar, Jonas träffar: $0{,}4 \\cdot 0{,}75 = 0{,}3$
+
+Grenarna är olika utfall, så de adderas:
+
+$$ P(\\text{precis en träffar}) = 0{,}15 + 0{,}3 = 0{,}45 = 45\\ \\% $$
+
+**Svar:** 45 %`,
+        },
+        {
+            level: 2,
+            question: `Om det regnar en dag är sannolikheten $0{,}6$ att det regnar även nästa dag. Om det är uppehåll en dag är sannolikheten $0{,}2$ att det regnar nästa dag. I dag, en måndag, regnar det. Hur stor är sannolikheten att det regnar på onsdag? Ange svaret i decimalform.`,
+            answer: { value: 0.44, unit: '', tol: 0.01 },
+            solution: `Vädret på onsdag beror på vädret på tisdag, så vi ritar ett träddiagram med tisdagen på första nivån och onsdagen på andra nivån. Eftersom det regnar på måndag regnar det på tisdag med sannolikheten $0{,}6$ och är uppehåll med sannolikheten $1 - 0{,}6 = 0{,}4$. På andra nivån beror sannolikheterna på vilken gren vi kom från: efter regn är det regn med $0{,}6$ och uppehåll med $0{,}4$, efter uppehåll är det regn med $0{,}2$ och uppehåll med $1 - 0{,}2 = 0{,}8$. Grenarna som slutar med regn på onsdag är inringade:
+
+<svg viewBox="8 22 424 142" width="575" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Träddiagram. Tisdag: regn 0,6 och uppehåll 0,4. Onsdag efter regn: regn 0,6 och uppehåll 0,4. Onsdag efter uppehåll: regn 0,2 och uppehåll 0,8. Grenarna som slutar i regn på onsdag är inringade."><line x1="220" y1="28" x2="110" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="161" y="44" font-size="13" text-anchor="end" fill="#2563c9">0,6</text><text x="110" y="89" font-size="14" text-anchor="middle" fill="#0f1620">regn</text><line x1="110" y1="95" x2="50" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="76" y="110.5" font-size="13" text-anchor="end" fill="#2563c9">0,6</text><text x="50" y="155" font-size="14" text-anchor="middle" fill="#0f1620">regn</text><ellipse cx="50" cy="150" rx="22" ry="13" fill="none" stroke="#c8324a" stroke-width="1.6"/><line x1="110" y1="95" x2="170" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="144" y="110.5" font-size="13" text-anchor="start" fill="#2563c9">0,4</text><text x="170" y="155" font-size="14" text-anchor="middle" fill="#0f1620">uppehåll</text><line x1="220" y1="28" x2="330" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="279" y="44" font-size="13" text-anchor="start" fill="#2563c9">0,4</text><text x="330" y="89" font-size="14" text-anchor="middle" fill="#0f1620">uppehåll</text><line x1="330" y1="95" x2="270" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="296" y="110.5" font-size="13" text-anchor="end" fill="#2563c9">0,2</text><text x="270" y="155" font-size="14" text-anchor="middle" fill="#0f1620">regn</text><ellipse cx="270" cy="150" rx="22" ry="13" fill="none" stroke="#c8324a" stroke-width="1.6"/><line x1="330" y1="95" x2="390" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="364" y="110.5" font-size="13" text-anchor="start" fill="#2563c9">0,8</text><text x="390" y="155" font-size="14" text-anchor="middle" fill="#0f1620">uppehåll</text></svg>
+
+Vi multiplicerar längs varje inringad gren:
+
+- regn på tisdag och regn på onsdag: $0{,}6 \\cdot 0{,}6 = 0{,}36$
+- uppehåll på tisdag och regn på onsdag: $0{,}4 \\cdot 0{,}2 = 0{,}08$
+
+Grenarna är olika utfall, så de adderas:
+
+$$ P(\\text{regn på onsdag}) = 0{,}36 + 0{,}08 = 0{,}44 $$
+
+Rimlighet: sannolikheten ska ligga mellan $0{,}2$ och $0{,}6$, och närmare $0{,}6$ eftersom det oftast regnar även på tisdagen.
+
+**Svar:** $0{,}44$`,
+        },
+        {
+            level: 2,
+            question: `Visa att sannolikheten att få två karameller av samma sort är $\\dfrac{13}{28}$, om du tar två karameller utan återläggning ur en påse med 5 sura och 3 söta karameller.`,
+            solution: `Påsen har $5 + 3 = 8$ karameller. Två karameller av samma sort betyder två sura eller två söta, alltså två grenar i träddiagrammet. Utan återläggning minskar både antalet av sorten och det totala antalet med ett efter första dragningen.
+
+Grenen sur, sur:
+
+$$ \\frac{5}{8} \\cdot \\frac{4}{7} = \\frac{20}{56} $$
+
+Grenen söt, söt:
+
+$$ \\frac{3}{8} \\cdot \\frac{2}{7} = \\frac{6}{56} $$
+
+Grenarna adderas:
+
+$$ P(\\text{samma sort}) = \\frac{20}{56} + \\frac{6}{56} = \\frac{26}{56} = \\frac{13}{28} $$
+
+Därmed är det visat att sannolikheten är $\\dfrac{13}{28}$.`,
+        },
+        {
+            level: 2,
+            question: `På väg till jobbet passerar Sara tre trafikljus. Vid varje ljus är det grönt med sannolikheten $0{,}4$, oberoende av de andra ljusen. Hur stor är sannolikheten att<br>a) alla tre ljusen är gröna?<br>b) minst ett av ljusen är rött?<br>c) precis ett av ljusen är grönt?<br>Ange svaren i decimalform.`,
+            answer: { value: 0.432, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.064, unit: '' },
+                { del: 'b', value: 0.936, unit: '' },
+                { del: 'c', value: 0.432, unit: '' },
+            ],
+            solution: `Träddiagrammet har tre nivåer, en för varje trafikljus. Vid varje ljus är det grönt med sannolikheten $0{,}4$ och rött med sannolikheten $1 - 0{,}4 = 0{,}6$.
+
+**a)** Grenen grönt, grönt, grönt:
+
+$$ P(\\text{tre gröna}) = 0{,}4 \\cdot 0{,}4 \\cdot 0{,}4 = 0{,}064 $$
+
+**Svar:** $0{,}064$
+
+**b)** "Minst ett rött" består av sju av trädets åtta grenar. Den enda grenen som inte ingår är den där alla tre ljusen är gröna. Alla grenar tillsammans har sannolikheten 1, så
+
+$$ P(\\text{minst ett rött}) = 1 - 0{,}064 = 0{,}936 $$
+
+**Svar:** $0{,}936$
+
+**c)** Det gröna ljuset kan vara det första, det andra eller det tredje. Det ger tre grenar:
+
+- grönt, rött, rött: $0{,}4 \\cdot 0{,}6 \\cdot 0{,}6 = 0{,}144$
+- rött, grönt, rött: $0{,}6 \\cdot 0{,}4 \\cdot 0{,}6 = 0{,}144$
+- rött, rött, grönt: $0{,}6 \\cdot 0{,}6 \\cdot 0{,}4 = 0{,}144$
+
+Grenarna adderas:
+
+$$ P(\\text{precis ett grönt}) = 0{,}144 + 0{,}144 + 0{,}144 = 0{,}432 $$
+
+**Svar:** $0{,}432$`,
+        },
+        {
+            level: 2,
+            question: `En fabrik tillverkar lampor i två maskiner. Maskin A tillverkar $70\\ \\%$ av lamporna och maskin B resten. Av lamporna från maskin A är $2\\ \\%$ defekta, och av lamporna från maskin B är $5\\ \\%$ defekta.<br>a) Hur stor är sannolikheten att en slumpvis vald lampa är defekt? Ange svaret i procent.<br>b) En dag tillverkas 5&nbsp;000 lampor. Hur många av dem kan man förvänta sig är defekta?`,
+            answer: { value: 145, unit: 'st' },
+            delsvar: [
+                { del: 'a', value: 2.9, unit: '%' },
+                { del: 'b', value: 145, unit: 'st', etikett: 'defekta lampor' },
+            ],
+            solution: `Maskin B tillverkar $100\\ \\% - 70\\ \\% = 30\\ \\%$ av lamporna. Vi ritar ett träddiagram med maskinen på första nivån och lampans skick på andra nivån, och ringar in grenarna som slutar i en defekt lampa:
+
+<svg viewBox="8 22 424 142" width="575" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Träddiagram. Första nivån: maskin A 0,7 och maskin B 0,3. Efter A: defekt 0,02 och hel 0,98. Efter B: defekt 0,05 och hel 0,95. Grenarna som slutar i defekt är inringade."><line x1="220" y1="28" x2="110" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="161" y="44" font-size="13" text-anchor="end" fill="#2563c9">0,7</text><text x="110" y="89" font-size="14" text-anchor="middle" fill="#0f1620">maskin A</text><line x1="110" y1="95" x2="50" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="76" y="110.5" font-size="13" text-anchor="end" fill="#2563c9">0,02</text><text x="50" y="155" font-size="14" text-anchor="middle" fill="#0f1620">defekt</text><ellipse cx="50" cy="150" rx="27.5" ry="13" fill="none" stroke="#c8324a" stroke-width="1.6"/><line x1="110" y1="95" x2="170" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="144" y="110.5" font-size="13" text-anchor="start" fill="#2563c9">0,98</text><text x="170" y="155" font-size="14" text-anchor="middle" fill="#0f1620">hel</text><line x1="220" y1="28" x2="330" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="279" y="44" font-size="13" text-anchor="start" fill="#2563c9">0,3</text><text x="330" y="89" font-size="14" text-anchor="middle" fill="#0f1620">maskin B</text><line x1="330" y1="95" x2="270" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="296" y="110.5" font-size="13" text-anchor="end" fill="#2563c9">0,05</text><text x="270" y="155" font-size="14" text-anchor="middle" fill="#0f1620">defekt</text><ellipse cx="270" cy="150" rx="27.5" ry="13" fill="none" stroke="#c8324a" stroke-width="1.6"/><line x1="330" y1="95" x2="390" y2="138" stroke="#0f1620" stroke-width="1.2"/><text x="364" y="110.5" font-size="13" text-anchor="start" fill="#2563c9">0,95</text><text x="390" y="155" font-size="14" text-anchor="middle" fill="#0f1620">hel</text></svg>
+
+**a)** Vi multiplicerar längs varje inringad gren:
+
+- maskin A och defekt: $0{,}7 \\cdot 0{,}02 = 0{,}014$
+- maskin B och defekt: $0{,}3 \\cdot 0{,}05 = 0{,}015$
+
+Grenarna adderas:
+
+$$ P(\\text{defekt}) = 0{,}014 + 0{,}015 = 0{,}029 = 2{,}9\\ \\% $$
+
+Rimlighet: andelen defekta ska hamna mellan $2\\ \\%$ och $5\\ \\%$, och närmare $2\\ \\%$ eftersom de flesta lamporna kommer från maskin A.
+
+**Svar:** 2,9 %
+
+**b)** Det förväntade antalet är andelen gånger det totala antalet:
+
+$$ 0{,}029 \\cdot 5\\,000 = 145 $$
+
+**Svar:** 145 lampor`,
+        },
+        // ── Nivå 3 (Avancerad), ny ───────────────────────────────────────
+        {
+            level: 3,
+            question: `En påse innehåller $n$ kulor, där $n \\geq 2$. En av kulorna är röd och resten är blå. Du drar två kulor, antingen med återläggning eller utan återläggning.<br>a) Hur stor är sannolikheten att minst en av kulorna är röd om $n = 5$ och du drar med återläggning? Ange svaret i decimalform.<br>b) Hur stor är samma sannolikhet om $n = 5$ och du drar utan återläggning? Ange svaret i decimalform.<br>c) Undersök vilket av de två sätten som ger störst sannolikhet att få minst en röd kula, oavsett hur många kulor påsen innehåller. Bestäm också hur stor skillnaden mellan sannolikheterna är.`,
+            answer: { value: 0.4, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.36, unit: '' },
+                { del: 'b', value: 0.4, unit: '' },
+                { del: 'c' },
+            ],
+            solution: `**Insikten:** "minst en röd" består av flera grenar i träddiagrammet, men komplementhändelsen "ingen röd" är en enda gren, blå och blå. Den grenen räknar vi ut och drar bort från 1. Med bokstaven $n$ i stället för ett tal gäller räkningen alla påsar på en gång.
+
+**a)** Med återläggning finns 4 blå kulor av 5 vid båda dragningarna. Vi multiplicerar längs grenen blå, blå:
+
+$$ P(\\text{ingen röd}) = \\frac{4}{5} \\cdot \\frac{4}{5} = \\frac{16}{25} $$
+
+Alla grenar tillsammans har sannolikheten 1, så
+
+$$ P(\\text{minst en röd}) = 1 - \\frac{16}{25} = \\frac{9}{25} = 0{,}36 $$
+
+**Svar:** $0{,}36$
+
+**b)** Utan återläggning finns 4 blå av 5 vid första dragningen. Har en blå kula dragits finns 3 blå kvar av 4:
+
+$$ P(\\text{ingen röd}) = \\frac{4}{5} \\cdot \\frac{3}{4} = \\frac{12}{20} = \\frac{3}{5} $$
+
+$$ P(\\text{minst en röd}) = 1 - \\frac{3}{5} = \\frac{2}{5} = 0{,}4 $$
+
+**Svar:** $0{,}4$
+
+**c)** Påsen har 1 röd och $n - 1$ blå kulor.
+
+*Med återläggning* är sannolikheten för blå $\\dfrac{n - 1}{n}$ vid båda dragningarna:
+
+$$ P(\\text{ingen röd}) = \\frac{n - 1}{n} \\cdot \\frac{n - 1}{n} = \\frac{(n - 1)(n - 1)}{n^2} = \\frac{n^2 - n - n + 1}{n^2} = \\frac{n^2 - 2n + 1}{n^2} $$
+
+$$ P_{\\text{med}} = 1 - \\frac{n^2 - 2n + 1}{n^2} = \\frac{n^2 - (n^2 - 2n + 1)}{n^2} = \\frac{2n - 1}{n^2} $$
+
+*Utan återläggning* finns $n - 2$ blå kvar av $n - 1$ kulor när en blå kula har dragits:
+
+$$ P(\\text{ingen röd}) = \\frac{n - 1}{n} \\cdot \\frac{n - 2}{n - 1} = \\frac{n - 2}{n} $$
+
+(faktorn $n - 1$ förkortas bort, vilket går eftersom $n - 1 \\neq 0$ när $n \\geq 2$)
+
+$$ P_{\\text{utan}} = 1 - \\frac{n - 2}{n} = \\frac{n - (n - 2)}{n} = \\frac{2}{n} = \\frac{2n}{n^2} $$
+
+Skillnaden mellan sannolikheterna:
+
+$$ P_{\\text{utan}} - P_{\\text{med}} = \\frac{2n}{n^2} - \\frac{2n - 1}{n^2} = \\frac{2n - (2n - 1)}{n^2} = \\frac{1}{n^2} $$
+
+Talet $\\dfrac{1}{n^2}$ är positivt för alla $n$, så utan återläggning är sannolikheten alltid störst.
+
+Kontroll med a) och b): $0{,}4 - 0{,}36 = 0{,}04 = \\dfrac{1}{25} = \\dfrac{1}{5^2}$. Stämmer.
+
+Skillnaden går också att förstå i trädet. Utan återläggning är de två dragningarna två olika kulor, så den röda kulan kommer med sannolikheten $\\dfrac{1}{n} + \\dfrac{1}{n} = \\dfrac{2}{n}$. Med återläggning kan samma röda kula komma i båda dragningarna. Grenen röd, röd har sannolikheten $\\dfrac{1}{n} \\cdot \\dfrac{1}{n} = \\dfrac{1}{n^2}$ och skulle räknas två gånger i $\\dfrac{1}{n} + \\dfrac{1}{n}$, en gång för varje dragning. Därför blir sannolikheten med återläggning $\\dfrac{2}{n} - \\dfrac{1}{n^2}$, precis $\\dfrac{1}{n^2}$ mindre.
+
+**Svar:** Utan återläggning ger alltid störst sannolikhet, $\\dfrac{2}{n}$ mot $\\dfrac{2n - 1}{n^2}$ med återläggning. Skillnaden är $\\dfrac{1}{n^2}$.
+
+**Generell slutsats:** med en bokstav i träddiagrammet går det att jämföra två metoder för alla fall samtidigt, och komplementhändelsen gör räkningen kort.`,
+        },
     ],
 
     'ma1c-5.8': [
@@ -121353,7 +123436,7 @@ Alla fyra grenar är lika sannolika: den vita kulan har samma chans att komma i 
                 `Att slå en sexa igen`,
             ],
             correct: 0,
-            solution: `Komplementhändelsen är "att INTE slå en sexa", det vill säga att slå 1, 2, 3, 4 eller 5 — vilket kan uttryckas "att slå högst en femma".
+            solution: `Komplementhändelsen är "att INTE slå en sexa", det vill säga att slå 1, 2, 3, 4 eller 5. Det kan uttryckas "att slå högst en femma".
 
 **Svar:** Att slå högst en femma.`,
         },
@@ -121377,7 +123460,7 @@ $$ P(\\text{inte i tid}) = 1 - 0{,}85 = 0{,}15 $$
                 `Uppgifter med "minst en" eller "åtminstone en"`,
             ],
             correct: 3,
-            solution: `"Minst en" täcker många kombinationer — men komplementet "ingen alls" är EN enkel kombination. Därför räknas $P(\\text{minst en}) = 1 - P(\\text{ingen})$.
+            solution: `"Minst en" täcker många kombinationer, men komplementet "ingen alls" är EN enkel kombination. Därför räknas $P(\\text{minst en}) = 1 - P(\\text{ingen})$.
 
 **Svar:** Uppgifter med "minst en" eller "åtminstone en".`,
         },
@@ -121410,7 +123493,7 @@ $$ P(\\text{ingen vinst}) = 0{,}90^3 = 0{,}729 $$
 
 $$ P(\\text{minst en vinst}) = 1 - 0{,}729 = 0{,}271 = 27{,}1\\ \\% $$
 
-(Observera: INTE $3 \\cdot 10\\ \\% = 30\\ \\%$ — sannolikheter för "minst en" adderas inte.)
+(Observera: INTE $3 \\cdot 10\\ \\% = 30\\ \\%$, eftersom sannolikheter för "minst en" inte adderas.)
 
 **Svar:** 27,1 %`,
         },
@@ -121695,6 +123778,208 @@ Det går också att se utan räkning. Tänk dig att alla $n$ kulor dras och läg
 
 **Generell slutsats:** komplementmetoden gör en produkt med många faktorer enkel när faktorerna stryker varandra. Resultatet $\\dfrac{k}{n}$ säger att varje kula har samma chans att komma med, oavsett i vilken ordning dragningarna sker.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Sannolikheten att Vera vinner ett schackparti mot sin bror är 0,45. Ett parti kan också sluta oavgjort. Vilket påstående är rätt?`,
+            choices: [
+                `Sannolikheten att brodern vinner är 0,55`,
+                `Sannolikheten att Vera inte vinner är 0,55`,
+                `Sannolikheten att Vera förlorar är 0,55`,
+                `Sannolikheten att partiet blir oavgjort är 0,55`,
+            ],
+            correct: 1,
+            solution: `Komplementhändelsen till "Vera vinner" är "Vera vinner inte". Tillsammans täcker de alla utfall, så
+
+$$ P(\\text{Vera vinner inte}) = 1 - 0{,}45 = 0{,}55 $$
+
+Men "Vera vinner inte" består av två utfall: att brodern vinner och att partiet blir oavgjort. Därför är varken "brodern vinner", "Vera förlorar" eller "oavgjort" ensamt komplementhändelsen, och ingen av dem behöver ha sannolikheten 0,55.
+
+**Svar:** Sannolikheten att Vera inte vinner är 0,55.`,
+        },
+        {
+            level: 1,
+            question: `Ange komplementhändelsen till händelsen.<br>a) Alla tre lamporna i en ljusstake lyser.<br>b) Tim får minst tre rätt på ett prov med tio frågor.`,
+            solution: `Komplementhändelsen består av alla utfall som inte ingår i händelsen.
+
+**a)** Händelsen inträffar bara om alla tre lamporna lyser. Den inträffar alltså inte så snart en enda lampa är släckt, oavsett om det är en, två eller alla tre.
+
+**Svar:** Minst en av lamporna är släckt.
+
+**b)** Antalet rätt kan vara 0, 1, 2, …, 10. "Minst tre rätt" är 3, 4, …, 10 rätt, så det som blir kvar är 0, 1 eller 2 rätt.
+
+**Svar:** Tim får högst två rätt.`,
+        },
+        {
+            level: 1,
+            question: `Lyckohjulet har åtta lika stora fält. När hjulet stannar visar pekaren på ett av fälten.
+
+<svg viewBox="16 2 188 232" width="298" height="367" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett lyckohjul med åtta lika stora fält. Tre fält är gröna och ger vinst, fem fält är nitlotter. En röd pekare ovanför hjulet visar var hjulet stannar."><path d="M110,112 L75.6,28.9 A90,90 0 0 1 144.4,28.9 Z" fill="#2f8a57" stroke="#0f1620" stroke-width="1.4"/><path d="M110,112 L144.4,28.9 A90,90 0 0 1 193.1,77.6 Z" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><path d="M110,112 L193.1,77.6 A90,90 0 0 1 193.1,146.4 Z" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><path d="M110,112 L193.1,146.4 A90,90 0 0 1 144.4,195.1 Z" fill="#2f8a57" stroke="#0f1620" stroke-width="1.4"/><path d="M110,112 L144.4,195.1 A90,90 0 0 1 75.6,195.1 Z" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><path d="M110,112 L75.6,195.1 A90,90 0 0 1 26.9,146.4 Z" fill="#2f8a57" stroke="#0f1620" stroke-width="1.4"/><path d="M110,112 L26.9,146.4 A90,90 0 0 1 26.9,77.6 Z" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><path d="M110,112 L26.9,77.6 A90,90 0 0 1 75.6,28.9 Z" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><circle cx="110" cy="112" r="90" fill="none" stroke="#0f1620" stroke-width="2.4"/><circle cx="110" cy="112" r="7" fill="#0f1620"/><polygon points="101,6 119,6 110,30" fill="#c8324a" stroke="#0f1620" stroke-width="1.2" stroke-linejoin="round"/><rect x="58" y="214" width="13" height="13" fill="#2f8a57" stroke="#0f1620" stroke-width="1"/><text x="77" y="225" font-size="12" fill="#0f1620">Vinst</text><rect x="118" y="214" width="13" height="13" fill="#f3eee4" stroke="#0f1620" stroke-width="1"/><text x="137" y="225" font-size="12" fill="#0f1620">Nitlott</text></svg>
+
+Vad är sannolikheten att hjulet inte stannar på ett vinstfält? Ange svaret i decimalform.`,
+            answer: { value: 0.625, unit: '', tol: 0.001 },
+            solution: `Tre av de åtta fälten ger vinst, så
+
+$$ P(\\text{vinst}) = \\frac{3}{8} $$
+
+Komplementhändelsen till "vinst" är "ingen vinst":
+
+$$ P(\\text{ingen vinst}) = 1 - \\frac{3}{8} = \\frac{8}{8} - \\frac{3}{8} = \\frac{5}{8} = 0{,}625 $$
+
+Kontroll: fem av de åtta fälten är nitlotter, och $\\dfrac{5}{8} = 0{,}625$.
+
+**Svar:** 0,625`,
+        },
+        {
+            level: 1,
+            question: `Ett bussbolag har undersökt hur mycket en buss brukar vara försenad till en viss hållplats. Tabellen visar sannolikheterna.
+
+| Försening | 0 min | 1–5 min | 6–10 min | mer än 10 min |
+| --- | --- | --- | --- | --- |
+| Sannolikhet | 0,58 | 0,27 | 0,11 | 0,04 |
+
+a) Bestäm sannolikheten att bussen är försenad minst en minut.<br>b) Bestäm sannolikheten att bussen är försenad högst tio minuter.`,
+            answer: { value: 0.42, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.42, unit: '', etikett: 'minst 1 min' },
+                { del: 'b', value: 0.96, unit: '', etikett: 'högst 10 min' },
+            ],
+            solution: `Sannolikheterna i tabellen täcker alla utfall, och deras summa är $0{,}58 + 0{,}27 + 0{,}11 + 0{,}04 = 1$.
+
+**a)** Komplementhändelsen till "försenad minst en minut" är "inte försenad alls", alltså 0 min:
+
+$$ P(\\text{minst 1 min}) = 1 - 0{,}58 = 0{,}42 $$
+
+Kontroll: $0{,}27 + 0{,}11 + 0{,}04 = 0{,}42$. Stämmer.
+
+**Svar:** 0,42
+
+**b)** Komplementhändelsen till "högst tio minuter" är "mer än tio minuter":
+
+$$ P(\\text{högst 10 min}) = 1 - 0{,}04 = 0{,}96 $$
+
+**Svar:** 0,96`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `En ljusslinga har 20 lampor som är seriekopplade. Om en enda lampa är trasig lyser ingen av lamporna. Sannolikheten att en lampa är trasig är 2&nbsp;%, oberoende av de andra lamporna. Bestäm sannolikheten att slingan inte lyser. Ange svaret i procent med två värdesiffror.`,
+            answer: { value: 33, unit: '%', tol: 0.5 },
+            solution: `Slingan lyser inte om minst en lampa är trasig. "Minst en" kan ske på väldigt många sätt, så vi räknar på komplementhändelsen "alla lampor fungerar".
+
+En lampa fungerar med sannolikheten $1 - 0{,}02 = 0{,}98$. Lamporna är oberoende, så sannolikheterna multipliceras:
+
+$$ P(\\text{alla fungerar}) = 0{,}98^{20} = 0{,}6676\\ldots $$
+
+$$ P(\\text{slingan lyser inte}) = 1 - 0{,}6676\\ldots = 0{,}3323\\ldots \\approx 33\\ \\% $$
+
+Rimlighet: en lampa är sällan trasig, men med 20 lampor finns det 20 chanser till fel. Då är det rimligt att ungefär var tredje slinga inte lyser. Svaret är också mindre än $20 \\cdot 2\\ \\% = 40\\ \\%$, som man skulle få om man felaktigt adderade sannolikheterna.
+
+**Svar:** Cirka 33&nbsp;%`,
+        },
+        {
+            level: 2,
+            question: `Du kastar en vanlig sexsidig tärning och en åttasidig tärning med talen 1 till 8. Vad är sannolikheten att minst en av tärningarna visar ett tal som är större än 4?`,
+            choices: [
+                `$\\dfrac{1}{3}$`,
+                `$\\dfrac{5}{6}$`,
+                `$\\dfrac{2}{3}$`,
+                `$\\dfrac{1}{6}$`,
+            ],
+            correct: 2,
+            solution: `Komplementhändelsen till "minst en tärning visar mer än 4" är "båda tärningarna visar högst 4".
+
+- Sexsidiga tärningen: 4 av 6 sidor visar högst 4, alltså $\\dfrac{4}{6} = \\dfrac{2}{3}$.
+- Åttasidiga tärningen: 4 av 8 sidor visar högst 4, alltså $\\dfrac{4}{8} = \\dfrac{1}{2}$.
+
+Tärningarna påverkar inte varandra, så
+
+$$ P(\\text{båda högst 4}) = \\frac{2}{3} \\cdot \\frac{1}{2} = \\frac{2}{6} = \\frac{1}{3} $$
+
+$$ P(\\text{minst en större än 4}) = 1 - \\frac{1}{3} = \\frac{2}{3} $$
+
+Alternativet $\\dfrac{5}{6}$ får man om man adderar $\\dfrac{1}{3} + \\dfrac{1}{2}$, men då räknas de fall där båda tärningarna visar mer än 4 två gånger.
+
+**Svar:** $\\dfrac{2}{3}$`,
+        },
+        {
+            level: 2,
+            question: `I en skål ligger 8 karameller: 5 med jordgubbssmak och 3 med lakritssmak. Alva tar två karameller utan att titta. Visa att sannolikheten att hon får minst en lakritskaramell är $\\dfrac{9}{14}$.`,
+            solution: `Komplementhändelsen till "minst en lakritskaramell" är "två jordgubbskarameller". Alva lägger inte tillbaka den första karamellen, så det ändras hur många som ligger kvar:
+
+- Första karamellen: 5 jordgubb av 8, alltså $\\dfrac{5}{8}$.
+- Andra karamellen: 4 jordgubb av de 7 som är kvar, alltså $\\dfrac{4}{7}$.
+
+$$ P(\\text{två jordgubb}) = \\frac{5}{8} \\cdot \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14} $$
+
+Med komplementhändelsen:
+
+$$ P(\\text{minst en lakrits}) = 1 - \\frac{5}{14} = \\frac{14}{14} - \\frac{5}{14} = \\frac{9}{14} $$
+
+**Svar:** $P(\\text{minst en lakrits}) = 1 - \\dfrac{5}{14} = \\dfrac{9}{14}$`,
+        },
+        {
+            level: 2,
+            question: `Ellen och Hugo skjuter var sitt skott mot en måltavla. Ellen träffar med sannolikheten 0,7 och Hugo med sannolikheten 0,6, oberoende av varandra.<br>a) Bestäm sannolikheten att tavlan träffas minst en gång.<br>b) Bestäm sannolikheten att tavlan träffas exakt en gång.`,
+            answer: { value: 0.88, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.88, unit: '', etikett: 'minst en träff' },
+                { del: 'b', value: 0.46, unit: '', etikett: 'exakt en träff' },
+            ],
+            solution: `Ellen missar med sannolikheten $1 - 0{,}7 = 0{,}3$ och Hugo missar med sannolikheten $1 - 0{,}6 = 0{,}4$.
+
+**a)** Komplementhändelsen till "minst en träff" är "båda missar". Skotten är oberoende, så
+
+$$ P(\\text{båda missar}) = 0{,}3 \\cdot 0{,}4 = 0{,}12 $$
+
+$$ P(\\text{minst en träff}) = 1 - 0{,}12 = 0{,}88 $$
+
+**Svar:** 0,88
+
+**b)** Exakt en träff kan ske på två sätt: Ellen träffar och Hugo missar, eller Ellen missar och Hugo träffar.
+
+$$ P(\\text{Ellen träffar, Hugo missar}) = 0{,}7 \\cdot 0{,}4 = 0{,}28 $$
+
+$$ P(\\text{Ellen missar, Hugo träffar}) = 0{,}3 \\cdot 0{,}6 = 0{,}18 $$
+
+$$ P(\\text{exakt en träff}) = 0{,}28 + 0{,}18 = 0{,}46 $$
+
+Kontroll: båda träffar med sannolikheten $0{,}7 \\cdot 0{,}6 = 0{,}42$, och $0{,}46 + 0{,}42 = 0{,}88$, vilket är svaret i a). Stämmer.
+
+**Svar:** 0,46`,
+        },
+        {
+            level: 2,
+            question: `Stapeldiagrammet visar hur stor andel av hushållen i en stad som består av olika antal personer.
+
+<svg viewBox="16 8 342 240" width="542" height="380" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Stapeldiagram över hushållens storlek. 1 person: 40 procent, 2 personer: 30 procent, 3 personer: 15 procent, 4 personer: 10 procent, 5 eller fler: 5 procent."><line x1="46" y1="190" x2="346" y2="190" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="170" x2="346" y2="170" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="150" x2="346" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="130" x2="346" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="110" x2="346" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="90" x2="346" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="70" x2="346" y2="70" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="50" x2="346" y2="50" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="30" x2="346" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><rect x="59" y="50" width="34" height="160" fill="#2563c9" stroke="#0f1620" stroke-width="1"/><text x="76" y="225" font-size="11" text-anchor="middle" fill="#0f1620">1</text><rect x="119" y="90" width="34" height="120" fill="#2563c9" stroke="#0f1620" stroke-width="1"/><text x="136" y="225" font-size="11" text-anchor="middle" fill="#0f1620">2</text><rect x="179" y="150" width="34" height="60" fill="#2563c9" stroke="#0f1620" stroke-width="1"/><text x="196" y="225" font-size="11" text-anchor="middle" fill="#0f1620">3</text><rect x="239" y="170" width="34" height="40" fill="#2563c9" stroke="#0f1620" stroke-width="1"/><text x="256" y="225" font-size="11" text-anchor="middle" fill="#0f1620">4</text><rect x="299" y="190" width="34" height="20" fill="#2563c9" stroke="#0f1620" stroke-width="1"/><text x="316" y="225" font-size="11" text-anchor="middle" fill="#0f1620">5 eller fler</text><text x="40" y="214" font-size="11" text-anchor="end" fill="#0f1620">0</text><text x="40" y="194" font-size="11" text-anchor="end" fill="#0f1620">5</text><text x="40" y="174" font-size="11" text-anchor="end" fill="#0f1620">10</text><text x="40" y="154" font-size="11" text-anchor="end" fill="#0f1620">15</text><text x="40" y="134" font-size="11" text-anchor="end" fill="#0f1620">20</text><text x="40" y="114" font-size="11" text-anchor="end" fill="#0f1620">25</text><text x="40" y="94" font-size="11" text-anchor="end" fill="#0f1620">30</text><text x="40" y="74" font-size="11" text-anchor="end" fill="#0f1620">35</text><text x="40" y="54" font-size="11" text-anchor="end" fill="#0f1620">40</text><text x="40" y="34" font-size="11" text-anchor="end" fill="#0f1620">45</text><line x1="46" y1="210" x2="354" y2="210" stroke="#0f1620" stroke-width="1.6"/><line x1="46" y1="210.8" x2="46" y2="20" stroke="#0f1620" stroke-width="1.6"/><polygon points="46,12 41.5,22 50.5,22" fill="#0f1620"/><text x="54" y="22" font-size="12" fill="#0f1620">Andel hushåll (%)</text><text x="196" y="243" font-size="12" text-anchor="middle" fill="#0f1620">Antal personer i hushållet</text></svg>
+
+a) Ett hushåll väljs slumpvis. Bestäm sannolikheten att det består av minst två personer.<br>b) Två hushåll väljs slumpvis, oberoende av varandra. Bestäm sannolikheten att minst ett av dem består av en enda person. Ange svaret i procent.`,
+            answer: { value: 0.6, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.6, unit: '', etikett: 'minst två personer' },
+                { del: 'b', value: 64, unit: '%', etikett: 'minst ett enpersonshushåll' },
+            ],
+            solution: `Ur diagrammet: 40&nbsp;% av hushållen består av en person, så $P(\\text{en person}) = 0{,}40$.
+
+**a)** Komplementhändelsen till "minst två personer" är "en person":
+
+$$ P(\\text{minst två personer}) = 1 - 0{,}40 = 0{,}60 $$
+
+Kontroll med staplarna: $30\\ \\% + 15\\ \\% + 10\\ \\% + 5\\ \\% = 60\\ \\%$. Stämmer.
+
+**Svar:** 0,60
+
+**b)** Komplementhändelsen till "minst ett av hushållen består av en person" är "inget av hushållen består av en person", alltså att båda har minst två personer. Hushållen väljs oberoende, så med svaret i a):
+
+$$ P(\\text{båda minst två personer}) = 0{,}60 \\cdot 0{,}60 = 0{,}36 $$
+
+$$ P(\\text{minst ett enpersonshushåll}) = 1 - 0{,}36 = 0{,}64 = 64\\ \\% $$
+
+Rimlighet: svaret ska vara större än 40&nbsp;%, som gäller för ett enda hushåll, men mindre än $40\\ \\% + 40\\ \\% = 80\\ \\%$. Det är 64&nbsp;%.
+
+**Svar:** 64&nbsp;%`,
+        },
     ],
 
     // ════════════════════════════════════════════════════════════════
@@ -121713,7 +123998,7 @@ Det går också att se utan räkning. Tänk dig att alla $n$ kulor dras och läg
                 `Bas`,
             ],
             correct: 0,
-            solution: `Sidan mitt emot den räta vinkeln — den längsta — kallas **hypotenusa**. De två kortare sidorna kallas kateter.
+            solution: `Sidan mitt emot den räta vinkeln, som är den längsta, kallas **hypotenusa**. De två kortare sidorna kallas kateter.
 
 **Svar:** Hypotenusa`,
         },
@@ -121741,7 +124026,7 @@ Det går också att se utan räkning. Tänk dig att alla $n$ kulor dras och läg
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `I en rätvinklig triangel är vinkeln 35° och den närliggande kateten 4,0 m. Beräkna den motstående kateten. Svara i meter med en decimal.`,
             answer: { value: 2.8, unit: 'm', tol: 0.02 },
             solution: `Tangens kopplar vinkeln till de två katetrarna:
@@ -121753,7 +124038,7 @@ $$ x = 4{,}0 \\cdot \\tan 35° = 4{,}0 \\cdot 0{,}7002\\ldots = 2{,}80\\ldots \\
 **Svar:** 2,8 m`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Vinkeln i en rätvinklig triangel är 22° och den motstående kateten är 5,0 l.e. Hur lång är den närliggande kateten? Avrunda till heltal.`,
             answer: { value: 12, unit: 'l.e.', tol: 0.05 },
             solution: `$$ \\tan 22° = \\frac{5{,}0}{x} $$
@@ -121766,10 +124051,10 @@ $$ x = \\frac{5{,}0}{\\tan 22°} = \\frac{5{,}0}{0{,}4040\\ldots} = 12{,}37\\ldo
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ett 4,2 m högt träd står på plan mark. Solen står så att trädets skugga är 6,0 m lång. Senare på dagen har skuggan vuxit till 9,5 m. Hur många grader har solens höjdvinkel SJUNKIT mellan mätningarna? Avrunda till heltal.`,
             answer: { value: 11, unit: '°', tol: 0.1 },
-            solution: `**Insikten:** båda situationerna är rätvinkliga trianglar med samma motstående katet (trädet) men olika närliggande katet (skuggan) — vinklarna fås ur tangens och jämförs. (Att bestämma vinkeln ur tangensvärdet görs med räknarens inversfunktion, som nästa avsnitt fördjupar.)
+            solution: `**Insikten:** båda situationerna är rätvinkliga trianglar med samma motstående katet (trädet) men olika närliggande katet (skuggan). Vinklarna fås ur tangens och jämförs. (Att bestämma vinkeln ur tangensvärdet görs med räknarens inversfunktion, som nästa avsnitt fördjupar.)
 
 Första mätningen:
 
@@ -121785,7 +124070,564 @@ $$ v_1 - v_2 \\approx 35{,}0° - 23{,}9° = 11{,}1° \\approx 11° $$
 
 **Svar:** cirka 11°
 
-**Generell slutsats:** samma föremål + längre skugga = mindre höjdvinkel. Tangens är rätt verktyg så fort BÅDA katetrarna (höjd och skugga) är inblandade — hypotenusan behövs aldrig.`,
+**Generell slutsats:** samma föremål + längre skugga = mindre höjdvinkel. Tangens är rätt verktyg så fort BÅDA katetrarna (höjd och skugga) är inblandade. Hypotenusan behövs aldrig.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar den rätvinkliga triangeln $ABC$.
+
+<svg viewBox="42 40 270 128" width="395" height="187" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel ABC med den räta vinkeln i C. Sidan AC är 12 centimeter, sidan BC är 5,0 centimeter och sidan AB är 13 centimeter. Vinkeln vid A är markerad."><polygon points="70,140 250,140 250,65" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><polyline points="239,140 239,129 250,129" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M96,140 A26,26 0 0 0 94,130" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="62" y="145" font-size="13" text-anchor="end" fill="#0f1620">A</text><text x="250" y="57" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="258" y="145" font-size="13" fill="#0f1620">C</text><text x="160" y="160" font-size="13" text-anchor="middle" fill="#0f1620">12 cm</text><text x="258" y="107.5" font-size="13" fill="#0f1620">5 cm</text><text x="150" y="92" font-size="13" text-anchor="end" fill="#0f1620">13 cm</text></svg>
+
+Beräkna $\\tan \\angle BAC$. Svara med två decimaler.`,
+            answer: { value: 0.42, unit: '', tol: 0.02 },
+            solution: `$\\angle BAC$ är vinkeln vid hörnet $A$, alltså det mittersta hörnet i beteckningen.
+
+Sett från vinkeln vid $A$ är $BC$ den motstående kateten (den ligger mitt emot $A$) och $AC$ den närliggande kateten (den bildar vinkeln). Hypotenusan $AB = 13\\ \\mathrm{cm}$ behövs inte för tangens.
+
+$$ \\tan \\angle BAC = \\frac{\\text{motstående katet}}{\\text{närliggande katet}} = \\frac{BC}{AC} = \\frac{5}{12} = 0{,}4166\\ldots \\approx 0{,}42 $$
+
+**Svar:** $0{,}42$`,
+        },
+        {
+            level: 1,
+            question: `Sidorna i den rätvinkliga triangeln heter $p$, $q$ och $r$.
+
+<svg viewBox="40 28 222 152" width="301" height="206" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med den räta vinkeln nere till vänster. Den lodräta kateten heter p, den vågräta kateten heter r och hypotenusan heter q. Vinkeln v ligger i det övre hörnet."><polygon points="70,150 70,40 250,150" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><polyline points="70,139 81,139 81,150" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M70,62 A22,22 0 0 0 88.8,51.5" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="83.6" y="76.4" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text><text x="58" y="100" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">p</tspan></text><text x="160" y="170" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">r</tspan></text><text x="168" y="88" font-size="14" fill="#0f1620"><tspan font-style="italic">q</tspan></text></svg>
+
+Vilket uttryck är lika med $\\tan v$?`,
+            choices: [
+                `$\\dfrac{p}{r}$`,
+                `$\\dfrac{p}{q}$`,
+                `$\\dfrac{r}{p}$`,
+                `$\\dfrac{r}{q}$`,
+            ],
+            correct: 2,
+            solution: `Vinkeln $v$ sitter i det övre hörnet. Den räta vinkeln sitter nere till vänster, så hypotenusan är den sneda sidan $q$.
+
+Kateten mitt emot $v$ är den vågräta sidan $r$: det är den motstående kateten. Kateten som bildar vinkeln $v$ tillsammans med hypotenusan är den lodräta sidan $p$: det är den närliggande kateten.
+
+$$ \\tan v = \\frac{\\text{motstående katet}}{\\text{närliggande katet}} = \\frac{r}{p} $$
+
+**Svar:** $\\dfrac{r}{p}$`,
+        },
+        {
+            level: 1,
+            question: `Bestäm med räknaren och avrunda till tre decimaler.<br>a)&nbsp;$\\tan 15^\\circ$&emsp;&emsp;b)&nbsp;$\\tan 75^\\circ$`,
+            answer: { value: 0.268, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.268, unit: '', tol: 0.01, etikett: '$\\tan 15^\\circ \\approx$' },
+                { del: 'b', value: 3.732, unit: '', tol: 0.01, etikett: '$\\tan 75^\\circ \\approx$' },
+            ],
+            solution: `Kontrollera först att räknaren räknar i grader (läget DEG), annars blir värdena fel.
+
+**a)**
+
+$$ \\tan 15^\\circ = 0{,}26794\\ldots \\approx 0{,}268 $$
+
+**Svar:** $0{,}268$
+
+**b)**
+
+$$ \\tan 75^\\circ = 3{,}73205\\ldots \\approx 3{,}732 $$
+
+**Svar:** $3{,}732$
+
+Tangens kan alltså bli större än 1. Vid $75^\\circ$ är den motstående kateten nästan fyra gånger så lång som den närliggande.`,
+        },
+        {
+            level: 1,
+            question: `En ramp upp till en dörr lutar $8{,}0^\\circ$ mot marken och är $3{,}5\\ \\mathrm{m}$ lång i vågrät led.
+
+<svg viewBox="14 0 392 186" width="532" height="252" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rullstolsramp som leder upp till en avsats framför en dörr. Rampen lutar 8,0 grader mot marken och är 3,5 meter lång i vågrät led. Rampens höjd heter h."><line x1="20" y1="140" x2="400" y2="140" stroke="#0f1620" stroke-width="1.8"/><line x1="24" y1="140" x2="18" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="34" y1="140" x2="28" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="44" y1="140" x2="38" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="54" y1="140" x2="48" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="64" y1="140" x2="58" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="74" y1="140" x2="68" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="84" y1="140" x2="78" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="94" y1="140" x2="88" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="104" y1="140" x2="98" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="114" y1="140" x2="108" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="124" y1="140" x2="118" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="134" y1="140" x2="128" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="144" y1="140" x2="138" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="154" y1="140" x2="148" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="164" y1="140" x2="158" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="174" y1="140" x2="168" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="184" y1="140" x2="178" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="194" y1="140" x2="188" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="204" y1="140" x2="198" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="214" y1="140" x2="208" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="224" y1="140" x2="218" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="234" y1="140" x2="228" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="244" y1="140" x2="238" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="254" y1="140" x2="248" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="264" y1="140" x2="258" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="274" y1="140" x2="268" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="284" y1="140" x2="278" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="294" y1="140" x2="288" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="304" y1="140" x2="298" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="314" y1="140" x2="308" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="324" y1="140" x2="318" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="334" y1="140" x2="328" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="344" y1="140" x2="338" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="354" y1="140" x2="348" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="364" y1="140" x2="358" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="374" y1="140" x2="368" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="384" y1="140" x2="378" y2="146" stroke="#7a6a55" stroke-width="0.9"/><line x1="394" y1="140" x2="388" y2="146" stroke="#7a6a55" stroke-width="0.9"/><rect x="320" y="100.6" width="80" height="39.4" fill="#d9cbb0" stroke="#0f1620" stroke-width="1.5"/><rect x="346" y="4.6" width="54" height="96" fill="#e9e4da" stroke="#0f1620" stroke-width="1.5"/><rect x="360" y="30.6" width="34" height="70" fill="#f6dcc4" stroke="#0f1620" stroke-width="1.5"/><circle cx="386" cy="66.6" r="2" fill="#0f1620"/><polygon points="40,140 320,140 320,100.6" fill="#e8c98f" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><path d="M160,140 A120,120 0 0 0 158.8,123.3" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="166" y="137" font-size="13" fill="#0f1620">8,0°</text><line x1="47" y1="160" x2="313" y2="160" stroke="#0f1620" stroke-width="1.2"/><polygon points="320,160 313,163.5 313,156.5" fill="#0f1620"/><polygon points="40,160 47,163.5 47,156.5" fill="#0f1620"/><text x="180" y="177" font-size="13" text-anchor="middle" fill="#0f1620">3,5 m</text><text x="314" y="125.3" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">h</tspan></text></svg>
+
+Hur hög är rampen? Svara i meter med två decimaler.`,
+            answer: { value: 0.49, unit: 'm', tol: 0.02 },
+            solution: `Rampen bildar en rätvinklig triangel med marken. Sett från vinkeln $8{,}0^\\circ$ är höjden $h$ den motstående kateten och den vågräta längden $3{,}5\\ \\mathrm{m}$ den närliggande kateten. Tangens binder ihop just dem:
+
+$$ \\tan 8{,}0^\\circ = \\frac{h}{3{,}5} $$
+
+Multiplicera båda led med $3{,}5$:
+
+$$ h = 3{,}5 \\cdot \\tan 8{,}0^\\circ = 3{,}5 \\cdot 0{,}14054\\ldots = 0{,}4918\\ldots\\ \\mathrm{m} \\approx 0{,}49\\ \\mathrm{m} $$
+
+**Svar:** Cirka $0{,}49\\ \\mathrm{m}$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Elin vill bestämma höjden på en flaggstång. Hon ställer ett mätinstrument på ett $1{,}6\\ \\mathrm{m}$ högt stativ, $15{,}0\\ \\mathrm{m}$ från stången. Siktlinjen till stångens topp bildar vinkeln $38^\\circ$ med den vågräta linjen.
+
+<svg viewBox="-14 -1.8 404 292" width="590" height="426" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En flaggstång på plan mark. Ett mätinstrument på ett 1,6 meter högt stativ står 15,0 meter från stången. Siktlinjen från instrumentet till stångens topp bildar vinkeln 38 grader med den vågräta linjen."><line x1="20" y1="250" x2="370" y2="250" stroke="#0f1620" stroke-width="1.8"/><line x1="24" y1="250" x2="18" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="34" y1="250" x2="28" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="44" y1="250" x2="38" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="54" y1="250" x2="48" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="64" y1="250" x2="58" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="74" y1="250" x2="68" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="84" y1="250" x2="78" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="94" y1="250" x2="88" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="104" y1="250" x2="98" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="114" y1="250" x2="108" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="124" y1="250" x2="118" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="134" y1="250" x2="128" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="144" y1="250" x2="138" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="154" y1="250" x2="148" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="164" y1="250" x2="158" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="174" y1="250" x2="168" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="184" y1="250" x2="178" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="194" y1="250" x2="188" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="204" y1="250" x2="198" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="214" y1="250" x2="208" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="224" y1="250" x2="218" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="234" y1="250" x2="228" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="244" y1="250" x2="238" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="254" y1="250" x2="248" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="264" y1="250" x2="258" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="274" y1="250" x2="268" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="284" y1="250" x2="278" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="294" y1="250" x2="288" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="304" y1="250" x2="298" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="314" y1="250" x2="308" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="324" y1="250" x2="318" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="334" y1="250" x2="328" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="344" y1="250" x2="338" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="354" y1="250" x2="348" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="364" y1="250" x2="358" y2="256" stroke="#7a6a55" stroke-width="0.9"/><line x1="50" y1="225.2" x2="41" y2="250" stroke="#0f1620" stroke-width="1.6"/><line x1="50" y1="225.2" x2="59" y2="250" stroke="#0f1620" stroke-width="1.6"/><line x1="50" y1="225.2" x2="50" y2="250" stroke="#0f1620" stroke-width="1.6"/><rect x="42" y="216.2" width="18" height="9" rx="2" fill="#5b6b7d" stroke="#0f1620" stroke-width="1.2"/><rect x="317.5" y="10.2" width="5" height="239.8" fill="#e9e4da" stroke="#0f1620" stroke-width="1.2"/><circle cx="320" cy="7.2" r="4" fill="#e8c98f" stroke="#0f1620" stroke-width="1.1"/><path d="M322.5,16.2 h56 v34 h-56 Z" fill="#2563c9" stroke="#0f1620" stroke-width="1.1"/><rect x="338.5" y="16.2" width="9" height="34" fill="#f2c94c"/><rect x="322.5" y="28.7" width="56" height="9" fill="#f2c94c"/><path d="M322.5,16.2 h56 v34 h-56 Z" fill="none" stroke="#0f1620" stroke-width="1.1"/><line x1="50" y1="221.2" x2="320" y2="10.2" stroke="#2563c9" stroke-width="1.4" stroke-dasharray="6 4"/><line x1="50" y1="221.2" x2="320" y2="221.2" stroke="#2563c9" stroke-width="1.4" stroke-dasharray="6 4"/><path d="M94,221.2 A44,44 0 0 0 84.7,194.1" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="112.7" y="207.7" font-size="13" fill="#0f1620">38°</text><line x1="57" y1="268" x2="313" y2="268" stroke="#0f1620" stroke-width="1.2"/><polygon points="320,268 313,271.5 313,264.5" fill="#0f1620"/><polygon points="50,268 57,271.5 57,264.5" fill="#0f1620"/><text x="185" y="285" font-size="13" text-anchor="middle" fill="#0f1620">15,0 m</text><line x1="38" y1="221.2" x2="24" y2="221.2" stroke="#0f1620" stroke-width="0.9"/><line x1="30" y1="228.2" x2="30" y2="243" stroke="#0f1620" stroke-width="1.2"/><polygon points="30,250 26.5,243 33.5,243" fill="#0f1620"/><polygon points="30,221.2 26.5,228.2 33.5,228.2" fill="#0f1620"/><text x="24" y="240.6" font-size="13" text-anchor="end" fill="#0f1620">1,6 m</text></svg>
+
+Hur hög är flaggstången? Svara i hela meter.`,
+            answer: { value: 13, unit: 'm', tol: 0.03 },
+            solution: `Den vågräta linjen från instrumentet, stången och siktlinjen bildar en rätvinklig triangel. Den räta vinkeln sitter vid stången, $1{,}6\\ \\mathrm{m}$ över marken.
+
+Sett från vinkeln $38^\\circ$ är den närliggande kateten $15{,}0\\ \\mathrm{m}$ och den motstående kateten är den del $x$ av stången som ligger ovanför instrumentet:
+
+$$ \\tan 38^\\circ = \\frac{x}{15{,}0} $$
+
+$$ x = 15{,}0 \\cdot \\tan 38^\\circ = 15{,}0 \\cdot 0{,}78128\\ldots = 11{,}719\\ldots\\ \\mathrm{m} $$
+
+Triangeln börjar i instrumentets höjd, så stativets höjd ska läggas till:
+
+$$ 11{,}719\\ldots + 1{,}6 = 13{,}319\\ldots\\ \\mathrm{m} \\approx 13\\ \\mathrm{m} $$
+
+Rimlighet: en flaggstång är ofta 8 till 15 meter hög, så 13 m är rimligt.
+
+**Svar:** Cirka $13\\ \\mathrm{m}$`,
+        },
+        {
+            level: 2,
+            question: `En vägs lutning i procent anger hur många meter vägen stiger på $100\\ \\mathrm{m}$ i vågrät led.<br>a) Vilken lutning i procent har en väg med lutningsvinkeln $7{,}0^\\circ$? Svara i hela procent.<br>b) En garageramp får luta högst $10\\ \\%$. En ramp har lutningsvinkeln $6{,}0^\\circ$. Uppfyller den kravet?`,
+            answer: { value: 12, unit: '%', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 12, unit: '%', tol: 0.05, etikett: 'Lutning' },
+                { del: 'b' },
+            ],
+            solution: `Lutningen är kvoten mellan stigningen (motstående katet) och den vågräta sträckan (närliggande katet), alltså $\\tan v$.
+
+**a)**
+
+$$ \\tan 7{,}0^\\circ = 0{,}12278\\ldots \\approx 0{,}12 = 12\\ \\% $$
+
+Vägen stiger cirka 12 m på 100 m vågrätt.
+
+**Svar:** Cirka $12\\ \\%$
+
+**b)**
+
+$$ \\tan 6{,}0^\\circ = 0{,}10510\\ldots \\approx 10{,}5\\ \\% $$
+
+Rampen stiger alltså cirka 10,5 m på 100 m vågrätt, vilket är mer än de tillåtna 10 m.
+
+**Svar:** Nej, rampen lutar cirka $10{,}5\\ \\%$, och det är mer än $10\\ \\%$.`,
+        },
+        {
+            level: 2,
+            question: `I triangeln $ABC$ är $CD$ höjden mot sidan $AB$.
+
+<svg viewBox="22 6 316 168" width="462" height="246" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel ABC där sträckan CD är höjd mot sidan AB och är 6,0 meter lång. Vinkeln vid A är 35 grader och vinkeln vid B är 52 grader."><polygon points="43.6,150 308.8,150 215,30" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><line x1="215" y1="30" x2="215" y2="150" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="226,150 226,139 215,139" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M77.6,150 A34,34 0 0 0 71.5,130.5" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="93.4" y="140.6" font-size="13" text-anchor="middle" fill="#0f1620">35°</text><path d="M282.8,150 A26,26 0 0 1 292.7,129.5" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="270.8" y="137.5" font-size="13" text-anchor="middle" fill="#0f1620">52°</text><text x="36.6" y="155" font-size="13" text-anchor="end" fill="#0f1620">A</text><text x="315.8" y="155" font-size="13" fill="#0f1620">B</text><text x="215" y="22" font-size="13" text-anchor="middle" fill="#0f1620">C</text><text x="215" y="168" font-size="13" text-anchor="middle" fill="#0f1620">D</text><text x="209" y="95" font-size="13" text-anchor="end" fill="#0f1620">6,0 m</text></svg>
+
+Hur lång är sidan $AB$? Svara i hela meter.`,
+            answer: { value: 13, unit: 'm', tol: 0.03 },
+            solution: `Triangeln $ABC$ är inte rätvinklig, så tangens kan inte användas i den direkt. Men höjden $CD$ delar den i två rätvinkliga trianglar, $ADC$ och $DBC$, med den räta vinkeln vid $D$. Sidan $AB$ är summan $AD + DB$.
+
+I triangeln $ADC$ är $CD$ motstående och $AD$ närliggande katet till vinkeln $35^\\circ$:
+
+$$ \\tan 35^\\circ = \\frac{6{,}0}{AD} \\qquad AD = \\frac{6{,}0}{\\tan 35^\\circ} = \\frac{6{,}0}{0{,}70020\\ldots} = 8{,}5688\\ldots\\ \\mathrm{m} $$
+
+I triangeln $DBC$ är $CD$ motstående och $DB$ närliggande katet till vinkeln $52^\\circ$:
+
+$$ \\tan 52^\\circ = \\frac{6{,}0}{DB} \\qquad DB = \\frac{6{,}0}{\\tan 52^\\circ} = \\frac{6{,}0}{1{,}27994\\ldots} = 4{,}6877\\ldots\\ \\mathrm{m} $$
+
+$$ AB = AD + DB = 8{,}5688\\ldots + 4{,}6877\\ldots = 13{,}256\\ldots\\ \\mathrm{m} \\approx 13\\ \\mathrm{m} $$
+
+Rimlighet: den spetsigare vinkeln vid $A$ ger den längre delen $AD$, precis som i figuren.
+
+**Svar:** Cirka $13\\ \\mathrm{m}$`,
+        },
+        {
+            level: 2,
+            question: `Varje steg i en trappa är $18\\ \\mathrm{cm}$ högt och $27\\ \\mathrm{cm}$ djupt. Vinkeln $v$ är trappans lutning, mätt längs stegens framkanter.
+
+<svg viewBox="-30 6 368 204" width="538" height="298" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En trappa i genomskärning med tre steg. Varje steg är 18 centimeter högt och 27 centimeter djupt. En streckad linje genom stegens framkanter bildar vinkeln v med golvet."><line x1="14" y1="190" x2="333" y2="190" stroke="#0f1620" stroke-width="1.8"/><line x1="18" y1="190" x2="12" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="28" y1="190" x2="22" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="38" y1="190" x2="32" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="48" y1="190" x2="42" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="58" y1="190" x2="52" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="68" y1="190" x2="62" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="78" y1="190" x2="72" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="88" y1="190" x2="82" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="98" y1="190" x2="92" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="108" y1="190" x2="102" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="118" y1="190" x2="112" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="128" y1="190" x2="122" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="138" y1="190" x2="132" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="148" y1="190" x2="142" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="158" y1="190" x2="152" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="168" y1="190" x2="162" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="178" y1="190" x2="172" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="188" y1="190" x2="182" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="198" y1="190" x2="192" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="208" y1="190" x2="202" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="218" y1="190" x2="212" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="228" y1="190" x2="222" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="238" y1="190" x2="232" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="248" y1="190" x2="242" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="258" y1="190" x2="252" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="268" y1="190" x2="262" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="278" y1="190" x2="272" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="288" y1="190" x2="282" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="298" y1="190" x2="292" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="308" y1="190" x2="302" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="318" y1="190" x2="312" y2="196" stroke="#7a6a55" stroke-width="0.9"/><line x1="328" y1="190" x2="322" y2="196" stroke="#7a6a55" stroke-width="0.9"/><polygon points="40,190 40,136 121,136 121,82 202,82 202,28 283,28 283,190" fill="#d9cbb0" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><line x1="28" y1="144" x2="214" y2="20" stroke="#2563c9" stroke-width="1.4" stroke-dasharray="6 4"/><line x1="40" y1="136" x2="112" y2="136" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M76,136 A36,36 0 0 0 70,116" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="91.9" y="127.5" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text><text x="32" y="172" font-size="13" text-anchor="end" fill="#0f1620">18 cm</text><text x="244.5" y="20" font-size="13" text-anchor="middle" fill="#0f1620">27 cm</text></svg>
+
+a) Beräkna $\\tan v$. Svara med två decimaler.<br>b) I samma hus finns en ramp med lutningsvinkeln $30^\\circ$. Är trappan eller rampen brantast? Motivera utan att bestämma vinkeln $v$.`,
+            answer: { value: 0.67, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 0.67, unit: '', tol: 0.02, etikett: '$\\tan v \\approx$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Den streckade linjen går från framkant till framkant. För varje steg stiger den $18\\ \\mathrm{cm}$ (motstående katet) medan den går $27\\ \\mathrm{cm}$ framåt (närliggande katet):
+
+$$ \\tan v = \\frac{18}{27} = 0{,}666\\ldots \\approx 0{,}67 $$
+
+**Svar:** $\\tan v \\approx 0{,}67$
+
+**b)** Jämför hur mycket trappan och rampen stiger på samma vågräta sträcka, till exempel ett stegdjup på $27\\ \\mathrm{cm}$.
+
+Trappan stiger $18\\ \\mathrm{cm}$. Rampen stiger
+
+$$ 27 \\cdot \\tan 30^\\circ = 27 \\cdot 0{,}57735\\ldots = 15{,}588\\ldots\\ \\mathrm{cm} $$
+
+alltså cirka $16\\ \\mathrm{cm}$. Trappan stiger mer på samma sträcka och är därför brantare. Samma sak syns i tangensvärdena: $\\tan v \\approx 0{,}67$ är större än $\\tan 30^\\circ \\approx 0{,}58$.
+
+**Svar:** Trappan är brantast, eftersom den stiger mer än rampen på samma vågräta sträcka.`,
+        },
+        {
+            level: 2,
+            question: `En diagonal i en rektangel bildar vinkeln $26^\\circ$ med den längre sidan, som är $8{,}0\\ \\mathrm{cm}$.
+
+<svg viewBox="28 26 266 152" width="389" height="222" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med den längre sidan 8,0 centimeter. En diagonal är dragen från det nedre vänstra hörnet, och den bildar vinkeln 26 grader med den längre sidan."><polygon points="40,150 280,150 280,32.9 40,32.9" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><line x1="40" y1="150" x2="280" y2="32.9" stroke="#0f1620" stroke-width="1.5"/><polyline points="51,150 51,139 40,139" fill="none" stroke="#0f1620" stroke-width="1.2"/><polyline points="269,150 269,139 280,139" fill="none" stroke="#0f1620" stroke-width="1.2"/><polyline points="280,43.9 269,43.9 269,32.9" fill="none" stroke="#0f1620" stroke-width="1.2"/><polyline points="51,32.9 51,43.9 40,43.9" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M84,150 A44,44 0 0 0 79.5,130.7" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="102.5" y="142" font-size="13" text-anchor="middle" fill="#0f1620">26°</text><text x="160" y="170" font-size="13" text-anchor="middle" fill="#0f1620">8,0 cm</text></svg>
+
+Beräkna rektangelns area. Svara i hela kvadratcentimeter.`,
+            answer: { value: 31, unit: 'cm²', tol: 0.03 },
+            solution: `För arean behövs båda sidorna. Diagonalen delar rektangeln i två rätvinkliga trianglar (rektangelns hörn är räta).
+
+Sett från vinkeln $26^\\circ$ är den kortare sidan $x$ motstående katet och den längre sidan $8{,}0\\ \\mathrm{cm}$ närliggande katet:
+
+$$ \\tan 26^\\circ = \\frac{x}{8{,}0} $$
+
+$$ x = 8{,}0 \\cdot \\tan 26^\\circ = 8{,}0 \\cdot 0{,}48773\\ldots = 3{,}9018\\ldots\\ \\mathrm{cm} $$
+
+Arean är längd gånger bredd, med det oavrundade värdet:
+
+$$ A = 8{,}0 \\cdot 3{,}9018\\ldots = 31{,}214\\ldots\\ \\mathrm{cm^2} \\approx 31\\ \\mathrm{cm^2} $$
+
+**Svar:** Cirka $31\\ \\mathrm{cm^2}$`,
+        },
+        {
+            level: 2,
+            question: `Amir står vid ett fönster $12{,}0\\ \\mathrm{m}$ över gatan. Siktlinjen till foten av huset mitt emot bildar vinkeln $35^\\circ$ med den vågräta linjen, och siktlinjen till samma hus tak bildar vinkeln $28^\\circ$ med den vågräta linjen.
+
+<svg viewBox="-48 41 386.2 211" width="524" height="286" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två hus på var sin sida om en gata. Från ett fönster 12,0 meter över marken går en siktlinje snett nedåt till foten av huset mitt emot, med vinkeln 35 grader under den vågräta linjen, och en siktlinje snett uppåt till husets tak, med vinkeln 28 grader över den vågräta linjen. Husets höjd heter h."><line x1="0" y1="240" x2="330" y2="240" stroke="#0f1620" stroke-width="1.8"/><line x1="4" y1="240" x2="-2" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="14" y1="240" x2="8" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="24" y1="240" x2="18" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="34" y1="240" x2="28" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="44" y1="240" x2="38" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="54" y1="240" x2="48" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="64" y1="240" x2="58" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="74" y1="240" x2="68" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="84" y1="240" x2="78" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="94" y1="240" x2="88" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="104" y1="240" x2="98" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="114" y1="240" x2="108" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="124" y1="240" x2="118" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="134" y1="240" x2="128" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="144" y1="240" x2="138" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="154" y1="240" x2="148" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="164" y1="240" x2="158" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="174" y1="240" x2="168" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="184" y1="240" x2="178" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="194" y1="240" x2="188" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="204" y1="240" x2="198" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="214" y1="240" x2="208" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="224" y1="240" x2="218" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="234" y1="240" x2="228" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="244" y1="240" x2="238" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="254" y1="240" x2="248" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="264" y1="240" x2="258" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="274" y1="240" x2="268" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="284" y1="240" x2="278" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="294" y1="240" x2="288" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="304" y1="240" x2="298" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="314" y1="240" x2="308" y2="246" stroke="#7a6a55" stroke-width="0.9"/><line x1="324" y1="240" x2="318" y2="246" stroke="#7a6a55" stroke-width="0.9"/><rect x="20" y="105" width="60" height="135" fill="#e9e4da" stroke="#0f1620" stroke-width="1.5"/><rect x="64" y="122" width="12" height="18" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="30" y="170" width="12" height="18" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="64" y="170" width="12" height="18" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="44" y="214" width="14" height="26" fill="#d9cbb0" stroke="#0f1620" stroke-width="1.1"/><rect x="234.2" y="50" width="70" height="190" fill="#d9cbb0" stroke="#0f1620" stroke-width="1.5"/><rect x="248.2" y="64" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="276.2" y="64" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="248.2" y="88" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="276.2" y="88" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="248.2" y="112" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="276.2" y="112" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="248.2" y="136" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="276.2" y="136" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="248.2" y="160" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="276.2" y="160" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="248.2" y="184" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="276.2" y="184" width="14" height="16" fill="#bcd4ea" stroke="#0f1620" stroke-width="1.1"/><rect x="261.2" y="212" width="16" height="28" fill="#a8946f" stroke="#0f1620" stroke-width="1.1"/><line x1="80" y1="132" x2="234.2" y2="132" stroke="#2563c9" stroke-width="1.4" stroke-dasharray="6 4"/><line x1="80" y1="132" x2="234.2" y2="50" stroke="#2563c9" stroke-width="1.4" stroke-dasharray="6 4"/><line x1="80" y1="132" x2="234.2" y2="240" stroke="#2563c9" stroke-width="1.4" stroke-dasharray="6 4"/><circle cx="80" cy="132" r="2.6" fill="#0f1620"/><path d="M120,132 A40,40 0 0 1 112.8,154.9" fill="none" stroke="#0f1620" stroke-width="1.3"/><path d="M120,132 A40,40 0 0 0 115.3,113.2" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="137.2" y="154.5" font-size="13" text-anchor="middle" fill="#0f1620">35°</text><text x="138.2" y="122" font-size="13" text-anchor="middle" fill="#0f1620">28°</text><line x1="8" y1="139" x2="8" y2="233" stroke="#0f1620" stroke-width="1.2"/><polygon points="8,132 4.5,139 11.5,139" fill="#0f1620"/><polygon points="8,240 4.5,233 11.5,233" fill="#0f1620"/><line x1="12" y1="132" x2="62" y2="132" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="2 3"/><text x="2" y="190.5" font-size="13" text-anchor="end" fill="#0f1620">12,0 m</text><line x1="318.2" y1="57" x2="318.2" y2="233" stroke="#0f1620" stroke-width="1.2"/><polygon points="318.2,50 314.7,57 321.7,57" fill="#0f1620"/><polygon points="318.2,240 314.7,233 321.7,233" fill="#0f1620"/><text x="325.2" y="150" font-size="14" fill="#0f1620"><tspan font-style="italic">h</tspan></text></svg>
+
+Hur högt är huset mitt emot? Svara i hela meter.`,
+            answer: { value: 21, unit: 'm', tol: 0.03 },
+            solution: `Den vågräta linjen från fönstret delar figuren i två rätvinkliga trianglar, båda med den räta vinkeln vid fasaden mitt emot. De har den vågräta kateten gemensam: avståndet $x$ mellan husen. Varken $x$ eller den övre delen av huset är känd, men $x$ kan bestämmas ur den undre triangeln.
+
+**Den undre triangeln.** Sett från vinkeln $35^\\circ$ är fönstrets höjd $12{,}0\\ \\mathrm{m}$ motstående katet och $x$ närliggande katet:
+
+$$ \\tan 35^\\circ = \\frac{12{,}0}{x} \\qquad x = \\frac{12{,}0}{\\tan 35^\\circ} = \\frac{12{,}0}{0{,}70020\\ldots} = 17{,}137\\ldots\\ \\mathrm{m} $$
+
+**Den övre triangeln.** Sett från vinkeln $28^\\circ$ är den del $y$ av huset som ligger ovanför fönstrets höjd motstående katet, och $x$ är närliggande katet:
+
+$$ \\tan 28^\\circ = \\frac{y}{x} \\qquad y = x \\cdot \\tan 28^\\circ = 17{,}137\\ldots \\cdot 0{,}53170\\ldots = 9{,}1123\\ldots\\ \\mathrm{m} $$
+
+Huset mitt emot är den undre delen ($12{,}0\\ \\mathrm{m}$, lika högt som fönstret) plus den övre delen:
+
+$$ h = 12{,}0 + 9{,}1123\\ldots = 21{,}112\\ldots\\ \\mathrm{m} \\approx 21\\ \\mathrm{m} $$
+
+Rimlighet: siktlinjen uppåt lutar mindre än siktlinjen nedåt, så den övre delen ska vara kortare än $12\\ \\mathrm{m}$, och det är den.
+
+**Svar:** Cirka $21\\ \\mathrm{m}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Från punkten $P$ syns toppen av en fyr under höjdvinkeln $25^\\circ$. Från punkten $Q$, som ligger $40\\ \\mathrm{m}$ närmare fyren på samma linje, är höjdvinkeln $40^\\circ$. Marken är plan.
+
+<svg viewBox="10 18.1 430 237.9" width="628" height="348" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En fyr på plan mark. Från punkten P syns fyrens topp under höjdvinkeln 25 grader. Punkten Q ligger 40 meter närmare fyren på samma rätta linje, och därifrån är höjdvinkeln 40 grader."><line x1="14" y1="200" x2="430" y2="200" stroke="#0f1620" stroke-width="1.8"/><line x1="18" y1="200" x2="12" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="28" y1="200" x2="22" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="38" y1="200" x2="32" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="48" y1="200" x2="42" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="58" y1="200" x2="52" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="68" y1="200" x2="62" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="78" y1="200" x2="72" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="88" y1="200" x2="82" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="98" y1="200" x2="92" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="108" y1="200" x2="102" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="118" y1="200" x2="112" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="128" y1="200" x2="122" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="138" y1="200" x2="132" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="148" y1="200" x2="142" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="158" y1="200" x2="152" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="168" y1="200" x2="162" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="178" y1="200" x2="172" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="188" y1="200" x2="182" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="198" y1="200" x2="192" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="208" y1="200" x2="202" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="218" y1="200" x2="212" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="228" y1="200" x2="222" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="238" y1="200" x2="232" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="248" y1="200" x2="242" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="258" y1="200" x2="252" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="268" y1="200" x2="262" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="278" y1="200" x2="272" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="288" y1="200" x2="282" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="298" y1="200" x2="292" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="308" y1="200" x2="302" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="318" y1="200" x2="312" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="328" y1="200" x2="322" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="338" y1="200" x2="332" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="348" y1="200" x2="342" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="358" y1="200" x2="352" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="368" y1="200" x2="362" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="378" y1="200" x2="372" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="388" y1="200" x2="382" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="398" y1="200" x2="392" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="408" y1="200" x2="402" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="418" y1="200" x2="412" y2="206" stroke="#7a6a55" stroke-width="0.9"/><line x1="428" y1="200" x2="422" y2="206" stroke="#7a6a55" stroke-width="0.9"/><polygon points="358,200 402,200 400.5,174.7 359.5,174.7" fill="#f3eee4" stroke="#0f1620" stroke-width="1.1" stroke-linejoin="round"/><polygon points="359.5,174.7 400.5,174.7 399,149.4 361,149.4" fill="#c8324a" stroke="#0f1620" stroke-width="1.1" stroke-linejoin="round"/><polygon points="361,149.4 399,149.4 397.5,124 362.5,124" fill="#f3eee4" stroke="#0f1620" stroke-width="1.1" stroke-linejoin="round"/><polygon points="362.5,124 397.5,124 396,98.7 364,98.7" fill="#c8324a" stroke="#0f1620" stroke-width="1.1" stroke-linejoin="round"/><polygon points="364,98.7 396,98.7 394.5,73.4 365.5,73.4" fill="#f3eee4" stroke="#0f1620" stroke-width="1.1" stroke-linejoin="round"/><polygon points="365.5,73.4 394.5,73.4 393,48.1 367,48.1" fill="#c8324a" stroke="#0f1620" stroke-width="1.1" stroke-linejoin="round"/><rect x="370" y="36.1" width="20" height="12" fill="#f2c94c" stroke="#0f1620" stroke-width="1.1"/><path d="M367,36.1 L380,26.1 L393,36.1 Z" fill="#0f1620"/><line x1="19.9" y1="200" x2="380" y2="36.1" stroke="#2563c9" stroke-width="1.4" stroke-dasharray="6 4"/><line x1="179.9" y1="200" x2="380" y2="36.1" stroke="#2563c9" stroke-width="1.4" stroke-dasharray="6 4"/><path d="M59.9,200 A40,40 0 0 0 56.3,183.4" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="78.7" y="193.6" font-size="13" text-anchor="middle" fill="#0f1620">25°</text><path d="M209.9,200 A30,30 0 0 0 203.1,181" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="227.3" y="190.2" font-size="13" text-anchor="middle" fill="#0f1620">40°</text><circle cx="19.9" cy="200" r="3" fill="#0f1620"/><circle cx="179.9" cy="200" r="3" fill="#0f1620"/><text x="19.9" y="220" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">P</tspan></text><text x="179.9" y="220" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">Q</tspan></text><line x1="26.9" y1="230" x2="172.9" y2="230" stroke="#0f1620" stroke-width="1.2"/><polygon points="179.9,230 172.9,233.5 172.9,226.5" fill="#0f1620"/><polygon points="19.9,230 26.9,233.5 26.9,226.5" fill="#0f1620"/><text x="99.9" y="248" font-size="13" text-anchor="middle" fill="#0f1620">40 m</text></svg>
+
+a) Hur hög är fyren? Svara i hela meter.<br>b) Visa att om avståndet $PQ$ är $s$ och höjdvinklarna är $\\alpha$ vid $P$ och $\\beta$ vid $Q$, så är fyrens höjd<br>$h = \\dfrac{s \\cdot \\tan \\alpha \\cdot \\tan \\beta}{\\tan \\beta - \\tan \\alpha}$.`,
+            answer: { value: 42, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 42, unit: 'm', tol: 0.03, etikett: '$h \\approx$' },
+                { del: 'b' },
+            ],
+            solution: `Varken höjden $h$ eller avståndet från $Q$ till fyren är känt. Vi inför avståndet $x$ från $Q$ till fyrens fot. Då finns två rätvinkliga trianglar med samma motstående katet $h$: en med den närliggande kateten $x$ och en med den närliggande kateten $x + 40$.
+
+**a)** Tangens i de två trianglarna ger ekvationssystemet
+
+$$ \\begin{cases} h = x \\cdot \\tan 40^\\circ & (1) \\\\ h = (x + 40) \\cdot \\tan 25^\\circ & (2) \\end{cases} $$
+
+Båda högerleden är lika med $h$, så de är lika med varandra:
+
+$$ x \\cdot \\tan 40^\\circ = x \\cdot \\tan 25^\\circ + 40 \\cdot \\tan 25^\\circ $$
+
+Subtrahera $x \\cdot \\tan 25^\\circ$ från båda led och bryt ut $x$:
+
+$$ x \\cdot (\\tan 40^\\circ - \\tan 25^\\circ) = 40 \\cdot \\tan 25^\\circ $$
+
+$$ x = \\frac{40 \\cdot \\tan 25^\\circ}{\\tan 40^\\circ - \\tan 25^\\circ} = \\frac{18{,}652\\ldots}{0{,}37279\\ldots} = 50{,}034\\ldots\\ \\mathrm{m} $$
+
+Detta i ekvation (1), $h = x \\cdot \\tan 40^\\circ$, ger
+
+$$ h = 50{,}034\\ldots \\cdot 0{,}83909\\ldots = 41{,}983\\ldots\\ \\mathrm{m} \\approx 42\\ \\mathrm{m} $$
+
+Kontroll med (2): $(50{,}034\\ldots + 40) \\cdot \\tan 25^\\circ = 90{,}034\\ldots \\cdot 0{,}46630\\ldots \\approx 42\\ \\mathrm{m}$. Det stämmer.
+
+**Svar:** Cirka $42\\ \\mathrm{m}$
+
+**b)** Samma resonemang med bokstäver ger
+
+$$ \\begin{cases} h = x \\cdot \\tan \\beta & (3) \\\\ h = (x + s) \\cdot \\tan \\alpha & (4) \\end{cases} $$
+
+Högerleden sätts lika och $x$ samlas i vänster led:
+
+$$ x \\cdot \\tan \\beta - x \\cdot \\tan \\alpha = s \\cdot \\tan \\alpha $$
+
+$$ x = \\frac{s \\cdot \\tan \\alpha}{\\tan \\beta - \\tan \\alpha} $$
+
+Detta i ekvation (3), $h = x \\cdot \\tan \\beta$, ger
+
+$$ h = \\frac{s \\cdot \\tan \\alpha \\cdot \\tan \\beta}{\\tan \\beta - \\tan \\alpha} $$
+
+vilket skulle visas. Eftersom $Q$ ligger närmare fyren är $\\beta > \\alpha$, så nämnaren är positiv och division är tillåten.
+
+**Svar:** Formeln är visad.`,
+        },
+        {
+            level: 3,
+            question: `I den rätvinkliga triangeln är $u$ och $v$ de två spetsiga vinklarna.
+
+<svg viewBox="30 28 222 142" width="301" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med den lodräta kateten a, den vågräta kateten b och hypotenusan c. Vinkeln u ligger i det övre hörnet och vinkeln v i det nedre högra hörnet."><polygon points="60,140 60,40 240,140" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><polyline points="60,129 71,129 71,140" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M60,62 A22,22 0 0 0 79.2,50.7" fill="none" stroke="#0f1620" stroke-width="1.3"/><path d="M210,140 A30,30 0 0 1 213.8,125.4" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="75.2" y="74.3" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">u</tspan></text><text x="193.4" y="134" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text><text x="48" y="95" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">a</tspan></text><text x="150" y="160" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">b</tspan></text><text x="158" y="82" font-size="14" fill="#0f1620"><tspan font-style="italic">c</tspan></text></svg>
+
+a) Visa att $\\tan u \\cdot \\tan v = 1$, oavsett hur triangeln ser ut.<br>b) Det gäller att $\\tan 20^\\circ \\approx 0{,}364$. Använd resultatet i a) för att bestämma $\\tan 70^\\circ$ utan att slå tan på räknaren. Svara med två decimaler.`,
+            answer: { value: 2.75, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.75, unit: '', tol: 0.02, etikett: '$\\tan 70^\\circ \\approx$' },
+            ],
+            solution: `**a)** Samma två kateter används för båda vinklarna, men de byter roll.
+
+Sett från $u$ (överst) ligger $b$ mitt emot och $a$ bildar vinkeln:
+
+$$ \\tan u = \\frac{b}{a} $$
+
+Sett från $v$ (nere till höger) ligger $a$ mitt emot och $b$ bildar vinkeln:
+
+$$ \\tan v = \\frac{a}{b} $$
+
+Produkten blir
+
+$$ \\tan u \\cdot \\tan v = \\frac{b}{a} \\cdot \\frac{a}{b} = \\frac{a \\cdot b}{a \\cdot b} = 1 $$
+
+Resonemanget gäller för alla värden på $a$ och $b$, alltså för alla rätvinkliga trianglar.
+
+**Svar:** Produkten är alltid 1, eftersom de två kvoterna är varandras inverterade värden.
+
+**b)** Vinkelsumman i en triangel är $180^\\circ$, och den räta vinkeln tar $90^\\circ$. De spetsiga vinklarna har därför summan $90^\\circ$. Är $u = 20^\\circ$ så är $v = 70^\\circ$, och resultatet i a) ger
+
+$$ \\tan 20^\\circ \\cdot \\tan 70^\\circ = 1 $$
+
+$$ \\tan 70^\\circ = \\frac{1}{\\tan 20^\\circ} \\approx \\frac{1}{0{,}364} = 2{,}747\\ldots \\approx 2{,}75 $$
+
+Kontroll med räknaren: $\\tan 70^\\circ = 2{,}7474\\ldots$.
+
+**Svar:** $\\tan 70^\\circ \\approx 2{,}75$`,
+        },
+        {
+            level: 3,
+            question: `En likbent triangel har basen $b$ och basvinklarna $v$.
+
+<svg viewBox="38 44.1 244 121.9" width="331" height="165" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likbent triangel med basen b. De två lika långa sidorna är markerade med ett streck, och de två basvinklarna är båda v."><polygon points="50,140 270,140 160,54.1" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><path d="M80,140 A30,30 0 0 0 73.6,121.5" fill="none" stroke="#0f1620" stroke-width="1.3"/><line x1="74.6" y1="131.5" x2="82.1" y2="128.9" stroke="#0f1620" stroke-width="1.3"/><path d="M240,140 A30,30 0 0 1 246.4,121.5" fill="none" stroke="#0f1620" stroke-width="1.3"/><line x1="245.4" y1="131.5" x2="237.9" y2="128.9" stroke="#0f1620" stroke-width="1.3"/><text x="95.5" y="130" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text><text x="224.5" y="130" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text><text x="160" y="160" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">b</tspan></text><line x1="101.9" y1="93.1" x2="108.1" y2="101" stroke="#0f1620" stroke-width="1.4"/><line x1="211.9" y1="101" x2="218.1" y2="93.1" stroke="#0f1620" stroke-width="1.4"/></svg>
+
+a) Visa att triangelns area är $A = \\dfrac{b^2 \\cdot \\tan v}{4}$.<br>b) Gaveln på ett hus är en likbent triangel med basen $9{,}0\\ \\mathrm{m}$ och taklutningen $27^\\circ$. Beräkna gavelns area. Svara i hela kvadratmeter.<br>c) Hur förändras arean om basen fördubblas men vinklarna är desamma? Motivera med formeln.`,
+            answer: { value: 10, unit: 'm²', tol: 0.04 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 10, unit: 'm²', tol: 0.04, etikett: '$A \\approx$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Rita höjden $h$ från toppen ner mot basen. Eftersom triangeln är likbent och symmetrisk träffar höjden basens mittpunkt. Den delar triangeln i två rätvinkliga trianglar, var och en med den vågräta kateten $\\dfrac{b}{2}$.
+
+Sett från basvinkeln $v$ är $h$ motstående katet och $\\dfrac{b}{2}$ närliggande katet:
+
+$$ \\tan v = \\frac{h}{\\frac{b}{2}} $$
+
+Multiplicera båda led med $\\dfrac{b}{2}$:
+
+$$ h = \\frac{b}{2} \\cdot \\tan v $$
+
+Arean är bas gånger höjd delat med 2:
+
+$$ A = \\frac{b \\cdot h}{2} = \\frac{b \\cdot \\frac{b}{2} \\cdot \\tan v}{2} = \\frac{b^2 \\cdot \\tan v}{4} $$
+
+vilket skulle visas.
+
+**Svar:** Formeln är visad.
+
+**b)** Taklutningen är basvinkeln, så $v = 27^\\circ$ och $b = 9{,}0\\ \\mathrm{m}$:
+
+$$ A = \\frac{9{,}0^2 \\cdot \\tan 27^\\circ}{4} = \\frac{81 \\cdot 0{,}50952\\ldots}{4} = 10{,}317\\ldots\\ \\mathrm{m^2} \\approx 10\\ \\mathrm{m^2} $$
+
+**Svar:** Cirka $10\\ \\mathrm{m^2}$
+
+**c)** Byt $b$ mot $2b$ i formeln, med samma $v$:
+
+$$ \\frac{(2b)^2 \\cdot \\tan v}{4} = \\frac{4b^2 \\cdot \\tan v}{4} = 4 \\cdot \\frac{b^2 \\cdot \\tan v}{4} = 4A $$
+
+Basen ingår i kvadrat, och därför ger dubbel bas fyra gånger så stor area. Det är rimligt: med samma vinklar blir även höjden dubbelt så stor.
+
+**Svar:** Arean blir fyra gånger så stor.`,
+        },
+        {
+            level: 3,
+            question: `Hugo påstår: ”Om vinkeln fördubblas, så fördubblas också tangensvärdet.”<br>a) Beräkna $\\tan 60^\\circ$ och $2 \\cdot \\tan 30^\\circ$ med räknaren. Svara med två decimaler.<br>b) Visa att $\\tan 2v$ är större än $2 \\cdot \\tan v$ för alla vinklar $v$ mellan $0^\\circ$ och $45^\\circ$.`,
+            answer: { value: 1.73, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 1.73, unit: '', tol: 0.02, etikett: '$\\tan 60^\\circ \\approx$' },
+                { del: 'a', value: 1.15, unit: '', tol: 0.02, etikett: '$2 \\cdot \\tan 30^\\circ \\approx$' },
+                { del: 'b' },
+            ],
+            solution: `**a)**
+
+$$ \\tan 60^\\circ = 1{,}7320\\ldots \\approx 1{,}73 $$
+
+$$ 2 \\cdot \\tan 30^\\circ = 2 \\cdot 0{,}57735\\ldots = 1{,}1547\\ldots \\approx 1{,}15 $$
+
+Hugos påstående stämmer alltså inte: $\\tan 60^\\circ$ är större än $2 \\cdot \\tan 30^\\circ$.
+
+**Svar:** $\\tan 60^\\circ \\approx 1{,}73$ och $2 \\cdot \\tan 30^\\circ \\approx 1{,}15$
+
+**b)** Rita en lodrät linje på avståndet 1 från vinkelns spets. Lägg vinkeln $v$ två gånger efter varandra, så att strålarna bildar vinklarna $v$ och $2v$ med den vågräta linjen.
+
+<svg viewBox="18 13 355 245" width="482" height="332" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två lika stora vinklar v efter varandra med spetsen i origo. Strålarna träffar en lodrät linje på avståndet 1. Punkterna heter O vid spetsen, A där den vågräta linjen möter den lodräta, B och C där strålarna träffar den. Den nedre sträckan AB är tan v och den övre BC är tan 2v minus tan v. Punkten D på strålen OC ligger på avståndet 1 från O, och den streckade sträckan BD är vinkelrät mot OC."><line x1="40" y1="230" x2="240" y2="230" stroke="#0f1620" stroke-width="1.5"/><line x1="210" y1="240" x2="210" y2="7.4" stroke="#0f1620" stroke-width="1.5"/><line x1="40" y1="230" x2="210" y2="150.7" stroke="#2563c9" stroke-width="1.5"/><line x1="40" y1="230" x2="210" y2="27.4" stroke="#2563c9" stroke-width="1.5"/><circle cx="210" cy="150.7" r="3" fill="#2563c9"/><circle cx="210" cy="27.4" r="3" fill="#2563c9"/><path d="M100,230 A60,60 0 0 0 94.4,204.6" fill="none" stroke="#0f1620" stroke-width="1.3"/><line x1="94.7" y1="217.9" x2="102.5" y2="216.1" stroke="#0f1620" stroke-width="1.3"/><path d="M94.4,204.6 A60,60 0 0 0 78.6,184" fill="none" stroke="#0f1620" stroke-width="1.3"/><line x1="84.4" y1="195.9" x2="90.8" y2="191" stroke="#0f1620" stroke-width="1.3"/><text x="116.2" y="218.1" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text><text x="101.9" y="187.5" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text><polyline points="199,230 199,219 210,219" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="125" y="250" font-size="14" text-anchor="middle" fill="#0f1620">1</text><line x1="149.2" y1="99.7" x2="210" y2="150.7" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="143.5,106.6 150.4,112.4 156.1,105.5" fill="none" stroke="#0f1620" stroke-width="1.2"/><circle cx="149.2" cy="99.7" r="3" fill="#0f1620"/><text x="34" y="235" font-size="13" text-anchor="end" fill="#0f1620">O</text><text x="204" y="248" font-size="13" text-anchor="end" fill="#0f1620">A</text><text x="205" y="173" font-size="13" text-anchor="end" fill="#0f1620">B</text><text x="203" y="24" font-size="13" text-anchor="end" fill="#0f1620">C</text><text x="141.2" y="95.7" font-size="13" text-anchor="end" fill="#0f1620">D</text><line x1="226" y1="223" x2="226" y2="157.7" stroke="#c8324a" stroke-width="1.2"/><polygon points="226,150.7 229.5,157.7 222.5,157.7" fill="#c8324a"/><polygon points="226,230 229.5,223 222.5,223" fill="#c8324a"/><text x="234" y="195.4" font-size="14" fill="#c8324a">tan <tspan font-style="italic">v</tspan></text><line x1="226" y1="143.7" x2="226" y2="34.4" stroke="#c8324a" stroke-width="1.2"/><polygon points="226,27.4 229.5,34.4 222.5,34.4" fill="#c8324a"/><polygon points="226,150.7 229.5,143.7 222.5,143.7" fill="#c8324a"/><text x="234" y="94.1" font-size="14" fill="#c8324a">tan 2<tspan font-style="italic">v</tspan> − tan <tspan font-style="italic">v</tspan></text></svg>
+
+I triangeln $OAB$ är den närliggande kateten $OA = 1$, så den motstående kateten är $AB = \\tan v$. På samma sätt är $AC = \\tan 2v$ i triangeln $OAC$. Den övre sträckan är alltså $BC = \\tan 2v - \\tan v$, och det som ska visas är att $BC > AB$.
+
+**Spegla triangeln $OAB$ i linjen $OB$.** Eftersom vinklarna $AOB$ och $BOC$ är lika stora hamnar sträckan $OA$ på strålen $OC$. Spegelbilden av $A$ kallas $D$. En spegling ändrar varken längder eller vinklar, så
+
+$$ OD = OA = 1, \\qquad BD = AB = \\tan v, \\qquad \\angle ODB = \\angle OAB = 90^\\circ $$
+
+Punkten $D$ ligger mellan $O$ och $C$, eftersom $OC$ är hypotenusa i triangeln $OAC$ och därför längre än kateten $OA = 1$. Då är också vinkeln $BDC$ rät, och triangeln $BDC$ är rätvinklig med hypotenusan $BC$. Pythagoras sats ger
+
+$$ BC^2 = BD^2 + DC^2 > BD^2 $$
+
+eftersom $DC > 0$. Hypotenusan är alltså längre än kateten: $BC > BD$, och med $BC = \\tan 2v - \\tan v$ och $BD = \\tan v$ blir det
+
+$$ \\tan 2v - \\tan v > \\tan v $$
+
+Lägg till $\\tan v$ i båda led:
+
+$$ \\tan 2v > 2 \\cdot \\tan v $$
+
+Villkoret $v < 45^\\circ$ behövs för att $2v$ ska vara en spetsig vinkel i den rätvinkliga triangeln $OAC$. Resonemanget använder inget särskilt värde på $v$, så olikheten gäller för alla vinklar mellan $0^\\circ$ och $45^\\circ$.
+
+**Svar:** Speglingen ger en rätvinklig triangel där $\\tan 2v - \\tan v$ är hypotenusa och $\\tan v$ är katet, så $\\tan 2v - \\tan v > \\tan v$, det vill säga $\\tan 2v > 2 \\cdot \\tan v$.`,
+        },
+        {
+            level: 3,
+            question: `Solpaneler står i rader på en plan mark. Varje panelställning är $0{,}90\\ \\mathrm{m}$ hög och $1{,}30\\ \\mathrm{m}$ djup. När solen står lågt kastar en rad skugga på raden bakom. Avståndet $d$ mellan radernas främre kanter ska väljas så att ingen rad hamnar i skugga när solens höjdvinkel är $\\alpha$ eller större.
+
+<svg viewBox="-57.7 23.8 489.4 166.2" width="664" height="225" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två rader solpaneler i genomskärning. Varje panelställning är 0,90 meter hög och 1,30 meter djup. Solstrålen som passerar den första radens övre kant träffar marken under vinkeln alfa. Avståndet mellan radernas främre kanter heter d."><line x1="14" y1="130" x2="411.7" y2="130" stroke="#0f1620" stroke-width="1.8"/><line x1="18" y1="130" x2="12" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="28" y1="130" x2="22" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="38" y1="130" x2="32" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="48" y1="130" x2="42" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="58" y1="130" x2="52" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="68" y1="130" x2="62" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="78" y1="130" x2="72" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="88" y1="130" x2="82" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="98" y1="130" x2="92" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="108" y1="130" x2="102" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="118" y1="130" x2="112" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="128" y1="130" x2="122" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="138" y1="130" x2="132" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="148" y1="130" x2="142" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="158" y1="130" x2="152" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="168" y1="130" x2="162" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="178" y1="130" x2="172" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="188" y1="130" x2="182" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="198" y1="130" x2="192" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="208" y1="130" x2="202" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="218" y1="130" x2="212" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="228" y1="130" x2="222" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="238" y1="130" x2="232" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="248" y1="130" x2="242" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="258" y1="130" x2="252" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="268" y1="130" x2="262" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="278" y1="130" x2="272" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="288" y1="130" x2="282" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="298" y1="130" x2="292" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="308" y1="130" x2="302" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="318" y1="130" x2="312" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="328" y1="130" x2="322" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="338" y1="130" x2="332" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="348" y1="130" x2="342" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="358" y1="130" x2="352" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="368" y1="130" x2="362" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="378" y1="130" x2="372" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="388" y1="130" x2="382" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="398" y1="130" x2="392" y2="136" stroke="#7a6a55" stroke-width="0.9"/><line x1="408" y1="130" x2="402" y2="136" stroke="#7a6a55" stroke-width="0.9"/><polygon points="40,130 105,85 105,130" fill="#d9cbb0" stroke="#0f1620" stroke-width="1.2" stroke-linejoin="round"/><line x1="36" y1="131" x2="108" y2="83" stroke="#24476e" stroke-width="4"/><polygon points="316.7,130 381.7,85 381.7,130" fill="#d9cbb0" stroke="#0f1620" stroke-width="1.2" stroke-linejoin="round"/><line x1="312.7" y1="131" x2="384.7" y2="83" stroke="#24476e" stroke-width="4"/><circle cx="-41.7" cy="53.8" r="11" fill="#f2c94c" stroke="#0f1620" stroke-width="1.1"/><line x1="-25.7" y1="57.2" x2="316.7" y2="130" stroke="#c27a14" stroke-width="1.5" stroke-dasharray="6 4"/><path d="M270.7,130 A46,46 0 0 1 271.7,120.4" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="255" y="128.7" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan></text><text x="111" y="123" font-size="13" fill="#0f1620">0,90 m</text><text x="72.5" y="152" font-size="13" text-anchor="middle" fill="#0f1620">1,30 m</text><line x1="47" y1="164" x2="309.7" y2="164" stroke="#0f1620" stroke-width="1.2"/><polygon points="316.7,164 309.7,167.5 309.7,160.5" fill="#0f1620"/><polygon points="40,164 47,167.5 47,160.5" fill="#0f1620"/><text x="178.4" y="182" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">d</tspan></text></svg>
+
+a) Ställ upp en formel för det minsta avståndet $d$ uttryckt i $\\alpha$.<br>b) På anläggningens breddgrad står solen som högst $12^\\circ$ över horisonten vid vintersolståndet. Bestäm $d$ för $\\alpha = 12^\\circ$. Svara i meter med en decimal.<br>c) Marken är $60\\ \\mathrm{m}$ lång i solens riktning. Hur många rader får plats med avståndet i b)?`,
+            answer: { value: 5.5, unit: 'm', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 5.5, unit: 'm', tol: 0.02, etikett: '$d \\approx$' },
+                { del: 'c', value: 11, unit: 'rader', tol: 0.001, etikett: 'Antal rader' },
+            ],
+            solution: `**a)** Avståndet $d$ består av två delar: ställningens djup $1{,}30\\ \\mathrm{m}$ och skuggans längd $s$ bakom den.
+
+Solstrålen som passerar den övre kanten bildar en rätvinklig triangel med ställningens bakre kant och marken. Sett från vinkeln $\\alpha$ är höjden $0{,}90\\ \\mathrm{m}$ motstående katet och skuggan $s$ närliggande katet:
+
+$$ \\tan \\alpha = \\frac{0{,}90}{s} \\qquad s = \\frac{0{,}90}{\\tan \\alpha} $$
+
+Nästa rad får börja tidigast där skuggan slutar:
+
+$$ d = 1{,}30 + \\frac{0{,}90}{\\tan \\alpha} $$
+
+Ju lägre solen står, desto mindre är $\\tan \\alpha$ och desto längre blir skuggan. Därför räcker det att räkna med den lägsta höjdvinkeln.
+
+**Svar:** $d = 1{,}30 + \\dfrac{0{,}90}{\\tan \\alpha}$ (i meter)
+
+**b)**
+
+$$ d = 1{,}30 + \\frac{0{,}90}{\\tan 12^\\circ} = 1{,}30 + \\frac{0{,}90}{0{,}21255\\ldots} = 1{,}30 + 4{,}2341\\ldots $$
+
+$$ d = 5{,}5341\\ldots\\ \\mathrm{m} \\approx 5{,}5\\ \\mathrm{m} $$
+
+**Svar:** Cirka $5{,}5\\ \\mathrm{m}$
+
+**c)** Med $n$ rader finns $n - 1$ avstånd $d$ från den första radens främre kant till den sista radens främre kant. Den sista raden behöver dessutom sitt eget djup $1{,}30\\ \\mathrm{m}$, men ingen skuggzon bakom sig. Villkoret blir
+
+$$ (n - 1) \\cdot 5{,}5341\\ldots + 1{,}30 \\leq 60 $$
+
+$$ n - 1 \\leq \\frac{58{,}7}{5{,}5341\\ldots} = 10{,}606\\ldots $$
+
+Antalet avstånd måste vara ett heltal, så $n - 1 = 10$ och $n = 11$.
+
+Kontroll: $10 \\cdot 5{,}5341\\ldots + 1{,}30 = 56{,}64\\ldots\\ \\mathrm{m}$ ryms, men en tolfte rad skulle kräva $62{,}2\\ \\mathrm{m}$.
+
+**Svar:** 11 rader`,
+        },
+        {
+            level: 3,
+            question: `I en rätvinklig triangel är $\\tan v = 0{,}75$ för en av de spetsiga vinklarna $v$. Triangelns omkrets är $60\\ \\mathrm{cm}$.<br>a) Bestäm triangelns area. Svara i kvadratcentimeter.<br>b) Visa att varje rätvinklig triangel med $\\tan v = 0{,}75$ och omkretsen $O$ har arean $\\dfrac{O^2}{24}$.`,
+            answer: { value: 150, unit: 'cm²', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 150, unit: 'cm²', tol: 0.01, etikett: 'Arean' },
+                { del: 'b' },
+            ],
+            solution: `Tangens bestämmer inte sidornas längder, bara förhållandet mellan kateterna:
+
+$$ \\tan v = 0{,}75 = \\frac{3}{4} $$
+
+Den motstående kateten är alltså 3 delar när den närliggande är 4 delar. Kalla en del $k$. Då är kateterna $3k$ och $4k$, och Pythagoras sats ger hypotenusan $c$:
+
+$$ c^2 = (3k)^2 + (4k)^2 = 9k^2 + 16k^2 = 25k^2 \\qquad c = 5k $$
+
+**a)** Omkretsen ger en ekvation för $k$:
+
+$$ 3k + 4k + 5k = 60 $$
+
+$$ 12k = 60 $$
+
+Dividera båda led med 12:
+
+$$ k = 5 $$
+
+Kateterna är $3 \\cdot 5 = 15\\ \\mathrm{cm}$ och $4 \\cdot 5 = 20\\ \\mathrm{cm}$. I en rätvinklig triangel är den ena kateten bas och den andra höjd:
+
+$$ A = \\frac{15 \\cdot 20}{2} = 150\\ \\mathrm{cm^2} $$
+
+**Svar:** $150\\ \\mathrm{cm^2}$
+
+**b)** Med omkretsen $O$ i stället för 60 ger samma steg $12k = O$, alltså $k = \\dfrac{O}{12}$. Arean är
+
+$$ A = \\frac{3k \\cdot 4k}{2} = 6k^2 $$
+
+Insättning av $k = \\dfrac{O}{12}$ ger
+
+$$ A = 6 \\cdot \\left(\\frac{O}{12}\\right)^2 = \\frac{6 \\cdot O^2}{144} = \\frac{O^2}{24} $$
+
+vilket skulle visas. Kontroll med a): $\\dfrac{60^2}{24} = \\dfrac{3600}{24} = 150$.
+
+**Svar:** Arean är alltid $\\dfrac{O^2}{24}$.`,
+        },
+        {
+            level: 3,
+            question: `I den här uppgiften får du inte använda räknaren.<br>a) Bestäm det exakta värdet av $\\tan 60^\\circ$.<br>b) Bestäm det exakta värdet av $\\tan 30^\\circ$.<br>c) Visa att $\\tan 60^\\circ = 3 \\cdot \\tan 30^\\circ$.`,
+            answer: { value: 1.732, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 1.732, unit: '', tol: 0.005, etikett: '$\\tan 60^\\circ \\approx$' },
+                { del: 'b', value: 0.577, unit: '', tol: 0.005, etikett: '$\\tan 30^\\circ \\approx$' },
+                { del: 'c' },
+            ],
+            solution: `Utan räknare behövs en rätvinklig triangel där vinklarna $30^\\circ$ och $60^\\circ$ finns och där sidorna går att räkna ut. En sådan får man genom att dela en liksidig triangel mitt itu.
+
+Rita en liksidig triangel med sidan 2. Alla dess vinklar är $60^\\circ$. Höjden från toppen träffar basen i dess mittpunkt, eftersom triangeln är symmetrisk, och delar den i två rätvinkliga trianglar. I var och en är hypotenusan 2, den vågräta kateten 1, vinkeln vid basen $60^\\circ$ och vinkeln vid toppen $180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ$.
+
+<svg viewBox="20 23 200 173" width="271" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En liksidig triangel med sidan 2. Höjden från toppen delar basen i två delar som är 1 långa och är roten ur 3 lång. Vinkeln vid basen är 60 grader och vinkeln mellan höjden och den vänstra sidan är 30 grader."><polygon points="40,170 200,170 120,31.4" fill="#cfe3f2" stroke="#0f1620" stroke-width="1.5" stroke-linejoin="round"/><line x1="120" y1="31.4" x2="120" y2="170" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="109,170 109,159 120,159" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M66,170 A26,26 0 0 0 53,147.5" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="76.4" y="153.5" font-size="13" text-anchor="middle" fill="#0f1620">60°</text><path d="M120,61.4 A30,30 0 0 1 105,57.4" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="104" y="95.8" font-size="13" text-anchor="middle" fill="#0f1620">30°</text><text x="70" y="100.7" font-size="14" text-anchor="end" fill="#0f1620">2</text><text x="170" y="100.7" font-size="14" fill="#0f1620">2</text><text x="80" y="188" font-size="14" text-anchor="middle" fill="#0f1620">1</text><text x="160" y="188" font-size="14" text-anchor="middle" fill="#0f1620">1</text><text x="127" y="125" font-size="14" fill="#0f1620">√3</text></svg>
+
+Höjden $h$ fås med Pythagoras sats:
+
+$$ h^2 + 1^2 = 2^2 $$
+
+$$ h^2 = 3 $$
+
+$$ h = \\sqrt{3} $$
+
+(Höjden är en längd, så bara den positiva roten gäller.)
+
+**a)** Sett från vinkeln $60^\\circ$ är höjden $\\sqrt{3}$ motstående katet och halva basen 1 närliggande katet:
+
+$$ \\tan 60^\\circ = \\frac{\\sqrt{3}}{1} = \\sqrt{3} $$
+
+**Svar:** $\\tan 60^\\circ = \\sqrt{3} \\approx 1{,}732$
+
+**b)** Sett från vinkeln $30^\\circ$ byter kateterna roll: halva basen 1 är motstående katet och höjden $\\sqrt{3}$ närliggande katet:
+
+$$ \\tan 30^\\circ = \\frac{1}{\\sqrt{3}} $$
+
+**Svar:** $\\tan 30^\\circ = \\dfrac{1}{\\sqrt{3}} \\approx 0{,}577$
+
+**c)** Med värdet från b) är
+
+$$ 3 \\cdot \\tan 30^\\circ = \\frac{3}{\\sqrt{3}} $$
+
+Eftersom $3 = \\sqrt{3} \\cdot \\sqrt{3}$ kan bråket förkortas med $\\sqrt{3}$:
+
+$$ \\frac{3}{\\sqrt{3}} = \\frac{\\sqrt{3} \\cdot \\sqrt{3}}{\\sqrt{3}} = \\sqrt{3} = \\tan 60^\\circ $$
+
+vilket skulle visas. Resultatet går också att läsa direkt i figuren: de två tangensvärdena är $\\dfrac{\\sqrt{3}}{1}$ och $\\dfrac{1}{\\sqrt{3}}$, och det första är $\\sqrt{3} \\cdot \\sqrt{3} = 3$ gånger så stort som det andra.
+
+**Svar:** $3 \\cdot \\tan 30^\\circ = \\dfrac{3}{\\sqrt{3}} = \\sqrt{3} = \\tan 60^\\circ$`,
         },
     ],
 
@@ -121817,15 +124659,15 @@ $$ v_1 - v_2 \\approx 35{,}0° - 23{,}9° = 11{,}1° \\approx 11° $$
             level: 1,
             question: `Varför är sin $v$ och cos $v$ alltid mindre än 1 (för spetsiga vinklar i en rätvinklig triangel)?`,
             choices: [
-                `En katet är alltid kortare än hypotenusan — täljaren är mindre än nämnaren`,
+                `En katet är alltid kortare än hypotenusan, så täljaren är mindre än nämnaren`,
                 `Vinklarna är alltid mindre än 90°`,
                 `Räknaren avrundar alltid nedåt`,
-                `Det stämmer inte — de kan vara större än 1`,
+                `Det stämmer inte, de kan vara större än 1`,
             ],
             correct: 0,
             solution: `Både sinus och cosinus har hypotenusan i nämnaren, och hypotenusan är per definition triangelns längsta sida. En katet delat med något större ger alltid ett tal under 1.
 
-(Tangens kan däremot bli hur stor som helst — där divideras två kateter.)
+(Tangens kan däremot bli hur stor som helst, eftersom två kateter divideras där.)
 
 **Svar:** Kateten är alltid kortare än hypotenusan.`,
         },
@@ -121843,7 +124685,7 @@ $$ a = \\frac{6{,}1}{\\sin 41°} = \\frac{6{,}1}{0{,}6560\\ldots} = 9{,}29\\ldot
 **Svar:** 9,3 cm`,
         },
         {
-            level: 2,
+            level: 1,
             question: `I en rätvinklig triangel är hypotenusan 12 m och en vinkel 28°. Hur lång är den NÄRLIGGANDE kateten till vinkeln? Svara i meter med en decimal.`,
             answer: { value: 10.6, unit: 'm', tol: 0.02 },
             solution: `Närliggande katet och hypotenusa → cosinus:
@@ -121856,10 +124698,10 @@ $$ x = 12 \\cdot \\cos 28° = 12 \\cdot 0{,}8829\\ldots = 10{,}59\\ldots \\appro
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En triangel (ej rätvinklig) har sidorna 9,0 och 15 med vinkeln 38° mellan dem. Beräkna triangelns area. Avrunda till heltal.`,
             answer: { value: 42, unit: 'a.e.', tol: 0.03 },
-            solution: `**Insikten:** höjden syns inte i figuren — den skapas med sinus, precis som i genomgångens sista exempel.
+            solution: `**Insikten:** höjden är inte given. Den ritas in och beräknas med sinus, precis som i genomgångens sista exempel.
 
 Välj sidan 15 som bas. Höjden $h$ fälls från motstående hörn och bildar en rätvinklig triangel där sidan 9,0 är hypotenusa och $h$ motstående katet till 38°-vinkeln:
 
@@ -121871,7 +124713,527 @@ $$ A = \\frac{b \\cdot h}{2} = \\frac{15 \\cdot 9{,}0 \\cdot \\sin 38°}{2} = \\
 
 **Svar:** cirka 42 a.e.
 
-**Generell slutsats:** arean av VARJE triangel kan skrivas $A = \\dfrac{a \\cdot b \\cdot \\sin C}{2}$, där $C$ är vinkeln mellan sidorna $a$ och $b$ — sinus tillverkar höjden åt oss.`,
+**Generell slutsats:** arean av VARJE triangel kan skrivas $A = \\dfrac{a \\cdot b \\cdot \\sin C}{2}$, där $C$ är vinkeln mellan sidorna $a$ och $b$. Sinus tillverkar höjden åt oss.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar en rätvinklig triangel.
+
+<svg viewBox="12 10 290 168" width="424" height="246" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel. Den lodräta kateten är 8 centimeter, den vågräta kateten 15 centimeter och hypotenusan 17 centimeter. Vinkeln v ligger nere till höger, mellan den vågräta kateten och hypotenusan."><polygon points="60,30 60,150 285,150" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="60,139 71,139 71,150" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M251,150 A34,34 0 0 1 255,134" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="240.4" y="142.8" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="52" y="95" font-size="13" text-anchor="end" fill="#1f2530">8 cm</text><text x="165" y="170" font-size="13" text-anchor="middle" fill="#1f2530">15 cm</text><text x="172" y="74" font-size="13" text-anchor="start" fill="#1f2530">17 cm</text></svg>
+
+Bestäm exakt i bråkform och avrundat till två decimaler<br>a)&nbsp;$\\sin v$&emsp;&emsp;b)&nbsp;$\\cos v$`,
+            answer: { value: 8 / 17, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 8 / 17, unit: '', tol: 0.02 },
+                { del: 'b', value: 15 / 17, unit: '', tol: 0.02 },
+            ],
+            solution: `Hypotenusan är den längsta sidan, mitt emot den räta vinkeln: 17 cm.
+
+**a)** Sidan mitt emot vinkeln $v$ är den lodräta kateten, 8 cm. Den är motstående katet till $v$:
+
+$$ \\sin v = \\frac{\\text{motstående katet}}{\\text{hypotenusa}} = \\frac{8}{17} = 0{,}470\\ldots \\approx 0{,}47 $$
+
+**Svar:** $\\dfrac{8}{17} \\approx 0{,}47$
+
+**b)** Den katet som bildar vinkeln $v$ tillsammans med hypotenusan är den vågräta, 15 cm. Den är närliggande katet till $v$:
+
+$$ \\cos v = \\frac{\\text{närliggande katet}}{\\text{hypotenusa}} = \\frac{15}{17} = 0{,}882\\ldots \\approx 0{,}88 $$
+
+Rimlighet: båda värdena är mindre än 1, eftersom en katet alltid är kortare än hypotenusan.
+
+**Svar:** $\\dfrac{15}{17} \\approx 0{,}88$`,
+        },
+        {
+            level: 1,
+            question: `En ramp upp till en lastkaj är 4,5 m lång och lutar 12° mot marken.
+
+<svg viewBox="12 52 382 90" width="518" height="122" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En ramp lutar 12 grader mot marken och går upp till överkanten av en lastkaj. Rampen är 4,5 meter lång. Lastkajens höjd är markerad med h."><rect x="333.4" y="67.6" width="40" height="62.4" fill="#d9c7a7" stroke="#1f2530" stroke-width="1.5"/><line x1="18" y1="130" x2="373.4" y2="130" stroke="#1f2530" stroke-width="1.5"/><line x1="40" y1="130" x2="333.4" y2="67.6" stroke="#8a5a2b" stroke-width="5" stroke-linecap="butt"/><path d="M128,111.3 A90,90 0 0 1 130,130" fill="none" stroke="#1f2530" stroke-width="1.3"/><polyline points="333.4,121 324.4,121 324.4,130" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="137" y="126" font-size="13" text-anchor="start" fill="#1f2530">12°</text><text x="170" y="74" font-size="13" text-anchor="middle" fill="#1f2530">4,5 m</text><text x="381.4" y="103.8" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">h</tspan></text></svg>
+
+Hur hög är lastkajen? Svara i meter med två värdesiffror.`,
+            answer: { value: 0.94, unit: 'm', tol: 0.02 },
+            solution: `Rampen, marken och lastkajens kant bildar en rätvinklig triangel. Rampen är hypotenusan (4,5 m), och höjden $h$ ligger mitt emot vinkeln 12°, så den är motstående katet. Motstående katet och hypotenusa ger sinus:
+
+$$ \\sin 12° = \\frac{h}{4{,}5} $$
+
+Multiplicera båda led med 4,5:
+
+$$ h = 4{,}5 \\cdot \\sin 12° = 4{,}5 \\cdot 0{,}2079\\ldots = 0{,}935\\ldots \\approx 0{,}94\\ \\mathrm{m} $$
+
+Rimlighet: rampen lutar svagt, så höjden blir bara en liten del av rampens längd.
+
+**Svar:** Cirka 0,94 m`,
+        },
+        {
+            level: 1,
+            question: `Sidorna i den rätvinkliga triangeln heter $p$, $q$ och $r$.
+
+<svg viewBox="22 26 276 160" width="350" height="203" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med vinkeln v nere till vänster och den räta vinkeln nere till höger. Den vågräta sidan heter r, den lodräta sidan heter p och den sneda sidan heter q."><polygon points="50,160 270,160 270,40" fill="#f6dcc4" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="259,160 259,149 270,149" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M85.1,140.8 A40,40 0 0 1 90,160" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="100.4" y="151.2" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="160" y="180" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">r</tspan></text><text x="282" y="105" font-size="15" text-anchor="start" fill="#1f2530"><tspan font-style="italic">p</tspan></text><text x="150" y="90" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">q</tspan></text></svg>
+
+Vilket uttryck är lika med $\\cos v$?`,
+            choices: [
+                `$\\dfrac{p}{q}$`,
+                `$\\dfrac{q}{r}$`,
+                `$\\dfrac{r}{q}$`,
+                `$\\dfrac{p}{r}$`,
+            ],
+            correct: 2,
+            solution: `Hypotenusan är sidan mitt emot den räta vinkeln, alltså $q$. Den katet som går ut från vinkeln $v$ är $r$, så $r$ är närliggande katet. Sidan $p$ ligger mitt emot $v$ och är motstående katet.
+
+$$ \\cos v = \\frac{\\text{närliggande katet}}{\\text{hypotenusa}} = \\frac{r}{q} $$
+
+($\\dfrac{p}{q}$ är $\\sin v$ och $\\dfrac{p}{r}$ är $\\tan v$. Kvoten $\\dfrac{q}{r}$ är större än 1 och kan därför aldrig vara ett cosinusvärde.)
+
+**Svar:** $\\dfrac{r}{q}$`,
+        },
+        {
+            level: 1,
+            question: `En drake flyger i en spänd lina som är 60 m lång. Linan bildar vinkeln 35° med marken. Hur långt från handen är draken räknat i vågrät led? Anta att linan är rak och bortse från handens höjd över marken. Svara i meter med två värdesiffror.`,
+            answer: { value: 49, unit: 'm', tol: 0.02 },
+            solution: `Linan, det vågräta avståndet och drakens höjd bildar en rätvinklig triangel. Linan är hypotenusan (60 m). Det vågräta avståndet $x$ går ut från vinkeln 35° vid handen, så det är närliggande katet. Närliggande katet och hypotenusa ger cosinus:
+
+$$ \\cos 35° = \\frac{x}{60} $$
+
+Multiplicera båda led med 60:
+
+$$ x = 60 \\cdot \\cos 35° = 60 \\cdot 0{,}8191\\ldots = 49{,}1\\ldots \\approx 49\\ \\mathrm{m} $$
+
+Rimlighet: det vågräta avståndet måste vara kortare än linan, och 49 m är mindre än 60 m.
+
+**Svar:** Cirka 49 m`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Bestäm längden av sidan $x$ i triangeln. Svara i cm med två värdesiffror.
+
+<svg viewBox="20 26 250 176" width="317" height="223" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med vinkeln 34 grader nere till vänster och den räta vinkeln nere till höger. Den vågräta kateten är 7,2 centimeter. Hypotenusan är markerad med x."><polygon points="40,180 256,180 256,34.3" fill="#b5d68f" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="245,180 245,169 256,169" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M74.8,156.5 A42,42 0 0 1 82,180" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="95.6" y="168.6" font-size="13" text-anchor="start" fill="#1f2530">34°</text><text x="148" y="198" font-size="13" text-anchor="middle" fill="#1f2530">7,2 cm</text><text x="140" y="100" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text></svg>`,
+            answer: { value: 8.7, unit: 'cm', tol: 0.02 },
+            solution: `Sidan $x$ ligger mitt emot den räta vinkeln, så den är hypotenusa. Sidan 7,2 cm går ut från vinkeln 34° och är närliggande katet. Närliggande katet och hypotenusa ger cosinus:
+
+$$ \\cos 34° = \\frac{7{,}2}{x} $$
+
+Den okända står i nämnaren. Multiplicera båda led med $x$:
+
+$$ x \\cdot \\cos 34° = 7{,}2 $$
+
+Dividera båda led med $\\cos 34°$:
+
+$$ x = \\frac{7{,}2}{\\cos 34°} = \\frac{7{,}2}{0{,}8290\\ldots} = 8{,}68\\ldots \\approx 8{,}7\\ \\mathrm{cm} $$
+
+Rimlighet: hypotenusan ska vara längre än kateten 7,2 cm, och det är den.
+
+**Svar:** Cirka 8,7 cm`,
+        },
+        {
+            level: 2,
+            question: `En 6,0 m lång stege står lutad mot en lodrät vägg och bildar vinkeln 72° med den vågräta marken. Stegens fot glider ut från väggen tills stegen bildar vinkeln 60° med marken. Stegens övre ände ligger hela tiden mot väggen.
+
+<svg viewBox="0 10 400 206" width="584" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två bilder av samma stege som står lutad mot en vägg. I den vänstra bilden, före, är stegen 6,0 meter lång och bildar vinkeln 72 grader med marken. I den högra bilden, efter, har foten glidit ut och stegen bildar vinkeln 60 grader med marken."><line x1="112.6" y1="204.8" x2="168.2" y2="33.6" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="butt"/><line x1="120.2" y1="207.2" x2="175.8" y2="36" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="butt"/><line x1="115.7" y1="195.3" x2="123.3" y2="197.7" stroke="#8a5a2b" stroke-width="1.6"/><line x1="119.1" y1="184.8" x2="126.7" y2="187.3" stroke="#8a5a2b" stroke-width="1.6"/><line x1="122.5" y1="174.3" x2="130.1" y2="176.8" stroke="#8a5a2b" stroke-width="1.6"/><line x1="125.9" y1="163.9" x2="133.5" y2="166.3" stroke="#8a5a2b" stroke-width="1.6"/><line x1="129.3" y1="153.4" x2="136.9" y2="155.9" stroke="#8a5a2b" stroke-width="1.6"/><line x1="132.7" y1="142.9" x2="140.3" y2="145.4" stroke="#8a5a2b" stroke-width="1.6"/><line x1="136.1" y1="132.5" x2="143.7" y2="135" stroke="#8a5a2b" stroke-width="1.6"/><line x1="139.5" y1="122" x2="147.1" y2="124.5" stroke="#8a5a2b" stroke-width="1.6"/><line x1="142.9" y1="111.6" x2="150.5" y2="114" stroke="#8a5a2b" stroke-width="1.6"/><line x1="146.3" y1="101.1" x2="153.9" y2="103.6" stroke="#8a5a2b" stroke-width="1.6"/><line x1="149.7" y1="90.6" x2="157.3" y2="93.1" stroke="#8a5a2b" stroke-width="1.6"/><line x1="153.1" y1="80.2" x2="160.7" y2="82.6" stroke="#8a5a2b" stroke-width="1.6"/><line x1="156.5" y1="69.7" x2="164.1" y2="72.2" stroke="#8a5a2b" stroke-width="1.6"/><line x1="159.9" y1="59.3" x2="167.5" y2="61.7" stroke="#8a5a2b" stroke-width="1.6"/><line x1="163.3" y1="48.8" x2="170.9" y2="51.3" stroke="#8a5a2b" stroke-width="1.6"/><line x1="166.7" y1="38.3" x2="174.3" y2="40.8" stroke="#8a5a2b" stroke-width="1.6"/><path d="M122.6,187 A20,20 0 0 1 136.4,206" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="140.6" y="192.4" font-size="13" text-anchor="start" fill="#1f2530">72°</text><text x="128.8" y="120.7" font-size="13" text-anchor="end" fill="#1f2530">6,0 m</text><text x="62" y="30" font-size="13" text-anchor="middle" fill="#1f2530" font-weight="600">Före</text><rect x="172" y="18" width="14" height="188" fill="#e3d9c6" stroke="#1f2530" stroke-width="1.3"/><line x1="172" y1="30" x2="186" y2="30" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="44" x2="186" y2="44" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="58" x2="186" y2="58" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="72" x2="186" y2="72" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="86" x2="186" y2="86" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="100" x2="186" y2="100" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="114" x2="186" y2="114" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="128" x2="186" y2="128" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="142" x2="186" y2="142" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="156" x2="186" y2="156" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="170" x2="186" y2="170" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="184" x2="186" y2="184" stroke="#b9ab92" stroke-width="1"/><line x1="172" y1="198" x2="186" y2="198" stroke="#b9ab92" stroke-width="1"/><line x1="22" y1="206" x2="186" y2="206" stroke="#1f2530" stroke-width="1.5"/><line x1="26" y1="206" x2="20" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="36" y1="206" x2="30" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="46" y1="206" x2="40" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="56" y1="206" x2="50" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="66" y1="206" x2="60" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="76" y1="206" x2="70" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="86" y1="206" x2="80" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="96" y1="206" x2="90" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="106" y1="206" x2="100" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="116" y1="206" x2="110" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="126" y1="206" x2="120" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="136" y1="206" x2="130" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="146" y1="206" x2="140" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="156" y1="206" x2="150" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="166" y1="206" x2="160" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="176" y1="206" x2="170" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="278.5" y1="204" x2="368.5" y2="48.1" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="butt"/><line x1="285.5" y1="208" x2="375.5" y2="52.1" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="butt"/><line x1="283.5" y1="195.3" x2="290.5" y2="199.3" stroke="#8a5a2b" stroke-width="1.6"/><line x1="289" y1="185.8" x2="296" y2="189.8" stroke="#8a5a2b" stroke-width="1.6"/><line x1="294.5" y1="176.3" x2="301.5" y2="180.3" stroke="#8a5a2b" stroke-width="1.6"/><line x1="300" y1="166.8" x2="307" y2="170.8" stroke="#8a5a2b" stroke-width="1.6"/><line x1="305.5" y1="157.2" x2="312.5" y2="161.2" stroke="#8a5a2b" stroke-width="1.6"/><line x1="311" y1="147.7" x2="318" y2="151.7" stroke="#8a5a2b" stroke-width="1.6"/><line x1="316.5" y1="138.2" x2="323.5" y2="142.2" stroke="#8a5a2b" stroke-width="1.6"/><line x1="322" y1="128.7" x2="329" y2="132.7" stroke="#8a5a2b" stroke-width="1.6"/><line x1="327.5" y1="119.1" x2="334.5" y2="123.1" stroke="#8a5a2b" stroke-width="1.6"/><line x1="333" y1="109.6" x2="340" y2="113.6" stroke="#8a5a2b" stroke-width="1.6"/><line x1="338.5" y1="100.1" x2="345.5" y2="104.1" stroke="#8a5a2b" stroke-width="1.6"/><line x1="344" y1="90.6" x2="351" y2="94.6" stroke="#8a5a2b" stroke-width="1.6"/><line x1="349.5" y1="81" x2="356.5" y2="85" stroke="#8a5a2b" stroke-width="1.6"/><line x1="355" y1="71.5" x2="362" y2="75.5" stroke="#8a5a2b" stroke-width="1.6"/><line x1="360.5" y1="62" x2="367.5" y2="66" stroke="#8a5a2b" stroke-width="1.6"/><line x1="366" y1="52.4" x2="373" y2="56.4" stroke="#8a5a2b" stroke-width="1.6"/><path d="M292,188.7 A20,20 0 0 1 302,206" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="308" y="195" font-size="13" text-anchor="start" fill="#1f2530">60°</text><text x="312.6" y="126.1" font-size="13" text-anchor="end" fill="#1f2530">6,0 m</text><text x="262" y="30" font-size="13" text-anchor="middle" fill="#1f2530" font-weight="600">Efter</text><rect x="372" y="18" width="14" height="188" fill="#e3d9c6" stroke="#1f2530" stroke-width="1.3"/><line x1="372" y1="30" x2="386" y2="30" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="44" x2="386" y2="44" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="58" x2="386" y2="58" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="72" x2="386" y2="72" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="86" x2="386" y2="86" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="100" x2="386" y2="100" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="114" x2="386" y2="114" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="128" x2="386" y2="128" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="142" x2="386" y2="142" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="156" x2="386" y2="156" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="170" x2="386" y2="170" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="184" x2="386" y2="184" stroke="#b9ab92" stroke-width="1"/><line x1="372" y1="198" x2="386" y2="198" stroke="#b9ab92" stroke-width="1"/><line x1="222" y1="206" x2="386" y2="206" stroke="#1f2530" stroke-width="1.5"/><line x1="226" y1="206" x2="220" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="236" y1="206" x2="230" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="246" y1="206" x2="240" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="256" y1="206" x2="250" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="266" y1="206" x2="260" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="276" y1="206" x2="270" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="286" y1="206" x2="280" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="296" y1="206" x2="290" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="306" y1="206" x2="300" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="316" y1="206" x2="310" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="326" y1="206" x2="320" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="336" y1="206" x2="330" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="346" y1="206" x2="340" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="356" y1="206" x2="350" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="366" y1="206" x2="360" y2="212" stroke="#8a8172" stroke-width="1"/><line x1="376" y1="206" x2="370" y2="212" stroke="#8a8172" stroke-width="1"/></svg>
+
+a) Hur långt har stegens övre ände glidit ned längs väggen? Svara i meter med två värdesiffror.<br>b) Hur långt har stegens fot flyttat sig från väggen? Svara i meter med två värdesiffror.`,
+            answer: { value: 0.51, unit: 'm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 0.51, unit: 'm', tol: 0.02 },
+                { del: 'b', value: 1.1, unit: 'm', tol: 0.03 },
+            ],
+            solution: `I båda lägena bildar stegen, väggen och marken en rätvinklig triangel. Stegen är hypotenusan (6,0 m), höjden $h$ upp till stegens övre ände ligger mitt emot vinkeln vid foten och är motstående katet, och avståndet $x$ från foten till väggen går ut från vinkeln och är närliggande katet.
+
+**a)** Motstående katet och hypotenusa ger sinus. Före:
+
+$$ \\sin 72° = \\frac{h_1}{6{,}0} \\qquad h_1 = 6{,}0 \\cdot \\sin 72° = 5{,}706\\ldots\\ \\mathrm{m} $$
+
+Efter:
+
+$$ \\sin 60° = \\frac{h_2}{6{,}0} \\qquad h_2 = 6{,}0 \\cdot \\sin 60° = 5{,}196\\ldots\\ \\mathrm{m} $$
+
+Den övre änden har glidit ned skillnaden mellan höjderna:
+
+$$ h_1 - h_2 = 5{,}706\\ldots - 5{,}196\\ldots = 0{,}510\\ldots \\approx 0{,}51\\ \\mathrm{m} $$
+
+**Svar:** Cirka 0,51 m
+
+**b)** Närliggande katet och hypotenusa ger cosinus. Före:
+
+$$ \\cos 72° = \\frac{x_1}{6{,}0} \\qquad x_1 = 6{,}0 \\cdot \\cos 72° = 1{,}854\\ldots\\ \\mathrm{m} $$
+
+Efter:
+
+$$ \\cos 60° = \\frac{x_2}{6{,}0} \\qquad x_2 = 6{,}0 \\cdot \\cos 60° = 3{,}0\\ \\mathrm{m} $$
+
+Foten har flyttat sig skillnaden mellan avstånden:
+
+$$ x_2 - x_1 = 3{,}0 - 1{,}854\\ldots = 1{,}145\\ldots \\approx 1{,}1\\ \\mathrm{m} $$
+
+Rimlighet: foten flyttar sig mer än toppen glider ned. Det stämmer med figuren, där stegen står brant, så att en liten sänkning av toppen ger en stor förflyttning av foten.
+
+**Svar:** Cirka 1,1 m`,
+        },
+        {
+            level: 2,
+            question: `En likbent triangel har två sidor som är 10 cm långa. Vinkeln mellan dem är 50°.
+
+<svg viewBox="46 16 208 162" width="304" height="237" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likbent triangel med spetsen uppåt. De två lika långa sidorna är 10 centimeter och vinkeln i toppen mellan dem är 50 grader. Basen är vågrät."><polygon points="150,26 86.6,161.9 213.4,161.9" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><path d="M162.7,53.2 A30,30 0 0 1 137.3,53.2" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="114.2" y1="92.1" x2="122.4" y2="95.9" stroke="#1f2530" stroke-width="1.3"/><line x1="177.6" y1="95.9" x2="185.8" y2="92.1" stroke="#1f2530" stroke-width="1.3"/><text x="150" y="74" font-size="13" text-anchor="middle" fill="#1f2530">50°</text><text x="98" y="98" font-size="13" text-anchor="end" fill="#1f2530">10 cm</text><text x="202" y="98" font-size="13" text-anchor="start" fill="#1f2530">10 cm</text></svg>
+
+a) Hur lång är triangelns bas? Svara i cm med två värdesiffror.<br>b) Beräkna triangelns area. Svara i cm² med två värdesiffror.`,
+            answer: { value: 8.5, unit: 'cm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 8.5, unit: 'cm', tol: 0.02 },
+                { del: 'b', value: 38, unit: 'cm²', tol: 0.02 },
+            ],
+            solution: `Dra höjden $h$ från toppen lodrätt ned till basen. I en likbent triangel delar höjden både toppvinkeln och basen mitt itu, så vi får två likadana rätvinkliga trianglar. I var och en är hypotenusan 10 cm och vinkeln i toppen $\\dfrac{50°}{2} = 25°$.
+
+**a)** Halva basen ligger mitt emot vinkeln 25° och är motstående katet:
+
+$$ \\sin 25° = \\frac{\\text{halva basen}}{10} \\qquad \\text{halva basen} = 10 \\cdot \\sin 25° = 4{,}226\\ldots\\ \\mathrm{cm} $$
+
+Hela basen är dubbelt så lång:
+
+$$ 2 \\cdot 4{,}226\\ldots = 8{,}452\\ldots \\approx 8{,}5\\ \\mathrm{cm} $$
+
+**Svar:** Cirka 8,5 cm
+
+**b)** Höjden $h$ går ut från vinkeln 25° och är närliggande katet:
+
+$$ \\cos 25° = \\frac{h}{10} \\qquad h = 10 \\cdot \\cos 25° = 9{,}063\\ldots\\ \\mathrm{cm} $$
+
+Insättning av basen och höjden i $A = \\dfrac{b \\cdot h}{2}$ ger
+
+$$ A = \\frac{8{,}452\\ldots \\cdot 9{,}063\\ldots}{2} = 38{,}30\\ldots \\approx 38\\ \\mathrm{cm^2} $$
+
+Rimlighet: triangeln ryms i en rektangel som är 8,5 cm bred och 9,1 cm hög, med arean cirka 77 cm², och en triangel med samma bas och höjd har halva den arean.
+
+**Svar:** Cirka 38 cm²`,
+        },
+        {
+            level: 2,
+            question: `En romb har sidan 6,0 cm och en vinkel som är 70°.
+
+<svg viewBox="20 28 254 172" width="371" height="251" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En romb. Den vågräta undre sidan är 6,0 centimeter och vinkeln nere till vänster är 70 grader. Alla fyra sidorna är markerade som lika långa."><polygon points="40,180 190,180 241.3,39 91.3,39" fill="#f6dcc4" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><path d="M49.6,153.7 A28,28 0 0 1 68,180" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="115" y1="184.5" x2="115" y2="175.5" stroke="#1f2530" stroke-width="1.3"/><line x1="219.9" y1="111.1" x2="211.4" y2="108" stroke="#1f2530" stroke-width="1.3"/><line x1="166.3" y1="34.5" x2="166.3" y2="43.5" stroke="#1f2530" stroke-width="1.3"/><line x1="61.4" y1="108" x2="69.9" y2="111.1" stroke="#1f2530" stroke-width="1.3"/><text x="76.4" y="159.9" font-size="13" text-anchor="middle" fill="#1f2530">70°</text><text x="115" y="198" font-size="13" text-anchor="middle" fill="#1f2530">6,0 cm</text></svg>
+
+Beräkna rombens area. Svara i cm² med två värdesiffror.`,
+            answer: { value: 34, unit: 'cm²', tol: 0.02 },
+            solution: `En romb är en parallellogram, så arean är basen gånger höjden:
+
+$$ A = b \\cdot h $$
+
+Höjden är inte given. Dra den lodrätt ned från det övre vänstra hörnet till den undre sidan. Då bildas en rätvinklig triangel där den sneda sidan, 6,0 cm, är hypotenusa och höjden $h$ är motstående katet till vinkeln 70°:
+
+$$ \\sin 70° = \\frac{h}{6{,}0} \\qquad h = 6{,}0 \\cdot \\sin 70° = 5{,}638\\ldots\\ \\mathrm{cm} $$
+
+Basen är också 6,0 cm, eftersom alla sidor i en romb är lika långa:
+
+$$ A = 6{,}0 \\cdot 5{,}638\\ldots = 33{,}8\\ldots \\approx 34\\ \\mathrm{cm^2} $$
+
+Rimlighet: en kvadrat med sidan 6,0 cm har arean 36 cm². Rombens sidor lutar, så den blir lite lägre och får lite mindre area.
+
+**Svar:** Cirka 34 cm²`,
+        },
+        {
+            level: 2,
+            question: `I en rätvinklig triangel är hypotenusan 26 cm och $\\sin v = \\dfrac{5}{13}$, där $v$ är en av de spetsiga vinklarna.<br>a) Hur lång är den katet som är motstående till $v$? Svara i cm.<br>b) Bestäm $\\cos v$ exakt.`,
+            answer: { value: 10, unit: 'cm', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 10, unit: 'cm', tol: 0.01 },
+                { del: 'b', value: 12 / 13, unit: '', tol: 0.01 },
+            ],
+            solution: `**a)** Kalla den motstående kateten $a$. Enligt definitionen är
+
+$$ \\sin v = \\frac{a}{26} $$
+
+Det ska vara lika med $\\dfrac{5}{13}$:
+
+$$ \\frac{a}{26} = \\frac{5}{13} $$
+
+Multiplicera båda led med 26:
+
+$$ a = \\frac{26 \\cdot 5}{13} = \\frac{130}{13} = 10\\ \\mathrm{cm} $$
+
+**Svar:** 10 cm
+
+**b)** För cosinus behövs den närliggande kateten $b$. Den fås med Pythagoras sats, där hypotenusan är 26 cm och den andra kateten 10 cm:
+
+$$ b^2 = 26^2 - 10^2 = 676 - 100 = 576 $$
+
+$$ b = \\sqrt{576} = 24\\ \\mathrm{cm} $$
+
+$$ \\cos v = \\frac{\\text{närliggande katet}}{\\text{hypotenusa}} = \\frac{24}{26} = \\frac{12}{13} $$
+
+Rimlighet: $\\dfrac{12}{13}$ är mindre än 1, som ett cosinusvärde ska vara.
+
+**Svar:** $\\cos v = \\dfrac{12}{13}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Bestäm exakta värden utan räknare<br>a)&nbsp;$\\sin 30°$&emsp;&emsp;b)&nbsp;$\\cos 30°$<br>c) Förklara varför $\\sin 60° = \\cos 30°$.`,
+            answer: { value: 0.5, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.5, unit: '', tol: 0.01 },
+                { del: 'b', value: Math.sqrt(3) / 2, unit: '', tol: 0.01 },
+                { del: 'c' },
+            ],
+            solution: `Vinklarna 30° och 60° finns i en liksidig triangel, där alla vinklar är 60°. Rita en liksidig triangel med sidan 2 (vilken sida som helst går, men 2 ger enkla tal). Höjden $h$ från toppen delar triangeln i två likadana rätvinkliga trianglar. Den delar basen mitt itu och toppvinkeln mitt itu.
+
+<svg viewBox="10 36 200 156" width="271" height="212" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En liksidig triangel med sidan 2 delas av höjden h i två rätvinkliga trianglar. I den vänstra halvan är hypotenusan 2, den undre kateten 1, vinkeln i toppen 30 grader och vinkeln nere till vänster 60 grader."><polygon points="40,170 180,170 110,48.8" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><line x1="110" y1="48.8" x2="110" y2="170" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="5 4"/><polyline points="110,160 100,160 100,170" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M110,78.8 A30,30 0 0 1 95,74.7" fill="none" stroke="#1f2530" stroke-width="1.3"/><path d="M53,147.5 A26,26 0 0 1 66,170" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="95" y="111.8" font-size="13" text-anchor="middle" fill="#1f2530">30°</text><text x="76.6" y="154" font-size="13" text-anchor="start" fill="#1f2530">60°</text><text x="64" y="105" font-size="13" text-anchor="end" fill="#1f2530">2</text><text x="156" y="105" font-size="13" text-anchor="start" fill="#1f2530">2</text><text x="75" y="188" font-size="13" text-anchor="middle" fill="#1f2530">1</text><text x="145" y="188" font-size="13" text-anchor="middle" fill="#1f2530">1</text><text x="116" y="128" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">h</tspan></text></svg>
+
+I den vänstra halvan är hypotenusan 2, den undre kateten 1, vinkeln i toppen 30° och vinkeln nere till vänster 60°. Höjden fås med Pythagoras sats:
+
+$$ h^2 + 1^2 = 2^2 \\quad \\Longleftrightarrow \\quad h^2 = 3 \\quad \\Longleftrightarrow \\quad h = \\sqrt{3} $$
+
+**a)** Sidan mitt emot vinkeln 30° är kateten 1:
+
+$$ \\sin 30° = \\frac{\\text{motstående katet}}{\\text{hypotenusa}} = \\frac{1}{2} $$
+
+**Svar:** $\\sin 30° = \\dfrac{1}{2}$
+
+**b)** Den katet som går ut från vinkeln 30° är höjden $h = \\sqrt{3}$:
+
+$$ \\cos 30° = \\frac{\\text{närliggande katet}}{\\text{hypotenusa}} = \\frac{\\sqrt{3}}{2} $$
+
+**Svar:** $\\cos 30° = \\dfrac{\\sqrt{3}}{2}$
+
+**c)** Vinklarna 30° och 60° är de två spetsiga vinklarna i samma rätvinkliga triangel. Höjden $h$ ligger mitt emot 60°-vinkeln, så den är motstående katet till 60°. Samtidigt går den ut från 30°-vinkeln, så den är närliggande katet till 30°. Båda kvoterna har alltså samma täljare $h$ och samma nämnare, hypotenusan 2:
+
+$$ \\sin 60° = \\frac{h}{2} = \\cos 30° $$
+
+**Svar:** Den katet som är motstående till 60° är närliggande till 30°, så båda är $\\dfrac{\\sqrt{3}}{2}$.`,
+        },
+        {
+            level: 3,
+            question: `a) Visa att $(\\sin v)^2 + (\\cos v)^2 = 1$ för varje spetsig vinkel $v$ i en rätvinklig triangel.<br>b) För en spetsig vinkel $v$ gäller att $\\sin v = 0{,}28$. Bestäm det exakta värdet av $\\cos v$ utan att först bestämma vinkeln $v$.`,
+            answer: { value: 0.96, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.96, unit: '', tol: 0.005 },
+            ],
+            solution: `**a)** Inför beteckningar: låt $a$ vara den motstående kateten till $v$, $b$ den närliggande kateten och $c$ hypotenusan. Då är
+
+$$ \\sin v = \\frac{a}{c} \\qquad \\cos v = \\frac{b}{c} $$
+
+Sätt in i vänster led och skriv med gemensam nämnare:
+
+$$ (\\sin v)^2 + (\\cos v)^2 = \\frac{a^2}{c^2} + \\frac{b^2}{c^2} = \\frac{a^2 + b^2}{c^2} $$
+
+Enligt Pythagoras sats är $a^2 + b^2 = c^2$, så
+
+$$ \\frac{a^2 + b^2}{c^2} = \\frac{c^2}{c^2} = 1 $$
+
+Eftersom inga särskilda värden på $a$, $b$ och $c$ använts gäller sambandet för varje spetsig vinkel $v$ i en rätvinklig triangel, vilket skulle visas.
+
+**b)** Sambandet från a) ger
+
+$$ (\\cos v)^2 = 1 - (\\sin v)^2 = 1 - 0{,}28^2 = 1 - 0{,}0784 = 0{,}9216 $$
+
+$$ \\cos v = \\sqrt{0{,}9216} = 0{,}96 $$
+
+Den negativa roten förkastas, eftersom cosinus är en kvot mellan två sträckor och därför positivt. Kontroll: $0{,}96^2 = 0{,}9216$, så värdet är exakt.
+
+**Svar:** $\\cos v = 0{,}96$`,
+        },
+        {
+            level: 3,
+            question: `Diagonalerna i en rektangel är 10 cm långa och bildar vinkeln 40° med varandra.
+
+<svg viewBox="18 18 268.3 112.9" width="392" height="165" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med sina två diagonaler inritade. Diagonalerna skär varandra i mitten, och vinkeln mellan dem mot den högra kortsidan är markerad med 40 grader."><rect x="30" y="30" width="244.3" height="88.9" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5"/><line x1="30" y1="30" x2="274.3" y2="118.9" stroke="#1f2530" stroke-width="1.3"/><line x1="274.3" y1="30" x2="30" y2="118.9" stroke="#1f2530" stroke-width="1.3"/><path d="M174.7,66.3 A24,24 0 0 1 174.7,82.7" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="186.2" y="79" font-size="13" text-anchor="start" fill="#1f2530">40°</text></svg>
+
+a) Beräkna rektangelns area. Svara i cm² med två värdesiffror.<br>b) Diagonalerna i en annan rektangel har längden $d$ och bildar den spetsiga vinkeln $v$ med varandra, mot rektangelns kortsida. Bestäm ett uttryck för rektangelns area, uttryckt i $d$ och $v$.`,
+            answer: { value: 32, unit: 'cm²', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 32, unit: 'cm²', tol: 0.02 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Diagonalerna i en rektangel är lika långa och delar varandra mitt itu. Avståndet från skärningspunkten till varje hörn är därför $\\dfrac{10}{2} = 5$ cm.
+
+Skärningspunkten och de två högra hörnen bildar en likbent triangel med benen 5 cm och toppvinkeln 40°. Dra höjden från skärningspunkten vågrätt ut till kortsidan. Den delar triangeln i två rätvinkliga trianglar med hypotenusan 5 cm och vinkeln $\\dfrac{40°}{2} = 20°$ vid skärningspunkten.
+
+Halva kortsidan ligger mitt emot vinkeln 20°:
+
+$$ \\text{halva kortsidan} = 5 \\cdot \\sin 20° $$
+
+Hela kortsidan är dubbelt så lång:
+
+$$ \\text{kortsidan} = 10 \\cdot \\sin 20° = 3{,}420\\ldots\\ \\mathrm{cm} $$
+
+Höjden går ut från vinkeln 20°, och den är avståndet från mitten till kortsidan, alltså halva långsidan:
+
+$$ \\text{halva långsidan} = 5 \\cdot \\cos 20° $$
+
+Hela långsidan är dubbelt så lång:
+
+$$ \\text{långsidan} = 10 \\cdot \\cos 20° = 9{,}396\\ldots\\ \\mathrm{cm} $$
+
+$$ A = 3{,}420\\ldots \\cdot 9{,}396\\ldots = 32{,}13\\ldots \\approx 32\\ \\mathrm{cm^2} $$
+
+Rimlighet: Pythagoras sats ger $3{,}420^2 + 9{,}397^2 \\approx 100 = 10^2$, så sidorna passar ihop med diagonalen 10 cm.
+
+**Svar:** Cirka 32 cm²
+
+**b)** Samma resonemang med diagonalen $d$: avståndet från mitten till hörnen är $\\dfrac{d}{2}$, och de rätvinkliga trianglarna har vinkeln $\\dfrac{v}{2}$ vid mitten.
+
+$$ \\text{kortsidan} = 2 \\cdot \\frac{d}{2} \\cdot \\sin \\frac{v}{2} = d \\cdot \\sin \\frac{v}{2} \\qquad \\text{långsidan} = 2 \\cdot \\frac{d}{2} \\cdot \\cos \\frac{v}{2} = d \\cdot \\cos \\frac{v}{2} $$
+
+$$ A = d \\cdot \\sin \\frac{v}{2} \\cdot d \\cdot \\cos \\frac{v}{2} = d^2 \\cdot \\sin \\frac{v}{2} \\cdot \\cos \\frac{v}{2} $$
+
+Kontroll med a): $d = 10$ och $v = 40°$ ger $100 \\cdot \\sin 20° \\cdot \\cos 20° \\approx 32$, samma som förut.
+
+**Svar:** $A = d^2 \\cdot \\sin \\dfrac{v}{2} \\cdot \\cos \\dfrac{v}{2}$, där $d$ är diagonalens längd och $v$ den spetsiga vinkeln mellan diagonalerna.`,
+        },
+        {
+            level: 3,
+            question: `En regelbunden tolvhörning är inskriven i en cirkel med radien 5,0 cm. Alla tolv hörn ligger på cirkeln och alla sidor är lika långa.
+
+<svg viewBox="24 16 192 192" width="281" height="281" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En regelbunden tolvhörning inskriven i en cirkel. Cirkelns medelpunkt är markerad och en radie på 5,0 centimeter är dragen från medelpunkten vågrätt åt höger till ett av tolvhörningens hörn."><circle cx="120" cy="112" r="90" fill="none" stroke="#2563c9" stroke-width="1.4"/><polygon points="120,22 165,34.1 197.9,67 210,112 197.9,157 165,189.9 120,202 75,189.9 42.1,157 30,112 42.1,67 75,34.1" fill="#f6dcc4" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><line x1="120" y1="112" x2="210" y2="112" stroke="#1f2530" stroke-width="1.3"/><circle cx="120" cy="112" r="2.6" fill="#1f2530"/><text x="165" y="105" font-size="13" text-anchor="middle" fill="#1f2530">5,0 cm</text></svg>
+
+a) Beräkna tolvhörningens omkrets. Svara i cm med två värdesiffror.<br>b) En regelbunden $n$-hörning är inskriven i en cirkel med radien $r$. Bestäm ett uttryck för dess omkrets $O$, uttryckt i $n$ och $r$.<br>c) Beräkna $\\dfrac{O}{2r}$ för $n = 100$ med fyra decimaler och förklara resultatet.`,
+            answer: { value: 31, unit: 'cm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 31, unit: 'cm', tol: 0.02 },
+                { del: 'b' },
+                { del: 'c', value: 3.1411, unit: '', tol: 0.0003 },
+            ],
+            solution: `**a)** Dra en radie från medelpunkten till vart och ett av de tolv hörnen. Då delas tolvhörningen i tolv likadana likbenta trianglar med benen 5,0 cm. Varvet runt medelpunkten är 360°, så toppvinkeln i varje triangel är $\\dfrac{360°}{12} = 30°$.
+
+Höjden från medelpunkten mot en sida delar triangeln i två rätvinkliga trianglar med hypotenusan 5,0 cm och vinkeln 15°. Halva sidan $s$ ligger mitt emot vinkeln 15°:
+
+$$ \\frac{s}{2} = 5{,}0 \\cdot \\sin 15° \\quad \\Longrightarrow \\quad s = 10 \\cdot \\sin 15° = 2{,}588\\ldots\\ \\mathrm{cm} $$
+
+$$ O = 12 \\cdot s = 12 \\cdot 2{,}588\\ldots = 31{,}05\\ldots \\approx 31\\ \\mathrm{cm} $$
+
+Rimlighet: cirkelns omkrets är $2\\pi \\cdot 5{,}0 \\approx 31{,}4$ cm. Tolvhörningen ligger innanför cirkeln och ska ha en något kortare omkrets, vilket den har.
+
+**Svar:** Cirka 31 cm
+
+**b)** Samma uppdelning med $n$ trianglar: toppvinkeln blir $\\dfrac{360°}{n}$, och de rätvinkliga trianglarna får vinkeln $\\dfrac{180°}{n}$ och hypotenusan $r$.
+
+$$ \\frac{s}{2} = r \\cdot \\sin \\frac{180°}{n} \\quad \\Longrightarrow \\quad s = 2r \\cdot \\sin \\frac{180°}{n} $$
+
+$$ O = n \\cdot s = 2nr \\cdot \\sin \\frac{180°}{n} $$
+
+Kontroll med a): $n = 12$ och $r = 5{,}0$ ger $120 \\cdot \\sin 15° \\approx 31$ cm.
+
+**Svar:** $O = 2nr \\cdot \\sin \\dfrac{180°}{n}$, där $n$ är antalet hörn och $r$ cirkelns radie.
+
+**c)** Dividera uttrycket från b) med $2r$:
+
+$$ \\frac{O}{2r} = n \\cdot \\sin \\frac{180°}{n} = 100 \\cdot \\sin 1{,}8° = 3{,}1410\\ldots \\approx 3{,}1411 $$
+
+Kvoten är nästan $\\pi = 3{,}1415\\ldots$ Det beror på att en hundrahörning nästan sammanfaller med cirkeln, så dess omkrets är nästan cirkelns omkrets $2\\pi r$, och $\\dfrac{2\\pi r}{2r} = \\pi$. Ju fler hörn, desto närmare $\\pi$ kommer kvoten.
+
+**Svar:** Cirka 3,1411, nästan $\\pi$, eftersom hundrahörningens omkrets nästan är lika med cirkelns.`,
+        },
+        {
+            level: 3,
+            question: `Undersök för vilka spetsiga vinklar $v$ i en rätvinklig triangel som $\\sin v > \\cos v$. Motivera ditt svar utan räknare.`,
+            solution: `Låt $a$ vara den motstående kateten till $v$, $b$ den närliggande kateten och $c$ hypotenusan. Då gäller
+
+$$ \\sin v > \\cos v \\quad \\Longleftrightarrow \\quad \\frac{a}{c} > \\frac{b}{c} \\quad \\Longleftrightarrow \\quad a > b $$
+
+(Den sista omskrivningen gäller eftersom båda led multipliceras med det positiva talet $c$.) Olikheten är alltså sann precis när kateten mitt emot $v$ är längre än kateten intill $v$.
+
+Låt $u$ vara triangelns andra spetsiga vinkel. Vinkelsumman ger $u + v = 90°$.
+
+- Om $a = b$ är triangeln likbent, och då är $u = v$. Det ger $v = 45°$, och då är $\\sin v = \\cos v$.
+- Om $a > b$ står den längre kateten mitt emot $v$. I en triangel står den större vinkeln alltid mitt emot den längre sidan, så $v > u = 90° - v$, vilket ger $2v > 90°$, det vill säga $v > 45°$.
+- Om $a < b$ blir det tvärtom: $v < 45°$, och då är $\\sin v < \\cos v$.
+
+Alla spetsiga vinklar är därmed undersökta, och $\\sin v > \\cos v$ gäller exakt när $v$ ligger mellan 45° och 90°.
+
+**Svar:** $45° < v < 90°$`,
+        },
+        {
+            level: 3,
+            question: `Ett hus är 8,40 m brett och 12,0 m långt. Det har ett sadeltak där båda takhalvorna lutar 27° mot det vågräta bjälklaget, och taket slutar precis vid väggarna. Figuren visar husets gavel.
+
+<svg viewBox="20 30 292 214" width="427" height="313" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Gaveln på ett hus med sadeltak. Huset är 8,40 meter brett. Båda takhalvorna lutar 27 grader mot det vågräta bjälklaget."><rect x="40" y="110" width="252" height="90" fill="#efe6d2" stroke="#1f2530" stroke-width="1.5"/><polygon points="40,110 166,45.8 292,110" fill="#e9c2ae" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><line x1="40" y1="110" x2="292" y2="110" stroke="#1f2530" stroke-width="1.5" stroke-dasharray="5 4" stroke-width="1.2"/><path d="M84.6,87.3 A50,50 0 0 1 90,110" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="102.3" y="100" font-size="13" text-anchor="start" fill="#1f2530">27°</text><line x1="40" y1="204" x2="40" y2="224" stroke="#1f2530" stroke-width="1"/><line x1="292" y1="204" x2="292" y2="224" stroke="#1f2530" stroke-width="1"/><line x1="48" y1="218" x2="284" y2="218" stroke="#1f2530" stroke-width="1.3" stroke-linecap="butt"/><polygon points="40,218 48,214.5 48,221.5" fill="#1f2530"/><polygon points="292,218 284,214.5 284,221.5" fill="#1f2530"/><text x="166" y="237" font-size="13" text-anchor="middle" fill="#1f2530">8,40 m</text></svg>
+
+a) Beräkna takets area. Svara i m² med tre värdesiffror.<br>b) Ägaren funderar på att bygga om taket så att båda halvorna lutar 45° i stället. Med hur många procent ökar takets area?<br>c) Visa att svaret i b) blir detsamma för alla hus med sadeltak, oavsett bredd och längd, när lutningen ändras från 27° till 45°.`,
+            answer: { value: 113, unit: 'm²', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 113, unit: 'm²', tol: 0.01 },
+                { del: 'b', value: 26, unit: '%', tol: 0.02 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Varje takhalva är en rektangel. Dess ena sida är husets längd, 12,0 m, och den andra är takets bredd $s$ från nocken ned till väggen. I gaveln bildar $s$, halva husbredden och nockens höjd en rätvinklig triangel. Där är $s$ hypotenusa och halva husbredden $\\dfrac{8{,}40}{2} = 4{,}20$ m närliggande katet till vinkeln 27°:
+
+$$ \\cos 27° = \\frac{4{,}20}{s} \\quad \\Longleftrightarrow \\quad s = \\frac{4{,}20}{\\cos 27°} = 4{,}713\\ldots\\ \\mathrm{m} $$
+
+Taket består av två sådana rektanglar:
+
+$$ A = 2 \\cdot 12{,}0 \\cdot 4{,}713\\ldots = 113{,}1\\ldots \\approx 113\\ \\mathrm{m^2} $$
+
+Rimlighet: taket ska vara större än husets golvyta $8{,}40 \\cdot 12{,}0 = 100{,}8\\ \\mathrm{m^2}$, eftersom det lutar.
+
+**Svar:** Cirka 113 m²
+
+**b)** Med lutningen 45°:
+
+$$ s = \\frac{4{,}20}{\\cos 45°} = 5{,}939\\ldots\\ \\mathrm{m} \\qquad A = 2 \\cdot 12{,}0 \\cdot 5{,}939\\ldots = 142{,}5\\ldots\\ \\mathrm{m^2} $$
+
+Förändringsfaktorn är den nya arean delat med den gamla:
+
+$$ \\frac{142{,}5\\ldots}{113{,}1\\ldots} = 1{,}260\\ldots $$
+
+En förändringsfaktor på 1,260 betyder en ökning med 26,0 %.
+
+**Svar:** Med cirka 26 %
+
+**c)** Låt huset vara $b$ meter brett och $l$ meter långt, och låt takhalvorna luta vinkeln $v$. På samma sätt som i a) är
+
+$$ s = \\frac{b}{2 \\cos v} \\qquad A = 2 \\cdot l \\cdot \\frac{b}{2 \\cos v} =\\frac{b \\cdot l}{\\cos v} $$
+
+Förändringsfaktorn när lutningen ändras från 27° till 45° blir
+
+$$ \\frac{\\dfrac{b \\cdot l}{\\cos 45°}}{\\dfrac{b \\cdot l}{\\cos 27°}} = \\frac{b \\cdot l}{\\cos 45°} \\cdot \\frac{\\cos 27°}{b \\cdot l} = \\frac{\\cos 27°}{\\cos 45°} = 1{,}260\\ldots $$
+
+Bredden $b$ och längden $l$ tar ut varandra, så förändringsfaktorn beror bara på vinklarna. Takets area ökar därför med 26 % för varje hus med sadeltak när lutningen ändras från 27° till 45°, vilket skulle visas.`,
+        },
+        {
+            level: 3,
+            question: `I en rätvinklig triangel är den katet som är motstående till vinkeln $v$ dubbelt så lång som den katet som är närliggande till $v$. Bestäm exakt<br>a)&nbsp;$\\sin v$&emsp;&emsp;b)&nbsp;$\\cos v$<br>c) Visa att $\\sin v + \\cos v > 1$ för varje spetsig vinkel $v$ i en rätvinklig triangel.`,
+            answer: { value: 2 / Math.sqrt(5), unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 2 / Math.sqrt(5), unit: '', tol: 0.01 },
+                { del: 'b', value: 1 / Math.sqrt(5), unit: '', tol: 0.01 },
+                { del: 'c' },
+            ],
+            solution: `Inga längder är givna, bara förhållandet mellan kateterna. Kalla den närliggande kateten $b$. Då är den motstående kateten $2b$. Hypotenusan $c$ fås med Pythagoras sats:
+
+$$ c^2 = (2b)^2 + b^2 = 4b^2 + b^2 = 5b^2 $$
+
+$$ c = \\sqrt{5b^2} = \\sqrt{5} \\cdot b $$
+
+(Den negativa roten förkastas, eftersom $c$ är en längd.)
+
+**a)** Insättning i definitionen ger
+
+$$ \\sin v = \\frac{\\text{motstående katet}}{\\text{hypotenusa}} = \\frac{2b}{\\sqrt{5} \\cdot b} = \\frac{2}{\\sqrt{5}} $$
+
+Längden $b$ tar ut sig, så svaret gäller hur stor triangeln än är.
+
+**Svar:** $\\sin v = \\dfrac{2}{\\sqrt{5}} \\approx 0{,}89$
+
+**b)** På samma sätt:
+
+$$ \\cos v = \\frac{\\text{närliggande katet}}{\\text{hypotenusa}} = \\frac{b}{\\sqrt{5} \\cdot b} = \\frac{1}{\\sqrt{5}} $$
+
+Rimlighet: $\\dfrac{2}{\\sqrt{5}} \\approx 0{,}89$ och $\\dfrac{1}{\\sqrt{5}} \\approx 0{,}45$, båda mindre än 1, som sinus- och cosinusvärden ska vara.
+
+**Svar:** $\\cos v = \\dfrac{1}{\\sqrt{5}} \\approx 0{,}45$
+
+**c)** Låt $a$ vara den motstående kateten till $v$, $b$ den närliggande kateten och $c$ hypotenusan. Då är
+
+$$ \\sin v + \\cos v = \\frac{a}{c} + \\frac{b}{c} = \\frac{a + b}{c} $$
+
+Kvoten är större än 1 precis när $a + b > c$. Jämför kvadraterna av de två positiva talen $a + b$ och $c$, och använd Pythagoras sats $a^2 + b^2 = c^2$:
+
+$$ (a + b)^2 = a^2 + 2ab + b^2 = c^2 + 2ab $$
+
+Eftersom $a$ och $b$ är längder är $2ab > 0$, så $(a + b)^2 > c^2$. När två positiva tal jämförs har det större talet också den större kvadraten, och därför är $a + b > c$. Det ger
+
+$$ \\sin v + \\cos v = \\frac{a + b}{c} > 1 $$
+
+Inga särskilda värden på $a$, $b$ och $c$ har använts, så olikheten gäller för varje spetsig vinkel $v$ i en rätvinklig triangel, vilket skulle visas. (Kontroll med a) och b): $\\dfrac{2}{\\sqrt{5}} + \\dfrac{1}{\\sqrt{5}} = \\dfrac{3}{\\sqrt{5}} \\approx 1{,}34 > 1$.)`,
         },
     ],
 
@@ -121885,7 +125247,7 @@ $$ A = \\frac{b \\cdot h}{2} = \\frac{15 \\cdot 9{,}0 \\cdot \\sin 38°}{2} = \\
 
 $$ v = \\tan^{-1}(1) = 45° $$
 
-(Rimligt: tangens 1 betyder att katetrarna är lika långa — en 45°-triangel.)
+(Rimligt: tangens 1 betyder att katetrarna är lika långa, alltså en 45°-triangel.)
 
 **Svar:** 45°`,
         },
@@ -121899,7 +125261,7 @@ $$ v = \\tan^{-1}(1) = 45° $$
                 `tanh`,
             ],
             correct: 2,
-            solution: `$\\tan^{-1}$ ("tangens invers") och arctan ("arcus tangens") är samma funktion — bara olika skrivsätt. Båda förekommer på räknare och i litteratur.
+            solution: `$\\tan^{-1}$ ("tangens invers") och arctan ("arcus tangens") är samma funktion med olika skrivsätt. Båda förekommer på räknare och i litteratur.
 
 (Observera att $\\tan^{-1} v$ INTE betyder $\\dfrac{1}{\\tan v}$ i det här sammanhanget.)
 
@@ -121915,7 +125277,7 @@ $$ v = \\tan^{-1}(1) = 45° $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `I en rätvinklig triangel är motstående katet 7,0 cm och närliggande katet 4,0 cm till vinkeln $v$. Bestäm $v$. Svara i grader, avrundat till heltal.`,
             answer: { value: 60, unit: '°', tol: 0.02 },
             solution: `Två kateter → tangens, och vinkeln fås med inversen:
@@ -121940,10 +125302,10 @@ $$ v = \\sin^{-1}(0{,}8666\\ldots) = 60{,}07\\ldots° \\approx 60° $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `I en rätvinklig triangel är katetrarna 5,0 cm och 12 cm. Bestäm triangelns MINSTA vinkel. Svara i grader, avrundat till heltal.`,
             answer: { value: 23, unit: '°', tol: 0.03 },
-            solution: `**Insikten:** den minsta vinkeln ligger alltid mitt emot den kortaste sidan — välj kvoten så att den korta kateten är motstående.
+            solution: `**Insikten:** den minsta vinkeln ligger alltid mitt emot den kortaste sidan. Välj kvoten så att den korta kateten är motstående.
 
 Den minsta vinkeln $v$ har 5,0 cm som motstående och 12 cm som närliggande katet:
 
@@ -121951,11 +125313,555 @@ $$ \\tan v = \\frac{5{,}0}{12} = 0{,}4166\\ldots $$
 
 $$ v = \\tan^{-1}(0{,}4166\\ldots) = 22{,}6\\ldots° \\approx 23° $$
 
-Kontroll: den andra spetsiga vinkeln är $\\tan^{-1}(12/5{,}0) \\approx 67°$, och $23° + 67° + 90° = 180°$. Stämmer — och 23° är mindre än 67°.
+Kontroll: den andra spetsiga vinkeln är $\\tan^{-1}(12/5{,}0) \\approx 67°$, och $23° + 67° + 90° = 180°$. Stämmer, och 23° är mindre än 67°.
 
 **Svar:** cirka 23°
 
-**Generell slutsats:** vänds kvoten upp och ner fås den ANDRA vinkeln ($67°$) — kontrollera alltid att svaret är rimligt: liten motstående sida ⟹ liten vinkel.`,
+**Generell slutsats:** vänds kvoten upp och ner fås den ANDRA vinkeln ($67°$). Kontrollera alltid att svaret är rimligt: liten motstående sida ⟹ liten vinkel.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Bestäm den spetsiga vinkeln $v$ om<br>a)&nbsp;$\\sin v = 0{,}42$&emsp;&emsp;b)&nbsp;$\\tan v = 2{,}5$<br>Svara i grader med en decimal.`,
+            answer: { value: 24.8, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 24.8, unit: '°', tol: 0.01, etikett: '$v =$' },
+                { del: 'b', value: 68.2, unit: '°', tol: 0.01, etikett: '$v =$' },
+            ],
+            solution: `I båda deluppgifterna är värdet på den trigonometriska funktionen känt, och vinkeln fås med den inversa funktionen på räknaren. Räknaren ska stå i grader.
+
+**a)**
+
+$$ \\sin v = 0{,}42 $$
+
+$$ v = \\sin^{-1}(0{,}42) = 24{,}834\\ldots^\\circ \\approx 24{,}8^\\circ $$
+
+**Svar:** $24{,}8^\\circ$
+
+**b)**
+
+$$ \\tan v = 2{,}5 $$
+
+$$ v = \\tan^{-1}(2{,}5) = 68{,}198\\ldots^\\circ \\approx 68{,}2^\\circ $$
+
+Rimlighet: $\\tan 45^\\circ = 1$, och tangens växer när vinkeln växer. Ett tangensvärde större än 1 ska alltså ge en vinkel större än $45^\\circ$, och det gör det.
+
+**Svar:** $68{,}2^\\circ$`,
+        },
+        {
+            level: 1,
+            question: `Bestäm vinkeln $v$ i den rätvinkliga triangeln. Svara i hela grader.
+
+<svg viewBox="0 12 200 190" width="292" height="278" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel. Den vågräta kateten intill vinkeln v är 8,0 centimeter och hypotenusan är 11 centimeter."><polygon points="20,175 180,175 180,24" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="169,175 169,164 180,164" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M50,175 A30,30 0 0 0 41.8,154.4" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="60.9" y="163.3" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="100" y="194" font-size="13" text-anchor="middle" fill="#1f2530">8,0 cm</text><text x="93.1" y="92.2" font-size="13" text-anchor="end" fill="#1f2530">11 cm</text></svg>`,
+            answer: { value: 43, unit: '°', tol: 0.01 },
+            solution: `Sidan 8,0 cm ligger intill vinkeln $v$ och är alltså närliggande katet. Sidan 11 cm står mitt emot den räta vinkeln och är hypotenusan. Närliggande katet och hypotenusa ger cosinus:
+
+$$ \\cos v = \\frac{\\text{närliggande katet}}{\\text{hypotenusa}} = \\frac{8{,}0}{11} = 0{,}7272\\ldots $$
+
+$$ v = \\cos^{-1}(0{,}7272\\ldots) = 43{,}341\\ldots^\\circ \\approx 43^\\circ $$
+
+**Svar:** $43^\\circ$`,
+        },
+        {
+            level: 1,
+            question: `I en rätvinklig triangel är den motstående kateten till vinkeln $v$ 3,6 m och hypotenusan 6,0 m. Vilket uttryck ger vinkeln $v$?`,
+            choices: [
+                `$v = \\cos^{-1}(0{,}6)$`,
+                `$v = \\sin^{-1}(0{,}6)$`,
+                `$v = \\tan^{-1}(0{,}6)$`,
+                `$v = \\sin(0{,}6)$`,
+            ],
+            correct: 1,
+            solution: `Motstående katet och hypotenusa hör ihop med sinus:
+
+$$ \\sin v = \\frac{\\text{motstående katet}}{\\text{hypotenusa}} = \\frac{3{,}6}{6{,}0} = 0{,}6 $$
+
+Vinkeln fås med den inversa funktionen:
+
+$$ v = \\sin^{-1}(0{,}6) = 36{,}869\\ldots^\\circ \\approx 37^\\circ $$
+
+$\\cos^{-1}(0{,}6)$ hade varit rätt om 3,6 m varit den närliggande kateten, och $\\tan^{-1}$ används när båda kateterna är kända. $\\sin(0{,}6)$ är sinusvärdet för vinkeln $0{,}6^\\circ$, inte en vinkel.
+
+**Svar:** $v = \\sin^{-1}(0{,}6)$`,
+        },
+        {
+            level: 1,
+            question: `En ramp vid en entré stiger 0,50 m på en vågrät sträcka av 6,0 m.
+
+<svg viewBox="4 26 466 138" width="664" height="197" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En ramp som leder upp till en dörr. Rampen stiger 0,50 meter på en vågrät sträcka av 6,0 meter och bildar vinkeln v med marken."><line x1="10" y1="120" x2="430" y2="120" stroke="#1f2530" stroke-width="1.6"/><line x1="14" y1="121" x2="8" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="24" y1="121" x2="18" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="34" y1="121" x2="28" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="44" y1="121" x2="38" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="54" y1="121" x2="48" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="64" y1="121" x2="58" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="74" y1="121" x2="68" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="84" y1="121" x2="78" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="94" y1="121" x2="88" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="104" y1="121" x2="98" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="114" y1="121" x2="108" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="124" y1="121" x2="118" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="134" y1="121" x2="128" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="144" y1="121" x2="138" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="154" y1="121" x2="148" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="164" y1="121" x2="158" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="174" y1="121" x2="168" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="184" y1="121" x2="178" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="194" y1="121" x2="188" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="204" y1="121" x2="198" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="214" y1="121" x2="208" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="224" y1="121" x2="218" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="234" y1="121" x2="228" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="244" y1="121" x2="238" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="254" y1="121" x2="248" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="264" y1="121" x2="258" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="274" y1="121" x2="268" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="284" y1="121" x2="278" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="294" y1="121" x2="288" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="304" y1="121" x2="298" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="314" y1="121" x2="308" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="324" y1="121" x2="318" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="334" y1="121" x2="328" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="344" y1="121" x2="338" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="354" y1="121" x2="348" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="364" y1="121" x2="358" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="374" y1="121" x2="368" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="384" y1="121" x2="378" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="394" y1="121" x2="388" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="404" y1="121" x2="398" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="414" y1="121" x2="408" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="424" y1="121" x2="418" y2="128" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><rect x="330" y="95" width="62" height="25" fill="#d9d2c3" stroke="#1f2530" stroke-width="1.4"/><polygon points="30,120 330,120 330,95" fill="#bfb6a5" stroke="#1f2530" stroke-width="1.4" stroke-linejoin="round"/><rect x="352" y="35" width="30" height="60" fill="#e9e2d4" stroke="#1f2530" stroke-width="1.3"/><circle cx="357" cy="65" r="1.8" fill="#1f2530"/><line x1="326" y1="35" x2="396" y2="35" stroke="#1f2530" stroke-width="1.4"/><line x1="392" y1="35" x2="392" y2="95" stroke="#1f2530" stroke-width="1.4"/><path d="M100,120 A70,70 0 0 0 99.8,114.2" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="101" y1="115" x2="113" y2="104" stroke="#1f2530" stroke-width="0.9"/><text x="115" y="102" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="30" y1="123" x2="30" y2="144" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="330" y1="123" x2="330" y2="144" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="36" y1="140" x2="324" y2="140" stroke="#1f2530" stroke-width="1.1"/><polygon points="30,140 36,143.2 36,136.8" fill="#1f2530"/><polygon points="330,140 324,136.8 324,143.2" fill="#1f2530"/><text x="180" y="156" font-size="13" text-anchor="middle" fill="#1f2530">6,0 m</text><line x1="394" y1="95" x2="416" y2="95" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="410" y1="114" x2="410" y2="101" stroke="#1f2530" stroke-width="1.1"/><polygon points="410,120 413.2,114 406.8,114" fill="#1f2530"/><polygon points="410,95 406.8,101 413.2,101" fill="#1f2530"/><text x="418" y="111.5" font-size="13" text-anchor="start" fill="#1f2530">0,50 m</text></svg>
+
+Vilken vinkel $v$ bildar rampen med marken? Svara i grader med en decimal.`,
+            answer: { value: 4.8, unit: '°', tol: 0.01 },
+            solution: `Höjden 0,50 m är motstående katet till vinkeln $v$, och den vågräta sträckan 6,0 m är närliggande katet. Två kateter ger tangens:
+
+$$ \\tan v = \\frac{\\text{motstående katet}}{\\text{närliggande katet}} = \\frac{0{,}50}{6{,}0} = 0{,}08333\\ldots $$
+
+$$ v = \\tan^{-1}(0{,}08333\\ldots) = 4{,}763\\ldots^\\circ \\approx 4{,}8^\\circ $$
+
+Rimlighet: rampen stiger bara en tolftedel av sin vågräta längd, så den ska vara mycket flack. En vinkel på knappt $5^\\circ$ stämmer med det.
+
+**Svar:** $4{,}8^\\circ$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Ett vägmärke varnar för en backe med lutningen 12 %. Det betyder att vägen stiger 12 m för varje 100 m i vågrät led.<br>a) Vilken vinkel bildar vägen med det vågräta planet?<br>b) På en annan väg stiger man 85 m när man kör 1,2 km längs vägen. Vilken vinkel bildar den vägen med det vågräta planet, och vilken av de två vägarna är brantast?<br>Svara i grader med en decimal.`,
+            answer: { value: 6.8, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 6.8, unit: '°', tol: 0.01, etikett: 'vinkel, 12 % lutning' },
+                { del: 'b', value: 4.1, unit: '°', tol: 0.01, etikett: 'vinkel, andra vägen' },
+            ],
+            solution: `Rita en rätvinklig triangel i båda fallen: höjdökningen är den lodräta kateten, den vågräta sträckan den vågräta kateten och vägen själv hypotenusan. Vinkeln $v$ ligger mellan vägen och det vågräta planet.
+
+**a)** 12 m upp på 100 m vågrätt ger två kateter, alltså tangens:
+
+$$ \\tan v = \\frac{12}{100} = 0{,}12 $$
+
+$$ v = \\tan^{-1}(0{,}12) = 6{,}842\\ldots^\\circ \\approx 6{,}8^\\circ $$
+
+**Svar:** $6{,}8^\\circ$
+
+**b)** Här är 1,2 km = 1 200 m sträckan *längs* vägen, alltså hypotenusan, och 85 m är motstående katet. Det ger sinus:
+
+$$ \\sin v = \\frac{85}{1\\,200} = 0{,}07083\\ldots $$
+
+$$ v = \\sin^{-1}(0{,}07083\\ldots) = 4{,}061\\ldots^\\circ \\approx 4{,}1^\\circ $$
+
+Vägen med 12 % lutning har den större vinkeln och är alltså brantast.
+
+**Svar:** $4{,}1^\\circ$. Vägen med 12 % lutning är brantast.`,
+        },
+        {
+            level: 2,
+            question: `En trappa har 15 lika höga steg och går upp 2,55 m. Varje plansteg är 28 cm djupt. Figuren visar trappans nedersta del.
+
+<svg viewBox="0 40 376.4000000000001 172" width="550" height="251" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Den nedersta delen av en trappa i profil. Varje plansteg är 28 centimeter djupt."><polygon points="70,200 70,162.6 131.6,162.6 131.6,125.2 193.2,125.2 193.2,87.8 254.8,87.8 254.8,50.4 316.4,50.4 356.4,50.4 356.4,200" fill="#d9d2c3" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><line x1="0" y1="200" x2="376.4000000000001" y2="200" stroke="#1f2530" stroke-width="1.6"/><line x1="4" y1="201" x2="-2" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="14" y1="201" x2="8" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="24" y1="201" x2="18" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="34" y1="201" x2="28" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="44" y1="201" x2="38" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="54" y1="201" x2="48" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="64" y1="201" x2="58" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="74" y1="201" x2="68" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="84" y1="201" x2="78" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="94" y1="201" x2="88" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="104" y1="201" x2="98" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="114" y1="201" x2="108" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="124" y1="201" x2="118" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="134" y1="201" x2="128" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="144" y1="201" x2="138" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="154" y1="201" x2="148" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="164" y1="201" x2="158" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="174" y1="201" x2="168" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="184" y1="201" x2="178" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="194" y1="201" x2="188" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="204" y1="201" x2="198" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="214" y1="201" x2="208" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="224" y1="201" x2="218" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="234" y1="201" x2="228" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="244" y1="201" x2="238" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="254" y1="201" x2="248" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="264" y1="201" x2="258" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="274" y1="201" x2="268" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="284" y1="201" x2="278" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="294" y1="201" x2="288" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="304" y1="201" x2="298" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="314" y1="201" x2="308" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="324" y1="201" x2="318" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="334" y1="201" x2="328" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="344" y1="201" x2="338" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="354" y1="201" x2="348" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="364" y1="201" x2="358" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="374" y1="201" x2="368" y2="208" stroke="#1f2530" stroke-width="0.8" opacity="0.55"/><line x1="70" y1="159.6" x2="70" y2="146.6" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="131.6" y1="159.6" x2="131.6" y2="146.6" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="76" y1="150.6" x2="125.6" y2="150.6" stroke="#1f2530" stroke-width="1.1"/><polygon points="70,150.6 76,153.8 76,147.4" fill="#1f2530"/><polygon points="131.6,150.6 125.6,147.4 125.6,153.8" fill="#1f2530"/><text x="100.8" y="142.6" font-size="13" text-anchor="middle" fill="#1f2530">28 cm</text></svg>
+
+Vilken vinkel bildar trappan med golvet? Svara i hela grader.`,
+            answer: { value: 31, unit: '°', tol: 0.01 },
+            solution: `Först behövs höjden på ett steg (sättsteget). 2,55 m = 255 cm fördelas på 15 lika höga steg:
+
+$$ \\text{sättsteg} = \\frac{255}{15} = 17\\ \\mathrm{cm} $$
+
+Trappans lutning är lutningen hos en tänkt linje genom stegens framkanter. Varje steg bildar en rätvinklig triangel under den linjen, med den lodräta kateten 17 cm (motstående katet till vinkeln $v$ mot golvet) och den vågräta kateten 28 cm (närliggande katet). Två kateter ger tangens:
+
+$$ \\tan v = \\frac{17}{28} = 0{,}6071\\ldots $$
+
+$$ v = \\tan^{-1}(0{,}6071\\ldots) = 31{,}263\\ldots^\\circ \\approx 31^\\circ $$
+
+Rimlighet: stegen är lägre än de är djupa, så vinkeln ska vara mindre än $45^\\circ$.
+
+**Svar:** $31^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `Från en punkt på marken 40 m från ett torn är höjdvinkeln till tornets topp 35°. Vilken höjdvinkel $v$ har man till toppen från en punkt 25 m från tornet? Marken är plan. Svara i hela grader.
+
+<svg viewBox="70 13 310 237" width="453" height="346" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett torn och två punkter på marken framför det, 40 meter och 25 meter från tornets fot. Från den bortre punkten är höjdvinkeln till tornets topp 35 grader. Från den närmare punkten är höjdvinkeln v."><line x1="40" y1="200" x2="390" y2="200" stroke="#1f2530" stroke-width="1.6"/><rect x="330" y="32" width="34" height="168" fill="#d9d2c3" stroke="#1f2530" stroke-width="1.5"/><line x1="330" y1="60" x2="364" y2="60" stroke="#1f2530" stroke-width="0.6" opacity="0.5"/><line x1="330" y1="88" x2="364" y2="88" stroke="#1f2530" stroke-width="0.6" opacity="0.5"/><line x1="330" y1="116" x2="364" y2="116" stroke="#1f2530" stroke-width="0.6" opacity="0.5"/><line x1="330" y1="144" x2="364" y2="144" stroke="#1f2530" stroke-width="0.6" opacity="0.5"/><line x1="330" y1="172" x2="364" y2="172" stroke="#1f2530" stroke-width="0.6" opacity="0.5"/><rect x="342" y="56" width="10" height="16" rx="5" fill="#3a4250"/><path d="M330,32 v-8 h7 v8 h6 v-8 h8 v8 h6 v-8 h7 v8" fill="#d9d2c3" stroke="#1f2530" stroke-width="1.3"/><line x1="90" y1="200" x2="330" y2="32" stroke="#2f6fb0" stroke-width="1.5"/><line x1="180" y1="200" x2="330" y2="32" stroke="#2f6fb0" stroke-width="1.5" stroke-dasharray="6 4"/><circle cx="90" cy="200" r="3" fill="#1f2530"/><circle cx="180" cy="200" r="3" fill="#1f2530"/><path d="M120,200 A30,30 0 0 0 114.6,182.8" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="126" y="193" font-size="13" text-anchor="start" fill="#1f2530">35°</text><path d="M206,200 A26,26 0 0 0 197.3,180.6" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="211" y="191" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="90" y1="204" x2="90" y2="244" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="180" y1="204" x2="180" y2="222" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="330" y1="204" x2="330" y2="244" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="186" y1="216" x2="324" y2="216" stroke="#1f2530" stroke-width="1.1"/><polygon points="180,216 186,219.2 186,212.8" fill="#1f2530"/><polygon points="330,216 324,212.8 324,219.2" fill="#1f2530"/><text x="255" y="212" font-size="13" text-anchor="middle" fill="#1f2530">25 m</text><line x1="96" y1="240" x2="324" y2="240" stroke="#1f2530" stroke-width="1.1"/><polygon points="90,240 96,243.2 96,236.8" fill="#1f2530"/><polygon points="330,240 324,236.8 324,243.2" fill="#1f2530"/><text x="210" y="236" font-size="13" text-anchor="middle" fill="#1f2530">40 m</text></svg>`,
+            answer: { value: 48, unit: '°', tol: 0.01 },
+            solution: `Två rätvinkliga trianglar har tornet som gemensam lodrät katet. Bestäm först tornets höjd $h$ ur den yttre triangeln, där $h$ är motstående och 40 m närliggande katet till vinkeln $35^\\circ$:
+
+$$ \\tan 35^\\circ = \\frac{h}{40} $$
+
+$$ h = 40 \\cdot \\tan 35^\\circ = 40 \\cdot 0{,}7002\\ldots = 28{,}008\\ldots\\ \\mathrm{m} $$
+
+I den inre triangeln är $h$ motstående och 25 m närliggande katet till vinkeln $v$. Höjden bärs vidare oavrundad:
+
+$$ \\tan v = \\frac{28{,}008\\ldots}{25} = 1{,}1203\\ldots $$
+
+$$ v = \\tan^{-1}(1{,}1203\\ldots) = 48{,}248\\ldots^\\circ \\approx 48^\\circ $$
+
+Rimlighet: den som står närmare tornet måste titta brantare uppåt, och $48^\\circ > 35^\\circ$.
+
+**Svar:** $48^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar gaveln på ett hus med sadeltak. Taket är symmetriskt, och nocken ligger mitt över huset.
+
+<svg viewBox="20 34 354 191" width="517" height="279" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Gaveln på ett hus med sadeltak. Huset är 9,6 meter brett och taket är 3,0 meter högt. Takets lutningsvinkel v och vinkeln u vid nocken är markerade."><rect x="40" y="120" width="240" height="65" fill="#e9e2d4" stroke="#1f2530" stroke-width="1.5"/><rect x="138" y="138" width="44" height="30" fill="#dbe9f2" stroke="#1f2530" stroke-width="1.2"/><line x1="160" y1="138" x2="160" y2="168" stroke="#1f2530" stroke-width="1"/><polygon points="40,120 280,120 160,45" fill="#f4ecdc" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="26" y1="185" x2="350" y2="185" stroke="#1f2530" stroke-width="1.6"/><path d="M74,120 A34,34 0 0 0 68.8,102" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="86.1" y="111.3" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><path d="M141.3,56.7 A22,22 0 0 0 178.7,56.7" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="160" y="85.6" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="46" y1="199" x2="274" y2="199" stroke="#1f2530" stroke-width="1.1"/><polygon points="40,199 46,202.2 46,195.8" fill="#1f2530"/><polygon points="280,199 274,195.8 274,202.2" fill="#1f2530"/><line x1="40" y1="120" x2="40" y2="205" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="280" y1="120" x2="280" y2="205" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><text x="160" y="217" font-size="13" text-anchor="middle" fill="#1f2530">9,6 m</text><line x1="164" y1="45" x2="320" y2="45" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="284" y1="120" x2="320" y2="120" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="314" y1="114" x2="314" y2="51" stroke="#1f2530" stroke-width="1.1"/><polygon points="314,120 317.2,114 310.8,114" fill="#1f2530"/><polygon points="314,45 310.8,51 317.2,51" fill="#1f2530"/><text x="322" y="86.5" font-size="13" text-anchor="start" fill="#1f2530">3,0 m</text></svg>
+
+Bestäm<br>a)&nbsp;takets lutningsvinkel $v$&emsp;&emsp;b)&nbsp;vinkeln $u$ vid nocken<br>Svara i hela grader.`,
+            answer: { value: 32, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 32, unit: '°', tol: 0.01, etikett: '$v =$' },
+                { del: 'b', value: 116, unit: '°', tol: 0.01, etikett: '$u =$' },
+            ],
+            solution: `Takets triangel är inte rätvinklig, men den lodräta linjen från nocken ned till takfoten delar den i två likadana rätvinkliga trianglar. Eftersom nocken ligger mitt över huset är varje sådan triangel
+
+$$ \\frac{9{,}6}{2} = 4{,}8\\ \\mathrm{m} $$
+
+bred och 3,0 m hög.
+
+**a)** I den vänstra halvan är höjden 3,0 m motstående katet och 4,8 m närliggande katet till $v$:
+
+$$ \\tan v = \\frac{3{,}0}{4{,}8} = 0{,}625 $$
+
+$$ v = \\tan^{-1}(0{,}625) = 32{,}005\\ldots^\\circ \\approx 32^\\circ $$
+
+**Svar:** $32^\\circ$
+
+**b)** Vinkelsumman i takets triangel är $180^\\circ$, och vinklarna vid de två takfötterna är båda $v$. Med det oavrundade värdet på $v$ blir
+
+$$ u = 180^\\circ - 2 \\cdot 32{,}005\\ldots^\\circ = 115{,}989\\ldots^\\circ \\approx 116^\\circ $$
+
+Kontroll med en invers funktion: halva nockvinkeln ligger i den rätvinkliga triangeln med 4,8 m som motstående och 3,0 m som närliggande katet, och $2 \\cdot \\tan^{-1}\\left(\\dfrac{4{,}8}{3{,}0}\\right) = 2 \\cdot 57{,}994\\ldots^\\circ = 115{,}989\\ldots^\\circ$. Samma svar.
+
+**Svar:** $116^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `Linjen $y = 1{,}4x - 3$ ritas i ett koordinatsystem. Vilken vinkel bildar linjen med den positiva *x*-axeln?`,
+            choices: [
+                `$36^\\circ$`,
+                `$1{,}4^\\circ$`,
+                `$45^\\circ$`,
+                `$54^\\circ$`,
+            ],
+            correct: 3,
+            solution: `Riktningskoefficienten är $k = 1{,}4$. Det betyder att linjen går 1,4 steg uppåt för varje steg åt höger. Trappsteget bildar en rätvinklig triangel med linjen som hypotenusa, den vågräta kateten 1 (närliggande till vinkeln $v$ mot *x*-axeln) och den lodräta kateten 1,4 (motstående):
+
+$$ \\tan v = \\frac{1{,}4}{1} = 1{,}4 $$
+
+$$ v = \\tan^{-1}(1{,}4) = 54{,}462\\ldots^\\circ \\approx 54^\\circ $$
+
+Konstanten $-3$ flyttar bara linjen nedåt och ändrar inte vinkeln. $36^\\circ$ är vinkeln mot *y*-axeln, och $45^\\circ$ hör till $k = 1$.
+
+**Svar:** $54^\\circ$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `I en rektangel är långsidan dubbelt så lång som kortsidan. Diagonalerna skär varandra under den spetsiga vinkeln $v$.
+
+<svg viewBox="10 10 240 130" width="351" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med båda diagonalerna ritade. Den spetsiga vinkeln v mellan diagonalerna är markerad."><rect x="20" y="20" width="220" height="110" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5"/><line x1="20" y1="20" x2="240" y2="130" stroke="#1f2530" stroke-width="1.3"/><line x1="20" y1="130" x2="240" y2="20" stroke="#1f2530" stroke-width="1.3"/><path d="M108.5,64.3 A24,24 0 0 0 108.5,85.7" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="92" y="79.6" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text></svg>
+
+a) Bestäm vinkeln $v$. Svara i hela grader.<br>b) Visa att $v$ blir lika stor i alla rektanglar där långsidan är dubbelt så lång som kortsidan.<br>c) Hur många gånger längre än kortsidan ska långsidan vara för att vinkeln mellan diagonalerna ska bli 60°? Svara med två decimaler.`,
+            answer: { value: 53, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 53, unit: '°', tol: 0.01, etikett: '$v =$' },
+                { del: 'c', value: 1.73, unit: '', tol: 0.005, etikett: 'långsida / kortsida' },
+            ],
+            solution: `Kalla kortsidan $b$ och långsidan $a$, och diagonalernas skärningspunkt $O$. Diagonalerna i en rektangel är lika långa och delar varandra mitt itu, så $O$ ligger mitt i rektangeln.
+
+Dra en linje från $O$ vinkelrätt mot ena kortsidan. Den träffar kortsidans mittpunkt och delar den triangel som $O$ bildar med kortsidan i två lika rätvinkliga trianglar. I var och en av dem är halva vinkeln, $\\dfrac{v}{2}$, motstående till halva kortsidan, $\\dfrac{b}{2}$, och närliggande till halva långsidan, $\\dfrac{a}{2}$ (avståndet från $O$ till kortsidan). Alltså gäller
+
+$$ \\tan \\frac{v}{2} = \\frac{b/2}{a/2} = \\frac{b}{a} \\qquad (1) $$
+
+**a)** Långsidan är dubbelt så lång som kortsidan, $a = 2b$. Insättning i (1), $\\tan \\dfrac{v}{2} = \\dfrac{b}{a}$, ger
+
+$$ \\tan \\frac{v}{2} = \\frac{b}{2b} = 0{,}5 $$
+
+$$ \\frac{v}{2} = \\tan^{-1}(0{,}5) = 26{,}565\\ldots^\\circ $$
+
+$$ v = 2 \\cdot 26{,}565\\ldots^\\circ = 53{,}130\\ldots^\\circ \\approx 53^\\circ $$
+
+**Svar:** $53^\\circ$
+
+**b)** I (1) beror vinkeln bara på kvoten $\\dfrac{b}{a}$, inte på hur långa sidorna är. När $a = 2b$ förkortas $b$ bort och kvoten blir $0{,}5$ vilket värde $b$ än har. Därför är $\\dfrac{v}{2} = \\tan^{-1}(0{,}5)$ och $v \\approx 53^\\circ$ i alla sådana rektanglar. Det var det som skulle visas.
+
+**c)** Nu är $v = 60^\\circ$, så $\\dfrac{v}{2} = 30^\\circ$. Insättning i (1), $\\tan \\dfrac{v}{2} = \\dfrac{b}{a}$, ger
+
+$$ \\tan 30^\\circ = \\frac{b}{a} $$
+
+Kvoten som efterfrågas är den omvända:
+
+$$ \\frac{a}{b} = \\frac{1}{\\tan 30^\\circ} = \\frac{1}{0{,}5773\\ldots} = 1{,}7320\\ldots \\approx 1{,}73 $$
+
+Rimlighet: en större vinkel mellan diagonalerna kräver en rektangel som är mindre utdragen. $60^\\circ > 53^\\circ$, och $1{,}73 < 2$ stämmer med det.
+
+**Svar:** Långsidan ska vara 1,73 gånger så lång som kortsidan.`,
+        },
+        {
+            level: 3,
+            question: `Lutningen på en väg anges ofta i procent: 10 % betyder att vägen stiger 10 m för varje 100 m i vågrät led. Elin påstår att en väg med 20 % lutning har dubbelt så stor lutningsvinkel som en väg med 10 % lutning, och att 100 % lutning därför ger tio gånger så stor vinkel som 10 %.<br>a) Bestäm lutningsvinklarna för 10 %, 20 % och 100 %. Svara i grader med en decimal.<br>b) Har Elin rätt? Förklara varför lutningsvinkeln inte växer i samma takt som lutningen i procent.<br>c) Finns det någon lutning i procent som ger lutningsvinkeln 90°? Motivera.`,
+            answer: { value: 5.7, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 5.7, unit: '°', tol: 0.01, etikett: '10 %' },
+                { del: 'a', value: 11.3, unit: '°', tol: 0.01, etikett: '20 %' },
+                { del: 'a', value: 45, unit: '°', tol: 0.01, etikett: '100 %' },
+            ],
+            solution: `En lutning på $p$ % betyder en rätvinklig triangel med den vågräta kateten 100 m och den lodräta kateten $p$ m. Lutningsvinkeln $v$ har den lodräta kateten som motstående och den vågräta som närliggande katet, så
+
+$$ \\tan v = \\frac{p}{100} $$
+
+**a)**
+
+$$ v_{10} = \\tan^{-1}(0{,}10) = 5{,}710\\ldots^\\circ \\approx 5{,}7^\\circ $$
+
+$$ v_{20} = \\tan^{-1}(0{,}20) = 11{,}309\\ldots^\\circ \\approx 11{,}3^\\circ $$
+
+$$ v_{100} = \\tan^{-1}(1) = 45^\\circ $$
+
+**Svar:** $5{,}7^\\circ$, $11{,}3^\\circ$ och $45^\\circ$
+
+**b)** För 20 % stämmer Elins påstående nästan: $11{,}3^\\circ$ är knappt dubbelt så mycket som $5{,}7^\\circ$. Men 100 % ger $45^\\circ$, inte $10 \\cdot 5{,}7^\\circ = 57^\\circ$. Elin har alltså fel.
+
+Förklaringen syns om man håller den vågräta kateten fast vid 100 m och låter den lodräta kateten växa med 10 m i taget. Toppen på kateten flyttar sig då lika mycket varje gång, men den flyttar sig allt längre bort från fotpunkten, där vinkeln sitter. Samma förflyttning sedd på längre avstånd motsvarar en mindre vinkeländring. Varje nytt steg på 10 procentenheter ger därför ett mindre tillskott till vinkeln än det förra. Bara för små lutningar, där den lodräta kateten är kort jämfört med den vågräta, är vinkeln ungefär proportionell mot lutningen i procent.
+
+**Svar:** Nej. Vinkeln växer allt långsammare när lutningen i procent ökar.
+
+**c)** En vinkel på $90^\\circ$ betyder att vägen är lodrät, alltså att den vågräta kateten är 0. Men lutningen i procent räknas per 100 m i vågrät led: hur stort $p$ än är har triangeln den vågräta kateten 100 m, och då är vinkeln $v$ spetsig, alltså mindre än $90^\\circ$. När $p$ växer kommer $v$ allt närmare $90^\\circ$, men den når aldrig dit. Lutningen i procent kan alltså bli hur stor som helst, men ingen lutning ger $90^\\circ$.
+
+**Svar:** Nej. Varje lutning i procent ger en vinkel mindre än $90^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `En 2,0 m hög tavla hänger på en vägg så att dess nederkant är 1,0 m ovanför en besökares ögonhöjd. Besökaren står $x$ meter från väggen. Synvinkeln $v$ är vinkeln mellan siktlinjerna till tavlans överkant och nederkant.
+
+<svg viewBox="18 30 364 176" width="531" height="257" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En tavla på en vägg i profil. Tavlans nederkant är 1,0 meter över ögonhöjd och tavlan är 2,0 meter hög. Ögat är på avståndet x från väggen, och synvinkeln v mellan siktlinjerna till tavlans överkant och nederkant är markerad."><rect x="300" y="36" width="12" height="164" fill="#d9d2c3" stroke="#1f2530" stroke-width="1.4"/><rect x="294" y="50" width="6" height="80" fill="#b5835a" stroke="#1f2530" stroke-width="1.2"/><line x1="60" y1="170" x2="294" y2="130" stroke="#2f6fb0" stroke-width="1.4"/><line x1="60" y1="170" x2="294" y2="50" stroke="#2f6fb0" stroke-width="1.4"/><line x1="66" y1="170" x2="294" y2="170" stroke="#1f2530" stroke-width="1.1"/><polygon points="60,170 66,173.2 66,166.8" fill="#1f2530"/><polygon points="300,170 294,166.8 294,173.2" fill="#1f2530"/><circle cx="60" cy="170" r="2.6" fill="#1f2530"/><text x="52" y="174.5" font-size="13" text-anchor="end" fill="#1f2530">ögat</text><text x="180" y="188" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><path d="M99.43,163.26 A40,40 0 0 0 95.59,151.75" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="110" y="158.5" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="287" y="94" font-size="13" text-anchor="end" fill="#1f2530">tavla</text><line x1="314" y1="170" x2="338" y2="170" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="314" y1="130" x2="338" y2="130" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="314" y1="50" x2="338" y2="50" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="330" y1="164" x2="330" y2="136" stroke="#1f2530" stroke-width="1.1"/><polygon points="330,170 333.2,164 326.8,164" fill="#1f2530"/><polygon points="330,130 326.8,136 333.2,136" fill="#1f2530"/><text x="338" y="154.5" font-size="13" text-anchor="start" fill="#1f2530">1,0 m</text><line x1="330" y1="124" x2="330" y2="56" stroke="#1f2530" stroke-width="1.1"/><polygon points="330,130 333.2,124 326.8,124" fill="#1f2530"/><polygon points="330,50 326.8,56 333.2,56" fill="#1f2530"/><text x="338" y="94.5" font-size="13" text-anchor="start" fill="#1f2530">2,0 m</text></svg>
+
+a) Bestäm synvinkeln när besökaren står 4,0 m från väggen. Svara i hela grader.<br>b) Teckna en formel för synvinkeln $v$ uttryckt i $x$.<br>c) Undersök på vilket avstånd från väggen synvinkeln är som störst. Svara med en decimal.<br>d) Visa att synvinkeln är lika stor på avståndet $x$ som på avståndet $\\dfrac{3}{x}$, för alla $x > 0$.`,
+            answer: { value: 23, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 23, unit: '°', tol: 0.01, etikett: 'synvinkel på 4,0 m' },
+                { del: 'c', value: 1.7, unit: 'm', tol: 0.03, etikett: 'avstånd' },
+            ],
+            solution: `Kalla vinkeln från den vågräta ögonhöjdslinjen upp till siktlinjen mot tavlans överkant $\\alpha$, och upp till siktlinjen mot nederkanten $\\beta$. Synvinkeln är skillnaden mellan dem, $v = \\alpha - \\beta$.
+
+Överkanten ligger $1{,}0 + 2{,}0 = 3{,}0$ m över ögonhöjd. Ögonhöjdslinjen, väggen och en siktlinje bildar en rätvinklig triangel där höjden över ögonhöjd är motstående och avståndet $x$ är närliggande katet. Två kateter ger tangens:
+
+$$ \\tan \\alpha = \\frac{3{,}0}{x} \\qquad \\tan \\beta = \\frac{1{,}0}{x} $$
+
+**a)** Med $x = 4{,}0$ m:
+
+$$ \\alpha = \\tan^{-1}\\left(\\frac{3{,}0}{4{,}0}\\right) = \\tan^{-1}(0{,}75) = 36{,}869\\ldots^\\circ $$
+
+$$ \\beta = \\tan^{-1}\\left(\\frac{1{,}0}{4{,}0}\\right) = \\tan^{-1}(0{,}25) = 14{,}036\\ldots^\\circ $$
+
+$$ v = 36{,}869\\ldots^\\circ - 14{,}036\\ldots^\\circ = 22{,}833\\ldots^\\circ \\approx 23^\\circ $$
+
+**Svar:** $23^\\circ$
+
+**b)** Låt $x$ vara avståndet från ögat till väggen i meter och $v(x)$ synvinkeln i grader. Med $\\alpha$ och $\\beta$ utlösta med de inversa funktionerna blir
+
+$$ v(x) = \\tan^{-1}\\left(\\frac{3}{x}\\right) - \\tan^{-1}\\left(\\frac{1}{x}\\right), \\qquad x > 0 $$
+
+**Svar:** $v(x) = \\tan^{-1}\\left(\\dfrac{3}{x}\\right) - \\tan^{-1}\\left(\\dfrac{1}{x}\\right)$, där $x > 0$ är avståndet i meter.
+
+**c)** Rita grafen till formeln i b) med ett digitalt verktyg, eller gör en värdetabell:
+
+| $x$ (m) | $v$ |
+| --- | --- |
+| 1,0 | 26,57° |
+| 1,5 | 29,74° |
+| 1,6 | 29,92° |
+| 1,7 | 30,00° |
+| 1,8 | 29,98° |
+| 2,0 | 29,74° |
+| 3,0 | 26,57° |
+
+Synvinkeln växer när besökaren går närmare väggen från långt håll, men avtar igen när besökaren kommer för nära, eftersom tavlan då hamnar högt upp och ses snett underifrån. Grafens högsta punkt ligger vid $x \\approx 1{,}73$, där $v \\approx 30{,}0^\\circ$. Kurvan är flack kring maximum: mellan 1,5 m och 2,0 m skiljer synvinkeln mindre än en halv grad.
+
+**Svar:** Cirka 1,7 m från väggen. Synvinkeln är då cirka $30^\\circ$.
+
+**d)** Först ett hjälpsamband. Rita en rätvinklig triangel med kateterna 1 och $t$, där $t > 0$. Vinkeln mitt emot kateten $t$ är $\\tan^{-1}(t)$, och vinkeln mitt emot kateten 1 är $\\tan^{-1}\\left(\\dfrac{1}{t}\\right)$. De två spetsiga vinklarna i en rätvinklig triangel har summan $90^\\circ$, så
+
+$$ \\tan^{-1}(t) + \\tan^{-1}\\left(\\frac{1}{t}\\right) = 90^\\circ \\qquad (1) $$
+
+Sätt nu in avståndet $\\dfrac{3}{x}$ i formeln från b), $v(x) = \\tan^{-1}\\left(\\dfrac{3}{x}\\right) - \\tan^{-1}\\left(\\dfrac{1}{x}\\right)$. Talet 3 delat med $\\dfrac{3}{x}$ är $x$, och talet 1 delat med $\\dfrac{3}{x}$ är $\\dfrac{x}{3}$, så
+
+$$ v\\left(\\frac{3}{x}\\right) = \\tan^{-1}(x) - \\tan^{-1}\\left(\\frac{x}{3}\\right) $$
+
+Sambandet (1), $\\tan^{-1}(t) + \\tan^{-1}\\left(\\dfrac{1}{t}\\right) = 90^\\circ$, med $t = x$ och med $t = \\dfrac{x}{3}$ ger
+
+$$ \\tan^{-1}(x) = 90^\\circ - \\tan^{-1}\\left(\\frac{1}{x}\\right) \\qquad \\tan^{-1}\\left(\\frac{x}{3}\\right) = 90^\\circ - \\tan^{-1}\\left(\\frac{3}{x}\\right) $$
+
+Detta insatt ger
+
+$$ v\\left(\\frac{3}{x}\\right) = 90^\\circ - \\tan^{-1}\\left(\\frac{1}{x}\\right) - 90^\\circ + \\tan^{-1}\\left(\\frac{3}{x}\\right) $$
+
+$$ v\\left(\\frac{3}{x}\\right) = \\tan^{-1}\\left(\\frac{3}{x}\\right) - \\tan^{-1}\\left(\\frac{1}{x}\\right) = v(x) $$
+
+Det var det som skulle visas.
+
+Sambandet förklarar också svaret i c): varje synvinkel utom den största fås på två avstånd, $x$ och $\\dfrac{3}{x}$ (i tabellen till exempel 1,5 m och 2,0 m, eller 1,0 m och 3,0 m). Den största synvinkeln fås där de två avstånden sammanfaller, $x = \\dfrac{3}{x}$, alltså $x^2 = 3$ och $x = \\sqrt{3} \\approx 1{,}7$ m.`,
+        },
+        {
+            level: 3,
+            question: `En flaggstång står på plan mark. Vid lunch är stångens skugga hälften så lång som stången, och sent på eftermiddagen är skuggan dubbelt så lång som stången. Solhöjden $v$ är vinkeln mellan solstrålarna och marken.
+
+<svg viewBox="16 -2 312 182" width="456" height="266" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En flaggstång på plan mark och dess skugga. En solstråle går från solen förbi stångens topp till skuggans spets, och solhöjden v är vinkeln mellan solstrålen och marken."><line x1="20" y1="150" x2="300" y2="150" stroke="#1f2530" stroke-width="1.6"/><line x1="62" y1="150" x2="238" y2="150" stroke="#8a8274" stroke-width="5"/><rect x="238" y="50" width="4" height="100" fill="#6b5a45" stroke="#1f2530" stroke-width="0.8"/><circle cx="240" cy="48" r="3" fill="#1f2530"/><circle cx="302" cy="18" r="9" fill="#f2c14e" stroke="#1f2530" stroke-width="1.2"/><line x1="302" y1="4" x2="302" y2="0" stroke="#1f2530" stroke-width="1.1"/><line x1="316" y1="18" x2="320" y2="18" stroke="#1f2530" stroke-width="1.1"/><line x1="312" y1="8" x2="315" y2="5" stroke="#1f2530" stroke-width="1.1"/><line x1="312" y1="28" x2="315" y2="31" stroke="#1f2530" stroke-width="1.1"/><line x1="292" y1="8" x2="289" y2="5" stroke="#1f2530" stroke-width="1.1"/><line x1="60" y1="150" x2="290" y2="22.2" stroke="#2f6fb0" stroke-width="1.4" stroke-dasharray="6 4"/><path d="M90,150 A30,30 0 0 0 86.22,135.43" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="99" y="146" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="250" y="104" font-size="13" text-anchor="start" fill="#1f2530">stång</text><text x="150" y="172" font-size="13" text-anchor="middle" fill="#1f2530">skugga</text><text x="130" y="96" font-size="13" text-anchor="end" fill="#1f2530">solstråle</text></svg>
+
+a) Hur många grader har solhöjden minskat mellan de två tillfällena? Svara i hela grader.<br>b) Visa att om skuggan vid ett tillfälle är $t$ gånger så lång som stången och vid ett annat tillfälle $\\dfrac{1}{t}$ gånger så lång, så är summan av de två solhöjderna alltid $90^\\circ$.`,
+            answer: { value: 37, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 37, unit: '°', tol: 0.01, etikett: 'minskning' },
+            ],
+            solution: `Stången, skuggan och solstrålen från stångens topp till skuggans spets bildar en rätvinklig triangel. Solhöjden $v$ sitter vid skuggans spets, med stången som motstående och skuggan som närliggande katet. Kalla stångens höjd $h$.
+
+**a)** Vid lunch är skuggan $\\dfrac{h}{2}$:
+
+$$ \\tan v_1 = \\frac{h}{h/2} = 2 \\qquad v_1 = \\tan^{-1}(2) = 63{,}434\\ldots^\\circ $$
+
+Sent på eftermiddagen är skuggan $2h$:
+
+$$ \\tan v_2 = \\frac{h}{2h} = 0{,}5 \\qquad v_2 = \\tan^{-1}(0{,}5) = 26{,}565\\ldots^\\circ $$
+
+Höjden $h$ förkortas bort, så stångens längd behövs inte. Minskningen är
+
+$$ v_1 - v_2 = 63{,}434\\ldots^\\circ - 26{,}565\\ldots^\\circ = 36{,}869\\ldots^\\circ \\approx 37^\\circ $$
+
+**Svar:** Solhöjden har minskat med $37^\\circ$.
+
+**b)** Låt $t > 0$. När skuggan är $t \\cdot h$ gäller
+
+$$ \\tan v_1 = \\frac{h}{t \\cdot h} = \\frac{1}{t} $$
+
+och när skuggan är $\\dfrac{h}{t}$ gäller
+
+$$ \\tan v_2 = \\frac{h}{h/t} = t $$
+
+Rita en rätvinklig triangel med kateterna 1 och $t$, och kalla dess spetsiga vinklar $\\alpha$ och $\\beta$, där $\\alpha$ ligger mitt emot kateten 1 och $\\beta$ mitt emot kateten $t$. Då är
+
+$$ \\tan \\alpha = \\frac{1}{t} \\qquad \\tan \\beta = \\frac{t}{1} = t $$
+
+Två spetsiga vinklar med samma tangensvärde är lika stora, så $v_1 = \\alpha$ och $v_2 = \\beta$. Vinkelsumman i triangeln ger $\\alpha + \\beta + 90^\\circ = 180^\\circ$, alltså
+
+$$ v_1 + v_2 = \\alpha + \\beta = 90^\\circ $$
+
+Det var det som skulle visas. Kontroll med a): $63{,}434\\ldots^\\circ + 26{,}565\\ldots^\\circ = 90^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `En väg har lutningen 10 %, alltså stiger den 10 m för varje 100 m i vågrät led. Lisa kör 2,50 km längs vägen och räknar: "10 % av 2 500 m är 250 m, så jag har kommit 250 m högre upp."<br>a) Hur många meter högre upp har Lisa egentligen kommit? Svara i hela meter.<br>b) Hur många procent för stort blir svaret med Lisas metod om vägen i stället har lutningen 40 %? Svara med en decimal.<br>c) Förklara varför Lisas metod alltid ger ett för stort svar, oavsett lutning.`,
+            answer: { value: 249, unit: 'm', tol: 0.002 },
+            delsvar: [
+                { del: 'a', value: 249, unit: 'm', tol: 0.002, etikett: 'höjdökning' },
+                { del: 'b', value: 7.7, unit: '%', tol: 0.01, etikett: 'för stort med' },
+            ],
+            solution: `Procenttalet anger höjdökningen per vågrät sträcka, men Lisa vet sträckan *längs* vägen, alltså hypotenusan. Därför behövs först lutningsvinkeln.
+
+**a)** Med 10 m upp på 100 m vågrätt är
+
+$$ \\tan v = \\frac{10}{100} = 0{,}10 \\qquad v = \\tan^{-1}(0{,}10) = 5{,}710\\ldots^\\circ $$
+
+I triangeln där vägen är hypotenusa, 2 500 m, är höjdökningen $h$ motstående katet:
+
+$$ \\sin v = \\frac{h}{2\\,500} $$
+
+$$ h = 2\\,500 \\cdot \\sin 5{,}710\\ldots^\\circ = 2\\,500 \\cdot 0{,}09950\\ldots = 248{,}75\\ldots\\ \\mathrm{m} \\approx 249\\ \\mathrm{m} $$
+
+**Svar:** 249 m
+
+**b)** Kalla sträckan längs vägen $L$. Lisas metod ger $0{,}40 \\cdot L$. Den riktiga höjdökningen fås som i a):
+
+$$ \\tan v = 0{,}40 \\qquad v = \\tan^{-1}(0{,}40) = 21{,}801\\ldots^\\circ $$
+
+$$ h = L \\cdot \\sin 21{,}801\\ldots^\\circ = 0{,}37139\\ldots \\cdot L $$
+
+Lisas svar jämfört med det riktiga:
+
+$$ \\frac{0{,}40 \\cdot L}{0{,}37139\\ldots \\cdot L} = 1{,}0770\\ldots $$
+
+Förändringsfaktorn $1{,}0770\\ldots$ betyder att Lisas svar är cirka 7,7 % för stort. Sträckan $L$ förkortas bort, så resultatet gäller hur långt hon än kör.
+
+**Svar:** 7,7 % för stort
+
+**c)** Lisa tar procenttalet av sträckan längs vägen, men procenttalet gäller den vågräta sträckan. I den rätvinkliga triangeln är vägen hypotenusan och den vågräta sträckan en katet, och en katet är alltid kortare än hypotenusan. Lisa räknar alltså med en för lång sträcka, och då blir höjdökningen för stor. Skillnaden växer när vägen blir brantare, eftersom hypotenusan då blir allt längre jämfört med den vågräta kateten (för 10 % blev felet 1 m av 249 m, ungefär 0,5 %, och för 40 % blev det 7,7 %).
+
+**Svar:** Lisa tar procenten av hypotenusan i stället för av den vågräta kateten, som alltid är kortare.`,
+        },
+        {
+            level: 3,
+            question: `En segelbåt går från Start 6,0 km rakt österut till punkten P och sedan 3,5 km rakt norrut till punkten Q. Från Q ska den segla raka vägen tillbaka till Start.
+
+<svg viewBox="10 28 334 190" width="488" height="278" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En karta. En båt seglar från Start 6,0 kilometer rakt österut till punkten P och sedan 3,5 kilometer rakt norrut till punkten Q. Vägen tillbaka till Start är streckad. En nordpil pekar uppåt."><line x1="40" y1="180" x2="256" y2="180" stroke="#1f2530" stroke-width="2"/><polygon points="154,180 144,175 144,185" fill="#1f2530"/><line x1="256" y1="180" x2="256" y2="54" stroke="#1f2530" stroke-width="2"/><polygon points="256,111 251,121 261,121" fill="#1f2530"/><line x1="256" y1="54" x2="40" y2="180" stroke="#2f6fb0" stroke-width="1.6" stroke-dasharray="6 4"/><circle cx="40" cy="180" r="3.2" fill="#1f2530"/><circle cx="256" cy="180" r="3.2" fill="#1f2530"/><circle cx="256" cy="54" r="3.2" fill="#1f2530"/><text x="40" y="200" font-size="13" text-anchor="middle" fill="#1f2530">Start</text><text x="266" y="184" font-size="13" text-anchor="start" fill="#1f2530">P</text><text x="266" y="58" font-size="13" text-anchor="start" fill="#1f2530">Q</text><text x="148" y="200" font-size="13" text-anchor="middle" fill="#1f2530">6,0 km</text><text x="266" y="121" font-size="13" text-anchor="start" fill="#1f2530">3,5 km</text><line x1="320" y1="200" x2="320" y2="168" stroke="#1f2530" stroke-width="1.6"/><polygon points="320,160 315,171 325,171" fill="#1f2530"/><text x="320" y="154" font-size="13" text-anchor="middle" fill="#1f2530">N</text></svg>
+
+a) Hur stor vinkel bildar kursen från Q till Start med riktningen rakt söderut? Svara i hela grader.<br>b) Hur många grader måste båten vrida sig i Q, från kursen norrut till kursen mot Start? Svara i hela grader.<br>c) Väl tillbaka vid Start vrider båten sig till kursen österut igen. Visa att båtens tre vridningar (i P, i Q och i Start) tillsammans blir $360^\\circ$, och förklara varför det gäller för varje triangelformad rutt.`,
+            answer: { value: 60, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 60, unit: '°', tol: 0.01, etikett: 'vinkel mot söder' },
+                { del: 'b', value: 120, unit: '°', tol: 0.01, etikett: 'vridning i Q' },
+            ],
+            solution: `Start, P och Q bildar en rätvinklig triangel med den räta vinkeln i P, eftersom båten först går österut och sedan norrut.
+
+**a)** Riktningen rakt söderut från Q går längs sidan QP. Vinkeln $w$ mellan QP och kursen mot Start sitter i Q, med 6,0 km (sidan P till Start) som motstående och 3,5 km (sidan QP) som närliggande katet:
+
+$$ \\tan w = \\frac{6{,}0}{3{,}5} = 1{,}7142\\ldots $$
+
+$$ w = \\tan^{-1}(1{,}7142\\ldots) = 59{,}743\\ldots^\\circ \\approx 60^\\circ $$
+
+**Svar:** $60^\\circ$ (väster om rakt söderut)
+
+**b)** När båten kommer till Q pekar den rakt norrut. Rakt söderut är motsatt riktning, $180^\\circ$ från kursen norrut. Kursen mot Start ligger $w$ från söderriktningen, så vridningen är
+
+$$ 180^\\circ - w = 180^\\circ - 59{,}743\\ldots^\\circ = 120{,}256\\ldots^\\circ \\approx 120^\\circ $$
+
+**Svar:** $120^\\circ$
+
+**c)** På samma sätt är vridningen i varje hörn $180^\\circ$ minus triangelns vinkel i det hörnet, eftersom båten vid ankomsten pekar rakt fram längs den sida den kom på och ska vrida sig till nästa sida.
+
+I P är triangelns vinkel $90^\\circ$, så vridningen är $90^\\circ$. I Start är triangelns vinkel $u = 180^\\circ - 90^\\circ - w = 30{,}256\\ldots^\\circ$, så vridningen är $180^\\circ - 30{,}256\\ldots^\\circ = 149{,}743\\ldots^\\circ$. Summan blir
+
+$$ 90^\\circ + 120{,}256\\ldots^\\circ + 149{,}743\\ldots^\\circ = 360^\\circ $$
+
+Generellt, för en triangel med vinklarna $A$, $B$ och $C$:
+
+$$ (180^\\circ - A) + (180^\\circ - B) + (180^\\circ - C) = 540^\\circ - (A + B + C) $$
+
+Vinkelsumman i en triangel är $180^\\circ$, alltså $A + B + C = 180^\\circ$, och summan av vridningarna blir
+
+$$ 540^\\circ - 180^\\circ = 360^\\circ $$
+
+Båten har vridit sig exakt ett helt varv när den åter pekar i startriktningen. Det var det som skulle visas.`,
+        },
+        {
+            level: 3,
+            question: `En trappstege har två lika långa ben som är ledade i toppen. Benen är $s$ meter långa, och benens fötter står $b$ meter isär på ett plant golv. Vinkeln mellan benen i toppen kallas $u$.
+
+<svg viewBox="20 26 240 206" width="350" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En trappstege i profil med två lika långa ben, var och ett med längden s, ledade i toppen. Benens fötter står avståndet b isär på golvet, och vinkeln u mellan benen i toppen är markerad."><line x1="30" y1="190" x2="270" y2="190" stroke="#1f2530" stroke-width="1.6"/><line x1="150" y1="40" x2="96" y2="190" stroke="#a8794a" stroke-width="6" stroke-linecap="butt"/><line x1="150" y1="40" x2="204" y2="190" stroke="#a8794a" stroke-width="6" stroke-linecap="butt"/><line x1="150" y1="40" x2="96" y2="190" stroke="#1f2530" stroke-width="0.8" opacity="0.6"/><line x1="150" y1="40" x2="204" y2="190" stroke="#1f2530" stroke-width="0.8" opacity="0.6"/><circle cx="150" cy="40" r="4.5" fill="#6b5a45" stroke="#1f2530" stroke-width="1"/><path d="M141.19,64.47 A26,26 0 0 0 158.81,64.47" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="150" y="84" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><text x="110" y="113" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">s</tspan></text><text x="190" y="113" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan></text><line x1="96" y1="194" x2="96" y2="214" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="204" y1="194" x2="204" y2="214" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="102" y1="208" x2="198" y2="208" stroke="#1f2530" stroke-width="1.1"/><polygon points="96,208 102,211.2 102,204.8" fill="#1f2530"/><polygon points="204,208 198,204.8 198,211.2" fill="#1f2530"/><text x="150" y="226" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text></svg>
+
+a) Bestäm $u$ när benen är 2,0 m långa och fötterna står 1,2 m isär. Svara i hela grader.<br>b) Teckna en formel för $u$ uttryckt i $b$ och $s$.<br>c) Undersök för vilka avstånd $b$ som vinkeln $u$ är trubbig. Svara exakt, uttryckt i $s$.`,
+            answer: { value: 35, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 35, unit: '°', tol: 0.01, etikett: '$u =$' },
+            ],
+            solution: `Stegen är symmetrisk, eftersom benen är lika långa. En lodrät linje från ledet ned till golvet träffar därför golvet mitt emellan fötterna och delar triangeln som benen och golvet bildar i två likadana rätvinkliga trianglar. I var och en är benet $s$ hypotenusa och halva avståndet $\\dfrac{b}{2}$ motstående katet till halva toppvinkeln $\\dfrac{u}{2}$. Motstående katet och hypotenusa ger sinus:
+
+$$ \\sin \\frac{u}{2} = \\frac{b/2}{s} = \\frac{b}{2s} \\qquad (1) $$
+
+**a)** Med $s = 2{,}0$ m och $b = 1{,}2$ m ger (1), $\\sin \\dfrac{u}{2} = \\dfrac{b}{2s}$,
+
+$$ \\sin \\frac{u}{2} = \\frac{1{,}2}{2 \\cdot 2{,}0} = 0{,}3 $$
+
+$$ \\frac{u}{2} = \\sin^{-1}(0{,}3) = 17{,}457\\ldots^\\circ $$
+
+$$ u = 2 \\cdot 17{,}457\\ldots^\\circ = 34{,}915\\ldots^\\circ \\approx 35^\\circ $$
+
+**Svar:** $35^\\circ$
+
+**b)** Halva vinkeln fås ur (1) med den inversa funktionen, och hela vinkeln är dubbelt så stor:
+
+$$ u = 2 \\cdot \\sin^{-1}\\left(\\frac{b}{2s}\\right) $$
+
+Här är $s > 0$ benens längd och $b$ avståndet mellan fötterna, där $0 < b < 2s$: fötterna kan inte stå längre isär än benen tillsammans är långa.
+
+**Svar:** $u = 2 \\cdot \\sin^{-1}\\left(\\dfrac{b}{2s}\\right)$
+
+**c)** Vinkeln $u$ är trubbig när $u > 90^\\circ$, alltså när halva vinkeln är större än $45^\\circ$.
+
+Sinusvärdet för $45^\\circ$ fås exakt ur en likbent rätvinklig triangel med kateterna 1. Pythagoras sats ger hypotenusan $\\sqrt{1^2 + 1^2} = \\sqrt{2}$, så
+
+$$ \\sin 45^\\circ = \\frac{1}{\\sqrt{2}} $$
+
+För en spetsig vinkel växer sinusvärdet när vinkeln växer: med samma hypotenusa ger en större vinkel en längre motstående katet. Halva toppvinkeln är alltid spetsig, så
+
+$$ \\frac{u}{2} > 45^\\circ \\iff \\sin \\frac{u}{2} > \\frac{1}{\\sqrt{2}} $$
+
+Insättning av (1), $\\sin \\dfrac{u}{2} = \\dfrac{b}{2s}$, ger
+
+$$ \\frac{b}{2s} > \\frac{1}{\\sqrt{2}} $$
+
+Multiplicera båda led med $2s$, som är positivt, så att olikhetstecknet behålls:
+
+$$ b > \\frac{2s}{\\sqrt{2}} = s\\sqrt{2} $$
+
+eftersom $\\dfrac{2}{\\sqrt{2}} = \\dfrac{\\sqrt{2} \\cdot \\sqrt{2}}{\\sqrt{2}} = \\sqrt{2}$. Samtidigt måste $b < 2s$, annars står stegen inte upp.
+
+Kontroll med a): där är $s\\sqrt{2} = 2{,}0 \\cdot \\sqrt{2} \\approx 2{,}8$ m, och $b = 1{,}2$ m är mindre, så vinkeln ska vara spetsig. Den är $35^\\circ$.
+
+**Svar:** Vinkeln är trubbig när $s\\sqrt{2} < b < 2s$.`,
         },
     ],
 
@@ -121985,7 +125891,7 @@ $$ c^2 = 6^2 + 8^2 = 36 + 64 = 100 $$
 
 $$ c = \\sqrt{100} = 10 $$
 
-(Den negativa roten förkastas — en sträcka kan inte vara negativ.)
+(Den negativa roten förkastas, eftersom en sträcka inte kan vara negativ.)
 
 **Svar:** 10`,
         },
@@ -121999,7 +125905,7 @@ $$ c = \\sqrt{100} = 10 $$
                 `Den lodräta kateten`,
             ],
             correct: 2,
-            solution: `Katetrarna läggs längs rutnätet (vågrätt och lodrätt) och sträckan mellan punkterna blir triangelns **hypotenusa** — som beräknas med Pythagoras sats.
+            solution: `Katetrarna läggs längs rutnätet (vågrätt och lodrätt) och sträckan mellan punkterna blir triangelns **hypotenusa**, som beräknas med Pythagoras sats.
 
 **Svar:** Hypotenusan`,
         },
@@ -122032,10 +125938,10 @@ $$ v = \\tan^{-1}(0{,}6) = 30{,}96\\ldots° \\approx 31° $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Triangeln med hörnen A(−3, 1), B(5, 1) och C(5, 7) är rätvinklig. Bestäm vinkeln vid hörn A. Svara i grader, avrundat till heltal.`,
             answer: { value: 37, unit: '°', tol: 0.02 },
-            solution: `**Insikten:** rita (eller skissa) triangeln — hörnkoordinaterna avslöjar katetrarna direkt.
+            solution: `**Insikten:** rita (eller skissa) triangeln. Hörnkoordinaterna avslöjar katetrarna direkt.
 
 A och B har samma *y*-koordinat → AB är vågrät med längden $5 - (-3) = 8$. B och C har samma *x*-koordinat → BC är lodrät med längden $7 - 1 = 6$. Räta vinkeln ligger vid B.
 
@@ -122047,7 +125953,558 @@ Kontroll: hypotenusan $AC = \\sqrt{8^2 + 6^2} = 10$ och vinkeln vid C blir $\\ta
 
 **Svar:** cirka 37°
 
-**Generell slutsats:** i koordinatsystem är katetrarna alltid skillnaderna i *x*- och *y*-led — samma 3-4-5-mönster (här skalat till 6-8-10) dyker upp överallt.`,
+**Generell slutsats:** i koordinatsystem är katetrarna alltid skillnaderna i *x*- och *y*-led. Samma 3-4-5-mönster (här skalat till 6-8-10) dyker upp överallt.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar punkterna $A$ och $B$ i ett koordinatsystem. Bestäm avståndet mellan $A$ och $B$. Avrunda till en decimal.
+
+<svg viewBox="-16 -24 326 252" width="442" height="342" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med rutnät där punkterna A och B är markerade." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="0" y1="0" x2="0" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="260" y1="0" x2="260" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="286" y1="0" x2="286" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="286" y2="208" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="286" y2="182" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="286" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="286" y2="130" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="286" y2="104" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="286" y2="78" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="286" y2="52" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="286" y2="26" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="286" y2="0" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="294" y2="78" stroke="#0f1620" stroke-width="1.6"/><polygon points="302,78 292,73.5 292,82.5" fill="#0f1620"/><line x1="156" y1="208" x2="156" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="156,-16 151.5,-6 160.5,-6" fill="#0f1620"/><text x="300" y="96" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="165" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="0" y="94" font-size="12" text-anchor="middle" fill="#0f1620">−6</text><text x="26" y="94" font-size="12" text-anchor="middle" fill="#0f1620">−5</text><text x="52" y="94" font-size="12" text-anchor="middle" fill="#0f1620">−4</text><text x="78" y="94" font-size="12" text-anchor="middle" fill="#0f1620">−3</text><text x="104" y="94" font-size="12" text-anchor="middle" fill="#0f1620">−2</text><text x="130" y="94" font-size="12" text-anchor="middle" fill="#0f1620">−1</text><text x="182" y="94" font-size="12" text-anchor="middle" fill="#0f1620">1</text><text x="208" y="94" font-size="12" text-anchor="middle" fill="#0f1620">2</text><text x="234" y="94" font-size="12" text-anchor="middle" fill="#0f1620">3</text><text x="260" y="94" font-size="12" text-anchor="middle" fill="#0f1620">4</text><text x="286" y="94" font-size="12" text-anchor="middle" fill="#0f1620">5</text><text x="150" y="212" font-size="12" text-anchor="end" fill="#0f1620">−5</text><text x="150" y="186" font-size="12" text-anchor="end" fill="#0f1620">−4</text><text x="150" y="160" font-size="12" text-anchor="end" fill="#0f1620">−3</text><text x="150" y="134" font-size="12" text-anchor="end" fill="#0f1620">−2</text><text x="150" y="108" font-size="12" text-anchor="end" fill="#0f1620">−1</text><text x="150" y="56" font-size="12" text-anchor="end" fill="#0f1620">1</text><text x="150" y="30" font-size="12" text-anchor="end" fill="#0f1620">2</text><text x="150" y="4" font-size="12" text-anchor="end" fill="#0f1620">3</text><circle cx="52" cy="156" r="4" fill="#2563c9"/><text x="43" y="161" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">A</tspan></text><circle cx="208" cy="52" r="4" fill="#2563c9"/><text x="217" y="46" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">B</tspan></text></svg>`,
+            answer: { value: 7.2, unit: 'l.e.', tol: 0.01 },
+            solution: `Vi läser av punkterna i rutnätet: $A = (-4, -3)$ och $B = (2, 1)$.
+
+Vi bildar en rätvinklig triangel med en vågrät och en lodrät katet längs rutnätet. Sträckan $AB$ blir då hypotenusan $c$. Katetrarna är skillnaderna i *x*-led och *y*-led:
+
+$$ \\Delta x = 2 - (-4) = 6 \\qquad \\Delta y = 1 - (-3) = 4 $$
+
+Pythagoras sats, $c^2 = a^2 + b^2$, ger
+
+$$ c^2 = 6^2 + 4^2 $$
+
+$$ c^2 = 36 + 16 = 52 $$
+
+$$ c = \\sqrt{52} = 7{,}211\\ldots \\approx 7{,}2 $$
+
+Den negativa roten förkastas, eftersom en sträcka inte kan vara negativ.
+
+**Svar:** 7,2 l.e.`,
+        },
+        {
+            level: 1,
+            question: `Linjen $y = 2x + 1$ ritas i ett koordinatsystem. Vilken vinkel bildar linjen med *x*-axeln? Svara i hela grader.`,
+            answer: { value: 63, unit: '°', tol: 0.02 },
+            solution: `Vi väljer två punkter på linjen och bildar en rätvinklig triangel med en vågrät och en lodrät katet.
+
+$x = 0$ ger $y = 2 \\cdot 0 + 1 = 1$, och $x = 1$ ger $y = 2 \\cdot 1 + 1 = 3$. Punkterna $(0, 1)$ och $(1, 3)$ ligger alltså på linjen:
+
+$$ \\Delta x = 1 - 0 = 1 \\qquad \\Delta y = 3 - 1 = 2 $$
+
+Vinkeln $v$ mellan linjen och *x*-axeln har den lodräta kateten som motstående och den vågräta som närliggande katet:
+
+$$ \\tan v = \\frac{2}{1} = 2 $$
+
+$$ v = \\tan^{-1}(2) = 63{,}434\\ldots° \\approx 63° $$
+
+Kvoten $\\dfrac{\\Delta y}{\\Delta x}$ är linjens *k*-värde, så för en stigande linje gäller alltid $\\tan v = k$.
+
+**Svar:** 63°`,
+        },
+        {
+            level: 1,
+            question: `En sträcka dras mellan punkterna $(-1, 2)$ och $(5, 6)$. Bestäm vinkeln mellan sträckan och *x*-axeln. Svara i hela grader.`,
+            answer: { value: 34, unit: '°', tol: 0.02 },
+            solution: `Vi bildar en rätvinklig triangel med en vågrät katet (parallell med *x*-axeln) och en lodrät katet. Vinkeln $v$ mellan sträckan och *x*-axeln ligger vid den vänstra punkten.
+
+Den vågräta kateten är närliggande till $v$ och den lodräta är motstående:
+
+$$ \\Delta x = 5 - (-1) = 6 \\qquad \\Delta y = 6 - 2 = 4 $$
+
+Tangens är motstående katet delat med närliggande katet:
+
+$$ \\tan v = \\frac{4}{6} $$
+
+$$ v = \\tan^{-1}\\left(\\frac{4}{6}\\right) = 33{,}690\\ldots° \\approx 34° $$
+
+**Svar:** 34°`,
+        },
+        {
+            level: 1,
+            question: `Vilket uttryck ger avståndet mellan punkterna $(3, -2)$ och $(-1, 5)$?`,
+            choices: [
+                `$\\sqrt{2^2 + 3^2}$`,
+                `$\\sqrt{4^2 + 7^2}$`,
+                `$\\sqrt{4^2 + 3^2}$`,
+                `$4^2 + 7^2$`,
+            ],
+            correct: 1,
+            solution: `Katetrarna är skillnaderna i *x*-led och *y*-led. Minustecknen måste hanteras rätt:
+
+$$ \\Delta x = 3 - (-1) = 4 \\qquad \\Delta y = 5 - (-2) = 7 $$
+
+Avståndet är hypotenusan, och Pythagoras sats ger $c^2 = 4^2 + 7^2$. Avståndet är alltså roten ur summan, $c = \\sqrt{4^2 + 7^2}$. Uttrycket $4^2 + 7^2$ utan rottecken är kvadraten på avståndet, inte avståndet.
+
+**Svar:** $\\sqrt{4^2 + 7^2}$`,
+        },
+        {
+            level: 2,
+            question: `En segelbåt seglar rakt från en brygga till en ö. På sjökortet har rutnätet enheten km. Den positiva *x*-axeln pekar åt öster och den positiva *y*-axeln åt norr. Bryggan ligger i punkten $(-2, -3)$ och ön i punkten $(5, 1)$.<br>a) Hur lång är seglingen? Avrunda till en decimal.<br>b) En båts kurs anges som vinkeln medurs från norr. Vilken kurs håller båten? Svara i hela grader.`,
+            answer: { value: 8.1, unit: 'km', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 8.1, unit: 'km', tol: 0.01 },
+                { del: 'b', value: 60, unit: '°', tol: 0.02 },
+            ],
+            solution: `**a)** Vi bildar en rätvinklig triangel där seglingen är hypotenusan $c$. Den vågräta kateten pekar åt öster och den lodräta åt norr:
+
+$$ \\Delta x = 5 - (-2) = 7\\ \\mathrm{km} \\qquad \\Delta y = 1 - (-3) = 4\\ \\mathrm{km} $$
+
+Pythagoras sats ger
+
+$$ c^2 = 7^2 + 4^2 $$
+
+$$ c^2 = 49 + 16 = 65 $$
+
+$$ c = \\sqrt{65} = 8{,}062\\ldots \\approx 8{,}1 $$
+
+Rimlighet: seglingen ska vara längre än den längsta kateten (7 km) men kortare än katetrarna tillsammans (11 km). 8,1 km stämmer.
+
+**Svar:** 8,1 km
+
+**b)** Norr är riktningen längs *y*-axeln, så kursen $v$ är vinkeln mellan seglingen och den **lodräta** kateten, räknad från norr mot öster. Då är den vågräta kateten (7 km) motstående och den lodräta (4 km) närliggande:
+
+$$ \\tan v = \\frac{7}{4} $$
+
+$$ v = \\tan^{-1}\\left(\\frac{7}{4}\\right) = 60{,}255\\ldots° \\approx 60° $$
+
+Rimlighet: båten seglar längre österut (7 km) än norrut (4 km), så kursen ska ligga närmare öster ($90°$) än norr ($0°$).
+
+**Svar:** 60°`,
+        },
+        {
+            level: 2,
+            question: `Triangeln $ABC$ har hörnen $A = (1, 1)$, $B = (7, 1)$ och $C = (4, 5)$.
+
+<svg viewBox="-16 -24 274 200" width="372" height="271" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC ritad i ett koordinatsystem med rutnät." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="0" y1="0" x2="0" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="234" y2="156" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="234" y2="130" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="234" y2="104" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="234" y2="78" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="234" y2="52" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="234" y2="26" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="234" y2="0" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="242" y2="156" stroke="#0f1620" stroke-width="1.6"/><polygon points="250,156 240,151.5 240,160.5" fill="#0f1620"/><line x1="26" y1="156" x2="26" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="26,-16 21.5,-6 30.5,-6" fill="#0f1620"/><text x="248" y="174" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="35" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="0" y="172" font-size="12" text-anchor="middle" fill="#0f1620">−1</text><text x="52" y="172" font-size="12" text-anchor="middle" fill="#0f1620">1</text><text x="78" y="172" font-size="12" text-anchor="middle" fill="#0f1620">2</text><text x="104" y="172" font-size="12" text-anchor="middle" fill="#0f1620">3</text><text x="130" y="172" font-size="12" text-anchor="middle" fill="#0f1620">4</text><text x="156" y="172" font-size="12" text-anchor="middle" fill="#0f1620">5</text><text x="182" y="172" font-size="12" text-anchor="middle" fill="#0f1620">6</text><text x="208" y="172" font-size="12" text-anchor="middle" fill="#0f1620">7</text><text x="234" y="172" font-size="12" text-anchor="middle" fill="#0f1620">8</text><text x="20" y="134" font-size="12" text-anchor="end" fill="#0f1620">1</text><text x="20" y="108" font-size="12" text-anchor="end" fill="#0f1620">2</text><text x="20" y="82" font-size="12" text-anchor="end" fill="#0f1620">3</text><text x="20" y="56" font-size="12" text-anchor="end" fill="#0f1620">4</text><text x="20" y="30" font-size="12" text-anchor="end" fill="#0f1620">5</text><text x="20" y="4" font-size="12" text-anchor="end" fill="#0f1620">6</text><polygon points="52,130 208,130 130,26" fill="rgba(37,99,201,0.08)" stroke="#2563c9" stroke-width="2" stroke-linejoin="round"/><circle cx="52" cy="130" r="4" fill="#2563c9"/><text x="44" y="146" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">A</tspan></text><circle cx="208" cy="130" r="4" fill="#2563c9"/><text x="216" y="146" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">B</tspan></text><circle cx="130" cy="26" r="4" fill="#2563c9"/><text x="130" y="16" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">C</tspan></text></svg>
+
+a) Visa att triangeln är likbent.<br>b) Beräkna triangelns omkrets.<br>c) Bestäm vinkeln vid hörnet $A$. Svara i hela grader.`,
+            answer: { value: 16, unit: 'l.e.' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 16, unit: 'l.e.' },
+                { del: 'c', value: 53, unit: '°', tol: 0.02 },
+            ],
+            solution: `**a)** Sidan $AB$ är vågrät, eftersom $A$ och $B$ har samma *y*-koordinat:
+
+$$ AB = 7 - 1 = 6 $$
+
+Sidorna $AC$ och $BC$ är sneda. Varje sned sida är hypotenusa i en rätvinklig triangel med kateter längs rutnätet.
+
+För $AC$: $\\Delta x = 4 - 1 = 3$ och $\\Delta y = 5 - 1 = 4$, så
+
+$$ AC^2 = 3^2 + 4^2 = 9 + 16 = 25 \\qquad AC = \\sqrt{25} = 5 $$
+
+För $BC$: $\\Delta x = 7 - 4 = 3$ och $\\Delta y = 5 - 1 = 4$, så
+
+$$ BC^2 = 3^2 + 4^2 = 25 \\qquad BC = 5 $$
+
+Två sidor är lika långa, $AC = BC = 5$, alltså är triangeln likbent.
+
+**b)** Omkretsen är summan av sidorna:
+
+$$ 6 + 5 + 5 = 16 $$
+
+**Svar:** 16 l.e.
+
+**c)** Vi använder den rätvinkliga triangeln för sidan $AC$. Vinkeln vid $A$ har den lodräta kateten 4 som motstående katet och den vågräta kateten 3 som närliggande katet:
+
+$$ \\tan A = \\frac{4}{3} $$
+
+$$ A = \\tan^{-1}\\left(\\frac{4}{3}\\right) = 53{,}130\\ldots° \\approx 53° $$
+
+Rimlighet: $C$ ligger rakt ovanför mitten av $AB$, så vinklarna vid $A$ och $B$ är lika stora, och $2 \\cdot 53° = 106°$ lämnar ungefär $74°$ till vinkeln vid $C$. Det passar med figuren.
+
+**Svar:** 53°`,
+        },
+        {
+            level: 2,
+            question: `Avståndet mellan punkterna $(2, 1)$ och $(8, y)$ är 10 längdenheter. Bestäm alla möjliga värden på $y$.`,
+            answer: { value: 9, unit: '' },
+            delsvar: [
+                { values: [9, -7], unit: '', etikett: '$y =$' },
+            ],
+            solution: `Avståndet är hypotenusan i en rätvinklig triangel. Den vågräta kateten är
+
+$$ \\Delta x = 8 - 2 = 6 $$
+
+Kalla den lodräta kateten $b$. Pythagoras sats ger
+
+$$ 6^2 + b^2 = 10^2 $$
+
+$$ 36 + b^2 = 100 $$
+
+$$ b^2 = 64 $$
+
+$$ b = \\sqrt{64} = 8 $$
+
+Den lodräta kateten är alltså 8 längdenheter. Punkten $(8, y)$ kan ligga 8 steg ovanför eller 8 steg nedanför höjden $y = 1$:
+
+$$ y = 1 + 8 = 9 \\qquad \\text{eller} \\qquad y = 1 - 8 = -7 $$
+
+**Svar:** $y = 9$ eller $y = -7$`,
+        },
+        {
+            level: 2,
+            question: `En sträcka går från punkten $(1, -2)$ till punkten $(3, 5)$. Bestäm vinkeln mellan sträckan och *y*-axeln. Svara i hela grader.`,
+            answer: { value: 16, unit: '°', tol: 0.03 },
+            solution: `Vi bildar en rätvinklig triangel med en vågrät och en lodrät katet:
+
+$$ \\Delta x = 3 - 1 = 2 \\qquad \\Delta y = 5 - (-2) = 7 $$
+
+Nu söks vinkeln $v$ mot *y*-axeln, alltså mellan sträckan och den **lodräta** kateten. Då är den lodräta kateten (7) närliggande och den vågräta kateten (2) motstående:
+
+$$ \\tan v = \\frac{2}{7} $$
+
+$$ v = \\tan^{-1}\\left(\\frac{2}{7}\\right) = 15{,}945\\ldots° \\approx 16° $$
+
+Rimlighet: sträckan går nästan rakt uppåt (7 steg upp men bara 2 åt sidan), så vinkeln mot *y*-axeln ska vara liten.
+
+**Svar:** 16°`,
+        },
+        {
+            level: 2,
+            question: `En rektangel har sina sidor parallella med koordinataxlarna. Två motstående hörn ligger i $(-2, 1)$ och $(6, 4)$.<br>a) Hur lång är en diagonal i rektangeln? Avrunda till en decimal.<br>b) Hur stor är den spetsiga vinkeln mellan rektangelns två diagonaler? Svara i hela grader.`,
+            answer: { value: 8.5, unit: 'l.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 8.5, unit: 'l.e.', tol: 0.01 },
+                { del: 'b', value: 41, unit: '°', tol: 0.02 },
+            ],
+            solution: `Rita gärna rektangeln. De två andra hörnen är $(6, 1)$ och $(-2, 4)$.
+
+**a)** Rektangelns sidor är skillnaderna i *x*-led och *y*-led:
+
+$$ \\Delta x = 6 - (-2) = 8 \\qquad \\Delta y = 4 - 1 = 3 $$
+
+Diagonalen $d$ är hypotenusa i en rätvinklig triangel med dessa sidor som kateter:
+
+$$ d^2 = 8^2 + 3^2 $$
+
+$$ d^2 = 64 + 9 = 73 $$
+
+$$ d = \\sqrt{73} = 8{,}544\\ldots \\approx 8{,}5 $$
+
+**Svar:** 8,5 l.e.
+
+**b)** Diagonalen från $(-2, 1)$ till $(6, 4)$ stiger. Dess vinkel $v$ mot den vågräta sidan har den lodräta sidan 3 som motstående och den vågräta sidan 8 som närliggande katet:
+
+$$ \\tan v = \\frac{3}{8} $$
+
+$$ v = \\tan^{-1}\\left(\\frac{3}{8}\\right) = 20{,}556\\ldots° $$
+
+Den andra diagonalen, från $(-2, 4)$ till $(6, 1)$, sjunker lika brant. Den bildar alltså lika stor vinkel $v$ med en vågrät linje, men på andra sidan. I diagonalernas skärningspunkt ligger den ena diagonalen $v$ ovanför en vågrät linje och den andra $v$ under den, så vinkeln mellan dem är
+
+$$ 2v = 2 \\cdot 20{,}556\\ldots° = 41{,}112\\ldots° \\approx 41° $$
+
+Rimlighet: rektangeln är mycket bredare än hög, så diagonalerna ligger nästan vågrätt och korsar varandra med en ganska liten spetsig vinkel.
+
+**Svar:** 41°`,
+        },
+        {
+            level: 3,
+            question: `Punkterna $P = (p, q)$ och $Q = (q, p)$ har bytt plats på koordinaterna. Anta att $p > q$.<br>a) Bestäm ett förenklat uttryck för avståndet mellan $P$ och $Q$.<br>b) Visa att sträckan $PQ$ alltid bildar samma vinkel med *x*-axeln, och bestäm vinkeln.`,
+            answer: { value: 45, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 45, unit: '°', tol: 0.01 },
+            ],
+            solution: `**a)** Vi bildar en rätvinklig triangel med kateter längs axlarnas riktningar. Skillnaderna i *x*-led och *y*-led är
+
+$$ \\Delta x = p - q \\qquad \\Delta y = q - p $$
+
+Eftersom $p > q$ är $p - q > 0$, så båda katetrarna har längden $p - q$ (tecknet på $\\Delta y$ visar bara att sträckan går nedåt). Med Pythagoras sats blir avståndet $d$
+
+$$ d^2 = (p - q)^2 + (p - q)^2 = 2(p - q)^2 $$
+
+$$ d = \\sqrt{2(p - q)^2} = \\sqrt{2} \\cdot \\sqrt{(p - q)^2} = \\sqrt{2} \\cdot (p - q) $$
+
+där vi använt att $p - q > 0$.
+
+**Svar:** $d = \\sqrt{2} \\cdot (p - q)$
+
+**b)** Vinkeln $v$ mot *x*-axeln ligger mellan sträckan och den vågräta kateten. Motstående katet är den lodräta, närliggande katet den vågräta, och båda har längden $p - q$:
+
+$$ \\tan v = \\frac{p - q}{p - q} = 1 $$
+
+$$ v = \\tan^{-1}(1) = 45° $$
+
+Kvoten blir 1 oavsett vilka tal $p$ och $q$ är, eftersom katetrarna alltid är lika långa. Vinkeln är alltså alltid $45°$. (Punkterna ligger spegelvänt kring linjen $y = x$, och sträckan mellan dem är vinkelrät mot den linjen.)
+
+Kontroll med ett exempel: $P = (5, 2)$ och $Q = (2, 5)$ ger katetrarna 3 och 3, avståndet $\\sqrt{18} = \\sqrt{2} \\cdot 3$ och vinkeln $45°$.
+
+**Svar:** Vinkeln är alltid 45°`,
+        },
+        {
+            level: 3,
+            question: `Hur många punkter med heltalskoordinater ligger på avståndet 5 längdenheter från origo? Ange alla punkterna och visa att det inte finns några fler.`,
+            answer: { value: 12, unit: 'punkter' },
+            solution: `Låt punkten vara $(x, y)$ där $x$ och $y$ är heltal. Avståndet till origo är hypotenusan i en rätvinklig triangel vars katetrar har längderna $x$ och $y$ utan tecken. Pythagoras sats ger villkoret
+
+$$ x^2 + y^2 = 5^2 = 25 $$
+
+Eftersom $y^2 \\geq 0$ måste $x^2 \\leq 25$, alltså är $x$ ett av heltalen $-5, -4, \\ldots, 4, 5$. Kvadraten är densamma för $x$ och $-x$, så det räcker att pröva $x = 0, 1, 2, 3, 4, 5$ och se om $y^2 = 25 - x^2$ är en heltalskvadrat:
+
+| $x$ | $y^2 = 25 - x^2$ | heltalskvadrat? | $y$ |
+|---|---|---|---|
+| 0 | 25 | ja | $\\pm 5$ |
+| 1 | 24 | nej | |
+| 2 | 21 | nej | |
+| 3 | 16 | ja | $\\pm 4$ |
+| 4 | 9 | ja | $\\pm 3$ |
+| 5 | 0 | ja | 0 |
+
+Med $x$ och $-x$ blir punkterna
+
+- $x = 0$: $(0, 5)$ och $(0, -5)$, 2 punkter
+- $x = \\pm 3$: $(3, 4)$, $(3, -4)$, $(-3, 4)$, $(-3, -4)$, 4 punkter
+- $x = \\pm 4$: $(4, 3)$, $(4, -3)$, $(-4, 3)$, $(-4, -3)$, 4 punkter
+- $x = \\pm 5$: $(5, 0)$ och $(-5, 0)$, 2 punkter
+
+Alla möjliga värden på $x$ är prövade, så det finns inga fler punkter. Totalt blir det $2 + 4 + 4 + 2 = 12$ punkter.
+
+**Svar:** 12 punkter: $(0, \\pm 5)$, $(\\pm 5, 0)$, $(\\pm 3, \\pm 4)$ och $(\\pm 4, \\pm 3)$`,
+        },
+        {
+            level: 3,
+            question: `Punkten $P$ ligger på *x*-axeln och är lika långt från punkten $A = (1, 4)$ som från punkten $B = (7, 2)$. Bestäm koordinaterna för $P$. Ange $P$:s *x*-koordinat som ditt numeriska svar.`,
+            answer: { value: 3, unit: '' },
+            solution: `En punkt på *x*-axeln har *y*-koordinaten 0. Kalla punkten $P = (x, 0)$.
+
+Avståndet $PA$ är hypotenusa i en rätvinklig triangel med katetrarna $x - 1$ (vågrät) och $4$ (lodrät, från höjden 0 upp till 4). Pythagoras sats ger
+
+$$ PA^2 = (x - 1)^2 + 4^2 $$
+
+På samma sätt har $PB$ katetrarna $x - 7$ och $2$:
+
+$$ PB^2 = (x - 7)^2 + 2^2 $$
+
+Två sträckor är lika långa precis när deras kvadrater är lika stora, så villkoret $PA = PB$ ger ekvationen
+
+$$ (x - 1)^2 + 16 = (x - 7)^2 + 4 $$
+
+Vi utvecklar kvadraterna som produkter av parenteser, $(x - 1)(x - 1)$ och $(x - 7)(x - 7)$:
+
+$$ x^2 - 2x + 1 + 16 = x^2 - 14x + 49 + 4 $$
+
+$$ x^2 - 2x + 17 = x^2 - 14x + 53 $$
+
+Vi subtraherar $x^2$ från båda led:
+
+$$ -2x + 17 = -14x + 53 $$
+
+Vi adderar $14x$ till båda led:
+
+$$ 12x + 17 = 53 $$
+
+Vi subtraherar 17 från båda led:
+
+$$ 12x = 36 $$
+
+Vi dividerar båda led med 12:
+
+$$ x = 3 $$
+
+Kontroll: $PA^2 = (3 - 1)^2 + 4^2 = 4 + 16 = 20$ och $PB^2 = (3 - 7)^2 + 2^2 = 16 + 4 = 20$. Avstånden är lika, $\\sqrt{20}$ båda två.
+
+**Svar:** $P = (3, 0)$`,
+        },
+        {
+            level: 3,
+            question: `En triangel har hörnen $A = (-3, 0)$, $B = (1, 3)$ och $C = (4, -1)$.<br>a) Undersök om triangeln är rätvinklig. Motivera med vinklar.<br>b) Bestäm triangelns area.`,
+            answer: { value: 12.5, unit: 'areaenheter' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 12.5, unit: 'areaenheter' },
+            ],
+            solution: `**a)** Rita triangeln. Vi undersöker vinkeln vid $B$ genom att jämföra sidorna $BA$ och $BC$ med en vågrät linje genom $B$.
+
+Sidan $AB$: $\\Delta x = 1 - (-3) = 4$ och $\\Delta y = 3 - 0 = 3$. Från $B$ går sidan snett nedåt åt vänster. Dess vinkel $v_1$ mot den vågräta linjen genom $B$ uppfyller
+
+$$ \\tan v_1 = \\frac{3}{4} $$
+
+Sidan $BC$: $\\Delta x = 4 - 1 = 3$ och $\\Delta y = -1 - 3 = -4$, alltså 4 steg ned på 3 steg åt höger. Från $B$ går sidan snett nedåt åt höger, och dess vinkel $v_2$ mot den vågräta linjen uppfyller
+
+$$ \\tan v_2 = \\frac{4}{3} $$
+
+Den vågräta linjen genom $B$ bildar en rak vinkel, $180°$, som delas i $v_1$, vinkeln $B$ i triangeln och $v_2$:
+
+$$ B = 180° - v_1 - v_2 $$
+
+Nu kommer insikten: i en rätvinklig triangel med katetrarna 3 och 4 har den ena spetsiga vinkeln tangensvärdet $\\dfrac{3}{4}$ och den andra $\\dfrac{4}{3}$. Vinklarna $v_1$ och $v_2$ är alltså de två spetsiga vinklarna i samma rätvinkliga triangel, och de har summan $180° - 90° = 90°$. Då blir
+
+$$ B = 180° - 90° = 90° $$
+
+exakt, inte bara ungefär. Med räknare: $\\tan^{-1}\\left(\\dfrac{3}{4}\\right) = 36{,}869\\ldots°$ och $\\tan^{-1}\\left(\\dfrac{4}{3}\\right) = 53{,}130\\ldots°$, med summan $90°$.
+
+**Svar:** Ja, triangeln är rätvinklig med den räta vinkeln vid $B$.
+
+**b)** Eftersom vinkeln vid $B$ är rät är $AB$ och $BC$ katetrar. Pythagoras sats ger deras längder:
+
+$$ AB = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5 \\qquad BC = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5 $$
+
+I en rätvinklig triangel kan den ena kateten vara bas och den andra höjd:
+
+$$ \\text{Area} = \\frac{5 \\cdot 5}{2} = 12{,}5 $$
+
+Kontroll: hypotenusan $AC$ har $\\Delta x = 7$ och $\\Delta y = 1$, så $AC^2 = 49 + 1 = 50$, och $AB^2 + BC^2 = 25 + 25 = 50$. Det stämmer.
+
+**Svar:** 12,5 areaenheter`,
+        },
+        {
+            level: 3,
+            question: `En kamera står i origo och filmar en löpare. Löparen springer rakt längs linjen $y = 8$ från startpunkten $(-6, 8)$ till målet $(6, 8)$. Kameran vrids hela tiden så att den pekar rakt mot löparen. Enheten på axlarna är meter.
+
+<svg viewBox="-10 -24 430 298" width="584" height="404" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kamera i origo och en rak löparbana längs linjen y = 8 från startpunkten (−6, 8) till målet (6, 8). Streckade siktlinjer går från kameran till start och mål." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="0" y1="0" x2="0" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="242" y1="0" x2="242" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="286" y1="0" x2="286" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="308" y1="0" x2="308" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="330" y1="0" x2="330" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="352" y1="0" x2="352" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="374" y1="0" x2="374" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="396" y1="0" x2="396" y2="264" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="253" x2="396" y2="253" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="231" x2="396" y2="231" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="209" x2="396" y2="209" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="187" x2="396" y2="187" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="165" x2="396" y2="165" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="143" x2="396" y2="143" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="121" x2="396" y2="121" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="99" x2="396" y2="99" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="77" x2="396" y2="77" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="55" x2="396" y2="55" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="33" x2="396" y2="33" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="11" x2="396" y2="11" stroke="rgba(15,22,32,0.10)" stroke-width="1"/><line x1="0" y1="231" x2="404" y2="231" stroke="#0f1620" stroke-width="1.6"/><polygon points="412,231 402,226.5 402,235.5" fill="#0f1620"/><line x1="198" y1="264" x2="198" y2="-8" stroke="#0f1620" stroke-width="1.6"/><polygon points="198,-16 193.5,-6 202.5,-6" fill="#0f1620"/><text x="410" y="251" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> (m)</text><text x="207" y="-6" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan> (m)</text><line x1="11" y1="55" x2="385" y2="55" stroke="#8a6a3a" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="198" y1="231" x2="66" y2="55" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="198" y1="231" x2="330" y2="55" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="66" cy="55" r="4.5" fill="#2563c9"/><circle cx="330" cy="55" r="4.5" fill="#2563c9"/><text x="66" y="43" font-size="13" text-anchor="middle" fill="#0f1620">Start (−6, 8)</text><text x="330" y="43" font-size="13" text-anchor="middle" fill="#0f1620">Mål (6, 8)</text><rect x="185" y="233" width="26" height="16" rx="3" fill="#2b313c"/><rect x="191" y="225" width="14" height="9" rx="2" fill="#4a5262"/><circle cx="198" cy="241" r="4" fill="#9fb4d6"/><text x="218" y="247" font-size="13" text-anchor="start" fill="#0f1620">Kamera i origo</text></svg>
+
+a) Hur många grader vrids kameran under loppet? Svara i hela grader.<br>b) Hur långt från *y*-axeln är löparen när kameran har vridits $30°$ från startläget? Svara med två värdesiffror.`,
+            answer: { value: 74, unit: '°', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 74, unit: '°', tol: 0.02 },
+                { del: 'b', value: 0.96, unit: 'm', tol: 0.02 },
+            ],
+            solution: `**a)** Det är enklast att mäta kamerans riktning från *y*-axeln, som pekar rakt mot banan.
+
+Vid starten pekar kameran mot $(-6, 8)$. Siktlinjen är hypotenusa i en rätvinklig triangel med den lodräta kateten 8 (längs *y*-axeln) och den vågräta kateten 6. Vinkeln $v$ mellan siktlinjen och *y*-axeln har den vågräta kateten som motstående och den lodräta som närliggande katet:
+
+$$ \\tan v = \\frac{6}{8} $$
+
+$$ v = \\tan^{-1}\\left(\\frac{6}{8}\\right) = 36{,}869\\ldots° $$
+
+Målet $(6, 8)$ ligger symmetriskt på andra sidan *y*-axeln, så där pekar kameran lika mycket åt höger. Under loppet vrids kameran från $v$ åt vänster om *y*-axeln till $v$ åt höger:
+
+$$ 2v = 2 \\cdot 36{,}869\\ldots° = 73{,}739\\ldots° \\approx 74° $$
+
+**Svar:** 74°
+
+**b)** Efter $30°$ vridning från startläget pekar kameran fortfarande åt vänster om *y*-axeln, med vinkeln
+
+$$ 36{,}869\\ldots° - 30° = 6{,}869\\ldots° $$
+
+mot *y*-axeln. Löparen befinner sig då i en punkt $(x, 8)$. Avståndet $s$ till *y*-axeln är den vågräta kateten (motstående) och 8 är den lodräta (närliggande):
+
+$$ \\tan(6{,}869\\ldots°) = \\frac{s}{8} $$
+
+$$ s = 8 \\cdot \\tan(6{,}869\\ldots°) = 8 \\cdot 0{,}12046\\ldots = 0{,}963\\ldots \\approx 0{,}96 $$
+
+Rimlighet: efter $30°$ av totalt $74°$ har kameran ännu inte vridits till *y*-axeln (det sker efter knappt $37°$), så löparen ska vara strax till vänster om *y*-axeln. Det stämmer med 0,96 m.
+
+**Svar:** 0,96 m`,
+        },
+        {
+            level: 3,
+            question: `Punkten $(a, b)$ ligger i första kvadranten, alltså är $a > 0$ och $b > 0$. Sträckan från origo till $(a, b)$ bildar vinkeln $v_1$ med *x*-axeln, och sträckan från origo till $(b, a)$ bildar vinkeln $v_2$ med *x*-axeln.<br>Visa att sträckorna är lika långa och att $v_1 + v_2 = 90°$ för alla sådana punkter.`,
+            solution: `**Längderna.** Sträckan från origo till $(a, b)$ är hypotenusa i en rätvinklig triangel med den vågräta kateten $a$ och den lodräta kateten $b$. Sträckan till $(b, a)$ har den vågräta kateten $b$ och den lodräta kateten $a$. Pythagoras sats ger längderna
+
+$$ \\sqrt{a^2 + b^2} \\qquad \\text{och} \\qquad \\sqrt{b^2 + a^2} $$
+
+som är lika eftersom $a^2 + b^2 = b^2 + a^2$. Sträckorna är alltså lika långa.
+
+**Vinklarna.** För sträckan till $(a, b)$ är $b$ motstående och $a$ närliggande katet till $v_1$:
+
+$$ \\tan v_1 = \\frac{b}{a} $$
+
+För sträckan till $(b, a)$ är $a$ motstående och $b$ närliggande katet till $v_2$:
+
+$$ \\tan v_2 = \\frac{a}{b} $$
+
+Titta nu på den första triangeln, med hörnen $(0, 0)$, $(a, 0)$ och $(a, b)$. Den räta vinkeln ligger i $(a, 0)$, och vinkeln $v_1$ ligger i origo. Kalla den tredje vinkeln, i hörnet $(a, b)$, för $u$. För $u$ är kateten $a$ motstående och kateten $b$ närliggande, så
+
+$$ \\tan u = \\frac{a}{b} = \\tan v_2 $$
+
+Både $u$ och $v_2$ är spetsiga vinklar med samma tangensvärde, och då är de lika stora: $u = v_2$.
+
+Vinkelsumman i triangeln är $180°$:
+
+$$ v_1 + u + 90° = 180° $$
+
+$$ v_1 + u = 90° $$
+
+Med $u = v_2$ blir $v_1 + v_2 = 90°$. Inget i resonemanget beror på vilka positiva tal $a$ och $b$ är, så sambandet gäller för alla punkter i första kvadranten.
+
+Kontroll med ett exempel: $(a, b) = (4, 1)$ ger $v_1 = \\tan^{-1}\\left(\\dfrac{1}{4}\\right) = 14{,}036\\ldots°$ och $v_2 = \\tan^{-1}(4) = 75{,}963\\ldots°$, med summan $90°$.
+
+**Svar:** Båda sträckorna har längden $\\sqrt{a^2 + b^2}$, och $v_1 + v_2 = 90°$ för alla $a > 0$ och $b > 0$.`,
+        },
+        {
+            level: 3,
+            question: `Två fyrar står vid en rak kust som följer *x*-axeln. Fyren $A$ står i origo och fyren $B$ i punkten $(8, 0)$, och enheten på axlarna är km. Ett fartyg ute till havs syns från fyren $A$ i vinkeln $30°$ mot kusten och från fyren $B$ i vinkeln $45°$ mot kusten.
+
+<svg viewBox="0 -14 420 250" width="588" height="350" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rak kust längs x-axeln med fyren A i origo och fyren B i punkten (8, 0). Ett fartyg ute till havs syns från A i vinkeln 30 grader mot kusten och från B i vinkeln 45 grader mot kusten." style="display:block;margin:12px auto;max-width:100%;height:auto"><rect x="0" y="190" width="410" height="46" fill="#e9dcc0"/><line x1="0" y1="190" x2="402" y2="190" stroke="#0f1620" stroke-width="1.6"/><polygon points="410,190 400,185.5 400,194.5" fill="#0f1620"/><line x1="40" y1="230" x2="40" y2="-2" stroke="#0f1620" stroke-width="1.6"/><polygon points="40,-10 35.5,0 44.5,0" fill="#0f1620"/><text x="408" y="182" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> (km)</text><text x="49" y="2" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan> (km)</text><line x1="40" y1="190" x2="242.9" y2="72.9" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="360" y1="190" x2="242.9" y2="72.9" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M76,190 A36,36 0 0 0 71.2,172" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="88.3" y="182.1" font-size="13" text-anchor="start" fill="#0f1620">30°</text><path d="M324,190 A36,36 0 0 1 334.5,164.5" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="313.8" y="175.9" font-size="13" text-anchor="end" fill="#0f1620">45°</text><circle cx="40" cy="190" r="4.5" fill="#2563c9"/><circle cx="360" cy="190" r="4.5" fill="#2563c9"/><text x="48" y="210" font-size="13" text-anchor="start" fill="#0f1620">Fyr <tspan font-style="italic">A</tspan> (0, 0)</text><text x="360" y="210" font-size="13" text-anchor="middle" fill="#0f1620">Fyr <tspan font-style="italic">B</tspan> (8, 0)</text><polygon points="229.9,68.9 257.9,68.9 251.9,76.9 231.9,76.9" fill="#3b4656"/><rect x="234.9" y="62.9" width="10" height="6" fill="#c9d3e0" stroke="#3b4656" stroke-width="1"/><text x="242.9" y="55.9" font-size="13" text-anchor="middle" fill="#0f1620">Fartyget</text></svg>
+
+a) Bestäm fartygets koordinater. Avrunda till en decimal.<br>b) Visa att om fyrarna står på avståndet $d$ från varandra och fartyget syns i vinklarna $\\alpha$ och $\\beta$ mot kusten, så är fartygets avstånd till kusten
+$$ y = \\frac{d \\cdot \\tan\\alpha \\cdot \\tan\\beta}{\\tan\\alpha + \\tan\\beta} $$`,
+            answer: { value: 5.1, unit: 'km', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 5.1, unit: 'km', tol: 0.01, etikett: '$x =$' },
+                { del: 'a', value: 2.9, unit: 'km', tol: 0.02, etikett: '$y =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kalla fartygets position $(x, y)$. En lodrät linje från fartyget ned till kusten delar triangeln med hörnen $A$, $B$ och fartyget i två rätvinkliga trianglar. Fotpunkten ligger i $(x, 0)$.
+
+I den vänstra triangeln är $y$ motstående och $x$ närliggande katet till vinkeln $30°$ vid $A$:
+
+$$ \\tan 30° = \\frac{y}{x} \\qquad \\text{alltså} \\qquad y = x \\cdot \\tan 30° \\tag{1} $$
+
+I den högra triangeln är den närliggande kateten avståndet från fotpunkten till $B$, alltså $8 - x$:
+
+$$ \\tan 45° = \\frac{y}{8 - x} \\qquad \\text{alltså} \\qquad y = (8 - x) \\cdot \\tan 45° = 8 - x \\tag{2} $$
+
+eftersom $\\tan 45° = 1$. Båda uttrycken beskriver samma $y$. Ur (1), $y = x \\cdot \\tan 30°$, och (2), $y = 8 - x$, fås
+
+$$ x \\cdot \\tan 30° = 8 - x $$
+
+Vi adderar $x$ till båda led:
+
+$$ x \\cdot \\tan 30° + x = 8 $$
+
+Vi bryter ut $x$:
+
+$$ x(\\tan 30° + 1) = 8 $$
+
+Vi dividerar båda led med $\\tan 30° + 1$:
+
+$$ x = \\frac{8}{\\tan 30° + 1} = \\frac{8}{1{,}57735\\ldots} = 5{,}0717\\ldots \\approx 5{,}1 $$
+
+Detta i ekvation (2), $y = 8 - x$, ger
+
+$$ y = 8 - 5{,}0717\\ldots = 2{,}9282\\ldots \\approx 2{,}9 $$
+
+Rimlighet: vinkeln vid $B$ är större än vinkeln vid $A$, så fartyget ska ligga närmare $B$ än $A$, alltså till höger om mitten $x = 4$. Det stämmer.
+
+**Svar:** Fartyget ligger i punkten $(5{,}1;\\ 2{,}9)$.
+
+**b)** Vi gör samma sak med bokstäver. Fartyget ligger i $(x, y)$, där $y > 0$ och $0 < x < d$. Den vänstra rätvinkliga triangeln ger
+
+$$ \\tan\\alpha = \\frac{y}{x} \\qquad \\text{alltså} \\qquad x = \\frac{y}{\\tan\\alpha} $$
+
+och den högra triangeln, med den närliggande kateten $d - x$, ger
+
+$$ \\tan\\beta = \\frac{y}{d - x} \\qquad \\text{alltså} \\qquad d - x = \\frac{y}{\\tan\\beta} $$
+
+De två vågräta katetrarna är tillsammans hela avståndet mellan fyrarna:
+
+$$ x + (d - x) = d $$
+
+Insättning av uttrycken för $x$ och $d - x$ ger
+
+$$ \\frac{y}{\\tan\\alpha} + \\frac{y}{\\tan\\beta} = d $$
+
+Vi förlänger bråken till gemensam nämnare $\\tan\\alpha \\cdot \\tan\\beta$:
+
+$$ \\frac{y \\cdot \\tan\\beta + y \\cdot \\tan\\alpha}{\\tan\\alpha \\cdot \\tan\\beta} = d $$
+
+Vi multiplicerar båda led med $\\tan\\alpha \\cdot \\tan\\beta$:
+
+$$ y \\cdot \\tan\\beta + y \\cdot \\tan\\alpha = d \\cdot \\tan\\alpha \\cdot \\tan\\beta $$
+
+Vi bryter ut $y$:
+
+$$ y(\\tan\\alpha + \\tan\\beta) = d \\cdot \\tan\\alpha \\cdot \\tan\\beta $$
+
+Vi dividerar båda led med $\\tan\\alpha + \\tan\\beta$, som är positivt eftersom båda vinklarna är spetsiga:
+
+$$ y = \\frac{d \\cdot \\tan\\alpha \\cdot \\tan\\beta}{\\tan\\alpha + \\tan\\beta} $$
+
+vilket skulle visas.
+
+Kontroll med a): $d = 8$, $\\alpha = 30°$ och $\\beta = 45°$ ger $y = \\dfrac{8 \\cdot 0{,}57735\\ldots \\cdot 1}{0{,}57735\\ldots + 1} = 2{,}9282\\ldots$, samma värde som i a).`,
         },
     ],
 
@@ -122057,7 +126514,7 @@ Kontroll: hypotenusan $AC = \\sqrt{8^2 + 6^2} = 10$ och vinkeln vid C blir $\\ta
             level: 1,
             question: `Vad skiljer en vektor från en skalär?`,
             choices: [
-                `Ingen skillnad — orden betyder samma sak`,
+                `Ingen skillnad, orden betyder samma sak`,
                 `En vektor är alltid större än en skalär`,
                 `En skalär har riktning men ingen storlek`,
                 `En vektor har både storlek och riktning; en skalär har bara storlek`,
@@ -122077,7 +126534,7 @@ Kontroll: hypotenusan $AC = \\sqrt{8^2 + 6^2} = 10$ och vinkeln vid C blir $\\ta
                 `Tid`,
             ],
             correct: 2,
-            solution: `Kraft har både storlek och riktning — en vektor. Temperatur, tid och vikt är skalärer (enbart storlek).
+            solution: `Kraft har både storlek och riktning, alltså en vektor. Temperatur, tid och vikt är skalärer (enbart storlek).
 
 **Svar:** Kraft`,
         },
@@ -122091,13 +126548,13 @@ Kontroll: hypotenusan $AC = \\sqrt{8^2 + 6^2} = 10$ och vinkeln vid C blir $\\ta
                 `Samma storlek och samma riktning`,
             ],
             correct: 3,
-            solution: `Vektorer kan parallellförflyttas — startpunkten spelar ingen roll. Så länge storlek och riktning är oförändrade är det samma vektor.
+            solution: `Vektorer kan parallellförflyttas, så startpunkten spelar ingen roll. Så länge storlek och riktning är oförändrade är det samma vektor.
 
 **Svar:** Samma storlek och samma riktning.`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En vektor går 6 rutor åt höger och 8 rutor uppåt. Beräkna vektorns längd (1 ruta = 1 l.e.).`,
             answer: { value: 10, unit: 'l.e.' },
             solution: `Längden beräknas med Pythagoras sats:
@@ -122109,7 +126566,7 @@ $$ |\\vec{u}| = \\sqrt{100} = 10 $$
 **Svar:** 10 l.e.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Vektorn $\\vec{a}$ pekar 3 rutor åt höger och 1 ruta uppåt. Vilken av följande är MOTSATT vektor till $\\vec{a}$?`,
             choices: [
                 `6 rutor åt höger och 2 rutor uppåt`,
@@ -122118,15 +126575,15 @@ $$ |\\vec{u}| = \\sqrt{100} = 10 $$
                 `3 rutor åt höger och 1 ruta nedåt`,
             ],
             correct: 2,
-            solution: `Motsatt vektor $-\\vec{a}$ har samma storlek men exakt motsatt riktning — båda komposanterna byter tecken: (3, 1) → (−3, −1).
+            solution: `Motsatt vektor $-\\vec{a}$ har samma storlek men exakt motsatt riktning: båda komposanterna byter tecken: (3, 1) → (−3, −1).
 
-(6 höger, 2 upp är $2\\vec{a}$ — parallell men inte motsatt.)
+(6 höger, 2 upp är $2\\vec{a}$, parallell men inte motsatt.)
 
 **Svar:** 3 rutor åt vänster och 1 ruta nedåt.`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Fyra vektorer ritas i ett rutnät: $\\vec{a}$ går (4, 1), $\\vec{b}$ går (−4, −1), $\\vec{c}$ går (8, 2) och $\\vec{d}$ går (4, 2). Vilket påstående stämmer?`,
             choices: [
                 `$\\vec{a}$, $\\vec{b}$ och $\\vec{c}$ är parallella, men $\\vec{d}$ är det inte`,
@@ -122135,17 +126592,583 @@ $$ |\\vec{u}| = \\sqrt{100} = 10 $$
                 `$\\vec{b}$ är samma vektor som $\\vec{a}$`,
             ],
             correct: 0,
-            solution: `**Insikten:** parallellitet handlar om LUTNING — kontrollera kvoten mellan stegen.
+            solution: `**Insikten:** parallellitet handlar om LUTNING. Kontrollera kvoten mellan stegen.
 
-$\\vec{a}$: lutning $\\dfrac{1}{4}$. $\\vec{b} = -\\vec{a}$: samma lutning (motsatt riktning räknas som parallell). $\\vec{c} = 2\\vec{a}$: lutning $\\dfrac{2}{8} = \\dfrac{1}{4}$ — parallell.
+$\\vec{a}$: lutning $\\dfrac{1}{4}$. $\\vec{b} = -\\vec{a}$: samma lutning (motsatt riktning räknas som parallell). $\\vec{c} = 2\\vec{a}$: lutning $\\dfrac{2}{8} = \\dfrac{1}{4}$, alltså parallell.
 
-$\\vec{d}$: lutning $\\dfrac{2}{4} = \\dfrac{1}{2} \\neq \\dfrac{1}{4}$ — INTE parallell med de övriga.
+$\\vec{d}$: lutning $\\dfrac{2}{4} = \\dfrac{1}{2} \\neq \\dfrac{1}{4}$, alltså INTE parallell med de övriga.
 
-($\\vec{b}$ är den MOTSATTA vektorn till $\\vec{a}$, inte samma — riktningen skiljer.)
+($\\vec{b}$ är den MOTSATTA vektorn till $\\vec{a}$, inte samma, eftersom riktningen skiljer.)
 
 **Svar:** $\\vec{a}$, $\\vec{b}$ och $\\vec{c}$ är parallella, men inte $\\vec{d}$.
 
-**Generell slutsats:** parallella vektorer är multiplar av varandra ($\\vec{c} = 2\\vec{a}$, $\\vec{b} = -1 \\cdot \\vec{a}$) — samma test som *k*-värdet för räta linjer.`,
+**Generell slutsats:** parallella vektorer är multiplar av varandra ($\\vec{c} = 2\\vec{a}$, $\\vec{b} = -1 \\cdot \\vec{a}$). Det är samma test som *k*-värdet för räta linjer.`,
+        },
+        // ── Nivå 1 (Grund), nya ─────────
+        {
+            level: 1,
+            question: `Vilket av påståendena beskriver en vektor?`,
+            choices: [
+                `Paketet har massan 3 kg.`,
+                `Vinden blåser med 8 m/s från väster.`,
+                `Det är 18 °C i klassrummet.`,
+                `Lektionen pågår i 70 minuter.`,
+            ],
+            correct: 1,
+            solution: `En vektor har både storlek och riktning. Vinden har storleken 8 m/s och riktningen "från väster", alltså är vindens hastighet en vektor.
+
+Massa, temperatur och tid har bara en storlek, ingen riktning. De är skalärer.
+
+**Svar:** Vinden blåser med 8 m/s från väster.`,
+        },
+        {
+            level: 1,
+            question: `Punkterna $A = (-3, 4)$ och $B = (2, -8)$ är givna i ett koordinatsystem.<br>Beräkna längden av vektorn $\\overrightarrow{AB}$.`,
+            answer: { value: 13, unit: 'l.e.', tol: 0.01 },
+            solution: `Vi räknar ut hur många steg vektorn går i varje led, från $A$ till $B$.
+
+I $x$-led: $2 - (-3) = 5$, alltså 5 steg åt höger.
+
+I $y$-led: $-8 - 4 = -12$, alltså 12 steg nedåt.
+
+Stegen är kateter i en rätvinklig triangel, och vektorn är hypotenusan. Att vektorn går nedåt påverkar inte längden, eftersom steget kvadreras.
+
+Pythagoras sats ger
+
+$$ |\\overrightarrow{AB}|^2 = 5^2 + 12^2 $$
+
+$$ |\\overrightarrow{AB}|^2 = 25 + 144 $$
+
+$$ |\\overrightarrow{AB}|^2 = 169 $$
+
+$$ |\\overrightarrow{AB}| = \\pm\\sqrt{169} = \\pm 13 $$
+
+Den negativa lösningen bortser vi från, eftersom en längd inte kan vara negativ.
+
+**Svar:** 13 l.e.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar fem vektorer i ett rutnät.
+
+<svg viewBox="-8 -14 400 190" width="507" height="241" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fem vektorer i ett rutnät. Vektorn a går 3 rutor åt höger och 1 uppåt. Vektorn b går 3 åt vänster och 1 nedåt. Vektorn c går 3 åt höger och 1 nedåt. Vektorn d går 3 åt vänster och 1 uppåt. Vektorn e går 6 åt vänster och 2 nedåt."><line x1="0" y1="0" x2="0" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="0" x2="24" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="0" x2="48" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="0" x2="168" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216" y1="0" x2="216" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="312" y1="0" x2="312" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="336" y1="0" x2="336" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="360" y1="0" x2="360" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="384" y1="0" x2="384" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="384" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="384" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="384" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="384" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="384" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="384" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="144" x2="384" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="384" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24.0" y1="72.0" x2="86.5" y2="51.2" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(96.0,48.0) rotate(-18.4)" fill="#c8324a"/><text x="64" y="77" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">a</tspan></text><line x1="58.8" y1="65" x2="68.3" y2="65" stroke="#c8324a" stroke-width="1"/><polygon points="71.8,65 67.8,63 67.8,67" fill="#c8324a"/><line x1="192.0" y1="48.0" x2="129.5" y2="68.8" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(120.0,72.0) rotate(161.6)" fill="#c8324a"/><text x="152" y="53" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">b</tspan></text><line x1="146.8" y1="38" x2="156.3" y2="38" stroke="#c8324a" stroke-width="1"/><polygon points="159.8,38 155.8,36 155.8,40" fill="#c8324a"/><line x1="24.0" y1="120.0" x2="86.5" y2="140.8" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(96.0,144.0) rotate(18.4)" fill="#c8324a"/><text x="64" y="125" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">c</tspan></text><line x1="58.8" y1="113" x2="68.3" y2="113" stroke="#c8324a" stroke-width="1"/><polygon points="71.8,113 67.8,111 67.8,115" fill="#c8324a"/><line x1="192.0" y1="144.0" x2="129.5" y2="123.2" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(120.0,120.0) rotate(-161.6)" fill="#c8324a"/><text x="152" y="149" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">d</tspan></text><line x1="146.8" y1="134" x2="156.3" y2="134" stroke="#c8324a" stroke-width="1"/><polygon points="159.8,134 155.8,132 155.8,136" fill="#c8324a"/><line x1="360.0" y1="72.0" x2="225.5" y2="116.8" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(216.0,120.0) rotate(161.6)" fill="#c8324a"/><text x="284" y="89" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">e</tspan></text><line x1="278.8" y1="77" x2="288.3" y2="77" stroke="#c8324a" stroke-width="1"/><polygon points="291.8,77 287.8,75 287.8,79" fill="#c8324a"/></svg>
+
+Vilken av vektorerna är parallell med $\\vec{a}$ men inte lika lång som $\\vec{a}$?`,
+            choices: [
+                `$\\vec{b}$`,
+                `$\\vec{c}$`,
+                `$\\vec{d}$`,
+                `$\\vec{e}$`,
+            ],
+            correct: 3,
+            solution: `Parallella vektorer har samma lutning. De får ha olika längd och motsatt riktning.
+
+$\\vec{a}$ går 3 rutor åt höger och 1 ruta uppåt, alltså 1 ruta i höjdled på 3 rutor i sidled.
+
+- $\\vec{b}$ går 3 åt vänster och 1 nedåt. Samma lutning, alltså parallell, men lika lång som $\\vec{a}$ (den är motsatt vektor till $\\vec{a}$).
+- $\\vec{c}$ går åt höger och nedåt, och $\\vec{d}$ går åt vänster och uppåt. De lutar åt andra hållet och är inte parallella med $\\vec{a}$.
+- $\\vec{e}$ går 6 åt vänster och 2 nedåt, alltså 2 rutor i höjdled på 6 i sidled. Det är samma lutning som $\\vec{a}$, eftersom $\\dfrac{2}{6} = \\dfrac{1}{3}$, men vektorn är dubbelt så lång.
+
+**Svar:** $\\vec{e}$`,
+        },
+        {
+            level: 1,
+            question: `En segelbåt seglar rakt från boj $A$ till boj $B$. Boj $B$ ligger 8 km öster om och 15 km norr om boj $A$. Båtens förflyttning är en vektor från $A$ till $B$.<br>Hur lång är förflyttningen? Ange svaret i km.`,
+            answer: { value: 17, unit: 'km', tol: 0.01 },
+            solution: `Förflyttningen är hypotenusan i en rätvinklig triangel med kateterna 8 km (österut) och 15 km (norrut). Pythagoras sats ger
+
+$$ |\\overrightarrow{AB}|^2 = 8^2 + 15^2 $$
+
+$$ |\\overrightarrow{AB}|^2 = 64 + 225 $$
+
+$$ |\\overrightarrow{AB}|^2 = 289 $$
+
+$$ |\\overrightarrow{AB}| = \\pm\\sqrt{289} = \\pm 17 $$
+
+Den negativa lösningen bortser vi från, eftersom en längd inte kan vara negativ.
+
+**Svar:** 17 km`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────
+        {
+            level: 2,
+            question: `Figuren visar fem vektorer i ett rutnät.
+
+<svg viewBox="-8 -14 568 214" width="664" height="250" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fem vektorer i ett rutnät. Vektorn a går 4 rutor åt höger och 3 uppåt. Vektorn b går 5 åt höger. Vektorn c går 3 åt vänster och 4 nedåt. Vektorn d går 8 åt vänster och 6 nedåt. Vektorn e går 2 åt höger och 4 nedåt."><line x1="0" y1="0" x2="0" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="0" x2="24" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="0" x2="48" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="0" x2="168" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216" y1="0" x2="216" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="312" y1="0" x2="312" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="336" y1="0" x2="336" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="360" y1="0" x2="360" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="384" y1="0" x2="384" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="408" y1="0" x2="408" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="432" y1="0" x2="432" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="456" y1="0" x2="456" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="480" y1="0" x2="480" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="504" y1="0" x2="504" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="528" y1="0" x2="528" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="552" y1="0" x2="552" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="552" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="552" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="552" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="552" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="552" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="552" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="144" x2="552" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="552" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="192" x2="552" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24.0" y1="120.0" x2="112.0" y2="54.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(120.0,48.0) rotate(-36.9)" fill="#c8324a"/><text x="80" y="99" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">a</tspan></text><line x1="74.8" y1="87" x2="84.3" y2="87" stroke="#c8324a" stroke-width="1"/><polygon points="87.8,87 83.8,85 83.8,89" fill="#c8324a"/><line x1="144.0" y1="24.0" x2="187.5" y2="111.1" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(192.0,120.0) rotate(63.4)" fill="#c8324a"/><text x="180" y="71" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">e</tspan></text><line x1="174.8" y1="59" x2="184.3" y2="59" stroke="#c8324a" stroke-width="1"/><polygon points="187.8,59 183.8,57 183.8,61" fill="#c8324a"/><line x1="144.0" y1="168.0" x2="254.0" y2="168.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(264.0,168.0) rotate(0.0)" fill="#c8324a"/><text x="204" y="160" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">b</tspan></text><line x1="198.8" y1="145" x2="208.3" y2="145" stroke="#c8324a" stroke-width="1"/><polygon points="211.8,145 207.8,143 207.8,147" fill="#c8324a"/><line x1="336.0" y1="24.0" x2="270.0" y2="112.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(264.0,120.0) rotate(126.9)" fill="#c8324a"/><text x="310" y="85" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">c</tspan></text><line x1="304.8" y1="73" x2="314.3" y2="73" stroke="#c8324a" stroke-width="1"/><polygon points="317.8,73 313.8,71 313.8,75" fill="#c8324a"/><line x1="528.0" y1="24.0" x2="344.0" y2="162.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(336.0,168.0) rotate(143.1)" fill="#c8324a"/><text x="440" y="111" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">d</tspan></text><line x1="434.8" y1="96" x2="444.3" y2="96" stroke="#c8324a" stroke-width="1"/><polygon points="447.8,96 443.8,94 443.8,98" fill="#c8324a"/></svg>
+
+a) Vilka av vektorerna $\\vec{b}$, $\\vec{c}$, $\\vec{d}$ och $\\vec{e}$ är lika långa som $\\vec{a}$?<br>b) Vilka av vektorerna är parallella med $\\vec{a}$?`,
+            solution: `**a)** Vi räknar rutorna och beräknar varje längd med Pythagoras sats.
+
+$\\vec{a}$ går 4 åt höger och 3 uppåt: $|\\vec{a}| = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5$
+
+$\\vec{b}$ går 5 åt höger: $|\\vec{b}| = 5$
+
+$\\vec{c}$ går 3 åt vänster och 4 nedåt: $|\\vec{c}| = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$
+
+$\\vec{d}$ går 8 åt vänster och 6 nedåt: $|\\vec{d}| = \\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$
+
+$\\vec{e}$ går 2 åt höger och 4 nedåt: $|\\vec{e}| = \\sqrt{2^2 + 4^2} = \\sqrt{20} \\approx 4{,}47$
+
+**Svar:** $\\vec{b}$ och $\\vec{c}$
+
+**b)** Parallella vektorer har samma lutning, det vill säga samma förhållande mellan stegen uppåt och stegen åt sidan.
+
+$\\vec{a}$: 3 upp på 4 åt höger, lutningen $\\dfrac{3}{4}$.
+
+$\\vec{d}$: 6 ned på 8 åt vänster, vilket är samma lutning som 6 upp på 8 åt höger: $\\dfrac{6}{8} = \\dfrac{3}{4}$. Parallell, men med motsatt riktning.
+
+$\\vec{c}$: 4 ned på 3 åt vänster, lutningen $\\dfrac{4}{3}$. Inte parallell, trots att den är lika lång som $\\vec{a}$.
+
+$\\vec{b}$ är vågrät och $\\vec{e}$ lutar nedåt åt höger, så ingen av dem är parallell med $\\vec{a}$.
+
+**Svar:** Bara $\\vec{d}$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar triangeln $ABC$.
+
+<svg viewBox="-30 -22 234 228" width="318" height="309" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC i ett koordinatsystem med hörnen A i (1, 1), B i (5, 3) och C i (4, 5)."><line x1="0" y1="0" x2="0" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="182" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="182" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="182" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="182" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="182" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="182" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="182" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="182" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="188" y2="156" stroke="#0f1620" stroke-width="1.4"/><polygon points="196,156 187,152 187,160" fill="#0f1620"/><line x1="26" y1="182" x2="26" y2="-6" stroke="#0f1620" stroke-width="1.4"/><polygon points="26,-14 22,-5 30,-5" fill="#0f1620"/><text x="194" y="148" font-size="14" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="35" y="-6" font-size="14" text-anchor="start" fill="#0f1620" font-style="italic">y</text><line x1="0" y1="153" x2="0" y2="159" stroke="#0f1620" stroke-width="1"/><text x="0" y="171" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><line x1="52" y1="153" x2="52" y2="159" stroke="#0f1620" stroke-width="1"/><text x="52" y="171" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="78" y1="153" x2="78" y2="159" stroke="#0f1620" stroke-width="1"/><text x="78" y="171" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="104" y1="153" x2="104" y2="159" stroke="#0f1620" stroke-width="1"/><text x="104" y="171" font-size="11" text-anchor="middle" fill="#0f1620">3</text><line x1="130" y1="153" x2="130" y2="159" stroke="#0f1620" stroke-width="1"/><text x="130" y="171" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="156" y1="153" x2="156" y2="159" stroke="#0f1620" stroke-width="1"/><text x="156" y="171" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="182" y1="153" x2="182" y2="159" stroke="#0f1620" stroke-width="1"/><text x="182" y="171" font-size="11" text-anchor="middle" fill="#0f1620">6</text><line x1="23" y1="182" x2="29" y2="182" stroke="#0f1620" stroke-width="1"/><text x="20" y="186" font-size="11" text-anchor="end" fill="#0f1620">−1</text><line x1="23" y1="130" x2="29" y2="130" stroke="#0f1620" stroke-width="1"/><text x="20" y="134" font-size="11" text-anchor="end" fill="#0f1620">1</text><line x1="23" y1="104" x2="29" y2="104" stroke="#0f1620" stroke-width="1"/><text x="20" y="108" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="23" y1="78" x2="29" y2="78" stroke="#0f1620" stroke-width="1"/><text x="20" y="82" font-size="11" text-anchor="end" fill="#0f1620">3</text><line x1="23" y1="52" x2="29" y2="52" stroke="#0f1620" stroke-width="1"/><text x="20" y="56" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="23" y1="26" x2="29" y2="26" stroke="#0f1620" stroke-width="1"/><text x="20" y="30" font-size="11" text-anchor="end" fill="#0f1620">5</text><line x1="23" y1="0" x2="29" y2="0" stroke="#0f1620" stroke-width="1"/><text x="20" y="4" font-size="11" text-anchor="end" fill="#0f1620">6</text><text x="20" y="171" font-size="11" text-anchor="end" fill="#0f1620">0</text><polygon points="52,130 156,78 130,26" fill="none" stroke="#0f1620" stroke-width="1.6"/><circle cx="52" cy="130" r="3.2" fill="#0f1620"/><text x="48" y="147" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">A</tspan></text><circle cx="156" cy="78" r="3.2" fill="#0f1620"/><text x="168" y="90" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">B</tspan></text><circle cx="130" cy="26" r="3.2" fill="#0f1620"/><text x="120" y="20" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">C</tspan></text></svg>
+
+a) Beräkna längderna $|\\overrightarrow{AB}|$, $|\\overrightarrow{BC}|$ och $|\\overrightarrow{AC}|$ exakt.<br>b) Visa att triangeln är rätvinklig och ange i vilket hörn den räta vinkeln ligger.`,
+            answer: { value: 5, unit: 'l.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 4.47, unit: 'l.e.', tol: 0.01, etikett: `$|\\overrightarrow{AB}|$` },
+                { del: 'a', value: 2.24, unit: 'l.e.', tol: 0.01, etikett: `$|\\overrightarrow{BC}|$` },
+                { del: 'a', value: 5, unit: 'l.e.', tol: 0.01, etikett: `$|\\overrightarrow{AC}|$` },
+                { del: 'b' },
+            ],
+            solution: `Ur figuren: $A = (1, 1)$, $B = (5, 3)$ och $C = (4, 5)$.
+
+**a)** $\\overrightarrow{AB}$ går $5 - 1 = 4$ steg åt höger och $3 - 1 = 2$ steg uppåt.
+
+$$ |\\overrightarrow{AB}|^2 = 4^2 + 2^2 = 16 + 4 = 20 $$
+
+$$ |\\overrightarrow{AB}| = \\sqrt{20} \\approx 4{,}47 $$
+
+$\\overrightarrow{BC}$ går $4 - 5 = -1$, alltså 1 steg åt vänster, och $5 - 3 = 2$ steg uppåt.
+
+$$ |\\overrightarrow{BC}|^2 = 1^2 + 2^2 = 1 + 4 = 5 $$
+
+$$ |\\overrightarrow{BC}| = \\sqrt{5} \\approx 2{,}24 $$
+
+$\\overrightarrow{AC}$ går $4 - 1 = 3$ steg åt höger och $5 - 1 = 4$ steg uppåt.
+
+$$ |\\overrightarrow{AC}|^2 = 3^2 + 4^2 = 9 + 16 = 25 $$
+
+$$ |\\overrightarrow{AC}| = \\sqrt{25} = 5 $$
+
+**Svar:** $|\\overrightarrow{AB}| = \\sqrt{20}$ l.e., $|\\overrightarrow{BC}| = \\sqrt{5}$ l.e. och $|\\overrightarrow{AC}| = 5$ l.e.
+
+**b)** En triangel är rätvinklig om kvadraten på den längsta sidan är lika med summan av kvadraterna på de två andra sidorna (Pythagoras sats omvänt). Den längsta sidan är $AC$.
+
+$$ |\\overrightarrow{AB}|^2 + |\\overrightarrow{BC}|^2 = 20 + 5 = 25 $$
+
+$$ |\\overrightarrow{AC}|^2 = 25 $$
+
+Leden är lika, så triangeln är rätvinklig. Den räta vinkeln ligger mitt emot den längsta sidan $AC$, alltså i hörnet $B$.
+
+**Svar:** Triangeln är rätvinklig med den räta vinkeln i $B$.`,
+        },
+        {
+            level: 2,
+            question: `Vektorn $\\vec{u}$ går 6 rutor åt höger och 2 rutor nedåt i ett rutnät. Vilken vektor är parallell med $\\vec{u}$, har motsatt riktning och är hälften så lång som $\\vec{u}$?`,
+            choices: [
+                `6 rutor åt vänster och 2 rutor uppåt`,
+                `3 rutor åt höger och 1 ruta nedåt`,
+                `3 rutor åt vänster och 1 ruta uppåt`,
+                `1 ruta åt vänster och 3 rutor uppåt`,
+            ],
+            correct: 2,
+            solution: `Motsatt riktning betyder att båda stegen byter håll: höger blir vänster och nedåt blir uppåt.
+
+Hälften så lång med samma lutning betyder att båda stegen halveras: 6 blir 3 och 2 blir 1. Då behålls förhållandet mellan stegen, $\\dfrac{1}{3} = \\dfrac{2}{6}$, så vektorn blir parallell med $\\vec{u}$.
+
+Kontroll av längderna: $|\\vec{u}| = \\sqrt{6^2 + 2^2} = \\sqrt{40}$ och den nya vektorn har längden $\\sqrt{3^2 + 1^2} = \\sqrt{10}$. Eftersom $\\sqrt{40} = \\sqrt{4 \\cdot 10} = 2\\sqrt{10}$ är den nya vektorn hälften så lång.
+
+- 6 åt vänster och 2 uppåt är motsatt vektor till $\\vec{u}$, men lika lång.
+- 3 åt höger och 1 nedåt är hälften så lång, men har samma riktning.
+- 1 åt vänster och 3 uppåt har en annan lutning.
+
+**Svar:** 3 rutor åt vänster och 1 ruta uppåt`,
+        },
+        {
+            level: 2,
+            question: `Vektorn $\\vec{v}$ går 7 rutor åt höger och ett okänt antal rutor uppåt i ett rutnät där en ruta motsvarar 1 l.e. Vektorns längd är 25 l.e.<br>Hur många rutor uppåt går $\\vec{v}$?`,
+            answer: { value: 24, unit: 'rutor', tol: 0.01 },
+            solution: `Kalla antalet rutor uppåt för $h$. Stegen åt höger och stegen uppåt är kateter, och vektorns längd är hypotenusan.
+
+$$ 7^2 + h^2 = 25^2 $$
+
+$$ 49 + h^2 = 625 $$
+
+$$ h^2 = 625 - 49 $$
+
+$$ h^2 = 576 $$
+
+$$ h = \\pm\\sqrt{576} $$
+
+$$ h = \\pm 24 $$
+
+Antalet rutor uppåt är positivt, så $h = 24$.
+
+Kontroll: $7^2 + 24^2 = 49 + 576 = 625 = 25^2$. Stämmer.
+
+**Svar:** 24 rutor`,
+        },
+        {
+            level: 2,
+            question: `Punkterna $A = (1, 2)$, $B = (5, 4)$ och $C = (-2, 3)$ är givna.<br>a) Bestäm punkten $D$ så att $\\overrightarrow{CD}$ är samma vektor som $\\overrightarrow{AB}$.<br>b) Bestäm punkten $E$ så att $\\overrightarrow{CE}$ är motsatt vektor till $\\overrightarrow{AB}$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `$\\overrightarrow{AB}$ går $5 - 1 = 4$ steg åt höger och $4 - 2 = 2$ steg uppåt.
+
+**a)** Samma vektor har samma storlek och samma riktning, men får parallellförflyttas. Vi flyttar alltså vektorn så att den börjar i $C$ och går 4 steg åt höger och 2 steg uppåt därifrån.
+
+$x$-koordinat: $-2 + 4 = 2$
+
+$y$-koordinat: $3 + 2 = 5$
+
+**Svar:** $D = (2, 5)$
+
+**b)** Motsatt vektor är lika lång men har motsatt riktning. Från $C$ går vi alltså 4 steg åt vänster och 2 steg nedåt.
+
+$x$-koordinat: $-2 - 4 = -6$
+
+$y$-koordinat: $3 - 2 = 1$
+
+**Svar:** $E = (-6, 1)$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ─────────
+        {
+            level: 3,
+            question: `I ett rutnät ritas vektorer som börjar och slutar i rutnätets hörn, så att både stegen åt sidan och stegen uppåt eller nedåt är ett helt antal rutor. En ruta motsvarar 1 l.e.<br>Hur många olika sådana vektorer har längden 5 l.e.? Motivera att du har fått med alla.`,
+            answer: { value: 12, unit: 'vektorer', tol: 0.01 },
+            solution: `Kalla antalet rutor åt sidan för $p$ och antalet rutor uppåt eller nedåt för $q$, där $p$ och $q$ är heltal från 0 och uppåt. Pythagoras sats ger villkoret
+
+$$ p^2 + q^2 = 5^2 = 25 $$
+
+Eftersom $p^2 \\leq 25$ kan $p$ bara vara 0, 1, 2, 3, 4 eller 5. Vi prövar alla:
+
+| $p$ | $q^2 = 25 - p^2$ | Heltal $q$? |
+|---|---|---|
+| 0 | 25 | $q = 5$ |
+| 1 | 24 | nej |
+| 2 | 21 | nej |
+| 3 | 16 | $q = 4$ |
+| 4 | 9 | $q = 3$ |
+| 5 | 0 | $q = 0$ |
+
+Det ger stegparen 0 och 5, 3 och 4, 4 och 3 samt 5 och 0.
+
+Nu räknar vi riktningarna. Vektorer med samma storlek men olika riktning är olika vektorer.
+
+- 5 rutor rakt åt ett håll (höger, vänster, uppåt eller nedåt): 4 vektorer.
+- 3 åt sidan och 4 i höjdled: sidan kan vara höger eller vänster och höjden uppåt eller nedåt, alltså $2 \\cdot 2 = 4$ vektorer.
+- 4 åt sidan och 3 i höjdled: på samma sätt 4 vektorer.
+
+Totalt $4 + 4 + 4 = 12$ vektorer. Tabellen visar att inga andra heltalspar fungerar, så inga vektorer saknas.
+
+**Svar:** 12 vektorer`,
+        },
+        {
+            level: 2,
+            question: `Vektorn $\\vec{u}$ går 2 rutor åt höger och 1 ruta uppåt. Vektorn $\\vec{v}$ har samma riktning som $\\vec{u}$ och längden 10 l.e.<br>Hur långt åt höger och hur långt uppåt går $\\vec{v}$? Svara exakt och avrundat till två decimaler.`,
+            answer: { value: 8.94, unit: 'l.e.', tol: 0.01 },
+            delsvar: [
+                { value: 8.94, unit: 'l.e.', tol: 0.01, etikett: `åt höger` },
+                { value: 4.47, unit: 'l.e.', tol: 0.01, etikett: `uppåt` },
+            ],
+            solution: `Samma riktning betyder samma lutning: $\\vec{v}$ går dubbelt så långt åt höger som uppåt, precis som $\\vec{u}$. Låt $\\vec{v}$ gå $t$ uppåt och då $2t$ åt höger, där $t > 0$.
+
+Pythagoras sats ger
+
+$$ (2t)^2 + t^2 = 10^2 $$
+
+$$ 4t^2 + t^2 = 100 $$
+
+$$ 5t^2 = 100 $$
+
+$$ t^2 = 20 $$
+
+$$ t = \\pm\\sqrt{20} $$
+
+Eftersom $\\vec{v}$ går uppåt är $t > 0$, så $t = \\sqrt{20} \\approx 4{,}47$.
+
+Åt höger: $2t = 2\\sqrt{20} = \\sqrt{4 \\cdot 20} = \\sqrt{80} \\approx 8{,}94$.
+
+Kontroll: $(\\sqrt{80})^2 + (\\sqrt{20})^2 = 80 + 20 = 100 = 10^2$. Stämmer.
+
+Rimlighet: $|\\vec{u}| = \\sqrt{2^2 + 1^2} = \\sqrt{5} \\approx 2{,}24$, och $\\vec{v}$ är $\\dfrac{10}{\\sqrt{5}} \\approx 4{,}5$ gånger så lång. Då ska stegen bli cirka 4,5 gånger så stora: $4{,}5 \\cdot 2 = 9$ och $4{,}5 \\cdot 1 = 4{,}5$, vilket stämmer med svaret.
+
+**Svar:** $\\sqrt{80}$ l.e. $\\approx$ 8,94 l.e. åt höger och $\\sqrt{20}$ l.e. $\\approx$ 4,47 l.e. uppåt`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar fyrhörningen $ABCD$ med hörnen $A = (1, 1)$, $B = (6, 3)$, $C = (8, 8)$ och $D = (3, 6)$.
+
+<svg viewBox="-30 -22 312 306" width="423" height="415" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyrhörningen ABCD i ett koordinatsystem med hörnen A i (1, 1), B i (6, 3), C i (8, 8) och D i (3, 6)."><line x1="0" y1="0" x2="0" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="260" y1="0" x2="260" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="260" x2="260" y2="260" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="260" y2="234" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="208" x2="260" y2="208" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="182" x2="260" y2="182" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="260" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="260" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="260" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="260" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="260" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="260" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="260" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="234" x2="266" y2="234" stroke="#0f1620" stroke-width="1.4"/><polygon points="274,234 265,230 265,238" fill="#0f1620"/><line x1="26" y1="260" x2="26" y2="-6" stroke="#0f1620" stroke-width="1.4"/><polygon points="26,-14 22,-5 30,-5" fill="#0f1620"/><text x="272" y="226" font-size="14" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="35" y="-6" font-size="14" text-anchor="start" fill="#0f1620" font-style="italic">y</text><line x1="0" y1="231" x2="0" y2="237" stroke="#0f1620" stroke-width="1"/><text x="0" y="249" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><line x1="52" y1="231" x2="52" y2="237" stroke="#0f1620" stroke-width="1"/><text x="52" y="249" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="78" y1="231" x2="78" y2="237" stroke="#0f1620" stroke-width="1"/><text x="78" y="249" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="104" y1="231" x2="104" y2="237" stroke="#0f1620" stroke-width="1"/><text x="104" y="249" font-size="11" text-anchor="middle" fill="#0f1620">3</text><line x1="130" y1="231" x2="130" y2="237" stroke="#0f1620" stroke-width="1"/><text x="130" y="249" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="156" y1="231" x2="156" y2="237" stroke="#0f1620" stroke-width="1"/><text x="156" y="249" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="182" y1="231" x2="182" y2="237" stroke="#0f1620" stroke-width="1"/><text x="182" y="249" font-size="11" text-anchor="middle" fill="#0f1620">6</text><line x1="208" y1="231" x2="208" y2="237" stroke="#0f1620" stroke-width="1"/><text x="208" y="249" font-size="11" text-anchor="middle" fill="#0f1620">7</text><line x1="234" y1="231" x2="234" y2="237" stroke="#0f1620" stroke-width="1"/><text x="234" y="249" font-size="11" text-anchor="middle" fill="#0f1620">8</text><line x1="260" y1="231" x2="260" y2="237" stroke="#0f1620" stroke-width="1"/><text x="260" y="249" font-size="11" text-anchor="middle" fill="#0f1620">9</text><line x1="23" y1="260" x2="29" y2="260" stroke="#0f1620" stroke-width="1"/><text x="20" y="264" font-size="11" text-anchor="end" fill="#0f1620">−1</text><line x1="23" y1="208" x2="29" y2="208" stroke="#0f1620" stroke-width="1"/><text x="20" y="212" font-size="11" text-anchor="end" fill="#0f1620">1</text><line x1="23" y1="182" x2="29" y2="182" stroke="#0f1620" stroke-width="1"/><text x="20" y="186" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="23" y1="156" x2="29" y2="156" stroke="#0f1620" stroke-width="1"/><text x="20" y="160" font-size="11" text-anchor="end" fill="#0f1620">3</text><line x1="23" y1="130" x2="29" y2="130" stroke="#0f1620" stroke-width="1"/><text x="20" y="134" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="23" y1="104" x2="29" y2="104" stroke="#0f1620" stroke-width="1"/><text x="20" y="108" font-size="11" text-anchor="end" fill="#0f1620">5</text><line x1="23" y1="78" x2="29" y2="78" stroke="#0f1620" stroke-width="1"/><text x="20" y="82" font-size="11" text-anchor="end" fill="#0f1620">6</text><line x1="23" y1="52" x2="29" y2="52" stroke="#0f1620" stroke-width="1"/><text x="20" y="56" font-size="11" text-anchor="end" fill="#0f1620">7</text><line x1="23" y1="26" x2="29" y2="26" stroke="#0f1620" stroke-width="1"/><text x="20" y="30" font-size="11" text-anchor="end" fill="#0f1620">8</text><line x1="23" y1="0" x2="29" y2="0" stroke="#0f1620" stroke-width="1"/><text x="20" y="4" font-size="11" text-anchor="end" fill="#0f1620">9</text><text x="20" y="249" font-size="11" text-anchor="end" fill="#0f1620">0</text><polygon points="52,208 182,156 234,26 104,78" fill="none" stroke="#0f1620" stroke-width="1.6"/><circle cx="52" cy="208" r="3.2" fill="#0f1620"/><text x="48" y="226" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">A</tspan></text><circle cx="182" cy="156" r="3.2" fill="#0f1620"/><text x="194" y="170" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">B</tspan></text><circle cx="234" cy="26" r="3.2" fill="#0f1620"/><text x="246" y="22" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">C</tspan></text><circle cx="104" cy="78" r="3.2" fill="#0f1620"/><text x="92" y="74" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">D</tspan></text></svg>
+
+Visa med hjälp av vektorer att fyrhörningen är en romb, det vill säga en parallellogram där alla sidor är lika långa.`,
+            solution: `Vi bestämmer hur varje sida går, räknat i steg åt sidan och steg uppåt.
+
+$\\overrightarrow{AB}$: $6 - 1 = 5$ åt höger och $3 - 1 = 2$ uppåt.
+
+$\\overrightarrow{DC}$: $8 - 3 = 5$ åt höger och $8 - 6 = 2$ uppåt.
+
+$\\overrightarrow{AD}$: $3 - 1 = 2$ åt höger och $6 - 1 = 5$ uppåt.
+
+$\\overrightarrow{BC}$: $8 - 6 = 2$ åt höger och $8 - 3 = 5$ uppåt.
+
+**Parallellogram.** $\\overrightarrow{AB}$ och $\\overrightarrow{DC}$ har samma storlek och samma riktning, så de är samma vektor. Sidorna $AB$ och $DC$ är alltså parallella och lika långa. På samma sätt är $\\overrightarrow{AD}$ och $\\overrightarrow{BC}$ samma vektor, så $AD$ och $BC$ är parallella och lika långa. Båda paren av motstående sidor är parallella, så $ABCD$ är en parallellogram.
+
+**Alla sidor lika långa.** Med Pythagoras sats:
+
+$$ |\\overrightarrow{AB}| = \\sqrt{5^2 + 2^2} = \\sqrt{29} $$
+
+$$ |\\overrightarrow{AD}| = \\sqrt{2^2 + 5^2} = \\sqrt{29} $$
+
+Två grannsidor är lika långa, och i en parallellogram är motstående sidor lika långa. Då är alla fyra sidor $\\sqrt{29}$ l.e. långa.
+
+Fyrhörningen är en parallellogram med fyra lika långa sidor, alltså en romb. $\\blacksquare$
+
+**Svar:** Fyrhörningen är en romb eftersom $\\overrightarrow{AB} = \\overrightarrow{DC}$, $\\overrightarrow{AD} = \\overrightarrow{BC}$ och $|\\overrightarrow{AB}| = |\\overrightarrow{AD}| = \\sqrt{29}$ l.e.`,
+        },
+        {
+            level: 3,
+            question: `Vektorn $\\vec{u}$ går $a$ rutor åt höger och $b$ rutor uppåt, där $a > 0$ och $b > 0$. Vektorn $\\vec{w}$ går $b$ rutor åt vänster och $a$ rutor uppåt.<br>a) Visa att $|\\vec{u}| = |\\vec{w}|$ för alla positiva $a$ och $b$.<br>b) Båda vektorerna ritas med början i samma punkt $O$. Visa att de då bildar rät vinkel med varandra, oavsett vilka positiva värden $a$ och $b$ har.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Pythagoras sats ger längderna. Att $\\vec{w}$ går åt vänster påverkar inte längden, eftersom steget kvadreras.
+
+$$ |\\vec{u}| = \\sqrt{a^2 + b^2} $$
+
+$$ |\\vec{w}| = \\sqrt{b^2 + a^2} = \\sqrt{a^2 + b^2} $$
+
+Uttrycken är lika för alla $a$ och $b$, så $|\\vec{u}| = |\\vec{w}|$. $\\blacksquare$
+
+**Svar:** $|\\vec{u}| = |\\vec{w}| = \\sqrt{a^2 + b^2}$
+
+**b)** Lägg $O$ i origo. Då slutar $\\vec{u}$ i punkten $P = (a, b)$ och $\\vec{w}$ i punkten $Q = (-b, a)$. Punkterna $O$, $P$ och $Q$ bildar en triangel, och vinkeln mellan vektorerna är triangelns vinkel i $O$. Den vinkeln är rät om sidorna uppfyller Pythagoras sats, med $PQ$ som hypotenusa (Pythagoras sats omvänt).
+
+Sidan $PQ$ går från $P$ till $Q$: $-b - a = -(a + b)$ steg i sidled, alltså $a + b$ steg åt vänster, och $a - b$ steg i höjdled.
+
+$$ |PQ|^2 = (a + b)^2 + (a - b)^2 $$
+
+Kvadreringsreglerna ger
+
+$$ |PQ|^2 = a^2 + 2ab + b^2 + a^2 - 2ab + b^2 $$
+
+$$ |PQ|^2 = 2a^2 + 2b^2 $$
+
+Enligt a) är $|\\vec{u}|^2 = |\\vec{w}|^2 = a^2 + b^2$, så
+
+$$ |\\vec{u}|^2 + |\\vec{w}|^2 = 2a^2 + 2b^2 = |PQ|^2 $$
+
+Sidorna uppfyller Pythagoras sats för alla positiva $a$ och $b$, så vinkeln i $O$ är rät. Vektorerna bildar alltså alltid rät vinkel med varandra. $\\blacksquare$
+
+**Svar:** $|PQ|^2 = |\\vec{u}|^2 + |\\vec{w}|^2$ för alla positiva $a$ och $b$, så vinkeln mellan $\\vec{u}$ och $\\vec{w}$ är alltid rät.`,
+        },
+        {
+            level: 3,
+            question: `Punkterna $A = (1, 4)$ och $B = (7, 2)$ är givna. Punkten $P$ ligger på $x$-axeln och är vald så att vektorerna $\\overrightarrow{PA}$ och $\\overrightarrow{PB}$ är lika långa.
+
+<svg viewBox="-30 -22 286 202" width="388" height="274" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Punkterna A i (1, 4) och B i (7, 2) i ett koordinatsystem."><line x1="0" y1="0" x2="0" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="234" y1="0" x2="234" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="156" x2="234" y2="156" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="234" y2="130" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="104" x2="234" y2="104" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="78" x2="234" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="52" x2="234" y2="52" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="26" x2="234" y2="26" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="234" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="130" x2="240" y2="130" stroke="#0f1620" stroke-width="1.4"/><polygon points="248,130 239,126 239,134" fill="#0f1620"/><line x1="26" y1="156" x2="26" y2="-6" stroke="#0f1620" stroke-width="1.4"/><polygon points="26,-14 22,-5 30,-5" fill="#0f1620"/><text x="246" y="122" font-size="14" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="35" y="-6" font-size="14" text-anchor="start" fill="#0f1620" font-style="italic">y</text><line x1="0" y1="127" x2="0" y2="133" stroke="#0f1620" stroke-width="1"/><text x="0" y="145" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><line x1="52" y1="127" x2="52" y2="133" stroke="#0f1620" stroke-width="1"/><text x="52" y="145" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="78" y1="127" x2="78" y2="133" stroke="#0f1620" stroke-width="1"/><text x="78" y="145" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="104" y1="127" x2="104" y2="133" stroke="#0f1620" stroke-width="1"/><text x="104" y="145" font-size="11" text-anchor="middle" fill="#0f1620">3</text><line x1="130" y1="127" x2="130" y2="133" stroke="#0f1620" stroke-width="1"/><text x="130" y="145" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="156" y1="127" x2="156" y2="133" stroke="#0f1620" stroke-width="1"/><text x="156" y="145" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="182" y1="127" x2="182" y2="133" stroke="#0f1620" stroke-width="1"/><text x="182" y="145" font-size="11" text-anchor="middle" fill="#0f1620">6</text><line x1="208" y1="127" x2="208" y2="133" stroke="#0f1620" stroke-width="1"/><text x="208" y="145" font-size="11" text-anchor="middle" fill="#0f1620">7</text><line x1="234" y1="127" x2="234" y2="133" stroke="#0f1620" stroke-width="1"/><text x="234" y="145" font-size="11" text-anchor="middle" fill="#0f1620">8</text><line x1="23" y1="156" x2="29" y2="156" stroke="#0f1620" stroke-width="1"/><text x="20" y="160" font-size="11" text-anchor="end" fill="#0f1620">−1</text><line x1="23" y1="104" x2="29" y2="104" stroke="#0f1620" stroke-width="1"/><text x="20" y="108" font-size="11" text-anchor="end" fill="#0f1620">1</text><line x1="23" y1="78" x2="29" y2="78" stroke="#0f1620" stroke-width="1"/><text x="20" y="82" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="23" y1="52" x2="29" y2="52" stroke="#0f1620" stroke-width="1"/><text x="20" y="56" font-size="11" text-anchor="end" fill="#0f1620">3</text><line x1="23" y1="26" x2="29" y2="26" stroke="#0f1620" stroke-width="1"/><text x="20" y="30" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="23" y1="0" x2="29" y2="0" stroke="#0f1620" stroke-width="1"/><text x="20" y="4" font-size="11" text-anchor="end" fill="#0f1620">5</text><text x="20" y="145" font-size="11" text-anchor="end" fill="#0f1620">0</text><circle cx="52" cy="26" r="3.2" fill="#0f1620"/><text x="42" y="20" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">A</tspan></text><circle cx="208" cy="78" r="3.2" fill="#0f1620"/><text x="218" y="70" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">B</tspan></text></svg>
+
+Bestäm koordinaterna för $P$.`,
+            answer: { value: 3, unit: '', tol: 0.01 },
+            solution: `$P$ ligger på $x$-axeln, så $P = (x, 0)$ för något tal $x$.
+
+$\\overrightarrow{PA}$ går $1 - x$ steg i sidled och $4 - 0 = 4$ steg uppåt. $\\overrightarrow{PB}$ går $7 - x$ steg i sidled och $2 - 0 = 2$ steg uppåt. Pythagoras sats ger
+
+$$ |\\overrightarrow{PA}|^2 = (1 - x)^2 + 4^2 $$
+
+$$ |\\overrightarrow{PB}|^2 = (7 - x)^2 + 2^2 $$
+
+Två positiva längder är lika precis när deras kvadrater är lika:
+
+$$ (1 - x)^2 + 16 = (7 - x)^2 + 4 $$
+
+Kvadreringsregeln i båda led:
+
+$$ 1 - 2x + x^2 + 16 = 49 - 14x + x^2 + 4 $$
+
+$$ x^2 - 2x + 17 = x^2 - 14x + 53 $$
+
+$$ x^2 - 2x + 17 \\mathbin{\\boldsymbol{-}} \\boldsymbol{x^2} = x^2 - 14x + 53 \\mathbin{\\boldsymbol{-}} \\boldsymbol{x^2} $$
+
+$$ -2x + 17 = -14x + 53 $$
+
+$$ -2x + 17 \\mathbin{\\boldsymbol{+}} \\boldsymbol{14x} = -14x + 53 \\mathbin{\\boldsymbol{+}} \\boldsymbol{14x} $$
+
+$$ 12x + 17 = 53 $$
+
+$$ 12x + 17 \\mathbin{\\boldsymbol{-}} \\boldsymbol{17} = 53 \\mathbin{\\boldsymbol{-}} \\boldsymbol{17} $$
+
+$$ 12x = 36 $$
+
+$$ \\dfrac{12x}{\\boldsymbol{12}} = \\dfrac{36}{\\boldsymbol{12}} $$
+
+$$ x = 3 $$
+
+Kontroll: $|\\overrightarrow{PA}|^2 = (1 - 3)^2 + 16 = 4 + 16 = 20$ och $|\\overrightarrow{PB}|^2 = (7 - 3)^2 + 4 = 16 + 4 = 20$. Båda vektorerna har längden $\\sqrt{20}$ l.e. Stämmer.
+
+**Svar:** $P = (3, 0)$`,
+        },
+        {
+            level: 3,
+            question: `En kvadrat $ABCD$ ritas i ett koordinatsystem. Hörnet $A$ ligger i $(1, 1)$ och sidan $\\overrightarrow{AB}$ går 3 steg åt höger och 1 steg uppåt. Hörnen namnges i ordning runt kvadraten.<br>a) Bestäm kvadratens area.<br>b) Det finns två sådana kvadrater. Bestäm hörnen $C$ och $D$ för båda.`,
+            answer: { value: 10, unit: 'a.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 10, unit: 'a.e.', tol: 0.01, etikett: `area` },
+                { del: 'b' },
+            ],
+            solution: `**a)** Sidans längd fås med Pythagoras sats:
+
+$$ |\\overrightarrow{AB}|^2 = 3^2 + 1^2 = 9 + 1 = 10 $$
+
+Kvadratens area är sidan i kvadrat, alltså $|\\overrightarrow{AB}|^2$:
+
+$$ \\text{Area} = 10 $$
+
+**Svar:** 10 a.e.
+
+**b)** $B = (1 + 3, 1 + 1) = (4, 2)$.
+
+Sidan $\\overrightarrow{AD}$ ska vara lika lång som $\\overrightarrow{AB}$ och bilda rät vinkel med den. Vrider vi den rätvinkliga triangeln med kateterna 3 (åt höger) och 1 (uppåt) ett kvarts varv moturs, blir kateten 3 åt höger till 3 uppåt och kateten 1 uppåt till 1 åt vänster. Vridningen ändrar inte längden och ger exakt en rät vinkel. Alltså går $\\overrightarrow{AD}$ 1 steg åt vänster och 3 steg uppåt.
+
+Kontroll av längden: $\\sqrt{1^2 + 3^2} = \\sqrt{10}$, samma som $|\\overrightarrow{AB}|$.
+
+I en kvadrat är $\\overrightarrow{BC}$ samma vektor som $\\overrightarrow{AD}$:
+
+$D = (1 - 1, 1 + 3) = (0, 4)$
+
+$C = (4 - 1, 2 + 3) = (3, 5)$
+
+Den andra kvadraten ligger på andra sidan om $AB$. Då vrider vi ett kvarts varv medurs, och $\\overrightarrow{AD}$ går 1 steg åt höger och 3 steg nedåt:
+
+$D = (1 + 1, 1 - 3) = (2, -2)$
+
+$C = (4 + 1, 2 - 3) = (5, -1)$
+
+**Svar:** $C = (3, 5)$ och $D = (0, 4)$, eller $C = (5, -1)$ och $D = (2, -2)$`,
+        },
+        {
+            level: 3,
+            question: `Vektorn $\\vec{u}$ går 4 steg i $x$-led och $k$ steg i $y$-led. Vektorn $\\vec{v}$ går $k$ steg i $x$-led och 9 steg i $y$-led. Ett negativt antal steg betyder åt vänster i $x$-led och nedåt i $y$-led.<br>Bestäm alla värden på $k$ som gör att $\\vec{u}$ och $\\vec{v}$ är parallella, och avgör för varje sådant värde om vektorerna har samma eller motsatt riktning.`,
+            answer: { value: 6, unit: '', tol: 0.01 },
+            delsvar: [
+                { value: 6, unit: '', tol: 0.01, etikett: `$k$ (samma riktning)` },
+                { value: -6, unit: '', tol: 0.01, etikett: `$k$ (motsatt riktning)` },
+            ],
+            solution: `Parallella vektorer har samma lutning, det vill säga samma kvot mellan stegen i $y$-led och stegen i $x$-led.
+
+Om $k = 0$ går $\\vec{u}$ rakt åt höger och $\\vec{v}$ rakt uppåt, och då är de inte parallella. Vi kan alltså anta $k \\neq 0$ och jämföra kvoterna:
+
+$$ \\dfrac{k}{4} = \\dfrac{9}{k} $$
+
+$$ \\dfrac{k}{4} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{4k} = \\dfrac{9}{k} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{4k} $$
+
+$$ k^2 = 36 $$
+
+$$ k = \\pm\\sqrt{36} $$
+
+$$ k = \\pm 6 $$
+
+Här får båda lösningarna vara med, eftersom ett negativt $k$ bara betyder steg åt andra hållet.
+
+**$k = 6$:** $\\vec{u}$ går 4 åt höger och 6 uppåt, $\\vec{v}$ går 6 åt höger och 9 uppåt. Båda går åt höger och uppåt, och stegen i $\\vec{v}$ är 1,5 gånger stegen i $\\vec{u}$ ($1{,}5 \\cdot 4 = 6$ och $1{,}5 \\cdot 6 = 9$). Vektorerna har samma riktning.
+
+**$k = -6$:** $\\vec{u}$ går 4 åt höger och 6 nedåt, $\\vec{v}$ går 6 åt vänster och 9 uppåt. Båda stegen har bytt håll, och stegen i $\\vec{v}$ är 1,5 gånger så stora. Vektorerna är parallella men har motsatt riktning.
+
+**Svar:** $k = 6$ ger samma riktning och $k = -6$ ger motsatt riktning.`,
+        },
+        {
+            level: 3,
+            question: `Vektorn $\\vec{u}$ går $t$ l.e. åt höger och $8 - t$ l.e. uppåt, där $0 \\leq t \\leq 8$.<br>a) Beräkna $|\\vec{u}|$ för $t = 0$, $t = 4$ och $t = 8$. Svara exakt.<br>b) Visa att $|\\vec{u}| \\leq 8$ för alla $t$ i intervallet $0 \\leq t \\leq 8$.`,
+            delsvar: [
+                { del: 'a', value: 8, unit: 'l.e.', tol: 0.01, etikett: `$t = 0$` },
+                { del: 'a', value: 5.66, unit: 'l.e.', tol: 0.01, etikett: `$t = 4$` },
+                { del: 'a', value: 8, unit: 'l.e.', tol: 0.01, etikett: `$t = 8$` },
+                { del: 'b' },
+            ],
+            solution: `Stegen åt höger och stegen uppåt är kateter i en rätvinklig triangel, och vektorn är hypotenusan. Pythagoras sats ger
+
+$$ |\\vec{u}|^2 = t^2 + (8 - t)^2 \\tag{1} $$
+
+**a)** $t = 0$: vektorn går 0 åt höger och 8 uppåt.
+
+$$ |\\vec{u}|^2 = 0^2 + 8^2 = 64, \\quad |\\vec{u}| = 8 $$
+
+$t = 4$: vektorn går 4 åt höger och 4 uppåt.
+
+$$ |\\vec{u}|^2 = 4^2 + 4^2 = 32, \\quad |\\vec{u}| = \\sqrt{32} \\approx 5{,}66 $$
+
+$t = 8$: vektorn går 8 åt höger och 0 uppåt.
+
+$$ |\\vec{u}|^2 = 8^2 + 0^2 = 64, \\quad |\\vec{u}| = 8 $$
+
+Den negativa roten bortser vi från i alla tre fallen, eftersom en längd inte kan vara negativ.
+
+**Svar:** 8 l.e., $\\sqrt{32}$ l.e. och 8 l.e.
+
+**b)** Längden är positiv, så $|\\vec{u}| \\leq 8$ precis när $|\\vec{u}|^2 \\leq 64$. Vi utvecklar (1), $|\\vec{u}|^2 = t^2 + (8 - t)^2$, med kvadreringsregeln:
+
+$$ |\\vec{u}|^2 = t^2 + 64 - 16t + t^2 $$
+
+$$ |\\vec{u}|^2 = 2t^2 - 16t + 64 $$
+
+Vi undersöker skillnaden mellan $|\\vec{u}|^2$ och 64:
+
+$$ |\\vec{u}|^2 - 64 = 2t^2 - 16t $$
+
+$$ |\\vec{u}|^2 - 64 = 2t(t - 8) $$
+
+För $0 \\leq t \\leq 8$ är faktorn $2t$ positiv eller noll, och faktorn $t - 8$ är negativ eller noll. En produkt av ett tal som är större än eller lika med noll och ett tal som är mindre än eller lika med noll är alltid mindre än eller lika med noll. Alltså är
+
+$$ |\\vec{u}|^2 - 64 \\leq 0 $$
+
+$$ |\\vec{u}|^2 \\leq 64 $$
+
+och därmed $|\\vec{u}| \\leq 8$ för alla $t$ i intervallet. $\\blacksquare$
+
+Det stämmer med a): längden är 8 i ändpunkterna och mindre däremellan.
+
+**Svar:** $|\\vec{u}|^2 - 64 = 2t(t - 8) \\leq 0$ när $0 \\leq t \\leq 8$, så $|\\vec{u}| \\leq 8$.`,
+        },
+        {
+            level: 3,
+            question: `I fyrhörningen $ABCD$ är $\\overrightarrow{AB}$ och $\\overrightarrow{DC}$ samma vektor. Hörnen har koordinaterna $A = (a, b)$ och $D = (c, d)$, och $\\overrightarrow{AB}$ går $p$ steg i $x$-led och $q$ steg i $y$-led.<br>Visa att då är också $\\overrightarrow{AD}$ och $\\overrightarrow{BC}$ samma vektor, oavsett vilka värden $a$, $b$, $c$, $d$, $p$ och $q$ har.`,
+            solution: `Två vektorer är samma vektor om de går lika många steg i $x$-led och lika många steg i $y$-led, eftersom de då har samma storlek och samma riktning.
+
+**Hörnen $B$ och $C$.** $\\overrightarrow{AB}$ går $p$ steg i $x$-led och $q$ steg i $y$-led från $A$:
+
+$$ B = (a + p,\\ b + q) $$
+
+$\\overrightarrow{DC}$ är samma vektor som $\\overrightarrow{AB}$, så den går också $p$ och $q$ steg, med början i $D$:
+
+$$ C = (c + p,\\ d + q) $$
+
+**Vektorn $\\overrightarrow{AD}$** går från $A = (a, b)$ till $D = (c, d)$:
+
+$x$-led: $c - a$
+
+$y$-led: $d - b$
+
+**Vektorn $\\overrightarrow{BC}$** går från $B = (a + p,\\ b + q)$ till $C = (c + p,\\ d + q)$:
+
+$x$-led: $(c + p) - (a + p) = c + p - a - p = c - a$
+
+$y$-led: $(d + q) - (b + q) = d + q - b - q = d - b$
+
+Båda vektorerna går $c - a$ steg i $x$-led och $d - b$ steg i $y$-led, för alla värden på bokstäverna. De är alltså samma vektor. $\\blacksquare$
+
+Det betyder att båda paren av motstående sidor i $ABCD$ är parallella och lika långa: fyrhörningen är en parallellogram.
+
+**Svar:** $\\overrightarrow{AD}$ och $\\overrightarrow{BC}$ går båda $c - a$ steg i $x$-led och $d - b$ steg i $y$-led, så de är samma vektor.`,
         },
     ],
 
@@ -122158,7 +127181,7 @@ $\\vec{d}$: lutning $\\dfrac{2}{4} = \\dfrac{1}{2} \\neq \\dfrac{1}{4}$ — INTE
                 `Den nya vektorn blir tre gånger så lång med motsatt riktning`,
                 `Den nya vektorn blir tre gånger så lång med samma riktning`,
                 `Riktningen vrids 3 grader`,
-                `Ingenting — skalärer påverkar inte vektorer`,
+                `Ingenting, skalärer påverkar inte vektorer`,
             ],
             correct: 1,
             solution: `Multiplikation med en positiv skalär skalar längden och behåller riktningen: $3\\vec{w}$ är tre gånger så lång som $\\vec{w}$.
@@ -122191,13 +127214,13 @@ $\\vec{d}$: lutning $\\dfrac{2}{4} = \\dfrac{1}{2} \\neq \\dfrac{1}{4}$ — INTE
                 `Resultant`,
             ],
             correct: 3,
-            solution: `Summan av vektorer kallas **resultant** — den dras från startpunkten till slutpunkten när vektorerna lagts efter varandra (polygonmetoden).
+            solution: `Summan av vektorer kallas **resultant**. Den dras från startpunkten till slutpunkten när vektorerna lagts efter varandra (polygonmetoden).
 
 **Svar:** Resultant`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Beskriv polygonmetoden för att addera $\\vec{u}$ och $\\vec{v}$.`,
             choices: [
                 `Flytta $\\vec{v}$ så att den startar vid spetsen av $\\vec{u}$; resultanten går från $\\vec{u}$:s start till $\\vec{v}$:s spets`,
@@ -122208,15 +127231,15 @@ $\\vec{d}$: lutning $\\dfrac{2}{4} = \\dfrac{1}{2} \\neq \\dfrac{1}{4}$ — INTE
             correct: 0,
             solution: `Polygonmetoden: parallellförflytta den ena vektorn till den andras spets och dra resultanten från start till slut.
 
-(Att dra en vektor mellan spetsarna när de har samma startpunkt ger i stället DIFFERENSEN — det kommer i nästa avsnitt.)
+(Att dra en vektor mellan spetsarna när de har samma startpunkt ger i stället DIFFERENSEN. Den kommer i nästa avsnitt.)
 
 **Svar:** Spets-till-start-kedjan med resultanten från start till slut.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `$\\vec{u}$ pekar 5 rutor åt höger och $\\vec{v}$ pekar 3 rutor åt höger (båda vågräta). Hur lång blir resultanten $\\vec{w} = \\vec{u} + \\vec{v}$?`,
             answer: { value: 8, unit: 'rutor' },
-            solution: `Vektorer med samma riktning adderas som längder — kedja dem efter varandra:
+            solution: `Vektorer med samma riktning adderas som längder. Kedja dem efter varandra:
 
 $$ |\\vec{w}| = 5 + 3 = 8\\ \\text{rutor} $$
 
@@ -122224,10 +127247,10 @@ $$ |\\vec{w}| = 5 + 3 = 8\\ \\text{rutor} $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `$\\vec{u}$ pekar 6 rutor åt höger och $\\vec{v}$ pekar 8 rutor uppåt. Hur lång blir resultanten $\\vec{w} = \\vec{u} + \\vec{v}$?`,
             answer: { value: 10, unit: 'rutor' },
-            solution: `**Insikten:** vinkelräta vektorer bildar en rätvinklig triangel med resultanten som hypotenusa — polygonmetoden möter Pythagoras.
+            solution: `**Insikten:** vinkelräta vektorer bildar en rätvinklig triangel med resultanten som hypotenusa: polygonmetoden möter Pythagoras.
 
 Kedja vektorerna: gå 6 åt höger, sedan 8 uppåt. Resultanten går diagonalt från start till slut:
 
@@ -122235,11 +127258,515 @@ $$ |\\vec{w}|^2 = 6^2 + 8^2 = 36 + 64 = 100 $$
 
 $$ |\\vec{w}| = 10\\ \\text{rutor} $$
 
-Observera att $|\\vec{w}| \\neq |\\vec{u}| + |\\vec{v}| = 14$ — längder adderas bara när vektorerna har SAMMA riktning.
+Observera att $|\\vec{w}| \\neq |\\vec{u}| + |\\vec{v}| = 14$. Längder adderas bara när vektorerna har SAMMA riktning.
 
 **Svar:** 10 rutor
 
 **Generell slutsats:** resultantens längd beror på vinkeln mellan vektorerna: från $|u| + |v|$ (samma riktning) ner till $||u| - |v||$ (motsatta). Vinkelräta fall ger alltid Pythagoras.`,
+        },
+        // ── Nivå 1 (Grund), nya ────────────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar vektorn $\\vec{a}$ och fyra andra vektorer. Vilken av dem är $-2\\vec{a}$?
+
+<svg viewBox="-4 -4 338 206" width="459" height="280" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn a, som pekar två rutor åt höger och en uppåt, och fyra blå vektorer p, q, r och s med olika längd och riktning."><line x1="0" y1="0" x2="0" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="0" x2="242" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="286" y1="0" x2="286" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="0" x2="308" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="330" y1="0" x2="330" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="330" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="330" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="330" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="330" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="330" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="330" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="330" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="154" x2="330" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="330" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="198" x2="330" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="66.0" x2="57.1" y2="48.5" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(66.0,44.0) rotate(-26.6)" fill="#1f2530"/><text x="38.2" y="48.4" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><line x1="34.2" y1="35.4" x2="42.2" y2="35.4" stroke="#1f2530" stroke-width="1"/><polygon points="45.2,35.4 41.2,33.4 41.2,37.4" fill="#1f2530"/><line x1="110.0" y1="66.0" x2="189.1" y2="26.5" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(198.0,22.0) rotate(-26.6)" fill="#2563c9"/><text x="148.2" y="37.4" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">p</tspan></text><line x1="144.2" y1="24.4" x2="152.2" y2="24.4" stroke="#2563c9" stroke-width="1"/><polygon points="155.2,24.4 151.2,22.4 151.2,26.4" fill="#2563c9"/><line x1="308.0" y1="44.0" x2="228.9" y2="83.5" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(220.0,88.0) rotate(153.4)" fill="#2563c9"/><text x="269.8" y="82.6" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">q</tspan></text><line x1="265.8" y1="69.6" x2="273.8" y2="69.6" stroke="#2563c9" stroke-width="1"/><polygon points="276.8,69.6 272.8,67.6 272.8,71.6" fill="#2563c9"/><line x1="66.0" y1="132.0" x2="30.9" y2="149.5" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(22.0,154.0) rotate(153.4)" fill="#2563c9"/><text x="38.2" y="136.4" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">r</tspan></text><line x1="34.2" y1="123.4" x2="42.2" y2="123.4" stroke="#2563c9" stroke-width="1"/><polygon points="45.2,123.4 41.2,121.4 41.2,125.4" fill="#2563c9"/><line x1="220.0" y1="176.0" x2="140.9" y2="136.5" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(132.0,132.0) rotate(-153.4)" fill="#2563c9"/><text x="170.2" y="170.6" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">s</tspan></text><line x1="166.2" y1="157.6" x2="174.2" y2="157.6" stroke="#2563c9" stroke-width="1"/><polygon points="177.2,157.6 173.2,155.6 173.2,159.6" fill="#2563c9"/></svg>`,
+            choices: [
+                `$\\vec{p}$`,
+                `$\\vec{r}$`,
+                `$\\vec{q}$`,
+                `$\\vec{s}$`,
+            ],
+            correct: 2,
+            solution: `$\\vec{a}$ pekar 2 rutor åt höger och 1 ruta uppåt.
+
+Faktorn 2 gör vektorn dubbelt så lång: 4 rutor åt höger och 2 uppåt. Minustecknet vänder riktningen, så $-2\\vec{a}$ pekar **4 rutor åt vänster och 2 rutor nedåt**.
+
+- $\\vec{p}$ pekar 4 åt höger och 2 uppåt. Det är $2\\vec{a}$, med samma riktning som $\\vec{a}$.
+- $\\vec{q}$ pekar 4 åt vänster och 2 nedåt. Det är $-2\\vec{a}$.
+- $\\vec{r}$ pekar 2 åt vänster och 1 nedåt. Det är $-\\vec{a}$, bara lika lång som $\\vec{a}$.
+- $\\vec{s}$ pekar 4 åt vänster men 2 **uppåt**, så den är inte parallell med $\\vec{a}$.
+
+**Svar:** $\\vec{q}$`,
+        },
+        {
+            level: 1,
+            question: `Vektorn $\\vec{a}$ har längden $2{,}5\\ \\mathrm{cm}$. Bestäm längden av vektorn och ange om den har samma eller motsatt riktning som $\\vec{a}$. Svara i cm.<br>a)&nbsp;$4\\vec{a}$&emsp;&emsp;b)&nbsp;$-2\\vec{a}$&emsp;&emsp;c)&nbsp;$0{,}5\\vec{a}$`,
+            answer: { value: 10, unit: 'cm', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 10, unit: 'cm', etikett: 'längd' },
+                { del: 'b', value: 5, unit: 'cm', etikett: 'längd' },
+                { del: 'c', value: 1.25, unit: 'cm', etikett: 'längd' },
+            ],
+            solution: `Längden multipliceras med faktorns belopp. Ett minustecken vänder riktningen men gör inte vektorn kortare eller längre.
+
+**a)** $4 \\cdot 2{,}5 = 10$. Faktorn är positiv, så riktningen behålls.
+
+**Svar:** 10 cm, samma riktning som $\\vec{a}$.
+
+**b)** $2 \\cdot 2{,}5 = 5$. Faktorn är negativ, så riktningen vänds.
+
+**Svar:** 5 cm, motsatt riktning mot $\\vec{a}$.
+
+**c)** $0{,}5 \\cdot 2{,}5 = 1{,}25$. En faktor mellan 0 och 1 gör vektorn kortare, men riktningen behålls.
+
+**Svar:** 1,25 cm, samma riktning som $\\vec{a}$.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar vektorerna $\\vec{u}$ och $\\vec{v}$. Rita $\\vec{w} = \\vec{u} + \\vec{v}$ och ange hur många rutor åt höger och hur många rutor uppåt $\\vec{w}$ pekar.
+
+<svg viewBox="-4 -4 228 140" width="309" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn u, som pekar fyra rutor åt höger och en uppåt, och vektorn v, som pekar en ruta åt höger och tre uppåt."><line x1="0" y1="0" x2="0" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="220" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="220" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="220" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="220" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="220" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="220" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="220" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="110.0" x2="100.3" y2="90.4" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(110.0,88.0) rotate(-14.0)" fill="#1f2530"/><text x="62.8" y="91.4" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="58.8" y1="78.4" x2="66.8" y2="78.4" stroke="#1f2530" stroke-width="1"/><polygon points="69.8,78.4 65.8,76.4 65.8,80.4" fill="#1f2530"/><line x1="154.0" y1="110.0" x2="172.8" y2="53.5" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(176.0,44.0) rotate(-71.6)" fill="#1f2530"/><text x="177.3" y="86.1" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="173.3" y1="73.1" x2="181.3" y2="73.1" stroke="#1f2530" stroke-width="1"/><polygon points="184.3,73.1 180.3,71.1 180.3,75.1" fill="#1f2530"/></svg>`,
+            answer: { value: 5, unit: 'rutor', tol: 0.01 },
+            delsvar: [
+                { value: 5, unit: 'rutor', etikett: 'åt höger' },
+                { value: 4, unit: 'rutor', etikett: 'uppåt' },
+            ],
+            solution: `Med polygonmetoden parallellförflyttas $\\vec{v}$ så att den startar vid spetsen hos $\\vec{u}$. Resultanten $\\vec{w}$ dras från startpunkten hos $\\vec{u}$ till spetsen hos den flyttade $\\vec{v}$.
+
+Räkna rutorna längs kedjan:
+
+- $\\vec{u}$: 4 åt höger och 1 uppåt.
+- $\\vec{v}$: 1 åt höger och 3 uppåt.
+
+Från start till slut har vi alltså gått $4 + 1 = 5$ rutor åt höger och $1 + 3 = 4$ rutor uppåt.
+
+**Svar:** $\\vec{w}$ pekar 5 rutor åt höger och 4 rutor uppåt.`,
+        },
+        {
+            level: 1,
+            question: `En motorbåt kör uppför en flod, alltså mot strömmen. I förhållande till vattnet har båten farten $12\\ \\mathrm{km/h}$, och vattnet strömmar åt motsatt håll med farten $3\\ \\mathrm{km/h}$. Båtens hastighet i förhållande till land är summan av de två hastighetsvektorerna. Vilken fart har båten i förhållande till land? Svara i km/h.`,
+            answer: { value: 9, unit: 'km/h', tol: 0.01 },
+            solution: `Båtens hastighet och strömmens hastighet är två vektorer med **motsatta** riktningar. Läggs de i en kedja går den andra vektorn tillbaka längs den första, så resultanten blir skillnaden mellan längderna och pekar i båtens färdriktning:
+
+$$ 12 - 3 = 9 $$
+
+Rimligt: strömmen bromsar båten, så farten mot land ska vara mindre än 12 km/h.
+
+**Svar:** 9 km/h`,
+        },
+        // ── Nivå 2 (Mellan), nya ────────────────────────────────────────
+        {
+            level: 2,
+            question: `Figuren visar vektorerna $\\vec{a}$, $\\vec{b}$ och $\\vec{c}$.<br>a) Skriv $\\vec{c}$ uttryckt i $\\vec{a}$ och $\\vec{b}$.<br>b) Bestäm längden av $\\vec{c}$, med en rutas sida som längdenhet.
+
+<svg viewBox="-4 -4 272 140" width="369" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med tre vektorer: a pekar två rutor åt höger och en uppåt, b en ruta åt vänster och två uppåt, och den röda c tre rutor åt höger och fyra uppåt."><line x1="0" y1="0" x2="0" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="0" x2="242" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="264" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="264" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="264" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="264" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="264" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="264" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="264" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="66.0" x2="57.1" y2="48.5" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(66.0,44.0) rotate(-26.6)" fill="#1f2530"/><text x="38.2" y="48.4" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><line x1="34.2" y1="35.4" x2="42.2" y2="35.4" stroke="#1f2530" stroke-width="1"/><polygon points="45.2,35.4 41.2,33.4 41.2,37.4" fill="#1f2530"/><line x1="132.0" y1="66.0" x2="114.5" y2="30.9" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(110.0,22.0) rotate(-116.6)" fill="#1f2530"/><text x="132.6" y="43.2" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><line x1="128.6" y1="30.2" x2="136.6" y2="30.2" stroke="#1f2530" stroke-width="1"/><polygon points="139.6,30.2 135.6,28.2 135.6,32.2" fill="#1f2530"/><line x1="176.0" y1="110.0" x2="236.0" y2="30.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(242.0,22.0) rotate(-53.1)" fill="#c8324a"/><text x="219.4" y="78.8" font-size="14" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">c</tspan></text><line x1="215.4" y1="65.8" x2="223.4" y2="65.8" stroke="#c8324a" stroke-width="1"/><polygon points="226.4,65.8 222.4,63.8 222.4,67.8" fill="#c8324a"/></svg>`,
+            answer: { value: 5, unit: 'rutor', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 5, unit: 'rutor', etikett: 'längd' },
+            ],
+            solution: `Läs av vektorerna i rutnätet:
+
+- $\\vec{a}$: 2 åt höger och 1 uppåt.
+- $\\vec{b}$: 1 åt vänster och 2 uppåt.
+- $\\vec{c}$: 3 åt höger och 4 uppåt.
+
+**a)** $\\vec{c}$ går 3 åt höger. Bara $\\vec{a}$ tar oss åt höger, och $\\vec{b}$ drar tillbaka en ruta åt vänster. Pröva $2\\vec{a} + \\vec{b}$ med polygonmetoden:
+
+- $2\\vec{a}$: 4 åt höger och 2 uppåt.
+- Därefter $\\vec{b}$: 1 åt vänster och 2 uppåt.
+
+Totalt $4 - 1 = 3$ rutor åt höger och $2 + 2 = 4$ rutor uppåt, precis som $\\vec{c}$.
+
+**Svar:** $\\vec{c} = 2\\vec{a} + \\vec{b}$
+
+**b)** Komposanterna 3 och 4 rutor är kateter i en rätvinklig triangel där $\\vec{c}$ är hypotenusan. Pythagoras sats ger
+
+$$ |\\vec{c}|^2 = 3^2 + 4^2 = 9 + 16 = 25 $$
+
+$$ |\\vec{c}| = \\sqrt{25} = 5 $$
+
+**Svar:** 5 rutor`,
+        },
+        {
+            level: 2,
+            question: `En drönare flyger först $120\\ \\mathrm{m}$ rakt österut, sedan $90\\ \\mathrm{m}$ rakt norrut och sist $40\\ \\mathrm{m}$ rakt västerut. Hur långt från startpunkten är drönaren då, fågelvägen? Svara i meter.`,
+            answer: { value: 120, unit: 'm', tol: 1 },
+            solution: `Förflyttningarna är vektorer, och drönarens läge fås av resultanten när de tre läggs i en kedja (polygonmetoden). Ordningen spelar ingen roll, så de två vågräta förflyttningarna kan läggas efter varandra.
+
+Österut och västerut har motsatta riktningar:
+
+$$ 120 - 40 = 80 $$
+
+Resultanten går alltså 80 m österut och 90 m norrut. De två delarna är vinkelräta och bildar kateterna i en rätvinklig triangel med resultanten som hypotenusa. Med avståndet $s$ (m) ger Pythagoras sats
+
+$$ s^2 = 80^2 + 90^2 = 6\\,400 + 8\\,100 = 14\\,500 $$
+
+$$ s = \\sqrt{14\\,500} \\approx 120{,}4 $$
+
+Rimligt: avståndet är större än både 80 m och 90 m men mindre än deras summa 170 m.
+
+**Svar:** Cirka 120 m`,
+        },
+        {
+            level: 2,
+            question: `Vektorn $\\vec{u}$ har längden $5\\ \\mathrm{cm}$ och vektorn $\\vec{v}$ har längden $3\\ \\mathrm{cm}$. Riktningarna är okända. Vilken av längderna kan resultanten $\\vec{u} + \\vec{v}$ ha?`,
+            choices: [
+                `$1\\ \\mathrm{cm}$`,
+                `$9\\ \\mathrm{cm}$`,
+                `$6\\ \\mathrm{cm}$`,
+                `$15\\ \\mathrm{cm}$`,
+            ],
+            correct: 2,
+            solution: `Lägg vektorerna i en kedja med polygonmetoden.
+
+- Resultanten blir **längst** när vektorerna har samma riktning. Då läggs längderna efter varandra: $5 + 3 = 8$.
+- Resultanten blir **kortast** när vektorerna har motsatt riktning. Då går $\\vec{v}$ tillbaka längs $\\vec{u}$: $5 - 3 = 2$.
+
+För alla andra riktningar bildar $\\vec{u}$, $\\vec{v}$ och resultanten en triangel, och resultanten får en längd mellan 2 cm och 8 cm. Av alternativen är det bara 6 cm som ligger i det intervallet. Alternativet 15 cm är produkten av längderna, som inte har med addition att göra.
+
+**Svar:** $6\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 2,
+            question: `Vektorerna $\\vec{u}$ och $\\vec{v}$ är vinkelräta mot varandra. $\\vec{u}$ har längden $6\\ \\mathrm{cm}$ och resultanten $\\vec{u} + \\vec{v}$ har längden $10\\ \\mathrm{cm}$.<br>a) Bestäm längden av $\\vec{v}$.<br>b) Bestäm längden av $3\\vec{u} + 3\\vec{v}$.<br>Svara i cm.`,
+            answer: { value: 8, unit: 'cm', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 8, unit: 'cm', etikett: '$|\\vec{v}|$' },
+                { del: 'b', value: 30, unit: 'cm', etikett: 'längd' },
+            ],
+            solution: `**a)** Med polygonmetoden bildar $\\vec{u}$, $\\vec{v}$ och resultanten en rätvinklig triangel, eftersom $\\vec{u}$ och $\\vec{v}$ är vinkelräta. Resultanten är hypotenusan. Pythagoras sats ger
+
+$$ |\\vec{u}|^2 + |\\vec{v}|^2 = |\\vec{u} + \\vec{v}|^2 $$
+
+$$ 6^2 + |\\vec{v}|^2 = 10^2 $$
+
+$$ 36 + |\\vec{v}|^2 = 100 $$
+
+$$ |\\vec{v}|^2 = 64 $$
+
+$$ |\\vec{v}| = \\sqrt{64} = 8 $$
+
+**Svar:** 8 cm
+
+**b)** $3\\vec{u}$ och $3\\vec{v}$ har samma riktningar som $\\vec{u}$ och $\\vec{v}$, så de är också vinkelräta. Längderna blir
+
+$$ |3\\vec{u}| = 3 \\cdot 6 = 18 \\qquad |3\\vec{v}| = 3 \\cdot 8 = 24 $$
+
+Pythagoras sats för den nya triangeln:
+
+$$ |3\\vec{u} + 3\\vec{v}|^2 = 18^2 + 24^2 = 324 + 576 = 900 $$
+
+$$ |3\\vec{u} + 3\\vec{v}| = \\sqrt{900} = 30 $$
+
+Rimligt: alla sidor i triangeln har blivit tre gånger så långa, och $3 \\cdot 10 = 30$.
+
+**Svar:** 30 cm`,
+        },
+        {
+            level: 2,
+            question: `Ett flygplan håller kursen rakt norrut med farten $240\\ \\mathrm{km/h}$ i förhållande till luften. Det blåser en vind rakt österut med farten $70\\ \\mathrm{km/h}$. Planets hastighet i förhållande till marken är summan av de två hastighetsvektorerna.<br>a) Bestäm planets fart i förhållande till marken.<br>b) Hur många grader avviker planets färdriktning över marken från rakt norrut?`,
+            answer: { value: 250, unit: 'km/h', tol: 0.5 },
+            delsvar: [
+                { del: 'a', value: 250, unit: 'km/h', etikett: 'fart' },
+                { del: 'b', value: 16, unit: '°', tol: 0.5, etikett: 'vinkel' },
+            ],
+            solution: `Rita planets hastighet (norrut) och vindens hastighet (österut) i en kedja med polygonmetoden. Vektorerna är vinkelräta, så de bildar kateterna i en rätvinklig triangel där resultanten, hastigheten i förhållande till marken, är hypotenusan.
+
+**a)** Kalla farten i förhållande till marken $v$ (km/h). Pythagoras sats ger
+
+$$ v^2 = 240^2 + 70^2 = 57\\,600 + 4\\,900 = 62\\,500 $$
+
+$$ v = \\sqrt{62\\,500} = 250 $$
+
+**Svar:** 250 km/h
+
+**b)** Kalla vinkeln mellan resultanten och nordriktningen $\\alpha$. Sett från startpunkten är vindens hastighet (70) motstående katet och planets hastighet (240) närliggande katet till $\\alpha$:
+
+$$ \\tan \\alpha = \\dfrac{70}{240} $$
+
+$$ \\alpha = \\tan^{-1}\\!\\left(\\dfrac{70}{240}\\right) \\approx 16{,}26^\\circ $$
+
+Rimligt: vinden är mycket svagare än planets egen fart, så avdriften blir liten.
+
+**Svar:** Cirka $16^\\circ$ österut från norr`,
+        },
+        {
+            level: 2,
+            question: `En simmerska ska ta sig över en flod som är $60\\ \\mathrm{m}$ bred. Vattnet strömmar med farten $0{,}8\\ \\mathrm{m/s}$, och simmerskan simmar med farten $1{,}2\\ \\mathrm{m/s}$ i förhållande till vattnet. Hennes hastighet i förhållande till land är summan av hennes hastighet i vattnet och strömmens hastighet.
+
+<svg viewBox="0 0 340 200" width="461" height="271" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En flod sedd uppifrån, 60 meter bred, där vattnet strömmar åt höger med 0,8 meter per sekund. En simmerska startar vid den nedre stranden och simmar rakt mot den andra stranden med 1,2 meter per sekund i förhållande till vattnet."><rect x="0" y="0" width="340" height="30" fill="#e6d9b8"/><rect x="0" y="170" width="340" height="30" fill="#e6d9b8"/><rect x="0" y="30" width="340" height="140" fill="#dce9f4"/><line x1="0" y1="30" x2="340" y2="30" stroke="#1f2530" stroke-width="1.4"/><line x1="0" y1="170" x2="340" y2="170" stroke="#1f2530" stroke-width="1.4"/><line x1="175.0" y1="62.0" x2="211.0" y2="62.0" stroke="#3b6e9c" stroke-width="1.8" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(221.0,62.0) rotate(0.0)" fill="#3b6e9c"/><line x1="250.0" y1="115.0" x2="286.0" y2="115.0" stroke="#3b6e9c" stroke-width="1.8" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(296.0,115.0) rotate(0.0)" fill="#3b6e9c"/><line x1="190.0" y1="148.0" x2="226.0" y2="148.0" stroke="#3b6e9c" stroke-width="1.8" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(236.0,148.0) rotate(0.0)" fill="#3b6e9c"/><text x="292" y="66" font-size="14" text-anchor="middle" fill="#3b6e9c">0,8 m/s</text><circle cx="140" cy="170" r="4" fill="#c8324a"/><line x1="140.0" y1="166.0" x2="140.0" y2="88.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(140.0,78.0) rotate(-90.0)" fill="#c8324a"/><text x="148" y="110" font-size="14" fill="#c8324a">1,2 m/s</text><text x="140" y="190" font-size="13" text-anchor="middle" fill="#1f2530">start</text><line x1="30" y1="40" x2="30" y2="160" stroke="#1f2530" stroke-width="1.2"/><polygon points="30,31 26,40 34,40" fill="#1f2530"/><polygon points="30,169 26,160 34,160" fill="#1f2530"/><text x="38" y="105" font-size="14" fill="#1f2530">60 m</text></svg>
+
+a) Hon simmar hela tiden rakt mot den andra stranden, som i figuren. Hur långt nedströms från punkten rakt mitt emot startpunkten kommer hon i land?<br>b) Hon vill i stället komma i land rakt mitt emot startpunkten. Hur många grader mot strömmen ska hon då vinkla sin simriktning, räknat från riktningen rakt över floden?<br>c) Hur många sekunder längre tar överfarten i b) än i a)?`,
+            answer: { value: 40, unit: 'm', tol: 0.5 },
+            delsvar: [
+                { del: 'a', value: 40, unit: 'm', etikett: 'nedströms' },
+                { del: 'b', value: 42, unit: '°', tol: 0.5, etikett: 'vinkel' },
+                { del: 'c', value: 17, unit: 's', tol: 0.6, etikett: 'längre tid' },
+            ],
+            solution: `**a)** Hastigheten rakt över floden, $1{,}2\\ \\mathrm{m/s}$, är den enda som för henne mot andra stranden. Strömmen är vinkelrät mot den och påverkar inte hur fort hon kommer över, bara hur långt hon förs med. Tiden för överfarten blir
+
+$$ t = \\dfrac{60}{1{,}2} = 50 $$
+
+Under de 50 sekunderna för strömmen henne nedströms sträckan
+
+$$ s = 0{,}8 \\cdot 50 = 40 $$
+
+**Svar:** 40 m nedströms
+
+**b)** För att hamna rakt mitt emot måste resultanten peka rakt över floden. Hennes hastighet i vattnet (1,2 m/s) och strömmens hastighet (0,8 m/s) läggs i en kedja så att resultanten blir vinkelrät mot strömmen. Då bildar de en rätvinklig triangel där hennes hastighet i vattnet är hypotenusan och strömmen är en katet.
+
+Kalla vinkeln mellan simriktningen och riktningen rakt över floden $\\beta$. Strömmens hastighet är motstående katet till $\\beta$:
+
+$$ \\sin \\beta = \\dfrac{0{,}8}{1{,}2} $$
+
+$$ \\beta = \\sin^{-1}\\!\\left(\\dfrac{0{,}8}{1{,}2}\\right) \\approx 41{,}81^\\circ $$
+
+**Svar:** Cirka $42^\\circ$ mot strömmen
+
+**c)** Resultanten är den andra kateten i triangeln från b). Kalla dess längd, farten rakt över floden, $v$ (m/s). Pythagoras sats ger
+
+$$ v = \\sqrt{1{,}2^2 - 0{,}8^2} = \\sqrt{1{,}44 - 0{,}64} = \\sqrt{0{,}80} \\approx 0{,}8944 $$
+
+Tiden för överfarten blir
+
+$$ t = \\dfrac{60}{\\sqrt{0{,}80}} \\approx 67{,}08 $$
+
+Jämfört med a) tar det
+
+$$ 67{,}08 - 50 = 17{,}08 $$
+
+sekunder längre. Rimligt: en del av hennes fart går åt till att motverka strömmen, så det tar längre tid att komma över.
+
+**Svar:** Cirka 17 s längre`,
+        },
+        // ── Nivå 3 (Avancerad), nya ────────────────────────────────────────
+        {
+            level: 3,
+            question: `Figuren visar vektorerna $\\vec{a}$ och $\\vec{b}$. Vektorn $\\vec{c}$ ska väljas så att $\\vec{a} + \\vec{b} + 2\\vec{c}$ blir nollvektorn.<br>a) Hur många rutor åt höger eller vänster och uppåt eller nedåt pekar $\\vec{c}$?<br>b) Bestäm längden av $\\vec{c}$, med en rutas sida som längdenhet.
+
+<svg viewBox="-4 -4 206 140" width="280" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn a, som pekar tre rutor åt höger och en uppåt, och vektorn b, som pekar en ruta åt höger och fyra nedåt."><line x1="0" y1="0" x2="0" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="198" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="198" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="198" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="198" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="198" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="198" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="44.0" x2="78.5" y2="25.2" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(88.0,22.0) rotate(-18.4)" fill="#1f2530"/><text x="50.9" y="25.7" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><line x1="46.9" y1="12.7" x2="54.9" y2="12.7" stroke="#1f2530" stroke-width="1"/><polygon points="57.9,12.7 53.9,10.7 53.9,14.7" fill="#1f2530"/><line x1="132.0" y1="22.0" x2="151.6" y2="100.3" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(154.0,110.0) rotate(76.0)" fill="#1f2530"/><text x="130.4" y="74.2" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><line x1="126.4" y1="61.2" x2="134.4" y2="61.2" stroke="#1f2530" stroke-width="1"/><polygon points="137.4,61.2 133.4,59.2 133.4,63.2" fill="#1f2530"/></svg>`,
+            answer: { value: 2.5, unit: 'rutor', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 2, unit: 'rutor', etikett: 'åt vänster' },
+                { del: 'a', value: 1.5, unit: 'rutor', etikett: 'uppåt' },
+                { del: 'b', value: 2.5, unit: 'rutor', etikett: 'längd' },
+            ],
+            solution: `**Insikten:** att summan är nollvektorn betyder att kedjan $\\vec{a}$, $\\vec{b}$, $2\\vec{c}$ (spets mot start) slutar exakt där den började. Kedjan sluter sig och bildar en triangel.
+
+**a)** Lägg $\\vec{a}$ och $\\vec{b}$ efter varandra:
+
+- $\\vec{a}$: 3 åt höger och 1 uppåt.
+- $\\vec{b}$: 1 åt höger och 4 nedåt.
+
+Efter de två vektorerna har vi kommit $3 + 1 = 4$ rutor åt höger och $4 - 1 = 3$ rutor nedåt. För att kedjan ska sluta sig måste $2\\vec{c}$ gå tillbaka till startpunkten, alltså 4 rutor åt vänster och 3 rutor uppåt.
+
+$\\vec{c}$ är hälften så lång som $2\\vec{c}$ och har samma riktning: $\\dfrac{4}{2} = 2$ rutor åt vänster och $\\dfrac{3}{2} = 1{,}5$ rutor uppåt.
+
+**Svar:** $\\vec{c}$ pekar 2 rutor åt vänster och 1,5 rutor uppåt.
+
+**b)** Komposanterna är vinkelräta kateter med $\\vec{c}$ som hypotenusa:
+
+$$ |\\vec{c}|^2 = 2^2 + 1{,}5^2 = 4 + 2{,}25 = 6{,}25 $$
+
+$$ |\\vec{c}| = \\sqrt{6{,}25} = 2{,}5 $$
+
+Kontroll: $2\\vec{c}$ ska då vara 5 rutor lång, och $4^2 + 3^2 = 25 = 5^2$ stämmer.
+
+**Svar:** 2,5 rutor`,
+        },
+        {
+            level: 3,
+            question: `Visa, med en figur och ett resonemang, att $\\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}$ för alla vektorer $\\vec{u}$ och $\\vec{v}$ som inte är parallella.`,
+            solution: `Lägg båda vektorsummorna med samma startpunkt $O$.
+
+<svg viewBox="10 22 272 158" width="369" height="214" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parallellogram. Längs den undre vägen går u och sedan v, längs den övre vägen v och sedan u. Båda vägarna börjar i O och slutar i S, och den röda resultanten går rakt från O till S."><line x1="30.0" y1="160.0" x2="190.2" y2="131.7" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(200.0,130.0) rotate(-10.0)" fill="#1f2530"/><text x="115.0" y="167.0" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="111.0" y1="154.0" x2="119.0" y2="154.0" stroke="#1f2530" stroke-width="1"/><polygon points="122.0,154.0 118.0,152.0 118.0,156.0" fill="#1f2530"/><line x1="200.0" y1="130.0" x2="254.9" y2="38.6" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(260.0,30.0) rotate(-59.0)" fill="#1f2530"/><text x="256.0" y="82.0" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="252.0" y1="69.0" x2="260.0" y2="69.0" stroke="#1f2530" stroke-width="1"/><polygon points="263.0,69.0 259.0,67.0 259.0,71.0" fill="#1f2530"/><line x1="30.0" y1="160.0" x2="84.9" y2="68.6" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(90.0,60.0) rotate(-59.0)" fill="#2563c9"/><text x="48.0" y="104.0" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">v</tspan></text><line x1="44.0" y1="91.0" x2="52.0" y2="91.0" stroke="#2563c9" stroke-width="1"/><polygon points="55.0,91.0 51.0,89.0 51.0,93.0" fill="#2563c9"/><line x1="90.0" y1="60.0" x2="250.2" y2="31.7" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(260.0,30.0) rotate(-10.0)" fill="#2563c9"/><text x="170.0" y="38.0" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">u</tspan></text><line x1="166.0" y1="25.0" x2="174.0" y2="25.0" stroke="#2563c9" stroke-width="1"/><polygon points="177.0,25.0 173.0,23.0 173.0,27.0" fill="#2563c9"/><line x1="30.0" y1="160.0" x2="251.3" y2="34.9" stroke="#c8324a" stroke-width="2.6" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(260.0,30.0) rotate(-29.5)" fill="#c8324a"/><text x="175" y="115" font-size="14" text-anchor="middle" fill="#c8324a">resultant</text><circle cx="30" cy="160" r="2.8" fill="#1f2530"/><text x="18" y="164" font-size="14" text-anchor="middle" fill="#1f2530">O</text><circle cx="260" cy="30" r="2.8" fill="#1f2530"/><text x="273" y="42" font-size="14" text-anchor="middle" fill="#1f2530">S</text></svg>
+
+**Vägen $\\vec{u} + \\vec{v}$** (svart): från $O$ följer vi $\\vec{u}$ och parallellförflyttar sedan $\\vec{v}$ så att den börjar vid spetsen av $\\vec{u}$. Kalla slutpunkten $S$.
+
+**Vägen $\\vec{v} + \\vec{u}$** (blå): från $O$ följer vi först $\\vec{v}$ och därefter $\\vec{u}$.
+
+Fyrhörningen som bildas har två motstående sidor som båda är representanter för $\\vec{u}$, alltså lika långa och parallella. En fyrhörning där två motstående sidor är parallella och lika långa är en parallellogram. Därför är också de två andra sidorna, som båda är representanter för $\\vec{v}$, parallella och lika långa, och de två vägarna möts i parallellogrammens fjärde hörn. Båda vägarna slutar alltså i samma punkt $S$.
+
+Resultanten är vektorn från startpunkt till slutpunkt. Båda summorna har startpunkten $O$ och slutpunkten $S$, så de har samma längd och samma riktning:
+
+$$ \\vec{u} + \\vec{v} = \\overrightarrow{OS} = \\vec{v} + \\vec{u} $$
+
+Resonemanget använder inga särskilda längder eller vinklar och gäller därför för alla icke parallella vektorer. (För parallella vektorer ligger hela kedjan på en linje och längderna adderas eller subtraheras i valfri ordning, så likheten gäller även då.)
+
+**Svar:** Båda summorna leder från $O$ till parallellogrammens motstående hörn $S$, så $\\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}$.`,
+        },
+        {
+            level: 3,
+            question: `Visa att $2(\\vec{u} + \\vec{v}) = 2\\vec{u} + 2\\vec{v}$ för två vektorer $\\vec{u}$ och $\\vec{v}$ som inte är parallella.`,
+            solution: `Gör en figur med polygonmetoden i två storlekar.
+
+**Den lilla triangeln:** börja i punkten $O$, gå längs $\\vec{u}$ till punkten $P$ och sedan längs $\\vec{v}$ till punkten $Q$. Då är $\\overrightarrow{OQ} = \\vec{u} + \\vec{v}$.
+
+**Den stora triangeln:** börja i samma punkt $O$, gå längs $2\\vec{u}$ till $P'$ och sedan längs $2\\vec{v}$ till $Q'$. Då är $\\overrightarrow{OQ'} = 2\\vec{u} + 2\\vec{v}$.
+
+Jämför trianglarna $OPQ$ och $OP'Q'$:
+
+- $OP' = 2 \\cdot OP$, och $P'$ ligger på samma stråle från $O$ som $P$, eftersom $2\\vec{u}$ har samma riktning som $\\vec{u}$.
+- $P'Q' = 2 \\cdot PQ$, och $P'Q'$ är parallell med $PQ$, eftersom $2\\vec{v}$ har samma riktning som $\\vec{v}$.
+- Vinkeln vid $P$ och vinkeln vid $P'$ är lika stora (likbelägna vinklar vid parallella linjer).
+
+Två sidor i den stora triangeln är dubbelt så långa som motsvarande sidor i den lilla, och vinklarna mellan dem är lika. Trianglarna är därför likformiga med skalan 2. Då gäller att
+
+- $OQ' = 2 \\cdot OQ$, alltså är $\\overrightarrow{OQ'}$ dubbelt så lång som $\\overrightarrow{OQ}$, och
+- vinkeln vid $O$ är gemensam, så $Q'$ ligger på samma stråle från $O$ som $Q$, och $\\overrightarrow{OQ'}$ har samma riktning som $\\overrightarrow{OQ}$.
+
+En vektor som är dubbelt så lång som $\\overrightarrow{OQ}$ och har samma riktning är $2\\,\\overrightarrow{OQ}$. Alltså är
+
+$$ 2\\vec{u} + 2\\vec{v} = \\overrightarrow{OQ'} = 2\\,\\overrightarrow{OQ} = 2(\\vec{u} + \\vec{v}) $$
+
+Resonemanget bygger bara på likformighet och gäller därför för alla icke parallella vektorer. Samma bevis fungerar med vilken positiv faktor som helst i stället för 2.
+
+**Svar:** Trianglarna $OPQ$ och $OP'Q'$ är likformiga med skalan 2, så resultanten $2\\vec{u} + 2\\vec{v}$ är dubbelt så lång som $\\vec{u} + \\vec{v}$ och har samma riktning, det vill säga $2(\\vec{u} + \\vec{v}) = 2\\vec{u} + 2\\vec{v}$.`,
+        },
+        {
+            level: 3,
+            question: `I triangeln $ABC$ är $M$ mittpunkten på sidan $BC$. Visa att $\\overrightarrow{AM} = \\dfrac{1}{2}\\left(\\overrightarrow{AB} + \\overrightarrow{AC}\\right)$.
+
+<svg viewBox="10 10 280 182" width="380" height="247" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC. Punkten M ligger mitt på sidan BC, vilket visas med ett streck på var och en av de två lika långa delarna BM och MC. En streckad linje går från A till M."><polygon points="30,160 270,170 200,30" fill="rgba(37,99,201,0.06)" stroke="#1f2530" stroke-width="1.4" stroke-linejoin="round"/><line x1="30" y1="160" x2="235" y2="100" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="248.0" y1="137.2" x2="257.0" y2="132.8" stroke="#1f2530" stroke-width="1.4"/><line x1="213.0" y1="67.2" x2="222.0" y2="62.8" stroke="#1f2530" stroke-width="1.4"/><circle cx="30" cy="160" r="2.8" fill="#1f2530"/><text x="18" y="166" font-size="14" text-anchor="middle" fill="#1f2530">A</text><circle cx="270" cy="170" r="2.8" fill="#1f2530"/><text x="282" y="178" font-size="14" text-anchor="middle" fill="#1f2530">B</text><circle cx="200" cy="30" r="2.8" fill="#1f2530"/><text x="200" y="21" font-size="14" text-anchor="middle" fill="#1f2530">C</text><circle cx="235" cy="100" r="2.8" fill="#1f2530"/><text x="249" y="100" font-size="14" text-anchor="middle" fill="#1f2530">M</text></svg>`,
+            solution: `Vi tar oss från $A$ till $M$ på två olika vägar och använder polygonmetoden.
+
+**Via $B$:** först från $A$ till $B$, sedan från $B$ till $M$:
+
+$$ \\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{BM} \\tag{1} $$
+
+**Via $C$:** först från $A$ till $C$, sedan från $C$ till $M$:
+
+$$ \\overrightarrow{AM} = \\overrightarrow{AC} + \\overrightarrow{CM} \\tag{2} $$
+
+Eftersom $M$ är mittpunkten på $BC$ är $BM$ och $CM$ lika långa. De ligger på samma linje men pekar åt motsatta håll, mot $M$ från var sitt håll. Alltså är
+
+$$ \\overrightarrow{CM} = -\\overrightarrow{BM} $$
+
+Insättning av detta i (2), $\\overrightarrow{AM} = \\overrightarrow{AC} + \\overrightarrow{CM}$, ger
+
+$$ \\overrightarrow{AM} = \\overrightarrow{AC} + \\left(-\\overrightarrow{BM}\\right) $$
+
+Addera nu leden i (1), $\\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{BM}$, och i den nya likheten:
+
+$$ \\overrightarrow{AM} + \\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{BM} + \\overrightarrow{AC} + \\left(-\\overrightarrow{BM}\\right) $$
+
+$\\overrightarrow{BM}$ och $-\\overrightarrow{BM}$ tar ut varandra: i en kedja går den ena vektorn tillbaka exakt dit den andra startade. Kvar blir
+
+$$ 2\\,\\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{AC} $$
+
+Multiplicera båda led med $\\dfrac{1}{2}$:
+
+$$ \\overrightarrow{AM} = \\dfrac{1}{2}\\left(\\overrightarrow{AB} + \\overrightarrow{AC}\\right) $$
+
+Beviset använder inga särskilda längder eller vinklar, så sambandet gäller i varje triangel.
+
+**Svar:** Två vägar från $A$ till $M$ ger tillsammans $2\\,\\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{AC}$, eftersom bidragen från $B$ och $C$ till $M$ tar ut varandra. Därmed är $\\overrightarrow{AM} = \\dfrac{1}{2}\\left(\\overrightarrow{AB} + \\overrightarrow{AC}\\right)$.`,
+        },
+        {
+            level: 3,
+            question: `Vektorn $\\vec{u}$ har längden 3 och vektorn $\\vec{v}$ har längden 4. Båda vektorerna pekar längs linjerna i ett rutnät, det vill säga åt höger, åt vänster, uppåt eller nedåt.<br>a) Undersök vilka längder resultanten $\\vec{u} + \\vec{v}$ kan ha. Motivera att du har hittat alla.<br>b) En tredje vektor $\\vec{w}$ pekar också längs rutnätets linjer och väljs så att $\\vec{u} + \\vec{v} + \\vec{w}$ blir nollvektorn. Vilka längder kan $\\vec{w}$ ha? Motivera.`,
+            answer: { value: 7, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', values: [1, 5, 7], unit: '', etikett: 'längd' },
+                { del: 'b', values: [1, 7], unit: '', etikett: 'längd' },
+            ],
+            solution: `**a)** Varje vektor kan peka åt fyra håll, så det finns $4 \\cdot 4 = 16$ kombinationer. Det som avgör resultanten är bara hur $\\vec{v}$ pekar **i förhållande till** $\\vec{u}$, och det finns tre möjligheter:
+
+**Samma riktning** (till exempel båda åt höger). Kedjan ligger på en linje och längderna läggs efter varandra:
+
+$$ 3 + 4 = 7 $$
+
+**Motsatt riktning** (till exempel $\\vec{u}$ åt höger och $\\vec{v}$ åt vänster). $\\vec{v}$ går tillbaka längs $\\vec{u}$ och förbi startpunkten:
+
+$$ 4 - 3 = 1 $$
+
+**Vinkelräta** (till exempel $\\vec{u}$ åt höger och $\\vec{v}$ uppåt). Vektorerna är kateter i en rätvinklig triangel där resultanten är hypotenusan. Med resultantens längd $r$:
+
+$$ r^2 = 3^2 + 4^2 = 9 + 16 = 25 $$
+
+$$ r = \\sqrt{25} = 5 $$
+
+Två riktningar längs rutnätets linjer är alltid antingen lika, motsatta eller vinkelräta. Varje av de 16 kombinationerna hör alltså till något av de tre fallen, och fler längder finns inte.
+
+**Svar:** 1, 5 eller 7
+
+**b)** Att summan är nollvektorn betyder att kedjan $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ (spets mot start) slutar där den började. $\\vec{w}$ måste alltså gå från spetsen av $\\vec{v}$ tillbaka till startpunkten: den är lika lång som resultanten $\\vec{u} + \\vec{v}$ och har motsatt riktning.
+
+$\\vec{w}$ ska peka längs rutnätets linjer, och då måste resultanten $\\vec{u} + \\vec{v}$ också göra det. Gå igenom de tre fallen från a):
+
+- **Samma riktning:** resultanten ligger längs en linje i rutnätet och har längden 7. $\\vec{w}$ med längden 7, åt motsatt håll, sluter kedjan.
+- **Motsatt riktning:** resultanten ligger längs en linje och har längden 1. $\\vec{w}$ med längden 1 sluter kedjan.
+- **Vinkelräta:** resultanten går 3 rutor i en riktning och 4 rutor vinkelrätt mot den, alltså snett över rutnätet. En vektor längs rutnätets linjer kan aldrig gå tillbaka den vägen, så det fallet är uteslutet.
+
+Fler fall finns inte enligt a).
+
+**Svar:** 1 eller 7`,
+        },
+        {
+            level: 3,
+            question: `Vektorn $\\vec{u}$ pekar $a$ rutor åt höger och $b$ rutor uppåt, där $a$ och $b$ är positiva tal. Vektorn $\\vec{v}$ får man genom att vrida $\\vec{u}$ $90^\\circ$ moturs kring sin startpunkt.<br>a) Hur många rutor åt höger eller vänster och uppåt eller nedåt pekar $\\vec{v}$? Svara med $a$ och $b$.<br>b) Bestäm ett exakt uttryck för längden av $\\vec{u} + \\vec{v}$, uttryckt i $a$ och $b$ med en rutas sida som längdenhet.<br>c) Visa att vinkeln mellan $\\vec{u}$ och $\\vec{u} + \\vec{v}$ alltid är $45^\\circ$.
+
+<svg viewBox="-4 -4 206 140" width="280" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn u, som pekar a rutor åt höger och b rutor uppåt. De två delarna a och b är utritade som streckade linjer."><line x1="0" y1="0" x2="0" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="198" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="198" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="198" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="198" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="198" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="198" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="110" x2="154" y2="110" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="154" y1="110" x2="154" y2="66" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="44" y1="110" x2="145" y2="69.6" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(154,66) rotate(-21.8)" fill="#1f2530"/><text x="92" y="76" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="88" y1="63" x2="96" y2="63" stroke="#1f2530" stroke-width="1"/><polygon points="99,63 95,61 95,65" fill="#1f2530"/><text x="99" y="127" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="166" y="93" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text></svg>`,
+            solution: `**a)** Se $\\vec{u}$ som hypotenusan i en rätvinklig triangel med en vågrät katet $a$ (åt höger) och en lodrät katet $b$ (uppåt), som i figuren. När vektorn vrids $90^\\circ$ moturs vrids hela triangeln med:
+
+- Kateten $a$, som pekade åt höger, pekar efter vridningen uppåt. Längden är fortfarande $a$.
+- Kateten $b$, som pekade uppåt, pekar efter vridningen åt vänster. Längden är fortfarande $b$.
+
+**Svar:** $\\vec{v}$ pekar $b$ rutor åt vänster och $a$ rutor uppåt.
+
+**b)** En vridning ändrar inte längden, så $\\vec{v}$ är lika lång som $\\vec{u}$. Pythagoras sats ger längden av $\\vec{u}$:
+
+$$ |\\vec{u}| = \\sqrt{a^2 + b^2} $$
+
+Vridningen är $90^\\circ$, så $\\vec{u}$ och $\\vec{v}$ är vinkelräta. Läggs de i en kedja med polygonmetoden bildar de kateterna i en rätvinklig triangel där $\\vec{u} + \\vec{v}$ är hypotenusan. Båda kateterna har längden $\\sqrt{a^2 + b^2}$, och Pythagoras sats ger
+
+$$ |\\vec{u} + \\vec{v}|^2 = \\left(\\sqrt{a^2 + b^2}\\right)^2 + \\left(\\sqrt{a^2 + b^2}\\right)^2 = 2(a^2 + b^2) $$
+
+$$ |\\vec{u} + \\vec{v}| = \\sqrt{2(a^2 + b^2)} $$
+
+Kontroll med $a = 2$ och $b = 1$: enligt a) pekar $\\vec{v}$ då 1 ruta åt vänster och 2 uppåt, så $\\vec{u} + \\vec{v}$ pekar $2 - 1 = 1$ ruta åt höger och $1 + 2 = 3$ rutor uppåt. Längden blir $\\sqrt{1^2 + 3^2} = \\sqrt{10}$, och uttrycket ger $\\sqrt{2(2^2 + 1^2)} = \\sqrt{10}$.
+
+**Svar:** $|\\vec{u} + \\vec{v}| = \\sqrt{2(a^2 + b^2)}$
+
+**c)** Triangeln från b) har två lika långa kateter, $\\vec{u}$ och $\\vec{v}$, och är alltså likbent. Den räta vinkeln ligger mellan kateterna, så de två andra vinklarna är tillsammans
+
+$$ 180^\\circ - 90^\\circ = 90^\\circ $$
+
+I en likbent triangel är basvinklarna lika stora, så var och en av dem är
+
+$$ \\dfrac{90^\\circ}{2} = 45^\\circ $$
+
+En av basvinklarna ligger vid startpunkten, mellan kateten $\\vec{u}$ och hypotenusan $\\vec{u} + \\vec{v}$. Resonemanget använder inga särskilda värden på $a$ och $b$, så vinkeln mellan $\\vec{u}$ och $\\vec{u} + \\vec{v}$ är $45^\\circ$ för alla positiva $a$ och $b$.
+
+**Svar:** Triangeln som $\\vec{u}$, $\\vec{v}$ och $\\vec{u} + \\vec{v}$ bildar är rätvinklig och likbent, så vinkeln mellan $\\vec{u}$ och $\\vec{u} + \\vec{v}$ är alltid $45^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar en regelbunden sexhörning $ABCDEF$ med medelpunkten $O$. Vektorerna $\\vec{u} = \\overrightarrow{AB}$ och $\\vec{v} = \\overrightarrow{BC}$ är utritade. Uttryck vektorerna nedan i $\\vec{u}$ och $\\vec{v}$, och motivera varje steg.<br>a)&nbsp;$\\overrightarrow{AD}$&emsp;&emsp;b)&nbsp;$\\overrightarrow{AE}$
+
+<svg viewBox="40 14 220 192" width="321" height="280" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En regelbunden sexhörning ABCDEF med medelpunkten O. Hörnen ligger i ordningen A till vänster, B och C upptill, D till höger, E och F nedtill. Vektorn u går längs sidan från A till B och vektorn v längs sidan från B till C."><polygon points="70,110 110,40.7 190,40.7 230,110 190,179.3 110,179.3" fill="rgba(37,99,201,0.06)" stroke="#1f2530" stroke-width="1.4" stroke-linejoin="round"/><line x1="70" y1="110" x2="105.2" y2="49.1" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(110,40.7) rotate(-60)" fill="#2563c9"/><line x1="110" y1="40.7" x2="180.3" y2="40.7" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(190,40.7) rotate(0)" fill="#2563c9"/><circle cx="70" cy="110" r="2.8" fill="#1f2530"/><text x="56" y="115" font-size="14" text-anchor="middle" fill="#1f2530">A</text><text x="103" y="33.6" font-size="14" text-anchor="middle" fill="#1f2530">B</text><text x="197" y="33.6" font-size="14" text-anchor="middle" fill="#1f2530">C</text><circle cx="230" cy="110" r="2.8" fill="#1f2530"/><text x="244" y="115" font-size="14" text-anchor="middle" fill="#1f2530">D</text><circle cx="190" cy="179.3" r="2.8" fill="#1f2530"/><text x="197" y="196.4" font-size="14" text-anchor="middle" fill="#1f2530">E</text><circle cx="110" cy="179.3" r="2.8" fill="#1f2530"/><text x="103" y="196.4" font-size="14" text-anchor="middle" fill="#1f2530">F</text><circle cx="150" cy="110" r="2.8" fill="#1f2530"/><text x="162" y="115" font-size="14" text-anchor="middle" fill="#1f2530">O</text><text x="74.4" y="71.4" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">u</tspan></text><line x1="70.4" y1="58.4" x2="78.4" y2="58.4" stroke="#2563c9" stroke-width="1"/><polygon points="81.4,58.4 77.4,56.4 77.4,60.4" fill="#2563c9"/><text x="150" y="28.7" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">v</tspan></text><line x1="146" y1="15.7" x2="154" y2="15.7" stroke="#2563c9" stroke-width="1"/><polygon points="157,15.7 153,13.7 153,17.7" fill="#2563c9"/></svg>`,
+            solution: `En regelbunden sexhörning består av sex liksidiga trianglar med ett gemensamt hörn i medelpunkten $O$. Alla sidor i sexhörningen och alla avstånd från $O$ till hörnen är därför lika långa, och vinklarna vid $O$ är $60^\\circ$ vardera.
+
+**a)** Fyrhörningen $ABCO$ består av de liksidiga trianglarna $OAB$ och $OBC$, så dess fyra sidor $AB$, $BC$, $CO$ och $OA$ är lika långa. En fyrhörning med fyra lika långa sidor är en romb, och i en romb är motstående sidor parallella. Sidorna $AO$ och $BC$ är alltså parallella och lika långa, och båda pekar åt höger i figuren. Därför är
+
+$$ \\overrightarrow{AO} = \\overrightarrow{BC} = \\vec{v} $$
+
+Vinkeln $AOD$ är $3 \\cdot 60^\\circ = 180^\\circ$, så $A$, $O$ och $D$ ligger på en linje, och $OD$ är lika lång som $AO$. Alltså är också $\\overrightarrow{OD} = \\vec{v}$. Polygonmetoden ger
+
+$$ \\overrightarrow{AD} = \\overrightarrow{AO} + \\overrightarrow{OD} = \\vec{v} + \\vec{v} = 2\\vec{v} $$
+
+**Svar:** $\\overrightarrow{AD} = 2\\vec{v}$
+
+**b)** Gå först från $A$ till $D$ och sedan längs sidan $DE$:
+
+$$ \\overrightarrow{AE} = \\overrightarrow{AD} + \\overrightarrow{DE} $$
+
+Vektorn $\\overrightarrow{DE}$ bestäms genom en omväg via $O$. På samma sätt som i a) ligger $O$ mitt på diagonalerna $AD$ och $BE$. Därför är $\\overrightarrow{DO} = \\overrightarrow{OA}$ och $\\overrightarrow{OE} = \\overrightarrow{BO}$, och polygonmetoden ger
+
+$$ \\overrightarrow{DE} = \\overrightarrow{DO} + \\overrightarrow{OE} = \\overrightarrow{OA} + \\overrightarrow{BO} $$
+
+Ordningen i en vektorsumma spelar ingen roll, och kedjan $B \\to O \\to A$ går från $B$ till $A$:
+
+$$ \\overrightarrow{OA} + \\overrightarrow{BO} = \\overrightarrow{BO} + \\overrightarrow{OA} = \\overrightarrow{BA} $$
+
+$\\overrightarrow{BA}$ är lika lång som $\\vec{u}$ men pekar åt motsatt håll, alltså är $\\overrightarrow{DE} = -\\vec{u}$. Insättning ger
+
+$$ \\overrightarrow{AE} = 2\\vec{v} + (-\\vec{u}) = -\\vec{u} + 2\\vec{v} $$
+
+Rimligt: $2\\vec{v}$ tar oss från $A$ till $D$, och $-\\vec{u}$ pekar snett nedåt åt vänster, precis som sidan $DE$ i figuren.
+
+**Svar:** $\\overrightarrow{AE} = -\\vec{u} + 2\\vec{v}$`,
         },
     ],
 
@@ -122293,7 +127820,7 @@ Sedan används polygonmetoden som vanligt.
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `$\\vec{u}$ pekar 7 rutor åt höger och $\\vec{v}$ pekar 3 rutor åt höger. Hur lång blir $\\vec{w} = \\vec{u} - \\vec{v}$ och åt vilket håll pekar den?`,
             choices: [
                 `4 rutor åt vänster`,
@@ -122314,26 +127841,26 @@ $$ 7 - 3 = 4\\ \\text{rutor åt höger} $$
             level: 2,
             question: `$\\vec{u}$ pekar 4 rutor åt höger och $\\vec{v}$ pekar 3 rutor uppåt. Hur lång blir $\\vec{w} = \\vec{u} - \\vec{v}$?`,
             answer: { value: 5, unit: 'rutor' },
-            solution: `$-\\vec{v}$ pekar 3 rutor NEDÅT. Kedjan blir 4 åt höger + 3 nedåt — en rätvinklig triangel:
+            solution: `$-\\vec{v}$ pekar 3 rutor NEDÅT. Kedjan blir 4 åt höger + 3 nedåt, alltså en rätvinklig triangel:
 
 $$ |\\vec{w}|^2 = 4^2 + 3^2 = 25 \\qquad |\\vec{w}| = 5\\ \\text{rutor} $$
 
-(Notera att $|\\vec{u} - \\vec{v}| = |\\vec{u} + \\vec{v}| = 5$ här — vinkelräta vektorer ger samma längd åt båda hållen, men riktningarna skiljer.)
+(Notera att $|\\vec{u} - \\vec{v}| = |\\vec{u} + \\vec{v}| = 5$ här: vinkelräta vektorer ger samma längd åt båda hållen, men riktningarna skiljer.)
 
 **Svar:** 5 rutor`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 1,
             question: `Två vektorer är lika långa: $|\\vec{u}| = |\\vec{v}| = 6$. Vad gäller för $\\vec{w} = \\vec{u} - \\vec{v}$ om $\\vec{u}$ och $\\vec{v}$ har SAMMA riktning?`,
             choices: [
                 `$|\\vec{w}| = 12$`,
                 `$|\\vec{w}| = 6$`,
-                `$\\vec{w}$ blir nollvektorn — längden är 0`,
+                `$\\vec{w}$ blir nollvektorn, längden är 0`,
                 `Subtraktionen är inte definierad`,
             ],
             correct: 2,
-            solution: `**Insikten:** subtraktion av två identiska vektorer tar ut allt — precis som $a - a = 0$ för tal.
+            solution: `**Insikten:** subtraktion av två identiska vektorer tar ut allt, precis som $a - a = 0$ för tal.
 
 $\\vec{u}$ och $\\vec{v}$ har samma längd OCH samma riktning, det vill säga $\\vec{u} = \\vec{v}$. Kedjan blir: gå 6 steg åt ett håll ($\\vec{u}$), sedan 6 steg rakt tillbaka ($-\\vec{v}$). Start- och slutpunkt sammanfaller:
 
@@ -122343,7 +127870,545 @@ $$ \\vec{w} = \\vec{u} - \\vec{u} = \\vec{0} \\qquad |\\vec{w}| = 0 $$
 
 **Svar:** Nollvektorn, längd 0.
 
-**Generell slutsats:** $|\\vec{u} - \\vec{v}|$ mäter SKILLNADEN mellan vektorerna — 0 när de är lika, störst ($|u|+|v|$) när de är motsatta. Jämför gärna med kraftjämvikt i fysiken.`,
+**Generell slutsats:** $|\\vec{u} - \\vec{v}|$ mäter SKILLNADEN mellan vektorerna: 0 när de är lika, störst ($|u|+|v|$) när de är motsatta. Jämför gärna med kraftjämvikt i fysiken.`,
+        },
+        // ── Nivå 1 (Grund), nya ─────────
+        {
+            level: 1,
+            question: `Figuren visar vektorerna $\\vec{u}$ och $\\vec{v}$ samt fyra blå vektorer.
+
+<svg viewBox="-4 -4 448 206" width="608" height="280" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn u, som pekar fyra rutor åt höger och en uppåt, vektorn v, som pekar en ruta åt höger och tre uppåt, och fyra blå vektorer p, q, r och s."><line x1="0" y1="0" x2="0" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="0" x2="242" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="286" y1="0" x2="286" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308" y1="0" x2="308" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="330" y1="0" x2="330" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="352" y1="0" x2="352" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="374" y1="0" x2="374" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="396" y1="0" x2="396" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="418" y1="0" x2="418" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="440" y1="0" x2="440" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="440" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="440" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="440" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="440" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="440" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="440" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="440" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="154" x2="440" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="440" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="198" x2="440" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="132.0" x2="100.3" y2="112.4" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(110.0,110.0) rotate(-14.0)" fill="#1f2530"/><text x="59.3" y="113.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="58.8" y1="100.4" x2="66.8" y2="100.4" stroke="#1f2530" stroke-width="1"/><polygon points="69.8,100.4 65.8,98.4 65.8,102.4" fill="#1f2530"/><line x1="154.0" y1="176.0" x2="172.8" y2="119.5" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(176.0,110.0) rotate(-71.6)" fill="#1f2530"/><text x="173.8" y="152.1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="173.3" y1="139.1" x2="181.3" y2="139.1" stroke="#1f2530" stroke-width="1"/><polygon points="184.3,139.1 180.3,137.1 180.3,141.1" fill="#1f2530"/><line x1="22.0" y1="66.0" x2="79.7" y2="27.5" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(88.0,22.0) rotate(-33.7)" fill="#2563c9"/><text x="44.3" y="38.2" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">p</tspan></text><line x1="43.8" y1="25.2" x2="51.8" y2="25.2" stroke="#2563c9" stroke-width="1"/><polygon points="54.8,25.2 50.8,23.2 50.8,27.2" fill="#2563c9"/><line x1="220.0" y1="176.0" x2="322.2" y2="94.2" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(330.0,88.0) rotate(-38.7)" fill="#2563c9"/><text x="279.6" y="147.2" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">q</tspan></text><line x1="279.1" y1="134.2" x2="287.1" y2="134.2" stroke="#2563c9" stroke-width="1"/><polygon points="290.1,134.2 286.1,132.2 286.1,136.2" fill="#2563c9"/><line x1="418.0" y1="154.0" x2="360.3" y2="115.5" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(352.0,110.0) rotate(-146.3)" fill="#2563c9"/><text x="388.7" y="126.2" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">r</tspan></text><line x1="388.2" y1="113.2" x2="396.2" y2="113.2" stroke="#2563c9" stroke-width="1"/><polygon points="399.2,113.2 395.2,111.2 395.2,115.2" fill="#2563c9"/><line x1="220.0" y1="22.0" x2="277.7" y2="60.5" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(286.0,66.0) rotate(33.7)" fill="#2563c9"/><text x="256.7" y="38.2" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">s</tspan></text><line x1="256.2" y1="25.2" x2="264.2" y2="25.2" stroke="#2563c9" stroke-width="1"/><polygon points="267.2,25.2 263.2,23.2 263.2,27.2" fill="#2563c9"/></svg>
+
+Vilken av de blå vektorerna är $\\vec{u} - \\vec{v}$?`,
+            choices: [
+                `$\\vec{p}$`,
+                `$\\vec{q}$`,
+                `$\\vec{r}$`,
+                `$\\vec{s}$`,
+            ],
+            correct: 3,
+            solution: `Vi skriver om subtraktionen som en addition:
+
+$$ \\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v}) $$
+
+$\\vec{u}$ går 4 rutor åt höger och 1 ruta uppåt. $\\vec{v}$ går 1 ruta åt höger och 3 rutor uppåt, så den motsatta vektorn $-\\vec{v}$ går 1 ruta åt vänster och 3 rutor nedåt.
+
+Vi parallellförflyttar $-\\vec{v}$ till spetsen av $\\vec{u}$ och följer kedjan:
+
+- i sidled: 4 åt höger och 1 åt vänster ger 3 åt höger
+- i höjdled: 1 uppåt och 3 nedåt ger 2 nedåt
+
+Resultanten går alltså 3 rutor åt höger och 2 rutor nedåt. Det gör $\\vec{s}$.
+
+$\\vec{q}$ är $\\vec{u} + \\vec{v}$, och $\\vec{r}$ är $\\vec{v} - \\vec{u}$, som pekar åt motsatt håll mot rätt svar.
+
+**Svar:** $\\vec{s}$`,
+        },
+        {
+            level: 1,
+            question: `Vektorn $\\vec{u}$ pekar 2 rutor åt höger och 5 rutor uppåt. Vektorn $\\vec{v}$ pekar 4 rutor åt höger och 1 ruta nedåt.<br>a) Hur många rutor åt höger eller vänster och hur många uppåt eller nedåt pekar $\\vec{u} - \\vec{v}$?<br>b) Hur många rutor åt höger eller vänster och hur många uppåt eller nedåt pekar $\\vec{v} - \\vec{u}$?`,
+            answer: { value: 6, unit: 'rutor', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 2, unit: 'rutor', etikett: 'åt vänster' },
+                { del: 'a', value: 6, unit: 'rutor', etikett: 'uppåt' },
+                { del: 'b', value: 2, unit: 'rutor', etikett: 'åt höger' },
+                { del: 'b', value: 6, unit: 'rutor', etikett: 'nedåt' },
+            ],
+            solution: `**a)** Vi skriver om subtraktionen som en addition: $\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$. Den motsatta vektorn $-\\vec{v}$ är lika lång som $\\vec{v}$ men motriktad, så den pekar 4 rutor åt vänster och 1 ruta uppåt.
+
+Först $\\vec{u}$, sedan $-\\vec{v}$:
+
+- i sidled: 2 åt höger och 4 åt vänster ger $2 - 4 = -2$, alltså 2 åt vänster
+- i höjdled: 5 uppåt och 1 uppåt ger $5 + 1 = 6$ uppåt
+
+**Svar:** 2 rutor åt vänster och 6 rutor uppåt.
+
+**b)** Nu är det $\\vec{u}$ som dras bort: $\\vec{v} - \\vec{u} = \\vec{v} + (-\\vec{u})$. Den motsatta vektorn $-\\vec{u}$ pekar 2 rutor åt vänster och 5 rutor nedåt.
+
+Först $\\vec{v}$, sedan $-\\vec{u}$:
+
+- i sidled: 4 åt höger och 2 åt vänster ger $4 - 2 = 2$ åt höger
+- i höjdled: 1 nedåt och 5 nedåt ger 6 nedåt
+
+Vektorn i b) är lika lång som vektorn i a) men pekar åt motsatt håll. Ordningen spelar alltså roll när vektorer subtraheras.
+
+**Svar:** 2 rutor åt höger och 6 rutor nedåt.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar vektorerna $\\vec{u}$ och $\\vec{v}$.
+
+<svg viewBox="-4 -4 250 184" width="339" height="250" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn u, som pekar fem rutor åt höger och två uppåt, och vektorn v, som pekar två rutor åt höger och sex uppåt."><line x1="0" y1="0" x2="0" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="0" x2="242" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="242" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="242" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="242" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="242" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="242" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="242" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="242" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="154" x2="242" y2="154" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="176" x2="242" y2="176" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="154.0" x2="122.7" y2="113.7" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(132.0,110.0) rotate(-21.8)" fill="#1f2530"/><text x="78.3" y="149.1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="77.8" y1="136.1" x2="85.8" y2="136.1" stroke="#1f2530" stroke-width="1"/><polygon points="88.8,136.1 84.8,134.1 84.8,138.1" fill="#1f2530"/><line x1="154.0" y1="154.0" x2="194.8" y2="31.5" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(198.0,22.0) rotate(-71.6)" fill="#1f2530"/><text x="160.2" y="88.9" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="159.7" y1="75.9" x2="167.7" y2="75.9" stroke="#1f2530" stroke-width="1"/><polygon points="170.7,75.9 166.7,73.9 166.7,77.9" fill="#1f2530"/></svg>
+
+Beräkna längden av $\\vec{u} - \\vec{v}$, med en rutas sida som längdenhet.`,
+            answer: { value: 5, unit: 'rutor', tol: 0.01 },
+            solution: `Vi läser av vektorerna i rutnätet. $\\vec{u}$ går 5 rutor åt höger och 2 uppåt. $\\vec{v}$ går 2 rutor åt höger och 6 uppåt, så $-\\vec{v}$ går 2 åt vänster och 6 nedåt.
+
+$\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$ går därför
+
+- i sidled: $5 - 2 = 3$ rutor åt höger
+- i höjdled: $2 - 6 = -4$, alltså 4 rutor nedåt
+
+Pythagoras sats ger längden:
+
+$$ |\\vec{u} - \\vec{v}|^2 = 3^2 + 4^2 = 9 + 16 = 25 $$
+
+$$ |\\vec{u} - \\vec{v}| = \\sqrt{25} = 5 $$
+
+**Svar:** 5 rutor`,
+        },
+        {
+            level: 1,
+            question: `Vektorn $\\vec{u}$ har längden $5\\ \\mathrm{cm}$ och pekar åt höger. Vektorn $\\vec{v}$ har längden $3\\ \\mathrm{cm}$ och pekar åt vänster. Hur lång är $\\vec{u} - \\vec{v}$, och åt vilket håll pekar den? Ange längden i cm.`,
+            answer: { value: 8, unit: 'cm', tol: 0.01 },
+            solution: `Vi skriver om subtraktionen som en addition:
+
+$$ \\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v}) $$
+
+$\\vec{v}$ pekar åt vänster, så den motsatta vektorn $-\\vec{v}$ pekar åt höger, med samma längd $3\\ \\mathrm{cm}$.
+
+Nu pekar både $\\vec{u}$ och $-\\vec{v}$ åt höger. Lägger vi dem efter varandra adderas längderna:
+
+$$ 5 + 3 = 8 $$
+
+Att svaret blir längre än båda vektorerna är rimligt: när man drar bort en vektor som pekar åt vänster hamnar man längre åt höger.
+
+**Svar:** $8\\ \\mathrm{cm}$ åt höger`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────
+        {
+            level: 2,
+            question: `Figuren visar triangeln $ABC$ i ett rutnät.
+
+<svg viewBox="-4 -4 184 140" width="250" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC i ett rutnät. Vektorerna från A till B och från A till C är ritade som pilar, och sidan BC som en linje. B ligger fem rutor åt höger och en uppåt från A, och C två rutor åt höger och fyra uppåt från A."><line x1="0" y1="0" x2="0" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="176" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="176" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="176" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="176" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="176" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="176" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="88" x2="66" y2="22" stroke="#1f2530" stroke-width="1.6"/><line x1="22.0" y1="110.0" x2="122.2" y2="90.0" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(132.0,88.0) rotate(-11.3)" fill="#1f2530"/><line x1="22.0" y1="110.0" x2="61.5" y2="30.9" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(66.0,22.0) rotate(-63.4)" fill="#1f2530"/><circle cx="22.0" cy="110.0" r="2.8" fill="#1f2530"/><text x="12.0" y="122.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">A</text><circle cx="132.0" cy="88.0" r="2.8" fill="#1f2530"/><text x="144.0" y="98.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">B</text><circle cx="66.0" cy="22.0" r="2.8" fill="#1f2530"/><text x="64.0" y="13.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">C</text></svg>
+
+a) Skriv vektorn $\\overrightarrow{BC}$ uttryckt i $\\overrightarrow{AB}$ och $\\overrightarrow{AC}$.<br>b) Beräkna längden $|\\overrightarrow{BC}|$, med en rutas sida som längdenhet. Avrunda till två decimaler.`,
+            answer: { value: 4.24, unit: 'rutor', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 4.24, unit: 'rutor', tol: 0.01, etikett: `$|\\overrightarrow{BC}|$` },
+            ],
+            solution: `**a)** Vi tar oss från $B$ till $C$ genom att gå en omväg via $A$: först från $B$ till $A$, sedan från $A$ till $C$.
+
+$$ \\overrightarrow{BC} = \\overrightarrow{BA} + \\overrightarrow{AC} $$
+
+Vektorn från $B$ till $A$ är den motsatta vektorn till $\\overrightarrow{AB}$, alltså $\\overrightarrow{BA} = -\\overrightarrow{AB}$. Det ger
+
+$$ \\overrightarrow{BC} = -\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AC} - \\overrightarrow{AB} $$
+
+**Svar:** $\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB}$
+
+**b)** Ur rutnätet: $\\overrightarrow{AC}$ går 2 rutor åt höger och 4 uppåt, och $\\overrightarrow{AB}$ går 5 rutor åt höger och 1 uppåt. Då går $-\\overrightarrow{AB}$ 5 åt vänster och 1 nedåt, och $\\overrightarrow{AC} - \\overrightarrow{AB}$ går
+
+- i sidled: $2 - 5 = -3$, alltså 3 rutor åt vänster
+- i höjdled: $4 - 1 = 3$ rutor uppåt
+
+Det stämmer med figuren: från $B$ till $C$ är det 3 rutor åt vänster och 3 uppåt.
+
+$$ |\\overrightarrow{BC}|^2 = 3^2 + 3^2 = 9 + 9 = 18 $$
+
+$$ |\\overrightarrow{BC}| = \\sqrt{18} \\approx 4{,}24 $$
+
+**Svar:** $\\sqrt{18}$ rutor $\\approx$ 4,24 rutor`,
+        },
+        {
+            level: 2,
+            question: `Vektorerna $\\vec{u}$ och $\\vec{v}$ börjar i samma punkt $O$. Den röda vektorn $\\vec{w}$ går från spetsen av $\\vec{v}$ till spetsen av $\\vec{u}$.
+
+<svg viewBox="-6 -4 186 140" width="252" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Vektorerna u och v börjar i samma punkt O. Den röda streckade vektorn w går från spetsen av v till spetsen av u."><line x1="0" y1="0" x2="0" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="176" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="176" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="176" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="176" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="176" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="176" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="110.0" x2="122.2" y2="90.0" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(132.0,88.0) rotate(-11.3)" fill="#1f2530"/><text x="76.0" y="116.7" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="75.5" y1="103.7" x2="83.5" y2="103.7" stroke="#1f2530" stroke-width="1"/><polygon points="86.5,103.7 82.5,101.7 82.5,105.7" fill="#1f2530"/><line x1="22.0" y1="110.0" x2="61.5" y2="30.9" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(66.0,22.0) rotate(-63.4)" fill="#1f2530"/><text x="28.9" y="65.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="28.4" y1="52.2" x2="36.4" y2="52.2" stroke="#1f2530" stroke-width="1"/><polygon points="39.4,52.2 35.4,50.2 35.4,54.2" fill="#1f2530"/><line x1="66.0" y1="22.0" x2="124.9" y2="80.9" stroke="#c8324a" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="6 4"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(132.0,88.0) rotate(45.0)" fill="#c8324a"/><text x="108.5" y="51.0" font-size="14" text-anchor="start" fill="#c8324a"><tspan font-style="italic">w</tspan></text><line x1="108.0" y1="38.0" x2="116.0" y2="38.0" stroke="#c8324a" stroke-width="1"/><polygon points="119.0,38.0 115.0,36.0 115.0,40.0" fill="#c8324a"/><circle cx="22.0" cy="110.0" r="2.8" fill="#1f2530"/><text x="12.0" y="124.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">O</text></svg>
+
+Vilket uttryck är lika med $\\vec{w}$?`,
+            choices: [
+                `$\\vec{v} - \\vec{u}$`,
+                `$\\vec{u} - \\vec{v}$`,
+                `$\\vec{u} + \\vec{v}$`,
+                `$-\\vec{u} - \\vec{v}$`,
+            ],
+            correct: 1,
+            solution: `Vi går från spetsen av $\\vec{v}$ till spetsen av $\\vec{u}$ genom en omväg via $O$. Först går vi baklänges längs $\\vec{v}$, från spetsen tillbaka till $O$. Det är vektorn $-\\vec{v}$. Sedan går vi längs $\\vec{u}$ från $O$ till spetsen av $\\vec{u}$.
+
+$$ \\vec{w} = -\\vec{v} + \\vec{u} = \\vec{u} + (-\\vec{v}) = \\vec{u} - \\vec{v} $$
+
+Kontroll i rutnätet: $\\vec{u}$ går 5 åt höger och 1 uppåt, $\\vec{v}$ går 2 åt höger och 4 uppåt. Då går $\\vec{u} - \\vec{v}$ i sidled $5 - 2 = 3$ rutor åt höger och i höjdled $1 - 4 = -3$, alltså 3 rutor nedåt. Precis så går den röda pilen.
+
+Minnesregel: när två vektorer börjar i samma punkt går $\\vec{u} - \\vec{v}$ från spetsen av $\\vec{v}$ till spetsen av $\\vec{u}$.
+
+**Svar:** $\\vec{u} - \\vec{v}$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar vektorn $\\vec{u}$ och vektorn $\\vec{w}$, där $\\vec{w} = \\vec{u} - \\vec{v}$. Vektorn $\\vec{v}$ är inte ritad.
+
+<svg viewBox="-4 -4 272 140" width="369" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn u, som pekar fem rutor åt höger och en uppåt, och den blå vektorn w, som pekar två rutor åt höger och tre nedåt."><line x1="0" y1="0" x2="0" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="0" x2="242" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="264" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="264" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="264" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="264" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="264" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="264" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="264" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="44.0" x2="122.2" y2="24.0" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(132.0,22.0) rotate(-11.3)" fill="#1f2530"/><text x="71.0" y="25.3" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="70.5" y1="12.3" x2="78.5" y2="12.3" stroke="#1f2530" stroke-width="1"/><polygon points="81.5,12.3 77.5,10.3 77.5,14.3" fill="#1f2530"/><line x1="176.0" y1="22.0" x2="214.5" y2="79.7" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(220.0,88.0) rotate(56.3)" fill="#2563c9"/><text x="205.3" y="52.8" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">w</tspan></text><line x1="204.8" y1="39.8" x2="212.8" y2="39.8" stroke="#2563c9" stroke-width="1"/><polygon points="215.8,39.8 211.8,37.8 211.8,41.8" fill="#2563c9"/></svg>
+
+a) Hur många rutor åt höger eller vänster och hur många uppåt eller nedåt pekar $\\vec{v}$?<br>b) Beräkna längden $|\\vec{v}|$, med en rutas sida som längdenhet.`,
+            answer: { value: 5, unit: 'rutor', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 3, unit: 'rutor', etikett: 'åt höger' },
+                { del: 'a', value: 4, unit: 'rutor', etikett: 'uppåt' },
+                { del: 'b', value: 5, unit: 'rutor', tol: 0.01, etikett: `$|\\vec{v}|$` },
+            ],
+            solution: `**a)** Vi löser ut $\\vec{v}$ ur sambandet. Om $\\vec{w} = \\vec{u} - \\vec{v}$ så är $\\vec{u} = \\vec{w} + \\vec{v}$, det vill säga $\\vec{v}$ är den vektor som tar oss från spetsen av $\\vec{w}$ till spetsen av $\\vec{u}$ när båda börjar i samma punkt. Alltså
+
+$$ \\vec{v} = \\vec{u} - \\vec{w} $$
+
+Ur figuren: $\\vec{u}$ går 5 åt höger och 1 uppåt. $\\vec{w}$ går 2 åt höger och 3 nedåt, så $-\\vec{w}$ går 2 åt vänster och 3 uppåt.
+
+- i sidled: $5 - 2 = 3$ åt höger
+- i höjdled: $1 + 3 = 4$ uppåt
+
+Kontroll: $\\vec{u} - \\vec{v}$ ska bli $\\vec{w}$. I sidled $5 - 3 = 2$ åt höger och i höjdled $1 - 4 = -3$, alltså 3 nedåt. Det stämmer.
+
+**Svar:** 3 rutor åt höger och 4 rutor uppåt.
+
+**b)** Pythagoras sats:
+
+$$ |\\vec{v}|^2 = 3^2 + 4^2 = 9 + 16 = 25 $$
+
+$$ |\\vec{v}| = \\sqrt{25} = 5 $$
+
+**Svar:** 5 rutor`,
+        },
+        {
+            level: 2,
+            question: `Två bilar närmar sig en korsning. Bil $A$ kör rakt österut med farten $60\\ \\mathrm{km/h}$ och bil $B$ kör rakt norrut med farten $80\\ \\mathrm{km/h}$. Bil $B$:s hastighet sedd från bil $A$ är vektorn $\\vec{v}_B - \\vec{v}_A$.<br>a) Hur stor fart har bil $B$ sedd från bil $A$? Svara i km/h.<br>b) Hur stor vinkel bildar den hastigheten med riktningen rakt norrut? Avrunda till hela grader.`,
+            answer: { value: 37, unit: '°', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 100, unit: 'km/h', tol: 0.01, etikett: 'fart' },
+                { del: 'b', value: 37, unit: '°', tol: 0.02, etikett: 'vinkel' },
+            ],
+            solution: `**a)** Vi skriver om subtraktionen som en addition:
+
+$$ \\vec{v}_B - \\vec{v}_A = \\vec{v}_B + (-\\vec{v}_A) $$
+
+$\\vec{v}_B$ pekar $80\\ \\mathrm{km/h}$ norrut. $\\vec{v}_A$ pekar $60\\ \\mathrm{km/h}$ österut, så $-\\vec{v}_A$ pekar $60\\ \\mathrm{km/h}$ västerut.
+
+Lägger vi $-\\vec{v}_A$ efter $\\vec{v}_B$ bildar de kateterna i en rätvinklig triangel, och resultanten är hypotenusan:
+
+$$ |\\vec{v}_B - \\vec{v}_A|^2 = 80^2 + 60^2 $$
+
+$$ |\\vec{v}_B - \\vec{v}_A|^2 = 6\\,400 + 3\\,600 = 10\\,000 $$
+
+$$ |\\vec{v}_B - \\vec{v}_A| = \\sqrt{10\\,000} = 100 $$
+
+**Svar:** $100\\ \\mathrm{km/h}$
+
+**b)** Hastigheten pekar åt nordväst: $80\\ \\mathrm{km/h}$ norrut och $60\\ \\mathrm{km/h}$ västerut. Vinkeln $\\alpha$ mot norr ligger mellan den norrgående kateten och hypotenusan. Den västgående kateten är motstående katet och den norrgående är närliggande katet:
+
+$$ \\tan \\alpha = \\dfrac{60}{80} = 0{,}75 $$
+
+$$ \\alpha = \\tan^{-1} 0{,}75 \\approx 36{,}87^\\circ \\approx 37^\\circ $$
+
+Sedd från bil $A$ rör sig bil $B$ alltså snett bakåt åt vänster, trots att båda bilarna kör rakt fram.
+
+**Svar:** Cirka $37^\\circ$ väster om norr`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar vektorerna $\\vec{u}$ och $\\vec{v}$.
+
+<svg viewBox="-4 -4 184 118" width="250" height="160" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn u, som pekar två rutor åt höger och en uppåt, och vektorn v, som pekar en ruta åt vänster och tre uppåt."><line x1="0" y1="0" x2="0" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="176" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="176" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="176" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="176" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="176" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="176" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="88.0" x2="57.1" y2="70.5" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(66.0,66.0) rotate(-26.6)" fill="#1f2530"/><text x="34.7" y="70.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="34.2" y1="57.4" x2="42.2" y2="57.4" stroke="#1f2530" stroke-width="1"/><polygon points="45.2,57.4 41.2,55.4 41.2,59.4" fill="#1f2530"/><line x1="132.0" y1="88.0" x2="113.2" y2="31.5" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(110.0,22.0) rotate(-108.4)" fill="#1f2530"/><text x="105.2" y="64.1" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="104.7" y1="51.1" x2="112.7" y2="51.1" stroke="#1f2530" stroke-width="1"/><polygon points="115.7,51.1 111.7,49.1 111.7,53.1" fill="#1f2530"/></svg>
+
+Beräkna längden av vektorn $2\\vec{u} - \\vec{v}$, med en rutas sida som längdenhet. Avrunda till två decimaler.`,
+            answer: { value: 5.10, unit: 'rutor', tol: 0.01 },
+            solution: `Ur figuren: $\\vec{u}$ går 2 rutor åt höger och 1 uppåt. $\\vec{v}$ går 1 ruta åt vänster och 3 uppåt.
+
+$2\\vec{u}$ har samma riktning som $\\vec{u}$ men är dubbelt så lång: 4 åt höger och 2 uppåt.
+
+$-\\vec{v}$ är lika lång som $\\vec{v}$ men motriktad: 1 åt höger och 3 nedåt.
+
+$2\\vec{u} - \\vec{v} = 2\\vec{u} + (-\\vec{v})$ går därför
+
+- i sidled: $4 + 1 = 5$ rutor åt höger
+- i höjdled: $2 - 3 = -1$, alltså 1 ruta nedåt
+
+Pythagoras sats:
+
+$$ |2\\vec{u} - \\vec{v}|^2 = 5^2 + 1^2 = 25 + 1 = 26 $$
+
+$$ |2\\vec{u} - \\vec{v}| = \\sqrt{26} \\approx 5{,}10 $$
+
+Rimligt: 5 rutor åt sidan och bara 1 nedåt ger en längd strax över 5.
+
+**Svar:** $\\sqrt{26}$ rutor $\\approx$ 5,10 rutor`,
+        },
+        // ── Nivå 3 (Avancerad), nya ─────────
+        {
+            level: 3,
+            question: `Visa att $\\vec{v} - \\vec{u}$ och $\\vec{u} - \\vec{v}$ alltid är motsatta vektorer, det vill säga att de är lika långa men pekar åt motsatt håll.`,
+            solution: `Vi låter $\\vec{u}$ och $\\vec{v}$ börja i samma punkt $O$, och kallar spetsarna $U$ och $V$.
+
+<svg viewBox="10 12 270 156" width="366" height="212" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Vektorerna u och v börjar i samma punkt O och slutar i U respektive V. En röd pil går från V till U."><line x1="30.0" y1="150.0" x2="220.1" y2="121.5" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(230.0,120.0) rotate(-8.5)" fill="#1f2530"/><text x="131.5" y="158.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="131.0" y1="145.0" x2="139.0" y2="145.0" stroke="#1f2530" stroke-width="1"/><polygon points="142.0,145.0 138.0,143.0 138.0,147.0" fill="#1f2530"/><line x1="30.0" y1="150.0" x2="95.0" y2="38.6" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(100.0,30.0) rotate(-59.7)" fill="#1f2530"/><text x="48.5" y="84.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="48.0" y1="71.0" x2="56.0" y2="71.0" stroke="#1f2530" stroke-width="1"/><polygon points="59.0,71.0 55.0,69.0 55.0,73.0" fill="#1f2530"/><line x1="100.0" y1="30.0" x2="221.8" y2="114.3" stroke="#c8324a" stroke-width="2.4" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(230.0,120.0) rotate(34.7)" fill="#c8324a"/><text x="182" y="66" font-size="13" text-anchor="start" fill="#c8324a">från <tspan font-style="italic">V</tspan> till <tspan font-style="italic">U</tspan></text><circle cx="30.0" cy="150.0" r="2.8" fill="#1f2530"/><text x="18.0" y="156.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">O</text><circle cx="230.0" cy="120.0" r="2.8" fill="#1f2530"/><text x="242.0" y="126.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">U</text><circle cx="100.0" cy="30.0" r="2.8" fill="#1f2530"/><text x="96.0" y="20.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">V</text></svg>
+
+**Vektorn $\\vec{u} - \\vec{v}$.** Vi skriver om den som $-\\vec{v} + \\vec{u}$. Det betyder: gå baklänges längs $\\vec{v}$, från $V$ till $O$, och sedan längs $\\vec{u}$, från $O$ till $U$. Resultanten går från startpunkten $V$ till slutpunkten $U$:
+
+$$ \\vec{u} - \\vec{v} = \\overrightarrow{VU} $$
+
+**Vektorn $\\vec{v} - \\vec{u}$.** På samma sätt är $\\vec{v} - \\vec{u} = -\\vec{u} + \\vec{v}$: gå baklänges längs $\\vec{u}$, från $U$ till $O$, och sedan längs $\\vec{v}$, från $O$ till $V$. Resultanten går från $U$ till $V$:
+
+$$ \\vec{v} - \\vec{u} = \\overrightarrow{UV} $$
+
+**Slutsats.** $\\overrightarrow{VU}$ och $\\overrightarrow{UV}$ är samma sträcka genomlöpt åt var sitt håll. De är alltså lika långa och pekar åt motsatt håll, det vill säga
+
+$$ \\vec{v} - \\vec{u} = -(\\vec{u} - \\vec{v}) $$
+
+Resonemanget bygger inte på några särskilda längder eller riktningar, så det gäller för alla vektorer $\\vec{u}$ och $\\vec{v}$. Om $\\vec{u} = \\vec{v}$ sammanfaller $U$ och $V$, och då är båda differenserna nollvektorn, som är sin egen motsatta vektor.
+
+**Svar:** $\\vec{u} - \\vec{v}$ går från $V$ till $U$ och $\\vec{v} - \\vec{u}$ från $U$ till $V$. De är därför alltid lika långa och motriktade.`,
+        },
+        {
+            level: 3,
+            question: `Vektorerna $\\vec{a}$ och $\\vec{b}$ är vinkelräta mot varandra. $\\vec{a}$ har längden $p$ och $\\vec{b}$ har längden $q$.<br>a) Visa att $|\\vec{a} + \\vec{b}| = |\\vec{a} - \\vec{b}|$, och uttryck längden i $p$ och $q$.<br>b) Visa med ett exempel att $|\\vec{a} + \\vec{b}|$ och $|\\vec{a} - \\vec{b}|$ inte behöver vara lika långa när vektorerna inte är vinkelräta.`,
+            solution: `**a)** *Summan.* Vi lägger $\\vec{b}$ med starten i spetsen av $\\vec{a}$. Eftersom vektorerna är vinkelräta bildar de kateterna i en rätvinklig triangel med kateterna $p$ och $q$, och $\\vec{a} + \\vec{b}$ är hypotenusan. Pythagoras sats ger
+
+$$ |\\vec{a} + \\vec{b}|^2 = p^2 + q^2 $$
+
+$$ |\\vec{a} + \\vec{b}| = \\sqrt{p^2 + q^2} $$
+
+*Differensen.* $\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})$. Den motsatta vektorn $-\\vec{b}$ har samma längd $q$ som $\\vec{b}$, och den ligger längs samma linje som $\\vec{b}$. Därför är även $-\\vec{b}$ vinkelrät mot $\\vec{a}$. Lägger vi $-\\vec{b}$ med starten i spetsen av $\\vec{a}$ får vi alltså också en rätvinklig triangel med kateterna $p$ och $q$:
+
+$$ |\\vec{a} - \\vec{b}|^2 = p^2 + q^2 $$
+
+$$ |\\vec{a} - \\vec{b}| = \\sqrt{p^2 + q^2} $$
+
+De två längderna är lika. Triangeln för differensen är triangeln för summan speglad i linjen längs $\\vec{a}$, så resultanterna pekar åt olika håll men är lika långa.
+
+**Svar:** $|\\vec{a} + \\vec{b}| = |\\vec{a} - \\vec{b}| = \\sqrt{p^2 + q^2}$
+
+**b)** Ett exempel räcker för att visa att likheten inte gäller allmänt. Låt $\\vec{a}$ och $\\vec{b}$ ha samma riktning, med längderna 3 och 2. De är parallella och alltså inte vinkelräta.
+
+- $\\vec{a} + \\vec{b}$: längderna adderas, $|\\vec{a} + \\vec{b}| = 3 + 2 = 5$
+- $\\vec{a} - \\vec{b}$: $-\\vec{b}$ pekar rakt bakåt, $|\\vec{a} - \\vec{b}| = 3 - 2 = 1$
+
+Eftersom $5 \\neq 1$ är längderna olika.
+
+**Svar:** Till exempel ger två lika riktade vektorer med längderna 3 och 2 att $|\\vec{a} + \\vec{b}| = 5$ men $|\\vec{a} - \\vec{b}| = 1$.`,
+        },
+        {
+            level: 3,
+            question: `En boll studsar mot en vägg. Före studsen har den hastigheten $\\vec{v}_{\\text{före}}$ och efter studsen hastigheten $\\vec{v}_{\\text{efter}}$. Farten $v$ är densamma före och efter, och banan bildar vinkeln $\\alpha$ med väggen både före och efter studsen.
+
+<svg viewBox="110 4 156 232" width="212" height="315" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En boll studsar mot en lodrät vägg. Före studsen rör den sig snett uppåt mot väggen, efter studsen snett uppåt bort från väggen. Banan bildar vinkeln alfa med väggen både före och efter studsen. Hastigheterna före och efter är ritade som blå pilar längs banan."><line x1="250" y1="10" x2="250" y2="230" stroke="#1f2530" stroke-width="2"/><line x1="250" y1="14" x2="260" y2="4" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="26" x2="260" y2="16" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="38" x2="260" y2="28" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="50" x2="260" y2="40" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="62" x2="260" y2="52" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="74" x2="260" y2="64" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="86" x2="260" y2="76" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="98" x2="260" y2="88" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="110" x2="260" y2="100" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="122" x2="260" y2="112" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="134" x2="260" y2="124" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="146" x2="260" y2="136" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="158" x2="260" y2="148" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="170" x2="260" y2="160" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="182" x2="260" y2="172" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="194" x2="260" y2="184" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="206" x2="260" y2="196" stroke="#1f2530" stroke-width="1"/><line x1="250" y1="218" x2="260" y2="208" stroke="#1f2530" stroke-width="1"/><line x1="164.0" y1="242.9" x2="250" y2="120" stroke="rgba(31,37,48,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="250" y1="120" x2="164.0" y2="-2.9" stroke="rgba(31,37,48,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="178.3" y1="222.4" x2="218.5" y2="165.1" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(224.2,156.9) rotate(-55.0)" fill="#2563c9"/><line x1="224.2" y1="83.1" x2="184.0" y2="25.8" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(178.3,17.6) rotate(-125.0)" fill="#2563c9"/><text x="152.2" y="195.6" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">v</tspan><tspan font-size="11" dy="4">före</tspan></text><line x1="151.7" y1="182.6" x2="159.7" y2="182.6" stroke="#2563c9" stroke-width="1"/><polygon points="162.7,182.6 158.7,180.6 158.7,184.6" fill="#2563c9"/><text x="147.3" y="52.4" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">v</tspan><tspan font-size="11" dy="4">efter</tspan></text><line x1="146.8" y1="39.4" x2="154.8" y2="39.4" stroke="#2563c9" stroke-width="1"/><polygon points="157.8,39.4 153.8,37.4 153.8,41.4" fill="#2563c9"/><path d="M 250.0 150.0 A 30 30 0 0 1 232.8 144.6" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M 250.0 90.0 A 30 30 0 0 0 232.8 95.4" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="237.4" y="165.1" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">α</text><text x="237.4" y="84.9" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">α</text><text x="242" y="24" font-size="13" text-anchor="end" fill="#1f2530">vägg</text></svg>
+
+Bollens hastighetsändring är $\\Delta\\vec{v} = \\vec{v}_{\\text{efter}} - \\vec{v}_{\\text{före}}$.<br>a) Visa att hastighetsändringen har storleken $|\\Delta\\vec{v}| = 2v \\cdot \\sin \\alpha$, och ange åt vilket håll den pekar.<br>b) För vilken vinkel $\\alpha$ blir hastighetsändringen lika stor som farten $v$?`,
+            answer: { value: 30, unit: '°', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 30, unit: '°', tol: 0.01, etikett: `$\\alpha$` },
+            ],
+            solution: `**a)** Vi delar upp varje hastighet i två delar: en längs väggen och en vinkelrät mot väggen. Hastigheten är hypotenusan i en rätvinklig triangel där vinkeln $\\alpha$ ligger mellan hypotenusan och kateten längs väggen. Då är kateten längs väggen närliggande och kateten vinkelrät mot väggen motstående:
+
+- längs väggen: $v \\cdot \\cos \\alpha$, uppåt både före och efter studsen
+- vinkelrätt mot väggen: $v \\cdot \\sin \\alpha$, in mot väggen före studsen och ut från väggen efter
+
+Vi skriver om subtraktionen som en addition:
+
+$$ \\Delta\\vec{v} = \\vec{v}_{\\text{efter}} + (-\\vec{v}_{\\text{före}}) $$
+
+$-\\vec{v}_{\\text{före}}$ är motriktad mot $\\vec{v}_{\\text{före}}$. Dess del längs väggen är $v \\cdot \\cos \\alpha$ nedåt, och dess del vinkelrätt mot väggen är $v \\cdot \\sin \\alpha$ ut från väggen.
+
+Vi lägger ihop delarna:
+
+- längs väggen: $v \\cdot \\cos \\alpha$ uppåt och $v \\cdot \\cos \\alpha$ nedåt tar ut varandra, summan är 0
+- vinkelrätt mot väggen: $v \\cdot \\sin \\alpha + v \\cdot \\sin \\alpha = 2v \\cdot \\sin \\alpha$, ut från väggen
+
+Alltså är
+
+$$ |\\Delta\\vec{v}| = 2v \\cdot \\sin \\alpha $$
+
+och $\\Delta\\vec{v}$ pekar vinkelrätt ut från väggen.
+
+Rimlighetskontroll: om bollen bara snuddar väggen ($\\alpha$ nära $0^\\circ$) ändras hastigheten nästan inte, och $2v \\cdot \\sin 0^\\circ = 0$. Om bollen träffar rakt ($\\alpha = 90^\\circ$) vänder den helt, och ändringen blir $2v \\cdot \\sin 90^\\circ = 2v$, från $v$ framåt till $v$ bakåt.
+
+**Svar:** $|\\Delta\\vec{v}| = 2v \\cdot \\sin \\alpha$, riktad vinkelrätt ut från väggen.
+
+**b)** Vi sätter $|\\Delta\\vec{v}| = v$:
+
+$$ 2v \\cdot \\sin \\alpha = v $$
+
+Vi dividerar båda led med $2v$ (farten är inte 0):
+
+$$ \\sin \\alpha = \\dfrac{1}{2} $$
+
+$$ \\alpha = \\sin^{-1} \\dfrac{1}{2} = 30^\\circ $$
+
+Vinkeln ligger mellan $0^\\circ$ och $90^\\circ$, så $30^\\circ$ är den enda lösningen.
+
+**Svar:** $\\alpha = 30^\\circ$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar en regelbunden sexhörning $ABCDEF$. Vektorn $\\vec{a}$ går från $A$ till $B$ och vektorn $\\vec{b}$ från $B$ till $C$.
+
+<svg viewBox="22 2 182 178" width="247" height="242" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En regelbunden sexhörning ABCDEF. Vektorn a går längs sidan från A till B och vektorn b längs sidan från B till C."><polygon points="75.0,152.6 145.0,152.6 180.0,92.0 145.0,31.4 75.0,31.4 40.0,92.0" fill="none" stroke="#1f2530" stroke-width="1.5"/><line x1="75.0" y1="152.6" x2="135.0" y2="152.6" stroke="#2563c9" stroke-width="2.6" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(145.0,152.6) rotate(0.0)" fill="#2563c9"/><line x1="145.0" y1="152.6" x2="175.0" y2="100.7" stroke="#2563c9" stroke-width="2.6" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(180.0,92.0) rotate(-60.0)" fill="#2563c9"/><text x="106.5" y="174.6" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">a</tspan></text><line x1="106.0" y1="161.6" x2="114.0" y2="161.6" stroke="#2563c9" stroke-width="1"/><polygon points="117.0,161.6 113.0,159.6 113.0,163.6" fill="#2563c9"/><text x="175.0" y="136.3" font-size="14" text-anchor="start" fill="#2563c9"><tspan font-style="italic">b</tspan></text><line x1="174.5" y1="123.3" x2="182.5" y2="123.3" stroke="#2563c9" stroke-width="1"/><polygon points="185.5,123.3 181.5,121.3 181.5,125.3" fill="#2563c9"/><circle cx="75.0" cy="152.6" r="2.8" fill="#1f2530"/><text x="65.0" y="166.6" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">A</text><circle cx="145.0" cy="152.6" r="2.8" fill="#1f2530"/><text x="155.0" y="166.6" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">B</text><circle cx="180.0" cy="92.0" r="2.8" fill="#1f2530"/><text x="193.0" y="97.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">C</text><circle cx="145.0" cy="31.4" r="2.8" fill="#1f2530"/><text x="155.0" y="25.4" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">D</text><circle cx="75.0" cy="31.4" r="2.8" fill="#1f2530"/><text x="65.0" y="25.4" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">E</text><circle cx="40.0" cy="92.0" r="2.8" fill="#1f2530"/><text x="27.0" y="97.0" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">F</text></svg>
+
+a) Uttryck $\\overrightarrow{CD}$ i $\\vec{a}$ och $\\vec{b}$.<br>b) Uttryck $\\overrightarrow{AD}$ i $\\vec{a}$ och $\\vec{b}$, och förenkla så långt som möjligt.`,
+            solution: `**a)** Vi drar sträckor från sexhörningens medelpunkt $O$ till alla hörn. En regelbunden sexhörning delas då i sex liksidiga trianglar: vinklarna vid $O$ är $\\dfrac{360^\\circ}{6} = 60^\\circ$, och eftersom $OA = OB$ och så vidare är även basvinklarna $60^\\circ$.
+
+I fyrhörningen $OABC$ är därför alla fyra sidor lika långa, så den är en romb, och motstående sidor är parallella. Det ger
+
+$$ \\overrightarrow{OC} = \\overrightarrow{AB} = \\vec{a} $$
+
+På samma sätt är $OBCD$ en romb, så
+
+$$ \\overrightarrow{OD} = \\overrightarrow{BC} = \\vec{b} $$
+
+Nu går vi från $C$ till $D$ via $O$: först baklänges längs $\\overrightarrow{OC}$, sedan längs $\\overrightarrow{OD}$.
+
+$$ \\overrightarrow{CD} = -\\overrightarrow{OC} + \\overrightarrow{OD} = -\\vec{a} + \\vec{b} = \\vec{b} - \\vec{a} $$
+
+Kontroll: när $\\overrightarrow{OC} = \\vec{a}$ och $\\overrightarrow{OD} = \\vec{b}$ båda börjar i $O$ går $\\vec{b} - \\vec{a}$ från spetsen av $\\vec{a}$ till spetsen av $\\vec{b}$, alltså från $C$ till $D$. Det stämmer med figuren.
+
+**Svar:** $\\overrightarrow{CD} = \\vec{b} - \\vec{a}$
+
+**b)** Vi går längs sidorna från $A$ till $D$:
+
+$$ \\overrightarrow{AD} = \\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} $$
+
+Insättning av $\\overrightarrow{AB} = \\vec{a}$, $\\overrightarrow{BC} = \\vec{b}$ och resultatet från a), $\\overrightarrow{CD} = \\vec{b} - \\vec{a}$, ger
+
+$$ \\overrightarrow{AD} = \\vec{a} + \\vec{b} + \\vec{b} - \\vec{a} $$
+
+$$ \\overrightarrow{AD} = 2\\vec{b} $$
+
+Rimligt: $AD$ är en diagonal genom medelpunkten, alltså två sidlängder lång, och den är parallell med sidan $BC$.
+
+**Svar:** $\\overrightarrow{AD} = 2\\vec{b}$`,
+        },
+        {
+            level: 3,
+            question: `Tre elever påstår följande om två vektorer $\\vec{u}$ och $\\vec{v}$ som inte är nollvektorer.<br>Ali: $|\\vec{u} - \\vec{v}| = |\\vec{u}| - |\\vec{v}|$<br>Bea: $\\vec{u} - \\vec{v} = \\vec{v} - \\vec{u}$<br>Cem: $|\\vec{u} - \\vec{v}| \\leq |\\vec{u}| + |\\vec{v}|$<br>Avgör för varje påstående om det gäller alltid, ibland eller aldrig. Motivera, och ge ett motexempel när påståendet inte alltid gäller.`,
+            solution: `Vi skriver om differensen som en summa, $\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$, och använder att $-\\vec{v}$ är lika lång som $\\vec{v}$, $|-\\vec{v}| = |\\vec{v}|$.
+
+**Ali.** Motexempel: $\\vec{u}$ pekar 4 rutor åt höger och $\\vec{v}$ 3 rutor uppåt. Då går $\\vec{u} - \\vec{v}$ 4 åt höger och 3 nedåt, och
+
+$$ |\\vec{u} - \\vec{v}| = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5 $$
+
+medan $|\\vec{u}| - |\\vec{v}| = 4 - 3 = 1$. Påståendet stämmer bara när $\\vec{u}$ och $\\vec{v}$ har samma riktning och $\\vec{u}$ är minst lika lång som $\\vec{v}$. Då pekar $-\\vec{v}$ rakt bakåt och längden minskar med exakt $|\\vec{v}|$.
+
+**Svar:** Ali har rätt ibland.
+
+**Bea.** $\\vec{v} - \\vec{u}$ är den motsatta vektorn till $\\vec{u} - \\vec{v}$: om båda vektorerna börjar i samma punkt går $\\vec{u} - \\vec{v}$ från spetsen av $\\vec{v}$ till spetsen av $\\vec{u}$, och $\\vec{v} - \\vec{u}$ samma väg åt andra hållet. En vektor är lika med sin motsatta vektor bara om den är nollvektorn, alltså bara när $\\vec{u} = \\vec{v}$. Motexempel: med vektorerna ovan pekar $\\vec{u} - \\vec{v}$ åt höger och nedåt men $\\vec{v} - \\vec{u}$ åt vänster och uppåt.
+
+**Svar:** Bea har rätt ibland, nämligen när $\\vec{u} = \\vec{v}$.
+
+**Cem.** Lägg $-\\vec{v}$ med starten i spetsen av $\\vec{u}$. Om vektorerna inte är parallella bildar $\\vec{u}$, $-\\vec{v}$ och resultanten $\\vec{u} - \\vec{v}$ en triangel med sidorna $|\\vec{u}|$, $|\\vec{v}|$ och $|\\vec{u} - \\vec{v}|$. Den raka vägen mellan två punkter är aldrig längre än en omväg, så $|\\vec{u} - \\vec{v}| < |\\vec{u}| + |\\vec{v}|$. Om vektorerna är parallella ligger allt på en linje. Då är $|\\vec{u} - \\vec{v}| = |\\vec{u}| + |\\vec{v}|$ när $\\vec{u}$ och $\\vec{v}$ är motriktade (eftersom $-\\vec{v}$ då pekar åt samma håll som $\\vec{u}$), och annars mindre.
+
+**Svar:** Cem har alltid rätt.`,
+        },
+        {
+            level: 3,
+            question: `Vektorn $\\vec{u}$ pekar 6 rutor rakt åt höger. Bestäm alla vektorer $\\vec{v}$ som uppfyller både $|\\vec{v}| = 5$ och $|\\vec{u} - \\vec{v}| = 5$, med en rutas sida som längdenhet. Motivera att det inte finns några fler.`,
+            solution: `Vi låter $\\vec{u}$ och $\\vec{v}$ börja i samma punkt $O$, och kallar spetsarna $U$ och $V$. Då gäller
+
+- $|\\vec{u}| = OU = 6$
+- $|\\vec{v}| = OV = 5$
+- $\\vec{u} - \\vec{v}$ går från spetsen av $\\vec{v}$ till spetsen av $\\vec{u}$, så $|\\vec{u} - \\vec{v}| = VU = 5$
+
+Punkten $V$ ska alltså ligga lika långt, 5 rutor, från både $O$ och $U$. Triangeln $OVU$ är likbent med $OV = VU$, och toppen $V$ ligger då rakt ovanför eller rakt nedanför mittpunkten $M$ på basen $OU$. $M$ ligger $\\dfrac{6}{2} = 3$ rutor åt höger från $O$.
+
+Höjden $h = MV$ fås med Pythagoras sats i den rätvinkliga triangeln $OMV$:
+
+$$ 3^2 + h^2 = 5^2 $$
+
+$$ h^2 = 25 - 9 = 16 $$
+
+$$ h = 4 $$
+
+($h$ är en längd, så den negativa roten är ointressant.) $V$ ligger alltså 3 rutor åt höger och 4 rutor uppåt eller 4 rutor nedåt från $O$.
+
+**Inga fler lösningar.** Alla punkter som ligger lika långt från $O$ och $U$ finns på den lodräta linjen genom $M$. På den linjen ligger bara två punkter på avståndet 5 från $O$: en på höjden 4 ovanför $M$ och en på höjden 4 nedanför. Därför finns exakt två vektorer.
+
+Kontroll för den övre: $\\vec{u} - \\vec{v}$ går $6 - 3 = 3$ åt höger och $0 - 4 = -4$, alltså 4 nedåt. Längden är $\\sqrt{3^2 + 4^2} = 5$. Det stämmer.
+
+**Svar:** $\\vec{v}$ pekar 3 rutor åt höger och 4 rutor uppåt, eller 3 rutor åt höger och 4 rutor nedåt. Det finns inga fler.`,
+        },
+        // ── Nivå 2 (Mellan), ersätter den befintliga uppgift som flyttats till Grund ─────────
+        {
+            level: 2,
+            question: `Vektorerna $\\vec{u}$ och $\\vec{v}$ börjar i samma punkt $O$. Båda är $8{,}0\\ \\mathrm{cm}$ långa, och vinkeln mellan dem är $40^\\circ$.
+
+<svg viewBox="8 0 194 146" width="263" height="198" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två lika långa vektorer u och v börjar i punkten O. u pekar vågrätt åt höger och v snett uppåt höger. Vinkeln mellan dem är 40 grader."><path d="M 58.0 120.0 A 34 34 0 0 0 50.0 98.1" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="24.0" y1="120.0" x2="184.0" y2="120.0" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(194.0,120.0) rotate(0.0)" fill="#1f2530"/><line x1="24.0" y1="120.0" x2="146.6" y2="17.2" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(154.2,10.7) rotate(-40.0)" fill="#1f2530"/><text x="65.2" y="109.3" font-size="13" text-anchor="start" fill="#1f2530">40°</text><text x="104.0" y="140.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="103.5" y1="127.0" x2="111.5" y2="127.0" stroke="#1f2530" stroke-width="1"/><polygon points="114.5,127.0 110.5,125.0 110.5,129.0" fill="#1f2530"/><text x="76.0" y="64.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="75.5" y1="51.0" x2="83.5" y2="51.0" stroke="#1f2530" stroke-width="1"/><polygon points="86.5,51.0 82.5,49.0 82.5,53.0" fill="#1f2530"/><circle cx="24" cy="120" r="2.8" fill="#1f2530"/><text x="16" y="136" font-size="14" text-anchor="middle" fill="#1f2530" font-style="italic">O</text></svg>
+
+Beräkna längden av $\\vec{u} - \\vec{v}$.`,
+            answer: { value: 5.5, unit: 'cm', tol: 0.02 },
+            solution: `Vi kallar spetsarna $U$ och $V$. Vi skriver om subtraktionen som $\\vec{u} - \\vec{v} = -\\vec{v} + \\vec{u}$: gå baklänges längs $\\vec{v}$, från $V$ till $O$, och sedan längs $\\vec{u}$, från $O$ till $U$. Resultanten går från $V$ till $U$, så $|\\vec{u} - \\vec{v}|$ är sträckan $VU$.
+
+Triangeln $OUV$ är likbent, eftersom $OU = OV = 8{,}0\\ \\mathrm{cm}$. Vi delar toppvinkeln mitt itu med en linje från $O$. I en likbent triangel träffar den linjen basen $VU$ i dess mittpunkt $M$ och står vinkelrätt mot basen. Då får vi två rätvinkliga trianglar med hypotenusan $8{,}0\\ \\mathrm{cm}$ och vinkeln $\\dfrac{40^\\circ}{2} = 20^\\circ$ vid $O$.
+
+I triangeln $OMU$ är $MU$ motstående katet till vinkeln $20^\\circ$:
+
+$$ \\sin 20^\\circ = \\dfrac{MU}{8{,}0} $$
+
+$$ MU = 8{,}0 \\cdot \\sin 20^\\circ $$
+
+Basen är dubbelt så lång:
+
+$$ |\\vec{u} - \\vec{v}| = 2 \\cdot 8{,}0 \\cdot \\sin 20^\\circ \\approx 5{,}47 $$
+
+Givna värden har två värdesiffror, så svaret avrundas till $5{,}5\\ \\mathrm{cm}$.
+
+Rimligt: vinkeln är mindre än $60^\\circ$, så triangeln är smalare än en liksidig, och basen blir kortare än $8{,}0\\ \\mathrm{cm}$.
+
+**Svar:** $5{,}5\\ \\mathrm{cm}$`,
+        },
+        // ── Nivå 3 (Avancerad), ersätter den befintliga uppgift som flyttats till Grund ─────────
+        {
+            level: 3,
+            question: `Vektorn $\\vec{x}$ uppfyller sambandet $\\vec{x} - \\vec{u} = \\vec{v} - \\vec{x}$.<br>a) $\\vec{u}$ pekar 4 rutor åt höger och 1 ruta uppåt, och $\\vec{v}$ pekar 2 rutor åt höger och 5 rutor uppåt. Bestäm hur $\\vec{x}$ pekar, och beräkna $|\\vec{x}|$ exakt, med en rutas sida som längdenhet.<br>b) Låt $\\vec{u}$, $\\vec{v}$ och $\\vec{x}$ börja i samma punkt. Visa att spetsen av $\\vec{x}$ då alltid ligger mitt emellan spetsarna av $\\vec{u}$ och $\\vec{v}$.`,
+            answer: { value: 4.24, unit: 'rutor', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 3, unit: 'rutor', etikett: 'åt höger' },
+                { del: 'a', value: 3, unit: 'rutor', etikett: 'uppåt' },
+                { del: 'a', value: 4.24, unit: 'rutor', tol: 0.01, etikett: `$|\\vec{x}|$` },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi löser ut $\\vec{x}$ på samma sätt som i en vanlig ekvation:
+
+$$ \\vec{x} - \\vec{u} = \\vec{v} - \\vec{x} $$
+
+$$ \\vec{x} - \\vec{u} \\mathbin{\\boldsymbol{+}} \\boldsymbol{\\vec{x}} = \\vec{v} - \\vec{x} \\mathbin{\\boldsymbol{+}} \\boldsymbol{\\vec{x}} $$
+
+$$ 2\\vec{x} - \\vec{u} = \\vec{v} $$
+
+$$ 2\\vec{x} - \\vec{u} \\mathbin{\\boldsymbol{+}} \\boldsymbol{\\vec{u}} = \\vec{v} \\mathbin{\\boldsymbol{+}} \\boldsymbol{\\vec{u}} $$
+
+$$ 2\\vec{x} = \\vec{u} + \\vec{v} $$
+
+$$ \\vec{x} = \\dfrac{1}{2}(\\vec{u} + \\vec{v}) $$
+
+$\\vec{u} + \\vec{v}$ pekar $4 + 2 = 6$ rutor åt höger och $1 + 5 = 6$ rutor uppåt. Halva den vektorn pekar 3 rutor åt höger och 3 rutor uppåt.
+
+Kontroll: $\\vec{x} - \\vec{u}$ pekar $3 - 4 = -1$, alltså 1 åt vänster, och $3 - 1 = 2$ uppåt. $\\vec{v} - \\vec{x}$ pekar $2 - 3 = -1$, alltså 1 åt vänster, och $5 - 3 = 2$ uppåt. De två leden är lika.
+
+Längden med Pythagoras sats:
+
+$$ |\\vec{x}|^2 = 3^2 + 3^2 = 18 $$
+
+$$ |\\vec{x}| = \\sqrt{18} = \\sqrt{9 \\cdot 2} = 3\\sqrt{2} $$
+
+**Svar:** $\\vec{x}$ pekar 3 rutor åt höger och 3 rutor uppåt, och $|\\vec{x}| = 3\\sqrt{2}$ rutor $\\approx$ 4,24 rutor.
+
+**b)** Låt vektorerna börja i punkten $O$ och kalla spetsarna $U$, $V$ och $X$.
+
+När två vektorer börjar i samma punkt går differensen från spetsen av den vektor som dras bort till spetsen av den andra. $\\vec{x} - \\vec{u} = -\\vec{u} + \\vec{x}$ betyder nämligen: gå baklänges längs $\\vec{u}$, från $U$ till $O$, och sedan längs $\\vec{x}$, från $O$ till $X$. Alltså är
+
+$$ \\vec{x} - \\vec{u} = \\overrightarrow{UX} $$
+
+och på samma sätt
+
+$$ \\vec{v} - \\vec{x} = \\overrightarrow{XV} $$
+
+Sambandet $\\vec{x} - \\vec{u} = \\vec{v} - \\vec{x}$ säger därför att $\\overrightarrow{UX} = \\overrightarrow{XV}$. Två vektorer är lika när de har samma riktning och samma längd.
+
+- Samma riktning: $\\overrightarrow{UX}$ slutar i $X$ och $\\overrightarrow{XV}$ börjar i $X$ och fortsätter åt samma håll. Då ligger $U$, $X$ och $V$ på en rät linje, med $X$ mellan $U$ och $V$.
+- Samma längd: $UX = XV$.
+
+Punkten $X$ ligger alltså på sträckan $UV$, lika långt från båda ändpunkterna, det vill säga i mittpunkten. Resonemanget använder inga särskilda längder eller riktningar, så det gäller för alla $\\vec{u}$ och $\\vec{v}$. Om $\\vec{u} = \\vec{v}$ sammanfaller $U$ och $V$, och då är $X$ samma punkt.
+
+I a) stämmer det: $U$ ligger i $(4, 1)$ och $V$ i $(2, 5)$ räknat i rutor från $O$, och mitt emellan ligger $(3, 3)$, där $\\vec{x}$ slutar.
+
+**Svar:** $\\vec{x} - \\vec{u}$ och $\\vec{v} - \\vec{x}$ är vektorerna från $U$ till $X$ och från $X$ till $V$. Att de är lika betyder att $X$ är mittpunkten på sträckan $UV$, vilket skulle visas.`,
         },
     ],
 
@@ -122369,7 +128434,7 @@ $$ |\\vec{u}| = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5 $$
                 `$|\\vec{u}| = a + b$`,
             ],
             correct: 2,
-            solution: `Koordinaterna är katetlängderna i den rätvinkliga triangeln — Pythagoras sats ger
+            solution: `Koordinaterna är katetlängderna i den rätvinkliga triangeln, och Pythagoras sats ger
 
 $$ |\\vec{u}| = \\sqrt{a^2 + b^2} $$
 
@@ -122393,7 +128458,7 @@ $$ |\\vec{u}| = \\sqrt{a^2 + b^2} $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Bestäm längden av vektorn $\\vec{v} = (11,\\ -5)$. Avrunda till två decimaler.`,
             answer: { value: 12.08, unit: 'l.e.', tol: 0.005 },
             solution: `Det negativa tecknet försvinner vid kvadreringen:
@@ -122403,7 +128468,7 @@ $$ |\\vec{v}| = \\sqrt{11^2 + (-5)^2} = \\sqrt{121 + 25} = \\sqrt{146} \\approx 
 **Svar:** $\\sqrt{146} \\approx 12{,}08$ l.e.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Vilken av följande vektorer är LÄNGST?`,
             choices: [
                 `$(9,\\ 0)$`,
@@ -122416,16 +128481,16 @@ $$ |\\vec{v}| = \\sqrt{11^2 + (-5)^2} = \\sqrt{121 + 25} = \\sqrt{146} \\approx 
 
 $$ 6^2 + 7^2 = 85 \\qquad 9^2 + 0^2 = 81 \\qquad (-8)^2 + 4^2 = 80 \\qquad 5^2 + (-7)^2 = 74 $$
 
-Störst är 85 — vektorn $(6,\\ 7)$ med längden $\\sqrt{85} \\approx 9{,}2$.
+Störst är 85, alltså vektorn $(6,\\ 7)$ med längden $\\sqrt{85} \\approx 9{,}2$.
 
 **Svar:** $(6,\\ 7)$`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Vektorn $\\vec{u} = (a,\\ 8)$ har längden 17. Bestäm det positiva värdet på $a$.`,
             answer: { value: 15, unit: '' },
-            solution: `**Insikten:** längdformeln kan köras baklänges — en känd längd ger en ekvation för den okända koordinaten.
+            solution: `**Insikten:** längdformeln kan köras baklänges: en känd längd ger en ekvation för den okända koordinaten.
 
 $$ |\\vec{u}| = \\sqrt{a^2 + 8^2} = 17 $$
 
@@ -122443,7 +128508,504 @@ Kontroll: $\\sqrt{15^2 + 8^2} = \\sqrt{225 + 64} = \\sqrt{289} = 17$. Stämmer!
 
 **Svar:** $a = 15$
 
-**Generell slutsats:** 8-15-17 är (liksom 3-4-5) en Pythagoreisk taltrippel — och notera att BÅDA tecknen på $a$ ger samma längd, eftersom kvadreringen suddar ut tecknet.`,
+**Generell slutsats:** 8-15-17 är (liksom 3-4-5) en Pythagoreisk taltrippel. Notera också att BÅDA tecknen på $a$ ger samma längd, eftersom kvadreringen suddar ut tecknet.`,
+        },
+        // ── Nivå 1 (Grund), nya ────────────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar vektorn $\\vec{u}$ i ett rutnät där varje ruta är 1 l.e.
+
+<svg viewBox="-8 -8 232 136" width="294" height="172" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn u, som pekar sex rutor åt höger och tre rutor nedåt."><line x1="0" y1="0" x2="0" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="0" x2="24" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="0" x2="48" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="0" x2="168" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216" y1="0" x2="216" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="216" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="216" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="216" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="216" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="216" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="216" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="24" x2="160" y2="92" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(168,96) rotate(26.6)" fill="#2563c9"/><circle cx="24" cy="24" r="2.6" fill="#2563c9"/><text x="102.3" y="53.5" font-size="15" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">u</tspan></text><line x1="97.3" y1="40.5" x2="106.3" y2="40.5" stroke="#2563c9" stroke-width="1"/><polygon points="109.3,40.5 105.3,38.5 105.3,42.5" fill="#2563c9"/></svg>
+
+a) Skriv $\\vec{u}$ i koordinatform.<br>b) Bestäm längden $|\\vec{u}|$. Svara exakt och avrundat till två decimaler.`,
+            answer: { value: 6.71, unit: 'l.e.', tol: 0.002 },
+            delsvar: [
+                { del: 'a', value: 6, unit: '', etikett: '$x$-koordinaten' },
+                { del: 'a', value: -3, unit: '', etikett: '$y$-koordinaten' },
+                { del: 'b', value: 6.71, unit: 'l.e.', tol: 0.002, etikett: '$|\\vec{u}|$' },
+            ],
+            solution: `**a)** Vektorn går 6 rutor åt höger, alltså $+6$ i *x*-led, och 3 rutor nedåt, alltså $-3$ i *y*-led. Förflyttningen i *x*-led skrivs först:
+
+$$ \\vec{u} = (6,\\ -3) $$
+
+**Svar:** $\\vec{u} = (6,\\ -3)$
+
+**b)** Längden är kvadratroten ur summan av koordinaternas kvadrater. Minustecknet försvinner när $-3$ kvadreras:
+
+$$ |\\vec{u}| = \\sqrt{6^2 + (-3)^2} = \\sqrt{36 + 9} = \\sqrt{45}\\ \\text{l.e.} \\approx 6{,}71\\ \\text{l.e.} $$
+
+**Svar:** $\\sqrt{45}$ l.e. ≈ 6,71 l.e.`,
+        },
+        {
+            level: 1,
+            question: `Bestäm längden av vektorn $\\vec{w} = (-7,\\ -24)$.`,
+            answer: { value: 25, unit: 'l.e.' },
+            solution: `Båda koordinaterna är negativa, men det spelar ingen roll eftersom de kvadreras:
+
+$$ |\\vec{w}| = \\sqrt{(-7)^2 + (-24)^2} = \\sqrt{49 + 576} = \\sqrt{625} = 25 $$
+
+Längden är positiv, som en längd alltid är.
+
+**Svar:** 25 l.e.`,
+        },
+        {
+            level: 1,
+            question: `En robotgräsklippare kör i en rak linje från sin laddstation. I ett koordinatsystem där en längdenhet är 1 m har förflyttningen koordinaterna $\\vec{s} = (24,\\ 10)$. Hur långt från laddstationen är robotgräsklipparen? Svara i meter.`,
+            answer: { value: 26, unit: 'm' },
+            solution: `Avståndet till laddstationen är längden av förflyttningen $\\vec{s}$:
+
+$$ |\\vec{s}| = \\sqrt{24^2 + 10^2} = \\sqrt{576 + 100} = \\sqrt{676} = 26\\ \\text{m} $$
+
+Rimligt: avståndet ska vara lite längre än den längsta koordinaten, 24 m, men kortare än $24 + 10 = 34$ m.
+
+**Svar:** 26 m`,
+        },
+        {
+            level: 1,
+            question: `Vilken av vektorerna har längden 10 l.e.?`,
+            choices: [
+                `$(5,\\ 5)$`,
+                `$(2,\\ 8)$`,
+                `$(10,\\ 10)$`,
+                `$(-6,\\ 8)$`,
+            ],
+            correct: 3,
+            solution: `Beräkna längden av varje vektor:
+
+$$ \\sqrt{5^2 + 5^2} = \\sqrt{50} \\approx 7{,}07 \\qquad \\sqrt{2^2 + 8^2} = \\sqrt{68} \\approx 8{,}25 $$
+
+$$ \\sqrt{10^2 + 10^2} = \\sqrt{200} \\approx 14{,}14 \\qquad \\sqrt{(-6)^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10 $$
+
+Lägg märke till att $(10,\\ 10)$ inte har längden 10: koordinaterna är kateter, och hypotenusan är längre än varje katet.
+
+**Svar:** $(-6,\\ 8)$`,
+        },
+        // ── Nivå 2 (Mellan), nya ───────────────────────────────────────
+        {
+            level: 2,
+            question: `Punkterna $A(-2,\\ 1)$ och $B(4,\\ -7)$ ligger i ett koordinatsystem.<br>a) Skriv vektorn $\\overrightarrow{AB}$ i koordinatform.<br>b) Hur långt är det mellan $A$ och $B$? Svara i längdenheter.`,
+            answer: { value: 10, unit: 'l.e.' },
+            delsvar: [
+                { del: 'a', value: 6, unit: '', etikett: '$x$-koordinaten' },
+                { del: 'a', value: -8, unit: '', etikett: '$y$-koordinaten' },
+                { del: 'b', value: 10, unit: 'l.e.' },
+            ],
+            solution: `**a)** Vektorn $\\overrightarrow{AB}$ är förflyttningen från $A$ till $B$. I *x*-led går den från $-2$ till $4$, och i *y*-led från $1$ till $-7$:
+
+$$ x\\text{-led: } 4 - (-2) = 6 \\qquad y\\text{-led: } -7 - 1 = -8 $$
+
+$$ \\overrightarrow{AB} = (6,\\ -8) $$
+
+**Svar:** $\\overrightarrow{AB} = (6,\\ -8)$
+
+**b)** Avståndet mellan punkterna är längden av $\\overrightarrow{AB}$:
+
+$$ |\\overrightarrow{AB}| = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10 $$
+
+**Svar:** 10 l.e.`,
+        },
+        {
+            level: 2,
+            question: `Vektorerna $\\vec{u} = (2,\\ -1)$ och $\\vec{v} = (-5,\\ 3)$ är givna.<br>a) Bestäm $|\\vec{u} + \\vec{v}|$. Svara exakt och avrundat till två decimaler.<br>b) Bestäm $|\\vec{u}| + |\\vec{v}|$. Avrunda till två decimaler.<br>c) Förklara varför svaren i a) och b) inte är lika.`,
+            answer: { value: 3.61, unit: 'l.e.', tol: 0.002 },
+            delsvar: [
+                { del: 'a', value: 3.61, unit: 'l.e.', tol: 0.002 },
+                { del: 'b', value: 8.07, unit: 'l.e.', tol: 0.002 },
+                { del: 'c' },
+            ],
+            solution: `**a)** När vektorerna läggs efter varandra adderas förflyttningarna i *x*-led för sig och i *y*-led för sig:
+
+$$ \\vec{u} + \\vec{v} = (2 + (-5),\\ -1 + 3) = (-3,\\ 2) $$
+
+$$ |\\vec{u} + \\vec{v}| = \\sqrt{(-3)^2 + 2^2} = \\sqrt{9 + 4} = \\sqrt{13} \\approx 3{,}61 $$
+
+**Svar:** $\\sqrt{13}$ l.e. ≈ 3,61 l.e.
+
+**b)** Nu beräknas längderna var för sig och läggs sedan ihop:
+
+$$ |\\vec{u}| = \\sqrt{2^2 + (-1)^2} = \\sqrt{5} \\qquad |\\vec{v}| = \\sqrt{(-5)^2 + 3^2} = \\sqrt{34} $$
+
+$$ |\\vec{u}| + |\\vec{v}| = \\sqrt{5} + \\sqrt{34} \\approx 2{,}236 + 5{,}831 \\approx 8{,}07 $$
+
+**Svar:** Ungefär 8,07 l.e.
+
+**c)** Ritas $\\vec{v}$ med start där $\\vec{u}$ slutar (polygonmetoden) bildar $\\vec{u}$, $\\vec{v}$ och $\\vec{u} + \\vec{v}$ en triangel. Den raka vägen $\\vec{u} + \\vec{v}$ är kortare än omvägen längs de två andra sidorna. Här pekar $\\vec{u}$ åt höger och nedåt och $\\vec{v}$ åt vänster och uppåt, så förflyttningarna tar till stor del ut varandra. Längderna kan bara adderas direkt när vektorerna pekar åt samma håll.
+
+**Svar:** $\\vec{u} + \\vec{v}$ är den raka vägen i en triangel, och den är kortare än summan av de två andra sidorna.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar vektorerna $\\vec{a}$ och $\\vec{b}$ i ett rutnät där varje ruta är 1 l.e.
+
+<svg viewBox="-8 -8 256 160" width="324" height="203" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn a, fyra rutor åt höger och en uppåt, och vektorn b, en ruta åt vänster och tre uppåt."><line x1="0" y1="0" x2="0" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="0" x2="24" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="0" x2="48" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="0" x2="168" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216" y1="0" x2="216" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="240" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="240" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="240" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="240" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="240" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="240" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="144" x2="240" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="120" x2="111.3" y2="98.2" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(120,96) rotate(-14)" fill="#2563c9"/><circle cx="24" cy="120" r="2.6" fill="#2563c9"/><text x="68.6" y="100.4" font-size="15" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">a</tspan></text><line x1="63.6" y1="87.4" x2="72.6" y2="87.4" stroke="#2563c9" stroke-width="1"/><polygon points="75.6,87.4 71.6,85.4 71.6,89.4" fill="#2563c9"/><line x1="192" y1="120" x2="170.8" y2="56.5" stroke="#b8432f" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(168,48) rotate(-108.4)" fill="#b8432f"/><circle cx="192" cy="120" r="2.6" fill="#b8432f"/><text x="166.7" y="94.4" font-size="15" text-anchor="middle" fill="#b8432f"><tspan font-style="italic">b</tspan></text><line x1="161.7" y1="81.4" x2="170.7" y2="81.4" stroke="#b8432f" stroke-width="1"/><polygon points="173.7,81.4 169.7,79.4 169.7,83.4" fill="#b8432f"/></svg>
+
+a) Bestäm $|\\vec{a} + \\vec{b}|$.<br>b) Bestäm $|\\vec{a} - \\vec{b}|$. Svara exakt och avrundat till två decimaler.`,
+            answer: { value: 5.39, unit: 'l.e.', tol: 0.002 },
+            delsvar: [
+                { del: 'a', value: 5, unit: 'l.e.' },
+                { del: 'b', value: 5.39, unit: 'l.e.', tol: 0.002 },
+            ],
+            solution: `Läs först av vektorerna i koordinatform. $\\vec{a}$ går 4 rutor åt höger och 1 uppåt, och $\\vec{b}$ går 1 ruta åt vänster och 3 uppåt:
+
+$$ \\vec{a} = (4,\\ 1) \\qquad \\vec{b} = (-1,\\ 3) $$
+
+**a)** Förflyttningarna i *x*-led och *y*-led läggs ihop var för sig:
+
+$$ \\vec{a} + \\vec{b} = (4 + (-1),\\ 1 + 3) = (3,\\ 4) $$
+
+$$ |\\vec{a} + \\vec{b}| = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5 $$
+
+**Svar:** 5 l.e.
+
+**b)** Vid subtraktion dras koordinaterna i $\\vec{b}$ från koordinaterna i $\\vec{a}$:
+
+$$ \\vec{a} - \\vec{b} = (4 - (-1),\\ 1 - 3) = (5,\\ -2) $$
+
+$$ |\\vec{a} - \\vec{b}| = \\sqrt{5^2 + (-2)^2} = \\sqrt{25 + 4} = \\sqrt{29} \\approx 5{,}39 $$
+
+**Svar:** $\\sqrt{29}$ l.e. ≈ 5,39 l.e.`,
+        },
+        {
+            level: 2,
+            question: `Låt $\\vec{u} = (-4,\\ 2)$ och $\\vec{v} = (1,\\ 5)$. Bestäm längden av vektorn $2\\vec{u} + \\vec{v}$. Avrunda till två decimaler.`,
+            answer: { value: 11.40, unit: 'l.e.', tol: 0.001 },
+            solution: `Multiplikation med 2 fördubblar förflyttningen i båda leden:
+
+$$ 2\\vec{u} = (2 \\cdot (-4),\\ 2 \\cdot 2) = (-8,\\ 4) $$
+
+Sedan adderas $\\vec{v}$, *x*-led för sig och *y*-led för sig:
+
+$$ 2\\vec{u} + \\vec{v} = (-8 + 1,\\ 4 + 5) = (-7,\\ 9) $$
+
+Längden:
+
+$$ |2\\vec{u} + \\vec{v}| = \\sqrt{(-7)^2 + 9^2} = \\sqrt{49 + 81} = \\sqrt{130} \\approx 11{,}40 $$
+
+**Svar:** $\\sqrt{130}$ l.e. ≈ 11,40 l.e.`,
+        },
+        {
+            level: 2,
+            question: `En triangel har hörnen $A(1,\\ 1)$, $B(7,\\ 3)$ och $C(3,\\ 7)$.<br>a) Visa att triangeln är likbent.<br>b) Bestäm triangelns omkrets. Svara exakt och avrundat till två decimaler.`,
+            answer: { value: 18.31, unit: 'l.e.', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 18.31, unit: 'l.e.', tol: 0.001 },
+            ],
+            solution: `**a)** Triangelns sidor är vektorerna mellan hörnen. Skriv dem i koordinatform och beräkna längderna:
+
+$$ \\overrightarrow{AB} = (7 - 1,\\ 3 - 1) = (6,\\ 2) \\qquad |\\overrightarrow{AB}| = \\sqrt{6^2 + 2^2} = \\sqrt{40} $$
+
+$$ \\overrightarrow{BC} = (3 - 7,\\ 7 - 3) = (-4,\\ 4) \\qquad |\\overrightarrow{BC}| = \\sqrt{(-4)^2 + 4^2} = \\sqrt{32} $$
+
+$$ \\overrightarrow{CA} = (1 - 3,\\ 1 - 7) = (-2,\\ -6) \\qquad |\\overrightarrow{CA}| = \\sqrt{(-2)^2 + (-6)^2} = \\sqrt{40} $$
+
+Sidorna $AB$ och $CA$ är båda $\\sqrt{40}$ l.e. Två sidor är alltså lika långa, och då är triangeln likbent.
+
+**Svar:** $|\\overrightarrow{AB}| = |\\overrightarrow{CA}| = \\sqrt{40}$ l.e., så triangeln är likbent.
+
+**b)** Omkretsen är summan av sidornas längder:
+
+$$ \\sqrt{40} + \\sqrt{32} + \\sqrt{40} = 2\\sqrt{40} + \\sqrt{32} \\approx 2 \\cdot 6{,}3246 + 5{,}6569 \\approx 18{,}31 $$
+
+**Svar:** $2\\sqrt{40} + \\sqrt{32}$ l.e. ≈ 18,31 l.e.`,
+        },
+        {
+            level: 2,
+            question: `Elin ska bestämma längden av vektorn $\\vec{u} = (-5,\\ 12)$. Hon slår in \`-5^2+12^2\` på räknaren, får 119 och svarar $\\sqrt{119}$ l.e. ≈ 10,91 l.e.<br>a) Förklara vad som gick fel.<br>b) Bestäm den rätta längden av $\\vec{u}$.`,
+            answer: { value: 13, unit: 'l.e.' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 13, unit: 'l.e.' },
+            ],
+            solution: `**a)** Räknaren beräknar potensen före minustecknet. Inslaget \`-5^2\` tolkas därför som $-(5^2) = -25$, inte som $(-5)^2 = 25$:
+
+$$ -5^2 + 12^2 = -25 + 144 = 119 $$
+
+I längdformeln är det hela koordinaten $-5$ som ska kvadreras, och kvadraten av ett negativt tal är positiv. Elin skulle ha skrivit \`(-5)^2+12^2\`.
+
+Det går också att se att svaret är orimligt: längden kan inte vara kortare än den längsta förflyttningen, 12 l.e., men $\\sqrt{119} \\approx 10{,}91$.
+
+**Svar:** Räknaren kvadrerade bara 5 och satte minustecknet framför, så Elin fick $-25$ i stället för $(-5)^2 = 25$. Parentesen runt $-5$ saknades.
+
+**b)** Med parentesen runt den negativa koordinaten:
+
+$$ |\\vec{u}| = \\sqrt{(-5)^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13 $$
+
+Rimligt: 13 l.e. är längre än 12 l.e. men kortare än $5 + 12 = 17$ l.e.
+
+**Svar:** 13 l.e.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ────────────────────────────────────
+        {
+            level: 3,
+            question: `Vektorn $\\vec{u} = (a,\\ b)$ multipliceras med ett tal $k$.<br>a) Visa att vektorn $k\\vec{u}$ är $k$ gånger så lång som $\\vec{u}$ när $k > 0$. Undersök också vad som gäller när $k < 0$.<br>b) En vektor $\\vec{v}$ har längden 6 l.e. Vilken längd har vektorn $-2{,}5\\vec{v}$?`,
+            answer: { value: 15, unit: 'l.e.' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 15, unit: 'l.e.' },
+            ],
+            solution: `**a)** Multiplikation med $k$ gör båda förflyttningarna $k$ gånger så stora:
+
+$$ k\\vec{u} = (ka,\\ kb) $$
+
+Längden beräknas som vanligt. Faktorn $k^2$ finns i båda termerna och kan brytas ut:
+
+$$ |k\\vec{u}| = \\sqrt{(ka)^2 + (kb)^2} = \\sqrt{k^2a^2 + k^2b^2} = \\sqrt{k^2(a^2 + b^2)} = \\sqrt{k^2} \\cdot \\sqrt{a^2 + b^2} = \\sqrt{k^2} \\cdot |\\vec{u}| $$
+
+Nu avgör tecknet på $k$ vad $\\sqrt{k^2}$ är, eftersom en kvadratrot aldrig är negativ.
+
+- Om $k > 0$ är $\\sqrt{k^2} = k$, så $|k\\vec{u}| = k \\cdot |\\vec{u}|$. Vektorn blir $k$ gånger så lång.
+- Om $k < 0$ är $\\sqrt{k^2}$ talet $k$ utan minustecken. Till exempel är $\\sqrt{(-3)^2} = \\sqrt{9} = 3$. Vektorn blir alltså lika många gånger längre som talet utan tecken anger, och den byter dessutom riktning.
+
+Eftersom $a$, $b$ och $k$ är godtyckliga gäller detta för alla vektorer och alla tal $k$.
+
+**Svar:** För $k > 0$ är $|k\\vec{u}| = k \\cdot |\\vec{u}|$. För $k < 0$ blir längden lika många gånger större som talet $k$ utan minustecken anger, och riktningen blir den motsatta.
+
+**b)** Talet $-2{,}5$ utan minustecken är $2{,}5$. Enligt a) blir vektorn 2,5 gånger så lång som $\\vec{v}$:
+
+$$ |-2{,}5\\vec{v}| = 2{,}5 \\cdot 6 = 15 $$
+
+**Svar:** 15 l.e.`,
+        },
+        {
+            level: 3,
+            question: `Vektorn $\\vec{w} = (c,\\ 6)$, där $c$ är ett tal, är given.<br>a) För vilka värden på $c$ är längden av $\\vec{w}$ högst 10 l.e.?<br>b) Bestäm alla heltal $c$ som uppfyller villkoret i a) och samtidigt gör längden av $\\vec{w}$ till ett heltal.`,
+            answer: { value: 8, unit: '' },
+            delsvar: [
+                { del: 'a', olikhet: '-8 <= x <= 8', etikett: '$c$' },
+                { del: 'b', values: [-8, 0, 8], unit: '', etikett: '$c =$' },
+            ],
+            solution: `**a)** Längden ska vara högst 10:
+
+$$ \\sqrt{c^2 + 6^2} \\leq 10 $$
+
+Båda leden är positiva, så olikheten gäller fortfarande när båda leden kvadreras:
+
+$$ c^2 + 36 \\leq 100 $$
+
+$$ c^2 + 36 \\mathbin{\\boldsymbol{-}} \\boldsymbol{36} \\leq 100 \\mathbin{\\boldsymbol{-}} \\boldsymbol{36} $$
+
+$$ c^2 \\leq 64 $$
+
+Gränsfallet är $c^2 = 64$, alltså $c = \\pm\\sqrt{64} = \\pm 8$. Är $c > 8$ blir $c^2 > 64$, och är $c < -8$ blir $c^2$ också större än 64, eftersom kvadraten inte bryr sig om tecknet (till exempel ger $c = -9$ kvadraten 81). För alla $c$ från $-8$ till $8$ är däremot $c^2 \\leq 64$.
+
+**Svar:** $-8 \\leq c \\leq 8$
+
+**b)** Kalla längden $n$. Eftersom $c^2 \\geq 0$ är $n = \\sqrt{c^2 + 36} \\geq \\sqrt{36} = 6$, och enligt a) är $n \\leq 10$. De enda möjliga heltalslängderna är därför 6, 7, 8, 9 och 10. För var och en ger längdformeln $c^2 = n^2 - 36$:
+
+| $n$ | $n^2$ | $c^2 = n^2 - 36$ | Heltal $c$? |
+|---|---|---|---|
+| 6 | 36 | 0 | ja, $c = 0$ |
+| 7 | 49 | 13 | nej |
+| 8 | 64 | 28 | nej |
+| 9 | 81 | 45 | nej |
+| 10 | 100 | 64 | ja, $c = \\pm 8$ |
+
+Talen 13, 28 och 45 är inte kvadrater av heltal, så de ger inga heltal $c$. Eftersom alla möjliga längder är prövade finns det inga fler lösningar.
+
+Kontroll: $(8,\\ 6)$ har längden $\\sqrt{64 + 36} = \\sqrt{100} = 10$, och $(0,\\ 6)$ har längden $\\sqrt{36} = 6$.
+
+**Svar:** $c = -8$, $c = 0$ eller $c = 8$`,
+        },
+        {
+            level: 3,
+            question: `Hur många vektorer $(a,\\ b)$, där både $a$ och $b$ är heltal, har längden exakt 5 l.e.? Motivera att du har hittat alla.`,
+            answer: { value: 12, unit: 'st' },
+            solution: `Längden ska vara 5, alltså ska
+
+$$ \\sqrt{a^2 + b^2} = 5 \\quad \\Longleftrightarrow \\quad a^2 + b^2 = 25 $$
+
+Eftersom $b^2 \\geq 0$ kan $a^2$ vara högst 25, så $a$ ligger mellan $-5$ och $5$. Tecknet på $a$ påverkar inte $a^2$, så det räcker att pröva $a = 0, 1, 2, 3, 4, 5$ och sedan räkna med tecknen:
+
+| $a$ | $a^2$ | $b^2 = 25 - a^2$ | Heltal $b$? |
+|---|---|---|---|
+| 0 | 0 | 25 | $b = \\pm 5$ |
+| 1 | 1 | 24 | nej |
+| 2 | 4 | 21 | nej |
+| 3 | 9 | 16 | $b = \\pm 4$ |
+| 4 | 16 | 9 | $b = \\pm 3$ |
+| 5 | 25 | 0 | $b = 0$ |
+
+Nu räknas vektorerna, med båda tecknen på $a$ när $a \\neq 0$:
+
+- $a = 0$: $(0,\\ 5)$ och $(0,\\ -5)$, alltså 2 vektorer.
+- $a = \\pm 3$, $b = \\pm 4$: $2 \\cdot 2 = 4$ vektorer.
+- $a = \\pm 4$, $b = \\pm 3$: $2 \\cdot 2 = 4$ vektorer.
+- $a = \\pm 5$, $b = 0$: $(5,\\ 0)$ och $(-5,\\ 0)$, alltså 2 vektorer.
+
+Totalt $2 + 4 + 4 + 2 = 12$ vektorer. Alla heltal $a$ som är möjliga är prövade, så det finns inga fler.
+
+Geometriskt är det de punkter med heltalskoordinater som ligger på en cirkel med radien 5 kring origo.
+
+**Svar:** 12 vektorer`,
+        },
+        {
+            level: 3,
+            question: `Punkterna $A$ och $B$ är markerade i koordinatsystemet nedan. En punkt $P$ på *x*-axeln ska ligga lika långt från $A$ som från $B$.
+
+<svg viewBox="-6 -14 322 202" width="437" height="274" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Koordinatsystem med punkterna A i (1, 4) och B i (7, 2)."><line x1="0" y1="0" x2="0" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="270" y1="0" x2="270" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300" y1="0" x2="300" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="300" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="300" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="300" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="300" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="300" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="300" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="304" y2="150" stroke="#1f2530" stroke-width="1.4"/><polygon points="312,150 302,146 302,154" fill="#1f2530"/><line x1="30" y1="180" x2="30" y2="-4" stroke="#1f2530" stroke-width="1.4"/><polygon points="30,-12 26,-2 34,-2" fill="#1f2530"/><text x="310" y="142" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="40" y="-2" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="60" y1="147" x2="60" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="60" y="167" font-size="13" text-anchor="middle" fill="#1f2530">1</text><line x1="90" y1="147" x2="90" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="90" y="167" font-size="13" text-anchor="middle" fill="#1f2530">2</text><line x1="120" y1="147" x2="120" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="120" y="167" font-size="13" text-anchor="middle" fill="#1f2530">3</text><line x1="150" y1="147" x2="150" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="150" y="167" font-size="13" text-anchor="middle" fill="#1f2530">4</text><line x1="180" y1="147" x2="180" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="180" y="167" font-size="13" text-anchor="middle" fill="#1f2530">5</text><line x1="210" y1="147" x2="210" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="210" y="167" font-size="13" text-anchor="middle" fill="#1f2530">6</text><line x1="240" y1="147" x2="240" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="240" y="167" font-size="13" text-anchor="middle" fill="#1f2530">7</text><line x1="270" y1="147" x2="270" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="270" y="167" font-size="13" text-anchor="middle" fill="#1f2530">8</text><line x1="27" y1="120" x2="33" y2="120" stroke="#1f2530" stroke-width="1.2"/><text x="23" y="125" font-size="13" text-anchor="end" fill="#1f2530">1</text><line x1="27" y1="90" x2="33" y2="90" stroke="#1f2530" stroke-width="1.2"/><text x="23" y="95" font-size="13" text-anchor="end" fill="#1f2530">2</text><line x1="27" y1="60" x2="33" y2="60" stroke="#1f2530" stroke-width="1.2"/><text x="23" y="65" font-size="13" text-anchor="end" fill="#1f2530">3</text><line x1="27" y1="30" x2="33" y2="30" stroke="#1f2530" stroke-width="1.2"/><text x="23" y="35" font-size="13" text-anchor="end" fill="#1f2530">4</text><circle cx="60" cy="30" r="3.5" fill="#2563c9"/><text x="68" y="22" font-size="14" fill="#2563c9"><tspan font-style="italic">A</tspan></text><circle cx="240" cy="90" r="3.5" fill="#2563c9"/><text x="248" y="82" font-size="14" fill="#2563c9"><tspan font-style="italic">B</tspan></text></svg>
+
+Bestäm koordinaterna för $P$, och undersök om det finns fler sådana punkter på *x*-axeln.`,
+            answer: { value: 3, unit: '' },
+            solution: `Ur figuren: $A(1,\\ 4)$ och $B(7,\\ 2)$. En punkt på *x*-axeln har *y*-koordinaten 0, så $P = (x,\\ 0)$.
+
+Avstånden är längderna av vektorerna från $P$ till $A$ och från $P$ till $B$:
+
+$$ \\overrightarrow{PA} = (1 - x,\\ 4) \\qquad \\overrightarrow{PB} = (7 - x,\\ 2) $$
+
+$$ |\\overrightarrow{PA}| = \\sqrt{(1 - x)^2 + 4^2} \\qquad |\\overrightarrow{PB}| = \\sqrt{(7 - x)^2 + 2^2} $$
+
+Två positiva längder är lika precis när deras kvadrater är lika, så rottecknen kan tas bort:
+
+$$ (1 - x)^2 + 16 = (7 - x)^2 + 4 $$
+
+Multiplicera ut parenteserna, $(1 - x)(1 - x) = 1 - 2x + x^2$ och $(7 - x)(7 - x) = 49 - 14x + x^2$:
+
+$$ x^2 - 2x + 17 = x^2 - 14x + 53 $$
+
+$$ x^2 - 2x + 17 \\mathbin{\\boldsymbol{-}} \\boldsymbol{x^2} = x^2 - 14x + 53 \\mathbin{\\boldsymbol{-}} \\boldsymbol{x^2} $$
+
+$$ -2x + 17 = -14x + 53 $$
+
+$$ -2x + 17 \\mathbin{\\boldsymbol{+}} \\boldsymbol{14x} = -14x + 53 \\mathbin{\\boldsymbol{+}} \\boldsymbol{14x} $$
+
+$$ 12x + 17 = 53 $$
+
+$$ 12x + 17 \\mathbin{\\boldsymbol{-}} \\boldsymbol{17} = 53 \\mathbin{\\boldsymbol{-}} \\boldsymbol{17} $$
+
+$$ 12x = 36 $$
+
+$$ \\dfrac{12x}{\\boldsymbol{12}} = \\dfrac{36}{\\boldsymbol{12}} $$
+
+$$ x = 3 $$
+
+Kontroll: $|\\overrightarrow{PA}| = \\sqrt{(-2)^2 + 4^2} = \\sqrt{20}$ och $|\\overrightarrow{PB}| = \\sqrt{4^2 + 2^2} = \\sqrt{20}$. Avstånden är lika.
+
+Fler punkter? Termerna $x^2$ tog ut varandra, så ekvationen blev en förstagradsekvation med exakt en lösning. Det finns alltså bara en sådan punkt på *x*-axeln.
+
+**Svar:** $P(3,\\ 0)$, och det är den enda punkten på *x*-axeln som ligger lika långt från $A$ som från $B$.`,
+        },
+        {
+            level: 3,
+            question: `Vektorn $\\vec{u} = (a,\\ b)$ är given, och vektorn $\\vec{v}$ bildas genom att koordinaterna byter plats och den nya *x*-koordinaten byter tecken: $\\vec{v} = (-b,\\ a)$.<br>a) Visa att $\\vec{u}$ och $\\vec{v}$ alltid är lika långa.<br>b) Visa att $|\\vec{u} + \\vec{v}| = \\sqrt{2} \\cdot |\\vec{u}|$ för alla $a$ och $b$.<br>c) Låt $\\vec{u} = (5,\\ 12)$. Bestäm $|\\vec{u} + \\vec{v}|$ exakt och avrundat till två decimaler.`,
+            answer: { value: 18.38, unit: 'l.e.', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 18.38, unit: 'l.e.', tol: 0.001 },
+            ],
+            solution: `**a)** Beräkna båda längderna med längdformeln:
+
+$$ |\\vec{u}| = \\sqrt{a^2 + b^2} \\qquad |\\vec{v}| = \\sqrt{(-b)^2 + a^2} = \\sqrt{b^2 + a^2} $$
+
+Eftersom $(-b)^2 = b^2$ och ordningen mellan termerna inte spelar roll är uttrycken lika. Alltså är $|\\vec{u}| = |\\vec{v}|$ för alla $a$ och $b$.
+
+**b)** Addera koordinaterna var för sig:
+
+$$ \\vec{u} + \\vec{v} = (a + (-b),\\ b + a) = (a - b,\\ a + b) $$
+
+Kvadraterna multipliceras ut, $(a - b)(a - b) = a^2 - 2ab + b^2$ och $(a + b)(a + b) = a^2 + 2ab + b^2$:
+
+$$ |\\vec{u} + \\vec{v}| = \\sqrt{(a - b)^2 + (a + b)^2} = \\sqrt{a^2 - 2ab + b^2 + a^2 + 2ab + b^2} = \\sqrt{2a^2 + 2b^2} $$
+
+Termerna $-2ab$ och $2ab$ tar ut varandra. Bryt ut 2:
+
+$$ \\sqrt{2(a^2 + b^2)} = \\sqrt{2} \\cdot \\sqrt{a^2 + b^2} = \\sqrt{2} \\cdot |\\vec{u}| $$
+
+Därmed är det visat att $|\\vec{u} + \\vec{v}| = \\sqrt{2} \\cdot |\\vec{u}|$ för alla $a$ och $b$.
+
+Tolkning: $\\vec{v}$ är $\\vec{u}$ vriden ett kvarts varv moturs. De två vektorerna är lika långa och vinkelräta, så de är två sidor i en kvadrat, och $\\vec{u} + \\vec{v}$ är kvadratens diagonal. Diagonalen i en kvadrat är $\\sqrt{2}$ gånger sidan.
+
+**c)** Enligt b) behöver $\\vec{u} + \\vec{v}$ inte beräknas, bara $|\\vec{u}|$:
+
+$$ |\\vec{u}| = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13 $$
+
+$$ |\\vec{u} + \\vec{v}| = \\sqrt{2} \\cdot 13 = 13\\sqrt{2} \\approx 18{,}38 $$
+
+Kontroll med koordinaterna: $\\vec{u} + \\vec{v} = (5 - 12,\\ 12 + 5) = (-7,\\ 17)$ och $\\sqrt{49 + 289} = \\sqrt{338} \\approx 18{,}38$. Det stämmer.
+
+**Svar:** $13\\sqrt{2}$ l.e. ≈ 18,38 l.e.`,
+        },
+        {
+            level: 3,
+            question: `Två elever diskuterar längder av vektorer.<br>Amir: "För alla vektorer $\\vec{u}$ och $\\vec{v}$ gäller $|\\vec{u} + \\vec{v}| = |\\vec{u}| + |\\vec{v}|$."<br>Beata: "För alla vektorer $\\vec{u}$ och $\\vec{v}$ gäller $|\\vec{u} - \\vec{v}| = |\\vec{v} - \\vec{u}|$."<br>Undersök vem som har rätt. Motivera fullständigt.`,
+            solution: `**Amirs påstående** är ett påstående om alla vektorer. Ett enda motexempel räcker för att visa att det är fel. Välj $\\vec{u} = (3,\\ 0)$ och $\\vec{v} = (0,\\ 4)$:
+
+$$ |\\vec{u} + \\vec{v}| = |(3,\\ 4)| = \\sqrt{9 + 16} = 5 $$
+
+$$ |\\vec{u}| + |\\vec{v}| = 3 + 4 = 7 $$
+
+Eftersom $5 \\neq 7$ gäller inte likheten för alla vektorer. (Likheten gäller bara när vektorerna pekar åt samma håll. Annars är $\\vec{u} + \\vec{v}$ den raka vägen i en triangel, och den är kortare än summan av de två andra sidorna.)
+
+**Beatas påstående** ska visas för alla vektorer, så det räcker inte med exempel. Låt $\\vec{u} = (a,\\ b)$ och $\\vec{v} = (c,\\ d)$, där $a$, $b$, $c$ och $d$ är godtyckliga tal. Koordinaterna subtraheras var för sig:
+
+$$ \\vec{u} - \\vec{v} = (a - c,\\ b - d) \\qquad \\vec{v} - \\vec{u} = (c - a,\\ d - b) $$
+
+Koordinaterna i $\\vec{v} - \\vec{u}$ är samma tal som i $\\vec{u} - \\vec{v}$, men med motsatt tecken, eftersom $c - a = -(a - c)$ och $d - b = -(b - d)$. Ett tal och dess motsatta tal har samma kvadrat:
+
+$$ (c - a)^2 = \\big(-(a - c)\\big)^2 = (a - c)^2 \\qquad (d - b)^2 = (b - d)^2 $$
+
+Därför blir längderna lika:
+
+$$ |\\vec{v} - \\vec{u}| = \\sqrt{(c - a)^2 + (d - b)^2} = \\sqrt{(a - c)^2 + (b - d)^2} = |\\vec{u} - \\vec{v}| $$
+
+Det är rimligt: $\\vec{v} - \\vec{u}$ är samma pil som $\\vec{u} - \\vec{v}$ fast riktad åt motsatt håll, och en pil blir inte längre av att vändas.
+
+**Svar:** Beata har rätt, likheten gäller för alla vektorer. Amir har fel, vilket motexemplet $\\vec{u} = (3,\\ 0)$, $\\vec{v} = (0,\\ 4)$ visar.`,
+        },
+        {
+            level: 3,
+            question: `a) Visa att $|\\vec{u} + \\vec{v}|^2 + |\\vec{u} - \\vec{v}|^2 = 2|\\vec{u}|^2 + 2|\\vec{v}|^2$ för alla vektorer $\\vec{u}$ och $\\vec{v}$.<br>b) En parallellogram har sidorna 7 l.e. och 5 l.e., och den ena diagonalen är 8 l.e. Bestäm längden $x$ av den andra diagonalen. Svara exakt och avrundat till två decimaler.
+
+<svg viewBox="-4 8 240 172" width="326" height="234" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parallellogram med sidorna 7 och 5. Den ena diagonalen är 8, den andra är x."><polygon points="20,150 202,150 220.6,21.3 38.6,21.3" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="202" y1="150" x2="38.6" y2="21.3" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="20" y1="150" x2="220.6" y2="21.3" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><text x="111" y="169" font-size="14" text-anchor="middle" fill="#1f2530">7</text><text x="22" y="91" font-size="14" text-anchor="end" fill="#1f2530">5</text><text x="170" y="111" font-size="14" text-anchor="middle" fill="#1f2530">8</text><text x="78" y="134" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text></svg>`,
+            answer: { value: 9.17, unit: 'l.e.', tol: 0.002 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 9.17, unit: 'l.e.', tol: 0.002 },
+            ],
+            solution: `**a)** Inför koordinater: låt $\\vec{u} = (a,\\ b)$ och $\\vec{v} = (c,\\ d)$, där $a$, $b$, $c$ och $d$ är godtyckliga tal. Längdformeln $|\\vec{u}| = \\sqrt{a^2 + b^2}$ ger $|\\vec{u}|^2 = a^2 + b^2$, och på samma sätt $|\\vec{v}|^2 = c^2 + d^2$.
+
+Summan och differensen beräknas koordinat för koordinat:
+
+$$ \\vec{u} + \\vec{v} = (a + c,\\ b + d) \\qquad \\vec{u} - \\vec{v} = (a - c,\\ b - d) $$
+
+Kvadraterna av längderna är summan av koordinaternas kvadrater. Parenteserna multipliceras ut, till exempel $(a + c)(a + c) = a^2 + 2ac + c^2$:
+
+$$ |\\vec{u} + \\vec{v}|^2 = (a + c)^2 + (b + d)^2 = a^2 + 2ac + c^2 + b^2 + 2bd + d^2 $$
+
+$$ |\\vec{u} - \\vec{v}|^2 = (a - c)^2 + (b - d)^2 = a^2 - 2ac + c^2 + b^2 - 2bd + d^2 $$
+
+När de två uttrycken adderas tar $2ac$ och $-2ac$ ut varandra, liksom $2bd$ och $-2bd$:
+
+$$ |\\vec{u} + \\vec{v}|^2 + |\\vec{u} - \\vec{v}|^2 = 2a^2 + 2b^2 + 2c^2 + 2d^2 $$
+
+Bryt ut 2 ur de två första och de två sista termerna, och använd $|\\vec{u}|^2 = a^2 + b^2$ och $|\\vec{v}|^2 = c^2 + d^2$:
+
+$$ 2a^2 + 2b^2 + 2c^2 + 2d^2 = 2(a^2 + b^2) + 2(c^2 + d^2) = 2|\\vec{u}|^2 + 2|\\vec{v}|^2 $$
+
+Eftersom $a$, $b$, $c$ och $d$ är godtyckliga gäller likheten för alla vektorer $\\vec{u}$ och $\\vec{v}$, vilket skulle visas.
+
+**b)** Låt sidorna i parallellogrammen vara vektorerna $\\vec{u}$ och $\\vec{v}$, ritade från samma hörn, med $|\\vec{u}| = 7$ och $|\\vec{v}| = 5$. Den ena diagonalen går från startpunkten till det motstående hörnet, alltså $\\vec{u} + \\vec{v}$ (först längs $\\vec{u}$, sedan längs $\\vec{v}$). Den andra diagonalen förbinder ändpunkterna av $\\vec{u}$ och $\\vec{v}$, alltså $\\vec{u} - \\vec{v}$. Diagonalernas längder är därför precis de två längderna i a).
+
+Insättning av längderna i likheten från a), $|\\vec{u} + \\vec{v}|^2 + |\\vec{u} - \\vec{v}|^2 = 2|\\vec{u}|^2 + 2|\\vec{v}|^2$, ger
+
+$$ 8^2 + x^2 = 2 \\cdot 7^2 + 2 \\cdot 5^2 $$
+
+$$ 64 + x^2 = 98 + 50 $$
+
+$$ 64 + x^2 = 148 $$
+
+$$ 64 + x^2 \\mathbin{\\boldsymbol{-}} \\boldsymbol{64} = 148 \\mathbin{\\boldsymbol{-}} \\boldsymbol{64} $$
+
+$$ x^2 = 84 $$
+
+$$ x = \\sqrt{84} \\approx 9{,}17 $$
+
+Bara den positiva roten är med, eftersom $x$ är en längd.
+
+Rimligt: en diagonal är den tredje sidan i en triangel med sidorna 7 l.e. och 5 l.e., så den måste vara kortare än $7 + 5 = 12$ l.e. och längre än $7 - 5 = 2$ l.e.
+
+**Svar:** $\\sqrt{84}$ l.e. ≈ 9,17 l.e.`,
         },
     ],
 

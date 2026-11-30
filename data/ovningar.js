@@ -96576,7 +96576,7 @@ Med exponenten 2 multipliceras faktorn bara två gånger, $1{,}001606^2 \\approx
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            question: `I uttrycket $75 + 40x$ — vad kallas talet 40?`,
+            question: `Vad kallas talet 40 i uttrycket $75 + 40x$?`,
             choices: [
                 `Variabel`,
                 `Konstantterm`,
@@ -96608,7 +96608,7 @@ $$ 8 \\cdot 6 - 5 = 48 - 5 = 43 $$
                 `$70p$`,
             ],
             correct: 0,
-            solution: `Fem biljetter kostar $5p$ kr och popcornen 65 kr — den totala kostnaden är summan:
+            solution: `Fem biljetter kostar $5p$ kr och popcornen 65 kr. Den totala kostnaden är summan:
 
 $$ 5p + 65 $$
 
@@ -96618,14 +96618,14 @@ $5(p + 65)$ vore fem biljetter OCH fem popcorn, eftersom femman multipliceras in
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Beräkna värdet av $14 - 5x$ när $x = -3$.`,
             answer: { value: 29, unit: '' },
-            solution: `Ersätt $x$ med −3 och använd teckenreglerna — minus gånger minus ger plus:
+            solution: `Ersätt $x$ med −3 och använd teckenreglerna (minus gånger minus ger plus):
 
 $$ 14 - 5 \\cdot (-3) = 14 + 15 = 29 $$
 
-Ett vanligt fel är att räkna $14 - 15 = -1$ — då har minustecknet i $-3$ tappats bort.
+Ett vanligt fel är att räkna $14 - 15 = -1$, och då har minustecknet i $-3$ tappats bort.
 
 **Svar:** 29`,
         },
@@ -96643,13 +96643,13 @@ Ett vanligt fel är att räkna $14 - 15 = -1$ — då har minustecknet i $-3$ ta
 
 $$ 250 + 20y $$
 
-Selmas ålder $x$ är ett stickspår — den påverkar inte kostnaden. Att välja rätt variabel är halva jobbet när man tecknar uttryck.
+Selmas ålder $x$ är ett stickspår: den påverkar inte kostnaden. Att välja rätt variabel är halva jobbet när man tecknar uttryck.
 
 **Svar:** $250 + 20y$`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Elsa är $x$ år. Hennes mamma är 4 gånger så gammal som Elsa var för 3 år sedan, och hennes pappa är 2 år äldre än mamman. Vilket uttryck beskriver pappans ålder, förenklat så långt som möjligt?`,
             choices: [
                 `$4x - 10$`,
@@ -96674,7 +96674,533 @@ $$ 4(x - 3) + 2 = 4x - 12 + 2 = 4x - 10 $$
 
 **Svar:** $4x - 10$
 
-**Generell slutsats:** teckna uttrycket steg för steg i den ordning berättelsen ger — parenteserna håller ordning på vad som hör ihop, och förenklingen görs sist.`,
+**Generell slutsats:** teckna uttrycket steg för steg i den ordning berättelsen ger. Parenteserna håller ordning på vad som hör ihop, och förenklingen görs sist.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `En taxiresa kostar 45 kr i startavgift och 12 kr per kilometer.<br>a) Teckna ett uttryck för kostnaden i kronor för en resa på $x$ km.<br>b) Vilken term i uttrycket är konstantterm, och vad betyder den?<br>c) Vad kostar en resa på 18 km? Svara i kr.`,
+            answer: { value: 261, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 261, unit: 'kr', etikett: 'kostnad' },
+            ],
+            solution: `**a)** Startavgiften betalas en gång, hur lång resan än är. Kilometeravgiften betalas en gång för varje kilometer, alltså $12 \\cdot x$ kr för $x$ km:
+
+$$ 45 + 12x $$
+
+**Svar:** $45 + 12x$
+
+**b)** Konstanttermen är den term som bara består av ett tal, alltså 45. Den är startavgiften, det som kostar lika mycket oavsett hur långt man åker.
+
+**Svar:** 45, som är startavgiften i kronor
+
+**c)** Sätt $x = 18$ i uttrycket och räkna multiplikationen först:
+
+$$ 45 + 12 \\cdot 18 = 45 + 216 = 261 $$
+
+**Svar:** 261 kr`,
+        },
+        {
+            level: 1,
+            question: `Beräkna värdet av uttrycket $3a - 2b$ när $a = 5$ och $b = -4$.`,
+            answer: { value: 23, unit: '' },
+            solution: `Ersätt $a$ med 5 och $b$ med $-4$. Sätt parentes runt det negativa talet, så att inget minustecken tappas bort:
+
+$$ 3 \\cdot 5 - 2 \\cdot (-4) $$
+
+Multiplikationerna först: $3 \\cdot 5 = 15$ och $2 \\cdot (-4) = -8$. Att subtrahera $-8$ är detsamma som att addera 8:
+
+$$ 3 \\cdot 5 - 2 \\cdot (-4) = 15 + 8 = 23 $$
+
+**Svar:** 23`,
+        },
+        {
+            level: 1,
+            question: `Mira har $x$ kr. Hon köper 3 glassar som kostar $y$ kr styck. Vilket uttryck beskriver hur många kronor hon har kvar?`,
+            choices: [
+                `$3y - x$`,
+                `$x - 3y$`,
+                `$3(x - y)$`,
+                `$x - y + 3$`,
+            ],
+            correct: 1,
+            solution: `Tre glassar kostar $3 \\cdot y = 3y$ kr. Det som är kvar är det hon hade från början minus det hon betalar:
+
+$$ x - 3y $$
+
+$3y - x$ har leden i fel ordning och blir negativt när Mira har pengar kvar. $3(x - y)$ betyder att skillnaden $x - y$ tas tre gånger, och i $x - y + 3$ dras bara en glass av.
+
+**Svar:** $x - 3y$`,
+        },
+        {
+            level: 1,
+            question: `Rektangeln har sidorna $x$ cm och $(x + 4)$ cm.
+
+<svg viewBox="20 10 282 174" width="357" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel. Den vågräta sidan är x plus 4 centimeter och den lodräta sidan är x centimeter."><rect x="30" y="20" width="220" height="132" fill="#e6eef7" stroke="#0f1620" stroke-width="2"/><text x="140" y="176" font-size="15" text-anchor="middle" fill="#0f1620">(<tspan font-style="italic">x</tspan> + 4) cm</text><text x="260" y="91" font-size="15" text-anchor="start" fill="#0f1620"><tspan font-style="italic">x</tspan> cm</text></svg>
+
+a) Teckna ett uttryck för rektangelns omkrets.<br>b) Beräkna omkretsen när $x = 6$. Svara i cm.`,
+            answer: { value: 32, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 32, unit: 'cm', etikett: 'omkrets' },
+            ],
+            solution: `**a)** Omkretsen är summan av alla fyra sidorna. Rektangeln har två sidor som är $x$ cm och två sidor som är $(x + 4)$ cm:
+
+$$ x + (x + 4) + x + (x + 4) $$
+
+Samlar vi termerna blir det fyra $x$ och två fyror:
+
+$$ x + (x + 4) + x + (x + 4) = 4x + 8 $$
+
+**Svar:** $4x + 8$ (eller $2x + 2(x + 4)$)
+
+**b)** Med $x = 6$ är sidorna 6 cm och $6 + 4 = 10$ cm:
+
+$$ 4 \\cdot 6 + 8 = 24 + 8 = 32 $$
+
+Kontroll med sidorna: $6 + 10 + 6 + 10 = 32$.
+
+**Svar:** 32 cm`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Uttrycket $350 - 45x$ beskriver hur många kronor Noah har kvar på sitt busskort efter $x$ resor.<br>a) Vad betyder talen 350 och 45 i uttrycket?<br>b) Beräkna uttryckets värde när $x = 6$, och förklara vad värdet betyder. Svara i kr.<br>c) Varför är $x = 8$ inte ett rimligt värde? Hur många resor räcker kortet till?`,
+            answer: { value: 80, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 80, unit: 'kr', etikett: 'värde' },
+                { del: 'c', value: 7, unit: 'resor', etikett: 'kortet räcker till' },
+            ],
+            solution: `**a)** Konstanttermen 350 är det belopp som finns på kortet innan Noah har rest något ($x = 0$ ger 350). Koefficienten 45 multipliceras med antalet resor, och den står efter ett minustecken: varje resa drar 45 kr från kortet.
+
+**Svar:** Kortet laddas med 350 kr, och en resa kostar 45 kr.
+
+**b)** Sätt $x = 6$ i uttrycket:
+
+$$ 350 - 45 \\cdot 6 = 350 - 270 = 80 $$
+
+**Svar:** Värdet är 80. Efter 6 resor finns 80 kr kvar på kortet.
+
+**c)** Med $x = 8$ blir värdet
+
+$$ 350 - 45 \\cdot 8 = 350 - 360 = -10 $$
+
+Det skulle betyda att det finns $-10$ kr på kortet, men kortet kan inte ge resor som inte är betalda. Efter 7 resor är saldot
+
+$$ 350 - 45 \\cdot 7 = 350 - 315 = 35 $$
+
+och 35 kr räcker inte till en åttonde resa för 45 kr.
+
+**Svar:** Värdet blir negativt, $-10$ kr, och det går inte att ha mindre än 0 kr på kortet. Kortet räcker till 7 resor.`,
+        },
+        {
+            level: 2,
+            question: `Ett staket byggs av sektioner. Varje sektion består av två vågräta reglar mellan två stolpar, och två sektioner bredvid varandra delar på stolpen mellan dem. Figuren visar ett staket med 3 sektioner.
+
+<svg viewBox="4 -2 356 136" width="483" height="185" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett staket med tre sektioner. Fyra stolpar står i rad, och mellan varje par av stolpar sitter två vågräta reglar. Avståndet mellan två stolpar är en sektion."><line x1="8" y1="128" x2="352" y2="128" stroke="#6e8f55" stroke-width="2.4"/><rect x="30" y="58" width="100" height="11" fill="#d9b483" stroke="#0f1620" stroke-width="1.2"/><line x1="36" y1="63.5" x2="124" y2="63.5" stroke="#b98c55" stroke-width="0.8"/><rect x="30" y="96" width="100" height="11" fill="#d9b483" stroke="#0f1620" stroke-width="1.2"/><line x1="36" y1="101.5" x2="124" y2="101.5" stroke="#b98c55" stroke-width="0.8"/><rect x="130" y="58" width="100" height="11" fill="#d9b483" stroke="#0f1620" stroke-width="1.2"/><line x1="136" y1="63.5" x2="224" y2="63.5" stroke="#b98c55" stroke-width="0.8"/><rect x="130" y="96" width="100" height="11" fill="#d9b483" stroke="#0f1620" stroke-width="1.2"/><line x1="136" y1="101.5" x2="224" y2="101.5" stroke="#b98c55" stroke-width="0.8"/><rect x="230" y="58" width="100" height="11" fill="#d9b483" stroke="#0f1620" stroke-width="1.2"/><line x1="236" y1="63.5" x2="324" y2="63.5" stroke="#b98c55" stroke-width="0.8"/><rect x="230" y="96" width="100" height="11" fill="#d9b483" stroke="#0f1620" stroke-width="1.2"/><line x1="236" y1="101.5" x2="324" y2="101.5" stroke="#b98c55" stroke-width="0.8"/><polygon points="23,128 23,44 30,34 37,44 37,128" fill="#b98c55" stroke="#0f1620" stroke-width="1.3" stroke-linejoin="round"/><line x1="30" y1="48" x2="30" y2="122" stroke="#8f6a3c" stroke-width="0.8"/><polygon points="123,128 123,44 130,34 137,44 137,128" fill="#b98c55" stroke="#0f1620" stroke-width="1.3" stroke-linejoin="round"/><line x1="130" y1="48" x2="130" y2="122" stroke="#8f6a3c" stroke-width="0.8"/><polygon points="223,128 223,44 230,34 237,44 237,128" fill="#b98c55" stroke="#0f1620" stroke-width="1.3" stroke-linejoin="round"/><line x1="230" y1="48" x2="230" y2="122" stroke="#8f6a3c" stroke-width="0.8"/><polygon points="323,128 323,44 330,34 337,44 337,128" fill="#b98c55" stroke="#0f1620" stroke-width="1.3" stroke-linejoin="round"/><line x1="330" y1="48" x2="330" y2="122" stroke="#8f6a3c" stroke-width="0.8"/><path d="M30,24 L30,18 L130,18 L130,24" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="80" y="12" font-size="14" text-anchor="middle" fill="#0f1620">1 sektion</text></svg>
+
+a) Hur många stolpar och hur många reglar behövs till ett staket med 5 sektioner?<br>b) En stolpe kostar 89 kr och en regel 45 kr. Teckna ett förenklat uttryck för materialkostnaden i kronor för ett staket med $n$ sektioner.<br>c) Vad kostar materialet till ett staket med 12 sektioner? Svara i kr.`,
+            answer: { value: 2237, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'st', etikett: 'stolpar' },
+                { del: 'a', value: 10, unit: 'st', etikett: 'reglar' },
+                { del: 'b' },
+                { del: 'c', value: 2237, unit: 'kr', etikett: 'kostnad' },
+            ],
+            solution: `**a)** I figuren har 3 sektioner 4 stolpar: en stolpe till vänster om varje sektion och en extra stolpe längst till höger. Fem sektioner får alltså $5 + 1 = 6$ stolpar. Varje sektion har 2 reglar, så det blir $5 \\cdot 2 = 10$ reglar.
+
+**Svar:** 6 stolpar och 10 reglar
+
+**b)** Med samma resonemang har $n$ sektioner $(n + 1)$ stolpar och $2n$ reglar. Kostnaden blir 89 kr för varje stolpe och 45 kr för varje regel:
+
+$$ 89(n + 1) + 45 \\cdot 2n $$
+
+Multiplicera in 89 i parentesen och räkna ut $45 \\cdot 2n = 90n$:
+
+$$ 89(n + 1) + 45 \\cdot 2n = 89n + 89 + 90n = 179n + 89 $$
+
+Koefficienten 179 är vad en sektion kostar (en stolpe och två reglar), och konstanttermen 89 är den extra stolpen i slutet.
+
+**Svar:** $179n + 89$
+
+**c)** Sätt $n = 12$ i uttrycket:
+
+$$ 179 \\cdot 12 + 89 = 2\\,148 + 89 = 2\\,237 $$
+
+Kontroll: 13 stolpar och 24 reglar kostar $89 \\cdot 13 + 45 \\cdot 24 = 1\\,157 + 1\\,080 = 2\\,237$ kr.
+
+**Svar:** 2 237 kr`,
+        },
+        {
+            level: 2,
+            question: `Siri är $s$ år. Hennes bror är 5 år yngre än hon. Deras morfar är 4 år äldre än tre gånger syskonens sammanlagda ålder.<br>a) Teckna ett förenklat uttryck för morfaderns ålder.<br>b) Hur gammal är morfadern när Siri är 13 år? Svara i år.`,
+            answer: { value: 67, unit: 'år' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 67, unit: 'år', etikett: 'morfaderns ålder' },
+            ],
+            solution: `**a)** Bygg uttrycket i den ordning texten ger.
+
+Broderns ålder: 5 år yngre än Siri, alltså $(s - 5)$ år.
+
+Syskonens sammanlagda ålder: $s + (s - 5) = 2s - 5$ år.
+
+Tre gånger den åldern, och sedan 4 år till. Parentesen behövs, eftersom hela summan ska tas tre gånger:
+
+$$ 3(2s - 5) + 4 $$
+
+Multiplicera in trean i parentesen och förenkla:
+
+$$ 3(2s - 5) + 4 = 6s - 15 + 4 = 6s - 11 $$
+
+**Svar:** $6s - 11$
+
+**b)** Sätt $s = 13$ i uttrycket:
+
+$$ 6 \\cdot 13 - 11 = 78 - 11 = 67 $$
+
+Kontroll steg för steg: brodern är 8 år, syskonen är tillsammans 21 år, tre gånger det är 63 år och 4 år till ger 67 år. En 67-årig morfar till en 13-åring är rimligt.
+
+**Svar:** 67 år`,
+        },
+        {
+            level: 2,
+            question: `På ett kafé kostar en kaffe $k$ kr och en bulle $b$ kr. Köper man kaffe och bulle tillsammans blir det 10 kr billigare än om de köps var för sig. Vilket uttryck beskriver vad fyra personer betalar om var och en köper kaffe och bulle tillsammans?`,
+            choices: [
+                `$4k + b - 10$`,
+                `$4(k + b) - 10$`,
+                `$4k + 4b - 10$`,
+                `$4(k + b - 10)$`,
+            ],
+            correct: 3,
+            solution: `En person betalar för kaffe och bulle minus rabatten:
+
+$$ k + b - 10 $$
+
+Fyra personer betalar fyra gånger så mycket. Hela uttrycket ska tas fyra gånger, så det sätts inom parentes:
+
+$$ 4(k + b - 10) $$
+
+De andra alternativen drar bara av rabatten en gång ($4(k + b) - 10$ och $4k + 4b - 10$, som betyder samma sak), eller räknar dessutom bara med en bulle ($4k + b - 10$). Multipliceras parentesen ut blir rätt uttryck $4k + 4b - 40$: fyra personer får 10 kr rabatt var.
+
+**Svar:** $4(k + b - 10)$`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar värdet av ett uttryck $ax + b$ för några värden på $x$.
+
+| $x$ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| $ax + b$ | 7 | 11 | 15 | 19 |
+
+a) Bestäm koefficienten $a$ och konstanttermen $b$.<br>b) Beräkna uttryckets värde när $x = -5$.`,
+            answer: { value: -13, unit: '' },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: '$a =$' },
+                { del: 'a', value: 7, unit: '', etikett: '$b =$' },
+                { del: 'b', value: -13, unit: '', etikett: 'värde' },
+            ],
+            solution: `**a)** När $x = 0$ blir variabeltermen $a \\cdot 0 = 0$, och då är bara konstanttermen kvar. Tabellen ger värdet 7, så $b = 7$.
+
+När $x$ ökar med 1 ökar variabeltermen med $a$, eftersom $a$ multipliceras med $x$. I tabellen ökar värdet med 4 för varje steg: $11 - 7 = 4$, $15 - 11 = 4$ och $19 - 15 = 4$. Alltså är $a = 4$.
+
+Kontroll med $x = 3$: $4 \\cdot 3 + 7 = 12 + 7 = 19$, som i tabellen.
+
+**Svar:** $a = 4$ och $b = 7$
+
+**b)** Uttrycket är $4x + 7$. Sätt $x = -5$:
+
+$$ 4 \\cdot (-5) + 7 = -20 + 7 = -13 $$
+
+**Svar:** $-13$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ett räknetrick: tänk på ett tal. Multiplicera det med 4 och addera 10. Dividera summan med 2, och subtrahera sedan dubbla det tal du tänkte på.<br>a) Visa att resultatet alltid blir 5, vilket tal du än tänker på.<br>b) Byt ut talet 10 i tricket mot ett annat tal, så att resultatet i stället alltid blir 8. Vilket tal ska det vara?`,
+            answer: { value: 16, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 16, unit: '', etikett: 'talet' },
+            ],
+            solution: `**a)** Låt $x$ vara det tal man tänker på. Teckna ett uttryck för varje steg.
+
+Multiplicera med 4 och addera 10: $4x + 10$.
+
+Dividera summan med 2. Hela summan ska delas, så varje term delas med 2:
+
+$$ \\dfrac{4x + 10}{2} = \\dfrac{4x}{2} + \\dfrac{10}{2} = 2x + 5 $$
+
+Subtrahera dubbla talet, $2x$:
+
+$$ 2x + 5 - 2x = 5 $$
+
+Variabeltermerna tar ut varandra, och kvar blir bara konstanttermen 5. Resultatet beror alltså inte på $x$.
+
+**Svar:** Med $x$ som det tänkta talet blir resultatet $2x + 5 - 2x = 5$ för varje $x$.
+
+**b)** Kalla det nya talet $c$. Samma steg ger
+
+$$ \\dfrac{4x + c}{2} - 2x = 2x + \\dfrac{c}{2} - 2x = \\dfrac{c}{2} $$
+
+Resultatet är alltid hälften av talet $c$. För att få 8 ska $c$ vara $2 \\cdot 8 = 16$.
+
+Kontroll med det tänkta talet 3: $4 \\cdot 3 + 16 = 28$, $\\dfrac{28}{2} = 14$ och $14 - 6 = 8$.
+
+**Svar:** 16`,
+        },
+        {
+            level: 3,
+            question: `Om man byter plats på siffrorna i ett tvåsiffrigt tal får man ett nytt tal. Talet 82 ger till exempel 28. Tänk dig ett tvåsiffrigt tal där ingen av siffrorna är 0.<br>a) Visa att skillnaden mellan talet och det omvända talet alltid är delbar med 9.<br>b) Bestäm alla tvåsiffriga tal där talet minus det omvända talet blir 36.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [51, 62, 73, 84, 95], unit: '', etikett: 'talen' },
+            ],
+            solution: `**a)** Låt $a$ vara tiotalssiffran och $b$ entalssiffran, där $a$ och $b$ är heltal från 1 till 9. Tiotalssiffran är värd tio gånger så mycket som entalssiffran, så talet är $10a + b$. Det omvända talet har $b$ som tiotalssiffra och är $10b + a$.
+
+Skillnaden mellan dem är
+
+$$ (10a + b) - (10b + a) = 10a + b - 10b - a = 9a - 9b = 9(a - b) $$
+
+Eftersom $a - b$ är ett heltal är skillnaden 9 gånger ett heltal, och därför delbar med 9.
+
+**Svar:** Skillnaden är $9(a - b)$, alltså alltid delbar med 9.
+
+**b)** Enligt a) är skillnaden $9(a - b)$. Den ska vara 36:
+
+$$ 9(a - b) = 36 \\iff a - b = 4 $$
+
+Tiotalssiffran ska alltså vara 4 större än entalssiffran. Eftersom $b \\geq 1$ och $a \\leq 9$ kan $b$ vara 1, 2, 3, 4 eller 5, och då är $a$ 5, 6, 7, 8 respektive 9. Fler möjligheter finns inte, för $b = 6$ skulle kräva $a = 10$, som inte är en siffra.
+
+Kontroll: $95 - 59 = 36$.
+
+**Svar:** 51, 62, 73, 84 och 95`,
+        },
+        {
+            level: 2,
+            question: `Ett målarföretag tar 450 kr för framkörning, 380 kr per arbetstimme och 65 kr per liter färg. Väggarna i ett rum målas alltid två gånger. En liter färg räcker till 8 m² vägg per strykning, och målaren hinner måla 20 m² vägg i timmen.<br>a) Teckna en formel för den totala kostnaden när väggytan är $A$ m². Definiera de variabler du använder.<br>b) Vad kostar det att måla ett rum med väggytan 48 m²? Svara i kr.<br>c) Hur mycket dyrare blir målningen för varje extra kvadratmeter vägg, och var syns det i formeln?`,
+            answer: { value: 3054, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3054, unit: 'kr', etikett: 'kostnad' },
+                { del: 'c', value: 54.25, unit: 'kr', etikett: 'per kvadratmeter' },
+            ],
+            solution: `**a)** Låt $A$ vara väggytan i m² och $K$ den totala kostnaden i kronor.
+
+Två strykningar betyder att målaren målar sammanlagt $2A$ m².
+
+Arbetstid: 20 m² i timmen ger $\\dfrac{2A}{20} = \\dfrac{A}{10}$ timmar.
+
+Färg: 8 m² per liter ger $\\dfrac{2A}{8} = \\dfrac{A}{4}$ liter.
+
+Kostnaden är framkörningen plus arbetet plus färgen:
+
+$$ K = 450 + 380 \\cdot \\dfrac{A}{10} + 65 \\cdot \\dfrac{A}{4} $$
+
+Förenkla: $380 \\cdot \\dfrac{A}{10} = 38A$ och $65 \\cdot \\dfrac{A}{4} = 16{,}25A$, så
+
+$$ K = 450 + 38A + 16{,}25A = 450 + 54{,}25A $$
+
+**Svar:** $K = 450 + 54{,}25A$, där $K$ är kostnaden i kronor och $A$ väggytan i m².
+
+**b)** Sätt $A = 48$ i formeln:
+
+$$ 450 + 54{,}25 \\cdot 48 = 450 + 2\\,604 = 3\\,054 $$
+
+Rimlighet: arbetet tar $\\dfrac{48}{10} = 4{,}8$ timmar och kostar 1 824 kr, färgen är 12 liter för 780 kr, och med framkörningen blir det $450 + 1\\,824 + 780 = 3\\,054$ kr.
+
+**Svar:** 3 054 kr
+
+**c)** Varje extra kvadratmeter ger 38 kr mer i arbete och 16,25 kr mer i färg, alltså $38 + 16{,}25 = 54{,}25$ kr. Det är koefficienten framför $A$ i formeln. Framkörningen 450 kr är konstanttermen och påverkas inte av rummets storlek.
+
+**Svar:** 54,25 kr per kvadratmeter. Det är koefficienten för variabeln $A$.`,
+        },
+        {
+            level: 3,
+            question: `Runt en kvadratisk rabatt läggs en rad kvadratiska plattor. Rabatten är $n$ plattbredder lång och lika bred. Figuren visar fallet $n = 4$.
+
+<svg viewBox="0 0 184 184" width="269" height="269" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadratisk rabatt som är fyra plattbredder lång och bred, med streckade hjälplinjer. Runt rabatten ligger en rad kvadratiska plattor, sammanlagt 20 stycken."><rect x="8" y="8" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="36" y="8" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="64" y="8" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="92" y="8" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="120" y="8" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="148" y="8" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="8" y="36" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="148" y="36" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="8" y="64" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="148" y="64" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="8" y="92" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="148" y="92" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="8" y="120" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="148" y="120" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="8" y="148" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="36" y="148" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="64" y="148" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="92" y="148" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="120" y="148" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="148" y="148" width="28" height="28" fill="#ddd6c6" stroke="#0f1620" stroke-width="1.2"/><rect x="36" y="36" width="112" height="112" fill="#c3d9a5" stroke="#0f1620" stroke-width="1.4"/><line x1="64" y1="38" x2="64" y2="146" stroke="#6e8f55" stroke-width="1" stroke-dasharray="3 3"/><line x1="38" y1="64" x2="146" y2="64" stroke="#6e8f55" stroke-width="1" stroke-dasharray="3 3"/><line x1="92" y1="38" x2="92" y2="146" stroke="#6e8f55" stroke-width="1" stroke-dasharray="3 3"/><line x1="38" y1="92" x2="146" y2="92" stroke="#6e8f55" stroke-width="1" stroke-dasharray="3 3"/><line x1="120" y1="38" x2="120" y2="146" stroke="#6e8f55" stroke-width="1" stroke-dasharray="3 3"/><line x1="38" y1="120" x2="146" y2="120" stroke="#6e8f55" stroke-width="1" stroke-dasharray="3 3"/><rect x="66" y="81" width="52" height="20" fill="#c3d9a5"/><text x="92" y="96.5" font-size="13" font-weight="600" text-anchor="middle" fill="#2f5a1f">rabatt</text></svg>
+
+Tre elever tecknar var sitt uttryck för antalet plattor runt rabatten:
+
+| Elev | Uttryck |
+| --- | --- |
+| Ella | $4n + 4$ |
+| Hugo | $4(n + 2) - 4$ |
+| Nora | $4(n + 1)$ |
+
+a) Visa att de tre uttrycken alltid ger samma antal plattor.<br>b) Förklara med hjälp av figuren hur var och en av eleverna kan ha tänkt.<br>c) Hur många plattor behövs när rabatten är 23 plattbredder lång? Svara i antal plattor.`,
+            answer: { value: 96, unit: 'plattor' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 96, unit: 'plattor', etikett: 'antal' },
+            ],
+            solution: `**a)** Multiplicera in faktorerna i parenteserna:
+
+$$ 4(n + 2) - 4 = 4n + 8 - 4 = 4n + 4 $$
+
+$$ 4(n + 1) = 4n + 4 $$
+
+Alla tre uttrycken kan skrivas $4n + 4$. De är alltså lika för varje värde på $n$.
+
+**Svar:** Både Hugos och Noras uttryck kan förenklas till Ellas, $4n + 4$.
+
+**b)** Kontrollera först med figuren: $n = 4$ ger $4 \\cdot 4 + 4 = 20$, och runt rabatten ligger 20 plattor.
+
+Ella: längs var och en av rabattens fyra sidor ligger $n$ plattor, och till det kommer de 4 hörnplattorna. Det ger $4n + 4$.
+
+Hugo: varje hel sida av plattramen är $n + 2$ plattor lång, och de fyra sidorna ger $4(n + 2)$. Då räknas varje hörnplatta två gånger, en gång för varje sida den hör till. De 4 dubbelräknade plattorna dras bort: $4(n + 2) - 4$.
+
+Nora: dela in ramen i fyra lika delar som går runt rabatten, så att varje del är en sida av rabatten plus ett hörn. Varje del har $n + 1$ plattor, och fyra sådana delar ger $4(n + 1)$.
+
+**Svar:** Ella räknar sidorna och hörnen var för sig, Hugo räknar hela sidor och drar bort de dubbelräknade hörnen, och Nora delar ramen i fyra lika delar med ett hörn i varje.
+
+**c)** Sätt $n = 23$ i uttrycket:
+
+$$ 4 \\cdot 23 + 4 = 92 + 4 = 96 $$
+
+**Svar:** 96 plattor`,
+        },
+        {
+            level: 3,
+            question: `En jacka kostar $x$ kr. Butik A drar först av 20 kr från priset och säljer sedan jackan för halva det nya priset. Butik B säljer först jackan för halva priset och drar sedan av 20 kr.<br>a) Undersök i vilken butik jackan blir billigast, och med hur många kronor. Svaret ska gälla för alla priser $x$. Svara i kr.<br>b) För vilka priser $x$ blir priset positivt i båda butikerna?`,
+            answer: { value: 10, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 10, unit: 'kr', etikett: 'skillnad' },
+                { del: 'b', olikhet: 'x > 40', etikett: '$x$' },
+            ],
+            solution: `**a)** Teckna priset i varje butik som ett uttryck i $x$.
+
+Butik A: först $x - 20$, sedan hälften av det:
+
+$$ \\dfrac{x - 20}{2} = \\dfrac{x}{2} - 10 $$
+
+Butik B: först hälften, $\\dfrac{x}{2}$, sedan 20 kr mindre:
+
+$$ \\dfrac{x}{2} - 20 $$
+
+Skillnaden mellan priserna är
+
+$$ \\left(\\dfrac{x}{2} - 10\\right) - \\left(\\dfrac{x}{2} - 20\\right) = -10 + 20 = 10 $$
+
+Skillnaden beror inte på $x$. Förklaringen syns i uttrycket för butik A: när de 20 kronorna dras av före halveringen halveras även rabatten, så den blir bara värd 10 kr.
+
+Kontroll med $x = 600$: butik A tar $\\dfrac{580}{2} = 290$ kr och butik B $300 - 20 = 280$ kr, en skillnad på 10 kr.
+
+**Svar:** Jackan blir alltid 10 kr billigare i butik B.
+
+**b)** I butik A är priset positivt när $x - 20 > 0$, alltså $x > 20$. I butik B ska $\\dfrac{x}{2} - 20 > 0$, alltså $\\dfrac{x}{2} > 20$, och det ger $x > 40$. Båda villkoren gäller när $x > 40$.
+
+**Svar:** När $x > 40$`,
+        },
+        {
+            level: 3,
+            question: `I ett kalenderblad är en kvadrat med tre gånger tre datum markerad.
+
+<svg viewBox="0 2 300 196" width="380" height="248" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett kalenderblad med 31 dagar där den första dagen är en onsdag. En kvadrat med tre gånger tre datum är markerad: 3, 4, 5, 10, 11, 12, 17, 18 och 19."><text x="30" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#7a6a55">må</text><text x="70" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#7a6a55">ti</text><text x="110" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#7a6a55">on</text><text x="150" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#7a6a55">to</text><text x="190" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#7a6a55">fr</text><text x="230" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#7a6a55">lö</text><text x="270" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#c8324a">sö</text><line x1="10" y1="30" x2="290" y2="30" stroke="#cbbfa8" stroke-width="1"/><line x1="10" y1="62" x2="290" y2="62" stroke="#cbbfa8" stroke-width="1"/><line x1="10" y1="94" x2="290" y2="94" stroke="#cbbfa8" stroke-width="1"/><line x1="10" y1="126" x2="290" y2="126" stroke="#cbbfa8" stroke-width="1"/><line x1="10" y1="158" x2="290" y2="158" stroke="#cbbfa8" stroke-width="1"/><line x1="10" y1="190" x2="290" y2="190" stroke="#cbbfa8" stroke-width="1"/><line x1="10" y1="30" x2="10" y2="190" stroke="#cbbfa8" stroke-width="1"/><line x1="50" y1="30" x2="50" y2="190" stroke="#cbbfa8" stroke-width="1"/><line x1="90" y1="30" x2="90" y2="190" stroke="#cbbfa8" stroke-width="1"/><line x1="130" y1="30" x2="130" y2="190" stroke="#cbbfa8" stroke-width="1"/><line x1="170" y1="30" x2="170" y2="190" stroke="#cbbfa8" stroke-width="1"/><line x1="210" y1="30" x2="210" y2="190" stroke="#cbbfa8" stroke-width="1"/><line x1="250" y1="30" x2="250" y2="190" stroke="#cbbfa8" stroke-width="1"/><line x1="290" y1="30" x2="290" y2="190" stroke="#cbbfa8" stroke-width="1"/><rect x="170" y="30" width="120" height="96" fill="#2563c9" fill-opacity="0.10" stroke="#2563c9" stroke-width="2.6"/><text x="110" y="51" font-size="15" text-anchor="middle" fill="#0f1620">1</text><text x="150" y="51" font-size="15" text-anchor="middle" fill="#0f1620">2</text><text x="190" y="51" font-size="15" text-anchor="middle" fill="#0f1620">3</text><text x="230" y="51" font-size="15" text-anchor="middle" fill="#0f1620">4</text><text x="270" y="51" font-size="15" text-anchor="middle" fill="#c8324a">5</text><text x="30" y="83" font-size="15" text-anchor="middle" fill="#0f1620">6</text><text x="70" y="83" font-size="15" text-anchor="middle" fill="#0f1620">7</text><text x="110" y="83" font-size="15" text-anchor="middle" fill="#0f1620">8</text><text x="150" y="83" font-size="15" text-anchor="middle" fill="#0f1620">9</text><text x="190" y="83" font-size="15" text-anchor="middle" fill="#0f1620">10</text><text x="230" y="83" font-size="15" text-anchor="middle" fill="#0f1620">11</text><text x="270" y="83" font-size="15" text-anchor="middle" fill="#c8324a">12</text><text x="30" y="115" font-size="15" text-anchor="middle" fill="#0f1620">13</text><text x="70" y="115" font-size="15" text-anchor="middle" fill="#0f1620">14</text><text x="110" y="115" font-size="15" text-anchor="middle" fill="#0f1620">15</text><text x="150" y="115" font-size="15" text-anchor="middle" fill="#0f1620">16</text><text x="190" y="115" font-size="15" text-anchor="middle" fill="#0f1620">17</text><text x="230" y="115" font-size="15" text-anchor="middle" fill="#0f1620">18</text><text x="270" y="115" font-size="15" text-anchor="middle" fill="#c8324a">19</text><text x="30" y="147" font-size="15" text-anchor="middle" fill="#0f1620">20</text><text x="70" y="147" font-size="15" text-anchor="middle" fill="#0f1620">21</text><text x="110" y="147" font-size="15" text-anchor="middle" fill="#0f1620">22</text><text x="150" y="147" font-size="15" text-anchor="middle" fill="#0f1620">23</text><text x="190" y="147" font-size="15" text-anchor="middle" fill="#0f1620">24</text><text x="230" y="147" font-size="15" text-anchor="middle" fill="#0f1620">25</text><text x="270" y="147" font-size="15" text-anchor="middle" fill="#c8324a">26</text><text x="30" y="179" font-size="15" text-anchor="middle" fill="#0f1620">27</text><text x="70" y="179" font-size="15" text-anchor="middle" fill="#0f1620">28</text><text x="110" y="179" font-size="15" text-anchor="middle" fill="#0f1620">29</text><text x="150" y="179" font-size="15" text-anchor="middle" fill="#0f1620">30</text><text x="190" y="179" font-size="15" text-anchor="middle" fill="#0f1620">31</text></svg>
+
+Ida påstår att summan av de nio datumen i en sådan kvadrat alltid är delbar med 9, var kvadraten än ligger i kalendern.<br>a) Har Ida rätt? Motivera generellt.<br>b) I en annan kvadrat med tre gånger tre datum är summan 153. Vilket datum står i mitten?`,
+            answer: { value: 17, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 17, unit: '', etikett: 'datumet i mitten' },
+            ],
+            solution: `**a)** Ett exempel räcker inte, påståendet ska gälla för alla kvadrater. Låt $d$ vara datumet i mitten av kvadraten.
+
+I samma rad ligger dagen före och dagen efter, $d - 1$ och $d + 1$. Raden ovanför är en vecka tidigare, så där står $d - 8$, $d - 7$ och $d - 6$. Raden under är en vecka senare: $d + 6$, $d + 7$ och $d + 8$.
+
+Summan av de nio datumen, rad för rad som i kalendern, är
+
+$$ \\begin{aligned} &(d - 8) + (d - 7) + (d - 6) \\\\ +\\ &(d - 1) + d + (d + 1) \\\\ +\\ &(d + 6) + (d + 7) + (d + 8) \\end{aligned} $$
+
+Variabeltermerna blir $9d$. Konstanttermerna tar ut varandra parvis: $-8 + 8 = 0$, $-7 + 7 = 0$, $-6 + 6 = 0$ och $-1 + 1 = 0$. Summan är alltså
+
+$$ 9d $$
+
+som är 9 gånger ett heltal och därför delbar med 9.
+
+Kontroll med den markerade kvadraten: $3 + 4 + 5 + 10 + 11 + 12 + 17 + 18 + 19 = 99 = 9 \\cdot 11$.
+
+**Svar:** Ida har rätt. Summan är alltid $9d$, där $d$ är datumet i mitten.
+
+**b)** Summan är $9d$, så
+
+$$ 9d = 153 \\iff d = \\dfrac{153}{9} = 17 $$
+
+Kontroll: datumen 9, 10, 11, 16, 17, 18, 23, 24 och 25 har summan 153.
+
+**Svar:** 17`,
+        },
+        {
+            level: 3,
+            question: `I en fotbollsserie får ett lag 3 poäng för vinst, 1 poäng för oavgjort och 0 poäng för förlust. Ett lag har spelat $n$ matcher och har $v$ vinster och $f$ förluster.<br>a) Teckna ett förenklat uttryck för lagets poäng, uttryckt i $n$, $v$ och $f$.<br>b) Två lag har spelat lika många matcher och har lika många poäng. Lag A har 2 fler vinster än lag B. Hur många fler förluster har lag A än lag B? Visa att svaret gäller för alla sådana lag.`,
+            answer: { value: 4, unit: 'st' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 4, unit: 'st', etikett: 'fler förluster' },
+            ],
+            solution: `**a)** De matcher som varken är vinster eller förluster är oavgjorda. Antalet oavgjorda matcher är därför $(n - v - f)$.
+
+Vinsterna ger $3v$ poäng och de oavgjorda matcherna 1 poäng var. Poängen blir
+
+$$ 3v + (n - v - f) = 3v + n - v - f = n + 2v - f $$
+
+**Svar:** $n + 2v - f$
+
+**b)** Låt lag B ha $v$ vinster och $f$ förluster. Lag A har då $(v + 2)$ vinster, och vi kallar dess antal förluster $g$. Båda lagen har spelat $n$ matcher.
+
+Med uttrycket från a) har lag A $n + 2(v + 2) - g$ poäng och lag B $n + 2v - f$ poäng. Skillnaden mellan lagens poäng är
+
+$$ \\big(n + 2(v + 2) - g\\big) - (n + 2v - f) = n + 2v + 4 - g - n - 2v + f = 4 - g + f $$
+
+Lagen har lika många poäng, så skillnaden är 0:
+
+$$ 4 - g + f = 0 \\iff g = f + 4 $$
+
+Lag A har alltså 4 fler förluster än lag B, vilka värden $n$, $v$ och $f$ än har. I uttrycket $n + 2v - f$ syns varför: varje extra vinst ger 2 poäng mer, och varje extra förlust 1 poäng mindre. Två extra vinster ger 4 poäng, och de tas bara ut av 4 extra förluster.
+
+Kontroll med 10 matcher: lag B med 3 vinster, 0 förluster och 7 oavgjorda har $9 + 7 = 16$ poäng, och lag A med 5 vinster, 4 förluster och 1 oavgjord har $15 + 1 = 16$ poäng.
+
+**Svar:** Lag A har alltid 4 fler förluster än lag B.`,
+        },
+        {
+            level: 3,
+            question: `Lisa adderar fyra heltal som följer direkt efter varandra, till exempel $7 + 8 + 9 + 10 = 34$. Hon påstår att en sådan summa alltid är ett jämnt tal men aldrig är delbar med 4.<br>a) Visa att Lisa har rätt.<br>b) Bestäm alla sådana summor som ligger mellan 100 och 120.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [102, 106, 110, 114, 118], unit: '', etikett: 'summorna' },
+            ],
+            solution: `**a)** Ett exempel räcker inte, påståendet ska gälla för alla fyra heltal i följd. Låt $n$ vara det minsta av de fyra talen. De övriga är då $n + 1$, $n + 2$ och $n + 3$, och summan är
+
+$$ n + (n + 1) + (n + 2) + (n + 3) = 4n + 6 $$
+
+Summan är jämn, eftersom 2 kan brytas ut:
+
+$$ 4n + 6 = 2(2n + 3) $$
+
+och det är 2 gånger ett heltal.
+
+Summan är inte delbar med 4. Dela upp 6 i $4 + 2$:
+
+$$ 4n + 6 = 4n + 4 + 2 = 4(n + 1) + 2 $$
+
+Termen $4(n + 1)$ är delbar med 4, men det blir alltid 2 över. Därför är summan aldrig delbar med 4.
+
+**Svar:** Summan är $4n + 6 = 2(2n + 3)$, som är jämn, och $4(n + 1) + 2$, som alltid ger resten 2 vid division med 4.
+
+**b)** Summan är $4n + 6$, där $n$ är det minsta talet. När $n$ ökar med 1 ökar summan med 4, så summorna kommer i ordning med 4 emellan. Sök det första $n$ som ger en summa över 100:
+
+$$ 4 \\cdot 23 + 6 = 98 \\qquad 4 \\cdot 24 + 6 = 102 $$
+
+Från $n = 24$ och uppåt blir summorna 102, 106, 110, 114 och 118. Nästa summa är $4 \\cdot 29 + 6 = 122$, som är för stor. Inga andra summor finns i intervallet, eftersom varje värde på $n$ ger en enda summa och summorna växer med $n$.
+
+Kontroll: $24 + 25 + 26 + 27 = 102$ och $28 + 29 + 30 + 31 = 118$.
+
+**Svar:** 102, 106, 110, 114 och 118`,
         },
     ],
 
@@ -96690,7 +97216,7 @@ $$ 4(x - 3) + 2 = 4x - 12 + 2 = 4x - 10 $$
                 `$4x + 2y$`,
             ],
             correct: 2,
-            solution: `Samla likadana termer — $x$-termer för sig och $y$-termer för sig, med tecknen framför varje term:
+            solution: `Samla likadana termer: $x$-termer för sig och $y$-termer för sig, med tecknen framför varje term:
 
 $$ 7x - 3x = 4x \\qquad 4y + 2y = 6y $$
 
@@ -96710,7 +97236,7 @@ $x$- och $y$-termer kan aldrig slås ihop till $xy$-termer.
                 `$5a + 2$`,
             ],
             correct: 3,
-            solution: `Plustecken framför parentesen — parentesen tas bort utan att något ändras inuti:
+            solution: `Plustecken framför parentesen. Parentesen tas bort utan att något ändras inuti:
 
 $$ 9a + (2 - 4a) = 9a + 2 - 4a = 5a + 2 $$
 
@@ -96726,7 +97252,7 @@ $$ 9a + (2 - 4a) = 9a + 2 - 4a = 5a + 2 $$
                 `$2x^4 + 2x$`,
             ],
             correct: 1,
-            solution: `$x^2$-termer läggs ihop för sig och $x$-termer för sig — de är inte likadana termer:
+            solution: `$x^2$-termer läggs ihop för sig och $x$-termer för sig, eftersom de inte är likadana termer:
 
 $$ 6x^2 - 4x^2 = 2x^2 $$
 
@@ -96767,7 +97293,7 @@ Vanligaste felet är att bara byta tecken på den första termen i parentesen.
                 `$7x - 4$`,
             ],
             correct: 1,
-            solution: `Omkretsen är summan av alla fyra sidor — två höjder och två baser:
+            solution: `Omkretsen är summan av alla fyra sidor, alltså två höjder och två baser:
 
 $$ 2 \\cdot 2x + 2 \\cdot (5x - 4) = 4x + 10x - 8 = 14x - 8 $$
 
@@ -96777,7 +97303,7 @@ $7x - 4$ är bara halva omkretsen, och $10x^2 - 8x$ är arean ($2x \\cdot (5x - 
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Uttrycket $a - (b - (a - b))$ ska förenklas. Vilket är det förenklade uttrycket?`,
             choices: [
                 `$2a - 2b$`,
@@ -96786,7 +97312,7 @@ $7x - 4$ är bara halva omkretsen, och $10x^2 - 8x$ är arean ($2x \\cdot (5x - 
                 `$2a$`,
             ],
             correct: 0,
-            solution: `**Insikten:** vid parentes-i-parentes arbetar man inifrån och ut — och varje minustecken framför en parentes byter tecknen inuti just den parentesen.
+            solution: `**Insikten:** vid parentes-i-parentes arbetar man inifrån och ut, och varje minustecken framför en parentes byter tecknen inuti just den parentesen.
 
 Inre parentesen först. Minustecknet framför $(a - b)$ byter tecknen:
 
@@ -96798,7 +97324,457 @@ $$ a - (2b - a) = a - 2b + a = 2a - 2b $$
 
 **Svar:** $2a - 2b$
 
-**Generell slutsats:** lös upp en parentes i taget, inifrån och ut. Kontrollera gärna med tal: $a = 5$, $b = 3$ ger $5 - (3 - (5 - 3)) = 5 - 1 = 4$ och $2 \\cdot 5 - 2 \\cdot 3 = 4$ — stämmer.`,
+**Generell slutsats:** lös upp en parentes i taget, inifrån och ut. Kontrollera gärna med tal: $a = 5$, $b = 3$ ger $5 - (3 - (5 - 3)) = 5 - 1 = 4$ och $2 \\cdot 5 - 2 \\cdot 3 = 4$, vilket stämmer.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Förenkla<br>a)&nbsp;$5a - 8 + 3a + 11$&emsp;&emsp;b)&nbsp;$4y - 9y + 2$&emsp;&emsp;c)&nbsp;$x^2 + 6 - 3x^2 - 10$`,
+            solution: `**a)** $a$-termerna läggs ihop för sig och konstanttermerna för sig. Tecknet framför varje term följer med:
+
+$$ 5a + 3a = 8a \\qquad -8 + 11 = 3 $$
+
+$$ 5a - 8 + 3a + 11 = 8a + 3 $$
+
+**Svar:** $8a + 3$
+
+**b)** Här finns två $y$-termer och en konstantterm:
+
+$$ 4y - 9y = -5y $$
+
+$$ 4y - 9y + 2 = -5y + 2 $$
+
+**Svar:** $-5y + 2$
+
+**c)** $x^2$-termerna läggs ihop för sig och konstanttermerna för sig. Termen $x^2$ är detsamma som $1x^2$:
+
+$$ x^2 - 3x^2 = -2x^2 \\qquad 6 - 10 = -4 $$
+
+$$ x^2 + 6 - 3x^2 - 10 = -2x^2 - 4 $$
+
+**Svar:** $-2x^2 - 4$`,
+        },
+        {
+            level: 1,
+            question: `Förenkla $12 - (3x + 5)$.`,
+            choices: [
+                `$17 - 3x$`,
+                `$7 + 3x$`,
+                `$17 + 3x$`,
+                `$7 - 3x$`,
+            ],
+            correct: 3,
+            solution: `Det står ett minustecken framför parentesen. Då tas parentesen bort och tecknet byts på **båda** termerna inuti: $+3x$ blir $-3x$ och $+5$ blir $-5$.
+
+$$ 12 - (3x + 5) = 12 - 3x - 5 $$
+
+Sedan läggs konstanttermerna ihop, $12 - 5 = 7$:
+
+$$ 12 - 3x - 5 = 7 - 3x $$
+
+Den som bara byter tecken på den första termen får $12 - 3x + 5 = 17 - 3x$, och det är fel.
+
+**Svar:** $7 - 3x$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en triangel. Alla mått är i centimeter.
+
+<svg viewBox="10 38 228 132" width="289" height="167" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel med sidorna x plus 4, 2x och 3x minus 1 centimeter."><polygon points="20,140 230,140 114.8,43.9" fill="#9ccfae" stroke="#4f7d47" stroke-width="1.4" stroke-linejoin="round"/><text x="125" y="160" font-size="15" text-anchor="middle" fill="#0f1620">3<tspan font-style="italic">x</tspan> − 1</text><text x="58" y="86" font-size="15" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> + 4</text><text x="182" y="86" font-size="15" fill="#0f1620">2<tspan font-style="italic">x</tspan></text></svg>
+
+a) Teckna ett förenklat uttryck för triangelns omkrets.<br>b) Hur stor är omkretsen om $x = 5$? Svara i centimeter.`,
+            answer: { value: 33, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 33, unit: 'cm' },
+            ],
+            solution: `**a)** Omkretsen är summan av triangelns tre sidor:
+
+$$ (x + 4) + 2x + (3x - 1) = x + 4 + 2x + 3x - 1 $$
+
+Parenteserna kan tas bort utan att något ändras, eftersom det står plustecken framför dem. Sedan läggs $x$-termerna ihop för sig, $x + 2x + 3x = 6x$, och konstanttermerna för sig, $4 - 1 = 3$:
+
+$$ x + 4 + 2x + 3x - 1 = 6x + 3 $$
+
+**Svar:** $6x + 3$ cm
+
+**b)** Sätt in $x = 5$ i det förenklade uttrycket:
+
+$$ 6 \\cdot 5 + 3 = 30 + 3 = 33 $$
+
+Kontroll med sidorna var för sig: $5 + 4 = 9$, $2 \\cdot 5 = 10$ och $3 \\cdot 5 - 1 = 14$, och $9 + 10 + 14 = 33$.
+
+**Svar:** 33 cm`,
+        },
+        {
+            level: 1,
+            question: `Förenkla $6a + 2b - a + 3b$ och beräkna sedan uttryckets värde då $a = 2$ och $b = -1$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Först förenklas uttrycket. $a$-termerna läggs ihop för sig och $b$-termerna för sig. Termen $-a$ är detsamma som $-1a$:
+
+$$ 6a - a = 5a \\qquad 2b + 3b = 5b $$
+
+$$ 6a + 2b - a + 3b = 5a + 5b $$
+
+Sedan sätts $a = 2$ och $b = -1$ in i det förenklade uttrycket:
+
+$$ 5 \\cdot 2 + 5 \\cdot (-1) = 10 - 5 = 5 $$
+
+Att förenkla först ger färre insättningar och därmed mindre risk för räknefel.
+
+**Svar:** Uttrycket blir $5a + 5b$ och värdet är 5.`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Förenkla $4x - (2x - 7) + (3 - x)$.`,
+            solution: `Parenteserna tas bort en i taget.
+
+Framför $(2x - 7)$ står ett minustecken, så tecknen inuti byts: $2x$ blir $-2x$ och $-7$ blir $+7$.
+
+Framför $(3 - x)$ står ett plustecken, så parentesen tas bort utan att något ändras.
+
+$$ 4x - (2x - 7) + (3 - x) = 4x - 2x + 7 + 3 - x $$
+
+Nu läggs $x$-termerna ihop för sig, $4x - 2x - x = x$, och konstanttermerna för sig, $7 + 3 = 10$:
+
+$$ 4x - 2x + 7 + 3 - x = x + 10 $$
+
+Kontroll med $x = 1$: $4 - (2 - 7) + (3 - 1) = 4 + 5 + 2 = 11$, och $1 + 10 = 11$. Det stämmer.
+
+**Svar:** $x + 10$`,
+        },
+        {
+            level: 2,
+            question: `Elin förenklar uttrycket $8x - (3x - 5)$ så här:
+
+$$ 8x - (3x - 5) = 8x - 3x - 5 = 5x - 5 $$
+
+Vilket fel har Elin gjort? Vilket är det rätta svaret?`,
+            solution: `Framför parentesen står ett minustecken. Då ska tecknet bytas på **alla** termer inuti parentesen när parentesen tas bort. Elin har bytt tecken på $3x$, men inte på $-5$. Det är $-5$ som ska bli $+5$:
+
+$$ 8x - (3x - 5) = 8x - 3x + 5 = 5x + 5 $$
+
+Att det verkligen blir $+5$ syns om man sätter in ett tal, till exempel $x = 2$. Det ursprungliga uttrycket ger $16 - (6 - 5) = 16 - 1 = 15$. Elins svar ger $10 - 5 = 5$, medan $5x + 5$ ger $10 + 5 = 15$.
+
+**Svar:** Elin har inte bytt tecken på den andra termen i parentesen. Det rätta svaret är $5x + 5$.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar en sexhörning där alla vinklar är räta. Alla mått är i centimeter, och två av sidorna saknar mått.
+
+<svg viewBox="8 18 266 168" width="337" height="213" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En L-formad figur med räta vinklar. Nedre sidan är 3x plus 2, vänstra sidan är 2x, övre sidan är x och den korta högra sidan är 3. Den vågräta och den lodräta sidan i det inre hörnet saknar mått."><polygon points="40,160 250,160 250,115 100,115 100,40 40,40" fill="#9ccfae" stroke="#4f7d47" stroke-width="1.4" stroke-linejoin="round"/><text x="145" y="180" font-size="15" text-anchor="middle" fill="#0f1620">3<tspan font-style="italic">x</tspan> + 2</text><text x="32" y="105" font-size="15" text-anchor="end" fill="#0f1620">2<tspan font-style="italic">x</tspan></text><text x="70" y="32" font-size="15" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="258" y="143" font-size="15" fill="#0f1620">3</text></svg>
+
+a) Teckna ett förenklat uttryck för figurens omkrets.<br>b) Hur stor är omkretsen om $x = 4$? Svara i centimeter.`,
+            answer: { value: 44, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 44, unit: 'cm' },
+            ],
+            solution: `**a)** Först bestäms de två sidorna som saknar mått.
+
+Den vågräta sidan i det inre hörnet är det som blir kvar av den nedre sidan när den övre sidan $x$ dras bort. Minustecknet står framför $x$, inte framför en parentes, så inget tecken byts:
+
+$$ (3x + 2) - x = 3x + 2 - x = 2x + 2 $$
+
+Den lodräta sidan i det inre hörnet är det som blir kvar av den vänstra sidan när den korta högra sidan 3 dras bort:
+
+$$ 2x - 3 $$
+
+Omkretsen är summan av alla sex sidor. Vi går runt figuren från den nedre sidan och moturs:
+
+$$ (3x + 2) + 3 + (2x + 2) + (2x - 3) + x + 2x $$
+
+Det står plustecken framför alla parenteser, så de tas bort utan att något ändras:
+
+$$ 3x + 2 + 3 + 2x + 2 + 2x - 3 + x + 2x $$
+
+$x$-termerna ger $3x + 2x + 2x + x + 2x = 10x$ och konstanttermerna $2 + 3 + 2 - 3 = 4$:
+
+$$ 3x + 2 + 3 + 2x + 2 + 2x - 3 + x + 2x = 10x + 4 $$
+
+**Svar:** $10x + 4$ cm
+
+**b)** Sätt in $x = 4$:
+
+$$ 10 \\cdot 4 + 4 = 40 + 4 = 44 $$
+
+Kontroll med sidorna var för sig: 14, 3, 10, 5, 4 och 8 cm, och $14 + 3 + 10 + 5 + 4 + 8 = 44$.
+
+**Svar:** 44 cm`,
+        },
+        {
+            level: 2,
+            question: `Tre av uttrycken nedan är lika med $5x - 3$. Vilket är det **inte**?`,
+            choices: [
+                `$2x - (3 - 3x)$`,
+                `$8x - (3x - 3)$`,
+                `$7x - (2x + 3)$`,
+                `$x + (4x - 3)$`,
+            ],
+            correct: 1,
+            solution: `Förenkla vart och ett av uttrycken. Vid minustecken framför en parentes byts tecknen inuti, vid plustecken ändras ingenting.
+
+$$ 2x - (3 - 3x) = 2x - 3 + 3x = 5x - 3 $$
+
+$$ 8x - (3x - 3) = 8x - 3x + 3 = 5x + 3 $$
+
+$$ 7x - (2x + 3) = 7x - 2x - 3 = 5x - 3 $$
+
+$$ x + (4x - 3) = x + 4x - 3 = 5x - 3 $$
+
+Bara det andra uttrycket ger något annat. Där blir $-3$ inuti parentesen $+3$ när parentesen tas bort.
+
+**Svar:** $8x - (3x - 3)$`,
+        },
+        {
+            level: 2,
+            question: `Subtrahera uttrycket $3a - 4b + 1$ från uttrycket $7a + 2b - 5$.<br>a) Skriv differensen som ett förenklat uttryck.<br>b) Beräkna differensens värde då $a = 1{,}5$ och $b = -0{,}5$.`,
+            answer: { value: -3, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -3, unit: '' },
+            ],
+            solution: `**a)** Uttrycket som subtraheras ska stå inom parentes, eftersom hela uttrycket ska dras bort och inte bara dess första term:
+
+$$ (7a + 2b - 5) - (3a - 4b + 1) $$
+
+Den första parentesen har inget minustecken framför sig och tas bort som den är. Framför den andra parentesen står ett minustecken, så alla tecken inuti byts: $3a$ blir $-3a$, $-4b$ blir $+4b$ och $+1$ blir $-1$:
+
+$$ 7a + 2b - 5 - 3a + 4b - 1 $$
+
+Likadana termer läggs ihop: $7a - 3a = 4a$, $2b + 4b = 6b$ och $-5 - 1 = -6$:
+
+$$ 7a + 2b - 5 - 3a + 4b - 1 = 4a + 6b - 6 $$
+
+**Svar:** $4a + 6b - 6$
+
+**b)** Sätt in $a = 1{,}5$ och $b = -0{,}5$ i det förenklade uttrycket:
+
+$$ 4 \\cdot 1{,}5 + 6 \\cdot (-0{,}5) - 6 = 6 - 3 - 6 = -3 $$
+
+**Svar:** $-3$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `I en almanacka står datumen för en månad i rader med sju dagar, från måndag till söndag. Hugo ringar in nio datum som bildar en kvadrat med 3 × 3 datum, som i figuren.
+
+<svg viewBox="14 12 250 162" width="365" height="237" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett månadsblad med sju kolumner från måndag till söndag och datumen 1 till 30. En kvadrat med nio datum, 9, 10, 11, 16, 17, 18, 23, 24 och 25, är inringad."><rect x="20" y="38" width="238" height="130" fill="#f3eee4"/><g stroke="#8a8f99" stroke-width="0.8"><line x1="20" y1="38" x2="258" y2="38"/><line x1="20" y1="64" x2="258" y2="64"/><line x1="20" y1="90" x2="258" y2="90"/><line x1="20" y1="116" x2="258" y2="116"/><line x1="20" y1="142" x2="258" y2="142"/><line x1="20" y1="168" x2="258" y2="168"/><line x1="20" y1="38" x2="20" y2="168"/><line x1="54" y1="38" x2="54" y2="168"/><line x1="88" y1="38" x2="88" y2="168"/><line x1="122" y1="38" x2="122" y2="168"/><line x1="156" y1="38" x2="156" y2="168"/><line x1="190" y1="38" x2="190" y2="168"/><line x1="224" y1="38" x2="224" y2="168"/><line x1="258" y1="38" x2="258" y2="168"/></g><g font-size="11" text-anchor="middle" fill="#4a505c"><text x="37" y="30">mån</text><text x="71" y="30">tis</text><text x="105" y="30">ons</text><text x="139" y="30">tor</text><text x="173" y="30">fre</text><text x="207" y="30">lör</text><text x="241" y="30">sön</text></g><g font-size="13" text-anchor="middle" fill="#0f1620"><text x="37" y="56">1</text><text x="71" y="56">2</text><text x="105" y="56">3</text><text x="139" y="56">4</text><text x="173" y="56">5</text><text x="207" y="56">6</text><text x="241" y="56">7</text><text x="37" y="82">8</text><text x="71" y="82">9</text><text x="105" y="82">10</text><text x="139" y="82">11</text><text x="173" y="82">12</text><text x="207" y="82">13</text><text x="241" y="82">14</text><text x="37" y="108">15</text><text x="71" y="108">16</text><text x="105" y="108">17</text><text x="139" y="108">18</text><text x="173" y="108">19</text><text x="207" y="108">20</text><text x="241" y="108">21</text><text x="37" y="134">22</text><text x="71" y="134">23</text><text x="105" y="134">24</text><text x="139" y="134">25</text><text x="173" y="134">26</text><text x="207" y="134">27</text><text x="241" y="134">28</text><text x="37" y="160">29</text><text x="71" y="160">30</text></g><rect x="56" y="66" width="98" height="74" rx="6" fill="none" stroke="#2f6fb0" stroke-width="2.4"/></svg>
+
+a) Visa att summan av de nio datumen alltid är nio gånger datumet i mitten, var i månaden kvadraten än ligger.<br>b) Hugo ringar i stället in en kvadrat med 2 × 2 datum. Undersök för vilka sådana kvadrater summan av de fyra datumen är delbar med 8.`,
+            solution: `**a)** Ett exempel visar bara att påståendet stämmer för en enda kvadrat. I figuren är summan $9 + 10 + 11 + 16 + 17 + 18 + 23 + 24 + 25 = 153$, och $9 \\cdot 17 = 153$. För att visa att det **alltid** gäller behövs en beteckning.
+
+Låt $n$ vara datumet i mitten av kvadraten. På samma rad står dagen före och dagen efter, $n - 1$ och $n + 1$. Raden ovanför ligger en vecka tidigare, så där är varje datum 7 mindre: $n - 8$, $n - 7$ och $n - 6$. Raden under ligger en vecka senare: $n + 6$, $n + 7$ och $n + 8$. Summan av de nio datumen är
+
+$$ (n - 8) + (n - 7) + (n - 6) + (n - 1) + n + (n + 1) + (n + 6) + (n + 7) + (n + 8) $$
+
+Det står plustecken framför alla parenteser, så de tas bort utan att något ändras. De nio $n$-termerna ger $9n$, och konstanttermerna tar ut varandra parvis: $-8 + 8 = 0$, $-7 + 7 = 0$, $-6 + 6 = 0$ och $-1 + 1 = 0$. Alltså är
+
+$$ n - 8 + n - 7 + n - 6 + n - 1 + n + n + 1 + n + 6 + n + 7 + n + 8 = 9n $$
+
+Eftersom $n$ kan vara mittendatumet i vilken 3 × 3-kvadrat som helst är påståendet visat.
+
+**Svar:** Med mittendatumet $n$ blir summan $9n$, alltså nio gånger datumet i mitten.
+
+**b)** Låt $n$ vara datumet i kvadratens övre vänstra hörn. Bredvid står $n + 1$, och raden under ligger en vecka senare: $n + 7$ och $n + 8$. Summan är
+
+$$ n + (n + 1) + (n + 7) + (n + 8) = n + n + 1 + n + 7 + n + 8 = 4n + 16 $$
+
+Termen 16 är delbar med 8, eftersom $16 = 2 \\cdot 8$. Summan är därför delbar med 8 precis när $4n$ är delbar med 8.
+
+Om $n$ är jämnt är $4n$ lika med 8 gånger talet $\\dfrac{n}{2}$, och då är $4n$ delbar med 8. Om $n$ är udda är $4n$ ett udda antal fyror. Ett udda antal fyror går inte att dela upp i par av fyror, alltså inte i åttor, så då är $4n$ inte delbar med 8. Då är inte heller summan delbar med 8.
+
+Kontroll: kvadraten 2, 3, 9, 10 ger summan 24, som är delbar med 8. Kvadraten 1, 2, 8, 9 ger summan 20, som inte är det.
+
+**Svar:** Summan är delbar med 8 precis när datumet i kvadratens övre vänstra hörn är ett jämnt tal.`,
+        },
+        {
+            level: 3,
+            question: `Välj ett tvåsiffrigt tal, till exempel 47, och vänd på siffrorna så att du får 74. Summan av talen blir $47 + 74 = 121$, och 121 är delbart med 11.<br>a) Visa att summan av ett tvåsiffrigt tal och talet med omvänd siffordning alltid är delbar med 11.<br>b) Bestäm alla tvåsiffriga tal där summan av talet och talet med omvänd siffordning blir 121.`,
+            solution: `**a)** Ett tvåsiffrigt tal byggs av en tiotalssiffra och en entalssiffra. Låt tiotalssiffran vara $a$ och entalssiffran vara $b$. Talet är då värt $10a + b$, eftersom $a$ står för $a$ tiotal. I talet 47 är $a = 4$ och $b = 7$, och $10 \\cdot 4 + 7 = 47$.
+
+När siffrorna byter plats blir $b$ tiotalssiffra och $a$ entalssiffra, så det nya talet är värt $10b + a$.
+
+Summan av de två talen är
+
+$$ (10a + b) + (10b + a) = 10a + b + 10b + a $$
+
+$a$-termerna ger $10a + a = 11a$ och $b$-termerna ger $b + 10b = 11b$:
+
+$$ 10a + b + 10b + a = 11a + 11b $$
+
+Både $11a$ och $11b$ är multipler av 11, eftersom $a$ och $b$ är heltal. Summan av två multipler av 11 är också en multipel av 11, och summan är 11 gånger talet $a + b$. Den är alltså alltid delbar med 11, vilka siffrorna än är.
+
+Kontroll med exemplet: $a + b = 4 + 7 = 11$, och $11 \\cdot 11 = 121$. Det stämmer.
+
+**Svar:** Med siffrorna $a$ och $b$ blir summan $(10a + b) + (10b + a) = 11a + 11b$, som är 11 gånger $a + b$ och därför alltid delbar med 11.
+
+**b)** Enligt a) är summan $11a + 11b$, alltså 11 gånger siffersumman $a + b$. Summan blir 121 precis när
+
+$$ 11a + 11b = 121 $$
+
+Båda leden divideras med 11:
+
+$$ a + b = 11 $$
+
+Siffrorna ska alltså ha summan 11. Tiotalssiffran $a$ kan vara 1 till 9 och entalssiffran $b$ kan vara 0 till 9. Med $a = 1$ skulle $b$ behöva vara 10, vilket inte är en siffra, så $a$ måste vara minst 2. För $a = 2, 3, \\ldots, 9$ blir $b = 9, 8, \\ldots, 2$, och alla de värdena är siffror. Det ger åtta tal, och inga andra är möjliga eftersom varje tal med summan 121 måste ha siffersumman 11.
+
+Kontroll: $29 + 92 = 121$ och $56 + 65 = 121$.
+
+**Svar:** 29, 38, 47, 56, 65, 74, 83 och 92`,
+        },
+        {
+            level: 3,
+            question: `Uttrycket $(kx + 7) - (3x - 2) + (x - 4)$ innehåller talet $k$.<br>Bestäm $k$ så att uttrycket får samma värde vilket tal $x$ än är. Vilket är detta värde?`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { value: 2, unit: '', etikett: '$k =$' },
+                { value: 5, unit: '', etikett: 'värdet' },
+            ],
+            solution: `Förenkla först uttrycket. Framför $(3x - 2)$ står ett minustecken, så tecknen inuti byts. De andra parenteserna tas bort utan att något ändras:
+
+$$ (kx + 7) - (3x - 2) + (x - 4) = kx + 7 - 3x + 2 + x - 4 $$
+
+Konstanttermerna ger $7 + 2 - 4 = 5$. Av $x$-termerna kan $-3x$ och $x$ läggas ihop till $-2x$:
+
+$$ kx + 7 - 3x + 2 + x - 4 = kx - 2x + 5 $$
+
+Uttrycket får samma värde för alla $x$ bara om $x$-termerna tar ut varandra helt. Annars ändras värdet när $x$ ändras. Termerna $kx$ och $-2x$ tar ut varandra precis när $k = 2$, eftersom $2x - 2x = 0$.
+
+Med $k = 2$ blir uttrycket
+
+$$ 2x - 2x + 5 = 5 $$
+
+Kontroll med $x = 10$: $(20 + 7) - (30 - 2) + (10 - 4) = 27 - 28 + 6 = 5$.
+
+För alla andra värden på $k$ finns en $x$-term kvar, till exempel $kx - 2x = x$ när $k = 3$, och då beror värdet på $x$. Därför är $k = 2$ det enda värdet som fungerar.
+
+**Svar:** $k = 2$, och uttryckets värde är då 5.`,
+        },
+        {
+            level: 3,
+            question: `En rektangel har sidorna $a$ och $b$. I ett av hörnen klipps en kvadrat med sidan $s$ bort, där $s$ är mindre än både $a$ och $b$. Den streckade kvadraten i figuren är den bit som klipps bort.
+
+<svg viewBox="8 0 232 176" width="294" height="223" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med sidorna a och b där en kvadrat med sidan s, markerad med streckad linje, är bortklippt i det övre högra hörnet."><rect x="170" y="20" width="60" height="60" fill="none" stroke="#4f7d47" stroke-width="1.2" stroke-dasharray="5 4"/><polygon points="30,150 230,150 230,80 170,80 170,20 30,20" fill="#9ccfae" stroke="#4f7d47" stroke-width="1.4" stroke-linejoin="round"/><text x="130" y="170" font-size="15" text-anchor="middle" fill="#0f1620" font-style="italic">a</text><text x="22" y="90" font-size="15" text-anchor="end" fill="#0f1620" font-style="italic">b</text><text x="200" y="13" font-size="15" text-anchor="middle" fill="#0f1620" font-style="italic">s</text></svg>
+
+a) Visa att den figur som blir kvar har lika stor omkrets som rektangeln, vilka värden $a$, $b$ och $s$ än har.<br>b) Kvadraten klipps i stället ut mitt på sidan $a$, så att det blir ett fyrkantigt hack i kanten. Hur mycket större eller mindre än rektangelns omkrets blir omkretsen då?`,
+            solution: `Rektangelns omkrets är $a + b + a + b = 2a + 2b$.
+
+**a)** Vi går runt den kvarvarande figuren och tar med varje sida. Den nedre sidan är $a$ och den vänstra är $b$. Den övre sidan har blivit $s$ kortare och är $a - s$. Den högra sidan har också blivit $s$ kortare och är $b - s$. Dessutom har det kommit till två nya sidor i det inre hörnet, var och en lika lång som kvadratens sida $s$. Omkretsen är
+
+$$ a + b + (a - s) + s + s + (b - s) $$
+
+Det står plustecken framför parenteserna, så de tas bort utan att något ändras:
+
+$$ a + b + a - s + s + s + b - s $$
+
+$a$-termerna ger $2a$, $b$-termerna $2b$ och $s$-termerna $-s + s + s - s = 0$:
+
+$$ a + b + a - s + s + s + b - s = 2a + 2b $$
+
+Det är samma som rektangelns omkrets. Förklaringen syns i figuren: de två nya sidorna är lika långa som de två bitar som försvann från den övre och den högra sidan. Eftersom räkningen gäller för alla tillåtna $a$, $b$ och $s$ är påståendet visat.
+
+**b)** Nu är tre sidor oförändrade, $a$, $b$ och $b$. Sidan där hacket sitter består av två delar som tillsammans är $a - s$, eftersom biten $s$ har klippts bort. Hacket har tre nya sidor, två på djupet och en i botten, var och en lika lång som $s$. Omkretsen blir
+
+$$ a + b + b + (a - s) + s + s + s $$
+
+Parentesen tas bort utan att något ändras, och likadana termer läggs ihop. $s$-termerna ger $-s + s + s + s = 2s$:
+
+$$ a + b + b + a - s + s + s + s = 2a + 2b + 2s $$
+
+Omkretsen blir alltså $2s$ större än rektangelns, $2a + 2b$. Den här gången försvinner bara en bit med längden $s$, medan tre sidor med längden $s$ tillkommer.
+
+**Svar:** Omkretsen blir $2s$ större än rektangelns omkrets.`,
+        },
+        {
+            level: 3,
+            question: `I talpyramiden nedan är talet i varje ruta summan av talen i de två rutorna direkt under den. I bottenraden står talen $a$, $b$ och $c$.
+
+<svg viewBox="16 30 196 120" width="219" height="134" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En talpyramid med tre rutor i bottenraden med talen a, b och c, två tomma rutor i mittenraden och en tom ruta i toppen."><rect x="84" y="34" width="60" height="36" rx="3" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><rect x="52" y="72" width="60" height="36" rx="3" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><rect x="116" y="72" width="60" height="36" rx="3" fill="#f3eee4" stroke="#0f1620" stroke-width="1.4"/><rect x="20" y="110" width="60" height="36" rx="3" fill="#e4ecf5" stroke="#0f1620" stroke-width="1.4"/><rect x="84" y="110" width="60" height="36" rx="3" fill="#e4ecf5" stroke="#0f1620" stroke-width="1.4"/><rect x="148" y="110" width="60" height="36" rx="3" fill="#e4ecf5" stroke="#0f1620" stroke-width="1.4"/><text x="50" y="134" font-size="17" text-anchor="middle" fill="#0f1620" font-style="italic">a</text><text x="114" y="134" font-size="17" text-anchor="middle" fill="#0f1620" font-style="italic">b</text><text x="178" y="134" font-size="17" text-anchor="middle" fill="#0f1620" font-style="italic">c</text></svg>
+
+a) Visa att talet i toppen är $a + 2b + c$.<br>b) Tre olika tal ska skrivas i bottenraden, ett tal i varje ruta. Sara påstår: ”Talet i toppen blir störst när det största av de tre talen står i mitten, och då spelar det ingen roll i vilken ordning de två andra står.” Har Sara rätt? Motivera.`,
+            solution: `**a)** Mittenraden innehåller summorna av rutorna under: $a + b$ till vänster och $b + c$ till höger. Toppen är summan av dem:
+
+$$ (a + b) + (b + c) = a + b + b + c = a + 2b + c $$
+
+Parenteserna kan tas bort direkt eftersom det står plustecken framför dem, och de två $b$-termerna läggs ihop till $2b$. Räkningen gäller för alla tal $a$, $b$ och $c$, så talet i toppen är alltid $a + 2b + c$.
+
+**Svar:** Talet i toppen är $a + 2b + c$.
+
+**b)** Termen $2b$ kan delas upp i $b + b$. Toppen kan då skrivas
+
+$$ a + 2b + c = (a + b + c) + b $$
+
+Summan $a + b + c$ är summan av alla tre talen. Den blir densamma hur talen än placeras, eftersom det alltid är samma tre tal som läggs ihop. Talet i toppen är alltså en fast summa plus talet i mitten, $b$.
+
+Toppen blir därför störst när talet i mitten är så stort som möjligt, det vill säga när det största av de tre talen står i mitten. Talen i kanterna, $a$ och $c$, finns bara med i den fasta summan, så det spelar ingen roll vilket av dem som står till vänster och vilket som står till höger.
+
+Exempel med talen 1, 3 och 8: med 8 i mitten blir toppen $1 + 2 \\cdot 8 + 3 = 20$, med 3 i mitten $1 + 2 \\cdot 3 + 8 = 15$ och med 1 i mitten $3 + 2 \\cdot 1 + 8 = 13$.
+
+**Svar:** Ja, Sara har rätt. Talet i toppen är summan av de tre talen plus talet i mitten, så det blir störst när det största talet står i mitten, och kanttalens ordning påverkar inte toppen.`,
+        },
+        {
+            level: 3,
+            question: `Är uttrycken $a - (b - c)$ och $(a - b) - c$ lika för alla tal $a$, $b$ och $c$? Om de inte är det, bestäm för vilka värden de är lika.`,
+            solution: `Förenkla båda uttrycken.
+
+I det första uttrycket står ett minustecken framför parentesen, så tecknen inuti byts:
+
+$$ a - (b - c) = a - b + c $$
+
+I det andra uttrycket står inget tecken framför parentesen $(a - b)$, så den tas bort som den är:
+
+$$ (a - b) - c = a - b - c $$
+
+Uttrycken skiljer sig bara i den sista termen, $+c$ i det första och $-c$ i det andra. Ett exempel visar att de inte alltid är lika: med $a = 5$, $b = 3$ och $c = 1$ blir det första $5 - 3 + 1 = 3$ och det andra $5 - 3 - 1 = 1$.
+
+De är lika precis när $+c$ och $-c$ är lika. Skillnaden mellan uttrycken är
+
+$$ (a - b + c) - (a - b - c) = a - b + c - a + b + c = 2c $$
+
+och den är noll bara när $c = 0$. Talen $a$ och $b$ spelar ingen roll, de tar ut varandra i skillnaden.
+
+Slutsatsen är att man inte får flytta en parentes fritt när det står minustecken. Subtraktion följer inte samma regel som addition, där $a + (b + c) = (a + b) + c$ alltid gäller.
+
+**Svar:** Nej. Uttrycken är lika precis när $c = 0$, oavsett vilka värden $a$ och $b$ har.`,
+        },
+        {
+            level: 3,
+            question: `I uttrycket $a - b - c - d$ kan parenteser sättas in på flera sätt, till exempel $a - (b - c) - d$ eller $a - (b - (c - d))$.<br>a) Förenkla de två exemplen.<br>b) Undersök vilka olika förenklade uttryck man kan få när parenteser sätts in på alla möjliga sätt. Motivera att det inte finns några fler.`,
+            solution: `**a)** I $a - (b - c) - d$ står ett minustecken framför parentesen, så tecknen inuti byts:
+
+$$ a - (b - c) - d = a - b + c - d $$
+
+I $a - (b - (c - d))$ arbetar man inifrån och ut. Först tas den inre parentesen bort. Framför den står ett minustecken, så tecknen inuti byts:
+
+$$ b - (c - d) = b - c + d $$
+
+Sedan tas den yttre parentesen bort, och minustecknet framför den byter tecknen på alla tre termerna:
+
+$$ a - (b - c + d) = a - b + c - d $$
+
+De två uttrycken blir alltså lika trots att parenteserna sitter på olika sätt.
+
+**Svar:** Båda blir $a - b + c - d$.
+
+**b)** När alla parenteser är borttagna står de fyra bokstäverna i samma ordning, och varje bokstav har fått ett plustecken eller ett minustecken. Det gäller att ta reda på vilka tecken som är möjliga.
+
+*Termen $a$.* Den står först och har inget tecken framför sig. Står den inuti en parentes är den parentesens första term, och framför parentesen står inget minustecken. Ingenting kan alltså byta tecken på $a$, som alltid blir $+a$.
+
+*Termen $b$.* Det står ett minustecken direkt före $b$, eller före en parentes som börjar med $b$. I det senare fallet har $b$ inget eget tecken inuti parentesen, och när parentesen tas bort får $b$ just det minustecknet. Står $b$ först i flera parenteser i varandra, som i $a - ((b - c) - d)$, får den ändå bara tecknet framför den yttersta, eftersom en parentes utan tecken framför sig tas bort som den är. Därför blir det alltid $-b$.
+
+*Termerna $c$ och $d$.* De kan bara få $+$ eller $-$, så tillsammans med $+a$ och $-b$ finns det högst $2 \\cdot 2 = 4$ olika förenklade uttryck. Alla fyra går att få:
+
+$$ a - b - c - d \\qquad \\text{(utan parenteser)} $$
+
+$$ a - (b - c) - d = a - b + c - d $$
+
+$$ a - b - (c - d) = a - b - c + d $$
+
+$$ a - (b - c - d) = a - b + c + d $$
+
+**Svar:** Man kan få fyra olika uttryck: $a - b - c - d$, $a - b + c - d$, $a - b - c + d$ och $a - b + c + d$. Termen $a$ har alltid plustecken och $b$ alltid minustecken, medan $c$ och $d$ kan få vilket tecken som helst.`,
         },
     ],
 
@@ -96867,7 +97843,7 @@ $$ 4(3x - 2) + 5 = 12x - 8 + 5 = 12x - 3 $$
                 `$8x^2 - 3$`,
             ],
             correct: 1,
-            solution: `Multiplicera varje term i första parentesen med varje term i den andra — håll ordning på tecknen:
+            solution: `Multiplicera varje term i första parentesen med varje term i den andra, och håll ordning på tecknen:
 
 $$ (2x - 3)(4x + 1) = 8x^2 + 2x - 12x - 3 = 8x^2 - 10x - 3 $$
 
@@ -96883,7 +97859,7 @@ $$ (2x - 3)(4x + 1) = 8x^2 + 2x - 12x - 3 = 8x^2 - 10x - 3 $$
                 `$15 + x^2 - 2x$`,
             ],
             correct: 0,
-            solution: `Utveckla parentesparet men BEHÅLL en stor parentes — minustecknet framför ska sedan byta tecken på alla termer:
+            solution: `Utveckla parentesparet men BEHÅLL en stor parentes. Minustecknet framför ska sedan byta tecken på alla termer:
 
 $$ 7 - (x + 4)(x - 2) = 7 - (x^2 - 2x + 4x - 8) = 7 - (x^2 + 2x - 8) $$
 
@@ -96895,7 +97871,7 @@ $$ 7 - x^2 - 2x + 8 = 15 - x^2 - 2x $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Utveckla och förenkla $(2x - 1)(x + 3) - (x - 2)(2x + 5)$. Vilket värde har det förenklade uttrycket för $x = 10$?`,
             answer: { value: 47, unit: '' },
             solution: `**Insikten:** utveckla varje produkt för sig, och behåll en parentes runt den andra produkten tills alla tecken är bytta.
@@ -96920,6 +97896,496 @@ Det förenklade uttrycket ger $4 \\cdot 10 + 7 = 47$. Stämmer.
 
 **Generell slutsats:** när två utvecklade produkter subtraheras kan $x^2$-termerna ta ut varandra, så att ett uttryck som ser ut att vara av andra graden i själva verket är linjärt. Kontrollera alltid genom att sätta in ett enkelt värde i både det ursprungliga och det förenklade uttrycket.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Utveckla<br>a)&nbsp;$3(4x - 5)$&emsp;&emsp;b)&nbsp;$-2(x - 6)$&emsp;&emsp;c)&nbsp;$a(a + 7)$`,
+            solution: `Distributiva lagen: faktorn framför parentesen multipliceras med **varje** term inuti.
+
+**a)**
+
+$$ 3(4x - 5) = 3 \\cdot 4x - 3 \\cdot 5 = 12x - 15 $$
+
+**Svar:** $12x - 15$
+
+**b)** Faktorn är $-2$, så tecknet följer med in. Minus gånger minus blir plus:
+
+$$ -2(x - 6) = -2 \\cdot x - 2 \\cdot (-6) = -2x + 12 $$
+
+**Svar:** $-2x + 12$
+
+**c)** Faktorn framför är en variabel, men regeln är densamma:
+
+$$ a(a + 7) = a \\cdot a + a \\cdot 7 = a^2 + 7a $$
+
+**Svar:** $a^2 + 7a$`,
+        },
+        {
+            level: 1,
+            question: `Vilket uttryck är lika med $6x - 4(x - 3)$?`,
+            choices: [
+                `$2x - 12$`,
+                `$10x - 12$`,
+                `$2x + 12$`,
+                `$2x - 3$`,
+            ],
+            correct: 2,
+            solution: `Multiplicera in $-4$ i parentesen. Båda termerna ska multipliceras, och $-4 \\cdot (-3) = +12$:
+
+$$ 6x - 4(x - 3) = 6x - 4x + 12 = 2x + 12 $$
+
+Alternativet $2x - 12$ får man om man glömmer att minus gånger minus blir plus, och $2x - 3$ om man bara multiplicerar in 4 i den första termen.
+
+**Svar:** $2x + 12$`,
+        },
+        {
+            level: 1,
+            question: `En rektangel har sidorna $(x + 4)\\ \\mathrm{cm}$ och $(x + 2)\\ \\mathrm{cm}$.
+
+<svg viewBox="0 0 272 140" width="369" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel. Den vågräta sidan är x plus 4 centimeter och den lodräta sidan är x plus 2 centimeter."><rect x="20" y="30" width="160" height="96" fill="#e9dfc9" stroke="#0f1620" stroke-width="1.8"/><text x="100" y="21" font-size="14" fill="#0f1620" text-anchor="middle">(<tspan font-style="italic">x</tspan> + 4) cm</text><text x="188" y="83" font-size="14" fill="#0f1620">(<tspan font-style="italic">x</tspan> + 2) cm</text></svg>
+
+a) Skriv ett uttryck för rektangelns area utan parenteser.<br>b) Beräkna arean när $x = 3$. Svara i $\\mathrm{cm^2}$.`,
+            answer: { value: 35, unit: 'cm²' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 35, unit: 'cm²', etikett: 'arean' },
+            ],
+            solution: `**a)** Arean är basen gånger höjden:
+
+$$ A = (x + 4)(x + 2) $$
+
+Varje term i den första parentesen multipliceras med varje term i den andra:
+
+$$ (x + 4)(x + 2) = x^2 + 2x + 4x + 8 = x^2 + 6x + 8 $$
+
+**Svar:** $x^2 + 6x + 8$ (i $\\mathrm{cm^2}$)
+
+**b)** Sätt in $x = 3$:
+
+$$ 3^2 + 6 \\cdot 3 + 8 = 9 + 18 + 8 = 35 $$
+
+Kontroll med sidorna direkt: $(3 + 4) \\cdot (3 + 2) = 7 \\cdot 5 = 35$. Stämmer.
+
+**Svar:** $35\\ \\mathrm{cm^2}$`,
+        },
+        {
+            level: 1,
+            question: `Utveckla och förenkla<br>a)&nbsp;$(x - 4)(x - 1)$&emsp;&emsp;b)&nbsp;$(2y + 3)(y - 5)$`,
+            solution: `Varje term i den första parentesen multipliceras med varje term i den andra. Med två termer i varje parentes blir det fyra produkter.
+
+**a)** Tänk på att $(-4) \\cdot (-1) = +4$:
+
+$$ (x - 4)(x - 1) = x^2 - x - 4x + 4 = x^2 - 5x + 4 $$
+
+**Svar:** $x^2 - 5x + 4$
+
+**b)**
+
+$$ (2y + 3)(y - 5) = 2y^2 - 10y + 3y - 15 = 2y^2 - 7y - 15 $$
+
+**Svar:** $2y^2 - 7y - 15$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Uttrycket $5(x + 2) - a(2x - 4)$ innehåller talet $a$.<br>a) Förenkla uttrycket så långt som möjligt när $a = 3$.<br>b) Bestäm talet $a$ så att uttrycket inte innehåller någon $x$-term.<br>c) Vilket värde har uttrycket för det $a$ du fick i b)?`,
+            answer: { value: 20, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.5, unit: '', etikett: '$a$' },
+                { del: 'c', value: 20, unit: '', etikett: 'värdet' },
+            ],
+            solution: `**a)** Med $a = 3$ är uttrycket $5(x + 2) - 3(2x - 4)$. Multiplicera in båda faktorerna. Minustecknet framför 3:an gäller hela produkten, så vi behåller en parentes runt den:
+
+$$ 5(x + 2) - 3(2x - 4) = 5x + 10 - (6x - 12) $$
+
+Ta bort parentesen och byt tecken på termerna inuti:
+
+$$ 5x + 10 - 6x + 12 = -x + 22 $$
+
+**Svar:** $-x + 22$
+
+**b)** Gör likadant men med $a$ kvar som en faktor:
+
+$$ 5(x + 2) - a(2x - 4) = 5x + 10 - (2ax - 4a) = 5x + 10 - 2ax + 4a $$
+
+Termerna med $x$ är $5x$ och $-2ax$. De tar ut varandra precis när $2a = 5$, alltså när $a = 2{,}5$.
+
+**Svar:** $a = 2{,}5$
+
+**c)** Sätt in $a = 2{,}5$ i det utvecklade uttrycket:
+
+$$ 5x + 10 - 2 \\cdot 2{,}5x + 4 \\cdot 2{,}5 = 5x + 10 - 5x + 10 = 20 $$
+
+Kontroll med $x = 0$ i det ursprungliga uttrycket: $5 \\cdot 2 - 2{,}5 \\cdot (-4) = 10 + 10 = 20$. Stämmer.
+
+**Svar:** 20`,
+        },
+        {
+            level: 2,
+            question: `En kvadrat har sidan $x\\ \\mathrm{cm}$, där $x > 3$. Två motstående sidor görs $3\\ \\mathrm{cm}$ längre och de två andra $3\\ \\mathrm{cm}$ kortare, så att kvadraten blir en rektangel.
+
+<svg viewBox="0 0 332 140" width="451" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Till vänster en kvadrat med sidan x. Till höger en rektangel med den vågräta sidan x plus 3 och den lodräta sidan x minus 3."><text x="70" y="20" font-size="13" fill="#4a5361" text-anchor="middle">Före</text><text x="225" y="20" font-size="13" fill="#4a5361" text-anchor="middle">Efter</text><rect x="30" y="32" width="80" height="80" fill="#e9dfc9" stroke="#0f1620" stroke-width="1.8"/><text x="22" y="77" font-size="14" fill="#0f1620" text-anchor="end" font-style="italic">x</text><text x="70" y="130" font-size="14" fill="#0f1620" text-anchor="middle" font-style="italic">x</text><rect x="170" y="62" width="110" height="50" fill="#cfe0ef" stroke="#0f1620" stroke-width="1.8"/><text x="225" y="130" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">x</tspan> + 3</text><text x="288" y="92" font-size="14" fill="#0f1620"><tspan font-style="italic">x</tspan> − 3</text></svg>
+
+Elin tror att arean är oförändrad, eftersom det som läggs till på ena hållet tas bort på det andra. Visa att arean i stället alltid minskar, och bestäm med hur mycket. Svara i $\\mathrm{cm^2}$.`,
+            answer: { value: 9, unit: 'cm²' },
+            solution: `Kvadratens area är $x \\cdot x = x^2$.
+
+Rektangelns area är $(x + 3)(x - 3)$. Utveckla:
+
+$$ (x + 3)(x - 3) = x^2 - 3x + 3x - 9 = x^2 - 9 $$
+
+Rektangelns area är alltså $x^2 - 9$, vilket alltid är $9\\ \\mathrm{cm^2}$ mindre än kvadratens area $x^2$, oavsett hur stort $x$ är.
+
+Kontroll med $x = 10$: kvadraten har arean $100\\ \\mathrm{cm^2}$ och rektangeln $13 \\cdot 7 = 91\\ \\mathrm{cm^2}$. Skillnaden är 9. Stämmer.
+
+Elins resonemang håller inte, eftersom remsan som läggs till är kortare än remsan som tas bort: den nya remsan blir bara $x - 3$ lång.
+
+**Svar:** Arean minskar alltid med $9\\ \\mathrm{cm^2}$`,
+        },
+        {
+            level: 2,
+            question: `Utveckla och förenkla $(x + 2)(x^2 - 3x + 1)$.`,
+            solution: `Varje term i den första parentesen multipliceras med **alla tre** termerna i den andra. Det blir sex produkter.
+
+Först $x$ gånger varje term:
+
+$$ x \\cdot x^2 - x \\cdot 3x + x \\cdot 1 = x^3 - 3x^2 + x $$
+
+Sedan $2$ gånger varje term:
+
+$$ 2 \\cdot x^2 - 2 \\cdot 3x + 2 \\cdot 1 = 2x^2 - 6x + 2 $$
+
+Lägg ihop och slå samman termer av samma slag:
+
+$$ x^3 - 3x^2 + x + 2x^2 - 6x + 2 = x^3 - x^2 - 5x + 2 $$
+
+Kontroll med $x = 1$: det ursprungliga uttrycket ger $3 \\cdot (1 - 3 + 1) = 3 \\cdot (-1) = -3$, och det förenklade ger $1 - 1 - 5 + 2 = -3$. Stämmer.
+
+**Svar:** $x^3 - x^2 - 5x + 2$`,
+        },
+        {
+            level: 2,
+            question: `Noah har förenklat ett uttryck så här:
+
+$$ 3 - (x - 4)(x + 2) = 3 - x^2 + 2x - 4x - 8 = -x^2 - 2x - 5 $$
+
+a) Vilket fel har Noah gjort?<br>b) Förenkla uttrycket korrekt.<br>c) Beräkna värdet av $3 - (x - 4)(x + 2)$ för $x = 1$, och använd det för att visa att Noahs svar inte kan stämma.`,
+            answer: { value: 12, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 12, unit: '', etikett: 'värdet för $x = 1$' },
+            ],
+            solution: `**a)** Minustecknet framför parentesparet gäller hela produkten. Noah har bytt tecken bara på den första termen $x^2$, men behållit tecknen på de övriga tre termerna. Han borde ha behållit en stor parentes runt den utvecklade produkten och bytt tecken på alla fyra termerna.
+
+**Svar:** Han har bara bytt tecken på den första termen i produkten.
+
+**b)** Utveckla produkten först och behåll en parentes runt den:
+
+$$ 3 - (x - 4)(x + 2) = 3 - (x^2 + 2x - 4x - 8) = 3 - (x^2 - 2x - 8) $$
+
+Byt tecken på alla termer inuti parentesen och förenkla:
+
+$$ 3 - x^2 + 2x + 8 = -x^2 + 2x + 11 $$
+
+**Svar:** $-x^2 + 2x + 11$
+
+**c)** Sätt in $x = 1$ i det ursprungliga uttrycket:
+
+$$ 3 - (1 - 4)(1 + 2) = 3 - (-3) \\cdot 3 = 3 + 9 = 12 $$
+
+Noahs svar ger $-1^2 - 2 \\cdot 1 - 5 = -1 - 2 - 5 = -8$, alltså inte 12. Två uttryck som är lika måste ha samma värde för varje $x$, så Noahs förenkling är fel. Det korrekta uttrycket ger $-1 + 2 + 11 = 12$.
+
+**Svar:** 12. Noahs uttryck ger $-8$, så det kan inte vara lika med det ursprungliga.`,
+        },
+        {
+            level: 2,
+            question: `Vilket uttryck är lika med $2(5x)(x - 1)$?`,
+            choices: [
+                `$20x^2 - 2x$`,
+                `$10x^2 - 1$`,
+                `$20x^2 - 20x$`,
+                `$10x^2 - 10x$`,
+            ],
+            correct: 3,
+            solution: `Parentesen $(5x)$ innehåller ingen addition eller subtraktion. Den är en enda produkt, så 2:an multipliceras in **en gång**:
+
+$$ 2(5x) = 2 \\cdot 5 \\cdot x = 10x $$
+
+Sedan multipliceras $10x$ in i parentesen $(x - 1)$, där det finns två termer:
+
+$$ 10x(x - 1) = 10x \\cdot x - 10x \\cdot 1 = 10x^2 - 10x $$
+
+Alternativet $20x^2 - 20x$ får man om 2:an felaktigt multipliceras med både 5 och $x$, som om de vore termer.
+
+**Svar:** $10x^2 - 10x$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ett tankeknep går till så här: Tänk på ett tal. Addera 3 till talet. Multiplicera resultatet med det tal som är 2 mindre än det du tänkte på. Subtrahera kvadraten på det tänkta talet, och subtrahera till sist det tänkta talet självt.<br>a) Pröva knepet med två olika tal. Vad blir resultatet?<br>b) Visa att resultatet blir detsamma vilket tal du än tänker på.`,
+            answer: { value: -6, unit: '' },
+            delsvar: [
+                { del: 'a', value: -6, unit: '', etikett: 'resultatet' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Med talet 5: $5 + 3 = 8$, och talet som är 2 mindre än 5 är 3. Sedan $8 \\cdot 3 = 24$, och
+
+$$ 24 - 5^2 - 5 = 24 - 25 - 5 = -6 $$
+
+Med talet $-4$: $-4 + 3 = -1$, och talet som är 2 mindre är $-6$. Sedan $(-1) \\cdot (-6) = 6$, och
+
+$$ 6 - (-4)^2 - (-4) = 6 - 16 + 4 = -6 $$
+
+**Svar:** Båda gångerna blir resultatet $-6$.
+
+**b)** Två exempel visar inte att det alltid blir så. Låt det tänkta talet vara $x$. Stegen i knepet ger uttrycket
+
+$$ (x + 3)(x - 2) - x^2 - x $$
+
+Utveckla produkten:
+
+$$ (x + 3)(x - 2) = x^2 - 2x + 3x - 6 = x^2 + x - 6 $$
+
+Sätt in och förenkla:
+
+$$ x^2 + x - 6 - x^2 - x = -6 $$
+
+Alla termer med $x$ tar ut varandra, så uttrycket är lika med $-6$ för varje värde på $x$.
+
+**Svar:** Resultatet är alltid $-6$, eftersom $(x + 3)(x - 2) - x^2 - x = -6$ för alla $x$.`,
+        },
+        {
+            level: 3,
+            question: `Välj fyra heltal som följer på varandra, till exempel 6, 7, 8 och 9. Multiplicera de två mittersta talen med varandra, och subtrahera sedan produkten av det minsta och det största talet.<br>a) Vilket resultat får du? Bevisa att resultatet blir detsamma för alla fyra heltal som följer på varandra.<br>b) Gör samma sak med fyra heltal där varje tal är 3 större än det förra, till exempel 2, 5, 8 och 11. Bestäm resultatet och bevisa att det alltid blir så.<br>c) Undersök det allmänna fallet där varje tal är $d$ större än det förra. Vilket resultat får du då?`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: 'resultatet' },
+                { del: 'b', value: 18, unit: '', etikett: 'resultatet' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Med exemplet: $7 \\cdot 8 - 6 \\cdot 9 = 56 - 54 = 2$.
+
+Bevis: låt det minsta talet vara $n$. Då är talen $n$, $n + 1$, $n + 2$ och $n + 3$, och resultatet är
+
+$$ (n + 1)(n + 2) - n(n + 3) $$
+
+Utveckla båda produkterna och behåll en parentes runt den som subtraheras:
+
+$$ n^2 + 2n + n + 2 - (n^2 + 3n) = n^2 + 3n + 2 - n^2 - 3n = 2 $$
+
+Termerna med $n$ tar ut varandra, så resultatet är 2 för varje heltal $n$.
+
+**Svar:** Resultatet är alltid 2.
+
+**b)** Med exemplet: $5 \\cdot 8 - 2 \\cdot 11 = 40 - 22 = 18$.
+
+Bevis: talen är $n$, $n + 3$, $n + 6$ och $n + 9$:
+
+$$ (n + 3)(n + 6) - n(n + 9) = n^2 + 6n + 3n + 18 - (n^2 + 9n) $$
+
+$$ = n^2 + 9n + 18 - n^2 - 9n = 18 $$
+
+**Svar:** Resultatet är alltid 18.
+
+**c)** Talen är $n$, $n + d$, $n + 2d$ och $n + 3d$:
+
+$$ (n + d)(n + 2d) - n(n + 3d) = n^2 + 2dn + dn + 2d^2 - (n^2 + 3dn) $$
+
+$$ = n^2 + 3dn + 2d^2 - n^2 - 3dn = 2d^2 $$
+
+Resultatet beror bara på steget $d$, inte på var talföljden börjar. Det stämmer med a) och b): $d = 1$ ger $2 \\cdot 1^2 = 2$, och $d = 3$ ger $2 \\cdot 3^2 = 18$.
+
+**Svar:** Resultatet är alltid $2d^2$.`,
+        },
+        {
+            level: 3,
+            question: `a) Bestäm alla heltal $a$ och $b$ sådana att $(x + a)(x + b) = x^2 + 2x - 15$ för alla värden på $x$.<br>b) Finns det heltal $a$ och $b$ sådana att $(x + a)(x + b) = x^2 + 2x - 14$ för alla värden på $x$? Motivera.`,
+            delsvar: [
+                { del: 'a', values: [5, -3], unit: '', etikett: '$a$ och $b$' },
+                { del: 'b' },
+            ],
+            solution: `Utveckla vänster led allmänt:
+
+$$ (x + a)(x + b) = x^2 + bx + ax + ab = x^2 + (a + b)x + ab $$
+
+För att uttrycken ska vara lika för alla $x$ måste $x$-termerna vara lika och konstanttermerna vara lika.
+
+**a)** Villkoren blir $a + b = 2$ och $a \\cdot b = -15$.
+
+Eftersom $a$ och $b$ är heltal måste de vara ett faktorpar till $-15$. Alla sådana par och deras summor:
+
+| $a$ | $b$ | $a \\cdot b$ | $a + b$ |
+|---|---|---|---|
+| $1$ | $-15$ | $-15$ | $-14$ |
+| $-1$ | $15$ | $-15$ | $14$ |
+| $3$ | $-5$ | $-15$ | $-2$ |
+| $-3$ | $5$ | $-15$ | $2$ |
+
+(Paren med $a$ och $b$ i omvänd ordning ger samma summor.) Bara paret $-3$ och $5$ har summan 2.
+
+Kontroll: $(x + 5)(x - 3) = x^2 - 3x + 5x - 15 = x^2 + 2x - 15$. Stämmer.
+
+**Svar:** $a = 5$ och $b = -3$, eller $a = -3$ och $b = 5$.
+
+**b)** Nu krävs $a + b = 2$ och $a \\cdot b = -14$. Heltalsparen med produkten $-14$ är $1$ och $-14$ (summa $-13$), $-1$ och $14$ (summa 13), $2$ och $-7$ (summa $-5$) samt $-2$ och $7$ (summa 5). Inget par har summan 2.
+
+**Svar:** Nej. Inget heltalspar med produkten $-14$ har summan 2, så sådana heltal $a$ och $b$ finns inte.`,
+        },
+        {
+            level: 3,
+            question: `En rektangulär trädgård är $x$ meter lång och $y$ meter bred. Runt hela trädgården går en grusgång som är $1\\ \\mathrm{m}$ bred.
+
+<svg viewBox="0 0 304 190" width="413" height="258" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär trädgård med längden x och bredden y. Runt trädgården går en grusgång som är 1 meter bred."><rect x="20" y="16" width="240" height="160" fill="#ddd0b4" stroke="#0f1620" stroke-width="1.8"/><rect x="40" y="36" width="200" height="120" fill="#cfe3c0" stroke="#0f1620" stroke-width="1.5"/><text x="140" y="30" font-size="12" fill="#4a5361" text-anchor="middle">Grusgång</text><text x="140" y="92" font-size="14" fill="#2f5a2a" text-anchor="middle">Trädgård</text><text x="140" y="146" font-size="14" fill="#0f1620" text-anchor="middle" font-style="italic">x</text><text x="52" y="101" font-size="14" fill="#0f1620" font-style="italic">y</text><line x1="243" y1="66" x2="257" y2="66" stroke="#0f1620" stroke-width="1.2"/><polygon points="240,66 245,63 245,69" fill="#0f1620"/><polygon points="260,66 255,63 255,69" fill="#0f1620"/><text x="266" y="71" font-size="14" fill="#0f1620">1 m</text></svg>
+
+a) Visa att grusgångens area i $\\mathrm{m^2}$ är lika med trädgårdens omkrets i meter ökad med 4.<br>b) Trädgårdens omkrets är $46\\ \\mathrm{m}$. Hur stor är grusgångens area? Svara i $\\mathrm{m^2}$.<br>c) Hur ser sambandet ut om grusgången i stället är $2\\ \\mathrm{m}$ bred?`,
+            answer: { value: 50, unit: 'm²' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 50, unit: 'm²', etikett: 'grusgångens area' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Trädgården och gången bildar tillsammans en stor rektangel. Gången är 1 m bred på varje sida, så den stora rektangeln är $x + 2$ meter lång och $y + 2$ meter bred.
+
+Gångens area är den stora rektangelns area minus trädgårdens area:
+
+$$ A_\\text{gång} = (x + 2)(y + 2) - xy $$
+
+Utveckla och förenkla:
+
+$$ (x + 2)(y + 2) - xy = xy + 2x + 2y + 4 - xy = 2x + 2y + 4 $$
+
+Trädgårdens omkrets är $2x + 2y$, så gångens area är omkretsen ökad med 4.
+
+**Svar:** $A_\\text{gång} = 2x + 2y + 4$, alltså omkretsen ökad med 4, vilket skulle visas.
+
+**b)** Enligt a) är arean
+
+$$ 46 + 4 = 50 $$
+
+Kontroll med en trädgård som är $10\\ \\mathrm{m}$ lång och $13\\ \\mathrm{m}$ bred (omkrets $46\\ \\mathrm{m}$): $12 \\cdot 15 - 10 \\cdot 13 = 180 - 130 = 50$. Stämmer.
+
+**Svar:** $50\\ \\mathrm{m^2}$
+
+**c)** Nu är den stora rektangeln $x + 4$ meter lång och $y + 4$ meter bred:
+
+$$ A_\\text{gång} = (x + 4)(y + 4) - xy = xy + 4x + 4y + 16 - xy = 4x + 4y + 16 $$
+
+Eftersom $4x + 4y = 2(2x + 2y)$ är detta två gånger omkretsen ökad med 16.
+
+**Svar:** Gångens area är två gånger trädgårdens omkrets ökad med 16.`,
+        },
+        {
+            level: 3,
+            question: `En biograf säljer biljetter för 80 kr och har i genomsnitt 200 besökare per föreställning. En undersökning visar att varje krona som priset höjs ger 4 färre besökare, och att varje krona som priset sänks ger 4 fler besökare. Låt $x$ vara prisändringen i kronor, positiv vid en höjning och negativ vid en sänkning.<br>a) Visa att intäkten per föreställning i kronor kan skrivas $16\\,000 - 120x - 4x^2$.<br>b) Förklara med hjälp av uttrycket varför varje prishöjning ger en lägre intäkt än i dag.<br>c) Hur mycket ökar intäkten per föreställning om priset sänks med 10 kr? Svara i kronor.`,
+            answer: { value: 800, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 800, unit: 'kr', etikett: 'ökningen' },
+            ],
+            solution: `**a)** Med prisändringen $x$ kronor blir priset $80 + x$ kronor och antalet besökare $200 - 4x$. Intäkten är pris gånger antal besökare:
+
+$$ I = (80 + x)(200 - 4x) $$
+
+Utveckla:
+
+$$ (80 + x)(200 - 4x) = 16\\,000 - 320x + 200x - 4x^2 = 16\\,000 - 120x - 4x^2 $$
+
+**Svar:** $I = 16\\,000 - 120x - 4x^2$, vilket skulle visas.
+
+**b)** I dag är $x = 0$, och intäkten är $16\\,000$ kr. Vid en höjning är $x > 0$. Då är $-120x$ negativt, och $-4x^2$ är också negativt eftersom $x^2 > 0$. Båda termerna drar alltså ned intäkten under $16\\,000$ kr, hur stor eller liten höjningen än är.
+
+**Svar:** För $x > 0$ är både $-120x$ och $-4x^2$ negativa, så intäkten blir mindre än $16\\,000$ kr.
+
+**c)** En sänkning med 10 kr betyder $x = -10$:
+
+$$ 16\\,000 - 120 \\cdot (-10) - 4 \\cdot (-10)^2 = 16\\,000 + 1\\,200 - 400 = 16\\,800 $$
+
+Kontroll: priset blir 70 kr och antalet besökare $200 + 40 = 240$, och $70 \\cdot 240 = 16\\,800$. Stämmer.
+
+Ökningen är $16\\,800 - 16\\,000 = 800$ kr. Rimligt: sänkningen är 12,5 % av priset, men besökarna blir 20 % fler.
+
+**Svar:** Intäkten ökar med 800 kr per föreställning.`,
+        },
+        {
+            level: 3,
+            question: `Sara påstår att $(x + 3)^2 = x^2 + 9$ för alla $x$. Hon har kontrollerat påståendet genom att sätta in $x = 0$, och fått $9 = 9$.<br>a) Visa att Saras påstående är fel.<br>b) Undersök för vilka värden på talen $a$ och $x$ som likheten $(x + a)^2 = x^2 + a^2$ stämmer.<br>c) Förklara med hjälp av b) varför Saras kontroll inte avslöjade felet.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Kvadraten betyder att parentesen multipliceras med sig själv:
+
+$$ (x + 3)^2 = (x + 3)(x + 3) = x^2 + 3x + 3x + 9 = x^2 + 6x + 9 $$
+
+Vänster led har alltså termen $6x$, som saknas i höger led. Med $x = 1$ blir vänster led $4^2 = 16$ men höger led $1 + 9 = 10$, så likheten gäller inte för alla $x$.
+
+**Svar:** $(x + 3)^2 = x^2 + 6x + 9$, som inte är lika med $x^2 + 9$ (till exempel ger $x = 1$ värdena 16 och 10).
+
+**b)** Utveckla vänster led på samma sätt som i a), men med $a$ i stället för 3:
+
+$$ (x + a)^2 = (x + a)(x + a) = x^2 + ax + ax + a^2 = x^2 + 2ax + a^2 $$
+
+Båda leden innehåller $x^2 + a^2$, så skillnaden mellan dem är bara termen $2ax$. Likheten stämmer alltså precis när $2ax = 0$.
+
+En produkt är noll bara om någon av faktorerna är noll. Faktorn 2 är aldrig noll, så $2ax = 0$ precis när $a = 0$ eller $x = 0$.
+
+**Svar:** Likheten stämmer när $a = 0$ eller $x = 0$, och för inga andra värden.
+
+**c)** Saras likhet är fallet $a = 3$. Eftersom $a \\neq 0$ stämmer den enligt b) bara när $x = 0$, och det var just det värdet Sara prövade. Hon råkade alltså välja det enda värde där likheten stämmer.
+
+Att ett påstående stämmer för ett värde visar inte att det stämmer för alla. För att visa att två uttryck alltid är lika måste man förenkla generellt, medan det räcker med ett enda motexempel för att visa att de inte är det.
+
+**Svar:** $x = 0$ är det enda värde där $(x + 3)^2 = x^2 + 9$ stämmer, så Saras enda kontroll kunde inte avslöja felet.`,
+        },
+        {
+            level: 3,
+            question: `En rektangel är $L\\ \\mathrm{cm}$ lång och $B\\ \\mathrm{cm}$ bred, där $B > 1$. Längden ökas med $2\\ \\mathrm{cm}$ och bredden minskas med $1\\ \\mathrm{cm}$.
+
+<svg viewBox="0 0 360 150" width="489" height="204" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Till vänster en rektangel med längden L och bredden B. Till höger en rektangel med längden L plus 2 och bredden B minus 1."><text x="90" y="22" font-size="13" fill="#4a5361" text-anchor="middle">Före</text><text x="280" y="22" font-size="13" fill="#4a5361" text-anchor="middle">Efter</text><rect x="30" y="40" width="120" height="80" fill="#e9dfc9" stroke="#0f1620" stroke-width="1.8"/><text x="90" y="138" font-size="14" fill="#0f1620" text-anchor="middle" font-style="italic">L</text><text x="22" y="85" font-size="14" fill="#0f1620" text-anchor="end" font-style="italic">B</text><rect x="215" y="60" width="130" height="60" fill="#cfe0ef" stroke="#0f1620" stroke-width="1.8"/><text x="280" y="138" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">L</tspan> + 2</text><text x="207" y="95" font-size="14" fill="#0f1620" text-anchor="end"><tspan font-style="italic">B</tspan> − 1</text></svg>
+
+a) Rektangeln är $10\\ \\mathrm{cm}$ lång och $5\\ \\mathrm{cm}$ bred. Ökar eller minskar arean, och med hur mycket?<br>b) Visa att areans förändring i $\\mathrm{cm^2}$ alltid är $2B - L - 2$.<br>c) Rektangeln är en kvadrat. Bestäm alla kvadrater vars area ökar.`,
+            answer: { value: 2, unit: 'cm²' },
+            delsvar: [
+                { del: 'a', value: 2, unit: 'cm²', etikett: 'minskningen' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Före är arean $10 \\cdot 5 = 50\\ \\mathrm{cm^2}$. Efter är rektangeln $12\\ \\mathrm{cm}$ lång och $4\\ \\mathrm{cm}$ bred, så arean är $12 \\cdot 4 = 48\\ \\mathrm{cm^2}$.
+
+Förändringen är $48 - 50 = -2$, alltså en minskning.
+
+**Svar:** Arean minskar med $2\\ \\mathrm{cm^2}$.
+
+**b)** Arean före är $L \\cdot B = LB$ och arean efter är $(L + 2)(B - 1)$. Förändringen är arean efter minus arean före:
+
+$$ (L + 2)(B - 1) - LB $$
+
+Utveckla produkten. Varje term i den första parentesen multipliceras med varje term i den andra:
+
+$$ (L + 2)(B - 1) = LB - L + 2B - 2 $$
+
+Sätt in och förenkla:
+
+$$ LB - L + 2B - 2 - LB = 2B - L - 2 $$
+
+Kontroll med a): $2 \\cdot 5 - 10 - 2 = -2$. Stämmer.
+
+**Svar:** Förändringen är $(L + 2)(B - 1) - LB = 2B - L - 2$, vilket skulle visas.
+
+**c)** En kvadrat med sidan $s\\ \\mathrm{cm}$ har $L = B = s$. Insättning i förändringen $2B - L - 2$ från b) ger
+
+$$ 2s - s - 2 = s - 2 $$
+
+Arean ökar precis när förändringen är positiv, alltså när $s - 2 > 0$, det vill säga när $s > 2$. För $s = 2$ är arean oförändrad, och för $1 < s < 2$ minskar den.
+
+Kontroll med $s = 3$: före $3 \\cdot 3 = 9\\ \\mathrm{cm^2}$, efter $5 \\cdot 2 = 10\\ \\mathrm{cm^2}$. Arean ökar med $1\\ \\mathrm{cm^2}$, och $s - 2 = 1$. Stämmer.
+
+**Svar:** Arean ökar för alla kvadrater med en sida som är längre än $2\\ \\mathrm{cm}$.`,
+        },
     ],
 
     'ma1c-2.4': [
@@ -96938,7 +98404,7 @@ Det förenklade uttrycket ger $4 \\cdot 10 + 7 = 47$. Stämmer.
 
 $$ 6x + 9 = 3(2x + 3) $$
 
-Kontroll: $3 \\cdot 2x + 3 \\cdot 3 = 6x + 9$ — stämmer.
+Kontroll: $3 \\cdot 2x + 3 \\cdot 3 = 6x + 9$, vilket stämmer.
 
 **Svar:** $3(2x + 3)$`,
         },
@@ -96952,7 +98418,7 @@ Kontroll: $3 \\cdot 2x + 3 \\cdot 3 = 6x + 9$ — stämmer.
                 `$x(x + 7x)$`,
             ],
             correct: 2,
-            solution: `Båda termerna innehåller $x$ — bryt ut den minsta potensen av $x$, alltså $x$:
+            solution: `Båda termerna innehåller $x$. Bryt ut den minsta potensen av $x$, alltså $x$:
 
 $$ x^2 + 7x = x(x + 7) $$
 
@@ -96972,7 +98438,7 @@ $$ x^2 + 7x = x(x + 7) $$
 
 $$ 12x - 8 = 4(3x - 2) $$
 
-$2(6x - 4)$ är en korrekt faktorisering men inte "så långt som möjligt" — parentesen kan faktoriseras vidare med 2.
+$2(6x - 4)$ är en korrekt faktorisering men inte "så långt som möjligt": parentesen kan faktoriseras vidare med 2.
 
 **Svar:** $4(3x - 2)$`,
         },
@@ -97036,6 +98502,471 @@ Delbar med 10 är den däremot inte alltid: för $n = 1$ blir summan $1 + 2 + 3 
 
 **Generell slutsats:** summan av fem på varandra följande heltal är $5(n + 2)$, alltså 5 gånger det mittersta talet. Tecknar man talen symmetriskt, $n - 2$ till $n + 2$, blir summan $5n$ direkt.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Faktorisera så långt som möjligt<br>a)&nbsp;$14x - 21$&emsp;&emsp;b)&nbsp;$8x^2 + 12x$&emsp;&emsp;c)&nbsp;$3ab - 6b$&emsp;&emsp;d)&nbsp;$10y^4 + 5y^2$`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+                { del: 'd' },
+            ],
+            solution: `Leta efter den största gemensamma faktorn: först bland talen, sedan bland variablerna (den lägsta potensen som finns i alla termer). Bryt ut den och fyll på parentesen genom att räkna baklänges.
+
+**a)** 14 och 21 är båda delbara med 7. Bara den första termen innehåller $x$, så inget $x$ kan brytas ut. $7$ gånger något ska bli $14x$, alltså $2x$, och $7$ gånger något ska bli $21$, alltså $3$:
+
+$$ 14x - 21 = 7(2x - 3) $$
+
+**Svar:** $7(2x - 3)$
+
+**b)** 8 och 12 har den största gemensamma delaren 4, och båda termerna innehåller $x$ (lägsta potensen är $x$). Bryt ut $4x$:
+
+$$ 8x^2 + 12x = 4x(2x + 3) $$
+
+Kontroll: $4x \\cdot 2x + 4x \\cdot 3 = 8x^2 + 12x$.
+
+**Svar:** $4x(2x + 3)$
+
+**c)** 3 och 6 har den gemensamma faktorn 3. Båda termerna innehåller $b$, men bara den första innehåller $a$. Bryt ut $3b$:
+
+$$ 3ab - 6b = 3b(a - 2) $$
+
+**Svar:** $3b(a - 2)$
+
+**d)** 10 och 5 har den gemensamma faktorn 5, och den lägsta potensen av $y$ är $y^2$. Bryt ut $5y^2$. Den andra termen är då hela $5y^2$, och det som blir kvar av den är en etta:
+
+$$ 10y^4 + 5y^2 = 5y^2(2y^2 + 1) $$
+
+Ettan får inte glömmas bort: $5y^2 \\cdot 1 = 5y^2$.
+
+**Svar:** $5y^2(2y^2 + 1)$`,
+        },
+        {
+            level: 1,
+            question: `Vilket uttryck ska stå i parentesen för att likheten ska gälla?
+
+$$ 20x^3 - 15x^2 = 5x^2(\\ \\ldots\\ ) $$`,
+            choices: [
+                `$4x - 15$`,
+                `$4x^3 - 3x^2$`,
+                `$4 - 3x$`,
+                `$4x - 3$`,
+            ],
+            correct: 3,
+            solution: `Räkna baklänges, term för term: vad ska $5x^2$ multipliceras med för att bli varje term?
+
+- $5x^2$ gånger något ska bli $20x^3$. Talet: $20 / 5 = 4$. Variabeln: $x^2 \\cdot x = x^3$. Alltså $4x$.
+- $5x^2$ gånger något ska bli $15x^2$. Talet: $15 / 5 = 3$, och $x^2$ finns redan i faktorn. Alltså $3$.
+
+Minustecknet mellan termerna följer med in i parentesen:
+
+$$ 20x^3 - 15x^2 = 5x^2(4x - 3) $$
+
+Kontroll: $5x^2 \\cdot 4x - 5x^2 \\cdot 3 = 20x^3 - 15x^2$.
+
+**Svar:** $4x - 3$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna utan räknare genom att först bryta ut en gemensam faktor.<br>a)&nbsp;$37 \\cdot 64 + 37 \\cdot 36$&emsp;&emsp;b)&nbsp;$8{,}5 \\cdot 13 - 8{,}5 \\cdot 3$`,
+            answer: { value: 3700, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3700, unit: '' },
+                { del: 'b', value: 85, unit: '' },
+            ],
+            solution: `Faktorisering fungerar med tal precis som med variabler: finns samma faktor i båda termerna kan den brytas ut. Det som blir kvar i parentesen är ofta lätt att räkna i huvudet.
+
+**a)** Båda termerna innehåller faktorn 37:
+
+$$ 37 \\cdot 64 + 37 \\cdot 36 = 37(64 + 36) = 37 \\cdot 100 = 3\\,700 $$
+
+**Svar:** $3\\,700$
+
+**b)** Båda termerna innehåller faktorn 8,5:
+
+$$ 8{,}5 \\cdot 13 - 8{,}5 \\cdot 3 = 8{,}5(13 - 3) = 8{,}5 \\cdot 10 = 85 $$
+
+**Svar:** $85$`,
+        },
+        {
+            level: 1,
+            question: `Rektangeln i figuren har arean $(12x^2 + 8x)\\ \\mathrm{cm^2}$, och den ena sidan är $4x\\ \\mathrm{cm}$.
+
+<svg viewBox="8 6 312 144" width="395" height="182" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel. Den lodräta sidan är 4x centimeter, den vågräta sidan heter l. Inne i rektangeln står arean 12 x i kvadrat plus 8 x kvadratcentimeter."><rect x="70" y="14" width="240" height="104" fill="#f1f5fb" stroke="#0f1620" stroke-width="1.6"/><text x="62" y="71" font-size="15" text-anchor="end" fill="#0f1620">4<tspan font-style="italic">x</tspan> cm</text><text x="190" y="141" font-size="16" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">l</tspan></text><text x="190" y="71" font-size="15" text-anchor="middle" fill="#0f1620">Arean: (12<tspan font-style="italic">x</tspan><tspan font-size="10" dy="-6">2</tspan><tspan dy="6"> + 8</tspan><tspan font-style="italic">x</tspan>) cm<tspan font-size="10" dy="-6">2</tspan></text></svg>
+
+a) Bestäm ett uttryck för rektangelns längd $l$.<br>b) Hur lång är rektangeln om $x = 5$? Svara i cm.`,
+            answer: { value: 17, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 17, unit: 'cm', etikett: '$l =$' },
+            ],
+            solution: `**a)** En rektangels area är längd gånger bredd. Arean ska alltså skrivas som $4x$ gånger något, och det är just vad en faktorisering gör.
+
+Bryt ut $4x$ ur arean. 12 och 8 är båda delbara med 4, och båda termerna innehåller $x$:
+
+$$ 12x^2 + 8x = 4x(3x + 2) $$
+
+Den ena faktorn är den kända sidan $4x$, så den andra faktorn är längden.
+
+**Svar:** $l = 3x + 2$ (cm)
+
+**b)** Sätt in $x = 5$ i uttrycket för längden:
+
+$$ l = 3 \\cdot 5 + 2 = 17 $$
+
+Kontroll: sidan $4x$ blir $20\\ \\mathrm{cm}$ och arean $12 \\cdot 25 + 8 \\cdot 5 = 340$. Längd gånger bredd ger $17 \\cdot 20 = 340$, så det stämmer.
+
+**Svar:** 17 cm`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Faktorisera så långt som möjligt<br>a)&nbsp;$4(6x - 10)$&emsp;&emsp;b)&nbsp;$3(y - 2) + y(y - 2) - 2y(y - 2)$&emsp;&emsp;c)&nbsp;$a(b + 3) - (b + 3)$`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Faktorn 4 är redan utbruten, men inuti parentesen är både 6 och 10 delbara med 2. Bryt ut 2 ur parentesen också och multiplicera ihop faktorerna framför:
+
+$$ 4(6x - 10) = 4 \\cdot 2(3x - 5) = 8(3x - 5) $$
+
+Nu har $3x$ och 5 ingen gemensam faktor kvar.
+
+**Svar:** $8(3x - 5)$
+
+**b)** Parentesen $(y - 2)$ finns i alla tre termerna, så hela parentesen är en gemensam faktor. Skriv den först och fyll på den nya parentesen med det som blir kvar av varje term: $3$ från den första, $y$ från den andra och $-2y$ från den tredje:
+
+$$ 3(y - 2) + y(y - 2) - 2y(y - 2) = (y - 2)(3 + y - 2y) $$
+
+Den nya parentesen innehåller två $y$-termer som kan slås ihop: $y - 2y = -y$.
+
+$$ (y - 2)(3 + y - 2y) = (y - 2)(3 - y) $$
+
+Kontroll med $y = 5$: det ursprungliga uttrycket ger $3 \\cdot 3 + 5 \\cdot 3 - 10 \\cdot 3 = 9 + 15 - 30 = -6$, och $(5 - 2)(3 - 5) = 3 \\cdot (-2) = -6$.
+
+**Svar:** $(y - 2)(3 - y)$
+
+**c)** Även här är $(b + 3)$ gemensam. Den andra termen ser ut att sakna en faktor framför parentesen, men $-(b + 3)$ betyder $-1 \\cdot (b + 3)$. Det som blir kvar av den termen är alltså $-1$:
+
+$$ a(b + 3) - (b + 3) = a(b + 3) - 1 \\cdot (b + 3) = (b + 3)(a - 1) $$
+
+Kontroll: $(b + 3) \\cdot a - (b + 3) \\cdot 1 = a(b + 3) - (b + 3)$.
+
+**Svar:** $(b + 3)(a - 1)$`,
+        },
+        {
+            level: 2,
+            question: `Faktorisera $12a^3b^2 - 18a^2b^3 + 6a^2b^2$ så långt som möjligt.`,
+            choices: [
+                `$6a^2b^2(2a - 3b)$`,
+                `$6a^2b^2(2a - 3b + 1)$`,
+                `$3a^2b^2(4a - 6b + 2)$`,
+                `$6ab(2a^2b - 3ab^2 + ab)$`,
+            ],
+            correct: 1,
+            solution: `Gå igenom de tre delarna var för sig:
+
+- **Talen:** 12, 18 och 6 har den största gemensamma delaren 6.
+- **$a$:** termerna innehåller $a^3$, $a^2$ och $a^2$. Den lägsta potensen är $a^2$.
+- **$b$:** termerna innehåller $b^2$, $b^3$ och $b^2$. Den lägsta potensen är $b^2$.
+
+Bryt ut $6a^2b^2$ och fyll på parentesen term för term. $6a^2b^2$ gånger något ska bli $12a^3b^2$, alltså $2a$. $6a^2b^2$ gånger något ska bli $18a^2b^3$, alltså $3b$. Den tredje termen är hela $6a^2b^2$, och det som blir kvar av den är en etta:
+
+$$ 12a^3b^2 - 18a^2b^3 + 6a^2b^2 = 6a^2b^2(2a - 3b + 1) $$
+
+De andra alternativen: $6a^2b^2(2a - 3b)$ har tappat ettan och blir bara de två första termerna. $3a^2b^2(4a - 6b + 2)$ och $6ab(2a^2b - 3ab^2 + ab)$ stämmer om man multiplicerar ut, men parentesen har fortfarande en gemensam faktor kvar (2 respektive $ab$).
+
+**Svar:** $6a^2b^2(2a - 3b + 1)$`,
+        },
+        {
+            level: 2,
+            question: `Beräkna utan räknare genom att bryta ut en gemensam faktor.<br>a)&nbsp;$99^2 + 99$&emsp;&emsp;b)&nbsp;$6{,}2 \\cdot 4^3 + 3{,}8 \\cdot 4^3$`,
+            answer: { value: 9900, unit: '' },
+            delsvar: [
+                { del: 'a', value: 9900, unit: '' },
+                { del: 'b', value: 640, unit: '' },
+            ],
+            solution: `**a)** $99^2$ betyder $99 \\cdot 99$, så båda termerna innehåller faktorn 99. Den andra termen är hela faktorn, och det som blir kvar av den är en etta:
+
+$$ 99^2 + 99 = 99(99 + 1) = 99 \\cdot 100 = 9\\,900 $$
+
+**Svar:** $9\\,900$
+
+**b)** Båda termerna innehåller faktorn $4^3$. Bryt ut den, så att decimaltalen hamnar i parentesen där de går jämnt ihop:
+
+$$ 6{,}2 \\cdot 4^3 + 3{,}8 \\cdot 4^3 = 4^3(6{,}2 + 3{,}8) = 4^3 \\cdot 10 $$
+
+Med $4^3 = 4 \\cdot 4 \\cdot 4 = 64$:
+
+$$ 64 \\cdot 10 = 640 $$
+
+**Svar:** $640$`,
+        },
+        {
+            level: 2,
+            question: `Figuren består av två rektanglar som står kant i kant. Alla mått är i centimeter.
+
+<svg viewBox="18 8 240 170" width="304" height="215" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två rektanglar som står kant i kant och har samma höjd 3x. Den vänstra rektangeln är x plus 4 lång, den högra är 2x lång."><rect x="52" y="14" width="105" height="135" fill="#f1f5fb" stroke="#0f1620" stroke-width="1.6"/><rect x="157" y="14" width="90" height="135" fill="#f6efe2" stroke="#0f1620" stroke-width="1.6"/><text x="44" y="87" font-size="15" text-anchor="end" fill="#0f1620">3<tspan font-style="italic">x</tspan></text><text x="104.5" y="170" font-size="15" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan> + 4</text><text x="202" y="170" font-size="15" text-anchor="middle" fill="#0f1620">2<tspan font-style="italic">x</tspan></text></svg>
+
+a) Teckna figurens totala area och förenkla uttrycket.<br>b) Faktorisera arean så långt som möjligt. Förklara vad de två faktorerna betyder i figuren.<br>c) Beräkna arean då $x = 2{,}0\\ \\mathrm{cm}$.`,
+            answer: { value: 60, unit: 'cm²' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 60, unit: 'cm²' },
+            ],
+            solution: `**a)** Arean av en rektangel är längd gånger bredd. Den vänstra rektangeln har arean $3x(x + 4)$ och den högra $3x \\cdot 2x$. Addera och multiplicera in:
+
+$$ 3x(x + 4) + 3x \\cdot 2x = 3x^2 + 12x + 6x^2 = 9x^2 + 12x $$
+
+**Svar:** $(9x^2 + 12x)\\ \\mathrm{cm^2}$
+
+**b)** 9 och 12 har den gemensamma faktorn 3, och båda termerna innehåller $x$. Bryt ut $3x$:
+
+$$ 9x^2 + 12x = 3x(3x + 4) $$
+
+Faktorn $3x$ är höjden, som de två rektanglarna har gemensamt. Faktorn $3x + 4$ är figurens hela längd: $(x + 4) + 2x = 3x + 4$. De två rektanglarna bildar alltså tillsammans en enda rektangel med sidorna $3x$ och $3x + 4$.
+
+**Svar:** $3x(3x + 4)$, höjden gånger hela längden
+
+**c)** Sätt in $x = 2{,}0$ i den faktoriserade formen:
+
+$$ 3 \\cdot 2{,}0 \\cdot (3 \\cdot 2{,}0 + 4) = 6{,}0 \\cdot 10 = 60 $$
+
+Kontroll i den förenklade formen: $9 \\cdot 4{,}0 + 12 \\cdot 2{,}0 = 36 + 24 = 60$.
+
+**Svar:** $60\\ \\mathrm{cm^2}$`,
+        },
+        {
+            level: 2,
+            question: `Lisa ska faktorisera $4x^2 + 6x$ och skriver $2x(2x + 6)$.<br>a) Visa genom att sätta in $x = 1$ att Lisas svar inte kan vara rätt.<br>b) Vilket fel har Lisa gjort? Faktorisera uttrycket rätt.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** En faktorisering ändrar bara hur uttrycket skrivs, inte dess värde. Båda formerna ska därför ge samma värde för varje $x$.
+
+Det ursprungliga uttrycket med $x = 1$:
+
+$$ 4 \\cdot 1^2 + 6 \\cdot 1 = 4 + 6 = 10 $$
+
+Lisas uttryck med $x = 1$:
+
+$$ 2 \\cdot 1 \\cdot (2 \\cdot 1 + 6) = 2 \\cdot 8 = 16 $$
+
+Värdena är olika, så Lisas uttryck är inte lika med det ursprungliga.
+
+**Svar:** Uttrycken ger 10 och 16 för $x = 1$, så de är inte lika.
+
+**b)** Lisa har brutit ut $2x$ rätt och räknat rätt på den första termen, men skrivit av den andra termen som den stod. Hon måste fråga sig vad $2x$ ska multipliceras med för att bli $6x$. Svaret är $3$, inte $6$:
+
+$$ 4x^2 + 6x = 2x(2x + 3) $$
+
+Kontroll med $x = 1$: $2 \\cdot 1 \\cdot (2 + 3) = 10$, samma värde som det ursprungliga uttrycket.
+
+**Svar:** Hon har inte dividerat $6x$ med $2x$. Rätt faktorisering är $2x(2x + 3)$.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `a) Visa att summan av tre på varandra följande jämna tal alltid är delbar med 6.<br>b) Kan summan av tre på varandra följande udda tal någon gång vara delbar med 6? Motivera.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Att pröva några exempel räcker inte, eftersom påståendet ska gälla för alla tal. Talen tecknas därför med en variabel $k$, där $k$ är ett heltal.
+
+**a)** Ett jämnt tal tecknas $2k$. Nästa jämna tal ligger två steg längre fram, alltså $2k + 2$, och nästa $2k + 4$. Teckna summan och slå ihop likadana termer:
+
+$$ 2k + (2k + 2) + (2k + 4) = 6k + 6 $$
+
+Både $6k$ och 6 har faktorn 6, som bryts ut:
+
+$$ 6k + 6 = 6(k + 1) $$
+
+$k + 1$ är ett heltal, så summan är 6 gånger ett heltal och därmed alltid delbar med 6.
+
+**Svar:** Summan kan skrivas $6(k + 1)$ och är därför alltid delbar med 6.
+
+**b)** Ett udda tal tecknas $2k + 1$. De två följande udda talen är $2k + 3$ och $2k + 5$:
+
+$$ (2k + 1) + (2k + 3) + (2k + 5) = 6k + 9 $$
+
+Här är 3 den största faktor som kan brytas ut:
+
+$$ 6k + 9 = 3(2k + 3) $$
+
+Summan är alltså delbar med 3. Men $2k + 3$ är ett udda tal, och 3 gånger ett udda tal är udda. Ett tal som är delbart med 6 är också delbart med 2 och därmed jämnt. En udda summa kan därför aldrig vara delbar med 6.
+
+Exempel: $1 + 3 + 5 = 9$ och $7 + 9 + 11 = 27$ är båda delbara med 3 men inte med 6.
+
+**Svar:** Nej. Summan är $3(2k + 3)$, som alltid är udda, och ett udda tal är aldrig delbart med 6.`,
+        },
+        {
+            level: 3,
+            question: `a) Visa att $n^2 + n$ är ett jämnt tal för varje heltal $n$.<br>b) Vilket är det största tal som $n^2 + n$ är delbart med för alla heltal $n$? Motivera.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2, unit: '' },
+            ],
+            solution: `**a)** Båda termerna innehåller $n$, som bryts ut:
+
+$$ n^2 + n = n(n + 1) $$
+
+$n$ och $n + 1$ är två heltal som följer på varandra. Av två sådana tal är alltid det ena jämnt och det andra udda. En produkt där en faktor är jämn är själv jämn, eftersom faktorn 2 då finns med i produkten. Alltså är $n(n + 1)$ jämnt för alla heltal $n$.
+
+**Svar:** $n^2 + n = n(n + 1)$ är en produkt av två på varandra följande heltal, varav ett är jämnt, så produkten är jämn.
+
+**b)** Enligt a) är uttrycket alltid delbart med 2. För att se om något större tal fungerar räcker det att hitta ett enda $n$ där uttrycket inte är delbart med det talet. Med $n = 1$:
+
+$$ 1^2 + 1 = 2 $$
+
+Talet 2 är inte delbart med något heltal större än 2. Inget tal större än 2 kan därför dela $n^2 + n$ för alla $n$.
+
+**Svar:** 2`,
+        },
+        {
+            level: 3,
+            question: `Ett tvåsiffrigt tal har tiotalssiffran $a$ och entalssiffran $b$. Man adderar talet, talet med omvända siffror och siffersumman $a + b$. Med talet 47 blir resultatet $47 + 74 + 11 = 132$.<br>a) Visa att resultatet alltid är delbart med 12.<br>b) Hur många tvåsiffriga tal ger resultatet 132?`,
+            answer: { value: 8, unit: 'st' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 8, unit: 'st' },
+            ],
+            solution: `**a)** Tiotalssiffran är värd tio gånger så mycket som entalssiffran. Talet med siffrorna $a$ och $b$ är därför $10a + b$, och talet med omvända siffror är $10b + a$. Teckna resultatet, ta bort parenteserna och slå ihop likadana termer:
+
+$$ (10a + b) + (10b + a) + (a + b) = 12a + 12b $$
+
+Bryt ut den gemensamma faktorn 12:
+
+$$ 12a + 12b = 12(a + b) $$
+
+$a + b$ är ett heltal, så resultatet är 12 gånger ett heltal och därmed alltid delbart med 12.
+
+**Svar:** Resultatet är $12(a + b)$ och därför alltid delbart med 12.
+
+**b)** Faktoriseringen visar att resultatet bara beror på siffersumman $a + b$:
+
+$$ 12(a + b) = 132 $$
+
+Detta gäller när $a + b = 11$, eftersom $12 \\cdot 11 = 132$.
+
+Tiotalssiffran $a$ kan vara 1 till 9, och entalssiffran $b$ kan vara 0 till 9. Med $a + b = 11$ blir $b = 11 - a$. För $a = 1$ skulle $b$ bli 10, som inte är en siffra. Alla värden från $a = 2$ till $a = 9$ fungerar, och de ger talen
+
+29, 38, 47, 56, 65, 74, 83 och 92.
+
+Det är åtta tal.
+
+**Svar:** 8 tal`,
+        },
+        {
+            level: 3,
+            question: `a) Visa att $2^{n + 3} - 2^{n}$ är delbart med 7 för alla positiva heltal $n$.<br>b) Visa att $3^{n + 2} + 3^{n + 1} + 3^{n}$ är delbart med 13 för alla positiva heltal $n$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Nyckeln är att se att potenserna har en gemensam faktor. Med potenslagen $a^{m + k} = a^{m} \\cdot a^{k}$ kan varje term skrivas med den minsta potensen som faktor.
+
+**a)** $2^{n + 3} = 2^{n} \\cdot 2^{3} = 2^{n} \\cdot 8$. Båda termerna innehåller då faktorn $2^{n}$, som bryts ut. Det som blir kvar av den andra termen är en etta:
+
+$$ 2^{n + 3} - 2^{n} = 2^{n} \\cdot 8 - 2^{n} \\cdot 1 = 2^{n}(8 - 1) = 7 \\cdot 2^{n} $$
+
+$2^{n}$ är ett heltal när $n$ är ett positivt heltal, så uttrycket är 7 gånger ett heltal och därmed delbart med 7.
+
+Kontroll med $n = 1$: $2^{4} - 2^{1} = 16 - 2 = 14 = 7 \\cdot 2$.
+
+**Svar:** $2^{n + 3} - 2^{n} = 7 \\cdot 2^{n}$, som alltid är delbart med 7.
+
+**b)** På samma sätt är $3^{n + 2} = 3^{n} \\cdot 9$ och $3^{n + 1} = 3^{n} \\cdot 3$. Bryt ut $3^{n}$:
+
+$$ 3^{n + 2} + 3^{n + 1} + 3^{n} = 3^{n}(9 + 3 + 1) = 13 \\cdot 3^{n} $$
+
+$3^{n}$ är ett heltal, så uttrycket är 13 gånger ett heltal och därmed delbart med 13.
+
+Kontroll med $n = 1$: $27 + 9 + 3 = 39 = 13 \\cdot 3$.
+
+**Svar:** Uttrycket är lika med $13 \\cdot 3^{n}$ och därför alltid delbart med 13.`,
+        },
+        {
+            level: 3,
+            question: `Faktorisera så långt som möjligt<br>a)&nbsp;$x(x - 4) - 3(4 - x)$&emsp;&emsp;b)&nbsp;$6a(2b - 5) + 9(5 - 2b)$`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Parenteserna ser olika ut, men $(4 - x)$ och $(x - 4)$ är samma uttryck med ombytt tecken: $4 - x = -(x - 4)$. Byter man tecken på parentesen och samtidigt på faktorn framför ändras inte värdet, och då blir parentesen en gemensam faktor.
+
+**a)** Skriv om den andra termen:
+
+$$ -3(4 - x) = -3 \\cdot (-1)(x - 4) = 3(x - 4) $$
+
+Nu innehåller båda termerna $(x - 4)$, som bryts ut:
+
+$$ x(x - 4) - 3(4 - x) = x(x - 4) + 3(x - 4) = (x - 4)(x + 3) $$
+
+Kontroll med $x = 6$: det ursprungliga uttrycket ger $6 \\cdot 2 - 3 \\cdot (-2) = 12 + 6 = 18$, och $(6 - 4)(6 + 3) = 2 \\cdot 9 = 18$.
+
+**Svar:** $(x - 4)(x + 3)$
+
+**b)** På samma sätt är $5 - 2b = -(2b - 5)$:
+
+$$ 9(5 - 2b) = -9(2b - 5) $$
+
+Bryt ut den gemensamma parentesen:
+
+$$ 6a(2b - 5) + 9(5 - 2b) = 6a(2b - 5) - 9(2b - 5) = (2b - 5)(6a - 9) $$
+
+Uttrycket är inte färdigfaktoriserat: 6 och 9 i den andra parentesen har den gemensamma faktorn 3. Bryt ut den också:
+
+$$ (2b - 5)(6a - 9) = 3(2b - 5)(2a - 3) $$
+
+**Svar:** $3(2b - 5)(2a - 3)$`,
+        },
+        {
+            level: 3,
+            question: `En rektangulär pool är $a$ meter lång och $b$ meter bred. Runt hela poolen går en gång som är 1 meter bred.
+
+<svg viewBox="16 4 364 236" width="461" height="299" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär pool, a meter lång och b meter bred, omgiven av en en meter bred gång runt om."><rect x="60" y="30" width="280" height="160" fill="#e9dfcb" stroke="#0f1620" stroke-width="1.6"/><rect x="84" y="54" width="232" height="112" fill="#cfe1f3" stroke="#0f1620" stroke-width="1.6"/><line x1="84" y1="168" x2="84" y2="218" stroke="#6b7480" stroke-width="1" stroke-dasharray="3 3"/><line x1="316" y1="168" x2="316" y2="218" stroke="#6b7480" stroke-width="1" stroke-dasharray="3 3"/><line x1="90" y1="212" x2="310" y2="212" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="84,212 90,208.5 90,215.5" fill="#0f1620"/><polygon points="316,212 310,208.5 310,215.5" fill="#0f1620"/><text x="200" y="233" font-size="16" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">a</tspan></text><line x1="82" y1="54" x2="34" y2="54" stroke="#6b7480" stroke-width="1" stroke-dasharray="3 3"/><line x1="82" y1="166" x2="34" y2="166" stroke="#6b7480" stroke-width="1" stroke-dasharray="3 3"/><line x1="40" y1="60" x2="40" y2="160" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="40,54 36.5,60 43.5,60" fill="#0f1620"/><polygon points="40,166 36.5,160 43.5,160" fill="#0f1620"/><text x="30" y="115" font-size="16" text-anchor="end" fill="#0f1620"><tspan font-style="italic">b</tspan></text><line x1="316" y1="52" x2="316" y2="10" stroke="#6b7480" stroke-width="1" stroke-dasharray="3 3"/><line x1="340" y1="28" x2="340" y2="10" stroke="#6b7480" stroke-width="1" stroke-dasharray="3 3"/><line x1="322" y1="16" x2="334" y2="16" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="316,16 322,12.5 322,19.5" fill="#0f1620"/><polygon points="340,16 334,12.5 334,19.5" fill="#0f1620"/><text x="348" y="21" font-size="15" text-anchor="start" fill="#0f1620">1 m</text></svg>
+
+a) Visa att gångens area i kvadratmeter kan skrivas $2(a + b + 2)$.<br>b) Tänk dig en linje som går mitt i gången, runt hela poolen. Visa att linjens längd i meter alltid är samma tal som gångens area i kvadratmeter, hur stor poolen än är.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Gången är den stora rektangeln (poolen och gången) minus poolen. Den stora rektangeln är 1 meter längre åt varje håll, alltså $a + 2$ meter lång och $b + 2$ meter bred. Gångens area $A$ i kvadratmeter blir
+
+$$ A = (a + 2)(b + 2) - ab $$
+
+Multiplicera ihop parenteserna och förenkla:
+
+$$ A = ab + 2a + 2b + 4 - ab = 2a + 2b + 4 $$
+
+Alla tre termerna har faktorn 2, som bryts ut:
+
+$$ A = 2(a + b + 2) $$
+
+Samma uttryck fås om gången delas upp i bitar: två remsor längs långsidorna med arean $a \\cdot 1$ var, två remsor längs kortsidorna med arean $b \\cdot 1$ var och fyra hörnrutor med arean $1 \\cdot 1$ var. Det ger $2a + 2b + 4$.
+
+**Svar:** Gångens area är $2a + 2b + 4 = 2(a + b + 2)$ kvadratmeter.
+
+**b)** Linjen mitt i gången ligger en halv meter utanför poolen på alla sidor. Den bildar därför en rektangel som är $a + 1$ meter lång och $b + 1$ meter bred. Linjens längd $s$ i meter är rektangelns omkrets:
+
+$$ s = 2(a + 1) + 2(b + 1) = 2a + 2 + 2b + 2 = 2a + 2b + 4 $$
+
+Bryt ut faktorn 2:
+
+$$ s = 2(a + b + 2) $$
+
+Det är samma uttryck som gångens area i a), och det gäller för alla värden på $a$ och $b$.
+
+Kontroll med en pool som är 10 m lång och 4 m bred: gångens area är $12 \\cdot 6 - 10 \\cdot 4 = 72 - 40 = 32$, och mittlinjens längd är $2 \\cdot 11 + 2 \\cdot 5 = 22 + 10 = 32$.
+
+**Svar:** Mittlinjens längd är $2(a + b + 2)$ meter, samma tal som gångens area i kvadratmeter. (Det beror på att gången är 1 meter bred: arean är längden gånger bredden 1.)`,
+        },
     ],
 
     'ma1c-2.5': [
@@ -97044,7 +98975,7 @@ Delbar med 10 är den däremot inte alltid: för $n = 1$ blir summan $1 + 2 + 3 
             level: 1,
             question: `Lös ekvationen $x + 19 = 45$.`,
             answer: { value: 26, unit: '' },
-            solution: `Termen 19 adderas till $x$ — subtrahera därför 19 från båda led:
+            solution: `Termen 19 adderas till $x$. Subtrahera därför 19 från båda led:
 
 $$ x + 19 - 19 = 45 - 19 $$
 
@@ -97056,7 +98987,7 @@ $$ x = 26 $$
             level: 1,
             question: `Lös ekvationen $6x = 42$.`,
             answer: { value: 7, unit: '' },
-            solution: `Faktorn 6 multipliceras med $x$ — dividera därför med 6 i båda led:
+            solution: `Faktorn 6 multipliceras med $x$. Dividera därför med 6 i båda led:
 
 $$ \\frac{6x}{6} = \\frac{42}{6} $$
 
@@ -97068,7 +98999,7 @@ $$ x = 7 $$
             level: 1,
             question: `Lös ekvationen $\\dfrac{x}{8} = 5$.`,
             answer: { value: 40, unit: '' },
-            solution: `Nämnaren 8 divideras — multiplicera därför med 8 i båda led:
+            solution: `Nämnaren 8 divideras. Multiplicera därför med 8 i båda led:
 
 $$ \\frac{x}{8} \\cdot 8 = 5 \\cdot 8 $$
 
@@ -97078,7 +99009,7 @@ $$ x = 40 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationen $5x - 13 = 22$.`,
             answer: { value: 7, unit: '' },
             solution: `Två steg: addera först 13 till båda led, dividera sedan med 5.
@@ -97091,7 +99022,7 @@ $$ \\frac{5x}{5} = \\frac{35}{5} $$
 
 $$ x = 7 $$
 
-**Kontroll:** $\\mathrm{VL} = 5 \\cdot 7 - 13 = 35 - 13 = 22 = \\mathrm{HL}$ — stämmer.
+**Kontroll:** $\\mathrm{VL} = 5 \\cdot 7 - 13 = 35 - 13 = 22 = \\mathrm{HL}$, vilket stämmer.
 
 **Svar:** $x = 7$`,
         },
@@ -97115,16 +99046,16 @@ $$ x = 8 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ekvationen $\\dfrac{2x}{5} - 7 = -4$ har lösningen $x = \\dfrac{15}{2}$. Simon löste den så här:<br>Steg 1: $\\dfrac{2x}{5} = 3$&emsp;&emsp;Steg 2: $2x = \\dfrac{3}{5}$&emsp;&emsp;Steg 3: $x = \\dfrac{3}{10}$<br>I vilket steg gjorde Simon fel, och varför?`,
             choices: [
-                `Steg 3 — divisionen med 2 är felräknad`,
-                `Steg 1 — han skulle ha subtraherat 4 i stället för att addera 7`,
-                `Inget steg är fel — facit har fel`,
-                `Steg 2 — nämnaren 5 ska bort genom multiplikation med 5 i båda led, inte genom att flyttas till högerledet`,
+                `Steg 3: divisionen med 2 är felräknad`,
+                `Steg 1: han skulle ha subtraherat 4 i stället för att addera 7`,
+                `Inget steg är fel, facit har fel`,
+                `Steg 2: nämnaren 5 ska bort genom multiplikation med 5 i båda led, inte genom att flyttas till högerledet`,
             ],
             correct: 3,
-            solution: `**Insikten:** varje steg i en ekvationslösning måste vara samma operation på BÅDA led — "flytta över" är bara en förkortning av det, och den kan bli fel.
+            solution: `**Insikten:** varje steg i en ekvationslösning måste vara samma operation på BÅDA led. "Flytta över" är bara en förkortning av det, och den kan bli fel.
 
 **Steg 1** är korrekt: addera 7 till båda led ger $\\dfrac{2x}{5} = -4 + 7 = 3$.
 
@@ -97132,15 +99063,593 @@ $$ x = 8 $$
 
 $$ \\frac{2x}{5} \\cdot 5 = 3 \\cdot 5 \\qquad\\Rightarrow\\qquad 2x = 15 $$
 
-Simon "flyttade ner" 5:an till högerledets nämnare i stället — det motsvarar att dividera högerledet med 5 samtidigt som vänsterledet multipliceras med 5, alltså olika operationer på de två leden.
+Simon "flyttade ner" 5:an till högerledets nämnare i stället. Det motsvarar att dividera högerledet med 5 samtidigt som vänsterledet multipliceras med 5, alltså olika operationer på de två leden.
 
 **Steg 3** var sedan rätt utfört på fel ekvation. Korrekt fortsättning:
 
 $$ x = \\frac{15}{2} $$
 
-**Svar:** Steg 2 — båda led ska multipliceras med 5, vilket ger $2x = 15$ och $x = \\dfrac{15}{2}$.
+**Svar:** Steg 2. Båda led ska multipliceras med 5, vilket ger $2x = 15$ och $x = \\dfrac{15}{2}$.
 
-**Generell slutsats:** när något "flyttas över" likhetstecknet byter det operation (plus↔minus, gånger↔delat). Blanda inte ihop åt vilket håll — vid osäkerhet, skriv ut operationen på båda led.`,
+**Generell slutsats:** när något "flyttas över" likhetstecknet byter det operation (plus↔minus, gånger↔delat). Blanda inte ihop åt vilket håll. Vid osäkerhet, skriv ut operationen på båda led.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationerna<br>a)&nbsp;$x - 17 = 38$&emsp;&emsp;b)&nbsp;$-4x = 52$`,
+            answer: { value: 55, unit: '' },
+            delsvar: [
+                { del: 'a', value: 55, unit: '', etikett: '$x =$' },
+                { del: 'b', value: -13, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Talet 17 subtraheras från $x$. Vi adderar därför 17 till båda led:
+
+$$ x - 17 \\mathbin{\\mathbf{+}} \\mathbf{17} = 38 \\mathbin{\\mathbf{+}} \\mathbf{17} $$
+
+$$ x = 55 $$
+
+**Svar:** $x = 55$
+
+**b)** Faktorn $-4$ multipliceras med $x$. Vi dividerar därför båda led med $-4$, och minustecknet följer med:
+
+$$ \\frac{-4x}{\\mathbf{-4}} = \\frac{52}{\\mathbf{-4}} $$
+
+$$ x = -13 $$
+
+**Kontroll:** $\\mathrm{VL} = -4 \\cdot (-13) = 52 = \\mathrm{HL}$
+
+**Svar:** $x = -13$`,
+        },
+        {
+            level: 1,
+            question: `Är $x = 6$ en lösning till ekvationen $5x - 14 = 17$?`,
+            choices: [
+                `Ja, båda led blir 17`,
+                `Nej, vänster led blir 16 men höger led är 17`,
+                `Ja, eftersom $5 \\cdot 6 = 30$`,
+                `Nej, vänster led blir 44 men höger led är 17`,
+            ],
+            correct: 1,
+            solution: `Vi kontrollerar genom att byta ut $x$ mot 6 i den ursprungliga ekvationen och räkna ut vänster led (VL) och höger led (HL) var för sig:
+
+$$ \\mathrm{VL} = 5 \\cdot 6 - 14 = 30 - 14 = 16 $$
+
+$$ \\mathrm{HL} = 17 $$
+
+Eftersom $16 \\neq 17$ är $\\mathrm{VL} \\neq \\mathrm{HL}$, och $x = 6$ är alltså ingen rot till ekvationen. (Den riktiga roten är $x = \\dfrac{31}{5}$.)
+
+**Svar:** Nej, vänster led blir 16 men höger led är 17.`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationerna<br>a)&nbsp;$0{,}4x - 1{,}2 = 2$&emsp;&emsp;b)&nbsp;$\\dfrac{x + 4}{3} = 7$`,
+            answer: { value: 8, unit: '' },
+            delsvar: [
+                { del: 'a', value: 8, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 17, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Decimaltalen ändrar ingenting i metoden. Först bort med termen 1,2, sedan med faktorn 0,4.
+
+$$ 0{,}4x - 1{,}2 \\mathbin{\\mathbf{+}} \\mathbf{1{,}2} = 2 \\mathbin{\\mathbf{+}} \\mathbf{1{,}2} $$
+
+$$ 0{,}4x = 3{,}2 $$
+
+$$ \\frac{0{,}4x}{\\mathbf{0{,}4}} = \\frac{3{,}2}{\\mathbf{0{,}4}} $$
+
+$$ x = 8 $$
+
+**Svar:** $x = 8$
+
+**b)** Här är det hela summan $x + 4$ som divideras med 3. Därför tar vi först bort nämnaren och sedan termen 4.
+
+$$ \\frac{x + 4}{3} \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{3} = 7 \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{3} $$
+
+$$ x + 4 = 21 $$
+
+$$ x + 4 \\mathbin{\\mathbf{-}} \\mathbf{4} = 21 \\mathbin{\\mathbf{-}} \\mathbf{4} $$
+
+$$ x = 17 $$
+
+**Kontroll:** $\\mathrm{VL} = \\dfrac{17 + 4}{3} = \\dfrac{21}{3} = 7 = \\mathrm{HL}$
+
+**Svar:** $x = 17$`,
+        },
+        {
+            level: 1,
+            question: `Vågen är i jämvikt. De tre påsarna väger lika mycket, $x$ gram var, och vikterna väger 50 g och 410 g.
+
+<svg viewBox="8 54 404 142" width="481" height="169" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En balansvåg i jämvikt. På vänstra plattan står tre lika påsar märkta x och en vikt på 50 gram. På högra plattan står en vikt på 410 gram."><line x1="12" y1="190" x2="408" y2="190" stroke="#0f1620" stroke-width="1.6"/><polygon points="210,142 184,190 236,190" fill="#d9cdb8" stroke="#0f1620" stroke-width="1.6" stroke-linejoin="round"/><rect x="60" y="134" width="300" height="8" rx="2" fill="#8a6d4b" stroke="#0f1620" stroke-width="1.4"/><circle cx="210" cy="138" r="2.6" fill="#0f1620"/><rect x="77" y="106" width="6" height="28" fill="#8a6d4b" stroke="#0f1620" stroke-width="1.2"/><rect x="337" y="106" width="6" height="28" fill="#8a6d4b" stroke="#0f1620" stroke-width="1.2"/><rect x="15" y="100" width="130" height="6" rx="2" fill="#b9c1c9" stroke="#0f1620" stroke-width="1.4"/><rect x="275" y="100" width="130" height="6" rx="2" fill="#b9c1c9" stroke="#0f1620" stroke-width="1.4"/><path d="M22,100 L22,72 Q22,65 29,64 L39,64 Q46,65 46,72 L46,100 Z" fill="#e8d3a9" stroke="#0f1620" stroke-width="1.3"/><path d="M30,64 L32,58 L36,58 L38,64" fill="#e8d3a9" stroke="#0f1620" stroke-width="1.2" stroke-linejoin="round"/><text x="34" y="89" font-size="17" font-style="italic" text-anchor="middle" fill="#0f1620">x</text><path d="M50,100 L50,72 Q50,65 57,64 L67,64 Q74,65 74,72 L74,100 Z" fill="#e8d3a9" stroke="#0f1620" stroke-width="1.3"/><path d="M58,64 L60,58 L64,58 L66,64" fill="#e8d3a9" stroke="#0f1620" stroke-width="1.2" stroke-linejoin="round"/><text x="62" y="89" font-size="17" font-style="italic" text-anchor="middle" fill="#0f1620">x</text><path d="M78,100 L78,72 Q78,65 85,64 L95,64 Q102,65 102,72 L102,100 Z" fill="#e8d3a9" stroke="#0f1620" stroke-width="1.3"/><path d="M86,64 L88,58 L92,58 L94,64" fill="#e8d3a9" stroke="#0f1620" stroke-width="1.2" stroke-linejoin="round"/><text x="90" y="89" font-size="17" font-style="italic" text-anchor="middle" fill="#0f1620">x</text><rect x="107" y="76" width="36" height="24" rx="3" fill="#5c6670" stroke="#0f1620" stroke-width="1.3"/><rect x="119" y="71" width="12" height="5" rx="1.5" fill="#5c6670" stroke="#0f1620" stroke-width="1.2"/><text x="125" y="93" font-size="12" text-anchor="middle" fill="#f3eee4">50 g</text><rect x="308" y="62" width="64" height="38" rx="4" fill="#5c6670" stroke="#0f1620" stroke-width="1.3"/><rect x="331" y="56" width="18" height="6" rx="2" fill="#5c6670" stroke="#0f1620" stroke-width="1.2"/><text x="340" y="86" font-size="15" text-anchor="middle" fill="#f3eee4">410 g</text></svg>
+
+Ställ upp en ekvation och lös den. Hur mycket väger en påse? Ange svaret i gram.`,
+            answer: { value: 120, unit: 'g', tol: 0.005 },
+            solution: `Vågen är i jämvikt, så det som står på vänster platta väger lika mycket som det som står på höger platta. Det ger ekvationen
+
+$$ 3x + 50 = 410 $$
+
+där $x$ är en påses vikt i gram. Först bort med termen 50, sedan med faktorn 3:
+
+$$ 3x + 50 \\mathbin{\\mathbf{-}} \\mathbf{50} = 410 \\mathbin{\\mathbf{-}} \\mathbf{50} $$
+
+$$ 3x = 360 $$
+
+$$ \\frac{3x}{\\mathbf{3}} = \\frac{360}{\\mathbf{3}} $$
+
+$$ x = 120 $$
+
+**Kontroll:** $3 \\cdot 120 + 50 = 360 + 50 = 410$
+
+**Svar:** En påse väger 120 g.`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Noah har fått 14, 19 och 11 poäng på tre prov. Hur många poäng måste han få på det fjärde provet för att medelvärdet av de fyra proven ska bli exakt 16 poäng?<br>Ställ upp en ekvation och lös den. Prövning är inte tillåten.`,
+            answer: { value: 20, unit: 'poäng', tol: 0.001 },
+            solution: `Låt $x$ vara poängen på det fjärde provet. Medelvärdet är summan av poängen dividerad med antalet prov, och det ska vara 16:
+
+$$ \\frac{14 + 19 + 11 + x}{4} = 16 $$
+
+Förenkla täljaren:
+
+$$ \\frac{44 + x}{4} = 16 $$
+
+Hela summan divideras med 4, så vi tar först bort nämnaren genom att multiplicera båda led med 4:
+
+$$ \\frac{44 + x}{4} \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{4} = 16 \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{4} $$
+
+$$ 44 + x = 64 $$
+
+Subtrahera 44 från båda led:
+
+$$ 44 + x \\mathbin{\\mathbf{-}} \\mathbf{44} = 64 \\mathbin{\\mathbf{-}} \\mathbf{44} $$
+
+$$ x = 20 $$
+
+**Kontroll:** $\\dfrac{14 + 19 + 11 + 20}{4} = \\dfrac{64}{4} = 16$
+
+**Svar:** Noah måste få 20 poäng på det fjärde provet.`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationerna. Svara exakt.<br>a)&nbsp;$9 - 4x = 31$&emsp;&emsp;b)&nbsp;$\\dfrac{5 - x}{4} = 3$`,
+            answer: { value: -5.5, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: -5.5, unit: '', tol: 0.005, etikett: '$x =$' },
+                { del: 'b', value: -7, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Termen 9 står först, men den adderas precis som vanligt. Subtrahera 9 från båda led:
+
+$$ 9 - 4x \\mathbin{\\mathbf{-}} \\mathbf{9} = 31 \\mathbin{\\mathbf{-}} \\mathbf{9} $$
+
+$$ -4x = 22 $$
+
+Faktorn framför $x$ är $-4$, inte 4. Dividera båda led med $-4$:
+
+$$ \\frac{-4x}{\\mathbf{-4}} = \\frac{22}{\\mathbf{-4}} $$
+
+$$ x = -\\frac{22}{4} = -\\frac{11}{2} $$
+
+**Kontroll:** $\\mathrm{VL} = 9 - 4 \\cdot \\left(-\\dfrac{11}{2}\\right) = 9 + 22 = 31 = \\mathrm{HL}$
+
+**Svar:** $x = -\\dfrac{11}{2}$
+
+**b)** Hela differensen $5 - x$ divideras med 4, så vi tar först bort nämnaren. Multiplicera båda led med 4:
+
+$$ \\frac{5 - x}{4} \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{4} = 3 \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{4} $$
+
+$$ 5 - x = 12 $$
+
+Subtrahera 5 från båda led:
+
+$$ 5 - x \\mathbin{\\mathbf{-}} \\mathbf{5} = 12 \\mathbin{\\mathbf{-}} \\mathbf{5} $$
+
+$$ -x = 7 $$
+
+Det står $-x$, alltså $-1 \\cdot x$. Dividera båda led med $-1$:
+
+$$ \\frac{-x}{\\mathbf{-1}} = \\frac{7}{\\mathbf{-1}} $$
+
+$$ x = -7 $$
+
+**Kontroll:** $\\mathrm{VL} = \\dfrac{5 - (-7)}{4} = \\dfrac{12}{4} = 3 = \\mathrm{HL}$
+
+**Svar:** $x = -7$`,
+        },
+        {
+            level: 2,
+            question: `Ett gym tar en startavgift på 299 kr och sedan 245 kr per månad. Lea har 3 500 kr att lägga på gymmet.<br>Ställ upp en ekvation och bestäm hur många hela månader hon kan träna. Ange svaret i månader.`,
+            answer: { value: 13, unit: 'månader', tol: 0.001 },
+            solution: `Låt $x$ vara antalet månader. Startavgiften plus avgiften för $x$ månader ska bli 3 500 kr:
+
+$$ 299 + 245x = 3\\,500 $$
+
+Subtrahera 299 från båda led:
+
+$$ 299 + 245x \\mathbin{\\mathbf{-}} \\mathbf{299} = 3\\,500 \\mathbin{\\mathbf{-}} \\mathbf{299} $$
+
+$$ 245x = 3\\,201 $$
+
+Dividera båda led med 245:
+
+$$ \\frac{245x}{\\mathbf{245}} = \\frac{3\\,201}{\\mathbf{245}} $$
+
+$$ x = 13{,}065\\ldots $$
+
+Det här är en tillämpning, så svaret ska avrundas, och situationen avgör åt vilket håll. Pengarna räcker till drygt 13 månader men inte till 14. Vi avrundar därför **nedåt**. Här ger vanlig avrundning också 13, men hade divisionen gett 13,8 hade svaret ändå varit 13 månader.
+
+**Kontroll:** 13 månader kostar $299 + 245 \\cdot 13 = 3\\,484$ kr, vilket ryms. 14 månader kostar $299 + 245 \\cdot 14 = 3\\,729$ kr, vilket inte ryms.
+
+**Svar:** Lea kan träna i 13 månader.`,
+        },
+        {
+            level: 2,
+            question: `Triangeln är likbent. Basen är 5 cm kortare än var och en av de två lika långa sidorna, och triangelns omkrets är 40 cm.
+
+<svg viewBox="30 30 150 176" width="190" height="223" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likbent triangel. De två lika långa sidorna är märkta x centimeter och basen är märkt x minus 5 centimeter."><polygon points="55,180 155,180 105,39" fill="#f1e6cf" stroke="#0f1620" stroke-width="1.8" stroke-linejoin="round"/><line x1="76.2" y1="108.2" x2="83.8" y2="110.8" stroke="#0f1620" stroke-width="1.6"/><line x1="126.2" y1="110.8" x2="133.8" y2="108.2" stroke="#0f1620" stroke-width="1.6"/><text x="66" y="110" font-size="15" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> cm</text><text x="144" y="110" font-size="15" text-anchor="start" fill="#0f1620"><tspan font-style="italic">x</tspan> cm</text><text x="105" y="199" font-size="15" text-anchor="middle" fill="#0f1620">(<tspan font-style="italic">x</tspan> − 5) cm</text></svg>
+
+Ställ upp en ekvation och bestäm längden av triangelns bas. Ange svaret i cm.`,
+            answer: { value: 10, unit: 'cm', tol: 0.005 },
+            solution: `Omkretsen är summan av de tre sidorna:
+
+$$ x + x + (x - 5) = 40 $$
+
+Förenkla vänster led genom att slå ihop $x$-termerna:
+
+$$ 3x - 5 = 40 $$
+
+Addera 5 till båda led:
+
+$$ 3x - 5 \\mathbin{\\mathbf{+}} \\mathbf{5} = 40 \\mathbin{\\mathbf{+}} \\mathbf{5} $$
+
+$$ 3x = 45 $$
+
+Dividera båda led med 3:
+
+$$ \\frac{3x}{\\mathbf{3}} = \\frac{45}{\\mathbf{3}} $$
+
+$$ x = 15 $$
+
+De lika långa sidorna är alltså 15 cm. Frågan gäller basen:
+
+$$ x - 5 = 15 - 5 = 10 $$
+
+**Kontroll:** $15 + 15 + 10 = 40$, som omkretsen ska vara.
+
+**Svar:** Basen är 10 cm.`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $3x + a = 26$, där $a$ är en konstant, har roten $x = 7$.<br>a) Bestäm $a$.<br>b) Lös ekvationen $3x - a = 26$ med samma värde på $a$. Svara exakt.`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 10.3333, unit: '', tol: 0.002, etikett: '$x =$' },
+            ],
+            solution: `**a)** Att $x = 7$ är en rot betyder att likheten stämmer när $x$ byts mot 7. Det ger en ekvation där $a$ är den obekanta:
+
+$$ 3 \\cdot 7 + a = 26 $$
+
+$$ 21 + a = 26 $$
+
+$$ 21 + a \\mathbin{\\mathbf{-}} \\mathbf{21} = 26 \\mathbin{\\mathbf{-}} \\mathbf{21} $$
+
+$$ a = 5 $$
+
+**Svar:** $a = 5$
+
+**b)** Med $a = 5$ blir ekvationen
+
+$$ 3x - 5 = 26 $$
+
+Addera 5 till båda led:
+
+$$ 3x - 5 \\mathbin{\\mathbf{+}} \\mathbf{5} = 26 \\mathbin{\\mathbf{+}} \\mathbf{5} $$
+
+$$ 3x = 31 $$
+
+Dividera båda led med 3:
+
+$$ \\frac{3x}{\\mathbf{3}} = \\frac{31}{\\mathbf{3}} $$
+
+$$ x = \\frac{31}{3} $$
+
+Svaret lämnas exakt. Det är ren matematik, och $10{,}33$ är inte en rot.
+
+**Svar:** $x = \\dfrac{31}{3}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ekvationen $ax + b = c$ har konstanterna $a$, $b$ och $c$, där $a \\neq 0$.<br>a) Lös ekvationen, det vill säga uttryck $x$ med hjälp av $a$, $b$ och $c$.<br>b) Ekvationen $kx + 12 = 40$, där $k$ är ett positivt heltal, ska ha en lösning som också är ett positivt heltal. Bestäm alla möjliga värden på $k$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [1, 2, 4, 7, 14, 28], unit: '', etikett: '$k =$' },
+            ],
+            solution: `**a)** Samma operationer som med tal, men på bokstäverna. Subtrahera $b$ från båda led:
+
+$$ ax + b \\mathbin{\\mathbf{-}} \\mathbf{b} = c \\mathbin{\\mathbf{-}} \\mathbf{b} $$
+
+$$ ax = c - b $$
+
+Dividera båda led med $a$. Det går eftersom $a \\neq 0$:
+
+$$ \\frac{ax}{\\mathbf{a}} = \\frac{c - b}{\\mathbf{a}} $$
+
+$$ x = \\frac{c - b}{a} $$
+
+**Svar:** $x = \\dfrac{c - b}{a}$
+
+**b)** Formeln från a) med $a = k$, $b = 12$ och $c = 40$ ger
+
+$$ x = \\frac{40 - 12}{k} = \\frac{28}{k} $$
+
+Lösningen är ett positivt heltal precis när $k$ går jämnt upp i 28, alltså när $k$ är en positiv delare till 28. Eftersom $28 = 2 \\cdot 2 \\cdot 7$ är delarna
+
+$$ 1,\\ 2,\\ 4,\\ 7,\\ 14,\\ 28 $$
+
+och inga andra, för varje delare är en produkt av några av primtalsfaktorerna 2, 2 och 7. Motsvarande lösningar är $x = 28,\\ 14,\\ 7,\\ 4,\\ 2,\\ 1$. För varje annat positivt heltal $k$ blir $\\dfrac{28}{k}$ inte ett heltal, så fler värden finns inte.
+
+**Svar:** $k = 1$, 2, 4, 7, 14 eller 28.`,
+        },
+        {
+            level: 3,
+            question: `Kalle visar ett trick: "Tänk på ett tal. Multiplicera det med 3, addera 15 och dividera sedan med 3. Säg vad du fick, så talar jag om vilket tal du tänkte på."<br>a) Mira fick 11,5. Ställ upp en ekvation och bestäm vilket tal hon tänkte på.<br>b) Visa att Kalle alltid hittar det tänkta talet genom att subtrahera 5 från resultatet, vilket tal man än tänker på.`,
+            answer: { value: 6.5, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 6.5, unit: '', tol: 0.005, etikett: 'talet' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Låt $x$ vara Miras tal. Räkneordningen i tricket ger ekvationen
+
+$$ \\frac{3x + 15}{3} = 11{,}5 $$
+
+Multiplicera båda led med 3:
+
+$$ \\frac{3x + 15}{3} \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{3} = 11{,}5 \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{3} $$
+
+$$ 3x + 15 = 34{,}5 $$
+
+Subtrahera 15 från båda led:
+
+$$ 3x + 15 \\mathbin{\\mathbf{-}} \\mathbf{15} = 34{,}5 \\mathbin{\\mathbf{-}} \\mathbf{15} $$
+
+$$ 3x = 19{,}5 $$
+
+Dividera båda led med 3:
+
+$$ \\frac{3x}{\\mathbf{3}} = \\frac{19{,}5}{\\mathbf{3}} $$
+
+$$ x = 6{,}5 $$
+
+**Svar:** Mira tänkte på 6,5.
+
+**b)** Kalla det tänkta talet $x$ och resultatet $r$. Tricket ger då ekvationen
+
+$$ \\frac{3x + 15}{3} = r $$
+
+Vi löser ut $x$ med samma steg som i a), men med $r$ i stället för 11,5. Multiplicera båda led med 3:
+
+$$ 3x + 15 = 3r $$
+
+Subtrahera 15 från båda led:
+
+$$ 3x = 3r - 15 $$
+
+Dividera båda led med 3. Båda termerna i höger led delas med 3:
+
+$$ x = \\frac{3r - 15}{3} = \\frac{3r}{3} - \\frac{15}{3} = r - 5 $$
+
+Det tänkta talet är alltså alltid resultatet minus 5, oavsett vilket tal man tänker på. Det stämmer med a): $11{,}5 - 5 = 6{,}5$.
+
+**Svar:** Ekvationen $\\dfrac{3x + 15}{3} = r$ har lösningen $x = r - 5$ för varje $r$, så Kalle hittar alltid talet genom att subtrahera 5.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $2x + 3 = 11$ har roten $x = 4$. Agnes säger: "Man får göra vad som helst med en ekvation, bara man gör samma sak i båda led." Hon multiplicerar därför båda led med 0.<br>a) Vilken ekvation får Agnes, och vilka värden på $x$ uppfyller den?<br>b) Förklara varför multiplikation med 0 inte är tillåten vid ekvationslösning, medan multiplikation med vilket annat tal som helst är det.`,
+            solution: `**a)** Båda led multipliceras med 0:
+
+$$ (2x + 3) \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{0} = 11 \\mathbin{\\boldsymbol{\\cdot}} \\mathbf{0} $$
+
+$$ 0 = 0 $$
+
+Likheten $0 = 0$ är sann vad $x$ än är. Den nya ekvationen uppfylls alltså av **alla** tal, till exempel $x = 100$, som inte alls löser den ursprungliga ekvationen ($2 \\cdot 100 + 3 = 203 \\neq 11$).
+
+**Svar:** Hon får $0 = 0$, som uppfylls av alla värden på $x$.
+
+**b)** En operation får användas vid ekvationslösning bara om den nya ekvationen har **samma** lösningar som den gamla. Det är säkert när operationen går att ta tillbaka: då kan vi alltid gå från den nya ekvationen till den gamla igen, och inga lösningar kan ha tillkommit eller försvunnit.
+
+- Multiplicerar vi båda led med ett tal $c \\neq 0$ kan vi ta tillbaka det genom att dividera båda led med $c$. Den nya ekvationen och den gamla har därför exakt samma lösningar.
+- Multiplicerar vi med 0 blir båda led 0, och all information om ekvationen försvinner. Steget går inte att ta tillbaka, eftersom division med 0 inte är definierad. Därför kan nya "lösningar" tillkomma, som i a), där alla tal plötsligt uppfyller ekvationen.
+
+Samma sak förklarar varför vi aldrig dividerar med 0: det är inte ens definierat.
+
+**Svar:** Multiplikation med 0 kan inte tas tillbaka och ändrar därför lösningsmängden. Multiplikation med ett tal $c \\neq 0$ tas tillbaka genom division med $c$, så lösningarna blir desamma.`,
+        },
+        {
+            level: 3,
+            question: `a) För vilket värde på konstanten $a$ är ekvationen $(a - 3)x^2 + 5x = 20$ en förstagradsekvation? Lös ekvationen för det värdet på $a$.<br>b) Ekvationen $(b + 2)x = 6$ har en lösning för nästan alla värden på konstanten $b$. Bestäm det värde på $b$ för vilket ekvationen saknar lösning, och förklara varför den saknar lösning just då.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: '$a =$' },
+                { del: 'a', value: 4, unit: '', etikett: '$x =$' },
+                { del: 'b', value: -2, unit: '', etikett: '$b =$' },
+            ],
+            solution: `**a)** En ekvation är en förstagradsekvation när den högsta variabelexponenten är 1. Termen med $x^2$ måste därför försvinna, alltså måste dess koefficient vara 0:
+
+$$ a - 3 = 0 \\quad \\Leftrightarrow \\quad a = 3 $$
+
+För alla andra värden på $a$ finns termen $x^2$ kvar, och då är det en andragradsekvation. Med $a = 3$ blir ekvationen
+
+$$ 0 \\cdot x^2 + 5x = 20 $$
+
+$$ 5x = 20 $$
+
+$$ \\frac{5x}{\\mathbf{5}} = \\frac{20}{\\mathbf{5}} $$
+
+$$ x = 4 $$
+
+**Svar:** $a = 3$. Ekvationen blir då $5x = 20$ med lösningen $x = 4$.
+
+**b)** För att lösa ut $x$ vill vi dividera båda led med faktorn $b + 2$. Det går bara när $b + 2 \\neq 0$, och då är lösningen
+
+$$ x = \\frac{6}{b + 2} $$
+
+När $b + 2 = 0$, alltså $b = -2$, går divisionen inte. Ekvationen blir då
+
+$$ 0 \\cdot x = 6 $$
+
+$$ 0 = 6 $$
+
+Vänster led är 0 vad $x$ än är, medan höger led är 6. Likheten blir aldrig sann, så inget tal är en lösning.
+
+**Svar:** $b = -2$. Då blir vänster led $0 \\cdot x = 0$ för alla $x$, och ekvationen $0 = 6$ saknar lösning.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $7x - 3 = 20$ ska lösas.<br>a) Lös ekvationen exakt.<br>b) Moa svarar $x = 3{,}2857$. Visa att inget tal med ändligt många decimaler kan vara en rot till ekvationen.<br>c) Undersök för vilka heltal $c$ ekvationen $8x - 3 = c$ har en rot som kan skrivas exakt med ändligt många decimaler.`,
+            delsvar: [
+                { del: 'a', value: 3.285714, unit: '', tol: 0.0005, etikett: '$x =$' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Addera 3 till båda led och dividera sedan båda led med 7:
+
+$$ 7x - 3 \\mathbin{\\mathbf{+}} \\mathbf{3} = 20 \\mathbin{\\mathbf{+}} \\mathbf{3} $$
+
+$$ 7x = 23 $$
+
+$$ \\frac{7x}{\\mathbf{7}} = \\frac{23}{\\mathbf{7}} $$
+
+$$ x = \\frac{23}{7} $$
+
+**Svar:** $x = \\dfrac{23}{7}$
+
+**b)** Moas tal är ingen rot: $\\mathrm{VL} = 7 \\cdot 3{,}2857 - 3 = 22{,}9999 - 3 = 19{,}9999$, medan $\\mathrm{HL} = 20$. Men vi ska visa mer än så, nämligen att **inget** tal med ändligt många decimaler fungerar, hur många decimaler det än har.
+
+Ett tal med ändligt många decimaler, till exempel $3{,}2857 = \\dfrac{32\\,857}{10\\,000}$, kan alltid skrivas som $\\dfrac{p}{10^k}$, där $p$ och $k$ är heltal. Om ett sådant tal vore en rot skulle det vara lika med $\\dfrac{23}{7}$, eftersom ekvationen bara har den roten:
+
+$$ \\frac{p}{10^k} = \\frac{23}{7} $$
+
+Multiplicera båda led med $7 \\cdot 10^k$:
+
+$$ 7p = 23 \\cdot 10^k $$
+
+Vänster led är delbart med 7. Höger led är $23 \\cdot 2^k \\cdot 5^k$, och dess primtalsfaktorer är bara 2, 5 och 23. Talet 7 finns inte bland dem, så höger led är inte delbart med 7. Likheten kan alltså aldrig gälla, vilka heltal $p$ och $k$ vi än väljer.
+
+**Svar:** Ett tal med ändligt många decimaler kan skrivas $\\dfrac{p}{10^k}$. Då skulle $7p = 23 \\cdot 10^k$, men höger led saknar faktorn 7. Därför kan inget sådant tal vara en rot.
+
+**c)** Lös ekvationen på samma sätt:
+
+$$ 8x - 3 \\mathbin{\\mathbf{+}} \\mathbf{3} = c \\mathbin{\\mathbf{+}} \\mathbf{3} $$
+
+$$ 8x = c + 3 $$
+
+$$ x = \\frac{c + 3}{8} $$
+
+Nämnaren är $8 = 2^3$, som bara har primtalsfaktorn 2. Förlänger vi bråket med $5^3 = 125$ blir nämnaren $1\\,000$:
+
+$$ x = \\frac{(c + 3) \\cdot 125}{8 \\cdot 125} = \\frac{125(c + 3)}{1\\,000} $$
+
+Täljaren är ett heltal för varje heltal $c$, och ett heltal dividerat med $1\\,000$ har högst tre decimaler. Till exempel ger $c = 2$ roten $x = \\dfrac{5}{8} = 0{,}625$. Skillnaden mot b) ligger i nämnaren: 7 kan aldrig gå upp i en tiopotens, men 8 går upp i $1\\,000$.
+
+**Svar:** För alla heltal $c$. Roten $\\dfrac{c + 3}{8} = \\dfrac{125(c + 3)}{1\\,000}$ har alltid högst tre decimaler.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationerna $ax + b = 0$ och $bx + a = 0$ har konstanterna $a$ och $b$, där $a \\neq 0$ och $b \\neq 0$.<br>a) Visa att produkten av de två ekvationernas rötter alltid är 1.<br>b) Undersök för vilka värden på $a$ och $b$ de två ekvationerna har samma rot.`,
+            solution: `**a)** Lös den första ekvationen. Subtrahera $b$ från båda led och dividera sedan båda led med $a$, vilket går eftersom $a \\neq 0$:
+
+$$ ax + b \\mathbin{\\mathbf{-}} \\mathbf{b} = 0 \\mathbin{\\mathbf{-}} \\mathbf{b} $$
+
+$$ ax = -b $$
+
+$$ \\frac{ax}{\\mathbf{a}} = \\frac{-b}{\\mathbf{a}} $$
+
+$$ x = -\\frac{b}{a} $$
+
+Den andra ekvationen har samma form med $a$ och $b$ i omvända roller, så på samma sätt (division med $b \\neq 0$) blir dess rot
+
+$$ x = -\\frac{a}{b} $$
+
+Produkten av rötterna är
+
+$$ \\left(-\\frac{b}{a}\\right) \\cdot \\left(-\\frac{a}{b}\\right) = \\frac{ab}{ab} = 1 $$
+
+eftersom minus gånger minus ger plus och $ab \\neq 0$.
+
+**Svar:** Rötterna är $-\\dfrac{b}{a}$ och $-\\dfrac{a}{b}$, och deras produkt är $\\dfrac{ab}{ab} = 1$ för alla $a \\neq 0$ och $b \\neq 0$.
+
+**b)** Låt den gemensamma roten vara $r$. Enligt a) är produkten av rötterna 1, och här är båda rötterna $r$:
+
+$$ r \\cdot r = 1 $$
+
+$$ r^2 = 1 $$
+
+$$ r = 1 \\quad \\text{eller} \\quad r = -1 $$
+
+Den gemensamma roten måste alltså vara 1 eller $-1$. Vi undersöker de två fallen.
+
+- $r = -1$: den första ekvationens rot är $-\\dfrac{b}{a} = -1$, alltså $b = a$. Då är den andra ekvationens rot $-\\dfrac{a}{b} = -1$ också.
+- $r = 1$: $-\\dfrac{b}{a} = 1$ ger $b = -a$. Då är den andra ekvationens rot $-\\dfrac{a}{-a} = 1$ också.
+
+Fler fall finns inte, eftersom en gemensam rot måste vara 1 eller $-1$.
+
+**Kontroll:** $a = b = 3$ ger $3x + 3 = 0$ två gånger, med roten $-1$. $a = 3$ och $b = -3$ ger $3x - 3 = 0$ och $-3x + 3 = 0$, som båda har roten 1.
+
+**Svar:** Precis när $b = a$ (den gemensamma roten är $-1$) eller $b = -a$ (den gemensamma roten är 1).`,
+        },
+        {
+            level: 3,
+            question: `Figurerna byggs av tändstickor. Varje ny figur får en sexhörning till, som delar en sida med den förra.
+
+<svg viewBox="0 0 325 86" width="412" height="109" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre figurer av tändstickor. Figur 1 är en sexhörning av sex stickor. Figur 2 är två sexhörningar i rad som delar en sida. Figur 3 är tre sexhörningar i rad där grannarna delar en sida."><line x1="35" y1="13.1" x2="50.2" y2="21.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="35" y1="13.1" x2="50.2" y2="21.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="47.9" cy="20.6" rx="3.8" ry="2.8" transform="rotate(30 47.9 20.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="52.1" y1="25.2" x2="52.1" y2="42.8" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="52.1" y1="25.2" x2="52.1" y2="42.8" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="52.1" cy="40.2" rx="3.8" ry="2.8" transform="rotate(90 52.1 40.2)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="50.2" y1="46.1" x2="35" y2="54.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="50.2" y1="46.1" x2="35" y2="54.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="37.2" cy="53.6" rx="3.8" ry="2.8" transform="rotate(150 37.2 53.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="31.1" y1="54.9" x2="15.9" y2="46.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="31.1" y1="54.9" x2="15.9" y2="46.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="18.2" cy="47.4" rx="3.8" ry="2.8" transform="rotate(-150 18.2 47.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="14" y1="42.8" x2="14" y2="25.2" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="14" y1="42.8" x2="14" y2="25.2" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="14" cy="27.8" rx="3.8" ry="2.8" transform="rotate(-90 14 27.8)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="15.9" y1="21.9" x2="31.1" y2="13.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="15.9" y1="21.9" x2="31.1" y2="13.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="28.9" cy="14.4" rx="3.8" ry="2.8" transform="rotate(-30 28.9 14.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><text x="33.1" y="78" font-size="15" text-anchor="middle" fill="#0f1620">Figur 1</text><line x1="107.1" y1="13.1" x2="122.3" y2="21.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="107.1" y1="13.1" x2="122.3" y2="21.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="120.1" cy="20.6" rx="3.8" ry="2.8" transform="rotate(30 120.1 20.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="124.2" y1="25.2" x2="124.2" y2="42.8" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="124.2" y1="25.2" x2="124.2" y2="42.8" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="124.2" cy="40.2" rx="3.8" ry="2.8" transform="rotate(90 124.2 40.2)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="122.3" y1="46.1" x2="107.1" y2="54.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="122.3" y1="46.1" x2="107.1" y2="54.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="109.3" cy="53.6" rx="3.8" ry="2.8" transform="rotate(150 109.3 53.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="103.3" y1="54.9" x2="88" y2="46.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="103.3" y1="54.9" x2="88" y2="46.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="90.3" cy="47.4" rx="3.8" ry="2.8" transform="rotate(-150 90.3 47.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="86.1" y1="42.8" x2="86.1" y2="25.2" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="86.1" y1="42.8" x2="86.1" y2="25.2" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="86.1" cy="27.8" rx="3.8" ry="2.8" transform="rotate(-90 86.1 27.8)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="88" y1="21.9" x2="103.3" y2="13.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="88" y1="21.9" x2="103.3" y2="13.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="101" cy="14.4" rx="3.8" ry="2.8" transform="rotate(-30 101 14.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="145.2" y1="13.1" x2="160.4" y2="21.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="145.2" y1="13.1" x2="160.4" y2="21.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="158.2" cy="20.6" rx="3.8" ry="2.8" transform="rotate(30 158.2 20.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="162.3" y1="25.2" x2="162.3" y2="42.8" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="162.3" y1="25.2" x2="162.3" y2="42.8" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="162.3" cy="40.2" rx="3.8" ry="2.8" transform="rotate(90 162.3 40.2)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="160.4" y1="46.1" x2="145.2" y2="54.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="160.4" y1="46.1" x2="145.2" y2="54.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="147.4" cy="53.6" rx="3.8" ry="2.8" transform="rotate(150 147.4 53.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="141.4" y1="54.9" x2="126.1" y2="46.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="141.4" y1="54.9" x2="126.1" y2="46.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="128.4" cy="47.4" rx="3.8" ry="2.8" transform="rotate(-150 128.4 47.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="126.1" y1="21.9" x2="141.4" y2="13.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="126.1" y1="21.9" x2="141.4" y2="13.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="139.1" cy="14.4" rx="3.8" ry="2.8" transform="rotate(-30 139.1 14.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><text x="124.2" y="78" font-size="15" text-anchor="middle" fill="#0f1620">Figur 2</text><line x1="217.3" y1="13.1" x2="232.5" y2="21.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="217.3" y1="13.1" x2="232.5" y2="21.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="230.3" cy="20.6" rx="3.8" ry="2.8" transform="rotate(30 230.3 20.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="234.4" y1="25.2" x2="234.4" y2="42.8" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="234.4" y1="25.2" x2="234.4" y2="42.8" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="234.4" cy="40.2" rx="3.8" ry="2.8" transform="rotate(90 234.4 40.2)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="232.5" y1="46.1" x2="217.3" y2="54.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="232.5" y1="46.1" x2="217.3" y2="54.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="219.5" cy="53.6" rx="3.8" ry="2.8" transform="rotate(150 219.5 53.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="213.5" y1="54.9" x2="198.2" y2="46.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="213.5" y1="54.9" x2="198.2" y2="46.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="200.5" cy="47.4" rx="3.8" ry="2.8" transform="rotate(-150 200.5 47.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="196.3" y1="42.8" x2="196.3" y2="25.2" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="196.3" y1="42.8" x2="196.3" y2="25.2" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="196.3" cy="27.8" rx="3.8" ry="2.8" transform="rotate(-90 196.3 27.8)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="198.2" y1="21.9" x2="213.5" y2="13.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="198.2" y1="21.9" x2="213.5" y2="13.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="211.2" cy="14.4" rx="3.8" ry="2.8" transform="rotate(-30 211.2 14.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="255.4" y1="13.1" x2="270.6" y2="21.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="255.4" y1="13.1" x2="270.6" y2="21.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="268.4" cy="20.6" rx="3.8" ry="2.8" transform="rotate(30 268.4 20.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="272.5" y1="25.2" x2="272.5" y2="42.8" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="272.5" y1="25.2" x2="272.5" y2="42.8" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="272.5" cy="40.2" rx="3.8" ry="2.8" transform="rotate(90 272.5 40.2)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="270.6" y1="46.1" x2="255.4" y2="54.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="270.6" y1="46.1" x2="255.4" y2="54.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="257.6" cy="53.6" rx="3.8" ry="2.8" transform="rotate(150 257.6 53.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="251.6" y1="54.9" x2="236.3" y2="46.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="251.6" y1="54.9" x2="236.3" y2="46.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="238.6" cy="47.4" rx="3.8" ry="2.8" transform="rotate(-150 238.6 47.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="236.3" y1="21.9" x2="251.6" y2="13.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="236.3" y1="21.9" x2="251.6" y2="13.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="249.3" cy="14.4" rx="3.8" ry="2.8" transform="rotate(-30 249.3 14.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="293.5" y1="13.1" x2="308.7" y2="21.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="293.5" y1="13.1" x2="308.7" y2="21.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="306.5" cy="20.6" rx="3.8" ry="2.8" transform="rotate(30 306.5 20.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="310.6" y1="25.2" x2="310.6" y2="42.8" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="310.6" y1="25.2" x2="310.6" y2="42.8" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="310.6" cy="40.2" rx="3.8" ry="2.8" transform="rotate(90 310.6 40.2)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="308.7" y1="46.1" x2="293.5" y2="54.9" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="308.7" y1="46.1" x2="293.5" y2="54.9" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="295.7" cy="53.6" rx="3.8" ry="2.8" transform="rotate(150 295.7 53.6)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="289.7" y1="54.9" x2="274.4" y2="46.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="289.7" y1="54.9" x2="274.4" y2="46.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="276.7" cy="47.4" rx="3.8" ry="2.8" transform="rotate(-150 276.7 47.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><line x1="274.4" y1="21.9" x2="289.7" y2="13.1" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/><line x1="274.4" y1="21.9" x2="289.7" y2="13.1" stroke="#e2c48f" stroke-width="3" stroke-linecap="round"/><ellipse cx="287.4" cy="14.4" rx="3.8" ry="2.8" transform="rotate(-30 287.4 14.4)" fill="#b0392b" stroke="#5a1d14" stroke-width="0.8"/><text x="253.5" y="78" font-size="15" text-anchor="middle" fill="#0f1620">Figur 3</text></svg>
+
+a) Hur många tändstickor behövs till figur 10?<br>b) Skriv en formel för antalet tändstickor i figur $n$.<br>c) Klara har 400 tändstickor. Hur stor figur kan hon som mest bygga, och hur många tändstickor blir över?<br>d) Visa att antalet tändstickor i en figur alltid är ett tal som slutar på siffran 1 eller 6.`,
+            answer: { value: 51, unit: '' },
+            delsvar: [
+                { del: 'a', value: 51, unit: 'tändstickor', etikett: 'antal' },
+                { del: 'b' },
+                { del: 'c', value: 79, unit: '', etikett: 'figur' },
+                { del: 'c', value: 4, unit: 'tändstickor', etikett: 'över' },
+                { del: 'd' },
+            ],
+            solution: `**a)** Figur 1 är en sexhörning med 6 tändstickor. Varje ny sexhörning delar en sida med den förra, så den behöver bara 5 nya tändstickor. Figur 10 har 9 nya sexhörningar efter den första:
+
+$$ 6 + 9 \\cdot 5 = 6 + 45 = 51 $$
+
+**Svar:** 51 tändstickor.
+
+**b)** Figur $n$ har den första sexhörningen och $n - 1$ nya, med 5 tändstickor var:
+
+$$ 6 + 5(n - 1) = 6 + 5n - 5 = 5n + 1 $$
+
+**Kontroll:** $n = 1$ ger 6, $n = 2$ ger 11 och $n = 3$ ger 16, som i figurerna.
+
+**Svar:** Figur $n$ har $5n + 1$ tändstickor.
+
+**c)** Vi tar reda på vilken figur som skulle använda exakt 400 tändstickor:
+
+$$ 5n + 1 = 400 $$
+
+$$ 5n + 1 \\mathbin{\\mathbf{-}} \\mathbf{1} = 400 \\mathbin{\\mathbf{-}} \\mathbf{1} $$
+
+$$ 5n = 399 $$
+
+$$ \\frac{5n}{\\mathbf{5}} = \\frac{399}{\\mathbf{5}} $$
+
+$$ n = 79{,}8 $$
+
+Figurnumret måste vara ett heltal, och figur 80 kräver fler än 400 tändstickor. Vi avrundar därför nedåt till figur 79, som kräver
+
+$$ 5 \\cdot 79 + 1 = 396 $$
+
+tändstickor. Då blir $400 - 396 = 4$ över.
+
+**Svar:** Figur 79, och 4 tändstickor blir över.
+
+**d)** Antalet är $5n + 1$ där $n$ är ett positivt heltal. Talet $5n$ är en multipel av 5, och en multipel av 5 slutar alltid på 0 eller 5. Adderar vi 1 slutar summan därför på 1 eller 6. Det gäller för varje $n$, inte bara för figurerna vi har prövat.
+
+**Svar:** Antalet är $5n + 1$. Eftersom $5n$ slutar på 0 eller 5 slutar $5n + 1$ alltid på 1 eller 6.`,
         },
     ],
 
@@ -97150,7 +99659,7 @@ $$ x = \\frac{15}{2} $$
             level: 1,
             question: `Lös ekvationen $7x = 3x + 20$.`,
             answer: { value: 5, unit: '' },
-            solution: `Samla variabeltermerna på ena sidan — subtrahera $3x$ (minst koefficient) från båda led:
+            solution: `Samla variabeltermerna på ena sidan. Subtrahera $3x$ (minst koefficient) från båda led:
 
 $$ 7x - 3x = 3x + 20 - 3x $$
 
@@ -97190,7 +99699,7 @@ $$ x = 6 $$
                 `Man måste börja om med en annan metod`,
             ],
             correct: 0,
-            solution: `Om alla variabeltermer försvinner och kvar står en falsk likhet (som $5 = 8$) finns inget värde på $x$ som kan göra ekvationen sann — ekvationen **saknar lösning**.
+            solution: `Om alla variabeltermer försvinner och kvar står en falsk likhet (som $5 = 8$) finns inget värde på $x$ som kan göra ekvationen sann. Ekvationen **saknar lösning**.
 
 **Svar:** Ekvationen saknar lösning.`,
         },
@@ -97199,7 +99708,7 @@ $$ x = 6 $$
             level: 2,
             question: `Lös ekvationen $40 - 3(2x - 4) = 10x$.`,
             answer: { value: 3.25, unit: '', tol: 0.01 },
-            solution: `Förenkla vänsterledet först — multiplicera in −3 i parentesen (tänk på tecknen):
+            solution: `Förenkla vänsterledet först: multiplicera in −3 i parentesen (tänk på tecknen):
 
 $$ 40 - 6x + 12 = 10x $$
 
@@ -97229,7 +99738,7 @@ $$ x = \\frac{52}{16} = \\frac{13}{4} = 3{,}25 $$
 
 $$ 7 = -2 $$
 
-En falsk likhet — ekvationen saknar lösning.
+En falsk likhet, så ekvationen saknar lösning.
 
 De övriga: $4(2x+3) = 8x + 12$ är sann för ALLA $x$ (båda led är identiska), $6x - 9 = 3x$ ger $x = 3$, och $2(x-1) = x+1$ ger $x = 3$.
 
@@ -97278,7 +99787,7 @@ Men om $a = 6$ blir vänsterledet $0 \\cdot x = 0$, och ekvationen säger
 
 $$ 0 = -12 $$
 
-vilket är falskt — ingen lösning finns.
+vilket är falskt. Ingen lösning finns.
 
 **Svar:** $a = 6$
 
@@ -97288,7 +99797,7 @@ vilket är falskt — ingen lösning finns.
             level: 3,
             question: `Lös ekvationen $(2x + 1)(3x - 4) = 6x(x - 2)$. Svara i decimalform med två decimaler.`,
             answer: { value: 0.57, unit: '', tol: 0.02 },
-            solution: `**Insikten:** utveckla båda led — $x^2$-termerna tar ut varandra och kvar blir en vanlig förstagradsekvation.
+            solution: `**Insikten:** utveckla båda led. Då tar $x^2$-termerna ut varandra och kvar blir en vanlig förstagradsekvation.
 
 Utveckla vänsterledet:
 
@@ -97312,7 +99821,470 @@ $$ 7x - 4 = 0 \\qquad 7x = 4 \\qquad x = \\frac{4}{7} \\approx 0{,}57 $$
 
 **Svar:** $x = \\dfrac{4}{7} \\approx 0{,}57$
 
-**Generell slutsats:** när båda led innehåller samma $x^2$-term försvinner den — ekvationen är i själva verket linjär. Utveckla alltid fullständigt innan du drar slutsatser om ekvationens typ.`,
+**Generell slutsats:** när båda led innehåller samma $x^2$-term försvinner den, och ekvationen är i själva verket linjär. Utveckla alltid fullständigt innan du drar slutsatser om ekvationens typ.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationen $12 - 2x = 3x - 8$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Variabeltermen med minst koefficient står i vänsterledet ($-2x$). Vi adderar $2x$ till båda led:
+
+$$ 12 - 2x + 2x = 3x - 8 + 2x $$
+
+$$ 12 = 5x - 8 $$
+
+Adderar 8 till båda led:
+
+$$ 20 = 5x $$
+
+Dividerar med 5 i båda led:
+
+$$ x = 4 $$
+
+Kontroll: VL $= 12 - 2 \\cdot 4 = 4$ och HL $= 3 \\cdot 4 - 8 = 4$. Leden är lika.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $5(x - 2) = 2x + 11$.`,
+            answer: { value: 7, unit: '' },
+            solution: `Vi multiplicerar först in 5 i parentesen:
+
+$$ 5x - 10 = 2x + 11 $$
+
+Subtraherar $2x$ från båda led:
+
+$$ 5x - 10 - 2x = 2x + 11 - 2x $$
+
+$$ 3x - 10 = 11 $$
+
+Adderar 10 till båda led:
+
+$$ 3x = 21 $$
+
+Dividerar med 3 i båda led:
+
+$$ x = 7 $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 1,
+            question: `Hur många lösningar har ekvationen $6x - 5 = 2(3x - 1)$?`,
+            choices: [
+                `Exakt en lösning`,
+                `Oändligt många lösningar`,
+                `Ingen lösning`,
+            ],
+            correct: 2,
+            solution: `Vi multiplicerar in 2 i parentesen i högerledet:
+
+$$ 6x - 5 = 6x - 2 $$
+
+Nu står $6x$ i båda led. Vi subtraherar $6x$ från båda led:
+
+$$ -5 = -2 $$
+
+Variabeln försvann, och kvar står en falsk likhet. Inget värde på $x$ kan göra ekvationen sann.
+
+**Svar:** Ekvationen har ingen lösning.`,
+        },
+        {
+            level: 1,
+            question: `Vågen är i jämvikt. Alla paket väger lika mycket.
+
+<svg viewBox="0 0 440 215" width="660" height="323" style="display:block;margin:16px auto;max-width:100%;height:auto" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="En balansvåg i jämvikt. I vänstra vågskålen ligger fyra likadana paket och en vikt på 3 kg. I högra vågskålen ligger ett paket och en vikt på 12 kg."><rect x="180" y="200" width="80" height="9" rx="3" fill="#3b4552" stroke="#0f1620" stroke-width="1"/><rect x="215" y="34" width="10" height="166" fill="#6b4f2e" stroke="#0f1620" stroke-width="1"/><polygon points="220,26 211,40 229,40" fill="#3b4552" stroke="#0f1620" stroke-width="1"/><rect x="100" y="26" width="240" height="8" rx="2" fill="#6b4f2e" stroke="#0f1620" stroke-width="1"/><circle cx="110" cy="32" r="3" fill="#0f1620"/><circle cx="330" cy="32" r="3" fill="#0f1620"/><line x1="110" y1="32" x2="37" y2="140" stroke="#0f1620" stroke-width="1"/><line x1="110" y1="32" x2="183" y2="140" stroke="#0f1620" stroke-width="1"/><line x1="330" y1="32" x2="257" y2="140" stroke="#0f1620" stroke-width="1"/><line x1="330" y1="32" x2="403" y2="140" stroke="#0f1620" stroke-width="1"/><path d="M35 140 L185 140 L176 148 Q110 157 44 148 Z" fill="#b8bfc7" stroke="#0f1620" stroke-width="1"/><path d="M255 140 L405 140 L396 148 Q330 157 264 148 Z" fill="#b8bfc7" stroke="#0f1620" stroke-width="1"/><g fill="#c9a36a" stroke="#0f1620" stroke-width="1"><rect x="62" y="118" width="15" height="22" rx="1"/><rect x="79" y="118" width="15" height="22" rx="1"/><rect x="96" y="118" width="15" height="22" rx="1"/><rect x="113" y="118" width="15" height="22" rx="1"/><rect x="300" y="118" width="15" height="22" rx="1"/></g><g stroke="#7a5a2e" stroke-width="1.2"><line x1="69.5" y1="118" x2="69.5" y2="140"/><line x1="86.5" y1="118" x2="86.5" y2="140"/><line x1="103.5" y1="118" x2="103.5" y2="140"/><line x1="120.5" y1="118" x2="120.5" y2="140"/><line x1="307.5" y1="118" x2="307.5" y2="140"/></g><path d="M133 140 L136 114 L156 114 L159 140 Z" fill="#3b4552" stroke="#0f1620" stroke-width="1"/><rect x="141" y="109" width="10" height="5" rx="2" fill="#3b4552" stroke="#0f1620" stroke-width="1"/><text x="146" y="132" font-size="10" fill="#f3eee4" text-anchor="middle">3 kg</text><path d="M321 140 L325 110 L351 110 L355 140 Z" fill="#3b4552" stroke="#0f1620" stroke-width="1"/><rect x="333" y="105" width="10" height="5" rx="2" fill="#3b4552" stroke="#0f1620" stroke-width="1"/><text x="338" y="130" font-size="11" fill="#f3eee4" text-anchor="middle">12 kg</text></svg>
+
+Ställ upp en ekvation och bestäm hur mycket ett paket väger. Ange svaret i kg.`,
+            answer: { value: 3, unit: 'kg' },
+            solution: `Låt ett paket väga $x$ kg. Vågen är i jämvikt, så det väger lika mycket i båda vågskålarna:
+
+$$ 4x + 3 = x + 12 $$
+
+Variabeln står i båda led. Vi subtraherar $x$ (minst koefficient) från båda led:
+
+$$ 4x + 3 - x = x + 12 - x $$
+
+$$ 3x + 3 = 12 $$
+
+Subtraherar 3 från båda led:
+
+$$ 3x = 9 $$
+
+Dividerar med 3 i båda led:
+
+$$ x = 3 $$
+
+Kontroll: vänster skål väger $4 \\cdot 3 + 3 = 15$ kg och höger skål $3 + 12 = 15$ kg.
+
+**Svar:** Ett paket väger 3 kg.`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationen $0{,}3(4x - 2) = 1{,}5x - 2{,}1$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi multiplicerar in $0{,}3$ i parentesen:
+
+$$ 1{,}2x - 0{,}6 = 1{,}5x - 2{,}1 $$
+
+Variabeltermen med minst koefficient står i vänsterledet. Vi subtraherar $1{,}2x$ från båda led:
+
+$$ 1{,}2x - 0{,}6 - 1{,}2x = 1{,}5x - 2{,}1 - 1{,}2x $$
+
+$$ -0{,}6 = 0{,}3x - 2{,}1 $$
+
+Adderar $2{,}1$ till båda led:
+
+$$ 1{,}5 = 0{,}3x $$
+
+Dividerar med $0{,}3$ i båda led:
+
+$$ x = \\frac{1{,}5}{0{,}3} = 5 $$
+
+Kontroll: VL $= 0{,}3 \\cdot (4 \\cdot 5 - 2) = 0{,}3 \\cdot 18 = 5{,}4$ och HL $= 1{,}5 \\cdot 5 - 2{,}1 = 7{,}5 - 2{,}1 = 5{,}4$.
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $2(3x - 1) - (x + 4) = 3(x + 2)$.`,
+            answer: { value: 6, unit: '' },
+            solution: `Vi multiplicerar in i parenteserna. Minustecknet framför $(x + 4)$ byter tecken på båda termerna i parentesen:
+
+$$ 6x - 2 - x - 4 = 3x + 6 $$
+
+Förenklar vänsterledet, där $6x - x = 5x$ och $-2 - 4 = -6$:
+
+$$ 5x - 6 = 3x + 6 $$
+
+Subtraherar $3x$ från båda led:
+
+$$ 5x - 6 - 3x = 3x + 6 - 3x $$
+
+$$ 2x - 6 = 6 $$
+
+Adderar 6 till båda led:
+
+$$ 2x = 12 $$
+
+Dividerar med 2 i båda led:
+
+$$ x = 6 $$
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 2,
+            question: `En cykeluthyrning har två prisalternativ. I alternativ A betalar man en fast avgift på 60 kr och sedan 15 kr per timme. I alternativ B finns ingen fast avgift, men man betalar 25 kr per timme.<br>a) Efter hur många timmars hyra kostar alternativen lika mycket? Ange svaret i timmar.<br>b) Vilket alternativ är billigast om man hyr cykeln i 4 timmar? Motivera.`,
+            answer: { value: 6, unit: 'h' },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'h' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Låt $t$ vara antalet timmar. Kostnaden i kronor är $60 + 15t$ för alternativ A och $25t$ för alternativ B. Alternativen kostar lika mycket när
+
+$$ 60 + 15t = 25t $$
+
+Subtraherar $15t$ från båda led:
+
+$$ 60 = 10t $$
+
+Dividerar med 10 i båda led:
+
+$$ t = 6 $$
+
+Kontroll: A kostar $60 + 15 \\cdot 6 = 150$ kr och B kostar $25 \\cdot 6 = 150$ kr.
+
+**Svar:** Efter 6 timmar.
+
+**b)** För 4 timmar kostar A $60 + 15 \\cdot 4 = 120$ kr och B $25 \\cdot 4 = 100$ kr.
+
+Det stämmer med a): före 6 timmar har A:s fasta avgift ännu inte hämtats in av det lägre timpriset.
+
+**Svar:** Alternativ B är billigast, 100 kr mot 120 kr.`,
+        },
+        {
+            level: 2,
+            question: `Ella har 250 kr på sitt sparkonto och sätter in 40 kr varje vecka. Omar har 610 kr på sitt konto och tar ut 50 kr varje vecka.<br>a) Efter hur många veckor har de lika mycket pengar på sina konton?<br>b) Hur mycket har var och en då? Ange svaret i kr.`,
+            answer: { value: 4, unit: 'veckor' },
+            delsvar: [
+                { del: 'a', value: 4, unit: 'veckor' },
+                { del: 'b', value: 410, unit: 'kr' },
+            ],
+            solution: `**a)** Låt $v$ vara antalet veckor. Efter $v$ veckor har Ella $250 + 40v$ kr och Omar $610 - 50v$ kr. De har lika mycket när
+
+$$ 250 + 40v = 610 - 50v $$
+
+Adderar $50v$ till båda led:
+
+$$ 250 + 90v = 610 $$
+
+Subtraherar 250 från båda led:
+
+$$ 90v = 360 $$
+
+Dividerar med 90 i båda led:
+
+$$ v = 4 $$
+
+**Svar:** Efter 4 veckor.
+
+**b)** Vi sätter in $v = 4$ i båda uttrycken, som kontroll:
+
+$$ 250 + 40 \\cdot 4 = 250 + 160 = 410 $$
+
+$$ 610 - 50 \\cdot 4 = 610 - 200 = 410 $$
+
+**Svar:** Var och en har 410 kr.`,
+        },
+        {
+            level: 2,
+            question: `Alva och Bilal löser ekvationen $4(x + 2) - x = 3x + 8$.
+
+Alva förenklar och får till slut $8 = 8$. Hon skriver: "Svar: $x = 8$".
+
+Bilal prövar $x = 0$ och ser att båda led blir 8. Han skriver: "Svar: $x = 0$".
+
+Bedöm de två svaren. Vilket är ekvationens rätta svar? Motivera.`,
+            solution: `Vi förenklar vänsterledet:
+
+$$ 4x + 8 - x = 3x + 8 $$
+
+$$ 3x + 8 = 3x + 8 $$
+
+Båda led är samma uttryck. Subtraherar vi $3x$ från båda led försvinner variabeln, och kvar står $8 = 8$, en likhet som är sann. Ekvationen stämmer alltså vilket värde $x$ än har: den har oändligt många lösningar.
+
+**Alva** har räknat rätt, men dragit fel slutsats. Likheten $8 = 8$ handlar inte om $x$ längre, så talet 8 är inget värde på $x$. Den säger att ekvationen är sann för alla $x$. (Råkar $x = 8$ vara en lösning? Ja, men bara som ett av oändligt många tal.)
+
+**Bilal** har hittat en lösning, för $x = 0$ ger $4 \\cdot 2 - 0 = 8$ och $3 \\cdot 0 + 8 = 8$. Men en prövning med ett enda tal kan inte visa att det är den enda lösningen. Till exempel ger $x = 5$ också lika led: $4 \\cdot 7 - 5 = 23$ och $3 \\cdot 5 + 8 = 23$.
+
+Ingen av dem har alltså gett hela svaret.
+
+**Svar:** Ingen av dem har rätt. Ekvationen har oändligt många lösningar, varje tal $x$ är en lösning.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ekvationen $3(x - b) + 2x = ax + 6$ innehåller konstanterna $a$ och $b$.<br>a) Bestäm $a$ och $b$ så att ekvationen får oändligt många lösningar.<br>b) Undersök för vilka värden på $a$ och $b$ ekvationen saknar lösning.`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$a =$' },
+                { del: 'a', value: -2, unit: '', etikett: '$b =$' },
+                { del: 'b' },
+            ],
+            solution: `Vi förenklar vänsterledet:
+
+$$ 3x - 3b + 2x = ax + 6 $$
+
+$$ 5x - 3b = ax + 6 $$
+
+Vi samlar variabeltermerna i vänsterledet och konstanterna i högerledet genom att subtrahera $ax$ och addera $3b$ i båda led:
+
+$$ 5x - ax = 6 + 3b $$
+
+$$ (5 - a)x = 6 + 3b $$
+
+Om $5 - a \\neq 0$ kan vi dividera med $5 - a$ och få exakt en lösning. Om $5 - a = 0$ försvinner variabeln och kvar står likheten $0 = 6 + 3b$.
+
+**a)** Oändligt många lösningar kräver att variabeln försvinner och att den likhet som blir kvar är sann:
+
+$$ 5 - a = 0 \\iff a = 5 $$
+
+$$ 6 + 3b = 0 \\iff b = -2 $$
+
+Kontroll: med $a = 5$ och $b = -2$ blir ekvationen $3(x + 2) + 2x = 5x + 6$, alltså $5x + 6 = 5x + 6$, som gäller för alla $x$.
+
+**Svar:** $a = 5$ och $b = -2$
+
+**b)** Ekvationen saknar lösning när variabeln försvinner men den likhet som blir kvar är falsk, alltså när $a = 5$ och $6 + 3b \\neq 0$, det vill säga $b \\neq -2$.
+
+För alla andra värden på $a$ ($a \\neq 5$) har ekvationen exakt en lösning, $x = \\dfrac{6 + 3b}{5 - a}$, vilket värde $b$ än har.
+
+**Svar:** Ekvationen saknar lösning när $a = 5$ och $b \\neq -2$.`,
+        },
+        {
+            level: 3,
+            question: `Bestäm alla tvåsiffriga tal som är 7 gånger så stora som sin siffersumma. Lös uppgiften algebraiskt och visa att det inte finns några fler.`,
+            solution: `Låt talets tiotalssiffra vara $a$ och entalssiffran $b$. Då är $a$ ett heltal från 1 till 9 (talet är tvåsiffrigt) och $b$ ett heltal från 0 till 9.
+
+Talet har värdet $10a + b$ och siffersumman $a + b$. Villkoret ger ekvationen
+
+$$ 10a + b = 7(a + b) $$
+
+$$ 10a + b = 7a + 7b $$
+
+Subtraherar $7a$ och $b$ från båda led:
+
+$$ 3a = 6b $$
+
+Dividerar med 3 i båda led:
+
+$$ a = 2b $$
+
+Tiotalssiffran ska alltså vara dubbelt så stor som entalssiffran. Eftersom $a \\geq 1$ måste $b \\geq 1$, och eftersom $a = 2b \\leq 9$ måste $b \\leq 4$. De enda möjligheterna är därför $b = 1, 2, 3, 4$, som ger $a = 2, 4, 6, 8$ och talen 21, 42, 63 och 84.
+
+Kontroll: $7 \\cdot (2 + 1) = 21$, $7 \\cdot (4 + 2) = 42$, $7 \\cdot (6 + 3) = 63$ och $7 \\cdot (8 + 4) = 84$.
+
+Ekvationen $a = 2b$ måste gälla för varje tal som uppfyller villkoret, och vi har gått igenom alla siffror som gör det. Därför finns inga fler tal.
+
+**Svar:** 21, 42, 63 och 84`,
+        },
+        {
+            level: 3,
+            question: `Två ljus tänds samtidigt. Ljus A är 24 cm långt och brinner ned 1,5 cm per timme. Ljus B är 18 cm långt och brinner ned 0,9 cm per timme.
+
+<svg viewBox="0 0 300 190" width="438" height="277" style="display:block;margin:16px auto;max-width:100%;height:auto" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Två ljus på ett bord. Ljus A är 24 cm och ljus B är 18 cm långt."><rect x="20" y="165" width="260" height="8" rx="2" fill="#8a6a44" stroke="#0f1620" stroke-width="1"/><rect x="73" y="45" width="24" height="120" fill="#f3e3c3" stroke="#0f1620" stroke-width="1"/><rect x="188" y="75" width="34" height="90" fill="#f3e3c3" stroke="#0f1620" stroke-width="1"/><line x1="85" y1="45" x2="85" y2="38" stroke="#0f1620" stroke-width="1.4"/><line x1="205" y1="75" x2="205" y2="68" stroke="#0f1620" stroke-width="1.4"/><path d="M85 17 Q94 30 85 40 Q76 30 85 17 Z" fill="#f0b43c" stroke="#c8324a" stroke-width="1"/><path d="M205 47 Q214 60 205 70 Q196 60 205 47 Z" fill="#f0b43c" stroke="#c8324a" stroke-width="1"/><g stroke="#0f1620" stroke-width="1"><line x1="58" y1="49" x2="58" y2="161"/><line x1="54" y1="45" x2="62" y2="45"/><line x1="54" y1="165" x2="62" y2="165"/><line x1="173" y1="79" x2="173" y2="161"/><line x1="169" y1="75" x2="177" y2="75"/><line x1="169" y1="165" x2="177" y2="165"/></g><g fill="#0f1620"><polygon points="58,45 55,52 61,52"/><polygon points="58,165 55,158 61,158"/><polygon points="173,75 170,82 176,82"/><polygon points="173,165 170,158 176,158"/></g><text x="52" y="110" font-size="13" fill="#0f1620" text-anchor="end">24 cm</text><text x="167" y="125" font-size="13" fill="#0f1620" text-anchor="end">18 cm</text><text x="85" y="187" font-size="13" fill="#0f1620" text-anchor="middle">A</text><text x="205" y="187" font-size="13" fill="#0f1620" text-anchor="middle">B</text></svg>
+
+Undersök om det någon gång, medan båda ljusen brinner, gäller att det ena ljuset är exakt dubbelt så långt som det andra. Ange i så fall efter hur många timmar.`,
+            answer: { value: 14.3, unit: 'h', tol: 0.01 },
+            solution: `Låt $t$ vara tiden i timmar efter att ljusen tändes. Längderna i cm är då
+
+$$ \\text{A: } 24 - 1{,}5t \\qquad \\text{B: } 18 - 0{,}9t $$
+
+Ljus A har brunnit ned när $24 - 1{,}5t = 0$, alltså efter $t = \\dfrac{24}{1{,}5} = 16$ timmar. Ljus B räcker i $\\dfrac{18}{0{,}9} = 20$ timmar. Båda brinner alltså bara när $0 \\leq t < 16$, och en lösning utanför det intervallet duger inte.
+
+Det finns två fall, eftersom uppgiften inte säger vilket ljus som är det längre.
+
+**Fall 1: A är dubbelt så långt som B.**
+
+$$ 24 - 1{,}5t = 2(18 - 0{,}9t) $$
+
+$$ 24 - 1{,}5t = 36 - 1{,}8t $$
+
+Adderar $1{,}8t$ till båda led:
+
+$$ 24 + 0{,}3t = 36 $$
+
+Subtraherar 24 från båda led:
+
+$$ 0{,}3t = 12 $$
+
+Dividerar med $0{,}3$ i båda led:
+
+$$ t = \\frac{12}{0{,}3} = 40 $$
+
+Efter 40 timmar har båda ljusen brunnit ned för länge sedan, så lösningen förkastas. (Uttrycken för längderna gäller bara så länge ljusen brinner.) Fall 1 inträffar alltså aldrig.
+
+**Fall 2: B är dubbelt så långt som A.**
+
+$$ 18 - 0{,}9t = 2(24 - 1{,}5t) $$
+
+$$ 18 - 0{,}9t = 48 - 3t $$
+
+Adderar $3t$ till båda led:
+
+$$ 18 + 2{,}1t = 48 $$
+
+Subtraherar 18 från båda led:
+
+$$ 2{,}1t = 30 $$
+
+Dividerar med $2{,}1$ i båda led:
+
+$$ t = \\frac{30}{2{,}1} \\approx 14{,}29 $$
+
+Det ligger före $t = 16$, så båda ljusen brinner fortfarande. Kontroll: A är då $24 - 1{,}5 \\cdot 14{,}29 \\approx 2{,}57$ cm och B är $18 - 0{,}9 \\cdot 14{,}29 \\approx 5{,}14$ cm, dubbelt så långt.
+
+Rimlighet: B är från början kortare men brinner långsammare, så B blir till slut längre än A. Strax innan A brunnit ned är A mycket kort, och då är det rimligt att B hinner bli dubbelt så långt.
+
+**Svar:** Ja, efter cirka 14,3 timmar är ljus B dubbelt så långt som ljus A. Ljus A blir aldrig dubbelt så långt som B.`,
+        },
+        {
+            level: 3,
+            question: `I ekvationen $kx + 3 = 2x + 9$ är $k$ ett heltal. Bestäm alla värden på $k$ som gör att ekvationen har en lösning $x$ som är ett heltal.`,
+            solution: `Vi samlar variabeltermerna i vänsterledet och konstanterna i högerledet genom att subtrahera $2x$ och 3 från båda led:
+
+$$ kx - 2x = 9 - 3 $$
+
+$$ (k - 2)x = 6 $$
+
+Om $k = 2$ blir vänsterledet $0 \\cdot x = 0$ och ekvationen säger $0 = 6$, som är falskt. Då saknas lösning, så $k = 2$ duger inte.
+
+Om $k \\neq 2$ kan vi dividera med $k - 2$:
+
+$$ x = \\frac{6}{k - 2} $$
+
+Eftersom $k$ är ett heltal är också $k - 2$ ett heltal. Kvoten är ett heltal precis när $k - 2$ är en delare till 6, positiv eller negativ:
+
+$$ k - 2 \\in \\{-6,\\ -3,\\ -2,\\ -1,\\ 1,\\ 2,\\ 3,\\ 6\\} $$
+
+Vi adderar 2 till varje delare:
+
+$$ k \\in \\{-4,\\ -1,\\ 0,\\ 1,\\ 3,\\ 4,\\ 5,\\ 8\\} $$
+
+Motsvarande lösningar är $x = -1, -2, -3, -6, 6, 3, 2, 1$. Till exempel ger $k = 5$ ekvationen $5x + 3 = 2x + 9$, som har lösningen $x = 2$.
+
+Andra heltal $k$ ger en nämnare som inte delar 6, och då blir $x$ inget heltal. Därför finns inga fler värden.
+
+**Svar:** $k = -4,\\ -1,\\ 0,\\ 1,\\ 3,\\ 4,\\ 5$ eller $8$`,
+        },
+        {
+            level: 3,
+            question: `Mira är i dag tre gånger så gammal som sin lillebror Elias.<br>a) Visa att Mira om några år är dubbelt så gammal som Elias, och att antalet år dit är lika med Elias ålder i dag, hur gammal han än är.<br>b) Anta i stället att Mira i dag är $k$ gånger så gammal som Elias, där $k > 2$. Efter hur många år är hon dubbelt så gammal som han? Svara med ett uttryck i $k$ och Elias ålder $e$ i dag.<br>c) Vad betyder uttrycket i b) om $k = 1{,}5$?`,
+            solution: `**a)** Låt Elias vara $e$ år i dag. Då är Mira $3e$ år. Om $n$ år är Elias $e + n$ år och Mira $3e + n$ år. Mira är då dubbelt så gammal som Elias när
+
+$$ 3e + n = 2(e + n) $$
+
+Vi multiplicerar in 2 i parentesen:
+
+$$ 3e + n = 2e + 2n $$
+
+Variabeln $n$ står i båda led. Vi subtraherar $n$ (minst koefficient) från båda led:
+
+$$ 3e + n - n = 2e + 2n - n $$
+
+$$ 3e = 2e + n $$
+
+Subtraherar $2e$ från båda led:
+
+$$ 3e - 2e = 2e + n - 2e $$
+
+$$ e = n $$
+
+Ekvationen har alltså lösningen $n = e$ vilket värde $e$ än har. Antalet år tills Mira är dubbelt så gammal är lika med Elias ålder i dag.
+
+Kontroll med ett exempel: är Elias 5 år är Mira 15 år. Om 5 år är de 10 och 20 år, och 20 är dubbelt så mycket som 10.
+
+**Svar:** Om $e$ år är Mira dubbelt så gammal som Elias, där $e$ är Elias ålder i dag. Det gäller för varje ålder $e$.
+
+**b)** Nu är Mira $ke$ år i dag och $ke + n$ år om $n$ år. Villkoret blir
+
+$$ ke + n = 2(e + n) $$
+
+$$ ke + n = 2e + 2n $$
+
+Subtraherar $n$ från båda led:
+
+$$ ke + n - n = 2e + 2n - n $$
+
+$$ ke = 2e + n $$
+
+Subtraherar $2e$ från båda led:
+
+$$ ke - 2e = 2e + n - 2e $$
+
+$$ ke - 2e = n $$
+
+Vi bryter ut $e$ i vänsterledet:
+
+$$ n = (k - 2)e $$
+
+Eftersom $k > 2$ är $k - 2$ positivt, så $n$ är ett positivt antal år. Med $k = 3$ ger uttrycket $n = (3 - 2)e = e$, samma svar som i a).
+
+**Svar:** Efter $(k - 2)e$ år.
+
+**c)** Med $k = 1{,}5$ blir
+
+$$ n = (1{,}5 - 2)e = -0{,}5e $$
+
+Antalet år är negativt. Det betyder att Mira inte blir dubbelt så gammal som Elias i framtiden: hon *var* det för $0{,}5e$ år sedan, alltså när Elias var hälften så gammal som i dag.
+
+Kontroll: är Elias 10 år är Mira 15 år. För 5 år sedan var de 5 och 10 år, och 10 är dubbelt så mycket som 5. Efter det minskar kvoten mellan åldrarna, så Mira blir aldrig dubbelt så gammal igen.
+
+**Svar:** Mira var dubbelt så gammal som Elias för $0{,}5e$ år sedan, när Elias var hälften så gammal som i dag. Det inträffar aldrig i framtiden.`,
         },
     ],
 
@@ -97340,7 +100312,7 @@ $$ x = \\frac{84}{12} = 7 $$
             answer: { value: 6, unit: '' },
             solution: `Nämnarna ger $x \\neq 0$.
 
-Korsvis multiplikation — täljaren i ena bråket gånger nämnaren i det andra:
+Vi multiplicerar korsvis, täljaren i ena bråket gånger nämnaren i det andra:
 
 $$ 10 \\cdot x = 5 \\cdot 12 $$
 
@@ -97357,19 +100329,19 @@ $$ x = 6 $$
                 `Talet 130 är inte delbart med 0`,
                 `Det är bara en tradition utan matematisk betydelse`,
                 `Ekvationer får aldrig ha lösningen 0`,
-                `Division med 0 är inte definierat — nämnaren får aldrig bli 0`,
+                `Division med 0 är inte definierat, så nämnaren får aldrig bli 0`,
             ],
             correct: 3,
-            solution: `Om $x = 0$ blir nämnaren $3x = 0$, och division med 0 är inte definierat. Därför måste vi utesluta det värdet INNAN vi löser ekvationen — och kontrollera att lösningen vi får inte är ett förbjudet värde.
+            solution: `Om $x = 0$ blir nämnaren $3x = 0$, och division med 0 är inte definierat. Därför måste vi utesluta det värdet INNAN vi löser ekvationen, och kontrollera att lösningen vi får inte är ett förbjudet värde.
 
-**Svar:** Division med 0 är inte definierat — nämnaren får aldrig bli 0.`,
+**Svar:** Division med 0 är inte definierat, så nämnaren får aldrig bli 0.`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
             level: 2,
             question: `Lös ekvationen $\\dfrac{x}{2} + \\dfrac{1}{3} = \\dfrac{3}{4}$. Svara i decimalform.`,
             answer: { value: 0.83, unit: '', tol: 0.02 },
-            solution: `Minsta talet som är delbart med 2, 3 och 4 är 12 — multiplicera båda led med MGN = 12:
+            solution: `Minsta talet som är delbart med 2, 3 och 4 är 12. Multiplicera båda led med MGN = 12:
 
 $$ \\frac{12x}{2} + \\frac{12 \\cdot 1}{3} = \\frac{12 \\cdot 3}{4} $$
 
@@ -97385,7 +100357,7 @@ $$ x = \\frac{5}{6} \\approx 0{,}83 $$
             level: 2,
             question: `Lös ekvationen $\\dfrac{4}{5x} - \\dfrac{1}{10x} = \\dfrac{1}{2}$. Svara i decimalform.`,
             answer: { value: 1.4, unit: '', tol: 0.01 },
-            solution: `Nämnarna ger $x \\neq 0$. MGN måste vara delbar med $5x$, $10x$ och 2 — MGN = $10x$.
+            solution: `Nämnarna ger $x \\neq 0$. MGN måste vara delbar med $5x$, $10x$ och 2, så MGN = $10x$.
 
 Multiplicera varje täljare med $10x$:
 
@@ -97817,6 +100789,244 @@ Elias har rätt i att $2x < 2(x + 3)$ för alla $x$. Men slutsatsen "då är br�
 
 **Generell slutsats:** ett bråk med variabel i nämnaren byter beteende där nämnaren byter tecken. Undersök alltid båda sidor om det förbjudna värdet innan du drar slutsatser om "aldrig" eller "alltid".`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Ekvationen $\\dfrac{x + 3}{x - 5} = 2$ har $x$ i nämnaren.<br>a) Vilket värde får $x$ inte anta?<br>b) Lös ekvationen.`,
+            answer: { value: 13, unit: '' },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$x \\neq$' },
+                { del: 'b', value: 13, unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Nämnaren $x - 5$ får inte vara 0. Den blir 0 när $x = 5$, så $x \\neq 5$.
+
+**Svar:** $x$ får inte vara 5.
+
+**b)** En bråkterm i ena ledet och ingen i det andra. Täljaren är lika med produkten av kvoten och nämnaren:
+
+$$ x + 3 = 2(x - 5) $$
+
+$$ x + 3 = 2x - 10 $$
+
+Subtraherar $x$ från båda led:
+
+$$ 3 = x - 10 $$
+
+Adderar 10 till båda led:
+
+$$ 13 = x $$
+
+Lösningen $x = 13$ är inte det förbjudna värdet 5, så den godtas. Kontroll: $\\dfrac{13 + 3}{13 - 5} = \\dfrac{16}{8} = 2$.
+
+**Svar:** $x = 13$`,
+        },
+        {
+            level: 1,
+            question: `Vilket värde på $x$ är inte tillåtet i ekvationen $\\dfrac{7}{2x - 8} = 3$?`,
+            choices: [
+                `$x = 0$`,
+                `$x = 4$`,
+                `$x = -4$`,
+                `$x = 8$`,
+            ],
+            correct: 1,
+            solution: `Nämnaren $2x - 8$ får inte bli 0. Vi tar reda på när den blir 0:
+
+$$ 2x - 8 = 0 $$
+
+Adderar 8 till båda led:
+
+$$ 2x = 8 $$
+
+Dividerar med 2 i båda led:
+
+$$ x = 4 $$
+
+Med $x = 4$ blir nämnaren $2 \\cdot 4 - 8 = 0$, och division med 0 är inte definierat. Att $x = 0$ är förbjudet gäller bara när nämnaren är just $x$ eller en multipel av $x$, som $3x$.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            question: `Några kompisar delar lika på en nota på 360 kr. Var och en betalar 45 kr. Ställ upp en ekvation med antalet kompisar $x$ i nämnaren och lös den. Hur många är kompisarna?`,
+            answer: { value: 8, unit: 'personer' },
+            solution: `Varje persons andel är notan delad med antalet personer:
+
+$$ \\frac{360}{x} = 45 $$
+
+Nämnaren ger $x \\neq 0$, och antalet personer är förstås ett positivt heltal.
+
+Täljaren är lika med produkten av kvoten och nämnaren:
+
+$$ 360 = 45x $$
+
+Dividerar med 45 i båda led:
+
+$$ x = \\frac{360}{45} = 8 $$
+
+Kontroll: $8 \\cdot 45 = 360$ kr. Det stämmer.
+
+**Svar:** Kompisarna är 8 personer.`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $\\dfrac{3}{x + 2} = \\dfrac{9}{15}$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Nämnaren $x + 2$ får inte vara 0, så $x \\neq -2$.
+
+En bråkterm i varje led, så vi multiplicerar korsvis: täljaren i det ena bråket gånger nämnaren i det andra.
+
+$$ 9(x + 2) = 3 \\cdot 15 $$
+
+$$ 9x + 18 = 45 $$
+
+Subtraherar 18 från båda led:
+
+$$ 9x = 27 $$
+
+Dividerar med 9 i båda led:
+
+$$ x = 3 $$
+
+Lösningen är inte det förbjudna värdet $-2$. Kontroll: $\\dfrac{3}{3 + 2} = \\dfrac{3}{5}$ och $\\dfrac{9}{15} = \\dfrac{3}{5}$.
+
+**Svar:** $x = 3$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationen $\\dfrac{x}{4} - \\dfrac{x}{6} = \\dfrac{5}{3}$.`,
+            answer: { value: 20, unit: '' },
+            solution: `Ekvationen har tre bråktermer. Nämnarna är 4, 6 och 3, och det minsta tal som är delbart med alla tre är 12. Vi multiplicerar båda led med MGN = 12:
+
+$$ \\frac{12x}{4} - \\frac{12x}{6} = \\frac{12 \\cdot 5}{3} $$
+
+$$ 3x - 2x = 20 $$
+
+$$ x = 20 $$
+
+Kontroll: $\\dfrac{20}{4} - \\dfrac{20}{6} = 5 - \\dfrac{10}{3} = \\dfrac{15}{3} - \\dfrac{10}{3} = \\dfrac{5}{3}$. Det stämmer.
+
+**Svar:** $x = 20$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $\\dfrac{4}{x - 1} - \\dfrac{1}{2} = \\dfrac{3}{x - 1}$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Nämnaren $x - 1$ får inte vara 0, så $x \\neq 1$.
+
+Ekvationen har tre bråktermer. Nämnarna är $x - 1$, 2 och $x - 1$, så MGN = $2(x - 1)$. Vi multiplicerar varje täljare med $2(x - 1)$:
+
+$$ \\frac{2(x - 1) \\cdot 4}{x - 1} - \\frac{2(x - 1) \\cdot 1}{2} = \\frac{2(x - 1) \\cdot 3}{x - 1} $$
+
+$$ 8 - (x - 1) = 6 $$
+
+Minustecknet framför parentesen byter tecken på båda termerna i parentesen:
+
+$$ 8 - x + 1 = 6 $$
+
+$$ 9 - x = 6 $$
+
+Adderar $x$ till båda led:
+
+$$ 9 = 6 + x $$
+
+Subtraherar 6 från båda led:
+
+$$ 3 = x $$
+
+Lösningen är inte det förbjudna värdet 1. Kontroll: VL $= \\dfrac{4}{2} - \\dfrac{1}{2} = \\dfrac{3}{2}$ och HL $= \\dfrac{3}{2}$. Det stämmer.
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $\\dfrac{2x - 1}{x + 1} = \\dfrac{2x + 3}{x + 4}$. Svara i decimalform.`,
+            answer: { value: 3.5, unit: '' },
+            solution: `Nämnarna får inte bli 0: $x + 1 \\neq 0$ och $x + 4 \\neq 0$, alltså $x \\neq -1$ och $x \\neq -4$.
+
+En bråkterm i varje led, så vi multiplicerar korsvis:
+
+$$ (2x - 1)(x + 4) = (2x + 3)(x + 1) $$
+
+Vi multiplicerar ut parenteserna i båda led:
+
+$$ 2x^2 + 8x - x - 4 = 2x^2 + 2x + 3x + 3 $$
+
+$$ 2x^2 + 7x - 4 = 2x^2 + 5x + 3 $$
+
+Subtraherar $2x^2$ från båda led. Då försvinner $x^2$-termerna och ekvationen blir linjär:
+
+$$ 7x - 4 = 5x + 3 $$
+
+Subtraherar $5x$ från båda led:
+
+$$ 2x - 4 = 3 $$
+
+Adderar 4 till båda led:
+
+$$ 2x = 7 $$
+
+Dividerar med 2 i båda led:
+
+$$ x = \\frac{7}{2} = 3{,}5 $$
+
+Lösningen är inget av de förbjudna värdena. Kontroll: VL $= \\dfrac{6}{4{,}5} \\approx 1{,}33$ och HL $= \\dfrac{10}{7{,}5} \\approx 1{,}33$.
+
+**Svar:** $x = 3{,}5$`,
+        },
+        {
+            level: 2,
+            question: `Lisa köper äpplen för 84 kr. Pelle köper 2 kg mer av samma sorts äpplen och betalar 126 kr. Lisa köpte $x$ kg. Ställ upp en ekvation och bestäm hur många kilogram äpplen Lisa köpte.`,
+            answer: { value: 4, unit: 'kg' },
+            solution: `Kilopriset är priset delat med antalet kilogram. Lisas kilopris är $\\dfrac{84}{x}$ kr/kg och Pelles är $\\dfrac{126}{x + 2}$ kr/kg. Äpplena är av samma sort, så kilopriserna är lika:
+
+$$ \\frac{84}{x} = \\frac{126}{x + 2} $$
+
+Nämnarna ger $x \\neq 0$ och $x \\neq -2$, och en massa är dessutom positiv.
+
+En bråkterm i varje led, så vi multiplicerar korsvis:
+
+$$ 84(x + 2) = 126x $$
+
+$$ 84x + 168 = 126x $$
+
+Subtraherar $84x$ från båda led:
+
+$$ 168 = 42x $$
+
+Dividerar med 42 i båda led:
+
+$$ x = 4 $$
+
+Kontroll: Lisa betalar $\\dfrac{84}{4} = 21$ kr/kg och Pelle $\\dfrac{126}{6} = 21$ kr/kg. Det stämmer, och Pelles 6 kg är 2 kg mer än Lisas 4 kg.
+
+**Svar:** Lisa köpte 4 kg äpplen.`,
+        },
+        {
+            level: 2,
+            question: `Man multiplicerar båda led i ekvationen $\\dfrac{5}{2x} - \\dfrac{1}{3} = \\dfrac{7}{6x}$ med MGN. Vilken ekvation får man då?`,
+            choices: [
+                `$5 - 2x = 7$`,
+                `$15 - 6x = 7$`,
+                `$15 - 2x = 7$`,
+                `$15 - 2x = 42x$`,
+            ],
+            correct: 2,
+            solution: `Nämnarna är $2x$, 3 och $6x$, så $x \\neq 0$. MGN ska vara delbart med alla tre nämnarna, och det minsta sådana uttrycket är $6x$. Vi multiplicerar varje täljare med $6x$:
+
+$$ \\frac{6x \\cdot 5}{2x} - \\frac{6x \\cdot 1}{3} = \\frac{6x \\cdot 7}{6x} $$
+
+$$ 3 \\cdot 5 - 2x \\cdot 1 = 7 $$
+
+$$ 15 - 2x = 7 $$
+
+Ekvationen kan sedan lösas: $8 = 2x$, alltså $x = 4$.
+
+De andra alternativen kommer av vanliga misstag: att glömma att multiplicera en term (5 i stället för 15), att multiplicera med $6x$ men dividera fel ($6x$ i stället för $2x$) eller att multiplicera högerledet med $6x$ men glömma att förkorta bort nämnaren.
+
+**Svar:** $15 - 2x = 7$`,
+        },
     ],
 
     'ma1c-2.8': [
@@ -97863,7 +101073,7 @@ $$ x = 26 $$
 
 $$ x + (x + 5) = 31 $$
 
-(Lösningen blir $2x + 5 = 31$, det vill säga $x = 13$ — Moa är 13 år och brodern 18 år.)
+(Lösningen blir $2x + 5 = 31$, det vill säga $x = 13$. Moa är 13 år och brodern 18 år.)
 
 **Svar:** $x + (x + 5) = 31$`,
         },
@@ -97872,7 +101082,7 @@ $$ x + (x + 5) = 31 $$
             level: 2,
             question: `Tre syskon delar på 2 700 kr. Mellanbarnet får dubbelt så mycket som yngsta barnet, och äldsta barnet får 200 kr mer än mellanbarnet. Hur mycket får yngsta barnet?`,
             answer: { value: 500, unit: 'kr' },
-            solution: `**Översätt.** Yngsta barnets belopp efterfrågas — kalla det $x$. Då får mellanbarnet $2x$ och äldsta barnet $2x + 200$.
+            solution: `**Översätt.** Yngsta barnets belopp efterfrågas, så vi kallar det $x$. Då får mellanbarnet $2x$ och äldsta barnet $2x + 200$.
 
 $$ x + 2x + (2x + 200) = 2\\ 700 $$
 
@@ -97884,7 +101094,7 @@ $$ 5x = 2\\ 500 $$
 
 $$ x = 500 $$
 
-**Tolka och svara.** 500 kr av 2 700 kr är rimligt (mellanbarnet får 1 000 kr och äldsta 1 200 kr — kontroll: $500 + 1\\ 000 + 1\\ 200 = 2\\ 700$).
+**Tolka och svara.** 500 kr av 2 700 kr är rimligt (mellanbarnet får 1 000 kr och äldsta 1 200 kr. Kontroll: $500 + 1\\ 000 + 1\\ 200 = 2\\ 700$).
 
 **Svar:** 500 kr`,
         },
@@ -97892,7 +101102,7 @@ $$ x = 500 $$
             level: 2,
             question: `En rektangel har omkretsen 54 cm. Basen är 3 cm längre än höjden. Hur lång är höjden?`,
             answer: { value: 12, unit: 'cm' },
-            solution: `**Översätt.** Höjden efterfrågas — kalla den $x$ cm. Då är basen $(x + 3)$ cm. Omkretsen är två baser plus två höjder:
+            solution: `**Översätt.** Höjden efterfrågas, så vi kallar den $x$ cm. Då är basen $(x + 3)$ cm. Omkretsen är två baser plus två höjder:
 
 $$ 2x + 2(x + 3) = 54 $$
 
@@ -97904,18 +101114,18 @@ $$ 4x = 48 $$
 
 $$ x = 12 $$
 
-**Tolka och svara.** Höjden är 12 cm och basen 15 cm — omkretsen blir $2 \\cdot 12 + 2 \\cdot 15 = 54$ cm. Rimligt!
+**Tolka och svara.** Höjden är 12 cm och basen 15 cm, och omkretsen blir $2 \\cdot 12 + 2 \\cdot 15 = 54$ cm. Rimligt!
 
 **Svar:** 12 cm`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Farfar är i dag 6 gånger så gammal som sitt barnbarn. Om 8 år är han 4 gånger så gammal som barnbarnet. Hur gammalt är barnbarnet i dag?`,
             answer: { value: 12, unit: 'år' },
-            solution: `**Insikten:** båda personernas åldrar ändras med tiden — villkoret "om 8 år" måste läggas på BÅDA åldrarna.
+            solution: `**Insikten:** båda personernas åldrar ändras med tiden, så villkoret "om 8 år" måste läggas på BÅDA åldrarna.
 
-**Översätt.** Barnbarnets ålder i dag efterfrågas — kalla den $x$ år. Farfar är då $6x$ år. Om 8 år är barnbarnet $(x + 8)$ år och farfar $(6x + 8)$ år, och då gäller
+**Översätt.** Barnbarnets ålder i dag efterfrågas, så vi kallar den $x$ år. Farfar är då $6x$ år. Om 8 år är barnbarnet $(x + 8)$ år och farfar $(6x + 8)$ år, och då gäller
 
 $$ 6x + 8 = 4(x + 8) $$
 
@@ -97929,11 +101139,11 @@ $$ 2x + 8 = 32 $$
 
 $$ 2x = 24 \\qquad x = 12 $$
 
-**Tolka och svara.** Barnbarnet är 12 år och farfar $6 \\cdot 12 = 72$ år. Om 8 år: 20 respektive 80 år — och $80 = 4 \\cdot 20$. Stämmer!
+**Tolka och svara.** Barnbarnet är 12 år och farfar $6 \\cdot 12 = 72$ år. Om 8 år: 20 respektive 80 år, och $80 = 4 \\cdot 20$. Stämmer!
 
 **Svar:** Barnbarnet är 12 år.
 
-**Generell slutsats:** i åldersproblem åldras alla lika mycket — addera tidsförskjutningen till varje persons uttryck innan villkoret ställs upp.`,
+**Generell slutsats:** i åldersproblem åldras alla lika mycket. Addera tidsförskjutningen till varje persons uttryck innan villkoret ställs upp.`,
         },
         {
             level: 3,
@@ -97964,7 +101174,7 @@ Insikten är att välja $x$ som den andel som **båda** förhållandena nämner.
 **Generell slutsats:** i en kedja av förhållanden väljs beteckningen för den storhet som förekommer i båda leden, eller så skrivs kedjan om till ett enda förhållande $a:b:c$ och delarna kallas $ak$, $bk$ och $ck$.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Emma startar en löprunda och håller hastigheten 10 km/h. Tolv minuter senare startar Hanna från samma plats och springer samma väg med hastigheten 12 km/h.<br>a) Hur lång tid efter sin egen start hinner Hanna ikapp Emma?<br>b) Hur långt från startplatsen sker det?<br>c) Rundan är 10 km lång. Hinner Hanna ikapp Emma innan rundan är slut? Motivera med ditt svar i b).`,
             answer: { value: 1, unit: 'h' },
             delsvar: [
@@ -98169,6 +101379,338 @@ Täljaren är lika med produkten av kvoten och nämnaren: $4\\,800 = 0 \\cdot n 
 
 **Generell slutsats:** en kostnad per person med en fast del blir $\\dfrac{\\text{fast kostnad}}{n} + \\text{rörlig kostnad}$. Den närmar sig den rörliga kostnaden när $n$ växer men når den aldrig.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `En bil kör 210 km med medelhastigheten 84 km/h. Hur många minuter tar resan?`,
+            answer: { value: 150, unit: 'min' },
+            solution: `**1. Översätt.** Tiden efterfrågas, så vi kallar den $t$ timmar. Hastigheten är i km/h, så vi räknar först tiden i timmar och gör om till minuter på slutet. Sträckan är hastigheten gånger tiden, $s = v \\cdot t$:
+
+$$ 84t = 210 $$
+
+**2. Lös ekvationen.** Dividerar med 84 i båda led:
+
+$$ \\frac{84t}{84} = \\frac{210}{84} $$
+
+$$ t = 2{,}5 $$
+
+**3. Tolka och svara.** Resan tar 2,5 timmar. En timme är 60 minuter, så det blir $2{,}5 \\cdot 60 = 150$ minuter, alltså 2 timmar och 30 minuter. Kontroll: $84 \\cdot 2{,}5 = 210$ km. Rimligt: på 2 timmar kommer bilen 168 km, och det är en bit kvar till 210 km.
+
+**Svar:** 150 minuter`,
+        },
+        {
+            level: 1,
+            question: `Om ett tal multipliceras med 4 och sedan minskas med 9 blir resultatet 35. Vilket är talet?`,
+            answer: { value: 11, unit: '' },
+            solution: `**1. Översätt.** Talet efterfrågas, så vi kallar det $x$. Multiplicerat med 4 blir det $4x$, och minskat med 9 blir det $4x - 9$:
+
+$$ 4x - 9 = 35 $$
+
+**2. Lös ekvationen.** Adderar 9 till båda led:
+
+$$ 4x = 44 $$
+
+Dividerar med 4 i båda led:
+
+$$ x = 11 $$
+
+**3. Tolka och svara.** Kontroll: $4 \\cdot 11 - 9 = 44 - 9 = 35$.
+
+**Svar:** Talet är 11.`,
+        },
+        {
+            level: 1,
+            question: `Ines har sparat 1 250 kr och cyklar 4 km till stan för att handla. I bokhandeln köper hon en bok för 189 kr och tre likadana t-shirtar. Hon betalar 456 kr för allt. Vad kostar en t-shirt?`,
+            answer: { value: 89, unit: 'kr' },
+            solution: `**Rensa texten.** Frågan gäller priset för en t-shirt. Det som behövs är: en bok för 189 kr, tre likadana t-shirtar och 456 kr för allt. Talen 1 250 kr (det hon har sparat) och 4 km behövs inte.
+
+**1. Översätt.** Låt $x$ vara priset för en t-shirt i kronor. Tre t-shirtar kostar $3x$, och med boken blir det 456 kr:
+
+$$ 3x + 189 = 456 $$
+
+**2. Lös ekvationen.** Subtraherar 189 från båda led:
+
+$$ 3x = 267 $$
+
+Dividerar med 3 i båda led:
+
+$$ x = 89 $$
+
+**3. Tolka och svara.** Kontroll: $3 \\cdot 89 + 189 = 267 + 189 = 456$ kr.
+
+**Svar:** 89 kr`,
+        },
+        {
+            level: 1,
+            question: `En buss kör 48 km på 40 minuter. Låt $v$ vara bussens medelhastighet i km/h. Vilken ekvation ger rätt värde på $v$?`,
+            choices: [
+                `$40v = 48$`,
+                `$\\dfrac{2}{3}v = 48$`,
+                `$48v = 40$`,
+                `$v = \\dfrac{40}{48}$`,
+            ],
+            correct: 1,
+            solution: `Sträckan är hastigheten gånger tiden, $s = v \\cdot t$. Hastigheten ska vara i km/h, så tiden måste skrivas i timmar:
+
+$$ 40\\ \\text{min} = \\frac{40}{60}\\ \\text{h} = \\frac{2}{3}\\ \\text{h} $$
+
+Sträckan 48 km ger då
+
+$$ \\frac{2}{3}v = 48 $$
+
+Ekvationen $40v = 48$ räknar tiden i minuter, och då blir $v$ en hastighet i km per minut, inte i km/h. Löser vi den rätta ekvationen får vi $v = 48 \\cdot \\dfrac{3}{2} = 72$ km/h, vilket är rimligt för en buss.
+
+**Svar:** $\\dfrac{2}{3}v = 48$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Summan av tre på varandra följande jämna tal är 138. Vilket är det största av talen?`,
+            answer: { value: 48, unit: '' },
+            solution: `**1. Översätt.** Två jämna tal som följer på varandra skiljer sig med 2. Vi låter $x$ vara det minsta talet. Då är de andra två $x + 2$ och $x + 4$:
+
+$$ x + (x + 2) + (x + 4) = 138 $$
+
+**2. Lös ekvationen.**
+
+$$ 3x + 6 = 138 $$
+
+Subtraherar 6 från båda led:
+
+$$ 3x = 132 $$
+
+Dividerar med 3 i båda led:
+
+$$ x = 44 $$
+
+**3. Tolka och svara.** $x$ var det minsta talet, men frågan gäller det största. Talen är 44, 46 och 48. Kontroll: $44 + 46 + 48 = 138$.
+
+**Svar:** Det största talet är 48.`,
+        },
+        {
+            level: 2,
+            question: `Alva och Jonas bor 63 km från varandra, Alva i A och Jonas i B. De startar samtidigt och cyklar mot varandra längs samma väg. Alva håller medelhastigheten 16 km/h och Jonas 26 km/h.
+
+<svg viewBox="0 0 440 124" width="642" height="181" style="display:block;margin:16px auto;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En väg mellan orterna A och B, 63 km lång. Från A pekar en pil åt höger märkt Alva, 16 km/h, och från B pekar en längre pil åt vänster märkt Jonas, 26 km/h."><rect x="44" y="64" width="352" height="14" rx="2" fill="#ddd3c0"/><line x1="52" y1="71" x2="388" y2="71" stroke="#f7f2e8" stroke-width="1.6" stroke-dasharray="8 7"/><circle cx="44" cy="71" r="7" fill="#0f1620"/><circle cx="396" cy="71" r="7" fill="#0f1620"/><text x="31" y="76" font-size="15" font-weight="600" fill="#0f1620" text-anchor="end">A</text><text x="409" y="76" font-size="15" font-weight="600" fill="#0f1620" text-anchor="start">B</text><line x1="52" y1="48" x2="106" y2="48" stroke="#1f5fa8" stroke-width="3" stroke-linecap="butt"/><polygon points="106,42 116,48 106,54" fill="#1f5fa8"/><text x="84" y="34" font-size="13" fill="#1f5fa8" text-anchor="middle">Alva, 16 km/h</text><line x1="388" y1="48" x2="294" y2="48" stroke="#b5432f" stroke-width="3" stroke-linecap="butt"/><polygon points="294,42 284,48 294,54" fill="#b5432f"/><text x="336" y="34" font-size="13" fill="#b5432f" text-anchor="middle">Jonas, 26 km/h</text><line x1="44" y1="84" x2="44" y2="108" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="396" y1="84" x2="396" y2="108" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="52" y1="102" x2="388" y2="102" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="44,102 53,98 53,106" fill="#0f1620"/><polygon points="396,102 387,98 387,106" fill="#0f1620"/><rect x="196" y="93" width="48" height="18" fill="#f7f2e8"/><text x="220" y="107" font-size="13" fill="#0f1620" text-anchor="middle">63 km</text></svg>
+
+a) Hur lång tid efter starten möts de? Svara i timmar.<br>b) Hur långt från A möts de?`,
+            answer: { value: 1.5, unit: 'h' },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: 'h' },
+                { del: 'b', value: 24, unit: 'km' },
+            ],
+            solution: `**1. Översätt.** Låt $t$ vara tiden i timmar från starten tills de möts. Sträckan är hastigheten gånger tiden, så Alva har då cyklat $16t$ km och Jonas $26t$ km. När de möts har de tillsammans cyklat hela sträckan mellan A och B:
+
+$$ 16t + 26t = 63 $$
+
+**2. Lös ekvationen.**
+
+$$ 42t = 63 $$
+
+Dividerar med 42 i båda led:
+
+$$ t = \\frac{63}{42} = 1{,}5 $$
+
+**3. Tolka och svara.**
+
+**a)** De möts 1,5 timmar, alltså 1 timme och 30 minuter, efter starten. Rimlighet: de närmar sig varandra med $16 + 26 = 42$ km varje timme, och 63 km är lite mer än 42 km.
+
+**Svar:** Efter 1,5 timmar
+
+**b)** Alva har då cyklat $16 \\cdot 1{,}5 = 24$ km från A. Kontroll: Jonas har cyklat $26 \\cdot 1{,}5 = 39$ km, och $24 + 39 = 63$ km.
+
+**Svar:** 24 km från A`,
+        },
+        {
+            level: 2,
+            question: `Till en konsert såldes 520 biljetter. En vuxenbiljett kostade 180 kr och en barnbiljett 110 kr. Biljettintäkten blev 82 400 kr. Hur många barnbiljetter såldes?`,
+            answer: { value: 160, unit: 'st' },
+            solution: `**1. Översätt.** Antalet barnbiljetter efterfrågas, så vi låter $x$ vara det. Alla 520 biljetter är antingen barn- eller vuxenbiljetter, så antalet vuxenbiljetter är $520 - x$.
+
+Intäkten är priset gånger antalet för varje sort: barnbiljetterna ger $110x$ kr och vuxenbiljetterna $180(520 - x)$ kr. Tillsammans blir det 82 400 kr:
+
+$$ 110x + 180(520 - x) = 82\\,400 $$
+
+**2. Lös ekvationen.** Vi multiplicerar in 180 i parentesen. Tänk på tecknet: $180 \\cdot (-x) = -180x$.
+
+$$ 110x + 93\\,600 - 180x = 82\\,400 $$
+
+$$ 93\\,600 - 70x = 82\\,400 $$
+
+Subtraherar 93 600 från båda led:
+
+$$ -70x = -11\\,200 $$
+
+Dividerar med $(-70)$ i båda led:
+
+$$ x = 160 $$
+
+**3. Tolka och svara.** Det såldes 160 barnbiljetter och $520 - 160 = 360$ vuxenbiljetter. Kontroll: $110 \\cdot 160 + 180 \\cdot 360 = 17\\,600 + 64\\,800 = 82\\,400$ kr. Rimligt: om alla 520 hade varit vuxenbiljetter hade intäkten blivit 93 600 kr, och varje barnbiljett i stället för en vuxenbiljett minskar intäkten med 70 kr.
+
+**Svar:** 160 barnbiljetter`,
+        },
+        {
+            level: 2,
+            question: `Ett mobilbolag erbjuder två abonnemang:
+
+| Abonnemang | Fast avgift per månad | Pris per samtalsminut |
+|---|---|---|
+| A | 99 kr | 0,49 kr |
+| B | 149 kr | 0,29 kr |
+
+a) Hur många samtalsminuter per månad ska man ringa för att abonnemangen ska kosta lika mycket?<br>b) Vilket abonnemang är billigast för den som ringer 400 minuter i månaden?`,
+            answer: { value: 250, unit: 'min' },
+            delsvar: [
+                { del: 'a', value: 250, unit: 'min' },
+                { del: 'b' },
+            ],
+            solution: `**a)** **1. Översätt.** Låt $x$ vara antalet samtalsminuter per månad. Kostnaden är den fasta avgiften plus minutpriset gånger antalet minuter:
+
+$$ \\text{A: } 99 + 0{,}49x \\qquad \\text{B: } 149 + 0{,}29x $$
+
+Kostnaderna ska vara lika:
+
+$$ 99 + 0{,}49x = 149 + 0{,}29x $$
+
+**2. Lös ekvationen.** Subtraherar $0{,}29x$ från båda led:
+
+$$ 99 + 0{,}20x = 149 $$
+
+Subtraherar 99 från båda led:
+
+$$ 0{,}20x = 50 $$
+
+Dividerar med 0,20 i båda led:
+
+$$ x = 250 $$
+
+**3. Tolka och svara.** Kontroll: A kostar $99 + 0{,}49 \\cdot 250 = 221{,}5$ kr och B kostar $149 + 0{,}29 \\cdot 250 = 221{,}5$ kr.
+
+**Svar:** 250 minuter
+
+**b)** Med 400 minuter kostar A $99 + 0{,}49 \\cdot 400 = 295$ kr och B $149 + 0{,}29 \\cdot 400 = 265$ kr. Det stämmer med a): B har det lägre minutpriset, så när man ringer mer än 250 minuter blir B billigast.
+
+**Svar:** Abonnemang B`,
+        },
+        {
+            level: 2,
+            question: `I en triangel är den största vinkeln tre gånger så stor som den minsta. Den tredje vinkeln är 20° större än den minsta. Bestäm triangelns tre vinklar.`,
+            answer: { value: 32, unit: '°' },
+            delsvar: [
+                { value: 32, unit: '°', etikett: 'minsta vinkeln' },
+                { value: 52, unit: '°', etikett: 'tredje vinkeln' },
+                { value: 96, unit: '°', etikett: 'största vinkeln' },
+            ],
+            solution: `**1. Översätt.** Båda de andra vinklarna jämförs med den minsta, så vi låter $x$ vara den minsta vinkeln i grader. Då är den största $3x$ och den tredje $x + 20$. Vinkelsumman i en triangel är 180°:
+
+$$ x + 3x + (x + 20) = 180 $$
+
+**2. Lös ekvationen.**
+
+$$ 5x + 20 = 180 $$
+
+Subtraherar 20 från båda led:
+
+$$ 5x = 160 $$
+
+Dividerar med 5 i båda led:
+
+$$ x = 32 $$
+
+**3. Tolka och svara.** Den minsta vinkeln är 32°, den största $3 \\cdot 32 = 96$° och den tredje $32 + 20 = 52$°. Kontroll: $32 + 52 + 96 = 180$. Den största vinkeln, 96°, är verkligen störst.
+
+**Svar:** 32°, 52° och 96°`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Elsa delar ut alla sina kakor till barnen på ett kalas. Om varje barn får 3 kakor blir det 4 kakor över. Om hon i stället ger barnen 4 kakor var räcker kakorna inte: ett barn blir helt utan kaka, ett annat barn får färre än 4 kakor men minst en, och alla övriga barn får 4 kakor var.
+
+Hur många barn och hur många kakor kan det vara? Undersök alla möjligheter och motivera att det inte finns fler.`,
+            solution: `**1. Översätt.** Vi låter $x$ vara antalet barn. Med 3 kakor var blir 4 kakor över, så antalet kakor är $3x + 4$.
+
+Den andra fördelningen innehåller ett tal till som vi inte känner: antalet kakor som barnet med färre än 4 kakor får. Vi kallar det $r$. Enligt texten är $r$ ett heltal med $1 \leq r \leq 3$. Ett barn får 0 kakor och ett barn får $r$ kakor, så de övriga $x - 2$ barnen får 4 kakor var. Antalet kakor är alltså också $4(x - 2) + r$. Det är samma kakor, så
+
+$$ 3x + 4 = 4(x - 2) + r $$
+
+**2. Lös ekvationen** med avseende på $x$:
+
+$$ 3x + 4 = 4x - 8 + r $$
+
+Subtraherar $3x$ från båda led:
+
+$$ 4 = x - 8 + r $$
+
+Adderar 8 och subtraherar $r$ i båda led:
+
+$$ x = 12 - r $$
+
+**3. Tolka och svara.** Ekvationen ger inte ett enda svar, utan antalet barn bestäms av $r$. Eftersom $r$ bara kan vara 1, 2 eller 3 finns det precis tre möjligheter, och inga andra:
+
+| $r$ | Antal barn, $x = 12 - r$ | Antal kakor, $3x + 4$ |
+|---|---|---|
+| 1 | 11 | 37 |
+| 2 | 10 | 34 |
+| 3 | 9 | 31 |
+
+Kontroll av den andra fördelningen: $11$ barn ger $9 \cdot 4 + 1 + 0 = 37$ kakor, $10$ barn ger $8 \cdot 4 + 2 + 0 = 34$ kakor och $9$ barn ger $7 \cdot 4 + 3 + 0 = 31$ kakor. Alla tre stämmer.
+
+Det som gör uppgiften svår är att texten innehåller en obekant till, $r$, som inte efterfrågas. Den ska inte gissas bort. Uttryck i stället svaret med hjälp av den och använd olikheten $1 \leq r \leq 3$ för att hitta alla fall.
+
+**Svar:** Det kan vara 9 barn och 31 kakor, 10 barn och 34 kakor eller 11 barn och 37 kakor. Andra möjligheter finns inte.`,
+        },
+        {
+            level: 3,
+            question: `Lina är 30 år äldre än sin son Elis, och de fyller år samma dag.<br>a) Visa att en förälder alltid är exakt dubbelt så gammal som sitt barn det år då barnet är lika gammalt som åldersskillnaden mellan dem, oavsett hur stor åldersskillnaden är.<br>b) På vissa födelsedagar är Linas ålder ett helt antal gånger Elis ålder. Undersök vilka heltal det kan vara. Ange alla möjligheter och motivera att det inte finns fler.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Låt åldersskillnaden vara $d$ år och barnets ålder $x$ år. Föräldern är då $(x + d)$ år. Föräldern är dubbelt så gammal som barnet när
+
+$$ x + d = 2x $$
+
+Subtraherar $x$ från båda led:
+
+$$ d = x $$
+
+Föräldern är alltså dubbelt så gammal precis när barnets ålder $x$ är lika med åldersskillnaden $d$, och vid ingen annan ålder. Eftersom $d$ kan vara vilket tal som helst gäller det för alla föräldrar och barn. För Lina och Elis betyder det att Lina är 60 år när Elis är 30 år.
+
+**Svar:** Ekvationen $x + d = 2x$ ger $x = d$, så föräldern är dubbelt så gammal som barnet det år barnet är $d$ år, vilket $d$ som helst.
+
+**b)** Låt Elis vara $x$ år på en av födelsedagarna, där $x$ är ett positivt heltal, och låt $k$ vara antalet gånger så gammal som Lina är. Lina är $(x + 30)$ år, så
+
+$$ x + 30 = kx $$
+
+Subtraherar $x$ från båda led:
+
+$$ 30 = kx - x $$
+
+Bryter ut $x$ i högerledet:
+
+$$ 30 = (k - 1)x $$
+
+Talet $k = 1$ går inte, eftersom högerledet då blir 0. För övriga $k$ dividerar vi med $(k - 1)$ i båda led:
+
+$$ x = \frac{30}{k - 1} $$
+
+Elis ålder $x$ är ett positivt heltal, så $k - 1$ måste vara ett positivt heltal som delar 30 jämnt. De positiva delarna till 30 är 1, 2, 3, 5, 6, 10, 15 och 30, och det finns inga andra. Det ger alla möjligheter:
+
+| $k - 1$ | $k$ | Elis ålder, $x = \dfrac{30}{k - 1}$ | Linas ålder, $x + 30$ |
+|---|---|---|---|
+| 1 | 2 | 30 | 60 |
+| 2 | 3 | 15 | 45 |
+| 3 | 4 | 10 | 40 |
+| 5 | 6 | 6 | 36 |
+| 6 | 7 | 5 | 35 |
+| 10 | 11 | 3 | 33 |
+| 15 | 16 | 2 | 32 |
+| 30 | 31 | 1 | 31 |
+
+Kontroll av ett fall: när Elis är 6 år är Lina 36 år, och $36 = 6 \cdot 6$. Fallet $k = 2$ stämmer med a), eftersom Elis då är 30 år, lika med åldersskillnaden.
+
+**Svar:** Lina kan vara 2, 3, 4, 6, 7, 11, 16 eller 31 gånger så gammal som Elis. Andra heltal är inte möjliga, eftersom $k - 1$ måste vara en delare till 30.`,
+        },
     ],
 
     'ma1c-2.9': [
@@ -98183,7 +101725,7 @@ Täljaren är lika med produkten av kvoten och nämnaren: $4\\,800 = 0 \\cdot n 
                 `$x = 6\\ 561$`,
             ],
             correct: 1,
-            solution: `En enkel andragradsekvation har TVÅ lösningar — glöm inte den negativa:
+            solution: `En enkel andragradsekvation har TVÅ lösningar. Glöm inte den negativa:
 
 $$ x = \\pm\\sqrt{81} = \\pm 9 $$
 
@@ -98219,7 +101761,7 @@ $$ x = \\sqrt[3]{125} = 5 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationen $5x^2 - 7 = 118$. Ange den positiva lösningen.`,
             answer: { value: 5, unit: '' },
             solution: `Lös först ut $x^2$. Addera 7 till båda led:
@@ -98237,7 +101779,7 @@ Den positiva lösningen är $x = 5$.
 **Svar:** $x = 5$ (och $x = -5$)`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En kvadratisk tomt har arean $625\\ \\mathrm{m^2}$. Hur lång är tomtens sida?`,
             answer: { value: 25, unit: 'm' },
             solution: `Kalla sidan $x$ m. Kvadratens area är $x^2$:
@@ -98597,6 +102139,293 @@ Kanten ska förlängas med cirka 26 %. Förlänger man i stället med faktorn $
 
 **Generell slutsats:** arean växer med kvadraten på sidan och volymen med kuben, så en fördubbling av arean kräver faktorn $\\sqrt{2}$ på sidan och en fördubbling av volymen faktorn $\\sqrt[3]{2}$ på kanten. Storleken från början spelar ingen roll, eftersom den stryks ur ekvationen.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationen $4x^2 = 100$.`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { values: [5, -5], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Vi får först $x^2$ ensamt. Dividerar med 4 i båda led:
+
+$$ x^2 = 25 $$
+
+Drar roten ur båda led. En jämn exponent ger två lösningar:
+
+$$ x = \\pm\\sqrt{25} = \\pm 5 $$
+
+Kontroll: $4 \\cdot 5^2 = 4 \\cdot 25 = 100$ och $4 \\cdot (-5)^2 = 4 \\cdot 25 = 100$.
+
+**Svar:** $x = \\pm 5$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $x^3 + 20 = -44$.`,
+            answer: { value: -4, unit: '' },
+            solution: `Vi får först $x^3$ ensamt. Subtraherar 20 från båda led:
+
+$$ x^3 = -64 $$
+
+Drar tredjeroten ur båda led. Tredjeroten ur ett negativt tal är negativ, och det finns bara en lösning:
+
+$$ x = \\sqrt[3]{-64} = -4 $$
+
+Kontroll: $(-4)^3 + 20 = -64 + 20 = -44$.
+
+**Svar:** $x = -4$`,
+        },
+        {
+            level: 1,
+            question: `Vilken av ekvationerna har exakt en lösning?`,
+            choices: [
+                `$x^2 = 9$`,
+                `$x^2 = -9$`,
+                `$x^3 = -8$`,
+                `$2x^2 = 18$`,
+            ],
+            correct: 2,
+            solution: `Vi går igenom ekvationerna en i taget.
+
+- $x^2 = 9$ har två lösningar, $x = \\pm 3$.
+- $x^2 = -9$ saknar reella lösningar, eftersom en kvadrat aldrig är negativ.
+- $x^3 = -8$ har lösningen $x = \\sqrt[3]{-8} = -2$. En tredjegradsekvation av den här typen har alltid exakt en lösning.
+- $2x^2 = 18$ ger $x^2 = 9$ och därmed två lösningar, $x = \\pm 3$.
+
+**Svar:** $x^3 = -8$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationerna<br>a)&nbsp;$x^2 = 0{,}49$&emsp;&emsp;b)&nbsp;$x^3 = 0{,}001$&emsp;&emsp;c)&nbsp;$\\dfrac{x^2}{3} = 12$`,
+            answer: { value: 0.7, unit: '' },
+            delsvar: [
+                { del: 'a', values: [0.7, -0.7], unit: '', etikett: '$x =$' },
+                { del: 'b', value: 0.1, unit: '', etikett: '$x =$' },
+                { del: 'c', values: [6, -6], unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** En jämn exponent ger två lösningar:
+
+$$ x = \\pm\\sqrt{0{,}49} = \\pm 0{,}7 $$
+
+Kontroll: $0{,}7 \\cdot 0{,}7 = 0{,}49$.
+
+**Svar:** $x = \\pm 0{,}7$
+
+**b)** En udda exponent ger en lösning:
+
+$$ x = \\sqrt[3]{0{,}001} = 0{,}1 $$
+
+Kontroll: $0{,}1 \\cdot 0{,}1 \\cdot 0{,}1 = 0{,}001$.
+
+**Svar:** $x = 0{,}1$
+
+**c)** Vi får först $x^2$ ensamt. Multiplicerar båda led med 3:
+
+$$ x^2 = 36 $$
+
+$$ x = \\pm\\sqrt{36} = \\pm 6 $$
+
+Kontroll: $\\dfrac{6^2}{3} = \\dfrac{36}{3} = 12$.
+
+**Svar:** $x = \\pm 6$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationen $2(x^2 - 5) = 3x^2 - 46$.`,
+            answer: { value: 6, unit: '' },
+            delsvar: [
+                { values: [6, -6], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Ekvationen har $x^2$ i båda led. Vi multiplicerar först in 2 i parentesen:
+
+$$ 2x^2 - 10 = 3x^2 - 46 $$
+
+Subtraherar $2x^2$ från båda led, så att variabeltermen bara står i högerledet:
+
+$$ -10 = x^2 - 46 $$
+
+Adderar 46 till båda led:
+
+$$ 36 = x^2 $$
+
+Nu är det en enkel andragradsekvation:
+
+$$ x = \\pm\\sqrt{36} = \\pm 6 $$
+
+Kontroll med $x = 6$: VL $= 2(36 - 5) = 2 \\cdot 31 = 62$ och HL $= 3 \\cdot 36 - 46 = 108 - 46 = 62$. Eftersom bara $x^2$ förekommer i ekvationen och $(-6)^2 = 6^2$, stämmer även $x = -6$.
+
+**Svar:** $x = \\pm 6$`,
+        },
+        {
+            level: 2,
+            question: `Volymen $V$ av ett klot med radien $r$ ges av formeln $V = \\dfrac{4\\pi r^3}{3}$.<br>En badboll rymmer 4,0 liter luft. Bestäm bollens radie. Ange svaret i cm.`,
+            answer: { value: 9.8, unit: 'cm', tol: 0.02 },
+            solution: `Volymen ska anges i $\\mathrm{cm^3}$ när radien ska bli i cm. En liter är $1\\ \\mathrm{dm^3} = 1\\,000\\ \\mathrm{cm^3}$, så
+
+$$ V = 4{,}0\\ \\mathrm{liter} = 4\\,000\\ \\mathrm{cm^3} $$
+
+Vi sätter in volymen i formeln:
+
+$$ \\frac{4\\pi r^3}{3} = 4\\,000 $$
+
+Multiplicerar båda led med 3:
+
+$$ 4\\pi r^3 = 12\\,000 $$
+
+Dividerar båda led med $4\\pi$:
+
+$$ r^3 = \\frac{12\\,000}{4\\pi} = \\frac{3\\,000}{\\pi} \\approx 954{,}93 $$
+
+Drar tredjeroten ur båda led:
+
+$$ r = \\sqrt[3]{\\frac{3\\,000}{\\pi}} \\approx 9{,}847 $$
+
+Volymen är given med två värdesiffror, så radien avrundas till två värdesiffror: 9,8 cm.
+
+Rimlighet: en boll med radien cirka 10 cm är cirka 20 cm i diameter, ungefär som en liten badboll. Kontroll: $\\dfrac{4\\pi \\cdot 9{,}847^3}{3} \\approx 4\\,000$.
+
+**Svar:** Cirka 9,8 cm`,
+        },
+        {
+            level: 2,
+            question: `En sten släpps från en bro som ligger 45 m ovanför vattnet. Sträckan $s$ meter som stenen har fallit efter $t$ sekunder kan beskrivas med modellen $s = 4{,}9t^2$.<br>a) Hur lång tid tar det innan stenen når vattnet?<br>b) Efter hur lång tid har stenen fallit halva vägen ned till vattnet?<br>Ange svaren i sekunder.`,
+            answer: { value: 3.0, unit: 's', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 3.0, unit: 's', tol: 0.02 },
+                { del: 'b', value: 2.1, unit: 's', tol: 0.03 },
+            ],
+            solution: `**a)** Stenen når vattnet när den har fallit 45 m. Vi sätter $s = 45$:
+
+$$ 4{,}9t^2 = 45 $$
+
+Dividerar båda led med 4,9:
+
+$$ t^2 = \\frac{45}{4{,}9} \\approx 9{,}184 $$
+
+$$ t = \\pm\\sqrt{9{,}184} \\approx \\pm 3{,}03 $$
+
+Tiden räknas från det ögonblick stenen släpps, så den negativa lösningen saknar betydelse här.
+
+**Svar:** Cirka 3,0 s
+
+**b)** Halva vägen är $\\dfrac{45}{2} = 22{,}5$ m:
+
+$$ 4{,}9t^2 = 22{,}5 $$
+
+$$ t^2 = \\frac{22{,}5}{4{,}9} \\approx 4{,}592 $$
+
+$$ t \\approx 2{,}14 $$
+
+Rimlighet: stenen faller allt snabbare, så den första halvan av vägen tar längre tid än den andra. Halva vägen nås därför senare än halva tiden, 1,5 s. Det stämmer med 2,1 s.
+
+**Svar:** Cirka 2,1 s`,
+        },
+        {
+            level: 2,
+            question: `En kvadratisk tavla har en ram som är 5 cm bred runt om, se figuren. Tavlan har tillsammans med ramen arean $3\\,600\\ \\mathrm{cm^2}$.
+
+<svg viewBox="16 10 196 214" width="286" height="312" style="display:block;margin:16px auto;max-width:100%;height:auto" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="En kvadratisk tavla med en ram runt om. Ramen är 5 cm bred. Bildens sida är markerad med x."><rect x="40" y="36" width="160" height="160" fill="#a87443" stroke="#0f1620" stroke-width="1.2"/><g stroke="#0f1620" stroke-width="0.8"><line x1="40" y1="36" x2="53.33" y2="49.33"/><line x1="200" y1="36" x2="186.67" y2="49.33"/><line x1="40" y1="196" x2="53.33" y2="182.67"/><line x1="200" y1="196" x2="186.67" y2="182.67"/></g><rect x="53.33" y="49.33" width="133.33" height="133.33" fill="#dbe8f1"/><circle cx="152" cy="82" r="11" fill="#e8b84a"/><path d="M53.33 150 Q 95 112 132 146 Q 160 124 186.67 138 L186.67 182.67 L53.33 182.67 Z" fill="#8fae7a"/><path d="M53.33 165 Q 110 145 186.67 168 L186.67 182.67 L53.33 182.67 Z" fill="#6f9460"/><rect x="53.33" y="49.33" width="133.33" height="133.33" fill="none" stroke="#0f1620" stroke-width="1"/><g stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 2.5" fill="none"><line x1="53.33" y1="49.33" x2="53.33" y2="15"/><line x1="186.67" y1="49.33" x2="186.67" y2="15"/><line x1="40" y1="196" x2="40" y2="218"/><line x1="53.33" y1="182.67" x2="53.33" y2="218"/></g><g stroke="#0f1620" stroke-width="1.1" stroke-linecap="butt"><line x1="60.33" y1="22" x2="111" y2="22"/><line x1="129" y1="22" x2="179.67" y2="22"/><line x1="24" y1="212" x2="33" y2="212"/><line x1="60.33" y1="212" x2="70" y2="212"/></g><g fill="#0f1620"><polygon points="53.33,22 60.33,18.5 60.33,25.5"/><polygon points="186.67,22 179.67,18.5 179.67,25.5"/><polygon points="40,212 33,208.5 33,215.5"/><polygon points="53.33,212 60.33,208.5 60.33,215.5"/></g><text x="120" y="26.5" font-size="13" text-anchor="middle" fill="#0f1620" font-style="italic">x</text><text x="76" y="216.5" font-size="13" fill="#0f1620">5 cm</text></svg>
+
+Hur lång är bildens sida $x$? Ange svaret i cm.`,
+            answer: { value: 50, unit: 'cm' },
+            solution: `Ramen är 5 cm bred på båda sidor om bilden. Hela tavlans sida är därför $x + 5 + 5 = x + 10$ cm, och hela tavlans area är
+
+$$ (x + 10)^2 = 3\\,600 $$
+
+Parentesen $(x + 10)$ är ett tal som i kvadrat blir 3 600. Vi drar roten ur båda led och sätter ut $\\pm$:
+
+$$ x + 10 = \\pm\\sqrt{3\\,600} $$
+
+$$ x + 10 = \\pm 60 $$
+
+Subtraherar 10 från båda led:
+
+$$ x = -10 \\pm 60 $$
+
+$$ x_1 = -10 + 60 = 50 \\qquad x_2 = -10 - 60 = -70 $$
+
+En sida kan inte vara negativ, så $x_2 = -70$ förkastas.
+
+Kontroll: hela tavlan har sidan $50 + 10 = 60$ cm och arean $60^2 = 3\\,600\\ \\mathrm{cm^2}$.
+
+**Svar:** 50 cm`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $\\dfrac{(x + 1)^3}{2} = -32$.`,
+            answer: { value: -5, unit: '' },
+            solution: `Vi får först kuben ensam. Multiplicerar båda led med 2:
+
+$$ (x + 1)^3 = -64 $$
+
+Parentesen $(x + 1)$ är ett tal som upphöjt till 3 blir $-64$. Exponenten är udda, så det finns bara ett sådant tal. Vi drar tredjeroten ur båda led:
+
+$$ x + 1 = \\sqrt[3]{-64} $$
+
+$$ x + 1 = -4 $$
+
+Subtraherar 1 från båda led:
+
+$$ x = -5 $$
+
+Kontroll: $\\dfrac{(-5 + 1)^3}{2} = \\dfrac{(-4)^3}{2} = \\dfrac{-64}{2} = -32$.
+
+**Svar:** $x = -5$`,
+        },
+        {
+            level: 2,
+            question: `Ett tal multipliceras med sig självt, och resultatet multipliceras med 3. När man sedan subtraherar 12 blir svaret 135. Vilket kan talet vara?`,
+            answer: { value: 7, unit: '' },
+            delsvar: [
+                { values: [7, -7], unit: '', etikett: 'talet' },
+            ],
+            solution: `Vi kallar talet $x$. Talet multiplicerat med sig självt är $x \\cdot x = x^2$. Gånger 3 blir det $3x^2$, och minus 12 ger $3x^2 - 12$. Det ska bli 135:
+
+$$ 3x^2 - 12 = 135 $$
+
+Adderar 12 till båda led:
+
+$$ 3x^2 = 147 $$
+
+Dividerar båda led med 3:
+
+$$ x^2 = 49 $$
+
+Drar roten ur båda led. En jämn exponent ger två lösningar:
+
+$$ x = \\pm\\sqrt{49} = \\pm 7 $$
+
+Här finns inget som utesluter ett negativt tal, så båda lösningarna duger. Kontroll: $3 \\cdot 7^2 - 12 = 147 - 12 = 135$ och $3 \\cdot (-7)^2 - 12 = 147 - 12 = 135$.
+
+**Svar:** Talet kan vara 7 eller $-7$`,
+        },
+        {
+            level: 2,
+            question: `En rätvinklig triangel har två lika långa kateter, se figuren. Triangelns area är $32\\ \\mathrm{cm^2}$. Hur lång är varje katet?
+
+<svg viewBox="4 24 154 154" width="225" height="225" style="display:block;margin:16px auto;max-width:100%;height:auto" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="En rätvinklig triangel där de två kateterna är lika långa och betecknas x."><polygon points="30,30 30,150 150,150" fill="#dbe8f1" stroke="#0f1620" stroke-width="1.4" stroke-linejoin="round"/><polyline points="30,138 42,138 42,150" fill="none" stroke="#0f1620" stroke-width="1"/><g stroke="#0f1620" stroke-width="1.2"><line x1="25" y1="90" x2="35" y2="90"/><line x1="90" y1="145" x2="90" y2="155"/></g><text x="19" y="94.5" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="90" y="170" font-size="13" text-anchor="middle" fill="#0f1620" font-style="italic">x</text></svg>`,
+            answer: { value: 8, unit: 'cm' },
+            solution: `Kalla kateternas längd $x$ cm. I en rätvinklig triangel är kateterna bas och höjd, så arean är
+
+$$ \\frac{x \\cdot x}{2} = \\frac{x^2}{2} $$
+
+Arean ska vara 32:
+
+$$ \\frac{x^2}{2} = 32 $$
+
+Multiplicerar båda led med 2:
+
+$$ x^2 = 64 $$
+
+$$ x = \\pm\\sqrt{64} = \\pm 8 $$
+
+En längd kan inte vara negativ, så $x = -8$ förkastas.
+
+Kontroll: $\\dfrac{8 \\cdot 8}{2} = \\dfrac{64}{2} = 32$.
+
+**Svar:** 8 cm`,
+        },
     ],
 
     'ma1c-2.10': [
@@ -98609,7 +102438,7 @@ Kanten ska förlängas med cirka 26 %. Förlänger man i stället med faktorn $
 
 $$ x = \\sqrt[7]{30} = 30^{1/7} = 1{,}625\\ldots \\approx 1{,}63 $$
 
-Inget ± — exponenten 7 är udda.
+Inget ±, eftersom exponenten 7 är udda.
 
 **Svar:** $x \\approx 1{,}63$`,
         },
@@ -98619,15 +102448,15 @@ Inget ± — exponenten 7 är udda.
             choices: [
                 `Ingen`,
                 `Åtta`,
-                `Två — en positiv och en negativ`,
+                `Två, en positiv och en negativ`,
                 `En`,
             ],
             correct: 2,
-            solution: `Exponenten 8 är jämn och högerledet är positivt — då finns två lösningar:
+            solution: `Exponenten 8 är jämn och högerledet är positivt. Då finns två lösningar:
 
 $$ x = \\pm\\sqrt[8]{200} $$
 
-**Svar:** Två lösningar — en positiv och en negativ.`,
+**Svar:** Två lösningar, en positiv och en negativ.`,
         },
         {
             level: 1,
@@ -98662,7 +102491,7 @@ $$ x = \\pm\\sqrt[6]{8} = \\pm 8^{1/6} = \\pm 1{,}414\\ldots \\approx \\pm 1{,}4
             level: 2,
             question: `Lös ekvationen $x^{1/3} = 5$.`,
             answer: { value: 125, unit: '' },
-            solution: `Bråk i exponenten — upphöj båda led till exponentens nämnare 3:
+            solution: `Bråk i exponenten: upphöj båda led till exponentens nämnare 3:
 
 $$ \\left(x^{1/3}\\right)^3 = 5^3 $$
 
@@ -99035,6 +102864,246 @@ I b) ger den förenklade ekvationen $x^3 = 27$ bara en lösning från början, e
 
 **Generell slutsats:** förenkla med potenslagarna, men avgör de tillåtna värdena på den ursprungliga ekvationen. Rotuttryck kräver $x \\geq 0$ och nämnare kräver $x \\neq 0$, och en lösning som bryter mot det ska förkastas även om räkningen ser felfri ut.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationen $2x^4 = 162$.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { values: [3, -3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Få först potensen ensam i vänsterledet. Dividera båda led med 2:
+
+$$ \\frac{2x^4}{\\boldsymbol{2}} = \\frac{162}{\\boldsymbol{2}} $$
+
+$$ x^4 = 81 $$
+
+Exponenten 4 är ett jämnt heltal och högerledet är positivt, så ekvationen har två lösningar. Skriv därför $\\pm$ framför roten:
+
+$$ x = \\pm\\sqrt[4]{81} = \\pm 3 $$
+
+Kontroll: $2 \\cdot 3^4 = 2 \\cdot 81 = 162$, och $(-3)^4$ är också 81.
+
+**Svar:** $x = \\pm 3$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationerna. Avrunda till två decimaler där det behövs.<br>a)&nbsp;$x^3 = -64$&emsp;&emsp;b)&nbsp;$x^{2{,}5} = 50$`,
+            answer: { value: -4, unit: '' },
+            delsvar: [
+                { del: 'a', value: -4, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 4.78, unit: '', tol: 0.01, etikett: '$x =$' },
+            ],
+            solution: `**a)** Exponenten 3 är udda, så ekvationen har exakt en lösning, och inget $\\pm$ skrivs ut. En udda rot ur ett negativt tal går bra att dra:
+
+$$ x = \\sqrt[3]{-64} = -4 $$
+
+Kontroll: $(-4)^3 = (-4) \\cdot (-4) \\cdot (-4) = -64$.
+
+**Svar:** $x = -4$
+
+**b)** Exponenten är ett decimaltal. Upphöj båda led till exponentens invers $\\dfrac{1}{2{,}5}$:
+
+$$ \\left(x^{2{,}5}\\right)^{\\boldsymbol{1/2{,}5}} = 50^{\\boldsymbol{1/2{,}5}} $$
+
+$$ x = 50^{1/2{,}5} = 4{,}781\\ldots \\approx 4{,}78 $$
+
+Med ett decimaltal i exponenten måste $x$ vara positivt, så inget $\\pm$ skrivs ut.
+
+**Svar:** $x \\approx 4{,}78$`,
+        },
+        {
+            level: 1,
+            question: `Vilken av ekvationerna har exakt en lösning?`,
+            choices: [
+                `$x^4 = 16$`,
+                `$x^6 = -1$`,
+                `$x^2 = 9$`,
+                `$x^5 = -20$`,
+            ],
+            correct: 3,
+            solution: `Antalet lösningar avgörs av exponenten och av tecknet på högerledet.
+
+- $x^4 = 16$: jämn exponent och positivt högerled ger två lösningar, $x = \\pm 2$.
+- $x^6 = -1$: jämn exponent och negativt högerled. En jämn potens kan aldrig bli negativ, så ekvationen saknar lösning.
+- $x^2 = 9$: jämn exponent och positivt högerled ger två lösningar, $x = \\pm 3$.
+- $x^5 = -20$: udda exponent ger alltid exakt en lösning, $x = \\sqrt[5]{-20} \\approx -1{,}82$.
+
+**Svar:** $x^5 = -20$`,
+        },
+        {
+            level: 1,
+            question: `Ett akvarium har formen av en kub och rymmer 64 liter när det är fullt.
+
+<svg viewBox="30 22 158 166" width="200" height="210" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett kubformat akvarium av glas, nästan fyllt med vatten. Kubens kant är markerad med bokstaven s."><polygon points="40,74 140,74 176,44 76,44" fill="#cfe1f1"/><polygon points="140,74 176,44 176,130 140,160" fill="#a9c7e3"/><rect x="40" y="74" width="100" height="86" fill="#b9d3ea"/><line x1="40" y1="160" x2="76" y2="130" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="76" y1="130" x2="176" y2="130" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="76" y1="130" x2="76" y2="30" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><polygon points="40,74 140,74 176,44 76,44" fill="none" stroke="#5b86b0" stroke-width="1"/><polygon points="40,60 140,60 176,30 76,30" fill="none" stroke="#0f1620" stroke-width="1.6" stroke-linejoin="round"/><rect x="40" y="60" width="100" height="100" fill="none" stroke="#0f1620" stroke-width="1.6"/><polyline points="140,160 176,130 176,30" fill="none" stroke="#0f1620" stroke-width="1.6" stroke-linejoin="round"/><text x="90" y="180" font-size="15" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">s</tspan></text></svg>
+
+Hur lång är akvariets kant $s$? Svara i dm.`,
+            answer: { value: 4, unit: 'dm' },
+            solution: `En liter är lika mycket som en kubikdecimeter, så volymen är $64\\ \\mathrm{dm^3}$. En kub med kanten $s$ har volymen $s \\cdot s \\cdot s = s^3$. Det ger potensekvationen
+
+$$ s^3 = 64 $$
+
+Exponenten 3 är udda, så det finns en lösning:
+
+$$ s = \\sqrt[3]{64} = 4 $$
+
+Kontroll: $4 \\cdot 4 \\cdot 4 = 64$.
+
+**Svar:** 4 dm`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `En bil köptes för 280 000 kr. Fem år senare var den värd 145 000 kr. Anta att värdet minskade med lika många procent varje år. Hur många procent minskade bilens värde per år? Svara med en decimal.`,
+            answer: { value: 12.3, unit: '%', tol: 0.1 },
+            solution: `Kalla förändringsfaktorn per år $x$. Varje år multipliceras värdet med $x$, så efter fem år har det multiplicerats med $x^5$:
+
+$$ 280\\,000 \\cdot x^5 = 145\\,000 $$
+
+Dividera båda led med 280 000:
+
+$$ \\frac{280\\,000 \\cdot x^5}{\\boldsymbol{280\\,000}} = \\frac{145\\,000}{\\boldsymbol{280\\,000}} $$
+
+$$ x^5 = 0{,}51785\\ldots $$
+
+Upphöj båda led till $\\dfrac{1}{5}$. Exponenten är udda, så det finns en lösning:
+
+$$ \\left(x^5\\right)^{\\boldsymbol{1/5}} = 0{,}51785\\ldots^{\\boldsymbol{1/5}} $$
+
+$$ x = 0{,}87668\\ldots $$
+
+Förändringsfaktorn är mindre än 1, alltså en minskning. Minskningen per år är $1 - 0{,}87668\\ldots = 0{,}12331\\ldots$, det vill säga cirka 12,3 %.
+
+Rimlighet: värdet har nästan halverats på fem år. Fem minskningar med drygt 12 % ger ungefär $0{,}88^5 \\approx 0{,}53$, alltså lite drygt hälften.
+
+**Svar:** Bilens värde minskade med cirka 12,3 % per år.`,
+        },
+        {
+            level: 2,
+            question: `En badboll har formen av ett klot med volymen $5\\,000\\ \\mathrm{cm^3}$. Ett klot med radien $r$ har volymen $V = \\dfrac{4\\pi r^3}{3}$.
+
+<svg viewBox="28 28 144 144" width="182" height="182" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett klot med sin medelpunkt markerad. En sträcka från medelpunkten till ytan är radien r."><circle cx="100" cy="100" r="66" fill="#f4e2bd" stroke="#0f1620" stroke-width="1.6"/><path d="M34,100 A66,16 0 0,1 166,100" fill="none" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><path d="M34,100 A66,16 0 0,0 166,100" fill="none" stroke="#0f1620" stroke-width="1.2"/><line x1="100" y1="100" x2="157.2" y2="67" stroke="#1d5fa8" stroke-width="1.8"/><circle cx="100" cy="100" r="2.6" fill="#0f1620"/><text x="118" y="75" font-size="15" text-anchor="middle" fill="#1d5fa8"><tspan font-style="italic">r</tspan></text></svg>
+
+Hur stor är badbollens radie? Svara i cm med en decimal.`,
+            answer: { value: 10.6, unit: 'cm', tol: 0.1 },
+            solution: `Sätt in volymen i formeln:
+
+$$ \\frac{4\\pi r^3}{3} = 5\\,000 $$
+
+Multiplicera båda led med 3:
+
+$$ \\frac{4\\pi r^3}{3} \\cdot \\boldsymbol{3} = 5\\,000 \\cdot \\boldsymbol{3} $$
+
+$$ 4\\pi r^3 = 15\\,000 $$
+
+Dividera båda led med $4\\pi$, så att $r^3$ står ensam:
+
+$$ \\frac{4\\pi r^3}{\\boldsymbol{4\\pi}} = \\frac{15\\,000}{\\boldsymbol{4\\pi}} $$
+
+$$ r^3 = 1\\,193{,}66\\ldots $$
+
+Exponenten 3 är udda, så det finns en lösning:
+
+$$ r = \\sqrt[3]{1\\,193{,}66\\ldots} = 10{,}607\\ldots \\approx 10{,}6 $$
+
+Rimlighet: $\\dfrac{4\\pi \\cdot 10{,}6^3}{3} \\approx 4\\,989$, vilket ligger nära $5\\,000\\ \\mathrm{cm^3}$. En boll med diametern drygt 2 dm är en rimlig badboll.
+
+**Svar:** Radien är cirka 10,6 cm.`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $2x^{3/4} - 5 = 49$.`,
+            answer: { value: 81, unit: '' },
+            solution: `Få först potensen ensam. Addera 5 till båda led:
+
+$$ 2x^{3/4} - 5 \\mathbin{\\boldsymbol{+}} \\boldsymbol{5} = 49 \\mathbin{\\boldsymbol{+}} \\boldsymbol{5} $$
+
+$$ 2x^{3/4} = 54 $$
+
+Dividera båda led med 2:
+
+$$ \\frac{2x^{3/4}}{\\boldsymbol{2}} = \\frac{54}{\\boldsymbol{2}} $$
+
+$$ x^{3/4} = 27 $$
+
+Upphöj båda led till exponentens invers $\\dfrac{4}{3}$. Exponenten i vänsterledet blir $\\dfrac{3}{4} \\cdot \\dfrac{4}{3} = 1$:
+
+$$ \\left(x^{3/4}\\right)^{\\boldsymbol{4/3}} = 27^{\\boldsymbol{4/3}} $$
+
+$$ x = 27^{4/3} = \\left(\\sqrt[3]{27}\\right)^4 = 3^4 = 81 $$
+
+Med ett bråk i exponenten måste $x$ vara positivt, så inget $\\pm$ skrivs ut.
+
+Kontroll: $81^{3/4} = \\left(\\sqrt[4]{81}\\right)^3 = 3^3 = 27$, och $2 \\cdot 27 - 5 = 49$.
+
+**Svar:** $x = 81$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $3x^{-2} - 1 = 47$.`,
+            answer: { value: 0.25, unit: '' },
+            delsvar: [
+                { values: [0.25, -0.25], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Få först potensen ensam. Addera 1 till båda led:
+
+$$ 3x^{-2} - 1 \mathbin{\boldsymbol{+}} \boldsymbol{1} = 47 \mathbin{\boldsymbol{+}} \boldsymbol{1} $$
+
+$$ 3x^{-2} = 48 $$
+
+Dividera båda led med 3:
+
+$$ \frac{3x^{-2}}{\boldsymbol{3}} = \frac{48}{\boldsymbol{3}} $$
+
+$$ x^{-2} = 16 $$
+
+En negativ exponent betyder ett bråk: $x^{-2} = \dfrac{1}{x^2}$. Ekvationen kan alltså skrivas
+
+$$ \frac{1}{x^2} = 16 $$
+
+Här kan $x$ inte vara 0, eftersom nämnaren då blir 0. Multiplicera båda led med $x^2$:
+
+$$ \frac{1}{x^2} \mathbin{\boldsymbol{\cdot}} \boldsymbol{x^2} = 16 \mathbin{\boldsymbol{\cdot}} \boldsymbol{x^2} $$
+
+$$ 1 = 16x^2 $$
+
+Dividera båda led med 16:
+
+$$ \frac{1}{\boldsymbol{16}} = \frac{16x^2}{\boldsymbol{16}} $$
+
+$$ \frac{1}{16} = x^2 $$
+
+Exponenten 2 är jämn och $\dfrac{1}{16}$ är positivt, så det finns två lösningar:
+
+$$ x = \pm\sqrt{\frac{1}{16}} = \pm \frac{1}{4} = \pm 0{,}25 $$
+
+Kontroll: $0{,}25^{-2} = \dfrac{1}{0{,}25^2} = \dfrac{1}{0{,}0625} = 16$, och $3 \cdot 16 - 1 = 47$. Eftersom exponenten är jämn ger $x = -0{,}25$ samma värde.
+
+**Svar:** $x = \pm 0{,}25$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $(x + 1)^4 = 16$.`,
+            answer: { value: 1, unit: '' },
+            delsvar: [
+                { values: [1, -3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Hela parentesen $(x + 1)$ står upphöjd till 4. Behandla parentesen som basen och lös potensekvationen först. Exponenten 4 är jämn och högerledet positivt, så parentesen kan ha två värden:
+
+$$ x + 1 = \\pm\\sqrt[4]{16} $$
+
+$$ x + 1 = \\pm 2 $$
+
+Det ger två ekvationer. Subtrahera 1 från båda led i var och en:
+
+$$ x + 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} = 2 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} \\qquad x + 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} = -2 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} $$
+
+$$ x = 1 \\qquad x = -3 $$
+
+Kontroll: $(1 + 1)^4 = 2^4 = 16$ och $(-3 + 1)^4 = (-2)^4 = 16$.
+
+**Svar:** $x = 1$ eller $x = -3$`,
+        },
     ],
 
     'ma1c-2.11': [
@@ -99049,7 +103118,7 @@ I b) ger den förenklade ekvationen $x^3 = 27$ bara en lösning från början, e
                 `$x > 4$`,
             ],
             correct: 2,
-            solution: `Lös som en ekvation — subtrahera 3 och dividera med 4 (positivt tal, tecknet behålls):
+            solution: `Lös som en ekvation. Subtrahera 3 och dividera med 4 (positivt tal, tecknet behålls):
 
 $$ 4x < 16 $$
 
@@ -99067,7 +103136,7 @@ $$ x < 4 $$
                 `Skilt från`,
             ],
             correct: 0,
-            solution: `≥ betyder "större än eller lika med" — till exempel betyder $x \\geq -9$ att $x$ får vara −9 eller vilket större tal som helst.
+            solution: `≥ betyder "större än eller lika med". Till exempel betyder $x \\geq -9$ att $x$ får vara −9 eller vilket större tal som helst.
 
 **Svar:** Större än eller lika med`,
         },
@@ -99075,7 +103144,7 @@ $$ x < 4 $$
             level: 1,
             question: `När måste olikhetstecknet vändas?`,
             choices: [
-                `Aldrig — olikheter löses precis som ekvationer`,
+                `Aldrig, olikheter löses precis som ekvationer`,
                 `Vid addition av ett negativt tal`,
                 `Varje gång man byter räknesätt`,
                 `Vid multiplikation eller division med ett negativt tal`,
@@ -99106,7 +103175,7 @@ Subtrahera 20 från båda led:
 
 $$ -5x \\leq 25 $$
 
-Dividera med (−5) — negativt tal, så olikhetstecknet VÄNDS:
+Dividera med (−5). Det är ett negativt tal, så olikhetstecknet VÄNDS:
 
 $$ x \\geq -5 $$
 
@@ -99126,7 +103195,7 @@ $$ x \\geq -5 $$
 
 $$ -5 < x < 5 $$
 
-Enbart $x < 5$ räcker inte — till exempel är $x = -7 < 5$ men $(-7)^2 = 49 > 25$.
+Enbart $x < 5$ räcker inte. Till exempel är $x = -7 < 5$ men $(-7)^2 = 49 > 25$.
 
 **Svar:** $-5 < x < 5$`,
         },
@@ -99533,6 +103602,243 @@ Formeln kan skrivas om: $x \\geq M + n(M - m)$. Hon måste alltså nå målet $M
 
 **Generell slutsats:** ett villkor på ett medelvärde blir en olikhet med ett bråk, som löses genom att båda led multipliceras med det positiva antalet. Svaret ska sedan prövas mot vad som är möjligt i verkligheten, som ett maxpoäng.`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Lös olikheten $2x - 7 \\geq 11$.`,
+            delsvar: [
+                { olikhet: 'x >= 9' },
+            ],
+            solution: `Olikheten löses som en ekvation. Vi adderar 7 till båda led:
+
+$$ 2x - 7 \\mathbin{\\boldsymbol{+}}\\boldsymbol{7} \\geq 11 \\mathbin{\\boldsymbol{+}}\\boldsymbol{7} $$
+
+$$ 2x \\geq 18 $$
+
+Vi dividerar båda led med 2. Det är ett positivt tal, så olikhetstecknet behålls:
+
+$$ \\frac{2x}{\\boldsymbol{2}} \\geq \\frac{18}{\\boldsymbol{2}} $$
+
+$$ x \\geq 9 $$
+
+Kontroll: $x = 9$ ger $2 \\cdot 9 - 7 = 11$, och $11 \\geq 11$ är sant. Gränsen ingår alltså.
+
+**Svar:** $x \\geq 9$`,
+        },
+        {
+            level: 1,
+            question: `Lös olikheten $-4x + 6 > 30$.`,
+            delsvar: [
+                { olikhet: 'x < -6' },
+            ],
+            solution: `Vi subtraherar 6 från båda led:
+
+$$ -4x + 6 \\mathbin{\\boldsymbol{-}}\\boldsymbol{6} > 30 \\mathbin{\\boldsymbol{-}}\\boldsymbol{6} $$
+
+$$ -4x > 24 $$
+
+Vi dividerar båda led med $-4$. Eftersom vi dividerar med ett negativt tal ska olikhetstecknet vändas:
+
+$$ \\frac{-4x}{\\boldsymbol{(-4)}} < \\frac{24}{\\boldsymbol{(-4)}} $$
+
+$$ x < -6 $$
+
+Kontroll med ett tal i lösningsmängden, $x = -7$: $-4 \\cdot (-7) + 6 = 28 + 6 = 34$, och $34 > 30$ är sant.
+
+**Svar:** $x < -6$`,
+        },
+        {
+            level: 1,
+            question: `Vilken olikhet beskriver den markerade delen av tallinjen? Den fyllda ringen betyder att talet ingår.
+
+<svg viewBox="20 14 372 40" width="577" height="62" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En tallinje från minus 5 till 5. En fylld ring vid minus 1 och en markerad stråle från den åt höger."><line x1="30" y1="28" x2="382" y2="28" stroke="#1f2530" stroke-width="1.4"/><line x1="38" y1="24" x2="38" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="38" y="46" font-size="12" text-anchor="middle" fill="#1f2530">−5</text><line x1="70" y1="24" x2="70" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="70" y="46" font-size="12" text-anchor="middle" fill="#1f2530">−4</text><line x1="102" y1="24" x2="102" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="102" y="46" font-size="12" text-anchor="middle" fill="#1f2530">−3</text><line x1="134" y1="24" x2="134" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="134" y="46" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><line x1="166" y1="24" x2="166" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="166" y="46" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><line x1="198" y1="24" x2="198" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="198" y="46" font-size="12" text-anchor="middle" fill="#1f2530">0</text><line x1="230" y1="24" x2="230" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="230" y="46" font-size="12" text-anchor="middle" fill="#1f2530">1</text><line x1="262" y1="24" x2="262" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="262" y="46" font-size="12" text-anchor="middle" fill="#1f2530">2</text><line x1="294" y1="24" x2="294" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="294" y="46" font-size="12" text-anchor="middle" fill="#1f2530">3</text><line x1="326" y1="24" x2="326" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="326" y="46" font-size="12" text-anchor="middle" fill="#1f2530">4</text><line x1="358" y1="24" x2="358" y2="32" stroke="#1f2530" stroke-width="1.2"/><text x="358" y="46" font-size="12" text-anchor="middle" fill="#1f2530">5</text><line x1="166" y1="28" x2="372" y2="28" stroke="#2563c9" stroke-width="3.5" stroke-linecap="butt"/><polygon points="384,28 372,23 372,33" fill="#2563c9"/><circle cx="166" cy="28" r="5.5" fill="#2563c9" stroke="#2563c9" stroke-width="2"/></svg>`,
+            choices: [
+                `$x > -1$`,
+                `$x \\geq -1$`,
+                `$x \\leq -1$`,
+                `$x < -1$`,
+            ],
+            correct: 1,
+            solution: `Strålen går från $-1$ åt höger, alltså mot de större talen. Lösningen är därför tal som är större än $-1$, och tecknet ska gapa åt $x$: $x > -1$ eller $x \\geq -1$.
+
+Ringen vid $-1$ är fylld, så talet $-1$ ingår också. Då gäller "större än eller lika med".
+
+**Svar:** $x \\geq -1$`,
+        },
+        {
+            level: 1,
+            question: `En hiss får lastas med högst 630 kg. Amira väger 70 kg och ska åka med ett antal lådor som väger 25 kg styck. Ställ upp en olikhet och lös den. Hur många lådor kan Amira som mest ta med sig i hissen?`,
+            answer: { value: 22, unit: 'lådor' },
+            solution: `Låt $x$ vara antalet lådor. Amira och lådorna väger tillsammans $70 + 25x$ kg, och det får vara högst 630 kg:
+
+$$ 70 + 25x \\leq 630 $$
+
+Vi subtraherar 70 från båda led:
+
+$$ 70 + 25x \\mathbin{\\boldsymbol{-}}\\boldsymbol{70} \\leq 630 \\mathbin{\\boldsymbol{-}}\\boldsymbol{70} $$
+
+$$ 25x \\leq 560 $$
+
+Vi dividerar båda led med 25:
+
+$$ \\frac{25x}{\\boldsymbol{25}} \\leq \\frac{560}{\\boldsymbol{25}} $$
+
+$$ x \\leq 22{,}4 $$
+
+Antalet lådor är ett heltal, så det största möjliga antalet är 22.
+
+Kontroll: 22 lådor ger $70 + 25 \\cdot 22 = 620$ kg, vilket är tillåtet. 23 lådor ger $70 + 25 \\cdot 23 = 645$ kg, vilket är för mycket.
+
+**Svar:** Som mest 22 lådor.`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Lös olikheten $\\dfrac{x}{3} - 2 \\leq \\dfrac{x}{2}$.`,
+            delsvar: [
+                { olikhet: 'x >= -12' },
+            ],
+            solution: `Nämnarna är 3 och 2. Det minsta tal som är delbart med båda är 6, så vi multiplicerar båda led med 6. Det är ett positivt tal, så olikhetstecknet behålls:
+
+$$ \\boldsymbol{6} \\cdot \\frac{x}{3} - \\boldsymbol{6} \\cdot 2 \\leq \\boldsymbol{6} \\cdot \\frac{x}{2} $$
+
+$$ 2x - 12 \\leq 3x $$
+
+Vi har $x$ i båda led. Vi subtraherar $2x$ från båda led:
+
+$$ 2x - 12 \\mathbin{\\boldsymbol{-}}\\boldsymbol{2x} \\leq 3x \\mathbin{\\boldsymbol{-}}\\boldsymbol{2x} $$
+
+$$ -12 \\leq x $$
+
+Med variabeln till vänster vänds olikheten tillsammans med leden: $x \\geq -12$.
+
+Kontroll: $x = -12$ ger $\\dfrac{-12}{3} - 2 = -6$ i vänsterledet och $\\dfrac{-12}{2} = -6$ i högerledet, och $-6 \\leq -6$ är sant. $x = 0$ ger $-2 \\leq 0$, också sant.
+
+**Svar:** $x \\geq -12$`,
+        },
+        {
+            level: 2,
+            question: `Lös olikheten $3(2x - 1) - 4(x + 2) > 5x + 1$.`,
+            delsvar: [
+                { olikhet: 'x < -4' },
+            ],
+            solution: `Vi multiplicerar in i parenteserna. Minustecknet framför $4(x + 2)$ gäller båda termerna:
+
+$$ 6x - 3 - 4x - 8 > 5x + 1 $$
+
+Vi förenklar vänsterledet:
+
+$$ 2x - 11 > 5x + 1 $$
+
+Vi subtraherar $5x$ från båda led:
+
+$$ 2x - 11 \\mathbin{\\boldsymbol{-}}\\boldsymbol{5x} > 5x + 1 \\mathbin{\\boldsymbol{-}}\\boldsymbol{5x} $$
+
+$$ -3x - 11 > 1 $$
+
+Vi adderar 11 till båda led:
+
+$$ -3x - 11 \\mathbin{\\boldsymbol{+}}\\boldsymbol{11} > 1 \\mathbin{\\boldsymbol{+}}\\boldsymbol{11} $$
+
+$$ -3x > 12 $$
+
+Vi dividerar båda led med $-3$. Negativt tal, så olikhetstecknet vänds:
+
+$$ \\frac{-3x}{\\boldsymbol{(-3)}} < \\frac{12}{\\boldsymbol{(-3)}} $$
+
+$$ x < -4 $$
+
+Kontroll med $x = -5$: vänsterledet blir $3 \\cdot (-11) - 4 \\cdot (-3) = -33 + 12 = -21$ och högerledet $5 \\cdot (-5) + 1 = -24$. Eftersom $-21 > -24$ stämmer det.
+
+**Svar:** $x < -4$`,
+        },
+        {
+            level: 2,
+            question: `Hur många heltal uppfyller båda olikheterna $3x - 4 < 2x + 5$ och $7 - 2x \\leq 1$?`,
+            answer: { value: 6, unit: 'heltal' },
+            solution: `Vi löser olikheterna var för sig och letar sedan efter de tal som uppfyller båda.
+
+Första olikheten, $3x - 4 < 2x + 5$. Vi subtraherar $2x$ från båda led:
+
+$$ 3x - 4 \\mathbin{\\boldsymbol{-}}\\boldsymbol{2x} < 2x + 5 \\mathbin{\\boldsymbol{-}}\\boldsymbol{2x} $$
+
+$$ x - 4 < 5 $$
+
+Vi adderar 4 till båda led:
+
+$$ x - 4 \\mathbin{\\boldsymbol{+}}\\boldsymbol{4} < 5 \\mathbin{\\boldsymbol{+}}\\boldsymbol{4} $$
+
+$$ x < 9 $$
+
+Andra olikheten, $7 - 2x \\leq 1$. Vi subtraherar 7 från båda led:
+
+$$ 7 - 2x \\mathbin{\\boldsymbol{-}}\\boldsymbol{7} \\leq 1 \\mathbin{\\boldsymbol{-}}\\boldsymbol{7} $$
+
+$$ -2x \\leq -6 $$
+
+Vi dividerar båda led med $-2$. Eftersom vi dividerar med ett negativt tal ska olikhetstecknet vändas:
+
+$$ \\frac{-2x}{\\boldsymbol{(-2)}} \\geq \\frac{-6}{\\boldsymbol{(-2)}} $$
+
+$$ x \\geq 3 $$
+
+Båda olikheterna ska gälla samtidigt, alltså $3 \\leq x < 9$. Talet 3 ingår men inte talet 9. Heltalen i intervallet är 3, 4, 5, 6, 7 och 8, alltså sex stycken.
+
+Kontroll av gränserna: $x = 3$ ger $5 < 11$ och $1 \\leq 1$, båda sanna. $x = 9$ ger $23 < 23$, som är falskt.
+
+**Svar:** 6 heltal (3, 4, 5, 6, 7 och 8).`,
+        },
+        {
+            level: 2,
+            question: `En klass planerar en utflykt. Bussen kostar 4 800 kr oavsett hur många som åker, och entrén kostar 120 kr per elev. Kostnaden per elev får vara högst 300 kr. Hur många elever måste minst åka med?`,
+            answer: { value: 27, unit: 'elever' },
+            solution: `Låt $x$ vara antalet elever som åker. Den totala kostnaden är $4\\,800 + 120x$ kr, och kostnaden per elev är den totala kostnaden delad med antalet elever. Den ska vara högst 300 kr:
+
+$$ \\frac{4\\,800 + 120x}{x} \\leq 300 $$
+
+Antalet elever $x$ är positivt, så vi kan multiplicera båda led med $x$ utan att olikhetstecknet vänds:
+
+$$ \\boldsymbol{x} \\cdot \\frac{4\\,800 + 120x}{x} \\leq \\boldsymbol{x} \\cdot 300 $$
+
+$$ 4\\,800 + 120x \\leq 300x $$
+
+Vi subtraherar $120x$ från båda led:
+
+$$ 4\\,800 + 120x \\mathbin{\\boldsymbol{-}}\\boldsymbol{120x} \\leq 300x \\mathbin{\\boldsymbol{-}}\\boldsymbol{120x} $$
+
+$$ 4\\,800 \\leq 180x $$
+
+Vi dividerar båda led med 180:
+
+$$ \\frac{4\\,800}{\\boldsymbol{180}} \\leq \\frac{180x}{\\boldsymbol{180}} $$
+
+$$ 26{,}66\\ldots \\leq x $$
+
+Antalet elever är ett heltal, och det minsta heltal som är större än $26{,}66\\ldots$ är 27.
+
+Kontroll: 27 elever ger $\\dfrac{4\\,800 + 120 \\cdot 27}{27} = \\dfrac{8\\,040}{27} \\approx 298$ kr per elev, vilket är tillåtet. 26 elever ger $\\dfrac{7\\,920}{26} \\approx 305$ kr per elev, vilket är för mycket.
+
+**Svar:** Minst 27 elever.`,
+        },
+        {
+            level: 2,
+            question: `Om talen $a$ och $b$ vet vi bara att $a < b$. Vilken av olikheterna gäller då alltid, vilka tal $a$ och $b$ än är?`,
+            choices: [
+                `$-2a < -2b$`,
+                `$a^2 < b^2$`,
+                `$a - 7 < b - 7$`,
+                `$\\dfrac{a}{-1} < \\dfrac{b}{-1}$`,
+            ],
+            correct: 2,
+            solution: `Vi går igenom alternativen ett i taget.
+
+- $a - 7 < b - 7$: att subtrahera samma tal från båda led ändrar inte olikheten. Den gäller alltid.
+- $-2a < -2b$: multiplikation med det negativa talet $-2$ vänder olikheten, så det rätta är $-2a > -2b$. Exempel: $a = 1$ och $b = 3$ ger $-2 < -6$, som är falskt.
+- $\\dfrac{a}{-1} < \\dfrac{b}{-1}$: division med $-1$ vänder också olikheten. Exempel: $a = 1$ och $b = 3$ ger $-1 < -3$, som är falskt.
+- $a^2 < b^2$: gäller för positiva tal men inte alltid. Exempel: $a = -5$ och $b = 2$ uppfyller $a < b$, men $a^2 = 25$ är större än $b^2 = 4$.
+
+**Svar:** $a - 7 < b - 7$`,
+        },
     ],
 
     'ma1c-2.12': [
@@ -99593,10 +103899,10 @@ $$ x = \\frac{6\\ 500}{250} = 26 $$
 **Svar:** 26 månader`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Använd $t = \\dfrac{s}{v}$ för att beräkna restiden för 42 mil med medelhastigheten 84 km/h. Svara i timmar.`,
             answer: { value: 5, unit: 'h' },
-            solution: `Enheterna måste stämma överens — hastigheten är i km/h, så sträckan anges i km:
+            solution: `Enheterna måste stämma överens. Hastigheten är i km/h, så sträckan anges i km:
 
 $$ \\left[\\begin{array}{l} s = 42\\ \\text{mil} = 420\\ \\mathrm{km} \\\\ v = 84\\ \\mathrm{km/h} \\end{array}\\right. $$
 
@@ -99608,7 +103914,7 @@ Glöms mil→km-omvandlingen blir svaret tio gånger för litet.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Två biluthyrare har olika prismodeller för ett år: Firma A tar $H_\\mathrm{A} = 21\\ 000 + 2{,}5m$ kr och firma B tar $H_\\mathrm{B} = 12\\ 000 + 4{,}0m$ kr, där $m$ är antalet kilometer. Vid vilken körsträcka kostar firmorna lika mycket?`,
             answer: { value: 6000, unit: 'km' },
             solution: `**Insikten:** "kostar lika mycket" översätts till en ekvation där de två formlerna sätts lika.
@@ -99631,7 +103937,497 @@ $$ m = 6\\ 000 $$
 
 **Svar:** 6 000 km (600 mil)
 
-**Generell slutsats:** brytpunkten mellan två linjära prismodeller fås genom att sätta formlerna lika — och tolkningen av vem som är billigast på varje sida om brytpunkten är ofta själva poängen.`,
+**Generell slutsats:** brytpunkten mellan två linjära prismodeller fås genom att sätta formlerna lika, och tolkningen av vem som är billigast på varje sida om brytpunkten är ofta själva poängen.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Sambandet mellan en temperatur $C$ i grader Celsius och samma temperatur $F$ i grader Fahrenheit ges av formeln $F = 1{,}8C + 32$. Vilken temperatur i grader Fahrenheit motsvarar $25\\ ^\\circ\\mathrm{C}$? Svara i °F.`,
+            answer: { value: 77, unit: '°F' },
+            solution: `Sätt in $C = 25$ i formeln:
+
+$$ F = 1{,}8 \\cdot 25 + 32 = 45 + 32 = 77 $$
+
+**Svar:** $77\\ ^\\circ\\mathrm{F}$`,
+        },
+        {
+            level: 1,
+            question: `Arean $A$ av en triangel med basen $b$ och höjden $h$ ges av formeln $A = \\dfrac{b \\cdot h}{2}$. Vilket av alternativen visar formeln löst för $h$?`,
+            choices: [
+                `$h = \\dfrac{A}{2b}$`,
+                `$h = \\dfrac{2b}{A}$`,
+                `$h = \\dfrac{2A}{b}$`,
+                `$h = \\dfrac{A \\cdot b}{2}$`,
+            ],
+            correct: 2,
+            solution: `Vi behandlar formeln som en ekvation och isolerar $h$.
+
+$$ A = \\frac{b \\cdot h}{2} $$
+
+Multiplicerar båda led med 2:
+
+$$ 2A = b \\cdot h $$
+
+Dividerar båda led med $b$:
+
+$$ \\frac{2A}{b} = h $$
+
+**Svar:** $h = \\dfrac{2A}{b}$`,
+        },
+        {
+            level: 1,
+            question: `Ella cyklar 4,5 km till skolan. Det tar henne 15 minuter. Använd formeln $v = \\dfrac{s}{t}$ och beräkna hennes medelhastighet. Svara i km/h.`,
+            answer: { value: 18, unit: 'km/h' },
+            solution: `Hastigheten ska anges i km/h, så sträckan ska vara i km och tiden i timmar. En kvart är en fjärdedels timme:
+
+$$
+\\left[\\begin{array}{l}
+s = 4{,}5\\ \\mathrm{km} \\\\
+t = 15\\ \\text{min} = 0{,}25\\ \\mathrm{h}
+\\end{array}\\right.
+$$
+
+Insättning i formeln ger
+
+$$ v = \\frac{s}{t} = \\frac{4{,}5}{0{,}25} = 18\\ \\mathrm{km/h} $$
+
+**Svar:** 18 km/h`,
+        },
+        {
+            level: 1,
+            question: `Ett mobilabonnemang kostar $K = 99 + 0{,}49x$ kr per månad, där $x$ är antalet megabyte som laddas ned utöver det som ingår.<br>a) Vad betyder talet 99 i formeln?<br>b) Vad kostar abonnemanget en månad då $x = 200$? Svara i kr.`,
+            answer: { value: 197, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 197, unit: 'kr', etikett: '$K =$' },
+            ],
+            solution: `**a)** Talet 99 är kostnaden när $x = 0$, alltså den fasta avgiften som betalas varje månad oavsett hur mycket som laddas ned.
+
+**Svar:** Den fasta månadsavgiften, 99 kr.
+
+**b)** Insättning av $x = 200$ i formeln ger
+
+$$ K = 99 + 0{,}49 \\cdot 200 = 99 + 98 = 197\\ \\mathrm{kr} $$
+
+**Svar:** 197 kr`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Formeln $F = 1{,}8C + 32$ omvandlar en temperatur $C$ i grader Celsius till grader Fahrenheit $F$. En termometer i USA visar $50\\ ^\\circ\\mathrm{F}$. Vilken temperatur är det i grader Celsius? Svara i °C.`,
+            answer: { value: 10, unit: '°C' },
+            solution: `Den här gången är $F$ känd, så vi sätter in $F = 50$ och löser ut $C$:
+
+$$ 50 = 1{,}8C + 32 $$
+
+Subtraherar 32 från båda led:
+
+$$ 18 = 1{,}8C $$
+
+Dividerar båda led med 1,8:
+
+$$ C = \\frac{18}{1{,}8} = 10 $$
+
+Kontroll: $1{,}8 \\cdot 10 + 32 = 50$.
+
+**Svar:** $10\\ ^\\circ\\mathrm{C}$`,
+        },
+        {
+            level: 2,
+            question: `En elektriker tar 450 kr i framkörningsavgift och 620 kr per arbetstimme.<br>a) Skriv en formel för kostnaden $K$ kr för ett jobb som tar $t$ timmar.<br>b) Ett jobb kostade 3 550 kr. Hur många timmar arbetade elektrikern? Svara i timmar.`,
+            answer: { value: 5, unit: 'h' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 5, unit: 'h', etikett: '$t =$' },
+            ],
+            solution: `**a)** Framkörningsavgiften betalas en gång, och för varje timme tillkommer 620 kr. För $t$ timmar blir den rörliga delen $620t$ kr.
+
+**Svar:** $K = 450 + 620t$
+
+**b)** Insättning av $K = 3\\,550$ ger
+
+$$ 3\\,550 = 450 + 620t $$
+
+Subtraherar 450 från båda led:
+
+$$ 3\\,100 = 620t $$
+
+Dividerar båda led med 620:
+
+$$ t = \\frac{3\\,100}{620} = 5 $$
+
+**Svar:** 5 timmar`,
+        },
+        {
+            level: 2,
+            question: `En restaurang tar en fast avgift för lokalen och ett pris per gäst. Formeln är $K = a + bx$, där $K$ är kostnaden i kr och $x$ antalet gäster. Tabellen visar kostnaden för några sällskap.
+
+| Antal gäster $x$ | 10 | 20 | 30 |
+|---|---|---|---|
+| Kostnad $K$ (kr) | 2 900 | 4 400 | 5 900 |
+
+Bestäm $a$ och $b$, och beräkna sedan vad ett sällskap på 45 gäster får betala. Svara i kr.`,
+            answer: { value: 8150, unit: 'kr' },
+            solution: `**Priset per gäst $b$.** När antalet gäster ökar med 10 ökar kostnaden med $4\\,400 - 2\\,900 = 1\\,500$ kr. Ökningen är densamma mellan 20 och 30 gäster. En gäst till kostar alltså
+
+$$ b = \\frac{1\\,500}{10} = 150\\ \\text{kr per gäst} $$
+
+**Den fasta avgiften $a$.** Insättning av $x = 10$, $K = 2\\,900$ och $b = 150$ i formeln:
+
+$$ 2\\,900 = a + 150 \\cdot 10 $$
+
+$$ 2\\,900 = a + 1\\,500 $$
+
+Subtraherar 1 500 från båda led:
+
+$$ a = 1\\,400 $$
+
+Kontroll med $x = 30$: $1\\,400 + 150 \\cdot 30 = 5\\,900$, som i tabellen.
+
+**Kostnaden för 45 gäster:**
+
+$$ K = 1\\,400 + 150 \\cdot 45 = 1\\,400 + 6\\,750 = 8\\,150\\ \\mathrm{kr} $$
+
+**Svar:** 8 150 kr`,
+        },
+        {
+            level: 2,
+            question: `Arean $A$ av en parallelltrapets med de parallella sidorna $a$ och $b$ och höjden $h$ ges av formeln $A = \\dfrac{h(a + b)}{2}$.
+
+<svg viewBox="20 12 240 172" width="304" height="218" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En parallelltrapets. Den övre parallella sidan är a lika med 7 centimeter, den nedre är b lika med 11 centimeter. Höjden h är markerad med en streckad lodrät linje."><polygon points="30,160 250,160 210,40 70,40" fill="#e6eef7" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="150" y1="40" x2="150" y2="160" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M150,151 L159,151 L159,160" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="140" y="31" font-size="15" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">a</tspan> = 7 cm</text><text x="140" y="180" font-size="15" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">b</tspan> = 11 cm</text><text x="157" y="105" font-size="15" text-anchor="start" fill="#0f1620" font-style="italic">h</text></svg>
+
+Parallelltrapetsen i figuren har arean $54\\ \\mathrm{cm^2}$. Lös ut $h$ ur formeln och beräkna höjden. Svara i cm.`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Vi löser ut $h$ innan vi sätter in värdena.
+
+$$ A = \\frac{h(a + b)}{2} $$
+
+Multiplicerar båda led med 2:
+
+$$ 2A = h(a + b) $$
+
+Dividerar båda led med $(a + b)$:
+
+$$ h = \\frac{2A}{a + b} $$
+
+$$
+\\left[\\begin{array}{l}
+A = 54\\ \\mathrm{cm^2} \\\\
+a = 7\\ \\mathrm{cm} \\\\
+b = 11\\ \\mathrm{cm}
+\\end{array}\\right.
+$$
+
+Insättning ger
+
+$$ h = \\frac{2 \\cdot 54}{7 + 11} = \\frac{108}{18} = 6\\ \\mathrm{cm} $$
+
+**Svar:** 6 cm`,
+        },
+        {
+            level: 2,
+            question: `En rektangulär hage har omkretsen 46 m. Den ena sidan är 15 m lång. Använd formlerna $O = 2l + 2b$ för omkretsen och $A = l \\cdot b$ för arean, där $l$ är längden och $b$ bredden, och beräkna hagens area. Svara i m².`,
+            answer: { value: 120, unit: 'm²' },
+            solution: `För att använda areaformeln behöver vi bredden $b$, och den får vi ur omkretsformeln.
+
+$$
+\\left[\\begin{array}{l}
+O = 46\\ \\mathrm{m} \\\\
+l = 15\\ \\mathrm{m}
+\\end{array}\\right.
+$$
+
+**Bredden.** Insättning i $O = 2l + 2b$:
+
+$$ 46 = 2 \\cdot 15 + 2b $$
+
+$$ 46 = 30 + 2b $$
+
+Subtraherar 30 från båda led:
+
+$$ 16 = 2b $$
+
+Dividerar båda led med 2:
+
+$$ b = 8\\ \\mathrm{m} $$
+
+**Arean.**
+
+$$ A = l \\cdot b = 15 \\cdot 8 = 120\\ \\mathrm{m^2} $$
+
+**Svar:** $120\\ \\mathrm{m^2}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `En bil förbrukar $f$ liter bensin per mil, och bensinen kostar $p$ kr per liter.<br>a) Skriv en formel för bränslekostnaden $K$ kr när bilen körs $s$ kilometer. Ange vad varje variabel står för och vilken enhet den har.<br>b) Lös ut $s$ ur din formel.<br>c) Bilen drar 0,62 liter per mil och bensinen kostar 18,40 kr per liter. Hur många hela mil kan man köra för 500 kr? Svara i mil.`,
+            answer: { value: 43, unit: 'mil' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 43, unit: 'mil', etikett: 'hela mil' },
+            ],
+            solution: `**a)** Förbrukningen anges per mil men sträckan i kilometer, så sträckan räknas först om: $s$ km är $\\dfrac{s}{10}$ mil. Bränslet som går åt är då $f \\cdot \\dfrac{s}{10}$ liter, och varje liter kostar $p$ kr:
+
+$$ K = \\frac{f \\cdot p \\cdot s}{10} $$
+
+där
+- $K$ = bränslekostnad (kr)
+- $f$ = förbrukning (liter/mil)
+- $p$ = bensinpris (kr/liter)
+- $s$ = körsträcka (km)
+
+**Svar:** $K = \\dfrac{f \\cdot p \\cdot s}{10}$
+
+**b)** Multiplicerar båda led med 10:
+
+$$ 10K = f \\cdot p \\cdot s $$
+
+Dividerar båda led med $f \\cdot p$:
+
+$$ s = \\frac{10K}{f \\cdot p} $$
+
+**Svar:** $s = \\dfrac{10K}{f \\cdot p}$
+
+**c)**
+
+$$
+\\left[\\begin{array}{l}
+K = 500\\ \\mathrm{kr} \\\\
+f = 0{,}62\\ \\text{liter/mil} \\\\
+p = 18{,}40\\ \\text{kr/liter}
+\\end{array}\\right.
+$$
+
+$$ s = \\frac{10 \\cdot 500}{0{,}62 \\cdot 18{,}40} = \\frac{5\\,000}{11{,}408} \\approx 438{,}3\\ \\mathrm{km} $$
+
+Det är 43,83 mil. Pengarna räcker inte till hela 44 mil, så svaret avrundas nedåt.
+
+Rimlighet: en mil kostar $0{,}62 \\cdot 18{,}40 \\approx 11{,}4$ kr, och 500 kr räcker då till drygt 40 mil.
+
+**Svar:** 43 mil`,
+        },
+        {
+            level: 3,
+            question: `Temperaturskalorna Celsius och Fahrenheit hänger ihop enligt formeln $F = 1{,}8C + 32$.<br>a) Finns det en temperatur där termometrarna visar samma tal? Bestäm i så fall den temperaturen. Svara i °C.<br>b) Temperaturen en dag stiger med $10\\ ^\\circ\\mathrm{C}$. Hur många grader Fahrenheit har den då stigit? Visa med formeln att svaret inte beror på vilken temperatur man startar från. Svara i °F.`,
+            answer: { value: -40, unit: '°C' },
+            delsvar: [
+                { del: 'a', value: -40, unit: '°C', etikett: '$C =$' },
+                { del: 'b', value: 18, unit: '°F', etikett: 'ökning' },
+            ],
+            solution: `**a)** "Samma tal" betyder att $F = C$. Vi ersätter $F$ med $C$ i formeln:
+
+$$ C = 1{,}8C + 32 $$
+
+Subtraherar $1{,}8C$ från båda led:
+
+$$ -0{,}8C = 32 $$
+
+Dividerar båda led med $-0{,}8$:
+
+$$ C = \\frac{32}{-0{,}8} = -40 $$
+
+Kontroll: $1{,}8 \\cdot (-40) + 32 = -72 + 32 = -40$. Båda termometrarna visar $-40$.
+
+**Svar:** $-40\\ ^\\circ\\mathrm{C}$ (som också är $-40\\ ^\\circ\\mathrm{F}$)
+
+**b)** Kalla starttemperaturen $C$. Den visas som $F_1 = 1{,}8C + 32$. Efter ökningen är temperaturen $C + 10$, som visas som
+
+$$ F_2 = 1{,}8(C + 10) + 32 = 1{,}8C + 18 + 32 $$
+
+Ökningen i grader Fahrenheit är skillnaden:
+
+$$ F_2 - F_1 = (1{,}8C + 18 + 32) - (1{,}8C + 32) = 18 $$
+
+Variabeln $C$ tar ut sig själv, så ökningen blir 18 grader Fahrenheit oavsett starttemperatur. Det är koefficienten 1,8 som avgör ökningen, medan konstanten 32 bara flyttar skalans nollpunkt.
+
+**Svar:** $18\\ ^\\circ\\mathrm{F}$, oberoende av starttemperaturen`,
+        },
+        {
+            level: 3,
+            question: `Fyra elever har glömt formeln för volymen $V$ av en kon med bottenradien $r$ och höjden $h$. De föreslår
+
+$$ V = \\frac{\\pi r^2 h}{3} \\qquad V = \\frac{2\\pi r h}{3} \\qquad V = \\frac{\\pi r^3 h}{3} \\qquad V = \\frac{\\pi r h^2}{3} $$
+
+<svg viewBox="40 10 160 188" width="203" height="239" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kon med spetsen uppåt. Höjden h går som en streckad linje från spetsen till bottenytans mitt, och bottenradien r är markerad från mitten till kanten."><path d="M50,170 A70,22 0 0 1 190,170" fill="none" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M50,170 A70,22 0 0 0 190,170" fill="none" stroke="#0f1620" stroke-width="2"/><line x1="50" y1="170" x2="120" y2="20" stroke="#0f1620" stroke-width="2" stroke-linecap="round"/><line x1="190" y1="170" x2="120" y2="20" stroke="#0f1620" stroke-width="2" stroke-linecap="round"/><line x1="120" y1="20" x2="120" y2="170" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="120" y1="170" x2="190" y2="170" stroke="#0f1620" stroke-width="1.4"/><path d="M120,162 L128,162 L128,170" fill="none" stroke="#0f1620" stroke-width="1.1"/><circle cx="120" cy="170" r="2.4" fill="#0f1620"/><text x="126" y="110" font-size="15" text-anchor="start" fill="#0f1620" font-style="italic">h</text><text x="152" y="164" font-size="15" text-anchor="middle" fill="#0f1620" font-style="italic">r</text></svg>
+
+Utan att slå upp formeln: vilka förslag kan uteslutas genom att undersöka enheterna? Motivera. Kan enheterna ensamma avgöra vilket förslag som är rätt?`,
+            solution: `**Idé:** en volym har enheten längd i kubik, till exempel $\\mathrm{cm^3}$. Talen $\\pi$, 2 och 3 saknar enhet, så det är bara $r$ och $h$ som bidrar med enheter. Mät båda i cm.
+
+| Förslag | Enhet | Kan vara en volym? |
+|---|---|---|
+| $\\dfrac{\\pi r^2 h}{3}$ | $\\mathrm{cm} \\cdot \\mathrm{cm} \\cdot \\mathrm{cm} = \\mathrm{cm^3}$ | Ja |
+| $\\dfrac{2\\pi r h}{3}$ | $\\mathrm{cm} \\cdot \\mathrm{cm} = \\mathrm{cm^2}$ | Nej, det är en area |
+| $\\dfrac{\\pi r^3 h}{3}$ | $\\mathrm{cm^3} \\cdot \\mathrm{cm} = \\mathrm{cm^4}$ | Nej |
+| $\\dfrac{\\pi r h^2}{3}$ | $\\mathrm{cm} \\cdot \\mathrm{cm^2} = \\mathrm{cm^3}$ | Ja |
+
+**Svar:** Förslag två och tre kan uteslutas, eftersom de ger enheterna $\\mathrm{cm^2}$ och $\\mathrm{cm^4}$ i stället för $\\mathrm{cm^3}$.
+
+**Avgör enheterna vilket som är rätt?** Nej. Både $\\dfrac{\\pi r^2 h}{3}$ och $\\dfrac{\\pi r h^2}{3}$ ger $\\mathrm{cm^3}$. Enhetskontrollen kan bara visa att en formel är fel, aldrig att den är rätt. Ett annat resonemang behövs, till exempel: om radien fördubblas blir bottenytan fyra gånger så stor, och då bör volymen också bli fyra gånger så stor. Det stämmer för $\\dfrac{\\pi r^2 h}{3}$ men inte för $\\dfrac{\\pi r h^2}{3}$, där volymen bara skulle fördubblas.
+
+**Svar:** Nej, enheterna utesluter två förslag men kan inte skilja mellan de två som återstår.`,
+        },
+        {
+            level: 3,
+            question: `Noah kör $s$ km till sin mormor med medelhastigheten 60 km/h och kör samma väg hem med medelhastigheten 90 km/h.<br>a) Visa att medelhastigheten för hela resan blir 72 km/h, oavsett hur lång vägen är.<br>b) Förklara varför medelhastigheten inte blir 75 km/h, som är medelvärdet av 60 och 90.`,
+            answer: { value: 72, unit: 'km/h' },
+            delsvar: [
+                { del: 'a', value: 72, unit: 'km/h', etikett: 'medelhastighet' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Medelhastigheten är hela sträckan delad med hela tiden. Tiden för varje del får vi ur $v = \\dfrac{s}{t}$ löst för $t$, alltså $t = \\dfrac{s}{v}$.
+
+Tiden dit och tiden hem:
+
+$$ t_1 = \\frac{s}{60} \\qquad t_2 = \\frac{s}{90} $$
+
+Den totala tiden, med gemensam nämnare 180:
+
+$$ t_1 + t_2 = \\frac{3s}{180} + \\frac{2s}{180} = \\frac{5s}{180} = \\frac{s}{36} $$
+
+Hela sträckan är $2s$. Medelhastigheten blir
+
+$$ v = \\frac{2s}{\\dfrac{s}{36}} = 2s \\cdot \\frac{36}{s} = 72\\ \\mathrm{km/h} $$
+
+Sträckan $s$ förkortas bort, så resultatet gäller för alla vägar.
+
+Kontroll med $s = 180$ km: tiderna blir 3 h och 2 h, och $\\dfrac{360}{5} = 72$ km/h.
+
+**Svar:** 72 km/h för alla $s$
+
+**b)** Noah kör lika långt med båda hastigheterna, men inte lika länge. Den långsamma delen tar längre tid (3 h mot 2 h i exemplet ovan), och därför väger 60 km/h tyngre i medelvärdet över tiden. Medelhastigheten hamnar närmare 60 än 90.
+
+**Svar:** Den långsammare hastigheten pågår under längre tid och väger därför tyngre, så medelhastigheten blir lägre än 75 km/h.`,
+        },
+        {
+            level: 3,
+            question: `En cirkel med radien $r$ har omkretsen $O = 2\\pi r$ och arean $A = \\pi r^2$.<br>a) Visa att arean kan beräknas direkt ur omkretsen med formeln $A = \\dfrac{O^2}{4\\pi}$.<br>b) Den runda skivan på ett bord i ett dockskåp har omkretsen 50,0 cm. Hur stor är skivans area? Svara i cm².`,
+            answer: { value: 199, unit: 'cm²', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 199, unit: 'cm²', tol: 0.01, etikett: '$A =$' },
+            ],
+            solution: `**a)** Vi vill bli av med $r$. Lös ut $r$ ur omkretsformeln genom att dividera båda led med $2\\pi$:
+
+$$ O = 2\\pi r \\quad\\Longleftrightarrow\\quad r = \\frac{O}{2\\pi} $$
+
+Sätt in detta i areaformeln $A = \\pi r^2$:
+
+$$ A = \\pi \\left(\\frac{O}{2\\pi}\\right)^2 = \\pi \\cdot \\frac{O^2}{4\\pi^2} = \\frac{O^2}{4\\pi} $$
+
+I sista steget förkortas en faktor $\\pi$ bort. Därmed är formeln visad.
+
+**b)** Insättning av $O = 50{,}0$ cm:
+
+$$ A = \\frac{50{,}0^2}{4\\pi} = \\frac{2\\,500}{4\\pi} \\approx 198{,}94\\ \\mathrm{cm^2} $$
+
+Omkretsen är given med tre värdesiffror, så svaret avrundas till tre värdesiffror: $199\\ \\mathrm{cm^2}$.
+
+Rimlighet: radien är $\\dfrac{50{,}0}{2\\pi} \\approx 8$ cm, och en kvadrat med sidan 16 cm runt bordet har arean $256\\ \\mathrm{cm^2}$. Cirkeln ska vara lite mindre, och det stämmer.
+
+**Svar:** $199\\ \\mathrm{cm^2}$`,
+        },
+        {
+            level: 3,
+            question: `Ett taxibolag tar betalt enligt formeln $K = a + bx$, där $K$ är priset i kr och $x$ resans längd i km. En resa på 6 km kostade 177 kr och en resa på 15 km kostade 330 kr.<br>a) Bestäm $a$ och $b$, och förklara vad de betyder.<br>b) Ett nytt bolag tar $c$ kr per km och ingen fast avgift, där $c > 17$. Visa att bolagen tar lika mycket betalt för en resa som är $\\dfrac{75}{c - 17}$ km lång.<br>c) Det nya bolaget vill vara billigast för alla resor upp till 12 km. Vilket är det högsta pris per km, i hela kronor, som det kan ta?`,
+            answer: { value: 23, unit: 'kr/km' },
+            delsvar: [
+                { del: 'a', value: 75, unit: 'kr', etikett: '$a =$' },
+                { del: 'a', value: 17, unit: 'kr/km', etikett: '$b =$' },
+                { del: 'b' },
+                { del: 'c', value: 23, unit: 'kr/km', etikett: '$c =$' },
+            ],
+            solution: `**a)** Den längre resan är $15 - 6 = 9$ km längre och kostar $330 - 177 = 153$ kr mer. Skillnaden beror bara på den rörliga delen, så priset per km är
+
+$$ b = \\frac{153}{9} = 17 $$
+
+Insättning av $x = 6$, $K = 177$ och $b = 17$ i formeln:
+
+$$ 177 = a + 17 \\cdot 6 $$
+
+$$ 177 = a + 102 $$
+
+Subtraherar 102 från båda led:
+
+$$ a = 75 $$
+
+Kontroll med den andra resan: $75 + 17 \\cdot 15 = 330$.
+
+**Svar:** $a = 75$, den fasta avgiften i kr som betalas för varje resa, och $b = 17$, priset i kr per kilometer.
+
+**b)** Det nya bolaget tar $c \\cdot x$ kr för en resa på $x$ km. Bolagen tar lika mycket när
+
+$$ 75 + 17x = cx $$
+
+Subtraherar $17x$ från båda led:
+
+$$ 75 = cx - 17x $$
+
+Bryter ut $x$ i högerledet:
+
+$$ 75 = (c - 17)x $$
+
+Dividerar båda led med $c - 17$, som inte är 0 eftersom $c > 17$:
+
+$$ x = \\frac{75}{c - 17} $$
+
+Därmed är det visat.
+
+**c)** Det nya bolaget saknar fast avgift och är därför billigast på korta resor. Från reslängden i b) och uppåt är det gamla bolaget billigast, eftersom det nya tar mer per km. Det nya bolaget är alltså billigast för alla resor upp till 12 km om reslängden där priserna är lika är större än 12 km:
+
+$$ \\frac{75}{c - 17} > 12 $$
+
+Multiplicerar båda led med $c - 17$, som är positivt:
+
+$$ 75 > 12(c - 17) $$
+
+Dividerar båda led med 12:
+
+$$ 6{,}25 > c - 17 $$
+
+Adderar 17 till båda led:
+
+$$ c < 23{,}25 $$
+
+Det högsta priset i hela kronor är 23 kr per km.
+
+Kontroll: med $c = 23$ är priserna lika vid $\\dfrac{75}{6} = 12{,}5$ km, alltså efter 12 km. Med $c = 24$ är de lika redan vid $\\dfrac{75}{7} \\approx 10{,}7$ km, och en resa på 12 km kostar då $24 \\cdot 12 = 288$ kr hos det nya bolaget mot $75 + 17 \\cdot 12 = 279$ kr hos det gamla.
+
+**Svar:** 23 kr per km`,
+        },
+        {
+            level: 3,
+            question: `En konservburk har formen av en cylinder. Volymen ges av formeln $V = \\pi r^2 h$, där $r$ är bottenradien och $h$ höjden. Tillverkaren vill göra burken bredare, så att radien ökar med 10 %, men burken ska rymma lika mycket som förut.<br>a) Med hur många procent måste höjden minska? Svara i procent med en decimal.<br>b) Visa att svaret i a) inte beror på hur stor burken var från början.`,
+            answer: { value: 17.4, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 17.4, unit: '%', etikett: 'minskning' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kalla den gamla radien $r$ och den gamla höjden $h$. Den nya radien är 10 % större, alltså $1{,}1r$. Kalla den nya höjden $h_2$. Volymen ska vara densamma:
+
+$$ \\pi (1{,}1r)^2 h_2 = \\pi r^2 h $$
+
+Kvadraten i vänsterledet ger $(1{,}1r)^2 = 1{,}21r^2$:
+
+$$ 1{,}21 \\pi r^2 h_2 = \\pi r^2 h $$
+
+Dividerar båda led med $\\pi r^2$:
+
+$$ 1{,}21 h_2 = h $$
+
+Dividerar båda led med 1,21:
+
+$$ h_2 = \\frac{h}{1{,}21} \\approx 0{,}8264h $$
+
+Den nya höjden är cirka 82,64 % av den gamla, så höjden minskar med $100 - 82{,}64 = 17{,}36$ procent.
+
+Rimlighet: radien ingår i kvadrat, så bottenytan växer med drygt 20 %. Höjden ska då minska med något mindre än 20 %, och det stämmer.
+
+**Svar:** Cirka 17,4 %
+
+**b)** I lösningen i a) dividerades $\\pi r^2$ bort från båda led, och kvar blev $h_2 = \\dfrac{h}{1{,}21}$. Den nya höjden är alltså alltid $\\dfrac{1}{1{,}21}$ av den gamla, vilka värden $r$ och $h$ än har. Minskningen blir därför 17,4 % för varje burk.
+
+Kontroll med en burk där $r = 4$ cm och $h = 12{,}1$ cm: $V = \\pi \\cdot 16 \\cdot 12{,}1 = 193{,}6\\pi\\ \\mathrm{cm^3}$. Med $r = 4{,}4$ cm blir höjden $\\dfrac{193{,}6\\pi}{\\pi \\cdot 19{,}36} = 10$ cm, och $\\dfrac{10}{12{,}1} \\approx 0{,}826$, alltså 82,6 % av den gamla höjden.`,
         },
     ],
 
@@ -99645,7 +104441,7 @@ $$ m = 6\\ 000 $$
 
 $$ a_5 = 3 \\cdot 5 + 2 = 15 + 2 = 17 $$
 
-(Kontroll: talföljden fortsätter 5, 8, 11, 14, **17** — stämmer.)
+(Kontroll: talföljden fortsätter 5, 8, 11, 14, **17**, vilket stämmer.)
 
 **Svar:** $a_5 = 17$`,
         },
@@ -99659,7 +104455,7 @@ $$ a_5 = 3 \\cdot 5 + 2 = 15 + 2 = 17 $$
                 `Rekursiv formel`,
             ],
             correct: 2,
-            solution: `En **sluten formel**, till exempel $a_n = 4n - 1$, ger elementet direkt ur ordningsnumret $n$ — utan att man behöver räkna sig fram genom alla tidigare element.
+            solution: `En **sluten formel**, till exempel $a_n = 4n - 1$, ger elementet direkt ur ordningsnumret $n$, utan att man behöver räkna sig fram genom alla tidigare element.
 
 **Svar:** Sluten formel`,
         },
@@ -99673,13 +104469,13 @@ $$ a_5 = 3 \\cdot 5 + 2 = 15 + 2 = 17 $$
                 `$n + 4$`,
             ],
             correct: 1,
-            solution: `När ökningen mellan elementen är konstant lika med 4 måste termen $4n$ finnas med i formeln. Därefter justeras med en konstant: $a_1 = 6$ men $4 \\cdot 1 = 4$, som är 2 för lite — formeln blir $a_n = 4n + 2$.
+            solution: `När ökningen mellan elementen är konstant lika med 4 måste termen $4n$ finnas med i formeln. Därefter justeras med en konstant: $a_1 = 6$ men $4 \\cdot 1 = 4$, som är 2 för lite. Formeln blir $a_n = 4n + 2$.
 
 **Svar:** $4n$`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Ange en sluten formel för talföljden 2, 9, 16, 23, …`,
             choices: [
                 `$a_n = 7n - 2$`,
@@ -99692,11 +104488,11 @@ $$ a_5 = 3 \\cdot 5 + 2 = 15 + 2 = 17 $$
 
 $$ a_n = 7n $$
 
-Testa $n = 1$: $7 \\cdot 1 = 7$, men $a_1 = 2$ — det är 5 för mycket. Subtrahera 5:
+Testa $n = 1$: $7 \\cdot 1 = 7$, men $a_1 = 2$ och det är 5 för mycket. Subtrahera 5:
 
 $$ a_n = 7n - 5 $$
 
-Kontroll: $a_2 = 14 - 5 = 9$ och $a_3 = 21 - 5 = 16$ — stämmer!
+Kontroll: $a_2 = 14 - 5 = 9$ och $a_3 = 21 - 5 = 16$, vilket stämmer!
 
 **Svar:** $a_n = 7n - 5$`,
         },
@@ -99716,10 +104512,10 @@ $$ n = 25 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ett prickmönster har 7 prickar i figur 2 och 13 prickar i figur 5. Antalet prickar följer en formel av typen $a_n = kn + m$. Hur många prickar finns i figur 100?`,
             answer: { value: 203, unit: '' },
-            solution: `**Insikten:** här ges inte de första figurerna — ökningen per steg måste räknas fram ur två kända element.
+            solution: `**Insikten:** här ges inte de första figurerna, så ökningen per steg måste räknas fram ur två kända element.
 
 Från figur 2 till figur 5 är det $5 - 2 = 3$ steg, och antalet prickar ökar med $13 - 7 = 6$. Ökningen per steg är alltså
 
@@ -99729,7 +104525,7 @@ Formeln börjar $a_n = 2n + m$. Sätt in det kända elementet $a_2 = 7$:
 
 $$ 2 \\cdot 2 + m = 7 \\qquad m = 3 $$
 
-Formeln är $a_n = 2n + 3$. (Kontroll: $a_5 = 10 + 3 = 13$ — stämmer!)
+Formeln är $a_n = 2n + 3$. (Kontroll: $a_5 = 10 + 3 = 13$, vilket stämmer!)
 
 Figur 100:
 
@@ -99737,7 +104533,610 @@ $$ a_{100} = 2 \\cdot 100 + 3 = 203 $$
 
 **Svar:** 203 prickar
 
-**Generell slutsats:** ökningen per steg = (skillnad i värde)/(skillnad i ordningsnummer) — samma tanke som lutningen för en rät linje, vilket återkommer i kapitlet om räta linjer.`,
+**Generell slutsats:** ökningen per steg = (skillnad i värde)/(skillnad i ordningsnummer). Det är samma tanke som lutningen för en rät linje, vilket återkommer i kapitlet om räta linjer.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `En talföljd har den slutna formeln $a_n = 20 - 3n$.<br>a) Beräkna de tre första elementen.<br>b) Beräkna $a_{10}$.`,
+            answer: { value: -10, unit: '' },
+            delsvar: [
+                { del: 'a', value: 17, unit: '', etikett: '$a_1 =$' },
+                { del: 'a', value: 14, unit: '', etikett: '$a_2 =$' },
+                { del: 'a', value: 11, unit: '', etikett: '$a_3 =$' },
+                { del: 'b', value: -10, unit: '', etikett: '$a_{10} =$' },
+            ],
+            solution: `**a)** Vi sätter in $n = 1$, $n = 2$ och $n = 3$ i formeln:
+
+$$ a_1 = 20 - 3 \\cdot 1 = 20 - 3 = 17 $$
+
+$$ a_2 = 20 - 3 \\cdot 2 = 20 - 6 = 14 $$
+
+$$ a_3 = 20 - 3 \\cdot 3 = 20 - 9 = 11 $$
+
+Talföljden minskar med 3 för varje steg, eftersom termen $-3n$ blir 3 mindre varje gång $n$ ökar med 1.
+
+**Svar:** 17, 14 och 11
+
+**b)** Vi sätter in $n = 10$:
+
+$$ a_{10} = 20 - 3 \\cdot 10 = 20 - 30 = -10 $$
+
+Ett element i en talföljd kan alltså vara negativt.
+
+**Svar:** $a_{10} = -10$`,
+        },
+        {
+            level: 1,
+            question: `Elsa ska skriva en sluten formel för talföljden 12, 17, 22, 27, … Hon ser att talföljden börjar på 12 och ökar med 5, och skriver $a_n = 5n + 12$.<br>a) Visa att Elsas formel inte stämmer.<br>b) Ange en korrekt sluten formel och beräkna $a_{50}$.`,
+            answer: { value: 257, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 257, unit: '', etikett: '$a_{50} =$' },
+            ],
+            solution: `**a)** Vi prövar Elsas formel med $n = 1$, som ska ge det första elementet 12:
+
+$$ a_1 = 5 \\cdot 1 + 12 = 5 + 12 = 17 $$
+
+Formeln ger 17, men det första elementet är 12. Elsas formel ger alltså det andra elementet när $n = 1$.
+
+**Svar:** Formeln ger $a_1 = 17$ i stället för 12, så den stämmer inte.
+
+**b)** Varje element är 5 större än det föregående, så termen $5n$ ska finnas med i formeln:
+
+$$ a_n = 5n $$
+
+Vi testar med $n = 1$: $5 \\cdot 1 = 5$, men $a_1 = 12$. Det är 7 för lite, så vi adderar 7:
+
+$$ a_n = 5n + 7 $$
+
+Kontroll med det första och det tredje elementet:
+
+$$ a_1 = 5 \\cdot 1 + 7 = 5 + 7 = 12 $$
+
+$$ a_3 = 5 \\cdot 3 + 7 = 15 + 7 = 22 $$
+
+Båda stämmer. Elsas fel var att hon lade till det första elementet, 12, i stället för det tal som gör att $n = 1$ ger 12.
+
+Vi sätter in $n = 50$ i formeln:
+
+$$ a_{50} = 5 \\cdot 50 + 7 = 250 + 7 = 257 $$
+
+**Svar:** $a_n = 5n + 7$ och $a_{50} = 257$`,
+        },
+        {
+            level: 1,
+            question: `Figurerna nedan byggs av tändstickor.
+
+<svg viewBox="4 29.4 292 68.6" width="427" height="100" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre figurer byggda av tändstickor. Figur 1 är en triangel av tre stickor. Figur 2 är två trianglar bredvid varandra, den andra upp och ned, med fem stickor. Figur 3 är tre trianglar i rad med sju stickor."><line x1="12.6" y1="70" x2="47.4" y2="70" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="44.8" cy="70" r="2.9" fill="#c8324a"/><line x1="11.3" y1="67.7" x2="28.7" y2="37.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="27.4" cy="39.9" r="2.9" fill="#c8324a"/><line x1="48.7" y1="67.7" x2="31.3" y2="37.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="32.6" cy="39.9" r="2.9" fill="#c8324a"/><text x="30" y="92" font-size="13" text-anchor="middle" fill="#1f2530">Figur 1</text><line x1="102.6" y1="70" x2="137.4" y2="70" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="134.8" cy="70" r="2.9" fill="#c8324a"/><line x1="101.3" y1="67.7" x2="118.7" y2="37.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="117.4" cy="39.9" r="2.9" fill="#c8324a"/><line x1="138.7" y1="67.7" x2="121.3" y2="37.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="122.6" cy="39.9" r="2.9" fill="#c8324a"/><line x1="122.6" y1="35.4" x2="157.4" y2="35.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="154.8" cy="35.4" r="2.9" fill="#c8324a"/><line x1="158.7" y1="37.6" x2="141.3" y2="67.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="142.6" cy="65.5" r="2.9" fill="#c8324a"/><text x="130" y="92" font-size="13" text-anchor="middle" fill="#1f2530">Figur 2</text><line x1="212.6" y1="70" x2="247.4" y2="70" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="244.8" cy="70" r="2.9" fill="#c8324a"/><line x1="211.3" y1="67.7" x2="228.7" y2="37.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="227.4" cy="39.9" r="2.9" fill="#c8324a"/><line x1="248.7" y1="67.7" x2="231.3" y2="37.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="232.6" cy="39.9" r="2.9" fill="#c8324a"/><line x1="232.6" y1="35.4" x2="267.4" y2="35.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="264.8" cy="35.4" r="2.9" fill="#c8324a"/><line x1="268.7" y1="37.6" x2="251.3" y2="67.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="252.6" cy="65.5" r="2.9" fill="#c8324a"/><line x1="252.6" y1="70" x2="287.4" y2="70" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="284.8" cy="70" r="2.9" fill="#c8324a"/><line x1="288.7" y1="67.7" x2="271.3" y2="37.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="272.6" cy="39.9" r="2.9" fill="#c8324a"/><text x="250" y="92" font-size="13" text-anchor="middle" fill="#1f2530">Figur 3</text></svg>
+
+a) Hur många tändstickor behövs till figur 5?<br>b) Ange en sluten formel för antalet tändstickor i figur $n$.`,
+            answer: { value: 11, unit: 'tändstickor' },
+            delsvar: [
+                { del: 'a', value: 11, unit: 'tändstickor', etikett: 'figur 5:' },
+                { del: 'b' },
+            ],
+            solution: `Vi räknar tändstickorna i figurerna:
+
+$$ a_1 = 3 \\qquad a_2 = 5 \\qquad a_3 = 7 $$
+
+**a)** För varje ny triangel läggs 2 tändstickor till, eftersom den nya triangeln delar en sticka med den förra. Vi fortsätter talföljden:
+
+$$ a_4 = 7 + 2 = 9 \\qquad a_5 = 9 + 2 = 11 $$
+
+**Svar:** 11 tändstickor
+
+**b)** Antalet ökar med 2 för varje figur, så termen $2n$ ska finnas med. För $n = 1$ ger $2n$ talet 2, men figur 1 har 3 stickor. Det är 1 för lite, så vi adderar 1:
+
+$$ a_n = 2n + 1 $$
+
+Kontroll: $a_3 = 2 \\cdot 3 + 1 = 7$ och $a_5 = 2 \\cdot 5 + 1 = 11$, som i a).
+
+**Svar:** $a_n = 2n + 1$`,
+        },
+        {
+            level: 1,
+            question: `Vilken sluten formel beskriver talföljden 9, 7, 5, 3, …?`,
+            choices: [
+                `$a_n = 11 - 2n$`,
+                `$a_n = 9 - 2n$`,
+                `$a_n = 2n + 7$`,
+                `$a_n = 7 - 2n$`,
+            ],
+            correct: 0,
+            solution: `Varje element är 2 mindre än det föregående. Talföljden minskar, så termen $-2n$ ska finnas med i formeln.
+
+För $n = 1$ ger $-2n$ talet $-2$, men $a_1 = 9$. Vi måste alltså addera 11, eftersom $-2 + 11 = 9$:
+
+$$ a_n = 11 - 2n $$
+
+Kontroll:
+
+$$ a_2 = 11 - 2 \\cdot 2 = 11 - 4 = 7 $$
+
+$$ a_4 = 11 - 2 \\cdot 4 = 11 - 8 = 3 $$
+
+Båda stämmer. Formeln $a_n = 9 - 2n$ ger $a_1 = 7$, eftersom 9 är talföljdens första element och inte konstanten i formeln.
+
+**Svar:** $a_n = 11 - 2n$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `På ett café ställs kvadratiska bord ihop i en rad, och det står en stol vid varje fri sida.
+
+<svg viewBox="4 8 350 90" width="512" height="132" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kvadratiska bord sedda uppifrån. Ett bord har en stol vid varje sida, alltså fyra stolar. Två bord står ihop i en rad med sex stolar. Tre bord i rad har åtta stolar."><rect x="20" y="26" width="34" height="34" fill="#e7d3ae" stroke="#1f2530" stroke-width="1.4"/><rect x="28" y="14" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="28" y="64" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="8" y="34" width="8" height="18" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="58" y="34" width="8" height="18" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><text x="37" y="92" font-size="13" text-anchor="middle" fill="#1f2530">1 bord</text><rect x="110" y="26" width="34" height="34" fill="#e7d3ae" stroke="#1f2530" stroke-width="1.4"/><rect x="118" y="14" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="118" y="64" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="144" y="26" width="34" height="34" fill="#e7d3ae" stroke="#1f2530" stroke-width="1.4"/><rect x="152" y="14" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="152" y="64" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="98" y="34" width="8" height="18" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="182" y="34" width="8" height="18" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><text x="144" y="92" font-size="13" text-anchor="middle" fill="#1f2530">2 bord</text><rect x="234" y="26" width="34" height="34" fill="#e7d3ae" stroke="#1f2530" stroke-width="1.4"/><rect x="242" y="14" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="242" y="64" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="268" y="26" width="34" height="34" fill="#e7d3ae" stroke="#1f2530" stroke-width="1.4"/><rect x="276" y="14" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="276" y="64" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="302" y="26" width="34" height="34" fill="#e7d3ae" stroke="#1f2530" stroke-width="1.4"/><rect x="310" y="14" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="310" y="64" width="18" height="8" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="222" y="34" width="8" height="18" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><rect x="340" y="34" width="8" height="18" rx="3" fill="#c9b68f" stroke="#1f2530" stroke-width="1.2"/><text x="285" y="92" font-size="13" text-anchor="middle" fill="#1f2530">3 bord</text></svg>
+
+a) Ange en formel för antalet stolar när $n$ bord står i rad.<br>b) Till ett födelsedagskalas kommer 58 gäster, och alla ska sitta vid samma rad av bord. Hur många bord behövs?`,
+            answer: { value: 28, unit: 'bord' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 28, unit: 'bord', etikett: 'antal bord:' },
+            ],
+            solution: `**a)** Vi räknar stolarna:
+
+$$ a_1 = 4 \\qquad a_2 = 6 \\qquad a_3 = 8 $$
+
+Varje nytt bord ger en stol på var långsida, alltså 2 stolar till. Termen $2n$ ska därför finnas med. För $n = 1$ ger $2n$ talet 2, men ett bord har 4 stolar, så vi adderar 2:
+
+$$ a_n = 2n + 2 $$
+
+Formeln går att läsa i figuren: $2n$ är stolarna längs de två långsidorna och 2 är stolarna vid radens två ändar.
+
+**Svar:** $a_n = 2n + 2$
+
+**b)** Antalet stolar ska vara 58:
+
+$$ 2n + 2 = 58 $$
+
+Subtraherar 2 från båda led:
+
+$$ 2n = 56 $$
+
+Dividerar med 2 i båda led:
+
+$$ n = 28 $$
+
+Kontroll: $2 \\cdot 28 + 2 = 58$.
+
+**Svar:** 28 bord`,
+        },
+        {
+            level: 2,
+            question: `Sexhörningar läggs med tändstickor i en rad, så att två sexhörningar bredvid varandra delar en sticka.
+
+<svg viewBox="4 8 374.2 86" width="547" height="126" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre figurer av tändstickor. Figur 1 är en sexhörning av sex stickor. Figur 2 är två sexhörningar som delar en sida, med elva stickor. Figur 3 är tre sexhörningar i rad med sexton stickor."><line x1="34.8" y1="15.3" x2="52.8" y2="25.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="50.5" cy="24.4" r="2.9" fill="#c8324a"/><line x1="55" y1="29.6" x2="55" y2="50.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="55" cy="47.8" r="2.9" fill="#c8324a"/><line x1="52.8" y1="54.3" x2="34.8" y2="64.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="37" cy="63.4" r="2.9" fill="#c8324a"/><line x1="30.3" y1="64.7" x2="12.3" y2="54.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="14.5" cy="55.6" r="2.9" fill="#c8324a"/><line x1="10" y1="50.4" x2="10" y2="29.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="10" cy="32.2" r="2.9" fill="#c8324a"/><line x1="12.3" y1="25.7" x2="30.3" y2="15.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="28" cy="16.6" r="2.9" fill="#c8324a"/><text x="32.5" y="88" font-size="13" text-anchor="middle" fill="#1f2530">Figur 1</text><line x1="125.8" y1="15.3" x2="143.8" y2="25.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="141.6" cy="24.4" r="2.9" fill="#c8324a"/><line x1="146.1" y1="29.6" x2="146.1" y2="50.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="146.1" cy="47.8" r="2.9" fill="#c8324a"/><line x1="143.8" y1="54.3" x2="125.8" y2="64.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="128.1" cy="63.4" r="2.9" fill="#c8324a"/><line x1="121.3" y1="64.7" x2="103.3" y2="54.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="105.5" cy="55.6" r="2.9" fill="#c8324a"/><line x1="101" y1="50.4" x2="101" y2="29.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="101" cy="32.2" r="2.9" fill="#c8324a"/><line x1="103.3" y1="25.7" x2="121.3" y2="15.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="119" cy="16.6" r="2.9" fill="#c8324a"/><line x1="170.8" y1="15.3" x2="188.8" y2="25.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="186.6" cy="24.4" r="2.9" fill="#c8324a"/><line x1="191.1" y1="29.6" x2="191.1" y2="50.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="191.1" cy="47.8" r="2.9" fill="#c8324a"/><line x1="188.8" y1="54.3" x2="170.8" y2="64.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="173.1" cy="63.4" r="2.9" fill="#c8324a"/><line x1="166.3" y1="64.7" x2="148.3" y2="54.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="150.6" cy="55.6" r="2.9" fill="#c8324a"/><line x1="148.3" y1="25.7" x2="166.3" y2="15.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="164.1" cy="16.6" r="2.9" fill="#c8324a"/><text x="146.1" y="88" font-size="13" text-anchor="middle" fill="#1f2530">Figur 2</text><line x1="261.9" y1="15.3" x2="279.9" y2="25.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="277.6" cy="24.4" r="2.9" fill="#c8324a"/><line x1="282.1" y1="29.6" x2="282.1" y2="50.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="282.1" cy="47.8" r="2.9" fill="#c8324a"/><line x1="279.9" y1="54.3" x2="261.9" y2="64.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="264.1" cy="63.4" r="2.9" fill="#c8324a"/><line x1="257.4" y1="64.7" x2="239.4" y2="54.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="241.6" cy="55.6" r="2.9" fill="#c8324a"/><line x1="237.1" y1="50.4" x2="237.1" y2="29.6" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="237.1" cy="32.2" r="2.9" fill="#c8324a"/><line x1="239.4" y1="25.7" x2="257.4" y2="15.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="255.1" cy="16.6" r="2.9" fill="#c8324a"/><line x1="306.9" y1="15.3" x2="324.9" y2="25.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="322.7" cy="24.4" r="2.9" fill="#c8324a"/><line x1="327.2" y1="29.6" x2="327.2" y2="50.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="327.2" cy="47.8" r="2.9" fill="#c8324a"/><line x1="324.9" y1="54.3" x2="306.9" y2="64.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="309.2" cy="63.4" r="2.9" fill="#c8324a"/><line x1="302.4" y1="64.7" x2="284.4" y2="54.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="286.6" cy="55.6" r="2.9" fill="#c8324a"/><line x1="284.4" y1="25.7" x2="302.4" y2="15.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="300.1" cy="16.6" r="2.9" fill="#c8324a"/><line x1="351.9" y1="15.3" x2="369.9" y2="25.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="367.7" cy="24.4" r="2.9" fill="#c8324a"/><line x1="372.2" y1="29.6" x2="372.2" y2="50.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="372.2" cy="47.8" r="2.9" fill="#c8324a"/><line x1="369.9" y1="54.3" x2="351.9" y2="64.7" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="354.2" cy="63.4" r="2.9" fill="#c8324a"/><line x1="347.4" y1="64.7" x2="329.4" y2="54.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="331.7" cy="55.6" r="2.9" fill="#c8324a"/><line x1="329.4" y1="25.7" x2="347.4" y2="15.3" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="345.2" cy="16.6" r="2.9" fill="#c8324a"/><text x="304.6" y="88" font-size="13" text-anchor="middle" fill="#1f2530">Figur 3</text></svg>
+
+a) Hur många tändstickor har figur 4?<br>b) Ange en sluten formel för antalet tändstickor i figur $n$.<br>c) Ella har 200 tändstickor. Vilken är den största figur i mönstret som hon kan bygga, och hur många tändstickor blir över?`,
+            answer: { value: 39, unit: '' },
+            delsvar: [
+                { del: 'a', value: 21, unit: 'tändstickor', etikett: 'figur 4:' },
+                { del: 'b' },
+                { del: 'c', value: 39, unit: '', etikett: 'figur nummer' },
+                { del: 'c', value: 4, unit: 'tändstickor', etikett: 'över:' },
+            ],
+            solution: `Vi räknar stickorna:
+
+$$ a_1 = 6 \\qquad a_2 = 11 \\qquad a_3 = 16 $$
+
+**a)** Varje ny sexhörning delar en sticka med den förra, så den kräver 5 nya stickor:
+
+$$ a_4 = 16 + 5 = 21 $$
+
+**Svar:** 21 tändstickor
+
+**b)** Antalet ökar med 5 för varje figur, så termen $5n$ ska finnas med. För $n = 1$ ger $5n$ talet 5, men figur 1 har 6 stickor. Vi adderar 1:
+
+$$ a_n = 5n + 1 $$
+
+Kontroll: $a_2 = 5 \\cdot 2 + 1 = 11$ och $a_4 = 5 \\cdot 4 + 1 = 21$.
+
+**Svar:** $a_n = 5n + 1$
+
+**c)** Figuren får använda högst 200 stickor. Vi undersöker när formeln ger exakt 200:
+
+$$ 5n + 1 = 200 $$
+
+$$ 5n = 199 $$
+
+$$ n = 39{,}8 $$
+
+Figur 39,8 finns inte. Figur 40 kräver $5 \\cdot 40 + 1 = 201$ stickor, vilket är en för mycket. Den största figuren är därför figur 39:
+
+$$ a_{39} = 5 \\cdot 39 + 1 = 196 $$
+
+Över blir $200 - 196 = 4$ tändstickor.
+
+**Svar:** Figur 39, och 4 tändstickor blir över.`,
+        },
+        {
+            level: 2,
+            question: `Vi har talföljden 7, 13, 19, 25, …<br>a) Visa att talet 301 finns med i talföljden, och ange vilket ordningsnummer det har.<br>b) Finns talet 500 med i talföljden? Motivera ditt svar.`,
+            answer: { value: 50, unit: '' },
+            delsvar: [
+                { del: 'a', value: 50, unit: '', etikett: '$n =$' },
+                { del: 'b' },
+            ],
+            solution: `Först tar vi fram en sluten formel. Differensen är 6, så termen $6n$ ska finnas med. För $n = 1$ ger $6n$ talet 6, men $a_1 = 7$, så vi adderar 1:
+
+$$ a_n = 6n + 1 $$
+
+Kontroll: $a_3 = 6 \\cdot 3 + 1 = 19$.
+
+**a)** Talet 301 finns med om det finns ett positivt heltal $n$ så att $a_n = 301$:
+
+$$ 6n + 1 = 301 $$
+
+$$ 6n = 300 $$
+
+$$ n = 50 $$
+
+$n = 50$ är ett positivt heltal, så 301 är element nummer 50. Kontroll: $6 \\cdot 50 + 1 = 301$.
+
+**Svar:** 301 är det 50:e elementet.
+
+**b)** På samma sätt:
+
+$$ 6n + 1 = 500 $$
+
+$$ 6n = 499 $$
+
+$$ n = \\dfrac{499}{6} \\approx 83{,}2 $$
+
+Ordningsnumret måste vara ett heltal. Element nummer 83 är $6 \\cdot 83 + 1 = 499$ och element nummer 84 är $6 \\cdot 84 + 1 = 505$, så talföljden hoppar över 500.
+
+**Svar:** Nej, 500 finns inte med, eftersom ekvationen $6n + 1 = 500$ inte har någon lösning där $n$ är ett heltal.`,
+        },
+        {
+            level: 2,
+            question: `I en talföljd är det första elementet 8, och varje element är 6 mindre än det föregående. Vilket är det 20:e elementet?`,
+            choices: [
+                `$-112$`,
+                `$122$`,
+                `$-114$`,
+                `$-106$`,
+            ],
+            correct: 3,
+            solution: `Talföljden börjar 8, 2, $-4$, $-10$, … Den minskar med 6 per steg, så termen $-6n$ ska finnas med. För $n = 1$ ger $-6n$ talet $-6$, men $a_1 = 8$. Vi adderar 14, eftersom $-6 + 14 = 8$:
+
+$$ a_n = 14 - 6n $$
+
+Kontroll: $a_2 = 14 - 6 \\cdot 2 = 2$, som stämmer.
+
+$$ a_{20} = 14 - 6 \\cdot 20 = 14 - 120 = -106 $$
+
+Fram till det 20:e elementet tas 6 bort 19 gånger, inte 20 gånger. Därför blir svaret inte $8 - 120 = -112$.
+
+**Svar:** $-106$`,
+        },
+        {
+            level: 2,
+            question: `Två mönster byggs av stickor. Tabellen visar hur många stickor de tre första figurerna i varje mönster har.
+
+| Figur | 1 | 2 | 3 |
+|---|---|---|---|
+| Mönster A | 8 | 13 | 18 |
+| Mönster B | 28 | 31 | 34 |
+
+Båda mönstren fortsätter på samma sätt. I vilken figur har de två mönstren lika många stickor?`,
+            answer: { value: 11, unit: '' },
+            solution: `**Mönster A** ökar med 5 per figur. Termen $5n$ ger 5 för $n = 1$, men figur 1 har 8 stickor, så vi adderar 3:
+
+$$ a_n = 5n + 3 $$
+
+**Mönster B** ökar med 3 per figur. Termen $3n$ ger 3 för $n = 1$, men figur 1 har 28 stickor, så vi adderar 25:
+
+$$ b_n = 3n + 25 $$
+
+Kontroll: $a_3 = 5 \\cdot 3 + 3 = 18$ och $b_3 = 3 \\cdot 3 + 25 = 34$.
+
+Mönstren har lika många stickor när $a_n = b_n$:
+
+$$ 5n + 3 = 3n + 25 $$
+
+Subtraherar $3n$ från båda led:
+
+$$ 2n + 3 = 25 $$
+
+Subtraherar 3 från båda led:
+
+$$ 2n = 22 $$
+
+Dividerar med 2 i båda led:
+
+$$ n = 11 $$
+
+Kontroll: $a_{11} = 5 \\cdot 11 + 3 = 58$ och $b_{11} = 3 \\cdot 11 + 25 = 58$.
+
+Resultatet är rimligt: A börjar 20 stickor lägre men knappar in 2 stickor per figur, och efter 10 steg är skillnaden borta.
+
+**Svar:** I figur 11 (båda har då 58 stickor).`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ett mönster byggs av tändstickor i två rader med kvadrater.
+
+<svg viewBox="4 2 308 102" width="450" height="149" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre figurer av tändstickor. Figur 1 är två kvadrater ovanpå varandra, figur 2 är två rader med två kvadrater i varje, och figur 3 är två rader med tre kvadrater i varje."><line x1="12.6" y1="8" x2="41.4" y2="8" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="38.8" cy="8" r="2.9" fill="#c8324a"/><line x1="12.6" y1="42" x2="41.4" y2="42" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="38.8" cy="42" r="2.9" fill="#c8324a"/><line x1="12.6" y1="76" x2="41.4" y2="76" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="38.8" cy="76" r="2.9" fill="#c8324a"/><line x1="10" y1="10.6" x2="10" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="10" cy="36.8" r="2.9" fill="#c8324a"/><line x1="44" y1="10.6" x2="44" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="44" cy="36.8" r="2.9" fill="#c8324a"/><line x1="10" y1="44.6" x2="10" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="10" cy="70.8" r="2.9" fill="#c8324a"/><line x1="44" y1="44.6" x2="44" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="44" cy="70.8" r="2.9" fill="#c8324a"/><text x="27" y="98" font-size="13" text-anchor="middle" fill="#1f2530">Figur 1</text><line x1="92.6" y1="8" x2="121.4" y2="8" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="118.8" cy="8" r="2.9" fill="#c8324a"/><line x1="126.6" y1="8" x2="155.4" y2="8" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="152.8" cy="8" r="2.9" fill="#c8324a"/><line x1="92.6" y1="42" x2="121.4" y2="42" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="118.8" cy="42" r="2.9" fill="#c8324a"/><line x1="126.6" y1="42" x2="155.4" y2="42" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="152.8" cy="42" r="2.9" fill="#c8324a"/><line x1="92.6" y1="76" x2="121.4" y2="76" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="118.8" cy="76" r="2.9" fill="#c8324a"/><line x1="126.6" y1="76" x2="155.4" y2="76" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="152.8" cy="76" r="2.9" fill="#c8324a"/><line x1="90" y1="10.6" x2="90" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="90" cy="36.8" r="2.9" fill="#c8324a"/><line x1="124" y1="10.6" x2="124" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="124" cy="36.8" r="2.9" fill="#c8324a"/><line x1="158" y1="10.6" x2="158" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="158" cy="36.8" r="2.9" fill="#c8324a"/><line x1="90" y1="44.6" x2="90" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="90" cy="70.8" r="2.9" fill="#c8324a"/><line x1="124" y1="44.6" x2="124" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="124" cy="70.8" r="2.9" fill="#c8324a"/><line x1="158" y1="44.6" x2="158" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="158" cy="70.8" r="2.9" fill="#c8324a"/><text x="124" y="98" font-size="13" text-anchor="middle" fill="#1f2530">Figur 2</text><line x1="206.6" y1="8" x2="235.4" y2="8" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="232.8" cy="8" r="2.9" fill="#c8324a"/><line x1="240.6" y1="8" x2="269.4" y2="8" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="266.8" cy="8" r="2.9" fill="#c8324a"/><line x1="274.6" y1="8" x2="303.4" y2="8" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="300.8" cy="8" r="2.9" fill="#c8324a"/><line x1="206.6" y1="42" x2="235.4" y2="42" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="232.8" cy="42" r="2.9" fill="#c8324a"/><line x1="240.6" y1="42" x2="269.4" y2="42" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="266.8" cy="42" r="2.9" fill="#c8324a"/><line x1="274.6" y1="42" x2="303.4" y2="42" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="300.8" cy="42" r="2.9" fill="#c8324a"/><line x1="206.6" y1="76" x2="235.4" y2="76" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="232.8" cy="76" r="2.9" fill="#c8324a"/><line x1="240.6" y1="76" x2="269.4" y2="76" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="266.8" cy="76" r="2.9" fill="#c8324a"/><line x1="274.6" y1="76" x2="303.4" y2="76" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="300.8" cy="76" r="2.9" fill="#c8324a"/><line x1="204" y1="10.6" x2="204" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="204" cy="36.8" r="2.9" fill="#c8324a"/><line x1="238" y1="10.6" x2="238" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="238" cy="36.8" r="2.9" fill="#c8324a"/><line x1="272" y1="10.6" x2="272" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="272" cy="36.8" r="2.9" fill="#c8324a"/><line x1="306" y1="10.6" x2="306" y2="39.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="306" cy="36.8" r="2.9" fill="#c8324a"/><line x1="204" y1="44.6" x2="204" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="204" cy="70.8" r="2.9" fill="#c8324a"/><line x1="238" y1="44.6" x2="238" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="238" cy="70.8" r="2.9" fill="#c8324a"/><line x1="272" y1="44.6" x2="272" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="272" cy="70.8" r="2.9" fill="#c8324a"/><line x1="306" y1="44.6" x2="306" y2="73.4" stroke="#a87a3d" stroke-width="3.4" stroke-linecap="round"/><circle cx="306" cy="70.8" r="2.9" fill="#c8324a"/><text x="255" y="98" font-size="13" text-anchor="middle" fill="#1f2530">Figur 3</text></svg>
+
+Elin och Leo räknar ut antalet tändstickor i figur $n$ på var sitt sätt. Elin skriver $3n + 2(n + 1)$ och Leo skriver $5(n + 1) - 3$.<br>a) Förklara med hjälp av figuren hur Elin har tänkt.<br>b) Förklara hur Leo kan ha tänkt.<br>c) Visa att de två formlerna ger samma antal tändstickor för alla $n$.`,
+            solution: `**a)** De vågräta stickorna ligger i tre rader: överst, i mitten och nederst. Figur $n$ har $n$ kvadrater i varje rad, så varje vågrät rad har $n$ stickor. Det ger $3n$ vågräta stickor.
+
+De lodräta stickorna står i $n + 1$ kolumner (en till vänster om varje kvadrat och en längst till höger). Varje kolumn har 2 stickor, en för varje rad kvadrater. Det ger $2(n + 1)$ lodräta stickor.
+
+Tillsammans: $3n + 2(n + 1)$.
+
+**Svar:** Elin räknar de vågräta stickorna, $3n$, och de lodräta, $2(n + 1)$, var för sig.
+
+**b)** Leo kan ha delat upp figuren i ”bitar” med 5 stickor: en kolumn med tre vågräta stickor och de två lodräta stickorna till vänster om dem. Figur $n$ har $n$ sådana bitar och dessutom två lodräta stickor längst till höger.
+
+Om han räknar med $n + 1$ hela bitar får han $5(n + 1)$, men den sista biten har bara sina två lodräta stickor. De tre vågräta stickorna i den sista biten finns inte, så han subtraherar 3.
+
+**Svar:** Leo räknar $n + 1$ bitar med 5 stickor var och tar bort de 3 vågräta stickor som saknas i den sista biten.
+
+**c)** Vi förenklar båda uttrycken.
+
+Elins formel:
+
+$$ 3n + 2(n + 1) = 3n + 2n + 2 = 5n + 2 $$
+
+Leos formel:
+
+$$ 5(n + 1) - 3 = 5n + 5 - 3 = 5n + 2 $$
+
+Båda uttrycken är lika med $5n + 2$ för varje värde på $n$. Formlerna ger därför alltid samma antal tändstickor, vilket skulle visas.
+
+Kontroll med figur 3: $5 \\cdot 3 + 2 = 17$, och figuren har 9 vågräta och 8 lodräta stickor, alltså 17.
+
+**Svar:** Båda formlerna kan skrivas $5n + 2$, så de ger samma antal för alla $n$.`,
+        },
+        {
+            level: 3,
+            question: `Figurerna nedan byggs av kvadratiska plattor.
+
+<svg viewBox="4 14 244 96" width="357" height="140" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre figurer av kvadratiska plattor. Figur 1 är en kvadrat med två gånger två plattor där plattan uppe till höger saknas, alltså tre plattor. Figur 2 är tre gånger tre plattor utan det övre högra hörnet, åtta plattor. Figur 3 är fyra gånger fyra plattor utan det övre högra hörnet, femton plattor."><rect x="10" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="26" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="10" y="52" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><text x="26" y="104" font-size="13" text-anchor="middle" fill="#1f2530">Figur 1</text><rect x="86" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="102" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="118" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="86" y="52" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="102" y="52" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="118" y="52" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="86" y="36" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="102" y="36" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><text x="110" y="104" font-size="13" text-anchor="middle" fill="#1f2530">Figur 2</text><rect x="178" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="194" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="210" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="226" y="68" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="178" y="52" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="194" y="52" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="210" y="52" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="226" y="52" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="178" y="36" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="194" y="36" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="210" y="36" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="226" y="36" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="178" y="20" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="194" y="20" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><rect x="210" y="20" width="16" height="16" fill="#d9e3ee" stroke="#1f2530" stroke-width="1.2"/><text x="210" y="104" font-size="13" text-anchor="middle" fill="#1f2530">Figur 3</text></svg>
+
+a) Hur många plattor har figur 6?<br>b) Ange en formel för antalet plattor i figur $n$.<br>c) Kan en figur i mönstret bestå av exakt 360 plattor? Kan den bestå av exakt 400 plattor? Motivera.`,
+            answer: { value: 48, unit: 'plattor' },
+            delsvar: [
+                { del: 'a', value: 48, unit: 'plattor', etikett: 'figur 6:' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `Antalet plattor i de tre figurerna är 3, 8 och 15. Ökningen är 5 och sedan 7, alltså inte konstant. Mönstret kan därför inte beskrivas med en formel av typen $a_n = kn + m$, och vi måste se på hur figurerna är byggda.
+
+Figur 1 är en kvadrat med sidan 2 plattor där en platta saknas, figur 2 har sidan 3 och figur 3 har sidan 4. Figur $n$ är alltså en kvadrat med sidan $n + 1$ plattor, där en platta saknas i det övre högra hörnet.
+
+**a)** Figur 6 är en kvadrat med sidan 7 plattor, minus en platta:
+
+$$ a_6 = 7^2 - 1 = 49 - 1 = 48 $$
+
+**Svar:** 48 plattor
+
+**b)** En kvadrat med sidan $n + 1$ plattor har $(n + 1)^2$ plattor. En platta saknas:
+
+$$ a_n = (n + 1)^2 - 1 $$
+
+Kontroll: $a_1 = 2^2 - 1 = 3$, $a_2 = 3^2 - 1 = 8$ och $a_3 = 4^2 - 1 = 15$. Alla stämmer.
+
+**Svar:** $a_n = (n + 1)^2 - 1$, där $n$ är figurens nummer.
+
+**c)** **360 plattor:**
+
+$$ (n + 1)^2 - 1 = 360 $$
+
+$$ (n + 1)^2 = 361 $$
+
+Eftersom $19^2 = 361$ och $n + 1$ är ett positivt heltal blir $n + 1 = 19$, så $n = 18$. Figur 18 har 360 plattor. Kontroll: $19^2 - 1 = 360$.
+
+**400 plattor:**
+
+$$ (n + 1)^2 - 1 = 400 $$
+
+$$ (n + 1)^2 = 401 $$
+
+$20^2 = 400$ och $21^2 = 441$, så 401 ligger mellan två kvadrattal i rad och är inte självt kvadraten av något heltal. Det finns alltså inget heltal $n$ som uppfyller ekvationen. Figur 19 har $399$ plattor och figur 20 har $440$ plattor.
+
+**Svar:** 360 plattor går, det är figur 18. 400 plattor går inte, eftersom 401 inte är kvadraten av ett heltal.`,
+        },
+        {
+            level: 3,
+            question: `En talföljd har den slutna formeln $a_n = kn + m$, där $k$ och $m$ är konstanter.<br>a) Visa att skillnaden mellan två element som följer på varandra alltid är $k$.<br>b) Visa att $a_n + a_{n + 2} = 2a_{n + 1}$ för alla $n$, det vill säga att varje element är medelvärdet av sina två grannar.<br>c) Gäller likheten i b) även för talföljden 1, 4, 9, 16, …, där $a_n = n^2$? Motivera.`,
+            solution: `**a)** Elementet efter $a_n$ är $a_{n + 1}$. Vi sätter in $n + 1$ i stället för $n$ i formeln:
+
+$$ a_{n + 1} = k(n + 1) + m = kn + k + m $$
+
+Skillnaden blir
+
+$$ a_{n + 1} - a_n = (kn + k + m) - (kn + m) = k $$
+
+Termerna $kn$ och $m$ tar ut varandra, så skillnaden är $k$ oavsett vilket $n$ vi väljer, vilket skulle visas.
+
+**Svar:** $a_{n + 1} - a_n = k$ för alla $n$.
+
+**b)** Vi uttrycker de tre elementen med formeln:
+
+$$ a_n = kn + m $$
+
+$$ a_{n + 1} = k(n + 1) + m = kn + k + m $$
+
+$$ a_{n + 2} = k(n + 2) + m = kn + 2k + m $$
+
+Vänster led:
+
+$$ a_n + a_{n + 2} = (kn + m) + (kn + 2k + m) = 2kn + 2k + 2m $$
+
+Höger led:
+
+$$ 2a_{n + 1} = 2(kn + k + m) = 2kn + 2k + 2m $$
+
+Leden är lika för alla $n$, $k$ och $m$, vilket skulle visas. Det stämmer med a): $a_n$ ligger $k$ under $a_{n + 1}$ och $a_{n + 2}$ ligger $k$ över, så medelvärdet blir precis $a_{n + 1}$.
+
+**Svar:** $a_n + a_{n + 2} = 2kn + 2k + 2m = 2a_{n + 1}$.
+
+**c)** Det räcker med ett motexempel för att visa att likheten inte gäller för alla $n$. Vi väljer $n = 1$:
+
+$$ a_1 + a_3 = 1 + 9 = 10 $$
+
+$$ 2a_2 = 2 \\cdot 4 = 8 $$
+
+$10 \\neq 8$. Skälet är att differenserna i 1, 4, 9, 16, … inte är konstanta (3, 5, 7, …), och då ligger ett element inte mitt emellan sina grannar.
+
+**Svar:** Nej, till exempel är $a_1 + a_3 = 10$ medan $2a_2 = 8$.`,
+        },
+        {
+            level: 3,
+            question: `Vi har de två talföljderna
+
+3, 8, 13, 18, … &emsp;&emsp;och&emsp;&emsp; 5, 12, 19, 26, …
+
+a) Ange de tre minsta tal som finns med i båda talföljderna.<br>b) Ange en sluten formel för talföljden som består av alla tal som finns med i båda, och motivera att formeln ger alla sådana tal.`,
+            answer: { value: 33, unit: '' },
+            delsvar: [
+                { del: 'a', values: [33, 68, 103], unit: '', etikett: 'talen:' },
+                { del: 'b' },
+            ],
+            solution: `Den första talföljden ökar med 5 och den andra med 7. Med samma metod som i genomgången får vi
+
+$$ a_n = 5n - 2 \\qquad \\text{och} \\qquad b_m = 7m - 2 $$
+
+Kontroll: $a_1 = 5 - 2 = 3$, $a_3 = 15 - 2 = 13$, $b_1 = 7 - 2 = 5$ och $b_3 = 21 - 2 = 19$.
+
+**Insikten:** båda formlerna slutar med $-2$. Ett tal $x$ finns i den första talföljden precis när $x + 2$ är en multipel av 5, och i den andra precis när $x + 2$ är en multipel av 7.
+
+**a)** Talet $x$ finns i båda precis när $x + 2$ är delbart med både 5 och 7. Eftersom 5 och 7 är primtal betyder det att $x + 2$ är delbart med $5 \\cdot 7 = 35$. De minsta positiva multiplerna av 35 är 35, 70 och 105, så
+
+$$ x = 35 - 2 = 33 \\qquad x = 70 - 2 = 68 \\qquad x = 105 - 2 = 103 $$
+
+Kontroll: $33 = 5 \\cdot 7 - 2$ och $33 = 7 \\cdot 5 - 2$, så 33 finns i båda.
+
+**Svar:** 33, 68 och 103
+
+**b)** De gemensamma talen är $35 - 2$, $70 - 2$, $105 - 2$, … alltså en talföljd som börjar på 33 och ökar med 35:
+
+$$ c_n = 35n - 2 $$
+
+Varje tal som formeln ger finns i båda talföljderna, eftersom $c_n + 2 = 35n$ är delbart med både 5 och 7. Omvänt är varje gemensamt tal plus 2 delbart med både 5 och 7, alltså med 35, och har därför formen $35n - 2$. Formeln missar alltså inget tal.
+
+**Svar:** $c_n = 35n - 2$`,
+        },
+        {
+            level: 3,
+            question: `Nora har två sorters glas som går att stapla i varandra. En stapel med 1 glas av sort A är 12,0 cm hög och en stapel med 4 glas av sort A är 19,5 cm hög. En stapel med 1 glas av sort B är 9,0 cm hög och en stapel med 3 glas av sort B är 15,0 cm hög. Varje nytt glas höjer stapeln lika mycket.
+
+Nora vill ställa en stapel av varje sort bredvid varandra i ett skåp. Staplarna ska vara exakt lika höga och får vara högst 60 cm. Varje stapel ska ha minst två glas.
+
+Undersök alla möjligheter. Ange för var och en hur många glas av varje sort som används.`,
+            solution: `**Modell för sort A.** Från 1 till 4 glas ökar höjden med $19{,}5 - 12{,}0 = 7{,}5$ cm på 3 nya glas. Varje glas höjer alltså stapeln $\\dfrac{7{,}5}{3} = 2{,}5$ cm. Med $n$ glas, där det första är 12,0 cm och de övriga $n - 1$ ger 2,5 cm var:
+
+$$ h_A = 12 + 2{,}5(n - 1) = 2{,}5n + 9{,}5 $$
+
+**Modell för sort B.** Från 1 till 3 glas ökar höjden med $15 - 9 = 6$ cm på 2 nya glas, alltså 3 cm per glas. Med $m$ glas:
+
+$$ h_B = 9 + 3(m - 1) = 3m + 6 $$
+
+Kontroll: $h_A = 2{,}5 \\cdot 4 + 9{,}5 = 19{,}5$ och $h_B = 3 \\cdot 3 + 6 = 15$.
+
+**Vilka höjder är möjliga?** En stapel av sort B är alltid ett heltal centimeter som är delbart med 3, eftersom $3m + 6 = 3(m + 2)$. Med minst två glas och högst 60 cm blir det 12, 15, 18, … , 60 cm.
+
+För sort A måste $2{,}5n + 9{,}5 \\leq 60$, det vill säga $2{,}5n \\leq 50{,}5$ och $n \\leq 20{,}2$. Alltså är $n$ mellan 2 och 20. Höjden $2{,}5n + 9{,}5$ blir ett heltal bara när $n$ är udda (för jämna $n$ får höjden decimalen 5). De udda $n$ ger:
+
+| $n$ | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 |
+|---|---|---|---|---|---|---|---|---|---|
+| $h_A$ (cm) | 17 | 22 | 27 | 32 | 37 | 42 | 47 | 52 | 57 |
+
+Av dessa är bara 27, 42 och 57 delbara med 3. För dem ger $3m + 6 = h$ att $m = \\dfrac{h - 6}{3}$:
+
+$$ h = 27\\ \\text{cm:} \\quad m = \\dfrac{27 - 6}{3} = 7 $$
+
+$$ h = 42\\ \\text{cm:} \\quad m = \\dfrac{42 - 6}{3} = 12 $$
+
+$$ h = 57\\ \\text{cm:} \\quad m = \\dfrac{57 - 6}{3} = 17 $$
+
+Alla andra antal glas av sort A ger en höjd som en stapel av sort B inte kan få, så det finns inga fler möjligheter.
+
+Rimlighet: med 7 glas av varje sort blir A $12 + 6 \\cdot 2{,}5 = 27$ cm och B $9 + 6 \\cdot 3 = 27$ cm, lika höga.
+
+**Svar:** Tre möjligheter: 7 glas av sort A och 7 av sort B (27 cm), 13 av sort A och 12 av sort B (42 cm), samt 19 av sort A och 17 av sort B (57 cm).`,
+        },
+        {
+            level: 3,
+            question: `Runt en grön rabatt läggs en rad kvadratiska plattor. I figur $n$ är rabatten $n$ plattor bred och $2n$ plattor lång.
+
+<svg viewBox="4 7 326 97" width="476" height="142" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre figurer där en grön rektangulär rabatt omges av en rad kvadratiska plattor. I figur 1 är rabatten en platta bred och två plattor lång, i figur 2 två bred och fyra lång, och i figur 3 tre bred och sex lång."><rect x="23" y="52" width="26" height="13" fill="#b9d3a0" stroke="#1f2530" stroke-width="1.2"/><rect x="10" y="39" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="23" y="39" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="36" y="39" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="49" y="39" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="10" y="52" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="49" y="52" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="10" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="23" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="36" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="49" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><text x="36" y="98" font-size="13" text-anchor="middle" fill="#1f2530">Figur 1</text><rect x="115" y="39" width="52" height="26" fill="#b9d3a0" stroke="#1f2530" stroke-width="1.2"/><rect x="102" y="26" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="115" y="26" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="128" y="26" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="141" y="26" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="154" y="26" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="167" y="26" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="102" y="39" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="167" y="39" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="102" y="52" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="167" y="52" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="102" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="115" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="128" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="141" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="154" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="167" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><text x="141" y="98" font-size="13" text-anchor="middle" fill="#1f2530">Figur 2</text><rect x="233" y="26" width="78" height="39" fill="#b9d3a0" stroke="#1f2530" stroke-width="1.2"/><rect x="220" y="13" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="233" y="13" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="246" y="13" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="259" y="13" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="272" y="13" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="285" y="13" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="298" y="13" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="311" y="13" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="220" y="26" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="311" y="26" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="220" y="39" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="311" y="39" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="220" y="52" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="311" y="52" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="220" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="233" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="246" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="259" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="272" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="285" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="298" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><rect x="311" y="65" width="13" height="13" fill="#e2d6c2" stroke="#1f2530" stroke-width="1.1"/><text x="272" y="98" font-size="13" text-anchor="middle" fill="#1f2530">Figur 3</text></svg>
+
+a) Ange en formel för antalet plattor i figur $n$, och förklara med hjälp av figuren varför formeln stämmer.<br>b) Visa att antalet plattor aldrig är delbart med 3.<br>c) Ett annat mönster byggs på samma sätt, men där rabatten i figur $n$ är $n$ plattor bred och $kn$ plattor lång, där $k$ är ett positivt heltal. Ange en formel för antalet plattor i figur $n$.`,
+            solution: `**a)** Vi räknar plattorna i figurerna: 10, 16 och 22. Ökningen är 6 per figur, vilket tyder på formeln $6n + 4$. Vi förklarar den med figuren.
+
+Längs rabattens två långsidor ligger $2n$ plattor på var sida, alltså $2 \\cdot 2n = 4n$ plattor. Längs de två kortsidorna ligger $n$ plattor på var sida, alltså $2n$ plattor. Dessutom finns det en platta i vart och ett av de fyra hörnen. Tillsammans:
+
+$$ a_n = 4n + 2n + 4 = 6n + 4 $$
+
+Kontroll: $a_1 = 6 + 4 = 10$, $a_2 = 12 + 4 = 16$ och $a_3 = 18 + 4 = 22$.
+
+**Svar:** $a_n = 6n + 4$, där $n$ är figurens nummer.
+
+**b)** Vi skriver om formeln så att en multipel av 3 syns:
+
+$$ 6n + 4 = 6n + 3 + 1 = 3(2n + 1) + 1 $$
+
+$3(2n + 1)$ är delbart med 3 för varje heltal $n$. Antalet plattor är alltså alltid 1 mer än en multipel av 3, och ger därför resten 1 vid division med 3. Det kan aldrig vara delbart med 3, vilket skulle visas.
+
+**Svar:** $6n + 4 = 3(2n + 1) + 1$, så antalet ger alltid resten 1 vid division med 3.
+
+**c)** Samma resonemang som i a): de två långsidorna ger $2 \\cdot kn$ plattor, de två kortsidorna ger $2n$ plattor och hörnen ger 4 plattor:
+
+$$ a_n = 2kn + 2n + 4 = (2k + 2)n + 4 $$
+
+Kontroll: med $k = 2$ blir formeln $(2 \\cdot 2 + 2)n + 4 = 6n + 4$, samma som i a). Med $k = 1$ (kvadratisk rabatt) blir den $4n + 4$, och en kvadratisk rabatt med sidan 1 omges mycket riktigt av 8 plattor.
+
+**Svar:** $a_n = (2k + 2)n + 4$`,
+        },
+        {
+            level: 3,
+            question: `En talföljd börjar med talet 2, och varje element är $d$ större än det föregående, där $d$ är ett positivt heltal.<br>a) Ange en sluten formel för talföljden uttryckt i $d$.<br>b) Undersök för vilka värden på $d$ som talet 50 finns med i talföljden. Ange alla möjligheter.<br>c) För vilka värden på $d$ finns både 50 och 100 med i talföljden?`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [1, 2, 3, 4, 6, 8, 12, 16, 24, 48], unit: '', etikett: '$d =$' },
+                { del: 'c', values: [1, 2], unit: '', etikett: '$d =$' },
+            ],
+            solution: `**a)** Talföljden ökar med $d$ för varje steg, så termen $dn$ ska finnas med i formeln. För $n = 1$ ger $dn$ talet $d$, men det första elementet är 2. Vi adderar därför $2 - d$, eftersom $d + (2 - d) = 2$:
+
+$$ a_n = dn + 2 - d $$
+
+Formeln kan också skrivas $a_n = 2 + d(n - 1)$: till det första elementet 2 läggs $d$ en gång för vart och ett av de $n - 1$ stegen fram till element nummer $n$.
+
+Kontroll med $d = 3$: $a_1 = 2 + 3 \\cdot 0 = 2$ och $a_3 = 2 + 3 \\cdot 2 = 8$, och talföljden 2, 5, 8, … stämmer.
+
+**Svar:** $a_n = dn + 2 - d$, det vill säga $a_n = 2 + d(n - 1)$
+
+**b)** Talet 50 finns med om det finns ett positivt heltal $n$ så att $a_n = 50$:
+
+$$ 2 + d(n - 1) = 50 $$
+
+Subtraherar 2 från båda led:
+
+$$ d(n - 1) = 48 $$
+
+Här är både $d$ och $n - 1$ positiva heltal ($n - 1$ kan inte vara 0, eftersom $a_1 = 2$ och inte 50). Produkten av två positiva heltal ska bli 48, så $d$ måste gå jämnt upp i 48. Omvänt fungerar varje sådant $d$: då är $n - 1 = \\dfrac{48}{d}$ ett positivt heltal, och 50 är element nummer $\\dfrac{48}{d} + 1$.
+
+Talen som går jämnt upp i $48 = 2^4 \\cdot 3$ är
+
+$$ 1,\\ 2,\\ 3,\\ 4,\\ 6,\\ 8,\\ 12,\\ 16,\\ 24,\\ 48 $$
+
+Inga andra värden på $d$ fungerar, eftersom $d(n - 1) = 48$ då saknar lösning med heltal $n$.
+
+Exempel: med $d = 16$ blir talföljden 2, 18, 34, 50, …, och 50 är element nummer $\\dfrac{48}{16} + 1 = 4$.
+
+**Svar:** $d = 1, 2, 3, 4, 6, 8, 12, 16, 24$ eller $48$
+
+**c)** På samma sätt finns 100 med precis när $d(m - 1) = 100 - 2 = 98$ för något positivt heltal $m$, det vill säga när $d$ går jämnt upp i $98 = 2 \\cdot 7^2$. Talen som går jämnt upp i 98 är 1, 2, 7, 14, 49 och 98.
+
+$d$ måste gå jämnt upp i både 48 och 98. Av talen i b) är det bara 1 och 2 som också finns bland delarna till 98.
+
+Kontroll med $d = 2$: talföljden 2, 4, 6, … består av alla jämna positiva tal, så både 50 och 100 finns med.
+
+**Svar:** $d = 1$ eller $d = 2$`,
         },
     ],
 

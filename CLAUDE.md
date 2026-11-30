@@ -1933,6 +1933,11 @@ Verktyget ligger under Resurser > Verktyg > Matematik och > Fysik.
   &antal=5&u=…`), så Kopiera länk ger hela klassen samma uppgifter.
 - `node .claude/verify-uppgiftsbank.js` kontrollerar id:na och varnar för
   övningar som inte hör till någon kurs i katalogen.
+- **Gäller varje ny övning** (användarkrav 2026-11-30): rätt avsnitt,
+  fältet `level` och placering sist i listan, så att den får ett stabilt id
+  och går att filtrera fram. Ändra nivån på en befintlig övning bara när den
+  är tydligt fel, eftersom id:na efter den då flyttas. Se OVNINGAR.md,
+  "Varje övning får ett id i uppgiftsbanken".
 - FAQ:n i JSON-LD ska vara ordagrant samma som de synliga frågorna. Öka
   `?v=` på skriptet när det ändras.
 

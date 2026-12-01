@@ -109,6 +109,21 @@ body.laborans { overflow: hidden; }
     margin: 0;
     font-weight: 700; letter-spacing: -0.03em; }
 .rot-titel em { font-style: normal; }
+/* Märkning på bilder från avsnitt som är överkurs (overkurs: true i
+   katalogen, eller "(överkurs)" sist i titeln). */
+.rot-overkurs {
+    align-self: center;
+    font-family: var(--lab-font-mono);
+    font-size: clamp(11px, 1.1vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lab-accent);
+    border: 1.5px solid var(--lab-accent);
+    border-radius: 999px;
+    padding: 0.25em 0.9em;
+    white-space: nowrap;
+}
 .rot-kapitel {
     margin-left: auto;
     font-family: var(--lab-font-sans);
@@ -469,7 +484,7 @@ body.laborans { overflow: hidden; }
         const nr = String(s.chapterNumber);
         let kap = kurs.kapitel.find(k => k.nr === nr);
         if (!kap) { kap = { nr, namn: s.chapter, avsnitt: [] }; kurs.kapitel.push(kap); }
-        kap.avsnitt.push({ id, kurs: s.course, kap: nr, kapitel: s.chapter, nr: s.num, titel: s.title, md: sam, el: null, ruta: null });
+        kap.avsnitt.push({ id, kurs: s.course, kap: nr, kapitel: s.chapter, nr: s.num, titel: String(s.title).replace(/\s*\(överkurs\)\s*$/i, ''), overkurs: !!s.overkurs || /\(överkurs\)\s*$/i.test(s.title), md: sam, el: null, ruta: null });
     }
     // Avsnitt som 3.S eller 3.E (inget tal efter punkten) läggs sist.
     const avsnittsNr = (a) => { const n = Number(String(a.nr).split('.')[1]); return isNaN(n) ? 999 : n; };
@@ -506,6 +521,7 @@ body.laborans { overflow: hidden; }
             '<header class="rot-huvud">' +
                 '<span class="rot-nr">' + escapeHtml(a.nr) + '</span>' +
                 '<h1 class="rot-titel">' + emTitel(a.titel) + '</h1>' +
+                (a.overkurs ? '<span class="rot-overkurs">Överkurs</span>' : '') +
                 '<span class="rot-kapitel">' + escapeHtml(a.kurs) + '<br>Kapitel ' +
                     escapeHtml(a.kap) + ' · ' + escapeHtml(a.kapitel) + '</span>' +
             '</header>' +

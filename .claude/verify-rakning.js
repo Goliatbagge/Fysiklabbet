@@ -39,6 +39,10 @@ const path = require('path');
 const UNDANTAG = [
     // Selma räknade −2 · (−2) = −4; lösningen visar felet.
     ['ma1c-4.3', '-2 \\cdot (-2) = -4'],
+    // Promilletecknet ‰ är en enhet, inte faktorn 1/1000 (0,5 + 0,2 = 0,7 ‰).
+    ['ma1c-3.1', '0{,}5 + 0{,}2 = 0{,}7\\ \\text{‰}'],
+    // En uppräkning av fyra bråk följd av deras fyra värden, ingen likhet.
+    ['ma3c-6.4', '\\ \\frac{585^\\circ}{2} = 22{,}5^\\circ'],
 ];
 
 const ROOT = path.join(__dirname, '..');

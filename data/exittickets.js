@@ -20688,7 +20688,7 @@ window.EXITTICKETS = {
     ],
   },
   {
-    question: 'Ekvationen $\\cos v = 1{,}8$ ska lösas i intervallet $0\^\circ$–$360\^\circ$. Vad gäller?',
+    question: 'Ekvationen $\\cos v = 1{,}8$ ska lösas i intervallet $0^\\circ \\leq v \\leq 360^\\circ$. Vad gäller?',
     choices: [
       'Ekvationen har oändligt många lösningar i intervallet',
       'Ekvationen saknar lösning, eftersom $1{,}8 > 1$',

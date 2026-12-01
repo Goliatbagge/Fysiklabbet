@@ -70,6 +70,21 @@ after.slice(0, before.length).forEach((u, k) => {
     if (/—/.test(t)) fel.push(`befintlig uppgift ${k + 1}: tankstreck (—) kvar, rätta i ${id}.rattelser.json`);
 });
 
+// Tappat bakstreck: ett enkelt \ i en JS-mallstr\u00E4ng f\u00F6rsvinner, s\u00E5 att \cdot
+// blir "cdot", \dfrac "dfrac" och \text en tabb + "ext". KaTeX visar d\u00E5
+// kommandonamnet som text. Hittades i ett tjugotal uppgifter 2026-12-02.
+const KMD_UTAN = /(^|[^\\a-zA-Z])(cdot|dfrac|frac|sqrt|circ|leq|geq|qquad|quad|approx|text|mathrm|left|right|sin|cos|tan|alpha|beta|infty|lim|Rightarrow|iff|implies|neq|times|ldots)(?![a-zA-Z])/;
+function tappatBakstreck(t) {
+    if (/[\t\f\v\b]/.test(t)) return 'styrtecken (\\t, \\f \u2026) i texten';
+    const d = t.replace(/<svg[\s\S]*?<\/svg>/g, '').split(/\$\$?/);
+    for (let k = 1; k < d.length; k += 2) { const m = KMD_UTAN.exec(d[k]); if (m) return '"' + m[2] + '" utan bakstreck i formeln'; }
+    return '';
+}
+after.slice(0, before.length).forEach((u, k) => {
+    const b = tappatBakstreck([u.question, u.solution, ...(u.choices || [])].join('\n'));
+    if (b) fel.push(`befintlig uppgift ${k + 1}: ${b} (dubbla bakstrecken, \\\\cdot)`);
+});
+
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?|\uFE0F/u;
 nya.forEach((u, k) => {
     const w = `ny uppgift ${k + 1} (nr ${before.length + k + 1})`;
@@ -78,6 +93,8 @@ nya.forEach((u, k) => {
     if (typeof u.solution !== 'string' || u.solution.length < 40) fel.push(`${w}: solution saknas`);
     const t = (u.question || '') + '\n' + (u.solution || '') + '\n' + (u.choices || []).join('\n');
     if (/\\tfrac/.test(t)) fel.push(`${w}: \\tfrac (skriv \\dfrac)`);
+    const bak = tappatBakstreck(t);
+    if (bak) fel.push(`${w}: ${bak} (dubbla bakstrecken, \\\\cdot)`);
     if (EMOJI.test(t)) fel.push(`${w}: emoji`);
     if (/—/.test(t.replace(/<svg[\s\S]*?<\/svg>/g, ''))) fel.push(`${w}: tankstreck (—)`);
     if (/\b(Vänta|Hmm|låt mig räkna om|räknar om)\b/i.test(u.solution || '')) fel.push(`${w}: spår av omräkning`);

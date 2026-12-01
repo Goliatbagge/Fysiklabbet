@@ -3412,6 +3412,14 @@ body.laborans :not(pre) > code {
 .lab-article-body-inline {
     overflow-x: hidden;
 }
+/* Uppgiftstexten i en övning får aldrig en egen rullist. overflow-x:
+   hidden gör overflow-y till auto, och ett högt bråk ("Beräkna 3/4 / 5/2")
+   gav då en rullist och en kapad överkant (påpekat 2026-12-01, Slumpa
+   uppgifter). clip klipper i sidled utan att göra höjdled rullbar. */
+.lab-article-body-inline.lab-ovning-question {
+    overflow-x: clip;
+    overflow-y: visible;
+}
 
 /* Deluppgifter (a-, b-, c-uppgifter) i exempel — radas upp i en två-
    kolumners-tabell så att c) ligger rakt under a) och d) under b). På
@@ -4006,6 +4014,11 @@ body.laborans u .lab-term {
     position: relative;
     overflow-x: auto;
     overflow-y: hidden;
+    /* Rutan klipper i höjdled, och ett bråk i displaystil sticker ut
+       ovanför och under raden. Paddingen ger bläcket plats innanför
+       klippkanten, och den negativa marginalen tar bort luften igen. */
+    padding-block: 8px;
+    margin-block: -8px;
 }
 
 /* Smal skärm: radioknappen döljs (bokstaven och rutans markering visar

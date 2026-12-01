@@ -120,6 +120,10 @@ $$
 - **Hypotenusan** är sidan mitt emot den räta vinkeln, den längsta sidan.
 - **Kateterna** är de två kortare sidorna.
 - **Motstående katet** ligger mitt emot vinkeln $v$, **närliggande katet** bildar vinkeln tillsammans med hypotenusan.
+
+::: figur
+<svg viewBox="30 16 270 98" width="366" height="133" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En ratvinklig triangel med vinkeln v nere till hoger. Den lodrata kateten mittemot v ar den motstaende kateten, den vagrata kateten intill v ar den narliggande kateten och den sneda sidan ar hypotenusan."><line x1="130" y1="92" x2="130" y2="22" stroke="#c8324a" stroke-width="2.6"/><line x1="130" y1="92" x2="290" y2="92" stroke="#2563c9" stroke-width="2.6"/><line x1="130" y1="22" x2="290" y2="92" stroke="#1f2530" stroke-width="2.2"/><path d="M 130 83 L 139 83 L 139 92" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M 262 92 A 28 28 0 0 1 264.3 80.8" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="246.9" y="88" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="122" y="52" text-anchor="end" font-size="14" fill="#c8324a">motstående</text><text x="122" y="68" text-anchor="end" font-size="14" fill="#c8324a">katet</text><text x="210" y="109" text-anchor="middle" font-size="14" fill="#2563c9">närliggande katet</text><text x="214" y="42" text-anchor="start" font-size="14" fill="#1f2530">hypotenusa</text></svg>
+:::
 :::
 
 ::: sampunkt "De trigonometriska funktionerna"

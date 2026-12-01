@@ -307,6 +307,10 @@ $\begin{cases} x \geq 1 \\ y \leq 4 \\ y > x - 1 \end{cases}$
 - En linje delar planet i två **halvplan**.
 - $y > kx + m$: **ovanför** linjen.
 - $y < kx + m$: **under** linjen.
+
+::: figur
+<svg viewBox="2 0 246 106" width="334" height="144" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En streckad linje y = kx + m delar planet i tva halvplan. Halvplanet ovanfor linjen ar skuggat och betyder y storre an kx + m. Under linjen galler y mindre an kx + m."><polygon points="8,24.8 196,100 244,100 244,6 8,6" fill="#2563c9" fill-opacity="0.16"/><line x1="8" y1="84" x2="236" y2="84" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="244,84 236,87.6 236,80.4" fill="#1f2530"/><line x1="26" y1="104" x2="26" y2="12" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="26,4 29.6,12 22.4,12" fill="#1f2530"/><text x="238" y="99" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="20" y="12" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="8" y1="24.8" x2="196" y2="100" stroke="#2563c9" stroke-width="2" stroke-dasharray="6 4"/><text x="112" y="30" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan> > <tspan font-style="italic">kx</tspan> + <tspan font-style="italic">m</tspan></text><text x="32" y="102" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan> < <tspan font-style="italic">kx</tspan> + <tspan font-style="italic">m</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Streckad eller heldragen"

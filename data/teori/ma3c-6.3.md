@@ -203,6 +203,10 @@ $$
 - $\sin v = a$: dra en **vågrät** linje vid $y = a$ och läs av skärningarna.
 - $\cos v = a$: dra en **lodrät** linje vid $x = a$.
 - Är $|a| > 1$ hamnar linjen utanför cirkeln och ekvationen **saknar lösning**.
+
+::: figur
+<svg viewBox="0 2 152 104" width="206" height="141" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Enhetscirkeln med den vagrata linjen y = a. Linjen skar cirkeln i tva punkter, som ger de tva losningarna v1 och v2 till ekvationen sin v = a."><line x1="8" y1="58" x2="110" y2="58" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="118,58 110,61.6 110,54.4" fill="#1f2530"/><line x1="60" y1="108" x2="60" y2="10" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="60,2 63.6,10 56.4,10" fill="#1f2530"/><text x="116" y="73" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="54" y="11" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan></text><circle cx="60" cy="58" r="42" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="4" y1="32.8" x2="116" y2="32.8" stroke="#c8324a" stroke-width="1.8"/><line x1="60" y1="58" x2="93.6" y2="32.8" stroke="#1f2530" stroke-width="1.6"/><line x1="60" y1="58" x2="26.4" y2="32.8" stroke="#1f2530" stroke-width="1.6"/><path d="M 74 58 A 14 14 0 0 0 71.2 49.6" fill="none" stroke="#1f2530" stroke-width="1.4"/><path d="M 69 58 A 9 9 0 0 0 52.8 52.6" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="96.6" y="25.8" text-anchor="start" font-size="13" fill="#1f2530"><tspan font-style="italic">v</tspan>₁</text><text x="23.4" y="25.8" text-anchor="end" font-size="13" fill="#1f2530"><tspan font-style="italic">v</tspan>₂</text><circle cx="93.6" cy="32.8" r="3.4" fill="#c8324a"/><circle cx="26.4" cy="32.8" r="3.4" fill="#c8324a"/><text x="120" y="37.8" text-anchor="start" font-size="14" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">a</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Lösa med räknare"

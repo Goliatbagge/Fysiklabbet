@@ -154,6 +154,10 @@ $$
 - $\cos v = x$, alltså punktens $x$-koordinat.
 - $\tan v = \dfrac{\sin v}{\cos v} = \dfrac{y}{x}$, där $\cos v \neq 0$.
 - Punkten kan alltid skrivas $(\cos v,\ \sin v)$.
+
+::: figur
+<svg viewBox="4 2 170 104" width="231" height="141" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Enhetscirkeln med radien 1. Radien till en punkt pa randen bildar vinkeln v med positiva x-axeln. Punktens x-koordinat ar cos v och dess y-koordinat ar sin v."><line x1="8" y1="58" x2="110" y2="58" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="118,58 110,61.6 110,54.4" fill="#1f2530"/><line x1="60" y1="108" x2="60" y2="10" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="60,2 63.6,10 56.4,10" fill="#1f2530"/><text x="116" y="73" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="54" y="11" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan></text><circle cx="60" cy="58" r="42" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="60" y1="58" x2="87" y2="25.8" stroke="#1f2530" stroke-width="1.8"/><line x1="60" y1="58" x2="87" y2="58" stroke="#2563c9" stroke-width="3" stroke-linecap="butt"/><line x1="87" y1="25.8" x2="87" y2="58" stroke="#c8324a" stroke-width="2.4" stroke-dasharray="4 2.5"/><path d="M 73 58 A 13 13 0 0 0 68.4 48" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="79" y="53.1" text-anchor="middle" font-size="13" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="73.4" y="31.8" text-anchor="end" font-size="14" fill="#1f2530">1</text><circle cx="87" cy="25.8" r="3.4" fill="#1f2530"/><text x="64" y="74" text-anchor="start" font-size="14" fill="#2563c9">cos <tspan font-style="italic">v</tspan></text><text x="95" y="19.8" text-anchor="start" font-size="14" fill="#1f2530">(<tspan fill="#2563c9">cos </tspan><tspan fill="#2563c9" font-style="italic">v</tspan>, <tspan fill="#c8324a">sin </tspan><tspan fill="#c8324a" font-style="italic">v</tspan>)</text></svg>
+:::
 :::
 
 ::: sampunkt "Vinklar"

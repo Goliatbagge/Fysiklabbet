@@ -140,6 +140,10 @@ villkor: arean och två sidor bestämmer inte triangeln entydigt.
 ::: sampunkt "Beviset"
 - Dra höjden $h$ från ett hörn. Då gäller $\sin A = \dfrac{h}{b}$, alltså $h = b\sin A$.
 - Insättning i $T = \dfrac{\text{basen} \cdot \text{höjden}}{2}$ ger $T = \dfrac{bc\sin A}{2}$.
+
+::: figur
+<svg viewBox="8 0 240 112" width="326" height="152" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC med hojden h dragen fran hornet C ner mot sidan c. Sidan b gar fran A till C, och vinkeln A ar markerad."><polygon points="26,92 226,92 86,18" fill="none" stroke="#1f2530" stroke-width="2"/><line x1="86" y1="18" x2="86" y2="92" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M 86 84 L 94 84 L 94 92" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 44 92 A 18 18 0 0 0 37.3 78" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="20" y="97" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="232" y="97" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="86" y="12" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">C</tspan></text><text x="46" y="54" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="162" y="52" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="150" y="108" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="91" y="64" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">h</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Söka vinkeln"

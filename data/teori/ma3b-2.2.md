@@ -373,6 +373,10 @@ eller 6 stolar och 4 bord.
 - Största och minsta värdet finns i en **hörnpunkt**.
 - Beräkna målfunktionen i varje hörn och jämför.
 - Hörn mellan två sneda linjer beräknas med ett **ekvationssystem**.
+
+::: figur
+<svg viewBox="8 0 176 108" width="239" height="147" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett tillatet omrade i forsta kvadranten med fyra hornpunkter. En streckad nivalinje for malfunktionen nuddar omradet i den hornpunkt dar det storsta vardet finns."><polygon points="24,92 108,92 80,50 24,22" fill="#2563c9" fill-opacity="0.16" stroke="#2563c9" stroke-width="1.8"/><line x1="14" y1="92" x2="140" y2="92" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="148,92 140,95.6 140,88.4" fill="#1f2530"/><line x1="24" y1="102" x2="24" y2="12" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="24,4 27.6,12 20.4,12" fill="#1f2530"/><text x="142" y="107" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="18" y="12" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="46.4" y1="27.6" x2="123.4" y2="78.9" stroke="#c8324a" stroke-width="1.8" stroke-dasharray="5 3"/><circle cx="24" cy="92" r="3" fill="#1f2530"/><circle cx="108" cy="92" r="3" fill="#1f2530"/><circle cx="80" cy="50" r="3" fill="#1f2530"/><circle cx="24" cy="22" r="3" fill="#1f2530"/><circle cx="80" cy="50" r="4.2" fill="#c8324a"/><text x="29" y="62.6" text-anchor="start" font-size="14" fill="#1f2530">tillåtet</text><text x="29" y="78.7" text-anchor="start" font-size="14" fill="#1f2530">område</text><text x="128.4" y="83.9" text-anchor="start" font-size="14" fill="#c8324a">nivålinje</text></svg>
+:::
 :::
 
 ::: sampunkt "Arbetsgång"

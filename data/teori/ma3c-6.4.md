@@ -106,6 +106,10 @@ $$
 - $\tan(v + 180^\circ) = \dfrac{-\sin v}{-\cos v} = \dfrac{\sin v}{\cos v} = \tan v$.
 - Annat sätt att se det: $\tan v = \dfrac{y}{x}$ är **lutningen** hos linjen genom origo och punkten.
 - Ett halvt varv ger den diametralt motsatta punkten på **samma linje**, alltså samma lutning.
+
+::: figur
+<svg viewBox="2 2 160 104" width="217" height="141" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Enhetscirkeln med en linje genom origo. Punkten for vinkeln v och punkten for vinkeln v + 180 grader ligger pa samma linje, sa tan v ar samma for bada."><line x1="44" y1="58" x2="146" y2="58" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="154,58 146,61.6 146,54.4" fill="#1f2530"/><line x1="96" y1="108" x2="96" y2="10" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="96,2 99.6,10 92.4,10" fill="#1f2530"/><text x="152" y="73" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="90" y="11" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan></text><circle cx="96" cy="58" r="42" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="50.1" y1="90.1" x2="141.9" y2="25.9" stroke="#c8324a" stroke-width="2"/><path d="M 110 58 A 14 14 0 0 0 107.5 50" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="117.9" y="55.1" text-anchor="middle" font-size="13" fill="#1f2530"><tspan font-style="italic">v</tspan></text><circle cx="130.4" cy="33.9" r="3.4" fill="#c8324a"/><circle cx="61.6" cy="82.1" r="3.4" fill="#c8324a"/><text x="53.6" y="98.1" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">v</tspan> + 180°</text></svg>
+:::
 :::
 
 ::: sampunkt "Lösa en tangensekvation"

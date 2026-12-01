@@ -91,6 +91,10 @@ startpunkten till slutpunkten:
 - **Parallellförflytta** den ena så att den börjar där den andra slutar.
 - **Resultanten** går från startpunkten till slutpunkten.
 - Kallas **polygonmetoden**.
+
+::: figur
+<svg viewBox="8 24 176 82" width="209" height="97" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Vektorn v ar parallellforflyttad sa att den borjar dar u slutar. Resultanten u plus v gar fran startpunkten av u till spetsen av v."><line x1="16" y1="84" x2="97.3" y2="38.9" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="106,34 99.4,42.8 95.1,34.9" fill="#1f2530"/><line x1="106" y1="34" x2="167.3" y2="69" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="176,74 165.1,72.9 169.6,65.1" fill="#1f2530"/><line x1="16" y1="84" x2="166" y2="74.6" stroke="#2563c9" stroke-width="2.6" stroke-linecap="butt"/><polygon points="176,74 166.3,79.1 165.7,70.1" fill="#2563c9"/><text x="45.5" y="50" font-size="16" fill="#1f2530" xml:space="preserve"><tspan font-style="italic">u</tspan></text><line x1="46.2" y1="36.9" x2="54.5" y2="36.9" stroke="#1f2530" stroke-width="1"/><polygon points="57.7,36.9 53.8,34.5 53.8,39.3" fill="#1f2530"/><text x="146.2" y="44" font-size="16" fill="#1f2530" xml:space="preserve"><tspan font-style="italic">v</tspan></text><line x1="146.2" y1="30.9" x2="154.5" y2="30.9" stroke="#1f2530" stroke-width="1"/><polygon points="157.7,30.9 153.8,28.5 153.8,33.3" fill="#1f2530"/><text x="77.8" y="100" font-size="16" fill="#2563c9" xml:space="preserve"><tspan font-style="italic">u</tspan> + <tspan font-style="italic">v</tspan></text><line x1="78.5" y1="86.9" x2="86.8" y2="86.9" stroke="#2563c9" stroke-width="1"/><polygon points="90,86.9 86.2,84.5 86.2,89.3" fill="#2563c9"/><line x1="106.5" y1="86.9" x2="114.9" y2="86.9" stroke="#2563c9" stroke-width="1"/><polygon points="118.1,86.9 114.2,84.5 114.2,89.3" fill="#2563c9"/></svg>
+:::
 :::
 
 ::: sampunkt "Ordningen spelar ingen roll"

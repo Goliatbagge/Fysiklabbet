@@ -163,6 +163,10 @@ svarar 72.
 - Varje del innehåller 25 % av värdena.
 - Stor del betyder stor spridning i det området, liten del betyder att värdena ligger samlade.
 - Andelar läses direkt ur bilden: över nedre kvartilen ligger tre delar, alltså 75 %.
+
+::: figur
+<svg viewBox="0 4 276 78" width="403" height="114" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="Ett ladagram med minsta vardet, nedre kvartilen Q 1, medianen, ovre kvartilen Q 3 och storsta vardet. Var och en av de fyra delarna innehaller 25 procent av vardena."><line x1="30" y1="43" x2="82" y2="43" stroke="#1f2530" stroke-width="1.6"/><line x1="180" y1="43" x2="246" y2="43" stroke="#1f2530" stroke-width="1.6"/><line x1="30" y1="36" x2="30" y2="50" stroke="#1f2530" stroke-width="1.8"/><line x1="246" y1="36" x2="246" y2="50" stroke="#1f2530" stroke-width="1.8"/><rect x="82" y="30" width="98" height="26" fill="#2563c9" fill-opacity="0.14" stroke="#1f2530" stroke-width="1.8"/><line x1="122" y1="30" x2="122" y2="56" stroke="#1f2530" stroke-width="2.2"/><text x="30" y="20" font-size="13" text-anchor="middle" fill="#1f2530">Minsta</text><text x="82" y="20" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">Q</tspan>₁</text><text x="122" y="20" font-size="13" text-anchor="middle" fill="#1f2530">Median</text><text x="180" y="20" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">Q</tspan>₃</text><text x="246" y="20" font-size="13" text-anchor="middle" fill="#1f2530">Största</text><text x="56" y="76" font-size="13" text-anchor="middle" fill="#2563c9">25 %</text><text x="102" y="76" font-size="13" text-anchor="middle" fill="#2563c9">25 %</text><text x="151" y="76" font-size="13" text-anchor="middle" fill="#2563c9">25 %</text><text x="213" y="76" font-size="13" text-anchor="middle" fill="#2563c9">25 %</text></svg>
+:::
 :::
 
 ::: sampunkt "Percentiler"

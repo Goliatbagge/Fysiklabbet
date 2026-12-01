@@ -188,6 +188,10 @@ längdenheter.)
 ::: sampunkt "Villkoret"
 - **Gäller endast rätvinkliga trianglar.** Utan rät vinkel fungerar
   formlerna inte.
+
+::: figur
+<svg viewBox="4 6 268 112" width="339" height="142" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En ratvinklig triangel med vinkeln v nere till vanster. Den langsta sidan snett uppat ar hypotenusan, den lodrata sidan mitt emot vinkeln ar motstaende katet och den vagrata sidan intill vinkeln ar narliggande katet."><polygon points="10,96 170,96 170,22" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="158,96 158,84 170,84" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M34,96 A24,24 0 0 0 31.8,85.9" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="43.2" y="93.7" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="86.6" y="51.7" font-size="15" text-anchor="middle" fill="#2563c9" transform="rotate(-24.8 86.6 51.7)">Hypotenusa</text><text x="178" y="56" font-size="15" fill="#2563c9">Motstående</text><text x="178" y="73" font-size="15" fill="#2563c9">katet</text><text x="90" y="114" font-size="15" text-anchor="middle" fill="#2563c9">Närliggande katet</text></svg>
+:::
 :::
 
 ::: sampunkt "Bestämma en okänd sida"

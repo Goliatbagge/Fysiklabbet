@@ -292,6 +292,10 @@ vilket stämmer.
   $\Delta y = y_2 - y_1$ och $\Delta x = x_2 - x_1$.
 - **Samma ordning i täljare och nämnare.** Byter du ordning i den ena
   måste du byta i den andra.
+
+::: figur
+<svg viewBox="4 8 242 110" width="307" height="139" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tva punkter pa en rat linje, x1 komma y1 och x2 komma y2. Ett streckat trappsteg mellan dem visar delta x lika med x2 minus x1 i sidled och delta y lika med y2 minus y1 i hojdled."><line x1="24" y1="95" x2="172" y2="21" stroke="#2563c9" stroke-width="2.2"/><line x1="30" y1="92" x2="150" y2="92" stroke="#1f2530" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="150" y1="92" x2="150" y2="32" stroke="#1f2530" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="30" cy="92" r="3.6" fill="#1f2530"/><circle cx="150" cy="32" r="3.6" fill="#1f2530"/><text x="30" y="112" font-size="15" text-anchor="middle" fill="#1f2530">(<tspan font-style="italic">x</tspan>₁, <tspan font-style="italic">y</tspan>₁)</text><text x="144" y="24" font-size="15" text-anchor="end" fill="#1f2530">(<tspan font-style="italic">x</tspan>₂, <tspan font-style="italic">y</tspan>₂)</text><text x="112" y="112" font-size="15" text-anchor="middle" fill="#1f2530">Δ<tspan font-style="italic">x</tspan> = <tspan font-style="italic">x</tspan>₂ − <tspan font-style="italic">x</tspan>₁</text><text x="158" y="67" font-size="15" fill="#1f2530">Δ<tspan font-style="italic">y</tspan> = <tspan font-style="italic">y</tspan>₂ − <tspan font-style="italic">y</tspan>₁</text></svg>
+:::
 :::
 
 ::: sampunkt "Ekvation ur punkt och lutning"

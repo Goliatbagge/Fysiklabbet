@@ -173,5 +173,9 @@ andelen = delen/hela och hela = delen/andelen.
 - Täck över den storhet du söker.
 - Står de kvarvarande **bredvid** varandra: multiplicera.
 - Står de **över** varandra: dividera.
+
+::: figur
+<svg viewBox="0 2 228 102" width="271" height="121" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Procenttriangeln: ordet delen overst, och under ett vagratt streck orden andelen och hela bredvid varandra."><polygon points="4,100 224,100 114,6" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="64" y1="58" x2="164" y2="58" stroke="#1f2530" stroke-width="1.6"/><line x1="120" y1="60" x2="120" y2="100" stroke="#1f2530" stroke-width="1.6"/><text x="114" y="50" font-size="16" text-anchor="middle" fill="#1f2530">delen</text><text x="74" y="88" font-size="16" text-anchor="middle" fill="#1f2530">andelen</text><text x="160" y="88" font-size="16" text-anchor="middle" fill="#1f2530">hela</text></svg>
+:::
 :::
 :::

@@ -190,6 +190,10 @@ $$
 - Rita trappsteget mellan två punkter på linjen och gå alltid **åt
   höger**.
 - Går du nedåt är $\Delta y$ negativt.
+
+::: figur
+<svg viewBox="10 0 168 120" width="200" height="143" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rat linje i ett koordinatsystem. Linjen skar y-axeln i m, som ar markerat med en rod punkt. Mellan tva punkter pa linjen ar ett trappsteg ritat, med langden delta x at hoger och hojden delta y uppat."><line x1="13.6" y1="98" x2="169.6" y2="98" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="178.6,98 169.6,102 169.6,94" fill="#1f2530"/><line x1="40" y1="113.4" x2="40" y2="12.4" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="40,3.4 44,12.4 36,12.4" fill="#1f2530"/><text x="176.6" y="115" font-size="16" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="48" y="13.4" font-size="16" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="13.6" y1="89.2" x2="167.6" y2="12.2" stroke="#2563c9" stroke-width="2.2"/><line x1="84" y1="54" x2="128" y2="54" stroke="#1f2530" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="128" y1="54" x2="128" y2="32" stroke="#1f2530" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="84" cy="54" r="3.2" fill="#1f2530"/><circle cx="128" cy="32" r="3.2" fill="#1f2530"/><text x="106" y="73" font-size="16" text-anchor="middle" fill="#1f2530">Δ<tspan font-style="italic">x</tspan></text><text x="134" y="49" font-size="16" fill="#1f2530">Δ<tspan font-style="italic">y</tspan></text><circle cx="40" cy="76" r="4" fill="#c8324a"/><text x="47" y="93" font-size="16" fill="#c8324a"><tspan font-style="italic">m</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Så bestämmer du ekvationen ur en graf"

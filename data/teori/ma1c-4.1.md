@@ -120,6 +120,10 @@ Grafen till $y = 500 + 400x$ är en rät linje.
 - **Första kvadranten**: både $x$ och $y$ positiva.
 - Andra: $x$ negativ, $y$ positiv. Tredje: båda negativa. Fjärde: $x$
   positiv, $y$ negativ.
+
+::: figur
+<svg viewBox="4 2 200 122" width="238" height="145" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med de fyra kvadranterna. Forsta kvadranten uppe till hoger har x och y positiva, andra uppe till vanster x negativ och y positiv, tredje nere till vanster bada negativa och fjarde nere till hoger x positiv och y negativ."><line x1="10" y1="62" x2="189" y2="62" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="198,62 189,66 189,58" fill="#1f2530"/><line x1="104" y1="120" x2="104" y2="13" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="104,4 108,13 100,13" fill="#1f2530"/><text x="196" y="79" font-size="16" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="112" y="14" font-size="16" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="152" y="30" font-size="16" text-anchor="middle" font-weight="600" fill="#1f2530">Första</text><text x="152" y="49" font-size="16" text-anchor="middle" fill="#2563c9">(+, +)</text><text x="54" y="30" font-size="16" text-anchor="middle" font-weight="600" fill="#1f2530">Andra</text><text x="54" y="49" font-size="16" text-anchor="middle" fill="#2563c9">(−, +)</text><text x="54" y="88" font-size="16" text-anchor="middle" font-weight="600" fill="#1f2530">Tredje</text><text x="54" y="107" font-size="16" text-anchor="middle" fill="#2563c9">(−, −)</text><text x="152" y="88" font-size="16" text-anchor="middle" font-weight="600" fill="#1f2530">Fjärde</text><text x="152" y="107" font-size="16" text-anchor="middle" fill="#2563c9">(+, −)</text></svg>
+:::
 :::
 
 ::: sampunkt "Linjär modell"

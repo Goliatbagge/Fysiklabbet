@@ -104,6 +104,10 @@ Av de 168 300 kr är 150 000 kr själva lånet och 18 300 kr ränta.
   $\dfrac{\text{lånet}}{\text{antal betalningar}}$.
 - Skulden minskar, så **räntedelen blir mindre för varje gång**.
 - Därför blir den **första** inbetalningen störst och den sista minst.
+
+::: figur
+<svg viewBox="12 14 300 100" width="407" height="136" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Stapeldiagram over fem inbetalningar vid rak amortering. Den bla amorteringsdelen ar lika stor varje gang, medan den roda rantedelen blir mindre for varje inbetalning."><rect x="26" y="42" width="22" height="50" fill="#2563c9"/><rect x="26" y="17" width="22" height="25" fill="#c8324a"/><rect x="58" y="42" width="22" height="50" fill="#2563c9"/><rect x="58" y="22" width="22" height="20" fill="#c8324a"/><rect x="90" y="42" width="22" height="50" fill="#2563c9"/><rect x="90" y="27" width="22" height="15" fill="#c8324a"/><rect x="122" y="42" width="22" height="50" fill="#2563c9"/><rect x="122" y="32" width="22" height="10" fill="#c8324a"/><rect x="154" y="42" width="22" height="50" fill="#2563c9"/><rect x="154" y="37" width="22" height="5" fill="#c8324a"/><line x1="16" y1="92" x2="187" y2="92" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="196,92 187,96 187,88" fill="#1f2530"/><text x="194" y="109" font-size="14" text-anchor="end" fill="#1f2530">tid</text><rect x="204" y="34" width="12" height="12" fill="#c8324a"/><text x="222" y="45" font-size="14" fill="#1f2530">Ränta</text><rect x="204" y="62" width="12" height="12" fill="#2563c9"/><text x="222" y="73" font-size="14" fill="#1f2530">Amortering</text></svg>
+:::
 :::
 
 ::: sampunkt "Räkna på månadsbetalningar"

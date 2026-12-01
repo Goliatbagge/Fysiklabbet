@@ -69,6 +69,10 @@ till slutpunkten:
 1. Rita $-\vec{v}$, alltså $\vec{v}$ med **omvänd** riktning.
 2. Parallellförflytta den till spetsen av $\vec{u}$.
 3. Dra resultanten från $\vec{u}$:s start till den nya spetsen.
+
+::: figur
+<svg viewBox="0 10 150 82" width="178" height="97" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Vektorn minus v ar ritad fran spetsen av u. Resultanten u minus v gar fran startpunkten av u till spetsen av minus v."><line x1="14" y1="36" x2="124" y2="36" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="134,36 124,40.5 124,31.5" fill="#1f2530"/><line x1="134" y1="36" x2="91.1" y2="78.9" stroke="#1f2530" stroke-width="2.4" stroke-linecap="butt"/><polygon points="84,86 87.9,75.7 94.3,82.1" fill="#1f2530"/><line x1="14" y1="36" x2="75.9" y2="80.2" stroke="#2563c9" stroke-width="2.6" stroke-linecap="butt"/><polygon points="84,86 73.2,83.8 78.5,76.5" fill="#2563c9"/><text x="69.5" y="26" font-size="16" fill="#1f2530" xml:space="preserve"><tspan font-style="italic">u</tspan></text><line x1="70.2" y1="12.9" x2="78.5" y2="12.9" stroke="#1f2530" stroke-width="1"/><polygon points="81.7,12.9 77.8,10.5 77.8,15.3" fill="#1f2530"/><text x="118" y="72" font-size="16" fill="#1f2530" xml:space="preserve">−<tspan font-style="italic">v</tspan></text><line x1="128.9" y1="58.9" x2="137.3" y2="58.9" stroke="#1f2530" stroke-width="1"/><polygon points="140.5,58.9 136.6,56.5 136.6,61.3" fill="#1f2530"/><text x="5.6" y="78" font-size="16" fill="#2563c9" xml:space="preserve"><tspan font-style="italic">u</tspan> − <tspan font-style="italic">v</tspan></text><line x1="6.3" y1="64.9" x2="14.6" y2="64.9" stroke="#2563c9" stroke-width="1"/><polygon points="17.8,64.9 13.9,62.5 13.9,67.3" fill="#2563c9"/><line x1="34.3" y1="64.9" x2="42.6" y2="64.9" stroke="#2563c9" stroke-width="1"/><polygon points="45.8,64.9 42,62.5 42,67.3" fill="#2563c9"/></svg>
+:::
 :::
 
 ::: sampunkt "Ordningen spelar roll här"

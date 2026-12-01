@@ -224,6 +224,10 @@ variabeln $t$ mot $x$ och skriva in det vänstra ledet som $y = 13x + 5$:
   den andra.
 - $-2x + 5 < x - 4$ har skärningen i $x = 3$, och svaret blir
   $x > 3$.
+
+::: figur
+<svg viewBox="20 -4 150 116" width="190" height="147" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Linjerna y lika med minus 2x plus 5 och y lika med x minus 4 skar varandra dar x ar 3. Till hoger om skarningen ligger den bla linjen y lika med x minus 4 overst, sa olikheten minus 2x plus 5 mindre an x minus 4 galler for x storre an 3, markerat med rott pa x-axeln."><line x1="24.4" y1="64" x2="128.2" y2="64" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="137.2,64 128.2,68 128.2,60" fill="#1f2530"/><line x1="34" y1="110.8" x2="34" y2="9.4" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="34,0.4 38,9.4 30,9.4" fill="#1f2530"/><text x="135.2" y="81" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="42" y="10.4" font-size="15" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="31.6" y1="-0.8" x2="83.2" y2="102.4" stroke="#1f2530" stroke-width="2.2"/><line x1="44.8" y1="101.2" x2="120.4" y2="25.6" stroke="#2563c9" stroke-width="2.2"/><line x1="70" y1="64" x2="112.8" y2="64" stroke="#c8324a" stroke-width="3.4" stroke-linecap="butt"/><polygon points="122.8,64 112.8,69 112.8,59" fill="#c8324a"/><circle cx="70" cy="64" r="4.5" fill="#f7f2e8" stroke="#c8324a" stroke-width="2"/><line x1="70" y1="76" x2="70" y2="69" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="70" cy="76" r="3.4" fill="#1f2530"/><text x="88.2" y="106.4" font-size="15" fill="#1f2530"><tspan font-style="italic">y</tspan> = −2<tspan font-style="italic">x</tspan> + 5</text><text x="114.4" y="23.6" font-size="15" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> − 4</text><text x="98.8" y="83" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">x</tspan> &gt; 3</text></svg>
+:::
 :::
 
 ::: sampunkt "GeoGebra: decimaltal"

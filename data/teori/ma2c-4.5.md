@@ -179,6 +179,10 @@ triangeln **inte** rätvinklig.
 - Summan av kvadraterna på **kateterna** är lika med kvadraten på
   **hypotenusan**.
 - **Hypotenusan** är den längsta sidan, mitt emot den räta vinkeln.
+
+::: figur
+<svg viewBox="14 18 190 90" width="241" height="114" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="En ratvinklig triangel med kateterna a och b och hypotenusan c mitt emot den rata vinkeln."><polygon points="22,84 182,84 182,22" fill="none" stroke="#1f2530" stroke-width="1.9" stroke-linejoin="round"/><rect x="171" y="73" width="11" height="11" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="102" y="102" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="190" y="58" font-size="15" text-anchor="start" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="97.7" y="46.8" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">c</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Gäller bara rätvinkliga trianglar"

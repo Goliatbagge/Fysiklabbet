@@ -132,6 +132,10 @@ $$
 - En linje som **skär** minst två andra linjer.
 - Skär den två **parallella** linjer uppstår ett bestämt mönster av
   lika stora vinklar.
+
+::: figur
+<svg viewBox="2 2 236 108" width="320" height="147" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="Tva parallella vagrata linjer som skars av en transversal. Vid bada skarningarna ar tva vinklar markerade med v, alla fyra lika stora."><line x1="8" y1="30" x2="232" y2="30" stroke="#1f2530" stroke-width="1.8"/><line x1="8" y1="82" x2="232" y2="82" stroke="#1f2530" stroke-width="1.8"/><line x1="70" y1="108" x2="150" y2="4" stroke="#1f2530" stroke-width="1.8"/><path d="M 146,30 A 16 16 0 0 0 139.8,17.3" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="140.8" y1="24.7" x2="147.9" y2="21.2" stroke="#1f2530" stroke-width="1.3"/><text x="156.9" y="21.7" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><path d="M 114,30 A 16 16 0 0 0 120.2,42.7" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="119.2" y1="35.3" x2="112.1" y2="38.8" stroke="#1f2530" stroke-width="1.3"/><text x="103.1" y="48.3" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><path d="M 106,82 A 16 16 0 0 0 99.8,69.3" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="100.8" y1="76.7" x2="107.9" y2="73.2" stroke="#1f2530" stroke-width="1.3"/><text x="116.9" y="73.7" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><path d="M 74,82 A 16 16 0 0 0 80.2,94.7" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="79.2" y1="87.3" x2="72.1" y2="90.8" stroke="#1f2530" stroke-width="1.3"/><text x="63.1" y="100.3" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "De fyra vinkelparen"

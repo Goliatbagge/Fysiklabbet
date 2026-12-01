@@ -178,6 +178,10 @@ termerna med störst exponent först, men inget måste).
 - $(x + 7)(x + 3) = x^2 + 3x + 7x + 21
   = x^2 + 10x + 21$.
 - Med två termer i varje parentes blir det alltid **fyra** produkter.
+
+::: figur
+<svg viewBox="2 2 146 114" width="173" height="135" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med sidorna x plus 7 och x plus 3, delad i fyra rutor med areorna x i kvadrat, 7x, 3x och 21. Tillsammans blir det x i kvadrat plus 10x plus 21."><rect x="22" y="22" width="64" height="64" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.3"/><text x="54" y="59.5" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">x</tspan><tspan font-size="10.6" dy="-6.7">2</tspan><tspan dy="6.7"></tspan></text><rect x="86" y="22" width="56" height="64" fill="#e3eef7" stroke="#1f2530" stroke-width="1.3"/><text x="114" y="59.5" font-size="16" text-anchor="middle" fill="#2563c9">7<tspan font-style="italic">x</tspan></text><rect x="22" y="86" width="64" height="26" fill="#e3eef7" stroke="#1f2530" stroke-width="1.3"/><text x="54" y="104.5" font-size="16" text-anchor="middle" fill="#2563c9">3<tspan font-style="italic">x</tspan></text><rect x="86" y="86" width="56" height="26" fill="#eef4f9" stroke="#1f2530" stroke-width="1.3"/><text x="114" y="104.5" font-size="16" text-anchor="middle" fill="#2563c9">21</text><text x="54" y="15" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="114" y="15" font-size="16" text-anchor="middle" fill="#1f2530">7</text><text x="15" y="59.5" font-size="16" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="15" y="104.5" font-size="16" text-anchor="end" fill="#1f2530">3</text></svg>
+:::
 :::
 
 ::: sampunkt "Minustecken framför två parenteser"

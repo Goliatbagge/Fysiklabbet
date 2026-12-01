@@ -1584,6 +1584,29 @@ ingenting av dig — men förstå vad den gör innan du rör den:
 - Typografireglerna gäller som vanligt: inga tankstreck, `\dfrac` i löptext,
   variabler kursiva, komma som decimaltecken.
 
+### Figurer och animeringar i sammanfattningen
+
+**Ge sammanfattningen en figur eller en animering där den gör innehållet
+tydligare** (användarkrav 2026-12-01): pipor med noder och bukar, en
+kaströrelse med hastighetens komposanter, en graf som visar vad parametrarna
+gör. Inte där den bara pyntar eller upprepar texten, och högst en per
+sammanfattning (två bara när det är uppenbart bäst).
+
+- **Statisk figur:** `::: figur` sist i ett `::: sampunkt`-kort (höjd 7em),
+  eller direkt i `::: sammanfattning` mellan två kort som en remsa i full
+  bredd (höjd 11em). Höjden är em-baserad så att storleksanpassningen
+  fungerar; `style="--sam-fig-h: 6em"` på `<svg>` ändrar den. Gör figuren
+  bred och låg med få, stora etiketter. Referens: piporna i `fy2-2.10`.
+- **Animering:** `::: minisim` direkt i `::: sammanfattning`, som remsa
+  mellan korten. Typerna för sammanfattningar (ramen `saKort` i
+  `minisim.js`, en pausknapp, inga reglage): `vagjamforelse`, `svangning`
+  (`visa: fjader | pendel | bada`), `kastbana`, `cirkelbana`,
+  `accjamforelse`, `energistaplar`, `halvering` och `nodbuk`. Samma
+  animering läggs gärna i kapitelsammanfattningen (K.S) under "Figurer
+  värda att minnas".
+- Kör `verify-sammanfattning.js` efteråt: en figur som tvingar ned texten
+  under ungefär 13 px görs lägre, flyttas in i ett kort eller stryks.
+
 ### Före commit
 
 Kör mätskriptet, som laddar avsnittet på 1290×730 (den snålaste vanliga

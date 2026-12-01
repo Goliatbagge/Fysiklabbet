@@ -145,6 +145,10 @@ $$
 - $(a + b)^2$ är **inte** $a^2 + b^2$.
 - Mittentermen $2ab$ måste finnas med. Kontrollera med
   $(2 + 3)^2 = 25$, inte $4 + 9 = 13$.
+
+::: figur
+<svg viewBox="4 4 140 140" width="156" height="156" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="En kvadrat med sidan a plus b delad i fyra delar: kvadraten a i kvadrat, kvadraten b i kvadrat och tva rektanglar med arean a b. Rektanglarna ar mittentermen 2 a b."><rect x="26" y="26" width="72" height="72" fill="#2563c9" fill-opacity="0.14"/><rect x="98" y="26" width="42" height="72" fill="#c0392b" fill-opacity="0.14"/><rect x="26" y="98" width="72" height="42" fill="#c0392b" fill-opacity="0.14"/><rect x="98" y="98" width="42" height="42" fill="#2563c9" fill-opacity="0.14"/><rect x="26" y="26" width="114" height="114" fill="none" stroke="#1f2530" stroke-width="1.8"/><line x1="98" y1="26" x2="98" y2="140" stroke="#1f2530" stroke-width="1.4"/><line x1="26" y1="98" x2="140" y2="98" stroke="#1f2530" stroke-width="1.4"/><text x="62" y="68" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan><tspan dy="-6.5" font-size="11.9">2</tspan></text><text x="119" y="68" font-size="17" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">ab</tspan></text><text x="62" y="125" font-size="17" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">ab</tspan></text><text x="119" y="125" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan><tspan dy="-6.5" font-size="11.9">2</tspan></text><text x="62" y="19" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="119" y="19" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="18" y="68" font-size="17" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="18" y="125" font-size="17" text-anchor="end" fill="#1f2530"><tspan font-style="italic">b</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Konjugatregeln"

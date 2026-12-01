@@ -73,7 +73,7 @@ async function routeCdn(page) {
       // KNAPP=1: gå via fullskärmsknappen i Sammanfattning-vyn
       // (?id=<avsnitt>:sammanfattning), som öppnar direkt på sista sliden.
       const knapp = !!process.env.KNAPP;
-      await page.goto('http://localhost:8000/katalog.html?id=' + id + (knapp ? ':sammanfattning' : ''), { waitUntil: 'domcontentloaded' });
+      await page.goto('http://localhost:' + (process.env.PORT || 8000) + '/katalog.html?id=' + id + (knapp ? ':sammanfattning' : ''), { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.lab-pres-launch', { timeout: 20000 });
       await page.click('.lab-pres-launch');
       await page.waitForSelector('.lab-pres.is-ready', { timeout: 20000 });

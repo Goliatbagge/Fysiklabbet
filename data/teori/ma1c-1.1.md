@@ -253,6 +253,10 @@ temperaturen 3 grader. Då blir det −8 grader.
 ::: sampunkt "Mängderna ligger inuti varandra"
 - Varje naturligt tal är också heltal, rationellt och reellt.
 - Varje heltal är rationellt och reellt, men inte nödvändigtvis naturligt.
+
+::: figur
+<svg viewBox="0 0 300 110" width="317" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra mangder inuti varandra: de naturliga talen N innerst, sedan heltalen Z, de rationella talen Q och ytterst de reella talen R. Exempel: 0, 1, 2 i N, minus 2 i Z, 0,5 i Q och pi och roten ur 2 i R."><rect x="2" y="2" width="296" height="106" rx="9" fill="rgba(37,99,201,0.07)" stroke="#1f2530" stroke-width="1.3"/><rect x="10" y="10" width="228" height="90" rx="9" fill="rgba(37,99,201,0.07)" stroke="#1f2530" stroke-width="1.3"/><rect x="18" y="18" width="160" height="74" rx="9" fill="rgba(37,99,201,0.07)" stroke="#1f2530" stroke-width="1.3"/><rect x="26" y="26" width="92" height="58" rx="9" fill="rgba(37,99,201,0.07)" stroke="#1f2530" stroke-width="1.3"/><text x="268" y="48" font-size="18" text-anchor="middle" font-weight="600" fill="#1f2530">ℝ</text><text x="268" y="76" font-size="15" text-anchor="middle" fill="#2563c9">π, √2</text><text x="208" y="48" font-size="18" text-anchor="middle" font-weight="600" fill="#1f2530">ℚ</text><text x="208" y="76" font-size="15" text-anchor="middle" fill="#2563c9">0,5</text><text x="148" y="48" font-size="18" text-anchor="middle" font-weight="600" fill="#1f2530">ℤ</text><text x="148" y="76" font-size="15" text-anchor="middle" fill="#2563c9">−2</text><text x="72" y="48" font-size="18" text-anchor="middle" font-weight="600" fill="#1f2530">ℕ</text><text x="72" y="76" font-size="15" text-anchor="middle" fill="#2563c9">0, 1, 2</text></svg>
+:::
 :::
 
 ::: sampunkt "Olikhetstecken"

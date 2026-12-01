@@ -2512,6 +2512,23 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
 .lab-block-sammanfattning > .lab-minisim { grid-column: 1 / -1; margin: 0; }
 .lab-block-sammanfattning:has(> .lab-minisim) { grid-auto-flow: row dense; }
 
+/* Figurer i sammanfattningen (::: figur direkt i rutan eller i ett kort).
+   Höjden sätts i em så att figuren växer och krymper med texten när
+   fitSammanfattning/sammanfattningar.html storleksanpassar rutan; en fast
+   px-storlek hade gjort att rutan inte gick att få att rymmas. En figur
+   kan välja egen höjd med style="--sam-fig-h: 6em" på <svg>. */
+.lab-block-sammanfattning > .lab-block-figur { grid-column: 1 / -1; margin: 0; padding: 0.2em 0; }
+.lab-block-sammanfattning .lab-block-sampunkt .lab-block-figur { margin: 0.4em 0 0; padding: 0; }
+.lab-block-sammanfattning .lab-block-figur > svg,
+.lab-block-sammanfattning .lab-block-figur p > svg {
+    width: auto;
+    height: var(--sam-fig-h, 11em);
+    max-width: 100%;
+}
+.lab-block-sammanfattning .lab-block-sampunkt .lab-block-figur > svg,
+.lab-block-sammanfattning .lab-block-sampunkt .lab-block-figur p > svg { height: var(--sam-fig-h, 7em); }
+.lab-block-sammanfattning .lab-block-figur p { margin: 0; }
+
 .lab-minisim[data-block="vagjamforelse"] { margin-bottom: 22px; }
 .lab-block-sammanfattning > .lab-minisim[data-block="vagjamforelse"] { margin-bottom: 0; }
 
@@ -2531,6 +2548,15 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
     font-family: Poppins, system-ui, sans-serif;
 }
 .ms-vj-panel { min-width: 0; }
+/* Sammanfattningsanimeringarna (svangning, kastbana, …) använder samma ram.
+   Scenens höjd i em så att den följer storleksanpassningen av rutan. */
+.ms-sa-en { grid-template-columns: minmax(0, 1fr); }
+.ms-sa-scen { display: block; width: 100%; height: auto; max-width: 640px; max-height: 13em; margin: 2px auto; }
+.lab-minisim:has(> .ms-sa) { margin-bottom: 22px; }
+.lab-block-sammanfattning > .lab-minisim:has(> .ms-sa) { margin-bottom: 0; }
+/* I sammanfattningsrutan delar animeringen yta med fem, sex kort: lägre scen. */
+.lab-block-sammanfattning .ms-sa-scen { max-height: 8.5em; }
+.lab-block-sammanfattning .ms-sa { padding: 0.4em 0.9em; }
 .ms-vj-scen { display: block; width: 100%; height: auto; max-width: 620px; min-height: 84px; margin: 2px auto; }
 .ms-vj-rikt { color: #c0392b; font-size: 0.8em; line-height: 1.35; text-align: center; }
 .ms-vj-rikt svg { display: inline-block; vertical-align: middle; margin-left: 4px; }

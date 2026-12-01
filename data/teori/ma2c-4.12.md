@@ -174,6 +174,10 @@ $$
 - Skär två kordor varandra är **produkten av den ena kordans
   delsträckor** lika med produkten av den andras.
 - $a \cdot b = c \cdot d$
+
+::: figur
+<svg viewBox="8 6 112 112" width="133" height="133" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="En cirkel med tva kordor som skar varandra. Den ena kordan delas i a och b, den andra i c och d."><circle cx="64" cy="62" r="54" fill="none" stroke="#1f2530" stroke-width="1.7"/><line x1="38.6" y1="14.3" x2="82.5" y2="112.7" stroke="#2563c9" stroke-width="1.9"/><line x1="11.2" y1="73.2" x2="116.2" y2="48" stroke="#c0392b" stroke-width="1.9"/><circle cx="59.7" cy="61.6" r="2.6" fill="#1f2530"/><text x="59.2" y="39" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">a</tspan></text><text x="81.1" y="88.2" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">b</tspan></text><text x="38" y="83.6" font-size="16" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">c</tspan></text><text x="90.5" y="71" font-size="16" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">d</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Beviset"
@@ -187,6 +191,10 @@ $$
 - En fyrhörning med **alla fyra hörn på randen**.
 - Summan av **motstående** vinklar är $180^\circ$.
 - $u + v = 180^\circ$ och $x + y = 180^\circ$.
+
+::: figur
+<svg viewBox="8 6 112 112" width="133" height="133" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="En inskriven fyrhorning i en cirkel med vinklarna u, x, v och y i tur och ordning runt fyrhorningen. u och v ar motstaende vinklar, liksom x och y."><circle cx="64" cy="62" r="54" fill="none" stroke="#1f2530" stroke-width="1.7"/><polygon points="50,9.8 13.3,80.5 78,114.2 116.2,48" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><path d="M 44,21.4 A 13 13 0 0 0 61.3,16.3" fill="none" stroke="#2563c9" stroke-width="1.5"/><text x="57" y="39.3" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">u</tspan></text><path d="M 24.8,86.5 A 13 13 0 0 0 19.3,68.9" fill="none" stroke="#c0392b" stroke-width="1.5"/><text x="37.1" y="78.5" font-size="16" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">x</tspan></text><path d="M 84.5,102.9 A 13 13 0 0 0 66.4,108.2" fill="none" stroke="#2563c9" stroke-width="1.5"/><text x="71" y="95.7" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">v</tspan></text><path d="M 104.9,41.5 A 13 13 0 0 0 109.7,59.3" fill="none" stroke="#c0392b" stroke-width="1.5"/><text x="92" y="60" font-size="16" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">y</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Varför det stämmer"

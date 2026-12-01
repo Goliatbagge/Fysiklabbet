@@ -155,6 +155,10 @@ $m \neq 5$.
   $m$ spelar ingen roll.
 - **Samma $k$, olika $m$**: parallella linjer, **saknar** lösning.
 - **Samma $k$, samma $m$**: samma linje, **oändligt många** lösningar.
+
+::: figur
+<svg viewBox="0 8 376 88" width="550" height="129" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="Tre par av linjer. Linjer som korsar varandra ger en losning, parallella linjer ger ingen losning och linjer som sammanfaller ger oandligt manga losningar."><line x1="6" y1="58" x2="118" y2="12" stroke="#2563c9" stroke-width="2"/><line x1="6" y1="16" x2="118" y2="62" stroke="#1f2530" stroke-width="2"/><circle cx="57.1" cy="37" r="3.6" fill="#c0392b"/><text x="62" y="88" font-size="13" text-anchor="middle" fill="#1f2530">En lösning</text><line x1="132" y1="50" x2="244" y2="14" stroke="#2563c9" stroke-width="2"/><line x1="132" y1="66" x2="244" y2="30" stroke="#1f2530" stroke-width="2"/><text x="188" y="88" font-size="13" text-anchor="middle" fill="#1f2530">Ingen lösning</text><line x1="258" y1="58" x2="370" y2="16" stroke="#2563c9" stroke-width="5"/><line x1="258" y1="58" x2="370" y2="16" stroke="#1f2530" stroke-width="1.6" stroke-dasharray="6 4"/><text x="314" y="88" font-size="13" text-anchor="middle" fill="#1f2530">Oändligt många</text></svg>
+:::
 :::
 
 ::: sampunkt "Så avgör du"

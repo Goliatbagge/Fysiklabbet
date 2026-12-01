@@ -192,5 +192,9 @@ $1{,}0833\ldots - 1 = 0{,}0833\ldots \approx 8{,}3\ \%$.
 - Vilken tidsperiod är vald?
 - Räkna alltid ut den **verkliga** procentuella förändringen och jämför
   med hur bilden ser ut.
+
+::: figur
+<svg viewBox="4 2 280 102" width="380" height="138" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Samma tva varden, 50 och 53, i tva stapeldiagram. Med y-axeln fran 0 ar staplarna nastan lika hoga. Med y-axeln avhuggen vid 48 ser den hogra stapeln mer an dubbelt sa hog ut."><line x1="26" y1="80" x2="114" y2="80" stroke="#1f2530" stroke-width="1.3" stroke-linecap="butt"/><polygon points="122,80 114,83.5 114,76.5" fill="#1f2530"/><line x1="26" y1="80" x2="26" y2="16" stroke="#1f2530" stroke-width="1.3" stroke-linecap="butt"/><polygon points="26,8 29.5,16 22.5,16" fill="#1f2530"/><rect x="44" y="21.1" width="26" height="58.9" fill="#8fb8d8"/><rect x="82" y="17.5" width="26" height="62.5" fill="#2563c9"/><text x="21" y="85" font-size="14" text-anchor="end" fill="#1f2530">0</text><text x="74" y="100" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2530">Från noll</text><line x1="178" y1="80" x2="266" y2="80" stroke="#1f2530" stroke-width="1.3" stroke-linecap="butt"/><polygon points="274,80 266,83.5 266,76.5" fill="#1f2530"/><line x1="178" y1="80" x2="178" y2="16" stroke="#1f2530" stroke-width="1.3" stroke-linecap="butt"/><polygon points="178,8 181.5,16 174.5,16" fill="#1f2530"/><rect x="196" y="63.5" width="26" height="16.5" fill="#8fb8d8"/><rect x="234" y="38.8" width="26" height="41.3" fill="#2563c9"/><text x="173" y="85" font-size="14" text-anchor="end" fill="#1f2530">48</text><text x="226" y="100" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2530">Avhuggen</text></svg>
+:::
 :::
 :::

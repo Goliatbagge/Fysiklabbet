@@ -257,6 +257,10 @@ $$
   med hela triangeln.
 - $\dfrac{a}{a + b} = \dfrac{c}{c + d} = \dfrac{e}{f}$
 - Notera att nämnaren är **hela** sidan, inte bara den nedre delen.
+
+::: figur
+<svg viewBox="0 2 224 106" width="284" height="134" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="En triangel med en parallelltransversal. Vanstra sidan delas i a overst och b nederst, hogra sidan i c overst och d nederst. Transversalen har langden e och basen langden f."><polygon points="112,8 10,100 214,100" fill="none" stroke="#1f2530" stroke-width="1.9" stroke-linejoin="round"/><line x1="57.9" y1="46" x2="166.1" y2="46" stroke="#1f2530" stroke-width="1.6"/><text x="83.6" y="23.8" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="32.6" y="69.8" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="140.4" y="23.8" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="191.4" y="69.8" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">d</tspan></text><text x="112" y="63" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">e</tspan></text><text x="112" y="93" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">f</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Transversalsatsen"
@@ -276,6 +280,10 @@ $$
 - En **bisektris** delar motstående sida i samma förhållande som de
   vidliggande sidorna.
 - $\dfrac{AD}{BD} = \dfrac{AC}{BC}$
+
+::: figur
+<svg viewBox="2 -4 226 118" width="286" height="149" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="Triangeln A B C dar bisektrisen fran C delar vinkeln vid C i tva lika stora delar och traffar sidan A B i punkten D."><polygon points="16,92 214,92 74,14" fill="none" stroke="#1f2530" stroke-width="1.9" stroke-linejoin="round"/><line x1="74" y1="14" x2="90.8" y2="92" stroke="#1f2530" stroke-width="1.6"/><path d="M 63.3,28.4 A 18 18 0 0 0 77.8,31.6" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="70.9" y1="28.2" x2="69.4" y2="35" stroke="#1f2530" stroke-width="1.3"/><path d="M 77.8,31.6 A 18 18 0 0 0 89.7,22.8" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="82.6" y1="25.7" x2="86.8" y2="31.3" stroke="#1f2530" stroke-width="1.3"/><text x="14" y="109" font-size="15" text-anchor="middle" fill="#1f2530">A</text><text x="216" y="109" font-size="15" text-anchor="middle" fill="#1f2530">B</text><text x="74" y="8" font-size="15" text-anchor="middle" fill="#1f2530">C</text><text x="90.8" y="109" font-size="15" text-anchor="middle" fill="#1f2530">D</text></svg>
+:::
 :::
 
 ::: sampunkt "Bevisen bygger på likformighet"

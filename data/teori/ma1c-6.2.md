@@ -173,6 +173,10 @@ $$
 - Det som är motstående för den ena vinkeln är närliggande för den andra.
 - Därför är $\sin u = \cos v$ när $u$ och $v$ är triangelns två spetsiga
   vinklar.
+
+::: figur
+<svg viewBox="4 12 186 108" width="221" height="128" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En ratvinklig triangel med den lodrata kateten a, den vagrata kateten b och hypotenusan c. Vinkeln u ligger overst och vinkeln v nere till hoger. Kateten b ar motstaende for u och narliggande for v."><polygon points="24,96 184,96 24,20" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="36,96 36,84 24,84" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M158,96 A26,26 0 0 1 160.5,84.8" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="147.9" y="92.9" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><path d="M24,40 A20,20 0 0 0 42.1,28.6" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="40.6" y="51.2" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><text x="16" y="63" font-size="16" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="104" y="115" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="108.7" y="50.1" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">c</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Hitta hypotenusan"

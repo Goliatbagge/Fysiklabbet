@@ -276,6 +276,10 @@ alltså rät.
 - Trappan 1 steg åt höger och $k_1$ steg upp vrids ett kvarts varv.
 - Den blir 1 steg upp och $k_1$ steg åt vänster.
 - $k_2 = \dfrac{1}{-k_1} = -\dfrac{1}{k_1}$
+
+::: figur
+<svg viewBox="6 4 158 116" width="188" height="138" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tva vinkelrata linjer. Den bla linjen har ett trappsteg 1 steg at hoger och k1 steg upp. Samma trappsteg vridet ett kvarts varv ligger pa den grona linjen: 1 steg upp och k1 steg at vanster."><polygon points="112,86 136,86 136,38" fill="rgba(37,99,201,0.10)"/><polygon points="64,62 64,38 16,38" fill="rgba(63,122,46,0.12)"/><line x1="98.6" y1="112.8" x2="153.1" y2="3.7" stroke="#2563c9" stroke-width="2.2"/><line x1="144.2" y1="102.1" x2="1.1" y2="30.5" stroke="#3f7a2e" stroke-width="2.2"/><line x1="112" y1="86" x2="136" y2="86" stroke="#2563c9" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="136" y1="86" x2="136" y2="38" stroke="#2563c9" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="64" y1="62" x2="64" y2="38" stroke="#3f7a2e" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="64" y1="38" x2="16" y2="38" stroke="#3f7a2e" stroke-width="1.8" stroke-dasharray="5 4"/><polyline points="116,78 108,73.9 104,82" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="126" y="81" font-size="16" text-anchor="middle" fill="#2563c9">1</text><text x="142" y="68" font-size="16" fill="#2563c9"><tspan font-style="italic">k</tspan>₁</text><text x="70" y="56" font-size="16" fill="#3f7a2e">1</text><text x="40" y="31" font-size="16" text-anchor="middle" fill="#3f7a2e"><tspan font-style="italic">k</tspan>₁</text></svg>
+:::
 :::
 
 ::: sampunkt "Vänd och byt tecken"

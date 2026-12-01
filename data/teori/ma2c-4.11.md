@@ -161,6 +161,10 @@ $$
   båge.
 - $y = 2x$
 - Gäller **så länge vinklarna står på samma cirkelbåge**.
+
+::: figur
+<svg viewBox="14 8 112 112" width="142" height="142" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="En cirkel dar randvinkeln x och medelpunktsvinkeln y star pa samma cirkelbage, som ar markerad. Medelpunktsvinkeln ar dubbelt sa stor som randvinkeln."><circle cx="70" cy="64" r="52" fill="none" stroke="#1f2530" stroke-width="1.7"/><path d="M 27.4,93.8 A 52 52 0 0 0 112.6,93.8" fill="none" stroke="#c0392b" stroke-width="2.8"/><line x1="61" y1="12.8" x2="27.4" y2="93.8" stroke="#1f2530" stroke-width="1.5"/><line x1="61" y1="12.8" x2="112.6" y2="93.8" stroke="#1f2530" stroke-width="1.5"/><line x1="70" y1="64" x2="27.4" y2="93.8" stroke="#1f2530" stroke-width="1.5"/><line x1="70" y1="64" x2="112.6" y2="93.8" stroke="#1f2530" stroke-width="1.5"/><circle cx="70" cy="64" r="2.6" fill="#1f2530"/><path d="M 54.8,27.6 A 16 16 0 0 0 69.6,26.3" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="63.3" y="44.7" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><path d="M 60.2,70.9 A 12 12 0 0 0 79.8,70.9" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="70" y="93" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Två följdsatser"

@@ -119,6 +119,10 @@ $$
 - Det är **Pythagoras sats**, där kateterna är skillnaderna i $x$-led
   och $y$-led.
 - Ordningen spelar ingen roll, eftersom skillnaderna kvadreras.
+
+::: figur
+<svg viewBox="0 0 252 104" width="342" height="141" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Poppins, system-ui, sans-serif" aria-label="Tva punkter med koordinaterna x 1, y 1 och x 2, y 2. Avstandet d mellan dem ar hypotenusan i en ratvinklig triangel med kateterna x 2 minus x 1 och y 2 minus y 1."><line x1="62" y1="80" x2="186" y2="80" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="186" y1="80" x2="186" y2="24" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="62" y1="80" x2="186" y2="24" stroke="#2563c9" stroke-width="2.2"/><circle cx="62" cy="80" r="3.4" fill="#1f2530"/><circle cx="186" cy="24" r="3.4" fill="#1f2530"/><text x="54" y="85" font-size="14" text-anchor="end" fill="#1f2530">(<tspan font-style="italic">x</tspan>₁, <tspan font-style="italic">y</tspan>₁)</text><text x="186" y="14" font-size="14" text-anchor="middle" fill="#1f2530">(<tspan font-style="italic">x</tspan>₂, <tspan font-style="italic">y</tspan>₂)</text><text x="124" y="98" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan>₂ − <tspan font-style="italic">x</tspan>₁</text><text x="194" y="57" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan>₂ − <tspan font-style="italic">y</tspan>₁</text><text x="119.5" y="47" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">d</tspan></text></svg>
+:::
 :::
 
 ::: sampunkt "Räkna med negativa koordinater"

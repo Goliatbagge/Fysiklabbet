@@ -32,6 +32,9 @@
  *           pulsvag (fy2-2.7, visa: puls | vag: rep från en person till ett träd),
  *           vagtyp (fy2-2.7, visa: transversell | longitudinell),
  *           vagjamforelse (fy2-2.7 och fy2-2.S, sammanfattningen: transversell och longitudinell våg sida vid sida),
+ *           sammanfattningsanimeringar (avsnittens ::: sammanfattning och K.S): svangning (visa: fjader | pendel | bada,
+ *           fy2-2.4, fy2-2.5), kastbana (fy2-1.8), cirkelbana (fy2-1.5), accjamforelse (fy1-2.7),
+ *           energistaplar (fy1-4.4), halvering (fy1-9.4), nodbuk (fy2-2.9),
  *           ytvag (fy2-2.7, visa: vatten | rayleigh: partiklarnas banor i en ytvåg),
  *           fasvag (fy2-2.7: stående våg med partiklar i fas och i motfas),
  *           vagstallning (fy2-2.7: en puls vandrar nedåt i en hängande vågställning),
@@ -13196,6 +13199,421 @@
     }
 
     // ══════════════════════════════════════════════════════════════════════
+    //  Sammanfattningsanimeringar (svangning, kastbana, cirkelbana,
+    //  accjamforelse, energistaplar, halvering, nodbuk)
+    // ══════════════════════════════════════════════════════════════════════
+    // Små, självgående animeringar för sammanfattningarna (avsnittens
+    // ::: sammanfattning och kapitelsammanfattningarna K.S). Samma ram som
+    // vagjamforelse: en eller två paneler med rubrik, scen och en kort text,
+    // en pausknapp i hörnet och inga reglage. Scenen ritas om varje bildruta
+    // som en SVG-sträng i en <g>. Texten är em-baserad och scenen har en
+    // höjd i em, så att storleksanpassningen av sammanfattningen fungerar.
+    var SA_INK = '#1f2530', SA_BLA = '#2563c9', SA_ROD = '#c0392b', SA_ORANGE = '#e8590c',
+        SA_GRA = '#8a919b', SA_LJUS = '#b9c4d2';
+    function saR(v) { return Math.round(v * 10) / 10; }
+    function saI(t) { return '<tspan font-style="italic">' + t + '</tspan>'; }
+    function saSub(t) { return '<tspan font-size="0.72em" dy="0.3em">' + t + '</tspan>'; }
+    function saText(x, y, html, opt) {
+        opt = opt || {};
+        return '<text x="' + saR(x) + '" y="' + saR(y) + '" text-anchor="' + (opt.a || 'middle') +
+            '" font-size="' + (opt.s || 17) + '"' + (opt.w ? ' font-weight="' + opt.w + '"' : '') +
+            ' fill="' + (opt.c || SA_INK) + '">' + html + '</text>';
+    }
+    // Pil från (x1,y1) till (x2,y2): skaftet slutar vid huvudets bas, rak linjeände.
+    function saPil(x1, y1, x2, y2, color, w, dash) {
+        var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy);
+        if (L < 0.5) return '';
+        var ux = dx / L, uy = dy / L, h = Math.min(10, L * 0.8), b = h * 0.45;
+        var bx = x2 - ux * h, by = y2 - uy * h;
+        return '<line x1="' + saR(x1) + '" y1="' + saR(y1) + '" x2="' + saR(bx) + '" y2="' + saR(by) +
+            '" stroke="' + color + '" stroke-width="' + (w || 2.6) + '" stroke-linecap="butt"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>' +
+            '<polygon points="' + saR(bx - uy * b) + ',' + saR(by + ux * b) + ' ' + saR(x2) + ',' + saR(y2) + ' ' +
+            saR(bx + uy * b) + ',' + saR(by - ux * b) + '" fill="' + color + '"/>';
+    }
+    function saLinje(x1, y1, x2, y2, color, w, dash) {
+        return '<line x1="' + saR(x1) + '" y1="' + saR(y1) + '" x2="' + saR(x2) + '" y2="' + saR(y2) +
+            '" stroke="' + color + '" stroke-width="' + (w || 1.4) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+    }
+    function saPoly(pts, color, w, dash) {
+        return '<polyline points="' + pts.map(function (p) { return saR(p[0]) + ',' + saR(p[1]); }).join(' ') +
+            '" fill="none" stroke="' + color + '" stroke-width="' + (w || 2) + '" stroke-linejoin="round"' +
+            (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+    }
+    // Fäste med snedstreck (tak eller vägg), x1–x2 på höjden y, strecken uppåt.
+    function saFaste(x1, x2, y) {
+        var s = saLinje(x1, y, x2, y, SA_INK, 2.2);
+        for (var x = x1 + 4; x <= x2; x += 9) s += saLinje(x, y, x - 7, y - 7, SA_GRA, 1.2);
+        return s;
+    }
+    function saKort(node, paneler, tick) {
+        var card = document.createElement('div');
+        card.className = 'ms-vj ms-sa' + (paneler.length === 1 ? ' ms-sa-en' : '');
+        var gs = paneler.map(function (p) {
+            var d = document.createElement('div');
+            d.className = 'ms-vj-panel';
+            d.innerHTML = (p.rubrik ? '<div class="ms-vj-rubrik">' + p.rubrik + '</div>' : '') +
+                '<svg class="ms-sa-scen" viewBox="0 0 ' + p.w + ' ' + p.h + '" xmlns="http://www.w3.org/2000/svg" ' +
+                'font-family="Poppins, system-ui, sans-serif" role="img" aria-label="' + p.alt + '">' +
+                (p.bas || '') + '<g></g></svg>' +
+                (p.text ? '<div class="ms-vj-text">' + p.text + '</div>' : '');
+            card.appendChild(d);
+            return d.querySelector('.ms-sa-scen > g');
+        });
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ms-vj-paus';
+        card.appendChild(btn);
+        node.appendChild(card);
+        function steg(dt) { var r = tick(dt, gs); if (typeof r === 'string') gs[0].innerHTML = r; }
+        var loop = vgLoop(card, steg);
+        function spela(v) {
+            loop.satt(v);
+            btn.setAttribute('aria-label', v ? 'Pausa' : 'Spela');
+            btn.title = v ? 'Pausa' : 'Spela';
+            btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+                (v ? '<rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/>'
+                   : '<path d="M7 4 L20 12 L7 20 Z"/>') + '</svg>';
+        }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); spela(!loop.igang()); });
+        steg(0);
+        spela(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+        return card;
+    }
+
+    // ── svangning (visa: fjader | pendel | bada) ─────────────────────────
+    // fy2-2.4, fy2-2.5 och fy2-2.S. Fjädern: vikten svänger och en penna
+    // ritar elongationen y mot tiden t, så att sinuskurvan, amplituden A och
+    // periodtiden T syns. Pendlarna: en pendel med längden l och en med 4l,
+    // släppta samtidigt. Den långa hinner en svängning medan den korta
+    // hinner två, alltså dubbel periodtid.
+    function buildSvangning(node, cfg) {
+        var visa = (cfg.visa || 'bada').toLowerCase();
+        var paneler = [], ritare = [];
+
+        if (visa !== 'pendel') {
+            var W = 440, H = 172, YC = 92, AMP = 36, GX = 150, GX1 = 424, T = 1.6, SVEP = 2.2 * T, VILA = 0.9;
+            var vpx = (GX1 - 14 - GX) / SVEP, OM = 2 * Math.PI / T, tf = 0;
+            var bas = saFaste(26, 96, 12) +
+                saLinje(14, YC, GX, YC, SA_GRA, 1, '5 4') +
+                vgDubbelpil(20, YC, 20, YC - AMP, SA_ORANGE) +
+                saText(13, YC - AMP / 2 + 5, saI('A'), { a: 'end', c: SA_ORANGE }) +
+                saPil(GX, YC + AMP + 20, GX, 14, SA_INK, 1.5) + saPil(GX, YC, GX1, YC, SA_INK, 1.5) +
+                saText(GX + 9, 22, saI('y'), { a: 'start' }) + saText(GX1 - 2, YC + 20, saI('t'), { a: 'end' });
+            paneler.push({
+                rubrik: 'Vikt i fjäder', w: W, h: H, bas: bas,
+                alt: 'En vikt svanger upp och ned i en fjader medan en penna ritar elongationen mot tiden som en sinuskurva. Amplituden A och periodtiden T ar utmarkta.',
+                text: 'Elongationen ' + '<em>y</em> följer en sinuskurva. En hel svängning tar periodtiden <em>T</em>, oavsett amplituden <em>A</em>.'
+            });
+            ritare.push(function (dt) {
+                tf += dt;
+                if (tf > SVEP + VILA) tf = 0;
+                var t = Math.min(tf, SVEP);
+                function yv(tt) { return AMP * Math.cos(OM * tt); }
+                var y = yv(t), wy = YC - y;
+                // fjäder: sicksack från taket till viktens överkant
+                var topp = 12, botten = wy - 13, n = 14, pts = [[61, topp], [61, topp + 6]];
+                for (var i = 1; i < n; i++) pts.push([61 + (i % 2 ? 9 : -9), topp + 6 + (botten - topp - 12) * i / n]);
+                pts.push([61, botten - 6]); pts.push([61, botten]);
+                var s = saPoly(pts, '#5b6470', 1.6) +
+                    '<rect x="44" y="' + saR(wy - 13) + '" width="34" height="26" rx="3" fill="#8d6e4c" stroke="#5a4330" stroke-width="1.4"/>';
+                var spar = [];
+                for (var q = 0; q <= t + 1e-9; q += 0.02) spar.push([GX + q * vpx, YC - yv(q)]);
+                spar.push([GX + t * vpx, wy]);
+                s += saPoly(spar, SA_BLA, 2.2);
+                s += saLinje(78, wy, GX + t * vpx, wy, SA_GRA, 1, '3 4');
+                s += '<circle cx="' + saR(GX + t * vpx) + '" cy="' + saR(wy) + '" r="4" fill="' + SA_BLA + '"/>';
+                if (t >= T) {
+                    s += vgDubbelpil(GX, YC - AMP - 12, GX + T * vpx, YC - AMP - 12, SA_ORANGE) +
+                        saText(GX + T * vpx / 2, YC - AMP - 19, saI('T'), { c: SA_ORANGE });
+                }
+                return s;
+            });
+        }
+
+        if (visa !== 'fjader') {
+            var PW = 440, PH = 186, TK = 1.1, L1 = 40, L2 = 160, ALFA = 17 * Math.PI / 180, X1 = 178, X2 = 268, tp = 0, VARV = 4 * 2 * TK;
+            var pbas = saFaste(140, 312, 12) +
+                saText(X1 - 16, 12 + L1 / 2 + 4, saI('l'), { a: 'end' }) +
+                saText(X2 + 34, 12 + L2 / 2 + 4, '4' + saI('l'), { a: 'start' });
+            paneler.push({
+                rubrik: 'Matematisk pendel', w: PW, h: PH, bas: pbas,
+                alt: 'Tva pendlar slapps samtidigt. Den ena ar fyra ganger sa lang som den andra och hinner bara en svangning medan den korta hinner tva.',
+                text: 'Den fyra gånger så långa pendeln har dubbelt så lång periodtid: den hinner en svängning medan den korta hinner två.'
+            });
+            ritare.push(function (dt) {
+                tp += dt;
+                if (tp > VARV) tp = 0;
+                function pendel(x, L, T2, farg) {
+                    var a = ALFA * Math.cos(2 * Math.PI * tp / T2), bx = x + L * Math.sin(a), by = 12 + L * Math.cos(a);
+                    return saLinje(x, 12, bx, by, '#5b6470', 1.5) +
+                        '<circle cx="' + saR(bx) + '" cy="' + saR(by) + '" r="8" fill="' + farg + '" stroke="#3a2a14" stroke-width="1.2"/>';
+                }
+                function antal(T2) { var n = Math.floor(tp / T2 + 1e-6); return n + (n === 1 ? ' svängning' : ' svängningar'); }
+                return pendel(X1, L1, TK, '#c98a3a') + pendel(X2, L2, 2 * TK, '#5b7ea6') +
+                    saText(20, 82, 'Kort pendel', { a: 'start', s: 16, w: 600 }) +
+                    saText(20, 102, antal(TK), { a: 'start', s: 16 }) +
+                    saText(20, 150, 'Lång pendel', { a: 'start', s: 16, w: 600 }) +
+                    saText(20, 170, antal(2 * TK), { a: 'start', s: 16 });
+            });
+        }
+
+        saKort(node, paneler, function (dt, gs) {
+            for (var i = 0; i < gs.length; i++) gs[i].innerHTML = ritare[i](dt);
+        });
+    }
+
+    // ── kastbana ──────────────────────────────────────────────────────────
+    // fy2-1.8 och fy2-1.S: ett snett kast med hastighetens komposanter.
+    // v_x är lika lång hela vägen, v_y krymper, är 0 i högsta punkten och
+    // växer sedan nedåt. Prickarna sätts ut med lika långa tidsintervall och
+    // hamnar därför lika långt isär i x-led.
+    function buildKastbana(node) {
+        var W = 460, H = 206, MARK = 186, X0 = 40, VX = 110, VY = 150, G = 100, TF = 2 * VY / G, SK = 0.27,
+            DT = TF / 8, R = 7, VILA = 1.3, t = 0;
+        var bas = saLinje(14, MARK, 446, MARK, SA_INK, 2);
+        for (var x = 20; x < 446; x += 12) bas += saLinje(x, MARK + 1, x - 6, MARK + 7, SA_GRA, 1);
+        saKort(node, [{
+            w: W, h: H, bas: bas,
+            alt: 'En boll kastas snett uppat. Den vagrata hastighetskomposanten ar lika stor hela vagen, den lodrata minskar, ar noll i hogsta punkten och vaxer sedan nedat.',
+            text: 'I <em>x</em>-led är hastigheten konstant, så bollen flyttar sig lika långt mellan prickarna. I <em>y</em>-led minskar hastigheten, är 0 i högsta punkten och växer sedan nedåt.'
+        }], function (dt, gs) {
+            t += dt;
+            if (t > TF + VILA) t = 0;
+            var tt = Math.min(t, TF);
+            function pos(q) { return [X0 + VX * q, MARK - R - (VY * q - G * q * q / 2)]; }
+            var s = '', spar = [], k, p;
+            for (var q = 0; q <= tt + 1e-9; q += 0.03) spar.push(pos(q));
+            spar.push(pos(tt));
+            s += saPoly(spar, SA_LJUS, 1.6, '4 3');
+            for (k = 0; k * DT <= tt + 1e-9; k++) {
+                p = pos(k * DT);
+                s += '<circle cx="' + saR(p[0]) + '" cy="' + saR(p[1]) + '" r="3.2" fill="#9aa6b5"/>' +
+                    saLinje(p[0], MARK - 5, p[0], MARK + 5, SA_INK, 1.6);
+            }
+            p = pos(tt);
+            var vy = VY - G * tt;
+            s += '<circle cx="' + saR(p[0]) + '" cy="' + saR(p[1]) + '" r="' + R + '" fill="' + SA_ORANGE + '" stroke="#9c3a06" stroke-width="1.3"/>';
+            if (tt < TF) {
+                s += saPil(p[0] + R, p[1], p[0] + R + VX * SK, p[1], SA_BLA, 2.6) +
+                    saText(p[0] + R + VX * SK + 5, p[1] + 5, saI('v') + saSub('x'), { a: 'start', c: SA_BLA });
+                if (Math.abs(vy * SK) > 7) {
+                    var upp = vy > 0, y0 = upp ? p[1] - R : p[1] + R, y1 = y0 - vy * SK;
+                    s += saPil(p[0], y0, p[0], y1, SA_ROD, 2.6) +
+                        saText(p[0] - 6, (y0 + y1) / 2 + 5, saI('v') + saSub('y'), { a: 'end', c: SA_ROD });
+                } else {
+                    s += saText(p[0], p[1] - R - 9, saI('v') + saSub('y') + ' = 0', { c: SA_ROD });
+                }
+            }
+            return s;
+        });
+    }
+
+    // ── cirkelbana ────────────────────────────────────────────────────────
+    // fy2-1.5 och fy2-1.S: en kula i snöre, sedd uppifrån. Hastigheten v är
+    // tangentiell och centripetalkraften F_C (streckad, eftersom den är en
+    // resultant) pekar in mot medelpunkten. Efter två varv släpps snöret och
+    // kulan fortsätter rakt fram längs tangenten, inte radiellt utåt.
+    function buildCirkelbana(node) {
+        var W = 460, H = 200, CX = 150, CY = 98, R = 70, RB = 8, T = 2.4, OM = 2 * Math.PI / T,
+            SLAPP = 2 * T, VILA = 0.6, V = OM * R, SKV = 0.27, LF = 38, t = 0;
+        var bas = '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="' + SA_LJUS + '" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+            '<circle cx="' + CX + '" cy="' + CY + '" r="3.5" fill="' + SA_INK + '"/>';
+        var slut = (W + 20 - CX) / V + SLAPP;
+        saKort(node, [{
+            w: W, h: H, bas: bas,
+            alt: 'En kula i ett snore snurrar i en cirkel. Hastigheten pekar langs tangenten och centripetalkraften in mot medelpunkten. Nar snoret slapps fortsatter kulan rakt fram langs tangenten.',
+            text: 'Hastigheten <em>v</em> pekar längs tangenten och centripetalkraften in mot medelpunkten. När snöret släpps försvinner kraften, och kulan fortsätter rakt fram längs tangenten.'
+        }], function (dt, gs) {
+            t += dt;
+            if (t > slut + VILA) t = 0;
+            var s = '', bx, by, ux, uy;
+            if (t < SLAPP) {
+                var f = -Math.PI / 2 + OM * t;
+                bx = CX + R * Math.cos(f); by = CY - R * Math.sin(f);
+                ux = -Math.sin(f); uy = -Math.cos(f);
+                var ix = (CX - bx) / R, iy = (CY - by) / R;
+                s += saLinje(CX, CY, bx, by, '#5b6470', 1.4);
+                s += saPil(bx, by, bx + ix * LF, by + iy * LF, SA_ROD, 2.6, '6 4') +
+                    saText(bx + ix * LF * 0.55 + iy * 13, by + iy * LF * 0.55 - ix * 13 + 5, saI('F') + saSub('C'), { c: SA_ROD });
+            } else {
+                bx = CX + V * (t - SLAPP); by = CY + R; ux = 1; uy = 0;
+                s += saLinje(CX, CY + R, W, CY + R, SA_LJUS, 1.2, '3 4');
+                s += saText(W - 10, CY + R + 22, 'Snöret släppt', { a: 'end', s: 16, c: SA_GRA });
+            }
+            var sx = bx + ux * RB, sy = by + uy * RB;
+            s += saPil(sx, sy, sx + ux * V * SKV, sy + uy * V * SKV, SA_BLA, 2.6) +
+                saText(sx + ux * (V * SKV + 10) + uy * 0, sy + uy * (V * SKV + 10) + 5, saI('v'), { c: SA_BLA });
+            s += '<circle cx="' + saR(bx) + '" cy="' + saR(by) + '" r="' + RB + '" fill="' + SA_ORANGE + '" stroke="#9c3a06" stroke-width="1.3"/>';
+            return s;
+        });
+    }
+
+    // ── accjamforelse ─────────────────────────────────────────────────────
+    // fy1-2.7 och fy1-2.S: två vagnar startar samtidigt och når målet
+    // samtidigt, den ena med konstant hastighet och den andra från vila med
+    // konstant acceleration. En prick sätts ut varje halv sekund.
+    function buildAccjamforelse(node) {
+        var W = 460, H = 176, XS = 52, XM = 430, TL = 4, DT = 0.5, VILA = 1.2, SK = 0.3, t = 0,
+            V = (XM - XS) / TL, A = 2 * (XM - XS) / (TL * TL), BANOR = [62, 146];
+        var bas = '';
+        BANOR.forEach(function (y, i) {
+            bas += saLinje(16, y + 12, 446, y + 12, SA_INK, 1.6) +
+                saText(16, y - 30, i ? 'Konstant acceleration' : 'Konstant hastighet', { a: 'start', s: 16, w: 600 });
+        });
+        function vagn(xf, y) {
+            return '<rect x="' + saR(xf - 34) + '" y="' + (y - 10) + '" width="34" height="16" rx="3" fill="#5b7ea6" stroke="#3f6189" stroke-width="1.2"/>' +
+                '<circle cx="' + saR(xf - 26) + '" cy="' + (y + 8) + '" r="4" fill="' + SA_INK + '"/>' +
+                '<circle cx="' + saR(xf - 8) + '" cy="' + (y + 8) + '" r="4" fill="' + SA_INK + '"/>';
+        }
+        saKort(node, [{
+            w: W, h: H, bas: bas,
+            alt: 'Tva vagnar startar samtidigt. Den ena har konstant hastighet och lamnar prickar pa lika avstand. Den andra accelererar fran vila och lamnar prickar pa allt storre avstand.',
+            text: 'En prick sätts ut varje halv sekund. Med konstant hastighet blir avstånden lika stora. Med konstant acceleration växer de, eftersom hastigheten ökar lika mycket varje sekund.'
+        }], function (dt, gs) {
+            t += dt;
+            if (t > TL + VILA) t = 0;
+            var tt = Math.min(t, TL), s = '';
+            [0, 1].forEach(function (i) {
+                var y = BANOR[i];
+                function xf(q) { return XS + (i ? A * q * q / 2 : V * q); }
+                for (var k = 0; k * DT <= tt + 1e-9; k++) {
+                    s += '<circle cx="' + saR(xf(k * DT)) + '" cy="' + (y + 12) + '" r="3.4" fill="' + SA_ORANGE + '"/>';
+                }
+                var x = xf(tt), v = i ? A * tt : V;
+                s += vagn(x, y);
+                if (tt < TL && v * SK > 6) {
+                    s += saPil(x, y - 2, x + v * SK, y - 2, SA_BLA, 2.4) +
+                        saText(x + v * SK / 2, y - 10, saI('v'), { c: SA_BLA });
+                }
+            });
+            return s;
+        });
+    }
+
+    // ── energistaplar ─────────────────────────────────────────────────────
+    // fy1-4.4 och fy1-4.S: en kula rullar fram och tillbaka i en ränna utan
+    // friktion. Staplarna visar lägesenergin, rörelseenergin och deras summa,
+    // den mekaniska energin, som står still.
+    function buildEnergistaplar(node) {
+        var W = 460, H = 196, XC = 150, YB = 168, HALV = 112, K = 124 / (HALV * HALV), AMPX = 100, T = 3.2,
+            RB = 9, BAS = 168, BMAX = 132, t = 0;
+        function yr(x) { return YB - K * (x - XC) * (x - XC); }
+        var hMax = YB - yr(XC + AMPX);
+        var ranna = [];
+        for (var x = XC - HALV; x <= XC + HALV + 1e-9; x += 3) ranna.push([x, yr(x)]);
+        var bas = saPoly(ranna, SA_INK, 3) +
+            saLinje(24, YB, 280, YB, SA_GRA, 1, '5 4') + saText(24, YB + 18, 'Nollnivå', { a: 'start', s: 15, c: SA_GRA }) +
+            saLinje(300, BAS, 446, BAS, SA_INK, 1.6);
+        var namn = [[saI('E') + saSub('p'), '#5b7ea6'], [saI('E') + saSub('k'), SA_ORANGE], [saI('E') + saSub('m'), '#3d4450']];
+        namn.forEach(function (n, i) { bas += saText(326 + i * 48, BAS + 20, n[0], { c: n[1] }); });
+        saKort(node, [{
+            w: W, h: H, bas: bas,
+            alt: 'En kula rullar fram och tillbaka i en ranna. Staplar visar lagesenergin, rorelseenergin och den mekaniska energin. Summan ar hela tiden lika stor.',
+            text: 'Lägesenergin omvandlas till rörelseenergi och tillbaka. Summan, den mekaniska energin, är hela tiden densamma när ingen energi går förlorad.'
+        }], function (dt, gs) {
+            t = (t + dt) % T;
+            var x = XC + AMPX * Math.cos(2 * Math.PI * t / T), y = yr(x);
+            var lut = -2 * K * (x - XC), nl = Math.sqrt(1 + lut * lut);
+            var cx = x + lut / nl * RB, cy = y - RB / nl;
+            var ep = (YB - y) / hMax, ek = 1 - ep, s = '';
+            s += '<circle cx="' + saR(cx) + '" cy="' + saR(cy) + '" r="' + RB + '" fill="' + SA_ORANGE + '" stroke="#9c3a06" stroke-width="1.3"/>';
+            [ep, ek, 1].forEach(function (v, i) {
+                var h = Math.max(0, v) * BMAX;
+                s += '<rect x="' + (312 + i * 48) + '" y="' + saR(BAS - h) + '" width="28" height="' + saR(h) + '" fill="' + namn[i][1] + '"/>';
+            });
+            return s;
+        });
+    }
+
+    // ── halvering ─────────────────────────────────────────────────────────
+    // fy1-9.4 och fy1-9.S: hundra atomkärnor sönderfaller var och en vid en
+    // slumpad tidpunkt. Grafen visar antalet kvar, och de streckade linjerna
+    // markerar hälften, en fjärdedel och en åttondel efter en, två och tre
+    // halveringstider.
+    function buildHalvering(node) {
+        var W = 460, H = 206, N0 = 100, TH = 1.7, TSLUT = 4 * TH, VILA = 1.6, GX = 252, GX1 = 446, GY = 176,
+            SY = 1.45, SX = (GX1 - 16 - GX) / TSLUT, t = 0, tider = [];
+        function slumpa() {
+            tider = [];
+            for (var i = 0; i < N0; i++) tider.push(-TH / Math.LN2 * Math.log(1 - Math.random()));
+        }
+        slumpa();
+        var bas = saPil(GX, GY + 4, GX, 12, SA_INK, 1.5) + saPil(GX - 4, GY, GX1, GY, SA_INK, 1.5) +
+            saText(GX + 9, 20, saI('N'), { a: 'start' }) + saText(GX1 - 2, GY - 8, saI('t'), { a: 'end' });
+        for (var k = 1; k <= 3; k++) {
+            var xk = GX + k * TH * SX, yk = GY - SY * N0 / Math.pow(2, k);
+            bas += saLinje(GX, yk, xk, yk, SA_GRA, 1, '3 3') + saLinje(xk, yk, xk, GY, SA_GRA, 1, '3 3') +
+                saText(xk, GY + 17, (k > 1 ? k : '') + saI('T') + saSub('1/2'), { s: 15 });
+        }
+        [[100, '100'], [50, '50'], [25, '25']].forEach(function (p) {
+            bas += saText(GX - 6, GY - SY * p[0] + 4, p[1], { a: 'end', s: 15 });
+        });
+        saKort(node, [{
+            w: W, h: H, bas: bas,
+            alt: 'Hundra atomkarnor sonderfaller en i taget vid slumpade tidpunkter. Grafen over antalet karnor som ar kvar halveras for varje halveringstid.',
+            text: 'Vilken kärna som sönderfaller är slumpmässigt, men efter varje halveringstid finns ungefär hälften kvar.'
+        }], function (dt, gs) {
+            t += dt;
+            if (t > TSLUT + VILA) { t = 0; slumpa(); }
+            var tt = Math.min(t, TSLUT), s = '', kvar = 0;
+            for (var i = 0; i < N0; i++) {
+                var x = 22 + (i % 10) * 20, y = 22 + Math.floor(i / 10) * 17.5, ti = tider[i];
+                if (ti > tt) { kvar++; s += '<circle cx="' + x + '" cy="' + saR(y) + '" r="6.5" fill="' + SA_ORANGE + '" stroke="#9c3a06" stroke-width="1"/>'; }
+                else {
+                    s += '<circle cx="' + x + '" cy="' + saR(y) + '" r="4" fill="#cdd3da"/>';
+                    if (tt - ti < 0.35) s += '<circle cx="' + x + '" cy="' + saR(y) + '" r="' + saR(6 + (tt - ti) * 26) + '" fill="none" stroke="' + SA_ORANGE + '" stroke-width="1.4" opacity="' + saR(1 - (tt - ti) / 0.35) + '"/>';
+                }
+            }
+            // trappkurvan: antalet kvar som funktion av tiden
+            var sorterade = tider.slice().sort(function (a, b) { return a - b; }), pts = [[GX, GY - SY * N0]], n = N0;
+            for (var j = 0; j < sorterade.length && sorterade[j] <= tt; j++) {
+                var xs = GX + sorterade[j] * SX;
+                pts.push([xs, GY - SY * n]); n--; pts.push([xs, GY - SY * n]);
+            }
+            pts.push([GX + tt * SX, GY - SY * n]);
+            s += saPoly(pts, SA_BLA, 2);
+            s += saText(GX1, 34, 'Kvar: ' + kvar, { a: 'end', s: 16, w: 600 });
+            return s;
+        });
+    }
+
+    // ── nodbuk ────────────────────────────────────────────────────────────
+    // fy2-2.9 och fy2-2.S: en stående våg i en sträng med tre bukar. Noderna
+    // (N) står stilla medan bukarna (B) svänger med störst amplitud.
+    function buildNodbuk(node) {
+        var W = 460, H = 150, X0 = 34, X1 = 426, YC = 74, AMP = 34, T = 1.3, t = 0;
+        var bas = '<rect x="' + (X0 - 12) + '" y="' + (YC - 26) + '" width="12" height="52" fill="#d8cdb6" stroke="' + SA_INK + '" stroke-width="1.2"/>' +
+            '<rect x="' + X1 + '" y="' + (YC - 26) + '" width="12" height="52" fill="#d8cdb6" stroke="' + SA_INK + '" stroke-width="1.2"/>';
+        var omh = [[], []];
+        for (var q = 0; q <= 120; q++) {
+            var u = q / 120, x = X0 + u * (X1 - X0), e = AMP * Math.sin(3 * Math.PI * u);
+            omh[0].push([x, YC - e]); omh[1].push([x, YC + e]);
+        }
+        bas += saPoly(omh[0], SA_LJUS, 1.3, '4 3') + saPoly(omh[1], SA_LJUS, 1.3, '4 3');
+        for (var k = 0; k <= 3; k++) {
+            var xn = X0 + k * (X1 - X0) / 3;
+            bas += saText(xn, YC + AMP + 30, 'N', { w: 600, c: SA_ROD });
+            if (k < 3) bas += saText(xn + (X1 - X0) / 6, YC - AMP - 14, 'B', { w: 600, c: SA_BLA });
+        }
+        saKort(node, [{
+            w: W, h: H, bas: bas,
+            alt: 'En staende vag i en strang med tre bukar. Noderna, markerade N, star stilla. Bukarna, markerade B, svanger med storst amplitud.',
+            text: 'Noderna (N) står stilla medan bukarna (B) svänger med störst amplitud. Avståndet mellan två noder är en halv våglängd.'
+        }], function (dt, gs) {
+            t = (t + dt) % T;
+            var c = Math.cos(2 * Math.PI * t / T), pts = [];
+            for (var q = 0; q <= 120; q++) {
+                var u = q / 120;
+                pts.push([X0 + u * (X1 - X0), YC - AMP * c * Math.sin(3 * Math.PI * u)]);
+            }
+            var s = saPoly(pts, SA_BLA, 2.6);
+            for (var k = 0; k <= 3; k++) s += '<circle cx="' + saR(X0 + k * (X1 - X0) / 3) + '" cy="' + YC + '" r="3.6" fill="' + SA_ROD + '"/>';
+            return s;
+        });
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
     //  typ: ytvag  (visa: vatten | rayleigh)
     // ══════════════════════════════════════════════════════════════════════
     // fy2-2.7, rutan "Fler typer av vågor": en ytvåg går åt höger genom ett
@@ -18362,7 +18780,10 @@
                   lodlinje: buildLodlinje,
                   vinkelrata: buildVinkelrata, pennprovet: buildPennprovet,
                   vagstallning: buildVagstallning, pulsvag: buildPulsvag, vagtyp: buildVagtyp,
-                  ytvag: buildYtvag, vagjamforelse: buildVagjamforelse, fasvag: buildFasvag,
+                  ytvag: buildYtvag, vagjamforelse: buildVagjamforelse,
+                  svangning: buildSvangning, kastbana: buildKastbana, cirkelbana: buildCirkelbana,
+                  accjamforelse: buildAccjamforelse, energistaplar: buildEnergistaplar,
+                  halvering: buildHalvering, nodbuk: buildNodbuk, fasvag: buildFasvag,
                   staendevag: buildStaendevag, gitarrton: buildGitarrton,
                   snurrslang: buildSnurrslang, pipton: buildPipton, provror: buildProvror,
                   varmekansla: buildVarmekansla, smaltrace: buildSmaltrace,

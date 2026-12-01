@@ -26,8 +26,7 @@ det du vet kan skrivas på ett annat sätt. Titta sedan på lösningen.
 
 ## Räta linjer
 
-*Bygger på avsnitt 4.3 Från ekvation till graf och avsnitt 4.5 Räta linjens ekvation.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-4.3">avsnitt 4.3 Från ekvation till graf</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-4.5">avsnitt 4.5 Räta linjens ekvation</a>.*
 ::: exempel "Exempel 1: En triangel med given area (Avancerad)"
 **Linjen $y = kx + 6$ bildar tillsammans med koordinataxlarna en triangel med arean 12 areaenheter. Bestäm alla möjliga värden på $k$.**
 
@@ -101,8 +100,7 @@ $$
 
 ## Funktioner
 
-*Bygger på avsnittet Funktion och funktionsvärde.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-4.8">avsnittet Funktion och funktionsvärde</a>.*
 ::: exempel "Exempel 2: En skillnad mellan funktionsvärden (Avancerad)"
 **För en linjär funktion $f$ gäller att $f(x + 2) - f(x) = 6$ och $f(3) = 4$. Bestäm $f(x)$.**
 
@@ -285,8 +283,7 @@ $$
 
 ## Exponentialfunktioner och potenser
 
-*Bygger på avsnittet Exponentialfunktioner.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-4.11">avsnittet Exponentialfunktioner</a>.*
 ::: exempel "Exempel 4: Läkemedel i kroppen (Avancerad)"
 **Mängden av ett läkemedel i kroppen minskar exponentiellt. På 10 timmar minskar mängden med 75 %. Med hur många procent minskar mängden på<br>a) 5 timmar&emsp;&emsp;b) 1 timme?**
 
@@ -354,8 +351,7 @@ $$
 :::
 :::
 
-*Bygger på avsnitt 1.6 Potenser med positiva heltalsexponenter och avsnitt 2.11 Olikheter.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-1.6">avsnitt 1.6 Potenser med positiva heltalsexponenter</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.11">avsnitt 2.11 Olikheter</a>.*
 ::: exempel "Exempel 5: Jämföra stora potenser (Avancerad)"
 **a) Ordna talen $2^{100}$, $3^{75}$ och $5^{50}$ i storleksordning utan räknare.<br>b) Bestäm det största heltalet $n$ som uppfyller $n^{200} < 5^{300}$.**
 

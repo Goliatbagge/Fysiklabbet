@@ -47629,6 +47629,12 @@
         'box-shadow:0 3px 14px rgba(15,22,32,.16)}' +
       '.hk-film video{display:block;width:100%;height:auto;background:#fff}' +
       '.hk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}' +
+      /* VÄXANDE ARK: rutan är bara så hög som det som skrivits hittills och
+       * växer steg för steg (se fitHeight i mount, önskemål 2026-12-01) */
+      '.hk-scroll.hk-vaxer{overflow-y:hidden}' +
+      '.hk-scroll.hk-vaxer.hk-anim{transition:height .45s ease}' +
+      '.hk-wrap:fullscreen .hk-scroll.hk-vaxer,.hk-wrap:-webkit-full-screen .hk-scroll.hk-vaxer' +
+        '{height:auto!important}' +
       /* MOBIL: svg:n bredare än rutan + sidledsskroll med pennföljning —
        * annars krymper handskriften till oläslighet på smal skärm */
       '@media (max-width:600px){.hk-paper .hk-scroll svg{width:160%;max-width:none}}' +
@@ -47707,7 +47713,7 @@
         '{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 18px;' +
         'justify-content:center;background:rgba(243,238,228,.93);z-index:6;' +
         'border-top:1px solid rgba(15,22,32,.15)}' +
-      '.hk-controls{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}' +
+      '.hk-controls{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}' +
       '.hk-btn{border:1.5px solid ' + LABINK + ';background:' + PAPER + ';color:' + LABINK + ';' +
         'border-radius:8px;padding:6px 18px;font-weight:600;font-size:14px;cursor:pointer;' +
         'font-family:inherit;transition:background .15s,color .15s}' +
@@ -69751,7 +69757,9 @@
       spWrap.appendChild(b);
     });
     ctrls.appendChild(spWrap);
-    wrap.appendChild(ctrls);
+    /* knappraden ligger OVANFÖR arket (önskemål 2026-12-01): arket växer
+     * nedåt medan lösningen skrivs, och knapparna ska inte flytta sig */
+    wrap.insertBefore(ctrls, paperDiv);
 
     /* navpilar i kanterna (se STEGNING i filhuvudet): railen spänner hela
      * widgeten, knappen ligger sticky vid halva skärmhöjden */
@@ -69794,6 +69802,8 @@
         var hi = r.height - NAV_H - 6;
         y = hi < NAV_TOP ? Math.max(0, (r.height - NAV_H) / 2)
                          : Math.min(Math.max(y, NAV_TOP), hi);
+        /* railen spänner hela widgeten, och knappraden ligger ovanför arket */
+        y += paperDiv.offsetTop;
       }
       navPrev.style.top = navNext.style.top = Math.round(y) + 'px';
       return true;
@@ -69813,7 +69823,65 @@
       return false;
     }
 
+    /* VÄXANDE ARK (önskemål 2026-12-01): i stället för en stor tom yta
+     * under uppgiften är arket bara så högt som det som står på det, och
+     * växer när nästa steg börjar skrivas (till stegets nedre kant, så att
+     * det inte rycker medan raden skrivs). Stegas bakåt krymper det igen.
+     * I helskärm gäller hela arket som förut (CSS-regeln height:auto). */
+    scroller.classList.add('hk-vaxer');
+    strokes.forEach(function (a) {
+      var m = -Infinity;
+      (a.pts || []).forEach(function (p) { if (p[1] > m) m = p[1]; });
+      a._maxY = m;
+    });
+    function synligBotten(lim) {
+      var b = 0, i, j;
+      for (i = 0; i < strokes.length; i++) {
+        if (strokes[i]._t0 <= lim && strokes[i]._maxY > b) b = strokes[i]._maxY;
+      }
+      var sr = svg.getBoundingClientRect(), sk = sr.height / H;
+      for (i = 0; i < objs.length; i++) {
+        var o = objs[i];
+        if (o.film || !o.el || !o.wins) continue;
+        var med = false;
+        for (j = 0; j < o.wins.length; j++) if (o.wins[j][0] <= lim) med = true;
+        if (!med || !(sk > 0)) continue;
+        var r = o.el.getBoundingClientRect();
+        if (r.height > 0) b = Math.max(b, (r.bottom - sr.top) / sk);
+      }
+      return b;
+    }
+    var vaxH = -1;
+    function fitHeight() {
+      if (!document.body.contains(wrap)) return;
+      if (tNow >= TOTAL) { scroller.style.height = ''; vaxH = -1; return; }
+      var lim = playing ? target : tNow;
+      var b = synligBotten(lim);
+      var h = Math.min(H, Math.max(b + 2.4 * F, 5 * F));
+      var sk = svg.getBoundingClientRect().width / W;
+      if (!(sk > 0)) return;
+      /* sidledsskrollens list (mobil) tar höjd: lägg den till */
+      var list = scroller.offsetHeight - scroller.clientHeight;
+      var px = Math.round(h * sk + (list > 0 ? list : 0));
+      /* aldrig lägre än inställningsrutan och helskärmsknappen i hörnet */
+      var pr = paperDiv.getBoundingClientRect();
+      for (var c = 0; c < paperDiv.children.length; c++) {
+        var ch = paperDiv.children[c];
+        if (ch === scroller || ch.offsetParent === null) continue;
+        var cb = ch.getBoundingClientRect().bottom - pr.top;
+        if (cb > 0 && cb + 14 > px) px = Math.round(cb + 14);
+      }
+      if (px === vaxH) return;
+      vaxH = px;
+      scroller.style.height = px + 'px';
+      placeNav(); setTimeout(placeNav, 500);   /* efter höjdövergången */
+      /* första placeringen utan animation, sedan glider höjden */
+      if (!scroller.classList.contains('hk-anim')) requestAnimationFrame(function () { scroller.classList.add('hk-anim'); });
+    }
+    window.addEventListener('resize', function () { vaxH = -1; fitHeight(); });
+
     function updateBtns() {
+      fitHeight();
       var klar = tNow >= TOTAL;
       playBtn.style.display = klar ? 'none' : '';   /* klar: bara Börja om */
       playBtn.textContent = playing ? 'Paus' : (tNow > 0 ? 'Fortsätt' : 'Skriv');

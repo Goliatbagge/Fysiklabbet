@@ -24,8 +24,7 @@ det du vet kan skrivas med bokstäver. Titta sedan på lösningen.
 
 ## Uttryck
 
-*Bygger på avsnitt 2.3 Multiplicera med parenteser och avsnitt 2.4 Faktorisera uttryck.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-2.3">avsnitt 2.3 Multiplicera med parenteser</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.4">avsnitt 2.4 Faktorisera uttryck</a>.*
 ::: exempel "Exempel 1: Två jämna tal i rad (Avancerad)"
 **Visa att produkten av två på varandra följande jämna tal alltid är delbar med 8.**
 
@@ -63,8 +62,7 @@ visas.
 :::
 :::
 
-*Bygger på avsnitt 2.3 Multiplicera med parenteser och avsnitt 2.12 Använda formler.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-2.3">avsnitt 2.3 Multiplicera med parenteser</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.12">avsnitt 2.12 Använda formler</a>.*
 ::: exempel "Exempel 2: Summa och produkt är kända (Avancerad)"
 **För två tal $x$ och $y$ gäller att $x + y = 6$ och $xy = 5$. Bestäm $x^2 + y^2$.**
 
@@ -119,8 +117,7 @@ $$
 
 ## Olikheter
 
-*Bygger på avsnitt 2.11 Olikheter och avsnitt 2.7 Ekvationer med nämnare.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-2.11">avsnitt 2.11 Olikheter</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.7">avsnitt 2.7 Ekvationer med nämnare</a>.*
 ::: exempel "Exempel 3: Välj konstanten (Avancerad)"
 **Bestäm konstanten $a$ så att olikheten $5 - 2x \leq a$ har lösningarna $x \geq -3$.**
 
@@ -204,8 +201,7 @@ $-2x \leq 6$ och $x \geq -3$, som det ska.
 
 ## Mönster
 
-*Bygger på avsnitt 2.13 Mönster och formler och avsnitt 2.1 Teckna och tolka uttryck.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-2.13">avsnitt 2.13 Mönster och formler</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.1">avsnitt 2.1 Teckna och tolka uttryck</a>.*
 ::: exempel "Exempel 4: Rutnät av stickor (Avancerad)"
 **Figurerna nedan byggs av stickor. Figur $n$ är ett kvadratiskt rutnät med $n$ rutor i varje led.<br>a) Bestäm en formel för antalet stickor i figur $n$.<br>b) Vilken är den största figuren som går att bygga av 500 stickor?**
 

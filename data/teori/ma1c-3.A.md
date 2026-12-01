@@ -24,8 +24,7 @@ vilka förändringsfaktorer som ska multipliceras. Titta sedan på lösningen.
 
 ## Upprepade förändringar
 
-*Bygger på avsnitt 3.3 Upprepade procentuella förändringar och avsnitt 2.9 Enkla andra- och tredjegradsekvationer.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-3.3">avsnitt 3.3 Upprepade procentuella förändringar</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.9">avsnitt 2.9 Enkla andra- och tredjegradsekvationer</a>.*
 ::: exempel "Exempel 1: Två lika stora sänkningar (Avancerad)"
 **Priset på en vara höjs med 60 %. Därefter sänks priset två gånger, med lika många procent varje gång. Efter den andra sänkningen är priset detsamma som från början. Med hur många procent sänktes priset varje gång?**
 
@@ -79,8 +78,7 @@ $$
 :::
 :::
 
-*Bygger på avsnitt 3.3 Upprepade procentuella förändringar och avsnitt 2.3 Multiplicera med parenteser.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-3.3">avsnitt 3.3 Upprepade procentuella förändringar</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.3">avsnitt 2.3 Multiplicera med parenteser</a>.*
 ::: exempel "Exempel 2: Upp och ned med lika många procent (Avancerad)"
 **Ett pris höjs med ett visst antal procent och sänks sedan med lika många procent.<br>a) Visa att priset alltid blir lägre än det var från början.<br>b) Efter de två ändringarna är priset 9 % lägre än från början. Hur många procent höjdes priset med?**
 
@@ -150,8 +148,7 @@ $$
 
 ## Lån
 
-*Bygger på avsnittet Lån och ränteberäkningar.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-3.5">avsnittet Lån och ränteberäkningar</a>.*
 ::: exempel "Exempel 3: Räntesatsen ur den totala räntan (Avancerad)"
 **Nora lånar 240 000 kr. Lånet betalas av med rak amortering under 8 år, med en inbetalning i slutet av varje år. Räntesatsen är densamma hela tiden. Sammanlagt betalar Nora 43 200 kr i ränta. Bestäm räntesatsen.**
 

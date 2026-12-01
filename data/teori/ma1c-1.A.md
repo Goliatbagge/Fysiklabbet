@@ -24,8 +24,7 @@ ett annat sätt. Titta sedan på lösningen.
 
 ## Potenser
 
-*Bygger på avsnitt 1.6 Potenser med positiva heltalsexponenter och avsnitt 1.8 Rationella exponenter.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-1.6">avsnitt 1.6 Potenser med positiva heltalsexponenter</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-1.8">avsnitt 1.8 Rationella exponenter</a>.*
 ::: exempel "Exempel 1: En exponent i bråkform (Avancerad)"
 **Lös ekvationen $\sqrt{8} \cdot 4^{x} = 2^{6}$. Svara exakt.**
 
@@ -98,8 +97,7 @@ $$
 :::
 :::
 
-*Bygger på avsnitt 1.6 Potenser med positiva heltalsexponenter och avsnitt 1.9 Grundpotensform och prefix.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-1.6">avsnitt 1.6 Potenser med positiva heltalsexponenter</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-1.9">avsnitt 1.9 Grundpotensform och prefix</a>.*
 ::: exempel "Exempel 2: Hur många siffror har talet? (Avancerad)"
 **Hur många siffror har talet $4^{10} \cdot 5^{25}$? Lös uppgiften utan räknare.**
 
@@ -153,8 +151,7 @@ Talet är alltså 3 125 följt av 20 nollor. Det har $4 + 20 = 24$ siffror.
 
 ## Bråk
 
-*Bygger på avsnitt 1.2 Bråk och avsnitt 1.3 Addition och subtraktion av bråk.*
-
+*Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-1.2">avsnitt 1.2 Bråk</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-1.3">avsnitt 1.3 Addition och subtraktion av bråk</a>.*
 ::: exempel "Exempel 3: Två bråk nära 1 (Avancerad)"
 **Vilket av talen $\dfrac{2\,024}{2\,025}$ och $\dfrac{2\,025}{2\,026}$ är störst? Motivera ditt svar utan räknare.**
 

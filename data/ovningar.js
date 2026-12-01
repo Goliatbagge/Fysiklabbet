@@ -149219,7 +149219,7 @@ Kontroll: $4 + 25 = 29$ och $4 \\cdot 25 = 100 = 5{,}0 \\cdot 20$.
 
 $$ x = 100^{1/5} = \\sqrt[5]{100} = 2{,}511\\ldots \\approx 2{,}51 $$
 
-(Udda exponent — bara en lösning.)
+(Udda exponent, alltså bara en lösning.)
 
 **Svar:** $x \\approx 2{,}51$`,
         },
@@ -149235,7 +149235,7 @@ $$ x = 100^{1/5} = \\sqrt[5]{100} = 2{,}511\\ldots \\approx 2{,}51 $$
             correct: 2,
             solution: `I en exponentialekvation är variabeln i **exponenten**: $3^x = 20$.
 
-($x^3 = 20$ är en potensekvation — variabeln i basen; $x^2 + 3 = 20$ är en andragradsekvation och $3x = 20$ en linjär ekvation.)
+($x^3 = 20$ är en potensekvation, där variabeln står i basen; $x^2 + 3 = 20$ är en andragradsekvation och $3x = 20$ en linjär ekvation.)
 
 **Svar:** $3^x = 20$`,
         },
@@ -149271,11 +149271,11 @@ Förändringsfaktorn 1,107 motsvarar en ökning med cirka 10,7 %.
 **Svar:** 10,7 %`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Varför skrivs $\\pm$ framför lösningen när potensekvationen har en **jämn** exponent?`,
             choices: [
                 `Det är bara en skrivkonvention utan betydelse`,
-                `Både ett positivt och ett negativt tal ger positivt resultat vid jämn upphöjning — det finns två lösningar`,
+                `Både ett positivt och ett negativt tal ger positivt resultat vid jämn upphöjning, så det finns två lösningar`,
                 `Jämna exponenter gör alla lösningar negativa`,
                 `Räknaren kan inte hantera jämna exponenter`,
             ],
@@ -149286,7 +149286,7 @@ Förändringsfaktorn 1,107 motsvarar en ökning med cirka 10,7 %.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Mängden av ett ämne minskar med samma faktor varje år. Efter 6 år återstår 40 % av ursprungsmängden. Hur stor är den **årliga procentuella minskningen**? Svara i procent med en decimal.`,
             answer: { value: 14.2, unit: '%', tol: 0.3 },
             solution: `Nyckelinsikten: "samma faktor varje år" betyder $y = C \\cdot a^x$, och "40 % återstår" ger $y = 0{,}40C$.
@@ -149303,6 +149303,592 @@ Förändringsfaktorn 0,858 motsvarar en minskning med $1 - 0{,}858 = 0{,}142 \\a
 
 **Svar:** cirka 14,2 % per år`,
         },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Lös potensekvationen $x^6 = 729$ exakt. Ange alla lösningar.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { values: [3, -3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Variabeln står i basen, så det är en potensekvation. Vi drar sjätte roten ur båda led. Exponenten 6 är **jämn**, så ekvationen har två lösningar, en positiv och en negativ:
+
+$$ x = \\pm\\sqrt[6]{729} $$
+
+Eftersom $3^6 = 729$ är $\\sqrt[6]{729} = 3$:
+
+$$ x = \\pm 3 $$
+
+Kontroll: $3^6 = 729$ och $(-3)^6 = 729$, eftersom ett negativt tal upphöjt till ett jämnt tal blir positivt.
+
+**Svar:** $x = 3$ eller $x = -3$`,
+        },
+        {
+            level: 1,
+            question: `En bil köps för 280 000 kr. Bilens värde minskar med 12 % per år.<br>Vad är bilen värd efter 5 år? Svara i hela tusental kronor.`,
+            answer: { value: 148000, unit: 'kr', tol: 0.005 },
+            solution: `Vi använder modellen för exponentiell förändring
+
+$$ y = C \\cdot a^x $$
+
+En minskning med 12 % ger förändringsfaktorn $a = 1 - 0{,}12 = 0{,}88$.
+
+$$
+\\left[ \\begin{array}{l}
+C = 280\\,000\\ \\mathrm{kr} \\\\
+a = 0{,}88 \\\\
+x = 5
+\\end{array} \\right]
+$$
+
+Insättning ger
+
+$$ y = 280\\,000 \\cdot 0{,}88^5 = 280\\,000 \\cdot 0{,}52773\\ldots = 147\\,764{,}9\\ldots \\approx 148\\,000 $$
+
+Rimlighet: värdet har sjunkit till ungefär hälften på 5 år, vilket stämmer med att $0{,}88^5 \\approx 0{,}53$.
+
+**Svar:** Cirka 148 000 kr`,
+        },
+        {
+            level: 1,
+            question: `En fiskpopulation i en sjö består av 500 fiskar och ökar med 8 % per år. Vilken ekvation ska lösas för att ta reda på efter hur många år $x$ populationen har vuxit till 2 000 fiskar?`,
+            choices: [
+                `$500 \\cdot x^{1{,}08} = 2\\,000$`,
+                `$500 \\cdot 0{,}08^x = 2\\,000$`,
+                `$500 \\cdot 1{,}08^x = 2\\,000$`,
+                `$500 \\cdot 1{,}8^x = 2\\,000$`,
+            ],
+            correct: 2,
+            solution: `Modellen för exponentiell förändring är $y = C \\cdot a^x$, där $C$ är ursprungliga värdet, $a$ förändringsfaktorn och $x$ antalet år.
+
+- Ursprungliga värdet: $C = 500$
+- En ökning med 8 % ger förändringsfaktorn $a = 1 + 0{,}08 = 1{,}08$
+- Värdet vi söker tiden för: $y = 2\\,000$
+
+Ekvationen blir $500 \\cdot 1{,}08^x = 2\\,000$. Antalet år $x$ står i exponenten, så det är en exponentialekvation.
+
+Faktorn $0{,}08$ skulle betyda att populationen krymper till 8 % varje år, och $1{,}8$ en ökning med 80 %. I $500 \\cdot x^{1{,}08}$ står $x$ i basen, och då är det ingen exponentiell förändring.
+
+**Svar:** $500 \\cdot 1{,}08^x = 2\\,000$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar graferna till $y = 3 \\cdot 1{,}5^x$ (blå) och $y = 20$ (grön).<br>Använd figuren för att lösa ekvationen $3 \\cdot 1{,}5^x = 20$. Svara med en decimal.
+${makeDiagram({
+    xMin: 0, xMax: 6, yMin: 0, yMax: 30,
+    xTicks: [0, 1, 2, 3, 4, 5, 6],
+    yTicks: [0, 5, 10, 15, 20, 25, 30],
+    xLabel: '<tspan font-style="italic">x</tspan>',
+    yLabel: '<tspan font-style="italic">y</tspan>',
+    paths: [
+        { points: [[0, 20], [6, 20]], color: '#4a7d3a' },
+        { points: Array.from({ length: 115 }, (_, i) => { const x = Math.min(i * 0.05, Math.log(10) / Math.log(1.5)); return [x, 3 * Math.pow(1.5, x)]; }), color: '#2563c9' },
+    ],
+})}`,
+            answer: { value: 4.7, unit: '', tol: 0.03 },
+            solution: `Variabeln står i exponenten, så det är en exponentialekvation. Den löses grafiskt: vänster led ritas som $y = 3 \\cdot 1{,}5^x$ och höger led som $y = 20$. Lösningen är $x$-koordinaten för grafernas skärningspunkt.
+
+I figuren skär den blå kurvan den gröna linjen strax före $x = 5$, ungefär vid $x = 4{,}7$.
+
+Kontroll genom insättning:
+
+$$ 3 \\cdot 1{,}5^{4{,}7} = 3 \\cdot 6{,}7\\ldots = 20{,}1\\ldots \\approx 20 $$
+
+**Svar:** $x \\approx 4{,}7$`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationen $3x^4 - 7 = 140$. Svara med två decimaler.`,
+            answer: { value: 2.65, unit: '', tol: 0.01 },
+            delsvar: [
+                { values: [2.65, -2.65], unit: '', etikett: '$x \\approx$' },
+            ],
+            solution: `Vi samlar först potensen ensam i vänster led. Vi adderar 7 till båda led:
+
+$$ 3x^4 - 7 \\mathbin{\\boldsymbol{+}} \\boldsymbol{7} = 140 \\mathbin{\\boldsymbol{+}} \\boldsymbol{7} $$
+
+$$ 3x^4 = 147 $$
+
+Vi dividerar båda led med 3:
+
+$$ \\frac{3x^4}{\\boldsymbol{3}} = \\frac{147}{\\boldsymbol{3}} $$
+
+$$ x^4 = 49 $$
+
+Nu är det en potensekvation. Exponenten 4 är jämn, så det finns två lösningar:
+
+$$ x = \\pm\\sqrt[4]{49} = \\pm 2{,}6457\\ldots \\approx \\pm 2{,}65 $$
+
+Kontroll: $3 \\cdot 2{,}6457^4 - 7 = 3 \\cdot 49{,}0 - 7 = 140$.
+
+**Svar:** $x \\approx 2{,}65$ eller $x \\approx -2{,}65$`,
+        },
+        {
+            level: 2,
+            question: `En stad hade 42 000 invånare år 2015 och 47 500 invånare år 2023. Antag att folkmängden ökar med samma procentsats varje år.<br>a) Hur stor är den årliga procentuella ökningen? Svara med en decimal.<br>b) Hur många invånare har staden år 2030 enligt modellen? Svara i hela hundratal.`,
+            answer: { value: 52900, unit: 'invånare', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 1.6, unit: '%', tol: 0.04 },
+                { del: 'b', value: 52900, unit: 'invånare', tol: 0.005 },
+            ],
+            solution: `**a)** Vi använder modellen $y = C \\cdot a^x$, där $x$ är antalet år efter 2015. Från 2015 till 2023 går det 8 år.
+
+$$
+\\left[ \\begin{array}{l}
+C = 42\\,000 \\\\
+y = 47\\,500 \\\\
+x = 8
+\\end{array} \\right]
+$$
+
+$$ 47\\,500 = 42\\,000 \\cdot a^8 $$
+
+Vi dividerar båda led med 42 000:
+
+$$ \\frac{47\\,500}{\\boldsymbol{42\\,000}} = \\frac{42\\,000 \\cdot a^8}{\\boldsymbol{42\\,000}} $$
+
+$$ a^8 = 1{,}13095\\ldots $$
+
+Det är en potensekvation med variabeln $a$ i basen. Eftersom förändringsfaktorn är positiv tar vi bara den positiva roten:
+
+$$ a = \\sqrt[8]{1{,}13095\\ldots} = 1{,}01550\\ldots $$
+
+Förändringsfaktorn 1,0155 betyder en ökning med 1,55 %, alltså cirka 1,6 % per år.
+
+**Svar:** Cirka 1,6 % per år
+
+**b)** År 2030 är 7 år efter 2023. Vi utgår från 47 500 invånare och räknar med den oavrundade förändringsfaktorn:
+
+$$ y = 47\\,500 \\cdot 1{,}01550\\ldots^7 = 47\\,500 \\cdot 1{,}11368\\ldots = 52\\,900{,}2\\ldots \\approx 52\\,900 $$
+
+Rimlighet: på de 8 åren 2015 till 2023 ökade folkmängden med 5 500. På de följande 7 åren ökar den med drygt 5 000, vilket stämmer med en jämn och långsam ökning.
+
+**Svar:** Cirka 52 900 invånare`,
+        },
+        {
+            level: 2,
+            question: `En maskin köps för 650 000 kr. Värdet minskar med 15 % per år.<br>Efter hur många hela år är maskinens värde för första gången lägre än 200 000 kr?`,
+            answer: { value: 8, unit: 'år' },
+            solution: `Vi använder modellen $y = C \\cdot a^x$ med $C = 650\\,000$ och förändringsfaktorn $a = 1 - 0{,}15 = 0{,}85$. Vi söker när
+
+$$ 650\\,000 \\cdot 0{,}85^x = 200\\,000 $$
+
+Det är en exponentialekvation. Grafiskt: rita $y = 650\\,000 \\cdot 0{,}85^x$ och $y = 200\\,000$. Skärningspunkten ligger vid $x \\approx 7{,}3$.
+
+Frågan gäller hela år, så vi kontrollerar värdet år för år runt skärningspunkten:
+
+| År $x$ | Värde $650\\,000 \\cdot 0{,}85^x$ (kr) |
+|---|---|
+| 6 | 245 147 |
+| 7 | 208 375 |
+| 8 | 177 119 |
+
+Efter 7 år är värdet fortfarande över 200 000 kr. Efter 8 år har det för första gången sjunkit under.
+
+**Svar:** Efter 8 år`,
+        },
+        {
+            level: 2,
+            question: `Halten av ett läkemedel i blodet halveras var sjätte timme. Halten minskar med samma procentsats varje timme.<br>Med hur många procent minskar halten per timme? Svara med en decimal.`,
+            answer: { value: 10.9, unit: '%', tol: 0.01 },
+            solution: `Vi kallar startvärdet $C$ och förändringsfaktorn per timme $a$. Efter 6 timmar är halten $C \\cdot a^6$. Att halten halveras betyder att den då är $0{,}5C$:
+
+$$ C \\cdot a^6 = 0{,}5C $$
+
+Vi dividerar båda led med $C$, som inte är noll:
+
+$$ \\frac{C \\cdot a^6}{\\boldsymbol{C}} = \\frac{0{,}5C}{\\boldsymbol{C}} $$
+
+$$ a^6 = 0{,}5 $$
+
+Startvärdet försvann, så svaret gäller oavsett hur stor halten var från början. Potensekvationen ger den positiva lösningen
+
+$$ a = \\sqrt[6]{0{,}5} = 0{,}89089\\ldots $$
+
+Förändringsfaktorn 0,891 betyder att 89,1 % av halten finns kvar efter varje timme. Minskningen per timme är
+
+$$ 1 - 0{,}89089\\ldots = 0{,}10910\\ldots \\approx 10{,}9\\ \\% $$
+
+Rimlighet: om halten minskade med lika många procentenheter varje timme skulle det bli $\\dfrac{50\\ \\%}{6} \\approx 8{,}3\\ \\%$, men eftersom varje minskning räknas på en allt mindre halt måste procentsatsen vara något större.
+
+**Svar:** Cirka 10,9 % per timme`,
+        },
+        {
+            level: 2,
+            question: `Vilken av ekvationerna saknar reella lösningar?`,
+            choices: [
+                `$x^5 = -32$`,
+                `$x^2 = 0{,}25$`,
+                `$x^3 = -27$`,
+                `$x^4 = -16$`,
+            ],
+            correct: 3,
+            solution: `Vi undersöker ekvationerna en i taget.
+
+- $x^5 = -32$: udda exponent bevarar tecknet, och $(-2)^5 = -32$. En lösning, $x = -2$.
+- $x^2 = 0{,}25$: jämn exponent och positivt högerled. Två lösningar, $x = \\pm 0{,}5$.
+- $x^3 = -27$: udda exponent, och $(-3)^3 = -27$. En lösning, $x = -3$.
+- $x^4 = -16$: ett tal upphöjt till ett jämnt tal är aldrig negativt, eftersom både positiva och negativa tal ger ett positivt resultat (och 0 ger 0). Ingen lösning.
+
+**Svar:** $x^4 = -16$`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 2,
+            question: `En sfärisk ballong blåses upp så att dess volym ökar med 50 %. Ballongen behåller sin sfäriska form.<br>a) Med hur många procent ökar radien?<br>b) Med hur många procent ökar ballongens area?<br>Svara med en decimal.<br>Klotets volym är $V = \\dfrac{4\\pi r^3}{3}$ och dess area är $A = 4\\pi r^2$.`,
+            answer: { value: 31.0, unit: '%', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 14.5, unit: '%', tol: 0.01 },
+                { del: 'b', value: 31.0, unit: '%', tol: 0.01 },
+            ],
+            solution: `Vi kallar radien före uppblåsningen $r$ och efter $k \\cdot r$, där $k$ är radiens förändringsfaktor. Ingen radie är given, så vi söker $k$ generellt.
+
+**a)** Volymen efter är 1,5 gånger volymen före:
+
+$$ \\frac{4\\pi (kr)^3}{3} = 1{,}5 \\cdot \\frac{4\\pi r^3}{3} $$
+
+$$ k^3 \\cdot \\frac{4\\pi r^3}{3} = 1{,}5 \\cdot \\frac{4\\pi r^3}{3} $$
+
+Vi dividerar båda led med $\\dfrac{4\\pi r^3}{3}$, som är skilt från noll:
+
+$$ k^3 = 1{,}5 $$
+
+Konstanterna och radien försvann, så resultatet gäller för alla klot. Potensekvationen har den enda lösningen
+
+$$ k = \\sqrt[3]{1{,}5} = 1{,}14471\\ldots $$
+
+Radien ökar alltså med $0{,}14471\\ldots \\approx 14{,}5\\ \\%$.
+
+**Svar:** Cirka 14,5 %
+
+**b)** Arean efter är
+
+$$ A_\\text{efter} = 4\\pi (kr)^2 = k^2 \\cdot 4\\pi r^2 = k^2 \\cdot A_\\text{före} $$
+
+Arean ändras alltså med faktorn
+
+$$ k^2 = \\left(1{,}5^{1/3}\\right)^2 = 1{,}5^{2/3} = 1{,}31037\\ldots $$
+
+Arean ökar med $0{,}31037\\ldots \\approx 31{,}0\\ \\%$.
+
+Rimlighet: arean växer mer än radien men mindre än volymen, eftersom arean beror av $r^2$ och volymen av $r^3$: 14,5 % < 31,0 % < 50 %.
+
+**Svar:** Cirka 31,0 %`,
+        },
+        {
+            level: 3,
+            question: `Ett sparkapital växer med samma procentsats varje år och fördubblas på 9 år.<br>a) Med hur många procent växer kapitalet på 4 år? Svara med en decimal.<br>b) Hur lång tid tar det för kapitalet att bli åtta gånger så stort som från början?`,
+            answer: { value: 36.1, unit: '%', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 36.1, unit: '%', tol: 0.01 },
+                { del: 'b', value: 27, unit: 'år' },
+            ],
+            solution: `Vi kallar startkapitalet $C$ och den årliga förändringsfaktorn $a$. Efter $x$ år är kapitalet $C \\cdot a^x$. Fördubblingen på 9 år ger
+
+$$ C \\cdot a^9 = 2C $$
+
+Vi dividerar båda led med $C$, som inte är noll:
+
+$$ a^9 = 2 \\tag{1} $$
+
+Startkapitalet försvann, så svaren gäller oavsett hur stort kapitalet är.
+
+**a)** Vi söker förändringsfaktorn för 4 år, $a^4$. Ur (1), $a^9 = 2$, får vi $a = 2^{1/9}$, och med potenslagen $\\left(x^m\\right)^n = x^{m \\cdot n}$:
+
+$$ a^4 = \\left(2^{1/9}\\right)^4 = 2^{4/9} = 1{,}36079\\ldots $$
+
+Kapitalet växer alltså med $0{,}36079\\ldots \\approx 36{,}1\\ \\%$ på 4 år.
+
+Rimlighet: på 9 år växer kapitalet med 100 %. På knappt halva tiden borde det växa med något mindre än hälften, eftersom tillväxten tar fart med tiden. 36,1 % stämmer med det.
+
+**Svar:** Cirka 36,1 %
+
+**b)** Vi söker $x$ så att $C \\cdot a^x = 8C$, alltså $a^x = 8$. Talet 8 kan skrivas $2^3$, och ur (1) är $2 = a^9$:
+
+$$ 8 = 2^3 = \\left(a^9\\right)^3 = a^{27} $$
+
+Ekvationen $a^x = a^{27}$ har lösningen $x = 27$, eftersom $a > 1$ och $a^x$ då växer hela tiden, så att varje värde nås för precis ett $x$. Kapitalet fördubblas alltså tre gånger i följd, och varje fördubbling tar 9 år.
+
+**Svar:** 27 år`,
+        },
+        {
+            level: 3,
+            question: `Ett djurs ämnesomsättning $P$ (energiomsättning i vila) beror av djurets massa $m$ enligt potensfunktionen $P = C \\cdot m^{0{,}75}$, där $C$ är en konstant.<br>a) Ett djur väger 16 gånger så mycket som ett annat. Hur många gånger så stor är dess ämnesomsättning?<br>b) Hur många gånger så mycket måste ett djur väga för att ha 10 gånger så stor ämnesomsättning som ett annat? Svara med en decimal.`,
+            answer: { value: 21.5, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 8, unit: 'gånger' },
+                { del: 'b', value: 21.5, unit: 'gånger', tol: 0.01 },
+            ],
+            solution: `Konstanten $C$ är okänd. Vi jämför därför två djur och låter den ta ut sig. Det lättare djuret har massan $m$ och det tyngre massan $k \\cdot m$.
+
+$$ \\frac{P_\\text{tyngre}}{P_\\text{lättare}} = \\frac{C \\cdot (km)^{0{,}75}}{C \\cdot m^{0{,}75}} = \\frac{C \\cdot k^{0{,}75} \\cdot m^{0{,}75}}{C \\cdot m^{0{,}75}} = k^{0{,}75} \\tag{1} $$
+
+Förhållandet mellan ämnesomsättningarna beror alltså bara på förhållandet $k$ mellan massorna.
+
+**a)** Med $k = 16$ ger (1), $\\dfrac{P_\\text{tyngre}}{P_\\text{lättare}} = k^{0{,}75}$:
+
+$$ 16^{0{,}75} = 16^{3/4} = \\left(\\sqrt[4]{16}\\right)^3 = 2^3 = 8 $$
+
+**Svar:** 8 gånger så stor
+
+**b)** Nu är förhållandet mellan ämnesomsättningarna 10 och $k$ okänt. Insättning i (1), $\\dfrac{P_\\text{tyngre}}{P_\\text{lättare}} = k^{0{,}75}$, ger potensekvationen
+
+$$ k^{0{,}75} = 10 $$
+
+Vi upphöjer båda led till $\\dfrac{4}{3}$, eftersom $0{,}75 \\cdot \\dfrac{4}{3} = 1$. Massan är positiv, så bara den positiva lösningen är aktuell:
+
+$$ k = 10^{4/3} = 21{,}544\\ldots \\approx 21{,}5 $$
+
+Kontroll: $21{,}544^{0{,}75} = 10{,}0$.
+
+Rimlighet: enligt a) ger 16 gånger så stor massa 8 gånger så stor ämnesomsättning. För 10 gånger så stor ämnesomsättning krävs därför något mer än 16 gånger massan, vilket 21,5 är.
+
+**Svar:** Cirka 21,5 gånger så mycket`,
+        },
+        {
+            level: 3,
+            question: `För exponentialfunktionen $f(x) = C \\cdot a^x$, där $a > 0$, gäller att $f(x + 3) = 8 \\cdot f(x)$ för alla $x$ och att $f(1) + f(2) = 30$.<br>a) Bestäm $C$ och $a$.<br>b) Lös ekvationen $f(x) = 200$. Svara med en decimal.`,
+            answer: { value: 5.3, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$C =$' },
+                { del: 'a', value: 2, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 5.3, unit: '', tol: 0.02, etikett: '$x \\approx$' },
+            ],
+            solution: `**a)** Villkoret $f(x + 3) = 8 \\cdot f(x)$ ska gälla för alla $x$. Vi skriver vänster led med funktionens uttryck och använder potenslagen $a^{m + n} = a^m \\cdot a^n$:
+
+$$ f(x + 3) = C \\cdot a^{x + 3} = C \\cdot a^x \\cdot a^3 = a^3 \\cdot f(x) $$
+
+Att gå 3 steg åt höger i $x$-led multiplicerar alltså funktionsvärdet med $a^3$, oavsett var vi börjar. Villkoret blir
+
+$$ a^3 \\cdot f(x) = 8 \\cdot f(x) $$
+
+Här är $C \\neq 0$, eftersom $f(1) + f(2)$ annars vore 0 och inte 30. Då är $f(x) \\neq 0$, och vi dividerar båda led med $f(x)$:
+
+$$ \\frac{a^3 \\cdot f(x)}{\\boldsymbol{f(x)}} = \\frac{8 \\cdot f(x)}{\\boldsymbol{f(x)}} $$
+
+$$ a^3 = 8 $$
+
+Potensekvationen har den enda lösningen $a = \\sqrt[3]{8} = 2$.
+
+Det andra villkoret, $f(1) + f(2) = 30$, ger med $a = 2$
+
+$$ C \\cdot 2 + C \\cdot 2^2 = 30 $$
+
+$$ 6C = 30 $$
+
+Vi dividerar båda led med 6:
+
+$$ \\frac{6C}{\\boldsymbol{6}} = \\frac{30}{\\boldsymbol{6}} $$
+
+$$ C = 5 $$
+
+Kontroll: $f(1) + f(2) = 10 + 20 = 30$, och $f(x + 3) = 5 \\cdot 2^{x + 3} = 8 \\cdot 5 \\cdot 2^x = 8 \\cdot f(x)$.
+
+**Svar:** $C = 5$ och $a = 2$
+
+**b)** Med $f(x) = 5 \\cdot 2^x$ blir ekvationen
+
+$$ 5 \\cdot 2^x = 200 $$
+
+Vi dividerar båda led med 5:
+
+$$ \\frac{5 \\cdot 2^x}{\\boldsymbol{5}} = \\frac{200}{\\boldsymbol{5}} $$
+
+$$ 2^x = 40 $$
+
+Det är en exponentialekvation. Vi löser den grafiskt med ett grafritande hjälpmedel: skärningen mellan $y = 2^x$ och $y = 40$ ligger vid $x \\approx 5{,}3$.
+
+Rimlighet: $2^5 = 32$ och $2^6 = 64$, så lösningen ligger mellan 5 och 6, närmare 5. Kontroll: $5 \\cdot 2^{5{,}3} = 5 \\cdot 39{,}4\\ldots = 197\\ldots \\approx 200$.
+
+**Svar:** $x \\approx 5{,}3$`,
+        },
+        {
+            level: 3,
+            question: `Undersök hur antalet reella lösningar till ekvationen $x^n = b$ beror på det positiva heltalet $n$ och konstanten $b$. Ange alla lösningar i varje fall.`,
+            solution: `Vi delar in i fall efter om exponenten $n$ är udda eller jämn och efter tecknet på $b$.
+
+**Fall 1: $n$ udda.** En udda potens bevarar tecknet: ett positivt tal ger ett positivt resultat och ett negativt tal ett negativt, till exempel $2^3 = 8$ och $(-2)^3 = -8$. Funktionen $y = x^n$ växer då hela tiden och antar varje värde precis en gång.
+
+- För varje $b$ finns precis **en** lösning, $x = \\sqrt[n]{b}$. Den har samma tecken som $b$, och $b = 0$ ger $x = 0$.
+
+**Fall 2: $n$ jämnt.** En jämn potens är aldrig negativ, eftersom $x$ och $-x$ ger samma värde: $(-x)^n = x^n$, till exempel $2^4 = (-2)^4 = 16$.
+
+- $b > 0$: **två** lösningar, $x = \\sqrt[n]{b}$ och $x = -\\sqrt[n]{b}$, alltså $x = \\pm\\sqrt[n]{b}$.
+- $b = 0$: **en** lösning, $x = 0$, eftersom $x^n = 0$ bara när $x = 0$.
+- $b < 0$: **ingen** lösning, eftersom $x^n \\geq 0$ för alla $x$ när $n$ är jämnt.
+
+Fallen täcker alla kombinationer: varje positivt heltal $n$ är antingen udda eller jämnt, och varje $b$ är antingen positivt, noll eller negativt.
+
+Grafiskt syns samma sak som antalet skärningspunkter mellan kurvan $y = x^n$ och den vågräta linjen $y = b$. För udda $n$ går kurvan genom alla $y$-värden en gång. För jämnt $n$ är kurvan U-formad med lägsta punkten i origo, så en linje ovanför origo skär den två gånger, linjen $y = 0$ nuddar den en gång och en linje under origo skär den aldrig.
+
+**Svar:** Om $n$ är udda finns för varje $b$ precis en lösning, $x = \\sqrt[n]{b}$. Om $n$ är jämnt finns två lösningar $x = \\pm\\sqrt[n]{b}$ när $b > 0$, en lösning $x = 0$ när $b = 0$ och ingen lösning när $b < 0$.`,
+        },
+        {
+            level: 3,
+            question: `I ett laboratorium odlas två bakteriekulturer. Kultur A består från början av 500 bakterier och fördubblas var tredje timme. Kultur B består från början av 4 000 bakterier och ökar med 10 % per timme.<br>a) Efter hur lång tid är kulturerna lika stora? Svara i timmar med en decimal.<br>b) Hur många bakterier finns då i varje kultur? Svara med två värdesiffror.`,
+            answer: { value: 15.3, unit: 'h', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 15.3, unit: 'h', tol: 0.01 },
+                { del: 'b', value: 17000, unit: 'bakterier', tol: 0.03 },
+            ],
+            solution: `Vi låter $t$ vara tiden i timmar och ställer upp en modell för varje kultur.
+
+Kultur A fördubblas var tredje timme. Efter $t$ timmar har den fördubblats $\\dfrac{t}{3}$ gånger, så
+
+$$ N_A = 500 \\cdot 2^{t/3} \\tag{1} $$
+
+Kultur B har förändringsfaktorn $1 + 0{,}10 = 1{,}1$ per timme:
+
+$$ N_B = 4\\,000 \\cdot 1{,}1^t \\tag{2} $$
+
+**a)** Kulturerna är lika stora när (1) och (2) är lika:
+
+$$ 500 \\cdot 2^{t/3} = 4\\,000 \\cdot 1{,}1^t $$
+
+För att se vilken kultur som växer snabbast jämför vi förändringsfaktorerna per timme. Kultur A:s förändringsfaktor per timme är
+
+$$ 2^{1/3} = 1{,}2599\\ldots $$
+
+alltså en ökning med cirka 26 % per timme, mot 10 % för B. A börjar mindre men växer snabbare, så den hinner ikapp. Det finns precis en skärningspunkt.
+
+Det är en exponentialekvation med $t$ i exponenten i båda led. Vi löser den grafiskt med ett grafritande hjälpmedel: vi ritar $y = 500 \\cdot 2^{x/3}$ och $y = 4\\,000 \\cdot 1{,}1^x$ och läser av skärningens $x$-koordinat, $x \\approx 15{,}3$.
+
+Rimlighet, med insättning av hela timmar:
+
+| $t$ (h) | $N_A$ | $N_B$ |
+|---|---|---|
+| 15 | 16 000 | 16 709 |
+| 16 | 20 159 | 18 380 |
+
+Vid $t = 15$ är B fortfarande störst, vid $t = 16$ har A gått om. Skärningen ligger alltså mellan 15 och 16 timmar, närmare 15.
+
+**Svar:** Efter cirka 15,3 timmar
+
+**b)** Med det oavrundade värdet $t = 15{,}319\\ldots$ i (1), $N_A = 500 \\cdot 2^{t/3}$:
+
+$$ N_A = 500 \\cdot 2^{15{,}319\\ldots/3} = 17\\,225{,}5\\ldots \\approx 17\\,000 $$
+
+Samma värde fås ur (2), $N_B = 4\\,000 \\cdot 1{,}1^{15{,}319\\ldots} = 17\\,225{,}5\\ldots$, vilket bekräftar att kulturerna är lika stora. Svaret avrundas till två värdesiffror, som frågan anger.
+
+**Svar:** Cirka 17 000 bakterier i varje kultur`,
+        },
+        {
+            level: 3,
+            question: `Grafen till potensfunktionen $y = C \\cdot x^a$ går genom punkterna $(2, 12)$ och $(8, 96)$.<br>a) Bestäm $a$ och $C$. Svara exakt.<br>b) För vilket positivt $x$ är $y = 300$? Svara med en decimal.`,
+            answer: { value: 17.1, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: '', etikett: '$a =$' },
+                { del: 'a', value: 4.243, unit: '', tol: 0.002, etikett: '$C =$' },
+                { del: 'b', value: 17.1, unit: '', tol: 0.01, etikett: '$x \\approx$' },
+            ],
+            solution: `**a)** Båda punkterna ligger på grafen, så deras koordinater uppfyller funktionens ekvation:
+
+$$
+\\begin{cases}
+C \\cdot 2^a = 12 & (1) \\\\
+C \\cdot 8^a = 96 & (2)
+\\end{cases}
+$$
+
+Vi dividerar ekvation (2) med ekvation (1), så att $C$ tar ut sig:
+
+$$ \\frac{C \\cdot 8^a}{C \\cdot 2^a} = \\frac{96}{12} $$
+
+$$ \\left(\\frac{8}{2}\\right)^a = 8 $$
+
+$$ 4^a = 8 $$
+
+Nu står $a$ i exponenten. Både 4 och 8 är potenser av 2, så vi skriver båda led med basen 2:
+
+$$ \\left(2^2\\right)^a = 2^3 $$
+
+$$ 2^{2a} = 2^3 $$
+
+Funktionen $2^x$ växer hela tiden och antar varje värde bara en gång, så exponenterna måste vara lika:
+
+$$ 2a = 3 \\iff a = \\frac{3}{2} $$
+
+Detta i ekvation (1), $C \\cdot 2^a = 12$, ger
+
+$$ C \\cdot 2^{3/2} = 12 $$
+
+Här är $2^{3/2} = 2 \\cdot 2^{1/2} = 2\\sqrt{2}$, så
+
+$$ C = \\frac{12}{2\\sqrt{2}} = \\frac{6}{\\sqrt{2}} = \\frac{6\\sqrt{2}}{2} = 3\\sqrt{2} $$
+
+Kontroll i ekvation (2): $3\\sqrt{2} \\cdot 8^{3/2} = 3\\sqrt{2} \\cdot 16\\sqrt{2} = 96$. Det stämmer.
+
+**Svar:** $a = \\dfrac{3}{2}$ och $C = 3\\sqrt{2}$
+
+**b)** Vi löser ekvationen
+
+$$ 3\\sqrt{2} \\cdot x^{3/2} = 300 $$
+
+Vi dividerar båda led med $3\\sqrt{2}$:
+
+$$ \\frac{3\\sqrt{2} \\cdot x^{3/2}}{\\boldsymbol{3\\sqrt{2}}} = \\frac{300}{\\boldsymbol{3\\sqrt{2}}} $$
+
+$$ x^{3/2} = \\frac{100}{\\sqrt{2}} = 50\\sqrt{2} $$
+
+Det är en potensekvation. Vi upphöjer båda led till $\\dfrac{2}{3}$, eftersom $\\dfrac{3}{2} \\cdot \\dfrac{2}{3} = 1$. Bara positiva $x$ är aktuella:
+
+$$ x = \\left(50\\sqrt{2}\\right)^{2/3} = \\left(\\left(50\\sqrt{2}\\right)^2\\right)^{1/3} = \\sqrt[3]{5\\,000} = 17{,}0997\\ldots \\approx 17{,}1 $$
+
+Rimlighet: $y(8) = 96$, och $y = 300$ är ungefär tre gånger så mycket. Eftersom exponenten är 1,5 räcker det att $x$ blir ungefär $3^{2/3} \\approx 2{,}1$ gånger så stort, och $2{,}1 \\cdot 8 \\approx 17$.
+
+**Svar:** $x \\approx 17{,}1$`,
+        },
+        {
+            level: 3,
+            question: `Funktionerna $f(x) = 3 \\cdot 4^x$ och $g(x) = 24 \\cdot 2^x$ är givna.<br>a) Bestäm koordinaterna för grafernas skärningspunkt. Svara exakt.<br>b) För vilka $x$ gäller att $f(x) > g(x)$?`,
+            answer: { value: 192, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: '$x =$' },
+                { del: 'a', value: 192, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**a)** I skärningspunkten är funktionsvärdena lika:
+
+$$ 3 \\cdot 4^x = 24 \\cdot 2^x $$
+
+Variabeln står i exponenten i båda led, men baserna hänger ihop: $4 = 2^2$, så med potenslagarna är
+
+$$ 4^x = \\left(2^2\\right)^x = 2^{2x} = \\left(2^x\\right)^2 $$
+
+Ekvationen blir
+
+$$ 3 \\cdot \\left(2^x\\right)^2 = 24 \\cdot 2^x $$
+
+Vi dividerar båda led med $3 \\cdot 2^x$, som är positivt för alla $x$:
+
+$$ \\frac{3 \\cdot \\left(2^x\\right)^2}{\\boldsymbol{3 \\cdot 2^x}} = \\frac{24 \\cdot 2^x}{\\boldsymbol{3 \\cdot 2^x}} $$
+
+$$ 2^x = 8 = 2^3 $$
+
+Funktionen $2^x$ växer hela tiden och antar varje värde bara en gång, så $x = 3$ är den enda lösningen.
+
+$y$-koordinaten fås ur $g(x) = 24 \\cdot 2^x$:
+
+$$ g(3) = 24 \\cdot 2^3 = 24 \\cdot 8 = 192 $$
+
+Kontroll: $f(3) = 3 \\cdot 4^3 = 3 \\cdot 64 = 192$. Det stämmer.
+
+**Svar:** $(3, 192)$
+
+**b)** Vi jämför funktionerna genom att dividera dem, vilket går eftersom $g(x) > 0$ för alla $x$:
+
+$$ \\frac{f(x)}{g(x)} = \\frac{3 \\cdot \\left(2^x\\right)^2}{24 \\cdot 2^x} = \\frac{2^x}{8} $$
+
+Olikheten $f(x) > g(x)$ betyder att kvoten är större än 1:
+
+$$ \\frac{2^x}{8} > 1 \\iff 2^x > 8 \\iff 2^x > 2^3 $$
+
+Eftersom $2^x$ växer hela tiden är $2^x > 2^3$ precis när $x > 3$.
+
+Det stämmer med grafernas utseende: för $x = 0$ är $f(0) = 3$ och $g(0) = 24$, så $g$ ligger över $f$ till vänster om skärningspunkten. Funktionen $f$ har den större basen och växer snabbare, så efter skärningen ligger $f$ över $g$.
+
+**Svar:** $x > 3$`,
+        },
     ],
 
     // ─────────────────────────────────────────────────────────────────
@@ -149315,7 +149901,7 @@ Förändringsfaktorn 0,858 motsvarar en minskning med $1 - 0{,}858 = 0{,}142 \\a
             level: 1,
             question: `Bestäm $\\lg 1\\,000$ utan räknare.`,
             answer: { value: 3, unit: '' },
-            solution: `"Vad ska 10 upphöjas till för att bli 1 000? Jo, 3" — eftersom $10^3 = 1\\,000$.
+            solution: `"Vad ska 10 upphöjas till för att bli 1 000? Jo, 3", eftersom $10^3 = 1\\,000$.
 
 **Svar:** 3`,
         },
@@ -149339,7 +149925,7 @@ $$ \\lg 0{,}001 = -3 $$
                 `Mellan 3 och 4`,
             ],
             correct: 1,
-            solution: `$10^2 = 100$ är för litet och $10^3 = 1\\,000$ är för stort — exponenten måste ligga mellan 2 och 3. (Räknaren ger $\\lg 500 \\approx 2{,}70$.)
+            solution: `$10^2 = 100$ är för litet och $10^3 = 1\\,000$ är för stort. Exponenten måste ligga mellan 2 och 3. (Räknaren ger $\\lg 500 \\approx 2{,}70$.)
 
 **Svar:** Mellan 2 och 3.`,
         },
@@ -149357,7 +149943,7 @@ $$ \\lg \\sqrt{1\\,000} = \\frac{3}{2} = 1{,}5 $$
 **Svar:** 1,5`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Beräkna $10^{\\lg 7}$ utan räknare.`,
             answer: { value: 7, unit: '' },
             solution: `Enligt sambandet $a = 10^{\\lg a}$: att upphöja 10 till "det tal som 10 ska upphöjas till för att bli 7" ger förstås 7.
@@ -149368,7 +149954,7 @@ $$ 10^{\\lg 7} = 7 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Beräkna utan räknare $10^{\\lg 4} \\cdot \\lg 10^5 - \\lg 0{,}1$.`,
             answer: { value: 21, unit: '' },
             solution: `Nyckelinsikten: förenkla varje logaritmuttryck för sig utifrån definitionen.
@@ -149384,6 +149970,436 @@ Insättning ger
 $$ 4 \\cdot 5 - (-1) = 20 + 1 = 21 $$
 
 **Svar:** 21`,
+        },
+        // ── Nya uppgifter, nivå 1 (Grund) ──────────────────────────────────
+        {
+            level: 1,
+            question: `Bestäm talet $x$ utan räknare.<br>a)&nbsp;$\\lg x = 5$&emsp;&emsp;b)&nbsp;$\\lg x = -3$&emsp;&emsp;c)&nbsp;$\\lg x = 0$`,
+            answer: { value: 100000, unit: '' },
+            delsvar: [
+                { del: 'a', value: 100000, unit: '' },
+                { del: 'b', value: 0.001, unit: '' },
+                { del: 'c', value: 1, unit: '' },
+            ],
+            solution: `Definitionen kopplar ihop logaritmen och tiopotensen:
+
+$$ x = \\lg a \\iff a = 10^x $$
+
+Att $\\lg x$ har ett visst värde betyder alltså att $x$ är 10 upphöjt till det värdet.
+
+**a)**
+
+$$ \\lg x = 5 \\iff x = 10^5 = 100\\,000 $$
+
+**Svar:** $x = 100\\,000$
+
+**b)** En negativ exponent betyder ett tal i nämnaren:
+
+$$ \\lg x = -3 \\iff x = 10^{-3} = \\dfrac{1}{1\\,000} = 0{,}001 $$
+
+**Svar:** $x = 0{,}001$
+
+**c)**
+
+$$ \\lg x = 0 \\iff x = 10^0 = 1 $$
+
+**Svar:** $x = 1$`,
+        },
+        {
+            level: 1,
+            question: `Skriv talet 2 500 som en potens med basen 10. Avrunda exponenten till två decimaler.
+
+Ange exponenten som ditt numeriska svar.`,
+            answer: { value: 3.40, unit: '', tol: 0.005 },
+            solution: `Varje positivt tal kan skrivas som en tiopotens:
+
+$$ a = 10^{\\lg a} $$
+
+Exakt gäller alltså $2\\,500 = 10^{\\lg 2\\,500}$. Räknaren (knappen **log**) ger
+
+$$ \\lg 2\\,500 = 3{,}3979\\ldots \\approx 3{,}40 $$
+
+Rimligt: 2 500 ligger mellan $10^3 = 1\\,000$ och $10^4 = 10\\,000$, så exponenten ska ligga mellan 3 och 4.
+
+$$ 2\\,500 \\approx 10^{3{,}40} $$
+
+**Svar:** $10^{3{,}40}$, exponenten är ungefär 3,40`,
+        },
+        {
+            level: 1,
+            question: `Vilket av talen saknar tiologaritm?`,
+            choices: [
+                `$0{,}001$`,
+                `$10^{-4}$`,
+                `$1$`,
+                `$-10$`,
+            ],
+            correct: 3,
+            solution: `Tiologaritmen för $a$ är den exponent $x$ som ger $10^x = a$. En tiopotens är alltid positiv, hur stor eller liten exponenten än är. Därför finns $\\lg a$ bara när $a > 0$.
+
+- $0{,}001 = 10^{-3}$, så $\\lg 0{,}001 = -3$.
+- $\\lg 10^{-4} = -4$.
+- $1 = 10^0$, så $\\lg 1 = 0$.
+- Ingen exponent ger $10^x = -10$, eftersom $10^x$ aldrig blir negativt.
+
+**Svar:** $-10$`,
+        },
+        {
+            level: 1,
+            question: `Skriv likheten med det andra skrivsättet.<br>a)&nbsp;$10^3 = 1\\,000$ med tiologaritm&emsp;&emsp;b)&nbsp;$\\lg 0{,}01 = -2$ som en potens`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Definitionen kopplar ihop de två skrivsätten:
+
+$$ a = 10^x \\iff x = \\lg a $$
+
+**a)** Här är $x = 3$ och $a = 1\\,000$. Exponenten 3 är tiologaritmen för 1 000:
+
+**Svar:** $\\lg 1\\,000 = 3$
+
+**b)** Här är $x = -2$ och $a = 0{,}01$. Att $-2$ är tiologaritmen för 0,01 betyder att 10 upphöjt till $-2$ blir 0,01:
+
+**Svar:** $10^{-2} = 0{,}01$`,
+        },
+        // ── Nya uppgifter, nivå 2 (Mellan) ─────────────────────────────────
+        {
+            level: 2,
+            question: `Ordna talen från det minsta till det största utan räknare.
+
+$$ \\lg 50 \\qquad \\lg 0{,}5 \\qquad 10^{\\lg 3} \\qquad \\lg 10^{1{,}5} $$`,
+            solution: `Vi uppskattar eller förenklar varje tal för sig.
+
+- $\\lg 50$: 50 ligger mellan $10^1 = 10$ och $10^2 = 100$, så $1 < \\lg 50 < 2$. Dessutom är $10^{1{,}5} = \\sqrt{1\\,000} \\approx 32$, och eftersom $50 > 32$ är $\\lg 50 > 1{,}5$.
+- $\\lg 0{,}5$: 0,5 ligger mellan $10^{-1} = 0{,}1$ och $10^0 = 1$, så $-1 < \\lg 0{,}5 < 0$. Talet är negativt.
+- $10^{\\lg 3} = 3$ enligt sambandet $a = 10^{\\lg a}$.
+- $\\lg 10^{1{,}5} = 1{,}5$, eftersom exponenten är 1,5.
+
+Det negativa talet $\\lg 0{,}5$ är minst. Sedan kommer $1{,}5$, sedan $\\lg 50$ som ligger mellan 1,5 och 2, och störst är 3.
+
+**Svar:** $\\lg 0{,}5$, $\\lg 10^{1{,}5}$, $\\lg 50$, $10^{\\lg 3}$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm utan räknare<br>a)&nbsp;$\\lg \\left(1\\,000 \\cdot \\sqrt{10}\\right)$&emsp;&emsp;b)&nbsp;$\\lg \\dfrac{1}{\\sqrt[3]{10}}$`,
+            answer: { value: 3.5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3.5, unit: '' },
+                { del: 'b', value: -0.3333, unit: '', tol: 0.01 },
+            ],
+            solution: `Skriv talet som en enda tiopotens med potenslagarna. Då är tiologaritmen exponenten.
+
+**a)** Roten ur är samma sak som upphöjt till en halv, $\\sqrt{10} = 10^{1/2}$. Vid multiplikation av potenser med samma bas adderas exponenterna:
+
+$$ 1\\,000 \\cdot \\sqrt{10} = 10^3 \\cdot 10^{1/2} = 10^{3 + 1/2} = 10^{3{,}5} $$
+
+$$ \\lg \\left(1\\,000 \\cdot \\sqrt{10}\\right) = \\lg 10^{3{,}5} = 3{,}5 $$
+
+**Svar:** 3,5
+
+**b)** Tredjeroten är upphöjt till en tredjedel, $\\sqrt[3]{10} = 10^{1/3}$, och ett tal i nämnaren får negativ exponent:
+
+$$ \\dfrac{1}{\\sqrt[3]{10}} = \\dfrac{1}{10^{1/3}} = 10^{-1/3} $$
+
+$$ \\lg \\dfrac{1}{\\sqrt[3]{10}} = \\lg 10^{-1/3} = -\\dfrac{1}{3} $$
+
+**Svar:** $-\\dfrac{1}{3}$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar en logaritmisk tallinje. Ovanför linjen står talen, och under linjen står talens tiologaritmer. Mellan två markerade tal är avståndet alltså lika stort som mellan deras logaritmer.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 450 62" width="658" height="91" role="img" aria-label="En logaritmisk tallinje. Ovanför står talen 1, 10, 100, 1 000 och 10 000 på lika avstånd, under står deras tiologaritmer 0 till 4 med tiondelsstreck. Punkten P ligger mellan 100 och 1 000." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="20" y1="50" x2="420" y2="50" stroke="#0f1620" stroke-width="1.6"/><line x1="20.0" y1="42" x2="20.0" y2="58" stroke="#0f1620" stroke-width="1.6"/><line x1="30.0" y1="50" x2="30.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="40.0" y1="50" x2="40.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="50.0" y1="50" x2="50.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="60.0" y1="50" x2="60.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="70.0" y1="50" x2="70.0" y2="56" stroke="#0f1620" stroke-width="1"/><line x1="80.0" y1="50" x2="80.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="90.0" y1="50" x2="90.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="100.0" y1="50" x2="100.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="110.0" y1="50" x2="110.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="120.0" y1="42" x2="120.0" y2="58" stroke="#0f1620" stroke-width="1.6"/><line x1="130.0" y1="50" x2="130.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="140.0" y1="50" x2="140.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="150.0" y1="50" x2="150.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="160.0" y1="50" x2="160.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="170.0" y1="50" x2="170.0" y2="56" stroke="#0f1620" stroke-width="1"/><line x1="180.0" y1="50" x2="180.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="190.0" y1="50" x2="190.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="200.0" y1="50" x2="200.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="210.0" y1="50" x2="210.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="220.0" y1="42" x2="220.0" y2="58" stroke="#0f1620" stroke-width="1.6"/><line x1="230.0" y1="50" x2="230.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="240.0" y1="50" x2="240.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="250.0" y1="50" x2="250.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="260.0" y1="50" x2="260.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="270.0" y1="50" x2="270.0" y2="56" stroke="#0f1620" stroke-width="1"/><line x1="280.0" y1="50" x2="280.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="290.0" y1="50" x2="290.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="300.0" y1="50" x2="300.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="310.0" y1="50" x2="310.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="320.0" y1="42" x2="320.0" y2="58" stroke="#0f1620" stroke-width="1.6"/><line x1="330.0" y1="50" x2="330.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="340.0" y1="50" x2="340.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="350.0" y1="50" x2="350.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="360.0" y1="50" x2="360.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="370.0" y1="50" x2="370.0" y2="56" stroke="#0f1620" stroke-width="1"/><line x1="380.0" y1="50" x2="380.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="390.0" y1="50" x2="390.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="400.0" y1="50" x2="400.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="410.0" y1="50" x2="410.0" y2="54" stroke="#0f1620" stroke-width="1"/><line x1="420.0" y1="42" x2="420.0" y2="58" stroke="#0f1620" stroke-width="1.6"/><text x="20" y="35" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="20" y="74" font-size="13" text-anchor="middle" fill="#2563c9">0</text><text x="120" y="35" font-size="13" text-anchor="middle" fill="#0f1620">10</text><text x="120" y="74" font-size="13" text-anchor="middle" fill="#2563c9">1</text><text x="220" y="35" font-size="13" text-anchor="middle" fill="#0f1620">100</text><text x="220" y="74" font-size="13" text-anchor="middle" fill="#2563c9">2</text><text x="320" y="35" font-size="13" text-anchor="middle" fill="#0f1620">1&#160;000</text><text x="320" y="74" font-size="13" text-anchor="middle" fill="#2563c9">3</text><text x="420" y="35" font-size="13" text-anchor="middle" fill="#0f1620">10&#160;000</text><text x="420" y="74" font-size="13" text-anchor="middle" fill="#2563c9">4</text><circle cx="260" cy="50" r="4" fill="#c8324a"/><text x="260" y="35" font-size="13" text-anchor="middle" fill="#c8324a">P</text></svg>
+
+Vilket tal motsvarar punkten P? Svara med två värdesiffror.`,
+            answer: { value: 250, unit: '', tol: 0.03 },
+            solution: `På den undre skalan läser vi av att P ligger fyra tiondelsstreck efter 2, alltså vid logaritmen 2,4:
+
+$$ \\lg P = 2{,}4 $$
+
+Definitionen $x = \\lg a \\iff a = 10^x$ ger talet:
+
+$$ P = 10^{2{,}4} \\approx 251{,}2 $$
+
+Rimligt: P ligger mellan 100 och 1 000 på linjen, och 251 ligger mellan 100 och 1 000.
+
+**Svar:** Ungefär 250`,
+        },
+        {
+            level: 2,
+            question: `För vilka värden på $x$ är uttrycket definierat?<br>a)&nbsp;$\\lg (2x - 6)$&emsp;&emsp;b)&nbsp;$\\lg \\left(x^2 + 1\\right)$`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Tiologaritmen för $a$ är den exponent $x$ som ger $10^x = a$. En tiopotens är alltid positiv, så $\\lg a$ finns bara när $a > 0$. Uttrycket inuti logaritmen måste alltså vara positivt.
+
+**a)** Vi kräver
+
+$$ 2x - 6 > 0 $$
+
+Vi adderar 6 i båda led:
+
+$$ 2x > 6 $$
+
+Vi dividerar båda led med 2:
+
+$$ x > 3 $$
+
+Kontroll: med $x = 4$ blir uttrycket $\\lg 2$, som finns. Med $x = 3$ blir det $\\lg 0$, som inte finns.
+
+**Svar:** $x > 3$
+
+**b)** En kvadrat är aldrig negativ, så $x^2 \\geq 0$ för alla $x$. Då är
+
+$$ x^2 + 1 \\geq 1 > 0 $$
+
+för alla $x$. Uttrycket inuti logaritmen är alltså alltid positivt.
+
+**Svar:** Uttrycket är definierat för alla $x$`,
+        },
+        {
+            level: 2,
+            question: `Ett positivt tal $N$ uppfyller $\\lg N = 8{,}3$.<br>a) Skriv $N$ i grundpotensform med två värdesiffror.<br>b) Hur många siffror har $N$ före decimalkommat?`,
+            answer: { value: 2.0e8, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2.0e8, unit: '', etikett: '$N \\approx$' },
+                { del: 'b', value: 9, unit: 'siffror' },
+            ],
+            solution: `**a)** Definitionen $x = \\lg a \\iff a = 10^x$ ger
+
+$$ N = 10^{8{,}3} = 199\\,526\\,231{,}4\\ldots \\approx 2{,}0 \\cdot 10^8 $$
+
+**Svar:** $N \\approx 2{,}0 \\cdot 10^8$
+
+**b)** Eftersom $8 < 8{,}3 < 9$ ligger $N$ mellan $10^8 = 100\\,000\\,000$ och $10^9 = 1\\,000\\,000\\,000$. Alla heltal från $10^8$ upp till (men inte med) $10^9$ har 9 siffror: talet $10^8$ är en etta följd av åtta nollor. Uträkningen i a) bekräftar det, $N \\approx 199\\,526\\,231$.
+
+**Svar:** 9 siffror`,
+        },
+        // ── Nya uppgifter, nivå 3 (Avancerad) ──────────────────────────────
+        {
+            level: 3,
+            question: `Hur många heltal $n$ uppfyller olikheten $1{,}5 < \\lg n < 2{,}5$?`,
+            answer: { value: 285, unit: '' },
+            solution: `Tiopotensen $10^x$ växer när $x$ växer, och därför växer också $\\lg n$ när $n$ växer. En olikhet mellan logaritmer gäller alltså även mellan motsvarande tal. Med $n = 10^{\\lg n}$ blir olikheten
+
+$$ 1{,}5 < \\lg n < 2{,}5 \\iff 10^{1{,}5} < n < 10^{2{,}5} $$
+
+Gränserna:
+
+$$ 10^{1{,}5} = 31{,}62\\ldots \\qquad 10^{2{,}5} = 316{,}22\\ldots $$
+
+Heltalen som ligger strikt mellan gränserna är $n = 32, 33, \\ldots, 316$. Antalet är
+
+$$ 316 - 32 + 1 = 285 $$
+
+Kontroll av ändpunkterna: $\\lg 31 \\approx 1{,}491$ ligger utanför, $\\lg 32 \\approx 1{,}505$ innanför, $\\lg 316 \\approx 2{,}4997$ innanför och $\\lg 317 \\approx 2{,}501$ utanför.
+
+**Svar:** 285 heltal`,
+        },
+        {
+            level: 3,
+            question: `De positiva talen $a$ och $b$ uppfyller $\\lg a = k$ och $\\lg b = 2k + 1$.<br>a) Bestäm ett uttryck för $b$ i $a$ utan logaritmer.<br>b) Bestäm $a$ och $b$ exakt om $b = 1\\,000a$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Nyckeln är att skriva båda talen som tiopotenser. Definitionen $x = \\lg a \\iff a = 10^x$ ger
+
+$$ \\lg a = k \\iff a = 10^k \\tag{1} $$
+
+$$ \\lg b = 2k + 1 \\iff b = 10^{2k + 1} $$
+
+**a)** Vi delar upp exponenten med potenslagarna $10^{p + q} = 10^p \\cdot 10^q$ och $10^{2k} = \\left(10^k\\right)^2$:
+
+$$ b = 10^{2k + 1} = 10^1 \\cdot 10^{2k} = 10 \\cdot \\left(10^k\\right)^2 $$
+
+Insättning av (1), $a = 10^k$, ger
+
+$$ b = 10a^2 $$
+
+**Svar:** $b = 10a^2$
+
+**b)** Sambandet från a) tillsammans med villkoret $b = 1\\,000a$ ger ekvationen
+
+$$ 10a^2 = 1\\,000a $$
+
+Talet $a$ är positivt och alltså inte 0, så vi får dividera båda led med $10a$:
+
+$$ a = 100 $$
+
+Då är
+
+$$ b = 1\\,000a = 1\\,000 \\cdot 100 = 100\\,000 $$
+
+Kontroll: $k = \\lg 100 = 2$, så $\\lg b$ ska vara $2 \\cdot 2 + 1 = 5$. Mycket riktigt är $\\lg 100\\,000 = 5$.
+
+**Svar:** $a = 100$ och $b = 100\\,000$`,
+        },
+        {
+            level: 3,
+            question: `Använd att $\\lg 2 \\approx 0{,}3010$ och $\\lg 3 \\approx 0{,}4771$.<br>a) Hur många siffror har talet $3^{40}$?<br>b) Vilken är den första siffran i $3^{40}$?`,
+            answer: { value: 20, unit: 'siffror' },
+            delsvar: [
+                { del: 'a', value: 20, unit: 'siffror' },
+                { del: 'b', value: 1, unit: '' },
+            ],
+            solution: `Talet är för stort för att räknas ut siffra för siffra, men vi kan skriva basen 3 som en tiopotens med sambandet $a = 10^{\\lg a}$:
+
+$$ 3 = 10^{\\lg 3} $$
+
+Potenslagen $\\left(10^p\\right)^n = 10^{p \\cdot n}$ ger
+
+$$ 3^{40} = \\left(10^{\\lg 3}\\right)^{40} = 10^{40 \\cdot \\lg 3} \\approx 10^{40 \\cdot 0{,}4771} = 10^{19{,}084} $$
+
+**a)** Exponenten ligger mellan 19 och 20, så
+
+$$ 10^{19} < 3^{40} < 10^{20} $$
+
+Talet $10^{19}$ är en etta följd av 19 nollor och har 20 siffror. Alla heltal från $10^{19}$ upp till (men inte med) $10^{20}$ har lika många siffror.
+
+**Svar:** 20 siffror
+
+**b)** Vi delar upp exponenten i en heltalsdel och en decimaldel:
+
+$$ 3^{40} \\approx 10^{19{,}084} = 10^{0{,}084} \\cdot 10^{19} $$
+
+Det här är talet i grundpotensform, och den första siffran är heltalsdelen i faktorn $10^{0{,}084}$. Vi jämför faktorn med två kända tiopotenser, $1 = 10^0$ och $2 = 10^{\\lg 2} \\approx 10^{0{,}3010}$. Tiopotensen växer med exponenten, och $0 < 0{,}084 < 0{,}3010$, så
+
+$$ 10^0 < 10^{0{,}084} < 10^{0{,}3010} \\iff 1 < 10^{0{,}084} < 2 $$
+
+Faktorn är alltså $1{,}\\ldots$, och talet börjar med en etta.
+
+Närmevärdena räcker: felet i $\\lg 3$ är högst 0,00005, och gånger 40 blir det högst 0,002. Exponentens decimaldel 0,084 ligger långt från både 0 och 0,3010, så ett så litet fel kan inte ändra slutsatserna. (Exakt är $3^{40} = 12\\,157\\,665\\,459\\,056\\,928\\,801$.)
+
+**Svar:** Den första siffran är 1`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $10^{2 \\lg x} = 10^{\\lg x} + 12$ exakt.`,
+            answer: { value: 4, unit: '' },
+            solution: `För att $\\lg x$ ska vara definierat måste $x > 0$.
+
+Nyckeln är att båda potenserna kan skrivas med $x$. Enligt sambandet $a = 10^{\\lg a}$ är $10^{\\lg x} = x$, och potenslagen $10^{p \\cdot n} = \\left(10^p\\right)^n$ ger
+
+$$ 10^{2 \\lg x} = \\left(10^{\\lg x}\\right)^2 = x^2 $$
+
+Ekvationen blir en andragradsekvation:
+
+$$ x^2 = x + 12 $$
+
+Vi subtraherar $x$ och 12 i båda led:
+
+$$ x^2 - x - 12 = 0 $$
+
+*pq*-formeln med $p = -1$ och $q = -12$:
+
+$$ x = \\dfrac{1}{2} \\pm \\sqrt{\\left(\\frac{1}{2}\\right)^2 + 12} = \\dfrac{1}{2} \\pm \\sqrt{\\dfrac{49}{4}} = \\dfrac{1}{2} \\pm \\dfrac{7}{2} $$
+
+$$ x_1 = 4 \\qquad x_2 = -3 $$
+
+Lösningen $x = -3$ duger inte, eftersom $\\lg(-3)$ inte finns. Kvar är $x = 4$.
+
+Kontroll: vänstra ledet är $10^{2 \\lg 4} = \\left(10^{\\lg 4}\\right)^2 = 4^2 = 16$ och högra ledet $10^{\\lg 4} + 12 = 4 + 12 = 16$.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 3,
+            question: `På en logaritmisk skala är avståndet till en markering proportionellt mot markeringens tiologaritm. På skalan i figuren är avståndet mellan markeringarna 1 och 10 lika med 5,0&nbsp;cm. Talen $a$ och $b$ är markerade, och avståndet mellan dem är 4,5&nbsp;cm.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 340 88" width="497" height="129" role="img" aria-label="En logaritmisk skala med markeringarna 1, 10 och 100 på lika avstånd. Talen a och b är markerade, a mellan 1 och 10 och b mellan 10 och 100. Avståndet mellan a och b är 4,5 cm." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="20" y1="50" x2="320" y2="50" stroke="#0f1620" stroke-width="1.6"/><line x1="20" y1="42" x2="20" y2="58" stroke="#0f1620" stroke-width="1.6"/><text x="20" y="35" font-size="13" text-anchor="middle" fill="#0f1620">1</text><line x1="170" y1="42" x2="170" y2="58" stroke="#0f1620" stroke-width="1.6"/><text x="170" y="35" font-size="13" text-anchor="middle" fill="#0f1620">10</text><line x1="320" y1="42" x2="320" y2="58" stroke="#0f1620" stroke-width="1.6"/><text x="320" y="35" font-size="13" text-anchor="middle" fill="#0f1620">100</text><circle cx="80" cy="50" r="4" fill="#c8324a"/><text x="80" y="35" font-size="13" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">a</tspan></text><line x1="80" y1="56" x2="80" y2="88" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><circle cx="215" cy="50" r="4" fill="#c8324a"/><text x="215" y="35" font-size="13" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">b</tspan></text><line x1="215" y1="56" x2="215" y2="88" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="87" y1="82" x2="208" y2="82" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><polygon points="80,82 88,78.5 88,85.5" fill="#2563c9"/><polygon points="215,82 207,78.5 207,85.5" fill="#2563c9"/><text x="147.5" y="98" font-size="13" text-anchor="middle" fill="#2563c9">4,5 cm</text></svg>
+
+Hur många gånger större är $b$ än $a$? Svara med två värdesiffror.`,
+            answer: { value: 7.9, unit: 'gånger', tol: 0.02 },
+            solution: `Från 1 till 10 ökar tiologaritmen från $\\lg 1 = 0$ till $\\lg 10 = 1$. En ökning av logaritmen med 1 motsvarar alltså 5,0&nbsp;cm på skalan. Avståndet 4,5&nbsp;cm motsvarar då en skillnad i logaritm på
+
+$$ \\lg b - \\lg a = \\dfrac{4{,}5}{5{,}0} = 0{,}9 $$
+
+Skriv båda talen som tiopotenser, $a = 10^{\\lg a}$ och $b = 10^{\\lg b}$. Vid division av potenser med samma bas subtraheras exponenterna:
+
+$$ \\dfrac{b}{a} = \\dfrac{10^{\\lg b}}{10^{\\lg a}} = 10^{\\lg b - \\lg a} = 10^{0{,}9} \\approx 7{,}943 $$
+
+Lägg märke till att vi aldrig behövde veta vilka talen $a$ och $b$ är. På en logaritmisk skala bestämmer avståndet mellan två markeringar deras kvot, var på skalan de än ligger.
+
+Rimligt: 4,5&nbsp;cm är nästan ett helt steg från 1 till 10, som motsvarar en faktor 10. Svaret ska därför vara något mindre än 10.
+
+**Svar:** Ungefär 7,9 gånger större`,
+        },
+        {
+            level: 3,
+            question: `Visa att $0{,}3 < \\lg 2 < \\dfrac{1}{3}$. Använd inte räknare.
+
+Ledning: Jämför lämpliga potenser av 2 med potenser av 10.`,
+            solution: `Vi använder två egenskaper. Dels är $2 = 10^{\\lg 2}$. Dels växer $10^x$ när $x$ växer, så om $10^p < 10^q$ gäller $p < q$.
+
+**Den undre gränsen.** $2^{10} = 1\\,024$, och $1\\,024 > 1\\,000 = 10^3$. Alltså
+
+$$ 2^{10} > 10^3 $$
+
+Med $2 = 10^{\\lg 2}$ blir vänstra ledet $\\left(10^{\\lg 2}\\right)^{10} = 10^{10 \\cdot \\lg 2}$:
+
+$$ 10^{10 \\cdot \\lg 2} > 10^3 $$
+
+Eftersom tiopotensen växer med exponenten gäller samma olikhet för exponenterna:
+
+$$ 10 \\cdot \\lg 2 > 3 $$
+
+$$ \\lg 2 > 0{,}3 $$
+
+**Den övre gränsen.** $2^3 = 8 < 10 = 10^1$. På samma sätt blir det
+
+$$ 10^{3 \\cdot \\lg 2} < 10^1 $$
+
+$$ 3 \\cdot \\lg 2 < 1 $$
+
+$$ \\lg 2 < \\dfrac{1}{3} $$
+
+Tillsammans ger de två olikheterna $0{,}3 < \\lg 2 < \\dfrac{1}{3}$, vilket skulle visas. (Räknaren ger $\\lg 2 = 0{,}3010\\ldots$, som mycket riktigt ligger mellan 0,3 och 0,333.)`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $\\lg \\left(x^2\\right) = (\\lg x)^2$ exakt.`,
+            solution: `För att $\\lg x$ ska vara definierat måste $x > 0$. Då är också $x^2 > 0$.
+
+Vänstra ledet går att skriva om med $\\lg x$. Sambandet $a = 10^{\\lg a}$ och potenslagen $\\left(10^p\\right)^n = 10^{p \\cdot n}$ ger
+
+$$ x^2 = \\left(10^{\\lg x}\\right)^2 = 10^{2 \\lg x} $$
+
+Tiologaritmen för en tiopotens är exponenten, så
+
+$$ \\lg \\left(x^2\\right) = \\lg 10^{2 \\lg x} = 2 \\lg x $$
+
+Ekvationen blir
+
+$$ 2 \\lg x = (\\lg x)^2 $$
+
+Vi inför $t = \\lg x$:
+
+$$ 2t = t^2 $$
+
+Vi subtraherar $2t$ i båda led:
+
+$$ t^2 - 2t = 0 $$
+
+Vi bryter ut $t$:
+
+$$ t(t - 2) = 0 $$
+
+En produkt är 0 när någon av faktorerna är 0, så $t = 0$ eller $t = 2$. Här får vi inte dividera båda led med $t$, eftersom $t$ kan vara 0, och då skulle en lösning försvinna.
+
+Tillbaka till $x$ med definitionen $x = \\lg a \\iff a = 10^x$:
+
+$$ \\lg x = 0 \\iff x = 10^0 = 1 $$
+
+$$ \\lg x = 2 \\iff x = 10^2 = 100 $$
+
+Båda är positiva och duger.
+
+Kontroll: för $x = 1$ är vänstra ledet $\\lg 1 = 0$ och högra ledet $0^2 = 0$. För $x = 100$ är vänstra ledet $\\lg 10\\,000 = 4$ och högra ledet $2^2 = 4$.
+
+**Svar:** $x = 1$ eller $x = 100$`,
         },
     ],
 
@@ -149405,7 +150421,7 @@ $$ 4 \\cdot 5 - (-1) = 20 + 1 = 21 $$
             level: 1,
             question: `Lös logaritmekvationen $\\lg x = 2$.`,
             answer: { value: 100, unit: '' },
-            solution: `Skriv om till potensform — "10 upphöjt till högra ledet är det vi har logaritmen för":
+            solution: `Skriv om till potensform ("10 upphöjt till högra ledet är det vi har logaritmen för"):
 
 $$ 10^2 = x \\iff x = 100 $$
 
@@ -149425,7 +150441,7 @@ $$ x = \\lg 47 \\approx 1{,}67 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationen $3^x = 20$. Svara med två decimaler.`,
             answer: { value: 2.73, unit: '', tol: 0.02 },
             solution: `Skriv om båda led till basen 10 och förenkla med potenslagarna:
@@ -149441,7 +150457,7 @@ $$ x \\cdot \\lg 3 = \\lg 20 \\iff x = \\frac{\\lg 20}{\\lg 3} \\approx 2{,}73 $
 **Svar:** $x = \\dfrac{\\lg 20}{\\lg 3} \\approx 2{,}73$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Lös logaritmekvationen $\\lg 4x = 3{,}2$. Svara med en decimal.`,
             answer: { value: 396.2, unit: '', tol: 1 },
             solution: `Skriv om till potensform:
@@ -149456,10 +150472,10 @@ $$ x = \\frac{10^{3{,}2}}{4} = \\frac{1\\,584{,}89\\ldots}{4} \\approx 396{,}2 $
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Lös ekvationen $7 \\cdot 2^{3x} + 5 = 61$ **exakt**.`,
             answer: { value: 1, unit: '' },
-            solution: `Nyckelinsikten: lös först ut potensen — och känn igen att högerledet blir en ren tvåpotens, så svaret blir exakt.
+            solution: `Nyckelinsikten: lös först ut potensen, och känn igen att högerledet blir en ren tvåpotens, så svaret blir exakt.
 
 $$ 7 \\cdot 2^{3x} = 56 $$
 
@@ -149472,6 +150488,573 @@ $$ 2^{3x} = 2^3 \\iff 3x = 3 \\iff x = 1 $$
 Kontroll: $7 \\cdot 2^3 + 5 = 56 + 5 = 61$. Stämmer!
 
 **Svar:** $x = 1$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $10^x = 0{,}04$. Svara exakt och med två decimaler.`,
+            answer: { value: -1.40, unit: '', tol: 0.01 },
+            solution: `Vi skriver om högerledet med basen 10 och sätter exponenterna lika:
+
+$$ 10^x = 10^{\\lg 0{,}04} $$
+
+$$ x = \\lg 0{,}04 \\approx -1{,}40 $$
+
+Rimligt: $0{,}04$ ligger mellan $10^{-2} = 0{,}01$ och $10^{-1} = 0{,}1$, så $x$ ska ligga mellan $-2$ och $-1$. Ett tal mellan 0 och 1 har alltid en negativ tiologaritm.
+
+**Svar:** $x = \\lg 0{,}04 \\approx -1{,}40$`,
+        },
+        {
+            level: 1,
+            question: `Vilket värde på $x$ löser logaritmekvationen $\\lg x = -2$?`,
+            choices: [
+                `$x = -20$`,
+                `$x = 0{,}01$`,
+                `$x = -100$`,
+                `$x = 0{,}2$`,
+            ],
+            correct: 1,
+            solution: `Vi skriver om från logaritmform till potensform: 10 upphöjt till det som står i högra ledet är lika med det vi har logaritmen för.
+
+$$ 10^{-2} = x $$
+
+$$ x = \\frac{1}{10^2} = \\frac{1}{100} = 0{,}01 $$
+
+Ett negativt tal kan aldrig vara svaret, eftersom vi bara kan ta logaritmen av positiva tal. Att logaritmen är negativ betyder bara att $x$ ligger mellan 0 och 1.
+
+**Svar:** $x = 0{,}01$`,
+        },
+        {
+            level: 1,
+            question: `Ett sparkapital växer med 6 % per år. Antalet år $x$ det tar innan kapitalet har fördubblats ges av ekvationen
+
+$$ 1{,}06^x = 2 $$
+
+Lös ekvationen. Svara i år med en decimal.`,
+            answer: { value: 11.9, unit: 'år', tol: 0.1 },
+            solution: `Vi skriver om båda led med basen 10 och förenklar med potenslagarna:
+
+$$ \\left(10^{\\lg 1{,}06}\\right)^x = 10^{\\lg 2} $$
+
+$$ 10^{x \\cdot \\lg 1{,}06} = 10^{\\lg 2} $$
+
+Exponenterna måste vara lika:
+
+$$ x \\cdot \\lg 1{,}06 = \\lg 2 $$
+
+Division med $\\lg 1{,}06$ i båda led ger
+
+$$ x = \\frac{\\lg 2}{\\lg 1{,}06} \\approx 11{,}9 $$
+
+Rimligt: med 6 % per år ökar kapitalet med 60 % på tio år om man bortser från ränta på ränta. Med ränta på ränta går det lite fortare, men att fördubblingen tar knappt tolv år är rimligt.
+
+**Svar:** Cirka 11,9 år`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $2 \\cdot 1{,}5^x - 3 = 17$. Svara exakt och med två decimaler.`,
+            answer: { value: 5.68, unit: '', tol: 0.01 },
+            solution: `Vi löser först ut potensen. Addition med 3 i båda led ger
+
+$$ 2 \\cdot 1{,}5^x = 20 $$
+
+Division med 2 i båda led ger
+
+$$ 1{,}5^x = 10 $$
+
+Vi skriver om båda led med basen 10. Högerledet är redan en tiopotens, $10 = 10^1$:
+
+$$ \\left(10^{\\lg 1{,}5}\\right)^x = 10^1 $$
+
+$$ 10^{x \\cdot \\lg 1{,}5} = 10^1 $$
+
+Exponenterna måste vara lika:
+
+$$ x \\cdot \\lg 1{,}5 = 1 $$
+
+Division med $\\lg 1{,}5$ i båda led ger
+
+$$ x = \\frac{1}{\\lg 1{,}5} \\approx 5{,}68 $$
+
+Kontroll: $1{,}5^5 \\approx 7{,}6$ och $1{,}5^6 \\approx 11{,}4$, så $1{,}5^x = 10$ ska ha en lösning mellan 5 och 6.
+
+**Svar:** $x = \\dfrac{1}{\\lg 1{,}5} \\approx 5{,}68$`,
+        },
+        {
+            level: 2,
+            question: `En population av fjällrävar består av 12 000 djur och minskar med 3 % per år. Efter hur lång tid finns det 9 000 djur kvar, om minskningen fortsätter i samma takt? Svara i år med en decimal.`,
+            answer: { value: 9.4, unit: 'år', tol: 0.1 },
+            solution: `Förändringsfaktorn är $1 - 0{,}03 = 0{,}97$. Efter $t$ år finns $12\\,000 \\cdot 0{,}97^t$ djur kvar, så vi löser
+
+$$ 12\\,000 \\cdot 0{,}97^t = 9\\,000 $$
+
+Division med 12 000 i båda led ger
+
+$$ 0{,}97^t = 0{,}75 $$
+
+Vi skriver om båda led med basen 10 och förenklar med potenslagarna:
+
+$$ \\left(10^{\\lg 0{,}97}\\right)^t = 10^{\\lg 0{,}75} $$
+
+$$ 10^{t \\cdot \\lg 0{,}97} = 10^{\\lg 0{,}75} $$
+
+Exponenterna måste vara lika:
+
+$$ t \\cdot \\lg 0{,}97 = \\lg 0{,}75 $$
+
+Division med $\\lg 0{,}97$ i båda led ger
+
+$$ t = \\frac{\\lg 0{,}75}{\\lg 0{,}97} \\approx 9{,}4 $$
+
+Både $\\lg 0{,}75$ och $\\lg 0{,}97$ är negativa, så kvoten blir positiv, som en tid ska vara. Rimligt: en minskning med 3 % per år i knappt tio år ger ungefär en fjärdedel färre djur.
+
+**Svar:** Cirka 9,4 år`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $2 \\lg(x - 5) = 3$. Svara exakt och med två decimaler.`,
+            answer: { value: 36.62, unit: '', tol: 0.01 },
+            solution: `Vi löser först ut logaritmen. Division med 2 i båda led ger
+
+$$ \\lg(x - 5) = 1{,}5 $$
+
+Vi skriver om från logaritmform till potensform: 10 upphöjt till högra ledet är lika med det vi har logaritmen för.
+
+$$ 10^{1{,}5} = x - 5 $$
+
+Addition med 5 i båda led ger
+
+$$ x = 5 + 10^{1{,}5} \\approx 36{,}62 $$
+
+Kontroll: $x - 5 = 10^{1{,}5}$ är positivt, så logaritmen är definierad, och $2 \\cdot \\lg 10^{1{,}5} = 2 \\cdot 1{,}5 = 3$.
+
+**Svar:** $x = 5 + 10^{1{,}5} \\approx 36{,}62$`,
+        },
+        {
+            level: 2,
+            question: `En lösnings pH-värde beräknas med formeln
+
+$$ \\mathrm{pH} = -\\lg c $$
+
+där $c$ är koncentrationen av vätejoner i mol/dm³. Ett glas apelsinjuice har pH 3,4 och ett prov regnvatten har pH 6,2. Hur många gånger högre är vätejonkoncentrationen i juicen än i regnvattnet?`,
+            answer: { value: 630, unit: '', tol: 5 },
+            solution: `Vi löser ut koncentrationen ur formeln. Multiplikation med $-1$ i båda led ger $\\lg c = -\\mathrm{pH}$, och omskrivning till potensform ger
+
+$$ c = 10^{-\\mathrm{pH}} $$
+
+Juicen: $c_\\mathrm{juice} = 10^{-3{,}4}$
+
+Regnvattnet: $c_\\mathrm{regn} = 10^{-6{,}2}$
+
+Förhållandet mellan koncentrationerna, med potenslagen $\\dfrac{10^a}{10^b} = 10^{a - b}$:
+
+$$ \\frac{c_\\mathrm{juice}}{c_\\mathrm{regn}} = \\frac{10^{-3{,}4}}{10^{-6{,}2}} = 10^{-3{,}4 - (-6{,}2)} = 10^{2{,}8} \\approx 630 $$
+
+Rimligt: skillnaden i pH är knappt 3, och varje steg på pH-skalan motsvarar en faktor 10, så förhållandet ska vara något under $10^3 = 1\\,000$.
+
+**Svar:** Cirka 630 gånger högre`,
+        },
+        {
+            level: 2,
+            question: `Antalet bakterier i en odling fördubblas var femte timme. Hur lång tid tar det innan antalet bakterier har blivit 1 000 gånger så stort som från början? Svara exakt och i timmar med en decimal.`,
+            answer: { value: 49.8, unit: 'h', tol: 0.1 },
+            solution: `Vi kallar antalet bakterier från början $N_0$. Efter 5 timmar är antalet $N_0 \\cdot 2$, efter 10 timmar $N_0 \\cdot 2^2$ och så vidare. Efter $t$ timmar har antalet fördubblats $\\dfrac{t}{5}$ gånger, så antalet är
+
+$$ N_0 \\cdot 2^{t/5} $$
+
+Antalet ska vara 1 000 gånger så stort som från början:
+
+$$ N_0 \\cdot 2^{t/5} = 1\\,000 \\cdot N_0 $$
+
+Division med $N_0$ i båda led ger
+
+$$ 2^{t/5} = 1\\,000 $$
+
+Vi skriver om båda led med basen 10. Högerledet är redan en tiopotens, $1\\,000 = 10^3$:
+
+$$ \\left(10^{\\lg 2}\\right)^{t/5} = 10^3 $$
+
+$$ 10^{\\frac{t}{5} \\cdot \\lg 2} = 10^3 $$
+
+Exponenterna måste vara lika:
+
+$$ \\frac{t}{5} \\cdot \\lg 2 = 3 $$
+
+Multiplikation med 5 i båda led ger
+
+$$ t \\cdot \\lg 2 = 15 $$
+
+Division med $\\lg 2$ i båda led ger
+
+$$ t = \\frac{15}{\\lg 2} \\approx 49{,}8 $$
+
+Rimligt: tio fördubblingar ger $2^{10} = 1\\,024$, alltså drygt 1 000 gånger så många. Tio fördubblingar tar 50 timmar, så svaret ska vara strax under 50 timmar.
+
+**Svar:** $t = \\dfrac{15}{\\lg 2} \\approx 49{,}8$ timmar`,
+        },
+        {
+            level: 2,
+            question: `En bil köptes för 240 000 kr. Sex år senare var den värd 105 000 kr. Anta att värdet minskar exponentiellt.<br>a) Bestäm förändringsfaktorn per år. Svara med tre decimaler.<br>b) Hur många år efter köpet är bilen värd 50 000 kr? Svara med en decimal.`,
+            answer: { value: 0.871, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 0.871, unit: '', tol: 0.001, etikett: 'förändringsfaktor' },
+                { del: 'b', value: 11.4, unit: 'år', tol: 0.1, etikett: 'tid' },
+            ],
+            solution: `**a)** Vi kallar förändringsfaktorn $a$. Efter sex år är värdet $240\\,000 \\cdot a^6$, så
+
+$$ 240\\,000 \\cdot a^6 = 105\\,000 $$
+
+Division med 240 000 i båda led ger
+
+$$ a^6 = 0{,}4375 $$
+
+$$ a = 0{,}4375^{1/6} \\approx 0{,}871 $$
+
+(Eftersom $a$ är en förändringsfaktor är den positiv, så vi behöver bara den positiva roten.)
+
+**Svar:** Förändringsfaktorn är cirka 0,871, det vill säga värdet minskar med knappt 13 % per år.
+
+**b)** Vi använder det oavrundade värdet $a = 0{,}8712\\ldots$ och löser
+
+$$ 240\\,000 \\cdot a^t = 50\\,000 $$
+
+Division med 240 000 i båda led ger
+
+$$ a^t = \\frac{5}{24} $$
+
+Vi skriver om båda led med basen 10 och förenklar med potenslagarna:
+
+$$ 10^{t \\cdot \\lg a} = 10^{\\lg \\frac{5}{24}} $$
+
+Exponenterna måste vara lika:
+
+$$ t \\cdot \\lg a = \\lg \\frac{5}{24} $$
+
+$$ t = \\frac{\\lg \\frac{5}{24}}{\\lg 0{,}8712\\ldots} \\approx 11{,}4 $$
+
+Rimligt: på sex år sjönk värdet till knappt hälften (105 000 kr). Sex år till ger ungefär hälften av det igen, alltså strax under 50 000 kr efter tolv år. Värdet 50 000 kr ska då nås något före tolv år.
+
+**Svar:** Cirka 11,4 år efter köpet`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen
+
+$$ 3^{x + 2} = 5^x $$
+
+Svara exakt och med två decimaler.`,
+            answer: { value: 4.30, unit: '', tol: 0.01 },
+            solution: `Baserna är olika, så vi kan inte jämföra exponenterna direkt. Vi skriver därför om **båda** baserna med basen 10, $3 = 10^{\\lg 3}$ och $5 = 10^{\\lg 5}$:
+
+$$ \\left(10^{\\lg 3}\\right)^{x + 2} = \\left(10^{\\lg 5}\\right)^x $$
+
+Potenslagen $\\left(a^m\\right)^n = a^{m \\cdot n}$ ger
+
+$$ 10^{(x + 2) \\cdot \\lg 3} = 10^{x \\cdot \\lg 5} $$
+
+Nu har båda led basen 10, så exponenterna måste vara lika:
+
+$$ (x + 2) \\cdot \\lg 3 = x \\cdot \\lg 5 $$
+
+Vi multiplicerar in i parentesen:
+
+$$ x \\cdot \\lg 3 + 2 \\lg 3 = x \\cdot \\lg 5 $$
+
+Vi samlar termerna med $x$ i högerledet genom att subtrahera $x \\cdot \\lg 3$ från båda led:
+
+$$ 2 \\lg 3 = x \\cdot \\lg 5 - x \\cdot \\lg 3 $$
+
+Vi bryter ut $x$:
+
+$$ 2 \\lg 3 = x(\\lg 5 - \\lg 3) $$
+
+Eftersom $5 > 3$ är $\\lg 5 - \\lg 3 > 0$, så vi får dividera med det:
+
+$$ x = \\frac{2 \\lg 3}{\\lg 5 - \\lg 3} \\approx 4{,}30 $$
+
+Rimlighet: för $x = 4$ är $3^6 = 729$ och $5^4 = 625$, så vänsterledet är störst. För $x = 5$ är $3^7 = 2\\,187$ och $5^5 = 3\\,125$, så högerledet är störst. Lösningen ska alltså ligga mellan 4 och 5.
+
+**Svar:** $x = \\dfrac{2 \\lg 3}{\\lg 5 - \\lg 3} \\approx 4{,}30$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen
+
+$$ 9^x - 4 \\cdot 3^x - 12 = 0 $$
+
+Svara exakt och med två decimaler.`,
+            answer: { value: 1.63, unit: '', tol: 0.01 },
+            solution: `Ekvationen innehåller både $9^x$ och $3^x$. Eftersom $9 = 3^2$ kan $9^x$ skrivas med $3^x$:
+
+$$ 9^x = \\left(3^2\\right)^x = 3^{2x} = \\left(3^x\\right)^2 $$
+
+Vi inför $t = 3^x$. Då blir ekvationen en andragradsekvation:
+
+$$ t^2 - 4t - 12 = 0 $$
+
+*pq*-formeln med $p = -4$ och $q = -12$:
+
+$$ t = 2 \\pm \\sqrt{2^2 + 12} = 2 \\pm \\sqrt{16} = 2 \\pm 4 $$
+
+$$ t_1 = 2 + 4 = 6 \\qquad t_2 = 2 - 4 = -2 $$
+
+Nu går vi tillbaka till $3^x$.
+
+$t = -2$ ger $3^x = -2$, som saknar lösning: en potens med positiv bas är alltid positiv, hur $x$ än väljs.
+
+$t = 6$ ger $3^x = 6$. Vi skriver om båda led med basen 10:
+
+$$ \\left(10^{\\lg 3}\\right)^x = 10^{\\lg 6} $$
+
+$$ 10^{x \\cdot \\lg 3} = 10^{\\lg 6} $$
+
+$$ x \\cdot \\lg 3 = \\lg 6 $$
+
+$$ x = \\frac{\\lg 6}{\\lg 3} \\approx 1{,}63 $$
+
+Kontroll: med $3^x = 6$ blir $9^x = 6^2 = 36$, och vänsterledet blir $36 - 4 \\cdot 6 - 12 = 0$. Stämmer.
+
+**Svar:** $x = \\dfrac{\\lg 6}{\\lg 3} \\approx 1{,}63$ (den enda lösningen)`,
+        },
+        {
+            level: 3,
+            question: `Ort A har 8 000 invånare och växer med 8 % per år. Ort B har 20 000 invånare och växer med 2 % per år. Anta att båda orterna fortsätter att växa i samma takt.<br>a) Efter hur lång tid har orterna lika många invånare? Ange tiden exakt och i år med en decimal.<br>b) Hur många invånare har var och en av orterna då?`,
+            answer: { value: 16.0, unit: 'år', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 16.0, unit: 'år', tol: 0.1, etikett: 'tid' },
+                { del: 'b', value: 27500, unit: 'invånare', tol: 300, etikett: 'antal invånare' },
+            ],
+            solution: `**a)** Efter $x$ år har ort A $8\\,000 \\cdot 1{,}08^x$ invånare och ort B $20\\,000 \\cdot 1{,}02^x$ invånare. Orterna har lika många invånare när
+
+$$ 8\\,000 \\cdot 1{,}08^x = 20\\,000 \\cdot 1{,}02^x $$
+
+Vi dividerar båda led med $8\\,000 \\cdot 1{,}02^x$, som är positivt:
+
+$$ \\frac{1{,}08^x}{1{,}02^x} = \\frac{20\\,000}{8\\,000} $$
+
+Med potenslagen $\\dfrac{a^x}{b^x} = \\left(\\dfrac{a}{b}\\right)^x$ och $\\dfrac{1{,}08}{1{,}02} = \\dfrac{108}{102} = \\dfrac{18}{17}$ får vi
+
+$$ \\left(\\frac{18}{17}\\right)^x = 2{,}5 $$
+
+Vi skriver om båda led med basen 10 och sätter exponenterna lika:
+
+$$ 10^{x \\cdot \\lg \\frac{18}{17}} = 10^{\\lg 2{,}5} $$
+
+$$ x \\cdot \\lg \\frac{18}{17} = \\lg 2{,}5 $$
+
+$$ x = \\frac{\\lg 2{,}5}{\\lg \\frac{18}{17}} \\approx 16{,}0 $$
+
+Rimligt: ort A växer ungefär 6 procentenheter snabbare per år, och den behöver växa till två och en halv gånger så mycket som B. Med ungefär 6 % extra per år tar det runt 16 år, eftersom $1{,}06^{16} \\approx 2{,}5$.
+
+**Svar:** $x = \\dfrac{\\lg 2{,}5}{\\lg \\frac{18}{17}} \\approx 16{,}0$ år
+
+**b)** Vi sätter in det oavrundade $x = 16{,}03\\ldots$ i någon av modellerna:
+
+$$ 8\\,000 \\cdot 1{,}08^{16{,}03\\ldots} \\approx 27\\,470 $$
+
+Kontroll med ort B: $20\\,000 \\cdot 1{,}02^{16{,}03\\ldots} \\approx 27\\,470$. Samma tal, som det ska vara.
+
+**Svar:** Cirka 27 500 invånare var`,
+        },
+        {
+            level: 3,
+            question: `Grafen visar funktionen $f(x) = C \\cdot a^x$, där $C$ och $a$ är positiva konstanter.
+
+${makeDiagram({
+    xMin: 0, xMax: 3, yMin: 0, yMax: 60,
+    xTicks: [0, 1, 2, 3],
+    yTicks: [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60],
+    xLabel: '<tspan font-style="italic">x</tspan>',
+    yLabel: '<tspan font-style="italic">y</tspan>',
+    paths: [{ points: Array.from({ length: 121 }, (_, i) => [i / 40, 2 * Math.pow(3, i / 40)]), color: '#2c5aa0' }],
+})}
+
+a) Bestäm $C$ och $a$.<br>b) Lös ekvationen $f(x) = 10^x$. Svara exakt och med två decimaler.`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: '$C =$' },
+                { del: 'a', value: 3, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 0.58, unit: '', tol: 0.01, etikett: '$x =$' },
+            ],
+            solution: `**a)** Vi läser av två punkter där kurvan går genom rutnätets hörn: $(1, 6)$ och $(3, 54)$. Insättning i $f(x) = C \\cdot a^x$ ger två ekvationer:
+
+$$ \\begin{cases} C \\cdot a = 6 & (1) \\\\ C \\cdot a^3 = 54 & (2) \\end{cases} $$
+
+Vi dividerar ekvation (2) med ekvation (1), så att $C$ tar ut sig:
+
+$$ \\frac{C \\cdot a^3}{C \\cdot a} = \\frac{54}{6} $$
+
+$$ a^2 = 9 $$
+
+Eftersom $a > 0$ är $a = 3$. Detta i ekvation (1), $C \\cdot a = 6$, ger
+
+$$ C \\cdot 3 = 6 $$
+
+$$ C = 2 $$
+
+Kontroll: $f(0) = 2 \\cdot 3^0 = 2$, och grafen skär $y$-axeln strax ovanför 0, en tredjedel av vägen upp till 6. Stämmer.
+
+**Svar:** $C = 2$ och $a = 3$
+
+**b)** Vi ska lösa
+
+$$ 2 \\cdot 3^x = 10^x $$
+
+Båda led innehåller en potens med $x$ i exponenten, men med olika baser. Vi dividerar båda led med $3^x$, som alltid är positivt:
+
+$$ 2 = \\frac{10^x}{3^x} $$
+
+Potenslagen $\\dfrac{u^x}{v^x} = \\left(\\dfrac{u}{v}\\right)^x$ ger
+
+$$ \\left(\\frac{10}{3}\\right)^x = 2 $$
+
+Vi skriver om båda led med basen 10 och sätter exponenterna lika:
+
+$$ 10^{x \\cdot \\lg \\frac{10}{3}} = 10^{\\lg 2} $$
+
+$$ x \\cdot \\lg \\frac{10}{3} = \\lg 2 $$
+
+$$ x = \\frac{\\lg 2}{\\lg \\frac{10}{3}} \\approx 0{,}58 $$
+
+Rimlighet: för $x = 0$ är $f(0) = 2$ större än $10^0 = 1$, och för $x = 1$ är $f(1) = 6$ mindre än $10^1 = 10$. Kurvorna skär alltså varandra någonstans mellan $x = 0$ och $x = 1$.
+
+**Svar:** $x = \\dfrac{\\lg 2}{\\lg \\frac{10}{3}} \\approx 0{,}58$`,
+        },
+        {
+            level: 3,
+            question: `Betrakta ekvationen
+
+$$ k \\cdot b^x = c $$
+
+där $k$, $b$ och $c$ är konstanter, $k \\neq 0$, $b > 0$ och $b \\neq 1$.<br>a) Visa att ekvationen har lösningen $x = \\dfrac{\\lg \\frac{c}{k}}{\\lg b}$ när $k$ och $c$ har samma tecken.<br>b) Förklara varför ekvationen saknar lösning när $k$ och $c$ har olika tecken.<br>c) Förklara varför villkoret $b \\neq 1$ behövs.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi löser först ut potensen genom att dividera båda led med $k$, vilket går eftersom $k \\neq 0$:
+
+$$ b^x = \\frac{c}{k} $$
+
+När $k$ och $c$ har samma tecken är $\\dfrac{c}{k} > 0$, så högerledet har en tiologaritm och kan skrivas $\\dfrac{c}{k} = 10^{\\lg \\frac{c}{k}}$. Eftersom $b > 0$ kan också basen skrivas $b = 10^{\\lg b}$:
+
+$$ \\left(10^{\\lg b}\\right)^x = 10^{\\lg \\frac{c}{k}} $$
+
+$$ 10^{x \\cdot \\lg b} = 10^{\\lg \\frac{c}{k}} $$
+
+Båda led har basen 10, så exponenterna är lika:
+
+$$ x \\cdot \\lg b = \\lg \\frac{c}{k} $$
+
+Eftersom $b \\neq 1$ är $\\lg b \\neq 0$, så vi får dividera med $\\lg b$:
+
+$$ x = \\frac{\\lg \\frac{c}{k}}{\\lg b} $$
+
+vilket skulle visas.
+
+**Svar:** Ekvationen har lösningen $x = \\dfrac{\\lg \\frac{c}{k}}{\\lg b}$.
+
+**b)** Efter divisionen med $k$ står ekvationen $b^x = \\dfrac{c}{k}$. Har $k$ och $c$ olika tecken är $\\dfrac{c}{k} < 0$. Men en potens med positiv bas är alltid positiv: $b^x = 10^{x \\cdot \\lg b}$, och 10 upphöjt till vad som helst är större än 0. Vänsterledet kan alltså aldrig bli negativt, och ekvationen saknar lösning. (Är $c = 0$ saknas också lösning, eftersom $b^x$ aldrig blir 0.)
+
+**Svar:** $b^x$ är alltid positivt, men $\\dfrac{c}{k}$ är negativt, så likheten kan aldrig gälla.
+
+**c)** Om $b = 1$ är $b^x = 1^x = 1$ för alla $x$. Ekvationen blir då $k = c$, som antingen gäller för alla $x$ (om $k = c$) eller för inget $x$ (om $k \\neq c$). I formeln syns det som att $\\lg 1 = 0$ hamnar i nämnaren, och division med 0 är inte definierad.
+
+**Svar:** Med $b = 1$ är $\\lg b = 0$, och då går det inte att dividera med $\\lg b$. Ekvationen har då antingen alla $x$ eller inget $x$ som lösning.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $\\lg(x^2 - 3x) = 1$ ska lösas.<br>a) Lös ekvationen exakt.<br>b) Elin påstår att en negativ lösning till en logaritmekvation alltid ska strykas, eftersom man inte kan ta logaritmen av ett negativt tal. Har hon rätt i det här fallet? Motivera.`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { del: 'a', values: [5, -2], unit: '', etikett: '$x =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi skriver om från logaritmform till potensform: 10 upphöjt till högra ledet är lika med det vi har logaritmen för.
+
+$$ 10^1 = x^2 - 3x $$
+
+Vi subtraherar 10 från båda led och får en andragradsekvation:
+
+$$ x^2 - 3x - 10 = 0 $$
+
+*pq*-formeln med $p = -3$ och $q = -10$:
+
+$$ x = \\frac{3}{2} \\pm \\sqrt{\\left(\\frac{3}{2}\\right)^2 + 10} = 1{,}5 \\pm \\sqrt{2{,}25 + 10} = 1{,}5 \\pm \\sqrt{12{,}25} = 1{,}5 \\pm 3{,}5 $$
+
+$$ x_1 = 1{,}5 + 3{,}5 = 5 \\qquad x_2 = 1{,}5 - 3{,}5 = -2 $$
+
+Logaritmen är bara definierad när det vi tar logaritmen av är positivt, så vi kontrollerar $x^2 - 3x$ för båda lösningarna:
+
+$$ x = 5: \\quad 5^2 - 3 \\cdot 5 = 25 - 15 = 10 $$
+
+$$ x = -2: \\quad (-2)^2 - 3 \\cdot (-2) = 4 + 6 = 10 $$
+
+I båda fallen är argumentet $10 > 0$, och $\\lg 10 = 1$. Båda lösningarna gäller.
+
+**Svar:** $x = 5$ eller $x = -2$
+
+**b)** Elin blandar ihop $x$ med det vi tar logaritmen av. Kravet är att **argumentet** $x^2 - 3x$ är positivt, inte att $x$ är positivt. För $x = -2$ är argumentet $(-2)^2 - 3 \\cdot (-2) = 10$, alltså positivt, och logaritmen är definierad. Hennes regel stämmer bara när argumentet är $x$ självt, som i $\\lg x = 3$.
+
+**Svar:** Nej. Det är argumentet $x^2 - 3x$ som måste vara positivt, och det är det även för $x = -2$. Lösningen $x = -2$ ska alltså inte strykas.`,
+        },
+        {
+            level: 3,
+            question: `För en exponentialfunktion $f(x) = C \\cdot a^x$, där $C > 0$ och $a > 0$, beräknas $y = \\lg f(x)$ för olika värden på $x$, och punkterna $(x, y)$ ritas i ett koordinatsystem.<br>a) Visa att punkterna ligger på en rät linje, och ange linjens riktningskoefficient och skärning med $y$-axeln uttryckt i $C$ och $a$.<br>b) För en viss sådan funktion går linjen genom punkterna $(1, 2)$ och $(3, 5)$. Bestäm $C$ och $a$. Svara exakt och förenklat.`,
+            answer: { value: 3.16, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3.16, unit: '', tol: 0.01, etikett: '$C \\approx$' },
+                { del: 'b', value: 31.6, unit: '', tol: 0.1, etikett: '$a \\approx$' },
+            ],
+            solution: `**a)** Eftersom $C > 0$ och $a > 0$ kan båda skrivas med basen 10: $C = 10^{\\lg C}$ och $a = 10^{\\lg a}$. Insättning i $f(x) = C \\cdot a^x$ ger
+
+$$ f(x) = 10^{\\lg C} \\cdot \\left(10^{\\lg a}\\right)^x $$
+
+Potenslagen $\\left(10^m\\right)^n = 10^{m \\cdot n}$ ger
+
+$$ f(x) = 10^{\\lg C} \\cdot 10^{x \\cdot \\lg a} $$
+
+och potenslagen $10^m \\cdot 10^n = 10^{m + n}$ ger
+
+$$ f(x) = 10^{x \\cdot \\lg a + \\lg C} $$
+
+Tiologaritmen av ett tal är den exponent som 10 ska upphöjas till för att ge talet. Exponenten här är alltså $\\lg f(x)$:
+
+$$ y = \\lg f(x) = \\lg a \\cdot x + \\lg C $$
+
+Det är en linje på formen $y = kx + m$, där $k = \\lg a$ och $m = \\lg C$ är konstanter. Punkterna ligger därför på en rät linje.
+
+**Svar:** Riktningskoefficienten är $\\lg a$ och skärningen med $y$-axeln är $\\lg C$.
+
+**b)** Riktningskoefficienten ur de två punkterna, med $k = \\dfrac{y_2 - y_1}{x_2 - x_1}$:
+
+$$ k = \\frac{5 - 2}{3 - 1} = \\frac{3}{2} = 1{,}5 $$
+
+Enligt a) är $k = \\lg a$, så
+
+$$ \\lg a = 1{,}5 $$
+
+Omskrivning till potensform ger
+
+$$ a = 10^{1{,}5} = 10^1 \\cdot 10^{0{,}5} = 10\\sqrt{10} \\approx 31{,}6 $$
+
+Skärningen med $y$-axeln får vi genom att sätta in punkten $(1, 2)$ och $k = 1{,}5$ i $y = kx + m$:
+
+$$ 2 = 1{,}5 \\cdot 1 + m $$
+
+Subtraktion med 1,5 i båda led ger
+
+$$ m = 0{,}5 $$
+
+Enligt a) är $m = \\lg C$, så
+
+$$ \\lg C = 0{,}5 $$
+
+$$ C = 10^{0{,}5} = \\sqrt{10} \\approx 3{,}16 $$
+
+Kontroll: $f(1) = \\sqrt{10} \\cdot 10\\sqrt{10} = 10 \\cdot 10 = 100$ och $\\lg 100 = 2$. $f(3) = \\sqrt{10} \\cdot \\left(10\\sqrt{10}\\right)^3 = \\sqrt{10} \\cdot 1\\,000 \\cdot 10\\sqrt{10} = 100\\,000$ och $\\lg 100\\,000 = 5$. Båda punkterna stämmer.
+
+**Svar:** $C = \\sqrt{10} \\approx 3{,}16$ och $a = 10\\sqrt{10} \\approx 31{,}6$`,
         },
     ],
 
@@ -149521,7 +151104,7 @@ så $\\lg x^3 = 3 \\cdot \\lg x$.
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationen $2^x = 10$ med tredje logaritmlagen. Svara med två decimaler.`,
             answer: { value: 3.32, unit: '', tol: 0.02 },
             solution: `Logaritmera båda led och multiplicera ner exponenten:
@@ -149535,14 +151118,14 @@ $$ x = \\frac{1}{\\lg 2} \\approx 3{,}32 $$
 **Svar:** $x \\approx 3{,}32$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationen $\\lg x = \\lg 3 + \\lg 7$.`,
             answer: { value: 21, unit: '' },
             solution: `Skriv om HL som en enda logaritm med första logaritmlagen:
 
 $$ \\lg x = \\lg(3 \\cdot 7) = \\lg 21 $$
 
-Nu står en enda logaritm i varje led — logaritmfunktionen kan strykas:
+Nu står en enda logaritm i varje led, så logaritmfunktionen kan strykas:
 
 $$ x = 21 $$
 
@@ -149550,10 +151133,10 @@ $$ x = 21 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Lös ekvationen $3 \\lg 2 + \\lg 5 = \\lg 4x$.`,
             answer: { value: 10, unit: '' },
-            solution: `Nyckelinsikten: skriv om hela VL till EN logaritm — först flyttas 3:an upp som exponent (tredje lagen), sedan slås termerna ihop (första lagen).
+            solution: `Nyckelinsikten: skriv om hela VL till EN logaritm. Först flyttas 3:an upp som exponent (tredje lagen), sedan slås termerna ihop (första lagen).
 
 $$ \\lg 2^3 + \\lg 5 = \\lg 4x $$
 
@@ -149569,6 +151152,515 @@ $$ 40 = 4x \\iff x = 10 $$
 
 **Svar:** $x = 10$`,
         },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Beräkna utan räknare.<br>a)&nbsp;$\\lg 20 + \\lg 50$&emsp;&emsp;b)&nbsp;$\\lg 5 - \\lg 500$`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: '$\\lg 20 + \\lg 50 =$' },
+                { del: 'b', value: -2, unit: '', etikett: '$\\lg 5 - \\lg 500 =$' },
+            ],
+            solution: `**a)** En summa av två logaritmer kan skrivas som logaritmen av produkten, enligt första logaritmlagen $\\lg x + \\lg y = \\lg xy$:
+
+$$ \\lg 20 + \\lg 50 = \\lg(20 \\cdot 50) = \\lg 1\\,000 = 3 $$
+
+eftersom $10^3 = 1\\,000$.
+
+**Svar:** 3
+
+**b)** En differens av två logaritmer kan skrivas som logaritmen av kvoten, enligt andra logaritmlagen $\\lg x - \\lg y = \\lg \\dfrac{x}{y}$:
+
+$$ \\lg 5 - \\lg 500 = \\lg \\frac{5}{500} = \\lg 0{,}01 = -2 $$
+
+eftersom $10^{-2} = 0{,}01$.
+
+**Svar:** $-2$`,
+        },
+        {
+            level: 1,
+            question: `Skriv som en enda logaritm.<br>a)&nbsp;$\\lg 6 + \\lg 7$&emsp;&emsp;b)&nbsp;$\\lg 45 - \\lg 9$&emsp;&emsp;c)&nbsp;$4 \\lg 3$`,
+            solution: `**a)** Första logaritmlagen, $\\lg x + \\lg y = \\lg xy$:
+
+$$ \\lg 6 + \\lg 7 = \\lg(6 \\cdot 7) = \\lg 42 $$
+
+**Svar:** $\\lg 42$
+
+**b)** Andra logaritmlagen, $\\lg x - \\lg y = \\lg \\dfrac{x}{y}$:
+
+$$ \\lg 45 - \\lg 9 = \\lg \\frac{45}{9} = \\lg 5 $$
+
+**Svar:** $\\lg 5$
+
+**c)** Tredje logaritmlagen, $\\lg x^p = p \\cdot \\lg x$, läst från höger till vänster: faktorn framför logaritmen flyttas upp som exponent.
+
+$$ 4 \\lg 3 = \\lg 3^4 = \\lg 81 $$
+
+**Svar:** $\\lg 81$`,
+        },
+        {
+            level: 1,
+            question: `Vilket av uttrycken är lika med $\\lg 12$?`,
+            choices: [
+                `$\\lg 3 \\cdot \\lg 4$`,
+                `$\\lg 3 + \\lg 4$`,
+                `$\\lg 14 - \\lg 2$`,
+                `$2 \\lg 6$`,
+            ],
+            correct: 1,
+            solution: `Pröva alternativen med logaritmlagarna.
+
+- $\\lg 3 + \\lg 4 = \\lg(3 \\cdot 4) = \\lg 12$ enligt första logaritmlagen.
+- $\\lg 14 - \\lg 2 = \\lg \\dfrac{14}{2} = \\lg 7$ enligt andra logaritmlagen.
+- $2 \\lg 6 = \\lg 6^2 = \\lg 36$ enligt tredje logaritmlagen.
+- $\\lg 3 \\cdot \\lg 4$ är en produkt av två logaritmer. Någon lag för en sådan produkt finns inte, och med räknare ser man att $\\lg 3 \\cdot \\lg 4 \\approx 0{,}29$ medan $\\lg 12 \\approx 1{,}08$.
+
+**Svar:** $\\lg 3 + \\lg 4$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $7^x = 200$ med tredje logaritmlagen. Svara med två decimaler.`,
+            answer: { value: 2.72, unit: '', tol: 0.01 },
+            solution: `Logaritmera båda led, det vill säga sätt lg framför båda uttrycken:
+
+$$ \\lg 7^x = \\lg 200 $$
+
+Tredje logaritmlagen, $\\lg x^p = p \\cdot \\lg x$, gör att exponenten kan multipliceras ner:
+
+$$ x \\cdot \\lg 7 = \\lg 200 $$
+
+Dela båda led med $\\lg 7$:
+
+$$ x = \\frac{\\lg 200}{\\lg 7} \\approx 2{,}72 $$
+
+Rimligt: $7^2 = 49$ och $7^3 = 343$, så $x$ ska ligga mellan 2 och 3, närmare 3.
+
+**Svar:** $x \\approx 2{,}72$`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Det gäller att $\\lg 2 \\approx 0{,}301$ och $\\lg 3 \\approx 0{,}477$. Använd logaritmlagarna och bestäm utan räknare ett närmevärde till<br>a)&nbsp;$\\lg 6$&emsp;&emsp;b)&nbsp;$\\lg 18$&emsp;&emsp;c)&nbsp;$\\lg 1{,}5$`,
+            answer: { value: 0.778, unit: '', tol: 0.002 },
+            delsvar: [
+                { del: 'a', value: 0.778, unit: '', tol: 0.002, etikett: '$\\lg 6 \\approx$' },
+                { del: 'b', value: 1.255, unit: '', tol: 0.002, etikett: '$\\lg 18 \\approx$' },
+                { del: 'c', value: 0.176, unit: '', tol: 0.002, etikett: '$\\lg 1{,}5 \\approx$' },
+            ],
+            solution: `Idén är att skriva varje tal som en produkt eller kvot av 2:or och 3:or, och sedan dela upp logaritmen med lagarna.
+
+**a)** $6 = 2 \\cdot 3$, så första logaritmlagen ger
+
+$$ \\lg 6 = \\lg(2 \\cdot 3) = \\lg 2 + \\lg 3 \\approx 0{,}301 + 0{,}477 = 0{,}778 $$
+
+**Svar:** $\\lg 6 \\approx 0{,}778$
+
+**b)** $18 = 2 \\cdot 3^2$, så första och tredje logaritmlagen ger
+
+$$ \\lg 18 = \\lg 2 + \\lg 3^2 = \\lg 2 + 2 \\cdot \\lg 3 \\approx 0{,}301 + 2 \\cdot 0{,}477 = 0{,}301 + 0{,}954 = 1{,}255 $$
+
+**Svar:** $\\lg 18 \\approx 1{,}255$
+
+**c)** $1{,}5 = \\dfrac{3}{2}$, så andra logaritmlagen ger
+
+$$ \\lg 1{,}5 = \\lg \\frac{3}{2} = \\lg 3 - \\lg 2 \\approx 0{,}477 - 0{,}301 = 0{,}176 $$
+
+Rimligt: $1{,}5$ ligger mellan 1 och 10, så logaritmen ska ligga mellan 0 och 1, och närmare 0.
+
+**Svar:** $\\lg 1{,}5 \\approx 0{,}176$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $\\lg x + \\lg 4 = 2$.`,
+            answer: { value: 25, unit: '' },
+            solution: `Målet är en enda logaritm i varje led. VL skrivs ihop med första logaritmlagen:
+
+$$ \\lg 4x = 2 $$
+
+HL skrivs som en logaritm. Eftersom $10^2 = 100$ är $2 = \\lg 100$:
+
+$$ \\lg 4x = \\lg 100 $$
+
+Nu står en enda logaritm i varje led, och logaritmfunktionen kan strykas:
+
+$$ 4x = 100 $$
+
+Dela båda led med 4:
+
+$$ x = 25 $$
+
+Kontroll: $\\lg 25 + \\lg 4 = \\lg 100 = 2$. Argumentet 25 är positivt, så lösningen godtas.
+
+**Svar:** $x = 25$`,
+        },
+        {
+            level: 2,
+            question: `Förenkla så långt som möjligt. Anta att $x > 0$.<br>a)&nbsp;$\\lg x^5 - \\lg x^2$&emsp;&emsp;b)&nbsp;$\\lg 4x + \\lg 25x$`,
+            solution: `**a)** Tredje logaritmlagen, $\\lg x^p = p \\cdot \\lg x$, används på båda termerna:
+
+$$ \\lg x^5 - \\lg x^2 = 5 \\lg x - 2 \\lg x = 3 \\lg x $$
+
+(Andra logaritmlagen ger samma sak: $\\lg \\dfrac{x^5}{x^2} = \\lg x^3 = 3 \\lg x$.)
+
+**Svar:** $3 \\lg x$
+
+**b)** Första logaritmlagen slår ihop termerna:
+
+$$ \\lg 4x + \\lg 25x = \\lg(4x \\cdot 25x) = \\lg 100x^2 $$
+
+Dela upp igen med första logaritmlagen, så att talet 100 hamnar i en egen term, och använd tredje lagen på $x^2$:
+
+$$ \\lg 100x^2 = \\lg 100 + \\lg x^2 = 2 + 2 \\lg x $$
+
+**Svar:** $2 + 2 \\lg x$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $5^{x + 1} = 4^x$. Svara med två decimaler.`,
+            answer: { value: -7.21, unit: '', tol: 0.01 },
+            solution: `Baserna är olika, så logaritmera båda led:
+
+$$ \\lg 5^{x + 1} = \\lg 4^x $$
+
+Tredje logaritmlagen multiplicerar ner exponenterna. Hela exponenten $x + 1$ blir en faktor och behöver en parentes:
+
+$$ (x + 1) \\cdot \\lg 5 = x \\cdot \\lg 4 $$
+
+Multiplicera in $\\lg 5$:
+
+$$ x \\cdot \\lg 5 + \\lg 5 = x \\cdot \\lg 4 $$
+
+Samla termerna med $x$ i HL genom att subtrahera $x \\cdot \\lg 5$ från båda led:
+
+$$ \\lg 5 = x \\cdot \\lg 4 - x \\cdot \\lg 5 $$
+
+Bryt ut $x$:
+
+$$ \\lg 5 = x(\\lg 4 - \\lg 5) $$
+
+Dela båda led med $(\\lg 4 - \\lg 5)$:
+
+$$ x = \\frac{\\lg 5}{\\lg 4 - \\lg 5} \\approx -7{,}21 $$
+
+Rimligt: för negativa $x$ är $5^x$ mindre än $4^x$, och här ska $5 \\cdot 5^x = 4^x$, alltså ska $5^x$ vara mindre. Pröva: $5^{-6{,}21} \\approx 4{,}6 \\cdot 10^{-5}$ och $4^{-7{,}21} \\approx 4{,}6 \\cdot 10^{-5}$.
+
+**Svar:** $x \\approx -7{,}21$`,
+        },
+        {
+            level: 2,
+            question: `Ljudnivån $L$ dB beräknas med formeln $L = 10 \\cdot \\lg \\dfrac{I}{I_0}$, där $I$ är ljudintensiteten och $I_0$ en fast referensintensitet. I en skolmatsal sitter först en klass och äter. Sedan kommer sju klasser till, så att åtta lika högljudda klasser låter samtidigt och ljudintensiteten blir åtta gånger så stor.<br>Med hur många decibel ökar ljudnivån? Svara i dB.`,
+            answer: { value: 9.0, unit: 'dB', tol: 0.1 },
+            solution: `Kalla intensiteten från en klass $I$. Ljudnivån är då
+
+$$ L_1 = 10 \\cdot \\lg \\frac{I}{I_0} $$
+
+Med åtta klasser är intensiteten $8I$:
+
+$$ L_8 = 10 \\cdot \\lg \\frac{8I}{I_0} = 10 \\cdot \\lg \\left(8 \\cdot \\frac{I}{I_0}\\right) $$
+
+Första logaritmlagen delar upp logaritmen av produkten:
+
+$$ L_8 = 10 \\cdot \\left(\\lg 8 + \\lg \\frac{I}{I_0}\\right) = 10 \\cdot \\lg 8 + 10 \\cdot \\lg \\frac{I}{I_0} = 10 \\cdot \\lg 8 + L_1 $$
+
+Ökningen är alltså
+
+$$ L_8 - L_1 = 10 \\cdot \\lg 8 \\approx 9{,}03\\ \\mathrm{dB} $$
+
+Varken $I$ eller $I_0$ behövs: de tar ut varandra. Svaret gäller alltså hur högljudd matsalen än var från början.
+
+Rimligt: tio gånger så stor intensitet skulle ge $10 \\cdot \\lg 10 = 10\\ \\mathrm{dB}$, så åtta gånger ska ge lite mindre än 10 dB.
+
+**Svar:** Ljudnivån ökar med cirka 9,0 dB.`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $\\lg x + \\lg(x - 15) = 2$.`,
+            answer: { value: 20, unit: '' },
+            solution: `**Villkor.** En logaritm är bara definierad för positiva tal, så både $x > 0$ och $x - 15 > 0$ måste gälla, alltså $x > 15$.
+
+**En logaritm i varje led.** VL skrivs ihop med första logaritmlagen, och HL skrivs som en logaritm med $2 = \\lg 100$:
+
+$$ \\lg x(x - 15) = \\lg 100 $$
+
+Logaritmfunktionen stryks:
+
+$$ x(x - 15) = 100 $$
+
+$$ x^2 - 15x = 100 $$
+
+Subtrahera 100 från båda led:
+
+$$ x^2 - 15x - 100 = 0 $$
+
+*pq*-formeln med $p = -15$ och $q = -100$:
+
+$$ x = 7{,}5 \\pm \\sqrt{7{,}5^2 + 100} = 7{,}5 \\pm \\sqrt{56{,}25 + 100} = 7{,}5 \\pm \\sqrt{156{,}25} = 7{,}5 \\pm 12{,}5 $$
+
+$$ x_1 = 20 \\qquad x_2 = -5 $$
+
+**Pröva mot villkoret.** $x_2 = -5$ uppfyller inte $x > 15$: då vore både $\\lg(-5)$ och $\\lg(-20)$ odefinierade, så roten är falsk. Andragradsekvationen har en rot som den ursprungliga ekvationen saknar, eftersom $x(x - 15)$ är positivt även när båda faktorerna är negativa.
+
+Kontroll av $x = 20$: $\\lg 20 + \\lg 5 = \\lg 100 = 2$.
+
+**Svar:** $x = 20$`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Lös ekvationssystemet
+
+$$ \\begin{cases} \\lg x + 2 \\lg y = 4 \\\\ 3 \\lg x - \\lg y = 5 \\end{cases} $$`,
+            answer: { value: 100, unit: '' },
+            delsvar: [
+                { del: 'a', value: 100, unit: '', etikett: '$x =$' },
+                { del: 'a', value: 10, unit: '', etikett: '$y =$' },
+            ],
+            solution: `**Insikt.** Systemet är linjärt i storheterna $\\lg x$ och $\\lg y$. Inför nya variabler $a = \\lg x$ och $b = \\lg y$ (det kräver $x > 0$ och $y > 0$):
+
+$$ \\begin{cases} a + 2b = 4 & (1) \\\\ 3a - b = 5 & (2) \\end{cases} $$
+
+Ur ekvation (2) fås
+
+$$ b = 3a - 5 \\qquad (3) $$
+
+Detta i ekvation (1), $a + 2b = 4$, ger
+
+$$ a + 2(3a - 5) = 4 $$
+
+$$ a + 6a - 10 = 4 $$
+
+$$ 7a = 14 $$
+
+$$ a = 2 $$
+
+Detta i ekvation (3), $b = 3a - 5$, ger
+
+$$ b = 3 \\cdot 2 - 5 = 1 $$
+
+**Tillbaka till x och y.** $\\lg x = 2$ ger $x = 10^2 = 100$, och $\\lg y = 1$ ger $y = 10^1 = 10$. Båda är positiva, så logaritmerna är definierade.
+
+Kontroll: $\\lg 100 + 2 \\lg 10 = 2 + 2 = 4$ och $3 \\lg 100 - \\lg 10 = 6 - 1 = 5$.
+
+**Svar:** $x = 100$ och $y = 10$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar graferna till funktionerna $f(x) = 5 \\cdot 3^x$ och $g(x) = 2 \\cdot 6^x$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 14 335 230" width="455" height="312" role="img" aria-label="Graferna till y = f(x) och y = g(x) för x mellan minus 1 och 2. Båda kurvorna växer, g växer snabbare och skär f en bit till höger om x = 1." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif"><line x1="50" y1="220" x2="50" y2="32.99999999999997" stroke="#dbe3ea" stroke-width="1"/><line x1="90" y1="220" x2="90" y2="32.99999999999997" stroke="#dbe3ea" stroke-width="1"/><line x1="130" y1="220" x2="130" y2="32.99999999999997" stroke="#dbe3ea" stroke-width="1"/><line x1="170" y1="220" x2="170" y2="32.99999999999997" stroke="#dbe3ea" stroke-width="1"/><line x1="210" y1="220" x2="210" y2="32.99999999999997" stroke="#dbe3ea" stroke-width="1"/><line x1="250" y1="220" x2="250" y2="32.99999999999997" stroke="#dbe3ea" stroke-width="1"/><line x1="290" y1="220" x2="290" y2="32.99999999999997" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="198" x2="306" y2="198" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="176" x2="306" y2="176" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="154" x2="306" y2="154" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="132" x2="306" y2="132" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="110" x2="306" y2="110" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="88" x2="306" y2="88" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="66" x2="306" y2="66" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="44" x2="306" y2="44" stroke="#dbe3ea" stroke-width="1"/><line x1="50" y1="220" x2="312" y2="220" stroke="#0f1620" stroke-width="1.6"/><polygon points="320,220 310,215.5 310,224.5" fill="#0f1620"/><line x1="130" y1="220" x2="130" y2="27" stroke="#0f1620" stroke-width="1.6"/><polygon points="130,19 125.5,29 134.5,29" fill="#0f1620"/><text x="50" y="237" font-size="13" fill="#0f1620" text-anchor="middle">−1</text><text x="210" y="237" font-size="13" fill="#0f1620" text-anchor="middle">1</text><text x="290" y="237" font-size="13" fill="#0f1620" text-anchor="middle">2</text><text x="124" y="180.5" font-size="13" fill="#0f1620" text-anchor="end">20</text><text x="124" y="136.5" font-size="13" fill="#0f1620" text-anchor="end">40</text><text x="124" y="92.5" font-size="13" fill="#0f1620" text-anchor="end">60</text><text x="124" y="48.5" font-size="13" fill="#0f1620" text-anchor="end">80</text><text x="320" y="211" font-size="14" fill="#0f1620" text-anchor="end"><tspan font-style="italic">x</tspan></text><text x="139" y="29" font-size="14" fill="#0f1620"><tspan font-style="italic">y</tspan></text><polyline points="50,216.3 51.3,216.3 52.6,216.2 53.8,216.1 55.1,216.1 56.4,216 57.7,215.9 59,215.9 60.2,215.8 61.5,215.7 62.8,215.6 64.1,215.6 65.4,215.5 66.6,215.4 67.9,215.3 69.2,215.2 70.5,215.1 71.8,215.1 73,215 74.3,214.9 75.6,214.8 76.9,214.7 78.2,214.6 79.4,214.5 80.7,214.4 82,214.3 83.3,214.2 84.6,214.1 85.8,214 87.1,213.9 88.4,213.8 89.7,213.7 91,213.6 92.2,213.5 93.5,213.3 94.8,213.2 96.1,213.1 97.4,213 98.6,212.8 99.9,212.7 101.2,212.6 102.5,212.5 103.8,212.3 105,212.2 106.3,212.1 107.6,211.9 108.9,211.8 110.2,211.6 111.4,211.5 112.7,211.3 114,211.2 115.3,211 116.6,210.9 117.8,210.7 119.1,210.5 120.4,210.4 121.7,210.2 123,210 124.2,209.8 125.5,209.7 126.8,209.5 128.1,209.3 129.4,209.1 130.6,208.9 131.9,208.7 133.2,208.5 134.5,208.3 135.8,208.1 137,207.9 138.3,207.7 139.6,207.4 140.9,207.2 142.2,207 143.4,206.8 144.7,206.5 146,206.3 147.3,206.1 148.6,205.8 149.8,205.6 151.1,205.3 152.4,205 153.7,204.8 155,204.5 156.2,204.2 157.5,203.9 158.8,203.7 160.1,203.4 161.4,203.1 162.6,202.8 163.9,202.5 165.2,202.2 166.5,201.8 167.8,201.5 169,201.2 170.3,200.9 171.6,200.5 172.9,200.2 174.2,199.8 175.4,199.5 176.7,199.1 178,198.7 179.3,198.4 180.6,198 181.8,197.6 183.1,197.2 184.4,196.8 185.7,196.4 187,196 188.2,195.5 189.5,195.1 190.8,194.6 192.1,194.2 193.4,193.7 194.6,193.3 195.9,192.8 197.2,192.3 198.5,191.8 199.8,191.3 201,190.8 202.3,190.3 203.6,189.8 204.9,189.2 206.2,188.7 207.4,188.1 208.7,187.6 210,187 211.3,186.4 212.6,185.8 213.8,185.2 215.1,184.6 216.4,184 217.7,183.3 219,182.7 220.2,182 221.5,181.3 222.8,180.7 224.1,180 225.4,179.3 226.6,178.5 227.9,177.8 229.2,177 230.5,176.3 231.8,175.5 233,174.7 234.3,173.9 235.6,173.1 236.9,172.3 238.2,171.4 239.4,170.6 240.7,169.7 242,168.8 243.3,167.9 244.6,167 245.8,166 247.1,165.1 248.4,164.1 249.7,163.1 251,162.1 252.2,161.1 253.5,160 254.8,158.9 256.1,157.9 257.4,156.8 258.6,155.6 259.9,154.5 261.2,153.3 262.5,152.2 263.8,151 265,149.7 266.3,148.5 267.6,147.2 268.9,145.9 270.2,144.6 271.4,143.3 272.7,141.9 274,140.5 275.3,139.1 276.6,137.7 277.8,136.2 279.1,134.7 280.4,133.2 281.7,131.7 283,130.1 284.2,128.5 285.5,126.9 286.8,125.3 288.1,123.6 289.4,121.9 290.6,120.1 291.9,118.4 293.2,116.6 294.5,114.7 295.8,112.9 297,111 298.3,109 299.6,107 300.9,105 302.2,103 303.4,100.9 304.7,98.8 306,96.7" fill="none" stroke="#1f6fb2" stroke-width="2.4" stroke-linejoin="round"/><polyline points="50,219.3 51.2,219.2 52.5,219.2 53.7,219.2 54.9,219.2 56.2,219.2 57.4,219.1 58.7,219.1 59.9,219.1 61.1,219.1 62.4,219 63.6,219 64.8,219 66.1,218.9 67.3,218.9 68.6,218.9 69.8,218.9 71,218.8 72.3,218.8 73.5,218.8 74.7,218.7 76,218.7 77.2,218.7 78.5,218.6 79.7,218.6 80.9,218.5 82.2,218.5 83.4,218.5 84.6,218.4 85.9,218.4 87.1,218.3 88.3,218.3 89.6,218.2 90.8,218.2 92.1,218.1 93.3,218.1 94.5,218 95.8,218 97,217.9 98.2,217.8 99.5,217.8 100.7,217.7 102,217.7 103.2,217.6 104.4,217.5 105.7,217.4 106.9,217.4 108.1,217.3 109.4,217.2 110.6,217.1 111.9,217.1 113.1,217 114.3,216.9 115.6,216.8 116.8,216.7 118,216.6 119.3,216.5 120.5,216.4 121.7,216.3 123,216.2 124.2,216.1 125.5,216 126.7,215.9 127.9,215.8 129.2,215.7 130.4,215.6 131.6,215.4 132.9,215.3 134.1,215.2 135.4,215 136.6,214.9 137.8,214.8 139.1,214.6 140.3,214.5 141.5,214.3 142.8,214.1 144,214 145.3,213.8 146.5,213.6 147.7,213.5 149,213.3 150.2,213.1 151.4,212.9 152.7,212.7 153.9,212.5 155.1,212.3 156.4,212.1 157.6,211.8 158.9,211.6 160.1,211.4 161.3,211.1 162.6,210.9 163.8,210.6 165,210.4 166.3,210.1 167.5,209.8 168.8,209.5 170,209.2 171.2,208.9 172.5,208.6 173.7,208.3 174.9,208 176.2,207.6 177.4,207.3 178.7,206.9 179.9,206.5 181.1,206.2 182.4,205.8 183.6,205.4 184.8,205 186.1,204.6 187.3,204.1 188.6,203.7 189.8,203.2 191,202.7 192.3,202.3 193.5,201.8 194.7,201.2 196,200.7 197.2,200.2 198.4,199.6 199.7,199 200.9,198.5 202.2,197.9 203.4,197.2 204.6,196.6 205.9,195.9 207.1,195.3 208.3,194.6 209.6,193.8 210.8,193.1 212.1,192.4 213.3,191.6 214.5,190.8 215.8,190 217,189.1 218.2,188.2 219.5,187.4 220.7,186.4 222,185.5 223.2,184.5 224.4,183.5 225.7,182.5 226.9,181.5 228.1,180.4 229.4,179.3 230.6,178.1 231.8,176.9 233.1,175.7 234.3,174.5 235.6,173.2 236.8,171.9 238,170.5 239.3,169.1 240.5,167.7 241.7,166.3 243,164.7 244.2,163.2 245.5,161.6 246.7,160 247.9,158.3 249.2,156.5 250.4,154.7 251.6,152.9 252.9,151 254.1,149.1 255.4,147.1 256.6,145.1 257.8,142.9 259.1,140.8 260.3,138.6 261.5,136.3 262.8,133.9 264,131.5 265.2,129 266.5,126.5 267.7,123.8 269,121.1 270.2,118.3 271.4,115.5 272.7,112.6 273.9,109.5 275.1,106.4 276.4,103.2 277.6,100 278.9,96.6 280.1,93.1 281.3,89.6 282.6,85.9 283.8,82.1 285,78.3 286.3,74.3 287.5,70.2 288.8,66 290,61.6 291.2,57.2 292.5,52.6 293.7,47.9 294.9,43.1 296.2,38.1 297.4,33" fill="none" stroke="#b3261e" stroke-width="2.4" stroke-linejoin="round"/><text x="310" y="112.7" font-size="14" fill="#1f6fb2"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="289.4" y="43" font-size="14" fill="#b3261e" text-anchor="end"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+Bestäm $x$-koordinaten för grafernas skärningspunkt. Svara exakt, uttryckt med $\\lg 2$ och så enkelt som möjligt, och ge även ett närmevärde med två decimaler.`,
+            answer: { value: 1.32, unit: '', tol: 0.01 },
+            solution: `I skärningspunkten är funktionsvärdena lika:
+
+$$ 5 \\cdot 3^x = 2 \\cdot 6^x $$
+
+**Samla potenserna.** Dela båda led med $2 \\cdot 3^x$, som alltid är positivt:
+
+$$ \\frac{5}{2} = \\frac{6^x}{3^x} = \\left(\\frac{6}{3}\\right)^x = 2^x $$
+
+Logaritmera båda led:
+
+$$ \\lg 2^x = \\lg \\frac{5}{2} $$
+
+Tredje logaritmlagen ger
+
+$$ x \\cdot \\lg 2 = \\lg \\frac{5}{2} $$
+
+**Förenkla exakt.** Skriv $\\dfrac{5}{2} = \\dfrac{10}{4}$, så att andra och tredje logaritmlagen kan användas:
+
+$$ \\lg \\frac{10}{4} = \\lg 10 - \\lg 4 = 1 - \\lg 2^2 = 1 - 2 \\lg 2 $$
+
+Alltså
+
+$$ x \\cdot \\lg 2 = 1 - 2 \\lg 2 $$
+
+Dela båda led med $\\lg 2$:
+
+$$ x = \\frac{1 - 2 \\lg 2}{\\lg 2} = \\frac{1}{\\lg 2} - 2 \\approx 1{,}32 $$
+
+Rimligt: i figuren skär graferna varandra en bit till höger om $x = 1$.
+
+**Svar:** $x = \\dfrac{1}{\\lg 2} - 2 \\approx 1{,}32$`,
+        },
+        {
+            level: 3,
+            question: `Talet $3^{200}$ är för stort för att räknaren ska kunna visa det i vanlig decimalform.<br>a)&nbsp;Hur många siffror har talet?<br>b)&nbsp;Vilken är talets första siffra?`,
+            answer: { value: 96, unit: '' },
+            delsvar: [
+                { del: 'a', value: 96, unit: '', etikett: 'Antal siffror:' },
+                { del: 'b', value: 2, unit: '', etikett: 'Första siffran:' },
+            ],
+            solution: `**a)** Antalet siffror i ett positivt heltal hänger ihop med dess tiologaritm. Ett tal $N$ med $n$ siffror ligger mellan $10^{n-1}$ och $10^n$:
+
+$$ 10^{n-1} \\leq N < 10^n $$
+
+Logaritmering ger $n - 1 \\leq \\lg N < n$. Talet $\\lg N$ ligger alltså mellan $n - 1$ och $n$, och antalet siffror är heltalsdelen av $\\lg N$ plus 1. (Till exempel har $\\lg 3\\,500 \\approx 3{,}54$ heltalsdelen 3, och $3\\,500$ har fyra siffror.)
+
+**Beräkna logaritmen.** Talet $3^{200}$ är för stort för räknaren, men tredje logaritmlagen ger
+
+$$ \\lg 3^{200} = 200 \\cdot \\lg 3 \\approx 200 \\cdot 0{,}477\\,12 \\approx 95{,}42 $$
+
+Alltså är
+
+$$ 10^{95} < 3^{200} < 10^{96} $$
+
+Talet är större än $10^{95}$, som har 96 siffror, och mindre än $10^{96}$, som är det minsta talet med 97 siffror.
+
+**Svar:** Talet har 96 siffror.
+
+**b)** Dela upp logaritmen i heltalsdel och decimaldel:
+
+$$ 3^{200} = 10^{95{,}424\\,25} = 10^{0{,}424\\,25} \\cdot 10^{95} $$
+
+Faktorn $10^{95}$ flyttar bara decimaltecknet. Siffrorna bestäms av den första faktorn:
+
+$$ 10^{0{,}424\\,25} \\approx 2{,}656 $$
+
+Talet är alltså cirka $2{,}656 \\cdot 10^{95}$ i grundpotensform, och första siffran är 2.
+
+Rimligt: $0 < 0{,}424 < 1$ ger att faktorn ligger mellan $10^0 = 1$ och $10^1 = 10$, som den ska i grundpotensform.
+
+**Svar:** Första siffran är 2.`,
+        },
+        {
+            level: 3,
+            question: `Beräkna exakt utan räknare.
+
+$$ \\lg\\left(\\sqrt{7} + \\sqrt{2}\\right) + \\lg\\left(\\sqrt{7} - \\sqrt{2}\\right) - \\lg 50 $$`,
+            answer: { value: -1, unit: '' },
+            solution: `Ingen av logaritmerna går att beräkna för sig. Idén är att slå ihop termerna till en enda logaritm och se vad som händer med argumentet.
+
+Båda argumenten är positiva, eftersom $\\sqrt{7} > \\sqrt{2}$. Första logaritmlagen slår ihop de två första termerna:
+
+$$ \\lg\\left(\\sqrt{7} + \\sqrt{2}\\right) + \\lg\\left(\\sqrt{7} - \\sqrt{2}\\right) = \\lg\\left(\\left(\\sqrt{7} + \\sqrt{2}\\right)\\left(\\sqrt{7} - \\sqrt{2}\\right)\\right) $$
+
+Produkten har formen $(a + b)(a - b)$, så konjugatregeln ger
+
+$$ \\left(\\sqrt{7} + \\sqrt{2}\\right)\\left(\\sqrt{7} - \\sqrt{2}\\right) = \\left(\\sqrt{7}\\right)^2 - \\left(\\sqrt{2}\\right)^2 = 7 - 2 = 5 $$
+
+Hela uttrycket blir därför, med andra logaritmlagen,
+
+$$ \\lg 5 - \\lg 50 = \\lg \\frac{5}{50} = \\lg 0{,}1 = -1 $$
+
+eftersom $10^{-1} = 0{,}1$.
+
+**Svar:** $-1$`,
+        },
+        {
+            level: 3,
+            question: `Logaritmlagen $\\lg x + \\lg y = \\lg xy$ förväxlas ofta med den felaktiga regeln $\\lg x + \\lg y = \\lg(x + y)$.<br>Undersök om det finns positiva tal $x$ och $y$ som ändå uppfyller $\\lg x + \\lg y = \\lg(x + y)$. Beskriv i så fall alla sådana talpar.`,
+            solution: `**Omskrivning.** För positiva $x$ och $y$ ger första logaritmlagen att likheten kan skrivas
+
+$$ \\lg xy = \\lg(x + y) $$
+
+Två logaritmer är lika precis när argumenten är lika, så likheten gäller om och endast om
+
+$$ xy = x + y $$
+
+**Lös ut y.** Subtrahera $y$ från båda led och bryt ut $y$:
+
+$$ xy - y = x $$
+
+$$ y(x - 1) = x $$
+
+Om $x = 1$ står det $0 = 1$, vilket aldrig gäller. För $x \\neq 1$ kan båda led delas med $x - 1$:
+
+$$ y = \\frac{x}{x - 1} $$
+
+**Villkoret att y är positivt.** Täljaren $x$ är positiv, så $y > 0$ precis när nämnaren är positiv, det vill säga när $x > 1$. För $0 < x < 1$ blir $y$ negativt, och då är $\\lg y$ inte definierad.
+
+**Exempel.** $x = 2$ ger $y = \\dfrac{2}{1} = 2$: $\\lg 2 + \\lg 2 = \\lg 4 = \\lg(2 + 2)$. $x = 3$ ger $y = \\dfrac{3}{2}$: $\\lg 3 + \\lg 1{,}5 = \\lg 4{,}5 = \\lg(3 + 1{,}5)$.
+
+Sambandet är symmetriskt: av $xy = x + y$ följer på samma sätt att även $y > 1$ i varje sådant par.
+
+**Svar:** Ja. Likheten gäller precis för talparen med $x > 1$ och $y = \\dfrac{x}{x - 1}$ (och då är även $y > 1$), till exempel $x = y = 2$. För alla andra positiva talpar är regeln fel.`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $(\\lg x)^2 = \\lg x^3 + 4$.`,
+            answer: { value: 0.1, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.1, unit: '', etikett: '$x_1 =$' },
+                { del: 'a', value: 10000, unit: '', etikett: '$x_2 =$' },
+            ],
+            solution: `**Villkor.** Logaritmerna är bara definierade för $x > 0$.
+
+**Samma logaritm i alla termer.** Observera skillnaden mellan leden: i VL är det hela logaritmen som kvadreras, $(\\lg x)^2 = \\lg x \\cdot \\lg x$, och den kan inte förenklas med någon logaritmlag. I HL är det $x$ som är upphöjt, och där kan tredje logaritmlagen, $\\lg x^p = p \\cdot \\lg x$, flytta ner exponenten:
+
+$$ (\\lg x)^2 = 3 \\lg x + 4 $$
+
+Nu förekommer $x$ bara i uttrycket $\\lg x$. Inför därför en ny variabel, $t = \\lg x$:
+
+$$ t^2 = 3t + 4 $$
+
+Subtrahera $3t$ och $4$ från båda led:
+
+$$ t^2 - 3t - 4 = 0 $$
+
+*pq*-formeln med $p = -3$ och $q = -4$:
+
+$$ t = 1{,}5 \\pm \\sqrt{1{,}5^2 + 4} = 1{,}5 \\pm \\sqrt{2{,}25 + 4} = 1{,}5 \\pm \\sqrt{6{,}25} = 1{,}5 \\pm 2{,}5 $$
+
+$$ t_1 = 4 \\qquad t_2 = -1 $$
+
+**Tillbaka till x.** $\\lg x = 4$ ger $x = 10^4 = 10\\,000$, och $\\lg x = -1$ ger $x = 10^{-1} = 0{,}1$. Båda är positiva, så båda lösningarna godtas. Att $t$ är negativt gör ingenting: det är $x$, inte $\\lg x$, som måste vara positivt.
+
+Kontroll: $x = 10\\,000$ ger VL $= 4^2 = 16$ och HL $= \\lg 10^{12} + 4 = 12 + 4 = 16$. $x = 0{,}1$ ger VL $= (-1)^2 = 1$ och HL $= \\lg 10^{-3} + 4 = -3 + 4 = 1$.
+
+**Svar:** $x = 0{,}1$ eller $x = 10\\,000$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $\\lg x + \\lg(k - x) = \\lg 4$ innehåller konstanten $k$.<br>Undersök hur antalet lösningar beror på värdet av $k$.`,
+            solution: `**Villkor.** Båda logaritmerna måste vara definierade, så $x > 0$ och $k - x > 0$, det vill säga
+
+$$ 0 < x < k $$
+
+Om $k \\leq 0$ finns inget $x$ som uppfyller villkoret, och ekvationen saknar lösning.
+
+**En logaritm i varje led.** Första logaritmlagen slår ihop VL:
+
+$$ \\lg x(k - x) = \\lg 4 $$
+
+Logaritmfunktionen stryks:
+
+$$ x(k - x) = 4 $$
+
+$$ kx - x^2 = 4 $$
+
+Addera $x^2$ och subtrahera $kx$ i båda led:
+
+$$ x^2 - kx + 4 = 0 $$
+
+*pq*-formeln med $p = -k$ och $q = 4$:
+
+$$ x = \\frac{k}{2} \\pm \\sqrt{\\frac{k^2}{4} - 4} $$
+
+**Antalet rötter till andragradsekvationen** avgörs av uttrycket under rottecknet:
+
+- $\\dfrac{k^2}{4} - 4 > 0$, alltså $k^2 > 16$: två rötter.
+- $\\dfrac{k^2}{4} - 4 = 0$, alltså $k = 4$ eller $k = -4$: en rot, $x = \\dfrac{k}{2}$.
+- $k^2 < 16$: inga reella rötter.
+
+**Pröva rötterna mot villkoret** $0 < x < k$ när $k \\geq 4$. Rötterna ligger symmetriskt kring mittpunkten $\\dfrac{k}{2}$, som ligger mitt i intervallet $0 < x < k$. Avståndet från mittpunkten till rötterna är
+
+$$ \\sqrt{\\frac{k^2}{4} - 4} < \\sqrt{\\frac{k^2}{4}} = \\frac{k}{2} $$
+
+Rötterna ligger alltså närmare mittpunkten än $\\dfrac{k}{2}$, och därmed hamnar båda innanför intervallet $0 < x < k$. Båda rötterna uppfyller villkoret. (Kontroll med $k = 5$: rötterna blir 1 och 4, och $\\lg 1 + \\lg 4 = \\lg 4$ samt $\\lg 4 + \\lg 1 = \\lg 4$.)
+
+Fallet $k = -4$ ger roten $x = -2$, som inte uppfyller $x > 0$, och fallet $k < -4$ faller bort eftersom $k \\leq 0$ saknar lösningar.
+
+**Sammanställning.**
+
+| Värde på $k$ | Antal lösningar |
+|---|---|
+| $k > 4$ | två |
+| $k = 4$ | en, $x = 2$ |
+| $k < 4$ | ingen |
+
+**Svar:** Ekvationen har två lösningar om $k > 4$, en lösning ($x = 2$) om $k = 4$ och ingen lösning om $k < 4$.`,
+        },
     ],
 
     // ─────────────────────────────────────────────────────────────────
@@ -149579,7 +151671,7 @@ $$ 40 = 4x \\iff x = 10 $$
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            question: `I modellen $y = C \\cdot a^x$ — vad står $a$ för?`,
+            question: `Vad står $a$ för i modellen $y = C \\cdot a^x$?`,
             choices: [
                 `Nya värdet`,
                 `Startvärdet`,
@@ -149611,7 +151703,7 @@ $$ y = 5\\,000 \\cdot 1{,}03^{10} = 5\\,000 \\cdot 1{,}3439\\ldots \\approx 6\\,
                 `Multiplicera båda led med x`,
             ],
             correct: 0,
-            solution: `Variabeln sitter i exponenten — logaritmering plus tredje logaritmlagen tar ner den:
+            solution: `Variabeln sitter i exponenten. Logaritmering och tredje logaritmlagen tar ner den:
 
 $$ \\lg 1{,}2 = x \\cdot \\lg 1{,}023 \\iff x = \\frac{\\lg 1{,}2}{\\lg 1{,}023} \\approx 8{,}02 $$
 
@@ -149639,7 +151731,7 @@ $$ x = \\frac{\\lg 2}{\\lg 1{,}05} \\approx 14{,}2 $$
 **Svar:** Efter cirka 14,2 år.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En bil är värd 240 000 kr och tappar 15 % av värdet varje år. Efter hur många år är värdet under 100 000 kr? Svara med en decimal.`,
             answer: { value: 5.4, unit: 'år', tol: 0.2 },
             solution: `Minskning med 15 % ger förändringsfaktorn 0,85:
@@ -149658,10 +151750,10 @@ $$ x = \\frac{\\lg(100/240)}{\\lg 0{,}85} \\approx 5{,}4 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En bakteriekultur växer med 8 % per timme. Hur lång tid tar det innan kulturen har vuxit med **50 %**? Svara i timmar med en decimal.`,
             answer: { value: 5.3, unit: 'h', tol: 0.15 },
-            solution: `Nyckelinsikten: "vuxit med 50 %" betyder att nya värdet är 1,5 gånger startvärdet — inte 50 % av det.
+            solution: `Nyckelinsikten: "vuxit med 50 %" betyder att nya värdet är 1,5 gånger startvärdet, inte 50 % av det.
 
 $$ 1{,}5C = C \\cdot 1{,}08^x $$
 
@@ -149675,6 +151767,831 @@ $$ x = \\frac{\\lg 1{,}5}{\\lg 1{,}08} = 5{,}268\\ldots \\approx 5{,}3 $$
 
 **Svar:** Efter cirka 5,3 timmar.`,
         },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `En patient får en dos på $400\\ \\mathrm{mg}$ av ett läkemedel. Mängden läkemedel i blodet minskar sedan med 12 % per timme. Vilken ekvation ger tiden $x$ timmar tills $100\\ \\mathrm{mg}$ återstår?`,
+            choices: [
+                `$100 = 400 \\cdot 1{,}12^x$`,
+                `$100 = 400 \\cdot 0{,}88^x$`,
+                `$100 = 400 \\cdot 0{,}12^x$`,
+                `$400 = 100 \\cdot 0{,}88^x$`,
+            ],
+            correct: 1,
+            solution: `Vi använder modellen $y = C \\cdot a^x$.
+
+- Startvärdet är dosen: $C = 400$.
+- Nya värdet är det som ska återstå: $y = 100$.
+- En minskning med 12 % betyder att 88 % finns kvar efter varje timme, så förändringsfaktorn är $a = 1 - 0{,}12 = 0{,}88$.
+
+Insättning i modellen ger
+
+$$ 100 = 400 \\cdot 0{,}88^x $$
+
+Faktorn 1,12 hör till en ökning med 12 %, och 0,12 skulle betyda att bara 12 % finns kvar efter varje timme. I den sista ekvationen har startvärdet och nya värdet bytt plats.
+
+(Löser man ekvationen får man $x = \\dfrac{\\lg 0{,}25}{\\lg 0{,}88} \\approx 10{,}8$, alltså knappt 11 timmar.)
+
+**Svar:** $100 = 400 \\cdot 0{,}88^x$`,
+        },
+        {
+            level: 1,
+            question: `I ett naturreservat finns $2\\,400$ häckande fåglar. Antalet ökar med 6 % per år. Efter hur många år har antalet ökat till $4\\,000$ fåglar? Svara med en decimal.`,
+            answer: { value: 8.8, unit: 'år', tol: 0.1 },
+            solution: `Antalet ökar med samma procent varje år, så vi använder modellen
+
+$$ y = C \\cdot a^x $$
+
+där
+
+$$
+\\left[ \\begin{array}{l}
+y = 4\\,000 \\\\
+C = 2\\,400 \\\\
+a = 1{,}06
+\\end{array} \\right.
+$$
+
+Insättning ger
+
+$$ 4\\,000 = 2\\,400 \\cdot 1{,}06^x $$
+
+Vi dividerar båda led med 2 400:
+
+$$ \\frac{4\\,000}{2\\,400} = 1{,}06^x $$
+
+Vi logaritmerar båda led:
+
+$$ \\lg \\frac{4\\,000}{2\\,400} = \\lg 1{,}06^x $$
+
+Tredje logaritmlagen flyttar ned exponenten:
+
+$$ \\lg \\frac{4\\,000}{2\\,400} = x \\cdot \\lg 1{,}06 $$
+
+Division med $\\lg 1{,}06$ i båda led ger
+
+$$ x = \\frac{\\lg \\dfrac{4\\,000}{2\\,400}}{\\lg 1{,}06} = 8{,}766\\ldots \\approx 8{,}8 $$
+
+**Svar:** Efter cirka 8,8 år.`,
+        },
+        {
+            level: 1,
+            question: `Antalet bakterier i en odling beskrivs av modellen $y = 500 \\cdot 1{,}35^x$, där $x$ är tiden i timmar.<br>a) Vad betyder talen 500 och 1,35 i modellen?<br>b) Efter hur lång tid är antalet bakterier $10\\,000$? Svara i timmar med en decimal.`,
+            answer: { value: 10.0, unit: 'h', tol: 0.1 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 10.0, unit: 'h', tol: 0.1, etikett: 'tid' },
+            ],
+            solution: `**a)** I modellen $y = C \\cdot a^x$ är $C$ startvärdet och $a$ förändringsfaktorn. Här är $C = 500$, alltså fanns det 500 bakterier när mätningen började. Förändringsfaktorn är $a = 1{,}35 = 1 + 0{,}35$, så antalet ökar med 35 % varje timme.
+
+**Svar:** Det fanns 500 bakterier från början, och antalet ökar med 35 % per timme.
+
+**b)** Vi sätter $y = 10\\,000$:
+
+$$ 10\\,000 = 500 \\cdot 1{,}35^x $$
+
+Vi dividerar båda led med 500:
+
+$$ 20 = 1{,}35^x $$
+
+Vi logaritmerar båda led:
+
+$$ \\lg 20 = \\lg 1{,}35^x $$
+
+Tredje logaritmlagen ger
+
+$$ \\lg 20 = x \\cdot \\lg 1{,}35 $$
+
+Division med $\\lg 1{,}35$ i båda led ger
+
+$$ x = \\frac{\\lg 20}{\\lg 1{,}35} = 9{,}982\\ldots \\approx 10{,}0 $$
+
+**Svar:** Efter cirka 10,0 timmar.`,
+        },
+        {
+            level: 1,
+            question: `Diagrammet visar hur antalet fruktflugor $y$ i en burk ökar med tiden $x$ veckor. Antalet ökar exponentiellt.
+
+${makeDiagram({
+    xMin: 0, xMax: 4.4, yMin: 0, yMax: 1100,
+    xTicks: [0, 1, 2, 3, 4],
+    yTicks: [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100],
+    xLabel: '<tspan font-style="italic">x</tspan> (veckor)',
+    yLabel: '<tspan font-style="italic">y</tspan> (antal)',
+    paths: [{ color: '#2f6fae', points: Array.from({ length: 84 }, (_, i) => [i * 0.05, 200 * Math.pow(1.5, i * 0.05)]) }],
+})}
+a) Avläs startvärdet och antalet efter en vecka, och bestäm en modell på formen $y = C \\cdot a^x$.<br>b) Bestäm algebraiskt när antalet fruktflugor är $1\\,000$. Svara i veckor med en decimal.`,
+            answer: { value: 4.0, unit: 'veckor', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 200, unit: '', etikett: '$C =$' },
+                { del: 'a', value: 1.5, unit: '', tol: 0.01, etikett: '$a =$' },
+                { del: 'b', value: 4.0, unit: 'veckor', tol: 0.1, etikett: 'tid' },
+            ],
+            solution: `**a)** Grafen skär $y$-axeln vid 200, så startvärdet är $C = 200$. Efter en vecka avläser vi $y = 300$. Förändringsfaktorn är kvoten mellan värdet efter en vecka och startvärdet:
+
+$$ a = \\frac{300}{200} = 1{,}5 $$
+
+**Svar:** $y = 200 \\cdot 1{,}5^x$
+
+**b)** Vi sätter $y = 1\\,000$:
+
+$$ 1\\,000 = 200 \\cdot 1{,}5^x $$
+
+Vi dividerar båda led med 200:
+
+$$ 5 = 1{,}5^x $$
+
+Vi logaritmerar båda led:
+
+$$ \\lg 5 = \\lg 1{,}5^x $$
+
+Tredje logaritmlagen ger
+
+$$ \\lg 5 = x \\cdot \\lg 1{,}5 $$
+
+Division med $\\lg 1{,}5$ i båda led ger
+
+$$ x = \\frac{\\lg 5}{\\lg 1{,}5} = 3{,}969\\ldots \\approx 4{,}0 $$
+
+Det stämmer med grafen, som når 1 000 strax före $x = 4$.
+
+**Svar:** Efter cirka 4,0 veckor.`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `En skog växer så att virkesvolymen ökar med 2,5 % per år. Vilket uttryck ger antalet år tills virkesvolymen har ökat med 40 %?`,
+            choices: [
+                `$\\dfrac{\\lg 0{,}4}{\\lg 0{,}025}$`,
+                `$\\dfrac{\\lg 40}{\\lg 2{,}5}$`,
+                `$\\dfrac{\\lg 1{,}4}{\\lg 1{,}25}$`,
+                `$\\dfrac{\\lg 1{,}4}{\\lg 1{,}025}$`,
+            ],
+            correct: 3,
+            solution: `Kalla startvolymen $C$. En ökning med 2,5 % per år ger förändringsfaktorn $a = 1{,}025$. Har volymen ökat med 40 % är den nya volymen $1{,}4C$, inte $0{,}4C$:
+
+$$ 1{,}4C = C \\cdot 1{,}025^x $$
+
+Vi dividerar båda led med $C$, så startvolymen försvinner:
+
+$$ 1{,}4 = 1{,}025^x $$
+
+Vi logaritmerar båda led:
+
+$$ \\lg 1{,}4 = \\lg 1{,}025^x $$
+
+Tredje logaritmlagen ger
+
+$$ \\lg 1{,}4 = x \\cdot \\lg 1{,}025 $$
+
+Division med $\\lg 1{,}025$ i båda led ger
+
+$$ x = \\frac{\\lg 1{,}4}{\\lg 1{,}025} \\approx 13{,}6 $$
+
+Uttrycket med 1,25 blandar ihop 2,5 % med 25 %, och de två första uttrycken räknar med procentsatserna i stället för förändringsfaktorerna.
+
+**Svar:** $\\dfrac{\\lg 1{,}4}{\\lg 1{,}025}$`,
+        },
+        {
+            level: 2,
+            question: `Ett hus köptes för $2\\,100\\,000$ kr år 2015 och såldes för $3\\,400\\,000$ kr år 2025. Anta att husets värde har ökat med lika många procent varje år.<br>a) Med hur många procent har värdet ökat per år? Svara med en decimal.<br>b) Anta att värdet fortsätter att öka på samma sätt. Under vilket år passerar husets värde $4\\,000\\,000$ kr?`,
+            answer: { value: 4.9, unit: '%', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 4.9, unit: '%', tol: 0.1, etikett: 'ökning per år' },
+                { del: 'b', value: 2028, unit: '', etikett: 'år' },
+            ],
+            solution: `**a)** Vi räknar tiden $x$ i år från 2015 och använder modellen $y = C \\cdot a^x$ med $C = 2\\,100\\,000$. År 2025 är $x = 10$ och $y = 3\\,400\\,000$:
+
+$$ 3\\,400\\,000 = 2\\,100\\,000 \\cdot a^{10} $$
+
+Vi dividerar båda led med 2 100 000:
+
+$$ \\frac{3\\,400\\,000}{2\\,100\\,000} = a^{10} $$
+
+Vi upphöjer båda led till $\\dfrac{1}{10}$:
+
+$$ a = \\left(\\frac{3\\,400\\,000}{2\\,100\\,000}\\right)^{1/10} = 1{,}04936\\ldots $$
+
+Förändringsfaktorn 1,049 betyder en ökning med 4,9 % per år.
+
+**Svar:** Med cirka 4,9 % per år.
+
+**b)** Vi sätter $y = 4\\,000\\,000$ och använder det oavrundade värdet på $a$:
+
+$$ 4\\,000\\,000 = 2\\,100\\,000 \\cdot a^x $$
+
+Vi dividerar båda led med 2 100 000:
+
+$$ \\frac{4\\,000\\,000}{2\\,100\\,000} = a^x $$
+
+Vi logaritmerar båda led och använder tredje logaritmlagen:
+
+$$ \\lg \\frac{4\\,000\\,000}{2\\,100\\,000} = x \\cdot \\lg a $$
+
+Division med $\\lg a$ i båda led ger
+
+$$ x = \\frac{\\lg \\dfrac{4\\,000\\,000}{2\\,100\\,000}}{\\lg 1{,}04936\\ldots} = 13{,}37\\ldots $$
+
+Värdet passerar alltså 4 000 000 kr drygt 13 år efter 2015, det vill säga en bit in i år 2028 (2015 + 13 = 2028).
+
+Rimlighet: 4 000 000 kr är bara lite mer än 3 400 000 kr, så det bör ta ett fåtal år efter 2025.
+
+**Svar:** Under år 2028.`,
+        },
+        {
+            level: 2,
+            question: `Elin har $30\\,000$ kr på ett konto med årsräntan 1,5 %. Omar har $22\\,000$ kr på ett konto med årsräntan 4,0 %. Ingen av dem sätter in eller tar ut några pengar, och räntan betalas ut i slutet av varje år. Efter hur många år har Omar för första gången mer pengar än Elin?`,
+            answer: { value: 13, unit: 'år' },
+            solution: `Efter $x$ år har Elin $30\\,000 \\cdot 1{,}015^x$ kr och Omar $22\\,000 \\cdot 1{,}04^x$ kr. Vi tar reda på när beloppen är lika stora:
+
+$$ 22\\,000 \\cdot 1{,}04^x = 30\\,000 \\cdot 1{,}015^x $$
+
+Vi dividerar båda led med $22\\,000 \\cdot 1{,}015^x$:
+
+$$ \\frac{1{,}04^x}{1{,}015^x} = \\frac{30\\,000}{22\\,000} $$
+
+Potenserna har samma exponent, så kvoten kan skrivas som en potens:
+
+$$ \\left(\\frac{1{,}04}{1{,}015}\\right)^x = \\frac{30\\,000}{22\\,000} $$
+
+Vi logaritmerar båda led och använder tredje logaritmlagen:
+
+$$ x \\cdot \\lg \\frac{1{,}04}{1{,}015} = \\lg \\frac{30\\,000}{22\\,000} $$
+
+Division med $\\lg \\dfrac{1{,}04}{1{,}015}$ i båda led ger
+
+$$ x = \\frac{\\lg \\dfrac{30\\,000}{22\\,000}}{\\lg \\dfrac{1{,}04}{1{,}015}} = 12{,}74\\ldots $$
+
+Räntan betalas bara ut en gång om året, så Omar går om först vid utbetalningen efter 13 år.
+
+Kontroll: efter 12 år har Elin cirka 35 869 kr och Omar 35 223 kr. Efter 13 år har Elin cirka 36 407 kr och Omar 36 632 kr. Stämmer.
+
+**Svar:** Efter 13 år.`,
+        },
+        {
+            level: 2,
+            question: `Det radioaktiva ämnet kobolt-60 har halveringstiden 5,3 år. Det betyder att hälften av ämnet återstår efter 5,3 år.<br>a) Med hur många procent minskar mängden kobolt-60 per år? Svara med en decimal.<br>b) Hur lång tid tar det innan bara 10 % av den ursprungliga mängden återstår? Svara i år med en decimal.`,
+            answer: { value: 17.6, unit: 'år', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 12.3, unit: '%', tol: 0.1, etikett: 'minskning per år' },
+                { del: 'b', value: 17.6, unit: 'år', tol: 0.1, etikett: 'tid' },
+            ],
+            solution: `**a)** Kalla startmängden $C$ och förändringsfaktorn per år $a$. Efter 5,3 år återstår hälften:
+
+$$ 0{,}5C = C \\cdot a^{5{,}3} $$
+
+Vi dividerar båda led med $C$:
+
+$$ 0{,}5 = a^{5{,}3} $$
+
+Vi upphöjer båda led till $\\dfrac{1}{5{,}3}$:
+
+$$ a = 0{,}5^{1/5{,}3} = 0{,}87740\\ldots $$
+
+Varje år återstår 87,7 % av mängden, så mängden minskar med $100 - 87{,}7 = 12{,}3$ procent.
+
+**Svar:** Med cirka 12,3 % per år.
+
+**b)** Att 10 % återstår betyder $y = 0{,}1C$:
+
+$$ 0{,}1C = C \\cdot a^x $$
+
+Vi dividerar båda led med $C$:
+
+$$ 0{,}1 = a^x $$
+
+Vi logaritmerar båda led och använder tredje logaritmlagen:
+
+$$ \\lg 0{,}1 = x \\cdot \\lg a $$
+
+Division med $\\lg a$ i båda led ger, med det oavrundade värdet på $a$,
+
+$$ x = \\frac{\\lg 0{,}1}{\\lg 0{,}87740\\ldots} = 17{,}60\\ldots \\approx 17{,}6 $$
+
+Rimlighet: efter tre halveringstider, 15,9 år, återstår en åttondel, alltså 12,5 %, och efter fyra, 21,2 år, återstår 6,25 %. Tiden 17,6 år ligger mellan dem.
+
+**Svar:** Efter cirka 17,6 år.`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar antalet användare av en ny app några månader efter lanseringen.
+
+| Månader efter lanseringen | 0 | 2 | 4 |
+|---|---|---|---|
+| Antal användare | 1 200 | 1 728 | 2 488 |
+
+a) Antalet användare ökar exponentiellt. Med hur många procent ökar antalet per månad?<br>b) Hur lång tid efter lanseringen når appen $20\\,000$ användare om ökningen fortsätter på samma sätt? Svara i månader med en decimal.`,
+            answer: { value: 15.4, unit: 'månader', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 20, unit: '%', tol: 0.5, etikett: 'ökning per månad' },
+                { del: 'b', value: 15.4, unit: 'månader', tol: 0.1, etikett: 'tid' },
+            ],
+            solution: `**a)** Vi använder modellen $y = C \\cdot a^x$, där $x$ är antalet månader. Startvärdet är $C = 1\\,200$. Efter 2 månader är antalet 1 728:
+
+$$ 1\\,728 = 1\\,200 \\cdot a^2 $$
+
+Vi dividerar båda led med 1 200:
+
+$$ 1{,}44 = a^2 $$
+
+Förändringsfaktorn är positiv, så
+
+$$ a = \\sqrt{1{,}44} = 1{,}2 $$
+
+Kontroll mot tabellens sista värde: $1\\,200 \\cdot 1{,}2^4 = 2\\,488{,}32 \\approx 2\\,488$. Stämmer.
+
+Förändringsfaktorn 1,2 betyder en ökning med 20 % per månad.
+
+**Svar:** Med 20 % per månad.
+
+**b)** Vi sätter $y = 20\\,000$:
+
+$$ 20\\,000 = 1\\,200 \\cdot 1{,}2^x $$
+
+Vi dividerar båda led med 1 200:
+
+$$ \\frac{20\\,000}{1\\,200} = 1{,}2^x $$
+
+Vi logaritmerar båda led och använder tredje logaritmlagen:
+
+$$ \\lg \\frac{20\\,000}{1\\,200} = x \\cdot \\lg 1{,}2 $$
+
+Division med $\\lg 1{,}2$ i båda led ger
+
+$$ x = \\frac{\\lg \\dfrac{20\\,000}{1\\,200}}{\\lg 1{,}2} = 15{,}43\\ldots \\approx 15{,}4 $$
+
+**Svar:** Efter cirka 15,4 månader.`,
+        },
+        {
+            level: 2,
+            question: `En elcykel tappar i värde med lika många procent varje år. Tre år efter köpet är den värd $12\\,500$ kr, och sju år efter köpet är den värd $9\\,800$ kr.<br>a) Vad kostade cykeln när den var ny? Svara i hela hundratal kronor.<br>b) Hur många år efter köpet är cykeln värd hälften av nypriset? Svara med en decimal.`,
+            answer: { value: 11.4, unit: 'år', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 15000, unit: 'kr', tol: 50, etikett: 'nypris' },
+                { del: 'b', value: 11.4, unit: 'år', tol: 0.1, etikett: 'tid' },
+            ],
+            solution: `Vi låter $x$ vara tiden i år efter köpet och använder modellen $y = C \\cdot a^x$, där $C$ är nypriset. De två värdena ger ett ekvationssystem:
+
+$$
+\\begin{cases}
+12\\,500 = C \\cdot a^3 & (1) \\\\
+9\\,800 = C \\cdot a^7 & (2)
+\\end{cases}
+$$
+
+**a)** Vi dividerar ekvation (2) med ekvation (1). Då försvinner $C$, och potenslagarna ger $\\dfrac{a^7}{a^3} = a^4$:
+
+$$ \\frac{9\\,800}{12\\,500} = a^4 $$
+
+$$ 0{,}784 = a^4 $$
+
+Förändringsfaktorn är positiv, så vi upphöjer båda led till $\\dfrac{1}{4}$:
+
+$$ a = 0{,}784^{1/4} = 0{,}94097\\ldots $$
+
+Ur ekvation (1), $12\\,500 = C \\cdot a^3$, fås
+
+$$ C = \\frac{12\\,500}{a^3} = \\frac{12\\,500}{0{,}94097\\ldots^3} = 15\\,002{,}8\\ldots \\approx 15\\,000 $$
+
+**Svar:** Cirka 15 000 kr.
+
+**b)** Hälften av nypriset är $0{,}5C$:
+
+$$ 0{,}5C = C \\cdot a^x $$
+
+Vi dividerar båda led med $C$. Tiden beror alltså inte på nypriset:
+
+$$ 0{,}5 = a^x $$
+
+Vi logaritmerar båda led och använder tredje logaritmlagen:
+
+$$ \\lg 0{,}5 = x \\cdot \\lg a $$
+
+Division med $\\lg a$ i båda led ger, med det oavrundade värdet på $a$,
+
+$$ x = \\frac{\\lg 0{,}5}{\\lg 0{,}94097\\ldots} = 11{,}39\\ldots \\approx 11{,}4 $$
+
+Rimlighet: värdet sjunker med knappt 6 % per år. Efter 7 år är det 9 800 kr, alltså ungefär 65 % av nypriset, så hälften bör nås några år senare.
+
+**Svar:** Efter cirka 11,4 år.`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `En storhet växer exponentiellt och fördubblas på tiden $T$ år.<br>a) Visa att tiden tills storheten har tiodubblats är $\\dfrac{T}{\\lg 2}$ år.<br>b) Ett belopp på ett konto fördubblas på 6,0 år. Hur lång tid tar det innan beloppet har tiodubblats? Svara i år med en decimal.`,
+            answer: { value: 19.9, unit: 'år', tol: 0.1 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 19.9, unit: 'år', tol: 0.1, etikett: 'tid' },
+            ],
+            solution: `**a)** Kalla startvärdet $C$ och förändringsfaktorn per år $a$, så att storheten efter $x$ år är $y = C \\cdot a^x$.
+
+Fördubblingen på tiden $T$ ger
+
+$$ 2C = C \\cdot a^T $$
+
+Vi dividerar båda led med $C$ och logaritmerar:
+
+$$ \\lg 2 = \\lg a^T $$
+
+Tredje logaritmlagen ger
+
+$$ \\lg 2 = T \\cdot \\lg a \\quad (1) $$
+
+Låt $t$ vara tiden tills storheten har tiodubblats:
+
+$$ 10C = C \\cdot a^t $$
+
+Vi dividerar båda led med $C$ och logaritmerar. Eftersom $\\lg 10 = 1$ blir det
+
+$$ 1 = t \\cdot \\lg a \\quad (2) $$
+
+Ur ekvation (1), $\\lg 2 = T \\cdot \\lg a$, fås
+
+$$ \\lg a = \\frac{\\lg 2}{T} $$
+
+Detta i ekvation (2), $1 = t \\cdot \\lg a$, ger
+
+$$ 1 = t \\cdot \\frac{\\lg 2}{T} $$
+
+Vi multiplicerar båda led med $\\dfrac{T}{\\lg 2}$:
+
+$$ t = \\frac{T}{\\lg 2} $$
+
+Varken startvärdet $C$ eller förändringsfaktorn $a$ finns kvar, så sambandet gäller för varje exponentiell ökning. Eftersom $\\dfrac{1}{\\lg 2} \\approx 3{,}32$ tar en tiodubbling ungefär 3,3 gånger så lång tid som en fördubbling.
+
+**b)** Med $T = 6{,}0$ år ger formeln från a)
+
+$$ t = \\frac{6{,}0}{\\lg 2} = 19{,}93\\ldots \\approx 19{,}9 $$
+
+Rimlighet: tre fördubblingar, 18 år, ger 8 gånger beloppet och fyra fördubblingar, 24 år, ger 16 gånger. Tiodubblingen ska alltså ske mellan 18 och 24 år.
+
+**Svar:** Efter cirka 19,9 år.`,
+        },
+        {
+            level: 3,
+            question: `Antalet celler $y$ i en odling växer exponentiellt med tiden $x$ timmar. I stället för $y$ har man ritat $\\lg y$ i diagrammet, och då blir grafen en rät linje.
+
+${makeDiagram({
+    xMin: 0, xMax: 32, yMin: 0, yMax: 3.6,
+    xTicks: [0, 5, 10, 15, 20, 25, 30],
+    yTicks: [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8, 3.2, 3.6],
+    xLabel: '<tspan font-style="italic">x</tspan> (h)',
+    yLabel: 'lg <tspan font-style="italic">y</tspan>',
+    paths: [{ color: '#2f6fae', points: [[0, 2.0], [30, 3.2]] }],
+})}
+a) Bestäm en modell på formen $y = C \\cdot a^x$.<br>b) Med hur många procent ökar antalet celler per timme? Svara med en decimal.<br>c) Efter hur lång tid är antalet celler $1\\,000$? Svara i timmar.`,
+            answer: { value: 25, unit: 'h', tol: 0.2 },
+            delsvar: [
+                { del: 'a', value: 100, unit: '', etikett: '$C =$' },
+                { del: 'a', value: 1.096, unit: '', tol: 0.002, etikett: '$a =$' },
+                { del: 'b', value: 9.6, unit: '%', tol: 0.1, etikett: 'ökning per timme' },
+                { del: 'c', value: 25, unit: 'h', tol: 0.2, etikett: 'tid' },
+            ],
+            solution: `**a)** Linjen går genom $(0;\\ 2{,}0)$ och $(10;\\ 2{,}4)$. Dess riktningskoefficient är
+
+$$ k = \\frac{2{,}4 - 2{,}0}{10 - 0} = 0{,}04 $$
+
+och den skär den lodräta axeln i 2,0. Linjens ekvation är alltså
+
+$$ \\lg y = 2{,}0 + 0{,}04x $$
+
+Vi använder definitionen av tiologaritmen, $\\lg y = b \\iff y = 10^b$:
+
+$$ y = 10^{2{,}0 + 0{,}04x} $$
+
+Potenslagarna delar upp exponenten:
+
+$$ y = 10^{2{,}0} \\cdot 10^{0{,}04x} = 10^{2{,}0} \\cdot \\left(10^{0{,}04}\\right)^x $$
+
+Med $10^{2{,}0} = 100$ och $10^{0{,}04} = 1{,}09647\\ldots$ blir modellen
+
+$$ y = 100 \\cdot 1{,}096^x $$
+
+**Svar:** $y = 100 \\cdot 1{,}096^x$
+
+**b)** Förändringsfaktorn är $a = 1{,}0965$, vilket betyder en ökning med 9,6 % per timme.
+
+**Svar:** Med cirka 9,6 % per timme.
+
+**c)** $y = 1\\,000$ betyder att $\\lg y = \\lg 1\\,000 = 3$. Detta i linjens ekvation, $\\lg y = 2{,}0 + 0{,}04x$, ger
+
+$$ 3 = 2{,}0 + 0{,}04x $$
+
+Vi subtraherar 2,0 från båda led:
+
+$$ 1 = 0{,}04x $$
+
+Division med 0,04 i båda led ger
+
+$$ x = 25 $$
+
+Kontroll i modellen: $100 \\cdot 10^{0{,}04 \\cdot 25} = 100 \\cdot 10^{1} = 1\\,000$. Stämmer.
+
+**Svar:** Efter 25 timmar.`,
+        },
+        {
+            level: 3,
+            question: `Ljudnivån $L$ i decibel (dB) beräknas med formeln $L = 10 \\cdot \\lg \\dfrac{I}{I_0}$, där $I$ är ljudets intensitet och $I_0$ en fast referensintensitet. När flera ljudkällor hörs samtidigt adderas deras intensiteter.
+
+I en verkstad ger en maskin ljudnivån 82 dB. Bestäm det minsta antalet likadana maskiner som måste vara igång samtidigt för att ljudnivån ska bli högre än 90 dB.`,
+            answer: { value: 7, unit: 'maskiner' },
+            solution: `Kalla intensiteten från en maskin $I_1$. En maskin ger
+
+$$ 82 = 10 \\cdot \\lg \\frac{I_1}{I_0} \\quad (1) $$
+
+Med $n$ maskiner igång är intensiteten $n \\cdot I_1$, och ljudnivån blir
+
+$$ L = 10 \\cdot \\lg \\frac{n \\cdot I_1}{I_0} $$
+
+Första logaritmlagen delar upp logaritmen av produkten:
+
+$$ L = 10 \\cdot \\lg n + 10 \\cdot \\lg \\frac{I_1}{I_0} $$
+
+Den sista termen är enligt ekvation (1), $82 = 10 \\cdot \\lg \\dfrac{I_1}{I_0}$, lika med 82:
+
+$$ L = 82 + 10 \\cdot \\lg n $$
+
+Referensintensiteten behövs alltså inte. Ljudnivån ska vara högre än 90 dB:
+
+$$ 82 + 10 \\cdot \\lg n > 90 $$
+
+Vi subtraherar 82 från båda led:
+
+$$ 10 \\cdot \\lg n > 8 $$
+
+Division med 10 i båda led ger
+
+$$ \\lg n > 0{,}8 $$
+
+Funktionen $10^x$ är växande, så olikheten behåller sin riktning:
+
+$$ n > 10^{0{,}8} = 6{,}30\\ldots $$
+
+Antalet maskiner är ett heltal, så det minsta antalet är 7.
+
+Kontroll: 6 maskiner ger $82 + 10 \\cdot \\lg 6 \\approx 89{,}8$ dB och 7 maskiner ger $82 + 10 \\cdot \\lg 7 \\approx 90{,}5$ dB.
+
+**Svar:** Minst 7 maskiner.`,
+        },
+        {
+            level: 3,
+            question: `Halten av ett miljögift i en sjö minskar med $p$ % per år. Myndigheterna kräver att halten ska ha halverats inom 10 år.<br>a) Bestäm det minsta värdet på $p$ som uppfyller kravet. Svara med en decimal.<br>b) En kollega påstår att om halten i stället minskar med $2p$ % per år, så tar det hälften så lång tid för halten att halveras. Undersök om påståendet stämmer för alla värden på $p$ mellan 0 och 50.`,
+            answer: { value: 6.7, unit: '%', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 6.7, unit: '%', tol: 0.1, etikett: '$p$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kalla halten från början $C$. Förändringsfaktorn per år är $a = 1 - \\dfrac{p}{100}$. Efter 10 år ska halten vara högst hälften av den ursprungliga:
+
+$$ C \\cdot a^{10} \\leq 0{,}5C $$
+
+Vi dividerar båda led med det positiva talet $C$:
+
+$$ a^{10} \\leq 0{,}5 $$
+
+Båda leden är positiva, och $\\lg$ är en växande funktion, så olikheten behåller sin riktning när vi logaritmerar:
+
+$$ 10 \\cdot \\lg a \\leq \\lg 0{,}5 $$
+
+Division med 10 i båda led ger
+
+$$ \\lg a \\leq \\frac{\\lg 0{,}5}{10} = -0{,}030103\\ldots $$
+
+Funktionen $10^x$ är också växande, så
+
+$$ a \\leq 10^{-0{,}030103\\ldots} = 0{,}93303\\ldots $$
+
+Förändringsfaktorn får alltså vara högst 0,93303, det vill säga minst $100 - 93{,}303 = 6{,}697$ procent av halten måste försvinna varje år. Vid exakt 6,697 % blir halten precis hälften efter 10 år, så $p$ måste avrundas uppåt för att kravet säkert ska uppfyllas.
+
+Kontroll: $0{,}933^{10} = 0{,}4999\\ldots$, som är mindre än 0,5.
+
+**Svar:** $p$ måste vara minst cirka 6,7.
+
+**b)** Kalla minskningen per år $p$ % och inför $q = \\dfrac{p}{100}$, där $0 < q < 0{,}5$ eftersom $2p$ ska vara mindre än 100. Förändringsfaktorn är då $1 - q$, och halveringstiden $T$ ges av
+
+$$ 0{,}5 = (1 - q)^T $$
+
+Vi logaritmerar båda led och använder tredje logaritmlagen:
+
+$$ \\lg 0{,}5 = T \\cdot \\lg(1 - q) $$
+
+Division med $\\lg(1 - q)$ i båda led ger halveringstiden
+
+$$ T_1 = \\frac{\\lg 0{,}5}{\\lg(1 - q)} \\quad (1) $$
+
+Vid minskningen $2p$ % är förändringsfaktorn $1 - 2q$, och på samma sätt blir halveringstiden
+
+$$ T_2 = \\frac{\\lg 0{,}5}{\\lg(1 - 2q)} \\quad (2) $$
+
+Ett exempel först. För $p = 10$ ger (1) $T_1 = \\dfrac{\\lg 0{,}5}{\\lg 0{,}9} \\approx 6{,}58$ år och (2) $T_2 = \\dfrac{\\lg 0{,}5}{\\lg 0{,}8} \\approx 3{,}11$ år. Hälften av 6,58 år är 3,29 år, så här stämmer påståendet inte. Ett exempel visar ändå inte vad som händer för andra värden på $p$, så vi jämför de två tiderna generellt.
+
+Kvadreringsregeln ger
+
+$$ (1 - q)^2 = 1 - 2q + q^2 $$
+
+Eftersom $q^2 > 0$ är alltså
+
+$$ (1 - q)^2 > 1 - 2q $$
+
+Båda leden är positiva och $\\lg$ är en växande funktion, så olikheten behåller sin riktning när vi logaritmerar. Med tredje logaritmlagen blir vänsterledet $2 \\cdot \\lg(1 - q)$:
+
+$$ 2 \\cdot \\lg(1 - q) > \\lg(1 - 2q) $$
+
+Båda leden är negativa, eftersom $1 - q$ och $1 - 2q$ ligger mellan 0 och 1. Högerledet är alltså ett negativt tal med större belopp än vänsterledet. Nämnaren i (2) har därför större belopp än nämnaren $2 \\cdot \\lg(1 - q)$ i
+
+$$ \\frac{T_1}{2} = \\frac{\\lg 0{,}5}{2 \\cdot \\lg(1 - q)} $$
+
+och täljaren $\\lg 0{,}5$ är densamma. En större nämnare ger en mindre kvot, så
+
+$$ T_2 < \\frac{T_1}{2} $$
+
+för varje $p$ mellan 0 och 50. Likhet skulle kräva $(1 - q)^2 = 1 - 2q$, alltså $q^2 = 0$, och det gäller bara när halten inte minskar alls.
+
+**Svar:** Påståendet stämmer inte. Med en fördubblad minskning per år tar halveringen alltid mindre än hälften så lång tid.`,
+        },
+        {
+            level: 3,
+            question: `Ett konto på sociala medier har 800 följare. Antalet följare ökar enligt modellen $y = 800 \\cdot 1{,}15^x$, där $x$ är tiden i månader.<br>a) Skriv om modellen så att tiden $t$ anges i år.<br>b) Med hur många procent ökar antalet följare per år enligt modellen? Svara i hela procent.<br>c) Efter hur många hela månader har kontot för första gången mer än $100\\,000$ följare?`,
+            answer: { value: 35, unit: 'månader' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 435, unit: '%', tol: 1, etikett: 'ökning per år' },
+                { del: 'c', value: 35, unit: 'månader', etikett: 'tid' },
+            ],
+            solution: `**a)** Ett år är 12 månader, så $x = 12t$. Insättning i modellen ger
+
+$$ y = 800 \\cdot 1{,}15^{12t} $$
+
+Potenslagen $a^{b \\cdot c} = \\left(a^b\\right)^c$ ger
+
+$$ y = 800 \\cdot \\left(1{,}15^{12}\\right)^t $$
+
+Med $1{,}15^{12} = 5{,}3502\\ldots$ blir modellen
+
+$$ y = 800 \\cdot 5{,}35^t $$
+
+**Svar:** $y = 800 \\cdot 5{,}35^t$
+
+**b)** Förändringsfaktorn per år är 5,35. Det betyder att antalet blir 5,35 gånger så stort på ett år, alltså en ökning med $5{,}35 - 1 = 4{,}35$, det vill säga 435 %. Att räkna $12 \\cdot 15 = 180$ % ger alldeles för lite, eftersom varje månads ökning räknas på det redan ökade antalet.
+
+**Svar:** Med cirka 435 % per år.
+
+**c)** Vi sätter $y = 100\\,000$ i den ursprungliga modellen:
+
+$$ 100\\,000 = 800 \\cdot 1{,}15^x $$
+
+Vi dividerar båda led med 800:
+
+$$ 125 = 1{,}15^x $$
+
+Vi logaritmerar båda led och använder tredje logaritmlagen:
+
+$$ \\lg 125 = x \\cdot \\lg 1{,}15 $$
+
+Division med $\\lg 1{,}15$ i båda led ger
+
+$$ x = \\frac{\\lg 125}{\\lg 1{,}15} = 34{,}54\\ldots $$
+
+Efter 34 hela månader är gränsen alltså ännu inte nådd, men efter 35 månader är den passerad.
+
+Kontroll: $800 \\cdot 1{,}15^{34} \\approx 92\\,644$ och $800 \\cdot 1{,}15^{35} \\approx 106\\,540$.
+
+Rimlighet: en exponentiell ökning på 15 % i månaden kan inte fortsätta hur länge som helst. Efter knappt tre år är modellen redan uppe i 100 000 följare, och den gäller bara så länge tillväxten håller i sig.
+
+**Svar:** Efter 35 månader.`,
+        },
+        {
+            level: 3,
+            question: `Två bakteriekulturer odlas sida vid sida. Kultur A har från början $1\\,000$ bakterier, och antalet ökar med 20 % per timme. Kultur B har från början $5\\,000$ bakterier, och antalet ökar med $p$ % per timme, där $p > 0$.<br>a) Undersök för vilka värden på $p$ kultur A någon gång får fler bakterier än kultur B.<br>b) Bestäm det största värdet på $p$ för vilket kultur A har hunnit ikapp kultur B inom 24 timmar. Svara med en decimal.`,
+            answer: { value: 12.2, unit: '', tol: 0.05 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 12.2, unit: '', tol: 0.05, etikett: '$p$' },
+            ],
+            solution: `Låt $x$ vara tiden i timmar och $b = 1 + \\dfrac{p}{100}$ förändringsfaktorn för kultur B. Antalet bakterier efter $x$ timmar är
+
+$$
+\\left[ \\begin{array}{l}
+A = 1\\,000 \\cdot 1{,}2^x \\\\
+B = 5\\,000 \\cdot b^x
+\\end{array} \\right.
+$$
+
+**a)** Kultur A har fler bakterier än B när
+
+$$ 1\\,000 \\cdot 1{,}2^x > 5\\,000 \\cdot b^x $$
+
+Vi dividerar båda led med det positiva talet $1\\,000 \\cdot b^x$:
+
+$$ \\frac{1{,}2^x}{b^x} > 5 $$
+
+Potenserna har samma exponent, så kvoten kan skrivas som en potens:
+
+$$ \\left(\\frac{1{,}2}{b}\\right)^x > 5 \\quad (1) $$
+
+Nu delar vi upp i två fall.
+
+- Om $p \\geq 20$ är $b \\geq 1{,}2$, så att $\\dfrac{1{,}2}{b} \\leq 1$. En potens av ett positivt tal som är högst 1 är aldrig större än 1 när $x \\geq 0$, så olikheten (1) gäller aldrig. Kultur A kommer aldrig ikapp.
+- Om $0 < p < 20$ är $\\dfrac{1{,}2}{b} > 1$. Då växer vänsterledet i (1) utan gräns när $x$ ökar, så förr eller senare blir det större än 5. Kultur A går då om kultur B.
+
+**Svar:** När $0 < p < 20$.
+
+**b)** Kultur A har hunnit ikapp inom 24 timmar om A har minst lika många bakterier som B efter 24 timmar. Samma omskrivning som till olikheten (1), $\\left(\\dfrac{1{,}2}{b}\\right)^x > 5$, ger då villkoret
+
+$$ \\left(\\frac{1{,}2}{b}\\right)^{24} \\geq 5 $$
+
+Båda leden är positiva och $\\lg$ är växande, så vi kan logaritmera båda led utan att olikheten vänder. Tredje logaritmlagen ger
+
+$$ 24 \\cdot \\lg \\frac{1{,}2}{b} \\geq \\lg 5 $$
+
+Division med 24 i båda led ger
+
+$$ \\lg \\frac{1{,}2}{b} \\geq \\frac{\\lg 5}{24} $$
+
+Funktionen $10^x$ är också växande, så
+
+$$ \\frac{1{,}2}{b} \\geq 10^{\\lg 5 / 24} = 1{,}06935\\ldots $$
+
+Vi multiplicerar båda led med det positiva talet $b$ och dividerar sedan båda led med 1,06935…:
+
+$$ b \\leq \\frac{1{,}2}{1{,}06935\\ldots} = 1{,}12216\\ldots $$
+
+Förändringsfaktorn får alltså vara högst 1,12216…, det vill säga $p$ får vara högst 12,216… Med en decimal är det största värdet 12,2, eftersom 12,3 är för stort.
+
+Kontroll efter 24 timmar: kultur A har $1\\,000 \\cdot 1{,}2^{24} \\approx 79\\,497$ bakterier. Med $p = 12{,}2$ har kultur B $5\\,000 \\cdot 1{,}122^{24} \\approx 79\\,213$, alltså färre, men med $p = 12{,}3$ har den $5\\,000 \\cdot 1{,}123^{24} \\approx 80\\,925$, alltså fler. Stämmer.
+
+**Svar:** $p = 12{,}2$`,
+        },
+        {
+            level: 3,
+            question: `En kopp kaffe har temperaturen 90 °C när den hälls upp i ett rum där temperaturen är 20 °C. Skillnaden mellan kaffets temperatur och rummets temperatur minskar med 4 % per minut. Kaffet är lagom att dricka när temperaturen ligger mellan 50 °C och 65 °C.<br>a) Hur lång tid efter att kaffet hälls upp blir det lagom att dricka? Svara i minuter med en decimal.<br>b) Under hur lång tid är kaffet lagom att dricka? Svara i minuter med en decimal.<br>c) Visa att svaret i b) inte beror på vilken temperatur kaffet har när det hälls upp, så länge den är högre än 65 °C.`,
+            answer: { value: 9.9, unit: 'min', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 10.8, unit: 'min', tol: 0.1, etikett: 'tid' },
+                { del: 'b', value: 9.9, unit: 'min', tol: 0.1, etikett: 'tid' },
+                { del: 'c' },
+            ],
+            solution: `Det är temperaturskillnaden, inte själva temperaturen, som minskar med samma procent varje minut. Modellen $y = C \\cdot a^x$ ska därför gälla skillnaden. Kalla skillnaden $D$ och tiden $x$ minuter. Från början är skillnaden $90 - 20 = 70$ grader, och förändringsfaktorn är $1 - 0{,}04 = 0{,}96$:
+
+$$ D = 70 \\cdot 0{,}96^x $$
+
+Kaffets temperatur är rummets temperatur plus skillnaden:
+
+$$ T = 20 + 70 \\cdot 0{,}96^x \\quad (1) $$
+
+**a)** Kaffet blir lagom att dricka när det har svalnat till 65 °C. Detta i (1), $T = 20 + 70 \\cdot 0{,}96^x$, ger
+
+$$ 65 = 20 + 70 \\cdot 0{,}96^x $$
+
+Vi subtraherar 20 från båda led:
+
+$$ 45 = 70 \\cdot 0{,}96^x $$
+
+Vi dividerar båda led med 70:
+
+$$ \\frac{45}{70} = 0{,}96^x $$
+
+Vi logaritmerar båda led och använder tredje logaritmlagen:
+
+$$ \\lg \\frac{45}{70} = x \\cdot \\lg 0{,}96 $$
+
+Division med $\\lg 0{,}96$ i båda led ger
+
+$$ x_1 = \\frac{\\lg \\dfrac{45}{70}}{\\lg 0{,}96} = 10{,}82\\ldots \\approx 10{,}8 $$
+
+**Svar:** Efter cirka 10,8 minuter.
+
+**b)** Kaffet slutar vara lagom när det har svalnat till 50 °C. Detta i (1), $T = 20 + 70 \\cdot 0{,}96^x$, ger
+
+$$ 50 = 20 + 70 \\cdot 0{,}96^x $$
+
+och på samma sätt som i a) blir det
+
+$$ x_2 = \\frac{\\lg \\dfrac{30}{70}}{\\lg 0{,}96} = 20{,}75\\ldots $$
+
+Kaffet är lagom att dricka under tiden
+
+$$ x_2 - x_1 = 20{,}75\\ldots - 10{,}82\\ldots = 9{,}93\\ldots \\approx 9{,}9 $$
+
+**Svar:** Under cirka 9,9 minuter.
+
+**c)** Låt skillnaden från början vara $D_0$ grader, där $D_0 > 45$ eftersom kaffet ska vara varmare än 65 °C. Då är $T = 20 + D_0 \\cdot 0{,}96^x$, och på samma sätt som i a) och b) fås
+
+$$ x_1 = \\frac{\\lg \\dfrac{45}{D_0}}{\\lg 0{,}96} \\qquad x_2 = \\frac{\\lg \\dfrac{30}{D_0}}{\\lg 0{,}96} $$
+
+Bråken har samma nämnare, så
+
+$$ x_2 - x_1 = \\frac{\\lg \\dfrac{30}{D_0} - \\lg \\dfrac{45}{D_0}}{\\lg 0{,}96} $$
+
+Andra logaritmlagen slår ihop täljaren till logaritmen av en kvot:
+
+$$ x_2 - x_1 = \\frac{\\lg \\left(\\dfrac{30}{D_0} \\cdot \\dfrac{D_0}{45}\\right)}{\\lg 0{,}96} = \\frac{\\lg \\dfrac{30}{45}}{\\lg 0{,}96} $$
+
+$D_0$ har förkortats bort, så tiden beror inte på starttemperaturen. Kontroll: $\\dfrac{\\lg \\frac{30}{45}}{\\lg 0{,}96} = 9{,}93\\ldots$, samma som i b).
+
+Det gäller eftersom kaffet alltid behöver svalna från 65 °C till 50 °C, alltså från skillnaden 45 grader till skillnaden 30 grader. Hur varmt kaffet var innan det nådde 65 °C påverkar bara när det händer, inte hur lång tid det tar.`,
+        },
     ],
 
     // ─────────────────────────────────────────────────────────────────
@@ -149687,7 +152604,7 @@ $$ x = \\frac{\\lg 1{,}5}{\\lg 1{,}08} = 5{,}268\\ldots \\approx 5{,}3 $$
             level: 1,
             question: `Bestäm $\\log_2 32$ utan räknare.`,
             answer: { value: 5, unit: '' },
-            solution: `"Vad ska 2 upphöjas till för att bli 32? Jo, 5" — eftersom $2^5 = 32$.
+            solution: `"Vad ska 2 upphöjas till för att bli 32? Jo, 5", eftersom $2^5 = 32$.
 
 **Svar:** 5`,
         },
@@ -149709,13 +152626,13 @@ $$ x = \\frac{\\lg 1{,}5}{\\lg 1{,}08} = 5{,}268\\ldots \\approx 5{,}3 $$
                 `$x = \\log_b a$`,
             ],
             correct: 1,
-            solution: `Definitionen av generella logaritmer: ekvationen $a^x = b$ har lösningen $x = \\log_a b$ — "a-logaritmen för b".
+            solution: `Definitionen av generella logaritmer: ekvationen $a^x = b$ har lösningen $x = \\log_a b$ ("a-logaritmen för b").
 
 **Svar:** $x = \\log_a b$`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Vilket uttryck är lösningen till $4^x = 9$?`,
             choices: [
                 `$x = \\log_4 9$`,
@@ -149724,11 +152641,11 @@ $$ x = \\frac{\\lg 1{,}5}{\\lg 1{,}08} = 5{,}268\\ldots \\approx 5{,}3 $$
                 `$x = \\dfrac{9}{4}$`,
             ],
             correct: 0,
-            solution: `Basen är 4 och resultatet 9 — lösningen är "4-logaritmen för 9":
+            solution: `Basen är 4 och resultatet 9, så lösningen är "4-logaritmen för 9":
 
 $$ x = \\log_4 9 $$
 
-(Ordningen spelar roll: $\\log_9 4$ svarar på ekvationen $9^x = 4$. Fjärde roten löser potensekvationen $x^4 = 9$ — variabeln i basen.)
+(Ordningen spelar roll: $\\log_9 4$ svarar på ekvationen $9^x = 4$. Fjärde roten löser potensekvationen $x^4 = 9$, där variabeln sitter i basen.)
 
 **Svar:** $x = \\log_4 9$`,
         },
@@ -149744,10 +152661,10 @@ $$ \\log_2 \\frac{1}{8} = -3 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Beräkna utan räknare $2^{\\log_2 5} + 3^{\\log_3 4}$.`,
             answer: { value: 9, unit: '' },
-            solution: `Nyckelinsikten: sambandet $a^{\\log_a b} = b$ gäller för alla baser — precis som $10^{\\lg b} = b$.
+            solution: `Nyckelinsikten: sambandet $a^{\\log_a b} = b$ gäller för alla baser, precis som $10^{\\lg b} = b$.
 
 $$ 2^{\\log_2 5} = 5 $$
 
@@ -149756,6 +152673,515 @@ $$ 3^{\\log_3 4} = 4 $$
 $$ 5 + 4 = 9 $$
 
 **Svar:** 9`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Bestäm utan räknare<br>a)&nbsp;$\\log_3 81$&emsp;&emsp;b)&nbsp;$\\log_4 64$&emsp;&emsp;c)&nbsp;$\\log_7 1$`,
+            answer: { value: 4, unit: '' },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: '$\\log_3 81 =$' },
+                { del: 'b', value: 3, unit: '', etikett: '$\\log_4 64 =$' },
+                { del: 'c', value: 0, unit: '', etikett: '$\\log_7 1 =$' },
+            ],
+            solution: `$\\log_a b$ betyder: vad ska $a$ upphöjas till för att bli $b$?
+
+**a)** Vad ska 3 upphöjas till för att bli 81? Räkna upp potenserna av 3: $3, 9, 27, 81$. Alltså är $3^4 = 81$ och
+
+$$ \\log_3 81 = 4 $$
+
+**Svar:** 4
+
+**b)** Potenserna av 4 är $4, 16, 64$, så $4^3 = 64$ och
+
+$$ \\log_4 64 = 3 $$
+
+**Svar:** 3
+
+**c)** Varje tal skilt från noll upphöjt till 0 blir 1, så $7^0 = 1$ och
+
+$$ \\log_7 1 = 0 $$
+
+**Svar:** 0`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationerna. Svara exakt.<br>a)&nbsp;$5^x = 40$&emsp;&emsp;b)&nbsp;$2^x = 11$&emsp;&emsp;c)&nbsp;$10^x = 3$`,
+            solution: `Ekvationen $a^x = b$ har lösningen $x = \\log_a b$: exponenten är "$a$-logaritmen för $b$".
+
+**a)** Basen är 5 och talet 40:
+
+$$ 5^x = 40 \\iff x = \\log_5 40 $$
+
+**Svar:** $x = \\log_5 40$
+
+**b)** Basen är 2 och talet 11:
+
+$$ 2^x = 11 \\iff x = \\log_2 11 $$
+
+**Svar:** $x = \\log_2 11$
+
+**c)** Basen är 10. Tiologaritmen $\\log_{10}$ skrivs nästan alltid $\\lg$:
+
+$$ 10^x = 3 \\iff x = \\log_{10} 3 = \\lg 3 $$
+
+**Svar:** $x = \\lg 3$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $\\log_6 x = 2$ utan räknare.`,
+            answer: { value: 36, unit: '' },
+            solution: `$\\log_6 x$ är det tal som 6 ska upphöjas till för att bli $x$. Att $\\log_6 x = 2$ betyder alltså att 6 upphöjt till 2 blir $x$:
+
+$$ \\log_6 x = 2 \\iff x = 6^2 $$
+
+$$ x = 6 \\cdot 6 = 36 $$
+
+Kontroll: $6^2 = 36$, så $\\log_6 36 = 2$.
+
+**Svar:** $x = 36$`,
+        },
+        {
+            level: 1,
+            question: `Mellan vilka två heltal ligger $\\log_3 50$?`,
+            choices: [
+                `2 och 3`,
+                `16 och 17`,
+                `3 och 4`,
+                `4 och 5`,
+            ],
+            correct: 2,
+            solution: `$\\log_3 50$ är den exponent som gör 3 till 50. Jämför 50 med potenserna av 3:
+
+$$ 3^3 = 27 \\quad \\text{och} \\quad 3^4 = 81 $$
+
+Eftersom 50 ligger mellan 27 och 81 måste exponenten ligga mellan 3 och 4.
+
+**Svar:** Mellan 3 och 4`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Bestäm utan räknare<br>a)&nbsp;$\\log_4 2$&emsp;&emsp;b)&nbsp;$\\log_2 \\sqrt{8}$&emsp;&emsp;c)&nbsp;$\\log_5 0{,}04$`,
+            answer: { value: 0.5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.5, unit: '', etikett: '$\\log_4 2 =$' },
+                { del: 'b', value: 1.5, unit: '', etikett: '$\\log_2 \\sqrt{8} =$' },
+                { del: 'c', value: -2, unit: '', etikett: '$\\log_5 0{,}04 =$' },
+            ],
+            solution: `Skriv talet som en potens av basen. Då kan exponenten läsas av direkt.
+
+**a)** Kvadratroten ur 4 är 2, och en kvadratrot är exponenten $\\dfrac{1}{2}$:
+
+$$ 2 = \\sqrt{4} = 4^{\\frac{1}{2}} $$
+
+Alltså är $\\log_4 2 = \\dfrac{1}{2}$.
+
+**Svar:** $\\dfrac{1}{2}$
+
+**b)** Skriv först 8 som en potens av 2 och sedan roten som exponenten $\\dfrac{1}{2}$:
+
+$$ \\sqrt{8} = \\sqrt{2^3} = \\left(2^3\\right)^{\\frac{1}{2}} = 2^{\\frac{3}{2}} $$
+
+Alltså är $\\log_2 \\sqrt{8} = \\dfrac{3}{2}$.
+
+**Svar:** $\\dfrac{3}{2}$
+
+**c)** Skriv decimaltalet som ett bråk:
+
+$$ 0{,}04 = \\frac{4}{100} = \\frac{1}{25} = \\frac{1}{5^2} = 5^{-2} $$
+
+Alltså är $\\log_5 0{,}04 = -2$.
+
+**Svar:** $-2$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $4 \\cdot 3^x + 5 = 113$ utan räknare.`,
+            answer: { value: 3, unit: '' },
+            solution: `Isolera först potensen $3^x$, en operation i taget.
+
+$$ 4 \\cdot 3^x + 5 = 113 $$
+
+Subtrahera 5 från båda led:
+
+$$ 4 \\cdot 3^x = 108 $$
+
+Dividera båda led med 4:
+
+$$ 3^x = 27 $$
+
+Nu har ekvationen formen $a^x = b$, så $x = \\log_3 27$. Eftersom $3^3 = 27$ är $\\log_3 27 = 3$.
+
+Kontroll: $4 \\cdot 3^3 + 5 = 4 \\cdot 27 + 5 = 108 + 5 = 113$. Det stämmer.
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 2,
+            question: `Logaritmlagarna gäller för alla baser. Använd dem för att beräkna utan räknare<br>a)&nbsp;$\\log_6 4 + \\log_6 9$&emsp;&emsp;b)&nbsp;$\\log_2 40 - \\log_2 5$&emsp;&emsp;c)&nbsp;$2 \\log_3 6 - \\log_3 4$`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: '$\\log_6 4 + \\log_6 9 =$' },
+                { del: 'b', value: 3, unit: '', etikett: '$\\log_2 40 - \\log_2 5 =$' },
+                { del: 'c', value: 2, unit: '', etikett: '$2 \\log_3 6 - \\log_3 4 =$' },
+            ],
+            solution: `Logaritmlagarna med basen $a$:
+
+$$ \\log_a x + \\log_a y = \\log_a (x \\cdot y) \\qquad \\log_a x - \\log_a y = \\log_a \\frac{x}{y} \\qquad p \\cdot \\log_a x = \\log_a x^p $$
+
+**a)** Summan av logaritmerna är logaritmen av produkten:
+
+$$ \\log_6 4 + \\log_6 9 = \\log_6 (4 \\cdot 9) = \\log_6 36 = 2 $$
+
+eftersom $6^2 = 36$.
+
+**Svar:** 2
+
+**b)** Differensen är logaritmen av kvoten:
+
+$$ \\log_2 40 - \\log_2 5 = \\log_2 \\frac{40}{5} = \\log_2 8 = 3 $$
+
+eftersom $2^3 = 8$.
+
+**Svar:** 3
+
+**c)** Flytta först faktorn 2 upp som exponent, och använd sedan lagen för differensen:
+
+$$ 2 \\log_3 6 - \\log_3 4 = \\log_3 6^2 - \\log_3 4 = \\log_3 36 - \\log_3 4 = \\log_3 \\frac{36}{4} = \\log_3 9 = 2 $$
+
+eftersom $3^2 = 9$.
+
+**Svar:** 2`,
+        },
+        {
+            level: 2,
+            question: `En bakteriekultur fördubblas varje timme. Antalet bakterier efter $t$ timmar är $N(t) = 500 \\cdot 2^t$. Efter hur lång tid finns det 12 000 bakterier? Svara exakt och ange sedan ett närmevärde i timmar med två decimaler.`,
+            answer: { value: 4.58, unit: 'h', tol: 0.01 },
+            solution: `Sätt $N(t) = 12\\,000$:
+
+$$ 500 \\cdot 2^t = 12\\,000 $$
+
+Dividera båda led med 500:
+
+$$ 2^t = 24 $$
+
+Ekvationen har formen $a^x = b$, så den exakta lösningen är
+
+$$ t = \\log_2 24 $$
+
+Närmevärdet kan tas fram med räknarens logaritmknapp för valfri bas, eller genom att logaritmera båda led med tiologaritmen:
+
+$$ \\lg 2^t = \\lg 24 $$
+
+$$ t \\cdot \\lg 2 = \\lg 24 $$
+
+$$ t = \\frac{\\lg 24}{\\lg 2} = 4{,}584\\ldots \\approx 4{,}58 $$
+
+Rimlighet: efter 4 timmar finns $500 \\cdot 2^4 = 8\\,000$ bakterier och efter 5 timmar $500 \\cdot 2^5 = 16\\,000$. 12 000 ligger mellan dem, och tiden mellan 4 och 5 timmar stämmer.
+
+**Svar:** $t = \\log_2 24$, cirka 4,58 timmar`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till $y = 3^x$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 470 306" width="664" height="432" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till y = 3 upphöjt till x i ett rutnät. x-axeln går från ungefär minus 0,5 till 3,2 med tunna stödlinjer för varje tiondel. y-axeln går från 0 till 30 med stödlinjer för varje heltal och kraftigare linjer för var femte."><line x1="34" y1="282" x2="34" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="44" y1="282" x2="44" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="54" y1="282" x2="54" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="64" y1="282" x2="64" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="74" y1="282" x2="74" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="84" y1="282" x2="84" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="94" y1="282" x2="94" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="104" y1="282" x2="104" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="114" y1="282" x2="114" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="124" y1="282" x2="124" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="134" y1="282" x2="134" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="144" y1="282" x2="144" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="154" y1="282" x2="154" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="164" y1="282" x2="164" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="174" y1="282" x2="174" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="184" y1="282" x2="184" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="194" y1="282" x2="194" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="204" y1="282" x2="204" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="214" y1="282" x2="214" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="224" y1="282" x2="224" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="234" y1="282" x2="234" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="244" y1="282" x2="244" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="254" y1="282" x2="254" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="264" y1="282" x2="264" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="274" y1="282" x2="274" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="284" y1="282" x2="284" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="294" y1="282" x2="294" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="304" y1="282" x2="304" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="314" y1="282" x2="314" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="324" y1="282" x2="324" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="334" y1="282" x2="334" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="344" y1="282" x2="344" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="354" y1="282" x2="354" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="364" y1="282" x2="364" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="374" y1="282" x2="374" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="384" y1="282" x2="384" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="394" y1="282" x2="394" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="404" y1="282" x2="404" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="274" x2="404" y2="274" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="266" x2="404" y2="266" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="258" x2="404" y2="258" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="250" x2="404" y2="250" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="242" x2="404" y2="242" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="234" x2="404" y2="234" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="226" x2="404" y2="226" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="218" x2="404" y2="218" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="210" x2="404" y2="210" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="202" x2="404" y2="202" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="194" x2="404" y2="194" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="186" x2="404" y2="186" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="178" x2="404" y2="178" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="170" x2="404" y2="170" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="162" x2="404" y2="162" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="154" x2="404" y2="154" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="146" x2="404" y2="146" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="138" x2="404" y2="138" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="130" x2="404" y2="130" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="122" x2="404" y2="122" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="114" x2="404" y2="114" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="106" x2="404" y2="106" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="98" x2="404" y2="98" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="90" x2="404" y2="90" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="82" x2="404" y2="82" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="74" x2="404" y2="74" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="66" x2="404" y2="66" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="58" x2="404" y2="58" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="50" x2="404" y2="50" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="42" x2="404" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="282" x2="410" y2="282" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="409,277.5 418,282 409,286.5" fill="#0f1620"/><line x1="84" y1="282" x2="84" y2="34" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="79.5,35 84,26 88.5,35" fill="#0f1620"/><text x="416" y="299" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="75" y="35" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">y</text><line x1="184" y1="279" x2="184" y2="285" stroke="#0f1620" stroke-width="1.2"/><text x="184" y="298" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="284" y1="279" x2="284" y2="285" stroke="#0f1620" stroke-width="1.2"/><text x="284" y="298" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="384" y1="279" x2="384" y2="285" stroke="#0f1620" stroke-width="1.2"/><text x="384" y="298" font-size="12" text-anchor="middle" fill="#0f1620">3</text><text x="79" y="297" font-size="12" text-anchor="end" fill="#0f1620">0</text><line x1="81" y1="242" x2="87" y2="242" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="246" font-size="12" text-anchor="end" fill="#0f1620">5</text><line x1="81" y1="202" x2="87" y2="202" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="206" font-size="12" text-anchor="end" fill="#0f1620">10</text><line x1="81" y1="162" x2="87" y2="162" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="166" font-size="12" text-anchor="end" fill="#0f1620">15</text><line x1="81" y1="122" x2="87" y2="122" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="126" font-size="12" text-anchor="end" fill="#0f1620">20</text><line x1="81" y1="82" x2="87" y2="82" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="86" font-size="12" text-anchor="end" fill="#0f1620">25</text><line x1="81" y1="42" x2="87" y2="42" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="46" font-size="12" text-anchor="end" fill="#0f1620">30</text><polyline points="34,277.4 36,277.3 38,277.2 40,277.1 42,277 44,276.8 46,276.7 48,276.6 50,276.5 52,276.4 54,276.2 56,276.1 58,276 60,275.9 62,275.7 64,275.6 66,275.4 68,275.3 70,275.1 72,275 74,274.8 76,274.7 78,274.5 80,274.3 82,274.2 84,274 86,273.8 88,273.6 90,273.5 92,273.3 94,273.1 96,272.9 98,272.7 100,272.5 102,272.3 104,272 106,271.8 108,271.6 110,271.4 112,271.1 114,270.9 116,270.6 118,270.4 120,270.1 122,269.9 124,269.6 126,269.3 128,269 130,268.7 132,268.4 134,268.1 136,267.8 138,267.5 140,267.2 142,266.9 144,266.5 146,266.2 148,265.8 150,265.5 152,265.1 154,264.7 156,264.4 158,264 160,263.6 162,263.2 164,262.7 166,262.3 168,261.9 170,261.4 172,261 174,260.5 176,260 178,259.5 180,259 182,258.5 184,258 186,257.5 188,256.9 190,256.4 192,255.8 194,255.2 196,254.6 198,254 200,253.4 202,252.8 204,252.1 206,251.4 208,250.8 210,250.1 212,249.4 214,248.6 216,247.9 218,247.1 220,246.4 222,245.6 224,244.8 226,243.9 228,243.1 230,242.2 232,241.3 234,240.4 236,239.5 238,238.6 240,237.6 242,236.6 244,235.6 246,234.6 248,233.5 250,232.4 252,231.3 254,230.2 256,229.1 258,227.9 260,226.7 262,225.5 264,224.2 266,222.9 268,221.6 270,220.3 272,218.9 274,217.5 276,216.1 278,214.6 280,213.1 282,211.6 284,210 286,208.4 288,206.8 290,205.1 292,203.4 294,201.6 296,199.9 298,198 300,196.2 302,194.3 304,192.3 306,190.3 308,188.3 310,186.2 312,184.1 314,181.9 316,179.7 318,177.4 320,175.1 322,172.7 324,170.3 326,167.8 328,165.2 330,162.7 332,160 334,157.3 336,154.5 338,151.7 340,148.8 342,145.8 344,142.8 346,139.7 348,136.6 350,133.3 352,130 354,126.6 356,123.2 358,119.7 360,116.1 362,112.4 364,108.6 366,104.8 368,100.8 370,96.8 372,92.7 374,88.5 376,84.2 378,79.8 380,75.3 382,70.7 384,66 386,61.2 388,56.3 390,51.3 392,46.2 393.6,42" fill="none" stroke="#1f5fa8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="410" y="66" font-size="13" fill="#1f5fa8"><tspan font-style="italic">y</tspan> = 3<tspan dy="-6" font-size="10" font-style="italic">x</tspan></text></svg>
+
+a) Ange exakt det $x$-värde där $y = 20$.<br>b) Använd grafen för att bestämma ett närmevärde till $\\log_3 20$ med en decimal.`,
+            answer: { value: 2.7, unit: '', tol: 0.1 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.7, unit: '', tol: 0.1, etikett: '$\\log_3 20 \\approx$' },
+            ],
+            solution: `**a)** Punkten på grafen med $y = 20$ uppfyller $3^x = 20$. Ekvationen $a^x = b$ har lösningen $x = \\log_a b$, så
+
+$$ x = \\log_3 20 $$
+
+**Svar:** $x = \\log_3 20$
+
+**b)** Enligt a) är $\\log_3 20$ just $x$-koordinaten för den punkt på grafen där $y = 20$. Gå vågrätt från 20 på $y$-axeln till kurvan och sedan lodrätt ned till $x$-axeln. Där ligger $x$ strax under 2,75, alltså cirka 2,7.
+
+Rimlighet: $3^2 = 9$ och $3^3 = 27$, så exponenten ska ligga mellan 2 och 3 och närmare 3 eftersom 20 ligger närmare 27 än 9.
+
+**Svar:** $\\log_3 20 \\approx 2{,}7$`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Visa att följande gäller för alla positiva tal $a$ och $b$ som är skilda från 1.<br>a)&nbsp;$\\log_a b = \\dfrac{\\lg b}{\\lg a}$&emsp;&emsp;b)&nbsp;$\\log_a b \\cdot \\log_b a = 1$`,
+            solution: `**a)** Inför $x = \\log_a b$. Enligt definitionen av logaritmen betyder det att
+
+$$ a^x = b $$
+
+Båda leden är positiva, så de kan logaritmeras med tiologaritmen:
+
+$$ \\lg a^x = \\lg b $$
+
+Logaritmlagen $\\lg a^x = x \\cdot \\lg a$ flyttar ned exponenten:
+
+$$ x \\cdot \\lg a = \\lg b $$
+
+Eftersom $a \\neq 1$ är $\\lg a \\neq 0$, och båda led kan divideras med $\\lg a$:
+
+$$ x = \\frac{\\lg b}{\\lg a} $$
+
+Med $x = \\log_a b$ insatt får vi $\\log_a b = \\dfrac{\\lg b}{\\lg a}$, vilket skulle visas.
+
+**b)** Sambandet i a) gäller för alla positiva baser skilda från 1. Med basen $b$ och talet $a$ ger det $\\log_b a = \\dfrac{\\lg a}{\\lg b}$, där $\\lg b \\neq 0$ eftersom $b \\neq 1$. Multiplicera de två uttrycken:
+
+$$ \\log_a b \\cdot \\log_b a = \\frac{\\lg b}{\\lg a} \\cdot \\frac{\\lg a}{\\lg b} = 1 $$
+
+eftersom täljare och nämnare innehåller samma faktorer. Vilket skulle visas.
+
+Exempel som kontroll: $\\log_2 8 = 3$ och $\\log_8 2 = \\dfrac{1}{3}$ (eftersom $8^{\\frac{1}{3}} = 2$), och $3 \\cdot \\dfrac{1}{3} = 1$.`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $2^{x+1} = 3^x$. Svara exakt med en enda logaritm och ange sedan ett närmevärde med två decimaler.`,
+            answer: { value: 1.71, unit: '', tol: 0.01 },
+            solution: `Skriv om vänsterledet med potenslagen $2^{x+1} = 2 \\cdot 2^x$:
+
+$$ 2 \\cdot 2^x = 3^x $$
+
+Dividera båda led med $2^x$, som alltid är positivt:
+
+$$ 2 = \\frac{3^x}{2^x} $$
+
+Potenserna har samma exponent, så kvoten kan skrivas som en enda potens:
+
+$$ 2 = \\left(\\frac{3}{2}\\right)^x = 1{,}5^x $$
+
+Ekvationen har nu formen $a^x = b$ med basen 1,5:
+
+$$ x = \\log_{1{,}5} 2 $$
+
+Närmevärde: logaritmera $1{,}5^x = 2$ med tiologaritmen.
+
+$$ \\lg 1{,}5^x = \\lg 2 $$
+
+$$ x \\cdot \\lg 1{,}5 = \\lg 2 $$
+
+$$ x = \\frac{\\lg 2}{\\lg 1{,}5} = 1{,}709\\ldots \\approx 1{,}71 $$
+
+Kontroll med närmevärdet: $2^{2{,}71} \\approx 6{,}54$ och $3^{1{,}71} \\approx 6{,}54$. Leden är lika.
+
+**Svar:** $x = \\log_{1{,}5} 2 \\approx 1{,}71$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationssystemet
+
+$$ \\begin{cases} \\log_3 x + \\log_3 y = 4 \\\\ x - y = 24 \\end{cases} $$`,
+            answer: { value: 27, unit: '' },
+            delsvar: [
+                { del: '', value: 27, unit: '', etikett: '$x =$' },
+                { del: '', value: 3, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Logaritmerna är bara definierade för positiva tal, så $x > 0$ och $y > 0$.
+
+Den första ekvationen slås ihop med logaritmlagen för en summa:
+
+$$ \\log_3 (x \\cdot y) = 4 $$
+
+Enligt definitionen av logaritmen betyder det att
+
+$$ x \\cdot y = 3^4 = 81 \\tag{1} $$
+
+Ur den andra ekvationen fås
+
+$$ x = y + 24 \\tag{2} $$
+
+Detta i ekvation (1), $x \\cdot y = 81$, ger
+
+$$ (y + 24) \\cdot y = 81 $$
+
+$$ y^2 + 24y - 81 = 0 $$
+
+*pq*-formeln ger
+
+$$ y = -12 \\pm \\sqrt{12^2 + 81} = -12 \\pm \\sqrt{225} = -12 \\pm 15 $$
+
+$$ y_1 = 3 \\qquad y_2 = -27 $$
+
+Lösningen $y = -27$ förkastas, eftersom $\\log_3 y$ inte är definierad för negativa tal. Alltså är $y = 3$.
+
+Detta i ekvation (2), $x = y + 24$, ger
+
+$$ x = 3 + 24 = 27 $$
+
+Kontroll: $\\log_3 27 + \\log_3 3 = 3 + 1 = 4$ och $27 - 3 = 24$. Båda ekvationerna stämmer.
+
+**Svar:** $x = 27$ och $y = 3$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $9^x - 4 \\cdot 3^x - 5 = 0$. Svara exakt och ange sedan ett närmevärde med två decimaler.`,
+            answer: { value: 1.46, unit: '', tol: 0.01 },
+            solution: `Nyckeln är att $9^x$ kan skrivas med basen 3:
+
+$$ 9^x = \\left(3^2\\right)^x = 3^{2x} = \\left(3^x\\right)^2 $$
+
+Inför $t = 3^x$. Då är $9^x = t^2$, och ekvationen blir en andragradsekvation:
+
+$$ t^2 - 4t - 5 = 0 $$
+
+*pq*-formeln ger
+
+$$ t = 2 \\pm \\sqrt{2^2 + 5} = 2 \\pm \\sqrt{9} = 2 \\pm 3 $$
+
+$$ t_1 = 5 \\qquad t_2 = -1 $$
+
+Gå tillbaka till $x$. Eftersom $t = 3^x$ och en potens av 3 alltid är positiv, saknar $3^x = -1$ lösning. Kvar är
+
+$$ 3^x = 5 \\iff x = \\log_3 5 $$
+
+Närmevärde: logaritmera $3^x = 5$ med tiologaritmen.
+
+$$ \\lg 3^x = \\lg 5 $$
+
+$$ x \\cdot \\lg 3 = \\lg 5 $$
+
+$$ x = \\frac{\\lg 5}{\\lg 3} = 1{,}464\\ldots \\approx 1{,}46 $$
+
+Kontroll: med $3^x = 5$ blir $9^x = 5^2 = 25$, och $25 - 4 \\cdot 5 - 5 = 0$.
+
+**Svar:** $x = \\log_3 5 \\approx 1{,}46$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $\\log_2 x + \\log_4 x + \\log_8 x = 11$ utan räknare.`,
+            answer: { value: 64, unit: '' },
+            solution: `Logaritmen $\\log_2 x$ är bara definierad för $x > 0$, så lösningen måste vara positiv.
+
+De tre termerna har olika baser, men alla baserna är potenser av 2: $4 = 2^2$ och $8 = 2^3$. Skriv därför om $\\log_4 x$ och $\\log_8 x$ med basen 2.
+
+Inför $y = \\log_4 x$. Enligt definitionen av logaritmen är då
+
+$$ x = 4^y = \\left(2^2\\right)^y = 2^{2y} $$
+
+Exponenten som gör 2 till $x$ är alltså $2y$, det vill säga $\\log_2 x = 2y$, och
+
+$$ \\log_4 x = y = \\frac{1}{2} \\log_2 x \\tag{1} $$
+
+På samma sätt med $z = \\log_8 x$:
+
+$$ x = 8^z = \\left(2^3\\right)^z = 2^{3z} $$
+
+så $\\log_2 x = 3z$ och
+
+$$ \\log_8 x = z = \\frac{1}{3} \\log_2 x \\tag{2} $$
+
+(1) och (2) insatta i ekvationen $\\log_2 x + \\log_4 x + \\log_8 x = 11$ ger
+
+$$ \\log_2 x + \\frac{1}{2} \\log_2 x + \\frac{1}{3} \\log_2 x = 11 $$
+
+Bryt ut $\\log_2 x$ och skriv faktorn med gemensam nämnare, $1 + \\dfrac{1}{2} + \\dfrac{1}{3} = \\dfrac{6 + 3 + 2}{6} = \\dfrac{11}{6}$:
+
+$$ \\frac{11}{6} \\log_2 x = 11 $$
+
+Multiplicera båda led med $\\dfrac{6}{11}$:
+
+$$ \\log_2 x = 6 $$
+
+Enligt definitionen av logaritmen är då
+
+$$ x = 2^6 = 64 $$
+
+som är positivt och alltså en godtagbar lösning.
+
+Kontroll: $\\log_2 64 = 6$, $\\log_4 64 = 3$ eftersom $4^3 = 64$, och $\\log_8 64 = 2$ eftersom $8^2 = 64$. Summan är $6 + 3 + 2 = 11$.
+
+**Svar:** $x = 64$`,
+        },
+        {
+            level: 3,
+            question: `I liksvävande stämning delas en oktav, där frekvensen fördubblas, in i 12 halvtonsteg. Vid varje halvtonsteg uppåt multipliceras frekvensen med samma faktor $k$.<br>a) Visa att antalet halvtonsteg $n$ från frekvensen $f_1$ upp till frekvensen $f_2$ är $n = 12 \\cdot \\log_2 \\dfrac{f_2}{f_1}$.<br>b) Tonen A har frekvensen 440 Hz. Hur många halvtonsteg ovanför A ligger en ton med frekvensen 660 Hz? Svara med en decimal.<br>c) Vilken frekvens har tonen som ligger 5 halvtonsteg ovanför A? Svara i Hz.`,
+            answer: { value: 7.0, unit: 'halvtonsteg', tol: 0.1 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 7.0, unit: 'halvtonsteg', tol: 0.1, etikett: '$n \\approx$' },
+                { del: 'c', value: 587, unit: 'Hz', tol: 1, etikett: 'frekvens' },
+            ],
+            solution: `**a)** Tolv halvtonsteg fördubblar frekvensen, så faktorn $k$ uppfyller
+
+$$ k^{12} = 2 \\iff k = 2^{\\frac{1}{12}} $$
+
+Efter $n$ halvtonsteg har frekvensen $f_1$ multiplicerats med $k$ totalt $n$ gånger:
+
+$$ f_2 = f_1 \\cdot k^n = f_1 \\cdot \\left(2^{\\frac{1}{12}}\\right)^n = f_1 \\cdot 2^{\\frac{n}{12}} $$
+
+Dividera båda led med $f_1$:
+
+$$ \\frac{f_2}{f_1} = 2^{\\frac{n}{12}} $$
+
+Ekvationen har formen $2^{\\text{exponent}} = \\text{tal}$, så exponenten är 2-logaritmen för talet:
+
+$$ \\frac{n}{12} = \\log_2 \\frac{f_2}{f_1} $$
+
+Multiplicera båda led med 12:
+
+$$ n = 12 \\cdot \\log_2 \\frac{f_2}{f_1} $$
+
+vilket skulle visas. Observera att bara kvoten mellan frekvenserna spelar roll, inte frekvenserna i sig.
+
+**b)** $\\left[ \\begin{array}{l} f_1 = 440\\ \\mathrm{Hz} \\\\ f_2 = 660\\ \\mathrm{Hz} \\end{array} \\right]$
+
+$$ n = 12 \\cdot \\log_2 \\frac{660}{440} = 12 \\cdot \\log_2 1{,}5 = 12 \\cdot \\frac{\\lg 1{,}5}{\\lg 2} = 7{,}019\\ldots \\approx 7{,}0 $$
+
+Rimlighet: 660 Hz ligger mellan 440 Hz och en oktav upp, 880 Hz, så $n$ ska ligga mellan 0 och 12. Sju halvtonsteg är intervallet som musiker kallar en kvint.
+
+**Svar:** Cirka 7,0 halvtonsteg
+
+**c)** Med $n = 5$ i sambandet $f_2 = f_1 \\cdot 2^{\\frac{n}{12}}$ från a):
+
+$$ f_2 = 440 \\cdot 2^{\\frac{5}{12}} = 440 \\cdot 1{,}3348\\ldots = 587{,}3\\ldots \\approx 587\\ \\mathrm{Hz} $$
+
+Rimlighet: fem steg av tolv är mindre än en halv oktav, och frekvensen ökar med drygt en tredjedel, mindre än en fördubbling.
+
+**Svar:** Cirka 587 Hz`,
+        },
+        {
+            level: 3,
+            question: `Det gäller att $\\log_2 3 = p$. Vilket uttryck är lika med $\\log_6 12$? Lös uppgiften utan räknare.`,
+            choices: [
+                `$\\dfrac{2p}{1 + p}$`,
+                `$\\dfrac{1 + 2p}{1 + p}$`,
+                `$\\dfrac{2 + p}{p}$`,
+                `$\\dfrac{2 + p}{1 + p}$`,
+            ],
+            correct: 3,
+            solution: `Uttrycket ska skrivas med $p = \\log_2 3$, så alla logaritmer behöver göras om till basen 2. Det görs i två steg.
+
+**Steg 1: byt bas från 6.** Inför $y = \\log_6 12$. Enligt definitionen av logaritmen är
+
+$$ 6^y = 12 $$
+
+Båda leden är positiva och kan logaritmeras med basen 2. Logaritmlagarna gäller för alla baser, så exponenten kan flyttas ned:
+
+$$ \\log_2 6^y = \\log_2 12 $$
+
+$$ y \\cdot \\log_2 6 = \\log_2 12 $$
+
+Eftersom $6 \\neq 1$ är $\\log_2 6 \\neq 0$, och båda led kan divideras med $\\log_2 6$:
+
+$$ \\log_6 12 = y = \\frac{\\log_2 12}{\\log_2 6} $$
+
+**Steg 2: dela upp talen i faktorer.** Skriv $12 = 2^2 \\cdot 3$ och $6 = 2 \\cdot 3$ och använd lagen för logaritmen av en produkt:
+
+$$ \\log_2 12 = \\log_2 2^2 + \\log_2 3 = 2 + p $$
+
+$$ \\log_2 6 = \\log_2 2 + \\log_2 3 = 1 + p $$
+
+Insatt i uttrycket från steg 1, $\\log_6 12 = \\dfrac{\\log_2 12}{\\log_2 6}$:
+
+$$ \\log_6 12 = \\frac{2 + p}{1 + p} $$
+
+Rimlighet: $p = \\log_2 3$ ligger mellan 1 och 2, eftersom $2^1 < 3 < 2^2$. Då ligger $\\dfrac{2 + p}{1 + p}$ mellan $\\dfrac{4}{3}$ och $\\dfrac{3}{2}$. Det stämmer med att $6^1 = 6 < 12 < 36 = 6^2$, och att 12 ligger närmare 6 än 36.
+
+(De andra alternativen är logaritmer för andra tal: $\\dfrac{2p}{1 + p} = \\log_6 9$, $\\dfrac{1 + 2p}{1 + p} = \\log_6 18$ och $\\dfrac{2 + p}{p} = \\log_3 12$.)
+
+**Svar:** $\\dfrac{2 + p}{1 + p}$`,
         },
     ],
 
@@ -149793,7 +153219,7 @@ $$ 3,\\ 5,\\ \\mathbf{7},\\ 9,\\ 12 $$
                 `Det värde som förekommer flest gånger`,
             ],
             correct: 3,
-            solution: `Typvärdet är det vanligast förekommande värdet — det med högst frekvens. Det kan användas även när datamängden inte är tal, till exempel färger eller bilmärken.
+            solution: `Typvärdet är det vanligast förekommande värdet, alltså det med högst frekvens. Det kan användas även när datamängden inte är tal, till exempel färger eller bilmärken.
 
 (Mitten = medianen; summan/antalet = medelvärdet; största − minsta = variationsbredden.)
 
@@ -149801,7 +153227,7 @@ $$ 3,\\ 5,\\ \\mathbf{7},\\ 9,\\ 12 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Bestäm medianen av talen 4, 6, 10 och 14.`,
             answer: { value: 8, unit: '' },
             solution: `Vid ett jämnt antal värden är medianen medelvärdet av de två mittersta:
@@ -149813,11 +153239,11 @@ $$ \\text{medianen} = \\frac{6 + 10}{2} = 8 $$
 **Svar:** 8`,
         },
         {
-            level: 2,
+            level: 1,
             question: `När är **medianen** ett lämpligare lägesmått än medelvärdet?`,
             choices: [
                 `Medelvärdet är alltid lämpligast`,
-                `Vid sned fördelning — när enstaka utstickande värden drar iväg medelvärdet`,
+                `Vid sned fördelning, när enstaka utstickande värden drar iväg medelvärdet`,
                 `När alla värden är lika stora`,
                 `När datamängden består av färger eller märken`,
             ],
@@ -149830,7 +153256,7 @@ $$ \\text{medianen} = \\frac{6 + 10}{2} = 8 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En klassindelad frekvenstabell visar: $0 \\leq x < 10$ har frekvensen 3, $10 \\leq x < 20$ har frekvensen 5 och $20 \\leq x < 30$ har frekvensen 2. Beräkna medelvärdet.`,
             answer: { value: 14, unit: '' },
             solution: `Nyckelinsikten: vid klassindelat material räknar man som att alla värden i en klass ligger i **klassmitten** (5, 15 respektive 25).
@@ -149838,6 +153264,547 @@ $$ \\text{medianen} = \\frac{6 + 10}{2} = 8 $$
 $$ \\text{medelvärdet} = \\frac{3 \\cdot 5 + 5 \\cdot 15 + 2 \\cdot 25}{3 + 5 + 2} = \\frac{15 + 75 + 50}{10} = \\frac{140}{10} = 14 $$
 
 **Svar:** 14`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Spelarna i ett basketlag har skostorlekarna<br>38, 41, 39, 41, 43, 40, 41 och 37.<br>Bestäm<br>a) typvärdet&emsp;&emsp;b) medianen`,
+            answer: { value: 41, unit: '' },
+            delsvar: [
+                { del: 'a', value: 41, unit: '', etikett: 'typvärdet' },
+                { del: 'b', value: 40.5, unit: '', etikett: 'medianen' },
+            ],
+            solution: `Sortera först storlekarna i storleksordning, minst först. Då blir båda lägesmåtten lätta att läsa av:
+
+$$ 37,\\ 38,\\ 39,\\ 40,\\ 41,\\ 41,\\ 41,\\ 43 $$
+
+**a)** Typvärdet är det värde som förekommer flest gånger. Storlek 41 förekommer tre gånger, alla andra storlekar en gång.
+
+**Svar:** 41
+
+**b)** Det finns 8 värden, alltså ett jämnt antal. Då står två värden i mitten, det fjärde och det femte: 40 och 41. Medianen är medelvärdet av dem:
+
+$$ \\text{medianen} = \\frac{40 + 41}{2} = \\frac{81}{2} = 40{,}5 $$
+
+**Svar:** 40,5`,
+        },
+        {
+            level: 1,
+            question: `Eleverna i en klass fick svara på hur många syskon de har. Stapeldiagrammet visar resultatet.<br>Bestäm<br>a) medelvärdet&emsp;&emsp;b) typvärdet
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 22 348 264" width="509" height="386" role="img" aria-label="Stapeldiagram över antal syskon hos 20 elever." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif"><line x1="40" y1="220" x2="328" y2="220" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="198" x2="328" y2="198" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="176" x2="328" y2="176" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="154" x2="328" y2="154" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="132" x2="328" y2="132" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="110" x2="328" y2="110" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="88" x2="328" y2="88" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="66" x2="328" y2="66" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="44" x2="328" y2="44" stroke="#c9d3dd" stroke-width="1"/><rect x="59" y="176" width="30" height="66" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="115" y="66" width="30" height="176" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="171" y="132" width="30" height="110" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="227" y="176" width="30" height="66" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="283" y="220" width="30" height="22" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><line x1="40" y1="242" x2="334" y2="242" stroke="#0f1620" stroke-width="1.6"/><polygon points="342,242 332,237.5 332,246.5" fill="#0f1620"/><line x1="40" y1="242" x2="40" y2="34" stroke="#0f1620" stroke-width="1.6"/><polygon points="40,26 35.5,36 44.5,36" fill="#0f1620"/><text x="74" y="260" font-size="13" text-anchor="middle" fill="#0f1620">0</text><text x="130" y="260" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="186" y="260" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="242" y="260" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="298" y="260" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="33" y="224.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="33" y="202.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="33" y="180.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="33" y="158.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="33" y="136.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="33" y="114.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><text x="33" y="92.5" font-size="13" text-anchor="end" fill="#0f1620">7</text><text x="33" y="70.5" font-size="13" text-anchor="end" fill="#0f1620">8</text><text x="33" y="48.5" font-size="13" text-anchor="end" fill="#0f1620">9</text><text x="50" y="32" font-size="13" text-anchor="start" fill="#0f1620">antal elever</text><text x="342" y="280" font-size="13" text-anchor="end" fill="#0f1620">antal syskon</text></svg>`,
+            answer: { value: 1.55, unit: 'syskon' },
+            delsvar: [
+                { del: 'a', value: 1.55, unit: 'syskon', etikett: 'medelvärdet' },
+                { del: 'b', value: 1, unit: 'syskon', etikett: 'typvärdet' },
+            ],
+            solution: `Läs av frekvensen för varje värde i diagrammet:
+
+| Antal syskon | Frekvens |
+| --- | --- |
+| 0 | 3 |
+| 1 | 8 |
+| 2 | 5 |
+| 3 | 3 |
+| 4 | 1 |
+
+**a)** Summan av alla syskon får man genom att multiplicera varje värde med sin frekvens. De 8 eleverna med ett syskon har till exempel 8 syskon tillsammans. Antalet elever är summan av frekvenserna.
+
+$$ \\text{medelvärdet} = \\frac{\\text{summan}}{\\text{antalet}} = \\frac{3 \\cdot 0 + 8 \\cdot 1 + 5 \\cdot 2 + 3 \\cdot 3 + 1 \\cdot 4}{3 + 8 + 5 + 3 + 1} = \\frac{31}{20} = 1{,}55 $$
+
+**Svar:** 1,55 syskon
+
+**b)** Typvärdet är det värde som har högst frekvens, alltså den högsta stapeln. Flest elever, 8 stycken, har ett syskon.
+
+**Svar:** 1 syskon`,
+        },
+        {
+            level: 1,
+            question: `Vilken klassmitt har klassen $150 \\leq x < 175$?`,
+            choices: [
+                `160`,
+                `175`,
+                `162,5`,
+                `165`,
+            ],
+            correct: 2,
+            solution: `Klassmitten är värdet mitt i intervallet, alltså medelvärdet av klassens gränser:
+
+$$ \\text{klassmitten} = \\frac{150 + 175}{2} = \\frac{325}{2} = 162{,}5 $$
+
+Klassen är 25 enheter bred, och halva bredden från den nedre gränsen ger samma sak: $150 + 12{,}5 = 162{,}5$.
+
+**Svar:** 162,5`,
+        },
+        {
+            level: 1,
+            question: `I ett biologiförsök mättes längden på ett antal plantor. Histogrammet visar resultatet.<br>a) Hur många plantor mättes?<br>b) Hur många plantor var minst 20 cm långa?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 22 350 286" width="512" height="418" role="img" aria-label="Histogram över plantornas längd i klasser om 5 cm." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif"><line x1="40" y1="242" x2="328" y2="242" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="220" x2="328" y2="220" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="198" x2="328" y2="198" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="176" x2="328" y2="176" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="154" x2="328" y2="154" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="132" x2="328" y2="132" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="110" x2="328" y2="110" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="88" x2="328" y2="88" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="66" x2="328" y2="66" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="44" x2="328" y2="44" stroke="#c9d3dd" stroke-width="1"/><rect x="40" y="220" width="56" height="44" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="96" y="132" width="56" height="132" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="152" y="66" width="56" height="198" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="208" y="154" width="56" height="110" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="264" y="198" width="56" height="66" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><line x1="40" y1="264" x2="336" y2="264" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="344,264 334,259.5 334,268.5" fill="#0f1620"/><line x1="40" y1="264" x2="40" y2="34" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="40,26 35.5,36 44.5,36" fill="#0f1620"/><text x="40" y="282" font-size="13" text-anchor="middle" fill="#0f1620">10</text><text x="96" y="282" font-size="13" text-anchor="middle" fill="#0f1620">15</text><text x="152" y="282" font-size="13" text-anchor="middle" fill="#0f1620">20</text><text x="208" y="282" font-size="13" text-anchor="middle" fill="#0f1620">25</text><text x="264" y="282" font-size="13" text-anchor="middle" fill="#0f1620">30</text><text x="320" y="282" font-size="13" text-anchor="middle" fill="#0f1620">35</text><text x="33" y="246.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="33" y="224.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="33" y="202.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="33" y="180.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="33" y="158.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="33" y="136.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><text x="33" y="114.5" font-size="13" text-anchor="end" fill="#0f1620">7</text><text x="33" y="92.5" font-size="13" text-anchor="end" fill="#0f1620">8</text><text x="33" y="70.5" font-size="13" text-anchor="end" fill="#0f1620">9</text><text x="33" y="48.5" font-size="13" text-anchor="end" fill="#0f1620">10</text><text x="50" y="32" font-size="13" text-anchor="start" fill="#0f1620">frekvens</text><text x="344" y="302" font-size="13" text-anchor="end" fill="#0f1620">längd (cm)</text></svg>`,
+            answer: { value: 25, unit: 'plantor' },
+            delsvar: [
+                { del: 'a', value: 25, unit: 'plantor', etikett: 'antal plantor' },
+                { del: 'b', value: 17, unit: 'plantor', etikett: 'minst 20 cm' },
+            ],
+            solution: `Stapelns höjd i ett histogram är frekvensen, alltså antalet plantor i klassen. Läs av höjderna:
+
+| Längd (cm) | Frekvens |
+| --- | --- |
+| $10 \\leq x < 15$ | 2 |
+| $15 \\leq x < 20$ | 6 |
+| $20 \\leq x < 25$ | 9 |
+| $25 \\leq x < 30$ | 5 |
+| $30 \\leq x < 35$ | 3 |
+
+**a)** Antalet plantor är summan av alla frekvenser:
+
+$$ 2 + 6 + 9 + 5 + 3 = 25 $$
+
+**Svar:** 25 plantor
+
+**b)** Plantorna som är minst 20 cm finns i de tre sista klasserna, eftersom klassen $20 \\leq x < 25$ börjar just vid 20 cm:
+
+$$ 9 + 5 + 3 = 17 $$
+
+**Svar:** 17 plantor`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Efter fem prov har Saga medelvärdet 14 poäng. Efter det sjätte provet har medelvärdet stigit till 15 poäng. Hur många poäng fick Saga på det sjätte provet? Svara i poäng.`,
+            answer: { value: 20, unit: 'poäng' },
+            solution: `Medelvärdet är summan dividerad med antalet. Det betyder omvänt att summan är medelvärdet gånger antalet.
+
+Summan av poängen på de fem första proven:
+
+$$ \\text{summan} = \\text{medelvärdet} \\cdot \\text{antalet} = 14 \\cdot 5 = 70 $$
+
+Summan av poängen på alla sex proven:
+
+$$ 15 \\cdot 6 = 90 $$
+
+Skillnaden mellan summorna är poängen på det sjätte provet:
+
+$$ 90 - 70 = 20 $$
+
+Rimligt: det sjätte provet måste ha gett mer än 15 poäng, eftersom medelvärdet steg till 15.
+
+**Svar:** 20 poäng`,
+        },
+        {
+            level: 2,
+            question: `I en undersökning mättes längden hos två grupper. Grupp A består av 12 personer med medellängden 162 cm, och grupp B består av 18 personer med medellängden 171 cm. Beräkna medellängden för alla 30 personerna. Svara i cm.`,
+            answer: { value: 167.4, unit: 'cm', tol: 0.001 },
+            solution: `Man kan inte ta medelvärdet av 162 och 171 direkt, eftersom grupperna är olika stora. Räkna i stället ut den sammanlagda längden i varje grupp, med summan = medelvärdet · antalet:
+
+$$ \\text{grupp A: } 12 \\cdot 162 = 1\\,944\\ \\text{cm} $$
+
+$$ \\text{grupp B: } 18 \\cdot 171 = 3\\,078\\ \\text{cm} $$
+
+Medelvärdet för alla:
+
+$$ \\text{medelvärdet} = \\frac{\\text{summan}}{\\text{antalet}} = \\frac{1\\,944 + 3\\,078}{12 + 18} = \\frac{5\\,022}{30} = 167{,}4\\ \\text{cm} $$
+
+Rimligt: svaret ligger mellan 162 och 171 cm, och närmare 171 cm eftersom grupp B är större.
+
+**Svar:** 167,4 cm`,
+        },
+        {
+            level: 2,
+            question: `Eleverna på en skola fick ange hur lång tid resan till skolan tar. Histogrammet visar resultatet.<br>a) Beräkna medelvärdet av restiden.<br>b) I vilken klass ligger medianen?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 22 350 286" width="512" height="418" role="img" aria-label="Histogram över restiden till skolan i klasser om 10 minuter." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif"><line x1="40" y1="242" x2="328" y2="242" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="220" x2="328" y2="220" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="198" x2="328" y2="198" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="176" x2="328" y2="176" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="154" x2="328" y2="154" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="132" x2="328" y2="132" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="110" x2="328" y2="110" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="88" x2="328" y2="88" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="66" x2="328" y2="66" stroke="#c9d3dd" stroke-width="1"/><line x1="40" y1="44" x2="328" y2="44" stroke="#c9d3dd" stroke-width="1"/><rect x="40" y="176" width="56" height="88" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="96" y="66" width="56" height="198" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="152" y="110" width="56" height="154" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="208" y="198" width="56" height="66" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><rect x="264" y="220" width="56" height="44" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.2"/><line x1="40" y1="264" x2="336" y2="264" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="344,264 334,259.5 334,268.5" fill="#0f1620"/><line x1="40" y1="264" x2="40" y2="34" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><polygon points="40,26 35.5,36 44.5,36" fill="#0f1620"/><text x="40" y="282" font-size="13" text-anchor="middle" fill="#0f1620">0</text><text x="96" y="282" font-size="13" text-anchor="middle" fill="#0f1620">10</text><text x="152" y="282" font-size="13" text-anchor="middle" fill="#0f1620">20</text><text x="208" y="282" font-size="13" text-anchor="middle" fill="#0f1620">30</text><text x="264" y="282" font-size="13" text-anchor="middle" fill="#0f1620">40</text><text x="320" y="282" font-size="13" text-anchor="middle" fill="#0f1620">50</text><text x="33" y="246.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="33" y="224.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="33" y="202.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="33" y="180.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="33" y="158.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="33" y="136.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><text x="33" y="114.5" font-size="13" text-anchor="end" fill="#0f1620">7</text><text x="33" y="92.5" font-size="13" text-anchor="end" fill="#0f1620">8</text><text x="33" y="70.5" font-size="13" text-anchor="end" fill="#0f1620">9</text><text x="33" y="48.5" font-size="13" text-anchor="end" fill="#0f1620">10</text><text x="50" y="32" font-size="13" text-anchor="start" fill="#0f1620">frekvens</text><text x="344" y="302" font-size="13" text-anchor="end" fill="#0f1620">restid (min)</text></svg>`,
+            answer: { value: 21, unit: 'min' },
+            delsvar: [
+                { del: 'a', value: 21, unit: 'min', etikett: 'medelvärdet' },
+                { del: 'b' },
+            ],
+            solution: `Läs av frekvenserna och bestäm klassmitten för varje klass:
+
+| Restid (min) | Klassmitt | Frekvens |
+| --- | --- | --- |
+| $0 \\leq x < 10$ | 5 | 4 |
+| $10 \\leq x < 20$ | 15 | 9 |
+| $20 \\leq x < 30$ | 25 | 7 |
+| $30 \\leq x < 40$ | 35 | 3 |
+| $40 \\leq x < 50$ | 45 | 2 |
+
+**a)** I ett klassindelat material räknar man som att alla värden i en klass har värdet klassmitten. Varje klassmitt multipliceras med sin frekvens:
+
+$$ \\text{medelvärdet} = \\frac{4 \\cdot 5 + 9 \\cdot 15 + 7 \\cdot 25 + 3 \\cdot 35 + 2 \\cdot 45}{4 + 9 + 7 + 3 + 2} $$
+
+$$ = \\frac{20 + 135 + 175 + 105 + 90}{25} = \\frac{525}{25} = 21 $$
+
+**Svar:** 21 min
+
+**b)** Det finns 25 värden, ett udda antal. Står alla restider i storleksordning är medianen det 13:e värdet, eftersom 12 värden står före och 12 efter det.
+
+Räkna frekvenserna från den kortaste restiden: den första klassen rymmer värde 1 till 4, och den andra klassen rymmer värde 5 till $4 + 9 = 13$. Det 13:e värdet ligger alltså i den andra klassen.
+
+**Svar:** Medianen ligger i klassen $10 \\leq x < 20$, alltså mellan 10 och 20 min.`,
+        },
+        {
+            level: 2,
+            question: `På ett litet företag har de åtta anställda följande månadslöner i kronor:<br>26 500, 28 000, 28 000, 29 500, 31 000, 32 500, 34 000 och 95 000.<br>a) Beräkna medellönen.<br>b) Beräkna medianlönen.<br>c) Facket vill visa att lönerna är låga, och ledningen vill visa att de är höga. Vilket lägesmått väljer var och en? Vilket lägesmått beskriver en typisk lön bäst? Motivera.`,
+            answer: { value: 38062.5, unit: 'kr', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 38062.5, unit: 'kr', tol: 0.001, etikett: 'medellönen' },
+                { del: 'b', value: 30250, unit: 'kr', tol: 0.001, etikett: 'medianlönen' },
+                { del: 'c' },
+            ],
+            solution: `**a)**
+
+$$ \\text{medelvärdet} = \\frac{\\text{summan}}{\\text{antalet}} = \\frac{26\\,500 + 28\\,000 + 28\\,000 + 29\\,500 + 31\\,000 + 32\\,500 + 34\\,000 + 95\\,000}{8} $$
+
+$$ = \\frac{304\\,500}{8} = 38\\,062{,}5 $$
+
+**Svar:** 38 062,50 kr
+
+**b)** Lönerna står redan i storleksordning. Antalet är jämnt, så medianen är medelvärdet av de två mittersta, den fjärde och den femte lönen:
+
+$$ \\text{medianen} = \\frac{29\\,500 + 31\\,000}{2} = \\frac{60\\,500}{2} = 30\\,250 $$
+
+**Svar:** 30 250 kr
+
+**c)** Facket väljer medianen, 30 250 kr, som är det lägre lägesmåttet. Ledningen väljer medelvärdet, 38 062,50 kr, som är det högre.
+
+Lönen 95 000 kr sticker ut och drar upp medelvärdet så mycket att sju av de åtta anställda tjänar mindre än medellönen. Fördelningen är alltså sned. Medianen påverkas inte av hur stor den högsta lönen är, bara av att den ligger över mitten. Därför beskriver medianen en typisk lön bäst.
+
+**Svar:** Facket väljer medianen och ledningen medelvärdet. Medianen beskriver en typisk lön bäst, eftersom den höga lönen 95 000 kr drar upp medelvärdet.`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar hur många mål ett lag gjorde i sina matcher under en säsong. En frekvens har fallit bort och betecknas $x$. Medelvärdet var 1,4 mål per match. Bestäm $x$.
+
+| Antal mål | Frekvens |
+| --- | --- |
+| 0 | 4 |
+| 1 | $x$ |
+| 2 | 6 |
+| 3 | 2 |`,
+            answer: { value: 3, unit: '' },
+            solution: `Teckna summan av målen och antalet matcher uttryckt i $x$.
+
+Summan av målen: $4 \\cdot 0 + x \\cdot 1 + 6 \\cdot 2 + 2 \\cdot 3 = x + 18$
+
+Antalet matcher: $4 + x + 6 + 2 = x + 12$
+
+Medelvärdet är summan dividerad med antalet, och det ska vara 1,4:
+
+$$ \\frac{x + 18}{x + 12} = 1{,}4 $$
+
+Multiplicera båda led med $(x + 12)$:
+
+$$ x + 18 = 1{,}4(x + 12) $$
+
+$$ x + 18 = 1{,}4x + 16{,}8 $$
+
+Subtrahera $x$ och $16{,}8$ från båda led:
+
+$$ 1{,}2 = 0{,}4x $$
+
+Dividera båda led med $0{,}4$:
+
+$$ x = 3 $$
+
+Kontroll: summan blir $3 + 18 = 21$ mål på $3 + 12 = 15$ matcher, och $\\dfrac{21}{15} = 1{,}4$.
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 2,
+            question: `Elin för in 12 mätvärden i ett kalkylprogram och får medelvärdet 41. Senare upptäcker hon att ett av värdena, 85, har skrivits in som 58. Beräkna det rätta medelvärdet.`,
+            answer: { value: 43.25, unit: '', tol: 0.001 },
+            solution: `Medelvärdet är summan dividerad med antalet, så summan är medelvärdet gånger antalet. Summan av de inskrivna värdena:
+
+$$ \\text{summan} = \\text{medelvärdet} \\cdot \\text{antalet} = 41 \\cdot 12 = 492 $$
+
+I den summan ingår 58 i stället för 85. Den rätta summan blir därför $85 - 58 = 27$ större:
+
+$$ 492 + 27 = 519 $$
+
+Antalet värden är fortfarande 12:
+
+$$ \\text{medelvärdet} = \\frac{\\text{summan}}{\\text{antalet}} = \\frac{519}{12} = 43{,}25 $$
+
+Rimligt: ett av värdena ökar med 27, och fördelat på 12 värden höjer det medelvärdet med $\\dfrac{27}{12} = 2{,}25$.
+
+**Svar:** 43,25`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Fem positiva heltal har medianen 8, typvärdet 10 och medelvärdet 7. Bestäm alla möjliga uppsättningar av de fem talen.`,
+            solution: `Kalla talen $a \\leq b \\leq c \\leq d \\leq e$ när de står i storleksordning.
+
+**Medianen.** Med fem tal är medianen det mittersta, så $c = 8$.
+
+**Typvärdet.** Talet 10 ska förekomma flest gånger, alltså minst två gånger. Eftersom $10 > 8$ kan 10 bara stå efter medianen, och där finns bara två platser. Alltså är $d = e = 10$. Då förekommer 10 exakt två gånger, så inget annat tal får förekomma två gånger eller fler.
+
+**Medelvärdet.** Summan av talen är medelvärdet gånger antalet:
+
+$$ a + b + 8 + 10 + 10 = 7 \\cdot 5 = 35 $$
+
+$$ a + b = 35 - 28 = 7 $$
+
+**Villkoren på $a$ och $b$.** Talen är positiva heltal med $a \\leq b \\leq 8$. Dessutom måste $a \\neq b$, annars förekommer det talet också två gånger och typvärdet är inte längre bara 10. (Med $a + b = 7$ är $a = b$ dessutom omöjligt, eftersom 7 är udda.) Alltså $a < b$, och $a + b = 7$ ger $a < 3{,}5$, det vill säga $a = 1$, $2$ eller $3$:
+
+- $a = 1$, $b = 6$
+- $a = 2$, $b = 5$
+- $a = 3$, $b = 4$
+
+I alla tre fallen är $b < 8$, så inget tal sammanfaller med medianen och 10 förblir ensamt typvärde.
+
+Kontroll med den första uppsättningen: $1 + 6 + 8 + 10 + 10 = 35$ och $\\dfrac{35}{5} = 7$.
+
+**Svar:** Det finns tre möjligheter: 1, 6, 8, 10, 10 eller 2, 5, 8, 10, 10 eller 3, 4, 8, 10, 10.`,
+        },
+        {
+            level: 3,
+            question: `Tabellen visar tiderna för 20 löpare på 400 m. Tiderna är uppmätta med stor noggrannhet, och bara klassindelningen är känd.
+
+| Tid (s) | Frekvens |
+| --- | --- |
+| $50 \\leq t < 55$ | 5 |
+| $55 \\leq t < 60$ | 8 |
+| $60 \\leq t < 65$ | 7 |
+
+a) Beräkna medelvärdet med hjälp av klassmitterna.<br>b) Det verkliga medelvärdet behöver inte vara lika med svaret i a). Mellan vilka gränser måste det verkliga medelvärdet ligga? Motivera.`,
+            answer: { value: 58, unit: 's' },
+            delsvar: [
+                { del: 'a', value: 58, unit: 's', etikett: 'medelvärdet med klassmitter' },
+                { del: 'b', value: 55.5, unit: 's', etikett: 'minst' },
+                { del: 'b', value: 60.5, unit: 's', etikett: 'mindre än' },
+            ],
+            solution: `**a)** Klassmitterna är 52,5 s, 57,5 s och 62,5 s.
+
+$$ \\text{medelvärdet} = \\frac{5 \\cdot 52{,}5 + 8 \\cdot 57{,}5 + 7 \\cdot 62{,}5}{5 + 8 + 7} = \\frac{262{,}5 + 460 + 437{,}5}{20} = \\frac{1\\,160}{20} = 58 $$
+
+**Svar:** 58 s
+
+**b)** Klassmitten är en uppskattning. Varje löpares verkliga tid kan ligga var som helst i sin klass, från den nedre gränsen upp till (men inte med) den övre. Medelvärdet blir minst när alla tider är så korta som möjligt och störst när alla är så långa som möjligt.
+
+Minsta möjliga: alla tider ligger på klassernas nedre gräns.
+
+$$ \\frac{5 \\cdot 50 + 8 \\cdot 55 + 7 \\cdot 60}{20} = \\frac{250 + 440 + 420}{20} = \\frac{1\\,110}{20} = 55{,}5 $$
+
+Största möjliga: alla tider ligger vid klassernas övre gräns.
+
+$$ \\frac{5 \\cdot 55 + 8 \\cdot 60 + 7 \\cdot 65}{20} = \\frac{275 + 480 + 455}{20} = \\frac{1\\,210}{20} = 60{,}5 $$
+
+Den övre gränsen nås aldrig, eftersom ingen tid i klassen $50 \\leq t < 55$ kan vara exakt 55 s (och likadant för de andra klasserna). Den nedre gränsen kan däremot nås, om alla tider ligger exakt på sina nedre gränser.
+
+Svaret i a) ligger mitt i intervallet, vilket är rimligt: klassmitten ligger mitt emellan klassens gränser.
+
+**Svar:** $55{,}5\\ \\text{s} \\leq \\text{medelvärdet} < 60{,}5\\ \\text{s}$`,
+        },
+        {
+            level: 3,
+            question: `En datamängd består av $n$ tal med medelvärdet $m$. Ett nytt tal $x$ läggs till.<br>a) Ställ upp ett uttryck för det nya medelvärdet.<br>b) Visa att det nya medelvärdet är större än $m$ om och endast om $x > m$.`,
+            solution: `**a)** Summan av de $n$ talen är medelvärdet gånger antalet, alltså $n \\cdot m$. Med det nya talet blir summan $n \\cdot m + x$, och antalet blir $n + 1$:
+
+$$ \\text{nya medelvärdet} = \\frac{n \\cdot m + x}{n + 1} $$
+
+**Svar:** $\\dfrac{n \\cdot m + x}{n + 1}$
+
+**b)** Undersök skillnaden mellan det nya och det gamla medelvärdet. Skriv $m$ med nämnaren $n + 1$:
+
+$$ \\frac{n \\cdot m + x}{n + 1} - m = \\frac{n \\cdot m + x}{n + 1} - \\frac{(n + 1) \\cdot m}{n + 1} = \\frac{n \\cdot m + x - n \\cdot m - m}{n + 1} = \\frac{x - m}{n + 1} $$
+
+Nämnaren $n + 1$ är alltid positiv, eftersom $n$ är ett antal. Skillnadens tecken bestäms alltså helt av täljaren $x - m$:
+
+- Om $x > m$ är skillnaden positiv, och det nya medelvärdet är större än $m$.
+- Om det nya medelvärdet är större än $m$ är skillnaden positiv. Då måste $x - m > 0$, det vill säga $x > m$.
+
+Båda riktningarna gäller, så det nya medelvärdet är större än $m$ om och endast om $x > m$. $\\square$
+
+(Samma räkning visar att medelvärdet är oförändrat när $x = m$ och minskar när $x < m$. Skillnaden $\\dfrac{x - m}{n + 1}$ visar också att ett nytt tal påverkar medelvärdet mindre ju fler tal det redan finns.)`,
+        },
+        {
+            level: 3,
+            question: `Två klasser skrev samma prov. Klass A fick medelvärdet 24 poäng och klass B medelvärdet 30 poäng. För båda klasserna tillsammans blev medelvärdet 26,4 poäng.<br>a) Hur stor andel av eleverna går i klass A? Svara i procent.<br>b) Anta i stället att klass A har medelvärdet $a$, klass B medelvärdet $b$ och båda klasserna tillsammans medelvärdet $m$, där $a < m < b$. Visa att andelen elever i klass A är $\\dfrac{b - m}{b - a}$.`,
+            answer: { value: 60, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 60, unit: '%', etikett: 'andel i klass A' },
+                { del: 'b' },
+            ],
+            solution: `Antalet elever är inte givet, bara medelvärdena. Låt $p$ vara andelen elever i klass A. Då är andelen i klass B lika med $1 - p$.
+
+Om det totalt finns $N$ elever går $p \\cdot N$ i klass A och $(1 - p) \\cdot N$ i klass B. Summan av poängen är medelvärdet gånger antalet i varje klass:
+
+$$ \\text{summan} = 24 \\cdot pN + 30 \\cdot (1 - p)N $$
+
+Medelvärdet för alla är summan dividerad med $N$, och $N$ kan förkortas bort:
+
+$$ \\frac{24pN + 30(1 - p)N}{N} = 24p + 30(1 - p) $$
+
+**a)** Det sammanlagda medelvärdet är 26,4:
+
+$$ 24p + 30(1 - p) = 26{,}4 $$
+
+$$ 24p + 30 - 30p = 26{,}4 $$
+
+$$ 30 - 6p = 26{,}4 $$
+
+Subtrahera 30 från båda led:
+
+$$ -6p = -3{,}6 $$
+
+Dividera båda led med $-6$:
+
+$$ p = 0{,}6 = 60\\ \\% $$
+
+Rimligt: 26,4 ligger närmare 24 än 30, så klass A ska vara den större klassen.
+
+**Svar:** 60 %
+
+**b)** Samma resonemang med bokstäver ger
+
+$$ a \\cdot p + b(1 - p) = m $$
+
+$$ ap + b - bp = m $$
+
+Subtrahera $b$ från båda led:
+
+$$ ap - bp = m - b $$
+
+Bryt ut $p$ i vänsterledet:
+
+$$ p(a - b) = m - b $$
+
+Eftersom $a < b$ är $a - b \\neq 0$, och båda led kan divideras med $a - b$:
+
+$$ p = \\frac{m - b}{a - b} $$
+
+Förläng med $-1$:
+
+$$ p = \\frac{b - m}{b - a} $$
+
+vilket skulle visas. $\\square$
+
+Kontroll med a): $\\dfrac{30 - 26{,}4}{30 - 24} = \\dfrac{3{,}6}{6} = 0{,}6$.`,
+        },
+        {
+            level: 3,
+            question: `Datamängden 3, 5, 6, 9, 12 har medelvärdet 7 och medianen 6. Ett sjätte tal $x$ läggs till. Bestäm alla värden på $x$ som gör att den nya datamängdens medelvärde blir lika med dess median.`,
+            answer: { value: 10, unit: '' },
+            delsvar: [
+                { values: [-2, 8.5, 10], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Med sex tal är summan $3 + 5 + 6 + 9 + 12 + x = 35 + x$, så det nya medelvärdet är
+
+$$ \\frac{35 + x}{6} $$
+
+Med sex tal är medianen medelvärdet av det tredje och det fjärde talet i storleksordning. Vilka tal som står där beror på var $x$ hamnar, så undersök tre fall.
+
+**Fall 1: $x \\leq 5$.** Talen i storleksordning börjar med $x$, 3 och 5 i någon ordning, och sedan följer 6, 9, 12. De två mittersta är 5 och 6, så medianen är $\\dfrac{5 + 6}{2} = 5{,}5$.
+
+$$ \\frac{35 + x}{6} = 5{,}5 \\iff 35 + x = 33 \\iff x = -2 $$
+
+Villkoret $x \\leq 5$ är uppfyllt, så $x = -2$ är en lösning.
+
+**Fall 2: $5 < x < 9$.** Nu står $x$ och 6 i mitten (i någon ordning), så medianen är $\\dfrac{x + 6}{2}$.
+
+$$ \\frac{35 + x}{6} = \\frac{x + 6}{2} $$
+
+Multiplicera båda led med 6:
+
+$$ 35 + x = 3(x + 6) $$
+
+$$ 35 + x = 3x + 18 $$
+
+$$ 17 = 2x $$
+
+$$ x = 8{,}5 $$
+
+Villkoret $5 < x < 9$ är uppfyllt, så $x = 8{,}5$ är en lösning.
+
+**Fall 3: $x \\geq 9$.** Nu står 6 och 9 i mitten, så medianen är $\\dfrac{6 + 9}{2} = 7{,}5$.
+
+$$ \\frac{35 + x}{6} = 7{,}5 \\iff 35 + x = 45 \\iff x = 10 $$
+
+Villkoret $x \\geq 9$ är uppfyllt, så $x = 10$ är en lösning.
+
+Kontroll av $x = 8{,}5$: talen 3, 5, 6, 8,5, 9, 12 har summan 43,5 och medelvärdet $\\dfrac{43{,}5}{6} = 7{,}25$, och medianen är $\\dfrac{6 + 8{,}5}{2} = 7{,}25$.
+
+**Svar:** $x = -2$, $x = 8{,}5$ eller $x = 10$`,
+        },
+        {
+            level: 3,
+            question: `En chef påstår: ”Från förra året till i år har medellönen på avdelningen ökat. Alltså har de flesta fått det bättre.” Avdelningen har fem anställda, och samma personer arbetar där båda åren.<br>a) Ge ett exempel på fem löner förra året och fem löner i år där medellönen har ökat men medianlönen har minskat.<br>b) Visa med ditt exempel att chefens slutsats inte behöver stämma, och förklara vad det är i lönerna som gör att de två lägesmåtten kan ändras åt olika håll.`,
+            solution: `**a)** Idén är att låta en enda lön öka kraftigt, så att summan och därmed medelvärdet ökar, samtidigt som de flesta lönerna sänks lite, så att lönen i mitten blir lägre.
+
+Ett exempel (månadslöner i tusental kronor, i storleksordning):
+
+| | Löner | Medelvärde | Median |
+| --- | --- | --- | --- |
+| Förra året | 26, 28, 30, 32, 34 | 30 | 30 |
+| I år | 25, 27, 29, 31, 48 | 32 | 29 |
+
+Förra året: summan är $26 + 28 + 30 + 32 + 34 = 150$, så medelvärdet är $\\dfrac{150}{5} = 30$. Medianen är det mittersta värdet, 30.
+
+I år: summan är $25 + 27 + 29 + 31 + 48 = 160$, så medelvärdet är $\\dfrac{160}{5} = 32$. Medianen är det mittersta värdet, 29.
+
+Medellönen har ökat från 30 000 kr till 32 000 kr, medan medianlönen har minskat från 30 000 kr till 29 000 kr.
+
+**Svar:** Till exempel 26, 28, 30, 32, 34 tusen kronor förra året och 25, 27, 29, 31, 48 tusen kronor i år.
+
+**b)** I exemplet har fyra av de fem anställda fått 1 000 kr lägre lön, och bara en har fått högre lön. De flesta har alltså fått det sämre, trots att medellönen ökat. Chefens slutsats stämmer inte.
+
+Medelvärdet beror på summan av alla löner. En enda lön som ökar mycket, här från 34 000 till 48 000 kr, kan därför dra upp medelvärdet även om alla andra löner sjunker. Medianen beror bara på vilken lön som står i mitten. Den påverkas inte av hur mycket den högsta lönen ökar, utan bara av att den mittersta lönen sjunkit. När fördelningen blir sned, med ett värde som sticker ut, kan de två lägesmåtten därför röra sig åt olika håll. Vill man veta hur det går för de flesta är medianen det bättre måttet.
+
+**Svar:** Fyra av fem har fått sänkt lön trots att medellönen ökat. Den höga lönen drar upp medelvärdet, medan medianen bara visar lönen i mitten.`,
+        },
+        {
+            level: 3,
+            question: `Eleverna i en klass fick svara på hur många böcker de läste under sommarlovet. En frekvens är okänd och betecknas $k$, där $k$ är ett heltal och $k \geq 0$.
+
+| Antal böcker | Frekvens |
+| --- | --- |
+| 0 | 6 |
+| 1 | $k$ |
+| 2 | 5 |
+| 3 | 4 |
+
+a) För vilka värden på $k$ är medianen 1 bok?<br>b) Visa att medelvärdet är större än medianen för alla dessa värden på $k$.`,
+            solution: `**a)** Antalet elever är $6 + k + 5 + 4 = 15 + k$. Ställ upp alla svar i storleksordning och numrera dem från det minsta:
+
+- svar nummer 1 till 6 är 0 böcker
+- svar nummer 7 till $6 + k$ är 1 bok
+- svar nummer $7 + k$ till $11 + k$ är 2 böcker
+- svar nummer $12 + k$ till $15 + k$ är 3 böcker
+
+Medianen är 1 bok när det eller de mittersta svaren hamnar bland ettorna, alltså har ett nummer från 7 till $6 + k$. Vilket nummer som står i mitten beror på om antalet är udda eller jämnt, så undersök två fall.
+
+**Fall 1: $k$ är jämnt.** Då är antalet $15 + k$ udda, och medianen är svaret med nummer
+
+$$ \frac{15 + k + 1}{2} = 8 + \frac{k}{2} $$
+
+Numret är alltid minst 8, alltså större än 7. Det ska dessutom vara högst $6 + k$:
+
+$$ 8 + \frac{k}{2} \leq 6 + k \iff 2 \leq \frac{k}{2} \iff k \geq 4 $$
+
+**Fall 2: $k$ är udda.** Då är antalet jämnt, och medianen är medelvärdet av svaren med nummer $\dfrac{15 + k}{2}$ och $\dfrac{17 + k}{2}$. Är det ena svaret 1 och det andra 0 eller 2 blir medianen 0,5 eller 1,5. Båda svaren måste alltså vara ettor. Det första numret är minst 7 för alla $k \geq 0$, och det andra får vara högst $6 + k$:
+
+$$ \frac{17 + k}{2} \leq 6 + k \iff 17 + k \leq 12 + 2k \iff k \geq 5 $$
+
+Fallen tillsammans ger $k = 4$ och alla $k \geq 5$, det vill säga $k \geq 4$.
+
+Kontroll vid gränsen: med $k = 3$ finns 18 svar, och de mittersta är nummer 9 (en etta) och nummer 10 (en tvåa), så medianen blir 1,5 böcker. Med $k = 4$ finns 19 svar, och nummer 10 i mitten är den sista ettan.
+
+**Svar:** $k \geq 4$
+
+**b)** Summan av antalet böcker är varje värde gånger sin frekvens:
+
+$$ \text{medelvärdet} = \frac{6 \cdot 0 + k \cdot 1 + 5 \cdot 2 + 4 \cdot 3}{15 + k} = \frac{k + 22}{k + 15} $$
+
+Täljaren $k + 22$ är större än nämnaren $k + 15$, och båda är positiva. Kvoten är därför större än 1:
+
+$$ \frac{k + 22}{k + 15} > 1 $$
+
+För $k \geq 4$ är medianen 1 bok enligt a), så medelvärdet är större än medianen. $\square$
+
+(Det beror på att de som läst 2 eller 3 böcker är fler än de som läst 0, $5 + 4 = 9$ mot 6, och dessutom ligger längre från 1. De drar upp medelvärdet, men inte medianen.)`,
         },
     ],
 
@@ -149859,13 +153826,13 @@ $$ \\text{medelvärdet} = \\frac{3 \\cdot 5 + 5 \\cdot 15 + 2 \\cdot 25}{3 + 5 +
             level: 1,
             question: `Vad visar **lådans bredd** i ett lådagram?`,
             choices: [
-                `Kvartilavståndet — avståndet mellan nedre och övre kvartil`,
+                `Kvartilavståndet, avståndet mellan nedre och övre kvartil`,
                 `Variationsbredden`,
                 `Medelvärdet`,
                 `Antalet värden i datamängden`,
             ],
             correct: 0,
-            solution: `Lådan sträcker sig från nedre kvartilen $Q_1$ till övre kvartilen $Q_3$ — dess bredd är kvartilavståndet, som rymmer de mittersta 50 % av värdena.
+            solution: `Lådan sträcker sig från nedre kvartilen $Q_1$ till övre kvartilen $Q_3$. Dess bredd är kvartilavståndet, som rymmer de mittersta 50 % av värdena.
 
 (Variationsbredden motsvarar hela lådagrammet inklusive "pinnarna".)
 
@@ -149881,21 +153848,21 @@ $$ \\text{medelvärdet} = \\frac{3 \\cdot 5 + 5 \\cdot 15 + 2 \\cdot 25}{3 + 5 +
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Hur stor andel av värdena innehåller varje del av ett lådagram ("vänster pinne", vänstra lådan, högra lådan och "höger pinne")?`,
             choices: [
                 `10 % i pinnarna och 40 % i lådhalvorna`,
-                `Det beror på delens storlek — större del innehåller fler värden`,
+                `Det beror på delens storlek: större del innehåller fler värden`,
                 `50 % i lådan och 50 % i pinnarna tillsammans, ojämnt fördelat`,
                 `25 % vardera`,
             ],
             correct: 3,
-            solution: `Kvartilerna delar materialet i fyra lika stora delar — varje del innehåller exakt 25 % av värdena. Därför gäller: ju STÖRRE en del ser ut, desto mer utspridda ligger dess 25 % av värdena.
+            solution: `Kvartilerna delar materialet i fyra lika stora delar, och varje del innehåller exakt 25 % av värdena. Därför gäller: ju STÖRRE en del ser ut, desto mer utspridda ligger dess 25 % av värdena.
 
 **Svar:** 25 % vardera.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `I ett statistiskt material är den 90:e percentilen $p_{90} = 72$. Hur många procent av värdena är **större** än 72?`,
             answer: { value: 10, unit: '%' },
             solution: `Percentilen anger hur många procent som är **lägre** än värdet: 90 % ligger under 72. Resten ligger över:
@@ -149906,7 +153873,7 @@ $$ 100\\ \\% - 90\\ \\% = 10\\ \\% $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `I ett lådagram är "höger pinne" mycket lång medan vänstra delen av lådan är mycket kort. Vad säger det om datamängden?`,
             choices: [
                 `Det finns fler värden i höger pinne än i vänstra lådan`,
@@ -149915,11 +153882,677 @@ $$ 100\\ \\% - 90\\ \\% = 10\\ \\% $$
                 `De översta 25 % av värdena är mycket utspridda, medan värdena strax under medianen ligger tätt samlade`,
             ],
             correct: 3,
-            solution: `Nyckelinsikten: varje del innehåller ALLTID 25 % av värdena — delarnas storlek visar SPRIDNINGEN, inte antalet.
+            solution: `Nyckelinsikten: varje del innehåller ALLTID 25 % av värdena. Delarnas storlek visar SPRIDNINGEN, inte antalet.
 
 En lång höger pinne betyder att den översta fjärdedelen är utspridd över ett stort intervall. En kort lådhalva betyder att den fjärdedelen ligger tätt packad.
 
 **Svar:** Den översta fjärdedelen är utspridd; fjärdedelen under medianen ligger samlad.`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Ett fotbollslag gjorde följande antal mål i sina elva matcher under en säsong:
+
+3, 0, 5, 1, 9, 2, 6, 1, 3, 4, 2
+
+Bestäm<br>a) medianen&emsp;&emsp;b) nedre kvartilen&emsp;&emsp;c) övre kvartilen`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: 'mål', etikett: 'medianen' },
+                { del: 'b', value: 1, unit: 'mål', etikett: 'nedre kvartilen' },
+                { del: 'c', value: 5, unit: 'mål', etikett: 'övre kvartilen' },
+            ],
+            solution: `Sortera först värdena i storleksordning:
+
+0, 1, 1, 2, 2, **3**, 3, 4, 5, 6, 9
+
+**a)** Det finns 11 värden, ett udda antal. Medianen är värdet i mitten, det sjätte värdet, eftersom fem värden ligger på var sida om det.
+
+**Svar:** 3 mål
+
+**b)** Nedre kvartilen är medianen av värdena till vänster om medianen: 0, 1, **1**, 2, 2. Mittvärdet av dessa fem är 1.
+
+**Svar:** 1 mål
+
+**c)** Övre kvartilen är medianen av värdena till höger om medianen: 3, 4, **5**, 6, 9. Mittvärdet av dessa fem är 5.
+
+**Svar:** 5 mål`,
+        },
+        {
+            level: 1,
+            question: `Lådagrammet visar hur lång tid det tar för eleverna i en klass att cykla till skolan.
+
+<svg viewBox="0 0 420 88" width="664" height="139" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Lådagram över tiden det tar att cykla till skolan, på en tidsaxel från 0 till 40 minuter."><line x1="14" y1="8" x2="14" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="23.5" y1="8" x2="23.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="33" y1="8" x2="33" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="42.5" y1="8" x2="42.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="52" y1="8" x2="52" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="61.5" y1="8" x2="61.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="71" y1="8" x2="71" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="80.5" y1="8" x2="80.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="90" y1="8" x2="90" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="99.5" y1="8" x2="99.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="109" y1="8" x2="109" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="118.5" y1="8" x2="118.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="128" y1="8" x2="128" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="137.5" y1="8" x2="137.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="147" y1="8" x2="147" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="156.5" y1="8" x2="156.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="166" y1="8" x2="166" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="175.5" y1="8" x2="175.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="185" y1="8" x2="185" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="194.5" y1="8" x2="194.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="204" y1="8" x2="204" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="213.5" y1="8" x2="213.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="223" y1="8" x2="223" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="232.5" y1="8" x2="232.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="242" y1="8" x2="242" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="251.5" y1="8" x2="251.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="261" y1="8" x2="261" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="270.5" y1="8" x2="270.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="280" y1="8" x2="280" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="289.5" y1="8" x2="289.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="299" y1="8" x2="299" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="308.5" y1="8" x2="308.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="318" y1="8" x2="318" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="327.5" y1="8" x2="327.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="337" y1="8" x2="337" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="346.5" y1="8" x2="346.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="356" y1="8" x2="356" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="365.5" y1="8" x2="365.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="375" y1="8" x2="375" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="384.5" y1="8" x2="384.5" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="394" y1="8" x2="394" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="71" y1="24" x2="128" y2="24" stroke="#0f1620" stroke-width="1.4"/><line x1="223" y1="24" x2="375" y2="24" stroke="#0f1620" stroke-width="1.4"/><line x1="71" y1="17" x2="71" y2="31" stroke="#0f1620" stroke-width="1.4"/><line x1="375" y1="17" x2="375" y2="31" stroke="#0f1620" stroke-width="1.4"/><rect x="128" y="11" width="95" height="26" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.4"/><line x1="166" y1="11" x2="166" y2="37" stroke="#0f1620" stroke-width="1.8"/><line x1="8" y1="52" x2="408" y2="52" stroke="#0f1620" stroke-width="1.4"/><polygon points="416,52 407,48 407,56" fill="#0f1620"/><line x1="14" y1="48" x2="14" y2="56" stroke="#0f1620" stroke-width="1"/><text x="14" y="69" font-size="11" text-anchor="middle" fill="#0f1620">0</text><line x1="23.5" y1="49.5" x2="23.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="33" y1="49.5" x2="33" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="42.5" y1="49.5" x2="42.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="52" y1="49.5" x2="52" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="61.5" y1="48" x2="61.5" y2="56" stroke="#0f1620" stroke-width="1"/><text x="61.5" y="69" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="71" y1="49.5" x2="71" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="80.5" y1="49.5" x2="80.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="90" y1="49.5" x2="90" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="99.5" y1="49.5" x2="99.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="109" y1="48" x2="109" y2="56" stroke="#0f1620" stroke-width="1"/><text x="109" y="69" font-size="11" text-anchor="middle" fill="#0f1620">10</text><line x1="118.5" y1="49.5" x2="118.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="128" y1="49.5" x2="128" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="137.5" y1="49.5" x2="137.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="147" y1="49.5" x2="147" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="156.5" y1="48" x2="156.5" y2="56" stroke="#0f1620" stroke-width="1"/><text x="156.5" y="69" font-size="11" text-anchor="middle" fill="#0f1620">15</text><line x1="166" y1="49.5" x2="166" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="175.5" y1="49.5" x2="175.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="185" y1="49.5" x2="185" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="194.5" y1="49.5" x2="194.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="204" y1="48" x2="204" y2="56" stroke="#0f1620" stroke-width="1"/><text x="204" y="69" font-size="11" text-anchor="middle" fill="#0f1620">20</text><line x1="213.5" y1="49.5" x2="213.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="223" y1="49.5" x2="223" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="232.5" y1="49.5" x2="232.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="242" y1="49.5" x2="242" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="251.5" y1="48" x2="251.5" y2="56" stroke="#0f1620" stroke-width="1"/><text x="251.5" y="69" font-size="11" text-anchor="middle" fill="#0f1620">25</text><line x1="261" y1="49.5" x2="261" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="270.5" y1="49.5" x2="270.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="280" y1="49.5" x2="280" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="289.5" y1="49.5" x2="289.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="299" y1="48" x2="299" y2="56" stroke="#0f1620" stroke-width="1"/><text x="299" y="69" font-size="11" text-anchor="middle" fill="#0f1620">30</text><line x1="308.5" y1="49.5" x2="308.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="318" y1="49.5" x2="318" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="327.5" y1="49.5" x2="327.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="337" y1="49.5" x2="337" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="346.5" y1="48" x2="346.5" y2="56" stroke="#0f1620" stroke-width="1"/><text x="346.5" y="69" font-size="11" text-anchor="middle" fill="#0f1620">35</text><line x1="356" y1="49.5" x2="356" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="365.5" y1="49.5" x2="365.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="375" y1="49.5" x2="375" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="384.5" y1="49.5" x2="384.5" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="394" y1="48" x2="394" y2="56" stroke="#0f1620" stroke-width="1"/><text x="394" y="69" font-size="11" text-anchor="middle" fill="#0f1620">40</text><text x="416" y="83" font-size="11" text-anchor="end" fill="#0f1620">Tid (min)</text></svg>
+
+Läs av i lådagrammet och bestäm<br>a) medianen&emsp;&emsp;b) variationsbredden&emsp;&emsp;c) kvartilavståndet<br>d) Hur stor andel av eleverna har längre cykeltid än 12 minuter?`,
+            answer: { value: 16, unit: 'min' },
+            delsvar: [
+                { del: 'a', value: 16, unit: 'min', etikett: 'medianen' },
+                { del: 'b', value: 32, unit: 'min', etikett: 'variationsbredden' },
+                { del: 'c', value: 10, unit: 'min', etikett: 'kvartilavståndet' },
+                { del: 'd', value: 75, unit: '%', etikett: 'andelen' },
+            ],
+            solution: `Ur lådagrammet läses de fem värdena av: minsta värdet 6 min, nedre kvartilen 12 min, medianen 16 min, övre kvartilen 22 min och största värdet 38 min.
+
+**a)** Medianen är strecket inne i lådan.
+
+**Svar:** 16 min
+
+**b)** $$ \\text{variationsbredd} = \\text{största värdet} - \\text{minsta värdet} = 38 - 6 = 32 $$
+
+**Svar:** 32 min
+
+**c)** $$ \\text{kvartilavstånd} = \\text{övre kvartil} - \\text{nedre kvartil} = 22 - 12 = 10 $$
+
+**Svar:** 10 min
+
+**d)** 12 minuter är den nedre kvartilen. Till höger om den finns tre av lådagrammets fyra delar, och varje del innehåller 25 % av eleverna:
+
+$$ 3 \\cdot 25\\ \\% = 75\\ \\% $$
+
+**Svar:** 75 %`,
+        },
+        {
+            level: 1,
+            question: `I ett simlopp deltog 200 simmare. Elsas tid låg på den 15:e percentilen, $p_{15}$. Vilket påstående stämmer?`,
+            choices: [
+                `Elsa kom på 15:e plats`,
+                `15 % av simmarna hade längre tid än Elsa`,
+                `15 % av simmarna hade kortare tid än Elsa`,
+                `Elsa simmade 15 % snabbare än medelvärdet`,
+            ],
+            correct: 2,
+            solution: `En percentil anger hur många procent av värdena som är **lägre** än ett visst värde. Att Elsas tid ligger på $p_{15}$ betyder alltså att 15 % av tiderna är lägre än hennes, det vill säga att 15 % av simmarna hade kortare tid. Hon var därmed bland de snabbaste.
+
+(Det är $0{,}15 \\cdot 200 = 30$ simmare, så hon kom inte på 15:e plats. Om medelvärdet säger percentilen ingenting.)
+
+**Svar:** 15 % av simmarna hade kortare tid än Elsa.`,
+        },
+        {
+            level: 1,
+            question: `Under åtta dagar i mars mättes temperaturen klockan sju varje morgon. Resultaten var $-3$, 1, 4, 2, $-1$, 6, 5 och 8&nbsp;°C.
+
+Bestäm<br>a) variationsbredden&emsp;&emsp;b) kvartilavståndet`,
+            answer: { value: 11, unit: '°C' },
+            delsvar: [
+                { del: 'a', value: 11, unit: '°C', etikett: 'variationsbredden' },
+                { del: 'b', value: 5.5, unit: '°C', etikett: 'kvartilavståndet' },
+            ],
+            solution: `Sortera värdena i storleksordning:
+
+$-3$, $-1$, 1, 2, 4, 5, 6, 8
+
+**a)** $$ \\text{variationsbredd} = \\text{största värdet} - \\text{minsta värdet} = 8 - (-3) = 11 $$
+
+**Svar:** 11 °C
+
+**b)** Det finns åtta värden, ett jämnt antal. Värdena delas därför i två lika stora halvor med fyra värden i varje.
+
+Nedre kvartilen är medianen av den undre halvan $-3$, $-1$, 1, 2. Det är medelvärdet av de två mittersta:
+
+$$ Q_1 = \\frac{-1 + 1}{2} = 0 $$
+
+Övre kvartilen är medianen av den övre halvan 4, 5, 6, 8:
+
+$$ Q_3 = \\frac{5 + 6}{2} = 5{,}5 $$
+
+$$ \\text{kvartilavstånd} = Q_3 - Q_1 = 5{,}5 - 0 = 5{,}5 $$
+
+**Svar:** 5,5 °C`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Lådagrammen visar resultaten på samma prov i två klasser. Klass A har 28 elever.
+
+<svg viewBox="0 0 420 166" width="664" height="262" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två lådagram över provpoäng för klass A och klass B, på en poängaxel från 0 till 50."><line x1="14" y1="8" x2="14" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="21.6" y1="8" x2="21.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="29.2" y1="8" x2="29.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="36.8" y1="8" x2="36.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="44.4" y1="8" x2="44.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="52" y1="8" x2="52" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="59.599999999999994" y1="8" x2="59.599999999999994" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="67.19999999999999" y1="8" x2="67.19999999999999" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="74.8" y1="8" x2="74.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="82.39999999999999" y1="8" x2="82.39999999999999" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="90" y1="8" x2="90" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="97.6" y1="8" x2="97.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="105.19999999999999" y1="8" x2="105.19999999999999" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="112.8" y1="8" x2="112.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="120.39999999999999" y1="8" x2="120.39999999999999" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="128" y1="8" x2="128" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="135.6" y1="8" x2="135.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="143.2" y1="8" x2="143.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="150.79999999999998" y1="8" x2="150.79999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="158.4" y1="8" x2="158.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="166" y1="8" x2="166" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="173.6" y1="8" x2="173.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="181.2" y1="8" x2="181.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="188.79999999999998" y1="8" x2="188.79999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="196.39999999999998" y1="8" x2="196.39999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="204" y1="8" x2="204" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="211.6" y1="8" x2="211.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="219.2" y1="8" x2="219.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="226.79999999999998" y1="8" x2="226.79999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="234.39999999999998" y1="8" x2="234.39999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="242" y1="8" x2="242" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="249.6" y1="8" x2="249.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="257.2" y1="8" x2="257.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="264.79999999999995" y1="8" x2="264.79999999999995" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="272.4" y1="8" x2="272.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="280" y1="8" x2="280" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="287.59999999999997" y1="8" x2="287.59999999999997" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="295.2" y1="8" x2="295.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="302.8" y1="8" x2="302.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="310.4" y1="8" x2="310.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="318" y1="8" x2="318" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="325.59999999999997" y1="8" x2="325.59999999999997" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="333.2" y1="8" x2="333.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="340.8" y1="8" x2="340.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="348.4" y1="8" x2="348.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="356" y1="8" x2="356" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="363.59999999999997" y1="8" x2="363.59999999999997" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="371.2" y1="8" x2="371.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="378.79999999999995" y1="8" x2="378.79999999999995" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="386.4" y1="8" x2="386.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="394" y1="8" x2="394" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><text x="14" y="18" font-size="12" font-weight="600" fill="#0f1620">Klass A</text><text x="14" y="78" font-size="12" font-weight="600" fill="#0f1620">Klass B</text><line x1="74.8" y1="42" x2="150.79999999999998" y2="42" stroke="#0f1620" stroke-width="1.4"/><line x1="249.6" y1="42" x2="318" y2="42" stroke="#0f1620" stroke-width="1.4"/><line x1="74.8" y1="35" x2="74.8" y2="49" stroke="#0f1620" stroke-width="1.4"/><line x1="318" y1="35" x2="318" y2="49" stroke="#0f1620" stroke-width="1.4"/><rect x="150.79999999999998" y="29" width="98.80000000000001" height="26" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.4"/><line x1="211.6" y1="29" x2="211.6" y2="55" stroke="#0f1620" stroke-width="1.8"/><line x1="120.39999999999999" y1="102" x2="173.6" y2="102" stroke="#0f1620" stroke-width="1.4"/><line x1="219.2" y1="102" x2="371.2" y2="102" stroke="#0f1620" stroke-width="1.4"/><line x1="120.39999999999999" y1="95" x2="120.39999999999999" y2="109" stroke="#0f1620" stroke-width="1.4"/><line x1="371.2" y1="95" x2="371.2" y2="109" stroke="#0f1620" stroke-width="1.4"/><rect x="173.6" y="89" width="45.599999999999994" height="26" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.4"/><line x1="196.39999999999998" y1="89" x2="196.39999999999998" y2="115" stroke="#0f1620" stroke-width="1.8"/><line x1="8" y1="130" x2="408" y2="130" stroke="#0f1620" stroke-width="1.4"/><polygon points="416,130 407,126 407,134" fill="#0f1620"/><line x1="14" y1="126" x2="14" y2="134" stroke="#0f1620" stroke-width="1"/><text x="14" y="147" font-size="11" text-anchor="middle" fill="#0f1620">0</text><line x1="21.6" y1="127.5" x2="21.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="29.2" y1="127.5" x2="29.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="36.8" y1="127.5" x2="36.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="44.4" y1="127.5" x2="44.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="52" y1="126" x2="52" y2="134" stroke="#0f1620" stroke-width="1"/><text x="52" y="147" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="59.599999999999994" y1="127.5" x2="59.599999999999994" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="67.19999999999999" y1="127.5" x2="67.19999999999999" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="74.8" y1="127.5" x2="74.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="82.39999999999999" y1="127.5" x2="82.39999999999999" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="90" y1="126" x2="90" y2="134" stroke="#0f1620" stroke-width="1"/><text x="90" y="147" font-size="11" text-anchor="middle" fill="#0f1620">10</text><line x1="97.6" y1="127.5" x2="97.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="105.19999999999999" y1="127.5" x2="105.19999999999999" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="112.8" y1="127.5" x2="112.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="120.39999999999999" y1="127.5" x2="120.39999999999999" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="128" y1="126" x2="128" y2="134" stroke="#0f1620" stroke-width="1"/><text x="128" y="147" font-size="11" text-anchor="middle" fill="#0f1620">15</text><line x1="135.6" y1="127.5" x2="135.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="143.2" y1="127.5" x2="143.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="150.79999999999998" y1="127.5" x2="150.79999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="158.4" y1="127.5" x2="158.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="166" y1="126" x2="166" y2="134" stroke="#0f1620" stroke-width="1"/><text x="166" y="147" font-size="11" text-anchor="middle" fill="#0f1620">20</text><line x1="173.6" y1="127.5" x2="173.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="181.2" y1="127.5" x2="181.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="188.79999999999998" y1="127.5" x2="188.79999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="196.39999999999998" y1="127.5" x2="196.39999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="204" y1="126" x2="204" y2="134" stroke="#0f1620" stroke-width="1"/><text x="204" y="147" font-size="11" text-anchor="middle" fill="#0f1620">25</text><line x1="211.6" y1="127.5" x2="211.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="219.2" y1="127.5" x2="219.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="226.79999999999998" y1="127.5" x2="226.79999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="234.39999999999998" y1="127.5" x2="234.39999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="242" y1="126" x2="242" y2="134" stroke="#0f1620" stroke-width="1"/><text x="242" y="147" font-size="11" text-anchor="middle" fill="#0f1620">30</text><line x1="249.6" y1="127.5" x2="249.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="257.2" y1="127.5" x2="257.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="264.79999999999995" y1="127.5" x2="264.79999999999995" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="272.4" y1="127.5" x2="272.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="280" y1="126" x2="280" y2="134" stroke="#0f1620" stroke-width="1"/><text x="280" y="147" font-size="11" text-anchor="middle" fill="#0f1620">35</text><line x1="287.59999999999997" y1="127.5" x2="287.59999999999997" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="295.2" y1="127.5" x2="295.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="302.8" y1="127.5" x2="302.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="310.4" y1="127.5" x2="310.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="318" y1="126" x2="318" y2="134" stroke="#0f1620" stroke-width="1"/><text x="318" y="147" font-size="11" text-anchor="middle" fill="#0f1620">40</text><line x1="325.59999999999997" y1="127.5" x2="325.59999999999997" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="333.2" y1="127.5" x2="333.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="340.8" y1="127.5" x2="340.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="348.4" y1="127.5" x2="348.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="356" y1="126" x2="356" y2="134" stroke="#0f1620" stroke-width="1"/><text x="356" y="147" font-size="11" text-anchor="middle" fill="#0f1620">45</text><line x1="363.59999999999997" y1="127.5" x2="363.59999999999997" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="371.2" y1="127.5" x2="371.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="378.79999999999995" y1="127.5" x2="378.79999999999995" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="386.4" y1="127.5" x2="386.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="394" y1="126" x2="394" y2="134" stroke="#0f1620" stroke-width="1"/><text x="394" y="147" font-size="11" text-anchor="middle" fill="#0f1620">50</text><text x="416" y="161" font-size="11" text-anchor="end" fill="#0f1620">Poäng</text></svg>
+
+a) Bestäm kvartilavståndet för var och en av klasserna.<br>b) Hur många elever i klass A fick mer än 18 poäng?<br>c) Vilken klass har störst spridning? Jämför med två olika spridningsmått och förklara varför de ger olika svar.`,
+            answer: { value: 13, unit: 'poäng' },
+            delsvar: [
+                { del: 'a', value: 13, unit: 'poäng', etikett: 'klass A' },
+                { del: 'a', value: 6, unit: 'poäng', etikett: 'klass B' },
+                { del: 'b', value: 21, unit: 'elever', etikett: 'antal elever' },
+                { del: 'c' },
+            ],
+            solution: `Avläsning ur lådagrammen (minsta värdet, nedre kvartil, median, övre kvartil, största värdet):
+
+- Klass A: 8, 18, 26, 31 och 40 poäng
+- Klass B: 14, 21, 24, 27 och 47 poäng
+
+**a)** Kvartilavståndet är lådans bredd:
+
+$$ \\text{kvartilavstånd}_\\text{A} = 31 - 18 = 13 $$
+
+$$ \\text{kvartilavstånd}_\\text{B} = 27 - 21 = 6 $$
+
+**Svar:** Klass A 13 poäng och klass B 6 poäng
+
+**b)** 18 poäng är nedre kvartilen i klass A. Över den ligger tre av lådagrammets fyra delar, alltså 75 % av eleverna:
+
+$$ 0{,}75 \\cdot 28 = 21 $$
+
+**Svar:** 21 elever
+
+**c)** Variationsbredden är
+
+$$ \\text{variationsbredd}_\\text{A} = 40 - 8 = 32 $$
+
+$$ \\text{variationsbredd}_\\text{B} = 47 - 14 = 33 $$
+
+Mätt med variationsbredden har klass B något större spridning, men mätt med kvartilavståndet har klass A mer än dubbelt så stor spridning.
+
+Variationsbredden bygger bara på de två mest extrema värdena. I klass B sticker en enda elev ut med 47 poäng, och det räcker för att göra variationsbredden stor. Kvartilavståndet beskriver de mittersta 50 % av eleverna och påverkas inte av ett enstaka extremt värde. Där är klass B tydligt mer samlad: hälften av klassen har mellan 21 och 27 poäng.
+
+**Svar:** Klass A har större spridning mätt med kvartilavståndet (13 mot 6 poäng), medan klass B har något större variationsbredd (33 mot 32 poäng) på grund av ett enda högt resultat. Kvartilavståndet ger den bättre bilden: resultaten i klass A är mer utspridda.`,
+        },
+        {
+            level: 2,
+            question: `Tabellen visar hur många syskon eleverna i en klass har.
+
+| Antal syskon | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Antal elever | 3 | 7 | 6 | 3 | 2 |
+
+Bestäm<br>a) medianen&emsp;&emsp;b) nedre kvartilen&emsp;&emsp;c) övre kvartilen&emsp;&emsp;d) kvartilavståndet`,
+            answer: { value: 2, unit: '' },
+            delsvar: [
+                { del: 'a', value: 2, unit: 'syskon', etikett: 'medianen' },
+                { del: 'b', value: 1, unit: 'syskon', etikett: 'nedre kvartilen' },
+                { del: 'c', value: 2.5, unit: 'syskon', etikett: 'övre kvartilen' },
+                { del: 'd', value: 1.5, unit: 'syskon', etikett: 'kvartilavståndet' },
+            ],
+            solution: `Antalet elever är
+
+$$ 3 + 7 + 6 + 3 + 2 = 21 $$
+
+Tänk dig de 21 värdena uppställda i storleksordning. Tabellen visar var varje värde hamnar:
+
+- plats 1 till 3: 0 syskon
+- plats 4 till 10: 1 syskon
+- plats 11 till 16: 2 syskon
+- plats 17 till 19: 3 syskon
+- plats 20 till 21: 4 syskon
+
+**a)** Med 21 värden står medianen på plats 11, eftersom tio värden ligger på var sida om den. Plats 11 har 2 syskon.
+
+**Svar:** 2 syskon
+
+**b)** Till vänster om medianen ligger platserna 1 till 10, alltså tio värden. Deras median är medelvärdet av plats 5 och plats 6, som båda har 1 syskon:
+
+$$ Q_1 = \\frac{1 + 1}{2} = 1 $$
+
+**Svar:** 1 syskon
+
+**c)** Till höger om medianen ligger platserna 12 till 21. Deras median är medelvärdet av plats 16 och plats 17, som har 2 respektive 3 syskon:
+
+$$ Q_3 = \\frac{2 + 3}{2} = 2{,}5 $$
+
+**Svar:** 2,5 syskon
+
+**d)** $$ \\text{kvartilavstånd} = Q_3 - Q_1 = 2{,}5 - 1 = 1{,}5 $$
+
+**Svar:** 1,5 syskon`,
+        },
+        {
+            level: 2,
+            question: `I ett motionslopp deltog 1&nbsp;200 löpare. Arrangören redovisade följande om sluttiderna:
+
+| Mått | $p_{10}$ | Nedre kvartil | Median | Övre kvartil | $p_{90}$ |
+|---|---|---|---|---|---|
+| Tid (min) | 24 | 27 | 31 | 36 | 42 |
+
+Anta att ingen löpare har en tid som är exakt lika med något av värdena i tabellen.<br>a) Hur många löpare hade en tid mellan 27 och 42 minuter?<br>b) Hur många löpare hade en tid mellan 24 och 31 minuter?<br>c) Elin sprang på 38 minuter. Mellan vilka två procentsatser ligger andelen löpare som var snabbare än Elin?`,
+            answer: { value: 780, unit: 'löpare' },
+            delsvar: [
+                { del: 'a', value: 780, unit: 'löpare', etikett: 'antal' },
+                { del: 'b', value: 480, unit: 'löpare', etikett: 'antal' },
+                { del: 'c', value: 75, unit: '%', etikett: 'minst' },
+                { del: 'c', value: 90, unit: '%', etikett: 'högst' },
+            ],
+            solution: `En percentil anger hur många procent av värdena som är lägre. Nedre kvartilen är samma sak som $p_{25}$, medianen $p_{50}$ och övre kvartilen $p_{75}$.
+
+**a)** Under 42 minuter ligger 90 % av löparna och under 27 minuter ligger 25 %. Mellan dem ligger
+
+$$ 90\\ \\% - 25\\ \\% = 65\\ \\% $$
+
+$$ 0{,}65 \\cdot 1\\,200 = 780 $$
+
+**Svar:** 780 löpare
+
+**b)** Under 31 minuter ligger 50 % och under 24 minuter ligger 10 %. Mellan dem ligger
+
+$$ 50\\ \\% - 10\\ \\% = 40\\ \\% $$
+
+$$ 0{,}40 \\cdot 1\\,200 = 480 $$
+
+**Svar:** 480 löpare
+
+**c)** 38 minuter ligger mellan övre kvartilen 36 min och $p_{90}$ 42 min. Fler än de 75 % som sprang under 36 minuter var alltså snabbare än Elin, men färre än de 90 % som sprang under 42 minuter.
+
+**Svar:** Mellan 75 % och 90 % av löparna var snabbare än Elin.`,
+        },
+        {
+            level: 2,
+            question: `Ge ett exempel på sju heltal som har medianen 10, variationsbredden 12 och kvartilavståndet 4.`,
+            solution: `Kalla talen i storleksordning $x_1, x_2, \\ldots, x_7$. Med sju tal gäller:
+
+- Medianen är det mittersta talet, $x_4$. Alltså ska $x_4 = 10$.
+- Nedre kvartilen är medianen av $x_1, x_2, x_3$, alltså $x_2$. Övre kvartilen är medianen av $x_5, x_6, x_7$, alltså $x_6$. Kvartilavståndet 4 betyder att $x_6 - x_2 = 4$.
+- Variationsbredden 12 betyder att $x_7 - x_1 = 12$.
+
+Välj till exempel $x_2 = 8$ och $x_6 = 12$, så att $x_6 - x_2 = 4$. De ligger på var sin sida om 10, som de ska. Välj sedan $x_1 = 4$ och $x_7 = 16$, så att $x_7 - x_1 = 12$. Till sist fylls $x_3 = 9$ och $x_5 = 11$ i, så att ordningen stämmer.
+
+Talen blir 4, 8, 9, 10, 11, 12, 16.
+
+Kontroll: medianen är 10. Nedre kvartilen är medianen av 4, 8, 9, alltså 8, och övre kvartilen är medianen av 11, 12, 16, alltså 12. Kvartilavståndet är $12 - 8 = 4$ och variationsbredden $16 - 4 = 12$.
+
+**Svar:** Till exempel 4, 8, 9, 10, 11, 12 och 16 (det finns många andra exempel).`,
+        },
+        {
+            level: 2,
+            question: `För en datamängd gäller att nedre kvartilen är 40, medianen 50 och övre kvartilen 70. Vilket påstående stämmer **säkert**?`,
+            choices: [
+                `Fler värden ligger mellan 50 och 70 än mellan 40 och 50`,
+                `Ungefär hälften av värdena ligger mellan 40 och 70`,
+                `Medelvärdet är 55`,
+                `Mer än hälften av värdena är större än 50`,
+            ],
+            correct: 1,
+            solution: `Kvartilerna delar materialet i fyra delar med 25 % av värdena i varje.
+
+- Mellan nedre och övre kvartilen ligger två delar, alltså $2 \\cdot 25\\ \\% = 50\\ \\%$ av värdena. Påståendet stämmer.
+- Mellan 40 och 50 och mellan 50 och 70 ligger lika många värden, 25 % i vardera. Att avståndet 50 till 70 är längre betyder bara att värdena där är mer utspridda.
+- Medelvärdet går inte att bestämma ur kvartilerna. Det beror på varje enskilt värde.
+- Medianen delar materialet mitt itu, så hälften av värdena är större än 50, inte mer än hälften.
+
+**Svar:** Ungefär hälften av värdena ligger mellan 40 och 70.`,
+        },
+        {
+            level: 2,
+            question: `Åtta tal står i storleksordning:
+
+3, $a$, 7, 10, $b$, 16, $c$, 25
+
+Medianen är 11, nedre kvartilen är 6 och kvartilavståndet är 12. Bestäm talen $a$, $b$ och $c$.`,
+            answer: { value: 5, unit: '' },
+            delsvar: [
+                { value: 5, unit: '', etikett: '$a =$' },
+                { value: 12, unit: '', etikett: '$b =$' },
+                { value: 20, unit: '', etikett: '$c =$' },
+            ],
+            solution: `Det finns åtta tal, ett jämnt antal. Den undre halvan är de fyra första talen och den övre halvan de fyra sista.
+
+**Medianen** är medelvärdet av de två mittersta talen, 10 och $b$:
+
+$$ \\frac{10 + b}{2} = 11 $$
+
+Multiplicera båda led med 2:
+
+$$ 10 + b = 22 $$
+
+Subtrahera 10 från båda led:
+
+$$ b = 12 $$
+
+**Nedre kvartilen** är medianen av den undre halvan 3, $a$, 7, 10, alltså medelvärdet av $a$ och 7:
+
+$$ \\frac{a + 7}{2} = 6 $$
+
+Multiplicera båda led med 2 och subtrahera sedan 7:
+
+$$ a + 7 = 12 $$
+
+$$ a = 5 $$
+
+**Övre kvartilen** fås ur kvartilavståndet: $Q_3 - Q_1 = 12$ ger $Q_3 = 6 + 12 = 18$. Den är medianen av den övre halvan $b$, 16, $c$, 25, alltså medelvärdet av 16 och $c$:
+
+$$ \\frac{16 + c}{2} = 18 $$
+
+Multiplicera båda led med 2 och subtrahera sedan 16:
+
+$$ 16 + c = 36 $$
+
+$$ c = 20 $$
+
+Kontroll av ordningen: 3, 5, 7, 10, 12, 16, 20, 25 står i storleksordning, så talen passar på sina platser.
+
+**Svar:** $a = 5$, $b = 12$ och $c = 20$`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Nio elever fick uppge hur många timmar de spelar datorspel en vanlig vecka. Svaren redovisades i lådagrammet nedan. Svaren behöver inte vara heltal.
+
+<svg viewBox="0 0 404 106" width="640" height="168" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Lådagram med minsta värdet 1, nedre kvartilen 3, medianen 7, övre kvartilen 12 och största värdet 24 timmar."><line x1="14" y1="14" x2="14" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="28" y1="14" x2="28" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="42" y1="14" x2="42" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="56" y1="14" x2="56" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="70" y1="14" x2="70" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="84" y1="14" x2="84" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="98" y1="14" x2="98" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="112" y1="14" x2="112" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="126" y1="14" x2="126" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="140" y1="14" x2="140" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="154" y1="14" x2="154" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="168" y1="14" x2="168" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="182" y1="14" x2="182" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="196" y1="14" x2="196" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="210" y1="14" x2="210" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="224" y1="14" x2="224" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="238" y1="14" x2="238" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="252" y1="14" x2="252" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="266" y1="14" x2="266" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="280" y1="14" x2="280" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="294" y1="14" x2="294" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="308" y1="14" x2="308" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="322" y1="14" x2="322" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="336" y1="14" x2="336" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="350" y1="14" x2="350" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="364" y1="14" x2="364" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="378" y1="14" x2="378" y2="70" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="28" y1="32" x2="56" y2="32" stroke="#0f1620" stroke-width="1.4"/><line x1="182" y1="32" x2="350" y2="32" stroke="#0f1620" stroke-width="1.4"/><line x1="28" y1="25" x2="28" y2="39" stroke="#0f1620" stroke-width="1.4"/><line x1="350" y1="25" x2="350" y2="39" stroke="#0f1620" stroke-width="1.4"/><rect x="56" y="19" width="126" height="26" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.4"/><line x1="112" y1="19" x2="112" y2="45" stroke="#0f1620" stroke-width="1.8"/><text x="28" y="59" font-size="11" text-anchor="middle" fill="#0f1620">1</text><text x="56" y="59" font-size="11" text-anchor="middle" fill="#0f1620">3</text><text x="112" y="59" font-size="11" text-anchor="middle" fill="#0f1620">7</text><text x="182" y="59" font-size="11" text-anchor="middle" fill="#0f1620">12</text><text x="350" y="59" font-size="11" text-anchor="middle" fill="#0f1620">24</text><line x1="8" y1="70" x2="392" y2="70" stroke="#0f1620" stroke-width="1.4"/><polygon points="400,70 391,66 391,74" fill="#0f1620"/><line x1="14" y1="66" x2="14" y2="74" stroke="#0f1620" stroke-width="1"/><text x="14" y="87" font-size="11" text-anchor="middle" fill="#0f1620">0</text><line x1="28" y1="67.5" x2="28" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="42" y1="66" x2="42" y2="74" stroke="#0f1620" stroke-width="1"/><text x="42" y="87" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="56" y1="67.5" x2="56" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="70" y1="66" x2="70" y2="74" stroke="#0f1620" stroke-width="1"/><text x="70" y="87" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="84" y1="67.5" x2="84" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="98" y1="66" x2="98" y2="74" stroke="#0f1620" stroke-width="1"/><text x="98" y="87" font-size="11" text-anchor="middle" fill="#0f1620">6</text><line x1="112" y1="67.5" x2="112" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="126" y1="66" x2="126" y2="74" stroke="#0f1620" stroke-width="1"/><text x="126" y="87" font-size="11" text-anchor="middle" fill="#0f1620">8</text><line x1="140" y1="67.5" x2="140" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="154" y1="66" x2="154" y2="74" stroke="#0f1620" stroke-width="1"/><text x="154" y="87" font-size="11" text-anchor="middle" fill="#0f1620">10</text><line x1="168" y1="67.5" x2="168" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="182" y1="66" x2="182" y2="74" stroke="#0f1620" stroke-width="1"/><text x="182" y="87" font-size="11" text-anchor="middle" fill="#0f1620">12</text><line x1="196" y1="67.5" x2="196" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="210" y1="66" x2="210" y2="74" stroke="#0f1620" stroke-width="1"/><text x="210" y="87" font-size="11" text-anchor="middle" fill="#0f1620">14</text><line x1="224" y1="67.5" x2="224" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="238" y1="66" x2="238" y2="74" stroke="#0f1620" stroke-width="1"/><text x="238" y="87" font-size="11" text-anchor="middle" fill="#0f1620">16</text><line x1="252" y1="67.5" x2="252" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="266" y1="66" x2="266" y2="74" stroke="#0f1620" stroke-width="1"/><text x="266" y="87" font-size="11" text-anchor="middle" fill="#0f1620">18</text><line x1="280" y1="67.5" x2="280" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="294" y1="66" x2="294" y2="74" stroke="#0f1620" stroke-width="1"/><text x="294" y="87" font-size="11" text-anchor="middle" fill="#0f1620">20</text><line x1="308" y1="67.5" x2="308" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="322" y1="66" x2="322" y2="74" stroke="#0f1620" stroke-width="1"/><text x="322" y="87" font-size="11" text-anchor="middle" fill="#0f1620">22</text><line x1="336" y1="67.5" x2="336" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="350" y1="66" x2="350" y2="74" stroke="#0f1620" stroke-width="1"/><text x="350" y="87" font-size="11" text-anchor="middle" fill="#0f1620">24</text><line x1="364" y1="67.5" x2="364" y2="72.5" stroke="#0f1620" stroke-width="1"/><line x1="378" y1="66" x2="378" y2="74" stroke="#0f1620" stroke-width="1"/><text x="378" y="87" font-size="11" text-anchor="middle" fill="#0f1620">26</text><text x="400" y="101" font-size="11" text-anchor="end" fill="#0f1620">Timmar per vecka</text></svg>
+
+Mellan vilka värden kan medelvärdet av de nio svaren ligga? Motivera båda gränserna.`,
+            answer: { value: 8, unit: 'h' },
+            delsvar: [
+                { value: 8, unit: 'h', etikett: 'minsta möjliga medelvärde' },
+                { value: 9, unit: 'h', etikett: 'största möjliga medelvärde' },
+            ],
+            solution: `Kalla svaren i storleksordning $x_1 \\leq x_2 \\leq \\ldots \\leq x_9$ (timmar).
+
+**Vad lådagrammet bestämmer**
+
+- Minsta och största värdet: $x_1 = 1$ och $x_9 = 24$.
+- Med nio värden är medianen det femte värdet: $x_5 = 7$.
+- Nedre kvartilen är medianen av de fyra värdena till vänster om medianen, alltså medelvärdet av $x_2$ och $x_3$. Därför är $x_2 + x_3 = 2 \\cdot 3 = 6$.
+- På samma sätt är övre kvartilen medelvärdet av $x_7$ och $x_8$, så $x_7 + x_8 = 2 \\cdot 12 = 24$.
+
+Bara $x_4$ och $x_6$ är fria. Summan av alla nio värden blir
+
+$$ S = 1 + 6 + x_4 + 7 + x_6 + 24 + 24 = 62 + x_4 + x_6 $$
+
+**Hur små och stora kan $x_4$ och $x_6$ vara?**
+
+$x_4$ ligger mellan $x_3$ och $x_5 = 7$. Eftersom $x_2 \\leq x_3$ och $x_2 + x_3 = 6$ är $x_3 \\geq 3$, så $3 \\leq x_4 \\leq 7$. Det minsta värdet 3 nås när $x_2 = x_3 = x_4 = 3$.
+
+$x_6$ ligger mellan $x_5 = 7$ och $x_7$. Eftersom $x_7 \\leq x_8$ och $x_7 + x_8 = 24$ är $x_7 \\leq 12$, så $7 \\leq x_6 \\leq 12$. Det största värdet 12 nås när $x_6 = x_7 = x_8 = 12$.
+
+**Minsta medelvärdet** fås med $x_4 = 3$ och $x_6 = 7$:
+
+$$ \\bar{x}_{\\min} = \\frac{62 + 3 + 7}{9} = \\frac{72}{9} = 8 $$
+
+Datamängden 1, 3, 3, 3, 7, 7, 12, 12, 24 ger just detta lådagram och medelvärdet 8.
+
+**Största medelvärdet** fås med $x_4 = 7$ och $x_6 = 12$:
+
+$$ \\bar{x}_{\\max} = \\frac{62 + 7 + 12}{9} = \\frac{81}{9} = 9 $$
+
+Datamängden 1, 3, 3, 7, 7, 12, 12, 12, 24 ger samma lådagram och medelvärdet 9.
+
+Rimligt: medelvärdet blir större än medianen 7, eftersom det största värdet 24 ligger långt ut till höger och drar upp medelvärdet.
+
+**Svar:** Medelvärdet ligger mellan 8 och 9 timmar (båda gränserna kan nås).`,
+        },
+        {
+            level: 3,
+            question: `Fem positiva heltal har medianen 6 och medelvärdet 7. Variationsbredden är 8.
+
+Undersök vilka värden det största av de fem talen kan ha.`,
+            solution: `Kalla talen i storleksordning $a \\leq b \\leq c \\leq d \\leq e$.
+
+**Villkoren som ekvationer**
+
+- Medianen är det mittersta talet: $c = 6$.
+- Medelvärdet 7 ger summan $5 \\cdot 7 = 35$: $a + b + 6 + d + e = 35$.
+- Variationsbredden 8 ger $e = a + 8$.
+
+Insättning av $c = 6$ och $e = a + 8$ i summan ger
+
+$$ a + b + 6 + d + a + 8 = 35 $$
+
+$$ 2a + b + d = 21 \\qquad (1) $$
+
+**Gränser för $a$**
+
+Ordningen kräver $a \\leq b \\leq 6$ och $6 \\leq d \\leq e = a + 8$. Därför gäller
+
+$$ a + 6 \\leq b + d \\leq 6 + a + 8 = a + 14 $$
+
+Med (1), $b + d = 21 - 2a$, blir det två olikheter.
+
+Den vänstra: $a + 6 \\leq 21 - 2a$ ger $3a \\leq 15$, alltså $a \\leq 5$.
+
+Den högra: $21 - 2a \\leq a + 14$ ger $7 \\leq 3a$, alltså $a \\geq \\dfrac{7}{3}$. Eftersom $a$ är ett heltal är $a \\geq 3$.
+
+Alltså är $a = 3$, 4 eller 5, och då är det största talet $e = a + 8 = 11$, 12 eller 13.
+
+**Alla tre värdena går att nå**
+
+| $a$ | Fem tal | Summa |
+|---|---|---|
+| 3 | 3, 5, 6, 10, 11 | 35 |
+| 4 | 4, 5, 6, 8, 12 | 35 |
+| 5 | 5, 5, 6, 6, 13 | 35 |
+
+I varje rad är medianen 6, summan 35 (medelvärdet 7) och variationsbredden 8.
+
+**Svar:** Det största talet kan vara 11, 12 eller 13.`,
+        },
+        {
+            level: 3,
+            question: `En meteorolog sammanställde dygnets medeltemperatur under juli i ett lådagram. Nedre kvartilen var 14,5&nbsp;°C, medianen 17&nbsp;°C och övre kvartilen 20,5&nbsp;°C. Temperaturen ska nu redovisas i grader Fahrenheit, där sambandet är $F = 1{,}8 \\cdot C + 32$.<br>a) Bestäm medianen i °F.<br>b) Bestäm kvartilavståndet i °F.<br>c) Visa att om varje värde $x$ i en datamängd omvandlas till $kx + m$, där $k > 0$, så blir kvartilavståndet $k$ gånger så stort, oberoende av $m$.`,
+            answer: { value: 62.6, unit: '°F' },
+            delsvar: [
+                { del: 'a', value: 62.6, unit: '°F', tol: 0.05, etikett: 'medianen' },
+                { del: 'b', value: 10.8, unit: '°F', tol: 0.05, etikett: 'kvartilavståndet' },
+                { del: 'c' },
+            ],
+            solution: `Omvandlingen $F = 1{,}8 \\cdot C + 32$ bevarar ordningen: en högre temperatur i °C är också högre i °F. Därför ligger varje dygn på samma plats i storleksordningen i båda skalorna, och medianen och kvartilerna omvandlas med samma formel. Detta motiveras generellt i c).
+
+**a)** $$ F = 1{,}8 \\cdot 17 + 32 = 30{,}6 + 32 = 62{,}6 $$
+
+**Svar:** 62,6 °F
+
+**b)** Kvartilerna i °F:
+
+$$ Q_1 = 1{,}8 \\cdot 14{,}5 + 32 = 26{,}1 + 32 = 58{,}1 $$
+
+$$ Q_3 = 1{,}8 \\cdot 20{,}5 + 32 = 36{,}9 + 32 = 68{,}9 $$
+
+$$ \\text{kvartilavstånd} = 68{,}9 - 58{,}1 = 10{,}8 $$
+
+Det är $1{,}8$ gånger kvartilavståndet i °C, som är $20{,}5 - 14{,}5 = 6$.
+
+**Svar:** 10,8 °F
+
+**c)** Låt datamängden i storleksordning vara $x_1 \\leq x_2 \\leq \\ldots \\leq x_n$ och de nya värdena $y_i = kx_i + m$.
+
+*Ordningen bevaras.* Eftersom $k > 0$ gäller
+
+$$ x_i \\leq x_j \\iff kx_i \\leq kx_j \\iff kx_i + m \\leq kx_j + m $$
+
+De nya värdena står alltså i samma ordning, $y_1 \\leq y_2 \\leq \\ldots \\leq y_n$. Nedre kvartilen beräknas därför ur värdena på samma platser som förut.
+
+*Kvartilerna omvandlas med samma formel.* Kvartilen är antingen ett enskilt värde, och då gäller direkt att $Q_1' = kQ_1 + m$, eller medelvärdet av två värden $x_i$ och $x_j$. I det senare fallet är
+
+$$ Q_1' = \\frac{(kx_i + m) + (kx_j + m)}{2} = k \\cdot \\frac{x_i + x_j}{2} + m = kQ_1 + m $$
+
+På samma sätt är $Q_3' = kQ_3 + m$.
+
+*Kvartilavståndet.*
+
+$$ Q_3' - Q_1' = (kQ_3 + m) - (kQ_1 + m) = kQ_3 - kQ_1 = k(Q_3 - Q_1) $$
+
+Konstanten $m$ tar ut sig själv. Att flytta alla värden lika mycket flyttar hela lådagrammet utan att ändra dess bredd, medan faktorn $k$ sträcker ut det.
+
+(Om $k < 0$ vänds ordningen, och då byter nedre och övre kvartilen plats. Därför behövs villkoret $k > 0$.)
+
+**Svar:** Kvartilavståndet blir $k(Q_3 - Q_1)$, alltså $k$ gånger så stort, oberoende av $m$.`,
+        },
+        {
+            level: 3,
+            question: `Förseningarna i minuter för tolv bussturer registrerades:
+
+2, 4, 5, 7, 8, 10, 11, 13, 15, 18, 21, 46
+
+Det visade sig att värdet 46 var felregistrerat. Det rätta värdet $x$ är okänt, men det är inte negativt.<br>a) För vilka värden på $x$ blir kvartilavståndet detsamma som med det felaktiga värdet 46?<br>b) Med det rätta värdet blev medelvärdet lika med medianen. Bestäm de möjliga värdena på $x$.`,
+            answer: { value: 12, unit: 'min' },
+            delsvar: [
+                { del: 'a', olikhet: 'x >= 18', etikett: '$x$' },
+                { del: 'b', values: [10.8, 12], unit: 'min', etikett: '$x =$' },
+            ],
+            solution: `**Utgångsläget med 46.** Det finns tolv värden. Den undre halvan är de sex minsta och den övre halvan de sex största.
+
+$$ Q_1 = \\frac{5 + 7}{2} = 6 \\qquad Q_3 = \\frac{15 + 18}{2} = 16{,}5 $$
+
+$$ \\text{kvartilavstånd} = 16{,}5 - 6 = 10{,}5 $$
+
+Medianen är medelvärdet av det sjätte och det sjunde värdet, $\\dfrac{10 + 11}{2} = 10{,}5$.
+
+**a)** Övre kvartilen är medelvärdet av det nionde och det tionde värdet i storleksordning. Fallen delas upp efter var $x$ hamnar.
+
+- $x \\geq 18$: $x$ hamnar på plats 10, 11 eller 12. Plats 9 och 10 har fortfarande värdena 15 och 18, så $Q_3 = 16{,}5$. Den undre halvan är orörd, så $Q_1 = 6$. Kvartilavståndet är 10,5.
+- $15 \\leq x < 18$: nu står 15 på plats 9 och $x$ på plats 10, så $Q_3 = \\dfrac{15 + x}{2} < 16{,}5$, medan $Q_1 = 6$ fortfarande. Kvartilavståndet blir mindre än 10,5.
+- $x < 15$: då står 15 på plats 10 och på plats 9 ett värde som är mindre än 15, så $Q_3 < 15$. Den nedre kvartilen kan som minst bli $\\dfrac{4 + 5}{2} = 4{,}5$, eftersom plats 3 och 4 i värsta fall har värdena 4 och 5. Kvartilavståndet blir mindre än $15 - 4{,}5 = 10{,}5$.
+
+**Svar:** Kvartilavståndet är detsamma när $x \\geq 18$ min.
+
+**b)** Summan av de elva säkra värdena är
+
+$$ 2 + 4 + 5 + 7 + 8 + 10 + 11 + 13 + 15 + 18 + 21 = 114 $$
+
+så medelvärdet är $\\dfrac{114 + x}{12}$. Medianen beror på var $x$ hamnar.
+
+*Fall 1: $x \\geq 11$.* Plats 6 och 7 har värdena 10 och 11, så medianen är 10,5.
+
+$$ \\frac{114 + x}{12} = 10{,}5 $$
+
+Multiplicera båda led med 12:
+
+$$ 114 + x = 126 $$
+
+$$ x = 12 $$
+
+Det uppfyller $x \\geq 11$ och godtas.
+
+*Fall 2: $10 \\leq x < 11$.* Plats 6 har värdet 10 och plats 7 värdet $x$, så medianen är $\\dfrac{10 + x}{2}$.
+
+$$ \\frac{114 + x}{12} = \\frac{10 + x}{2} $$
+
+Multiplicera båda led med 12:
+
+$$ 114 + x = 60 + 6x $$
+
+Subtrahera $x$ och 60 från båda led:
+
+$$ 54 = 5x $$
+
+$$ x = 10{,}8 $$
+
+Det ligger i intervallet och godtas.
+
+*Fall 3: $8 \\leq x < 10$.* Medianen är $\\dfrac{x + 10}{2}$, samma ekvation som i fall 2, med lösningen 10,8. Den ligger utanför intervallet och förkastas.
+
+*Fall 4: $0 \\leq x < 8$.* Plats 6 och 7 har värdena 8 och 10, så medianen är 9. Då blir $114 + x = 108$, alltså $x = -6$, vilket är omöjligt.
+
+Kontroll med $x = 10{,}8$: värdena i ordning är 2, 4, 5, 7, 8, 10, 10,8, 11, 13, 15, 18, 21. Medianen är $\\dfrac{10 + 10{,}8}{2} = 10{,}4$ och medelvärdet $\\dfrac{124{,}8}{12} = 10{,}4$.
+
+**Svar:** $x = 10{,}8$ min eller $x = 12$ min`,
+        },
+        {
+            level: 3,
+            question: `Plantor av samma sort odlades i två grupper med olika gödning. Lådagrammen visar plantornas längd efter sex veckor. Grupp A har 40 plantor och grupp B har 60 plantor. Anta att ingen planta har en längd som är exakt lika med något av lådagrammens värden.
+
+<svg viewBox="0 0 420 166" width="664" height="262" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två lådagram över plantornas längd för grupp A och grupp B, på en axel från 0 till 50 centimeter."><line x1="14" y1="8" x2="14" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="21.6" y1="8" x2="21.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="29.2" y1="8" x2="29.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="36.8" y1="8" x2="36.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="44.4" y1="8" x2="44.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="52" y1="8" x2="52" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="59.599999999999994" y1="8" x2="59.599999999999994" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="67.19999999999999" y1="8" x2="67.19999999999999" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="74.8" y1="8" x2="74.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="82.39999999999999" y1="8" x2="82.39999999999999" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="90" y1="8" x2="90" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="97.6" y1="8" x2="97.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="105.19999999999999" y1="8" x2="105.19999999999999" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="112.8" y1="8" x2="112.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="120.39999999999999" y1="8" x2="120.39999999999999" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="128" y1="8" x2="128" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="135.6" y1="8" x2="135.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="143.2" y1="8" x2="143.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="150.79999999999998" y1="8" x2="150.79999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="158.4" y1="8" x2="158.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="166" y1="8" x2="166" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="173.6" y1="8" x2="173.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="181.2" y1="8" x2="181.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="188.79999999999998" y1="8" x2="188.79999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="196.39999999999998" y1="8" x2="196.39999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="204" y1="8" x2="204" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="211.6" y1="8" x2="211.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="219.2" y1="8" x2="219.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="226.79999999999998" y1="8" x2="226.79999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="234.39999999999998" y1="8" x2="234.39999999999998" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="242" y1="8" x2="242" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="249.6" y1="8" x2="249.6" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="257.2" y1="8" x2="257.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="264.79999999999995" y1="8" x2="264.79999999999995" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="272.4" y1="8" x2="272.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="280" y1="8" x2="280" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="287.59999999999997" y1="8" x2="287.59999999999997" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="295.2" y1="8" x2="295.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="302.8" y1="8" x2="302.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="310.4" y1="8" x2="310.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="318" y1="8" x2="318" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="325.59999999999997" y1="8" x2="325.59999999999997" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="333.2" y1="8" x2="333.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="340.8" y1="8" x2="340.8" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="348.4" y1="8" x2="348.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="356" y1="8" x2="356" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="363.59999999999997" y1="8" x2="363.59999999999997" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="371.2" y1="8" x2="371.2" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="378.79999999999995" y1="8" x2="378.79999999999995" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="386.4" y1="8" x2="386.4" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="394" y1="8" x2="394" y2="130" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><text x="14" y="18" font-size="12" font-weight="600" fill="#0f1620">Grupp A, 40 plantor</text><text x="14" y="78" font-size="12" font-weight="600" fill="#0f1620">Grupp B, 60 plantor</text><line x1="90" y1="42" x2="150.79999999999998" y2="42" stroke="#0f1620" stroke-width="1.4"/><line x1="242" y1="42" x2="325.59999999999997" y2="42" stroke="#0f1620" stroke-width="1.4"/><line x1="90" y1="35" x2="90" y2="49" stroke="#0f1620" stroke-width="1.4"/><line x1="325.59999999999997" y1="35" x2="325.59999999999997" y2="49" stroke="#0f1620" stroke-width="1.4"/><rect x="150.79999999999998" y="29" width="91.20000000000002" height="26" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.4"/><line x1="196.39999999999998" y1="29" x2="196.39999999999998" y2="55" stroke="#0f1620" stroke-width="1.8"/><line x1="128" y1="102" x2="181.2" y2="102" stroke="#0f1620" stroke-width="1.4"/><line x1="280" y1="102" x2="348.4" y2="102" stroke="#0f1620" stroke-width="1.4"/><line x1="128" y1="95" x2="128" y2="109" stroke="#0f1620" stroke-width="1.4"/><line x1="348.4" y1="95" x2="348.4" y2="109" stroke="#0f1620" stroke-width="1.4"/><rect x="181.2" y="89" width="98.80000000000001" height="26" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.4"/><line x1="242" y1="89" x2="242" y2="115" stroke="#0f1620" stroke-width="1.8"/><line x1="8" y1="130" x2="408" y2="130" stroke="#0f1620" stroke-width="1.4"/><polygon points="416,130 407,126 407,134" fill="#0f1620"/><line x1="14" y1="126" x2="14" y2="134" stroke="#0f1620" stroke-width="1"/><text x="14" y="147" font-size="11" text-anchor="middle" fill="#0f1620">0</text><line x1="21.6" y1="127.5" x2="21.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="29.2" y1="127.5" x2="29.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="36.8" y1="127.5" x2="36.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="44.4" y1="127.5" x2="44.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="52" y1="126" x2="52" y2="134" stroke="#0f1620" stroke-width="1"/><text x="52" y="147" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="59.599999999999994" y1="127.5" x2="59.599999999999994" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="67.19999999999999" y1="127.5" x2="67.19999999999999" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="74.8" y1="127.5" x2="74.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="82.39999999999999" y1="127.5" x2="82.39999999999999" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="90" y1="126" x2="90" y2="134" stroke="#0f1620" stroke-width="1"/><text x="90" y="147" font-size="11" text-anchor="middle" fill="#0f1620">10</text><line x1="97.6" y1="127.5" x2="97.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="105.19999999999999" y1="127.5" x2="105.19999999999999" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="112.8" y1="127.5" x2="112.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="120.39999999999999" y1="127.5" x2="120.39999999999999" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="128" y1="126" x2="128" y2="134" stroke="#0f1620" stroke-width="1"/><text x="128" y="147" font-size="11" text-anchor="middle" fill="#0f1620">15</text><line x1="135.6" y1="127.5" x2="135.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="143.2" y1="127.5" x2="143.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="150.79999999999998" y1="127.5" x2="150.79999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="158.4" y1="127.5" x2="158.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="166" y1="126" x2="166" y2="134" stroke="#0f1620" stroke-width="1"/><text x="166" y="147" font-size="11" text-anchor="middle" fill="#0f1620">20</text><line x1="173.6" y1="127.5" x2="173.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="181.2" y1="127.5" x2="181.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="188.79999999999998" y1="127.5" x2="188.79999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="196.39999999999998" y1="127.5" x2="196.39999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="204" y1="126" x2="204" y2="134" stroke="#0f1620" stroke-width="1"/><text x="204" y="147" font-size="11" text-anchor="middle" fill="#0f1620">25</text><line x1="211.6" y1="127.5" x2="211.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="219.2" y1="127.5" x2="219.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="226.79999999999998" y1="127.5" x2="226.79999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="234.39999999999998" y1="127.5" x2="234.39999999999998" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="242" y1="126" x2="242" y2="134" stroke="#0f1620" stroke-width="1"/><text x="242" y="147" font-size="11" text-anchor="middle" fill="#0f1620">30</text><line x1="249.6" y1="127.5" x2="249.6" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="257.2" y1="127.5" x2="257.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="264.79999999999995" y1="127.5" x2="264.79999999999995" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="272.4" y1="127.5" x2="272.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="280" y1="126" x2="280" y2="134" stroke="#0f1620" stroke-width="1"/><text x="280" y="147" font-size="11" text-anchor="middle" fill="#0f1620">35</text><line x1="287.59999999999997" y1="127.5" x2="287.59999999999997" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="295.2" y1="127.5" x2="295.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="302.8" y1="127.5" x2="302.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="310.4" y1="127.5" x2="310.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="318" y1="126" x2="318" y2="134" stroke="#0f1620" stroke-width="1"/><text x="318" y="147" font-size="11" text-anchor="middle" fill="#0f1620">40</text><line x1="325.59999999999997" y1="127.5" x2="325.59999999999997" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="333.2" y1="127.5" x2="333.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="340.8" y1="127.5" x2="340.8" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="348.4" y1="127.5" x2="348.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="356" y1="126" x2="356" y2="134" stroke="#0f1620" stroke-width="1"/><text x="356" y="147" font-size="11" text-anchor="middle" fill="#0f1620">45</text><line x1="363.59999999999997" y1="127.5" x2="363.59999999999997" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="371.2" y1="127.5" x2="371.2" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="378.79999999999995" y1="127.5" x2="378.79999999999995" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="386.4" y1="127.5" x2="386.4" y2="132.5" stroke="#0f1620" stroke-width="1"/><line x1="394" y1="126" x2="394" y2="134" stroke="#0f1620" stroke-width="1"/><text x="394" y="147" font-size="11" text-anchor="middle" fill="#0f1620">50</text><text x="416" y="161" font-size="11" text-anchor="end" fill="#0f1620">Längd (cm)</text></svg>
+
+a) Hur stor andel av alla 100 plantor är längre än 30 cm?<br>b) Andelen av alla 100 plantor som är längre än 24 cm kan inte bestämmas exakt. Mellan vilka gränser ligger den? Motivera båda gränserna.`,
+            answer: { value: 40, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 40, unit: '%', etikett: 'andelen' },
+                { del: 'b', value: 50, unit: '%', etikett: 'minst' },
+                { del: 'b', value: 65, unit: '%', etikett: 'högst' },
+            ],
+            solution: `Avläsning ur lådagrammen (minsta värdet, nedre kvartil, median, övre kvartil, största värdet):
+
+- Grupp A: 10, 18, 24, 30 och 41 cm
+- Grupp B: 15, 22, 30, 35 och 44 cm
+
+Varje del av ett lådagram innehåller 25 % av plantorna i sin grupp. Grupperna är olika stora, så andelarna måste räknas om till antal innan de läggs ihop.
+
+**a)** I grupp A är 30 cm övre kvartilen, så 25 % av plantorna är längre:
+
+$$ 0{,}25 \\cdot 40 = 10 $$
+
+I grupp B är 30 cm medianen, så 50 % av plantorna är längre:
+
+$$ 0{,}50 \\cdot 60 = 30 $$
+
+Tillsammans är $10 + 30 = 40$ av 100 plantor längre än 30 cm.
+
+**Svar:** 40 %
+
+**b)** I grupp A är 24 cm medianen, så exakt hälften är längre:
+
+$$ 0{,}50 \\cdot 40 = 20 $$
+
+I grupp B ligger 24 cm inne i den vänstra halvan av lådan, mellan nedre kvartilen 22 cm och medianen 30 cm. Den delen innehåller
+
+$$ 0{,}25 \\cdot 60 = 15 $$
+
+plantor, men lådagrammet visar inte hur de är fördelade inom delen.
+
+- Minst: alla 15 plantorna i delen är kortare än 24 cm. Då är bara de som är längre än medianen längre än 24 cm, alltså $0{,}50 \\cdot 60 = 30$ plantor.
+- Högst: alla 15 plantorna i delen är längre än 24 cm. Då är alla plantor över nedre kvartilen längre än 24 cm, alltså $0{,}75 \\cdot 60 = 45$ plantor.
+
+Båda fallen är möjliga, eftersom plantorna i delen kan ligga var som helst mellan 22 och 30 cm.
+
+Totalt är alltså minst $20 + 30 = 50$ och högst $20 + 45 = 65$ av de 100 plantorna längre än 24 cm.
+
+**Svar:** Andelen ligger mellan 50 % och 65 %.`,
+        },
+        {
+            level: 3,
+            question: `Avgör för vart och ett av påståendena om det **kan** gälla för en datamängd eller om det **aldrig** kan gälla. Motivera med ett exempel eller med ett generellt resonemang.<br>a) Kvartilavståndet är större än variationsbredden.<br>b) Kvartilavståndet är 0, men variationsbredden är 20.<br>c) Medelvärdet är större än den övre kvartilen.`,
+            solution: `**a)** Den nedre kvartilen är en median av värden i datamängden, så den kan aldrig vara mindre än det minsta värdet: $Q_1 \\geq \\text{min}$. På samma sätt är $Q_3 \\leq \\text{max}$. Därför gäller alltid
+
+$$ Q_3 - Q_1 \\leq \\text{max} - \\text{min} $$
+
+I lådagrammet syns det direkt: lådan ligger alltid innanför pinnarnas ändar, så lådan kan aldrig vara bredare än hela lådagrammet.
+
+**Svar:** Kan aldrig gälla.
+
+**b)** Kvartilavståndet 0 betyder att $Q_1 = Q_3$, alltså att lådan har bredden noll. Det kräver att de mittersta värdena är lika, men säger ingenting om de yttersta.
+
+Exempel: 0, 5, 5, 5, 5, 5, 20. Medianen är 5. Nedre kvartilen är medianen av 0, 5, 5, alltså 5, och övre kvartilen är medianen av 5, 5, 20, alltså 5. Kvartilavståndet är $5 - 5 = 0$ och variationsbredden $20 - 0 = 20$.
+
+**Svar:** Kan gälla.
+
+**c)** Medelvärdet påverkas av hur stora de största värdena är, men det gör inte kvartilerna. Ett enda mycket stort värde kan därför dra upp medelvärdet över den övre kvartilen.
+
+Exempel: 1, 1, 1, 1, 1, 1, 50. Övre kvartilen är medianen av 1, 1, 50, alltså 1. Medelvärdet är
+
+$$ \\frac{6 \\cdot 1 + 50}{7} = \\frac{56}{7} = 8 $$
+
+som är större än 1.
+
+**Svar:** Kan gälla.`,
+        },
+        {
+            level: 3,
+            question: `Var och en av de 25 eleverna i en klass fick uppge hur många böcker hen läste under ett år. Svaren, som alla är heltal, redovisades i lådagrammet nedan.
+
+<svg viewBox="0 0 420 88" width="664" height="139" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Lådagram över antal lästa böcker under ett år, på en axel från 0 till 22 böcker."><line x1="14" y1="8" x2="14" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="31" y1="8" x2="31" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="48" y1="8" x2="48" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="65" y1="8" x2="65" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="82" y1="8" x2="82" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="99" y1="8" x2="99" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="116" y1="8" x2="116" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="133" y1="8" x2="133" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="150" y1="8" x2="150" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="167" y1="8" x2="167" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="184" y1="8" x2="184" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="201" y1="8" x2="201" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="218" y1="8" x2="218" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="235" y1="8" x2="235" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="252" y1="8" x2="252" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="269" y1="8" x2="269" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="286" y1="8" x2="286" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="303" y1="8" x2="303" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="320" y1="8" x2="320" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="337" y1="8" x2="337" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="354" y1="8" x2="354" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="371" y1="8" x2="371" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="388" y1="8" x2="388" y2="52" stroke="rgba(15,22,32,0.13)" stroke-width="0.8"/><line x1="14" y1="24" x2="48" y2="24" stroke="#0f1620" stroke-width="1.4"/><line x1="167" y1="24" x2="354" y2="24" stroke="#0f1620" stroke-width="1.4"/><line x1="14" y1="17" x2="14" y2="31" stroke="#0f1620" stroke-width="1.4"/><line x1="354" y1="17" x2="354" y2="31" stroke="#0f1620" stroke-width="1.4"/><rect x="48" y="11" width="119" height="26" fill="#8fb8d8" stroke="#0f1620" stroke-width="1.4"/><line x1="99" y1="11" x2="99" y2="37" stroke="#0f1620" stroke-width="1.8"/><line x1="8" y1="52" x2="408" y2="52" stroke="#0f1620" stroke-width="1.4"/><polygon points="416,52 407,48 407,56" fill="#0f1620"/><line x1="14" y1="48" x2="14" y2="56" stroke="#0f1620" stroke-width="1"/><text x="14" y="69" font-size="11" text-anchor="middle" fill="#0f1620">0</text><line x1="31" y1="49.5" x2="31" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="48" y1="48" x2="48" y2="56" stroke="#0f1620" stroke-width="1"/><text x="48" y="69" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="65" y1="49.5" x2="65" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="82" y1="48" x2="82" y2="56" stroke="#0f1620" stroke-width="1"/><text x="82" y="69" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="99" y1="49.5" x2="99" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="116" y1="48" x2="116" y2="56" stroke="#0f1620" stroke-width="1"/><text x="116" y="69" font-size="11" text-anchor="middle" fill="#0f1620">6</text><line x1="133" y1="49.5" x2="133" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="150" y1="48" x2="150" y2="56" stroke="#0f1620" stroke-width="1"/><text x="150" y="69" font-size="11" text-anchor="middle" fill="#0f1620">8</text><line x1="167" y1="49.5" x2="167" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="184" y1="48" x2="184" y2="56" stroke="#0f1620" stroke-width="1"/><text x="184" y="69" font-size="11" text-anchor="middle" fill="#0f1620">10</text><line x1="201" y1="49.5" x2="201" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="218" y1="48" x2="218" y2="56" stroke="#0f1620" stroke-width="1"/><text x="218" y="69" font-size="11" text-anchor="middle" fill="#0f1620">12</text><line x1="235" y1="49.5" x2="235" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="252" y1="48" x2="252" y2="56" stroke="#0f1620" stroke-width="1"/><text x="252" y="69" font-size="11" text-anchor="middle" fill="#0f1620">14</text><line x1="269" y1="49.5" x2="269" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="286" y1="48" x2="286" y2="56" stroke="#0f1620" stroke-width="1"/><text x="286" y="69" font-size="11" text-anchor="middle" fill="#0f1620">16</text><line x1="303" y1="49.5" x2="303" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="320" y1="48" x2="320" y2="56" stroke="#0f1620" stroke-width="1"/><text x="320" y="69" font-size="11" text-anchor="middle" fill="#0f1620">18</text><line x1="337" y1="49.5" x2="337" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="354" y1="48" x2="354" y2="56" stroke="#0f1620" stroke-width="1"/><text x="354" y="69" font-size="11" text-anchor="middle" fill="#0f1620">20</text><line x1="371" y1="49.5" x2="371" y2="54.5" stroke="#0f1620" stroke-width="1"/><line x1="388" y1="48" x2="388" y2="56" stroke="#0f1620" stroke-width="1"/><text x="388" y="69" font-size="11" text-anchor="middle" fill="#0f1620">22</text><text x="416" y="83" font-size="11" text-anchor="end" fill="#0f1620">Antal böcker</text></svg>
+
+Undersök hur många av eleverna som kan ha läst minst 9 böcker.`,
+            answer: { value: 6, unit: 'elever' },
+            delsvar: [
+                { value: 6, unit: 'elever', etikett: 'minsta möjliga antal' },
+                { value: 12, unit: 'elever', etikett: 'största möjliga antal' },
+            ],
+            solution: `Kalla svaren i storleksordning $x_1 \\leq x_2 \\leq \\ldots \\leq x_{25}$. Ur lådagrammet läses minsta värdet 0, nedre kvartilen 2, medianen 5, övre kvartilen 9 och största värdet 20.
+
+**Vilka platser kvartilerna står på**
+
+- Med 25 värden är medianen det 13:e värdet, eftersom tolv värden ligger på var sida om det: $x_{13} = 5$.
+- Den övre halvan är de tolv värdena $x_{14}, \\ldots, x_{25}$. Deras median är medelvärdet av det sjätte och det sjunde av dem, alltså av $x_{19}$ och $x_{20}$:
+
+$$ \\frac{x_{19} + x_{20}}{2} = 9 \\quad \\Longleftrightarrow \\quad x_{19} + x_{20} = 18 $$
+
+Övre kvartilen 9 säger alltså inte att något värde är exakt 9, bara att $x_{19}$ och $x_{20}$ har medelvärdet 9.
+
+**Minst så många**
+
+Eftersom $x_{19} \\leq x_{20}$ och summan är 18 måste $x_{20} \\geq 9$. Då är också $x_{21}, \\ldots, x_{25}$ minst 9, eftersom de står efter $x_{20}$. Det ger minst de sex värdena $x_{20}, \\ldots, x_{25}$.
+
+Färre går inte, och sex nås till exempel med $x_{19} = 8$ och $x_{20} = 10$: då är $x_{19}$ och allt före det mindre än 9.
+
+**Högst så många**
+
+Medianen $x_{13} = 5$ är mindre än 9, och detsamma gäller alla värden före den. Högst de tolv värdena $x_{14}, \\ldots, x_{25}$ kan alltså vara minst 9.
+
+Tolv nås med $x_{14} = x_{15} = \\ldots = x_{20} = 9$, så att $x_{19} + x_{20} = 9 + 9 = 18$, och sedan till exempel $x_{21}, \\ldots, x_{24}$ lika med 12 och $x_{25} = 20$.
+
+**Antalen däremellan**
+
+Med $x_{19} = x_{20} = 9$ kan man låta 0, 1, 2, 3, 4 eller 5 av värdena $x_{14}, \\ldots, x_{18}$ vara 9 och resten 6. Det ger 7, 8, 9, 10, 11 och 12 elever som läst minst 9 böcker. Tillsammans med fallet sex är alla antal från 6 till 12 möjliga.
+
+En fullständig datamängd för det minsta fallet, med sex elever: 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7, 8, 10, 11, 12, 14, 16, 20. Här är nedre kvartilen medelvärdet av det sjätte och sjunde värdet, $\\dfrac{2 + 2}{2} = 2$, medianen 5 och övre kvartilen $\\dfrac{8 + 10}{2} = 9$.
+
+**Svar:** Minst 6 och högst 12 elever kan ha läst minst 9 böcker, och alla antal däremellan är möjliga.`,
         },
     ],
 
@@ -149953,7 +154586,7 @@ En lång höger pinne betyder att den översta fjärdedelen är utspridd över e
                 `Tvåvariabels regressionsanalys`,
             ],
             correct: 0,
-            solution: `Markera värdena i kalkylbladet, klicka på "blå staplar", välj Envariabelanalys och klicka på "Visa statistik" — då visas n, Medel, Min, Q1, Median, Q3, Max med mera.
+            solution: `Markera värdena i kalkylbladet, klicka på "blå staplar", välj Envariabelanalys och klicka på "Visa statistik". Då visas n, Medel, Min, Q1, Median, Q3, Max med mera.
 
 (Sannolikhetskalkylatorn används för normalfördelningar och Tvåvariabels regressionsanalys för samband mellan TVÅ variabler.)
 
@@ -149969,13 +154602,13 @@ En lång höger pinne betyder att den översta fjärdedelen är utspridd över e
                 `Det värde i listan som 90 % av värdena är mindre än`,
             ],
             correct: 3,
-            solution: `Percentilen $p_{90}$ är gränsvärdet där 90 % av materialet ligger under — till exempel åldern man måste överstiga för att tillhöra de 10 % äldsta.
+            solution: `Percentilen $p_{90}$ är gränsvärdet där 90 % av materialet ligger under, till exempel åldern man måste överstiga för att tillhöra de 10 % äldsta.
 
 **Svar:** Värdet som 90 % av värdena är mindre än.`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En frekvenstabell över antal syskon visar frekvenserna 17, 68, 51, 26, 9, 2 och 4. Hur många elever ingår i undersökningen?`,
             answer: { value: 177, unit: '' },
             solution: `Totala antalet är summan av frekvenserna:
@@ -149987,29 +154620,674 @@ $$ 17 + 68 + 51 + 26 + 9 + 2 + 4 = 177 $$
 **Svar:** 177 elever`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Varför skriver man in frekvenserna i en egen kolumn i Geogebra i stället för att skriva in varje enskilt värde?`,
             choices: [
-                `För att slippa mata in hundratals separata värden — Geogebra viktar värdena med frekvenserna`,
+                `För att slippa mata in hundratals separata värden: Geogebra viktar värdena med frekvenserna`,
                 `För att medelvärdet blir mer exakt då`,
                 `Geogebra klarar högst 20 värden i en kolumn`,
                 `Frekvenserna måste alltid stå i kolumn B`,
             ],
             correct: 0,
-            solution: `Med värdena i en kolumn och frekvenserna i nästa markerar man båda kolumnerna och väljer Envariabelanalys — Geogebra räknar då varje värde så många gånger som frekvensen anger. 177 inmatningar blir 14.
+            solution: `Med värdena i en kolumn och frekvenserna i nästa markerar man båda kolumnerna och väljer Envariabelanalys. Geogebra räknar då varje värde så många gånger som frekvensen anger. 177 inmatningar blir 14.
 
 **Svar:** För att slippa mata in alla enskilda värden.`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 1,
             question: `Antal syskon i en grupp: värdet 0 har frekvensen 2, värdet 1 har frekvensen 5, värdet 2 har frekvensen 2 och värdet 3 har frekvensen 1. Beräkna medelvärdet.`,
             answer: { value: 1.2, unit: '' },
-            solution: `Nyckelinsikten: varje värde ska räknas så många gånger som frekvensen anger — summan är $\\sum (\\text{värde} \\cdot \\text{frekvens})$ och antalet är frekvensernas summa.
+            solution: `Nyckelinsikten: varje värde ska räknas så många gånger som frekvensen anger. Summan är $\\sum (\\text{värde} \\cdot \\text{frekvens})$ och antalet är frekvensernas summa.
 
 $$ \\text{medelvärdet} = \\frac{0 \\cdot 2 + 1 \\cdot 5 + 2 \\cdot 2 + 3 \\cdot 1}{2 + 5 + 2 + 1} = \\frac{0 + 5 + 4 + 3}{10} = \\frac{12}{10} = 1{,}2 $$
 
 **Svar:** 1,2 syskon`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `En friidrottare gjorde 12 längdhopp under en träning. Längderna i meter var<br>4,12; 3,87; 4,45; 4,03; 3,96; 4,58; 4,21; 3,79; 4,30; 4,08; 4,40; 3,92<br>Använd ett digitalt verktyg för att bestämma<br>a) medelvärdet&emsp;&emsp;b) medianen.<br>Svara i meter med två decimaler.`,
+            answer: { value: 4.14, unit: 'm', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 4.14, unit: 'm', tol: 0.005, etikett: 'medelvärde' },
+                { del: 'b', value: 4.10, unit: 'm', tol: 0.005, etikett: 'median' },
+            ],
+            solution: `Vi skriver in de 12 längderna i en kolumn i Geogebras kalkylblad. Decimaltalen skrivs med punkt i Geogebra, till exempel 4.12. Vi markerar värdena, klickar på menyn "blå staplar", väljer *Envariabelanalys* och klickar på "Visa statistik".
+
+**a)** Tabellen visar Medel $= 4{,}1425$, vilket avrundas till två decimaler:
+
+$$ \\text{medelvärdet} = 4{,}1425 \\approx 4{,}14\\ \\mathrm{m} $$
+
+**Svar:** 4,14 m
+
+**b)** Tabellen visar Median $= 4{,}1$. Vi kan kontrollera värdet: sorterade i storleksordning är längderna
+
+3,79; 3,87; 3,92; 3,96; 4,03; **4,08**; **4,12**; 4,21; 4,30; 4,40; 4,45; 4,58
+
+Antalet värden är jämnt, så medianen är medelvärdet av de två mittersta:
+
+$$ \\text{medianen} = \\dfrac{4{,}08 + 4{,}12}{2} = \\dfrac{8{,}20}{2} = 4{,}10\\ \\mathrm{m} $$
+
+**Svar:** 4,10 m`,
+        },
+        {
+            level: 1,
+            question: `En lärare har skrivit in 28 elevers provpoäng i Geogebra och fått statistiktabellen nedan.
+
+| Beteckning | Värde |
+| --- | --- |
+| n | 28 |
+| Medel | 63,4 |
+| Min | 31 |
+| Q1 | 52 |
+| Median | 64 |
+| Q3 | 74 |
+| Max | 97 |
+
+Bestäm<br>a) variationsbredden&emsp;&emsp;b) kvartilavståndet.`,
+            answer: { value: 66, unit: 'poäng' },
+            delsvar: [
+                { del: 'a', value: 66, unit: 'poäng', etikett: 'variationsbredd' },
+                { del: 'b', value: 22, unit: 'poäng', etikett: 'kvartilavstånd' },
+            ],
+            solution: `**a)** Variationsbredden är skillnaden mellan största och minsta värdet. Största värdet står vid Max och minsta vid Min:
+
+$$ \\text{variationsbredden} = 97 - 31 = 66 $$
+
+**Svar:** 66 poäng
+
+**b)** Kvartilavståndet är skillnaden mellan övre kvartilen Q3 och nedre kvartilen Q1:
+
+$$ \\text{kvartilavståndet} = 74 - 52 = 22 $$
+
+Mellan Q1 och Q3 ligger ungefär hälften av eleverna, så hälften av klassen fick mellan 52 och 74 poäng.
+
+**Svar:** 22 poäng`,
+        },
+        {
+            level: 1,
+            question: `I en enkät fick 128 hushåll svara på hur många personer som bor i hushållet. Resultatet visas i frekvenstabellen.
+
+| Antal personer | Antal hushåll |
+| --- | --- |
+| 1 | 34 |
+| 2 | 41 |
+| 3 | 19 |
+| 4 | 22 |
+| 5 | 9 |
+| 6 | 3 |
+
+Använd ett digitalt verktyg för att bestämma medelvärdet för antalet personer per hushåll. Svara med en decimal.`,
+            answer: { value: 2.5, unit: 'personer', tol: 0.05 },
+            solution: `Vi skriver in antalet personer (1 till 6) i en kolumn i Geogebras kalkylblad och frekvenserna i kolumnen till höger, precis som i tabellen. Vi markerar båda kolumnerna, klickar på "blå staplar", väljer *Envariabelanalys* och klickar på "Visa statistik". Geogebra räknar då varje värde så många gånger som frekvensen anger.
+
+Tabellen visar $n = 128$ och Medel $= 2{,}53125$.
+
+Samma värde fås för hand: summan av alla personer delat med antalet hushåll,
+
+$$ \\text{medelvärdet} = \\dfrac{1 \\cdot 34 + 2 \\cdot 41 + 3 \\cdot 19 + 4 \\cdot 22 + 5 \\cdot 9 + 6 \\cdot 3}{128} = \\dfrac{324}{128} = 2{,}53125 \\approx 2{,}5 $$
+
+**Svar:** Cirka 2,5 personer per hushåll`,
+        },
+        {
+            level: 1,
+            question: `Vilket av måtten i Geogebras statistiktabell är samma sak som percentilen $p_{50}$?`,
+            choices: [
+                `Medel`,
+                `Median`,
+                `Q3`,
+                `Max`,
+            ],
+            correct: 1,
+            solution: `Percentilen $p_{50}$ är det värde som 50 % av värdena ligger under. Hälften av värdena ligger under medianen och hälften över, så $p_{50}$ är medianen.
+
+Q3 motsvarar i stället ungefär $p_{75}$, och Max är det största värdet. Medelvärdet kan ligga långt från mitten när några värden är mycket stora eller mycket små.
+
+**Svar:** Median`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `16 elever noterade sin skärmtid en vardag. Tiderna i minuter var<br>95; 142; 78; 120; 66; 185; 134; 101; 88; 156; 112; 73; 129; 147; 92; 208<br>a) Använd ett digitalt verktyg för att bestämma nedre kvartil, median och övre kvartil.<br>b) Bestäm kvartilavståndet.<br>c) En sjuttonde elev med skärmtiden 75 minuter läggs till. Vilken blir den nya medianen?`,
+            answer: { value: 116, unit: 'min' },
+            delsvar: [
+                { del: 'a', value: 90, unit: 'min', etikett: 'nedre kvartil' },
+                { del: 'a', value: 116, unit: 'min', etikett: 'median' },
+                { del: 'a', value: 144.5, unit: 'min', etikett: 'övre kvartil' },
+                { del: 'b', value: 54.5, unit: 'min', etikett: 'kvartilavstånd' },
+                { del: 'c', value: 112, unit: 'min', etikett: 'ny median' },
+            ],
+            solution: `**a)** Vi skriver in tiderna i en kolumn i Geogebras kalkylblad, markerar dem, väljer *Envariabelanalys* via "blå staplar" och klickar på "Visa statistik". Tabellen visar Q1 $= 90$, Median $= 116$ och Q3 $= 144{,}5$.
+
+Sorterade i storleksordning är tiderna
+
+66; 73; 78; 88; 92; 95; 101; 112; 120; 129; 134; 142; 147; 156; 185; 208
+
+Medianen är medelvärdet av det åttonde och nionde värdet, $\\dfrac{112 + 120}{2} = 116$. Nedre kvartilen är medianen av de åtta lägsta värdena, $\\dfrac{88 + 92}{2} = 90$, och övre kvartilen medianen av de åtta högsta, $\\dfrac{142 + 147}{2} = 144{,}5$.
+
+**Svar:** Nedre kvartil 90 min, median 116 min och övre kvartil 144,5 min
+
+**b)** Kvartilavståndet är skillnaden mellan övre och nedre kvartilen:
+
+$$ 144{,}5 - 90 = 54{,}5 $$
+
+**Svar:** 54,5 min
+
+**c)** Med 17 värden är medianen det nionde värdet i storleksordning, eftersom 8 värden då ligger under och 8 över. Det nya värdet 75 hamnar bland de lägsta:
+
+66; 73; **75**; 78; 88; 92; 95; 101; **112**; 120; …
+
+Det nionde värdet är 112. Ett nytt värde under den gamla medianen drar alltså ned medianen till det värde som tidigare var det åttonde.
+
+**Svar:** 112 min`,
+        },
+        {
+            level: 2,
+            question: `En biologiklass mätte längden på 60 plantor. Resultatet redovisades klassindelat.
+
+| Längd $l$ (cm) | Antal plantor |
+| --- | --- |
+| $0 \\le l < 4$ | 7 |
+| $4 \\le l < 8$ | 15 |
+| $8 \\le l < 12$ | 21 |
+| $12 \\le l < 16$ | 12 |
+| $16 \\le l < 20$ | 5 |
+
+Uppskatta plantornas medellängd med hjälp av ett digitalt verktyg. Svara i centimeter med en decimal.`,
+            answer: { value: 9.5, unit: 'cm', tol: 0.05 },
+            solution: `De enskilda längderna är inte kända, bara i vilken klass varje planta hamnade. Vi låter därför varje planta representeras av **klassmitten**, mitten av sin klass:
+
+| Klassmitt (cm) | Antal plantor |
+| --- | --- |
+| 2 | 7 |
+| 6 | 15 |
+| 10 | 21 |
+| 14 | 12 |
+| 18 | 5 |
+
+Vi skriver in klassmitterna i en kolumn i Geogebras kalkylblad och antalen i kolumnen till höger, markerar båda kolumnerna, väljer *Envariabelanalys* och klickar på "Visa statistik". Tabellen visar Medel $\\approx 9{,}5333$.
+
+Kontroll för hand:
+
+$$ \\dfrac{2 \\cdot 7 + 6 \\cdot 15 + 10 \\cdot 21 + 14 \\cdot 12 + 18 \\cdot 5}{60} = \\dfrac{14 + 90 + 210 + 168 + 90}{60} = \\dfrac{572}{60} \\approx 9{,}5 $$
+
+Rimlighet: flest plantor finns i klassen 8 till 12 cm, och medellängden hamnar i den klassen.
+
+**Svar:** Cirka 9,5 cm`,
+        },
+        {
+            level: 2,
+            question: `19 löpare sprang 100 meter. Tiderna i sekunder var<br>13,8; 14,6; 12,9; 15,2; 13,4; 14,1; 16,0; 13,1; 14,9; 13,6; 15,5; 12,7; 14,3; 13,9; 15,8; 14,0; 13,3; 14,7; 15,1<br>a) Använd ett digitalt verktyg för att bestämma percentilerna $p_{10}$ och $p_{90}$.<br>b) Hur många löpare har en tid som ligger mellan $p_{10}$ och $p_{90}$?`,
+            answer: { value: 15, unit: 'löpare' },
+            delsvar: [
+                { del: 'a', value: 12.9, unit: 's', tol: 0.05, etikett: '$p_{10}$' },
+                { del: 'a', value: 15.8, unit: 's', tol: 0.05, etikett: '$p_{90}$' },
+                { del: 'b', value: 15, unit: 'löpare' },
+            ],
+            solution: `**a)** Vi skriver in tiderna i Geogebras kalkylblad, markerar dem och väljer "Skapa lista", som får namnet l1. I standardläget skriver vi i inmatningsfältet
+
+Percentil(l1, 10%) &emsp; och &emsp; Percentil(l1, 90%)
+
+Geogebra svarar 12,9 och 15,8.
+
+Vi kan kontrollera rimligheten: 10 % av 19 löpare är ungefär 2 löpare. Sorterade är tiderna
+
+12,7; **12,9**; 13,1; 13,3; 13,4; 13,6; 13,8; 13,9; 14,0; 14,1; 14,3; 14,6; 14,7; 14,9; 15,1; 15,2; 15,5; **15,8**; 16,0
+
+$p_{10}$ är den näst lägsta tiden och $p_{90}$ den näst högsta, så ungefär 10 % av löparna ligger under respektive över gränserna.
+
+**Svar:** $p_{10} = 12{,}9\\ \\mathrm{s}$ och $p_{90} = 15{,}8\\ \\mathrm{s}$
+
+**b)** Mellan 12,9 s och 15,8 s ligger alla tider från 13,1 till 15,5. Det är alla 19 tider utom de två lägsta och de två högsta:
+
+$$ 19 - 2 - 2 = 15 $$
+
+**Svar:** 15 löpare`,
+        },
+        {
+            level: 2,
+            question: `Lådagrammet är ritat i Geogebra och visar hur många minuter eleverna i en klass lade på läxor en kväll.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 110" width="624" height="143" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="24.0" y1="12" x2="24.0" y2="70" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="24.0" y1="70" x2="24.0" y2="75" stroke="#0f1620" stroke-width="1.5"/><text x="24.0" y="90" text-anchor="middle" font-size="13" fill="#0f1620">0</text><line x1="85.7" y1="12" x2="85.7" y2="70" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="85.7" y1="70" x2="85.7" y2="75" stroke="#0f1620" stroke-width="1.5"/><text x="85.7" y="90" text-anchor="middle" font-size="13" fill="#0f1620">10</text><line x1="147.4" y1="12" x2="147.4" y2="70" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="147.4" y1="70" x2="147.4" y2="75" stroke="#0f1620" stroke-width="1.5"/><text x="147.4" y="90" text-anchor="middle" font-size="13" fill="#0f1620">20</text><line x1="209.1" y1="12" x2="209.1" y2="70" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="209.1" y1="70" x2="209.1" y2="75" stroke="#0f1620" stroke-width="1.5"/><text x="209.1" y="90" text-anchor="middle" font-size="13" fill="#0f1620">30</text><line x1="270.9" y1="12" x2="270.9" y2="70" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="270.9" y1="70" x2="270.9" y2="75" stroke="#0f1620" stroke-width="1.5"/><text x="270.9" y="90" text-anchor="middle" font-size="13" fill="#0f1620">40</text><line x1="332.6" y1="12" x2="332.6" y2="70" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="332.6" y1="70" x2="332.6" y2="75" stroke="#0f1620" stroke-width="1.5"/><text x="332.6" y="90" text-anchor="middle" font-size="13" fill="#0f1620">50</text><line x1="394.3" y1="12" x2="394.3" y2="70" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="394.3" y1="70" x2="394.3" y2="75" stroke="#0f1620" stroke-width="1.5"/><text x="394.3" y="90" text-anchor="middle" font-size="13" fill="#0f1620">60</text><line x1="456.0" y1="12" x2="456.0" y2="70" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="456.0" y1="70" x2="456.0" y2="75" stroke="#0f1620" stroke-width="1.5"/><text x="456.0" y="90" text-anchor="middle" font-size="13" fill="#0f1620">70</text><line x1="20" y1="70" x2="472" y2="70" stroke="#0f1620" stroke-width="1.8"/><polygon points="472,66 479,70 472,74" fill="#0f1620"/><text x="476" y="108" text-anchor="end" font-size="13" fill="#0f1620">Tid (min)</text><line x1="98.05714285714286" y1="37" x2="147.42857142857142" y2="37" stroke="#0f1620" stroke-width="1.8"/><line x1="258.51428571428573" y1="37" x2="400.45714285714286" y2="37" stroke="#0f1620" stroke-width="1.8"/><line x1="98.05714285714286" y1="28" x2="98.05714285714286" y2="46" stroke="#0f1620" stroke-width="1.8"/><line x1="400.45714285714286" y1="28" x2="400.45714285714286" y2="46" stroke="#0f1620" stroke-width="1.8"/><rect x="147.42857142857142" y="24" width="111.1" height="26" fill="#d6e4f2" stroke="#0f1620" stroke-width="1.8"/><line x1="184.45714285714286" y1="24" x2="184.45714285714286" y2="50" stroke="#c8324a" stroke-width="2.4"/></svg>
+Vilket påstående stämmer?`,
+            choices: [
+                `Medelvärdet är 26 minuter`,
+                `Variationsbredden är 18 minuter`,
+                `Ungefär hälften av eleverna lade mellan 20 och 38 minuter`,
+                `Ungefär en fjärdedel av eleverna lade mer än 61 minuter`,
+            ],
+            correct: 2,
+            solution: `Ur lådagrammet läser vi av: minsta värde 12, nedre kvartil 20, median 26 (det röda strecket), övre kvartil 38 och största värde 61.
+
+- Lådan sträcker sig från nedre kvartilen till övre kvartilen, och där ligger ungefär hälften av värdena. Påståendet om 20 till 38 minuter stämmer.
+- 26 minuter är medianen. Medelvärdet syns inte i ett lådagram.
+- Variationsbredden är $61 - 12 = 49$ minuter. Talet 18 är kvartilavståndet, $38 - 20 = 18$.
+- 61 minuter är det största värdet, så ingen elev lade mer än 61 minuter. Ungefär en fjärdedel lade mer än 38 minuter.
+
+**Svar:** Ungefär hälften av eleverna lade mellan 20 och 38 minuter.`,
+        },
+        {
+            level: 2,
+            question: `150 elever fick svara på hur många träningspass de gör en vanlig vecka. Resultatet visas i frekvenstabellen.
+
+| Antal pass | Antal elever |
+| --- | --- |
+| 0 | 12 |
+| 1 | 25 |
+| 2 | 38 |
+| 3 | 35 |
+| 4 | 24 |
+| 5 | 11 |
+| 6 | 5 |
+
+a) Använd ett digitalt verktyg för att bestämma medelvärdet och medianen.<br>b) Hur många procent av eleverna gör fler pass i veckan än medelvärdet?`,
+            answer: { value: 2.58, unit: 'pass', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 2.58, unit: 'pass', tol: 0.005, etikett: 'medelvärde' },
+                { del: 'a', value: 2.5, unit: 'pass', tol: 0.005, etikett: 'median' },
+                { del: 'b', value: 50, unit: '%', etikett: 'andel' },
+            ],
+            solution: `**a)** Vi skriver in antalet pass (0 till 6) i en kolumn i Geogebras kalkylblad och antalet elever i kolumnen till höger. Vi markerar båda kolumnerna, klickar på "blå staplar", väljer *Envariabelanalys* och klickar på "Visa statistik". Tabellen visar $n = 150$, Medel $= 2{,}58$ och Median $= 2{,}5$.
+
+Medelvärdet kan kontrolleras för hand. Det totala antalet pass delas med antalet elever:
+
+$$ \\dfrac{0 \\cdot 12 + 1 \\cdot 25 + 2 \\cdot 38 + 3 \\cdot 35 + 4 \\cdot 24 + 5 \\cdot 11 + 6 \\cdot 5}{150} = \\dfrac{387}{150} = 2{,}58 $$
+
+Att medianen inte är ett heltal kan se konstigt ut. Antalet elever är jämnt, så medianen är medelvärdet av det 75:e och det 76:e värdet i storleksordning. Vi räknar elever uppifrån i tabellen: med 0 eller 1 pass finns $12 + 25 = 37$ elever, och med högst 2 pass $37 + 38 = 75$ elever. Det 75:e värdet är alltså 2 och det 76:e är 3:
+
+$$ \\text{medianen} = \\dfrac{2 + 3}{2} = 2{,}5 $$
+
+**Svar:** Medelvärdet är 2,58 pass och medianen 2,5 pass.
+
+**b)** Fler pass än 2,58 betyder 3, 4, 5 eller 6 pass. Antalet sådana elever är
+
+$$ 35 + 24 + 11 + 5 = 75 $$
+
+och andelen är
+
+$$ \\dfrac{75}{150} = 0{,}50 = 50\\ \\% $$
+
+Rimlighet: medianen 2,5 ligger mitt emellan 2 och 3, så precis hälften av eleverna gör högst 2 pass och hälften minst 3.
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 2,
+            question: `40 cyklister körde samma sträcka. En tränare skrev in tiderna i minuter i Geogebra och fick tabellen nedan.
+
+| Beteckning | Värde |
+| --- | --- |
+| n | 40 |
+| Medel | 27,9 |
+| Min | 18 |
+| Q1 | 24 |
+| Median | 27 |
+| Q3 | 31 |
+| Max | 45 |
+
+Ett värde räknas som ett **extremvärde** om det ligger mer än 1,5 kvartilavstånd under den nedre kvartilen eller mer än 1,5 kvartilavstånd över den övre kvartilen.<br>a) Bestäm kvartilavståndet.<br>b) Avgör om den snabbaste eller den långsammaste tiden är ett extremvärde.`,
+            answer: { value: 7, unit: 'min' },
+            delsvar: [
+                { del: 'a', value: 7, unit: 'min', etikett: 'kvartilavstånd' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kvartilavståndet är skillnaden mellan övre kvartilen Q3 och nedre kvartilen Q1:
+
+$$ 31 - 24 = 7 $$
+
+**Svar:** 7 min
+
+**b)** 1,5 kvartilavstånd är
+
+$$ 1{,}5 \\cdot 7 = 10{,}5\\ \\mathrm{min} $$
+
+Den långsammaste tiden står vid Max och den snabbaste vid Min.
+
+*Gränsen uppåt:* $31 + 10{,}5 = 41{,}5$ minuter. Den långsammaste tiden, 45 minuter, är längre än 41,5 minuter och är alltså ett extremvärde.
+
+*Gränsen nedåt:* $24 - 10{,}5 = 13{,}5$ minuter. Den snabbaste tiden, 18 minuter, är längre än 13,5 minuter och är alltså inget extremvärde.
+
+**Svar:** Den långsammaste tiden, 45 min, är ett extremvärde. Den snabbaste tiden, 18 min, är det inte.`,
+        },
+        {
+            level: 2,
+            question: `En vårdcentral mätte väntetiden för 120 samtal till telefonkön. Geogebra gav tabellen nedan, där tiderna är i minuter.
+
+| Beteckning | Värde |
+| --- | --- |
+| n | 120 |
+| Medel | 8,4 |
+| Min | 0 |
+| Q1 | 3 |
+| Median | 7 |
+| Q3 | 12 |
+| Max | 38 |
+
+a) Ungefär hur många samtal fick vänta minst 12 minuter?<br>b) Ungefär hur många samtal fick vänta mellan 3 och 12 minuter?<br>c) På vårdcentralens webbplats står det: ”De flesta som ringer får svar inom 5 minuter.” Visa att påståendet inte stämmer.`,
+            answer: { value: 30, unit: 'samtal' },
+            delsvar: [
+                { del: 'a', value: 30, unit: 'samtal', etikett: 'minst 12 min' },
+                { del: 'b', value: 60, unit: 'samtal', etikett: 'mellan 3 och 12 min' },
+                { del: 'c' },
+            ],
+            solution: `Kvartilerna och medianen delar samtalen i fyra delar med ungefär lika många samtal i varje, alltså ungefär $\\dfrac{120}{4} = 30$ samtal per del.
+
+**a)** Minst 12 minuter betyder från övre kvartilen och uppåt. Där ligger den översta fjärdedelen.
+
+**Svar:** Ungefär 30 samtal
+
+**b)** Mellan nedre kvartilen 3 och övre kvartilen 12 ligger två fjärdedelar, alltså hälften av samtalen:
+
+$$ 2 \\cdot 30 = 60 $$
+
+**Svar:** Ungefär 60 samtal
+
+**c)** ”De flesta” betyder fler än hälften. Medianen är 7 minuter, så minst hälften av samtalen väntade 7 minuter eller längre. Alla de samtalen väntade längre än 5 minuter. Därför kan högst hälften av samtalen ha fått svar inom 5 minuter, och det är inte de flesta.
+
+**Svar:** Medianen är 7 minuter, så minst hälften väntade längre än 5 minuter. Högst hälften fick alltså svar inom 5 minuter.`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Hampus har skrivit in 24 mätvärden i Geogebras kalkylblad. Alla värden är heltal. Geogebra är inställt på att avrunda alla tal till en decimal, och statistiktabellen visar Medel $= 6{,}3$.<br>a) Vilka värden kan summan av de 24 mätvärdena ha?<br>Hampus upptäcker sedan att ett av värdena, 15, är felinmatat, och tar bort det. För de 23 återstående värdena visar tabellen Medel $= 6{,}0$.<br>b) Bestäm det exakta medelvärdet av de 23 återstående värdena. Svara i bråkform.`,
+            answer: { value: 5.957, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 150, unit: '', etikett: 'minsta möjliga summa' },
+                { del: 'a', value: 152, unit: '', etikett: 'största möjliga summa' },
+                { del: 'b', value: 5.957, unit: '', tol: 0.001, etikett: 'exakt medelvärde' },
+            ],
+            solution: `**a)** Kalla summan av de 24 värdena $S$. Eftersom alla värden är heltal är också $S$ ett heltal, och det exakta medelvärdet är $\\dfrac{S}{24}$.
+
+Tabellen visar det avrundade värdet 6,3. Ett tal avrundas till 6,3 om det är minst 6,25 och mindre än 6,35:
+
+$$ 6{,}25 \\le \\dfrac{S}{24} < 6{,}35 $$
+
+Vi multiplicerar alla led med 24, som är positivt:
+
+$$ 150 \\le S < 152{,}4 $$
+
+De heltal som uppfyller olikheten är 150, 151 och 152.
+
+**Svar:** 150, 151 eller 152
+
+**b)** När värdet 15 tas bort blir summan $S - 15$ och antalet värden 23. Vi prövar de tre möjliga summorna och avrundar medelvärdet till en decimal, som Geogebra gör:
+
+| $S$ | $S - 15$ | $\\dfrac{S - 15}{23}$ | Avrundat |
+| --- | --- | --- | --- |
+| 150 | 135 | $5{,}869\\ldots$ | 5,9 |
+| 151 | 136 | $5{,}913\\ldots$ | 5,9 |
+| 152 | 137 | $5{,}956\\ldots$ | 6,0 |
+
+Bara $S = 152$ ger det avrundade medelvärdet 6,0, som tabellen visar. Summan av de 23 återstående värdena är alltså 137, och det exakta medelvärdet är
+
+$$ \\dfrac{137}{23} \\approx 5{,}957 $$
+
+Kontroll: med $S = 152$ är det ursprungliga medelvärdet $\\dfrac{152}{24} = 6{,}333\\ldots$, som avrundas till 6,3. Det stämmer med tabellen.
+
+**Svar:** $\\dfrac{137}{23}$`,
+        },
+        {
+            level: 3,
+            question: `I en enkät svarade hushåll på hur många husdjur de har. Antalet hushåll med två husdjur betecknas $x$.
+
+| Antal husdjur | Antal hushåll |
+| --- | --- |
+| 0 | 5 |
+| 1 | 8 |
+| 2 | $x$ |
+| 3 | 4 |
+| 4 | 2 |
+
+a) För vilka värden på $x$ är medianen 2 husdjur?<br>b) Visa att medelvärdet alltid är mindre än 2, oavsett värdet på $x$.`,
+            answer: { value: 8, unit: '' },
+            delsvar: [
+                { del: 'a', olikhet: 'x >= 8', unit: '', etikett: '$x$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Antalet hushåll är $5 + 8 + x + 4 + 2 = 19 + x$. I storleksordning kommer först 5 hushåll med 0 husdjur och 8 med 1 husdjur, alltså 13 hushåll med högst 1 husdjur. Därefter kommer de $x$ hushållen med 2 husdjur.
+
+Vi delar upp i två fall beroende på om antalet hushåll är udda eller jämnt.
+
+**Fall 1: $x$ jämnt.** Då är $19 + x$ udda, och medianen är värdet på plats $\\dfrac{19 + x + 1}{2} = \\dfrac{20 + x}{2}$. Medianen är 2 om den platsen ligger efter de 13 första:
+
+$$ \\dfrac{20 + x}{2} > 13 \\iff 20 + x > 26 \\iff x > 6 $$
+
+Platsen hamnar inte heller efter tvåorna, eftersom $\\dfrac{20 + x}{2} \\le 13 + x$ för alla $x \\ge 0$. Det jämna $x$ som uppfyller villkoret är $x = 8, 10, 12, \\ldots$
+
+**Fall 2: $x$ udda.** Då är $19 + x$ jämnt, och medianen är medelvärdet av värdena på platserna $\\dfrac{19 + x}{2}$ och $\\dfrac{19 + x}{2} + 1$. Båda måste vara tvåor, så den första av platserna måste ligga efter de 13 första:
+
+$$ \\dfrac{19 + x}{2} \\ge 14 \\iff 19 + x \\ge 28 \\iff x \\ge 9 $$
+
+För $x = 7$ är platserna 13 och 14, och medianen blir $\\dfrac{1 + 2}{2} = 1{,}5$. Det udda $x$ som fungerar är $x = 9, 11, 13, \\ldots$
+
+Tillsammans: medianen är 2 för $x = 8$ och alla heltal större än 8.
+
+**Svar:** $x \\ge 8$
+
+**b)** Det totala antalet husdjur är
+
+$$ 0 \\cdot 5 + 1 \\cdot 8 + 2 \\cdot x + 3 \\cdot 4 + 4 \\cdot 2 = 28 + 2x $$
+
+så medelvärdet är
+
+$$ \\dfrac{28 + 2x}{19 + x} $$
+
+Vi undersöker när medelvärdet är mindre än 2. Nämnaren $19 + x$ är positiv, så vi kan multiplicera båda led med den utan att vända olikhetstecknet:
+
+$$ \\dfrac{28 + 2x}{19 + x} < 2 \\iff 28 + 2x < 2 \\cdot (19 + x) \\iff 28 + 2x < 38 + 2x \\iff 28 < 38 $$
+
+Den sista olikheten är sann, och den gäller oberoende av $x$. Alltså är medelvärdet mindre än 2 för alla $x$. Det betyder att medelvärdet alltid är mindre än medianen när medianen är 2.
+
+**Svar:** Medelvärdet är $\\dfrac{28 + 2x}{19 + x}$, och olikheten $\\dfrac{28 + 2x}{19 + x} < 2$ är ekvivalent med $28 < 38$, som alltid är sann.`,
+        },
+        {
+            level: 3,
+            question: `En skobutik registrerade skostorleken hos 200 kunder.
+
+| Skostorlek | Antal kunder |
+| --- | --- |
+| 36 | 12 |
+| 37 | 20 |
+| 38 | 30 |
+| 39 | 34 |
+| 40 | 38 |
+| 41 | 30 |
+| 42 | 20 |
+| 43 | 10 |
+| 44 | 6 |
+
+a) Bestäm percentilen $p_{90}$ för skostorlekarna.<br>b) Hur många procent av kunderna har en större skostorlek än $p_{90}$?<br>c) Percentilen $p_{90}$ brukar beskrivas som gränsen till de 10 % största värdena. Förklara varför andelen i b) ändå inte blir 10 %.<br>d) I en annan butik med 200 kunder är också $p_{90} = 42$. Kan 12 % av kunderna där ha en större skostorlek än 42? Motivera.`,
+            answer: { value: 42, unit: '' },
+            delsvar: [
+                { del: 'a', value: 42, unit: '', etikett: '$p_{90}$' },
+                { del: 'b', value: 8, unit: '%', etikett: 'andel' },
+                { del: 'c' },
+                { del: 'd' },
+            ],
+            solution: `Vi tänker oss de 200 skostorlekarna i storleksordning, från den minsta till den största.
+
+**a)** 90 % av 200 är $0{,}90 \\cdot 200 = 180$. Percentilen $p_{90}$ ligger alltså vid det 180:e och det 181:a värdet i storleksordning. (Geogebras kommando Percentil(l1, 90%) för en lista med de 200 värdena räknar på samma två värden.)
+
+Vi summerar antalet kunder storlek för storlek, så att vi ser vilka platser varje storlek har:
+
+| Skostorlek | Antal kunder | Platser i storleksordning |
+| --- | --- | --- |
+| 36 till 41 | $12 + 20 + 30 + 34 + 38 + 30 = 164$ | 1 till 164 |
+| 42 | 20 | 165 till 184 |
+| 43 | 10 | 185 till 194 |
+| 44 | 6 | 195 till 200 |
+
+Både det 180:e och det 181:a värdet är 42.
+
+**Svar:** $p_{90} = 42$
+
+**b)** En större skostorlek än 42 har kunderna med storlek 43 och 44:
+
+$$ \\dfrac{10 + 6}{200} = \\dfrac{16}{200} = 0{,}08 = 8\\ \\% $$
+
+**Svar:** 8 %
+
+**c)** Skostorlekar är heltal, så många kunder har exakt samma storlek. Gränsen $p_{90}$ hamnar mitt i gruppen med storlek 42, som har platserna 165 till 184. De kunder på platserna 181 till 184 som ligger över 90 %-gränsen har ändå exakt storleken 42, och de har därför ingen större storlek än $p_{90}$. Bara de 16 kunderna på plats 185 till 200 har det.
+
+**Svar:** Många kunder har exakt storleken 42, och de som ligger ovanför 90 %-gränsen men har storleken 42 räknas inte som större än $p_{90}$.
+
+**d)** Anta att 12 % av kunderna har en större storlek än 42. Det är $0{,}12 \\cdot 200 = 24$ kunder, och i storleksordning har de de 24 sista platserna, plats 177 till 200. Då är både det 180:e och det 181:a värdet större än 42, och percentilen $p_{90}$, som ligger vid de två värdena, blir större än 42. Det motsäger att $p_{90} = 42$.
+
+Samma resonemang visar att högst 19 kunder kan ha en större storlek än 42. Med 20 sådana kunder skulle de ha platserna 181 till 200, och redan då vore det 181:a värdet större än 42, så att $p_{90}$ blev större än 42.
+
+**Svar:** Nej. Då skulle det 180:e och det 181:a värdet vara större än 42, och då vore $p_{90}$ större än 42.`,
+        },
+        {
+            level: 3,
+            question: `Två klasser skrev samma prov. Lärarna skrev in resultaten i Geogebra och fick tabellerna nedan.
+
+| Beteckning | Klass A | Klass B |
+| --- | --- | --- |
+| n | 25 | 25 |
+| Medel | 15,2 | 17,6 |
+| Min | 4 | 6 |
+| Q1 | 11 | 13 |
+| Median | 14 | 18 |
+| Q3 | 19 | 22 |
+| Max | 27 | 30 |
+
+a) Bestäm medelvärdet för alla 50 elever.<br>b) Visa att medianen för alla 50 elever måste ligga mellan 14 och 18 poäng.<br>c) Förklara varför medelvärdet för alla 50 elever kan beräknas ur tabellerna, men inte medianen.`,
+            answer: { value: 16.4, unit: 'poäng', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 16.4, unit: 'poäng', tol: 0.05, etikett: 'medelvärde' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Medelvärdet är summan av alla resultat delat med antalet elever. Summan i en klass är antalet elever gånger klassens medelvärde:
+
+$$ \\text{klass A: } 25 \\cdot 15{,}2 = 380 \\qquad \\text{klass B: } 25 \\cdot 17{,}6 = 440 $$
+
+$$ \\text{medelvärdet} = \\dfrac{380 + 440}{50} = \\dfrac{820}{50} = 16{,}4 $$
+
+Rimlighet: klasserna är lika stora, så medelvärdet hamnar mitt emellan 15,2 och 17,6.
+
+**Svar:** 16,4 poäng
+
+**b)** Kalla alla 50 resultat i storleksordning $y_1 \\le y_2 \\le \\ldots \\le y_{50}$. Antalet är jämnt, så medianen är $\\dfrac{y_{25} + y_{26}}{2}$.
+
+I varje klass finns 25 resultat, och medianen är det 13:e. I klass A är alltså minst 13 resultat högst 14 poäng och minst 13 resultat minst 14 poäng. I klass B är minst 13 resultat högst 18 poäng och minst 13 resultat minst 18 poäng.
+
+*Medianen är högst 18.* De minst 13 resultaten i klass A som är högst 14 är också högst 18. Tillsammans med de minst 13 i klass B finns minst $13 + 13 = 26$ resultat som är högst 18. Därför är $y_{26} \\le 18$, och eftersom $y_{25} \\le y_{26}$ är också $y_{25} \\le 18$. Medianen är alltså högst 18.
+
+*Medianen är minst 14.* På samma sätt är de minst 13 resultaten i klass B som är minst 18 också minst 14. Tillsammans med de minst 13 i klass A finns minst 26 resultat som är minst 14, så högst 24 resultat är mindre än 14. Därför är $y_{25} \\ge 14$ och $y_{26} \\ge 14$, och medianen är minst 14.
+
+Alltså gäller
+
+$$ 14 \\le \\text{medianen} \\le 18 $$
+
+vilket skulle visas.
+
+**c)** Medelvärdet bestäms av summan och antalet. Summan i varje klass fås ur antalet och medelvärdet, som tabellerna visar, och därför kan summan för alla 50 elever beräknas exakt.
+
+Medianen bestäms i stället av vilka resultat som hamnar i mitten när alla 50 sorteras tillsammans, alltså av hur resultaten i de två klasserna ligger i förhållande till varandra. Tabellerna visar bara några enskilda lägesmått för varje klass, inte de övriga resultaten. Om klass A:s resultat mellan 14 och 19 poäng ligger nära 14 kan medianen bli nära 14, och om de ligger nära 19 kan den bli högre. Därför går medianen bara att ringa in, som i b).
+
+**Svar:** Medelvärdet beror bara på summan och antalet, som går att räkna ut ur tabellerna. Medianen beror på hur de enskilda resultaten i de två klasserna ligger i förhållande till varandra, och det visar inte tabellerna.`,
+        },
+        {
+            level: 3,
+            question: `En forskare har skrivit in 40 mätvärden i Geogebra och fått tabellen nedan.
+
+| Beteckning | Värde |
+| --- | --- |
+| n | 40 |
+| Medel | 52,0 |
+| Min | 12 |
+| Q1 | 31 |
+| Median | 47 |
+| Q3 | 68 |
+| Max | 95 |
+
+Efteråt upptäcker forskaren att ett av värdena har skrivits in som 81 fast det skulle ha varit 18.<br>a) Bestäm det korrekta medelvärdet. Svara med en decimal.<br>b) Kan medianen fortfarande vara 47 när felet rättats? Motivera.`,
+            answer: { value: 50.4, unit: '', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 50.4, unit: '', tol: 0.05, etikett: 'medelvärde' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Summan av de 40 värdena är $40 \\cdot 52{,}0 = 2\\,080$. När 81 byts mot 18 minskar summan med $81 - 18 = 63$:
+
+$$ \\text{medelvärdet} = \\dfrac{2\\,080 - 63}{40} = \\dfrac{2\\,017}{40} = 50{,}425 \\approx 50{,}4 $$
+
+**Svar:** Cirka 50,4
+
+**b)** Vi kallar de felaktiga värdena i storleksordning $x_1 \\le x_2 \\le \\ldots \\le x_{40}$. Antalet är jämnt, så medianen är $\\dfrac{x_{20} + x_{21}}{2} = 47$.
+
+*Var låg 81?* Nedre kvartilen är $\\dfrac{x_{10} + x_{11}}{2} = 31$, så $x_{11} \\ge 31$ och därmed $x_{20} \\ge 31$. Om 81 hade varit $x_{21}$ skulle $x_{20} = 2 \\cdot 47 - 81 = 13$, vilket är omöjligt. Alltså ligger 81 på plats 22 eller högre, ovanför båda mittvärdena.
+
+*Var hamnar 18?* Eftersom $18 < 31 \\le x_{20}$ hamnar 18 under båda mittvärdena.
+
+Ett värde flyttas alltså från den övre halvan till den nedre. De värden som låg på plats 19 och 20 hamnar nu på plats 20 och 21, och den nya medianen blir
+
+$$ \\dfrac{x_{19} + x_{20}}{2} $$
+
+Eftersom $x_{19} \\le x_{20} \\le x_{21}$ är den nya medianen högst lika stor som den gamla. Den är lika stor bara om $x_{19} + x_{20} = x_{20} + x_{21}$, det vill säga om $x_{19} = x_{21}$. Då är $x_{19} = x_{20} = x_{21} = 47$.
+
+**Svar:** Ja, men bara om de tre mittersta värdena $x_{19}$, $x_{20}$ och $x_{21}$ alla är 47. Annars blir medianen mindre än 47.`,
+        },
+        {
+            level: 3,
+            question: `Lådagrammen är ritade i Geogebra och visar resultaten på samma prov i två klasser.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 156" width="624" height="203" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><line x1="70.0" y1="12" x2="70.0" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="70.0" y1="116" x2="70.0" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="70.0" y="136" text-anchor="middle" font-size="13" fill="#0f1620">0</text><line x1="118.3" y1="12" x2="118.3" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="118.3" y1="116" x2="118.3" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="118.3" y="136" text-anchor="middle" font-size="13" fill="#0f1620">5</text><line x1="166.5" y1="12" x2="166.5" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="166.5" y1="116" x2="166.5" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="166.5" y="136" text-anchor="middle" font-size="13" fill="#0f1620">10</text><line x1="214.8" y1="12" x2="214.8" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="214.8" y1="116" x2="214.8" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="214.8" y="136" text-anchor="middle" font-size="13" fill="#0f1620">15</text><line x1="263.0" y1="12" x2="263.0" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="263.0" y1="116" x2="263.0" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="263.0" y="136" text-anchor="middle" font-size="13" fill="#0f1620">20</text><line x1="311.3" y1="12" x2="311.3" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="311.3" y1="116" x2="311.3" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="311.3" y="136" text-anchor="middle" font-size="13" fill="#0f1620">25</text><line x1="359.5" y1="12" x2="359.5" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="359.5" y1="116" x2="359.5" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="359.5" y="136" text-anchor="middle" font-size="13" fill="#0f1620">30</text><line x1="407.8" y1="12" x2="407.8" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="407.8" y1="116" x2="407.8" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="407.8" y="136" text-anchor="middle" font-size="13" fill="#0f1620">35</text><line x1="456.0" y1="12" x2="456.0" y2="116" stroke="rgba(15,22,32,0.12)" stroke-width="1"/><line x1="456.0" y1="116" x2="456.0" y2="121" stroke="#0f1620" stroke-width="1.5"/><text x="456.0" y="136" text-anchor="middle" font-size="13" fill="#0f1620">40</text><line x1="66" y1="116" x2="472" y2="116" stroke="#0f1620" stroke-width="1.8"/><polygon points="472,112 479,116 472,120" fill="#0f1620"/><text x="476" y="154" text-anchor="end" font-size="13" fill="#0f1620">Poäng</text><text x="58" y="42" text-anchor="end" font-size="13" fill="#0f1620">Klass A</text><line x1="147.2" y1="37" x2="243.70000000000002" y2="37" stroke="#0f1620" stroke-width="1.8"/><line x1="349.84999999999997" y1="37" x2="427.05" y2="37" stroke="#0f1620" stroke-width="1.8"/><line x1="147.2" y1="28" x2="147.2" y2="46" stroke="#0f1620" stroke-width="1.8"/><line x1="427.05" y1="28" x2="427.05" y2="46" stroke="#0f1620" stroke-width="1.8"/><rect x="243.70000000000002" y="24" width="106.1" height="26" fill="#d6e4f2" stroke="#0f1620" stroke-width="1.8"/><line x1="301.6" y1="24" x2="301.6" y2="50" stroke="#c8324a" stroke-width="2.4"/><text x="58" y="88" text-anchor="end" font-size="13" fill="#0f1620">Klass B</text><line x1="118.25" y1="83" x2="185.8" y2="83" stroke="#0f1620" stroke-width="1.8"/><line x1="311.25" y1="83" x2="446.34999999999997" y2="83" stroke="#0f1620" stroke-width="1.8"/><line x1="118.25" y1="74" x2="118.25" y2="92" stroke="#0f1620" stroke-width="1.8"/><line x1="446.34999999999997" y1="74" x2="446.34999999999997" y2="92" stroke="#0f1620" stroke-width="1.8"/><rect x="185.8" y="70" width="125.4" height="26" fill="#f3dcc4" stroke="#0f1620" stroke-width="1.8"/><line x1="234.04999999999998" y1="70" x2="234.04999999999998" y2="96" stroke="#c8324a" stroke-width="2.4"/></svg>
+Avgör för vart och ett av påståendena om det är sant, falskt eller om det inte går att avgöra utifrån lådagrammen. Motivera.<br>a) Minst hälften av eleverna i klass B fick under 18 poäng.<br>b) Klass B har större kvartilavstånd än klass A.<br>c) Medelvärdet i klass A är högre än i klass B.<br>d) Den elev som fick flest poäng av alla går i klass A.`,
+            solution: `Ur lådagrammen läser vi av (minsta värde, nedre kvartil, median, övre kvartil, största värde):
+
+- Klass A: 8, 18, 24, 29, 37
+- Klass B: 5, 12, 17, 25, 39
+
+**a)** Medianen i klass B är 17. Minst hälften av värdena är mindre än eller lika med medianen, och alla dessa är mindre än 18.
+
+**Svar:** Sant
+
+**b)** Kvartilavståndet i klass A är $29 - 18 = 11$ poäng och i klass B $25 - 12 = 13$ poäng.
+
+**Svar:** Sant
+
+**c)** Ett lådagram visar bara var kvartilerna ligger, inte hur värdena är fördelade inom varje fjärdedel. Om eleverna i klass A ligger i nedre änden av varje fjärdedel och eleverna i klass B i övre änden, blir medelvärdet i A ungefär $\\dfrac{8 + 18 + 24 + 29}{4} \\approx 20$ poäng och i B ungefär $\\dfrac{12 + 17 + 25 + 39}{4} \\approx 23$ poäng. Med andra fördelningar blir A:s medelvärde det högsta. Båda fallen är möjliga, så lådagrammen räcker inte för att avgöra saken.
+
+**Svar:** Går inte att avgöra
+
+**d)** Det högsta resultatet i klass A är 37 poäng och i klass B 39 poäng. Eleven med flest poäng går alltså i klass B.
+
+**Svar:** Falskt`,
+        },
+        {
+            level: 3,
+            question: `Tio elever gjorde så många armhävningar som de orkade. Resultaten var<br>12, 15, 16, 18, 19, 21, 22, 24, 27, 30<br>Ett vanligt sätt att avgöra om ett värde är ett **extremvärde** är att se om det ligger mer än 1,5 kvartilavstånd under den nedre kvartilen eller mer än 1,5 kvartilavstånd över den övre kvartilen. Kvartilerna bestäms som medianen av den nedre respektive den övre halvan av värdena (utan medianen när antalet värden är udda), precis som i Geogebra.<br>En elev till gör $x$ armhävningar. För vilka värden på $x$ blir den elevens resultat ett extremvärde bland de elva resultaten?`,
+            solution: `Med elva värden i storleksordning är medianen det sjätte värdet. Den nedre halvan är de fem lägsta värdena, och nedre kvartilen Q1 är det tredje värdet. På samma sätt är övre kvartilen Q3 det nionde värdet. Var $x$ hamnar i storleksordningen avgör alltså vilka värden som blir kvartiler, så vi delar upp i fall. Antalet armhävningar $x$ är ett heltal, minst 0.
+
+**Fall 1: $x \\le 15$.** De tre lägsta värdena är $x$, 12 och 15 i någon ordning, med 15 som det tredje. Det nionde värdet är 24:
+
+$x$, 12, 15, 16, 18, 19, 21, 22, **24**, 27, 30 &emsp; (med $x$ och 12 i rätt ordning)
+
+$$ Q_1 = 15, \\quad Q_3 = 24, \\quad \\text{kvartilavståndet} = 24 - 15 = 9 $$
+
+Gränsen nedåt är $15 - 1{,}5 \\cdot 9 = 15 - 13{,}5 = 1{,}5$. Ett $x$ högst 15 kan inte ligga över den övre gränsen, så resultatet är ett extremvärde om
+
+$$ x < 1{,}5 $$
+
+alltså om $x = 0$ eller $x = 1$.
+
+**Fall 2: $16 \\le x \\le 26$.** Det tredje värdet är 16, så $Q_1 = 16 \\le x$. Det nionde värdet är 24 om $x \\le 24$ och $x$ självt om $x$ är 25 eller 26, så i båda fallen är $x \\le Q_3$. Resultatet ligger då mellan kvartilerna och kan inte vara ett extremvärde.
+
+**Fall 3: $x \\ge 27$.** De nio lägsta värdena är då 12, 15, **16**, 18, 19, 21, 22, 24, **27**:
+
+$$ Q_1 = 16, \\quad Q_3 = 27, \\quad \\text{kvartilavståndet} = 27 - 16 = 11 $$
+
+Gränsen uppåt är $27 + 1{,}5 \\cdot 11 = 27 + 16{,}5 = 43{,}5$. Resultatet är ett extremvärde om
+
+$$ x > 43{,}5 $$
+
+alltså om $x \\ge 44$.
+
+Kontroll med $x = 44$: kvartilerna blir 16 och 27, gränsen uppåt 43,5, och 44 ligger över den. Med $x = 43$ blir kvartilerna desamma, och 43 ligger under gränsen.
+
+Observera att gränserna flyttar sig med $x$: ett mycket lågt $x$ ger andra kvartiler än ett mycket högt. Därför måste fallen undersökas var för sig.
+
+**Svar:** Resultatet blir ett extremvärde om $x = 0$, $x = 1$ eller $x \\ge 44$.`,
         },
     ],
 
@@ -150045,7 +155323,7 @@ $$ \\text{medelvärdet} = \\frac{0 \\cdot 2 + 1 \\cdot 5 + 2 \\cdot 2 + 3 \\cdot
                 `$\\sigma$ är alltid större än $s$`,
             ],
             correct: 1,
-            solution: `Vid en totalundersökning (alla i populationen) betecknas standardavvikelsen $\\sigma$ (lilla sigma). Vid en stickprovsundersökning (en del av populationen) betecknas den $s$ — och beräknas med en något annorlunda formel.
+            solution: `Vid en totalundersökning (alla i populationen) betecknas standardavvikelsen $\\sigma$ (lilla sigma). Vid en stickprovsundersökning (en del av populationen) betecknas den $s$, och den beräknas med en något annorlunda formel.
 
 **Svar:** $\\sigma$ för totalundersökning, $s$ för stickprov.`,
         },
@@ -150053,29 +155331,29 @@ $$ \\text{medelvärdet} = \\frac{0 \\cdot 2 + 1 \\cdot 5 + 2 \\cdot 2 + 3 \\cdot
             level: 1,
             question: `Alla värden i en datamängd är exakt lika stora. Vilken standardavvikelse har datamängden?`,
             answer: { value: 0, unit: '' },
-            solution: `Utan spridning finns inga avvikelser från medelvärdet — standardavvikelsen är 0.
+            solution: `Utan spridning finns inga avvikelser från medelvärdet, så standardavvikelsen är 0.
 
 **Svar:** 0`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Datamängderna A: 16, 17, 17, 17, 18 och B: 2, 4, 12, 24, 43 har båda medelvärdet 17. Vilken har störst standardavvikelse, och varför?`,
             choices: [
                 `Det går inte att avgöra utan räknare`,
                 `De har samma standardavvikelse eftersom medelvärdena är lika`,
-                `B — värdena avviker mycket mer från medelvärdet (som mest 26 mot som mest 1)`,
-                `A — värdena ligger tätt, vilket ger stor standardavvikelse`,
+                `B, eftersom värdena avviker mycket mer från medelvärdet (som mest 26 mot som mest 1)`,
+                `A, eftersom värdena ligger tätt, vilket ger stor standardavvikelse`,
             ],
             correct: 2,
             solution: `Standardavvikelsen mäter spridningen kring medelvärdet. I A avviker värdena som mest 1 enhet; i B som mest 26 enheter. B har alltså mycket större standardavvikelse.
 
-(Samma medelvärde säger ingenting om spridningen — det är hela poängen med spridningsmått.)
+(Samma medelvärde säger ingenting om spridningen. Det är hela poängen med spridningsmått.)
 
-**Svar:** B — större avvikelser från medelvärdet.`,
+**Svar:** B, eftersom avvikelserna från medelvärdet är större.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Geogebra visar $\\sigma = 15{,}13$ och $s = 16{,}91$ för en datamängd. Uppgiften gäller en totalundersökning. Vilket värde ska anges som standardavvikelse? Svara med en decimal.`,
             answer: { value: 15.1, unit: '', tol: 0.05 },
             solution: `Vid en totalundersökning läses standardavvikelsen av vid $\\sigma$:
@@ -150097,13 +155375,506 @@ $$ \\sigma = 15{,}13 \\approx 15{,}1 $$
                 `Båda är oförändrade`,
             ],
             correct: 2,
-            solution: `Nyckelinsikten: standardavvikelsen mäter AVSTÅNDEN till medelvärdet — inte var värdena ligger.
+            solution: `Nyckelinsikten: standardavvikelsen mäter AVSTÅNDEN till medelvärdet, inte var värdena ligger.
 
-När alla värden flyttas 10 steg åt samma håll flyttas medelvärdet med — men varje värdes avvikelse från medelvärdet är exakt densamma som förut. Spridningen (och därmed standardavvikelsen) ändras inte.
+När alla värden flyttas 10 steg åt samma håll flyttas medelvärdet med, men varje värdes avvikelse från medelvärdet är exakt densamma som förut. Spridningen (och därmed standardavvikelsen) ändras inte.
 
 Exempel: 1, 2, 3 (medel 2) → 11, 12, 13 (medel 12). Avvikelserna är −1, 0, 1 i båda fallen.
 
 **Svar:** Medelvärdet ökar med 10, standardavvikelsen är oförändrad.`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Beräkna standardavvikelsen för mätvärdena 4, 7, 7, 9 och 13 med ett digitalt verktyg. Svara med en decimal.`,
+            answer: { value: 3.0, unit: '', tol: 0.02 },
+            solution: `Det framgår inte att mätvärdena är ett stickprov, så vi förutsätter en totalundersökning och läser av standardavvikelsen vid $\\sigma$.
+
+I Geogebra: växla till kalkylblad, skriv in värdena i den vänstra kolumnen, markera dem, välj *Envariabelanalys* under menyn "blå staplar" och klicka på "Visa statistik". Där står bland annat medelvärdet och $\\sigma$:
+
+$$ \\bar{x} = \\frac{4 + 7 + 7 + 9 + 13}{5} = \\frac{40}{5} = 8 $$
+
+$$ \\sigma = 2{,}966\\ldots \\approx 3{,}0 $$
+
+Rimligt? Avvikelserna från medelvärdet 8 är $-4$, $-1$, $-1$, $1$ och $5$. De flesta är små och den största är 5, så en standardavvikelse på ungefär 3 stämmer.
+
+**Svar:** 3,0`,
+        },
+        {
+            level: 1,
+            question: `En fabrik fyller påsar med chips. Vid en kontroll väljs sex påsar ut slumpvis och vägs. Massorna är 198, 203, 201, 196, 205 och 200 g.<br>Beräkna standardavvikelsen för påsarnas massa. Svara i gram med en decimal.`,
+            answer: { value: 3.3, unit: 'g', tol: 0.02 },
+            solution: `Bara sex av fabrikens alla påsar vägs. Det är en stickprovsundersökning, så standardavvikelsen ska läsas av vid $s$, inte vid $\\sigma$.
+
+Skriv in de sex massorna i kalkylbladet i Geogebra, markera dem och välj *Envariabelanalys* och "Visa statistik". Där står
+
+$$ \\bar{x} = \\frac{1\\,203}{6} = 200{,}5\\ \\mathrm{g} $$
+
+$$ s = 3{,}271\\ldots\\ \\mathrm{g} \\approx 3{,}3\\ \\mathrm{g} $$
+
+(Vid $\\sigma$ står $2{,}986\\ldots$, men det värdet gäller bara om alla påsar hade vägts.)
+
+**Svar:** 3,3 g`,
+        },
+        {
+            level: 1,
+            question: `Prickdiagrammen visar tre datamängder A, B och C med sju värden vardera. Alla tre har medelvärdet 10.
+
+<svg viewBox="0 4 584 292" width="664" height="332" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre prickdiagram A, B och C på var sin tallinje från 0 till 20." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="32" y1="70" x2="570" y2="70" stroke="#0f1620" stroke-width="1.5"/><polygon points="578,70 569,65.5 569,74.5" fill="#0f1620"/><line x1="40" y1="70" x2="40" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="40" y="90" font-size="12" text-anchor="middle" fill="#0f1620">0</text><line x1="66" y1="70" x2="66" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="92" y1="70" x2="92" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="92" y="90" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="118" y1="70" x2="118" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="144" y1="70" x2="144" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="144" y="90" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="170" y1="70" x2="170" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="196" y1="70" x2="196" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="196" y="90" font-size="12" text-anchor="middle" fill="#0f1620">6</text><line x1="222" y1="70" x2="222" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="248" y1="70" x2="248" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="248" y="90" font-size="12" text-anchor="middle" fill="#0f1620">8</text><line x1="274" y1="70" x2="274" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="300" y1="70" x2="300" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="300" y="90" font-size="12" text-anchor="middle" fill="#0f1620">10</text><line x1="326" y1="70" x2="326" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="352" y1="70" x2="352" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="352" y="90" font-size="12" text-anchor="middle" fill="#0f1620">12</text><line x1="378" y1="70" x2="378" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="404" y1="70" x2="404" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="404" y="90" font-size="12" text-anchor="middle" fill="#0f1620">14</text><line x1="430" y1="70" x2="430" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="456" y1="70" x2="456" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="456" y="90" font-size="12" text-anchor="middle" fill="#0f1620">16</text><line x1="482" y1="70" x2="482" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="508" y1="70" x2="508" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="508" y="90" font-size="12" text-anchor="middle" fill="#0f1620">18</text><line x1="534" y1="70" x2="534" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="560" y1="70" x2="560" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="560" y="90" font-size="12" text-anchor="middle" fill="#0f1620">20</text><circle cx="222" cy="62.5" r="5.5" fill="#c8324a"/><circle cx="248" cy="62.5" r="5.5" fill="#c8324a"/><circle cx="274" cy="62.5" r="5.5" fill="#c8324a"/><circle cx="300" cy="62.5" r="5.5" fill="#c8324a"/><circle cx="326" cy="62.5" r="5.5" fill="#c8324a"/><circle cx="352" cy="62.5" r="5.5" fill="#c8324a"/><circle cx="378" cy="62.5" r="5.5" fill="#c8324a"/><text x="12" y="64" font-size="15" font-weight="700" text-anchor="middle" fill="#0f1620">A</text><line x1="32" y1="170" x2="570" y2="170" stroke="#0f1620" stroke-width="1.5"/><polygon points="578,170 569,165.5 569,174.5" fill="#0f1620"/><line x1="40" y1="170" x2="40" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="40" y="190" font-size="12" text-anchor="middle" fill="#0f1620">0</text><line x1="66" y1="170" x2="66" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="92" y1="170" x2="92" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="92" y="190" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="118" y1="170" x2="118" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="144" y1="170" x2="144" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="144" y="190" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="170" y1="170" x2="170" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="196" y1="170" x2="196" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="196" y="190" font-size="12" text-anchor="middle" fill="#0f1620">6</text><line x1="222" y1="170" x2="222" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="248" y1="170" x2="248" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="248" y="190" font-size="12" text-anchor="middle" fill="#0f1620">8</text><line x1="274" y1="170" x2="274" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="300" y1="170" x2="300" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="300" y="190" font-size="12" text-anchor="middle" fill="#0f1620">10</text><line x1="326" y1="170" x2="326" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="352" y1="170" x2="352" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="352" y="190" font-size="12" text-anchor="middle" fill="#0f1620">12</text><line x1="378" y1="170" x2="378" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="404" y1="170" x2="404" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="404" y="190" font-size="12" text-anchor="middle" fill="#0f1620">14</text><line x1="430" y1="170" x2="430" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="456" y1="170" x2="456" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="456" y="190" font-size="12" text-anchor="middle" fill="#0f1620">16</text><line x1="482" y1="170" x2="482" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="508" y1="170" x2="508" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="508" y="190" font-size="12" text-anchor="middle" fill="#0f1620">18</text><line x1="534" y1="170" x2="534" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="560" y1="170" x2="560" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="560" y="190" font-size="12" text-anchor="middle" fill="#0f1620">20</text><circle cx="274" cy="162.5" r="5.5" fill="#c8324a"/><circle cx="300" cy="162.5" r="5.5" fill="#c8324a"/><circle cx="300" cy="150" r="5.5" fill="#c8324a"/><circle cx="300" cy="137.5" r="5.5" fill="#c8324a"/><circle cx="300" cy="125" r="5.5" fill="#c8324a"/><circle cx="300" cy="112.5" r="5.5" fill="#c8324a"/><circle cx="326" cy="162.5" r="5.5" fill="#c8324a"/><text x="12" y="164" font-size="15" font-weight="700" text-anchor="middle" fill="#0f1620">B</text><line x1="32" y1="270" x2="570" y2="270" stroke="#0f1620" stroke-width="1.5"/><polygon points="578,270 569,265.5 569,274.5" fill="#0f1620"/><line x1="40" y1="270" x2="40" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="40" y="290" font-size="12" text-anchor="middle" fill="#0f1620">0</text><line x1="66" y1="270" x2="66" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="92" y1="270" x2="92" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="92" y="290" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="118" y1="270" x2="118" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="144" y1="270" x2="144" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="144" y="290" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="170" y1="270" x2="170" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="196" y1="270" x2="196" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="196" y="290" font-size="12" text-anchor="middle" fill="#0f1620">6</text><line x1="222" y1="270" x2="222" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="248" y1="270" x2="248" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="248" y="290" font-size="12" text-anchor="middle" fill="#0f1620">8</text><line x1="274" y1="270" x2="274" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="300" y1="270" x2="300" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="300" y="290" font-size="12" text-anchor="middle" fill="#0f1620">10</text><line x1="326" y1="270" x2="326" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="352" y1="270" x2="352" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="352" y="290" font-size="12" text-anchor="middle" fill="#0f1620">12</text><line x1="378" y1="270" x2="378" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="404" y1="270" x2="404" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="404" y="290" font-size="12" text-anchor="middle" fill="#0f1620">14</text><line x1="430" y1="270" x2="430" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="456" y1="270" x2="456" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="456" y="290" font-size="12" text-anchor="middle" fill="#0f1620">16</text><line x1="482" y1="270" x2="482" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="508" y1="270" x2="508" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="508" y="290" font-size="12" text-anchor="middle" fill="#0f1620">18</text><line x1="534" y1="270" x2="534" y2="274" stroke="#0f1620" stroke-width="1.2"/><line x1="560" y1="270" x2="560" y2="276" stroke="#0f1620" stroke-width="1.2"/><text x="560" y="290" font-size="12" text-anchor="middle" fill="#0f1620">20</text><circle cx="92" cy="262.5" r="5.5" fill="#c8324a"/><circle cx="144" cy="262.5" r="5.5" fill="#c8324a"/><circle cx="222" cy="262.5" r="5.5" fill="#c8324a"/><circle cx="300" cy="262.5" r="5.5" fill="#c8324a"/><circle cx="378" cy="262.5" r="5.5" fill="#c8324a"/><circle cx="456" cy="262.5" r="5.5" fill="#c8324a"/><circle cx="508" cy="262.5" r="5.5" fill="#c8324a"/><text x="12" y="264" font-size="15" font-weight="700" text-anchor="middle" fill="#0f1620">C</text></svg>
+
+Ordna datamängderna efter standardavvikelse, från minst till störst.`,
+            choices: [
+                `A, B, C`,
+                `C, A, B`,
+                `B, C, A`,
+                `B, A, C`,
+            ],
+            correct: 3,
+            solution: `Standardavvikelsen anger hur mycket värdena i genomsnitt avviker från medelvärdet 10. Vi ser i diagrammen hur långt från 10 prickarna ligger.
+
+- **B:** fem värden ligger på 10 och de två övriga bara 1 steg ifrån. Spridningen är mycket liten.
+- **A:** värdena ligger jämnt utspridda från 7 till 13, som mest 3 steg från 10.
+- **C:** värdena ligger från 2 till 18, som mest 8 steg från 10. Spridningen är störst.
+
+(Med digitalt verktyg blir $\\sigma$ ungefär 0,5 för B, 2 för A och 5,6 för C.)
+
+**Svar:** B, A, C`,
+        },
+        {
+            level: 1,
+            question: `Ska standardavvikelsen betecknas $\\sigma$ eller $s$ i undersökningarna nedan? Motivera.<br>a) En tränare mäter hur högt alla 14 spelare i hennes basketlag kan hoppa, för att beskriva just det laget.<br>b) Ett företag frågar 800 slumpvis valda svenskar hur många timmar de sover per natt, för att uttala sig om alla svenskar.<br>c) En skola registrerar hur många dagar varje elev på skolan har varit frånvarande under läsåret.`,
+            solution: `Avgörande är om alla i den grupp man vill beskriva undersöks (totalundersökning, $\\sigma$) eller bara en del av den (stickprovsundersökning, $s$).
+
+**a)** Tränaren vill beskriva sitt eget lag och mäter alla 14 spelare. Det är en totalundersökning.
+
+**Svar:** $\\sigma$
+
+**b)** Företaget vill uttala sig om alla svenskar men frågar bara 800 av dem. Det är en stickprovsundersökning.
+
+**Svar:** $s$
+
+**c)** Skolan registrerar frånvaron för varje elev på skolan, alltså hela gruppen. Det är en totalundersökning.
+
+**Svar:** $\\sigma$`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Ett fotbollslag spelade 20 matcher under en säsong. Tabellen visar hur många mål laget gjorde per match.
+
+| Antal mål | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Antal matcher | 3 | 5 | 6 | 4 | 2 |
+
+a) Beräkna medelvärdet för antalet mål per match.<br>b) Beräkna standardavvikelsen. Svara med två decimaler.`,
+            answer: { value: 1.19, unit: 'mål', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 1.85, unit: 'mål', tol: 0.01, etikett: 'medelvärde' },
+                { del: 'b', value: 1.19, unit: 'mål', tol: 0.01, etikett: 'standardavvikelse' },
+            ],
+            solution: `**a)** Varje antal mål ska räknas så många gånger som tabellen anger. Summan av alla mål delas med antalet matcher:
+
+$$ \\bar{x} = \\frac{0 \\cdot 3 + 1 \\cdot 5 + 2 \\cdot 6 + 3 \\cdot 4 + 4 \\cdot 2}{20} = \\frac{0 + 5 + 12 + 12 + 8}{20} = \\frac{37}{20} = 1{,}85 $$
+
+**Svar:** 1,85 mål per match
+
+**b)** Alla matcher under säsongen ingår, så det är en totalundersökning och vi läser av $\\sigma$.
+
+I Geogebra skrivs antalet mål i kolumn A och antalet matcher i kolumn B. Markera båda kolumnerna, välj *Envariabelanalys* och sedan "Data med frekvens", så räknar Geogebra varje värde så många gånger som frekvensen anger. Under "Visa statistik" står
+
+$$ \\sigma = 1{,}194\\ldots \\approx 1{,}19 $$
+
+Rimligt? Målen ligger mellan 0 och 4 med medelvärdet 1,85, så avvikelserna är som mest drygt 2. Ett genomsnitt kring 1 stämmer.
+
+**Svar:** 1,19 mål`,
+        },
+        {
+            level: 2,
+            question: `Två maskiner fyller flaskor som ska innehålla 500 ml. Från varje maskin väljs åtta flaskor ut slumpvis, och innehållet mäts.
+
+| Flaska | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Maskin A (ml) | 502 | 498 | 505 | 496 | 501 | 499 | 502 | 497 |
+| Maskin B (ml) | 500 | 501 | 499 | 502 | 500 | 498 | 501 | 499 |
+
+a) Beräkna standardavvikelsen för maskin A.<br>b) Beräkna standardavvikelsen för maskin B.<br>c) Båda maskinerna har medelvärdet 500 ml. Vilken maskin fyller flaskorna jämnast? Motivera.<br>Svara i ml med en decimal.`,
+            answer: { value: 3.0, unit: 'ml', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 3.0, unit: 'ml', tol: 0.02, etikett: '$s_A =$' },
+                { del: 'b', value: 1.3, unit: 'ml', tol: 0.02, etikett: '$s_B =$' },
+                { del: 'c' },
+            ],
+            solution: `Bara åtta av alla flaskor från varje maskin mäts. Det är stickprov, så standardavvikelsen läses av vid $s$.
+
+**a)** Skriv in maskin A:s åtta värden i kalkylbladet i Geogebra, markera dem och välj *Envariabelanalys* och "Visa statistik":
+
+$$ s_A = 3{,}023\\ldots\\ \\mathrm{ml} \\approx 3{,}0\\ \\mathrm{ml} $$
+
+**Svar:** 3,0 ml
+
+**b)** På samma sätt med maskin B:s värden:
+
+$$ s_B = 1{,}309\\ldots\\ \\mathrm{ml} \\approx 1{,}3\\ \\mathrm{ml} $$
+
+**Svar:** 1,3 ml
+
+**c)** Medelvärdet är detsamma, så skillnaden ligger i spridningen. Maskin B har mindre än halva standardavvikelsen jämfört med maskin A. Flaskorna från B avviker alltså i genomsnitt mindre från 500 ml. Det syns också i tabellen: B:s värden ligger mellan 498 och 502 ml, A:s mellan 496 och 505 ml.
+
+**Svar:** Maskin B, eftersom dess standardavvikelse är mindre.`,
+        },
+        {
+            level: 2,
+            question: `Sex vänner skrev upp hur många minuter de lade på läxor en kväll: 18, 21, 22, 24, 25 och 47.<br>a) Beräkna standardavvikelsen för alla sex värdena.<br>b) Beräkna standardavvikelsen när värdet 47 har tagits bort.<br>c) Förklara varför ett enda värde kan påverka standardavvikelsen så mycket.<br>Svara i minuter med en decimal.`,
+            answer: { value: 9.6, unit: 'min', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 9.6, unit: 'min', tol: 0.02, etikett: 'alla sex' },
+                { del: 'b', value: 2.4, unit: 'min', tol: 0.02, etikett: 'utan 47' },
+                { del: 'c' },
+            ],
+            solution: `Vännerna beskriver bara sig själva, så det är en totalundersökning och vi läser av $\\sigma$.
+
+**a)** Med alla sex värdena i Geogebra (*Envariabelanalys*, "Visa statistik"):
+
+$$ \\bar{x} = \\frac{157}{6} = 26{,}166\\ldots $$
+
+$$ \\sigma = 9{,}581\\ldots \\approx 9{,}6 $$
+
+**Svar:** 9,6 minuter
+
+**b)** Utan värdet 47:
+
+$$ \\bar{x} = \\frac{110}{5} = 22 $$
+
+$$ \\sigma = 2{,}449\\ldots \\approx 2{,}4 $$
+
+**Svar:** 2,4 minuter
+
+**c)** Standardavvikelsen mäter hur långt värdena i genomsnitt ligger från medelvärdet. Värdet 47 ligger 25 minuter över medelvärdet 22 för de övriga fem, medan de andra värdena ligger som mest 4 minuter ifrån. Det avvikande värdet drar dessutom upp medelvärdet, så att alla de andra värdena hamnar längre ifrån det. Eftersom avvikelserna kvadreras i beräkningen väger en stor avvikelse extra tungt.
+
+**Svar:** Värdet 47 avviker mycket mer än de andra från medelvärdet, och stora avvikelser väger tungt i standardavvikelsen.`,
+        },
+        {
+            level: 2,
+            question: `Stapeldiagrammet visar resultatet på ett glosprov med 10 frågor för alla 25 elever i en klass.
+
+<svg viewBox="20 4 498 292" width="664" height="389" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Stapeldiagram över antal rätt på ett glosprov." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="56" y1="224" x2="496" y2="224" stroke="#cbbfa8" stroke-width="0.8"/><text x="48" y="228.5" font-size="13" text-anchor="end" fill="#0f1620">1</text><line x1="52" y1="224" x2="56" y2="224" stroke="#0f1620" stroke-width="1.2"/><line x1="56" y1="198" x2="496" y2="198" stroke="#cbbfa8" stroke-width="0.8"/><text x="48" y="202.5" font-size="13" text-anchor="end" fill="#0f1620">2</text><line x1="52" y1="198" x2="56" y2="198" stroke="#0f1620" stroke-width="1.2"/><line x1="56" y1="172" x2="496" y2="172" stroke="#cbbfa8" stroke-width="0.8"/><text x="48" y="176.5" font-size="13" text-anchor="end" fill="#0f1620">3</text><line x1="52" y1="172" x2="56" y2="172" stroke="#0f1620" stroke-width="1.2"/><line x1="56" y1="146" x2="496" y2="146" stroke="#cbbfa8" stroke-width="0.8"/><text x="48" y="150.5" font-size="13" text-anchor="end" fill="#0f1620">4</text><line x1="52" y1="146" x2="56" y2="146" stroke="#0f1620" stroke-width="1.2"/><line x1="56" y1="120" x2="496" y2="120" stroke="#cbbfa8" stroke-width="0.8"/><text x="48" y="124.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><line x1="52" y1="120" x2="56" y2="120" stroke="#0f1620" stroke-width="1.2"/><line x1="56" y1="94" x2="496" y2="94" stroke="#cbbfa8" stroke-width="0.8"/><text x="48" y="98.5" font-size="13" text-anchor="end" fill="#0f1620">6</text><line x1="52" y1="94" x2="56" y2="94" stroke="#0f1620" stroke-width="1.2"/><line x1="56" y1="68" x2="496" y2="68" stroke="#cbbfa8" stroke-width="0.8"/><text x="48" y="72.5" font-size="13" text-anchor="end" fill="#0f1620">7</text><line x1="52" y1="68" x2="56" y2="68" stroke="#0f1620" stroke-width="1.2"/><line x1="56" y1="42" x2="496" y2="42" stroke="#cbbfa8" stroke-width="0.8"/><text x="48" y="46.5" font-size="13" text-anchor="end" fill="#0f1620">8</text><line x1="52" y1="42" x2="56" y2="42" stroke="#0f1620" stroke-width="1.2"/><rect x="74" y="224" width="44" height="26" fill="#2f5fa8" fill-opacity="0.85" stroke="#0f1620" stroke-width="1"/><text x="96" y="269" font-size="13" text-anchor="middle" fill="#0f1620">4</text><rect x="134" y="198" width="44" height="52" fill="#2f5fa8" fill-opacity="0.85" stroke="#0f1620" stroke-width="1"/><text x="156" y="269" font-size="13" text-anchor="middle" fill="#0f1620">5</text><rect x="194" y="146" width="44" height="104" fill="#2f5fa8" fill-opacity="0.85" stroke="#0f1620" stroke-width="1"/><text x="216" y="269" font-size="13" text-anchor="middle" fill="#0f1620">6</text><rect x="254" y="94" width="44" height="156" fill="#2f5fa8" fill-opacity="0.85" stroke="#0f1620" stroke-width="1"/><text x="276" y="269" font-size="13" text-anchor="middle" fill="#0f1620">7</text><rect x="314" y="68" width="44" height="182" fill="#2f5fa8" fill-opacity="0.85" stroke="#0f1620" stroke-width="1"/><text x="336" y="269" font-size="13" text-anchor="middle" fill="#0f1620">8</text><rect x="374" y="172" width="44" height="78" fill="#2f5fa8" fill-opacity="0.85" stroke="#0f1620" stroke-width="1"/><text x="396" y="269" font-size="13" text-anchor="middle" fill="#0f1620">9</text><rect x="434" y="198" width="44" height="52" fill="#2f5fa8" fill-opacity="0.85" stroke="#0f1620" stroke-width="1"/><text x="456" y="269" font-size="13" text-anchor="middle" fill="#0f1620">10</text><text x="48" y="254.5" font-size="13" text-anchor="end" fill="#0f1620">0</text><line x1="56" y1="250" x2="506" y2="250" stroke="#0f1620" stroke-width="1.6"/><polygon points="515,250 506,245.5 506,254.5" fill="#0f1620"/><line x1="56" y1="250" x2="56" y2="20" stroke="#0f1620" stroke-width="1.6"/><polygon points="56,11 51.5,20 60.5,20" fill="#0f1620"/><text x="68" y="19" font-size="13" text-anchor="start" fill="#0f1620">Antal elever</text><text x="515" y="290" font-size="13" text-anchor="end" fill="#0f1620">Antal rätt</text></svg>
+
+a) Bestäm medelvärdet för antalet rätt.<br>b) Bestäm standardavvikelsen. Svara med två decimaler.`,
+            answer: { value: 1.49, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 7.32, unit: 'rätt', tol: 0.005, etikett: 'medelvärde' },
+                { del: 'b', value: 1.49, unit: 'rätt', tol: 0.01, etikett: 'standardavvikelse' },
+            ],
+            solution: `Vi läser av staplarnas höjd, det vill säga hur många elever som fick varje antal rätt:
+
+| Antal rätt | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|
+| Antal elever | 1 | 2 | 4 | 6 | 7 | 3 | 2 |
+
+Kontroll: $1 + 2 + 4 + 6 + 7 + 3 + 2 = 25$ elever.
+
+**a)** Varje antal rätt räknas så många gånger som antalet elever anger:
+
+$$ \\bar{x} = \\frac{4 \\cdot 1 + 5 \\cdot 2 + 6 \\cdot 4 + 7 \\cdot 6 + 8 \\cdot 7 + 9 \\cdot 3 + 10 \\cdot 2}{25} = \\frac{183}{25} = 7{,}32 $$
+
+**Svar:** 7,32 rätt
+
+**b)** Alla elever i klassen ingår, så det är en totalundersökning och vi läser av $\\sigma$. I Geogebra skrivs antalet rätt i kolumn A och antalet elever i kolumn B. Markera båda kolumnerna och välj *Envariabelanalys* med "Data med frekvens" och sedan "Visa statistik":
+
+$$ \\sigma = 1{,}489\\ldots \\approx 1{,}49 $$
+
+Rimligt? De flesta elever fick 6, 7 eller 8 rätt, alltså ungefär ett steg från medelvärdet, och några ligger längre ifrån. En standardavvikelse på knappt 1,5 stämmer.
+
+**Svar:** 1,49 rätt`,
+        },
+        {
+            level: 2,
+            question: `Betrakta talen 2, 6 och 10.<br>a) Beräkna $\\sigma$.&emsp;&emsp;b) Beräkna $s$.<br>c) Använd formlerna för $\\sigma$ och $s$ och förklara varför $s$ alltid blir större än $\\sigma$ för samma värden, så länge alla värden inte är lika.<br>Svara med två decimaler.`,
+            answer: { value: 4, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 3.27, unit: '', tol: 0.01, etikett: '$\\sigma =$' },
+                { del: 'b', value: 4, unit: '', tol: 0.01, etikett: '$s =$' },
+                { del: 'c' },
+            ],
+            solution: `Medelvärdet är
+
+$$ \\bar{x} = \\frac{2 + 6 + 10}{3} = \\frac{18}{3} = 6 $$
+
+Avvikelserna från medelvärdet är $2 - 6 = -4$, $6 - 6 = 0$ och $10 - 6 = 4$. Summan av deras kvadrater är
+
+$$ (-4)^2 + 0^2 + 4^2 = 16 + 0 + 16 = 32 $$
+
+**a)** Vid totalundersökning delas summan med antalet värden, $n = 3$:
+
+$$ \\sigma = \\sqrt{\\frac{32}{3}} = 3{,}265\\ldots \\approx 3{,}27 $$
+
+**Svar:** 3,27
+
+**b)** Vid stickprov delas summan med $n - 1 = 2$:
+
+$$ s = \\sqrt{\\frac{32}{2}} = \\sqrt{16} = 4 $$
+
+**Svar:** 4,00
+
+**c)** Under rottecknet står samma summa av kvadrerade avvikelser i båda formlerna. Den enda skillnaden är nämnaren: $n$ för $\\sigma$ och $n - 1$ för $s$. Eftersom $n - 1 < n$ blir kvoten större när summan delas med $n - 1$, och då blir också roten ur kvoten större. Är alla värden lika blir summan 0, och då är både $\\sigma$ och $s$ lika med 0.
+
+**Svar:** Nämnaren $n - 1$ är mindre än $n$, så samma summa ger en större kvot och därmed en större standardavvikelse.`,
+        },
+        {
+            level: 2,
+            question: `De fem talen 12, 15, $x$, 18 och 20 har medelvärdet 16.<br>a) Bestäm $x$.<br>b) Bestäm standardavvikelsen $\\sigma$ för de fem talen. Svara med två decimaler.`,
+            answer: { value: 2.76, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 15, unit: '', tol: 0, etikett: '$x =$' },
+                { del: 'b', value: 2.76, unit: '', tol: 0.01, etikett: '$\\sigma =$' },
+            ],
+            solution: `**a)** Medelvärdet är summan av talen delad med antalet tal. Det ger ekvationen
+
+$$ \\frac{12 + 15 + x + 18 + 20}{5} = 16 $$
+
+Multiplicera båda led med 5:
+
+$$ 65 + x = 80 $$
+
+Subtrahera 65 från båda led:
+
+$$ x = 15 $$
+
+**Svar:** $x = 15$
+
+**b)** Datamängden är nu 12, 15, 15, 18 och 20. Skriv in talen i kalkylbladet i Geogebra, markera dem och välj *Envariabelanalys* och "Visa statistik". Det framgår inte att talen är ett stickprov, så vi läser av vid $\\sigma$:
+
+$$ \\sigma = 2{,}756\\ldots \\approx 2{,}76 $$
+
+Rimligt? Avvikelserna från medelvärdet 16 är $-4$, $-1$, $-1$, $2$ och $4$. Några är små och den största är 4, så en standardavvikelse på knappt 3 stämmer.
+
+**Svar:** 2,76`,
+        },
+        {
+            level: 2,
+            question: `Ett bibliotek räknade antalet besökare under tio öppetdagar i mars:
+
+| Dag | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Besökare | 131 | 145 | 151 | 128 | 160 | 139 | 147 | 172 | 136 | 141 |
+
+Biblioteket vill beskriva just de här tio dagarna.<br>a) Bestäm medelvärdet och standardavvikelsen för antalet besökare. Svara med en decimal.<br>b) Hur många av dagarna hade ett antal besökare som avviker högst en standardavvikelse från medelvärdet?`,
+            answer: { value: 6, unit: 'dagar', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 145, unit: 'besökare', tol: 0.05, etikett: 'medelvärde' },
+                { del: 'a', value: 12.7, unit: 'besökare', tol: 0.02, etikett: 'standardavvikelse' },
+                { del: 'b', value: 6, unit: 'dagar', tol: 0 },
+            ],
+            solution: `**a)** Alla de tio dagar som ska beskrivas ingår, så det är en totalundersökning och vi läser av $\\sigma$. Skriv in de tio värdena i kalkylbladet i Geogebra, markera dem och välj *Envariabelanalys* och "Visa statistik":
+
+$$ \\bar{x} = \\frac{1\\,450}{10} = 145{,}0 $$
+
+$$ \\sigma = 12{,}696\\ldots \\approx 12{,}7 $$
+
+**Svar:** Medelvärdet är 145,0 besökare och standardavvikelsen 12,7 besökare.
+
+**b)** Ett värde som avviker högst en standardavvikelse från medelvärdet ligger mellan $\\bar{x} - \\sigma$ och $\\bar{x} + \\sigma$:
+
+$$ \\bar{x} - \\sigma = 145 - 12{,}696\\ldots = 132{,}3\\ldots $$
+
+$$ \\bar{x} + \\sigma = 145 + 12{,}696\\ldots = 157{,}6\\ldots $$
+
+Vi går igenom tabellen. Värdena 136, 139, 141, 145, 147 och 151 ligger i intervallet. Värdena 128 och 131 ligger under det, och 160 och 172 ligger över det.
+
+**Svar:** 6 dagar`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Under en vecka i april mättes temperaturen klockan 12 varje dag. Medelvärdet var $12{,}0\\ ^\\circ\\mathrm{C}$ och standardavvikelsen $\\sigma = 3{,}5\\ ^\\circ\\mathrm{C}$.<br>En temperatur $C$ i grader Celsius omvandlas till grader Fahrenheit $F$ med $F = 1{,}8 \\cdot C + 32$. Bestäm för veckans temperaturer i grader Fahrenheit<br>a) medelvärdet&emsp;&emsp;b) standardavvikelsen.<br>Motivera dina svar.`,
+            answer: { value: 6.3, unit: '°F', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 53.6, unit: '°F', tol: 0.01, etikett: 'medelvärde' },
+                { del: 'b', value: 6.3, unit: '°F', tol: 0.02, etikett: 'standardavvikelse' },
+            ],
+            solution: `Kalla de sju temperaturerna i grader Celsius $C_1, C_2, \\ldots, C_7$ med medelvärdet $\\bar{C} = 12{,}0$. I grader Fahrenheit blir de $F_i = 1{,}8 \\cdot C_i + 32$.
+
+**a)** Summan av alla $F_i$ är $1{,}8$ gånger summan av alla $C_i$ plus $7 \\cdot 32$. Delat med 7 ger det
+
+$$ \\bar{F} = 1{,}8 \\cdot \\bar{C} + 32 = 1{,}8 \\cdot 12{,}0 + 32 = 53{,}6 $$
+
+**Svar:** $53{,}6\\ ^\\circ\\mathrm{F}$
+
+**b)** Standardavvikelsen bygger bara på avvikelserna från medelvärdet. För varje dag är avvikelsen i grader Fahrenheit
+
+$$ F_i - \\bar{F} = (1{,}8 \\cdot C_i + 32) - (1{,}8 \\cdot \\bar{C} + 32) = 1{,}8 \\cdot (C_i - \\bar{C}) $$
+
+Tillägget 32 flyttar alla värden och medelvärdet lika mycket och tar därför ut sig. Faktorn 1,8 gör däremot varje avvikelse 1,8 gånger så stor. Då blir varje kvadrerad avvikelse $1{,}8^2$ gånger så stor, och när roten dras ur blir standardavvikelsen 1,8 gånger så stor:
+
+$$ \\sigma_F = \\sqrt{\\frac{1{,}8^2 \\cdot \\left((C_1 - \\bar{C})^2 + \\ldots + (C_7 - \\bar{C})^2\\right)}{7}} = 1{,}8 \\cdot \\sigma_C $$
+
+$$ \\sigma_F = 1{,}8 \\cdot 3{,}5 = 6{,}3 $$
+
+Rimligt? Ett steg på en grad Celsius motsvarar 1,8 grader Fahrenheit, så spridningen ska bli större i grader Fahrenheit men inte påverkas av att skalan börjar på 32.
+
+**Svar:** $6{,}3\\ ^\\circ\\mathrm{F}$`,
+        },
+        {
+            level: 3,
+            question: `a) Ge ett exempel på fyra heltal som har medelvärdet 6 och standardavvikelsen $\\sigma = 2$. Visa att ditt exempel uppfyller båda villkoren.<br>b) Förklara varför det är omöjligt att välja fyra tal med medelvärdet 6 och $\\sigma = 2$ om alla fyra talen ska ligga från och med 5 till och med 7.`,
+            solution: `**a)** Standardavvikelsen bygger på de kvadrerade avvikelserna från medelvärdet. Om alla fyra tal avviker exakt 2 från medelvärdet 6 blir varje kvadrerad avvikelse 4, och då blir $\\sigma = \\sqrt{4} = 2$. För att medelvärdet ska bli 6 tar vi två tal 2 under och två tal 2 över: 4, 4, 8 och 8.
+
+Kontroll av medelvärdet:
+
+$$ \\bar{x} = \\frac{4 + 4 + 8 + 8}{4} = \\frac{24}{4} = 6 $$
+
+Avvikelserna är $-2$, $-2$, $2$ och $2$. Standardavvikelsen:
+
+$$ \\sigma = \\sqrt{\\frac{(-2)^2 + (-2)^2 + 2^2 + 2^2}{4}} = \\sqrt{\\frac{16}{4}} = \\sqrt{4} = 2 $$
+
+**Svar:** Till exempel 4, 4, 8 och 8.
+
+**b)** Ligger alla fyra talen från 5 till 7 och medelvärdet är 6, kan inget tal avvika mer än 1 från medelvärdet. Varje kvadrerad avvikelse är då högst $1^2 = 1$. Medelvärdet av de fyra kvadrerade avvikelserna blir därför högst 1, och standardavvikelsen högst
+
+$$ \\sigma \\leq \\sqrt{1} = 1 $$
+
+Standardavvikelsen kan alltså aldrig bli 2.
+
+**Svar:** Inget tal kan avvika mer än 1 från medelvärdet, så $\\sigma$ blir högst 1.`,
+        },
+        {
+            level: 3,
+            question: `En datamängd består av talen 2, 5, 8, 11 och ett femte tal $x$.<br>Bestäm $x$ så att standardavvikelsen $\\sigma$ för de fem talen blir så liten som möjligt. Bestäm också den minsta standardavvikelsen.`,
+            answer: { value: 6.5, unit: '', tol: 0.01 },
+            delsvar: [
+                { etikett: '$x =$', value: 6.5, unit: '', tol: 0.01 },
+                { etikett: 'minsta $\\sigma$', value: 3, unit: '', tol: 0.01 },
+            ],
+            solution: `**Undersökning med digitalt verktyg.** Vi beräknar $\\sigma$ i Geogebra för några värden på $x$:
+
+| $x$ | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|
+| $\\sigma$ | 3,162 | 3,059 | 3,007 | 3,007 | 3,059 | 3,162 |
+
+Värdena är symmetriska: $x = 6$ och $x = 7$ ger samma $\\sigma$, liksom $x = 5$ och $x = 8$.
+
+**Varför finns ett minsta värde mitt emellan?** Medelvärdet är $\\bar{x} = \\dfrac{26 + x}{5}$, och varje avvikelse, till exempel $2 - \\dfrac{26 + x}{5}$, är ett förstagradsuttryck i $x$. När avvikelserna kvadreras och summeras blir $\\sigma^2$ ett andragradsuttryck i $x$ med positiv $x^2$-term. Grafen till $\\sigma^2$ är alltså en parabel med en minimipunkt, och den är symmetrisk kring minimipunkten. Eftersom $x = 6$ och $x = 7$ ger samma värde ligger minimipunkten mitt emellan:
+
+$$ x = \\frac{6 + 7}{2} = 6{,}5 $$
+
+Där är även $\\sigma$ minst, eftersom $\\sigma$ är roten ur $\\sigma^2$.
+
+**Den minsta standardavvikelsen.** Med $x = 6{,}5$ blir medelvärdet
+
+$$ \\bar{x} = \\frac{26 + 6{,}5}{5} = \\frac{32{,}5}{5} = 6{,}5 $$
+
+Det femte talet hamnar alltså precis på medelvärdet. Det är rimligt: talet bidrar då inte med någon egen avvikelse. Avvikelserna är $-4{,}5$, $-1{,}5$, $1{,}5$, $4{,}5$ och $0$:
+
+$$ \\sigma = \\sqrt{\\frac{20{,}25 + 2{,}25 + 2{,}25 + 20{,}25 + 0}{5}} = \\sqrt{\\frac{45}{5}} = \\sqrt{9} = 3 $$
+
+**Svar:** $x = 6{,}5$ ger den minsta standardavvikelsen, $\\sigma = 3$.`,
+        },
+        {
+            level: 3,
+            question: `En datamängd består av nio värden och har standardavvikelsen $\\sigma = 4$. Ett tionde värde, som är exakt lika med datamängdens medelvärde, läggs till.<br>Bestäm standardavvikelsen för de tio värdena. Svara med en decimal.`,
+            answer: { value: 3.8, unit: '', tol: 0.02 },
+            solution: `Vi använder formeln för standardavvikelse vid totalundersökning,
+
+$$ \\sigma = \\sqrt{\\frac{(x_1 - \\bar{x})^2 + (x_2 - \\bar{x})^2 + \\ldots + (x_n - \\bar{x})^2}{n}} $$
+
+Kalla summan av de kvadrerade avvikelserna för de nio värdena $S$. Med $n = 9$ och $\\sigma = 4$ ger formeln
+
+$$ 4 = \\sqrt{\\frac{S}{9}} $$
+
+Kvadrera båda led:
+
+$$ 16 = \\frac{S}{9} $$
+
+Multiplicera båda led med 9:
+
+$$ S = 144 $$
+
+**Det tionde värdet.** Det är lika med medelvärdet, så medelvärdet ändras inte när det läggs till: summan av värdena ökar med $\\bar{x}$ och antalet med 1. Alla nio gamla avvikelser är därför desamma, och det nya värdets avvikelse är $\\bar{x} - \\bar{x} = 0$. Summan av de kvadrerade avvikelserna är fortfarande $S = 144$, men nu delas den med $n = 10$:
+
+$$ \\sigma = \\sqrt{\\frac{144}{10}} = \\sqrt{14{,}4} = 3{,}794\\ldots \\approx 3{,}8 $$
+
+Rimligt? Ett värde utan avvikelse sänker den genomsnittliga avvikelsen, så standardavvikelsen ska bli något mindre än 4.
+
+**Svar:** 3,8`,
+        },
+        {
+            level: 3,
+            question: `För en och samma datamängd med $n$ värden kan både $\\sigma$ och $s$ beräknas.<br>a) Visa att $s = \\sqrt{\\dfrac{n}{n - 1}} \\cdot \\sigma$.<br>b) Hur många värden måste datamängden minst innehålla för att $s$ ska vara mindre än 1 % större än $\\sigma$?`,
+            answer: { value: 51, unit: 'värden' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 51, unit: 'värden', tol: 0 },
+            ],
+            solution: `**a)** Kalla summan av de kvadrerade avvikelserna $S = (x_1 - \\bar{x})^2 + \\ldots + (x_n - \\bar{x})^2$. Formlerna är då
+
+$$ \\sigma = \\sqrt{\\frac{S}{n}} \\qquad s = \\sqrt{\\frac{S}{n - 1}} $$
+
+Kvoten mellan dem är
+
+$$ \\frac{s}{\\sigma} = \\frac{\\sqrt{\\dfrac{S}{n - 1}}}{\\sqrt{\\dfrac{S}{n}}} = \\sqrt{\\frac{S}{n - 1} \\cdot \\frac{n}{S}} = \\sqrt{\\frac{n}{n - 1}} $$
+
+Multiplicera båda led med $\\sigma$:
+
+$$ s = \\sqrt{\\frac{n}{n - 1}} \\cdot \\sigma $$
+
+**Svar:** Sambandet är visat.
+
+**b)** Att $s$ är mindre än 1 % större än $\\sigma$ betyder att $\\dfrac{s}{\\sigma} < 1{,}01$. Med resultatet från a) ger det olikheten
+
+$$ \\sqrt{\\frac{n}{n - 1}} < 1{,}01 $$
+
+Båda led är positiva, så vi kan kvadrera:
+
+$$ \\frac{n}{n - 1} < 1{,}0201 $$
+
+Multiplicera båda led med $n - 1$, som är positivt:
+
+$$ n < 1{,}0201n - 1{,}0201 $$
+
+Subtrahera $n$ och addera $1{,}0201$ i båda led:
+
+$$ 1{,}0201 < 0{,}0201n $$
+
+Dividera båda led med $0{,}0201$:
+
+$$ n > \\frac{1{,}0201}{0{,}0201} \\approx 50{,}75 $$
+
+Det minsta heltal som uppfyller olikheten är 51. Kontroll: $n = 50$ ger $\\sqrt{\\dfrac{50}{49}} \\approx 1{,}0102$, som är för stort, medan $n = 51$ ger $\\sqrt{\\dfrac{51}{50}} \\approx 1{,}0100$, som är mindre än $1{,}01$.
+
+**Svar:** Minst 51 värden.`,
+        },
+        {
+            level: 3,
+            question: `Två lag med åtta spelare vardera tävlade i en frågesport. Prickdiagrammet visar hur många poäng varje spelare fick. Båda lagen har medelvärdet 10 poäng.
+
+<svg viewBox="-4 4 630 192" width="664" height="202" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Prickdiagram över poängen för Lag Röd och Lag Blå." style="display:block;margin:12px auto;max-width:100%;height:auto"><line x1="76" y1="70" x2="614" y2="70" stroke="#0f1620" stroke-width="1.5"/><polygon points="622,70 613,65.5 613,74.5" fill="#0f1620"/><line x1="84" y1="70" x2="84" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="84" y="90" font-size="12" text-anchor="middle" fill="#0f1620">0</text><line x1="110" y1="70" x2="110" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="136" y1="70" x2="136" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="136" y="90" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="162" y1="70" x2="162" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="188" y1="70" x2="188" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="188" y="90" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="214" y1="70" x2="214" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="240" y1="70" x2="240" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="240" y="90" font-size="12" text-anchor="middle" fill="#0f1620">6</text><line x1="266" y1="70" x2="266" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="292" y1="70" x2="292" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="292" y="90" font-size="12" text-anchor="middle" fill="#0f1620">8</text><line x1="318" y1="70" x2="318" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="344" y1="70" x2="344" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="344" y="90" font-size="12" text-anchor="middle" fill="#0f1620">10</text><line x1="370" y1="70" x2="370" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="396" y1="70" x2="396" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="396" y="90" font-size="12" text-anchor="middle" fill="#0f1620">12</text><line x1="422" y1="70" x2="422" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="448" y1="70" x2="448" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="448" y="90" font-size="12" text-anchor="middle" fill="#0f1620">14</text><line x1="474" y1="70" x2="474" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="500" y1="70" x2="500" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="500" y="90" font-size="12" text-anchor="middle" fill="#0f1620">16</text><line x1="526" y1="70" x2="526" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="552" y1="70" x2="552" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="552" y="90" font-size="12" text-anchor="middle" fill="#0f1620">18</text><line x1="578" y1="70" x2="578" y2="74" stroke="#0f1620" stroke-width="1.2"/><line x1="604" y1="70" x2="604" y2="76" stroke="#0f1620" stroke-width="1.2"/><text x="604" y="90" font-size="12" text-anchor="middle" fill="#0f1620">20</text><circle cx="188" cy="62.5" r="5.5" fill="#c8324a"/><circle cx="188" cy="50" r="5.5" fill="#c8324a"/><circle cx="188" cy="37.5" r="5.5" fill="#c8324a"/><circle cx="188" cy="25" r="5.5" fill="#c8324a"/><circle cx="500" cy="62.5" r="5.5" fill="#c8324a"/><circle cx="500" cy="50" r="5.5" fill="#c8324a"/><circle cx="500" cy="37.5" r="5.5" fill="#c8324a"/><circle cx="500" cy="25" r="5.5" fill="#c8324a"/><text x="0" y="64" font-size="15" font-weight="700" text-anchor="start" fill="#0f1620">Lag Röd</text><line x1="76" y1="170" x2="614" y2="170" stroke="#0f1620" stroke-width="1.5"/><polygon points="622,170 613,165.5 613,174.5" fill="#0f1620"/><line x1="84" y1="170" x2="84" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="84" y="190" font-size="12" text-anchor="middle" fill="#0f1620">0</text><line x1="110" y1="170" x2="110" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="136" y1="170" x2="136" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="136" y="190" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="162" y1="170" x2="162" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="188" y1="170" x2="188" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="188" y="190" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="214" y1="170" x2="214" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="240" y1="170" x2="240" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="240" y="190" font-size="12" text-anchor="middle" fill="#0f1620">6</text><line x1="266" y1="170" x2="266" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="292" y1="170" x2="292" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="292" y="190" font-size="12" text-anchor="middle" fill="#0f1620">8</text><line x1="318" y1="170" x2="318" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="344" y1="170" x2="344" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="344" y="190" font-size="12" text-anchor="middle" fill="#0f1620">10</text><line x1="370" y1="170" x2="370" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="396" y1="170" x2="396" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="396" y="190" font-size="12" text-anchor="middle" fill="#0f1620">12</text><line x1="422" y1="170" x2="422" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="448" y1="170" x2="448" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="448" y="190" font-size="12" text-anchor="middle" fill="#0f1620">14</text><line x1="474" y1="170" x2="474" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="500" y1="170" x2="500" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="500" y="190" font-size="12" text-anchor="middle" fill="#0f1620">16</text><line x1="526" y1="170" x2="526" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="552" y1="170" x2="552" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="552" y="190" font-size="12" text-anchor="middle" fill="#0f1620">18</text><line x1="578" y1="170" x2="578" y2="174" stroke="#0f1620" stroke-width="1.2"/><line x1="604" y1="170" x2="604" y2="176" stroke="#0f1620" stroke-width="1.2"/><text x="604" y="190" font-size="12" text-anchor="middle" fill="#0f1620">20</text><circle cx="110" cy="162.5" r="5.5" fill="#2f5fa8"/><circle cx="266" cy="162.5" r="5.5" fill="#2f5fa8"/><circle cx="344" cy="162.5" r="5.5" fill="#2f5fa8"/><circle cx="344" cy="150" r="5.5" fill="#2f5fa8"/><circle cx="344" cy="137.5" r="5.5" fill="#2f5fa8"/><circle cx="344" cy="125" r="5.5" fill="#2f5fa8"/><circle cx="422" cy="162.5" r="5.5" fill="#2f5fa8"/><circle cx="578" cy="162.5" r="5.5" fill="#2f5fa8"/><text x="0" y="164" font-size="15" font-weight="700" text-anchor="start" fill="#0f1620">Lag Blå</text></svg>
+
+Elin påstår: ”Lag Blå har störst standardavvikelse, eftersom poängen där sträcker sig över ett större intervall.”<br>a) Bestäm standardavvikelsen för båda lagen. Svara med en decimal.<br>b) Har Elin rätt? Förklara varför hennes resonemang håller eller inte håller.`,
+            answer: { value: 6, unit: 'poäng', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'poäng', tol: 0.02, etikett: 'Lag Röd' },
+                { del: 'a', value: 4.7, unit: 'poäng', tol: 0.02, etikett: 'Lag Blå' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Ur diagrammet läser vi av poängen. Lag Röd: 4, 4, 4, 4, 16, 16, 16, 16. Lag Blå: 1, 7, 10, 10, 10, 10, 13, 19. Varje lag beskrivs i sin helhet, så vi beräknar $\\sigma$.
+
+Lag Röd: alla åtta spelare avviker exakt 6 poäng från medelvärdet 10:
+
+$$ \\sigma_{\\text{Röd}} = \\sqrt{\\frac{8 \\cdot 6^2}{8}} = \\sqrt{36} = 6 $$
+
+Lag Blå: avvikelserna är $-9$, $-3$, $0$, $0$, $0$, $0$, $3$ och $9$:
+
+$$ \\sigma_{\\text{Blå}} = \\sqrt{\\frac{81 + 9 + 0 + 0 + 0 + 0 + 9 + 81}{8}} = \\sqrt{\\frac{180}{8}} $$
+
+$$ \\sigma_{\\text{Blå}} = \\sqrt{22{,}5} = 4{,}743\\ldots \\approx 4{,}7 $$
+
+(Samma värden fås i Geogebra med *Envariabelanalys* och "Visa statistik".)
+
+**Svar:** Lag Röd 6,0 poäng och Lag Blå 4,7 poäng.
+
+**b)** Elin jämför variationsbredden. Den är $19 - 1 = 18$ poäng för Lag Blå och $16 - 4 = 12$ poäng för Lag Röd, så Lag Blå har störst variationsbredd. Men variationsbredden bygger bara på de två mest extrema värdena. Standardavvikelsen väger in alla värden. I Lag Blå ligger fyra av åtta spelare precis på medelvärdet och två bara 3 poäng ifrån, medan alla spelare i Lag Röd ligger 6 poäng från medelvärdet. I genomsnitt avviker Lag Röds poäng därför mer, och Lag Röd har störst standardavvikelse.
+
+**Svar:** Elin har fel. Lag Röd har störst standardavvikelse, eftersom alla dess värden ligger långt från medelvärdet. Ett stort intervall betyder inte automatiskt en stor standardavvikelse.`,
         },
     ],
 
@@ -150149,7 +155920,7 @@ $$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Mäns längd är normalfördelad med $\\mu = 181$ cm och $\\sigma = 8$ cm. Hur stor andel är mellan 165 cm och 197 cm? Svara i procent med en decimal.`,
             answer: { value: 95.4, unit: '%', tol: 0.1 },
             solution: `165 cm är $\\mu - 2\\sigma$ och 197 cm är $\\mu + 2\\sigma$. Inom två standardavvikelser ligger
@@ -150159,7 +155930,7 @@ $$ 13{,}6 + 34{,}1 + 34{,}1 + 13{,}6 = 95{,}4\\ \\% $$
 **Svar:** 95,4 %`,
         },
         {
-            level: 2,
+            level: 1,
             question: `I Geogebras sannolikhetskalkylator ska du besvara "hur många procent är mindre än 170 cm?". Vilken intervalltyp väljer du?`,
             choices: [
                 `Öppet åt vänster`,
@@ -150168,7 +155939,7 @@ $$ 13{,}6 + 34{,}1 + 34{,}1 + 13{,}6 = 95{,}4\\ \\% $$
                 `Intervallkomplement`,
             ],
             correct: 0,
-            solution: `"Mindre än ett värde" är ett halvöppet intervall åt vänster — knappen "öppet åt vänster" ger $P(X \\leq 170)$.
+            solution: `"Mindre än ett värde" är ett halvöppet intervall åt vänster, så knappen "öppet åt vänster" ger $P(X \\leq 170)$.
 
 ("Öppet åt höger" ger andelen STÖRRE än ett värde; "Intervall" kräver två gränser.)
 
@@ -150176,7 +155947,7 @@ $$ 13{,}6 + 34{,}1 + 34{,}1 + 13{,}6 = 95{,}4\\ \\% $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 1,
             question: `IQ är normalfördelat med $\\mu = 100$ och $\\sigma = 15$. Hur stor andel av befolkningen har IQ över 130? Svara i procent med en decimal.`,
             answer: { value: 2.3, unit: '%', tol: 0.1 },
             solution: `Nyckelinsikten: uttryck gränsen i standardavvikelser från medelvärdet.
@@ -150186,6 +155957,590 @@ $$ 130 = 100 + 2 \\cdot 15 = \\mu + 2\\sigma $$
 Över två standardavvikelser ligger 2,3 % av ett normalfördelat material.
 
 **Svar:** 2,3 %`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Vikten hos äpplena i en skörd är normalfördelad med medelvärdet $\\mu = 150\\ \\mathrm{g}$ och standardavvikelsen $\\sigma = 12\\ \\mathrm{g}$. Hur stor andel av äpplena väger<br>a)&nbsp;mellan 138 g och 174 g&emsp;&emsp;b)&nbsp;mindre än 126 g?<br>Svara i procent med en decimal.`,
+            answer: { value: 81.8, unit: '%', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 81.8, unit: '%', tol: 0.01, etikett: 'mellan 138 g och 174 g' },
+                { del: 'b', value: 2.3, unit: '%', tol: 0.03, etikett: 'mindre än 126 g' },
+            ],
+            solution: `Börja med att räkna ut gränserna en och två standardavvikelser från medelvärdet, åt båda håll:
+
+$$ \\mu - 2\\sigma = 150 - 2 \\cdot 12 = 126 \\qquad \\mu - \\sigma = 150 - 12 = 138 $$
+
+$$ \\mu + \\sigma = 150 + 12 = 162 \\qquad \\mu + 2\\sigma = 150 + 2 \\cdot 12 = 174 $$
+
+**a)** 138 g är $\\mu - \\sigma$ och 174 g är $\\mu + 2\\sigma$. Normalfördelningskurvan ger 34,1 % mellan $\\mu - \\sigma$ och $\\mu$, 34,1 % mellan $\\mu$ och $\\mu + \\sigma$ och 13,6 % mellan $\\mu + \\sigma$ och $\\mu + 2\\sigma$:
+
+$$ 34{,}1\\ \\% + 34{,}1\\ \\% + 13{,}6\\ \\% = 81{,}8\\ \\% $$
+
+**Svar:** 81,8 %
+
+**b)** 126 g är $\\mu - 2\\sigma$. Under två standardavvikelser från medelvärdet ligger 2,3 %.
+
+**Svar:** 2,3 %`,
+        },
+        {
+            level: 1,
+            question: `På ett prov skrev 600 elever. Poängen var normalfördelad med medelvärdet 40 poäng och standardavvikelsen 6 poäng. Ungefär hur många elever fick mellan 40 och 52 poäng?`,
+            answer: { value: 286, unit: 'elever', tol: 0.03 },
+            solution: `Uttryck gränserna i standardavvikelser från medelvärdet:
+
+$$ 40 = \\mu \\qquad 52 = 40 + 2 \\cdot 6 = \\mu + 2\\sigma $$
+
+Mellan $\\mu$ och $\\mu + 2\\sigma$ ligger
+
+$$ 34{,}1\\ \\% + 13{,}6\\ \\% = 47{,}7\\ \\% $$
+
+av eleverna. Andelen gånger antalet elever ger antalet:
+
+$$ 0{,}477 \\cdot 600 \\approx 286 $$
+
+Rimligt: knappt hälften av de 600 eleverna, alltså något under 300.
+
+**Svar:** Cirka 286 elever`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar tre normalfördelningskurvor A, B och C. Vilken av kurvorna har den minsta standardavvikelsen?
+
+<svg viewBox="6 6 296 144" width="511" height="249" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre normalfördelningskurvor A, B och C med olika medelvärden och olika spridning."><line x1="14" y1="130" x2="286" y2="130" stroke="#0f1620" stroke-width="1.4"/><polygon points="294,130 285,126 285,134" fill="#0f1620"/><line x1="20" y1="127" x2="20" y2="133" stroke="#0f1620" stroke-width="1.2"/><text x="20" y="146" font-size="11" text-anchor="middle" fill="#0f1620">0</text><line x1="85" y1="127" x2="85" y2="133" stroke="#0f1620" stroke-width="1.2"/><text x="85" y="146" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="150" y1="127" x2="150" y2="133" stroke="#0f1620" stroke-width="1.2"/><text x="150" y="146" font-size="11" text-anchor="middle" fill="#0f1620">10</text><line x1="215" y1="127" x2="215" y2="133" stroke="#0f1620" stroke-width="1.2"/><text x="215" y="146" font-size="11" text-anchor="middle" fill="#0f1620">15</text><line x1="280" y1="127" x2="280" y2="133" stroke="#0f1620" stroke-width="1.2"/><text x="280" y="146" font-size="11" text-anchor="middle" fill="#0f1620">20</text><path d="M 14.8,129.9 L 16.3,129.9 L 17.8,129.8 L 19.3,129.8 L 20.8,129.7 L 22.3,129.6 L 23.8,129.5 L 25.3,129.4 L 26.7,129.3 L 28.2,129.1 L 29.7,128.8 L 31.2,128.6 L 32.7,128.2 L 34.2,127.8 L 35.7,127.4 L 37.2,126.8 L 38.7,126.2 L 40.2,125.4 L 41.7,124.6 L 43.2,123.6 L 44.7,122.5 L 46.2,121.2 L 47.7,119.8 L 49.2,118.2 L 50.6,116.4 L 52.1,114.5 L 53.6,112.4 L 55.1,110.2 L 56.6,107.8 L 58.1,105.3 L 59.6,102.6 L 61.1,99.8 L 62.6,96.9 L 64.1,94.0 L 65.6,91.0 L 67.1,88.1 L 68.6,85.1 L 70.1,82.3 L 71.6,79.5 L 73.1,77.0 L 74.5,74.6 L 76.0,72.4 L 77.5,70.5 L 79.0,68.9 L 80.5,67.7 L 82.0,66.7 L 83.5,66.2 L 85.0,66.0 L 86.5,66.2 L 88.0,66.7 L 89.5,67.7 L 91.0,68.9 L 92.5,70.5 L 94.0,72.4 L 95.5,74.6 L 96.9,77.0 L 98.4,79.5 L 99.9,82.3 L 101.4,85.1 L 102.9,88.1 L 104.4,91.0 L 105.9,94.0 L 107.4,96.9 L 108.9,99.8 L 110.4,102.6 L 111.9,105.3 L 113.4,107.8 L 114.9,110.2 L 116.4,112.4 L 117.9,114.5 L 119.4,116.4 L 120.8,118.2 L 122.3,119.8 L 123.8,121.2 L 125.3,122.5 L 126.8,123.6 L 128.3,124.6 L 129.8,125.4 L 131.3,126.2 L 132.8,126.8 L 134.3,127.4 L 135.8,127.8 L 137.3,128.2 L 138.8,128.6 L 140.3,128.8 L 141.8,129.1 L 143.3,129.3 L 144.7,129.4 L 146.2,129.5 L 147.7,129.6 L 149.2,129.7 L 150.7,129.8 L 152.2,129.8 L 153.7,129.9 L 155.2,129.9" fill="none" stroke="#2563c9" stroke-width="1.8"/><text x="85" y="59.0" font-size="12" font-weight="600" text-anchor="middle" fill="#2563c9">A</text><path d="M 33.0,129.9 L 34.5,129.9 L 36.0,129.9 L 37.5,129.9 L 39.0,129.9 L 40.5,129.9 L 42.0,129.8 L 43.5,129.8 L 45.0,129.8 L 46.5,129.8 L 48.0,129.7 L 49.5,129.7 L 51.0,129.6 L 52.5,129.6 L 54.0,129.5 L 55.5,129.4 L 57.0,129.4 L 58.5,129.3 L 60.0,129.2 L 61.5,129.1 L 63.0,128.9 L 64.5,128.8 L 66.0,128.6 L 67.5,128.5 L 69.0,128.3 L 70.5,128.1 L 72.0,127.8 L 73.5,127.6 L 75.0,127.3 L 76.5,127.0 L 78.0,126.7 L 79.5,126.3 L 81.0,126.0 L 82.5,125.6 L 84.0,125.1 L 85.5,124.6 L 87.0,124.1 L 88.5,123.6 L 90.0,123.0 L 91.5,122.4 L 93.0,121.8 L 94.5,121.1 L 96.0,120.3 L 97.5,119.6 L 99.0,118.8 L 100.5,118.0 L 102.0,117.1 L 103.5,116.2 L 105.0,115.3 L 106.5,114.3 L 108.0,113.3 L 109.5,112.3 L 111.0,111.3 L 112.5,110.3 L 114.0,109.2 L 115.5,108.1 L 117.0,107.1 L 118.5,106.0 L 120.0,104.9 L 121.5,103.9 L 123.0,102.8 L 124.5,101.8 L 126.0,100.8 L 127.5,99.8 L 129.0,98.8 L 130.5,97.9 L 132.0,97.1 L 133.5,96.2 L 135.0,95.5 L 136.5,94.8 L 138.0,94.1 L 139.5,93.6 L 141.0,93.0 L 142.5,92.6 L 144.0,92.2 L 145.5,92.0 L 147.0,91.8 L 148.5,91.6 L 150.0,91.6 L 151.5,91.6 L 153.0,91.8 L 154.5,92.0 L 156.0,92.2 L 157.5,92.6 L 159.0,93.0 L 160.5,93.6 L 162.0,94.1 L 163.5,94.8 L 165.0,95.5 L 166.5,96.2 L 168.0,97.1 L 169.5,97.9 L 171.0,98.8 L 172.5,99.8 L 174.0,100.8 L 175.5,101.8 L 177.0,102.8 L 178.5,103.9 L 180.0,104.9 L 181.5,106.0 L 183.0,107.1 L 184.5,108.1 L 186.0,109.2 L 187.5,110.3 L 189.0,111.3 L 190.5,112.3 L 192.0,113.3 L 193.5,114.3 L 195.0,115.3 L 196.5,116.2 L 198.0,117.1 L 199.5,118.0 L 201.0,118.8 L 202.5,119.6 L 204.0,120.3 L 205.5,121.1 L 207.0,121.8 L 208.5,122.4 L 210.0,123.0 L 211.5,123.6 L 213.0,124.1 L 214.5,124.6 L 216.0,125.1 L 217.5,125.6 L 219.0,126.0 L 220.5,126.3 L 222.0,126.7 L 223.5,127.0 L 225.0,127.3 L 226.5,127.6 L 228.0,127.8 L 229.5,128.1 L 231.0,128.3 L 232.5,128.5 L 234.0,128.6 L 235.5,128.8 L 237.0,128.9 L 238.5,129.1 L 240.0,129.2 L 241.5,129.3 L 243.0,129.4 L 244.5,129.4 L 246.0,129.5 L 247.5,129.6 L 249.0,129.6 L 250.5,129.7 L 252.0,129.7 L 253.5,129.8 L 255.0,129.8 L 256.5,129.8 L 258.0,129.8 L 259.5,129.9 L 261.0,129.9 L 262.5,129.9 L 264.0,129.9 L 265.5,129.9 L 267.0,129.9" fill="none" stroke="#4a7d3a" stroke-width="1.8"/><text x="150" y="84.6" font-size="12" font-weight="600" text-anchor="middle" fill="#4a7d3a">B</text><path d="M 168.2,129.9 L 169.7,129.8 L 171.2,129.7 L 172.7,129.5 L 174.1,129.3 L 175.6,129.0 L 177.1,128.6 L 178.6,128.1 L 180.1,127.4 L 181.6,126.5 L 183.1,125.3 L 184.5,123.8 L 186.0,122.0 L 187.5,119.7 L 189.0,117.0 L 190.5,113.8 L 192.0,110.0 L 193.5,105.7 L 194.9,100.8 L 196.4,95.4 L 197.9,89.5 L 199.4,83.3 L 200.9,76.8 L 202.4,70.1 L 203.9,63.5 L 205.3,57.1 L 206.8,51.2 L 208.3,45.9 L 209.8,41.4 L 211.3,37.8 L 212.8,35.4 L 214.3,34.2 L 215.7,34.2 L 217.2,35.4 L 218.7,37.8 L 220.2,41.4 L 221.7,45.9 L 223.2,51.2 L 224.7,57.1 L 226.1,63.5 L 227.6,70.1 L 229.1,76.8 L 230.6,83.3 L 232.1,89.5 L 233.6,95.4 L 235.1,100.8 L 236.5,105.7 L 238.0,110.0 L 239.5,113.8 L 241.0,117.0 L 242.5,119.7 L 244.0,122.0 L 245.5,123.8 L 246.9,125.3 L 248.4,126.5 L 249.9,127.4 L 251.4,128.1 L 252.9,128.6 L 254.4,129.0 L 255.9,129.3 L 257.3,129.5 L 258.8,129.7 L 260.3,129.8 L 261.8,129.9" fill="none" stroke="#c8324a" stroke-width="1.8"/><text x="215" y="27.0" font-size="12" font-weight="600" text-anchor="middle" fill="#c8324a">C</text></svg>`,
+            choices: [
+                `Kurva A`,
+                `Kurva B`,
+                `Kurva C`,
+                `Alla tre har samma standardavvikelse`,
+            ],
+            correct: 2,
+            solution: `Standardavvikelsen beskriver spridningen, alltså hur brett värdena ligger utspridda kring medelvärdet. Liten spridning ger en hög och smal kurva, stor spridning ger en låg och bred kurva.
+
+Kurva C är den smalaste och högsta av de tre, så den har minst standardavvikelse. Kurva B är lägst och bredast och har alltså störst standardavvikelse. Var kurvan ligger längs axeln säger bara något om medelvärdet, inte om spridningen.
+
+**Svar:** Kurva C`,
+        },
+        {
+            level: 1,
+            question: `Tiden det tar för eleverna på en skola att springa 400 m är normalfördelad. Figuren visar fördelningen. De lodräta linjerna står vid medelvärdet och vid en och två standardavvikelser från medelvärdet åt båda håll.
+
+<svg viewBox="6 24 328 124" width="567" height="214" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva för löptider med lodräta linjer vid 62, 67, 72, 77 och 82 sekunder."><line x1="14" y1="128" x2="316" y2="128" stroke="#0f1620" stroke-width="1.4"/><polygon points="324,128 315,124 315,132" fill="#0f1620"/><path d="M 24.0,126.9 L 25.5,126.8 L 27.0,126.7 L 28.5,126.6 L 30.0,126.5 L 31.5,126.3 L 33.0,126.2 L 34.5,126.0 L 36.0,125.8 L 37.5,125.6 L 39.0,125.4 L 40.5,125.2 L 42.0,124.9 L 43.5,124.6 L 45.0,124.4 L 46.5,124.1 L 48.0,123.7 L 49.5,123.4 L 51.0,123.0 L 52.5,122.6 L 54.0,122.2 L 55.5,121.7 L 57.0,121.3 L 58.5,120.8 L 60.0,120.2 L 61.5,119.7 L 63.0,119.1 L 64.5,118.4 L 66.0,117.8 L 67.5,117.1 L 69.0,116.3 L 70.5,115.5 L 72.0,114.7 L 73.5,113.9 L 75.0,113.0 L 76.5,112.1 L 78.0,111.1 L 79.5,110.1 L 81.0,109.0 L 82.5,107.9 L 84.0,106.8 L 85.5,105.6 L 87.0,104.3 L 88.5,103.1 L 90.0,101.8 L 91.5,100.4 L 93.0,99.0 L 94.5,97.6 L 96.0,96.1 L 97.5,94.6 L 99.0,93.0 L 100.5,91.4 L 102.0,89.8 L 103.5,88.2 L 105.0,86.5 L 106.5,84.8 L 108.0,83.0 L 109.5,81.3 L 111.0,79.5 L 112.5,77.7 L 114.0,75.9 L 115.5,74.1 L 117.0,72.2 L 118.5,70.4 L 120.0,68.5 L 121.5,66.7 L 123.0,64.9 L 124.5,63.1 L 126.0,61.3 L 127.5,59.5 L 129.0,57.7 L 130.5,56.0 L 132.0,54.3 L 133.5,52.6 L 135.0,50.9 L 136.5,49.4 L 138.0,47.8 L 139.5,46.3 L 141.0,44.9 L 142.5,43.5 L 144.0,42.2 L 145.5,40.9 L 147.0,39.8 L 148.5,38.7 L 150.0,37.6 L 151.5,36.7 L 153.0,35.8 L 154.5,35.0 L 156.0,34.3 L 157.5,33.7 L 159.0,33.2 L 160.5,32.8 L 162.0,32.4 L 163.5,32.2 L 165.0,32.0 L 166.5,32.0 L 168.0,32.0 L 169.5,32.2 L 171.0,32.4 L 172.5,32.8 L 174.0,33.2 L 175.5,33.7 L 177.0,34.3 L 178.5,35.0 L 180.0,35.8 L 181.5,36.7 L 183.0,37.6 L 184.5,38.7 L 186.0,39.8 L 187.5,40.9 L 189.0,42.2 L 190.5,43.5 L 192.0,44.9 L 193.5,46.3 L 195.0,47.8 L 196.5,49.4 L 198.0,50.9 L 199.5,52.6 L 201.0,54.3 L 202.5,56.0 L 204.0,57.7 L 205.5,59.5 L 207.0,61.3 L 208.5,63.1 L 210.0,64.9 L 211.5,66.7 L 213.0,68.5 L 214.5,70.4 L 216.0,72.2 L 217.5,74.1 L 219.0,75.9 L 220.5,77.7 L 222.0,79.5 L 223.5,81.3 L 225.0,83.0 L 226.5,84.8 L 228.0,86.5 L 229.5,88.2 L 231.0,89.8 L 232.5,91.4 L 234.0,93.0 L 235.5,94.6 L 237.0,96.1 L 238.5,97.6 L 240.0,99.0 L 241.5,100.4 L 243.0,101.8 L 244.5,103.1 L 246.0,104.3 L 247.5,105.6 L 249.0,106.8 L 250.5,107.9 L 252.0,109.0 L 253.5,110.1 L 255.0,111.1 L 256.5,112.1 L 258.0,113.0 L 259.5,113.9 L 261.0,114.7 L 262.5,115.5 L 264.0,116.3 L 265.5,117.1 L 267.0,117.8 L 268.5,118.4 L 270.0,119.1 L 271.5,119.7 L 273.0,120.2 L 274.5,120.8 L 276.0,121.3 L 277.5,121.7 L 279.0,122.2 L 280.5,122.6 L 282.0,123.0 L 283.5,123.4 L 285.0,123.7 L 286.5,124.1 L 288.0,124.4 L 289.5,124.6 L 291.0,124.9 L 292.5,125.2 L 294.0,125.4 L 295.5,125.6 L 297.0,125.8 L 298.5,126.0 L 300.0,126.2 L 301.5,126.3 L 303.0,126.5 L 304.5,126.6 L 306.0,126.7 L 307.5,126.8 L 309.0,126.9" fill="none" stroke="#0f1620" stroke-width="1.8"/><line x1="71.5" y1="115.0" x2="71.5" y2="128" stroke="#0f1620" stroke-width="1"/><text x="71.5" y="144" font-size="11" text-anchor="middle" fill="#0f1620">62</text><line x1="119" y1="69.8" x2="119" y2="128" stroke="#0f1620" stroke-width="1"/><text x="119" y="144" font-size="11" text-anchor="middle" fill="#0f1620">67</text><line x1="166.5" y1="32.0" x2="166.5" y2="128" stroke="#0f1620" stroke-width="1"/><text x="166.5" y="144" font-size="11" text-anchor="middle" fill="#0f1620">72</text><line x1="214" y1="69.8" x2="214" y2="128" stroke="#0f1620" stroke-width="1"/><text x="214" y="144" font-size="11" text-anchor="middle" fill="#0f1620">77</text><line x1="261.5" y1="115.0" x2="261.5" y2="128" stroke="#0f1620" stroke-width="1"/><text x="261.5" y="144" font-size="11" text-anchor="middle" fill="#0f1620">82</text><text x="330" y="144" font-size="11" text-anchor="end" fill="#0f1620">(s)</text></svg>
+
+Bestäm<br>a)&nbsp;medeltiden&emsp;&emsp;b)&nbsp;standardavvikelsen<br>c) Hur stor andel av eleverna behöver mer än 67 s? Svara i procent med en decimal.`,
+            answer: { value: 72, unit: 's', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 72, unit: 's', tol: 0.01, etikett: 'medeltid' },
+                { del: 'b', value: 5, unit: 's', tol: 0.01, etikett: 'standardavvikelse' },
+                { del: 'c', value: 84.1, unit: '%', tol: 0.01, etikett: 'mer än 67 s' },
+            ],
+            solution: `**a)** Medelvärdet står rakt under kurvans topp, vid den mittersta linjen.
+
+**Svar:** 72 s
+
+**b)** Nästa linje åt höger står vid $\\mu + \\sigma$, alltså en standardavvikelse från medelvärdet:
+
+$$ \\sigma = 77 - 72 = 5 $$
+
+Avståndet mellan alla grannlinjer är 5 s, vilket stämmer.
+
+**Svar:** 5 s
+
+**c)** 67 s är $\\mu - \\sigma$. Mer än 67 s är allt till höger om den linjen: 34,1 % mellan 67 s och 72 s, och hela högra halvan av kurvan, 50 %, över 72 s.
+
+$$ 34{,}1\\ \\% + 50\\ \\% = 84{,}1\\ \\% $$
+
+Samma svar fås om man adderar alla fyra delarna till höger: $34{,}1 + 34{,}1 + 13{,}6 + 2{,}3 = 84{,}1$.
+
+**Svar:** 84,1 %`,
+        },
+        {
+            level: 1,
+            question: `Mjölkpaket ska innehålla $1\\,000\\ \\mathrm{ml}$. Fyllningen är normalfördelad med medelvärdet $\\mu = 1\\,015\\ \\mathrm{ml}$ och standardavvikelsen $\\sigma = 8\\ \\mathrm{ml}$.<br>a) Hur stor andel av paketen innehåller mindre än $1\\,000\\ \\mathrm{ml}$? Använd ett digitalt verktyg och svara i procent med en decimal.<br>b) Ett mejeri fyller $20\\,000$ paket om dagen. Ungefär hur många av dem innehåller mindre än $1\\,000\\ \\mathrm{ml}$?`,
+            answer: { value: 3.0, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 3.0, unit: '%', tol: 0.04, etikett: 'mindre än 1 000 ml' },
+                { del: 'b', value: 610, unit: 'paket', tol: 0.03, etikett: 'antal paket' },
+            ],
+            solution: `**a)** Gränsen ligger inte på ett helt antal standardavvikelser från medelvärdet: skillnaden $1\\,015 - 1\\,000 = 15$ är nästan två standardavvikelser. Därför behövs ett digitalt verktyg.
+
+I Geogebras sannolikhetskalkylator skrivs $\\mu = 1015$ och $\\sigma = 8$ in. "Mindre än" är intervalltypen öppet åt vänster, med gränsen 1000:
+
+$$ P(X \\leq 1\\,000) = 0{,}0304 $$
+
+Lämplig redovisning: "$\\mu = 1\\,015$ och $\\sigma = 8$ i GG med intervallet $x \\leq 1\\,000$ ger 3,0 %."
+
+Rimligt: 1 000 ml ligger nästan två standardavvikelser under medelvärdet, och under $\\mu - 2\\sigma$ ligger 2,3 %. Andelen ska alltså vara något större än 2,3 %.
+
+**Svar:** 3,0 %
+
+**b)** Andelen gånger antalet paket:
+
+$$ 0{,}0304 \\cdot 20\\,000 \\approx 608 $$
+
+**Svar:** Cirka 610 paket`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `En maskin fyller burkar med sylt. Innehållet är normalfördelat med medelvärdet 500 g. En kontroll visar att 2,3 % av burkarna innehåller mer än 512 g.<br>a) Bestäm standardavvikelsen.<br>b) Hur stor andel av burkarna innehåller mindre än 494 g? Svara i procent med en decimal.`,
+            answer: { value: 6, unit: 'g', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'g', tol: 0.01, etikett: '$\\sigma =$' },
+                { del: 'b', value: 15.9, unit: '%', tol: 0.01, etikett: 'mindre än 494 g' },
+            ],
+            solution: `**a)** I en normalfördelning ligger 2,3 % över $\\mu + 2\\sigma$. Gränsen 512 g är alltså två standardavvikelser över medelvärdet:
+
+$$ \\mu + 2\\sigma = 512 $$
+
+$$ 500 + 2\\sigma = 512 $$
+
+$$ 2\\sigma = 12 $$
+
+$$ \\sigma = 6 $$
+
+**Svar:** 6 g
+
+**b)** Uttryck 494 g i standardavvikelser:
+
+$$ 494 = 500 - 6 = \\mu - \\sigma $$
+
+Under $\\mu - \\sigma$ ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+        },
+        {
+            level: 2,
+            question: `Livslängden hos en sorts batterier är normalfördelad. 15,9 % av batterierna håller kortare tid än 420 timmar, och lika många håller längre tid än 500 timmar. Bestäm<br>a)&nbsp;medelvärdet&emsp;&emsp;b)&nbsp;standardavvikelsen`,
+            answer: { value: 460, unit: 'h', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 460, unit: 'h', tol: 0.01, etikett: '$\\mu =$' },
+                { del: 'b', value: 40, unit: 'h', tol: 0.01, etikett: '$\\sigma =$' },
+            ],
+            solution: `**a)** Normalfördelningskurvan är symmetrisk kring medelvärdet. Eftersom lika stor andel ligger under 420 h som över 500 h, ligger medelvärdet mitt emellan gränserna:
+
+$$ \\mu = \\frac{420 + 500}{2} = \\frac{920}{2} = 460 $$
+
+**Svar:** 460 timmar
+
+**b)** Andelen 15,9 % känns igen ur kurvan: under $\\mu - \\sigma$ ligger $13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\%$. Gränsen 420 h är alltså $\\mu - \\sigma$:
+
+$$ 460 - \\sigma = 420 $$
+
+$$ \\sigma = 460 - 420 = 40 $$
+
+Kontroll: $\\mu + \\sigma = 460 + 40 = 500$, som är den andra gränsen.
+
+**Svar:** 40 timmar`,
+        },
+        {
+            level: 2,
+            question: `Vikten hos äggen från ett hönseri är normalfördelad med medelvärdet $\\mu = 58\\ \\mathrm{g}$ och standardavvikelsen $\\sigma = 5\\ \\mathrm{g}$. De 10 % tyngsta äggen säljs som stora ägg och de 25 % lättaste som små ägg.<br>a) Hur mycket måste ett ägg minst väga för att säljas som stort?<br>b) Hur mycket får ett ägg högst väga för att säljas som litet?<br>Använd ett digitalt verktyg och svara i gram med en decimal.`,
+            answer: { value: 64.4, unit: 'g', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 64.4, unit: 'g', tol: 0.005, etikett: 'minsta vikt för stort ägg' },
+                { del: 'b', value: 54.6, unit: 'g', tol: 0.005, etikett: 'största vikt för litet ägg' },
+            ],
+            solution: `Här är andelen känd och gränsen sökt. I sannolikhetskalkylatorn skrivs då andelen in, och verktyget räknar fram gränsen.
+
+**a)** Om de 10 % tyngsta ligger över gränsen, så ligger 90 % under den. Med $\\mu = 58$ och $\\sigma = 5$, intervalltypen öppet åt vänster och andelen 0,90:
+
+$$ P(X \\leq 64{,}41) = 0{,}90 $$
+
+Lämplig redovisning: "$\\mu = 58$ och $\\sigma = 5$ i GG med andelen 0,90 öppet åt vänster ger 64,4 g."
+
+Rimligt: gränsen ska ligga mellan $\\mu + \\sigma = 63$ (där 15,9 % ligger över) och $\\mu + 2\\sigma = 68$ (där 2,3 % ligger över).
+
+**Svar:** 64,4 g
+
+**b)** De 25 % lättaste ligger under gränsen. Intervalltypen öppet åt vänster med andelen 0,25:
+
+$$ P(X \\leq 54{,}63) = 0{,}25 $$
+
+Rimligt: gränsen ska ligga mellan $\\mu - \\sigma = 53$ (där 15,9 % ligger under) och $\\mu = 58$ (där 50 % ligger under).
+
+**Svar:** 54,6 g`,
+        },
+        {
+            level: 2,
+            question: `Resultaten på ett prov är normalfördelade med medelvärdet 50 poäng och standardavvikelsen 10 poäng. Vilket av påståendena stämmer?`,
+            choices: [
+                `Ungefär hälften fick mellan 40 och 60 poäng.`,
+                `Ungefär 2,3 % fick under 40 poäng.`,
+                `Ungefär 34 % fick över 60 poäng.`,
+                `Ungefär 95 % fick mellan 30 och 70 poäng.`,
+            ],
+            correct: 3,
+            solution: `Gränserna i påståendena ligger på hela standardavvikelser:
+
+$$ 30 = \\mu - 2\\sigma \\qquad 40 = \\mu - \\sigma \\qquad 60 = \\mu + \\sigma \\qquad 70 = \\mu + 2\\sigma $$
+
+- Mellan 40 och 60 ligger $34{,}1\\ \\% + 34{,}1\\ \\% = 68{,}2\\ \\%$, inte hälften.
+- Under 40 ligger $13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\%$. Andelen 2,3 % gäller under 30.
+- Över 60 ligger på samma sätt 15,9 %. Andelen 34,1 % gäller mellan 50 och 60.
+- Mellan 30 och 70 ligger $13{,}6 + 34{,}1 + 34{,}1 + 13{,}6 = 95{,}4$ procent, alltså ungefär 95 %.
+
+**Svar:** Ungefär 95 % fick mellan 30 och 70 poäng.`,
+        },
+        {
+            level: 2,
+            question: `Längden hos tioåringar i en kommun är normalfördelad. 84,1 % av barnen är längre än 132 cm, och 2,3 % är längre än 150 cm. Bestäm<br>a)&nbsp;standardavvikelsen&emsp;&emsp;b)&nbsp;medellängden`,
+            answer: { value: 6, unit: 'cm', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'cm', tol: 0.01, etikett: '$\\sigma =$' },
+                { del: 'b', value: 138, unit: 'cm', tol: 0.005, etikett: '$\\mu =$' },
+            ],
+            solution: `Börja med att översätta de två andelarna till lägen på normalfördelningskurvan.
+
+Om 84,1 % är längre än 132 cm, så är $100\\ \\% - 84{,}1\\ \\% = 15{,}9\\ \\%$ kortare. Under $\\mu - \\sigma$ ligger $13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\%$, så 132 cm är $\\mu - \\sigma$.
+
+Över $\\mu + 2\\sigma$ ligger 2,3 %, så 150 cm är $\\mu + 2\\sigma$.
+
+Det ger ett ekvationssystem:
+
+$$ \\begin{cases} \\mu - \\sigma = 132 & (1) \\\\ \\mu + 2\\sigma = 150 & (2) \\end{cases} $$
+
+**a)** Ekvation (2) minus ekvation (1) tar bort $\\mu$:
+
+$$ (\\mu + 2\\sigma) - (\\mu - \\sigma) = 150 - 132 $$
+
+$$ 3\\sigma = 18 $$
+
+$$ \\sigma = 6 $$
+
+Rimligt: från $\\mu - \\sigma$ till $\\mu + 2\\sigma$ är det tre standardavvikelser, och avståndet mellan gränserna är 18 cm.
+
+**Svar:** 6 cm
+
+**b)** Detta i ekvation (1), $\\mu - \\sigma = 132$, ger
+
+$$ \\mu - 6 = 132 $$
+
+$$ \\mu = 138 $$
+
+Kontroll i ekvation (2): $138 + 2 \\cdot 6 = 150$.
+
+**Svar:** 138 cm`,
+        },
+        {
+            level: 2,
+            question: `Lisas restid till skolan är normalfördelad med medelvärdet 25 minuter och standardavvikelsen 5 minuter. Hur många minuter före lektionens början måste hon gå hemifrån för att komma i tid<br>a)&nbsp;i 97,7 % av fallen&emsp;&emsp;b)&nbsp;i 84,1 % av fallen?`,
+            answer: { value: 35, unit: 'min', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 35, unit: 'min', tol: 0.01, etikett: '97,7 %' },
+                { del: 'b', value: 30, unit: 'min', tol: 0.01, etikett: '84,1 %' },
+            ],
+            solution: `Lisa kommer i tid när restiden är kortare än tiden hon har på sig. Sök alltså den restid som den givna andelen av resorna ligger under.
+
+**a)** Om 97,7 % av resorna ska vara kortare, får högst $100\\ \\% - 97{,}7\\ \\% = 2{,}3\\ \\%$ vara längre. Över $\\mu + 2\\sigma$ ligger just 2,3 %, så gränsen är
+
+$$ \\mu + 2\\sigma = 25 + 2 \\cdot 5 = 35 $$
+
+**Svar:** 35 minuter
+
+**b)** Nu får $100\\ \\% - 84{,}1\\ \\% = 15{,}9\\ \\%$ av resorna vara längre. Över $\\mu + \\sigma$ ligger $13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\%$, så gränsen är
+
+$$ \\mu + \\sigma = 25 + 5 = 30 $$
+
+Rimligt: ett lägre krav på att komma i tid ger en kortare marginal.
+
+**Svar:** 30 minuter`,
+        },
+        {
+            level: 2,
+            question: `Två klasser skrev samma prov. I klass A var resultaten normalfördelade med medelvärdet 52 poäng och standardavvikelsen 8 poäng, och i klass B med medelvärdet 48 poäng och standardavvikelsen 14 poäng. För det högsta betyget krävdes minst 70 poäng.<br>a) Hur stor andel av eleverna i varje klass fick det högsta betyget? Använd ett digitalt verktyg och svara i procent med en decimal.<br>b) Klass B har det lägre medelvärdet. Förklara hur den ändå kan ha den större andelen med högsta betyget.`,
+            answer: { value: 1.2, unit: '%', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 1.2, unit: '%', tol: 0.05, etikett: 'klass A' },
+                { del: 'a', value: 5.8, unit: '%', tol: 0.02, etikett: 'klass B' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Uttryck först gränsen i standardavvikelser från medelvärdet, för att se om ett digitalt verktyg behövs:
+
+$$ \\text{Klass A:}\\ \\frac{70 - 52}{8} = 2{,}25 \\qquad \\text{Klass B:}\\ \\frac{70 - 48}{14} \\approx 1{,}57 $$
+
+Ingen av gränserna ligger på ett helt antal standardavvikelser. "Minst 70 poäng" är intervalltypen öppet åt höger med gränsen 70.
+
+"$\\mu = 52$ och $\\sigma = 8$ i GG med intervallet $x \\geq 70$ ger 0,0122."
+
+"$\\mu = 48$ och $\\sigma = 14$ i GG med intervallet $x \\geq 70$ ger 0,0580."
+
+Rimligt: i klass A ligger 70 poäng mer än två standardavvikelser över medelvärdet, så andelen ska vara mindre än 2,3 %. I klass B ligger gränsen mellan en och två standardavvikelser över, så andelen ska ligga mellan 2,3 % och 15,9 %.
+
+**Svar:** Klass A 1,2 % och klass B 5,8 %
+
+**b)** I klass B är spridningen mycket större. Gränsen 70 poäng ligger visserligen längre från klassens medelvärde i poäng räknat, 22 poäng mot 18, men eftersom en standardavvikelse är 14 poäng i klass B och bara 8 i klass A, ligger gränsen bara cirka 1,6 standardavvikelser över medelvärdet i B mot 2,25 i A. Kurvan för klass B är lägre och bredare och når längre ut åt höger, så en större del av den ligger över 70 poäng.
+
+**Svar:** Klass B har mycket större standardavvikelse. Resultaten är mer utspridda, och fler elever hamnar långt från medelvärdet, både högt och lågt.`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `En maskin fyller påsar med kaffe som säljs som 250 g. Fyllningen är normalfördelad med standardavvikelsen 4 g, och medelvärdet kan ställas in. Högst 1 % av påsarna får innehålla mindre än 250 g.<br>a) Vilket är det minsta medelvärde maskinen kan ställas in på? Svara i gram med en decimal.<br>b) Tillverkaren byter till en noggrannare maskin. Undersök generellt hur mycket medelvärdet kan sänkas, med samma krav, om standardavvikelsen halveras från $\\sigma$ till $\\dfrac{\\sigma}{2}$. Ange sänkningen i gram när $\\sigma = 4\\ \\mathrm{g}$.`,
+            answer: { value: 259.3, unit: 'g', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 259.3, unit: 'g', tol: 0.001, etikett: 'minsta medelvärde' },
+                { del: 'b', value: 4.7, unit: 'g', tol: 0.02, etikett: 'sänkning' },
+            ],
+            solution: `Medelvärdet är okänt, så sannolikhetskalkylatorn kan inte användas direkt på kaffepåsarna. Nyckeln är att alla normalfördelningar har samma form: andelen under en gräns beror bara på hur många standardavvikelser gränsen ligger från medelvärdet.
+
+Låt gränsen ligga $z$ standardavvikelser under medelvärdet. Talet $z$ bestäms i en normalfördelning med $\\mu = 0$ och $\\sigma = 1$, där 1 % ska ligga under gränsen. Med intervalltypen öppet åt vänster och andelen 0,01 ger Geogebra
+
+$$ P(X \\leq -2{,}3263) = 0{,}01 $$
+
+Gränsen 250 g ska alltså ligga 2,3263 standardavvikelser under medelvärdet:
+
+$$ \\mu - 2{,}3263\\sigma = 250 \\quad \\Longleftrightarrow \\quad \\mu = 250 + 2{,}3263\\sigma \\tag{1} $$
+
+**a)** Insättning av $\\sigma = 4$ i (1), $\\mu = 250 + 2{,}3263\\sigma$, ger
+
+$$ \\mu = 250 + 2{,}3263 \\cdot 4 \\approx 259{,}3 $$
+
+Kontroll i Geogebra: $\\mu = 259{,}3$, $\\sigma = 4$, öppet åt vänster med gränsen 250 ger 0,0100, alltså 1 %.
+
+Rimligt: med två standardavvikelsers marginal, $\\mu = 258$, skulle 2,3 % ligga under 250 g. Kravet 1 % kräver lite större marginal.
+
+**Svar:** 259,3 g
+
+**b)** Enligt (1) är det nödvändiga medelvärdet $250 + 2{,}3263\\sigma$ med den gamla maskinen och $250 + 2{,}3263 \\cdot \\dfrac{\\sigma}{2}$ med den nya. Sänkningen är skillnaden:
+
+$$ (250 + 2{,}3263\\sigma) - \\left(250 + 2{,}3263 \\cdot \\frac{\\sigma}{2}\\right) = 2{,}3263\\sigma - 1{,}16315\\sigma = 1{,}16315\\sigma $$
+
+Sänkningen är alltså proportionell mot den gamla standardavvikelsen, ungefär $1{,}16\\sigma$, oberoende av vad påsarna säljs som. Med $\\sigma = 4$:
+
+$$ 1{,}16315 \\cdot 4 \\approx 4{,}7 $$
+
+**Svar:** Sänkningen är ungefär $1{,}16\\sigma$, det vill säga cirka 4,7 g när $\\sigma = 4\\ \\mathrm{g}$.`,
+        },
+        {
+            level: 3,
+            question: `I en sjö har 800 gäddor mätts. Längden är normalfördelad. 92 av gäddorna är kortare än 52 cm, och 708 av dem är kortare än 76 cm. Bestäm<br>a)&nbsp;medelvärdet&emsp;&emsp;b)&nbsp;standardavvikelsen<br>Svara i centimeter.`,
+            answer: { value: 64, unit: 'cm', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 64, unit: 'cm', tol: 0.01, etikett: '$\\mu =$' },
+                { del: 'b', value: 10, unit: 'cm', tol: 0.02, etikett: '$\\sigma =$' },
+            ],
+            solution: `**a)** Om 708 gäddor är kortare än 76 cm, så är
+
+$$ 800 - 708 = 92 $$
+
+gäddor längre än 76 cm. Lika många gäddor ligger alltså under 52 cm som över 76 cm. Normalfördelningskurvan är symmetrisk kring medelvärdet, så gränserna ligger lika långt från medelvärdet på var sin sida:
+
+$$ \\mu = \\frac{52 + 76}{2} = \\frac{128}{2} = 64 $$
+
+**Svar:** 64 cm
+
+**b)** Andelen gäddor under 52 cm är
+
+$$ \\frac{92}{800} = 0{,}115 $$
+
+Andelen under en gräns beror bara på hur många standardavvikelser gränsen ligger från medelvärdet. Det antalet, $z$, bestäms i en normalfördelning med $\\mu = 0$ och $\\sigma = 1$: med intervalltypen öppet åt vänster och andelen 0,115 ger Geogebra
+
+$$ P(X \\leq -1{,}2004) = 0{,}115 $$
+
+Gränsen 52 cm ligger alltså 1,2004 standardavvikelser under medelvärdet:
+
+$$ 64 - 1{,}2004\\sigma = 52 $$
+
+$$ 1{,}2004\\sigma = 12 $$
+
+$$ \\sigma = \\frac{12}{1{,}2004} \\approx 10{,}0 $$
+
+Rimligt: 11,5 % ligger mellan 2,3 % och 15,9 %, så 52 cm ska ligga mellan en och två standardavvikelser under medelvärdet. Med $\\sigma = 10$ ligger den 1,2 standardavvikelser under, vilket stämmer.
+
+**Svar:** 10 cm`,
+        },
+        {
+            level: 3,
+            question: `Två maskiner tillverkar metallstift som ska vara 20,0 mm långa. Ett stift kasseras om det är kortare än 19,8 mm eller längre än 20,2 mm. Längderna är normalfördelade:
+
+| Maskin | Medelvärde | Standardavvikelse |
+| --- | --- | --- |
+| A | 20,0 mm | 0,15 mm |
+| B | 20,1 mm | 0,10 mm |
+
+<svg viewBox="6 16 300 136" width="518" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två normalfördelningskurvor för maskin A och maskin B med streckade toleransgränser vid 19,8 och 20,2 millimeter."><line x1="14" y1="132" x2="292" y2="132" stroke="#0f1620" stroke-width="1.4"/><polygon points="300,132 291,128 291,136" fill="#0f1620"/><line x1="46.0" y1="129" x2="46.0" y2="135" stroke="#0f1620" stroke-width="1.2"/><text x="46.0" y="148" font-size="11" text-anchor="middle" fill="#0f1620">19,6</text><line x1="98.0" y1="129" x2="98.0" y2="135" stroke="#0f1620" stroke-width="1.2"/><text x="98.0" y="148" font-size="11" text-anchor="middle" fill="#0f1620">19,8</text><line x1="150.0" y1="129" x2="150.0" y2="135" stroke="#0f1620" stroke-width="1.2"/><text x="150.0" y="148" font-size="11" text-anchor="middle" fill="#0f1620">20,0</text><line x1="202.0" y1="129" x2="202.0" y2="135" stroke="#0f1620" stroke-width="1.2"/><text x="202.0" y="148" font-size="11" text-anchor="middle" fill="#0f1620">20,2</text><line x1="254.0" y1="129" x2="254.0" y2="135" stroke="#0f1620" stroke-width="1.2"/><text x="254.0" y="148" font-size="11" text-anchor="middle" fill="#0f1620">20,4</text><text x="304" y="148" font-size="11" text-anchor="end" fill="#0f1620">(mm)</text><line x1="98.0" y1="22" x2="98.0" y2="132" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="202.0" y1="22" x2="202.0" y2="132" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><path d="M 20.0,131.7 L 21.5,131.7 L 23.0,131.7 L 24.5,131.6 L 26.0,131.6 L 27.5,131.5 L 29.0,131.5 L 30.5,131.4 L 32.0,131.3 L 33.4,131.2 L 34.9,131.1 L 36.4,131.0 L 37.9,130.9 L 39.4,130.8 L 40.9,130.7 L 42.4,130.5 L 43.9,130.4 L 45.4,130.2 L 46.9,130.0 L 48.4,129.8 L 49.9,129.5 L 51.4,129.3 L 52.9,129.0 L 54.4,128.7 L 55.9,128.4 L 57.4,128.0 L 58.9,127.7 L 60.3,127.3 L 61.8,126.8 L 63.3,126.4 L 64.8,125.9 L 66.3,125.3 L 67.8,124.8 L 69.3,124.2 L 70.8,123.5 L 72.3,122.8 L 73.8,122.1 L 75.3,121.4 L 76.8,120.6 L 78.3,119.7 L 79.8,118.8 L 81.3,117.9 L 82.8,116.9 L 84.3,115.9 L 85.7,114.8 L 87.2,113.7 L 88.7,112.6 L 90.2,111.4 L 91.7,110.2 L 93.2,108.9 L 94.7,107.6 L 96.2,106.2 L 97.7,104.9 L 99.2,103.5 L 100.7,102.0 L 102.2,100.6 L 103.7,99.1 L 105.2,97.6 L 106.7,96.0 L 108.2,94.5 L 109.7,93.0 L 111.1,91.4 L 112.6,89.9 L 114.1,88.3 L 115.6,86.8 L 117.1,85.3 L 118.6,83.8 L 120.1,82.3 L 121.6,80.9 L 123.1,79.4 L 124.6,78.1 L 126.1,76.8 L 127.6,75.5 L 129.1,74.3 L 130.6,73.1 L 132.1,72.0 L 133.6,71.0 L 135.1,70.1 L 136.6,69.2 L 138.0,68.4 L 139.5,67.7 L 141.0,67.1 L 142.5,66.5 L 144.0,66.1 L 145.5,65.8 L 147.0,65.5 L 148.5,65.4 L 150.0,65.3 L 151.5,65.4 L 153.0,65.5 L 154.5,65.8 L 156.0,66.1 L 157.5,66.5 L 159.0,67.1 L 160.5,67.7 L 162.0,68.4 L 163.4,69.2 L 164.9,70.1 L 166.4,71.0 L 167.9,72.0 L 169.4,73.1 L 170.9,74.3 L 172.4,75.5 L 173.9,76.8 L 175.4,78.1 L 176.9,79.4 L 178.4,80.9 L 179.9,82.3 L 181.4,83.8 L 182.9,85.3 L 184.4,86.8 L 185.9,88.3 L 187.4,89.9 L 188.9,91.4 L 190.3,93.0 L 191.8,94.5 L 193.3,96.0 L 194.8,97.6 L 196.3,99.1 L 197.8,100.6 L 199.3,102.0 L 200.8,103.5 L 202.3,104.9 L 203.8,106.2 L 205.3,107.6 L 206.8,108.9 L 208.3,110.2 L 209.8,111.4 L 211.3,112.6 L 212.8,113.7 L 214.3,114.8 L 215.7,115.9 L 217.2,116.9 L 218.7,117.9 L 220.2,118.8 L 221.7,119.7 L 223.2,120.6 L 224.7,121.4 L 226.2,122.1 L 227.7,122.8 L 229.2,123.5 L 230.7,124.2 L 232.2,124.8 L 233.7,125.3 L 235.2,125.9 L 236.7,126.4 L 238.2,126.8 L 239.7,127.3 L 241.1,127.7 L 242.6,128.0 L 244.1,128.4 L 245.6,128.7 L 247.1,129.0 L 248.6,129.3 L 250.1,129.5 L 251.6,129.8 L 253.1,130.0 L 254.6,130.2 L 256.1,130.4 L 257.6,130.5 L 259.1,130.7 L 260.6,130.8 L 262.1,130.9 L 263.6,131.0 L 265.1,131.1 L 266.6,131.2 L 268.0,131.3 L 269.5,131.4 L 271.0,131.5 L 272.5,131.5 L 274.0,131.6 L 275.5,131.6 L 277.0,131.7 L 278.5,131.7 L 280.0,131.7" fill="none" stroke="#2563c9" stroke-width="1.8"/><path d="M 33.0,132.0 L 34.5,132.0 L 36.0,132.0 L 37.5,132.0 L 39.0,132.0 L 40.5,132.0 L 42.0,132.0 L 43.5,132.0 L 45.0,132.0 L 46.5,132.0 L 48.0,132.0 L 49.5,132.0 L 51.0,132.0 L 52.5,132.0 L 54.0,132.0 L 55.5,132.0 L 57.0,132.0 L 58.4,132.0 L 59.9,132.0 L 61.4,132.0 L 62.9,132.0 L 64.4,132.0 L 65.9,132.0 L 67.4,132.0 L 68.9,132.0 L 70.4,132.0 L 71.9,132.0 L 73.4,132.0 L 74.9,131.9 L 76.4,131.9 L 77.9,131.9 L 79.4,131.9 L 80.9,131.9 L 82.4,131.8 L 83.9,131.8 L 85.4,131.8 L 86.9,131.7 L 88.4,131.7 L 89.9,131.6 L 91.4,131.5 L 92.9,131.4 L 94.4,131.3 L 95.9,131.1 L 97.4,131.0 L 98.9,130.8 L 100.4,130.5 L 101.9,130.3 L 103.4,130.0 L 104.9,129.6 L 106.4,129.2 L 107.8,128.8 L 109.3,128.3 L 110.8,127.7 L 112.3,127.0 L 113.8,126.3 L 115.3,125.4 L 116.8,124.5 L 118.3,123.5 L 119.8,122.3 L 121.3,121.0 L 122.8,119.7 L 124.3,118.1 L 125.8,116.5 L 127.3,114.7 L 128.8,112.7 L 130.3,110.7 L 131.8,108.4 L 133.3,106.0 L 134.8,103.5 L 136.3,100.8 L 137.8,98.0 L 139.3,95.1 L 140.8,92.0 L 142.3,88.9 L 143.8,85.6 L 145.3,82.3 L 146.8,78.8 L 148.3,75.4 L 149.8,71.9 L 151.3,68.4 L 152.8,64.9 L 154.3,61.5 L 155.8,58.2 L 157.2,54.9 L 158.7,51.8 L 160.2,48.8 L 161.7,46.0 L 163.2,43.4 L 164.7,41.0 L 166.2,38.8 L 167.7,36.9 L 169.2,35.3 L 170.7,34.0 L 172.2,33.1 L 173.7,32.4 L 175.2,32.0 L 176.7,32.0 L 178.2,32.4 L 179.7,33.0 L 181.2,34.0 L 182.7,35.3 L 184.2,36.8 L 185.7,38.7 L 187.2,40.8 L 188.7,43.2 L 190.2,45.8 L 191.7,48.6 L 193.2,51.6 L 194.7,54.7 L 196.2,58.0 L 197.7,61.3 L 199.2,64.8 L 200.7,68.2 L 202.2,71.7 L 203.7,75.2 L 205.2,78.7 L 206.6,82.1 L 208.1,85.4 L 209.6,88.7 L 211.1,91.9 L 212.6,94.9 L 214.1,97.9 L 215.6,100.7 L 217.1,103.4 L 218.6,105.9 L 220.1,108.3 L 221.6,110.5 L 223.1,112.6 L 224.6,114.6 L 226.1,116.4 L 227.6,118.1 L 229.1,119.6 L 230.6,121.0 L 232.1,122.2 L 233.6,123.4 L 235.1,124.4 L 236.6,125.4 L 238.1,126.2 L 239.6,127.0 L 241.1,127.6 L 242.6,128.2 L 244.1,128.8 L 245.6,129.2 L 247.1,129.6 L 248.6,130.0 L 250.1,130.3 L 251.6,130.5 L 253.1,130.8 L 254.6,131.0 L 256.0,131.1 L 257.5,131.3 L 259.0,131.4 L 260.5,131.5 L 262.0,131.6 L 263.5,131.7 L 265.0,131.7 L 266.5,131.8 L 268.0,131.8 L 269.5,131.8 L 271.0,131.9 L 272.5,131.9 L 274.0,131.9 L 275.5,131.9 L 277.0,131.9 L 278.5,132.0 L 280.0,132.0" fill="none" stroke="#c8324a" stroke-width="1.8"/><text x="116.4" y="73.1" font-size="12" font-weight="600" text-anchor="end" fill="#2563c9">A</text><text x="186.0" y="30.0" font-size="12" font-weight="600" text-anchor="start" fill="#c8324a">B</text></svg>
+
+a) Vilken av maskinerna kasserar störst andel av sina stift? Ange båda andelarna i procent med en decimal.<br>b) Maskin B:s medelvärde kan justeras utan att spridningen ändras. Vilket medelvärde ger den minsta andelen kasserade stift, och hur stor blir andelen då? Motivera.`,
+            answer: { value: 18.2, unit: '%', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 18.2, unit: '%', tol: 0.01, etikett: 'kasserade, maskin A' },
+                { del: 'a', value: 16.0, unit: '%', tol: 0.01, etikett: 'kasserade, maskin B' },
+                { del: 'b', value: 20.0, unit: 'mm', tol: 0.002, etikett: 'medelvärde' },
+                { del: 'b', value: 4.6, unit: '%', tol: 0.03, etikett: 'kasserade' },
+            ],
+            solution: `**a)** Maskin A: gränserna ligger inte på hela standardavvikelser från medelvärdet ($0{,}2$ är $\\dfrac{0{,}2}{0{,}15} \\approx 1{,}33$ standardavvikelser), så ett digitalt verktyg behövs. Kassationen är intervallkomplementet: kortare än 19,8 mm eller längre än 20,2 mm.
+
+"$\\mu = 20{,}0$ och $\\sigma = 0{,}15$ i GG med intervallkomplementet $x \\leq 19{,}8$ eller $x \\geq 20{,}2$ ger 0,1824."
+
+Maskin B: uttryck gränserna i standardavvikelser från medelvärdet:
+
+$$ 20{,}2 = 20{,}1 + 0{,}10 = \\mu + \\sigma \\qquad 19{,}8 = 20{,}1 - 3 \\cdot 0{,}10 = \\mu - 3\\sigma $$
+
+Över $\\mu + \\sigma$ ligger $13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\%$ (Geogebra ger mer exakt 15,87 %). Under $\\mu - 3\\sigma$ ligger nästan ingenting: Geogebra ger 0,13 %. Totalt kasseras
+
+$$ 15{,}87\\ \\% + 0{,}13\\ \\% = 16{,}0\\ \\% $$
+
+Maskin A kasserar alltså fler stift, trots att dess medelvärde ligger mitt på målet. Den större spridningen gör att mer hamnar utanför på båda sidor.
+
+**Svar:** Maskin A kasserar 18,2 % och maskin B 16,0 %, så maskin A kasserar störst andel.
+
+**b)** Toleransintervallet är symmetriskt kring 20,0 mm. Normalfördelningskurvan är högst vid medelvärdet och avtar åt båda hållen. Flyttas medelvärdet bort från intervallets mitt förlorar intervallet mer av den höga delen av kurvan på ena sidan än det vinner av den lägre delen på andra sidan. Andelen inom gränserna blir därför störst när medelvärdet ligger mitt i intervallet, $\\mu = 20{,}0\\ \\mathrm{mm}$.
+
+Med $\\mu = 20{,}0$ och $\\sigma = 0{,}10$ blir gränserna
+
+$$ 19{,}8 = 20{,}0 - 2 \\cdot 0{,}10 = \\mu - 2\\sigma \\qquad 20{,}2 = 20{,}0 + 2 \\cdot 0{,}10 = \\mu + 2\\sigma $$
+
+Utanför $\\mu \\pm 2\\sigma$ ligger
+
+$$ 2{,}3\\ \\% + 2{,}3\\ \\% = 4{,}6\\ \\% $$
+
+Rimligt: bara en justering av medelvärdet sänker kassationen från 16 % till under 5 %, eftersom maskin B redan har den minsta spridningen.
+
+**Svar:** Medelvärdet 20,0 mm, som ger 4,6 % kasserade stift.`,
+        },
+        {
+            level: 3,
+            question: `Förseningen för en buss vid en hållplats har medelvärdet 4 minuter och standardavvikelsen 3 minuter. Bussen går aldrig före tidtabellen, så förseningen är aldrig negativ.<br>a) Anta att förseningen vore normalfördelad med de här värdena. Hur stor andel av turerna skulle då gå före tidtabellen? Använd ett digitalt verktyg och svara i procent med en decimal.<br>b) Kan förseningen vara normalfördelad? Motivera ditt svar.`,
+            answer: { value: 9.1, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 9.1, unit: '%', tol: 0.02, etikett: 'före tidtabellen' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Att gå före tidtabellen betyder en negativ försening, alltså mindre än 0 minuter. Med $\\mu = 4$ och $\\sigma = 3$, intervalltypen öppet åt vänster och gränsen 0:
+
+$$ P(X \\leq 0) = 0{,}0912 $$
+
+Rimligt: $0 = 4 - \\dfrac{4}{3} \\cdot 3$, så gränsen ligger $1{,}33$ standardavvikelser under medelvärdet, mellan $\\mu - \\sigma$ (15,9 % under) och $\\mu - 2\\sigma$ (2,3 % under).
+
+**Svar:** 9,1 %
+
+**b)** En normalfördelning med $\\mu = 4$ och $\\sigma = 3$ lägger 9,1 % av värdena under 0. Det behövs inte ens ett digitalt verktyg för att se det: $\\mu - 2\\sigma = 4 - 2 \\cdot 3 = -2$, och under $\\mu - 2\\sigma$ ligger alltid 2,3 %. En normalfördelning med de här värdena skulle alltså ge minst 2,3 % turer som går mer än 2 minuter för tidigt.
+
+Men förseningen är aldrig negativ. Fördelningen kan därför inte vara symmetrisk kring 4 minuter: åt vänster tar den slut vid 0, bara 1,33 standardavvikelser från medelvärdet, medan den åt höger kan sträcka sig flera standardavvikelser (en buss kan bli 15 minuter sen). Fördelningen är sned, med en lång svans åt höger, och då kan den inte vara normalfördelad.
+
+**Svar:** Nej. En normalfördelning med medelvärdet 4 minuter och standardavvikelsen 3 minuter skulle ge cirka 9 % negativa förseningar, men sådana förekommer aldrig. Fördelningen måste vara sned.`,
+        },
+        {
+            level: 3,
+            question: `Dygnets högsta temperatur i juli på en ort är normalfördelad med medelvärdet $21\\ ^\\circ\\mathrm{C}$ och standardavvikelsen $4\\ ^\\circ\\mathrm{C}$. I USA anges temperatur i grader Fahrenheit (°F). En temperatur $C$ i grader Celsius motsvarar $F = 1{,}8C + 32$ grader Fahrenheit.<br>a) Bestäm medelvärdet och standardavvikelsen i grader Fahrenheit. Förklara varför de inte räknas om på samma sätt.<br>b) Hur stor andel av dagarna har en högsta temperatur över $77\\ ^\\circ\\mathrm{F}$? Svara i procent med en decimal.`,
+            answer: { value: 69.8, unit: '°F', tol: 0.002 },
+            delsvar: [
+                { del: 'a', value: 69.8, unit: '°F', tol: 0.002, etikett: 'medelvärde' },
+                { del: 'a', value: 7.2, unit: '°F', tol: 0.01, etikett: 'standardavvikelse' },
+                { del: 'b', value: 15.9, unit: '%', tol: 0.01, etikett: 'över 77 °F' },
+            ],
+            solution: `Låt $\\mu = 21$ och $\\sigma = 4$ vara medelvärdet och standardavvikelsen i grader Celsius, och $\\mu_F$ och $\\sigma_F$ motsvarande i grader Fahrenheit.
+
+**a)** Varje temperatur multipliceras med 1,8 och sedan läggs 32 till. Medelvärdet är summan av alla värden delad med antalet, så det omvandlas på samma sätt som varje enskilt värde:
+
+$$ \\mu_F = 1{,}8\\mu + 32 = 1{,}8 \\cdot 21 + 32 = 37{,}8 + 32 = 69{,}8 $$
+
+Standardavvikelsen mäter hur långt värdena typiskt ligger från medelvärdet, alltså avstånd. När 32 läggs till flyttas alla värden och medelvärdet lika långt, och avstånden mellan dem ändras inte. Multiplikationen med 1,8 gör däremot varje avstånd 1,8 gånger så stort. Därför gäller
+
+$$ \\sigma_F = 1{,}8\\sigma = 1{,}8 \\cdot 4 = 7{,}2 $$
+
+Omvandlingen sträcker ut och flyttar kurvan men ändrar inte dess form, så temperaturen är normalfördelad även i grader Fahrenheit.
+
+**Svar:** Medelvärdet är 69,8 °F och standardavvikelsen 7,2 °F. Tillägget 32 flyttar alla värden lika mycket och påverkar därför inte spridningen.
+
+**b)** Uttryck gränsen i standardavvikelser från medelvärdet:
+
+$$ 77 = 69{,}8 + 7{,}2 = \\mu_F + \\sigma_F $$
+
+Samma sak syns i grader Celsius: $77\\ ^\\circ\\mathrm{F}$ motsvarar $\\dfrac{77 - 32}{1{,}8} = 25\\ ^\\circ\\mathrm{C}$, och $25 = 21 + 4 = \\mu + \\sigma$.
+
+Över $\\mu + \\sigma$ ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+        },
+        {
+            level: 3,
+            question: `Ett varuhus säljer lampor från två fabriker. 60 % av lamporna kommer från fabrik A, där livslängden är normalfördelad med medelvärdet $1\\,000\\ \\mathrm{h}$ och standardavvikelsen $100\\ \\mathrm{h}$. Resten kommer från fabrik B, där livslängden är normalfördelad med medelvärdet $900\\ \\mathrm{h}$ och standardavvikelsen $150\\ \\mathrm{h}$.<br>a) Hur stor andel av varuhusets alla lampor håller längre än $1\\,100\\ \\mathrm{h}$? Svara i procent med två värdesiffror.<br>b) En elev tar medelvärdet av de två fabrikernas andelar för att lösa a). Förklara varför det ger fel svar.`,
+            answer: { value: 13, unit: '%', tol: 0.04 },
+            delsvar: [
+                { del: 'a', value: 13, unit: '%', tol: 0.04, etikett: 'längre än 1 100 h' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Räkna först andelen för varje fabrik för sig.
+
+Fabrik A: $1\\,100 = 1\\,000 + 100 = \\mu + \\sigma$. Över $\\mu + \\sigma$ ligger $13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\%$ (Geogebra ger mer exakt 0,1587).
+
+Fabrik B: $1\\,100$ ligger $\\dfrac{200}{150} \\approx 1{,}33$ standardavvikelser över medelvärdet, så ett digitalt verktyg behövs: "$\\mu = 900$ och $\\sigma = 150$ i GG med intervallet $x \\geq 1\\,100$ ger 0,0912."
+
+Av varuhusets lampor kommer andelen 0,6 från A och 0,4 från B. Andelen av alla lampor som håller längre än 1 100 h blir
+
+$$ 0{,}6 \\cdot 0{,}1587 + 0{,}4 \\cdot 0{,}0912 \\approx 0{,}0952 + 0{,}0365 = 0{,}1317 $$
+
+Rimligt: svaret ska ligga mellan B:s 9,1 % och A:s 15,9 %, och närmare A:s värde eftersom fler lampor kommer därifrån.
+
+**Svar:** Cirka 13 %
+
+**b)** Medelvärdet av andelarna, $\\dfrac{15{,}9\\ \\% + 9{,}1\\ \\%}{2} = 12{,}5\\ \\%$, räknar som om fabrikerna levererade lika många lampor. Fabrik A står för 60 % av lamporna och B för 40 %, så A:s andel måste väga tyngre. Andelen ska vägas med fabrikernas andel av lamporna, som i a).
+
+**Svar:** Fabrikerna levererar olika många lampor, så andelarna måste vägas med 0,6 och 0,4 i stället för att få lika stor vikt.`,
+        },
+        {
+            level: 3,
+            question: `En maskin fyller flaskor med schampo. Innehållet är normalfördelat, men medelvärdet går inte att ställa in exakt: det hamnar någonstans mellan $299\\ \\mathrm{ml}$ och $301\\ \\mathrm{ml}$. Kraven är att högst 2,3 % av flaskorna får innehålla mindre än $296\\ \\mathrm{ml}$ och högst 2,3 % får innehålla mer än $305\\ \\mathrm{ml}$.<br>a) Hur stor får standardavvikelsen högst vara för att båda kraven ska uppfyllas, var medelvärdet än hamnar?<br>b) Tillverkaren justerar maskinen så att medelvärdet i stället hamnar mellan $300{,}5\\ \\mathrm{ml}$ och $301{,}5\\ \\mathrm{ml}$. Hur stor får standardavvikelsen högst vara nu?`,
+            answer: { value: 1.5, unit: 'ml', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: 'ml', tol: 0.01, etikett: 'största $\\sigma$' },
+                { del: 'b', value: 1.75, unit: 'ml', tol: 0.01, etikett: 'största $\\sigma$' },
+            ],
+            solution: `Låt $\\mu$ vara medelvärdet och $\\sigma$ standardavvikelsen, i milliliter.
+
+Under $\\mu - 2\\sigma$ ligger exakt 2,3 %. Ligger en gräns längre bort från medelvärdet än två standardavvikelser hamnar en mindre andel utanför den, och ligger den närmare hamnar en större andel utanför. Ett krav på högst 2,3 % utanför en gräns betyder alltså att gränsen måste ligga minst två standardavvikelser från medelvärdet:
+
+$$ \\mu - 2\\sigma \\geq 296 \\quad (1) \\qquad\\qquad \\mu + 2\\sigma \\leq 305 \\quad (2) $$
+
+Båda olikheterna ska gälla för varje möjligt medelvärde. Det svåraste fallet är olika för de två kraven, så de prövas var för sig.
+
+**a)** Krav (1), $\\mu - 2\\sigma \\geq 296$, är svårast att uppfylla när medelvärdet hamnar så lågt som möjligt, $\\mu = 299$:
+
+$$ 299 - 2\\sigma \\geq 296 $$
+
+$$ 3 \\geq 2\\sigma $$
+
+$$ \\sigma \\leq 1{,}5 $$
+
+Krav (2), $\\mu + 2\\sigma \\leq 305$, är svårast när medelvärdet hamnar så högt som möjligt, $\\mu = 301$:
+
+$$ 301 + 2\\sigma \\leq 305 $$
+
+$$ 2\\sigma \\leq 4 $$
+
+$$ \\sigma \\leq 2 $$
+
+Båda villkoren måste gälla samtidigt, så det strängaste avgör: $\\sigma \\leq 1{,}5$. Gäller det, så uppfylls båda kraven även för alla medelvärden mellan 299 och 301 ml, eftersom de då ligger närmare mitten än de prövade extremfallen.
+
+Rimligt: toleransen är asymmetrisk kring intervallet för medelvärdet. Den undre gränsen 296 ml ligger bara 3 ml under det lägsta medelvärdet, medan den övre ligger 4 ml över det högsta, så det är den undre gränsen som begränsar.
+
+**Svar:** Högst 1,5 ml
+
+**b)** Samma resonemang med de nya extremfallen. Krav (1) med det lägsta medelvärdet $\\mu = 300{,}5$:
+
+$$ 300{,}5 - 2\\sigma \\geq 296 $$
+
+$$ 4{,}5 \\geq 2\\sigma $$
+
+$$ \\sigma \\leq 2{,}25 $$
+
+Krav (2) med det högsta medelvärdet $\\mu = 301{,}5$:
+
+$$ 301{,}5 + 2\\sigma \\leq 305 $$
+
+$$ 2\\sigma \\leq 3{,}5 $$
+
+$$ \\sigma \\leq 1{,}75 $$
+
+Det strängaste villkoret avgör: $\\sigma \\leq 1{,}75$. Nu är det den övre gränsen som begränsar, eftersom medelvärdet flyttats närmare 305 ml.
+
+**Svar:** Högst 1,75 ml`,
         },
     ],
 
@@ -150235,7 +156590,7 @@ $$ y = 270 \\cdot 25 + 2\\,500 = 6\\,750 + 2\\,500 = 9\\,250 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En regressionsanalys ger $r = 0{,}97$. Hur beskrivs korrelationen?`,
             choices: [
                 `Stark negativ korrelation`,
@@ -150244,7 +156599,7 @@ $$ y = 270 \\cdot 25 + 2\\,500 = 6\\,750 + 2\\,500 = 9\\,250 $$
                 `Stark positiv korrelation`,
             ],
             correct: 3,
-            solution: `Tecknet anger riktningen (positivt = stigande) och närheten till ±1 anger styrkan. 0,97 ligger mycket nära 1 — stark positiv korrelation.
+            solution: `Tecknet anger riktningen (positivt = stigande) och närheten till ±1 anger styrkan. 0,97 ligger mycket nära 1, alltså är korrelationen stark och positiv.
 
 **Svar:** Stark positiv korrelation.`,
         },
@@ -150264,20 +156619,666 @@ $$ x = \\frac{6\\,600}{270} = 24{,}4\\ldots $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Glassmodellen $y = 270x + 2\\,500$ ger en **negativ** försäljning för temperaturer under cirka −9 °C. Vad illustrerar detta?`,
             choices: [
                 `Korrelationskoefficienten måste vara negativ`,
                 `Glassförsäljning kan inte modelleras matematiskt`,
                 `Regressionslinjen är felräknad`,
-                `Modellen gäller bara inom det intervall där data samlades in — extrapolering långt utanför kan ge orimliga resultat`,
+                `Modellen gäller bara inom det intervall där data samlades in, och extrapolering långt utanför kan ge orimliga resultat`,
             ],
             correct: 3,
-            solution: `Nyckelinsikten: en regressionsmodell är byggd på data i ett visst intervall (här cirka 18–28 °C). Inom intervallet ger den bra uppskattningar — men långt utanför (extrapolering) kan den ge orimliga svar, som negativ försäljning.
+            solution: `Nyckelinsikten: en regressionsmodell är byggd på data i ett visst intervall (här cirka 18–28 °C). Inom intervallet ger den bra uppskattningar, men långt utanför (extrapolering) kan den ge orimliga svar, som negativ försäljning.
 
 Modellen är alltså inte "fel", men dess giltighetsområde är begränsat, och prognoser utanför datat ska tolkas med försiktighet.
 
-**Svar:** Modellen gäller bara inom rimligt intervall — extrapolering är osäker.`,
+**Svar:** Modellen gäller bara inom rimligt intervall. Extrapolering är osäker.`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Spridningsdiagrammet visar tolv observationer av två variabler $x$ och $y$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 270" width="570" height="405" role="img" aria-label="Ett spridningsdiagram med tolv punkter. Punkterna är tydligt spridda men ligger i stort sett lägre ju längre åt höger de står." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="46" y1="230" x2="360" y2="230" stroke="#0f1620" stroke-width="1.5"/><polygon points="368,230 359,226 359,234" fill="#0f1620"/><line x1="46" y1="230" x2="46" y2="16" stroke="#0f1620" stroke-width="1.5"/><polygon points="46,8 42,17 50,17" fill="#0f1620"/><text x="376" y="222" font-size="12" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="54" y="18" font-size="12" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan></text><circle cx="69.4" cy="53.9" r="3.4" fill="#c8324a"/><circle cx="92.8" cy="120.5" r="3.4" fill="#c8324a"/><circle cx="116.2" cy="71.1" r="3.4" fill="#c8324a"/><circle cx="139.5" cy="146.3" r="3.4" fill="#c8324a"/><circle cx="162.9" cy="84.0" r="3.4" fill="#c8324a"/><circle cx="186.3" cy="131.2" r="3.4" fill="#c8324a"/><circle cx="209.7" cy="77.5" r="3.4" fill="#c8324a"/><circle cx="233.1" cy="169.9" r="3.4" fill="#c8324a"/><circle cx="256.5" cy="118.3" r="3.4" fill="#c8324a"/><circle cx="279.8" cy="157.0" r="3.4" fill="#c8324a"/><circle cx="303.2" cy="101.2" r="3.4" fill="#c8324a"/><circle cx="326.6" cy="174.2" r="3.4" fill="#c8324a"/></svg>
+
+Vilket av värdena passar bäst som korrelationskoefficient $r$ för observationerna?`,
+            choices: [
+                `$r \\approx -0{,}95$`,
+                `$r \\approx -0{,}5$`,
+                `$r \\approx 0{,}5$`,
+                `$r \\approx 0{,}95$`,
+            ],
+            correct: 1,
+            solution: `Två saker avgör värdet på $r$: tecknet och hur nära $-1$ eller $1$ det ligger.
+
+- **Tecknet:** punkterna ligger i stort sett lägre ju längre åt höger de står. En tänkt linje genom dem har negativ lutning, så korrelationen är negativ och $r < 0$.
+- **Styrkan:** punkterna är tydligt spridda kring den tänkta linjen och ligger inte tätt längs den. Korrelationen är alltså svag, och $r$ ligger en bra bit från $-1$.
+
+Med $r \\approx -0{,}95$ hade punkterna legat nästan exakt på en fallande linje.
+
+**Svar:** $r \\approx -0{,}5$`,
+        },
+        {
+            level: 1,
+            question: `Ett kafé har under en vinter jämfört utetemperaturen med antalet sålda koppar varm choklad per dag. En linjär regression gav modellen $y = -4{,}2x + 96$, där $x$ är utetemperaturen i °C och $y$ är antalet sålda koppar.<br>Uppskatta med modellen hur många koppar som säljs en dag då det är 5 °C ute.`,
+            answer: { value: 75, unit: 'koppar' },
+            solution: `Vi sätter in temperaturen $x = 5$ i modellen:
+
+$$ y = -4{,}2 \\cdot 5 + 96 = -21 + 96 = 75 $$
+
+Rimligt: ju varmare det är, desto färre koppar säljs (lutningen är negativ), och vid 5 °C har försäljningen minskat med 21 koppar jämfört med 0 °C.
+
+**Svar:** Cirka 75 koppar`,
+        },
+        {
+            level: 1,
+            question: `Sju elever har noterat hur många timmar $x$ de pluggade inför ett prov och hur många poäng $y$ de fick på provet.
+
+| Studietid $x$ (h) | Poäng $y$ |
+| --- | --- |
+| 2 | 18 |
+| 3 | 22 |
+| 5 | 25 |
+| 6 | 31 |
+| 8 | 34 |
+| 9 | 39 |
+| 11 | 42 |
+
+Använd ett digitalt verktyg.<br>a) Bestäm ekvationen för regressionslinjen.<br>b) Bestäm korrelationskoefficienten $r$ med två decimaler.`,
+            answer: { value: 2.7, unit: '', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 2.7, unit: '', tol: 0.03, etikett: '$k \\approx$' },
+                { del: 'a', value: 13, unit: '', tol: 0.05, etikett: '$m \\approx$' },
+                { del: 'b', value: 0.99, unit: '', tol: 0.01, etikett: '$r \\approx$' },
+            ],
+            solution: `**a)** Starta Geogebra, växla till kalkylblad och skriv in tabellens värden i två kolumner, studietiden i den första. Markera värdena och välj *Tvåvariabels regressionsanalys*. Välj sedan regressionsmodellen *Linjär*. Ekvationen som visas är
+
+$$ y = 2{,}7072\\ldots x + 13{,}1261\\ldots $$
+
+Vi avrundar till lämpligt antal värdesiffror. Lutningen betyder att poängen i genomsnitt ökar med knappt 3 poäng för varje extra timme.
+
+**Svar:** $y \\approx 2{,}7x + 13$
+
+**b)** Under "Visa statistik" läser vi av korrelationskoefficienten: $r = 0{,}9894\\ldots$
+
+Värdet är positivt och mycket nära 1, vilket stämmer med att punkterna ligger tätt längs en stigande linje.
+
+**Svar:** $r \\approx 0{,}99$`,
+        },
+        {
+            level: 1,
+            question: `Vilket av följande par av variabler har troligen en **negativ** korrelation?`,
+            choices: [
+                `En begagnad bils ålder och dess pris`,
+                `En persons längd och skostorlek`,
+                `Utetemperaturen och glassförsäljningen`,
+                `Antalet sidor i en bok och bokens vikt`,
+            ],
+            correct: 0,
+            solution: `Korrelationen är negativ när den ena variabeln i regel blir mindre när den andra blir större. Punkterna i ett spridningsdiagram ligger då kring en fallande linje.
+
+- Ju äldre en begagnad bil är, desto lägre är i regel priset: negativ korrelation.
+- Längre personer har i regel större fötter, varmare väder ger mer glass och fler sidor ger en tyngre bok: alla tre är positiva korrelationer.
+
+**Svar:** En begagnad bils ålder och dess pris`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Tio löpare har angett hur många timmar $x$ de tränar per vecka och vilken tid $y$ minuter de har på $3\\,000\\ \\mathrm{m}$. Spridningsdiagrammet visar resultatet tillsammans med regressionslinjen.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" width="600" height="435" role="img" aria-label="Spridningsdiagram över träningstid per vecka och tid på 3 000 meter för tio löpare, med en fallande regressionslinje inritad. Rutnätet har en ruta per timme i sidled och en halv minut i höjdled." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="75.5" y1="26" x2="75.5" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="104.9" y1="26" x2="104.9" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="134.4" y1="26" x2="134.4" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="163.8" y1="26" x2="163.8" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="193.3" y1="26" x2="193.3" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="222.7" y1="26" x2="222.7" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="252.2" y1="26" x2="252.2" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="281.6" y1="26" x2="281.6" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="311.1" y1="26" x2="311.1" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="340.5" y1="26" x2="340.5" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="370.0" y1="26" x2="370.0" y2="250" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="222.0" x2="370" y2="222.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="194.0" x2="370" y2="194.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="166.0" x2="370" y2="166.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="138.0" x2="370" y2="138.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="110.0" x2="370" y2="110.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="82.0" x2="370" y2="82.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="54.0" x2="370" y2="54.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="26.0" x2="370" y2="26.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="250" x2="380" y2="250" stroke="#0f1620" stroke-width="1.5"/><polygon points="388,250 379,246 379,254" fill="#0f1620"/><line x1="46" y1="250" x2="46" y2="16" stroke="#0f1620" stroke-width="1.5"/><polygon points="46,8 42,17 50,17" fill="#0f1620"/><line x1="46.0" y1="250" x2="46.0" y2="254" stroke="#0f1620" stroke-width="1.2"/><text x="46.0" y="267" font-size="12" text-anchor="middle" fill="#0f1620">0</text><line x1="104.9" y1="250" x2="104.9" y2="254" stroke="#0f1620" stroke-width="1.2"/><text x="104.9" y="267" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="163.8" y1="250" x2="163.8" y2="254" stroke="#0f1620" stroke-width="1.2"/><text x="163.8" y="267" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="222.7" y1="250" x2="222.7" y2="254" stroke="#0f1620" stroke-width="1.2"/><text x="222.7" y="267" font-size="12" text-anchor="middle" fill="#0f1620">6</text><line x1="281.6" y1="250" x2="281.6" y2="254" stroke="#0f1620" stroke-width="1.2"/><text x="281.6" y="267" font-size="12" text-anchor="middle" fill="#0f1620">8</text><line x1="340.5" y1="250" x2="340.5" y2="254" stroke="#0f1620" stroke-width="1.2"/><text x="340.5" y="267" font-size="12" text-anchor="middle" fill="#0f1620">10</text><line x1="42" y1="250.0" x2="46" y2="250.0" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="254.0" font-size="12" text-anchor="end" fill="#0f1620">12</text><line x1="42" y1="194.0" x2="46" y2="194.0" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="198.0" font-size="12" text-anchor="end" fill="#0f1620">13</text><line x1="42" y1="138.0" x2="46" y2="138.0" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="142.0" font-size="12" text-anchor="end" fill="#0f1620">14</text><line x1="42" y1="82.0" x2="46" y2="82.0" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="86.0" font-size="12" text-anchor="end" fill="#0f1620">15</text><line x1="42" y1="26.0" x2="46" y2="26.0" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="30.0" font-size="12" text-anchor="end" fill="#0f1620">16</text><text x="396" y="242" font-size="12" text-anchor="end" fill="#0f1620">Träning (h/vecka)</text><text x="54" y="18" font-size="12" text-anchor="start" fill="#0f1620">Tid (min)</text><line x1="46.0" y1="54.0" x2="370.0" y2="208.0" stroke="#c8324a" stroke-width="2" stroke-linecap="butt"/><circle cx="75.5" cy="62.4" r="3.4" fill="#0f1620"/><circle cx="104.9" cy="93.2" r="3.4" fill="#0f1620"/><circle cx="134.4" cy="84.8" r="3.4" fill="#0f1620"/><circle cx="163.8" cy="115.6" r="3.4" fill="#0f1620"/><circle cx="193.3" cy="124.0" r="3.4" fill="#0f1620"/><circle cx="222.7" cy="149.2" r="3.4" fill="#0f1620"/><circle cx="252.2" cy="146.4" r="3.4" fill="#0f1620"/><circle cx="281.6" cy="154.8" r="3.4" fill="#0f1620"/><circle cx="311.1" cy="180.0" r="3.4" fill="#0f1620"/><circle cx="340.5" cy="199.6" r="3.4" fill="#0f1620"/></svg>
+
+a) Bestäm ekvationen för regressionslinjen genom avläsning i diagrammet.<br>b) Uppskatta med din modell tiden för en löpare som tränar 6 timmar per vecka. Svara i minuter.`,
+            answer: { value: 14, unit: 'min', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: -0.25, unit: '', tol: 0.05, etikett: '$k =$' },
+                { del: 'a', value: 15.5, unit: '', tol: 0.01, etikett: '$m =$' },
+                { del: 'b', value: 14, unit: 'min', tol: 0.02 },
+            ],
+            solution: `**a)** Regressionslinjen är en rät linje, $y = kx + m$. Vi läser av två punkter på linjen som ligger långt ifrån varandra och där linjen korsar rutnätet exakt: $(2;\\ 15)$ och $(10;\\ 13)$.
+
+Lutningen är
+
+$$ k = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{13 - 15}{10 - 2} = \\dfrac{-2}{8} = -0{,}25 $$
+
+Linjen skär $y$-axeln vid 15,5, vilket också fås genom insättning av punkten $(2;\\ 15)$ i $y = -0{,}25x + m$:
+
+$$ 15 = -0{,}25 \\cdot 2 + m $$
+
+$$ m = 15 + 0{,}5 = 15{,}5 $$
+
+Lutningen betyder att tiden i genomsnitt minskar med 0,25 minuter, alltså 15 sekunder, för varje extra träningstimme per vecka.
+
+**Svar:** $y = -0{,}25x + 15{,}5$
+
+**b)** Vi sätter in $x = 6$:
+
+$$ y = -0{,}25 \\cdot 6 + 15{,}5 = -1{,}5 + 15{,}5 = 14 $$
+
+Rimligt: 6 timmar ligger mitt i det undersökta intervallet, och i diagrammet ligger löparna kring 6 timmar strax under och strax över 14 minuter.
+
+**Svar:** Cirka 14 minuter`,
+        },
+        {
+            level: 2,
+            question: `Höjden $y$ cm hos en solros har mätts under de första veckorna efter planteringen. En linjär regression gav modellen $y = 1{,}6x + 4{,}5$, där $x$ är antalet dygn sedan planteringen.<br>a) Tolka talen 1,6 och 4,5 i modellen.<br>b) Efter hur många dygn är solrosen 30 cm hög enligt modellen? Svara i hela dygn.`,
+            answer: { value: 16, unit: 'dygn', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 16, unit: 'dygn', tol: 0.03 },
+            ],
+            solution: `**a)** Modellen har formen $y = kx + m$.
+
+- $k = 1{,}6$ är lutningen: för varje dygn som går ökar höjden med 1,6 cm, i genomsnitt enligt modellen.
+- $m = 4{,}5$ är värdet på $y$ när $x = 0$: solrosen var cirka 4,5 cm hög när den planterades.
+
+**Svar:** Solrosen växer cirka 1,6 cm per dygn och var cirka 4,5 cm hög vid planteringen.
+
+**b)** Vi sätter $y = 30$ och löser ekvationen:
+
+$$ 1{,}6x + 4{,}5 = 30 $$
+
+Vi subtraherar 4,5 från båda led:
+
+$$ 1{,}6x = 25{,}5 $$
+
+Vi dividerar båda led med 1,6:
+
+$$ x = \\dfrac{25{,}5}{1{,}6} = 15{,}9375 $$
+
+Kontroll: $1{,}6 \\cdot 16 + 4{,}5 = 30{,}1$, alltså strax över 30 cm efter 16 dygn.
+
+**Svar:** Efter cirka 16 dygn`,
+        },
+        {
+            level: 2,
+            question: `Under en fjällvandring mättes lufttemperaturen $y$ °C på olika höjder $x$ meter över havet under samma eftermiddag.
+
+| Höjd $x$ (m) | Temperatur $y$ (°C) |
+| --- | --- |
+| 200 | 14,1 |
+| 450 | 12,6 |
+| 700 | 10,8 |
+| 950 | 9,5 |
+| 1 200 | 7,7 |
+| 1 450 | 6,2 |
+
+a) Bestäm med ett digitalt verktyg ekvationen för regressionslinjen och korrelationskoefficienten.<br>b) Uppskatta med modellen temperaturen på höjden 1 000 m.<br>c) Fjällets topp ligger 2 100 m över havet. Vilken temperatur ger modellen där, och hur säker är den uppskattningen?`,
+            answer: { value: 9.1, unit: '°C', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: -0.0063, unit: '', tol: 0.03, etikett: '$k \\approx$' },
+                { del: 'a', value: 15.4, unit: '', tol: 0.01, etikett: '$m \\approx$' },
+                { del: 'a', value: -1, unit: '', tol: 0.01, etikett: '$r \\approx$' },
+                { del: 'b', value: 9.1, unit: '°C', tol: 0.03 },
+                { del: 'c', value: 2.2, unit: '°C', tol: 0.1 },
+            ],
+            solution: `**a)** I Geogebras kalkylblad skriver vi höjderna i första kolumnen och temperaturerna i den andra, markerar värdena och väljer *Tvåvariabels regressionsanalys* med modellen *Linjär*. Det ger
+
+$$ y = -0{,}0063428\\ldots x + 15{,}3828\\ldots $$
+
+och under "Visa statistik" $r = -0{,}9994\\ldots$
+
+Lutningen betyder att temperaturen sjunker med cirka 0,0063 °C per meter, alltså cirka 0,6 °C per 100 m uppåt.
+
+**Svar:** $y \\approx -0{,}0063x + 15{,}4$ och $r \\approx -1{,}00$
+
+**b)** Vi sätter in $x = 1\\,000$:
+
+$$ y = -0{,}0063 \\cdot 1\\,000 + 15{,}4 = -6{,}3 + 15{,}4 = 9{,}1 $$
+
+Höjden 1 000 m ligger mellan de uppmätta höjderna 950 m och 1 200 m, och 9,1 °C ligger mellan de uppmätta temperaturerna 9,5 °C och 7,7 °C. Uppskattningen är rimlig.
+
+**Svar:** Cirka 9,1 °C
+
+**c)** Vi sätter in $x = 2\\,100$:
+
+$$ y = -0{,}0063 \\cdot 2\\,100 + 15{,}4 = -13{,}23 + 15{,}4 = 2{,}17 $$
+
+Inom de uppmätta höjderna är modellen mycket bra, eftersom $r$ ligger nära $-1$. Men mätningarna slutar på 1 450 m, och toppen ligger 650 m högre. Där vet vi ingenting om hur temperaturen beter sig: vinden kan vara starkare, molnen kan ligga annorlunda och sambandet behöver inte vara linjärt hela vägen. Att använda modellen så långt utanför mätområdet kallas extrapolering och ger en osäker uppskattning.
+
+**Svar:** Cirka 2 °C, men uppskattningen är osäker eftersom 2 100 m ligger långt utanför mätområdet.`,
+        },
+        {
+            level: 2,
+            question: `I en stad visade det sig att antalet sålda paraplyer per vecka och antalet trafikolyckor per vecka under ett år hade korrelationskoefficienten $r = 0{,}88$. Vilken slutsats är rimligast?`,
+            choices: [
+                `Paraplyer orsakar trafikolyckor`,
+                `Korrelationen är svag och kan bortses från`,
+                `Båda ökar när det regnar, så sambandet beror troligen på en tredje variabel`,
+                `Trafikolyckor får fler att köpa paraplyer`,
+            ],
+            correct: 2,
+            solution: `Värdet $r = 0{,}88$ ligger nära 1, så det finns en stark positiv korrelation. Korrelationen är alltså inte svag.
+
+Men en korrelation säger bara att variablerna brukar öka tillsammans, inte att den ena orsakar den andra. Under regniga veckor köps fler paraplyer, och samtidigt blir vägarna hala och sikten sämre, vilket ger fler trafikolyckor. Båda variablerna styrs alltså av vädret, en tredje variabel som inte finns med i undersökningen.
+
+**Svar:** Båda ökar när det regnar, så sambandet beror troligen på en tredje variabel.`,
+        },
+        {
+            level: 2,
+            question: `Ett badhus använder modellen $y = 14x - 60$ för antalet besökare $y$ en sommardag då det är $x$ °C varmt. Tabellen visar fyra verkliga dagar.
+
+| Temperatur (°C) | Antal besökare |
+| --- | --- |
+| 20 | 225 |
+| 24 | 262 |
+| 27 | 330 |
+| 30 | 351 |
+
+Vilken av dagarna avviker mest från modellen? Svara med hur många besökare avvikelsen är.`,
+            answer: { value: 14, unit: 'besökare' },
+            solution: `Vi räknar ut vad modellen förutsäger för varje dag och jämför med det verkliga antalet. Avvikelsen är verkligt antal minus modellens värde.
+
+| Temperatur (°C) | Modellen $14x - 60$ | Verkligt antal | Avvikelse |
+| --- | --- | --- | --- |
+| 20 | 220 | 225 | 5 |
+| 24 | 276 | 262 | −14 |
+| 27 | 318 | 330 | 12 |
+| 30 | 360 | 351 | −9 |
+
+Till exempel för dagen med 24 °C:
+
+$$ y = 14 \\cdot 24 - 60 = 336 - 60 = 276 $$
+
+och avvikelsen blir $262 - 276 = -14$.
+
+Störst avvikelse till beloppet har dagen med 24 °C. Då kom 14 besökare färre än modellen förutsäger.
+
+**Svar:** Dagen med 24 °C, som hade 14 besökare färre än modellen.`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Ett kafé har undersökt hur många portioner soppa $y$ som säljs per dag. En linjär regression gav modellen $y = -3{,}5x + 120$ med korrelationskoefficienten $r = -0{,}91$, där $x$ är utetemperaturen i °C.<br>Kaféets amerikanska ägare vill ha temperaturen i grader Fahrenheit, $F$. Sambandet mellan skalorna är $x = \\dfrac{F - 32}{1{,}8}$.<br>a) Bestäm modellens ekvation uttryckt i $F$.<br>b) Vilket värde får korrelationskoefficienten när temperaturen anges i grader Fahrenheit? Motivera.<br>c) Bestäm generellt lutningen och $m$-värdet i Fahrenheit-modellen, uttryckt i $k$ och $m$, om modellen i grader Celsius är $y = kx + m$.`,
+            answer: { value: -1.94, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: -1.94, unit: '', tol: 0.01, etikett: 'lutning' },
+                { del: 'a', value: 182, unit: '', tol: 0.01, etikett: '$m$-värde' },
+                { del: 'b', value: -0.91, unit: '', tol: 0.01, etikett: '$r =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi ersätter $x$ i modellen med $\\dfrac{F - 32}{1{,}8}$:
+
+$$ y = -3{,}5 \\cdot \\dfrac{F - 32}{1{,}8} + 120 $$
+
+Vi delar upp bråket och multiplicerar in:
+
+$$ y = \\dfrac{-3{,}5}{1{,}8} \\cdot F + \\dfrac{-3{,}5 \\cdot (-32)}{1{,}8} + 120 $$
+
+$$ y = -1{,}944\\ldots \\cdot F + 62{,}22\\ldots + 120 = -1{,}944\\ldots \\cdot F + 182{,}22\\ldots $$
+
+Kontroll: $10\\ \\mathrm{°C}$ motsvarar $50\\ \\mathrm{°F}$. Den gamla modellen ger $-3{,}5 \\cdot 10 + 120 = 85$ portioner, och den nya ger $-1{,}944\\ldots \\cdot 50 + 182{,}22\\ldots = 85$ portioner. Modellerna stämmer överens.
+
+**Svar:** $y \\approx -1{,}94F + 182$
+
+**b)** Varje observation har samma $y$-värde som förut, och dess temperatur räknas bara om till en annan skala. Omräkningen är linjär och växande: en grad Celsius motsvarar alltid 1,8 grader Fahrenheit, och högre temperatur i den ena skalan är högre i den andra. Spridningsdiagrammet får därför exakt samma utseende, bara med andra tal på $x$-axeln. Punkterna ligger lika nära regressionslinjen som förut, och linjen lutar fortfarande nedåt. Korrelationens styrka och riktning är oförändrade.
+
+**Svar:** $r = -0{,}91$, eftersom omräkningen bara byter skala på $x$-axeln och inte ändrar hur punkterna ligger i förhållande till linjen.
+
+**c)** Samma räkning med $k$ och $m$:
+
+$$ y = k \\cdot \\dfrac{F - 32}{1{,}8} + m = \\dfrac{k}{1{,}8} \\cdot F - \\dfrac{32k}{1{,}8} + m $$
+
+Eftersom $\\dfrac{1}{1{,}8} = \\dfrac{5}{9}$ och $\\dfrac{32}{1{,}8} = \\dfrac{160}{9}$ blir modellen
+
+$$ y = \\dfrac{5k}{9} \\cdot F + m - \\dfrac{160k}{9} $$
+
+Kontroll med a): $k = -3{,}5$ ger lutningen $\\dfrac{5 \\cdot (-3{,}5)}{9} = -1{,}944\\ldots$ och $m$-värdet $120 + \\dfrac{160 \\cdot 3{,}5}{9} = 182{,}22\\ldots$, samma som förut.
+
+**Svar:** Lutningen blir $\\dfrac{5k}{9}$ och $m$-värdet $m - \\dfrac{160k}{9}$.`,
+        },
+        {
+            level: 3,
+            question: `Två butiker har följt sin försäljning under ett halvår. Tabellen visar försäljningen i tusentals kronor (tkr) för varje månad $x$.
+
+| Månad $x$ | Butik A (tkr) | Butik B (tkr) |
+| --- | --- | --- |
+| 1 | 52 | 40 |
+| 2 | 55 | 45 |
+| 3 | 57 | 49 |
+| 4 | 61 | 52 |
+| 5 | 62 | 57 |
+| 6 | 66 | 60 |
+
+a) Bestäm en linjär modell för var och en av butikernas försäljning.<br>b) Under vilken månad säljer butik B för första gången mer än butik A, enligt modellerna?<br>c) Hur tillförlitlig är svaret i b? Resonera utifrån data och modeller.`,
+            answer: { value: 11, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 2.71, unit: '', tol: 0.01, etikett: '$k$ för A' },
+                { del: 'a', value: 49.3, unit: '', tol: 0.01, etikett: '$m$ för A' },
+                { del: 'a', value: 3.97, unit: '', tol: 0.01, etikett: '$k$ för B' },
+                { del: 'a', value: 36.6, unit: '', tol: 0.01, etikett: '$m$ för B' },
+                { del: 'b', value: 11, unit: '', tol: 0.01, etikett: 'månad' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Vi gör en linjär regression för varje butik i Geogebra, med månaden som $x$ och försäljningen i tkr som $y$:
+
+- Butik A: $y = 2{,}7142\\ldots x + 49{,}333\\ldots$, med $r = 0{,}993$
+- Butik B: $y = 3{,}9714\\ldots x + 36{,}6$, med $r = 0{,}997$
+
+Båda korrelationerna är starka, så linjära modeller beskriver halvåret väl.
+
+**Svar:** Butik A: $y \\approx 2{,}71x + 49{,}3$. Butik B: $y \\approx 3{,}97x + 36{,}6$
+
+**b)** Butik B säljer mer än butik A när B:s modell ger det större värdet. Vi bestämmer först var linjerna skär varandra:
+
+$$ 3{,}97x + 36{,}6 = 2{,}71x + 49{,}3 $$
+
+Vi subtraherar $2{,}71x$ och $36{,}6$ från båda led:
+
+$$ 1{,}26x = 12{,}7 $$
+
+$$ x = \\dfrac{12{,}7}{1{,}26} = 10{,}08 $$
+
+Med de ej avrundade värdena från Geogebra blir skärningen $x = 10{,}13$. Före skärningen säljer A mest, eftersom A:s linje ligger högst vid $x = 0$. Efter skärningen säljer B mest. Kontroll med de ej avrundade modellerna: månad 10 ger A 76,5 tkr och B 76,3 tkr, medan månad 11 ger A 79,2 tkr och B 80,3 tkr.
+
+**Svar:** Under månad 11
+
+**c)** Det som talar för svaret är att båda korrelationerna är mycket starka, så under det första halvåret har försäljningen ökat jämnt i båda butikerna.
+
+Det som talar emot är flera saker:
+
+- Månad 11 ligger fem månader efter de sista mätningarna. Vi extrapolerar, och vi vet inte om ökningen fortsätter i samma takt. Säsonger, till exempel julhandel eller sommaruppehåll, kan ändra försäljningen.
+- Linjerna skär varandra under en mycket liten vinkel: lutningarna skiljer bara 1,26 tkr per månad. Då flyttar sig skärningspunkten långt av små ändringar. Avrundar vi modellerna till $y = 2{,}7x + 49$ och $y = 4{,}0x + 37$ hamnar skärningen vid $x = \\dfrac{12}{1{,}3} = 9{,}2$, nästan en månad tidigare.
+- Sex mätpunkter per butik är få. En enda ovanlig månad kan ändra lutningen märkbart.
+
+**Svar:** Om trenden håller i sig går butik B troligen förbi butik A under nästa halvår, men den exakta månaden är mycket osäker, eftersom vi extrapolerar och linjerna skär varandra under en liten vinkel.`,
+        },
+        {
+            level: 3,
+            question: `En odlare har gett åtta lika stora odlingsrutor olika mängd gödsel och vägt skörden i varje ruta. I rutan med 50 g/m² åt sniglar upp en stor del av plantorna.
+
+| Gödsel $x$ (g/m²) | Skörd $y$ (kg) |
+| --- | --- |
+| 10 | 3,1 |
+| 20 | 3,8 |
+| 30 | 4,2 |
+| 40 | 5,0 |
+| 50 | 2,1 |
+| 60 | 5,9 |
+| 70 | 6,6 |
+| 80 | 7,0 |
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="600" height="420" role="img" aria-label="Spridningsdiagram över gödselmängd och skörd i åtta odlingsrutor. Sju punkter ligger nästan på en stigande linje, men punkten vid 50 gram ligger långt under de andra." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="82.0" y1="26" x2="82.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="118.0" y1="26" x2="118.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="154.0" y1="26" x2="154.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="190.0" y1="26" x2="190.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="226.0" y1="26" x2="226.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="262.0" y1="26" x2="262.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="298.0" y1="26" x2="298.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="334.0" y1="26" x2="334.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="370.0" y1="26" x2="370.0" y2="240" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="213.3" x2="370" y2="213.3" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="186.5" x2="370" y2="186.5" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="159.8" x2="370" y2="159.8" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="133.0" x2="370" y2="133.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="106.3" x2="370" y2="106.3" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="79.5" x2="370" y2="79.5" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="52.8" x2="370" y2="52.8" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="26.0" x2="370" y2="26.0" stroke="#dbe3ea" stroke-width="1"/><line x1="46" y1="240" x2="380" y2="240" stroke="#0f1620" stroke-width="1.5"/><polygon points="388,240 379,236 379,244" fill="#0f1620"/><line x1="46" y1="240" x2="46" y2="16" stroke="#0f1620" stroke-width="1.5"/><polygon points="46,8 42,17 50,17" fill="#0f1620"/><line x1="46.0" y1="240" x2="46.0" y2="244" stroke="#0f1620" stroke-width="1.2"/><text x="46.0" y="257" font-size="12" text-anchor="middle" fill="#0f1620">0</text><line x1="118.0" y1="240" x2="118.0" y2="244" stroke="#0f1620" stroke-width="1.2"/><text x="118.0" y="257" font-size="12" text-anchor="middle" fill="#0f1620">20</text><line x1="190.0" y1="240" x2="190.0" y2="244" stroke="#0f1620" stroke-width="1.2"/><text x="190.0" y="257" font-size="12" text-anchor="middle" fill="#0f1620">40</text><line x1="262.0" y1="240" x2="262.0" y2="244" stroke="#0f1620" stroke-width="1.2"/><text x="262.0" y="257" font-size="12" text-anchor="middle" fill="#0f1620">60</text><line x1="334.0" y1="240" x2="334.0" y2="244" stroke="#0f1620" stroke-width="1.2"/><text x="334.0" y="257" font-size="12" text-anchor="middle" fill="#0f1620">80</text><line x1="42" y1="240.0" x2="46" y2="240.0" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="244.0" font-size="12" text-anchor="end" fill="#0f1620">0</text><line x1="42" y1="186.5" x2="46" y2="186.5" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="190.5" font-size="12" text-anchor="end" fill="#0f1620">2</text><line x1="42" y1="133.0" x2="46" y2="133.0" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="137.0" font-size="12" text-anchor="end" fill="#0f1620">4</text><line x1="42" y1="79.5" x2="46" y2="79.5" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="83.5" font-size="12" text-anchor="end" fill="#0f1620">6</text><line x1="42" y1="26.0" x2="46" y2="26.0" stroke="#0f1620" stroke-width="1.2"/><text x="39" y="30.0" font-size="12" text-anchor="end" fill="#0f1620">8</text><text x="396" y="232" font-size="12" text-anchor="end" fill="#0f1620">Gödsel (g/m²)</text><text x="54" y="18" font-size="12" text-anchor="start" fill="#0f1620">Skörd (kg)</text><circle cx="82.0" cy="157.1" r="3.4" fill="#c8324a"/><circle cx="118.0" cy="138.4" r="3.4" fill="#c8324a"/><circle cx="154.0" cy="127.6" r="3.4" fill="#c8324a"/><circle cx="190.0" cy="106.3" r="3.4" fill="#c8324a"/><circle cx="226.0" cy="183.8" r="3.4" fill="#c8324a"/><circle cx="262.0" cy="82.2" r="3.4" fill="#c8324a"/><circle cx="298.0" cy="63.5" r="3.4" fill="#c8324a"/><circle cx="334.0" cy="52.8" r="3.4" fill="#c8324a"/></svg>
+
+a) Bestäm regressionslinjen och korrelationskoefficienten för alla åtta rutorna.<br>b) Bestäm regressionslinjen och korrelationskoefficienten när rutan med 50 g/m² tas bort.<br>c) Odlaren vill uppskatta skörden om rutorna gödslas med 55 g/m². Vilken av modellerna bör användas? Motivera och ange uppskattningen i kg med en decimal.`,
+            answer: { value: 5.7, unit: 'kg', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 0.0518, unit: '', tol: 0.02, etikett: '$k \\approx$' },
+                { del: 'a', value: 2.38, unit: '', tol: 0.02, etikett: '$m \\approx$' },
+                { del: 'a', value: 0.74, unit: '', tol: 0.02, etikett: '$r \\approx$' },
+                { del: 'b', value: 0.0557, unit: '', tol: 0.02, etikett: '$k \\approx$' },
+                { del: 'b', value: 2.62, unit: '', tol: 0.02, etikett: '$m \\approx$' },
+                { del: 'b', value: 1, unit: '', tol: 0.01, etikett: '$r \\approx$' },
+                { del: 'c', value: 5.7, unit: 'kg', tol: 0.02 },
+            ],
+            solution: `**a)** Linjär regression i Geogebra med alla åtta rutorna ger
+
+$$ y = 0{,}05178\\ldots x + 2{,}382\\ldots $$
+
+och $r = 0{,}7357\\ldots$
+
+**Svar:** $y \\approx 0{,}0518x + 2{,}38$ och $r \\approx 0{,}74$
+
+**b)** Utan rutan med 50 g/m² återstår sju rutor, och regressionen ger
+
+$$ y = 0{,}05571\\ldots x + 2{,}618\\ldots $$
+
+och $r = 0{,}9977\\ldots$
+
+En enda avvikande punkt sänkte alltså $r$ från nästan 1 till 0,74 och drog ned regressionslinjen.
+
+**Svar:** $y \\approx 0{,}0557x + 2{,}62$ och $r \\approx 1{,}00$
+
+**c)** Frågan gäller hur gödseln påverkar skörden. Den låga skörden i rutan med 50 g/m² beror på sniglarna, inte på gödseln, så den punkten säger ingenting om sambandet vi vill beskriva. Det finns alltså ett känt skäl att ta bort den. (Att ta bort punkter bara för att de inte passar in vore däremot fel: då kan vilket samband som helst konstrueras.) Övriga sju punkter ligger nästan exakt på en linje, vilket stärker att de beskriver sambandet.
+
+Modellen från b) ger
+
+$$ y = 0{,}0557 \\cdot 55 + 2{,}62 = 3{,}0635 + 2{,}62 = 5{,}6835 $$
+
+Som jämförelse ger modellen från a)
+
+$$ y = 0{,}0518 \\cdot 55 + 2{,}38 = 2{,}849 + 2{,}38 = 5{,}229 $$
+
+alltså nästan ett halvt kilo mindre, enbart på grund av sniglarna. 55 g/m² ligger mitt i det undersökta området, så uppskattningen är en interpolation och bör vara tillförlitlig.
+
+**Svar:** Modellen utan rutan med 50 g/m² bör användas, eftersom den avvikande skörden har en känd orsak som inte har med gödseln att göra. Den ger cirka 5,7 kg.`,
+        },
+        {
+            level: 3,
+            question: `Tabellen visar vinnartiden $y$ minuter i ett långlopp på skidor vart femte år.
+
+| År | 1990 | 1995 | 2000 | 2005 | 2010 | 2015 | 2020 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Vinnartid (min) | 152 | 149 | 147 | 143 | 141 | 138 | 136 |
+
+a) Bestäm en linjär modell för vinnartiden, där $x$ är antalet år efter 1990, och bestäm korrelationskoefficienten.<br>b) Loppet körs varje år. Vilket år är vinnartiden för första gången under 2 timmar enligt modellen?<br>c) Vilket år blir vinnartiden 0 minuter enligt modellen? Vad säger det om modellen, och hur borde en bättre modell se ut?`,
+            answer: { value: 2049, unit: '', tol: 0.0002 },
+            delsvar: [
+                { del: 'a', value: -0.543, unit: '', tol: 0.01, etikett: '$k \\approx$' },
+                { del: 'a', value: 151.9, unit: '', tol: 0.005, etikett: '$m \\approx$' },
+                { del: 'a', value: -1, unit: '', tol: 0.01, etikett: '$r \\approx$' },
+                { del: 'b', value: 2049, unit: '', tol: 0.0002, etikett: 'år' },
+                { del: 'c', value: 2270, unit: '', tol: 0.0003, etikett: 'år' },
+            ],
+            solution: `**a)** Vi skriver in $x = 0, 5, 10, \\ldots, 30$ och vinnartiderna i Geogebras kalkylblad och gör en linjär regression:
+
+$$ y = -0{,}54285\\ldots x + 151{,}857\\ldots $$
+
+och $r = -0{,}9972\\ldots$
+
+Vinnartiden har alltså minskat med drygt en halv minut per år, mycket jämnt under perioden.
+
+**Svar:** $y \\approx -0{,}543x + 151{,}9$ och $r \\approx -1{,}00$
+
+**b)** 2 timmar är 120 minuter. Vi söker de $x$ som ger $y < 120$:
+
+$$ -0{,}543x + 151{,}9 < 120 $$
+
+Vi subtraherar 151,9 från båda led:
+
+$$ -0{,}543x < -31{,}9 $$
+
+Vi dividerar båda led med $-0{,}543$. Talet är negativt, så olikhetstecknet vänds:
+
+$$ x > \\dfrac{-31{,}9}{-0{,}543} = 58{,}75 $$
+
+$x = 58{,}75$ motsvarar året $1990 + 58{,}75 = 2048{,}75$. Loppet körs en gång per år, så det första lopp där modellen ger en tid under 120 minuter är det med $x = 59$.
+
+**Svar:** År 2049
+
+**c)** Vi sätter $y = 0$:
+
+$$ -0{,}543x + 151{,}9 = 0 $$
+
+$$ x = \\dfrac{151{,}9}{0{,}543} = 279{,}7 $$
+
+vilket motsvarar året $1990 + 279{,}7 = 2269{,}7$, alltså år 2270.
+
+En vinnartid på 0 minuter är omöjlig: åkarna kan inte ta sig fram hur fort som helst. Modellen ger dessutom negativa tider efter 2270. Det visar att den linjära modellen bara beskriver de år då data samlades in. Den förutsätter att tiden minskar lika mycket varje år för all framtid, och det kan inte stämma.
+
+En bättre modell borde minska allt långsammare och närma sig en lägsta tid som aldrig passeras, ungefär som en kurva som planar ut. Förbättringarna kommer av bättre träning, utrustning och vallning, och sådana förbättringar blir mindre ju närmare gränsen för vad en människa orkar man kommer.
+
+**Svar:** År 2270. Det visar att den linjära modellen inte håller långt utanför mätåren. En bättre modell minskar allt långsammare och närmar sig en lägsta möjlig vinnartid.`,
+        },
+        {
+            level: 3,
+            question: `En bilfirma använder den linjära modellen $y = -18\\,000x + 240\\,000$ för värdet $y$ kr av en viss bilmodell som är $x$ år gammal.<br>a) Med hur många procent minskar värdet under det första året, och med hur många procent under det femte året?<br>b) Efter hur lång tid är bilen värd 0 kr enligt modellen?<br>c) Bestäm en exponentiell modell $y = C \\cdot a^x$ som ger samma värde som den linjära modellen när bilen är ny och när den är 5 år gammal. Jämför modellernas värden när bilen är 10 år gammal, och resonera om vilken modell som är rimligast för äldre bilar.`,
+            answer: { value: 13.3, unit: 'år', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 7.5, unit: '%', tol: 0.01, etikett: 'första året' },
+                { del: 'a', value: 10.7, unit: '%', tol: 0.01, etikett: 'femte året' },
+                { del: 'b', value: 13.3, unit: 'år', tol: 0.01 },
+                { del: 'c', value: 0.910, unit: '', tol: 0.002, etikett: '$a \\approx$' },
+                { del: 'c', value: 94000, unit: 'kr', tol: 0.01, etikett: 'exponentiell modell, 10 år' },
+                { del: 'c', value: 60000, unit: 'kr', tol: 0.01, etikett: 'linjär modell, 10 år' },
+            ],
+            solution: `**a)** Enligt modellen minskar värdet med $18\\,000$ kr varje år. Den procentuella minskningen räknas från värdet i början av året.
+
+Första året börjar värdet på $240\\,000$ kr:
+
+$$ \\dfrac{18\\,000}{240\\,000} = 0{,}075 = 7{,}5\\ \\% $$
+
+Femte året börjar när bilen är 4 år gammal:
+
+$$ y = -18\\,000 \\cdot 4 + 240\\,000 = 168\\,000 $$
+
+$$ \\dfrac{18\\,000}{168\\,000} = 0{,}10714\\ldots \\approx 10{,}7\\ \\% $$
+
+**Svar:** Med 7,5 % det första året och med cirka 10,7 % det femte året.
+
+**b)** Vi sätter $y = 0$:
+
+$$ -18\\,000x + 240\\,000 = 0 $$
+
+$$ x = \\dfrac{240\\,000}{18\\,000} = 13{,}33\\ldots $$
+
+**Svar:** Efter cirka 13 år och 4 månader
+
+**c)** Ny bil: $x = 0$ ger $C \\cdot a^0 = C$, så $C = 240\\,000$.
+
+Efter 5 år ger den linjära modellen $-18\\,000 \\cdot 5 + 240\\,000 = 150\\,000$ kr. Villkoret blir
+
+$$ 240\\,000 \\cdot a^5 = 150\\,000 $$
+
+Vi dividerar båda led med $240\\,000$:
+
+$$ a^5 = 0{,}625 $$
+
+$$ a = 0{,}625^{1/5} = 0{,}9102\\ldots $$
+
+Värdet minskar alltså med cirka 9,0 % varje år i den exponentiella modellen.
+
+Efter 10 år:
+
+$$ \\text{exponentiell: } 240\\,000 \\cdot 0{,}9102\\ldots^{10} = 240\\,000 \\cdot 0{,}625^2 = 93\\,750 $$
+
+$$ \\text{linjär: } -18\\,000 \\cdot 10 + 240\\,000 = 60\\,000 $$
+
+Jämförelse: under de första fem åren ger modellerna nästan samma värden, men sedan skiljer de sig allt mer. Den linjära modellen drar av lika många kronor varje år. Det betyder att den procentuella minskningen blir större och större (7,5 % första året, 10,7 % femte året och cirka 23 % det tionde året), och efter drygt 13 år blir värdet 0 och sedan negativt, vilket är orimligt. En bil som är 15 år gammal har fortfarande ett visst värde. I den exponentiella modellen minskar värdet med samma andel varje år, så minskningen i kronor blir mindre ju billigare bilen blir, och värdet blir aldrig 0. Det stämmer bättre med hur begagnade bilar brukar tappa i värde.
+
+**Svar:** $y = 240\\,000 \\cdot 0{,}910^x$. Efter 10 år ger den exponentiella modellen cirka 94 000 kr och den linjära 60 000 kr. För äldre bilar är den exponentiella modellen rimligast, eftersom den linjära ger allt större procentuell minskning och till slut ett negativt värde.`,
+        },
+        {
+            level: 3,
+            question: `Ett taxibolag tar betalt med en startavgift och ett fast pris per kilometer, men priset påverkas också lite av trafiken. Tabellen visar sex resor.
+
+| Sträcka $x$ (km) | Pris $y$ (kr) |
+| --- | --- |
+| 3 | 128 |
+| 5 | 162 |
+| 8 | 205 |
+| 12 | 270 |
+| 15 | 318 |
+| 20 | 391 |
+
+a) Bestäm med linjär regression en modell för priset. Tolka modellens konstanter i sammanhanget.<br>b) Ett annat bolag har startavgiften 45 kr och tar 19 kr per km. För vilka sträckor är det andra bolaget billigare enligt din modell?<br>c) Ett tredje bolag vill ha startavgiften 60 kr och vara billigare än taxibolaget i tabellen, enligt din modell, för alla resor upp till 30 km. Vilket är det högsta pris per kilometer det kan ta?`,
+            answer: { value: 10.8, unit: 'km', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 15.5, unit: '', tol: 0.01, etikett: '$k \\approx$' },
+                { del: 'a', value: 82.8, unit: '', tol: 0.01, etikett: '$m \\approx$' },
+                { del: 'b', value: 10.8, unit: 'km', tol: 0.02, etikett: 'billigare för sträckor kortare än' },
+                { del: 'c', value: 16.26, unit: 'kr/km', tol: 0.005, etikett: 'högsta kilometerpris' },
+            ],
+            solution: `**a)** Linjär regression i Geogebra ger
+
+$$ y = 15{,}5085\\ldots x + 82{,}827\\ldots $$
+
+med $r = 0{,}9998$. Punkterna ligger alltså nästan exakt på linjen, vilket passar med att bolaget har en fast taxa.
+
+- $k \\approx 15{,}5$ är priset per kilometer: varje extra kilometer kostar cirka 15,50 kr.
+- $m \\approx 82{,}8$ är priset för en resa på 0 km, alltså startavgiften, cirka 83 kr.
+
+**Svar:** $y \\approx 15{,}5x + 82{,}8$, där 15,5 kr är priset per kilometer och 82,8 kr startavgiften.
+
+**b)** Det andra bolagets pris är $45 + 19x$ kr. Det är billigare när
+
+$$ 19x + 45 < 15{,}5x + 82{,}8 $$
+
+Vi subtraherar $15{,}5x$ från båda led:
+
+$$ 3{,}5x + 45 < 82{,}8 $$
+
+Vi subtraherar 45 från båda led:
+
+$$ 3{,}5x < 37{,}8 $$
+
+Vi dividerar båda led med 3,5:
+
+$$ x < 10{,}8 $$
+
+Tolkning: det andra bolaget har lägre startavgift men högre pris per kilometer. Därför är det billigare på korta resor, men dyrare när resan är så lång att det högre kilometerpriset har ätit upp skillnaden i startavgift. Kontroll vid 10 km: det andra bolaget tar $45 + 19 \\cdot 10 = 235$ kr, och modellen ger $15{,}5 \\cdot 10 + 82{,}8 = 237{,}8$ kr, alltså är det andra bolaget billigare.
+
+Gränsen 10,8 km ligger mitt bland resorna i tabellen (3 till 20 km), så det är en interpolation, och eftersom $r$ nästan är 1 är uppskattningen tillförlitlig.
+
+**Svar:** Det andra bolaget är billigare för resor kortare än cirka 11 km (10,8 km).
+
+**c)** Låt kilometerpriset vara $p$ kr. Det tredje bolaget tar då $60 + px$ kr för en resa på $x$ km, och det ska vara billigare än modellen för alla $x$ från 0 till 30:
+
+$$ 60 + px < 15{,}5x + 82{,}8 \\quad \\text{för alla } 0 \\le x \\le 30 $$
+
+Vi subtraherar $15{,}5x$ och 60 från båda led:
+
+$$ (p - 15{,}5)x < 22{,}8 $$
+
+Vänsterledet är skillnaden i kilometerpris gånger sträckan, och högerledet är skillnaden i startavgift. Två fall:
+
+- Om $p \\le 15{,}5$ är vänsterledet aldrig positivt, så olikheten gäller för alla sträckor.
+- Om $p > 15{,}5$ växer vänsterledet med $x$. Då är det svåraste fallet den längsta resan, $x = 30$. Gäller olikheten där, gäller den för alla kortare resor också.
+
+Vi sätter in $x = 30$:
+
+$$ (p - 15{,}5) \\cdot 30 < 22{,}8 $$
+
+Vi dividerar båda led med 30:
+
+$$ p - 15{,}5 < 0{,}76 $$
+
+Vi adderar 15,5 till båda led:
+
+$$ p < 16{,}26 $$
+
+Kontroll med $p = 16{,}26$ vid 30 km: det tredje bolaget tar $60 + 16{,}26 \\cdot 30 = 547{,}8$ kr och modellen ger $15{,}5 \\cdot 30 + 82{,}8 = 547{,}8$ kr, alltså lika mycket precis vid gränsen. Med de oavrundade värdena från regressionen blir gränsen $15{,}5085 + \\dfrac{22{,}827}{30} = 16{,}27$, så svaret påverkas knappt av avrundningen.
+
+**Svar:** Kilometerpriset måste vara lägre än cirka 16,26 kr.`,
+        },
+        {
+            level: 3,
+            question: `Korrelationskoefficienten $r$ och regressionslinjens lutning $k$ beskriver två olika saker hos ett spridningsdiagram.<br>a) Ge exempel på tre punkter som ger regressionslinjen $y = -2x + 5$ och korrelationskoefficienten $r = -1$.<br>b) Ge exempel på fyra punkter, som inte ligger på en rät linje, där regressionslinjen blir $y = 3$. Vilket värde får $r$ för dina punkter?<br>c) Elin påstår: ”Ju brantare regressionslinjen är, desto starkare är korrelationen.” Visa med ett exempel att påståendet inte stämmer.`,
+            answer: { value: 0, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0, unit: '', etikett: '$r =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Om alla punkter ligger exakt på en rät linje är den linjen regressionslinjen, eftersom ingen annan linje kommer närmare punkterna. Ligger punkterna dessutom på en linje med negativ lutning är $r = -1$.
+
+Vi väljer därför tre $x$-värden och räknar ut $y$ med $y = -2x + 5$:
+
+$$ x = 0:\\ y = -2 \\cdot 0 + 5 = 5 \\qquad x = 1:\\ y = -2 \\cdot 1 + 5 = 3 \\qquad x = 2:\\ y = -2 \\cdot 2 + 5 = 1 $$
+
+Kontroll i Geogebra: linjär regression på $(0;\\ 5)$, $(1;\\ 3)$ och $(2;\\ 1)$ ger $y = -2x + 5$ och $r = -1$.
+
+**Svar:** Till exempel $(0;\\ 5)$, $(1;\\ 3)$ och $(2;\\ 1)$
+
+**b)** Linjen $y = 3$ har lutningen 0. Punkterna ska alltså varken visa en stigande eller en fallande tendens, och de ska ligga samlade kring $y = 3$.
+
+Vi väljer punkterna så att varje punkt ovanför linjen har en spegelbild under linjen med samma $x$-värde: $(0;\\ 2)$, $(0;\\ 4)$, $(2;\\ 2)$ och $(2;\\ 4)$. Punkterna bildar hörnen i en kvadrat med mittpunkten $(1;\\ 3)$. Vid $x = 0$ och vid $x = 2$ ligger punkterna lika långt ovanför som under $y = 3$, så ingen lutad linje passar bättre än den vågräta.
+
+Kontroll i Geogebra: linjär regression ger $y = 0x + 3$, alltså $y = 3$, och $r = 0$.
+
+Att $r = 0$ betyder att punkterna inte visar någon korrelation alls, fast de inte ligger slumpmässigt utan i ett regelbundet mönster.
+
+**Svar:** Till exempel $(0;\\ 2)$, $(0;\\ 4)$, $(2;\\ 2)$ och $(2;\\ 4)$. Då är $r = 0$.
+
+**c)** Vi behöver två spridningsdiagram där det med den flackare linjen har den starkare korrelationen.
+
+- Punkterna $(0;\\ 0)$, $(1;\\ 0{,}1)$ och $(2;\\ 0{,}2)$ ligger exakt på linjen $y = 0{,}1x$. Regressionslinjen är mycket flack, $k = 0{,}1$, men korrelationen är perfekt, $r = 1$.
+- Punkterna $(0;\\ 0)$, $(1;\\ 6)$, $(2;\\ 2)$ och $(3;\\ 8)$ ger i Geogebra regressionslinjen $y = 2x + 1$ och $r = 0{,}707\\ldots$ Linjen är 20 gånger brantare, men korrelationen är svagare.
+
+Lutningen säger hur mycket $y$ ändras i genomsnitt när $x$ ökar med 1. Korrelationskoefficienten säger hur nära punkterna ligger linjen. Det märks också på att lutningen ändras om vi byter enhet på en av axlarna (till exempel från meter till centimeter), medan punkternas läge i förhållande till linjen, och alltså $r$, är detsamma.
+
+**Svar:** Till exempel ger $(0;\\ 0)$, $(1;\\ 0{,}1)$ och $(2;\\ 0{,}2)$ lutningen 0,1 och $r = 1$, medan $(0;\\ 0)$, $(1;\\ 6)$, $(2;\\ 2)$ och $(3;\\ 8)$ ger lutningen 2 och $r \\approx 0{,}71$. Den brantare linjen har alltså den svagare korrelationen, så påståendet stämmer inte.`,
         },
     ],
 
@@ -150313,7 +157314,7 @@ Modellen är alltså inte "fel", men dess giltighetsområde är begränsat, och 
                 `En kurva som vänder och går genom origo`,
             ],
             correct: 3,
-            solution: `Potensfunktionen $y = Cx^a$ ger $y = 0$ när $x = 0$ — kurvan går genom origo, till skillnad från polynomet $y = ax^2 + bx + c$ som vänder var som helst.
+            solution: `Potensfunktionen $y = Cx^a$ ger $y = 0$ när $x = 0$. Kurvan går alltså genom origo, till skillnad från polynomet $y = ax^2 + bx + c$ som vänder var som helst.
 
 **Svar:** Kurva som vänder och går genom origo.`,
         },
@@ -150327,36 +157328,36 @@ Modellen är alltså inte "fel", men dess giltighetsområde är begränsat, och 
                 `Mellan −1 och 1`,
             ],
             correct: 1,
-            solution: `Korrelationskoefficienten $r$ ligger mellan −1 och 1, men dess kvadrat $r^2$ ligger mellan 0 (ingen korrelation) och 1 (perfekt korrelation) — kvadreringen tar bort tecknet.
+            solution: `Korrelationskoefficienten $r$ ligger mellan −1 och 1, men dess kvadrat $r^2$ ligger mellan 0 (ingen korrelation) och 1 (perfekt korrelation). Kvadreringen tar bort tecknet.
 
 **Svar:** Mellan 0 och 1.`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Två regressionsmodeller för samma data ger $r^2 = 0{,}954$ (linjär) och $r^2 = 0{,}9933$ (exponentiell). Vilken modell är bäst anpassad?`,
             choices: [
                 `Det kan inte avgöras med $r^2$`,
                 `De är lika bra eftersom båda ligger nära 1`,
-                `Den linjära — dess $r^2$-värde är minst`,
-                `Den exponentiella — dess $r^2$-värde ligger närmast 1`,
+                `Den linjära, dess $r^2$-värde är minst`,
+                `Den exponentiella, dess $r^2$-värde ligger närmast 1`,
             ],
             correct: 3,
-            solution: `Ju närmare 1 som $r^2$ ligger, desto bättre är kurvanpassningen. $0{,}9933 > 0{,}954$, så den exponentiella modellen beskriver sambandet bäst — precis som för världens befolkning i genomgången.
+            solution: `Ju närmare 1 som $r^2$ ligger, desto bättre är kurvanpassningen. $0{,}9933 > 0{,}954$, så den exponentiella modellen beskriver sambandet bäst, precis som för världens befolkning i genomgången.
 
 **Svar:** Den exponentiella.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En bakteriekulturs storlek fördubblas varje dygn. Vilken regressionsmodell passar bäst för datat?`,
             choices: [
                 `Polynom av grad 2`,
-                `Exponentiell — $y = Ca^x$ med $a = 2$`,
-                `Linjär — $y = kx + m$`,
-                `Potens — $y = Cx^2$`,
+                `Exponentiell, $y = Ca^x$ med $a = 2$`,
+                `Linjär, $y = kx + m$`,
+                `Potens, $y = Cx^2$`,
             ],
             correct: 1,
-            solution: `"Fördubblas varje dygn" är multiplikativ förändring med konstant faktor — det är exakt vad en exponentialfunktion beskriver: $y = C \\cdot 2^x$.
+            solution: `"Fördubblas varje dygn" är multiplikativ förändring med konstant faktor. Det är exakt vad en exponentialfunktion beskriver: $y = C \\cdot 2^x$.
 
 (Linjär modell skulle betyda att samma ANTAL läggs till varje dygn.)
 
@@ -150364,10 +157365,10 @@ Modellen är alltså inte "fel", men dess giltighetsområde är begränsat, och 
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 1,
             question: `Varför kan det vara svårt att skilja en potensmodell från en polynommodell utifrån ett spridningsdiagram?`,
             choices: [
-                `Kurvorna kan vara mycket lika — och ibland sammanfalla helt, som $y = x^2$ som är BÅDE potens- och polynomfunktion`,
+                `Kurvorna kan vara mycket lika och ibland sammanfalla helt, som $y = x^2$ som är BÅDE potens- och polynomfunktion`,
                 `Potensfunktioner kan inte ritas i spridningsdiagram`,
                 `Polynomfunktioner saknar $r^2$-värde`,
                 `De är alltid lätta att skilja åt`,
@@ -150375,9 +157376,667 @@ Modellen är alltså inte "fel", men dess giltighetsområde är begränsat, och 
             correct: 0,
             solution: `Nyckelinsikten: modellfamiljerna överlappar. $y = x^2$ är en potensfunktion ($y = Cx^a$ med $C = 1$, $a = 2$) och samtidigt en polynomfunktion ($y = ax^2 + bx + c$ med $b = c = 0$).
 
-Vid val av modell hjälper kännetecknen (går kurvan genom origo?) och $r^2$-värdena — men ibland är flera modeller nästan likvärdiga, och då kan sammanhanget få avgöra.
+Vid val av modell hjälper kännetecknen (går kurvan genom origo?) och $r^2$-värdena, men ibland är flera modeller nästan likvärdiga, och då kan sammanhanget få avgöra.
 
 **Svar:** Kurvorna kan vara mycket lika och ibland sammanfalla helt.`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Vattennivån $y$ cm i ett kar mättes $x$ minuter efter att man började fylla det.
+
+| $x$ (min) | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| $y$ (cm) | 5 | 8 | 11 | 14 | 17 |
+
+Visa att en linjär modell beskriver mätningarna exakt och bestäm modellens ekvation. Hur hög är vattennivån efter 10 minuter enligt modellen? Svara i cm.`,
+            answer: { value: 35, unit: 'cm', tol: 0.5 },
+            solution: `Kännetecknet för en linjär modell är att ökningen är lika stor överallt. Vi beräknar ökningen för varje minut:
+
+$$ 8 - 5 = 3 \\qquad 11 - 8 = 3 \\qquad 14 - 11 = 3 \\qquad 17 - 14 = 3 $$
+
+Ökningen är 3 cm varje minut, så punkterna ligger på en rät linje $y = kx + m$.
+
+- Lutningen är ökningen per minut: $k = 3$.
+- $m$ är värdet när $x = 0$: $m = 5$.
+
+Modellen är $y = 3x + 5$. Efter 10 minuter:
+
+$$ y = 3 \\cdot 10 + 5 = 35 $$
+
+**Svar:** Modellen är $y = 3x + 5$, och efter 10 minuter är vattennivån 35 cm.`,
+        },
+        {
+            level: 1,
+            question: `Koncentrationen av ett läkemedel i blodet mättes en gång i timmen efter en dos. Spridningsdiagrammet visar mätningarna. Vilken regressionsmodell passar bäst?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 310" width="643" height="453" role="img" aria-label="Spridningsdiagram där koncentrationen sjunker snabbt i början och allt långsammare mot slutet." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif"><g stroke="#c9d3dd" stroke-width="1"><line x1="52.0" y1="40" x2="52.0" y2="264"/><line x1="92.2" y1="40" x2="92.2" y2="264"/><line x1="132.4" y1="40" x2="132.4" y2="264"/><line x1="172.7" y1="40" x2="172.7" y2="264"/><line x1="212.9" y1="40" x2="212.9" y2="264"/><line x1="253.1" y1="40" x2="253.1" y2="264"/><line x1="293.3" y1="40" x2="293.3" y2="264"/><line x1="333.6" y1="40" x2="333.6" y2="264"/><line x1="373.8" y1="40" x2="373.8" y2="264"/><line x1="414.0" y1="40" x2="414.0" y2="264"/><line x1="52" y1="264.0" x2="414" y2="264.0"/><line x1="52" y1="239.1" x2="414" y2="239.1"/><line x1="52" y1="214.2" x2="414" y2="214.2"/><line x1="52" y1="189.3" x2="414" y2="189.3"/><line x1="52" y1="164.4" x2="414" y2="164.4"/><line x1="52" y1="139.6" x2="414" y2="139.6"/><line x1="52" y1="114.7" x2="414" y2="114.7"/><line x1="52" y1="89.8" x2="414" y2="89.8"/><line x1="52" y1="64.9" x2="414" y2="64.9"/><line x1="52" y1="40.0" x2="414" y2="40.0"/></g><line x1="52" y1="264" x2="420" y2="264" stroke="#0f1620" stroke-width="1.6"/><polygon points="428,264 418,259.5 418,268.5" fill="#0f1620"/><line x1="52" y1="264" x2="52" y2="30" stroke="#0f1620" stroke-width="1.6"/><polygon points="52,22 47.5,32 56.5,32" fill="#0f1620"/><text x="52.0" y="282" font-size="13" text-anchor="middle" fill="#0f1620">0</text><text x="92.2" y="282" font-size="13" text-anchor="middle" fill="#0f1620">1</text><text x="132.4" y="282" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="172.7" y="282" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="212.9" y="282" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="253.1" y="282" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="293.3" y="282" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="333.6" y="282" font-size="13" text-anchor="middle" fill="#0f1620">7</text><text x="373.8" y="282" font-size="13" text-anchor="middle" fill="#0f1620">8</text><text x="414.0" y="282" font-size="13" text-anchor="middle" fill="#0f1620">9</text><text x="45" y="268.5" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="45" y="243.6" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="45" y="218.7" font-size="13" text-anchor="end" fill="#0f1620">10</text><text x="45" y="193.8" font-size="13" text-anchor="end" fill="#0f1620">15</text><text x="45" y="168.9" font-size="13" text-anchor="end" fill="#0f1620">20</text><text x="45" y="144.1" font-size="13" text-anchor="end" fill="#0f1620">25</text><text x="45" y="119.2" font-size="13" text-anchor="end" fill="#0f1620">30</text><text x="45" y="94.3" font-size="13" text-anchor="end" fill="#0f1620">35</text><text x="45" y="69.4" font-size="13" text-anchor="end" fill="#0f1620">40</text><text x="45" y="44.5" font-size="13" text-anchor="end" fill="#0f1620">45</text><text x="62" y="26" font-size="13" text-anchor="start" fill="#0f1620">koncentration (mg/l)</text><text x="436" y="304" font-size="13" text-anchor="end" fill="#0f1620">tid (h)</text><circle cx="52.0" cy="64.9" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="92.2" cy="122.1" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="132.4" cy="167.9" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="172.7" cy="194.3" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="212.9" cy="217.2" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="253.1" cy="229.7" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="293.3" cy="241.1" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="333.6" cy="247.1" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="373.8" cy="253.0" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/></svg>`,
+            choices: [
+                `Linjär, $y = kx + m$`,
+                `Potens, $y = Cx^a$`,
+                `Exponentiell, $y = C \\cdot a^x$ med $0 < a < 1$`,
+                `Polynom, $y = ax^2 + bx + c$`,
+            ],
+            correct: 2,
+            solution: `Vi jämför punkternas form med modellernas kännetecken.
+
+- Koncentrationen minskar mycket i början (från 40 till ungefär 28 mg/l första timmen) och lite i slutet (ungefär 1 mg/l den sista timmen). Det är kännetecknet för en exponentiell minskning, där $a$ ligger mellan 0 och 1.
+- En linjär modell ger lika stor minskning varje timme, och det stämmer inte.
+- En potensmodell går genom origo, men här är koncentrationen 40 mg/l när tiden är 0.
+- En andragradskurva vänder och börjar stiga igen, men punkterna planar bara ut.
+
+**Svar:** Exponentiell, $y = C \\cdot a^x$ med $0 < a < 1$`,
+        },
+        {
+            level: 1,
+            question: `En poddkanal har räknat sina prenumeranter varje år sedan 2020. Med regressionsanalys i Geogebra fick man modellen
+
+$$ y = 120 \\cdot 1{,}08^x $$
+
+där $y$ är antalet prenumeranter i tusental och $x$ är antalet år efter 2020. Hur många prenumeranter har kanalen år 2030 enligt modellen? Svara i tusental.`,
+            answer: { value: 259, unit: 'tusen', tol: 1 },
+            solution: `År 2030 är 10 år efter 2020, så vi sätter in $x = 10$ i modellen:
+
+$$ y = 120 \\cdot 1{,}08^{10} \\approx 259{,}07 $$
+
+Rimlighet: förändringsfaktorn 1,08 betyder en ökning med 8 % per år. På tio år blir det ungefär en fördubbling, och 259 tusen är drygt dubbelt så mycket som 120 tusen.
+
+**Svar:** Cirka 259 tusen prenumeranter`,
+        },
+        {
+            level: 1,
+            question: `Tabellen visar antalet bakterier $y$ (i tusental) i en odling $x$ timmar efter starten.
+
+| $x$ (h) | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| $y$ (tusental) | 2 | 6 | 18 | 54 | 162 |
+
+Visa att en exponentiell modell $y = C \\cdot a^x$ beskriver tabellen exakt och bestäm hur många bakterier det finns efter 6 timmar enligt modellen. Svara i tusental.`,
+            answer: { value: 1458, unit: 'tusen', tol: 1 },
+            solution: `En exponentiell modell ökar med samma **faktor** i varje steg. Vi dividerar varje värde med värdet före:
+
+$$ \\frac{6}{2} = 3 \\qquad \\frac{18}{6} = 3 \\qquad \\frac{54}{18} = 3 \\qquad \\frac{162}{54} = 3 $$
+
+Antalet multipliceras med 3 varje timme, så $a = 3$. Startvärdet är $C = 2$ (värdet när $x = 0$). Modellen är $y = 2 \\cdot 3^x$.
+
+Efter 6 timmar:
+
+$$ y = 2 \\cdot 3^6 = 2 \\cdot 729 = 1458 $$
+
+**Svar:** 1 458 tusen bakterier`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `En bils värde $V$ kr efter $t$ år beskrivs av regressionsmodellen
+
+$$ V = 240\\,000 \\cdot 0{,}85^t $$
+
+Efter hur lång tid har bilens värde sjunkit till 100 000 kr enligt modellen? Svara i år med en decimal.`,
+            answer: { value: 5.4, unit: 'år', tol: 0.05 },
+            solution: `Vi sätter $V = 100\\,000$ och löser ekvationen.
+
+$$ 240\\,000 \\cdot 0{,}85^t = 100\\,000 $$
+
+Vi dividerar båda led med 240 000:
+
+$$ 0{,}85^t = \\frac{100\\,000}{240\\,000} $$
+
+Vi logaritmerar båda led:
+
+$$ \\lg 0{,}85^t = \\lg \\frac{100\\,000}{240\\,000} $$
+
+Logaritmlagen flyttar ned exponenten:
+
+$$ t \\cdot \\lg 0{,}85 = \\lg \\frac{100\\,000}{240\\,000} $$
+
+Vi dividerar båda led med $\\lg 0{,}85$:
+
+$$ t = \\frac{\\lg \\frac{100\\,000}{240\\,000}}{\\lg 0{,}85} \\approx 5{,}387 $$
+
+Rimlighet: efter 5 år är värdet $240\\,000 \\cdot 0{,}85^5 \\approx 106\\,489$ kr och efter 6 år $240\\,000 \\cdot 0{,}85^6 \\approx 90\\,516$ kr. Gränsen 100 000 kr passeras alltså mellan år 5 och år 6.
+
+**Svar:** Efter cirka 5,4 år`,
+        },
+        {
+            level: 2,
+            question: `Antalet sälar i ett skärgårdsområde var 800 år 2015 och 1 250 år 2020. Antalet antas växa exponentiellt enligt modellen $y = C \\cdot a^x$, där $x$ är antalet år efter 2015.<br>a) Med hur många procent per år ökar antalet sälar enligt modellen?<br>b) Hur många sälar finns det år 2030 enligt modellen?`,
+            answer: { value: 9.3, unit: '%', tol: 0.1 },
+            delsvar: [
+                { del: 'a', value: 9.3, unit: '%', tol: 0.1, etikett: 'årlig ökning' },
+                { del: 'b', value: 3100, unit: 'sälar', tol: 60, etikett: 'antal år 2030' },
+            ],
+            solution: `Startvärdet är antalet år 2015, alltså $C = 800$. År 2020 är $x = 5$, så
+
+$$ 800 \\cdot a^5 = 1250 $$
+
+**a)** Vi dividerar båda led med 800:
+
+$$ a^5 = \\frac{1250}{800} = 1{,}5625 $$
+
+Vi drar femte roten ur båda led:
+
+$$ a = 1{,}5625^{1/5} \\approx 1{,}0934 $$
+
+Förändringsfaktorn 1,0934 betyder att antalet ökar med 9,34 % per år.
+
+**Svar:** Med cirka 9,3 % per år
+
+**b)** År 2030 är $x = 15$. Eftersom $a^5 = 1{,}5625$ är $a^{15} = (a^5)^3 = 1{,}5625^3$, och vi slipper avrunda $a$:
+
+$$ y = 800 \\cdot 1{,}5625^3 \\approx 3051{,}76 $$
+
+Rimlighet: på 5 år ökade antalet med faktorn 1,56, alltså drygt 1,5. Tre sådana perioder ger mer än $1{,}5^3 \\approx 3{,}4$ gånger 800, alltså mer än 2 700 sälar. Det stämmer med 3 052.
+
+**Svar:** Cirka 3 100 sälar`,
+        },
+        {
+            level: 2,
+            question: `En badplats räknade antalet besökare varje timme mellan klockan 8 och 18. Regressionsanalys i Geogebra gav modellen
+
+$$ y = -4x^2 + 48x + 20 $$
+
+där $y$ är antalet besökare och $x$ är antalet timmar efter klockan 8.<br>a) Hur många besökare är det som mest enligt modellen, och vilken tid är det?<br>b) Vad ger modellen för antal besökare klockan 21? Vad säger det om modellen?`,
+            answer: { value: 164, unit: 'besökare', tol: 0.5 },
+            delsvar: [
+                { del: 'a', value: 164, unit: 'besökare', tol: 0.5, etikett: 'största antalet' },
+                { del: 'a', value: 14, unit: '', tol: 0.05, etikett: 'klockan' },
+                { del: 'b', value: -32, unit: 'besökare', tol: 0.5, etikett: 'modellens värde' },
+            ],
+            solution: `Modellen är ett andragradspolynom med negativ $x^2$-term, så grafen är en parabel med en maximipunkt.
+
+**a)** Maximipunkten ligger på symmetrilinjen $x = -\\dfrac{b}{2a}$:
+
+$$ x = -\\frac{48}{2 \\cdot (-4)} = 6 $$
+
+$x = 6$ betyder 6 timmar efter klockan 8, alltså klockan 14. Antalet besökare då är
+
+$$ y = -4 \\cdot 6^2 + 48 \\cdot 6 + 20 = -144 + 288 + 20 = 164 $$
+
+**Svar:** 164 besökare, klockan 14
+
+**b)** Klockan 21 är 13 timmar efter klockan 8, så $x = 13$:
+
+$$ y = -4 \\cdot 13^2 + 48 \\cdot 13 + 20 = -676 + 624 + 20 = -32 $$
+
+Ett negativt antal besökare är omöjligt. Modellen bygger på mätningar mellan klockan 8 och 18 ($0 \\leq x \\leq 10$) och ska bara användas där. Utanför mätområdet fortsätter parabeln nedåt, men det gör inte verkligheten: där blir antalet besökare som minst 0.
+
+**Svar:** Modellen ger $-32$ besökare, vilket är omöjligt. Modellen gäller bara inom mätområdet.`,
+        },
+        {
+            level: 2,
+            question: `En grupp elever mätte periodtiden $T$ s för en pendel med olika längder $L$ m. Med regressionsanalys fick de potensmodellen
+
+$$ T = 2{,}01 \\cdot L^{0{,}50} $$
+
+a) Vilken periodtid ger modellen för en pendel som är 1,5 m lång?<br>b) Hur lång ska pendeln vara för att periodtiden ska bli 3,0 s?`,
+            answer: { value: 2.5, unit: 's', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 2.5, unit: 's', tol: 0.05, etikett: 'periodtid' },
+                { del: 'b', value: 2.2, unit: 'm', tol: 0.05, etikett: 'längd' },
+            ],
+            solution: `**a)** Vi sätter in $L = 1{,}5$:
+
+$$ T = 2{,}01 \\cdot 1{,}5^{0{,}50} \\approx 2{,}4617 $$
+
+**Svar:** Cirka 2,5 s
+
+**b)** Vi sätter $T = 3{,}0$ och löser ut $L$:
+
+$$ 2{,}01 \\cdot L^{0{,}50} = 3{,}0 $$
+
+Vi dividerar båda led med 2,01:
+
+$$ L^{0{,}50} = \\frac{3{,}0}{2{,}01} \\approx 1{,}4925 $$
+
+Exponenten 0,50 betyder kvadratroten, så vi kvadrerar båda led. Vi räknar med det oavrundade värdet:
+
+$$ L = \\left( \\frac{3{,}0}{2{,}01} \\right)^2 \\approx 2{,}2277 $$
+
+Rimlighet: en längre pendel ska ha längre periodtid. 2,2 m är längre än 1,5 m, och 3,0 s är längre än 2,5 s.
+
+**Svar:** Cirka 2,2 m`,
+        },
+        {
+            level: 2,
+            question: `Bromssträckan $s$ för en bil mättes vid olika hastigheter $v$. Mätningarna visade att bromssträckan blev fyra gånger så lång när hastigheten fördubblades, och vid hastigheten 0 är bromssträckan 0. Vilken modell passar mätningarna?`,
+            choices: [
+                `Potens, $s = Cv^2$`,
+                `Linjär, $s = kv$`,
+                `Exponentiell, $s = C \\cdot 2^v$`,
+                `Potens, $s = Cv^{0{,}5}$`,
+            ],
+            correct: 0,
+            solution: `Vi prövar vad som händer med varje modell när $v$ byts mot $2v$.
+
+- $s = Cv^2$: $C \\cdot (2v)^2 = 4 \\cdot Cv^2$. Sträckan blir fyra gånger så lång, och $s = 0$ när $v = 0$. Det stämmer.
+- $s = kv$: $k \\cdot 2v = 2 \\cdot kv$. Sträckan blir bara dubbelt så lång.
+- $s = Cv^{0{,}5}$: $C \\cdot (2v)^{0{,}5} = \\sqrt{2} \\cdot Cv^{0{,}5}$. Sträckan blir bara cirka 1,4 gånger så lång.
+- $s = C \\cdot 2^v$: när $v = 0$ blir $s = C \\cdot 2^0 = C$, och den exponentiella modellen går inte genom origo. Dessutom beror ökningen vid en fördubbling på vilken hastighet man startar från.
+
+**Svar:** Potens, $s = Cv^2$`,
+        },
+        {
+            level: 2,
+            question: `Ett mätinstrument registrerade storheten $y$ vid några tidpunkter $x$ som inte ligger på jämna avstånd:
+
+| $x$ | 0 | 2 | 5 | 6 |
+| --- | --- | --- | --- | --- |
+| $y$ | 3 | 12 | 96 | 192 |
+
+a) Undersök om en exponentiell modell $y = C \\cdot a^x$ beskriver tabellen exakt, och bestäm i så fall $C$ och $a$.<br>b) Bestäm $y$ när $x = 10$ enligt modellen.`,
+            answer: { value: 3072, unit: '', tol: 0.5 },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', tol: 0.001, etikett: '$C =$' },
+                { del: 'a', value: 2, unit: '', tol: 0.001, etikett: '$a =$' },
+                { del: 'b', value: 3072, unit: '', tol: 0.5, etikett: '$y =$' },
+            ],
+            solution: `Kvoterna mellan grannvärdena, $\\dfrac{12}{3} = 4$, $\\dfrac{96}{12} = 8$ och $\\dfrac{192}{96} = 2$, är olika. Det betyder ändå inte att modellen är fel, eftersom stegen i $x$ är olika långa (2, 3 och 1). I en exponentiell modell multipliceras $y$ med $a$ för **varje** steg på 1 i $x$. Ett steg på $n$ ger därför faktorn $a^n$.
+
+**a)** Startvärdet är värdet när $x = 0$: $C = 3$.
+
+Från $x = 0$ till $x = 2$ är steget 2, och $y$ multipliceras med 4:
+
+$$ a^2 = \\frac{12}{3} = 4 $$
+
+Eftersom $a > 0$ i en exponentialfunktion är $a = 2$.
+
+Vi kontrollerar de andra stegen med $a = 2$:
+
+- Från $x = 2$ till $x = 5$ är steget 3: $\\dfrac{96}{12} = 8 = 2^3$. Det stämmer.
+- Från $x = 5$ till $x = 6$ är steget 1: $\\dfrac{192}{96} = 2 = 2^1$. Det stämmer.
+
+Alla punkter ligger alltså exakt på $y = 3 \\cdot 2^x$.
+
+**Svar:** Ja, $C = 3$ och $a = 2$
+
+**b)**
+
+$$ y = 3 \\cdot 2^{10} = 3 \\cdot 1024 = 3072 $$
+
+**Svar:** $y = 3072$`,
+        },
+        {
+            level: 2,
+            question: `Ett radioaktivt preparat placerades framför en detektor, och räknehastigheten $y$ (pulser per minut) avlästes var tionde minut.
+
+| $t$ (min) | 0 | 10 | 20 | 30 |
+| --- | --- | --- | --- | --- |
+| $y$ (pulser/min) | 800 | 560 | 392 | 274 |
+
+a) Undersök med beräkningar om en linjär eller en exponentiell modell passar bäst, och bestäm modellen.<br>b) Hur lång tid efter starten understiger räknehastigheten 100 pulser per minut enligt modellen? Svara i minuter med två värdesiffror.`,
+            answer: { value: 58, unit: 'min', tol: 0.6 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 58, unit: 'min', tol: 0.6, etikett: 'tid' },
+            ],
+            solution: `**a)** I en linjär modell minskar $y$ lika mycket varje tiominutersperiod. Vi beräknar minskningarna:
+
+$$ 800 - 560 = 240 \\qquad 560 - 392 = 168 \\qquad 392 - 274 = 118 $$
+
+Minskningarna är inte lika stora, så en linjär modell passar inte. I en exponentiell modell multipliceras $y$ med samma faktor varje period. Vi beräknar kvoterna:
+
+$$ \\frac{560}{800} = 0{,}70 \\qquad \\frac{392}{560} = 0{,}70 \\qquad \\frac{274}{392} \\approx 0{,}699 $$
+
+Kvoterna är i stort sett lika, så en exponentiell modell passar. Räknehastigheten multipliceras med 0,70 var tionde minut. Startvärdet är 800, och efter $t$ minuter har det gått $\\dfrac{t}{10}$ tiominutersperioder:
+
+$$ y = 800 \\cdot 0{,}70^{t/10} $$
+
+Modellen kan också skrivas $y = 800 \\cdot a^t$ med förändringsfaktorn per minut $a = 0{,}70^{1/10} \\approx 0{,}965$.
+
+**Svar:** En exponentiell modell, $y = 800 \\cdot 0{,}70^{t/10}$
+
+**b)** Vi sätter $y = 100$:
+
+$$ 800 \\cdot 0{,}70^{t/10} = 100 $$
+
+Vi dividerar båda led med 800:
+
+$$ 0{,}70^{t/10} = 0{,}125 $$
+
+Vi logaritmerar båda led:
+
+$$ \\lg 0{,}70^{t/10} = \\lg 0{,}125 $$
+
+Logaritmlagen flyttar ned exponenten:
+
+$$ \\frac{t}{10} \\cdot \\lg 0{,}70 = \\lg 0{,}125 $$
+
+Vi multiplicerar båda led med 10 och dividerar med $\\lg 0{,}70$:
+
+$$ t = \\frac{10 \\cdot \\lg 0{,}125}{\\lg 0{,}70} \\approx 58{,}30 $$
+
+Rimlighet: efter 60 minuter, alltså sex perioder, är $y = 800 \\cdot 0{,}70^6 \\approx 94$ pulser per minut, strax under 100. Gränsen passeras alltså lite före 60 minuter.
+
+**Svar:** Efter cirka 58 minuter`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `En ny mobiltelefon lanserades i ett land med 10 miljoner invånare. Tabellen visar hur många telefoner som såldes under de fem första åren.
+
+| År efter lanseringen, $x$ | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Sålda telefoner, $y$ (tusental) | 64 | 102 | 164 | 262 | 419 |
+
+Regressionsanalys gav två modeller: den linjära $y = 87x - 58{,}8$ med $r^2 = 0{,}932$ och den exponentiella $y = 40 \\cdot 1{,}6^x$ med $r^2 = 0{,}9999$.<br>a) Under vilket år efter lanseringen säljs det enligt den exponentiella modellen fler telefoner än landet har invånare?<br>b) Förklara varför ingen av modellerna kan beskriva försäljningen på lång sikt, fast båda har ett $r^2$-värde nära 1. Beskriv vilken form en bättre modell borde ha.`,
+            answer: { value: 12, unit: '', tol: 0.5 },
+            delsvar: [
+                { del: 'a', value: 12, unit: '', tol: 0.5, etikett: 'år efter lanseringen' },
+                { del: 'b' },
+            ],
+            solution: `**a)** 10 miljoner är 10 000 tusen. Vi söker när $y = 10\\,000$:
+
+$$ 40 \\cdot 1{,}6^x = 10\\,000 $$
+
+Vi dividerar båda led med 40:
+
+$$ 1{,}6^x = 250 $$
+
+Vi logaritmerar båda led:
+
+$$ \\lg 1{,}6^x = \\lg 250 $$
+
+$$ x \\cdot \\lg 1{,}6 = \\lg 250 $$
+
+$$ x = \\frac{\\lg 250}{\\lg 1{,}6} \\approx 11{,}75 $$
+
+Gränsen passeras alltså under det tolfte året. Kontroll: $40 \\cdot 1{,}6^{11} \\approx 7037$ tusen och $40 \\cdot 1{,}6^{12} \\approx 11\\,259$ tusen.
+
+**Svar:** Under år 12
+
+**b)** Ett högt $r^2$-värde betyder bara att modellen ligger nära de fem punkter som har mätts. Det säger ingenting om hur försäljningen fortsätter utanför mätområdet.
+
+- Den exponentiella modellen ökar med 60 % varje år utan slut. Redan år 12 skulle en enda årsförsäljning vara större än hela befolkningen, och det är orimligt. Försäljningen bromsas när de flesta som vill ha telefonen redan har köpt den.
+- Den linjära modellen ökar med 87 tusen telefoner per år i all evighet. Den växer långsammare men har samma problem: den tar inte hänsyn till att marknaden tar slut, och på lång sikt ersätts telefonen dessutom av nyare modeller.
+
+En bättre modell borde öka ungefär exponentiellt i början, sedan öka allt långsammare och plana ut (eller till och med vända nedåt) när marknaden blir mättad.
+
+**Svar:** Modellerna bygger bara på de fem första åren och tar inte hänsyn till att antalet köpare är begränsat. En bättre modell ökar snabbt i början och planar sedan ut.`,
+        },
+        {
+            level: 3,
+            question: `Tabellen visar fyra mätningar av sambandet mellan $x$ och $y$.
+
+| $x$ | 1 | 2 | 4 | 8 |
+| --- | --- | --- | --- | --- |
+| $y$ | 3 | 12 | 48 | 192 |
+
+a) Avgör om tabellen beskrivs exakt av en exponentiell modell $y = C \\cdot a^x$ eller av en potensmodell $y = Cx^a$. Bestäm den modell som stämmer.<br>b) Bestäm $y$ när $x = 10$ enligt modellen.`,
+            answer: { value: 300, unit: '', tol: 0.5 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 300, unit: '', tol: 0.5, etikett: '$y =$' },
+            ],
+            solution: `Vid varje steg i tabellen multipliceras $y$ med 4. Samtidigt **fördubblas** $x$ i varje steg, och det är nyckeln.
+
+**a)** *Exponentiell modell.* Där multipliceras $y$ med $a^n$ när $x$ ökar med $n$.
+
+- Från $x = 1$ till $x = 2$ (steget 1): $a = \\dfrac{12}{3} = 4$.
+- Från $x = 2$ till $x = 4$ (steget 2): $a^2 = \\dfrac{48}{12} = 4$, alltså $a = 2$.
+
+De två stegen ger olika värden på $a$, så ingen exponentiell modell går genom alla punkterna.
+
+*Potensmodell.* Om $x$ byts mot $2x$ i $y = Cx^a$ blir
+
+$$ C \\cdot (2x)^a = 2^a \\cdot Cx^a $$
+
+En fördubbling av $x$ multiplicerar alltså $y$ med $2^a$, oberoende av vilket $x$ man startar från. I tabellen är den faktorn 4 i varje steg:
+
+$$ 2^a = 4 \\quad \\Longrightarrow \\quad a = 2 $$
+
+$C$ bestäms med punkten $(1, 3)$: $C \\cdot 1^2 = 3$, alltså $C = 3$. Kontroll med $x = 8$: $3 \\cdot 8^2 = 192$. Det stämmer.
+
+**Svar:** Potensmodellen $y = 3x^2$
+
+**b)**
+
+$$ y = 3 \\cdot 10^2 = 300 $$
+
+**Svar:** $y = 300$`,
+        },
+        {
+            level: 3,
+            question: `Planeternas omloppstid $T$ år runt solen beror på deras medelavstånd $r$ till solen. Avståndet mäts i astronomiska enheter (AE), där jordens avstånd är 1 AE. Regressionsanalys ger potensmodellen $T = C \\cdot r^{1{,}5}$.<br>a) Visa att om avståndet multipliceras med en faktor $k$, så multipliceras omloppstiden med $k^{1{,}5}$, oavsett värdena på $C$ och $r$.<br>b) En planet ligger 4 gånger så långt från solen som en annan. Hur många gånger längre är dess omloppstid?<br>c) Jorden har $T = 1$ år och $r = 1$ AE. Mars har omloppstiden 1,88 år. Hur långt från solen är Mars enligt modellen? Svara i AE.`,
+            answer: { value: 1.52, unit: 'AE', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 8, unit: 'gånger', tol: 0.01, etikett: 'faktor' },
+                { del: 'c', value: 1.52, unit: 'AE', tol: 0.01, etikett: 'avstånd' },
+            ],
+            solution: `**a)** Avståndet $r$ ger omloppstiden $T_1 = C \\cdot r^{1{,}5}$. Avståndet $kr$ ger
+
+$$ T_2 = C \\cdot (kr)^{1{,}5} = C \\cdot k^{1{,}5} \\cdot r^{1{,}5} = k^{1{,}5} \\cdot C \\cdot r^{1{,}5} = k^{1{,}5} \\cdot T_1 $$
+
+Här användes potenslagen $(kr)^{1{,}5} = k^{1{,}5} \\cdot r^{1{,}5}$. Kvoten $\\dfrac{T_2}{T_1} = k^{1{,}5}$ innehåller varken $C$ eller $r$, så resultatet gäller för alla värden på dem. $\\blacksquare$
+
+**b)** Med $k = 4$ ger a):
+
+$$ 4^{1{,}5} = 4 \\cdot \\sqrt{4} = 4 \\cdot 2 = 8 $$
+
+**Svar:** 8 gånger längre
+
+**c)** Jordens värden ger $C$: $1 = C \\cdot 1^{1{,}5}$, alltså $C = 1$ och modellen är $T = r^{1{,}5}$. För Mars:
+
+$$ r^{1{,}5} = 1{,}88 $$
+
+Vi upphöjer båda led till $\\dfrac{1}{1{,}5} = \\dfrac{2}{3}$:
+
+$$ r = 1{,}88^{2/3} \\approx 1{,}5233 $$
+
+Rimlighet: Mars har längre omloppstid än jorden och ska därför ligga längre bort än 1 AE. Avståndet växer långsammare än tiden eftersom exponenten 1,5 är större än 1.
+
+**Svar:** Cirka 1,52 AE`,
+        },
+        {
+            level: 3,
+            question: `En bils bränsleförbrukning $y$ (liter per 100 km) mättes vid hastigheter $x$ km/h mellan 40 och 120 km/h. Regressionsanalys gav andragradsmodellen
+
+$$ y = 0{,}0012x^2 - 0{,}15x + 9{,}3 $$
+
+med $r^2 = 0{,}99$. Spridningsdiagrammet visar mätpunkterna och modellen.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 310" width="643" height="453" role="img" aria-label="Spridningsdiagram över bränsleförbrukning mot hastighet med en anpassad andragradskurva mellan 40 och 120 km/h." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif"><g stroke="#c9d3dd" stroke-width="1"><line x1="52.0" y1="40" x2="52.0" y2="264"/><line x1="107.7" y1="40" x2="107.7" y2="264"/><line x1="163.4" y1="40" x2="163.4" y2="264"/><line x1="219.1" y1="40" x2="219.1" y2="264"/><line x1="274.8" y1="40" x2="274.8" y2="264"/><line x1="330.5" y1="40" x2="330.5" y2="264"/><line x1="386.2" y1="40" x2="386.2" y2="264"/><line x1="52" y1="264.0" x2="414" y2="264.0"/><line x1="52" y1="241.6" x2="414" y2="241.6"/><line x1="52" y1="219.2" x2="414" y2="219.2"/><line x1="52" y1="196.8" x2="414" y2="196.8"/><line x1="52" y1="174.4" x2="414" y2="174.4"/><line x1="52" y1="152.0" x2="414" y2="152.0"/><line x1="52" y1="129.6" x2="414" y2="129.6"/><line x1="52" y1="107.2" x2="414" y2="107.2"/><line x1="52" y1="84.8" x2="414" y2="84.8"/><line x1="52" y1="62.4" x2="414" y2="62.4"/><line x1="52" y1="40.0" x2="414" y2="40.0"/></g><line x1="52" y1="264" x2="420" y2="264" stroke="#0f1620" stroke-width="1.6"/><polygon points="428,264 418,259.5 418,268.5" fill="#0f1620"/><line x1="52" y1="264" x2="52" y2="30" stroke="#0f1620" stroke-width="1.6"/><polygon points="52,22 47.5,32 56.5,32" fill="#0f1620"/><text x="52.0" y="282" font-size="13" text-anchor="middle" fill="#0f1620">0</text><text x="107.7" y="282" font-size="13" text-anchor="middle" fill="#0f1620">20</text><text x="163.4" y="282" font-size="13" text-anchor="middle" fill="#0f1620">40</text><text x="219.1" y="282" font-size="13" text-anchor="middle" fill="#0f1620">60</text><text x="274.8" y="282" font-size="13" text-anchor="middle" fill="#0f1620">80</text><text x="330.5" y="282" font-size="13" text-anchor="middle" fill="#0f1620">100</text><text x="386.2" y="282" font-size="13" text-anchor="middle" fill="#0f1620">120</text><text x="45" y="268.5" font-size="13" text-anchor="end" fill="#0f1620">0</text><text x="45" y="246.1" font-size="13" text-anchor="end" fill="#0f1620">1</text><text x="45" y="223.7" font-size="13" text-anchor="end" fill="#0f1620">2</text><text x="45" y="201.3" font-size="13" text-anchor="end" fill="#0f1620">3</text><text x="45" y="178.9" font-size="13" text-anchor="end" fill="#0f1620">4</text><text x="45" y="156.5" font-size="13" text-anchor="end" fill="#0f1620">5</text><text x="45" y="134.1" font-size="13" text-anchor="end" fill="#0f1620">6</text><text x="45" y="111.7" font-size="13" text-anchor="end" fill="#0f1620">7</text><text x="45" y="89.3" font-size="13" text-anchor="end" fill="#0f1620">8</text><text x="45" y="66.9" font-size="13" text-anchor="end" fill="#0f1620">9</text><text x="45" y="44.5" font-size="13" text-anchor="end" fill="#0f1620">10</text><text x="62" y="26" font-size="13" text-anchor="start" fill="#0f1620">förbrukning (l/100 km)</text><text x="436" y="304" font-size="13" text-anchor="end" fill="#0f1620">hastighet (km/h)</text><path d="M 163.4 147.1 L 166.2 148.3 L 169.0 149.4 L 171.7 150.5 L 174.5 151.5 L 177.3 152.4 L 180.1 153.4 L 182.9 154.2 L 185.7 155.0 L 188.4 155.8 L 191.2 156.5 L 194.0 157.1 L 196.8 157.7 L 199.6 158.3 L 202.4 158.7 L 205.2 159.2 L 207.9 159.5 L 210.7 159.9 L 213.5 160.1 L 216.3 160.4 L 219.1 160.5 L 221.9 160.6 L 224.6 160.7 L 227.4 160.7 L 230.2 160.6 L 233.0 160.5 L 235.8 160.4 L 238.6 160.1 L 241.4 159.9 L 244.1 159.5 L 246.9 159.2 L 249.7 158.7 L 252.5 158.3 L 255.3 157.7 L 258.1 157.1 L 260.8 156.5 L 263.6 155.8 L 266.4 155.0 L 269.2 154.2 L 272.0 153.4 L 274.8 152.4 L 277.6 151.5 L 280.3 150.5 L 283.1 149.4 L 285.9 148.3 L 288.7 147.1 L 291.5 145.8 L 294.3 144.5 L 297.0 143.2 L 299.8 141.8 L 302.6 140.4 L 305.4 138.8 L 308.2 137.3 L 311.0 135.7 L 313.8 134.0 L 316.5 132.3 L 319.3 130.5 L 322.1 128.7 L 324.9 126.8 L 327.7 124.9 L 330.5 122.9 L 333.2 120.8 L 336.0 118.7 L 338.8 116.6 L 341.6 114.4 L 344.4 112.1 L 347.2 109.8 L 350.0 107.5 L 352.7 105.0 L 355.5 102.6 L 358.3 100.0 L 361.1 97.5 L 363.9 94.8 L 366.7 92.1 L 369.4 89.4 L 372.2 86.6 L 375.0 83.7 L 377.8 80.8 L 380.6 77.9 L 383.4 74.9 L 386.2 71.8" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="163.4" cy="145.3" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="191.2" cy="158.7" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="219.1" cy="158.7" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="246.9" cy="161.0" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="274.8" cy="152.0" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="302.6" cy="140.8" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="330.5" cy="120.6" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="358.3" cy="102.7" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/><circle cx="386.2" cy="71.4" r="4.2" fill="#c8324a" stroke="#0f1620" stroke-width="1"/></svg>
+
+a) Vid vilken hastighet är förbrukningen lägst enligt modellen, och hur stor är den?<br>b) För vilka hastigheter ger modellen en förbrukning på högst 6,0 liter per 100 km?<br>c) Hur säkert är svaret i b)? Motivera med hänsyn till mätningarna.`,
+            answer: { value: 4.6, unit: 'l/100 km', tol: 0.05 },
+            delsvar: [
+                { del: 'a', value: 62.5, unit: 'km/h', tol: 0.6, etikett: 'hastighet' },
+                { del: 'a', value: 4.6, unit: 'l/100 km', tol: 0.05, etikett: 'lägsta förbrukning' },
+                { del: 'b', olikhet: '28.5 <= x <= 96.5', etikett: '$x$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Koefficienten framför $x^2$ är positiv, så parabeln har en minimipunkt på symmetrilinjen $x = -\\dfrac{b}{2a}$:
+
+$$ x = -\\frac{-0{,}15}{2 \\cdot 0{,}0012} = 62{,}5 $$
+
+Förbrukningen där är
+
+$$ y = 0{,}0012 \\cdot 62{,}5^2 - 0{,}15 \\cdot 62{,}5 + 9{,}3 = 4{,}6875 - 9{,}375 + 9{,}3 = 4{,}6125 $$
+
+**Svar:** Vid cirka 63 km/h, och förbrukningen är då cirka 4,6 liter per 100 km
+
+**b)** Vi bestämmer först var förbrukningen är exakt 6,0:
+
+$$ 0{,}0012x^2 - 0{,}15x + 9{,}3 = 6{,}0 $$
+
+Vi subtraherar 6,0 från båda led:
+
+$$ 0{,}0012x^2 - 0{,}15x + 3{,}3 = 0 $$
+
+Vi dividerar båda led med 0,0012 för att få normalform:
+
+$$ x^2 - 125x + 2750 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = 62{,}5 \\pm \\sqrt{62{,}5^2 - 2750} = 62{,}5 \\pm \\sqrt{1156{,}25} $$
+
+$$ x_1 = 62{,}5 - \\sqrt{1156{,}25} \\approx 28{,}5 \\qquad x_2 = 62{,}5 + \\sqrt{1156{,}25} \\approx 96{,}5 $$
+
+Parabeln öppnar sig uppåt, så förbrukningen är högst 6,0 mellan de två lösningarna.
+
+**Svar:** Enligt modellen mellan cirka 28,5 och 96,5 km/h
+
+**c)** Den övre gränsen, 96,5 km/h, ligger inom mätområdet 40 till 120 km/h. Där ligger mätpunkterna nära kurvan ($r^2 = 0{,}99$), och gränsen är trovärdig. Den nedre gränsen, 28,5 km/h, ligger utanför mätområdet. Vi vet inte hur förbrukningen beter sig under 40 km/h, och i verkligheten ökar förbrukningen ofta vid låga hastigheter. Ett högt $r^2$ säger bara att modellen passar de punkter som har mätts.
+
+**Svar:** Mätningarna stöder bara att förbrukningen är högst 6,0 liter per 100 km mellan 40 och cirka 97 km/h. Den nedre gränsen är osäker eftersom den ligger utanför mätområdet.`,
+        },
+        {
+            level: 3,
+            question: `Under ett biologiförsök mättes höjden $y$ cm hos en planta efter $x$ veckor vid tre tillfällen: $(1, 4)$, $(2, 7)$ och $(4, 9)$. En elev gjorde en regressionsanalys med en andragradsmodell och fick $r^2 = 1$. Eleven drog slutsatsen att modellen är perfekt.<br>a) Visa att det finns exakt en andragradsfunktion $y = ax^2 + bx + c$ vars graf går genom alla tre punkterna, och bestäm den.<br>b) Vad förutsäger modellen för höjden efter 10 veckor?<br>c) Förklara varför $r^2 = 1$ inte visar att modellen är bra i det här fallet.`,
+            answer: { value: -17, unit: 'cm', tol: 0.5 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -17, unit: 'cm', tol: 0.5, etikett: 'höjd' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Att punkterna ligger på grafen ger en ekvation för varje punkt:
+
+$$
+\\begin{cases}
+a + b + c = 4 & (1) \\\\
+4a + 2b + c = 7 & (2) \\\\
+16a + 4b + c = 9 & (3)
+\\end{cases}
+$$
+
+Ekvation (2) minus ekvation (1) tar bort $c$:
+
+$$ 3a + b = 3 \\qquad (4) $$
+
+Ekvation (3) minus ekvation (2) tar också bort $c$:
+
+$$ 12a + 2b = 2 \\quad \\Longleftrightarrow \\quad 6a + b = 1 \\qquad (5) $$
+
+Ekvation (5) minus ekvation (4), $6a + b = 1$ minus $3a + b = 3$, ger
+
+$$ 3a = -2 \\quad \\Longleftrightarrow \\quad a = -\\frac{2}{3} $$
+
+Detta i ekvation (4), $3a + b = 3$, ger
+
+$$ b = 3 - 3 \\cdot \\left(-\\frac{2}{3}\\right) = 3 + 2 = 5 $$
+
+Detta i ekvation (1), $a + b + c = 4$, ger
+
+$$ c = 4 - 5 + \\frac{2}{3} = -\\frac{1}{3} $$
+
+Systemet har exakt en lösning, så det finns exakt en andragradsfunktion genom punkterna. Eftersom kurvan går exakt genom alla mätpunkter blir $r^2 = 1$.
+
+**Svar:** $y = -\\dfrac{2}{3}x^2 + 5x - \\dfrac{1}{3}$
+
+**b)**
+
+$$ y = -\\frac{2}{3} \\cdot 10^2 + 5 \\cdot 10 - \\frac{1}{3} = -\\frac{200}{3} + 50 - \\frac{1}{3} = -\\frac{201}{3} + 50 = -67 + 50 = -17 $$
+
+**Svar:** Modellen ger $-17$ cm, vilket är omöjligt.
+
+**c)** En andragradsfunktion har tre konstanter, $a$, $b$ och $c$. Med bara tre punkter (med olika $x$) går det därför alltid att hitta en parabel som går exakt genom alla punkterna, hur mätningarna än ser ut. Då blir $r^2 = 1$ automatiskt, och värdet säger ingenting om att sambandet verkligen är en parabel. För att $r^2$ ska kunna visa att en modell passar behövs betydligt fler punkter än modellen har konstanter. Dessutom vänder parabeln och ger orimliga värden utanför mätområdet, som i b), medan en planta inte krymper.
+
+**Svar:** Tre punkter räcker alltid för att en andragradsfunktion ska gå exakt genom dem, så $r^2 = 1$ är oundvikligt och visar inte att modellen är bra.`,
+        },
+        {
+            level: 3,
+            question: `Antalet laddboxar $y$ (tusental) i ett land registrerades varje år 2015–2023. En elev matade in årtalen direkt som $x$-värden i Geogebra och valde en exponentiell modell. Geogebra visade
+
+$$ y = 0 \\cdot 1{,}12^x $$
+
+med $r^2 = 0{,}996$, och grafen följde ändå punkterna väl. Modellen ger till exempel $y = 45$ för år 2015.<br>a) Förklara varför Geogebra visar $C = 0$, och bestäm $C$ med två värdesiffror. Räkna med $a = 1{,}12$.<br>b) Visa att modellen kan skrivas $y = 45 \\cdot 1{,}12^t$, där $t$ är antalet år efter 2015.<br>c) Vilket år passerar antalet laddboxar 200 tusen enligt modellen?`,
+            answer: { value: 2028, unit: '', tol: 0.5 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 2028, unit: '', tol: 0.5, etikett: 'år' },
+            ],
+            solution: `**a)** Modellen ger $y = 45$ när $x = 2015$:
+
+$$ C \\cdot 1{,}12^{2015} = 45 $$
+
+Vi dividerar båda led med $1{,}12^{2015}$:
+
+$$ C = \\frac{45}{1{,}12^{2015}} \\approx 3{,}0 \\cdot 10^{-98} $$
+
+Faktorn $1{,}12^{2015} \\approx 1{,}5 \\cdot 10^{99}$ är ett enormt tal, eftersom exponenten är själva årtalet. För att produkten ska bli 45 måste $C$ då vara mycket litet. Geogebra visar bara några decimaler, och då avrundas $C$ till 0. Modellen är ändå inte $y = 0$.
+
+**Svar:** $C$ är så litet att det avrundas till 0 när bara några decimaler visas. $C \\approx 3{,}0 \\cdot 10^{-98}$
+
+**b)** Med $t$ år efter 2015 är $x = 2015 + t$. Vi sätter in det i modellen och använder potenslagen $a^{m + n} = a^m \\cdot a^n$:
+
+$$ y = C \\cdot 1{,}12^{2015 + t} = C \\cdot 1{,}12^{2015} \\cdot 1{,}12^t $$
+
+Enligt a) är $C \\cdot 1{,}12^{2015} = 45$, så
+
+$$ y = 45 \\cdot 1{,}12^t $$
+
+Förändringsfaktorn 1,12 är densamma i båda formerna. Det enda som ändras är vid vilken tidpunkt startvärdet gäller: $x = 0$ (år 0) i elevens modell och $t = 0$ (år 2015) i den nya. $\\blacksquare$
+
+**c)** Vi använder formen från b) och sätter $y = 200$:
+
+$$ 45 \\cdot 1{,}12^t = 200 $$
+
+Vi dividerar båda led med 45:
+
+$$ 1{,}12^t = \\frac{200}{45} $$
+
+Vi logaritmerar båda led:
+
+$$ \\lg 1{,}12^t = \\lg \\frac{200}{45} $$
+
+Logaritmlagen flyttar ned exponenten:
+
+$$ t \\cdot \\lg 1{,}12 = \\lg \\frac{200}{45} $$
+
+Vi dividerar båda led med $\\lg 1{,}12$:
+
+$$ t = \\frac{\\lg \\frac{200}{45}}{\\lg 1{,}12} \\approx 13{,}16 $$
+
+$t \\approx 13{,}16$ betyder drygt 13 år efter 2015. Kontroll: $45 \\cdot 1{,}12^{13} \\approx 196$ tusen och $45 \\cdot 1{,}12^{14} \\approx 220$ tusen, så gränsen passeras mellan $t = 13$ (år 2028) och $t = 14$ (år 2029).
+
+**Svar:** Under år 2028`,
+        },
+        {
+            level: 3,
+            question: `En elev misstänker att mätvärdena $(x, y)$ i ett försök följer en exponentiell modell $y = C \\cdot a^x$. Hon beräknar därför $\\lg y$ för varje mätvärde och gör linjär regression med $x$ på den vågräta axeln och $\\lg y$ på den lodräta. Hon får den räta linjen
+
+$$ \\lg y = 0{,}146x + 0{,}903 $$
+
+med $r^2 = 0{,}998$.<br>a) Visa att om $y = C \\cdot a^x$, så gäller $\\lg y = x \\cdot \\lg a + \\lg C$. Förklara varför punkterna $(x, \\lg y)$ då ligger på en rät linje.<br>b) Bestäm $C$ och $a$ i den exponentiella modellen.<br>c) En annan elev har andra mätvärden. Hon ritar $\\lg y$ mot $\\lg x$ och får en rät linje med lutningen 2,5. Vilken sorts modell talar det för, och vad betyder lutningen 2,5 i den modellen?`,
+            answer: { value: 1.4, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 8.0, unit: '', tol: 0.05, etikett: '$C =$' },
+                { del: 'b', value: 1.4, unit: '', tol: 0.005, etikett: '$a =$' },
+                { del: 'c', value: 2.5, unit: '', tol: 0.01, etikett: 'exponent' },
+            ],
+            solution: `**a)** Vi logaritmerar båda led i $y = C \\cdot a^x$:
+
+$$ \\lg y = \\lg (C \\cdot a^x) $$
+
+Logaritmlagen $\\lg (AB) = \\lg A + \\lg B$ delar upp produkten:
+
+$$ \\lg y = \\lg C + \\lg a^x $$
+
+Logaritmlagen $\\lg a^x = x \\cdot \\lg a$ flyttar ned exponenten:
+
+$$ \\lg y = x \\cdot \\lg a + \\lg C $$
+
+Här är $\\lg a$ och $\\lg C$ konstanter. Kallar vi $\\lg y$ för $Y$ har sambandet formen $Y = kx + m$ med $k = \\lg a$ och $m = \\lg C$. Det är ekvationen för en rät linje, så punkterna $(x, \\lg y)$ ligger på en rät linje. $\\blacksquare$
+
+**b)** Vi jämför elevens linje med a): lutningen är $\\lg a = 0{,}146$ och konstanttermen är $\\lg C = 0{,}903$. Logaritmens definition ger
+
+$$ a = 10^{0{,}146} \\approx 1{,}3996 \\qquad C = 10^{0{,}903} \\approx 7{,}998 $$
+
+Modellen är alltså $y \\approx 8{,}0 \\cdot 1{,}40^x$. Rimlighet: $\\lg 8 \\approx 0{,}903$, så $C \\approx 8$ stämmer.
+
+**Svar:** $C \\approx 8{,}0$ och $a \\approx 1{,}40$
+
+**c)** Vi prövar en potensmodell $y = C \\cdot x^a$ och logaritmerar båda led på samma sätt som i a):
+
+$$ \\lg y = \\lg C + \\lg x^a = a \\cdot \\lg x + \\lg C $$
+
+Med $\\lg x$ på den vågräta axeln och $\\lg y$ på den lodräta är detta en rät linje med lutningen $a$. En exponentiell modell ger däremot en rät linje när $\\lg y$ ritas mot $x$ själv, enligt a). Den andra elevens räta linje talar alltså för en potensmodell, och lutningen är exponenten.
+
+**Svar:** En potensmodell $y = C \\cdot x^a$, där lutningen är exponenten: $a = 2{,}5$`,
         },
     ],
 

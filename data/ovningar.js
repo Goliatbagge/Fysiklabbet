@@ -141754,7 +141754,7 @@ Linjen kan alltså aldrig skära parabeln i två olika kvadranter.
             correct: 0,
             solution: `Vinklar mitt emot varandra i en skärning mellan två linjer kallas vertikalvinklar, och de är alltid lika stora.
 
-(Sidovinklar är grannvinklarna längs en rak linje — de är tillsammans 180°.)
+(Sidovinklar är grannvinklarna längs en rak linje. De är tillsammans 180°.)
 
 **Svar:** Vertikalvinklar, lika stora`,
         },
@@ -141772,10 +141772,10 @@ $$ v = 180° - 68° = 112° $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Två parallella linjer skärs av en transversal. En av vinklarna är 74°. Hur stor är dess **alternatvinkel**? Svara i grader.`,
             answer: { value: 74, unit: '°' },
-            solution: `Alternatvinklar ligger mot de parallella linjerna på motsatta sidor om transversalen — och de är lika stora (eftersom linjerna är parallella):
+            solution: `Alternatvinklar ligger mot de parallella linjerna på motsatta sidor om transversalen, och de är lika stora (eftersom linjerna är parallella):
 
 $$ v = 74° \\quad \\text{(alternatvinklar)} $$
 
@@ -141793,20 +141793,581 @@ $$ v = 180° - 124° = 56° \\quad \\text{(sidovinklar)} $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Tre vinklar bildar tillsammans en rak vinkel. Den andra vinkeln är dubbelt så stor som den första, och den tredje är tre gånger så stor som den första. Bestäm den **största** vinkeln. Svara i grader.`,
             answer: { value: 90, unit: '°' },
             solution: `Nyckelinsikten: teckna vinklarna med en variabel och använd att summan är 180°.
 
-Kalla den första vinkeln $v$ — då är de andra $2v$ och $3v$:
+Kalla den första vinkeln $v$. Då är de andra $2v$ och $3v$:
 
 $$ v + 2v + 3v = 180° \\quad \\text{(rak vinkel)} $$
 
 $$ 6v = 180° \\iff v = 30° $$
 
-Vinklarna är 30°, 60° och 90° — den största är $3v = 90°$.
+Vinklarna är 30°, 60° och 90°. Den största är $3v = 90°$.
 
 **Svar:** 90°`,
+        },
+        // ── Nya uppgifter, nivå 1 (Grund) ──────────────────────────────────
+        {
+            level: 1,
+            question: `Två linjer skär varandra. En av vinklarna i skärningen är 38°.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -58 200 116" width="292" height="170" role="img" aria-label="Två linjer skär varandra. En vinkel är 38 grader, vinkeln x ligger bredvid den och vinkeln y mitt emot den." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-95" y1="0" x2="95" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-67" y1="52.3" x2="67" y2="-52.3" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><path d="M 24,0 A 24 24 0 0 0 18.9,-14.8" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="37.8" y="-8.3" font-size="13" text-anchor="middle" fill="#0f1620">38°</text><path d="M 14.2,-11.1 A 18 18 0 0 0 -18,0" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-9.1" y="-21.8" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><path d="M -24,0 A 24 24 0 0 0 -18.9,14.8" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-32.1" y="15.7" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">y</tspan></text></svg>
+
+Bestäm vinkeln<br>a)&nbsp;$x$&emsp;&emsp;b)&nbsp;$y$`,
+            answer: { value: 38, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 142, unit: '°', etikett: '$x =$' },
+                { del: 'b', value: 38, unit: '°', etikett: '$y =$' },
+            ],
+            solution: `**a)** Vinkeln $x$ och vinkeln 38° ligger bredvid varandra längs samma linje. Tillsammans bildar de en rak vinkel:
+
+$$ x + 38° = 180° \\quad \\text{(sidovinklar)} $$
+
+$$ x = 180° - 38° = 142° $$
+
+**Svar:** 142°
+
+**b)** Vinkeln $y$ ligger mitt emot vinkeln 38° i skärningen:
+
+$$ y = 38° \\quad \\text{(vertikalvinklar)} $$
+
+**Svar:** 38°`,
+        },
+        {
+            level: 1,
+            question: `I figuren är en vinkel markerad vid punkten Q. Vilken beteckning beskriver den markerade vinkeln?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -110 202 137" width="295" height="200" role="img" aria-label="Tre punkter P, Q och R. Sträckorna QP och QR utgår från Q, och vinkeln mellan dem vid Q är markerad med en båge." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="0" y1="0" x2="-46.9" y2="-88.3" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="0" y1="0" x2="118.9" y2="-38.6" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><circle cx="0" cy="0" r="2.6" fill="#0f1620"/><circle cx="-46.9" cy="-88.3" r="2.6" fill="#0f1620"/><circle cx="118.9" cy="-38.6" r="2.6" fill="#0f1620"/><path d="M 22.8,-7.4 A 24 24 0 0 0 -11.3,-21.2" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-52.6" y="-94.2" font-size="13" text-anchor="middle" fill="#0f1620">P</text><text x="130.3" y="-37.7" font-size="13" text-anchor="middle" fill="#0f1620">R</text><text x="-6" y="18.7" font-size="13" text-anchor="middle" fill="#0f1620">Q</text></svg>`,
+            choices: [
+                `$\\angle QPR$`,
+                `$\\angle PRQ$`,
+                `$\\angle RPQ$`,
+                `$\\angle RQP$`,
+            ],
+            correct: 3,
+            solution: `I en beteckning med tre bokstäver står vinkelns spets, alltså hörnet där vinkeln sitter, i **mitten**. De två andra bokstäverna är punkter på vinkelns ben.
+
+Den markerade vinkeln sitter vid Q, och benen går till P och R. Den kan alltså skrivas $\\angle PQR$ eller $\\angle RQP$. Av alternativen är det bara $\\angle RQP$ som har Q i mitten. De andra har P eller R i mitten och betecknar vinklar vid de punkterna.
+
+**Svar:** $\\angle RQP$`,
+        },
+        {
+            level: 1,
+            question: `Ett helt varv är 360°, och urtavlan på en klocka är indelad i 12 timmar.<br>a) Hur stor är den minsta vinkeln mellan timvisaren och minutvisaren klockan 4.00? Svara i grader.<br>b) Vad kallas en vinkel av den storleken?`,
+            answer: { value: 120, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 120, unit: '°' },
+                { del: 'b' },
+            ],
+            solution: `**a)** De 12 timmarna delar det hela varvet i lika stora delar. Vinkeln mellan två timmarkeringar som ligger bredvid varandra är
+
+$$ \\frac{360°}{12} = 30° $$
+
+Klockan 4.00 pekar minutvisaren på 12 och timvisaren på 4. Mellan dem finns fyra sådana steg:
+
+$$ 4 \\cdot 30° = 120° $$
+
+**Svar:** 120°
+
+**b)** Vinkeln är större än 90° men mindre än 180°, alltså $90° < 120° < 180°$.
+
+**Svar:** En trubbig vinkel`,
+        },
+        {
+            level: 1,
+            question: `Linjerna L₁ och L₂ i figuren är parallella.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-125 -44 249 168" width="364" height="246" role="img" aria-label="Två parallella linjer L1 och L2 skärs av en transversal. Vid L1 är vinkeln 58 grader markerad, vid L2 vinklarna x och y." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-120" y1="0" x2="100" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-120" y1="80" x2="100" y2="80" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="23.8" y1="-38.2" x2="-73.8" y2="118.2" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="106" y="4.7" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="106" y="84.7" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><path d="M 20,0 A 20 20 0 0 0 10.6,-17" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="29.7" y="-11.8" font-size="13" text-anchor="middle" fill="#0f1620">58°</text><path d="M -30,80 A 20 20 0 0 0 -39.4,63" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-24.6" y="70.6" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><path d="M -42.6,68.1 A 14 14 0 0 0 -64,80" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-61.6" y="63.7" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">y</tspan></text></svg>
+
+Bestäm vinkeln<br>a)&nbsp;$x$&emsp;&emsp;b)&nbsp;$y$`,
+            answer: { value: 122, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 58, unit: '°', etikett: '$x =$' },
+                { del: 'b', value: 122, unit: '°', etikett: '$y =$' },
+            ],
+            solution: `**a)** Vinkeln $x$ sitter på samma plats vid L₂ som vinkeln 58° sitter vid L₁: ovanför linjen och till höger om transversalen. Eftersom linjerna är parallella är vinklarna lika stora:
+
+$$ x = 58° \\quad \\text{(likbelägna vinklar)} $$
+
+**Svar:** 58°
+
+**b)** Vinklarna $x$ och $y$ ligger bredvid varandra längs L₂ och bildar tillsammans en rak vinkel:
+
+$$ x + y = 180° \\quad \\text{(sidovinklar)} $$
+
+Insättning av $x = 58°$ ger
+
+$$ y = 180° - 58° = 122° $$
+
+**Svar:** 122°`,
+        },
+        // ── Nya uppgifter, nivå 2 (Mellan) ─────────────────────────────────
+        {
+            level: 2,
+            question: `Linjerna L₁ och L₂ är parallella. Två av vinklarna är uttryckta i $x$, se figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-155 -44 309 178" width="452" height="260" role="img" aria-label="Två parallella linjer skärs av en transversal. Vinkeln (3x + 12) grader ligger under L1 till vänster om transversalen och vinkeln (5x − 30) grader ovanför L2 till höger om transversalen." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-150" y1="0" x2="130" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-150" y1="90" x2="130" y2="90" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="10.4" y1="-38.6" x2="-34.5" y2="128.6" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="136" y="4.7" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="136" y="94.7" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><path d="M -20,0 A 20 20 0 0 0 -5.2,19.3" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-24.9" y="21.5" font-size="13" text-anchor="end" fill="#0f1620">(3<tspan font-style="italic">x</tspan> + 12)°</text><path d="M -4.1,90 A 20 20 0 0 0 -18.9,70.7" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="0.5" y="77.5" font-size="13" text-anchor="start" fill="#0f1620">(5<tspan font-style="italic">x</tspan> − 30)°</text></svg>
+
+Bestäm<br>a)&nbsp;$x$&emsp;&emsp;b) de markerade vinklarnas storlek i grader`,
+            answer: { value: 75, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 21, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 75, unit: '°' },
+            ],
+            solution: `**a)** Båda vinklarna ligger mellan de parallella linjerna, på var sin sida om transversalen. De är alltså alternatvinklar och lika stora:
+
+$$ 3x + 12 = 5x - 30 \\quad \\text{(alternatvinklar)} $$
+
+Vi subtraherar $3x$ i båda led:
+
+$$ 12 = 2x - 30 $$
+
+Vi adderar 30 i båda led:
+
+$$ 42 = 2x $$
+
+Vi dividerar båda led med 2:
+
+$$ x = 21 $$
+
+**Svar:** $x = 21$
+
+**b)** Insättning av $x = 21$ i uttrycken:
+
+$$ 3 \\cdot 21 + 12 = 75 $$
+
+$$ 5 \\cdot 21 - 30 = 75 $$
+
+Båda uttrycken ger samma värde, som de ska.
+
+**Svar:** Båda vinklarna är 75°.`,
+        },
+        {
+            level: 2,
+            question: `Linjerna L₁ och L₂ är parallella.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-135 -43 299 176" width="437" height="257" role="img" aria-label="Två parallella linjer skärs av en transversal. Vinkeln (4x − 10) grader ligger under L1 och vinkeln (2x + 10) grader ovanför L2, båda till höger om transversalen." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-130" y1="0" x2="140" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-130" y1="90" x2="140" y2="90" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="13.7" y1="-37.6" x2="-46.4" y2="127.6" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="146" y="4.7" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="146" y="94.7" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><path d="M -6.2,16.9 A 18 18 0 0 0 18,0" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="15" y="30.7" font-size="13" text-anchor="start" fill="#0f1620">(4<tspan font-style="italic">x</tspan> − 10)°</text><path d="M -12.8,90 A 20 20 0 0 0 -25.9,71.2" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-6.8" y="79.7" font-size="13" text-anchor="start" fill="#0f1620">(2<tspan font-style="italic">x</tspan> + 10)°</text></svg>
+
+Bestäm<br>a)&nbsp;$x$&emsp;&emsp;b) den större av de två markerade vinklarna i grader`,
+            answer: { value: 110, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 30, unit: '', etikett: '$x =$' },
+                { del: 'b', value: 110, unit: '°' },
+            ],
+            solution: `**a)** De två markerade vinklarna är varken lika stora eller sidovinklar till varandra, så vi tar vägen över en hjälpvinkel. Vid L₁, ovanför linjen och till höger om transversalen, ligger en vinkel som är likbelägen med $(2x + 10)°$ vid L₂:
+
+$$ \\text{hjälpvinkeln} = (2x + 10)° \\quad \\text{(likbelägna vinklar)} $$
+
+Hjälpvinkeln och vinkeln $(4x - 10)°$ ligger bredvid varandra längs transversalen och bildar tillsammans en rak vinkel:
+
+$$ (2x + 10) + (4x - 10) = 180 \\quad \\text{(sidovinklar)} $$
+
+$$ 6x = 180 $$
+
+$$ x = 30 $$
+
+**Svar:** $x = 30$
+
+**b)** Insättning av $x = 30$:
+
+$$ 4 \\cdot 30 - 10 = 110 $$
+
+$$ 2 \\cdot 30 + 10 = 70 $$
+
+Kontroll: $110° + 70° = 180°$, som det ska.
+
+**Svar:** 110°`,
+        },
+        {
+            level: 2,
+            question: `Punkterna A, B och C ligger på en rät linje. Strålen BE är bisektris till vinkeln $\\angle DBC$, och $\\angle ABD = 64°$. Bestäm $\\angle ABE$. Svara i grader.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-129 -116 258 143" width="377" height="209" role="img" aria-label="Punkterna A, B och C ligger på en rät linje. Från B går strålarna BD och BE. Vinkeln ABD är 64 grader, och BE delar vinkeln DBC i två lika stora delar." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-120" y1="0" x2="120" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="0" y1="0" x2="-46" y2="-94.4" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="0" y1="0" x2="58.3" y2="-93.3" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><circle cx="-120" cy="0" r="2.6" fill="#0f1620"/><circle cx="0" cy="0" r="2.6" fill="#0f1620"/><circle cx="120" cy="0" r="2.6" fill="#0f1620"/><circle cx="-46" cy="-94.4" r="2.6" fill="#0f1620"/><circle cx="58.3" cy="-93.3" r="2.6" fill="#0f1620"/><path d="M -9.6,-19.8 A 22 22 0 0 0 -22,0" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-31.4" y="-14.9" font-size="13" text-anchor="middle" fill="#0f1620">64°</text><path d="M 30,0 A 30 30 0 0 0 15.9,-25.4" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="22.7" y1="-12.6" x2="29.7" y2="-16.5" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M 15.9,-25.4 A 30 30 0 0 0 -13.2,-27" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="1.4" y1="-26" x2="1.8" y2="-34" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><text x="-120" y="18.7" font-size="13" text-anchor="middle" fill="#0f1620">A</text><text x="0" y="18.7" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="120" y="18.7" font-size="13" text-anchor="middle" fill="#0f1620">C</text><text x="-51.3" y="-100.5" font-size="13" text-anchor="middle" fill="#0f1620">D</text><text x="64.7" y="-98.8" font-size="13" text-anchor="middle" fill="#0f1620">E</text></svg>`,
+            answer: { value: 122, unit: '°' },
+            solution: `Eftersom A, B och C ligger på en rät linje är $\\angle ABC$ en rak vinkel, och $\\angle ABD$ och $\\angle DBC$ är sidovinklar:
+
+$$ \\angle DBC = 180° - 64° = 116° \\quad \\text{(sidovinklar)} $$
+
+Bisektrisen BE delar $\\angle DBC$ mitt itu:
+
+$$ \\angle DBE = \\frac{116°}{2} = 58° \\quad \\text{(bisektris)} $$
+
+Vinkeln $\\angle ABE$ består av $\\angle ABD$ och $\\angle DBE$:
+
+$$ \\angle ABE = 64° + 58° = 122° $$
+
+Rimligt: strålen BE ligger längre från BA än strålen BD gör, så $\\angle ABE$ ska vara större än $\\angle ABD = 64°$ men mindre än den raka vinkeln 180°.
+
+**Svar:** 122°`,
+        },
+        {
+            level: 2,
+            question: `I figuren skärs linjerna L₁ och L₂ av en transversal. Två vinklar är markerade. Är L₁ och L₂ parallella?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-145 -43 299 176" width="437" height="257" role="img" aria-label="Linjerna L1 och L2 skärs av en transversal. Under L1 till vänster om transversalen är vinkeln 71 grader markerad, ovanför L2 till vänster om transversalen vinkeln 108 grader." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-140" y1="0" x2="130" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-140" y1="88.1" x2="130" y2="92.8" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="13" y1="-37.8" x2="-44" y2="127.8" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="136" y="4.7" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="136" y="97.5" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><path d="M -20,0 A 20 20 0 0 0 -6.5,18.9" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-29.3" y="25.6" font-size="13" text-anchor="middle" fill="#0f1620">71°</text><path d="M -25.1,73 A 18 18 0 0 0 -49,89.7" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-51.6" y="65.2" font-size="13" text-anchor="middle" fill="#0f1620">108°</text></svg>`,
+            choices: [
+                `Ja, de ser parallella ut i figuren`,
+                `Nej, då skulle vinklarna ha summan 180°`,
+                `Ja, vinklarna är alternatvinklar`,
+                `Det går inte att avgöra med två vinklar`,
+            ],
+            correct: 1,
+            solution: `Anta att linjerna är parallella. Vinkeln 71° vid L₁ ligger under L₁ och till vänster om transversalen. Dess alternatvinkel vid L₂ ligger ovanför L₂ och till höger om transversalen, och den skulle då också vara 71°.
+
+Den vinkeln och vinkeln 108° ligger bredvid varandra längs L₂ och är sidovinklar. Den är alltså
+
+$$ 180° - 108° = 72° \\quad \\text{(sidovinklar)} $$
+
+Vinkeln är 72°, men den skulle ha varit 71° om linjerna var parallella. Därför är de inte parallella. På samma sätt: om linjerna vore parallella skulle de två markerade vinklarna ha summan 180°, men $71° + 108° = 179°$.
+
+Att linjerna ser parallella ut räcker inte: en skillnad på 1° syns knappt i en figur.
+
+**Svar:** Nej, då skulle vinklarna ha summan 180°`,
+        },
+        {
+            level: 2,
+            question: `Hur stor är den minsta vinkeln mellan timvisaren och minutvisaren på en klocka när den är 2.30? Tänk på att timvisaren också rör sig under timmen. Svara i grader.`,
+            answer: { value: 105, unit: '°' },
+            solution: `Vi mäter visarnas vinklar medurs från 12.
+
+**Minutvisaren** går ett helt varv, 360°, på 60 minuter. Efter 30 minuter har den gått ett halvt varv:
+
+$$ \\frac{360°}{2} = 180° $$
+
+**Timvisaren** går $\\dfrac{360°}{12} = 30°$ på en timme, alltså $\\dfrac{30°}{60} = 0{,}5°$ per minut. Klockan 2.30 har den gått 2 timmar och 30 minuter från 12:
+
+$$ 2 \\cdot 30° + 30 \\cdot 0{,}5° = 60° + 15° = 75° $$
+
+Vinkeln mellan visarna är skillnaden:
+
+$$ 180° - 75° = 105° $$
+
+Rimligt: timvisaren står mitt emellan 2 och 3, och minutvisaren på 6. Det är tre och en halv timmarkering, och $3{,}5 \\cdot 30° = 105°$.
+
+**Svar:** 105°`,
+        },
+        {
+            level: 2,
+            question: `Linjerna L₁ och L₂ är parallella. Tre av vinklarna är uttryckta i $x$ och $y$, se figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-155 -45 329 180" width="481" height="263" role="img" aria-label="Två parallella linjer skärs av en transversal. Ovanför L1 till höger om transversalen är vinkeln (3x + y) grader. Ovanför L2 är vinkeln (x + 2y + 15) grader till höger och (5x + 5) grader till vänster om transversalen." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-150" y1="0" x2="150" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-150" y1="90" x2="150" y2="90" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="6.9" y1="-39.4" x2="-22.8" y2="129.4" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="156" y="4.7" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="156" y="94.7" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><path d="M 20,0 A 20 20 0 0 0 3.5,-19.7" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="24.6" y="-12.5" font-size="13" text-anchor="start" fill="#0f1620">(3<tspan font-style="italic">x</tspan> + <tspan font-style="italic">y</tspan>)°</text><path d="M 4.1,90 A 20 20 0 0 0 -12.4,70.3" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="10.1" y="79.7" font-size="13" text-anchor="start" fill="#0f1620">(<tspan font-style="italic">x</tspan> + 2<tspan font-style="italic">y</tspan> + 15)°</text><path d="M -13.1,74.2 A 16 16 0 0 0 -31.9,90" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-37.3" y="76.7" font-size="13" text-anchor="end" fill="#0f1620">(5<tspan font-style="italic">x</tspan> + 5)°</text></svg>
+
+Bestäm $x$ och $y$.`,
+            answer: { value: 23, unit: '' },
+            delsvar: [
+                { value: 19, unit: '', etikett: '$x =$' },
+                { value: 23, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Två samband i figuren ger två ekvationer.
+
+Vinklarna $(3x + y)°$ och $(x + 2y + 15)°$ sitter på samma plats vid var sin linje, ovanför linjen och till höger om transversalen. De är likbelägna och lika stora (linjerna är parallella):
+
+$$ 3x + y = x + 2y + 15 \\quad \\text{(likbelägna vinklar)} $$
+
+Vinklarna $(x + 2y + 15)°$ och $(5x + 5)°$ ligger bredvid varandra längs L₂:
+
+$$ (x + 2y + 15) + (5x + 5) = 180 \\quad \\text{(sidovinklar)} $$
+
+Vi förenklar båda ekvationerna. Den första ger $2x - y = 15$ och den andra ger $6x + 2y = 160$, alltså $3x + y = 80$ efter division med 2. Vi får ekvationssystemet
+
+$$ \\begin{cases} 2x - y = 15 & (1) \\\\ 3x + y = 80 & (2) \\end{cases} $$
+
+Vi adderar ekvation (1) och ekvation (2), så att $y$ försvinner:
+
+$$ 5x = 95 $$
+
+$$ x = 19 $$
+
+Detta i ekvation (2), $3x + y = 80$, ger
+
+$$ 3 \\cdot 19 + y = 80 $$
+
+$$ y = 80 - 57 = 23 $$
+
+Kontroll: vinklarna blir $3 \\cdot 19 + 23 = 80$, $19 + 2 \\cdot 23 + 15 = 80$ och $5 \\cdot 19 + 5 = 100$ grader. De två första är lika, och $80° + 100° = 180°$.
+
+**Svar:** $x = 19$ och $y = 23$`,
+        },
+        {
+            level: 2,
+            question: `Visa att bisektriserna till två sidovinklar alltid bildar en rät vinkel med varandra.
+
+I figuren delar strålen BD den raka vinkeln $\\angle ABC$ i sidovinklarna $\\angle ABD$ och $\\angle DBC$. Strålen BE är bisektris till $\\angle ABD$ och strålen BF är bisektris till $\\angle DBC$. Visa att $\\angle EBF = 90°$, hur strålen BD än är riktad.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-139 -117 278 144" width="406" height="210" role="img" aria-label="Punkterna A, B och C ligger på en rät linje, och strålen BD delar den raka vinkeln i två sidovinklar. De streckade strålarna BE och BF delar var sin sidovinkel mitt itu." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-130" y1="0" x2="130" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="0" y1="0" x2="73.9" y2="-88.1" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="0" y1="0" x2="-44.4" y2="-95.2" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="butt"/><line x1="0" y1="0" x2="104.2" y2="-48.6" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="butt"/><circle cx="-130" cy="0" r="2.6" fill="#0f1620"/><circle cx="0" cy="0" r="2.6" fill="#0f1620"/><circle cx="130" cy="0" r="2.6" fill="#0f1620"/><circle cx="73.9" cy="-88.1" r="2.6" fill="#0f1620"/><circle cx="-44.4" cy="-95.2" r="2.6" fill="#0f1620"/><circle cx="104.2" cy="-48.6" r="2.6" fill="#0f1620"/><path d="M 16.7,-19.9 A 26 26 0 0 0 -11,-23.6" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="4" y1="-21.6" x2="5.5" y2="-29.5" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><line x1="1.7" y1="-21.9" x2="2.4" y2="-29.9" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M -11,-23.6 A 26 26 0 0 0 -26,0" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="-17.9" y1="-12.8" x2="-24.4" y2="-17.4" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><line x1="-19.1" y1="-10.8" x2="-26.1" y2="-14.8" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M 40,0 A 40 40 0 0 0 36.3,-16.9" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="35.1" y1="-7.8" x2="43" y2="-9.5" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M 36.3,-16.9 A 40 40 0 0 0 25.7,-30.6" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="28.6" y1="-21.9" x2="34.9" y2="-26.8" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><text x="-130" y="18.7" font-size="13" text-anchor="middle" fill="#0f1620">A</text><text x="0" y="18.7" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="130" y="18.7" font-size="13" text-anchor="middle" fill="#0f1620">C</text><text x="81.6" y="-92.6" font-size="13" text-anchor="middle" fill="#0f1620">D</text><text x="-49.4" y="-101.4" font-size="13" text-anchor="middle" fill="#0f1620">E</text><text x="115.1" y="-49" font-size="13" text-anchor="middle" fill="#0f1620">F</text></svg>`,
+            solution: `Kalla $\\angle DBC = v$. Vinklarna $\\angle ABD$ och $\\angle DBC$ bildar tillsammans den raka vinkeln $\\angle ABC$:
+
+$$ \\angle ABD = 180° - v \\quad \\text{(sidovinklar)} $$
+
+Bisektriserna delar vinklarna mitt itu:
+
+$$ \\angle DBF = \\frac{v}{2} \\quad \\text{(bisektris)} $$
+
+$$ \\angle EBD = \\frac{180° - v}{2} = 90° - \\frac{v}{2} \\quad \\text{(bisektris)} $$
+
+Vinkeln $\\angle EBF$ består av $\\angle EBD$ och $\\angle DBF$:
+
+$$ \\angle EBF = \\left(90° - \\frac{v}{2}\\right) + \\frac{v}{2} = 90° $$
+
+Resultatet beror inte på $v$, så det gäller hur strålen BD än är riktad. Bisektriserna till två sidovinklar bildar alltså alltid en rät vinkel, vilket skulle visas.`,
+        },
+        // ── Nya uppgifter, nivå 3 (Avancerad) ──────────────────────────────
+        {
+            level: 3,
+            question: `Linjerna L₁ och L₂ är parallella. Punkten A ligger på L₁ och punkten B på L₂. Punkten P ligger mellan linjerna, och sträckorna AP och BP bildar vinklarna 34° och 47° med linjerna enligt figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-164 -83 268 168" width="392" height="246" role="img" aria-label="Två parallella linjer L1 och L2. Punkten A ligger på L1 och B på L2, och punkten P ligger mellan linjerna till höger om A och B. Sträckan AP bildar vinkeln 34 grader med L1 och BP vinkeln 47 grader med L2. Vinkeln v vid P är markerad." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-159" y1="-60" x2="80" y2="-60" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-159" y1="60" x2="80" y2="60" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="86" y="-55.3" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="86" y="64.7" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><line x1="-89" y1="-60" x2="0" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-56" y1="60" x2="0" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><circle cx="-89" cy="-60" r="2.6" fill="#0f1620"/><circle cx="-56" cy="60" r="2.6" fill="#0f1620"/><circle cx="0" cy="0" r="2.6" fill="#0f1620"/><text x="-93" y="-67.3" font-size="13" text-anchor="middle" fill="#0f1620">A</text><text x="-60" y="76.7" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="11" y="4.7" font-size="13" text-anchor="middle" fill="#0f1620">P</text><path d="M -65.7,-44.3 A 28 28 0 0 0 -61,-60" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-46.9" y="-42.5" font-size="13" text-anchor="middle" fill="#0f1620">34°</text><path d="M -32,60 A 24 24 0 0 0 -39.6,42.4" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-19.3" y="48.7" font-size="13" text-anchor="middle" fill="#0f1620">47°</text><path d="M -13.3,-8.9 A 16 16 0 0 0 -10.9,11.7" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-24.8" y="7.5" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text></svg>
+
+a) Bestäm vinkeln $v = \\angle APB$.<br>b) Byt vinklarna 34° och 47° mot godtyckliga vinklar $\\alpha$ och $\\beta$, med P kvar mellan linjerna till höger om A och B. Visa att $v = \\alpha + \\beta$.`,
+            answer: { value: 81, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 81, unit: '°', etikett: '$v =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Ingen vinkelregel kopplar direkt ihop vinkeln vid P med vinklarna vid A och B, eftersom AP och BP inte är samma linje. Vi drar därför en hjälplinje genom P, parallell med L₁ och L₂. Den delar $v$ i en övre del $v_1$ och en nedre del $v_2$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-164 -83 268 168" width="392" height="246" role="img" aria-label="Samma figur med en streckad hjälplinje genom P, parallell med L1 och L2. Den delar vinkeln vid P i v1 upptill och v2 nedtill." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-159" y1="-60" x2="80" y2="-60" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-159" y1="60" x2="80" y2="60" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="86" y="-55.3" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="86" y="64.7" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><line x1="-89" y1="-60" x2="0" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-56" y1="60" x2="0" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><circle cx="-89" cy="-60" r="2.6" fill="#0f1620"/><circle cx="-56" cy="60" r="2.6" fill="#0f1620"/><circle cx="0" cy="0" r="2.6" fill="#0f1620"/><text x="-93" y="-67.3" font-size="13" text-anchor="middle" fill="#0f1620">A</text><text x="-60" y="76.7" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="11" y="4.7" font-size="13" text-anchor="middle" fill="#0f1620">P</text><path d="M -65.7,-44.3 A 28 28 0 0 0 -61,-60" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-46.9" y="-42.5" font-size="13" text-anchor="middle" fill="#0f1620">34°</text><path d="M -32,60 A 24 24 0 0 0 -39.6,42.4" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-19.3" y="48.7" font-size="13" text-anchor="middle" fill="#0f1620">47°</text><line x1="-150" y1="0" x2="-20" y2="0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="butt"/><path d="M -18.2,-12.3 A 22 22 0 0 0 -22,0" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-34.9" y="-4" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan>₁</text><path d="M -18,0 A 18 18 0 0 0 -12.3,13.2" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-30.1" y="15.6" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan>₂</text></svg>
+
+Hjälplinjen och L₁ är parallella, och AP är en transversal till dem. Vinkeln 34° vid A och vinkeln $v_1$ vid P ligger på var sin sida om AP, mellan de två parallella linjerna:
+
+$$ v_1 = 34° \\quad \\text{(alternatvinklar)} $$
+
+På samma sätt är BP en transversal till hjälplinjen och L₂:
+
+$$ v_2 = 47° \\quad \\text{(alternatvinklar)} $$
+
+Vinkeln vid P är summan av delarna:
+
+$$ v = v_1 + v_2 = 34° + 47° = 81° $$
+
+**Svar:** 81°
+
+**b)** Vi gör samma resonemang med $\\alpha$ i stället för 34° och $\\beta$ i stället för 47°. Hjälplinjen genom P parallell med L₁ är också parallell med L₂, och den delar $v$ i $v_1$ och $v_2$. Med AP och BP som transversaler får vi
+
+$$ v_1 = \\alpha \\quad \\text{och} \\quad v_2 = \\beta \\quad \\text{(alternatvinklar)} $$
+
+och därmed
+
+$$ v = v_1 + v_2 = \\alpha + \\beta $$
+
+Inget steg använde vinklarnas storlek, bara att linjerna är parallella och att P ligger mellan dem. Sambandet gäller alltså för alla $\\alpha$ och $\\beta$, vilket skulle visas.`,
+        },
+        {
+            level: 3,
+            question: `Strålen OB delar den raka vinkeln $\\angle AOC$ i två delar, och $\\angle AOB = v$. Strålen OD är bisektris till $\\angle AOB$, och strålen OE är bisektris till $\\angle DOC$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -114 222 135" width="324" height="197" role="img" aria-label="Fem strålar från punkten O: OA åt vänster, OC åt höger, OB snett uppåt vänster med vinkeln v mot OA, OD mellan OA och OB samt OE snett uppåt höger." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-92" y1="0" x2="92" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="0" y1="0" x2="-59.14" y2="-70.48" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="0" y1="0" x2="-83.38" y2="-38.88" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="0" y1="0" x2="19.91" y2="-89.82" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><circle cx="0" cy="0" r="2.4" fill="#0f1620"/><path d="M -32,0 A 32 32 0 0 1 -20.57,-24.51" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-43" y="-4.6" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text><text x="-97" y="4.5" font-size="13" text-anchor="end" fill="#0f1620">A</text><text x="97" y="4.5" font-size="13" text-anchor="start" fill="#0f1620">C</text><text x="0" y="17" font-size="13" text-anchor="middle" fill="#0f1620">O</text><text x="-64" y="-78" font-size="13" text-anchor="end" fill="#0f1620">B</text><text x="-90" y="-42" font-size="13" text-anchor="end" fill="#0f1620">D</text><text x="22.5" y="-97" font-size="13" text-anchor="middle" fill="#0f1620">E</text></svg>
+
+a) Uttryck $\\angle DOE$ i $v$.<br>b) Bestäm $v$ så att strålen OB blir bisektris till $\\angle DOE$.`,
+            answer: { value: 72, unit: '°' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 72, unit: '°', etikett: '$v =$' },
+            ],
+            solution: `Nyckeln är att uttrycka varje vinkel vid O i $v$, ett steg i taget.
+
+**a)** Vinklarna $\\angle AOB$ och $\\angle BOC$ bildar tillsammans den raka vinkeln $\\angle AOC$:
+
+$$ \\angle BOC = 180° - v \\quad \\text{(sidovinklar)} $$
+
+Strålen OD delar $\\angle AOB$ mitt itu:
+
+$$ \\angle DOB = \\frac{v}{2} \\quad \\text{(bisektris)} $$
+
+Vinkeln $\\angle DOC$ består av $\\angle DOB$ och $\\angle BOC$:
+
+$$ \\angle DOC = \\frac{v}{2} + (180° - v) = 180° - \\frac{v}{2} $$
+
+Strålen OE delar $\\angle DOC$ mitt itu:
+
+$$ \\angle DOE = \\frac{1}{2}\\left(180° - \\frac{v}{2}\\right) = 90° - \\frac{v}{4} \\quad \\text{(bisektris)} $$
+
+**Svar:** $\\angle DOE = 90° - \\dfrac{v}{4}$
+
+**b)** Strålen OB är bisektris till $\\angle DOE$ när den ligger inne i vinkeln och delar den i två lika stora delar, alltså när $\\angle DOB = \\angle BOE$.
+
+Vinkeln $\\angle BOE$ är det som blir kvar av $\\angle DOE$ när $\\angle DOB$ tas bort. Med a), $\\angle DOE = 90° - \\dfrac{v}{4}$, blir
+
+$$ \\angle BOE = \\left(90° - \\frac{v}{4}\\right) - \\frac{v}{2} = 90° - \\frac{3v}{4} $$
+
+Villkoret $\\angle DOB = \\angle BOE$ ger ekvationen
+
+$$ \\frac{v}{2} = 90° - \\frac{3v}{4} $$
+
+Vi adderar $\\dfrac{3v}{4}$ i båda led:
+
+$$ \\frac{5v}{4} = 90° $$
+
+Vi multiplicerar båda led med $\\dfrac{4}{5}$:
+
+$$ v = 72° $$
+
+Kontroll: med $v = 72°$ är $\\angle DOB = 36°$ och $\\angle DOE = 90° - 18° = 72°$. Delen $\\angle BOE = 72° - 36° = 36°$ är lika stor som $\\angle DOB$, och båda delarna är positiva, så OB ligger inne i $\\angle DOE$.
+
+**Svar:** $v = 72°$`,
+        },
+        {
+            level: 3,
+            question: `Linjerna L₁ och L₂ är parallella. De två markerade vinklarna är trubbiga och uttryckta i $x$, se figuren. Figuren är inte skalenlig.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-98 -62 212 124" width="310" height="181" role="img" aria-label="Två parallella linjer skärs av en transversal. Ovanför L1 och till vänster om transversalen är vinkeln x i kvadrat minus 40 grader markerad, och på samma plats vid L2 vinkeln 3 x plus 90 grader." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-90" y1="-30" x2="90" y2="-30" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-90" y1="30" x2="90" y2="30" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="31.75" y1="-55" x2="-31.75" y2="55" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="94" y="-25.5" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="94" y="34.5" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><path d="M 24.32,-42.12 A 14 14 0 0 0 3.32,-30" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="2" y="-44" font-size="13" text-anchor="end" fill="#0f1620">(<tspan font-style="italic">x</tspan><tspan dy="-5" font-size="9">2</tspan><tspan dy="5"> − 40)°</tspan></text><path d="M -10.32,17.88 A 14 14 0 0 0 -31.32,30" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-34" y="16" font-size="13" text-anchor="end" fill="#0f1620">(3<tspan font-style="italic">x</tspan> + 90)°</text></svg>
+
+Bestäm $x$.`,
+            answer: { value: 13, unit: '' },
+            solution: `Båda vinklarna sitter på samma plats vid var sin linje: ovanför linjen och till vänster om transversalen. Eftersom linjerna är parallella är de lika stora:
+
+$$ x^2 - 40 = 3x + 90 \\quad \\text{(likbelägna vinklar)} $$
+
+Vi subtraherar $3x$ och 90 i båda led, så att ekvationen får formen $x^2 + px + q = 0$:
+
+$$ x^2 - 3x - 130 = 0 $$
+
+*pq*-formeln med $p = -3$ och $q = -130$ ger
+
+$$ x = 1{,}5 \\pm \\sqrt{1{,}5^2 + 130} $$
+
+$$ x = 1{,}5 \\pm \\sqrt{132{,}25} $$
+
+$$ x = 1{,}5 \\pm 11{,}5 $$
+
+$$ x_1 = 13 \\qquad x_2 = -10 $$
+
+Ekvationen har två lösningar, men det är inte säkert att båda passar i figuren. Vi prövar dem mot villkoret att vinklarna är trubbiga.
+
+- $x = 13$: vinklarna blir $13^2 - 40 = 129$ och $3 \\cdot 13 + 90 = 129$ grader. 129° är en trubbig vinkel, så lösningen passar.
+- $x = -10$: vinklarna blir $(-10)^2 - 40 = 60$ och $3 \\cdot (-10) + 90 = 60$ grader. Uttrycken är lika och vinklarna positiva, men 60° är en spetsig vinkel. Lösningen passar alltså inte.
+
+Observera att det inte är minustecknet i $x = -10$ som gör lösningen ogiltig: $x$ är bara ett tal i uttrycken, och det är vinklarnas storlek som avgör.
+
+**Svar:** $x = 13$ (vinklarna är då 129°)`,
+        },
+        {
+            level: 3,
+            question: `När en ljusstråle träffar en plan spegel lämnar den spegeln med samma vinkel mot spegeln som den kom in med. I ett periskop sitter två speglar parallellt med varandra. En stråle kommer in vågrätt och träffar den nedre spegeln i P under vinkeln 35° mot spegeln. Den studsar upp till den övre spegeln i Q och fortsätter därifrån ut ur periskopet.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-135 -156 325 190" width="475" height="278" role="img" aria-label="Två parallella speglar. En ljusstråle kommer in vågrätt från vänster, träffar den nedre spegeln i P under vinkeln 35 grader mot spegeln, går upp till den övre spegeln i Q och fortsätter sedan ut åt höger. Vinkeln v vid P mellan den inkommande strålen och sträckan PQ är markerad." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-41" y1="28.7" x2="41" y2="-28.7" stroke="#0f1620" stroke-width="3" stroke-linecap="butt"/><line x1="-36.9" y1="25.8" x2="-30.1" y2="27.6" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="-29.5" y1="20.6" x2="-22.7" y2="22.5" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="-22.1" y1="15.5" x2="-15.4" y2="17.3" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="-14.7" y1="10.3" x2="-8" y2="12.1" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="-7.4" y1="5.2" x2="-0.6" y2="7" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="0" y1="0" x2="6.8" y2="1.8" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="7.4" y1="-5.2" x2="14.1" y2="-3.4" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="14.7" y1="-10.3" x2="21.5" y2="-8.5" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="22.1" y1="-15.5" x2="28.9" y2="-13.7" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="29.5" y1="-20.6" x2="36.3" y2="-18.8" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="36.9" y1="-25.8" x2="43.6" y2="-24" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="3.5" y1="-93.5" x2="85.4" y2="-150.8" stroke="#0f1620" stroke-width="3" stroke-linecap="butt"/><line x1="7.6" y1="-96.3" x2="0.8" y2="-98.2" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="15" y1="-101.5" x2="8.2" y2="-103.3" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="22.3" y1="-106.7" x2="15.6" y2="-108.5" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="29.7" y1="-111.8" x2="23" y2="-113.6" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="37.1" y1="-117" x2="30.3" y2="-118.8" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="44.5" y1="-122.2" x2="37.7" y2="-124" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="51.8" y1="-127.3" x2="45.1" y2="-129.1" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="59.2" y1="-132.5" x2="52.4" y2="-134.3" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="66.6" y1="-137.6" x2="59.8" y2="-139.5" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="74" y1="-142.8" x2="67.2" y2="-144.6" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="81.3" y1="-148" x2="74.6" y2="-149.8" stroke="#8a8f98" stroke-width="1.1" stroke-linecap="butt"/><line x1="-130" y1="0" x2="0" y2="0" stroke="#c8324a" stroke-width="1.8" stroke-linecap="butt"/><polygon points="-60,0 -70,-4.5 -70,4.5" fill="#c8324a"/><line x1="0" y1="0" x2="44.5" y2="-122.2" stroke="#c8324a" stroke-width="1.8" stroke-linecap="butt"/><polygon points="23.9,-65.8 16.3,-57.9 24.7,-54.8" fill="#c8324a"/><line x1="44.5" y1="-122.2" x2="184.5" y2="-122.2" stroke="#c8324a" stroke-width="1.8" stroke-linecap="butt"/><polygon points="119.5,-122.2 109.5,-126.7 109.5,-117.7" fill="#c8324a"/><circle cx="0" cy="0" r="2.6" fill="#0f1620"/><circle cx="44.5" cy="-122.2" r="2.6" fill="#0f1620"/><text x="12" y="16.7" font-size="13" text-anchor="middle" fill="#0f1620">P</text><text x="32.5" y="-129.5" font-size="13" text-anchor="middle" fill="#0f1620">Q</text><path d="M -30,0 A 30 30 0 0 0 -24.6,17.2" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-44.8" y="18.8" font-size="13" text-anchor="middle" fill="#0f1620">35°</text><path d="M 6.8,-18.8 A 20 20 0 0 0 -20,0" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="-17.2" y="-19.9" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">v</tspan></text></svg>
+
+a) Bestäm vinkeln $v$ mellan den inkommande strålen och sträckan PQ.<br>b) Visa att strålen som lämnar periskopet är parallell med den inkommande strålen, oavsett hur stor vinkeln $\\alpha$ mellan den inkommande strålen och spegeln är.`,
+            answer: { value: 110, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 110, unit: '°', etikett: '$v =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** I P ligger tre vinklar på samma sida om spegeln och fyller tillsammans en rak vinkel längs spegeln: vinkeln 35° mellan den inkommande strålen och spegeln, vinkeln $v$ och vinkeln mellan PQ och spegeln. Den sista är också 35°, eftersom strålen lämnar spegeln med samma vinkel som den kom in med.
+
+$$ 35° + v + 35° = 180° \\quad \\text{(rak vinkel längs spegeln)} $$
+
+$$ v = 180° - 70° = 110° $$
+
+**Svar:** 110°
+
+**b)** Låt den inkommande strålen bilda vinkeln $\\alpha$ med den nedre spegeln.
+
+*I P:* strålen PQ bildar också vinkeln $\\alpha$ med spegeln. Som i a) blir vinkeln mellan den inkommande strålen och PQ
+
+$$ v = 180° - 2\\alpha \\quad (1) $$
+
+*Mellan speglarna:* speglarna är parallella, och PQ är en transversal till dem. Vinkeln $\\alpha$ mellan PQ och den nedre spegeln i P och vinkeln mellan PQ och den övre spegeln i Q ligger på var sin sida om PQ, så
+
+$$ \\text{vinkeln mellan PQ och övre spegeln i Q} = \\alpha \\quad \\text{(alternatvinklar)} $$
+
+*I Q:* den utgående strålen lämnar spegeln med samma vinkel $\\alpha$. På den sida om spegeln där strålarna går fyller vinklarna $\\alpha$, $w$ och $\\alpha$ en rak vinkel, där $w$ är vinkeln mellan QP och den utgående strålen:
+
+$$ w = 180° - 2\\alpha \\quad (2) $$
+
+*Slutsats:* jämför (1), $v = 180° - 2\\alpha$, med (2), $w = 180° - 2\\alpha$. Vinklarna är lika stora. Med PQ som transversal till den inkommande och den utgående strålens linjer ligger $v$ ovanför den inkommande strålen, till vänster om PQ, och $w$ under den utgående strålen, till höger om PQ. De är alltså alternatvinklar. När två alternatvinklar är lika stora är linjerna parallella (annars skulle linjerna luta mot varandra och vinklarna bli olika).
+
+Den utgående strålen är därför parallell med den inkommande, för varje vinkel $\\alpha$, vilket skulle visas.`,
+        },
+        {
+            level: 3,
+            question: `Klockan 3.00 bildar visarna på en klocka en rät vinkel. Strax före klockan 4 pekar visarna åt rakt motsatta håll, så att de tillsammans bildar en rak vinkel.<br>a) Hur många minuter efter klockan 3.00 sker det? Svara med en decimal.<br>b) Hur många gånger under ett helt dygn bildar visarna en rak vinkel?`,
+            answer: { value: 22, unit: 'gånger' },
+            delsvar: [
+                { del: 'a', value: 49.1, unit: 'min', tol: 0.005 },
+                { del: 'b', value: 22, unit: 'gånger', tol: 0.001 },
+            ],
+            solution: `**a)** Vi mäter visarnas vinklar medurs från 12 och låter $t$ vara antalet minuter efter klockan 3.00.
+
+- **Minutvisaren** går 360° på 60 minuter, alltså $\\dfrac{360°}{60} = 6°$ per minut. Efter $t$ minuter står den på $6t$ grader.
+- **Timvisaren** går 30° på en timme, alltså $\\dfrac{30°}{60} = 0{,}5°$ per minut. Klockan 3.00 står den på 90°, och efter $t$ minuter på $(90 + 0{,}5t)$ grader.
+
+Visarna bildar en rak vinkel när minutvisaren ligger 180° före timvisaren:
+
+$$ 6t - (90 + 0{,}5t) = 180 $$
+
+$$ 5{,}5t - 90 = 180 $$
+
+$$ 5{,}5t = 270 $$
+
+$$ t = \\frac{270}{5{,}5} = 49{,}0909\\ldots \\approx 49{,}1 $$
+
+Rimligt: efter 49,1 minuter står timvisaren på $90 + 0{,}5 \\cdot 49{,}0909 \\approx 114{,}5$ grader, strax före 4 (som ligger på 120°), och minutvisaren på $6 \\cdot 49{,}0909 \\approx 294{,}5$ grader. Skillnaden är 180°.
+
+**Svar:** Cirka 49,1 minuter efter klockan 3.00 (klockan 3.49).
+
+**b)** Minutvisaren går $6° - 0{,}5° = 5{,}5°$ per minut fortare än timvisaren. Vinkeln från timvisaren fram till minutvisaren växer alltså med 5,5° per minut, räknat från 0° vid midnatt, när visarna står på varandra. Visarna bildar en rak vinkel varje gång den vinkeln har vuxit till 180°, 540°, 900° och så vidare, alltså en gång per 360° som minutvisaren vinner. Det tar
+
+$$ \\frac{360}{5{,}5} = 65{,}4545\\ldots \\text{ minuter} $$
+
+Ett dygn är $24 \\cdot 60 = 1\\,440$ minuter. Under den tiden vinner minutvisaren
+
+$$ 5{,}5 \\cdot 1\\,440 = 7\\,920 \\text{ grader} $$
+
+vilket är $\\dfrac{7\\,920}{360} = 22$ hela varv. Under varje varv passeras 180° exakt en gång, och dygnet börjar och slutar med visarna på varandra, så ingen rak vinkel räknas dubbelt.
+
+Rimligt: klockan 6.00 och klockan 18.00 är två av tillfällena, och det är lite mindre än en gång i timmen, eftersom visarna står i rak vinkel ungefär var 65:e minut.
+
+**Svar:** 22 gånger`,
+        },
+        {
+            level: 3,
+            question: `Visa att bisektriserna till de två vinklarna mellan två parallella linjer, på samma sida om en transversal, alltid skär varandra under rät vinkel.
+
+I figuren är L₁ och L₂ parallella och skärs av en transversal i punkterna A och B. Bisektriserna till vinklarna mellan linjerna till höger om transversalen skär varandra i P. Visa att $\\angle APB = 90°$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-155 -37 369 244" width="539" height="357" role="img" aria-label="Två parallella linjer L1 och L2 skärs av en transversal i A och B. Vinklarna mellan linjerna till höger om transversalen delas mitt itu av streckade bisektriser, som skär varandra i P." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-150" y1="0" x2="190" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-150" y1="170" x2="190" y2="170" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="14.8" y1="-31.7" x2="-94.1" y2="201.7" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="196" y="4.7" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="196" y="174.7" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><line x1="0" y1="0" x2="54.2" y2="85" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="butt"/><line x1="-79.3" y1="170" x2="54.2" y2="85" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="butt"/><circle cx="0" cy="0" r="2.6" fill="#0f1620"/><circle cx="-79.3" cy="170" r="2.6" fill="#0f1620"/><circle cx="54.2" cy="85" r="2.6" fill="#0f1620"/><text x="-12" y="-7.3" font-size="13" text-anchor="middle" fill="#0f1620">A</text><text x="-94" y="163" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="64.2" y="76.7" font-size="13" text-anchor="middle" fill="#0f1620">P</text><path d="M -11,23.6 A 26 26 0 0 0 14,21.9" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="1.4" y1="22" x2="2" y2="29.9" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M 14,21.9 A 26 26 0 0 0 26,0" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="19.3" y1="10.6" x2="26.3" y2="14.4" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M -35.3,170 A 44 44 0 0 0 -42.2,146.4" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="-40.4" y1="160.5" x2="-32.6" y2="158.6" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><line x1="-41.4" y1="157.1" x2="-33.8" y2="154.6" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M -42.2,146.4 A 44 44 0 0 0 -60.7,130.1" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="-51.6" y1="141.1" x2="-46.1" y2="135.3" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><line x1="-54.2" y1="138.8" x2="-49.2" y2="132.6" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/></svg>`,
+            solution: `Kalla vinkeln vid A mellan L₁ och transversalen (till höger, mellan linjerna) för $\\alpha$ och motsvarande vinkel vid B för $\\beta$.
+
+**Steg 1: $\\alpha + \\beta = 180°$.** Vid A, ovanför L₁, ligger en vinkel som är likbelägen med $\\beta$ och därmed lika stor som $\\beta$ (linjerna är parallella). Den vinkeln och $\\alpha$ ligger bredvid varandra längs transversalen:
+
+$$ \\alpha + \\beta = 180° \\quad \\text{(likbelägna vinklar och sidovinklar)} $$
+
+**Steg 2: dela vinkeln vid P.** Dra en hjälplinje genom P, parallell med L₁ och L₂. Bisektriserna delar $\\alpha$ och $\\beta$ mitt itu.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-155 -37 369 244" width="539" height="357" role="img" aria-label="Samma figur med en streckad hjälplinje genom P, parallell med L1 och L2. Vinklarna vid A är markerade alfa halva, vid B beta halva, och hjälplinjen delar vinkeln vid P i alfa halva och beta halva." style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,system-ui,sans-serif"><line x1="-150" y1="0" x2="190" y2="0" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="-150" y1="170" x2="190" y2="170" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><line x1="14.8" y1="-31.7" x2="-94.1" y2="201.7" stroke="#0f1620" stroke-width="1.6" stroke-linecap="butt"/><text x="196" y="4.7" font-size="13" text-anchor="start" fill="#0f1620">L₁</text><text x="196" y="174.7" font-size="13" text-anchor="start" fill="#0f1620">L₂</text><line x1="0" y1="0" x2="54.2" y2="85" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="butt"/><line x1="-79.3" y1="170" x2="54.2" y2="85" stroke="#0f1620" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="butt"/><circle cx="0" cy="0" r="2.6" fill="#0f1620"/><circle cx="-79.3" cy="170" r="2.6" fill="#0f1620"/><circle cx="54.2" cy="85" r="2.6" fill="#0f1620"/><text x="-12" y="-7.3" font-size="13" text-anchor="middle" fill="#0f1620">A</text><text x="-94" y="163" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="64.2" y="76.7" font-size="13" text-anchor="middle" fill="#0f1620">P</text><path d="M -11,23.6 A 26 26 0 0 0 14,21.9" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="1.4" y1="22" x2="2" y2="29.9" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M 14,21.9 A 26 26 0 0 0 26,0" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="19.3" y1="10.6" x2="26.3" y2="14.4" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M -35.3,170 A 44 44 0 0 0 -42.2,146.4" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="-40.4" y1="160.5" x2="-32.6" y2="158.6" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><line x1="-41.4" y1="157.1" x2="-33.8" y2="154.6" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><path d="M -42.2,146.4 A 44 44 0 0 0 -60.7,130.1" fill="none" stroke="#2563c9" stroke-width="1.4"/><line x1="-51.6" y1="141.1" x2="-46.1" y2="135.3" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><line x1="-54.2" y1="138.8" x2="-49.2" y2="132.6" stroke="#2563c9" stroke-width="1.3" stroke-linecap="butt"/><line x1="-20.8" y1="85" x2="84.2" y2="85" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="butt"/><path d="M 44.5,69.8 A 18 18 0 0 0 36.2,85" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="24.3" y="73.3" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan>/2</text><path d="M 28.2,85 A 26 26 0 0 0 32.2,99" fill="none" stroke="#2563c9" stroke-width="1.4"/><text x="11.9" y="102" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">β</tspan>/2</text><text x="2.9" y="48.6" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan>/2</text><text x="38.6" y="25.8" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan>/2</text><text x="-19.7" y="157.3" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">β</tspan>/2</text><text x="-38.4" y="128.1" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">β</tspan>/2</text></svg>
+
+AP är en transversal till L₁ och hjälplinjen. Vinkeln $\\dfrac{\\alpha}{2}$ vid A (mellan AP och L₁) och vinkeln mellan PA och hjälplinjen vid P ligger på var sin sida om AP, mellan de parallella linjerna. De är alternatvinklar, så delen ovanför hjälplinjen är $\\dfrac{\\alpha}{2}$. På samma sätt är delen under hjälplinjen $\\dfrac{\\beta}{2}$ (alternatvinklar med BP som transversal).
+
+**Steg 3: summera.**
+
+$$ \\angle APB = \\frac{\\alpha}{2} + \\frac{\\beta}{2} = \\frac{\\alpha + \\beta}{2} $$
+
+Insättning av $\\alpha + \\beta = 180°$ från steg 1 ger
+
+$$ \\angle APB = \\frac{180°}{2} = 90° $$
+
+Beviset använder inte transversalens lutning, så det gäller för varje transversal, vilket skulle visas.`,
+        },
+        {
+            level: 3,
+            question: `Två linjer L₁ och L₂ skärs av en transversal, så att det bildas åtta vinklar. Vilken av uppgifterna nedan räcker för att dra slutsatsen att L₁ och L₂ är parallella?`,
+            choices: [
+                `Två vertikalvinklar är lika stora`,
+                `Två sidovinklar har summan 180°`,
+                `Två alternatvinklar är lika stora`,
+                `Fyra av de åtta vinklarna är spetsiga`,
+            ],
+            correct: 2,
+            solution: `Vi går igenom alternativen ett i taget och frågar: gäller påståendet även när linjerna **inte** är parallella? Gör det det, säger det ingenting om parallellitet.
+
+- **Vertikalvinklar är lika stora** och **sidovinklar har summan 180°** i varje skärning mellan två linjer, oavsett hur L₁ och L₂ ligger. De ger ingen information.
+- **Fyra spetsiga vinklar:** i varje skärning där transversalen inte är vinkelrät mot linjen finns två spetsiga vertikalvinklar. Två skärningar ger fyra spetsiga vinklar även när L₁ och L₂ lutar mot varandra. Ingen information.
+- **Två alternatvinklar är lika stora:** dra genom skärningspunkten på L₂ en linje L som är parallell med L₁. Alternatvinkeln vid L är då lika stor som vinkeln vid L₁, och enligt uppgiften är alternatvinkeln vid L₂ lika stor. L och L₂ bildar alltså samma vinkel med transversalen i samma punkt och på samma sida, och då är de samma linje. L₂ är därför parallell med L₁.
+
+**Svar:** Två alternatvinklar är lika stora`,
         },
     ],
 
@@ -141854,7 +142415,7 @@ $$ v = 360° - 90° - 110° - 75° = 85° $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En likbent triangel har toppvinkeln 40°. Bestäm en av basvinklarna. Svara i grader.`,
             answer: { value: 70, unit: '°' },
             solution: `Basvinklarna är lika stora (likbent triangel). Kalla dem $v$:
@@ -141866,10 +142427,10 @@ $$ 2v = 140° \\iff v = 70° $$
 **Svar:** 70°`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Bestäm vinkelsumman i en sexhörning. Svara i grader.`,
             answer: { value: 720, unit: '°' },
-            solution: `Utgå från ett hörn och dra sträckor till alla övriga hörn — en sexhörning delas då upp i 4 trianglar. Vinkelsumman blir
+            solution: `Utgå från ett hörn och dra sträckor till alla övriga hörn. En sexhörning delas då upp i 4 trianglar. Vinkelsumman blir
 
 $$ 4 \\cdot 180° = 720° $$
 
@@ -141879,7 +142440,7 @@ $$ 4 \\cdot 180° = 720° $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Vinklarna i en triangel är $v$, $v + 30°$ och $2v + 10°$. Bestäm den **största** vinkeln. Svara i grader.`,
             answer: { value: 80, unit: '°' },
             solution: `Nyckelinsikten: vinkelsumman ger en ekvation i $v$.
@@ -141888,11 +142449,449 @@ $$ v + (v + 30°) + (2v + 10°) = 180° $$
 
 $$ 4v + 40° = 180° \\iff 4v = 140° \\iff v = 35° $$
 
-Vinklarna är $35°$, $65°$ och $2 \\cdot 35° + 10° = 80°$ — den största är 80°.
+Vinklarna är $35°$, $65°$ och $2 \\cdot 35° + 10° = 80°$. Den största är 80°.
 
 Kontroll: $35 + 65 + 80 = 180$. Stämmer!
 
 **Svar:** 80°`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en rätvinklig triangel. Bestäm vinkeln $\\alpha$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 27.9 240 132.1" width="326" height="179" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel. Den räta vinkeln sitter nere till vänster. Vinkeln nere till höger är 27 grader och vinkeln upptill betecknas alfa."><polygon points="20,37.9 240,150 20,150" fill="#e6edf5" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><polyline points="20,137 33,137 33,150" fill="none" stroke="#0f1620" stroke-width="1.4"/><path d="M 194,150 A 46 46 0 0 1 199,129.1" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="177.8" y="140" font-size="14" text-anchor="middle" fill="#0f1620">27°</text><path d="M 20,63.9 A 26 26 0 0 0 43.2,49.7" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="40.9" y="76.9" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan></text></svg>`,
+            answer: { value: 63, unit: '°' },
+            solution: `Triangeln har en rät vinkel, alltså $90^\\circ$. Vinkelsumman i en triangel är $180^\\circ$:
+
+$$ \\alpha + 27^\\circ + 90^\\circ = 180^\\circ $$
+
+$$ \\alpha = 180^\\circ - 27^\\circ - 90^\\circ = 63^\\circ $$
+
+Kontroll: $63^\\circ + 27^\\circ + 90^\\circ = 180^\\circ$.
+
+**Svar:** 63°`,
+        },
+        {
+            level: 1,
+            question: `Bestäm vinkelsumman i en åttahörning. Svara i grader.`,
+            answer: { value: 1080, unit: '°' },
+            solution: `Dra sträckor från ett hörn till alla andra hörn. En månghörning med $n$ hörn delas då i $n - 2$ trianglar, och varje triangel har vinkelsumman $180^\\circ$.
+
+En åttahörning har $n = 8$ och delas alltså i $8 - 2 = 6$ trianglar:
+
+$$ (8 - 2) \\cdot 180^\\circ = 6 \\cdot 180^\\circ = 1\\,080^\\circ $$
+
+**Svar:** 1 080°`,
+        },
+        {
+            level: 1,
+            question: `Vilka tre vinklar kan vara vinklarna i en triangel?`,
+            choices: [
+                `$40^\\circ$, $60^\\circ$ och $90^\\circ$`,
+                `$45^\\circ$, $45^\\circ$ och $45^\\circ$`,
+                `$35^\\circ$, $55^\\circ$ och $90^\\circ$`,
+                `$120^\\circ$, $50^\\circ$ och $20^\\circ$`,
+            ],
+            correct: 2,
+            solution: `Vinklarna i en triangel har alltid summan $180^\\circ$. Summera varje förslag:
+
+- $40^\\circ + 60^\\circ + 90^\\circ = 190^\\circ$
+- $45^\\circ + 45^\\circ + 45^\\circ = 135^\\circ$
+- $35^\\circ + 55^\\circ + 90^\\circ = 180^\\circ$
+- $120^\\circ + 50^\\circ + 20^\\circ = 190^\\circ$
+
+Bara $35^\\circ$, $55^\\circ$ och $90^\\circ$ har summan $180^\\circ$. Det är en rätvinklig triangel.
+
+**Svar:** $35^\\circ$, $55^\\circ$ och $90^\\circ$`,
+        },
+        {
+            level: 1,
+            question: `Triangeln i figuren är likbent. Bestäm toppvinkeln $\\alpha$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 19.2 240 160.8" width="326" height="218" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likbent triangel där de två lutande sidorna är markerade som lika långa. En basvinkel är 52 grader och toppvinkeln betecknas alfa."><polygon points="130,29.2 20,170 240,170" fill="#e6edf5" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="79.7" y1="103.3" x2="70.3" y2="95.9" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="189.7" y1="95.9" x2="180.3" y2="103.3" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><path d="M 54,170 A 34 34 0 0 0 40.9,143.2" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="66.7" y="152.1" font-size="14" text-anchor="middle" fill="#0f1620">52°</text><path d="M 112.8,51.3 A 28 28 0 0 0 147.2,51.3" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="130" y="78.1" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan></text></svg>`,
+            answer: { value: 76, unit: '°' },
+            solution: `I en likbent triangel är basvinklarna lika stora, så båda basvinklarna är $52^\\circ$. Vinkelsumman i en triangel är $180^\\circ$:
+
+$$ \\alpha + 52^\\circ + 52^\\circ = 180^\\circ $$
+
+$$ \\alpha = 180^\\circ - 104^\\circ = 76^\\circ $$
+
+**Svar:** 76°`,
+        },
+        {
+            level: 2,
+            question: `I en regelbunden månghörning är alla sidor lika långa och alla vinklar lika stora. Bestäm storleken på en vinkel i en regelbunden tiohörning. Svara i grader.`,
+            answer: { value: 144, unit: '°' },
+            solution: `Först vinkelsumman. En månghörning med $n$ hörn delas i $n - 2$ trianglar, så en tiohörning har vinkelsumman
+
+$$ (10 - 2) \\cdot 180^\\circ = 8 \\cdot 180^\\circ = 1\\,440^\\circ $$
+
+De tio vinklarna är lika stora, så varje vinkel är
+
+$$ \\dfrac{1\\,440^\\circ}{10} = 144^\\circ $$
+
+Rimlighet: vinkeln ska vara större än vinkeln i en regelbunden sexhörning ($120^\\circ$) och mindre än $180^\\circ$. Det stämmer.
+
+**Svar:** 144°`,
+        },
+        {
+            level: 2,
+            question: `Vinkelsumman i en månghörning är $1\\,260^\\circ$. Hur många hörn har månghörningen?`,
+            answer: { value: 9, unit: 'hörn' },
+            solution: `En månghörning med $n$ hörn har vinkelsumman $(n - 2) \\cdot 180^\\circ$. Det ger ekvationen
+
+$$ (n - 2) \\cdot 180^\\circ = 1\\,260^\\circ $$
+
+Dividera båda led med $180^\\circ$:
+
+$$ n - 2 = 7 $$
+
+$$ n = 9 $$
+
+Kontroll: $(9 - 2) \\cdot 180^\\circ = 7 \\cdot 180^\\circ = 1\\,260^\\circ$.
+
+**Svar:** 9 hörn`,
+        },
+        {
+            level: 2,
+            question: `En likbent triangel har en vinkel som är $50^\\circ$. Bestäm de två andra vinklarna. Ange alla möjligheter.`,
+            solution: `Uppgiften säger inte om $50^\\circ$ är toppvinkeln eller en basvinkel, så båda fallen måste prövas. I en likbent triangel är basvinklarna lika stora, och vinkelsumman är $180^\\circ$.
+
+**Fall 1: $50^\\circ$ är toppvinkeln.** Kalla basvinklarna $\\alpha$:
+
+$$ 50^\\circ + \\alpha + \\alpha = 180^\\circ $$
+
+$$ 2\\alpha = 130^\\circ $$
+
+$$ \\alpha = 65^\\circ $$
+
+Vinklarna är $50^\\circ$, $65^\\circ$ och $65^\\circ$.
+
+**Fall 2: $50^\\circ$ är en basvinkel.** Då är den andra basvinkeln också $50^\\circ$, och toppvinkeln är
+
+$$ 180^\\circ - 50^\\circ - 50^\\circ = 80^\\circ $$
+
+Vinklarna är $50^\\circ$, $50^\\circ$ och $80^\\circ$.
+
+Båda trianglarna finns, eftersom alla vinklar är positiva och summan är $180^\\circ$ i båda fallen.
+
+**Svar:** Antingen $65^\\circ$ och $65^\\circ$, eller $50^\\circ$ och $80^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `I triangeln $ABC$ är vinkeln vid $C$ rät och vinkeln vid $A$ är $34^\\circ$. Höjden $CH$ är dragen från $C$ vinkelrätt mot sidan $AB$. Bestäm vinklarna $\\angle ACH$ och $\\angle BCH$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 50 280 155" width="380" height="210" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel ABC med den räta vinkeln i C upptill. Vinkeln vid A är 34 grader. Från C går höjden rakt ned till punkten H på sidan AB, och den bildar räta vinklar mot AB."><polygon points="20,180 260,180 185,68.7" fill="#e6edf5" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="185" y1="68.7" x2="185" y2="180" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><polyline points="174,180 174,169 185,169" fill="none" stroke="#0f1620" stroke-width="1.4"/><polyline points="175.8,74.9 182,84 191.1,77.9" fill="none" stroke="#0f1620" stroke-width="1.4"/><path d="M 66,180 A 46 46 0 0 0 58.1,154.3" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="81.2" y="166.3" font-size="14" text-anchor="middle" fill="#0f1620">34°</text><text x="14" y="185" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">A</tspan></text><text x="266" y="185" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">B</tspan></text><text x="185" y="60.7" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">C</tspan></text><text x="185" y="198" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">H</tspan></text></svg>`,
+            answer: { value: 56, unit: '°' },
+            delsvar: [
+                { value: 56, unit: '°', etikett: '$\\angle ACH$' },
+                { value: 34, unit: '°', etikett: '$\\angle BCH$' },
+            ],
+            solution: `Höjden delar triangeln $ABC$ i två mindre trianglar, $AHC$ och $BHC$. Båda har en rät vinkel vid $H$, eftersom $CH$ är vinkelrät mot $AB$.
+
+**Triangeln $AHC$.** Vinkelsumman i triangeln ger
+
+$$ \\angle ACH + 34^\\circ + 90^\\circ = 180^\\circ $$
+
+$$ \\angle ACH = 180^\\circ - 34^\\circ - 90^\\circ = 56^\\circ $$
+
+**Vinkeln vid $C$.** Den räta vinkeln vid $C$ består av de två delarna $\\angle ACH$ och $\\angle BCH$:
+
+$$ \\angle BCH = 90^\\circ - 56^\\circ = 34^\\circ $$
+
+Kontroll med triangeln $BHC$: vinkeln vid $B$ i triangeln $ABC$ är $180^\\circ - 90^\\circ - 34^\\circ = 56^\\circ$, och $56^\\circ + 90^\\circ + 34^\\circ = 180^\\circ$. Det stämmer. Lägg märke till att de två små trianglarna har samma vinklar som den stora.
+
+**Svar:** $\\angle ACH = 56^\\circ$ och $\\angle BCH = 34^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `Triangeln i figuren är likbent, och basen har förlängts åt vänster. Bestäm toppvinkeln $\\alpha$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 19.9 260 170.1" width="353" height="231" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likbent triangel med de två lutande sidorna markerade som lika långa. Basen är förlängd åt vänster, och vinkeln mellan förlängningen och den vänstra sidan är 115 grader. Toppvinkeln betecknas alfa."><line x1="10" y1="180" x2="110" y2="180" stroke="#0f1620" stroke-width="2" stroke-linecap="round"/><polygon points="180,29.9 110,180 250,180" fill="#e6edf5" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="150.4" y1="107.5" x2="139.6" y2="102.4" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="220.4" y1="102.4" x2="209.6" y2="107.5" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><path d="M 80,180 A 30 30 0 0 1 122.7,152.8" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="83.1" y="142.7" font-size="14" text-anchor="middle" fill="#0f1620">115°</text><path d="M 167.3,57.1 A 30 30 0 0 0 192.7,57.1" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="180" y="80.8" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan></text></svg>`,
+            answer: { value: 50, unit: '°' },
+            solution: `Vinkeln $115^\\circ$ och basvinkeln vid samma hörn ligger längs en rät linje, så tillsammans är de $180^\\circ$. Basvinkeln är
+
+$$ 180^\\circ - 115^\\circ = 65^\\circ $$
+
+Triangeln är likbent, så den andra basvinkeln är också $65^\\circ$. Vinkelsumman i triangeln ger
+
+$$ \\alpha + 65^\\circ + 65^\\circ = 180^\\circ $$
+
+$$ \\alpha = 180^\\circ - 130^\\circ = 50^\\circ $$
+
+**Svar:** 50°`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar en husgavel. Väggarna är lodräta och golvet vågrätt, så vinklarna vid golvet är räta. Takvinkeln upptill är $100^\\circ$, och de två vinklarna $\\alpha$ där taket möter väggarna är lika stora. Bestäm $\\alpha$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 7.7 240 212.3" width="326" height="288" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En femhörning formad som en husgavel: två lodräta väggar, ett vågrätt golv och ett tak med takvinkeln 100 grader upptill. Vinklarna vid golvet är räta, och de två vinklarna där taket möter väggarna betecknas båda alfa."><polygon points="20,210 240,210 240,110 130,17.7 20,110" fill="#e6edf5" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><polyline points="20,198 32,198 32,210" fill="none" stroke="#0f1620" stroke-width="1.4"/><polyline points="228,210 228,198 240,198" fill="none" stroke="#0f1620" stroke-width="1.4"/><path d="M 110.1,34.4 A 26 26 0 0 0 149.9,34.4" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="130" y="66.6" font-size="14" text-anchor="middle" fill="#0f1620">100°</text><path d="M 20,132 A 22 22 0 0 0 36.9,95.9" fill="none" stroke="#0f1620" stroke-width="1.4"/><line x1="36.3" y1="117.6" x2="43.6" y2="121" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><text x="54.4" y="131" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan></text><path d="M 223.1,95.9 A 22 22 0 0 0 240,132" fill="none" stroke="#0f1620" stroke-width="1.4"/><line x1="223.7" y1="117.6" x2="216.4" y2="121" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><text x="205.6" y="131" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan></text></svg>`,
+            answer: { value: 130, unit: '°' },
+            solution: `Gaveln är en femhörning. En femhörning delas i $5 - 2 = 3$ trianglar, så vinkelsumman är
+
+$$ 3 \\cdot 180^\\circ = 540^\\circ $$
+
+Summan av alla fem vinklar ger ekvationen
+
+$$ 90^\\circ + 90^\\circ + 100^\\circ + 2\\alpha = 540^\\circ $$
+
+$$ 280^\\circ + 2\\alpha = 540^\\circ $$
+
+$$ 2\\alpha = 260^\\circ $$
+
+$$ \\alpha = 130^\\circ $$
+
+Rimlighet: vinkeln består av väggens räta vinkel och takets lutning, $90^\\circ + 40^\\circ$. Takets två lutningsvinklar är $\\dfrac{180^\\circ - 100^\\circ}{2} = 40^\\circ$ var, så svaret stämmer.
+
+**Svar:** 130°`,
+        },
+        {
+            level: 3,
+            question: `I en regelbunden månghörning är alla sidor lika långa och alla vinklar lika stora.<br>a) Visa att varje vinkel i en regelbunden månghörning med $n$ hörn är $180^\\circ - \\dfrac{360^\\circ}{n}$.<br>b) Hur många hörn har en regelbunden månghörning där varje vinkel är $150^\\circ$?<br>c) Avgör om det finns en regelbunden månghörning där varje vinkel är $155^\\circ$.`,
+            answer: { value: 12, unit: 'hörn' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 12, unit: 'hörn', etikett: 'antal hörn' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Dra sträckor från ett hörn till alla andra hörn. Månghörningen delas då i $n - 2$ trianglar, och tillsammans bildar trianglarnas vinklar precis månghörningens vinklar. Vinkelsumman är därför $(n - 2) \\cdot 180^\\circ$.
+
+Alla $n$ vinklar är lika stora, så en vinkel $v$ är
+
+$$ v = \\dfrac{(n - 2) \\cdot 180^\\circ}{n} = \\dfrac{n \\cdot 180^\\circ - 2 \\cdot 180^\\circ}{n} = 180^\\circ - \\dfrac{360^\\circ}{n} $$
+
+vilket skulle visas.
+
+**b)** Sätt vinkeln lika med $150^\\circ$:
+
+$$ 180^\\circ - \\dfrac{360^\\circ}{n} = 150^\\circ $$
+
+$$ \\dfrac{360^\\circ}{n} = 30^\\circ $$
+
+$$ n = \\dfrac{360^\\circ}{30^\\circ} = 12 $$
+
+Kontroll: $\\dfrac{(12 - 2) \\cdot 180^\\circ}{12} = \\dfrac{1\\,800^\\circ}{12} = 150^\\circ$.
+
+**Svar:** 12 hörn
+
+**c)** På samma sätt med $155^\\circ$:
+
+$$ \\dfrac{360^\\circ}{n} = 180^\\circ - 155^\\circ = 25^\\circ $$
+
+$$ n = \\dfrac{360^\\circ}{25^\\circ} = 14{,}4 $$
+
+Antalet hörn måste vara ett heltal. En regelbunden 14-hörning har vinkeln $180^\\circ - \\dfrac{360^\\circ}{14} \\approx 154{,}3^\\circ$ och en regelbunden 15-hörning har $180^\\circ - \\dfrac{360^\\circ}{15} = 156^\\circ$. Vinkeln växer med antalet hörn, så ingen regelbunden månghörning har vinkeln $155^\\circ$.
+
+**Svar:** Nej, det finns ingen sådan månghörning`,
+        },
+        {
+            level: 3,
+            question: `Ett golv ska täckas med plattor som alla är likadana regelbundna månghörningar (alla sidor lika långa och alla vinklar lika stora). Plattorna läggs så att de möts hörn mot hörn, och runt varje mötespunkt ska plattorna fylla ut hela varvet, $360^\\circ$, utan glipor och utan att överlappa.
+
+Undersök vilka regelbundna månghörningar som går att använda. Ange också hur många plattor som möts i varje punkt.`,
+            solution: `Låt plattan ha $n$ hörn, där $n \\geq 3$. Vinkelsumman är $(n - 2) \\cdot 180^\\circ$, så varje vinkel är
+
+$$ v = \\dfrac{(n - 2) \\cdot 180^\\circ}{n} $$
+
+Om $k$ plattor möts i en punkt ska deras vinklar tillsammans bli $360^\\circ$:
+
+$$ k \\cdot \\dfrac{(n - 2) \\cdot 180^\\circ}{n} = 360^\\circ $$
+
+Lös ut $k$:
+
+$$ k = \\dfrac{360^\\circ \\cdot n}{(n - 2) \\cdot 180^\\circ} = \\dfrac{2n}{n - 2} $$
+
+Skriv om täljaren så att nämnaren syns: $2n = 2(n - 2) + 4$. Då är
+
+$$ k = \\dfrac{2(n - 2) + 4}{n - 2} = 2 + \\dfrac{4}{n - 2} $$
+
+Antalet plattor $k$ måste vara ett heltal, så $\\dfrac{4}{n - 2}$ måste vara ett heltal. Det betyder att $n - 2$ är en positiv delare till 4, alltså 1, 2 eller 4:
+
+| $n - 2$ | $n$ | $k = 2 + \\dfrac{4}{n - 2}$ | Platta |
+| --- | --- | --- | --- |
+| 1 | 3 | 6 | liksidig triangel ($60^\\circ$) |
+| 2 | 4 | 4 | kvadrat ($90^\\circ$) |
+| 4 | 6 | 3 | regelbunden sexhörning ($120^\\circ$) |
+
+För alla andra $n$ blir $k$ inget heltal. En regelbunden femhörning har till exempel vinkeln $108^\\circ$, och $\\dfrac{360^\\circ}{108^\\circ} \\approx 3{,}3$, så tre plattor lämnar en glipa och fyra överlappar.
+
+**Svar:** Bara tre sorters plattor fungerar: liksidiga trianglar (6 möts i varje punkt), kvadrater (4 möts) och regelbundna sexhörningar (3 möts).`,
+        },
+        {
+            level: 3,
+            question: `Visa att summan av yttervinklarna, en vid varje hörn, är $360^\\circ$ i varje månghörning där alla vinklar är mindre än $180^\\circ$, oavsett antalet hörn.
+
+En **yttervinkel** bildas vid ett hörn när den ena sidan förlängs förbi hörnet. Yttervinkeln och vinkeln i hörnet bildar tillsammans $180^\\circ$.`,
+            solution: `Låt månghörningen ha $n$ hörn med vinklarna $v_1, v_2, \\ldots, v_n$. Yttervinkeln vid hörn nummer $i$ är $180^\\circ - v_i$, eftersom de två vinklarna ligger längs en rät linje.
+
+Summan av yttervinklarna är
+
+$$ (180^\\circ - v_1) + (180^\\circ - v_2) + \\ldots + (180^\\circ - v_n) $$
+
+Det är $n$ stycken $180^\\circ$ minus summan av alla vinklar:
+
+$$ n \\cdot 180^\\circ - (v_1 + v_2 + \\ldots + v_n) $$
+
+Vinkelsumman i en månghörning med $n$ hörn är $(n - 2) \\cdot 180^\\circ$, eftersom figuren delas i $n - 2$ trianglar när sträckor dras från ett hörn till alla andra. Insättning ger
+
+$$ n \\cdot 180^\\circ - (n - 2) \\cdot 180^\\circ = n \\cdot 180^\\circ - n \\cdot 180^\\circ + 2 \\cdot 180^\\circ = 360^\\circ $$
+
+Talet $n$ försvinner, så summan är $360^\\circ$ hur många hörn månghörningen än har, vilket skulle visas.
+
+Kontroll med en kvadrat: fyra yttervinklar på $90^\\circ$ ger $4 \\cdot 90^\\circ = 360^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `Femhörningen $ABCDE$ i figuren är regelbunden: alla sidor är lika långa och alla vinklar är lika stora. Diagonalerna $AC$ och $AD$ är dragna. Bestäm vinklarna i triangeln $ACD$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="20 6 260 245" width="353" height="333" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En regelbunden femhörning ABCDE med alla sidor markerade som lika långa. Diagonalerna AC och AD är dragna från hörnet A upptill."><polygon points="150,30 254.6,106 214.7,229 85.3,229 45.4,106" fill="#e6edf5" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="150" y1="30" x2="214.7" y2="229" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="150" y1="30" x2="85.3" y2="229" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="205.8" y1="63.1" x2="198.8" y2="72.9" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="240.3" y1="169.4" x2="228.9" y2="165.6" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="150" y1="235" x2="150" y2="223" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="59.7" y1="169.4" x2="71.1" y2="165.6" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="94.2" y1="63.1" x2="101.2" y2="72.9" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><text x="150" y="18.9" font-size="14" text-anchor="middle" fill="#0f1620" font-style="italic">A</text><text x="269.8" y="106" font-size="14" text-anchor="middle" fill="#0f1620" font-style="italic">B</text><text x="224.1" y="246.8" font-size="14" text-anchor="middle" fill="#0f1620" font-style="italic">C</text><text x="75.9" y="246.8" font-size="14" text-anchor="middle" fill="#0f1620" font-style="italic">D</text><text x="30.2" y="106" font-size="14" text-anchor="middle" fill="#0f1620" font-style="italic">E</text></svg>`,
+            answer: { value: 36, unit: '°' },
+            delsvar: [
+                { value: 36, unit: '°', etikett: '$\\angle CAD$' },
+                { value: 72, unit: '°', etikett: '$\\angle ACD$' },
+                { value: 72, unit: '°', etikett: '$\\angle ADC$' },
+            ],
+            solution: `**Femhörningens vinklar.** Vinkelsumman i en femhörning är $(5 - 2) \\cdot 180^\\circ = 540^\\circ$, och de fem vinklarna är lika stora:
+
+$$ \\dfrac{540^\\circ}{5} = 108^\\circ $$
+
+**Triangeln $ABC$.** Sidorna $AB$ och $BC$ är lika långa, så triangeln är likbent med toppvinkeln $\\angle ABC = 108^\\circ$. Basvinklarna är lika stora:
+
+$$ \\angle BAC = \\angle BCA = \\dfrac{180^\\circ - 108^\\circ}{2} = 36^\\circ $$
+
+**Triangeln $AED$.** På samma sätt är $AE$ och $ED$ lika långa, så
+
+$$ \\angle EAD = \\angle EDA = 36^\\circ $$
+
+**Triangeln $ACD$.** Vinkeln vid $A$ i femhörningen, $108^\\circ$, består av tre delar: $\\angle BAC$, $\\angle CAD$ och $\\angle EAD$. Alltså är
+
+$$ \\angle CAD = 108^\\circ - 36^\\circ - 36^\\circ = 36^\\circ $$
+
+Vinkeln vid $C$ i femhörningen består av $\\angle BCA$ och $\\angle ACD$:
+
+$$ \\angle ACD = 108^\\circ - 36^\\circ = 72^\\circ $$
+
+och på samma sätt vid $D$:
+
+$$ \\angle ADC = 108^\\circ - 36^\\circ = 72^\\circ $$
+
+Kontroll: $36^\\circ + 72^\\circ + 72^\\circ = 180^\\circ$. Triangeln $ACD$ är likbent, vilket stämmer med att diagonalerna $AC$ och $AD$ är lika långa.
+
+**Svar:** $\\angle CAD = 36^\\circ$, $\\angle ACD = 72^\\circ$ och $\\angle ADC = 72^\\circ$`,
+        },
+        {
+            level: 3,
+            question: `Triangeln $ABC$ är likbent med $AB = AC$ och toppvinkeln $\\alpha$ vid $A$. Sträckan $BD$ delar vinkeln vid $B$ i två lika stora delar, där $D$ ligger på sidan $AC$.<br>a) Bestäm vinkeln $\\angle ADB$ uttryckt i $\\alpha$.<br>b) Bestäm $\\alpha$ så att även triangeln $BCD$ blir likbent med $BD = BC$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="49.4 6 221.2 222" width="300" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likbent triangel ABC med toppvinkeln alfa i A och sidorna AB och AC markerade som lika långa. En sträcka från B till punkten D på sidan AC delar vinkeln B i två lika stora delar."><polygon points="160,24 71.4,214 248.6,214" fill="#e6edf5" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="71.4" y1="214" x2="208" y2="127" stroke="#0f1620" stroke-width="1.8" stroke-linecap="round"/><line x1="138.9" y1="83.5" x2="128" y2="78.5" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="192" y1="78.5" x2="181.1" y2="83.5" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><path d="M 117.4,214 A 46 46 0 0 0 110.2,189.3" fill="none" stroke="#0f1620" stroke-width="1.4"/><line x1="111.7" y1="202.2" x2="119.4" y2="200" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><path d="M 105.1,192.5 A 40 40 0 0 0 88.3,177.7" fill="none" stroke="#0f1620" stroke-width="1.4"/><line x1="95.1" y1="186.9" x2="100.4" y2="180.9" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><path d="M 145.6,54.8 A 34 34 0 0 0 174.4,54.8" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="160" y="78.9" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">α</tspan></text><text x="160" y="18" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">A</tspan></text><text x="65.4" y="219" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">B</tspan></text><text x="254.6" y="219" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">C</tspan></text><text x="216" y="129" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">D</tspan></text></svg>`,
+            answer: { value: 36, unit: '°' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 36, unit: '°', etikett: '$\\alpha =$' },
+            ],
+            solution: `**a)** Basvinklarna i den likbenta triangeln $ABC$ är lika stora:
+
+$$ \\angle B = \\angle C = \\dfrac{180^\\circ - \\alpha}{2} = 90^\\circ - \\dfrac{\\alpha}{2} $$
+
+Sträckan $BD$ halverar vinkeln vid $B$:
+
+$$ \\angle ABD = \\dfrac{1}{2}\\left(90^\\circ - \\dfrac{\\alpha}{2}\\right) = 45^\\circ - \\dfrac{\\alpha}{4} $$
+
+Vinkelsumman i triangeln $ABD$ ger
+
+$$ \\angle ADB = 180^\\circ - \\alpha - \\left(45^\\circ - \\dfrac{\\alpha}{4}\\right) = 135^\\circ - \\dfrac{3\\alpha}{4} $$
+
+**Svar:** $\\angle ADB = 135^\\circ - \\dfrac{3\\alpha}{4}$
+
+**b)** I triangeln $BCD$ står vinkeln $\\angle BDC$ mot sidan $BC$ och vinkeln $\\angle BCD$ mot sidan $BD$. Är $BD = BC$ är triangeln likbent med de två vinklarna som basvinklar, så de är lika stora.
+
+Vinklarna $\\angle ADB$ och $\\angle BDC$ ligger längs den räta linjen $AC$, så
+
+$$ \\angle BDC = 180^\\circ - \\left(135^\\circ - \\dfrac{3\\alpha}{4}\\right) = 45^\\circ + \\dfrac{3\\alpha}{4} $$
+
+och $\\angle BCD$ är basvinkeln $90^\\circ - \\dfrac{\\alpha}{2}$. Villkoret blir
+
+$$ 45^\\circ + \\dfrac{3\\alpha}{4} = 90^\\circ - \\dfrac{\\alpha}{2} $$
+
+Addera $\\dfrac{\\alpha}{2}$ och subtrahera $45^\\circ$ i båda led:
+
+$$ \\dfrac{3\\alpha}{4} + \\dfrac{2\\alpha}{4} = 45^\\circ $$
+
+$$ \\dfrac{5\\alpha}{4} = 45^\\circ $$
+
+$$ \\alpha = \\dfrac{4 \\cdot 45^\\circ}{5} = 36^\\circ $$
+
+Kontroll: med $\\alpha = 36^\\circ$ är basvinklarna $72^\\circ$, och $\\angle BDC = 45^\\circ + 27^\\circ = 72^\\circ = \\angle BCD$. Triangeln $BCD$ har då vinklarna $36^\\circ$, $72^\\circ$ och $72^\\circ$.
+
+**Svar:** $\\alpha = 36^\\circ$`,
+        },
+        {
+            level: 3,
+            question: `Visa att en månghörning där alla vinklar är mindre än $180^\\circ$ kan ha högst tre spetsiga vinklar. (En spetsig vinkel är mindre än $90^\\circ$.)`,
+            solution: `Låt månghörningen ha $n$ hörn, och anta att $k$ av vinklarna är spetsiga. Vi visar att $k \\leq 3$.
+
+**Vinkelsumman.** En månghörning med $n$ hörn delas i $n - 2$ trianglar när sträckor dras från ett hörn till alla andra, så vinkelsumman är exakt $(n - 2) \\cdot 180^\\circ$.
+
+**En övre gräns för summan.** Var och en av de $k$ spetsiga vinklarna är mindre än $90^\\circ$, och var och en av de övriga $n - k$ vinklarna är mindre än $180^\\circ$. Därför är vinkelsumman mindre än
+
+$$ k \\cdot 90^\\circ + (n - k) \\cdot 180^\\circ = n \\cdot 180^\\circ - k \\cdot 90^\\circ $$
+
+**Jämförelse.** Den verkliga vinkelsumman är alltså mindre än gränsen:
+
+$$ (n - 2) \\cdot 180^\\circ < n \\cdot 180^\\circ - k \\cdot 90^\\circ $$
+
+$$ n \\cdot 180^\\circ - 360^\\circ < n \\cdot 180^\\circ - k \\cdot 90^\\circ $$
+
+Subtrahera $n \\cdot 180^\\circ$ i båda led och multiplicera med $-1$ (då vänds olikhetstecknet):
+
+$$ 360^\\circ > k \\cdot 90^\\circ $$
+
+$$ k < 4 $$
+
+Antalet spetsiga vinklar är ett heltal mindre än 4, alltså högst 3, vilket skulle visas.
+
+Gränsen nås: en liksidig triangel har tre spetsiga vinklar på $60^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `I fyrhörningen $ABCD$ delar sträckan $AP$ vinkeln vid $A$ i två lika stora delar, och sträckan $BP$ delar vinkeln vid $B$ i två lika stora delar. Sträckorna möts i punkten $P$.<br>a) Visa att $\\angle APB = \\dfrac{\\angle C + \\angle D}{2}$, där $\\angle C$ och $\\angle D$ är fyrhörningens vinklar vid $C$ och $D$.<br>b) Vad gäller för fyrhörningen om $AP$ och $BP$ är vinkelräta mot varandra?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="5 18 310 196" width="380" height="240" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En fyrhörning ABCD. Från A och B går sträckor som delar vinklarna vid A och B mitt itu. Sträckorna möts i punkten P inne i fyrhörningen."><polygon points="30,200 290,200 245,70 95,35" fill="#e6edf5" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><line x1="30" y1="200" x2="162.9" y2="109.5" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><line x1="290" y1="200" x2="162.9" y2="109.5" stroke="#0f1620" stroke-width="1.6" stroke-linecap="round"/><path d="M 60,200 A 30 30 0 0 0 54.8,183.1" fill="none" stroke="#0f1620" stroke-width="1.4"/><path d="M 54.8,183.1 A 30 30 0 0 0 41,172.1" fill="none" stroke="#0f1620" stroke-width="1.4"/><line x1="54.8" y1="192.3" x2="62.5" y2="190" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><line x1="46.2" y1="179.7" x2="51.2" y2="173.4" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><path d="M 280.2,171.7 A 30 30 0 0 1 265.6,182.6" fill="none" stroke="#0f1620" stroke-width="1.4"/><path d="M 265.6,182.6 A 30 30 0 0 1 260,200" fill="none" stroke="#0f1620" stroke-width="1.4"/><line x1="273.5" y1="179.9" x2="268.4" y2="173.7" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><line x1="275.4" y1="178.5" x2="270.9" y2="171.9" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><line x1="264.9" y1="193.2" x2="257.2" y2="191.1" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><line x1="265.6" y1="191" x2="258.1" y2="188.2" stroke="#0f1620" stroke-width="1.4" stroke-linecap="round"/><text x="24" y="205" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">A</tspan></text><text x="296" y="205" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">B</tspan></text><text x="252" y="72" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">C</tspan></text><text x="91" y="29" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">D</tspan></text><text x="162.9" y="100.5" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">P</tspan></text></svg>`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kalla fyrhörningens vinklar $\\angle A$, $\\angle B$, $\\angle C$ och $\\angle D$. Sträckorna delar vinklarna mitt itu, så i triangeln $ABP$ är vinkeln vid $A$ lika med $\\dfrac{\\angle A}{2}$ och vinkeln vid $B$ lika med $\\dfrac{\\angle B}{2}$.
+
+Vinkelsumman i triangeln $ABP$ är $180^\\circ$:
+
+$$ \\angle APB = 180^\\circ - \\dfrac{\\angle A}{2} - \\dfrac{\\angle B}{2} = 180^\\circ - \\dfrac{\\angle A + \\angle B}{2} \\tag{1} $$
+
+Vinkelsumman i fyrhörningen är $360^\\circ$, så
+
+$$ \\angle A + \\angle B = 360^\\circ - \\angle C - \\angle D \\tag{2} $$
+
+Uttrycket (2) för $\\angle A + \\angle B$ insatt i (1), $\\angle APB = 180^\\circ - \\dfrac{\\angle A + \\angle B}{2}$, ger
+
+$$ \\angle APB = 180^\\circ - \\dfrac{360^\\circ - \\angle C - \\angle D}{2} $$
+
+Dela upp bråket term för term:
+
+$$ \\angle APB = 180^\\circ - 180^\\circ + \\dfrac{\\angle C + \\angle D}{2} = \\dfrac{\\angle C + \\angle D}{2} $$
+
+vilket skulle visas.
+
+**b)** Att $AP$ och $BP$ är vinkelräta betyder att $\\angle APB = 90^\\circ$. Enligt a) är då
+
+$$ \\dfrac{\\angle C + \\angle D}{2} = 90^\\circ $$
+
+$$ \\angle C + \\angle D = 180^\\circ $$
+
+Vinklarna vid $C$ och $D$ ligger vid var sin ände av sidan $CD$. När två sådana vinklar tillsammans är $180^\\circ$ är sidorna $AD$ och $BC$ parallella, på samma sätt som när en linje skär två parallella linjer. Av (2) följer dessutom att $\\angle A + \\angle B = 180^\\circ$.
+
+Kontroll med en rektangel: alla vinklar är $90^\\circ$, halvorna vid $A$ och $B$ är $45^\\circ$, och $\\angle APB = 180^\\circ - 45^\\circ - 45^\\circ = 90^\\circ$. Det stämmer.
+
+**Svar:** Vinklarna vid $C$ och $D$ är tillsammans $180^\\circ$, och då är sidorna $AD$ och $BC$ parallella`,
         },
     ],
 
@@ -141906,13 +142905,13 @@ Kontroll: $35 + 65 + 80 = 180$. Stämmer!
             level: 1,
             question: `Vad betyder symbolen ⟹?`,
             choices: [
-                `"Medför att" — påståendet till vänster leder till påståendet till höger`,
-                `"Är ekvivalent med" — påståendena leder till varandra`,
+                `"Medför att": påståendet till vänster leder till påståendet till höger`,
+                `"Är ekvivalent med": påståendena leder till varandra`,
                 `"Är lika med"`,
                 `"Är mindre än"`,
             ],
             correct: 0,
-            solution: `⟹ är implikationssymbolen och utläses "implicerar" eller "medför att". Att A ⟹ B betyder att om A är sann så måste B vara sann — men B behöver inte leda till A.
+            solution: `⟹ är implikationssymbolen och utläses "implicerar" eller "medför att". Att A ⟹ B betyder att om A är sann så måste B vara sann, men B behöver inte leda till A.
 
 **Svar:** "Medför att"`,
         },
@@ -141923,12 +142922,12 @@ Kontroll: $35 + 65 + 80 = 180$. Stämmer!
                 `Genom att vända på implikationen`,
                 `Genom att testa många exempel som stämmer`,
                 `Det går inte att bevisa att en implikation är falsk`,
-                `Genom att ge ett motexempel — ett enda räcker`,
+                `Genom att ge ett motexempel (ett enda räcker)`,
             ],
             correct: 3,
             solution: `Ett enda motexempel räcker för att fälla en implikation. Exempel: "Det är en hund ⟹ det är en tax" faller på motexemplet "det kan vara en pudel".
 
-(Många stämmande exempel bevisar däremot ingenting — det kan finnas ett motexempel man inte provat.)
+(Många stämmande exempel bevisar däremot ingenting, eftersom det kan finnas ett motexempel man inte provat.)
 
 **Svar:** Genom att ge ett motexempel.`,
         },
@@ -141938,11 +142937,11 @@ Kontroll: $35 + 65 + 80 = 180$. Stämmer!
             choices: [
                 `Omvändningen gäller, men inte implikationen`,
                 `Varken implikationen eller omvändningen gäller`,
-                `Både implikationen och omvändningen gäller — det är en ekvivalens`,
+                `Både implikationen och omvändningen gäller, så det är en ekvivalens`,
                 `Implikationen gäller, men inte omvändningen (motexempel: $x = -4$)`,
             ],
             correct: 3,
-            solution: `Om $x = 4$ så är $x^2 = 16$ — implikationen gäller.
+            solution: `Om $x = 4$ så är $x^2 = 16$. Implikationen gäller.
 
 Omvändningen $x^2 = 16 \\implies x = 4$ gäller **inte**: ekvationen $x^2 = 16$ har även lösningen $x = -4$ (motexempel).
 
@@ -141950,38 +142949,38 @@ Omvändningen $x^2 = 16 \\implies x = 4$ gäller **inte**: ekvationen $x^2 = 16$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Vilket logiskt tecken ska stå mellan påståendena?<br>*Triangeln är liksidig* ____ *Triangelns alla vinklar är 60°*`,
             choices: [
-                `⟸ — implikationen gäller bara åt vänster`,
-                `Inget tecken — påståendena saknar samband`,
-                `⟺ — implikationen gäller åt båda håll`,
-                `⟹ — implikationen gäller bara åt höger`,
+                `⟸ (implikationen gäller bara åt vänster)`,
+                `Inget tecken (påståendena saknar samband)`,
+                `⟺ (implikationen gäller åt båda håll)`,
+                `⟹ (implikationen gäller bara åt höger)`,
             ],
             correct: 2,
-            solution: `En liksidig triangel har alltid alla vinklar 60° — och en triangel med alla vinklar 60° är alltid liksidig. Implikationen gäller åt båda håll, alltså en ekvivalens:
+            solution: `En liksidig triangel har alltid alla vinklar 60°, och en triangel med alla vinklar 60° är alltid liksidig. Implikationen gäller åt båda håll, alltså en ekvivalens:
 
 $$ \\text{Triangeln är liksidig} \\iff \\text{Alla vinklar är } 60° $$
 
 **Svar:** ⟺`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Betrakta implikationen "Det regnar ⟹ marken blir blöt". Vad gäller för **omvändningen**?`,
             choices: [
                 `Omvändningen gäller, så det är en ekvivalens`,
                 `Implikationer kan inte vändas om`,
-                `Omvändningen gäller alltid — blöt mark betyder regn`,
-                `Omvändningen gäller inte — marken kan bli blöt av annat (motexempel: en vattenspridare)`,
+                `Omvändningen gäller alltid: blöt mark betyder regn`,
+                `Omvändningen gäller inte: marken kan bli blöt av annat (motexempel: en vattenspridare)`,
             ],
             correct: 3,
-            solution: `Omvändningen är "marken är blöt ⟹ det regnar". Den faller på ett motexempel: marken kan vara blöt av en vattenspridare (eller smält snö). Implikationen gäller alltså bara åt ett håll — ingen ekvivalens.
+            solution: `Omvändningen är "marken är blöt ⟹ det regnar". Den faller på ett motexempel: marken kan vara blöt av en vattenspridare (eller smält snö). Implikationen gäller alltså bara åt ett håll, så det är ingen ekvivalens.
 
 **Svar:** Omvändningen gäller inte (motexempel: vattenspridare).`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 1,
             question: `Avgör vilka av implikationerna som gäller:<br>(1) $x^3 = 8 \\implies x = 2$&emsp;&emsp;(2) $x^2 = 9 \\implies x = 3$`,
             choices: [
                 `Ingen av dem gäller`,
@@ -141992,11 +142991,451 @@ $$ \\text{Triangeln är liksidig} \\iff \\text{Alla vinklar är } 60° $$
             correct: 2,
             solution: `Nyckelinsikten: en implikation av typen "ekvation ⟹ lösning" gäller bara om lösningen är **entydig**.
 
-(1) $x^3 = 8$ har den enda (reella) lösningen $x = \\sqrt[3]{8} = 2$ — udda exponenter ger en lösning. Implikationen gäller.
+(1) $x^3 = 8$ har den enda (reella) lösningen $x = \\sqrt[3]{8} = 2$, eftersom udda exponenter ger en lösning. Implikationen gäller.
 
-(2) $x^2 = 9$ har lösningarna $x = \\pm 3$ — motexemplet $x = -3$ fäller implikationen.
+(2) $x^2 = 9$ har lösningarna $x = \\pm 3$, och motexemplet $x = -3$ fäller implikationen.
 
 **Svar:** (1) gäller men inte (2).`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Implikationen $x > 3 \\implies x > 5$ är falsk. Vilket är det minsta heltal som är ett motexempel?`,
+            answer: { value: 4, unit: '' },
+            solution: `Ett motexempel är ett värde på $x$ som gör påståendet till vänster sant men påståendet till höger falskt. Vi söker alltså tal som är större än 3 men inte större än 5, det vill säga $3 < x \\leq 5$.
+
+Heltalen i det intervallet är 4 och 5. Det minsta är 4.
+
+Kontroll med $x = 4$: påståendet $4 > 3$ är sant, men $4 > 5$ är falskt. Implikationen faller alltså på $x = 4$.
+
+**Svar:** 4`,
+        },
+        {
+            level: 1,
+            question: `Vilket tecken ska stå mellan påståendena?<br>*Heltalet slutar på 0* ____ *Heltalet är delbart med 5*`,
+            choices: [
+                `⟺`,
+                `⟹`,
+                `⟸`,
+                `Inget av tecknen`,
+            ],
+            correct: 1,
+            solution: `Vi undersöker implikationen åt varje håll.
+
+*Heltalet slutar på 0 ⟹ Heltalet är delbart med 5*
+
+Detta är sant. Ett heltal som slutar på 0 är delbart med 10, och då är det också delbart med 5.
+
+Vi undersöker omvändningen.
+
+*Heltalet är delbart med 5 ⟹ Heltalet slutar på 0*
+
+Detta är falskt. Motexempel: 15 är delbart med 5 men slutar på 5.
+
+Implikationen gäller bara åt höger, så det är ingen ekvivalens.
+
+**Svar:** ⟹`,
+        },
+        {
+            level: 1,
+            question: `Är sambandet mellan påståendena en implikation eller en ekvivalens?<br>*Fyrhörningen är en kvadrat* och *Fyrhörningen har fyra räta vinklar*<br>Motivera ditt svar.`,
+            solution: `Vi undersöker implikationen åt varje håll.
+
+*Fyrhörningen är en kvadrat ⟹ Fyrhörningen har fyra räta vinklar*
+
+Detta är sant. En kvadrat har alltid fyra räta vinklar.
+
+Vi undersöker omvändningen.
+
+*Fyrhörningen har fyra räta vinklar ⟹ Fyrhörningen är en kvadrat*
+
+Detta är falskt. Motexempel: rektangeln i figuren har fyra räta vinklar, men sidorna är olika långa, så den är ingen kvadrat.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 230 140" width="336" height="205" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med sidorna 6 cm och 3 cm. Alla fyra hörnen är markerade som räta vinklar."><rect x="20" y="14" width="168" height="84" fill="rgba(37,99,201,0.07)" stroke="#0f1620" stroke-width="1.8"/><path d="M 30 14 L 30 24 L 20 24" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M 178 14 L 178 24 L 188 24" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M 30 98 L 30 88 L 20 88" fill="none" stroke="#0f1620" stroke-width="1.2"/><path d="M 178 98 L 178 88 L 188 88" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="104" y="118" font-size="13" text-anchor="middle" fill="#0f1620">6 cm</text><text x="195" y="60.5" font-size="13" text-anchor="start" fill="#0f1620">3 cm</text></svg>
+
+Implikationen gäller bara åt ett håll.
+
+**Svar:** Det är en implikation: *Fyrhörningen är en kvadrat ⟹ Fyrhörningen har fyra räta vinklar*. Ingen ekvivalens, eftersom en rektangel är ett motexempel till omvändningen.`,
+        },
+        {
+            level: 1,
+            question: `Påstående $A$ är $x = 3$ och påstående $B$ är $x^2 - 3x = 0$.<br>a) Gäller $A \\implies B$?<br>b) Gäller $B \\implies A$? Ange ett motexempel om den inte gäller.`,
+            answer: { value: 0, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0, unit: '', etikett: 'motexempel $x =$' },
+            ],
+            solution: `**a)** Vi sätter in $x = 3$ i ekvationen:
+
+$$ 3^2 - 3 \\cdot 3 = 9 - 9 = 0 $$
+
+Vänsterledet blir 0, så ekvationen är uppfylld.
+
+**Svar:** Ja, $A \\implies B$ gäller.
+
+**b)** Vi löser ekvationen för att se om $x = 3$ är den enda lösningen. Vi bryter ut $x$:
+
+$$ x^2 - 3x = 0 \\iff x(x - 3) = 0 \\iff x = 0 \\ \\text{eller} \\ x = 3 $$
+
+Ekvationen har alltså också lösningen $x = 0$. Den uppfyller $B$ men inte $A$.
+
+**Svar:** Nej. Motexempel: $x = 0$.`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Hur många av följande fyra påståendepar är ekvivalenser?<br>(1) $x + 5 = 9$ och $x = 4$<br>(2) $x^2 = 49$ och $x = 7$<br>(3) $x^3 = -8$ och $x = -2$<br>(4) $xy = 0$ och $x = 0$`,
+            answer: { value: 2, unit: '' },
+            solution: `Ett par är en ekvivalens om implikationen gäller åt båda hållen. Vi undersöker paren ett i taget.
+
+**(1)** $x + 5 = 9 \\iff x = 9 - 5 = 4$. Ekvationen har den enda lösningen $x = 4$, och $x = 4$ uppfyller ekvationen. Ekvivalens.
+
+**(2)** $x^2 = 49 \\iff x = \\pm 7$. Påståendet $x = 7$ medför $x^2 = 49$, men inte omvänt. Motexempel: $x = -7$. Ingen ekvivalens.
+
+**(3)** $x^3 = -8 \\iff x = \\sqrt[3]{-8} = -2$. En udda potens har bara en reell lösning, och $(-2)^3 = -8$. Ekvivalens.
+
+**(4)** Om $x = 0$ så är $xy = 0$. Men $xy = 0$ gäller också när $y = 0$. Motexempel: $x = 5$ och $y = 0$ ger $xy = 0$ fast $x \\neq 0$. Ingen ekvivalens.
+
+Par (1) och (3) är ekvivalenser.
+
+**Svar:** 2`,
+        },
+        {
+            level: 2,
+            question: `Vilket av tecknen ⟹, ⟸ eller ⟺ ska stå mellan påståendena?<br>a)&nbsp;$x^2 - 5x + 6 = 0$ ____ $x = 2$&emsp;&emsp;b)&nbsp;$(x - 1)^2 = 0$ ____ $x = 1$&emsp;&emsp;c)&nbsp;$x > 2$ ____ $x > 0$`,
+            solution: `**a)** Vi löser ekvationen med *pq*-formeln, där $p = -5$ och $q = 6$:
+
+$$ x = \\dfrac{5}{2} \\pm \\sqrt{\\left(\\frac{5}{2}\\right)^2 - 6} = 2{,}5 \\pm \\sqrt{6{,}25 - 6} = 2{,}5 \\pm 0{,}5 $$
+
+Lösningarna är $x = 2$ och $x = 3$. Påståendet $x = 2$ medför alltså att ekvationen är uppfylld, men ekvationen medför inte $x = 2$ (motexempel: $x = 3$). Implikationen går åt vänster.
+
+**Svar:** ⟸
+
+**b)** $(x - 1)^2 = 0 \\iff x - 1 = 0 \\iff x = 1$. Ett tal i kvadrat är 0 bara när talet självt är 0, så ekvationen har den enda lösningen $x = 1$. Implikationen gäller åt båda hållen.
+
+**Svar:** ⟺
+
+**c)** Ett tal som är större än 2 är också större än 0, så $x > 2 \\implies x > 0$ gäller. Omvändningen gäller inte. Motexempel: $x = 1$ är större än 0 men inte större än 2.
+
+**Svar:** ⟹`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till andragradsfunktionen $f$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 232 296" width="339" height="433" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till en andragradsfunktion f i ett koordinatsystem. Grafen är en uppåtvänd parabel som skär x-axeln i x lika med minus 1 och x lika med 3 och har sin minimipunkt i (1, minus 4)."><line x1="14" y1="286" x2="14" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="38" y1="286" x2="38" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="62" y1="286" x2="62" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="86" y1="286" x2="86" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="286" x2="110" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="134" y1="286" x2="134" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="158" y1="286" x2="158" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="182" y1="286" x2="182" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="206" y1="286" x2="206" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="286" x2="206" y2="286" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="262" x2="206" y2="262" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="238" x2="206" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="214" x2="206" y2="214" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="190" x2="206" y2="190" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="166" x2="206" y2="166" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="142" x2="206" y2="142" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="118" x2="206" y2="118" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="94" x2="206" y2="94" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="70" x2="206" y2="70" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="46" x2="206" y2="46" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="22" x2="206" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14" y1="166" x2="216" y2="166" stroke="#1f2530" stroke-width="1.6"/><polygon points="224,166 214,161.5 214,170.5" fill="#1f2530"/><line x1="86" y1="286" x2="86" y2="12" stroke="#1f2530" stroke-width="1.6"/><polygon points="86,4 81.5,14 90.5,14" fill="#1f2530"/><text x="224" y="183" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="95" y="14" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="110" y="182" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="134" y="182" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="182" y="182" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="59" y="182" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="161" y="182" font-size="12" text-anchor="start" fill="#1f2530">3</text><text x="80" y="266" font-size="12" text-anchor="end" fill="#1f2530">−4</text><text x="80" y="122" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="80" y="74" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="92" y="218" font-size="12" text-anchor="start" fill="#1f2530">−2</text><polyline points="38,46 38.6,49.6 39.2,53.1 39.8,56.7 40.4,60.2 41,63.6 41.6,67.1 42.2,70.5 42.8,73.8 43.4,77.2 44,80.5 44.6,83.8 45.2,87 45.8,90.3 46.4,93.5 47,96.6 47.6,99.8 48.2,102.9 48.8,105.9 49.4,109 50,112 50.6,115 51.2,117.9 51.8,120.9 52.4,123.8 53,126.6 53.6,129.5 54.2,132.3 54.8,135 55.4,137.8 56,140.5 56.6,143.2 57.2,145.8 57.8,148.5 58.4,151.1 59,153.6 59.6,156.2 60.2,158.7 60.8,161.1 61.4,163.6 62,166 62.6,168.4 63.2,170.7 63.8,173.1 64.4,175.4 65,177.6 65.6,179.9 66.2,182.1 66.8,184.2 67.4,186.4 68,188.5 68.6,190.6 69.2,192.6 69.8,194.7 70.4,196.7 71,198.6 71.6,200.6 72.2,202.5 72.8,204.3 73.4,206.2 74,208 74.6,209.8 75.2,211.5 75.8,213.3 76.4,215 77,216.6 77.6,218.3 78.2,219.9 78.8,221.4 79.4,223 80,224.5 80.6,226 81.2,227.4 81.8,228.9 82.4,230.3 83,231.6 83.6,233 84.2,234.3 84.8,235.5 85.4,236.8 86,238 86.6,239.2 87.2,240.3 87.8,241.5 88.4,242.6 89,243.6 89.6,244.7 90.2,245.7 90.8,246.6 91.4,247.6 92,248.5 92.6,249.4 93.2,250.2 93.8,251.1 94.4,251.9 95,252.6 95.6,253.4 96.2,254.1 96.8,254.7 97.4,255.4 98,256 98.6,256.6 99.2,257.1 99.8,257.7 100.4,258.2 101,258.6 101.6,259.1 102.2,259.5 102.8,259.8 103.4,260.2 104,260.5 104.6,260.8 105.2,261 105.8,261.3 106.4,261.5 107,261.6 107.6,261.8 108.2,261.9 108.8,261.9 109.4,262 110,262 110.6,262 111.2,261.9 111.8,261.9 112.4,261.8 113,261.6 113.6,261.5 114.2,261.3 114.8,261 115.4,260.8 116,260.5 116.6,260.2 117.2,259.8 117.8,259.5 118.4,259.1 119,258.6 119.6,258.2 120.2,257.7 120.8,257.1 121.4,256.6 122,256 122.6,255.4 123.2,254.7 123.8,254.1 124.4,253.4 125,252.6 125.6,251.9 126.2,251.1 126.8,250.2 127.4,249.4 128,248.5 128.6,247.6 129.2,246.6 129.8,245.7 130.4,244.7 131,243.6 131.6,242.6 132.2,241.5 132.8,240.3 133.4,239.2 134,238 134.6,236.8 135.2,235.5 135.8,234.3 136.4,233 137,231.6 137.6,230.3 138.2,228.9 138.8,227.4 139.4,226 140,224.5 140.6,223 141.2,221.4 141.8,219.9 142.4,218.3 143,216.6 143.6,215 144.2,213.3 144.8,211.5 145.4,209.8 146,208 146.6,206.2 147.2,204.3 147.8,202.5 148.4,200.6 149,198.6 149.6,196.7 150.2,194.7 150.8,192.6 151.4,190.6 152,188.5 152.6,186.4 153.2,184.2 153.8,182.1 154.4,179.9 155,177.6 155.6,175.4 156.2,173.1 156.8,170.7 157.4,168.4 158,166 158.6,163.6 159.2,161.1 159.8,158.7 160.4,156.2 161,153.6 161.6,151.1 162.2,148.5 162.8,145.8 163.4,143.2 164,140.5 164.6,137.8 165.2,135 165.8,132.3 166.4,129.5 167,126.6 167.6,123.8 168.2,120.9 168.8,117.9 169.4,115 170,112 170.6,109 171.2,105.9 171.8,102.9 172.4,99.8 173,96.6 173.6,93.5 174.2,90.3 174.8,87 175.4,83.8 176,80.5 176.6,77.2 177.2,73.8 177.8,70.5 178.4,67.1 179,63.6 179.6,60.2 180.2,56.7 180.8,53.1 181.4,49.6 182,46" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><text x="170" y="50" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+Avgör med hjälp av grafen om påståendena stämmer.<br>a)&nbsp;$f(x) = 0 \\iff x = 3$&emsp;&emsp;b)&nbsp;$x > 3 \\implies f(x) > 0$&emsp;&emsp;c)&nbsp;$f(x) > 0 \\implies x > 3$`,
+            solution: `**a)** Grafen skär $x$-axeln i $x = -1$ och $x = 3$, så $f(x) = 0$ har två lösningar. Implikationen $x = 3 \\implies f(x) = 0$ gäller, men $f(x) = 0 \\implies x = 3$ gäller inte. Motexempel: $x = -1$.
+
+**Svar:** Påståendet stämmer inte. Det gäller bara åt vänster, $f(x) = 0 \\impliedby x = 3$.
+
+**b)** Till höger om $x = 3$ ligger hela grafen ovanför $x$-axeln, så där är $f(x) > 0$.
+
+**Svar:** Påståendet stämmer.
+
+**c)** Grafen ligger ovanför $x$-axeln även till vänster om $x = -1$. Motexempel: $x = -2$, där grafen visar $f(-2) = 5$, som är större än 0, fast $x$ inte är större än 3.
+
+**Svar:** Påståendet stämmer inte. Motexempel: $x = -2$.`,
+        },
+        {
+            level: 2,
+            question: `Påstående $A$: *Fyrhörningens diagonaler delar varandra mitt itu.*<br>Påstående $B$: *Fyrhörningen är en rektangel.*<br>Vilket samband gäller?`,
+            choices: [
+                `$A \\iff B$`,
+                `$A \\implies B$`,
+                `Inget av sambanden`,
+                `$A \\impliedby B$`,
+            ],
+            correct: 3,
+            solution: `Vi undersöker implikationen åt varje håll.
+
+$B \\implies A$: En rektangel är symmetrisk kring de två linjer som går genom mitten på motstående sidor. Diagonalerna skär därför varandra i rektangelns mittpunkt, och varje diagonal delas mitt itu. Implikationen gäller.
+
+$A \\implies B$: Den gäller inte. Motexempel: i parallellogrammen $ABCD$ nedan delar diagonalerna varandra mitt itu, $AM = MC$ och $BM = MD$, men vinklarna är inte räta, så den är ingen rektangel.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 250 150" width="365" height="219" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En parallellogram ABCD som inte är en rektangel. Diagonalerna AC och BD skär varandra i punkten M och är markerade så att AM är lika med MC och BM är lika med MD."><polygon points="22,122 168,122 228,28 82,28" fill="rgba(37,99,201,0.07)" stroke="#0f1620" stroke-width="1.8" stroke-linejoin="round"/><line x1="22" y1="122" x2="228" y2="28" stroke="#2563c9" stroke-width="1.6"/><line x1="168" y1="122" x2="82" y2="28" stroke="#2563c9" stroke-width="1.6"/><line x1="71.6" y1="94.4" x2="75.4" y2="102.6" stroke="#0f1620" stroke-width="1.4"/><line x1="174.6" y1="47.4" x2="178.4" y2="55.6" stroke="#0f1620" stroke-width="1.4"/><line x1="144.2" y1="102.6" x2="150.8" y2="96.6" stroke="#0f1620" stroke-width="1.4"/><line x1="142.2" y1="100.4" x2="148.8" y2="94.4" stroke="#0f1620" stroke-width="1.4"/><line x1="101.2" y1="55.6" x2="107.8" y2="49.6" stroke="#0f1620" stroke-width="1.4"/><line x1="99.2" y1="53.4" x2="105.8" y2="47.4" stroke="#0f1620" stroke-width="1.4"/><circle cx="125" cy="75" r="2.6" fill="#0f1620"/><text x="125" y="94" font-size="13" text-anchor="middle" fill="#0f1620">M</text><text x="17" y="137" font-size="13" text-anchor="middle" fill="#0f1620">A</text><text x="170" y="138" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="234" y="22" font-size="13" text-anchor="middle" fill="#0f1620">C</text><text x="76" y="22" font-size="13" text-anchor="middle" fill="#0f1620">D</text></svg>
+
+Implikationen gäller alltså bara från $B$ till $A$.
+
+**Svar:** $A \\impliedby B$`,
+        },
+        {
+            level: 2,
+            question: `Elin löser ekvationen $x^2 = 6x$. Hon dividerar båda led med $x$ och skriver
+$$ x^2 = 6x \\iff x = 6 $$
+a) Vilket tecken borde Elin ha skrivit i stället för ⟺?<br>b) Vilken lösning till ekvationen har Elin tappat?`,
+            answer: { value: 0, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0, unit: '', etikett: '$x =$' },
+            ],
+            solution: `Vi löser ekvationen utan att dividera med $x$. Vi samlar allt i vänsterledet och bryter ut $x$:
+
+$$ x^2 = 6x \\iff x^2 - 6x = 0 \\iff x(x - 6) = 0 \\iff x = 0 \\ \\text{eller} \\ x = 6 $$
+
+**a)** Om $x = 6$ så är $x^2 = 36$ och $6x = 36$, så $x = 6$ medför att ekvationen är uppfylld. Men ekvationen medför inte $x = 6$, eftersom den har ytterligare en lösning. Implikationen går bara åt vänster.
+
+**Svar:** ⟸, alltså $x^2 = 6x \\impliedby x = 6$
+
+**b)** När Elin dividerar med $x$ förutsätter hon att $x \\neq 0$. Lösningen $x = 0$ försvinner då.
+
+**Svar:** $x = 0$`,
+        },
+        {
+            level: 2,
+            question: `En datamängd består av fem tal. Betrakta påståendena<br>$P$: Medelvärdet är 10.<br>$Q$: Summan av talen är 50.<br>$R$: Medianen är 10.<br>a) Vilket av tecknen ⟹, ⟸ eller ⟺ ska stå mellan $P$ och $Q$?<br>b) Visa att varken $P \\implies R$ eller $R \\implies P$ gäller.`,
+            solution: `**a)** Medelvärdet av fem tal är summan av talen delad med 5. Kallar vi summan $S$ gäller
+
+$$ \\dfrac{S}{5} = 10 \\iff S = 50 $$
+
+Varje steg går att göra åt båda hållen, så medelvärdet är 10 precis när summan är 50.
+
+**Svar:** ⟺
+
+**b)** Det räcker med ett motexempel för varje implikation.
+
+*$P \\implies R$ gäller inte.* Talen 1, 2, 3, 4 och 40 har summan
+
+$$ 1 + 2 + 3 + 4 + 40 = 50 $$
+
+och medelvärdet $\\dfrac{50}{5} = 10$, men medianen (det mittersta talet) är 3.
+
+*$R \\implies P$ gäller inte.* Talen 1, 2, 10, 11 och 12 har medianen 10, men summan är
+
+$$ 1 + 2 + 10 + 11 + 12 = 36 $$
+
+och medelvärdet $\\dfrac{36}{5} = 7{,}2$, som inte är 10.
+
+Medianen påverkas bara av talens ordning i mitten, medan medelvärdet påverkas av varje tal. Därför följer det ena inte av det andra.
+
+**Svar:** Ingen av implikationerna gäller, enligt motexemplen ovan.`,
+        },
+        {
+            level: 2,
+            question: `Vilket av tecknen ⟹, ⟸ eller ⟺ ska stå mellan påståendena om en triangel?<br>a) *Triangeln har en trubbig vinkel* ____ *Två av triangelns vinklar har summan mindre än $90^\\circ$*<br>b) *Triangeln är rätvinklig* ____ *Triangeln har två vinklar på $45^\\circ$*`,
+            solution: `Vi kallar triangelns vinklar $\\alpha$, $\\beta$ och $\\gamma$. Vinkelsumman i en triangel är $180^\\circ$:
+
+$$ \\alpha + \\beta + \\gamma = 180^\\circ $$
+
+**a)** Vi undersöker implikationen åt varje håll.
+
+*Triangeln har en trubbig vinkel ⟹ Två av vinklarna har summan mindre än $90^\\circ$*
+
+Låt $\\alpha$ vara den trubbiga vinkeln, alltså $\\alpha > 90^\\circ$. Vinkelsumman ger
+
+$$ \\beta + \\gamma = 180^\\circ - \\alpha < 180^\\circ - 90^\\circ = 90^\\circ $$
+
+De två andra vinklarna har alltså summan mindre än $90^\\circ$. Implikationen gäller.
+
+*Två av vinklarna har summan mindre än $90^\\circ$ ⟹ Triangeln har en trubbig vinkel*
+
+Låt $\\beta + \\gamma < 90^\\circ$. Vinkelsumman ger
+
+$$ \\alpha = 180^\\circ - (\\beta + \\gamma) > 180^\\circ - 90^\\circ = 90^\\circ $$
+
+Den tredje vinkeln är alltså trubbig. Även omvändningen gäller.
+
+**Svar:** ⟺
+
+**b)** Vi undersöker implikationen åt varje håll.
+
+*Triangeln har två vinklar på $45^\\circ$ ⟹ Triangeln är rätvinklig*
+
+Den tredje vinkeln är $180^\\circ - 45^\\circ - 45^\\circ = 90^\\circ$, så triangeln är rätvinklig. Implikationen gäller.
+
+*Triangeln är rätvinklig ⟹ Triangeln har två vinklar på $45^\\circ$*
+
+Detta är falskt. Motexempel: en triangel med vinklarna $90^\\circ$, $60^\\circ$ och $30^\\circ$ är rätvinklig men har ingen vinkel på $45^\\circ$.
+
+Implikationen gäller bara från höger till vänster.
+
+**Svar:** ⟸`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Bestäm konstanterna $p$ och $q$ så att ekvivalensen $x^2 + px + q = 0 \\iff x = 4$ gäller. Ange $q$ som ditt numeriska svar.`,
+            answer: { value: 16, unit: '' },
+            solution: `En ekvivalens kräver att implikationen gäller åt båda hållen. Vi översätter varje håll till ett villkor på ekvationen.
+
+**Åt vänster:** $x = 4 \\implies x^2 + px + q = 0$. Talet 4 ska alltså vara en lösning till ekvationen.
+
+**Åt höger:** $x^2 + px + q = 0 \\implies x = 4$. Ekvationen får inte ha någon annan lösning än 4.
+
+Tillsammans betyder det att ekvationen ska ha **exakt en** lösning, och att den lösningen är 4. Enligt *pq*-formeln är lösningarna
+
+$$ x = -\\dfrac{p}{2} \\pm \\sqrt{\\left(\\frac{p}{2}\\right)^2 - q} $$
+
+Vi delar upp efter tecknet på uttrycket under rottecknet.
+
+- Är det negativt saknar ekvationen reella lösningar. Då är inte ens 4 en lösning, så implikationen åt vänster faller.
+- Är det positivt får ekvationen två olika lösningar. Minst en av dem är inte 4, så implikationen åt höger faller.
+- Är det 0 får ekvationen den enda lösningen $x = -\\dfrac{p}{2}$.
+
+Bara det sista fallet fungerar. Den enda lösningen ska vara 4:
+
+$$ -\\dfrac{p}{2} = 4 \\iff p = -8 $$
+
+Uttrycket under rottecknet ska vara 0:
+
+$$ \\left(\\frac{-8}{2}\\right)^2 - q = 0 \\iff 16 - q = 0 \\iff q = 16 $$
+
+Kontroll: med $p = -8$ och $q = 16$ blir ekvationen
+
+$$ x^2 - 8x + 16 = 0 \\iff (x - 4)^2 = 0 \\iff x - 4 = 0 \\iff x = 4 $$
+
+En kvadrat är 0 bara när det som kvadreras är 0, så ekvationen har den enda lösningen $x = 4$. Båda hållen gäller.
+
+**Svar:** $p = -8$ och $q = 16$`,
+        },
+        {
+            level: 3,
+            question: `Implikationen $x > b \\implies x^2 > 16$ gäller för vissa värden på konstanten $b$ men inte för andra. Bestäm alla värden på $b$ för vilka implikationen gäller, och ange det minsta av dem som ditt numeriska svar.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi delar upp i två fall.
+
+**Fall 1: $b \\geq 4$.** Om $x > b$ så är $x > 4$. Då är $x$ positivt, och för positiva tal ger ett större tal en större kvadrat, så $x^2 > 4^2 = 16$. Implikationen gäller.
+
+**Fall 2: $b < 4$.** Då är $x = 4$ ett motexempel: $4 > b$ är sant, men $4^2 = 16$, som inte är större än 16. Implikationen gäller inte.
+
+Det räcker alltså med ett enda motexempel, $x = 4$, för att fälla implikationen för alla $b < 4$, oavsett hur litet $b$ är.
+
+Rimlighet: med $b = 4$ uppfyller till exempel $x = 4{,}1$ vänsterledet och ger $x^2 = 16{,}81 > 16$, medan värdet $x = 4$ precis inte kommer med eftersom $4 > 4$ är falskt.
+
+**Svar:** Implikationen gäller när $b \\geq 4$. Det minsta värdet är $b = 4$.`,
+        },
+        {
+            level: 3,
+            question: `Låt $P$ vara påståendet $x > 2$, $Q$ påståendet $x^2 > 4$ och $R$ påståendet $x^3 > 8$.<br>Avgör vilket av tecknen ⟹, ⟸ eller ⟺ som ska stå mellan<br>a) $P$ och $Q$&emsp;&emsp;b) $P$ och $R$&emsp;&emsp;c) $Q$ och $R$<br>Motivera med ett motexempel varje gång en implikation inte gäller.`,
+            solution: `**a)** Om $x > 2$ är $x$ positivt, och då är $x^2 > 2^2 = 4$. Alltså gäller $P \\implies Q$.
+
+Omvändningen $Q \\implies P$ gäller inte. Motexempel: $x = -3$ ger $x^2 = 9 > 4$, men $-3$ är inte större än 2.
+
+**Svar:** $P \\implies Q$
+
+**b)** Funktionen $x^3$ är växande för alla $x$, även negativa: ett större tal ger alltid en större kub. Därför är
+
+$$ x^3 > 8 \\iff x > \\sqrt[3]{8} = 2 $$
+
+Implikationen gäller åt båda hållen.
+
+**Svar:** $P \\iff R$
+
+**c)** Enligt b) är $R$ samma sak som $P$, och enligt a) medför $P$ att $Q$ gäller. Alltså gäller $R \\implies Q$.
+
+Omvändningen $Q \\implies R$ gäller inte. Samma motexempel som i a) fungerar: $x = -3$ ger $x^2 = 9 > 4$, men $x^3 = -27$, som inte är större än 8.
+
+**Svar:** $Q \\impliedby R$`,
+        },
+        {
+            level: 3,
+            question: `För andragradsfunktionen $f(x) = x^2 + px + q$ påstår Ali:<br>*$f$ har två nollställen* ⟺ $q < 0$<br>Undersök om Alis påstående stämmer. Om det inte stämmer, ange vilket av tecknen ⟹ eller ⟸ som ska stå i stället och ge ett motexempel.`,
+            solution: `Nollställena är lösningarna till $x^2 + px + q = 0$. Enligt *pq*-formeln är de
+
+$$ x = -\\dfrac{p}{2} \\pm \\sqrt{\\left(\\frac{p}{2}\\right)^2 - q} $$
+
+Funktionen har två nollställen precis när uttrycket under rottecknet är positivt, alltså när $\\left(\\frac{p}{2}\\right)^2 - q > 0$.
+
+**Undersöker $q < 0 \\implies$ två nollställen.** Kvadraten $\\left(\\frac{p}{2}\\right)^2$ är aldrig negativ. Är $q < 0$ blir $-q > 0$, och då är
+
+$$ \\left(\\frac{p}{2}\\right)^2 - q \\geq -q > 0 $$
+
+Uttrycket under rottecknet är positivt, så $f$ har två nollställen, vilket värde $p$ än har. Denna implikation gäller.
+
+**Undersöker två nollställen $\\implies q < 0$.** Den gäller inte. Motexempel: $f(x) = x^2 - 5x + 4$ med $p = -5$ och $q = 4 > 0$. Uttrycket under rottecknet är
+
+$$ \\left(\\frac{-5}{2}\\right)^2 - 4 = 6{,}25 - 4 = 2{,}25 $$
+
+som är positivt, och
+
+$$ x = 2{,}5 \\pm \\sqrt{2{,}25} = 2{,}5 \\pm 1{,}5 $$
+
+ger nollställena $x = 1$ och $x = 4$. Funktionen har två nollställen fast $q$ är positivt.
+
+**Svar:** Påståendet stämmer inte. Det ska stå *$f$ har två nollställen* ⟸ $q < 0$. Motexempel till omvändningen: $f(x) = x^2 - 5x + 4$, som har nollställena 1 och 4 fast $q = 4$.`,
+        },
+        {
+            level: 3,
+            question: `Två räta linjer har ekvationerna $y = k_1x + m_1$ och $y = k_2x + m_2$.<br>Påstående $A$: $k_1 = k_2$<br>Påstående $B$: Linjerna saknar gemensamma punkter.<br>Vilket samband gäller?`,
+            choices: [
+                `$A \\impliedby B$`,
+                `$A \\iff B$`,
+                `$A \\implies B$`,
+                `Inget av sambanden`,
+            ],
+            correct: 0,
+            solution: `**Undersöker $B \\implies A$.** Vi visar det genom att se vad som händer om $k_1 \\neq k_2$. En gemensam punkt ska uppfylla båda ekvationerna:
+
+$$ k_1x + m_1 = k_2x + m_2 \\iff (k_1 - k_2)x = m_2 - m_1 \\iff x = \\dfrac{m_2 - m_1}{k_1 - k_2} $$
+
+Divisionen går att göra eftersom $k_1 - k_2 \\neq 0$, så linjerna har alltid en skärningspunkt när lutningarna är olika. Saknar linjerna gemensamma punkter måste alltså $k_1 = k_2$. Implikationen gäller.
+
+**Undersöker $A \\implies B$.** Den gäller inte. Motexempel: $y = 2x + 1$ och $y = 2x + 1$, det vill säga $k_1 = k_2 = 2$ och $m_1 = m_2 = 1$. Linjerna sammanfaller och har oändligt många gemensamma punkter.
+
+Den vanliga fällan är att svara ⟺ och glömma bort fallet med sammanfallande linjer. Lika lutning ger parallella linjer **eller** samma linje.
+
+**Svar:** $A \\impliedby B$`,
+        },
+        {
+            level: 3,
+            question: `En regelbunden månghörning har alla sidor lika långa och alla vinklar lika stora. Betrakta påståendena om en månghörning:<br>$A$: *Varje vinkel i månghörningen är $120^\\circ$.*<br>$B$: *Månghörningen är en regelbunden sexhörning.*<br>a) Visa att en månghörning där varje vinkel är $120^\\circ$ måste ha sex hörn.<br>b) Vilket av tecknen ⟹, ⟸ eller ⟺ ska stå mellan $A$ och $B$? Motivera.`,
+            answer: { value: 6, unit: '' },
+            delsvar: [
+                { del: 'a', value: 6, unit: '', etikett: 'antal hörn' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kalla antalet hörn $n$. En månghörning med $n$ hörn delas i $n - 2$ trianglar, så vinkelsumman är $(n - 2) \\cdot 180^\\circ$. Är varje vinkel $120^\\circ$ är vinkelsumman också $n \\cdot 120^\\circ$. De två uttrycken ska vara lika:
+
+$$ (n - 2) \\cdot 180^\\circ = n \\cdot 120^\\circ \\iff 180n - 360 = 120n $$
+
+$$ \\iff 60n = 360 \\iff n = 6 $$
+
+**Svar:** Månghörningen har 6 hörn.
+
+**b)** Vi undersöker implikationen åt varje håll.
+
+*$B \\implies A$.* En sexhörning har vinkelsumman $4 \\cdot 180^\\circ = 720^\\circ$. I en regelbunden sexhörning är de sex vinklarna lika stora, så varje vinkel är $\\dfrac{720^\\circ}{6} = 120^\\circ$. Implikationen gäller.
+
+*$A \\implies B$.* Enligt a) är månghörningen en sexhörning, men den behöver inte ha lika långa sidor. Vi bygger ett motexempel. Utgå från en liksidig triangel med sidan 9 och skär av de tre hörnen med raka snitt, så att de avskurna bitarna är liksidiga trianglar med sidorna 1, 2 och 3. Kvar blir sexhörningen i figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="24 70 246 192" width="360" height="281" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En sexhörning med sidorna 6, 2, 4, 3, 5 och 1 i tur och ordning. Alla sex vinklarna är markerade som lika stora, 120 grader."><polygon points="58,238.2 226,238.2 254,189.7 198,92.7 114,92.7 44,214" fill="rgba(37,99,201,0.07)" stroke="#0f1620" stroke-width="1.8" stroke-linejoin="round"/><text x="142" y="255.7" font-size="13" text-anchor="middle" fill="#0f1620">6</text><text x="251.3" y="225" font-size="13" text-anchor="middle" fill="#0f1620">2</text><text x="237.3" y="139.2" font-size="13" text-anchor="middle" fill="#0f1620">4</text><text x="156" y="84.2" font-size="13" text-anchor="middle" fill="#0f1620">3</text><text x="67.7" y="151.4" font-size="13" text-anchor="middle" fill="#0f1620">5</text><text x="39.7" y="237.1" font-size="13" text-anchor="middle" fill="#0f1620">1</text><path d="M 52.5,228.7 A 11 11 0 0 1 69,238.2" fill="none" stroke="#0f1620" stroke-width="1.1"/><line x1="61.8" y1="231.7" x2="65.3" y2="225.7" stroke="#0f1620" stroke-width="1.1"/><text x="212" y="218" font-size="12" text-anchor="middle" fill="#0f1620">120°</text><path d="M 215,238.2 A 11 11 0 0 1 231.5,228.7" fill="none" stroke="#0f1620" stroke-width="1.1"/><line x1="222.3" y1="231.7" x2="218.8" y2="225.7" stroke="#0f1620" stroke-width="1.1"/><path d="M 248.5,199.3 A 11 11 0 0 1 248.5,180.2" fill="none" stroke="#0f1620" stroke-width="1.1"/><line x1="246.5" y1="189.7" x2="239.5" y2="189.7" stroke="#0f1620" stroke-width="1.1"/><path d="M 203.5,102.3 A 11 11 0 0 1 187,92.7" fill="none" stroke="#0f1620" stroke-width="1.1"/><line x1="194.3" y1="99.2" x2="190.8" y2="105.3" stroke="#0f1620" stroke-width="1.1"/><path d="M 125,92.7 A 11 11 0 0 1 108.5,102.3" fill="none" stroke="#0f1620" stroke-width="1.1"/><line x1="117.8" y1="99.2" x2="121.3" y2="105.3" stroke="#0f1620" stroke-width="1.1"/><path d="M 49.5,204.5 A 11 11 0 0 1 49.5,223.5" fill="none" stroke="#0f1620" stroke-width="1.1"/><line x1="51.5" y1="214" x2="58.5" y2="214" stroke="#0f1620" stroke-width="1.1"/></svg>
+
+Varje avskuren bit är en liksidig triangel, så snittet bildar vinkeln $60^\\circ$ med triangelns sida. Sexhörningens vinkel i snittets ändpunkt är sidovinkeln till den, $180^\\circ - 60^\\circ = 120^\\circ$. Alla sex vinklarna är alltså $120^\\circ$.
+
+Sidorna blir $9 - 1 - 2 = 6$, $9 - 2 - 3 = 4$ och $9 - 3 - 1 = 5$ samt snitten 1, 2 och 3. Sidorna är olika långa, så sexhörningen är inte regelbunden. Implikationen $A \\implies B$ gäller inte.
+
+**Svar:** $A \\impliedby B$. Motexempel till $A \\implies B$: sexhörningen ovan, med alla vinklar $120^\\circ$ men olika långa sidor.`,
+        },
+        {
+            level: 3,
+            question: `Låt $n$ vara ett positivt heltal. Betrakta påståendena<br>$A$: $n^2$ är delbart med 4.<br>$B$: $n$ är jämnt.<br>Vilket samband gäller?`,
+            choices: [
+                `$A \\impliedby B$`,
+                `Inget av sambanden`,
+                `$A \\iff B$`,
+                `$A \\implies B$`,
+            ],
+            correct: 2,
+            solution: `Vi undersöker implikationen åt varje håll.
+
+**Undersöker $B \\implies A$.** Ett jämnt tal kan skrivas $n = 2k$, där $k$ är ett heltal. Då är
+
+$$ n^2 = (2k)^2 = 4k^2 $$
+
+som är delbart med 4 eftersom $k^2$ är ett heltal. Implikationen gäller.
+
+**Undersöker $A \\implies B$.** Här går det inte att räkna framåt från $A$. I stället undersöker vi vad som händer när $B$ är falskt, alltså när $n$ är udda. Ett udda tal kan skrivas $n = 2k + 1$, och då är
+
+$$ n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1 $$
+
+Det är ett jämnt tal plus 1, alltså udda. Ett udda tal är inte ens delbart med 2, och därför inte med 4. Om $n$ är udda är alltså $A$ falskt.
+
+Är $A$ sant kan $n$ därför inte vara udda, så $n$ är jämnt. Implikationen gäller.
+
+Båda hållen gäller. Den vanliga fällan är att bara visa det lätta hållet, $B \\implies A$, och svara ⟸.
+
+**Svar:** $A \\iff B$`,
         },
     ],
 
@@ -142046,13 +143485,13 @@ $$ \\text{Triangeln är liksidig} \\iff \\text{Alla vinklar är } 60° $$
                 `Ett motexempel`,
             ],
             correct: 2,
-            solution: `Ett axiom är en grundsats man kommit överens om att utgå ifrån, utan bevis — till exempel "varje heltal $n$ följs av heltalet $(n + 1)$". Bevisade påståenden kallas satser; begreppsöverenskommelser kallas definitioner.
+            solution: `Ett axiom är en grundsats man kommit överens om att utgå ifrån, utan bevis, till exempel "varje heltal $n$ följs av heltalet $(n + 1)$". Bevisade påståenden kallas satser; begreppsöverenskommelser kallas definitioner.
 
 **Svar:** En grundsats som gäller utan bevis.`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Hur tecknas tre på varandra följande heltal i ett bevis?`,
             choices: [
                 `$n$, $2n$, $3n$`,
@@ -142063,7 +143502,7 @@ $$ \\text{Triangeln är liksidig} \\iff \\text{Alla vinklar är } 60° $$
             correct: 1,
             solution: `Tal som följer på varandra ökar med 1 i taget: $n$, $n + 1$, $n + 2$.
 
-($n$, $2n$, $3n$ är multiplar av n, och $n$, $n+2$, $n+4$ är vartannat tal — till exempel tre jämna eller tre udda i rad.)
+($n$, $2n$, $3n$ är multiplar av n, och $n$, $n+2$, $n+4$ är vartannat tal, till exempel tre jämna eller tre udda i rad.)
 
 **Svar:** $n$, $n + 1$, $n + 2$`,
         },
@@ -142077,7 +143516,7 @@ $$ \\text{Triangeln är liksidig} \\iff \\text{Alla vinklar är } 60° $$
                 `$3 + 5 = 8$, som är jämnt`,
             ],
             correct: 2,
-            solution: `Två **godtyckliga** udda tal kräver två oberoende variabler: $2k + 1$ och $2m + 1$. Summan blir $2(k + m + 1)$ — en faktor 2, alltså jämn. v.s.v.
+            solution: `Två **godtyckliga** udda tal kräver två oberoende variabler: $2k + 1$ och $2m + 1$. Summan blir $2(k + m + 1)$, som har faktorn 2 och alltså är jämn. v.s.v.
 
 Fällan i alternativet med $2k + 1$ två gånger: det visar bara fallet där talen är **lika**. Ett enskilt exempel (3 + 5) bevisar ingenting generellt.
 
@@ -142085,10 +143524,10 @@ Fällan i alternativet med $2k + 1$ två gånger: det visar bara fallet där tal
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Visa att summan av **fem** på varandra följande heltal alltid är delbar med 5. Vilket resonemang fullbordar beviset?`,
             choices: [
-                `$n + (n+1) + (n+2) + (n+3) + (n+4) = 5n + 10 = 5(n + 2)$ — en faktor 5, alltså delbar med 5`,
+                `$n + (n+1) + (n+2) + (n+3) + (n+4) = 5n + 10 = 5(n + 2)$, som har faktorn 5 och är delbar med 5`,
                 `$1 + 2 + 3 + 4 + 5 = 15$ och $15/5 = 3$, alltså gäller det`,
                 `$5n$ är delbart med 5, och summan innehåller fem termer`,
                 `Summan är $5n + 10$, och 10 är delbart med 5, så det räcker`,
@@ -142098,11 +143537,400 @@ Fällan i alternativet med $2k + 1$ två gånger: det visar bara fallet där tal
 
 $$ n + (n+1) + (n+2) + (n+3) + (n+4) = 5n + 10 = 5(n + 2) $$
 
-Uttrycket har faktorn 5, och $\\dfrac{5(n+2)}{5} = n + 2$ är ett heltal — summan är alltså alltid delbar med 5. v.s.v.
+Uttrycket har faktorn 5, och $\\dfrac{5(n+2)}{5} = n + 2$ är ett heltal. Summan är alltså alltid delbar med 5. v.s.v.
 
 (Ett enskilt exempel räcker inte, och "$5n$ delbart + 10 delbart" är visserligen sant men först faktoriseringen $5(n+2)$ gör argumentet komplett i ett steg.)
 
-**Svar:** $5n + 10 = 5(n + 2)$ — delbart med 5.`,
+**Svar:** $5n + 10 = 5(n + 2)$, som är delbart med 5.`,
+        },
+        // ── Nya uppgifter 2026-12: Grund ─────────────────────────────────
+        {
+            level: 1,
+            question: `Tre på varandra följande heltal kan skrivas $n$, $n + 1$ och $n + 2$. Summan av tre sådana tal är 162.
+
+Bestäm det minsta av de tre talen.`,
+            answer: { value: 53, unit: '', tol: 0 },
+            solution: `Vi kallar det minsta talet $n$. Då är de två andra talen $n + 1$ och $n + 2$, och summan blir
+
+$$ n + (n + 1) + (n + 2) = 3n + 3 $$
+
+Summan är 162, vilket ger ekvationen
+
+$$ 3n + 3 = 162 $$
+
+$$ 3n + 3 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3} = 162 \\mathbin{\\boldsymbol{-}} \\boldsymbol{3} $$
+
+$$ 3n = 159 $$
+
+$$ \\dfrac{3n}{\\boldsymbol{3}} = \\dfrac{159}{\\boldsymbol{3}} $$
+
+$$ n = 53 $$
+
+Talen är alltså 53, 54 och 55. Kontroll: $53 + 54 + 55 = 162$.
+
+**Svar:** 53`,
+        },
+        {
+            level: 1,
+            question: `Ett udda tal kan alltid skrivas $2k + 1$, där $k$ är ett heltal.<br>a) Vilket udda tal får man när $k = 12$?<br>b) Vilket värde på $k$ ger det udda talet 57?`,
+            answer: { value: 25, unit: '' },
+            delsvar: [
+                { value: 25, unit: '', etikett: 'a)' },
+                { value: 28, unit: '', etikett: 'b) $k =$' },
+            ],
+            solution: `**a)** Vi sätter in $k = 12$ i uttrycket:
+
+$$ 2k + 1 = 2 \\cdot 12 + 1 = 25 $$
+
+**Svar:** 25
+
+**b)** Det udda talet ska vara 57, så vi löser ekvationen
+
+$$ 2k + 1 = 57 $$
+
+$$ 2k + 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} = 57 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} $$
+
+$$ 2k = 56 $$
+
+$$ \\dfrac{2k}{\\boldsymbol{2}} = \\dfrac{56}{\\boldsymbol{2}} $$
+
+$$ k = 28 $$
+
+Kontroll: $2 \\cdot 28 + 1 = 57$.
+
+**Svar:** $k = 28$`,
+        },
+        {
+            level: 1,
+            question: `I triangeln $ABC$ är vinkeln vid $A$ lika med 47°. Sidan $AB$ är förlängd förbi $B$, och yttervinkeln vid $B$ är 128°.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 16 270 152" width="395" height="222" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel ABC. Vid hörnet A är vinkeln 47 grader. Sidan AB är förlängd åt höger förbi B, och yttervinkeln vid B är 128 grader. Vinkeln vid C är markerad med x."><polygon points="30,140 200,140 122.5,40.8" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="200" y1="140" x2="270" y2="140" stroke="#1f2530" stroke-width="1.8" stroke-linecap="round"/><path d="M 56,140 A 26 26 0 0 0 47.7,121" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="70.4" y="127" font-size="13" text-anchor="middle" fill="#1f2530">47°</text><path d="M 220,140 A 20 20 0 0 0 187.7,124.2" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="216.7" y="110.4" font-size="13" text-anchor="middle" fill="#1f2530">128°</text><path d="M 110.2,54 A 18 18 0 0 0 133.6,55" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="121.1" y="77.3" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="24" y="148.6" font-size="13" text-anchor="end" fill="#1f2530">A</text><text x="200" y="160.6" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="122.5" y="33.4" font-size="13" text-anchor="middle" fill="#1f2530">C</text></svg>
+
+Bestäm vinkeln $x$ vid hörnet $C$. Motivera med en sats.`,
+            answer: { value: 81, unit: '°', tol: 0 },
+            solution: `Yttervinkelsatsen säger att en yttervinkel är lika med summan av de två motstående vinklarna i triangeln. De vinklar som står mot yttervinkeln vid $B$ är vinkeln vid $A$ och vinkeln $x$ vid $C$:
+
+$$ 128^\\circ = 47^\\circ + x $$
+
+$$ 128^\\circ \\mathbin{\\boldsymbol{-}} \\boldsymbol{47^\\circ} = 47^\\circ + x \\mathbin{\\boldsymbol{-}} \\boldsymbol{47^\\circ} $$
+
+$$ x = 81^\\circ $$
+
+Kontroll med vinkelsumman: vinkeln vid $B$ inne i triangeln är $180^\\circ - 128^\\circ = 52^\\circ$ (sidovinklar), och $47^\\circ + 52^\\circ + 81^\\circ = 180^\\circ$.
+
+**Svar:** $x = 81^\\circ$`,
+        },
+        {
+            level: 1,
+            question: `Visa att summan av två jämna tal alltid är ett jämnt tal.`,
+            solution: `Talen ska vara två godtyckliga jämna tal, så de får var sin variabel: $2k$ och $2m$, där $k$ och $m$ är heltal. (Med $2k$ två gånger skulle vi bara visa fallet där talen är lika.)
+
+Vi tecknar summan och bryter ut 2:
+
+$$ 2k + 2m = 2(k + m) $$
+
+Eftersom $k$ och $m$ är heltal är också $k + m$ ett heltal. Summan kan alltså skrivas $2 \\cdot (\\text{heltal})$, och det är precis definitionen av ett jämnt tal.
+
+v.s.v.`,
+        },
+        // ── Nya uppgifter 2026-12: Mellan ────────────────────────────────
+        {
+            level: 2,
+            question: `Visa att produkten av två udda tal alltid är ett udda tal.`,
+            solution: `Två godtyckliga udda tal skrivs $2k + 1$ och $2m + 1$, där $k$ och $m$ är heltal.
+
+Vi multiplicerar ihop parenteserna, term för term:
+
+$$ (2k + 1)(2m + 1) = 4km + 2k + 2m + 1 $$
+
+De tre första termerna innehåller alla faktorn 2, så vi bryter ut den ur dem:
+
+$$ 4km + 2k + 2m + 1 = 2(2km + k + m) + 1 $$
+
+Eftersom $k$ och $m$ är heltal är $2km + k + m$ också ett heltal. Produkten har alltså formen $2 \\cdot (\\text{heltal}) + 1$, som är formen för ett udda tal.
+
+v.s.v.`,
+        },
+        {
+            level: 2,
+            question: `Visa att summan av fyra på varandra följande heltal aldrig är delbar med 4.`,
+            solution: `Vi kallar det minsta talet $n$, där $n$ är ett heltal. De fyra talen är då $n$, $n + 1$, $n + 2$ och $n + 3$. Summan blir
+
+$$ n + (n + 1) + (n + 2) + (n + 3) = 4n + 6 $$
+
+Vi delar upp 6 som $4 + 2$ för att få fram en multipel av 4:
+
+$$ 4n + 6 = 4n + 4 + 2 = 4(n + 1) + 2 $$
+
+Termen $4(n + 1)$ är delbar med 4 eftersom $n + 1$ är ett heltal. Summan är alltså alltid 2 mer än en multipel av 4, så division med 4 ger alltid resten 2. Summan kan därför aldrig vara delbar med 4.
+
+Exempel som stämmer med resultatet: $5 + 6 + 7 + 8 = 26 = 4 \\cdot 6 + 2$.
+
+v.s.v.`,
+        },
+        {
+            level: 2,
+            question: `Någon påstår att uttrycket $n^2 + n + 11$ ger ett primtal för varje positivt heltal $n$. Vilket värde på $n$ visar att påståendet är falskt?`,
+            choices: [
+                `$n = 1$`,
+                `$n = 5$`,
+                `$n = 9$`,
+                `$n = 10$`,
+            ],
+            correct: 3,
+            solution: `Ett påstående som ska gälla för alla $n$ är falskt om det finns ett enda $n$ där det inte gäller. Ett sådant fall kallas ett **motexempel**. Vi prövar alternativen:
+
+$$ n = 1: \\quad 1^2 + 1 + 11 = 13 $$
+
+$$ n = 5: \\quad 5^2 + 5 + 11 = 41 $$
+
+$$ n = 9: \\quad 9^2 + 9 + 11 = 101 $$
+
+$$ n = 10: \\quad 10^2 + 10 + 11 = 121 $$
+
+13, 41 och 101 är primtal, men $121 = 11 \\cdot 11$ är inte ett primtal. Värdet $n = 10$ är alltså ett motexempel.
+
+Lägg märke till att de tre första värdena inte bevisar något: hur många exempel som helst som stämmer räcker inte för att visa att ett påstående gäller för alla $n$.
+
+**Svar:** $n = 10$`,
+        },
+        {
+            level: 2,
+            question: `Visa att $u + v = 180^\\circ + x$ i figuren nedan. I triangeln $ABC$ är sidan $AB$ förlängd åt båda hållen. Yttervinklarna vid $A$ och $B$ är $u$ och $v$, och vinkeln vid $C$ är $x$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 2 290 166" width="424" height="243" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel ABC där sidan AB är förlängd åt båda hållen. Yttervinkeln vid A är markerad med u, yttervinkeln vid B med v och vinkeln vid C med x."><polygon points="80,140 230,140 135.1,26.9" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="20" y1="140" x2="80" y2="140" stroke="#1f2530" stroke-width="1.8" stroke-linecap="round"/><line x1="230" y1="140" x2="290" y2="140" stroke="#1f2530" stroke-width="1.8" stroke-linecap="round"/><path d="M 60,140 A 20 20 0 0 1 88.8,122" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="62" y="115.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><path d="M 250,140 A 20 20 0 0 0 217.1,124.7" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="244.4" y="113.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><path d="M 127.2,43.1 A 18 18 0 0 0 146.7,40.7" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="139" y="63.3" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="84" y="160.6" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="226" y="160.6" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="135.1" y="19.5" font-size="13" text-anchor="middle" fill="#1f2530">C</text></svg>`,
+            solution: `Vi kallar triangelns inre vinklar vid $A$ och $B$ för $a$ och $b$.
+
+Vinklarna $u$ och $a$ är sidovinklar, eftersom de ligger bredvid varandra och tillsammans bildar en rak vinkel. Detsamma gäller $v$ och $b$:
+
+$$ u = 180^\\circ - a \\qquad v = 180^\\circ - b $$
+
+Vinkelsumman i triangeln ger
+
+$$ a + b + x = 180^\\circ \\quad \\Leftrightarrow \\quad a + b = 180^\\circ - x $$
+
+Vi adderar uttrycken för $u$ och $v$:
+
+$$ u + v = 180^\\circ - a + 180^\\circ - b = 360^\\circ - (a + b) $$
+
+och sätter in $a + b = 180^\\circ - x$ från vinkelsumman:
+
+$$ u + v = 360^\\circ - (180^\\circ - x) = 360^\\circ - 180^\\circ + x = 180^\\circ + x $$
+
+v.s.v.`,
+        },
+        {
+            level: 2,
+            question: `Visa att skillnaden mellan kvadraterna av två på varandra följande heltal alltid är ett udda tal.<br>Använd sedan resultatet för att bestämma de två på varandra följande positiva heltal vars kvadrater skiljer sig med 75. Ange det mindre av talen.`,
+            answer: { value: 37, unit: '', tol: 0 },
+            solution: `**Beviset.** Vi kallar det mindre talet $n$, där $n$ är ett heltal. Nästa tal är $n + 1$. Skillnaden mellan kvadraterna blir, med kvadreringsregeln,
+
+$$ (n + 1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1 $$
+
+Eftersom $n$ är ett heltal har $2n + 1$ formen för ett udda tal. Skillnaden är alltså alltid udda. v.s.v.
+
+**Talen.** Skillnaden ska vara 75, så
+
+$$ 2n + 1 = 75 $$
+
+$$ 2n + 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} = 75 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} $$
+
+$$ 2n = 74 $$
+
+$$ \\dfrac{2n}{\\boldsymbol{2}} = \\dfrac{74}{\\boldsymbol{2}} $$
+
+$$ n = 37 $$
+
+Talen är 37 och 38. Kontroll: $38^2 - 37^2 = 1\\,444 - 1\\,369 = 75$.
+
+**Svar:** 37 (talen är 37 och 38)`,
+        },
+        // ── Nya uppgifter 2026-12: Avancerad ─────────────────────────────
+        {
+            level: 3,
+            question: `Visa att $n^3 + 5n$ är delbart med 6 för alla heltal $n$.<br>Förklara också varför inget heltal större än 6 kan dela $n^3 + 5n$ för alla heltal $n$.`,
+            solution: `**Omskrivning.** Uttrycket går inte att faktorisera direkt till något användbart, men vi kan dela upp $5n$ som $-n + 6n$:
+
+$$ n^3 + 5n = n^3 - n + 6n $$
+
+Termen $6n$ är delbar med 6 eftersom $n$ är ett heltal. Det återstår att visa att $n^3 - n$ är delbart med 6. Vi bryter ut $n$ och använder konjugatregeln:
+
+$$ n^3 - n = n(n^2 - 1) = n(n - 1)(n + 1) = (n - 1) \\cdot n \\cdot (n + 1) $$
+
+Det är produkten av **tre på varandra följande heltal**.
+
+**Delbarhet med 2.** Av två på varandra följande heltal är det ena jämnt. Produkten innehåller därför en jämn faktor och är delbar med 2.
+
+**Delbarhet med 3.** Vid division med 3 får tre på varandra följande heltal resterna 0, 1 och 2 i någon ordning. Ett av talen har alltså resten 0, det vill säga är delbart med 3, och då är hela produkten delbar med 3.
+
+**Delbarhet med 6.** Produkten är delbar med både 2 och 3. Eftersom 2 och 3 är olika primtal innehåller produkten faktorn $2 \\cdot 3 = 6$, så $n^3 - n$ är delbart med 6.
+
+**Slutsats.** $n^3 + 5n = (n^3 - n) + 6n$ är en summa av två tal som båda är delbara med 6, och summan är därför också delbar med 6. Detta gäller för alla heltal $n$.
+
+v.s.v.
+
+**Inget större tal.** Med $n = 1$ blir $n^3 + 5n = 1 + 5 = 6$. Ett heltal som delar uttrycket för alla $n$ måste också dela 6, och då kan det inte vara större än 6.
+
+**Svar:** 6 är det största heltal som alltid delar $n^3 + 5n$, eftersom uttrycket har värdet 6 när $n = 1$.`,
+        },
+        {
+            level: 3,
+            question: `Visa att kvadraten av ett udda tal alltid ger resten 1 vid division med 8.`,
+            solution: `Ett udda tal skrivs $2k + 1$, där $k$ är ett heltal. Kvadreringsregeln ger
+
+$$ (2k + 1)^2 = 4k^2 + 4k + 1 = 4k(k + 1) + 1 $$
+
+Här räcker det inte att se faktorn 4: vi behöver faktorn 8. Nyckeln är produkten $k(k + 1)$. Talen $k$ och $k + 1$ följer på varandra, så ett av dem är jämnt. Produkten $k(k + 1)$ är därför jämn och kan skrivas $2m$, där $m$ är ett heltal. Insättning av $k(k + 1) = 2m$ i uttrycket ovan ger
+
+$$ (2k + 1)^2 = 4 \\cdot 2m + 1 = 8m + 1 $$
+
+Kvadraten är alltså en multipel av 8 plus 1, så division med 8 ger alltid resten 1.
+
+Exempel som stämmer med resultatet: $7^2 = 49 = 8 \\cdot 6 + 1$ och $11^2 = 121 = 8 \\cdot 15 + 1$.
+
+v.s.v.`,
+        },
+        {
+            level: 3,
+            question: `Visa att vinkeln vid $C$ i triangeln $ABC$ nedan är rät. Punkten $D$ ligger på sidan $AB$, och sträckorna $AD$, $DB$ och $DC$ är lika långa.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 26 260 151" width="380" height="221" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel ABC. Punkten D ligger på sidan AB och är förbunden med C. Sträckorna AD, DB och DC är markerade som lika långa."><polygon points="30,150 250,150 93.5,50.3" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="140" y1="150" x2="93.5" y2="50.3" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><circle cx="140" cy="150" r="2.4" fill="#1f2530"/><line x1="85" y1="155" x2="85" y2="145" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="195" y1="155" x2="195" y2="145" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="121.3" y1="98" x2="112.2" y2="102.3" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><text x="24" y="158.6" font-size="13" text-anchor="end" fill="#1f2530">A</text><text x="256" y="158.6" font-size="13" text-anchor="start" fill="#1f2530">B</text><text x="93.5" y="42.9" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="140" y="171.6" font-size="13" text-anchor="middle" fill="#1f2530">D</text></svg>`,
+            solution: `Vi inför beteckningarna $\\alpha$ för vinkeln vid $A$ och $\\beta$ för vinkeln vid $B$ i triangeln $ABC$. Sträckan $DC$ delar vinkeln vid $C$ i två delar: vinkeln $ACD$ och vinkeln $DCB$.
+
+**Triangeln $ADC$.** Eftersom $AD = DC$ är triangeln $ADC$ likbent, och i en likbent triangel är basvinklarna lika stora. Vinkeln $ACD$ är alltså lika med vinkeln vid $A$, det vill säga $\\alpha$.
+
+**Triangeln $DBC$.** Eftersom $DB = DC$ är också triangeln $DBC$ likbent. Vinkeln $DCB$ är alltså lika med vinkeln vid $B$, det vill säga $\\beta$.
+
+**Vinkeln vid $C$.** Hela vinkeln vid $C$ är summan av de två delarna, $\\alpha + \\beta$.
+
+**Vinkelsumman i triangeln $ABC$** ger
+
+$$ \\alpha + \\beta + (\\alpha + \\beta) = 180^\\circ $$
+
+$$ 2(\\alpha + \\beta) = 180^\\circ $$
+
+$$ \\dfrac{2(\\alpha + \\beta)}{\\boldsymbol{2}} = \\dfrac{180^\\circ}{\\boldsymbol{2}} $$
+
+$$ \\alpha + \\beta = 90^\\circ $$
+
+Vinkeln vid $C$ är $\\alpha + \\beta = 90^\\circ$ och alltså rät.
+
+v.s.v.`,
+        },
+        {
+            level: 3,
+            question: `Till ett tvåsiffrigt tal hör det tal som har samma siffror i omvänd ordning, till exempel 72 och 27. (Till 40 hör 04, det vill säga 4.)<br>a) Visa att differensen mellan ett tvåsiffrigt tal och det omvända talet alltid är delbar med 9.<br>b) Hur många tvåsiffriga tal finns det där summan av talet och det omvända talet är kvadraten av ett heltal?`,
+            answer: { value: 8, unit: '', tol: 0 },
+            delsvar: [
+                { value: 8, unit: '', etikett: 'b)' },
+            ],
+            solution: `Vi kallar tiotalssiffran $a$ och entalssiffran $b$, där $a$ är ett heltal från 1 till 9 och $b$ ett heltal från 0 till 9. Siffran $a$ står för $a$ tiotal, så talet har värdet $10a + b$. Det omvända talet har värdet $10b + a$.
+
+**a)** Differensen blir
+
+$$ (10a + b) - (10b + a) = 10a + b - 10b - a = 9a - 9b = 9(a - b) $$
+
+Eftersom $a - b$ är ett heltal är differensen alltid delbar med 9.
+
+v.s.v.
+
+**b)** På samma sätt blir summan
+
+$$ (10a + b) + (10b + a) = 11a + 11b = 11(a + b) $$
+
+Vi undersöker när $11(a + b)$ kan vara kvadraten av ett heltal $m$, det vill säga när $11(a + b) = m^2$.
+
+Då är $m^2$ delbart med primtalet 11. Ett primtal som delar en produkt $m \\cdot m$ måste dela någon av faktorerna, så 11 delar $m$. Då är $m^2$ delbart med $11 \\cdot 11 = 121$, och $11(a + b)$ delbart med 121 betyder att $a + b$ är delbart med 11.
+
+Siffersumman $a + b$ ligger mellan 1 och 18. Den enda multipeln av 11 där är 11, så villkoret är
+
+$$ a + b = 11 $$
+
+och då är summan $11 \\cdot 11 = 121 = 11^2$, som verkligen är en kvadrat.
+
+Det återstår att räkna talen med $a + b = 11$. Eftersom $b = 11 - a$ högst får vara 9 måste $a$ vara minst 2, och $a$ får vara högst 9. Det ger talen
+
+$$ 29, \\quad 38, \\quad 47, \\quad 56, \\quad 65, \\quad 74, \\quad 83, \\quad 92 $$
+
+Kontroll med det första: $29 + 92 = 121 = 11^2$.
+
+**Svar:** 8 tal (29, 38, 47, 56, 65, 74, 83 och 92)`,
+        },
+        {
+            level: 3,
+            question: `Visa att produkten av fyra på varandra följande jämna tal, ökad med 16, alltid är kvadraten av ett heltal.<br>Använd sedan resultatet för att bestämma $\\sqrt{10 \\cdot 12 \\cdot 14 \\cdot 16 + 16}$ utan räknare.`,
+            answer: { value: 164, unit: '', tol: 0 },
+            solution: `**Beviset.** Vi kallar det minsta talet $n$, där $n$ är ett jämnt heltal. På varandra följande jämna tal skiljer sig med 2, så de fyra talen är $n$, $n + 2$, $n + 4$ och $n + 6$. Uttrycket som ska undersökas är
+
+$$ n(n + 2)(n + 4)(n + 6) + 16 $$
+
+Att multiplicera ihop alla fyra faktorerna i ordning ger ett fjärdegradsuttryck som är svårt att känna igen. I stället parar vi ihop den yttersta och den innersta faktorn två och två:
+
+$$ n(n + 6) = n^2 + 6n \\qquad (n + 2)(n + 4) = n^2 + 6n + 8 $$
+
+Båda produkterna innehåller $n^2 + 6n$. Vi inför beteckningen $t = n^2 + 6n$, som är ett heltal eftersom $n$ är ett heltal. Uttrycket blir då
+
+$$ n(n + 2)(n + 4)(n + 6) + 16 = t(t + 8) + 16 = t^2 + 8t + 16 = (t + 4)^2 $$
+
+där sista steget är kvadreringsregeln baklänges, med $8t = 2 \\cdot 4 \\cdot t$ och $16 = 4^2$. Eftersom $t + 4$ är ett heltal är uttrycket kvadraten av ett heltal, nämligen
+
+$$ n(n + 2)(n + 4)(n + 6) + 16 = (n^2 + 6n + 4)^2 $$
+
+v.s.v.
+
+**Roten.** Med $n = 10$ är uttrycket under rottecknet $(n^2 + 6n + 4)^2$, och roten ur kvadraten av ett positivt tal är talet självt:
+
+$$ \\sqrt{10 \\cdot 12 \\cdot 14 \\cdot 16 + 16} = 10^2 + 6 \\cdot 10 + 4 = 100 + 60 + 4 = 164 $$
+
+Kontroll: $10 \\cdot 12 \\cdot 14 \\cdot 16 + 16 = 26\\,896$ och $164^2 = 26\\,896$.
+
+**Svar:** 164`,
+        },
+        {
+            level: 3,
+            question: `Undersök för vilka heltal $n$ som $n^2 + 3$ är delbart med 4. Svaret ska gälla alla heltal och vara fullständigt motiverat.`,
+            solution: `Några prov ger en idé: $n = 1$ ger 4, $n = 2$ ger 7, $n = 3$ ger 12 och $n = 4$ ger 19. Det ser ut som att udda $n$ ger ett tal som är delbart med 4 och jämna $n$ inte gör det. Prov bevisar ingenting, så vi undersöker de två fallen generellt. Varje heltal är antingen jämnt eller udda, så de två fallen täcker alla heltal.
+
+**Fall 1: $n$ jämnt.** Då kan $n$ skrivas $2k$, där $k$ är ett heltal:
+
+$$ n^2 + 3 = (2k)^2 + 3 = 4k^2 + 3 $$
+
+$4k^2$ är delbart med 4, så division av $n^2 + 3$ med 4 ger resten 3. Uttrycket är alltså **inte** delbart med 4 när $n$ är jämnt.
+
+**Fall 2: $n$ udda.** Då kan $n$ skrivas $2k + 1$, där $k$ är ett heltal. Med kvadreringsregeln blir
+
+$$ n^2 + 3 = (2k + 1)^2 + 3 = 4k^2 + 4k + 1 + 3 = 4k^2 + 4k + 4 = 4(k^2 + k + 1) $$
+
+Eftersom $k^2 + k + 1$ är ett heltal är uttrycket delbart med 4 när $n$ är udda.
+
+**Svar:** $n^2 + 3$ är delbart med 4 för alla udda heltal $n$ och för inga jämna.`,
+        },
+        {
+            level: 3,
+            question: `Visa att summan av yttervinklarna är 360° i varje konvex månghörning, oavsett hur många hörn den har.
+
+Figuren visar ett exempel: en femhörning där varje sida är förlängd förbi nästa hörn, så att det bildas en yttervinkel vid varje hörn. Yttervinklarna är $v_1$, $v_2$, $v_3$, $v_4$ och $v_5$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="20 2 262 192" width="383" height="281" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En femhörning där varje sida är förlängd förbi nästa hörn. Yttervinklarna vid de fem hörnen är markerade v1 till v5."><polygon points="60,150 205,160 255,85 165,28 62,62" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="60" y1="150" x2="59.1" y2="190" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="butt"/><path d="M 59.6,167 A 17 17 0 0 0 77,151.2" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="78.9" y="175.2" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3">1</tspan></text><line x1="205" y1="160" x2="244.9" y2="162.8" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="butt"/><path d="M 222,161.2 A 17 17 0 0 0 214.4,145.9" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="230.1" y="152.1" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3">2</tspan></text><line x1="255" y1="85" x2="277.2" y2="51.7" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="butt"/><path d="M 264.4,70.9 A 17 17 0 0 0 240.6,75.9" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="249.2" y="62.1" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3">3</tspan></text><line x1="165" y1="28" x2="131.2" y2="6.6" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="butt"/><path d="M 150.6,18.9 A 17 17 0 0 0 148.9,33.3" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="137.2" y="29.1" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3">4</tspan></text><line x1="62" y1="62" x2="24" y2="74.5" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="butt"/><path d="M 45.9,67.3 A 17 17 0 0 0 61.6,79" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="45.3" y="89" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3">5</tspan></text></svg>`,
+            solution: `Vi kallar antalet hörn $n$, där $n \\geq 3$. Beviset bygger på två steg: först vinkelsumman inne i månghörningen, sedan sambandet mellan inre vinkel och yttervinkel i varje hörn.
+
+**Steg 1: de inre vinklarnas summa.** Vi väljer ett hörn och drar diagonaler från det till alla hörn som inte är grannar till det. Det finns $n - 3$ sådana hörn, så vi får $n - 3$ diagonaler. Eftersom månghörningen är konvex ligger diagonalerna inuti den, och de delar den i $n - 2$ trianglar. (I femhörningen ger två diagonaler tre trianglar.)
+
+Trianglarnas vinklar fyller tillsammans exakt månghörningens inre vinklar. Varje triangel har vinkelsumman $180^\\circ$, så de inre vinklarnas summa är
+
+$$ (n - 2) \\cdot 180^\\circ \\tag{1} $$
+
+**Steg 2: inre vinkel och yttervinkel.** I varje hörn ligger den inre vinkeln och yttervinkeln bredvid varandra och bildar tillsammans en rak vinkel. De är sidovinklar, så deras summa är $180^\\circ$. Månghörningen har $n$ hörn, och då är summan av alla inre vinklar och alla yttervinklar
+
+$$ n \\cdot 180^\\circ $$
+
+**Slutsats.** Yttervinklarnas summa är det som blir kvar när de inre vinklarnas summa (1), $(n - 2) \\cdot 180^\\circ$, dras bort:
+
+$$ n \\cdot 180^\\circ - (n - 2) \\cdot 180^\\circ = n \\cdot 180^\\circ - n \\cdot 180^\\circ + 2 \\cdot 180^\\circ = 360^\\circ $$
+
+Talet $n$ försvinner, så summan är $360^\\circ$ oavsett antalet hörn.
+
+v.s.v.`,
         },
     ],
 
@@ -142122,7 +143950,7 @@ $$ c^2 = 6^2 + 8^2 = 36 + 64 = 100 $$
 
 $$ c = \\sqrt{100} = 10 $$
 
-(Den negativa roten bortses — en sträcka är positiv.)
+(Vi bortser från den negativa roten, eftersom en sträcka är positiv.)
 
 **Svar:** 10 cm`,
         },
@@ -142143,7 +143971,7 @@ $$ b = \\sqrt{144} = 12 $$
             question: `Vilken sida i en rätvinklig triangel är hypotenusan?`,
             choices: [
                 `Sidan som är vågrät i figuren`,
-                `Den längsta sidan — den som ligger mitt emot den räta vinkeln`,
+                `Den längsta sidan, den som ligger mitt emot den räta vinkeln`,
                 `Någon av de två sidor som bildar den räta vinkeln`,
                 `Den kortaste sidan`,
             ],
@@ -142154,13 +143982,13 @@ $$ b = \\sqrt{144} = 12 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Sidorna i en triangel är 7 cm, 24 cm och 25 cm. Är triangeln rätvinklig?`,
             choices: [
-                `Nej — en triangel med så olika sidor kan inte vara rätvinklig`,
-                `Ja — $7^2 + 24^2 = 625 = 25^2$, så $a^2 + b^2 = c^2$ gäller`,
+                `Nej, en triangel med så olika sidor kan inte vara rätvinklig`,
+                `Ja, $7^2 + 24^2 = 625 = 25^2$, så $a^2 + b^2 = c^2$ gäller`,
                 `Det går inte att avgöra utan att mäta vinklarna`,
-                `Nej — $7 + 24 \\neq 25$`,
+                `Nej, $7 + 24 \\neq 25$`,
             ],
             correct: 1,
             solution: `Omvändningen av Pythagoras sats: om $a^2 + b^2 = c^2$ så är triangeln rätvinklig (satsen är en ekvivalens). Kontrollera med de korta sidorna mot den längsta:
@@ -142169,12 +143997,12 @@ $$ 7^2 + 24^2 = 49 + 576 = 625 $$
 
 $$ 25^2 = 625 $$
 
-Likhet — triangeln är rätvinklig.
+Likhet, så triangeln är rätvinklig.
 
 **Svar:** Ja`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En 4,1 meter lång stege lutas mot en vägg. Stegens fot står 0,9 meter från väggen. Hur högt upp på väggen når stegen? Svara i meter.`,
             answer: { value: 4.0, unit: 'm' },
             solution: `Stegen är hypotenusa i en rätvinklig triangel med marken och väggen som kateter:
@@ -142187,16 +144015,585 @@ $$ h = \\sqrt{16} = 4{,}0 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En likbent triangel har basen 16 cm och benen 17 cm. Bestäm triangelns höjd mot basen. Svara i cm.`,
             answer: { value: 15, unit: 'cm' },
-            solution: `Nyckelinsikten: höjden mot basen i en likbent triangel delar basen mitt itu — då uppstår en rätvinklig triangel med **halva basen** (8 cm) och benet (17 cm) som hypotenusa.
+            solution: `Nyckelinsikten: höjden mot basen i en likbent triangel delar basen mitt itu. Då uppstår en rätvinklig triangel med **halva basen** (8 cm) och benet (17 cm) som hypotenusa.
 
 $$ h^2 = 17^2 - 8^2 = 289 - 64 = 225 $$
 
 $$ h = \\sqrt{225} = 15 $$
 
 **Svar:** 15 cm`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en mobiltelefon. Skärmen är 6,0 cm bred och 13 cm hög. Hur lång är skärmens diagonal? Svara i cm.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="26 8 152 202" width="222" height="295" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En mobiltelefon vars skärm är 6,0 centimeter bred och 13 centimeter hög. Skärmens diagonal är streckad."><rect x="38" y="16" width="76" height="158" rx="11" fill="#1f2530"/><rect x="46" y="30" width="60" height="130" rx="2" fill="#eef2f7"/><rect x="66" y="21" width="20" height="3.5" rx="1.75" fill="#5d6470"/><line x1="46" y1="160" x2="106" y2="30" stroke="#2563c9" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="butt"/><line x1="46" y1="160" x2="46" y2="190" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="106" y1="160" x2="106" y2="190" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="52" y1="186" x2="100" y2="186" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="106,186 100,189 100,183" fill="#5d6470"/><polygon points="46,186 52,183 52,189" fill="#5d6470"/><text x="76" y="203" font-size="13" text-anchor="middle" fill="#1f2530">6,0 cm</text><line x1="106" y1="30" x2="128" y2="30" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="106" y1="160" x2="128" y2="160" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="124" y1="36" x2="124" y2="154" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="124,160 121,154 127,154" fill="#5d6470"/><polygon points="124,30 127,36 121,36" fill="#5d6470"/><text x="130" y="100" font-size="13" text-anchor="start" fill="#1f2530">13 cm</text></svg>`,
+            answer: { value: 14, unit: 'cm' },
+            solution: `Diagonalen delar skärmen i två rätvinkliga trianglar. I var och en är diagonalen $d$ hypotenusa, och skärmens bredd och höjd är kateter. Pythagoras sats ger
+
+$$ d^2 = 6{,}0^2 + 13^2 $$
+
+$$ d^2 = 36 + 169 = 205 $$
+
+$$ d = \\sqrt{205} \\approx 14{,}3 $$
+
+Vi bortser från den negativa roten, eftersom en längd är positiv. De givna måtten har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** 14 cm`,
+        },
+        {
+            level: 1,
+            question: `Vilken ekvation gäller för triangeln i figuren?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="16 32 210 90" width="307" height="132" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel där den räta vinkeln sitter i det övre hörnet. Den vågräta sidan nedtill är 25, den långa lutande sidan är x och den korta sidan till höger är 7."><polygon points="30,96 205,96 191.3,49" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><polyline points="183.6,51.2 185.8,58.9 193.5,56.6" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="117.5" y="114" font-size="13" text-anchor="middle" fill="#1f2530">25</text><text x="107.3" y="61" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="207.1" y="74.5" font-size="13" text-anchor="start" fill="#1f2530">7</text></svg>`,
+            choices: [
+                `$x^2 + 25^2 = 7^2$`,
+                `$x + 7 = 25$`,
+                `$x^2 + 7^2 = 25^2$`,
+                `$7^2 + 25^2 = x^2$`,
+            ],
+            correct: 2,
+            solution: `Den räta vinkeln sitter i triangelns övre hörn. Hypotenusan ligger alltid mitt emot den räta vinkeln, så här är det den vågräta sidan nedtill, 25, som är hypotenusa, fast den inte är ritad snett. Sidorna $x$ och 7 bildar den räta vinkeln och är kateter.
+
+Pythagoras sats säger att summan av kvadraterna på kateterna är lika med kvadraten på hypotenusan:
+
+$$ x^2 + 7^2 = 25^2 $$
+
+Löser man ekvationen får man $x^2 = 625 - 49 = 576$, alltså $x = 24$.
+
+Ekvationen $7^2 + 25^2 = x^2$ behandlar $x$ som hypotenusa, och $x + 7 = 25$ saknar kvadraterna.
+
+**Svar:** $x^2 + 7^2 = 25^2$`,
+        },
+        {
+            level: 1,
+            question: `En kvadratisk kakelplatta har sidan 5,0 cm. Hur lång är plattans diagonal? Svara i cm.`,
+            answer: { value: 7.1, unit: 'cm' },
+            solution: `Diagonalen delar kvadraten i två rätvinkliga trianglar. Diagonalen $d$ är hypotenusa, och två av kvadratens sidor är kateter. Pythagoras sats ger
+
+$$ d^2 = 5{,}0^2 + 5{,}0^2 $$
+
+$$ d^2 = 25 + 25 = 50 $$
+
+$$ d = \\sqrt{50} \\approx 7{,}07 $$
+
+Sidan har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** 7,1 cm`,
+        },
+        {
+            level: 1,
+            question: `En snickare bygger en altan och vill kontrollera att ett hörn är rätt. Från hörnet mäter hon 60 cm längs den ena kanten och 80 cm längs den andra och sätter en markering vid varje mått. Hur långt ska det vara mellan de två markeringarna om hörnet är rätt? Svara i cm.`,
+            answer: { value: 100, unit: 'cm' },
+            solution: `Om hörnet är rätt bildar de två kanterna och sträckan $d$ mellan markeringarna en rätvinklig triangel. Kanterna är kateter och $d$ är hypotenusa:
+
+$$ d^2 = 60^2 + 80^2 $$
+
+$$ d^2 = 3\\,600 + 6\\,400 = 10\\,000 $$
+
+$$ d = \\sqrt{10\\,000} = 100 $$
+
+Omvändningen av Pythagoras sats gör metoden säker: mäter snickaren exakt 100 cm gäller $60^2 + 80^2 = 100^2$, och då är hörnet rätt. Mäter hon till exempel 99 cm är hörnet inte rätt.
+
+**Svar:** 100 cm`,
+        },
+        {
+            level: 2,
+            question: `En kartong har formen av ett rätblock med längden 120 cm, djupet 40 cm och höjden 30 cm. Hur lång är den längsta raka stav som får plats i kartongen? Svara i cm.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-24 44 296 112" width="433" height="164" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kartong formad som ett rätblock med längden 120 centimeter, djupet 40 centimeter och höjden 30 centimeter. En streckad linje går från det nedre främre vänstra hörnet till det övre bakre högra hörnet."><line x1="60" y1="98" x2="240" y2="98" stroke="#5d6470" stroke-width="1" stroke-dasharray="4 3"/><line x1="60" y1="98" x2="60" y2="53" stroke="#5d6470" stroke-width="1" stroke-dasharray="4 3"/><line x1="24" y1="120" x2="60" y2="98" stroke="#5d6470" stroke-width="1" stroke-dasharray="4 3"/><polygon points="24,75 60,53 240,53 204,75" fill="#e7d9bf" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><polygon points="204,120 240,98 240,53 204,75" fill="#d9c7a6" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><rect x="24" y="75" width="180" height="45" fill="#efe3cc" fill-opacity="0.55" stroke="#1f2530" stroke-width="1.6"/><line x1="24" y1="120" x2="240" y2="53" stroke="#2563c9" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="butt"/><line x1="30" y1="132" x2="198" y2="132" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="204,132 198,135 198,129" fill="#5d6470"/><polygon points="24,132 30,129 30,135" fill="#5d6470"/><line x1="24" y1="120" x2="24" y2="136" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="204" y1="120" x2="204" y2="136" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3"/><text x="114" y="148" font-size="13" text-anchor="middle" fill="#1f2530">120 cm</text><text x="18" y="102.5" font-size="13" text-anchor="end" fill="#1f2530">30 cm</text><text x="231" y="119" font-size="13" text-anchor="start" fill="#1f2530">40 cm</text></svg>`,
+            answer: { value: 130, unit: 'cm' },
+            solution: `Den längsta staven går från ett hörn till det motsatta hörnet, längs den streckade rymddiagonalen $D$. Vi använder Pythagoras sats två gånger.
+
+**Steg 1: diagonalen $d$ i botten.** Bottnen är en rektangel med sidorna 120 cm och 40 cm. Diagonalen är hypotenusa:
+
+$$ d^2 = 120^2 + 40^2 = 14\\,400 + 1\\,600 = 16\\,000 $$
+
+Vi behåller $d^2$ och drar inte roten, eftersom det är $d^2$ som behövs i nästa steg.
+
+**Steg 2: rymddiagonalen $D$.** Bottendiagonalen $d$ och den lodräta kanten 30 cm är kateter i en rätvinklig triangel, med rymddiagonalen som hypotenusa:
+
+$$ D^2 = d^2 + 30^2 = 16\\,000 + 900 = 16\\,900 $$
+
+$$ D = \\sqrt{16\\,900} = 130 $$
+
+Rimligt: rymddiagonalen är bara lite längre än kartongens längd, 120 cm, eftersom kartongen är långsmal.
+
+**Svar:** 130 cm`,
+        },
+        {
+            level: 2,
+            question: `En liksidig triangel har sidan 10 cm.<br>a) Bestäm triangelns höjd. Svara i cm.<br>b) Bestäm triangelns area. Svara i cm².`,
+            answer: { value: 8.7, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 8.7, unit: 'cm', etikett: '$h =$' },
+                { del: 'b', value: 43, unit: 'cm²', etikett: '$A =$' },
+            ],
+            solution: `**a)** Höjden mot en sida delar den liksidiga triangeln i två likadana rätvinkliga trianglar. I var och en är triangelns sida, 10 cm, hypotenusa, och kateterna är höjden $h$ och halva sidan, 5 cm:
+
+$$ h^2 + 5^2 = 10^2 $$
+
+$$ h^2 = 100 - 25 = 75 $$
+
+$$ h = \\sqrt{75} \\approx 8{,}66 $$
+
+**Svar:** 8,7 cm
+
+**b)** Arean av en triangel är basen gånger höjden delat med 2. Vi använder det exakta värdet $\\sqrt{75}$ för höjden, så att vi inte avrundar i ett mellanled:
+
+$$ A = \\dfrac{10 \\cdot \\sqrt{75}}{2} = 5\\sqrt{75} \\approx 43{,}3 $$
+
+Sidan har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** 43 cm²`,
+        },
+        {
+            level: 2,
+            question: `Två båtar lämnar en hamn samtidigt. Den ena kör rakt norrut med farten 12 km/h och den andra rakt österut med farten 16 km/h. Hur långt är det mellan båtarna efter 45 minuter? Svara i km.`,
+            answer: { value: 15, unit: 'km' },
+            solution: `45 minuter är 0,75 timmar. Sträckan är farten gånger tiden:
+
+$$ \\text{norrut: } 12 \\cdot 0{,}75 = 9 $$
+
+$$ \\text{österut: } 16 \\cdot 0{,}75 = 12 $$
+
+Norr och öster är vinkelräta riktningar, så båtarnas sträckor från hamnen är kateter i en rätvinklig triangel. Avståndet $s$ mellan båtarna är hypotenusa:
+
+$$ s^2 = 9^2 + 12^2 = 81 + 144 = 225 $$
+
+$$ s = \\sqrt{225} = 15 $$
+
+Rimligt: avståndet är längre än var och en av båtarnas sträckor men kortare än summan av dem, 21 km.
+
+**Svar:** 15 km`,
+        },
+        {
+            level: 2,
+            question: `Diagonalen i en rektangel är 26 cm. Den ena sidan är 14 cm längre än den andra. Bestäm rektangelns omkrets. Svara i cm.`,
+            answer: { value: 68, unit: 'cm' },
+            solution: `Kalla den kortare sidan $x$ cm. Då är den längre sidan $x + 14$ cm. Diagonalen delar rektangeln i två rätvinkliga trianglar med sidorna som kateter och diagonalen som hypotenusa:
+
+$$ x^2 + (x + 14)^2 = 26^2 $$
+
+Kvadreringsregeln ger
+
+$$ x^2 + x^2 + 28x + 196 = 676 $$
+
+$$ 2x^2 + 28x + 196 = 676 $$
+
+Vi subtraherar 676 från båda led:
+
+$$ 2x^2 + 28x - 480 = 0 $$
+
+Vi dividerar båda led med 2:
+
+$$ x^2 + 14x - 240 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = -7 \\pm \\sqrt{7^2 + 240} = -7 \\pm \\sqrt{289} = -7 \\pm 17 $$
+
+$$ x_1 = 10, \\qquad x_2 = -24 $$
+
+En sida kan inte vara negativ, så $x = 10$. Sidorna är 10 cm och 24 cm. Kontroll: $10^2 + 24^2 = 100 + 576 = 676 = 26^2$.
+
+Omkretsen är
+
+$$ 2 \\cdot 10 + 2 \\cdot 24 = 68 $$
+
+**Svar:** 68 cm`,
+        },
+        {
+            level: 2,
+            question: `En 5,0 m lång stege står lutad mot en lodrät vägg. Stegens fot står 1,4 m från väggen. Sedan glider foten ut så att den står 3,0 m från väggen. Hur mycket längre ned på väggen hamnar stegens topp? Svara i m.`,
+            answer: { value: 0.8, unit: 'm' },
+            solution: `Stegen, marken och väggen bildar en rätvinklig triangel där stegen är hypotenusa. Vi beräknar höjden till stegens topp före och efter.
+
+**Före:**
+
+$$ h_1^2 + 1{,}4^2 = 5{,}0^2 $$
+
+$$ h_1^2 = 25 - 1{,}96 = 23{,}04 $$
+
+$$ h_1 = \\sqrt{23{,}04} = 4{,}8 $$
+
+**Efter:**
+
+$$ h_2^2 + 3{,}0^2 = 5{,}0^2 $$
+
+$$ h_2^2 = 25 - 9 = 16 $$
+
+$$ h_2 = \\sqrt{16} = 4{,}0 $$
+
+Toppen sjunker
+
+$$ h_1 - h_2 = 4{,}8 - 4{,}0 = 0{,}80 $$
+
+Lägg märke till att foten flyttades 1,6 m men toppen bara 0,80 m: stegens båda ändar rör sig inte lika långt.
+
+**Svar:** 0,80 m`,
+        },
+        {
+            level: 2,
+            question: `En tv-skärm har formatet 16 : 9, vilket betyder att bredden och höjden förhåller sig som 16 till 9. Skärmens diagonal är 139,7 cm.<br>a) Bestäm skärmens bredd. Svara i hela cm.<br>b) Bestäm skärmens höjd. Svara i hela cm.`,
+            answer: { value: 122, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 122, unit: 'cm', etikett: 'Bredd:' },
+                { del: 'b', value: 68, unit: 'cm', etikett: 'Höjd:' },
+            ],
+            solution: `Bredden och höjden förhåller sig som 16 till 9. Därför kan vi skriva bredden som $16k$ cm och höjden som $9k$ cm, där $k$ är ett positivt tal som vi ska bestämma.
+
+Diagonalen delar skärmen i två rätvinkliga trianglar. Bredden och höjden är kateter och diagonalen är hypotenusa. Pythagoras sats ger
+
+$$ (16k)^2 + (9k)^2 = 139{,}7^2 $$
+
+$$ 256k^2 + 81k^2 = 19\\,516{,}09 $$
+
+$$ 337k^2 = 19\\,516{,}09 $$
+
+Vi dividerar båda led med 337:
+
+$$ k^2 = \\dfrac{19\\,516{,}09}{337} $$
+
+$$ k = \\sqrt{\\dfrac{19\\,516{,}09}{337}} \\approx 7{,}6099 $$
+
+Vi bortser från den negativa roten, eftersom $k$ är positivt.
+
+**a)** Bredden är
+
+$$ 16k \\approx 16 \\cdot 7{,}6099 \\approx 121{,}76 $$
+
+**Svar:** 122 cm
+
+**b)** Höjden är
+
+$$ 9k \\approx 9 \\cdot 7{,}6099 \\approx 68{,}49 $$
+
+Rimligt: med de avrundade måtten blir $122^2 + 68^2 = 19\\,508$, mycket nära $139{,}7^2 \\approx 19\\,516$.
+
+**Svar:** 68 cm`,
+        },
+        {
+            level: 3,
+            question: `Talen $a$, $b$ och $c$ bildas av två positiva heltal $m$ och $n$, där $m > n$, enligt
+
+$$ a = m^2 - n^2, \\qquad b = 2mn, \\qquad c = m^2 + n^2 $$
+
+a) Visa att en triangel med sidorna $a$, $b$ och $c$ alltid är rätvinklig.<br>b) Välj $m = 7$ och $n = 4$. Bestäm triangelns sidor.<br>c) Formeln ger flera olika trianglar där en av kateterna är 24. Bestäm alla dessa trianglar.`,
+            answer: { value: 65, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 33, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 56, unit: '', etikett: '$b =$' },
+                { del: 'b', value: 65, unit: '', etikett: '$c =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Först kontrollerar vi att det finns en triangel och vilken sida som är längst.
+
+- Eftersom $m > n > 0$ är $a = m^2 - n^2 > 0$, så alla tre talen är positiva.
+- $c - b = m^2 - 2mn + n^2 = (m - n)^2 > 0$ och $c - a = 2n^2 > 0$. Alltså är $c$ den längsta sidan.
+- $a + b - c = 2mn - 2n^2 = 2n(m - n) > 0$, så de två kortare sidorna är tillsammans längre än den längsta, och triangeln kan bildas.
+
+Sedan beräknar vi $a^2 + b^2$ med kvadreringsregeln:
+
+$$ \\text{VL} = a^2 + b^2 = (m^2 - n^2)^2 + (2mn)^2 = m^4 - 2m^2n^2 + n^4 + 4m^2n^2 $$
+
+$$ = m^4 + 2m^2n^2 + n^4 = (m^2 + n^2)^2 $$
+
+$$ \\text{HL} = c^2 = (m^2 + n^2)^2 $$
+
+VL = HL för alla $m > n > 0$. Omvändningen av Pythagoras sats säger att en triangel där $a^2 + b^2 = c^2$ är rätvinklig, med den räta vinkeln mitt emot $c$. Alltså är triangeln alltid rätvinklig.
+
+**b)**
+
+$$ a = 7^2 - 4^2 = 49 - 16 = 33 $$
+
+$$ b = 2 \\cdot 7 \\cdot 4 = 56 $$
+
+$$ c = 7^2 + 4^2 = 49 + 16 = 65 $$
+
+Kontroll: $33^2 + 56^2 = 1\\,089 + 3\\,136 = 4\\,225 = 65^2$.
+
+**Svar:** $a = 33$, $b = 56$ och $c = 65$
+
+**c)** Kateterna är $a = m^2 - n^2$ och $b = 2mn$. Vi undersöker de två fallen var för sig.
+
+**Fall 1: $b = 24$.** Då är $2mn = 24$, alltså $mn = 12$. Med positiva heltal och $m > n$ finns tre möjligheter:
+
+| $m$ | $n$ | $a = m^2 - n^2$ | $b = 2mn$ | $c = m^2 + n^2$ |
+|---|---|---|---|---|
+| 12 | 1 | 143 | 24 | 145 |
+| 6 | 2 | 32 | 24 | 40 |
+| 4 | 3 | 7 | 24 | 25 |
+
+**Fall 2: $a = 24$.** Konjugatregeln ger $m^2 - n^2 = (m - n)(m + n) = 24$. Här är $m + n > m - n > 0$. Summan av de två faktorerna är $(m - n) + (m + n) = 2m$, som är jämn, så faktorerna är antingen båda jämna eller båda udda. Produkten 24 är jämn, så båda är jämna. De uppdelningar av 24 i två jämna faktorer där den första är mindre är $2 \\cdot 12$ och $4 \\cdot 6$:
+
+- $m - n = 2$ och $m + n = 12$ ger $m = 7$ och $n = 5$, alltså sidorna 24, 70 och 74.
+- $m - n = 4$ och $m + n = 6$ ger $m = 5$ och $n = 1$, alltså sidorna 24, 10 och 26.
+
+Uppdelningarna $1 \\cdot 24$ och $3 \\cdot 8$ har en udda faktor och ger inga heltal $m$ och $n$.
+
+Formeln ger alltså fem trianglar. Lägg märke till att den inte ger alla rätvinkliga trianglar med heltalssidor: triangeln med sidorna 18, 24 och 30 finns inte bland dem.
+
+**Svar:** Fem trianglar, med sidorna 7, 24, 25; 10, 24, 26; 24, 32, 40; 24, 70, 74 och 24, 143, 145.`,
+        },
+        {
+            level: 3,
+            question: `Från toppen av ett utsiktstorn ser man ut över havet. Tornets topp ligger $h$ meter över havsytan, och $s$ är avståndet från tornets topp till horisonten. Jordens radie är $R = 6\\,371\\ \\mathrm{km}$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="4 40 236 232" width="407" height="401" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel som föreställer jorden med radien R. Uppe på cirkeln står ett torn med höjden h. En rät linje med längden s går från tornets topp till en punkt på cirkeln där linjen precis nuddar jordytan, horisonten. Figuren är inte skalenlig."><circle cx="100" cy="180" r="90" fill="none" stroke="#1f2530" stroke-width="1.8"/><line x1="100" y1="180" x2="100" y2="90" stroke="#5d6470" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="100" cy="180" r="2.6" fill="#1f2530"/><text x="106" y="196" font-size="11" text-anchor="middle" fill="#5d6470">Jordens medelpunkt</text><text x="93" y="140" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">R</tspan></text><rect x="97" y="50" width="6" height="40" fill="#5d6470"/><text x="92" y="75" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">h</tspan></text><line x1="100" y1="50" x2="188.5" y2="142.2" stroke="#2563c9" stroke-width="1.8" stroke-linecap="butt"/><circle cx="164.9" cy="117.7" r="2.6" fill="#2563c9"/><text x="138.5" y="77.8" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan></text><text x="174.9" y="115.7" font-size="11" text-anchor="start" fill="#5d6470">Horisonten</text><text x="210" y="266" font-size="11" text-anchor="end" fill="#5d6470">Ej skalenlig</text></svg>
+
+a) Hur långt bort ligger horisonten om $h = 50\\ \\mathrm{m}$? Svara i km.<br>b) Hur många gånger högre måste tornet vara för att horisonten ska ligga dubbelt så långt bort? Motivera ditt svar.`,
+            answer: { value: 25, unit: 'km' },
+            delsvar: [
+                { del: 'a', value: 25, unit: 'km', etikett: '$s \\approx$' },
+                { del: 'b', value: 4, unit: 'gånger', etikett: '' },
+            ],
+            solution: `**a)** Synlinjen till horisonten nuddar jordytan precis i en punkt, så den är en tangent till cirkeln. En tangent är vinkelrät mot radien i tangeringspunkten. Därför bildar jordens medelpunkt, horisontpunkten och tornets topp en rätvinklig triangel med kateterna $R$ och $s$ och hypotenusan $R + h$:
+
+$$ s^2 + R^2 = (R + h)^2 $$
+
+$$ s^2 = (R + h)^2 - R^2 = R^2 + 2Rh + h^2 - R^2 = 2Rh + h^2 $$
+
+Vi räknar i meter: $R = 6\\,371\\,000\\ \\mathrm{m}$ och $h = 50\\ \\mathrm{m}$.
+
+$$ s^2 = 2 \\cdot 6\\,371\\,000 \\cdot 50 + 50^2 = 637\\,100\\,000 + 2\\,500 = 637\\,102\\,500 $$
+
+$$ s = \\sqrt{637\\,102\\,500} \\approx 25\\,241 $$
+
+Det är cirka 25 km. Rimligt: från en hög klippa ser man ett par mil ut över havet.
+
+**Svar:** Cirka 25 km
+
+**b)** I $s^2 = 2Rh + h^2$ är termen $h^2$ försumbar, eftersom tornet är mycket lågt jämfört med jordens radie: i a) var $h^2 = 2\\,500$ medan $2Rh = 637\\,100\\,000$. Alltså gäller med mycket god noggrannhet
+
+$$ s^2 \\approx 2Rh $$
+
+Ska $s$ bli dubbelt så stort blir $s^2$ fyra gånger så stort, och eftersom $s^2$ är proportionellt mot $h$ måste även $h$ bli fyra gånger så stort.
+
+Kontroll med tal: horisonten på avståndet $2 \\cdot 25\\,241 = 50\\,482\\ \\mathrm{m}$ kräver höjden $h \\approx 200\\ \\mathrm{m}$, alltså fyra gånger 50 m.
+
+**Svar:** Ungefär 4 gånger så högt, eftersom avståndet till horisonten växer som roten ur höjden.`,
+        },
+        {
+            level: 3,
+            question: `Två cirklar med radierna 9 cm och 4 cm vilar på en rät linje och tangerar varandra, som i figuren. Den stora cirkeln tangerar linjen i punkten A och den lilla i punkten B.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="4 16 238 184" width="348" height="269" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två cirklar med radierna 9 centimeter och 4 centimeter står på en vågrät linje och nuddar varandra. Den stora cirkeln nuddar linjen i punkten A och den lilla i punkten B."><line x1="10" y1="170" x2="236" y2="170" stroke="#1f2530" stroke-width="1.8"/><circle cx="84" cy="98" r="72" fill="none" stroke="#1f2530" stroke-width="1.8"/><circle cx="180" cy="138" r="32" fill="none" stroke="#1f2530" stroke-width="1.8"/><circle cx="84" cy="98" r="2.4" fill="#1f2530"/><circle cx="180" cy="138" r="2.4" fill="#1f2530"/><line x1="84" y1="98" x2="36" y2="44.3" stroke="#1f2530" stroke-width="1.2"/><line x1="180" y1="138" x2="202.3" y2="115" stroke="#1f2530" stroke-width="1.2"/><text x="72" y="73.2" font-size="13" text-anchor="start" fill="#1f2530">9 cm</text><text x="182" y="155" font-size="13" text-anchor="middle" fill="#1f2530">4 cm</text><circle cx="84" cy="170" r="2.6" fill="#2563c9"/><circle cx="180" cy="170" r="2.6" fill="#2563c9"/><text x="84" y="186" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="180" y="186" font-size="13" text-anchor="middle" fill="#1f2530">B</text></svg>
+
+a) Bestäm avståndet mellan A och B. Svara i cm.<br>b) Visa att avståndet mellan A och B är $2\\sqrt{Rr}$ för två cirklar med radierna $R$ och $r$ som ligger på samma sätt.`,
+            answer: { value: 12, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 12, unit: 'cm', etikett: '$AB =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Tre insikter öppnar problemet.
+
+- En radie till en tangeringspunkt är vinkelrät mot tangenten. Radierna till A och B är alltså lodräta, och medelpunkterna ligger 9 cm respektive 4 cm ovanför linjen, rakt ovanför A och B.
+- När två cirklar tangerar varandra ligger tangeringspunkten på linjen mellan medelpunkterna. Avståndet mellan medelpunkterna är därför $9 + 4 = 13$ cm.
+- Dra en vågrät hjälplinje från den lilla cirkelns medelpunkt till den stora cirkelns lodräta radie. Då bildas en rätvinklig triangel där den vågräta kateten är lika lång som AB, den lodräta kateten är $9 - 4 = 5$ cm och hypotenusan är 13 cm.
+
+Pythagoras sats ger
+
+$$ AB^2 + 5^2 = 13^2 $$
+
+$$ AB^2 = 169 - 25 = 144 $$
+
+$$ AB = \\sqrt{144} = 12 $$
+
+**Svar:** 12 cm
+
+**b)** Samma hjälptriangel har nu den lodräta kateten $R - r$ och hypotenusan $R + r$. Kalla $AB = x$:
+
+$$ x^2 + (R - r)^2 = (R + r)^2 $$
+
+$$ x^2 = (R + r)^2 - (R - r)^2 = R^2 + 2Rr + r^2 - (R^2 - 2Rr + r^2) = 4Rr $$
+
+Eftersom $x > 0$ är
+
+$$ x = \\sqrt{4Rr} = 2\\sqrt{Rr} $$
+
+vilket skulle visas. Kontroll med a): $2\\sqrt{9 \\cdot 4} = 2 \\cdot 6 = 12$.`,
+        },
+        {
+            level: 3,
+            question: `Ett 51 m långt rep är fäst vid marken i två pålar som står 50 m isär. Repet lyfts i mitten så att det bildar två raka, lika långa delar, som i figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="4 60 292 98" width="427" height="143" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett rep är fäst i två pålar som står 50 meter isär. Repet är 51 meter långt och lyfts upp i mitten så att det bildar två raka delar."><rect x="10" y="110" width="280" height="8" fill="#d9cdb6"/><line x1="10" y1="110" x2="290" y2="110" stroke="#1f2530" stroke-width="1.4"/><rect x="27" y="96" width="6" height="22" fill="#7a5a3a"/><rect x="267" y="96" width="6" height="22" fill="#7a5a3a"/><polyline points="33,109 150,84 267,109" fill="none" stroke="#c8324a" stroke-width="2" stroke-linejoin="round"/><circle cx="150" cy="84" r="2.6" fill="#c8324a"/><line x1="36" y1="132" x2="264" y2="132" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="270,132 264,135 264,129" fill="#5d6470"/><polygon points="30,132 36,129 36,135" fill="#5d6470"/><line x1="30" y1="118" x2="30" y2="136" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="270" y1="118" x2="270" y2="136" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3"/><text x="150" y="148" font-size="13" text-anchor="middle" fill="#1f2530">50 m</text><text x="70" y="77" font-size="12" text-anchor="start" fill="#c8324a">Repet 51 m</text></svg>
+
+a) Hur högt kan repets mitt lyftas? Svara i m.<br>b) Ett annat rep är 1,0 m längre än avståndet 1 000 m mellan sina pålar. Hur högt kan det lyftas i mitten? Svara i m.<br>c) Förklara varför en så liten förlängning av repet ger en så stor höjd.`,
+            answer: { value: 5.0, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 5.0, unit: 'm', etikett: '$h =$' },
+                { del: 'b', value: 22, unit: 'm', etikett: '$h =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Lodlinjen från repets mitt ned till marken delar figuren i två likadana rätvinkliga trianglar. I var och en är halva repet, 25,5 m, hypotenusa, och kateterna är halva avståndet, 25 m, och höjden $h$:
+
+$$ h^2 + 25^2 = 25{,}5^2 $$
+
+$$ h^2 = 650{,}25 - 625 = 25{,}25 $$
+
+$$ h = \\sqrt{25{,}25} \\approx 5{,}02 $$
+
+**Svar:** 5,0 m
+
+**b)** Nu är halva repet 500,5 m och halva avståndet 500 m:
+
+$$ h^2 = 500{,}5^2 - 500^2 = 250\\,500{,}25 - 250\\,000 = 500{,}25 $$
+
+$$ h = \\sqrt{500{,}25} \\approx 22{,}4 $$
+
+Förlängningen 1,0 m har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** 22 m
+
+**c)** Låt avståndet mellan pålarna vara $L$ och förlängningen $\\Delta$. Då är halva repet $\\dfrac{L + \\Delta}{2}$ och
+
+$$ h^2 = \\left(\\frac{L + \\Delta}{2}\\right)^2 - \\left(\\frac{L}{2}\\right)^2 = \\frac{L^2 + 2L\\Delta + \\Delta^2 - L^2}{4} = \\frac{L\\Delta}{2} + \\frac{\\Delta^2}{4} $$
+
+Höjden i kvadrat beror alltså på produkten $L \\cdot \\Delta$. En liten förlängning multipliceras med det stora avståndet $L$, så $h^2$ blir stort. Med $L = 1\\,000$ och $\\Delta = 1$ blir $h^2 \\approx 500$ fast förlängningen bara är en tusendel av längden.
+
+Geometriskt: triangeln är mycket flack. Hypotenusan och den långa kateten är nästan lika långa, men skillnaden mellan deras kvadrater är skillnaden gånger summan, $(c - b)(c + b)$, och summan är stor.
+
+**Svar:** Höjden i kvadrat är ungefär $\\dfrac{L\\Delta}{2}$, så den lilla förlängningen multipliceras med det stora avståndet mellan pålarna.`,
+        },
+        {
+            level: 3,
+            question: `Undersök rätvinkliga trianglar vars sidor bildar en följd med samma skillnad mellan varje sida.<br>a) Bestäm alla rätvinkliga trianglar där sidorna är tre på varandra följande heltal.<br>b) Sidorna i en rätvinklig triangel är $x$, $x + d$ och $x + 2d$, där $d > 0$. Visa att sidorna alltid förhåller sig som $3 : 4 : 5$.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: 'kortaste sidan' },
+                { del: 'a', value: 4, unit: '', etikett: 'mellersta sidan' },
+                { del: 'a', value: 5, unit: '', etikett: 'längsta sidan' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kalla sidorna $n$, $n + 1$ och $n + 2$, där $n$ är ett positivt heltal. Den längsta sidan, $n + 2$, måste vara hypotenusa. Pythagoras sats ger
+
+$$ n^2 + (n + 1)^2 = (n + 2)^2 $$
+
+Kvadreringsregeln ger
+
+$$ n^2 + n^2 + 2n + 1 = n^2 + 4n + 4 $$
+
+Vi subtraherar $n^2 + 4n + 4$ från båda led:
+
+$$ n^2 - 2n - 3 = 0 $$
+
+*pq*-formeln ger
+
+$$ n = 1 \\pm \\sqrt{1 + 3} = 1 \\pm 2 $$
+
+$$ n_1 = 3, \\qquad n_2 = -1 $$
+
+En sida kan inte vara negativ, så $n = 3$. Ekvationen har inga fler lösningar, så det finns bara en sådan triangel. Kontroll: $3^2 + 4^2 = 9 + 16 = 25 = 5^2$.
+
+**Svar:** Det finns bara en sådan triangel, med sidorna 3, 4 och 5.
+
+**b)** Den längsta sidan, $x + 2d$, är hypotenusa:
+
+$$ x^2 + (x + d)^2 = (x + 2d)^2 $$
+
+$$ x^2 + x^2 + 2dx + d^2 = x^2 + 4dx + 4d^2 $$
+
+Vi subtraherar $x^2 + 4dx + 4d^2$ från båda led:
+
+$$ x^2 - 2dx - 3d^2 = 0 $$
+
+*pq*-formeln ger
+
+$$ x = d \\pm \\sqrt{d^2 + 3d^2} = d \\pm \\sqrt{4d^2} = d \\pm 2d $$
+
+Eftersom $d > 0$ är $x = -d$ negativ och förkastas. Alltså är $x = 3d$, och sidorna är
+
+$$ 3d, \\quad 4d, \\quad 5d $$
+
+De förhåller sig som $3 : 4 : 5$ oavsett värdet på $d$, vilket skulle visas. Med $d = 1$ får vi triangeln i a).`,
+        },
+        {
+            level: 3,
+            question: `På varje sida i en rätvinklig triangel ritas en halvcirkel utåt, som i figuren. Halvcirklarnas areor är $A_1$, $A_2$ och $A_3$. Vilket påstående är sant?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="42 46 162 160" width="237" height="234" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med kateterna a och b och hypotenusan c. På varje sida är en halvcirkel ritad utåt. Halvcirklarnas areor är A1 på sidan a, A2 på sidan b och A3 på hypotenusan c."><path d="M 86 78 A 36 36 0 0 0 86 150" fill="none" stroke="#1f2530" stroke-width="1.6"/><path d="M 86 150 A 48 48 0 0 0 182 150" fill="none" stroke="#1f2530" stroke-width="1.6"/><path d="M 86 78 A 60 60 0 0 1 182 150" fill="none" stroke="#1f2530" stroke-width="1.6"/><polygon points="86,78 86,150 182,150" fill="none" stroke="#1f2530" stroke-width="1.9" stroke-linejoin="round"/><polyline points="86,142 94,142 94,150" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="64" y="119" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan><tspan font-size="10" dy="3">1</tspan></text><text x="134" y="182" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan><tspan font-size="10" dy="3">2</tspan></text><text x="150" y="84" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan><tspan font-size="10" dy="3">3</tspan></text><text x="92" y="118" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="150" y="144" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="124" y="131" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">c</tspan></text></svg>`,
+            choices: [
+                `$A_1 + A_2 > A_3$ för alla rätvinkliga trianglar`,
+                `$A_1 + A_2 = A_3$ bara om triangeln är likbent`,
+                `Sambandet beror på hur långa sidorna är`,
+                `$A_1 + A_2 = A_3$ för alla rätvinkliga trianglar`,
+            ],
+            correct: 3,
+            solution: `En halvcirkel med diametern $d$ har radien $\\dfrac{d}{2}$ och arean
+
+$$ \\frac{1}{2} \\cdot \\pi \\cdot \\left(\\frac{d}{2}\\right)^2 = \\frac{\\pi d^2}{8} $$
+
+Halvcirklarnas diametrar är triangelns sidor $a$, $b$ och $c$:
+
+$$ A_1 = \\frac{\\pi a^2}{8}, \\qquad A_2 = \\frac{\\pi b^2}{8}, \\qquad A_3 = \\frac{\\pi c^2}{8} $$
+
+Då är
+
+$$ A_1 + A_2 = \\frac{\\pi a^2}{8} + \\frac{\\pi b^2}{8} = \\frac{\\pi (a^2 + b^2)}{8} $$
+
+Triangeln är rätvinklig, så Pythagoras sats ger $a^2 + b^2 = c^2$:
+
+$$ A_1 + A_2 = \\frac{\\pi c^2}{8} = A_3 $$
+
+Resonemanget använder bara Pythagoras sats och gäller därför för alla rätvinkliga trianglar, inte bara likbenta. Samma sak gäller för vilka likformiga figurer som helst på sidorna (kvadrater, liksidiga trianglar), eftersom arean alltid är en konstant gånger sidan i kvadrat.
+
+**Svar:** $A_1 + A_2 = A_3$ för alla rätvinkliga trianglar`,
+        },
+        {
+            level: 3,
+            question: `Kvadraten ABCD har sidan $s$. En cirkel går genom hörnen A och B och tangerar sidan CD, som i figuren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="14 10 196 206" width="286" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadrat ABCD med sidan s, där A och B är de nedre hörnen och C och D de övre. En cirkel går genom A och B och nuddar den övre sidan CD. Cirkeln sticker ut utanför kvadraten till vänster, till höger och nedtill."><rect x="40" y="30" width="144" height="144" fill="none" stroke="#1f2530" stroke-width="1.8"/><circle cx="112" cy="120" r="90" fill="none" stroke="#2563c9" stroke-width="1.8"/><circle cx="40" cy="174" r="2.6" fill="#1f2530"/><circle cx="184" cy="174" r="2.6" fill="#1f2530"/><text x="36" y="190" font-size="13" text-anchor="end" fill="#1f2530">A</text><text x="188" y="190" font-size="13" text-anchor="start" fill="#1f2530">B</text><text x="190" y="27" font-size="13" text-anchor="start" fill="#1f2530">C</text><text x="34" y="27" font-size="13" text-anchor="end" fill="#1f2530">D</text><text x="76" y="24" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">s</tspan></text></svg>
+
+a) Bestäm cirkelns radie när $s = 8{,}0\\ \\mathrm{cm}$. Svara i cm.<br>b) Bestäm cirkelns radie uttryckt i $s$.`,
+            answer: { value: 5.0, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 5.0, unit: 'cm', etikett: '$r =$' },
+                { del: 'b' },
+            ],
+            solution: `Vi löser problemet först för en godtycklig sida $s$, eftersom a) sedan bara är en insättning. Kalla cirkelns radie $r$ och dess medelpunkt O. Låt N vara mittpunkten på AB och M mittpunkten på CD.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="14 10 196 206" width="286" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kvadraten ABCD med cirkeln. Medelpunkten O ligger på den lodräta linjen mellan mittpunkten N på AB och mittpunkten M på CD. Sträckan OM är r, sträckan ON är s minus r, sträckan AN är s delat med 2 och sträckan OA är r. Triangeln ONA är rätvinklig vid N."><rect x="40" y="30" width="144" height="144" fill="none" stroke="#1f2530" stroke-width="1.8"/><circle cx="112" cy="120" r="90" fill="none" stroke="#2563c9" stroke-width="1.2" stroke-opacity="0.45"/><line x1="112" y1="30" x2="112" y2="174" stroke="#5d6470" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="112" y1="120" x2="40" y2="174" stroke="#2563c9" stroke-width="1.8" stroke-linecap="butt"/><line x1="112" y1="120" x2="112" y2="174" stroke="#2563c9" stroke-width="1.8" stroke-linecap="butt"/><line x1="40" y1="174" x2="112" y2="174" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><polyline points="104,174 104,166 112,166" fill="none" stroke="#1f2530" stroke-width="1.1"/><circle cx="112" cy="120" r="2.6" fill="#1f2530"/><circle cx="112" cy="30" r="2.6" fill="#1f2530"/><circle cx="112" cy="174" r="2.6" fill="#1f2530"/><circle cx="40" cy="174" r="2.6" fill="#1f2530"/><circle cx="184" cy="174" r="2.6" fill="#1f2530"/><text x="36" y="190" font-size="13" text-anchor="end" fill="#1f2530">A</text><text x="188" y="190" font-size="13" text-anchor="start" fill="#1f2530">B</text><text x="190" y="27" font-size="13" text-anchor="start" fill="#1f2530">C</text><text x="34" y="27" font-size="13" text-anchor="end" fill="#1f2530">D</text><text x="112" y="23" font-size="13" text-anchor="middle" fill="#1f2530">M</text><text x="112" y="191" font-size="13" text-anchor="middle" fill="#1f2530">N</text><text x="119" y="118" font-size="13" text-anchor="start" fill="#1f2530">O</text><text x="118" y="80" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">r</tspan></text><text x="67" y="141" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">r</tspan></text><text x="118" y="152" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> − <tspan font-style="italic">r</tspan></text><text x="76" y="190" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">s</tspan>/2</text></svg>
+
+**Var ligger medelpunkten?** Medelpunkten ligger lika långt från A och B, eftersom båda punkterna ligger på cirkeln. Alltså ligger O på mittpunktsnormalen till AB, som är den lodräta linjen genom N och M. Cirkeln tangerar CD, och en radie till en tangeringspunkt är vinkelrät mot tangenten. Radien till tangeringspunkten är alltså lodrät, och eftersom O ligger på linjen MN är tangeringspunkten M.
+
+**En rätvinklig hjälptriangel.** Sträckan MN är lika lång som kvadratens sida, $s$. Eftersom $OM = r$ (en radie) är $ON = s - r$. Triangeln ONA är rätvinklig vid N, med kateterna $ON = s - r$ och $AN = \\dfrac{s}{2}$ och hypotenusan $OA = r$ (också en radie). Pythagoras sats ger
+
+$$ \\left(\\frac{s}{2}\\right)^2 + (s - r)^2 = r^2 $$
+
+$$ \\frac{s^2}{4} + s^2 - 2sr + r^2 = r^2 $$
+
+Vi subtraherar $r^2$ från båda led:
+
+$$ \\frac{5s^2}{4} - 2sr = 0 $$
+
+Vi adderar $2sr$ till båda led:
+
+$$ \\frac{5s^2}{4} = 2sr $$
+
+Vi dividerar båda led med $2s$, som är positivt:
+
+$$ r = \\frac{5s}{8} $$
+
+Eftersom $r = \\dfrac{5s}{8}$ är mindre än $s$ ligger medelpunkten innanför kvadraten, ovanför AB, som vi förutsatte när vi skrev $ON = s - r$. Resultatet stämmer också med figuren: $r$ är större än $\\dfrac{s}{2}$, så cirkeln sticker ut utanför kvadratens sidor.
+
+**a)** Med $s = 8{,}0$:
+
+$$ r = \\frac{5 \\cdot 8{,}0}{8} = 5{,}0 $$
+
+Kontroll: $ON = 8{,}0 - 5{,}0 = 3{,}0$ och $AN = 4{,}0$, och $3{,}0^2 + 4{,}0^2 = 25 = 5{,}0^2$.
+
+**Svar:** 5,0 cm
+
+**b)** Härledningen ovan gäller för varje värde på $s$.
+
+**Svar:** $r = \\dfrac{5s}{8}$`,
         },
     ],
 
@@ -142226,7 +144623,7 @@ $$ d = \\sqrt{(4 - 1)^2 + (6 - 2)^2} = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5 $$
                 `(5, 5)`,
             ],
             correct: 3,
-            solution: `Mittpunktsformeln — medelvärdet av koordinaterna:
+            solution: `Mittpunktsformeln, medelvärdet av koordinaterna:
 
 $$ (x_m, y_m) = \\left( \\frac{2 + 8}{2},\\ \\frac{3 + 7}{2} \\right) = (5, 5) $$
 
@@ -142250,17 +144647,17 @@ $$ d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Bestäm avståndet mellan punkterna (−2, 5) och (4, −3). Svara i längdenheter.`,
             answer: { value: 10, unit: 'l.e.' },
-            solution: `Avståndsformeln — håll ordning på tecknen:
+            solution: `Avståndsformeln. Håll ordning på tecknen:
 
 $$ d = \\sqrt{(4 - (-2))^2 + ((-3) - 5)^2} = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10 $$
 
 **Svar:** 10 l.e.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Bestäm mittpunkten mellan punkterna (−3, −5) och (7, −1).`,
             choices: [
                 `(4, −6)`,
@@ -142277,10 +144674,10 @@ $$ (x_m, y_m) = \\left( \\frac{-3 + 7}{2},\\ \\frac{-5 + (-1)}{2} \\right) = \\l
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Punkten $(5, y)$ ligger på avståndet 13 l.e. från punkten (0, 1), och $y > 0$. Bestäm $y$.`,
             answer: { value: 13, unit: '' },
-            solution: `Nyckelinsikten: avståndsformeln kan användas baklänges — sätt in det kända avståndet och lös ekvationen.
+            solution: `Nyckelinsikten: avståndsformeln kan användas baklänges. Sätt in det kända avståndet och lös ekvationen.
 
 $$ \\sqrt{(5 - 0)^2 + (y - 1)^2} = 13 $$
 
@@ -142295,6 +144692,580 @@ $$ y_1 = 13 \\qquad y_2 = -11 $$
 Villkoret $y > 0$ ger $y = 13$.
 
 **Svar:** $y = 13$`,
+        },
+        {
+            level: 1,
+            question: `Bestäm avståndet mellan punkterna $(-2, 1)$ och $(3, 13)$. Svara i längdenheter.`,
+            answer: { value: 13, unit: 'l.e.' },
+            solution: `Vi använder avståndsformeln med $x_1 = -2$, $y_1 = 1$, $x_2 = 3$ och $y_2 = 13$:
+
+$$ d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} $$
+
+$$ d = \\sqrt{(3 - (-2))^2 + (13 - 1)^2} = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13 $$
+
+**Svar:** 13 l.e.`,
+        },
+        {
+            level: 1,
+            question: `Punkterna $A$ och $B$ är markerade i koordinatsystemet.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="14 6 316 256" width="462" height="374" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med rutnät där två punkter A och B är markerade. A ligger i tredje kvadranten och B i första kvadranten."><line x1="40" y1="30" x2="40" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="30" x2="66" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="92" y1="30" x2="92" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118" y1="30" x2="118" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="30" x2="144" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170" y1="30" x2="170" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="196" y1="30" x2="196" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="222" y1="30" x2="222" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="248" y1="30" x2="248" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="274" y1="30" x2="274" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300" y1="30" x2="300" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="238" x2="300" y2="238" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="212" x2="300" y2="212" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="186" x2="300" y2="186" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="160" x2="300" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="134" x2="300" y2="134" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="108" x2="300" y2="108" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="82" x2="300" y2="82" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="56" x2="300" y2="56" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="30" x2="300" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="160" x2="310" y2="160" stroke="#1f2530" stroke-width="1.5"/><polygon points="318,160 309,155.5 309,164.5" fill="#1f2530"/><line x1="170" y1="238" x2="170" y2="20" stroke="#1f2530" stroke-width="1.5"/><polygon points="170,12 165.5,21 174.5,21" fill="#1f2530"/><text x="318" y="177" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="179" y="19" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="40" y="175" font-size="11" text-anchor="middle" fill="#1f2530">−5</text><text x="66" y="175" font-size="11" text-anchor="middle" fill="#1f2530">−4</text><text x="92" y="175" font-size="11" text-anchor="middle" fill="#1f2530">−3</text><text x="118" y="175" font-size="11" text-anchor="middle" fill="#1f2530">−2</text><text x="144" y="175" font-size="11" text-anchor="middle" fill="#1f2530">−1</text><text x="196" y="175" font-size="11" text-anchor="middle" fill="#1f2530">1</text><text x="222" y="175" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="248" y="175" font-size="11" text-anchor="middle" fill="#1f2530">3</text><text x="274" y="175" font-size="11" text-anchor="middle" fill="#1f2530">4</text><text x="300" y="175" font-size="11" text-anchor="middle" fill="#1f2530">5</text><text x="165" y="242" font-size="11" text-anchor="end" fill="#1f2530">−3</text><text x="165" y="216" font-size="11" text-anchor="end" fill="#1f2530">−2</text><text x="165" y="190" font-size="11" text-anchor="end" fill="#1f2530">−1</text><text x="165" y="138" font-size="11" text-anchor="end" fill="#1f2530">1</text><text x="165" y="112" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="165" y="86" font-size="11" text-anchor="end" fill="#1f2530">3</text><text x="165" y="60" font-size="11" text-anchor="end" fill="#1f2530">4</text><text x="165" y="34" font-size="11" text-anchor="end" fill="#1f2530">5</text><text x="165" y="175" font-size="11" text-anchor="end" fill="#1f2530">0</text><circle cx="66" cy="212" r="3.2" fill="#1f2530"/><circle cx="248" cy="56" r="3.2" fill="#1f2530"/><text x="53" y="204" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="261" y="48" font-size="13" text-anchor="middle" fill="#1f2530">B</text></svg>
+
+Bestäm<br>a) avståndet mellan $A$ och $B$, exakt och avrundat till en decimal<br>b) mittpunkten på sträckan $AB$.`,
+            answer: { value: 9.2, unit: 'l.e.' },
+            delsvar: [
+                { del: 'a', value: 9.2, unit: 'l.e.', tol: 0.01, etikett: 'avstånd' },
+                { del: 'b', value: -0.5, unit: '', etikett: '$x_m =$' },
+                { del: 'b', value: 1, unit: '', etikett: '$y_m =$' },
+            ],
+            solution: `I figuren läser vi av $A = (-4, -2)$ och $B = (3, 4)$.
+
+**a)** Avståndsformeln med $x_1 = -4$, $y_1 = -2$, $x_2 = 3$ och $y_2 = 4$:
+
+$$ d = \\sqrt{(3 - (-4))^2 + (4 - (-2))^2} = \\sqrt{7^2 + 6^2} = \\sqrt{49 + 36} = \\sqrt{85} \\approx 9{,}2 $$
+
+Kontroll i figuren: från $A$ till $B$ är det 7 rutor åt höger och 6 rutor uppåt, precis kateterna ovan.
+
+**Svar:** $\\sqrt{85}$ l.e. ≈ 9,2 l.e.
+
+**b)** Mittpunkten är medelvärdet av koordinaterna:
+
+$$ (x_m, y_m) = \\left( \\frac{-4 + 3}{2},\\ \\frac{-2 + 4}{2} \\right) = \\left( \\frac{-1}{2},\\ \\frac{2}{2} \\right) = (-0{,}5;\\ 1) $$
+
+**Svar:** $(-0{,}5;\\ 1)$`,
+        },
+        {
+            level: 1,
+            question: `Vilket uttryck ger avståndet mellan punkterna $(3, -2)$ och $(-1, 5)$?`,
+            choices: [
+                `$\\sqrt{(-1 - 3)^2 + (5 - 2)^2}$`,
+                `$\\sqrt{(-1 - 3)^2 + (5 - (-2))^2}$`,
+                `$\\sqrt{(3 + (-1))^2 + (-2 + 5)^2}$`,
+                `$(-1 - 3)^2 + (5 - (-2))^2$`,
+            ],
+            correct: 1,
+            solution: `Avståndsformeln är $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. Med $x_1 = 3$, $y_1 = -2$, $x_2 = -1$ och $y_2 = 5$ blir det
+
+$$ d = \\sqrt{(-1 - 3)^2 + (5 - (-2))^2} = \\sqrt{16 + 49} = \\sqrt{65} $$
+
+Uttrycket med $(5 - 2)^2$ har tappat minustecknet i $y_1 = -2$. Uttrycket med $(3 + (-1))^2$ adderar koordinaterna i stället för att subtrahera dem, och uttrycket utan rottecken ger kvadraten på avståndet, inte avståndet.
+
+**Svar:** $\\sqrt{(-1 - 3)^2 + (5 - (-2))^2}$`,
+        },
+        {
+            level: 1,
+            question: `På en karta med ett koordinatsystem, där en längdenhet motsvarar 1 km, ligger en badplats i punkten $(12, 5)$ och en camping i punkten $(36, 15)$. Hur långt är det fågelvägen mellan badplatsen och campingen? Svara i km.`,
+            answer: { value: 26, unit: 'km' },
+            solution: `Fågelvägen är det raka avståndet mellan punkterna. Avståndsformeln med $x_1 = 12$, $y_1 = 5$, $x_2 = 36$ och $y_2 = 15$:
+
+$$ d = \\sqrt{(36 - 12)^2 + (15 - 5)^2} = \\sqrt{24^2 + 10^2} = \\sqrt{576 + 100} = \\sqrt{676} = 26 $$
+
+En längdenhet är 1 km, så avståndet är 26 km.
+
+**Svar:** 26 km`,
+        },
+        {
+            level: 2,
+            question: `Punkten $M = (2, -1)$ är mittpunkt på sträckan mellan $A = (-3, 4)$ och punkten $B$. Bestäm koordinaterna för $B$.`,
+            answer: { value: 7, unit: '' },
+            delsvar: [
+                { value: 7, unit: '', etikett: '$B$:s $x$-koordinat' },
+                { value: -6, unit: '', etikett: '$B$:s $y$-koordinat' },
+            ],
+            solution: `Vi kallar $B = (x, y)$. Mittpunktsformeln, $(x_m, y_m) = \\left( \\dfrac{x_1 + x_2}{2},\\ \\dfrac{y_1 + y_2}{2} \\right)$, ger en ekvation för varje koordinat.
+
+$x$-koordinaten:
+
+$$ \\frac{-3 + x}{2} = 2 $$
+
+$$ -3 + x = 4 $$
+
+$$ x = 7 $$
+
+$y$-koordinaten:
+
+$$ \\frac{4 + y}{2} = -1 $$
+
+$$ 4 + y = -2 $$
+
+$$ y = -6 $$
+
+Kontroll: $\\left( \\dfrac{-3 + 7}{2},\\ \\dfrac{4 + (-6)}{2} \\right) = (2, -1)$, vilket är $M$.
+
+**Svar:** $B = (7, -6)$`,
+        },
+        {
+            level: 2,
+            question: `En drönare flyger rakt österut, i $x$-axelns riktning, längs linjen $y = 3$ på en karta där en längdenhet motsvarar 100 m. En mast står i punkten $(10, -5)$. När drönaren kommer inom 1 000 m från masten börjar den filma, och när den på väg bort åter är 1 000 m från masten slutar den.<br>a) I vilka punkter på kartan börjar och slutar drönaren filma?<br>b) Hur lång sträcka filmar drönaren? Svara i meter.`,
+            answer: { value: 1200, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: 'startpunktens $x$-koordinat' },
+                { del: 'a', value: 16, unit: '', etikett: 'slutpunktens $x$-koordinat' },
+                { del: 'b', value: 1200, unit: 'm', etikett: 'sträcka' },
+            ],
+            solution: `**a)** Drönaren håller sig hela tiden på linjen $y = 3$, så varje punkt där den befinner sig kan skrivas $(x, 3)$. Avståndet 1 000 m motsvarar på kartan
+
+$$ \\frac{1\\,000}{100} = 10\\ \\text{l.e.} $$
+
+Drönaren börjar och slutar filma där avståndet till masten är precis 10 l.e. Avståndsformeln med $(x, 3)$ och masten $(10, -5)$ ger ekvationen
+
+$$ \\sqrt{(x - 10)^2 + (3 - (-5))^2} = 10 $$
+
+Båda led är positiva, så vi kan kvadrera dem:
+
+$$ (x - 10)^2 + 8^2 = 100 $$
+
+$$ (x - 10)^2 + 64 = 100 $$
+
+$$ (x - 10)^2 = 36 $$
+
+$$ x - 10 = \\pm \\sqrt{36} $$
+
+$$ x - 10 = \\pm 6 $$
+
+$$ x_1 = 4 \\qquad x_2 = 16 $$
+
+Ekvationen har två lösningar eftersom drönaren passerar masten: en gång är den 10 l.e. bort på väg mot masten och en gång på väg bort från den. Drönaren flyger österut, alltså mot större $x$, så den börjar filma i $x = 4$ och slutar i $x = 16$.
+
+Rimligt: rakt norr om masten, i $(10, 3)$, är avståndet 8 l.e., alltså mindre än 10 l.e. Där filmar drönaren.
+
+**Svar:** Den börjar filma i $(4, 3)$ och slutar i $(16, 3)$.
+
+**b)** Båda punkterna ligger på linjen $y = 3$, så sträckan mellan dem är skillnaden i $x$-led:
+
+$$ 16 - 4 = 12\\ \\text{l.e.} $$
+
+Varje längdenhet är 100 m:
+
+$$ 12 \\cdot 100\\ \\mathrm{m} = 1\\,200\\ \\mathrm{m} $$
+
+**Svar:** 1 200 m`,
+        },
+        {
+            level: 2,
+            question: `Punkten $P$ ligger på $y$-axeln och är lika långt från punkterna $A = (2, 1)$ och $B = (6, 5)$. Bestäm $P$:s $y$-koordinat.`,
+            answer: { value: 7, unit: '' },
+            solution: `En punkt på $y$-axeln har $x$-koordinaten 0, så vi kallar $P = (0, y)$.
+
+Avståndsformeln ger
+
+$$ PA = \\sqrt{(2 - 0)^2 + (1 - y)^2} \\qquad PB = \\sqrt{(6 - 0)^2 + (5 - y)^2} $$
+
+Villkoret $PA = PB$ gäller precis när kvadraterna är lika, eftersom avstånd aldrig är negativa:
+
+$$ 2^2 + (1 - y)^2 = 6^2 + (5 - y)^2 $$
+
+Vi utvecklar kvadraterna med kvadreringsregeln:
+
+$$ 4 + 1 - 2y + y^2 = 36 + 25 - 10y + y^2 $$
+
+$y^2$ finns i båda led och tar ut varandra:
+
+$$ 5 - 2y = 61 - 10y $$
+
+$$ 8y = 56 $$
+
+$$ y = 7 $$
+
+Kontroll: $PA = \\sqrt{4 + 36} = \\sqrt{40}$ och $PB = \\sqrt{36 + 4} = \\sqrt{40}$, alltså lika långa.
+
+**Svar:** $P = (0, 7)$, så $y$-koordinaten är 7.`,
+        },
+        {
+            level: 2,
+            question: `En triangel har hörnen $A = (-2, 0)$, $B = (4, 3)$ och $C = (1, 9)$.<br>a) Visa att triangeln är rätvinklig, och ange vid vilket hörn den räta vinkeln ligger.<br>b) Beräkna triangelns area. Svara i areaenheter.`,
+            answer: { value: 22.5, unit: 'a.e.' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 22.5, unit: 'a.e.', etikett: 'area' },
+            ],
+            solution: `**a)** Om sidorna uppfyller Pythagoras sats är triangeln rätvinklig, och den räta vinkeln ligger då mitt emot den längsta sidan. Vi beräknar kvadraterna på sidorna med avståndsformeln (kvadraten slipper rottecknet):
+
+$$ AB^2 = (4 - (-2))^2 + (3 - 0)^2 = 36 + 9 = 45 $$
+
+$$ BC^2 = (1 - 4)^2 + (9 - 3)^2 = 9 + 36 = 45 $$
+
+$$ AC^2 = (1 - (-2))^2 + (9 - 0)^2 = 9 + 81 = 90 $$
+
+Den längsta sidan är $AC$, och
+
+$$ AB^2 + BC^2 = 45 + 45 = 90 = AC^2 $$
+
+Sidorna uppfyller alltså Pythagoras sats, så triangeln är rätvinklig. $AC$ är hypotenusan, och den räta vinkeln ligger i hörnet mitt emot, vid $B$.
+
+**Svar:** Triangeln är rätvinklig med den räta vinkeln vid $B$.
+
+**b)** Kateterna $AB$ och $BC$ är bas och höjd:
+
+$$ AB = BC = \\sqrt{45} $$
+
+$$ A = \\frac{AB \\cdot BC}{2} = \\frac{\\sqrt{45} \\cdot \\sqrt{45}}{2} = \\frac{45}{2} = 22{,}5 $$
+
+**Svar:** 22,5 a.e.`,
+        },
+        {
+            level: 2,
+            question: `Fyrhörningen $ABCD$ har hörnen $A = (-3, -1)$, $B = (4, 0)$, $C = (6, 5)$ och $D = (-1, 4)$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="8 6 342 246" width="500" height="360" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyrhörningen ABCD ritad i ett koordinatsystem med hörnen A(−3, −1), B(4, 0), C(6, 5) och D(−1, 4)."><line x1="40" y1="30" x2="40" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="64" y1="30" x2="64" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="30" x2="88" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="112" y1="30" x2="112" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136" y1="30" x2="136" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160" y1="30" x2="160" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="184" y1="30" x2="184" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="30" x2="208" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="232" y1="30" x2="232" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="256" y1="30" x2="256" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="280" y1="30" x2="280" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="304" y1="30" x2="304" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="222" x2="304" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="198" x2="304" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="174" x2="304" y2="174" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="150" x2="304" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="126" x2="304" y2="126" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="102" x2="304" y2="102" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="78" x2="304" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="54" x2="304" y2="54" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="30" x2="304" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="174" x2="314" y2="174" stroke="#1f2530" stroke-width="1.5"/><polygon points="322,174 313,169.5 313,178.5" fill="#1f2530"/><line x1="136" y1="222" x2="136" y2="20" stroke="#1f2530" stroke-width="1.5"/><polygon points="136,12 131.5,21 140.5,21" fill="#1f2530"/><text x="322" y="191" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="145" y="19" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><polygon points="64,198 232,174 280,54 112,78" fill="rgba(200,50,74,0.08)" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><circle cx="64" cy="198" r="3.2" fill="#1f2530"/><circle cx="232" cy="174" r="3.2" fill="#1f2530"/><circle cx="280" cy="54" r="3.2" fill="#1f2530"/><circle cx="112" cy="78" r="3.2" fill="#1f2530"/><text x="58" y="215" font-size="13" text-anchor="middle" fill="#1f2530">A(−3, −1)</text><text x="240" y="191" font-size="13" text-anchor="start" fill="#1f2530">B(4, 0)</text><text x="284" y="45" font-size="13" text-anchor="middle" fill="#1f2530">C(6, 5)</text><text x="106" y="69" font-size="13" text-anchor="end" fill="#1f2530">D(−1, 4)</text></svg>
+
+a) Visa att diagonalerna $AC$ och $BD$ har samma mittpunkt.<br>b) Beräkna längden av de två diagonalerna. Svara med en decimal.`,
+            answer: { value: 10.8, unit: 'l.e.' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 10.8, unit: 'l.e.', etikett: '$AC$' },
+                { del: 'b', value: 6.4, unit: 'l.e.', etikett: '$BD$' },
+            ],
+            solution: `**a)** Mittpunktsformeln för diagonalen $AC$:
+
+$$ \\left( \\frac{-3 + 6}{2},\\ \\frac{-1 + 5}{2} \\right) = \\left( \\frac{3}{2},\\ \\frac{4}{2} \\right) = (1{,}5;\\ 2) $$
+
+Mittpunktsformeln för diagonalen $BD$:
+
+$$ \\left( \\frac{4 + (-1)}{2},\\ \\frac{0 + 4}{2} \\right) = \\left( \\frac{3}{2},\\ \\frac{4}{2} \\right) = (1{,}5;\\ 2) $$
+
+Båda diagonalerna har mittpunkten $(1{,}5;\\ 2)$. Diagonalerna delar alltså varandra mitt itu, vilket betyder att fyrhörningen är en parallellogram.
+
+**Svar:** Båda diagonalerna har mittpunkten $(1{,}5;\\ 2)$.
+
+**b)** Avståndsformeln för diagonalen $AC$:
+
+$$ AC = \\sqrt{(6 - (-3))^2 + (5 - (-1))^2} = \\sqrt{9^2 + 6^2} = \\sqrt{81 + 36} = \\sqrt{117} \\approx 10{,}8 $$
+
+Avståndsformeln för diagonalen $BD$:
+
+$$ BD = \\sqrt{(-1 - 4)^2 + (4 - 0)^2} = \\sqrt{(-5)^2 + 4^2} = \\sqrt{25 + 16} = \\sqrt{41} \\approx 6{,}4 $$
+
+Rimligt enligt figuren: $AC$ är den långa diagonalen.
+
+**Svar:** $AC \\approx 10{,}8$ l.e. och $BD \\approx 6{,}4$ l.e.`,
+        },
+        {
+            level: 2,
+            question: `Triangeln $ABC$ har hörnen $A = (0, 0)$, $B = (8, 2)$ och $C = (2, 9)$.<br>a) Visa att triangeln är likbent.<br>b) Beräkna triangelns area. Svara i areaenheter.`,
+            answer: { value: 34, unit: 'a.e.' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 34, unit: 'a.e.', etikett: 'area' },
+            ],
+            solution: `**a)** En triangel är likbent om två av sidorna är lika långa. Vi beräknar kvadraterna på sidorna med avståndsformeln (kvadraten slipper rottecknet, och lika kvadrater betyder lika långa sidor):
+
+$$ CA^2 = (0 - 2)^2 + (0 - 9)^2 = 4 + 81 = 85 $$
+
+$$ CB^2 = (8 - 2)^2 + (2 - 9)^2 = 36 + 49 = 85 $$
+
+$$ AB^2 = (8 - 0)^2 + (2 - 0)^2 = 64 + 4 = 68 $$
+
+Sidorna $CA$ och $CB$ är lika långa, $\\sqrt{85}$ l.e.
+
+**Svar:** $CA = CB = \\sqrt{85}$ l.e., så triangeln är likbent.
+
+**b)** Vi väljer $AB$ som bas. Höjden mot basen går från $C$ och är vinkelrät mot $AB$. I en likbent triangel är triangeln symmetrisk kring höjden mot basen, så höjden träffar basen i dess mittpunkt $M$. Mittpunktsformeln:
+
+$$ M = \\left( \\frac{0 + 8}{2},\\ \\frac{0 + 2}{2} \\right) = (4, 1) $$
+
+Höjden $h$ är avståndet från $C = (2, 9)$ till $M = (4, 1)$:
+
+$$ h = \\sqrt{(4 - 2)^2 + (1 - 9)^2} = \\sqrt{4 + 64} = \\sqrt{68} $$
+
+Basen är $AB = \\sqrt{68}$, så arean blir
+
+$$ A = \\frac{AB \\cdot h}{2} = \\frac{\\sqrt{68} \\cdot \\sqrt{68}}{2} = \\frac{68}{2} = 34 $$
+
+Kontroll av att $CM$ verkligen är vinkelrät mot $AB$: lutningen för $AB$ är $\\dfrac{2 - 0}{8 - 0} = \\dfrac{1}{4}$ och lutningen för $CM$ är $\\dfrac{1 - 9}{4 - 2} = -4$. Produkten är $\\dfrac{1}{4} \\cdot (-4) = -1$, så sträckorna är vinkelräta.
+
+**Svar:** 34 a.e.`,
+        },
+        {
+            level: 3,
+            question: `Punkterna $A = (1, 2)$ och $C = (7, 6)$ är två motstående hörn i kvadraten $ABCD$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="14 6 256 240" width="374" height="351" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med rutnät i första kvadranten. Punkterna A(1, 2) och C(7, 6) är markerade och förbundna med en streckad diagonal."><line x1="40" y1="30" x2="40" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="64" y1="30" x2="64" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="30" x2="88" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="112" y1="30" x2="112" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136" y1="30" x2="136" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160" y1="30" x2="160" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="184" y1="30" x2="184" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="208" y1="30" x2="208" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="232" y1="30" x2="232" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="222" x2="232" y2="222" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="198" x2="232" y2="198" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="174" x2="232" y2="174" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="150" x2="232" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="126" x2="232" y2="126" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="102" x2="232" y2="102" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="78" x2="232" y2="78" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="54" x2="232" y2="54" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="30" x2="232" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40" y1="222" x2="242" y2="222" stroke="#1f2530" stroke-width="1.5"/><polygon points="250,222 241,217.5 241,226.5" fill="#1f2530"/><line x1="40" y1="222" x2="40" y2="20" stroke="#1f2530" stroke-width="1.5"/><polygon points="40,12 35.5,21 44.5,21" fill="#1f2530"/><text x="250" y="239" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="49" y="19" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="64" y="237" font-size="11" text-anchor="middle" fill="#1f2530">1</text><text x="88" y="237" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="112" y="237" font-size="11" text-anchor="middle" fill="#1f2530">3</text><text x="136" y="237" font-size="11" text-anchor="middle" fill="#1f2530">4</text><text x="160" y="237" font-size="11" text-anchor="middle" fill="#1f2530">5</text><text x="184" y="237" font-size="11" text-anchor="middle" fill="#1f2530">6</text><text x="208" y="237" font-size="11" text-anchor="middle" fill="#1f2530">7</text><text x="232" y="237" font-size="11" text-anchor="middle" fill="#1f2530">8</text><text x="35" y="202" font-size="11" text-anchor="end" fill="#1f2530">1</text><text x="35" y="178" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="35" y="154" font-size="11" text-anchor="end" fill="#1f2530">3</text><text x="35" y="130" font-size="11" text-anchor="end" fill="#1f2530">4</text><text x="35" y="106" font-size="11" text-anchor="end" fill="#1f2530">5</text><text x="35" y="82" font-size="11" text-anchor="end" fill="#1f2530">6</text><text x="35" y="58" font-size="11" text-anchor="end" fill="#1f2530">7</text><text x="35" y="34" font-size="11" text-anchor="end" fill="#1f2530">8</text><text x="35" y="237" font-size="11" text-anchor="end" fill="#1f2530">0</text><line x1="64" y1="174" x2="208" y2="78" stroke="#c8324a" stroke-width="1.6" stroke-dasharray="6 4"/><circle cx="64" cy="174" r="3.2" fill="#1f2530"/><circle cx="208" cy="78" r="3.2" fill="#1f2530"/><text x="76" y="191" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="220" y="70" font-size="13" text-anchor="middle" fill="#1f2530">C</text></svg>
+
+Bestäm koordinaterna för de två andra hörnen.`,
+            solution: `Nyckeln är kvadratens diagonaler: de är lika långa, de står vinkelräta mot varandra och de delar varandra mitt itu. De två okända hörnen ligger alltså på den andra diagonalen, som går genom samma mittpunkt som $AC$, är lika lång och vinkelrät mot $AC$.
+
+**Diagonalernas gemensamma mittpunkt.** Mittpunktsformeln:
+
+$$ M = \\left( \\frac{1 + 7}{2},\\ \\frac{2 + 6}{2} \\right) = (4, 4) $$
+
+**Halva diagonalen $AC$.** Från $M = (4, 4)$ till $C = (7, 6)$ går man 3 steg åt höger och 2 steg uppåt.
+
+**Halva diagonalen $BD$.** Den ska vara lika lång men vridas $90^\\circ$. Byter man plats på stegen och byter tecken på det ena får man 2 steg åt vänster och 3 steg uppåt. Lutningen blir då $\\dfrac{3}{-2} = -\\dfrac{3}{2}$, och produkten med lutningen för $AC$, $\\dfrac{2}{3}$, är
+
+$$ \\frac{2}{3} \\cdot \\left( -\\frac{3}{2} \\right) = -1 $$
+
+så sträckorna är vinkelräta. Längderna är lika: $\\sqrt{3^2 + 2^2} = \\sqrt{2^2 + 3^2} = \\sqrt{13}$.
+
+De två hörnen fås genom att gå åt vardera hållet från $M$:
+
+$$ B = (4 - 2,\\ 4 + 3) = (2, 7) \\qquad D = (4 + 2,\\ 4 - 3) = (6, 1) $$
+
+**Kontroll med avståndsformeln.** Alla fyra sidor:
+
+$$ AB = \\sqrt{(2 - 1)^2 + (7 - 2)^2} = \\sqrt{26} \\qquad BC = \\sqrt{(7 - 2)^2 + (6 - 7)^2} = \\sqrt{26} $$
+
+$$ CD = \\sqrt{(6 - 7)^2 + (1 - 6)^2} = \\sqrt{26} \\qquad DA = \\sqrt{(1 - 6)^2 + (2 - 1)^2} = \\sqrt{26} $$
+
+Diagonalen är $AC = \\sqrt{6^2 + 4^2} = \\sqrt{52}$, och $AB^2 + BC^2 = 26 + 26 = 52 = AC^2$. Pythagoras sats gäller, så vinkeln vid $B$ är rät. Fyra lika långa sidor och en rät vinkel ger en kvadrat.
+
+**Svar:** De andra hörnen är $(2, 7)$ och $(6, 1)$.`,
+        },
+        {
+            level: 3,
+            question: `En cirkel går genom punkterna $A = (0, 0)$, $B = (6, 0)$ och $C = (2, 4)$. Bestäm<br>a) cirkelns medelpunkt&emsp;&emsp;b) cirkelns radie, exakt.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a', value: 3, unit: '', etikett: '$x$-koordinat' },
+                { del: 'a', value: 1, unit: '', etikett: '$y$-koordinat' },
+                { del: 'b', value: 3.16, unit: 'l.e.', tol: 0.01, etikett: 'radie' },
+            ],
+            solution: `Medelpunkten $M = (a, b)$ ligger lika långt från alla punkter på cirkeln, alltså lika långt från $A$, $B$ och $C$. Varje likhet mellan två avstånd ger en ekvation. Eftersom avstånd aldrig är negativa kan vi jämföra kvadraterna och slippa rottecknen.
+
+**a)** $MA = MB$:
+
+$$ (a - 0)^2 + (b - 0)^2 = (a - 6)^2 + (b - 0)^2 $$
+
+$$ a^2 + b^2 = a^2 - 12a + 36 + b^2 $$
+
+$$ 0 = -12a + 36 $$
+
+$$ a = 3 $$
+
+(Medelpunkten ligger alltså mitt emellan $A$ och $B$ i sidled, vilket är rimligt eftersom $A$ och $B$ ligger på samma höjd.)
+
+$MA = MC$ med $a = 3$ insatt:
+
+$$ (3 - 0)^2 + (b - 0)^2 = (3 - 2)^2 + (b - 4)^2 $$
+
+$$ 9 + b^2 = 1 + b^2 - 8b + 16 $$
+
+$$ 9 = 17 - 8b $$
+
+$$ 8b = 8 $$
+
+$$ b = 1 $$
+
+**Svar:** Medelpunkten är $(3, 1)$.
+
+**b)** Radien är avståndet från medelpunkten till en punkt på cirkeln, till exempel $A$:
+
+$$ r = \\sqrt{(3 - 0)^2 + (1 - 0)^2} = \\sqrt{9 + 1} = \\sqrt{10} $$
+
+Kontroll med de andra punkterna: $MB = \\sqrt{(6 - 3)^2 + (0 - 1)^2} = \\sqrt{10}$ och $MC = \\sqrt{(2 - 3)^2 + (4 - 1)^2} = \\sqrt{10}$.
+
+**Svar:** $\\sqrt{10}$ l.e. ≈ 3,16 l.e.`,
+        },
+        {
+            level: 3,
+            question: `Visa med koordinatgeometri att mittpunkten på hypotenusan i en rätvinklig triangel ligger lika långt från triangelns alla tre hörn.`,
+            solution: `Nyckeln är att lägga in koordinatsystemet så att räkningarna blir enkla. Vi placerar den räta vinkeln i origo och kateterna längs axlarna. Det går för varje rätvinklig triangel, och avstånden ändras inte av att triangeln flyttas eller vrids.
+
+Kalla hörnen $C = (0, 0)$, $A = (a, 0)$ och $B = (0, b)$, där $a > 0$ och $b > 0$ är kateternas längder. Hypotenusan är $AB$.
+
+**Hypotenusans mittpunkt.** Mittpunktsformeln:
+
+$$ M = \\left( \\frac{a + 0}{2},\\ \\frac{0 + b}{2} \\right) = \\left( \\frac{a}{2},\\ \\frac{b}{2} \\right) $$
+
+**Avståndet till $C$:**
+
+$$ MC = \\sqrt{\\left( \\frac{a}{2} - 0 \\right)^2 + \\left( \\frac{b}{2} - 0 \\right)^2} = \\sqrt{\\frac{a^2}{4} + \\frac{b^2}{4}} $$
+
+**Avståndet till $A$:**
+
+$$ MA = \\sqrt{\\left( \\frac{a}{2} - a \\right)^2 + \\left( \\frac{b}{2} - 0 \\right)^2} = \\sqrt{\\left( -\\frac{a}{2} \\right)^2 + \\frac{b^2}{4}} = \\sqrt{\\frac{a^2}{4} + \\frac{b^2}{4}} $$
+
+**Avståndet till $B$:**
+
+$$ MB = \\sqrt{\\left( \\frac{a}{2} - 0 \\right)^2 + \\left( \\frac{b}{2} - b \\right)^2} = \\sqrt{\\frac{a^2}{4} + \\left( -\\frac{b}{2} \\right)^2} = \\sqrt{\\frac{a^2}{4} + \\frac{b^2}{4}} $$
+
+Alla tre avstånd är lika, och eftersom $a$ och $b$ är godtyckliga gäller det för varje rätvinklig triangel. Avståndet kan förenklas till
+
+$$ \\sqrt{\\frac{a^2 + b^2}{4}} = \\frac{\\sqrt{a^2 + b^2}}{2} = \\frac{AB}{2} $$
+
+alltså halva hypotenusan.
+
+**Svar:** Mittpunkten på hypotenusan ligger på avståndet $\\dfrac{AB}{2}$ från alla tre hörn. Den är därför medelpunkt i en cirkel genom triangelns hörn, med hypotenusan som diameter.`,
+        },
+        {
+            level: 3,
+            question: `Den vågräta linjen $y = k$, där $k > 0$, skär parabeln $y = x^2$ i punkterna $P$ och $Q$. Punkten $O$ är origo.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="20 0.39999999999997726 300 261.6" width="438" height="382" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Skiss: parabeln y = x² och den vågräta linjen y = k skär varandra i punkterna P och Q. Triangeln med hörnen O, P och Q är streckad."><line x1="32.400000000000006" y1="236" x2="287.6" y2="236" stroke="#1f2530" stroke-width="1.5"/><polygon points="295.6,236 286.6,231.5 286.6,240.5" fill="#1f2530"/><line x1="160" y1="250" x2="160" y2="20.399999999999977" stroke="#1f2530" stroke-width="1.5"/><polygon points="160,12.399999999999977 155.5,21.399999999999977 164.5,21.399999999999977" fill="#1f2530"/><text x="295.6" y="253" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="169" y="19.4" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><path d="M 65.4,32.6 L 66.3,36.7 L 67.3,40.7 L 68.2,44.6 L 69.2,48.6 L 70.1,52.4 L 71.1,56.3 L 72,60.1 L 73,63.9 L 73.9,67.6 L 74.9,71.3 L 75.8,74.9 L 76.8,78.5 L 77.7,82.1 L 78.6,85.6 L 79.6,89.1 L 80.5,92.5 L 81.5,95.9 L 82.4,99.2 L 83.4,102.6 L 84.3,105.8 L 85.3,109.1 L 86.2,112.3 L 87.2,115.4 L 88.1,118.5 L 89.1,121.6 L 90,124.6 L 90.9,127.6 L 91.9,130.6 L 92.8,133.5 L 93.8,136.3 L 94.7,139.2 L 95.7,142 L 96.6,144.7 L 97.6,147.4 L 98.5,150.1 L 99.5,152.7 L 100.4,155.3 L 101.3,157.8 L 102.3,160.3 L 103.2,162.8 L 104.2,165.2 L 105.1,167.6 L 106.1,169.9 L 107,172.2 L 108,174.5 L 108.9,176.7 L 109.9,178.9 L 110.8,181 L 111.8,183.1 L 112.7,185.2 L 113.6,187.2 L 114.6,189.1 L 115.5,191.1 L 116.5,193 L 117.4,194.8 L 118.4,196.6 L 119.3,198.4 L 120.3,200.1 L 121.2,201.8 L 122.2,203.5 L 123.1,205.1 L 124.1,206.6 L 125,208.2 L 125.9,209.6 L 126.9,211.1 L 127.8,212.5 L 128.8,213.9 L 129.7,215.2 L 130.7,216.5 L 131.6,217.7 L 132.6,218.9 L 133.5,220.1 L 134.5,221.2 L 135.4,222.3 L 136.4,223.3 L 137.3,224.3 L 138.2,225.2 L 139.2,226.2 L 140.1,227 L 141.1,227.9 L 142,228.7 L 143,229.4 L 143.9,230.1 L 144.9,230.8 L 145.8,231.4 L 146.8,232 L 147.7,232.6 L 148.6,233.1 L 149.6,233.5 L 150.5,234 L 151.5,234.4 L 152.4,234.7 L 153.4,235 L 154.3,235.3 L 155.3,235.5 L 156.2,235.7 L 157.2,235.8 L 158.1,235.9 L 159.1,236 L 160,236 L 160.9,236 L 161.9,235.9 L 162.8,235.8 L 163.8,235.7 L 164.7,235.5 L 165.7,235.3 L 166.6,235 L 167.6,234.7 L 168.5,234.4 L 169.5,234 L 170.4,233.5 L 171.4,233.1 L 172.3,232.6 L 173.2,232 L 174.2,231.4 L 175.1,230.8 L 176.1,230.1 L 177,229.4 L 178,228.7 L 178.9,227.9 L 179.9,227 L 180.8,226.2 L 181.8,225.2 L 182.7,224.3 L 183.7,223.3 L 184.6,222.3 L 185.5,221.2 L 186.5,220.1 L 187.4,218.9 L 188.4,217.7 L 189.3,216.5 L 190.3,215.2 L 191.2,213.9 L 192.2,212.5 L 193.1,211.1 L 194.1,209.6 L 195,208.2 L 195.9,206.6 L 196.9,205.1 L 197.8,203.5 L 198.8,201.8 L 199.7,200.1 L 200.7,198.4 L 201.6,196.6 L 202.6,194.8 L 203.5,193 L 204.5,191.1 L 205.4,189.1 L 206.4,187.2 L 207.3,185.2 L 208.2,183.1 L 209.2,181 L 210.1,178.9 L 211.1,176.7 L 212,174.5 L 213,172.2 L 213.9,169.9 L 214.9,167.6 L 215.8,165.2 L 216.8,162.8 L 217.7,160.3 L 218.7,157.8 L 219.6,155.3 L 220.5,152.7 L 221.5,150.1 L 222.4,147.4 L 223.4,144.7 L 224.3,142 L 225.3,139.2 L 226.2,136.3 L 227.2,133.5 L 228.1,130.6 L 229.1,127.6 L 230,124.6 L 231,121.6 L 231.9,118.5 L 232.8,115.4 L 233.8,112.3 L 234.7,109.1 L 235.7,105.8 L 236.6,102.6 L 237.6,99.2 L 238.5,95.9 L 239.5,92.5 L 240.4,89.1 L 241.4,85.6 L 242.3,82.1 L 243.2,78.5 L 244.2,74.9 L 245.1,71.3 L 246.1,67.6 L 247,63.9 L 248,60.1 L 248.9,56.3 L 249.9,52.4 L 250.8,48.6 L 251.8,44.6 L 252.7,40.7 L 253.7,36.7 L 254.6,32.6" fill="none" stroke="#2563c9" stroke-width="2.2"/><line x1="36.80000000000001" y1="121.6" x2="283.2" y2="121.6" stroke="#c8324a" stroke-width="1.8"/><polygon points="160,236 89.1,121.6 230.9,121.6" fill="rgba(37,99,201,0.07)" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="89.1" cy="121.6" r="3.2" fill="#1f2530"/><circle cx="230.9" cy="121.6" r="3.2" fill="#1f2530"/><circle cx="160" cy="236" r="3.2" fill="#1f2530"/><text x="80.1" y="112.6" font-size="13" text-anchor="end" fill="#1f2530">P</text><text x="239.9" y="112.6" font-size="13" text-anchor="start" fill="#1f2530">Q</text><text x="152" y="252" font-size="13" text-anchor="end" fill="#1f2530">O</text><text x="283.2" y="139.6" font-size="13" text-anchor="end" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">k</tspan></text><text x="61.4" y="36.7" font-size="13" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan><tspan dy="-5" font-size="9">2</tspan></text></svg>
+
+a) Bestäm avståndet $PQ$ uttryckt i $k$.<br>b) Bestäm $k$ så att triangeln $OPQ$ blir liksidig.`,
+            answer: { value: 3, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3, unit: '', etikett: '$k =$' },
+            ],
+            solution: `**a)** Skärningspunkterna har $y$-koordinaten $k$, och $x$-koordinaterna fås ur
+
+$$ x^2 = k $$
+
+$$ x = \\pm \\sqrt{k} $$
+
+Alltså är $P = (-\\sqrt{k}, k)$ och $Q = (\\sqrt{k}, k)$. Avståndsformeln:
+
+$$ PQ = \\sqrt{(\\sqrt{k} - (-\\sqrt{k}))^2 + (k - k)^2} = \\sqrt{(2\\sqrt{k})^2} = 2\\sqrt{k} $$
+
+**Svar:** $PQ = 2\\sqrt{k}$
+
+**b)** Parabeln är symmetrisk kring $y$-axeln, så $OP = OQ$ för alla $k$. Triangeln är alltså alltid likbent, och den blir liksidig precis när $OQ = PQ$.
+
+Avståndsformeln från $O = (0, 0)$ till $Q = (\\sqrt{k}, k)$:
+
+$$ OQ = \\sqrt{(\\sqrt{k})^2 + k^2} = \\sqrt{k + k^2} $$
+
+Villkoret $OQ = PQ$ gäller precis när kvadraterna är lika, eftersom båda sidorna är positiva:
+
+$$ k + k^2 = (2\\sqrt{k})^2 $$
+
+$$ k + k^2 = 4k $$
+
+$$ k^2 - 3k = 0 $$
+
+$$ k(k - 3) = 0 $$
+
+$$ k = 0 \\quad \\text{eller} \\quad k = 3 $$
+
+$k = 0$ förkastas, eftersom $k > 0$ (då sammanfaller alla tre punkterna i origo).
+
+Kontroll med $k = 3$: $PQ = 2\\sqrt{3}$ och $OQ = \\sqrt{3 + 9} = \\sqrt{12} = 2\\sqrt{3}$. Alla tre sidor är $2\\sqrt{3}$.
+
+**Svar:** $k = 3$`,
+        },
+        {
+            level: 3,
+            question: `Bestäm den punkt på linjen $y = 2x - 3$ som ligger närmast punkten $A = (1, 4)$, och bestäm det kortaste avståndet exakt.`,
+            answer: { value: 2.24, unit: 'l.e.', tol: 0.01 },
+            delsvar: [
+                { value: 3, unit: '', etikett: 'punktens $x$-koordinat' },
+                { value: 3, unit: '', etikett: 'punktens $y$-koordinat' },
+                { value: 2.24, unit: 'l.e.', tol: 0.01, etikett: 'kortaste avstånd' },
+            ],
+            solution: `Nyckeln är att skriva avståndet som en funktion av en enda variabel. En punkt på linjen har koordinaterna $P = (x,\\ 2x - 3)$.
+
+**Avståndet från $A$ till $P$.** Det är minst när kvadraten på avståndet är minst, eftersom avståndet aldrig är negativt. Vi kallar kvadraten $f(x)$ och använder avståndsformeln utan rottecken:
+
+$$ f(x) = (x - 1)^2 + ((2x - 3) - 4)^2 = (x - 1)^2 + (2x - 7)^2 $$
+
+Kvadreringsreglerna ger
+
+$$ f(x) = x^2 - 2x + 1 + 4x^2 - 28x + 49 = 5x^2 - 30x + 50 $$
+
+**Minsta värdet.** $f(x)$ är en andragradsfunktion med positiv $x^2$-term, så grafen har en minimipunkt på symmetrilinjen. Nollställena till $5x^2 - 30x$ (samma symmetrilinje) är $x = 0$ och $x = 6$, så symmetrilinjen är
+
+$$ x = \\frac{0 + 6}{2} = 3 $$
+
+Punkten på linjen blir
+
+$$ y = 2 \\cdot 3 - 3 = 3 $$
+
+och det minsta värdet
+
+$$ f(3) = 5 \\cdot 3^2 - 30 \\cdot 3 + 50 = 45 - 90 + 50 = 5 $$
+
+Det kortaste avståndet är alltså $\\sqrt{5} \\approx 2{,}24$.
+
+**Rimlighetsbedömning.** Det kortaste avståndet till en linje mäts vinkelrätt mot linjen. Sträckan från $A = (1, 4)$ till $(3, 3)$ har lutningen $\\dfrac{3 - 4}{3 - 1} = -\\dfrac{1}{2}$, och $2 \\cdot \\left( -\\dfrac{1}{2} \\right) = -1$. Sträckan är alltså vinkelrät mot linjen, precis som den ska vara.
+
+**Svar:** Punkten $(3, 3)$, och det kortaste avståndet är $\\sqrt{5}$ l.e. ≈ 2,24 l.e.`,
+        },
+        {
+            level: 3,
+            question: `Punkterna $A = (0, 0)$ och $B = (2a, 0)$, där $a > 0$, är två hörn i den liksidiga triangeln $ABC$. Det tredje hörnet $C$ ligger ovanför $x$-axeln.<br>a) Bestäm koordinaterna för $C$ och triangelns area, uttryckta i $a$.<br>b) Bestäm $a$ exakt så att $C$ ligger på linjen $y = x + 2$.`,
+            answer: { value: 2.73, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2.73, unit: '', tol: 0.01, etikett: '$a \\approx$' },
+            ],
+            solution: `**a)** Vi kallar $C = (x, y)$, där $y > 0$. I en liksidig triangel är alla sidor lika långa, så $CA = CB = AB$, och $AB = 2a$ eftersom båda punkterna ligger på $x$-axeln.
+
+**Villkoret $CA = CB$.** Avstånd är aldrig negativa, så vi kan jämföra kvadraterna:
+
+$$ (x - 0)^2 + (y - 0)^2 = (x - 2a)^2 + (y - 0)^2 $$
+
+$$ x^2 + y^2 = x^2 - 4ax + 4a^2 + y^2 $$
+
+$x^2$ och $y^2$ finns i båda led och tar ut varandra:
+
+$$ 0 = -4ax + 4a^2 $$
+
+$$ 4ax = 4a^2 $$
+
+$$ x = a $$
+
+(division med $4a$ går eftersom $a > 0$). $C$ ligger alltså rakt ovanför mittpunkten $(a, 0)$ på $AB$.
+
+**Villkoret $CA = AB$** med $x = a$ insatt:
+
+$$ a^2 + y^2 = (2a)^2 $$
+
+$$ y^2 = 3a^2 $$
+
+$$ y = \\pm \\sqrt{3a^2} = \\pm a\\sqrt{3} $$
+
+$C$ ligger ovanför $x$-axeln, så $y = a\\sqrt{3}$ och $C = (a,\\ a\\sqrt{3})$.
+
+**Arean.** Basen $AB = 2a$ ligger på $x$-axeln, så höjden är $C$:s $y$-koordinat:
+
+$$ A = \\frac{2a \\cdot a\\sqrt{3}}{2} = a^2\\sqrt{3} $$
+
+**Svar:** $C = (a,\\ a\\sqrt{3})$ och arean är $a^2\\sqrt{3}$ a.e.
+
+**b)** $C = (a,\\ a\\sqrt{3})$ ligger på linjen $y = x + 2$ när koordinaterna uppfyller linjens ekvation:
+
+$$ a\\sqrt{3} = a + 2 $$
+
+$$ a\\sqrt{3} - a = 2 $$
+
+$$ a(\\sqrt{3} - 1) = 2 $$
+
+$$ a = \\frac{2}{\\sqrt{3} - 1} $$
+
+Vi förlänger med $\\sqrt{3} + 1$ för att få bort roten ur nämnaren (konjugatregeln):
+
+$$ a = \\frac{2(\\sqrt{3} + 1)}{(\\sqrt{3} - 1)(\\sqrt{3} + 1)} = \\frac{2(\\sqrt{3} + 1)}{3 - 1} = \\sqrt{3} + 1 $$
+
+Kontroll: med $a = \\sqrt{3} + 1$ blir $C = (\\sqrt{3} + 1,\\ 3 + \\sqrt{3})$, och $x + 2 = \\sqrt{3} + 3$, precis $C$:s $y$-koordinat.
+
+**Svar:** $a = \\sqrt{3} + 1 \\approx 2{,}73$`,
+        },
+        {
+            level: 3,
+            question: `En cirkel ligger i första kvadranten och tangerar både $x$-axeln och $y$-axeln. Cirkeln går genom punkten $P = (2, 1)$. Undersök vilka cirklar som uppfyller villkoren, och bestäm medelpunkt och radie för var och en.`,
+            answer: { value: 1, unit: 'l.e.' },
+            delsvar: [
+                { value: 1, unit: 'l.e.', etikett: 'den mindre cirkelns radie' },
+                { value: 5, unit: 'l.e.', etikett: 'den större cirkelns radie' },
+            ],
+            solution: `Nyckeln är att översätta "tangerar axlarna" till koordinater. Kalla radien $r$. Att cirkeln tangerar $x$-axeln betyder att medelpunkten ligger på avståndet $r$ från $x$-axeln, alltså att dess $y$-koordinat är $r$ (cirkeln ligger ovanför axeln). På samma sätt ger tangeringen mot $y$-axeln att $x$-koordinaten är $r$. Medelpunkten är därför $M = (r, r)$.
+
+**Villkoret att $P$ ligger på cirkeln.** Avståndet från $M$ till $P$ ska vara radien, $MP = r$. Båda sidor är positiva, så vi kan kvadrera:
+
+$$ (2 - r)^2 + (1 - r)^2 = r^2 $$
+
+Kvadreringsreglerna ger
+
+$$ 4 - 4r + r^2 + 1 - 2r + r^2 = r^2 $$
+
+$$ r^2 - 6r + 5 = 0 $$
+
+*pq*-formeln:
+
+$$ r = 3 \\pm \\sqrt{3^2 - 5} = 3 \\pm \\sqrt{4} = 3 \\pm 2 $$
+
+$$ r_1 = 1 \\qquad r_2 = 5 $$
+
+Båda värdena är positiva, så båda ger en cirkel. Kontroll:
+
+- $r = 1$: $M = (1, 1)$ och $MP = \\sqrt{(2 - 1)^2 + (1 - 1)^2} = 1$.
+- $r = 5$: $M = (5, 5)$ och $MP = \\sqrt{(2 - 5)^2 + (1 - 5)^2} = \\sqrt{9 + 16} = 5$.
+
+Att det finns två cirklar är rimligt: $P$ ligger i hörnet mellan axlarna, och en liten cirkel kan nå $P$ med sin högra sida medan en stor cirkel når $P$ med sin nedre vänstra del.
+
+**Svar:** Två cirklar uppfyller villkoren: medelpunkt $(1, 1)$ med radien 1 l.e. och medelpunkt $(5, 5)$ med radien 5 l.e.`,
         },
     ],
 
@@ -142314,7 +145285,7 @@ Villkoret $y > 0$ ger $y = 13$.
                 `Månghörningarna måste vara exakt lika stora`,
             ],
             correct: 0,
-            solution: `För månghörningar med fler än tre hörn måste **båda** villkoren kontrolleras — lika vinklar OCH lika sidförhållanden. (Undantaget är trianglar, där ett av villkoren räcker.)
+            solution: `För månghörningar med fler än tre hörn måste **båda** villkoren kontrolleras: lika vinklar OCH lika sidförhållanden. (Undantaget är trianglar, där ett av villkoren räcker.)
 
 **Svar:** Både vinklar och sidförhållanden måste stämma.`,
         },
@@ -142349,17 +145320,17 @@ $$ x = \\frac{10}{4} \\cdot 6 = 15 $$
             level: 2,
             question: `En rektangel har sidorna 4 cm och 6 cm, en annan har sidorna 6 cm och 9 cm. Är rektanglarna likformiga?`,
             choices: [
-                `Nej — sidorna är olika långa`,
+                `Nej, sidorna är olika långa`,
                 `Det går inte att avgöra`,
-                `Ja — alla vinklar är 90° och sidförhållandena är lika ($\\dfrac{4}{6} = \\dfrac{6}{9} = \\dfrac{2}{3}$)`,
-                `Nej — sidförhållandena är olika`,
+                `Ja, alla vinklar är 90° och sidförhållandena är lika ($\\dfrac{4}{6} = \\dfrac{6}{9} = \\dfrac{2}{3}$)`,
+                `Nej, sidförhållandena är olika`,
             ],
             correct: 2,
             solution: `Vinklarna är lika (alla 90° i rektanglar). Sidförhållandena:
 
 $$ \\frac{4}{6} = \\frac{2}{3} \\qquad \\frac{6}{9} = \\frac{2}{3} $$
 
-Båda villkoren är uppfyllda — rektanglarna är likformiga. (Likformiga figurer får vara olika stora — det är formen som ska stämma.)
+Båda villkoren är uppfyllda, så rektanglarna är likformiga. (Likformiga figurer får vara olika stora. Det är formen som ska stämma.)
 
 **Svar:** Ja`,
         },
@@ -142367,7 +145338,7 @@ Båda villkoren är uppfyllda — rektanglarna är likformiga. (Likformiga figur
             level: 2,
             question: `Två likformiga femhörningar har skalfaktorn 2,5. Den lilla femhörningens omkrets är 12 cm. Bestäm den storas omkrets. Svara i cm.`,
             answer: { value: 30, unit: 'cm' },
-            solution: `Varje sida i den stora femhörningen är 2,5 gånger längre — då blir även summan av sidorna (omkretsen) 2,5 gånger längre:
+            solution: `Varje sida i den stora femhörningen är 2,5 gånger längre. Då blir även summan av sidorna (omkretsen) 2,5 gånger längre:
 
 $$ O = 12 \\cdot 2{,}5 = 30 $$
 
@@ -142375,20 +145346,660 @@ $$ O = 12 \\cdot 2{,}5 = 30 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 1,
             question: `Två rektanglar har alla vinklar lika stora (90°). Är de därmed **säkert** likformiga?`,
             choices: [
-                `Ja — alla rektanglar är likformiga med varandra`,
-                `Nej — rektanglar kan aldrig vara likformiga`,
-                `Nej — sidförhållandena måste också stämma (motexempel: en kvadrat och en avlång rektangel)`,
-                `Ja — lika vinklar räcker alltid för likformighet`,
+                `Ja, alla rektanglar är likformiga med varandra`,
+                `Nej, rektanglar kan aldrig vara likformiga`,
+                `Nej, sidförhållandena måste också stämma (motexempel: en kvadrat och en avlång rektangel)`,
+                `Ja, lika vinklar räcker alltid för likformighet`,
             ],
             correct: 2,
             solution: `Nyckelinsikten: regeln "ett villkor räcker" gäller **bara trianglar**. För fyrhörningar måste båda villkoren kontrolleras.
 
-Motexempel: en kvadrat ($1 \\times 1$) och en avlång rektangel ($1 \\times 5$) har båda fyra räta vinklar, men sidförhållandena $\\dfrac{1}{1}$ och $\\dfrac{1}{5}$ är olika — de är inte likformiga.
+Motexempel: en kvadrat ($1 \\times 1$) och en avlång rektangel ($1 \\times 5$) har båda fyra räta vinklar, men sidförhållandena $\\dfrac{1}{1}$ och $\\dfrac{1}{5}$ är olika, så de är inte likformiga.
 
-**Svar:** Nej — sidförhållandena måste också kontrolleras.`,
+**Svar:** Nej, sidförhållandena måste också kontrolleras.`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Trapetserna i figuren är likformiga.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-17 -115 392 140" width="573" height="205" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två likformiga trapetser. Den mindre har de parallella sidorna 4 och 7 och det vänstra benet 3. Den större har den övre parallella sidan 10, den nedre x och det vänstra benet y."><polygon points="0,0 91,0 65,-36.8 13,-36.8" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><polygon points="139,0 366.5,0 301.5,-91.9 171.5,-91.9" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><text x="45.5" y="17.6" font-size="13" text-anchor="middle" fill="#1f2530">7</text><text x="39" y="-45.2" font-size="13" text-anchor="middle" fill="#1f2530">4</text><text x="-9.1" y="-18.2" font-size="13" text-anchor="middle" fill="#1f2530">3</text><text x="252.8" y="17.6" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="236.5" y="-100.4" font-size="13" text-anchor="middle" fill="#1f2530">10</text><text x="139.6" y="-45.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="370.5" y="-95.9" font-size="13" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+Bestäm sidorna $x$ och $y$. Svara i cm.`,
+            answer: { value: 17.5, unit: 'cm' },
+            delsvar: [
+                { value: 17.5, unit: 'cm', etikett: '$x =$' },
+                { value: 7.5, unit: 'cm', etikett: '$y =$' },
+            ],
+            solution: `Vi bestämmer först skalfaktorn med två motsvarande sidor som båda är kända. Den övre parallella sidan är 4 cm i den mindre trapetsen och 10 cm i den större:
+
+$$ \\text{Skalfaktor} = \\frac{10}{4} = 2{,}5 $$
+
+Alla sidor i den större trapetsen är alltså 2,5 gånger längre än motsvarande sidor i den mindre.
+
+Sidan $x$ är den nedre parallella sidan och motsvarar sidan 7 cm:
+
+$$ x = 7 \\cdot 2{,}5 = 17{,}5\\ \\mathrm{cm} $$
+
+Sidan $y$ är det vänstra benet och motsvarar sidan 3 cm:
+
+$$ y = 3 \\cdot 2{,}5 = 7{,}5\\ \\mathrm{cm} $$
+
+**Svar:** $x = 17{,}5\\ \\mathrm{cm}$ och $y = 7{,}5\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 1,
+            question: `Ett foto är 10 cm brett och 15 cm högt. Det förstoras till en affisch som är likformig med fotot och 32 cm bred. Hur hög blir affischen? Svara i cm.`,
+            answer: { value: 48, unit: 'cm' },
+            solution: `Affischen och fotot är likformiga rektanglar, så förhållandet mellan motsvarande sidor är lika. Bredden 10 cm motsvarar bredden 32 cm, och vi kallar affischens höjd $h$.
+
+**Med skalfaktor:**
+
+$$ \\text{Skalfaktor} = \\frac{32}{10} = 3{,}2 $$
+
+$$ h = 15 \\cdot 3{,}2 = 48\\ \\mathrm{cm} $$
+
+**Med ekvation:**
+
+$$ \\frac{h}{15} = \\frac{32}{10} $$
+
+Vi multiplicerar båda led med 15:
+
+$$ h = \\frac{32 \\cdot 15}{10} = \\frac{480}{10} = 48 $$
+
+Rimligt: fotot är 1,5 gånger så högt som det är brett, och $32 \\cdot 1{,}5 = 48$.
+
+**Svar:** 48 cm`,
+        },
+        {
+            level: 1,
+            question: `Vilken av rektanglarna är likformig med en rektangel som är 3 cm bred och 5 cm lång?`,
+            choices: [
+                `6 cm bred och 8 cm lång`,
+                `5 cm bred och 7 cm lång`,
+                `4,5 cm bred och 6 cm lång`,
+                `9 cm bred och 15 cm lång`,
+            ],
+            correct: 3,
+            solution: `Alla vinklar i en rektangel är 90°, så vinklarna stämmer alltid. Det som avgör är om förhållandet mellan motsvarande sidor är lika. Vi jämför kvoten bredd genom längd i varje rektangel med kvoten i den givna:
+
+$$ \\frac{3}{5} = 0{,}6 $$
+
+$$ \\frac{6}{8} = 0{,}75 \\qquad \\frac{5}{7} \\approx 0{,}71 \\qquad \\frac{4{,}5}{6} = 0{,}75 \\qquad \\frac{9}{15} = 0{,}6 $$
+
+Bara rektangeln som är 9 cm bred och 15 cm lång har samma kvot. Den är en förstoring med skalfaktorn 3, eftersom $3 \\cdot 3 = 9$ och $5 \\cdot 3 = 15$.
+
+Observera rektangeln 5 cm × 7 cm: båda sidorna är 2 cm längre än i den givna, men att lägga till lika mycket ger inte samma form. Sidorna ska multipliceras med samma tal.
+
+**Svar:** 9 cm bred och 15 cm lång`,
+        },
+        {
+            level: 1,
+            question: `Fyrhörningarna $ABCD$ och $EFGH$ är likformiga. Hörnet $A$ motsvarar $E$, $B$ motsvarar $F$, $C$ motsvarar $G$ och $D$ motsvarar $H$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-20 -163 360 188" width="526" height="275" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två likformiga fyrhörningar. I ABCD är AB 8, BC 6 och AD 5, vinkeln A är 80 grader och vinkeln B 95 grader. Fyrhörningen EFGH är större och spegelvänd. Där är EF 12, sidan FG betecknas x och vinkeln F betecknas v."><polygon points="0,0 96,0 102.3,-71.7 10.4,-59.1" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><polygon points="296,-6 155.1,-35.9 168.3,-143.1 299.1,-95.9" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><text x="-10.2" y="10.9" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="105.6" y="11.7" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="111.7" y="-74.5" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="0.3" y="-60.9" font-size="13" text-anchor="middle" fill="#1f2530">D</text><text x="304.6" y="6.9" font-size="13" text-anchor="middle" fill="#1f2530">E</text><text x="144.2" y="-26.4" font-size="13" text-anchor="middle" fill="#1f2530">F</text><text x="160.6" y="-147.8" font-size="13" text-anchor="middle" fill="#1f2530">G</text><text x="310.4" y="-95.6" font-size="13" text-anchor="middle" fill="#1f2530">H</text><text x="48" y="17.6" font-size="13" text-anchor="middle" fill="#1f2530">8</text><text x="115.8" y="-30.2" font-size="13" text-anchor="middle" fill="#1f2530">6</text><text x="-11.2" y="-27.3" font-size="13" text-anchor="middle" fill="#1f2530">5</text><path d="M 13,0 A 13 13 0 0 0 2.3,-12.8" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="23" y="-15.1" font-size="12" text-anchor="middle" fill="#1f2530">80°</text><path d="M 97,-12 A 12 12 0 0 0 84,0" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="76.4" y="-17.2" font-size="12" text-anchor="middle" fill="#1f2530">95°</text><text x="222.5" y="-3.7" font-size="13" text-anchor="middle" fill="#1f2530">12</text><text x="145.1" y="-86.6" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><path d="M 156.9,-49.8 A 14 14 0 0 1 168.8,-33" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="176.3" y="-46.8" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="335.1" y="-135.1" font-size="13" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+Bestäm vinkeln $v$ och sidan $x$.`,
+            answer: { value: 95, unit: '°' },
+            delsvar: [
+                { value: 95, unit: '°', etikett: '$v =$' },
+                { value: 9, unit: 'cm', etikett: '$x =$' },
+            ],
+            solution: `I likformiga månghörningar är motsvarande vinklar lika stora. Vinkeln $v$ sitter i hörnet $F$, som motsvarar hörnet $B$:
+
+$$ v = B = 95° $$
+
+Sidan $EF$ motsvarar sidan $AB$. Skalfaktorn från $ABCD$ till $EFGH$ blir
+
+$$ \\text{Skalfaktor} = \\frac{EF}{AB} = \\frac{12}{8} = 1{,}5 $$
+
+Sidan $x = FG$ motsvarar $BC = 6\\ \\mathrm{cm}$:
+
+$$ x = 6 \\cdot 1{,}5 = 9\\ \\mathrm{cm} $$
+
+Att $EFGH$ är spegelvänd spelar ingen roll. Det är bokstävernas ordning som talar om vilka hörn och sidor som motsvarar varandra.
+
+**Svar:** $v = 95°$ och $x = 9\\ \\mathrm{cm}$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `En tavla är 40 cm bred och 60 cm hög. Den sitter i en ram som är 5 cm bred runt om.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-20 -30 184 258" width="269" height="377" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En tavla i en ram. Själva bilden är 40 centimeter bred och 60 centimeter hög. Ramen är 5 centimeter bred runt om."><rect x="0" y="0" width="160" height="224" fill="#d9c7a6" stroke="#1f2530" stroke-width="1.6"/><rect x="16" y="16" width="128" height="192" fill="#eef2f7" stroke="#1f2530" stroke-width="1.3"/><line x1="0" y1="0" x2="16" y2="16" stroke="#1f2530" stroke-width="0.9" stroke-linecap="butt"/><line x1="160" y1="0" x2="144" y2="16" stroke="#1f2530" stroke-width="0.9" stroke-linecap="butt"/><line x1="0" y1="224" x2="16" y2="208" stroke="#1f2530" stroke-width="0.9" stroke-linecap="butt"/><line x1="160" y1="224" x2="144" y2="208" stroke="#1f2530" stroke-width="0.9" stroke-linecap="butt"/><line x1="22" y1="186" x2="138" y2="186" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="144,186 138,189 138,183" fill="#5d6470"/><polygon points="16,186 22,189 22,183" fill="#5d6470"/><text x="80" y="180" font-size="13" text-anchor="middle" fill="#1f2530">40 cm</text><line x1="122" y1="22" x2="122" y2="202" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="122,208 119,202 125,202" fill="#5d6470"/><polygon points="122,16 119,22 125,22" fill="#5d6470"/><text x="115" y="116.5" font-size="13" text-anchor="end" fill="#1f2530">60 cm</text><line x1="0" y1="0" x2="0" y2="-26" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="16" y1="16" x2="16" y2="-26" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="-16" y1="-20" x2="-6" y2="-20" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="0,-20 -6,-23 -6,-17" fill="#5d6470"/><line x1="32" y1="-20" x2="22" y2="-20" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="16,-20 22,-23 22,-17" fill="#5d6470"/><text x="36" y="-15.5" font-size="13" text-anchor="start" fill="#1f2530">5 cm</text></svg>
+
+a) Är ramens yttre kant, alltså den yttre rektangeln, likformig med tavlan? Motivera.<br>b) En ny ram ska göras så att den yttre rektangeln blir likformig med tavlan. Ramen ska fortfarande vara 5 cm bred längs tavlans långsidor. Hur bred ska ramen vara längs tavlans kortsidor? Svara i cm.`,
+            answer: { value: 7.5, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 7.5, unit: 'cm', etikett: 'bredd längs kortsidorna' },
+            ],
+            solution: `**a)** Ramen lägger till 5 cm på båda sidor av tavlan, både i bredd och i höjd. Den yttre rektangeln är därför
+
+$$ 40 + 2 \\cdot 5 = 50\\ \\mathrm{cm} \\text{ bred och } 60 + 2 \\cdot 5 = 70\\ \\mathrm{cm} \\text{ hög} $$
+
+Alla vinklar är 90° i båda rektanglarna. Vi jämför förhållandet mellan motsvarande sidor:
+
+$$ \\frac{40}{50} = 0{,}8 \\qquad \\frac{60}{70} \\approx 0{,}857 $$
+
+Förhållandena är olika, så rektanglarna är inte likformiga.
+
+**Svar:** Nej, bredderna har förhållandet 0,8 och höjderna ungefär 0,857.
+
+**b)** Ramen längs långsidorna sitter till vänster och till höger om tavlan och lägger till bredden. Den yttre bredden blir
+
+$$ 40 + 2 \\cdot 5 = 50\\ \\mathrm{cm} $$
+
+Den yttre rektangeln ska vara likformig med tavlan. Skalfaktorn från tavlan till den yttre rektangeln är
+
+$$ \\text{Skalfaktor} = \\frac{50}{40} = 1{,}25 $$
+
+och den yttre höjden ska därför vara
+
+$$ 60 \\cdot 1{,}25 = 75\\ \\mathrm{cm} $$
+
+Ramen längs kortsidorna sitter ovanför och nedanför tavlan och ska tillsammans ge $75 - 60 = 15\\ \\mathrm{cm}$. Bredden på var sida blir
+
+$$ \\frac{75 - 60}{2} = \\frac{15}{2} = 7{,}5\\ \\mathrm{cm} $$
+
+Rimligt: tavlan är högre än den är bred, så ramen måste vara bredare upptill och nedtill än vid sidorna.
+
+**Svar:** 7,5 cm`,
+        },
+        {
+            level: 2,
+            question: `En modelljärnväg byggs i skala 1 : 87. Det betyder att modellen är likformig med verkligheten och att varje längd i verkligheten är 87 gånger så lång som i modellen.<br>a) En modellvagn är 23,5 cm lång. Hur lång är den verkliga vagnen? Svara i meter.<br>b) En verklig dörr är 2,0 m hög. Hur hög ska dörren vara i modellen? Svara i cm.`,
+            answer: { value: 20.4, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 20.4, unit: 'm', tol: 0.05, etikett: 'vagnens längd' },
+                { del: 'b', value: 2.3, unit: 'cm', tol: 0.05, etikett: 'dörrens höjd' },
+            ],
+            solution: `Skalfaktorn från modell till verklighet är 87.
+
+**a)** Den verkliga längden är 87 gånger modellens längd:
+
+$$ 23{,}5 \\cdot 87 = 2\\,044{,}5\\ \\mathrm{cm} $$
+
+Vi gör om till meter genom att dividera med 100:
+
+$$ 2\\,044{,}5\\ \\mathrm{cm} = 20{,}445\\ \\mathrm{m} \\approx 20{,}4\\ \\mathrm{m} $$
+
+Längden 23,5 cm har tre värdesiffror, så svaret avrundas till tre värdesiffror. Rimligt: en järnvägsvagn är ungefär 20 m lång.
+
+**Svar:** 20,4 m
+
+**b)** Nu går vi från verklighet till modell och dividerar med 87. Först gör vi om höjden till centimeter, $2{,}0\\ \\mathrm{m} = 200\\ \\mathrm{cm}$:
+
+$$ \\frac{200}{87} = 2{,}298\\ldots \\approx 2{,}3\\ \\mathrm{cm} $$
+
+Höjden 2,0 m har två värdesiffror, så svaret avrundas till två.
+
+**Svar:** 2,3 cm`,
+        },
+        {
+            level: 2,
+            question: `Fyrhörningarna i figuren är likformiga. Den större är vriden och spegelvänd i förhållande till den mindre.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-4 -129 293 154" width="428" height="225" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två likformiga fyrhörningar med två räta vinklar och en vinkel på 60 grader. Den mindre har sidorna 6, 5 och 3,5. Den större är vriden och spegelvänd och har sidorna 9,6, x och y."><polygon points="0,0 84,0 49,-60.6 0,-60.6" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><polygon points="241,-122.4 241,12 144,-44 144,-122.4" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><text x="42" y="17.6" font-size="13" text-anchor="middle" fill="#1f2530">6</text><text x="80.6" y="-32.3" font-size="13" text-anchor="middle" fill="#1f2530">5</text><text x="24.5" y="-69.1" font-size="13" text-anchor="middle" fill="#1f2530">3,5</text><path d="M 9,0 L 9,-9 L 0,-9" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 0,-51.6 L 9,-51.6 L 9,-60.6" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 77.5,-11.3 A 13 13 0 0 0 71,0" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="58.9" y="-10.3" font-size="12" text-anchor="middle" fill="#1f2530">60°</text><text x="265.3" y="-50.7" font-size="13" text-anchor="middle" fill="#1f2530">9,6</text><text x="185.1" y="-0.2" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="127.2" y="-78.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan></text><path d="M 241,-113.4 L 232,-113.4 L 232,-122.4" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 153,-122.4 L 153,-113.4 L 144,-113.4" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 228,4.5 A 15 15 0 0 1 241,-3" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="225.5" y="-10.6" font-size="12" text-anchor="middle" fill="#1f2530">60°</text><text x="285" y="-114.4" font-size="13" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+Bestäm sidorna $x$ och $y$. Svara i cm.`,
+            answer: { value: 8, unit: 'cm' },
+            delsvar: [
+                { value: 8, unit: 'cm', etikett: '$x =$' },
+                { value: 5.6, unit: 'cm', etikett: '$y =$' },
+            ],
+            solution: `Eftersom figuren är vriden och spegelvänd kan vi inte para ihop sidorna efter läget. Vi använder i stället vinklarna, som är lika stora i motsvarande hörn.
+
+Båda fyrhörningarna har två räta vinklar och en vinkel på 60°. Vinkelsumman i en fyrhörning är 360°, så den fjärde vinkeln är
+
+$$ 360° - 90° - 90° - 60° = 120° $$
+
+Nu beskriver vi varje sida med vinklarna i dess ändar.
+
+| Sidan ligger mellan | Mindre figuren | Större figuren |
+|---|---|---|
+| rät vinkel och 60° | 6 cm | 9,6 cm |
+| 60° och 120° | 5 cm | $x$ |
+| 120° och rät vinkel | 3,5 cm | $y$ |
+
+Skalfaktorn får vi ur det första paret, där båda sidorna är kända:
+
+$$ \\text{Skalfaktor} = \\frac{9{,}6}{6} = 1{,}6 $$
+
+$$ x = 5 \\cdot 1{,}6 = 8\\ \\mathrm{cm} $$
+
+$$ y = 3{,}5 \\cdot 1{,}6 = 5{,}6\\ \\mathrm{cm} $$
+
+**Svar:** $x = 8\\ \\mathrm{cm}$ och $y = 5{,}6\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 2,
+            question: `Vilket av påståendena är sant?`,
+            choices: [
+                `Alla rektanglar är likformiga med varandra.`,
+                `Alla kvadrater är likformiga med varandra.`,
+                `Alla romber är likformiga med varandra.`,
+                `Två parallellogram med samma vinklar är alltid likformiga.`,
+            ],
+            correct: 1,
+            solution: `Vi prövar båda villkoren, vinklarna och sidförhållandena, för varje påstående.
+
+**Kvadrater:** alla vinklar är 90°. En kvadrat med sidan $s$ och en med sidan $t$ har förhållandet $\\dfrac{t}{s}$ mellan alla motsvarande sidor, eftersom alla sidor i en kvadrat är lika långa. Båda villkoren är uppfyllda, så alla kvadrater är likformiga.
+
+**Rektanglar:** vinklarna stämmer, men sidförhållandena behöver inte göra det. En rektangel med sidorna 1 och 1 och en med sidorna 1 och 2 är inte likformiga.
+
+**Romber:** alla sidor är lika långa, så sidförhållandena stämmer alltid. Men vinklarna kan vara olika: en kvadrat och en romb med vinklarna 60° och 120° är inte likformiga.
+
+**Parallellogram med samma vinklar:** vinklarna stämmer, men sidorna kan vara till exempel 2 och 3 i den ena och 2 och 5 i den andra. Då är förhållandena olika.
+
+**Svar:** Alla kvadrater är likformiga med varandra.`,
+        },
+        {
+            level: 2,
+            question: `Två femhörningar är likformiga. Den mindre har sidorna 4 cm, 5 cm, 6 cm, 6 cm och 9 cm. Den större femhörningens omkrets är 45 cm. Bestäm den större femhörningens<br>a) kortaste sida&emsp;&emsp;b) längsta sida.<br>Svara i cm.`,
+            answer: { value: 6, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'cm', etikett: 'kortaste sidan' },
+                { del: 'b', value: 13.5, unit: 'cm', etikett: 'längsta sidan' },
+            ],
+            solution: `Den mindre femhörningens omkrets är
+
+$$ 4 + 5 + 6 + 6 + 9 = 30\\ \\mathrm{cm} $$
+
+I den större femhörningen är varje sida skalfaktorn gånger motsvarande sida i den mindre. Då blir också summan av sidorna, omkretsen, skalfaktorn gånger så stor. Skalfaktorn är därför kvoten mellan omkretsarna:
+
+$$ \\text{Skalfaktor} = \\frac{45}{30} = 1{,}5 $$
+
+Alla sidor multipliceras med samma tal, så den kortaste sidan i den större femhörningen motsvarar den kortaste i den mindre, och den längsta motsvarar den längsta.
+
+**a)**
+
+$$ 4 \\cdot 1{,}5 = 6\\ \\mathrm{cm} $$
+
+**Svar:** 6 cm
+
+**b)**
+
+$$ 9 \\cdot 1{,}5 = 13{,}5\\ \\mathrm{cm} $$
+
+Kontroll: den större femhörningens sidor är 6, 7,5, 9, 9 och 13,5 cm, och $6 + 7{,}5 + 9 + 9 + 13{,}5 = 45$.
+
+**Svar:** 13,5 cm`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `En rektangulär pool är 10 m lång och 4 m bred. Runt poolen ska en plattsatt gång läggas. Gången ska ha samma bredd, $t$, längs poolens båda långsidor och samma bredd, $s$, längs båda kortsidorna.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-52 -18 342 184" width="500" height="269" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär pool, 10 meter lång och 4 meter bred, omgiven av en gång. Gången har bredden t längs långsidorna och bredden s längs kortsidorna."><rect x="0" y="0" width="272" height="128" fill="#e4dccd" stroke="#1f2530" stroke-width="1.6"/><rect x="36" y="24" width="200" height="80" fill="#cfe1f3" stroke="#1f2530" stroke-width="1.4"/><text x="136" y="69" font-size="12" text-anchor="middle" fill="#5d6470">pool</text><line x1="36" y1="130" x2="36" y2="146" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="236" y1="130" x2="236" y2="146" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="42" y1="142" x2="230" y2="142" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="236,142 230,145 230,139" fill="#5d6470"/><polygon points="36,142 42,145 42,139" fill="#5d6470"/><text x="136" y="158" font-size="13" text-anchor="middle" fill="#1f2530">10 m</text><line x1="34" y1="24" x2="-18" y2="24" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="34" y1="104" x2="-18" y2="104" stroke="#5d6470" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="-14" y1="30" x2="-14" y2="98" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="-14,104 -17,98 -11,98" fill="#5d6470"/><polygon points="-14,24 -17,30 -11,30" fill="#5d6470"/><text x="-20" y="68.5" font-size="13" text-anchor="end" fill="#1f2530">4 m</text><line x1="160" y1="6" x2="160" y2="18" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="160,24 157,18 163,18" fill="#5d6470"/><polygon points="160,0 157,6 163,6" fill="#5d6470"/><text x="168" y="-4" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">t</tspan></text><line x1="242" y1="60" x2="266" y2="60" stroke="#5d6470" stroke-width="1.1" stroke-linecap="butt"/><polygon points="272,60 266,63 266,57" fill="#5d6470"/><polygon points="236,60 242,63 242,57" fill="#5d6470"/><text x="278" y="64.5" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan></text></svg>
+
+Gångens yttre kant ska bilda en rektangel som är likformig med poolen, och gången ska ha lika stor area som poolen. Bestäm $t$ och $s$. Svara exakt och avrundat till hela centimeter.`,
+            answer: { value: 0.83, unit: 'm', tol: 0.005 },
+            delsvar: [
+                { value: 0.83, unit: 'm', tol: 0.005, etikett: '$t \\approx$' },
+                { value: 2.07, unit: 'm', tol: 0.005, etikett: '$s \\approx$' },
+            ],
+            solution: `Gången längs långsidorna gör den yttre rektangeln bredare, och gången längs kortsidorna gör den längre. Den yttre rektangeln är därför $(4 + 2t)$ m bred och $(10 + 2s)$ m lång, där $t > 0$ och $s > 0$.
+
+**Vilka sidor motsvarar varandra?** Den yttre rektangelns längd $10 + 2s$ är större än 10. Skulle den motsvara poolens kortsida 4 vore skalfaktorn större än $\\dfrac{10}{4} = 2{,}5$, och den yttre rektangeln minst $2{,}5 \\cdot 10 = 25$ m bred. Dess area vore då större än $25 \\cdot 10 = 250\\ \\mathrm{m^2}$, men den ska vara poolens area plus gångens, alltså $40 + 40 = 80\\ \\mathrm{m^2}$. Därför motsvarar bredd bredd och längd längd.
+
+**Villkoret för likformighet:**
+
+$$ \\frac{4 + 2t}{4} = \\frac{10 + 2s}{10} $$
+
+Vi multiplicerar båda led med 20:
+
+$$ 20 + 10t = 20 + 4s $$
+
+Vi subtraherar 20 från båda led och dividerar med 4:
+
+$$ s = 2{,}5t \\qquad (1) $$
+
+**Villkoret för arean:** poolen har arean $4 \\cdot 10 = 40\\ \\mathrm{m^2}$, och gången ska ha lika stor area. Den yttre rektangeln ska alltså ha arean $80\\ \\mathrm{m^2}$:
+
+$$ (4 + 2t)(10 + 2s) = 80 $$
+
+Vi sätter in (1), $s = 2{,}5t$, så att $10 + 2s = 10 + 5t$:
+
+$$ (4 + 2t)(10 + 5t) = 80 $$
+
+$$ 40 + 20t + 20t + 10t^2 = 80 $$
+
+$$ 10t^2 + 40t - 40 = 0 $$
+
+Vi dividerar båda led med 10:
+
+$$ t^2 + 4t - 4 = 0 $$
+
+*pq*-formeln med $p = 4$ och $q = -4$:
+
+$$ t = -2 \\pm \\sqrt{2^2 + 4} = -2 \\pm \\sqrt{8} = -2 \\pm 2\\sqrt{2} $$
+
+Bredden är positiv, så $t = 2\\sqrt{2} - 2 \\approx 0{,}828\\ \\mathrm{m}$. Insättning i (1), $s = 2{,}5t$, ger
+
+$$ s = 2{,}5\\left(2\\sqrt{2} - 2\\right) = 5\\sqrt{2} - 5 \\approx 2{,}071\\ \\mathrm{m} $$
+
+Kontroll: den yttre rektangeln är $4 + 2t = 4\\sqrt{2}$ m bred och $10 + 2s = 10\\sqrt{2}$ m lång. Båda sidorna är $\\sqrt{2}$ gånger poolens, och arean är $4\\sqrt{2} \\cdot 10\\sqrt{2} = 80\\ \\mathrm{m^2}$.
+
+**Svar:** $t = 2\\sqrt{2} - 2 \\approx 0{,}83\\ \\mathrm{m}$ och $s = 5\\sqrt{2} - 5 \\approx 2{,}07\\ \\mathrm{m}$`,
+        },
+        {
+            level: 3,
+            question: `Rektangeln $OABC$ har hörnen $O = (0, 0)$, $A = (8, 0)$, $B = (8, 4)$ och $C = (0, 4)$. Punkten $P$ ligger på diagonalen $AC$, mellan $A$ och $C$. En mindre rektangel har ett hörn i origo, två sidor längs koordinataxlarna och det motstående hörnet i $P$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-24 -176 316 198" width="462" height="289" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med rektangeln OABC, där O är origo, A är (8, 0), B är (8, 4) och C är (0, 4). Diagonalen AC är streckad. En mindre rektangel har ett hörn i origo och det motstående hörnet P på diagonalen."><line x1="0" y1="0" x2="0" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="30" y1="0" x2="30" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="60" y1="0" x2="60" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="90" y1="0" x2="90" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="120" y1="0" x2="120" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="150" y1="0" x2="150" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="180" y1="0" x2="180" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="210" y1="0" x2="210" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="240" y1="0" x2="240" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="270" y1="0" x2="270" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="0" y1="0" x2="270" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="0" y1="-30" x2="270" y2="-30" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="0" y1="-60" x2="270" y2="-60" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="0" y1="-90" x2="270" y2="-90" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="0" y1="-120" x2="270" y2="-120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="0" y1="-150" x2="270" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/><line x1="0" y1="0" x2="280" y2="0" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="288,0 279,-4.5 279,4.5" fill="#1f2530"/><line x1="0" y1="0" x2="0" y2="-160" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="0,-168 -4.5,-159 4.5,-159" fill="#1f2530"/><text x="288" y="17" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9" y="-158" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="60" y="15" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="120" y="15" font-size="11" text-anchor="middle" fill="#1f2530">4</text><text x="180" y="15" font-size="11" text-anchor="middle" fill="#1f2530">6</text><text x="-5" y="-26" font-size="11" text-anchor="end" fill="#1f2530">1</text><text x="-5" y="-56" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="-5" y="-86" font-size="11" text-anchor="end" fill="#1f2530">3</text><text x="-5" y="-146" font-size="11" text-anchor="end" fill="#1f2530">5</text><polygon points="0,0 240,0 240,-120 0,-120" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="240" y1="0" x2="0" y2="-120" stroke="#5d6470" stroke-width="1.2" stroke-dasharray="6 4" stroke-linecap="butt"/><rect x="0" y="-30" width="180" height="30" fill="rgba(37,99,201,0.14)" stroke="#2563c9" stroke-width="1.6"/><circle cx="180" cy="-30" r="3" fill="#2563c9"/><text x="184" y="-37" font-size="13" text-anchor="start" fill="#2563c9">P</text><text x="-8" y="15" font-size="13" text-anchor="end" fill="#1f2530">O</text><text x="246" y="15" font-size="13" text-anchor="start" fill="#1f2530">A</text><text x="246" y="-125" font-size="13" text-anchor="start" fill="#1f2530">B</text><text x="-8" y="-126" font-size="13" text-anchor="end" fill="#1f2530">C</text></svg>
+
+a) Bestäm koordinaterna för alla lägen på $P$ där den mindre rektangeln är likformig med $OABC$.<br>b) Visa att ett av lägena i a) ger den största area som den mindre rektangeln kan få.`,
+            answer: { value: 4, unit: '' },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: 'första lägets $x$-koordinat' },
+                { del: 'a', value: 2, unit: '', etikett: 'första lägets $y$-koordinat' },
+                { del: 'a', value: 1.6, unit: '', etikett: 'andra lägets $x$-koordinat' },
+                { del: 'a', value: 3.2, unit: '', etikett: 'andra lägets $y$-koordinat' },
+                { del: 'b' },
+            ],
+            solution: `**Diagonalens ekvation.** Linjen $AC$ går genom $A = (8, 0)$ och $C = (0, 4)$. Riktningskoefficienten är
+
+$$ k = \\frac{4 - 0}{0 - 8} = -\\frac{1}{2} $$
+
+och linjen skär $y$-axeln i $C$, så $m = 4$:
+
+$$ y = 4 - \\frac{x}{2} $$
+
+Vi kallar $P$:s $x$-koordinat $t$, där $0 < t < 8$. Då är $P = \\left(t,\\ 4 - \\dfrac{t}{2}\\right)$, och den mindre rektangeln har den vågräta sidan $t$ och den lodräta sidan $4 - \\dfrac{t}{2}$.
+
+**a)** Rektangeln $OABC$ har sidorna 8 och 4, så långsidan är dubbelt så lång som kortsidan. Den mindre rektangeln är likformig med den precis när också dess långsida är dubbelt så lång som dess kortsida. Vi vet inte vilken sida som är längst, så vi prövar båda fallen.
+
+*Den vågräta sidan är längst:*
+
+$$ t = 2\\left(4 - \\frac{t}{2}\\right) $$
+
+$$ t = 8 - t $$
+
+$$ 2t = 8 \\iff t = 4 $$
+
+Då är $y = 4 - \\dfrac{4}{2} = 2$, så $P = (4, 2)$ och rektangeln är 4 lång och 2 hög. Den vågräta sidan är mycket riktigt längst.
+
+*Den lodräta sidan är längst:*
+
+$$ 4 - \\frac{t}{2} = 2t $$
+
+Vi multiplicerar båda led med 2:
+
+$$ 8 - t = 4t $$
+
+$$ 8 = 5t \\iff t = 1{,}6 $$
+
+Då är $y = 4 - \\dfrac{1{,}6}{2} = 3{,}2$, så $P = (1{,}6;\\ 3{,}2)$ och rektangeln är 1,6 bred och 3,2 hög. Den står på högkant men har samma form som $OABC$, eftersom $\\dfrac{3{,}2}{1{,}6} = 2$.
+
+Båda punkterna ligger mellan $A$ och $C$, eftersom $0 < t < 8$.
+
+**Svar:** $P = (4, 2)$ eller $P = (1{,}6;\\ 3{,}2)$
+
+**b)** Den mindre rektangelns area som funktion av $t$ är
+
+$$ A(t) = t\\left(4 - \\frac{t}{2}\\right) = 4t - \\frac{t^2}{2} $$
+
+Det är en andragradsfunktion med negativ $t^2$-koefficient, så grafen är en parabel med en maximipunkt. Nollställena är $t = 0$ och $t = 8$ (då $4 - \\dfrac{t}{2} = 0$), och symmetrilinjen ligger mitt emellan dem:
+
+$$ t = \\frac{0 + 8}{2} = 4 $$
+
+Den största arean fås alltså när $t = 4$, och den är
+
+$$ A(4) = 4 \\cdot 4 - \\frac{4^2}{2} = 16 - 8 = 8 $$
+
+Läget $t = 4$ är just läget $P = (4, 2)$ i a). Rektangeln med störst area är alltså den likformiga rektangeln som ligger likadant som $OABC$, med sidorna halva $OABC$:s.
+
+**Svar:** Arean $A(t) = 4t - \\dfrac{t^2}{2}$ är störst, 8 areaenheter, när $t = 4$, alltså i läget $P = (4, 2)$.`,
+        },
+        {
+            level: 3,
+            question: `Ett rektangulärt papper har kortsidan 1 och långsidan $k$. Det delas med sträckor parallella med kortsidan i $n$ lika breda remsor, där $n \\geq 2$. Varje remsa ska vara likformig med hela papperet.<br>a) Bestäm $k$ exakt när $n = 2$, alltså när papperet delas mitt itu.<br>b) Bestäm $k$ uttryckt i $n$.`,
+            answer: { value: 1.41, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 1.41, unit: '', tol: 0.005, etikett: '$k \\approx$' },
+                { del: 'b' },
+            ],
+            solution: `Långsidan $k$ delas i $n$ lika delar, så varje remsa har sidorna 1 och $\\dfrac{k}{n}$. Vi börjar med det allmänna fallet och tar sedan $n = 2$.
+
+Vilken sida i remsan är kortast?
+
+- **Om $\\dfrac{k}{n} \\geq 1$** är kortsidan 1 i både remsan och papperet. Då måste långsidorna också vara lika, $\\dfrac{k}{n} = k$, vilket ger $n = 1$. Det strider mot $n \\geq 2$.
+- **Alltså är $\\dfrac{k}{n} < 1$.** Remsans kortsida är $\\dfrac{k}{n}$ och dess långsida är 1.
+
+Kvoten långsida genom kortsida ska vara lika i papperet och i remsan:
+
+$$ \\frac{k}{1} = \\frac{1}{\\dfrac{k}{n}} $$
+
+$$ k = \\frac{n}{k} $$
+
+Vi multiplicerar båda led med $k$:
+
+$$ k^2 = n $$
+
+$$ k = \\pm\\sqrt{n} $$
+
+Längden är positiv, så $k = \\sqrt{n}$. Kontroll av villkoret: $\\dfrac{k}{n} = \\dfrac{\\sqrt{n}}{n} = \\dfrac{1}{\\sqrt{n}}$, som är mindre än 1 när $n \\geq 2$.
+
+**a)** Med $n = 2$:
+
+$$ k = \\sqrt{2} \\approx 1{,}41 $$
+
+Rimligt: det är A-formatets form. Ett A4-ark är 210 mm × 297 mm och $\\dfrac{297}{210} \\approx 1{,}41$. Viks det mitt itu blir det ett A5-ark med samma form.
+
+**Svar:** $k = \\sqrt{2} \\approx 1{,}41$
+
+**b)**
+
+**Svar:** $k = \\sqrt{n}$`,
+        },
+        {
+            level: 3,
+            question: `En trapets har de parallella sidorna 4 cm och 9 cm. En sträcka $x$, parallell med dem, delar trapetsen i två mindre trapetser som är likformiga med varandra.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-4 -135 264 160" width="386" height="234" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En trapets med den övre parallella sidan 4 och den nedre 9. En streckad sträcka x parallell med dem delar trapetsen i en övre och en nedre trapets."><polygon points="0,0 252,0 154,-112 42,-112" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="25.2" y1="-67.2" x2="193.2" y2="-67.2" stroke="#2563c9" stroke-width="1.5" stroke-dasharray="6 4" stroke-linecap="butt"/><text x="126" y="17.6" font-size="13" text-anchor="middle" fill="#1f2530">9</text><text x="98" y="-120.4" font-size="13" text-anchor="middle" fill="#1f2530">4</text><text x="109.2" y="-73.6" font-size="13" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">x</tspan></text><text x="256" y="-114" font-size="13" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+a) Bestäm $x$. Svara i cm.<br>b) Visa att sträckan har längden $\\sqrt{ab}$ om trapetsens parallella sidor är $a$ och $b$.`,
+            answer: { value: 6, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 6, unit: 'cm', etikett: '$x =$' },
+                { del: 'b' },
+            ],
+            solution: `**Vilka sidor motsvarar varandra?** Sträckan $x$ är parallell med de parallella sidorna. Den övre trapetsen har därför samma vinklar i sina övre hörn som hela trapetsen har upptill, och samma vinklar i sina nedre hörn som hela trapetsen har nedtill (likbelägna vinklar vid parallella linjer). Samma sak gäller den nedre trapetsen. Motsvarande hörn ligger alltså på samma plats i båda, och därför motsvarar den övre parallella sidan i den ena den övre i den andra:
+
+| | Övre trapetsen | Nedre trapetsen |
+|---|---|---|
+| övre parallella sida | 4 | $x$ |
+| nedre parallella sida | $x$ | 9 |
+
+**a)** Förhållandet mellan motsvarande sidor ska vara lika:
+
+$$ \\frac{x}{4} = \\frac{9}{x} $$
+
+Vi multiplicerar båda led med $4x$:
+
+$$ x^2 = 36 $$
+
+$$ x = \\pm 6 $$
+
+En längd är positiv, så $x = 6$ och skalfaktorn är $\\dfrac{6}{4} = 1{,}5$.
+
+För likformighet måste även benen ha förhållandet 1,5. Trapetsens bredd växer jämnt från 4 upptill till 9 nedtill, så bredden ökar med $6 - 4 = 2$ i den övre delen och med $9 - 6 = 3$ i den nedre. Benen delas därför i förhållandet
+
+$$ \\frac{9 - 6}{6 - 4} = \\frac{3}{2} = 1{,}5 $$
+
+vilket är samma som skalfaktorn. Både vinklar och sidförhållanden stämmer.
+
+**Svar:** 6 cm
+
+**b)** Med de parallella sidorna $a$ och $b$ (där $a < b$) ger samma resonemang
+
+$$ \\frac{x}{a} = \\frac{b}{x} \\iff x^2 = ab \\iff x = \\sqrt{ab} $$
+
+där vi har valt den positiva roten. Skalfaktorn är $\\dfrac{x}{a} = \\dfrac{\\sqrt{ab}}{a} = \\dfrac{\\sqrt{b}}{\\sqrt{a}}$.
+
+Benen delas, som i a), i förhållandet
+
+$$ \\frac{b - \\sqrt{ab}}{\\sqrt{ab} - a} = \\frac{\\sqrt{b}\\left(\\sqrt{b} - \\sqrt{a}\\right)}{\\sqrt{a}\\left(\\sqrt{b} - \\sqrt{a}\\right)} = \\frac{\\sqrt{b}}{\\sqrt{a}} $$
+
+vilket är samma som skalfaktorn. Därmed är de två trapetserna likformiga precis när $x = \\sqrt{ab}$.
+
+**Svar:** $x = \\sqrt{ab}$`,
+        },
+        {
+            level: 3,
+            question: `En rektangel har sidorna $x$ cm och $(x + 3)$ cm. En annan rektangel har sidorna $(x + 2)$ cm och $(x + 6)$ cm. Undersök för vilka värden på $x$ rektanglarna är likformiga.`,
+            answer: { value: 6, unit: '' },
+            solution: `Alla vinklar är 90°, så rektanglarna är likformiga när sidorna har samma förhållande. Sidlängderna måste vara positiva, så $x > 0$.
+
+I den första rektangeln är $x$ kortast, i den andra $x + 2$. Men vi vet ännu inte vilken sida som motsvarar vilken, så vi undersöker båda sätten att para ihop sidorna.
+
+**Kort med kort och lång med lång:**
+
+$$ \\frac{x + 2}{x} = \\frac{x + 6}{x + 3} $$
+
+Vi multiplicerar båda led med $x(x + 3)$:
+
+$$ (x + 2)(x + 3) = x(x + 6) $$
+
+$$ x^2 + 5x + 6 = x^2 + 6x $$
+
+Vi subtraherar $x^2 + 5x$ från båda led:
+
+$$ 6 = x $$
+
+Kontroll: med $x = 6$ har rektanglarna sidorna 6 och 9 respektive 8 och 12, och
+
+$$ \\frac{8}{6} = \\frac{4}{3} \\qquad \\frac{12}{9} = \\frac{4}{3} $$
+
+**Kort med lång och lång med kort:**
+
+$$ \\frac{x + 6}{x} = \\frac{x + 2}{x + 3} $$
+
+$$ (x + 6)(x + 3) = x(x + 2) $$
+
+$$ x^2 + 9x + 18 = x^2 + 2x $$
+
+$$ 7x = -18 $$
+
+$$ x = -\\frac{18}{7} $$
+
+Det är negativt och förkastas, eftersom $x$ är en sidlängd. (Det kan också inses direkt: den andra rektangelns båda sidor är längre än den första rektangelns, så en kort sida kan inte svara mot en lång.)
+
+**Svar:** Rektanglarna är likformiga bara när $x = 6$.`,
+        },
+        {
+            level: 3,
+            question: `Fyrhörningen $EFGH$ är likformig med fyrhörningen $ABCD$ i figuren. Hörnet $A$ motsvarar $E$, $B$ motsvarar $F$, $C$ motsvarar $G$ och $D$ motsvarar $H$. Punkterna $E = (13, 1)$ och $F = (13, 9)$ är givna.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-22 -203 344 228" width="503" height="333" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med rutnät. Fyrhörningen ABCD har hörnen A i (1, 1), B i (5, 1), C i (6, 3) och D i (2, 4). Punkterna E i (13, 1) och F i (13, 9) är markerade."><line x1="0" y1="0" x2="0" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="15" y1="0" x2="15" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="45" y1="0" x2="45" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="75" y1="0" x2="75" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="105" y1="0" x2="105" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="135" y1="0" x2="135" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="165" y1="0" x2="165" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="195" y1="0" x2="195" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="225" y1="0" x2="225" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="255" y1="0" x2="255" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="270" y1="0" x2="270" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285" y1="0" x2="285" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300" y1="0" x2="300" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="300" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-15" x2="300" y2="-15" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-30" x2="300" y2="-30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-45" x2="300" y2="-45" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-60" x2="300" y2="-60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-75" x2="300" y2="-75" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-90" x2="300" y2="-90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-105" x2="300" y2="-105" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-120" x2="300" y2="-120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-135" x2="300" y2="-135" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-150" x2="300" y2="-150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-165" x2="300" y2="-165" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-180" x2="300" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="310" y2="0" stroke="#1f2530" stroke-width="1.5"/><polygon points="318,0 309,-4.5 309,4.5" fill="#1f2530"/><line x1="0" y1="0" x2="0" y2="-190" stroke="#1f2530" stroke-width="1.5"/><polygon points="0,-198 -4.5,-189 4.5,-189" fill="#1f2530"/><text x="318" y="17" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9" y="-188" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="30" y="15" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="60" y="15" font-size="11" text-anchor="middle" fill="#1f2530">4</text><text x="90" y="15" font-size="11" text-anchor="middle" fill="#1f2530">6</text><text x="120" y="15" font-size="11" text-anchor="middle" fill="#1f2530">8</text><text x="150" y="15" font-size="11" text-anchor="middle" fill="#1f2530">10</text><text x="180" y="15" font-size="11" text-anchor="middle" fill="#1f2530">12</text><text x="210" y="15" font-size="11" text-anchor="middle" fill="#1f2530">14</text><text x="240" y="15" font-size="11" text-anchor="middle" fill="#1f2530">16</text><text x="270" y="15" font-size="11" text-anchor="middle" fill="#1f2530">18</text><text x="300" y="15" font-size="11" text-anchor="middle" fill="#1f2530">20</text><text x="-5" y="-26" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="-5" y="-56" font-size="11" text-anchor="end" fill="#1f2530">4</text><text x="-5" y="-86" font-size="11" text-anchor="end" fill="#1f2530">6</text><text x="-5" y="-116" font-size="11" text-anchor="end" fill="#1f2530">8</text><text x="-5" y="-146" font-size="11" text-anchor="end" fill="#1f2530">10</text><text x="-5" y="-176" font-size="11" text-anchor="end" fill="#1f2530">12</text><text x="-5" y="15" font-size="11" text-anchor="end" fill="#1f2530">0</text><polygon points="15,-15 75,-15 90,-45 30,-60" fill="rgba(37,99,201,0.10)" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><circle cx="15" cy="-15" r="3" fill="#1f2530"/><circle cx="75" cy="-15" r="3" fill="#1f2530"/><circle cx="90" cy="-45" r="3" fill="#1f2530"/><circle cx="30" cy="-60" r="3" fill="#1f2530"/><text x="6" y="-20.4" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="87" y="-13.4" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="101" y="-42.4" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="28" y="-67.4" font-size="13" text-anchor="middle" fill="#1f2530">D</text><circle cx="195" cy="-15" r="3" fill="#2563c9"/><circle cx="195" cy="-135" r="3" fill="#2563c9"/><text x="206" y="-19.4" font-size="13" text-anchor="middle" fill="#2563c9">E</text><text x="206" y="-139.4" font-size="13" text-anchor="middle" fill="#2563c9">F</text></svg>
+
+a) Bestäm koordinaterna för $G$ och $H$ om $EFGH$ inte är spegelvänd i förhållande till $ABCD$.<br>b) Det finns ytterligare ett läge, där $EFGH$ är spegelvänd. Bestäm $G$ och $H$ i det läget.`,
+            answer: { value: 9, unit: '' },
+            delsvar: [
+                { del: 'a', value: 9, unit: '', etikett: '$G$:s $x$-koordinat' },
+                { del: 'a', value: 11, unit: '', etikett: '$G$:s $y$-koordinat' },
+                { del: 'a', value: 7, unit: '', etikett: '$H$:s $x$-koordinat' },
+                { del: 'a', value: 3, unit: '', etikett: '$H$:s $y$-koordinat' },
+                { del: 'b', value: 17, unit: '', etikett: '$G$:s $x$-koordinat' },
+                { del: 'b', value: 11, unit: '', etikett: '$G$:s $y$-koordinat' },
+                { del: 'b', value: 19, unit: '', etikett: '$H$:s $x$-koordinat' },
+                { del: 'b', value: 3, unit: '', etikett: '$H$:s $y$-koordinat' },
+            ],
+            solution: `Ur figuren läser vi av $A = (1, 1)$, $B = (5, 1)$, $C = (6, 3)$ och $D = (2, 4)$.
+
+**Hur förhåller sig figurerna?** Sidan $AB$ går 4 steg åt höger. Den motsvarande sidan $EF$ går 8 steg uppåt. Sidan har alltså blivit dubbelt så lång, skalfaktorn är 2, och den är vriden ett kvarts varv. En likformig figur är en förstorad kopia med samma vinklar, så hela $ABCD$ ska förstoras med faktorn 2 och vridas på samma sätt. Det gör vi genom att beskriva varje hörn som en förflyttning från $A$, förstora förflyttningen med 2 och vrida den.
+
+| Från $A$ till | Förflyttning | Gånger 2 |
+|---|---|---|
+| $B$ | 4 höger, 0 upp | 8 höger, 0 upp |
+| $C$ | 5 höger, 2 upp | 10 höger, 4 upp |
+| $D$ | 1 höger, 3 upp | 2 höger, 6 upp |
+
+**a)** Utan spegling vrids figuren ett kvarts varv moturs: ”höger” blir ”upp” och ”upp” blir ”vänster”. Kontroll: 8 höger blir 8 upp, precis som från $E$ till $F$.
+
+$G$: 10 höger och 4 upp blir 10 upp och 4 vänster från $E$:
+
+$$ G = (13 - 4,\\ 1 + 10) = (9, 11) $$
+
+$H$: 2 höger och 6 upp blir 2 upp och 6 vänster från $E$:
+
+$$ H = (13 - 6,\\ 1 + 2) = (7, 3) $$
+
+Kontroll med avståndsformeln, där varje sida i $EFGH$ ska vara dubbelt så lång som motsvarande sida i $ABCD$:
+
+$$ BC = \\sqrt{1^2 + 2^2} = \\sqrt{5} \\qquad FG = \\sqrt{(9 - 13)^2 + (11 - 9)^2} = \\sqrt{20} = 2\\sqrt{5} $$
+
+$$ DA = \\sqrt{1^2 + 3^2} = \\sqrt{10} \\qquad HE = \\sqrt{(13 - 7)^2 + (1 - 3)^2} = \\sqrt{40} = 2\\sqrt{10} $$
+
+**Svar:** $G = (9, 11)$ och $H = (7, 3)$
+
+**b)** I det spegelvända läget ligger figuren på andra sidan om $EF$. Nu blir ”höger” fortfarande ”upp”, men ”upp” blir ”höger”.
+
+$$ G = (13 + 4,\\ 1 + 10) = (17, 11) $$
+
+$$ H = (13 + 6,\\ 1 + 2) = (19, 3) $$
+
+Det är spegelbilderna av punkterna i a) i linjen $x = 13$, som går genom $E$ och $F$: $9$ ligger 4 steg till vänster om 13 och 17 ligger 4 steg till höger, och likadant för 7 och 19.
+
+**Svar:** $G = (17, 11)$ och $H = (19, 3)$`,
+        },
+        {
+            level: 3,
+            question: `En regelbunden sexhörning har sidan $s$. Mittpunkterna på dess sidor förbinds så att en ny sexhörning bildas inuti den.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-98 -85.9 196 189.9" width="286" height="278" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En regelbunden sexhörning med sidan s. Mittpunkterna på sidorna är markerade och förbundna till en ny, mindre sexhörning inuti."><polygon points="90,0 45,-77.9 -45,-77.9 -90,0 -45,77.9 45,77.9" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><polygon points="67.5,-39 0,-77.9 -67.5,-39 -67.5,39 0,77.9 67.5,39" fill="rgba(37,99,201,0.10)" stroke="#2563c9" stroke-width="1.6" stroke-linejoin="round"/><circle cx="67.5" cy="-39" r="2.8" fill="#2563c9"/><circle cx="0" cy="-77.9" r="2.8" fill="#2563c9"/><circle cx="-67.5" cy="-39" r="2.8" fill="#2563c9"/><circle cx="-67.5" cy="39" r="2.8" fill="#2563c9"/><circle cx="0" cy="77.9" r="2.8" fill="#2563c9"/><circle cx="67.5" cy="39" r="2.8" fill="#2563c9"/><text x="0" y="95.9" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">s</tspan></text><line x1="-22.5" y1="73.9" x2="-22.5" y2="81.9" stroke="#1f2530" stroke-width="1.2" stroke-linecap="butt"/><line x1="22.5" y1="73.9" x2="22.5" y2="81.9" stroke="#1f2530" stroke-width="1.2" stroke-linecap="butt"/></svg>
+
+a) Visa att den nya sexhörningen är likformig med den ursprungliga.<br>b) Bestäm skalfaktorn från den ursprungliga sexhörningen till den nya. Svara exakt.`,
+            answer: { value: 0.87, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.87, unit: '', tol: 0.005, etikett: 'skalfaktor $\\approx$' },
+            ],
+            solution: `En regelbunden sexhörning har alla sidor lika långa och alla vinklar lika stora. Vinkelsumman i en sexhörning är $(6 - 2) \\cdot 180° = 720°$, så varje vinkel är $\\dfrac{720°}{6} = 120°$.
+
+**a)** Vid varje hörn i den ursprungliga sexhörningen skär den nya sexhörningen av en triangel. Dess två sidor från hörnet är halva sexhörningssidor, alltså $\\dfrac{s}{2}$ vardera, och vinkeln mellan dem är 120°.
+
+*Den nya sexhörningens sidor.* Alla sex hörntrianglar har två sidor $\\dfrac{s}{2}$ och den mellanliggande vinkeln 120°. De är därför kongruenta (sida, vinkel, sida), och deras tredje sidor är lika långa. Det är just den nya sexhörningens sidor, så alla dess sidor är lika långa.
+
+*Den nya sexhörningens vinklar.* Varje hörntriangel är likbent, så dess två basvinklar är lika stora:
+
+$$ \\frac{180° - 120°}{2} = 30° $$
+
+I en mittpunkt $M$ möts två hörntrianglar och den nya sexhörningen. Den gamla sidan genom $M$ är en rak linje, så vinklarna där har summan 180°. Den nya sexhörningens vinkel i $M$ blir
+
+$$ 180° - 30° - 30° = 120° $$
+
+och så är det i alla sex mittpunkterna.
+
+*Slutsats.* Motsvarande vinklar är lika stora, 120° i båda sexhörningarna. Alla sidor i den nya är lika långa, och alla sidor i den ursprungliga är $s$, så förhållandet mellan varje par av motsvarande sidor är detsamma. Båda villkoren är uppfyllda, och sexhörningarna är likformiga.
+
+**b)** Skalfaktorn är den nya sidan genom $s$. Vi bestämmer den nya sidan, alltså basen $b$ i en hörntriangel.
+
+Vi drar höjden från hörnet ned till basen. I en likbent triangel delar den både toppvinkeln och basen mitt itu. Det bildas två rätvinkliga trianglar med hypotenusan $\\dfrac{s}{2}$, vinkeln 60° vid hörnet och 30° vid basen.
+
+En rätvinklig triangel med vinklarna 30° och 60° är en halv liksidig triangel, så kateten mot 30°-vinkeln, alltså höjden $h$, är hälften av hypotenusan:
+
+$$ h = \\frac{1}{2} \\cdot \\frac{s}{2} = \\frac{s}{4} $$
+
+Pythagoras sats ger halva basen:
+
+$$ \\left(\\frac{b}{2}\\right)^2 = \\left(\\frac{s}{2}\\right)^2 - \\left(\\frac{s}{4}\\right)^2 = \\frac{s^2}{4} - \\frac{s^2}{16} = \\frac{3s^2}{16} $$
+
+$$ \\frac{b}{2} = \\frac{\\sqrt{3}\\, s}{4} $$
+
+$$ b = \\frac{\\sqrt{3}\\, s}{2} $$
+
+Skalfaktorn blir
+
+$$ \\text{Skalfaktor} = \\frac{b}{s} = \\frac{\\sqrt{3}}{2} \\approx 0{,}87 $$
+
+Rimligt: den nya sexhörningen ligger inuti den gamla, så skalfaktorn ska vara mindre än 1.
+
+**Svar:** $\\dfrac{\\sqrt{3}}{2} \\approx 0{,}87$`,
         },
     ],
 
@@ -142408,7 +146019,7 @@ Motexempel: en kvadrat ($1 \\times 1$) och en avlång rektangel ($1 \\times 5$) 
                 `Att båda trianglarna är rätvinkliga`,
             ],
             correct: 0,
-            solution: `För trianglar räcker ETT villkor — lika vinklar eller lika sidförhållanden. (Det räcker till och med att två vinklar är lika, eftersom den tredje då är bestämd av vinkelsumman.)
+            solution: `För trianglar räcker ETT villkor: lika vinklar eller lika sidförhållanden. (Det räcker till och med att två vinklar är lika, eftersom den tredje då är bestämd av vinkelsumman.)
 
 **Svar:** Ett av villkoren räcker.`,
         },
@@ -142416,7 +146027,7 @@ Motexempel: en kvadrat ($1 \\times 1$) och en avlång rektangel ($1 \\times 5$) 
             level: 1,
             question: `Två trianglar är likformiga. Den ena har sidorna 3, 4 och 5 cm. Den andra har sidorna 6, 8 och $x$ cm. Bestäm $x$.`,
             answer: { value: 10, unit: 'cm' },
-            solution: `Skalfaktorn är $\\dfrac{6}{3} = 2$ — alla sidor i den stora triangeln är dubbelt så långa:
+            solution: `Skalfaktorn är $\\dfrac{6}{3} = 2$. Alla sidor i den stora triangeln är alltså dubbelt så långa:
 
 $$ x = 5 \\cdot 2 = 10 $$
 
@@ -142430,16 +146041,16 @@ $$ x = 5 \\cdot 2 = 10 $$
 
 $$ v = 180° - 35° - 80° = 65° $$
 
-(Det är därför två lika vinklar räcker för likformighet — den tredje följer alltid med.)
+(Det är därför två lika vinklar räcker för likformighet: den tredje följer alltid med.)
 
 **Svar:** 65°`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En 1,5 meter hög pinne kastar en 2 meter lång skugga. Samtidigt kastar ett träd en 12 meter lång skugga. Hur högt är trädet? Svara i meter.`,
             answer: { value: 9, unit: 'm' },
-            solution: `Solstrålarna träffar pinnen och trädet under samma vinkel, och båda står vinkelrätt mot marken — trianglarna är likformiga (två lika vinklar). Sidförhållandena är lika:
+            solution: `Solstrålarna träffar pinnen och trädet under samma vinkel, och båda står vinkelrätt mot marken. Trianglarna är alltså likformiga (två lika vinklar). Sidförhållandena är lika:
 
 $$ \\frac{h}{1{,}5} = \\frac{12}{2} $$
 
@@ -142448,7 +146059,7 @@ $$ h = \\frac{12}{2} \\cdot 1{,}5 = 9 $$
 **Svar:** 9 m`,
         },
         {
-            level: 2,
+            level: 1,
             question: `$\\triangle ABC \\sim \\triangle DEF$ med $AB = 5$ cm, $DE = 8$ cm och $BC = 7{,}5$ cm. Bestäm $EF$. Svara i cm.`,
             answer: { value: 12, unit: 'cm' },
             solution: `Motsvarande sidor har samma förhållande:
@@ -142461,10 +146072,10 @@ $$ EF = 7{,}5 \\cdot \\frac{8}{5} = 12 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En lyktstolpe är 2,4 meter hög. En person som är 1,8 meter lång står 4,0 meter från stolpen. Hur lång blir personens skugga (räknat från personen och bort från stolpen)? Svara i meter.`,
             answer: { value: 12, unit: 'm' },
-            solution: `Nyckelinsikten: ljusstrålen från lyktan över personens huvud till skuggspetsen skapar **två likformiga trianglar med gemensam spets i skuggspetsen** — en stor (stolpen) och en liten (personen).
+            solution: `Nyckelinsikten: ljusstrålen från lyktan över personens huvud till skuggspetsen skapar **två likformiga trianglar med gemensam spets i skuggspetsen**, en stor (stolpen) och en liten (personen).
 
 Kalla skuggans längd $s$. Den lilla triangeln har höjden 1,8 m och basen $s$; den stora har höjden 2,4 m och basen $4{,}0 + s$:
 
@@ -142480,6 +146091,580 @@ $$ 0{,}6s = 7{,}2 \\iff s = 12 $$
 
 **Svar:** 12 m`,
         },
+        {
+            level: 1,
+            question: `Är trianglarna $PQR$ och $STU$ likformiga?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="2.6 2.3 415.8 205.7" width="608" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två trianglar. I triangeln P Q R är vinkeln vid P 52 grader och vinkeln vid Q 71 grader. I den mindre, vridna triangeln S T U är vinkeln vid S 57 grader och vinkeln vid T 52 grader."><polygon points="20,190 190,190 138,39" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><text x="10.3" y="199.8" font-size="13" text-anchor="middle" fill="#1f2530">P</text><text x="199.1" y="200.9" font-size="13" text-anchor="middle" fill="#1f2530">Q</text><text x="140.3" y="32.9" font-size="13" text-anchor="middle" fill="#1f2530">R</text><path d="M 42,190 A 22 22 0 0 0 33.5,172.7" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="52.8" y="178.3" font-size="12" text-anchor="middle" fill="#1f2530">52°</text><path d="M 172,190 A 18 18 0 0 1 184.1,173" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="163.5" y="175.4" font-size="12" text-anchor="middle" fill="#1f2530">71°</text><polygon points="400,60 287.2,19 320.1,120.2" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><text x="410.9" y="63.6" font-size="13" text-anchor="middle" fill="#1f2530">S</text><text x="279.4" y="16" font-size="13" text-anchor="middle" fill="#1f2530">T</text><text x="317.1" y="135.4" font-size="13" text-anchor="middle" fill="#1f2530">U</text><path d="M 381.2,53.2 A 20 20 0 0 0 384,72" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="366.8" y="69.3" font-size="12" text-anchor="middle" fill="#1f2530">57°</text><path d="M 307.9,26.5 A 22 22 0 0 1 294,39.9" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="312.5" y="49.4" font-size="12" text-anchor="middle" fill="#1f2530">52°</text></svg>`,
+            choices: [
+                `Nej, eftersom bara en vinkel är lika stor i båda trianglarna`,
+                `Nej, eftersom trianglarna är olika stora`,
+                `Ja, eftersom alla tre vinklarna är lika stora i båda trianglarna`,
+                `Det går inte att avgöra utan sidlängderna`,
+            ],
+            correct: 2,
+            solution: `Vi räknar ut den vinkel som saknas i varje triangel med vinkelsumman $180^\\circ$.
+
+I $\\triangle PQR$:
+
+$$ R = 180^\\circ - 52^\\circ - 71^\\circ = 57^\\circ $$
+
+I $\\triangle STU$:
+
+$$ U = 180^\\circ - 57^\\circ - 52^\\circ = 71^\\circ $$
+
+Båda trianglarna har alltså vinklarna $52^\\circ$, $57^\\circ$ och $71^\\circ$. Motsvarande vinklar är lika stora, så trianglarna är likformiga: $\\triangle PQR \\sim \\triangle TUS$ ($P$ mot $T$, $Q$ mot $U$ och $R$ mot $S$). Att den ena triangeln är mindre och vriden spelar ingen roll.
+
+**Svar:** Ja, eftersom alla tre vinklarna är lika stora i båda trianglarna`,
+        },
+        {
+            level: 1,
+            question: `En triangel har sidorna 4,0 cm, 6,0 cm och 7,0 cm. En likformig triangel har den kortaste sidan 10 cm. Hur långa är de två andra sidorna i den likformiga triangeln? Svara i cm.`,
+            answer: { value: 15, unit: 'cm' },
+            delsvar: [
+                { value: 15, unit: 'cm', etikett: 'mellanstora sidan' },
+                { value: 17.5, unit: 'cm', etikett: 'längsta sidan' },
+            ],
+            solution: `I likformiga trianglar svarar den kortaste sidan mot den kortaste sidan, och alla sidförhållanden är lika. Skalan från den första triangeln till den andra är
+
+$$ \\frac{10}{4{,}0} = 2{,}5 $$
+
+Alla sidor i den andra triangeln är alltså 2,5 gånger så långa:
+
+$$ 6{,}0 \\cdot 2{,}5 = 15 $$
+
+$$ 7{,}0 \\cdot 2{,}5 = 17{,}5 $$
+
+**Svar:** 15 cm och 17,5 cm`,
+        },
+        {
+            level: 1,
+            question: `Trianglarna $ABC$ och $PQR$ är likformiga. Lika stora vinklar är markerade med lika många bågar. Bestäm sidan $x$. Svara i cm.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="4.3 22.1 563 250.2" width="664" height="295" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två likformiga trianglar. Triangeln A B C har sidorna A B 6,0, B C 9,0 och A C 7,5 centimeter. Den mindre triangeln P Q R är spegelvänd och vriden, med R P lika med 4,0 och P Q lika med x. Vinkeln vid B och vinkeln vid P har en båge, vinkeln vid C och vinkeln vid Q har två bågar."><polygon points="20,250 188,250 46.3,41.6" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><text x="12.5" y="262.7" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="197.1" y="260.8" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="43.3" y="35.7" font-size="13" text-anchor="middle" fill="#1f2530">C</text><path d="M 170,250 A 18 18 0 0 1 177.9,235.1" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 44,59.5 A 18 18 0 0 0 56.4,56.5" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 43.5,63.5 A 22 22 0 0 0 58.6,59.8" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="104" y="265.2" font-size="13" text-anchor="middle" fill="#1f2530">6,0</text><text x="129.2" y="142.3" font-size="13" text-anchor="middle" fill="#1f2530">9,0</text><text x="20.1" y="148.9" font-size="13" text-anchor="middle" fill="#1f2530">7,5</text><polygon points="400,150 447.3,48.5 533.3,192.8" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><text x="389.5" y="158.1" font-size="13" text-anchor="middle" fill="#1f2530">R</text><text x="445.6" y="42.3" font-size="13" text-anchor="middle" fill="#1f2530">P</text><text x="541.6" y="204.7" font-size="13" text-anchor="middle" fill="#1f2530">Q</text><path d="M 439.7,64.8 A 18 18 0 0 0 456.5,64" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 516.1,187.3 A 18 18 0 0 1 524.1,177.4" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 512.3,186.1 A 22 22 0 0 1 522,173.9" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="410.6" y="97.9" font-size="13" text-anchor="middle" fill="#1f2530">4,0</text><text x="498.8" y="120.3" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="563.3" y="52.5" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Vinkeln vid $B$ och vinkeln vid $P$ har en båge, och vinkeln vid $C$ och vinkeln vid $Q$ har två bågar. Då är också vinklarna vid $A$ och $R$ lika stora. Motsvarande hörn är alltså $A$ och $R$, $B$ och $P$ samt $C$ och $Q$.
+
+Sidan $x = PQ$ svarar därför mot $BC = 9{,}0$ cm, och sidan $RP = 4{,}0$ cm svarar mot $AB = 6{,}0$ cm. Sidförhållandena är lika:
+
+$$ \\frac{x}{9{,}0} = \\frac{4{,}0}{6{,}0} $$
+
+Vi multiplicerar båda led med 9,0:
+
+$$ x = \\frac{4{,}0 \\cdot 9{,}0}{6{,}0} = 6{,}0 $$
+
+**Svar:** $x = 6{,}0$ cm`,
+        },
+        {
+            level: 1,
+            question: `En rullstolsramp är 3,0 m lång räknat vågrätt och höjer sig 45 cm från början till slut. Hur högt över marken ligger rampen 1,2 m från början, räknat vågrätt? Svara i cm.`,
+            answer: { value: 18, unit: 'cm' },
+            solution: `Hela rampen och den del av rampen som ligger före punkten bildar två rätvinkliga trianglar med samma lutningsvinkel. Två vinklar är lika, så trianglarna är likformiga, och sidförhållandena är lika. Vi kallar den sökta höjden $h$ och räknar i cm:
+
+$$ \\left[ \\begin{array}{l} \\text{hela rampen: } 300 \\text{ cm vågrätt, } 45 \\text{ cm höjd} \\\\ \\text{delen: } 120 \\text{ cm vågrätt, höjden } h \\end{array} \\right] $$
+
+$$ \\frac{h}{45} = \\frac{120}{300} $$
+
+Vi multiplicerar båda led med 45:
+
+$$ h = \\frac{120 \\cdot 45}{300} = 18 $$
+
+Rimligt: 1,2 m är mindre än halva rampen, så höjden ska vara mindre än hälften av 45 cm.
+
+**Svar:** 18 cm`,
+        },
+        {
+            level: 2,
+            question: `I den rätvinkliga triangeln $ABC$ är vinkeln vid $C$ rät. Höjden från $C$ träffar hypotenusan $AB$ i punkten $D$. Bestäm sträckan $AD$. Svara i cm.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="1.4 16.9 376.8 222.1" width="551" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel A B C med rät vinkel vid C. Höjden från C träffar hypotenusan A B i punkten D. Kateten A C är 6,0 centimeter och hypotenusan A B är 10,0 centimeter."><polygon points="20,200 360,200 142.4,36.8" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="142.4" y1="36.8" x2="142.4" y2="200" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><text x="9.6" y="208.3" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="370.6" y="207.8" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="142.4" y="30.5" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="142.4" y="217.7" font-size="13" text-anchor="middle" fill="#1f2530">D</text><polyline points="136.4,44.8 144.4,50.8 150.4,42.8" fill="none" stroke="#1f2530" stroke-width="1"/><polyline points="151.4,200 151.4,191 142.4,191" fill="none" stroke="#1f2530" stroke-width="1"/><text x="69.5" y="114.3" font-size="13" text-anchor="middle" fill="#1f2530">6,0</text><line x1="27" y1="230" x2="353" y2="230" stroke="#1f2530" stroke-width="1" stroke-linecap="butt"/><polygon points="20,230 27,233.2 27,226.8" fill="#1f2530"/><polygon points="360,230 353,233.2 353,226.8" fill="#1f2530"/><line x1="20" y1="206" x2="20" y2="235" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><line x1="360" y1="206" x2="360" y2="235" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text x="190" y="225.7" font-size="13" text-anchor="middle" fill="#1f2530">10,0</text><text x="364" y="36.8" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>`,
+            answer: { value: 3.6, unit: 'cm' },
+            solution: `Vi jämför den lilla triangeln $ACD$ med hela triangeln $ABC$.
+
+- Vinkeln vid $A$ är gemensam för båda trianglarna.
+- Vinkeln vid $D$ i $\\triangle ACD$ och vinkeln vid $C$ i $\\triangle ABC$ är båda räta.
+
+Två vinklar är lika, så $\\triangle ACD \\sim \\triangle ABC$, med $A$ mot $A$, $D$ mot $C$ och $C$ mot $B$. Sidan $AD$ svarar alltså mot $AC$, och $AC$ svarar mot $AB$ (båda står mot den räta vinkeln). Sidförhållandena är lika:
+
+$$ \\frac{AD}{AC} = \\frac{AC}{AB} $$
+
+$$ \\frac{AD}{6{,}0} = \\frac{6{,}0}{10{,}0} $$
+
+Vi multiplicerar båda led med 6,0:
+
+$$ AD = \\frac{6{,}0 \\cdot 6{,}0}{10{,}0} = 3{,}6 $$
+
+Rimligt: $AD$ är en del av $AB$ och kortare än kateten $AC$.
+
+**Svar:** $AD = 3{,}6$ cm`,
+        },
+        {
+            level: 2,
+            question: `Elin vill veta hur bred en damm är mellan punkterna $A$ och $B$. Hon sätter en käpp i punkten $C$, går från $A$ förbi $C$ till punkten $D$ och från $B$ förbi $C$ till punkten $E$. Hon väljer $D$ och $E$ så att sträckan $DE$ blir parallell med $AB$. Sedan mäter hon sträckorna i figuren. Hur bred är dammen mellan $A$ och $B$? Svara i meter.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="149.2 -20.7 213.2 349.1" width="312" height="510" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En damm med punkterna A och B på var sin sida. Sträckorna från A och B går till en punkt C nedanför dammen och fortsätter förbi C till punkterna D och E, så att sträckan D E är parallell med A B. C A är 35 meter, C D är 12 meter och D E är 9,6 meter."><ellipse cx="256.0" cy="21.3" rx="84.8" ry="34" transform="rotate(-3.44 256.0 21.3)" fill="#d6e6ef" stroke="#5b87a3" stroke-width="1.2"/><text x="256" y="11.3" font-size="12" text-anchor="middle" fill="#3f6a86">damm</text><line x1="169.4" y1="28.5" x2="342.7" y2="18.1" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="169.4" y1="28.5" x2="277.6" y2="299.1" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="342.7" y1="18.1" x2="218.2" y2="302.6" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="277.6" y1="299.1" x2="218.2" y2="302.6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><circle cx="169.4" cy="28.5" r="2.8" fill="#1f2530"/><circle cx="342.7" cy="18.1" r="2.8" fill="#1f2530"/><circle cx="250" cy="230" r="2.8" fill="#1f2530"/><circle cx="277.6" cy="299.1" r="2.8" fill="#1f2530"/><circle cx="218.2" cy="302.6" r="2.8" fill="#1f2530"/><text x="157.4" y="33.2" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="354.7" y="22.8" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="235" y="236.7" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="285.6" y="317.8" font-size="13" text-anchor="middle" fill="#1f2530">D</text><text x="210.2" y="321.3" font-size="13" text-anchor="middle" fill="#1f2530">E</text><text x="190.4" y="141.7" font-size="13" text-anchor="middle" fill="#1f2530">35 m</text><text x="283.1" y="261.5" font-size="13" text-anchor="middle" fill="#1f2530">12 m</text><text x="248.7" y="318" font-size="13" text-anchor="middle" fill="#1f2530">9,6 m</text></svg>`,
+            answer: { value: 28, unit: 'm' },
+            solution: `Vi visar först att trianglarna $ABC$ och $DEC$ är likformiga.
+
+- Vinklarna vid $C$ är vertikalvinklar och därför lika stora.
+- Eftersom $DE$ är parallell med $AB$ är vinkeln vid $A$ och vinkeln vid $D$ alternatvinklar, och de är lika stora.
+
+Två vinklar är lika, så $\\triangle ABC \\sim \\triangle DEC$, med $A$ mot $D$, $B$ mot $E$ och $C$ mot $C$. Då svarar $AB$ mot $DE$ och $CA$ mot $CD$:
+
+$$ \\frac{AB}{DE} = \\frac{CA}{CD} $$
+
+$$ \\frac{AB}{9{,}6} = \\frac{35}{12} $$
+
+Vi multiplicerar båda led med 9,6:
+
+$$ AB = \\frac{35 \\cdot 9{,}6}{12} = 28 $$
+
+Rimligt: $CA$ är knappt tre gånger så lång som $CD$, och 28 m är knappt tre gånger 9,6 m.
+
+**Svar:** 28 m`,
+        },
+        {
+            level: 2,
+            question: `Triangeln $T_1$ har sidorna 6,0 cm, 8,0 cm och 9,0 cm. Triangeln $T_2$ har sidorna 12 cm, 18 cm och 16 cm.<br>a) Visa att trianglarna är likformiga.<br>b) I $T_1$ är vinkeln mittemot sidan 9,0 cm lika med $79^\\circ$. Hur stor är vinkeln mellan sidorna 12 cm och 16 cm i $T_2$? Svara i grader.`,
+            answer: { value: 79, unit: '°' },
+            delsvar: [
+                { del: 'b', value: 79, unit: '°', etikett: 'vinkel' },
+            ],
+            solution: `**a)** Vi parar ihop sidorna i storleksordning, kortast mot kortast och så vidare, och beräknar sidförhållandena:
+
+$$ \\frac{12}{6{,}0} = 2 $$
+
+$$ \\frac{16}{8{,}0} = 2 $$
+
+$$ \\frac{18}{9{,}0} = 2 $$
+
+Alla tre sidförhållanden är lika, så trianglarna är likformiga. För trianglar räcker det villkoret.
+
+**b)** Vinkeln mellan sidorna 12 cm och 16 cm står mittemot den tredje sidan, 18 cm. Enligt a) svarar sidan 18 cm mot sidan 9,0 cm i $T_1$, så vinkeln mittemot 18 cm svarar mot vinkeln mittemot 9,0 cm. I likformiga trianglar är motsvarande vinklar lika stora, så vinkeln är $79^\\circ$.
+
+**Svar:** $79^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `Det gäller att $\\triangle ABC \\sim \\triangle QRP$, där bokstäverna står i samma ordning som de motsvarande hörnen. Vilken ekvation är säkert sann?`,
+            choices: [
+                `$\\dfrac{AB}{PQ} = \\dfrac{BC}{QR}$`,
+                `$\\dfrac{AB}{QR} = \\dfrac{AC}{RP}$`,
+                `$\\dfrac{AB}{RP} = \\dfrac{BC}{QR}$`,
+                `$\\dfrac{AB}{QR} = \\dfrac{BC}{RP}$`,
+            ],
+            correct: 3,
+            solution: `Ordningen i $\\triangle ABC \\sim \\triangle QRP$ ger motsvarande hörn: $A$ mot $Q$, $B$ mot $R$ och $C$ mot $P$. Motsvarande sidor får vi genom att ta två hörn i taget:
+
+- $AB$ svarar mot $QR$
+- $BC$ svarar mot $RP$
+- $AC$ svarar mot $QP$
+
+I likformiga trianglar är förhållandet mellan motsvarande sidor lika, så
+
+$$ \\frac{AB}{QR} = \\frac{BC}{RP} $$
+
+De andra ekvationerna parar ihop sidor som inte svarar mot varandra, till exempel $AC$ med $RP$.
+
+**Svar:** $\\dfrac{AB}{QR} = \\dfrac{BC}{RP}$`,
+        },
+        {
+            level: 2,
+            question: `Hugo lägger en liten spegel på marken 14,0 m från ett träd. Han ställer sig 2,20 m bortom spegeln, så att han precis ser trädets topp i spegeln. Hans ögon är 1,65 m över marken. Ljuset reflekteras så att vinklarna mellan strålarna och marken vid spegeln blir lika stora. Hur högt är trädet? Svara i meter.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-69.4 23.6 454.8 278.6" width="664" height="407" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett träd med höjden h och en liten spegel på marken 14,0 meter från trädet. 2,20 meter bortom spegeln står en person vars ögon är 1,65 meter över marken. En ljusstråle går från trädets topp till spegeln och vidare till ögat, och de två vinklarna mellan strålarna och marken vid spegeln är markerade."><line x1="12" y1="240" x2="359.8" y2="240" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="16" y1="241" x2="10" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="25" y1="241" x2="19" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="34" y1="241" x2="28" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="43" y1="241" x2="37" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="52" y1="241" x2="46" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="61" y1="241" x2="55" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="70" y1="241" x2="64" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="79" y1="241" x2="73" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="88" y1="241" x2="82" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="97" y1="241" x2="91" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="106" y1="241" x2="100" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="115" y1="241" x2="109" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="124" y1="241" x2="118" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="133" y1="241" x2="127" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="142" y1="241" x2="136" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="151" y1="241" x2="145" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="160" y1="241" x2="154" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="169" y1="241" x2="163" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="178" y1="241" x2="172" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="187" y1="241" x2="181" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="196" y1="241" x2="190" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="205" y1="241" x2="199" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="214" y1="241" x2="208" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="223" y1="241" x2="217" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="232" y1="241" x2="226" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="241" y1="241" x2="235" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="250" y1="241" x2="244" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="259" y1="241" x2="253" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="268" y1="241" x2="262" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="277" y1="241" x2="271" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="286" y1="241" x2="280" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="295" y1="241" x2="289" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="304" y1="241" x2="298" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="313" y1="241" x2="307" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="322" y1="241" x2="316" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="331" y1="241" x2="325" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="340" y1="241" x2="334" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="349" y1="241" x2="343" y2="247" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="30" y1="240" x2="30" y2="40.5" stroke="#6b4a2b" stroke-width="3" stroke-linecap="butt"/><ellipse cx="30" cy="74.5" rx="26" ry="40" fill="#cfe0c4" stroke="#557a45" stroke-width="1.1"/><line x1="30" y1="240" x2="30" y2="40.5" stroke="#6b4a2b" stroke-width="3" stroke-linecap="butt"/><circle cx="30" cy="40.5" r="2.6" fill="#1f2530"/><line x1="287" y1="238.5" x2="305" y2="238.5" stroke="#4f86c6" stroke-width="3.4" stroke-linecap="butt"/><line x1="337.8" y1="240" x2="337.8" y2="208.7" stroke="#1f2530" stroke-width="2" stroke-linecap="round"/><circle cx="337.8" cy="208.7" r="2.6" fill="#1f2530"/><line x1="30" y1="40.5" x2="296" y2="240" stroke="#c8553d" stroke-width="1.2" stroke-linecap="round"/><line x1="296" y1="240" x2="337.8" y2="208.7" stroke="#c8553d" stroke-width="1.2" stroke-linecap="round"/><path d="M 270,240 A 26 26 0 0 1 275.2,224.4" fill="none" stroke="#c8553d" stroke-width="1.1"/><path d="M 322,240 A 26 26 0 0 0 316.8,224.4" fill="none" stroke="#c8553d" stroke-width="1.1"/><text x="0" y="36.5" font-size="12" text-anchor="end" fill="#1f2530">trädets topp</text><text x="-10" y="174.9" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">h</tspan></text><text x="345.8" y="228.3" font-size="12" text-anchor="start" fill="#1f2530">1,65 m</text><text x="335.8" y="198.7" font-size="12" text-anchor="middle" fill="#1f2530">ögat</text><text x="296" y="261" font-size="12" text-anchor="middle" fill="#2f5f99">spegel</text><line x1="37" y1="278" x2="289" y2="278" stroke="#1f2530" stroke-width="1" stroke-linecap="butt"/><polygon points="30,278 37,281.2 37,274.8" fill="#1f2530"/><polygon points="296,278 289,281.2 289,274.8" fill="#1f2530"/><line x1="303" y1="278" x2="330.8" y2="278" stroke="#1f2530" stroke-width="1" stroke-linecap="butt"/><polygon points="296,278 303,281.2 303,274.8" fill="#1f2530"/><polygon points="337.8,278 330.8,281.2 330.8,274.8" fill="#1f2530"/><line x1="30" y1="249" x2="30" y2="283" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><line x1="337.8" y1="249" x2="337.8" y2="283" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text x="163" y="295.3" font-size="12" text-anchor="middle" fill="#1f2530">14,0 m</text><text x="316.9" y="295.3" font-size="12" text-anchor="middle" fill="#1f2530">2,20 m</text></svg>`,
+            answer: { value: 10.5, unit: 'm' },
+            solution: `Vi kallar trädets höjd $h$. Trädet och Hugo står lodrätt, så båda trianglarna i figuren har en rät vinkel vid marken. Vinklarna vid spegeln är lika stora enligt reflexionslagen. Två vinklar är lika, så trianglarna är likformiga, och höjd svarar mot höjd och avstånd mot avstånd:
+
+$$ \\left[ \\begin{array}{l} \\text{trädet: höjden } h \\text{, avståndet } 14{,}0 \\text{ m} \\\\ \\text{Hugo: höjden } 1{,}65 \\text{ m, avståndet } 2{,}20 \\text{ m} \\end{array} \\right] $$
+
+$$ \\frac{h}{1{,}65} = \\frac{14{,}0}{2{,}20} $$
+
+Vi multiplicerar båda led med 1,65:
+
+$$ h = \\frac{14{,}0 \\cdot 1{,}65}{2{,}20} = 10{,}5 $$
+
+Rimligt: trädet står drygt sex gånger så långt från spegeln som Hugo, och 10,5 m är drygt sex gånger 1,65 m.
+
+**Svar:** 10,5 m`,
+        },
+        {
+            level: 2,
+            question: `Triangeln $T$ har sidorna 5 cm, 7 cm och 8 cm. En triangel som är likformig med $T$ har omkretsen 36 cm. Hur långa är sidorna i den likformiga triangeln? Svara i cm.`,
+            answer: { value: 9, unit: 'cm' },
+            delsvar: [
+                { value: 9, unit: 'cm', etikett: 'kortaste sidan' },
+                { value: 12.6, unit: 'cm', etikett: 'mellanstora sidan' },
+                { value: 14.4, unit: 'cm', etikett: 'längsta sidan' },
+            ],
+            solution: `I likformiga trianglar är sidförhållandet lika för alla motsvarande sidor. Vi kallar det $k$: varje sida i den nya triangeln är $k$ gånger så lång som motsvarande sida i $T$. Den nya triangelns omkrets blir då
+
+$$ 5k + 7k + 8k = 20k $$
+
+Omkretsen ska vara 36 cm:
+
+$$ 20k = 36 $$
+
+Vi dividerar båda led med 20:
+
+$$ k = \\frac{36}{20} = 1{,}8 $$
+
+Omkretsen växer alltså med samma faktor som sidorna ($T$ har omkretsen 20 cm). De nya sidorna är
+
+$$ 5 \\cdot 1{,}8 = 9 $$
+
+$$ 7 \\cdot 1{,}8 = 12{,}6 $$
+
+$$ 8 \\cdot 1{,}8 = 14{,}4 $$
+
+Kontroll: $9 + 12{,}6 + 14{,}4 = 36$.
+
+**Svar:** 9 cm, 12,6 cm och 14,4 cm`,
+        },
+        {
+            level: 3,
+            question: `En rektangel ska klippas ut ur en triangulär skiva med basen 12 dm och höjden 9 dm. Rektangeln står på basen, och dess två övre hörn ligger på triangelns sidor.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="16 39.1 300 267.7" width="438" height="391" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel med basen 12 decimeter och höjden 9 decimeter. En rektangel står på basen med sina två övre hörn på triangelns sidor. Rektangelns höjd är y."><polygon points="58.4,260 244.0,260 244.0,183.2 58.4,183.2" fill="#e7dcc6" stroke="#1f2530" stroke-width="1.4"/><polygon points="20,260 308,260 128,44" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="128" y1="44" x2="128" y2="260" stroke="#1f2530" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/><polyline points="136,260 136,252 128,252" fill="none" stroke="#1f2530" stroke-width="1"/><text x="116" y="118.3" font-size="13" text-anchor="middle" fill="#1f2530">9</text><text x="308" y="226.3" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="250" y1="183.2" x2="270" y2="183.2" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><line x1="264" y1="190.2" x2="264" y2="253" stroke="#1f2530" stroke-width="1" stroke-linecap="butt"/><polygon points="264,183.2 260.8,190.2 267.2,190.2" fill="#1f2530"/><polygon points="264,260 260.8,253 267.2,253" fill="#1f2530"/><line x1="27" y1="282" x2="301" y2="282" stroke="#1f2530" stroke-width="1" stroke-linecap="butt"/><polygon points="20,282 27,285.2 27,278.8" fill="#1f2530"/><polygon points="308,282 301,285.2 301,278.8" fill="#1f2530"/><line x1="20" y1="264" x2="20" y2="287" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><line x1="308" y1="264" x2="308" y2="287" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text x="164" y="299.7" font-size="13" text-anchor="middle" fill="#1f2530">12</text><text x="312" y="52" font-size="12" text-anchor="end" fill="#1f2530">(dm)</text></svg>
+
+a) Bestäm den största area rektangeln kan få. Svara i dm².<br>b) Visa att den största rektangeln i en godtycklig triangel, placerad på samma sätt, alltid har halva triangelns area.`,
+            answer: { value: 27, unit: 'dm²' },
+            delsvar: [
+                { del: 'a', value: 27, unit: 'dm²', etikett: 'största area' },
+            ],
+            solution: `**a)** Vi kallar rektangelns höjd $y$ och dess bredd $x$ (i dm), där $0 < y < 9$.
+
+Rektangelns övre sida är parallell med basen. Triangeln ovanför rektangeln har därför samma toppvinkel som hela triangeln, och vinklarna vid dess bas är likbelägna med basvinklarna i hela triangeln. Den lilla triangeln är alltså likformig med hela triangeln. Den har basen $x$ och höjden $9 - y$, och höjd svarar mot höjd:
+
+$$ \\frac{x}{12} = \\frac{9 - y}{9} $$
+
+Vi multiplicerar båda led med 12:
+
+$$ x = \\frac{12(9 - y)}{9} = \\frac{4(9 - y)}{3} $$
+
+Rektangelns area är
+
+$$ A(y) = x \\cdot y = \\frac{4y(9 - y)}{3} $$
+
+Det är en andragradsfunktion med nollställena $y = 0$ och $y = 9$ och negativ $y^2$-koefficient. Största värdet finns mitt emellan nollställena, vid $y = 4{,}5$:
+
+$$ A(4{,}5) = \\frac{4 \\cdot 4{,}5 \\cdot 4{,}5}{3} = 27 $$
+
+Rimligt: triangelns area är $\\dfrac{12 \\cdot 9}{2} = 54$ dm², och rektangeln tar hälften.
+
+**Svar:** 27 dm²
+
+**b)** Låt triangeln ha basen $b$ och höjden $h$, och låt rektangeln ha höjden $y$ och bredden $x$, där $0 < y < h$. Samma likformighet som i a) ger
+
+$$ \\frac{x}{b} = \\frac{h - y}{h} \\iff x = \\frac{b(h - y)}{h} $$
+
+Arean är
+
+$$ A(y) = x \\cdot y = \\frac{b}{h} \\cdot y(h - y) $$
+
+Nollställena är $y = 0$ och $y = h$, och eftersom $\\dfrac{b}{h} > 0$ är $y^2$-koefficienten negativ. Största värdet finns alltså vid $y = \\dfrac{h}{2}$:
+
+$$ A_{\\max} = \\frac{b}{h} \\cdot \\frac{h}{2} \\cdot \\frac{h}{2} = \\frac{bh}{4} $$
+
+Triangelns area är $\\dfrac{bh}{2}$, och $\\dfrac{bh}{4}$ är hälften av den. Den största rektangeln har alltså alltid halva triangelns area, och den fås när rektangelns höjd är halva triangelns höjd.`,
+        },
+        {
+            level: 3,
+            question: `En gatlykta sitter 4,5 m över marken. Leo, som är 1,8 m lång, går rakt bort från lyktstolpen med den konstanta farten 1,2 m/s.<br>a) Lyktan har höjden $H$ och Leo längden $L$. Visa att Leos skugga har längden $s = \\dfrac{L \\cdot d}{H - L}$ när han befinner sig på avståndet $d$ från stolpen.<br>b) Med vilken fart rör sig skuggans spets längs marken? Svara i m/s.`,
+            answer: { value: 2, unit: 'm/s' },
+            delsvar: [
+                { del: 'b', value: 2, unit: 'm/s', etikett: 'fart' },
+            ],
+            solution: `**a)** Ljusstrålen från lyktan som passerar Leos huvud träffar marken i skuggans spets. Där bildas två rätvinkliga trianglar med en gemensam vinkel i skuggans spets:
+
+- den stora, med stolpen $H$ som höjd och basen $d + s$
+- den lilla, med Leo $L$ som höjd och basen $s$
+
+Båda har en rät vinkel vid marken och en gemensam vinkel vid spetsen, så de är likformiga. Höjd svarar mot höjd och bas mot bas:
+
+$$ \\frac{H}{d + s} = \\frac{L}{s} $$
+
+Vi multiplicerar båda led med $s(d + s)$:
+
+$$ H s = L(d + s) $$
+
+$$ H s = L d + L s $$
+
+Vi subtraherar $Ls$ från båda led:
+
+$$ H s - L s = L d $$
+
+$$ s(H - L) = L d $$
+
+Vi dividerar båda led med $H - L$, som är positivt eftersom lyktan sitter högre än Leos huvud:
+
+$$ s = \\frac{L \\cdot d}{H - L} $$
+
+**b)** Skuggans spets ligger på avståndet $d + s$ från stolpen. Med resultatet i a):
+
+$$ d + s = d + \\frac{L \\cdot d}{H - L} = \\frac{(H - L)d + L d}{H - L} = \\frac{H}{H - L} \\cdot d $$
+
+Spetsens avstånd är alltså hela tiden proportionellt mot Leos avstånd, med faktorn
+
+$$ \\frac{H}{H - L} = \\frac{4{,}5}{4{,}5 - 1{,}8} = \\frac{4{,}5}{2{,}7} $$
+
+När $d$ ökar med 1,2 m varje sekund ökar spetsens avstånd med
+
+$$ \\frac{4{,}5}{2{,}7} \\cdot 1{,}2 = 2{,}0 $$
+
+meter varje sekund. Farten beror inte på var Leo befinner sig.
+
+Rimligt: spetsen rör sig fortare än Leo, eftersom även skuggan blir längre medan han går.
+
+**Svar:** 2,0 m/s`,
+        },
+        {
+            level: 3,
+            question: `I den rätvinkliga triangeln $ABC$ är vinkeln vid $C$ rät. Höjden $h$ från $C$ delar hypotenusan i två delar, $p$ och $q$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="1.4 16.9 376.8 208.9" width="551" height="305" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel A B C med rät vinkel vid C. Höjden h från C träffar hypotenusan i D och delar den i sträckan p närmast A och sträckan q närmast B."><polygon points="20,200 360,200 142.4,36.8" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="142.4" y1="36.8" x2="142.4" y2="200" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><text x="9.6" y="208.3" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="370.6" y="207.8" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="142.4" y="30.5" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="142.4" y="217.7" font-size="13" text-anchor="middle" fill="#1f2530">D</text><polyline points="136.4,44.8 144.4,50.8 150.4,42.8" fill="none" stroke="#1f2530" stroke-width="1"/><polyline points="151.4,200 151.4,191 142.4,191" fill="none" stroke="#1f2530" stroke-width="1"/><text x="81.2" y="218.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">p</tspan></text><text x="251.2" y="218.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">q</tspan></text><text x="151.4" y="123.1" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">h</tspan></text></svg>
+
+a) Visa att $h^2 = p \\cdot q$.<br>b) En rätvinklig triangel har hypotenusan 13 cm, och höjden mot hypotenusan är 6,0 cm. Hur långa är de två delar som höjden delar hypotenusan i? Svara i cm.`,
+            answer: { value: 4, unit: 'cm' },
+            delsvar: [
+                { del: 'b', value: 4, unit: 'cm', etikett: 'kortare delen' },
+                { del: 'b', value: 9, unit: 'cm', etikett: 'längre delen' },
+            ],
+            solution: `**a)** Vi jämför trianglarna $ADC$ och $CDB$.
+
+- Båda har en rät vinkel vid $D$.
+- I $\\triangle ADC$ är $\\angle ACD = 90^\\circ - \\angle A$, eftersom vinkelsumman är $180^\\circ$. I $\\triangle ABC$ är $\\angle B = 90^\\circ - \\angle A$ av samma skäl. Alltså är $\\angle ACD = \\angle B$.
+
+Två vinklar är lika, så $\\triangle ADC \\sim \\triangle CDB$, med $A$ mot $C$, $D$ mot $D$ och $C$ mot $B$. Då svarar $AD = p$ mot $CD = h$, och $DC = h$ mot $DB = q$:
+
+$$ \\frac{p}{h} = \\frac{h}{q} $$
+
+Vi multiplicerar båda led med $h \\cdot q$:
+
+$$ p \\cdot q = h^2 $$
+
+vilket skulle visas.
+
+**b)** Vi kallar den ena delen $p$. Då är den andra $q = 13 - p$, och enligt a) gäller
+
+$$ p(13 - p) = 6{,}0^2 $$
+
+$$ 13p - p^2 = 36 $$
+
+$$ p^2 - 13p + 36 = 0 $$
+
+*pq*-formeln ger
+
+$$ p = \\frac{13}{2} \\pm \\sqrt{\\left(\\frac{13}{2}\\right)^2 - 36} = 6{,}5 \\pm \\sqrt{42{,}25 - 36} = 6{,}5 \\pm \\sqrt{6{,}25} = 6{,}5 \\pm 2{,}5 $$
+
+$$ p_1 = 9{,}0 \\qquad p_2 = 4{,}0 $$
+
+De två lösningarna är samma uppdelning sedd från olika håll: $p = 4{,}0$ ger $q = 9{,}0$ och tvärtom.
+
+Kontroll: $4{,}0 + 9{,}0 = 13$ och $4{,}0 \\cdot 9{,}0 = 36 = 6{,}0^2$.
+
+**Svar:** 4,0 cm och 9,0 cm`,
+        },
+        {
+            level: 3,
+            question: `Rektangeln $ABCD$ har sidorna $AB = 8$ cm och $AD = 6$ cm. En rät linje från $A$ går genom punkten $P$ på sidan $BC$ och träffar förlängningen av sidan $DC$ i punkten $E$. Hur lång ska sträckan $BP$ vara för att triangeln $ADE$ ska få arean 96 cm²? Svara i cm.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0.5 19.1 509.5 227.7" width="664" height="297" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel A B C D med sidan A B 8 centimeter och sidan A D 6 centimeter. En sträcka från A går genom punkten P på sidan B C, där B P är x, och träffar förlängningen av sidan D C i punkten E. Triangeln A D E är skuggad."><polygon points="20,220 20,40 500,40" fill="#e9dfcb" stroke="none"/><polygon points="20,220 260,220 260,40 20,40" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="260" y1="40" x2="500" y2="40" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="20" y1="220" x2="500" y2="40" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><circle cx="260" cy="130" r="2.8" fill="#1f2530"/><circle cx="500" cy="40" r="2.8" fill="#1f2530"/><text x="10" y="234.7" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="270" y="234.7" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="258" y="32.7" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="10" y="34.7" font-size="13" text-anchor="middle" fill="#1f2530">D</text><text x="271" y="142.7" font-size="13" text-anchor="middle" fill="#1f2530">P</text><text x="502" y="32.7" font-size="13" text-anchor="middle" fill="#1f2530">E</text><text x="140" y="239.7" font-size="13" text-anchor="middle" fill="#1f2530">8</text><text x="8" y="134.7" font-size="13" text-anchor="middle" fill="#1f2530">6</text><text x="272" y="179.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="506" y="220" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>`,
+            answer: { value: 1.5, unit: 'cm' },
+            solution: `Vi kallar $BP = x$ (i cm), där $0 < x < 6$. Då är $CP = 6 - x$.
+
+**Likformiga trianglar.** Jämför $\\triangle ABP$ och $\\triangle ECP$:
+
+- Vinklarna vid $P$ är vertikalvinklar och därför lika stora.
+- Vinkeln vid $B$ är rät, och vinkeln vid $C$ mellan $CE$ och $CP$ är också rät, eftersom $CE$ ligger på förlängningen av $DC$.
+
+Två vinklar är lika, så $\\triangle ABP \\sim \\triangle ECP$, med $A$ mot $E$, $B$ mot $C$ och $P$ mot $P$. Kateterna svarar mot varandra:
+
+$$ \\frac{CE}{AB} = \\frac{CP}{BP} $$
+
+$$ \\frac{CE}{8} = \\frac{6 - x}{x} $$
+
+Vi multiplicerar båda led med 8:
+
+$$ CE = \\frac{8(6 - x)}{x} $$
+
+**Triangelns area.** Triangeln $ADE$ har en rät vinkel vid $D$, med kateterna $AD = 6$ och
+
+$$ DE = DC + CE = 8 + \\frac{8(6 - x)}{x} = \\frac{8x + 48 - 8x}{x} = \\frac{48}{x} $$
+
+Arean är
+
+$$ \\frac{AD \\cdot DE}{2} = \\frac{6 \\cdot \\dfrac{48}{x}}{2} = \\frac{144}{x} $$
+
+**Villkoret.**
+
+$$ \\frac{144}{x} = 96 $$
+
+Vi multiplicerar båda led med $x$:
+
+$$ 144 = 96x $$
+
+Vi dividerar båda led med 96:
+
+$$ x = \\frac{144}{96} = 1{,}5 $$
+
+Rimligt: när $P$ ligger i $C$ ($x = 6$) är arean $\\dfrac{144}{6} = 24$ cm², och ju närmare $B$ punkten $P$ ligger, desto längre bort hamnar $E$. En fyra gånger så stor area kräver ett fyra gånger så litet $x$. Kontroll: $DE = \\dfrac{48}{1{,}5} = 32$ och $\\dfrac{6 \\cdot 32}{2} = 96$.
+
+**Svar:** 1,5 cm`,
+        },
+        {
+            level: 3,
+            question: `En triangel är likbent om två av dess vinklar är lika stora.<br>a) Visa med ett exempel att två likbenta trianglar som båda har en vinkel på $40^\\circ$ inte behöver vara likformiga.<br>b) För vilka vinklar $v$ gäller att två likbenta trianglar som båda har en vinkel på $v$ alltid är likformiga? Motivera ditt svar.`,
+            solution: `**a)** Vinkeln $40^\\circ$ kan vara toppvinkeln eller en av de två lika basvinklarna.
+
+- Toppvinkel $40^\\circ$: basvinklarna blir $\\dfrac{180^\\circ - 40^\\circ}{2} = 70^\\circ$, så vinklarna är $40^\\circ$, $70^\\circ$ och $70^\\circ$.
+- Basvinklar $40^\\circ$: toppvinkeln blir $180^\\circ - 2 \\cdot 40^\\circ = 100^\\circ$, så vinklarna är $40^\\circ$, $40^\\circ$ och $100^\\circ$.
+
+Trianglarna har olika vinklar och är därför inte likformiga.
+
+**b)** Två likbenta trianglar där $v$ har samma roll i båda (toppvinkel i båda eller basvinkel i båda) har samma tre vinklar och är alltid likformiga. Det som kan gå fel är att $v$ är toppvinkel i den ena och basvinkel i den andra.
+
+- Är $v \\geq 90^\\circ$ kan $v$ inte vara basvinkel, för två sådana vinklar ger tillsammans minst $180^\\circ$. Då är $v$ toppvinkel i båda trianglarna, och de är likformiga.
+- Är $v < 90^\\circ$ finns båda möjligheterna. Vinklarna blir $v$, $\\dfrac{180^\\circ - v}{2}$, $\\dfrac{180^\\circ - v}{2}$ respektive $v$, $v$, $180^\\circ - 2v$. Den första triangeln har bara en vinkel som är lika med $v$ om inte $\\dfrac{180^\\circ - v}{2} = v$, och den andra har minst två. Trianglarna har då samma vinklar bara om
+
+$$ \\frac{180^\\circ - v}{2} = v \\iff 180^\\circ - v = 2v \\iff v = 60^\\circ $$
+
+Då är båda trianglarna liksidiga.
+
+**Svar:** När $v = 60^\\circ$ eller $90^\\circ \\leq v < 180^\\circ$`,
+        },
+        {
+            level: 3,
+            question: `Två lodräta stolpar med höjderna $a$ och $b$ står på avståndet $d$ från varandra. Ett rep spänns från toppen av vardera stolpen till foten av den andra. Repen korsar varandra på höjden $h$ över marken.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="14 46 294 231.8" width="430" height="339" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två lodräta stolpar med höjderna a och b står på avståndet d från varandra. Ett rep går från toppen av vardera stolpen till foten av den andra. Repen korsar varandra på höjden h över marken."><line x1="20" y1="230" x2="304" y2="230" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="24" y1="231" x2="18" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="33" y1="231" x2="27" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="42" y1="231" x2="36" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="51" y1="231" x2="45" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="60" y1="231" x2="54" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="69" y1="231" x2="63" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="78" y1="231" x2="72" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="87" y1="231" x2="81" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="96" y1="231" x2="90" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="105" y1="231" x2="99" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="114" y1="231" x2="108" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="123" y1="231" x2="117" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="132" y1="231" x2="126" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="141" y1="231" x2="135" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="150" y1="231" x2="144" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="159" y1="231" x2="153" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="168" y1="231" x2="162" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="177" y1="231" x2="171" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="186" y1="231" x2="180" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="195" y1="231" x2="189" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="204" y1="231" x2="198" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="213" y1="231" x2="207" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="222" y1="231" x2="216" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="231" y1="231" x2="225" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="240" y1="231" x2="234" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="249" y1="231" x2="243" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="258" y1="231" x2="252" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="267" y1="231" x2="261" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="276" y1="231" x2="270" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="285" y1="231" x2="279" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="294" y1="231" x2="288" y2="237" stroke="#1f2530" stroke-width="0.8" stroke-linecap="round"/><line x1="40" y1="230" x2="40" y2="140" stroke="#6b4a2b" stroke-width="4" stroke-linecap="butt"/><line x1="280" y1="230" x2="280" y2="50" stroke="#6b4a2b" stroke-width="4" stroke-linecap="butt"/><line x1="40" y1="140" x2="280" y2="230" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="280" y1="50" x2="40" y2="230" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="120" y1="170" x2="120" y2="230" stroke="#1f2530" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/><circle cx="120" cy="170" r="2.6" fill="#1f2530"/><text x="27" y="189.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="293" y="144.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="129" y="208.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">h</tspan></text><line x1="47" y1="254" x2="273" y2="254" stroke="#1f2530" stroke-width="1" stroke-linecap="butt"/><polygon points="40,254 47,257.2 47,250.8" fill="#1f2530"/><polygon points="280,254 273,257.2 273,250.8" fill="#1f2530"/><line x1="40" y1="239" x2="40" y2="259" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><line x1="280" y1="239" x2="280" y2="259" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text x="160" y="270.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">d</tspan></text></svg>
+
+a) Visa att $\\dfrac{1}{h} = \\dfrac{1}{a} + \\dfrac{1}{b}$, och att $h$ alltså inte beror på avståndet $d$.<br>b) Bestäm $h$ när $a = 3{,}0$ m och $b = 6{,}0$ m. Svara i meter.<br>c) Den ena stolpen är 4,0 m hög. Hur hög ska den andra vara för att repen ska korsas 3,0 m över marken? Svara i meter.`,
+            answer: { value: 2, unit: 'm' },
+            delsvar: [
+                { del: 'b', value: 2, unit: 'm', etikett: '$h$' },
+                { del: 'c', value: 12, unit: 'm', etikett: 'höjd' },
+            ],
+            solution: `**a)** Den streckade höjden $h$ delar $d$ i två delar. Vi kallar delen närmast stolpen $a$ för $x$, så att den andra delen är $d - x$.
+
+Repet från foten av stolpen $a$ till toppen av stolpen $b$ ger två likformiga rätvinkliga trianglar med gemensam vinkel vid foten av stolpen $a$: den lilla med höjden $h$ och basen $x$, och den stora med höjden $b$ och basen $d$. Höjd svarar mot höjd och bas mot bas:
+
+$$ \\frac{h}{b} = \\frac{x}{d} \\qquad (1) $$
+
+Repet från toppen av stolpen $a$ till foten av stolpen $b$ ger på samma sätt två likformiga trianglar med gemensam vinkel vid foten av stolpen $b$: den lilla med höjden $h$ och basen $d - x$, och den stora med höjden $a$ och basen $d$:
+
+$$ \\frac{h}{a} = \\frac{d - x}{d} \\qquad (2) $$
+
+Vi adderar (1), $\\dfrac{h}{b} = \\dfrac{x}{d}$, och (2), $\\dfrac{h}{a} = \\dfrac{d - x}{d}$, led för led:
+
+$$ \\frac{h}{a} + \\frac{h}{b} = \\frac{x + d - x}{d} = 1 $$
+
+Vi dividerar båda led med $h$:
+
+$$ \\frac{1}{a} + \\frac{1}{b} = \\frac{1}{h} $$
+
+Avståndet $d$ finns inte med i sambandet, så $h$ beror bara på stolparnas höjder.
+
+**b)**
+
+$$ \\frac{1}{h} = \\frac{1}{3{,}0} + \\frac{1}{6{,}0} = \\frac{2}{6{,}0} + \\frac{1}{6{,}0} = \\frac{3}{6{,}0} $$
+
+$$ h = \\frac{6{,}0}{3} = 2{,}0 $$
+
+Rimligt: $h$ ska vara lägre än den lägre stolpen.
+
+**Svar:** 2,0 m
+
+**c)** Vi kallar den sökta höjden $b$ och sätter in $a = 4{,}0$ och $h = 3{,}0$ i sambandet från a):
+
+$$ \\frac{1}{3{,}0} = \\frac{1}{4{,}0} + \\frac{1}{b} $$
+
+Vi subtraherar $\\dfrac{1}{4{,}0}$ från båda led:
+
+$$ \\frac{1}{b} = \\frac{1}{3{,}0} - \\frac{1}{4{,}0} = \\frac{4}{12} - \\frac{3}{12} = \\frac{1}{12} $$
+
+$$ b = 12 $$
+
+Rimligt: korsningen ligger nära toppen av den lägre stolpen, så den andra stolpen måste vara mycket hög.
+
+**Svar:** 12 m`,
+        },
+        {
+            level: 3,
+            question: `I triangeln $ABC$ är $AB = 10$ cm. Punkten $D$ ligger på sidan $AB$ och punkten $E$ på sidan $AC$, så att sträckan $DE$ är parallell med $BC$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 2 312 248" width="456" height="362" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel A B C med spetsen A uppåt. Sträckan D E är parallell med basen B C, med D på sidan A B och E på sidan A C. Triangeln A D E är skuggad."><polygon points="150,20 78,146 240,146" fill="#e9dfcb" stroke="none"/><polygon points="150,20 30,230 300,230" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="78" y1="146" x2="240" y2="146" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><circle cx="78" cy="146" r="2.6" fill="#1f2530"/><circle cx="240" cy="146" r="2.6" fill="#1f2530"/><text x="150" y="13" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="22" y="244" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="308" y="244" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="70" y="150" font-size="13" text-anchor="end" fill="#1f2530">D</text><text x="248" y="150" font-size="13" text-anchor="start" fill="#1f2530">E</text></svg>
+
+a) Sträckan $DE$ delar triangeln i två delar med lika stor area. Bestäm $AD$. Svara exakt.<br>b) I stället ska två sträckor som båda är parallella med $BC$ dela triangeln i tre delar med lika stor area. Hur långt från $A$ ska de skära sidan $AB$? Svara exakt.`,
+            answer: { value: 7.07, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 7.07, unit: 'cm', etikett: '$AD$' },
+                { del: 'b', value: 5.77, unit: 'cm', etikett: 'närmast $A$' },
+                { del: 'b', value: 8.16, unit: 'cm', etikett: 'längre från $A$' },
+            ],
+            solution: `**a)** Vi kallar $AD = x$ (i cm) och jämför $\\triangle ADE$ med $\\triangle ABC$.
+
+- Vinkeln vid $A$ är gemensam.
+- Eftersom $DE$ är parallell med $BC$ är vinkeln vid $D$ och vinkeln vid $B$ likbelägna och därför lika stora.
+
+Två vinklar är lika, så $\\triangle ADE \\sim \\triangle ABC$. Vi kallar sidförhållandet $k$:
+
+$$ k = \\frac{AD}{AB} = \\frac{x}{10} \\qquad (1) $$
+
+**Areornas förhållande.** Basen $DE$ är $k$ gånger så lång som basen $BC$. Höjden från $A$ mot $DE$ ligger längs samma linje som höjden från $A$ mot $BC$, eftersom $DE$ och $BC$ är parallella. De två höjderna är kateter i två rätvinkliga trianglar som har en gemensam vinkel vid $A$ och hypotenusorna $AD$ och $AB$, så även de trianglarna är likformiga, och höjden i $\\triangle ADE$ är $k$ gånger höjden $h$ i $\\triangle ABC$. Då gäller
+
+$$ \\text{arean av } \\triangle ADE = \\frac{k \\cdot BC \\cdot k \\cdot h}{2} = k^2 \\cdot \\frac{BC \\cdot h}{2} = k^2 \\cdot (\\text{arean av } \\triangle ABC) $$
+
+Areorna förhåller sig alltså som $k^2$, inte som $k$.
+
+**Villkoret.** $\\triangle ADE$ ska ha halva arean:
+
+$$ k^2 = \\frac{1}{2} $$
+
+Vi drar roten ur båda led ($k > 0$):
+
+$$ k = \\frac{1}{\\sqrt{2}} $$
+
+Insättning i (1), $k = \\dfrac{x}{10}$, ger
+
+$$ \\frac{x}{10} = \\frac{1}{\\sqrt{2}} $$
+
+Vi multiplicerar båda led med 10:
+
+$$ x = \\frac{10}{\\sqrt{2}} = \\frac{10\\sqrt{2}}{2} = 5\\sqrt{2} $$
+
+Rimligt: $5\\sqrt{2} \\approx 7{,}1$, alltså mer än halva sidan. Den övre triangeln måste nå långt ned, eftersom den är smal upptill.
+
+**Svar:** $AD = 5\\sqrt{2}$ cm, det vill säga ungefär 7,07 cm
+
+**b)** Sträckan närmast $A$ skär av en triangel med en tredjedel av arean, och sträckan längre ned en triangel med två tredjedelar av arean. Med samma resonemang som i a) gäller för den första
+
+$$ \\left(\\frac{x_1}{10}\\right)^2 = \\frac{1}{3} $$
+
+Vi drar roten ur båda led:
+
+$$ \\frac{x_1}{10} = \\frac{1}{\\sqrt{3}} $$
+
+Vi multiplicerar båda led med 10:
+
+$$ x_1 = \\frac{10}{\\sqrt{3}} = \\frac{10\\sqrt{3}}{3} $$
+
+och för den andra
+
+$$ \\left(\\frac{x_2}{10}\\right)^2 = \\frac{2}{3} $$
+
+Vi drar roten ur båda led:
+
+$$ \\frac{x_2}{10} = \\sqrt{\\frac{2}{3}} = \\frac{\\sqrt{2}}{\\sqrt{3}} = \\frac{\\sqrt{6}}{3} $$
+
+Vi multiplicerar båda led med 10:
+
+$$ x_2 = \\frac{10\\sqrt{6}}{3} $$
+
+Rimligt: $\\dfrac{10\\sqrt{3}}{3} \\approx 5{,}8$ och $\\dfrac{10\\sqrt{6}}{3} \\approx 8{,}2$. Sträckorna ligger tätare ju längre ned i triangeln de kommer, eftersom triangeln är bredast där.
+
+**Svar:** $\\dfrac{10\\sqrt{3}}{3}$ cm och $\\dfrac{10\\sqrt{6}}{3}$ cm från $A$, det vill säga ungefär 5,77 cm och 8,16 cm`,
+        },
     ],
 
     // ─────────────────────────────────────────────────────────────────
@@ -142492,7 +146677,7 @@ $$ 0{,}6s = 7{,}2 \\iff s = 12 $$
             level: 1,
             question: `En parallelltransversal delar en triangels vänstra sida i delarna $AD = 3$ och $DB = 6$, och den högra sidans övre del är $AE = 4$. Bestäm $EC$ (den högra sidans nedre del).`,
             answer: { value: 8, unit: '' },
-            solution: `Transversalsatsen — en parallelltransversal delar triangelns sidor i samma förhållande:
+            solution: `Transversalsatsen: en parallelltransversal delar triangelns sidor i samma förhållande.
 
 $$ \\frac{AD}{DB} = \\frac{AE}{EC} $$
 
@@ -142510,7 +146695,7 @@ $$ \\frac{3}{6} = \\frac{4}{EC} \\iff EC = \\frac{4 \\cdot 6}{3} = 8 $$
                 `Transversalsatsen får alltid användas`,
             ],
             correct: 0,
-            solution: `Transversalsatsen handlar bara om sidornas delar. Om topptriangelns bas (transversalen) eller hela basen ingår i beräkningen måste topptriangelsatsen användas — den jämför hela sidor och baser i de likformiga trianglarna.
+            solution: `Transversalsatsen handlar bara om sidornas delar. Om topptriangelns bas (transversalen) eller hela basen ingår i beräkningen måste topptriangelsatsen användas. Den jämför hela sidor och baser i de likformiga trianglarna.
 
 **Svar:** När topptriangelns bas ingår i beräkningen.`,
         },
@@ -142518,7 +146703,7 @@ $$ \\frac{3}{6} = \\frac{4}{EC} \\iff EC = \\frac{4 \\cdot 6}{3} = 8 $$
             level: 1,
             question: `I en triangel med en parallelltransversal är $AD = 4$, hela sidan $AB = 12$ och transversalen $DE = 5$. Bestäm basen $BC$.`,
             answer: { value: 15, unit: '' },
-            solution: `Basen ingår — topptriangelsatsen:
+            solution: `Basen ingår, så vi använder topptriangelsatsen:
 
 $$ \\frac{AD}{AB} = \\frac{DE}{BC} $$
 
@@ -142528,7 +146713,7 @@ $$ \\frac{4}{12} = \\frac{5}{BC} \\iff BC = \\frac{5 \\cdot 12}{4} = 15 $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En parallelltransversal delar en triangels sidor så att $AD = 6$, $DB = x$, $AE = 9$ och $EC = 12$. Bestäm $x$.`,
             answer: { value: 8, unit: '' },
             solution: `Transversalsatsen:
@@ -142544,10 +146729,10 @@ $$ 9x = 6 \\cdot 12 = 72 \\iff x = 8 $$
 **Svar:** $x = 8$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En bisektris delar en triangels motstående sida i delarna 4 cm och 6 cm. Sidan närmast 4-delen är 10 cm. Bestäm sidan närmast 6-delen. Svara i cm.`,
             answer: { value: 15, unit: 'cm' },
-            solution: `Bisektrissatsen — bisektrisen delar motstående sida i samma förhållande som de närliggande sidorna:
+            solution: `Bisektrissatsen: bisektrisen delar motstående sida i samma förhållande som de närliggande sidorna:
 
 $$ \\frac{6}{4} = \\frac{x}{10} $$
 
@@ -142557,10 +146742,10 @@ $$ x = \\frac{6}{4} \\cdot 10 = 15 $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `I en triangel är parallelltransversalen $DE = 6$ cm och basen $BC = 10$ cm. Sidans nedre del är $DB = 4$ cm. Bestäm sidans övre del $AD$. Svara i cm.`,
             answer: { value: 6, unit: 'cm' },
-            solution: `Nyckelinsikten: basen ingår, så topptriangelsatsen krävs — och den okända $AD$ dyker upp på **båda** ställen i förhållandet, vilket ger en ekvation.
+            solution: `Nyckelinsikten: basen ingår, så topptriangelsatsen krävs, och den okända $AD$ dyker upp på **båda** ställen i förhållandet, vilket ger en ekvation.
 
 $$ \\frac{AD}{AD + DB} = \\frac{DE}{BC} $$
 
@@ -142575,6 +146760,613 @@ $$ 10x = 6x + 24 \\iff 4x = 24 \\iff x = 6 $$
 Kontroll: $\\dfrac{6}{10} = 0{,}6$ och $\\dfrac{6}{6+4} = 0{,}6$. Stämmer!
 
 **Svar:** $AD = 6$ cm`,
+        },
+        {
+            level: 1,
+            question: `Sträckan $DE$ är parallell med sidan $BC$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 2 250 184" width="396" height="291" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel A B C med en sträcka D E parallell med basen B C. Sidan A B är delad i 6 och 9, sidan A C i x och 12 centimeter."><polygon points="110,20 20,170 230,170" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="74" y1="80" x2="158" y2="80" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><text x="109.1" y="15.2" font-size="12" text-anchor="middle" fill="#1f2530">A</text><text x="12" y="178.2" font-size="12" text-anchor="end" fill="#1f2530">B</text><text x="238.2" y="177.9" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="66" y="84" font-size="12" text-anchor="end" fill="#1f2530">D</text><text x="166" y="84" font-size="12" text-anchor="start" fill="#1f2530">E</text><text x="86" y="50.6" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="41" y="125.6" font-size="12" text-anchor="end" fill="#1f2530">9</text><text x="139.5" y="49.8" font-size="12" text-anchor="start" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="199.5" y="124.8" font-size="12" text-anchor="start" fill="#1f2530">12</text></svg>
+
+Bestäm $x$. Svara i cm.`,
+            answer: { value: 8, unit: 'cm' },
+            solution: `Vi räknar inte med topptriangelns bas, så transversalsatsen går att använda. Parallelltransversalen delar sidorna i samma förhållande:
+
+$$ \\frac{AD}{DB} = \\frac{AE}{EC} $$
+
+$$ \\frac{6}{9} = \\frac{x}{12} $$
+
+Vi multiplicerar båda led med 12:
+
+$$ x = \\frac{6 \\cdot 12}{9} = \\frac{72}{9} = 8 $$
+
+Kontroll: $\\dfrac{8}{12} = \\dfrac{2}{3}$ och $\\dfrac{6}{9} = \\dfrac{2}{3}$.
+
+**Svar:** 8 cm`,
+        },
+        {
+            level: 1,
+            question: `Sträckan $CD$ delar vinkeln vid $C$ mitt itu.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 39 229 149" width="363" height="236" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel A B C där bisektrisen från C delar vinkeln vid C mitt itu och träffar sidan A B i punkten D. A D är 5, D B är x, A C är 8 och B C är 12 centimeter."><polygon points="30,160 205,160 72.7,56.5" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="72.7" y1="56.5" x2="100" y2="160" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><path d="M 63.5,78.6 A 24 24 0 0 0 78.8,79.7" fill="none" stroke="#1f2530" stroke-width="1"/><line x1="71.4" y1="76.4" x2="70.8" y2="84.4" stroke="#1f2530" stroke-width="1"/><path d="M 78.8,79.7 A 24 24 0 0 0 91.6,71.3" fill="none" stroke="#1f2530" stroke-width="1"/><line x1="83.7" y1="73.2" x2="88.1" y2="79.8" stroke="#1f2530" stroke-width="1"/><text x="21.9" y="168.1" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="213.5" y="167.1" font-size="12" text-anchor="start" fill="#1f2530">B</text><text x="69.1" y="52.4" font-size="12" text-anchor="end" fill="#1f2530">C</text><text x="100" y="176" font-size="12" text-anchor="middle" fill="#1f2530">D</text><text x="65" y="180.2" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="152.5" y="180.2" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="44.9" y="109.8" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="143.2" y="106.9" font-size="12" text-anchor="start" fill="#1f2530">12</text><text x="235" y="60.5" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+Bestäm $x$. Svara i cm.`,
+            answer: { value: 7.5, unit: 'cm' },
+            solution: `$CD$ är en bisektris, så bisektrissatsen gäller. Bisektrisen delar motstående sida i samma förhållande som de två sidorna som möts i $C$:
+
+$$ \\frac{AD}{BD} = \\frac{AC}{BC} $$
+
+$$ \\frac{5}{x} = \\frac{8}{12} $$
+
+Korsvis multiplikation ger
+
+$$ 8x = 5 \\cdot 12 = 60 $$
+
+$$ x = \\frac{60}{8} = 7{,}5 $$
+
+Rimligt: sidan $BC$ är längre än $AC$, och då ska också delen $BD$ vara längre än $AD$.
+
+**Svar:** 7,5 cm`,
+        },
+        {
+            level: 1,
+            question: `Sträckan $DE$ är parallell med $BC$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="1 2 229 181" width="363" height="287" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel A B C med sträckan D E parallell med basen B C. Sträckorna a, b, c, d, e och f är markerade."><polygon points="105,20 20,160 210,160" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="69.3" y1="78.8" x2="149.1" y2="78.8" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><text x="104.4" y="15.2" font-size="12" text-anchor="middle" fill="#1f2530">A</text><text x="12" y="168.3" font-size="12" text-anchor="end" fill="#1f2530">B</text><text x="218.1" y="168.1" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="61.3" y="82.8" font-size="12" text-anchor="end" fill="#1f2530">D</text><text x="157.1" y="82.8" font-size="12" text-anchor="start" fill="#1f2530">E</text><text x="81.2" y="50" font-size="12" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="38.7" y="120" font-size="12" text-anchor="end" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="132.7" y="49.4" font-size="12" text-anchor="start" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="185.2" y="119.4" font-size="12" text-anchor="start" fill="#1f2530"><tspan font-style="italic">d</tspan></text><text x="109.2" y="94.8" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">e</tspan></text><text x="115" y="176" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">f</tspan></text></svg>
+
+Vilken av likheterna gäller alltid?`,
+            choices: [
+                `$\\dfrac{a}{b} = \\dfrac{e}{f}$`,
+                `$\\dfrac{a}{a + b} = \\dfrac{d}{c + d}$`,
+                `$\\dfrac{a}{a + b} = \\dfrac{e}{f}$`,
+                `$\\dfrac{b}{a} = \\dfrac{c}{d}$`,
+            ],
+            correct: 2,
+            solution: `Topptriangeln $ADE$ är likformig med hela triangeln $ABC$. Därför är förhållandet mellan topptriangelns sida och hela triangelns sida lika för alla sidor, också baserna:
+
+$$ \\frac{a}{a + b} = \\frac{c}{c + d} = \\frac{e}{f} $$
+
+De andra likheterna stämmer inte. I $\\dfrac{a}{b} = \\dfrac{e}{f}$ jämförs delar av en sida med hela baser. I $\\dfrac{a}{a + b} = \\dfrac{d}{c + d}$ står den nedre delen $d$ där den övre delen $c$ ska stå. Transversalsatsen ger $\\dfrac{a}{b} = \\dfrac{c}{d}$, och invertering av båda led ger $\\dfrac{b}{a} = \\dfrac{d}{c}$, inte $\\dfrac{c}{d}$.
+
+**Svar:** $\\dfrac{a}{a + b} = \\dfrac{e}{f}$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar en takstol. De två sparrarna är 5,0 m långa var och vilar på en 8,0 m lång bjälke. En hanbjälke $x$ sitter parallellt med den långa bjälken, 2,0 m från toppen mätt längs sparren.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="20 44 292 137" width="462" height="217" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En takstol: två sparrar möts i nocken och står på en vågrät bjälke som är 8,0 meter lång. En vågrät hanbjälke x sitter 2,0 meter från nocken mätt längs sparren. Varje sparre är 5,0 meter."><rect x="24" y="150" width="284" height="7" fill="#d9c7a7" stroke="#1f2530" stroke-width="1"/><line x1="30" y1="150" x2="302" y2="150" stroke="#8a5a2b" stroke-width="6" stroke-linecap="butt"/><line x1="30" y1="150" x2="166" y2="48" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><line x1="166" y1="48" x2="302" y2="150" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><line x1="111.6" y1="88.8" x2="220.4" y2="88.8" stroke="#8a5a2b" stroke-width="5" stroke-linecap="butt"/><text x="132.8" y="64.6" font-size="12" text-anchor="end" fill="#1f2530">2,0 m</text><text x="241.2" y="93.6" font-size="12" text-anchor="start" fill="#1f2530">5,0 m</text><text x="166" y="174" font-size="12" text-anchor="middle" fill="#1f2530">8,0 m</text><text x="166" y="106.8" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text></svg>
+
+Hur lång är hanbjälken? Svara i meter.`,
+            answer: { value: 3.2, unit: 'm' },
+            solution: `Hanbjälken är en parallelltransversal i triangeln som sparrarna och den långa bjälken bildar. Den bildar en topptriangel tillsammans med sparrarnas övre delar. Basen ingår i beräkningen, så vi använder topptriangelsatsen:
+
+$$ \\frac{\\text{sparrens övre del}}{\\text{hela sparren}} = \\frac{x}{\\text{bjälkens längd}} $$
+
+$$ \\frac{2{,}0}{5{,}0} = \\frac{x}{8{,}0} $$
+
+Vi multiplicerar båda led med 8,0:
+
+$$ x = \\frac{2{,}0 \\cdot 8{,}0}{5{,}0} = \\frac{16}{5{,}0} = 3{,}2 $$
+
+**Svar:** 3,2 m`,
+        },
+        {
+            level: 2,
+            question: `En parallelltransversal $DE$ i triangeln $ABC$ ger sträckorna $AD = x$, $DB = 12$, $AE = 5$ och $EC = x + 4$. Bestäm $x$.`,
+            answer: { value: 6, unit: '' },
+            solution: `Bara delarna av sidorna ingår, så vi använder transversalsatsen:
+
+$$ \\frac{AD}{DB} = \\frac{AE}{EC} $$
+
+$$ \\frac{x}{12} = \\frac{5}{x + 4} $$
+
+Korsvis multiplikation ger
+
+$$ x(x + 4) = 5 \\cdot 12 $$
+
+$$ x^2 + 4x = 60 $$
+
+Vi subtraherar 60 från båda led för att få ekvationen på formen $x^2 + px + q = 0$:
+
+$$ x^2 + 4x - 60 = 0 $$
+
+*pq*-formeln med $p = 4$ och $q = -60$:
+
+$$ x = -2 \\pm \\sqrt{2^2 + 60} = -2 \\pm \\sqrt{64} = -2 \\pm 8 $$
+
+$$ x_1 = 6 \\qquad x_2 = -10 $$
+
+En sträcka kan inte ha negativ längd, så $x_2 = -10$ förkastas.
+
+Kontroll med $x = 6$: $\\dfrac{6}{12} = \\dfrac{1}{2}$ och $\\dfrac{5}{6 + 4} = \\dfrac{5}{10} = \\dfrac{1}{2}$.
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 2,
+            question: `Bisektrisen från hörnet $C$ träffar sidan $AB$ i punkten $D$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 40 239 138" width="378" height="219" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel A B C där bisektrisen från C träffar sidan A B i punkten D. A C är 12, B C är 8 och hela sidan A B är 15 centimeter."><polygon points="30,140 225,140 162.2,57.1" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="162.2" y1="57.1" x2="147" y2="140" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><path d="M 141.8,69.9 A 24 24 0 0 0 157.8,80.7" fill="none" stroke="#1f2530" stroke-width="1"/><line x1="150.9" y1="73.7" x2="146.5" y2="80.3" stroke="#1f2530" stroke-width="1"/><path d="M 157.8,80.7 A 24 24 0 0 0 176.7,76.3" fill="none" stroke="#1f2530" stroke-width="1"/><line x1="166.8" y1="76.6" x2="168.7" y2="84.4" stroke="#1f2530" stroke-width="1"/><text x="21.3" y="146.4" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="233.6" y="147" font-size="12" text-anchor="start" fill="#1f2530">B</text><text x="165.6" y="53" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="147" y="156" font-size="12" text-anchor="middle" fill="#1f2530">D</text><text x="92.4" y="96.8" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="199.2" y="98.5" font-size="12" text-anchor="start" fill="#1f2530">8</text><line x1="30" y1="146" x2="30" y2="174" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><line x1="225" y1="146" x2="225" y2="174" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><line x1="31" y1="170" x2="224" y2="170" stroke="#1f2530" stroke-width="1" stroke-linecap="round"/><polygon points="30,170 38,166.5 38,173.5" fill="#1f2530"/><polygon points="225,170 217,166.5 217,173.5" fill="#1f2530"/><text x="127.5" y="165" font-size="12" text-anchor="middle" fill="#1f2530">15</text><text x="245" y="61.1" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+Bestäm<br>a) $AD$&emsp;&emsp;b) $BD$<br>Svara i cm.`,
+            answer: { value: 9, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 9, unit: 'cm', etikett: '$AD =$' },
+                { del: 'b', value: 6, unit: 'cm', etikett: '$BD =$' },
+            ],
+            solution: `**a)** Vi kallar $AD = y$. Eftersom hela sidan $AB$ är 15 cm blir $BD = 15 - y$.
+
+Bisektrissatsen:
+
+$$ \\frac{AD}{BD} = \\frac{AC}{BC} $$
+
+$$ \\frac{y}{15 - y} = \\frac{12}{8} $$
+
+Korsvis multiplikation ger
+
+$$ 8y = 12(15 - y) $$
+
+$$ 8y = 180 - 12y $$
+
+Vi adderar $12y$ till båda led:
+
+$$ 20y = 180 $$
+
+$$ y = 9 $$
+
+**Svar:** 9 cm
+
+**b)** $BD = 15 - 9 = 6$
+
+Kontroll: $\\dfrac{9}{6} = 1{,}5$ och $\\dfrac{12}{8} = 1{,}5$.
+
+**Svar:** 6 cm`,
+        },
+        {
+            level: 2,
+            question: `Triangeln $ABC$ är rätvinklig med den räta vinkeln i $B$. Sträckan $DE$ är parallell med $BC$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="21 6 170 194" width="269" height="307" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel A B C med den räta vinkeln i B. Sträckan D E är parallell med B C. A D är 4, D B är 8 och B C är 9 centimeter."><polygon points="40,24 40,180 157,180" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="40" y1="76" x2="79" y2="76" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><polyline points="40,171 49,171 49,180" fill="none" stroke="#1f2530" stroke-width="1"/><text x="36.8" y="19.8" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="34.6" y="191.4" font-size="12" text-anchor="end" fill="#1f2530">B</text><text x="164.5" y="189.2" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="32" y="80" font-size="12" text-anchor="end" fill="#1f2530">D</text><text x="86" y="73" font-size="12" text-anchor="start" fill="#1f2530">E</text><text x="33" y="54.2" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="33" y="132.2" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="98.5" y="192.2" font-size="12" text-anchor="middle" fill="#1f2530">9</text><text x="187" y="28" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+Bestäm<br>a) $DE$&emsp;&emsp;b) $EC$<br>Svara i cm.`,
+            answer: { value: 10, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 3, unit: 'cm', etikett: '$DE =$' },
+                { del: 'b', value: 10, unit: 'cm', etikett: '$EC =$' },
+            ],
+            solution: `Hela sidan $AB$ är $4 + 8 = 12$ cm.
+
+**a)** Topptriangelns bas $DE$ ingår, så vi använder topptriangelsatsen:
+
+$$ \\frac{AD}{AB} = \\frac{DE}{BC} $$
+
+$$ \\frac{4}{12} = \\frac{DE}{9} $$
+
+$$ DE = \\frac{4 \\cdot 9}{12} = \\frac{36}{12} = 3 $$
+
+**Svar:** 3 cm
+
+**b)** Vi behöver först hela sidan $AC$. Triangeln är rätvinklig i $B$, så $AC$ är hypotenusa och Pythagoras sats ger
+
+$$ AC = \\sqrt{AB^2 + BC^2} = \\sqrt{12^2 + 9^2} = \\sqrt{144 + 81} = \\sqrt{225} = 15 $$
+
+Topptriangelsatsen ger sedan $AE$:
+
+$$ \\frac{AE}{AC} = \\frac{AD}{AB} $$
+
+$$ \\frac{AE}{15} = \\frac{4}{12} $$
+
+$$ AE = \\frac{4 \\cdot 15}{12} = \\frac{60}{12} = 5 $$
+
+$$ EC = AC - AE = 15 - 5 = 10 $$
+
+Kontroll med transversalsatsen: $\\dfrac{AE}{EC} = \\dfrac{5}{10} = \\dfrac{1}{2}$ och $\\dfrac{AD}{DB} = \\dfrac{4}{8} = \\dfrac{1}{2}$.
+
+**Svar:** 10 cm`,
+        },
+        {
+            level: 2,
+            question: `Bisektrisen från hörnet $C$ i triangeln $ABC$ delar sidan $AB$ i delarna $AD = 5\\ \\mathrm{cm}$ och $BD = 4\\ \\mathrm{cm}$. Sidan $AC$ är 2 cm längre än sidan $BC$. Bestäm triangelns omkrets. Svara i cm.`,
+            answer: { value: 27, unit: 'cm' },
+            solution: `Vi kallar $BC = x$. Då är $AC = x + 2$.
+
+Bisektrissatsen:
+
+$$ \\frac{AD}{BD} = \\frac{AC}{BC} $$
+
+$$ \\frac{5}{4} = \\frac{x + 2}{x} $$
+
+Korsvis multiplikation ger
+
+$$ 5x = 4(x + 2) $$
+
+$$ 5x = 4x + 8 $$
+
+Vi subtraherar $4x$ från båda led:
+
+$$ x = 8 $$
+
+Sidorna är alltså $BC = 8$ cm, $AC = 8 + 2 = 10$ cm och $AB = 5 + 4 = 9$ cm.
+
+$$ \\text{omkrets} = 8 + 10 + 9 = 27 $$
+
+Kontroll: $\\dfrac{AC}{BC} = \\dfrac{10}{8} = 1{,}25$ och $\\dfrac{AD}{BD} = \\dfrac{5}{4} = 1{,}25$.
+
+**Svar:** 27 cm`,
+        },
+        {
+            level: 2,
+            question: `I en triangel $ABC$ är $DE$ en parallelltransversal med $D$ på $AB$ och $E$ på $AC$. Man vet att $AD = 3$, $DB = 6$ och $DE = 4$. Amira ska bestämma basen $BC$ och skriver
+
+$$ \\frac{3}{6} = \\frac{4}{BC} $$
+
+så att hon får $BC = 8$.<br>a) Förklara vad Amira gör fel.<br>b) Bestäm $BC$.`,
+            answer: { value: 12, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 12, unit: '', etikett: '$BC =$' },
+            ],
+            solution: `**a)** Amira jämför topptriangelns bas $DE$ med hela basen $BC$, men på vänster sida jämför hon de två delarna $AD$ och $DB$. Förhållandet $\\dfrac{AD}{DB}$ hör till transversalsatsen, som bara gäller delarna av sidorna. När baserna ingår måste topptriangelsatsen användas, och den jämför topptriangelns sida med **hela** sidan $AB = AD + DB$.
+
+**Svar:** Hon jämför delen $AD$ med delen $DB$ i stället för med hela sidan $AB$, trots att baserna ingår.
+
+**b)** Hela sidan är $AB = 3 + 6 = 9$. Topptriangelsatsen:
+
+$$ \\frac{AD}{AB} = \\frac{DE}{BC} $$
+
+$$ \\frac{3}{9} = \\frac{4}{BC} $$
+
+Korsvis multiplikation ger
+
+$$ 3 \\cdot BC = 4 \\cdot 9 = 36 $$
+
+$$ BC = 12 $$
+
+Rimligt: $AD$ är en tredjedel av $AB$, så topptriangelns bas ska vara en tredjedel av hela basen, och 4 är en tredjedel av 12.
+
+**Svar:** $BC = 12$`,
+        },
+        {
+            level: 2,
+            question: `En triangelformad gräsmatta $ABC$ delas av två raka gångar $DE$ och $FG$. Båda gångarna är parallella med sidan $BC$. Gångarna delar sidan $AB$ i delarna 4 m, 6 m och 5 m, räknat från $A$. Sidan $AC$ är 30 m lång.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 2 250 184" width="396" height="291" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel A B C med två sträckor D E och F G parallella med basen B C. Sidan A B är delad i 4, 6 och 5 meter."><polygon points="110,20 20,170 230,170" fill="#e4ecd8" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="86" y1="60" x2="142" y2="60" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><line x1="50" y1="120" x2="190" y2="120" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><text x="110" y="14" font-size="12" text-anchor="middle" fill="#1f2530">A</text><text x="12" y="178" font-size="12" text-anchor="end" fill="#1f2530">B</text><text x="238" y="178" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="79" y="64" font-size="12" text-anchor="end" fill="#1f2530">D</text><text x="43" y="124" font-size="12" text-anchor="end" fill="#1f2530">F</text><text x="149" y="64" font-size="12" text-anchor="start" fill="#1f2530">E</text><text x="197" y="124" font-size="12" text-anchor="start" fill="#1f2530">G</text><text x="89" y="38" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="59" y="93" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="25" y="149" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="246" y="24" font-size="12" text-anchor="end" fill="#1f2530">(m)</text></svg>
+
+Bestäm längden av $EG$, den del av sidan $AC$ som ligger mellan gångarna. Svara i meter.`,
+            answer: { value: 12, unit: 'm' },
+            solution: `Hela sidan $AB$ är $4 + 6 + 5 = 15$ m, och $AF = 4 + 6 = 10$ m.
+
+Gången $DE$ är parallell med $BC$ och bildar topptriangeln $ADE$. Topptriangelsatsen ger hur stor del av $AC$ som sträckan $AE$ är:
+
+$$ \\frac{AE}{AC} = \\frac{AD}{AB} $$
+
+$$ \\frac{AE}{30} = \\frac{4}{15} $$
+
+Vi multiplicerar båda led med 30:
+
+$$ AE = \\frac{4 \\cdot 30}{15} = \\frac{120}{15} = 8 $$
+
+Gången $FG$ bildar på samma sätt topptriangeln $AFG$:
+
+$$ \\frac{AG}{AC} = \\frac{AF}{AB} $$
+
+$$ \\frac{AG}{30} = \\frac{10}{15} $$
+
+$$ AG = \\frac{10 \\cdot 30}{15} = \\frac{300}{15} = 20 $$
+
+Delen mellan gångarna är skillnaden:
+
+$$ EG = AG - AE = 20 - 8 = 12 $$
+
+Kontroll: sidan $AC$ delas i $8$, $12$ och $10$ m, alltså i samma förhållande $4 : 6 : 5$ som sidan $AB$, bara dubbelt så långa delar eftersom $AC$ är dubbelt så lång som $AB$.
+
+**Svar:** 12 m`,
+        },
+        {
+            level: 3,
+            question: `Ett hyllställ har formen av en triangel med bottenbredden $b$. Den ena lutande sidan är indelad i $n$ lika långa delar, och vid varje delningspunkt sitter en vågrät hylla som går från sida till sida, parallell med botten. Det blir alltså $n - 1$ hyllor. Figuren visar fallet $n = 5$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="26 16 188 181" width="298" height="287" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett triangelformat hyllställ med bottenbredden b. Ena sidan är indelad i fem lika långa delar, och vid varje delningspunkt sitter en vågrät hylla, fyra hyllor totalt."><line x1="102" y1="50" x2="138" y2="50" stroke="#8a5a2b" stroke-width="4" stroke-linecap="butt"/><line x1="84" y1="80" x2="156" y2="80" stroke="#8a5a2b" stroke-width="4" stroke-linecap="butt"/><line x1="66" y1="110" x2="174" y2="110" stroke="#8a5a2b" stroke-width="4" stroke-linecap="butt"/><line x1="48" y1="140" x2="192" y2="140" stroke="#8a5a2b" stroke-width="4" stroke-linecap="butt"/><line x1="30" y1="170" x2="210" y2="170" stroke="#8a5a2b" stroke-width="5" stroke-linecap="butt"/><line x1="120" y1="20" x2="30" y2="170" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><line x1="120" y1="20" x2="210" y2="170" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><line x1="106.7" y1="32.4" x2="115.3" y2="37.6" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><line x1="88.7" y1="62.4" x2="97.3" y2="67.6" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><line x1="70.7" y1="92.4" x2="79.3" y2="97.6" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><line x1="52.7" y1="122.4" x2="61.3" y2="127.6" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><line x1="34.7" y1="152.4" x2="43.3" y2="157.6" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><text x="120" y="190" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text></svg>
+
+a) Hur mycket hyllplan går det åt sammanlagt när $n = 5$ och $b = 1{,}2\\ \\mathrm{m}$? Svara i meter.<br>b) Visa att hyllornas sammanlagda längd är $\\dfrac{(n - 1)b}{2}$ för varje heltal $n \\geq 2$.`,
+            answer: { value: 2.4, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 2.4, unit: 'm', etikett: 'sammanlagd längd' },
+                { del: 'b' },
+            ],
+            solution: `Vi kallar toppen $A$ och de nedre hörnen $B$ och $C$, så att botten är $BC = b$. Hylla nummer $k$, räknat uppifrån, sitter vid punkten $D_k$ på sidan $AB$, där $AD_k$ är $k$ av de $n$ lika långa delarna:
+
+$$ \\frac{AD_k}{AB} = \\frac{k}{n} $$
+
+Hyllan är parallell med botten och bildar en topptriangel. Hyllans längd $h_k$ är topptriangelns bas, så topptriangelsatsen ger
+
+$$ \\frac{h_k}{b} = \\frac{AD_k}{AB} = \\frac{k}{n} \\iff h_k = \\frac{k}{n} \\cdot b $$
+
+**a)** Med $n = 5$ och $b = 1{,}2$ m är hyllorna $\\dfrac{1}{5}$, $\\dfrac{2}{5}$, $\\dfrac{3}{5}$ och $\\dfrac{4}{5}$ av 1,2 m:
+
+$$ 0{,}24 + 0{,}48 + 0{,}72 + 0{,}96 = 2{,}4 $$
+
+**Svar:** 2,4 m
+
+**b)** Vi kallar den sammanlagda längden $S$:
+
+$$ S = h_1 + h_2 + \\ldots + h_{n-1} $$
+
+Nyckeln är att hyllorna kan paras ihop: hylla $k$ och hylla $n - k$ är tillsammans lika långa som botten,
+
+$$ h_k + h_{n-k} = \\frac{k}{n} \\cdot b + \\frac{n - k}{n} \\cdot b = \\frac{k + n - k}{n} \\cdot b = b $$
+
+Vi skriver summan två gånger, en gång framlänges och en gång baklänges, och adderar term för term:
+
+$$ \\begin{aligned} S &= h_1 + h_2 + \\ldots + h_{n-1} \\\\ S &= h_{n-1} + h_{n-2} + \\ldots + h_1 \\end{aligned} $$
+
+Varje par som står under varandra har summan $b$, och det finns $n - 1$ par:
+
+$$ 2S = (n - 1) \\cdot b \\iff S = \\frac{(n - 1)b}{2} $$
+
+Kontroll mot a): $\\dfrac{(5 - 1) \\cdot 1{,}2}{2} = \\dfrac{4{,}8}{2} = 2{,}4$, samma som summan av de fyra hyllorna.
+
+**Svar:** Den sammanlagda längden är $\\dfrac{(n - 1)b}{2}$, vilket skulle visas.`,
+        },
+        {
+            level: 3,
+            question: `En snickare har en träbit som är formad som en rätvinklig triangel med kateterna $AB = 80\\ \\mathrm{cm}$ och $BC = 120\\ \\mathrm{cm}$. Ur den ska hon såga en rektangulär skiva. Skivan ska ha ett hörn i den räta vinkeln $B$, två sidor längs kateterna och det motstående hörnet på hypotenusan $AC$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-7 24 307 196" width="486" height="310" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangulär träbit med kateterna 80 centimeter och 120 centimeter. En rektangel är inritad med ett hörn i den räta vinkeln och det motstående hörnet på hypotenusan."><polygon points="40,40 40,200 280,200" fill="#ead8b5" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><polygon points="40,200 190,200 190,140 40,140" fill="#c9a46c" stroke="#1f2530" stroke-width="1.4" stroke-linejoin="round"/><circle cx="190" cy="140" r="2.2" fill="#1f2530"/><polyline points="40,191 49,191 49,200" fill="none" stroke="#1f2530" stroke-width="1"/><text x="32" y="124.2" font-size="12" text-anchor="end" fill="#1f2530">80 cm</text><text x="160" y="212.2" font-size="12" text-anchor="middle" fill="#1f2530">120 cm</text><text x="34.6" y="37" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="32.5" y="209.2" font-size="12" text-anchor="end" fill="#1f2530">B</text><text x="288.5" y="207" font-size="12" text-anchor="start" fill="#1f2530">C</text></svg>
+
+Hur stor area kan skivan som mest få? Svara i cm².`,
+            answer: { value: 2400, unit: 'cm²' },
+            solution: `Vi inför rektangelns höjd $h$ (längs $AB$) och bredd $w$ (längs $BC$), båda i cm, med $0 < h < 80$.
+
+Rektangelns övre sida går från punkten $D$ på $AB$ till hörnet $E$ på $AC$. Den är parallell med $BC$ och är alltså en parallelltransversal i triangeln. Den bildar topptriangeln $ADE$ med $AD = 80 - h$ och basen $DE = w$.
+
+Basen ingår, så vi använder topptriangelsatsen:
+
+$$ \\frac{AD}{AB} = \\frac{DE}{BC} $$
+
+$$ \\frac{80 - h}{80} = \\frac{w}{120} $$
+
+Vi multiplicerar båda led med 120:
+
+$$ w = \\frac{120(80 - h)}{80} = 1{,}5(80 - h) = 120 - 1{,}5h $$
+
+Skivans area som funktion av $h$:
+
+$$ R(h) = h \\cdot w = h(120 - 1{,}5h) = 120h - 1{,}5h^2 $$
+
+Grafen är en parabel med negativ $h^2$-term, så den har en maximipunkt. Nollställena är $h = 0$ och $h = 80$, eftersom $R(h) = 1{,}5h(80 - h)$. Maximipunkten ligger mitt emellan nollställena:
+
+$$ h = \\frac{0 + 80}{2} = 40 $$
+
+$$ w = 120 - 1{,}5 \\cdot 40 = 120 - 60 = 60 $$
+
+$$ R(40) = 40 \\cdot 60 = 2\\,400 $$
+
+Rimlighetsbedömning: hela triangeln har arean $\\dfrac{80 \\cdot 120}{2} = 4\\,800$ cm², så den största skivan tar precis halva träbiten. Skivans hörn $E$ hamnar då mitt på hypotenusan, och det verkar rimligt eftersom $h = 40$ är halva $AB$ och $w = 60$ är halva $BC$.
+
+**Svar:** 2 400 cm²`,
+        },
+        {
+            level: 3,
+            question: `I triangeln $ABC$ är $BC = a$ och $AC = b$. Bisektrisen till vinkeln vid $C$ träffar sidan $AB$ i punkten $D$. Genom $D$ dras en sträcka parallell med $BC$, och den träffar $AC$ i punkten $E$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 54 193 129" width="306" height="204" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel A B C där bisektrisen från C träffar A B i D. Genom D går en sträcka D E parallell med B C, med E på sidan A C. Sidorna B C och A C är markerade med bokstäverna a och b i texten."><polygon points="30,160 180,160 186,70.2" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="186" y1="70.2" x2="130" y2="160" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="130" y1="160" x2="134" y2="100.1" stroke="#2a6fb0" stroke-width="1.6" stroke-linecap="round"/><path d="M 165.2,82.2 A 24 24 0 0 0 173.3,90.6" fill="none" stroke="#1f2530" stroke-width="1"/><line x1="171.6" y1="84.1" x2="165.9" y2="89.6" stroke="#1f2530" stroke-width="1"/><path d="M 173.3,90.6 A 24 24 0 0 0 184.4,94.1" fill="none" stroke="#1f2530" stroke-width="1"/><line x1="179.9" y1="89.2" x2="177.4" y2="96.8" stroke="#1f2530" stroke-width="1"/><text x="21.4" y="166.7" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="187.6" y="169" font-size="12" text-anchor="start" fill="#1f2530">B</text><text x="192" y="67.7" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="130" y="176" font-size="12" text-anchor="middle" fill="#1f2530">D</text><text x="127" y="96.1" font-size="12" text-anchor="end" fill="#1f2530">E</text></svg>
+
+a) Visa att $DE = \\dfrac{ab}{a + b}$.<br>b) Bestäm $DE$ när $BC = 6\\ \\mathrm{cm}$ och $AC = 12\\ \\mathrm{cm}$. Svara i cm.`,
+            answer: { value: 4, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 4, unit: 'cm', etikett: '$DE =$' },
+            ],
+            solution: `**a)** Bisektrissatsen ger hur $D$ delar sidan $AB$:
+
+$$ \\frac{AD}{BD} = \\frac{AC}{BC} = \\frac{b}{a} $$
+
+Delarna $AD$ och $BD$ förhåller sig alltså som $b$ till $a$. Då kan vi skriva $AD = b \\cdot t$ och $BD = a \\cdot t$ för något positivt tal $t$, och hela sidan blir
+
+$$ AB = AD + BD = (a + b) \\cdot t $$
+
+$$ \\frac{AD}{AB} = \\frac{b \\cdot t}{(a + b) \\cdot t} = \\frac{b}{a + b} $$
+
+Sträckan $DE$ är parallell med $BC$, så den bildar topptriangeln $ADE$. Basen $DE$ ingår, och topptriangelsatsen ger
+
+$$ \\frac{DE}{BC} = \\frac{AD}{AB} $$
+
+$$ \\frac{DE}{a} = \\frac{b}{a + b} $$
+
+Vi multiplicerar båda led med $a$:
+
+$$ DE = \\frac{ab}{a + b} $$
+
+**Svar:** $DE = \\dfrac{ab}{a + b}$, vilket skulle visas.
+
+**b)** Med $a = 6$ och $b = 12$:
+
+$$ DE = \\frac{6 \\cdot 12}{6 + 12} = \\frac{72}{18} = 4 $$
+
+Rimligt: $DE$ är kortare än basen $BC = 6$ cm, som den ska vara eftersom $E$ ligger mellan $A$ och $C$.
+
+**Svar:** 4 cm`,
+        },
+        {
+            level: 3,
+            question: `Triangeln $ABC$ har sidorna $AB = 6\\ \\mathrm{cm}$, $BC = 5\\ \\mathrm{cm}$ och $CA = 7\\ \\mathrm{cm}$. Bisektrisen från hörnet $C$ träffar sidan $AB$ i punkten $D$. Bisektrisen från hörnet $A$ träffar sträckan $CD$ i punkten $I$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 28 192 166" width="304" height="263" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel A B C. Bisektrisen från C träffar sidan A B i punkten D. Bisektrisen från A träffar sträckan C D i punkten I."><polygon points="30,170 186,170 160,42.6" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="160" y1="42.6" x2="121" y2="170" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="30" y1="170" x2="174" y2="111.2" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><circle cx="134" cy="127.5" r="2.4" fill="#1f2530"/><text x="23" y="178" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="193" y="178" font-size="12" text-anchor="start" fill="#1f2530">B</text><text x="165" y="38" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="121" y="186" font-size="12" text-anchor="middle" fill="#1f2530">D</text><text x="127" y="121" font-size="12" text-anchor="end" fill="#1f2530">I</text></svg>
+
+Bestäm förhållandet $\\dfrac{CI}{ID}$.`,
+            answer: { value: 2, unit: '' },
+            solution: `Idén är att använda bisektrissatsen två gånger, i två olika trianglar.
+
+**Steg 1: var ligger $D$?** I triangeln $ABC$ är $CD$ bisektris, så
+
+$$ \\frac{AD}{BD} = \\frac{AC}{BC} = \\frac{7}{5} $$
+
+Vi kallar $AD = y$. Då är $BD = 6 - y$:
+
+$$ \\frac{y}{6 - y} = \\frac{7}{5} $$
+
+Korsvis multiplikation ger
+
+$$ 5y = 7(6 - y) $$
+
+$$ 5y = 42 - 7y $$
+
+Vi adderar $7y$ till båda led:
+
+$$ 12y = 42 $$
+
+$$ y = \\frac{42}{12} = 3{,}5 $$
+
+Alltså är $AD = 3{,}5$ cm.
+
+**Steg 2: triangeln $ACD$.** Punkten $D$ ligger på sidan $AB$, så vinkeln $CAD$ är samma vinkel som vinkeln $CAB$. Bisektrisen från $A$ delar därför också vinkeln vid $A$ i triangeln $ACD$ mitt itu, och den träffar motstående sida $CD$ i $I$. Bisektrissatsen i triangeln $ACD$ ger
+
+$$ \\frac{CI}{ID} = \\frac{AC}{AD} = \\frac{7}{3{,}5} = 2 $$
+
+Rimligt: $I$ ligger närmare $D$ än $C$, eftersom sidan $AD$ är kortare än sidan $AC$.
+
+**Svar:** $\\dfrac{CI}{ID} = 2$`,
+        },
+        {
+            level: 3,
+            question: `I parallelltrapetsen $ABCD$ är $AB$ parallell med $DC$. Diagonalerna skär varandra i punkten $O$. Genom $O$ dras sträckan $EF$ parallell med baserna, med $E$ på sidan $AD$ och $F$ på sidan $BC$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="11 10 242 165" width="383" height="261" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En parallelltrapets A B C D med A B parallell med D C. Diagonalerna skär varandra i O, och genom O går sträckan E F parallell med baserna. A B är 12 och D C är 6 centimeter."><polygon points="30,150 234,150 191.5,31 89.5,31" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="30" y1="150" x2="191.5" y2="31" stroke="#1f2530" stroke-width="1.1" stroke-linecap="round"/><line x1="234" y1="150" x2="89.5" y2="31" stroke="#1f2530" stroke-width="1.1" stroke-linecap="round"/><line x1="69.7" y1="70.7" x2="205.7" y2="70.7" stroke="#2a6fb0" stroke-width="1.6" stroke-linecap="round"/><circle cx="137.7" cy="70.7" r="2.2" fill="#1f2530"/><text x="22.1" y="158.6" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="241.7" y="158.9" font-size="12" text-anchor="start" fill="#1f2530">B</text><text x="197.6" y="28.6" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="83.9" y="28.1" font-size="12" text-anchor="end" fill="#1f2530">D</text><text x="61.7" y="74.7" font-size="12" text-anchor="end" fill="#1f2530">E</text><text x="213.7" y="74.7" font-size="12" text-anchor="start" fill="#1f2530">F</text><text x="137.7" y="61.7" font-size="12" text-anchor="middle" fill="#1f2530">O</text><text x="132" y="168" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="140.5" y="23" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="248" y="23" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+a) Bestäm längden av $EF$ när $AB = 12\\ \\mathrm{cm}$ och $DC = 6\\ \\mathrm{cm}$. Svara i cm.<br>b) Visa att $EF = \\dfrac{2ab}{a + b}$ om $AB = a$ och $DC = b$.`,
+            answer: { value: 8, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 8, unit: 'cm', etikett: '$EF =$' },
+                { del: 'b' },
+            ],
+            solution: `Vi löser direkt det allmänna fallet med $AB = a$ och $DC = b$ och sätter in talen efteråt.
+
+**Var ligger $O$ på diagonalerna?** Jämför trianglarna $AOB$ och $COD$:
+
+- $\\angle AOB = \\angle COD$ (vertikalvinklar)
+- $\\angle OAB = \\angle OCD$ (alternatvinklar, eftersom $AB$ är parallell med $DC$)
+
+Trianglarna har två lika vinklar och är därför likformiga. Motsvarande sidor har samma förhållande:
+
+$$ \\frac{AO}{OC} = \\frac{BO}{OD} = \\frac{AB}{CD} = \\frac{a}{b} $$
+
+Då är $AO$ en andel $\\dfrac{a}{a + b}$ av hela diagonalen $AC$, och $BO$ samma andel av $BD$:
+
+$$ \\frac{AO}{AC} = \\frac{a}{a + b} \\qquad \\frac{BO}{BD} = \\frac{a}{a + b} $$
+
+**Sträckan $EO$.** I triangeln $ADC$ är $EO$ parallell med $DC$ och bildar topptriangeln $AEO$. Topptriangelsatsen ger
+
+$$ \\frac{EO}{DC} = \\frac{AO}{AC} \\iff EO = b \\cdot \\frac{a}{a + b} = \\frac{ab}{a + b} $$
+
+**Sträckan $OF$.** I triangeln $BCD$ är $OF$ parallell med $DC$ och bildar topptriangeln $BOF$. Topptriangelsatsen ger
+
+$$ \\frac{OF}{DC} = \\frac{BO}{BD} \\iff OF = b \\cdot \\frac{a}{a + b} = \\frac{ab}{a + b} $$
+
+$O$ ligger alltså mitt på $EF$, och
+
+$$ EF = EO + OF = \\frac{2ab}{a + b} $$
+
+**a)** Med $a = 12$ och $b = 6$:
+
+$$ EF = \\frac{2 \\cdot 12 \\cdot 6}{12 + 6} = \\frac{144}{18} = 8 $$
+
+Rimligt: $EF$ ligger mellan de två baserna 6 cm och 12 cm i längd, och närmare den korta basen, eftersom $O$ ligger närmare $DC$ (två tredjedelar av vägen från $A$ till $C$).
+
+**Svar:** 8 cm
+
+**b)** Härledningen ovan gäller för alla baser $a$ och $b$.
+
+**Svar:** $EF = \\dfrac{2ab}{a + b}$, vilket skulle visas.`,
+        },
+        {
+            level: 3,
+            question: `I triangeln $ABC$ är $AB = 10\\ \\mathrm{cm}$, $AC = 15\\ \\mathrm{cm}$ och $BC = 12\\ \\mathrm{cm}$. En sträcka $DE$ parallell med $BC$ dras med $D$ på $AB$ och $E$ på $AC$. Den delar triangeln i topptriangeln $ADE$ och fyrhörningen $DBCE$.
+
+Var ska $D$ ligga för att de två delarna ska få lika stor omkrets? Bestäm $AD$. Svara i cm.`,
+            answer: { value: 7.4, unit: 'cm' },
+            solution: `Topptriangeln $ADE$ är likformig med triangeln $ABC$. Vi kallar skalan för $k$:
+
+$$ k = \\frac{AD}{AB} = \\frac{AE}{AC} = \\frac{DE}{BC} $$
+
+där $0 < k < 1$. Topptriangelsatsen ger då alla tre sidor i topptriangeln uttryckta i $k$:
+
+$$ AD = 10k \\qquad AE = 15k \\qquad DE = 12k $$
+
+**Topptriangelns omkrets:**
+
+$$ 10k + 15k + 12k = 37k $$
+
+**Fyrhörningens omkrets.** Fyrhörningen har sidorna $DB$, $BC$, $CE$ och $ED$. Sträckan $DE$ ingår i båda delarnas omkrets.
+
+$$ DB = 10 - 10k \\qquad CE = 15 - 15k $$
+
+$$ (10 - 10k) + 12 + (15 - 15k) + 12k = 37 - 13k $$
+
+**Lika stora omkretsar:**
+
+$$ 37k = 37 - 13k $$
+
+Vi adderar $13k$ till båda led:
+
+$$ 50k = 37 $$
+
+$$ k = \\frac{37}{50} = 0{,}74 $$
+
+$$ AD = 10 \\cdot 0{,}74 = 7{,}4 $$
+
+Kontroll: topptriangeln får omkretsen $37 \\cdot 0{,}74 = 27{,}38$ cm. Fyrhörningen får $2{,}6 + 12 + 3{,}9 + 8{,}88 = 27{,}38$ cm.
+
+Rimligt: fyrhörningen innehåller hela basen $BC$, så topptriangeln måste vara ganska stor för att få lika lång omkrets. Därför ligger $D$ en bra bit längre än halvvägs ned längs $AB$.
+
+**Svar:** $AD = 7{,}4$ cm`,
+        },
+        {
+            level: 3,
+            question: `Triangeln $ABC$ är rätvinklig med den räta vinkeln i $B$. Bisektrisen till vinkeln vid $A$ träffar kateten $BC$ i punkten $D$, så att $BD = 3\\ \\mathrm{cm}$ och $DC = 5\\ \\mathrm{cm}$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="12 44 190 150" width="301" height="238" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel A B C med den räta vinkeln i B. Bisektrisen från A träffar kateten B C i punkten D. B D är 3 och D C är 5 centimeter."><polygon points="40,62 40,170 184,170" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="40" y1="62" x2="94" y2="170" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><polyline points="40,161 49,161 49,170" fill="none" stroke="#1f2530" stroke-width="1"/><path d="M 40,84 A 22 22 0 0 0 49.84,81.68" fill="none" stroke="#1f2530" stroke-width="1"/><line x1="44.14" y1="79.52" x2="45.98" y2="87.3" stroke="#1f2530" stroke-width="1"/><path d="M 49.84,81.68 A 22 22 0 0 0 57.6,75.2" fill="none" stroke="#1f2530" stroke-width="1"/><line x1="51.53" y1="75.82" x2="56.66" y2="81.96" stroke="#1f2530" stroke-width="1"/><text x="34" y="60" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="34" y="182" font-size="12" text-anchor="end" fill="#1f2530">B</text><text x="191" y="178" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="94" y="186" font-size="12" text-anchor="middle" fill="#1f2530">D</text><text x="67" y="186" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="139" y="186" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="198" y="60" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+
+Bestäm längden av bisektrisen $AD$. Ge svaret exakt och avrundat till tre värdesiffror.`,
+            answer: { value: 6.71, unit: 'cm' },
+            solution: `Vi kallar kateten $AB = x$ cm, där $x > 0$. Kateten $BC$ är $3 + 5 = 8$ cm.
+
+**Bisektrissatsen.** $AD$ delar vinkeln vid $A$ mitt itu, så den delar motstående sida $BC$ i samma förhållande som sidorna som möts i $A$:
+
+$$ \\frac{BD}{DC} = \\frac{AB}{AC} $$
+
+$$ \\frac{3}{5} = \\frac{x}{AC} \\iff AC = \\frac{5x}{3} $$
+
+**Pythagoras sats.** Triangeln $ABC$ är rätvinklig i $B$, så $AC$ är hypotenusa:
+
+$$ AB^2 + BC^2 = AC^2 $$
+
+$$ x^2 + 8^2 = \\left(\\frac{5x}{3}\\right)^2 $$
+
+$$ x^2 + 64 = \\frac{25x^2}{9} $$
+
+Vi multiplicerar båda led med 9:
+
+$$ 9x^2 + 576 = 25x^2 $$
+
+Vi subtraherar $9x^2$ från båda led:
+
+$$ 576 = 16x^2 $$
+
+Vi dividerar båda led med 16:
+
+$$ x^2 = 36 $$
+
+$$ x = \\pm\\sqrt{36} = \\pm 6 $$
+
+En sträcka är positiv, så $AB = 6$ cm. Då är $AC = \\dfrac{5 \\cdot 6}{3} = 10$ cm, och $6^2 + 8^2 = 100 = 10^2$ stämmer.
+
+**Bisektrisens längd.** Triangeln $ABD$ är också rätvinklig i $B$, med kateterna $AB = 6$ cm och $BD = 3$ cm. Pythagoras sats ger
+
+$$ AD = \\sqrt{AB^2 + BD^2} = \\sqrt{6^2 + 3^2} = \\sqrt{45} = \\sqrt{9 \\cdot 5} = 3\\sqrt{5} \\approx 6{,}71 $$
+
+Rimligt: bisektrisen $AD$ går från $A$ till en punkt mellan $B$ och $C$, så den ska vara längre än kateten $AB = 6$ cm och kortare än hypotenusan $AC = 10$ cm.
+
+**Svar:** $AD = 3\\sqrt{5}$ cm $\\approx 6{,}71$ cm`,
         },
     ],
 
@@ -142594,7 +147386,7 @@ Kontroll: $\\dfrac{6}{10} = 0{,}6$ och $\\dfrac{6}{6+4} = 0{,}6$. Stämmer!
                 `De har minst en lika stor vinkel`,
             ],
             correct: 0,
-            solution: `Kongruens är likformighet plus lika storlek — figurerna är identiska sånär som på läge, vridning och spegling. Tecknet är ≅.
+            solution: `Kongruens är likformighet plus lika storlek: figurerna är identiska sånär som på läge, vridning och spegling. Tecknet är ≅.
 
 **Svar:** Likformiga och lika stora.`,
         },
@@ -142610,7 +147402,7 @@ Kontroll: $\\dfrac{6}{10} = 0{,}6$ och $\\dfrac{6}{6+4} = 0{,}6$. Stämmer!
             correct: 0,
             solution: `Det räcker att ett av villkoren är uppfyllt: två sidor och mellanliggande vinkel (SVS), alla tre sidor (SSS) eller två vinklar och mellanliggande sida (VSV).
 
-(VVV ger bara likformighet — storleken kan skilja.)
+(VVV ger bara likformighet, storleken kan skilja.)
 
 **Svar:** SVS, SSS och VSV`,
         },
@@ -142626,7 +147418,7 @@ $$ v = 180° - 48° - 102° = 30° $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Vad kräver kongruensvillkoret **SVS**?`,
             choices: [
                 `Två vinklar och sidan mellan dem överensstämmer`,
@@ -142635,7 +147427,7 @@ $$ v = 180° - 48° - 102° = 30° $$
                 `Två sidor och någon vinkel överensstämmer`,
             ],
             correct: 1,
-            solution: `SVS = sida-vinkel-sida: vinkeln måste vara den **mellanliggande** — alltså vinkeln mellan de två sidorna. Med en annan vinkel (SSV) är kongruensen inte säkerställd.
+            solution: `SVS = sida-vinkel-sida: vinkeln måste vara den **mellanliggande**, alltså vinkeln mellan de två sidorna. Med en annan vinkel (SSV) är kongruensen inte säkerställd.
 
 (En sida + två vinklar liknar VSV; två vinklar och mellanliggande sida är just VSV.)
 
@@ -142645,32 +147437,555 @@ $$ v = 180° - 48° - 102° = 30° $$
             level: 2,
             question: `Två trianglar har alla tre vinklar lika stora. Är de säkert kongruenta?`,
             choices: [
-                `Ja — lika vinklar betyder kongruens`,
-                `Ja — enligt villkoret VVV`,
-                `Nej — de är likformiga, men storleken kan skilja`,
-                `Nej — de är varken likformiga eller kongruenta`,
+                `Ja, lika vinklar betyder kongruens`,
+                `Ja, enligt villkoret VVV`,
+                `Nej, de är likformiga, men storleken kan skilja`,
+                `Nej, de är varken likformiga eller kongruenta`,
             ],
             correct: 2,
-            solution: `Lika vinklar ger likformighet — samma form. Men kongruens kräver också samma **storlek**: en liten och en stor liksidig triangel har samma vinklar utan att vara kongruenta. Därför finns inget kongruensvillkor "VVV".
+            solution: `Lika vinklar ger likformighet, alltså samma form. Men kongruens kräver också samma **storlek**: en liten och en stor liksidig triangel har samma vinklar utan att vara kongruenta. Därför finns inget kongruensvillkor "VVV".
 
-**Svar:** Nej — bara likformiga.`,
+**Svar:** Nej, bara likformiga.`,
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Trianglarna $ABC$ och $DEF$ har $AB = DE$, $BC = EF$ och $\\angle A = \\angle D$. Är trianglarna **säkert** kongruenta?`,
             choices: [
-                `Ja — enligt villkoret SSS`,
-                `Ja — två sidor och en vinkel räcker alltid (SVS)`,
-                `Nej — det krävs alltid att alla tre sidorna är kända`,
-                `Nej — vinkeln ligger inte MELLAN de två kända sidorna, och "SSV" är inget kongruensvillkor`,
+                `Ja, enligt villkoret SSS`,
+                `Ja, två sidor och en vinkel räcker alltid (SVS)`,
+                `Nej, det krävs alltid att alla tre sidorna är kända`,
+                `Nej, vinkeln ligger inte MELLAN de två kända sidorna, och "SSV" är inget kongruensvillkor`,
             ],
             correct: 3,
-            solution: `Nyckelinsikten: i SVS måste vinkeln vara **mellanliggande**. Här är $\\angle A$ vinkeln vid hörnet A, men de kända sidorna är $AB$ och $BC$ — vinkeln mellan dem är $\\angle B$, inte $\\angle A$.
+            solution: `Nyckelinsikten: i SVS måste vinkeln vara **mellanliggande**. Här är $\\angle A$ vinkeln vid hörnet A, men de kända sidorna är $AB$ och $BC$, och vinkeln mellan dem är $\\angle B$, inte $\\angle A$.
 
 Kombinationen sida-sida-vinkel (SSV) är inte ett kongruensvillkor: det kan finnas två olika trianglar med samma två sidor och samma icke-mellanliggande vinkel (den tredje sidan kan "fällas" åt två håll).
 
-**Svar:** Nej — vinkeln är inte mellanliggande, så kongruensen är inte säkerställd.`,
+**Svar:** Nej, vinkeln är inte mellanliggande, så kongruensen är inte säkerställd.`,
+        },
+        {
+            level: 1,
+            question: `Trianglarna nedan är markerade med tvärstreck och vinkelbågar. Enligt vilket kongruensvillkor är de kongruenta?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="16 26 321 118" width="469" height="172" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två trianglar, den högra vriden. I båda är två vinklar markerade, en med ett streck på vinkelbågen och en med två streck, och sidan mellan dessa vinklar har ett tvärstreck."><polygon points="20,112 150,112 72,30" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><path d="M 40,112 A 20 20 0 0 0 30.7,95.1" fill="none" stroke="#1f2530" stroke-width="1.2"/><line x1="34" y1="104.3" x2="41" y2="100.4" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><path d="M 130,112 A 20 20 0 0 1 136.2,97.5" fill="none" stroke="#1f2530" stroke-width="1.2"/><line x1="134.8" y1="107" x2="127.2" y2="104.4" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><line x1="135.9" y1="104.5" x2="128.8" y2="100.7" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><line x1="85" y1="107.5" x2="85" y2="116.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><polygon points="332.2,79.7 210,35.3 255.3,139" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><path d="M 313.4,72.9 A 20 20 0 0 0 316.3,91.9" fill="none" stroke="#1f2530" stroke-width="1.2"/><line x1="316.3" y1="82.2" x2="308.4" y2="83.4" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><path d="M 228.8,42.1 A 20 20 0 0 1 218,53.6" fill="none" stroke="#1f2530" stroke-width="1.2"/><line x1="222.5" y1="45.2" x2="228.8" y2="50.2" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><line x1="220.7" y1="47.2" x2="226" y2="53.1" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><line x1="269.5" y1="61.7" x2="272.6" y2="53.3" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+            choices: [
+                `SVS`,
+                `SSS`,
+                `VSV`,
+                `Inget, de är bara likformiga`,
+            ],
+            correct: 2,
+            solution: `I båda trianglarna är två vinklar markerade: en vinkel med ett streck på bågen och en vinkel med två streck på bågen. Sidan med ett tvärstreck går från den ena av vinklarna till den andra, alltså ligger den **mellan** dem.
+
+Två vinklar och mellanliggande sida är kongruensvillkoret vinkel-sida-vinkel.
+
+**Svar:** VSV`,
+        },
+        {
+            level: 1,
+            question: `Det gäller att $\\triangle ABC \\cong \\triangle PQR$, där hörnen står i motsvarande ordning. I triangeln $ABC$ är $AB = 7{,}4\\ \\mathrm{cm}$, $BC = 5{,}1\\ \\mathrm{cm}$, $\\angle A = 55°$ och $\\angle B = 52°$.<br>Bestäm<br>a) sträckan $QR$&emsp;&emsp;b) vinkeln $\\angle R$.`,
+            answer: { value: 5.1, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 5.1, unit: 'cm', etikett: '$QR =$' },
+                { del: 'b', value: 73, unit: '°', etikett: '$\\angle R =$' },
+            ],
+            solution: `I skrivsättet $\\triangle ABC \\cong \\triangle PQR$ hör hörnen ihop i den ordning de står: $A$ med $P$, $B$ med $Q$ och $C$ med $R$.
+
+**a)** Sidan $QR$ går mellan det andra och det tredje hörnet, precis som sidan $BC$ i triangeln $ABC$.
+
+$$ QR = BC = 5{,}1\\ \\mathrm{cm} $$
+
+**Svar:** 5,1&nbsp;cm
+
+**b)** Vinkeln $\\angle R$ motsvarar vinkeln $\\angle C$. Vinkelsumman i triangeln $ABC$ ger
+
+$$ \\angle C = 180° - 55° - 52° = 73° $$
+
+och därför är $\\angle R = \\angle C = 73°$.
+
+**Svar:** 73°`,
+        },
+        {
+            level: 1,
+            question: `Trianglarna är kongruenta. Lika långa sidor är markerade med lika många tvärstreck. Den vänstra triangelns omkrets är $33\\ \\mathrm{cm}$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-4 22 328 128" width="479" height="187" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två kongruenta trianglar. Den vänstra har sidorna 8 centimeter med ett tvärstreck, 11 centimeter med två tvärstreck och en omärkt sida med tre tvärstreck. Den högra är vriden och speglad; sidan med tre tvärstreck heter x, sidan med ett tvärstreck heter y och sidan med två tvärstreck är 11 centimeter."><polygon points="10,110 136,110 54.7,53.5" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="69.8" y1="105.5" x2="69.8" y2="114.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="73" y1="105.5" x2="73" y2="114.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="76.2" y1="105.5" x2="76.2" y2="114.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="28.8" y1="79" x2="35.9" y2="84.6" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="94.1" y1="86.4" x2="99.2" y2="79" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="91.5" y1="84.6" x2="96.6" y2="77.2" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><text x="14.4" y="72.1" font-size="13" text-anchor="middle" fill="#1f2530">8 cm</text><text x="108.5" y="67.3" font-size="13" text-anchor="middle" fill="#1f2530">11 cm</text><polygon points="200,122.7 281,26.1 272,124.7" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="235" y1="74" x2="241.9" y2="79.7" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="237" y1="71.5" x2="243.9" y2="77.3" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="239.1" y1="69.1" x2="246" y2="74.8" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="236.1" y1="119.2" x2="235.9" y2="128.2" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="281.1" y1="74.3" x2="272.1" y2="73.4" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="280.8" y1="77.4" x2="271.9" y2="76.6" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><text x="229.5" y="69.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="235.6" y="142.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="302.3" y="82.3" font-size="13" text-anchor="middle" fill="#1f2530">11 cm</text></svg>
+
+Bestäm sträckorna<br>a) $x$&emsp;&emsp;b) $y$.`,
+            answer: { value: 14, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 14, unit: 'cm', etikett: '$x =$' },
+                { del: 'b', value: 8, unit: 'cm', etikett: '$y =$' },
+            ],
+            solution: `I kongruenta trianglar är motsvarande sidor lika långa. Vilka sidor som motsvarar varandra ser vi på tvärstrecken, inte på hur trianglarna är vridna.
+
+**a)** Sidan $x$ har tre tvärstreck, precis som den tredje sidan i den vänstra triangeln. Den sidan får vi ur omkretsen:
+
+$$ 33 - 8 - 11 = 14\\ \\mathrm{cm} $$
+
+Alltså är
+
+$$ x = 14\\ \\mathrm{cm} $$
+
+**Svar:** 14&nbsp;cm
+
+**b)** Sidan $y$ har ett tvärstreck, precis som sidan $8\\ \\mathrm{cm}$.
+
+$$ y = 8\\ \\mathrm{cm} $$
+
+**Svar:** 8&nbsp;cm`,
+        },
+        {
+            level: 1,
+            question: `En triangel har sidorna $5\\ \\mathrm{cm}$, $6\\ \\mathrm{cm}$ och $7\\ \\mathrm{cm}$. En annan triangel har sidorna $7\\ \\mathrm{cm}$, $5\\ \\mathrm{cm}$ och $6\\ \\mathrm{cm}$. Vad gäller för de två trianglarna?`,
+            choices: [
+                `De är inte kongruenta, eftersom sidorna står i olika ordning`,
+                `De är kongruenta enligt SSS`,
+                `De är kongruenta enligt SVS`,
+                `Det går inte att avgöra utan att känna till vinklarna`,
+            ],
+            correct: 1,
+            solution: `Båda trianglarna har en sida på $5\\ \\mathrm{cm}$, en på $6\\ \\mathrm{cm}$ och en på $7\\ \\mathrm{cm}$. I vilken ordning sidorna räknas upp spelar ingen roll: de tre sidorna överensstämmer, och då är trianglarna kongruenta enligt sida-sida-sida. Vinklarna behöver vi inte undersöka.
+
+**Svar:** De är kongruenta enligt SSS.`,
+        },
+        {
+            level: 2,
+            question: `I fyrhörningen $ABCD$ är $AB = AD$ och $CB = CD$, vilket tvärstrecken i figuren visar.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-69 -21 139 229" width="203" height="335" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En drakformad fyrhörning ABCD med A överst och C nederst. Sidorna AB och AD har ett tvärstreck var, sidorna CB och CD två tvärstreck var. Vinkeln vid A är 70 grader och vinkeln vid C är 50 grader."><polygon points="0,0 -51.6,73.7 0,184.4 51.6,73.7" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="-22.1" y1="39.4" x2="-29.5" y2="34.3" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="29.5" y1="34.3" x2="22.1" y2="39.4" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="-29.2" y1="132.4" x2="-21.1" y2="128.6" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="-30.6" y1="129.5" x2="-22.4" y2="125.7" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="21.1" y1="128.6" x2="29.2" y2="132.4" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="22.4" y1="125.7" x2="30.6" y2="129.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><path d="M -10.3,14.7 A 18 18 0 0 0 10.3,14.7" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="0" y="32.9" font-size="13" text-anchor="middle" fill="#1f2530">70°</text><path d="M -9.3,164.5 A 22 22 0 0 1 9.3,164.5" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="0" y="156.6" font-size="13" text-anchor="middle" fill="#1f2530">50°</text><text x="0" y="-6.8" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="-60.3" y="78.3" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="0" y="200.3" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="61.2" y="78.3" font-size="13" text-anchor="middle" fill="#1f2530">D</text></svg>
+
+Bestäm vinkeln $\\angle ABC$. Svara i grader.`,
+            answer: { value: 120, unit: '°' },
+            solution: `Dra diagonalen $AC$. Den delar fyrhörningen i trianglarna $ABC$ och $ADC$, och de överensstämmer i alla tre sidor:
+
+- $AB = AD$ (ett tvärstreck)
+- $CB = CD$ (två tvärstreck)
+- $AC$ är gemensam för båda trianglarna.
+
+Trianglarna är alltså kongruenta enligt SSS. Vinkeln $\\angle ABC$ ligger mitt emot sidan $AC$ i den ena triangeln och vinkeln $\\angle ADC$ mitt emot samma sida i den andra, så
+
+$$ \\angle ABC = \\angle ADC $$
+
+Vinkelsumman i en fyrhörning är $360°$. De två okända vinklarna är lika stora och delar på det som blir kvar:
+
+$$ 2 \\cdot \\angle ABC = 360° - 70° - 50° = 240° $$
+
+$$ \\angle ABC = \\dfrac{240°}{2} = 120° $$
+
+**Svar:** 120°`,
+        },
+        {
+            level: 2,
+            question: `Vilka två av trianglarna är **säkert** kongruenta?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="6 38 434 136" width="634" height="199" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre trianglar. Triangel 1 har sidorna 8 och 6 centimeter med vinkeln 40 grader mellan dem. Triangel 2 har sidan 8 centimeter, sidan 6 centimeter och vinkeln 40 grader i hörnet mellan sidan 8 centimeter och den omärkta sidan. Triangel 3 är vriden och har sidorna 8 och 6 centimeter med vinkeln 40 grader mellan dem."><polygon points="10,120 114,120 69.8,69.9" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><text x="62" y="138.9" font-size="13" text-anchor="middle" fill="#1f2530">8 cm</text><text x="25.9" y="82.8" font-size="13" text-anchor="middle" fill="#1f2530">6 cm</text><path d="M 30,120 A 20 20 0 0 0 25.3,107.1" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="42.2" y="112.5" font-size="12" text-anchor="middle" fill="#1f2530">40°</text><text x="62" y="166.6" font-size="13" text-anchor="middle" fill="#1f2530">Triangel 1</text><polygon points="175,120 279,120 266.8,43" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><text x="227" y="138.9" font-size="13" text-anchor="middle" fill="#1f2530">8 cm</text><text x="295.3" y="82.5" font-size="13" text-anchor="middle" fill="#1f2530">6 cm</text><path d="M 195,120 A 20 20 0 0 0 190.3,107.1" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="207.2" y="112.5" font-size="12" text-anchor="middle" fill="#1f2530">40°</text><text x="227" y="166.6" font-size="13" text-anchor="middle" fill="#1f2530">Triangel 2</text><polygon points="345,116.1 435.1,64.1 421.8,129.7" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><text x="379.8" y="76.9" font-size="13" text-anchor="middle" fill="#1f2530">8 cm</text><text x="380.5" y="143.9" font-size="13" text-anchor="middle" fill="#1f2530">6 cm</text><path d="M 362.3,106.1 A 20 20 0 0 1 364.7,119.6" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="378.1" y="114.5" font-size="12" text-anchor="middle" fill="#1f2530">40°</text><text x="400.6" y="166.6" font-size="13" text-anchor="middle" fill="#1f2530">Triangel 3</text></svg>`,
+            choices: [
+                `Triangel 1 och triangel 2`,
+                `Triangel 2 och triangel 3`,
+                `Alla tre trianglarna`,
+                `Triangel 1 och triangel 3`,
+            ],
+            correct: 3,
+            solution: `Alla tre trianglarna har en sida på $8\\ \\mathrm{cm}$, en sida på $6\\ \\mathrm{cm}$ och en vinkel på $40°$. Det avgörande är **var** vinkeln ligger.
+
+- Triangel 1: vinkeln $40°$ ligger mellan sidorna $8\\ \\mathrm{cm}$ och $6\\ \\mathrm{cm}$.
+- Triangel 3: vinkeln $40°$ ligger också mellan sidorna $8\\ \\mathrm{cm}$ och $6\\ \\mathrm{cm}$. Triangeln är bara vriden och speglad.
+- Triangel 2: vinkeln $40°$ ligger mellan sidan $8\\ \\mathrm{cm}$ och den omärkta sidan. Den ligger alltså **inte** mellan de två kända sidorna, utan mitt emot sidan $6\\ \\mathrm{cm}$.
+
+Triangel 1 och triangel 3 överensstämmer i två sidor och mellanliggande vinkel, så de är kongruenta enligt SVS. För triangel 2 är villkoret inte uppfyllt.
+
+**Svar:** Triangel 1 och triangel 3`,
+        },
+        {
+            level: 2,
+            question: `I triangeln $ABC$ är $\\angle A = 40°$, $\\angle B = 75°$ och $AB = 9{,}0\\ \\mathrm{cm}$. I triangeln $DEF$ är $\\angle D = 40°$, $\\angle F = 65°$ och $DE = 9{,}0\\ \\mathrm{cm}$.<br>a) Avgör om trianglarna är kongruenta. Motivera ditt svar.<br>b) I triangeln $ABC$ är $BC = 6{,}1\\ \\mathrm{cm}$. Hur lång är sidan $EF$?`,
+            answer: { value: 6.1, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 6.1, unit: 'cm', etikett: '$EF =$' },
+            ],
+            solution: `**a)** I triangeln $DEF$ saknas vinkeln vid $E$. Vinkelsumman ger
+
+$$ \\angle E = 180° - 40° - 65° = 75° $$
+
+Nu jämför vi:
+
+- $\\angle A = \\angle D = 40°$
+- $AB = DE = 9{,}0\\ \\mathrm{cm}$
+- $\\angle B = \\angle E = 75°$
+
+Sidan $AB$ ligger mellan vinklarna vid $A$ och $B$, och sidan $DE$ ligger mellan vinklarna vid $D$ och $E$. Trianglarna överensstämmer alltså i två vinklar och mellanliggande sida.
+
+**Svar:** Ja, $\\triangle ABC \\cong \\triangle DEF$ enligt VSV.
+
+**b)** Hörnen hör ihop som $A$ med $D$, $B$ med $E$ och $C$ med $F$. Sidan $EF$ motsvarar därför sidan $BC$.
+
+$$ EF = BC = 6{,}1\\ \\mathrm{cm} $$
+
+**Svar:** 6,1&nbsp;cm`,
+        },
+        {
+            level: 2,
+            question: `I triangeln $ABC$ är $AC = BC = 13\\ \\mathrm{cm}$ och $AB = 10\\ \\mathrm{cm}$. Punkten $D$ är mittpunkt på sidan $AB$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-19 -21 157 189" width="229" height="276" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likbent triangel ABC med spetsen C överst. Sidorna AC och BC har ett tvärstreck var. Punkten D ligger mitt på basen AB, och sträckorna AD och DB har två tvärstreck var. Sträckan CD är dragen."><polygon points="0,144 120,144 60,0" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="60" y1="0" x2="60" y2="144" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><line x1="25.8" y1="70.3" x2="34.2" y2="73.7" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="85.8" y1="73.7" x2="94.2" y2="70.3" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="28.4" y1="139.5" x2="28.4" y2="148.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="31.6" y1="139.5" x2="31.6" y2="148.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="88.4" y1="139.5" x2="88.4" y2="148.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="91.6" y1="139.5" x2="91.6" y2="148.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><text x="-10.5" y="152.7" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="130" y="152.6" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="60" y="-6.8" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="60" y="159.9" font-size="13" text-anchor="middle" fill="#1f2530">D</text></svg>
+
+a) Visa att trianglarna $ADC$ och $BDC$ är kongruenta.<br>b) Förklara varför $CD$ är vinkelrät mot $AB$.<br>c) Beräkna arean av triangeln $ABC$. Svara i cm².`,
+            answer: { value: 60, unit: 'cm²' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 60, unit: 'cm²', etikett: 'area' },
+            ],
+            solution: `**a)** Vi jämför trianglarna $ADC$ och $BDC$:
+
+- $AC = BC$ (given, ett tvärstreck)
+- $AD = BD$ eftersom $D$ är mittpunkt på $AB$ (två tvärstreck)
+- $CD$ är gemensam för båda trianglarna.
+
+Alla tre sidorna överensstämmer, så trianglarna är kongruenta enligt SSS.
+
+**b)** Vinklarna $\\angle ADC$ och $\\angle BDC$ ligger båda mitt emot sidan $CD$ i var sin kongruent triangel, så de är lika stora. Tillsammans bildar de en rak vinkel längs $AB$:
+
+$$ \\angle ADC + \\angle BDC = 180° $$
+
+Två lika stora vinklar med summan $180°$ är $90°$ var. Alltså är $CD$ vinkelrät mot $AB$, och $CD$ är triangelns höjd mot basen $AB$.
+
+**c)** Triangeln $ADC$ är rätvinklig med hypotenusan $AC = 13\\ \\mathrm{cm}$ och kateten $AD = 5\\ \\mathrm{cm}$. Pythagoras sats ger höjden:
+
+$$ CD^2 = AC^2 - AD^2 $$
+
+$$ CD^2 = 13^2 - 5^2 = 169 - 25 = 144 $$
+
+$$ CD = \\sqrt{144} = 12\\ \\mathrm{cm} $$
+
+Arean är bas gånger höjd delat med två:
+
+$$ \\text{Arean} = \\dfrac{AB \\cdot CD}{2} = \\dfrac{10 \\cdot 12}{2} = 60\\ \\mathrm{cm^2} $$
+
+**Svar:** 60&nbsp;cm²`,
+        },
+        {
+            level: 2,
+            question: `Sträckorna $AB$ och $CD$ skär varandra i punkten $M$, som är mittpunkt på båda sträckorna. I triangeln $AMC$ är $AC = 5{,}3\\ \\mathrm{cm}$, $\\angle MAC = 38°$ och $\\angle AMC = 110°$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-92 -95 183 193" width="267" height="282" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Sträckorna AB och CD skär varandra i punkten M. Delarna AM och MB har ett tvärstreck var, delarna CM och MD två tvärstreck var. Sträckorna AC och BD är dragna, så att det bildas två trianglar AMC och BMD."><line x1="-73.9" y1="-13" x2="73.9" y2="13" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><line x1="43.6" y1="-75.5" x2="-43.6" y2="75.5" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><line x1="-73.9" y1="-13" x2="43.6" y2="-75.5" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><line x1="73.9" y1="13" x2="-43.6" y2="75.5" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><line x1="-36.1" y1="-10.9" x2="-37.7" y2="-2.1" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="37.7" y1="2.1" x2="36.1" y2="10.9" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="26.5" y1="-36.9" x2="18.7" y2="-41.4" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="24.9" y1="-34.1" x2="17.1" y2="-38.6" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="-17.1" y1="38.6" x2="-24.9" y2="34.1" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="-18.7" y1="41.4" x2="-26.5" y2="36.9" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><text x="-83" y="-10.1" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="82.5" y="19.1" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="49.3" y="-80.8" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="-49.5" y="90.2" font-size="13" text-anchor="middle" fill="#1f2530">D</text><text x="13.6" y="-1.8" font-size="13" text-anchor="middle" fill="#1f2530">M</text><circle cx="0" cy="0" r="2.2" fill="#1f2530"/></svg>
+
+Bestäm<br>a) sträckan $BD$&emsp;&emsp;b) vinkeln $\\angle MDB$.`,
+            answer: { value: 5.3, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 5.3, unit: 'cm', etikett: '$BD =$' },
+                { del: 'b', value: 32, unit: '°', etikett: '$\\angle MDB =$' },
+            ],
+            solution: `Först visar vi att trianglarna $AMC$ och $BMD$ är kongruenta:
+
+- $AM = BM$ eftersom $M$ är mittpunkt på $AB$
+- $CM = DM$ eftersom $M$ är mittpunkt på $CD$
+- $\\angle AMC = \\angle BMD$ eftersom de är vertikalvinklar.
+
+Vinkeln vid $M$ ligger mellan de två sidorna i båda trianglarna, så $\\triangle AMC \\cong \\triangle BMD$ enligt SVS. Hörnen hör ihop som $A$ med $B$, $M$ med $M$ och $C$ med $D$.
+
+**a)** Sidan $BD$ motsvarar sidan $AC$.
+
+$$ BD = AC = 5{,}3\\ \\mathrm{cm} $$
+
+**Svar:** 5,3&nbsp;cm
+
+**b)** Vinkeln $\\angle MDB$ vid hörnet $D$ motsvarar vinkeln $\\angle MCA$ vid hörnet $C$. Den får vi ur vinkelsumman i triangeln $AMC$:
+
+$$ \\angle MCA = 180° - 38° - 110° = 32° $$
+
+Alltså är $\\angle MDB = \\angle MCA = 32°$.
+
+**Svar:** 32°`,
+        },
+        {
+            level: 3,
+            question: `I en triangel $ABC$ är $AB = 8\\ \\mathrm{cm}$, $BC = 6\\ \\mathrm{cm}$ och $\\angle A = 45°$. Figuren visar sidan $AB$ och strålen från $A$ som hörnet $C$ ska ligga på.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-19 -134 253 149" width="370" height="218" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Sidan AB, 8 centimeter lång, och en vågrät stråle från A. Vinkeln mellan AB och strålen är 45 grader. Hörnet C ska ligga någonstans på strålen."><line x1="0" y1="0" x2="200" y2="0" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><line x1="200" y1="0" x2="230" y2="0" stroke="#1f2530" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/><line x1="0" y1="0" x2="113.1" y2="-113.1" stroke="#1f2530" stroke-width="1.6" stroke-linecap="round"/><path d="M 26,0 A 26 26 0 0 0 18.4,-18.4" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="38" y="-11.2" font-size="13" text-anchor="middle" fill="#1f2530">45°</text><text x="40.8" y="-67.8" font-size="13" text-anchor="middle" fill="#1f2530">8 cm</text><text x="-10.4" y="7.7" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="113.1" y="-120" font-size="13" text-anchor="middle" fill="#1f2530">B</text></svg>
+
+a) Visa att det finns två olika trianglar med dessa mått. Bestäm de två möjliga längderna på $AC$, exakt och avrundat till en decimal.<br>b) För vilka längder på $BC$ bestäms triangeln entydigt av $AB = 8\\ \\mathrm{cm}$ och $\\angle A = 45°$?`,
+            answer: { value: 7.7, unit: 'cm' },
+            delsvar: [
+                { del: 'a', values: [7.7, 3.7], unit: 'cm', tol: 0.02, etikett: '$AC =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Dra höjden från $B$ mot strålen och kalla fotpunkten $H$. Triangeln $ABH$ är rätvinklig vid $H$ och har vinkeln $45°$ vid $A$. Vinkelsumman ger då $45°$ även vid $B$, så triangeln är likbent med $AH = BH$. Pythagoras sats i triangeln $ABH$:
+
+$$ AH^2 + BH^2 = AB^2 $$
+
+$$ 2 \\cdot BH^2 = 8^2 = 64 $$
+
+$$ BH^2 = 32 $$
+
+$$ BH = \\sqrt{32} = 4\\sqrt{2} \\quad \\text{och} \\quad AH = 4\\sqrt{2} $$
+
+Hörnet $C$ ligger på strålen och $BC = 6\\ \\mathrm{cm}$. Triangeln $BHC$ är rätvinklig vid $H$, så
+
+$$ HC^2 = BC^2 - BH^2 = 36 - 32 = 4 $$
+
+$$ HC = 2\\ \\mathrm{cm} $$
+
+$C$ kan ligga $2\\ \\mathrm{cm}$ från $H$ åt vilket håll som helst längs strålen. Eftersom $AH = 4\\sqrt{2} \\approx 5{,}66\\ \\mathrm{cm}$ är större än $2\\ \\mathrm{cm}$ hamnar båda punkterna på strålen:
+
+$$ AC = 4\\sqrt{2} + 2 \\approx 7{,}7\\ \\mathrm{cm} $$
+
+$$ AC = 4\\sqrt{2} - 2 \\approx 3{,}7\\ \\mathrm{cm} $$
+
+Båda trianglarna har $AB = 8\\ \\mathrm{cm}$, $BC = 6\\ \\mathrm{cm}$ och $\\angle A = 45°$, men olika långa sidor $AC$. De är alltså inte kongruenta. Det visar varför sida-sida-vinkel, där vinkeln inte ligger mellan sidorna, inte är ett kongruensvillkor.
+
+**Svar:** $AC = 4\\sqrt{2} + 2 \\approx 7{,}7$&nbsp;cm eller $AC = 4\\sqrt{2} - 2 \\approx 3{,}7$&nbsp;cm
+
+**b)** Hörnet $C$ ska ligga på strålen på avståndet $BC$ från $B$. Det kortaste avståndet från $B$ till strålen är höjden $BH = 4\\sqrt{2} \\approx 5{,}7\\ \\mathrm{cm}$. Vi undersöker fallen med $HC = \\sqrt{BC^2 - 32}$:
+
+- $BC < 4\\sqrt{2}$: strålen nås inte alls, och det finns ingen triangel.
+- $BC = 4\\sqrt{2}$: $HC = 0$, så $C = H$. Det finns en enda triangel, och den är rätvinklig.
+- $4\\sqrt{2} < BC < 8$: den närmare punkten ligger på strålen om $HC < AH$, det vill säga om $BC^2 - 32 < 32$, alltså om $BC < 8$. Båda punkterna duger, och det finns två trianglar.
+- $BC = 8$: den närmare punkten sammanfaller med $A$ och ger ingen triangel. Bara den bortre punkten återstår, så triangeln är entydig (och likbent).
+- $BC > 8$: den närmare punkten hamnar bakom $A$, utanför strålen. Bara den bortre punkten duger, så triangeln är entydig.
+
+**Svar:** När $BC = 4\\sqrt{2} \\approx 5{,}7$&nbsp;cm och när $BC \\geq 8$&nbsp;cm`,
+        },
+        {
+            level: 3,
+            question: `Triangeln $ABC$ har hörnen $A = (0,\\ 0)$, $B = (6,\\ 0)$ och $C = (2,\\ 3)$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-8 -9 259 259.4" width="379" height="379" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med rutnät där x går från −1 till 7 och y från −4 till 4. Triangeln ABC är ritad med hörnen A i origo, B i punkten (6, 0) och C i punkten (2, 3)."><line x1="14" y1="244.4" x2="14" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="40" y1="244.4" x2="40" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="66" y1="244.4" x2="66" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="92" y1="244.4" x2="92" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="118" y1="244.4" x2="118" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="144" y1="244.4" x2="144" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="170" y1="244.4" x2="170" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="196" y1="244.4" x2="196" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="222" y1="244.4" x2="222" y2="15.6" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="234" x2="232.4" y2="234" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="208" x2="232.4" y2="208" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="182" x2="232.4" y2="182" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="156" x2="232.4" y2="156" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="130" x2="232.4" y2="130" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="104" x2="232.4" y2="104" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="78" x2="232.4" y2="78" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="52" x2="232.4" y2="52" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="26" x2="232.4" y2="26" stroke="#b9c6d6" stroke-width="0.6" stroke-linecap="round"/><line x1="3.6" y1="130" x2="235" y2="130" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><polygon points="243,130 235,126 235,134" fill="#1f2530"/><line x1="40" y1="244.4" x2="40" y2="13" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><polygon points="40,5 36,13 44,13" fill="#1f2530"/><text x="241" y="148" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="30" y="9" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="92" y="147" font-size="13" text-anchor="middle" fill="#1f2530">2</text><text x="144" y="147" font-size="13" text-anchor="middle" fill="#1f2530">4</text><text x="205" y="147" font-size="13" text-anchor="middle" fill="#1f2530">6</text><text x="34" y="238.5" font-size="13" text-anchor="end" fill="#1f2530">−4</text><text x="34" y="186.5" font-size="13" text-anchor="end" fill="#1f2530">−2</text><text x="34" y="82.5" font-size="13" text-anchor="end" fill="#1f2530">2</text><text x="34" y="30.5" font-size="13" text-anchor="end" fill="#1f2530">4</text><polygon points="40,130 196,130 92,52" fill="rgba(47,93,140,0.10)" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><circle cx="40" cy="130" r="2.6" fill="#1f2530"/><circle cx="196" cy="130" r="2.6" fill="#1f2530"/><circle cx="92" cy="52" r="2.6" fill="#1f2530"/><text x="33" y="123" font-size="13" text-anchor="end" fill="#1f2530">A</text><text x="200" y="122" font-size="13" text-anchor="start" fill="#1f2530">B</text><text x="94" y="43" font-size="13" text-anchor="middle" fill="#1f2530">C</text></svg>
+
+Bestäm koordinaterna för alla punkter $D$, skilda från $C$, sådana att triangeln $ABD$ är kongruent med triangeln $ABC$. Hörnen behöver inte motsvara varandra i den ordning de står.`,
+            solution: `**Sidorna i triangeln $ABC$.** Med avståndsformeln:
+
+$$ AB = 6, \\quad AC = \\sqrt{2^2 + 3^2} = \\sqrt{13}, \\quad BC = \\sqrt{(6 - 2)^2 + 3^2} = \\sqrt{25} = 5 $$
+
+Alla tre sidorna är olika långa.
+
+**Vilken sida motsvarar $AB$?** Kongruenta trianglar har samma tre sidlängder. Triangeln $ABD$ har sidan $AB = 6$, och den enda sidan med längden $6$ i triangeln $ABC$ är $AB$ själv. Alltså motsvarar $AB$ sidan $AB$, och de två andra sidorna $AD$ och $BD$ måste vara $\\sqrt{13}$ och $5$ i någon ordning. Enligt SSS är det också tillräckligt. Kalla $D = (x,\\ y)$ och undersök de två fallen.
+
+**Fall 1: $AD = \\sqrt{13}$ och $BD = 5$.** Avståndsformeln i kvadrat ger ekvationssystemet
+
+$$ \\begin{cases} x^2 + y^2 = 13 & (1) \\\\ (x - 6)^2 + y^2 = 25 & (2) \\end{cases} $$
+
+Ekvation (2) minus ekvation (1) tar bort $y^2$:
+
+$$ (x - 6)^2 - x^2 = 12 $$
+
+$$ -12x + 36 = 12 $$
+
+$$ x = 2 $$
+
+Detta i ekvation (1), $x^2 + y^2 = 13$, ger
+
+$$ y^2 = 13 - 4 = 9 $$
+
+$$ y = \\pm\\sqrt{9} = \\pm 3 $$
+
+Punkten $(2,\\ 3)$ är $C$ själv. Den andra punkten är $(2,\\ -3)$, spegelbilden av $C$ i $x$-axeln.
+
+**Fall 2: $AD = 5$ och $BD = \\sqrt{13}$.**
+
+$$ \\begin{cases} x^2 + y^2 = 25 & (3) \\\\ (x - 6)^2 + y^2 = 13 & (4) \\end{cases} $$
+
+Ekvation (4) minus ekvation (3):
+
+$$ (x - 6)^2 - x^2 = -12 $$
+
+$$ -12x + 36 = -12 $$
+
+$$ x = 4 $$
+
+Detta i ekvation (3), $x^2 + y^2 = 25$, ger
+
+$$ y^2 = 25 - 16 = 9 $$
+
+$$ y = \\pm\\sqrt{9} = \\pm 3 $$
+
+Punkterna är $(4,\\ 3)$ och $(4,\\ -3)$.
+
+Varje fall gav exakt två punkter, så det finns inga fler. Rimlighet: punkterna ligger symmetriskt, speglade i $x$-axeln och i linjen $x = 3$ mitt emellan $A$ och $B$.
+
+**Svar:** $D = (2,\\ -3)$, $D = (4,\\ 3)$ eller $D = (4,\\ -3)$`,
+        },
+        {
+            level: 3,
+            question: `I den liksidiga triangeln $ABC$ är sidan $12\\ \\mathrm{cm}$. Punkterna $D$, $E$ och $F$ ligger på sidorna så att $AD = BE = CF = 4\\ \\mathrm{cm}$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-17 -19 213 199" width="311" height="291" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En liksidig triangel ABC. Punkten D ligger på AB, E på BC och F på CA, och sträckorna AD, BE och CF har ett tvärstreck var. Triangeln DEF är skuggad."><polygon points="60,156 150,104 60,52.1" fill="rgba(46,94,170,0.13)" stroke="#1f2530" stroke-width="1.4" stroke-linejoin="round"/><polygon points="0,156 180,156 90,0.1" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="30" y1="151.5" x2="30" y2="160.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="161.1" y1="132.3" x2="168.9" y2="127.8" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="78.9" y1="28.3" x2="71.1" y2="23.8" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><text x="-8.5" y="165.5" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="188.1" y="165.3" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="90" y="-4.7" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="60" y="171.9" font-size="13" text-anchor="middle" fill="#1f2530">D</text><text x="159.6" y="103.1" font-size="13" text-anchor="middle" fill="#1f2530">E</text><text x="50.5" y="51.2" font-size="13" text-anchor="middle" fill="#1f2530">F</text></svg>
+
+a) Visa att triangeln $DEF$ är liksidig.<br>b) Hur stor andel av arean av triangeln $ABC$ upptar triangeln $DEF$? Svara i procent.`,
+            answer: { value: 33.3, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 33.3, unit: '%', tol: 0.02, etikett: 'andel' },
+            ],
+            solution: `**a)** Triangeln $DEF$ skär bort tre hörntrianglar: $DBE$, $ECF$ och $FAD$. Varje sida i $ABC$ är $12\\ \\mathrm{cm}$, så delarna blir
+
+$$ DB = EC = FA = 12 - 4 = 8\\ \\mathrm{cm} $$
+
+Jämför hörntrianglarna:
+
+- $\\triangle DBE$: sidorna $DB = 8\\ \\mathrm{cm}$ och $BE = 4\\ \\mathrm{cm}$ med vinkeln $60°$ mellan dem
+- $\\triangle ECF$: sidorna $EC = 8\\ \\mathrm{cm}$ och $CF = 4\\ \\mathrm{cm}$ med vinkeln $60°$ mellan dem
+- $\\triangle FAD$: sidorna $FA = 8\\ \\mathrm{cm}$ och $AD = 4\\ \\mathrm{cm}$ med vinkeln $60°$ mellan dem.
+
+Alla vinklar i en liksidig triangel är $60°$. De tre hörntrianglarna överensstämmer alltså i två sidor och mellanliggande vinkel och är kongruenta enligt SVS. Sidorna $DE$, $EF$ och $FD$ ligger alla mitt emot $60°$-vinkeln i var sin triangel, så
+
+$$ DE = EF = FD $$
+
+och triangeln $DEF$ är liksidig.
+
+**b)** Låt $h$ vara höjden i triangeln $ABC$. Alla tre höjderna är lika långa eftersom triangeln är liksidig.
+
+$$ A_{ABC} = \\dfrac{12 \\cdot h}{2} = 6h $$
+
+Arean av hörntriangeln $DBE$ räknar vi med $BE = 4\\ \\mathrm{cm}$ som bas. Höjden mot den basen är avståndet från $D$ till sidan $BC$. Höjden från $A$ mot $BC$ är $h$, och de två höjderna är parallella. Den lilla rätvinkliga triangeln vid $B$ med hypotenusan $DB$ är likformig med den stora med hypotenusan $AB$, så höjden från $D$ är
+
+$$ h_D = \\dfrac{DB}{AB} \\cdot h = \\dfrac{8}{12} \\cdot h = \\dfrac{2h}{3} $$
+
+$$ A_{DBE} = \\dfrac{BE \\cdot h_D}{2} = \\dfrac{4 \\cdot \\dfrac{2h}{3}}{2} = \\dfrac{4h}{3} $$
+
+Hörntrianglarna är kongruenta enligt a), så de har samma area. Triangeln $DEF$ är det som blir kvar:
+
+$$ A_{DEF} = 6h - 3 \\cdot \\dfrac{4h}{3} = 6h - 4h = 2h $$
+
+$$ \\dfrac{A_{DEF}}{A_{ABC}} = \\dfrac{2h}{6h} = \\dfrac{1}{3} \\approx 0{,}333 $$
+
+Rimlighet: i figuren ser den skuggade triangeln ut att vara ungefär en tredjedel av den stora.
+
+**Svar:** $\\dfrac{1}{3}$ av arean, alltså cirka 33&nbsp;%`,
+        },
+        {
+            level: 3,
+            question: `Triangeln $ABC$ är likbent med $AC = BC$. Punkten $M$ är mittpunkt på $AC$ och punkten $N$ mittpunkt på $BC$. Sträckorna $AN$ och $BM$ skär varandra i punkten $S$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="2 6 246 172" width="360" height="251" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likbent triangel ABC med spetsen C uppåt. M är mittpunkt på AC och N mittpunkt på BC, och de fyra halvorna är markerade med ett tvärstreck var. Sträckorna AN och BM är ritade och skär varandra i punkten S."><polygon points="20,166 224,166 122,30" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="20" y1="166" x2="173" y2="98" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="224" y1="166" x2="71" y2="98" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="49.1" y1="134.7" x2="41.9" y2="129.3" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="100.1" y1="66.7" x2="92.9" y2="61.3" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="143.9" y1="66.7" x2="151.1" y2="61.3" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="194.9" y1="134.7" x2="202.1" y2="129.3" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><circle cx="71" cy="98" r="2.6" fill="#1f2530"/><circle cx="173" cy="98" r="2.6" fill="#1f2530"/><circle cx="122" cy="120.7" r="2.6" fill="#1f2530"/><text x="14" y="171" font-size="13" text-anchor="end" fill="#1f2530">A</text><text x="230" y="171" font-size="13" text-anchor="start" fill="#1f2530">B</text><text x="122" y="22" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="63" y="100" font-size="13" text-anchor="end" fill="#1f2530">M</text><text x="181" y="100" font-size="13" text-anchor="start" fill="#1f2530">N</text><text x="122" y="139.7" font-size="13" text-anchor="middle" fill="#1f2530">S</text></svg>
+
+a) Visa att $AN = BM$.<br>b) Visa att $S$ ligger på höjden från $C$ mot $AB$.<br>c) Anta att $AB = 12\\ \\mathrm{cm}$ och $AC = BC = 10\\ \\mathrm{cm}$. Bestäm längden av $AN$ exakt.`,
+            answer: { value: 9.8, unit: 'cm', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 9.8, unit: 'cm', tol: 0.02, etikett: '$AN =$' },
+            ],
+            solution: `**a)** Jämför trianglarna $ABN$ och $BAM$:
+
+- $BN = AM$, eftersom båda är hälften av de lika långa sidorna $BC$ och $AC$
+- $\\angle ABN = \\angle BAM$, eftersom basvinklarna $\\angle ABC$ och $\\angle BAC$ i den likbenta triangeln är lika stora
+- $AB$ är gemensam.
+
+Vinkeln vid $B$ ligger mellan sidorna $AB$ och $BN$, och vinkeln vid $A$ mellan sidorna $BA$ och $AM$. Trianglarna överensstämmer alltså i två sidor och mellanliggande vinkel, så $\\triangle ABN \\cong \\triangle BAM$ enligt SVS, med $A$ som motsvarar $B$, $B$ som motsvarar $A$ och $N$ som motsvarar $M$. Sidan $AN$ motsvarar sidan $BM$:
+
+$$ AN = BM $$
+
+**b)** Kongruensen i a) ger också att motsvarande vinklar är lika stora. Vinkeln vid $A$ i triangeln $ABN$ motsvarar vinkeln vid $B$ i triangeln $BAM$:
+
+$$ \\angle BAN = \\angle ABM $$
+
+I triangeln $ABS$ är alltså vinklarna vid $A$ och $B$ lika stora, och då är triangeln likbent:
+
+$$ SA = SB $$
+
+Låt $D$ vara mittpunkten på $AB$. Jämför trianglarna $ADS$ och $BDS$:
+
+- $AD = BD$ eftersom $D$ är mittpunkt
+- $SA = SB$ enligt ovan
+- $SD$ är gemensam.
+
+Enligt SSS är $\\triangle ADS \\cong \\triangle BDS$, så $\\angle ADS = \\angle BDS$. De två vinklarna bildar tillsammans $180°$ längs $AB$ och är därför $90°$ var. Sträckan $SD$ är alltså vinkelrät mot $AB$.
+
+Samma resonemang med $CA = CB$ i stället för $SA = SB$ visar att också $CD$ är vinkelrät mot $AB$. Genom punkten $D$ finns bara en linje som är vinkelrät mot $AB$, så $S$ ligger på linjen $CD$, som är höjden från $C$ mot $AB$.
+
+**c)** Höjden $CD$ delar triangeln i två rätvinkliga trianglar med hypotenusan $10\\ \\mathrm{cm}$ och kateten $AD = 6\\ \\mathrm{cm}$. Pythagoras sats ger höjden:
+
+$$ CD^2 = 10^2 - 6^2 = 100 - 36 = 64 $$
+
+$$ CD = \\sqrt{64} = 8\\ \\mathrm{cm} $$
+
+Lägg in ett koordinatsystem med origo i $D$ och $x$-axeln längs $AB$. Då är $A = (-6,\\ 0)$, $B = (6,\\ 0)$ och $C = (0,\\ 8)$. Mittpunkten $N$ på $BC$ har koordinaterna
+
+$$ N = \\left( \\dfrac{6 + 0}{2},\\ \\dfrac{0 + 8}{2} \\right) = (3,\\ 4) $$
+
+Avståndsformeln ger
+
+$$ AN = \\sqrt{(3 - (-6))^2 + (4 - 0)^2} = \\sqrt{81 + 16} = \\sqrt{97} \\approx 9{,}85 $$
+
+Rimlighet: i figuren är $AN$ något kortare än $AB = 12\\ \\mathrm{cm}$, och $9{,}85\\ \\mathrm{cm}$ stämmer med det.
+
+**Svar:** $AN = \\sqrt{97}$&nbsp;cm $\\approx 9{,}8$&nbsp;cm`,
+        },
+        {
+            level: 3,
+            question: `Bevisa att sträckorna $DP$ och $AQ$ i figuren är lika långa och vinkelräta mot varandra.<br>$ABCD$ är en kvadrat. Punkten $P$ ligger på sidan $AB$ och punkten $Q$ på sidan $BC$, så att $AP = BQ$. Sträckorna $DP$ och $AQ$ skär varandra i punkten $S$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="-20 -14 219 218" width="320" height="319" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadrat ABCD med A nere till vänster. Punkten P ligger på sidan AB och punkten Q på sidan BC, och sträckorna AP och BQ har ett tvärstreck var. Sträckorna DP och AQ är dragna och skär varandra i punkten S."><polygon points="0,180 180,180 180,0 0,0" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="0" y1="0" x2="60" y2="180" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="0" y1="180" x2="180" y2="120" stroke="#1f2530" stroke-width="1.4" stroke-linecap="round"/><line x1="30" y1="175.5" x2="30" y2="184.5" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="175.5" y1="150" x2="184.5" y2="150" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><text x="-10.5" y="188.7" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="190" y="188.6" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="190.2" y="0.5" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="-10.8" y="0.2" font-size="13" text-anchor="middle" fill="#1f2530">D</text><text x="60" y="195.9" font-size="13" text-anchor="middle" fill="#1f2530">P</text><text x="189.9" y="124.6" font-size="13" text-anchor="middle" fill="#1f2530">Q</text><text x="43.3" y="161.2" font-size="13" text-anchor="middle" fill="#1f2530">S</text></svg>`,
+            solution: `**Lika långa.** Jämför trianglarna $DAP$ och $ABQ$:
+
+- $DA = AB$ eftersom alla sidor i en kvadrat är lika långa
+- $\\angle DAP = \\angle ABQ = 90°$ eftersom alla vinklar i en kvadrat är räta
+- $AP = BQ$ (givet).
+
+Den räta vinkeln ligger mellan de två sidorna i båda trianglarna, så $\\triangle DAP \\cong \\triangle ABQ$ enligt SVS, med $D$ som motsvarar $A$, $A$ som motsvarar $B$ och $P$ som motsvarar $Q$. Sidan $DP$ motsvarar sidan $AQ$:
+
+$$ DP = AQ $$
+
+**Vinkelräta.** Kongruensen ger också att motsvarande vinklar är lika stora. Vinkeln vid $D$ i den första triangeln motsvarar vinkeln vid $A$ i den andra. Kalla dem $\\alpha$:
+
+$$ \\angle ADP = \\angle BAQ = \\alpha $$
+
+Vinkeln vid $A$ i kvadraten är $90°$, och sträckan $AQ$ delar den i $\\angle BAQ$ och $\\angle DAQ$. Alltså är
+
+$$ \\angle DAS = \\angle DAQ = 90° - \\alpha $$
+
+I triangeln $ADS$ är $\\angle ADS = \\angle ADP = \\alpha$, eftersom $S$ ligger på $DP$. Vinkelsumman i triangeln $ADS$ ger
+
+$$ \\angle ASD = 180° - \\alpha - (90° - \\alpha) = 90° $$
+
+Sträckorna $DP$ och $AQ$ skär alltså varandra under rät vinkel. Resonemanget gäller för varje läge på $P$ och $Q$ med $AP = BQ$, eftersom vinkeln $\\alpha$ tar ut sig själv.`,
+        },
+        {
+            level: 3,
+            question: `Linnea påstår: "Om två trianglar har två lika stora vinklar och en lika lång sida så är de alltid kongruenta."<br>Undersök påståendet. När stämmer det, och när stämmer det inte? Motivera med ett resonemang eller ett exempel i varje fall.`,
+            solution: `**Alla tre vinklarna är lika.** Har trianglarna två vinklar lika stora, är också den tredje vinkeln lika stor, eftersom vinkelsumman är $180°$ i båda. Trianglarna har alltså samma vinklar och är likformiga. Frågan är om de också är lika stora.
+
+**När påståendet stämmer.** Varje sida i en triangel ligger mellan två av vinklarna. Anta att den lika långa sidan ligger mellan samma två vinklar i båda trianglarna, alltså att den ligger mitt emot lika stora vinklar. Då överensstämmer trianglarna i två vinklar och mellanliggande sida, och de är kongruenta enligt VSV. Påståendet stämmer alltså när de lika långa sidorna är **motsvarande** sidor.
+
+**När påståendet inte stämmer.** Om den lika långa sidan ligger mitt emot olika vinklar i de två trianglarna, behöver trianglarna inte vara kongruenta. Exempel med två likbenta rätvinkliga trianglar, som båda har vinklarna $45°$, $45°$ och $90°$:
+
+- Triangel 1 har kateterna $6\\ \\mathrm{cm}$. Hypotenusan är då $\\sqrt{6^2 + 6^2} = \\sqrt{72} \\approx 8{,}5\\ \\mathrm{cm}$.
+- Triangel 2 har hypotenusan $6\\ \\mathrm{cm}$. Kateterna $k$ ges av $k^2 + k^2 = 36$, alltså $k = \\sqrt{18} \\approx 4{,}2\\ \\mathrm{cm}$.
+
+Båda trianglarna har två vinklar på $45°$ och en sida på $6\\ \\mathrm{cm}$, men de är olika stora. Sidan $6\\ \\mathrm{cm}$ ligger mitt emot en $45°$-vinkel i triangel 1 och mitt emot den räta vinkeln i triangel 2. Trianglarna är likformiga men inte kongruenta.
+
+**Svar:** Påståendet stämmer bara när de lika långa sidorna ligger mitt emot lika stora vinklar, så att villkoret VSV är uppfyllt. Annars kan trianglarna vara olika stora, och då gäller påståendet inte.`,
+        },
+        {
+            level: 3,
+            question: `I fyrhörningen $ABCD$ är $AB = AD$ och $\\angle ABC = \\angle ADC$, vilket markeringarna i figuren visar. Alla vinklar i fyrhörningen är mindre än $180°$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 3 284 172" width="415" height="251" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En fyrhörning ABCD med A till vänster, B uppe, C till höger och D nere. Sidorna AB och AD har ett tvärstreck var. Vinklarna vid B och D har var sin vinkelbåge med ett streck."><polygon points="20,90 120,25 262,90 120,155" fill="none" stroke="#1f2530" stroke-width="1.6" stroke-linejoin="round"/><line x1="72.5" y1="61.3" x2="67.5" y2="53.7" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><line x1="67.5" y1="126.3" x2="72.5" y2="118.7" stroke="#1f2530" stroke-width="1.3" stroke-linecap="round"/><path d="M 106.6,33.7 A 16 16 0 0 0 134.5,31.7" fill="none" stroke="#1f2530" stroke-width="1.2"/><line x1="120.8" y1="36.5" x2="121.5" y2="45.4" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><path d="M 106.6,146.3 A 16 16 0 0 1 134.5,148.3" fill="none" stroke="#1f2530" stroke-width="1.2"/><line x1="120.8" y1="143.5" x2="121.5" y2="134.6" stroke="#1f2530" stroke-width="1.2" stroke-linecap="round"/><text x="13" y="95" font-size="13" text-anchor="end" fill="#1f2530">A</text><text x="120" y="17" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="269" y="95" font-size="13" text-anchor="start" fill="#1f2530">C</text><text x="120" y="173" font-size="13" text-anchor="middle" fill="#1f2530">D</text></svg>
+
+a) Elsa resonerar så här: "Trianglarna $ABC$ och $ADC$ har $AB = AD$, den gemensamma sidan $AC$ och lika stora vinklar vid $B$ och $D$. Alltså är de kongruenta, och då är $CB = CD$." Förklara varför resonemanget inte räcker som bevis.<br>b) Visa att $CB = CD$ ändå gäller.`,
+            solution: `**a)** Elsa använder två sidor och en vinkel. Men i triangeln $ABC$ ligger vinkeln vid $B$ mellan sidorna $BA$ och $BC$, inte mellan de två sidor hon jämför, $AB$ och $AC$. Vinkeln ligger alltså mitt emot den gemensamma sidan $AC$. Två sidor och en vinkel som inte är mellanliggande är inget kongruensvillkor: det kan finnas två olika trianglar med samma två sidor och samma sådana vinkel. Därför följer inte kongruensen, och inte heller $CB = CD$, av det Elsa skriver.
+
+**Svar:** Vinkeln är inte mellanliggande, och sida-sida-vinkel är inget kongruensvillkor.
+
+**b)** Dra diagonalen $BD$. Eftersom alla vinklar i fyrhörningen är mindre än $180°$ ligger diagonalen inuti fyrhörningen och delar vinklarna vid $B$ och $D$ i två delar var.
+
+Triangeln $ABD$ är likbent med $AB = AD$, så dess basvinklar är lika stora:
+
+$$ \\angle ABD = \\angle ADB $$
+
+Den återstående delen av vinkeln vid $B$ är $\\angle CBD = \\angle ABC - \\angle ABD$, och vid $D$ är den $\\angle CDB = \\angle ADC - \\angle ADB$. Både $\\angle ABC = \\angle ADC$ och $\\angle ABD = \\angle ADB$, så
+
+$$ \\angle CBD = \\angle CDB $$
+
+Triangeln $BCD$ har alltså två lika stora vinklar, och en triangel med två lika stora vinklar är likbent. Sidorna mitt emot de lika stora vinklarna är lika långa:
+
+$$ CB = CD $$
+
+Nu överensstämmer trianglarna $ABC$ och $ADC$ i alla tre sidorna, så de är kongruenta enligt SSS. Elsas slutsats var alltså riktig, men den följer först av $CB = CD$, inte tvärtom.`,
         },
     ],
 
@@ -142710,13 +148025,13 @@ $$ y = 2 \\cdot 28° = 56° \\quad \\text{(randvinkelsatsen)} $$
                 `180°`,
             ],
             correct: 2,
-            solution: `Medelpunktsvinkeln på en halvcirkelbåge är 180° (en rak vinkel genom medelpunkten). Randvinkelsatsen ger randvinkeln $180°/2 = 90°$ — oavsett var på den andra halvcirkeln spetsen ligger.
+            solution: `Medelpunktsvinkeln på en halvcirkelbåge är 180° (en rak vinkel genom medelpunkten). Randvinkelsatsen ger randvinkeln $180°/2 = 90°$, oavsett var på den andra halvcirkeln spetsen ligger.
 
 **Svar:** 90°`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Två randvinklar står på samma cirkelbåge. Den ena är 37°. Hur stor är den andra? Svara i grader.`,
             answer: { value: 37, unit: '°' },
             solution: `Följdsats till randvinkelsatsen: randvinklar på samma cirkelbåge är lika stora (båda är hälften av samma medelpunktsvinkel).
@@ -142741,10 +148056,10 @@ $$ v = 180° - 90° - 62° = 28° \\quad \\text{(vinkelsumma i triangel)} $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En randvinkel är $x$ och medelpunktsvinkeln på **samma** cirkelbåge är $(3x - 34°)$. Bestäm $x$. Svara i grader.`,
             answer: { value: 34, unit: '°' },
-            solution: `Nyckelinsikten: randvinkelsatsen ger en ekvation — medelpunktsvinkeln måste vara $2x$.
+            solution: `Nyckelinsikten: randvinkelsatsen ger en ekvation, eftersom medelpunktsvinkeln måste vara $2x$.
 
 $$ 3x - 34° = 2x \\quad \\text{(randvinkelsatsen)} $$
 
@@ -142753,6 +148068,500 @@ $$ x = 34° $$
 Kontroll: randvinkeln 34° ger medelpunktsvinkeln 68°, och $3 \\cdot 34° - 34° = 68°$. Stämmer!
 
 **Svar:** $x = 34°$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna medelpunktsvinkeln $y$ i figuren. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="25 25 150 150" width="219" height="219" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med medelpunkt. En randvinkel på 71 grader har spetsen överst på randen, och medelpunktsvinkeln y står på samma cirkelbåge."><circle cx="100" cy="100" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="93.9" y1="30.3" x2="33.8" y2="122.8" stroke="#1f2530" stroke-width="1.4"/><line x1="93.9" y1="30.3" x2="166.2" y2="122.8" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="100" x2="33.8" y2="122.8" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="100" x2="166.2" y2="122.8" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="100" r="2.4" fill="#1f2530"/><path d="M 84.1,45.4 A 18 18 0 0 0 105,44.5" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="95.3" y="66.4" font-size="12" text-anchor="middle" fill="#1f2530">71°</text><path d="M 84.9,105.2 A 16 16 0 0 0 115.1,105.2" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="100" y="132.6" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan></text></svg>`,
+            answer: { value: 142, unit: '°' },
+            solution: `Randvinkeln 71° och medelpunktsvinkeln $y$ står på samma cirkelbåge, den nedre bågen mellan vinklarnas vinkelben.
+
+$$ y = 2x $$
+
+där $x$ är randvinkeln. Insättning av $x = 71°$ ger
+
+$$ y = 2 \\cdot 71° = 142° \\quad \\text{(randvinkelsatsen)} $$
+
+**Svar:** $y = 142°$`,
+        },
+        {
+            level: 1,
+            question: `Sträckan $AB$ är en diameter i cirkeln. Beräkna vinkeln $v$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="9 13 182 162" width="266" height="237" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel där AB är en diameter och C är en punkt på randen. Vinkeln vid A är 34 grader och vinkeln v vid B är markerad."><circle cx="100" cy="100" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="30" y1="100" x2="170" y2="100" stroke="#1f2530" stroke-width="1.4"/><line x1="30" y1="100" x2="126.2" y2="35.1" stroke="#1f2530" stroke-width="1.4"/><line x1="126.2" y1="35.1" x2="170" y2="100" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="100" r="2.4" fill="#1f2530"/><path d="M 54,100 A 24 24 0 0 0 49.9,86.6" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="70.2" y="91.9" font-size="12" text-anchor="middle" fill="#1f2530">34°</text><path d="M 152,100 A 18 18 0 0 1 159.9,85.1" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="142.6" y="90" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="17" y="104.5" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="183" y="104.6" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="131.1" y="27.6" font-size="13" text-anchor="middle" fill="#1f2530">C</text></svg>`,
+            answer: { value: 56, unit: '°' },
+            solution: `Vinkeln vid $C$ är en randvinkel som står på en halvcirkelbåge, eftersom $AB$ är en diameter:
+
+$$ \\angle ACB = 90° \\quad \\text{(randvinkel på halvcirkelbåge)} $$
+
+Vinkelsumman i triangeln $ABC$ ger
+
+$$ v = 180° - 90° - 34° = 56° \\quad \\text{(vinkelsumma i triangel)} $$
+
+**Svar:** $v = 56°$`,
+        },
+        {
+            level: 1,
+            question: `Punkten $O$ är cirkelns medelpunkt. Beräkna vinkeln $v$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="14 25 161 156" width="235" height="228" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med medelpunkten O. Två radier till punkterna A och B bildar tillsammans med kordan AB en triangel. Vinkeln vid O är 104 grader och vinkeln v vid A är markerad."><circle cx="100" cy="100" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="100" y1="100" x2="34.2" y2="123.9" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="100" x2="139.1" y2="158" stroke="#1f2530" stroke-width="1.4"/><line x1="34.2" y1="123.9" x2="139.1" y2="158" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="100" r="2.4" fill="#1f2530"/><path d="M 85.9,105.1 A 15 15 0 0 0 108.4,112.4" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="93" y="131" font-size="12" text-anchor="middle" fill="#1f2530">104°</text><path d="M 53,117.1 A 20 20 0 0 1 53.2,130.1" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="62" y="127.9" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="22" y="132.9" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="146.4" y="173.4" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="100" y="90" font-size="13" text-anchor="middle" fill="#1f2530">O</text></svg>`,
+            answer: { value: 38, unit: '°' },
+            solution: `Sträckorna $OA$ och $OB$ är båda radier, så triangeln $OAB$ är likbent med basvinklarna vid $A$ och $B$:
+
+$$ \\angle OAB = \\angle OBA = v \\quad \\text{(likbent triangel)} $$
+
+Vinkelsumman i triangeln ger
+
+$$ v + v + 104° = 180° $$
+
+$$ 2v = 76° $$
+
+$$ v = 38° $$
+
+**Svar:** $v = 38°$`,
+        },
+        {
+            level: 1,
+            question: `I figuren är tre vinklar markerade. Vilken av dem är en randvinkel?
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="25 25 150 150" width="219" height="219" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med tre markerade vinklar: u med spetsen i medelpunkten, v med spetsen på randen och w med spetsen i en punkt inne i cirkeln som inte är medelpunkten."><circle cx="100" cy="100" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="100" y1="100" x2="36.6" y2="129.6" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="100" x2="93.9" y2="169.7" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="100" r="2.4" fill="#1f2530"/><path d="M 87.3,105.9 A 14 14 0 0 0 98.8,113.9" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="84.5" y="126.7" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="132.9" y1="38.2" x2="39.4" y2="65" stroke="#1f2530" stroke-width="1.4"/><line x1="132.9" y1="38.2" x2="168.5" y2="85.4" stroke="#1f2530" stroke-width="1.4"/><path d="M 117.5,42.6 A 16 16 0 0 0 142.5,51" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="123.7" y="70.2" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="116" y1="122" x2="123.9" y2="165.8" stroke="#1f2530" stroke-width="1.4"/><line x1="116" y1="122" x2="165.8" y2="123.9" stroke="#1f2530" stroke-width="1.4"/><circle cx="116" cy="122" r="2" fill="#1f2530"/><path d="M 118,132.8 A 11 11 0 0 0 127,122.4" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="132.6" y="141" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">w</tspan></text></svg>`,
+            choices: [
+                `$u$`,
+                `$v$`,
+                `$w$`,
+                `Ingen av dem`,
+            ],
+            correct: 1,
+            solution: `En randvinkel har sin spets på cirkelns rand, och dess vinkelben är kordor.
+
+- Vinkeln $u$ har spetsen i medelpunkten. Den är en medelpunktsvinkel.
+- Vinkeln $v$ har spetsen på randen. Den är en randvinkel.
+- Vinkeln $w$ har spetsen i en punkt inne i cirkeln som inte är medelpunkten. Den är varken en rand- eller en medelpunktsvinkel, och randvinkelsatsen kan inte användas på den direkt.
+
+**Svar:** $v$`,
+        },
+        {
+            level: 2,
+            question: `Triangeln $ABC$ är inskriven i en cirkel med medelpunkten $O$. Vinkeln $BAC$ är 48° och vinkeln $ABC$ är 63°.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="25 7 151 168" width="221" height="246" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel ABC inskriven i en cirkel med medelpunkten O. Vinkeln vid A är 48 grader. Radierna OB och OC är utritade."><circle cx="100" cy="100" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="100" y1="30" x2="53.2" y2="152" stroke="#1f2530" stroke-width="1.4"/><line x1="53.2" y1="152" x2="156.6" y2="141.1" stroke="#1f2530" stroke-width="1.4"/><line x1="156.6" y1="141.1" x2="100" y2="30" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="100" x2="53.2" y2="152" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="100" x2="156.6" y2="141.1" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="100" r="2.4" fill="#1f2530"/><path d="M 93.5,46.8 A 18 18 0 0 0 108.2,46" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="101.6" y="65.2" font-size="12" text-anchor="middle" fill="#1f2530">48°</text><text x="100" y="21.6" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="44.5" y="166.2" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="167.1" y="153.3" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="100" y="91" font-size="13" text-anchor="middle" fill="#1f2530">O</text></svg>
+
+Bestäm<br>a) vinkeln $BOC$&emsp;&emsp;b) vinkeln $OBC$.`,
+            answer: { value: 96, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 96, unit: '°', etikett: '$\\angle BOC =$' },
+                { del: 'b', value: 42, unit: '°', etikett: '$\\angle OBC =$' },
+            ],
+            solution: `**a)** Randvinkeln vid $A$ och medelpunktsvinkeln $BOC$ står på samma cirkelbåge, bågen $BC$ som inte innehåller $A$:
+
+$$ \\angle BOC = 2 \\cdot \\angle BAC = 2 \\cdot 48° = 96° \\quad \\text{(randvinkelsatsen)} $$
+
+Vinkeln 63° vid $B$ behövs alltså inte här.
+
+**Svar:** $\\angle BOC = 96°$
+
+**b)** Sträckorna $OB$ och $OC$ är radier, så triangeln $OBC$ är likbent och basvinklarna vid $B$ och $C$ är lika stora (likbent triangel). Vinkelsumman i triangeln $OBC$ ger
+
+$$ 2 \\cdot \\angle OBC + 96° = 180° $$
+
+$$ 2 \\cdot \\angle OBC = 84° $$
+
+$$ \\angle OBC = 42° $$
+
+Rimlighet: $\\angle OBC$ är en del av vinkeln $ABC = 63°$, och $42° < 63°$.
+
+**Svar:** $\\angle OBC = 42°$`,
+        },
+        {
+            level: 2,
+            question: `Den vågräta linjen är en tangent till cirkeln i punkten $T$, och $O$ är cirkelns medelpunkt. Kordan $TA$ bildar vinkeln 35° med tangenten. Beräkna vinkeln $v$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="24 25 172 151" width="251" height="221" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med medelpunkten O och en vågrät tangent i punkten T längst ned. Kordan TA bildar vinkeln 35 grader med tangenten. Vinkeln v mellan radierna OT och OA är markerad."><circle cx="100" cy="90" r="60" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="28" y1="150" x2="192" y2="150" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="90" x2="100" y2="150" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="90" x2="156.4" y2="110.5" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="150" x2="156.4" y2="110.5" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="90" r="2.4" fill="#1f2530"/><path d="M 145,150 A 45 45 0 0 0 136.9,124.2" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="160" y="138" font-size="12" text-anchor="middle" fill="#1f2530">35°</text><path d="M 100,104 A 14 14 0 0 0 113.2,94.8" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="114.9" y="115.8" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="100" y="168" font-size="13" text-anchor="middle" fill="#1f2530">T</text><text x="168.6" y="119.5" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="92" y="86" font-size="13" text-anchor="end" fill="#1f2530">O</text></svg>`,
+            answer: { value: 70, unit: '°' },
+            solution: `Radien $OT$ står vinkelrätt mot tangenten (tangent mot radie). Vinkeln mellan radien och kordan blir då
+
+$$ \\angle OTA = 90° - 35° = 55° $$
+
+Sträckorna $OT$ och $OA$ är radier, så triangeln $OTA$ är likbent och basvinklarna är lika stora:
+
+$$ \\angle OAT = \\angle OTA = 55° \\quad \\text{(likbent triangel)} $$
+
+Vinkelsumman i triangeln $OTA$ ger
+
+$$ v = 180° - 55° - 55° = 70° \\quad \\text{(vinkelsumma i triangel)} $$
+
+Lägg märke till att $v$ blev dubbelt så stor som vinkeln mellan tangenten och kordan.
+
+**Svar:** $v = 70°$`,
+        },
+        {
+            level: 2,
+            question: `Sträckan $AB$ är en diameter i cirkeln. Punkten $C$ ligger på den övre halvcirkeln och punkten $D$ på den nedre. Vinkeln $CAB$ är 28°. Beräkna vinkeln $v$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="9 21 182 170" width="266" height="248" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel där AB är en diameter. Punkten C ligger på övre halvan och punkten D på nedre halvan. Vinkeln CAB är 28 grader och vinkeln v vid D mellan DA och DC är markerad."><circle cx="100" cy="100" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="30" y1="100" x2="170" y2="100" stroke="#1f2530" stroke-width="1.4"/><line x1="30" y1="100" x2="139.1" y2="42" stroke="#1f2530" stroke-width="1.4"/><line x1="139.1" y1="42" x2="170" y2="100" stroke="#1f2530" stroke-width="1.4"/><line x1="30" y1="100" x2="78.4" y2="166.6" stroke="#1f2530" stroke-width="1.4"/><line x1="78.4" y1="166.6" x2="139.1" y2="42" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="100" r="2.4" fill="#1f2530"/><path d="M 56,100 A 26 26 0 0 0 53,87.8" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="74.6" y="93.1" font-size="12" text-anchor="middle" fill="#1f2530">28°</text><path d="M 67.8,152 A 18 18 0 0 1 86.3,150.4" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="75.7" y="140.2" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="17" y="104.5" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="183" y="104.6" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="146.4" y="35.7" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="74.4" y="183.5" font-size="13" text-anchor="middle" fill="#1f2530">D</text></svg>`,
+            answer: { value: 62, unit: '°' },
+            solution: `Vinkeln $v = \\angle ADC$ går inte att räkna direkt i någon triangel med kända vinklar. Vi letar därför efter en annan randvinkel som står på samma cirkelbåge, bågen $AC$.
+
+Vinkeln $ABC$ har spetsen $B$ på randen och står också på bågen $AC$. Den kan vi beräkna i triangeln $ABC$:
+
+$$ \\angle ACB = 90° \\quad \\text{(randvinkel på halvcirkelbåge)} $$
+
+$$ \\angle ABC = 180° - 90° - 28° = 62° \\quad \\text{(vinkelsumma i triangel)} $$
+
+Både $B$ och $D$ ligger på den del av randen som inte tillhör bågen $AC$, så vinklarna $ABC$ och $ADC$ står på samma båge:
+
+$$ v = \\angle ADC = \\angle ABC = 62° \\quad \\text{(randvinklar på samma båge)} $$
+
+**Svar:** $v = 62°$`,
+        },
+        {
+            level: 2,
+            question: `Från punkten $P$ dras två tangenter till cirkeln. De rör cirkeln i punkterna $A$ och $B$ och bildar vinkeln 46° med varandra. Punkten $C$ ligger på randen på andra sidan cirkeln. Beräkna vinkeln $v$. Svara i grader.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="19 32 219 138" width="320" height="202" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel och en punkt P utanför den. Två tangenter från P rör cirkeln i punkterna A och B och bildar vinkeln 46 grader. Punkten C ligger på randen på andra sidan, och vinkeln v vid C mellan CA och CB är markerad."><circle cx="90" cy="100" r="50" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="218" y1="100" x2="109.5" y2="54" stroke="#1f2530" stroke-width="1.4"/><line x1="218" y1="100" x2="109.5" y2="146" stroke="#1f2530" stroke-width="1.4"/><line x1="40" y1="100" x2="109.5" y2="54" stroke="#1f2530" stroke-width="1.4"/><line x1="40" y1="100" x2="109.5" y2="146" stroke="#1f2530" stroke-width="1.4"/><circle cx="90" cy="100" r="2.4" fill="#1f2530"/><path d="M 190.4,88.3 A 30 30 0 0 0 190.4,111.7" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="170" y="104.2" font-size="12" text-anchor="middle" fill="#1f2530">46°</text><path d="M 53.3,91.2 A 16 16 0 0 1 53.3,108.8" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="69" y="104.6" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="114.6" y="46.6" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="114.6" y="162.5" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="27" y="104.5" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="226" y="104.5" font-size="13" text-anchor="start" fill="#1f2530">P</text></svg>`,
+            answer: { value: 67, unit: '°' },
+            solution: `Inför cirkelns medelpunkt $O$ och dra radierna $OA$ och $OB$. Radierna står vinkelrätt mot tangenterna:
+
+$$ \\angle OAP = \\angle OBP = 90° \\quad \\text{(tangent mot radie)} $$
+
+Fyrhörningen $OAPB$ har vinkelsumman 360°, så
+
+$$ \\angle AOB = 360° - 90° - 90° - 46° = 134° $$
+
+Medelpunktsvinkeln $AOB$ och randvinkeln $v$ vid $C$ står på samma cirkelbåge, bågen $AB$ som vetter mot $P$:
+
+$$ v = \\dfrac{134°}{2} = 67° \\quad \\text{(randvinkelsatsen)} $$
+
+Rimlighet: samma räkning med en godtycklig vinkel vid $P$ ger $v = 90° - \\dfrac{\\angle P}{2}$, här $90° - 23° = 67°$. En spetsigare vinkel vid $P$ ger alltså en större vinkel $v$.
+
+**Svar:** $v = 67°$`,
+        },
+        {
+            level: 2,
+            question: `Elin vill ta reda på diametern på en rund bordsskiva. Hon lägger en vinkelhake (ett verktyg med en rät vinkel) så att hakens hörn $C$ ligger på skivans kant. Hakens skänklar korsar kanten i punkterna $A$ och $B$, och hon mäter $CA = 24\\ \\mathrm{cm}$ och $CB = 32\\ \\mathrm{cm}$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="3 13 198 172" width="289" height="251" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rund bordsskiva sedd uppifrån. En vinkelhake ligger med sitt räta hörn C på kanten, och dess skänklar korsar kanten i punkterna A och B. Avståndet från C till A är 24 cm och från C till B 32 cm. Sträckan AB är streckad."><circle cx="100" cy="100" r="80" fill="#efe4cf" stroke="none"/><circle cx="100" cy="100" r="80" fill="none" stroke="#1f2530" stroke-width="1.8"/><path d="M 18.4,148.4 L 52.7,35.5 L 196.2,79.0" fill="none" stroke="#9aa3ae" stroke-width="7" stroke-linejoin="miter" stroke-opacity="0.75"/><line x1="52.7" y1="35.5" x2="18.4" y2="148.4" stroke="#1f2530" stroke-width="1.2"/><line x1="52.7" y1="35.5" x2="196.2" y2="79" stroke="#1f2530" stroke-width="1.2"/><line x1="24.8" y1="127.4" x2="175.2" y2="72.6" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="6 5"/><circle cx="24.8" cy="127.4" r="2.4" fill="#1f2530"/><circle cx="175.2" cy="72.6" r="2.4" fill="#1f2530"/><circle cx="52.7" cy="35.5" r="2.4" fill="#1f2530"/><path d="M 49.5,46 L 60,49.2 L 63.2,38.7" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="59.8" y="91.8" font-size="12" text-anchor="middle" fill="#1f2530">24 cm</text><text x="108.7" y="75.3" font-size="12" text-anchor="middle" fill="#1f2530">32 cm</text><text x="11.7" y="136.7" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="188.3" y="72.4" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="43.8" y="27.9" font-size="13" text-anchor="middle" fill="#1f2530">C</text></svg>
+
+a) Förklara varför sträckan $AB$ är en diameter.<br>b) Bestäm skivans diameter. Svara i cm.`,
+            answer: { value: 40, unit: 'cm' },
+            delsvar: [
+                { del: 'b', value: 40, unit: 'cm', etikett: 'diameter' },
+            ],
+            solution: `**a)** Vinkeln $ACB$ är 90° och har sin spets på randen, så den är en randvinkel som står på bågen $AB$. Enligt randvinkelsatsen är medelpunktsvinkeln på samma båge dubbelt så stor:
+
+$$ \\angle AOB = 2 \\cdot 90° = 180° \\quad \\text{(randvinkelsatsen)} $$
+
+där $O$ är skivans medelpunkt. En vinkel på 180° är en rak vinkel, så $A$, $O$ och $B$ ligger på en rät linje. Sträckan $AB$ går alltså genom medelpunkten och är en diameter.
+
+**Svar:** Den räta vinkeln vid $C$ är en randvinkel, och medelpunktsvinkeln på samma båge blir 180°. Då går $AB$ genom medelpunkten.
+
+**b)** Triangeln $ACB$ är rätvinklig vid $C$ med diametern $AB$ som hypotenusa. Pythagoras sats ger
+
+$$ AB^2 = CA^2 + CB^2 $$
+
+$$ AB = \\sqrt{24^2 + 32^2} = \\sqrt{576 + 1\\,024} = \\sqrt{1\\,600} = 40 $$
+
+Rimlighet: diametern måste vara längre än den längsta kordan hon mätt, och $40\\ \\mathrm{cm} > 32\\ \\mathrm{cm}$.
+
+**Svar:** 40 cm`,
+        },
+        {
+            level: 3,
+            question: `Linjen är en tangent till cirkeln i punkten $T$, och $O$ är cirkelns medelpunkt. Kordan $TA$ bildar den spetsiga vinkeln $u$ med tangenten, och $v$ är randvinkeln vid $C$ som står på bågen $TA$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="22 25 176 151" width="257" height="221" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med medelpunkten O och en vågrät tangent i punkten T. Kordan TA bildar vinkeln u med tangenten, och randvinkeln v vid punkten C står på kordan TA."><circle cx="100" cy="90" r="60" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="26" y1="150" x2="194" y2="150" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="150" x2="159.1" y2="100.4" stroke="#1f2530" stroke-width="1.4"/><line x1="54" y1="51.4" x2="100" y2="150" stroke="#1f2530" stroke-width="1.4"/><line x1="54" y1="51.4" x2="159.1" y2="100.4" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="90" r="2.4" fill="#1f2530"/><path d="M 130,150 A 30 30 0 0 0 123,130.7" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="162" y="132" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><path d="M 61.6,67.7 A 18 18 0 0 0 70.4,59" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="76" y="77.9" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="100" y="168" font-size="13" text-anchor="middle" fill="#1f2530">T</text><text x="171.9" y="107.2" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="44.1" y="47.6" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="106" y="104" font-size="13" text-anchor="start" fill="#1f2530">O</text></svg>
+
+Visa att $u = v$, oavsett hur stor den spetsiga vinkeln $u$ är.`,
+            solution: `Dra radierna $OT$ och $OA$, så att triangeln $OTA$ bildas.
+
+Radien $OT$ står vinkelrätt mot tangenten, så vinkeln mellan radien och kordan är
+
+$$ \\angle OTA = 90° - u \\quad \\text{(tangent mot radie)} $$
+
+Sträckorna $OT$ och $OA$ är radier, så triangeln $OTA$ är likbent:
+
+$$ \\angle OAT = \\angle OTA = 90° - u \\quad \\text{(likbent triangel)} $$
+
+Vinkelsumman i triangeln $OTA$ ger medelpunktsvinkeln
+
+$$ \\angle TOA = 180° - 2(90° - u) = 2u \\quad \\text{(vinkelsumma i triangel)} $$
+
+Medelpunktsvinkeln $TOA$ och randvinkeln $v$ står på samma cirkelbåge, bågen $TA$ som inte innehåller $C$. Randvinkelsatsen ger
+
+$$ v = \\dfrac{\\angle TOA}{2} = \\dfrac{2u}{2} = u \\quad \\text{(randvinkelsatsen)} $$
+
+Beviset använder bara att $u$ är spetsig (då ligger medelpunkten på samma sida om kordan som $C$, som i figuren), inget särskilt värde på $u$. Därmed gäller $u = v$ för varje spetsig vinkel $u$. I gränsfallet $u = 90°$ är kordan en diameter, och då är $v = 90°$ (randvinkel på halvcirkelbåge), så likheten gäller även där.
+
+**Svar:** $\\angle TOA = 2u$ och randvinkelsatsen ger $v = \\dfrac{2u}{2} = u$.`,
+        },
+        {
+            level: 3,
+            question: `Kordorna $AB$ och $CD$ skär varandra i punkten $E$ inne i en cirkel med medelpunkten $O$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="11 11 164 164" width="240" height="240" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med medelpunkten O. Kordorna AB och CD skär varandra i punkten E inne i cirkeln. Vinkeln AEC är markerad."><circle cx="100" cy="100" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="32.4" y1="81.9" x2="153.6" y2="145" stroke="#1f2530" stroke-width="1.4"/><line x1="121.6" y1="33.4" x2="53.2" y2="152" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="100" r="2.4" fill="#1f2530"/><circle cx="79.5" cy="106.4" r="2" fill="#1f2530"/><path d="M 67.1,99.9 A 14 14 0 0 1 86.5,94.3" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="19.8" y="83.1" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="163.6" y="157.9" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="125.6" y="25.6" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="44.5" y="166.2" font-size="13" text-anchor="middle" fill="#1f2530">D</text><text x="106" y="116" font-size="13" text-anchor="start" fill="#1f2530">O</text><text x="81.5" y="124.4" font-size="13" text-anchor="start" fill="#1f2530">E</text></svg>
+
+a) Visa att vinkeln $AEC$ är lika med halva summan av medelpunktsvinklarna $AOC$ och $BOD$, det vill säga $\\angle AEC = \\dfrac{\\angle AOC + \\angle BOD}{2}$.<br>b) I en annan cirkel skär två kordor varandra på samma sätt, med $\\angle AOC = 110°$ och $\\angle BOD = 50°$. Beräkna vinkeln $AEC$. Svara i grader.`,
+            answer: { value: 80, unit: '°' },
+            delsvar: [
+                { del: 'b', value: 80, unit: '°', etikett: '$\\angle AEC =$' },
+            ],
+            solution: `**a)** Vinkeln $AEC$ har inte spetsen på randen eller i medelpunkten, så ingen sats går att använda direkt. Nyckeln är att dra hjälpkordan $AD$, så att triangeln $AED$ bildas.
+
+Punkterna $C$, $E$ och $D$ ligger på en rät linje, så
+
+$$ \\angle AEC = 180° - \\angle AED \\quad (1) $$
+
+Vinkelsumman i triangeln $AED$ ger
+
+$$ \\angle AED = 180° - \\angle EAD - \\angle EDA \\quad (2) $$
+
+Insättning av (2) i (1), $\\angle AEC = 180° - \\angle AED$, ger
+
+$$ \\angle AEC = 180° - (180° - \\angle EAD - \\angle EDA) = \\angle EAD + \\angle EDA $$
+
+Vinkeln $EAD = \\angle BAD$ är en randvinkel som står på bågen $BD$, och vinkeln $EDA = \\angle CDA$ är en randvinkel som står på bågen $AC$:
+
+$$ \\angle EAD = \\dfrac{\\angle BOD}{2}, \\qquad \\angle EDA = \\dfrac{\\angle AOC}{2} \\quad \\text{(randvinkelsatsen)} $$
+
+Alltså är
+
+$$ \\angle AEC = \\dfrac{\\angle BOD}{2} + \\dfrac{\\angle AOC}{2} = \\dfrac{\\angle AOC + \\angle BOD}{2} $$
+
+vilket skulle visas. Inga särskilda värden användes, så sambandet gäller för alla kordor som skär varandra inne i cirkeln.
+
+**Svar:** Med hjälpkordan $AD$ blir $\\angle AEC$ yttervinkel till triangeln $AED$, och de två inre vinklarna är halva medelpunktsvinklarna.
+
+**b)** Sambandet från a) ger
+
+$$ \\angle AEC = \\dfrac{110° + 50°}{2} = \\dfrac{160°}{2} = 80° $$
+
+Rimlighet: om $E$ hade legat i medelpunkten hade båda medelpunktsvinklarna varit lika stora som $\\angle AEC$ (vertikalvinklar), och sambandet hade gett $\\dfrac{2 \\cdot \\angle AEC}{2} = \\angle AEC$. Formeln stämmer alltså i det specialfallet.
+
+**Svar:** $\\angle AEC = 80°$`,
+        },
+        {
+            level: 3,
+            question: `En stjärna ritas genom att $n$ punkter placeras med lika stora avstånd på en cirkel, och varje punkt förbinds med varannan punkt längs cirkeln. Figuren visar stjärnan för $n = 7$, där spetsvinkeln $v$ är markerad.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="20 18 160 162" width="253" height="257" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Sju punkter med lika stora avstånd på en cirkel, där varje punkt är förbunden med varannan punkt så att en sjuuddig stjärna bildas. Spetsvinkeln v i den översta spetsen är markerad."><circle cx="100" cy="100" r="75" fill="none" stroke="#8a909a" stroke-width="1.1"/><line x1="100" y1="25" x2="26.9" y2="116.7" stroke="#1f2530" stroke-width="1.4"/><line x1="41.4" y1="53.2" x2="67.5" y2="167.6" stroke="#1f2530" stroke-width="1.4"/><line x1="26.9" y1="116.7" x2="132.5" y2="167.6" stroke="#1f2530" stroke-width="1.4"/><line x1="67.5" y1="167.6" x2="173.1" y2="116.7" stroke="#1f2530" stroke-width="1.4"/><line x1="132.5" y1="167.6" x2="158.6" y2="53.2" stroke="#1f2530" stroke-width="1.4"/><line x1="173.1" y1="116.7" x2="100" y2="25" stroke="#1f2530" stroke-width="1.4"/><line x1="158.6" y1="53.2" x2="41.4" y2="53.2" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="25" r="2.3" fill="#1f2530"/><circle cx="41.4" cy="53.2" r="2.3" fill="#1f2530"/><circle cx="26.9" cy="116.7" r="2.3" fill="#1f2530"/><circle cx="67.5" cy="167.6" r="2.3" fill="#1f2530"/><circle cx="132.5" cy="167.6" r="2.3" fill="#1f2530"/><circle cx="173.1" cy="116.7" r="2.3" fill="#1f2530"/><circle cx="158.6" cy="53.2" r="2.3" fill="#1f2530"/><path d="M 91.9,35.2 A 13 13 0 0 0 108.1,35.2" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="100" y="50.2" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text></svg>
+
+a) Bestäm spetsvinkeln i en femuddig stjärna, $n = 5$.<br>b) Visa att spetsvinkeln för $n$ punkter är $v = \\dfrac{180° \\cdot (n - 4)}{n}$.<br>c) Bestäm det minsta antalet punkter $n$ som ger en spetsvinkel som är större än 90°.`,
+            answer: { value: 36, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 36, unit: '°', etikett: 'spetsvinkel' },
+                { del: 'c', value: 9, unit: '', etikett: '$n =$' },
+            ],
+            solution: `Kalla punkterna $P_0, P_1, \\ldots, P_{n-1}$ i ordning runt cirkeln, och låt spetsen vara $P_0$. Punkterna delar cirkeln i $n$ lika stora bågar, och medelpunktsvinkeln på en sådan båge är $\\dfrac{360°}{n}$.
+
+**a)** Med $n = 5$ är spetsens vinkelben kordorna $P_0P_2$ och $P_0P_3$. Spetsvinkeln är en randvinkel som står på bågen $P_2P_3$, den båge som inte innehåller $P_0$. Den bågen är en femtedel av cirkeln, med medelpunktsvinkeln $\\dfrac{360°}{5} = 72°$. Randvinkelsatsen ger
+
+$$ v = \\dfrac{72°}{2} = 36° \\quad \\text{(randvinkelsatsen)} $$
+
+**Svar:** 36°
+
+**b)** Spetsen $P_0$ förbinds med $P_2$ och med $P_{n-2}$ (varannan punkt åt vardera hållet). Spetsvinkeln är en randvinkel som står på bågen från $P_2$ till $P_{n-2}$ som inte innehåller $P_0$. Den bågen består av $(n - 2) - 2 = n - 4$ av de små bågarna, så medelpunktsvinkeln på den är
+
+$$ (n - 4) \\cdot \\dfrac{360°}{n} $$
+
+Randvinkelsatsen ger
+
+$$ v = \\dfrac{1}{2} \\cdot (n - 4) \\cdot \\dfrac{360°}{n} = \\dfrac{180° \\cdot (n - 4)}{n} \\quad \\text{(randvinkelsatsen)} $$
+
+vilket skulle visas. Kontroll: $n = 5$ ger $\\dfrac{180° \\cdot 1}{5} = 36°$ som i a), och $n = 7$ ger $\\dfrac{180° \\cdot 3}{7} \\approx 77{,}1°$, vilket stämmer med figuren.
+
+**Svar:** Bågen mellan spetsens grannpunkter består av $n - 4$ delbågar, och randvinkeln är hälften av $(n - 4) \\cdot \\dfrac{360°}{n}$.
+
+**c)** Villkoret är
+
+$$ \\dfrac{180° \\cdot (n - 4)}{n} > 90° $$
+
+Multiplicera båda led med det positiva talet $\\dfrac{n}{90°}$:
+
+$$ 2(n - 4) > n $$
+
+$$ 2n - 8 > n $$
+
+$$ n > 8 $$
+
+Det minsta heltalet som uppfyller olikheten är $n = 9$. Kontroll: $n = 8$ ger precis $\\dfrac{180° \\cdot 4}{8} = 90°$, och $n = 9$ ger $\\dfrac{180° \\cdot 5}{9} = 100°$.
+
+**Svar:** $n = 9$`,
+        },
+        {
+            level: 3,
+            question: `Triangeln $ABC$ är inskriven i en cirkel med medelpunkten $O$, och vinkeln vid $A$ är $x$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="24 8 152 167" width="222" height="244" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel ABC inskriven i en cirkel med medelpunkten O. Vinkeln vid A är x. Radierna OB och OC är utritade."><circle cx="100" cy="100" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="87.8" y1="31.1" x2="42.7" y2="140.2" stroke="#1f2530" stroke-width="1.4"/><line x1="42.7" y1="140.2" x2="157.3" y2="140.2" stroke="#1f2530" stroke-width="1.4"/><line x1="157.3" y1="140.2" x2="87.8" y2="31.1" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="100" x2="42.7" y2="140.2" stroke="#1f2530" stroke-width="1.4"/><line x1="100" y1="100" x2="157.3" y2="140.2" stroke="#1f2530" stroke-width="1.4"/><circle cx="100" cy="100" r="2.4" fill="#1f2530"/><path d="M 81,47.7 A 18 18 0 0 0 97.5,46.2" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="90.5" y="66.5" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="85.6" y="22.8" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="32" y="152.2" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="168" y="152.2" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="100" y="91" font-size="13" text-anchor="middle" fill="#1f2530">O</text></svg>
+
+a) Bestäm vinkeln $OBC$ uttryckt i $x$ när $x < 90°$.<br>b) Undersök hur vinkeln $OBC$ beror på $x$ när $x > 90°$. Rita gärna en egen figur.<br>c) Beräkna vinkeln $OBC$ när $x = 130°$. Svara i grader.`,
+            answer: { value: 40, unit: '°' },
+            delsvar: [
+                { del: 'c', value: 40, unit: '°', etikett: '$\\angle OBC =$' },
+            ],
+            solution: `**a)** När $x < 90°$ ligger $A$ och $O$ på samma sida om kordan $BC$, som i figuren. Randvinkeln $x$ och medelpunktsvinkeln $BOC$ står då på samma båge $BC$:
+
+$$ \\angle BOC = 2x \\quad \\text{(randvinkelsatsen)} $$
+
+Sträckorna $OB$ och $OC$ är radier, så triangeln $OBC$ är likbent och basvinklarna är lika stora (likbent triangel). Vinkelsumman ger
+
+$$ 2 \\cdot \\angle OBC + 2x = 180° $$
+
+$$ \\angle OBC = \\dfrac{180° - 2x}{2} = 90° - x $$
+
+**Svar:** $\\angle OBC = 90° - x$
+
+**b)** När $x > 90°$ ligger $A$ på den mindre bågen $BC$, och medelpunkten $O$ ligger på andra sidan kordan $BC$. Randvinkeln $x$ står då på den större bågen $BC$, och medelpunktsvinkeln på den bågen är $2x$, som nu är större än 180°.
+
+Vinkeln $BOC$ i triangeln $OBC$ är den andra delen av varvet runt $O$:
+
+$$ \\angle BOC = 360° - 2x $$
+
+Triangeln $OBC$ är fortfarande likbent (likbent triangel), och vinkelsumman ger
+
+$$ 2 \\cdot \\angle OBC + (360° - 2x) = 180° $$
+
+$$ 2 \\cdot \\angle OBC = 2x - 180° $$
+
+$$ \\angle OBC = x - 90° $$
+
+I gränsfallet $x = 90°$ är $BC$ en diameter (randvinkel på halvcirkelbåge), $O$ ligger på $BC$ och vinkeln $OBC$ är 0°. Båda uttrycken ger 0° där, så sambandet hänger ihop: vinkeln $OBC$ är avståndet mellan $x$ och 90°, det vill säga $|90° - x|$.
+
+**Svar:** $\\angle OBC = x - 90°$ när $x > 90°$, så i båda fallen är $\\angle OBC = |90° - x|$.
+
+**c)** $x = 130°$ är större än 90°, så uttrycket från b) gäller:
+
+$$ \\angle OBC = 130° - 90° = 40° $$
+
+Kontroll: $\\angle BOC = 360° - 260° = 100°$, och $2 \\cdot 40° + 100° = 180°$.
+
+**Svar:** $\\angle OBC = 40°$`,
+        },
+        {
+            level: 3,
+            question: `En fotograf vill ta en bild av en 12 m bred fasad $AB$. Kamerans bildvinkel är 40°, och fasaden ska precis fylla bildens bredd. Det betyder att vinkeln $APB$ ska vara 40°, där $P$ är kamerans plats. Figuren visar situationen sedd uppifrån.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="22 45 180 261" width="263" height="381" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Sett uppifrån: en 12 meter bred fasad AB nederst och en fotograf i punkten P framför fasaden. Siktlinjerna från P till A och till B bildar vinkeln 40 grader."><rect x="40" y="250" width="144" height="16" fill="#e2d8c4" stroke="#1f2530" stroke-width="1.4"/><line x1="40" y1="250" x2="184" y2="250" stroke="#1f2530" stroke-width="2.2"/><line x1="59.4" y1="65.3" x2="40" y2="250" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="59.4" y1="65.3" x2="184" y2="250" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M 56.3,95.1 A 30 30 0 0 0 76.2,90.2" fill="none" stroke="#1f2530" stroke-width="1.1"/><text x="70.5" y="114.1" font-size="12" text-anchor="middle" fill="#1f2530">40°</text><g transform="translate(59.4,65.3) rotate(74.1)"><rect x="-13" y="-8" width="16" height="16" rx="2.5" fill="#3a4250"/><rect x="3" y="-5" width="6" height="10" rx="1.2" fill="#5b6575"/><rect x="-10" y="-11" width="6" height="3" rx="1" fill="#3a4250"/></g><text x="41.4" y="69.3" font-size="13" text-anchor="end" fill="#1f2530">P</text><text x="34" y="254" font-size="13" text-anchor="end" fill="#1f2530">A</text><text x="190" y="254" font-size="13" text-anchor="start" fill="#1f2530">B</text><line x1="40" y1="268" x2="40" y2="287" stroke="#1f2530" stroke-width="0.9"/><line x1="184" y1="268" x2="184" y2="287" stroke="#1f2530" stroke-width="0.9"/><line x1="48" y1="282" x2="176" y2="282" stroke="#1f2530" stroke-width="1.1"/><polygon points="40,282 49,278 49,286" fill="#1f2530"/><polygon points="184,282 175,278 175,286" fill="#1f2530"/><text x="112" y="299" font-size="12" text-anchor="middle" fill="#1f2530">12 m</text><text x="112" y="262" font-size="11" text-anchor="middle" fill="#1f2530">Fasad</text></svg>
+
+a) Förklara varför alla platser $P$ framför fasaden där vinkeln $APB$ är 40° ligger på en cirkelbåge genom $A$ och $B$.<br>b) Bestäm radien i den cirkeln. Svara i meter.<br>c) Hur långt från fasaden står fotografen om hon står mitt framför den? Svara i meter.`,
+            answer: { value: 9.3, unit: 'm' },
+            delsvar: [
+                { del: 'b', value: 9.3, unit: 'm', etikett: 'radie' },
+                { del: 'c', value: 16, unit: 'm', etikett: 'avstånd' },
+            ],
+            solution: `**a)** Rita cirkeln genom $A$, $B$ och en plats $P$ där vinkeln $APB$ är 40°. Vinkeln $APB$ är då en randvinkel som står på bågen $AB$. Varje annan punkt på samma cirkelbåge framför fasaden ger en randvinkel på samma båge $AB$, och den är också 40° (randvinklar på samma båge). En punkt innanför cirkeln ser fasaden under en större vinkel och en punkt utanför under en mindre, så det är precis punkterna på bågen som ger 40°.
+
+**Svar:** Alla vinklar $APB$ med $P$ på bågen är randvinklar på samma båge $AB$, och därför är de lika stora.
+
+**b)** Kalla cirkelns medelpunkt $M$. Medelpunktsvinkeln på bågen $AB$ är dubbelt så stor som randvinkeln:
+
+$$ \\angle AMB = 2 \\cdot 40° = 80° \\quad \\text{(randvinkelsatsen)} $$
+
+Triangeln $AMB$ är likbent med två radier som ben (likbent triangel). Höjden från $M$ delar den i två rätvinkliga trianglar med vinkeln 40° vid $M$, motstående katet $6\\ \\mathrm{m}$ (halva fasaden) och radien $r$ som hypotenusa:
+
+$$ \\sin 40° = \\dfrac{6}{r} $$
+
+$$ r = \\dfrac{6}{\\sin 40°} = 9{,}334\\ldots \\approx 9{,}3\\ \\mathrm{m} $$
+
+**Svar:** Cirka 9,3 m
+
+**c)** Mitt framför fasaden ligger $P$ på symmetrilinjen genom $M$, på andra sidan $M$ sett från fasaden. Avståndet från fasaden till $M$ är den närliggande kateten $d$ i den rätvinkliga triangeln:
+
+$$ \\cos 40° = \\dfrac{d}{r} \\iff d = r \\cdot \\cos 40° = 9{,}334\\ldots \\cdot \\cos 40° = 7{,}150\\ldots\\ \\mathrm{m} $$
+
+Fotografens avstånd till fasaden blir
+
+$$ d + r = 7{,}150\\ldots + 9{,}334\\ldots = 16{,}48\\ldots \\approx 16\\ \\mathrm{m} $$
+
+Kontroll med en annan väg: mitt framför fasaden delar symmetrilinjen vinkeln 40° i två vinklar på 20°, och $\\dfrac{6}{\\tan 20°} = 16{,}48\\ldots$ m. Samma avstånd.
+
+**Svar:** Cirka 16 m`,
+        },
+        {
+            level: 3,
+            question: `Triangeln $ABC$ är inskriven i en cirkel med radien $r$. Sidan $AB$ är lika lång som radien, och sidan $BC$ är $r\\sqrt{2}$. Bestäm triangelns vinklar. Undersök om det finns mer än en möjlighet.`,
+            solution: `Inför cirkelns medelpunkt $O$ och dra radierna $OA$, $OB$ och $OC$.
+
+**Medelpunktsvinkeln på kordan $AB$.** Triangeln $OAB$ har sidorna $r$, $r$ och $r$, så den är liksidig och $\\angle AOB = 60°$.
+
+**Medelpunktsvinkeln på kordan $BC$.** I triangeln $OBC$ gäller
+
+$$ OB^2 + OC^2 = r^2 + r^2 = 2r^2 = \\left(r\\sqrt{2}\\right)^2 = BC^2 $$
+
+Enligt omvändningen av Pythagoras sats är triangeln $OBC$ rätvinklig vid $O$, så $\\angle BOC = 90°$.
+
+Från $B$ kan punkten $C$ ligga åt två håll längs randen: på andra sidan $B$ sett från $A$, eller på samma sida som $A$. Båda ger en triangel.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="17 5 350 178" width="512" height="260" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två cirklar med radien r. I båda är AB lika med r och BC lika med r gånger roten ur 2. I den vänstra ligger C mitt emot A sett från B, i den högra ligger C på samma sida som A."><circle cx="90" cy="90" r="62" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="36.3" y1="59" x2="90" y2="28" stroke="#1f2530" stroke-width="1.6"/><line x1="90" y1="28" x2="152" y2="90" stroke="#1f2530" stroke-width="1.6"/><line x1="152" y1="90" x2="36.3" y2="59" stroke="#1f2530" stroke-width="1.6"/><line x1="90" y1="90" x2="36.3" y2="59" stroke="#1f2530" stroke-width="1" stroke-dasharray="4 4"/><line x1="90" y1="90" x2="90" y2="28" stroke="#1f2530" stroke-width="1" stroke-dasharray="4 4"/><line x1="90" y1="90" x2="152" y2="90" stroke="#1f2530" stroke-width="1" stroke-dasharray="4 4"/><circle cx="90" cy="90" r="2.4" fill="#1f2530"/><text x="25" y="57.1" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="90" y="19.6" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="165" y="94.6" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="90" y="176" font-size="12" text-anchor="middle" fill="#1f2530">Fall 1</text><text x="92" y="105" font-size="13" text-anchor="start" fill="#1f2530">O</text><circle cx="300" cy="90" r="62" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="246.3" y1="59" x2="300" y2="28" stroke="#1f2530" stroke-width="1.6"/><line x1="300" y1="28" x2="238" y2="90" stroke="#1f2530" stroke-width="1.6"/><line x1="238" y1="90" x2="246.3" y2="59" stroke="#1f2530" stroke-width="1.6"/><line x1="300" y1="90" x2="300" y2="28" stroke="#1f2530" stroke-width="1" stroke-dasharray="4 4"/><line x1="300" y1="90" x2="238" y2="90" stroke="#1f2530" stroke-width="1" stroke-dasharray="4 4"/><circle cx="300" cy="90" r="2.4" fill="#1f2530"/><text x="235" y="57.1" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="300" y="19.6" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="225" y="94.5" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="300" y="176" font-size="12" text-anchor="middle" fill="#1f2530">Fall 2</text><text x="304" y="105" font-size="13" text-anchor="start" fill="#1f2530">O</text><text x="53" y="28" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">r</tspan></text><text x="144" y="38" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">r</tspan>√2</text><text x="263" y="28" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">r</tspan></text><text x="276" y="84" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">r</tspan>√2</text></svg>
+
+**Fall 1: $C$ på andra sidan $B$.** Då ligger $A$ inte på bågen $BC$ med medelpunktsvinkeln 90°, och $C$ ligger inte på bågen $AB$ med medelpunktsvinkeln 60°:
+
+$$ \\angle BAC = \\dfrac{90°}{2} = 45°, \\qquad \\angle ACB = \\dfrac{60°}{2} = 30° \\quad \\text{(randvinkelsatsen)} $$
+
+$$ \\angle ABC = 180° - 45° - 30° = 105° \\quad \\text{(vinkelsumma i triangel)} $$
+
+**Fall 2: $C$ på samma sida som $A$.** Nu ligger $A$ på bågen $BC$, mellan $B$ och $C$. Bågen $AC$ som inte innehåller $B$ har medelpunktsvinkeln $90° - 60° = 30°$, och $C$ ligger inte på bågen $AB$:
+
+$$ \\angle ABC = \\dfrac{30°}{2} = 15°, \\qquad \\angle ACB = \\dfrac{60°}{2} = 30° \\quad \\text{(randvinkelsatsen)} $$
+
+$$ \\angle BAC = 180° - 15° - 30° = 135° \\quad \\text{(vinkelsumma i triangel)} $$
+
+Fler möjligheter finns inte: medelpunktsvinklarna 60° och 90° är bestämda av sidlängderna, och $C$ kan bara ligga åt ett av två håll från $B$. I båda fallen är $\\angle ACB = 30°$, eftersom $C$ alltid ligger utanför den lilla bågen $AB$.
+
+**Svar:** Två trianglar är möjliga: $\\angle A = 45°$, $\\angle B = 105°$, $\\angle C = 30°$ eller $\\angle A = 135°$, $\\angle B = 15°$, $\\angle C = 30°$.`,
+        },
+        {
+            level: 3,
+            question: `Två cirklar skär varandra i punkterna $A$ och $B$. En rät linje genom $A$ skär den vänstra cirkeln igen i punkten $C$ och den högra cirkeln igen i punkten $D$, så att $A$ ligger mellan $C$ och $D$. Figuren visar ett exempel.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="46 22 210 164" width="307" height="239" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två cirklar som skär varandra i punkterna A överst och B nederst. En rät linje genom A skär den vänstra cirkeln i punkten C och den högra cirkeln i punkten D. Sträckorna BC och BD är dragna, och vinkeln CBD vid B är markerad."><circle cx="123.8" cy="105" r="71.8" fill="none" stroke="#1f2530" stroke-width="1.6"/><circle cx="190" cy="105" r="58.5" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="170" y1="50" x2="170" y2="160" stroke="#1f2530" stroke-width="1" stroke-dasharray="4 4"/><line x1="95.9" y1="38.9" x2="225.3" y2="58.3" stroke="#1f2530" stroke-width="1.4"/><line x1="170" y1="160" x2="95.9" y2="38.9" stroke="#1f2530" stroke-width="1.4"/><line x1="170" y1="160" x2="225.3" y2="58.3" stroke="#1f2530" stroke-width="1.4"/><path d="M 159.1,142.2 A 20.9 20.9 0 0 1 180,141.6" fill="none" stroke="#1f2530" stroke-width="1.1"/><circle cx="170" cy="50" r="2.2" fill="#1f2530"/><circle cx="170" cy="160" r="2.2" fill="#1f2530"/><circle cx="95.9" cy="38.9" r="2.2" fill="#1f2530"/><circle cx="225.3" cy="58.3" r="2.2" fill="#1f2530"/><text x="174" y="42" font-size="13" text-anchor="middle" fill="#1f2530">A</text><text x="170" y="180" font-size="13" text-anchor="middle" fill="#1f2530">B</text><text x="88" y="33" font-size="13" text-anchor="middle" fill="#1f2530">C</text><text x="234" y="56" font-size="13" text-anchor="middle" fill="#1f2530">D</text></svg>
+
+a) Visa att vinkeln $CBD$ blir lika stor hur linjen genom $A$ än dras.<br>b) I den vänstra cirkeln är medelpunktsvinkeln på bågen $AB$ som inte innehåller $C$ 100°, och i den högra cirkeln är medelpunktsvinkeln på bågen $AB$ som inte innehåller $D$ 140°. Beräkna vinkeln $CBD$. Svara i grader.<br>c) Visa att triangeln $CBD$ är likbent om de två cirklarna har samma radie.`,
+            answer: { value: 60, unit: '°' },
+            delsvar: [
+                { del: 'b', value: 60, unit: '°', etikett: '$\\angle CBD =$' },
+            ],
+            solution: `**a)** Vinkeln $CBD$ har visserligen spetsen på båda cirklarna, men benen $BC$ och $BD$ är kordor i olika cirklar, så randvinkelsatsen går inte att använda på den direkt. Nyckeln är att se de två andra vinklarna i triangeln $CBD$ som randvinklar, en i varje cirkel.
+
+Vinkeln $BCD$ är samma vinkel som $BCA$, eftersom $A$ ligger på sträckan $CD$. Den har spetsen $C$ på den vänstra cirkelns rand och står på bågen $AB$ som inte innehåller $C$. När linjen vrids runt $A$ flyttar sig $C$, men så länge $A$ ligger mellan $C$ och $D$ stannar $C$ på samma båge, den som är vänd bort från den högra cirkeln. Alla dessa vinklar står alltså på samma båge $AB$ och är lika stora:
+
+$$ \\angle BCD = \\angle BCA = \\text{konstant} \\quad \\text{(randvinklar på samma båge)} $$
+
+På samma sätt är vinkeln $BDC = \\angle BDA$ en randvinkel i den högra cirkeln som alltid står på samma båge $AB$:
+
+$$ \\angle BDC = \\angle BDA = \\text{konstant} \\quad \\text{(randvinklar på samma båge)} $$
+
+Vinkelsumman i triangeln $CBD$ ger
+
+$$ \\angle CBD = 180° - \\angle BCD - \\angle BDC \\quad \\text{(vinkelsumma i triangel)} $$
+
+Båda vinklarna som dras bort är desamma för alla linjer genom $A$, så vinkeln $CBD$ är också det, vilket skulle visas.
+
+**Svar:** Vinklarna vid $C$ och $D$ är randvinklar på fasta bågar, så vinkelsumman ger samma vinkel $CBD$ för varje linje.
+
+**b)** Randvinkelsatsen ger vinklarna vid $C$ och $D$:
+
+$$ \\angle BCD = \\dfrac{100°}{2} = 50°, \\qquad \\angle BDC = \\dfrac{140°}{2} = 70° \\quad \\text{(randvinkelsatsen)} $$
+
+Vinkelsumman i triangeln $CBD$ ger
+
+$$ \\angle CBD = 180° - 50° - 70° = 60° \\quad \\text{(vinkelsumma i triangel)} $$
+
+**Svar:** $\\angle CBD = 60°$
+
+**c)** Kalla den gemensamma radien $r$ och medelpunkterna $O_1$ (vänstra cirkeln) och $O_2$ (högra cirkeln). Triangeln $AO_1B$ är likbent med två radier som ben (likbent triangel). Höjden från $O_1$ mot kordan $AB$ delar den i två rätvinkliga trianglar med hypotenusan $r$, motstående katet $\\dfrac{AB}{2}$ och vinkeln $\\dfrac{\\angle AO_1B}{2}$ vid $O_1$:
+
+$$ \\sin \\dfrac{\\angle AO_1B}{2} = \\dfrac{AB}{2r} $$
+
+Triangeln $AO_2B$ har samma sidor $r$, $r$ och $AB$, så samma räkning ger samma värde för $\\sin \\dfrac{\\angle AO_2B}{2}$. Båda halva vinklarna är spetsiga, och därför är $\\angle AO_1B = \\angle AO_2B$.
+
+Eftersom cirklarna är lika stora är de varandras spegelbilder i linjen $AB$, och den mindre bågen $AB$ i varje cirkel ligger inne i den andra cirkeln. Punkterna $C$ och $D$ ligger utanför den andra cirkeln, alltså på de större bågarna. Vinklarna vid $C$ och $D$ står därför på de mindre bågarna, som har medelpunktsvinklarna $\\angle AO_1B$ och $\\angle AO_2B$. Randvinkelsatsen ger
+
+$$ \\angle BCD = \\dfrac{\\angle AO_1B}{2} = \\dfrac{\\angle AO_2B}{2} = \\angle BDC \\quad \\text{(randvinkelsatsen)} $$
+
+Triangeln $CBD$ har alltså två lika stora vinklar, vid $C$ och vid $D$, och är därför likbent med $BC = BD$.
+
+**Svar:** Lika stora cirklar ger lika stora medelpunktsvinklar på den gemensamma kordan $AB$, så vinklarna vid $C$ och $D$ är lika stora och $BC = BD$.`,
         },
     ],
 
@@ -142800,7 +148609,7 @@ $$ v = 180° - 98° = 82° \\quad \\text{(motstående vinklar i inskriven fyrhö
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Två kordor skär varandra. Den ena delas i delarna $x$ och 8, den andra i delarna 5 och 12. Bestäm $x$.`,
             answer: { value: 7.5, unit: '' },
             solution: `Kordasatsen:
@@ -142827,10 +148636,10 @@ $$ 3x = 150° \\iff x = 50° $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Två kordor skär varandra. Den ena delas i delarna 3 och 12. Den andra delas **mitt itu** i två lika delar. Bestäm längden av en sådan del.`,
             answer: { value: 6, unit: '' },
-            solution: `Nyckelinsikten: att kordan delas mitt itu betyder att båda delarna är samma tal $y$ — kordasatsen ger då en andragradsekvation.
+            solution: `Nyckelinsikten: att kordan delas mitt itu betyder att båda delarna är samma tal $y$. Kordasatsen ger då en andragradsekvation.
 
 $$ 3 \\cdot 12 = y \\cdot y $$
 
@@ -142839,6 +148648,560 @@ $$ y^2 = 36 \\iff y = \\pm 6 $$
 En sträcka är positiv, så $y = 6$ (hela kordan är 12).
 
 **Svar:** 6`,
+        },
+        {
+            level: 1,
+            question: `Två kordor skär varandra enligt figuren. Hur lång är hela den korda som innehåller sträckan markerad $x$? Svara i cm.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 2 190 190" width="301" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med två kordor som skär varandra. Den ena kordans delar är 6 och 8 centimeter, den andra kordans delar är 4 centimeter och x."><circle cx="100" cy="100" r="76.5" fill="none" stroke="#1f2530" stroke-width="1.6"/><line x1="30" y1="69.2" x2="96.2" y2="176.4" stroke="#1f2530" stroke-width="1.4"/><line x1="38.1" y1="144.9" x2="119.2" y2="26" stroke="#1f2530" stroke-width="1.4"/><circle cx="30" cy="69.2" r="2.3" fill="#1f2530"/><circle cx="96.2" cy="176.4" r="2.3" fill="#1f2530"/><circle cx="38.1" cy="144.9" r="2.3" fill="#1f2530"/><circle cx="119.2" cy="26" r="2.3" fill="#1f2530"/><circle cx="58.4" cy="115.2" r="2.3" fill="#1f2530"/><text x="34.8" y="102" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="86.6" y="144" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="39.1" y="127.8" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="97.9" y="80.8" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="196" y="14" font-size="11" text-anchor="end" fill="#1f2530">(cm)</text></svg>`,
+            answer: { value: 16, unit: 'cm' },
+            solution: `Kordasatsen, $a \\cdot b = c \\cdot d$, säger att produkten av den ena kordans delar är lika med produkten av den andra kordans delar:
+
+$$ 4 \\cdot x = 6 \\cdot 8 $$
+
+$$ 4x = 48 $$
+
+Vi dividerar båda led med 4:
+
+$$ x = \\frac{48}{4} = 12 $$
+
+Hela kordan består av delarna 4 cm och $x = 12$ cm, så den är
+
+$$ 4 + 12 = 16 $$
+
+**Svar:** 16 cm`,
+        },
+        {
+            level: 1,
+            question: `Fyrhörningen $ABCD$ är inskriven i en cirkel. Vinkeln vid $A$ är 72° och vinkeln vid $B$ är 103°.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="10 10 180 180" width="285" height="285" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med en inskriven fyrhörning ABCD. Vinkeln vid A är 72 grader och vinkeln vid B är 103 grader."><circle cx="100" cy="100" r="72" fill="none" stroke="#1f2530" stroke-width="1.6"/><polygon points="37.6,64 136,37.6 171.8,105 107.5,171.6" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="28.1" y="62.5" font-size="12" text-anchor="middle" fill="#1f2530">A</text><text x="141.5" y="32.1" font-size="12" text-anchor="middle" fill="#1f2530">B</text><text x="182.8" y="109.8" font-size="12" text-anchor="middle" fill="#1f2530">C</text><text x="108.7" y="186.5" font-size="12" text-anchor="middle" fill="#1f2530">D</text><path d="M 51.2,60.4 A 14 14 0 0 1 45.3,75.7" fill="none" stroke="#1f2530" stroke-width="1"/><path d="M 122.5,41.3 A 14 14 0 0 0 142.6,50" fill="none" stroke="#1f2530" stroke-width="1"/><text x="65.7" y="78.8" font-size="11" text-anchor="middle" fill="#1f2530">72°</text><text x="123.2" y="71" font-size="11" text-anchor="middle" fill="#1f2530">103°</text></svg>
+
+Bestäm<br>a) vinkeln vid $C$&emsp;&emsp;b) vinkeln vid $D$.`,
+            answer: { value: 108, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 108, unit: '°', etikett: 'vinkeln vid $C$' },
+                { del: 'b', value: 77, unit: '°', etikett: 'vinkeln vid $D$' },
+            ],
+            solution: `I en inskriven fyrhörning är summan av motstående vinklar 180°. Hörnet mitt emot $A$ är $C$, och hörnet mitt emot $B$ är $D$.
+
+**a)**
+
+$$ \\angle C = 180° - 72° = 108° \\quad \\text{(motstående vinklar i inskriven fyrhörning)} $$
+
+**Svar:** 108°
+
+**b)**
+
+$$ \\angle D = 180° - 103° = 77° \\quad \\text{(motstående vinklar i inskriven fyrhörning)} $$
+
+**Svar:** 77°
+
+Kontroll: vinkelsumman i en fyrhörning är 360°, och $72° + 103° + 108° + 77° = 360°$.`,
+        },
+        {
+            level: 1,
+            question: `Fyrhörningen $ABCD$ är inskriven i en cirkel, och vinkeln vid hörnet $A$ är 80°. Vilken vinkel är **säkert** 100°?`,
+            choices: [
+                `Vinkeln vid $B$`,
+                `Vinkeln vid $D$`,
+                `Vinkeln vid $C$`,
+                `Ingen av dem går att bestämma`,
+            ],
+            correct: 2,
+            solution: `I en inskriven fyrhörning är summan av **motstående** vinklar 180°. Hörnet mitt emot $A$ är $C$ (hörnen står i ordningen $A$, $B$, $C$, $D$ runt cirkeln), så
+
+$$ \\angle C = 180° - 80° = 100° $$
+
+Vinklarna vid $B$ och $D$ ligger bredvid $A$. Om dem vet vi bara att de tillsammans är 180°, inte hur stora de är var för sig.
+
+**Svar:** Vinkeln vid $C$`,
+        },
+        {
+            level: 1,
+            question: `En park har formen av en cirkel. Två raka gångvägar går tvärs över parken, från kant till kant, och korsar varandra vid en fontän. Längs den ena gångvägen är det 30 m från fontänen till kanten åt ena hållet och 80 m åt andra hållet. Längs den andra gångvägen är det 40 m från fontänen till kanten åt ena hållet. Hur långt är det från fontänen till kanten åt andra hållet längs den andra gångvägen? Svara i meter.`,
+            answer: { value: 60, unit: 'm' },
+            solution: `Gångvägarna går från kant till kant, så de är kordor i cirkeln, och fontänen är kordornas skärningspunkt. Vi kallar den sökta sträckan $x$ och använder kordasatsen, $a \\cdot b = c \\cdot d$:
+
+$$ 40 \\cdot x = 30 \\cdot 80 $$
+
+$$ 40x = 2\\,400 $$
+
+Vi dividerar båda led med 40:
+
+$$ x = \\frac{2\\,400}{40} = 60 $$
+
+**Svar:** 60 m`,
+        },
+        {
+            level: 2,
+            question: `Två kordor skär varandra. Den ena kordan delas i delarna 4 cm och 9 cm. Den andra kordan delas i två delar där den ena är 5 cm längre än den andra. Bestäm längden av den kortare delen. Svara i cm.`,
+            answer: { value: 4, unit: 'cm' },
+            solution: `Vi kallar den kortare delen $x$ cm. Då är den längre delen $(x + 5)$ cm. Kordasatsen, $a \\cdot b = c \\cdot d$, ger
+
+$$ x(x + 5) = 4 \\cdot 9 $$
+
+$$ x^2 + 5x = 36 $$
+
+Vi subtraherar 36 från båda led:
+
+$$ x^2 + 5x - 36 = 0 $$
+
+*pq*-formeln med $p = 5$ och $q = -36$:
+
+$$ x = -\\frac{5}{2} \\pm \\sqrt{\\left(\\frac{5}{2}\\right)^2 + 36} = -2{,}5 \\pm \\sqrt{6{,}25 + 36} = -2{,}5 \\pm \\sqrt{42{,}25} = -2{,}5 \\pm 6{,}5 $$
+
+$$ x_1 = -2{,}5 + 6{,}5 = 4 \\qquad x_2 = -2{,}5 - 6{,}5 = -9 $$
+
+En längd kan inte vara negativ, så $x = 4$. Kontroll: delarna blir 4 cm och 9 cm, och $4 \\cdot 9 = 36$, precis som för den första kordan.
+
+**Svar:** 4 cm`,
+        },
+        {
+            level: 2,
+            question: `Fyrhörningen $ABCD$ är inskriven i en cirkel. Vinklarna i hörnen är
+
+$$ \\angle A = 2x + 10° \\qquad \\angle B = 3y \\qquad \\angle C = 4x - 40° \\qquad \\angle D = y + 20° $$
+
+Bestäm<br>a) $x$ och $y$&emsp;&emsp;b) fyrhörningens största vinkel.`,
+            answer: { value: 35, unit: '°' },
+            delsvar: [
+                { del: 'a', value: 35, unit: '°', etikett: '$x =$' },
+                { del: 'a', value: 40, unit: '°', etikett: '$y =$' },
+                { del: 'b', value: 120, unit: '°', etikett: 'största vinkeln' },
+            ],
+            solution: `**a)** I en inskriven fyrhörning är summan av motstående vinklar 180°. Hörnen $A$ och $C$ står mitt emot varandra, liksom $B$ och $D$. Det ger två ekvationer.
+
+$A$ och $C$:
+
+$$ (2x + 10°) + (4x - 40°) = 180° $$
+
+$$ 6x - 30° = 180° $$
+
+$$ 6x = 210° $$
+
+$$ x = 35° $$
+
+$B$ och $D$:
+
+$$ 3y + (y + 20°) = 180° $$
+
+$$ 4y + 20° = 180° $$
+
+$$ 4y = 160° $$
+
+$$ y = 40° $$
+
+**Svar:** $x = 35°$ och $y = 40°$
+
+**b)** Vi sätter in värdena:
+
+$$ \\angle A = 2 \\cdot 35° + 10° = 80° \\qquad \\angle C = 4 \\cdot 35° - 40° = 100° $$
+
+$$ \\angle B = 3 \\cdot 40° = 120° \\qquad \\angle D = 40° + 20° = 60° $$
+
+Kontroll: $80° + 120° + 100° + 60° = 360°$, som vinkelsumman i en fyrhörning ska vara.
+
+**Svar:** 120° (vinkeln vid $B$)`,
+        },
+        {
+            level: 2,
+            question: `Fyrhörningen $ABCD$ är inskriven i en cirkel med medelpunkten $M$. Diagonalen $AC$ går genom $M$. Vinkeln $BAC$ är 28° och vinkeln $ACD$ är 55°.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="6 8 200 186" width="317" height="295" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med medelpunkten M och en inskriven fyrhörning ABCD. Diagonalen AC är streckad och går genom M. Vinkeln BAC är 28 grader och vinkeln ACD är 55 grader."><circle cx="110" cy="100" r="80" fill="none" stroke="#1f2530" stroke-width="1.6"/><polygon points="30,100 154.7,33.7 190,100 137.4,175.2" fill="none" stroke="#1f2530" stroke-width="1.4"/><line x1="30" y1="100" x2="190" y2="100" stroke="#1f2530" stroke-width="1.1" stroke-dasharray="5 4"/><circle cx="110" cy="100" r="2.2" fill="#1f2530"/><text x="112" y="93" font-size="11" text-anchor="middle" fill="#1f2530">M</text><text x="19" y="104" font-size="12" text-anchor="middle" fill="#1f2530">A</text><text x="160.9" y="28.6" font-size="12" text-anchor="middle" fill="#1f2530">B</text><text x="201" y="104" font-size="12" text-anchor="middle" fill="#1f2530">C</text><text x="141.1" y="189.5" font-size="12" text-anchor="middle" fill="#1f2530">D</text><path d="M 51.2,88.7 A 24 24 0 0 1 54,100" fill="none" stroke="#1f2530" stroke-width="1"/><path d="M 172,100 A 18 18 0 0 0 179.7,114.7" fill="none" stroke="#1f2530" stroke-width="1"/><text x="80.5" y="91.4" font-size="11" text-anchor="middle" fill="#1f2530">28°</text><text x="156.3" y="121.5" font-size="11" text-anchor="middle" fill="#1f2530">55°</text></svg>
+
+Bestäm vinkeln $BCD$. Svara i grader.`,
+            answer: { value: 117, unit: '°' },
+            solution: `Diagonalen $AC$ går genom medelpunkten, så den är en diameter. Vinklarna $ABC$ och $ADC$ står på diametern och är därför randvinklar till en medelpunktsvinkel på 180°:
+
+$$ \\angle ABC = \\angle ADC = \\frac{180°}{2} = 90° $$
+
+**Triangeln $ADC$:** vinkelsumman ger
+
+$$ \\angle CAD = 180° - 90° - 55° = 35° $$
+
+Hela vinkeln vid $A$ är då
+
+$$ \\angle BAD = 28° + 35° = 63° $$
+
+Hörnet $C$ står mitt emot $A$ i den inskrivna fyrhörningen, så
+
+$$ \\angle BCD = 180° - 63° = 117° \\quad \\text{(motstående vinklar i inskriven fyrhörning)} $$
+
+Kontroll via triangeln $ABC$: $\\angle ACB = 180° - 90° - 28° = 62°$, och $62° + 55° = 117°$.
+
+**Svar:** 117°`,
+        },
+        {
+            level: 2,
+            question: `Kordan $AB$ är 25 cm lång. En annan korda $CD$ skär $AB$ i punkten $E$, så att $CE = 6\\ \\mathrm{cm}$ och $ED = 14\\ \\mathrm{cm}$. Bestäm längderna av delarna $AE$ och $EB$, där $AE$ är den kortare. Svara i cm.`,
+            answer: { value: 4, unit: 'cm' },
+            delsvar: [
+                { value: 4, unit: 'cm', etikett: '$AE$' },
+                { value: 21, unit: 'cm', etikett: '$EB$' },
+            ],
+            solution: `Vi kallar $AE = x$ cm. Hela kordan är 25 cm, så $EB = (25 - x)$ cm. Kordasatsen, $a \\cdot b = c \\cdot d$, ger
+
+$$ x(25 - x) = 6 \\cdot 14 $$
+
+$$ 25x - x^2 = 84 $$
+
+Vi samlar alla termer i högerledet genom att addera $x^2$ och subtrahera $25x$ i båda led:
+
+$$ 0 = x^2 - 25x + 84 $$
+
+*pq*-formeln med $p = -25$ och $q = 84$:
+
+$$ x = \\frac{25}{2} \\pm \\sqrt{\\left(\\frac{25}{2}\\right)^2 - 84} = 12{,}5 \\pm \\sqrt{156{,}25 - 84} = 12{,}5 \\pm \\sqrt{72{,}25} = 12{,}5 \\pm 8{,}5 $$
+
+$$ x_1 = 12{,}5 - 8{,}5 = 4 \\qquad x_2 = 12{,}5 + 8{,}5 = 21 $$
+
+De två lösningarna är just de två delarna: väljer vi $AE = 4$ blir $EB = 21$, och tvärtom. $AE$ är den kortare, så $AE = 4\\ \\mathrm{cm}$ och $EB = 21\\ \\mathrm{cm}$.
+
+Kontroll: $4 + 21 = 25$ och $4 \\cdot 21 = 84 = 6 \\cdot 14$.
+
+**Svar:** $AE = 4\\ \\mathrm{cm}$ och $EB = 21\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 2,
+            question: `Vilken av fyrhörningarna kan vara inskriven i en cirkel?`,
+            choices: [
+                `En parallellogram med vinklarna 70° och 110°`,
+                `En fyrhörning med vinklarna 70°, 100°, 120° och 70°, i den ordningen`,
+                `En romb med vinklarna 60° och 120°`,
+                `En rektangel`,
+            ],
+            correct: 3,
+            solution: `I en inskriven fyrhörning är summan av motstående vinklar 180°. En fyrhörning där det inte gäller kan alltså inte vara inskriven.
+
+- **Parallellogrammen:** motstående vinklar är lika stora, så två motstående vinklar är 70° och 70°. Summan är 140°, inte 180°.
+- **Fyrhörningen 70°, 100°, 120°, 70°:** det första och det tredje hörnet står mitt emot varandra, och $70° + 120° = 190°$, inte 180°.
+- **Romben:** en romb är en parallellogram, så motstående vinklar är 60° och 60°, med summan 120°.
+- **Rektangeln:** alla vinklar är 90°, och $90° + 90° = 180°$ för båda paren. Diagonalerna är lika långa och delar varandra mitt itu, så skärningspunkten ligger lika långt från alla fyra hörn. En cirkel med den punkten som medelpunkt går därför genom alla hörnen.
+
+**Svar:** En rektangel`,
+        },
+        {
+            level: 3,
+            question: `Ett cirkulärt rör har innerdiametern 50 cm. Figuren visar ett tvärsnitt av röret när det delvis är fyllt med vatten.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="20 14 232 182" width="367" height="288" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tvärsnitt av ett cirkulärt rör som delvis är fyllt med vatten. Vattnet är 10 centimeter djupt, och vattenytan har bredden b."><path d="M 42,156 A 85 85 0 0 0 178,156 Z" fill="#cfe0f2" stroke="none"/><circle cx="110" cy="105" r="85" fill="none" stroke="#1f2530" stroke-width="2.2"/><line x1="42" y1="156" x2="178" y2="156" stroke="#2f6db5" stroke-width="1.6"/><line x1="181" y1="156" x2="216" y2="156" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="113" y1="190" x2="216" y2="190" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="211" y1="163" x2="211" y2="183" stroke="#1f2530" stroke-width="1"/><polygon points="211,156 207.5,163 214.5,163" fill="#1f2530"/><polygon points="211,190 207.5,183 214.5,183" fill="#1f2530"/><text x="217" y="177" font-size="12" text-anchor="start" fill="#1f2530">10 cm</text><text x="110" y="150" font-size="12" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text></svg>
+
+a) Vattnet är 10 cm djupt. Hur bred är vattenytan $b$?<br>b) Vattennivån ändras så att vattenytan blir 48 cm bred. Hur djupt kan vattnet då vara? Undersök alla möjligheter. Svara i cm.`,
+            answer: { value: 40, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 40, unit: 'cm', etikett: 'bredden $b$' },
+                { del: 'b', values: [18, 32], unit: 'cm', etikett: 'djupet' },
+            ],
+            solution: `Vattenytan är en korda i cirkeln. Nyckeln är att dra den lodräta diametern genom rörets lägsta punkt. Den står vinkelrätt mot vattenytan och delar den mitt itu, eftersom figuren är symmetrisk kring diametern. Då har vi två kordor som skär varandra, och kordasatsen kan användas.
+
+**a)** Diametern delas av vattenytan i delarna 10 cm (under ytan) och $50 - 10 = 40$ cm (ovanför ytan). Vattenytan delas i två lika delar $\\dfrac{b}{2}$. Kordasatsen, $a \\cdot b = c \\cdot d$, ger
+
+$$ \\frac{b}{2} \\cdot \\frac{b}{2} = 10 \\cdot 40 $$
+
+$$ \\left(\\frac{b}{2}\\right)^2 = 400 $$
+
+$$ \\frac{b}{2} = \\pm \\sqrt{400} = \\pm 20 $$
+
+En längd är positiv, så $\\dfrac{b}{2} = 20$ och
+
+$$ b = 2 \\cdot 20 = 40 $$
+
+Rimligt: ytan är smalare än diametern 50 cm, eftersom vattnet står under medelpunkten.
+
+**Svar:** 40 cm
+
+**b)** Vi kallar djupet $h$ cm. Diametern delas då i delarna $h$ och $50 - h$, och vattenytan i två delar på $\\dfrac{48}{2} = 24$ cm. Kordasatsen ger
+
+$$ h(50 - h) = 24 \\cdot 24 $$
+
+$$ 50h - h^2 = 576 $$
+
+Vi adderar $h^2$ och subtraherar $50h$ i båda led:
+
+$$ 0 = h^2 - 50h + 576 $$
+
+*pq*-formeln med $p = -50$ och $q = 576$:
+
+$$ h = 25 \\pm \\sqrt{25^2 - 576} = 25 \\pm \\sqrt{625 - 576} = 25 \\pm \\sqrt{49} = 25 \\pm 7 $$
+
+$$ h_1 = 25 - 7 = 18 \\qquad h_2 = 25 + 7 = 32 $$
+
+Båda lösningarna ligger mellan 0 och 50 cm och fungerar: en korda med bredden 48 cm finns på två nivåer, symmetriskt 7 cm under och 7 cm över medelpunkten. Med djupet 18 cm står vattnet under medelpunkten, med djupet 32 cm över den.
+
+**Svar:** 18 cm eller 32 cm`,
+        },
+        {
+            level: 3,
+            question: `En valvbåge har formen av en cirkelbåge. Spännvidden mellan bågens fötter är $s$ och bågens höjd mitt på är $h$.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 44 260 118" width="380" height="172" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En valvbåge formad som en cirkelbåge. Spännvidden mellan bågens fötter är s och bågens höjd mitt på är h."><rect x="6" y="110" width="248" height="8" fill="#d9cfbd" stroke="#1f2530" stroke-width="1"/><path d="M 20,110 A 136 136 0 0 1 240,110" fill="none" stroke="#1f2530" stroke-width="2"/><line x1="20" y1="110" x2="240" y2="110" stroke="#1f2530" stroke-width="1" stroke-dasharray="5 4"/><line x1="130" y1="110" x2="130" y2="54" stroke="#1f2530" stroke-width="1" stroke-dasharray="5 4"/><line x1="144" y1="61" x2="144" y2="103" stroke="#1f2530" stroke-width="1"/><polygon points="144,54 140.5,61 147.5,61" fill="#1f2530"/><polygon points="144,110 140.5,103 147.5,103" fill="#1f2530"/><line x1="130" y1="54" x2="148" y2="54" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3"/><text x="150" y="86" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">h</tspan></text><line x1="20" y1="119" x2="20" y2="141" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="240" y1="119" x2="240" y2="141" stroke="#1f2530" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="27" y1="136" x2="233" y2="136" stroke="#1f2530" stroke-width="1"/><polygon points="20,136 27,132.5 27,139.5" fill="#1f2530"/><polygon points="240,136 233,132.5 233,139.5" fill="#1f2530"/><text x="130" y="152" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">s</tspan></text></svg>
+
+a) Visa att cirkelns radie är $r = \\dfrac{s^2 + 4h^2}{8h}$.<br>b) En gammal stenbro har ett valv med spännvidden 40 m och höjden 8,0 m. Bestäm radien i den cirkel som valvet är en del av. Svara i meter.`,
+            answer: { value: 29, unit: 'm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 29, unit: 'm', etikett: 'radien' },
+            ],
+            solution: `**a)** Vi fullbordar cirkeln och drar diametern genom bågens högsta punkt. Den är lodrät, står vinkelrätt mot sträckan mellan fötterna och delar den mitt itu på grund av symmetrin. Sträckan mellan fötterna och diametern är två kordor som skär varandra.
+
+- Sträckan mellan fötterna delas i två delar på $\\dfrac{s}{2}$.
+- Diametern, som är $2r$ lång, delas i delarna $h$ (ovanför) och $2r - h$ (nedanför).
+
+Kordasatsen, $a \\cdot b = c \\cdot d$, ger
+
+$$ \\frac{s}{2} \\cdot \\frac{s}{2} = h(2r - h) $$
+
+$$ \\frac{s^2}{4} = 2rh - h^2 $$
+
+Vi adderar $h^2$ i båda led:
+
+$$ \\frac{s^2}{4} + h^2 = 2rh $$
+
+Vi dividerar båda led med $2h$ (som är positivt):
+
+$$ r = \\frac{\\dfrac{s^2}{4} + h^2}{2h} $$
+
+Vi förlänger bråket med 4:
+
+$$ r = \\frac{s^2 + 4h^2}{8h} $$
+
+vilket skulle visas.
+
+**b)** Insättning av $s = 40$ och $h = 8{,}0$ i formeln från a), $r = \\dfrac{s^2 + 4h^2}{8h}$:
+
+$$ r = \\frac{40^2 + 4 \\cdot 8{,}0^2}{8 \\cdot 8{,}0} = \\frac{1\\,600 + 256}{64} = \\frac{1\\,856}{64} = 29 $$
+
+Rimlighet: valvet är flackt (8 m högt på 40 m spännvidd), så det är en liten del av en stor cirkel. Radien 29 m är större än halva spännvidden, 20 m, som det ska vara när valvet är lägre än en halvcirkel.
+
+**Svar:** 29 m`,
+        },
+        {
+            level: 3,
+            question: `Punkten $P$ ligger inuti en cirkel med radien $r$, på avståndet $d$ från cirkelns medelpunkt $M$.<br>a) Visa att för **varje** korda genom $P$ gäller att produkten av kordans två delar är $r^2 - d^2$.<br>b) Låt $r = 13\\ \\mathrm{cm}$ och $d = 5{,}0\\ \\mathrm{cm}$. En korda genom $P$ har en del som är 9,0 cm. Hur lång är hela kordan? Svara i cm.<br>c) Med samma cirkel och punkt: kan en korda genom $P$ ha en del som är 3,0 cm lång? Motivera.`,
+            answer: { value: 25, unit: 'cm' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 25, unit: 'cm', etikett: 'kordans längd' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Antag först att $P$ inte är medelpunkten. Vi drar diametern genom $P$, alltså den korda som går genom både $M$ och $P$. Längs diametern är det $r - d$ från $P$ till cirkeln åt det håll som vänder bort från $M$, och $r + d$ åt det håll som går genom $M$.
+
+Låt en godtycklig korda genom $P$ ha delarna $a$ och $b$. Kordan och diametern är två kordor som skär varandra i $P$, så kordasatsen ger
+
+$$ a \\cdot b = (r - d)(r + d) $$
+
+Konjugatregeln ger
+
+$$ a \\cdot b = r^2 - d^2 $$
+
+Om $P = M$ är $d = 0$. Då är varje korda genom $P$ en diameter med delarna $r$ och $r$, och $a \\cdot b = r^2 = r^2 - 0^2$. Sambandet gäller alltså för varje korda genom $P$, vilket skulle visas.
+
+**b)** Produkten av delarna är
+
+$$ r^2 - d^2 = 13^2 - 5{,}0^2 = 169 - 25 = 144 $$
+
+Den andra delen $b$ ges av
+
+$$ 9{,}0 \\cdot b = 144 $$
+
+$$ b = \\frac{144}{9{,}0} = 16 $$
+
+Hela kordan är $9{,}0 + 16 = 25$ cm. Rimligt: den är kortare än diametern 26 cm.
+
+**Svar:** 25 cm
+
+**c)** Om en del vore 3,0 cm skulle den andra delen vara
+
+$$ b = \\frac{144}{3{,}0} = 48 $$
+
+Kordan skulle då bli $3{,}0 + 48 = 51$ cm lång. Men ingen korda kan vara längre än diametern, $2 \\cdot 13 = 26$ cm. Mer allmänt kan ingen del vara kortare än avståndet från $P$ till cirkelns närmaste punkt, som ligger på diametern genom $P$: $r - d = 13 - 5{,}0 = 8{,}0$ cm.
+
+**Svar:** Nej. Den andra delen skulle bli 48 cm och kordan 51 cm, längre än diametern 26 cm. Ingen del kan vara kortare än 8,0 cm.`,
+        },
+        {
+            level: 3,
+            question: `Fyrhörningen $ABCD$ är inskriven i en cirkel, och sidan $AB$ är parallell med sidan $DC$. En sådan fyrhörning kallas parallelltrapets.
+
+<svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="14 16 172 160" width="272" height="253" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En cirkel med en inskriven fyrhörning ABCD där sidan AB är parallell med sidan DC."><circle cx="100" cy="95" r="70" fill="none" stroke="#1f2530" stroke-width="1.6"/><polygon points="34.6,120 165.4,120 157.4,55 42.6,55" fill="none" stroke="#1f2530" stroke-width="1.4"/><path d="M 96,116 L 101,120 L 96,124" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M 96,51 L 101,55 L 96,59" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="28.6" y="132" font-size="12" text-anchor="end" fill="#1f2530">A</text><text x="171.4" y="132" font-size="12" text-anchor="start" fill="#1f2530">B</text><text x="162.4" y="49" font-size="12" text-anchor="start" fill="#1f2530">C</text><text x="37.6" y="49" font-size="12" text-anchor="end" fill="#1f2530">D</text></svg>
+
+a) Visa att vinkeln vid $A$ är lika stor som vinkeln vid $B$.<br>b) Visa att sidorna $AD$ och $BC$ är lika långa, alltså att trapetset är likbent.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Vi skriver $\\angle A$, $\\angle B$, $\\angle C$ och $\\angle D$ för fyrhörningens vinklar.
+
+**a)** Sidan $AD$ skär de parallella linjerna $AB$ och $DC$. Vinklarna vid $A$ och $D$ ligger på samma sida om $AD$, mellan de parallella linjerna, och är därför tillsammans 180°:
+
+$$ \\angle A + \\angle D = 180° \\tag{1} $$
+
+Fyrhörningen är inskriven, och $B$ står mitt emot $D$:
+
+$$ \\angle B + \\angle D = 180° \\tag{2} $$
+
+Ur (1) fås $\\angle A = 180° - \\angle D$ och ur (2) $\\angle B = 180° - \\angle D$. Alltså är
+
+$$ \\angle A = \\angle B $$
+
+På samma sätt, med sidan $BC$ och paret $A$, $C$, är $\\angle C = \\angle D$.
+
+**b)** Låt $h$ vara avståndet mellan de parallella linjerna $AB$ och $DC$. Vi delar upp i tre fall efter hur stor $\\angle A$ är.
+
+*Fall 1, $\\angle A < 90°$.* Då är också $\\angle B = \\angle A < 90°$. Vi drar höjderna från $D$ och $C$ ned mot linjen $AB$. Det bildas två rätvinkliga trianglar, med hypotenusorna $AD$ och $BC$, där den vinkelräta kateten är $h$ och vinkeln vid $A$ respektive $B$ står mot den kateten. Sinus för en vinkel är motstående katet genom hypotenusan:
+
+$$ \\sin \\angle A = \\frac{h}{AD} \\qquad \\sin \\angle B = \\frac{h}{BC} $$
+
+Vi löser ut sidorna:
+
+$$ AD = \\frac{h}{\\sin \\angle A} \\qquad BC = \\frac{h}{\\sin \\angle B} $$
+
+Eftersom $\\angle A = \\angle B$ enligt a) är högerleden lika, så $AD = BC$.
+
+*Fall 2, $\\angle A > 90°$.* Enligt (1) är då $\\angle D = 180° - \\angle A < 90°$, och enligt a) är $\\angle C = \\angle D$. Samma resonemang med höjderna från $A$ och $B$ mot linjen $DC$ ger
+
+$$ AD = \\frac{h}{\\sin \\angle D} = \\frac{h}{\\sin \\angle C} = BC $$
+
+*Fall 3, $\\angle A = 90°$.* Då är $\\angle B = 90°$ och enligt (1) och (2) även $\\angle C = \\angle D = 90°$. Fyrhörningen är en rektangel, och där är $AD$ och $BC$ motstående sidor, alltså lika långa.
+
+I alla tre fallen är $AD = BC$, vilket skulle visas.
+
+**Svar:** Ett parallelltrapets som är inskrivet i en cirkel är alltid likbent: vinklarna vid $A$ och $B$ är lika stora och $AD = BC$.`,
+        },
+        {
+            level: 3,
+            question: `Två lika långa kordor skär varandra. Visa att de två delarna av den ena kordan är lika långa som de två delarna av den andra kordan.`,
+            solution: `Låt den ena kordan ha delarna $a$ och $b$, och den andra delarna $c$ och $d$. Båda kordorna har längden $L$, och vi inför $P$ för produkten av delarna:
+
+$$ a + b = L \\qquad c + d = L \\tag{1} $$
+
+$$ a \\cdot b = c \\cdot d = P \\tag{2} $$
+
+där (2) är kordasatsen.
+
+Vi bildar andragradsekvationen
+
+$$ t^2 - Lt + P = 0 \\tag{3} $$
+
+För $t = a$, med $b = L - a$ från (1) och $P = a \\cdot b$ från (2), blir vänsterledet i (3), $t^2 - Lt + P$,
+
+$$ a^2 - (a + b) \\cdot a + ab = a^2 - a^2 - ab + ab = 0 $$
+
+Alltså är $a$ en lösning till (3). På samma sätt, med $a$ och $b$ ombytta, är $b$ en lösning. Ekvationen är densamma om vi utgår från $c$ och $d$, eftersom $c + d = L$ och $c \\cdot d = P$ också, så även $c$ och $d$ är lösningar till (3).
+
+En andragradsekvation har högst två lösningar. Om $a \\ne b$ är lösningarna exakt $a$ och $b$, så både $c$ och $d$ är något av talen $a$ och $b$. De kan inte båda vara $a$, för då vore $c + d = 2a \\ne a + b$, och av samma skäl inte båda $b$. Alltså är den ena $a$ och den andra $b$. Om $a = b$ har (3) den enda lösningen $t = \\dfrac{L}{2}$, och då är också $c = d = \\dfrac{L}{2}$.
+
+I båda fallen har den ena kordan samma två dellängder som den andra, vilket skulle visas.
+
+**Svar:** Delarna är parvis lika långa, eftersom båda kordornas delar är lösningar till samma andragradsekvation.`,
+        },
+        {
+            level: 3,
+            question: `En cirkel skär $x$-axeln i punkterna $(-2, 0)$ och $(8, 0)$. Den skär $y$-axeln i punkten $(0, 4)$ och i ytterligare en punkt.<br>a) Bestäm koordinaterna för den andra skärningspunkten med $y$-axeln.<br>b) Bestäm cirkelns medelpunkt och radie.`,
+            answer: { value: -4, unit: '' },
+            delsvar: [
+                { del: 'a', value: -4, unit: '', etikett: '$y$-koordinat' },
+                { del: 'b', value: 3, unit: '', etikett: 'medelpunktens $x$-koordinat' },
+                { del: 'b', value: 0, unit: '', etikett: 'medelpunktens $y$-koordinat' },
+                { del: 'b', value: 5, unit: 'l.e.', etikett: 'radien' },
+            ],
+            solution: `**a)** Sträckan mellan $(-2, 0)$ och $(8, 0)$ är en korda längs $x$-axeln, och sträckan mellan $(0, 4)$ och den sökta punkten $(0, k)$ är en korda längs $y$-axeln. Origo ligger mellan $-2$ och $8$ på den första kordan, alltså inuti cirkeln, så kordorna skär varandra i origo. Den sökta punkten ligger då på andra sidan origo: $k < 0$.
+
+Delarna är 2 och 8 på $x$-axeln och 4 och $|k|$ på $y$-axeln. Kordasatsen, $a \\cdot b = c \\cdot d$, ger
+
+$$ 4 \\cdot |k| = 2 \\cdot 8 $$
+
+$$ |k| = \\frac{16}{4} = 4 $$
+
+Eftersom $k < 0$ är $k = -4$.
+
+**Svar:** $(0, -4)$
+
+**b)** Medelpunkten $(p, q)$ ligger lika långt från alla punkter på cirkeln. Lika långt till $(-2, 0)$ och $(8, 0)$ ger, med avståndsformeln i kvadrat,
+
+$$ (p + 2)^2 + q^2 = (p - 8)^2 + q^2 $$
+
+$$ p^2 + 4p + 4 = p^2 - 16p + 64 $$
+
+Vi subtraherar $p^2$ och 4 och adderar $16p$ i båda led:
+
+$$ 20p = 60 $$
+
+$$ p = 3 $$
+
+På samma sätt ger lika långt till $(0, 4)$ och $(0, -4)$
+
+$$ p^2 + (q - 4)^2 = p^2 + (q + 4)^2 $$
+
+$$ q^2 - 8q + 16 = q^2 + 8q + 16 $$
+
+$$ -16q = 0 $$
+
+$$ q = 0 $$
+
+Medelpunkten är $(3, 0)$, alltså mittpunkten på kordan längs $x$-axeln. Den kordan är därför en diameter, med längden $8 - (-2) = 10$, och radien är
+
+$$ r = \\frac{10}{2} = 5 $$
+
+Kontroll: avståndet från $(3, 0)$ till $(0, 4)$ är $\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.
+
+**Svar:** Medelpunkten är $(3, 0)$ och radien 5 l.e.`,
+        },
+        {
+            level: 3,
+            question: `Två kordor skär varandra i punkten $E$. Den ena kordan delas av $E$ i delarna 5,0 cm och 20 cm. Den andra kordan har längden $L$ cm.<br>a) Undersök vilka värden $L$ kan ha. Hur ligger $E$ på den andra kordan när $L$ är så liten som möjligt?<br>b) Bestäm den andra kordans delar när $L = 29$. Svara i cm.`,
+            answer: { value: 20, unit: 'cm' },
+            delsvar: [
+                { del: 'a', value: 20, unit: 'cm', etikett: 'minsta möjliga $L$' },
+                { del: 'b', values: [4, 25], unit: 'cm', etikett: 'delarna' },
+            ],
+            solution: `**a)** Vi kallar den ena delen av den andra kordan $x$ cm. Hela kordan är $L$ cm, så den andra delen är $(L - x)$ cm. Kordasatsen, $a \\cdot b = c \\cdot d$, ger
+
+$$ x(L - x) = 5{,}0 \\cdot 20 $$
+
+$$ Lx - x^2 = 100 $$
+
+Vi adderar $x^2$ och subtraherar $Lx$ i båda led:
+
+$$ 0 = x^2 - Lx + 100 $$
+
+*pq*-formeln med $p = -L$ och $q = 100$:
+
+$$ x = \\frac{L}{2} \\pm \\sqrt{\\left(\\frac{L}{2}\\right)^2 - 100} $$
+
+Det finns en sådan korda bara om ekvationen har reella lösningar, alltså om uttrycket under rottecknet inte är negativt:
+
+$$ \\left(\\frac{L}{2}\\right)^2 - 100 \\geq 0 $$
+
+$$ \\left(\\frac{L}{2}\\right)^2 \\geq 100 $$
+
+$L$ är en längd och alltså positiv, så vi kan dra roten ur båda led:
+
+$$ \\frac{L}{2} \\geq 10 $$
+
+$$ L \\geq 20 $$
+
+När lösningarna är reella är båda positiva: deras produkt är $q = 100 > 0$ och deras summa är $-p = L > 0$. De två lösningarna är just kordans två delar, $x$ och $L - x$.
+
+Varje längd $L \\geq 20$ går också att få. Vi väljer en linje genom $E$ och en punkt $C$ på den, på avståndet $x$ från $E$, där $x$ är en lösning till ekvationen. Genom den första kordans ändpunkter och $C$ går en cirkel, eftersom tre punkter som inte ligger på en rät linje alltid har en cirkel genom sig. Cirkeln skär linjen en gång till i en punkt $D$, och kordasatsen ger $ED = \\dfrac{100}{x} = L - x$. Kordan $CD$ är alltså $L$ cm.
+
+När $L = 20$ är uttrycket under rottecknet 0 och ekvationen har bara lösningen
+
+$$ x = \\frac{20}{2} = 10 $$
+
+Båda delarna är då 10 cm, så $E$ ligger mitt på den andra kordan.
+
+**Svar:** $L \\geq 20$. När $L = 20$ ligger $E$ mitt på kordan, som då delas i två delar på 10 cm.
+
+**b)** Insättning av $L = 29$ i $x = \\dfrac{L}{2} \\pm \\sqrt{\\left(\\frac{L}{2}\\right)^2 - 100}$ ger
+
+$$ x = 14{,}5 \\pm \\sqrt{14{,}5^2 - 100} = 14{,}5 \\pm \\sqrt{210{,}25 - 100} = 14{,}5 \\pm \\sqrt{110{,}25} = 14{,}5 \\pm 10{,}5 $$
+
+$$ x_1 = 14{,}5 - 10{,}5 = 4 \\qquad x_2 = 14{,}5 + 10{,}5 = 25 $$
+
+Kontroll: $4 + 25 = 29$ och $4 \\cdot 25 = 100 = 5{,}0 \\cdot 20$.
+
+**Svar:** 4,0 cm och 25 cm`,
         },
     ],
 

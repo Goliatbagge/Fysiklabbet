@@ -1,0 +1,30 @@
+03:15:05  [idag] === Nyhetsjobb: start (2026-12-01) ===
+03:15:17  [idag] Dagens nyhet finns (förberedd i går).
+03:15:17  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:04  [imorgon] === Nyhetsjobb: start (2026-12-01) ===
+03:20:05  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:29:16  [idag] Artikeln för 2026-12-02 är skriven, granskad, godkänd och committad på grenen `nyhetsjobb` (`e92fac14`). Jag har inte pushat och inte skickat något mejl.
+03:29:16  [idag] 
+03:29:16  [idag] **Artikeln:** "En millimeters snabb glidning kan räcka för att göra isen riktigt hal" (`2026-12-02-isen-som-blir-halare`), kategori Termodynamik.
+03:29:16  [idag] - **Studien:** Bore, Persson och Sveinsson, "Why Ice Is So Slippery", Phys. Rev. Lett. 137, 216201 (18 november 2026). Den är granskad och öppen. Jag läste hela förtrycket på arXiv, med metoddel och tilläggsmaterial.
+03:29:17  [idag] - **Resultatet:** isen har ett tunt vätskeliknande skikt på ytan redan innan något glider. Det är värmen från friktionen som gör skiktet tjockare och mer lättflytande, efter ungefär en millimeters glidning i mer än 0,1 m/s.
+03:29:17  [idag] - **Varför den valdes:** den passar vintern och knyter an till friktion, värme och fasövergångar. Gårdagens artikel handlar om astronomi, och mekanik har redan varit uppe tre gånger på en vecka, därav kategorin Termodynamik. Brevteasern om proteindropparna rörde jag inte; den får inte publiceras förrän brevet 2026-12-06 gått ut.
+03:29:17  [idag] - **Bilder:** två fria foton från Wikimedia Commons. Huvudbilden visar curling vid ungdoms-OS i Lillehammer 2016 (CC BY 2.0), brödtextbilden curlingstenar (CC BY-SA 2.0). Ingen AI-bild.
+03:29:17  [idag] - **Övrigt:** rutan "Prova själv" länkar till simuleringen Friktion, som har underlagen is mot is och stål mot is. Två nya ordlisteuppslag: förmältning och molekyldynamik.
+03:29:17  [idag] 
+03:29:17  [idag] **Granskningen:** både utgivaren och fysikgranskaren svarade först "rätta först". Den viktigaste rättningen var att millimetercitatet kom från Henrik Sveinsson, inte från Sigbjørn Bore som jag först skrev. Det kontrollerade jag mot Phys.org-texten. Rubriken fick också med fartvillkoret ("snabb glidning … kan räcka"). Alla rättningar är införda, och båda godkände den nya versionen. Efter godkännandet strök jag ett dubbelt "därför" i molekyldynamik-uppslaget, en ren språkändring som båda granskarna själva föreslog.
+03:29:17  [idag] 
+03:29:17  [idag] **Verifierare:** `verify-navigation.js` och `verify-begrepp.js` är gröna, och `build-nyheter-og.js` är körd. `verify-sprak.js` ger tre fel, men de ligger i äldre artiklar och inte i den nya. Jag hoppade över skärmdumpen av den renderade artikeln som nyhetsagentens instruktion ber om, så renderingen är bara kontrollerad i källan.
+03:29:17  [idag] 
+03:29:17  [idag] **Committat:** artikeln, ordlistan, feed, sitemap, de två bilderna, den nya delningssidan och loggarna (`publicerat.md`, `ko.md`, `granskningar.md`). I kön ligger tre nya uppslag, bland dem en elektronisk Teslaventil. Bygget skrev om de gamla delningssidorna och några i18n-filer, men bara radsluten ändrades. De gamla delningssidorna står kvar som ändrade och ocommittade i arbetskatalogen; jobbet återställer den före nästa körning.
+03:29:17  [idag] Claude avslutade med kod 0
+03:29:18  [idag] Kastar 176 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:29:26  [idag] Pushat till main.
+03:29:26  [idag] Artikel 2026-12-02 pushad: 2026-12-02-isen-som-blir-halare
+03:30:57  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-02-isen-som-blir-halare
+03:30:57  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-02).
+03:30:57  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:34:15  [idag] Mejlet är skickat till [ägaren] med meddelande-id `1a22f73cfc5f37e0`, och kvittofilen är skriven.
+03:34:17  [idag] Claude avslutade med kod 0
+03:34:17  [idag] Mejlet till ägaren är skickat.
+03:34:17  [idag] === Nyhetsjobb: slut ===

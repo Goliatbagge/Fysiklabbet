@@ -2343,6 +2343,28 @@ details.lab-forklaring.block-mal,
     align-items: baseline;
     gap: 16px;
 }
+/* "Fördjupning" i sammanfattningsrutans rubrikrad (markeraFordjupning i
+   katalog.html/avsnitt.html). Samma pill som i sammanfattningar.html. */
+.lab-block-title.har-markning {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+.lab-markning {
+    flex: none;
+    color: var(--lab-accent, #c2410c);
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: 0.2em 0.9em;
+    /* Negativ marginal: pillret får inte göra rubrikraden högre, annars
+       ändras sammanfattnings-slidens mått i presentationsläget. */
+    margin: -0.3em 0;
+    line-height: inherit;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+}
 .lab-niva {
     flex: none;
     font-weight: 400;

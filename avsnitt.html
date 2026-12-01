@@ -810,6 +810,19 @@
             );
         }
 
+        // Fördjupningsavsnitt (fordjupning: true i katalogen, de som får en
+        // asterisk i avsnittslistan) märks också i sin ::: sammanfattning:
+        // etiketten "Fördjupning" i rutans rubrikrad, så att den syns i
+        // teorivyn, på fliken Sammanfattning och på sista bilden i
+        // presentationsläget. Samma etikett som i sammanfattningar.html.
+        function markeraFordjupning(html, arFordjupning) {
+            if (!arFordjupning || !html) return html;
+            return html.replace(
+                /(<div class="lab-block lab-block-sammanfattning"[^>]*>\s*<div class="lab-block-title)(">)([\s\S]*?)(<\/div>)/,
+                (m, a, b, titel, slut) => a + ' har-markning' + b + '<span>' + titel + '</span>' +
+                    '<span class="lab-markning">Fördjupning</span>' + slut);
+        }
+
         function Article({ id }) {
             const meta = findSection(id);
             const raw = TEORI[id];
@@ -822,7 +835,8 @@
                 let processed = preprocessSuperscripts(md);
                 processed = preprocessSubproblems(processed);
                 processed = preprocessBlocks(processed);
-                const html = restoreMath(marked.parse(processed), tokens);
+                const html = markeraFordjupning(restoreMath(marked.parse(processed), tokens),
+                    !!(meta && (meta.fordjupning || meta.overkurs)));
                 return { fm, html };
             }, [raw]);
 

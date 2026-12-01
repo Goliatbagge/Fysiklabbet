@@ -667,6 +667,23 @@
             },
         });
 
+        // Fördjupningsavsnitt (fordjupning: true i katalogen, de som får en
+        // asterisk i avsnittslistan) märks också i sin ::: sammanfattning:
+        // etiketten "Fördjupning" i rutans rubrikrad, så att den syns i
+        // teorivyn, på fliken Sammanfattning och på sista bilden i
+        // presentationsläget. Samma etikett som i sammanfattningar.html.
+        function markeraFordjupning(html, arFordjupning) {
+            if (!arFordjupning || !html) return html;
+            return html.replace(
+                /(<div class="lab-block lab-block-sammanfattning"[^>]*>\s*<div class="lab-block-title)(">)([\s\S]*?)(<\/div>)/,
+                (m, a, b, titel, slut) => a + ' har-markning' + b + '<span>' + titel + '</span>' +
+                    '<span class="lab-markning">Fördjupning</span>' + slut);
+        }
+
+        function arFordjupningsavsnitt(id) {
+            return KF.some(s => courseCode(s.course) + '-' + s.num === id && (s.fordjupning || s.overkurs));
+        }
+
         // Kurskod för id/hash — 'Fysik nivå 1' → 'fy1', 'Matematik nivå 1c' → 'ma1c'
         function courseCode(courseName) {
             if (courseName === 'Fysik nivå 1') return 'fy1';
@@ -1475,7 +1492,7 @@
                 let processed = preprocessSuperscripts(md);
                 processed = preprocessSubproblems(processed);
                 processed = preprocessBlocks(processed);
-                return restoreMath(marked.parse(processed), tokens);
+                return markeraFordjupning(restoreMath(marked.parse(processed), tokens), arFordjupningsavsnitt(id));
             }, [id, del]);
             useEffect(() => {
                 if (!ref.current || !html) return;
@@ -2148,7 +2165,7 @@
                 let processed = preprocessSuperscripts(md);
                 processed = preprocessSubproblems(processed);
                 processed = preprocessBlocks(processed);
-                return restoreMath(marked.parse(processed), tokens);
+                return markeraFordjupning(restoreMath(marked.parse(processed), tokens), arFordjupningsavsnitt(id));
             }, [id]);
 
             // Pennlösningen stegas INUTI sitt presentationssteg: är det

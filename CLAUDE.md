@@ -1049,7 +1049,7 @@ tagits bort eller lagts till). Sidorna (`katalog.html`) speglar teori,
   göras i ma1b-versionen (en kommentar i filerna påminner).
 - **Skillnaderna mot 1c** (styrs helt av `MA1B_SPEC`): kapitel 6
   (Trigonometri + vektorer) och 1c-avsnitten 4.6 (Parallella och
-  vertikala linjer samt allmän form) och 4.7 (Vinkelräta linjer, överkurs)
+  vertikala linjer samt allmän form) och 4.7 (Vinkelräta linjer, fördjupning)
   ingår inte; 3.4 KPI och index samt
   5.1 Tolka och granska tabeller och diagram är egna 1b-avsnitt;
   efterföljande avsnitt är omnumrerade.

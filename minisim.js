@@ -12366,7 +12366,7 @@
     // ══════════════════════════════════════════════════════════════════════
     //  typ: vinkelrata
     // ══════════════════════════════════════════════════════════════════════
-    // ma1c-4.7 (Vinkelräta linjer, överkurs): en blå linje genom punkten
+    // ma1c-4.7 (Vinkelräta linjer, fördjupning): en blå linje genom punkten
     // P = (3, 2) med lutningstrappan 1 steg åt höger och k₁ steg upp. Samma
     // trappa vriden ett kvarts varv moturs kring P ligger på den gröna,
     // vinkelräta linjen: 1 steg upp och k₁ steg åt vänster, så att

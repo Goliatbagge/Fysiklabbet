@@ -9,8 +9,8 @@ section: '4.7'
 
 # Vinkelräta linjer
 
-::: härledning "Överkurs"
-Det här avsnittet är **överkurs**. Vinkelräta linjer ingår inte i det
+::: härledning "Fördjupning"
+Det här avsnittet är en **fördjupning**. Vinkelräta linjer ingår inte i det
 centrala innehållet för Matematik nivå 1c, men allt bygger på sådant du
 redan kan: *k*-värdet och lutningstrappan. Sambandet kommer tillbaka i
 senare kurser, där man bland annat söker den linje som står vinkelrätt mot

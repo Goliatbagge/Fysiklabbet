@@ -153,11 +153,6 @@
 .su-niva-1 input { accent-color: #4a8757; }
 .su-niva-2 input { accent-color: #a85a1a; }
 .su-niva-3 input { accent-color: var(--lab-accent); }
-.su-antalrad { display: flex; align-items: center; gap: 10px; font-size: 15px; }
-.su-antalrad select {
-    font: inherit; color: var(--lab-ink); background: var(--lab-bg-panel);
-    border: 1px solid var(--lab-line-strong); border-radius: 3px; padding: 5px 6px;
-}
 .su-summa { font-family: var(--lab-font-mono); font-size: 12px; color: var(--lab-ink-muted); margin: 14px 0 10px; }
 .su-slumpa {
     width: 100%;
@@ -374,21 +369,10 @@
         <ul class="su-lista" id="nivaer"></ul>
       </section>
       <section class="su-steg">
-        <label class="su-antalrad">Antal uppgifter
-          <select id="antal">
-            <option value="1">1</option>
-            <option value="3">3</option>
-            <option value="5">5</option>
-            <option value="10">10</option>
-            <option value="15">15</option>
-            <option value="20">20</option>
-            <option value="30">30</option>
-          </select>
-        </label>
         <p class="su-summa" id="summa"></p>
         <button type="button" class="su-slumpa" id="slumpa">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
-          Slumpa uppgifter
+          Slumpa uppgift
         </button>
       </section>
     </aside>
@@ -415,7 +399,7 @@
       <li><b>Välj kurs.</b> Byt mellan matematik och fysik överst om du behöver.</li>
       <li><b>Kryssa i kapitel.</b> Välj ett kapitel eller flera, till exempel alla kapitel som ingår i nästa prov.</li>
       <li><b>Kryssa i svårighetsgrad:</b> Grund, Mellan, Avancerad eller flera av dem.</li>
-      <li><b>Välj hur många uppgifter du vill ha</b> och tryck på Slumpa uppgifter.</li>
+      <li><b>Tryck på Slumpa uppgift.</b> Du får en uppgift i taget, och en ny när du trycker igen.</li>
       <li><b>Räkna och kontrollera.</b> Skriv in ditt svar och tryck på Kontrollera, eller öppna svaret och lösningsförslaget. Är en uppgift inte rätt för dig byter du ut den mot en annan.</li>
     </ol>
 
@@ -435,7 +419,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <!-- Öka numret när skriptet ändras: GitHub Pages låter webbläsaren spara
      filerna i tio minuter. -->
-<script src="slumpa-uppgifter.js?v=202611301830"></script>
+<script src="slumpa-uppgifter.js?v=202612011200"></script>
 <script>document.write('<scr' + 'ipt src="feedback.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
 <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"

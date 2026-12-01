@@ -13,10 +13,10 @@
 //   2. Rättning: checkAnswer och delsvar, kopierade från katalog.html.
 //      Olikhetssvar och pennlösningar finns bara i avsnittet; kortet
 //      länkar dit.
-//   3. Valet: kurs → kapitel → svårighetsgrad → antal, och slumpningen.
+//   3. Valet: kurs → kapitel → svårighetsgrad, och slumpningen (alltid en uppgift).
 //
 // Adressen speglar valet och, när uppgifter slumpats, exakt vilka:
-//   ?amne=matematik&kurs=ma1c&kap=4,5&niva=g,m&antal=5&u=ma1c-4.2-g1,…
+//   ?amne=matematik&kurs=ma1c&kap=4,5&niva=g,m&u=ma1c-4.2-g1,…
 // En delad länk visar alltså samma uppgifter i samma ordning. Senaste
 // valet sparas dessutom i localStorage (slumpaUppgifter.v1) som en
 // bekvämlighet; adressen vinner alltid.
@@ -300,7 +300,7 @@
     const $ = (id) => document.getElementById(id);
     const kursAv = (kod) => BANK.kurser.find(k => k.kod === kod);
 
-    const state = { amne: 'ma', kurs: null, kap: [], nivaer: [1, 2, 3], antal: 5 };
+    const state = { amne: 'ma', kurs: null, kap: [], nivaer: [1, 2, 3] };
     let visade = [];          // uppgiftsposter i visningsordning
     let kortNr = 0;           // unikt nummer per kort (radioknapparnas namn)
 
@@ -424,7 +424,7 @@
     function slumpa() {
         const pool = urval(state.kap, state.nivaer);
         if (!pool.length) return;
-        visade = blanda(pool).slice(0, state.antal);
+        visade = blanda(pool).slice(0, 1);
         ritaUppgifter(true);
         spara();
         const forsta = $('uppgifter').querySelector('.su-kort');
@@ -625,7 +625,6 @@
         if (state.kurs) p.set('kurs', state.kurs);
         if (state.kap.length) p.set('kap', state.kap.join(','));
         p.set('niva', state.nivaer.map(n => NIVA_BOKSTAV[n]).join(','));
-        p.set('antal', String(state.antal));
         if (medUppgifter && visade.length) p.set('u', visade.map(u => u.id).join(','));
         return location.pathname + '?' + p.toString().replace(/%2C/g, ',');
     }
@@ -663,14 +662,6 @@
             if (n.length) state.nivaer = n;
         }
         if (!Array.isArray(state.nivaer) || !state.nivaer.length) state.nivaer = [1, 2, 3];
-        const antal = parseInt(p.get('antal'), 10);
-        if (antal > 0 && antal <= 50) state.antal = antal;
-        if (![...$('antal').options].some(o => o.value === String(state.antal))) {
-            const o = document.createElement('option');
-            o.value = String(state.antal); o.textContent = String(state.antal);
-            $('antal').appendChild(o);
-        }
-        $('antal').value = String(state.antal);
         // Delad länk med uppgifter: visa exakt dem, i samma ordning.
         if (p.has('u')) {
             visade = p.get('u').split(',').map(id => BANK.perId[id.trim()]).filter(Boolean);
@@ -722,7 +713,6 @@
         state.nivaer = [...$('nivaer').querySelectorAll('input:checked')].map(i => Number(i.value));
         ritaKapitel(); ritaSumma();
     });
-    $('antal').onchange = () => { state.antal = parseInt($('antal').value, 10) || 5; };
     $('slumpa').onclick = slumpa;
     $('slumpaNya').onclick = slumpa;
     $('skrivUt').onclick = () => window.print();

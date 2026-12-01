@@ -77,6 +77,9 @@ jobs:
       - name: Kontrollera feed.xml, sitemap.xml och delningssidor
         run: node .claude/verify-sitemap.js
 
+      - name: Kontrollera att nyheternas formler sätts med KaTeX
+        run: node .claude/verify-nyheter-matte.js
+
   # ── Schema och manuell start: laga vid drift ─────────────────────────────
   lag-i-takt:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

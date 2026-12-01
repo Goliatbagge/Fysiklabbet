@@ -1562,9 +1562,22 @@
         // gymnasiekurserna eller Fysiklabbets eget material. Rutan är till
         // för läraren som ska använda nyheten i klassrummet — inte för
         // eleven som läser artikeln.
+        //
+        // Frågorna får innehålla formler ($…$) precis som artikeltexten, och
+        // sätts därför med KaTeX här också (felet 2026-12-01: frågorna visade
+        // rå LaTeX, eftersom bara artikelkroppen gick genom renderMath).
+        // Texten HTML-escapas först, så fältet förblir ren text i övrigt.
+        // .claude/verify-nyheter-matte.js ger fel på $ i fält som ingen
+        // renderare sätter med KaTeX; lägger du till ett sådant fält här,
+        // lägg det också i MATTEFALT i verifieraren.
+        function escHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
         function LararRuta({ l }) {
             const moment = l.moment || [];
             const fragor = l.fragor || [];
+            const fragRef = React.useRef(null);
+            React.useEffect(() => { renderMath(fragRef.current); }, [l]);
             if (!moment.length && !fragor.length) return null;
             return (
                 <div className="article-larare">
@@ -1581,8 +1594,9 @@
                         </div>
                     )}
                     {fragor.length > 0 && (
-                        <ol>
-                            {fragor.map((f, i) => <li key={i}>{f}</li>)}
+                        <ol ref={fragRef}>
+                            {fragor.map((f, i) => <li key={i + ':' + f}
+                                dangerouslySetInnerHTML={{ __html: prepMath(escHtml(f)) }} />)}
                         </ol>
                     )}
                 </div>

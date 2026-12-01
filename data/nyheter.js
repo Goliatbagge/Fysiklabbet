@@ -44,6 +44,10 @@
  *               samt bild-/videoblockens `alt` och `credit`. Endast fälten
  *               `html`, faktarutans `items` och bildtexternas `caption` är
  *               HTML — där hör `&nbsp;`, `<em>` och `<sup>` hemma.
+ *               FORMLER ($…$, KaTeX) sätts i `html`, faktarutans `items`,
+ *               bildtexternas `caption` OCH i `larare.fragor` (ren text med
+ *               formler). I alla andra fält syns $…$ som rå LaTeX; kör
+ *               `node .claude/verify-nyheter-matte.js` före commit.
  *   simulering – (valfritt) { href, name, text } — "Prova själv"-ruta som
  *               renderas DIREKT EFTER artikeltexten (före ordförklaringar
  *               och källor) när nyheten tydligt knyter an till en av

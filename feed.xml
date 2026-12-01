@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Mon, 30 Nov 2026 02:30:16 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:28:29 GMT</lastBuildDate>
+    <item>
+      <title>Det svarta hålet från universums början kan ha varit en vanlig variabel stjärna</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-01-svarta-halet-som-blev-en-stjarna</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-01-svarta-halet-som-blev-en-stjarna</guid>
+      <pubDate>Tue, 01 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Astronomi</category>
+      <description>Astronomer i Australien tror att en stjärna i Stora magellanska molnet lyste starkare i en timme därför att ett osynligt svart hål, ungefär tre gånger så tungt som månen, gled förbi framför den. Två polska astronomer har gått igenom samma bilder och fler till. De ser en vanlig stjärna som ljusnar och mörknar om och om igen.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-01-svarta-halet-som-blev-en-stjarna.jpg" length="221460" type="image/jpeg"/>
+    </item>
     <item>
       <title>Ett ord skickat genom en tegelvägg med hjälp av gravitationen</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-11-30-meddelandet-genom-gravitationen</link>
@@ -177,15 +186,6 @@
       <category>Supraledning</category>
       <description>Forskare i Singapore, Italien, Storbritannien och Lettland har låtit en magnetisk kula med radien 30 mikrometer sväva över en supraledare av bly och snurrat upp den till 2,3 miljoner varv i sekunden, det högsta varvtal som uppmätts för en magnetiskt svävande rotor. Snurran bromsas nästan bara av gasen runt den, och eftersom bromsningen är proportionell mot trycket kan den användas som tryckmätare, och forskarna har gjort ett första försök att leta efter mörk materia med den.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-12-snurran-som-svavar.jpg" length="170469" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Lönnlöv från 65 år visar hur kolet från kärnvapenproven späddes ut</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-11-lonnloven-och-bombkolet</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-11-lonnloven-och-bombkolet</guid>
-      <pubDate>Wed, 11 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Kärnfysik</category>
-      <description>Sedan 1961 har forskare plockat lönnlöv på samma plats utanför Ottawa och mätt halten av den radioaktiva kolisotopen kol-14. Serien visar att halten i löven sjönk under nivån från tiden före kärnvapenproven först 2024, omkring två år efter luften, eftersom träden bygger sina nya löv delvis av kol som lagrats under tidigare år.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-11-lonnloven-och-bombkolet.jpg" length="466028" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -63,6 +63,30 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'formaltning',
+    term: 'Förmältning',
+    former: ['förmältning', 'förmältningen', 'förmältningsskikt', 'förmältningsskiktet', 'ytsmältning', 'ytsmältningen'],
+    kort: 'Att ytan på ett fast ämne, till exempel is, får ett tunt skikt som beter sig som en vätska fast temperaturen ligger under smältpunkten.',
+    relaterade: ['viskositet', 'glasovergang'],
+    body: [
+      { type: 'p', html: 'Inuti en iskristall sitter vattenmolekylerna i ett regelbundet mönster, och varje molekyl hålls på plats av sina grannar runt omkring. Längst ut på ytan saknas grannar på ena sidan. Molekylerna där sitter därför lösare och kan röra sig mer, nästan som i flytande vatten. Att ett sådant tunt, oordnat skikt bildas kallas förmältning eller ytsmältning, eftersom ytan på sätt och vis börjar smälta innan resten av isen gör det.' },
+      { type: 'p', html: 'Skiktet är mycket tunt, ofta bara några nanometer, alltså några miljondelar av en millimeter. Ju närmare smältpunkten temperaturen kommer, desto tjockare blir det. Michael Faraday föreslog redan på 1850-talet att is har ett sådant skikt. Han märkte bland annat att två isbitar som läggs mot varandra fryser ihop, även utan att man trycker dem samman. Han tänkte sig att det är vätskeskikten på ytorna som stelnar till en fog.' },
+      { type: 'p', html: 'Förmältningen är en del av förklaringen till att is är hal. Skiktet finns där redan innan något börjar glida, men en bit under smältpunkten är det för tunt och trögflytande för att smörja ordentligt. När något glider på isen bildar friktionen värme i kontaktpunkterna. Temperaturen där stiger mot smältpunkten, och skiktet blir både tjockare och mer lättflytande. Samma fenomen finns hos många andra fasta ämnen, till exempel metaller, men is är det mest kända exemplet.' }
+    ]
+  },
+  {
+    id: 'molekyldynamik',
+    term: 'Molekyldynamik',
+    former: ['molekyldynamik', 'molekyldynamiken', 'molekyldynamisk', 'molekyldynamiskt', 'molekyldynamiska', 'molekyldynamisk simulering', 'molekyldynamiska simuleringar', 'molekyldynamiksimulering', 'molekyldynamiksimuleringar'],
+    kort: 'En sorts datorsimulering där man räknar ut krafterna mellan alla atomer i ett litet stycke materia och flyttar dem steg för steg enligt Newtons rörelselagar.',
+    relaterade: ['neuralt-natverk'],
+    body: [
+      { type: 'p', html: 'Föreställ dig att du kunde se varenda atom i en droppe vatten och följa hur de knuffar och drar i varandra. Det går inte i ett mikroskop, men det går i en dator. I en molekyldynamisk simulering bestämmer man först hur stor kraft varje atom påverkas av från sina grannar. Sedan låter man alla atomer röra sig en mycket kort stund enligt Newtons andra lag, räknar ut de nya krafterna och tar nästa steg, om och om igen.' },
+      { type: 'p', html: 'Stegen måste vara extremt korta, omkring en femtosekund, alltså en miljondels miljarddels sekund, eftersom atomerna vibrerar så snabbt. Därför går det i praktiken bara att följa ett litet stycke materia, oftast tusentals till miljoner atomer, under några nanosekunder till mikrosekunder. Det räcker för att se hur is smälter, hur ett litet protein veckar sig eller vad som händer i gränsytan mellan två material som glider mot varandra, men inte för att följa en hel skridsko över en isbana.' },
+      { type: 'p', html: 'Det svåraste är att få krafterna rätt. De mest noggranna kommer ur kvantmekaniska beräkningar av elektronerna, men sådana beräkningar är för tunga för att göras i varje steg. I dag tränar forskarna därför ofta ett neuralt nätverk på ett urval kvantmekaniska beräkningar, så att nätverket lär sig att snabbt ge nästan samma krafter. Resultaten behöver jämföras med experiment, eftersom en simulering aldrig är bättre än de krafter den bygger på.' }
+    ]
+  },
+  {
     id: 'mikrolinsning',
     term: 'Mikrolinsning',
     former: ['mikrolinsning', 'mikrolinsningen', 'mikrolinsningar', 'mikrolinsningarna', 'mikrolins', 'mikrolinsen'],

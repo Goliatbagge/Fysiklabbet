@@ -15,6 +15,15 @@ Format per post:
 - **Proteindroppar driver mikropartiklar utan motor (Princeton, Sorkin och Wingreen)** **[BREVTEASER]** (nominerad 2026-11-29 när gravitationsteasern löstes in 2026-11-30: droppar av protein som knuffar mikroskopiska partiklar framåt utan någon motor, upp till 0,1 mm/s, lätt att sammanfatta; PRX är öppen, läs fulltexten före publicering) — biofysik/mjuk materia, teori och simuleringar; upp till 0,1 mm/s. Phys. Rev. X 16, 041056 (2026-11-25), DOI 10.1103/PhysRevX.16.041056, öppen (PRX). Källa (Physics Magazine): https://physics.aps.org/articles/v19/s157
   (tillagd 2026-11-27)
 
+- **En elektronisk Teslaventil: elektroner som strömmar som en vätska släpper igenom strömmen lättare åt ena hållet (Rzhanov-institutet, Daniil Sarypov)** — ellära/kondenserad materia, hydrodynamiska elektroner; backresistansen upp till 40 gånger framresistansen över en tröskelström, försvinner när temperaturen stiger. PRL 2026-11-30, DOI 10.1103/bwxl-wwt6, ÖPPET förtryck arXiv:2603.16443. Valdes bort 2026-12-01 till förmån för isfriktionen (vintervinkel); bra kandidat en dag utan mekanik. Källa (Phys.org 2026-11-30): https://phys.org/news/2026-11-electron-tesla-valve-electrons-fluid.html
+  (tillagd 2026-12-01)
+
+- **Den mjuka fysiken bakom post-it-lappar** — materialfysik/vidhäftning, vardagsnära. Originalet ej kontrollerat. Källa (Phys.org 2026-11-30): https://phys.org/news/2026-11-squishy-physics-sticky.html
+  (tillagd 2026-12-01)
+
+- **Kortaste röntgenpulserna med hög energi uppmätta direkt** — optik/attosekundfysik. Originalet ej kontrollerat. Källa (Phys.org 2026-11-30): https://phys.org/news/2026-11-team-shortest-high-energy-ray.html
+  (tillagd 2026-12-01)
+
 - **Att klämma en sten kan dra isär den (Carnegie Mellon, Maryam Khodadad)** — hållfasthet/mekanik; plattorna hindrar provet att utvidga sig i sidled, och den inre dragspänningen (cirka 1 % av trycket) kan spräcka provet på längden. PRL 2026, DOI 10.1103/j8x1-hy4t, ÖPPET förtryck arXiv:2609.22558. Valdes bort 2026-11-30 för att mekanik var uppe 2026-11-25, 11-27 och 11-30. Källa (Phys.org 2026-11-28): https://phys.org/news/2026-11-why-squeezing-a-rock-can.html
   (tillagd 2026-11-30)
 

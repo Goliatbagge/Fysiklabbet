@@ -103,6 +103,69 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-02-isen-som-blir-halare",
+    date: "2026-12-02",
+    title: "En millimeters snabb glidning kan räcka för att göra isen riktigt hal",
+    deck: "Forskare i Oslo har simulerat hur glas glider mot is, molekyl för molekyl. Ett tunt vätskeliknande skikt finns på isen redan innan något rör sig, men det är värmen från friktionen som gör isen riktigt hal. Glider något fortare än omkring en decimeter per sekund räcker en sträcka på ungefär en millimeter för att friktionen ska sjunka kraftigt.",
+    category: "Termodynamik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-02-isen-som-blir-halare.jpg",
+    imageAlt: "Två curlingspelare i mörkblå tröjor med texten USA lutar sig fram och sopar isen med var sin borste framför en grå granitsten med rött handtag. En tredje spelare står bakom dem och skrattar. Isen är vit med ljusblå linjer.",
+    imageCredit: "Foto: Vegar Samestad Hansen/Lillehammer 2016 (CC BY 2.0), via Wikimedia Commons, beskuren. Curling vid ungdoms-OS i Lillehammer 2016.",
+    tags: ["termodynamik", "friktion", "is", "förmältning", "friktionsvärme", "smältning", "fasövergångar", "molekyldynamik", "simulering", "curling", "vinter"],
+    sources: [
+      { name: "Phys.org: ”Why ice is so slippery: Just a millimeter of sliding can make it slicker” (Ingrid Fadelli, 30 november 2026)", url: "https://phys.org/news/2026-11-ice-slippery-millimeter-slicker.html" },
+      { name: "S. L. Bore, B. N. J. Persson och H. A. Sveinsson, förtrycket ”Why ice is so slippery”, arXiv:2603.11539 (CC BY 4.0)", url: "https://arxiv.org/abs/2603.11539" }
+    ],
+    research: {
+      citation: "S. L. Bore, B. N. J. Persson och H. A. Sveinsson, ”Why Ice Is So Slippery”, Physical Review Letters 137, 216201 (publicerad 18 november 2026), DOI 10.1103/9wv5-ypdm. Granskad och öppet tillgänglig (CC BY 4.0). Läst i fulltext i förtrycket arXiv:2603.11539, med metoddel och tilläggsmaterial.",
+      url: "https://doi.org/10.1103/9wv5-ypdm"
+    },
+    simulering: {
+      href: "fysik1-friktion-app.html",
+      name: "Friktion",
+      text: "Dra en kloss över olika underlag, bland annat is mot is och stål mot is, och jämför hur stor kraft som behövs när friktionstalet är litet."
+    },
+    larare: {
+      moment: [
+        { label: "Friktion", href: "katalog.html?id=fy1-3.6" },
+        { label: "Arbete med friktion", href: "katalog.html?id=fy1-4.9" },
+        { label: "Faser och fasövergångar", href: "katalog.html?id=fy1-6.3" }
+      ],
+      fragor: [
+        "En curlingsten med massan 19&nbsp;kg glider på vågrät is med farten 2,0&nbsp;m/s. Anta att friktionstalet är 0,010. Hur stor är friktionskraften, och hur mycket värme bildas varje sekund i kontakten mellan stenen och isen?",
+        "Enligt studien sjunker friktionen kraftigt när något glider ungefär en millimeter med en fart över 0,1&nbsp;m/s. Hur lång tid tar det att glida en millimeter i den farten? Vad säger det om varför det är så lätt att halka när man tappar fotfästet?",
+        "Forskarna påpekar att resultatet inte direkt gäller för metaller, som leder värme mycket bättre än sten och glas. Varför kan god värmeledning i det glidande föremålet påverka hur hal isen blir under det?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Alla som har gått på en isig trottoar vet att is är hal. Förklaringen har ändå varit omstridd i mer än 150 år. Nu har tre forskare, två vid Oslo universitet och en vid Forschungszentrum Jülich i Tyskland och Kinesiska vetenskapsakademien, lagt fram en förklaring som förenar två av de äldsta idéerna. I tidskriften <em>Physical Review Letters</em> visar de att isen har ett tunt vätskeliknande skikt på ytan redan innan något börjar glida, men att det är värmen från friktionen som gör skiktet tjockt och lättflytande nog för att isen ska bli riktigt hal." },
+      { type: "p", html: "Det kräver inte mycket. Enligt beräkningarna räcker det att ett föremål glider omkring en millimeter med en fart över ungefär en decimeter per sekund, så stiger temperaturen i kontaktytan mot smältpunkten och friktionen sjunker kraftigt." },
+      { type: "h2", text: "Tre gamla förklaringar" },
+      { type: "p", html: "Människor har åkt kälke på is i omkring tolvtusen år, men den första vetenskapliga förklaringen kom först på 1850-talet. Michael Faraday föreslog då att is har ett tunt skikt av vätska på ytan även under fryspunkten. Det kallas förmältning eller ytsmältning. Några decennier senare kom tanken att trycket från till exempel en skridsko sänker isens smältpunkt så att isen smälter under skenan. År 1939 föreslog Frank Philip Bowden och T. P. Hughes en tredje förklaring: friktionen mellan isen och det som glider bildar värme, och värmen smälter fram ett tunt vattenskikt som smörjer." },
+      { type: "p", html: "Tryckförklaringen räknas i dag som osannolik i de flesta fall. Smältpunkten sjunker bara lite när trycket ökar, och de små upphöjningar på isen där kontakten sker ger efter och plattas till innan trycket hunnit bli tillräckligt stort. Mellan de två andra förklaringarna har forskarna däremot inte kunnat enas. Några studier de senaste åren har dragit slutsatsen att friktionsvärmen spelar liten roll." },
+      { type: "h2", text: "Simuleringen gick åt fel håll" },
+      { type: "p", html: "Sigbjørn Løland Bore och Henrik Andersen Sveinsson gjorde en så kallad molekyldynamisk simulering. Datorn räknar ut krafterna mellan alla atomer och flyttar dem steg för steg, så att man kan följa vad som händer i gränsytan när en bit glas glider över is. Krafterna togs fram ur kvantmekaniska beräkningar, och för att kunna simulera tusentals atomer under upp till flera hundra nanosekunder lärde forskarna ett neuralt nätverk att efterlikna dem. Glaset är amorf kiseldioxid, samma ämne som mineralet kvarts och huvudbeståndsdelen i vanlig sand." },
+      { type: "p", html: "I simuleringen fanns ett tunt vätskeliknande skikt mellan glaset och isen. Det växte när glidningen började, och det var tjockare ju varmare det var. Men friktionen blev fel. Den var alldeles för stor och ökade dessutom med farten, medan mätningarna som forskarna jämförde med visar att isen blir halare ju fortare något glider på den." },
+      { type: "quote", html: "Våra första simuleringar stämde inte med verkligheten. Vår simulerade is blev faktiskt mindre hal när farten ökade, i rak motsats till experimenten.", cite: "Sigbjørn Løland Bore, Oslo universitet (till Phys.org, översatt från engelska)" },
+      { type: "h2", text: "Värmen som byggs upp i kontaktpunkterna" },
+      { type: "p", html: "Förklaringen är att simuleringen är för liten och för kort för att värme ska hinna byggas upp i den. Två ytor som glider mot varandra rör vid varandra bara i små upphöjningar, och i dem omvandlas friktionsarbetet till värme. För att få med det kopplade forskarna ihop simuleringen med en modell av hur värmen sprids från kontaktpunkterna in i isen och in i det glidande föremålet. Modellen har tagits fram av den tredje forskaren i gruppen, Bo Persson. Ju fortare något glider, desto mer värme bildas varje sekund, och desto högre blir temperaturen i kontaktpunkterna." },
+      { type: "image", src: "nyheter/bilder/2026-12-02-isen-som-blir-halare-2.jpg", alt: "Tre curlingstenar av grå, prickig granit står på repig is. Två har röda handtag och en har gult handtag. Under dem syns rödvita ringar i isen.", caption: "Curlingstenar är gjorda av granit, som till stor del består av kiseldioxid. Forskarna jämförde sina beräkningar med uppmätt friktion för curlingstenar och för glas på is.", credit: "Foto: Ryan Claussen (CC BY-SA 2.0), via Wikimedia Commons, beskuren" },
+      { type: "p", html: "Med värmen inräknad ändrades allt. När farten närmar sig en decimeter per sekund når temperaturen i kontaktpunkterna nästan upp till smältpunkten. Då blir det vätskeliknande skiktet omkring tio gånger tjockare, och det blir ungefär hundra gånger mer lättflytande. Friktionen sjunker därför när farten ökar, precis som i experimenten. Forskarna jämförde med uppmätt friktion för glas och för curlingstenar på is, vid många olika farter och temperaturer, och beräkningarna stämde väl med mätningarna." },
+      { type: "p", html: "Isen behöver alltså inte smälta på riktigt. I modellen finns ingen smältning i vanlig mening, alltså ingen smältvärme och ingen fasövergång. Skiktet som redan finns på ytan blir bara tjockare och mer lättflytande ju närmare smältpunkten temperaturen kommer. Faradays förmältning och Bowdens och Hughes friktionsvärme behövs båda: den ena ger skiktet, den andra gör det tunnflytande." },
+      { type: "h2", text: "Gå försiktigt" },
+      { type: "p", html: "Resultatet förklarar också en gåta som andra forskare har pekat på: is är hal även för den som står stilla, och då borde friktionsvärme inte kunna spela någon roll. Men enligt beräkningarna behövs det bara en liten rörelse. En millimeter i en decimeter per sekund tar en hundradels sekund, och efter det har friktionen redan sjunkit kraftigt. Forskarna kopplar resultatet till vardagen: långsamma och försiktiga steg under den farten behåller greppet, medan snabba ryck för att återfå greppet slutar i en katastrof." },
+      { type: "quote", html: "Det verkar som att den sträcka man behöver glida för att isen ska få sin låga friktion är ungefär en millimeter. Det betyder att man kan gå försiktigt för att undvika den första lilla glidningen, så att isen blir lite mindre hal och man inte ramlar.", cite: "Henrik Andersen Sveinsson, Oslo universitet (till Phys.org, översatt från engelska)" },
+      { type: "p", html: "Mycket återstår. Simuleringens is smälter först vid omkring 16&nbsp;°C, inte vid 0&nbsp;°C, så forskarna anger alla temperaturer i förhållande till modellens egen smältpunkt. Studien gäller sten och glas mot is. Metaller, som stålet i en skridsko, leder värme mycket bättre och kan därför bete sig annorlunda, och vallade skidor och snö är inte undersökta. Det är nästa steg, och i Norge är frågan inte bara akademisk." },
+      { type: "quote", html: "Så vitt jag förstår bygger arbetet med att preparera längdskidor till stor del på att pröva sig fram, och det är rimligt, eftersom det i dag är svårt att ge några råd utifrån grundläggande fysik.", cite: "Henrik Andersen Sveinsson (till Phys.org, översatt från engelska)" },
+      { type: "fact", title: "Visste du?", items: [
+        "Friktionstalet för stål mot is är omkring 0,01. En skridskoåkare med massan 60&nbsp;kg behöver då, om man bortser från luftmotståndet, bara en kraft på ungefär 6&nbsp;N för att hålla farten. Det är lika mycket som tyngden av ett paket på 600&nbsp;g.",
+        "Curlingis är inte slät. Den sprutas med små vattendroppar som fryser till knottror, så att stenen bara vilar på toppen av dem. Kontaktytorna är omkring två millimeter i diameter, och forskarna utgick från det måttet i sin modell.",
+        "Smältpunkten för is sjunker bara med knappt en hundradels grad när trycket ökar med en atmosfär. Det är därför tryckförklaringen har svårt att förklara varför det är halt även i sträng kyla."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-01-svarta-halet-som-blev-en-stjarna",
     date: "2026-12-01",
     title: "Det svarta hålet från universums början kan ha varit en vanlig variabel stjärna",

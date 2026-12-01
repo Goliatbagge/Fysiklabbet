@@ -10662,6 +10662,118 @@
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   }
 
+  /* ---------------- scen: område med olikheter (ma1c-2.11 ex 3) -------
+   * Uppgiftens figur (linjerna y = 1, x = 5 och y = x, triangeln med
+   * hörnen (1, 1), (5, 1), (5, 5) skuggad) står färdig från början. Varje
+   * gränslinje sveps med pennan och sidan avgörs; i b) prövas två punkter
+   * olikhet för olikhet. Samma upplägg som layoutOptbestamolikheter
+   * (ma3b-2.1), men utan k och m: kapitlet om räta linjer kommer senare. */
+  function layoutOmradeolikheter(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var X0 = padL;
+    /* oy så långt ned att linjen y = x och dess etikett (x > 420) ligger
+     * under inställningsrutans zon (y < 150) */
+    var A = mkAxes(T, F, { ox: padL + 105, oy: 513, u: 54,
+                           xmin: -1, xmax: 6, ymin: -1, ymax: 6 });
+    forritad(T, function () {
+      A.axes();
+      A.ticks(heltal(-1, 6), heltal(-1, 6));
+      A.rule([A.X(-1.4), A.Y(1)], [A.X(6.4), A.Y(1)]);
+      A.rule([A.X(5), A.Y(-1.4)], [A.X(5), A.Y(6.3)]);
+      A.rule([A.X(-1.3), A.Y(-1.3)], [A.X(6.2), A.Y(6.2)]);
+      skuggaOmrade(T, A, [[0, 1, 1, '>='], [1, 0, 5, '<='], [-1, 1, 0, '<=']],
+                   [-1, 6, -1, 6]);
+      /* etiketterna i fri yta utanför området, aldrig på en linje */
+      T.str('y=1', A.X(5.55), A.Y(1) - 8, null, 0.5);
+      T.str('x=5', A.X(5) - 8 - T.adv('x=5', 0.5), A.Y(6.05), null, 0.5);
+      T.str('y=x', A.X(5.5), A.Y(4.5), null, 0.5);
+    });
+    var yFig = A.Y(-1) + 1.4 * F;
+    function bub(yb, rader) { T.tanke(T.bubble(120, yb + 33, 268, rader)); }
+
+    bub(yFig, [
+      [['Jag tar en linje i taget. Linjen']],
+      [['y=1 är vågrät, och området']],
+      [['ligger OVANFÖR den, där y är']],
+      [['större än 1. Linjen är heldragen.']]
+    ]);
+    svepa(T, [A.X(-0.8), A.Y(1)], [A.X(6.2), A.Y(1)]);
+    y = yFig + 2.4 * F;
+    T.str('a) Vågräta linjen y=1, området ovanför', padL, y - 1.6 * F, null, 0.62);
+    T.str('y≥1', X0, y);
+    T.stepEnd();
+
+    bub(y + 0.28 * F, [
+      [['Linjen x=5 är lodrät, och']],
+      [['området ligger till VÄNSTER om']],
+      [['den, där x är mindre än 5.']]
+    ]);
+    svepa(T, [A.X(5), A.Y(6.1)], [A.X(5), A.Y(-0.8)]);
+    y += 2.8 * F;
+    T.str('Lodräta linjen x=5, området till vänster', padL, y - 1.6 * F, null, 0.62);
+    T.str('x≤5', X0, y);
+    T.stepEnd();
+
+    bub(y + 0.28 * F, [
+      [['Längs y=x är koordinaterna']],
+      [['lika. Området ligger UNDER']],
+      [['linjen. Där är y mindre än x,']],
+      [['till exempel (5, 2): 2<5.']]
+    ]);
+    svepa(T, [A.X(-0.8), A.Y(-0.8)], [A.X(6), A.Y(6)]);
+    y += 2.8 * F;
+    T.str('Linjen y=x, området under', padL, y - 1.6 * F, null, 0.62);
+    T.str('y≤x', X0, y);
+    T.stepEnd();
+
+    y += 3.4 * F;
+    xx = T.str('Svar:', padL, y);
+    xx = systemKlammer(T, F, xx + 0.4 * F, y - 1.0 * F, y + 5.4 * F);
+    T.str('y≥1', xx, y);
+    T.pause(200);
+    T.str('x≤5', xx, y + 2.2 * F);
+    T.pause(200);
+    T.str('y≤x', xx, y + 4.4 * F);
+    T.stepEnd();
+
+    /* ---- b) ---- */
+    y += 5.4 * F;
+    bub(y + 0.28 * F, [
+      [['En punkt ligger i området om']],
+      [['ALLA tre olikheterna stämmer.']],
+      [['Jag sätter in koordinaterna.']]
+    ]);
+    y += 3.0 * F;
+    T.str('b) Punkten (4, 2): x=4 och y=2', padL, y - 1.6 * F, null, 0.62);
+    T.str('2≥1,   4≤5,   2≤4', X0, y);
+    A.dot(4, 2, BLUE);
+    T.stepEnd();
+
+    bub(y + 0.28 * F, [
+      [['Alla tre stämmer, och punkten']],
+      [['hamnar mycket riktigt inne i']],
+      [['det skuggade området.']]
+    ]);
+    y += 2.8 * F;
+    T.str('Punkten (2, 3): x=2 och y=3', padL, y - 1.6 * F, null, 0.62);
+    T.str('3≥1,   2≤5,   men 3>2', X0, y);
+    A.dot(2, 3, BLUE);
+    T.stepEnd();
+
+    bub(y + 0.28 * F, [
+      [['3≤2 stämmer inte. Punkten']],
+      [['ligger ovanför linjen y=x,']],
+      [['utanför området.']]
+    ]);
+    y += 3.0 * F;
+    xe = T.str('Svar: (4, 2) ligger i området,', padL, y, null, 0.86);
+    T.str('men inte (2, 3)', padL, y + 1.9 * F, null, 0.86);
+    T.underline(xe, y + 1.9 * F);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 2.8 * F, padL: padL };
+  }
+
   /* ---------------- scen: hastighetsformeln (ma1c-2.12 ex 1) ----------
    * v=s/t. Först löses t ut med ekvivalenspilar på SAMMA rad (se REGEL:
    * OMSKRIVNING MED EKVIVALENSPIL), sedan skrivs mätvärdena i en
@@ -68504,6 +68616,7 @@
                    antallosningar: layoutAntallosningar,
                    losolikhet: layoutLosolikhet,
                    andragradsolikhet: layoutAndragradsolikhet,
+                   omradeolikheter: layoutOmradeolikheter,
                    hastighetsformel: layoutHastighetsformel,
                    hyrbil: layoutHyrbil,
                    slutenformel: layoutSlutenformel,

@@ -61,6 +61,13 @@ const WHITELIST = {
     'fysik1-bandgenerator-app.html': [
         "ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6; ctx.lineCap = 'round';",
     ],
+    // Ihåliga konturtal (stoppnumren) på rymdens nästan svarta botten
+    // (--bg: #020307): genomskinlig fyllning, tunn halvgenomskinlig vit
+    // kant. Konturen ÄR tecknet, ingen halo runt mörk text på papper.
+    'ljusresan.html': [
+        '.s-nr { font-family: var(--disp); font-weight: 300;',
+        '.d-nr { font-family: var(--disp); font-weight: 300;',
+    ],
 };
 
 // Hämta alla *.html-filer direkt i projektroten (inte undermappar som

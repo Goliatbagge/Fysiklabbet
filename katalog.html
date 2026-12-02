@@ -2134,6 +2134,7 @@
             const chromeTimer = useRef(null);
             const [step, setStep] = useState(0);     // 0 = titelbild
             const prevStepRef = useRef(0);           // för titelbildens krympning
+            const placeNrRef = useRef(0);            // senaste placeringen (bildväntan)
             const [total, setTotal] = useState(0);
             const [ready, setReady] = useState(false);
             const [chrome, setChrome] = useState(true);
@@ -2373,6 +2374,10 @@
                 if (window.FYSIKGRAF) window.FYSIKGRAF.mountAll(root);
                 if (window.HANDSKRIFT) window.HANDSKRIFT.mountAll(root);
                 if (window.FYSIKMINISIM) window.FYSIKMINISIM.mountAll(root);
+                // Fotona laddas direkt i presentationsläget, inte först när
+                // de skrollas fram: ett oladdat foto är 0 px högt och flyttar
+                // allt under sig när det dyker upp (se bildväntan i place).
+                root.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
                 const { steps, blocks } = buildPresSteps(root, { punktVis: /\.S$/.test(id || '') });
                 root.querySelectorAll('.lab-block-textlosning').forEach(tl => {
                     tl.__tlChunks = tlChunks(tl);
@@ -2486,10 +2491,38 @@
                 if (root) { fitFormel(root); fitMathDisplays(root); }
                 const overlay = overlayRef.current;
                 if (!overlay) return;
+                const placeNr = ++placeNrRef.current;
+                let bildVantan = false;
                 const place = () => {
                     if (step === 0) { overlay.scrollTo({ top: 0, behavior: 'smooth' }); return; }
                     const st = steps[step - 1];
                     if (!st) return;
+                    // OLADDADE BILDER OVANFÖR STEGET (påpekat 2026-12-02,
+                    // fy1-3.3 och fy1-5.1): ett foto som inte laddats är 0 px
+                    // högt (width/height: auto), så ett hopp med End räknade
+                    // ut skrollmålet mot en för kort sida. När fotot sedan
+                    // laddades växte rutan ovanför och sammanfattningen
+                    // sköts ned 380 px, delvis ur bild. Fotona laddas därför
+                    // direkt när presentationsläget öppnas (se loading =
+                    // 'eager' nedan), och här väntas de som ännu inte är
+                    // klara in (ovanför steget och i steget självt), högst
+                    // 1,5 s, innan steget placeras EN gång.
+                    if (!bildVantan) {
+                        const vantar = Array.from(overlay.querySelectorAll('.lab-pres-body img'))
+                            .filter(im => !im.complete && (st.el.contains(im) ||
+                                (im.compareDocumentPosition(st.el) & Node.DOCUMENT_POSITION_FOLLOWING)));
+                        if (vantar.length) {
+                            bildVantan = true;
+                            Promise.race([
+                                Promise.all(vantar.map(im => new Promise(ok => {
+                                    im.addEventListener('load', ok, { once: true });
+                                    im.addEventListener('error', ok, { once: true });
+                                }))),
+                                new Promise(ok => setTimeout(ok, 1500)),
+                            ]).then(() => { if (placeNrRef.current === placeNr) requestAnimationFrame(place); });
+                            return;
+                        }
+                    }
                     // Första delsteget i en exempel-ruta: skrolla till rutans
                     // ram (med titel), inte bara den första raden.
                     let target = st.el;

@@ -173,7 +173,7 @@ innan matematikerna kunde reda ut den. Lösningen blev gränsvärdet, som
 Augustin-Louis Cauchy och senare Karl Weierstrass gav en exakt
 definition: $h$ sätts aldrig lika med 0, utan vi frågar vilket värde
 kvoten närmar sig när $h$ går mot 0. Det är därför derivatans definition
-skrivs med $\lim_{h \to 0}$.
+skrivs med $\displaystyle\lim_{h \to 0}$.
 
 ## Newton och Leibniz
 

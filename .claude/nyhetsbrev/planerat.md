@@ -241,6 +241,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   i avsnittet. Fler filmer i kapitlet kan teasas öppet, utan datumlöfte.
   Bocka av här när brevet är skrivet.
 
+- **Genomgång på film: 1.6 Energi och gravitation i cirkelbanor** (pushat
+  2026-12-02). Sjätte genomgångsfilmen i kapitel 1 i Fysik nivå 2, inbäddad
+  överst i avsnittet och på YouTube i spellistan Fysik nivå 2 (jOxqtDJZzHA):
+  `https://fysiklabbet.se/katalog.html?id=fy2-1.6&block=genomgang-film`
+  Till skillnad från de fem första har den två exempel (rymdstationen och
+  gungan). Miniatyren ligger i `.shots/genomgang-video/fy2-1.6/yt/`. Kan
+  nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
+  här när brevet är skrivet.
+
 - **Nytt verktyg, Slumpa uppgifter: SKA MED I BREVET 2026-12-06**
   (uttryckligt önskemål 2026-11-30: "nämn det här nya verktyget i nästa
   veckas nyhetsbrev"). Lanserat 2026-11-30 (commits 098270bd, 52e4d1b9,

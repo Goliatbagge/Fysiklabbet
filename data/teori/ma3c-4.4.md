@@ -88,6 +88,7 @@ I en punkt där
 :::
 
 ::: exempel "Exempel 1 — Inflexionspunkt och konvexitet (Mellan)"
+hjälpmedel: utan
 **Funktionen $f(x) = x^3 - 6x^2 + 7x$ är given.<br>
 a) Bestäm inflexionspunktens koordinater.<br>b) I vilket
 intervall är funktionen konvex?**
@@ -150,6 +151,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Inflexionspunkt från grafen till $f(x)$ eller $f'(x)$ (Avancerad)"
+hjälpmedel: utan
 **Ange $x$-koordinaten för inflexionspunkten till funktionen $f(x)$.<br>
 a) $f(x)$ är ett tredjegradspolynom, och grafen till $y = f(x)$ har
 extrempunkter där $x = -1$ och $x = 1$.<br>b) Grafen till $y = f'(x)$ har en extrempunkt

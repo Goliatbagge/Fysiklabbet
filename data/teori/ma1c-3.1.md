@@ -34,6 +34,7 @@ För att bestämma delen eller det hela, så löser vi ut det från formeln
 ovan.
 
 ::: exempel "Exempel 1 — Bestäm andelen (Grund)"
+hjälpmedel: räknare
 **Hur många promille är 120 g av 15 kg?**
 
 ::: handskrift
@@ -62,6 +63,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Bestäm delen (Grund)"
+hjälpmedel: utan
 **Vad är 3,5 ‰ av 32 000 kr?**
 
 ::: handskrift
@@ -95,6 +97,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Bestäm det hela (Mellan)"
+hjälpmedel: räknare
 **Koncentrationen av ett visst ämne i havsvatten är 5 ppm. Hur mycket
 vatten behövs för att samla in 30 gram av ämnet?**
 

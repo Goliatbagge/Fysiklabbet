@@ -50,6 +50,7 @@ $$
 :::
 
 ::: exempel "Exempel 1 — Lös ett ekvationssystem grafiskt (Grund)"
+hjälpmedel: geogebra
 **Lös nedanstående ekvationssystem grafiskt.**
 
 ::: handskrift
@@ -106,6 +107,7 @@ som ger det.
 | Samma $k$-värde, samma $m$-värde | Oändligt många lösningar |
 
 ::: exempel "Exempel 2 — Bestäm k och m (Mellan)"
+hjälpmedel: utan
 **Bestäm $k$ och $m$ så att ekvationssystemet**
 
 ::: handskrift

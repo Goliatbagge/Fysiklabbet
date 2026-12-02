@@ -88,6 +88,50 @@ Avancerad-uppgift ska vara tydligt svårare än allt som står i avsnittet i dag
   relevanta delar, korrekta symboler (f′(x), lim, ∫, dx, VL, HL, ⟺),
   definierade variabler och figur med införda beteckningar.
 
+## Hjälpmedel: avgör det när uppgiften skrivs
+
+Varje uppgift får fältet `hjalpmedel` direkt efter `level:`, och det
+avgörs i samma stund som uppgiften skrivs, inte i efterhand:
+
+```js
+{
+    level: 2,
+    hjalpmedel: 'räknare',     // 'utan' | 'räknare' | 'geogebra'
+    question: `…`,
+```
+
+Fråga: i vilket delprov hade uppgiften stått på ett nationellt prov? I
+delprov B och C (utan digitala verktyg) står algebra, exakta svar, enkla
+tal, avläsning ur en given figur, begrepp och bevis. I delprov D står
+mätvärden med många siffror, avrundade svar och allt som kräver ett
+grafritande eller symbolhanterande verktyg. Hela kriterierna:
+`.claude/hjalpmedel/KRITERIER.md`.
+
+- **Talen följer markeringen.** En Utan räknare-uppgift har tal som går
+  att räkna för hand (heltal, enkla bråk, standardvinklar, snälla rötter).
+  Vill du ha en Utan räknare-uppgift, välj talen därefter, och skriv inte
+  "svara med en decimal" i den.
+- **Skriv "utan räknare" i frågan** bara när det är en del av uppgiften
+  (huvudräkning, exakt svar). Markeringen säger redan vilket hjälpmedel som
+  gäller.
+- **GeoGebra** bara när verktyget behövs för att lösa uppgiften, och då
+  ska lösningsförslaget visa hur (kommando eller verktyg), inte bara
+  svaret.
+- Blanda: ett avsnitt ska ha uppgifter utan räknare även när ämnet är
+  numeriskt, på samma sätt som proven har räkneuppgifter i delprov B.
+
+Typfall i Ma 3c och Ma 3b:
+
+- Derivera och integrera med reglerna, gränsvärden, teckentabeller och
+  extrempunkter med snälla tal: utan.
+- Tillämpningar med exponentialmodeller ($e^{0{,}12t}$) och decimalsvar:
+  med räknare.
+- Derivata, integral eller ekvation som inte går att lösa algebraiskt på
+  kursens nivå (avsnitten med digitala hjälpmedel): GeoGebra.
+- Triangelsatserna med mätvärden (1c) och geometrisk summa med räntor och
+  annuiteter (1b): med räknare. Linjär optimering med hörnpunktsmetoden och
+  snälla hörn (1b): utan.
+
 ## Grund (E-poäng)
 
 ### Kännetecken

@@ -255,6 +255,13 @@ node .claude/verify-formelkort-brak.js [fil.html …]
 # port 8000 + puppeteer-core i %TEMP%\pptr-test.
 node .claude/verify-ovningsblad-kontakt.js [ovningsblad/fil.html …]
 
+# Verifiera att varje matematikövning och varje exempel i ma*-teorin har
+# en HJÄLPMEDELSMARKERING (Utan räknare / Med räknare / Med GeoGebra) och
+# att den inte säger emot frågan (KÖR FÖRE COMMIT vid nya eller ändrade
+# matteuppgifter!). Saknas markeringar: node .claude/hjalpmedel/stampla.js.
+# Se "Hjälpmedelsmarkering på varje matematikuppgift" nedan.
+node .claude/verify-hjalpmedel.js
+
 # Verifiera exit tickets efter ändringar i data/exittickets.js (KÖR FÖRE
 # COMMIT!) — syntax, täckning mot katalogen, choices/why-längder, emoji,
 # tappade KaTeX-backslash. Dataformatet dokumenteras i filens huvud;
@@ -614,6 +621,9 @@ Ordningen i md-filen är alltid:
 
 ```
 ::: exempel "Exempel — …"
+hjälpmedel: utan   ← BARA matematik: utan | räknare | geogebra (se
+                     .claude/hjalpmedel/KRITERIER.md), alltid direkt
+                     efter öppningsraden
 **frågestammen … a) …&emsp;&emsp;b) …**
 
 ::: figur          ← om uppgiften har en figur (frivilligt)
@@ -900,6 +910,28 @@ Så här bygger du scenen:
    granska scenen i läget Väggen i skärmdump**, inte bara i Båda led.
    Se REGEL "VÄGGEN HAMNAR ALDRIG PÅ BLÄCK" i filhuvudet.
 
+## Hjälpmedelsmarkering på varje matematikuppgift
+
+**Varje övning och varje exempel i matematiken är markerad Utan räknare,
+Med räknare eller Med GeoGebra** (användarkrav 2026-12-02), som en liten
+ikon högst upp vid uppgiften: en överkryssad räknare, en räknare eller en
+datorskärm med GeoGebras ellips (`hjalpmedel.js`, CSS `.hjalpmedel-ikon`
+i `styles-laborans.css`).
+
+- **Övningar**: `hjalpmedel: 'utan' | 'räknare' | 'geogebra'` direkt efter
+  `level:` i `data/ovningar.js` (alla `ma*`-avsnitt).
+- **Exempel i teorin**: raden `hjälpmedel: utan` (eller `räknare`,
+  `geogebra`) direkt efter `::: exempel "…"` i `data/teori/ma*.md`.
+  Renderarna i `katalog.html` och `avsnitt.html` gör om raden till ikonen
+  i rubrikraden.
+- **Kriterierna** är framtagna ur mönstren i de nationella proven
+  (delprov B/C utan digitala verktyg, D med) och står i
+  `.claude/hjalpmedel/KRITERIER.md`. Läs dem innan du markerar.
+- **Nya uppgifter**: sätt markeringen själv, eller kör
+  `node .claude/hjalpmedel/stampla.js`, som bara fyller i det som saknas
+  (aldrig skriver över en handsatt markering), och granska förslaget.
+- Fysiken har ingen markering.
+
 ## Varje deluppgift avslutas med "Svar:"
 
 **Varje lösning ska sluta med ett tydligt `**Svar:**`, och har uppgiften
@@ -1004,11 +1036,21 @@ när en genomgång byggs om från en ny PDF i `Genomgångar/`):
    kalibrerade mot nationella prov, fler går alltid bra, se
    `OVNINGAR.md`); ta bort/ersätt uppgifter som testar borttaget stoff.
    Blanda flervalsalternativen och kör `node .claude/verify-ovningar-flerval.js`.
+   **I matematiken får varje ny eller omskriven uppgift sin hjälpmedels-
+   markering när den skrivs** (`hjalpmedel: 'utan' | 'räknare' |
+   'geogebra'` efter `level:`), avgjord efter
+   `.claude/hjalpmedel/KRITERIER.md`: vad kräver just den här uppgiften,
+   och i vilket delprov hade den stått på ett nationellt prov? Ändras
+   talen eller frågan i en befintlig uppgift ska markeringen prövas om.
+   Lämna den aldrig åt `stampla.js`, som bara är en reserv för det som
+   glömts. Kör `node .claude/verify-hjalpmedel.js`.
 3. **Exit tickets** — `data/exittickets.js`, samma id. Frågorna ska förhöra
    det nya innehållet. Kör `node .claude/verify-exittickets.js`.
 3b. **Pennlösningar** — varje nytt eller omskrivet `::: exempel` med
    `::: textlosning` ska ha en `::: handskrift`-scen (se avsnittet ovan).
-   Kör `node .claude/verify-handskrift.js`.
+   Kör `node .claude/verify-handskrift.js`. Ett nytt eller omskrivet
+   exempel i matematiken får dessutom raden `hjälpmedel: …` direkt efter
+   `::: exempel "…"`, avgjord på samma sätt som övningarnas (steg 2).
 4. **Uppläsning (TTS)** — ⛔ **borttagen från sajten 2026-10-05 och PAUSAD**
    (se Kommandon):
    generera inget nytt ljud och committa inga ljudkedje-artefakter;
@@ -1022,7 +1064,8 @@ när en genomgång byggs om från en ny PDF i `Genomgångar/`):
 7. **Verifierare före commit**: `node .claude/verify-figur-bounds.js` och
    `node .claude/verify-no-white-outline.js` om figurer ändrats,
    `node .claude/verify-brak.js` och `node .claude/verify-formelklipp.js`
-   om formler ändrats.
+   om formler ändrats, `node .claude/verify-hjalpmedel.js` om en
+   matematikövning eller ett matematikexempel lagts till eller ändrats.
 
 ## ⚠️ KRITISK: Matematik nivå 1b delar innehåll med nivå 1c
 

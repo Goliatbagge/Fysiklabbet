@@ -169,6 +169,7 @@ v.s.b.
 :::
 
 ::: exempel "Exempel 1 — Parallelltransversal (Mellan)"
+hjälpmedel: utan
 **Bestäm sidan $x$.**
 
 ::: figur
@@ -223,6 +224,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Bisektris (Grund)"
+hjälpmedel: utan
 **Bestäm sidan $x$.**
 
 ::: figur

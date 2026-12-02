@@ -34,6 +34,7 @@ punkterna. Sträckan motsvarar hypotenusan som beräknas med Pythagoras
 sats. Vinkeln beräknas med trigonometri.
 
 ::: exempel "Exempel 1 — Sträcka och vinkel i koordinatsystemet (Mellan)"
+hjälpmedel: utan
 **En sträcka dras mellan punkterna (−2, 1) och (2, 4). Bestäm<br>a) sträckans längd&emsp;&emsp;b) vinkeln mellan sträckan och *x*-axeln.**
 
 ::: handskrift

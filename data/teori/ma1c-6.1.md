@@ -64,6 +64,7 @@ Om vi ska ange en sträcka, men enhet saknas, så används beteckningen
 l.e. (längdenheter). Se en av exempeluppgifterna nedan.
 
 ::: exempel "Exempel 1 — Tangens ur sidorna (Grund)"
+hjälpmedel: utan
 **Beräkna för triangeln nedan<br>a) tan $u$&emsp;&emsp;b) tan $v$.**
 
 ::: figur
@@ -96,6 +97,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Tangens med räknaren (Grund)"
+hjälpmedel: räknare
 **Bestäm tan 29° med din räknare.**
 
 ::: handskrift
@@ -114,6 +116,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Bestäm en okänd sida (Mellan)"
+hjälpmedel: räknare
 **Bestäm längden hos sidan $x$. Figurerna är inte skalenliga.**
 
 **a)**

@@ -71,6 +71,7 @@ $f$, $g$, $h$, …
 $f(x) = 2x + 3$ betyder alltså samma sak som $g(x) = 2x + 3$.
 
 ::: exempel "Exempel 1 — Beräkna funktionsvärden (Mellan)"
+hjälpmedel: utan
 **Låt $f(x) = 5x - 3$. Bestäm<br>a)&nbsp;$f(7)$&emsp;&emsp;b)&nbsp;$f(-2)$&emsp;&emsp;c)&nbsp;$f(3a)$&emsp;&emsp;d)&nbsp;$f(x + 2)$&emsp;&emsp;e)&nbsp;$f(7) - f(6)$<br>f)&nbsp;Lös $f(x) = 7$&emsp;&emsp;g)&nbsp;Lös $3 \cdot f(x) = 36$**
 
 ::: handskrift
@@ -198,6 +199,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Är graferna funktioner? (Grund)"
+hjälpmedel: utan
 **Är $f(x)$ och $g(x)$, som är uppritade nedan, funktioner? Motivera ditt
 svar.**
 
@@ -229,6 +231,7 @@ alltså inte heller en funktion.
 :::
 
 ::: exempel "Exempel 3 — Läs av funktionsvärden ur grafen (Grund)"
+hjälpmedel: utan
 **Grafen till funktionen $f$ är uppritad.**
 
 ::: figur
@@ -328,6 +331,7 @@ Två saker är värda att lägga på minnet:
   att $f$ ligger ovanför $g$.
 
 ::: exempel "Exempel 4 — Lös $f(x) = g(x)$ och $g(x) < f(x)$ grafiskt (Mellan)"
+hjälpmedel: utan
 **Graferna till funktionerna $f$ och $g$ är uppritade. Använd graferna
 för att lösa<br>a)&nbsp;ekvationen $f(x) = g(x)$&emsp;&emsp;b)&nbsp;olikheten $g(x) < f(x)$**
 
@@ -383,6 +387,7 @@ yttre funktionen $f$. Vi räknar alltså **inifrån och ut**. Observera att
 $f(g(2))$ inte är en multiplikation av $f(2)$ och $g(2)$.
 
 ::: exempel "Exempel 5 — Funktion i funktion (Avancerad)"
+hjälpmedel: utan
 **Låt $f(x) = 3x - 5$ och $g(x) = 2x + 1$. Bestäm<br>a)&nbsp;$f(g(2))$&emsp;&emsp;b)&nbsp;$g(f(2))$**
 
 ::: handskrift

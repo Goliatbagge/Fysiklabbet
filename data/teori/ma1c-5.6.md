@@ -52,6 +52,7 @@ Om sannolikheten för en händelse
   Att dra kort utan återläggning är alltså beroende händelser.
 
 ::: exempel "Exempel 1 — Två sexor i rad (Grund)"
+hjälpmedel: utan
 **Vad är sannolikheten att slå två sexor i rad med tärning?**
 
 ::: handskrift
@@ -71,6 +72,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Yatzy! (Grund)"
+hjälpmedel: räknare
 **Vad är sannolikheten att slå fem sexor vid ett kast med fem tärningar?
 Yatzy!**
 
@@ -90,6 +92,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Kulor med och utan återläggning (Mellan)"
+hjälpmedel: utan
 **I en skål ligger 6 röda och 4 blå kulor. Vad är sannolikheten att dra
 två blå kulor<br>a) med återläggning?&emsp;&emsp;b) utan återläggning?**
 

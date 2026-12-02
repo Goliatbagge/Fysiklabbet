@@ -34,6 +34,7 @@ göra dem liknämniga, precis som för vanliga bråk: vi förlänger varje term
 med den andra termens nämnare.
 
 ::: exempel "Exempel 1 — Förenkla (Mellan)"
+hjälpmedel: utan
 **Förenkla**
 
 ::: handskrift
@@ -97,6 +98,7 @@ värden får aldrig vara med i svaret. Sedan löser vi ekvationen med metod 1
 eller metod 2 från rutan ovan.
 
 ::: exempel "Exempel 2 — Lös ekvationerna (Avancerad)"
+hjälpmedel: utan
 **Lös ekvationerna**
 
 ::: handskrift

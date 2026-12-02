@@ -20,6 +20,7 @@ vi oss åt **problemlösning**.
 :::
 
 ::: exempel "Exempel 1 — Dela upp ett belopp (Mellan)"
+hjälpmedel: utan
 **Rayan, Arielle och Samuel ska dela på 4 000 kr. Rayan ska få dubbelt så
 mycket som Arielle och Samuel ska få 300 kr mindre än Rayan. Hur stort
 belopp får Arielle?**
@@ -113,6 +114,7 @@ som 20.
 :::
 
 ::: exempel "Exempel 2 — Fram och tillbaka med olika fart (Avancerad)"
+hjälpmedel: utan
 **Amir cyklar hemifrån till badplatsen med medelfarten 18 km/h och går
 sedan hem samma väg med medelfarten 6 km/h. Hela turen tar 1 timme och
 20 minuter. Hur långt är det till badplatsen?**
@@ -240,6 +242,7 @@ användas alls. Innan du översätter till matematik lönar det sig därför att
 :::
 
 ::: exempel "Exempel 3 — Rensa texten först (Mellan)"
+hjälpmedel: utan
 **Det är fredag kväll och Elin, som går första året på gymnasiet, ska gå på
 bio med två kompisar. Bion ligger 3 km hemifrån, och filmen börjar klockan
 19.30 och är 2 timmar och 10 minuter lång. Elin har 650 kr på sitt

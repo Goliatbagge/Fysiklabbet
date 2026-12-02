@@ -56,6 +56,7 @@ För att räkna med potenser ska vi använda **potenslagarna**.
 :::
 
 ::: exempel "Exempel 1 — Tecken och potenser (Grund)"
+hjälpmedel: utan
 **Beräkna<br>a)&nbsp;$(-9)^2$&emsp;&emsp;b)&nbsp;$-9^2$**
 
 ::: handskrift
@@ -85,6 +86,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Skriv som en potens (Grund)"
+hjälpmedel: utan
 **Skriv 64 som en potens med basen 4.**
 
 ::: handskrift
@@ -110,6 +112,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Utveckla en parentes (Grund)"
+hjälpmedel: utan
 **Utveckla $(7x)^2$.**
 
 ::: handskrift
@@ -128,6 +131,7 @@ $$
 :::
 
 ::: exempel "Exempel 4 — Förenkla ett bråk med potenser (Grund)"
+hjälpmedel: utan
 **Förenkla $\dfrac{42x^5}{x^2}$.**
 
 ::: handskrift
@@ -146,6 +150,7 @@ $$
 :::
 
 ::: exempel "Exempel 5 — Potensekvation med samma bas (Mellan)"
+hjälpmedel: utan
 **Lös ekvationen $8^m \cdot 8^5 = 8^7$.**
 
 ::: handskrift
@@ -180,6 +185,7 @@ $$
 :::
 
 ::: exempel "Exempel 6 — Förenkla ett bråkuttryck med potenser (Avancerad)"
+hjälpmedel: utan
 **Förenkla $\dfrac{27^{5x}}{3^x + 3^x + 3^x}$.**
 
 ::: handskrift

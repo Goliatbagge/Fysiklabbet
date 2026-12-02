@@ -17,6 +17,7 @@ Vid multiplikation av
 :::
 
 ::: exempel "Exempel 1 — Multiplikation (Grund)"
+hjälpmedel: utan
 **Beräkna<br>a)&nbsp;$\dfrac{8}{3} \cdot \dfrac{7}{2}$&emsp;&emsp;b)&nbsp;$3 \cdot \dfrac{4}{5}$**
 
 ::: handskrift
@@ -52,6 +53,7 @@ multiplikationen.
 :::
 
 ::: exempel "Exempel 2 — Faktorisera och förkorta först (Mellan)"
+hjälpmedel: utan
 **Beräkna $\dfrac{7}{36} \cdot \dfrac{6}{21}$ genom att faktorisera
 täljarna och nämnarna och därefter förenkla.**
 
@@ -111,6 +113,7 @@ vilket skulle visas.
 :::
 
 ::: exempel "Exempel 3 — Division (Mellan)"
+hjälpmedel: utan
 **Beräkna<br>a)&nbsp;$\dfrac{\;\dfrac{3}{4}\;}{\;\dfrac{2}{5}\;}$&emsp;&emsp;b)&nbsp;$\dfrac{4}{5} \Big/ \dfrac{2}{7}$&emsp;&emsp;c)&nbsp;$5 \Big/ \dfrac{3}{4}$&emsp;&emsp;d)&nbsp;$\dfrac{2}{3} \Big/ 12$**
 
 ::: handskrift
@@ -165,6 +168,7 @@ bråkdelen.
 :::
 
 ::: exempel "Exempel 4 — Bråkdel av ett belopp (Grund)"
+hjälpmedel: utan
 **Hur mycket är $\dfrac{5}{7}$ av 63 kr?**
 
 ::: handskrift

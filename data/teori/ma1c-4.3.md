@@ -16,6 +16,7 @@ GeoGebra. För att förstå vad de digitala hjälpmedlen egentligen gör, så
 ska vi nu själva rita grafer för hand.
 
 ::: exempel "Exempel 1: Rita grafen för hand (Grund)"
+hjälpmedel: utan
 **Rita grafen till ekvationen $y = -2x + 3$.**
 
 ::: handskrift
@@ -116,6 +117,7 @@ skärningen med *y*-axeln kan läsas direkt ur ekvationen. Skärningen med
 *x*-axeln kräver däremot att vi löser en ekvation.
 
 ::: exempel "Exempel 2: Skärning med axlarna (Grund)"
+hjälpmedel: utan
 **Bestäm algebraiskt var linjen $y = 2x - 8$ skär<br>a) *y*-axeln&emsp;&emsp;b) *x*-axeln**
 
 ::: handskrift
@@ -166,6 +168,7 @@ $y$-koordinat ligger punkten på linjen. Blir det något annat ligger
 punkten inte på linjen, utan ovanför eller nedanför den.
 
 ::: exempel "Exempel 2: Ligger punkten på linjen? (Grund)"
+hjälpmedel: utan
 **Avgör om punkten ligger på linjen $y = -2x + 3$.<br>a)&nbsp;$(5, -7)$&emsp;&emsp;b)&nbsp;$(-4, 10)$**
 
 ::: handskrift

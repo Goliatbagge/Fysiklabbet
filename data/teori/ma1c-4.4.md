@@ -110,6 +110,7 @@ y: -6, 6
 :::
 
 ::: exempel "Exempel 1: Bestäm linjens ekvation (Grund)"
+hjälpmedel: utan
 **Bestäm ekvationen för linjen nedan.**
 
 ::: figur
@@ -136,6 +137,7 @@ $y = 2x + 3$.
 :::
 
 ::: exempel "Exempel 2: Bestäm riktningskoefficienten (Grund)"
+hjälpmedel: utan
 **Bestäm linjens riktningskoefficient.**
 
 ::: figur

@@ -85,3 +85,10 @@ for (const id of ids) {
     }
 }
 console.log(`Sammanfogade ${ids.length} avsnitt (${fragIds.length} med nya uppgifter, ${rattIds.length} med rättelser).`);
+// Nya matematikuppgifter utan hjälpmedelsmarkering (Utan räknare / Med
+// räknare / Med GeoGebra) får ett förslag ur kriterierna. Befintliga
+// markeringar rörs inte. Se .claude/hjalpmedel/KRITERIER.md.
+if (ids.some(id => /^ma/.test(id))) {
+    require('child_process').execFileSync(process.execPath,
+        [path.join(__dirname, '..', 'hjalpmedel', 'stampla.js')], { stdio: 'inherit' });
+}

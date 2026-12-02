@@ -31,6 +31,7 @@ eftersom vi dividerar sträckan hos en katet (ett mindre tal) med sträckan
 hos hypotenusan (ett större tal).
 
 ::: exempel "Exempel 1 — Sinus och cosinus ur sidorna (Grund)"
+hjälpmedel: utan
 **Beräkna för triangeln nedan<br>a) sin $u$&emsp;&emsp;b) cos $u$&emsp;&emsp;c) sin $v$&emsp;&emsp;d) cos $v$**
 
 ::: figur
@@ -78,6 +79,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Bestäm hypotenusan (Mellan)"
+hjälpmedel: räknare
 **Bestäm längden hos sidan $a$. Figuren är inte skalenlig.**
 
 ::: figur
@@ -107,6 +109,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Triangelns area (Mellan)"
+hjälpmedel: utan
 **Beräkna arean av triangeln nedan.**
 
 ::: figur

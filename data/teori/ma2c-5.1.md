@@ -16,6 +16,7 @@ till något") kallas **potensekvation**. Dessa kan lösas med två
 algebraiska metoder — antingen med potenslagar eller med rotuttryck.
 
 ::: exempel "Exempel 1 — Lös potensekvationen (Grund)"
+hjälpmedel: räknare
 **Lös potensekvationen $x^7 = 860$.**
 
 ::: handskrift
@@ -74,6 +75,7 @@ där
 :::
 
 ::: exempel "Exempel 2 — Aktier (Mellan)"
+hjälpmedel: utan
 **Du köper aktier för 12 000 kr.**
 
 ::: handskrift

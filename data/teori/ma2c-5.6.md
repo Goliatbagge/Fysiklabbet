@@ -31,6 +31,7 @@ $7^{\log_7 3} = 3$ och $5^{\log_5 12} = 12$ och så vidare.
 vanlig används det förkortade skrivsättet "lg".)
 
 ::: exempel "Exempel 1 — Lös med generell logaritm (Grund)"
+hjälpmedel: utan
 **Lös $3^x = 25$.**
 
 ::: handskrift
@@ -50,6 +51,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Bestäm utan räknare (Grund)"
+hjälpmedel: utan
 **Bestäm utan räknare<br>a)&nbsp;$\log_2 16$&emsp;&emsp;b)&nbsp;$\log_3 9$**
 
 ::: handskrift
@@ -70,6 +72,7 @@ Då $3^2 = 9$ gäller $\log_3 9 = 2$.
 :::
 
 ::: exempel "Exempel 3 — Skriv som en potens (Grund)"
+hjälpmedel: utan
 **Skriv 24 som en potens med basen 3.**
 
 ::: handskrift

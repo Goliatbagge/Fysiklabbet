@@ -16,6 +16,7 @@ sannolikheten för en kombination, multiplicerar vi bara sannolikheterna
 längs med den grenen.
 
 ::: exempel "Exempel 1 — Strumporna i lådan (Mellan)"
+hjälpmedel: utan
 **I en låda ligger 7 svarta och 3 vita strumpor. Du drar två strumpor
 efter varandra. Vad är sannolikheten att du<br>
 a) med återläggning drar två svarta strumpor?<br>

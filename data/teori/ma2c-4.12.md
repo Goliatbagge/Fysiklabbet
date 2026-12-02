@@ -106,6 +106,7 @@ v.s.b.
 :::
 
 ::: exempel "Exempel 1 — Kordasatsen (Grund)"
+hjälpmedel: utan
 **Bestäm längden av sidan markerad $x$.**
 
 ::: figur
@@ -138,6 +139,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Inskriven fyrhörning (Grund)"
+hjälpmedel: utan
 **Bestäm vinkeln $x$.**
 
 ::: figur

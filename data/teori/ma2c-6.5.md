@@ -77,6 +77,7 @@ bredare.
 :::
 
 ::: exempel "Exempel 1 — Längden hos vuxna män (Mellan)"
+hjälpmedel: utan
 **Anta att längden hos vuxna män är normalfördelad med medellängden
 181 cm och standardavvikelsen 8 cm.**
 
@@ -121,6 +122,7 @@ standardavvikelser" och över detta ligger 2,3 %.
 :::
 
 ::: exempel "Exempel 2 — Längden hos vuxna kvinnor (Geogebra) (Mellan)"
+hjälpmedel: geogebra
 **Vuxna kvinnor har medellängden 165,5 cm med standardavvikelsen
 6,15 cm. Hur<br>a) stor andel av kvinnorna är mellan 160 och 170 cm?<br>b) lång ska en kvinna vara för att vara längre än 99 % av alla kvinnor?**
 

@@ -43,6 +43,7 @@ Om möjligt,
 :::
 
 ::: exempel "Exempel 1 — Faktorisera (Mellan)"
+hjälpmedel: utan
 **Faktorisera<br>a)&nbsp;$18x^2 + 45x^3 - 81x^4$&emsp;&emsp;b)&nbsp;$x^2 - 6x + 9$&emsp;&emsp;c)&nbsp;$50x^2 - 98$**
 
 ::: handskrift
@@ -131,6 +132,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Förkorta ett rationellt uttryck (Mellan)"
+hjälpmedel: utan
 **Förkorta $\dfrac{x^2 - 9}{5x + 15}$ så långt som möjligt.**
 
 ::: handskrift

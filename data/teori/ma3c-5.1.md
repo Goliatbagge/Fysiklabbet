@@ -38,6 +38,7 @@ Om vi till $f(x) = 2x$ ska ange
 :::
 
 ::: exempel "Exempel 1 — En och samtliga primitiva funktioner (Grund)"
+hjälpmedel: utan
 **Ange för funktionen $f(x) = 3x^2$<br>a) en primitiv funktion&emsp;&emsp;b) samtliga primitiva funktioner**
 
 ::: handskrift
@@ -74,6 +75,7 @@ exponentialfunktioner med basen $e$.
 :::
 
 ::: exempel "Exempel 2 — Bestäm en primitiv funktion (Grund)"
+hjälpmedel: utan
 **Bestäm en primitiv funktion till<br>a)&nbsp;$f(x) = 5$&emsp;&emsp;b)&nbsp;$f(x) = 14x^2 - 3$&emsp;&emsp;c)&nbsp;$f(x) = e^{4x}$**
 
 ::: handskrift
@@ -114,6 +116,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Bestäm samtliga primitiva funktioner (Grund)"
+hjälpmedel: utan
 **Bestäm samtliga primitiva funktioner till<br>a)&nbsp;$f(x) = 6x$&emsp;&emsp;b)&nbsp;$f(x) = 6e^{3x}$**
 
 ::: handskrift

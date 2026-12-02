@@ -148,6 +148,7 @@ Udda exponent, här $y = x^3$. Varje vågrät linje skär grafen exakt en gång.
   har samma tecken som $b$.
 
 ::: exempel "Exempel 1 — Funktionsvärde och ekvation (Grund)"
+hjälpmedel: utan
 **Låt $f(x) = x^4$.<br>a) Bestäm $f(2)$.&emsp;&emsp;b) Lös ekvationen $f(x) = 2$.**
 
 ::: handskrift
@@ -190,6 +191,7 @@ till vänster om *y*-axeln och en gång till höger.
 :::
 
 ::: exempel "Exempel 2 — Läs av en potensfunktion ur grafen (Grund)"
+hjälpmedel: utan
 **Figuren visar grafen till en potensfunktion $f$. Använd grafen för att<br>a) bestämma $f(2)$&emsp;&emsp;b) lösa ekvationen $f(x) = 8$.**
 
 ::: figur
@@ -233,6 +235,7 @@ en lösning på var sida om *y*-axeln.
 :::
 
 ::: exempel "Exempel 3 — Bestäm konstanten med hjälp av en punkt (Mellan)"
+hjälpmedel: utan
 **Grafen till potensfunktionen $f(x) = C \cdot x^2$ går genom punkten $(3, 18)$. Bestäm $C$.**
 
 ::: handskrift
@@ -266,6 +269,7 @@ $$
 :::
 
 ::: exempel "Exempel 4 — Belysningen från en lampa (Avancerad)"
+hjälpmedel: utan
 **En fotograf mäter belysningen från en lampa med en ljusmätare. På avståndet 1 m från lampan är belysningen 180 lux, och på avståndet 3 m är den 20 lux. Belysningen $E(x)$ lux på avståndet $x$ meter kan beskrivas med en potensfunktion $E(x) = C \cdot x^a$.<br>a) Bestäm konstanterna $C$ och $a$.<br>b) På vilket avstånd från lampan är belysningen 5 lux?**
 
 ::: handskrift

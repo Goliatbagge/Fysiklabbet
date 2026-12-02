@@ -34,6 +34,7 @@ vektorn fås som vektorn från startpunkten till slutpunkten
 :::
 
 ::: exempel "Exempel 1 — Addera vektorer (Grund)"
+hjälpmedel: utan
 **Figurerna visar vektorerna $\vec{u}$ och $\vec{v}$. Rita vektorn
 $\vec{w} = \vec{u} + \vec{v}$.**
 

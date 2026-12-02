@@ -29,6 +29,7 @@ faktorisera uttryck, lösa ekvationer och bestämma gränsvärden.
 :::
 
 ::: exempel "Exempel 1 — Förenkla ett uttryck (Grund)"
+hjälpmedel: geogebra
 **Förenkla $(x + 3)(x - 1)(x + 5)$ med symbolhanterande hjälpmedel.**
 
 ::: handskrift
@@ -54,6 +55,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Faktorisera ett uttryck (Grund)"
+hjälpmedel: geogebra
 **Faktorisera $x^3 + 7x^2 + 7x - 15$ med symbolhanterande hjälpmedel.**
 
 ::: handskrift
@@ -77,6 +79,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Lös en tredjegradsekvation (Grund)"
+hjälpmedel: geogebra
 **Lös ekvationen $x^3 - x^2 - 3x + 3 = 0$ med symbolhanterande hjälpmedel.
 Svara<br>a) med två decimaler&emsp;&emsp;b) exakt.**
 
@@ -115,6 +118,7 @@ form med knapparna "$=$" och "$\approx$" utan att skriva om hela
 kommandot.
 
 ::: exempel "Exempel 4 — Funktionsvärde och ekvationslösning (Grund)"
+hjälpmedel: geogebra
 **Funktionen $f(x) = x^3 - 4x^2$ är given. Med symbolhanterande hjälpmedel,
 bestäm<br>a) $f(7)$&emsp;&emsp;b) lösningen till $f(x) = 7$.**
 
@@ -153,6 +157,7 @@ $$
 :::
 
 ::: exempel "Exempel 5 — Gränsvärde (Grund)"
+hjälpmedel: geogebra
 **Bestäm $\displaystyle\lim_{x \to \infty} \frac{3x + 2}{x - 1}$ med
 symbolhanterande hjälpmedel.**
 

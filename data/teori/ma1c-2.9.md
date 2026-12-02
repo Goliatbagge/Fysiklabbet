@@ -47,6 +47,7 @@ $$
 :::
 
 ::: exempel "Exempel 1 — Enkla andra- och tredjegradsekvationer (Grund)"
+hjälpmedel: räknare
 **Lös<br>a)&nbsp;$x^2 = 64$&emsp;&emsp;b)&nbsp;$x^2 = 10$&emsp;&emsp;c)&nbsp;$x^2 = -9$&emsp;&emsp;d)&nbsp;$x^3 = 343$&emsp;&emsp;e)&nbsp;$x^3 = -27$&emsp;&emsp;f)&nbsp;$3x^2 - 2{,}31 = 17{,}97$**
 
 ::: handskrift
@@ -110,6 +111,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Kvadraten och kuben (Grund)"
+hjälpmedel: utan
 **Bestäm sidan hos en<br>a) kvadrat med arean $4\,096\ \mathrm{cm^2}$&emsp;&emsp;b) kub med volymen $4\,096\ \mathrm{cm^3}$**
 
 ::: handskrift
@@ -161,6 +163,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — En parentes i kvadrat (Mellan)"
+hjälpmedel: utan
 **Lös ekvationen $(x-5)^2 = 36$**
 
 ::: handskrift

@@ -110,6 +110,48 @@ Lösningsförslagen till Avancerad-uppgifter på sajten ska därför vara
 skrivna så att de själva skulle få AK: varje steg motiverat, alla fall
 utredda, korrekt notation och ett tydligt svar.
 
+## Hjälpmedel: avgör det när uppgiften skrivs
+
+Varje uppgift får fältet `hjalpmedel` direkt efter `level:`, och det
+avgörs i samma stund som uppgiften skrivs, inte i efterhand:
+
+```js
+{
+    level: 2,
+    hjalpmedel: 'räknare',     // 'utan' | 'räknare' | 'geogebra'
+    question: `…`,
+```
+
+Fråga: i vilket delprov hade uppgiften stått på ett nationellt prov? I
+delprov B och C (utan digitala verktyg) står algebra, exakta svar, enkla
+tal, avläsning ur en given figur, begrepp och bevis. I delprov D står
+mätvärden med många siffror, avrundade svar och allt som kräver ett
+grafritande eller symbolhanterande verktyg. Hela kriterierna:
+`.claude/hjalpmedel/KRITERIER.md`.
+
+- **Talen följer markeringen.** En Utan räknare-uppgift har tal som går
+  att räkna för hand (heltal, enkla bråk, standardvinklar, snälla rötter).
+  Vill du ha en Utan räknare-uppgift, välj talen därefter, och skriv inte
+  "svara med en decimal" i den.
+- **Skriv "utan räknare" i frågan** bara när det är en del av uppgiften
+  (huvudräkning, exakt svar). Markeringen säger redan vilket hjälpmedel som
+  gäller.
+- **GeoGebra** bara när verktyget behövs för att lösa uppgiften, och då
+  ska lösningsförslaget visa hur (kommando eller verktyg), inte bara
+  svaret.
+- Blanda: ett avsnitt ska ha uppgifter utan räknare även när ämnet är
+  numeriskt, på samma sätt som proven har räkneuppgifter i delprov B.
+
+Typfall i Ma 4 och Matematik specialisering:
+
+- Exakta trigonometriska värden, trigonometriska ekvationer med
+  standardvinklar, formler och bevis, komplexa tal på räkneform och polär
+  form, polynomdivision: utan.
+- Trigonometriska ekvationer och modeller med decimalsvar: med räknare.
+- Area mellan kurvor med skärningar som inte går att räkna exakt,
+  rotationsvolymer och integraler utan elementär primitiv funktion,
+  extremvärden i tillämpningar med digitala verktyg: GeoGebra.
+
 ## Grund (E-poäng)
 
 ### Kännetecken

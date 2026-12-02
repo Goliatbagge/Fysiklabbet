@@ -57,6 +57,7 @@ där $a$, $b$ och $c$ är konstanter.
 :::
 
 ::: exempel "Exempel 1 — Parallell linje och allmän form (Mellan)"
+hjälpmedel: utan
 **En linje beskrivs av $y = 3x - 5$. Ange ekvationen för<br>a) en parallell
 linje som går genom (1, 2)<br>b) linjen i allmän form.**
 
@@ -114,6 +115,7 @@ Vi skiftar VL och HL och sorterar termerna i "bokstavsordning".
 :::
 
 ::: exempel "Exempel 2 — *k*-värde ur allmän form (Mellan)"
+hjälpmedel: utan
 **Ange $k$-värdet för linjen som beskrivs av $2x + 3y - 6 = 0$.**
 
 ::: handskrift
@@ -155,6 +157,7 @@ och vi ser nu lätt att $k = -\dfrac{2}{3}$.
 :::
 
 ::: exempel "Exempel 3 — Vertikal linje (Grund)"
+hjälpmedel: utan
 **Ange ekvationen för linjen nedan.**
 
 ::: figur

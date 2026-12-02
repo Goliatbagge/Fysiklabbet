@@ -19,6 +19,7 @@ ekvationssystem.
 :::
 
 ::: exempel "Exempel 1 — Kor och höns (Mellan)"
+hjälpmedel: utan
 **En bonde har kor och höns. Totalt har djuren 100 huvuden och 352 ben.
 Hur många kor respektive höns har bonden?**
 
@@ -93,6 +94,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Summa och differens (Grund)"
+hjälpmedel: utan
 **Två tal har summan 19 och differensen 5. Vilka är talen?**
 
 ::: handskrift

@@ -39,6 +39,7 @@ Vinkelsumman i en
 Undersök vinkelsumman själv i den digitala <a class="artikel-lank" href="geobrada.html?n=4">geobrädan</a>: spänn upp en fyrhörning, mät vinklarna med gradskivan och lägg ihop dem. Pröva sedan med fler hörn.
 
 ::: exempel "Exempel 1 — Vinkelsumman i en femhörning (Grund)"
+hjälpmedel: utan
 **Vad är vinkelsumman i en femhörning?**
 
 ::: handskrift

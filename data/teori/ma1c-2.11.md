@@ -56,6 +56,7 @@ med negativa tal.
 :::
 
 ::: exempel "Exempel 1 — Lös olikheterna (Mellan)"
+hjälpmedel: utan
 **Lös<br>a)&nbsp;$3x - 5 < 22$&emsp;&emsp;b)&nbsp;$7(6 - x) \leq 105$&emsp;&emsp;c)&nbsp;$\dfrac{6a}{5} > 3a - 18$**
 
 ::: handskrift
@@ -161,6 +162,7 @@ olikhetstecknet vändas, det vill säga $a < 10$.
 :::
 
 ::: exempel "Exempel 2 — Olikheter av andra graden (Mellan)"
+hjälpmedel: utan
 **Lös<br>a)&nbsp;$x^2 < 4$&emsp;&emsp;b)&nbsp;$x^2 > 4$**
 
 ::: handskrift
@@ -234,6 +236,7 @@ En punkt ligger i området om dess koordinater uppfyller varje olikhet. Det
 prövar vi genom att sätta in koordinaterna, en olikhet i taget.
 
 ::: exempel "Exempel 3 — Beskriv ett område med olikheter (Mellan)"
+hjälpmedel: utan
 **Det skuggade området i figuren begränsas av linjerna $y = 1$, $x = 5$ och $y = x$.<br>a) Teckna de olikheter som tillsammans beskriver området.<br>b) Avgör om punkterna $(4, 2)$ och $(2, 3)$ ligger i området.**
 
 ::: figur

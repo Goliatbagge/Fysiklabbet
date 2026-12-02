@@ -63,6 +63,7 @@ täljare och nämnare med samma tal eller uttryck. Att **förkorta** innebär
 att dividera både täljare och nämnare med en gemensam faktor.
 
 ::: exempel "Exempel 1 — Förläng ett bråk (Grund)"
+hjälpmedel: utan
 **Förläng $\dfrac{3}{4}$ med 5.**
 
 ::: handskrift
@@ -81,6 +82,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Förkorta ett bråk (Grund)"
+hjälpmedel: utan
 **Förkorta $\dfrac{14}{21}$.**
 
 ::: handskrift
@@ -111,6 +113,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Förläng ett rationellt uttryck (Grund)"
+hjälpmedel: utan
 **Förläng $\dfrac{x + 3}{8}$ med $(x - 2)$. Svara i faktoriserad form och i
 utvecklad form.**
 
@@ -131,6 +134,7 @@ $\dfrac{x^2 + x - 6}{8x - 16}$ (utvecklad form)
 :::
 
 ::: exempel "Exempel 4 — Förkorta rationella uttryck (Mellan)"
+hjälpmedel: utan
 **Förkorta**
 
 ::: handskrift

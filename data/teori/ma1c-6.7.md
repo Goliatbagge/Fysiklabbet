@@ -21,6 +21,7 @@ parallellförflyttning enligt tidigare.
 :::
 
 ::: exempel "Exempel 1 — Subtrahera vektorer (Grund)"
+hjälpmedel: utan
 **Figuren visar vektorerna $\vec{u}$ och $\vec{v}$. Rita vektorn
 $\vec{w} = \vec{u} - \vec{v}$.**
 

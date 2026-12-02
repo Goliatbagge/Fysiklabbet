@@ -49,6 +49,7 @@ storleken på bråket. När vi
 :::
 
 ::: exempel "Exempel 1 — Förkorta ett bråk (Grund)"
+hjälpmedel: utan
 **Förkorta $\dfrac{6}{15}$ med 3.**
 
 ::: handskrift
@@ -67,6 +68,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Förläng ett bråk (Grund)"
+hjälpmedel: utan
 **Förläng $\dfrac{2}{3}$ så att nämnaren blir 12.**
 
 ::: handskrift
@@ -106,6 +108,7 @@ nämnare**. Vi inser till exempel lätt att $\dfrac{5}{7}$ är större än $\dfr
 :::
 
 ::: exempel "Exempel 3 — Vilket bråk är störst? (Mellan)"
+hjälpmedel: utan
 **Vilket bråk är störst: $\dfrac{4}{9}$ eller $\dfrac{3}{7}$?**
 
 ::: handskrift

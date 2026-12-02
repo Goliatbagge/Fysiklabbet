@@ -28,6 +28,7 @@ En ekvation där variabeln, till exempel $x$, är under ett rottecken kallas
 :::
 
 ::: exempel "Exempel 1 — Lös rotekvationerna (Mellan)"
+hjälpmedel: utan
 **Lös<br>a)&nbsp;$\sqrt{x} = 8$&emsp;&emsp;b)&nbsp;$\sqrt{x + 2} = 17$&emsp;&emsp;c)&nbsp;$x + 3\sqrt{x} - 4 = 0$**
 
 ::: handskrift
@@ -129,6 +130,7 @@ Stämmer inte! **Falsk rot!**
 :::
 
 ::: exempel "Exempel 2 — Alternativ lösning med variabelsubstitution (Avancerad)"
+hjälpmedel: utan
 **Lös $x + 3\sqrt{x} - 4 = 0$ med variabelsubstitution.**
 
 ::: handskrift

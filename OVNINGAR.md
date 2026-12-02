@@ -826,6 +826,31 @@ synliga grafikbuggarna.
 kontrollera att inget överlappar, att etiketter är läsbara och att geometrin
 stämmer — på både bred och smal skärm.
 
+## Hjälpmedel i matematiken: Utan räknare, Med räknare, Med GeoGebra
+
+**Varje matematikövning har fältet `hjalpmedel`**, direkt efter `level:`
+(infört 2026-12-02): `'utan'`, `'räknare'` eller `'geogebra'`. Det visas
+som en liten ikon bredvid nivån. Exemplen i teorin får samma markering som
+raden `hjälpmedel: utan` direkt efter `::: exempel "…"`.
+
+Välj efter vad uppgiften kräver, med de nationella proven som måttstock
+(delprov B/C utan digitala verktyg, delprov D med). Kriterierna står i
+[`.claude/hjalpmedel/KRITERIER.md`](.claude/hjalpmedel/KRITERIER.md). Kort:
+
+- **Utan räknare**: algebra, exakta svar, heltal och enkla bråk,
+  standardvinklar, avläsning ur given graf eller figur, begrepp och bevis.
+- **Med räknare**: mätvärden och belopp med flera gällande siffror,
+  förändringsfaktorer som upphöjs, trigonometri med andra vinklar än
+  standardvinklarna, logaritmer och rötter som decimaltal, avrundade svar.
+- **Med GeoGebra**: uppgiften kräver ett digitalt verktyg, ekvationer som
+  inte går att lösa algebraiskt på kursens nivå, regression, numerisk
+  derivata och integral, statistik på många värden, normalfördelningens
+  sannolikheter.
+
+`node .claude/hjalpmedel/stampla.js` fyller i ett förslag i uppgifter som
+saknar markering (merga.js kör den själv). Granska förslaget, och kör
+`node .claude/verify-hjalpmedel.js` före commit.
+
 ## Flervalsfrågor
 
 Anges med `choices` (array av markdown-strängar) och `correct` (0-indexerat

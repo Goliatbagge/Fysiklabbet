@@ -55,6 +55,7 @@ vidare till metod 2. Fungerar inte metod 2, gå vidare till metod 3.
 :::
 
 ::: exempel "Exempel 1 — Sätta in värdet direkt (Grund)"
+hjälpmedel: utan
 **Bestäm $\displaystyle\lim_{x \to 2} (x + 5)$.**
 
 ::: handskrift
@@ -74,6 +75,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Förkorta uttrycket (Mellan)"
+hjälpmedel: utan
 **Bestäm $\displaystyle\lim_{x \to 1} \frac{x^2 - 1}{x - 1}$ a) med tabeller
 b) genom att förkorta uttrycket.**
 
@@ -120,6 +122,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Gränsvärde saknas (Mellan)"
+hjälpmedel: utan
 **Bestäm $\displaystyle\lim_{x \to 3} \frac{x + 1}{x - 3}$.**
 
 ::: handskrift
@@ -173,6 +176,7 @@ Ett uttryck med en oändlighet
 :::
 
 ::: exempel "Exempel 4 — Oändlighet i nämnaren (Grund)"
+hjälpmedel: utan
 **Bestäm $\displaystyle\lim_{x \to \infty} \frac{5}{x}$.**
 
 ::: handskrift
@@ -188,6 +192,7 @@ då 0.
 :::
 
 ::: exempel "Exempel 5 — Oändlighet i både täljare och nämnare (Mellan)"
+hjälpmedel: utan
 **Bestäm $\displaystyle\lim_{x \to \infty} \frac{3x + 2}{x - 1}$.**
 
 ::: handskrift

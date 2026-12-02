@@ -71,6 +71,7 @@ delarna heter vid olika räknesätt. Lär dig dessa utantill!
 :::
 
 ::: exempel "Exempel 1 — Räkna i rätt ordning (Grund)"
+hjälpmedel: utan
 **Beräkna<br>a)&nbsp;$5 \cdot (3 + 6)$&emsp;&emsp;b)&nbsp;$8 \cdot 10 - (4 \cdot 2 - 3)$&emsp;&emsp;c)&nbsp;$9 \cdot 5 - (10 - 7)^2$&emsp;&emsp;d)&nbsp;$\dfrac{15}{5 - 2}$**
 
 ::: handskrift

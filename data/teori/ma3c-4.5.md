@@ -60,6 +60,7 @@ alternativ till teckentabellen så länge $f''(a) \neq 0$.
 :::
 
 ::: exempel "Exempel 1 — Andraderivatametoden (Mellan)"
+hjälpmedel: utan
 **Bestäm lokala maximi-, minimi- och terrasspunkter till
 $f(x) = \dfrac{x^3}{3} - 9x$.**
 

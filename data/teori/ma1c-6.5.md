@@ -35,6 +35,7 @@ Längden av en vektor $\vec{u}$ skrivs $|\vec{u}|$ och utläses
 sats, på samma sätt som sträckor i koordinatsystem.
 
 ::: exempel "Exempel 1 — Samma, motsatta och parallella (Grund)"
+hjälpmedel: utan
 **Studera nedanstående vektorer.**
 
 ::: figur
@@ -66,6 +67,7 @@ har samma lutning är de parallella vektorer.
 :::
 
 ::: exempel "Exempel 2 — Vektorns längd (Grund)"
+hjälpmedel: utan
 **Beräkna längden av vektorn $\overrightarrow{AB}$. En ruta motsvarar
 1 l.e.**
 

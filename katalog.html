@@ -36,6 +36,7 @@
     <script>document.write('<scr' + 'ipt src="data/exittickets.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/ovningsblad.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/visualiseringar/index.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="hjalpmedel.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="graf.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="minisim.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
@@ -550,6 +551,20 @@
                         if (kort && kort !== slug) ankare += ' data-blockkort="' + kort + '"';
                     }
                     out.push('<div class="lab-block lab-block-' + ty + '"' + ankare + '>');
+                    // Hjälpmedelsmarkering i matematikens exempel: raden
+                    // "hjälpmedel: utan|räknare|geogebra" direkt efter
+                    // öppningsraden blir en liten ikon längst till höger i
+                    // rubrikraden, efter nivån (hjalpmedel.js). Den ligger i
+                    // .lab-block-title, så att stegen i presentationsläget och
+                    // pennans uppgiftspanel hoppar över den.
+                    let hm = '';
+                    if (ty === 'exempel') {
+                        const mh = (lines[i + 1] || '').match(/^hjälpmedel:\s*(\S+)\s*$/i);
+                        if (mh) {
+                            i++;
+                            hm = window.HJALPMEDEL ? window.HJALPMEDEL.html(mh[1]) : '';
+                        }
+                    }
                     if (title) {
                         // '*pq*-formeln' → kursiverad variabeldel (<em>pq</em>).
                         let t = escapeHtml(title).replace(/\*([^*]+)\*/g, '<em>$1</em>');
@@ -557,8 +572,16 @@
                         // diskret etikett i rubrikradens högerkant (.lab-niva i
                         // styles-laborans.css) i stället för en svart parentes.
                         const mNiva = /^(.*\S)\s*\((Grund|Mellan|Avancerad)\)$/.exec(t);
-                        if (mNiva) t = '<span>' + mNiva[1] + '</span><span class="lab-niva">' + mNiva[2] + '</span>';
-                        out.push('<div class="lab-block-title' + (mNiva ? ' har-niva' : '') + '">' + t + '</div>');
+                        if (mNiva || hm) {
+                            const niva = mNiva ? '<span class="lab-niva">' + mNiva[2] + '</span>' : '';
+                            const hoger = hm ? '<span class="lab-titel-hoger">' + niva + hm + '</span>' : niva;
+                            out.push('<div class="lab-block-title' + (mNiva ? ' har-niva' : '') + (hm ? ' har-hjalpmedel' : '') + '">' +
+                                '<span>' + (mNiva ? mNiva[1] : t) + '</span>' + hoger + '</div>');
+                        } else {
+                            out.push('<div class="lab-block-title">' + t + '</div>');
+                        }
+                    } else if (hm) {
+                        out.push('<div class="lab-block-title lab-block-title-tom">' + hm + '</div>');
                     }
                     out.push('');
                 } else if (close && stack.length > 0) {
@@ -3320,7 +3343,13 @@
             return (
                 <div className={`lab-ovning lab-ovning-level-${uppgift.level}`}>
                     <div className="lab-ovning-head">
-                        <span className="lab-mono-label">{levelLabel}</span>
+                        <span className="lab-ovning-head-vanster">
+                            <span className="lab-mono-label">{levelLabel}</span>
+                            {uppgift.hjalpmedel && window.HJALPMEDEL && (
+                                <span className="hjalpmedel-plats"
+                                      dangerouslySetInnerHTML={{ __html: window.HJALPMEDEL.html(uppgift.hjalpmedel) }} />
+                            )}
+                        </span>
                         <span className="lab-mono-label">Uppgift {index + 1} / {total}</span>
                     </div>
                     <MarkdownBody source={fraga} className="lab-ovning-question" />

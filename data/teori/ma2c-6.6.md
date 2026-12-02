@@ -40,6 +40,7 @@ vägbredd/antal olyckor kan ha svag negativ korrelation och
 äggkonsumtion/kriminalitet har ingen korrelation.
 
 ::: exempel "Exempel 1 — Glassförsäljningen (Mellan)"
+hjälpmedel: utan
 **Medeltemperaturen och ett företags försäljning av glass under en
 vecka visas nedan.**
 

@@ -85,6 +85,7 @@ Cosinussatsen går att använda för trianglar med
 :::
 
 ::: exempel "Exempel 1 — Bestäm en sida med cosinussatsen (Grund)"
+hjälpmedel: räknare
 **Bestäm sidan $c$ i triangeln nedan.**
 
 ::: figur
@@ -108,6 +109,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Bestäm alla vinklar med cosinussatsen (Mellan)"
+hjälpmedel: räknare
 **Beräkna vinklarna i triangeln nedan.**
 
 ::: figur

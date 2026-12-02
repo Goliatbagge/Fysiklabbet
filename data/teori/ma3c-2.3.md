@@ -57,6 +57,7 @@ $$
 :::
 
 ::: exempel "Exempel 1 — Derivatans definition (Mellan)"
+hjälpmedel: utan
 **Funktionen $f(x) = x^2$ är given. Bestäm<br>
 a)&nbsp;$f'(5)$&emsp;&emsp;b) tangentens lutning då $x = 5$.**
 

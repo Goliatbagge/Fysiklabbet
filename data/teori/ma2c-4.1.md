@@ -63,6 +63,7 @@ får en viss storlek. Motiveringar kan skrivas kortfattat i parentes, se
 exemplen nedan.
 
 ::: exempel "Exempel 1 — Alternatvinklar (Grund)"
+hjälpmedel: utan
 **Beräkna vinkeln $x$ om linjerna L₁ och L₂ är parallella.**
 
 ::: figur
@@ -83,6 +84,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Hjälpvinkel (Mellan)"
+hjälpmedel: utan
 **Beräkna vinkeln $v_1$ om linjerna L₁ och L₂ är parallella.**
 
 ::: handskrift

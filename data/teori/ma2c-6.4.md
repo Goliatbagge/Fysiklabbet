@@ -89,6 +89,7 @@ $$
 :::
 
 ::: exempel "Exempel 1 — Standardavvikelse i Geogebra (Grund)"
+hjälpmedel: geogebra
 **Beräkna standardavvikelsen för mätvärdena 2, 4, 12, 24 och 43.**
 
 ::: handskrift

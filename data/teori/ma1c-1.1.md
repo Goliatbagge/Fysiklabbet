@@ -47,6 +47,7 @@ Alla heltal är även rationella tal och reella tal, men inte nödvändigtvis
 naturliga tal.
 
 ::: exempel "Exempel 1 — Rationellt tal som inte är heltal (Grund)"
+hjälpmedel: utan
 **Ange ett rationellt tal som inte är ett heltal.**
 
 ::: handskrift
@@ -104,6 +105,7 @@ En kom ihåg-regel är att olikhetstecknet "gapar" åt det större värdet.
 :::
 
 ::: exempel "Exempel 2 — Sätt ut rätt olikhetstecken (Grund)"
+hjälpmedel: utan
 **Sätt ut korrekt olikhetstecken, < eller >, mellan talen.<br>
 a) 23&emsp;19&emsp;&emsp;&emsp;&emsp;b) −20&emsp;−3**
 
@@ -140,6 +142,7 @@ Minnesregel: "minus minus ger plus" och "plus minus ger minus".
 :::
 
 ::: exempel "Exempel 3 — Addition och subtraktion (Grund)"
+hjälpmedel: utan
 **Beräkna<br>a)&nbsp;$4 - (-9)$&emsp;&emsp;b)&nbsp;$25 + (-10)$**
 
 ::: handskrift
@@ -186,6 +189,7 @@ Minnesregel: "minus gånger minus ger plus" och "plus gånger minus ger minus".
 :::
 
 ::: exempel "Exempel 4 — Multiplikation och division (Grund)"
+hjälpmedel: utan
 **Beräkna<br>a)&nbsp;$4 \cdot (-3)$&emsp;&emsp;b)&nbsp;$(-5) \cdot (-9)$&emsp;&emsp;c)&nbsp;$\dfrac{35}{(-7)}$&emsp;&emsp;d)&nbsp;$\dfrac{(-42)}{(-7)}$**
 
 ::: handskrift
@@ -212,6 +216,7 @@ typ: negmult
 :::
 
 ::: exempel "Exempel 5 — Se upp med subtraktionen (Grund)"
+hjälpmedel: utan
 **Beräkna $(-5) - 3$**
 
 ::: handskrift

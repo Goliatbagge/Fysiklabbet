@@ -56,6 +56,7 @@ Sinussatsen går att använda för trianglar med
 - två sidor och en icke-mellanliggande vinkel kända.
 
 ::: exempel "Exempel 1 — Bestäm en sida med sinussatsen (Grund)"
+hjälpmedel: räknare
 **Bestäm sidan $a$ i triangeln nedan.**
 
 ::: figur
@@ -85,6 +86,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Bestäm en vinkel med sinussatsen (Mellan)"
+hjälpmedel: räknare
 **En triangel $ABC$ har sidorna $a = 7$ cm och $b = 10$ cm. Vinkeln $B$,
 mitt emot sidan $b$, är $40^\circ$. Bestäm vinkeln $A$, mitt emot sidan
 $a$.**

@@ -25,6 +25,7 @@ gör.)
 :::
 
 ::: exempel "Exempel 1 — Variabeln redan utlöst (Grund)"
+hjälpmedel: utan
 **Lös ekvationssystemet**
 
 ::: handskrift
@@ -100,6 +101,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Lös ut en variabel först (Mellan)"
+hjälpmedel: utan
 **Lös ekvationssystemet**
 
 ::: handskrift

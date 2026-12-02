@@ -46,6 +46,7 @@ $$
 :::
 
 ::: exempel "Exempel 1 — Yttervinkelsatsen (Mellan)"
+hjälpmedel: utan
 **Betrakta nedanstående figur. Yttervinkelsatsen lyder: "Yttervinkeln
 $x$ är lika med summan av de två motstående vinklarna $a$ och $c$, det vill säga
 $x = a + c$." Bevisa att yttervinkelsatsen gäller.**
@@ -92,6 +93,7 @@ v.s.b.
 :::
 
 ::: exempel "Exempel 2 — Kvadraten av ett jämnt tal (Avancerad)"
+hjälpmedel: utan
 **Visa att kvadraten av ett jämnt tal alltid är delbar med 4.**
 
 ::: handskrift
@@ -120,6 +122,7 @@ v.s.v.
 :::
 
 ::: exempel "Exempel 3 — Tre på varandra följande heltal (Mellan)"
+hjälpmedel: utan
 **Visa att om $a$, $b$ och $c$ är tre på varandra följande heltal så
 gäller att deras summa är delbar med 3.**
 

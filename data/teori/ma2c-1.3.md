@@ -22,6 +22,7 @@ kallas **additionsmetoden**.
 :::
 
 ::: exempel "Exempel 1 — Addera direkt (Grund)"
+hjälpmedel: utan
 **Lös ekvationssystemet**
 
 ::: handskrift
@@ -95,6 +96,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Multiplicera ena ekvationen först (Mellan)"
+hjälpmedel: utan
 **Lös ekvationssystemet**
 
 ::: handskrift
@@ -182,6 +184,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Multiplicera båda ekvationerna (Mellan)"
+hjälpmedel: utan
 **Lös ekvationssystemet**
 
 ::: handskrift

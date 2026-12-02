@@ -24,6 +24,7 @@ Två månghörningar är likformiga om
 :::
 
 ::: exempel "Exempel 1 — Är parallellogrammen likformiga? (Mellan)"
+hjälpmedel: utan
 **Är parallellogrammen likformiga? Motstående vinklar i en
 parallellogram är lika stora. Motstående sidor i en parallellogram är
 lika stora.**
@@ -74,6 +75,7 @@ parallellogrammen likformiga.
 :::
 
 ::: exempel "Exempel 2 — Bestäm sidan (Grund)"
+hjälpmedel: utan
 **Figurerna är likformiga. Bestäm sidan $x$.**
 
 ::: figur

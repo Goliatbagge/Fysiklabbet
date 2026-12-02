@@ -63,6 +63,7 @@ sidorna $b$ och $c$. Areasatsen fungerar alltså för trianglar där två sidor
 och den mellanliggande vinkeln är kända.
 
 ::: exempel "Exempel 1 — Beräkna arean av en triangel (Grund)"
+hjälpmedel: räknare
 **Beräkna arean av triangeln nedan.**
 
 ::: figur
@@ -87,6 +88,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Bestäm en mellanliggande vinkel (Mellan)"
+hjälpmedel: räknare
 **En triangel har arean $10$ cm². En sida är $4{,}0$ cm och en annan är
 $12{,}0$ cm. Bestäm den mellanliggande vinkeln till dessa sidor.**
 

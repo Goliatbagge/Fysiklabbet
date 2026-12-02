@@ -38,6 +38,7 @@ kallas **avrundningssiffra**.
 :::
 
 ::: exempel "Exempel 1 — Avrundning (Grund)"
+hjälpmedel: räknare
 **Avrunda 61,4738 till<br>a) tiondelar&emsp;&emsp;b) ental&emsp;&emsp;c) tiotal**
 
 ::: handskrift
@@ -101,6 +102,7 @@ Vid
 :::
 
 ::: exempel "Exempel 2 — Värdesiffror vid multiplikation (Mellan)"
+hjälpmedel: utan
 **Framsidan av en bok är 19,5 cm × 24 cm. Bestäm framsidans area.**
 
 ::: handskrift
@@ -125,6 +127,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Decimaler vid subtraktion (Grund)"
+hjälpmedel: utan
 **Du har en bräda som är 1,73 meter och sågar av 1,3 meter. Hur lång är
 brädbiten som är kvar?**
 

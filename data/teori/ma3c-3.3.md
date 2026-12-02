@@ -110,6 +110,7 @@ derivera termvis.
 :::
 
 ::: exempel "Exempel 1 — Derivera potensuttryck (Mellan)"
+hjälpmedel: utan
 **Derivera**
 
 ::: handskrift

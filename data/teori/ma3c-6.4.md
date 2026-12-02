@@ -72,6 +72,7 @@ tangensfunktionen $180^\circ$.
 :::
 
 ::: exempel "Exempel 1 — Lös en tangensekvation (Grund)"
+hjälpmedel: räknare
 **Lös ekvationen $\tan v = 2$ i intervallet $0^\circ \leq v \leq 360^\circ$.**
 
 ::: handskrift

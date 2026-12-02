@@ -132,6 +132,7 @@ Förändringsfaktorn är alltid positiv och skild från 1 ($a > 0$ och
 $a \neq 1$). Med $a = 1$ ändras ingenting, och grafen blir en vågrät linje.
 
 ::: exempel "Exempel 1 — Tolka en exponentialfunktion (Grund)"
+hjälpmedel: utan
 **En bils värde $V$ efter $t$ år ges av funktionen
 $V(t) = 180\,000 \cdot 0{,}85^t$. Vad står 180 000 respektive 0,85
 för?**
@@ -184,6 +185,7 @@ y: -1, 7
 :::
 
 ::: exempel "Exempel 2 — Vilken funktion är uppritad? (Mellan)"
+hjälpmedel: utan
 **Vilken funktion är uppritad: $f(x) = 3^x$ eller $g(x) = 2^x$?**
 
 ::: figur
@@ -216,6 +218,7 @@ Slutsats: $g(x) = 2^x$ är den uppritade funktionen.
 :::
 
 ::: exempel "Exempel 3 — Andmaten i dammen (Avancerad)"
+hjälpmedel: räknare
 **Andmat är små flytande växter som kan breda ut sig över en damm. I en damm täckte andmaten $288\ \mathrm{m^2}$ två år efter att den upptäcktes och $972\ \mathrm{m^2}$ fem år efter upptäckten. Anta att den täckta ytan växer exponentiellt.<br>a) Hur stor yta täckte andmaten när den upptäcktes, och med hur många procent ökar ytan per år?<br>b) Dammen är $12\,000\ \mathrm{m^2}$. Hur många år efter upptäckten är hela dammen täckt, om ökningen fortsätter i samma takt?**
 
 ::: handskrift

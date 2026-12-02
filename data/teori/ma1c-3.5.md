@@ -25,6 +25,7 @@ När vi betalar av ett lån betalar vi **amortering** (återbetalning) *och*
 :::
 
 ::: exempel "Exempel 1 — Billånet (Avancerad)"
+hjälpmedel: utan
 **Ellen tar ett lån på 150 000 kr för att köpa en bil. Amorteringstiden
 är 5 år och hon amorterar lika stora belopp varje månad ("rak
 amortering"). Årsräntan på lånet är 4,8 %. Hur<br>

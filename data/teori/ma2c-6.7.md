@@ -45,6 +45,7 @@ kalkylblad, klickar på knappen "Visa statistik" och läser av
 $r^2$-värdet i tabellen.
 
 ::: exempel "Exempel 1 — Världens befolkning (Mellan)"
+hjälpmedel: geogebra
 **Världens befolkning vid några olika årtal redovisas i tabellen
 nedan.**
 

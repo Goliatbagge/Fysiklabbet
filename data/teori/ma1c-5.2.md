@@ -40,6 +40,7 @@ förändringen större än felmarginalen kan vi med 95 % säkerhet säga att det
 har skett en verklig förändring.
 
 ::: exempel "Exempel 1 — Favoritämnet (Mellan)"
+hjälpmedel: räknare
 **En stickprovsundersökning gjordes bland Sveriges gymnasieelever för att
 ta reda på hur många procent av naturelever som har matematik som
 favoritämne. Av 100 tillfrågade svarade 60 att de har matematik som

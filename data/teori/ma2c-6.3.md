@@ -33,6 +33,7 @@ Med Geogebra kan vi även bestämma percentiler och rita lådagram, se
 exemplet nedan.
 
 ::: exempel "Exempel 1 — Släktmiddagen i Geogebra (Mellan)"
+hjälpmedel: geogebra
 **På en släktmiddag är åldrarna 1, 3, 4, 8, 15, 27, 30, 33, 36, 41,
 42, 44, 46, 72 och 72 år. Använd ett digitalt verktyg för att<br>a) bestämma minsta värdet, nedre kvartil, median, övre kvartil och största värdet<br>b) avgöra hur gammal man ska vara för att tillhöra de 10 % äldsta<br>c) rita ett lådagram över åldrarna**
 
@@ -81,6 +82,7 @@ linjetjocklek med mera).
 :::
 
 ::: exempel "Exempel 2 — Frekvenstabell i Geogebra (Grund)"
+hjälpmedel: geogebra
 **Antalet syskon som varje elev hade på en skola med 177 elever
 undersöktes. Bestäm medelvärdet för antalet syskon utifrån nedanstående
 frekvenstabell.**

@@ -102,6 +102,7 @@ kvoter utom $k = 1$. (Är $k = 1$ är alla termer lika med $a_1$, och då
 :::
 
 ::: exempel "Exempel 1 — Bestäm summan (Mellan)"
+hjälpmedel: räknare
 **Bestäm<br>a) summan $3 + 6 + 12 + \ldots + 3 \cdot 2^{9}$<br>b) summan av de 8 första elementen i den geometriska talföljden $200,\ 100,\ 50,\ \ldots$**
 
 ::: handskrift
@@ -135,6 +136,7 @@ som den ska när alla termer är positiva.
 :::
 
 ::: exempel "Exempel 2 — Hur många termer? (Mellan)"
+hjälpmedel: utan
 **Summan $5 + 15 + 45 + \ldots + 98\,415$ är en geometrisk summa.<br>a) Hur många termer har summan?<br>b) Bestäm summan.**
 
 ::: handskrift
@@ -231,6 +233,7 @@ för varje insättning.
 :::
 
 ::: exempel "Exempel 3 — Sparkontot (Mellan)"
+hjälpmedel: räknare
 **Elin sätter in 5 000 kr på ett sparkonto i slutet av varje år. Räntan är 2,8 %.<br>a) Hur mycket finns på kontot direkt efter den tionde insättningen?<br>b) Hur mycket hade funnits på kontot i slutet av det tionde året om Elin i stället hade satt in pengarna i början av varje år?**
 
 ::: handskrift
@@ -281,6 +284,7 @@ längre.
 :::
 
 ::: exempel "Exempel 4 — Hur länge måste Elin spara? (Avancerad)"
+hjälpmedel: räknare
 **Elin fortsätter att sätta in 5 000 kr i slutet av varje år, med räntan 2,8 %. Hur många insättningar behövs för att behållningen direkt efter den sista insättningen ska bli minst 100 000 kr?**
 
 ::: handskrift

@@ -69,6 +69,7 @@ maximipunkt.
 :::
 
 ::: exempel "Exempel 1 — Bestäm lokala extrempunkter och deras karaktär (Mellan)"
+hjälpmedel: utan
 **Bestäm de lokala extrempunkterna och deras karaktär till funktionen**
 
 ::: handskrift
@@ -151,6 +152,7 @@ minimipunkt.
 :::
 
 ::: exempel "Exempel 2 — Extrempunkt till en andragradsfunktion (Grund)"
+hjälpmedel: utan
 **Bestäm extrempunkten och dess karaktär till funktionen**
 
 ::: handskrift

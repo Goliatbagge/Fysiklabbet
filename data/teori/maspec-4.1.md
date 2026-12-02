@@ -40,6 +40,7 @@ tar de delvis ut varandra. Det första exemplet visar hur summan ser ut
 i det fallet.
 
 ::: exempel "Exempel 1 — Två vektorer längs samma linje (Grund)"
+hjälpmedel: utan
 **Vektorerna $\vec{u}$ och $\vec{v}$ är riktade åt rakt motsatta håll.
 Vektorn $\vec{u}$ har längden 3 och vektorn $\vec{v}$ har längden 8.
 Bestäm summan $\vec{u} + \vec{v}$.**
@@ -80,6 +81,7 @@ Pythagoras sats, och för andra vinklar tar man till sinussatsen eller
 cosinussatsen.
 
 ::: exempel "Exempel 2 — Två vinkelräta krafter (Grund)"
+hjälpmedel: utan
 **På en kropp verkar två krafter som är vinkelräta mot varandra.
 Kraften $\vec{F}_1$ har storleken $6{,}0\ \mathrm{N}$ och kraften
 $\vec{F}_2$ har storleken $8{,}0\ \mathrm{N}$. Bestäm storleken av
@@ -173,6 +175,7 @@ börjar med.
 :::
 
 ::: exempel "Exempel 3 — Addera grafiskt med båda metoderna (Grund)"
+hjälpmedel: utan
 **Figuren visar vektorerna $\vec{u}$ och $\vec{v}$. Konstruera summan
 $\vec{u} + \vec{v}$ grafiskt med<br>a) polygonmetoden&emsp;&emsp;b) parallellogrammetoden.**
 
@@ -227,6 +230,7 @@ finns ett tal $k$ så att $\vec{u} = k\vec{v}$.
 :::
 
 ::: exempel "Exempel 4 — Multiplar av vektorer (Grund)"
+hjälpmedel: utan
 **Figuren visar vektorerna $\vec{u}$ och $\vec{v}$. Konstruera
 vektorerna<br>a)&nbsp;$3\vec{u}$&emsp;&emsp;b)&nbsp;$-\vec{v}$&emsp;&emsp;c)&nbsp;$-2\vec{v}$**
 
@@ -277,6 +281,7 @@ spetsen på $\vec{v}$ till spetsen på $\vec{u}$**.
 :::
 
 ::: exempel "Exempel 5 — Subtrahera grafiskt (Mellan)"
+hjälpmedel: utan
 **Vektorerna $\vec{u}$ och $\vec{v}$ är samma som i exempel 3.
 Konstruera differensen $\vec{u} - \vec{v}$ grafiskt med<br>a) polygonmetoden&emsp;&emsp;b) parallellogrammetoden.**
 

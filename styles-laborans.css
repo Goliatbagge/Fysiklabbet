@@ -4046,6 +4046,48 @@ body.laborans u .lab-term {
     gap: 8px;
 }
 
+/* Hjälpmedelsmarkering i matematiken (hjalpmedel.js): Utan räknare,
+   Med räknare eller Med GeoGebra. Ikonen står bredvid nivån i övningens
+   huvudrad och längst till höger i exempelrutans rubrikrad. */
+.lab-ovning-head-vanster {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.hjalpmedel-plats { display: inline-flex; }
+.hjalpmedel-ikon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid rgba(15, 22, 32, 0.16);
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--lab-ink);
+    flex: 0 0 auto;
+    cursor: help;
+}
+.hjalpmedel-ikon svg { display: block; }
+.hjalpmedel-ikon .hm-kryss { stroke: var(--lab-accent); stroke-width: 2.1; }
+.hjalpmedel-ikon .hm-punkt circle { fill: #8fb8ee; stroke: currentColor; stroke-width: 1.1; }
+/* I exempelrutan: rubriken till vänster, nivån och ikonen till höger. */
+.lab-block-title.har-hjalpmedel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+.lab-titel-hoger {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+}
+/* Negativ marginal: ikonen får inte göra rubrikraden högre. */
+.lab-block-title .hjalpmedel-ikon { margin: -8px -4px; letter-spacing: normal; }
+.lab-block-title-tom { display: flex; justify-content: flex-end; min-height: 16px; }
+
 .lab-ovning-question {
     color: var(--lab-ink);
     line-height: 1.6;

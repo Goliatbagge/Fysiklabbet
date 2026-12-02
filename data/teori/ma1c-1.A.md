@@ -26,6 +26,7 @@ ett annat sätt. Titta sedan på lösningen.
 
 *Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-1.6">avsnitt 1.6 Potenser med positiva heltalsexponenter</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-1.8">avsnitt 1.8 Rationella exponenter</a>.*
 ::: exempel "Exempel 1: En exponent i bråkform (Avancerad)"
+hjälpmedel: utan
 **Lös ekvationen $\sqrt{8} \cdot 4^{x} = 2^{6}$. Svara exakt.**
 
 ::: handskrift
@@ -99,6 +100,7 @@ $$
 
 *Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-1.6">avsnitt 1.6 Potenser med positiva heltalsexponenter</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-1.9">avsnitt 1.9 Grundpotensform och prefix</a>.*
 ::: exempel "Exempel 2: Hur många siffror har talet? (Avancerad)"
+hjälpmedel: utan
 **Hur många siffror har talet $4^{10} \cdot 5^{25}$? Lös uppgiften utan räknare.**
 
 ::: handskrift
@@ -153,6 +155,7 @@ Talet är alltså 3 125 följt av 20 nollor. Det har $4 + 20 = 24$ siffror.
 
 *Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-1.2">avsnitt 1.2 Bråk</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-1.3">avsnitt 1.3 Addition och subtraktion av bråk</a>.*
 ::: exempel "Exempel 3: Två bråk nära 1 (Avancerad)"
+hjälpmedel: utan
 **Vilket av talen $\dfrac{2\,024}{2\,025}$ och $\dfrac{2\,025}{2\,026}$ är störst? Motivera ditt svar utan räknare.**
 
 ::: handskrift
@@ -188,6 +191,7 @@ andra talet, och $\dfrac{1}{2\,026} < \dfrac{1}{2\,025}$.
 :::
 
 ::: exempel "Exempel 4: En summa som nästan försvinner (Avancerad)"
+hjälpmedel: utan
 **a) Visa att $\dfrac{1}{3} - \dfrac{1}{4} = \dfrac{1}{3 \cdot 4}$.<br>b) Beräkna $\dfrac{1}{1 \cdot 2} + \dfrac{1}{2 \cdot 3} + \dfrac{1}{3 \cdot 4} + \ldots + \dfrac{1}{9 \cdot 10}$ utan räknare.**
 
 ::: handskrift

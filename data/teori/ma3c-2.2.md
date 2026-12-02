@@ -39,6 +39,7 @@ vid tillämpningar blir "enheten på $y$-axeln" per "enheten på $x$-axeln".
 :::
 
 ::: exempel "Exempel 1 — Avläs tangentens lutning i en graf (Mellan)"
+hjälpmedel: utan
 **En granplanta har höjden $y$ dm efter $x$ år enligt diagrammet nedan. Med
 vilken hastighet växer granplantan efter 2 år?**
 

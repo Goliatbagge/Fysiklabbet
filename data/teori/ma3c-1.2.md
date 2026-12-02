@@ -43,6 +43,7 @@ lösningar.
 :::
 
 ::: exempel "Exempel 1 — Enkla polynomekvationer (Grund)"
+hjälpmedel: utan
 **Lös ekvationerna.<br>a)&nbsp;$x^5 = 32$&emsp;&emsp;b)&nbsp;$2x^4 = 162$&emsp;&emsp;c)&nbsp;$x^3 + 8 = 0$**
 
 ::: handskrift
@@ -105,6 +106,7 @@ brytas ut, och vänsterledet blir en produkt. Enligt **nollproduktmetoden**
 upp i två enklare ekvationer.
 
 ::: exempel "Exempel 2 — Bryt ut x (Mellan)"
+hjälpmedel: utan
 **Lös ekvationen $x^3 - 2x^2 - 15x = 0$.**
 
 ::: handskrift
@@ -141,6 +143,7 @@ Då blir ekvationen en andragradsekvation i $t$. När $t$ är bestämt går vi
 tillbaka till $x$ med $x^2 = t$.
 
 ::: exempel "Exempel 3 — Byt variabel (Mellan)"
+hjälpmedel: utan
 **Lös ekvationen $x^4 - 10x^2 + 9 = 0$.**
 
 ::: handskrift
@@ -234,6 +237,7 @@ ger ett polynom av grad $n$ med $n$ nollställen $n$ faktorer.
 :::
 
 ::: exempel "Exempel 4 — Faktorer och nollställen (Avancerad)"
+hjälpmedel: utan
 **a) Faktorisera $p(x) = 3x^2 - 6x - 24$ med hjälp av nollställena.<br>b) Ett tredjegradspolynom $p(x)$ har nollställena $-2$, $1$ och $4$, och $p(0) = 16$. Bestäm $p(x)$.**
 
 ::: handskrift

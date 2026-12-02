@@ -51,6 +51,7 @@ $$
 :::
 
 ::: exempel "Exempel 1 — Beräkna integraler med primitiva funktioner (Grund)"
+hjälpmedel: utan
 **Beräkna integralerna med primitiva funktioner.**
 
 ::: handskrift

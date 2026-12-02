@@ -19,6 +19,7 @@ och så vidare. Var noga med att titta på tecknet framför varje term!
 :::
 
 ::: exempel "Exempel 1 — Lägg ihop likadana termer (Grund)"
+hjälpmedel: utan
 **Förenkla<br>a)&nbsp;$8x + 3y - 2x + 9y$&emsp;&emsp;b)&nbsp;$5x^2 + 3x - x^2$**
 
 ::: handskrift
@@ -58,6 +59,7 @@ När ett
 :::
 
 ::: exempel "Exempel 2 — Minustecken framför parentes (Grund)"
+hjälpmedel: utan
 **Förenkla $20x - (5 + 3x - 7y)$.**
 
 ::: handskrift
@@ -77,6 +79,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Rektangelns omkrets (Grund)"
+hjälpmedel: utan
 **Teckna ett förenklat uttryck för omkretsen till rektangeln nedan.**
 
 ::: figur

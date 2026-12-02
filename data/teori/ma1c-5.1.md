@@ -71,6 +71,7 @@ bortfallet kan misstänkas svara annorlunda på undersökningen behöver
 hänsyn till bortfallet tas.
 
 ::: exempel "Exempel 1 — Granska en enkätfråga (Grund)"
+hjälpmedel: utan
 **Du vill undersöka uppfattningen om språk och ställer nedanstående fråga
 i en enkät:**
 
@@ -94,6 +95,7 @@ alternativet som ges är *katalanska*.)
 :::
 
 ::: exempel "Exempel 2 — Ta hänsyn till bortfallet (Mellan)"
+hjälpmedel: räknare
 **En enkät skickades ut till 1 000 personer. Frågan var "Är du positiv
 eller negativ till utbyggnad av kärnkraft?". Resultatet blev**
 

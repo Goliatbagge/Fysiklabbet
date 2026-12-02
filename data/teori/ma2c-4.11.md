@@ -57,6 +57,7 @@ stora. Motiveras (likbent triangel).
 :::
 
 ::: exempel "Exempel 1 — Beräkna randvinkeln (Grund)"
+hjälpmedel: utan
 **Beräkna vinkeln $x$ i figurerna.** I den vänstra figuren är
 medelpunktsvinkeln 120° given, och i den högra är randvinkeln 32°
 given.
@@ -91,6 +92,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Likbent triangel av radier (Mellan)"
+hjälpmedel: utan
 **Beräkna vinkeln $y$. Den streckade linjen är en diameter och vinkeln
 23° är given.**
 
@@ -121,6 +123,7 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Tangent (Mellan)"
+hjälpmedel: utan
 **Linjen genom A och B är en tangent till cirkeln med medelpunkten P.
 Beräkna vinkeln $v$.**
 

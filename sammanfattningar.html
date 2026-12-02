@@ -588,10 +588,14 @@ body.laborans { overflow: hidden; }
         const size = window.SAM_DISPOSITION
             ? window.SAM_DISPOSITION.anpassa(el, kortlista.length, maxH, storlek)
             : storlek();
-        // Slår texten i taket med yta kvar fördelas luften i korten i
-        // stället för att samlas som ett tomt band i underkant.
-        if (size >= SAM_MAX && el.getBoundingClientRect().height < maxH) {
-            el.style.gridAutoRows = '1fr';
+        // Slår texten i taket med yta kvar, eller stoppas tillväxten av en
+        // lång formel vid kortets kant, fördelas luften i korten i stället
+        // för att samlas som ett tomt band i underkant.
+        void size;
+        if (el.getBoundingClientRect().height < maxH - 1) {
+            // minmax(min-content, …): annars får ett kort med mer text än
+            // sin andel av höjden en rullist (se fitSammanfattning i katalog.html).
+            el.style.gridAutoRows = 'minmax(min-content, 1fr)';
             el.style.height = maxH + 'px';
         }
     }

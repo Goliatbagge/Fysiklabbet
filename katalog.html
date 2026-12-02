@@ -1924,8 +1924,14 @@
         // Teckenstorleken som får rutan att fylla maxH, med kolumnerna låsta.
         function samStorlek(el, maxH) {
             let size = parseFloat(getComputedStyle(el).fontSize) || 17;
+            // För stor: rutan är högre än ytan, ELLER ett kort spiller i sidled.
+            // En lång inline-formel bryts aldrig (nowrap) och klipps annars av
+            // kortets högerkant (samma kontroll som i sammanfattningar.html).
+            const kortlista = el.querySelectorAll(':scope > .lab-block-sampunkt');
+            const forStor = () => el.getBoundingClientRect().height > maxH ||
+                [...kortlista].some(k => k.scrollWidth > k.clientWidth + 1);
             // Krymp tills rutan ryms …
-            while (size > PRES_SAM_MIN && el.getBoundingClientRect().height > maxH) {
+            while (size > PRES_SAM_MIN && forStor()) {
                 size -= 0.5;
                 el.style.fontSize = size + 'px';
             }
@@ -1934,7 +1940,7 @@
             // första steg som spräcker ytan är också det sista vi behöver pröva.
             while (size < PRES_SAM_MAX) {
                 el.style.fontSize = (size + 0.5) + 'px';
-                if (el.getBoundingClientRect().height > maxH) {
+                if (forStor()) {
                     el.style.fontSize = size + 'px';
                     break;
                 }
@@ -1965,16 +1971,24 @@
             const size = window.SAM_DISPOSITION
                 ? window.SAM_DISPOSITION.anpassa(el, kort, maxH, samStorlek)
                 : samStorlek(el, maxH);
-            // Ett kort avsnitt kan slå i takstorleken med yta kvar. Texten får
-            // då inte bli större, men luften ska ändå fördelas jämnt i stället
-            // för att samlas som ett tomt band i underkant: raderna sträcks ut
-            // så att rutan fyller ytan. Rad 1 (rubriken "Sammanfattning") hålls
+            // Ett kort avsnitt kan slå i takstorleken med yta kvar, och en lång
+            // formel som når kortets kant kan stoppa tillväxten innan höjden är
+            // fylld (ma1c-2.4, påpekat 2026-12-02). Texten får då inte bli
+            // större, men luften ska ändå fördelas jämnt i stället för att
+            // samlas som ett tomt band i underkant: raderna sträcks ut så att
+            // rutan fyller ytan. Rad 1 (rubriken "Sammanfattning") hålls
             // utanför med `auto` — annars blir även den en fjärdedel av duken.
             // Detta kan bara LÄGGA TILL luft: teckenstorleken ryms redan i den
             // mindre, innehållsstyrda höjden, så inget kan klippas.
-            if (size >= PRES_SAM_MAX && el.getBoundingClientRect().height < maxH) {
+            void size;
+            if (el.getBoundingClientRect().height < maxH - 1) {
                 el.style.gridTemplateRows = 'auto';
-                el.style.gridAutoRows = '1fr';
+                // minmax(min-content, …): en rad blir aldrig lägre än sitt
+                // innehåll. Med bara 1fr fick alla rader samma höjd, och ett
+                // kort med mer text än sin andel fick en rullist (ma1c-1.7,
+                // påpekat 2026-12-02); korten har overflow: auto och därmed
+                // ingen automatisk minsta höjd i rutnätet.
+                el.style.gridAutoRows = 'minmax(min-content, 1fr)';
                 el.style.height = maxH + 'px';
             }
         }

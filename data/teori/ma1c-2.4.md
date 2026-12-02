@@ -315,7 +315,8 @@ med 4.
 ::: sampunkt "Visa delbarhet"
 - Teckna, förenkla och faktorisera. Syns faktorn är summan delbar med
   den.
-- $n + (n + 1) + (n + 2) + (n + 3) = 4n + 6 = 2(2n + 3)$: alltid ett
-  jämnt tal.
+- Fyra på varandra följande heltal:
+  $n + (n + 1) + (n + 2) + (n + 3)$ $= 4n + 6 = 2(2n + 3)$.
+  Faktorn 2 visar att summan alltid är jämn.
 :::
 :::

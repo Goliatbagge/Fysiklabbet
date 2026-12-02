@@ -2600,6 +2600,11 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
 .lab-block-sammanfattning .lab-block-sampunkt .lab-block-figur > svg,
 .lab-block-sammanfattning .lab-block-sampunkt .lab-block-figur p > svg { height: var(--sam-fig-h, 7em); }
 .lab-block-sammanfattning .lab-block-figur p { margin: 0; }
+/* Bildtextregeln nedan ger stycket runt figuren font-size: 14px, så en
+   em-höjd på svg:n räknas mot 14 px och figuren växer INTE med texten när
+   rutan storleksanpassas. En figur med klassen sam-skala ärver i stället
+   kortets teckenstorlek, så att etiketterna följer texten (ma1c-2.11). */
+.lab-block-sammanfattning .lab-block-figur p:has(> svg.sam-skala) { font-size: inherit; }
 
 .lab-minisim[data-block="vagjamforelse"] { margin-bottom: 22px; }
 .lab-block-sammanfattning > .lab-minisim[data-block="vagjamforelse"] { margin-bottom: 0; }

@@ -98,6 +98,89 @@ Svaret är alltså detsamma som i a).
 :::
 :::
 
+::: fördjupning "Fördjupning — Newtons fluxionsmetod"
+**Långt innan någon hade definierat ett gränsvärde kunde Isaac Newton
+bestämma tangentens lutning. Hans metod kallas fluxionsmetoden.**
+
+Newton tog fram metoden 1665–1666, när universitetet i Cambridge var
+stängt på grund av pesten och han arbetade hemma på gården i Woolsthorpe.
+Han skrev ned den i boken *Method of Fluxions* år 1671, men boken trycktes
+först 1736, nio år efter hans död.
+
+## Storheter som flyter
+
+Newton tänkte sig att $x$ och $y$ inte är fasta tal utan storheter som
+ändras med tiden, ungefär som en punkt som glider längs kurvan. En storhet
+som flyter kallade han en **fluent** (av latinets *fluere*, flyta). Den
+hastighet som storheten ändras med kallade han dess **fluxion**, och han
+skrev den med en prick ovanför bokstaven: $\dot{x}$, som utläses "$x$ prick".
+
+Under en ofantligt kort tid, som Newton kallade $o$, hinner $x$ öka med
+$\dot{x} \cdot o$ och $y$ med $\dot{y} \cdot o$. Det motsvarar vårt $h$:
+punkten flyttas en mycket liten bit längs kurvan.
+
+## Metoden steg för steg, för $y = x^2$
+
+**Steg 1.** Sätt in de ökade värdena i sambandet $y = x^2$ och utveckla
+kvadraten.
+
+$$
+y + \dot{y}\,o = (x + \dot{x}\,o)^2 = x^2 + 2x\dot{x}\,o + \dot{x}^2 o^2
+$$
+
+**Steg 2.** Dra bort det ursprungliga sambandet, $y = x^2$, i båda led.
+
+$$
+\dot{y}\,o = 2x\dot{x}\,o + \dot{x}^2 o^2
+$$
+
+**Steg 3.** Dividera båda led med $o$.
+
+$$
+\dot{y} = 2x\dot{x} + \dot{x}^2 o
+$$
+
+**Steg 4.** Stryk de termer som fortfarande innehåller $o$, eftersom de är
+försvinnande små.
+
+$$
+\dot{y} = 2x\dot{x}
+$$
+
+Kvoten mellan de två fluxionerna är kurvans lutning:
+$\dfrac{\dot{y}}{\dot{x}} = 2x$. Då $x = 5$ blir lutningen $10$, samma svar
+som derivatans definition gav i Exempel 1 i genomgången.
+
+## Samma räkning som vår, med en svag punkt
+
+Steg 3 och 4 är precis det vi gör när vi förkortar bort $h$ och sedan
+sätter $h = 0$. Men Newton gör två saker med $o$ som inte går ihop. I
+steg 3 dividerar han med $o$, och det är bara tillåtet om $o$ inte är 0. I
+steg 4 stryker han termerna med $o$, som om $o$ ändå vore 0.
+
+Filosofen och biskopen George Berkeley slog ned på just detta i skriften
+*The Analyst* år 1734. Han kallade de försvinnande storheterna för "döda
+storheters spöken". Kritiken var riktig, och det dröjde till 1800-talet
+innan matematikerna kunde reda ut den. Lösningen blev gränsvärdet, som
+Augustin-Louis Cauchy och senare Karl Weierstrass gav en exakt
+definition: $h$ sätts aldrig lika med 0, utan vi frågar vilket värde
+kvoten närmar sig när $h$ går mot 0. Det är därför derivatans definition
+skrivs med $\lim_{h \to 0}$.
+
+## Newton och Leibniz
+
+Ungefär samtidigt, och utan att känna till Newtons arbete, kom den tyske
+matematikern Gottfried Wilhelm Leibniz fram till samma idéer. Han skrev
+derivatan som en kvot, $\dfrac{dy}{dx}$, och publicerade sin metod 1684,
+långt innan Newton gav ut sin. Det ledde till en bitter strid om vem som
+hade varit först. I dag anses de båda ha kommit fram till metoden var för
+sig.
+
+Båda beteckningarna lever kvar. Leibniz $\dfrac{dy}{dx}$ används mest i
+matematiken, och Newtons prick används fortfarande i fysiken, där
+$\dot{x}$ betyder hur snabbt läget $x$ ändras, alltså hastigheten.
+:::
+
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Derivata"

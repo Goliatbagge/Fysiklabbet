@@ -35108,12 +35108,12 @@ Det visar att hela volymen är under vattnet. Kuben är alltså helt nedsänkt (
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
             level: 2,
-            question: `En aluminiumkub med kantlängden 10 cm sänks ned helt i vatten. Vilken är den **resulterande kraft** som krävs för att hålla kuben i ro (alltså inte låta den sjunka)? Aluminium har densiteten 2 700 kg/m³ och vatten 998 kg/m³. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
-            answer: { value: 16.7, unit: 'N', tol: 0.05 },
-            solution: `Kuben påverkas av tyngdkraften $F_\\mathrm{G}$ nedåt och lyftkraften $F_\\mathrm{L}$ uppåt. Den extra kraften $F$ som krävs för att hålla kuben i ro är skillnaden:
+            question: `En massiv aluminiumkub med kantlängden 10 cm hänger i ett snöre och är helt nedsänkt i vatten, utan att nudda botten. Hur stor är spännkraften i snöret när kuben hänger i vila? Aluminium har densiteten 2 700 kg/m³ och vatten 998 kg/m³. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
+            answer: { value: 17, unit: 'N', tol: 0.05 },
+            solution: `Kuben påverkas av tyngdkraften $F_\\mathrm{G}$ nedåt, lyftkraften $F_\\mathrm{L}$ uppåt och spännkraften $F_\\mathrm{S}$ från snöret uppåt. Kuben hänger i vila, så den resulterande kraften är noll:
 
 $$
-F = F_\\mathrm{G} - F_\\mathrm{L}
+F_\\mathrm{S} + F_\\mathrm{L} = F_\\mathrm{G} \\iff F_\\mathrm{S} = F_\\mathrm{G} - F_\\mathrm{L}
 $$
 
 Volym och massa:
@@ -35128,20 +35128,20 @@ $$
 Tyngdkraft och lyftkraft:
 
 $$
-F_\\mathrm{G} = m \\cdot g = 2{,}70 \\cdot 9{,}82 \\approx 26{,}5\\ \\mathrm{N}
+F_\\mathrm{G} = m \\cdot g = 2{,}70 \\cdot 9{,}82 = 26{,}514\\ \\mathrm{N}
 $$
 
 $$
-F_\\mathrm{L} = \\rho_\\mathrm{vatten} \\cdot g \\cdot V = 998 \\cdot 9{,}82 \\cdot 1{,}0 \\cdot 10^{-3} \\approx 9{,}80\\ \\mathrm{N}
+F_\\mathrm{L} = \\rho_\\mathrm{vatten} \\cdot g \\cdot V = 998 \\cdot 9{,}82 \\cdot 1{,}0 \\cdot 10^{-3} = 9{,}80036\\ \\mathrm{N}
 $$
 
 $$
-F = 26{,}5 - 9{,}80 \\approx 16{,}7\\ \\mathrm{N}
+F_\\mathrm{S} = 26{,}514 - 9{,}80036 = 16{,}71\\ldots\\ \\mathrm{N} \\approx 17\\ \\mathrm{N}
 $$
 
-**Svar:** Ca 17 N, som motsvarar tyngden av ungefär 1,7 kg. Kuben känns alltså 1,7 kg "tung" under vatten, trots att den egentligen väger 2,7 kg.
+Rimligt: kuben känns lättare under vattnet, och snöret behöver bara bära knappt två tredjedelar av tyngdkraften.
 
-**Generell slutsats:** Generellt gäller att den **upplevda vikten** under vattnet ges av $m_\\mathrm{upplevd} = m \\cdot (1 - \\rho_\\mathrm{vatten}/\\rho_\\mathrm{kropp})$. Ju mindre densitetsskillnad mellan kroppen och vätskan, desto "lättare" känns föremålet.`,
+**Svar:** Spännkraften i snöret är cirka 17 N.`,
         },
         {
             level: 2,

@@ -72,6 +72,15 @@ const REGLER = [
                   '(Publicerade artikel-id:n rättas dock aldrig.)',
     },
     {
+        namn: 'i-ro-anglicism',
+        niva: 'fel',
+        // "i lugn och ro" och "i ro och mak" är riktig svenska och undantas.
+        monster: /(?<!lugn och )\bi ro\b(?! och mak)/gi,
+        rattelse: '"I ro" om ett föremål är en anglicism (at rest). På svenska ' +
+                  'heter det "i vila": "kuben hänger i vila", "bilen står still" ' +
+                  '(påpekat 2026-12-02, fy1-5.5). "I lugn och ro" och "i ro och mak" går bra.',
+    },
+    {
         namn: 'reflexion',
         niva: 'fel',
         monster: /(?<!['"])\b(?:[Tt]otalreflektion\w*|[Rr]eflektionslag\w*|[Rr]eflektionsvink\w*|partiell reflektion)\b/g,

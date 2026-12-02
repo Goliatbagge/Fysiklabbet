@@ -2108,6 +2108,11 @@ simulering, på startsidan och i ett nyhetsbrev (påpekat 2026-08-29).
   sammanfattad 2026-11-19). Ber användaren om **lättläst** text gäller
   `.claude/lattlast.md` (MTM:s råd), som går längre. Projektets egna
   typografiregler går före i båda.
+- **"I vila", aldrig "i ro".** "Hålla kuben i ro" är en översättning av
+  engelskans *at rest*; på svenska är ett föremål *i vila* eller *står
+  still* (påpekat 2026-12-02, fy1-5.5). "I lugn och ro" och "i ro och mak"
+  är riktig svenska och går bra. `verify-sprak.js` har regeln
+  `i-ro-anglicism`. (Norskans *i ro* i `i18n/nb/` är rätt norska.)
 - **Äldre text saneras inte retroaktivt** utan att användaren ber om det.
   Därför kör en full svepning bara de blockerande reglerna: sajten har en
   arvsskuld på ~850 förkortningar som inte ska blockera någon commit.

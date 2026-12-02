@@ -223115,7 +223115,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Ange samtliga primitiva funktioner till $f(x) = \\dfrac{2}{x} + \\sin x$.`,
             choices: [
                 `$F(x) = -\\dfrac{2}{x^2} + \\cos x + C$`,
@@ -223133,7 +223133,7 @@ $$
 **Svar:** $F(x) = 2\\ln|x| - \\cos x + C$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Ange samtliga primitiva funktioner till $f(x) = \\dfrac{x^2 + 3x}{x}$.`,
             choices: [
                 `$F(x) = \\dfrac{x^2}{2} + 3x + C$`,
@@ -223158,10 +223158,10 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En partikel rör sig så att accelerationen är $a(t) = 6t$. Vid tiden $t = 0$ är hastigheten $v(0) = 4$ och sträckan $s(0) = 1$. Bestäm $s(2)$.`,
             answer: { value: 17, unit: '', tol: 0.01 },
-            solution: `**Insikten:** vi måste ta en primitiv funktion *två* gånger — först från $a(t)$ till $v(t)$, sedan från $v(t)$ till $s(t)$ — och bestämma en konstant i varje steg med hjälp av begynnelsevärdena.
+            solution: `**Insikten:** vi måste ta en primitiv funktion *två* gånger, först från $a(t)$ till $v(t)$ och sedan från $v(t)$ till $s(t)$, och bestämma en konstant i varje steg med hjälp av begynnelsevärdena.
 
 Först hastigheten som primitiv funktion till accelerationen:
 
@@ -223184,6 +223184,609 @@ s(2) = 2^3 + 4\\cdot 2 + 1 = 8 + 8 + 1 = 17
 $$
 
 **Svar:** 17`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Vilken är en primitiv funktion till $f(x) = \\sin 4x$?`,
+            choices: [
+                `$F(x) = \\dfrac{\\cos 4x}{4}$`,
+                `$F(x) = -4\\cos 4x$`,
+                `$F(x) = 4\\cos 4x$`,
+                `$F(x) = -\\dfrac{\\cos 4x}{4}$`,
+            ],
+            correct: 3,
+            solution: `Regeln för sinus med en konstant $k$ framför $x$ är
+
+$$
+f(x) = \\sin kx \\quad\\Rightarrow\\quad F(x) = -\\frac{\\cos kx}{k}
+$$
+
+Här är $k = 4$, så $F(x) = -\\dfrac{\\cos 4x}{4}$.
+
+Kontroll med kedjeregeln: $F'(x) = -\\dfrac{1}{4} \\cdot (-\\sin 4x) \\cdot 4 = \\sin 4x$, som ska vara.
+
+**Svar:** $F(x) = -\\dfrac{\\cos 4x}{4}$`,
+        },
+        {
+            level: 1,
+            question: `Ange samtliga primitiva funktioner till $f(x) = 6x^2 - 4x + 3$.`,
+            solution: `Vi tar en primitiv funktion term för term. I varje potensterm ökas exponenten med $1$, och sedan dividerar vi med den nya exponenten. Konstanten $3$ ger $3x$.
+
+$$
+F(x) = \\frac{6x^3}{3} - \\frac{4x^2}{2} + 3x + C = 2x^3 - 2x^2 + 3x + C
+$$
+
+Eftersom vi ska ange *samtliga* primitiva funktioner lägger vi till konstanten $C$.
+
+Kontroll: $F'(x) = 6x^2 - 4x + 3 = f(x)$.
+
+**Svar:** $F(x) = 2x^3 - 2x^2 + 3x + C$`,
+        },
+        {
+            level: 1,
+            question: `Funktionen $F$ är en primitiv funktion till $f(x) = 4x^3 + 2$, och $F(1) = 7$. Beräkna $F(2)$.`,
+            answer: { value: 24, unit: '', tol: 0.01 },
+            solution: `Samtliga primitiva funktioner till $f$ är
+
+$$
+F(x) = \\frac{4x^4}{4} + 2x + C = x^4 + 2x + C
+$$
+
+Villkoret $F(1) = 7$ bestämmer konstanten:
+
+$$
+1^4 + 2 \\cdot 1 + C = 7 \\quad\\Leftrightarrow\\quad 3 + C = 7 \\quad\\Leftrightarrow\\quad C = 4
+$$
+
+Alltså är $F(x) = x^4 + 2x + 4$, och
+
+$$
+F(2) = 2^4 + 2 \\cdot 2 + 4 = 16 + 4 + 4 = 24
+$$
+
+**Svar:** $F(2) = 24$`,
+        },
+        {
+            level: 1,
+            question: `Visa att $F(x) = x \\ln x - x$ är en primitiv funktion till $f(x) = \\ln x$ för $x > 0$.`,
+            solution: `En funktion $F$ är en primitiv funktion till $f$ om $F'(x) = f(x)$. Vi deriverar alltså $F$ och ser om vi får $\\ln x$.
+
+Termen $x \\ln x$ är en produkt, så vi använder produktregeln med $D(x) = 1$ och $D(\\ln x) = \\dfrac{1}{x}$:
+
+$$
+D(x \\ln x) = 1 \\cdot \\ln x + x \\cdot \\frac{1}{x} = \\ln x + 1
+$$
+
+Termen $-x$ har derivatan $-1$. Tillsammans blir det
+
+$$
+F'(x) = \\ln x + 1 - 1 = \\ln x = f(x)
+$$
+
+Derivatan av $F$ är $f$, så $F$ är en primitiv funktion till $f$ för $x > 0$ (där $\\ln x$ är definierad).`,
+        },
+        {
+            level: 1,
+            question: `Vilken är en primitiv funktion till $f(x) = 5^{2x}$?`,
+            choices: [
+                `$F(x) = \\dfrac{5^{2x}}{2}$`,
+                `$F(x) = \\dfrac{5^{2x}}{2 \\cdot \\ln 5}$`,
+                `$F(x) = 2 \\cdot 5^{2x} \\cdot \\ln 5$`,
+                `$F(x) = \\dfrac{5^{2x+1}}{2x+1}$`,
+            ],
+            correct: 1,
+            solution: `Basen är $5$, inte $e$. Regeln för en exponentialfunktion med basen $a$ är
+
+$$
+f(x) = a^{kx} \\quad\\Rightarrow\\quad F(x) = \\frac{a^{kx}}{k \\cdot \\ln a}
+$$
+
+Med $a = 5$ och $k = 2$ får vi $F(x) = \\dfrac{5^{2x}}{2 \\cdot \\ln 5}$.
+
+Kontroll: $D(5^{2x}) = 5^{2x} \\cdot \\ln 5 \\cdot 2$, så
+
+$$
+F'(x) = \\frac{5^{2x} \\cdot 2 \\cdot \\ln 5}{2 \\cdot \\ln 5} = 5^{2x}
+$$
+
+Alternativet $\\dfrac{5^{2x+1}}{2x+1}$ använder potensregeln, men den gäller bara när variabeln står i basen, inte i exponenten. Alternativet $2 \\cdot 5^{2x} \\cdot \\ln 5$ är derivatan av $f$, inte en primitiv funktion.
+
+**Svar:** $F(x) = \\dfrac{5^{2x}}{2 \\cdot \\ln 5}$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Ange samtliga primitiva funktioner till $f(x) = \\dfrac{2x^3 - 3x + 4}{x^2}$.`,
+            solution: `Variabeln står både i täljaren och i nämnaren. Vi delar därför upp bråket term för term, så att varje term blir en potens av $x$:
+
+$$
+f(x) = \\frac{2x^3}{x^2} - \\frac{3x}{x^2} + \\frac{4}{x^2} = 2x - \\frac{3}{x} + 4x^{-2}
+$$
+
+Nu tar vi en primitiv funktion term för term. Termen $\\dfrac{3}{x}$ ger $3\\ln|x|$, och för $4x^{-2}$ ökar exponenten till $-1$:
+
+$$
+F(x) = \\frac{2x^2}{2} - 3\\ln|x| + \\frac{4x^{-1}}{-1} + C = x^2 - 3\\ln|x| - \\frac{4}{x} + C, \\quad x \\neq 0
+$$
+
+Kontroll: $F'(x) = 2x - \\dfrac{3}{x} + \\dfrac{4}{x^2}$, vilket är $f(x)$ uppdelat i termer.
+
+**Svar:** $F(x) = x^2 - 3\\ln|x| - \\dfrac{4}{x} + C$`,
+        },
+        {
+            level: 2,
+            question: `En vikt som hänger i en fjäder svänger upp och ned. Viktens hastighet är $v(t) = 0{,}6 \\cos 2t$, där $v$ mäts i m/s och tiden $t$ i sekunder. Viktens läge $s(t)$ mäts i meter från en fast markering, och vid $t = 0$ är $s(0) = 0{,}10$.
+
+Bestäm viktens läge $s$ vid tiden $t = 1{,}0$ s. Ange svaret i meter med två värdesiffror.`,
+            answer: { value: 0.37, unit: 'm', tol: 0.02 },
+            solution: `Läget är en primitiv funktion till hastigheten. Med regeln $\\cos kx \\Rightarrow \\dfrac{\\sin kx}{k}$ och $k = 2$ får vi
+
+$$
+s(t) = \\frac{0{,}6 \\sin 2t}{2} + C = 0{,}3 \\sin 2t + C
+$$
+
+Villkoret $s(0) = 0{,}10$ ger konstanten, eftersom $\\sin 0 = 0$:
+
+$$
+0{,}3 \\cdot \\sin 0 + C = 0{,}10 \\quad\\Leftrightarrow\\quad C = 0{,}10
+$$
+
+Alltså är $s(t) = 0{,}3 \\sin 2t + 0{,}10$. Vinkeln $2t$ är i radianer, så räknaren ska stå i radianläge:
+
+$$
+s(1) = 0{,}3 \\cdot \\sin 2 + 0{,}10 \\approx 0{,}3 \\cdot 0{,}9093 + 0{,}10 = 0{,}2728 + 0{,}10 = 0{,}3728
+$$
+
+Rimligt: läget svänger mellan $0{,}10 - 0{,}3 = -0{,}2$ och $0{,}10 + 0{,}3 = 0{,}4$, och värdet ligger inom det intervallet.
+
+**Svar:** $s(1{,}0) \\approx 0{,}37\\ \\mathrm{m}$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till den räta linjen $y = f(x)$.
+
+<svg viewBox="6 6 175.2 278.0" width="238" height="377" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Koordinatsystem med en rät linje y = f(x) som går nedåt åt höger."><line x1="24.0" y1="12.8" x2="24.0" y2="262.0" stroke="#d9d2c3" stroke-width="1"/><line x1="80.0" y1="12.8" x2="80.0" y2="262.0" stroke="#d9d2c3" stroke-width="1"/><line x1="108.0" y1="12.8" x2="108.0" y2="262.0" stroke="#d9d2c3" stroke-width="1"/><line x1="136.0" y1="12.8" x2="136.0" y2="262.0" stroke="#d9d2c3" stroke-width="1"/><line x1="164.0" y1="12.8" x2="164.0" y2="262.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="248.0" x2="175.2" y2="248.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="220.0" x2="175.2" y2="220.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="192.0" x2="175.2" y2="192.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="136.0" x2="175.2" y2="136.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="108.0" x2="175.2" y2="108.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="80.0" x2="175.2" y2="80.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="52.0" x2="175.2" y2="52.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="24.0" x2="175.2" y2="24.0" stroke="#d9d2c3" stroke-width="1"/><line x1="10.0" y1="164" x2="167.2" y2="164" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="175.2,164.0 166.2,160.0 166.2,168.0" fill="#0f1620"/><line x1="52" y1="262.0" x2="52" y2="20.8" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="52.0,12.8 48.0,21.8 56.0,21.8" fill="#0f1620"/><text x="24.0" y="179" font-size="12" text-anchor="middle" fill="#0f1620">−1</text><text x="80.0" y="179" font-size="12" text-anchor="middle" fill="#0f1620">1</text><text x="102.0" y="179" font-size="12" text-anchor="middle" fill="#0f1620">2</text><text x="136.0" y="179" font-size="12" text-anchor="middle" fill="#0f1620">3</text><text x="164.0" y="179" font-size="12" text-anchor="middle" fill="#0f1620">4</text><text x="47" y="252.0" font-size="12" text-anchor="end" fill="#0f1620">−3</text><text x="47" y="224.0" font-size="12" text-anchor="end" fill="#0f1620">−2</text><text x="47" y="196.0" font-size="12" text-anchor="end" fill="#0f1620">−1</text><text x="47" y="140.0" font-size="12" text-anchor="end" fill="#0f1620">1</text><text x="47" y="112.0" font-size="12" text-anchor="end" fill="#0f1620">2</text><text x="47" y="84.0" font-size="12" text-anchor="end" fill="#0f1620">3</text><text x="173.2" y="156" font-size="14" text-anchor="end" font-style="italic" fill="#0f1620">x</text><text x="60" y="22.8" font-size="14" font-style="italic" fill="#0f1620">y</text><line x1="40.8" y1="29.6" x2="154.2" y2="256.4" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/><text x="87.0" y="71.6" font-size="14" fill="#1f5fa8"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+Funktionen $F$ är en primitiv funktion till $f$ och $F(0) = 1$. Beräkna $F(3)$.`,
+            answer: { value: 4, unit: '', tol: 0.01 },
+            solution: `Först bestämmer vi $f(x) = kx + m$ ur grafen. Linjen skär $y$-axeln i $y = 4$, så $m = 4$. Linjen går genom punkterna $(0, 4)$ och $(2, 0)$, vilket ger lutningen
+
+$$
+k = \\frac{\\Delta y}{\\Delta x} = \\frac{0 - 4}{2 - 0} = -2
+$$
+
+Alltså är $f(x) = 4 - 2x$. Samtliga primitiva funktioner är
+
+$$
+F(x) = 4x - \\frac{2x^2}{2} + C = 4x - x^2 + C
+$$
+
+Villkoret $F(0) = 1$ ger $4 \\cdot 0 - 0^2 + C = 1$, alltså $C = 1$ och $F(x) = 4x - x^2 + 1$. Till sist:
+
+$$
+F(3) = 4 \\cdot 3 - 3^2 + 1 = 12 - 9 + 1 = 4
+$$
+
+**Svar:** $F(3) = 4$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm den primitiva funktionen $F$ till $f(x) = \\dfrac{1}{x} + 2$, där $x > 0$, vars graf går genom punkten $(e, 5)$. Beräkna sedan $F(1)$ och ange det exakta värdet.`,
+            answer: { value: 0.563, unit: '', tol: 0.01 },
+            solution: `För $x > 0$ är $\\ln|x| = \\ln x$, så samtliga primitiva funktioner är
+
+$$
+F(x) = \\ln x + 2x + C
+$$
+
+Att grafen går genom punkten $(e, 5)$ betyder att $F(e) = 5$. Eftersom $\\ln e = 1$ får vi
+
+$$
+1 + 2e + C = 5 \\quad\\Leftrightarrow\\quad C = 4 - 2e
+$$
+
+Den sökta funktionen är alltså $F(x) = \\ln x + 2x + 4 - 2e$. Med $\\ln 1 = 0$ blir
+
+$$
+F(1) = 0 + 2 \\cdot 1 + 4 - 2e = 6 - 2e \\approx 0{,}563
+$$
+
+**Svar:** $F(x) = \\ln x + 2x + 4 - 2e$ och $F(1) = 6 - 2e \\approx 0{,}563$`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $F$ är en primitiv funktion till $f(x) = ax^2 + b$, där $a$ och $b$ är konstanter. Det gäller att $F(0) = 0$, $F(1) = 2$ och $F(2) = 10$. Bestäm $a$ och $b$.`,
+            solution: `Samtliga primitiva funktioner till $f$ är
+
+$$
+F(x) = \\frac{ax^3}{3} + bx + C
+$$
+
+Villkoret $F(0) = 0$ ger $0 + 0 + C = 0$, alltså $C = 0$. De två andra villkoren ger ett ekvationssystem:
+
+$$
+\\begin{cases}
+\\dfrac{a}{3} + b = 2 & (1) \\\\[6pt]
+\\dfrac{8a}{3} + 2b = 10 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$
+b = 2 - \\frac{a}{3} \\qquad (3)
+$$
+
+Detta i ekvation (2), $\\dfrac{8a}{3} + 2b = 10$, ger
+
+$$
+\\frac{8a}{3} + 2\\left(2 - \\frac{a}{3}\\right) = 10 \\quad\\Leftrightarrow\\quad \\frac{8a}{3} + 4 - \\frac{2a}{3} = 10 \\quad\\Leftrightarrow\\quad 2a + 4 = 10
+$$
+
+$$
+2a + 4 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4} = 10 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4} \\quad\\Leftrightarrow\\quad 2a = 6 \\quad\\Leftrightarrow\\quad a = 3
+$$
+
+Detta i ekvation (3), $b = 2 - \\dfrac{a}{3}$, ger
+
+$$
+b = 2 - \\frac{3}{3} = 1
+$$
+
+Kontroll: med $a = 3$ och $b = 1$ är $F(x) = x^3 + x$, och $F(1) = 1 + 1 = 2$ samt $F(2) = 8 + 2 = 10$.
+
+**Svar:** $a = 3$ och $b = 1$`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $F$ är en primitiv funktion till $f(x) = 3\\sin\\dfrac{x}{2}$, och det största värde som $F$ antar är $10$. Bestäm $F\\left(\\dfrac{2\\pi}{3}\\right)$.`,
+            answer: { value: 1, unit: '', tol: 0.01 },
+            solution: `Vi skriver $\\sin\\dfrac{x}{2} = \\sin kx$ med $k = \\dfrac{1}{2}$. Regeln $\\sin kx \\Rightarrow -\\dfrac{\\cos kx}{k}$ ger
+
+$$
+F(x) = 3 \\cdot \\left(-\\frac{\\cos\\dfrac{x}{2}}{\\dfrac{1}{2}}\\right) + C = -6\\cos\\frac{x}{2} + C
+$$
+
+Konstanten $C$ bestäms ur det största värdet. Eftersom $-1 \\leq \\cos\\dfrac{x}{2} \\leq 1$ ligger $-6\\cos\\dfrac{x}{2}$ mellan $-6$ och $6$. Det största värdet $6$ antas när $\\cos\\dfrac{x}{2} = -1$, till exempel för $x = 2\\pi$. Funktionens största värde är alltså $6 + C$:
+
+$$
+6 + C = 10 \\quad\\Leftrightarrow\\quad C = 4
+$$
+
+Därmed är $F(x) = -6\\cos\\dfrac{x}{2} + 4$. Vinkeln är i radianer, och $\\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$:
+
+$$
+F\\left(\\frac{2\\pi}{3}\\right) = -6\\cos\\frac{\\pi}{3} + 4 = -6 \\cdot \\frac{1}{2} + 4 = -3 + 4 = 1
+$$
+
+**Svar:** $F\\left(\\dfrac{2\\pi}{3}\\right) = 1$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Låt $f(x) = \\sin x \\cdot \\cos x$.<br>a) Bestäm den primitiva funktion $F$ till $f$ som uppfyller $F(0) = 0$.<br>b) En elev har svarat $F(x) = -\\dfrac{\\cos 2x}{4}$ på a). Avgör om elevens funktion är en primitiv funktion till $f$ och om den uppfyller villkoret. Rätta svaret om det behövs, och visa att det rättade svaret är samma funktion som ditt svar i a).`,
+            solution: `a) Funktionen är en produkt, och det finns ingen regel för att ta en primitiv funktion till en produkt. Men faktorn $\\cos x$ är derivatan av $\\sin x$, så vi kan läsa kedjeregeln baklänges. Kedjeregeln ger
+
+$$
+D\\left(\\sin^2 x\\right) = 2\\sin x \\cdot \\cos x
+$$
+
+Alltså är $\\sin x \\cdot \\cos x$ hälften av derivatan av $\\sin^2 x$, och samtliga primitiva funktioner till $f$ är
+
+$$
+F(x) = \\frac{\\sin^2 x}{2} + C
+$$
+
+Villkoret $F(0) = 0$ ger, eftersom $\\sin 0 = 0$, att $0 + C = 0$, alltså $C = 0$.
+
+Kontroll: $F'(x) = \\dfrac{1}{2} \\cdot 2\\sin x \\cdot \\cos x = \\sin x \\cdot \\cos x = f(x)$.
+
+**Svar:** $F(x) = \\dfrac{\\sin^2 x}{2}$
+
+b) Vi deriverar elevens funktion med regeln $D(\\cos kx) = -k\\sin kx$:
+
+$$
+D\\left(-\\frac{\\cos 2x}{4}\\right) = -\\frac{-2\\sin 2x}{4} = \\frac{\\sin 2x}{2}
+$$
+
+Formeln för dubbla vinkeln, $\\sin 2x = 2\\sin x \\cos x$, ger $\\dfrac{\\sin 2x}{2} = \\sin x \\cdot \\cos x = f(x)$. Elevens funktion är alltså en primitiv funktion till $f$. Men
+
+$$
+-\\frac{\\cos 0}{4} = -\\frac{1}{4} \\neq 0
+$$
+
+så villkoret $F(0) = 0$ är inte uppfyllt. Eleven har glömt konstanten. Samtliga primitiva funktioner av elevens form är $-\\dfrac{\\cos 2x}{4} + C$, och villkoret ger
+
+$$
+-\\frac{1}{4} + C = 0 \\quad\\Leftrightarrow\\quad C = \\frac{1}{4}
+$$
+
+Det rättade svaret är $F(x) = \\dfrac{1}{4} - \\dfrac{\\cos 2x}{4} = \\dfrac{1 - \\cos 2x}{4}$. Med formeln $\\cos 2x = 1 - 2\\sin^2 x$ blir täljaren
+
+$$
+1 - \\cos 2x = 1 - \\left(1 - 2\\sin^2 x\\right) = 2\\sin^2 x
+$$
+
+och därmed
+
+$$
+F(x) = \\frac{2\\sin^2 x}{4} = \\frac{\\sin^2 x}{2}
+$$
+
+Det är samma funktion som i a). De två uttrycken ser olika ut, men de är lika för alla $x$.
+
+**Svar:** Elevens funktion är en primitiv funktion till $f$ men uppfyller inte villkoret, eftersom den har värdet $-\\dfrac{1}{4}$ i $x = 0$. Det rättade svaret $F(x) = \\dfrac{1 - \\cos 2x}{4}$ är lika med $\\dfrac{\\sin^2 x}{2}$ för alla $x$.`,
+        },
+        {
+            level: 3,
+            question: `För varje konstant $k \\neq 0$ är $f(x) = e^{kx}$. Låt $F_k$ vara den primitiva funktion till $f$ som uppfyller $F_k(0) = 0$.<br>a) Bestäm ett uttryck för $F_k(x)$.<br>b) Undersök vad $F_k(x)$ närmar sig när $k \\to 0$, för ett fast värde på $x$. Förklara varför resultatet är rimligt.`,
+            solution: `a) Samtliga primitiva funktioner till $e^{kx}$ är $\\dfrac{e^{kx}}{k} + C$. Villkoret $F_k(0) = 0$ ger, eftersom $e^0 = 1$,
+
+$$
+\\frac{e^{0}}{k} + C = 0 \\quad\\Leftrightarrow\\quad C = -\\frac{1}{k}
+$$
+
+Alltså är
+
+$$
+F_k(x) = \\frac{e^{kx}}{k} - \\frac{1}{k} = \\frac{e^{kx} - 1}{k}
+$$
+
+**Svar:** $F_k(x) = \\dfrac{e^{kx} - 1}{k}$
+
+b) När $k \\to 0$ går både täljaren och nämnaren mot $0$, så vi kan inte sätta in $k = 0$ direkt.
+
+Om $x = 0$ är $F_k(0) = 0$ för alla $k$, så gränsvärdet är $0$.
+
+Om $x \\neq 0$ skriver vi $h = kx$. När $k \\to 0$ gäller då $h \\to 0$, och $k = \\dfrac{h}{x}$:
+
+$$
+F_k(x) = \\frac{e^{h} - 1}{\\dfrac{h}{x}} = x \\cdot \\frac{e^{h} - 1}{h}
+$$
+
+Kvoten $\\dfrac{e^{h} - 1}{h}$ är derivatans definition för $e^x$ i punkten $x = 0$, så den går mot $e^0 = 1$. Därmed gäller
+
+$$
+\\lim_{k \\to 0} F_k(x) = x \\cdot 1 = x
+$$
+
+Det gäller även för $x = 0$, så gränsvärdet är $x$ för alla $x$.
+
+Resultatet är rimligt: när $k = 0$ blir $f(x) = e^{0 \\cdot x} = 1$, och den primitiva funktion till $1$ som är $0$ i $x = 0$ är just $F(x) = x$. Formeln i a) gäller inte för $k = 0$ (division med noll), men gränsvärdet ger ändå rätt primitiv funktion.
+
+**Svar:** $F_k(x) \\to x$ när $k \\to 0$, vilket är den primitiva funktionen till $e^{0 \\cdot x} = 1$ med värdet $0$ i $x = 0$.`,
+        },
+        {
+            level: 3,
+            question: `En damm fylls på av en bäck. Inflödet varierar under dygnet och beskrivs av $q(t) = 3 - 2\\cos\\dfrac{\\pi t}{12}$, där $q$ mäts i m³/h och $t$ är antalet timmar efter midnatt. Samtidigt rinner vatten ut ur dammen med det konstanta flödet $2\\ \\mathrm{m^3/h}$.
+
+<svg viewBox="18 8 400.8 199.0" width="586" height="291" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över inflödet q i kubikmeter per timme under ett dygn, en vågformad kurva som är lägst vid midnatt och högst mitt på dagen, samt en streckad vågrät linje för det konstanta utflödet."><line x1="74.0" y1="17.0" x2="74.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="102.0" y1="17.0" x2="102.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="130.0" y1="17.0" x2="130.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="158.0" y1="17.0" x2="158.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="186.0" y1="17.0" x2="186.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="214.0" y1="17.0" x2="214.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="242.0" y1="17.0" x2="242.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="270.0" y1="17.0" x2="270.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="298.0" y1="17.0" x2="298.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="326.0" y1="17.0" x2="326.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="354.0" y1="17.0" x2="354.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="382.0" y1="17.0" x2="382.0" y2="185" stroke="#d9d2c3" stroke-width="1"/><line x1="46" y1="155.0" x2="390.4" y2="155.0" stroke="#d9d2c3" stroke-width="1"/><line x1="46" y1="125.0" x2="390.4" y2="125.0" stroke="#d9d2c3" stroke-width="1"/><line x1="46" y1="95.0" x2="390.4" y2="95.0" stroke="#d9d2c3" stroke-width="1"/><line x1="46" y1="65.0" x2="390.4" y2="65.0" stroke="#d9d2c3" stroke-width="1"/><line x1="46" y1="35.0" x2="390.4" y2="35.0" stroke="#d9d2c3" stroke-width="1"/><line x1="46" y1="185" x2="404.8" y2="185" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="412.8,185.0 403.8,181.0 403.8,189.0" fill="#0f1620"/><line x1="46" y1="185" x2="46" y2="16.0" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="46.0,8.0 42.0,17.0 50.0,17.0" fill="#0f1620"/><text x="46.0" y="200" font-size="12" text-anchor="middle" fill="#0f1620">0</text><text x="102.0" y="200" font-size="12" text-anchor="middle" fill="#0f1620">4</text><text x="158.0" y="200" font-size="12" text-anchor="middle" fill="#0f1620">8</text><text x="214.0" y="200" font-size="12" text-anchor="middle" fill="#0f1620">12</text><text x="270.0" y="200" font-size="12" text-anchor="middle" fill="#0f1620">16</text><text x="326.0" y="200" font-size="12" text-anchor="middle" fill="#0f1620">20</text><text x="382.0" y="200" font-size="12" text-anchor="middle" fill="#0f1620">24</text><text x="40" y="159.0" font-size="12" text-anchor="end" fill="#0f1620">1</text><text x="40" y="129.0" font-size="12" text-anchor="end" fill="#0f1620">2</text><text x="40" y="99.0" font-size="12" text-anchor="end" fill="#0f1620">3</text><text x="40" y="69.0" font-size="12" text-anchor="end" fill="#0f1620">4</text><text x="40" y="39.0" font-size="12" text-anchor="end" fill="#0f1620">5</text><text x="412.8" y="177" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">t</tspan> (h)</text><text x="54" y="17.0" font-size="13" fill="#0f1620"><tspan font-style="italic">q</tspan> (m³/h)</text><line x1="46" y1="125.0" x2="382.0" y2="125.0" stroke="#b5452e" stroke-width="2" stroke-dasharray="7 5"/><text x="54.4" y="118.0" font-size="13" fill="#b5452e">utflöde</text><path d="M46.0 155.0 L46.7 155.0 L47.4 155.0 L48.1 155.0 L48.8 154.9 L49.5 154.9 L50.2 154.8 L50.9 154.7 L51.6 154.7 L52.3 154.6 L53.0 154.5 L53.7 154.4 L54.4 154.3 L55.1 154.1 L55.8 154.0 L56.5 153.8 L57.2 153.7 L57.9 153.5 L58.6 153.3 L59.3 153.2 L60.0 153.0 L60.7 152.7 L61.4 152.5 L62.1 152.3 L62.8 152.1 L63.5 151.8 L64.2 151.6 L64.9 151.3 L65.6 151.0 L66.3 150.7 L67.0 150.4 L67.7 150.1 L68.4 149.8 L69.1 149.5 L69.8 149.2 L70.5 148.8 L71.2 148.5 L71.9 148.1 L72.6 147.7 L73.3 147.3 L74.0 147.0 L74.7 146.6 L75.4 146.2 L76.1 145.7 L76.8 145.3 L77.5 144.9 L78.2 144.4 L78.9 144.0 L79.6 143.5 L80.3 143.1 L81.0 142.6 L81.7 142.1 L82.4 141.6 L83.1 141.1 L83.8 140.6 L84.5 140.1 L85.2 139.6 L85.9 139.1 L86.6 138.5 L87.3 138.0 L88.0 137.4 L88.7 136.9 L89.4 136.3 L90.1 135.7 L90.8 135.1 L91.5 134.6 L92.2 134.0 L92.9 133.4 L93.6 132.8 L94.3 132.1 L95.0 131.5 L95.7 130.9 L96.4 130.3 L97.1 129.6 L97.8 129.0 L98.5 128.3 L99.2 127.7 L99.9 127.0 L100.6 126.3 L101.3 125.7 L102.0 125.0 L102.7 124.3 L103.4 123.6 L104.1 122.9 L104.8 122.2 L105.5 121.5 L106.2 120.8 L106.9 120.1 L107.6 119.4 L108.3 118.7 L109.0 118.0 L109.7 117.2 L110.4 116.5 L111.1 115.8 L111.8 115.0 L112.5 114.3 L113.2 113.5 L113.9 112.8 L114.6 112.0 L115.3 111.3 L116.0 110.5 L116.7 109.8 L117.4 109.0 L118.1 108.2 L118.8 107.5 L119.5 106.7 L120.2 105.9 L120.9 105.2 L121.6 104.4 L122.3 103.6 L123.0 102.8 L123.7 102.1 L124.4 101.3 L125.1 100.5 L125.8 99.7 L126.5 98.9 L127.2 98.1 L127.9 97.4 L128.6 96.6 L129.3 95.8 L130.0 95.0 L130.7 94.2 L131.4 93.4 L132.1 92.6 L132.8 91.9 L133.5 91.1 L134.2 90.3 L134.9 89.5 L135.6 88.7 L136.3 87.9 L137.0 87.2 L137.7 86.4 L138.4 85.6 L139.1 84.8 L139.8 84.1 L140.5 83.3 L141.2 82.5 L141.9 81.8 L142.6 81.0 L143.3 80.2 L144.0 79.5 L144.7 78.7 L145.4 78.0 L146.1 77.2 L146.8 76.5 L147.5 75.7 L148.2 75.0 L148.9 74.2 L149.6 73.5 L150.3 72.8 L151.0 72.0 L151.7 71.3 L152.4 70.6 L153.1 69.9 L153.8 69.2 L154.5 68.5 L155.2 67.8 L155.9 67.1 L156.6 66.4 L157.3 65.7 L158.0 65.0 L158.7 64.3 L159.4 63.7 L160.1 63.0 L160.8 62.3 L161.5 61.7 L162.2 61.0 L162.9 60.4 L163.6 59.7 L164.3 59.1 L165.0 58.5 L165.7 57.9 L166.4 57.2 L167.1 56.6 L167.8 56.0 L168.5 55.4 L169.2 54.9 L169.9 54.3 L170.6 53.7 L171.3 53.1 L172.0 52.6 L172.7 52.0 L173.4 51.5 L174.1 50.9 L174.8 50.4 L175.5 49.9 L176.2 49.4 L176.9 48.9 L177.6 48.4 L178.3 47.9 L179.0 47.4 L179.7 46.9 L180.4 46.5 L181.1 46.0 L181.8 45.6 L182.5 45.1 L183.2 44.7 L183.9 44.3 L184.6 43.8 L185.3 43.4 L186.0 43.0 L186.7 42.7 L187.4 42.3 L188.1 41.9 L188.8 41.5 L189.5 41.2 L190.2 40.8 L190.9 40.5 L191.6 40.2 L192.3 39.9 L193.0 39.6 L193.7 39.3 L194.4 39.0 L195.1 38.7 L195.8 38.4 L196.5 38.2 L197.2 37.9 L197.9 37.7 L198.6 37.5 L199.3 37.3 L200.0 37.0 L200.7 36.8 L201.4 36.7 L202.1 36.5 L202.8 36.3 L203.5 36.2 L204.2 36.0 L204.9 35.9 L205.6 35.7 L206.3 35.6 L207.0 35.5 L207.7 35.4 L208.4 35.3 L209.1 35.3 L209.8 35.2 L210.5 35.1 L211.2 35.1 L211.9 35.0 L212.6 35.0 L213.3 35.0 L214.0 35.0 L214.7 35.0 L215.4 35.0 L216.1 35.0 L216.8 35.1 L217.5 35.1 L218.2 35.2 L218.9 35.3 L219.6 35.3 L220.3 35.4 L221.0 35.5 L221.7 35.6 L222.4 35.7 L223.1 35.9 L223.8 36.0 L224.5 36.2 L225.2 36.3 L225.9 36.5 L226.6 36.7 L227.3 36.8 L228.0 37.0 L228.7 37.3 L229.4 37.5 L230.1 37.7 L230.8 37.9 L231.5 38.2 L232.2 38.4 L232.9 38.7 L233.6 39.0 L234.3 39.3 L235.0 39.6 L235.7 39.9 L236.4 40.2 L237.1 40.5 L237.8 40.8 L238.5 41.2 L239.2 41.5 L239.9 41.9 L240.6 42.3 L241.3 42.7 L242.0 43.0 L242.7 43.4 L243.4 43.8 L244.1 44.3 L244.8 44.7 L245.5 45.1 L246.2 45.6 L246.9 46.0 L247.6 46.5 L248.3 46.9 L249.0 47.4 L249.7 47.9 L250.4 48.4 L251.1 48.9 L251.8 49.4 L252.5 49.9 L253.2 50.4 L253.9 50.9 L254.6 51.5 L255.3 52.0 L256.0 52.6 L256.7 53.1 L257.4 53.7 L258.1 54.3 L258.8 54.9 L259.5 55.4 L260.2 56.0 L260.9 56.6 L261.6 57.2 L262.3 57.9 L263.0 58.5 L263.7 59.1 L264.4 59.7 L265.1 60.4 L265.8 61.0 L266.5 61.7 L267.2 62.3 L267.9 63.0 L268.6 63.7 L269.3 64.3 L270.0 65.0 L270.7 65.7 L271.4 66.4 L272.1 67.1 L272.8 67.8 L273.5 68.5 L274.2 69.2 L274.9 69.9 L275.6 70.6 L276.3 71.3 L277.0 72.0 L277.7 72.8 L278.4 73.5 L279.1 74.2 L279.8 75.0 L280.5 75.7 L281.2 76.5 L281.9 77.2 L282.6 78.0 L283.3 78.7 L284.0 79.5 L284.7 80.2 L285.4 81.0 L286.1 81.8 L286.8 82.5 L287.5 83.3 L288.2 84.1 L288.9 84.8 L289.6 85.6 L290.3 86.4 L291.0 87.2 L291.7 87.9 L292.4 88.7 L293.1 89.5 L293.8 90.3 L294.5 91.1 L295.2 91.9 L295.9 92.6 L296.6 93.4 L297.3 94.2 L298.0 95.0 L298.7 95.8 L299.4 96.6 L300.1 97.4 L300.8 98.1 L301.5 98.9 L302.2 99.7 L302.9 100.5 L303.6 101.3 L304.3 102.1 L305.0 102.8 L305.7 103.6 L306.4 104.4 L307.1 105.2 L307.8 105.9 L308.5 106.7 L309.2 107.5 L309.9 108.2 L310.6 109.0 L311.3 109.8 L312.0 110.5 L312.7 111.3 L313.4 112.0 L314.1 112.8 L314.8 113.5 L315.5 114.3 L316.2 115.0 L316.9 115.8 L317.6 116.5 L318.3 117.2 L319.0 118.0 L319.7 118.7 L320.4 119.4 L321.1 120.1 L321.8 120.8 L322.5 121.5 L323.2 122.2 L323.9 122.9 L324.6 123.6 L325.3 124.3 L326.0 125.0 L326.7 125.7 L327.4 126.3 L328.1 127.0 L328.8 127.7 L329.5 128.3 L330.2 129.0 L330.9 129.6 L331.6 130.3 L332.3 130.9 L333.0 131.5 L333.7 132.1 L334.4 132.8 L335.1 133.4 L335.8 134.0 L336.5 134.6 L337.2 135.1 L337.9 135.7 L338.6 136.3 L339.3 136.9 L340.0 137.4 L340.7 138.0 L341.4 138.5 L342.1 139.1 L342.8 139.6 L343.5 140.1 L344.2 140.6 L344.9 141.1 L345.6 141.6 L346.3 142.1 L347.0 142.6 L347.7 143.1 L348.4 143.5 L349.1 144.0 L349.8 144.4 L350.5 144.9 L351.2 145.3 L351.9 145.7 L352.6 146.2 L353.3 146.6 L354.0 147.0 L354.7 147.3 L355.4 147.7 L356.1 148.1 L356.8 148.5 L357.5 148.8 L358.2 149.2 L358.9 149.5 L359.6 149.8 L360.3 150.1 L361.0 150.4 L361.7 150.7 L362.4 151.0 L363.1 151.3 L363.8 151.6 L364.5 151.8 L365.2 152.1 L365.9 152.3 L366.6 152.5 L367.3 152.7 L368.0 153.0 L368.7 153.2 L369.4 153.3 L370.1 153.5 L370.8 153.7 L371.5 153.8 L372.2 154.0 L372.9 154.1 L373.6 154.3 L374.3 154.4 L375.0 154.5 L375.7 154.6 L376.4 154.7 L377.1 154.7 L377.8 154.8 L378.5 154.9 L379.2 154.9 L379.9 155.0 L380.6 155.0 L381.3 155.0 L382.0 155.0" fill="none" stroke="#1f5fa8" stroke-width="2.2" stroke-linejoin="round"/><text x="286.8" y="44.0" font-size="13" fill="#1f5fa8">inflöde</text></svg>
+
+a) Hur många timmar efter midnatt är vattenvolymen i dammen som minst under dygnet $0 \\leq t \\leq 24$?<br>b) Hur mycket mindre vatten än vid midnatt finns i dammen då? Ange svaret i m³ med två värdesiffror.<br>c) Hur mycket mer vatten finns i dammen efter ett dygn än vid midnatt? Ange svaret i m³.`,
+            answer: { value: 2.6, unit: 'm³', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 4, unit: 'h', tol: 0.01, etikett: 'tiden' },
+                { del: 'b', value: 2.6, unit: 'm³', tol: 0.03, etikett: 'minskningen' },
+                { del: 'c', value: 24, unit: 'm³', tol: 0.01, etikett: 'ökningen' },
+            ],
+            solution: `Volymen $V(t)$ ändras med det som rinner in minus det som rinner ut, så volymens derivata är nettoflödet:
+
+$$
+V'(t) = q(t) - 2 = 3 - 2\\cos\\frac{\\pi t}{12} - 2 = 1 - 2\\cos\\frac{\\pi t}{12}
+$$
+
+Volymen är alltså en primitiv funktion till nettoflödet. Med regeln $\\cos kx \\Rightarrow \\dfrac{\\sin kx}{k}$ och $k = \\dfrac{\\pi}{12}$ blir
+
+$$
+V(t) = t - 2 \\cdot \\frac{\\sin \\dfrac{\\pi t}{12}}{\\dfrac{\\pi}{12}} + C = t - \\frac{24}{\\pi} \\sin\\frac{\\pi t}{12} + C
+$$
+
+Vid midnatt är $V(0) = C$, eftersom $\\sin 0 = 0$. Ändringen sedan midnatt är därför
+
+$$
+V(t) - V(0) = t - \\frac{24}{\\pi} \\sin\\frac{\\pi t}{12} \\qquad (1)
+$$
+
+a) Volymen kan vara minst där $V'(t) = 0$ eller i intervallets ändpunkter.
+
+$$
+1 - 2\\cos\\frac{\\pi t}{12} = 0 \\quad\\Leftrightarrow\\quad \\cos\\frac{\\pi t}{12} = \\frac{1}{2}
+$$
+
+För $0 \\leq t \\leq 24$ ligger $\\dfrac{\\pi t}{12}$ mellan $0$ och $2\\pi$, så $\\dfrac{\\pi t}{12} = \\dfrac{\\pi}{3}$ eller $\\dfrac{\\pi t}{12} = \\dfrac{5\\pi}{3}$, alltså $t = 4$ eller $t = 20$.
+
+Teckenstudium av $V'(t)$: för $0 \\leq t < 4$ är $\\cos\\dfrac{\\pi t}{12} > \\dfrac{1}{2}$, så $V' < 0$ och volymen minskar. För $4 < t < 20$ är $V' > 0$ och volymen ökar, och för $20 < t \\leq 24$ minskar den igen. Volymen har alltså ett minimum i $t = 4$ och ett maximum i $t = 20$. Kandidaterna till minsta värde är $t = 4$ och ändpunkterna $t = 0$ och $t = 24$, som vi jämför i b) och c).
+
+**Svar:** $4$ timmar efter midnatt, alltså klockan 04.00.
+
+b) Insättning av $t = 4$ i $(1)$, $V(t) - V(0) = t - \\dfrac{24}{\\pi} \\sin\\dfrac{\\pi t}{12}$, ger med $\\sin\\dfrac{\\pi}{3} = \\dfrac{\\sqrt{3}}{2}$
+
+$$
+V(4) - V(0) = 4 - \\frac{24}{\\pi} \\cdot \\frac{\\sqrt{3}}{2} = 4 - \\frac{12\\sqrt{3}}{\\pi} \\approx 4 - 6{,}616 = -2{,}616
+$$
+
+Volymen är som minst $2{,}6\\ \\mathrm{m^3}$ lägre än vid midnatt. Det är mindre än vid $t = 0$ (ändringen $0$) och, enligt c), mindre än vid $t = 24$, så det är dygnets minsta volym.
+
+Rimligt: under de första fyra timmarna är nettoflödet negativt men högst $1\\ \\mathrm{m^3/h}$ till beloppet, så minskningen måste vara mindre än $4 \\cdot 1 = 4\\ \\mathrm{m^3}$.
+
+**Svar:** Cirka $2{,}6\\ \\mathrm{m^3}$ mindre än vid midnatt.
+
+c) Insättning av $t = 24$ i $(1)$, $V(t) - V(0) = t - \\dfrac{24}{\\pi} \\sin\\dfrac{\\pi t}{12}$, ger med $\\sin 2\\pi = 0$
+
+$$
+V(24) - V(0) = 24 - \\frac{24}{\\pi} \\cdot 0 = 24
+$$
+
+Över ett helt dygn tar cosinustermen ut sig själv. Inflödet är i medeltal $3\\ \\mathrm{m^3/h}$ och utflödet $2\\ \\mathrm{m^3/h}$, så dammen vinner $1\\ \\mathrm{m^3}$ per timme i medeltal, $24\\ \\mathrm{m^3}$ på ett dygn.
+
+**Svar:** $24\\ \\mathrm{m^3}$ mer än vid midnatt.`,
+        },
+        {
+            level: 3,
+            question: `En elev ska bestämma en primitiv funktion till $f(x) = e^{x^2}$. Eleven resonerar som för $e^{kx}$, att man skriver av funktionen och dividerar med derivatan till exponenten, och föreslår $F(x) = \\dfrac{e^{x^2}}{2x}$.<br>a) Visa att elevens förslag är fel.<br>b) Förklara varför regeln fungerar för $e^{kx}$ men inte för $e^{x^2}$.<br>c) Ge ett exempel på en funktion $g$ som innehåller $e^{x^2}$ och vars primitiva funktion du kan ange. Ange den primitiva funktionen.`,
+            solution: `a) Vi deriverar elevens förslag och ser om vi får $e^{x^2}$. Kvotregeln med täljaren $e^{x^2}$ (derivatan $2x \\cdot e^{x^2}$ enligt kedjeregeln) och nämnaren $2x$ (derivatan $2$) ger
+
+$$
+F'(x) = \\frac{2x \\cdot e^{x^2} \\cdot 2x - e^{x^2} \\cdot 2}{(2x)^2} = \\frac{e^{x^2}(4x^2 - 2)}{4x^2} = e^{x^2} - \\frac{e^{x^2}}{2x^2}
+$$
+
+Termen $\\dfrac{e^{x^2}}{2x^2}$ är aldrig noll, så $F'(x) \\neq e^{x^2}$ för alla $x \\neq 0$. Förslaget är alltså inte en primitiv funktion.
+
+**Svar:** $F'(x) = e^{x^2} - \\dfrac{e^{x^2}}{2x^2} \\neq f(x)$, så förslaget är fel.
+
+b) Regeln $e^{kx} \\Rightarrow \\dfrac{e^{kx}}{k}$ kommer från kedjeregeln baklänges: $D\\left(\\dfrac{e^{kx}}{k}\\right) = \\dfrac{1}{k} \\cdot e^{kx} \\cdot k = e^{kx}$. Det fungerar för att den inre derivatan $k$ är en konstant, och en konstant i nämnaren deriveras inte. I elevens förslag är den inre derivatan $2x$, som beror av $x$. När $F$ deriveras måste då även nämnaren $2x$ deriveras (kvotregeln), och det ger den extra termen i a).
+
+**Svar:** Regeln förutsätter att exponentens derivata är en konstant, alltså att exponenten är linjär.
+
+c) Kedjeregeln ger $D\\left(e^{x^2}\\right) = 2x \\cdot e^{x^2}$. Läser vi det baklänges har funktionen $g(x) = 2x \\cdot e^{x^2}$ den primitiva funktionen $G(x) = e^{x^2}$. (Till $e^{x^2}$ själv finns ingen primitiv funktion som går att skriva med de elementära funktioner vi känner till.)
+
+**Svar:** Till exempel $g(x) = 2x \\cdot e^{x^2}$, som har den primitiva funktionen $G(x) = e^{x^2}$.`,
+        },
+        {
+            level: 3,
+            question: `En bil startar från stillastående vid tiden $t = 0$. Under accelerationsfasen $0 \\leq t \\leq T$ minskar accelerationen jämnt enligt $a(t) = k(T - t)$, där $k$ och $T$ är positiva konstanter. Bilen har då kört sträckan $s(T)$ och fått hastigheten $v(T)$.<br>a) Bestäm $v(T)$ uttryckt i $k$ och $T$.<br>b) Visa att $s(T) = \\dfrac{2}{3} \\cdot v(T) \\cdot T$, oavsett värdena på $k$ och $T$.<br>c) En bil som accelererar på det här sättet når $v(T) = 20\\ \\mathrm{m/s}$ efter $T = 8{,}0\\ \\mathrm{s}$. Hur lång sträcka har den kört då? Ange svaret med två värdesiffror.`,
+            answer: { value: 110, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 110, unit: 'm', tol: 0.03, etikett: 'sträckan' },
+            ],
+            solution: `a) Hastigheten är en primitiv funktion till accelerationen. Vi skriver $a(t) = kT - kt$, där $kT$ är en konstant:
+
+$$
+v(t) = kTt - \\frac{kt^2}{2} + C_1
+$$
+
+Bilen startar från stillastående, $v(0) = 0$, vilket ger $C_1 = 0$. Vid $t = T$:
+
+$$
+v(T) = kT \\cdot T - \\frac{kT^2}{2} = kT^2 - \\frac{kT^2}{2} = \\frac{kT^2}{2}
+$$
+
+**Svar:** $v(T) = \\dfrac{kT^2}{2}$
+
+b) Sträckan är en primitiv funktion till hastigheten $v(t) = kTt - \\dfrac{kt^2}{2}$:
+
+$$
+s(t) = \\frac{kTt^2}{2} - \\frac{kt^3}{6} + C_2
+$$
+
+Vi mäter sträckan från startpunkten, $s(0) = 0$, så $C_2 = 0$. Vid $t = T$:
+
+$$
+s(T) = \\frac{kT^3}{2} - \\frac{kT^3}{6} = \\frac{3kT^3}{6} - \\frac{kT^3}{6} = \\frac{kT^3}{3}
+$$
+
+Med $v(T) = \\dfrac{kT^2}{2}$ från a) blir högerledet i påståendet
+
+$$
+\\frac{2}{3} \\cdot v(T) \\cdot T = \\frac{2}{3} \\cdot \\frac{kT^2}{2} \\cdot T = \\frac{kT^3}{3}
+$$
+
+Båda leden är $\\dfrac{kT^3}{3}$, alltså gäller $s(T) = \\dfrac{2}{3} \\cdot v(T) \\cdot T$ för alla positiva $k$ och $T$.
+
+Rimligt: om bilen hade haft sluthastigheten hela tiden hade den kört $v(T) \\cdot T$. Den kör kortare, eftersom den går långsammare i början, men längre än $\\dfrac{1}{2} \\cdot v(T) \\cdot T$, som gäller vid konstant acceleration. Här är accelerationen störst i början, så bilen når höga hastigheter tidigt.
+
+**Svar:** $s(T) = \\dfrac{kT^3}{3} = \\dfrac{2}{3} \\cdot v(T) \\cdot T$
+
+c) Sambandet från b) ger direkt, utan att $k$ behöver bestämmas,
+
+$$
+s(T) = \\frac{2}{3} \\cdot 20 \\cdot 8{,}0 = 106{,}67 \\approx 110
+$$
+
+De givna värdena har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** Cirka $110\\ \\mathrm{m}$`,
+        },
+        {
+            level: 3,
+            question: `Undersök för vilka värden på konstanten $a$ som varje primitiv funktion till $f(x) = a + \\cos x$ är växande för alla $x$.`,
+            solution: `Samtliga primitiva funktioner är $F(x) = ax + \\sin x + C$. Konstanten $C$ förskjuter bara grafen i $y$-led och påverkar inte om $F$ växer, så det räcker att undersöka derivatan $F'(x) = f(x) = a + \\cos x$.
+
+En funktion är växande om derivatan är större än eller lika med noll och bara blir noll i enstaka punkter. Eftersom $-1 \\leq \\cos x \\leq 1$ gäller för alla $x$ att
+
+$$
+a - 1 \\leq F'(x) \\leq a + 1
+$$
+
+där det minsta värdet $a - 1$ antas när $\\cos x = -1$, alltså för $x = \\pi + n \\cdot 2\\pi$. Vi delar upp i tre fall.
+
+**Fall 1: $a > 1$.** Då är $F'(x) \\geq a - 1 > 0$ för alla $x$, och $F$ är växande.
+
+**Fall 2: $a = 1$.** Då är $F'(x) = 1 + \\cos x \\geq 0$, med likhet bara i de enstaka punkterna $x = \\pi + n \\cdot 2\\pi$. Derivatan är positiv på båda sidor om varje sådan punkt, så $F$ växer även genom dem (grafen har en terrasspunkt där). $F$ är växande.
+
+**Fall 3: $a < 1$.** I punkterna $x = \\pi + n \\cdot 2\\pi$ är $F'(x) = a - 1 < 0$. Derivatan är kontinuerlig, så den är negativ i ett helt intervall runt varje sådan punkt, och där avtar $F$. $F$ är alltså inte växande för alla $x$.
+
+**Svar:** Varje primitiv funktion är växande för alla $x$ precis när $a \\geq 1$.`,
+        },
+        {
+            level: 3,
+            question: `Funktionerna $F(x) = (x^2 + 1)e^{x}$ och $G(x) = 4e^{x} - 3$ är primitiva funktioner till $f$ respektive $g$.<br>a) Lös ekvationen $f(x) = g(x)$.<br>b) Bestäm för vilka $x$ som funktionen $F(x) - G(x)$ är avtagande.`,
+            solution: `Funktionerna $f$ och $g$ är inte givna, men en primitiv funktion har ju den sökta funktionen som derivata. Alltså är $f(x) = F'(x)$ och $g(x) = G'(x)$, och vi börjar med att derivera.
+
+$F(x)$ är en produkt, så vi använder produktregeln med $D(x^2 + 1) = 2x$ och $D(e^x) = e^x$:
+
+$$
+f(x) = F'(x) = 2x \\cdot e^{x} + (x^2 + 1) \\cdot e^{x} = (x^2 + 2x + 1)e^{x} = (x + 1)^2 e^{x}
+$$
+
+I det sista steget har vi använt kvadreringsregeln, $x^2 + 2x + 1 = (x + 1)^2$. Konstanten $-3$ i $G(x)$ deriveras bort, så
+
+$$
+g(x) = G'(x) = 4e^{x}
+$$
+
+a) Ekvationen $f(x) = g(x)$ blir
+
+$$
+(x + 1)^2 e^{x} = 4e^{x}
+$$
+
+Eftersom $e^{x} > 0$ för alla $x$ kan vi dividera båda led med $e^{x}$:
+
+$$
+\\frac{(x + 1)^2 e^{x}}{\\boldsymbol{e^{x}}} = \\frac{4e^{x}}{\\boldsymbol{e^{x}}} \\quad\\Leftrightarrow\\quad (x + 1)^2 = 4
+$$
+
+Vi drar roten ur båda led:
+
+$$
+x + 1 = \\pm\\sqrt{4} \\quad\\Leftrightarrow\\quad x + 1 = \\pm 2
+$$
+
+$$
+x + 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} = \\pm 2 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} \\quad\\Leftrightarrow\\quad x = 1 \\quad\\text{eller}\\quad x = -3
+$$
+
+Kontroll med $x = 1$: $f(1) = 2^2 \\cdot e = 4e$ och $g(1) = 4e$.
+
+**Svar:** $x = 1$ eller $x = -3$
+
+b) Kalla skillnaden $H(x) = F(x) - G(x)$. Dess derivata är skillnaden mellan derivatorna:
+
+$$
+H'(x) = f(x) - g(x) = (x + 1)^2 e^{x} - 4e^{x} = e^{x}\\left((x + 1)^2 - 4\\right)
+$$
+
+Parentesen är en differens av två kvadrater, $(x + 1)^2 - 2^2$, och konjugatregeln ger
+
+$$
+(x + 1)^2 - 2^2 = (x + 1 - 2)(x + 1 + 2) = (x - 1)(x + 3)
+$$
+
+Alltså är $H'(x) = e^{x}(x - 1)(x + 3)$. Faktorn $e^{x}$ är alltid positiv, så tecknet på $H'(x)$ bestäms av $(x - 1)(x + 3)$. Nollställena är $x = -3$ och $x = 1$, samma som i a). Teckenstudium:
+
+| $x$ | | $-3$ | | $1$ | |
+|---|---|---|---|---|---|
+| $x + 3$ | $-$ | $0$ | $+$ | $+$ | $+$ |
+| $x - 1$ | $-$ | $-$ | $-$ | $0$ | $+$ |
+| $H'(x)$ | $+$ | $0$ | $-$ | $0$ | $+$ |
+
+Derivatan är negativ mellan $-3$ och $1$ och noll bara i de två ändpunkterna. Därför är $H$ avtagande i hela det slutna intervallet $-3 \\leq x \\leq 1$, och växande för $x \\leq -3$ och $x \\geq 1$.
+
+**Svar:** $F(x) - G(x)$ är avtagande för $-3 \\leq x \\leq 1$.`,
         },
     ],
 'ma4-3.2': [
@@ -223228,7 +223831,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Beräkna $\\displaystyle\\int_0^{\\pi} \\sin x\\,dx$.`,
             answer: { value: 2, unit: '', tol: 0.01 },
             solution: `En primitiv funktion till $\\sin x$ är $-\\cos x$.
@@ -223240,7 +223843,7 @@ $$
 **Svar:** 2`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Kurvan $y = x^2 - 4$ ligger under $x$-axeln mellan $x = 0$ och $x = 2$. Beräkna arean av området mellan kurvan och $x$-axeln.`,
             answer: { value: 5.33, unit: 'a.e.', tol: 0.05 },
             solution: `Grafen ligger under $x$-axeln, så arean är den **negativa** integralen: $A = -\\displaystyle\\int_0^2 (x^2 - 4)\\,dx$.
@@ -223257,10 +223860,10 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Kurvan $y = x^3 - x$ avgränsar tillsammans med $x$-axeln ett område mellan $x = -1$ och $x = 1$. Beräkna områdets totala area.`,
             answer: { value: 0.5, unit: 'a.e.', tol: 0.01 },
-            solution: `**Insikten:** grafen skär $x$-axeln i $x = 0$, så den ligger **över** axeln på $-1 \\le x \\le 0$ och **under** axeln på $0 \\le x \\le 1$. Räknar man $\\displaystyle\\int_{-1}^{1} (x^3 - x)\\,dx$ i ett svep blir svaret $0$ (delarna tar ut varandra) — därför måste området delas upp och den undre delen negeras.
+            solution: `**Insikten:** grafen skär $x$-axeln i $x = 0$, så den ligger **över** axeln på $-1 \\le x \\le 0$ och **under** axeln på $0 \\le x \\le 1$. Räknar man $\\displaystyle\\int_{-1}^{1} (x^3 - x)\\,dx$ i ett svep blir svaret $0$, eftersom delarna tar ut varandra. Därför måste området delas upp och den undre delen negeras.
 
 En primitiv funktion är $\\dfrac{x^4}{4} - \\dfrac{x^2}{2}$.
 
@@ -223277,6 +223880,693 @@ A = \\frac{1}{4} - \\left(-\\frac{1}{4}\\right) = \\frac{1}{2}
 $$
 
 **Svar:** $\\dfrac{1}{2}$ a.e.`,
+        },
+        {
+            level: 1,
+            question: `Beräkna $\\displaystyle\\int_1^e \\frac{2}{x}\\,dx$.`,
+            answer: { value: 2, unit: '', tol: 0.01 },
+            solution: `En primitiv funktion till $\\dfrac{2}{x}$ är $2\\ln x$ när $x > 0$. Vi sätter in gränserna med fundamentalsatsen och använder att $\\ln e = 1$ och $\\ln 1 = 0$.
+
+$$
+\\int_1^e \\frac{2}{x}\\,dx = \\Big[2\\ln x\\Big]_1^e = 2\\ln e - 2\\ln 1 = 2 \\cdot 1 - 2 \\cdot 0 = 2
+$$
+
+**Svar:** $2$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar grafen till funktionen $f$. Vilket uttryck ger arean av det skuggade området?
+
+<svg viewBox="14 -6 262 192" width="383" height="281" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till f, en parabel som skär x-axeln i x = 1 och x = 4. Området mellan grafen och x-axeln för x mellan 1 och 4 ligger under x-axeln och är skuggat."><line x1="40" y1="170" x2="40" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="60" y1="170" x2="60" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="80" y1="170" x2="80" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="100" y1="170" x2="100" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="120" y1="170" x2="120" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="140" y1="170" x2="140" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="160" y1="170" x2="160" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="180" y1="170" x2="180" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="200" y1="170" x2="200" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="220" y1="170" x2="220" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="240" y1="170" x2="240" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="260" y1="170" x2="260" y2="10" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="170" x2="260" y2="170" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="150" x2="260" y2="150" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="130" x2="260" y2="130" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="110" x2="260" y2="110" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="90" x2="260" y2="90" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="70" x2="260" y2="70" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="50" x2="260" y2="50" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="30" x2="260" y2="30" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="10" x2="260" y2="10" stroke="#c9d3df" stroke-width="0.6"/><path d="M 80 110 L 81 111.49 L 82 112.95 L 83 114.39 L 84 115.8 L 85 117.19 L 86 118.55 L 87 119.89 L 88 121.2 L 89 122.49 L 90 123.75 L 91 124.99 L 92 126.2 L 93 127.39 L 94 128.55 L 95 129.69 L 96 130.8 L 97 131.89 L 98 132.95 L 99 133.99 L 100 135 L 101 135.99 L 102 136.95 L 103 137.89 L 104 138.8 L 105 139.69 L 106 140.55 L 107 141.39 L 108 142.2 L 109 142.99 L 110 143.75 L 111 144.49 L 112 145.2 L 113 145.89 L 114 146.55 L 115 147.19 L 116 147.8 L 117 148.39 L 118 148.95 L 119 149.49 L 120 150 L 121 150.49 L 122 150.95 L 123 151.39 L 124 151.8 L 125 152.19 L 126 152.55 L 127 152.89 L 128 153.2 L 129 153.49 L 130 153.75 L 131 153.99 L 132 154.2 L 133 154.39 L 134 154.55 L 135 154.69 L 136 154.8 L 137 154.89 L 138 154.95 L 139 154.99 L 140 155 L 141 154.99 L 142 154.95 L 143 154.89 L 144 154.8 L 145 154.69 L 146 154.55 L 147 154.39 L 148 154.2 L 149 153.99 L 150 153.75 L 151 153.49 L 152 153.2 L 153 152.89 L 154 152.55 L 155 152.19 L 156 151.8 L 157 151.39 L 158 150.95 L 159 150.49 L 160 150 L 161 149.49 L 162 148.95 L 163 148.39 L 164 147.8 L 165 147.19 L 166 146.55 L 167 145.89 L 168 145.2 L 169 144.49 L 170 143.75 L 171 142.99 L 172 142.2 L 173 141.39 L 174 140.55 L 175 139.69 L 176 138.8 L 177 137.89 L 178 136.95 L 179 135.99 L 180 135 L 181 133.99 L 182 132.95 L 183 131.89 L 184 130.8 L 185 129.69 L 186 128.55 L 187 127.39 L 188 126.2 L 189 124.99 L 190 123.75 L 191 122.49 L 192 121.2 L 193 119.89 L 194 118.55 L 195 117.19 L 196 115.8 L 197 114.39 L 198 112.95 L 199 111.49 L 200 110 Z" fill="#dbe7f3" stroke="none"/><line x1="24" y1="110" x2="273" y2="110" stroke="#0f1620" stroke-width="1.2"/><polygon points="276,110 268,106.4 268,113.6" fill="#0f1620"/><line x1="40" y1="178" x2="40" y2="-1" stroke="#0f1620" stroke-width="1.2"/><polygon points="40,-4 36.4,4 43.6,4" fill="#0f1620"/><text x="276" y="126" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="48" y="5" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><polyline points="30,3.75 31,6.49 32,9.2 33,11.89 34,14.55 35,17.19 36,19.8 37,22.39 38,24.95 39,27.49 40,30 41,32.49 42,34.95 43,37.39 44,39.8 45,42.19 46,44.55 47,46.89 48,49.2 49,51.49 50,53.75 51,55.99 52,58.2 53,60.39 54,62.55 55,64.69 56,66.8 57,68.89 58,70.95 59,72.99 60,75 61,76.99 62,78.95 63,80.89 64,82.8 65,84.69 66,86.55 67,88.39 68,90.2 69,91.99 70,93.75 71,95.49 72,97.2 73,98.89 74,100.55 75,102.19 76,103.8 77,105.39 78,106.95 79,108.49 80,110 81,111.49 82,112.95 83,114.39 84,115.8 85,117.19 86,118.55 87,119.89 88,121.2 89,122.49 90,123.75 91,124.99 92,126.2 93,127.39 94,128.55 95,129.69 96,130.8 97,131.89 98,132.95 99,133.99 100,135 101,135.99 102,136.95 103,137.89 104,138.8 105,139.69 106,140.55 107,141.39 108,142.2 109,142.99 110,143.75 111,144.49 112,145.2 113,145.89 114,146.55 115,147.19 116,147.8 117,148.39 118,148.95 119,149.49 120,150 121,150.49 122,150.95 123,151.39 124,151.8 125,152.19 126,152.55 127,152.89 128,153.2 129,153.49 130,153.75 131,153.99 132,154.2 133,154.39 134,154.55 135,154.69 136,154.8 137,154.89 138,154.95 139,154.99 140,155 141,154.99 142,154.95 143,154.89 144,154.8 145,154.69 146,154.55 147,154.39 148,154.2 149,153.99 150,153.75 151,153.49 152,153.2 153,152.89 154,152.55 155,152.19 156,151.8 157,151.39 158,150.95 159,150.49 160,150 161,149.49 162,148.95 163,148.39 164,147.8 165,147.19 166,146.55 167,145.89 168,145.2 169,144.49 170,143.75 171,142.99 172,142.2 173,141.39 174,140.55 175,139.69 176,138.8 177,137.89 178,136.95 179,135.99 180,135 181,133.99 182,132.95 183,131.89 184,130.8 185,129.69 186,128.55 187,127.39 188,126.2 189,124.99 190,123.75 191,122.49 192,121.2 193,119.89 194,118.55 195,117.19 196,115.8 197,114.39 198,112.95 199,111.49 200,110 201,108.49 202,106.95 203,105.39 204,103.8 205,102.19 206,100.55 207,98.89 208,97.2 209,95.49 210,93.75 211,91.99 212,90.2 213,88.39 214,86.55 215,84.69 216,82.8 217,80.89 218,78.95 219,76.99 220,75 221,72.99 222,70.95 223,68.89 224,66.8 225,64.69 226,62.55 227,60.39 228,58.2 229,55.99 230,53.75 231,51.49 232,49.2 233,46.89 234,44.55 235,42.19 236,39.8 237,37.39 238,34.95 239,32.49 240,30 241,27.49 242,24.95 243,22.39 244,19.8 245,17.19 246,14.55 247,11.89 248,9.2 249,6.49 250,3.75" fill="none" stroke="#2f6fb0" stroke-width="2" stroke-linejoin="round"/><line x1="80" y1="107" x2="80" y2="113" stroke="#0f1620" stroke-width="1"/><text x="83" y="104" font-size="12" text-anchor="start" fill="#0f1620">1</text><line x1="200" y1="107" x2="200" y2="113" stroke="#0f1620" stroke-width="1"/><text x="197" y="104" font-size="12" text-anchor="end" fill="#0f1620">4</text><line x1="37" y1="70" x2="43" y2="70" stroke="#0f1620" stroke-width="1"/><text x="34" y="74" font-size="12" text-anchor="end" fill="#0f1620">1</text><line x1="37" y1="30" x2="43" y2="30" stroke="#0f1620" stroke-width="1"/><text x="34" y="34" font-size="12" text-anchor="end" fill="#0f1620">2</text><line x1="37" y1="150" x2="43" y2="150" stroke="#0f1620" stroke-width="1"/><text x="34" y="154" font-size="12" text-anchor="end" fill="#0f1620">−1</text><text x="206" y="22" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>`,
+            choices: [
+                `$\\displaystyle\\int_1^4 f(x)\\,dx$`,
+                `$f(4) - f(1)$`,
+                `$\\displaystyle -\\int_1^4 f(x)\\,dx$`,
+                `$\\displaystyle\\int_0^4 f(x)\\,dx$`,
+            ],
+            correct: 2,
+            solution: `Det skuggade området ligger mellan $x = 1$ och $x = 4$, och där ligger grafen **under** $x$-axeln, alltså är $f(x) < 0$. Integralen $\\displaystyle\\int_1^4 f(x)\\,dx$ blir då negativ. En area kan aldrig vara negativ, så vi byter tecken på integralen:
+
+$$
+A = -\\int_1^4 f(x)\\,dx
+$$
+
+Uttrycket $f(4) - f(1)$ är en skillnad mellan två funktionsvärden (här $0 - 0 = 0$), ingen area. Integralen från $0$ till $4$ tar också med en bit över $x$-axeln.
+
+**Svar:** $\\displaystyle -\\int_1^4 f(x)\\,dx$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna $\\displaystyle\\int_0^{\\ln 4} 2e^x\\,dx$.`,
+            answer: { value: 6, unit: '', tol: 0.01 },
+            solution: `En primitiv funktion till $2e^x$ är $2e^x$, eftersom derivatan av $e^x$ är $e^x$. Vi sätter in gränserna och använder att $e^{\\ln 4} = 4$ och $e^0 = 1$.
+
+$$
+\\int_0^{\\ln 4} 2e^x\\,dx = \\Big[2e^x\\Big]_0^{\\ln 4} = 2e^{\\ln 4} - 2e^0 = 2 \\cdot 4 - 2 \\cdot 1 = 6
+$$
+
+**Svar:** $6$`,
+        },
+        {
+            level: 1,
+            question: `Kurvan $y = 3\\sqrt{x}$ ligger över $x$-axeln för $x > 0$. Beräkna arean mellan kurvan och $x$-axeln från $x = 1$ till $x = 4$.`,
+            answer: { value: 14, unit: 'a.e.', tol: 0.01 },
+            solution: `Eftersom kurvan ligger över $x$-axeln är arean lika med integralen. Vi skriver roten som en potens, $3\\sqrt{x} = 3x^{1/2}$, och tar fram en primitiv funktion:
+
+$$
+F(x) = 3 \\cdot \\frac{x^{3/2}}{\\frac{3}{2}} = 2x^{3/2} = 2x\\sqrt{x}
+$$
+
+$$
+A = \\int_1^4 3\\sqrt{x}\\,dx = \\Big[2x\\sqrt{x}\\Big]_1^4 = 2 \\cdot 4 \\cdot 2 - 2 \\cdot 1 \\cdot 1 = 16 - 2 = 14
+$$
+
+**Svar:** $14$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till funktionen $f$ för $0 \\le x \\le 6$.
+
+<svg viewBox="14 4 282 272" width="412" height="398" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till f består av räta linjestycken: vågrät på höjden 2 från x = 0 till x = 2, sedan rakt nedåt till höjden −2 vid x = 4 och vågrät på höjden −2 fram till x = 6. Rutnätets steg är 0,5."><line x1="40" y1="248" x2="40" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="58" y1="248" x2="58" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="76" y1="248" x2="76" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="94" y1="248" x2="94" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="112" y1="248" x2="112" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="130" y1="248" x2="130" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="148" y1="248" x2="148" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="166" y1="248" x2="166" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="184" y1="248" x2="184" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="202" y1="248" x2="202" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="220" y1="248" x2="220" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="238" y1="248" x2="238" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="256" y1="248" x2="256" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="274" y1="248" x2="274" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="248" x2="274" y2="248" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="230" x2="274" y2="230" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="212" x2="274" y2="212" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="194" x2="274" y2="194" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="176" x2="274" y2="176" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="158" x2="274" y2="158" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="140" x2="274" y2="140" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="122" x2="274" y2="122" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="104" x2="274" y2="104" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="86" x2="274" y2="86" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="68" x2="274" y2="68" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="50" x2="274" y2="50" stroke="#c9d3df" stroke-width="0.6"/><line x1="40" y1="32" x2="274" y2="32" stroke="#c9d3df" stroke-width="0.6"/><line x1="25.6" y1="140" x2="287.2" y2="140" stroke="#0f1620" stroke-width="1.2"/><polygon points="290.2,140 282.2,136.4 282.2,143.6" fill="#0f1620"/><line x1="40" y1="258.8" x2="40" y2="17" stroke="#0f1620" stroke-width="1.2"/><polygon points="40,14 36.4,22 43.6,22" fill="#0f1620"/><text x="290.2" y="156" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="48" y="23" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><polyline points="40,68 112,68 184,212 256,212" fill="none" stroke="#2f6fb0" stroke-width="2.2" stroke-linejoin="round"/><line x1="76" y1="137" x2="76" y2="143" stroke="#0f1620" stroke-width="1"/><text x="76" y="156" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="112" y1="137" x2="112" y2="143" stroke="#0f1620" stroke-width="1"/><text x="112" y="156" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="184" y1="137" x2="184" y2="143" stroke="#0f1620" stroke-width="1"/><text x="184" y="156" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="220" y1="137" x2="220" y2="143" stroke="#0f1620" stroke-width="1"/><text x="220" y="156" font-size="12" text-anchor="middle" fill="#0f1620">5</text><line x1="256" y1="137" x2="256" y2="143" stroke="#0f1620" stroke-width="1"/><text x="256" y="156" font-size="12" text-anchor="middle" fill="#0f1620">6</text><line x1="37" y1="104" x2="43" y2="104" stroke="#0f1620" stroke-width="1"/><text x="34" y="108" font-size="12" text-anchor="end" fill="#0f1620">1</text><line x1="37" y1="68" x2="43" y2="68" stroke="#0f1620" stroke-width="1"/><text x="34" y="72" font-size="12" text-anchor="end" fill="#0f1620">2</text><line x1="37" y1="176" x2="43" y2="176" stroke="#0f1620" stroke-width="1"/><text x="34" y="180" font-size="12" text-anchor="end" fill="#0f1620">−1</text><line x1="37" y1="212" x2="43" y2="212" stroke="#0f1620" stroke-width="1"/><text x="34" y="216" font-size="12" text-anchor="end" fill="#0f1620">−2</text><text x="49" y="51.8" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+Bestäm med hjälp av figuren<br>a)&nbsp;$\\displaystyle\\int_0^3 f(x)\\,dx$&emsp;&emsp;b)&nbsp;$\\displaystyle\\int_0^6 f(x)\\,dx$<br>c) arean av hela området mellan grafen och $x$-axeln för $0 \\le x \\le 6$.`,
+            delsvar: [
+                { del: 'a', value: 5, unit: '', tol: 0.01 },
+                { del: 'b', value: 0, unit: '', tol: 0.01 },
+                { del: 'c', value: 10, unit: 'a.e.', tol: 0.01 },
+            ],
+            solution: `Grafen består av räta linjestycken, så områdena mellan grafen och $x$-axeln är rektanglar och trianglar. Linjestycket från $(2,\\ 2)$ till $(4,\\ -2)$ skär $x$-axeln mitt emellan, i $x = 3$.
+
+**a)** Från $x = 0$ till $x = 2$ ligger en rektangel med bredden $2$ och höjden $2$. Från $x = 2$ till $x = 3$ ligger en triangel med basen $1$ och höjden $2$. Båda ligger över $x$-axeln, så de räknas positivt:
+
+$$
+\\int_0^3 f(x)\\,dx = 2 \\cdot 2 + \\frac{1 \\cdot 2}{2} = 4 + 1 = 5
+$$
+
+**Svar:** $5$
+
+**b)** Från $x = 3$ till $x = 4$ ligger en triangel med arean $1$ och från $x = 4$ till $x = 6$ en rektangel med arean $2 \\cdot 2 = 4$. Båda ligger **under** $x$-axeln, så integralen över dem är negativ:
+
+$$
+\\int_3^6 f(x)\\,dx = -1 - 4 = -5
+$$
+
+$$
+\\int_0^6 f(x)\\,dx = \\int_0^3 f(x)\\,dx + \\int_3^6 f(x)\\,dx = 5 + (-5) = 0
+$$
+
+**Svar:** $0$
+
+**c)** En area är aldrig negativ. Vi lägger ihop delen över $x$-axeln och delen under:
+
+$$
+A = 5 + 5 = 10
+$$
+
+Integralen i b) blir $0$ eftersom de två delarna tar ut varandra, men området har ändå en area.
+
+**Svar:** $10$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Kurvan $y = x^2 - 2x - 3$ och $x$-axeln avgränsar ett område. Beräkna områdets area. Svara exakt.`,
+            answer: { value: 10.67, unit: 'a.e.', tol: 0.01 },
+            solution: `Först tar vi reda på var kurvan skär $x$-axeln, eftersom det är där området börjar och slutar:
+
+$$
+x^2 - 2x - 3 = 0 \\iff x = 1 \\pm \\sqrt{1 + 3} = 1 \\pm 2
+$$
+
+Nollställena är $x = -1$ och $x = 3$. Mellan dem ligger kurvan **under** $x$-axeln, till exempel är $y(0) = -3 < 0$. Arean är därför den negativa integralen.
+
+En primitiv funktion är $F(x) = \\dfrac{x^3}{3} - x^2 - 3x$.
+
+$$
+F(3) = \\frac{27}{3} - 9 - 9 = -9 \\qquad F(-1) = -\\frac{1}{3} - 1 + 3 = \\frac{5}{3}
+$$
+
+$$
+\\int_{-1}^{3} (x^2 - 2x - 3)\\,dx = F(3) - F(-1) = -9 - \\frac{5}{3} = -\\frac{27}{3} - \\frac{5}{3} = -\\frac{32}{3}
+$$
+
+$$
+A = -\\left(-\\frac{32}{3}\\right) = \\frac{32}{3} \\approx 10{,}67
+$$
+
+**Rimlighet:** Området ryms i en rektangel som är $4$ bred och $4$ djup (kurvans lägsta värde är $y(1) = -4$), alltså med arean $16$. Området fyller ungefär två tredjedelar av den, och $\\dfrac{2}{3} \\cdot 16 \\approx 10{,}7$.
+
+**Svar:** $\\dfrac{32}{3} \\approx 10{,}67$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $f(x) = \\sin 2x$ är given.<br>a) Beräkna $\\displaystyle\\int_0^{3\\pi/4} \\sin 2x\\,dx$.<br>b) Beräkna arean av området mellan grafen till $f$ och $x$-axeln för $0 \\le x \\le \\dfrac{3\\pi}{4}$.`,
+            delsvar: [
+                { del: 'a', value: 0.5, unit: '', tol: 0.01 },
+                { del: 'b', value: 1.5, unit: 'a.e.', tol: 0.01 },
+            ],
+            solution: `En primitiv funktion till $\\sin 2x$ är $-\\dfrac{\\cos 2x}{2}$, eftersom derivatan av $\\cos 2x$ är $-2\\sin 2x$.
+
+**a)**
+
+$$
+\\int_0^{3\\pi/4} \\sin 2x\\,dx = \\left[-\\frac{\\cos 2x}{2}\\right]_0^{3\\pi/4} = -\\frac{\\cos \\frac{3\\pi}{2}}{2} - \\left(-\\frac{\\cos 0}{2}\\right) = -\\frac{0}{2} + \\frac{1}{2} = \\frac{1}{2}
+$$
+
+**Svar:** $\\dfrac{1}{2}$
+
+**b)** Grafen skär $x$-axeln där $\\sin 2x = 0$, alltså där $2x = n \\cdot \\pi$, det vill säga $x = n \\cdot \\dfrac{\\pi}{2}$. I intervallet är det $x = 0$ och $x = \\dfrac{\\pi}{2}$.
+
+- För $0 < x < \\dfrac{\\pi}{2}$ ligger $2x$ mellan $0$ och $\\pi$, så $\\sin 2x > 0$. Grafen ligger över $x$-axeln.
+- För $\\dfrac{\\pi}{2} < x < \\dfrac{3\\pi}{4}$ ligger $2x$ mellan $\\pi$ och $\\dfrac{3\\pi}{2}$, så $\\sin 2x < 0$. Grafen ligger under $x$-axeln.
+
+Vi delar därför upp integralen vid $x = \\dfrac{\\pi}{2}$:
+
+$$
+\\int_0^{\\pi/2} \\sin 2x\\,dx = -\\frac{\\cos \\pi}{2} + \\frac{\\cos 0}{2} = \\frac{1}{2} + \\frac{1}{2} = 1
+$$
+
+$$
+\\int_{\\pi/2}^{3\\pi/4} \\sin 2x\\,dx = -\\frac{\\cos \\frac{3\\pi}{2}}{2} + \\frac{\\cos \\pi}{2} = 0 - \\frac{1}{2} = -\\frac{1}{2}
+$$
+
+$$
+A = 1 - \\left(-\\frac{1}{2}\\right) = \\frac{3}{2}
+$$
+
+Integralen i a) blev mindre, $1 - \\dfrac{1}{2} = \\dfrac{1}{2}$, eftersom delen under $x$-axeln räknas negativt där.
+
+**Svar:** $\\dfrac{3}{2}$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Området mellan kurvan $y = \\dfrac{3}{x}$, $x$-axeln och linjerna $x = 2$ och $x = b$, där $b > 2$, har arean $6$ a.e. Bestäm $b$ exakt och ange även ett närmevärde med en decimal.`,
+            answer: { value: 14.8, unit: '', tol: 0.005 },
+            solution: `För $x > 0$ ligger kurvan över $x$-axeln, så arean är lika med integralen. En primitiv funktion till $\\dfrac{3}{x}$ är $3\\ln x$.
+
+$$
+A = \\int_2^b \\frac{3}{x}\\,dx = \\Big[3\\ln x\\Big]_2^b = 3\\ln b - 3\\ln 2 = 3\\ln \\frac{b}{2}
+$$
+
+Arean ska vara $6$:
+
+$$
+3\\ln \\frac{b}{2} = 6
+$$
+
+Vi dividerar båda led med $3$:
+
+$$
+\\ln \\frac{b}{2} = 2
+$$
+
+Logaritmens definition ger
+
+$$
+\\frac{b}{2} = e^2
+$$
+
+Vi multiplicerar båda led med $2$:
+
+$$
+b = 2e^2 \\approx 14{,}8
+$$
+
+**Rimlighet:** Kurvan $y = \\dfrac{3}{x}$ ligger lågt för stora $x$, så det krävs ett långt intervall för att samla ihop arean $6$. Ett intervall från $2$ till knappt $15$ är rimligt.
+
+**Svar:** $b = 2e^2 \\approx 14{,}8$`,
+        },
+        {
+            level: 2,
+            question: `Beräkna arean av området mellan kurvan $y = e^x - 2$ och $x$-axeln för $0 \\le x \\le 2$. Svara exakt och ange även ett närmevärde med två decimaler.`,
+            answer: { value: 3.16, unit: 'a.e.', tol: 0.005 },
+            solution: `Först tar vi reda på var kurvan skär $x$-axeln, eftersom området kan ligga på båda sidor om axeln:
+
+$$
+e^x - 2 = 0 \\iff e^x = 2 \\iff x = \\ln 2 \\approx 0{,}69
+$$
+
+Nollstället ligger i intervallet. Funktionen $e^x - 2$ är växande, så
+
+- för $0 \\le x < \\ln 2$ är $e^x < 2$ och kurvan ligger **under** $x$-axeln,
+- för $\\ln 2 < x \\le 2$ är $e^x > 2$ och kurvan ligger **över** $x$-axeln.
+
+Vi delar därför upp beräkningen vid $x = \\ln 2$. En primitiv funktion är $F(x) = e^x - 2x$, och vi använder att $e^{\\ln 2} = 2$.
+
+$$
+\\int_0^{\\ln 2} (e^x - 2)\\,dx = \\Big[e^x - 2x\\Big]_0^{\\ln 2} = (2 - 2\\ln 2) - (1 - 0) = 1 - 2\\ln 2
+$$
+
+Värdet är negativt, eftersom $2\\ln 2 \\approx 1{,}39 > 1$, och det ska det vara när kurvan ligger under axeln.
+
+$$
+\\int_{\\ln 2}^{2} (e^x - 2)\\,dx = \\Big[e^x - 2x\\Big]_{\\ln 2}^{2} = (e^2 - 4) - (2 - 2\\ln 2) = e^2 - 6 + 2\\ln 2
+$$
+
+Delen under $x$-axeln räknas med ombytt tecken:
+
+$$
+A = -(1 - 2\\ln 2) + (e^2 - 6 + 2\\ln 2) = e^2 - 7 + 4\\ln 2 \\approx 3{,}16
+$$
+
+**Rimlighet:** Delen under axeln är liten, cirka $0{,}39$, eftersom kurvan där bara når ned till $y = -1$. Delen över axeln, cirka $2{,}78$, är större, eftersom kurvan når upp till $e^2 - 2 \\approx 5{,}4$.
+
+**Svar:** $e^2 - 7 + 4\\ln 2 \\approx 3{,}16$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Beräkna arean av området mellan kurvan $y = \\dfrac{4}{x^2} - 1$ och $x$-axeln från $x = 1$ till $x = 5$.`,
+            answer: { value: 2.8, unit: 'a.e.', tol: 0.01 },
+            solution: `Först tar vi reda på var kurvan skär $x$-axeln:
+
+$$
+\\frac{4}{x^2} - 1 = 0 \\iff x^2 = 4 \\iff x = \\pm 2
+$$
+
+I intervallet ligger bara $x = 2$. Där byter kurvan sida:
+
+- för $1 \\le x < 2$ är $x^2 < 4$, så $\\dfrac{4}{x^2} > 1$ och kurvan ligger **över** $x$-axeln,
+- för $2 < x \\le 5$ är $x^2 > 4$, så $\\dfrac{4}{x^2} < 1$ och kurvan ligger **under** $x$-axeln.
+
+Vi skriver $\\dfrac{4}{x^2} = 4x^{-2}$. En primitiv funktion är då
+
+$$
+F(x) = 4 \\cdot \\frac{x^{-1}}{-1} - x = -\\frac{4}{x} - x
+$$
+
+$$
+\\int_1^2 \\left(\\frac{4}{x^2} - 1\\right)dx = F(2) - F(1) = (-2 - 2) - (-4 - 1) = -4 + 5 = 1
+$$
+
+$$
+\\int_2^5 \\left(\\frac{4}{x^2} - 1\\right)dx = F(5) - F(2) = \\left(-\\frac{4}{5} - 5\\right) - (-4) = -\\frac{29}{5} + \\frac{20}{5} = -\\frac{9}{5}
+$$
+
+Delen under $x$-axeln räknas med ombytt tecken:
+
+$$
+A = 1 - \\left(-\\frac{9}{5}\\right) = \\frac{5}{5} + \\frac{9}{5} = \\frac{14}{5} = 2{,}8
+$$
+
+Integralen över hela intervallet hade gett $1 - \\dfrac{9}{5} = -\\dfrac{4}{5}$, ett negativt tal, som inte kan vara en area.
+
+**Svar:** $\\dfrac{14}{5} = 2{,}8$ a.e.`,
+        },
+        {
+            level: 3,
+            question: `Kurvan $y = kx - x^2$, där $k$ är en konstant och $k \\neq 0$, avgränsar tillsammans med $x$-axeln ett område.<br>a) Bestäm ett uttryck för områdets area när $k > 0$.<br>b) Bestäm alla värden på $k$ för vilka områdets area är $36$ a.e.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [6, -6], unit: '', etikett: '$k =$' },
+            ],
+            solution: `Kurvan skär $x$-axeln där $kx - x^2 = x(k - x) = 0$, alltså i $x = 0$ och $x = k$.
+
+**a)** När $k > 0$ gäller för $0 < x < k$ att både $x > 0$ och $k - x > 0$, så $y > 0$. Området ligger över $x$-axeln och arean är lika med integralen:
+
+$$
+A = \\int_0^k (kx - x^2)\\,dx = \\left[\\frac{kx^2}{2} - \\frac{x^3}{3}\\right]_0^k = \\frac{k^3}{2} - \\frac{k^3}{3} - 0 = \\frac{3k^3}{6} - \\frac{2k^3}{6} = \\frac{k^3}{6}
+$$
+
+**Svar:** Arean är $\\dfrac{k^3}{6}$ a.e.
+
+**b)** Vi måste undersöka båda fallen, $k > 0$ och $k < 0$.
+
+*Fallet $k > 0$.* Uttrycket från a) ger
+
+$$
+\\frac{k^3}{6} = 36 \\iff k^3 = 216 \\iff k = 6
+$$
+
+*Fallet $k < 0$.* Nu ligger nollstället $x = k$ till vänster om origo, och området ligger mellan $x = k$ och $x = 0$. Där är $x < 0$ och $k - x < 0$, så produkten $y = x(k - x)$ är positiv. Området ligger alltså över $x$-axeln även nu:
+
+$$
+A = \\int_k^0 (kx - x^2)\\,dx = 0 - \\left(\\frac{k^3}{2} - \\frac{k^3}{3}\\right) = -\\frac{k^3}{6}
+$$
+
+Uttrycket är positivt, eftersom $k^3 < 0$. Villkoret blir
+
+$$
+-\\frac{k^3}{6} = 36 \\iff k^3 = -216 \\iff k = -6
+$$
+
+**Kontroll:** Kurvan $y = -6x - x^2$ är spegelbilden av $y = 6x - x^2$ i $y$-axeln (byt $x$ mot $-x$), så de två områdena måste ha samma area. Det stämmer med att både $k = 6$ och $k = -6$ fungerar.
+
+**Svar:** $k = 6$ eller $k = -6$`,
+        },
+        {
+            level: 3,
+            question: `En parabelbåge har sin högsta punkt på höjden $h$ och skär $x$-axeln i $x = -w$ och $x = w$, där $h > 0$ och $w > 0$.<br>a) Visa att området mellan bågen och $x$-axeln alltid har arean $\\dfrac{2}{3}$ av arean hos den rektangel som har samma bredd och höjd som bågen.<br>b) Valvöppningen i bron i figuren har formen av en sådan parabelbåge. Bestäm öppningens area.
+
+<svg viewBox="2 22 330 214" width="482" height="313" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En stenbro sedd från sidan. Valvöppningen över vägen har formen av en parabelbåge som är 12,0 m bred vid marken och 7,5 m hög."><defs><clipPath id="a2mur"><path d="M 20 190 L 20 42 L 312 42 L 312 190 L 262 190 L 262 190 L 260.4 186.03 L 258.8 182.13 L 257.2 178.3 L 255.6 174.53 L 254 170.83 L 252.4 167.2 L 250.8 163.63 L 249.2 160.13 L 247.6 156.7 L 246 153.33 L 244.4 150.03 L 242.8 146.8 L 241.2 143.63 L 239.6 140.53 L 238 137.5 L 236.4 134.53 L 234.8 131.63 L 233.2 128.8 L 231.6 126.03 L 230 123.33 L 228.4 120.7 L 226.8 118.13 L 225.2 115.63 L 223.6 113.2 L 222 110.83 L 220.4 108.53 L 218.8 106.3 L 217.2 104.13 L 215.6 102.03 L 214 100 L 212.4 98.03 L 210.8 96.13 L 209.2 94.3 L 207.6 92.53 L 206 90.83 L 204.4 89.2 L 202.8 87.63 L 201.2 86.13 L 199.6 84.7 L 198 83.33 L 196.4 82.03 L 194.8 80.8 L 193.2 79.63 L 191.6 78.53 L 190 77.5 L 188.4 76.53 L 186.8 75.63 L 185.2 74.8 L 183.6 74.03 L 182 73.33 L 180.4 72.7 L 178.8 72.13 L 177.2 71.63 L 175.6 71.2 L 174 70.83 L 172.4 70.53 L 170.8 70.3 L 169.2 70.13 L 167.6 70.03 L 166 70 L 164.4 70.03 L 162.8 70.13 L 161.2 70.3 L 159.6 70.53 L 158 70.83 L 156.4 71.2 L 154.8 71.63 L 153.2 72.13 L 151.6 72.7 L 150 73.33 L 148.4 74.03 L 146.8 74.8 L 145.2 75.63 L 143.6 76.53 L 142 77.5 L 140.4 78.53 L 138.8 79.63 L 137.2 80.8 L 135.6 82.03 L 134 83.33 L 132.4 84.7 L 130.8 86.13 L 129.2 87.63 L 127.6 89.2 L 126 90.83 L 124.4 92.53 L 122.8 94.3 L 121.2 96.13 L 119.6 98.03 L 118 100 L 116.4 102.03 L 114.8 104.13 L 113.2 106.3 L 111.6 108.53 L 110 110.83 L 108.4 113.2 L 106.8 115.63 L 105.2 118.13 L 103.6 120.7 L 102 123.33 L 100.4 126.03 L 98.8 128.8 L 97.2 131.63 L 95.6 134.53 L 94 137.5 L 92.4 140.53 L 90.8 143.63 L 89.2 146.8 L 87.6 150.03 L 86 153.33 L 84.4 156.7 L 82.8 160.13 L 81.2 163.63 L 79.6 167.2 L 78 170.83 L 76.4 174.53 L 74.8 178.3 L 73.2 182.13 L 71.6 186.03 L 70 190 L 20 190 Z"/></clipPath></defs><path d="M 20 190 L 20 42 L 312 42 L 312 190 L 262 190 L 262 190 L 260.4 186.03 L 258.8 182.13 L 257.2 178.3 L 255.6 174.53 L 254 170.83 L 252.4 167.2 L 250.8 163.63 L 249.2 160.13 L 247.6 156.7 L 246 153.33 L 244.4 150.03 L 242.8 146.8 L 241.2 143.63 L 239.6 140.53 L 238 137.5 L 236.4 134.53 L 234.8 131.63 L 233.2 128.8 L 231.6 126.03 L 230 123.33 L 228.4 120.7 L 226.8 118.13 L 225.2 115.63 L 223.6 113.2 L 222 110.83 L 220.4 108.53 L 218.8 106.3 L 217.2 104.13 L 215.6 102.03 L 214 100 L 212.4 98.03 L 210.8 96.13 L 209.2 94.3 L 207.6 92.53 L 206 90.83 L 204.4 89.2 L 202.8 87.63 L 201.2 86.13 L 199.6 84.7 L 198 83.33 L 196.4 82.03 L 194.8 80.8 L 193.2 79.63 L 191.6 78.53 L 190 77.5 L 188.4 76.53 L 186.8 75.63 L 185.2 74.8 L 183.6 74.03 L 182 73.33 L 180.4 72.7 L 178.8 72.13 L 177.2 71.63 L 175.6 71.2 L 174 70.83 L 172.4 70.53 L 170.8 70.3 L 169.2 70.13 L 167.6 70.03 L 166 70 L 164.4 70.03 L 162.8 70.13 L 161.2 70.3 L 159.6 70.53 L 158 70.83 L 156.4 71.2 L 154.8 71.63 L 153.2 72.13 L 151.6 72.7 L 150 73.33 L 148.4 74.03 L 146.8 74.8 L 145.2 75.63 L 143.6 76.53 L 142 77.5 L 140.4 78.53 L 138.8 79.63 L 137.2 80.8 L 135.6 82.03 L 134 83.33 L 132.4 84.7 L 130.8 86.13 L 129.2 87.63 L 127.6 89.2 L 126 90.83 L 124.4 92.53 L 122.8 94.3 L 121.2 96.13 L 119.6 98.03 L 118 100 L 116.4 102.03 L 114.8 104.13 L 113.2 106.3 L 111.6 108.53 L 110 110.83 L 108.4 113.2 L 106.8 115.63 L 105.2 118.13 L 103.6 120.7 L 102 123.33 L 100.4 126.03 L 98.8 128.8 L 97.2 131.63 L 95.6 134.53 L 94 137.5 L 92.4 140.53 L 90.8 143.63 L 89.2 146.8 L 87.6 150.03 L 86 153.33 L 84.4 156.7 L 82.8 160.13 L 81.2 163.63 L 79.6 167.2 L 78 170.83 L 76.4 174.53 L 74.8 178.3 L 73.2 182.13 L 71.6 186.03 L 70 190 L 20 190 Z" fill="#e7dcc8" stroke="none"/><g clip-path="url(#a2mur)" stroke="#bfae92" stroke-width="0.9"><line x1="20" y1="58" x2="312" y2="58"/><line x1="54" y1="42" x2="54" y2="58"/><line x1="94" y1="42" x2="94" y2="58"/><line x1="134" y1="42" x2="134" y2="58"/><line x1="174" y1="42" x2="174" y2="58"/><line x1="214" y1="42" x2="214" y2="58"/><line x1="254" y1="42" x2="254" y2="58"/><line x1="294" y1="42" x2="294" y2="58"/><line x1="20" y1="74" x2="312" y2="74"/><line x1="34" y1="58" x2="34" y2="74"/><line x1="74" y1="58" x2="74" y2="74"/><line x1="114" y1="58" x2="114" y2="74"/><line x1="154" y1="58" x2="154" y2="74"/><line x1="194" y1="58" x2="194" y2="74"/><line x1="234" y1="58" x2="234" y2="74"/><line x1="274" y1="58" x2="274" y2="74"/><line x1="20" y1="90" x2="312" y2="90"/><line x1="54" y1="74" x2="54" y2="90"/><line x1="94" y1="74" x2="94" y2="90"/><line x1="134" y1="74" x2="134" y2="90"/><line x1="174" y1="74" x2="174" y2="90"/><line x1="214" y1="74" x2="214" y2="90"/><line x1="254" y1="74" x2="254" y2="90"/><line x1="294" y1="74" x2="294" y2="90"/><line x1="20" y1="106" x2="312" y2="106"/><line x1="34" y1="90" x2="34" y2="106"/><line x1="74" y1="90" x2="74" y2="106"/><line x1="114" y1="90" x2="114" y2="106"/><line x1="154" y1="90" x2="154" y2="106"/><line x1="194" y1="90" x2="194" y2="106"/><line x1="234" y1="90" x2="234" y2="106"/><line x1="274" y1="90" x2="274" y2="106"/><line x1="20" y1="122" x2="312" y2="122"/><line x1="54" y1="106" x2="54" y2="122"/><line x1="94" y1="106" x2="94" y2="122"/><line x1="134" y1="106" x2="134" y2="122"/><line x1="174" y1="106" x2="174" y2="122"/><line x1="214" y1="106" x2="214" y2="122"/><line x1="254" y1="106" x2="254" y2="122"/><line x1="294" y1="106" x2="294" y2="122"/><line x1="20" y1="138" x2="312" y2="138"/><line x1="34" y1="122" x2="34" y2="138"/><line x1="74" y1="122" x2="74" y2="138"/><line x1="114" y1="122" x2="114" y2="138"/><line x1="154" y1="122" x2="154" y2="138"/><line x1="194" y1="122" x2="194" y2="138"/><line x1="234" y1="122" x2="234" y2="138"/><line x1="274" y1="122" x2="274" y2="138"/><line x1="20" y1="154" x2="312" y2="154"/><line x1="54" y1="138" x2="54" y2="154"/><line x1="94" y1="138" x2="94" y2="154"/><line x1="134" y1="138" x2="134" y2="154"/><line x1="174" y1="138" x2="174" y2="154"/><line x1="214" y1="138" x2="214" y2="154"/><line x1="254" y1="138" x2="254" y2="154"/><line x1="294" y1="138" x2="294" y2="154"/><line x1="20" y1="170" x2="312" y2="170"/><line x1="34" y1="154" x2="34" y2="170"/><line x1="74" y1="154" x2="74" y2="170"/><line x1="114" y1="154" x2="114" y2="170"/><line x1="154" y1="154" x2="154" y2="170"/><line x1="194" y1="154" x2="194" y2="170"/><line x1="234" y1="154" x2="234" y2="170"/><line x1="274" y1="154" x2="274" y2="170"/><line x1="20" y1="186" x2="312" y2="186"/><line x1="54" y1="170" x2="54" y2="186"/><line x1="94" y1="170" x2="94" y2="186"/><line x1="134" y1="170" x2="134" y2="186"/><line x1="174" y1="170" x2="174" y2="186"/><line x1="214" y1="170" x2="214" y2="186"/><line x1="254" y1="170" x2="254" y2="186"/><line x1="294" y1="170" x2="294" y2="186"/></g><path d="M 20 190 L 20 42 L 312 42 L 312 190 L 262 190 L 262 190 L 260.4 186.03 L 258.8 182.13 L 257.2 178.3 L 255.6 174.53 L 254 170.83 L 252.4 167.2 L 250.8 163.63 L 249.2 160.13 L 247.6 156.7 L 246 153.33 L 244.4 150.03 L 242.8 146.8 L 241.2 143.63 L 239.6 140.53 L 238 137.5 L 236.4 134.53 L 234.8 131.63 L 233.2 128.8 L 231.6 126.03 L 230 123.33 L 228.4 120.7 L 226.8 118.13 L 225.2 115.63 L 223.6 113.2 L 222 110.83 L 220.4 108.53 L 218.8 106.3 L 217.2 104.13 L 215.6 102.03 L 214 100 L 212.4 98.03 L 210.8 96.13 L 209.2 94.3 L 207.6 92.53 L 206 90.83 L 204.4 89.2 L 202.8 87.63 L 201.2 86.13 L 199.6 84.7 L 198 83.33 L 196.4 82.03 L 194.8 80.8 L 193.2 79.63 L 191.6 78.53 L 190 77.5 L 188.4 76.53 L 186.8 75.63 L 185.2 74.8 L 183.6 74.03 L 182 73.33 L 180.4 72.7 L 178.8 72.13 L 177.2 71.63 L 175.6 71.2 L 174 70.83 L 172.4 70.53 L 170.8 70.3 L 169.2 70.13 L 167.6 70.03 L 166 70 L 164.4 70.03 L 162.8 70.13 L 161.2 70.3 L 159.6 70.53 L 158 70.83 L 156.4 71.2 L 154.8 71.63 L 153.2 72.13 L 151.6 72.7 L 150 73.33 L 148.4 74.03 L 146.8 74.8 L 145.2 75.63 L 143.6 76.53 L 142 77.5 L 140.4 78.53 L 138.8 79.63 L 137.2 80.8 L 135.6 82.03 L 134 83.33 L 132.4 84.7 L 130.8 86.13 L 129.2 87.63 L 127.6 89.2 L 126 90.83 L 124.4 92.53 L 122.8 94.3 L 121.2 96.13 L 119.6 98.03 L 118 100 L 116.4 102.03 L 114.8 104.13 L 113.2 106.3 L 111.6 108.53 L 110 110.83 L 108.4 113.2 L 106.8 115.63 L 105.2 118.13 L 103.6 120.7 L 102 123.33 L 100.4 126.03 L 98.8 128.8 L 97.2 131.63 L 95.6 134.53 L 94 137.5 L 92.4 140.53 L 90.8 143.63 L 89.2 146.8 L 87.6 150.03 L 86 153.33 L 84.4 156.7 L 82.8 160.13 L 81.2 163.63 L 79.6 167.2 L 78 170.83 L 76.4 174.53 L 74.8 178.3 L 73.2 182.13 L 71.6 186.03 L 70 190 L 20 190 Z" fill="none" stroke="#6b5a40" stroke-width="1.4"/><line x1="20" y1="32" x2="312" y2="32" stroke="#0f1620" stroke-width="1.4"/><line x1="24" y1="32" x2="24" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="36" y1="32" x2="36" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="48" y1="32" x2="48" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="60" y1="32" x2="60" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="72" y1="32" x2="72" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="84" y1="32" x2="84" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="96" y1="32" x2="96" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="108" y1="32" x2="108" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="120" y1="32" x2="120" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="132" y1="32" x2="132" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="144" y1="32" x2="144" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="156" y1="32" x2="156" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="168" y1="32" x2="168" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="180" y1="32" x2="180" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="192" y1="32" x2="192" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="204" y1="32" x2="204" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="216" y1="32" x2="216" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="228" y1="32" x2="228" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="240" y1="32" x2="240" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="252" y1="32" x2="252" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="264" y1="32" x2="264" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="276" y1="32" x2="276" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="288" y1="32" x2="288" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="300" y1="32" x2="300" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="312" y1="32" x2="312" y2="42" stroke="#0f1620" stroke-width="1"/><line x1="8" y1="190" x2="324" y2="190" stroke="#0f1620" stroke-width="1.6"/><line x1="70" y1="194" x2="70" y2="217" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="262" y1="194" x2="262" y2="217" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="77" y1="212" x2="255" y2="212" stroke="#0f1620" stroke-width="1.1"/><polygon points="70,212 77,208.8 77,215.2" fill="#0f1620"/><polygon points="262,212 255,208.8 255,215.2" fill="#0f1620"/><text x="166" y="228" font-size="13" text-anchor="middle" fill="#0f1620">12,0 m</text><line x1="166" y1="77" x2="166" y2="183" stroke="#0f1620" stroke-width="1.1"/><polygon points="166,70 162.8,77 169.2,77" fill="#0f1620"/><polygon points="166,190 162.8,183 169.2,183" fill="#0f1620"/><text x="173" y="135" font-size="13" fill="#0f1620">7,5 m</text></svg>`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 60, unit: 'm²', tol: 0.02 },
+            ],
+            solution: `**a)** En parabel med nollställena $x = -w$ och $x = w$ kan skrivas
+
+$$
+y = c(x + w)(x - w) = c(x^2 - w^2)
+$$
+
+Högsta punkten ligger mitt emellan nollställena, i $x = 0$, där $y = -c w^2$. Den ska vara $h$, så $c = -\\dfrac{h}{w^2}$ och
+
+$$
+y = h - \\frac{h}{w^2}\\,x^2
+$$
+
+Mellan $x = -w$ och $x = w$ ligger bågen över $x$-axeln, så arean är lika med integralen:
+
+$$
+\\begin{aligned}
+A &= \\int_{-w}^{w} \\left(h - \\frac{h}{w^2}\\,x^2\\right)dx = \\left[hx - \\frac{h x^3}{3w^2}\\right]_{-w}^{w}\\\\[4pt]
+&= \\left(hw - \\frac{hw}{3}\\right) - \\left(-hw + \\frac{hw}{3}\\right) = \\frac{2hw}{3} + \\frac{2hw}{3} = \\frac{4hw}{3}
+\\end{aligned}
+$$
+
+Rektangeln med samma bredd och höjd har bredden $2w$ och höjden $h$, alltså arean $2wh$. Förhållandet är
+
+$$
+\\frac{A}{2wh} = \\frac{4hw}{3} \\cdot \\frac{1}{2wh} =\\frac{4}{6} = \\frac{2}{3}
+$$
+
+Det gäller för alla $h > 0$ och $w > 0$.
+
+**Svar:** Arean är $\\dfrac{4hw}{3}$, vilket är $\\dfrac{2}{3}$ av rektangelns area $2wh$.
+
+**b)** Öppningen är $12{,}0$ m bred och $7{,}5$ m hög. Resultatet i a) ger
+
+$$
+A = \\frac{2}{3} \\cdot 12{,}0 \\cdot 7{,}5 = 60
+$$
+
+**Rimlighet:** Den omskrivna rektangeln har arean $12{,}0 \\cdot 7{,}5 = 90$ m², och valvet är rundat uppe vid hörnen, så en mindre area är rimlig.
+
+**Svar:** Öppningens area är $60$ m².`,
+        },
+        {
+            level: 3,
+            question: `För varje tal $a$ bildas integralen
+
+$$
+I(a) = \\int_a^{a+3} (6x - x^2)\\,dx
+$$
+
+a) För vilket värde på $a$ blir $I(a)$ så stor som möjligt?<br>b) Bestäm det största värdet av $I(a)$.`,
+            delsvar: [
+                { del: 'a', value: 1.5, unit: '', tol: 0.01, etikett: '$a =$' },
+                { del: 'b', value: 24.75, unit: '', tol: 0.01 },
+            ],
+            solution: `Låt $f(x) = 6x - x^2$ och låt $F(x) = 3x^2 - \\dfrac{x^3}{3}$ vara en primitiv funktion till $f$. Fundamentalsatsen ger
+
+$$
+I(a) = F(a + 3) - F(a)
+$$
+
+**a)** Vi deriverar med avseende på $a$. Eftersom $F' = f$ ger kedjeregeln
+
+$$
+I'(a) = f(a + 3) - f(a)
+$$
+
+Vi räknar ut de två funktionsvärdena:
+
+$$
+f(a + 3) = 6(a + 3) - (a + 3)^2 = 6a + 18 - a^2 - 6a - 9 = 9 - a^2
+$$
+
+$$
+I'(a) = 9 - a^2 - (6a - a^2) = 9 - 6a
+$$
+
+$I'(a) = 0$ ger $a = \\dfrac{3}{2}$. För $a < \\dfrac{3}{2}$ är $I'(a) > 0$ och för $a > \\dfrac{3}{2}$ är $I'(a) < 0$, så $I$ växer och sedan avtar. Det är alltså ett maximum.
+
+Tolkning: intervallet blir $1{,}5 \\le x \\le 4{,}5$, som ligger symmetriskt kring parabelns symmetrilinje $x = 3$. Där ligger den del av grafen som är högst.
+
+**Svar:** $a = 1{,}5$
+
+**b)**
+
+$$
+F(4{,}5) = 3 \\cdot 20{,}25 - \\frac{91{,}125}{3} = 60{,}75 - 30{,}375 = 30{,}375
+$$
+
+$$
+F(1{,}5) = 3 \\cdot 2{,}25 - \\frac{3{,}375}{3} = 6{,}75 - 1{,}125 = 5{,}625
+$$
+
+$$
+I(1{,}5) = 30{,}375 - 5{,}625 = 24{,}75
+$$
+
+**Rimlighet:** I intervallet ligger $f(x)$ mellan $f(1{,}5) = 6{,}75$ och toppvärdet $f(3) = 9$. Integralen över ett intervall med bredden $3$ måste därför ligga mellan $3 \\cdot 6{,}75 = 20{,}25$ och $3 \\cdot 9 = 27$, och $24{,}75$ gör det.
+
+**Svar:** Det största värdet är $24{,}75$ $\\left(= \\dfrac{99}{4}\\right)$.`,
+        },
+        {
+            level: 3,
+            question: `Kurvan $y = \\dfrac{1}{x}$ är given för $x > 0$. Låt $a > 0$ och $k > 1$.<br>a) Visa att arean av området mellan kurvan och $x$-axeln från $x = a$ till $x = ka$ är $\\ln k$, oavsett värdet på $a$.<br>b) Bestäm det tal $c > 1$ för vilket området mellan kurvan och $x$-axeln från $x = c$ till $x = c + 1$ har lika stor area som området från $x = 1$ till $x = c$. Svara exakt.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1.618, unit: '', tol: 0.002, etikett: '$c \\approx$' },
+            ],
+            solution: `**a)** För $x > 0$ är $\\dfrac{1}{x} > 0$, så kurvan ligger över $x$-axeln och arean är lika med integralen. En primitiv funktion är $\\ln x$, och logaritmlagen $\\ln(ka) = \\ln k + \\ln a$ ger
+
+$$
+A = \\int_a^{ka} \\frac{1}{x}\\,dx = \\Big[\\ln x\\Big]_a^{ka} = \\ln(ka) - \\ln a = \\ln k + \\ln a - \\ln a = \\ln k
+$$
+
+Talet $a$ tar ut sig självt, så arean beror bara på förhållandet $k$ mellan gränserna, inte på var intervallet ligger.
+
+**Svar:** Arean är $\\ln k$ för alla $a > 0$.
+
+**b)** Gränserna $1$ och $c$ har förhållandet $\\dfrac{c}{1} = c$, så enligt a) är arean från $x = 1$ till $x = c$ lika med $\\ln c$.
+
+Gränserna $c$ och $c + 1$ har förhållandet $\\dfrac{c + 1}{c}$, så arean från $x = c$ till $x = c + 1$ är $\\ln \\dfrac{c + 1}{c}$. Areorna ska vara lika stora:
+
+$$
+\\ln \\frac{c + 1}{c} = \\ln c
+$$
+
+Funktionen $\\ln x$ är växande, så två logaritmer är lika bara när talen är lika:
+
+$$
+\\frac{c + 1}{c} = c
+$$
+
+Vi multiplicerar båda led med $c$, som är positivt:
+
+$$
+c + 1 = c^2
+$$
+
+Vi subtraherar $c + 1$ från båda led:
+
+$$
+c^2 - c - 1 = 0
+$$
+
+$$
+c = \\frac{1}{2} \\pm \\sqrt{\\frac{1}{4} + 1} = \\frac{1}{2} \\pm \\sqrt{\\frac{5}{4}} = \\frac{1 \\pm \\sqrt{5}}{2}
+$$
+
+Roten $\\dfrac{1 - \\sqrt{5}}{2}$ är negativ och uppfyller inte villkoret $c > 1$. Kvar är $c = \\dfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$, som är större än $1$.
+
+**Kontroll:** Med $c \\approx 1{,}618$ är $\\ln c \\approx 0{,}481$ och $\\ln \\dfrac{c + 1}{c} \\approx \\ln 1{,}618 \\approx 0{,}481$. Det första intervallet är kortare än det andra ($0{,}618$ mot $1$), men kurvan ligger högre där, så lika stora areor är rimligt.
+
+**Svar:** $c = \\dfrac{1 + \\sqrt{5}}{2}$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar kurvan $y = e^{x/2}$. Området mellan kurvan, $x$-axeln och linjerna $x = 0$ och $x = 4$ ska delas av en lodrät linje $x = k$ i två delar med lika stor area.
+
+<svg viewBox="14 14 270 242" width="395" height="354" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kurvan y = e upphöjt till x/2 för x mellan 0 och 4. Området mellan kurvan och x-axeln är skuggat, och en streckad lodrät linje x = k delar det i två delar."><path d="M 40 236 L 40 211 L 41.4 210.69 L 42.8 210.37 L 44.2 210.04 L 45.6 209.72 L 47 209.39 L 48.4 209.05 L 49.8 208.71 L 51.2 208.37 L 52.6 208.02 L 54 207.67 L 55.4 207.31 L 56.8 206.95 L 58.2 206.59 L 59.6 206.22 L 61 205.84 L 62.4 205.46 L 63.8 205.08 L 65.2 204.69 L 66.6 204.3 L 68 203.9 L 69.4 203.5 L 70.8 203.09 L 72.2 202.67 L 73.6 202.25 L 75 201.83 L 76.4 201.4 L 77.8 200.96 L 79.2 200.52 L 80.6 200.08 L 82 199.63 L 83.4 199.17 L 84.8 198.7 L 86.2 198.24 L 87.6 197.76 L 89 197.28 L 90.4 196.79 L 91.8 196.3 L 93.2 195.8 L 94.6 195.29 L 96 194.78 L 97.4 194.26 L 98.8 193.74 L 100.2 193.21 L 101.6 192.67 L 103 192.12 L 104.4 191.57 L 105.8 191.01 L 107.2 190.45 L 108.6 189.87 L 110 189.29 L 111.4 188.71 L 112.8 188.11 L 114.2 187.51 L 115.6 186.9 L 117 186.28 L 118.4 185.66 L 119.8 185.02 L 121.2 184.38 L 122.6 183.73 L 124 183.07 L 125.4 182.41 L 126.8 181.74 L 128.2 181.05 L 129.6 180.36 L 131 179.66 L 132.4 178.95 L 133.8 178.24 L 135.2 177.51 L 136.6 176.77 L 138 176.03 L 139.4 175.27 L 140.8 174.51 L 142.2 173.74 L 143.6 172.95 L 145 172.16 L 146.4 171.36 L 147.8 170.54 L 149.2 169.72 L 150.6 168.89 L 152 168.04 L 153.4 167.19 L 154.8 166.32 L 156.2 165.45 L 157.6 164.56 L 159 163.66 L 160.4 162.75 L 161.8 161.83 L 163.2 160.9 L 164.6 159.95 L 166 158.99 L 167.4 158.03 L 168.8 157.05 L 170.2 156.05 L 171.6 155.05 L 173 154.03 L 174.4 153 L 175.8 151.95 L 177.2 150.9 L 178.6 149.83 L 180 148.74 L 181.4 147.64 L 182.8 146.53 L 184.2 145.41 L 185.6 144.27 L 187 143.11 L 188.4 141.95 L 189.8 140.76 L 191.2 139.56 L 192.6 138.35 L 194 137.12 L 195.4 135.88 L 196.8 134.62 L 198.2 133.34 L 199.6 132.05 L 201 130.75 L 202.4 129.42 L 203.8 128.08 L 205.2 126.72 L 206.6 125.35 L 208 123.96 L 209.4 122.55 L 210.8 121.12 L 212.2 119.68 L 213.6 118.21 L 215 116.73 L 216.4 115.23 L 217.8 113.71 L 219.2 112.17 L 220.6 110.62 L 222 109.04 L 223.4 107.44 L 224.8 105.83 L 226.2 104.19 L 227.6 102.53 L 229 100.85 L 230.4 99.15 L 231.8 97.43 L 233.2 95.69 L 234.6 93.92 L 236 92.13 L 237.4 90.33 L 238.8 88.49 L 240.2 86.64 L 241.6 84.76 L 243 82.86 L 244.4 80.93 L 245.8 78.98 L 247.2 77 L 248.6 75 L 250 72.98 L 251.4 70.93 L 252.8 68.85 L 254.2 66.75 L 255.6 64.62 L 257 62.47 L 258.4 60.28 L 259.8 58.07 L 261.2 55.83 L 262.6 53.57 L 264 51.27 L 264 236 Z" fill="#dbe7f3" stroke="none"/><line x1="264" y1="236" x2="264" y2="51.27" stroke="#0f1620" stroke-width="1"/><line x1="23.2" y1="236" x2="303" y2="236" stroke="#0f1620" stroke-width="1.2"/><polygon points="306,236 298,232.4 298,239.6" fill="#0f1620"/><line x1="40" y1="246" x2="40" y2="24" stroke="#0f1620" stroke-width="1.2"/><polygon points="40,21 36.4,29 43.6,29" fill="#0f1620"/><text x="306" y="252" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="48" y="30" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><polyline points="40,211 41.34,210.7 42.68,210.4 44.01,210.09 45.35,209.78 46.69,209.46 48.03,209.14 49.36,208.82 50.7,208.49 52.04,208.16 53.38,207.83 54.72,207.49 56.05,207.15 57.39,206.8 58.73,206.45 60.07,206.09 61.4,205.74 62.74,205.37 64.08,205 65.42,204.63 66.76,204.25 68.09,203.87 69.43,203.49 70.77,203.1 72.11,202.7 73.44,202.3 74.78,201.9 76.12,201.49 77.46,201.07 78.8,200.65 80.13,200.23 81.47,199.8 82.81,199.36 84.15,198.92 85.48,198.48 86.82,198.02 88.16,197.57 89.5,197.11 90.84,196.64 92.17,196.17 93.51,195.69 94.85,195.2 96.19,194.71 97.52,194.22 98.86,193.72 100.2,193.21 101.54,192.69 102.88,192.17 104.21,191.65 105.55,191.11 106.89,190.57 108.23,190.03 109.56,189.48 110.9,188.92 112.24,188.35 113.58,187.78 114.92,187.2 116.25,186.61 117.59,186.02 118.93,185.42 120.27,184.81 121.6,184.19 122.94,183.57 124.28,182.94 125.62,182.3 126.96,181.66 128.29,181.01 129.63,180.35 130.97,179.68 132.31,179 133.64,178.32 134.98,177.62 136.32,176.92 137.66,176.21 139,175.49 140.33,174.77 141.67,174.03 143.01,173.29 144.35,172.53 145.68,171.77 147.02,171 148.36,170.22 149.7,169.43 151.04,168.63 152.37,167.82 153.71,167 155.05,166.17 156.39,165.33 157.72,164.48 159.06,163.62 160.4,162.75 161.74,161.87 163.08,160.98 164.41,160.08 165.75,159.17 167.09,158.24 168.43,157.31 169.76,156.36 171.1,155.41 172.44,154.44 173.78,153.46 175.12,152.47 176.45,151.46 177.79,150.45 179.13,149.42 180.47,148.38 181.8,147.32 183.14,146.26 184.48,145.18 185.82,144.09 187.16,142.98 188.49,141.87 189.83,140.74 191.17,139.59 192.51,138.43 193.84,137.26 195.18,136.07 196.52,134.87 197.86,133.66 199.2,132.43 200.53,131.18 201.87,129.92 203.21,128.65 204.55,127.36 205.88,126.05 207.22,124.73 208.56,123.4 209.9,122.04 211.24,120.67 212.57,119.29 213.91,117.89 215.25,116.47 216.59,115.03 217.92,113.58 219.26,112.11 220.6,110.62 221.94,109.11 223.28,107.59 224.61,106.04 225.95,104.48 227.29,102.9 228.63,101.3 229.96,99.68 231.3,98.04 232.64,96.39 233.98,94.71 235.32,93.01 236.65,91.29 237.99,89.55 239.33,87.79 240.67,86.01 242,84.21 243.34,82.39 244.68,80.54 246.02,78.67 247.36,76.78 248.69,74.87 250.03,72.93 251.37,70.97 252.71,68.99 254.04,66.99 255.38,64.95 256.72,62.9 258.06,60.82 259.4,58.71 260.73,56.58 262.07,54.43 263.41,52.25 264.75,50.04 266.08,47.8 267.42,45.54 268.76,43.25 270.1,40.94 271.44,38.59 272.77,36.22 274.11,33.82 275.45,31.39 276.79,28.93 278.12,26.44 279.46,23.93 280.8,21.38" fill="none" stroke="#2f6fb0" stroke-width="2" stroke-linejoin="round"/><line x1="174.4" y1="236" x2="174.4" y2="56" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="5 3"/><text x="179.4" y="61" font-size="13" fill="#c8324a"><tspan font-style="italic">x</tspan> = <tspan font-style="italic">k</tspan></text><line x1="96" y1="233" x2="96" y2="239" stroke="#0f1620" stroke-width="1"/><text x="96" y="252" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="152" y1="233" x2="152" y2="239" stroke="#0f1620" stroke-width="1"/><text x="152" y="252" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="208" y1="233" x2="208" y2="239" stroke="#0f1620" stroke-width="1"/><text x="208" y="252" font-size="12" text-anchor="middle" fill="#0f1620">3</text><line x1="264" y1="233" x2="264" y2="239" stroke="#0f1620" stroke-width="1"/><text x="264" y="252" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="37" y1="186" x2="43" y2="186" stroke="#0f1620" stroke-width="1"/><text x="34" y="190" font-size="12" text-anchor="end" fill="#0f1620">2</text><line x1="37" y1="136" x2="43" y2="136" stroke="#0f1620" stroke-width="1"/><text x="34" y="140" font-size="12" text-anchor="end" fill="#0f1620">4</text><line x1="37" y1="86" x2="43" y2="86" stroke="#0f1620" stroke-width="1"/><text x="34" y="90" font-size="12" text-anchor="end" fill="#0f1620">6</text><line x1="37" y1="36" x2="43" y2="36" stroke="#0f1620" stroke-width="1"/><text x="34" y="40" font-size="12" text-anchor="end" fill="#0f1620">8</text><text x="48.4" y="146" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">e</tspan><tspan font-size="9" dy="-5"><tspan font-style="italic">x</tspan>/2</tspan></text></svg>
+
+a) Bestäm $k$ exakt och ange ett närmevärde med två decimaler.<br>b) Byt ut linjen $x = 4$ mot linjen $x = b$, där $b > 0$. Visa att den lodräta linje som delar området i två lika stora delar alltid ligger till höger om mitten $x = \\dfrac{b}{2}$, oavsett värdet på $b$.`,
+            delsvar: [
+                { del: 'a', value: 2.87, unit: '', tol: 0.003, etikett: '$k \\approx$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kurvan ligger över $x$-axeln, så areorna är lika med integralerna. En primitiv funktion till $e^{x/2}$ är $2e^{x/2}$, eftersom derivatan av $2e^{x/2}$ är $2 \\cdot \\dfrac{1}{2} \\cdot e^{x/2} = e^{x/2}$.
+
+Hela områdets area:
+
+$$
+\\int_0^4 e^{x/2}\\,dx = \\Big[2e^{x/2}\\Big]_0^4 = 2e^2 - 2e^0 = 2e^2 - 2
+$$
+
+Den vänstra delen, från $x = 0$ till $x = k$, ska ha halva arean:
+
+$$
+\\int_0^k e^{x/2}\\,dx = 2e^{k/2} - 2
+$$
+
+$$
+2e^{k/2} - 2 = \\frac{2e^2 - 2}{2} = e^2 - 1
+$$
+
+Vi adderar $2$ till båda led:
+
+$$
+2e^{k/2} = e^2 + 1
+$$
+
+Vi dividerar båda led med $2$:
+
+$$
+e^{k/2} = \\frac{e^2 + 1}{2}
+$$
+
+Vi logaritmerar båda led med den naturliga logaritmen:
+
+$$
+\\frac{k}{2} = \\ln \\frac{e^2 + 1}{2}
+$$
+
+Vi multiplicerar båda led med $2$:
+
+$$
+k = 2\\ln \\frac{e^2 + 1}{2} \\approx 2{,}87
+$$
+
+**Rimlighet:** Kurvan växer, så den högra delen av området är högre än den vänstra. För att delarna ska bli lika stora måste den vänstra delen vara bredare, alltså måste $k$ ligga till höger om mitten $x = 2$. Det gör $k \\approx 2{,}87$. Hela arean är $2e^2 - 2 \\approx 12{,}78$, och den vänstra delen blir $2e^{1{,}434} - 2 \\approx 6{,}39$, vilket är hälften.
+
+**Svar:** $k = 2\\ln \\dfrac{e^2 + 1}{2} \\approx 2{,}87$
+
+**b)** Vi gör samma räkning med $b$ i stället för $4$. Hela områdets area är
+
+$$
+\\int_0^b e^{x/2}\\,dx = \\Big[2e^{x/2}\\Big]_0^b = 2e^{b/2} - 2
+$$
+
+Den delande linjen $x = k$ ska ge den vänstra delen halva arean:
+
+$$
+2e^{k/2} - 2 = \\frac{2e^{b/2} - 2}{2} = e^{b/2} - 1
+$$
+
+Vi adderar $2$ till båda led:
+
+$$
+2e^{k/2} = e^{b/2} + 1
+$$
+
+Vi dividerar båda led med $2$:
+
+$$
+e^{k/2} = \\frac{e^{b/2} + 1}{2}
+$$
+
+Vi ska visa att $k > \\dfrac{b}{2}$, alltså att $\\dfrac{k}{2} > \\dfrac{b}{4}$. Funktionen $e^t$ är växande, så det är samma sak som att $e^{k/2} > e^{b/4}$, det vill säga att
+
+$$
+\\frac{e^{b/2} + 1}{2} > e^{b/4}
+$$
+
+Vi inför $u = e^{b/4}$. Då är $e^{b/2} = \\left(e^{b/4}\\right)^2 = u^2$, och eftersom $b > 0$ är $u > 1$. Olikheten blir
+
+$$
+\\frac{u^2 + 1}{2} > u
+$$
+
+Vi multiplicerar båda led med $2$:
+
+$$
+u^2 + 1 > 2u
+$$
+
+Vi subtraherar $2u$ från båda led:
+
+$$
+u^2 - 2u + 1 > 0 \\iff (u - 1)^2 > 0
+$$
+
+En kvadrat är aldrig negativ, och den är $0$ bara när $u = 1$. Här är $u > 1$, så $(u - 1)^2 > 0$. Alla steg går att läsa baklänges, så olikheten $k > \\dfrac{b}{2}$ gäller för varje $b > 0$.
+
+**Kontroll mot a):** Med $b = 4$ ska $k$ ligga till höger om $x = 2$, och $k \\approx 2{,}87$ gör det.
+
+**Svar:** Linjen ligger alltid till höger om mitten, eftersom villkoret $k > \\dfrac{b}{2}$ är detsamma som $(u - 1)^2 > 0$ med $u = e^{b/4} > 1$.`,
+        },
+        {
+            level: 3,
+            question: `I den här uppgiften gäller intervallet $0 \\le x \\le 4$.<br>a) Ge ett exempel på en funktion $f$ sådan att $\\displaystyle\\int_0^4 f(x)\\,dx = 0$ samtidigt som arean mellan grafen till $f$ och $x$-axeln är $8$ a.e.<br>b) Kan det finnas en funktion $g$ sådan att $\\displaystyle\\int_0^4 g(x)\\,dx = 5$ medan arean mellan grafen till $g$ och $x$-axeln är $3$ a.e.? Motivera ditt svar.`,
+            solution: `Låt $A_1$ vara arean av den del av området som ligger över $x$-axeln och $A_2$ arean av den del som ligger under. Integralen räknar delen under negativt, medan arean räknar båda delarna positivt:
+
+$$
+\\int_0^4 f(x)\\,dx = A_1 - A_2 \\qquad A = A_1 + A_2
+$$
+
+**a)** Integralen ska vara $0$ och arean $8$, så vi behöver $A_1 = A_2 = 4$: lika mycket över som under $x$-axeln. En rät linje som skär $x$-axeln mitt i intervallet, i $x = 2$, ger två lika stora trianglar. Med $f(x) = 4 - 2x$ blir $f(0) = 4$ och $f(4) = -4$, och varje triangel får arean $\\dfrac{2 \\cdot 4}{2} = 4$.
+
+Vi kontrollerar med integraler. En primitiv funktion är $4x - x^2$.
+
+$$
+\\int_0^4 (4 - 2x)\\,dx = \\Big[4x - x^2\\Big]_0^4 = (16 - 16) - 0 = 0
+$$
+
+$$
+\\int_0^2 (4 - 2x)\\,dx = (8 - 4) - 0 = 4 \\qquad \\int_2^4 (4 - 2x)\\,dx = (16 - 16) - (8 - 4) = -4
+$$
+
+$$
+A = 4 - (-4) = 8
+$$
+
+Det finns många andra exempel, till exempel $f(x) = \\pi \\sin \\dfrac{\\pi x}{2}$, som har en båge över $x$-axeln för $0 < x < 2$ och en lika stor båge under för $2 < x < 4$.
+
+**Svar:** Till exempel $f(x) = 4 - 2x$.
+
+**b)** Eftersom $A_1 \\ge 0$ och $A_2 \\ge 0$ gäller
+
+$$
+A_1 - A_2 \\le A_1 \\le A_1 + A_2
+$$
+
+Integralen kan alltså aldrig bli större än arean. Den kan bli lika stor, när hela grafen ligger över $x$-axeln, men aldrig större. En integral på $5$ kräver att arean är minst $5$, så arean $3$ är omöjlig.
+
+**Svar:** Nej. Integralen är arean över $x$-axeln minus arean under, och den kan aldrig vara större än den totala arean.`,
+        },
+        {
+            level: 3,
+            question: `Låt $k$ vara ett positivt heltal och betrakta funktionen $f(x) = \\sin kx$ i intervallet $0 \\le x \\le \\pi$.<br>a) Bestäm $\\displaystyle\\int_0^{\\pi} \\sin kx\\,dx$ för alla positiva heltal $k$.<br>b) Visa att arean av området mellan grafen till $f$ och $x$-axeln i intervallet är lika stor för alla positiva heltal $k$, och bestäm arean.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 2, unit: 'a.e.', tol: 0.01 },
+            ],
+            solution: `En primitiv funktion till $\\sin kx$ är $-\\dfrac{\\cos kx}{k}$, eftersom derivatan av $\\cos kx$ är $-k\\sin kx$.
+
+**a)**
+
+$$
+\\int_0^{\\pi} \\sin kx\\,dx = \\left[-\\frac{\\cos kx}{k}\\right]_0^{\\pi} = -\\frac{\\cos k\\pi}{k} - \\left(-\\frac{\\cos 0}{k}\\right) = \\frac{1 - \\cos k\\pi}{k}
+$$
+
+Värdet av $\\cos k\\pi$ beror på om $k$ är udda eller jämnt. Vinkeln $k\\pi$ är ett helt antal halva varv, så $\\cos k\\pi = -1$ när $k$ är udda och $\\cos k\\pi = 1$ när $k$ är jämnt.
+
+- $k$ udda: $\\displaystyle\\int_0^{\\pi} \\sin kx\\,dx = \\frac{1 - (-1)}{k} = \\frac{2}{k}$
+- $k$ jämnt: $\\displaystyle\\int_0^{\\pi} \\sin kx\\,dx = \\frac{1 - 1}{k} = 0$
+
+**Svar:** Integralen är $\\dfrac{2}{k}$ när $k$ är udda och $0$ när $k$ är jämnt.
+
+**b)** Grafen skär $x$-axeln där $\\sin kx = 0$, alltså där $kx = n \\cdot \\pi$, det vill säga $x = \\dfrac{n\\pi}{k}$. I intervallet $0 \\le x \\le \\pi$ ger det $n = 0, 1, 2, \\ldots, k$. Nollställena delar intervallet i $k$ lika breda bågar, var och en med bredden $\\dfrac{\\pi}{k}$, och grafen byter sida om $x$-axeln vid varje nollställe.
+
+Vi beräknar integralen över bågen mellan $x = \\dfrac{n\\pi}{k}$ och $x = \\dfrac{(n + 1)\\pi}{k}$, där $n$ är något av talen $0, 1, \\ldots, k - 1$:
+
+$$
+\\int_{n\\pi/k}^{(n+1)\\pi/k} \\sin kx\\,dx = \\left[-\\frac{\\cos kx}{k}\\right]_{n\\pi/k}^{(n+1)\\pi/k} = \\frac{\\cos n\\pi - \\cos (n + 1)\\pi}{k}
+$$
+
+Talen $\\cos n\\pi$ och $\\cos (n + 1)\\pi$ är $1$ och $-1$ i någon ordning, eftersom $n$ och $n + 1$ är ett udda och ett jämnt tal. Integralen över varje båge är alltså $\\dfrac{2}{k}$ eller $-\\dfrac{2}{k}$: positiv när bågen ligger över $x$-axeln och negativ när den ligger under. Arean av varje båge är därför $\\dfrac{2}{k}$.
+
+Det finns $k$ bågar, så hela arean är
+
+$$
+A = k \\cdot \\frac{2}{k} = 2
+$$
+
+Talet $k$ försvinner: när $k$ ökar blir bågarna fler, men lika mycket smalare. Arean är alltså $2$ för alla positiva heltal $k$.
+
+**Kontroll:** Med $k = 1$ är området en enda båge, och $\\displaystyle\\int_0^{\\pi} \\sin x\\,dx = 2$, samma resultat. Med $k = 2$ ger a) integralen $0$, eftersom bågen över axeln och bågen under tar ut varandra, men arean är ändå $2$.
+
+**Svar:** Arean är $2$ a.e. för alla positiva heltal $k$.`,
         },
     ],
 'ma4-3.3': [
@@ -223325,7 +224615,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Beräkna $\\int_1^2 \\bigl(6x^2 - 2\\bigr)\\,dx$ genom att dela integralen ledvis.`,
             answer: { value: 12, unit: '', tol: 0.001 },
             solution: `Subtraktionsregeln låter oss beräkna varje term för sig:
@@ -223347,7 +224637,7 @@ Alltså $14 - 2 = 12$.
 **Svar:** 12`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Beräkna det exakta värdet av $\\int_2^1 \\dfrac{4}{x}\\,dx$.`,
             choices: [
                 `$4\\ln 2$`,
@@ -223370,7 +224660,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Det gäller att $\\int_2^6 f(x)\\,dx = 20$, $\\int_2^4 f(x)\\,dx = 7$ och $\\int_4^6 g(x)\\,dx = 3$. Bestäm $\\int_4^6 \\bigl(f(x) - 2g(x)\\bigr)\\,dx$.`,
             choices: [
                 `$7$`,
@@ -223394,6 +224684,785 @@ $$
 Fällan $19$ fås om man adderar i stället för att subtrahera $2g$; $10$ om man glömmer faktorn $2$.
 
 **Svar:** $7$`,
+        },
+        // ── Nya uppgifter, nivå 1 (Grund) ─────────────────────────────────
+        {
+            level: 1,
+            question: `Det gäller att $\\int_0^3 f(x)\\,dx = 5$ och $\\int_0^3 g(x)\\,dx = -2$. Beräkna $\\int_0^3 \\bigl(2f(x) - 3g(x)\\bigr)\\,dx$.`,
+            answer: { value: 16, unit: '', tol: 0.001 },
+            solution: `Integralen av en skillnad delas upp i två integraler, och de konstanta faktorerna $2$ och $3$ bryts ut framför integraltecknen:
+
+$$
+\\int_0^3 \\bigl(2f(x) - 3g(x)\\bigr)\\,dx = 2\\int_0^3 f(x)\\,dx - 3\\int_0^3 g(x)\\,dx
+$$
+
+Nu sätter vi in de kända värdena. Lägg märke till parentesen kring $-2$:
+
+$$
+2\\cdot 5 - 3\\cdot(-2) = 10 + 6 = 16
+$$
+
+**Svar:** 16`,
+        },
+        {
+            level: 1,
+            question: `Det gäller att $\\int_1^4 h(x)\\,dx = 6$. Beräkna<br>a)&nbsp;$\\int_4^1 h(x)\\,dx$&emsp;&emsp;b)&nbsp;$\\int_1^4 \\bigl(h(x) + 2\\bigr)\\,dx$`,
+            answer: { value: 12, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: -6, unit: '' },
+                { del: 'b', value: 12, unit: '' },
+            ],
+            solution: `**a)** Gränserna har bytt plats jämfört med den kända integralen. Då byter integralen tecken:
+
+$$
+\\int_4^1 h(x)\\,dx = -\\int_1^4 h(x)\\,dx = -6
+$$
+
+**Svar:** $-6$
+
+**b)** Integralen av en summa delas upp i två integraler:
+
+$$
+\\int_1^4 \\bigl(h(x) + 2\\bigr)\\,dx = \\int_1^4 h(x)\\,dx + \\int_1^4 2\\,dx
+$$
+
+Den första integralen är känd. En primitiv funktion till $2$ är $2x$:
+
+$$
+\\int_1^4 2\\,dx = \\Bigl[2x\\Bigr]_1^4 = 8 - 2 = 6
+$$
+
+Alltså blir integralen $6 + 6 = 12$.
+
+**Svar:** 12`,
+        },
+        {
+            level: 1,
+            question: `Beräkna $\\int_0^{\\pi} \\bigl(3\\sin x + 2\\bigr)\\,dx$ genom att dela upp integralen i två integraler. Ge ett exakt svar.`,
+            answer: { value: 12.28, unit: '', tol: 0.005 },
+            solution: `Integralen av en summa delas upp, och faktorn $3$ bryts ut:
+
+$$
+\\int_0^{\\pi} \\bigl(3\\sin x + 2\\bigr)\\,dx = 3\\int_0^{\\pi} \\sin x\\,dx + \\int_0^{\\pi} 2\\,dx
+$$
+
+En primitiv funktion till $\\sin x$ är $-\\cos x$:
+
+$$
+3\\int_0^{\\pi} \\sin x\\,dx = 3\\Bigl[-\\cos x\\Bigr]_0^{\\pi} = 3\\bigl(-\\cos \\pi + \\cos 0\\bigr) = 3(1 + 1) = 6
+$$
+
+En primitiv funktion till $2$ är $2x$:
+
+$$
+\\int_0^{\\pi} 2\\,dx = \\Bigl[2x\\Bigr]_0^{\\pi} = 2\\pi - 0 = 2\\pi
+$$
+
+Integralen blir summan av de två delarna, $6 + 2\\pi$.
+
+**Svar:** $6 + 2\\pi$ (cirka 12,28)`,
+        },
+        {
+            level: 1,
+            question: `Vilken av likheterna gäller för alla funktioner $f$ och $g$ som kan integreras i intervallet $a \\le x \\le b$?`,
+            choices: [
+                `$\\int_a^b f(x)\\,g(x)\\,dx = \\int_a^b f(x)\\,dx \\cdot \\int_a^b g(x)\\,dx$`,
+                `$\\int_a^b x\\,f(x)\\,dx = x\\int_a^b f(x)\\,dx$`,
+                `$\\int_a^b \\bigl(f(x) - g(x)\\bigr)\\,dx = \\int_a^b f(x)\\,dx - \\int_a^b g(x)\\,dx$`,
+                `$\\int_a^b f(x)\\,dx = \\int_b^a f(x)\\,dx$`,
+            ],
+            correct: 2,
+            solution: `Räknereglerna gäller för **summor och skillnader** och för **konstanta faktorer**, men inte för produkter av två funktioner.
+
+- Integralen av en skillnad är skillnaden mellan integralerna. Den likheten gäller alltid.
+- Integralen av en produkt är i allmänhet inte produkten av integralerna. Med $f(x) = g(x) = x$ på $0 \\le x \\le 1$ blir vänsterledet $\\dfrac{1}{3}$ men högerledet $\\dfrac{1}{2} \\cdot \\dfrac{1}{2} = \\dfrac{1}{4}$.
+- Faktorn $x$ är inte konstant och får inte brytas ut framför integraltecknet.
+- Byter gränserna plats byter integralen tecken, så den sista likheten gäller bara när integralen är $0$.
+
+**Svar:** $\\int_a^b \\bigl(f(x) - g(x)\\bigr)\\,dx = \\int_a^b f(x)\\,dx - \\int_a^b g(x)\\,dx$`,
+        },
+        // ── Nya uppgifter, nivå 2 (Mellan) ────────────────────────────────
+        {
+            level: 2,
+            question: `Figuren visar grafen till funktionen $f$ i intervallet $0 \\le x \\le 8$. Grafen består av räta linjestycken.
+
+${makeDiagram({
+    xMin: 0, xMax: 8, yMin: -3, yMax: 5,
+    xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    yTicks: [-3, -2, -1, 0, 1, 2, 3, 4, 5],
+    xLabel: '<tspan font-style="italic">x</tspan>',
+    yLabel: '<tspan font-style="italic">y</tspan>',
+    paths: [ { points: [[0, 0], [2, 4], [4, 0], [6, -2], [8, -2]] } ],
+})}
+
+Beräkna med hjälp av figuren<br>a)&nbsp;$\\int_0^8 f(x)\\,dx$&emsp;&emsp;b)&nbsp;$\\int_8^4 f(x)\\,dx$&emsp;&emsp;c)&nbsp;$\\int_0^4 \\bigl(3f(x) - 1\\bigr)\\,dx$`,
+            answer: { value: 20, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 2, unit: '' },
+                { del: 'b', value: 6, unit: '' },
+                { del: 'c', value: 20, unit: '' },
+            ],
+            solution: `Vi delar intervallet där grafen byter form och räknar varje del som en area. Där grafen ligger under $x$-axeln räknas integralen negativ.
+
+$$
+\\int_0^4 f(x)\\,dx = \\frac{4\\cdot 4}{2} = 8 \\qquad \\text{(triangel ovanför axeln)}
+$$
+
+$$
+\\int_4^6 f(x)\\,dx = -\\frac{2\\cdot 2}{2} = -2 \\qquad \\text{(triangel under axeln)}
+$$
+
+$$
+\\int_6^8 f(x)\\,dx = -2\\cdot 2 = -4 \\qquad \\text{(rektangel under axeln)}
+$$
+
+**a)** Delintervallen fogas ihop ($0 \\to 4 \\to 6 \\to 8$):
+
+$$
+\\int_0^8 f(x)\\,dx = \\int_0^4 f(x)\\,dx + \\int_4^6 f(x)\\,dx + \\int_6^8 f(x)\\,dx
+$$
+
+$$
+\\int_0^8 f(x)\\,dx = 8 + (-2) + (-4) = 2
+$$
+
+**Svar:** 2
+
+**b)** Gränserna står i omvänd ordning, så integralen byter tecken:
+
+$$
+\\int_8^4 f(x)\\,dx = -\\int_4^8 f(x)\\,dx = -\\bigl((-2) + (-4)\\bigr) = 6
+$$
+
+**Svar:** 6
+
+**c)** Vi delar upp skillnaden och bryter ut faktorn $3$:
+
+$$
+\\int_0^4 \\bigl(3f(x) - 1\\bigr)\\,dx = 3\\int_0^4 f(x)\\,dx - \\int_0^4 1\\,dx = 3\\cdot 8 - \\Bigl[x\\Bigr]_0^4 = 24 - 4 = 20
+$$
+
+**Svar:** 20`,
+        },
+        {
+            level: 2,
+            question: `Beräkna $\\int_1^{e} \\dfrac{x^2 + 2}{x}\\,dx$. Ge ett exakt svar.`,
+            answer: { value: 5.19, unit: '', tol: 0.005 },
+            solution: `Kvoten har ingen primitiv funktion som syns direkt. Men vi kan dela upp bråket i två termer, eftersom varje term i täljaren kan divideras med $x$ för sig:
+
+$$
+\\frac{x^2 + 2}{x} = \\frac{x^2}{x} + \\frac{2}{x} = x + \\frac{2}{x}
+$$
+
+Nu kan integralen delas upp med additionsregeln:
+
+$$
+\\int_1^{e} \\frac{x^2 + 2}{x}\\,dx = \\int_1^{e} x\\,dx + \\int_1^{e} \\frac{2}{x}\\,dx
+$$
+
+$$
+\\int_1^{e} x\\,dx = \\left[\\frac{x^2}{2}\\right]_1^{e} = \\frac{e^2}{2} - \\frac{1}{2}
+$$
+
+$$
+\\int_1^{e} \\frac{2}{x}\\,dx = 2\\Bigl[\\ln x\\Bigr]_1^{e} = 2(\\ln e - \\ln 1) = 2(1 - 0) = 2
+$$
+
+Summan blir
+
+$$
+\\frac{e^2}{2} - \\frac{1}{2} + 2 = \\frac{e^2}{2} + \\frac{3}{2} = \\frac{e^2 + 3}{2}
+$$
+
+Rimlighet: i intervallet ligger integranden mellan $3$ (vid $x = 1$) och cirka $3{,}5$, och intervallet är cirka $1{,}7$ långt, så integralen bör vara ungefär $5$ till $6$.
+
+**Svar:** $\\dfrac{e^2 + 3}{2}$ (cirka 5,19)`,
+        },
+        {
+            level: 2,
+            question: `Beräkna $\\int_0^{\\pi/2} (\\sin x + \\cos x)^2\\,dx$. Ge ett exakt svar.`,
+            answer: { value: 2.57, unit: '', tol: 0.005 },
+            solution: `Vi utvecklar kvadraten med kvadreringsregeln:
+
+$$
+(\\sin x + \\cos x)^2 = \\sin^2 x + 2\\sin x\\cos x + \\cos^2 x
+$$
+
+Trigonometriska ettan ger $\\sin^2 x + \\cos^2 x = 1$, och formeln för dubbla vinkeln ger $2\\sin x\\cos x = \\sin 2x$:
+
+$$
+(\\sin x + \\cos x)^2 = 1 + \\sin 2x
+$$
+
+Integralen av summan delas upp i två integraler:
+
+$$
+\\int_0^{\\pi/2} (1 + \\sin 2x)\\,dx = \\int_0^{\\pi/2} 1\\,dx + \\int_0^{\\pi/2} \\sin 2x\\,dx
+$$
+
+$$
+\\int_0^{\\pi/2} 1\\,dx = \\Bigl[x\\Bigr]_0^{\\pi/2} = \\frac{\\pi}{2}
+$$
+
+En primitiv funktion till $\\sin 2x$ är $-\\dfrac{\\cos 2x}{2}$:
+
+$$
+\\int_0^{\\pi/2} \\sin 2x\\,dx = \\left[-\\frac{\\cos 2x}{2}\\right]_0^{\\pi/2} = -\\frac{\\cos \\pi}{2} + \\frac{\\cos 0}{2} = \\frac{1}{2} + \\frac{1}{2} = 1
+$$
+
+Integralen blir $\\dfrac{\\pi}{2} + 1$.
+
+**Svar:** $\\dfrac{\\pi}{2} + 1$ (cirka 2,57)`,
+        },
+        {
+            level: 2,
+            question: `Bestäm konstanten $k$ så att $\\int_0^2 \\bigl(kx^2 - x\\bigr)\\,dx = 6$.`,
+            answer: { value: 3, unit: '', tol: 0.001 },
+            solution: `Konstanten $k$ innehåller inte $x$, så den kan brytas ut. Vi delar upp integralen:
+
+$$
+\\int_0^2 \\bigl(kx^2 - x\\bigr)\\,dx = k\\int_0^2 x^2\\,dx - \\int_0^2 x\\,dx
+$$
+
+$$
+\\int_0^2 x^2\\,dx = \\left[\\frac{x^3}{3}\\right]_0^2 = \\frac{8}{3}
+\\qquad
+\\int_0^2 x\\,dx = \\left[\\frac{x^2}{2}\\right]_0^2 = 2
+$$
+
+Villkoret ger ekvationen
+
+$$
+\\frac{8k}{3} - 2 = 6
+$$
+
+$$
+\\frac{8k}{3} - 2 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2} = 6 \\mathbin{\\boldsymbol{+}} \\boldsymbol{2}
+$$
+
+$$
+\\frac{8k}{3} = 8
+$$
+
+$$
+\\frac{8k}{3} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{\\frac{3}{8}} = 8 \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{\\frac{3}{8}}
+$$
+
+$$
+k = 3
+$$
+
+Kontroll: $3\\cdot \\dfrac{8}{3} - 2 = 8 - 2 = 6$.
+
+**Svar:** $k = 3$`,
+        },
+        {
+            level: 2,
+            question: `Ebba ska beräkna $\\int_0^1 x e^x\\,dx$ och skriver
+
+$$
+\\int_0^1 x e^x\\,dx = x\\int_0^1 e^x\\,dx = x(e - 1)
+$$
+
+Vilket påstående beskriver felet i Ebbas lösning?`,
+            choices: [
+                `Gränserna borde ha bytt plats.`,
+                `Faktorn $x$ är inte konstant och får inte brytas ut.`,
+                `En primitiv funktion till $e^x$ är $x e^{x - 1}$.`,
+                `Lösningen är rätt men svaret ska förenklas.`,
+            ],
+            correct: 1,
+            solution: `Regeln $\\int_a^b k\\cdot f(x)\\,dx = k\\int_a^b f(x)\\,dx$ gäller bara när $k$ är en **konstant**, alltså inte innehåller variabeln $x$. Ebba har brutit ut faktorn $x$, som varierar i intervallet.
+
+Felet syns också på svaret: en bestämd integral är ett tal, men Ebbas svar $x(e - 1)$ beror av $x$.
+
+Det rätta värdet kan kontrolleras med funktionen $F(x) = (x - 1)e^x$. Produktregeln ger $F'(x) = e^x + (x - 1)e^x = x e^x$, så $F$ är en primitiv funktion till $x e^x$:
+
+$$
+\\int_0^1 x e^x\\,dx = \\Bigl[(x - 1)e^x\\Bigr]_0^1 = 0\\cdot e - (-1)\\cdot 1 = 1
+$$
+
+**Svar:** Faktorn $x$ är inte konstant och får inte brytas ut.`,
+        },
+        {
+            level: 2,
+            question: `Om funktionen $f$ vet man att $\\int_1^3 \\bigl(2f(x) + x\\bigr)\\,dx = 10$. Beräkna<br>a)&nbsp;$\\int_1^3 f(x)\\,dx$&emsp;&emsp;b)&nbsp;$\\int_3^1 \\bigl(f(x) - 1\\bigr)\\,dx$`,
+            answer: { value: -1, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', value: 3, unit: '' },
+                { del: 'b', value: -1, unit: '' },
+            ],
+            solution: `**a)** Vi kallar den sökta integralen $I = \\int_1^3 f(x)\\,dx$. Den kända integralen delas upp med additionsregeln, och faktorn $2$ bryts ut:
+
+$$
+\\int_1^3 \\bigl(2f(x) + x\\bigr)\\,dx = 2\\int_1^3 f(x)\\,dx + \\int_1^3 x\\,dx = 2I + \\int_1^3 x\\,dx
+$$
+
+Den andra integralen kan vi beräkna:
+
+$$
+\\int_1^3 x\\,dx = \\left[\\frac{x^2}{2}\\right]_1^3 = \\frac{9}{2} - \\frac{1}{2} = 4
+$$
+
+Villkoret ger alltså ekvationen
+
+$$
+2I + 4 = 10
+$$
+
+$$
+2I + 4 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4} = 10 \\mathbin{\\boldsymbol{-}} \\boldsymbol{4}
+$$
+
+$$
+2I = 6
+$$
+
+$$
+\\frac{2I}{\\boldsymbol{2}} = \\frac{6}{\\boldsymbol{2}}
+$$
+
+$$
+I = 3
+$$
+
+**Svar:** 3
+
+**b)** Gränserna står i omvänd ordning, så integralen byter tecken när vi vänder på dem. Sedan delas skillnaden upp:
+
+$$
+\\int_3^1 \\bigl(f(x) - 1\\bigr)\\,dx = -\\int_1^3 \\bigl(f(x) - 1\\bigr)\\,dx = -\\left(\\int_1^3 f(x)\\,dx - \\int_1^3 1\\,dx\\right)
+$$
+
+Med $\\int_1^3 f(x)\\,dx = 3$ från a) och $\\int_1^3 1\\,dx = \\Bigl[x\\Bigr]_1^3 = 3 - 1 = 2$ blir det
+
+$$
+-(3 - 2) = -1
+$$
+
+**Svar:** $-1$`,
+        },
+        // ── Nya uppgifter, nivå 3 (Avancerad) ─────────────────────────────
+        {
+            level: 3,
+            question: `För varje tal $a$ definieras
+
+$$
+I(a) = \\int_a^{a + 3} \\bigl(4x - x^2\\bigr)\\,dx
+$$
+
+Bestäm det värde på $a$ som gör $I(a)$ så stort som möjligt, och bestäm det största värdet.`,
+            answer: { value: 9.75, unit: '', tol: 0.001 },
+            delsvar: [
+                { value: 0.5, unit: '', etikett: '$a =$' },
+                { value: 9.75, unit: '', etikett: 'största värdet' },
+            ],
+            solution: `Låt $f(x) = 4x - x^2$ och $G(x) = 2x^2 - \\dfrac{x^3}{3}$, en primitiv funktion till $f$. Då är
+
+$$
+I(a) = G(a + 3) - G(a) \\tag{1}
+$$
+
+**Derivatan av $I$.** Enligt kedjeregeln är derivatan av $G(a + 3)$ lika med $G'(a + 3) = f(a + 3)$. Ur (1), $I(a) = G(a + 3) - G(a)$, fås
+
+$$
+I'(a) = f(a + 3) - f(a)
+$$
+
+Vi räknar ut de två termerna:
+
+$$
+f(a + 3) = 4(a + 3) - (a + 3)^2 = 4a + 12 - a^2 - 6a - 9 = -a^2 - 2a + 3
+$$
+
+$$
+I'(a) = \\bigl(-a^2 - 2a + 3\\bigr) - \\bigl(4a - a^2\\bigr) = -6a + 3
+$$
+
+**Extrempunkt.** $I'(a) = 0$ ger $a = \\dfrac{1}{2}$. Eftersom $I''(a) = -6 < 0$ är det ett maximum, och eftersom $I'(a)$ är positiv för $a < \\dfrac{1}{2}$ och negativ för $a > \\dfrac{1}{2}$ är det största värdet för alla $a$.
+
+Tolkning: villkoret $f(a + 3) = f(a)$ betyder att intervallets båda ändar ligger lika högt på parabeln. Intervallet ligger då symmetriskt kring symmetrilinjen $x = 2$, från $\\dfrac{1}{2}$ till $\\dfrac{7}{2}$, och täcker parabelns högsta del.
+
+**Det största värdet.** Ur (1) med $a = \\dfrac{1}{2}$:
+
+$$
+G\\!\\left(\\frac{7}{2}\\right) = 2\\cdot \\frac{49}{4} - \\frac{343}{24} = \\frac{588}{24} - \\frac{343}{24} = \\frac{245}{24}
+$$
+
+$$
+G\\!\\left(\\frac{1}{2}\\right) = 2\\cdot \\frac{1}{4} - \\frac{1}{24} = \\frac{12}{24} - \\frac{1}{24} = \\frac{11}{24}
+$$
+
+$$
+I\\!\\left(\\frac{1}{2}\\right) = \\frac{245}{24} - \\frac{11}{24} = \\frac{234}{24} = \\frac{39}{4} = 9{,}75
+$$
+
+Rimlighet: parabelns topp är $f(2) = 4$, och ett intervall med längden $3$ under en kurva som är som högst $4$ ger en integral under $12$.
+
+**Svar:** $a = \\dfrac{1}{2}$ ger det största värdet $\\dfrac{39}{4} = 9{,}75$`,
+        },
+        {
+            level: 3,
+            question: `En funktion $f$ kallas udda om $f(-x) = -f(x)$ för alla $x$.<br>a) Visa att $\\int_{-a}^{a} f(x)\\,dx = 0$ för varje udda funktion $f$ som har en primitiv funktion och varje tal $a$.<br>b) Beräkna det exakta värdet av $\\int_{-\\pi}^{\\pi} \\bigl(x^2\\sin x + 2\\bigr)\\,dx$.`,
+            answer: { value: 12.57, unit: '', tol: 0.005 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 12.57, unit: '' },
+            ],
+            solution: `**a)** Låt $F$ vara en primitiv funktion till $f$ och bilda $H(x) = F(-x)$. Kedjeregeln ger
+
+$$
+H'(x) = -F'(-x) = -f(-x) = -\\bigl(-f(x)\\bigr) = f(x)
+$$
+
+Alltså är även $H$ en primitiv funktion till $f$. Två primitiva funktioner till samma funktion skiljer sig bara med en konstant, så $F(-x) = F(x) + C$ för alla $x$. Med $x = 0$ fås $F(0) = F(0) + C$, alltså $C = 0$ och
+
+$$
+F(-x) = F(x) \\quad \\text{för alla } x
+$$
+
+Därmed blir
+
+$$
+\\int_{-a}^{a} f(x)\\,dx = F(a) - F(-a) = F(a) - F(a) = 0
+$$
+
+Med regeln för delintervall kan resultatet också läsas så här: $\\int_{-a}^{a} f(x)\\,dx = \\int_{-a}^{0} f(x)\\,dx + \\int_0^{a} f(x)\\,dx$, och för en udda funktion tar de två delarna ut varandra, eftersom grafen till vänster om $y$-axeln är grafen till höger speglad i origo.
+
+**b)** Integralen av summan delas upp:
+
+$$
+\\int_{-\\pi}^{\\pi} \\bigl(x^2\\sin x + 2\\bigr)\\,dx = \\int_{-\\pi}^{\\pi} x^2\\sin x\\,dx + \\int_{-\\pi}^{\\pi} 2\\,dx
+$$
+
+En primitiv funktion till $x^2\\sin x$ behöver vi inte. Funktionen är udda, eftersom
+
+$$
+(-x)^2\\sin(-x) = x^2\\cdot\\bigl(-\\sin x\\bigr) = -x^2\\sin x
+$$
+
+Enligt a) är därför den första integralen $0$, eftersom intervallet är symmetriskt kring $0$. Den andra integralen är
+
+$$
+\\int_{-\\pi}^{\\pi} 2\\,dx = \\Bigl[2x\\Bigr]_{-\\pi}^{\\pi} = 2\\pi - (-2\\pi) = 4\\pi
+$$
+
+Integralen blir $0 + 4\\pi = 4\\pi$.
+
+**Svar:** $4\\pi$ (cirka 12,57)`,
+        },
+        {
+            level: 3,
+            question: `Betrakta integralen
+
+$$
+I(a) = \\int_0^a \\bigl(x^2 - 4x + 3\\bigr)\\,dx
+$$
+
+a) Bestäm alla $a > 0$ för vilka $I(a) = 0$.<br>b) Visa att $I(a) \\ge 0$ för alla $a > 0$, och förklara med hjälp av regeln för delintervall varför integralen blir noll för just det värde på $a$ som du fick i a).`,
+            answer: { value: 3, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a', values: [3], unit: '', etikett: '$a =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Integralen delas upp term för term:
+
+$$
+I(a) = \\int_0^a x^2\\,dx - 4\\int_0^a x\\,dx + \\int_0^a 3\\,dx = \\frac{a^3}{3} - 2a^2 + 3a
+$$
+
+Vi bryter ut $\\dfrac{a}{3}$:
+
+$$
+I(a) = \\frac{a}{3}\\bigl(a^2 - 6a + 9\\bigr) = \\frac{a}{3}(a - 3)^2
+$$
+
+$I(a) = 0$ kräver att $a = 0$ eller $(a - 3)^2 = 0$. Eftersom $a > 0$ återstår bara $a = 3$.
+
+**Svar:** $a = 3$
+
+**b)** För $a > 0$ är $\\dfrac{a}{3} > 0$ och $(a - 3)^2 \\ge 0$, så produkten $I(a) = \\dfrac{a}{3}(a - 3)^2 \\ge 0$, med likhet bara då $a = 3$.
+
+Integranden $x^2 - 4x + 3 = (x - 1)(x - 3)$ har nollställena $1$ och $3$. Den är positiv då $0 < x < 1$ och negativ då $1 < x < 3$. Regeln för delintervall ger
+
+$$
+I(3) = \\int_0^1 \\bigl(x^2 - 4x + 3\\bigr)\\,dx + \\int_1^3 \\bigl(x^2 - 4x + 3\\bigr)\\,dx
+$$
+
+Med $G(x) = \\dfrac{x^3}{3} - 2x^2 + 3x$ blir
+
+$$
+\\int_0^1 \\bigl(x^2 - 4x + 3\\bigr)\\,dx = G(1) - G(0) = \\frac{1}{3} - 2 + 3 = \\frac{4}{3}
+$$
+
+$$
+\\int_1^3 \\bigl(x^2 - 4x + 3\\bigr)\\,dx = G(3) - G(1) = (9 - 18 + 9) - \\frac{4}{3} = -\\frac{4}{3}
+$$
+
+Arean ovanför $x$-axeln mellan $0$ och $1$ är alltså exakt lika stor som arean under axeln mellan $1$ och $3$, och de två bidragen tar ut varandra. För $0 < a < 3$ har den negativa delen ännu inte hunnit ta ut hela den positiva delen, och för $a > 3$ är integranden positiv igen, så integralen växer. Därför blir den aldrig negativ.
+
+**Svar:** $I(a) = \\dfrac{a}{3}(a - 3)^2 \\ge 0$ för alla $a > 0$. Integralen är noll då $a = 3$ eftersom den positiva delen över $0 \\le x \\le 1$ och den negativa delen över $1 \\le x \\le 3$ är lika stora, $\\dfrac{4}{3}$ och $-\\dfrac{4}{3}$.`,
+        },
+        {
+            level: 3,
+            question: `a) Visa att för varje andragradsfunktion $f(x) = px^2 + qx + r$ och varje tal $h > 0$ gäller
+
+$$
+\\int_{-h}^{h} f(x)\\,dx = \\frac{h}{3}\\Bigl(f(-h) + 4f(0) + f(h)\\Bigr)
+$$
+
+b) Använd formeln i a) för att beräkna $\\int_{-2}^{2} \\bigl(3x^2 - 5x + 1\\bigr)\\,dx$.`,
+            answer: { value: 20, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 20, unit: '' },
+            ],
+            solution: `**a)** Vänsterledet delas upp term för term, och de konstanta faktorerna $p$, $q$ och $r$ bryts ut:
+
+$$
+\\int_{-h}^{h} f(x)\\,dx = p\\int_{-h}^{h} x^2\\,dx + q\\int_{-h}^{h} x\\,dx + r\\int_{-h}^{h} 1\\,dx
+$$
+
+De tre integralerna:
+
+$$
+\\int_{-h}^{h} x^2\\,dx = \\left[\\frac{x^3}{3}\\right]_{-h}^{h} = \\frac{h^3}{3} - \\left(-\\frac{h^3}{3}\\right) = \\frac{2h^3}{3}
+$$
+
+$$
+\\int_{-h}^{h} x\\,dx = \\left[\\frac{x^2}{2}\\right]_{-h}^{h} = \\frac{h^2}{2} - \\frac{h^2}{2} = 0
+\\qquad
+\\int_{-h}^{h} 1\\,dx = \\Bigl[x\\Bigr]_{-h}^{h} = 2h
+$$
+
+Vänsterledet blir alltså
+
+$$
+\\text{VL} = \\frac{2ph^3}{3} + 2rh
+$$
+
+Högerledet: $f(-h) = ph^2 - qh + r$, $f(0) = r$ och $f(h) = ph^2 + qh + r$, så
+
+$$
+f(-h) + 4f(0) + f(h) = ph^2 - qh + r + 4r + ph^2 + qh + r = 2ph^2 + 6r
+$$
+
+$$
+\\text{HL} = \\frac{h}{3}\\bigl(2ph^2 + 6r\\bigr) = \\frac{2ph^3}{3} + 2rh
+$$
+
+VL och HL är lika för alla $p$, $q$, $r$ och $h > 0$, vilket skulle visas. Termen $qx$ bidrar inte på någon av sidorna: dess integral över ett symmetriskt intervall är noll, och $-qh$ och $qh$ tar ut varandra i högerledet.
+
+**b)** Här är $h = 2$ och $f(x) = 3x^2 - 5x + 1$:
+
+$$
+f(-2) = 3\\cdot 4 + 10 + 1 = 23 \\qquad f(0) = 1 \\qquad f(2) = 3\\cdot 4 - 10 + 1 = 3
+$$
+
+$$
+\\int_{-2}^{2} \\bigl(3x^2 - 5x + 1\\bigr)\\,dx = \\frac{2}{3}\\bigl(23 + 4\\cdot 1 + 3\\bigr) = \\frac{2}{3}\\cdot 30 = 20
+$$
+
+Kontroll med en primitiv funktion: $\\Bigl[x^3 - \\dfrac{5x^2}{2} + x\\Bigr]_{-2}^{2} = (8 - 10 + 2) - (-8 - 10 - 2) = 0 + 20 = 20$.
+
+**Svar:** 20`,
+        },
+        {
+            level: 3,
+            question: `Till en vattentank rinner vatten in med flödet
+
+$$
+r_{\\text{in}}(t) = 30 + 12\\sin\\frac{\\pi t}{12}
+$$
+
+liter per timme, och samtidigt rinner vatten ut med flödet $r_{\\text{ut}}(t) = k\\cdot t$ liter per timme. Här är $t$ tiden i timmar efter midnatt, $0 \\le t \\le 24$, och $k$ är en positiv konstant.<br>a) Bestäm $k$ så att tanken innehåller lika mycket vatten vid midnatt nästa dygn som vid midnatt när dygnet börjar.<br>b) Använd $k$ från a). Vid vilken tidpunkt under dygnet innehåller tanken mest vatten, och hur mycket mer vatten än vid midnatt finns då i tanken? Svara i hela liter.`,
+            answer: { value: 272, unit: 'liter', tol: 0.005 },
+            delsvar: [
+                { del: 'a', value: 2.5, unit: '', etikett: '$k =$' },
+                { del: 'b', value: 12, unit: '', etikett: 'klockan' },
+                { del: 'b', value: 272, unit: 'liter', etikett: 'mer vatten' },
+            ],
+            solution: `Vattenmängdens förändring mellan två tidpunkter är integralen av nettoflödet, inflödet minus utflödet. Subtraktionsregeln låter oss räkna med de två flödena var för sig:
+
+$$
+\\Delta V = \\int_0^T \\bigl(r_{\\text{in}}(t) - r_{\\text{ut}}(t)\\bigr)\\,dt = \\int_0^T r_{\\text{in}}(t)\\,dt - \\int_0^T r_{\\text{ut}}(t)\\,dt
+$$
+
+En primitiv funktion till $\\sin\\dfrac{\\pi t}{12}$ är $-\\dfrac{12}{\\pi}\\cos\\dfrac{\\pi t}{12}$, så
+
+$$
+\\int_0^T 12\\sin\\frac{\\pi t}{12}\\,dt = -\\frac{144}{\\pi}\\left(\\cos\\frac{\\pi T}{12} - \\cos 0\\right)
+$$
+
+**a)** Över hela dygnet, $T = 24$:
+
+$$
+\\int_0^{24} r_{\\text{in}}(t)\\,dt = \\Bigl[30t\\Bigr]_0^{24} - \\frac{144}{\\pi}\\bigl(\\cos 2\\pi - \\cos 0\\bigr) = 720 - \\frac{144}{\\pi}\\cdot 0 = 720
+$$
+
+Sinustermen bidrar inte, eftersom den går igenom en hel period och lika mycket läggs till som dras bort.
+
+$$
+\\int_0^{24} k t\\,dt = k\\left[\\frac{t^2}{2}\\right]_0^{24} = 288k
+$$
+
+Lika mycket vatten i början och slutet betyder att $\\Delta V = 0$:
+
+$$
+720 - 288k = 0 \\quad\\Leftrightarrow\\quad k = \\frac{720}{288} = 2{,}5
+$$
+
+**Svar:** $k = 2{,}5$
+
+**b)** Vattenmängden $V(t)$ ändras med nettoflödet, så med $k = 2{,}5$ är
+
+$$
+V'(t) = r_{\\text{in}}(t) - r_{\\text{ut}}(t) = 30 - 2{,}5t + 12\\sin\\frac{\\pi t}{12}
+$$
+
+Vi undersöker tecknet på $V'(t)$ i två delar:
+
+- För $0 \\le t < 12$ är $30 - 2{,}5t > 0$ och $\\sin\\dfrac{\\pi t}{12} \\ge 0$, så $V'(t) > 0$. Tanken fylls på.
+- Vid $t = 12$ är $30 - 2{,}5\\cdot 12 = 0$ och $\\sin \\pi = 0$, så $V'(12) = 0$.
+- För $12 < t \\le 24$ är $30 - 2{,}5t < 0$ och $\\sin\\dfrac{\\pi t}{12} \\le 0$, så $V'(t) < 0$. Tanken töms.
+
+Vattenmängden ökar alltså fram till klockan 12 och minskar sedan, så tanken innehåller mest vatten klockan 12. Ändpunkterna ger inget större värde: vid $t = 0$ och $t = 24$ är vattenmängden densamma enligt a), och den är mindre än klockan 12.
+
+Ökningen från midnatt till klockan 12 är integralen av nettoflödet med $T = 12$:
+
+$$
+\\int_0^{12} r_{\\text{in}}(t)\\,dt = \\Bigl[30t\\Bigr]_0^{12} - \\frac{144}{\\pi}\\bigl(\\cos \\pi - \\cos 0\\bigr) = 360 - \\frac{144}{\\pi}\\cdot(-2) = 360 + \\frac{288}{\\pi}
+$$
+
+$$
+\\int_0^{12} 2{,}5\\,t\\,dt = 2{,}5\\left[\\frac{t^2}{2}\\right]_0^{12} = 2{,}5\\cdot 72 = 180
+$$
+
+$$
+\\Delta V = 360 + \\frac{288}{\\pi} - 180 = 180 + \\frac{288}{\\pi} \\approx 271{,}67
+$$
+
+Rimlighet: under förmiddagen ligger inflödet mellan $30$ och $42$ liter per timme, alltså ungefär $450$ liter på tolv timmar, medan utflödet växer från $0$ till $30$ liter per timme och tar ut $180$ liter. Skillnaden är knappt $300$ liter.
+
+**Svar:** Klockan 12. Då finns cirka 272 liter mer vatten i tanken än vid midnatt.`,
+        },
+        {
+            level: 3,
+            question: `Låt $p < q$ och betrakta för varje tal $a$ integralen
+
+$$
+I(a) = \\int_p^q (x - a)^2\\,dx
+$$
+
+a) Visa att $I(a)$ är som minst då $a = \\dfrac{p + q}{2}$, alltså då $a$ ligger mitt i intervallet.<br>b) Bestäm det minsta värdet av $I(a)$ då $p = 0$ och $q = 6$.`,
+            answer: { value: 18, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 18, unit: '' },
+            ],
+            solution: `**a)** Vi utvecklar kvadraten, $(x - a)^2 = x^2 - 2ax + a^2$. Här är $x$ integrationsvariabeln, medan $a$ är en konstant i integralen. Därför får faktorerna $2a$ och $a^2$ brytas ut:
+
+$$
+I(a) = \\int_p^q x^2\\,dx - 2a\\int_p^q x\\,dx + a^2\\int_p^q 1\\,dx
+$$
+
+$$
+I(a) = \\frac{q^3 - p^3}{3} - 2a\\cdot \\frac{q^2 - p^2}{2} + a^2(q - p) = \\frac{q^3 - p^3}{3} - a\\bigl(q^2 - p^2\\bigr) + a^2(q - p)
+$$
+
+Som funktion av $a$ är $I$ en andragradsfunktion. Vi deriverar med avseende på $a$:
+
+$$
+I'(a) = -\\bigl(q^2 - p^2\\bigr) + 2a(q - p) = (q - p)\\bigl(2a - (p + q)\\bigr)
+$$
+
+Eftersom $q - p > 0$ är $I'(a) = 0$ precis då $2a = p + q$, alltså $a = \\dfrac{p + q}{2}$. Dessutom är $I'(a) < 0$ för mindre $a$ och $I'(a) > 0$ för större $a$ (andraderivatan är $2(q - p) > 0$), så det är ett minimum, och det minsta värdet för alla $a$. Vilket skulle visas.
+
+**b)** Med $p = 0$ och $q = 6$ är $a = 3$. Integralerna blir
+
+$$
+\\int_0^6 x^2\\,dx = \\left[\\frac{x^3}{3}\\right]_0^6 = 72
+\\qquad
+\\int_0^6 x\\,dx = \\left[\\frac{x^2}{2}\\right]_0^6 = 18
+\\qquad
+\\int_0^6 1\\,dx = 6
+$$
+
+$$
+I(3) = 72 - 2\\cdot 3\\cdot 18 + 9\\cdot 6 = 72 - 108 + 54 = 18
+$$
+
+Kontroll: $\\int_0^6 (x - 3)^2\\,dx = \\left[\\dfrac{(x - 3)^3}{3}\\right]_0^6 = 9 - (-9) = 18$.
+
+**Svar:** 18`,
+        },
+        {
+            level: 3,
+            question: `Funktionen $f$ är kontinuerlig och periodisk med perioden $4$, alltså $f(x + 4) = f(x)$ för alla $x$. Dessutom gäller att $\\int_0^4 f(x)\\,dx = 6$ och $\\int_0^1 f(x)\\,dx = 2$.<br>a) Visa att $\\int_a^{a + 4} f(x)\\,dx = 6$ för varje tal $a$.<br>b) Beräkna $\\int_1^{12} \\bigl(2f(x) - 1\\bigr)\\,dx$.`,
+            answer: { value: 21, unit: '', tol: 0.001 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 21, unit: '' },
+            ],
+            solution: `**a)** Eftersom $f$ är kontinuerlig har den en primitiv funktion $F$. För varje tal $a$ bildar vi
+
+$$
+D(a) = \\int_a^{a + 4} f(x)\\,dx = F(a + 4) - F(a) \\tag{1}
+$$
+
+Vi deriverar med avseende på $a$. Kedjeregeln ger att derivatan av $F(a + 4)$ är $F'(a + 4) = f(a + 4)$:
+
+$$
+D'(a) = f(a + 4) - f(a) = 0
+$$
+
+eftersom $f(a + 4) = f(a)$ för alla $a$. En funktion vars derivata är noll överallt är konstant, så $D(a)$ har samma värde för alla $a$. Med $a = 0$ i (1), $D(a) = \\int_a^{a + 4} f(x)\\,dx$, får vi
+
+$$
+D(0) = \\int_0^4 f(x)\\,dx = 6
+$$
+
+Alltså är $\\int_a^{a + 4} f(x)\\,dx = 6$ för varje tal $a$, vilket skulle visas. Varje intervall som är en period långt ger samma integral, var det än börjar.
+
+**b)** Skillnaden delas upp och faktorn $2$ bryts ut:
+
+$$
+\\int_1^{12} \\bigl(2f(x) - 1\\bigr)\\,dx = 2\\int_1^{12} f(x)\\,dx - \\int_1^{12} 1\\,dx
+$$
+
+Intervallet från $1$ till $12$ är inte ett helt antal perioder, men intervallet från $0$ till $12$ är tre perioder. Med regeln för delintervall och resultatet i a) för $a = 0$, $a = 4$ och $a = 8$:
+
+$$
+\\int_0^{12} f(x)\\,dx = \\int_0^{4} f(x)\\,dx + \\int_4^{8} f(x)\\,dx + \\int_8^{12} f(x)\\,dx = 6 + 6 + 6 = 18
+$$
+
+Samma regel delar intervallet från $0$ till $12$ vid $x = 1$:
+
+$$
+\\int_0^{12} f(x)\\,dx = \\int_0^{1} f(x)\\,dx + \\int_1^{12} f(x)\\,dx
+$$
+
+$$
+18 = 2 + \\int_1^{12} f(x)\\,dx
+$$
+
+$$
+18 \\mathbin{\\boldsymbol{-}} \\boldsymbol{2} = 2 + \\int_1^{12} f(x)\\,dx \\mathbin{\\boldsymbol{-}} \\boldsymbol{2}
+$$
+
+$$
+\\int_1^{12} f(x)\\,dx = 16
+$$
+
+Den andra integralen är $\\int_1^{12} 1\\,dx = \\Bigl[x\\Bigr]_1^{12} = 12 - 1 = 11$. Hela integralen blir
+
+$$
+2\\cdot 16 - 11 = 32 - 11 = 21
+$$
+
+Rimlighet: i genomsnitt är $f$ lika med $\\dfrac{6}{4} = 1{,}5$ över en period, så $2f(x) - 1$ är i genomsnitt $2$. Över ett intervall som är $11$ långt ger det ungefär $22$, nära $21$.
+
+**Svar:** 21`,
         },
     ],
 'ma4-3.4': [
@@ -223489,7 +225558,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Beräkna den totala arean av området som begränsas av kurvan $y = x^3$ och linjen $y = x$.`,
             choices: [
                 `$0$ a.e.`,
@@ -223498,7 +225567,7 @@ $$
                 `$\\dfrac{1}{4}$ a.e.`,
             ],
             correct: 1,
-            solution: `**Insikten:** kurvorna skär varandra i $x = -1$, $x = 0$ och $x = 1$, så området består av **två** delar. Räknar man naivt $\\displaystyle\\int_{-1}^{1} (x - x^3)\\,dx$ blir svaret $0$, eftersom integranden är udda och delarna tar ut varandra — men arean är inte noll.
+            solution: `**Insikten:** kurvorna skär varandra i $x = -1$, $x = 0$ och $x = 1$, så området består av **två** delar. Räknar man naivt $\\displaystyle\\int_{-1}^{1} (x - x^3)\\,dx$ blir svaret $0$, eftersom integranden är udda och delarna tar ut varandra. Men arean är inte noll.
 
 I intervallet $0 \\le x \\le 1$ är $y = x$ övre kurva; i $-1 \\le x \\le 0$ är $y = x^3$ övre. Av symmetrin är delarna lika stora, så
 
@@ -223509,6 +225578,670 @@ $$
 Alternativet $0$ är den vanliga fällan.
 
 **Svar:** $\\dfrac{1}{2}$ a.e.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar parabeln $y = x^2 + 2$ och linjen $y = x$. Beräkna arean av det skuggade området mellan $x = 0$ och $x = 3$.
+
+<svg viewBox="37 -17.6 203.8 339.2" width="298" height="496" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln y = x² + 2 och linjen y = x. Området mellan dem från x = 0 till x = 3 är skuggat."><path d="M 60,248 L 60.39,247.99 L 60.78,247.98 L 61.17,247.95 L 61.56,247.91 L 61.95,247.85 L 62.34,247.79 L 62.73,247.71 L 63.12,247.63 L 63.51,247.53 L 63.9,247.41 L 64.29,247.29 L 64.68,247.16 L 65.07,247.01 L 65.46,246.85 L 65.85,246.68 L 66.24,246.5 L 66.63,246.31 L 67.02,246.1 L 67.41,245.89 L 67.8,245.66 L 68.19,245.42 L 68.58,245.17 L 68.97,244.91 L 69.36,244.63 L 69.75,244.34 L 70.14,244.05 L 70.53,243.74 L 70.92,243.41 L 71.31,243.08 L 71.7,242.74 L 72.09,242.38 L 72.48,242.01 L 72.87,241.63 L 73.26,241.24 L 73.65,240.83 L 74.04,240.42 L 74.43,239.99 L 74.82,239.55 L 75.21,239.1 L 75.6,238.64 L 75.99,238.17 L 76.38,237.68 L 76.77,237.18 L 77.16,236.67 L 77.55,236.15 L 77.94,235.62 L 78.33,235.08 L 78.72,234.52 L 79.11,233.95 L 79.5,233.38 L 79.89,232.78 L 80.28,232.18 L 80.67,231.57 L 81.06,230.94 L 81.45,230.3 L 81.84,229.65 L 82.23,228.99 L 82.62,228.32 L 83.01,227.64 L 83.4,226.94 L 83.79,226.23 L 84.18,225.51 L 84.57,224.78 L 84.96,224.04 L 85.35,223.28 L 85.74,222.52 L 86.13,221.74 L 86.52,220.95 L 86.91,220.15 L 87.3,219.33 L 87.69,218.51 L 88.08,217.67 L 88.47,216.83 L 88.86,215.97 L 89.25,215.09 L 89.64,214.21 L 90.03,213.32 L 90.42,212.41 L 90.81,211.49 L 91.2,210.56 L 91.59,209.62 L 91.98,208.66 L 92.37,207.7 L 92.76,206.72 L 93.15,205.73 L 93.54,204.73 L 93.93,203.72 L 94.32,202.7 L 94.71,201.66 L 95.1,200.62 L 95.49,199.56 L 95.88,198.49 L 96.27,197.4 L 96.66,196.31 L 97.05,195.2 L 97.44,194.09 L 97.83,192.96 L 98.22,191.82 L 98.61,190.66 L 99,189.5 L 99.39,188.32 L 99.78,187.14 L 100.17,185.94 L 100.56,184.73 L 100.95,183.5 L 101.34,182.27 L 101.73,181.02 L 102.12,179.77 L 102.51,178.5 L 102.9,177.22 L 103.29,175.92 L 103.68,174.62 L 104.07,173.3 L 104.46,171.97 L 104.85,170.63 L 105.24,169.28 L 105.63,167.92 L 106.02,166.54 L 106.41,165.16 L 106.8,163.76 L 107.19,162.35 L 107.58,160.93 L 107.97,159.5 L 108.36,158.05 L 108.75,156.59 L 109.14,155.13 L 109.53,153.65 L 109.92,152.15 L 110.31,150.65 L 110.7,149.13 L 111.09,147.61 L 111.48,146.07 L 111.87,144.52 L 112.26,142.96 L 112.65,141.38 L 113.04,139.8 L 113.43,138.2 L 113.82,136.59 L 114.21,134.97 L 114.6,133.34 L 114.99,131.7 L 115.38,130.04 L 115.77,128.37 L 116.16,126.69 L 116.55,125 L 116.94,123.3 L 117.33,121.59 L 117.72,119.86 L 118.11,118.12 L 118.5,116.38 L 118.89,114.61 L 119.28,112.84 L 119.67,111.06 L 120.06,109.26 L 120.45,107.45 L 120.84,105.63 L 121.23,103.8 L 121.62,101.96 L 122.01,100.11 L 122.4,98.24 L 122.79,96.36 L 123.18,94.47 L 123.57,92.57 L 123.96,90.66 L 124.35,88.73 L 124.74,86.8 L 125.13,84.85 L 125.52,82.89 L 125.91,80.92 L 126.3,78.94 L 126.69,76.94 L 127.08,74.93 L 127.47,72.92 L 127.86,70.89 L 128.25,68.84 L 128.64,66.79 L 129.03,64.73 L 129.42,62.65 L 129.81,60.56 L 130.2,58.46 L 130.59,56.35 L 130.98,54.22 L 131.37,52.09 L 131.76,49.94 L 132.15,47.78 L 132.54,45.61 L 132.93,43.43 L 133.32,41.24 L 133.71,39.03 L 134.1,36.81 L 134.49,34.59 L 134.88,32.35 L 135.27,30.09 L 135.66,27.83 L 136.05,25.55 L 136.44,23.27 L 136.83,20.97 L 137.22,18.66 L 137.61,16.33 L 138,14 L 138,222 L 137.61,222.39 L 137.22,222.78 L 136.83,223.17 L 136.44,223.56 L 136.05,223.95 L 135.66,224.34 L 135.27,224.73 L 134.88,225.12 L 134.49,225.51 L 134.1,225.9 L 133.71,226.29 L 133.32,226.68 L 132.93,227.07 L 132.54,227.46 L 132.15,227.85 L 131.76,228.24 L 131.37,228.63 L 130.98,229.02 L 130.59,229.41 L 130.2,229.8 L 129.81,230.19 L 129.42,230.58 L 129.03,230.97 L 128.64,231.36 L 128.25,231.75 L 127.86,232.14 L 127.47,232.53 L 127.08,232.92 L 126.69,233.31 L 126.3,233.7 L 125.91,234.09 L 125.52,234.48 L 125.13,234.87 L 124.74,235.26 L 124.35,235.65 L 123.96,236.04 L 123.57,236.43 L 123.18,236.82 L 122.79,237.21 L 122.4,237.6 L 122.01,237.99 L 121.62,238.38 L 121.23,238.77 L 120.84,239.16 L 120.45,239.55 L 120.06,239.94 L 119.67,240.33 L 119.28,240.72 L 118.89,241.11 L 118.5,241.5 L 118.11,241.89 L 117.72,242.28 L 117.33,242.67 L 116.94,243.06 L 116.55,243.45 L 116.16,243.84 L 115.77,244.23 L 115.38,244.62 L 114.99,245.01 L 114.6,245.4 L 114.21,245.79 L 113.82,246.18 L 113.43,246.57 L 113.04,246.96 L 112.65,247.35 L 112.26,247.74 L 111.87,248.13 L 111.48,248.52 L 111.09,248.91 L 110.7,249.3 L 110.31,249.69 L 109.92,250.08 L 109.53,250.47 L 109.14,250.86 L 108.75,251.25 L 108.36,251.64 L 107.97,252.03 L 107.58,252.42 L 107.19,252.81 L 106.8,253.2 L 106.41,253.59 L 106.02,253.98 L 105.63,254.37 L 105.24,254.76 L 104.85,255.15 L 104.46,255.54 L 104.07,255.93 L 103.68,256.32 L 103.29,256.71 L 102.9,257.1 L 102.51,257.49 L 102.12,257.88 L 101.73,258.27 L 101.34,258.66 L 100.95,259.05 L 100.56,259.44 L 100.17,259.83 L 99.78,260.22 L 99.39,260.61 L 99,261 L 98.61,261.39 L 98.22,261.78 L 97.83,262.17 L 97.44,262.56 L 97.05,262.95 L 96.66,263.34 L 96.27,263.73 L 95.88,264.12 L 95.49,264.51 L 95.1,264.9 L 94.71,265.29 L 94.32,265.68 L 93.93,266.07 L 93.54,266.46 L 93.15,266.85 L 92.76,267.24 L 92.37,267.63 L 91.98,268.02 L 91.59,268.41 L 91.2,268.8 L 90.81,269.19 L 90.42,269.58 L 90.03,269.97 L 89.64,270.36 L 89.25,270.75 L 88.86,271.14 L 88.47,271.53 L 88.08,271.92 L 87.69,272.31 L 87.3,272.7 L 86.91,273.09 L 86.52,273.48 L 86.13,273.87 L 85.74,274.26 L 85.35,274.65 L 84.96,275.04 L 84.57,275.43 L 84.18,275.82 L 83.79,276.21 L 83.4,276.6 L 83.01,276.99 L 82.62,277.38 L 82.23,277.77 L 81.84,278.16 L 81.45,278.55 L 81.06,278.94 L 80.67,279.33 L 80.28,279.72 L 79.89,280.11 L 79.5,280.5 L 79.11,280.89 L 78.72,281.28 L 78.33,281.67 L 77.94,282.06 L 77.55,282.45 L 77.16,282.84 L 76.77,283.23 L 76.38,283.62 L 75.99,284.01 L 75.6,284.4 L 75.21,284.79 L 74.82,285.18 L 74.43,285.57 L 74.04,285.96 L 73.65,286.35 L 73.26,286.74 L 72.87,287.13 L 72.48,287.52 L 72.09,287.91 L 71.7,288.3 L 71.31,288.69 L 70.92,289.08 L 70.53,289.47 L 70.14,289.86 L 69.75,290.25 L 69.36,290.64 L 68.97,291.03 L 68.58,291.42 L 68.19,291.81 L 67.8,292.2 L 67.41,292.59 L 67.02,292.98 L 66.63,293.37 L 66.24,293.76 L 65.85,294.15 L 65.46,294.54 L 65.07,294.93 L 64.68,295.32 L 64.29,295.71 L 63.9,296.1 L 63.51,296.49 L 63.12,296.88 L 62.73,297.27 L 62.34,297.66 L 61.95,298.05 L 61.56,298.44 L 61.17,298.83 L 60.78,299.22 L 60.39,299.61 L 60,300 Z" fill="#7fb8d6" fill-opacity="0.38" stroke="none"/><line x1="41" y1="300" x2="168.8" y2="300" stroke="#0f1620" stroke-width="1.2"/><polygon points="172.8,300 164.8,296.2 164.8,303.8" fill="#0f1620"/><line x1="60" y1="321.6" x2="60" y2="-11.6" stroke="#0f1620" stroke-width="1.2"/><polygon points="60,-15.6 56.2,-7.6 63.8,-7.6" fill="#0f1620"/><text x="170.8" y="293" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="68" y="-7.6" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="86" y1="297" x2="86" y2="303" stroke="#0f1620" stroke-width="1.1"/><text x="86" y="316" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="112" y1="297" x2="112" y2="303" stroke="#0f1620" stroke-width="1.1"/><text x="112" y="316" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="138" y1="297" x2="138" y2="303" stroke="#0f1620" stroke-width="1.1"/><text x="138" y="316" font-size="12" text-anchor="middle" fill="#0f1620">3</text><line x1="57" y1="248" x2="63" y2="248" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="252" font-size="12" text-anchor="end" fill="#0f1620">2</text><line x1="57" y1="196" x2="63" y2="196" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="200" font-size="12" text-anchor="end" fill="#0f1620">4</text><line x1="57" y1="144" x2="63" y2="144" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="148" font-size="12" text-anchor="end" fill="#0f1620">6</text><line x1="57" y1="92" x2="63" y2="92" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="96" font-size="12" text-anchor="end" fill="#0f1620">8</text><line x1="57" y1="40" x2="63" y2="40" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="44" font-size="12" text-anchor="end" fill="#0f1620">10</text><line x1="138" y1="300" x2="138" y2="14" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="4 3"/><path d="M 60,248 L 60.35,248 L 60.71,247.98 L 61.06,247.96 L 61.42,247.92 L 61.77,247.88 L 62.13,247.83 L 62.48,247.76 L 62.83,247.69 L 63.19,247.61 L 63.54,247.52 L 63.9,247.42 L 64.25,247.3 L 64.61,247.18 L 64.96,247.05 L 65.31,246.91 L 65.67,246.76 L 66.02,246.61 L 66.38,246.44 L 66.73,246.26 L 67.09,246.07 L 67.44,245.87 L 67.79,245.66 L 68.15,245.45 L 68.5,245.22 L 68.86,244.98 L 69.21,244.74 L 69.56,244.48 L 69.92,244.22 L 70.27,243.94 L 70.63,243.66 L 70.98,243.36 L 71.34,243.06 L 71.69,242.74 L 72.04,242.42 L 72.4,242.09 L 72.75,241.74 L 73.11,241.39 L 73.46,241.03 L 73.82,240.66 L 74.17,240.28 L 74.52,239.89 L 74.88,239.49 L 75.23,239.08 L 75.59,238.66 L 75.94,238.23 L 76.3,237.79 L 76.65,237.34 L 77,236.88 L 77.36,236.41 L 77.71,235.93 L 78.07,235.45 L 78.42,234.95 L 78.78,234.44 L 79.13,233.93 L 79.48,233.4 L 79.84,232.86 L 80.19,232.32 L 80.55,231.76 L 80.9,231.2 L 81.25,230.62 L 81.61,230.04 L 81.96,229.45 L 82.32,228.84 L 82.67,228.23 L 83.03,227.61 L 83.38,226.98 L 83.73,226.33 L 84.09,225.68 L 84.44,225.02 L 84.8,224.35 L 85.15,223.67 L 85.51,222.98 L 85.86,222.28 L 86.21,221.57 L 86.57,220.85 L 86.92,220.12 L 87.28,219.38 L 87.63,218.63 L 87.99,217.88 L 88.34,217.11 L 88.69,216.33 L 89.05,215.55 L 89.4,214.75 L 89.76,213.94 L 90.11,213.13 L 90.47,212.3 L 90.82,211.47 L 91.17,210.62 L 91.53,209.77 L 91.88,208.9 L 92.24,208.03 L 92.59,207.15 L 92.95,206.25 L 93.3,205.35 L 93.65,204.44 L 94.01,203.52 L 94.36,202.59 L 94.72,201.64 L 95.07,200.69 L 95.43,199.73 L 95.78,198.76 L 96.13,197.78 L 96.49,196.79 L 96.84,195.79 L 97.2,194.79 L 97.55,193.77 L 97.9,192.74 L 98.26,191.7 L 98.61,190.65 L 98.97,189.6 L 99.32,188.53 L 99.68,187.45 L 100.03,186.37 L 100.38,185.27 L 100.74,184.17 L 101.09,183.05 L 101.45,181.93 L 101.8,180.79 L 102.16,179.65 L 102.51,178.5 L 102.86,177.33 L 103.22,176.16 L 103.57,174.98 L 103.93,173.79 L 104.28,172.58 L 104.64,171.37 L 104.99,170.15 L 105.34,168.92 L 105.7,167.68 L 106.05,166.43 L 106.41,165.17 L 106.76,163.9 L 107.12,162.62 L 107.47,161.33 L 107.82,160.03 L 108.18,158.73 L 108.53,157.41 L 108.89,156.08 L 109.24,154.74 L 109.59,153.4 L 109.95,152.04 L 110.3,150.68 L 110.66,149.3 L 111.01,147.91 L 111.37,146.52 L 111.72,145.11 L 112.07,143.7 L 112.43,142.28 L 112.78,140.84 L 113.14,139.4 L 113.49,137.95 L 113.85,136.48 L 114.2,135.01 L 114.55,133.53 L 114.91,132.04 L 115.26,130.54 L 115.62,129.03 L 115.97,127.51 L 116.33,125.98 L 116.68,124.44 L 117.03,122.89 L 117.39,121.33 L 117.74,119.76 L 118.1,118.18 L 118.45,116.59 L 118.81,115 L 119.16,113.39 L 119.51,111.77 L 119.87,110.15 L 120.22,108.51 L 120.58,106.86 L 120.93,105.21 L 121.29,103.54 L 121.64,101.87 L 121.99,100.18 L 122.35,98.49 L 122.7,96.79 L 123.06,95.07 L 123.41,93.35 L 123.77,91.62 L 124.12,89.87 L 124.47,88.12 L 124.83,86.36 L 125.18,84.59 L 125.54,82.81 L 125.89,81.02 L 126.24,79.22 L 126.6,77.41 L 126.95,75.59 L 127.31,73.76 L 127.66,71.92 L 128.02,70.07 L 128.37,68.21 L 128.72,66.34 L 129.08,64.47 L 129.43,62.58 L 129.79,60.68 L 130.14,58.78 L 130.5,56.86 L 130.85,54.93 L 131.2,53 L 131.56,51.05 L 131.91,49.1 L 132.27,47.13 L 132.62,45.16 L 132.98,43.18 L 133.33,41.18 L 133.68,39.18 L 134.04,37.17 L 134.39,35.14 L 134.75,33.11 L 135.1,31.07 L 135.46,29.02 L 135.81,26.96 L 136.16,24.89 L 136.52,22.81 L 136.87,20.72 L 137.23,18.62 L 137.58,16.51 L 137.94,14.39 L 138.29,12.26 L 138.64,10.12 L 139,7.98 L 139.35,5.82 L 139.71,3.65 L 140.06,1.47 L 140.41,-0.71 L 140.77,-2.91 L 141.12,-5.11 L 141.48,-7.33 L 141.83,-9.56 L 142.19,-11.79 L 142.54,-14.03 L 142.89,-16.29" fill="none" stroke="#1f5f8b" stroke-width="2" stroke-linejoin="round"/><path d="M 47,313 L 47.45,312.55 L 47.91,312.09 L 48.37,311.63 L 48.82,311.18 L 49.27,310.73 L 49.73,310.27 L 50.19,309.81 L 50.64,309.36 L 51.09,308.9 L 51.55,308.45 L 52.01,308 L 52.46,307.54 L 52.91,307.08 L 53.37,306.63 L 53.83,306.18 L 54.28,305.72 L 54.73,305.26 L 55.19,304.81 L 55.64,304.36 L 56.1,303.9 L 56.55,303.44 L 57.01,302.99 L 57.47,302.54 L 57.92,302.08 L 58.38,301.63 L 58.83,301.17 L 59.29,300.71 L 59.74,300.26 L 60.2,299.81 L 60.65,299.35 L 61.11,298.89 L 61.56,298.44 L 62.02,297.99 L 62.47,297.53 L 62.93,297.07 L 63.38,296.62 L 63.84,296.17 L 64.29,295.71 L 64.75,295.25 L 65.2,294.8 L 65.66,294.35 L 66.11,293.89 L 66.56,293.44 L 67.02,292.98 L 67.47,292.52 L 67.93,292.07 L 68.39,291.62 L 68.84,291.16 L 69.3,290.7 L 69.75,290.25 L 70.2,289.8 L 70.66,289.34 L 71.12,288.88 L 71.57,288.43 L 72.03,287.98 L 72.48,287.52 L 72.94,287.06 L 73.39,286.61 L 73.84,286.15 L 74.3,285.7 L 74.75,285.25 L 75.21,284.79 L 75.67,284.33 L 76.12,283.88 L 76.58,283.43 L 77.03,282.97 L 77.48,282.51 L 77.94,282.06 L 78.39,281.61 L 78.85,281.15 L 79.31,280.69 L 79.76,280.24 L 80.22,279.78 L 80.67,279.33 L 81.13,278.88 L 81.58,278.42 L 82.03,277.96 L 82.49,277.51 L 82.94,277.06 L 83.4,276.6 L 83.86,276.14 L 84.31,275.69 L 84.77,275.24 L 85.22,274.78 L 85.67,274.32 L 86.13,273.87 L 86.59,273.42 L 87.04,272.96 L 87.5,272.5 L 87.95,272.05 L 88.41,271.6 L 88.86,271.14 L 89.31,270.69 L 89.77,270.23 L 90.22,269.77 L 90.68,269.32 L 91.14,268.87 L 91.59,268.41 L 92.05,267.95 L 92.5,267.5 L 92.96,267.05 L 93.41,266.59 L 93.87,266.13 L 94.32,265.68 L 94.78,265.23 L 95.23,264.77 L 95.69,264.31 L 96.14,263.86 L 96.59,263.4 L 97.05,262.95 L 97.5,262.5 L 97.96,262.04 L 98.41,261.58 L 98.87,261.13 L 99.33,260.68 L 99.78,260.22 L 100.24,259.76 L 100.69,259.31 L 101.15,258.86 L 101.6,258.4 L 102.06,257.94 L 102.51,257.49 L 102.97,257.03 L 103.42,256.58 L 103.88,256.13 L 104.33,255.67 L 104.78,255.22 L 105.24,254.76 L 105.7,254.31 L 106.15,253.85 L 106.6,253.4 L 107.06,252.94 L 107.52,252.49 L 107.97,252.03 L 108.42,251.57 L 108.88,251.12 L 109.34,250.66 L 109.79,250.21 L 110.25,249.75 L 110.7,249.3 L 111.16,248.84 L 111.61,248.39 L 112.06,247.94 L 112.52,247.48 L 112.97,247.03 L 113.43,246.57 L 113.88,246.12 L 114.34,245.66 L 114.8,245.2 L 115.25,244.75 L 115.7,244.3 L 116.16,243.84 L 116.62,243.38 L 117.07,242.93 L 117.53,242.47 L 117.98,242.02 L 118.44,241.56 L 118.89,241.11 L 119.34,240.66 L 119.8,240.2 L 120.26,239.75 L 120.71,239.29 L 121.16,238.84 L 121.62,238.38 L 122.08,237.93 L 122.53,237.47 L 122.98,237.01 L 123.44,236.56 L 123.9,236.1 L 124.35,235.65 L 124.81,235.19 L 125.26,234.74 L 125.72,234.28 L 126.17,233.83 L 126.63,233.38 L 127.08,232.92 L 127.53,232.47 L 127.99,232.01 L 128.44,231.56 L 128.9,231.1 L 129.36,230.64 L 129.81,230.19 L 130.26,229.74 L 130.72,229.28 L 131.18,228.82 L 131.63,228.37 L 132.08,227.92 L 132.54,227.46 L 133,227 L 133.45,226.55 L 133.91,226.09 L 134.36,225.64 L 134.81,225.19 L 135.27,224.73 L 135.73,224.27 L 136.18,223.82 L 136.63,223.37 L 137.09,222.91 L 137.55,222.45 L 138,222 L 138.45,221.55 L 138.91,221.09 L 139.37,220.63 L 139.82,220.18 L 140.27,219.73 L 140.73,219.27 L 141.19,218.81 L 141.64,218.36 L 142.09,217.91 L 142.55,217.45 L 143,217 L 143.46,216.54 L 143.92,216.08 L 144.37,215.63 L 144.82,215.18 L 145.28,214.72 L 145.74,214.26 L 146.19,213.81 L 146.65,213.35 L 147.1,212.9 L 147.56,212.44 L 148.01,211.99 L 148.47,211.53 L 148.92,211.08 L 149.38,210.63 L 149.83,210.17 L 150.29,209.71 L 150.74,209.26 L 151.19,208.81 L 151.65,208.35 L 152.11,207.89 L 152.56,207.44 L 153.01,206.99 L 153.47,206.53 L 153.93,206.07 L 154.38,205.62 L 154.83,205.17 L 155.29,204.71 L 155.75,204.25 L 156.2,203.8" fill="none" stroke="#c8324a" stroke-width="2" stroke-linejoin="round"/><text x="143.2" y="58.2" font-size="13" text-anchor="start" fill="#1f5f8b"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">2</tspan> + 2</text><text x="141.12" y="237.6" font-size="13" text-anchor="start" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan></text></svg>`,
+            answer: { value: 10.5, unit: 'a.e.', tol: 0.01 },
+            solution: `I hela intervallet ligger parabeln $y = x^2 + 2$ ovanför linjen $y = x$, så parabeln är övre funktion och linjen undre. Gränserna är givna: $a = 0$ och $b = 3$.
+
+$$
+A = \\int_0^3 \\big((x^2 + 2) - x\\big)\\,dx = \\int_0^3 (x^2 - x + 2)\\,dx
+$$
+
+$$
+= \\left[\\, \\frac{x^3}{3} - \\frac{x^2}{2} + 2x \\,\\right]_0^3 = \\left(\\frac{27}{3} - \\frac{9}{2} + 6\\right) - 0 = 9 - 4{,}5 + 6 = 10{,}5
+$$
+
+**Svar:** $A = 10{,}5$ a.e.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar parabeln $y = 4 - x^2$ och linjen $y = x + 2$. Vilken integral ger arean av det skuggade området? Läs av skärningspunkterna i rutnätet.
+
+<svg viewBox="8 16 268 202" width="392" height="295" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln y = 4 − x² och linjen y = x + 2 i ett rutnät. Området mellan dem, där de skär varandra, är skuggat."><g stroke="#0f1620" stroke-opacity="0.13" stroke-width="0.8"><line x1="30" y1="212" x2="30" y2="32"/><line x1="60" y1="212" x2="60" y2="32"/><line x1="90" y1="212" x2="90" y2="32"/><line x1="120" y1="212" x2="120" y2="32"/><line x1="150" y1="212" x2="150" y2="32"/><line x1="180" y1="212" x2="180" y2="32"/><line x1="18" y1="200" x2="198" y2="200"/><line x1="18" y1="170" x2="198" y2="170"/><line x1="18" y1="140" x2="198" y2="140"/><line x1="18" y1="110" x2="198" y2="110"/><line x1="18" y1="80" x2="198" y2="80"/><line x1="18" y1="50" x2="198" y2="50"/></g><path d="M 60,170 L 60.45,168.21 L 60.9,166.43 L 61.35,164.66 L 61.8,162.91 L 62.25,161.17 L 62.7,159.44 L 63.15,157.73 L 63.6,156.03 L 64.05,154.35 L 64.5,152.68 L 64.95,151.02 L 65.4,149.37 L 65.85,147.74 L 66.3,146.12 L 66.75,144.52 L 67.2,142.93 L 67.65,141.35 L 68.1,139.79 L 68.55,138.24 L 69,136.7 L 69.45,135.18 L 69.9,133.67 L 70.35,132.17 L 70.8,130.69 L 71.25,129.22 L 71.7,127.76 L 72.15,126.32 L 72.6,124.89 L 73.05,123.48 L 73.5,122.08 L 73.95,120.69 L 74.4,119.31 L 74.85,117.95 L 75.3,116.6 L 75.75,115.27 L 76.2,113.95 L 76.65,112.64 L 77.1,111.35 L 77.55,110.07 L 78,108.8 L 78.45,107.55 L 78.9,106.31 L 79.35,105.08 L 79.8,103.87 L 80.25,102.67 L 80.7,101.48 L 81.15,100.31 L 81.6,99.15 L 82.05,98.01 L 82.5,96.88 L 82.95,95.76 L 83.4,94.65 L 83.85,93.56 L 84.3,92.48 L 84.75,91.42 L 85.2,90.37 L 85.65,89.33 L 86.1,88.31 L 86.55,87.3 L 87,86.3 L 87.45,85.32 L 87.9,84.35 L 88.35,83.39 L 88.8,82.45 L 89.25,81.52 L 89.7,80.6 L 90.15,79.7 L 90.6,78.81 L 91.05,77.94 L 91.5,77.07 L 91.95,76.23 L 92.4,75.39 L 92.85,74.57 L 93.3,73.76 L 93.75,72.97 L 94.2,72.19 L 94.65,71.42 L 95.1,70.67 L 95.55,69.93 L 96,69.2 L 96.45,68.49 L 96.9,67.79 L 97.35,67.1 L 97.8,66.43 L 98.25,65.77 L 98.7,65.12 L 99.15,64.49 L 99.6,63.87 L 100.05,63.27 L 100.5,62.67 L 100.95,62.1 L 101.4,61.53 L 101.85,60.98 L 102.3,60.44 L 102.75,59.92 L 103.2,59.41 L 103.65,58.91 L 104.1,58.43 L 104.55,57.96 L 105,57.5 L 105.45,57.06 L 105.9,56.63 L 106.35,56.21 L 106.8,55.81 L 107.25,55.42 L 107.7,55.04 L 108.15,54.68 L 108.6,54.33 L 109.05,54 L 109.5,53.67 L 109.95,53.37 L 110.4,53.07 L 110.85,52.79 L 111.3,52.52 L 111.75,52.27 L 112.2,52.03 L 112.65,51.8 L 113.1,51.59 L 113.55,51.39 L 114,51.2 L 114.45,51.03 L 114.9,50.87 L 115.35,50.72 L 115.8,50.59 L 116.25,50.47 L 116.7,50.36 L 117.15,50.27 L 117.6,50.19 L 118.05,50.13 L 118.5,50.08 L 118.95,50.04 L 119.4,50.01 L 119.85,50 L 120.3,50 L 120.75,50.02 L 121.2,50.05 L 121.65,50.09 L 122.1,50.15 L 122.55,50.22 L 123,50.3 L 123.45,50.4 L 123.9,50.51 L 124.35,50.63 L 124.8,50.77 L 125.25,50.92 L 125.7,51.08 L 126.15,51.26 L 126.6,51.45 L 127.05,51.66 L 127.5,51.88 L 127.95,52.11 L 128.4,52.35 L 128.85,52.61 L 129.3,52.88 L 129.75,53.17 L 130.2,53.47 L 130.65,53.78 L 131.1,54.11 L 131.55,54.45 L 132,54.8 L 132.45,55.17 L 132.9,55.55 L 133.35,55.94 L 133.8,56.35 L 134.25,56.77 L 134.7,57.2 L 135.15,57.65 L 135.6,58.11 L 136.05,58.59 L 136.5,59.07 L 136.95,59.58 L 137.4,60.09 L 137.85,60.62 L 138.3,61.16 L 138.75,61.72 L 139.2,62.29 L 139.65,62.87 L 140.1,63.47 L 140.55,64.08 L 141,64.7 L 141.45,65.34 L 141.9,65.99 L 142.35,66.65 L 142.8,67.33 L 143.25,68.02 L 143.7,68.72 L 144.15,69.44 L 144.6,70.17 L 145.05,70.92 L 145.5,71.68 L 145.95,72.45 L 146.4,73.23 L 146.85,74.03 L 147.3,74.84 L 147.75,75.67 L 148.2,76.51 L 148.65,77.36 L 149.1,78.23 L 149.55,79.11 L 150,80 L 150,80 L 149.55,80.45 L 149.1,80.9 L 148.65,81.35 L 148.2,81.8 L 147.75,82.25 L 147.3,82.7 L 146.85,83.15 L 146.4,83.6 L 145.95,84.05 L 145.5,84.5 L 145.05,84.95 L 144.6,85.4 L 144.15,85.85 L 143.7,86.3 L 143.25,86.75 L 142.8,87.2 L 142.35,87.65 L 141.9,88.1 L 141.45,88.55 L 141,89 L 140.55,89.45 L 140.1,89.9 L 139.65,90.35 L 139.2,90.8 L 138.75,91.25 L 138.3,91.7 L 137.85,92.15 L 137.4,92.6 L 136.95,93.05 L 136.5,93.5 L 136.05,93.95 L 135.6,94.4 L 135.15,94.85 L 134.7,95.3 L 134.25,95.75 L 133.8,96.2 L 133.35,96.65 L 132.9,97.1 L 132.45,97.55 L 132,98 L 131.55,98.45 L 131.1,98.9 L 130.65,99.35 L 130.2,99.8 L 129.75,100.25 L 129.3,100.7 L 128.85,101.15 L 128.4,101.6 L 127.95,102.05 L 127.5,102.5 L 127.05,102.95 L 126.6,103.4 L 126.15,103.85 L 125.7,104.3 L 125.25,104.75 L 124.8,105.2 L 124.35,105.65 L 123.9,106.1 L 123.45,106.55 L 123,107 L 122.55,107.45 L 122.1,107.9 L 121.65,108.35 L 121.2,108.8 L 120.75,109.25 L 120.3,109.7 L 119.85,110.15 L 119.4,110.6 L 118.95,111.05 L 118.5,111.5 L 118.05,111.95 L 117.6,112.4 L 117.15,112.85 L 116.7,113.3 L 116.25,113.75 L 115.8,114.2 L 115.35,114.65 L 114.9,115.1 L 114.45,115.55 L 114,116 L 113.55,116.45 L 113.1,116.9 L 112.65,117.35 L 112.2,117.8 L 111.75,118.25 L 111.3,118.7 L 110.85,119.15 L 110.4,119.6 L 109.95,120.05 L 109.5,120.5 L 109.05,120.95 L 108.6,121.4 L 108.15,121.85 L 107.7,122.3 L 107.25,122.75 L 106.8,123.2 L 106.35,123.65 L 105.9,124.1 L 105.45,124.55 L 105,125 L 104.55,125.45 L 104.1,125.9 L 103.65,126.35 L 103.2,126.8 L 102.75,127.25 L 102.3,127.7 L 101.85,128.15 L 101.4,128.6 L 100.95,129.05 L 100.5,129.5 L 100.05,129.95 L 99.6,130.4 L 99.15,130.85 L 98.7,131.3 L 98.25,131.75 L 97.8,132.2 L 97.35,132.65 L 96.9,133.1 L 96.45,133.55 L 96,134 L 95.55,134.45 L 95.1,134.9 L 94.65,135.35 L 94.2,135.8 L 93.75,136.25 L 93.3,136.7 L 92.85,137.15 L 92.4,137.6 L 91.95,138.05 L 91.5,138.5 L 91.05,138.95 L 90.6,139.4 L 90.15,139.85 L 89.7,140.3 L 89.25,140.75 L 88.8,141.2 L 88.35,141.65 L 87.9,142.1 L 87.45,142.55 L 87,143 L 86.55,143.45 L 86.1,143.9 L 85.65,144.35 L 85.2,144.8 L 84.75,145.25 L 84.3,145.7 L 83.85,146.15 L 83.4,146.6 L 82.95,147.05 L 82.5,147.5 L 82.05,147.95 L 81.6,148.4 L 81.15,148.85 L 80.7,149.3 L 80.25,149.75 L 79.8,150.2 L 79.35,150.65 L 78.9,151.1 L 78.45,151.55 L 78,152 L 77.55,152.45 L 77.1,152.9 L 76.65,153.35 L 76.2,153.8 L 75.75,154.25 L 75.3,154.7 L 74.85,155.15 L 74.4,155.6 L 73.95,156.05 L 73.5,156.5 L 73.05,156.95 L 72.6,157.4 L 72.15,157.85 L 71.7,158.3 L 71.25,158.75 L 70.8,159.2 L 70.35,159.65 L 69.9,160.1 L 69.45,160.55 L 69,161 L 68.55,161.45 L 68.1,161.9 L 67.65,162.35 L 67.2,162.8 L 66.75,163.25 L 66.3,163.7 L 65.85,164.15 L 65.4,164.6 L 64.95,165.05 L 64.5,165.5 L 64.05,165.95 L 63.6,166.4 L 63.15,166.85 L 62.7,167.3 L 62.25,167.75 L 61.8,168.2 L 61.35,168.65 L 60.9,169.1 L 60.45,169.55 L 60,170 Z" fill="#7fb8d6" fill-opacity="0.38" stroke="none"/><line x1="12" y1="170" x2="208" y2="170" stroke="#0f1620" stroke-width="1.2"/><polygon points="212,170 204,166.2 204,173.8" fill="#0f1620"/><line x1="120" y1="218" x2="120" y2="22" stroke="#0f1620" stroke-width="1.2"/><polygon points="120,18 116.2,26 123.8,26" fill="#0f1620"/><text x="210" y="163" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="128" y="26" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="30" y1="167" x2="30" y2="173" stroke="#0f1620" stroke-width="1.1"/><text x="30" y="186" font-size="12" text-anchor="middle" fill="#0f1620">−3</text><line x1="60" y1="167" x2="60" y2="173" stroke="#0f1620" stroke-width="1.1"/><line x1="90" y1="167" x2="90" y2="173" stroke="#0f1620" stroke-width="1.1"/><text x="90" y="186" font-size="12" text-anchor="middle" fill="#0f1620">−1</text><line x1="150" y1="167" x2="150" y2="173" stroke="#0f1620" stroke-width="1.1"/><text x="150" y="186" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="180" y1="167" x2="180" y2="173" stroke="#0f1620" stroke-width="1.1"/><text x="171" y="186" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="117" y1="140" x2="123" y2="140" stroke="#0f1620" stroke-width="1.1"/><text x="114" y="144" font-size="12" text-anchor="end" fill="#0f1620">1</text><line x1="117" y1="110" x2="123" y2="110" stroke="#0f1620" stroke-width="1.1"/><line x1="117" y1="80" x2="123" y2="80" stroke="#0f1620" stroke-width="1.1"/><text x="114" y="84" font-size="12" text-anchor="end" fill="#0f1620">3</text><line x1="117" y1="50" x2="123" y2="50" stroke="#0f1620" stroke-width="1.1"/><path d="M 47.4,225.69 L 48,222.78 L 48.61,219.88 L 49.22,217.02 L 49.82,214.17 L 50.42,211.36 L 51.03,208.56 L 51.63,205.79 L 52.24,203.05 L 52.85,200.33 L 53.45,197.63 L 54.05,194.96 L 54.66,192.31 L 55.27,189.69 L 55.87,187.09 L 56.48,184.51 L 57.08,181.96 L 57.68,179.44 L 58.29,176.94 L 58.9,174.46 L 59.5,172.01 L 60.11,169.58 L 60.71,167.18 L 61.32,164.8 L 61.92,162.44 L 62.52,160.11 L 63.13,157.81 L 63.73,155.53 L 64.34,153.27 L 64.94,151.04 L 65.55,148.83 L 66.16,146.64 L 66.76,144.48 L 67.37,142.35 L 67.97,140.24 L 68.58,138.15 L 69.18,136.09 L 69.78,134.05 L 70.39,132.04 L 71,130.05 L 71.6,128.09 L 72.2,126.15 L 72.81,124.23 L 73.41,122.34 L 74.02,120.47 L 74.63,118.63 L 75.23,116.81 L 75.84,115.02 L 76.44,113.25 L 77.05,111.5 L 77.65,109.78 L 78.25,108.09 L 78.86,106.42 L 79.47,104.77 L 80.07,103.15 L 80.68,101.55 L 81.28,99.97 L 81.88,98.43 L 82.49,96.9 L 83.09,95.4 L 83.7,93.92 L 84.31,92.47 L 84.91,91.04 L 85.52,89.64 L 86.12,88.26 L 86.72,86.91 L 87.33,85.58 L 87.94,84.27 L 88.54,82.99 L 89.14,81.73 L 89.75,80.5 L 90.36,79.29 L 90.96,78.11 L 91.56,76.95 L 92.17,75.82 L 92.78,74.71 L 93.38,73.62 L 93.98,72.56 L 94.59,71.52 L 95.19,70.51 L 95.8,69.52 L 96.41,68.56 L 97.01,67.62 L 97.62,66.7 L 98.22,65.81 L 98.83,64.95 L 99.43,64.1 L 100.03,63.29 L 100.64,62.49 L 101.25,61.73 L 101.85,60.98 L 102.45,60.26 L 103.06,59.57 L 103.66,58.89 L 104.27,58.25 L 104.88,57.63 L 105.48,57.03 L 106.09,56.45 L 106.69,55.91 L 107.3,55.38 L 107.9,54.88 L 108.5,54.4 L 109.11,53.95 L 109.71,53.53 L 110.32,53.12 L 110.93,52.75 L 111.53,52.39 L 112.14,52.06 L 112.74,51.76 L 113.34,51.48 L 113.95,51.22 L 114.56,50.99 L 115.16,50.78 L 115.76,50.6 L 116.37,50.44 L 116.98,50.31 L 117.58,50.2 L 118.18,50.11 L 118.79,50.05 L 119.4,50.01 L 120,50 L 120.61,50.01 L 121.21,50.05 L 121.81,50.11 L 122.42,50.2 L 123.03,50.31 L 123.63,50.44 L 124.23,50.6 L 124.84,50.78 L 125.45,50.99 L 126.05,51.22 L 126.65,51.48 L 127.26,51.76 L 127.87,52.06 L 128.47,52.39 L 129.07,52.75 L 129.68,53.12 L 130.28,53.53 L 130.89,53.95 L 131.5,54.4 L 132.1,54.88 L 132.7,55.38 L 133.31,55.91 L 133.92,56.45 L 134.52,57.03 L 135.13,57.63 L 135.73,58.25 L 136.34,58.89 L 136.94,59.57 L 137.54,60.26 L 138.15,60.98 L 138.75,61.73 L 139.36,62.49 L 139.97,63.29 L 140.57,64.1 L 141.17,64.95 L 141.78,65.81 L 142.38,66.7 L 142.99,67.62 L 143.59,68.56 L 144.2,69.52 L 144.81,70.51 L 145.41,71.52 L 146.01,72.56 L 146.62,73.62 L 147.22,74.71 L 147.83,75.82 L 148.44,76.95 L 149.04,78.11 L 149.64,79.29 L 150.25,80.5 L 150.86,81.73 L 151.46,82.99 L 152.06,84.27 L 152.67,85.58 L 153.28,86.91 L 153.88,88.26 L 154.48,89.64 L 155.09,91.04 L 155.69,92.47 L 156.3,93.92 L 156.91,95.4 L 157.51,96.9 L 158.12,98.43 L 158.72,99.97 L 159.32,101.55 L 159.93,103.15 L 160.53,104.77 L 161.14,106.42 L 161.75,108.09 L 162.35,109.78 L 162.95,111.5 L 163.56,113.25 L 164.17,115.02 L 164.77,116.81 L 165.38,118.63 L 165.98,120.47 L 166.59,122.34 L 167.19,124.23 L 167.8,126.15 L 168.4,128.09 L 169,130.05 L 169.61,132.04 L 170.22,134.05 L 170.82,136.09 L 171.42,138.15 L 172.03,140.24 L 172.63,142.35 L 173.24,144.48 L 173.84,146.64 L 174.45,148.83 L 175.06,151.04 L 175.66,153.27 L 176.27,155.53 L 176.87,157.81 L 177.47,160.11 L 178.08,162.44 L 178.69,164.8 L 179.29,167.18 L 179.9,169.58 L 180.5,172.01 L 181.1,174.46 L 181.71,176.94 L 182.31,179.44 L 182.92,181.96 L 183.52,184.51 L 184.13,187.09 L 184.74,189.69 L 185.34,192.31 L 185.94,194.96 L 186.55,197.63 L 187.16,200.33 L 187.76,203.05 L 188.37,205.79 L 188.97,208.56 L 189.57,211.36 L 190.18,214.17 L 190.78,217.02 L 191.39,219.88 L 192,222.78 L 192.6,225.69" fill="none" stroke="#1f5f8b" stroke-width="2" stroke-linejoin="round"/><path d="M 18,212 L 18.75,211.25 L 19.5,210.5 L 20.25,209.75 L 21,209 L 21.75,208.25 L 22.5,207.5 L 23.25,206.75 L 24,206 L 24.75,205.25 L 25.5,204.5 L 26.25,203.75 L 27,203 L 27.75,202.25 L 28.5,201.5 L 29.25,200.75 L 30,200 L 30.75,199.25 L 31.5,198.5 L 32.25,197.75 L 33,197 L 33.75,196.25 L 34.5,195.5 L 35.25,194.75 L 36,194 L 36.75,193.25 L 37.5,192.5 L 38.25,191.75 L 39,191 L 39.75,190.25 L 40.5,189.5 L 41.25,188.75 L 42,188 L 42.75,187.25 L 43.5,186.5 L 44.25,185.75 L 45,185 L 45.75,184.25 L 46.5,183.5 L 47.25,182.75 L 48,182 L 48.75,181.25 L 49.5,180.5 L 50.25,179.75 L 51,179 L 51.75,178.25 L 52.5,177.5 L 53.25,176.75 L 54,176 L 54.75,175.25 L 55.5,174.5 L 56.25,173.75 L 57,173 L 57.75,172.25 L 58.5,171.5 L 59.25,170.75 L 60,170 L 60.75,169.25 L 61.5,168.5 L 62.25,167.75 L 63,167 L 63.75,166.25 L 64.5,165.5 L 65.25,164.75 L 66,164 L 66.75,163.25 L 67.5,162.5 L 68.25,161.75 L 69,161 L 69.75,160.25 L 70.5,159.5 L 71.25,158.75 L 72,158 L 72.75,157.25 L 73.5,156.5 L 74.25,155.75 L 75,155 L 75.75,154.25 L 76.5,153.5 L 77.25,152.75 L 78,152 L 78.75,151.25 L 79.5,150.5 L 80.25,149.75 L 81,149 L 81.75,148.25 L 82.5,147.5 L 83.25,146.75 L 84,146 L 84.75,145.25 L 85.5,144.5 L 86.25,143.75 L 87,143 L 87.75,142.25 L 88.5,141.5 L 89.25,140.75 L 90,140 L 90.75,139.25 L 91.5,138.5 L 92.25,137.75 L 93,137 L 93.75,136.25 L 94.5,135.5 L 95.25,134.75 L 96,134 L 96.75,133.25 L 97.5,132.5 L 98.25,131.75 L 99,131 L 99.75,130.25 L 100.5,129.5 L 101.25,128.75 L 102,128 L 102.75,127.25 L 103.5,126.5 L 104.25,125.75 L 105,125 L 105.75,124.25 L 106.5,123.5 L 107.25,122.75 L 108,122 L 108.75,121.25 L 109.5,120.5 L 110.25,119.75 L 111,119 L 111.75,118.25 L 112.5,117.5 L 113.25,116.75 L 114,116 L 114.75,115.25 L 115.5,114.5 L 116.25,113.75 L 117,113 L 117.75,112.25 L 118.5,111.5 L 119.25,110.75 L 120,110 L 120.75,109.25 L 121.5,108.5 L 122.25,107.75 L 123,107 L 123.75,106.25 L 124.5,105.5 L 125.25,104.75 L 126,104 L 126.75,103.25 L 127.5,102.5 L 128.25,101.75 L 129,101 L 129.75,100.25 L 130.5,99.5 L 131.25,98.75 L 132,98 L 132.75,97.25 L 133.5,96.5 L 134.25,95.75 L 135,95 L 135.75,94.25 L 136.5,93.5 L 137.25,92.75 L 138,92 L 138.75,91.25 L 139.5,90.5 L 140.25,89.75 L 141,89 L 141.75,88.25 L 142.5,87.5 L 143.25,86.75 L 144,86 L 144.75,85.25 L 145.5,84.5 L 146.25,83.75 L 147,83 L 147.75,82.25 L 148.5,81.5 L 149.25,80.75 L 150,80 L 150.75,79.25 L 151.5,78.5 L 152.25,77.75 L 153,77 L 153.75,76.25 L 154.5,75.5 L 155.25,74.75 L 156,74 L 156.75,73.25 L 157.5,72.5 L 158.25,71.75 L 159,71 L 159.75,70.25 L 160.5,69.5 L 161.25,68.75 L 162,68 L 162.75,67.25 L 163.5,66.5 L 164.25,65.75 L 165,65 L 165.75,64.25 L 166.5,63.5 L 167.25,62.75 L 168,62 L 168.75,61.25 L 169.5,60.5 L 170.25,59.75 L 171,59 L 171.75,58.25 L 172.5,57.5 L 173.25,56.75 L 174,56 L 174.75,55.25 L 175.5,54.5 L 176.25,53.75 L 177,53 L 177.75,52.25 L 178.5,51.5 L 179.25,50.75 L 180,50 L 180.75,49.25 L 181.5,48.5 L 182.25,47.75 L 183,47 L 183.75,46.25 L 184.5,45.5 L 185.25,44.75 L 186,44 L 186.75,43.25 L 187.5,42.5 L 188.25,41.75 L 189,41 L 189.75,40.25 L 190.5,39.5 L 191.25,38.75 L 192,38 L 192.75,37.25 L 193.5,36.5 L 194.25,35.75 L 195,35 L 195.75,34.25 L 196.5,33.5 L 197.25,32.75 L 198,32" fill="none" stroke="#c8324a" stroke-width="2" stroke-linejoin="round"/><text x="172.5" y="111.5" font-size="13" text-anchor="start" fill="#1f5f8b"><tspan font-style="italic">y</tspan> = 4 − <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">2</tspan></text><text x="201.6" y="38" font-size="13" text-anchor="start" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> + 2</text></svg>`,
+            choices: [
+                `$\\displaystyle\\int_{-2}^{1} (x^2 + x - 2)\\,dx$`,
+                `$\\displaystyle\\int_{-2}^{2} (2 - x - x^2)\\,dx$`,
+                `$\\displaystyle\\int_{-2}^{1} (2 - x - x^2)\\,dx$`,
+                `$\\displaystyle\\int_{-2}^{1} (6 - x - x^2)\\,dx$`,
+            ],
+            correct: 2,
+            solution: `I rutnätet skär kurvorna varandra i $(-2, 0)$ och $(1, 3)$, så gränserna är $a = -2$ och $b = 1$. Kontroll: $4 - (-2)^2 = 0 = -2 + 2$ och $4 - 1^2 = 3 = 1 + 2$.
+
+Mellan skärningspunkterna ligger parabeln överst, så parabeln är övre funktion och linjen undre. Parentesen runt den undre funktionen gör att båda dess termer byter tecken:
+
+$$
+(4 - x^2) - (x + 2) = 4 - x^2 - x - 2 = 2 - x - x^2
+$$
+
+$$
+A = \\int_{-2}^{1} (2 - x - x^2)\\,dx
+$$
+
+Alternativet med $x^2 + x - 2$ har övre och undre funktion i fel ordning och ger ett negativt värde. Alternativet med $6 - x - x^2$ saknar parentesen runt $x + 2$.
+
+**Svar:** $\\displaystyle\\int_{-2}^{1} (2 - x - x^2)\\,dx$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna arean av området mellan kurvan $y = e^x$ (övre) och linjen $y = x$ (undre) från $x = 0$ till $x = 1$. Ange svaret exakt och avrundat till två decimaler.`,
+            answer: { value: 1.22, unit: 'a.e.', tol: 0.01 },
+            solution: `Övre funktion är $e^x$ och undre $x$. En primitiv funktion till $e^x$ är $e^x$ och till $x$ är $\\dfrac{x^2}{2}$.
+
+$$
+A = \\int_0^1 \\big(e^x - x\\big)\\,dx = \\left[\\, e^x - \\frac{x^2}{2} \\,\\right]_0^1
+$$
+
+$$
+= \\left(e^1 - \\frac{1}{2}\\right) - \\left(e^0 - 0\\right) = e - \\frac{1}{2} - 1 = e - \\frac{3}{2} \\approx 1{,}22
+$$
+
+**Svar:** $A = e - \\dfrac{3}{2}$ a.e. $\\approx 1{,}22$ a.e.`,
+        },
+        {
+            level: 1,
+            question: `I intervallet $0 \\le x \\le \\dfrac{\\pi}{4}$ ligger kurvan $y = \\cos x$ ovanför kurvan $y = \\sin x$. Beräkna arean av området mellan kurvorna i det intervallet. Ange svaret exakt och avrundat till två decimaler.`,
+            answer: { value: 0.41, unit: 'a.e.', tol: 0.02 },
+            solution: `Övre funktion är $\\cos x$ och undre $\\sin x$. En primitiv funktion till $\\cos x$ är $\\sin x$, och en primitiv funktion till $\\sin x$ är $-\\cos x$. Därför är $\\sin x + \\cos x$ en primitiv funktion till $\\cos x - \\sin x$.
+
+$$
+A = \\int_0^{\\pi/4} (\\cos x - \\sin x)\\,dx = \\Big[\\, \\sin x + \\cos x \\,\\Big]_0^{\\pi/4}
+$$
+
+$$
+= \\left(\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}\\right) - (0 + 1) = \\sqrt{2} - 1 \\approx 0{,}41
+$$
+
+**Svar:** $A = \\sqrt{2} - 1$ a.e. $\\approx 0{,}41$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Beräkna arean av området som begränsas av parablerna $y = x^2 - 2x$ och $y = 4 - x^2$.`,
+            answer: { value: 9, unit: 'a.e.', tol: 0.01 },
+            solution: `**Skärningspunkter.** Vi sätter funktionsuttrycken lika:
+
+$$
+x^2 - 2x = 4 - x^2
+$$
+
+$$
+2x^2 - 2x - 4 = 0
+$$
+
+$$
+x^2 - x - 2 = 0 \\quad\\Leftrightarrow\\quad (x + 1)(x - 2) = 0
+$$
+
+Gränserna är alltså $x = -1$ och $x = 2$.
+
+**Vilken kurva ligger överst?** Vi prövar en punkt mellan gränserna, till exempel $x = 0$: $4 - 0^2 = 4$ och $0^2 - 2 \\cdot 0 = 0$. Parabeln $y = 4 - x^2$ är alltså övre funktion.
+
+**Arean.** Vi förenklar skillnaden först:
+
+$$
+(4 - x^2) - (x^2 - 2x) = 4 + 2x - 2x^2
+$$
+
+$$
+A = \\int_{-1}^{2} (4 + 2x - 2x^2)\\,dx = \\left[\\, 4x + x^2 - \\frac{2x^3}{3} \\,\\right]_{-1}^{2}
+$$
+
+$$
+= \\left(8 + 4 - \\frac{16}{3}\\right) - \\left(-4 + 1 + \\frac{2}{3}\\right) = \\frac{20}{3} - \\left(-\\frac{7}{3}\\right) = \\frac{27}{3} = 9
+$$
+
+**Svar:** $A = 9$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar parablerna $y = x^2$ och $y = \\dfrac{x^2}{4}$ samt linjen $y = 4$. Det skuggade området ligger där $x \\ge 0$. Beräkna dess area.
+
+<svg viewBox="36.4 7.2 216.8 212.4" width="317" height="310" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parablerna y = x² och y = x²/4 samt linjen y = 4 för x större än eller lika med noll. Området som de tre kurvorna innesluter är skuggat."><path d="M 60,200 L 60.34,200 L 60.68,199.99 L 61.02,199.97 L 61.36,199.95 L 61.7,199.91 L 62.04,199.88 L 62.38,199.83 L 62.72,199.78 L 63.06,199.72 L 63.4,199.66 L 63.74,199.59 L 64.08,199.51 L 64.42,199.43 L 64.76,199.33 L 65.1,199.24 L 65.44,199.13 L 65.78,199.02 L 66.12,198.9 L 66.46,198.77 L 66.8,198.64 L 67.14,198.5 L 67.48,198.35 L 67.82,198.2 L 68.16,198.04 L 68.5,197.88 L 68.84,197.7 L 69.18,197.52 L 69.52,197.33 L 69.86,197.14 L 70.2,196.94 L 70.54,196.73 L 70.88,196.52 L 71.22,196.3 L 71.56,196.07 L 71.9,195.84 L 72.24,195.59 L 72.58,195.35 L 72.92,195.09 L 73.26,194.83 L 73.6,194.56 L 73.94,194.28 L 74.28,194 L 74.62,193.71 L 74.96,193.42 L 75.3,193.12 L 75.64,192.81 L 75.98,192.49 L 76.32,192.17 L 76.66,191.84 L 77,191.5 L 77.34,191.16 L 77.68,190.81 L 78.02,190.45 L 78.36,190.09 L 78.7,189.72 L 79.04,189.34 L 79.38,188.95 L 79.72,188.56 L 80.06,188.16 L 80.4,187.76 L 80.74,187.35 L 81.08,186.93 L 81.42,186.51 L 81.76,186.07 L 82.1,185.63 L 82.44,185.19 L 82.78,184.74 L 83.12,184.28 L 83.46,183.81 L 83.8,183.34 L 84.14,182.86 L 84.48,182.37 L 84.82,181.88 L 85.16,181.38 L 85.5,180.88 L 85.84,180.36 L 86.18,179.84 L 86.52,179.31 L 86.86,178.78 L 87.2,178.24 L 87.54,177.69 L 87.88,177.14 L 88.22,176.58 L 88.56,176.01 L 88.9,175.44 L 89.24,174.85 L 89.58,174.27 L 89.92,173.67 L 90.26,173.07 L 90.6,172.46 L 90.94,171.84 L 91.28,171.22 L 91.62,170.59 L 91.96,169.96 L 92.3,169.31 L 92.64,168.67 L 92.98,168.01 L 93.32,167.35 L 93.66,166.68 L 94,166 L 94.34,165.32 L 94.68,164.63 L 95.02,163.93 L 95.36,163.23 L 95.7,162.51 L 96.04,161.8 L 96.38,161.07 L 96.72,160.34 L 97.06,159.6 L 97.4,158.86 L 97.74,158.11 L 98.08,157.35 L 98.42,156.59 L 98.76,155.81 L 99.1,155.04 L 99.44,154.25 L 99.78,153.46 L 100.12,152.66 L 100.46,151.85 L 100.8,151.04 L 101.14,150.22 L 101.48,149.39 L 101.82,148.56 L 102.16,147.72 L 102.5,146.88 L 102.84,146.02 L 103.18,145.16 L 103.52,144.29 L 103.86,143.42 L 104.2,142.54 L 104.54,141.65 L 104.88,140.76 L 105.22,139.86 L 105.56,138.95 L 105.9,138.03 L 106.24,137.11 L 106.58,136.19 L 106.92,135.25 L 107.26,134.31 L 107.6,133.36 L 107.94,132.4 L 108.28,131.44 L 108.62,130.47 L 108.96,129.5 L 109.3,128.51 L 109.64,127.53 L 109.98,126.53 L 110.32,125.53 L 110.66,124.52 L 111,123.5 L 111.34,122.48 L 111.68,121.45 L 112.02,120.41 L 112.36,119.37 L 112.7,118.31 L 113.04,117.26 L 113.38,116.19 L 113.72,115.12 L 114.06,114.04 L 114.4,112.96 L 114.74,111.87 L 115.08,110.77 L 115.42,109.67 L 115.76,108.55 L 116.1,107.44 L 116.44,106.31 L 116.78,105.18 L 117.12,104.04 L 117.46,102.89 L 117.8,101.74 L 118.14,100.58 L 118.48,99.41 L 118.82,98.24 L 119.16,97.06 L 119.5,95.88 L 119.84,94.68 L 120.18,93.48 L 120.52,92.27 L 120.86,91.06 L 121.2,89.84 L 121.54,88.61 L 121.88,87.38 L 122.22,86.14 L 122.56,84.89 L 122.9,83.63 L 123.24,82.37 L 123.58,81.11 L 123.92,79.83 L 124.26,78.55 L 124.6,77.26 L 124.94,75.96 L 125.28,74.66 L 125.62,73.35 L 125.96,72.04 L 126.3,70.72 L 126.64,69.39 L 126.98,68.05 L 127.32,66.71 L 127.66,65.36 L 128,64 L 128,166 L 127.66,166.34 L 127.32,166.68 L 126.98,167.01 L 126.64,167.35 L 126.3,167.68 L 125.96,168.01 L 125.62,168.34 L 125.28,168.67 L 124.94,168.99 L 124.6,169.31 L 124.26,169.64 L 123.92,169.96 L 123.58,170.28 L 123.24,170.59 L 122.9,170.91 L 122.56,171.22 L 122.22,171.53 L 121.88,171.84 L 121.54,172.15 L 121.2,172.46 L 120.86,172.77 L 120.52,173.07 L 120.18,173.37 L 119.84,173.67 L 119.5,173.97 L 119.16,174.27 L 118.82,174.56 L 118.48,174.85 L 118.14,175.15 L 117.8,175.44 L 117.46,175.72 L 117.12,176.01 L 116.78,176.29 L 116.44,176.58 L 116.1,176.86 L 115.76,177.14 L 115.42,177.42 L 115.08,177.69 L 114.74,177.97 L 114.4,178.24 L 114.06,178.51 L 113.72,178.78 L 113.38,179.05 L 113.04,179.31 L 112.7,179.58 L 112.36,179.84 L 112.02,180.1 L 111.68,180.36 L 111.34,180.62 L 111,180.88 L 110.66,181.13 L 110.32,181.38 L 109.98,181.63 L 109.64,181.88 L 109.3,182.13 L 108.96,182.37 L 108.62,182.62 L 108.28,182.86 L 107.94,183.1 L 107.6,183.34 L 107.26,183.58 L 106.92,183.81 L 106.58,184.05 L 106.24,184.28 L 105.9,184.51 L 105.56,184.74 L 105.22,184.96 L 104.88,185.19 L 104.54,185.41 L 104.2,185.63 L 103.86,185.86 L 103.52,186.07 L 103.18,186.29 L 102.84,186.51 L 102.5,186.72 L 102.16,186.93 L 101.82,187.14 L 101.48,187.35 L 101.14,187.56 L 100.8,187.76 L 100.46,187.96 L 100.12,188.16 L 99.78,188.36 L 99.44,188.56 L 99.1,188.76 L 98.76,188.95 L 98.42,189.15 L 98.08,189.34 L 97.74,189.53 L 97.4,189.72 L 97.06,189.9 L 96.72,190.09 L 96.38,190.27 L 96.04,190.45 L 95.7,190.63 L 95.36,190.81 L 95.02,190.98 L 94.68,191.16 L 94.34,191.33 L 94,191.5 L 93.66,191.67 L 93.32,191.84 L 92.98,192 L 92.64,192.17 L 92.3,192.33 L 91.96,192.49 L 91.62,192.65 L 91.28,192.81 L 90.94,192.96 L 90.6,193.12 L 90.26,193.27 L 89.92,193.42 L 89.58,193.57 L 89.24,193.71 L 88.9,193.86 L 88.56,194 L 88.22,194.14 L 87.88,194.28 L 87.54,194.42 L 87.2,194.56 L 86.86,194.7 L 86.52,194.83 L 86.18,194.96 L 85.84,195.09 L 85.5,195.22 L 85.16,195.35 L 84.82,195.47 L 84.48,195.59 L 84.14,195.72 L 83.8,195.84 L 83.46,195.95 L 83.12,196.07 L 82.78,196.18 L 82.44,196.3 L 82.1,196.41 L 81.76,196.52 L 81.42,196.63 L 81.08,196.73 L 80.74,196.84 L 80.4,196.94 L 80.06,197.04 L 79.72,197.14 L 79.38,197.24 L 79.04,197.33 L 78.7,197.43 L 78.36,197.52 L 78.02,197.61 L 77.68,197.7 L 77.34,197.79 L 77,197.88 L 76.66,197.96 L 76.32,198.04 L 75.98,198.12 L 75.64,198.2 L 75.3,198.28 L 74.96,198.35 L 74.62,198.43 L 74.28,198.5 L 73.94,198.57 L 73.6,198.64 L 73.26,198.71 L 72.92,198.77 L 72.58,198.84 L 72.24,198.9 L 71.9,198.96 L 71.56,199.02 L 71.22,199.07 L 70.88,199.13 L 70.54,199.18 L 70.2,199.24 L 69.86,199.29 L 69.52,199.33 L 69.18,199.38 L 68.84,199.43 L 68.5,199.47 L 68.16,199.51 L 67.82,199.55 L 67.48,199.59 L 67.14,199.63 L 66.8,199.66 L 66.46,199.69 L 66.12,199.72 L 65.78,199.75 L 65.44,199.78 L 65.1,199.81 L 64.76,199.83 L 64.42,199.86 L 64.08,199.88 L 63.74,199.9 L 63.4,199.91 L 63.06,199.93 L 62.72,199.95 L 62.38,199.96 L 62.04,199.97 L 61.7,199.98 L 61.36,199.99 L 61.02,199.99 L 60.68,200 L 60.34,200 L 60,200 Z" fill="#7fb8d6" fill-opacity="0.38" stroke="none"/><path d="M 128,64 L 128.34,64 L 128.68,64 L 129.02,64 L 129.36,64 L 129.7,64 L 130.04,64 L 130.38,64 L 130.72,64 L 131.06,64 L 131.4,64 L 131.74,64 L 132.08,64 L 132.42,64 L 132.76,64 L 133.1,64 L 133.44,64 L 133.78,64 L 134.12,64 L 134.46,64 L 134.8,64 L 135.14,64 L 135.48,64 L 135.82,64 L 136.16,64 L 136.5,64 L 136.84,64 L 137.18,64 L 137.52,64 L 137.86,64 L 138.2,64 L 138.54,64 L 138.88,64 L 139.22,64 L 139.56,64 L 139.9,64 L 140.24,64 L 140.58,64 L 140.92,64 L 141.26,64 L 141.6,64 L 141.94,64 L 142.28,64 L 142.62,64 L 142.96,64 L 143.3,64 L 143.64,64 L 143.98,64 L 144.32,64 L 144.66,64 L 145,64 L 145.34,64 L 145.68,64 L 146.02,64 L 146.36,64 L 146.7,64 L 147.04,64 L 147.38,64 L 147.72,64 L 148.06,64 L 148.4,64 L 148.74,64 L 149.08,64 L 149.42,64 L 149.76,64 L 150.1,64 L 150.44,64 L 150.78,64 L 151.12,64 L 151.46,64 L 151.8,64 L 152.14,64 L 152.48,64 L 152.82,64 L 153.16,64 L 153.5,64 L 153.84,64 L 154.18,64 L 154.52,64 L 154.86,64 L 155.2,64 L 155.54,64 L 155.88,64 L 156.22,64 L 156.56,64 L 156.9,64 L 157.24,64 L 157.58,64 L 157.92,64 L 158.26,64 L 158.6,64 L 158.94,64 L 159.28,64 L 159.62,64 L 159.96,64 L 160.3,64 L 160.64,64 L 160.98,64 L 161.32,64 L 161.66,64 L 162,64 L 162.34,64 L 162.68,64 L 163.02,64 L 163.36,64 L 163.7,64 L 164.04,64 L 164.38,64 L 164.72,64 L 165.06,64 L 165.4,64 L 165.74,64 L 166.08,64 L 166.42,64 L 166.76,64 L 167.1,64 L 167.44,64 L 167.78,64 L 168.12,64 L 168.46,64 L 168.8,64 L 169.14,64 L 169.48,64 L 169.82,64 L 170.16,64 L 170.5,64 L 170.84,64 L 171.18,64 L 171.52,64 L 171.86,64 L 172.2,64 L 172.54,64 L 172.88,64 L 173.22,64 L 173.56,64 L 173.9,64 L 174.24,64 L 174.58,64 L 174.92,64 L 175.26,64 L 175.6,64 L 175.94,64 L 176.28,64 L 176.62,64 L 176.96,64 L 177.3,64 L 177.64,64 L 177.98,64 L 178.32,64 L 178.66,64 L 179,64 L 179.34,64 L 179.68,64 L 180.02,64 L 180.36,64 L 180.7,64 L 181.04,64 L 181.38,64 L 181.72,64 L 182.06,64 L 182.4,64 L 182.74,64 L 183.08,64 L 183.42,64 L 183.76,64 L 184.1,64 L 184.44,64 L 184.78,64 L 185.12,64 L 185.46,64 L 185.8,64 L 186.14,64 L 186.48,64 L 186.82,64 L 187.16,64 L 187.5,64 L 187.84,64 L 188.18,64 L 188.52,64 L 188.86,64 L 189.2,64 L 189.54,64 L 189.88,64 L 190.22,64 L 190.56,64 L 190.9,64 L 191.24,64 L 191.58,64 L 191.92,64 L 192.26,64 L 192.6,64 L 192.94,64 L 193.28,64 L 193.62,64 L 193.96,64 L 194.3,64 L 194.64,64 L 194.98,64 L 195.32,64 L 195.66,64 L 196,64 L 196,64 L 195.66,64.68 L 195.32,65.36 L 194.98,66.03 L 194.64,66.71 L 194.3,67.38 L 193.96,68.05 L 193.62,68.72 L 193.28,69.39 L 192.94,70.05 L 192.6,70.72 L 192.26,71.38 L 191.92,72.04 L 191.58,72.7 L 191.24,73.35 L 190.9,74.01 L 190.56,74.66 L 190.22,75.31 L 189.88,75.96 L 189.54,76.61 L 189.2,77.26 L 188.86,77.91 L 188.52,78.55 L 188.18,79.19 L 187.84,79.83 L 187.5,80.47 L 187.16,81.11 L 186.82,81.74 L 186.48,82.37 L 186.14,83.01 L 185.8,83.63 L 185.46,84.26 L 185.12,84.89 L 184.78,85.51 L 184.44,86.14 L 184.1,86.76 L 183.76,87.38 L 183.42,88 L 183.08,88.61 L 182.74,89.23 L 182.4,89.84 L 182.06,90.45 L 181.72,91.06 L 181.38,91.67 L 181.04,92.27 L 180.7,92.88 L 180.36,93.48 L 180.02,94.08 L 179.68,94.68 L 179.34,95.28 L 179,95.88 L 178.66,96.47 L 178.32,97.06 L 177.98,97.65 L 177.64,98.24 L 177.3,98.83 L 176.96,99.41 L 176.62,100 L 176.28,100.58 L 175.94,101.16 L 175.6,101.74 L 175.26,102.32 L 174.92,102.89 L 174.58,103.47 L 174.24,104.04 L 173.9,104.61 L 173.56,105.18 L 173.22,105.74 L 172.88,106.31 L 172.54,106.87 L 172.2,107.44 L 171.86,108 L 171.52,108.55 L 171.18,109.11 L 170.84,109.67 L 170.5,110.22 L 170.16,110.77 L 169.82,111.32 L 169.48,111.87 L 169.14,112.42 L 168.8,112.96 L 168.46,113.5 L 168.12,114.04 L 167.78,114.58 L 167.44,115.12 L 167.1,115.66 L 166.76,116.19 L 166.42,116.73 L 166.08,117.26 L 165.74,117.79 L 165.4,118.31 L 165.06,118.84 L 164.72,119.37 L 164.38,119.89 L 164.04,120.41 L 163.7,120.93 L 163.36,121.45 L 163.02,121.96 L 162.68,122.48 L 162.34,122.99 L 162,123.5 L 161.66,124.01 L 161.32,124.52 L 160.98,125.02 L 160.64,125.53 L 160.3,126.03 L 159.96,126.53 L 159.62,127.03 L 159.28,127.53 L 158.94,128.02 L 158.6,128.51 L 158.26,129.01 L 157.92,129.5 L 157.58,129.99 L 157.24,130.47 L 156.9,130.96 L 156.56,131.44 L 156.22,131.92 L 155.88,132.4 L 155.54,132.88 L 155.2,133.36 L 154.86,133.84 L 154.52,134.31 L 154.18,134.78 L 153.84,135.25 L 153.5,135.72 L 153.16,136.19 L 152.82,136.65 L 152.48,137.11 L 152.14,137.58 L 151.8,138.03 L 151.46,138.49 L 151.12,138.95 L 150.78,139.4 L 150.44,139.86 L 150.1,140.31 L 149.76,140.76 L 149.42,141.21 L 149.08,141.65 L 148.74,142.1 L 148.4,142.54 L 148.06,142.98 L 147.72,143.42 L 147.38,143.86 L 147.04,144.29 L 146.7,144.73 L 146.36,145.16 L 146.02,145.59 L 145.68,146.02 L 145.34,146.45 L 145,146.88 L 144.66,147.3 L 144.32,147.72 L 143.98,148.14 L 143.64,148.56 L 143.3,148.98 L 142.96,149.39 L 142.62,149.81 L 142.28,150.22 L 141.94,150.63 L 141.6,151.04 L 141.26,151.45 L 140.92,151.85 L 140.58,152.26 L 140.24,152.66 L 139.9,153.06 L 139.56,153.46 L 139.22,153.85 L 138.88,154.25 L 138.54,154.64 L 138.2,155.04 L 137.86,155.43 L 137.52,155.81 L 137.18,156.2 L 136.84,156.59 L 136.5,156.97 L 136.16,157.35 L 135.82,157.73 L 135.48,158.11 L 135.14,158.49 L 134.8,158.86 L 134.46,159.23 L 134.12,159.6 L 133.78,159.97 L 133.44,160.34 L 133.1,160.71 L 132.76,161.07 L 132.42,161.44 L 132.08,161.8 L 131.74,162.16 L 131.4,162.51 L 131.06,162.87 L 130.72,163.23 L 130.38,163.58 L 130.04,163.93 L 129.7,164.28 L 129.36,164.63 L 129.02,164.97 L 128.68,165.32 L 128.34,165.66 L 128,166 Z" fill="#7fb8d6" fill-opacity="0.38" stroke="none"/><line x1="40.4" y1="200" x2="233.2" y2="200" stroke="#0f1620" stroke-width="1.2"/><polygon points="237.2,200 229.2,196.2 229.2,203.8" fill="#0f1620"/><line x1="60" y1="219.6" x2="60" y2="13.2" stroke="#0f1620" stroke-width="1.2"/><polygon points="60,9.2 56.2,17.2 63.8,17.2" fill="#0f1620"/><text x="235.2" y="193" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="68" y="17.2" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="94" y1="197" x2="94" y2="203" stroke="#0f1620" stroke-width="1.1"/><text x="94" y="216" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="128" y1="197" x2="128" y2="203" stroke="#0f1620" stroke-width="1.1"/><text x="128" y="216" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="162" y1="197" x2="162" y2="203" stroke="#0f1620" stroke-width="1.1"/><text x="162" y="216" font-size="12" text-anchor="middle" fill="#0f1620">3</text><line x1="196" y1="197" x2="196" y2="203" stroke="#0f1620" stroke-width="1.1"/><text x="196" y="216" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="57" y1="166" x2="63" y2="166" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="170" font-size="12" text-anchor="end" fill="#0f1620">1</text><line x1="57" y1="132" x2="63" y2="132" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="136" font-size="12" text-anchor="end" fill="#0f1620">2</text><line x1="57" y1="98" x2="63" y2="98" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="102" font-size="12" text-anchor="end" fill="#0f1620">3</text><line x1="57" y1="64" x2="63" y2="64" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="68" font-size="12" text-anchor="end" fill="#0f1620">4</text><path d="M 60,200 L 60.33,200 L 60.65,199.99 L 60.98,199.97 L 61.3,199.95 L 61.63,199.92 L 61.95,199.89 L 62.28,199.85 L 62.61,199.8 L 62.93,199.75 L 63.26,199.69 L 63.58,199.62 L 63.91,199.55 L 64.24,199.47 L 64.56,199.39 L 64.89,199.3 L 65.21,199.2 L 65.54,199.1 L 65.86,198.99 L 66.19,198.87 L 66.52,198.75 L 66.84,198.62 L 67.17,198.49 L 67.49,198.35 L 67.82,198.2 L 68.15,198.05 L 68.47,197.89 L 68.8,197.72 L 69.12,197.55 L 69.45,197.37 L 69.78,197.19 L 70.1,197 L 70.43,196.8 L 70.75,196.6 L 71.08,196.39 L 71.4,196.17 L 71.73,195.95 L 72.06,195.73 L 72.38,195.49 L 72.71,195.25 L 73.03,195 L 73.36,194.75 L 73.69,194.49 L 74.01,194.23 L 74.34,193.95 L 74.66,193.68 L 74.99,193.39 L 75.31,193.1 L 75.64,192.81 L 75.97,192.5 L 76.29,192.19 L 76.62,191.88 L 76.94,191.56 L 77.27,191.23 L 77.59,190.89 L 77.92,190.55 L 78.25,190.21 L 78.57,189.85 L 78.9,189.5 L 79.22,189.13 L 79.55,188.76 L 79.88,188.38 L 80.2,188 L 80.53,187.61 L 80.85,187.21 L 81.18,186.81 L 81.5,186.4 L 81.83,185.98 L 82.16,185.56 L 82.48,185.13 L 82.81,184.7 L 83.13,184.26 L 83.46,183.81 L 83.79,183.36 L 84.11,182.9 L 84.44,182.44 L 84.76,181.96 L 85.09,181.49 L 85.41,181 L 85.74,180.51 L 86.07,180.02 L 86.39,179.51 L 86.72,179 L 87.04,178.49 L 87.37,177.97 L 87.7,177.44 L 88.02,176.91 L 88.35,176.37 L 88.67,175.82 L 89,175.27 L 89.33,174.71 L 89.65,174.14 L 89.98,173.57 L 90.3,172.99 L 90.63,172.41 L 90.95,171.82 L 91.28,171.22 L 91.61,170.62 L 91.93,170.01 L 92.26,169.4 L 92.58,168.77 L 92.91,168.15 L 93.23,167.51 L 93.56,166.87 L 93.89,166.23 L 94.21,165.57 L 94.54,164.91 L 94.86,164.25 L 95.19,163.58 L 95.52,162.9 L 95.84,162.22 L 96.17,161.53 L 96.49,160.83 L 96.82,160.13 L 97.15,159.42 L 97.47,158.7 L 97.8,157.98 L 98.12,157.26 L 98.45,156.52 L 98.77,155.78 L 99.1,155.04 L 99.43,154.28 L 99.75,153.52 L 100.08,152.76 L 100.4,151.99 L 100.73,151.21 L 101.05,150.43 L 101.38,149.64 L 101.71,148.84 L 102.03,148.04 L 102.36,147.23 L 102.68,146.41 L 103.01,145.59 L 103.34,144.76 L 103.66,143.93 L 103.99,143.09 L 104.31,142.24 L 104.64,141.39 L 104.97,140.53 L 105.29,139.67 L 105.62,138.8 L 105.94,137.92 L 106.27,137.04 L 106.59,136.15 L 106.92,135.25 L 107.25,134.35 L 107.57,133.44 L 107.9,132.52 L 108.22,131.6 L 108.55,130.68 L 108.88,129.74 L 109.2,128.8 L 109.53,127.86 L 109.85,126.9 L 110.18,125.95 L 110.5,124.98 L 110.83,124.01 L 111.16,123.03 L 111.48,122.05 L 111.81,121.06 L 112.13,120.06 L 112.46,119.06 L 112.78,118.05 L 113.11,117.04 L 113.44,116.02 L 113.76,114.99 L 114.09,113.95 L 114.41,112.91 L 114.74,111.87 L 115.07,110.82 L 115.39,109.76 L 115.72,108.69 L 116.04,107.62 L 116.37,106.54 L 116.69,105.46 L 117.02,104.37 L 117.35,103.28 L 117.67,102.17 L 118,101.06 L 118.32,99.95 L 118.65,98.83 L 118.98,97.7 L 119.3,96.57 L 119.63,95.43 L 119.95,94.28 L 120.28,93.13 L 120.6,91.97 L 120.93,90.81 L 121.26,89.64 L 121.58,88.46 L 121.91,87.28 L 122.23,86.09 L 122.56,84.89 L 122.89,83.69 L 123.21,82.48 L 123.54,81.26 L 123.86,80.04 L 124.19,78.82 L 124.52,77.58 L 124.84,76.34 L 125.17,75.1 L 125.49,73.85 L 125.82,72.59 L 126.14,71.32 L 126.47,70.05 L 126.8,68.77 L 127.12,67.49 L 127.45,66.2 L 127.77,64.91 L 128.1,63.6 L 128.43,62.29 L 128.75,60.98 L 129.08,59.66 L 129.4,58.33 L 129.73,57 L 130.05,55.66 L 130.38,54.31 L 130.71,52.96 L 131.03,51.6 L 131.36,50.24 L 131.68,48.87 L 132.01,47.49 L 132.33,46.11 L 132.66,44.72 L 132.99,43.32 L 133.31,41.92 L 133.64,40.51 L 133.96,39.1 L 134.29,37.68 L 134.62,36.25 L 134.94,34.82 L 135.27,33.38 L 135.59,31.93 L 135.92,30.48 L 136.25,29.02 L 136.57,27.56 L 136.9,26.09 L 137.22,24.61 L 137.55,23.13 L 137.87,21.64 L 138.2,20.14" fill="none" stroke="#1f5f8b" stroke-width="2" stroke-linejoin="round"/><path d="M 60,200 L 60.65,200 L 61.3,199.99 L 61.95,199.97 L 62.61,199.95 L 63.26,199.92 L 63.91,199.89 L 64.56,199.85 L 65.21,199.8 L 65.86,199.75 L 66.52,199.69 L 67.17,199.62 L 67.82,199.55 L 68.47,199.47 L 69.12,199.39 L 69.78,199.3 L 70.43,199.2 L 71.08,199.1 L 71.73,198.99 L 72.38,198.87 L 73.03,198.75 L 73.69,198.62 L 74.34,198.49 L 74.99,198.35 L 75.64,198.2 L 76.29,198.05 L 76.94,197.89 L 77.59,197.72 L 78.25,197.55 L 78.9,197.37 L 79.55,197.19 L 80.2,197 L 80.85,196.8 L 81.5,196.6 L 82.16,196.39 L 82.81,196.17 L 83.46,195.95 L 84.11,195.73 L 84.76,195.49 L 85.41,195.25 L 86.07,195 L 86.72,194.75 L 87.37,194.49 L 88.02,194.23 L 88.67,193.95 L 89.33,193.68 L 89.98,193.39 L 90.63,193.1 L 91.28,192.81 L 91.93,192.5 L 92.58,192.19 L 93.23,191.88 L 93.89,191.56 L 94.54,191.23 L 95.19,190.89 L 95.84,190.55 L 96.49,190.21 L 97.15,189.85 L 97.8,189.5 L 98.45,189.13 L 99.1,188.76 L 99.75,188.38 L 100.4,188 L 101.05,187.61 L 101.71,187.21 L 102.36,186.81 L 103.01,186.4 L 103.66,185.98 L 104.31,185.56 L 104.97,185.13 L 105.62,184.7 L 106.27,184.26 L 106.92,183.81 L 107.57,183.36 L 108.22,182.9 L 108.88,182.44 L 109.53,181.96 L 110.18,181.49 L 110.83,181 L 111.48,180.51 L 112.13,180.02 L 112.78,179.51 L 113.44,179 L 114.09,178.49 L 114.74,177.97 L 115.39,177.44 L 116.04,176.91 L 116.69,176.37 L 117.35,175.82 L 118,175.27 L 118.65,174.71 L 119.3,174.14 L 119.95,173.57 L 120.6,172.99 L 121.26,172.41 L 121.91,171.82 L 122.56,171.22 L 123.21,170.62 L 123.86,170.01 L 124.52,169.4 L 125.17,168.77 L 125.82,168.15 L 126.47,167.51 L 127.12,166.87 L 127.77,166.23 L 128.43,165.57 L 129.08,164.91 L 129.73,164.25 L 130.38,163.58 L 131.03,162.9 L 131.68,162.22 L 132.33,161.53 L 132.99,160.83 L 133.64,160.13 L 134.29,159.42 L 134.94,158.7 L 135.59,157.98 L 136.25,157.26 L 136.9,156.52 L 137.55,155.78 L 138.2,155.04 L 138.85,154.28 L 139.5,153.52 L 140.16,152.76 L 140.81,151.99 L 141.46,151.21 L 142.11,150.43 L 142.76,149.64 L 143.41,148.84 L 144.06,148.04 L 144.72,147.23 L 145.37,146.41 L 146.02,145.59 L 146.67,144.76 L 147.32,143.93 L 147.97,143.09 L 148.63,142.24 L 149.28,141.39 L 149.93,140.53 L 150.58,139.67 L 151.23,138.8 L 151.88,137.92 L 152.54,137.04 L 153.19,136.15 L 153.84,135.25 L 154.49,134.35 L 155.14,133.44 L 155.8,132.52 L 156.45,131.6 L 157.1,130.68 L 157.75,129.74 L 158.4,128.8 L 159.05,127.86 L 159.7,126.9 L 160.36,125.95 L 161.01,124.98 L 161.66,124.01 L 162.31,123.03 L 162.96,122.05 L 163.62,121.06 L 164.27,120.06 L 164.92,119.06 L 165.57,118.05 L 166.22,117.04 L 166.87,116.02 L 167.52,114.99 L 168.18,113.95 L 168.83,112.91 L 169.48,111.87 L 170.13,110.82 L 170.78,109.76 L 171.43,108.69 L 172.09,107.62 L 172.74,106.54 L 173.39,105.46 L 174.04,104.37 L 174.69,103.28 L 175.34,102.17 L 176,101.06 L 176.65,99.95 L 177.3,98.83 L 177.95,97.7 L 178.6,96.57 L 179.25,95.43 L 179.91,94.28 L 180.56,93.13 L 181.21,91.97 L 181.86,90.81 L 182.51,89.64 L 183.17,88.46 L 183.82,87.28 L 184.47,86.09 L 185.12,84.89 L 185.77,83.69 L 186.42,82.48 L 187.07,81.26 L 187.73,80.04 L 188.38,78.82 L 189.03,77.58 L 189.68,76.34 L 190.33,75.1 L 190.98,73.85 L 191.64,72.59 L 192.29,71.32 L 192.94,70.05 L 193.59,68.77 L 194.24,67.49 L 194.89,66.2 L 195.55,64.91 L 196.2,63.6 L 196.85,62.29 L 197.5,60.98 L 198.15,59.66 L 198.8,58.33 L 199.46,57 L 200.11,55.66 L 200.76,54.31 L 201.41,52.96 L 202.06,51.6 L 202.72,50.24 L 203.37,48.87 L 204.02,47.49 L 204.67,46.11 L 205.32,44.72 L 205.97,43.32 L 206.63,41.92 L 207.28,40.51 L 207.93,39.1 L 208.58,37.68 L 209.23,36.25 L 209.88,34.82 L 210.53,33.38 L 211.19,31.93 L 211.84,30.48 L 212.49,29.02 L 213.14,27.56 L 213.79,26.09 L 214.44,24.61 L 215.1,23.13 L 215.75,21.64 L 216.4,20.14" fill="none" stroke="#c8324a" stroke-width="2" stroke-linejoin="round"/><path d="M 60,64 L 60.68,64 L 61.36,64 L 62.04,64 L 62.72,64 L 63.4,64 L 64.08,64 L 64.76,64 L 65.44,64 L 66.12,64 L 66.8,64 L 67.48,64 L 68.16,64 L 68.84,64 L 69.52,64 L 70.2,64 L 70.88,64 L 71.56,64 L 72.24,64 L 72.92,64 L 73.6,64 L 74.28,64 L 74.96,64 L 75.64,64 L 76.32,64 L 77,64 L 77.68,64 L 78.36,64 L 79.04,64 L 79.72,64 L 80.4,64 L 81.08,64 L 81.76,64 L 82.44,64 L 83.12,64 L 83.8,64 L 84.48,64 L 85.16,64 L 85.84,64 L 86.52,64 L 87.2,64 L 87.88,64 L 88.56,64 L 89.24,64 L 89.92,64 L 90.6,64 L 91.28,64 L 91.96,64 L 92.64,64 L 93.32,64 L 94,64 L 94.68,64 L 95.36,64 L 96.04,64 L 96.72,64 L 97.4,64 L 98.08,64 L 98.76,64 L 99.44,64 L 100.12,64 L 100.8,64 L 101.48,64 L 102.16,64 L 102.84,64 L 103.52,64 L 104.2,64 L 104.88,64 L 105.56,64 L 106.24,64 L 106.92,64 L 107.6,64 L 108.28,64 L 108.96,64 L 109.64,64 L 110.32,64 L 111,64 L 111.68,64 L 112.36,64 L 113.04,64 L 113.72,64 L 114.4,64 L 115.08,64 L 115.76,64 L 116.44,64 L 117.12,64 L 117.8,64 L 118.48,64 L 119.16,64 L 119.84,64 L 120.52,64 L 121.2,64 L 121.88,64 L 122.56,64 L 123.24,64 L 123.92,64 L 124.6,64 L 125.28,64 L 125.96,64 L 126.64,64 L 127.32,64 L 128,64 L 128.68,64 L 129.36,64 L 130.04,64 L 130.72,64 L 131.4,64 L 132.08,64 L 132.76,64 L 133.44,64 L 134.12,64 L 134.8,64 L 135.48,64 L 136.16,64 L 136.84,64 L 137.52,64 L 138.2,64 L 138.88,64 L 139.56,64 L 140.24,64 L 140.92,64 L 141.6,64 L 142.28,64 L 142.96,64 L 143.64,64 L 144.32,64 L 145,64 L 145.68,64 L 146.36,64 L 147.04,64 L 147.72,64 L 148.4,64 L 149.08,64 L 149.76,64 L 150.44,64 L 151.12,64 L 151.8,64 L 152.48,64 L 153.16,64 L 153.84,64 L 154.52,64 L 155.2,64 L 155.88,64 L 156.56,64 L 157.24,64 L 157.92,64 L 158.6,64 L 159.28,64 L 159.96,64 L 160.64,64 L 161.32,64 L 162,64 L 162.68,64 L 163.36,64 L 164.04,64 L 164.72,64 L 165.4,64 L 166.08,64 L 166.76,64 L 167.44,64 L 168.12,64 L 168.8,64 L 169.48,64 L 170.16,64 L 170.84,64 L 171.52,64 L 172.2,64 L 172.88,64 L 173.56,64 L 174.24,64 L 174.92,64 L 175.6,64 L 176.28,64 L 176.96,64 L 177.64,64 L 178.32,64 L 179,64 L 179.68,64 L 180.36,64 L 181.04,64 L 181.72,64 L 182.4,64 L 183.08,64 L 183.76,64 L 184.44,64 L 185.12,64 L 185.8,64 L 186.48,64 L 187.16,64 L 187.84,64 L 188.52,64 L 189.2,64 L 189.88,64 L 190.56,64 L 191.24,64 L 191.92,64 L 192.6,64 L 193.28,64 L 193.96,64 L 194.64,64 L 195.32,64 L 196,64 L 196.68,64 L 197.36,64 L 198.04,64 L 198.72,64 L 199.4,64 L 200.08,64 L 200.76,64 L 201.44,64 L 202.12,64 L 202.8,64 L 203.48,64 L 204.16,64 L 204.84,64 L 205.52,64 L 206.2,64 L 206.88,64 L 207.56,64 L 208.24,64 L 208.92,64 L 209.6,64 L 210.28,64 L 210.96,64 L 211.64,64 L 212.32,64 L 213,64 L 213.68,64 L 214.36,64 L 215.04,64 L 215.72,64 L 216.4,64 L 217.08,64 L 217.76,64 L 218.44,64 L 219.12,64 L 219.8,64 L 220.48,64 L 221.16,64 L 221.84,64 L 222.52,64 L 223.2,64" fill="none" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><text x="126.3" y="45.3" font-size="13" text-anchor="end" fill="#1f5f8b"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">2</tspan></text><text x="217.08" y="53.8" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan> = 4</text><text x="155.2" y="160.9" font-size="13" text-anchor="start" fill="#c8324a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">2</tspan>/4</text></svg>`,
+            answer: { value: 5.33, unit: 'a.e.', tol: 0.01 },
+            solution: `Området begränsas av tre kurvor, och den övre funktionen byter på vägen. Vi bestämmer var det sker.
+
+- $y = x^2$ och $y = 4$ skär varandra där $x^2 = 4$, alltså $x = 2$ (vi har $x \\ge 0$).
+- $y = \\dfrac{x^2}{4}$ och $y = 4$ skär varandra där $x^2 = 16$, alltså $x = 4$.
+- De två parablerna möts i origo.
+
+Mellan $x = 0$ och $x = 2$ är $y = x^2$ övre och $y = \\dfrac{x^2}{4}$ undre funktion. Mellan $x = 2$ och $x = 4$ är $y = 4$ övre och $y = \\dfrac{x^2}{4}$ undre funktion. Arean delas därför upp i två integraler:
+
+$$
+A = \\int_0^2 \\left(x^2 - \\frac{x^2}{4}\\right) dx + \\int_2^4 \\left(4 - \\frac{x^2}{4}\\right) dx = \\int_0^2 \\frac{3x^2}{4}\\,dx + \\int_2^4 \\left(4 - \\frac{x^2}{4}\\right) dx
+$$
+
+Vi beräknar en integral i taget:
+
+$$
+\\int_0^2 \\frac{3x^2}{4}\\,dx = \\left[\\, \\frac{x^3}{4} \\,\\right]_0^2 = \\frac{8}{4} - 0 = 2
+$$
+
+$$
+\\int_2^4 \\left(4 - \\frac{x^2}{4}\\right) dx = \\left[\\, 4x - \\frac{x^3}{12} \\,\\right]_2^4 = \\left(16 - \\frac{64}{12}\\right) - \\left(8 - \\frac{8}{12}\\right) = 8 - \\frac{56}{12} = \\frac{10}{3}
+$$
+
+$$
+A = 2 + \\frac{10}{3} = \\frac{16}{3} \\approx 5{,}33
+$$
+
+**Svar:** $A = \\dfrac{16}{3}$ a.e. $\\approx 5{,}33$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Området mellan kurvorna $y = 3x^2$ och $y = x^2$ från $x = 0$ till $x = a$, där $a > 0$, har arean $18$ a.e. Bestäm $a$.`,
+            answer: { value: 3, unit: '', tol: 0.01 },
+            solution: `För $x > 0$ är $3x^2 > x^2$, så $y = 3x^2$ är övre funktion. Arean uttryckt i $a$:
+
+$$
+A = \\int_0^a (3x^2 - x^2)\\,dx = \\int_0^a 2x^2\\,dx = \\left[\\, \\frac{2x^3}{3} \\,\\right]_0^a = \\frac{2a^3}{3}
+$$
+
+Arean ska vara $18$ a.e.:
+
+$$
+\\frac{2a^3}{3} = 18
+$$
+
+$$
+a^3 = 27
+$$
+
+$$
+a = \\sqrt[3]{27} = 3
+$$
+
+Kontroll: $\\dfrac{2 \\cdot 27}{3} = 18$.
+
+**Svar:** $a = 3$`,
+        },
+        {
+            level: 2,
+            question: `Beräkna exakt arean av området som begränsas av kurvorna $y = e^x$ och $y = e^{-x}$ samt linjen $x = \\ln 3$.`,
+            answer: { value: 1.33, unit: 'a.e.', tol: 0.01 },
+            solution: `**Gränser.** Kurvorna skär varandra där $e^x = e^{-x}$, alltså där $x = -x$, det vill säga $x = 0$. Området ligger därför mellan $x = 0$ och linjen $x = \\ln 3$.
+
+**Övre funktion.** För $x > 0$ är $e^x > 1 > e^{-x}$, så $y = e^x$ är övre funktion.
+
+**Arean.** En primitiv funktion till $e^{-x}$ är $-e^{-x}$, så en primitiv funktion till $e^x - e^{-x}$ är $e^x + e^{-x}$:
+
+$$
+A = \\int_0^{\\ln 3} \\big(e^x - e^{-x}\\big)\\,dx = \\Big[\\, e^x + e^{-x} \\,\\Big]_0^{\\ln 3}
+$$
+
+Med $e^{\\ln 3} = 3$ och $e^{-\\ln 3} = \\dfrac{1}{3}$ får vi
+
+$$
+A = \\left(3 + \\frac{1}{3}\\right) - (1 + 1) = \\frac{10}{3} - 2 = \\frac{4}{3}
+$$
+
+**Svar:** $A = \\dfrac{4}{3}$ a.e.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till $f(x) = x^2 - 4x + 5$ och en rät linje.<br>a) Bestäm linjens ekvation.<br>b) Beräkna arean av det skuggade området mellan linjen och grafen till $f$.
+
+<svg viewBox="32 6 214 238" width="313" height="348" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till y = f(x), en parabel med minsta värde 1 då x = 2, och en rät linje i ett rutnät. Området mellan linjen och parabeln är skuggat."><g stroke="#0f1620" stroke-opacity="0.13" stroke-width="0.8"><line x1="60" y1="238" x2="60" y2="22"/><line x1="90" y1="238" x2="90" y2="22"/><line x1="120" y1="238" x2="120" y2="22"/><line x1="150" y1="238" x2="150" y2="22"/><line x1="180" y1="238" x2="180" y2="22"/><line x1="210" y1="238" x2="210" y2="22"/><line x1="42" y1="220" x2="228" y2="220"/><line x1="42" y1="190" x2="228" y2="190"/><line x1="42" y1="160" x2="228" y2="160"/><line x1="42" y1="130" x2="228" y2="130"/><line x1="42" y1="100" x2="228" y2="100"/><line x1="42" y1="70" x2="228" y2="70"/><line x1="42" y1="40" x2="228" y2="40"/></g><path d="M 90,160 L 90.45,159.55 L 90.9,159.1 L 91.35,158.65 L 91.8,158.2 L 92.25,157.75 L 92.7,157.3 L 93.15,156.85 L 93.6,156.4 L 94.05,155.95 L 94.5,155.5 L 94.95,155.05 L 95.4,154.6 L 95.85,154.15 L 96.3,153.7 L 96.75,153.25 L 97.2,152.8 L 97.65,152.35 L 98.1,151.9 L 98.55,151.45 L 99,151 L 99.45,150.55 L 99.9,150.1 L 100.35,149.65 L 100.8,149.2 L 101.25,148.75 L 101.7,148.3 L 102.15,147.85 L 102.6,147.4 L 103.05,146.95 L 103.5,146.5 L 103.95,146.05 L 104.4,145.6 L 104.85,145.15 L 105.3,144.7 L 105.75,144.25 L 106.2,143.8 L 106.65,143.35 L 107.1,142.9 L 107.55,142.45 L 108,142 L 108.45,141.55 L 108.9,141.1 L 109.35,140.65 L 109.8,140.2 L 110.25,139.75 L 110.7,139.3 L 111.15,138.85 L 111.6,138.4 L 112.05,137.95 L 112.5,137.5 L 112.95,137.05 L 113.4,136.6 L 113.85,136.15 L 114.3,135.7 L 114.75,135.25 L 115.2,134.8 L 115.65,134.35 L 116.1,133.9 L 116.55,133.45 L 117,133 L 117.45,132.55 L 117.9,132.1 L 118.35,131.65 L 118.8,131.2 L 119.25,130.75 L 119.7,130.3 L 120.15,129.85 L 120.6,129.4 L 121.05,128.95 L 121.5,128.5 L 121.95,128.05 L 122.4,127.6 L 122.85,127.15 L 123.3,126.7 L 123.75,126.25 L 124.2,125.8 L 124.65,125.35 L 125.1,124.9 L 125.55,124.45 L 126,124 L 126.45,123.55 L 126.9,123.1 L 127.35,122.65 L 127.8,122.2 L 128.25,121.75 L 128.7,121.3 L 129.15,120.85 L 129.6,120.4 L 130.05,119.95 L 130.5,119.5 L 130.95,119.05 L 131.4,118.6 L 131.85,118.15 L 132.3,117.7 L 132.75,117.25 L 133.2,116.8 L 133.65,116.35 L 134.1,115.9 L 134.55,115.45 L 135,115 L 135.45,114.55 L 135.9,114.1 L 136.35,113.65 L 136.8,113.2 L 137.25,112.75 L 137.7,112.3 L 138.15,111.85 L 138.6,111.4 L 139.05,110.95 L 139.5,110.5 L 139.95,110.05 L 140.4,109.6 L 140.85,109.15 L 141.3,108.7 L 141.75,108.25 L 142.2,107.8 L 142.65,107.35 L 143.1,106.9 L 143.55,106.45 L 144,106 L 144.45,105.55 L 144.9,105.1 L 145.35,104.65 L 145.8,104.2 L 146.25,103.75 L 146.7,103.3 L 147.15,102.85 L 147.6,102.4 L 148.05,101.95 L 148.5,101.5 L 148.95,101.05 L 149.4,100.6 L 149.85,100.15 L 150.3,99.7 L 150.75,99.25 L 151.2,98.8 L 151.65,98.35 L 152.1,97.9 L 152.55,97.45 L 153,97 L 153.45,96.55 L 153.9,96.1 L 154.35,95.65 L 154.8,95.2 L 155.25,94.75 L 155.7,94.3 L 156.15,93.85 L 156.6,93.4 L 157.05,92.95 L 157.5,92.5 L 157.95,92.05 L 158.4,91.6 L 158.85,91.15 L 159.3,90.7 L 159.75,90.25 L 160.2,89.8 L 160.65,89.35 L 161.1,88.9 L 161.55,88.45 L 162,88 L 162.45,87.55 L 162.9,87.1 L 163.35,86.65 L 163.8,86.2 L 164.25,85.75 L 164.7,85.3 L 165.15,84.85 L 165.6,84.4 L 166.05,83.95 L 166.5,83.5 L 166.95,83.05 L 167.4,82.6 L 167.85,82.15 L 168.3,81.7 L 168.75,81.25 L 169.2,80.8 L 169.65,80.35 L 170.1,79.9 L 170.55,79.45 L 171,79 L 171.45,78.55 L 171.9,78.1 L 172.35,77.65 L 172.8,77.2 L 173.25,76.75 L 173.7,76.3 L 174.15,75.85 L 174.6,75.4 L 175.05,74.95 L 175.5,74.5 L 175.95,74.05 L 176.4,73.6 L 176.85,73.15 L 177.3,72.7 L 177.75,72.25 L 178.2,71.8 L 178.65,71.35 L 179.1,70.9 L 179.55,70.45 L 180,70 L 180,70 L 179.55,71.79 L 179.1,73.57 L 178.65,75.34 L 178.2,77.09 L 177.75,78.83 L 177.3,80.56 L 176.85,82.27 L 176.4,83.97 L 175.95,85.65 L 175.5,87.32 L 175.05,88.98 L 174.6,90.63 L 174.15,92.26 L 173.7,93.88 L 173.25,95.48 L 172.8,97.07 L 172.35,98.65 L 171.9,100.21 L 171.45,101.76 L 171,103.3 L 170.55,104.82 L 170.1,106.33 L 169.65,107.83 L 169.2,109.31 L 168.75,110.78 L 168.3,112.24 L 167.85,113.68 L 167.4,115.11 L 166.95,116.52 L 166.5,117.93 L 166.05,119.31 L 165.6,120.69 L 165.15,122.05 L 164.7,123.4 L 164.25,124.73 L 163.8,126.05 L 163.35,127.36 L 162.9,128.65 L 162.45,129.93 L 162,131.2 L 161.55,132.45 L 161.1,133.69 L 160.65,134.92 L 160.2,136.13 L 159.75,137.33 L 159.3,138.52 L 158.85,139.69 L 158.4,140.85 L 157.95,141.99 L 157.5,143.13 L 157.05,144.24 L 156.6,145.35 L 156.15,146.44 L 155.7,147.52 L 155.25,148.58 L 154.8,149.63 L 154.35,150.67 L 153.9,151.69 L 153.45,152.7 L 153,153.7 L 152.55,154.68 L 152.1,155.65 L 151.65,156.61 L 151.2,157.55 L 150.75,158.48 L 150.3,159.4 L 149.85,160.3 L 149.4,161.19 L 148.95,162.06 L 148.5,162.93 L 148.05,163.77 L 147.6,164.61 L 147.15,165.43 L 146.7,166.24 L 146.25,167.03 L 145.8,167.81 L 145.35,168.58 L 144.9,169.33 L 144.45,170.07 L 144,170.8 L 143.55,171.51 L 143.1,172.21 L 142.65,172.9 L 142.2,173.57 L 141.75,174.23 L 141.3,174.88 L 140.85,175.51 L 140.4,176.13 L 139.95,176.73 L 139.5,177.32 L 139.05,177.9 L 138.6,178.47 L 138.15,179.02 L 137.7,179.56 L 137.25,180.08 L 136.8,180.59 L 136.35,181.09 L 135.9,181.57 L 135.45,182.04 L 135,182.5 L 134.55,182.94 L 134.1,183.37 L 133.65,183.79 L 133.2,184.19 L 132.75,184.58 L 132.3,184.96 L 131.85,185.32 L 131.4,185.67 L 130.95,186 L 130.5,186.32 L 130.05,186.63 L 129.6,186.93 L 129.15,187.21 L 128.7,187.48 L 128.25,187.73 L 127.8,187.97 L 127.35,188.2 L 126.9,188.41 L 126.45,188.61 L 126,188.8 L 125.55,188.97 L 125.1,189.13 L 124.65,189.28 L 124.2,189.41 L 123.75,189.53 L 123.3,189.64 L 122.85,189.73 L 122.4,189.81 L 121.95,189.87 L 121.5,189.92 L 121.05,189.96 L 120.6,189.99 L 120.15,190 L 119.7,190 L 119.25,189.98 L 118.8,189.95 L 118.35,189.91 L 117.9,189.85 L 117.45,189.78 L 117,189.7 L 116.55,189.6 L 116.1,189.49 L 115.65,189.37 L 115.2,189.23 L 114.75,189.08 L 114.3,188.92 L 113.85,188.74 L 113.4,188.55 L 112.95,188.34 L 112.5,188.13 L 112.05,187.89 L 111.6,187.65 L 111.15,187.39 L 110.7,187.12 L 110.25,186.83 L 109.8,186.53 L 109.35,186.22 L 108.9,185.89 L 108.45,185.55 L 108,185.2 L 107.55,184.83 L 107.1,184.45 L 106.65,184.06 L 106.2,183.65 L 105.75,183.23 L 105.3,182.8 L 104.85,182.35 L 104.4,181.89 L 103.95,181.41 L 103.5,180.93 L 103.05,180.42 L 102.6,179.91 L 102.15,179.38 L 101.7,178.84 L 101.25,178.28 L 100.8,177.71 L 100.35,177.13 L 99.9,176.53 L 99.45,175.92 L 99,175.3 L 98.55,174.66 L 98.1,174.01 L 97.65,173.35 L 97.2,172.67 L 96.75,171.98 L 96.3,171.28 L 95.85,170.56 L 95.4,169.83 L 94.95,169.08 L 94.5,168.32 L 94.05,167.55 L 93.6,166.77 L 93.15,165.97 L 92.7,165.16 L 92.25,164.33 L 91.8,163.49 L 91.35,162.64 L 90.9,161.77 L 90.45,160.89 L 90,160 Z" fill="#7fb8d6" fill-opacity="0.38" stroke="none"/><line x1="36" y1="220" x2="238" y2="220" stroke="#0f1620" stroke-width="1.2"/><polygon points="242,220 234,216.2 234,223.8" fill="#0f1620"/><line x1="60" y1="244" x2="60" y2="12" stroke="#0f1620" stroke-width="1.2"/><polygon points="60,8 56.2,16 63.8,16" fill="#0f1620"/><text x="240" y="213" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="68" y="16" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="90" y1="217" x2="90" y2="223" stroke="#0f1620" stroke-width="1.1"/><text x="90" y="236" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="120" y1="217" x2="120" y2="223" stroke="#0f1620" stroke-width="1.1"/><text x="120" y="236" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="150" y1="217" x2="150" y2="223" stroke="#0f1620" stroke-width="1.1"/><text x="150" y="236" font-size="12" text-anchor="middle" fill="#0f1620">3</text><line x1="180" y1="217" x2="180" y2="223" stroke="#0f1620" stroke-width="1.1"/><text x="180" y="236" font-size="12" text-anchor="middle" fill="#0f1620">4</text><line x1="210" y1="217" x2="210" y2="223" stroke="#0f1620" stroke-width="1.1"/><text x="210" y="236" font-size="12" text-anchor="middle" fill="#0f1620">5</text><line x1="57" y1="190" x2="63" y2="190" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="194" font-size="12" text-anchor="end" fill="#0f1620">1</text><line x1="57" y1="160" x2="63" y2="160" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="164" font-size="12" text-anchor="end" fill="#0f1620">2</text><line x1="57" y1="130" x2="63" y2="130" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="134" font-size="12" text-anchor="end" fill="#0f1620">3</text><line x1="57" y1="100" x2="63" y2="100" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="104" font-size="12" text-anchor="end" fill="#0f1620">4</text><line x1="57" y1="70" x2="63" y2="70" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="74" font-size="12" text-anchor="end" fill="#0f1620">5</text><line x1="57" y1="40" x2="63" y2="40" stroke="#0f1620" stroke-width="1.1"/><text x="54" y="44" font-size="12" text-anchor="end" fill="#0f1620">6</text><path d="M 60,70 L 60.62,72.46 L 61.24,74.9 L 61.86,77.31 L 62.48,79.7 L 63.09,82.06 L 63.71,84.39 L 64.33,86.7 L 64.95,88.98 L 65.57,91.24 L 66.19,93.47 L 66.81,95.68 L 67.42,97.86 L 68.04,100.02 L 68.66,102.15 L 69.28,104.25 L 69.9,106.33 L 70.52,108.39 L 71.14,110.42 L 71.76,112.42 L 72.38,114.4 L 72.99,116.35 L 73.61,118.27 L 74.23,120.17 L 74.85,122.05 L 75.47,123.9 L 76.09,125.72 L 76.71,127.52 L 77.33,129.29 L 77.94,131.04 L 78.56,132.76 L 79.18,134.46 L 79.8,136.13 L 80.42,137.78 L 81.04,139.4 L 81.66,140.99 L 82.28,142.56 L 82.89,144.1 L 83.51,145.62 L 84.13,147.11 L 84.75,148.58 L 85.37,150.02 L 85.99,151.44 L 86.61,152.83 L 87.22,154.19 L 87.84,155.53 L 88.46,156.85 L 89.08,158.13 L 89.7,159.4 L 90.32,160.63 L 90.94,161.85 L 91.56,163.03 L 92.18,164.19 L 92.79,165.33 L 93.41,166.44 L 94.03,167.52 L 94.65,168.58 L 95.27,169.61 L 95.89,170.62 L 96.51,171.6 L 97.13,172.56 L 97.74,173.49 L 98.36,174.39 L 98.98,175.27 L 99.6,176.13 L 100.22,176.96 L 100.84,177.76 L 101.46,178.54 L 102.08,179.29 L 102.69,180.02 L 103.31,180.72 L 103.93,181.39 L 104.55,182.04 L 105.17,182.67 L 105.79,183.27 L 106.41,183.84 L 107.03,184.39 L 107.64,184.91 L 108.26,185.41 L 108.88,185.88 L 109.5,186.32 L 110.12,186.75 L 110.74,187.14 L 111.36,187.51 L 111.97,187.85 L 112.59,188.17 L 113.21,188.46 L 113.83,188.73 L 114.45,188.97 L 115.07,189.19 L 115.69,189.38 L 116.31,189.55 L 116.93,189.68 L 117.54,189.8 L 118.16,189.89 L 118.78,189.95 L 119.4,189.99 L 120.02,190 L 120.64,189.99 L 121.26,189.95 L 121.88,189.88 L 122.49,189.79 L 123.11,189.68 L 123.73,189.54 L 124.35,189.37 L 124.97,189.18 L 125.59,188.96 L 126.21,188.72 L 126.83,188.45 L 127.44,188.15 L 128.06,187.83 L 128.68,187.49 L 129.3,187.12 L 129.92,186.72 L 130.54,186.3 L 131.16,185.85 L 131.78,185.38 L 132.39,184.88 L 133.01,184.36 L 133.63,183.81 L 134.25,183.23 L 134.87,182.63 L 135.49,182 L 136.11,181.35 L 136.73,180.68 L 137.34,179.97 L 137.96,179.24 L 138.58,178.49 L 139.2,177.71 L 139.82,176.91 L 140.44,176.08 L 141.06,175.22 L 141.68,174.34 L 142.29,173.43 L 142.91,172.5 L 143.53,171.54 L 144.15,170.56 L 144.77,169.55 L 145.39,168.52 L 146.01,167.46 L 146.63,166.37 L 147.24,165.26 L 147.86,164.12 L 148.48,162.96 L 149.1,161.77 L 149.72,160.56 L 150.34,159.32 L 150.96,158.06 L 151.57,156.77 L 152.19,155.45 L 152.81,154.11 L 153.43,152.75 L 154.05,151.35 L 154.67,149.94 L 155.29,148.49 L 155.91,147.02 L 156.53,145.53 L 157.14,144.01 L 157.76,142.47 L 158.38,140.9 L 159,139.3 L 159.62,137.68 L 160.24,136.03 L 160.86,134.36 L 161.48,132.66 L 162.09,130.94 L 162.71,129.19 L 163.33,127.41 L 163.95,125.61 L 164.57,123.79 L 165.19,121.94 L 165.81,120.06 L 166.43,118.16 L 167.04,116.23 L 167.66,114.28 L 168.28,112.3 L 168.9,110.29 L 169.52,108.26 L 170.14,106.21 L 170.76,104.13 L 171.38,102.02 L 171.99,99.89 L 172.61,97.73 L 173.23,95.55 L 173.85,93.34 L 174.47,91.11 L 175.09,88.85 L 175.71,86.56 L 176.32,84.25 L 176.94,81.91 L 177.56,79.55 L 178.18,77.16 L 178.8,74.75 L 179.42,72.31 L 180.04,69.85 L 180.66,67.36 L 181.28,64.85 L 181.89,62.31 L 182.51,59.74 L 183.13,57.15 L 183.75,54.53 L 184.37,51.89 L 184.99,49.22 L 185.61,46.53 L 186.23,43.81 L 186.84,41.06 L 187.46,38.29 L 188.08,35.5 L 188.7,32.68 L 189.32,29.83 L 189.94,26.96 L 190.56,24.06 L 191.18,21.14 L 191.79,18.19 L 192.41,15.21 L 193.03,12.21 L 193.65,9.19 L 194.27,6.14" fill="none" stroke="#1f5f8b" stroke-width="2" stroke-linejoin="round"/><path d="M 60,190 L 60.69,189.31 L 61.38,188.63 L 62.06,187.94 L 62.75,187.25 L 63.44,186.56 L 64.13,185.88 L 64.81,185.19 L 65.5,184.5 L 66.19,183.81 L 66.88,183.13 L 67.56,182.44 L 68.25,181.75 L 68.94,181.06 L 69.63,180.38 L 70.31,179.69 L 71,179 L 71.69,178.31 L 72.38,177.63 L 73.06,176.94 L 73.75,176.25 L 74.44,175.56 L 75.13,174.88 L 75.81,174.19 L 76.5,173.5 L 77.19,172.81 L 77.88,172.13 L 78.56,171.44 L 79.25,170.75 L 79.94,170.06 L 80.63,169.38 L 81.31,168.69 L 82,168 L 82.69,167.31 L 83.38,166.63 L 84.06,165.94 L 84.75,165.25 L 85.44,164.56 L 86.13,163.88 L 86.81,163.19 L 87.5,162.5 L 88.19,161.81 L 88.88,161.13 L 89.56,160.44 L 90.25,159.75 L 90.94,159.06 L 91.63,158.38 L 92.31,157.69 L 93,157 L 93.69,156.31 L 94.38,155.63 L 95.06,154.94 L 95.75,154.25 L 96.44,153.56 L 97.13,152.88 L 97.81,152.19 L 98.5,151.5 L 99.19,150.81 L 99.88,150.13 L 100.56,149.44 L 101.25,148.75 L 101.94,148.06 L 102.63,147.38 L 103.31,146.69 L 104,146 L 104.69,145.31 L 105.38,144.63 L 106.06,143.94 L 106.75,143.25 L 107.44,142.56 L 108.13,141.88 L 108.81,141.19 L 109.5,140.5 L 110.19,139.81 L 110.88,139.13 L 111.56,138.44 L 112.25,137.75 L 112.94,137.06 L 113.63,136.38 L 114.31,135.69 L 115,135 L 115.69,134.31 L 116.38,133.63 L 117.06,132.94 L 117.75,132.25 L 118.44,131.56 L 119.13,130.88 L 119.81,130.19 L 120.5,129.5 L 121.19,128.81 L 121.88,128.13 L 122.56,127.44 L 123.25,126.75 L 123.94,126.06 L 124.63,125.38 L 125.31,124.69 L 126,124 L 126.69,123.31 L 127.38,122.63 L 128.06,121.94 L 128.75,121.25 L 129.44,120.56 L 130.13,119.88 L 130.81,119.19 L 131.5,118.5 L 132.19,117.81 L 132.88,117.13 L 133.56,116.44 L 134.25,115.75 L 134.94,115.06 L 135.63,114.38 L 136.31,113.69 L 137,113 L 137.69,112.31 L 138.38,111.63 L 139.06,110.94 L 139.75,110.25 L 140.44,109.56 L 141.13,108.88 L 141.81,108.19 L 142.5,107.5 L 143.19,106.81 L 143.88,106.13 L 144.56,105.44 L 145.25,104.75 L 145.94,104.06 L 146.63,103.38 L 147.31,102.69 L 148,102 L 148.69,101.31 L 149.38,100.63 L 150.06,99.94 L 150.75,99.25 L 151.44,98.56 L 152.13,97.88 L 152.81,97.19 L 153.5,96.5 L 154.19,95.81 L 154.88,95.13 L 155.56,94.44 L 156.25,93.75 L 156.94,93.06 L 157.63,92.38 L 158.31,91.69 L 159,91 L 159.69,90.31 L 160.38,89.63 L 161.06,88.94 L 161.75,88.25 L 162.44,87.56 L 163.13,86.88 L 163.81,86.19 L 164.5,85.5 L 165.19,84.81 L 165.88,84.13 L 166.56,83.44 L 167.25,82.75 L 167.94,82.06 L 168.63,81.38 L 169.31,80.69 L 170,80 L 170.69,79.31 L 171.38,78.63 L 172.06,77.94 L 172.75,77.25 L 173.44,76.56 L 174.13,75.88 L 174.81,75.19 L 175.5,74.5 L 176.19,73.81 L 176.88,73.12 L 177.56,72.44 L 178.25,71.75 L 178.94,71.06 L 179.63,70.38 L 180.31,69.69 L 181,69 L 181.69,68.31 L 182.38,67.63 L 183.06,66.94 L 183.75,66.25 L 184.44,65.56 L 185.13,64.88 L 185.81,64.19 L 186.5,63.5 L 187.19,62.81 L 187.88,62.13 L 188.56,61.44 L 189.25,60.75 L 189.94,60.06 L 190.63,59.38 L 191.31,58.69 L 192,58 L 192.69,57.31 L 193.38,56.63 L 194.06,55.94 L 194.75,55.25 L 195.44,54.56 L 196.13,53.88 L 196.81,53.19 L 197.5,52.5 L 198.19,51.81 L 198.88,51.13 L 199.56,50.44 L 200.25,49.75 L 200.94,49.06 L 201.63,48.38 L 202.31,47.69 L 203,47 L 203.69,46.31 L 204.38,45.63 L 205.06,44.94 L 205.75,44.25 L 206.44,43.56 L 207.13,42.88 L 207.81,42.19 L 208.5,41.5 L 209.19,40.81 L 209.88,40.13 L 210.56,39.44 L 211.25,38.75 L 211.94,38.06 L 212.63,37.38 L 213.31,36.69 L 214,36 L 214.69,35.31 L 215.38,34.63 L 216.06,33.94 L 216.75,33.25 L 217.44,32.56 L 218.13,31.88 L 218.81,31.19 L 219.5,30.5 L 220.19,29.81 L 220.88,29.13 L 221.56,28.44 L 222.25,27.75 L 222.94,27.06 L 223.63,26.38 L 224.31,25.69 L 225,25" fill="none" stroke="#c8324a" stroke-width="2" stroke-linejoin="round"/><text x="163.5" y="176.5" font-size="13" text-anchor="start" fill="#1f5f8b"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>`,
+            answer: { value: 4.5, unit: 'a.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 1, unit: '', etikett: '$k =$' },
+                { del: 'a', value: 1, unit: '', etikett: '$m =$' },
+                { del: 'b', value: 4.5, unit: 'a.e.', etikett: 'arean' },
+            ],
+            solution: `**a)** Linjen går genom rutnätspunkterna $(1, 2)$ och $(4, 5)$. Riktningskoefficienten är
+
+$$
+k = \\frac{5 - 2}{4 - 1} = \\frac{3}{3} = 1
+$$
+
+Insättning av $(1, 2)$ i $y = kx + m$, alltså $y = x + m$, ger $2 = 1 + m$, så $m = 1$.
+
+**Svar:** $y = x + 1$
+
+**b)** Skärningspunkterna får vi genom att sätta uttrycken lika:
+
+$$
+x^2 - 4x + 5 = x + 1
+$$
+
+$$
+x^2 - 5x + 4 = 0 \\quad\\Leftrightarrow\\quad (x - 1)(x - 4) = 0
+$$
+
+Gränserna är $x = 1$ och $x = 4$, samma punkter som i figuren. Mellan dem ligger linjen överst:
+
+$$
+(x + 1) - (x^2 - 4x + 5) = -x^2 + 5x - 4
+$$
+
+$$
+A = \\int_1^4 (-x^2 + 5x - 4)\\,dx = \\left[\\, -\\frac{x^3}{3} + \\frac{5x^2}{2} - 4x \\,\\right]_1^4
+$$
+
+$$
+= \\left(-\\frac{64}{3} + 40 - 16\\right) - \\left(-\\frac{1}{3} + \\frac{5}{2} - 4\\right) = \\frac{8}{3} - \\left(-\\frac{11}{6}\\right)
+$$
+
+$$
+= \\frac{16}{6} + \\frac{11}{6} = \\frac{27}{6} = \\frac{9}{2}
+$$
+
+Rimlighet: området är ungefär en triangel med basen 3 och höjden 2 (största avståndet mellan linjen och parabeln, vid $x = 2{,}5$, är $2{,}25$), alltså cirka $3$ a.e., och en parabelbåge rymmer mer än en triangel.
+
+**Svar:** $A = \\dfrac{9}{2}$ a.e. $= 4{,}5$ a.e.`,
+        },
+        {
+            level: 3,
+            question: `Kurvorna $y = \\sin x$ och $y = \\cos x$ skär varandra oändligt många gånger och innesluter därför oändligt många områden. Två av dem är skuggade i figuren.<br>a) Bestäm exakt arean av det område som ligger mellan $x = \\dfrac{\\pi}{4}$ och $x = \\dfrac{5\\pi}{4}$.<br>b) Visa att alla områden som kurvorna innesluter har samma area.
+
+<svg viewBox="14.8 35.1 314.8 143.6" width="460" height="210" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kurvorna y = sin x och y = cos x för x mellan 0 och 2π. Två av de områden som kurvorna innesluter är skuggade."><path d="M 69.85,83.13 L 70.44,82.71 L 71.04,82.3 L 71.64,81.89 L 72.23,81.5 L 72.83,81.1 L 73.43,80.72 L 74.02,80.34 L 74.62,79.97 L 75.22,79.61 L 75.81,79.26 L 76.41,78.91 L 77.01,78.57 L 77.6,78.24 L 78.2,77.92 L 78.8,77.6 L 79.4,77.29 L 79.99,76.99 L 80.59,76.7 L 81.19,76.42 L 81.78,76.14 L 82.38,75.87 L 82.98,75.62 L 83.57,75.37 L 84.17,75.13 L 84.77,74.89 L 85.36,74.67 L 85.96,74.45 L 86.56,74.25 L 87.16,74.05 L 87.75,73.86 L 88.35,73.68 L 88.95,73.51 L 89.54,73.35 L 90.14,73.19 L 90.74,73.05 L 91.33,72.92 L 91.93,72.79 L 92.53,72.67 L 93.12,72.57 L 93.72,72.47 L 94.32,72.38 L 94.92,72.3 L 95.51,72.23 L 96.11,72.17 L 96.71,72.12 L 97.3,72.07 L 97.9,72.04 L 98.5,72.02 L 99.09,72 L 99.69,72 L 100.29,72 L 100.88,72.02 L 101.48,72.04 L 102.08,72.07 L 102.67,72.12 L 103.27,72.17 L 103.87,72.23 L 104.47,72.3 L 105.06,72.38 L 105.66,72.47 L 106.26,72.57 L 106.85,72.67 L 107.45,72.79 L 108.05,72.92 L 108.64,73.05 L 109.24,73.19 L 109.84,73.35 L 110.43,73.51 L 111.03,73.68 L 111.63,73.86 L 112.23,74.05 L 112.82,74.25 L 113.42,74.45 L 114.02,74.67 L 114.61,74.89 L 115.21,75.13 L 115.81,75.37 L 116.4,75.62 L 117,75.87 L 117.6,76.14 L 118.19,76.42 L 118.79,76.7 L 119.39,76.99 L 119.98,77.29 L 120.58,77.6 L 121.18,77.92 L 121.78,78.24 L 122.37,78.57 L 122.97,78.91 L 123.57,79.26 L 124.16,79.61 L 124.76,79.97 L 125.36,80.34 L 125.95,80.72 L 126.55,81.1 L 127.15,81.5 L 127.74,81.89 L 128.34,82.3 L 128.94,82.71 L 129.54,83.13 L 130.13,83.56 L 130.73,83.99 L 131.33,84.43 L 131.92,84.87 L 132.52,85.32 L 133.12,85.78 L 133.71,86.24 L 134.31,86.71 L 134.91,87.18 L 135.5,87.66 L 136.1,88.15 L 136.7,88.64 L 137.3,89.14 L 137.89,89.64 L 138.49,90.15 L 139.09,90.66 L 139.68,91.17 L 140.28,91.69 L 140.88,92.22 L 141.47,92.75 L 142.07,93.28 L 142.67,93.82 L 143.26,94.36 L 143.86,94.91 L 144.46,95.46 L 145.05,96.01 L 145.65,96.57 L 146.25,97.13 L 146.85,97.69 L 147.44,98.26 L 148.04,98.83 L 148.64,99.4 L 149.23,99.97 L 149.83,100.55 L 150.43,101.13 L 151.02,101.71 L 151.62,102.29 L 152.22,102.88 L 152.81,103.47 L 153.41,104.06 L 154.01,104.65 L 154.61,105.24 L 155.2,105.83 L 155.8,106.42 L 156.4,107.02 L 156.99,107.61 L 157.59,108.21 L 158.19,108.81 L 158.78,109.4 L 159.38,110 L 159.98,110.6 L 160.57,111.19 L 161.17,111.79 L 161.77,112.39 L 162.37,112.98 L 162.96,113.58 L 163.56,114.17 L 164.16,114.76 L 164.75,115.35 L 165.35,115.94 L 165.95,116.53 L 166.54,117.12 L 167.14,117.71 L 167.74,118.29 L 168.33,118.87 L 168.93,119.45 L 169.53,120.03 L 170.12,120.6 L 170.72,121.17 L 171.32,121.74 L 171.92,122.31 L 172.51,122.87 L 173.11,123.43 L 173.71,123.99 L 174.3,124.54 L 174.9,125.09 L 175.5,125.64 L 176.09,126.18 L 176.69,126.72 L 177.29,127.25 L 177.88,127.78 L 178.48,128.31 L 179.08,128.83 L 179.68,129.34 L 180.27,129.85 L 180.87,130.36 L 181.47,130.86 L 182.06,131.36 L 182.66,131.85 L 183.26,132.34 L 183.85,132.82 L 184.45,133.29 L 185.05,133.76 L 185.64,134.22 L 186.24,134.68 L 186.84,135.13 L 187.43,135.57 L 188.03,136.01 L 188.63,136.44 L 189.23,136.87 L 189.23,136.87 L 188.63,137.29 L 188.03,137.7 L 187.43,138.11 L 186.84,138.5 L 186.24,138.9 L 185.64,139.28 L 185.05,139.66 L 184.45,140.03 L 183.85,140.39 L 183.26,140.74 L 182.66,141.09 L 182.06,141.43 L 181.47,141.76 L 180.87,142.08 L 180.27,142.4 L 179.68,142.71 L 179.08,143.01 L 178.48,143.3 L 177.88,143.58 L 177.29,143.86 L 176.69,144.13 L 176.09,144.38 L 175.5,144.63 L 174.9,144.87 L 174.3,145.11 L 173.71,145.33 L 173.11,145.55 L 172.51,145.75 L 171.92,145.95 L 171.32,146.14 L 170.72,146.32 L 170.12,146.49 L 169.53,146.65 L 168.93,146.81 L 168.33,146.95 L 167.74,147.08 L 167.14,147.21 L 166.54,147.33 L 165.95,147.43 L 165.35,147.53 L 164.75,147.62 L 164.16,147.7 L 163.56,147.77 L 162.96,147.83 L 162.37,147.88 L 161.77,147.93 L 161.17,147.96 L 160.57,147.98 L 159.98,148 L 159.38,148 L 158.78,148 L 158.19,147.98 L 157.59,147.96 L 156.99,147.93 L 156.4,147.88 L 155.8,147.83 L 155.2,147.77 L 154.61,147.7 L 154.01,147.62 L 153.41,147.53 L 152.81,147.43 L 152.22,147.33 L 151.62,147.21 L 151.02,147.08 L 150.43,146.95 L 149.83,146.81 L 149.23,146.65 L 148.64,146.49 L 148.04,146.32 L 147.44,146.14 L 146.85,145.95 L 146.25,145.75 L 145.65,145.55 L 145.05,145.33 L 144.46,145.11 L 143.86,144.87 L 143.26,144.63 L 142.67,144.38 L 142.07,144.13 L 141.47,143.86 L 140.88,143.58 L 140.28,143.3 L 139.68,143.01 L 139.09,142.71 L 138.49,142.4 L 137.89,142.08 L 137.3,141.76 L 136.7,141.43 L 136.1,141.09 L 135.5,140.74 L 134.91,140.39 L 134.31,140.03 L 133.71,139.66 L 133.12,139.28 L 132.52,138.9 L 131.92,138.5 L 131.33,138.11 L 130.73,137.7 L 130.13,137.29 L 129.54,136.87 L 128.94,136.44 L 128.34,136.01 L 127.74,135.57 L 127.15,135.13 L 126.55,134.68 L 125.95,134.22 L 125.36,133.76 L 124.76,133.29 L 124.16,132.82 L 123.57,132.34 L 122.97,131.85 L 122.37,131.36 L 121.78,130.86 L 121.18,130.36 L 120.58,129.85 L 119.98,129.34 L 119.39,128.83 L 118.79,128.31 L 118.19,127.78 L 117.6,127.25 L 117,126.72 L 116.4,126.18 L 115.81,125.64 L 115.21,125.09 L 114.61,124.54 L 114.02,123.99 L 113.42,123.43 L 112.82,122.87 L 112.23,122.31 L 111.63,121.74 L 111.03,121.17 L 110.43,120.6 L 109.84,120.03 L 109.24,119.45 L 108.64,118.87 L 108.05,118.29 L 107.45,117.71 L 106.85,117.12 L 106.26,116.53 L 105.66,115.94 L 105.06,115.35 L 104.47,114.76 L 103.87,114.17 L 103.27,113.58 L 102.67,112.98 L 102.08,112.39 L 101.48,111.79 L 100.88,111.19 L 100.29,110.6 L 99.69,110 L 99.09,109.4 L 98.5,108.81 L 97.9,108.21 L 97.3,107.61 L 96.71,107.02 L 96.11,106.42 L 95.51,105.83 L 94.92,105.24 L 94.32,104.65 L 93.72,104.06 L 93.12,103.47 L 92.53,102.88 L 91.93,102.29 L 91.33,101.71 L 90.74,101.13 L 90.14,100.55 L 89.54,99.97 L 88.95,99.4 L 88.35,98.83 L 87.75,98.26 L 87.16,97.69 L 86.56,97.13 L 85.96,96.57 L 85.36,96.01 L 84.77,95.46 L 84.17,94.91 L 83.57,94.36 L 82.98,93.82 L 82.38,93.28 L 81.78,92.75 L 81.19,92.22 L 80.59,91.69 L 79.99,91.17 L 79.4,90.66 L 78.8,90.15 L 78.2,89.64 L 77.6,89.14 L 77.01,88.64 L 76.41,88.15 L 75.81,87.66 L 75.22,87.18 L 74.62,86.71 L 74.02,86.24 L 73.43,85.78 L 72.83,85.32 L 72.23,84.87 L 71.64,84.43 L 71.04,83.99 L 70.44,83.56 L 69.85,83.13 Z" fill="#7fb8d6" fill-opacity="0.38" stroke="none"/><path d="M 189.23,136.87 L 189.82,136.44 L 190.42,136.01 L 191.02,135.57 L 191.61,135.13 L 192.21,134.68 L 192.81,134.22 L 193.4,133.76 L 194,133.29 L 194.6,132.82 L 195.19,132.34 L 195.79,131.85 L 196.39,131.36 L 196.99,130.86 L 197.58,130.36 L 198.18,129.85 L 198.78,129.34 L 199.37,128.83 L 199.97,128.31 L 200.57,127.78 L 201.16,127.25 L 201.76,126.72 L 202.36,126.18 L 202.95,125.64 L 203.55,125.09 L 204.15,124.54 L 204.75,123.99 L 205.34,123.43 L 205.94,122.87 L 206.54,122.31 L 207.13,121.74 L 207.73,121.17 L 208.33,120.6 L 208.92,120.03 L 209.52,119.45 L 210.12,118.87 L 210.71,118.29 L 211.31,117.71 L 211.91,117.12 L 212.5,116.53 L 213.1,115.94 L 213.7,115.35 L 214.3,114.76 L 214.89,114.17 L 215.49,113.58 L 216.09,112.98 L 216.68,112.39 L 217.28,111.79 L 217.88,111.19 L 218.47,110.6 L 219.07,110 L 219.67,109.4 L 220.26,108.81 L 220.86,108.21 L 221.46,107.61 L 222.06,107.02 L 222.65,106.42 L 223.25,105.83 L 223.85,105.24 L 224.44,104.65 L 225.04,104.06 L 225.64,103.47 L 226.23,102.88 L 226.83,102.29 L 227.43,101.71 L 228.02,101.13 L 228.62,100.55 L 229.22,99.97 L 229.82,99.4 L 230.41,98.83 L 231.01,98.26 L 231.61,97.69 L 232.2,97.13 L 232.8,96.57 L 233.4,96.01 L 233.99,95.46 L 234.59,94.91 L 235.19,94.36 L 235.78,93.82 L 236.38,93.28 L 236.98,92.75 L 237.57,92.22 L 238.17,91.69 L 238.77,91.17 L 239.37,90.66 L 239.96,90.15 L 240.56,89.64 L 241.16,89.14 L 241.75,88.64 L 242.35,88.15 L 242.95,87.66 L 243.54,87.18 L 244.14,86.71 L 244.74,86.24 L 245.33,85.78 L 245.93,85.32 L 246.53,84.87 L 247.13,84.43 L 247.72,83.99 L 248.32,83.56 L 248.92,83.13 L 249.51,82.71 L 250.11,82.3 L 250.71,81.89 L 251.3,81.5 L 251.9,81.1 L 252.5,80.72 L 253.09,80.34 L 253.69,79.97 L 254.29,79.61 L 254.88,79.26 L 255.48,78.91 L 256.08,78.57 L 256.68,78.24 L 257.27,77.92 L 257.87,77.6 L 258.47,77.29 L 259.06,76.99 L 259.66,76.7 L 260.26,76.42 L 260.85,76.14 L 261.45,75.87 L 262.05,75.62 L 262.64,75.37 L 263.24,75.13 L 263.84,74.89 L 264.44,74.67 L 265.03,74.45 L 265.63,74.25 L 266.23,74.05 L 266.82,73.86 L 267.42,73.68 L 268.02,73.51 L 268.61,73.35 L 269.21,73.19 L 269.81,73.05 L 270.4,72.92 L 271,72.79 L 271.6,72.67 L 272.2,72.57 L 272.79,72.47 L 273.39,72.38 L 273.99,72.3 L 274.58,72.23 L 275.18,72.17 L 275.78,72.12 L 276.37,72.07 L 276.97,72.04 L 277.57,72.02 L 278.16,72 L 278.76,72 L 279.36,72 L 279.95,72.02 L 280.55,72.04 L 281.15,72.07 L 281.75,72.12 L 282.34,72.17 L 282.94,72.23 L 283.54,72.3 L 284.13,72.38 L 284.73,72.47 L 285.33,72.57 L 285.92,72.67 L 286.52,72.79 L 287.12,72.92 L 287.71,73.05 L 288.31,73.19 L 288.91,73.35 L 289.51,73.51 L 290.1,73.68 L 290.7,73.86 L 291.3,74.05 L 291.89,74.25 L 292.49,74.45 L 293.09,74.67 L 293.68,74.89 L 294.28,75.13 L 294.88,75.37 L 295.47,75.62 L 296.07,75.87 L 296.67,76.14 L 297.27,76.42 L 297.86,76.7 L 298.46,76.99 L 299.06,77.29 L 299.65,77.6 L 300.25,77.92 L 300.85,78.24 L 301.44,78.57 L 302.04,78.91 L 302.64,79.26 L 303.23,79.61 L 303.83,79.97 L 304.43,80.34 L 305.02,80.72 L 305.62,81.1 L 306.22,81.5 L 306.82,81.89 L 307.41,82.3 L 308.01,82.71 L 308.61,83.13 L 308.61,83.13 L 308.01,83.56 L 307.41,83.99 L 306.82,84.43 L 306.22,84.87 L 305.62,85.32 L 305.02,85.78 L 304.43,86.24 L 303.83,86.71 L 303.23,87.18 L 302.64,87.66 L 302.04,88.15 L 301.44,88.64 L 300.85,89.14 L 300.25,89.64 L 299.65,90.15 L 299.06,90.66 L 298.46,91.17 L 297.86,91.69 L 297.27,92.22 L 296.67,92.75 L 296.07,93.28 L 295.47,93.82 L 294.88,94.36 L 294.28,94.91 L 293.68,95.46 L 293.09,96.01 L 292.49,96.57 L 291.89,97.13 L 291.3,97.69 L 290.7,98.26 L 290.1,98.83 L 289.51,99.4 L 288.91,99.97 L 288.31,100.55 L 287.71,101.13 L 287.12,101.71 L 286.52,102.29 L 285.92,102.88 L 285.33,103.47 L 284.73,104.06 L 284.13,104.65 L 283.54,105.24 L 282.94,105.83 L 282.34,106.42 L 281.75,107.02 L 281.15,107.61 L 280.55,108.21 L 279.95,108.81 L 279.36,109.4 L 278.76,110 L 278.16,110.6 L 277.57,111.19 L 276.97,111.79 L 276.37,112.39 L 275.78,112.98 L 275.18,113.58 L 274.58,114.17 L 273.99,114.76 L 273.39,115.35 L 272.79,115.94 L 272.2,116.53 L 271.6,117.12 L 271,117.71 L 270.4,118.29 L 269.81,118.87 L 269.21,119.45 L 268.61,120.03 L 268.02,120.6 L 267.42,121.17 L 266.82,121.74 L 266.23,122.31 L 265.63,122.87 L 265.03,123.43 L 264.44,123.99 L 263.84,124.54 L 263.24,125.09 L 262.64,125.64 L 262.05,126.18 L 261.45,126.72 L 260.85,127.25 L 260.26,127.78 L 259.66,128.31 L 259.06,128.83 L 258.47,129.34 L 257.87,129.85 L 257.27,130.36 L 256.68,130.86 L 256.08,131.36 L 255.48,131.85 L 254.88,132.34 L 254.29,132.82 L 253.69,133.29 L 253.09,133.76 L 252.5,134.22 L 251.9,134.68 L 251.3,135.13 L 250.71,135.57 L 250.11,136.01 L 249.51,136.44 L 248.92,136.87 L 248.32,137.29 L 247.72,137.7 L 247.13,138.11 L 246.53,138.5 L 245.93,138.9 L 245.33,139.28 L 244.74,139.66 L 244.14,140.03 L 243.54,140.39 L 242.95,140.74 L 242.35,141.09 L 241.75,141.43 L 241.16,141.76 L 240.56,142.08 L 239.96,142.4 L 239.37,142.71 L 238.77,143.01 L 238.17,143.3 L 237.57,143.58 L 236.98,143.86 L 236.38,144.13 L 235.78,144.38 L 235.19,144.63 L 234.59,144.87 L 233.99,145.11 L 233.4,145.33 L 232.8,145.55 L 232.2,145.75 L 231.61,145.95 L 231.01,146.14 L 230.41,146.32 L 229.82,146.49 L 229.22,146.65 L 228.62,146.81 L 228.02,146.95 L 227.43,147.08 L 226.83,147.21 L 226.23,147.33 L 225.64,147.43 L 225.04,147.53 L 224.44,147.62 L 223.85,147.7 L 223.25,147.77 L 222.65,147.83 L 222.06,147.88 L 221.46,147.93 L 220.86,147.96 L 220.26,147.98 L 219.67,148 L 219.07,148 L 218.47,148 L 217.88,147.98 L 217.28,147.96 L 216.68,147.93 L 216.09,147.88 L 215.49,147.83 L 214.89,147.77 L 214.3,147.7 L 213.7,147.62 L 213.1,147.53 L 212.5,147.43 L 211.91,147.33 L 211.31,147.21 L 210.71,147.08 L 210.12,146.95 L 209.52,146.81 L 208.92,146.65 L 208.33,146.49 L 207.73,146.32 L 207.13,146.14 L 206.54,145.95 L 205.94,145.75 L 205.34,145.55 L 204.75,145.33 L 204.15,145.11 L 203.55,144.87 L 202.95,144.63 L 202.36,144.38 L 201.76,144.13 L 201.16,143.86 L 200.57,143.58 L 199.97,143.3 L 199.37,143.01 L 198.78,142.71 L 198.18,142.4 L 197.58,142.08 L 196.99,141.76 L 196.39,141.43 L 195.79,141.09 L 195.19,140.74 L 194.6,140.39 L 194,140.03 L 193.4,139.66 L 192.81,139.28 L 192.21,138.9 L 191.61,138.5 L 191.02,138.11 L 190.42,137.7 L 189.82,137.29 L 189.23,136.87 Z" fill="#7fb8d6" fill-opacity="0.38" stroke="none"/><line x1="18.8" y1="110" x2="323.6" y2="110" stroke="#0f1620" stroke-width="1.2"/><polygon points="327.6,110 319.6,106.2 319.6,113.8" fill="#0f1620"/><line x1="40" y1="178.7" x2="40" y2="41.1" stroke="#0f1620" stroke-width="1.2"/><polygon points="40,37.1 36.2,45.1 43.8,45.1" fill="#0f1620"/><text x="325.6" y="103" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="48" y="45.1" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="99.69" y1="107" x2="99.69" y2="113" stroke="#0f1620" stroke-width="1.1"/><text x="87.53" y="126" font-size="12" text-anchor="middle" fill="#0f1620">π/2</text><line x1="159.38" y1="107" x2="159.38" y2="113" stroke="#0f1620" stroke-width="1.1"/><text x="149.88" y="126" font-size="12" text-anchor="middle" fill="#0f1620">π</text><line x1="219.07" y1="107" x2="219.07" y2="113" stroke="#0f1620" stroke-width="1.1"/><text x="235.03" y="126" font-size="12" text-anchor="middle" fill="#0f1620">3π/2</text><line x1="278.76" y1="107" x2="278.76" y2="113" stroke="#0f1620" stroke-width="1.1"/><text x="290.16" y="126" font-size="12" text-anchor="middle" fill="#0f1620">2π</text><line x1="37" y1="72" x2="43" y2="72" stroke="#0f1620" stroke-width="1.1"/><text x="34" y="76" font-size="12" text-anchor="end" fill="#0f1620">1</text><line x1="37" y1="148" x2="43" y2="148" stroke="#0f1620" stroke-width="1.1"/><text x="34" y="152" font-size="12" text-anchor="end" fill="#0f1620">−1</text><path d="M 40,110 L 41.12,108.88 L 42.25,107.75 L 43.37,106.63 L 44.5,105.51 L 45.62,104.4 L 46.74,103.29 L 47.87,102.19 L 48.99,101.09 L 50.12,100 L 51.24,98.92 L 52.37,97.85 L 53.49,96.79 L 54.61,95.74 L 55.74,94.71 L 56.86,93.69 L 57.99,92.68 L 59.11,91.68 L 60.23,90.71 L 61.36,89.75 L 62.48,88.81 L 63.61,87.88 L 64.73,86.98 L 65.86,86.09 L 66.98,85.23 L 68.1,84.39 L 69.23,83.57 L 70.35,82.77 L 71.48,82 L 72.6,81.25 L 73.72,80.53 L 74.85,79.83 L 75.97,79.16 L 77.1,78.52 L 78.22,77.9 L 79.35,77.32 L 80.47,76.76 L 81.59,76.23 L 82.72,75.73 L 83.84,75.26 L 84.97,74.82 L 86.09,74.41 L 87.22,74.03 L 88.34,73.68 L 89.46,73.37 L 90.59,73.09 L 91.71,72.83 L 92.84,72.62 L 93.96,72.43 L 95.08,72.28 L 96.21,72.16 L 97.33,72.07 L 98.46,72.02 L 99.58,72 L 100.7,72.01 L 101.83,72.06 L 102.95,72.14 L 104.08,72.25 L 105.2,72.4 L 106.33,72.58 L 107.45,72.79 L 108.57,73.03 L 109.7,73.31 L 110.82,73.62 L 111.95,73.96 L 113.07,74.33 L 114.19,74.73 L 115.32,75.17 L 116.44,75.63 L 117.57,76.13 L 118.69,76.65 L 119.82,77.21 L 120.94,77.79 L 122.06,78.4 L 123.19,79.04 L 124.31,79.7 L 125.44,80.39 L 126.56,81.11 L 127.68,81.85 L 128.81,82.62 L 129.93,83.41 L 131.06,84.23 L 132.18,85.06 L 133.31,85.92 L 134.43,86.8 L 135.55,87.7 L 136.68,88.62 L 137.8,89.56 L 138.93,90.52 L 140.05,91.49 L 141.18,92.48 L 142.3,93.49 L 143.42,94.51 L 144.55,95.54 L 145.67,96.59 L 146.8,97.64 L 147.92,98.71 L 149.04,99.79 L 150.17,100.88 L 151.29,101.97 L 152.42,103.08 L 153.54,104.18 L 154.66,105.3 L 155.79,106.41 L 156.91,107.53 L 158.04,108.66 L 159.16,109.78 L 160.29,110.91 L 161.41,112.03 L 162.53,113.15 L 163.66,114.27 L 164.78,115.38 L 165.91,116.49 L 167.03,117.6 L 168.16,118.7 L 169.28,119.79 L 170.4,120.87 L 171.53,121.94 L 172.65,123 L 173.78,124.05 L 174.9,125.09 L 176.02,126.12 L 177.15,127.13 L 178.27,128.12 L 179.4,129.1 L 180.52,130.07 L 181.64,131.01 L 182.77,131.94 L 183.89,132.85 L 185.02,133.74 L 186.14,134.6 L 187.27,135.45 L 188.39,136.27 L 189.51,137.07 L 190.64,137.85 L 191.76,138.6 L 192.89,139.33 L 194.01,140.03 L 195.13,140.71 L 196.26,141.36 L 197.38,141.98 L 198.51,142.57 L 199.63,143.14 L 200.76,143.67 L 201.88,144.18 L 203,144.65 L 204.13,145.1 L 205.25,145.52 L 206.38,145.9 L 207.5,146.25 L 208.63,146.57 L 209.75,146.86 L 210.87,147.12 L 212,147.34 L 213.12,147.54 L 214.25,147.69 L 215.37,147.82 L 216.49,147.91 L 217.62,147.97 L 218.74,148 L 219.87,147.99 L 220.99,147.95 L 222.12,147.88 L 223.24,147.77 L 224.36,147.63 L 225.49,147.46 L 226.61,147.25 L 227.74,147.02 L 228.86,146.75 L 229.98,146.44 L 231.11,146.11 L 232.23,145.74 L 233.36,145.35 L 234.48,144.92 L 235.6,144.46 L 236.73,143.97 L 237.85,143.45 L 238.98,142.9 L 240.1,142.33 L 241.23,141.72 L 242.35,141.09 L 243.47,140.43 L 244.6,139.74 L 245.72,139.03 L 246.85,138.29 L 247.97,137.53 L 249.09,136.74 L 250.22,135.93 L 251.34,135.1 L 252.47,134.25 L 253.59,133.37 L 254.72,132.47 L 255.84,131.56 L 256.96,130.62 L 258.09,129.67 L 259.21,128.7 L 260.34,127.71 L 261.46,126.71 L 262.59,125.69 L 263.71,124.66 L 264.83,123.62 L 265.96,122.56 L 267.08,121.5 L 268.21,120.42 L 269.33,119.33 L 270.45,118.24 L 271.58,117.14 L 272.7,116.03 L 273.83,114.92 L 274.95,113.8 L 276.08,112.68 L 277.2,111.56 L 278.32,110.44 L 279.45,109.31 L 280.57,108.19 L 281.7,107.07 L 282.82,105.95 L 283.94,104.83 L 285.07,103.72 L 286.19,102.62 L 287.32,101.52 L 288.44,100.42 L 289.56,99.34 L 290.69,98.27 L 291.81,97.2 L 292.94,96.15 L 294.06,95.11 L 295.19,94.08 L 296.31,93.07 L 297.43,92.07 L 298.56,91.09 L 299.68,90.12 L 300.81,89.17 L 301.93,88.24 L 303.05,87.33 L 304.18,86.44 L 305.3,85.56 L 306.43,84.71 L 307.55,83.89 L 308.68,83.08 L 309.8,82.3" fill="none" stroke="#1f5f8b" stroke-width="2" stroke-linejoin="round"/><path d="M 40,72 L 41.12,72.02 L 42.25,72.07 L 43.37,72.15 L 44.5,72.27 L 45.62,72.41 L 46.74,72.6 L 47.87,72.81 L 48.99,73.06 L 50.12,73.34 L 51.24,73.65 L 52.37,73.99 L 53.49,74.37 L 54.61,74.78 L 55.74,75.21 L 56.86,75.68 L 57.99,76.18 L 59.11,76.71 L 60.23,77.26 L 61.36,77.85 L 62.48,78.46 L 63.61,79.1 L 64.73,79.77 L 65.86,80.46 L 66.98,81.18 L 68.1,81.93 L 69.23,82.7 L 70.35,83.49 L 71.48,84.31 L 72.6,85.15 L 73.72,86.01 L 74.85,86.89 L 75.97,87.79 L 77.1,88.71 L 78.22,89.66 L 79.35,90.61 L 80.47,91.59 L 81.59,92.58 L 82.72,93.59 L 83.84,94.61 L 84.97,95.64 L 86.09,96.69 L 87.22,97.75 L 88.34,98.82 L 89.46,99.9 L 90.59,100.98 L 91.71,102.08 L 92.84,103.18 L 93.96,104.29 L 95.08,105.41 L 96.21,106.52 L 97.33,107.64 L 98.46,108.77 L 99.58,109.89 L 100.7,111.01 L 101.83,112.14 L 102.95,113.26 L 104.08,114.38 L 105.2,115.49 L 106.33,116.6 L 107.45,117.71 L 108.57,118.8 L 109.7,119.89 L 110.82,120.97 L 111.95,122.05 L 113.07,123.11 L 114.19,124.16 L 115.32,125.19 L 116.44,126.22 L 117.57,127.23 L 118.69,128.22 L 119.82,129.2 L 120.94,130.16 L 122.06,131.1 L 123.19,132.03 L 124.31,132.94 L 125.44,133.82 L 126.56,134.69 L 127.68,135.53 L 128.81,136.35 L 129.93,137.15 L 131.06,137.92 L 132.18,138.67 L 133.31,139.4 L 134.43,140.1 L 135.55,140.77 L 136.68,141.42 L 137.8,142.04 L 138.93,142.63 L 140.05,143.19 L 141.18,143.72 L 142.3,144.23 L 143.42,144.7 L 144.55,145.14 L 145.67,145.55 L 146.8,145.94 L 147.92,146.28 L 149.04,146.6 L 150.17,146.89 L 151.29,147.14 L 152.42,147.36 L 153.54,147.55 L 154.66,147.71 L 155.79,147.83 L 156.91,147.92 L 158.04,147.98 L 159.16,148 L 160.29,147.99 L 161.41,147.95 L 162.53,147.87 L 163.66,147.76 L 164.78,147.62 L 165.91,147.44 L 167.03,147.23 L 168.16,146.99 L 169.28,146.72 L 170.4,146.41 L 171.53,146.08 L 172.65,145.71 L 173.78,145.31 L 174.9,144.87 L 176.02,144.41 L 177.15,143.92 L 178.27,143.4 L 179.4,142.85 L 180.52,142.27 L 181.64,141.66 L 182.77,141.03 L 183.89,140.36 L 185.02,139.67 L 186.14,138.96 L 187.27,138.22 L 188.39,137.45 L 189.51,136.67 L 190.64,135.85 L 191.76,135.02 L 192.89,134.16 L 194.01,133.28 L 195.13,132.38 L 196.26,131.47 L 197.38,130.53 L 198.51,129.57 L 199.63,128.6 L 200.76,127.61 L 201.88,126.61 L 203,125.59 L 204.13,124.56 L 205.25,123.52 L 206.38,122.46 L 207.5,121.39 L 208.63,120.31 L 209.75,119.23 L 210.87,118.13 L 212,117.03 L 213.12,115.92 L 214.25,114.81 L 215.37,113.69 L 216.49,112.57 L 217.62,111.45 L 218.74,110.33 L 219.87,109.2 L 220.99,108.08 L 222.12,106.96 L 223.24,105.84 L 224.36,104.72 L 225.49,103.61 L 226.61,102.51 L 227.74,101.41 L 228.86,100.32 L 229.98,99.24 L 231.11,98.16 L 232.23,97.1 L 233.36,96.05 L 234.48,95.01 L 235.6,93.98 L 236.73,92.97 L 237.85,91.97 L 238.98,90.99 L 240.1,90.03 L 241.23,89.08 L 242.35,88.15 L 243.47,87.24 L 244.6,86.35 L 245.72,85.48 L 246.85,84.63 L 247.97,83.81 L 249.09,83 L 250.22,82.22 L 251.34,81.47 L 252.47,80.74 L 253.59,80.04 L 254.72,79.36 L 255.84,78.71 L 256.96,78.08 L 258.09,77.49 L 259.21,76.92 L 260.34,76.38 L 261.46,75.87 L 262.59,75.39 L 263.71,74.94 L 264.83,74.52 L 265.96,74.14 L 267.08,73.78 L 268.21,73.46 L 269.33,73.16 L 270.45,72.9 L 271.58,72.68 L 272.7,72.48 L 273.83,72.32 L 274.95,72.19 L 276.08,72.09 L 277.2,72.03 L 278.32,72 L 279.45,72.01 L 280.57,72.04 L 281.7,72.11 L 282.82,72.22 L 283.94,72.35 L 285.07,72.52 L 286.19,72.72 L 287.32,72.96 L 288.44,73.23 L 289.56,73.53 L 290.69,73.86 L 291.81,74.22 L 292.94,74.61 L 294.06,75.04 L 295.19,75.49 L 296.31,75.98 L 297.43,76.5 L 298.56,77.04 L 299.68,77.62 L 300.81,78.22 L 301.93,78.85 L 303.05,79.5 L 304.18,80.19 L 305.3,80.9 L 306.43,81.63 L 307.55,82.39 L 308.68,83.18 L 309.8,83.99" fill="none" stroke="#c8324a" stroke-width="2" stroke-linejoin="round"/><text x="219.07" y="163.96" font-size="13" text-anchor="middle" fill="#1f5f8b"><tspan font-style="italic">y</tspan> = sin <tspan font-style="italic">x</tspan></text><text x="278.76" y="65.16" font-size="13" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">y</tspan> = cos <tspan font-style="italic">x</tspan></text></svg>`,
+            answer: { value: 2.83, unit: 'a.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 2.83, unit: 'a.e.', etikett: 'arean' },
+                { del: 'b' },
+            ],
+            solution: `**Skärningspunkterna.** $\\sin x = \\cos x$ ger $\\tan x = 1$ (där $\\cos x = 0$ är $\\sin x = \\pm 1$, så där skär kurvorna inte varandra). Lösningarna är
+
+$$
+x = \\frac{\\pi}{4} + n \\cdot \\pi
+$$
+
+Varje område ligger alltså mellan två på varandra följande skärningspunkter, och dessa ligger $\\pi$ isär.
+
+**a)** I $\\dfrac{\\pi}{4} \\le x \\le \\dfrac{5\\pi}{4}$ är $\\sin x \\ge \\cos x$ (pröva $x = \\dfrac{\\pi}{2}$: $1 > 0$). En primitiv funktion till $\\sin x - \\cos x$ är
+
+$$
+F(x) = -\\cos x - \\sin x \\tag{1}
+$$
+
+$$
+A = \\int_{\\pi/4}^{5\\pi/4} (\\sin x - \\cos x)\\,dx = F\\!\\left(\\frac{5\\pi}{4}\\right) - F\\!\\left(\\frac{\\pi}{4}\\right)
+$$
+
+$$
+= \\left(\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}\\right) - \\left(-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}\\right) = 2\\sqrt{2}
+$$
+
+**Svar:** $A = 2\\sqrt{2}$ a.e. $\\approx 2{,}83$ a.e.
+
+**b)** Ta ett godtyckligt område, mellan $a = \\dfrac{\\pi}{4} + n\\pi$ och $a + \\pi$. Där har $\\sin x - \\cos x$ samma tecken i hela intervallet (det byter tecken bara i skärningspunkterna), så arean är beloppet av integralen:
+
+$$
+A_n = \\big|F(a + \\pi) - F(a)\\big|
+$$
+
+Eftersom $\\cos(x + \\pi) = -\\cos x$ och $\\sin(x + \\pi) = -\\sin x$ gäller för $F$ i (1), $F(x) = -\\cos x - \\sin x$, att $F(x + \\pi) = -F(x)$. Det ger
+
+$$
+A_n = \\big|-F(a) - F(a)\\big| = 2\\,\\big|F(a)\\big|
+$$
+
+Med samma regel $n$ gånger är $F\\!\\left(\\dfrac{\\pi}{4} + n\\pi\\right) = (-1)^n \\cdot F\\!\\left(\\dfrac{\\pi}{4}\\right) = (-1)^n \\cdot (-\\sqrt{2})$, så $|F(a)| = \\sqrt{2}$ för varje heltal $n$, även negativa. Alltså är
+
+$$
+A_n = 2\\sqrt{2}
+$$
+
+för alla områden, vilket skulle visas.
+
+**Svar:** Varje område har arean $2\\sqrt{2}$ a.e.`,
+        },
+        {
+            level: 3,
+            question: `Parabeln $y = 3x - x^2$ och $x$-axeln innesluter ett område. Linjen $y = kx$ går genom origo och delar området i två delar med lika stor area. Bestäm $k$ exakt och avrundat till två decimaler.`,
+            answer: { value: 0.62, unit: '', tol: 0.01 },
+            solution: `**Hela området.** Parabeln skär $x$-axeln där $3x - x^2 = x(3 - x) = 0$, alltså i $x = 0$ och $x = 3$:
+
+$$
+A_{\\text{hela}} = \\int_0^3 (3x - x^2)\\,dx = \\left[\\, \\frac{3x^2}{2} - \\frac{x^3}{3} \\,\\right]_0^3 = \\frac{27}{2} - 9 = \\frac{9}{2}
+$$
+
+**Området ovanför linjen.** Linjen måste gå in i området, alltså $0 < k < 3$ (lutningen hos parabeln i origo är $3$). Linjen skär parabeln där
+
+$$
+3x - x^2 = kx \\quad\\Leftrightarrow\\quad x\\big((3 - k) - x\\big) = 0
+$$
+
+det vill säga i $x = 0$ och $x = 3 - k$. Sätt $d = 3 - k$. Mellan $0$ och $d$ ligger parabeln överst, och skillnaden är $3x - x^2 - kx = dx - x^2$:
+
+$$
+A_{\\text{övre}} = \\int_0^d (dx - x^2)\\,dx = \\left[\\, \\frac{dx^2}{2} - \\frac{x^3}{3} \\,\\right]_0^d = \\frac{d^3}{2} - \\frac{d^3}{3} = \\frac{d^3}{6}
+$$
+
+**Villkoret.** Delen ovanför linjen ska vara hälften av hela arean:
+
+$$
+\\frac{d^3}{6} = \\frac{9}{4}
+$$
+
+$$
+d^3 = \\frac{27}{2}
+$$
+
+$$
+d = \\frac{3}{\\sqrt[3]{2}}
+$$
+
+$$
+k = 3 - d = 3 - \\frac{3}{\\sqrt[3]{2}} \\approx 0{,}62
+$$
+
+Rimlighet: $k$ ska ligga mellan $0$ och $3$, och linjen ska ligga ganska lågt eftersom parabeln är bredast nära $x$-axeln och delen ovanför linjen måste rymma halva arean. Det stämmer med $k \\approx 0{,}62$.
+
+**Svar:** $k = 3 - \\dfrac{3}{\\sqrt[3]{2}} \\approx 0{,}62$`,
+        },
+        {
+            level: 3,
+            question: `Tangenten till kurvan $y = x^3$ i punkten där $x = t$, med $t \\ne 0$, skär kurvan i ytterligare en punkt. Tangenten och kurvan innesluter då ett område.<br>a) Bestäm arean av området då $t = 1$.<br>b) Visa att områdets area är $\\dfrac{27t^4}{4}$ för alla $t \\ne 0$.`,
+            answer: { value: 6.75, unit: 'a.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 6.75, unit: 'a.e.', etikett: 'arean' },
+                { del: 'b' },
+            ],
+            solution: `**Tangenten i $x = t$.** Med $y' = 3x^2$ är lutningen $3t^2$, och tangenten går genom $(t, t^3)$:
+
+$$
+y = 3t^2(x - t) + t^3 = 3t^2x - 2t^3
+$$
+
+**Skärningspunkterna.** Kurvan minus tangenten är
+
+$$
+x^3 - 3t^2x + 2t^3 \\tag{1}
+$$
+
+Eftersom linjen tangerar kurvan i $x = t$ är $x = t$ en dubbelrot, så $(x - t)^2$ är en faktor. Vi ansätter $(x - t)^2(x + c)$, och konstanttermen $t^2 \\cdot c = 2t^3$ ger $c = 2t$. Kontroll genom utveckling:
+
+$$
+(x^2 - 2tx + t^2)(x + 2t) = x^3 + 2tx^2 - 2tx^2 - 4t^2x + t^2x + 2t^3 = x^3 - 3t^2x + 2t^3
+$$
+
+Den andra skärningspunkten är alltså $x = -2t$.
+
+**a)** Med $t = 1$ är tangenten $y = 3x - 2$ och gränserna $x = -2$ och $x = 1$. I intervallet är $(x - 1)^2 \\ge 0$ och $x + 2 \\ge 0$, så (1) är positivt och kurvan ligger överst:
+
+$$
+A = \\int_{-2}^{1} \\big(x^3 - (3x - 2)\\big)\\,dx = \\left[\\, \\frac{x^4}{4} - \\frac{3x^2}{2} + 2x \\,\\right]_{-2}^{1}
+$$
+
+$$
+= \\left(\\frac{1}{4} - \\frac{3}{2} + 2\\right) - (4 - 6 - 4) = \\frac{3}{4} + 6 = \\frac{27}{4}
+$$
+
+**Svar:** $A = \\dfrac{27}{4}$ a.e. $= 6{,}75$ a.e.
+
+**b)** En primitiv funktion till (1), $x^3 - 3t^2x + 2t^3$, är $G(x) = \\dfrac{x^4}{4} - \\dfrac{3t^2x^2}{2} + 2t^3x$, och
+
+$$
+G(t) - G(-2t) = \\left(\\frac{t^4}{4} - \\frac{3t^4}{2} + 2t^4\\right) - \\left(4t^4 - 6t^4 - 4t^4\\right) = \\frac{3t^4}{4} + 6t^4 = \\frac{27t^4}{4} \\tag{2}
+$$
+
+Vi måste nu avgöra vilken kurva som ligger överst, och det beror på tecknet hos $t$.
+
+*Fallet $t > 0$.* Då är $-2t < t$. I intervallet $-2t \\le x \\le t$ är $(x - t)^2 \\ge 0$ och $x + 2t \\ge 0$, så kurvan ligger överst och arean är $G(t) - G(-2t) = \\dfrac{27t^4}{4}$ enligt (2).
+
+*Fallet $t < 0$.* Då är $t < -2t$. I intervallet $t \\le x \\le -2t$ är $x + 2t \\le 0$, så (1) är negativt och tangenten ligger överst. Arean blir
+
+$$
+A = \\int_t^{-2t} \\Big(\\big(3t^2x - 2t^3\\big) - x^3\\Big)\\,dx = -\\big(G(-2t) - G(t)\\big) = G(t) - G(-2t) = \\frac{27t^4}{4}
+$$
+
+också här enligt (2). I båda fallen är arean $\\dfrac{27t^4}{4}$, vilket skulle visas. (Med $t = 1$ ger formeln $\\dfrac{27}{4}$, samma som i a.)
+
+**Svar:** Arean är $\\dfrac{27t^4}{4}$ a.e. för varje $t \\ne 0$.`,
+        },
+        {
+            level: 3,
+            question: `Kurvan $y = x^3 - 3x^2 + 4$ har en inflexionspunkt $P$. En rät linje med riktningskoefficienten $k$ går genom $P$. För vissa värden på $k$ skär linjen kurvan i tre punkter, och då innesluter linjen och kurvan två områden, som i figuren.<br>a) Bestäm arean av vart och ett av de två områdena då $k = 0$.<br>b) Bestäm för vilka värden på $k$ som linjen och kurvan innesluter två områden.<br>c) Visa att de två områdena alltid har lika stor area.
+
+<svg viewBox="0 0 321.8 288.6" width="483" height="433" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kurvan y = x³ − 3x² + 4 och en rät linje genom inflexionspunkten P. Linjen skär kurvan i tre punkter, och de två områdena mellan linjen och kurvan är skuggade."><path d="M 37,230.2 L 37.68,224.16 L 38.36,218.28 L 39.04,212.57 L 39.72,207.01 L 40.4,201.61 L 41.08,196.36 L 41.76,191.27 L 42.44,186.32 L 43.12,181.53 L 43.8,176.89 L 44.48,172.39 L 45.16,168.04 L 45.84,163.83 L 46.52,159.77 L 47.2,155.84 L 47.88,152.06 L 48.56,148.41 L 49.24,144.89 L 49.92,141.51 L 50.6,138.26 L 51.28,135.15 L 51.96,132.16 L 52.64,129.3 L 53.32,126.56 L 54,123.95 L 54.68,121.46 L 55.36,119.09 L 56.04,116.84 L 56.72,114.71 L 57.4,112.7 L 58.08,110.79 L 58.76,109.01 L 59.44,107.33 L 60.12,105.76 L 60.8,104.3 L 61.48,102.94 L 62.16,101.69 L 62.84,100.55 L 63.52,99.5 L 64.2,98.55 L 64.88,97.7 L 65.56,96.95 L 66.24,96.29 L 66.92,95.73 L 67.6,95.25 L 68.28,94.87 L 68.96,94.57 L 69.64,94.37 L 70.32,94.24 L 71,94.2 L 71.68,94.24 L 72.36,94.36 L 73.04,94.56 L 73.72,94.84 L 74.4,95.19 L 75.08,95.61 L 75.76,96.11 L 76.44,96.67 L 77.12,97.31 L 77.8,98.01 L 78.48,98.77 L 79.16,99.61 L 79.84,100.5 L 80.52,101.45 L 81.2,102.46 L 81.88,103.53 L 82.56,104.65 L 83.24,105.83 L 83.92,107.06 L 84.6,108.34 L 85.28,109.67 L 85.96,111.05 L 86.64,112.47 L 87.32,113.94 L 88,115.45 L 88.68,117 L 89.36,118.59 L 90.04,120.22 L 90.72,121.88 L 91.4,123.58 L 92.08,125.31 L 92.76,127.07 L 93.44,128.86 L 94.12,130.67 L 94.8,132.52 L 95.48,134.39 L 96.16,136.28 L 96.84,138.19 L 97.52,140.12 L 98.2,142.07 L 98.88,144.04 L 99.56,146.02 L 100.24,148.01 L 100.92,150.02 L 101.6,152.03 L 102.28,154.06 L 102.96,156.09 L 103.64,158.12 L 104.32,160.16 L 105,162.2 L 105.68,164.24 L 106.36,166.28 L 107.04,168.31 L 107.72,170.34 L 108.4,172.37 L 109.08,174.38 L 109.76,176.39 L 110.44,178.38 L 111.12,180.36 L 111.8,182.33 L 112.48,184.28 L 113.16,186.21 L 113.84,188.12 L 114.52,190.01 L 115.2,191.88 L 115.88,193.73 L 116.56,195.54 L 117.24,197.33 L 117.92,199.09 L 118.6,200.82 L 119.28,202.52 L 119.96,204.18 L 120.64,205.81 L 121.32,207.4 L 122,208.95 L 122.68,210.46 L 123.36,211.93 L 124.04,213.35 L 124.72,214.73 L 125.4,216.06 L 126.08,217.34 L 126.76,218.57 L 127.44,219.75 L 128.12,220.87 L 128.8,221.94 L 129.48,222.95 L 130.16,223.9 L 130.84,224.79 L 131.52,225.63 L 132.2,226.39 L 132.88,227.09 L 133.56,227.73 L 134.24,228.29 L 134.92,228.79 L 135.6,229.21 L 136.28,229.56 L 136.96,229.84 L 137.64,230.04 L 138.32,230.16 L 139,230.2 L 139.68,230.16 L 140.36,230.03 L 141.04,229.83 L 141.72,229.53 L 142.4,229.15 L 143.08,228.67 L 143.76,228.11 L 144.44,227.45 L 145.12,226.7 L 145.8,225.85 L 146.48,224.9 L 147.16,223.85 L 147.84,222.71 L 148.52,221.46 L 149.2,220.1 L 149.88,218.64 L 150.56,217.07 L 151.24,215.39 L 151.92,213.61 L 152.6,211.7 L 153.28,209.69 L 153.96,207.56 L 154.64,205.31 L 155.32,202.94 L 156,200.45 L 156.68,197.84 L 157.36,195.1 L 158.04,192.24 L 158.72,189.25 L 159.4,186.14 L 160.08,182.89 L 160.76,179.51 L 161.44,175.99 L 162.12,172.34 L 162.8,168.56 L 163.48,164.63 L 164.16,160.57 L 164.84,156.36 L 165.52,152.01 L 166.2,147.51 L 166.88,142.87 L 167.56,138.08 L 168.24,133.13 L 168.92,128.04 L 169.6,122.79 L 170.28,117.39 L 170.96,111.83 L 171.64,106.12 L 172.32,100.24 L 173,94.2 L 173,94.2 L 172.32,94.88 L 171.64,95.56 L 170.96,96.24 L 170.28,96.92 L 169.6,97.6 L 168.92,98.28 L 168.24,98.96 L 167.56,99.64 L 166.88,100.32 L 166.2,101 L 165.52,101.68 L 164.84,102.36 L 164.16,103.04 L 163.48,103.72 L 162.8,104.4 L 162.12,105.08 L 161.44,105.76 L 160.76,106.44 L 160.08,107.12 L 159.4,107.8 L 158.72,108.48 L 158.04,109.16 L 157.36,109.84 L 156.68,110.52 L 156,111.2 L 155.32,111.88 L 154.64,112.56 L 153.96,113.24 L 153.28,113.92 L 152.6,114.6 L 151.92,115.28 L 151.24,115.96 L 150.56,116.64 L 149.88,117.32 L 149.2,118 L 148.52,118.68 L 147.84,119.36 L 147.16,120.04 L 146.48,120.72 L 145.8,121.4 L 145.12,122.08 L 144.44,122.76 L 143.76,123.44 L 143.08,124.12 L 142.4,124.8 L 141.72,125.48 L 141.04,126.16 L 140.36,126.84 L 139.68,127.52 L 139,128.2 L 138.32,128.88 L 137.64,129.56 L 136.96,130.24 L 136.28,130.92 L 135.6,131.6 L 134.92,132.28 L 134.24,132.96 L 133.56,133.64 L 132.88,134.32 L 132.2,135 L 131.52,135.68 L 130.84,136.36 L 130.16,137.04 L 129.48,137.72 L 128.8,138.4 L 128.12,139.08 L 127.44,139.76 L 126.76,140.44 L 126.08,141.12 L 125.4,141.8 L 124.72,142.48 L 124.04,143.16 L 123.36,143.84 L 122.68,144.52 L 122,145.2 L 121.32,145.88 L 120.64,146.56 L 119.96,147.24 L 119.28,147.92 L 118.6,148.6 L 117.92,149.28 L 117.24,149.96 L 116.56,150.64 L 115.88,151.32 L 115.2,152 L 114.52,152.68 L 113.84,153.36 L 113.16,154.04 L 112.48,154.72 L 111.8,155.4 L 111.12,156.08 L 110.44,156.76 L 109.76,157.44 L 109.08,158.12 L 108.4,158.8 L 107.72,159.48 L 107.04,160.16 L 106.36,160.84 L 105.68,161.52 L 105,162.2 L 104.32,162.88 L 103.64,163.56 L 102.96,164.24 L 102.28,164.92 L 101.6,165.6 L 100.92,166.28 L 100.24,166.96 L 99.56,167.64 L 98.88,168.32 L 98.2,169 L 97.52,169.68 L 96.84,170.36 L 96.16,171.04 L 95.48,171.72 L 94.8,172.4 L 94.12,173.08 L 93.44,173.76 L 92.76,174.44 L 92.08,175.12 L 91.4,175.8 L 90.72,176.48 L 90.04,177.16 L 89.36,177.84 L 88.68,178.52 L 88,179.2 L 87.32,179.88 L 86.64,180.56 L 85.96,181.24 L 85.28,181.92 L 84.6,182.6 L 83.92,183.28 L 83.24,183.96 L 82.56,184.64 L 81.88,185.32 L 81.2,186 L 80.52,186.68 L 79.84,187.36 L 79.16,188.04 L 78.48,188.72 L 77.8,189.4 L 77.12,190.08 L 76.44,190.76 L 75.76,191.44 L 75.08,192.12 L 74.4,192.8 L 73.72,193.48 L 73.04,194.16 L 72.36,194.84 L 71.68,195.52 L 71,196.2 L 70.32,196.88 L 69.64,197.56 L 68.96,198.24 L 68.28,198.92 L 67.6,199.6 L 66.92,200.28 L 66.24,200.96 L 65.56,201.64 L 64.88,202.32 L 64.2,203 L 63.52,203.68 L 62.84,204.36 L 62.16,205.04 L 61.48,205.72 L 60.8,206.4 L 60.12,207.08 L 59.44,207.76 L 58.76,208.44 L 58.08,209.12 L 57.4,209.8 L 56.72,210.48 L 56.04,211.16 L 55.36,211.84 L 54.68,212.52 L 54,213.2 L 53.32,213.88 L 52.64,214.56 L 51.96,215.24 L 51.28,215.92 L 50.6,216.6 L 49.92,217.28 L 49.24,217.96 L 48.56,218.64 L 47.88,219.32 L 47.2,220 L 46.52,220.68 L 45.84,221.36 L 45.16,222.04 L 44.48,222.72 L 43.8,223.4 L 43.12,224.08 L 42.44,224.76 L 41.76,225.44 L 41.08,226.12 L 40.4,226.8 L 39.72,227.48 L 39.04,228.16 L 38.36,228.84 L 37.68,229.52 L 37,230.2 Z" fill="#7fb8d6" fill-opacity="0.38" stroke="none"/><line x1="20" y1="230.2" x2="192.8" y2="230.2" stroke="#0f1620" stroke-width="1.2"/><polygon points="196.8,230.2 188.8,226.39999999999998 188.8,234" fill="#0f1620"/><line x1="71" y1="284.6" x2="71" y2="20" stroke="#0f1620" stroke-width="1.2"/><polygon points="71,16 67.2,24 74.8,24" fill="#0f1620"/><text x="194.8" y="223.2" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="79" y="24" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="37" y1="227.2" x2="37" y2="233.2" stroke="#0f1620" stroke-width="1.1"/><text x="25" y="224.2" font-size="12" text-anchor="middle" fill="#0f1620">−1</text><line x1="105" y1="227.2" x2="105" y2="233.2" stroke="#0f1620" stroke-width="1.1"/><text x="105" y="246.2" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="139" y1="227.2" x2="139" y2="233.2" stroke="#0f1620" stroke-width="1.1"/><text x="139" y="246.2" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="173" y1="227.2" x2="173" y2="233.2" stroke="#0f1620" stroke-width="1.1"/><text x="173" y="224.2" font-size="12" text-anchor="middle" fill="#0f1620">3</text><line x1="68" y1="196.2" x2="74" y2="196.2" stroke="#0f1620" stroke-width="1.1"/><line x1="68" y1="162.2" x2="74" y2="162.2" stroke="#0f1620" stroke-width="1.1"/><line x1="68" y1="128.2" x2="74" y2="128.2" stroke="#0f1620" stroke-width="1.1"/><line x1="68" y1="94.2" x2="74" y2="94.2" stroke="#0f1620" stroke-width="1.1"/><line x1="68" y1="60.2" x2="74" y2="60.2" stroke="#0f1620" stroke-width="1.1"/><text x="65" y="64.2" font-size="12" text-anchor="end" fill="#0f1620">5</text><line x1="20" y1="247.2" x2="196.8" y2="70.4" stroke="#c0392b" stroke-width="2"/><path d="M 29.52,307.76 L 30.2,299.83 L 30.88,292.09 L 31.56,284.52 L 32.24,277.13 L 32.92,269.92 L 33.6,262.87 L 34.28,256 L 34.96,249.3 L 35.64,242.77 L 36.32,236.4 L 37,230.2 L 37.68,224.16 L 38.36,218.28 L 39.04,212.57 L 39.72,207.01 L 40.4,201.61 L 41.08,196.36 L 41.76,191.27 L 42.44,186.32 L 43.12,181.53 L 43.8,176.89 L 44.48,172.39 L 45.16,168.04 L 45.84,163.83 L 46.52,159.77 L 47.2,155.84 L 47.88,152.06 L 48.56,148.41 L 49.24,144.89 L 49.92,141.51 L 50.6,138.26 L 51.28,135.15 L 51.96,132.16 L 52.64,129.3 L 53.32,126.56 L 54,123.95 L 54.68,121.46 L 55.36,119.09 L 56.04,116.84 L 56.72,114.71 L 57.4,112.7 L 58.08,110.79 L 58.76,109.01 L 59.44,107.33 L 60.12,105.76 L 60.8,104.3 L 61.48,102.94 L 62.16,101.69 L 62.84,100.55 L 63.52,99.5 L 64.2,98.55 L 64.88,97.7 L 65.56,96.95 L 66.24,96.29 L 66.92,95.73 L 67.6,95.25 L 68.28,94.87 L 68.96,94.57 L 69.64,94.37 L 70.32,94.24 L 71,94.2 L 71.68,94.24 L 72.36,94.36 L 73.04,94.56 L 73.72,94.84 L 74.4,95.19 L 75.08,95.61 L 75.76,96.11 L 76.44,96.67 L 77.12,97.31 L 77.8,98.01 L 78.48,98.77 L 79.16,99.61 L 79.84,100.5 L 80.52,101.45 L 81.2,102.46 L 81.88,103.53 L 82.56,104.65 L 83.24,105.83 L 83.92,107.06 L 84.6,108.34 L 85.28,109.67 L 85.96,111.05 L 86.64,112.47 L 87.32,113.94 L 88,115.45 L 88.68,117 L 89.36,118.59 L 90.04,120.22 L 90.72,121.88 L 91.4,123.58 L 92.08,125.31 L 92.76,127.07 L 93.44,128.86 L 94.12,130.67 L 94.8,132.52 L 95.48,134.39 L 96.16,136.28 L 96.84,138.19 L 97.52,140.12 L 98.2,142.07 L 98.88,144.04 L 99.56,146.02 L 100.24,148.01 L 100.92,150.02 L 101.6,152.03 L 102.28,154.06 L 102.96,156.09 L 103.64,158.12 L 104.32,160.16 L 105,162.2 L 105.68,164.24 L 106.36,166.28 L 107.04,168.31 L 107.72,170.34 L 108.4,172.37 L 109.08,174.38 L 109.76,176.39 L 110.44,178.38 L 111.12,180.36 L 111.8,182.33 L 112.48,184.28 L 113.16,186.21 L 113.84,188.12 L 114.52,190.01 L 115.2,191.88 L 115.88,193.73 L 116.56,195.54 L 117.24,197.33 L 117.92,199.09 L 118.6,200.82 L 119.28,202.52 L 119.96,204.18 L 120.64,205.81 L 121.32,207.4 L 122,208.95 L 122.68,210.46 L 123.36,211.93 L 124.04,213.35 L 124.72,214.73 L 125.4,216.06 L 126.08,217.34 L 126.76,218.57 L 127.44,219.75 L 128.12,220.87 L 128.8,221.94 L 129.48,222.95 L 130.16,223.9 L 130.84,224.79 L 131.52,225.63 L 132.2,226.39 L 132.88,227.09 L 133.56,227.73 L 134.24,228.29 L 134.92,228.79 L 135.6,229.21 L 136.28,229.56 L 136.96,229.84 L 137.64,230.04 L 138.32,230.16 L 139,230.2 L 139.68,230.16 L 140.36,230.03 L 141.04,229.83 L 141.72,229.53 L 142.4,229.15 L 143.08,228.67 L 143.76,228.11 L 144.44,227.45 L 145.12,226.7 L 145.8,225.85 L 146.48,224.9 L 147.16,223.85 L 147.84,222.71 L 148.52,221.46 L 149.2,220.1 L 149.88,218.64 L 150.56,217.07 L 151.24,215.39 L 151.92,213.61 L 152.6,211.7 L 153.28,209.69 L 153.96,207.56 L 154.64,205.31 L 155.32,202.94 L 156,200.45 L 156.68,197.84 L 157.36,195.1 L 158.04,192.24 L 158.72,189.25 L 159.4,186.14 L 160.08,182.89 L 160.76,179.51 L 161.44,175.99 L 162.12,172.34 L 162.8,168.56 L 163.48,164.63 L 164.16,160.57 L 164.84,156.36 L 165.52,152.01 L 166.2,147.51 L 166.88,142.87 L 167.56,138.08 L 168.24,133.13 L 168.92,128.04 L 169.6,122.79 L 170.28,117.39 L 170.96,111.83 L 171.64,106.12 L 172.32,100.24 L 173,94.2 L 173.68,88 L 174.36,81.63 L 175.04,75.1 L 175.72,68.4 L 176.4,61.53 L 177.08,54.48 L 177.76,47.27 L 178.44,39.88 L 179.12,32.31 L 179.8,24.57 L 180.48,16.64" fill="none" stroke="#1f5f8b" stroke-width="2" stroke-linejoin="round"/><circle cx="105" cy="162.2" r="2.8" fill="#0f1620"/><text x="107" y="153.2" font-size="13" fill="#0f1620"><tspan font-style="italic">P</tspan></text><text x="184.9" y="60.2" font-size="13" text-anchor="start" fill="#1f5f8b"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">3</tspan> − 3<tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">2</tspan> + 4</text></svg>`,
+            answer: { value: 2.25, unit: 'a.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 2.25, unit: 'a.e.', etikett: 'arean av varje område' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**Inflexionspunkten.** Med $y = x^3 - 3x^2 + 4$ är
+
+$$
+y' = 3x^2 - 6x \\qquad y'' = 6x - 6
+$$
+
+Andraderivatan är noll i $x = 1$ och byter tecken där (negativ till vänster, positiv till höger). Eftersom $1^3 - 3 \\cdot 1^2 + 4 = 2$ är $P = (1, 2)$.
+
+**Skillnaden mellan kurvan och linjen.** Linjen genom $P$ med riktningskoefficienten $k$ är $y = 2 + k(x - 1)$. Kurvan minus linjen blir
+
+$$
+d(x) = x^3 - 3x^2 + 4 - \\big(2 + k(x - 1)\\big) = x^3 - 3x^2 - kx + 2 + k
+$$
+
+Allt i uppgiften kretsar kring $x = 1$, så vi skriver $d(x)$ med hjälp av $x - 1$. Med $(x - 1)^3 = x^3 - 3x^2 + 3x - 1$ får vi
+
+$$
+(x - 1)^3 - (3 + k)(x - 1) = x^3 - 3x^2 + 3x - 1 - (3 + k)x + 3 + k
+$$
+
+$$
+= x^3 - 3x^2 - kx + 2 + k
+$$
+
+alltså samma uttryck. Därför är
+
+$$
+d(x) = (x - 1)^3 - (3 + k)(x - 1) = (x - 1)\\big((x - 1)^2 - (3 + k)\\big) \\tag{1}
+$$
+
+**a)** Med $k = 0$ ger (1), $d(x) = (x - 1)\\big((x - 1)^2 - (3 + k)\\big)$, att $d(x) = (x - 1)\\big((x - 1)^2 - 3\\big)$. Den är noll i $x = 1 - \\sqrt{3}$, $x = 1$ och $x = 1 + \\sqrt{3}$.
+
+- Mellan $1 - \\sqrt{3}$ och $1$ är $x - 1 < 0$ och $(x - 1)^2 - 3 < 0$, så $d(x) > 0$: kurvan ligger överst.
+- Mellan $1$ och $1 + \\sqrt{3}$ är $x - 1 > 0$ och $(x - 1)^2 - 3 < 0$, så $d(x) < 0$: linjen ligger överst.
+
+En primitiv funktion till $d(x) = (x - 1)^3 - 3(x - 1)$ är (derivera med kedjeregeln och kontrollera)
+
+$$
+G(x) = \\frac{(x - 1)^4}{4} - \\frac{3(x - 1)^2}{2}
+$$
+
+Det vänstra området, där kurvan är övre funktion:
+
+$$
+A_1 = \\int_{1 - \\sqrt{3}}^{1} d(x)\\,dx = G(1) - G(1 - \\sqrt{3}) = 0 - \\left(\\frac{9}{4} - \\frac{9}{2}\\right) = \\frac{9}{4}
+$$
+
+Det högra området, där linjen är övre funktion, så att vi integrerar $-d(x)$:
+
+$$
+A_2 = \\int_{1}^{1 + \\sqrt{3}} \\big(-d(x)\\big)\\,dx = -\\big(G(1 + \\sqrt{3}) - G(1)\\big) = -\\left(\\frac{9}{4} - \\frac{9}{2}\\right) = \\frac{9}{4}
+$$
+
+**Svar:** Båda områdena har arean $\\dfrac{9}{4}$ a.e. $= 2{,}25$ a.e.
+
+**b)** Två områden kräver tre olika skärningspunkter, alltså tre olika lösningar till $d(x) = 0$. Enligt (1) är $x = 1$ alltid en lösning, och de övriga uppfyller $(x - 1)^2 = 3 + k$.
+
+- Om $3 + k > 0$ finns två lösningar till, $x = 1 \\pm \\sqrt{3 + k}$, och båda skiljer sig från $1$.
+- Om $k = -3$ är $d(x) = (x - 1)^3$. Linjen är då tangenten i $P$ och skär kurvan bara där, så inget område innesluts.
+- Om $k < -3$ saknar $(x - 1)^2 = 3 + k$ lösningar, och linjen skär kurvan bara i $P$.
+
+**Svar:** $k > -3$
+
+**c)** Låt $k > -3$ och sätt $s = \\sqrt{3 + k}$, så att $s > 0$ och $s^2 = 3 + k$. Enligt (1), $d(x) = (x - 1)\\big((x - 1)^2 - (3 + k)\\big)$, är
+
+$$
+d(x) = (x - 1)\\big((x - 1)^2 - s^2\\big)
+$$
+
+med nollställena $1 - s$, $1$ och $1 + s$. Teckenresonemanget i a) gäller med $s$ i stället för $\\sqrt{3}$: kurvan ligger överst mellan $1 - s$ och $1$, och linjen ligger överst mellan $1$ och $1 + s$. En primitiv funktion till $d(x)$ är
+
+$$
+G(x) = \\frac{(x - 1)^4}{4} - \\frac{s^2(x - 1)^2}{2}
+$$
+
+och $G(1) = 0$, $G(1 - s) = G(1 + s) = \\dfrac{s^4}{4} - \\dfrac{s^4}{2} = -\\dfrac{s^4}{4}$. Det ger
+
+$$
+A_1 = \\int_{1 - s}^{1} d(x)\\,dx = G(1) - G(1 - s) = \\frac{s^4}{4}
+$$
+
+$$
+A_2 = \\int_{1}^{1 + s} \\big(-d(x)\\big)\\,dx = -\\big(G(1 + s) - G(1)\\big) = \\frac{s^4}{4}
+$$
+
+De två områdena har alltså samma area, $\\dfrac{s^4}{4} = \\dfrac{(3 + k)^2}{4}$, för varje $k > -3$, vilket skulle visas. Med $k = 0$ ger uttrycket $\\dfrac{9}{4}$, samma som i a).
+
+Förklaringen är att kurvan är symmetrisk kring inflexionspunkten: vrids grafen ett halvt varv kring $P$ hamnar den på sig själv, och det gör varje linje genom $P$ också. Det ena området vrids då över i det andra.
+
+**Svar:** Båda områdena har arean $\\dfrac{(3 + k)^2}{4}$ a.e., alltså lika stor area, för varje $k > -3$.`,
+        },
+        {
+            level: 3,
+            question: `Parabeln $y = ax(4 - x)$, där $a > 0$, och linjen $y = x$ innesluter ett område för alla värden på $a$ utom ett.<br>a) Vilket värde på $a$ är undantaget?<br>b) Bestäm alla värden på $a$ som gör att området har arean $36$ a.e. Svara med tre värdesiffror.`,
+            answer: { value: 4.08, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.25, unit: '', etikett: '$a =$' },
+                { del: 'b', values: [0.049, 4.08], unit: '', etikett: '$a =$' },
+            ],
+            solution: `**Skärningspunkterna.** Vi sätter uttrycken lika:
+
+$$
+ax(4 - x) = x \\quad\\Leftrightarrow\\quad x\\big(4a - 1 - ax\\big) = 0
+$$
+
+Lösningarna är $x = 0$ och $x = \\dfrac{4a - 1}{a} = 4 - \\dfrac{1}{a}$. Sätt $d = 4 - \\dfrac{1}{a}$. Parabeln minus linjen blir
+
+$$
+ax(4 - x) - x = x(4a - 1 - ax) = ax\\left(4 - \\frac{1}{a} - x\\right) = ax(d - x) \\tag{1}
+$$
+
+**a)** Ett område innesluts bara om skärningspunkterna är två olika, alltså om $d \\ne 0$. Villkoret $d = 0$ ger $\\dfrac{1}{a} = 4$, det vill säga $a = \\dfrac{1}{4}$. Då är linjen tangent till parabeln i origo (parabelns lutning där är $4a = 1$, samma som linjens), och inget område innesluts.
+
+**Svar:** $a = \\dfrac{1}{4}$
+
+**b)** Vilken kurva som ligger överst, och åt vilket håll området ligger, beror på tecknet hos $d$. Vi delar upp i två fall.
+
+*Fallet $a > \\dfrac{1}{4}$.* Då är $d > 0$, och mellan $0$ och $d$ är $x > 0$ och $d - x > 0$. Enligt (1) är skillnaden positiv, så parabeln ligger överst:
+
+$$
+A = \\int_0^d ax(d - x)\\,dx = a\\left[\\, \\frac{dx^2}{2} - \\frac{x^3}{3} \\,\\right]_0^d = a\\left(\\frac{d^3}{2} - \\frac{d^3}{3}\\right) = \\frac{a d^3}{6}
+$$
+
+*Fallet $0 < a < \\dfrac{1}{4}$.* Då är $d < 0$, och området ligger till vänster om origo. Mellan $d$ och $0$ är $x < 0$ och $d - x < 0$, så skillnaden (1) är positiv även här och parabeln ligger överst:
+
+$$
+A = \\int_d^0 ax(d - x)\\,dx = a\\left[\\, \\frac{dx^2}{2} - \\frac{x^3}{3} \\,\\right]_d^0 = -a\\left(\\frac{d^3}{2} - \\frac{d^3}{3}\\right) = -\\frac{a d^3}{6}
+$$
+
+I båda fallen är $A = \\dfrac{a\\,|d|^3}{6}$. Med $|d| = \\dfrac{|4a - 1|}{a}$ blir
+
+$$
+A = \\frac{a}{6} \\cdot \\frac{|4a - 1|^3}{a^3} = \\frac{|4a - 1|^3}{6a^2}
+$$
+
+**Villkoret.** Arean ska vara $36$ a.e.:
+
+$$
+\\frac{|4a - 1|^3}{6a^2} = 36 \\quad\\Leftrightarrow\\quad |4a - 1|^3 = 216a^2
+$$
+
+Ekvationen löses grafiskt eller numeriskt med digitalt verktyg, ett fall i taget:
+
+- $a > \\dfrac{1}{4}$: $(4a - 1)^3 = 216a^2$ ger $a \\approx 4{,}08$.
+- $0 < a < \\dfrac{1}{4}$: $(1 - 4a)^3 = 216a^2$ ger $a \\approx 0{,}0490$.
+
+Kontroll med $a = 4{,}08$: $\\dfrac{(4 \\cdot 4{,}08 - 1)^3}{6 \\cdot 4{,}08^2} = \\dfrac{15{,}32^3}{6 \\cdot 16{,}6464} \\approx 36{,}0$.
+
+Det andra fallet är lätt att missa: när $a$ är litet är parabeln flack, linjen skär den till vänster om origo, och området där kan bli hur stort som helst när $a$ närmar sig $0$.
+
+**Svar:** $a \\approx 0{,}0490$ eller $a \\approx 4{,}08$`,
+        },
+        {
+            level: 3,
+            question: `Låt $f(x) = 1 - x^2$ och $g(x) = k \\cdot f(x)$, där $k$ är en konstant och $k \\ne 1$. Graferna till $f$ och $g$ innesluter ett område.<br>a) Visa att områdets area är $\\dfrac{4}{3}\\,|1 - k|$.<br>b) Bestäm alla värden på $k$ som gör att området har samma area som området mellan grafen till $f$ och $x$-axeln.`,
+            answer: { value: 2, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [0, 2], unit: '', etikett: '$k =$' },
+            ],
+            solution: `**a)** Graferna skär varandra där $f(x) = k \\cdot f(x)$, alltså $(1 - k)f(x) = 0$. Eftersom $k \\ne 1$ måste $f(x) = 0$, det vill säga $x = -1$ eller $x = 1$. Utanför det intervallet skiljer sig kurvorna åt mer och mer, så det inneslutna området ligger mellan $x = -1$ och $x = 1$.
+
+Skillnaden mellan funktionerna är
+
+$$
+f(x) - g(x) = (1 - k)(1 - x^2)
+$$
+
+I intervallet är $1 - x^2 \\ge 0$, så skillnaden har samma tecken som $1 - k$ överallt:
+
+- Om $k < 1$ är $f$ övre funktion, och arean är $\\displaystyle\\int_{-1}^{1} (1 - k)(1 - x^2)\\,dx$.
+- Om $k > 1$ är $g$ övre funktion, och arean är $\\displaystyle\\int_{-1}^{1} (k - 1)(1 - x^2)\\,dx$.
+
+I båda fallen står faktorn $|1 - k|$ framför samma integral:
+
+$$
+\\int_{-1}^{1} (1 - x^2)\\,dx = \\left[\\, x - \\frac{x^3}{3} \\,\\right]_{-1}^{1} = \\left(1 - \\frac{1}{3}\\right) - \\left(-1 + \\frac{1}{3}\\right) = \\frac{4}{3}
+$$
+
+Alltså är arean $\\dfrac{4}{3}\\,|1 - k|$, vilket skulle visas.
+
+**b)** Området mellan grafen till $f$ och $x$-axeln har arean $\\dfrac{4}{3}$ (integralen ovan). Villkoret blir
+
+$$
+\\frac{4}{3}\\,|1 - k| = \\frac{4}{3} \\quad\\Leftrightarrow\\quad |1 - k| = 1
+$$
+
+så $1 - k = 1$ eller $1 - k = -1$, det vill säga $k = 0$ eller $k = 2$.
+
+Båda värdena går att tolka: med $k = 0$ är $g(x) = 0$, alltså är $g$ själva $x$-axeln och området är just området mellan $f$ och $x$-axeln. Med $k = 2$ ligger $g$ lika långt ovanför $f$ som $f$ ligger ovanför $x$-axeln, så området har samma area. Negativa $k$ ger $|1 - k| > 1$ och alltså större area.
+
+**Svar:** $k = 0$ eller $k = 2$`,
+        },
+        {
+            level: 3,
+            question: `Linjen $y = kx + 1$ skär parabeln $y = x^2$ i två punkter för varje värde på $k$, och linjen och parabeln innesluter ett område med arean $A(k)$.<br>a) Visa att $A(k) = \\dfrac{(k^2 + 4)^{3/2}}{6}$.<br>b) Bestäm det värde på $k$ som ger minst area, och den minsta arean.`,
+            answer: { value: 1.33, unit: 'a.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0, unit: '', etikett: '$k =$' },
+                { del: 'b', value: 1.33, unit: 'a.e.', etikett: 'minsta arean' },
+            ],
+            solution: `**a)** Vi kvadratkompletterar skillnaden mellan linjen och parabeln:
+
+$$
+kx + 1 - x^2 = -\\left(x^2 - kx\\right) + 1 = -\\left(x - \\frac{k}{2}\\right)^2 + \\frac{k^2}{4} + 1
+$$
+
+Sätt $s = \\dfrac{\\sqrt{k^2 + 4}}{2}$, så att $s^2 = \\dfrac{k^2 + 4}{4} = \\dfrac{k^2}{4} + 1$. Då är skillnaden
+
+$$
+kx + 1 - x^2 = s^2 - \\left(x - \\frac{k}{2}\\right)^2 \\tag{1}
+$$
+
+**Skärningspunkter.** (1) är noll där $x - \\dfrac{k}{2} = \\pm s$, alltså i $x = \\dfrac{k}{2} - s$ och $x = \\dfrac{k}{2} + s$. Eftersom $s > 0$ för alla $k$ finns alltid två skärningspunkter. Mellan dem är (1) positivt, så linjen är övre funktion.
+
+**Arean.** En primitiv funktion till (1), $s^2 - \\left(x - \\dfrac{k}{2}\\right)^2$, är $s^2x - \\dfrac{1}{3}\\left(x - \\dfrac{k}{2}\\right)^3$ (derivera med kedjeregeln och kontrollera). Insättning av gränserna, där $x - \\dfrac{k}{2}$ är $s$ respektive $-s$:
+
+$$
+A(k) = \\left(s^2\\left(\\frac{k}{2} + s\\right) - \\frac{s^3}{3}\\right) - \\left(s^2\\left(\\frac{k}{2} - s\\right) + \\frac{s^3}{3}\\right) = 2s^3 - \\frac{2s^3}{3} = \\frac{4s^3}{3}
+$$
+
+Med $s^3 = \\dfrac{(k^2 + 4)^{3/2}}{8}$ blir
+
+$$
+A(k) = \\frac{4}{3} \\cdot \\frac{(k^2 + 4)^{3/2}}{8} = \\frac{(k^2 + 4)^{3/2}}{6}
+$$
+
+vilket skulle visas.
+
+**b)** Funktionen $u \\mapsto \\dfrac{u^{3/2}}{6}$ är växande för $u > 0$, så $A(k)$ är minst när $k^2 + 4$ är minst. Eftersom $k^2 \\ge 0$ är $k^2 + 4 \\ge 4$, med likhet endast då $k = 0$. Den minsta arean är
+
+$$
+A(0) = \\frac{4^{3/2}}{6} = \\frac{8}{6} = \\frac{4}{3}
+$$
+
+Rimlighet: med $k = 0$ är linjen vågrät, $y = 1$, och skär parabeln i $x = \\pm 1$. Området ryms i rektangeln $2 \\cdot 1 = 2$ a.e. och fyller ungefär två tredjedelar av den, vilket stämmer med $\\dfrac{4}{3}$. Lutar linjen kring punkten $(0, 1)$ blir området bredare, och arean större.
+
+**Svar:** Minst area får man för $k = 0$, och den minsta arean är $\\dfrac{4}{3}$ a.e. $\\approx 1{,}33$ a.e.`,
         },
     ],
 'ma4-3.5': [
@@ -223567,7 +226300,7 @@ Enheten blir $\\mathrm{W}\\cdot \\mathrm{s} = \\mathrm{J}$, alltså energi i jou
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Effekten i en resistor ges av $P(t) = 6t^2$ (W). Hur stor energi omvandlas under de första två sekunderna?`,
             answer: { value: 16, unit: 'J', tol: 0.1 },
             solution: `Energin är integralen av effekten mellan $t = 0$ och $t = 2$:
@@ -223579,7 +226312,7 @@ $$
 **Svar:** $16\\ \\mathrm{J}$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En kropps hastighet ges av $v(t) = 1{,}5t + 4$ (m/s). Bestäm förflyttningen mellan $t = 0$ och $t = 4\\ \\mathrm{s}$.`,
             answer: { value: 28, unit: 'm', tol: 0.1 },
             solution: `Förflyttningen är integralen av hastigheten över tiden:
@@ -223596,7 +226329,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Vatten rinner in i en tank med flödet $q(t) = 6t$ (liter/minut). Vid $t = 0$ innehåller tanken redan 5 liter. Vid vilken tidpunkt innehåller tanken 32 liter?`,
             choices: [
                 `$t = 9$ min`,
@@ -223605,7 +226338,7 @@ $$
                 `$t \\approx 3{,}3$ min`,
             ],
             correct: 1,
-            solution: `**Insikten:** flödet är volymändring per tid, så volymen är integralen av flödet — och begynnelsevolymen 5 liter bestämmer integrationskonstanten.
+            solution: `**Insikten:** flödet är volymändring per tid, så volymen är integralen av flödet. Begynnelsevolymen 5 liter bestämmer integrationskonstanten.
 
 Volymfunktionen fås genom att integrera flödet:
 
@@ -223622,6 +226355,837 @@ $$
 (Endast den positiva roten är rimlig.) Alternativet $t = 9$ är $t^2$-värdet, som man missar att dra roten ur; $t \\approx 3{,}3$ får man om man glömmer begynnelsevolymen och löser $3t^2 = 32$.
 
 **Svar:** $t = 3$ min`,
+        },
+        {
+            level: 1,
+            question: `I en graf över en elbils laddning har $y$-axeln effekten i kW och $x$-axeln tiden i timmar (h). Vilken storhet, och i vilken enhet, motsvarar arean under grafen?`,
+            choices: [
+                `Effekt, i kW/h`,
+                `Arbete, i J/h`,
+                `Energi, i kWh`,
+                `Energi, i kW`,
+            ],
+            correct: 2,
+            solution: `Integralens enhet är produkten av axlarnas enheter:
+
+$$
+\\mathrm{kW} \\cdot \\mathrm{h} = \\mathrm{kWh}
+$$
+
+Effekt är energi per tid, så effekt gånger tid är en energi. Kilowattimme är just den enhet för energi som står på elräkningen.
+
+**Svar:** Energi, i kWh`,
+        },
+        {
+            level: 1,
+            question: `En bil accelererar från en trafikljuskorsning med accelerationen $a(t) = 0{,}6t$ (m/s²), där $t$ är tiden i sekunder. Hur mycket ökar bilens hastighet mellan $t = 0$ och $t = 5\\ \\mathrm{s}$? Svara i m/s.`,
+            answer: { value: 7.5, unit: 'm/s', tol: 0.02 },
+            solution: `Accelerationen är hastighetsändring per tid, så hastighetsändringen är integralen av accelerationen över tiden:
+
+$$
+\\Delta v = \\int_0^5 0{,}6t\\,dt = \\left[\\frac{0{,}6t^2}{2}\\right]_0^5 = \\left[0{,}3t^2\\right]_0^5 = 0{,}3 \\cdot 5^2 - 0{,}3 \\cdot 0^2 = 7{,}5
+$$
+
+Enheten blir $\\mathrm{\\dfrac{m}{s^2}} \\cdot \\mathrm{s} = \\mathrm{\\dfrac{m}{s}}$, alltså en hastighet.
+
+**Svar:** Hastigheten ökar med $7{,}5\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 1,
+            question: `Diagrammet visar hastigheten $v$ för en spårvagn som lämnar en hållplats. Bestäm förflyttningen under de första $10$ sekunderna. Svara i meter.
+
+${makeDiagram({
+    xMax: 10, xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    yMax: 10, yTicks: [0, 2, 4, 6, 8, 10],
+    xLabel: '<tspan font-style="italic">t</tspan> (s)',
+    yLabel: '<tspan font-style="italic">v</tspan> (m/s)',
+    paths: [
+        { points: [[0, 0], [4, 8], [10, 8]] },
+    ],
+})}`,
+            answer: { value: 64, unit: 'm', tol: 0.02 },
+            solution: `Förflyttningen är integralen av hastigheten, $\\Delta s = \\int_0^{10} v(t)\\,dt$, alltså arean under grafen mellan $t = 0$ och $t = 10$. Enheten blir $\\mathrm{\\dfrac{m}{s}} \\cdot \\mathrm{s} = \\mathrm{m}$.
+
+Grafen består av två delar, så vi delar upp arean.
+
+Mellan $t = 0$ och $t = 4$ ökar hastigheten jämnt från $0$ till $8\\ \\mathrm{m/s}$. Arean är en triangel:
+
+$$
+\\frac{4 \\cdot 8}{2} = 16
+$$
+
+Mellan $t = 4$ och $t = 10$ är hastigheten konstant $8\\ \\mathrm{m/s}$. Arean är en rektangel:
+
+$$
+6 \\cdot 8 = 48
+$$
+
+Den totala förflyttningen blir
+
+$$
+\\Delta s = 16 + 48 = 64\\ \\mathrm{m}
+$$
+
+**Svar:** $64\\ \\mathrm{m}$`,
+        },
+        {
+            level: 1,
+            question: `En vinsch drar upp en båt på en slip. Kraften från vinschen ökar med sträckan enligt $F(s) = 20 + 4s$ (N), där $s$ är sträckan i meter. Hur stort arbete utför vinschen när båten dras de första $3$ metrarna? Svara i joule.`,
+            answer: { value: 78, unit: 'J', tol: 0.02 },
+            solution: `När kraften varierar med sträckan är arbetet integralen av kraften över sträckan:
+
+$$
+W = \\int_0^3 (20 + 4s)\\,ds = \\left[20s + \\frac{4s^2}{2}\\right]_0^3 = \\left[20s + 2s^2\\right]_0^3
+$$
+
+$$
+= 20 \\cdot 3 + 2 \\cdot 3^2 - 0 = 60 + 18 = 78
+$$
+
+Enheten blir $\\mathrm{N} \\cdot \\mathrm{m} = \\mathrm{J}$, alltså ett arbete.
+
+**Svar:** $78\\ \\mathrm{J}$`,
+        },
+        {
+            level: 1,
+            question: `En elbil snabbladdas. Laddningseffekten avtar under laddningen enligt $P(t) = 50 - 8t$ (kW), där $t$ är tiden i timmar och $0 \\leq t \\leq 2$.<br>a) Hur mycket energi tar batteriet emot under laddningen? Svara i kWh.<br>b) Vad kostar laddningen om priset är $1{,}80$ kr/kWh?`,
+            answer: { value: 151, unit: 'kr', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 84, unit: 'kWh', tol: 0.02, etikett: '$E =$' },
+                { del: 'b', value: 151, unit: 'kr', tol: 0.02, etikett: 'kostnad' },
+            ],
+            solution: `**a)** Effekt är energi per tid, så energin är integralen av effekten över tiden. Med effekten i kW och tiden i h får energin enheten $\\mathrm{kW} \\cdot \\mathrm{h} = \\mathrm{kWh}$.
+
+$$
+E = \\int_0^2 (50 - 8t)\\,dt = \\left[50t - \\frac{8t^2}{2}\\right]_0^2 = \\left[50t - 4t^2\\right]_0^2
+$$
+
+$$
+= 50 \\cdot 2 - 4 \\cdot 2^2 - 0 = 100 - 16 = 84
+$$
+
+Rimlighet: effekten går från $50$ till $34\\ \\mathrm{kW}$, i medel $42\\ \\mathrm{kW}$, och $42 \\cdot 2 = 84$. Det stämmer, eftersom effekten avtar linjärt.
+
+**Svar:** $84\\ \\mathrm{kWh}$
+
+**b)** Kostnaden är energin gånger priset per kWh:
+
+$$
+84 \\cdot 1{,}80 = 151{,}2 \\approx 151
+$$
+
+**Svar:** Cirka $151$ kr`,
+        },
+        {
+            level: 2,
+            question: `En bil bromsar in mot ett rödljus. Under inbromsningen ges hastigheten av $v(t) = 20 - 0{,}8t^2$ (m/s), där $t$ är tiden i sekunder från det att föraren börjar bromsa. Hur lång är bromssträckan? Svara i meter.`,
+            answer: { value: 67, unit: 'm', tol: 0.02 },
+            solution: `Bilen bromsar tills den står still, alltså tills $v(t) = 0$. Vi bestämmer först den tidpunkten:
+
+$$
+20 - 0{,}8t^2 = 0 \\quad\\Leftrightarrow\\quad 0{,}8t^2 = 20 \\quad\\Leftrightarrow\\quad t^2 = 25 \\quad\\Leftrightarrow\\quad t = \\pm\\sqrt{25} = \\pm 5
+$$
+
+Bara $t = 5$ är rimligt, eftersom tiden räknas från att inbromsningen börjar. Mellan $t = 0$ och $t = 5$ är hastigheten positiv, så bilen rör sig hela tiden framåt och bromssträckan är integralen av hastigheten:
+
+$$
+\\Delta s = \\int_0^5 (20 - 0{,}8t^2)\\,dt = \\left[20t - \\frac{0{,}8t^3}{3}\\right]_0^5 = 20 \\cdot 5 - \\frac{0{,}8 \\cdot 5^3}{3} - 0
+$$
+
+$$
+= 100 - \\frac{100}{3} = 66{,}66\\ldots \\approx 67\\ \\mathrm{m}
+$$
+
+Rimlighet: med konstant hastighet $20\\ \\mathrm{m/s}$ i $5\\ \\mathrm{s}$ hade bilen färdats $100\\ \\mathrm{m}$. Bromssträckan ska vara kortare, och det är den.
+
+**Svar:** Cirka $67\\ \\mathrm{m}$`,
+        },
+        {
+            level: 2,
+            question: `När en person andas lugnt kan luftflödet in i lungorna beskrivas med $q(t) = 0{,}5\\sin(0{,}4\\pi t)$ (liter/s), där $t$ är tiden i sekunder. Inandningen pågår så länge $q(t) > 0$, med start vid $t = 0$. Hur stor volym luft andas personen in under en inandning? Svara i liter med två värdesiffror.`,
+            answer: { value: 0.8, unit: 'liter', tol: 0.02 },
+            solution: `Flödet är volym per tid, så den inandade volymen är integralen av flödet över tiden. Enheten blir $\\dfrac{\\text{liter}}{\\text{s}} \\cdot \\text{s} = \\text{liter}$.
+
+**Hur länge pågår inandningen?** Sinus är positiv tills vinkeln når $\\pi$:
+
+$$
+0{,}4\\pi t = \\pi \\quad\\Leftrightarrow\\quad t = \\frac{1}{0{,}4} = 2{,}5
+$$
+
+Inandningen pågår alltså mellan $t = 0$ och $t = 2{,}5$.
+
+**Volymen.** En primitiv funktion till $\\sin(kt)$ är $-\\dfrac{\\cos(kt)}{k}$, här med $k = 0{,}4\\pi$:
+
+$$
+V = \\int_0^{2{,}5} 0{,}5\\sin(0{,}4\\pi t)\\,dt = \\left[-\\frac{0{,}5\\cos(0{,}4\\pi t)}{0{,}4\\pi}\\right]_0^{2{,}5}
+$$
+
+$$
+= -\\frac{0{,}5\\cos(\\pi)}{0{,}4\\pi} + \\frac{0{,}5\\cos(0)}{0{,}4\\pi} = \\frac{0{,}5}{0{,}4\\pi} + \\frac{0{,}5}{0{,}4\\pi} = \\frac{1}{0{,}4\\pi} = 0{,}7957\\ldots \\approx 0{,}80
+$$
+
+Rimlighet: ett lugnt andetag är ungefär en halv liter till en liter luft, så svaret är rimligt.
+
+**Svar:** Cirka $0{,}80$ liter`,
+        },
+        {
+            level: 2,
+            question: `En leksaksraket rör sig längs en rak bana. Dess acceleration är $a(t) = 6 - 2t$ (m/s²) för $0 \\leq t \\leq 6$, där $t$ är tiden i sekunder. Vid $t = 0$ är hastigheten $4\\ \\mathrm{m/s}$.<br>a) Bestäm raketens största hastighet under förloppet.<br>b) Hur långt har raketen färdats från $t = 0$ fram till dess att den har sin största hastighet?`,
+            answer: { value: 30, unit: 'm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 13, unit: 'm/s', tol: 0.02, etikett: '$v_{\\max} =$' },
+                { del: 'b', value: 30, unit: 'm', tol: 0.02, etikett: '$\\Delta s =$' },
+            ],
+            solution: `**a)** Hastigheten är en primitiv funktion till accelerationen:
+
+$$
+v(t) = 6t - t^2 + C
+$$
+
+Villkoret $v(0) = 4$ ger $6 \\cdot 0 - 0^2 + C = 4$, alltså $C = 4$ och
+
+$$
+v(t) = 6t - t^2 + 4
+$$
+
+Hastigheten är störst där dess derivata, accelerationen, är noll och byter tecken:
+
+$$
+a(t) = 6 - 2t = 0 \\quad\\Leftrightarrow\\quad t = 3
+$$
+
+För $t < 3$ är $a(t) > 0$ (hastigheten ökar) och för $t > 3$ är $a(t) < 0$ (hastigheten minskar), så $t = 3$ ger ett maximum.
+
+$$
+v(3) = 6 \\cdot 3 - 3^2 + 4 = 18 - 9 + 4 = 13
+$$
+
+Vid intervallets ändpunkter är $v(0) = 4$ och $v(6) = 36 - 36 + 4 = 4$, båda mindre.
+
+**Svar:** $13\\ \\mathrm{m/s}$
+
+**b)** Hastigheten är positiv mellan $t = 0$ och $t = 3$, så sträckan är integralen av hastigheten:
+
+$$
+\\Delta s = \\int_0^3 (6t - t^2 + 4)\\,dt = \\left[3t^2 - \\frac{t^3}{3} + 4t\\right]_0^3 = 3 \\cdot 3^2 - \\frac{3^3}{3} + 4 \\cdot 3 - 0
+$$
+
+$$
+= 27 - 9 + 12 = 30
+$$
+
+Rimlighet: hastigheten ligger mellan $4$ och $13\\ \\mathrm{m/s}$ i $3\\ \\mathrm{s}$, alltså mellan $12$ och $39\\ \\mathrm{m}$.
+
+**Svar:** $30\\ \\mathrm{m}$`,
+        },
+        {
+            level: 2,
+            question: `Ett rep från en vinsch drar en tung kälke över snö. Kraften i repet beror på hur långt kälken har dragits enligt $F(s) = 30 + 12s$ (N), där $s$ är sträckan i meter. Hur långt har kälken dragits när vinschen har utfört arbetet $120\\ \\mathrm{J}$? Svara i meter med två värdesiffror.`,
+            answer: { value: 2.6, unit: 'm', tol: 0.02 },
+            solution: `Arbetet längs sträckan från $0$ till $b$ är integralen av kraften:
+
+$$
+W = \\int_0^b (30 + 12s)\\,ds = \\left[30s + 6s^2\\right]_0^b = 30b + 6b^2
+$$
+
+Arbetet ska vara $120\\ \\mathrm{J}$:
+
+$$
+6b^2 + 30b = 120
+$$
+
+$$
+6b^2 + 30b \\mathbin{\\boldsymbol{-}} \\boldsymbol{120} = 120 \\mathbin{\\boldsymbol{-}} \\boldsymbol{120}
+$$
+
+$$
+6b^2 + 30b - 120 = 0
+$$
+
+$$
+\\frac{6b^2 + 30b - 120}{\\boldsymbol{6}} = \\frac{0}{\\boldsymbol{6}}
+$$
+
+$$
+b^2 + 5b - 20 = 0
+$$
+
+*pq*-formeln ger
+
+$$
+b = -2{,}5 \\pm \\sqrt{2{,}5^2 + 20} = -2{,}5 \\pm \\sqrt{26{,}25}
+$$
+
+Sträckan måste vara positiv, så
+
+$$
+b = -2{,}5 + \\sqrt{26{,}25} = 2{,}623\\ldots \\approx 2{,}6
+$$
+
+Kontroll: $30 \\cdot 2{,}623 + 6 \\cdot 2{,}623^2 \\approx 78{,}7 + 41{,}3 = 120$.
+
+**Svar:** Cirka $2{,}6\\ \\mathrm{m}$`,
+        },
+        {
+            level: 2,
+            question: `En fjäder i en stötdämpare trycks ihop. Kraften som krävs är proportionell mot hur mycket fjädern är ihoptryckt, och för att trycka ihop den $0{,}15\\ \\mathrm{m}$ krävs kraften $60\\ \\mathrm{N}$. Fjädern är redan ihoptryckt $0{,}10\\ \\mathrm{m}$. Hur stort arbete krävs för att trycka ihop den till $0{,}20\\ \\mathrm{m}$? Svara i joule.`,
+            answer: { value: 6, unit: 'J', tol: 0.02 },
+            solution: `**Kraften.** Kraften är proportionell mot ihoptryckningen $s$, alltså $F(s) = k \\cdot s$ för någon konstant $k$. Villkoret $F(0{,}15) = 60$ ger $k$:
+
+$$
+k \\cdot 0{,}15 = 60
+$$
+
+$$
+\\frac{k \\cdot 0{,}15}{\\boldsymbol{0{,}15}} = \\frac{60}{\\boldsymbol{0{,}15}}
+$$
+
+$$
+k = 400
+$$
+
+Kraften är alltså $F(s) = 400s$ (N), med $s$ i meter.
+
+**Arbetet.** Kraften ändras under ihoptryckningen, så arbetet är integralen av kraften över sträckan, från $s = 0{,}10$ till $s = 0{,}20$. Enheten blir $\\mathrm{N} \\cdot \\mathrm{m} = \\mathrm{J}$.
+
+$$
+W = \\int_{0{,}10}^{0{,}20} 400s\\,ds = \\left[200s^2\\right]_{0{,}10}^{0{,}20} = 200 \\cdot 0{,}20^2 - 200 \\cdot 0{,}10^2 = 8 - 2 = 6{,}0
+$$
+
+Rimlighet: kraften ökar jämnt från $40\\ \\mathrm{N}$ till $80\\ \\mathrm{N}$, i medel $60\\ \\mathrm{N}$, och $60 \\cdot 0{,}10 = 6{,}0$. De första $0{,}10\\ \\mathrm{m}$ hade bara krävt $2\\ \\mathrm{J}$, eftersom kraften då är mindre.
+
+**Svar:** $6{,}0\\ \\mathrm{J}$`,
+        },
+        {
+            level: 2,
+            question: `Under ett långt regnväder varierar regnintensiteten enligt $i(t) = 1{,}2t - 0{,}15t^2$ (mm/h), där $t$ är tiden i timmar efter att det började regna och $0 \\leq t \\leq 8$.<br>a) Hur mycket regn faller under regnvädret? Svara i millimeter.<br>b) Vid vilken tidpunkt har hälften av regnet fallit?`,
+            answer: { value: 4, unit: 'h', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 12.8, unit: 'mm', tol: 0.02, etikett: 'regnmängd' },
+                { del: 'b', value: 4, unit: 'h', tol: 0.02, etikett: '$t =$' },
+            ],
+            solution: `Regnintensiteten är regnmängd per tid, så regnmängden är integralen av intensiteten över tiden. Enheten blir $\\dfrac{\\mathrm{mm}}{\\mathrm{h}} \\cdot \\mathrm{h} = \\mathrm{mm}$.
+
+**a)**
+
+$$
+\\int_0^8 (1{,}2t - 0{,}15t^2)\\,dt = \\left[0{,}6t^2 - 0{,}05t^3\\right]_0^8 = 0{,}6 \\cdot 8^2 - 0{,}05 \\cdot 8^3 - 0 = 38{,}4 - 25{,}6 = 12{,}8
+$$
+
+**Svar:** $12{,}8\\ \\mathrm{mm}$
+
+**b)** Vi söker den tidpunkt $T$ då regnmängden från början är $\\dfrac{12{,}8}{2} = 6{,}4\\ \\mathrm{mm}$:
+
+$$
+\\int_0^T (1{,}2t - 0{,}15t^2)\\,dt = 0{,}6T^2 - 0{,}05T^3 = 6{,}4
+$$
+
+Tredjegradsekvationen kan lösas med ett digitalt verktyg, men grafen ger svaret direkt. Vi bryter ut $0{,}15t$:
+
+$$
+i(t) = 0{,}15t(8 - t)
+$$
+
+Grafen är alltså en parabel med nollställena $t = 0$ och $t = 8$ och symmetrilinjen mitt emellan, $t = 4$. Arean under parabeln till vänster om $t = 4$ är därför lika stor som arean till höger, och hälften av regnet har fallit vid $t = 4$. Kontroll:
+
+$$
+0{,}6 \\cdot 4^2 - 0{,}05 \\cdot 4^3 = 9{,}6 - 3{,}2 = 6{,}4
+$$
+
+Det finns ingen annan lösning i intervallet, eftersom $i(t) > 0$ för $0 < t < 8$: regnmängden ökar hela tiden och passerar $6{,}4\\ \\mathrm{mm}$ bara en gång.
+
+**Svar:** Efter $4$ timmar`,
+        },
+        {
+            level: 3,
+            question: `En partikel rör sig längs en rak linje. Dess hastighet är $v(t) = t^2 - 6t + 5$ (m/s) för $0 \\leq t \\leq 6$, där $t$ är tiden i sekunder. Positiv hastighet betyder rörelse åt höger.<br>a) Bestäm partikelns förflyttning mellan $t = 0$ och $t = 6$.<br>b) Bestäm den totala sträcka som partikeln färdas under samma tid.<br>c) Hur långt till vänster om startpunkten kommer partikeln som längst?`,
+            answer: { value: 15.3, unit: 'm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: -6, unit: 'm', tol: 0.02, etikett: 'förflyttning' },
+                { del: 'b', value: 15.3, unit: 'm', tol: 0.02, etikett: 'sträcka' },
+                { del: 'c', value: 8.3, unit: 'm', tol: 0.02, etikett: 'avstånd' },
+            ],
+            solution: `En primitiv funktion till hastigheten är
+
+$$
+S(t) = \\frac{t^3}{3} - 3t^2 + 5t
+$$
+
+Med startpunkten som origo är $S(t)$ partikelns läge, eftersom $S(0) = 0$.
+
+**a)** Förflyttningen är integralen av hastigheten:
+
+$$
+\\Delta s = \\int_0^6 (t^2 - 6t + 5)\\,dt = S(6) - S(0) = \\frac{6^3}{3} - 3 \\cdot 6^2 + 5 \\cdot 6 - 0 = 72 - 108 + 30 = -6
+$$
+
+**Svar:** Förflyttningen är $-6\\ \\mathrm{m}$, alltså $6\\ \\mathrm{m}$ åt vänster.
+
+**b)** Integralen räknar sträckor åt vänster som negativa, så delar av rörelsen tar ut varandra. För sträckan måste vi dela upp där hastigheten byter tecken:
+
+$$
+t^2 - 6t + 5 = 0 \\quad\\Leftrightarrow\\quad t = 3 \\pm \\sqrt{9 - 5} = 3 \\pm 2
+$$
+
+alltså $t = 1$ och $t = 5$. Hastigheten är en parabel som öppnar uppåt, så $v > 0$ för $0 \\leq t < 1$ och $5 < t \\leq 6$, och $v < 0$ för $1 < t < 5$. Vi behöver lägena i teckenbytena:
+
+$$
+S(1) = \\frac{1}{3} - 3 + 5 = \\frac{7}{3} \\qquad S(5) = \\frac{125}{3} - 75 + 25 = -\\frac{25}{3} \\qquad S(6) = -6
+$$
+
+Förflyttningarna i de tre delintervallen är
+
+$$
+\\int_0^1 v(t)\\,dt = \\frac{7}{3} \\qquad \\int_1^5 v(t)\\,dt = -\\frac{25}{3} - \\frac{7}{3} = -\\frac{32}{3} \\qquad \\int_5^6 v(t)\\,dt = -6 + \\frac{25}{3} = \\frac{7}{3}
+$$
+
+Sträckan är summan av beloppen:
+
+$$
+\\frac{7}{3} + \\frac{32}{3} + \\frac{7}{3} = \\frac{46}{3} = 15{,}33\\ldots \\approx 15{,}3
+$$
+
+Kontroll: summan med tecken är $\\dfrac{7}{3} - \\dfrac{32}{3} + \\dfrac{7}{3} = -6$, samma som i a).
+
+**Svar:** Cirka $15{,}3\\ \\mathrm{m}$
+
+**c)** Läget $S(t)$ har sina lokala extrempunkter där $S'(t) = v(t) = 0$, alltså vid $t = 1$ (maximum, $v$ byter från plus till minus) och $t = 5$ (minimum, $v$ byter från minus till plus). Det minsta läget i intervallet finns bland det lokala minimumet och ändpunkterna:
+
+$$
+S(0) = 0 \\qquad S(5) = -\\frac{25}{3} \\approx -8{,}3 \\qquad S(6) = -6
+$$
+
+Det minsta värdet är $S(5)$.
+
+**Svar:** Som längst kommer partikeln $\\dfrac{25}{3} \\approx 8{,}3\\ \\mathrm{m}$ till vänster om startpunkten, vid $t = 5\\ \\mathrm{s}$.`,
+        },
+        {
+            level: 3,
+            question: `En modell för en inbromsning som börjar mjukt är att hastigheten avtar som $v(t) = v_0\\left(1 - \\dfrac{t^2}{T^2}\\right)$ för $0 \\leq t \\leq T$, där $v_0$ är hastigheten när inbromsningen börjar och $T$ är tiden tills fordonet står still.<br>a) Visa att bromssträckan blir $\\dfrac{2v_0T}{3}$.<br>b) Med konstant retardation minskar hastigheten i stället linjärt från $v_0$ till $0$ under samma tid $T$. Undersök hur bromssträckorna i de två modellerna förhåller sig till varandra, för alla värden på $v_0$ och $T$.<br>c) En cyklist i $8{,}0\\ \\mathrm{m/s}$ bromsar enligt den första modellen och står still efter $3{,}0\\ \\mathrm{s}$. Hur lång är bromssträckan?`,
+            answer: { value: 16, unit: 'm', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 16, unit: 'm', tol: 0.02, etikett: 'bromssträcka' },
+            ],
+            solution: `**a)** För $0 \\leq t < T$ är $\\dfrac{t^2}{T^2} < 1$, så $v(t) > 0$: fordonet rör sig hela tiden framåt, och bromssträckan är integralen av hastigheten. Konstanterna $v_0$ och $T$ behandlas som tal:
+
+$$
+s_1 = \\int_0^T v_0\\left(1 - \\frac{t^2}{T^2}\\right)dt = v_0\\left[t - \\frac{t^3}{3T^2}\\right]_0^T = v_0\\left(T - \\frac{T^3}{3T^2}\\right) - 0
+$$
+
+$$
+= v_0\\left(T - \\frac{T}{3}\\right) = \\frac{2v_0T}{3}
+$$
+
+vilket skulle visas.
+
+**b)** Med linjär minskning från $v_0$ till $0$ under tiden $T$ är hastigheten $v(t) = v_0\\left(1 - \\dfrac{t}{T}\\right)$, och bromssträckan blir
+
+$$
+s_2 = \\int_0^T v_0\\left(1 - \\frac{t}{T}\\right)dt = v_0\\left[t - \\frac{t^2}{2T}\\right]_0^T = v_0\\left(T - \\frac{T}{2}\\right) = \\frac{v_0T}{2}
+$$
+
+Kvoten är
+
+$$
+\\frac{s_1}{s_2} = \\frac{\\dfrac{2v_0T}{3}}{\\dfrac{v_0T}{2}} = \\frac{2}{3} \\cdot \\frac{2}{1} = \\frac{4}{3}
+$$
+
+Kvoten beror varken på $v_0$ eller på $T$, eftersom båda faktorerna förkortas bort. Förklaringen syns i graferna: $v_0\\left(1 - \\dfrac{t^2}{T^2}\\right)$ är en parabel som börjar vågrätt och ligger över den räta linjen $v_0\\left(1 - \\dfrac{t}{T}\\right)$ för $0 < t < T$, eftersom $\\dfrac{t^2}{T^2} < \\dfrac{t}{T}$ där. Med den första modellen behåller fordonet hög fart längre och hinner därför längre.
+
+**Svar:** Bromssträckan i den första modellen är alltid $\\dfrac{4}{3}$ gånger så lång som med konstant retardation, oavsett $v_0$ och $T$.
+
+**c)** Med $v_0 = 8{,}0\\ \\mathrm{m/s}$ och $T = 3{,}0\\ \\mathrm{s}$ ger formeln i a)
+
+$$
+s_1 = \\frac{2 \\cdot 8{,}0 \\cdot 3{,}0}{3} = 16
+$$
+
+**Svar:** $16\\ \\mathrm{m}$`,
+        },
+        {
+            level: 3,
+            question: `Ett hus har solpaneler på taket. En klar sommardag ges panelernas effekt av modellen
+
+$$
+P(t) = 2{,}4\\sin\\left(\\frac{\\pi(t - 6)}{12}\\right)
+$$
+
+där $P$ är effekten i kW och $t$ är tiden i timmar efter midnatt, för $6 \\leq t \\leq 18$. Resten av dygnet är effekten noll. Hushållet förbrukar hela dygnet en konstant effekt på $0{,}9\\ \\mathrm{kW}$ (den streckade linjen).
+
+${makeDiagram({
+    xMax: 24, xTicks: [0, 3, 6, 9, 12, 15, 18, 21, 24],
+    yMax: 3, yTicks: [0, 0.5, 1, 1.5, 2, 2.5, 3],
+    xLabel: '<tspan font-style="italic">t</tspan> (h)',
+    yLabel: '<tspan font-style="italic">P</tspan> (kW)',
+    paths: [
+        { points: [[0, 0], [6, 0]].concat(Array.from({ length: 241 }, (_, i) => [6 + i * 0.05, 2.4 * Math.sin(Math.PI * i * 0.05 / 12)])).concat([[24, 0]]) },
+        { points: [[0, 0.9], [24, 0.9]], color: '#2b4c9b', width: 2, dash: '7 5' },
+    ],
+})}
+
+a) Hur mycket energi producerar panelerna under dygnet? Svara i kWh.<br>b) Under den del av dagen då panelerna ger mer effekt än hushållet förbrukar säljs överskottet till elnätet. Hur mycket energi säljs under dygnet? Svara i kWh.`,
+            answer: { value: 8.8, unit: 'kWh', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 18, unit: 'kWh', tol: 0.02, etikett: 'producerad energi' },
+                { del: 'b', value: 8.8, unit: 'kWh', tol: 0.02, etikett: 'såld energi' },
+            ],
+            solution: `Energin är integralen av effekten över tiden, med enheten $\\mathrm{kW} \\cdot \\mathrm{h} = \\mathrm{kWh}$.
+
+**a)** Utanför intervallet $6 \\leq t \\leq 18$ är effekten noll, så bara det intervallet bidrar. En primitiv funktion till $\\sin(k(t - 6))$ är $-\\dfrac{\\cos(k(t - 6))}{k}$, här med $k = \\dfrac{\\pi}{12}$:
+
+$$
+E = \\int_6^{18} 2{,}4\\sin\\left(\\frac{\\pi(t - 6)}{12}\\right)dt = \\left[-\\frac{2{,}4 \\cdot 12}{\\pi}\\cos\\left(\\frac{\\pi(t - 6)}{12}\\right)\\right]_6^{18}
+$$
+
+$$
+= -\\frac{28{,}8}{\\pi}\\cos(\\pi) + \\frac{28{,}8}{\\pi}\\cos(0) = \\frac{57{,}6}{\\pi} = 18{,}33\\ldots \\approx 18
+$$
+
+**Svar:** Cirka $18\\ \\mathrm{kWh}$
+
+**b)** Överskottet är effekten $P(t) - 0{,}9$ under den tid då $P(t) > 0{,}9$. Den sålda energin är alltså arean mellan sinuskurvan och den streckade linjen.
+
+**Gränserna.** Vi löser $P(t) = 0{,}9$:
+
+$$
+2{,}4\\sin\\left(\\frac{\\pi(t - 6)}{12}\\right) = 0{,}9 \\quad\\Leftrightarrow\\quad \\sin\\left(\\frac{\\pi(t - 6)}{12}\\right) = 0{,}375
+$$
+
+Vinkeln $u = \\dfrac{\\pi(t - 6)}{12}$ ligger mellan $0$ och $\\pi$ för $6 \\leq t \\leq 18$, så det finns två lösningar: $u_1 = \\arcsin 0{,}375 = 0{,}38439\\ldots$ och $u_2 = \\pi - u_1$. Tillbaka till $t$ med $t = 6 + \\dfrac{12u}{\\pi}$:
+
+$$
+t_1 = 6 + \\frac{12 \\cdot 0{,}38439\\ldots}{\\pi} = 7{,}4682\\ldots
+$$
+
+$$
+t_2 = 18 - \\frac{12 \\cdot 0{,}38439\\ldots}{\\pi} = 16{,}5317\\ldots
+$$
+
+Kurvan är symmetrisk kring $t = 12$, vilket stämmer med gränserna. Mellan $t_1$ och $t_2$ ligger sinuskurvan över linjen.
+
+**Integralen.**
+
+$$
+E_{\\text{såld}} = \\int_{t_1}^{t_2} \\left(2{,}4\\sin\\left(\\frac{\\pi(t - 6)}{12}\\right) - 0{,}9\\right)dt
+$$
+
+$$
+E_{\\text{såld}} = \\left[-\\frac{28{,}8}{\\pi}\\cos\\left(\\frac{\\pi(t - 6)}{12}\\right) - 0{,}9t\\right]_{t_1}^{t_2}
+$$
+
+Vid gränserna är $\\cos u_2 = -\\cos u_1$, så sinusdelen ger
+
+$$
+\\frac{28{,}8}{\\pi}\\left(\\cos u_1 - \\cos u_2\\right) = \\frac{28{,}8}{\\pi} \\cdot 2\\cos u_1 = \\frac{57{,}6}{\\pi} \\cdot 0{,}92702\\ldots = 16{,}996\\ldots
+$$
+
+och den konstanta delen ger $0{,}9(t_2 - t_1) = 0{,}9 \\cdot 9{,}0634\\ldots = 8{,}157\\ldots$, så att
+
+$$
+E_{\\text{såld}} = 16{,}996\\ldots - 8{,}157\\ldots = 8{,}839\\ldots \\approx 8{,}8
+$$
+
+Rimlighet: under drygt nio timmar ligger kurvan i medel ungefär en kW över linjen, så knappt tio kWh är rimligt. Hushållet förbrukar $0{,}9 \\cdot 24 = 21{,}6\\ \\mathrm{kWh}$ per dygn, och resten av förbrukningen köps från nätet på morgonen, kvällen och natten.
+
+**Svar:** Cirka $8{,}8\\ \\mathrm{kWh}$`,
+        },
+        {
+            level: 3,
+            question: `Ett föremål påverkas av kraften $F(s) = 12s - 3s^2$ (N) när det befinner sig vid läget $s$ meter, för $0 \\leq s \\leq 4$. Kraften verkar i rörelseriktningen. Föremålet ska förflyttas exakt $2$ meter, från läget $a$ till läget $a + 2$, där $0 \\leq a \\leq 2$. Bestäm det värde på $a$ som gör kraftens arbete så stort som möjligt, och ange det största arbetet.`,
+            answer: { value: 22, unit: 'J', tol: 0.02 },
+            delsvar: [
+                { value: 1, unit: 'm', tol: 0.02, etikett: '$a =$' },
+                { value: 22, unit: 'J', tol: 0.02, etikett: '$W =$' },
+            ],
+            solution: `**Arbetet som funktion av $a$.** Arbetet är integralen av kraften över sträckan:
+
+$$
+W(a) = \\int_a^{a+2} (12s - 3s^2)\\,ds = \\left[6s^2 - s^3\\right]_a^{a+2} = 6(a + 2)^2 - (a + 2)^3 - 6a^2 + a^3
+$$
+
+Vi utvecklar $(a + 2)^2 = a^2 + 4a + 4$ och $(a + 2)^3 = a^3 + 6a^2 + 12a + 8$:
+
+$$
+W(a) = 6a^2 + 24a + 24 - a^3 - 6a^2 - 12a - 8 - 6a^2 + a^3 = -6a^2 + 12a + 16
+$$
+
+**Största värdet.** Derivatan är
+
+$$
+W'(a) = -12a + 12
+$$
+
+$$
+W'(a) = 0 \\quad\\Leftrightarrow\\quad a = 1
+$$
+
+Eftersom $W''(a) = -12 < 0$ är $a = 1$ en maximipunkt. Vi jämför också med intervallets ändpunkter:
+
+$$
+W(0) = 16 \\qquad W(1) = -6 + 12 + 16 = 22 \\qquad W(2) = -24 + 24 + 16 = 16
+$$
+
+Det största värdet är alltså $W(1) = 22$.
+
+**Tolkning.** Kraften $F(s) = 3s(4 - s)$ är en parabel med symmetrilinjen $s = 2$, där den är som störst. Arbetet blir störst när sträckan på $2$ meter läggs symmetriskt kring det största värdet, alltså från $s = 1$ till $s = 3$. Kontroll med integralen direkt:
+
+$$
+\\int_1^3 (12s - 3s^2)\\,ds = \\left[6s^2 - s^3\\right]_1^3 = (54 - 27) - (6 - 1) = 27 - 5 = 22
+$$
+
+**Svar:** $a = 1$, alltså förflyttning från $s = 1\\ \\mathrm{m}$ till $s = 3\\ \\mathrm{m}$. Det största arbetet är $22\\ \\mathrm{J}$.`,
+        },
+        {
+            level: 3,
+            question: `En snabb hiss startar från stillastående. Under färden ges dess acceleration uppåt av $a(t) = kt(t - 3)(t - 6)$ (m/s²) för $0 \\leq t \\leq 6$, där $t$ är tiden i sekunder och $k$ är en positiv konstant.<br>a) Visa att hissen står still vid $t = 6$, oavsett värdet på $k$.<br>b) Hissen ska förflyttas $27$ meter uppåt under de sex sekunderna. Bestäm $k$ exakt.<br>c) Bestäm hissens största hastighet med det värdet på $k$.`,
+            answer: { value: 8.4, unit: 'm/s', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.4167, unit: '', tol: 0.02, etikett: '$k =$' },
+                { del: 'c', value: 8.4, unit: 'm/s', tol: 0.02, etikett: '$v_{\\max} =$' },
+            ],
+            solution: `**a)** Vi multiplicerar ut accelerationen:
+
+$$
+a(t) = k(t^2 - 3t)(t - 6) = k(t^3 - 9t^2 + 18t)
+$$
+
+Hastigheten är en primitiv funktion till accelerationen:
+
+$$
+v(t) = k\\left(\\frac{t^4}{4} - 3t^3 + 9t^2\\right) + C
+$$
+
+Hissen startar från stillastående, $v(0) = 0$, vilket ger $C = 0$. Vid $t = 6$:
+
+$$
+v(6) = k\\left(\\frac{6^4}{4} - 3 \\cdot 6^3 + 9 \\cdot 6^2\\right) = k(324 - 648 + 324) = k \\cdot 0 = 0
+$$
+
+Hastigheten är alltså noll vid $t = 6$, vilket värde $k$ än har.
+
+**b)** Först kontrollerar vi att hissen bara rör sig uppåt, så att förflyttningen är lika med sträckan. Vi bryter ut $t^2$:
+
+$$
+v(t) = kt^2\\left(\\frac{t^2}{4} - 3t + 9\\right) = kt^2\\left(\\frac{t}{2} - 3\\right)^2
+$$
+
+Med $k > 0$ är $v(t) \\geq 0$ i hela intervallet. Förflyttningen är integralen av hastigheten:
+
+$$
+\\Delta s = \\int_0^6 k\\left(\\frac{t^4}{4} - 3t^3 + 9t^2\\right)dt = k\\left[\\frac{t^5}{20} - \\frac{3t^4}{4} + 3t^3\\right]_0^6
+$$
+
+$$
+= k\\left(\\frac{6^5}{20} - \\frac{3 \\cdot 6^4}{4} + 3 \\cdot 6^3\\right) = k(388{,}8 - 972 + 648) = 64{,}8k
+$$
+
+Förflyttningen ska vara $27$ meter:
+
+$$
+64{,}8k = 27
+$$
+
+$$
+\\frac{64{,}8k}{\\boldsymbol{64{,}8}} = \\frac{27}{\\boldsymbol{64{,}8}}
+$$
+
+$$
+k = \\frac{27}{64{,}8} = \\frac{270}{648} = \\frac{5}{12}
+$$
+
+**Svar:** $k = \\dfrac{5}{12}$
+
+**c)** Hastigheten har sina extremvärden där $v'(t) = a(t) = 0$, alltså vid $t = 0$, $t = 3$ och $t = 6$. Vid $t = 0$ och $t = 6$ är hastigheten noll. För $0 < t < 3$ är $a(t) > 0$ och för $3 < t < 6$ är $a(t) < 0$, så $t = 3$ ger maximum:
+
+$$
+v(3) = \\frac{5}{12} \\cdot 3^2\\left(\\frac{3}{2} - 3\\right)^2 = \\frac{5}{12} \\cdot 9 \\cdot \\frac{9}{4} = \\frac{405}{48} = 8{,}4375 \\approx 8{,}4
+$$
+
+Rimlighet: om hissen hade haft sin största hastighet hela tiden hade den kommit $8{,}4 \\cdot 6 \\approx 51\\ \\mathrm{m}$. Den startar och stannar mjukt, så $27\\ \\mathrm{m}$ (ungefär hälften) är rimligt.
+
+**Svar:** Cirka $8{,}4\\ \\mathrm{m/s}$, vid $t = 3\\ \\mathrm{s}$.`,
+        },
+        {
+            level: 3,
+            question: `En vattentank har fått en spricka. Läckaget avtar med tiden eftersom trycket sjunker, och flödet ut ur tanken är $q(t) = 12e^{-0{,}2t}$ (liter/min), där $t$ är tiden i minuter efter att sprickan uppstod.<br>a) Visa att det, hur länge man än väntar, aldrig kan läcka ut mer än $60$ liter.<br>b) Efter hur lång tid har $50$ liter läckt ut? Svara exakt och med två värdesiffror.<br>c) Tanken innehöll $80$ liter när sprickan uppstod, och den fylls hela tiden på med $4{,}0$ liter/min. Bestäm den minsta vattenvolym som tanken innehåller, och när den inträffar.`,
+            answer: { value: 62, unit: 'liter', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 9.0, unit: 'min', tol: 0.02, etikett: '$T =$' },
+                { del: 'c', value: 62, unit: 'liter', tol: 0.02, etikett: '$V_{\\min} =$' },
+            ],
+            solution: `**a)** Flödet är volym per tid, så den volym som läckt ut fram till tiden $T$ är integralen av flödet. En primitiv funktion till $e^{kt}$ är $\\dfrac{e^{kt}}{k}$, här med $k = -0{,}2$:
+
+$$
+V(T) = \\int_0^T 12e^{-0{,}2t}\\,dt = \\left[\\frac{12e^{-0{,}2t}}{-0{,}2}\\right]_0^T = \\left[-60e^{-0{,}2t}\\right]_0^T = -60e^{-0{,}2T} + 60e^{0}
+$$
+
+$$
+= 60\\left(1 - e^{-0{,}2T}\\right)
+$$
+
+För varje $T \\geq 0$ är $e^{-0{,}2T} > 0$, eftersom en exponentialfunktion aldrig blir noll eller negativ. Därför är $1 - e^{-0{,}2T} < 1$ och
+
+$$
+V(T) < 60
+$$
+
+hur stort $T$ än är. När $T$ växer går $e^{-0{,}2T}$ mot noll och $V(T)$ närmar sig $60$ liter, men når aldrig dit.
+
+**b)** Vi löser $V(T) = 50$:
+
+$$
+60\\left(1 - e^{-0{,}2T}\\right) = 50
+$$
+
+$$
+\\frac{60\\left(1 - e^{-0{,}2T}\\right)}{\\boldsymbol{60}} = \\frac{50}{\\boldsymbol{60}}
+$$
+
+$$
+1 - e^{-0{,}2T} = \\frac{5}{6}
+$$
+
+$$
+1 - e^{-0{,}2T} \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} = \\frac{5}{6} \\mathbin{\\boldsymbol{-}} \\boldsymbol{1}
+$$
+
+$$
+-e^{-0{,}2T} = -\\frac{1}{6}
+$$
+
+$$
+e^{-0{,}2T} = \\frac{1}{6}
+$$
+
+Vi logaritmerar båda led:
+
+$$
+\\ln e^{-0{,}2T} = \\ln \\frac{1}{6}
+$$
+
+$$
+-0{,}2T = -\\ln 6
+$$
+
+$$
+\\frac{-0{,}2T}{\\boldsymbol{-0{,}2}} = \\frac{-\\ln 6}{\\boldsymbol{-0{,}2}}
+$$
+
+$$
+T = 5\\ln 6 = 8{,}958\\ldots \\approx 9{,}0
+$$
+
+Rimlighet: i början läcker $12$ liter per minut ut. Hade flödet varit konstant hade $50$ liter tagit drygt fyra minuter. Flödet avtar, så det tar längre tid, och nio minuter är rimligt.
+
+**Svar:** $T = 5\\ln 6 \\approx 9{,}0$ min
+
+**c)** Volymen i tanken ändras av två flöden: $4{,}0$ liter/min in och $q(t)$ ut. Vattenvolymen $V_2(t)$ i tanken vid tiden $t$ är startvolymen plus det som runnit in minus det som läckt ut, och det som läckt ut fick vi i a):
+
+$$
+V_2(t) = 80 + 4t - 60\\left(1 - e^{-0{,}2t}\\right) = 20 + 4t + 60e^{-0{,}2t}
+$$
+
+Volymen är minst där dess derivata, nettoflödet in i tanken, är noll:
+
+$$
+V_2'(t) = 4 - 12e^{-0{,}2t}
+$$
+
+$$
+4 - 12e^{-0{,}2t} = 0 \\quad\\Leftrightarrow\\quad e^{-0{,}2t} = \\dfrac{1}{3} \\quad\\Leftrightarrow\\quad -0{,}2t = -\\ln 3 \\quad\\Leftrightarrow\\quad t = 5\\ln 3 = 5{,}49\\ldots
+$$
+
+Vid $t = 0$ är $V_2'(0) = 4 - 12 = -8$, alltså negativ. Eftersom $e^{-0{,}2t}$ avtar hela tiden växer $V_2'(t)$, så derivatan är negativ före $t = 5\\ln 3$ och positiv efter. Volymen minskar först, när läckaget är större än påfyllningen, och ökar sedan. Det ger ett minimum. Med $e^{-0{,}2t} = \\dfrac{1}{3}$ insatt i $V_2(t)$:
+
+$$
+V_2(5\\ln 3) = 20 + 4 \\cdot 5\\ln 3 + 60 \\cdot \\frac{1}{3} = 40 + 20\\ln 3 = 61{,}97\\ldots \\approx 62
+$$
+
+Rimlighet: under de första fem och en halv minuterna läcker cirka $60\\left(1 - \\dfrac{1}{3}\\right) = 40$ liter ut medan cirka $22$ liter fylls på, så volymen sjunker med ungefär $18$ liter från $80$ liter.
+
+**Svar:** Som minst innehåller tanken cirka $62$ liter, efter $5\\ln 3 \\approx 5{,}5$ min.`,
+        },
+        {
+            level: 3,
+            question: `När trafikljuset slår om till grönt startar en motorcykel från stillastående vid stopplinjen. I samma ögonblick passerar en lastbil stopplinjen i körfältet bredvid, med den konstanta hastigheten $15\\ \\mathrm{m/s}$. Motorcykelns hastighet är $v(t) = 3t - 0{,}1t^2$ (m/s) för $0 \\leq t \\leq 15$, där $t$ är tiden i sekunder från att ljuset slår om.<br>a) När hinner motorcykeln ikapp lastbilen?<br>b) Hur stort är avståndet mellan fordonen som mest innan motorcykeln hinner ikapp? Svara i meter med två värdesiffror.`,
+            answer: { value: 43, unit: 'm', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 15, unit: 's', tol: 0.02, etikett: '$t =$' },
+                { del: 'b', value: 43, unit: 'm', tol: 0.02, etikett: 'största avstånd' },
+            ],
+            solution: `Vi mäter båda fordonens läge från stopplinjen. Lastbilens läge är $s_L(t) = 15t$. Motorcykelns läge är integralen av dess hastighet, från $0$ till $t$, eftersom den startar vid stopplinjen:
+
+$$
+s_M(t) = \\int_0^t (3u - 0{,}1u^2)\\,du = \\left[1{,}5u^2 - \\frac{0{,}1u^3}{3}\\right]_0^t = 1{,}5t^2 - \\frac{t^3}{30}
+$$
+
+Avståndet mellan fordonen är
+
+$$
+D(t) = s_L(t) - s_M(t) = 15t - 1{,}5t^2 + \\frac{t^3}{30}
+$$
+
+**a)** Motorcykeln är ikapp när $D(t) = 0$. Vi bryter ut $\\dfrac{t}{30}$:
+
+$$
+D(t) = \\frac{t}{30}\\left(t^2 - 45t + 450\\right) = 0
+$$
+
+Lösningen $t = 0$ är starten. Den andra faktorn ger med *pq*-formeln
+
+$$
+t = 22{,}5 \\pm \\sqrt{22{,}5^2 - 450} = 22{,}5 \\pm \\sqrt{56{,}25} = 22{,}5 \\pm 7{,}5
+$$
+
+alltså $t = 15$ eller $t = 30$. Modellen gäller bara för $0 \\leq t \\leq 15$, så $t = 30$ förkastas. Faktoriseringen $D(t) = \\dfrac{t}{30}(t - 15)(t - 30)$ visar att $D(t) > 0$ för $0 < t < 15$: lastbilen ligger före hela tiden fram till $t = 15$. Då har båda kört $s_L(15) = 15 \\cdot 15 = 225\\ \\mathrm{m}$.
+
+**Svar:** Efter $15\\ \\mathrm{s}$
+
+**b)** Avståndet är störst där $D'(t) = 0$:
+
+$$
+D'(t) = 15 - 3t + 0{,}1t^2 = 15 - v(t)
+$$
+
+Derivatan är lastbilens hastighet minus motorcykelns. Avståndet växer så länge lastbilen är snabbast och är störst när hastigheterna är lika:
+
+$$
+3t - 0{,}1t^2 = 15
+$$
+
+$$
+3t - 0{,}1t^2 \\mathbin{\\boldsymbol{-}} \\boldsymbol{15} = 15 \\mathbin{\\boldsymbol{-}} \\boldsymbol{15}
+$$
+
+$$
+-0{,}1t^2 + 3t - 15 = 0
+$$
+
+$$
+\\frac{-0{,}1t^2 + 3t - 15}{\\boldsymbol{-0{,}1}} = \\frac{0}{\\boldsymbol{-0{,}1}}
+$$
+
+$$
+t^2 - 30t + 150 = 0
+$$
+
+$$
+t = 15 \\pm \\sqrt{15^2 - 150} = 15 \\pm \\sqrt{75}
+$$
+
+Bara $t = 15 - \\sqrt{75} = 6{,}339\\ldots$ ligger i intervallet. Vid $t = 0$ är $D'(0) = 15 > 0$ och vid $t = 15$ är $D'(15) = 15 - 45 + 22{,}5 = -7{,}5 < 0$, så avståndet växer före $t = 6{,}339\\ldots$ och minskar efter. Det ger ett maximum, och i intervallets ändpunkter är avståndet noll.
+
+$$
+D(6{,}339\\ldots) = 15 \\cdot 6{,}339\\ldots - 1{,}5 \\cdot 6{,}339\\ldots^2 + \\frac{6{,}339\\ldots^3}{30} = 95{,}10\\ldots - 60{,}29\\ldots + 8{,}49\\ldots = 43{,}30\\ldots \\approx 43
+$$
+
+Rimlighet: efter drygt sex sekunder har lastbilen kört cirka $95\\ \\mathrm{m}$, och motorcykeln, som har accelererat från $0$ till $15\\ \\mathrm{m/s}$, ungefär hälften så långt.
+
+**Svar:** Som mest är avståndet cirka $43\\ \\mathrm{m}$, efter cirka $6{,}3\\ \\mathrm{s}$.`,
         },
     ],
 'ma4-3.6': [
@@ -223694,10 +227258,10 @@ $$
 **Svar:** $k = 0{,}08$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Väntetiden på en buss är likformigt fördelad mellan $0$ och $10$ minuter, så täthetsfunktionen är $f(x) = 0{,}1$ på intervallet. Bestäm sannolikheten att väntetiden blir mellan $2$ och $6$ minuter.`,
             answer: { value: 0.4, unit: '', tol: 0.01 },
-            solution: `Sannolikheten är arean under den vågräta linjen mellan $x = 2$ och $x = 6$ — en rektangel med basen $6 - 2 = 4$ och höjden $0{,}1$:
+            solution: `Sannolikheten är arean under den vågräta linjen mellan $x = 2$ och $x = 6$, alltså en rektangel med basen $6 - 2 = 4$ och höjden $0{,}1$:
 
 $$
 P(2 \\leq X \\leq 6) = \\int_2^6 0{,}1\\,dx = (6 - 2)\\cdot 0{,}1 = 4\\cdot 0{,}1 = 0{,}4
@@ -223707,7 +227271,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Funktionen $f(t) = k\\cdot e^{-0{,}0005t}$ är definierad för $t \\geq 0$. Bestäm konstanten $k$ så att $f(t)$ blir en täthetsfunktion.`,
             choices: [
                 `$k = 0{,}5$`,
@@ -223735,6 +227299,637 @@ $$
 Alternativet $2000$ är vad man får om man glömmer att invertera på slutet.
 
 **Svar:** $k = 0{,}0005$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Väntetiden $X$ sekunder på en hiss är likformigt fördelad mellan $0$ och $90$ sekunder. Figuren visar täthetsfunktionen.
+
+<svg viewBox="30 30 312 144" width="456" height="210" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En likformig täthetsfunktion: en vågrät linje f av x mellan x lika med 0 och x lika med 90 sekunder. Området under linjen mellan 60 och 90 är skuggat."><rect x="206" y="85" width="78" height="65" fill="#7c9fd6" fill-opacity="0.45"/><line x1="44" y1="150" x2="326" y2="150" stroke="#0f1620" stroke-width="1.3"/><polygon points="330,150 322,146.2 322,153.8" fill="#0f1620"/><line x1="50" y1="156" x2="50" y2="40" stroke="#0f1620" stroke-width="1.3"/><polygon points="50,36 46.2,44 53.8,44" fill="#0f1620"/><line x1="50" y1="85" x2="284" y2="85" stroke="#c2410c" stroke-width="2.2"/><line x1="284" y1="150" x2="284" y2="85" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="206" y1="150" x2="206" y2="85" stroke="#0f1620" stroke-width="1"/><line x1="50" y1="150" x2="50" y2="154" stroke="#0f1620" stroke-width="1.2"/><text x="50" y="168" font-size="12.5" text-anchor="middle" fill="#0f1620">0</text><line x1="128" y1="150" x2="128" y2="154" stroke="#0f1620" stroke-width="1.2"/><text x="128" y="168" font-size="12.5" text-anchor="middle" fill="#0f1620">30</text><line x1="206" y1="150" x2="206" y2="154" stroke="#0f1620" stroke-width="1.2"/><text x="206" y="168" font-size="12.5" text-anchor="middle" fill="#0f1620">60</text><line x1="284" y1="150" x2="284" y2="154" stroke="#0f1620" stroke-width="1.2"/><text x="284" y="168" font-size="12.5" text-anchor="middle" fill="#0f1620">90</text><text x="120" y="77" font-size="13" text-anchor="middle" fill="#c2410c"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="334" y="142" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> (s)</text></svg>
+
+Bestäm sannolikheten att man får vänta längre än $60$ sekunder.`,
+            answer: { value: 0.33, unit: '', tol: 0.02 },
+            solution: `Grafen är en vågrät linje från $0$ till $90$, så arean under den är en rektangel med basen $90$. Hela arean ska vara $1$, vilket ger höjden:
+
+$$
+90 \\cdot f(x) = 1 \\quad\\Leftrightarrow\\quad f(x) = \\frac{1}{90}
+$$
+
+Sannolikheten att väntetiden blir längre än $60$ sekunder är den skuggade rektangeln mellan $60$ och $90$:
+
+$$
+P(60 \\leq X \\leq 90) = \\int_{60}^{90} \\frac{1}{90}\\,dx = (90 - 60) \\cdot \\frac{1}{90} = \\frac{30}{90} = \\frac{1}{3} \\approx 0{,}33
+$$
+
+Rimligt: intervallet $60$ till $90$ är en tredjedel av hela intervallet.
+
+**Svar:** $\\dfrac{1}{3} \\approx 0{,}33$, alltså cirka $33\\ \\%$`,
+        },
+        {
+            level: 1,
+            question: `En slumpvariabel $X$ har täthetsfunktionen $f(x) = \\dfrac{3x^2}{8}$ för $0 \\leq x \\leq 2$ och $f(x) = 0$ för övriga $x$. Beräkna $P(0 \\leq X \\leq 1)$.`,
+            answer: { value: 0.125, unit: '', tol: 0.01 },
+            solution: `Sannolikheten är arean under grafen mellan $0$ och $1$:
+
+$$
+P(0 \\leq X \\leq 1) = \\int_0^1 \\frac{3x^2}{8}\\,dx
+$$
+
+En primitiv funktion till $\\dfrac{3x^2}{8}$ är $\\dfrac{x^3}{8}$:
+
+$$
+\\int_0^1 \\frac{3x^2}{8}\\,dx = \\left[\\frac{x^3}{8}\\right]_0^1 = \\frac{1^3}{8} - \\frac{0^3}{8} = \\frac{1}{8} = 0{,}125
+$$
+
+**Svar:** $\\dfrac{1}{8} = 0{,}125$`,
+        },
+        {
+            level: 1,
+            question: `Varje funktion nedan är definierad för $0 \\leq x \\leq 2$ och är $0$ för övriga $x$. Vilken av dem är en täthetsfunktion?`,
+            choices: [
+                `$f(x) = x$`,
+                `$f(x) = \\dfrac{x}{2}$`,
+                `$f(x) = 1$`,
+                `$f(x) = x - 1$`,
+            ],
+            correct: 1,
+            solution: `En täthetsfunktion får aldrig vara negativ, och den totala arean under grafen ska vara $1$.
+
+- $f(x) = x - 1$ är negativ för $0 \\leq x < 1$, så den faller bort direkt.
+- $f(x) = 1$ ger en rektangel med arean $2 \\cdot 1 = 2$.
+- $f(x) = x$ ger $\\displaystyle\\int_0^2 x\\,dx = \\left[\\frac{x^2}{2}\\right]_0^2 = 2$.
+- $f(x) = \\dfrac{x}{2}$ ger $\\displaystyle\\int_0^2 \\frac{x}{2}\\,dx = \\left[\\frac{x^2}{4}\\right]_0^2 = \\frac{4}{4} = 1$, och den är aldrig negativ i intervallet.
+
+**Svar:** $f(x) = \\dfrac{x}{2}$`,
+        },
+        {
+            level: 1,
+            question: `Vikten hos äpplen av en viss sort är normalfördelad med medelvärdet $150\\ \\mathrm{g}$ och standardavvikelsen $12\\ \\mathrm{g}$.
+
+<svg viewBox="28 42 280 132" width="409" height="193" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En klockformad normalfördelningskurva med toppen vid 150 gram. Området under kurvan mellan 140 och 165 gram är skuggat."><polygon points="130,150 130,79.3 131.5,76.9 133,74.5 134.5,72.2 136,69.9 137.5,67.7 139,65.6 140.5,63.6 142,61.8 143.5,60 145,58.3 146.5,56.8 148,55.4 149.5,54.2 151,53.1 152.5,52.1 154,51.4 155.5,50.8 157,50.3 158.5,50.1 160,50 161.5,50.1 163,50.3 164.5,50.8 166,51.4 167.5,52.1 169,53.1 170.5,54.2 172,55.4 173.5,56.8 175,58.3 176.5,60 178,61.8 179.5,63.6 181,65.6 182.5,67.7 184,69.9 185.5,72.2 187,74.5 188.5,76.9 190,79.3 191.5,81.8 193,84.3 194.5,86.8 196,89.3 197.5,91.9 199,94.4 200.5,96.9 202,99.4 203.5,101.8 205,104.2 205,150" fill="#7c9fd6" fill-opacity="0.45"/><line x1="34" y1="150" x2="290" y2="150" stroke="#0f1620" stroke-width="1.3"/><polygon points="294,150 286,146.2 286,153.8" fill="#0f1620"/><polyline points="40,149.6 41.5,149.6 43,149.5 44.5,149.4 46,149.3 47.5,149.2 49,149.1 50.5,149 52,148.9 53.5,148.7 55,148.6 56.5,148.4 58,148.2 59.5,148 61,147.7 62.5,147.4 64,147.1 65.5,146.8 67,146.4 68.5,146 70,145.6 71.5,145.1 73,144.6 74.5,144 76,143.4 77.5,142.8 79,142 80.5,141.3 82,140.4 83.5,139.5 85,138.6 86.5,137.6 88,136.5 89.5,135.3 91,134.1 92.5,132.8 94,131.4 95.5,129.9 97,128.4 98.5,126.8 100,125.1 101.5,123.3 103,121.4 104.5,119.5 106,117.5 107.5,115.5 109,113.3 110.5,111.1 112,108.9 113.5,106.6 115,104.2 116.5,101.8 118,99.4 119.5,96.9 121,94.4 122.5,91.9 124,89.3 125.5,86.8 127,84.3 128.5,81.8 130,79.3 131.5,76.9 133,74.5 134.5,72.2 136,69.9 137.5,67.7 139,65.6 140.5,63.6 142,61.8 143.5,60 145,58.3 146.5,56.8 148,55.4 149.5,54.2 151,53.1 152.5,52.1 154,51.4 155.5,50.8 157,50.3 158.5,50.1 160,50 161.5,50.1 163,50.3 164.5,50.8 166,51.4 167.5,52.1 169,53.1 170.5,54.2 172,55.4 173.5,56.8 175,58.3 176.5,60 178,61.8 179.5,63.6 181,65.6 182.5,67.7 184,69.9 185.5,72.2 187,74.5 188.5,76.9 190,79.3 191.5,81.8 193,84.3 194.5,86.8 196,89.3 197.5,91.9 199,94.4 200.5,96.9 202,99.4 203.5,101.8 205,104.2 206.5,106.6 208,108.9 209.5,111.1 211,113.3 212.5,115.5 214,117.5 215.5,119.5 217,121.4 218.5,123.3 220,125.1 221.5,126.8 223,128.4 224.5,129.9 226,131.4 227.5,132.8 229,134.1 230.5,135.3 232,136.5 233.5,137.6 235,138.6 236.5,139.5 238,140.4 239.5,141.3 241,142 242.5,142.8 244,143.4 245.5,144 247,144.6 248.5,145.1 250,145.6 251.5,146 253,146.4 254.5,146.8 256,147.1 257.5,147.4 259,147.7 260.5,148 262,148.2 263.5,148.4 265,148.6 266.5,148.7 268,148.9 269.5,149 271,149.1 272.5,149.2 274,149.3 275.5,149.4 277,149.5 278.5,149.6 280,149.6" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linejoin="round"/><line x1="130" y1="150" x2="130" y2="79.3" stroke="#0f1620" stroke-width="1"/><line x1="205" y1="150" x2="205" y2="104.2" stroke="#0f1620" stroke-width="1"/><line x1="160" y1="150" x2="160" y2="50" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="130" y1="150" x2="130" y2="154" stroke="#0f1620" stroke-width="1.2"/><text x="130" y="168" font-size="12.5" text-anchor="middle" fill="#0f1620">140</text><line x1="160" y1="150" x2="160" y2="154" stroke="#0f1620" stroke-width="1.2"/><text x="160" y="168" font-size="12.5" text-anchor="middle" fill="#0f1620">150</text><line x1="205" y1="150" x2="205" y2="154" stroke="#0f1620" stroke-width="1.2"/><text x="205" y="168" font-size="12.5" text-anchor="middle" fill="#0f1620">165</text><text x="302" y="142" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> (g)</text></svg>
+
+Bestäm med digitalt hjälpmedel sannolikheten att ett slumpvis valt äpple väger mellan $140\\ \\mathrm{g}$ och $165\\ \\mathrm{g}$.`,
+            answer: { value: 0.69, unit: '', tol: 0.02 },
+            solution: `En normalfördelning har ingen enkel primitiv funktion, så arean under klockkurvan beräknas med ett digitalt hjälpmedel, till exempel sannolikhetskalkylatorn i GeoGebra.
+
+$$
+\\left[ \\begin{array}{l}
+\\mu = 150 \\\\
+\\sigma = 12
+\\end{array} \\right]
+$$
+
+Vi väljer normalfördelning, fyller i $\\mu$ och $\\sigma$ och anger intervallet från $140$ till $165$:
+
+$$
+P(140 \\leq X \\leq 165) = 0{,}692\\ldots \\approx 0{,}69
+$$
+
+Rimligt: intervallet sträcker sig ungefär en standardavvikelse åt vardera hållet från medelvärdet, och där ligger cirka två tredjedelar av alla värden.
+
+**Svar:** Cirka $0{,}69$, alltså $69\\ \\%$`,
+        },
+        // ── Nivå 2 (Mellan), nya ──────────────────────────────────────────
+        {
+            level: 2,
+            question: `Tiden $T$ minuter mellan två samtal till en kundtjänst har täthetsfunktionen $f(t) = 0{,}25 \\cdot e^{-0{,}25t}$ för $t \\geq 0$. Beräkna sannolikheten att det dröjer mer än $6$ minuter till nästa samtal.`,
+            answer: { value: 0.22, unit: '', tol: 0.03 },
+            solution: `Hela arean under grafen är $1$. Sannolikheten att det dröjer mer än $6$ minuter är därför $1$ minus sannolikheten att det dröjer högst $6$ minuter:
+
+$$
+P(T > 6) = 1 - P(0 \\leq T \\leq 6)
+$$
+
+En primitiv funktion till $0{,}25 \\cdot e^{-0{,}25t}$ är $0{,}25 \\cdot \\dfrac{e^{-0{,}25t}}{-0{,}25} = -e^{-0{,}25t}$:
+
+$$
+P(0 \\leq T \\leq 6) = \\int_0^6 0{,}25 \\cdot e^{-0{,}25t}\\,dt = \\left[-e^{-0{,}25t}\\right]_0^6 = -e^{-1{,}5} - \\left(-e^{0}\\right) = 1 - e^{-1{,}5}
+$$
+
+Insättning ger
+
+$$
+P(T > 6) = 1 - \\left(1 - e^{-1{,}5}\\right) = e^{-1{,}5} = 0{,}2231\\ldots \\approx 0{,}22
+$$
+
+**Svar:** Cirka $0{,}22$, alltså $22\\ \\%$`,
+        },
+        {
+            level: 2,
+            question: `Funktionen $f(x) = k \\cdot (4 - x^2)$ är definierad för $0 \\leq x \\leq 2$ och är $0$ för övriga $x$.<br>a) Bestäm konstanten $k$ så att $f(x)$ blir en täthetsfunktion.<br>b) Beräkna $P(0 \\leq X \\leq 1)$ exakt.`,
+            answer: { value: 0.1875, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.1875, unit: '', etikett: '$k =$' },
+                { del: 'b', value: 0.6875, unit: '', etikett: '$P =$' },
+            ],
+            solution: `**a)** Den totala arean under grafen ska vara $1$:
+
+$$
+\\int_0^2 k \\cdot (4 - x^2)\\,dx = 1
+$$
+
+$$
+k \\cdot \\left[4x - \\frac{x^3}{3}\\right]_0^2 = k \\cdot \\left(8 - \\frac{8}{3}\\right) = k \\cdot \\frac{16}{3} = 1 \\quad\\Leftrightarrow\\quad k = \\frac{3}{16}
+$$
+
+Funktionen är dessutom aldrig negativ i intervallet, eftersom $4 - x^2 \\geq 0$ när $0 \\leq x \\leq 2$.
+
+**Svar:** $k = \\dfrac{3}{16} = 0{,}1875$
+
+**b)** Med $k = \\dfrac{3}{16}$ blir sannolikheten arean mellan $0$ och $1$:
+
+$$
+P(0 \\leq X \\leq 1) = \\frac{3}{16} \\cdot \\left[4x - \\frac{x^3}{3}\\right]_0^1 = \\frac{3}{16} \\cdot \\left(4 - \\frac{1}{3}\\right) = \\frac{3}{16} \\cdot \\frac{11}{3} = \\frac{11}{16} = 0{,}6875
+$$
+
+Rimligt: grafen är högst nära $x = 0$, så den första halvan av intervallet ska ha mer än hälften av sannolikheten.
+
+**Svar:** $\\dfrac{11}{16}$`,
+        },
+        {
+            level: 2,
+            question: `En slumpvariabel $X$ har täthetsfunktionen $f(x) = \\dfrac{x}{8}$ för $0 \\leq x \\leq 4$ och $f(x) = 0$ för övriga $x$. Bestäm det tal $m$ som delar sannolikheten mitt itu, alltså så att $P(0 \\leq X \\leq m) = 0{,}5$. Svara exakt.`,
+            answer: { value: 2.83, unit: '', tol: 0.01 },
+            solution: `Sannolikheten från $0$ till $m$ är arean under grafen mellan $0$ och $m$:
+
+$$
+P(0 \\leq X \\leq m) = \\int_0^m \\frac{x}{8}\\,dx = \\left[\\frac{x^2}{16}\\right]_0^m = \\frac{m^2}{16}
+$$
+
+Den ska vara $0{,}5$:
+
+$$
+\\frac{m^2}{16} = 0{,}5
+$$
+
+$$
+\\frac{m^2}{16} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{16} = 0{,}5 \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{16}
+$$
+
+$$
+m^2 = 8
+$$
+
+$$
+m = \\pm\\sqrt{8}
+$$
+
+Bara den positiva roten ligger i intervallet $0 \\leq x \\leq 4$, så $m = \\sqrt{8} = 2\\sqrt{2} \\approx 2{,}83$.
+
+Rimligt: grafen växer med $x$, så sannolikheten ligger förskjuten åt höger, och då ska $m$ ligga till höger om intervallets mitt $2$.
+
+**Svar:** $m = 2\\sqrt{2} \\approx 2{,}83$`,
+        },
+        {
+            level: 2,
+            question: `Ett budföretag levererar paket inom en stad. Leveranstiden $X$ timmar har täthetsfunktionen i figuren. Grafen stiger rätlinjigt från origo till höjden $c$ vid $x = 2$ och sjunker sedan rätlinjigt till $0$ vid $x = 6$.
+
+<svg viewBox="28 26 334 166" width="453" height="225" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Täthetsfunktionen f av x är en triangel. Den stiger rätlinjigt från origo till höjden c vid x lika med 2 och sjunker sedan rätlinjigt till noll vid x lika med 6. Rutnätet har en lodrät linje för varje timme."><line x1="95" y1="170" x2="95" y2="50" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="140" y1="170" x2="140" y2="50" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="185" y1="170" x2="185" y2="50" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="230" y1="170" x2="230" y2="50" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="275" y1="170" x2="275" y2="50" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="320" y1="170" x2="320" y2="50" stroke="rgba(15,22,32,0.15)" stroke-width="1"/><line x1="44" y1="170" x2="348" y2="170" stroke="#0f1620" stroke-width="1.3"/><polygon points="352,170 344,166.2 344,173.8" fill="#0f1620"/><line x1="50" y1="176" x2="50" y2="36" stroke="#0f1620" stroke-width="1.3"/><polygon points="50,32 46.2,40 53.8,40" fill="#0f1620"/><line x1="50" y1="60" x2="140" y2="60" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><polyline points="50,170 140,60 320,170" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linejoin="round"/><line x1="50" y1="170" x2="50" y2="174" stroke="#0f1620" stroke-width="1.2"/><text x="50" y="188" font-size="12.5" text-anchor="middle" fill="#0f1620">0</text><line x1="95" y1="170" x2="95" y2="174" stroke="#0f1620" stroke-width="1.2"/><text x="95" y="188" font-size="12.5" text-anchor="middle" fill="#0f1620">1</text><line x1="140" y1="170" x2="140" y2="174" stroke="#0f1620" stroke-width="1.2"/><text x="140" y="188" font-size="12.5" text-anchor="middle" fill="#0f1620">2</text><line x1="185" y1="170" x2="185" y2="174" stroke="#0f1620" stroke-width="1.2"/><text x="185" y="188" font-size="12.5" text-anchor="middle" fill="#0f1620">3</text><line x1="230" y1="170" x2="230" y2="174" stroke="#0f1620" stroke-width="1.2"/><text x="230" y="188" font-size="12.5" text-anchor="middle" fill="#0f1620">4</text><line x1="275" y1="170" x2="275" y2="174" stroke="#0f1620" stroke-width="1.2"/><text x="275" y="188" font-size="12.5" text-anchor="middle" fill="#0f1620">5</text><line x1="320" y1="170" x2="320" y2="174" stroke="#0f1620" stroke-width="1.2"/><text x="320" y="188" font-size="12.5" text-anchor="middle" fill="#0f1620">6</text><text x="42" y="65" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">c</tspan></text><text x="58" y="40" font-size="13" text-anchor="start" fill="#c2410c"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="356" y="162" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan> (h)</text></svg>
+
+a) Bestäm höjden $c$.<br>b) Bestäm sannolikheten att en leverans tar mer än $4$ timmar.`,
+            answer: { value: 0.33, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 0.33, unit: '', etikett: '$c =$', tol: 0.02 },
+                { del: 'b', value: 0.167, unit: '', etikett: '$P =$', tol: 0.02 },
+            ],
+            solution: `**a)** Arean under grafen är en triangel med basen $6$ och höjden $c$. Hela arean ska vara $1$:
+
+$$
+\\frac{6 \\cdot c}{2} = 1 \\quad\\Leftrightarrow\\quad 3c = 1 \\quad\\Leftrightarrow\\quad c = \\frac{1}{3}
+$$
+
+**Svar:** $c = \\dfrac{1}{3} \\approx 0{,}33$
+
+**b)** Sannolikheten är arean under grafen till höger om $x = 4$. Den delen är en mindre triangel med basen $6 - 4 = 2$. Grafen sjunker rätlinjigt från $\\dfrac{1}{3}$ vid $x = 2$ till $0$ vid $x = 6$, alltså på $4$ timmar. Vid $x = 4$ återstår $2$ av de $4$ timmarna, så höjden är hälften:
+
+$$
+f(4) = \\frac{1}{2} \\cdot \\frac{1}{3} = \\frac{1}{6}
+$$
+
+$$
+P(X > 4) = \\frac{2 \\cdot \\frac{1}{6}}{2} = \\frac{1}{6} \\approx 0{,}17
+$$
+
+**Svar:** $\\dfrac{1}{6} \\approx 0{,}17$`,
+        },
+        {
+            level: 2,
+            question: `En maskin tillverkar skruvar som ska vara $12{,}0\\ \\mathrm{mm}$ långa. Längden är normalfördelad med medelvärdet $12{,}0\\ \\mathrm{mm}$ och standardavvikelsen $0{,}15\\ \\mathrm{mm}$. En skruv kasseras om längden avviker mer än $0{,}3\\ \\mathrm{mm}$ från $12{,}0\\ \\mathrm{mm}$. Hur stor andel av skruvarna kasseras? Ange svaret i procent.`,
+            answer: { value: 4.6, unit: '%', tol: 0.03 },
+            solution: `En skruv kasseras om den är kortare än $11{,}7\\ \\mathrm{mm}$ eller längre än $12{,}3\\ \\mathrm{mm}$. Det är två öppna intervall, ett på varje sida om medelvärdet.
+
+$$
+\\left[ \\begin{array}{l}
+\\mu = 12{,}0 \\\\
+\\sigma = 0{,}15
+\\end{array} \\right]
+$$
+
+Med sannolikhetskalkylatorn får vi sannolikheten för en för lång skruv:
+
+$$
+P(X > 12{,}3) = 0{,}02275\\ldots
+$$
+
+Normalfördelningen är symmetrisk kring medelvärdet, och $11{,}7$ ligger lika långt under $12{,}0$ som $12{,}3$ ligger över. Därför är $P(X < 11{,}7)$ lika stor, och den sammanlagda sannolikheten blir
+
+$$
+P(\\text{kassera}) = 2 \\cdot 0{,}02275\\ldots = 0{,}0455\\ldots \\approx 0{,}046 = 4{,}6\\ \\%
+$$
+
+Man kan också räkna $1 - P(11{,}7 \\leq X \\leq 12{,}3)$ direkt i hjälpmedlet, med samma resultat.
+
+**Svar:** Cirka $4{,}6\\ \\%$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────────
+        {
+            level: 3,
+            question: `Livslängden $T$ timmar för en viss typ av komponent har täthetsfunktionen $f(t) = k \\cdot e^{-kt}$ för $t \\geq 0$, där $k$ är en positiv konstant.<br>a) Visa att $f(t)$ är en täthetsfunktion för varje $k > 0$.<br>b) Bestäm, uttryckt i $k$, den tid $m$ för vilken $P(0 \\leq T \\leq m) = 0{,}5$.<br>c) För en komponent är $m = 2000$ timmar. Bestäm sannolikheten att den går sönder inom $1000$ timmar. Svara exakt och med två decimaler.`,
+            answer: { value: 0.29, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 0.29, unit: '', etikett: '$P =$', tol: 0.02 },
+            ],
+            solution: `**a)** Två krav ska vara uppfyllda. När $k > 0$ är både $k$ och $e^{-kt}$ positiva, så $f(t) > 0$ för alla $t \\geq 0$. Den totala arean beräknas med en generaliserad integral. Vi integrerar först till en övre gräns $b$:
+
+$$
+\\int_0^b k \\cdot e^{-kt}\\,dt = \\left[-e^{-kt}\\right]_0^b = -e^{-kb} - \\left(-e^{0}\\right) = 1 - e^{-kb}
+$$
+
+När $b \\to \\infty$ går $e^{-kb} \\to 0$ eftersom $k > 0$, så
+
+$$
+\\int_0^{\\infty} k \\cdot e^{-kt}\\,dt = 1 - 0 = 1
+$$
+
+Båda kraven gäller för varje $k > 0$, så $f(t)$ är en täthetsfunktion.
+
+**b)** Med samma primitiva funktion som i a) blir villkoret
+
+$$
+\\int_0^m k \\cdot e^{-kt}\\,dt = 1 - e^{-km} = 0{,}5
+$$
+
+$$
+e^{-km} = 0{,}5
+$$
+
+$$
+-km = \\ln 0{,}5
+$$
+
+$$
+m = \\frac{\\ln 0{,}5}{-k} = \\frac{\\ln 2}{k}
+$$
+
+eftersom $\\ln 0{,}5 = -\\ln 2$.
+
+**Svar:** $m = \\dfrac{\\ln 2}{k}$
+
+**c)** Från b) är $\\dfrac{\\ln 2}{k} = 2000$, alltså $k = \\dfrac{\\ln 2}{2000}$. Insättning i $P(0 \\leq T \\leq 1000) = 1 - e^{-k \\cdot 1000}$ ger
+
+$$
+P(0 \\leq T \\leq 1000) = 1 - e^{-\\frac{\\ln 2}{2000} \\cdot 1000} = 1 - e^{-\\frac{\\ln 2}{2}} = 1 - 2^{-\\frac{1}{2}} = 1 - \\frac{1}{\\sqrt{2}}
+$$
+
+$$
+1 - \\frac{1}{\\sqrt{2}} = 0{,}2928\\ldots \\approx 0{,}29
+$$
+
+Rimligt: på halva tiden $m$ ska mindre än hälften av komponenterna ha gått sönder, men mer än en fjärdedel, eftersom grafen är högst i början.
+
+**Svar:** $1 - \\dfrac{1}{\\sqrt{2}} \\approx 0{,}29$`,
+        },
+        {
+            level: 3,
+            question: `Funktionen $f(x) = c + kx$ är definierad för $0 \\leq x \\leq 2$ och är $0$ för övriga $x$. Här är $c$ och $k$ konstanter.<br>a) Undersök för vilka värden på $c$ det finns ett $k$ så att $f(x)$ är en täthetsfunktion.<br>b) Vilket är det största värde som $P(0 \\leq X \\leq 1)$ kan få för en sådan täthetsfunktion?`,
+            answer: { value: 0.75, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.75, unit: '', etikett: '$P =$' },
+            ],
+            solution: `**a)** Kravet på arean ger ett samband mellan $c$ och $k$:
+
+$$
+\\int_0^2 (c + kx)\\,dx = \\left[cx + \\frac{kx^2}{2}\\right]_0^2 = 2c + 2k = 1 \\quad\\Leftrightarrow\\quad k = \\frac{1 - 2c}{2} \\tag{1}
+$$
+
+Till varje $c$ finns alltså precis ett $k$ som ger arean $1$. Dessutom får $f(x)$ aldrig vara negativ. Grafen är en rät linje, så det minsta värdet i intervallet finns i en av ändpunkterna. Det räcker därför att kräva $f(0) \\geq 0$ och $f(2) \\geq 0$.
+
+$$
+f(0) = c \\geq 0
+$$
+
+Insättning av (1), $k = \\dfrac{1 - 2c}{2}$, ger
+
+$$
+f(2) = c + 2k = c + (1 - 2c) = 1 - c \\geq 0 \\quad\\Leftrightarrow\\quad c \\leq 1
+$$
+
+Gränsfallen ingår: $c = 0$ ger $f(x) = \\dfrac{x}{2}$ och $c = 1$ ger $f(x) = 1 - \\dfrac{x}{2}$, och båda är täthetsfunktioner med värdet $0$ i ena ändpunkten. För $c < 0$ är $f(0)$ negativ och för $c > 1$ är $f(2)$ negativ.
+
+**Svar:** $0 \\leq c \\leq 1$
+
+**b)** Med (1), $k = \\dfrac{1 - 2c}{2}$, blir
+
+$$
+P(0 \\leq X \\leq 1) = \\int_0^1 (c + kx)\\,dx = c + \\frac{k}{2} = c + \\frac{1 - 2c}{4} = \\frac{1}{4} + \\frac{c}{2}
+$$
+
+Uttrycket växer med $c$, och enligt a) är det största tillåtna värdet $c = 1$:
+
+$$
+P(0 \\leq X \\leq 1) = \\frac{1}{4} + \\frac{1}{2} = \\frac{3}{4}
+$$
+
+Då är $f(x) = 1 - \\dfrac{x}{2}$, en linje som sjunker från $1$ till $0$, så så mycket sannolikhet som möjligt ligger i den vänstra halvan.
+
+**Svar:** $\\dfrac{3}{4}$`,
+        },
+        {
+            level: 3,
+            question: `Funktionen $f(x) = \\dfrac{k}{x^2}$ är definierad för $x \\geq 1$ och är $0$ för $x < 1$.<br>a) Bestäm konstanten $k$ så att $f(x)$ blir en täthetsfunktion.<br>b) Bestäm det tal $t$ för vilket $P(X > t) = 0{,}01$.<br>c) Förklara varför funktionen $g(x) = \\dfrac{k}{x}$ för $x \\geq 1$ inte kan bli en täthetsfunktion, oavsett värdet på $k$.`,
+            answer: { value: 1, unit: '' },
+            delsvar: [
+                { del: 'a', value: 1, unit: '', etikett: '$k =$' },
+                { del: 'b', value: 100, unit: '', etikett: '$t =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Intervallet saknar övre gräns, så den totala arean är en generaliserad integral. Vi integrerar först till en övre gräns $b$:
+
+$$
+\\int_1^b \\frac{k}{x^2}\\,dx = \\left[-\\frac{k}{x}\\right]_1^b = -\\frac{k}{b} + \\frac{k}{1} = k - \\frac{k}{b}
+$$
+
+När $b \\to \\infty$ går $\\dfrac{k}{b} \\to 0$, så den totala arean är $k$. Den ska vara $1$, alltså $k = 1$. Med $k = 1$ är $f(x) > 0$ för alla $x \\geq 1$.
+
+**Svar:** $k = 1$
+
+**b)** Sannolikheten att $X$ är större än $t$ är arean från $t$ till oändligheten. På samma sätt som i a) blir den
+
+$$
+P(X > t) = \\int_t^{\\infty} \\frac{1}{x^2}\\,dx = 0 - \\left(-\\frac{1}{t}\\right) = \\frac{1}{t}
+$$
+
+$$
+\\frac{1}{t} = 0{,}01 \\quad\\Leftrightarrow\\quad t = 100
+$$
+
+**Svar:** $t = 100$
+
+**c)** För $k = 0$ är arean $0$, och för $k < 0$ är $g(x)$ negativ, så bara $k > 0$ återstår. Arean fram till en övre gräns $b$ är då
+
+$$
+\\int_1^b \\frac{k}{x}\\,dx = \\left[k \\ln x\\right]_1^b = k \\ln b - k \\ln 1 = k \\ln b
+$$
+
+När $b \\to \\infty$ växer $\\ln b$ obegränsat, så arean under hela grafen blir oändligt stor för varje $k > 0$. Den kan alltså aldrig bli $1$.
+
+**Svar:** Arean under $g(x)$ är $0$ för $k = 0$ och oändligt stor för $k > 0$, och för $k < 0$ är $g(x)$ negativ. Kravet att den totala arean är $1$ kan därför inte uppfyllas.`,
+        },
+        {
+            level: 3,
+            question: `Livslängden $T$ timmar för en viss sorts lysdiodlampa har täthetsfunktionen $f(t) = k \\cdot e^{-kt}$ för $t \\geq 0$, där $k$ är en positiv konstant. Andelen $p$ av lamporna fungerar fortfarande efter $800$ timmar.<br>a) Bestäm ett uttryck i $p$ för sannolikheten att en lampa går sönder mellan $800$ och $1600$ timmar.<br>b) För vilket värde på $p$ blir sannolikheten i a) så stor som möjligt, och hur stor är den då?`,
+            answer: { value: 0.25, unit: '' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.5, unit: '', etikett: '$p =$' },
+                { del: 'b', value: 0.25, unit: '', etikett: '$P =$' },
+            ],
+            solution: `Sannolikheten att en lampa fortfarande fungerar efter $s$ timmar är arean under grafen från $s$ till oändligheten. En primitiv funktion till $k \\cdot e^{-kt}$ är $-e^{-kt}$, och $e^{-kt} \\to 0$ när $t \\to \\infty$ eftersom $k > 0$:
+
+$$
+P(T > s) = \\int_s^{\\infty} k \\cdot e^{-kt}\\,dt = 0 - \\left(-e^{-ks}\\right) = e^{-ks}
+$$
+
+Andelen som fungerar efter $800$ timmar är alltså
+
+$$
+p = e^{-800k} \\tag{1}
+$$
+
+Eftersom $k > 0$ ligger $e^{-800k}$ mellan $0$ och $1$, så $0 < p < 1$.
+
+**a)** Sannolikheten för intervallet är arean mellan $800$ och $1600$:
+
+$$
+P(800 \\leq T \\leq 1600) = \\left[-e^{-kt}\\right]_{800}^{1600} = -e^{-1600k} + e^{-800k} = e^{-800k} - \\left(e^{-800k}\\right)^2
+$$
+
+Insättning av (1), $p = e^{-800k}$, ger
+
+$$
+P(800 \\leq T \\leq 1600) = p - p^2
+$$
+
+**Svar:** $p - p^2$
+
+**b)** Vi söker största värdet av $g(p) = p - p^2$ när $0 < p < 1$. Derivatan är
+
+$$
+g'(p) = 1 - 2p
+$$
+
+som är $0$ när $p = \\dfrac{1}{2}$. Andraderivatan $g''(p) = -2$ är negativ, så det är ett maximum. Nära ändpunkterna $p = 0$ och $p = 1$ går $g(p)$ mot $0$, så maximipunkten ger det största värdet:
+
+$$
+g\\left(\\frac{1}{2}\\right) = \\frac{1}{2} - \\frac{1}{4} = \\frac{1}{4}
+$$
+
+Rimligt: är $p$ nära $1$ håller nästan alla lampor även efter $1600$ timmar, och är $p$ nära $0$ har nästan alla gått sönder redan före $800$ timmar. I båda fallen går få lampor sönder mellan $800$ och $1600$ timmar, så det största värdet ska ligga mittemellan.
+
+**Svar:** $p = 0{,}5$, och sannolikheten är då $\\dfrac{1}{4} = 0{,}25$`,
+        },
+        {
+            level: 3,
+            question: `En maskin fyller flaskor med saft. Volymen är normalfördelad med standardavvikelsen $4\\ \\mathrm{ml}$, och medelvärdet $\\mu$ går att ställa in. På etiketten står det $500\\ \\mathrm{ml}$, och högst $1\\ \\%$ av flaskorna får innehålla mindre än så.<br>a) Vilket är det minsta medelvärde, i hela milliliter, som maskinen kan ställas in på?<br>b) Flaskorna rymmer $520\\ \\mathrm{ml}$, och även andelen flaskor som svämmar över får vara högst $1\\ \\%$. Maskinen byts mot en där också standardavvikelsen går att ställa in. Bestäm den största standardavvikelse som gör att båda kraven kan uppfyllas, och vilket medelvärde maskinen då ska ställas in på.`,
+            answer: { value: 510, unit: 'ml', tol: 0.0009 },
+            delsvar: [
+                { del: 'a', value: 510, unit: 'ml', etikett: '$\\mu =$', tol: 0.0009 },
+                { del: 'b', value: 4.29, unit: 'ml', etikett: '$\\sigma =$', tol: 0.01 },
+                { del: 'b', value: 510, unit: 'ml', etikett: '$\\mu =$', tol: 0.0009 },
+            ],
+            solution: `**a)** Det okända är nu medelvärdet, inte sannolikheten. Kravet är att arean under klockkurvan till vänster om $500$ ska vara högst $0{,}01$.
+
+Formen på klockkurvan bestäms helt av $\\sigma$. Byter vi $\\mu$ flyttas hela kurvan i sidled utan att ändra form. Vi tar därför först reda på hur långt under medelvärdet den gräns ligger som har arean $0{,}01$ till vänster om sig. Med sannolikhetskalkylatorn, normalfördelning med $\\mu = 0$ och $\\sigma = 4$, ger $P(X \\leq a) = 0{,}01$:
+
+$$
+a = -9{,}305\\ldots
+$$
+
+Gränsen $500\\ \\mathrm{ml}$ ska alltså ligga minst $9{,}305\\ldots\\ \\mathrm{ml}$ under medelvärdet:
+
+$$
+\\mu - 500 \\geq 9{,}305\\ldots
+$$
+
+$$
+\\mu - 500 \\mathbin{\\boldsymbol{+}} \\boldsymbol{500} \\geq 9{,}305\\ldots \\mathbin{\\boldsymbol{+}} \\boldsymbol{500}
+$$
+
+$$
+\\mu \\geq 509{,}305\\ldots
+$$
+
+Medelvärdet ska anges i hela milliliter. Avrundar vi till $509\\ \\mathrm{ml}$ hamnar vi under gränsen, och då blir andelen för små flaskor större än $1\\ \\%$. Vi måste därför avrunda uppåt, till $510\\ \\mathrm{ml}$.
+
+Kontroll med hjälpmedlet: med $\\mu = 510$ och $\\sigma = 4$ är $P(X < 500) = 0{,}0062\\ldots$, alltså cirka $0{,}6\\ \\%$, och med $\\mu = 509$ är den $0{,}0122\\ldots$, alltså över $1\\ \\%$.
+
+**Svar:** $510\\ \\mathrm{ml}$
+
+**b)** Ändras $\\sigma$ sträcks klockkurvan ut eller trycks ihop i sidled, och då ändras alla avstånd från medelvärdet i samma proportion. Med $\\mu = 0$ och $\\sigma = 1$ ger sannolikhetskalkylatorn $P(X \\leq a) = 0{,}01$ för $a = -2{,}326\\ldots$. Gränsen med arean $0{,}01$ utanför sig ligger alltså $2{,}326\\ldots \\cdot \\sigma$ från medelvärdet (i deluppgift a var det $2{,}326\\ldots \\cdot 4 = 9{,}305\\ldots$). Kurvan är symmetrisk, så detsamma gäller på höger sida.
+
+De två kraven blir
+
+$$
+\\begin{cases}
+\\mu - 500 \\geq 2{,}326\\ldots \\cdot \\sigma & (1) \\\\
+520 - \\mu \\geq 2{,}326\\ldots \\cdot \\sigma & (2)
+\\end{cases}
+$$
+
+Vi adderar (1) och (2) led för led, så att $\\mu$ försvinner:
+
+$$
+20 \\geq 2 \\cdot 2{,}326\\ldots \\cdot \\sigma
+$$
+
+$$
+\\frac{20}{2 \\cdot 2{,}326\\ldots} \\geq \\frac{2 \\cdot 2{,}326\\ldots \\cdot \\sigma}{2 \\cdot 2{,}326\\ldots}
+$$
+
+$$
+\\sigma \\leq 4{,}298\\ldots
+$$
+
+När $\\sigma$ har sitt största värde gäller likhet i både (1) och (2), alltså $\\mu - 500 = 520 - \\mu$, vilket ger $\\mu = 510$. Med varje annat medelvärde blir den ena svansen större än $1\\ \\%$.
+
+Standardavvikelsen avrundas nedåt, eftersom $\\sigma = 4{,}30$ ger något mer än $1\\ \\%$ i varje svans. Kontroll med hjälpmedlet: med $\\mu = 510$ och $\\sigma = 4{,}29$ är $P(X < 500) = 0{,}0098\\ldots$
+
+**Svar:** Standardavvikelsen får vara högst cirka $4{,}29\\ \\mathrm{ml}$, och medelvärdet ska då vara $510\\ \\mathrm{ml}$.`,
+        },
+        {
+            level: 3,
+            question: `Funktionen $f(x) = k \\cdot \\sin x$ är definierad för $0 \\leq x \\leq \\pi$ och är $0$ för övriga $x$.<br>a) Bestäm konstanten $k$ så att $f(x)$ blir en täthetsfunktion.<br>b) Bestäm exakt två tal $a$ och $b$ som ligger symmetriskt kring $\\dfrac{\\pi}{2}$ och uppfyller $P(a \\leq X \\leq b) = \\dfrac{1}{2}$.`,
+            answer: { value: 0.5, unit: '' },
+            delsvar: [
+                { del: 'a', value: 0.5, unit: '', etikett: '$k =$' },
+                { del: 'b', value: 1.047, unit: '', etikett: '$a =$', tol: 0.01 },
+                { del: 'b', value: 2.094, unit: '', etikett: '$b =$', tol: 0.01 },
+            ],
+            solution: `**a)** En primitiv funktion till $\\sin x$ är $-\\cos x$. Den totala arean ska vara $1$:
+
+$$
+\\int_0^{\\pi} k \\cdot \\sin x\\,dx = k \\cdot \\left[-\\cos x\\right]_0^{\\pi} = k \\cdot \\left(-\\cos \\pi + \\cos 0\\right) = k \\cdot (1 + 1) = 2k = 1
+$$
+
+$$
+k = \\frac{1}{2}
+$$
+
+Med $k = \\dfrac{1}{2}$ är $f(x) \\geq 0$ i hela intervallet, eftersom $\\sin x \\geq 0$ när $0 \\leq x \\leq \\pi$.
+
+**Svar:** $k = \\dfrac{1}{2}$
+
+**b)** Grafen till $\\sin x$ är symmetrisk kring $x = \\dfrac{\\pi}{2}$. Om mittintervallet ska ha sannolikheten $\\dfrac{1}{2}$ fördelas den återstående halvan lika på de två ytterdelarna, så
+
+$$
+P(0 \\leq X \\leq a) = \\frac{1}{4}
+$$
+
+$$
+\\frac{1}{2} \\cdot \\left[-\\cos x\\right]_0^{a} = \\frac{1}{2} \\cdot (1 - \\cos a) = \\frac{1}{4}
+$$
+
+$$
+1 - \\cos a = \\frac{1}{2} \\quad\\Leftrightarrow\\quad \\cos a = \\frac{1}{2}
+$$
+
+I intervallet $0 \\leq a \\leq \\dfrac{\\pi}{2}$ har ekvationen bara lösningen $a = \\dfrac{\\pi}{3}$. Symmetrin ger $b = \\pi - \\dfrac{\\pi}{3} = \\dfrac{2\\pi}{3}$.
+
+Kontroll:
+
+$$
+P\\left(\\frac{\\pi}{3} \\leq X \\leq \\frac{2\\pi}{3}\\right) = \\frac{1}{2} \\cdot \\left(-\\cos \\frac{2\\pi}{3} + \\cos \\frac{\\pi}{3}\\right) = \\frac{1}{2} \\cdot \\left(\\frac{1}{2} + \\frac{1}{2}\\right) = \\frac{1}{2}
+$$
+
+**Svar:** $a = \\dfrac{\\pi}{3}$ och $b = \\dfrac{2\\pi}{3}$`,
+        },
+        {
+            level: 3,
+            question: `Funktionen $f(x) = k \\cdot x^2 \\cdot (3 - x)$ är definierad för $0 \\leq x \\leq 3$ och är $0$ för övriga $x$.<br>a) Bestäm konstanten $k$ så att $f(x)$ blir en täthetsfunktion.<br>b) Ett intervall med längden $1$ ska väljas inom $0 \\leq x \\leq 3$ så att sannolikheten att $X$ hamnar i intervallet blir så stor som möjligt. Bestäm intervallets vänstra ändpunkt exakt och den största sannolikheten med två decimaler.`,
+            answer: { value: 0.56, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 0.148, unit: '', etikett: '$k =$', tol: 0.01 },
+                { del: 'b', value: 1.457, unit: '', etikett: '$a =$', tol: 0.01 },
+                { del: 'b', value: 0.56, unit: '', etikett: '$P =$', tol: 0.01 },
+            ],
+            solution: `**a)** Vi skriver $f(x) = k \\cdot (3x^2 - x^3)$. Den totala arean ska vara $1$:
+
+$$
+\\int_0^3 k \\cdot (3x^2 - x^3)\\,dx = k \\cdot \\left[x^3 - \\frac{x^4}{4}\\right]_0^3 = k \\cdot \\left(27 - \\frac{81}{4}\\right) = \\frac{27k}{4} = 1
+$$
+
+$$
+k = \\frac{4}{27}
+$$
+
+Funktionen är aldrig negativ i intervallet, eftersom $x^2 \\geq 0$ och $3 - x \\geq 0$ när $0 \\leq x \\leq 3$.
+
+**Svar:** $k = \\dfrac{4}{27}$
+
+**b)** Kalla intervallets vänstra ändpunkt $a$. Intervallet är då $a \\leq x \\leq a + 1$, och det ryms inom $0 \\leq x \\leq 3$ när $0 \\leq a \\leq 2$. Med den primitiva funktionen $G(x) = \\dfrac{4}{27} \\cdot \\left(x^3 - \\dfrac{x^4}{4}\\right)$ från a) är sannolikheten en funktion av $a$:
+
+$$
+P(a) = G(a + 1) - G(a)
+$$
+
+Vi deriverar med avseende på $a$. Eftersom $G'(x) = f(x)$ och den inre derivatan av $a + 1$ är $1$ blir
+
+$$
+P'(a) = f(a + 1) - f(a) = \\frac{4}{27} \\cdot \\left(3(a + 1)^2 - (a + 1)^3 - 3a^2 + a^3\\right)
+$$
+
+Vi utvecklar parenteserna, $3(a + 1)^2 = 3a^2 + 6a + 3$ och $(a + 1)^3 = a^3 + 3a^2 + 3a + 1$:
+
+$$
+P'(a) = \\frac{4}{27} \\cdot \\left(3a^2 + 6a + 3 - a^3 - 3a^2 - 3a - 1 - 3a^2 + a^3\\right)
+$$
+
+$$
+P'(a) = \\frac{4}{27} \\cdot \\left(-3a^2 + 3a + 2\\right)
+$$
+
+$P'(a) = 0$ ger
+
+$$
+-3a^2 + 3a + 2 = 0
+$$
+
+$$
+\\frac{-3a^2 + 3a + 2}{-3} = \\frac{0}{-3}
+$$
+
+$$
+a^2 - a - \\frac{2}{3} = 0
+$$
+
+$$
+a = \\frac{1}{2} \\pm \\sqrt{\\frac{1}{4} + \\frac{2}{3}} = \\frac{1}{2} \\pm \\sqrt{\\frac{11}{12}} = \\frac{3 \\pm \\sqrt{33}}{6}
+$$
+
+Minustecknet ger ett negativt $a$, som ligger utanför $0 \\leq a \\leq 2$. Kvar är $a = \\dfrac{3 + \\sqrt{33}}{6} \\approx 1{,}457$.
+
+Teckenstudium: $P'(0) = \\dfrac{4}{27} \\cdot 2 > 0$ och $P'(2) = \\dfrac{4}{27} \\cdot (-12 + 6 + 2) < 0$. Derivatan byter alltså tecken från plus till minus i $a \\approx 1{,}457$, så där är $P(a)$ som störst, också jämfört med ändpunkterna $a = 0$ och $a = 2$.
+
+$$
+P(1{,}457\\ldots) = G(2{,}457\\ldots) - G(1{,}457\\ldots) = 0{,}5563\\ldots \\approx 0{,}56
+$$
+
+Rimligt: villkoret $f(a + 1) = f(a)$ betyder att grafen är lika hög i intervallets båda ändar. Grafen har sin topp i $x = 2$, och intervallet från $1{,}457$ till $2{,}457$ omsluter toppen. Det ligger lite till vänster om den, eftersom grafen sjunker brantare till höger om toppen än den stiger till vänster.
+
+**Svar:** Vänstra ändpunkten är $\\dfrac{3 + \\sqrt{33}}{6}$, och den största sannolikheten är cirka $0{,}56$`,
         },
     ],
 'ma4-3.7': [
@@ -223785,7 +227980,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Kurvan $y = x^2 - 4x$ och $x$-axeln begränsar ett område som roterar runt $x$-axeln. Vilka integrationsgränser ska användas?`,
             choices: [
                 `$x = 0$ och $x = 4$`,
@@ -223826,7 +228021,7 @@ Kontroll med konvolymen $\\dfrac{\\pi r^2 h}{3} = \\dfrac{\\pi\\cdot 2^2\\cdot 2
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Området mellan kurvan $y = \\sqrt{x}$ och $x$-axeln, från $x = 0$ till $x = b$, roterar runt $x$-axeln. För vilket värde på $b$ blir rotationskroppens volym exakt $8\\pi$?`,
             choices: [
                 `$b = 2\\sqrt{2}$`,
@@ -223850,6 +228045,491 @@ $$
 (Vi tar den positiva roten eftersom $b > 0$.) Fällan $b = 16$ är $b^2$-värdet, som man får om man glömmer att dra roten.
 
 **Svar:** $b = 4$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Området mellan kurvan $y = x^2$ och $x$-axeln, från $x = 0$ till $x = 2$, roterar ett varv runt $x$-axeln. Volymen kan skrivas $V = k\\pi$. Bestäm talet $k$.`,
+            answer: { value: 6.4, unit: '', tol: 0.01 },
+            solution: `Vi använder formeln för volym vid rotation kring $x$-axeln, $V = \\pi\\displaystyle\\int_a^b y^2\\, dx$, med $a = 0$ och $b = 2$. Här är $y^2 = (x^2)^2 = x^4$:
+
+$$
+V = \\pi\\int_0^2 x^4\\, dx = \\pi\\left[\\frac{x^5}{5}\\right]_0^2 = \\pi\\left(\\frac{2^5}{5} - 0\\right) = \\frac{32\\pi}{5} = 6{,}4\\pi
+$$
+
+**Svar:** $k = 6{,}4$`,
+        },
+        {
+            level: 1,
+            question: `Området mellan kurvan $y = e^x$ och $x$-axeln, från $x = 0$ till $x = 1$, roterar runt $x$-axeln. Beräkna rotationskroppens volym. Svara exakt och avrundat till en decimal.`,
+            answer: { value: 10.0, unit: 'v.e.', tol: 0.01 },
+            solution: `Med $y = e^x$ blir $y^2 = (e^x)^2 = e^{2x}$. En primitiv funktion till $e^{2x}$ är $\\dfrac{e^{2x}}{2}$:
+
+$$
+V = \\pi\\int_0^1 e^{2x}\\, dx = \\pi\\left[\\frac{e^{2x}}{2}\\right]_0^1 = \\pi\\left(\\frac{e^2}{2} - \\frac{e^0}{2}\\right) = \\frac{\\pi(e^2 - 1)}{2} \\approx 10{,}0
+$$
+
+**Svar:** $\\dfrac{\\pi(e^2 - 1)}{2} \\approx 10{,}0$ v.e.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar kurvan $y = \\dfrac{1}{x}$. Det skuggade området mellan kurvan och $x$-axeln, från $x = 1$ till $x = 3$, roterar runt $x$-axeln.
+
+<svg viewBox="24 28 250 170" width="365" height="248" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kurvan y = 1 genom x för x större än 0. Området under kurvan mellan x = 1 och x = 3 är skuggat."><polygon points="110,170 110,110 111.5,111.5 113,112.9 114.5,114.2 116,115.5 117.5,116.7 119,117.8 120.5,118.9 122,120 123.5,121 125,122 126.5,122.9 128,123.8 129.5,124.7 131,125.6 132.5,126.4 134,127.1 135.5,127.9 137,128.6 138.5,129.3 140,130 141.5,130.7 143,131.3 144.5,131.9 146,132.5 147.5,133.1 149,133.6 150.5,134.2 152,134.7 153.5,135.2 155,135.7 156.5,136.2 158,136.7 159.5,137.1 161,137.6 162.5,138 164,138.4 165.5,138.8 167,139.2 168.5,139.6 170,140 171.5,140.4 173,140.7 174.5,141.1 176,141.4 177.5,141.8 179,142.1 180.5,142.4 182,142.7 183.5,143 185,143.3 186.5,143.6 188,143.9 189.5,144.2 191,144.5 192.5,144.7 194,145 195.5,145.3 197,145.5 198.5,145.8 200,146 201.5,146.2 203,146.5 204.5,146.7 206,146.9 207.5,147.1 209,147.4 210.5,147.6 212,147.8 213.5,148 215,148.2 216.5,148.4 218,148.6 219.5,148.8 221,148.9 222.5,149.1 224,149.3 225.5,149.5 227,149.7 228.5,149.8 230,150 230,170" fill="#7c9fd6" fill-opacity="0.4"/><line x1="110" y1="170" x2="110" y2="110" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="230" y1="170" x2="230" y2="150" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="44" y1="170" x2="266" y2="170" stroke="#0f1620" stroke-width="1.3"/><polygon points="270,170 262,166.2 262,173.8" fill="#0f1620"/><line x1="50" y1="176" x2="50" y2="36" stroke="#0f1620" stroke-width="1.3"/><polygon points="50,32 46.2,40 53.8,40" fill="#0f1620"/><text x="268" y="188" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="42" y="40" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><polyline points="78.8,45 79.7,48.8 80.6,52.4 81.5,55.8 82.4,59 83.3,62 84.2,64.8 85.1,67.6 86,70.1 87,72.6 87.9,74.9 88.8,77.1 89.7,79.3 90.6,81.3 91.5,83.2 92.4,85.1 93.3,86.9 94.2,88.6 95.1,90.2 96,91.8 96.9,93.3 97.8,94.7 98.7,96.1 99.6,97.5 100.5,98.8 101.4,100 102.4,101.2 103.3,102.4 104.2,103.5 105.1,104.6 106,105.7 106.9,106.7 107.8,107.7 108.7,108.7 109.6,109.6 110.5,110.5 111.4,111.4 112.3,112.2 113.2,113.1 114.1,113.9 115,114.6 115.9,115.4 116.9,116.1 117.8,116.9 118.7,117.6 119.6,118.3 120.5,118.9 121.4,119.6 122.3,120.2 123.2,120.8 124.1,121.4 125,122 125.9,122.6 126.8,123.1 127.7,123.7 128.6,124.2 129.5,124.7 130.4,125.2 131.3,125.7 132.3,126.2 133.2,126.7 134.1,127.2 135,127.6 135.9,128.1 136.8,128.5 137.7,128.9 138.6,129.4 139.5,129.8 140.4,130.2 141.3,130.6 142.2,131 143.1,131.3 144,131.7 144.9,132.1 145.8,132.4 146.8,132.8 147.7,133.1 148.6,133.5 149.5,133.8 150.4,134.1 151.3,134.5 152.2,134.8 153.1,135.1 154,135.4 154.9,135.7 155.8,136 156.7,136.3 157.6,136.5 158.5,136.8 159.4,137.1 160.3,137.4 161.2,137.6 162.2,137.9 163.1,138.2 164,138.4 164.9,138.7 165.8,138.9 166.7,139.1 167.6,139.4 168.5,139.6 169.4,139.8 170.3,140.1 171.2,140.3 172.1,140.5 173,140.7 173.9,141 174.8,141.2 175.7,141.4 176.6,141.6 177.6,141.8 178.5,142 179.4,142.2 180.3,142.4 181.2,142.6 182.1,142.7 183,142.9 183.9,143.1 184.8,143.3 185.7,143.5 186.6,143.6 187.5,143.8 188.4,144 189.3,144.2 190.2,144.3 191.1,144.5 192,144.7 193,144.8 193.9,145 194.8,145.1 195.7,145.3 196.6,145.4 197.5,145.6 198.4,145.7 199.3,145.9 200.2,146 201.1,146.2 202,146.3 202.9,146.5 203.8,146.6 204.7,146.7 205.6,146.9 206.5,147 207.5,147.1 208.4,147.3 209.3,147.4 210.2,147.5 211.1,147.7 212,147.8 212.9,147.9 213.8,148 214.7,148.1 215.6,148.3 216.5,148.4 217.4,148.5 218.3,148.6 219.2,148.7 220.1,148.8 221,149 221.9,149.1 222.9,149.2 223.8,149.3 224.7,149.4 225.6,149.5 226.5,149.6 227.4,149.7 228.3,149.8 229.2,149.9 230.1,150 231,150.1 231.9,150.2 232.8,150.3 233.7,150.4 234.6,150.5 235.5,150.6 236.4,150.7 237.4,150.8 238.3,150.9 239.2,151 240.1,151.1 241,151.1 241.9,151.2 242.8,151.3 243.7,151.4 244.6,151.5 245.5,151.6 246.4,151.7 247.3,151.8 248.2,151.8 249.1,151.9 250,152 250.9,152.1 251.8,152.2 252.8,152.2 253.7,152.3 254.6,152.4 255.5,152.5 256.4,152.6 257.3,152.6 258.2,152.7 259.1,152.8 260,152.9" fill="none" stroke="#2f6fd0" stroke-width="2.2"/><line x1="110" y1="167" x2="110" y2="173" stroke="#0f1620" stroke-width="1.2"/><text x="110" y="187" font-size="12.5" text-anchor="middle" fill="#0f1620">1</text><line x1="170" y1="167" x2="170" y2="173" stroke="#0f1620" stroke-width="1.2"/><text x="170" y="187" font-size="12.5" text-anchor="middle" fill="#0f1620">2</text><line x1="230" y1="167" x2="230" y2="173" stroke="#0f1620" stroke-width="1.2"/><text x="230" y="187" font-size="12.5" text-anchor="middle" fill="#0f1620">3</text><line x1="47" y1="110" x2="53" y2="110" stroke="#0f1620" stroke-width="1.2"/><text x="43" y="114.5" font-size="12.5" text-anchor="end" fill="#0f1620">1</text><line x1="47" y1="50" x2="53" y2="50" stroke="#0f1620" stroke-width="1.2"/><text x="43" y="54.5" font-size="12.5" text-anchor="end" fill="#0f1620">2</text><text x="118" y="67" font-size="13" fill="#2f6fd0"><tspan font-style="italic">y</tspan> =</text><text x="148" y="58" font-size="12" text-anchor="middle" fill="#2f6fd0">1</text><line x1="142" y1="63" x2="154" y2="63" stroke="#2f6fd0" stroke-width="1.2"/><text x="148" y="77" font-size="12" text-anchor="middle" fill="#2f6fd0"><tspan font-style="italic">x</tspan></text></svg>
+
+Beräkna rotationskroppens volym. Svara exakt och avrundat till två decimaler.`,
+            answer: { value: 2.09, unit: 'v.e.', tol: 0.01 },
+            solution: `Gränserna är $a = 1$ och $b = 3$, och $y^2 = \\left(\\dfrac{1}{x}\\right)^2 = \\dfrac{1}{x^2} = x^{-2}$. En primitiv funktion till $x^{-2}$ är $-x^{-1} = -\\dfrac{1}{x}$:
+
+$$
+V = \\pi\\int_1^3 \\frac{1}{x^2}\\, dx = \\pi\\left[-\\frac{1}{x}\\right]_1^3 = \\pi\\left(-\\frac{1}{3} - \\left(-\\frac{1}{1}\\right)\\right) = \\pi\\cdot\\frac{2}{3} = \\frac{2\\pi}{3} \\approx 2{,}09
+$$
+
+**Svar:** $\\dfrac{2\\pi}{3} \\approx 2{,}09$ v.e.`,
+        },
+        {
+            level: 1,
+            question: `Linjen $y = 2x + 1$ roterar runt $x$-axeln mellan $x = 0$ och $x = 2$. Vilken integral ger rotationskroppens volym?`,
+            choices: [
+                `$\\pi\\displaystyle\\int_0^2 (4x^2 + 1)\\, dx$`,
+                `$\\pi\\displaystyle\\int_0^2 (2x + 1)\\, dx$`,
+                `$2\\pi\\displaystyle\\int_0^2 (2x + 1)^2\\, dx$`,
+                `$\\pi\\displaystyle\\int_0^2 (4x^2 + 4x + 1)\\, dx$`,
+            ],
+            correct: 3,
+            solution: `Volymen är $V = \\pi\\displaystyle\\int_a^b y^2\\, dx$, så hela uttrycket $2x + 1$ ska kvadreras. Kvadreringsregeln ger
+
+$$
+(2x + 1)^2 = (2x)^2 + 2\\cdot 2x\\cdot 1 + 1^2 = 4x^2 + 4x + 1
+$$
+
+Alternativet med $4x^2 + 1$ har kvadrerat term för term och tappat mittentermen $4x$. Alternativet utan kvadrat saknar $y^2$, och faktorn $2\\pi$ hör inte till skivmetoden.
+
+**Svar:** $\\pi\\displaystyle\\int_0^2 (4x^2 + 4x + 1)\\, dx$`,
+        },
+        // ── Nivå 2 (Mellan), nya ──────────────────────────────────────────
+        {
+            level: 2,
+            question: `Kurvan $y = x\\sqrt{4 - x}$ och $x$-axeln begränsar ett område när $0 \\leq x \\leq 4$. Området roterar runt $x$-axeln. Beräkna rotationskroppens volym. Svara exakt och avrundat till en decimal.`,
+            answer: { value: 67.0, unit: 'v.e.', tol: 0.01 },
+            solution: `Integrationsgränserna är kurvans nollställen. $x\\sqrt{4 - x} = 0$ ger $x = 0$ eller $\\sqrt{4 - x} = 0$, alltså $x = 4$. Mellan dem är $y \\geq 0$.
+
+Vi kvadrerar hela uttrycket. Eftersom $(\\sqrt{4 - x})^2 = 4 - x$ blir
+
+$$
+y^2 = x^2(4 - x) = 4x^2 - x^3
+$$
+
+Insättning i $V = \\pi\\displaystyle\\int_a^b y^2\\, dx$ ger
+
+$$
+\\begin{aligned}
+V &= \\pi\\int_0^4 (4x^2 - x^3)\\, dx = \\pi\\left[\\frac{4x^3}{3} - \\frac{x^4}{4}\\right]_0^4\\\\[4pt]
+&= \\pi\\left(\\frac{4\\cdot 64}{3} - \\frac{256}{4}\\right) = \\pi\\left(\\frac{256}{3} - 64\\right) = \\pi\\cdot\\frac{256 - 192}{3} = \\frac{64\\pi}{3} \\approx 67{,}0
+\\end{aligned}
+$$
+
+**Svar:** $\\dfrac{64\\pi}{3} \\approx 67{,}0$ v.e.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till funktionen $f$ för $0 \\leq x \\leq 5$. Det skuggade området mellan grafen och $x$-axeln roterar runt $x$-axeln.
+
+<svg viewBox="24 18 290 152" width="424" height="222" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till f: vågrät linje på höjden 2 från x = 0 till x = 3, därefter rät linje ned till punkten (5, 0). Området under grafen är skuggat."><line x1="96" y1="150" x2="96" y2="35" stroke="#d9dee6" stroke-width="1"/><line x1="142" y1="150" x2="142" y2="35" stroke="#d9dee6" stroke-width="1"/><line x1="188" y1="150" x2="188" y2="35" stroke="#d9dee6" stroke-width="1"/><line x1="234" y1="150" x2="234" y2="35" stroke="#d9dee6" stroke-width="1"/><line x1="280" y1="150" x2="280" y2="35" stroke="#d9dee6" stroke-width="1"/><line x1="50" y1="104" x2="303" y2="104" stroke="#d9dee6" stroke-width="1"/><line x1="50" y1="58" x2="303" y2="58" stroke="#d9dee6" stroke-width="1"/><polygon points="50,150 50,58 188,58 280,150" fill="#7c9fd6" fill-opacity="0.4"/><line x1="44" y1="150" x2="321.40000000000003" y2="150" stroke="#0f1620" stroke-width="1.3"/><polygon points="325.40000000000003,150 317.40000000000003,146.2 317.40000000000003,153.8" fill="#0f1620"/><line x1="50" y1="156" x2="50" y2="26" stroke="#0f1620" stroke-width="1.3"/><polygon points="50,22 46.2,30 53.8,30" fill="#0f1620"/><text x="323.40000000000003" y="168" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="42" y="30" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><polyline points="50,58 188,58 280,150" fill="none" stroke="#2f6fd0" stroke-width="2.2" stroke-linejoin="round"/><line x1="96" y1="147" x2="96" y2="153" stroke="#0f1620" stroke-width="1.2"/><text x="96" y="167" font-size="12.5" text-anchor="middle" fill="#0f1620">1</text><line x1="142" y1="147" x2="142" y2="153" stroke="#0f1620" stroke-width="1.2"/><text x="142" y="167" font-size="12.5" text-anchor="middle" fill="#0f1620">2</text><line x1="188" y1="147" x2="188" y2="153" stroke="#0f1620" stroke-width="1.2"/><text x="188" y="167" font-size="12.5" text-anchor="middle" fill="#0f1620">3</text><line x1="234" y1="147" x2="234" y2="153" stroke="#0f1620" stroke-width="1.2"/><text x="234" y="167" font-size="12.5" text-anchor="middle" fill="#0f1620">4</text><line x1="280" y1="147" x2="280" y2="153" stroke="#0f1620" stroke-width="1.2"/><text x="280" y="167" font-size="12.5" text-anchor="middle" fill="#0f1620">5</text><line x1="47" y1="104" x2="53" y2="104" stroke="#0f1620" stroke-width="1.2"/><text x="43" y="108.5" font-size="12.5" text-anchor="end" fill="#0f1620">1</text><line x1="47" y1="58" x2="53" y2="58" stroke="#0f1620" stroke-width="1.2"/><text x="43" y="62.5" font-size="12.5" text-anchor="end" fill="#0f1620">2</text><text x="229.4" y="69.5" font-size="13" text-anchor="start" fill="#2f6fd0"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+Beräkna rotationskroppens volym. Svara exakt och avrundat till en decimal.`,
+            answer: { value: 46.1, unit: 'v.e.', tol: 0.01 },
+            solution: `Grafen består av två delar, så integralen delas upp.
+
+- För $0 \\leq x \\leq 3$ är $f(x) = 2$ (vågrät linje).
+- För $3 \\leq x \\leq 5$ går linjen genom $(3, 2)$ och $(5, 0)$. Lutningen är $\\dfrac{0 - 2}{5 - 3} = -1$, så $f(x) = 2 - (x - 3) = 5 - x$.
+
+Volymen blir summan av två integraler:
+
+$$
+V = \\pi\\int_0^3 2^2\\, dx + \\pi\\int_3^5 (5 - x)^2\\, dx
+$$
+
+Den första: $\\pi\\displaystyle\\int_0^3 4\\, dx = \\pi\\Big[4x\\Big]_0^3 = 12\\pi$.
+
+Den andra: en primitiv funktion till $(5 - x)^2$ är $-\\dfrac{(5 - x)^3}{3}$ (derivera och kontrollera: den inre derivatan $-1$ tar ut minustecknet):
+
+$$
+\\pi\\int_3^5 (5 - x)^2\\, dx = \\pi\\left[-\\frac{(5 - x)^3}{3}\\right]_3^5 = \\pi\\left(0 - \\left(-\\frac{2^3}{3}\\right)\\right) = \\frac{8\\pi}{3}
+$$
+
+$$
+V = 12\\pi + \\frac{8\\pi}{3} = \\frac{36\\pi + 8\\pi}{3} = \\frac{44\\pi}{3} \\approx 46{,}1
+$$
+
+Kontroll med kända kroppar: den första delen är en cylinder, $\\pi\\cdot 2^2\\cdot 3 = 12\\pi$, och den andra en kon, $\\dfrac{\\pi\\cdot 2^2\\cdot 2}{3} = \\dfrac{8\\pi}{3}$.
+
+**Svar:** $\\dfrac{44\\pi}{3} \\approx 46{,}1$ v.e.`,
+        },
+        {
+            level: 2,
+            question: `Området mellan kurvan $y = x + \\dfrac{1}{x}$ och $x$-axeln, från $x = 1$ till $x = 2$, roterar runt $x$-axeln. Beräkna rotationskroppens volym. Svara exakt och avrundat till en decimal.`,
+            answer: { value: 15.2, unit: 'v.e.', tol: 0.01 },
+            solution: `Vi kvadrerar hela uttrycket med kvadreringsregeln. Mittentermen blir $2\\cdot x\\cdot\\dfrac{1}{x} = 2$:
+
+$$
+y^2 = \\left(x + \\frac{1}{x}\\right)^2 = x^2 + 2 + \\frac{1}{x^2} = x^2 + 2 + x^{-2}
+$$
+
+En primitiv funktion till $x^{-2}$ är $-x^{-1} = -\\dfrac{1}{x}$. Insättning i $V = \\pi\\displaystyle\\int_a^b y^2\\, dx$ ger
+
+$$
+\\begin{aligned}
+V &= \\pi\\int_1^2 \\left(x^2 + 2 + x^{-2}\\right) dx = \\pi\\left[\\frac{x^3}{3} + 2x - \\frac{1}{x}\\right]_1^2\\\\[4pt]
+&= \\pi\\left(\\left(\\frac{8}{3} + 4 - \\frac{1}{2}\\right) - \\left(\\frac{1}{3} + 2 - 1\\right)\\right) = \\pi\\left(\\frac{37}{6} - \\frac{4}{3}\\right) = \\frac{29\\pi}{6} \\approx 15{,}2
+\\end{aligned}
+$$
+
+Rimligt: i intervallet ligger $y$ mellan $2$ och $2{,}5$, så kroppen ligger mellan två cylindrar med längden $1$ och volymerna $\\pi\\cdot 2^2 \\approx 12{,}6$ och $\\pi\\cdot 2{,}5^2 \\approx 19{,}6$.
+
+**Svar:** $\\dfrac{29\\pi}{6} \\approx 15{,}2$ v.e.`,
+        },
+        {
+            level: 2,
+            question: `Skålen i ett vinglas har formen av den kropp som bildas när kurvan $y = 2\\sqrt{x}$ roterar runt $x$-axeln för $0 \\leq x \\leq 9{,}0$. Här är $x$-axeln glasets symmetriaxel, $x = 0$ är skålens botten och längdenheten är centimeter. Hur många centiliter rymmer skålen när den är fylld ända upp? Svara med två värdesiffror.`,
+            answer: { value: 51, unit: 'cl', tol: 0.02 },
+            solution: `Med $y = 2\\sqrt{x}$ blir $y^2 = 4x$. Volymen i kubikcentimeter är
+
+$$
+V = \\pi\\int_0^{9} 4x\\, dx = \\pi\\Big[2x^2\\Big]_0^{9} = \\pi\\cdot 2\\cdot 81 = 162\\pi \\approx 508{,}9\\ \\mathrm{cm^3}
+$$
+
+En centiliter är $10\\ \\mathrm{cm^3}$:
+
+$$
+\\frac{508{,}9}{10} \\approx 50{,}9\\ \\mathrm{cl} \\approx 51\\ \\mathrm{cl}
+$$
+
+Rimligt: skålen är $9{,}0\\ \\mathrm{cm}$ djup och öppningen har radien $2\\sqrt{9} = 6\\ \\mathrm{cm}$, ett stort glas. En cylinder med samma mått skulle rymma $\\pi\\cdot 6^2\\cdot 9 \\approx 1\\,018\\ \\mathrm{cm^3}$, och skålen smalnar av mot botten, så ungefär hälften är rimligt.
+
+**Svar:** Cirka $51\\ \\mathrm{cl}$`,
+        },
+        {
+            level: 2,
+            question: `En båge av sinuskurvan, $y = \\sin x$ för $0 \\leq x \\leq \\pi$, roterar runt $x$-axeln. Beräkna rotationskroppens volym. Svara exakt och avrundat till två decimaler.`,
+            answer: { value: 4.93, unit: 'v.e.', tol: 0.01 },
+            solution: `Volymen är $V = \\pi\\displaystyle\\int_0^{\\pi} \\sin^2 x\\, dx$. Funktionen $\\sin^2 x$ har ingen primitiv funktion vi kan skriva direkt, men formeln för dubbla vinkeln, $\\cos 2x = 1 - 2\\sin^2 x$, ger
+
+$$
+\\sin^2 x = \\frac{1 - \\cos 2x}{2}
+$$
+
+En primitiv funktion till $\\cos 2x$ är $\\dfrac{\\sin 2x}{2}$:
+
+$$
+\\begin{aligned}
+V &= \\pi\\int_0^{\\pi} \\frac{1 - \\cos 2x}{2}\\, dx = \\pi\\left[\\frac{x}{2} - \\frac{\\sin 2x}{4}\\right]_0^{\\pi}\\\\[4pt]
+&= \\pi\\left(\\frac{\\pi}{2} - \\frac{\\sin 2\\pi}{4} - \\left(0 - \\frac{\\sin 0}{4}\\right)\\right) = \\pi\\cdot\\frac{\\pi}{2} = \\frac{\\pi^2}{2} \\approx 4{,}93
+\\end{aligned}
+$$
+
+Rimligt: kroppen ryms i en cylinder med radien $1$ och längden $\\pi$, som har volymen $\\pi^2$. Vår kropp är hälften av den.
+
+**Svar:** $\\dfrac{\\pi^2}{2} \\approx 4{,}93$ v.e.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────────
+        {
+            level: 3,
+            question: `Det skuggade området i figuren begränsas av kurvan $y = \\sqrt{x}$, linjen $y = 2$ och $y$-axeln. Området roterar ett varv runt den streckade linjen $y = 2$ (inte runt $x$-axeln).
+
+<svg viewBox="24 22 266 166" width="389" height="243" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kurvan y = roten ur x och den streckade linjen y = 2. Området mellan kurvan, linjen och y-axeln för x mellan 0 och 4 är skuggat."><polygon points="50,160 51,152.9 52,150 53,147.8 54,145.9 55,144.2 56,142.7 57,141.3 58,140 59,138.8 60,137.6 61,136.5 62,135.5 63,134.5 64,133.5 65,132.6 66,131.7 67,130.8 68,130 69,129.2 70,128.4 71,127.6 72,126.8 73,126.1 74,125.4 75,124.6 76,123.9 77,123.3 78,122.6 79,121.9 80,121.3 81,120.6 82,120 83,119.4 84,118.8 85,118.2 86,117.6 87,117 88,116.4 89,115.8 90,115.3 91,114.7 92,114.2 93,113.6 94,113.1 95,112.6 96,112 97,111.5 98,111 99,110.5 100,110 101,109.5 102,109 103,108.5 104,108 105,107.6 106,107.1 107,106.6 108,106.1 109,105.7 110,105.2 111,104.8 112,104.3 113,103.9 114,103.4 115,103 116,102.6 117,102.1 118,101.7 119,101.3 120,100.8 121,100.4 122,100 123,99.6 124,99.2 125,98.8 126,98.4 127,98 128,97.6 129,97.2 130,96.8 131,96.4 132,96 133,95.6 134,95.2 135,94.8 136,94.4 137,94 138,93.7 139,93.3 140,92.9 141,92.5 142,92.2 143,91.8 144,91.4 145,91.1 146,90.7 147,90.4 148,90 149,89.6 150,89.3 151,88.9 152,88.6 153,88.2 154,87.9 155,87.5 156,87.2 157,86.9 158,86.5 159,86.2 160,85.8 161,85.5 162,85.2 163,84.8 164,84.5 165,84.2 166,83.8 167,83.5 168,83.2 169,82.9 170,82.5 171,82.2 172,81.9 173,81.6 174,81.3 175,80.9 176,80.6 177,80.3 178,80 179,79.7 180,79.4 181,79.1 182,78.8 183,78.5 184,78.1 185,77.8 186,77.5 187,77.2 188,76.9 189,76.6 190,76.3 191,76 192,75.7 193,75.4 194,75.1 195,74.9 196,74.6 197,74.3 198,74 199,73.7 200,73.4 201,73.1 202,72.8 203,72.5 204,72.3 205,72 206,71.7 207,71.4 208,71.1 209,70.8 210,70.6 211,70.3 212,70 213,69.7 214,69.4 215,69.2 216,68.9 217,68.6 218,68.3 219,68.1 220,67.8 221,67.5 222,67.3 223,67 224,66.7 225,66.5 226,66.2 227,65.9 228,65.7 229,65.4 230,65.1 231,64.9 232,64.6 233,64.3 234,64.1 235,63.8 236,63.6 237,63.3 238,63 239,62.8 240,62.5 241,62.3 242,62 243,61.8 244,61.5 245,61.3 246,61 247,60.8 248,60.5 249,60.3 250,60 50,60" fill="#7c9fd6" fill-opacity="0.4"/><line x1="44" y1="160" x2="300" y2="160" stroke="#0f1620" stroke-width="1.3"/><polygon points="304,160 296,156.2 296,163.8" fill="#0f1620"/><line x1="50" y1="166" x2="50" y2="34" stroke="#0f1620" stroke-width="1.3"/><polygon points="50,30 46.2,38 53.8,38" fill="#0f1620"/><text x="302" y="178" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="42" y="38" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="50" y1="60" x2="290" y2="60" stroke="#c0504d" stroke-width="1.6" stroke-dasharray="7 4"/><polyline points="50,160 51,152.9 52,150 53,147.8 54,145.9 55,144.2 56,142.7 57,141.3 58,140 59,138.8 60,137.6 61,136.5 62,135.5 63,134.5 64,133.5 65,132.6 66,131.7 67,130.8 68,130 69,129.2 70,128.4 71,127.6 72,126.8 73,126.1 74,125.4 75,124.6 76,123.9 77,123.3 78,122.6 79,121.9 80,121.3 81,120.6 82,120 83,119.4 84,118.8 85,118.2 86,117.6 87,117 88,116.4 89,115.8 90,115.3 91,114.7 92,114.2 93,113.6 94,113.1 95,112.6 96,112 97,111.5 98,111 99,110.5 100,110 101,109.5 102,109 103,108.5 104,108 105,107.6 106,107.1 107,106.6 108,106.1 109,105.7 110,105.2 111,104.8 112,104.3 113,103.9 114,103.4 115,103 116,102.6 117,102.1 118,101.7 119,101.3 120,100.8 121,100.4 122,100 123,99.6 124,99.2 125,98.8 126,98.4 127,98 128,97.6 129,97.2 130,96.8 131,96.4 132,96 133,95.6 134,95.2 135,94.8 136,94.4 137,94 138,93.7 139,93.3 140,92.9 141,92.5 142,92.2 143,91.8 144,91.4 145,91.1 146,90.7 147,90.4 148,90 149,89.6 150,89.3 151,88.9 152,88.6 153,88.2 154,87.9 155,87.5 156,87.2 157,86.9 158,86.5 159,86.2 160,85.8 161,85.5 162,85.2 163,84.8 164,84.5 165,84.2 166,83.8 167,83.5 168,83.2 169,82.9 170,82.5 171,82.2 172,81.9 173,81.6 174,81.3 175,80.9 176,80.6 177,80.3 178,80 179,79.7 180,79.4 181,79.1 182,78.8 183,78.5 184,78.1 185,77.8 186,77.5 187,77.2 188,76.9 189,76.6 190,76.3 191,76 192,75.7 193,75.4 194,75.1 195,74.9 196,74.6 197,74.3 198,74 199,73.7 200,73.4 201,73.1 202,72.8 203,72.5 204,72.3 205,72 206,71.7 207,71.4 208,71.1 209,70.8 210,70.6 211,70.3 212,70 213,69.7 214,69.4 215,69.2 216,68.9 217,68.6 218,68.3 219,68.1 220,67.8 221,67.5 222,67.3 223,67 224,66.7 225,66.5 226,66.2 227,65.9 228,65.7 229,65.4 230,65.1 231,64.9 232,64.6 233,64.3 234,64.1 235,63.8 236,63.6 237,63.3 238,63 239,62.8 240,62.5 241,62.3 242,62 243,61.8 244,61.5 245,61.3 246,61 247,60.8 248,60.5 249,60.3 250,60 251,59.8 252,59.5 253,59.3 254,59 255,58.8 256,58.5 257,58.3 258,58 259,57.8 260,57.5 261,57.3 262,57 263,56.8 264,56.6 265,56.3 266,56.1 267,55.8 268,55.6 269,55.4 270,55.1 271,54.9 272,54.6 273,54.4 274,54.2 275,53.9 276,53.7 277,53.5 278,53.2 279,53 280,52.8" fill="none" stroke="#2f6fd0" stroke-width="2.2"/><line x1="100" y1="157" x2="100" y2="163" stroke="#0f1620" stroke-width="1.2"/><text x="100" y="177" font-size="12.5" text-anchor="middle" fill="#0f1620">1</text><line x1="150" y1="157" x2="150" y2="163" stroke="#0f1620" stroke-width="1.2"/><text x="150" y="177" font-size="12.5" text-anchor="middle" fill="#0f1620">2</text><line x1="200" y1="157" x2="200" y2="163" stroke="#0f1620" stroke-width="1.2"/><text x="200" y="177" font-size="12.5" text-anchor="middle" fill="#0f1620">3</text><line x1="250" y1="157" x2="250" y2="163" stroke="#0f1620" stroke-width="1.2"/><text x="250" y="177" font-size="12.5" text-anchor="middle" fill="#0f1620">4</text><line x1="47" y1="110" x2="53" y2="110" stroke="#0f1620" stroke-width="1.2"/><text x="43" y="114.5" font-size="12.5" text-anchor="end" fill="#0f1620">1</text><line x1="47" y1="60" x2="53" y2="60" stroke="#0f1620" stroke-width="1.2"/><text x="43" y="64.5" font-size="12.5" text-anchor="end" fill="#0f1620">2</text><text x="210" y="87.5" font-size="13" text-anchor="middle" fill="#2f6fd0"><tspan font-style="italic">y</tspan> = √<tspan font-style="italic">x</tspan></text><text x="170" y="52" font-size="13" text-anchor="middle" fill="#c0504d"><tspan font-style="italic">y</tspan> = 2</text></svg>
+
+Beräkna rotationskroppens volym. Svara exakt och avrundat till två decimaler.`,
+            answer: { value: 8.38, unit: 'v.e.', tol: 0.01 },
+            solution: `**Gränserna.** Kurvan når linjen där $\\sqrt{x} = 2$, alltså $x = 4$. Området ligger mellan $x = 0$ och $x = 4$.
+
+**Radien.** Skivmetoden bygger på att varje tunn skiva är en cylinder med volymen $\\pi r^2\\, dx$, där $r$ är avståndet från rotationsaxeln till kanten. Rotationsaxeln är nu $y = 2$ och kanten är kurvan $y = \\sqrt{x}$, som ligger under linjen i hela intervallet. Radien är därför
+
+$$
+r = 2 - \\sqrt{x}
+$$
+
+och volymen är $V = \\pi\\displaystyle\\int_0^4 r^2\\, dx$. Att använda $y^2 = x$ vore fel, eftersom det mäter avståndet till $x$-axeln.
+
+**Integralen.** Kvadreringsregeln ger $r^2 = 4 - 4\\sqrt{x} + x = 4 - 4x^{1/2} + x$:
+
+$$
+\\begin{aligned}
+V &= \\pi\\int_0^4 \\left(4 - 4x^{1/2} + x\\right) dx = \\pi\\left[4x - \\frac{8x^{3/2}}{3} + \\frac{x^2}{2}\\right]_0^4\\\\[4pt]
+&= \\pi\\left(16 - \\frac{8\\cdot 8}{3} + 8\\right) = \\pi\\left(24 - \\frac{64}{3}\\right) = \\frac{8\\pi}{3} \\approx 8{,}38
+\\end{aligned}
+$$
+
+**Rimlighet.** Kroppen ryms i en kon med spetsen i $(4, 2)$, basradien $2$ och höjden $4$, eftersom kurvan ligger ovanför linjen från $(0, 0)$ till $(4, 2)$ och avståndet till axeln därför är mindre än konens radie. Konen har volymen $\\dfrac{\\pi\\cdot 2^2\\cdot 4}{3} = \\dfrac{16\\pi}{3}$, så $\\dfrac{8\\pi}{3}$ är rimligt.
+
+**Svar:** $\\dfrac{8\\pi}{3} \\approx 8{,}38$ v.e.`,
+        },
+        {
+            level: 3,
+            question: `Området mellan linjen $y = x$ och kurvan $y = x^2$ roterar runt $x$-axeln. Kroppen blir ihålig, som en tratt med en skål i. En elev löser uppgiften så här:
+
+$$
+V = \\pi\\int_0^1 (x - x^2)^2\\, dx = \\pi\\left[\\frac{x^3}{3} - \\frac{x^4}{2} + \\frac{x^5}{5}\\right]_0^1 = \\frac{\\pi}{30}
+$$
+
+a) Förklara vad eleven har gjort fel.<br>b) Beräkna rotationskroppens volym. Svara exakt och avrundat till tre decimaler.`,
+            answer: { value: 0.419, unit: 'v.e.', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.419, unit: 'v.e.', etikett: '$V =$' },
+            ],
+            solution: `**a)** Skivmetoden kräver att varje skiva är en hel cylinder från axeln ut till kanten. Här ligger området inte mot $x$-axeln: det börjar vid kurvan $y = x^2$ och slutar vid linjen $y = x$ (för $0 \\leq x \\leq 1$ gäller $x^2 \\leq x$). Varje skiva är därför en cirkelskiva med ett hål, en ring med yttre radien $x$ och inre radien $x^2$.
+
+Ringens area är den stora cirkelns area minus hålets, $\\pi x^2 - \\pi (x^2)^2$. Eleven har i stället kvadrerat skillnaden mellan radierna, $\\pi (x - x^2)^2$, som är arean av en hel cirkel med radien $x - x^2$. Den cirkeln har sin medelpunkt på axeln, inte ett hål, så den beskriver en annan kropp.
+
+**Svar:** Eleven har kvadrerat skillnaden $x - x^2$ i stället för att ta skillnaden mellan kvadraterna $x^2 - (x^2)^2$.
+
+**b)** Gränserna är skärningspunkterna: $x = x^2$ ger $x(x - 1) = 0$, alltså $x = 0$ och $x = 1$. Volymen är den yttre kroppens volym minus hålets:
+
+$$
+\\begin{aligned}
+V &= \\pi\\int_0^1 x^2\\, dx - \\pi\\int_0^1 (x^2)^2\\, dx = \\pi\\int_0^1 (x^2 - x^4)\\, dx\\\\[4pt]
+&= \\pi\\left[\\frac{x^3}{3} - \\frac{x^5}{5}\\right]_0^1 = \\pi\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{2\\pi}{15} \\approx 0{,}419
+\\end{aligned}
+$$
+
+Rimligt: den yttre kroppen är en kon med volymen $\\dfrac{\\pi}{3}$, och hålet tar bort $\\dfrac{\\pi}{5}$ av den. Elevens svar, $\\dfrac{\\pi}{30} \\approx 0{,}105$, är bara en fjärdedel av den rätta volymen.
+
+**Svar:** $\\dfrac{2\\pi}{15} \\approx 0{,}419$ v.e.`,
+        },
+        {
+            level: 3,
+            question: `En stympad kon (en kon där spetsen skurits bort med ett snitt parallellt med basen) har höjden $h$, radien $r_1$ i den ena änden och radien $r_2$ i den andra.
+
+a) Visa att volymen är $V = \\dfrac{\\pi h\\left(r_1^2 + r_1 r_2 + r_2^2\\right)}{3}$ genom att låta en lämplig rät linje rotera runt $x$-axeln.<br>b) En hink har formen av en stympad kon med bottenradien $12\\ \\mathrm{cm}$, öppningsradien $15\\ \\mathrm{cm}$ och höjden $25\\ \\mathrm{cm}$. Hur många liter rymmer hinken? Svara med två värdesiffror.`,
+            answer: { value: 14, unit: 'liter', tol: 0.05 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 14, unit: 'liter', etikett: '$V \\approx$' },
+            ],
+            solution: `**a)** Lägg den stympade konens symmetriaxel längs $x$-axeln med den ena änden i $x = 0$ och den andra i $x = h$. Kroppens kant är då den räta linje som går genom punkterna $(0, r_1)$ och $(h, r_2)$. Den har lutningen $k = \\dfrac{r_2 - r_1}{h}$ och ekvationen
+
+$$
+y = r_1 + kx
+$$
+
+När linjen roterar runt $x$-axeln för $0 \\leq x \\leq h$ bildas den stympade konen. Kvadreringsregeln ger $y^2 = r_1^2 + 2r_1kx + k^2x^2$, och
+
+$$
+V = \\pi\\int_0^h \\left(r_1^2 + 2r_1kx + k^2x^2\\right) dx = \\pi\\left[r_1^2x + r_1kx^2 + \\frac{k^2x^3}{3}\\right]_0^h = \\pi\\left(r_1^2h + r_1kh^2 + \\frac{k^2h^3}{3}\\right)
+$$
+
+Nu sätter vi in $k = \\dfrac{r_2 - r_1}{h}$, alltså $kh = r_2 - r_1$:
+
+$$
+V = \\pi h\\left(r_1^2 + r_1(r_2 - r_1) + \\frac{(r_2 - r_1)^2}{3}\\right)
+$$
+
+Vi skriver allt över nämnaren $3$ och utvecklar:
+
+$$
+\\begin{aligned}
+V &= \\frac{\\pi h}{3}\\left(3r_1^2 + 3r_1r_2 - 3r_1^2 + r_2^2 - 2r_1r_2 + r_1^2\\right)\\\\[4pt]
+&= \\frac{\\pi h}{3}\\left(r_1^2 + r_1r_2 + r_2^2\\right)
+\\end{aligned}
+$$
+
+vilket skulle visas. Härledningen gäller även när $r_1 = r_2$: då är $k = 0$ och formeln ger cylinderns volym $\\dfrac{\\pi h\\cdot 3r^2}{3} = \\pi r^2 h$. Med $r_1 = 0$ ger den konens volym $\\dfrac{\\pi r_2^2 h}{3}$, som väntat.
+
+**b)** Insättning med $r_1 = 12\\ \\mathrm{cm}$, $r_2 = 15\\ \\mathrm{cm}$ och $h = 25\\ \\mathrm{cm}$:
+
+$$
+V = \\frac{\\pi\\cdot 25\\cdot\\left(12^2 + 12\\cdot 15 + 15^2\\right)}{3} = \\frac{\\pi\\cdot 25\\cdot (144 + 180 + 225)}{3} = \\frac{\\pi\\cdot 25\\cdot 549}{3} = 4\\,575\\pi \\approx 14\\,373\\ \\mathrm{cm^3}
+$$
+
+En liter är $1\\,000\\ \\mathrm{cm^3}$, så $V \\approx 14{,}373$ liter $\\approx 14$ liter.
+
+Rimligt: en cylinder med medelradien $13{,}5\\ \\mathrm{cm}$ och höjden $25\\ \\mathrm{cm}$ har volymen $\\pi\\cdot 13{,}5^2\\cdot 25 \\approx 14\\,314\\ \\mathrm{cm^3}$.
+
+**Svar:** Cirka $14$ liter`,
+        },
+        {
+            level: 3,
+            question: `En rugbyboll kan modelleras som den kropp som bildas när ellipsen $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ roterar runt $x$-axeln. Här är $a$ halva bollens längd och $b$ halva bollens största tjocklek.
+
+a) Visa att bollens volym är $V = \\dfrac{4\\pi a b^2}{3}$.<br>b) En rugbyboll är $28\\ \\mathrm{cm}$ lång och $18\\ \\mathrm{cm}$ tjock på mitten. Bestäm bollens volym i liter. Svara med två värdesiffror.`,
+            answer: { value: 4.8, unit: 'liter', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 4.8, unit: 'liter', etikett: '$V \\approx$' },
+            ],
+            solution: `**a)** Ellipsen skär $x$-axeln där $y = 0$, alltså där $\\dfrac{x^2}{a^2} = 1$, det vill säga $x = \\pm a$. Det är integrationsgränserna. Vi löser ut $y^2$ ur ellipsens ekvation:
+
+$$
+\\frac{y^2}{b^2} = 1 - \\frac{x^2}{a^2} \\quad\\Leftrightarrow\\quad y^2 = b^2\\left(1 - \\frac{x^2}{a^2}\\right)
+$$
+
+Vi behöver inte lösa ut $y$ själv, eftersom formeln bara innehåller $y^2$. Övre och undre halvan av ellipsen ger samma kropp, så det räcker att rotera den ena. Med $a$ och $b$ som konstanter:
+
+$$
+\\begin{aligned}
+V &= \\pi\\int_{-a}^{a} b^2\\left(1 - \\frac{x^2}{a^2}\\right) dx = \\pi b^2\\left[x - \\frac{x^3}{3a^2}\\right]_{-a}^{a}\\\\[4pt]
+&= \\pi b^2\\left(\\left(a - \\frac{a}{3}\\right) - \\left(-a + \\frac{a}{3}\\right)\\right) = \\pi b^2\\cdot\\frac{4a}{3} = \\frac{4\\pi a b^2}{3}
+\\end{aligned}
+$$
+
+vilket skulle visas. Kontroll: med $a = b = r$ blir ellipsen en cirkel och formeln ger klotets volym $\\dfrac{4\\pi r^3}{3}$.
+
+**b)** Halva längden är $a = 14\\ \\mathrm{cm}$ och halva tjockleken $b = 9\\ \\mathrm{cm}$:
+
+$$
+V = \\frac{4\\pi\\cdot 14\\cdot 9^2}{3} = \\frac{4\\pi\\cdot 1\\,134}{3} = 1\\,512\\pi \\approx 4\\,750\\ \\mathrm{cm^3} \\approx 4{,}8\\ \\mathrm{liter}
+$$
+
+Rimligt: bollen ryms i en cylinder med radien $9\\ \\mathrm{cm}$ och längden $28\\ \\mathrm{cm}$, som rymmer $\\pi\\cdot 81\\cdot 28 \\approx 7\\,125\\ \\mathrm{cm^3}$. Bollen fyller två tredjedelar av den, precis som ett klot fyller två tredjedelar av sin omskrivna cylinder.
+
+**Svar:** Cirka $4{,}8$ liter`,
+        },
+        {
+            level: 3,
+            question: `För varje $a > 0$ begränsar kurvan $y = x(a - x)$ och $x$-axeln ett område. Området roterar runt $x$-axeln. Bestäm det värde på $a$ för vilket rotationskroppens volym (i volymenheter) har samma talvärde som områdets area (i areaenheter). Svara exakt och avrundat till två decimaler.`,
+            answer: { value: 1.26, unit: '', tol: 0.01 },
+            solution: `**Gränserna.** $x(a - x) = 0$ ger $x = 0$ och $x = a$. Eftersom $a > 0$ är $y \\geq 0$ mellan dem, så området ligger ovanför $x$-axeln.
+
+**Arean** som funktion av $a$:
+
+$$
+A = \\int_0^a (ax - x^2)\\, dx = \\left[\\frac{ax^2}{2} - \\frac{x^3}{3}\\right]_0^a = \\frac{a^3}{2} - \\frac{a^3}{3} = \\frac{a^3}{6}
+$$
+
+**Volymen** som funktion av $a$. Kvadreringsregeln ger $y^2 = (ax - x^2)^2 = a^2x^2 - 2ax^3 + x^4$:
+
+$$
+\\begin{aligned}
+V &= \\pi\\int_0^a \\left(a^2x^2 - 2ax^3 + x^4\\right) dx = \\pi\\left[\\frac{a^2x^3}{3} - \\frac{ax^4}{2} + \\frac{x^5}{5}\\right]_0^a\\\\[4pt]
+&= \\pi a^5\\left(\\frac{1}{3} - \\frac{1}{2} + \\frac{1}{5}\\right) = \\pi a^5\\cdot\\frac{10 - 15 + 6}{30} = \\frac{\\pi a^5}{30}
+\\end{aligned}
+$$
+
+**Villkoret** $V = A$:
+
+$$
+\\frac{\\pi a^5}{30} = \\frac{a^3}{6}
+$$
+
+Eftersom $a > 0$ är $a^3 \\neq 0$, och vi får dividera båda led med $a^3$:
+
+$$
+\\frac{\\pi a^2}{30} = \\frac{1}{6}
+$$
+
+$$
+a^2 = \\frac{30}{6\\pi} = \\frac{5}{\\pi}
+$$
+
+$$
+a = \\sqrt{\\frac{5}{\\pi}} \\approx 1{,}26
+$$
+
+Den negativa roten förkastas eftersom $a > 0$.
+
+**Rimlighet.** Volymen växer som $a^5$ och arean som $a^3$. För små $a$ är kurvan låg och volymen mindre än arean, för stora $a$ tvärtom, så det finns precis ett $a$ där de är lika. Kontroll: $a^2 = \\dfrac{5}{\\pi}$ ger $\\dfrac{\\pi a^5}{30} = \\dfrac{\\pi a^3}{30}\\cdot\\dfrac{5}{\\pi} = \\dfrac{a^3}{6}$.
+
+**Svar:** $a = \\sqrt{\\dfrac{5}{\\pi}} \\approx 1{,}26$`,
+        },
+        {
+            level: 3,
+            question: `En apelsin är ett klot med radien $4{,}0\\ \\mathrm{cm}$. Den skärs med ett rakt snitt på avståndet $d$ från medelpunkten, så att den mindre biten innehåller en fjärdedel av apelsinens volym.
+
+<svg viewBox="62 0 180 238" width="263" height="348" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Genomskärning av en apelsin med radien 4,0 cm. Ett lodrätt snitt på avståndet d från medelpunkten skär av en mindre bit, som är skuggad."><polygon points="184,37.6 185.4,38.2 186.7,38.9 188,39.6 189.4,40.4 190.7,41.1 192,41.9 193.2,42.7 194.5,43.5 195.7,44.4 197,45.2 198.2,46.1 199.4,47.1 200.6,48 201.7,49 202.9,50 204,51 205.1,52 206.2,53 207.2,54.1 208.3,55.2 209.3,56.3 210.3,57.4 211.3,58.6 212.3,59.8 213.2,60.9 214.1,62.1 215,63.4 215.9,64.6 216.7,65.8 217.5,67.1 218.3,68.4 219.1,69.7 219.8,71 220.6,72.3 221.3,73.7 221.9,75 222.6,76.4 223.2,77.7 223.8,79.1 224.4,80.5 224.9,81.9 225.4,83.4 225.9,84.8 226.4,86.2 226.8,87.7 227.2,89.1 227.6,90.6 228,92 228.3,93.5 228.6,95 228.8,96.5 229.1,98 229.3,99.5 229.5,101 229.6,102.5 229.8,104 229.9,105.5 229.9,107 230,108.5 230,110 230,111.5 229.9,113 229.9,114.5 229.8,116 229.6,117.5 229.5,119 229.3,120.5 229.1,122 228.8,123.5 228.6,125 228.3,126.5 228,128 227.6,129.4 227.2,130.9 226.8,132.3 226.4,133.8 225.9,135.2 225.4,136.6 224.9,138.1 224.4,139.5 223.8,140.9 223.2,142.3 222.6,143.6 221.9,145 221.3,146.3 220.6,147.7 219.8,149 219.1,150.3 218.3,151.6 217.5,152.9 216.7,154.2 215.9,155.4 215,156.6 214.1,157.9 213.2,159.1 212.3,160.2 211.3,161.4 210.3,162.6 209.3,163.7 208.3,164.8 207.2,165.9 206.2,167 205.1,168 204,169 202.9,170 201.7,171 200.6,172 199.4,172.9 198.2,173.9 197,174.8 195.7,175.6 194.5,176.5 193.2,177.3 192,178.1 190.7,178.9 189.4,179.6 188,180.4 186.7,181.1 185.4,181.8 184,182.4" fill="#f0a040" fill-opacity="0.45"/><circle cx="150" cy="110" r="80" fill="none" stroke="#c2600c" stroke-width="2"/><line x1="184" y1="23.6" x2="184" y2="196.4" stroke="#0f1620" stroke-width="1.6"/><circle cx="150" cy="110" r="2.6" fill="#0f1620"/><line x1="150" y1="110" x2="99.7" y2="47.8" stroke="#0f1620" stroke-width="1.2"/><text x="132.9" y="78.9" font-size="13" text-anchor="start" fill="#0f1620">4,0 cm</text><line x1="150" y1="116" x2="150" y2="213" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="184" y1="198.4" x2="184" y2="213" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="157" y1="208" x2="177" y2="208" stroke="#0f1620" stroke-width="1.2"/><polygon points="150,208 158,204.5 158,211.5" fill="#0f1620"/><polygon points="184,208 176,204.5 176,211.5" fill="#0f1620"/><text x="167" y="225" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">d</tspan></text><text x="188" y="19.6" font-size="12.5" text-anchor="middle" fill="#0f1620">snitt</text></svg>
+
+Bestäm $d$. Digitala verktyg får användas. Svara i centimeter med två värdesiffror.`,
+            answer: { value: 1.4, unit: 'cm', tol: 0.03 },
+            solution: `**Modell.** Lägg medelpunkten i origo. Apelsinens genomskärning är cirkeln $x^2 + y^2 = 16$, och klotet bildas när den övre halvcirkeln roterar runt $x$-axeln. Där gäller $y^2 = 16 - x^2$. Snittet är linjen $x = d$, och den mindre biten är den del som har $d \\leq x \\leq 4$.
+
+**Den mindre bitens volym** som funktion av $d$:
+
+$$
+\\begin{aligned}
+V(d) &= \\pi\\int_d^4 \\left(16 - x^2\\right) dx = \\pi\\left[16x - \\frac{x^3}{3}\\right]_d^4\\\\[4pt]
+&= \\pi\\left(64 - \\frac{64}{3} - 16d + \\frac{d^3}{3}\\right) = \\pi\\left(\\frac{128}{3} - 16d + \\frac{d^3}{3}\\right)
+\\end{aligned}
+$$
+
+**Villkoret.** Hela apelsinen har volymen $\\dfrac{4\\pi\\cdot 4^3}{3} = \\dfrac{256\\pi}{3}$, och en fjärdedel av den är $\\dfrac{64\\pi}{3}$:
+
+$$
+\\pi\\left(\\frac{128}{3} - 16d + \\frac{d^3}{3}\\right) = \\frac{64\\pi}{3}
+$$
+
+Vi multiplicerar båda led med $\\dfrac{3}{\\pi}$:
+
+$$
+128 - 48d + d^3 = 64
+$$
+
+$$
+d^3 - 48d + 64 = 0
+$$
+
+**Lösning med digitalt verktyg.** Tredjegradsekvationen har bara en rot i intervallet $0 < d < 4$, där snittet går genom apelsinen: $d \\approx 1{,}389$. De övriga två rötterna, cirka $6{,}13$ och $-7{,}52$, ligger utanför klotet och saknar betydelse.
+
+**Rimlighet.** Ett snitt genom medelpunkten, $d = 0$, ger två halvor. För att få en fjärdedel måste snittet flyttas ut, men mindre än halvvägs mot kanten, eftersom apelsinen är tjockast nära mitten och det mesta av volymen finns där. Kontroll: $V(1{,}389) = \\pi\\left(\\dfrac{128}{3} - 16\\cdot 1{,}389 + \\dfrac{1{,}389^3}{3}\\right) \\approx 67{,}0$ och $\\dfrac{64\\pi}{3} \\approx 67{,}0$.
+
+**Svar:** $d \\approx 1{,}4\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 3,
+            question: `En skål har formen av den kropp som bildas när kurvan $y = ax^2$, där $a > 0$, roterar ett varv runt $y$-axeln för $0 \\leq y \\leq H$. Skålens djup är alltså $H$. Figuren visar en genomskärning med vatten upp till höjden $h$.
+
+<svg viewBox="22 14 318 206" width="464" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Genomskärning av skålen: parabeln y = a x i kvadrat med y-axeln som symmetriaxel. Skålen är H djup och vattnet står på höjden h över botten."><polygon points="60.6,110 62.8,114.4 65,118.8 67.3,123 69.5,127.1 71.7,131.1 74,135 76.2,138.7 78.4,142.4 80.7,145.9 82.9,149.4 85.2,152.7 87.4,155.9 89.6,159 91.9,162 94.1,164.8 96.3,167.6 98.6,170.2 100.8,172.8 103,175.2 105.3,177.5 107.5,179.7 109.8,181.8 112,183.7 114.2,185.6 116.5,187.3 118.7,189 120.9,190.5 123.2,191.9 125.4,193.2 127.6,194.4 129.9,195.4 132.1,196.4 134.3,197.2 136.6,198 138.8,198.6 141.1,199.1 143.3,199.5 145.5,199.8 147.8,199.9 150,200 152.2,199.9 154.5,199.8 156.7,199.5 158.9,199.1 161.2,198.6 163.4,198 165.7,197.2 167.9,196.4 170.1,195.4 172.4,194.4 174.6,193.2 176.8,191.9 179.1,190.5 181.3,189 183.5,187.3 185.8,185.6 188,183.7 190.2,181.8 192.5,179.7 194.7,177.5 197,175.2 199.2,172.8 201.4,170.2 203.7,167.6 205.9,164.8 208.1,162 210.4,159 212.6,155.9 214.8,152.7 217.1,149.4 219.3,145.9 221.6,142.4 223.8,138.7 226,135 228.3,131.1 230.5,127.1 232.7,123 235,118.8 237.2,114.4 239.4,110" fill="#7c9fd6" fill-opacity="0.4"/><line x1="60.6" y1="110" x2="239.4" y2="110" stroke="#2f6fd0" stroke-width="1.6"/><line x1="30" y1="200" x2="275" y2="200" stroke="#0f1620" stroke-width="1.3"/><polygon points="279,200 271,196.2 271,203.8" fill="#0f1620"/><line x1="150" y1="206" x2="150" y2="26" stroke="#0f1620" stroke-width="1.3"/><polygon points="150,22 146.2,30 153.8,30" fill="#0f1620"/><text x="277" y="216" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="142" y="30" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><polyline points="30,38 32,43.4 34,48.6 36,53.8 38,58.9 40,63.9 42,68.8 44,73.6 46,78.3 48,83 50,87.5 52,92 54,96.3 56,100.6 58,104.8 60,108.9 62,112.9 64,116.8 66,120.6 68,124.4 70,128 72,131.6 74,135 76,138.4 78,141.7 80,144.9 82,148 84,151 86,153.9 88,156.8 90,159.5 92,162.2 94,164.7 96,167.2 98,169.6 100,171.9 102,174.1 104,176.2 106,178.2 108,180.2 110,182 112,183.8 114,185.4 116,187 118,188.5 120,189.9 122,191.2 124,192.4 126,193.5 128,194.6 130,195.5 132,196.4 134,197.1 136,197.8 138,198.4 140,198.9 142,199.3 144,199.6 146,199.8 148,200 150,200 152,200 154,199.8 156,199.6 158,199.3 160,198.9 162,198.4 164,197.8 166,197.1 168,196.4 170,195.5 172,194.6 174,193.5 176,192.4 178,191.2 180,189.9 182,188.5 184,187 186,185.4 188,183.8 190,182 192,180.2 194,178.2 196,176.2 198,174.1 200,171.9 202,169.6 204,167.2 206,164.7 208,162.2 210,159.5 212,156.8 214,153.9 216,151 218,148 220,144.9 222,141.7 224,138.4 226,135 228,131.6 230,128 232,124.4 234,120.6 236,116.8 238,112.9 240,108.9 242,104.8 244,100.6 246,96.3 248,92 250,87.5 252,83 254,78.3 256,73.6 258,68.8 260,63.9 262,58.9 264,53.8 266,48.6 268,43.4 270,38" fill="none" stroke="#0f1620" stroke-width="2.4"/><line x1="243.4" y1="110" x2="300" y2="110" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="274" y1="38" x2="326" y2="38" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="282" y1="200" x2="326" y2="200" stroke="#0f1620" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="294" y1="117" x2="294" y2="193" stroke="#0f1620" stroke-width="1.2"/><polygon points="294,110 290.5,118 297.5,118" fill="#0f1620"/><polygon points="294,200 290.5,192 297.5,192" fill="#0f1620"/><text x="301" y="159.5" font-size="13" fill="#0f1620"><tspan font-style="italic">h</tspan></text><line x1="318" y1="45" x2="318" y2="193" stroke="#0f1620" stroke-width="1.2"/><polygon points="318,38 314.5,46 321.5,46" fill="#0f1620"/><polygon points="318,200 314.5,192 321.5,192" fill="#0f1620"/><text x="325" y="123.5" font-size="13" fill="#0f1620"><tspan font-style="italic">H</tspan></text><text x="166" y="74" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">ax</tspan><tspan font-size="9.5" dy="-5">2</tspan></text></svg>
+
+a) Visa att vattnet fyller en fjärdedel av skålens volym när det står på halva djupet, oavsett värdena på $a$ och $H$.<br>b) En sådan skål är $12\\ \\mathrm{cm}$ djup. Hur högt står vattnet när skålen är fylld till hälften av sin volym? Svara i centimeter med två värdesiffror.`,
+            answer: { value: 8.5, unit: 'cm', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 8.5, unit: 'cm', etikett: '$h \\approx$' },
+            ],
+            solution: `**a)** **Skivorna.** Rotationsaxeln är nu $y$-axeln, så vi skär kroppen i tunna vågräta skivor. En skiva på höjden $y$ är en cylinder med tjockleken $dy$ och radien $x$, avståndet från $y$-axeln ut till kurvan. Dess volym är $\\pi x^2\\, dy$. Det är samma skivmetod som vid rotation runt $x$-axeln, med $x$ och $y$ i ombytta roller:
+
+$$
+V = \\pi\\int_c^d x^2\\, dy
+$$
+
+**Radien uttryckt i $y$.** Ur $y = ax^2$ får vi $x^2 = \\dfrac{y}{a}$. Vi behöver inte lösa ut $x$ själv, eftersom formeln bara innehåller $x^2$.
+
+**Vattnets volym** när det står på höjden $h$:
+
+$$
+V(h) = \\pi\\int_0^h \\frac{y}{a}\\, dy = \\pi\\left[\\frac{y^2}{2a}\\right]_0^h = \\frac{\\pi h^2}{2a}
+$$
+
+Hela skålen rymmer $V(H) = \\dfrac{\\pi H^2}{2a}$. På halva djupet, $h = \\dfrac{H}{2}$:
+
+$$
+\\frac{V\\!\\left(\\frac{H}{2}\\right)}{V(H)} = \\frac{\\pi\\left(\\frac{H}{2}\\right)^2}{2a}\\cdot\\frac{2a}{\\pi H^2} = \\frac{\\dfrac{H^2}{4}}{H^2} = \\frac{1}{4}
+$$
+
+Både $a$ och $H$ tog ut varandra, så andelen är en fjärdedel för varje sådan skål, vilket skulle visas.
+
+**b)** Halva volymen betyder $V(h) = \\dfrac{V(H)}{2}$. Uttrycken från a) ger
+
+$$
+\\frac{\\pi h^2}{2a} = \\frac{\\pi H^2}{4a}
+$$
+
+Vi multiplicerar båda led med $\\dfrac{2a}{\\pi}$:
+
+$$
+h^2 = \\frac{H^2}{2}
+$$
+
+Höjden är positiv, så vi tar den positiva roten:
+
+$$
+h = \\frac{H}{\\sqrt{2}} = \\frac{12}{\\sqrt{2}} = 6\\sqrt{2} \\approx 8{,}49\\ \\mathrm{cm}
+$$
+
+Talet $a$ behövs inte, eftersom det tar ut sig på samma sätt som i a).
+
+Rimligt: skålen är smalast nere vid botten, så den nedre halvan av volymen tar mer än halva djupet i anspråk. Vid $8{,}5\\ \\mathrm{cm}$ av $12\\ \\mathrm{cm}$ är andelen $\\left(\\dfrac{8{,}49}{12}\\right)^2 \\approx 0{,}50$.
+
+**Svar:** Cirka $8{,}5\\ \\mathrm{cm}$ över botten`,
         },
     ],
 'ma4-3.8': [
@@ -223900,7 +228580,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Kurvan $y = x^2$ roterar kring $y$-axeln i intervallet $0 \\leq y \\leq 4$. Bestäm volymen exakt.`,
             choices: [
                 `$8\\pi$`,
@@ -223918,7 +228598,7 @@ $$
 **Svar:** $8\\pi$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Området begränsas av kurvan $y = \\sqrt{x}$, $y$-axeln och linjen $y = 1$ och roterar kring $y$-axeln. Bestäm volymen exakt.`,
             choices: [
                 `$\\dfrac{\\pi}{3}$`,
@@ -223937,7 +228617,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Området i första kvadranten som begränsas av kurvorna $y = x^2$ och $y = x$ roterar kring $y$-axeln. Beräkna volymen exakt.`,
             choices: [
                 `$\\dfrac{\\pi}{6}$`,
@@ -223946,7 +228626,7 @@ $$
                 `$\\dfrac{\\pi}{30}$`,
             ],
             correct: 0,
-            solution: `**Insikten:** kroppen är ihålig — för varje höjd $y$ (mellan $0$ och $1$) sträcker sig området från linjen ut till parabeln, så vi måste subtrahera två radier i kvadrat (en ring).
+            solution: `**Insikten:** kroppen är ihålig. För varje höjd $y$ (mellan $0$ och $1$) sträcker sig området från linjen ut till parabeln, så vi måste subtrahera två radier i kvadrat (en ring).
 
 Vi uttrycker båda kurvorna i $y$. Linjen $y = x$ ger $x = y$ (inre radie), parabeln $y = x^2$ ger $x = \\sqrt{y}$ (yttre radie, eftersom $\\sqrt{y} > y$ för $0 < y < 1$).
 
@@ -223959,6 +228639,662 @@ $$
 $$
 
 **Svar:** $\\dfrac{\\pi}{6}$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Området som begränsas av linjen $y = 2x$, $y$-axeln och linjen $y = 4$ roterar kring $y$-axeln. Beräkna rotationskroppens volym. Svara i volymenheter med en decimal.`,
+            answer: { value: 16.8, unit: 'v.e.', tol: 0.01 },
+            solution: `Vi använder formeln för volym vid rotation kring $y$-axeln:
+
+$$
+V = \\pi\\int_a^b x^2\\, dy
+$$
+
+Området sträcker sig i $y$-led från $y = 0$ (där linjen skär $y$-axeln) till $y = 4$, så $a = 0$ och $b = 4$.
+
+Vi löser ut $x$ ur $y = 2x$ och kvadrerar:
+
+$$
+x = \\frac{y}{2} \\quad\\text{vilket ger}\\quad x^2 = \\frac{y^2}{4}
+$$
+
+Insättning i formeln:
+
+$$
+V = \\pi\\int_0^4 \\frac{y^2}{4}\\, dy = \\pi\\left[\\frac{y^3}{12}\\right]_0^4 = \\pi\\left(\\frac{64}{12} - 0\\right) = \\frac{16\\pi}{3} \\approx 16{,}8
+$$
+
+Kontroll: kroppen är en kon. Vid $y = 4$ är $x = 2$, så radien är $2$ och höjden $4$. Konens volym är $\\dfrac{\\pi r^2 h}{3} = \\dfrac{\\pi \\cdot 4 \\cdot 4}{3} = \\dfrac{16\\pi}{3}$, samma värde.
+
+**Svar:** $V = \\dfrac{16\\pi}{3}\\ \\text{v.e.} \\approx 16{,}8\\ \\text{v.e.}$`,
+        },
+        {
+            level: 1,
+            question: `Området som begränsas av kurvan $y = \\ln x$, koordinataxlarna och linjen $y = 1$ roterar kring $y$-axeln. Vilken integral ger rotationskroppens volym?`,
+            choices: [
+                `$\\pi\\int_1^{e} (\\ln x)^2\\, dx$`,
+                `$\\pi\\int_0^1 e^{y}\\, dy$`,
+                `$\\pi\\int_0^1 (\\ln y)^2\\, dy$`,
+                `$\\pi\\int_0^1 e^{2y}\\, dy$`,
+            ],
+            correct: 3,
+            solution: `Vid rotation kring $y$-axeln är radien kurvans $x$-värde, och vi integrerar i $y$-led. Vi löser därför ut $x$ ur $y = \\ln x$:
+
+$$
+y = \\ln x \\quad\\Leftrightarrow\\quad x = e^{y}
+$$
+
+Radien i kvadrat blir $x^2 = \\left(e^{y}\\right)^2 = e^{2y}$. Området ligger mellan $y = 0$ och $y = 1$, så gränserna är $0$ och $1$:
+
+$$
+V = \\pi\\int_0^1 x^2\\, dy = \\pi\\int_0^1 e^{2y}\\, dy
+$$
+
+Integralen med $(\\ln x)^2$ och $dx$ ger volymen vid rotation kring $x$-axeln, och integralen med $e^{y}$ har glömt att radien ska kvadreras. Räknar vi ut volymen får vi $\\pi\\left[\\dfrac{e^{2y}}{2}\\right]_0^1 = \\dfrac{\\pi\\left(e^2 - 1\\right)}{2} \\approx 10{,}0$ volymenheter.
+
+**Svar:** $V = \\pi\\int_0^1 e^{2y}\\, dy$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar kurvan $y = 0{,}5x^2$. Det skuggade området roterar kring $y$-axeln.
+
+<svg viewBox="26 0 254 226" width="371" height="330" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kurvan y = 0,5 x i kvadrat i första kvadranten. Området mellan kurvan, y-axeln och linjen y = 2 är skuggat. En pil runt y-axeln visar rotationen."><polygon points="50,200 50.7,200 51.4,200 52.1,200 52.8,199.9 53.4,199.9 54.1,199.8 54.8,199.8 55.5,199.7 56.2,199.7 56.9,199.6 57.6,199.5 58.3,199.4 58.9,199.3 59.6,199.2 60.3,199 61,198.9 61.7,198.8 62.4,198.6 63.1,198.4 63.8,198.3 64.4,198.1 65.1,197.9 65.8,197.7 66.5,197.5 67.2,197.3 67.9,197.1 68.6,196.9 69.3,196.6 69.9,196.4 70.6,196.1 71.3,195.9 72,195.6 72.7,195.3 73.4,195 74.1,194.7 74.8,194.4 75.4,194.1 76.1,193.8 76.8,193.5 77.5,193.1 78.2,192.8 78.9,192.4 79.6,192.1 80.3,191.7 80.9,191.3 81.6,190.9 82.3,190.5 83,190.1 83.7,189.7 84.4,189.3 85.1,188.8 85.8,188.4 86.4,187.9 87.1,187.5 87.8,187 88.5,186.5 89.2,186 89.9,185.5 90.6,185 91.3,184.5 91.9,184 92.6,183.5 93.3,182.9 94,182.4 94.7,181.8 95.4,181.3 96.1,180.7 96.8,180.1 97.4,179.5 98.1,178.9 98.8,178.3 99.5,177.7 100.2,177.1 100.9,176.5 101.6,175.8 102.3,175.2 102.9,174.5 103.6,173.9 104.3,173.2 105,172.5 105.7,171.8 106.4,171.1 107.1,170.4 107.8,169.7 108.4,169 109.1,168.2 109.8,167.5 110.5,166.7 111.2,166 111.9,165.2 112.6,164.4 113.3,163.6 113.9,162.8 114.6,162 115.3,161.2 116,160.4 116.7,159.6 117.4,158.7 118.1,157.9 118.8,157 119.4,156.2 120.1,155.3 120.8,154.4 121.5,153.5 122.2,152.6 122.9,151.7 123.6,150.8 124.3,149.9 124.9,148.9 125.6,148 126.3,147.1 127,146.1 127.7,145.1 128.4,144.2 129.1,143.2 129.8,142.2 130.4,141.2 131.1,140.2 131.8,139.2 132.5,138.1 133.2,137.1 133.9,136 134.6,135 135.3,133.9 135.9,132.9 136.6,131.8 137.3,130.7 138,129.6 138.7,128.5 139.4,127.4 140.1,126.3 140.8,125.1 141.4,124 142.1,122.8 142.8,121.7 143.5,120.5 144.2,119.4 144.9,118.2 145.6,117 146.3,115.8 146.9,114.6 147.6,113.4 148.3,112.1 149,110.9 149.7,109.7 150.4,108.4 151.1,107.1 151.8,105.9 152.4,104.6 153.1,103.3 153.8,102 154.5,100.7 155.2,99.4 155.9,98.1 156.6,96.8 157.3,95.4 157.9,94.1 158.6,92.7 159.3,91.4 160,90 50,90" fill="#7c9fd6" fill-opacity="0.45"/><line x1="42" y1="200" x2="216.5" y2="200" stroke="#0f1620" stroke-width="1.3"/><polygon points="220.5,200 212.5,196.2 212.5,203.8" fill="#0f1620"/><line x1="50" y1="208" x2="50" y2="14.3" stroke="#0f1620" stroke-width="1.3"/><polygon points="50,10.25 46.2,18.25 53.8,18.25" fill="#0f1620"/><text x="218.5" y="216" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="42" y="20.3" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="50" y1="90" x2="160" y2="90" stroke="#0f1620" stroke-width="1.2"/><polyline points="50,200 50.9,200 51.7,200 52.6,199.9 53.4,199.9 54.3,199.8 55.2,199.8 56,199.7 56.9,199.6 57.7,199.5 58.6,199.3 59.5,199.2 60.3,199 61.2,198.9 62,198.7 62.9,198.5 63.8,198.3 64.6,198.1 65.5,197.8 66.3,197.6 67.2,197.3 68,197 68.9,196.8 69.8,196.4 70.6,196.1 71.5,195.8 72.3,195.5 73.2,195.1 74.1,194.7 74.9,194.4 75.8,194 76.6,193.5 77.5,193.1 78.4,192.7 79.2,192.2 80.1,191.8 80.9,191.3 81.8,190.8 82.7,190.3 83.5,189.8 84.4,189.3 85.2,188.7 86.1,188.2 87,187.6 87.8,187 88.7,186.4 89.5,185.8 90.4,185.2 91.3,184.5 92.1,183.9 93,183.2 93.8,182.5 94.7,181.8 95.5,181.1 96.4,180.4 97.3,179.7 98.1,178.9 99,178.2 99.8,177.4 100.7,176.6 101.6,175.8 102.4,175 103.3,174.2 104.1,173.4 105,172.5 105.9,171.6 106.7,170.8 107.6,169.9 108.4,169 109.3,168 110.2,167.1 111,166.2 111.9,165.2 112.7,164.2 113.6,163.2 114.5,162.2 115.3,161.2 116.2,160.2 117,159.2 117.9,158.1 118.8,157 119.6,156 120.5,154.9 121.3,153.7 122.2,152.6 123,151.5 123.9,150.3 124.8,149.2 125.6,148 126.5,146.8 127.3,145.6 128.2,144.4 129.1,143.2 129.9,141.9 130.8,140.7 131.6,139.4 132.5,138.1 133.4,136.8 134.2,135.5 135.1,134.2 135.9,132.9 136.8,131.5 137.7,130.1 138.5,128.8 139.4,127.4 140.2,126 141.1,124.6 142,123.1 142.8,121.7 143.7,120.2 144.5,118.8 145.4,117.3 146.3,115.8 147.1,114.3 148,112.7 148.8,111.2 149.7,109.7 150.5,108.1 151.4,106.5 152.3,104.9 153.1,103.3 154,101.7 154.8,100.1 155.7,98.4 156.6,96.8 157.4,95.1 158.3,93.4 159.1,91.7 160,90 160.9,88.3 161.7,86.5 162.6,84.8 163.4,83 164.3,81.2 165.2,79.4 166,77.6 166.9,75.8 167.7,74 168.6,72.1 169.5,70.3 170.3,68.4 171.2,66.5 172,64.6 172.9,62.7 173.8,60.8 174.6,58.8 175.5,56.9 176.3,54.9 177.2,52.9 178,50.9 178.9,48.9 179.8,46.9 180.6,44.9 181.5,42.8 182.3,40.8 183.2,38.7 184.1,36.6 184.9,34.5 185.8,32.4 186.6,30.3 187.5,28.1" fill="none" stroke="#0f1620" stroke-width="1.7"/><line x1="105" y1="200" x2="105" y2="204" stroke="#0f1620" stroke-width="1.2"/><text x="105" y="217" font-size="12.5" text-anchor="middle" fill="#0f1620">1</text><line x1="160" y1="200" x2="160" y2="204" stroke="#0f1620" stroke-width="1.2"/><text x="160" y="217" font-size="12.5" text-anchor="middle" fill="#0f1620">2</text><line x1="46" y1="145" x2="50" y2="145" stroke="#0f1620" stroke-width="1.2"/><text x="42" y="149.3" font-size="12.5" text-anchor="end" fill="#0f1620">1</text><line x1="46" y1="90" x2="50" y2="90" stroke="#0f1620" stroke-width="1.2"/><text x="42" y="94.3" font-size="12.5" text-anchor="end" fill="#0f1620">2</text><line x1="46" y1="35" x2="50" y2="35" stroke="#0f1620" stroke-width="1.2"/><text x="42" y="39.3" font-size="12.5" text-anchor="end" fill="#0f1620">3</text><path d="M 35,57 A 15 4.5 0 0 0 65,57" fill="none" stroke="#0f1620" stroke-width="1.2"/><polygon points="66,55.5 59.5,59.5 64.5,62.5" fill="#0f1620"/><text x="187.8" y="52.8" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan> = 0,5<tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">2</tspan></text></svg>
+
+Bestäm rotationskroppens volym exakt, och ange ett närmevärde med en decimal.`,
+            answer: { value: 12.6, unit: 'v.e.', tol: 0.01 },
+            solution: `Ur figuren: området ligger mellan $y = 0$ och $y = 2$, så gränserna i $y$-led är $a = 0$ och $b = 2$.
+
+Formeln $V = \\pi\\displaystyle\\int_a^b x^2\\, dy$ kräver bara $x^2$, så vi behöver inte dra roten ur:
+
+$$
+y = 0{,}5x^2 \\quad\\Leftrightarrow\\quad x^2 = 2y
+$$
+
+Insättning:
+
+$$
+V = \\pi\\int_0^2 2y\\, dy = \\pi\\Big[y^2\\Big]_0^2 = \\pi\\left(4 - 0\\right) = 4\\pi \\approx 12{,}6
+$$
+
+Rimligt: kroppen ryms i en cylinder med radien $2$ och höjden $2$, som har volymen $\\pi \\cdot 2^2 \\cdot 2 = 8\\pi$. Vår kropp fyller hälften.
+
+**Svar:** $V = 4\\pi\\ \\text{v.e.} \\approx 12{,}6\\ \\text{v.e.}$`,
+        },
+        {
+            level: 1,
+            question: `Området som begränsas av kurvan $y = \\dfrac{1}{x}$, $y$-axeln och linjerna $y = 1$ och $y = 4$ roterar kring $y$-axeln. Beräkna volymen. Svara i volymenheter med två decimaler.`,
+            answer: { value: 2.36, unit: 'v.e.', tol: 0.01 },
+            solution: `Vi löser ut $x$ ur $y = \\dfrac{1}{x}$:
+
+$$
+y = \\frac{1}{x} \\quad\\Leftrightarrow\\quad x = \\frac{1}{y}
+$$
+
+Radien i kvadrat blir $x^2 = \\dfrac{1}{y^2} = y^{-2}$. Gränserna i $y$-led är $a = 1$ och $b = 4$:
+
+$$
+V = \\pi\\int_1^4 y^{-2}\\, dy = \\pi\\left[-\\frac{1}{y}\\right]_1^4 = \\pi\\left(-\\frac{1}{4} - \\left(-1\\right)\\right) = \\frac{3\\pi}{4} \\approx 2{,}36
+$$
+
+**Svar:** $V = \\dfrac{3\\pi}{4}\\ \\text{v.e.} \\approx 2{,}36\\ \\text{v.e.}$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Insidan av en skål har formen av den kropp som bildas när kurvan $y = \\dfrac{x^2}{4}$ roterar kring $y$-axeln, där $x$ och $y$ mäts i centimeter. Skålen är $8\\ \\mathrm{cm}$ djup.<br>a) Hur många kubikcentimeter rymmer skålen? Svara i hela kubikcentimeter.<br>b) Hur högt står vattnet när skålen är halvfull? Svara i centimeter med en decimal.`,
+            answer: { value: 402, unit: 'cm³', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 402, unit: 'cm³', tol: 0.01 },
+                { del: 'b', value: 5.7, unit: 'cm', tol: 0.01 },
+            ],
+            solution: `Vi löser ut $x^2$ ur kurvans ekvation:
+
+$$
+y = \\frac{x^2}{4} \\quad\\Leftrightarrow\\quad x^2 = 4y
+$$
+
+Står vattnet till höjden $h$ (räknat från skålens botten, $y = 0$) är vattnets volym
+
+$$
+V(h) = \\pi\\int_0^h x^2\\, dy = \\pi\\int_0^h 4y\\, dy = \\pi\\Big[2y^2\\Big]_0^h = 2\\pi h^2
+$$
+
+**a)** Hela skålen motsvarar $h = 8$:
+
+$$
+V(8) = 2\\pi \\cdot 8^2 = 128\\pi \\approx 402
+$$
+
+**Svar:** Skålen rymmer cirka $402\\ \\mathrm{cm^3}$.
+
+**b)** Halva volymen är $64\\pi$. Vi söker $h$ så att $V(h) = 64\\pi$:
+
+$$
+2\\pi h^2 = 64\\pi \\quad\\Leftrightarrow\\quad h^2 = 32 \\quad\\Leftrightarrow\\quad h = \\sqrt{32} \\approx 5{,}66
+$$
+
+där vi bara tar den positiva roten, eftersom en höjd är positiv.
+
+Rimligt: skålen är bredast upptill, så den övre halvan av höjden rymmer mer än den undre. Vattnet måste därför stå högre än halva djupet, $4\\ \\mathrm{cm}$.
+
+**Svar:** Vattnet står cirka $5{,}7\\ \\mathrm{cm}$ högt.`,
+        },
+        {
+            level: 2,
+            question: `Området i första kvadranten som begränsas av kurvan $y = 4 - x^2$ och koordinataxlarna roteras en gång kring $x$-axeln och en gång kring $y$-axeln.<br>a) Beräkna volymen vid rotation kring $x$-axeln. Svara exakt och med en decimal.<br>b) Beräkna volymen vid rotation kring $y$-axeln. Svara exakt och med en decimal.<br>c) Hur många gånger större är den större volymen än den mindre? Svara med två decimaler.`,
+            answer: { value: 2.13, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 53.6, unit: 'v.e.', tol: 0.01 },
+                { del: 'b', value: 25.1, unit: 'v.e.', tol: 0.01 },
+                { del: 'c', value: 2.13, unit: 'gånger', tol: 0.01 },
+            ],
+            solution: `Kurvan skär $x$-axeln där $4 - x^2 = 0$, alltså i $x = 2$, och $y$-axeln i $y = 4$.
+
+**a)** Vid rotation kring $x$-axeln är radien $y$ och vi integrerar i $x$-led från $0$ till $2$:
+
+$$
+V_x = \\pi\\int_0^2 y^2\\, dx = \\pi\\int_0^2 \\left(4 - x^2\\right)^2 dx = \\pi\\int_0^2 \\left(16 - 8x^2 + x^4\\right) dx
+$$
+
+$$
+= \\pi\\left[16x - \\frac{8x^3}{3} + \\frac{x^5}{5}\\right]_0^2 = \\pi\\left(32 - \\frac{64}{3} + \\frac{32}{5}\\right) = \\pi \\cdot \\frac{480 - 320 + 96}{15} = \\frac{256\\pi}{15} \\approx 53{,}6
+$$
+
+**Svar:** $V_x = \\dfrac{256\\pi}{15}\\ \\text{v.e.} \\approx 53{,}6\\ \\text{v.e.}$
+
+**b)** Vid rotation kring $y$-axeln behöver vi $x^2$ uttryckt i $y$:
+
+$$
+y = 4 - x^2 \\quad\\Leftrightarrow\\quad x^2 = 4 - y
+$$
+
+Gränserna i $y$-led är $0$ och $4$:
+
+$$
+V_y = \\pi\\int_0^4 \\left(4 - y\\right) dy = \\pi\\left[4y - \\frac{y^2}{2}\\right]_0^4 = \\pi\\left(16 - 8\\right) = 8\\pi \\approx 25{,}1
+$$
+
+**Svar:** $V_y = 8\\pi\\ \\text{v.e.} \\approx 25{,}1\\ \\text{v.e.}$
+
+**c)** Kvoten mellan volymerna:
+
+$$
+\\frac{V_x}{V_y} = \\frac{\\dfrac{256\\pi}{15}}{8\\pi} = \\frac{256}{120} = \\frac{32}{15} \\approx 2{,}13
+$$
+
+Rimligt: kring $x$-axeln sveper den höga delen av området (upp till $4$) ett stort varv, medan radien kring $y$-axeln aldrig blir större än $2$.
+
+**Svar:** Volymen vid rotation kring $x$-axeln är $\\dfrac{32}{15} \\approx 2{,}13$ gånger så stor.`,
+        },
+        {
+            level: 2,
+            question: `Området som begränsas av kurvan $y = x^2$, $y$-axeln och linjen $y = h$, där $h > 0$, roterar kring $y$-axeln. Bestäm $h$ så att rotationskroppens volym blir $18\\pi$ volymenheter.`,
+            answer: { value: 6, unit: '', tol: 0.01 },
+            solution: `Vi löser ut $x^2$ ur $y = x^2$, vilket direkt ger $x^2 = y$. Gränserna i $y$-led är $0$ och $h$, så volymen som funktion av $h$ blir
+
+$$
+V(h) = \\pi\\int_0^h y\\, dy = \\pi\\left[\\frac{y^2}{2}\\right]_0^h = \\frac{\\pi h^2}{2}
+$$
+
+Villkoret $V(h) = 18\\pi$ ger
+
+$$
+\\frac{\\pi h^2}{2} = 18\\pi \\quad\\Leftrightarrow\\quad h^2 = 36 \\quad\\Leftrightarrow\\quad h = \\pm 6
+$$
+
+Eftersom $h > 0$ gäller $h = 6$.
+
+Kontroll: $\\dfrac{\\pi \\cdot 6^2}{2} = \\dfrac{36\\pi}{2} = 18\\pi$.
+
+**Svar:** $h = 6$`,
+        },
+        {
+            level: 2,
+            question: `Området som begränsas av kurvan $y = x^2 - 1$ med $x \\geq 0$, $y$-axeln och linjen $y = 3$ roterar kring $y$-axeln. Bestäm rotationskroppens volym exakt.`,
+            choices: [
+                `$\\dfrac{15\\pi}{2}$`,
+                `$\\dfrac{9\\pi}{2}$`,
+                `$8\\pi$`,
+                `$4\\pi$`,
+            ],
+            correct: 2,
+            solution: `Gränserna ska anges i $y$-led. Kurvans lägsta punkt är $(0,\\ -1)$, så området börjar vid $y = -1$, inte vid $y = 0$. Gränserna är alltså $a = -1$ och $b = 3$.
+
+Vi löser ut $x^2$:
+
+$$
+y = x^2 - 1 \\quad\\Leftrightarrow\\quad x^2 = y + 1
+$$
+
+Insättning:
+
+$$
+V = \\pi\\int_{-1}^{3} \\left(y + 1\\right) dy = \\pi\\left[\\frac{y^2}{2} + y\\right]_{-1}^{3} = \\pi\\left(\\left(\\frac{9}{2} + 3\\right) - \\left(\\frac{1}{2} - 1\\right)\\right) = \\pi\\left(\\frac{15}{2} + \\frac{1}{2}\\right) = 8\\pi
+$$
+
+Rimligt: kurvan är parabeln $y = x^2$ flyttad ett steg nedåt, och området är lika högt ($4$ enheter). Kroppen är alltså samma som när området mellan kurvan $y = x^2$, $y$-axeln och linjen $y = 4$ roterar, och den har volymen $8\\pi$. Alternativet $\\dfrac{15\\pi}{2}$ får den som börjar integrera vid $y = 0$.
+
+**Svar:** $V = 8\\pi$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar området som begränsas av kurvan $y = x^3$, $x$-axeln och linjen $x = 2$. Området roterar kring $y$-axeln.
+
+<svg viewBox="22 6 240 200" width="351" height="292" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kurvan y = x i kubik från origo till punkten (2, 8). Området under kurvan, ovanför x-axeln och till vänster om linjen x = 2 är skuggat. En pil runt y-axeln visar rotationen."><polygon points="50,180 50.9,180 51.8,180 52.6,180 53.5,180 54.4,180 55.3,180 56.1,180 57,180 57.9,180 58.8,180 59.6,180 60.5,179.9 61.4,179.9 62.3,179.9 63.1,179.9 64,179.9 64.9,179.8 65.8,179.8 66.6,179.8 67.5,179.7 68.4,179.7 69.3,179.6 70.1,179.6 71,179.5 71.9,179.5 72.8,179.4 73.6,179.3 74.5,179.3 75.4,179.2 76.3,179.1 77.1,179 78,178.9 78.9,178.8 79.8,178.7 80.6,178.6 81.5,178.5 82.4,178.3 83.3,178.2 84.1,178 85,177.9 85.9,177.7 86.8,177.5 87.6,177.4 88.5,177.2 89.4,177 90.3,176.8 91.1,176.6 92,176.3 92.9,176.1 93.8,175.8 94.6,175.6 95.5,175.3 96.4,175.1 97.3,174.8 98.1,174.5 99,174.2 99.9,173.9 100.8,173.5 101.6,173.2 102.5,172.8 103.4,172.5 104.3,172.1 105.1,171.7 106,171.3 106.9,170.9 107.8,170.5 108.6,170 109.5,169.6 110.4,169.1 111.3,168.6 112.1,168.1 113,167.6 113.9,167.1 114.8,166.5 115.6,166 116.5,165.4 117.4,164.8 118.3,164.2 119.1,163.6 120,163 120.9,162.4 121.8,161.7 122.6,161 123.5,160.3 124.4,159.6 125.3,158.9 126.1,158.1 127,157.4 127.9,156.6 128.8,155.8 129.6,155 130.5,154.1 131.4,153.3 132.3,152.4 133.1,151.5 134,150.6 134.9,149.7 135.8,148.7 136.6,147.8 137.5,146.8 138.4,145.8 139.3,144.8 140.1,143.7 141,142.7 141.9,141.6 142.8,140.5 143.6,139.3 144.5,138.2 145.4,137 146.3,135.8 147.1,134.6 148,133.4 148.9,132.1 149.8,130.8 150.6,129.5 151.5,128.2 152.4,126.8 153.3,125.4 154.1,124 155,122.6 155.9,121.2 156.8,119.7 157.6,118.2 158.5,116.7 159.4,115.2 160.3,113.6 161.1,112 162,110.4 162.9,108.7 163.8,107.1 164.6,105.4 165.5,103.6 166.4,101.9 167.3,100.1 168.1,98.3 169,96.5 169.9,94.6 170.8,92.7 171.6,90.8 172.5,88.9 173.4,86.9 174.3,84.9 175.1,82.9 176,80.9 176.9,78.8 177.8,76.7 178.6,74.5 179.5,72.4 180.4,70.2 181.3,67.9 182.1,65.7 183,63.4 183.9,61.1 184.8,58.7 185.6,56.4 186.5,53.9 187.4,51.5 188.3,49 189.1,46.5 190,44 190,180" fill="#7c9fd6" fill-opacity="0.45"/><line x1="42" y1="180" x2="228" y2="180" stroke="#0f1620" stroke-width="1.3"/><polygon points="232,180 224,176.2 224,183.8" fill="#0f1620"/><line x1="50" y1="188" x2="50" y2="24.2" stroke="#0f1620" stroke-width="1.3"/><polygon points="50,20.19999999999999 46.2,28.19999999999999 53.8,28.19999999999999" fill="#0f1620"/><text x="230" y="196" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="42" y="30.2" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="190" y1="180" x2="190" y2="44" stroke="#0f1620" stroke-width="1.3"/><polyline points="50,180 50.9,180 51.8,180 52.7,180 53.6,180 54.5,180 55.4,180 56.3,180 57.2,180 58.1,180 59,180 59.9,180 60.8,179.9 61.7,179.9 62.6,179.9 63.5,179.9 64.4,179.9 65.3,179.8 66.2,179.8 67.1,179.8 68,179.7 68.9,179.7 69.8,179.6 70.7,179.6 71.6,179.5 72.5,179.4 73.4,179.4 74.3,179.3 75.2,179.2 76.1,179.1 77,179 77.9,178.9 78.8,178.8 79.7,178.7 80.6,178.6 81.5,178.4 82.4,178.3 83.3,178.2 84.2,178 85.1,177.8 86.1,177.7 87,177.5 87.9,177.3 88.8,177.1 89.7,176.9 90.6,176.7 91.5,176.5 92.4,176.2 93.3,176 94.2,175.7 95.1,175.5 96,175.2 96.9,174.9 97.8,174.6 98.7,174.3 99.6,174 100.5,173.6 101.4,173.3 102.3,172.9 103.2,172.5 104.1,172.2 105,171.8 105.9,171.4 106.8,170.9 107.7,170.5 108.6,170 109.5,169.6 110.4,169.1 111.3,168.6 112.2,168.1 113.1,167.6 114,167 114.9,166.5 115.8,165.9 116.7,165.3 117.6,164.7 118.5,164.1 119.4,163.4 120.3,162.8 121.2,162.1 122.1,161.4 123,160.7 123.9,160 124.8,159.3 125.7,158.5 126.6,157.7 127.5,156.9 128.4,156.1 129.3,155.3 130.2,154.4 131.1,153.6 132,152.7 132.9,151.7 133.8,150.8 134.7,149.9 135.6,148.9 136.5,147.9 137.4,146.9 138.3,145.9 139.2,144.8 140.1,143.7 141,142.6 141.9,141.5 142.8,140.4 143.7,139.2 144.6,138 145.5,136.8 146.4,135.6 147.3,134.3 148.2,133 149.1,131.7 150,130.4 150.9,129 151.8,127.6 152.7,126.2 153.6,124.8 154.5,123.4 155.4,121.9 156.3,120.4 157.2,118.9 158.2,117.3 159.1,115.7 160,114.1 160.9,112.5 161.8,110.8 162.7,109.1 163.6,107.4 164.5,105.7 165.4,103.9 166.3,102.1 167.2,100.3 168.1,98.4 169,96.6 169.9,94.6 170.8,92.7 171.7,90.7 172.6,88.7 173.5,86.7 174.4,84.6 175.3,82.6 176.2,80.4 177.1,78.3 178,76.1 178.9,73.9 179.8,71.7 180.7,69.4 181.6,67.1 182.5,64.7 183.4,62.4 184.3,60 185.2,57.5 186.1,55.1 187,52.6 187.9,50.1 188.8,47.5 189.7,44.9 190.6,42.3 191.5,39.6 192.4,36.9 193.3,34.2 194.2,31.4" fill="none" stroke="#0f1620" stroke-width="1.7"/><line x1="120" y1="180" x2="120" y2="184" stroke="#0f1620" stroke-width="1.2"/><text x="120" y="197" font-size="12.5" text-anchor="middle" fill="#0f1620">1</text><line x1="190" y1="180" x2="190" y2="184" stroke="#0f1620" stroke-width="1.2"/><text x="190" y="197" font-size="12.5" text-anchor="middle" fill="#0f1620">2</text><line x1="46" y1="146" x2="50" y2="146" stroke="#0f1620" stroke-width="1.2"/><text x="42" y="150.3" font-size="12.5" text-anchor="end" fill="#0f1620">2</text><line x1="46" y1="112" x2="50" y2="112" stroke="#0f1620" stroke-width="1.2"/><text x="42" y="116.3" font-size="12.5" text-anchor="end" fill="#0f1620">4</text><line x1="46" y1="78" x2="50" y2="78" stroke="#0f1620" stroke-width="1.2"/><text x="42" y="82.3" font-size="12.5" text-anchor="end" fill="#0f1620">6</text><line x1="46" y1="44" x2="50" y2="44" stroke="#0f1620" stroke-width="1.2"/><text x="42" y="48.3" font-size="12.5" text-anchor="end" fill="#0f1620">8</text><path d="M 35,61 A 15 4.5 0 0 0 65,61" fill="none" stroke="#0f1620" stroke-width="1.2"/><polygon points="66,59.5 59.5,63.5 64.5,66.5" fill="#0f1620"/><text x="145" y="118.6" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">3</tspan></text><text x="198" y="95" font-size="13" fill="#0f1620"><tspan font-style="italic">x</tspan> = 2</text></svg>
+
+Amira beräknar volymen så här:
+
+$$
+V = \\pi\\int_0^8 \\left(y^{\\frac{1}{3}}\\right)^2 dy = \\pi\\left[\\frac{3y^{\\frac{5}{3}}}{5}\\right]_0^8 = \\frac{96\\pi}{5}
+$$
+
+Förklara vilket fel Amira har gjort, och beräkna den rätta volymen. Svara i volymenheter med en decimal.`,
+            answer: { value: 40.2, unit: 'v.e.', tol: 0.01 },
+            solution: `I Amiras integral är radien $x = y^{\\frac{1}{3}}$ för varje höjd $y$. Det betyder att hon har roterat området mellan kurvan och **$y$-axeln**, alltså det vita området ovanför kurvan i figuren.
+
+Det skuggade området ligger i stället till höger om kurvan. På höjden $y$ sträcker det sig från kurvan, $x = y^{\\frac{1}{3}}$, ut till linjen $x = 2$. Rotationen ger därför en cylinder med radien $2$ och höjden $8$, där Amiras kropp är urholkad. Varje skiva är en ring med ytterradien $2$ och innerradien $y^{\\frac{1}{3}}$:
+
+$$
+V = \\pi\\int_0^8 \\left(2^2 - \\left(y^{\\frac{1}{3}}\\right)^2\\right) dy = \\pi\\int_0^8 \\left(4 - y^{\\frac{2}{3}}\\right) dy = \\pi\\left[4y - \\frac{3y^{\\frac{5}{3}}}{5}\\right]_0^8
+$$
+
+Eftersom $8^{\\frac{5}{3}} = 2^5 = 32$ blir det
+
+$$
+V = \\pi\\left(32 - \\frac{3 \\cdot 32}{5}\\right) = \\pi\\left(\\frac{160}{5} - \\frac{96}{5}\\right) = \\frac{64\\pi}{5} \\approx 40{,}2
+$$
+
+Rimligt: Amiras kropp och den rätta kroppen fyller tillsammans cylindern, och $\\dfrac{96\\pi}{5} + \\dfrac{64\\pi}{5} = 32\\pi = \\pi \\cdot 2^2 \\cdot 8$.
+
+**Svar:** Amira har roterat området mellan kurvan och $y$-axeln i stället för området under kurvan. Den rätta volymen är $\\dfrac{64\\pi}{5}\\ \\text{v.e.} \\approx 40{,}2\\ \\text{v.e.}$`,
+        },
+        {
+            level: 2,
+            question: `Området som begränsas av kurvan $y = x^2 + 2x$ med $x \\geq 0$, $y$-axeln och linjen $y = 3$ roterar kring $y$-axeln. Bestäm rotationskroppens volym exakt.`,
+            answer: { value: 3.67, unit: 'v.e.', tol: 0.01 },
+            solution: `Formeln $V = \\pi\\displaystyle\\int_a^b x^2\\, dy$ kräver $x$ uttryckt i $y$. Vi löser ekvationen $x^2 + 2x - y = 0$ med avseende på $x$ med *pq*-formeln:
+
+$$
+x = -1 \\pm \\sqrt{1 + y}
+$$
+
+Området ligger där $x \\geq 0$, så vi väljer plustecknet: $x = \\sqrt{1 + y} - 1$. Radien i kvadrat blir med kvadreringsregeln
+
+$$
+x^2 = \\left(\\sqrt{1 + y} - 1\\right)^2 = (1 + y) - 2\\sqrt{1 + y} + 1 = y + 2 - 2\\sqrt{1 + y}
+$$
+
+Kurvan skär $y$-axeln där $x = 0$, alltså i $y = 0$, så gränserna i $y$-led är $a = 0$ och $b = 3$. En primitiv funktion till $(1 + y)^{\\frac{1}{2}}$ är $\\dfrac{2(1 + y)^{\\frac{3}{2}}}{3}$, eftersom den inre funktionen $1 + y$ har derivatan $1$:
+
+$$
+V = \\pi\\int_0^3 \\left(y + 2 - 2(1 + y)^{\\frac{1}{2}}\\right) dy = \\pi\\left[\\frac{y^2}{2} + 2y - \\frac{4(1 + y)^{\\frac{3}{2}}}{3}\\right]_0^3
+$$
+
+Med $4^{\\frac{3}{2}} = 8$ och $1^{\\frac{3}{2}} = 1$:
+
+$$
+V = \\pi\\left(\\left(\\frac{9}{2} + 6 - \\frac{32}{3}\\right) - \\left(0 + 0 - \\frac{4}{3}\\right)\\right) = \\pi\\left(\\frac{21}{2} - \\frac{28}{3}\\right) = \\pi\\left(\\frac{63}{6} - \\frac{56}{6}\\right) = \\frac{7\\pi}{6} \\approx 3{,}67
+$$
+
+Rimligt: på höjden $y = 3$ är radien $x = 1$, så kroppen ryms i en cylinder med radien $1$ och höjden $3$, som har volymen $3\\pi \\approx 9{,}4$. Kroppen är smal längst ned och fyller bara en mindre del av cylindern.
+
+**Svar:** $V = \\dfrac{7\\pi}{6}\\ \\text{v.e.} \\approx 3{,}67\\ \\text{v.e.}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `En vas har en insida med formen av den kropp som bildas när kurvan $y = \\dfrac{x^4}{16}$, $0 \\leq x \\leq 4$, roterar kring $y$-axeln. Både $x$ och $y$ mäts i centimeter, och vasen är alltså $16\\ \\mathrm{cm}$ hög. Vasen är tom och fylls från en kran med den konstanta hastigheten $25\\ \\mathrm{cm^3/s}$.<br>a) Låt $V(h)$ vara vattnets volym när vattnet står $h$ cm högt i en vas som bildas när en godtycklig kurva roterar kring $y$-axeln. Visa att vattenytan stiger med en hastighet som är lika med flödet delat med vattenytans area, oavsett vasens form.<br>b) Hur snabbt stiger vattenytan i vasen ovan när vasen är halvfull? Svara i centimeter per sekund med två värdesiffror.`,
+            answer: { value: 0.63, unit: 'cm/s', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0.63, unit: 'cm/s', tol: 0.02 },
+            ],
+            solution: `**a)** Låt kurvan ges av $x = g(y)$, så att radien på höjden $y$ är $g(y)$. Vattnet som står till höjden $h$ har volymen
+
+$$
+V(h) = \\pi\\int_0^h \\left(g(y)\\right)^2 dy
+$$
+
+Om $G$ är en primitiv funktion till $\\pi\\left(g(y)\\right)^2$ är $V(h) = G(h) - G(0)$, och därför är
+
+$$
+V'(h) = G'(h) = \\pi\\left(g(h)\\right)^2
+$$
+
+Det är arean av vattenytan, en cirkel med radien $g(h)$. Kalla den $A(h)$. Både $V$ och $h$ beror av tiden $t$, så kedjeregeln ger
+
+$$
+\\frac{dV}{dt} = V'(h) \\cdot \\frac{dh}{dt} = A(h) \\cdot \\frac{dh}{dt} \\quad\\Leftrightarrow\\quad \\frac{dh}{dt} = \\frac{\\dfrac{dV}{dt}}{A(h)}
+$$
+
+Stighastigheten är alltså flödet $\\dfrac{dV}{dt}$ delat med vattenytans area, vilket skulle visas. Vasens form spelar bara roll genom ytans area på den höjd där vattnet står just då.
+
+**b)** Vi löser ut $x^2$ ur kurvans ekvation. För $x \\geq 0$ gäller
+
+$$
+y = \\frac{x^4}{16} \\quad\\Leftrightarrow\\quad x^4 = 16y \\quad\\Leftrightarrow\\quad x^2 = 4\\sqrt{y}
+$$
+
+där vi tar den positiva roten eftersom $x^2 \\geq 0$. Volymen vid höjden $h$ blir
+
+$$
+V(h) = \\pi\\int_0^h 4y^{\\frac{1}{2}}\\, dy = \\pi\\left[\\frac{8y^{\\frac{3}{2}}}{3}\\right]_0^h = \\frac{8\\pi h^{\\frac{3}{2}}}{3}
+$$
+
+Hela vasen ($h = 16$) rymmer $\\dfrac{8\\pi \\cdot 64}{3} = \\dfrac{512\\pi}{3}\\ \\mathrm{cm^3}$, eftersom $16^{\\frac{3}{2}} = 64$. Halvfull betyder volymen $\\dfrac{256\\pi}{3}$:
+
+$$
+\\frac{8\\pi h^{\\frac{3}{2}}}{3} = \\frac{256\\pi}{3} \\quad\\Leftrightarrow\\quad h^{\\frac{3}{2}} = 32 \\quad\\Leftrightarrow\\quad h = 32^{\\frac{2}{3}} \\approx 10{,}08
+$$
+
+Vattenytan är där en cirkel med arean
+
+$$
+A = \\pi x^2 = 4\\pi\\sqrt{h} = 4\\pi \\cdot 32^{\\frac{1}{3}} \\approx 39{,}90\\ \\mathrm{cm^2}
+$$
+
+Enligt a) stiger ytan med
+
+$$
+\\frac{dh}{dt} = \\frac{25}{39{,}90} \\approx 0{,}627\\ \\mathrm{cm/s}
+$$
+
+Rimligt: vattnet står högre än halva höjden ($8\\ \\mathrm{cm}$) när vasen är halvfull, eftersom vasen är smalast längst ned. I genomsnitt tar halva vasen $\\dfrac{256\\pi}{3 \\cdot 25} \\approx 10{,}7\\ \\mathrm{s}$ att fylla, så ytan har stigit med i genomsnitt cirka $0{,}94\\ \\mathrm{cm/s}$. Vasen blir bredare uppåt, så ytan stiger allt långsammare, och farten i ögonblicket ska vara lägre än medelvärdet.
+
+**Svar:** Vattenytan stiger med cirka $0{,}63\\ \\mathrm{cm/s}$.`,
+        },
+        {
+            level: 3,
+            question: `För varje tal $n > 0$ bildar kurvan $y = x^n$, $y$-axeln och linjen $y = 1$ ett område i första kvadranten. Området roterar kring $y$-axeln.<br>a) Bestäm ett uttryck för rotationskroppens volym $V(n)$.<br>b) Undersök vad som händer med $V(n)$ när $n$ blir mycket stort, och förklara resultatet med hjälp av områdets form.<br>c) Ett annat område begränsas av samma kurva, $x$-axeln och linjen $x = 1$, och roterar också kring $y$-axeln. Visa att summan av de två rotationsvolymerna är densamma för alla $n > 0$, och bestäm för vilket $n$ de två volymerna är lika stora.`,
+            answer: { value: 2, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 2, unit: '', tol: 0.01, etikett: '$n =$' },
+            ],
+            solution: `**a)** För $x \\geq 0$ och $n > 0$ kan vi lösa ut $x$:
+
+$$
+y = x^n \\quad\\Leftrightarrow\\quad x = y^{\\frac{1}{n}}
+$$
+
+så radien i kvadrat är $x^2 = y^{\\frac{2}{n}}$. Området ligger mellan $y = 0$ och $y = 1$. Exponenten $\\dfrac{2}{n} + 1$ är positiv, så den vanliga primitiva funktionen till en potens gäller:
+
+$$
+V(n) = \\pi\\int_0^1 y^{\\frac{2}{n}}\\, dy = \\pi\\left[\\frac{y^{\\frac{2}{n} + 1}}{\\frac{2}{n} + 1}\\right]_0^1 = \\frac{\\pi}{\\frac{2}{n} + 1} = \\frac{n\\pi}{n + 2}
+$$
+
+Kontroll med $n = 2$: $V(2) = \\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$, vilket stämmer med $\\pi\\displaystyle\\int_0^1 y\\, dy = \\dfrac{\\pi}{2}$.
+
+**Svar:** $V(n) = \\dfrac{n\\pi}{n + 2}$
+
+**b)** Vi skriver $V(n) = \\dfrac{\\pi}{1 + \\frac{2}{n}}$. När $n$ växer går $\\dfrac{2}{n}$ mot $0$, så $V(n)$ går mot $\\pi$, och eftersom $1 + \\dfrac{2}{n} > 1$ är $V(n)$ alltid mindre än $\\pi$.
+
+Förklaring: för $0 \\leq x < 1$ går $x^n$ mot $0$ när $n$ växer, så kurvan ligger nästan längs $x$-axeln och viker tvärt upp nära $x = 1$. Området mellan kurvan och $y$-axeln fyller då nästan hela kvadraten $0 \\leq x \\leq 1$, $0 \\leq y \\leq 1$. Kvadraten roterad kring $y$-axeln ger en cylinder med radien $1$ och höjden $1$, alltså volymen $\\pi$.
+
+**Svar:** $V(n)$ växer mot $\\pi$, cylinderns volym, men når aldrig dit.
+
+**c)** Kurvan går genom $(0,\\ 0)$ och $(1,\\ 1)$ och delar kvadraten $0 \\leq x \\leq 1$, $0 \\leq y \\leq 1$ i två delar: området i a) ovanför kurvan och det nya området under kurvan. Roteras båda kring $y$-axeln fyller de tillsammans cylindern med volymen $\\pi \\cdot 1^2 \\cdot 1 = \\pi$. Summan är alltså $\\pi$ för alla $n > 0$, och det nya områdets volym är
+
+$$
+W(n) = \\pi - \\frac{n\\pi}{n + 2} = \\frac{(n + 2)\\pi - n\\pi}{n + 2} = \\frac{2\\pi}{n + 2}
+$$
+
+Volymerna är lika stora när
+
+$$
+\\frac{n\\pi}{n + 2} = \\frac{2\\pi}{n + 2} \\quad\\Leftrightarrow\\quad n = 2
+$$
+
+eftersom nämnaren $n + 2$ är positiv. Då är båda volymerna $\\dfrac{\\pi}{2}$.
+
+**Svar:** Summan är alltid $\\pi$, och volymerna är lika stora för $n = 2$.`,
+        },
+        {
+            level: 3,
+            question: `Området som begränsas av kurvan $y = x^2$, $y$-axeln och linjen $y = 4$ roterar kring den lodräta linjen $x = 2$, som är streckad i figuren.
+
+<svg viewBox="36 2 210 222" width="307" height="324" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kurvan y = x i kvadrat i första kvadranten. Området mellan kurvan, y-axeln och linjen y = 4 är skuggat. En streckad lodrät linje x = 2 är rotationsaxeln, med en pil som visar rotationen."><polygon points="60,200 60.5,200 61,200 61.5,199.9 62,199.9 62.5,199.8 63,199.8 63.5,199.7 64,199.6 64.5,199.5 65,199.4 65.5,199.2 66,199.1 66.5,198.9 67,198.8 67.5,198.6 68,198.4 68.5,198.2 69,198 69.5,197.7 70,197.5 70.5,197.2 71,197 71.5,196.7 72,196.4 72.5,196.1 73,195.8 73.5,195.4 74,195.1 74.5,194.7 75,194.4 75.5,194 76,193.6 76.5,193.2 77,192.8 77.5,192.3 78,191.9 78.5,191.4 79,191 79.5,190.5 80,190 80.5,189.5 81,189 81.5,188.4 82,187.9 82.5,187.3 83,186.8 83.5,186.2 84,185.6 84.5,185 85,184.4 85.5,183.7 86,183.1 86.5,182.4 87,181.8 87.5,181.1 88,180.4 88.5,179.7 89,179 89.5,178.2 90,177.5 90.5,176.7 91,176 91.5,175.2 92,174.4 92.5,173.6 93,172.8 93.5,171.9 94,171.1 94.5,170.2 95,169.4 95.5,168.5 96,167.6 96.5,166.7 97,165.8 97.5,164.8 98,163.9 98.5,162.9 99,162 99.5,161 100,160 100.5,159 101,158 101.5,156.9 102,155.9 102.5,154.8 103,153.8 103.5,152.7 104,151.6 104.5,150.5 105,149.4 105.5,148.2 106,147.1 106.5,145.9 107,144.8 107.5,143.6 108,142.4 108.5,141.2 109,140 109.5,138.7 110,137.5 110.5,136.2 111,135 111.5,133.7 112,132.4 112.5,131.1 113,129.8 113.5,128.4 114,127.1 114.5,125.7 115,124.4 115.5,123 116,121.6 116.5,120.2 117,118.8 117.5,117.3 118,115.9 118.5,114.4 119,113 119.5,111.5 120,110 120.5,108.5 121,107 121.5,105.4 122,103.9 122.5,102.3 123,100.8 123.5,99.2 124,97.6 124.5,96 125,94.4 125.5,92.7 126,91.1 126.5,89.4 127,87.8 127.5,86.1 128,84.4 128.5,82.7 129,81 129.5,79.2 130,77.5 130.5,75.7 131,74 131.5,72.2 132,70.4 132.5,68.6 133,66.8 133.5,64.9 134,63.1 134.5,61.2 135,59.4 135.5,57.5 136,55.6 136.5,53.7 137,51.8 137.5,49.8 138,47.9 138.5,45.9 139,44 139.5,42 140,40 60,40" fill="#7c9fd6" fill-opacity="0.45"/><line x1="52" y1="200" x2="196" y2="200" stroke="#0f1620" stroke-width="1.3"/><polygon points="200,200 192,196.2 192,203.8" fill="#0f1620"/><line x1="60" y1="208" x2="60" y2="14" stroke="#0f1620" stroke-width="1.3"/><polygon points="60,10 56.2,18 63.8,18" fill="#0f1620"/><text x="198" y="216" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="52" y="20" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="60" y1="40" x2="140" y2="40" stroke="#0f1620" stroke-width="1.2"/><polyline points="60,200 60.5,200 61,200 61.5,199.9 62,199.9 62.6,199.8 63.1,199.8 63.6,199.7 64.1,199.6 64.6,199.5 65.1,199.3 65.6,199.2 66.1,199.1 66.6,198.9 67.1,198.7 67.7,198.5 68.2,198.3 68.7,198.1 69.2,197.9 69.7,197.7 70.2,197.4 70.7,197.1 71.2,196.9 71.7,196.6 72.2,196.3 72.8,195.9 73.3,195.6 73.8,195.3 74.3,194.9 74.8,194.5 75.3,194.1 75.8,193.8 76.3,193.3 76.8,192.9 77.3,192.5 77.9,192 78.4,191.6 78.9,191.1 79.4,190.6 79.9,190.1 80.4,189.6 80.9,189.1 81.4,188.5 81.9,188 82.4,187.4 83,186.8 83.5,186.2 84,185.6 84.5,185 85,184.4 85.5,183.7 86,183.1 86.5,182.4 87,181.7 87.5,181 88.1,180.3 88.6,179.6 89.1,178.9 89.6,178.1 90.1,177.4 90.6,176.6 91.1,175.8 91.6,175 92.1,174.2 92.6,173.4 93.2,172.5 93.7,171.7 94.2,170.8 94.7,169.9 95.2,169 95.7,168.1 96.2,167.2 96.7,166.3 97.2,165.3 97.7,164.4 98.3,163.4 98.8,162.4 99.3,161.4 99.8,160.4 100.3,159.4 100.8,158.4 101.3,157.3 101.8,156.3 102.3,155.2 102.8,154.1 103.4,153 103.9,151.9 104.4,150.8 104.9,149.6 105.4,148.5 105.9,147.3 106.4,146.2 106.9,145 107.4,143.8 107.9,142.5 108.5,141.3 109,140.1 109.5,138.8 110,137.5 110.5,136.3 111,135 111.5,133.7 112,132.3 112.5,131 113,129.7 113.6,128.3 114.1,126.9 114.6,125.6 115.1,124.2 115.6,122.7 116.1,121.3 116.6,119.9 117.1,118.4 117.6,117 118.1,115.5 118.7,114 119.2,112.5 119.7,111 120.2,109.5 120.7,107.9 121.2,106.4 121.7,104.8 122.2,103.2 122.7,101.6 123.2,100 123.8,98.4 124.3,96.8 124.8,95.1 125.3,93.5 125.8,91.8 126.3,90.1 126.8,88.4 127.3,86.7 127.8,85 128.3,83.2 128.9,81.5 129.4,79.7 129.9,78 130.4,76.2 130.9,74.4 131.4,72.6 131.9,70.7 132.4,68.9 132.9,67 133.4,65.2 134,63.3 134.5,61.4 135,59.5 135.5,57.6 136,55.6 136.5,53.7 137,51.7 137.5,49.8 138,47.8 138.5,45.8 139.1,43.8 139.6,41.8 140.1,39.7 140.6,37.7 141.1,35.6 141.6,33.5" fill="none" stroke="#0f1620" stroke-width="1.7"/><line x1="140" y1="200" x2="140" y2="12" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="100" y1="200" x2="100" y2="204" stroke="#0f1620" stroke-width="1.2"/><text x="100" y="217" font-size="12.5" text-anchor="middle" fill="#0f1620">1</text><line x1="140" y1="200" x2="140" y2="204" stroke="#0f1620" stroke-width="1.2"/><text x="140" y="217" font-size="12.5" text-anchor="middle" fill="#0f1620">2</text><line x1="180" y1="200" x2="180" y2="204" stroke="#0f1620" stroke-width="1.2"/><text x="180" y="217" font-size="12.5" text-anchor="middle" fill="#0f1620">3</text><line x1="56" y1="160" x2="60" y2="160" stroke="#0f1620" stroke-width="1.2"/><text x="52" y="164.3" font-size="12.5" text-anchor="end" fill="#0f1620">1</text><line x1="56" y1="120" x2="60" y2="120" stroke="#0f1620" stroke-width="1.2"/><text x="52" y="124.3" font-size="12.5" text-anchor="end" fill="#0f1620">2</text><line x1="56" y1="80" x2="60" y2="80" stroke="#0f1620" stroke-width="1.2"/><text x="52" y="84.3" font-size="12.5" text-anchor="end" fill="#0f1620">3</text><line x1="56" y1="40" x2="60" y2="40" stroke="#0f1620" stroke-width="1.2"/><text x="52" y="44.3" font-size="12.5" text-anchor="end" fill="#0f1620">4</text><path d="M 125,164 A 15 4.5 0 0 0 155,164" fill="none" stroke="#c2410c" stroke-width="1.2"/><polygon points="156,162.5 149.5,166.5 154.5,169.5" fill="#c2410c"/><text x="152" y="32" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="9">2</tspan></text><text x="148" y="112" font-size="13" fill="#c2410c"><tspan font-style="italic">x</tspan> = 2</text></svg>
+
+Bestäm rotationskroppens volym exakt, och ange ett närmevärde med en decimal.`,
+            answer: { value: 41.9, unit: 'v.e.', tol: 0.01 },
+            solution: `Rotationsaxeln är nu $x = 2$, inte $y$-axeln. Vi delar ändå in kroppen i tunna skivor vinkelräta mot axeln, alltså vågräta skivor med tjockleken $dy$, men radierna ska mätas från linjen $x = 2$.
+
+På höjden $y$ sträcker sig området från $y$-axeln, $x = 0$, till kurvan, $x = \\sqrt{y}$. Avstånden till rotationsaxeln är
+
+- från $y$-axeln: $2 - 0 = 2$ (ytterradien),
+- från kurvan: $2 - \\sqrt{y}$ (innerradien).
+
+Varje skiva blir alltså en ring med arean $\\pi\\left(2^2 - \\left(2 - \\sqrt{y}\\right)^2\\right)$. Vi förenklar integranden med kvadreringsregeln:
+
+$$
+2^2 - \\left(2 - \\sqrt{y}\\right)^2 = 4 - \\left(4 - 4\\sqrt{y} + y\\right) = 4\\sqrt{y} - y
+$$
+
+Området ligger mellan $y = 0$ och $y = 4$:
+
+$$
+V = \\pi\\int_0^4 \\left(4y^{\\frac{1}{2}} - y\\right) dy = \\pi\\left[\\frac{8y^{\\frac{3}{2}}}{3} - \\frac{y^2}{2}\\right]_0^4
+$$
+
+$$
+= \\pi\\left(\\frac{8 \\cdot 8}{3} - \\frac{16}{2}\\right) = \\pi\\left(\\frac{64}{3} - \\frac{24}{3}\\right) = \\frac{40\\pi}{3} \\approx 41{,}9
+$$
+
+där $4^{\\frac{3}{2}} = 8$.
+
+Rimligt: hela rektangeln $0 \\leq x \\leq 2$, $0 \\leq y \\leq 4$ roterad kring $x = 2$ blir en cylinder med volymen $\\pi \\cdot 2^2 \\cdot 4 = 16\\pi \\approx 50{,}3$. Vårt område är en del av rektangeln, och dessutom den del som ligger längst från axeln, så volymen ska vara mindre än $16\\pi$ men ändå en stor del av den.
+
+**Svar:** $V = \\dfrac{40\\pi}{3}\\ \\text{v.e.} \\approx 41{,}9\\ \\text{v.e.}$`,
+        },
+        {
+            level: 3,
+            question: `En vattentank har formen av den kropp som bildas när ellipsen $\\dfrac{x^2}{16} + \\dfrac{y^2}{25} = 1$ roterar kring $y$-axeln, som står lodrätt. Längdenheten är decimeter.
+
+<svg viewBox="14 4 286 280" width="418" height="409" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ellipsen x i kvadrat genom 16 plus y i kvadrat genom 25 lika med 1, som skär x-axeln i 4 och y-axeln i 5 och minus 5. Den nedre delen upp till 2,5 dm över lägsta punkten är skuggad som vatten, med en måttlinje som visar djupet."><defs><clipPath id="ma4-38-tank"><ellipse cx="130" cy="140" rx="88" ry="110"/></clipPath></defs><rect x="37.599999999999994" y="195" width="184.8" height="57.2" fill="#7c9fd6" fill-opacity="0.45" clip-path="url(#ma4-38-tank)"/><line x1="53.8" y1="195" x2="206.2" y2="195" stroke="#3b5f9a" stroke-width="1.2"/><ellipse cx="130" cy="140" rx="88" ry="110" fill="none" stroke="#0f1620" stroke-width="1.7"/><line x1="20" y1="140" x2="242.6" y2="140" stroke="#0f1620" stroke-width="1.3"/><polygon points="246.6,140 238.6,136.2 238.6,143.8" fill="#0f1620"/><line x1="130" y1="269.8" x2="130" y2="14.2" stroke="#0f1620" stroke-width="1.3"/><polygon points="130,10.199999999999989 126.2,18.19999999999999 133.8,18.19999999999999" fill="#0f1620"/><text x="244.6" y="156" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="122" y="20.2" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><text x="223" y="155" font-size="12.5" fill="#0f1620">4</text><text x="136" y="25" font-size="12.5" fill="#0f1620">5</text><text x="136" y="265" font-size="12.5" fill="#0f1620">−5</text><line x1="209.2" y1="195" x2="241.8" y2="195" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="133" y1="250" x2="241.8" y2="250" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="237.8" y1="202" x2="237.8" y2="243" stroke="#0f1620" stroke-width="1.1"/><polygon points="237.8,195 234.3,203 241.3,203" fill="#0f1620"/><polygon points="237.8,250 234.3,242 241.3,242" fill="#0f1620"/><text x="244.8" y="226.5" font-size="12.5" fill="#0f1620">2,5 dm</text></svg>
+
+a) Hur många liter rymmer tanken? Svara i hela liter.<br>b) Tanken fylls med vatten till djupet $2{,}5\\ \\mathrm{dm}$, räknat från tankens lägsta punkt. Hur många procent av tanken är då fylld?`,
+            answer: { value: 15.6, unit: '%', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 335, unit: 'liter', tol: 0.01 },
+                { del: 'b', value: 15.6, unit: '%', tol: 0.03 },
+            ],
+            solution: `Vi löser ut $x^2$ ur ellipsens ekvation:
+
+$$
+\\frac{x^2}{16} = 1 - \\frac{y^2}{25} \\quad\\Leftrightarrow\\quad x^2 = 16 - \\frac{16y^2}{25}
+$$
+
+En primitiv funktion till $x^2$ med avseende på $y$ är $G(y) = 16y - \\dfrac{16y^3}{75}$.
+
+**a)** Tanken sträcker sig från $y = -5$ till $y = 5$:
+
+$$
+V = \\pi\\int_{-5}^{5} \\left(16 - \\frac{16y^2}{25}\\right) dy = \\pi\\Big[G(y)\\Big]_{-5}^{5}
+$$
+
+$$
+= \\pi\\left(\\left(80 - \\frac{80}{3}\\right) - \\left(-80 + \\frac{80}{3}\\right)\\right) = \\pi\\left(160 - \\frac{160}{3}\\right) = \\frac{320\\pi}{3}
+$$
+
+där $\\dfrac{16 \\cdot 125}{75} = \\dfrac{80}{3}$. Det blir $\\dfrac{320\\pi}{3} \\approx 335{,}1\\ \\mathrm{dm^3}$, och $1\\ \\mathrm{dm^3} = 1$ liter.
+
+**Svar:** Tanken rymmer cirka $335$ liter.
+
+**b)** Lägsta punkten är $y = -5$, så vattenytan ligger vid $y = -5 + 2{,}5 = -2{,}5$:
+
+$$
+V_\\text{vatten} = \\pi\\Big[G(y)\\Big]_{-5}^{-2{,}5}
+$$
+
+Vi räknar ut värdena av $G$ var för sig:
+
+$$
+G(-2{,}5) = -40 + \\frac{16 \\cdot 15{,}625}{75} = -40 + \\frac{10}{3} = -\\frac{110}{3}
+$$
+
+$$
+G(-5) = -80 + \\frac{80}{3} = -\\frac{160}{3}
+$$
+
+$$
+V_\\text{vatten} = \\pi\\left(-\\frac{110}{3} + \\frac{160}{3}\\right) = \\frac{50\\pi}{3} \\approx 52{,}4\\ \\mathrm{dm^3}
+$$
+
+Andelen av tanken:
+
+$$
+\\frac{\\dfrac{50\\pi}{3}}{\\dfrac{320\\pi}{3}} = \\frac{50}{320} = \\frac{5}{32} \\approx 0{,}156
+$$
+
+Rimligt: djupet är en fjärdedel av tankens höjd, men tanken är smal längst ned, så andelen ska vara mindre än $25\\ \\%$.
+
+**Svar:** Tanken är fylld till cirka $16\\ \\%$ (exakt $\\dfrac{5}{32}$).`,
+        },
+        {
+            level: 3,
+            question: `En badring kan beskrivas som den kropp som bildas när cirkelskivan $(x - 3)^2 + y^2 \\leq 1$ roterar kring $y$-axeln. Längdenheten är decimeter.
+
+<svg viewBox="18 22 380 170" width="555" height="248" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Cirkeln med medelpunkt i (3, 0) och radien 1 är skuggad. En streckad spegelbild av cirkeln ligger kring (minus 3, 0). En pil runt y-axeln visar rotationen."><circle cx="314" cy="115" r="38" fill="#7c9fd6" fill-opacity="0.45" stroke="#0f1620" stroke-width="1.7"/><circle cx="86" cy="115" r="38" fill="none" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="5 3" opacity="0.55"/><line x1="25.2" y1="115" x2="374.6" y2="115" stroke="#0f1620" stroke-width="1.3"/><polygon points="378.6,115 370.6,111.2 370.6,118.8" fill="#0f1620"/><line x1="200" y1="187.2" x2="200" y2="35.4" stroke="#0f1620" stroke-width="1.3"/><polygon points="200,31.39999999999999 196.2,39.39999999999999 203.8,39.39999999999999" fill="#0f1620"/><text x="376.6" y="131" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="192" y="41.4" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="314" y1="115" x2="314" y2="119" stroke="#0f1620" stroke-width="1.2"/><text x="314" y="170" font-size="12.5" text-anchor="middle" fill="#0f1620">3</text><line x1="238" y1="115" x2="238" y2="119" stroke="#0f1620" stroke-width="1.2"/><text x="238" y="132" font-size="12.5" text-anchor="middle" fill="#0f1620">1</text><line x1="196" y1="77" x2="200" y2="77" stroke="#0f1620" stroke-width="1.2"/><text x="192" y="81.3" font-size="12.5" text-anchor="end" fill="#0f1620">1</text><path d="M 185,54.199999999999996 A 15 4.5 0 0 0 215,54.199999999999996" fill="none" stroke="#0f1620" stroke-width="1.2"/><polygon points="216,52.699999999999996 209.5,56.699999999999996 214.5,59.699999999999996" fill="#0f1620"/></svg>
+
+Bestäm badringens volym exakt, och ange den i liter med två värdesiffror.`,
+            answer: { value: 59, unit: 'liter', tol: 0.02 },
+            solution: `Vi delar in ringen i vågräta skivor med tjockleken $dy$. Cirkeln sträcker sig från $y = -1$ till $y = 1$. På höjden $y$ löser vi ut $x$ ur cirkelns ekvation:
+
+$$
+(x - 3)^2 = 1 - y^2 \\quad\\Leftrightarrow\\quad x = 3 \\pm \\sqrt{1 - y^2}
+$$
+
+Cirkelskivan sträcker sig alltså från innerradien $x_1 = 3 - \\sqrt{1 - y^2}$ till ytterradien $x_2 = 3 + \\sqrt{1 - y^2}$, och varje skiva är en ring med arean $\\pi\\left(x_2^2 - x_1^2\\right)$. Med konjugatregeln:
+
+$$
+x_2^2 - x_1^2 = \\left(x_2 - x_1\\right)\\left(x_2 + x_1\\right) = 2\\sqrt{1 - y^2} \\cdot 6 = 12\\sqrt{1 - y^2}
+$$
+
+Volymen blir
+
+$$
+V = \\pi\\int_{-1}^{1} 12\\sqrt{1 - y^2}\\, dy = 12\\pi\\int_{-1}^{1} \\sqrt{1 - y^2}\\, dy
+$$
+
+Den sista integralen kan vi inte räkna med en primitiv funktion, men vi kan tolka den som en area. Grafen till $f(y) = \\sqrt{1 - y^2}$ för $-1 \\leq y \\leq 1$ är övre halvan av en cirkel med radien $1$, eftersom $f(y)^2 + y^2 = 1$ och $f(y) \\geq 0$. Integralen är därför arean av en halvcirkel:
+
+$$
+\\int_{-1}^{1} \\sqrt{1 - y^2}\\, dy = \\frac{\\pi \\cdot 1^2}{2} = \\frac{\\pi}{2}
+$$
+
+$$
+V = 12\\pi \\cdot \\frac{\\pi}{2} = 6\\pi^2 \\approx 59{,}2\\ \\mathrm{dm^3}
+$$
+
+Rimligt: om ringen skärs upp och rätas ut blir den ungefär en cylinder med tvärsnittsarean $\\pi \\cdot 1^2$ och längden $2\\pi \\cdot 3$ (cirkelns medelpunkt rör sig ett varv med radien $3$). Det ger $\\pi \\cdot 6\\pi = 6\\pi^2$, samma värde.
+
+**Svar:** $V = 6\\pi^2\\ \\mathrm{dm^3}$, vilket är cirka $59$ liter.`,
+        },
+        {
+            level: 3,
+            question: `En hink har formen av en stympad kon. Bottnen är en cirkel med radien $r$, öppningen en cirkel med radien $R$, och höjden är $h$.
+
+<svg viewBox="26 18 236 218" width="320" height="296" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En hink formad som en stympad kon. Bottenradien är markerad r, öppningens radie R och höjden h med en måttlinje. Symmetriaxeln är streckad."><path d="M 78,50 L 105,200 A 55 9 0 0 0 215,200 L 242,50 Z" fill="#0f1620" fill-opacity="0.06"/><line x1="78" y1="50" x2="105" y2="200" stroke="#0f1620" stroke-width="1.7"/><line x1="242" y1="50" x2="215" y2="200" stroke="#0f1620" stroke-width="1.7"/><path d="M 105,200 A 55 9 0 0 0 215,200" fill="none" stroke="#0f1620" stroke-width="1.7"/><path d="M 105,200 A 55 9 0 0 1 215,200" fill="none" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="4 3"/><ellipse cx="160" cy="50" rx="82" ry="12" fill="none" stroke="#0f1620" stroke-width="1.7"/><line x1="160" y1="216" x2="160" y2="28" stroke="#0f1620" stroke-width="1" stroke-dasharray="5 4"/><line x1="160" y1="200" x2="215" y2="200" stroke="#c2410c" stroke-width="1.5"/><circle cx="160" cy="200" r="2.4" fill="#c2410c"/><text x="187.5" y="225" font-size="14" text-anchor="middle" fill="#c2410c"><tspan font-style="italic">r</tspan></text><line x1="160" y1="50" x2="242" y2="50" stroke="#c2410c" stroke-width="1.5"/><circle cx="160" cy="50" r="2.4" fill="#c2410c"/><text x="201" y="33" font-size="14" text-anchor="middle" fill="#c2410c"><tspan font-style="italic">R</tspan></text><line x1="74" y1="50" x2="50" y2="50" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="101" y1="200" x2="50" y2="200" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="54" y1="57" x2="54" y2="193" stroke="#0f1620" stroke-width="1.1"/><polygon points="54,50 50.5,58 57.5,58" fill="#0f1620"/><polygon points="54,200 50.5,192 57.5,192" fill="#0f1620"/><text x="47" y="130" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">h</tspan></text></svg>
+
+a) Visa att hinkens volym är $V = \\dfrac{\\pi h}{3}\\left(R^2 + Rr + r^2\\right)$.<br>b) En hink har $r = 11\\ \\mathrm{cm}$, $R = 15\\ \\mathrm{cm}$ och $h = 25\\ \\mathrm{cm}$. Hur många liter rymmer den?`,
+            answer: { value: 13, unit: 'liter', tol: 0.04 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 13, unit: 'liter', tol: 0.04 },
+            ],
+            solution: `**a)** Vi lägger $y$-axeln längs hinkens symmetriaxel med bottnen vid $y = 0$ och öppningen vid $y = h$. Hinken är då den kropp som bildas när hinkens högra sida roterar kring $y$-axeln. Sidan är en rät linje genom punkterna $(r,\\ 0)$ och $(R,\\ h)$, så $x$ ökar med $R - r$ på höjden $h$:
+
+$$
+x = r + \\frac{(R - r)\\,y}{h}
+$$
+
+Med gränserna $0$ och $h$ ger formeln
+
+$$
+V = \\pi\\int_0^h \\left(r + \\frac{(R - r)\\,y}{h}\\right)^2 dy
+$$
+
+$$
+= \\pi\\int_0^h \\left(r^2 + \\frac{2r(R - r)\\,y}{h} + \\frac{(R - r)^2 y^2}{h^2}\\right) dy
+$$
+
+$$
+= \\pi\\left[r^2 y + \\frac{r(R - r)\\,y^2}{h} + \\frac{(R - r)^2 y^3}{3h^2}\\right]_0^h
+$$
+
+$$
+= \\pi\\left(r^2 h + r(R - r)\\,h + \\frac{(R - r)^2 h}{3}\\right)
+$$
+
+Vi bryter ut $\\dfrac{h}{3}$ och förenklar parentesen:
+
+$$
+V = \\frac{\\pi h}{3}\\left(3r^2 + 3rR - 3r^2 + R^2 - 2Rr + r^2\\right) = \\frac{\\pi h}{3}\\left(R^2 + Rr + r^2\\right)
+$$
+
+vilket skulle visas.
+
+Kontroll av gränsfallen: med $r = R$ blir hinken en cylinder, och formeln ger $\\dfrac{\\pi h}{3} \\cdot 3R^2 = \\pi R^2 h$. Med $r = 0$ blir den en kon, och formeln ger $\\dfrac{\\pi R^2 h}{3}$. Båda stämmer.
+
+**b)** Insättning:
+
+$$
+V = \\frac{\\pi \\cdot 25}{3}\\left(15^2 + 15 \\cdot 11 + 11^2\\right) = \\frac{25\\pi}{3}\\left(225 + 165 + 121\\right) = \\frac{12\\,775\\pi}{3}
+$$
+
+$$
+V \\approx 13\\,378\\ \\mathrm{cm^3}
+$$
+
+Eftersom $1\\ \\text{liter} = 1\\,000\\ \\mathrm{cm^3}$ är det cirka $13{,}4$ liter, alltså $13$ liter med två värdesiffror.
+
+Rimligt: en cylinder med radien $13\\ \\mathrm{cm}$ (medelvärdet av radierna) och höjden $25\\ \\mathrm{cm}$ har volymen $\\pi \\cdot 13^2 \\cdot 25 \\approx 13\\,273\\ \\mathrm{cm^3}$, nästan samma värde.
+
+**Svar:** Hinken rymmer cirka $13$ liter.`,
+        },
+        {
+            level: 3,
+            question: `Området som begränsas av kurvan $y = kx^2$, där $k > 0$, $x$-axeln och linjen $x = 1$ roterar en gång kring $x$-axeln och en gång kring $y$-axeln. Volymerna kallas $V_x$ och $V_y$. Undersök hur förhållandet mellan $V_x$ och $V_y$ beror av $k$, och bestäm det värde på $k$ som gör volymerna lika stora.`,
+            answer: { value: 2.5, unit: '', tol: 0.01 },
+            solution: `**Rotation kring $x$-axeln.** Radien är $y = kx^2$, och området sträcker sig från $x = 0$ till $x = 1$:
+
+$$
+V_x = \\pi\\int_0^1 \\left(kx^2\\right)^2 dx = \\pi k^2\\int_0^1 x^4\\, dx = \\pi k^2\\left[\\frac{x^5}{5}\\right]_0^1 = \\frac{\\pi k^2}{5}
+$$
+
+**Rotation kring $y$-axeln.** Här ligger området *under* kurvan, alltså mellan kurvan och linjen $x = 1$, inte mellan kurvan och $y$-axeln. På höjden $y$ sträcker det sig från kurvan ut till $x = 1$. Kurvan når höjden $y = k$ vid $x = 1$, så $0 \\leq y \\leq k$. Varje vågrät skiva är därför en ring med ytterradien $1$ och innerradien $x$, där
+
+$$
+y = kx^2 \\quad\\Leftrightarrow\\quad x^2 = \\frac{y}{k}
+$$
+
+Volymen blir
+
+$$
+V_y = \\pi\\int_0^k \\left(1^2 - \\frac{y}{k}\\right) dy = \\pi\\left[y - \\frac{y^2}{2k}\\right]_0^k = \\pi\\left(k - \\frac{k}{2}\\right) = \\frac{\\pi k}{2}
+$$
+
+**Jämförelse.** Eftersom $k > 0$ är $V_y > 0$, och vi kan bilda kvoten
+
+$$
+\\frac{V_x}{V_y} = \\frac{\\dfrac{\\pi k^2}{5}}{\\dfrac{\\pi k}{2}} = \\frac{2k}{5}
+$$
+
+Kvoten växer proportionellt mot $k$. Den är lika med $1$ när
+
+$$
+\\frac{2k}{5} = 1 \\quad\\Leftrightarrow\\quad k = \\frac{5}{2}
+$$
+
+För $0 < k < \\dfrac{5}{2}$ är kvoten mindre än $1$, så $V_x < V_y$, och för $k > \\dfrac{5}{2}$ är $V_x > V_y$.
+
+Förklaring: $V_x$ växer med $k^2$ eftersom både höjden och radien i varje skiva växer med $k$, medan $V_y$ bara växer med $k$, eftersom radierna kring $y$-axeln aldrig blir större än $1$ och bara höjden växer.
+
+Kontroll med $k = \\dfrac{5}{2}$: $V_x = \\dfrac{\\pi}{5} \\cdot \\dfrac{25}{4} = \\dfrac{5\\pi}{4}$ och $V_y = \\dfrac{\\pi}{2} \\cdot \\dfrac{5}{2} = \\dfrac{5\\pi}{4}$.
+
+**Svar:** $\\dfrac{V_x}{V_y} = \\dfrac{2k}{5}$. Volymerna är lika stora för $k = \\dfrac{5}{2}$, $V_x < V_y$ för $0 < k < \\dfrac{5}{2}$ och $V_x > V_y$ för $k > \\dfrac{5}{2}$.`,
         },
     ],
 'ma4-4.1': [
@@ -224013,7 +229349,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Lös ekvationen $x^2 = -64$.`,
             choices: [
                 `$x = \\pm 64i$`,
@@ -224055,7 +229391,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Lös ekvationen $x^2 + 6x + 34 = 0$.`,
             choices: [
                 `$x = -6 \\pm 5i$`,
@@ -224064,7 +229400,7 @@ $$
                 `$x = -3 \\pm 5i$`,
             ],
             correct: 3,
-            solution: `**Insikten:** kvadratkomplettera vänsterledet så att ekvationen får formen $(x + a)^2 = \\text{negativt tal}$ — precis den form vi kan dra roten ur.
+            solution: `**Insikten:** kvadratkomplettera vänsterledet så att ekvationen får formen $(x + a)^2 = \\text{negativt tal}$, precis den form vi kan dra roten ur.
 
 $$
 \\begin{aligned}
@@ -224081,6 +229417,686 @@ x + 3 = \\pm 5i \\quad\\Leftrightarrow\\quad x = -3 \\pm 5i
 $$
 
 **Svar:** $x_1 = -3 - 5i$ och $x_2 = -3 + 5i$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Ange realdelen och imaginärdelen för talet<br>a)&nbsp;$z = 4 - 7i$&emsp;&emsp;b)&nbsp;$z = 3i$&emsp;&emsp;c)&nbsp;$z = -5$`,
+            answer: { value: 4, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: 'realdel' },
+                { del: 'a', value: -7, unit: '', etikett: 'imaginärdel' },
+                { del: 'b', value: 0, unit: '', etikett: 'realdel' },
+                { del: 'b', value: 3, unit: '', etikett: 'imaginärdel' },
+                { del: 'c', value: -5, unit: '', etikett: 'realdel' },
+                { del: 'c', value: 0, unit: '', etikett: 'imaginärdel' },
+            ],
+            solution: `Ett komplext tal skrivs på formen $a + bi$, där $a$ är realdelen och $b$ är imaginärdelen. Imaginärdelen är talet *framför* $i$, inte $bi$.
+
+a) Vi skriver talet på formen $a + bi$: $4 - 7i = 4 + (-7)i$.
+
+**Svar:** Realdelen är $4$ och imaginärdelen är $-7$.
+
+b) Talet saknar reell term, så vi skriver $3i = 0 + 3i$.
+
+**Svar:** Realdelen är $0$ och imaginärdelen är $3$.
+
+c) Talet saknar $i$, så vi skriver $-5 = -5 + 0i$.
+
+**Svar:** Realdelen är $-5$ och imaginärdelen är $0$.`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar hur talmängderna ligger inuti varandra.
+
+<svg viewBox="0 0 360 220" width="489" height="299" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fem rektanglar inuti varandra: komplexa tal ytterst, sedan reella tal, rationella tal, heltal och innerst naturliga tal."><rect x="4" y="4" width="352" height="212" rx="14" fill="#e8eef6" stroke="#0f1620" stroke-width="1.4"/><rect x="26" y="34" width="308" height="172" rx="12" fill="#eef3ea" stroke="#0f1620" stroke-width="1.4"/><rect x="48" y="64" width="264" height="132" rx="10" fill="#f6efe0" stroke="#0f1620" stroke-width="1.4"/><rect x="70" y="94" width="220" height="92" rx="8" fill="#f3e6df" stroke="#0f1620" stroke-width="1.4"/><rect x="92" y="124" width="176" height="52" rx="6" fill="#f7f2e8" stroke="#0f1620" stroke-width="1.4"/><text x="16" y="25" font-size="14" fill="#0f1620"><tspan font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="14">ℂ</tspan>  komplexa tal</text><text x="38" y="55" font-size="14" fill="#0f1620"><tspan font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="14">ℝ</tspan>  reella tal</text><text x="60" y="85" font-size="14" fill="#0f1620"><tspan font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="14">ℚ</tspan>  rationella tal</text><text x="82" y="115" font-size="14" fill="#0f1620"><tspan font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="14">ℤ</tspan>  heltal</text><text x="104" y="155" font-size="14" fill="#0f1620"><tspan font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="14">ℕ</tspan>  naturliga tal</text></svg>
+
+Ange den *minsta* talmängd i figuren som talet tillhör.<br>a)&nbsp;$-4$&emsp;&emsp;b)&nbsp;$\\dfrac{2}{3}$&emsp;&emsp;c)&nbsp;$\\sqrt{-16}$&emsp;&emsp;d)&nbsp;$\\pi$`,
+            solution: `Den minsta talmängden är den innersta rektangel som talet ligger i.
+
+a) $-4$ är ett heltal men inte ett naturligt tal, eftersom de naturliga talen är $0, 1, 2, 3, \\ldots$
+
+**Svar:** Heltalen $\\mathbb{Z}$
+
+b) $\\dfrac{2}{3}$ är en kvot av två heltal men inget heltal.
+
+**Svar:** De rationella talen $\\mathbb{Q}$
+
+c) Med snabbregeln $\\sqrt{-a} = \\sqrt{a}\\cdot i$ blir $\\sqrt{-16} = \\sqrt{16}\\cdot i = 4i$. Det är ett rent imaginärt tal, som inte är reellt.
+
+**Svar:** De komplexa talen $\\mathbb{C}$
+
+d) $\\pi$ är reellt men kan inte skrivas som en kvot av två heltal.
+
+**Svar:** De reella talen $\\mathbb{R}$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $3x^2 + 75 = 0$.`,
+            solution: `Vi löser ut $x^2$, en operation i taget i båda led, och drar sedan roten ur båda led med snabbregeln $\\sqrt{-a} = \\sqrt{a}\\cdot i$.
+
+$$
+\\begin{aligned}
+3x^2 + 75 &= 0\\\\
+3x^2 + 75 \\mathbin{\\boldsymbol{-}} \\boldsymbol{75} &= 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{75}\\\\
+3x^2 &= -75\\\\
+\\frac{3x^2}{\\boldsymbol{3}} &= \\frac{-75}{\\boldsymbol{3}}\\\\
+x^2 &= -25\\\\
+x &= \\pm\\sqrt{-25} = \\pm\\sqrt{25}\\cdot i = \\pm 5i
+\\end{aligned}
+$$
+
+Kontroll: $3\\cdot(5i)^2 + 75 = 3\\cdot 25i^2 + 75 = 75\\cdot(-1) + 75 = 0$, som det ska vara.
+
+**Svar:** $x = \\pm 5i$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna $(2i)^2 + (3i)^2$.`,
+            answer: { value: -13, unit: '', tol: 0 },
+            solution: `Vi kvadrerar varje faktor för sig, $(2i)^2 = 2^2\\cdot i^2$, och använder att $i^2 = -1$.
+
+$$
+(2i)^2 + (3i)^2 = 4i^2 + 9i^2 = 4\\cdot(-1) + 9\\cdot(-1) = -4 - 9 = -13
+$$
+
+**Svar:** $-13$`,
+        },
+        {
+            level: 1,
+            question: `Vilket av talen är ett rent imaginärt tal?`,
+            choices: [
+                `$4 - i$`,
+                `$i^2$`,
+                `$-\\dfrac{2i}{5}$`,
+                `$0$`,
+            ],
+            correct: 2,
+            solution: `Ett rent imaginärt tal har formen $a + bi$ med $a = 0$ och $b \\neq 0$.
+
+- $-\\dfrac{2i}{5} = 0 - \\dfrac{2}{5}i$ har realdelen $0$ och imaginärdelen $-\\dfrac{2}{5} \\neq 0$. Rent imaginärt.
+- $4 - i$ har realdelen $4 \\neq 0$. Imaginärt, men inte rent imaginärt.
+- $i^2 = -1$ är ett reellt tal.
+- $0$ har imaginärdelen $0$ och är alltså reellt.
+
+**Svar:** $-\\dfrac{2i}{5}$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Beräkna $(5 + \\sqrt{-16})(5 - \\sqrt{-16})$.`,
+            answer: { value: 41, unit: '', tol: 0 },
+            solution: `Vi skriver först om roten ur det negativa talet med $\\sqrt{-a} = \\sqrt{a}\\cdot i$:
+
+$$
+\\sqrt{-16} = \\sqrt{16}\\cdot i = 4i
+$$
+
+Produkten blir då $(5 + 4i)(5 - 4i)$. Vanliga räkneregler gäller, så vi kan använda konjugatregeln $(a + b)(a - b) = a^2 - b^2$ med $a = 5$ och $b = 4i$, och sedan $i^2 = -1$:
+
+$$
+\\begin{aligned}
+(5 + 4i)(5 - 4i) &= 5^2 - (4i)^2\\\\
+&= 25 - 16i^2\\\\
+&= 25 - 16\\cdot(-1)\\\\
+&= 41
+\\end{aligned}
+$$
+
+Svaret är reellt: de imaginära termerna $-20i$ och $+20i$ tar ut varandra när parenteserna multipliceras.
+
+**Svar:** $41$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $(x - 2)^2 + 18 = 0$. Svara exakt.`,
+            solution: `Vi löser ut parentesen i kvadrat och drar sedan roten ur båda led.
+
+$$
+\\begin{aligned}
+(x - 2)^2 + 18 &= 0\\\\
+(x - 2)^2 &= -18\\\\
+x - 2 &= \\pm\\sqrt{-18}
+\\end{aligned}
+$$
+
+Med $\\sqrt{-a} = \\sqrt{a}\\cdot i$ och $\\sqrt{18} = \\sqrt{9\\cdot 2} = 3\\sqrt{2}$ blir
+
+$$
+\\begin{aligned}
+x - 2 &= \\pm 3\\sqrt{2}\\, i\\\\
+x &= 2 \\pm 3\\sqrt{2}\\, i
+\\end{aligned}
+$$
+
+Kontroll: $(3\\sqrt{2}\\, i)^2 = 9\\cdot 2\\cdot i^2 = 18\\cdot(-1) = -18$, som ska vara.
+
+**Svar:** $x_1 = 2 - 3\\sqrt{2}\\, i$ och $x_2 = 2 + 3\\sqrt{2}\\, i$`,
+        },
+        {
+            level: 2,
+            question: `Förenkla så långt som möjligt.<br>a)&nbsp;$i^3$&emsp;&emsp;b)&nbsp;$i^4$&emsp;&emsp;c)&nbsp;$i^{10}$`,
+            answer: { value: -1, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1, unit: '' },
+                { del: 'c', value: -1, unit: '' },
+            ],
+            solution: `Vi delar upp potensen så att faktorn $i^2$ syns, och ersätter den med $-1$.
+
+a)
+$$
+i^3 = i^2\\cdot i = (-1)\\cdot i = -i
+$$
+
+**Svar:** $-i$
+
+b)
+$$
+i^4 = i^2\\cdot i^2 = (-1)\\cdot(-1) = 1
+$$
+
+**Svar:** $1$
+
+c) Med potenslagen $i^{10} = (i^2)^5$ får vi
+
+$$
+i^{10} = (i^2)^5 = (-1)^5 = -1
+$$
+
+**Svar:** $-1$`,
+        },
+        {
+            level: 2,
+            question: `En andragradsekvation $x^2 + px + q = 0$, där $p$ och $q$ är reella tal, har lösningarna $x = 1 \\pm 4i$. Bestäm $p$ och $q$.`,
+            answer: { value: 17, unit: '', tol: 0 },
+            delsvar: [
+                { value: -2, unit: '', etikett: '$p =$' },
+                { value: 17, unit: '', etikett: '$q =$' },
+            ],
+            solution: `Vi går baklänges från lösningarna, på samma sätt som vi löser en ekvation med en kvadrerad parentes.
+
+Lösningarna $x = 1 \\pm 4i$ betyder att
+
+$$
+x - 1 = \\pm 4i
+$$
+
+Kvadrerar vi båda led försvinner $\\pm$, eftersom $(4i)^2 = (-4i)^2$:
+
+$$
+\\begin{aligned}
+(x - 1)^2 &= (4i)^2\\\\
+(x - 1)^2 &= 16i^2\\\\
+(x - 1)^2 &= -16
+\\end{aligned}
+$$
+
+Vi utvecklar kvadraten och flyttar över alla termer till vänster:
+
+$$
+\\begin{aligned}
+x^2 - 2x + 1 &= -16\\\\
+x^2 - 2x + 1 \\mathbin{\\boldsymbol{+}} \\boldsymbol{16} &= -16 \\mathbin{\\boldsymbol{+}} \\boldsymbol{16}\\\\
+x^2 - 2x + 17 &= 0
+\\end{aligned}
+$$
+
+Jämför vi med $x^2 + px + q = 0$ ser vi att $p = -2$ och $q = 17$.
+
+Kontroll med $x = 1 + 4i$: $(1 + 4i)^2 = 1 + 8i + 16i^2 = -15 + 8i$, och $-2(1 + 4i) = -2 - 8i$. Summan blir $-15 + 8i - 2 - 8i + 17 = 0$.
+
+**Svar:** $p = -2$ och $q = 17$`,
+        },
+        {
+            level: 2,
+            question: `Talet $z = (a + 2) + (a^2 - 4a)i$, där $a$ är ett reellt tal.<br>a) Bestäm alla värden på $a$ som gör $z$ till ett reellt tal.<br>b) Bestäm $a$ så att $z$ blir ett rent imaginärt tal, och ange $z$ för det värdet.`,
+            answer: { value: -2, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', values: [0, 4], unit: '', etikett: '$a =$' },
+                { del: 'b', value: -2, unit: '', etikett: '$a =$' },
+            ],
+            solution: `Talet står på formen $z = \\text{realdel} + \\text{imaginärdel}\\cdot i$, med realdelen $a + 2$ och imaginärdelen $a^2 - 4a$.
+
+a) $z$ är reellt när imaginärdelen är $0$:
+
+$$
+\\begin{aligned}
+a^2 - 4a &= 0\\\\
+a(a - 4) &= 0
+\\end{aligned}
+$$
+
+Nollproduktmetoden ger $a = 0$ eller $a = 4$. Då blir $z = 2$ respektive $z = 6$.
+
+**Svar:** $a = 0$ eller $a = 4$
+
+b) $z$ är rent imaginärt när realdelen är $0$ *och* imaginärdelen inte är $0$. Realdelen är $0$ när
+
+$$
+a + 2 = 0 \\quad\\Leftrightarrow\\quad a = -2
+$$
+
+Vi kontrollerar imaginärdelen för $a = -2$:
+
+$$
+(-2)^2 - 4\\cdot(-2) = 4 + 8 = 12 \\neq 0
+$$
+
+Villkoret är uppfyllt, och $z = 0 + 12i = 12i$.
+
+**Svar:** $a = -2$, och då är $z = 12i$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `a) Lös ekvationen $x^4 + 13x^2 + 36 = 0$.<br>b) Lös ekvationen $x^4 - 5x^2 - 36 = 0$.<br>c) Undersök för vilka reella tal $q$ som ekvationen $x^4 + 4x^2 + q = 0$ har både reella och icke-reella lösningar.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `Ekvationerna innehåller bara $x^4$ och $x^2$. Sätter vi $t = x^2$ blir $x^4 = t^2$, och vi får en andragradsekvation i $t$.
+
+a) Med $t = x^2$ blir ekvationen
+
+$$
+t^2 + 13t + 36 = 0
+$$
+
+*pq*-formeln ger
+
+$$
+t = -\\frac{13}{2} \\pm \\sqrt{\\left(\\frac{13}{2}\\right)^2 - 36} = -6{,}5 \\pm \\sqrt{42{,}25 - 36} = -6{,}5 \\pm \\sqrt{6{,}25} = -6{,}5 \\pm 2{,}5
+$$
+
+alltså $t_1 = -4$ och $t_2 = -9$. Vi går tillbaka till $x$:
+
+$$
+\\begin{aligned}
+x^2 &= -4 \\quad\\Rightarrow\\quad x = \\pm\\sqrt{-4} = \\pm 2i\\\\
+x^2 &= -9 \\quad\\Rightarrow\\quad x = \\pm\\sqrt{-9} = \\pm 3i
+\\end{aligned}
+$$
+
+Kontroll med $x = 3i$: $x^2 = -9$ och $x^4 = 81$, så $81 + 13\\cdot(-9) + 36 = 81 - 117 + 36 = 0$.
+
+**Svar:** $x = \\pm 2i$ och $x = \\pm 3i$
+
+b) Med $t = x^2$ blir ekvationen $t^2 - 5t - 36 = 0$, och
+
+$$
+t = \\frac{5}{2} \\pm \\sqrt{\\left(\\frac{5}{2}\\right)^2 + 36} = 2{,}5 \\pm \\sqrt{6{,}25 + 36} = 2{,}5 \\pm \\sqrt{42{,}25} = 2{,}5 \\pm 6{,}5
+$$
+
+alltså $t_1 = 9$ och $t_2 = -4$. Den positiva roten ger reella lösningar och den negativa imaginära:
+
+$$
+\\begin{aligned}
+x^2 &= 9 \\quad\\Rightarrow\\quad x = \\pm 3\\\\
+x^2 &= -4 \\quad\\Rightarrow\\quad x = \\pm 2i
+\\end{aligned}
+$$
+
+**Svar:** $x = \\pm 3$ och $x = \\pm 2i$
+
+c) Med $t = x^2$ blir ekvationen $t^2 + 4t + q = 0$, och *pq*-formeln ger
+
+$$
+t = -2 \\pm \\sqrt{4 - q}
+$$
+
+Hur $x$ blir beror på tecknet på $t$: ett positivt $t$ ger två reella lösningar $x = \\pm\\sqrt{t}$, $t = 0$ ger den reella lösningen $x = 0$, och ett negativt $t$ ger två icke-reella lösningar $x = \\pm\\sqrt{-t}\\cdot i$. Vi behöver alltså en rot $t \\geq 0$ och en rot $t < 0$. Vi delar upp efter $q$.
+
+**Fall 1: $q > 4$.** Då är $4 - q < 0$, och båda rötterna $t = -2 \\pm \\sqrt{4 - q}$ är icke-reella. Om $x$ vore reellt skulle $x^2 = t$ vara reellt, så alla fyra lösningar är icke-reella.
+
+**Fall 2: $0 < q \\leq 4$.** Då är $0 \\leq 4 - q < 4$, så $\\sqrt{4 - q} < 2$. Båda rötterna $-2 + \\sqrt{4 - q}$ och $-2 - \\sqrt{4 - q}$ är då negativa, och alla lösningar är icke-reella.
+
+**Fall 3: $q = 0$.** Ekvationen blir $t^2 + 4t = 0$, alltså $t(t + 4) = 0$, med rötterna $t = 0$ och $t = -4$. De ger $x = 0$, som är reellt, och $x = \\pm 2i$, som är icke-reella.
+
+**Fall 4: $q < 0$.** Då är $4 - q > 4$, så $\\sqrt{4 - q} > 2$. Roten $-2 + \\sqrt{4 - q}$ är positiv och ger två reella lösningar, och roten $-2 - \\sqrt{4 - q}$ är negativ och ger två icke-reella.
+
+Exempel med $q = -5$: $t = -2 \\pm 3$, alltså $t = 1$ och $t = -5$, som ger $x = \\pm 1$ och $x = \\pm\\sqrt{5}\\, i$.
+
+**Svar:** Ekvationen har både reella och icke-reella lösningar precis när $q \\leq 0$.`,
+        },
+        {
+            level: 3,
+            question: `En elev beräknar $\\sqrt{-4}\\cdot\\sqrt{-9}$ så här:
+
+$$
+\\sqrt{-4}\\cdot\\sqrt{-9} = \\sqrt{(-4)\\cdot(-9)} = \\sqrt{36} = 6
+$$
+
+a) Visa att elevens svar är fel, och ange det rätta värdet.<br>b) Visa att $\\sqrt{-a}\\cdot\\sqrt{-b} = -\\sqrt{ab}$ för alla positiva tal $a$ och $b$.<br>c) Undersök om räkneregeln $\\sqrt{x}\\cdot\\sqrt{y} = \\sqrt{xy}$ gäller när $x$ är negativt och $y$ är positivt.`,
+            answer: { value: -6, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: -6, unit: '' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `a) Vi skriver om varje rot för sig med $\\sqrt{-a} = \\sqrt{a}\\cdot i$, och multiplicerar först därefter:
+
+$$
+\\sqrt{-4}\\cdot\\sqrt{-9} = 2i\\cdot 3i = 6i^2 = 6\\cdot(-1) = -6
+$$
+
+Eleven har använt regeln $\\sqrt{x}\\cdot\\sqrt{y} = \\sqrt{xy}$, som vi bara har visat för tal som inte är negativa. Här är båda talen negativa, och resultatet får fel tecken.
+
+**Svar:** Det rätta värdet är $-6$, inte $6$.
+
+b) Låt $a > 0$ och $b > 0$. Då gäller $\\sqrt{-a} = \\sqrt{a}\\cdot i$ och $\\sqrt{-b} = \\sqrt{b}\\cdot i$, där $\\sqrt{a}$ och $\\sqrt{b}$ är vanliga reella rötter. För dem gäller räkneregeln, så $\\sqrt{a}\\cdot\\sqrt{b} = \\sqrt{ab}$:
+
+$$
+\\begin{aligned}
+\\sqrt{-a}\\cdot\\sqrt{-b} &= \\sqrt{a}\\cdot i\\cdot\\sqrt{b}\\cdot i\\\\
+&= \\sqrt{a}\\cdot\\sqrt{b}\\cdot i^2\\\\
+&= \\sqrt{ab}\\cdot(-1)\\\\
+&= -\\sqrt{ab}
+\\end{aligned}
+$$
+
+Eftersom $a$ och $b$ var godtyckliga positiva tal gäller likheten för alla sådana. Med $a = 4$ och $b = 9$ får vi $-\\sqrt{36} = -6$, som stämmer med a).
+
+**Svar:** Likheten är visad.
+
+c) Låt $x = -a$ med $a > 0$, och $y > 0$. Vänsterledet blir
+
+$$
+\\sqrt{x}\\cdot\\sqrt{y} = \\sqrt{-a}\\cdot\\sqrt{y} = \\sqrt{a}\\cdot i\\cdot\\sqrt{y} = \\sqrt{ay}\\cdot i
+$$
+
+Högerledet är roten ur det negativa talet $xy = -ay$:
+
+$$
+\\sqrt{xy} = \\sqrt{-ay} = \\sqrt{ay}\\cdot i
+$$
+
+Leden är lika. Här finns bara en faktor $i$, så ingen $i^2$ uppstår som kan byta tecken. Exempel: $\\sqrt{-4}\\cdot\\sqrt{9} = 2i\\cdot 3 = 6i$ och $\\sqrt{-36} = 6i$.
+
+Sammanfattningsvis går det fel bara när *båda* talen är negativa, eftersom det är då som $i\\cdot i = -1$ dyker upp.
+
+**Svar:** Ja, regeln gäller när bara det ena talet är negativt.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^2 + 2ax + 10 = 0$ har en reell konstant $a$.<br>a) Undersök hur antalet lösningar och lösningarnas typ (reella eller icke-reella) beror på $a$.<br>b) Visa att om lösningarna är icke-reella, så är summan av kvadraten på realdelen och kvadraten på imaginärdelen alltid $10$.<br>c) Bestäm $a$ så att lösningarna har imaginärdelarna $1$ och $-1$, och ange lösningarna.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', values: [-3, 3], unit: '', etikett: '$a =$' },
+            ],
+            solution: `Vi kvadratkompletterar, så att ekvationen får formen $(x + a)^2 = \\text{ett tal}$. Med $(x + a)^2 = x^2 + 2ax + a^2$ är $x^2 + 2ax = (x + a)^2 - a^2$:
+
+$$
+\\begin{aligned}
+x^2 + 2ax + 10 &= 0\\\\
+(x + a)^2 - a^2 + 10 &= 0\\\\
+(x + a)^2 &= a^2 - 10
+\\end{aligned}
+$$
+
+Högerledet $a^2 - 10$ är ett reellt tal, och dess tecken avgör vilken sorts rot vi får.
+
+a) **Fall 1: $a^2 - 10 > 0$**, det vill säga $a < -\\sqrt{10}$ eller $a > \\sqrt{10}$. Då är roten reell och
+
+$$
+x = -a \\pm \\sqrt{a^2 - 10}
+$$
+
+Det ger två olika reella lösningar.
+
+**Fall 2: $a^2 - 10 = 0$**, det vill säga $a = \\pm\\sqrt{10}$. Då är $(x + a)^2 = 0$, så $x + a = 0$ och $x = -a$. Ekvationen har en enda lösning (en dubbelrot), och den är reell.
+
+**Fall 3: $a^2 - 10 < 0$**, det vill säga $-\\sqrt{10} < a < \\sqrt{10}$. Då är $10 - a^2 > 0$, och med $\\sqrt{-c} = \\sqrt{c}\\cdot i$ blir
+
+$$
+x + a = \\pm\\sqrt{-(10 - a^2)} = \\pm\\sqrt{10 - a^2}\\cdot i \\quad\\Leftrightarrow\\quad x = -a \\pm \\sqrt{10 - a^2}\\cdot i
+$$
+
+Eftersom $\\sqrt{10 - a^2} \\neq 0$ får vi två olika icke-reella lösningar.
+
+**Svar:** Två reella lösningar när $a < -\\sqrt{10}$ eller $a > \\sqrt{10}$, en reell lösning ($x = -a$) när $a = \\pm\\sqrt{10}$ och två icke-reella lösningar när $-\\sqrt{10} < a < \\sqrt{10}$.
+
+b) Enligt fall 3 är lösningarna $x = -a \\pm \\sqrt{10 - a^2}\\cdot i$. Realdelen är $-a$ och imaginärdelen är $\\sqrt{10 - a^2}$ respektive $-\\sqrt{10 - a^2}$. För båda lösningarna blir
+
+$$
+(-a)^2 + \\left(\\pm\\sqrt{10 - a^2}\\right)^2 = a^2 + (10 - a^2) = 10
+$$
+
+Uttrycket beror inte på $a$, så summan är $10$ för varje $a$ som ger icke-reella lösningar.
+
+**Svar:** Summan är $10$ för alla sådana $a$, vilket skulle visas.
+
+c) Imaginärdelarna är $\\pm\\sqrt{10 - a^2}$, så vi kräver
+
+$$
+\\begin{aligned}
+\\sqrt{10 - a^2} &= 1\\\\
+10 - a^2 &= 1\\\\
+a^2 &= 9\\\\
+a &= \\pm\\sqrt{9}\\\\
+a &= \\pm 3
+\\end{aligned}
+$$
+
+Båda värdena ligger i intervallet $-\\sqrt{10} < a < \\sqrt{10}$, så lösningarna är icke-reella som krävs. Realdelen är $-a$, så $a = 3$ ger $x = -3 \\pm i$ och $a = -3$ ger $x = 3 \\pm i$.
+
+Kontroll med $a = 3$ och $x = -3 + i$: $x^2 = 9 - 6i + i^2 = 8 - 6i$ och $6x = -18 + 6i$, så vänsterledet blir $8 - 6i - 18 + 6i + 10 = 0$. Resultatet stämmer också med b): $(-3)^2 + 1^2 = 10$.
+
+**Svar:** $a = 3$ med lösningarna $x = -3 \\pm i$, eller $a = -3$ med lösningarna $x = 3 \\pm i$`,
+        },
+        {
+            level: 3,
+            question: `Låt $S_n = i + i^2 + i^3 + \\ldots + i^n$, summan av de $n$ första positiva potenserna av $i$.<br>a) Beräkna $S_4$.<br>b) Beräkna $S_{2026}$. Svara på formen $a + bi$.<br>c) Undersök för vilka positiva heltal $n$ summan $S_n$ är ett reellt tal.`,
+            answer: { value: 0, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 0, unit: '' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `Först tar vi reda på hur potenserna av $i$ upprepar sig. Med $i^2 = -1$ får vi
+
+$$
+i^1 = i \\qquad i^2 = -1 \\qquad i^3 = i^2\\cdot i = -i \\qquad i^4 = i^2\\cdot i^2 = 1
+$$
+
+Eftersom $i^4 = 1$ blir $i^{n+4} = i^n\\cdot i^4 = i^n$. Potenserna upprepar sig alltså i perioder om fyra: $i, -1, -i, 1, i, -1, -i, 1, \\ldots$
+
+a)
+$$
+S_4 = i + (-1) + (-i) + 1 = 0
+$$
+
+**Svar:** $S_4 = 0$
+
+b) Varje grupp av fyra potenser i följd har samma värden som de fyra första och därmed summan $0$. Eftersom $2026 = 4\\cdot 506 + 2$ består $S_{2026}$ av $506$ hela grupper, med summan $0$, och sedan de två termerna $i^{2025}$ och $i^{2026}$.
+
+Exponenten $2025 = 4\\cdot 506 + 1$, så $i^{2025} = (i^4)^{506}\\cdot i = i$. På samma sätt är $i^{2026} = (i^4)^{506}\\cdot i^2 = -1$. Alltså är
+
+$$
+S_{2026} = 506\\cdot 0 + i + (-1) = -1 + i
+$$
+
+**Svar:** $S_{2026} = -1 + i$
+
+c) Skriv $n = 4m + r$, där $m$ är antalet hela grupper och $r$ är resten $0, 1, 2$ eller $3$. De hela grupperna ger summan $0$, så $S_n$ är summan av de $r$ sista termerna, som är $i, i^2, \\ldots, i^r$:
+
+| Rest $r$ | $S_n$ | Reellt? |
+|:---:|:---:|:---:|
+| $0$ | $0$ | ja |
+| $1$ | $i$ | nej |
+| $2$ | $i - 1 = -1 + i$ | nej |
+| $3$ | $i - 1 - i = -1$ | ja |
+
+Summan är reell precis när resten är $0$ eller $3$, alltså när $n$ är delbart med $4$ eller är ett mindre än ett tal som är delbart med $4$.
+
+**Svar:** $S_n$ är reellt när $n = 3, 4, 7, 8, 11, 12, \\ldots$, det vill säga när $n = 4m$ eller $n = 4m - 1$ för ett positivt heltal $m$.`,
+        },
+        {
+            level: 3,
+            question: `Talet $w = (x + yi)^2$, där $x$ och $y$ är reella tal.<br>a) Bestäm alla reella tal $x$ och $y$ så att $w = 8i$.<br>b) Bestäm alla reella tal $x$ och $y$ så att $w = -16$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `Vanliga räkneregler gäller, så vi utvecklar kvadraten med kvadreringsregeln och använder $i^2 = -1$:
+
+$$
+w = (x + yi)^2 = x^2 + 2xyi + y^2i^2 = (x^2 - y^2) + 2xy\\, i
+$$
+
+Realdelen är $x^2 - y^2$ och imaginärdelen är $2xy$, och båda är reella eftersom $x$ och $y$ är reella.
+
+a) Vi sätter $w = 8i$ och samlar de reella termerna i vänsterledet:
+
+$$
+\\begin{aligned}
+(x^2 - y^2) + 2xy\\, i &= 8i\\\\
+x^2 - y^2 &= (8 - 2xy)\\, i
+\\end{aligned}
+$$
+
+Vänsterledet är reellt. Högerledet är ett imaginärt tal om $8 - 2xy \\neq 0$, och ett imaginärt tal kan inte vara lika med ett reellt. Alltså måste $8 - 2xy = 0$, och då är också $x^2 - y^2 = 0$. Vi får systemet
+
+$$
+\\begin{cases}
+x^2 - y^2 = 0 & (1)\\\\
+xy = 4 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås $x^2 = y^2$, alltså $y = x$ eller $y = -x$.
+
+Fallet $y = -x$ i ekvation (2), $xy = 4$, ger $-x^2 = 4$, alltså $x^2 = -4$. Det saknar reella lösningar, så fallet är omöjligt.
+
+Fallet $y = x$ i ekvation (2), $xy = 4$, ger $x^2 = 4$, alltså $x = 2$ eller $x = -2$, och $y = x$.
+
+Kontroll med $x = y = 2$: $(2 + 2i)^2 = 4 + 8i + 4i^2 = 4 + 8i - 4 = 8i$.
+
+**Svar:** $x = 2$ och $y = 2$, eller $x = -2$ och $y = -2$
+
+b) Nu ska $w = -16$, som är reellt. Med samma resonemang som i a) måste imaginärdelen vara $0$ och realdelen $-16$:
+
+$$
+\\begin{cases}
+x^2 - y^2 = -16 & (3)\\\\
+2xy = 0 & (4)
+\\end{cases}
+$$
+
+Ekvation (4) ger $x = 0$ eller $y = 0$.
+
+Fallet $y = 0$ i ekvation (3), $x^2 - y^2 = -16$, ger $x^2 = -16$. Det saknar reella lösningar.
+
+Fallet $x = 0$ i ekvation (3), $x^2 - y^2 = -16$, ger $-y^2 = -16$, alltså $y^2 = 16$ och $y = \\pm 4$.
+
+Det stämmer med att lösningarna till $z^2 = -16$ är $z = \\pm\\sqrt{-16} = \\pm 4i$, som båda är rent imaginära.
+
+**Svar:** $x = 0$ och $y = 4$, eller $x = 0$ och $y = -4$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationer kan ha koefficienter som innehåller $i$, och vanliga räkneregler gäller ändå.<br>a) Lös ekvationen $x^2 + 2ix - 10 = 0$ med kvadratkomplettering.<br>b) Bestäm det reella talet $c$ så att ekvationen $x^2 + 4ix + c = 0$ har exakt en lösning, och ange lösningen.`,
+            answer: { value: -4, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -4, unit: '', etikett: '$c =$' },
+            ],
+            solution: `Vid kvadratkomplettering använder vi att $(x + d)^2 = x^2 + 2dx + d^2$, alltså $x^2 + 2dx = (x + d)^2 - d^2$. Det gäller även när $d$ innehåller $i$.
+
+a) Här är $2dx = 2ix$, så $d = i$ och $d^2 = i^2 = -1$:
+
+$$
+\\begin{aligned}
+x^2 + 2ix - 10 &= 0\\\\
+(x + i)^2 - i^2 - 10 &= 0\\\\
+(x + i)^2 + 1 - 10 &= 0\\\\
+(x + i)^2 &= 9
+\\end{aligned}
+$$
+
+Högerledet är positivt, så roten är reell:
+
+$$
+x + i = \\pm 3 \\quad\\Leftrightarrow\\quad x = -i \\pm 3
+$$
+
+Kontroll med $x = 3 - i$: $x^2 = 9 - 6i + i^2 = 8 - 6i$ och $2ix = 6i - 2i^2 = 2 + 6i$. Då blir vänsterledet $8 - 6i + 2 + 6i - 10 = 0$.
+
+**Svar:** $x_1 = 3 - i$ och $x_2 = -3 - i$
+
+b) Nu är $2dx = 4ix$, så $d = 2i$ och $d^2 = (2i)^2 = -4$:
+
+$$
+\\begin{aligned}
+x^2 + 4ix + c &= 0\\\\
+(x + 2i)^2 - (2i)^2 + c &= 0\\\\
+(x + 2i)^2 + 4 + c &= 0\\\\
+(x + 2i)^2 &= -4 - c
+\\end{aligned}
+$$
+
+Högerledet $-4 - c$ är ett reellt tal. Är det positivt ger roten två reella värden $\\pm\\sqrt{-4 - c}$, och är det negativt ger den två imaginära värden. I båda fallen får vi två olika lösningar. Bara när högerledet är $0$ blir det en enda lösning:
+
+$$
+-4 - c = 0 \\quad\\Leftrightarrow\\quad c = -4
+$$
+
+Då är $(x + 2i)^2 = 0$, så $x + 2i = 0$ och $x = -2i$.
+
+Kontroll med $x = -2i$ och $c = -4$: termerna blir $(-2i)^2 = 4i^2 = -4$ och $4i\\cdot(-2i) = -8i^2 = 8$, så vänsterledet är $-4 + 8 - 4 = 0$.
+
+**Svar:** $c = -4$, och lösningen är $x = -2i$`,
+        },
+        {
+            level: 3,
+            question: `Betrakta potenserna $(2i)^n$, där $n$ är ett positivt heltal.<br>a) Bestäm alla $n$ som gör $(2i)^n$ till ett reellt tal.<br>b) Bestäm det minsta $n$ som gör $(2i)^n$ till ett reellt tal större än $1\\,000$.<br>c) Visa att $(2i)^n + 4\\cdot(2i)^{n-2} = 0$ för alla heltal $n \\geq 2$.`,
+            answer: { value: 12, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 12, unit: '', etikett: '$n =$' },
+                { del: 'c' },
+            ],
+            solution: `Med potenslagen $(ab)^n = a^n\\cdot b^n$ är $(2i)^n = 2^n\\cdot i^n$. Faktorn $2^n$ är ett positivt reellt tal, så det är $i^n$ som avgör om produkten är reell. Potenserna av $i$ upprepar sig i perioder om fyra:
+
+$$
+i^1 = i \\qquad i^2 = -1 \\qquad i^3 = i^2\\cdot i = -i \\qquad i^4 = i^2\\cdot i^2 = 1
+$$
+
+och eftersom $i^4 = 1$ är $i^{n+4} = i^n\\cdot i^4 = i^n$.
+
+a) $i^n$ är reellt när det är $-1$ eller $1$, alltså när $n$ är jämnt. För udda $n$ är $i^n = i$ eller $-i$, och då är $(2i)^n = 2^n i$ eller $-2^n i$, som inte är reella.
+
+**Svar:** $(2i)^n$ är reellt precis när $n$ är jämnt.
+
+b) Enligt a) måste $n$ vara jämnt. För jämna $n$ är $i^n = (i^2)^{n/2} = (-1)^{n/2}$, som är $1$ när $\\dfrac{n}{2}$ är jämnt och $-1$ när $\\dfrac{n}{2}$ är udda. Talet $(2i)^n$ är alltså positivt bara när $n$ är delbart med $4$, och då är $(2i)^n = 2^n$.
+
+Vi söker därför det minsta $n$ som är delbart med $4$ och uppfyller $2^n > 1\\,000$. Eftersom $2^9 = 512$ och $2^{10} = 1\\,024$ krävs $n \\geq 10$. Talet $10$ är inte delbart med $4$, och mycket riktigt är $(2i)^{10} = 2^{10}\\cdot i^{10} = 1\\,024\\cdot(-1) = -1\\,024$, som är negativt. Nästa tal som är delbart med $4$ är $12$:
+
+$$
+(2i)^{12} = 2^{12}\\cdot i^{12} = 4\\,096\\cdot (i^4)^3 = 4\\,096\\cdot 1 = 4\\,096
+$$
+
+som är större än $1\\,000$.
+
+**Svar:** $n = 12$
+
+c) Vi bryter ut $(2i)^{n-2}$ ur första termen. Med potenslagen $a^n = a^{n-2}\\cdot a^2$ blir
+
+$$
+(2i)^n = (2i)^{n-2}\\cdot(2i)^2 = (2i)^{n-2}\\cdot 4i^2 = -4\\cdot(2i)^{n-2}
+$$
+
+Insatt i vänsterledet ger det
+
+$$
+(2i)^n + 4\\cdot(2i)^{n-2} = -4\\cdot(2i)^{n-2} + 4\\cdot(2i)^{n-2} = 0
+$$
+
+Räkningen gäller för varje heltal $n \\geq 2$, eftersom exponenten $n - 2$ då inte är negativ.
+
+**Svar:** Likheten är visad.`,
         },
     ],
 'ma4-4.2': [
@@ -224141,7 +230157,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Skriv $\\dfrac{4 + 2i}{1 - i}$ på formen $a + bi$.`,
             choices: [
                 `$3 + i$`,
@@ -224159,7 +230175,7 @@ $$
 **Svar:** $1 + 3i$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Bestäm det komplexa talet $z$ som uppfyller $3\\operatorname{Re} z + z = 8 + 4i$.`,
             choices: [
                 `$z = 4 + 2i$`,
@@ -224184,7 +230200,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `För vilket reellt tal $a$ blir $\\dfrac{a + i}{2 - i}$ ett reellt tal?`,
             choices: [
                 `$a = -2$`,
@@ -224209,6 +230225,602 @@ $$
 
 **Svar:** $a = -2$`,
         },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Ange $\\operatorname{Re} z$ och $\\operatorname{Im} z$ för<br>a)&nbsp;$z = -4 + 7i$&emsp;&emsp;b)&nbsp;$z = 6i - 2$&emsp;&emsp;c)&nbsp;$z = -9$`,
+            delsvar: [
+                { del: 'a', value: -4, unit: '', etikett: '$\\operatorname{Re} z =$' },
+                { del: 'a', value: 7, unit: '', etikett: '$\\operatorname{Im} z =$' },
+                { del: 'b', value: -2, unit: '', etikett: '$\\operatorname{Re} z =$' },
+                { del: 'b', value: 6, unit: '', etikett: '$\\operatorname{Im} z =$' },
+                { del: 'c', value: -9, unit: '', etikett: '$\\operatorname{Re} z =$' },
+                { del: 'c', value: 0, unit: '', etikett: '$\\operatorname{Im} z =$' },
+            ],
+            solution: `För $z = a + bi$ är realdelen $\\operatorname{Re} z = a$ och imaginärdelen $\\operatorname{Im} z = b$. Imaginärdelen är alltså **talet** framför $i$, inte $bi$, och tecknet följer med.
+
+**a)** Talet står redan på formen $a + bi$ med $a = -4$ och $b = 7$.
+
+**Svar:** $\\operatorname{Re} z = -4$ och $\\operatorname{Im} z = 7$
+
+**b)** Vi skriver om talet med realdelen först: $z = -2 + 6i$. Då är $a = -2$ och $b = 6$.
+
+**Svar:** $\\operatorname{Re} z = -2$ och $\\operatorname{Im} z = 6$
+
+**c)** Ett reellt tal kan skrivas $z = -9 + 0i$. Imaginärdelen är alltså $0$.
+
+**Svar:** $\\operatorname{Re} z = -9$ och $\\operatorname{Im} z = 0$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna och svara på formen $a + bi$.<br>a)&nbsp;$(6 - 4i) - (-2 + 3i)$&emsp;&emsp;b)&nbsp;$2i(5 - 3i)$&emsp;&emsp;c)&nbsp;$(1 + i)^2$`,
+            solution: `**a)** Minustecknet framför den andra parentesen byter tecken på båda termerna i den. Sedan slår vi ihop realdelarna för sig och imaginärdelarna för sig.
+
+$$
+(6 - 4i) - (-2 + 3i) = 6 - 4i + 2 - 3i = 8 - 7i
+$$
+
+**Svar:** $8 - 7i$
+
+**b)** Vi multiplicerar in $2i$ i parentesen och använder $i^2 = -1$.
+
+$$
+2i(5 - 3i) = 10i - 6i^2 = 10i - 6 \\cdot (-1) = 6 + 10i
+$$
+
+**Svar:** $6 + 10i$
+
+**c)** Kvadreringsregeln $(a + b)^2 = a^2 + 2ab + b^2$ gäller även här.
+
+$$
+(1 + i)^2 = 1^2 + 2 \\cdot 1 \\cdot i + i^2 = 1 + 2i - 1 = 2i
+$$
+
+Realdelen blir $0$, så resultatet är rent imaginärt.
+
+**Svar:** $2i$`,
+        },
+        {
+            level: 1,
+            question: `Låt $z = 5 - 2i$. Beräkna<br>a)&nbsp;$z + \\bar{z}$&emsp;&emsp;b)&nbsp;$z \\cdot \\bar{z}$`,
+            delsvar: [
+                { del: 'a', value: 10, unit: '' },
+                { del: 'b', value: 29, unit: '' },
+            ],
+            solution: `Konjugatet fås genom att byta tecken på imaginärdelen: $\\bar{z} = 5 + 2i$.
+
+**a)** Imaginärdelarna tar ut varandra.
+
+$$
+z + \\bar{z} = (5 - 2i) + (5 + 2i) = 5 + 5 - 2i + 2i = 10
+$$
+
+**Svar:** $10$
+
+**b)** Vi multiplicerar ihop parenteserna och använder $i^2 = -1$.
+
+$$
+z \\cdot \\bar{z} = (5 - 2i)(5 + 2i) = 25 + 10i - 10i - 4i^2 = 25 + 4 = 29
+$$
+
+Det stämmer med regeln $(a + bi)(a - bi) = a^2 + b^2 = 5^2 + 2^2 = 29$. Produkten av ett tal och dess konjugat är alltid reell.
+
+**Svar:** $29$`,
+        },
+        {
+            level: 1,
+            question: `Skriv $\\dfrac{8 - 6i}{2i}$ på formen $a + bi$.`,
+            choices: [
+                `$3 + 4i$`,
+                `$-3 + 4i$`,
+                `$-3 - 4i$`,
+                `$4 - 3i$`,
+            ],
+            correct: 2,
+            solution: `Nämnaren är bara ett imaginärt tal, så det räcker att förlänga bråket med $i$. Då blir nämnaren $2i \\cdot i = 2i^2 = -2$, som är reellt.
+
+$$
+\\frac{8 - 6i}{2i} = \\frac{(8 - 6i) \\cdot i}{2i \\cdot i} = \\frac{8i - 6i^2}{2i^2} = \\frac{8i + 6}{-2} = -3 - 4i
+$$
+
+Kontroll: $2i(-3 - 4i) = -6i - 8i^2 = 8 - 6i$, som är täljaren.
+
+**Svar:** $-3 - 4i$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Bestäm de komplexa talen $z$ och $w$ som uppfyller ekvationssystemet<br>$z + w = 4 + i$<br>$iz + w = 1$`,
+            solution: `Vi skriver systemet med klammer och numrerar ekvationerna:
+
+$$
+\\begin{cases}
+z + w = 4 + i & (1)\\\\
+iz + w = 1 & (2)
+\\end{cases}
+$$
+
+Båda ekvationerna innehåller termen $w$. Subtraherar vi ekvation (2) från ekvation (1) försvinner $w$:
+
+$$
+(z + w) - (iz + w) = (4 + i) - 1 \\quad\\Longleftrightarrow\\quad z - iz = 3 + i \\quad\\Longleftrightarrow\\quad (1 - i)z = 3 + i
+$$
+
+Vi dividerar båda led med $1 - i$ och förlänger sedan med nämnarens konjugat $(1 + i)$, så att nämnaren blir reell:
+
+$$
+z = \\frac{3 + i}{1 - i} = \\frac{(3 + i)(1 + i)}{(1 - i)(1 + i)} = \\frac{3 + 3i + i + i^2}{1 - i^2} = \\frac{2 + 4i}{2} = 1 + 2i
+$$
+
+Ur ekvation (1) fås $w = 4 + i - z$. Med $z = 1 + 2i$ ger det
+
+$$
+w = 4 + i - (1 + 2i) = 3 - i
+$$
+
+Kontroll i ekvation (2), $iz + w = 1$: $i(1 + 2i) + 3 - i = i + 2i^2 + 3 - i = -2 + 3 = 1$. Det stämmer.
+
+**Svar:** $z = 1 + 2i$ och $w = 3 - i$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm det komplexa talet $z$ som uppfyller $2z - i\\bar{z} = 3 + 3i$.`,
+            choices: [
+                `$z = 3 - 3i$`,
+                `$z = 1 + i$`,
+                `$z = 0{,}6 + 1{,}8i$`,
+                `$z = 3 + 3i$`,
+            ],
+            correct: 3,
+            solution: `Ekvationen innehåller både $z$ och $\\bar{z}$, så vi skriver $z = a + bi$ med reella $a$ och $b$. Då är $\\bar{z} = a - bi$.
+
+Vi förenklar vänsterledet och använder $i^2 = -1$:
+
+$$
+2z - i\\bar{z} = 2a + 2bi - i(a - bi) = 2a + 2bi - ai + bi^2 = (2a - b) + (2b - a)i
+$$
+
+Ekvationen är alltså $(2a - b) + (2b - a)i = 3 + 3i$. Identifikation (realdel mot realdel och imaginärdel mot imaginärdel) ger
+
+$$
+\\begin{cases}
+2a - b = 3 & (1)\\\\
+-a + 2b = 3 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås $b = 2a - 3$.
+
+Detta i ekvation (2), $-a + 2b = 3$, ger
+
+$$
+-a + 2(2a - 3) = 3 \\quad\\Longleftrightarrow\\quad 3a - 6 = 3 \\quad\\Longleftrightarrow\\quad 3a = 9 \\quad\\Longleftrightarrow\\quad a = 3
+$$
+
+och då är $b = 2 \\cdot 3 - 3 = 3$.
+
+Kontroll: $2(3 + 3i) - i(3 - 3i) = 6 + 6i - 3i + 3i^2 = 6 + 3i - 3 = 3 + 3i$.
+
+Alternativet $0{,}6 + 1{,}8i$ är en vanlig fälla: det är lösningen om man räknar som om $\\bar{z}$ vore $z$ och löser $(2 - i)z = 3 + 3i$.
+
+**Svar:** $z = 3 + 3i$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm de reella talen $x$ och $y$ så att $(x + yi)(2 - i) = 8 + i$.`,
+            delsvar: [
+                { value: 3, unit: '', etikett: '$x =$' },
+                { value: 2, unit: '', etikett: '$y =$' },
+            ],
+            solution: `Vi multiplicerar ihop parenteserna och använder $i^2 = -1$.
+
+$$
+(x + yi)(2 - i) = 2x - xi + 2yi - yi^2 = (2x + y) + (2y - x)i
+$$
+
+Identifikation med högerledet $8 + i$ ger ett ekvationssystem:
+
+$$
+\\begin{cases}
+2x + y = 8 & (1)\\\\
+-x + 2y = 1 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (2) fås $x = 2y - 1$.
+
+Detta i ekvation (1), $2x + y = 8$, ger
+
+$$
+2(2y - 1) + y = 8 \\quad\\Longleftrightarrow\\quad 5y - 2 = 8 \\quad\\Longleftrightarrow\\quad 5y = 10 \\quad\\Longleftrightarrow\\quad y = 2
+$$
+
+och då är $x = 2 \\cdot 2 - 1 = 3$.
+
+Kontroll: $(3 + 2i)(2 - i) = 6 - 3i + 4i - 2i^2 = 6 + i + 2 = 8 + i$.
+
+**Svar:** $x = 3$ och $y = 2$`,
+        },
+        {
+            level: 2,
+            question: `Låt $z = 1 - 2i$.<br>a) Beräkna $z^2$.<br>b) Beräkna $z^2 - 2z + 5$. Vad säger resultatet om ekvationen $z^2 - 2z + 5 = 0$?`,
+            solution: `**a)** Kvadreringsregeln och $i^2 = -1$ ger
+
+$$
+z^2 = (1 - 2i)^2 = 1 - 2 \\cdot 1 \\cdot 2i + (2i)^2 = 1 - 4i + 4i^2 = 1 - 4i - 4 = -3 - 4i
+$$
+
+**Svar:** $z^2 = -3 - 4i$
+
+**b)** Vi sätter in $z^2 = -3 - 4i$ från a) och $z = 1 - 2i$:
+
+$$
+z^2 - 2z + 5 = (-3 - 4i) - 2(1 - 2i) + 5 = -3 - 4i - 2 + 4i + 5 = 0
+$$
+
+Realdelarna ger $-3 - 2 + 5 = 0$ och imaginärdelarna $-4i + 4i = 0$. Uttrycket blir alltså $0$, vilket betyder att $z = 1 - 2i$ är en lösning till andragradsekvationen $z^2 - 2z + 5 = 0$, trots att ekvationen saknar reella lösningar.
+
+**Svar:** Uttrycket blir $0$, så $z = 1 - 2i$ är en lösning till ekvationen.`,
+        },
+        {
+            level: 2,
+            question: `Låt $z = 2 + i$ och $w = 1 - 3i$. Beräkna<br>a)&nbsp;$\\operatorname{Re}(z \\cdot \\bar{w})$&emsp;&emsp;b)&nbsp;$\\operatorname{Im}\\left(\\dfrac{z}{w}\\right)$`,
+            delsvar: [
+                { del: 'a', value: -1, unit: '' },
+                { del: 'b', value: 0.7, unit: '' },
+            ],
+            solution: `Konjugatet till $w$ är $\\bar{w} = 1 + 3i$.
+
+**a)** Vi multiplicerar och använder $i^2 = -1$.
+
+$$
+z \\cdot \\bar{w} = (2 + i)(1 + 3i) = 2 + 6i + i + 3i^2 = 2 + 7i - 3 = -1 + 7i
+$$
+
+Realdelen är talet utan $i$.
+
+**Svar:** $\\operatorname{Re}(z \\cdot \\bar{w}) = -1$
+
+**b)** Vi förlänger med nämnarens konjugat $\\bar{w} = 1 + 3i$. Täljaren blir då precis produkten från a), och nämnaren blir $w \\cdot \\bar{w} = 1^2 + 3^2 = 10$.
+
+$$
+\\frac{z}{w} = \\frac{(2 + i)(1 + 3i)}{(1 - 3i)(1 + 3i)} = \\frac{-1 + 7i}{10} = -0{,}1 + 0{,}7i
+$$
+
+Imaginärdelen är talet framför $i$, alltså $0{,}7$ och inte $0{,}7i$.
+
+**Svar:** $\\operatorname{Im}\\left(\\dfrac{z}{w}\\right) = 0{,}7$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm alla reella tal $a$ sådana att realdelen och imaginärdelen av $(a + i)^2$ är lika stora. Svara exakt.`,
+            solution: `Vi utvecklar kvadraten med kvadreringsregeln och använder $i^2 = -1$:
+
+$$
+(a + i)^2 = a^2 + 2ai + i^2 = (a^2 - 1) + 2a\\,i
+$$
+
+Eftersom $a$ är reellt är realdelen $a^2 - 1$ och imaginärdelen $2a$. Villkoret att de är lika stora ger en andragradsekvation:
+
+$$
+a^2 - 1 = 2a \\quad\\Longleftrightarrow\\quad a^2 - 2a - 1 = 0
+$$
+
+Med *pq*-formeln:
+
+$$
+a = 1 \\pm \\sqrt{1^2 + 1} = 1 \\pm \\sqrt{2}
+$$
+
+Kontroll för $a = 1 + \\sqrt{2}$: $a^2 = 1 + 2\\sqrt{2} + 2 = 3 + 2\\sqrt{2}$, så realdelen är $a^2 - 1 = 2 + 2\\sqrt{2}$ och imaginärdelen $2a = 2 + 2\\sqrt{2}$. De är lika. För $a = 1 - \\sqrt{2}$ blir räkningen densamma med ombytt tecken framför $\\sqrt{2}$.
+
+**Svar:** $a = 1 + \\sqrt{2}$ eller $a = 1 - \\sqrt{2}$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Bestäm alla komplexa tal $z$ som uppfyller $z^2 = \\bar{z}$.`,
+            solution: `Vi skriver $z = a + bi$ med reella $a$ och $b$. Då är $\\bar{z} = a - bi$ och
+
+$$
+z^2 = (a + bi)^2 = a^2 + 2abi + b^2 i^2 = (a^2 - b^2) + 2ab\\,i
+$$
+
+Ekvationen $z^2 = \\bar{z}$ blir $(a^2 - b^2) + 2ab\\,i = a - bi$. Identifikation ger
+
+$$
+\\begin{cases}
+a^2 - b^2 = a & (1)\\\\
+2ab = -b & (2)
+\\end{cases}
+$$
+
+Ekvation (2) kan skrivas $2ab + b = 0$, alltså $b(2a + 1) = 0$. En produkt är noll bara om någon faktor är noll, så vi får två fall.
+
+**Fall 1: $b = 0$.** Detta i ekvation (1), $a^2 - b^2 = a$, ger
+
+$$
+a^2 = a \\quad\\Longleftrightarrow\\quad a(a - 1) = 0 \\quad\\Longleftrightarrow\\quad a = 0 \\ \\text{eller}\\ a = 1
+$$
+
+Det ger $z = 0$ och $z = 1$.
+
+**Fall 2: $2a + 1 = 0$, alltså $a = -\\dfrac{1}{2}$.** Detta i ekvation (1), $a^2 - b^2 = a$, ger
+
+$$
+\\frac{1}{4} - b^2 = -\\frac{1}{2} \\quad\\Longleftrightarrow\\quad b^2 = \\frac{3}{4} \\quad\\Longleftrightarrow\\quad b = \\pm\\frac{\\sqrt{3}}{2}
+$$
+
+Det ger $z = -\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i$ och $z = -\\dfrac{1}{2} - \\dfrac{\\sqrt{3}}{2}i$.
+
+Kontroll av ett av talen: med $a = -\\dfrac{1}{2}$ och $b = \\dfrac{\\sqrt{3}}{2}$ är $a^2 - b^2 = \\dfrac{1}{4} - \\dfrac{3}{4} = -\\dfrac{1}{2} = a$ och $2ab = -\\dfrac{\\sqrt{3}}{2} = -b$. Båda villkoren stämmer.
+
+Fallen täcker alla möjligheter, så det finns exakt fyra lösningar.
+
+**Svar:** $z = 0$, $z = 1$ och $z = -\\dfrac{1}{2} \\pm \\dfrac{\\sqrt{3}}{2}i$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $(1 + ai)z = 4 + 2i$, där $a$ är ett reellt tal, har lösningen $z$.<br>a) Undersök för vilka värden på $a$ som både $\\operatorname{Re} z$ och $\\operatorname{Im} z$ är positiva.<br>b) Visa att det inte finns något värde på $a$ som gör både $\\operatorname{Re} z$ och $\\operatorname{Im} z$ negativa.`,
+            solution: `Talet $1 + ai$ har realdelen $1$ och är därför aldrig $0$. Ekvationen har alltså en lösning för varje $a$, och vi får den genom att dividera båda led med $1 + ai$. Vi förlänger med nämnarens konjugat $(1 - ai)$:
+
+$$
+z = \\frac{4 + 2i}{1 + ai} = \\frac{(4 + 2i)(1 - ai)}{(1 + ai)(1 - ai)} = \\frac{4 - 4ai + 2i - 2ai^2}{1 + a^2} = \\frac{(4 + 2a) + (2 - 4a)i}{1 + a^2}
+$$
+
+Alltså är
+
+$$
+\\operatorname{Re} z = \\frac{4 + 2a}{1 + a^2} \\qquad\\text{och}\\qquad \\operatorname{Im} z = \\frac{2 - 4a}{1 + a^2}
+$$
+
+Nämnaren $1 + a^2$ är positiv för alla reella $a$, så tecknet på real- och imaginärdelen bestäms helt av täljarna.
+
+**a)** Realdelen är positiv när
+
+$$
+4 + 2a > 0 \\quad\\Longleftrightarrow\\quad 2a > -4 \\quad\\Longleftrightarrow\\quad a > -2
+$$
+
+Imaginärdelen är positiv när
+
+$$
+2 - 4a > 0 \\quad\\Longleftrightarrow\\quad -4a > -2 \\quad\\Longleftrightarrow\\quad a < \\frac{1}{2}
+$$
+
+där olikhetstecknet vänds eftersom vi dividerar med det negativa talet $-4$. Båda villkoren ska gälla samtidigt, alltså $-2 < a < \\dfrac{1}{2}$.
+
+Gränsfallen ingår inte: med $a = -2$ blir $z = \\dfrac{10i}{5} = 2i$, vars realdel är $0$, och med $a = \\dfrac{1}{2}$ blir $z = \\dfrac{5}{1{,}25} = 4$, vars imaginärdel är $0$.
+
+Kontroll med $a = 0$: ekvationen blir $z = 4 + 2i$, där båda delarna är positiva.
+
+**Svar:** $-2 < a < \\dfrac{1}{2}$
+
+**b)** Realdelen är negativ när $4 + 2a < 0$, alltså $a < -2$. Imaginärdelen är negativ när $2 - 4a < 0$, alltså $a > \\dfrac{1}{2}$ (olikhetstecknet vänds igen). Inget tal är både mindre än $-2$ och större än $\\dfrac{1}{2}$, så villkoren kan aldrig vara uppfyllda samtidigt.
+
+**Svar:** Det finns inget $a$ som gör både realdelen och imaginärdelen negativa.`,
+        },
+        {
+            level: 3,
+            question: `Låt $z$ och $w$ vara godtyckliga komplexa tal.<br>a) Visa att $\\overline{z + w} = \\bar{z} + \\bar{w}$.<br>b) Visa att $\\overline{z \\cdot w} = \\bar{z} \\cdot \\bar{w}$.<br>c) Visa att $z \\cdot \\bar{w} + \\bar{z} \\cdot w$ alltid är ett reellt tal.`,
+            solution: `Skriv $z = a + bi$ och $w = c + di$, där $a$, $b$, $c$ och $d$ är reella tal. Då är $\\bar{z} = a - bi$ och $\\bar{w} = c - di$.
+
+**a)** Summan är $z + w = (a + c) + (b + d)i$. Konjugatet byter tecken på imaginärdelen:
+
+$$
+\\overline{z + w} = (a + c) - (b + d)i = (a - bi) + (c - di) = \\bar{z} + \\bar{w}
+$$
+
+**b)** Först produkten och dess konjugat:
+
+$$
+z \\cdot w = (a + bi)(c + di) = ac + adi + bci + bdi^2 = (ac - bd) + (ad + bc)i
+$$
+
+$$
+\\overline{z \\cdot w} = (ac - bd) - (ad + bc)i
+$$
+
+Sedan produkten av konjugaten:
+
+$$
+\\bar{z} \\cdot \\bar{w} = (a - bi)(c - di) = ac - adi - bci + bdi^2 = (ac - bd) - (ad + bc)i
+$$
+
+De två uttrycken har samma realdel och samma imaginärdel, alltså är $\\overline{z \\cdot w} = \\bar{z} \\cdot \\bar{w}$.
+
+**c)** Kalla $u = z \\cdot \\bar{w}$. Enligt b) är
+
+$$
+\\bar{u} = \\overline{z \\cdot \\bar{w}} = \\bar{z} \\cdot \\overline{\\bar{w}} = \\bar{z} \\cdot w
+$$
+
+eftersom två teckenbyten på imaginärdelen ger tillbaka talet, $\\overline{\\bar{w}} = w$. Uttrycket är alltså $u + \\bar{u}$. Skriv $u = p + qi$:
+
+$$
+u + \\bar{u} = (p + qi) + (p - qi) = 2p
+$$
+
+Imaginärdelarna tar ut varandra, så summan är det reella talet $2\\operatorname{Re}(z \\cdot \\bar{w})$, oavsett vilka $z$ och $w$ är.
+
+Kontroll med $z = 2 + i$ och $w = 1 - 3i$: $z \\cdot \\bar{w} = (2 + i)(1 + 3i) = -1 + 7i$ och $\\bar{z} \\cdot w = (2 - i)(1 - 3i) = 2 - 6i - i + 3i^2 = -1 - 7i$. Summan är $-2$, som är reell.
+
+**Svar:** Alla tre påståendena gäller för godtyckliga komplexa tal $z$ och $w$, och $z \\cdot \\bar{w} + \\bar{z} \\cdot w = 2\\operatorname{Re}(z \\cdot \\bar{w})$.`,
+        },
+        {
+            level: 3,
+            question: `Låt $z = a + bi$ vara ett komplext tal skilt från $0$.<br>a) Undersök för vilka $z$ som kvoten $\\dfrac{z}{\\bar{z}}$ är ett reellt tal, och vilka värden kvoten då kan få.<br>b) Undersök för vilka $z$ som kvoten $\\dfrac{z}{\\bar{z}}$ är rent imaginär, och vilka värden kvoten då kan få.`,
+            solution: `Eftersom $z \\neq 0$ är också $\\bar{z} \\neq 0$, och kvoten är definierad. Vi förlänger med nämnarens konjugat, som är $\\overline{\\bar{z}} = z = a + bi$:
+
+$$
+\\frac{z}{\\bar{z}} = \\frac{(a + bi)(a + bi)}{(a - bi)(a + bi)} = \\frac{a^2 + 2abi + b^2 i^2}{a^2 + b^2} = \\frac{a^2 - b^2}{a^2 + b^2} + \\frac{2ab}{a^2 + b^2}\\,i
+$$
+
+Nämnaren $a^2 + b^2$ är positiv, eftersom $a$ och $b$ inte båda är $0$.
+
+**a)** Kvoten är reell precis när imaginärdelen är $0$, alltså när $2ab = 0$. Det ger två fall.
+
+- $b = 0$ och $a \\neq 0$: $z$ är ett reellt tal. Då är $\\bar{z} = z$ och kvoten är $\\dfrac{a^2}{a^2} = 1$.
+- $a = 0$ och $b \\neq 0$: $z$ är rent imaginärt. Då är kvoten $\\dfrac{-b^2}{b^2} = -1$.
+
+**Svar:** Kvoten är reell precis när $z$ är reellt (kvoten blir $1$) eller rent imaginärt (kvoten blir $-1$).
+
+**b)** Kvoten är rent imaginär precis när realdelen är $0$ och imaginärdelen är skild från $0$:
+
+$$
+a^2 - b^2 = 0 \\quad\\text{och}\\quad ab \\neq 0
+$$
+
+Villkoret $a^2 = b^2$ ger $b = a$ eller $b = -a$, och $ab \\neq 0$ kräver dessutom $a \\neq 0$.
+
+- $b = a$: imaginärdelen blir $\\dfrac{2a^2}{2a^2} = 1$, så kvoten är $i$. Exempel: $z = 1 + i$.
+- $b = -a$: imaginärdelen blir $\\dfrac{-2a^2}{2a^2} = -1$, så kvoten är $-i$. Exempel: $z = 1 - i$.
+
+Kontroll: $\\dfrac{1 + i}{1 - i} = \\dfrac{(1 + i)^2}{1^2 + 1^2} = \\dfrac{2i}{2} = i$.
+
+**Svar:** Kvoten är rent imaginär precis när $z = a + ai$ (kvoten blir $i$) eller $z = a - ai$ (kvoten blir $-i$), med $a \\neq 0$.`,
+        },
+        {
+            level: 3,
+            question: `Bestäm alla positiva heltal $n$ för vilka $(1 + i)^n$ är ett reellt tal. För vilka av dessa $n$ är talet dessutom positivt?`,
+            solution: `**Insikten:** kvadraten av $1 + i$ är rent imaginär,
+
+$$
+(1 + i)^2 = 1 + 2i + i^2 = 2i
+$$
+
+så alla potenser kan skrivas med potenser av $i$. Potenserna av $i$ upprepar sig med fyra steg: $i^1 = i$, $i^2 = -1$, $i^3 = -i$ och $i^4 = (i^2)^2 = 1$. Vi delar upp i jämna och udda $n$.
+
+**Jämnt $n$, alltså $n = 2k$ med ett positivt heltal $k$:**
+
+$$
+(1 + i)^{2k} = \\left((1 + i)^2\\right)^k = (2i)^k = 2^k \\cdot i^k
+$$
+
+Talet $2^k$ är positivt, så $(1 + i)^n$ är reellt precis när $i^k$ är reellt, och har samma tecken som $i^k$. Talet $i^k$ är reellt när $k$ är jämnt: $i^k = -1$ när $k = 2, 6, 10, \\ldots$ och $i^k = 1$ när $k = 4, 8, 12, \\ldots$. När $k$ är udda är $i^k$ lika med $i$ eller $-i$, som inte är reella.
+
+Med $n = 2k$ betyder det att $(1 + i)^n$ är reellt när $n$ är delbart med $4$, och positivt när $k$ är delbart med $4$, alltså när $n$ är delbart med $8$.
+
+**Udda $n$, alltså $n = 2k + 1$ med ett heltal $k \\geq 0$:**
+
+$$
+(1 + i)^{2k + 1} = (1 + i) \\cdot (2i)^k = 2^k \\cdot i^k (1 + i)
+$$
+
+Faktorn $i^k$ är ett av talen $1$, $i$, $-1$ och $-i$. De fyra produkterna blir
+
+$$
+1 + i, \\qquad i(1 + i) = -1 + i, \\qquad -(1 + i) = -1 - i, \\qquad -i(1 + i) = 1 - i
+$$
+
+och ingen av dem har imaginärdelen $0$. För udda $n$ är $(1 + i)^n$ alltså aldrig reellt.
+
+Kontroll: $(1 + i)^4 = (2i)^2 = 4i^2 = -4$, som är reellt och negativt, och $(1 + i)^8 = (-4)^2 = 16$, som är positivt.
+
+**Svar:** $(1 + i)^n$ är reellt precis när $n$ är delbart med $4$ ($n = 4, 8, 12, \\ldots$), och positivt precis när $n$ är delbart med $8$ ($n = 8, 16, 24, \\ldots$).`,
+        },
+        {
+            level: 3,
+            question: `Ali påstår: "Om produkten $z \\cdot w$ av två komplexa tal är ett reellt tal, så är $w$ konjugatet till $z$."<br>a) Visa med ett exempel att påståendet inte stämmer.<br>b) Visa att $z \\cdot w$ är reellt för varje $z$ om $w = t \\cdot \\bar{z}$, där $t$ är ett reellt tal.<br>c) Bestäm det komplexa talet $w$ med $\\operatorname{Re} w = 4$ som gör $(2 + 3i) \\cdot w$ till ett reellt tal. Ange $\\operatorname{Im} w$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: -6, unit: '', etikett: '$\\operatorname{Im} w =$' },
+            ],
+            solution: `**a)** Det räcker med ett motexempel. Ta $z = 2i$ och $w = 3i$:
+
+$$
+z \\cdot w = 2i \\cdot 3i = 6i^2 = -6
+$$
+
+Produkten är reell, men konjugatet till $2i$ är $-2i$, inte $3i$. Ett annat motexempel är två reella tal, till exempel $z = 2$ och $w = 5$.
+
+**Svar:** Till exempel $z = 2i$ och $w = 3i$ ger den reella produkten $-6$, fast $w \\neq \\bar{z}$.
+
+**b)** Skriv $z = a + bi$. Då är
+
+$$
+z \\cdot w = z \\cdot t \\cdot \\bar{z} = t \\cdot (a + bi)(a - bi) = t(a^2 + b^2)
+$$
+
+Både $t$ och $a^2 + b^2$ är reella, så produkten är reell för varje $z$. Påståendet i a) är alltså för snävt: konjugatet multiplicerat med vilket reellt tal som helst fungerar, och fallet $t = 1$ är bara ett av dem.
+
+**Svar:** $z \\cdot t\\bar{z} = t(a^2 + b^2)$, som alltid är reellt.
+
+**c)** Skriv $w = 4 + di$, där $d$ är reellt. Vi multiplicerar och använder $i^2 = -1$:
+
+$$
+(2 + 3i)(4 + di) = 8 + 2di + 12i + 3di^2 = (8 - 3d) + (2d + 12)i
+$$
+
+Produkten är reell precis när imaginärdelen är $0$:
+
+$$
+2d + 12 = 0 \\quad\\Longleftrightarrow\\quad 2d = -12 \\quad\\Longleftrightarrow\\quad d = -6
+$$
+
+Alltså är $w = 4 - 6i$, och produkten blir $8 - 3 \\cdot (-6) = 26$. Det stämmer med b): $w = 4 - 6i = 2(2 - 3i)$ är konjugatet till $2 + 3i$ multiplicerat med $t = 2$.
+
+**Svar:** $w = 4 - 6i$, alltså $\\operatorname{Im} w = -6$`,
+        },
+        {
+            level: 3,
+            question: `Elin ska lösa ekvationen $z\\bar{z} + 2z = 3 + 4i$. Hon sätter $z = a + bi$ och får $a^2 - b^2 + 2a + 2bi = 3 + 4i$. Identifikation ger henne $b = 2$ och $a^2 + 2a - 7 = 0$, alltså $a = -1 \\pm 2\\sqrt{2}$. Hon svarar att ekvationen har två lösningar.<br>a) Förklara vilket fel Elin har gjort.<br>b) Lös ekvationen korrekt och visa att den har exakt en lösning.<br>c) Undersök hur antalet lösningar till ekvationen $z\\bar{z} + 2z = c + 4i$ beror på det reella talet $c$.`,
+            solution: `**a)** Med $z = a + bi$ är $\\bar{z} = a - bi$, och
+
+$$
+z\\bar{z} = (a + bi)(a - bi) = a^2 - abi + abi - b^2 i^2 = a^2 + b^2
+$$
+
+eftersom $i^2 = -1$ gör $-b^2 i^2$ till $+b^2$. Elin har skrivit $a^2 - b^2$, alltså räknat som om $i^2$ vore $1$ (eller blandat ihop $z\\bar{z}$ med realdelen av $z^2$).
+
+**Svar:** Elin har skrivit $z\\bar{z} = a^2 - b^2$, men rätt är $z\\bar{z} = a^2 + b^2$.
+
+**b)** Med rätt produkt blir ekvationen
+
+$$
+a^2 + b^2 + 2a + 2bi = 3 + 4i
+$$
+
+Vänsterledets realdel är $a^2 + b^2 + 2a$ och imaginärdelen $2b$, eftersom $a$ och $b$ är reella. Identifikation ger
+
+$$
+\\begin{cases}
+a^2 + b^2 + 2a = 3 & (1)\\\\
+2b = 4 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (2) fås $b = 2$.
+
+Detta i ekvation (1), $a^2 + b^2 + 2a = 3$, ger
+
+$$
+a^2 + 4 + 2a = 3 \\quad\\Longleftrightarrow\\quad a^2 + 2a + 1 = 0 \\quad\\Longleftrightarrow\\quad (a + 1)^2 = 0 \\quad\\Longleftrightarrow\\quad a = -1
+$$
+
+Andragradsekvationen har en dubbelrot, så $a$ kan bara vara $-1$, och $b$ var redan entydigt bestämt. Ekvationen har därför exakt en lösning, $z = -1 + 2i$.
+
+Kontroll: $z\\bar{z} = (-1)^2 + 2^2 = 5$ och $2z = -2 + 4i$, så vänsterledet blir $5 - 2 + 4i = 3 + 4i$.
+
+**Svar:** $z = -1 + 2i$ är den enda lösningen.
+
+**c)** Samma räkning som i b) ger $b = 2$ ur imaginärdelarna, och realdelarna ger
+
+$$
+a^2 + 4 + 2a = c \\quad\\Longleftrightarrow\\quad a^2 + 2a + 1 = c - 3 \\quad\\Longleftrightarrow\\quad (a + 1)^2 = c - 3
+$$
+
+En kvadrat av ett reellt tal är aldrig negativ, så antalet reella $a$, och därmed antalet lösningar $z$, beror på tecknet hos $c - 3$:
+
+- $c < 3$: högerledet är negativt, och inget reellt $a$ fungerar. Ekvationen saknar lösningar.
+- $c = 3$: $(a + 1)^2 = 0$ ger bara $a = -1$. Det är fallet i b), med exakt en lösning.
+- $c > 3$: $a + 1 = \\pm\\sqrt{c - 3}$ ger två olika värden, $a = -1 \\pm \\sqrt{c - 3}$, och två lösningar $z = -1 \\pm \\sqrt{c - 3} + 2i$.
+
+Kontroll med $c = 7$: $a = -1 \\pm 2$, så $z = 1 + 2i$ eller $z = -3 + 2i$. För $z = 1 + 2i$ är $z\\bar{z} + 2z = 5 + 2 + 4i = 7 + 4i$.
+
+**Svar:** Ingen lösning när $c < 3$, exakt en lösning när $c = 3$ och två lösningar när $c > 3$.`,
+        },
     ],
 'ma4-4.3': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
@@ -224222,7 +230834,7 @@ $$
                 `Ekvationen har två icke-reella, komplexkonjugerade rötter`,
             ],
             correct: 3,
-            solution: `Antalet lösningar avgörs av diskriminantens tecken. Är talet under rottecknet negativt drar vi roten ur ett negativt tal, vilket ger ett imaginärt led. Rötterna blir då $a + bi$ och $a - bi$ — varandras komplexkonjugat.
+            solution: `Antalet lösningar avgörs av diskriminantens tecken. Är talet under rottecknet negativt drar vi roten ur ett negativt tal, vilket ger ett imaginärt led. Rötterna blir då $a + bi$ och $a - bi$, alltså varandras komplexkonjugat.
 
 **Svar:** Två icke-reella, komplexkonjugerade rötter`,
         },
@@ -224298,7 +230910,7 @@ Alltså $a = 10$.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En andragradsekvation $x^2 + px + q = 0$ med reella koefficienter har roten $2 + 5i$. Bestäm $p$ och $q$.`,
             choices: [
                 `$p = -4$ och $q = -21$`,
@@ -224322,6 +230934,820 @@ $$
 alltså $x^2 - 4x + 29 = 0$. Jämförelse med $x^2 + px + q = 0$ ger $p = -4$ och $q = 29$.
 
 **Svar:** $p = -4$ och $q = 29$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Lös ekvationen $z^2 + 6z + 13 = 0$. Svara på formen $z = a \\pm bi$, där $b$ är positivt.`,
+            delsvar: [
+                { value: -3, unit: '', tol: 0.01, etikett: '$a =$' },
+                { value: 2, unit: '', tol: 0.01, etikett: '$b =$' },
+            ],
+            solution: `Ekvationen står redan på formen $z^2 + pz + q = 0$ med $p = 6$ och $q = 13$. *pq*-formeln ger
+
+$$
+\\begin{aligned}
+z &= -3 \\pm \\sqrt{3^2 - 13}\\\\
+z &= -3 \\pm \\sqrt{9 - 13}\\\\
+z &= -3 \\pm \\sqrt{-4}\\\\
+z &= -3 \\pm 2i
+\\end{aligned}
+$$
+
+Diskriminanten är negativ, så rötterna blir två komplexkonjugerade tal.
+
+**Svar:** $z = -3 \\pm 2i$, alltså $a = -3$ och $b = 2$`,
+        },
+        {
+            level: 1,
+            question: `Beräkna diskriminanten och avgör om ekvationen har två reella rötter, en dubbelrot eller två icke-reella rötter.<br>a)&nbsp;$x^2 + 6x + 9 = 0$&emsp;&emsp;b)&nbsp;$x^2 + 2x + 7 = 0$&emsp;&emsp;c)&nbsp;$x^2 - 5x + 2 = 0$`,
+            delsvar: [
+                { del: 'a', value: 0, unit: '', tol: 0.01, etikett: 'diskriminanten' },
+                { del: 'b', value: -6, unit: '', tol: 0.01, etikett: 'diskriminanten' },
+                { del: 'c', value: 4.25, unit: '', tol: 0.01, etikett: 'diskriminanten' },
+            ],
+            solution: `Diskriminanten är talet under rottecknet i *pq*-formeln, $\\left(\\dfrac{p}{2}\\right)^2 - q$.
+
+**a)** Här är $p = 6$ och $q = 9$:
+
+$$
+\\left(\\frac{6}{2}\\right)^2 - 9 = 9 - 9 = 0
+$$
+
+Diskriminanten är noll, så ekvationen har en dubbelrot.
+
+**Svar:** Diskriminanten är $0$. En dubbelrot.
+
+**b)** Här är $p = 2$ och $q = 7$:
+
+$$
+\\left(\\frac{2}{2}\\right)^2 - 7 = 1 - 7 = -6
+$$
+
+Diskriminanten är negativ, så rötterna är två icke-reella tal, varandras komplexkonjugat.
+
+**Svar:** Diskriminanten är $-6$. Två icke-reella rötter.
+
+**c)** Här är $p = -5$ och $q = 2$:
+
+$$
+\\left(\\frac{-5}{2}\\right)^2 - 2 = 6{,}25 - 2 = 4{,}25
+$$
+
+Diskriminanten är positiv, så ekvationen har två reella rötter.
+
+**Svar:** Diskriminanten är $4{,}25$. Två reella rötter.`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $4z^2 - 8z + 20 = 0$.`,
+            choices: [
+                `$z = 4 \\pm 2i$`,
+                `$z = -1 \\pm 2i$`,
+                `$z = 1 \\pm 4i$`,
+                `$z = 1 \\pm 2i$`,
+            ],
+            correct: 3,
+            solution: `*pq*-formeln kräver att koefficienten framför $z^2$ är $1$. Vi dividerar därför båda led med $4$:
+
+$$
+z^2 - 2z + 5 = 0
+$$
+
+Nu är $p = -2$ och $q = 5$:
+
+$$
+\\begin{aligned}
+z &= 1 \\pm \\sqrt{1^2 - 5}\\\\
+z &= 1 \\pm \\sqrt{-4}\\\\
+z &= 1 \\pm 2i
+\\end{aligned}
+$$
+
+Alternativet $4 \\pm 2i$ får man om man sätter in $p = -8$ och $q = 20$ direkt utan att först dividera med $4$.
+
+**Svar:** $z = 1 \\pm 2i$`,
+        },
+        {
+            level: 1,
+            question: `Ekvationen $z^2 + 4z + 5 = 0$ är given.<br>a) Visa genom insättning att $z = -2 + i$ är en rot till ekvationen.<br>b) Ange ekvationens andra rot utan att lösa ekvationen.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi räknar först ut kvadraten med kvadreringsregeln och använder $i^2 = -1$:
+
+$$
+(-2 + i)^2 = 4 - 4i + i^2 = 4 - 4i - 1 = 3 - 4i
+$$
+
+Insättning i vänsterledet ger
+
+$$
+\\begin{aligned}
+(-2 + i)^2 + 4(-2 + i) + 5 &= 3 - 4i - 8 + 4i + 5\\\\
+&= (3 - 8 + 5) + (-4i + 4i)\\\\
+&= 0
+\\end{aligned}
+$$
+
+Vänsterledet blir $0$, alltså lika med högerledet. Därmed är $z = -2 + i$ en rot.
+
+**b)** Koefficienterna $1$, $4$ och $5$ är reella. Då kommer icke-reella rötter i par som är varandras komplexkonjugat, så den andra roten är konjugatet till $-2 + i$.
+
+**Svar:** $z = -2 - i$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationen $z^4 + 5z^2 + 4 = 0$.`,
+            solution: `Ekvationen innehåller bara $z^4$ och $z^2$. Vi sätter därför $t = z^2$, så att $z^4 = t^2$:
+
+$$
+t^2 + 5t + 4 = 0
+$$
+
+*pq*-formeln med $p = 5$ och $q = 4$ ger
+
+$$
+\\begin{aligned}
+t &= -\\frac{5}{2} \\pm \\sqrt{\\left(\\frac{5}{2}\\right)^2 - 4}\\\\
+t &= -\\frac{5}{2} \\pm \\sqrt{\\frac{25}{4} - \\frac{16}{4}}\\\\
+t &= -\\frac{5}{2} \\pm \\frac{3}{2}
+\\end{aligned}
+$$
+
+alltså $t_1 = -1$ och $t_2 = -4$.
+
+Nu går vi tillbaka till $z$. För $t_1 = -1$:
+
+$$
+\\begin{aligned}
+z^2 &= -1\\\\
+z &= \\pm\\sqrt{-1}\\\\
+z &= \\pm i
+\\end{aligned}
+$$
+
+För $t_2 = -4$:
+
+$$
+\\begin{aligned}
+z^2 &= -4\\\\
+z &= \\pm\\sqrt{-4}\\\\
+z &= \\pm 2i
+\\end{aligned}
+$$
+
+En fjärdegradsekvation har fyra rötter, och vi har fått fyra.
+
+**Svar:** $z = \\pm i$ och $z = \\pm 2i$`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $x^2 + px + q = 0$ har reella koefficienter och två icke-reella rötter. Rötternas realdel är $4$ och deras absolutbelopp är $5$. Bestäm $p$ och $q$.`,
+            delsvar: [
+                { value: -8, unit: '', tol: 0.01, etikett: '$p =$' },
+                { value: 25, unit: '', tol: 0.01, etikett: '$q =$' },
+            ],
+            solution: `Koefficienterna är reella, så de icke-reella rötterna är varandras konjugat. De har alltså samma realdel, $4$, och motsatta imaginärdelar:
+
+$$
+z_1 = 4 + bi, \\qquad z_2 = 4 - bi, \\qquad b > 0
+$$
+
+Absolutbeloppet av $a + bi$ är $\\sqrt{a^2 + b^2}$. Villkoret $|z_1| = 5$ ger
+
+$$
+\\begin{aligned}
+\\sqrt{4^2 + b^2} &= 5\\\\
+16 + b^2 &= 25\\\\
+b^2 &= 9\\\\
+b &= 3
+\\end{aligned}
+$$
+
+Rötterna är alltså $4 \\pm 3i$. En andragradsekvation med rötterna $z_1$ och $z_2$ kan skrivas $(x - z_1)(x - z_2) = 0$. Vi skriver rötterna som $(x - 4) - 3i$ och $(x - 4) + 3i$, så att konjugatregeln kan användas:
+
+$$
+\\begin{aligned}
+\\bigl((x - 4) - 3i\\bigr)\\bigl((x - 4) + 3i\\bigr) &= 0\\\\
+(x - 4)^2 - (3i)^2 &= 0\\\\
+x^2 - 8x + 16 + 9 &= 0\\\\
+x^2 - 8x + 25 &= 0
+\\end{aligned}
+$$
+
+Kontroll med *pq*-formeln: $x = 4 \\pm \\sqrt{4^2 - 25} = 4 \\pm \\sqrt{-9} = 4 \\pm 3i$, och $|4 + 3i| = \\sqrt{16 + 9} = 5$. Det stämmer.
+
+**Svar:** $p = -8$ och $q = 25$`,
+        },
+        {
+            level: 2,
+            question: `Talet $k$ är reellt och skilt från $0$. För vilka värden på $k$ har ekvationen $kx^2 + 6x + 3 = 0$ två icke-reella rötter?`,
+            delsvar: [
+                { olikhet: 'k > 3', etikett: '$k$' },
+            ],
+            solution: `Vi dividerar båda led med $k$ (tillåtet eftersom $k \\neq 0$) för att få ekvationen på *pq*-form:
+
+$$
+x^2 + \\frac{6}{k}x + \\frac{3}{k} = 0
+$$
+
+Här är $p = \\dfrac{6}{k}$ och $q = \\dfrac{3}{k}$, så diskriminanten är
+
+$$
+\\left(\\frac{3}{k}\\right)^2 - \\frac{3}{k} = \\frac{9}{k^2} - \\frac{3}{k}
+$$
+
+Rötterna är icke-reella precis när diskriminanten är negativ. Vi multiplicerar olikheten med $k^2$, som alltid är positivt, så olikhetstecknet behåller sin riktning:
+
+$$
+\\begin{aligned}
+\\frac{9}{k^2} - \\frac{3}{k} &< 0\\\\
+9 - 3k &< 0\\\\
+-3k &< -9\\\\
+k &> 3
+\\end{aligned}
+$$
+
+I sista steget dividerade vi med $-3$, och då vänds olikhetstecknet.
+
+Kontroll med $k = 4$: diskriminanten blir $\\dfrac{9}{16} - \\dfrac{3}{4} = -\\dfrac{3}{16} < 0$. Med $k = 1$ blir den $9 - 3 = 6 > 0$. Det stämmer med svaret.
+
+**Svar:** $k > 3$`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $z(z + 6) = -25$ är given.<br>a) Lös ekvationen.<br>b) Beräkna absolutbeloppet av rötterna.`,
+            answer: { value: 5, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 5, unit: '', tol: 0.01, etikett: '$|z| =$' },
+            ],
+            solution: `**a)** Ekvationen måste först skrivas på formen $z^2 + pz + q = 0$. Vi multiplicerar in $z$:
+
+$$
+z^2 + 6z = -25
+$$
+
+och adderar $25$ till båda led:
+
+$$
+z^2 + 6z \\mathbin{\\boldsymbol{+}} \\boldsymbol{25} = -25 \\mathbin{\\boldsymbol{+}} \\boldsymbol{25}
+$$
+
+$$
+z^2 + 6z + 25 = 0
+$$
+
+*pq*-formeln med $p = 6$ och $q = 25$ ger
+
+$$
+\\begin{aligned}
+z &= -3 \\pm \\sqrt{3^2 - 25}\\\\
+z &= -3 \\pm \\sqrt{-16}\\\\
+z &= -3 \\pm 4i
+\\end{aligned}
+$$
+
+**Svar:** $z = -3 \\pm 4i$
+
+**b)** Absolutbeloppet av $a + bi$ är $\\sqrt{a^2 + b^2}$. För båda rötterna är $a = -3$ och $b = \\pm 4$:
+
+$$
+|z| = \\sqrt{(-3)^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5
+$$
+
+Rötterna är varandras spegelbilder i den reella axeln, så det är rimligt att de har samma avstånd till origo.
+
+**Svar:** $5$`,
+        },
+        {
+            level: 2,
+            question: `Punkterna $z_1$ och $z_2$ i det komplexa talplanet är rötterna till ekvationen $x^2 + px + q = 0$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 244" width="330" height="357" style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif" role="img" aria-label="Ett komplext talplan med rutnät. Två punkter är markerade: z1 och z2, symmetriskt placerade ovanför och nedanför den reella axeln till vänster om den imaginära axeln."><line x1="14" y1="230" x2="14" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="40" y1="230" x2="40" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="66" y1="230" x2="66" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="92" y1="230" x2="92" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="118" y1="230" x2="118" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="144" y1="230" x2="144" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="170" y1="230" x2="170" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="196" y1="230" x2="196" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="230" x2="196" y2="230" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="204" x2="196" y2="204" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="178" x2="196" y2="178" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="152" x2="196" y2="152" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="126" x2="196" y2="126" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="100" x2="196" y2="100" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="74" x2="196" y2="74" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="48" x2="196" y2="48" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="22" x2="196" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="14" y1="126" x2="208" y2="126" stroke="#0f1620" stroke-width="1.4"/><polygon points="216,126 207,122 207,130" fill="#0f1620"/><line x1="144" y1="230" x2="144" y2="12" stroke="#0f1620" stroke-width="1.4"/><polygon points="144,4 140,13 148,13" fill="#0f1620"/><text x="216" y="142" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="151" y="14" font-size="12" fill="#0f1620">Im</text><line x1="40" y1="123" x2="40" y2="129" stroke="#0f1620" stroke-width="1.2"/><text x="40" y="142" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><line x1="66" y1="123" x2="66" y2="129" stroke="#0f1620" stroke-width="1.2"/><text x="66" y="142" font-size="11" text-anchor="middle" fill="#0f1620">−3</text><line x1="92" y1="123" x2="92" y2="129" stroke="#0f1620" stroke-width="1.2"/><text x="92" y="142" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><line x1="118" y1="123" x2="118" y2="129" stroke="#0f1620" stroke-width="1.2"/><text x="118" y="142" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><line x1="170" y1="123" x2="170" y2="129" stroke="#0f1620" stroke-width="1.2"/><text x="170" y="142" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="141" y1="204" x2="147" y2="204" stroke="#0f1620" stroke-width="1.2"/><text x="138" y="208" font-size="11" text-anchor="end" fill="#0f1620">−3</text><line x1="141" y1="178" x2="147" y2="178" stroke="#0f1620" stroke-width="1.2"/><text x="138" y="182" font-size="11" text-anchor="end" fill="#0f1620">−2</text><line x1="141" y1="152" x2="147" y2="152" stroke="#0f1620" stroke-width="1.2"/><text x="138" y="156" font-size="11" text-anchor="end" fill="#0f1620">−1</text><line x1="141" y1="100" x2="147" y2="100" stroke="#0f1620" stroke-width="1.2"/><text x="138" y="104" font-size="11" text-anchor="end" fill="#0f1620">1</text><line x1="141" y1="74" x2="147" y2="74" stroke="#0f1620" stroke-width="1.2"/><text x="138" y="78" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="141" y1="48" x2="147" y2="48" stroke="#0f1620" stroke-width="1.2"/><text x="138" y="52" font-size="11" text-anchor="end" fill="#0f1620">3</text><circle cx="92" cy="48" r="4" fill="#2563c9"/><text x="86" y="41" font-size="13" text-anchor="end" fill="#2563c9"><tspan font-style="italic">z</tspan><tspan font-size="9.5" dy="3">1</tspan></text><circle cx="92" cy="204" r="4" fill="#2563c9"/><text x="86" y="221" font-size="13" text-anchor="end" fill="#2563c9"><tspan font-style="italic">z</tspan><tspan font-size="9.5" dy="3">2</tspan></text></svg>
+
+a) Bestäm $p$ och $q$.<br>b) Talet $p$ behålls men $q$ ändras. Vilket värde ska $q$ ha för att ekvationen i stället ska få en dubbelrot?`,
+            delsvar: [
+                { del: 'a', value: 4, unit: '', tol: 0.01, etikett: '$p =$' },
+                { del: 'a', value: 13, unit: '', tol: 0.01, etikett: '$q =$' },
+                { del: 'b', value: 4, unit: '', tol: 0.01, etikett: '$q =$' },
+            ],
+            solution: `**a)** I figuren läser vi av $z_1 = -2 + 3i$ och $z_2 = -2 - 3i$. Ekvationen kan skrivas med sina rötter som
+
+$$
+(x - z_1)(x - z_2) = 0
+$$
+
+Vi sätter in rötterna och skriver dem som $(x + 2) - 3i$ och $(x + 2) + 3i$, så att konjugatregeln kan användas:
+
+$$
+\\begin{aligned}
+\\bigl((x + 2) - 3i\\bigr)\\bigl((x + 2) + 3i\\bigr) &= 0\\\\
+(x + 2)^2 - (3i)^2 &= 0\\\\
+x^2 + 4x + 4 - 9i^2 &= 0\\\\
+x^2 + 4x + 4 + 9 &= 0\\\\
+x^2 + 4x + 13 &= 0
+\\end{aligned}
+$$
+
+Kontroll med *pq*-formeln: $x = -2 \\pm \\sqrt{2^2 - 13} = -2 \\pm \\sqrt{-9} = -2 \\pm 3i$. Det stämmer med figuren.
+
+**Svar:** $p = 4$ och $q = 13$
+
+**b)** Med $p = 4$ är diskriminanten $\\left(\\dfrac{4}{2}\\right)^2 - q = 4 - q$. En dubbelrot kräver att diskriminanten är noll:
+
+$$
+\\begin{aligned}
+4 - q &= 0\\\\
+q &= 4
+\\end{aligned}
+$$
+
+Ekvationen blir då $x^2 + 4x + 4 = (x + 2)^2 = 0$ med dubbelroten $x = -2$, alltså punkten mitt emellan $z_1$ och $z_2$ på den reella axeln.
+
+**Svar:** $q = 4$`,
+        },
+        {
+            level: 2,
+            question: `En elev påstår: ”Om $2 + 3i$ är en rot till en andragradsekvation, så är $2 - 3i$ alltid den andra roten.”<br>a) Bestäm $p$ och $q$ så att ekvationen $z^2 + pz + q = 0$ har rötterna $2 + 3i$ och $1 - i$.<br>b) Förklara med hjälp av a) varför elevens påstående inte stämmer, och ange vilket villkor som behövs för att påståendet ska gälla.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** En andragradsekvation med rötterna $z_1$ och $z_2$ kan skrivas $(z - z_1)(z - z_2) = 0$. Vi utvecklar:
+
+$$
+\\begin{aligned}
+\\bigl(z - (2 + 3i)\\bigr)\\bigl(z - (1 - i)\\bigr) &= z^2 - (1 - i)z - (2 + 3i)z + (2 + 3i)(1 - i)\\\\
+&= z^2 - (3 + 2i)z + (2 + 3i)(1 - i)
+\\end{aligned}
+$$
+
+Den konstanta termen räknas ut för sig med $i^2 = -1$:
+
+$$
+(2 + 3i)(1 - i) = 2 - 2i + 3i - 3i^2 = 2 + i + 3 = 5 + i
+$$
+
+Ekvationen är alltså $z^2 - (3 + 2i)z + 5 + i = 0$.
+
+**Svar:** $p = -3 - 2i$ och $q = 5 + i$
+
+**b)** Ekvationen i a) har roten $2 + 3i$, men den andra roten är $1 - i$ och inte $2 - 3i$. Ett enda motexempel räcker för att visa att påståendet inte gäller alltid.
+
+Påståendet bygger på att rötterna kommer i konjugatpar, och det gäller bara när koefficienterna är reella. Då är diskriminanten ett reellt tal, och är den negativ, $-d$ med $d > 0$, blir rötterna $-\\dfrac{p}{2} \\pm i\\sqrt{d}$, alltså samma realdel och motsatta imaginärdelar. I a) är $p$ och $q$ inte reella, och då finns ingen sådan symmetri.
+
+**Svar:** Påståendet stämmer inte, eftersom ekvationen i a) har roten $2 + 3i$ men inte roten $2 - 3i$. Det gäller bara om ekvationens koefficienter är reella.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Talet $a$ är reellt. Ekvationen $z^2 + (1 + i)z + a + 2i = 0$ har en reell rot. Bestäm $a$ och ekvationens båda rötter.`,
+            answer: { value: -2, unit: '', tol: 0.01 },
+            delsvar: [
+                { value: -2, unit: '', tol: 0.01, etikett: '$a =$' },
+            ],
+            solution: `Kalla den reella roten $x$. Insättning ger
+
+$$
+x^2 + (1 + i)x + a + 2i = 0
+$$
+
+Vi samlar realdelen och imaginärdelen för sig. Eftersom både $x$ och $a$ är reella blir det
+
+$$
+(x^2 + x + a) + (x + 2)i = 0
+$$
+
+Ett komplext tal är $0$ bara om både realdelen och imaginärdelen är $0$. Det ger två ekvationer:
+
+$$
+\\begin{cases}
+x^2 + x + a = 0 & (1)\\\\
+x + 2 = 0 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (2) fås $x = -2$.
+
+Detta i ekvation (1), $x^2 + x + a = 0$, ger
+
+$$
+\\begin{aligned}
+(-2)^2 + (-2) + a &= 0\\\\
+4 - 2 + a &= 0\\\\
+a &= -2
+\\end{aligned}
+$$
+
+Ekvationen är alltså $z^2 + (1 + i)z - 2 + 2i = 0$, och en rot är $z = -2$. Då innehåller vänsterledet faktorn $(z + 2)$, så vi ansätter
+
+$$
+z^2 + (1 + i)z - 2 + 2i = (z + 2)(z + c)
+$$
+
+Högerledet är $z^2 + (2 + c)z + 2c$. Jämförelse av koefficienterna framför $z$ ger
+
+$$
+\\begin{aligned}
+2 + c &= 1 + i\\\\
+c &= -1 + i
+\\end{aligned}
+$$
+
+Kontroll av den konstanta termen: $2c = 2(-1 + i) = -2 + 2i$. Det stämmer. Faktorn $z + c = z - 1 + i$ är noll för $z = 1 - i$.
+
+Kontroll av den andra roten genom insättning:
+
+$$
+\\begin{aligned}
+(1 - i)^2 + (1 + i)(1 - i) - 2 + 2i &= (1 - 2i + i^2) + (1 - i^2) - 2 + 2i\\\\
+&= -2i + 2 - 2 + 2i\\\\
+&= 0
+\\end{aligned}
+$$
+
+Rötterna $-2$ och $1 - i$ är inte varandras konjugat. Det är rimligt eftersom koefficienterna $1 + i$ och $a + 2i$ inte är reella.
+
+**Svar:** $a = -2$, och rötterna är $z = -2$ och $z = 1 - i$`,
+        },
+        {
+            level: 3,
+            question: `Talet $a$ är reellt. Ekvationen $x^2 + 2ax + 4a - 3 = 0$ är given.<br>a) För vilka värden på $a$ har ekvationen två icke-reella rötter?<br>b) Bestäm alla värden på $a$ för vilka båda rötterna ligger på cirkeln $|z| = 2$ i det komplexa talplanet.`,
+            answer: { value: 1.75, unit: '', tol: 0.01 },
+            delsvar: [
+                { del: 'a', olikhet: '1 < a < 3', etikett: '$a$' },
+                { del: 'b', value: 1.75, unit: '', tol: 0.01, etikett: '$a =$' },
+            ],
+            solution: `**a)** Här är $p = 2a$ och $q = 4a - 3$. *pq*-formeln ger
+
+$$
+x = -a \\pm \\sqrt{a^2 - (4a - 3)} = -a \\pm \\sqrt{a^2 - 4a + 3} \\tag{1}
+$$
+
+Rötterna är icke-reella precis när diskriminanten är negativ. Diskriminanten kan faktoriseras, eftersom $1$ och $3$ är nollställen till $a^2 - 4a + 3$:
+
+$$
+a^2 - 4a + 3 = (a - 1)(a - 3) < 0
+$$
+
+En produkt av två faktorer är negativ när faktorerna har olika tecken. Det inträffar när $a - 1 > 0$ och $a - 3 < 0$, alltså när $1 < a < 3$. (Det omvända, $a < 1$ och $a > 3$ på en gång, är omöjligt.)
+
+**Svar:** $1 < a < 3$
+
+**b)** Vi undersöker de två möjliga fallen var för sig.
+
+*Fall 1: icke-reella rötter, $1 < a < 3$.* Diskriminanten $D = a^2 - 4a + 3$ är då negativ, och (1), $x = -a \\pm \\sqrt{a^2 - 4a + 3}$, ger rötterna
+
+$$
+x = -a \\pm i\\sqrt{-D}
+$$
+
+Båda rötterna har realdelen $-a$ och imaginärdelen $\\pm\\sqrt{-D}$, så de har samma absolutbelopp:
+
+$$
+\\begin{aligned}
+|x|^2 &= (-a)^2 + \\left(\\sqrt{-D}\\right)^2\\\\
+|x|^2 &= a^2 - (a^2 - 4a + 3)\\\\
+|x|^2 &= 4a - 3
+\\end{aligned}
+$$
+
+Villkoret $|x| = 2$ betyder $|x|^2 = 4$:
+
+$$
+\\begin{aligned}
+4a - 3 &= 4\\\\
+4a &= 7\\\\
+a &= \\frac{7}{4} = 1{,}75
+\\end{aligned}
+$$
+
+Värdet ligger i intervallet $1 < a < 3$, så det godtas.
+
+*Fall 2: reella rötter, $a \\leq 1$ eller $a \\geq 3$.* De enda reella talen på cirkeln är $2$ och $-2$, så båda rötterna måste vara bland dem.
+
+Är $-2$ en rot? Insättning ger $4 - 4a + 4a - 3 = 1 \\neq 0$. Talet $-2$ är alltså aldrig en rot, för något $a$.
+
+Då måste $x = 2$ vara en dubbelrot. Insättning av $x = 2$ ger $4 + 4a + 4a - 3 = 0$, alltså $a = -\\dfrac{1}{8}$. Men då är diskriminanten $\\dfrac{1}{64} + \\dfrac{1}{2} + 3 > 0$, så ekvationen har två olika rötter och ingen dubbelrot. (Den andra roten blir $-1{,}75$.) Fall 2 ger alltså inget värde på $a$.
+
+Kontroll av svaret: med $a = \\dfrac{7}{4}$ blir rötterna $x = -\\dfrac{7}{4} \\pm \\dfrac{\\sqrt{15}}{4}\\,i$, och $|x|^2 = \\dfrac{49}{16} + \\dfrac{15}{16} = \\dfrac{64}{16} = 4$. Det stämmer.
+
+**Svar:** $a = \\dfrac{7}{4} = 1{,}75$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $z^2 - (3 + i)z + 4 + 3i = 0$. Svara på formen $a + bi$.`,
+            solution: `*pq*-formeln gäller även med komplexa koefficienter. Här är $p = -(3 + i)$ och $q = 4 + 3i$, så
+
+$$
+z = \\frac{3 + i}{2} \\pm \\sqrt{\\left(\\frac{3 + i}{2}\\right)^2 - (4 + 3i)}
+$$
+
+Vi räknar ut talet under rottecknet. Först kvadraten:
+
+$$
+\\left(\\frac{3 + i}{2}\\right)^2 = \\frac{9 + 6i + i^2}{4} = \\frac{8 + 6i}{4} = 2 + \\frac{3}{2}i
+$$
+
+Sedan diskriminanten:
+
+$$
+2 + \\frac{3}{2}i - 4 - 3i = -2 - \\frac{3}{2}i
+$$
+
+Diskriminanten är inte reell, så vi måste själva bestämma ett tal $w = x + yi$ (med $x$ och $y$ reella) sådant att $w^2 = -2 - \\dfrac{3}{2}i$. Eftersom $w^2 = x^2 - y^2 + 2xyi$ ger jämförelse av real- och imaginärdel
+
+$$
+\\begin{cases}
+x^2 - y^2 = -2 & (1)\\\\
+2xy = -\\dfrac{3}{2} & (2)
+\\end{cases}
+$$
+
+Dessutom är $|w|^2 = |w^2|$, vilket ger en tredje ekvation:
+
+$$
+x^2 + y^2 = \\sqrt{(-2)^2 + \\left(\\frac{3}{2}\\right)^2} = \\sqrt{4 + \\frac{9}{4}} = \\sqrt{\\frac{25}{4}} = \\frac{5}{2} \\tag{3}
+$$
+
+Vi adderar (1) och (3):
+
+$$
+\\begin{aligned}
+2x^2 &= -2 + \\frac{5}{2} = \\frac{1}{2}\\\\
+x^2 &= \\frac{1}{4}\\\\
+x &= \\pm\\frac{1}{2}
+\\end{aligned}
+$$
+
+Ur (2), $2xy = -\\dfrac{3}{2}$, ska $x$ och $y$ ha olika tecken. Med $x = \\dfrac{1}{2}$ fås $y = -\\dfrac{3}{2}$, så
+
+$$
+w = \\frac{1}{2} - \\frac{3}{2}i
+$$
+
+(Med $x = -\\dfrac{1}{2}$ fås $-w$, som bara byter plats på $+$ och $-$ i formeln.) Insättning i *pq*-formeln:
+
+$$
+z = \\frac{3}{2} + \\frac{1}{2}i \\pm \\left(\\frac{1}{2} - \\frac{3}{2}i\\right)
+$$
+
+Plustecknet ger $z_1 = 2 - i$ och minustecknet ger $z_2 = 1 + 2i$.
+
+Kontroll med $z_1 = 2 - i$:
+
+$$
+\\begin{aligned}
+(2 - i)^2 - (3 + i)(2 - i) + 4 + 3i &= (3 - 4i) - (6 - 3i + 2i - i^2) + 4 + 3i\\\\
+&= 3 - 4i - (7 - i) + 4 + 3i\\\\
+&= 0
+\\end{aligned}
+$$
+
+Rötterna är inte varandras konjugat, vilket är väntat eftersom koefficienterna inte är reella.
+
+**Svar:** $z = 2 - i$ eller $z = 1 + 2i$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^2 + px + q = 0$ har reella koefficienter. Dess två rötter och origo ligger i hörnen på en liksidig triangel i det komplexa talplanet, och triangelns sida är $4$. Bestäm alla möjliga värden på $p$ och $q$.`,
+            answer: { value: 16, unit: '', tol: 0.01 },
+            delsvar: [
+                { values: [6.93, -6.93], unit: '', tol: 0.01, etikett: '$p \\approx$' },
+                { value: 16, unit: '', tol: 0.01, etikett: '$q =$' },
+            ],
+            solution: `**Rötterna är icke-reella.** Om rötterna vore reella låg båda på den reella axeln, liksom origo, och tre punkter på en linje bildar ingen triangel. Rötterna är alltså icke-reella, och eftersom koefficienterna är reella är de varandras konjugat:
+
+$$
+z_1 = a + bi, \\qquad z_2 = a - bi, \\qquad b > 0
+$$
+
+**Sidan mellan rötterna.** Rötterna ligger rakt ovanför varandra, så avståndet mellan dem är skillnaden i imaginärdel:
+
+$$
+\\begin{aligned}
+2b &= 4\\\\
+b &= 2
+\\end{aligned}
+$$
+
+**Sidan från origo.** Avståndet från origo till $z_1$ är $|z_1|$, som också ska vara $4$:
+
+$$
+\\begin{aligned}
+\\sqrt{a^2 + b^2} &= 4\\\\
+a^2 + 2^2 &= 16\\\\
+a^2 &= 12\\\\
+a &= \\pm\\sqrt{12} = \\pm 2\\sqrt{3}
+\\end{aligned}
+$$
+
+Avståndet till $z_2$ blir lika stort, eftersom konjugatet har samma absolutbelopp. Båda tecknen ger alltså en liksidig triangel, en till höger och en till vänster om den imaginära axeln.
+
+**Ekvationen.** Med rötterna $a \\pm 2i$ blir ekvationen
+
+$$
+\\begin{aligned}
+\\bigl((x - a) - 2i\\bigr)\\bigl((x - a) + 2i\\bigr) &= 0\\\\
+(x - a)^2 - (2i)^2 &= 0\\\\
+x^2 - 2ax + a^2 + 4 &= 0
+\\end{aligned}
+$$
+
+Vi jämför med $x^2 + px + q = 0$ och sätter in $a^2 = 12$:
+
+$$
+p = -2a = \\mp 4\\sqrt{3}, \\qquad q = a^2 + 4 = 12 + 4 = 16
+$$
+
+Numeriskt är $4\\sqrt{3} \\approx 6{,}93$.
+
+Kontroll med $a = 2\\sqrt{3}$: ekvationen $x^2 - 4\\sqrt{3}\\,x + 16 = 0$ ger $x = 2\\sqrt{3} \\pm \\sqrt{12 - 16} = 2\\sqrt{3} \\pm 2i$, och $|x| = \\sqrt{12 + 4} = 4$. Det stämmer.
+
+**Svar:** $q = 16$ och $p = 4\\sqrt{3} \\approx 6{,}93$ eller $p = -4\\sqrt{3} \\approx -6{,}93$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar grafen till $y = x^2 + px + q$. Minimipunkten är markerad.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 332" width="286" height="485" style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif" role="img" aria-label="Grafen till en parabel i ett rutnät. Parabeln öppnar sig uppåt, skär inte x-axeln, och dess minimipunkt är markerad med en prick."><line x1="10" y1="322" x2="10" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="30" y1="322" x2="30" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="50" y1="322" x2="50" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="70" y1="322" x2="70" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="90" y1="322" x2="90" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="110" y1="322" x2="110" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="130" y1="322" x2="130" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="150" y1="322" x2="150" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="170" y1="322" x2="170" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="322" x2="170" y2="322" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="302" x2="170" y2="302" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="282" x2="170" y2="282" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="262" x2="170" y2="262" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="242" x2="170" y2="242" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="222" x2="170" y2="222" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="202" x2="170" y2="202" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="182" x2="170" y2="182" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="162" x2="170" y2="162" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="142" x2="170" y2="142" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="122" x2="170" y2="122" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="102" x2="170" y2="102" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="82" x2="170" y2="82" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="62" x2="170" y2="62" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="42" x2="170" y2="42" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="22" x2="170" y2="22" stroke="#d9d2c3" stroke-width="1"/><line x1="10" y1="302" x2="180" y2="302" stroke="#0f1620" stroke-width="1.4"/><polygon points="188,302 179,298 179,306" fill="#0f1620"/><line x1="30" y1="322" x2="30" y2="12" stroke="#0f1620" stroke-width="1.4"/><polygon points="30,4 26,13 34,13" fill="#0f1620"/><text x="188" y="318" font-size="13" font-style="italic" text-anchor="end" fill="#0f1620">x</text><text x="38" y="14" font-size="13" font-style="italic" fill="#0f1620">y</text><line x1="50" y1="299" x2="50" y2="305" stroke="#0f1620" stroke-width="1.2"/><text x="50" y="316" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="70" y1="299" x2="70" y2="305" stroke="#0f1620" stroke-width="1.2"/><text x="70" y="316" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="90" y1="299" x2="90" y2="305" stroke="#0f1620" stroke-width="1.2"/><text x="90" y="316" font-size="11" text-anchor="middle" fill="#0f1620">3</text><line x1="110" y1="299" x2="110" y2="305" stroke="#0f1620" stroke-width="1.2"/><text x="110" y="316" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="130" y1="299" x2="130" y2="305" stroke="#0f1620" stroke-width="1.2"/><text x="130" y="316" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="150" y1="299" x2="150" y2="305" stroke="#0f1620" stroke-width="1.2"/><text x="150" y="316" font-size="11" text-anchor="middle" fill="#0f1620">6</text><line x1="27" y1="262" x2="33" y2="262" stroke="#0f1620" stroke-width="1.2"/><text x="25" y="266" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="27" y1="222" x2="33" y2="222" stroke="#0f1620" stroke-width="1.2"/><text x="25" y="226" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="27" y1="182" x2="33" y2="182" stroke="#0f1620" stroke-width="1.2"/><text x="25" y="186" font-size="11" text-anchor="end" fill="#0f1620">6</text><line x1="27" y1="142" x2="33" y2="142" stroke="#0f1620" stroke-width="1.2"/><text x="25" y="146" font-size="11" text-anchor="end" fill="#0f1620">8</text><line x1="27" y1="102" x2="33" y2="102" stroke="#0f1620" stroke-width="1.2"/><text x="25" y="106" font-size="11" text-anchor="end" fill="#0f1620">10</text><line x1="27" y1="62" x2="33" y2="62" stroke="#0f1620" stroke-width="1.2"/><text x="25" y="66" font-size="11" text-anchor="end" fill="#0f1620">12</text><polyline points="27.4,26 28.2,30.9 29,35.7 29.7,40.4 30.5,45.1 31.3,49.7 32.1,54.3 32.9,58.8 33.7,63.2 34.4,67.6 35.2,71.9 36,76.2 36.8,80.4 37.6,84.5 38.3,88.6 39.1,92.6 39.9,96.6 40.7,100.4 41.5,104.3 42.3,108 43,111.8 43.8,115.4 44.6,119 45.4,122.5 46.2,126 47,129.4 47.7,132.7 48.5,136 49.3,139.2 50.1,142.3 50.9,145.4 51.7,148.5 52.4,151.4 53.2,154.3 54,157.2 54.8,160 55.6,162.7 56.3,165.4 57.1,168 57.9,170.5 58.7,173 59.5,175.4 60.3,177.8 61,180.1 61.8,182.3 62.6,184.5 63.4,186.6 64.2,188.6 65,190.6 65.7,192.6 66.5,194.4 67.3,196.2 68.1,198 68.9,199.7 69.7,201.3 70.4,202.9 71.2,204.4 72,205.8 72.8,207.2 73.6,208.5 74.3,209.8 75.1,210.9 75.9,212.1 76.7,213.1 77.5,214.2 78.3,215.1 79,216 79.8,216.8 80.6,217.6 81.4,218.3 82.2,218.9 83,219.5 83.7,220 84.5,220.5 85.3,220.9 86.1,221.2 86.9,221.5 87.7,221.7 88.4,221.9 89.2,222 90,222 90.8,222 91.6,221.9 92.3,221.7 93.1,221.5 93.9,221.2 94.7,220.9 95.5,220.5 96.3,220 97,219.5 97.8,218.9 98.6,218.3 99.4,217.6 100.2,216.8 101,216 101.7,215.1 102.5,214.2 103.3,213.1 104.1,212.1 104.9,210.9 105.7,209.8 106.4,208.5 107.2,207.2 108,205.8 108.8,204.4 109.6,202.9 110.3,201.3 111.1,199.7 111.9,198 112.7,196.2 113.5,194.4 114.3,192.6 115,190.6 115.8,188.6 116.6,186.6 117.4,184.5 118.2,182.3 119,180.1 119.7,177.8 120.5,175.4 121.3,173 122.1,170.5 122.9,168 123.7,165.4 124.4,162.7 125.2,160 126,157.2 126.8,154.3 127.6,151.4 128.3,148.5 129.1,145.4 129.9,142.3 130.7,139.2 131.5,136 132.3,132.7 133,129.4 133.8,126 134.6,122.5 135.4,119 136.2,115.4 137,111.8 137.7,108 138.5,104.3 139.3,100.4 140.1,96.6 140.9,92.6 141.7,88.6 142.4,84.5 143.2,80.4 144,76.2 144.8,71.9 145.6,67.6 146.3,63.2 147.1,58.8 147.9,54.3 148.7,49.7 149.5,45.1 150.3,40.4 151,35.7 151.8,30.9 152.6,26" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="90" cy="222" r="3.6" fill="#0f1620"/></svg>
+
+a) Lös ekvationen $x^2 + px + q = 0$.<br>b) Visa att om grafen till $y = x^2 + px + q$ har minimipunkten $(a,\\ b)$ med $b > 0$, så har ekvationen $x^2 + px + q = 0$ rötterna $x = a \\pm i\\sqrt{b}$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** I figuren läser vi av minimipunkten $(3,\\ 4)$. En andragradsfunktion med koefficienten $1$ framför $x^2$ och minimipunkten $(3,\\ 4)$ kan skrivas
+
+$$
+y = (x - 3)^2 + 4
+$$
+
+eftersom kvadraten är som minst, $0$, när $x = 3$, och då är $y = 4$. Utvecklat:
+
+$$
+y = x^2 - 6x + 9 + 4 = x^2 - 6x + 13
+$$
+
+Vi löser $x^2 - 6x + 13 = 0$ med *pq*-formeln, $p = -6$ och $q = 13$:
+
+$$
+\\begin{aligned}
+x &= 3 \\pm \\sqrt{3^2 - 13}\\\\
+x &= 3 \\pm \\sqrt{-4}\\\\
+x &= 3 \\pm 2i
+\\end{aligned}
+$$
+
+Det är rimligt att rötterna inte är reella: grafen skär aldrig $x$-axeln.
+
+**Svar:** $x = 3 \\pm 2i$
+
+**b)** På samma sätt som i a) kan funktionen skrivas
+
+$$
+y = (x - a)^2 + b
+$$
+
+eftersom koefficienten framför $x^2$ är $1$ och minimipunkten är $(a,\\ b)$. Ekvationen $x^2 + px + q = 0$ är alltså samma ekvation som
+
+$$
+(x - a)^2 + b = 0
+$$
+
+Vi subtraherar $b$ från båda led:
+
+$$
+(x - a)^2 + b \\mathbin{\\boldsymbol{-}} \\boldsymbol{b} = 0 \\mathbin{\\boldsymbol{-}} \\boldsymbol{b}
+$$
+
+$$
+(x - a)^2 = -b
+$$
+
+Eftersom $b > 0$ är högerledet negativt, och roten ur båda led ger
+
+$$
+\\begin{aligned}
+x - a &= \\pm\\sqrt{-b}\\\\
+x - a &= \\pm i\\sqrt{b}\\\\
+x &= a \\pm i\\sqrt{b}
+\\end{aligned}
+$$
+
+där vi använt att $\\sqrt{-b} = \\sqrt{b} \\cdot \\sqrt{-1} = i\\sqrt{b}$ när $b > 0$. Därmed är påståendet visat. Med $a = 3$ och $b = 4$ ger formeln $x = 3 \\pm 2i$, samma som i a).
+
+Realdelen hos rötterna är alltså minimipunktens $x$-koordinat, och imaginärdelen är roten ur hur högt minimipunkten ligger ovanför $x$-axeln.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^2 + px + q = 0$ har reella koefficienter. En av dess rötter är ett icke-reellt tal $z$ som uppfyller $z^2 = \\bar{z}$, där $\\bar{z}$ är konjugatet till $z$. Bestäm $p$ och $q$.`,
+            delsvar: [
+                { value: 1, unit: '', tol: 0.01, etikett: '$p =$' },
+                { value: 1, unit: '', tol: 0.01, etikett: '$q =$' },
+            ],
+            solution: `Vi bestämmer först roten $z$. Skriv $z = a + bi$ med $a$ och $b$ reella. Eftersom $z$ inte är reellt är $b \\neq 0$.
+
+Vänsterledet är $z^2 = a^2 + 2abi + b^2i^2 = a^2 - b^2 + 2abi$ och högerledet är $\\bar{z} = a - bi$. Två komplexa tal är lika precis när både realdelarna och imaginärdelarna är lika:
+
+$$
+\\begin{cases}
+a^2 - b^2 = a & (1)\\\\
+2ab = -b & (2)
+\\end{cases}
+$$
+
+Ekvation (2) kan vi dividera med $b$, eftersom $b \\neq 0$:
+
+$$
+\\begin{aligned}
+2a &= -1\\\\
+a &= -\\frac{1}{2}
+\\end{aligned}
+$$
+
+(Med $b = 0$ hade (2) varit uppfylld för alla $a$, men då är $z$ reellt, och det är uteslutet.)
+
+Detta i ekvation (1), $a^2 - b^2 = a$, ger
+
+$$
+\\begin{aligned}
+\\frac{1}{4} - b^2 &= -\\frac{1}{2}\\\\
+b^2 &= \\frac{3}{4}\\\\
+b &= \\pm\\frac{\\sqrt{3}}{2}
+\\end{aligned}
+$$
+
+Roten är alltså $z = -\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i$ eller $z = -\\dfrac{1}{2} - \\dfrac{\\sqrt{3}}{2}i$.
+
+Koefficienterna är reella, så den andra roten är konjugatet till $z$. Oavsett tecken är rötterna därför $-\\dfrac{1}{2} \\pm \\dfrac{\\sqrt{3}}{2}i$. Vi skriver ekvationen med sina rötter och använder konjugatregeln:
+
+$$
+\\begin{aligned}
+\\left(\\left(x + \\frac{1}{2}\\right) - \\frac{\\sqrt{3}}{2}i\\right)\\left(\\left(x + \\frac{1}{2}\\right) + \\frac{\\sqrt{3}}{2}i\\right) &= 0\\\\
+\\left(x + \\frac{1}{2}\\right)^2 - \\left(\\frac{\\sqrt{3}}{2}i\\right)^2 &= 0\\\\
+x^2 + x + \\frac{1}{4} + \\frac{3}{4} &= 0\\\\
+x^2 + x + 1 &= 0
+\\end{aligned}
+$$
+
+Kontroll med $z = -\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i$:
+
+$$
+z^2 = \\frac{1}{4} - \\frac{\\sqrt{3}}{2}i + \\frac{3}{4}i^2 = -\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i = \\bar{z}
+$$
+
+Det stämmer.
+
+**Svar:** $p = 1$ och $q = 1$`,
+        },
+        {
+            level: 3,
+            question: `Talet $c$ är reellt. Ekvationen $z^2 + 2iz + c = 0$ är given.<br>a) Bestäm alla värden på $c$ för vilka båda rötterna ligger på den imaginära axeln.<br>b) Bestäm alla värden på $c$ för vilka rötterna har samma imaginärdel.`,
+            delsvar: [
+                { del: 'a', olikhet: 'c >= -1', etikett: '$c$' },
+                { del: 'b', olikhet: 'c <= -1', etikett: '$c$' },
+            ],
+            solution: `*pq*-formeln gäller även när $p$ är komplext. Här är $p = 2i$ och $q = c$, så $\\dfrac{p}{2} = i$:
+
+$$
+\\begin{aligned}
+z &= -i \\pm \\sqrt{i^2 - c}\\\\
+z &= -i \\pm \\sqrt{-1 - c}
+\\end{aligned}
+$$
+
+Koefficienten $2i$ är inte reell, så rötterna behöver inte vara varandras konjugat. Vilken sorts tal roten $\\sqrt{-1 - c}$ blir beror på tecknet hos $-1 - c$, och vi delar därför upp i tre fall.
+
+*Fall 1: $c < -1$.* Då är $-1 - c > 0$, och $r = \\sqrt{-1 - c}$ är ett positivt reellt tal. Rötterna blir
+
+$$
+z = r - i \\qquad \\text{och} \\qquad z = -r - i
+$$
+
+Båda har imaginärdelen $-1$, men realdelarna $r$ och $-r$ är inte noll. Rötterna ligger alltså på linjen där imaginärdelen är $-1$, inte på den imaginära axeln.
+
+*Fall 2: $c = -1$.* Då är $\\sqrt{-1 - c} = 0$, och ekvationen har dubbelroten $z = -i$. Den ligger på den imaginära axeln, och båda rötterna har förstås samma imaginärdel.
+
+*Fall 3: $c > -1$.* Då är $-1 - c < 0$, och $\\sqrt{-1 - c} = i\\sqrt{1 + c}$ där $\\sqrt{1 + c} > 0$. Rötterna blir
+
+$$
+z = -i \\pm i\\sqrt{1 + c} = \\left(-1 \\pm \\sqrt{1 + c}\\right)i
+$$
+
+Båda har realdelen $0$ och ligger alltså på den imaginära axeln. Imaginärdelarna $-1 + \\sqrt{1 + c}$ och $-1 - \\sqrt{1 + c}$ är olika, eftersom $\\sqrt{1 + c} > 0$. (För $c = 0$ blir den ena roten $0$, som också ligger på den imaginära axeln.)
+
+**a)** Båda rötterna ligger på den imaginära axeln i fall 2 och 3.
+
+**Svar:** $c \\geq -1$
+
+**b)** Rötterna har samma imaginärdel i fall 1 och 2.
+
+**Svar:** $c \\leq -1$`,
         },
     ],
 'ma4-4.4': [
@@ -224388,7 +231814,7 @@ Det ger $x_2 = 2$ och $x_3 = 5$. Den största roten är $5$.
 **Svar:** $x = 5$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En tredjegradsekvation har roten $x = 2$. Polynomdivision med $(x - 2)$ ger andragradsfaktorn $x^2 + 6x + 5$. Vilka är ekvationens övriga rötter?`,
             choices: [
                 `$x = -2$ och $x = -3$`,
@@ -224409,10 +231835,10 @@ vilket ger $x = -1$ och $x = -5$.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ekvationen $x^3 - x^2 + x - 1 = 0$ har den reella roten $x = 1$. Bestäm ekvationens övriga (komplexa) rötter.`,
             choices: [
-                `Inga övriga rötter — endast $x = 1$`,
+                `Inga övriga rötter, endast $x = 1$`,
                 `$x = 1$ och $x = -1$`,
                 `$x = i$ och $x = -i$`,
                 `$x = i$ (dubbelrot)`,
@@ -224443,6 +231869,908 @@ $$
 De icke-reella rötterna bildar ett konjugerat par.
 
 **Svar:** $x = i$ och $x = -i$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $(2x - 5)(x + 1)(x - 4) = 0$.`,
+            delsvar: [
+                { values: [2.5, -1, 4], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Vänsterledet är redan en produkt, och en produkt är $0$ om minst en av faktorerna är $0$. Nollproduktmetoden ger en ekvation per faktor:
+
+$$
+2x - 5 = 0 \\iff 2x = 5 \\iff x = \\frac{5}{2} = 2{,}5
+$$
+
+$$
+x + 1 = 0 \\iff x = -1 \\qquad\\qquad x - 4 = 0 \\iff x = 4
+$$
+
+Ekvationen är av tredje grad, eftersom $2x \\cdot x \\cdot x = 2x^3$, och har därför högst tre rötter. Vi har hittat alla.
+
+**Svar:** $x_1 = 2{,}5$, $x_2 = -1$ och $x_3 = 4$`,
+        },
+        {
+            level: 1,
+            question: `Vilket av talen är ett nollställe till polynomet $p(x) = x^3 + 2x^2 - 5x - 6$?`,
+            choices: [
+                `$x = 1$`,
+                `$x = -2$`,
+                `$x = -1$`,
+                `$x = 3$`,
+            ],
+            correct: 2,
+            solution: `Ett nollställe är ett värde på $x$ som ger $p(x) = 0$. Vi sätter in alternativen ett i taget:
+
+$$
+p(1) = 1 + 2 - 5 - 6 = -8
+$$
+
+$$
+p(-2) = -8 + 8 + 10 - 6 = 4
+$$
+
+$$
+p(-1) = -1 + 2 + 5 - 6 = 0
+$$
+
+$$
+p(3) = 27 + 18 - 15 - 6 = 24
+$$
+
+Bara $x = -1$ ger $p(x) = 0$. Enligt faktorsatsen är då $(x + 1)$ en faktor i $p(x)$.
+
+**Svar:** $x = -1$`,
+        },
+        {
+            level: 1,
+            question: `Dividera $x^3 + x^2 - 4x - 4$ med $x + 1$ och skriv polynomet som en produkt av $(x + 1)$ och kvoten.`,
+            solution: `Polynomet skrivs med ett streck ovanför och nämnaren $x + 1$ i trappsteget till höger. Kvoten byggs upp term för term ovanför strecket:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 - 4 \\\\
+\\phantom{-\\,(}\\overline{x^3 + x^2 - 4x - 4\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x + 1\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 + x^2)}\\phantom{x^3 + x^2 - 4x - 4}} \\\\
+\\phantom{-\\,(x^3 {}+{} x^2}\\:{-}4x - 4 \\\\
+\\phantom{-\\,(x^3 {}+{} x^2}\\:\\mkern-24mu{-}\\,\\underline{({-}4x - 4)} \\\\
+\\phantom{-\\,(x^3 {}+{} x^2}\\:\\phantom{{-}4x {}-{}}0
+\\end{array}
+$$
+
+Först ger $x^3 : x = x^2$, som skrivs i kvoten. Produkten $x^2(x + 1) = x^3 + x^2$ dras bort, och då försvinner även $x^2$-termen, så $-4x - 4$ blir kvar. Sedan ger $-4x : x = -4$, och när $-4(x + 1) = -4x - 4$ dras bort blir resten $0$. Kvoten är $x^2 - 4$.
+
+Kontroll: $(x + 1)(x^2 - 4) = x^3 - 4x + x^2 - 4 = x^3 + x^2 - 4x - 4$.
+
+**Svar:** $x^3 + x^2 - 4x - 4 = (x + 1)(x^2 - 4)$`,
+        },
+        {
+            level: 1,
+            question: `Ett tredjegradspolynom $p(x)$ har nollställena $x = -2$, $x = 1$ och $x = 4$, och koefficienten framför $x^3$ är $1$.<br>a) Skriv $p(x)$ i faktoriserad form.<br>b) Beräkna $p(0)$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 8, unit: '', tol: 0.01, etikett: '$p(0) =$' },
+            ],
+            solution: `**a)** Enligt faktorsatsen ger varje nollställe $x = a$ en faktor $(x - a)$:
+
+$$
+x = -2:\\ (x - (-2)) = (x + 2) \\qquad x = 1:\\ (x - 1) \\qquad x = 4:\\ (x - 4)
+$$
+
+Produkten av de tre faktorerna börjar med $x \\cdot x \\cdot x = x^3$, alltså med koefficienten $1$ framför $x^3$. Då behövs ingen konstant faktor framför.
+
+**Svar:** $p(x) = (x + 2)(x - 1)(x - 4)$
+
+**b)** Vi sätter in $x = 0$ i den faktoriserade formen:
+
+$$
+p(0) = (0 + 2)(0 - 1)(0 - 4) = 2 \\cdot (-1) \\cdot (-4) = 8
+$$
+
+**Svar:** $p(0) = 8$`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $x^3 + x^2 - 14x - 24 = 0$ har roten $x = -3$. Lös ekvationen fullständigt.`,
+            delsvar: [
+                { values: [-3, -2, 4], unit: '', etikett: '$x =$' },
+            ],
+            solution: `Eftersom $x = -3$ är en rot är $(x - (-3)) = (x + 3)$ en faktor enligt faktorsatsen. Vi dividerar med $x + 3$:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 - 2x - 8 \\\\
+\\phantom{-\\,(}\\overline{x^3 + x^2 - 14x - 24\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x + 3\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 + 3x^2)}\\phantom{x^3 + x^2 - 14x - 24}} \\\\
+\\phantom{-\\,(x^3}\\:{-}2x^2 - 14x - 24 \\\\
+\\phantom{-\\,(x^3}\\:\\mkern-24mu{-}\\,\\underline{(\\mathrlap{{-}2x^2 - 6x)}\\phantom{{-}2x^2 - 14x - 24}} \\\\
+\\phantom{-\\,(x^3 {}+{} x^2}\\:{-}8x - 24 \\\\
+\\phantom{-\\,(x^3 {}+{} x^2}\\:\\mkern-24mu{-}\\,\\underline{({-}8x - 24)} \\\\
+\\phantom{-\\,(x^3 {}+{} x^2}\\:\\phantom{{-}8x {}-{} 2}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$, och när $x^2(x + 3) = x^3 + 3x^2$ dras bort blir $-2x^2 - 14x - 24$ kvar, eftersom $x^2 - 3x^2 = -2x^2$. Sedan ger $-2x^2 : x = -2x$, och när $-2x(x + 3) = -2x^2 - 6x$ dras bort blir $-8x - 24$ kvar. Till sist ger $-8x : x = -8$, och $-8(x + 3) = -8x - 24$ ger resten $0$. Ekvationen kan alltså skrivas
+
+$$
+(x + 3)(x^2 - 2x - 8) = 0
+$$
+
+Faktorn $x + 3$ ger den kända roten. Andragradsfaktorn ger
+
+$$
+x^2 - 2x - 8 = 0 \\iff x = 1 \\pm \\sqrt{1^2 + 8} = 1 \\pm \\sqrt{9} = 1 \\pm 3
+$$
+
+alltså $x = 1 + 3 = 4$ och $x = 1 - 3 = -2$.
+
+Kontroll av $x = 4$: $\\;4^3 + 4^2 - 14 \\cdot 4 - 24 = 64 + 16 - 56 - 24 = 0$.
+
+**Svar:** $x_1 = -3$, $x_2 = -2$ och $x_3 = 4$`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $x^4 + 4x^3 + 12x^2 - 4x - 13 = 0$ har rötterna $x = 1$ och $x = -1$. Bestäm ekvationens övriga rötter.`,
+            solution: `Enligt faktorsatsen är både $(x - 1)$ och $(x + 1)$ faktorer, och därmed också deras produkt
+
+$$
+(x - 1)(x + 1) = x^2 - 1
+$$
+
+Vi dividerar polynomet med $x^2 - 1$ på en gång. Nämnaren saknar $x$-term, så produkterna får en lucka där $x^3$- och $x$-termerna står:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 + 4x + 13 \\\\
+\\phantom{-\\,(}\\overline{x^4 + 4x^3 + 12x^2 - 4x - 13\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x^2 - 1\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^4 \\phantom{{}+ 4x^3} - x^2)}\\phantom{x^4 + 4x^3 + 12x^2 - 4x - 13}} \\\\
+\\phantom{-\\,(x^4 {}+{}}4x^3 + 13x^2 - 4x - 13 \\\\
+\\phantom{-\\,(x^4 {}+{}}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{4x^3 \\phantom{{}+ 13x^2} - 4x)}\\phantom{4x^3 + 13x^2 - 4x - 13}} \\\\
+\\phantom{-\\,(x^4 {}+{} 4x^3 {}+{}}13x^2 \\phantom{{}- 4x} - 13 \\\\
+\\phantom{-\\,(x^4 {}+{} 4x^3 {}+{}}\\mkern-24mu{-}\\,\\underline{(13x^2 \\phantom{{}- 4x} - 13)} \\\\
+\\phantom{-\\,(x^4 {}+{} 4x^3 {}+{} 13x^2 {}-{} 4x {}-{} 1}0
+\\end{array}
+$$
+
+Först ger $x^4 : x^2 = x^2$, och $x^2(x^2 - 1) = x^4 - x^2$ dras bort. Då blir $12x^2 - (-x^2) = 13x^2$, så $4x^3 + 13x^2 - 4x - 13$ blir kvar. Sedan ger $4x^3 : x^2 = 4x$, och när $4x(x^2 - 1) = 4x^3 - 4x$ dras bort blir $13x^2 - 13$ kvar. Till sist ger $13x^2 : x^2 = 13$, och $13(x^2 - 1) = 13x^2 - 13$ ger resten $0$. Ekvationen kan skrivas
+
+$$
+(x^2 - 1)(x^2 + 4x + 13) = 0
+$$
+
+De övriga rötterna fås ur andragradsfaktorn:
+
+$$
+x^2 + 4x + 13 = 0 \\iff x = -2 \\pm \\sqrt{2^2 - 13} = -2 \\pm \\sqrt{-9} = -2 \\pm 3i
+$$
+
+Polynomet har reella koefficienter, så de icke-reella rötterna bildar ett konjugerat par, precis som här.
+
+**Svar:** $x = -2 + 3i$ och $x = -2 - 3i$`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $x^3 - 3x^2 + 4x - 12 = 0$ har en rot som är ett heltal. Bestäm ekvationens samtliga rötter.`,
+            solution: `**Hitta heltalsroten.** Om heltalet $x$ är en rot gäller $x^3 - 3x^2 + 4x = 12$, alltså $x(x^2 - 3x + 4) = 12$. Både $x$ och parentesen är då heltal, så $x$ måste vara en delare till $12$. Vi prövar de minsta delarna:
+
+$$
+p(1) = 1 - 3 + 4 - 12 = -10 \\qquad p(2) = 8 - 12 + 8 - 12 = -8 \\qquad p(3) = 27 - 27 + 12 - 12 = 0
+$$
+
+Roten är $x = 3$, så $(x - 3)$ är en faktor enligt faktorsatsen.
+
+**Polynomdivision.** Vi dividerar med $x - 3$:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 + 4 \\\\
+\\phantom{-\\,(}\\overline{x^3 - 3x^2 + 4x - 12\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x - 3\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - 3x^2)}\\phantom{x^3 - 3x^2 + 4x - 12}} \\\\
+\\phantom{-\\,(x^3 {}-{} 3x^2 {}+{}}4x - 12 \\\\
+\\phantom{-\\,(x^3 {}-{} 3x^2 {}+{}}\\mkern-24mu{-}\\,\\underline{(4x - 12)} \\\\
+\\phantom{-\\,(x^3 {}-{} 3x^2 {}+{} 4x {}-{} 1}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$, och när $x^2(x - 3) = x^3 - 3x^2$ dras bort blir $4x - 12$ kvar. Sedan ger $4x : x = 4$, och $4(x - 3) = 4x - 12$ ger resten $0$. Ekvationen kan skrivas
+
+$$
+(x - 3)(x^2 + 4) = 0
+$$
+
+**Övriga rötter.** Andragradsfaktorn ger
+
+$$
+x^2 + 4 = 0 \\iff x^2 = -4 \\iff x = \\pm\\sqrt{-4} = \\pm 2i
+$$
+
+**Svar:** $x_1 = 3$, $x_2 = 2i$ och $x_3 = -2i$`,
+        },
+        {
+            level: 2,
+            question: `Polynomet $p(x) = x^3 + ax^2 + x - 6$, där $a$ är en konstant, har faktorn $(x - 1)$.<br>a) Bestäm $a$.<br>b) Lös ekvationen $p(x) = 0$.`,
+            delsvar: [
+                { del: 'a', value: 4, unit: '', tol: 0.01, etikett: '$a =$' },
+                { del: 'b', values: [1, -2, -3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Att $(x - 1)$ är en faktor betyder att $p(x) = (x - 1) \\cdot q(x)$. Då är $p(1) = 0 \\cdot q(1) = 0$, alltså är $x = 1$ ett nollställe:
+
+$$
+p(1) = 1^3 + a \\cdot 1^2 + 1 - 6 = a - 4
+$$
+
+$$
+a - 4 = 0 \\iff a = 4
+$$
+
+**Svar:** $a = 4$
+
+**b)** Med $a = 4$ är $p(x) = x^3 + 4x^2 + x - 6$. Vi dividerar med den kända faktorn $x - 1$:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 + 5x + 6 \\\\
+\\phantom{-\\,(}\\overline{x^3 + 4x^2 + x - 6\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x - 1\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - x^2)}\\phantom{x^3 + 4x^2 + x - 6}} \\\\
+\\phantom{-\\,(x^3 {}+{}}5x^2 + x - 6 \\\\
+\\phantom{-\\,(x^3 {}+{}}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{5x^2 - 5x)}\\phantom{5x^2 + x - 6}} \\\\
+\\phantom{-\\,(x^3 {}+{} 5x^2 {}+{}}6x - 6 \\\\
+\\phantom{-\\,(x^3 {}+{} 5x^2 {}+{}}\\mkern-24mu{-}\\,\\underline{(6x - 6)} \\\\
+\\phantom{-\\,(x^3 {}+{} 5x^2 {}+{} 6x {}-{}}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$, och när $x^3 - x^2$ dras bort blir $5x^2 + x - 6$ kvar. Sedan ger $5x^2 : x = 5x$, och när $5x^2 - 5x$ dras bort blir $6x - 6$ kvar. Till sist ger $6x : x = 6$ och resten $0$. Ekvationen kan skrivas $(x - 1)(x^2 + 5x + 6) = 0$, och andragradsfaktorn ger
+
+$$
+x = -\\frac{5}{2} \\pm \\sqrt{\\left(\\frac{5}{2}\\right)^2 - 6} = -\\frac{5}{2} \\pm \\sqrt{\\frac{25}{4} - \\frac{24}{4}} = -\\frac{5}{2} \\pm \\frac{1}{2}
+$$
+
+alltså $x = -\\dfrac{5}{2} + \\dfrac{1}{2} = -2$ och $x = -\\dfrac{5}{2} - \\dfrac{1}{2} = -3$.
+
+**Svar:** $x_1 = 1$, $x_2 = -2$ och $x_3 = -3$`,
+        },
+        {
+            level: 2,
+            question: `Ida dividerar polynomet $p(x) = x^3 - 2x^2 + 3x - 2$ med $(x - 2)$. Divisionen går inte jämnt upp, utan hon får resten $4$. Vilken slutsats är riktig?`,
+            choices: [
+                `$x = 2$ är en rot till ekvationen $p(x) = 0$`,
+                `$(x - 2)$ är inte en faktor i $p(x)$`,
+                `Ekvationen $p(x) = 0$ saknar reella rötter`,
+                `Ida har räknat fel, resten blir alltid $0$`,
+            ],
+            correct: 1,
+            solution: `Om $(x - 2)$ vore en faktor skulle $p(x) = (x - 2) \\cdot q(x)$, och då skulle divisionen gå jämnt upp med resten $0$. Resten är $4$, så $(x - 2)$ är inte en faktor. Vi kontrollerar genom insättning:
+
+$$
+p(2) = 8 - 8 + 6 - 2 = 4 \\neq 0
+$$
+
+Alltså är $x = 2$ ingen rot (enligt faktorsatsen hade den annars gett faktorn $(x - 2)$). Att ekvationen ändå har en reell rot syns av $p(1) = 1 - 2 + 3 - 2 = 0$. Resten blir $0$ bara när det man dividerar med är en faktor, så Ida behöver inte ha räknat fel.
+
+**Svar:** $(x - 2)$ är inte en faktor i $p(x)$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar grafen till $p(x) = x^3 - 5x + 2$.
+
+<svg viewBox="8 4 225 289.5" width="329" height="423" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till p av x lika med x upphöjt till tre minus 5x plus 2 för x mellan ungefär minus 2,8 och 2,6. Kurvan skär x-axeln på tre ställen."><line x1="32" y1="283.8" x2="32" y2="27.1" stroke="#c9d3df" stroke-width="0.6"/><line x1="62" y1="283.8" x2="62" y2="27.1" stroke="#c9d3df" stroke-width="0.6"/><line x1="92" y1="283.8" x2="92" y2="27.1" stroke="#c9d3df" stroke-width="0.6"/><line x1="122" y1="283.8" x2="122" y2="27.1" stroke="#c9d3df" stroke-width="0.6"/><line x1="152" y1="283.8" x2="152" y2="27.1" stroke="#c9d3df" stroke-width="0.6"/><line x1="182" y1="283.8" x2="182" y2="27.1" stroke="#c9d3df" stroke-width="0.6"/><line x1="212" y1="283.8" x2="212" y2="27.1" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="275.3" x2="216.5" y2="275.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="258.3" x2="216.5" y2="258.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="241.3" x2="216.5" y2="241.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="224.3" x2="216.5" y2="224.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="207.3" x2="216.5" y2="207.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="190.3" x2="216.5" y2="190.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="173.3" x2="216.5" y2="173.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="156.3" x2="216.5" y2="156.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="139.3" x2="216.5" y2="139.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="122.3" x2="216.5" y2="122.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="105.3" x2="216.5" y2="105.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="88.3" x2="216.5" y2="88.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="71.3" x2="216.5" y2="71.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="54.3" x2="216.5" y2="54.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="23" y1="37.3" x2="216.5" y2="37.3" stroke="#c9d3df" stroke-width="0.6"/><line x1="20" y1="173.3" x2="218" y2="173.3" stroke="#0f1620" stroke-width="1.3"/><polygon points="226,173.3 217,169.3 217,177.3" fill="#0f1620"/><line x1="122" y1="285.5" x2="122" y2="25" stroke="#0f1620" stroke-width="1.3"/><polygon points="122,17 118,26 126,26" fill="#0f1620"/><text x="225" y="165.3" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="131" y="28" font-size="13" fill="#0f1620"><tspan font-style="italic">y</tspan></text><line x1="32" y1="170.3" x2="32" y2="176.3" stroke="#0f1620" stroke-width="1"/><text x="32" y="189.3" font-size="12" text-anchor="middle" fill="#0f1620">−3</text><line x1="62" y1="170.3" x2="62" y2="176.3" stroke="#0f1620" stroke-width="1"/><text x="62" y="189.3" font-size="12" text-anchor="middle" fill="#0f1620">−2</text><line x1="92" y1="170.3" x2="92" y2="176.3" stroke="#0f1620" stroke-width="1"/><text x="92" y="189.3" font-size="12" text-anchor="middle" fill="#0f1620">−1</text><line x1="152" y1="170.3" x2="152" y2="176.3" stroke="#0f1620" stroke-width="1"/><text x="152" y="189.3" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="182" y1="170.3" x2="182" y2="176.3" stroke="#0f1620" stroke-width="1"/><text x="186" y="188.3" font-size="12" text-anchor="start" fill="#0f1620">2</text><line x1="212" y1="170.3" x2="212" y2="176.3" stroke="#0f1620" stroke-width="1"/><text x="216" y="188.3" font-size="12" text-anchor="start" fill="#0f1620">3</text><line x1="119" y1="275.3" x2="125" y2="275.3" stroke="#0f1620" stroke-width="1"/><text x="128" y="279.3" font-size="12" text-anchor="start" fill="#0f1620">−6</text><line x1="119" y1="241.3" x2="125" y2="241.3" stroke="#0f1620" stroke-width="1"/><text x="128" y="245.3" font-size="12" text-anchor="start" fill="#0f1620">−4</text><line x1="119" y1="207.3" x2="125" y2="207.3" stroke="#0f1620" stroke-width="1"/><text x="128" y="211.3" font-size="12" text-anchor="start" fill="#0f1620">−2</text><line x1="119" y1="139.3" x2="125" y2="139.3" stroke="#0f1620" stroke-width="1"/><line x1="119" y1="105.3" x2="125" y2="105.3" stroke="#0f1620" stroke-width="1"/><text x="128" y="109.3" font-size="12" text-anchor="start" fill="#0f1620">4</text><line x1="119" y1="71.3" x2="125" y2="71.3" stroke="#0f1620" stroke-width="1"/><text x="128" y="75.3" font-size="12" text-anchor="start" fill="#0f1620">6</text><line x1="119" y1="37.3" x2="125" y2="37.3" stroke="#0f1620" stroke-width="1"/><text x="128" y="41.3" font-size="12" text-anchor="start" fill="#0f1620">8</text><polyline points="38,274.5 38.3,271.3 38.6,268.2 38.9,265.2 39.2,262.1 39.5,259.1 39.8,256.1 40.1,253.1 40.4,250.2 40.7,247.3 41,244.4 41.3,241.6 41.6,238.7 41.9,235.9 42.2,233.2 42.5,230.4 42.8,227.7 43.1,225 43.4,222.3 43.7,219.7 44,217.1 44.3,214.5 44.6,211.9 44.9,209.4 45.2,206.9 45.5,204.4 45.8,202 46.1,199.6 46.4,197.2 46.7,194.8 47,192.4 47.3,190.1 47.6,187.8 47.9,185.5 48.2,183.3 48.5,181.1 48.8,178.9 49.1,176.7 49.4,174.5 49.7,172.4 50,170.3 50.3,168.2 50.6,166.2 50.9,164.2 51.2,162.2 51.5,160.2 51.8,158.2 52.1,156.3 52.4,154.4 52.7,152.5 53,150.6 53.3,148.8 53.6,147 53.9,145.2 54.2,143.4 54.5,141.7 54.8,140 55.1,138.3 55.4,136.6 55.7,134.9 56,133.3 56.3,131.7 56.6,130.1 56.9,128.6 57.2,127 57.5,125.5 57.8,124 58.1,122.5 58.4,121.1 58.7,119.6 59,118.2 59.3,116.8 59.6,115.5 59.9,114.1 60.2,112.8 60.5,111.5 60.8,110.2 61.1,109 61.4,107.7 61.7,106.5 62,105.3 62.3,104.1 62.6,103 62.9,101.8 63.2,100.7 63.5,99.6 63.8,98.5 64.1,97.5 64.4,96.4 64.7,95.4 65,94.4 65.3,93.4 65.6,92.5 65.9,91.5 66.2,90.6 66.5,89.7 66.8,88.8 67.1,87.9 67.4,87.1 67.7,86.3 68,85.4 68.3,84.7 68.6,83.9 68.9,83.1 69.2,82.4 69.5,81.7 69.8,81 70.1,80.3 70.4,79.6 70.7,79 71,78.3 71.3,77.7 71.6,77.1 71.9,76.5 72.2,76 72.5,75.4 72.8,74.9 73.1,74.4 73.4,73.9 73.7,73.4 74,72.9 74.3,72.5 74.6,72.1 74.9,71.6 75.2,71.2 75.5,70.9 75.8,70.5 76.1,70.1 76.4,69.8 76.7,69.5 77,69.2 77.3,68.9 77.6,68.6 77.9,68.4 78.2,68.1 78.5,67.9 78.8,67.7 79.1,67.5 79.4,67.3 79.7,67.1 80,66.9 80.3,66.8 80.6,66.7 80.9,66.6 81.2,66.5 81.5,66.4 81.8,66.3 82.1,66.2 82.4,66.2 82.7,66.2 83,66.1 83.3,66.1 83.6,66.2 83.9,66.2 84.2,66.2 84.5,66.3 84.8,66.3 85.1,66.4 85.4,66.5 85.7,66.6 86,66.7 86.3,66.8 86.6,66.9 86.9,67.1 87.2,67.2 87.5,67.4 87.8,67.6 88.1,67.8 88.4,68 88.7,68.2 89,68.4 89.3,68.7 89.6,68.9 89.9,69.2 90.2,69.4 90.5,69.7 90.8,70 91.1,70.3 91.4,70.6 91.7,71 92,71.3 92.3,71.6 92.6,72 92.9,72.4 93.2,72.7 93.5,73.1 93.8,73.5 94.1,73.9 94.4,74.3 94.7,74.8 95,75.2 95.3,75.6 95.6,76.1 95.9,76.5 96.2,77 96.5,77.5 96.8,78 97.1,78.5 97.4,79 97.7,79.5 98,80 98.3,80.5 98.6,81.1 98.9,81.6 99.2,82.2 99.5,82.7 99.8,83.3 100.1,83.9 100.4,84.4 100.7,85 101,85.6 101.3,86.2 101.6,86.8 101.9,87.5 102.2,88.1 102.5,88.7 102.8,89.4 103.1,90 103.4,90.7 103.7,91.3 104,92 104.3,92.6 104.6,93.3 104.9,94 105.2,94.7 105.5,95.4 105.8,96.1 106.1,96.8 106.4,97.5 106.7,98.2 107,98.9 107.3,99.7 107.6,100.4 107.9,101.1 108.2,101.9 108.5,102.6 108.8,103.3 109.1,104.1 109.4,104.9 109.7,105.6 110,106.4 110.3,107.2 110.6,107.9 110.9,108.7 111.2,109.5 111.5,110.3 111.8,111.1 112.1,111.9 112.4,112.7 112.7,113.5 113,114.3 113.3,115.1 113.6,115.9 113.9,116.7 114.2,117.5 114.5,118.3 114.8,119.1 115.1,120 115.4,120.8 115.7,121.6 116,122.4 116.3,123.3 116.6,124.1 116.9,124.9 117.2,125.8 117.5,126.6 117.8,127.4 118.1,128.3 118.4,129.1 118.7,130 119,130.8 119.3,131.7 119.6,132.5 119.9,133.4 120.2,134.2 120.5,135.1 120.8,135.9 121.1,136.8 121.4,137.6 121.7,138.5 122,139.3 122.3,140.1 122.6,141 122.9,141.8 123.2,142.7 123.5,143.5 123.8,144.4 124.1,145.2 124.4,146.1 124.7,146.9 125,147.8 125.3,148.6 125.6,149.5 125.9,150.3 126.2,151.2 126.5,152 126.8,152.8 127.1,153.7 127.4,154.5 127.7,155.3 128,156.2 128.3,157 128.6,157.8 128.9,158.6 129.2,159.5 129.5,160.3 129.8,161.1 130.1,161.9 130.4,162.7 130.7,163.5 131,164.3 131.3,165.1 131.6,165.9 131.9,166.7 132.2,167.5 132.5,168.3 132.8,169.1 133.1,169.9 133.4,170.7 133.7,171.4 134,172.2 134.3,173 134.6,173.7 134.9,174.5 135.2,175.3 135.5,176 135.8,176.7 136.1,177.5 136.4,178.2 136.7,178.9 137,179.7 137.3,180.4 137.6,181.1 137.9,181.8 138.2,182.5 138.5,183.2 138.8,183.9 139.1,184.6 139.4,185.3 139.7,186 140,186.6 140.3,187.3 140.6,187.9 140.9,188.6 141.2,189.2 141.5,189.9 141.8,190.5 142.1,191.1 142.4,191.8 142.7,192.4 143,193 143.3,193.6 143.6,194.2 143.9,194.7 144.2,195.3 144.5,195.9 144.8,196.4 145.1,197 145.4,197.5 145.7,198.1 146,198.6 146.3,199.1 146.6,199.6 146.9,200.1 147.2,200.6 147.5,201.1 147.8,201.6 148.1,202.1 148.4,202.5 148.7,203 149,203.4 149.3,203.8 149.6,204.3 149.9,204.7 150.2,205.1 150.5,205.5 150.8,205.9 151.1,206.2 151.4,206.6 151.7,207 152,207.3 152.3,207.6 152.6,208 152.9,208.3 153.2,208.6 153.5,208.9 153.8,209.2 154.1,209.4 154.4,209.7 154.7,209.9 155,210.2 155.3,210.4 155.6,210.6 155.9,210.8 156.2,211 156.5,211.2 156.8,211.4 157.1,211.5 157.4,211.7 157.7,211.8 158,211.9 158.3,212 158.6,212.1 158.9,212.2 159.2,212.3 159.5,212.3 159.8,212.4 160.1,212.4 160.4,212.4 160.7,212.5 161,212.5 161.3,212.4 161.6,212.4 161.9,212.4 162.2,212.3 162.5,212.2 162.8,212.1 163.1,212 163.4,211.9 163.7,211.8 164,211.7 164.3,211.5 164.6,211.3 164.9,211.1 165.2,210.9 165.5,210.7 165.8,210.5 166.1,210.2 166.4,210 166.7,209.7 167,209.4 167.3,209.1 167.6,208.8 167.9,208.5 168.2,208.1 168.5,207.7 168.8,207.4 169.1,207 169.4,206.5 169.7,206.1 170,205.7 170.3,205.2 170.6,204.7 170.9,204.2 171.2,203.7 171.5,203.2 171.8,202.6 172.1,202.1 172.4,201.5 172.7,200.9 173,200.3 173.3,199.6 173.6,199 173.9,198.3 174.2,197.6 174.5,196.9 174.8,196.2 175.1,195.5 175.4,194.7 175.7,193.9 176,193.2 176.3,192.3 176.6,191.5 176.9,190.7 177.2,189.8 177.5,188.9 177.8,188 178.1,187.1 178.4,186.1 178.7,185.2 179,184.2 179.3,183.2 179.6,182.2 179.9,181.1 180.2,180.1 180.5,179 180.8,177.9 181.1,176.8 181.4,175.6 181.7,174.5 182,173.3 182.3,172.1 182.6,170.9 182.9,169.6 183.2,168.4 183.5,167.1 183.8,165.8 184.1,164.5 184.4,163.1 184.7,161.8 185,160.4 185.3,159 185.6,157.5 185.9,156.1 186.2,154.6 186.5,153.1 186.8,151.6 187.1,150 187.4,148.5 187.7,146.9 188,145.3 188.3,143.7 188.6,142 188.9,140.3 189.2,138.6 189.5,136.9 189.8,135.2 190.1,133.4 190.4,131.6 190.7,129.8 191,128 191.3,126.1 191.6,124.2 191.9,122.3 192.2,120.4 192.5,118.4 192.8,116.4 193.1,114.4 193.4,112.4 193.7,110.4 194,108.3 194.3,106.2 194.6,104.1 194.9,101.9 195.2,99.7 195.5,97.5 195.8,95.3 196.1,93.1 196.4,90.8 196.7,88.5 197,86.2 197.3,83.8 197.6,81.4 197.9,79 198.2,76.6 198.5,74.2 198.8,71.7 199.1,69.2 199.4,66.7 199.7,64.1 200,61.5 200.3,58.9 200.6,56.3 200.9,53.6 201.2,50.9 201.5,48.2" fill="none" stroke="#2f6fb0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="195.5" y="48.1" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">p</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+
+a) Ekvationen $p(x) = 0$ har en rot som är ett heltal. Läs av den i grafen och kontrollera den genom insättning.<br>b) Bestäm ekvationens övriga rötter exakt.`,
+            delsvar: [
+                { del: 'a', value: 2, unit: '', tol: 0.01, etikett: '$x =$' },
+                { del: 'b', values: [0.41, -2.41], unit: '', tol: 0.01, etikett: '$x \\approx$' },
+            ],
+            solution: `**a)** Grafen skär $x$-axeln i $x = 2$. Insättning ger
+
+$$
+p(2) = 2^3 - 5 \\cdot 2 + 2 = 8 - 10 + 2 = 0
+$$
+
+**Svar:** $x = 2$
+
+**b)** Enligt faktorsatsen är $(x - 2)$ en faktor. Polynomet saknar $x^2$-term, så vi skriver in $0x^2$ för att varje grad ska få sin egen plats i divisionen:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 + 2x - 1 \\\\
+\\phantom{-\\,(}\\overline{x^3 + 0x^2 - 5x + 2\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x - 2\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - 2x^2)}\\phantom{x^3 + 0x^2 - 5x + 2}} \\\\
+\\phantom{-\\,(x^3 {}+{}}2x^2 - 5x + 2 \\\\
+\\phantom{-\\,(x^3 {}+{}}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{2x^2 - 4x)}\\phantom{2x^2 - 5x + 2}} \\\\
+\\phantom{-\\,(x^3 {}+{} 2x^2}\\:{-}x + 2 \\\\
+\\phantom{-\\,(x^3 {}+{} 2x^2}\\:\\mkern-24mu{-}\\,\\underline{({-}x + 2)} \\\\
+\\phantom{-\\,(x^3 {}+{} 2x^2}\\:\\phantom{{-}x {}+{}}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$, och när $x^3 - 2x^2$ dras bort blir $0x^2 - (-2x^2) = 2x^2$, så $2x^2 - 5x + 2$ blir kvar. Sedan ger $2x^2 : x = 2x$, och när $2x^2 - 4x$ dras bort blir $-x + 2$ kvar. Till sist ger $-x : x = -1$ och resten $0$. Ekvationen kan skrivas $(x - 2)(x^2 + 2x - 1) = 0$, och andragradsfaktorn ger
+
+$$
+x^2 + 2x - 1 = 0 \\iff x = -1 \\pm \\sqrt{1^2 + 1} = -1 \\pm \\sqrt{2}
+$$
+
+**Rimlighet:** $-1 + \\sqrt{2} \\approx 0{,}41$ och $-1 - \\sqrt{2} \\approx -2{,}41$. Det stämmer med att grafen skär $x$-axeln strax till höger om origo och mellan $-3$ och $-2$.
+
+**Svar:** $x = -1 + \\sqrt{2} \\approx 0{,}41$ och $x = -1 - \\sqrt{2} \\approx -2{,}41$`,
+        },
+        {
+            level: 2,
+            question: `Elin ska lösa ekvationen $x^3 - 7x + 6 = 0$ och ser att $x = 1$ är en rot. Hon dividerar $x^3 - 7x + 6$ med $x - 1$. Första steget ger $x^2$ i kvoten. Hon drar bort $x^3 - x^2$ från $x^3 - 7x + 6$ och får $-6x + 6$ kvar. Sedan får hon kvoten $x^2 - 6$ och resten $0$, och svarar $x_1 = 1$ och $x_{2,3} = \\pm\\sqrt{6}$.<br>a) Visa, utan polynomdivision, att $x = \\sqrt{6}$ inte är en rot.<br>b) Förklara vad Elin har gjort fel.<br>c) Lös ekvationen korrekt.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', values: [1, 2, -3], unit: '', etikett: '$x =$' },
+            ],
+            solution: `**a)** Vi sätter in $x = \\sqrt{6}$ och använder att $(\\sqrt{6})^3 = \\sqrt{6} \\cdot \\sqrt{6} \\cdot \\sqrt{6} = 6\\sqrt{6}$:
+
+$$
+(\\sqrt{6})^3 - 7\\sqrt{6} + 6 = 6\\sqrt{6} - 7\\sqrt{6} + 6 = 6 - \\sqrt{6}
+$$
+
+Eftersom $\\sqrt{6} < \\sqrt{9} = 3$ är $6 - \\sqrt{6} > 3$, alltså inte $0$.
+
+**Svar:** $x = \\sqrt{6}$ ger vänsterledet $6 - \\sqrt{6} \\neq 0$, så det är ingen rot.
+
+**b)** Polynomet $x^3 - 7x + 6$ saknar $x^2$-term. När Elin drar bort $x^3 - x^2$ ställer hon $-x^2$ under $-7x$ och räknar $-7x - (-x^2)$ som om det vore $-7x + x = -6x$. Men $x^2$ och $x$ är olika potenser och kan inte slås ihop. Rätt blir att $-(-x^2) = +x^2$ hamnar i en egen $x^2$-term. Det syns tydligast om polynomet först skrivs $x^3 + 0x^2 - 7x + 6$, så att varje grad har sin plats.
+
+**Svar:** Elin har slagit ihop $x^2$-termen med $x$-termen. Den tomma platsen ska fyllas med $0x^2$, så att det blir $x^2 - 7x + 6$ kvar.
+
+**c)** Vi dividerar med en plats för varje grad:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 + x - 6 \\\\
+\\phantom{-\\,(}\\overline{x^3 + 0x^2 - 7x + 6\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x - 1\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - x^2)}\\phantom{x^3 + 0x^2 - 7x + 6}} \\\\
+\\phantom{-\\,(x^3 {}+{}}x^2 - 7x + 6 \\\\
+\\phantom{-\\,(x^3 {}+{}}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^2 - x)}\\phantom{x^2 - 7x + 6}} \\\\
+\\phantom{-\\,(x^3 {}+{} 0x^2}\\:{-}6x + 6 \\\\
+\\phantom{-\\,(x^3 {}+{} 0x^2}\\:\\mkern-24mu{-}\\,\\underline{({-}6x + 6)} \\\\
+\\phantom{-\\,(x^3 {}+{} 0x^2}\\:\\phantom{{-}6x {}+{}}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$ ger $x^2 - 7x + 6$ kvar, $x^2 : x = x$ ger $-6x + 6$ kvar och $-6x : x = -6$ ger resten $0$. Ekvationen kan skrivas $(x - 1)(x^2 + x - 6) = 0$, och andragradsfaktorn ger
+
+$$
+x = -\\frac{1}{2} \\pm \\sqrt{\\frac{1}{4} + 6} = -\\frac{1}{2} \\pm \\sqrt{\\frac{25}{4}} = -\\frac{1}{2} \\pm \\frac{5}{2}
+$$
+
+alltså $x = 2$ och $x = -3$.
+
+Kontroll: $(x - 1)(x^2 + x - 6) = x^3 + x^2 - 6x - x^2 - x + 6 = x^3 - 7x + 6$.
+
+**Svar:** $x_1 = 1$, $x_2 = 2$ och $x_3 = -3$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^3 - 4x^2 + (k + 3)x - k = 0$, där $k$ är en reell konstant, är given.<br>a) Visa att $x = 1$ är en rot till ekvationen för alla värden på $k$.<br>b) Undersök hur antalet olika reella rötter beror på $k$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi sätter in $x = 1$:
+
+$$
+1^3 - 4 \\cdot 1^2 + (k + 3) \\cdot 1 - k = 1 - 4 + k + 3 - k = 0
+$$
+
+Termerna med $k$ tar ut varandra, så vänsterledet blir $0$ vilket värde $k$ än har.
+
+**Svar:** $x = 1$ är en rot för alla $k$.
+
+**b)** Enligt faktorsatsen är $(x - 1)$ en faktor. Vi dividerar och behandlar $k$ som vilket tal som helst:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 - 3x + k \\\\
+\\phantom{-\\,(}\\overline{x^3 - 4x^2 + (k + 3)x - k\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x - 1\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - x^2)}\\phantom{x^3 - 4x^2 + (k + 3)x - k}} \\\\
+\\phantom{-\\,(x^3}\\:{-}3x^2 + (k + 3)x - k \\\\
+\\phantom{-\\,(x^3}\\:\\mkern-24mu{-}\\,\\underline{(\\mathrlap{{-}3x^2 + 3x)}\\phantom{{-}3x^2 + (k + 3)x - k}} \\\\
+\\phantom{-\\,(x^3 {}-{} 4x^2 {}+{}}kx - k \\\\
+\\phantom{-\\,(x^3 {}-{} 4x^2 {}+{}}\\mkern-24mu{-}\\,\\underline{(kx - k)} \\\\
+\\phantom{-\\,(x^3 {}-{} 4x^2 {}+{} kx {}-{}}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$, och när $x^3 - x^2$ dras bort blir $-3x^2 + (k + 3)x - k$ kvar, eftersom $-4x^2 - (-x^2) = -3x^2$. Sedan ger $-3x^2 : x = -3x$, och när $-3x^2 + 3x$ dras bort blir $(k + 3)x - 3x = kx$, så $kx - k$ blir kvar. Till sist ger $kx : x = k$ och resten $0$. Alltså är
+
+$$
+x^3 - 4x^2 + (k + 3)x - k = (x - 1)(x^2 - 3x + k)
+$$
+
+De övriga rötterna kommer från andragradsfaktorn:
+
+$$
+x^2 - 3x + k = 0 \\iff x = \\frac{3}{2} \\pm \\sqrt{\\frac{9}{4} - k}
+$$
+
+Två saker avgör antalet olika rötter: tecknet på uttrycket under rottecknet, och om någon av andragradsfaktorns rötter sammanfaller med $x = 1$.
+
+**När sammanfaller en rot med $x = 1$?** Då är $x = 1$ en rot också till andragradsfaktorn:
+
+$$
+1^2 - 3 \\cdot 1 + k = 0 \\iff k - 2 = 0 \\iff k = 2
+$$
+
+Med $k = 2$ blir $x^2 - 3x + 2 = (x - 1)(x - 2)$, så rötterna är $1$ (dubbelrot) och $2$.
+
+Nu kan vi gå igenom fallen:
+
+- **$k > \\dfrac{9}{4}$:** uttrycket under rottecknet är negativt, så andragradsfaktorns rötter är inte reella. **En reell rot**, $x = 1$.
+- **$k = \\dfrac{9}{4}$:** roten blir $0$ och andragradsfaktorn ger dubbelroten $x = \\dfrac{3}{2}$. Tillsammans med $x = 1$ blir det **två olika reella rötter**.
+- **$k = 2$:** rötterna är $1$ och $2$, alltså **två olika reella rötter**.
+- **$k < \\dfrac{9}{4}$ och $k \\neq 2$:** andragradsfaktorn har två olika reella rötter, och ingen av dem är $1$. Tillsammans med $x = 1$ blir det **tre olika reella rötter**.
+
+**Kontroll med ett exempel:** $k = -4$ ger $x^2 - 3x - 4 = 0$ med rötterna $4$ och $-1$. Insättning av $x = 4$ i ursprungsekvationen: $64 - 64 + (-1) \\cdot 4 + 4 = 0$.
+
+**Svar:** Tre olika reella rötter när $k < \\dfrac{9}{4}$ och $k \\neq 2$, två olika reella rötter när $k = 2$ eller $k = \\dfrac{9}{4}$, och en reell rot ($x = 1$) när $k > \\dfrac{9}{4}$.`,
+        },
+        {
+            level: 3,
+            question: `Ett tredjegradspolynom $p(x)$ har reella koefficienter. Två av dess nollställen är $x = 2$ och $x = 1 + i$, och $p(0) = 8$.<br>a) Visa att det bara finns ett sådant polynom, och skriv det på formen $p(x) = ax^3 + bx^2 + cx + d$.<br>b) Beräkna $p(3)$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -10, unit: '', tol: 0.01, etikett: '$p(3) =$' },
+            ],
+            solution: `**a)** Polynomet har reella koefficienter. Då kommer icke-reella nollställen i konjugerade par: om $p(1 + i) = 0$ så är också $p(1 - i) = \\overline{p(1 + i)} = \\overline{0} = 0$. Polynomet har alltså nollställena $2$, $1 + i$ och $1 - i$. Ett tredjegradspolynom har högst tre nollställen, så fler finns inte.
+
+Enligt faktorsatsen är $(x - 2)$, $(x - (1 + i))$ och $(x - (1 - i))$ faktorer. Deras produkt har graden $3$, samma grad som $p(x)$, så det som blir kvar kan bara vara en konstant $a \\neq 0$:
+
+$$
+p(x) = a(x - 2)\\big(x - (1 + i)\\big)\\big(x - (1 - i)\\big)
+$$
+
+De två konjugerade faktorerna multipliceras med konjugatregeln:
+
+$$
+\\big((x - 1) - i\\big)\\big((x - 1) + i\\big) = (x - 1)^2 - i^2 = x^2 - 2x + 1 + 1 = x^2 - 2x + 2
+$$
+
+Så $p(x) = a(x - 2)(x^2 - 2x + 2)$. Villkoret $p(0) = 8$ bestämmer $a$:
+
+$$
+p(0) = a \\cdot (0 - 2) \\cdot (0 - 0 + 2) = -4a
+$$
+
+$$
+-4a = 8 \\iff a = -2
+$$
+
+Villkoret ger exakt ett värde på $a$, och därmed finns det bara ett polynom. Vi multiplicerar ut:
+
+$$
+(x - 2)(x^2 - 2x + 2) = x^3 - 2x^2 + 2x - 2x^2 + 4x - 4 = x^3 - 4x^2 + 6x - 4
+$$
+
+$$
+p(x) = -2(x^3 - 4x^2 + 6x - 4) = -2x^3 + 8x^2 - 12x + 8
+$$
+
+Kontroll: $p(0) = 8$ och $p(2) = -16 + 32 - 24 + 8 = 0$.
+
+**Svar:** $p(x) = -2x^3 + 8x^2 - 12x + 8$
+
+**b)** Den faktoriserade formen ger enklast räkning:
+
+$$
+p(3) = -2 \\cdot (3 - 2) \\cdot (3^2 - 2 \\cdot 3 + 2) = -2 \\cdot 1 \\cdot 5 = -10
+$$
+
+**Svar:** $p(3) = -10$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationerna $x^3 - 4x^2 + x + 6 = 0$ och $x^3 - 2x^2 - 5x + 6 = 0$ har exakt en gemensam rot.<br>a) Bestäm den gemensamma roten utan att först lösa någon av ekvationerna.<br>b) Lös båda ekvationerna.`,
+            delsvar: [
+                { del: 'a', value: 3, unit: '', tol: 0.01, etikett: '$x =$' },
+                { del: 'b', values: [3, 2, -1], unit: '', etikett: 'första ekvationen, $x =$' },
+                { del: 'b', values: [3, 1, -2], unit: '', etikett: 'andra ekvationen, $x =$' },
+            ],
+            solution: `**a)** Kalla den gemensamma roten $r$. Båda vänsterleden är då $0$ för $x = r$, och därför är också deras skillnad $0$ för $x = r$:
+
+$$
+(x^3 - 4x^2 + x + 6) - (x^3 - 2x^2 - 5x + 6) = -2x^2 + 6x
+$$
+
+$$
+-2r^2 + 6r = 0 \\iff -2r(r - 3) = 0
+$$
+
+Nollproduktmetoden ger $r = 0$ eller $r = 3$. Detta är bara kandidater: skillnaden kan vara $0$ utan att någon av ekvationerna är uppfylld. Vi prövar i den första ekvationen:
+
+$$
+r = 0:\\quad 0 - 0 + 0 + 6 = 6 \\neq 0
+$$
+
+$$
+r = 3:\\quad 27 - 36 + 3 + 6 = 0 \\qquad\\text{och i den andra:}\\quad 27 - 18 - 15 + 6 = 0
+$$
+
+**Svar:** $x = 3$
+
+**b)** Enligt faktorsatsen är $(x - 3)$ en faktor i båda polynomen. Den första ekvationen:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 - x - 2 \\\\
+\\phantom{-\\,(}\\overline{x^3 - 4x^2 + x + 6\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x - 3\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - 3x^2)}\\phantom{x^3 - 4x^2 + x + 6}} \\\\
+\\phantom{-\\,(x^3}\\:{-}x^2 + x + 6 \\\\
+\\phantom{-\\,(x^3}\\:\\mkern-24mu{-}\\,\\underline{(\\mathrlap{{-}x^2 + 3x)}\\phantom{{-}x^2 + x + 6}} \\\\
+\\phantom{-\\,(x^3 {}-{} 4x^2}\\:{-}2x + 6 \\\\
+\\phantom{-\\,(x^3 {}-{} 4x^2}\\:\\mkern-24mu{-}\\,\\underline{({-}2x + 6)} \\\\
+\\phantom{-\\,(x^3 {}-{} 4x^2}\\:\\phantom{{-}2x {}+{}}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$ ger $-x^2 + x + 6$ kvar, $-x^2 : x = -x$ ger $-2x + 6$ kvar och $-2x : x = -2$ ger resten $0$. Andragradsfaktorn:
+
+$$
+x^2 - x - 2 = 0 \\iff x = \\frac{1}{2} \\pm \\sqrt{\\frac{1}{4} + 2} = \\frac{1}{2} \\pm \\sqrt{\\frac{9}{4}} = \\frac{1}{2} \\pm \\frac{3}{2}
+$$
+
+vilket ger $x = 2$ och $x = -1$.
+
+Den andra ekvationen:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 + x - 2 \\\\
+\\phantom{-\\,(}\\overline{x^3 - 2x^2 - 5x + 6\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x - 3\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - 3x^2)}\\phantom{x^3 - 2x^2 - 5x + 6}} \\\\
+\\phantom{-\\,(x^3 {}-{}}x^2 - 5x + 6 \\\\
+\\phantom{-\\,(x^3 {}-{}}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^2 - 3x)}\\phantom{x^2 - 5x + 6}} \\\\
+\\phantom{-\\,(x^3 {}-{} 2x^2}\\:{-}2x + 6 \\\\
+\\phantom{-\\,(x^3 {}-{} 2x^2}\\:\\mkern-24mu{-}\\,\\underline{({-}2x + 6)} \\\\
+\\phantom{-\\,(x^3 {}-{} 2x^2}\\:\\phantom{{-}2x {}+{}}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$ ger $x^2 - 5x + 6$ kvar, eftersom $-2x^2 - (-3x^2) = x^2$. Sedan ger $x^2 : x = x$ resten $-2x + 6$, och $-2x : x = -2$ ger resten $0$. Andragradsfaktorn:
+
+$$
+x^2 + x - 2 = 0 \\iff x = -\\frac{1}{2} \\pm \\sqrt{\\frac{1}{4} + 2} = -\\frac{1}{2} \\pm \\frac{3}{2}
+$$
+
+vilket ger $x = 1$ och $x = -2$. Den enda rot som finns i båda lösningsmängderna är $3$, precis som i a).
+
+**Svar:** Den första ekvationen har rötterna $3$, $2$ och $-1$. Den andra har rötterna $3$, $1$ och $-2$.`,
+        },
+        {
+            level: 3,
+            question: `Av en kvadratisk kartongskiva med sidan $10\\ \\mathrm{cm}$ ska en låda utan lock tillverkas. I varje hörn skärs en kvadrat med sidan $x\\ \\mathrm{cm}$ bort, och kanterna viks upp längs de streckade linjerna.
+
+<svg viewBox="2 4 400 224" width="543" height="304" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Till vänster en kvadratisk skiva med sidan 10 cm där en kvadrat med sidan x är bortskuren i varje hörn och vikningslinjerna är streckade. Till höger den uppvikta lådan utan lock med höjden x."><polygon points="56,26 144,26 144,62 180,62 180,150 144,150 144,186 56,186 56,150 20,150 20,62 56,62" fill="#eadcbf" stroke="#0f1620" stroke-width="1.4" stroke-linejoin="round"/><rect x="20" y="26" width="36" height="36" fill="none" stroke="#8d98a5" stroke-width="1" stroke-dasharray="3 3"/><rect x="144" y="26" width="36" height="36" fill="none" stroke="#8d98a5" stroke-width="1" stroke-dasharray="3 3"/><rect x="20" y="150" width="36" height="36" fill="none" stroke="#8d98a5" stroke-width="1" stroke-dasharray="3 3"/><rect x="144" y="150" width="36" height="36" fill="none" stroke="#8d98a5" stroke-width="1" stroke-dasharray="3 3"/><rect x="56" y="62" width="88" height="88" fill="none" stroke="#0f1620" stroke-width="1.2" stroke-dasharray="6 4"/><text x="38" y="19" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">x</tspan></text><text x="14" y="49" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">x</tspan></text><line x1="20" y1="189" x2="20" y2="208" stroke="#0f1620" stroke-width="0.8"/><line x1="180" y1="189" x2="180" y2="208" stroke="#0f1620" stroke-width="0.8"/><line x1="28" y1="202" x2="172" y2="202" stroke="#0f1620" stroke-width="1"/><polygon points="20,202 29,198.5 29,205.5" fill="#0f1620"/><polygon points="180,202 171,198.5 171,205.5" fill="#0f1620"/><text x="100" y="220" font-size="14" text-anchor="middle" fill="#0f1620">10 cm</text><polygon points="250,96 284,72 372,72 338,96" fill="#cdb88f" stroke="none"/><polygon points="250,96 284,72 284,96" fill="#bea67a" stroke="none"/><line x1="284" y1="72" x2="284" y2="96" stroke="#0f1620" stroke-width="1" stroke-opacity="0.6"/><polygon points="338,96 372,72 372,108 338,132" fill="#dccaa3" stroke="#0f1620" stroke-width="1.4" stroke-linejoin="round"/><polygon points="250,96 338,96 338,132 250,132" fill="#eadcbf" stroke="#0f1620" stroke-width="1.4" stroke-linejoin="round"/><polygon points="250,96 284,72 372,72 338,96" fill="none" stroke="#0f1620" stroke-width="1.4" stroke-linejoin="round"/><text x="379" y="95" font-size="14" text-anchor="start" fill="#0f1620"><tspan font-style="italic">x</tspan></text></svg>
+
+Lådans volym ska vara $72\\ \\mathrm{cm^3}$. Bestäm alla möjliga värden på $x$. Svara exakt och avrundat till två värdesiffror.`,
+            delsvar: [
+                { values: [2, 1.4], unit: 'cm', tol: 0.05, etikett: '$x =$' },
+            ],
+            solution: `**Modell.** När hörnen skärs bort blir lådans botten en kvadrat med sidan $10 - 2x$, och höjden blir $x$. Volymen är
+
+$$
+V(x) = x(10 - 2x)^2
+$$
+
+Både höjden och bottenkanten måste vara positiva, så $x > 0$ och $10 - 2x > 0$, alltså $0 < x < 5$.
+
+**Ekvationen.** Vi utvecklar kvadraten och skriver om ekvationen så att ena ledet blir $0$:
+
+$$
+x(10 - 2x)^2 = 72 \\iff x(100 - 40x + 4x^2) = 72
+$$
+
+$$
+4x^3 - 40x^2 + 100x = 72
+$$
+
+$$
+4x^3 - 40x^2 + 100x \\mathbin{\\boldsymbol{-}} \\boldsymbol{72} = 72 \\mathbin{\\boldsymbol{-}} \\boldsymbol{72}
+$$
+
+$$
+4x^3 - 40x^2 + 100x - 72 = 0
+$$
+
+Alla koefficienter är delbara med $4$:
+
+$$
+\\frac{4x^3 - 40x^2 + 100x - 72}{\\boldsymbol{4}} = \\frac{0}{\\boldsymbol{4}} \\iff x^3 - 10x^2 + 25x - 18 = 0
+$$
+
+**En rot.** Vi prövar heltal i intervallet $0 < x < 5$:
+
+$$
+x = 1:\\ 1 - 10 + 25 - 18 = -2 \\qquad x = 2:\\ 8 - 40 + 50 - 18 = 0
+$$
+
+$x = 2$ är en rot, så $(x - 2)$ är en faktor enligt faktorsatsen.
+
+**Polynomdivision.**
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 - 8x + 9 \\\\
+\\phantom{-\\,(}\\overline{x^3 - 10x^2 + 25x - 18\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x - 2\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - 2x^2)}\\phantom{x^3 - 10x^2 + 25x - 18}} \\\\
+\\phantom{-\\,(x^3}\\:{-}8x^2 + 25x - 18 \\\\
+\\phantom{-\\,(x^3}\\:\\mkern-24mu{-}\\,\\underline{(\\mathrlap{{-}8x^2 + 16x)}\\phantom{{-}8x^2 + 25x - 18}} \\\\
+\\phantom{-\\,(x^3 {}-{} 10x^2 {}+{}}9x - 18 \\\\
+\\phantom{-\\,(x^3 {}-{} 10x^2 {}+{}}\\mkern-24mu{-}\\,\\underline{(9x - 18)} \\\\
+\\phantom{-\\,(x^3 {}-{} 10x^2 {}+{} 9x {}-{} 1}0
+\\end{array}
+$$
+
+$x^3 : x = x^2$ ger $-8x^2 + 25x - 18$ kvar, $-8x^2 : x = -8x$ ger $9x - 18$ kvar och $9x : x = 9$ ger resten $0$. Ekvationen blir $(x - 2)(x^2 - 8x + 9) = 0$, och andragradsfaktorn ger
+
+$$
+x^2 - 8x + 9 = 0 \\iff x = 4 \\pm \\sqrt{4^2 - 9} = 4 \\pm \\sqrt{7}
+$$
+
+**Pröva mot villkoret $0 < x < 5$.**
+
+- $x = 4 + \\sqrt{7} \\approx 6{,}65$ är större än $5$. Då blir bottenkanten $10 - 2x$ negativ, så den roten saknar mening för lådan.
+- $x = 4 - \\sqrt{7} \\approx 1{,}354$ ligger i intervallet och ger bottenkanten $10 - 2 \\cdot 1{,}354 \\approx 7{,}29\\ \\mathrm{cm}$.
+- $x = 2$ ger bottenkanten $6\\ \\mathrm{cm}$ och volymen $2 \\cdot 6^2 = 72\\ \\mathrm{cm^3}$.
+
+**Rimlighet:** $1{,}354 \\cdot 7{,}292^2 \\approx 72$, så även den andra lådan har rätt volym. Den är lägre men har större botten.
+
+**Svar:** $x = 2\\ \\mathrm{cm}$ eller $x = 4 - \\sqrt{7} \\approx 1{,}4\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 3,
+            question: `Polynomet $p(x) = x^4 + ax^3 - 3x^2 + bx + 2$, där $a$ och $b$ är reella konstanter, ska vara delbart med $x^2 - 1$.<br>a) Undersök vilka värden $a$ och $b$ kan ha.<br>b) Visa att ekvationen $p(x) = 0$ då alltid har fyra reella rötter, om en dubbelrot räknas två gånger. Bestäm också för vilka värden på $a$ ekvationen har färre än fyra olika rötter.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', values: [1, -1], unit: '', etikett: '$a =$' },
+            ],
+            solution: `**a)** Eftersom $x^2 - 1 = (x - 1)(x + 1)$ är $p(x)$ delbart med $x^2 - 1$ precis när både $(x - 1)$ och $(x + 1)$ är faktorer. Enligt faktorsatsen betyder det att $p(1) = 0$ och $p(-1) = 0$:
+
+$$
+p(1) = 1 + a - 3 + b + 2 = a + b
+$$
+
+$$
+p(-1) = 1 - a - 3 - b + 2 = -a - b
+$$
+
+Båda villkoren säger samma sak, $a + b = 0$, alltså $b = -a$. Det andra villkoret ger ingen ny information, så $a$ kan väljas fritt.
+
+**Svar:** $a$ kan vara vilket reellt tal som helst, och då måste $b = -a$.
+
+**b)** Med $b = -a$ är $p(x) = x^4 + ax^3 - 3x^2 - ax + 2$. Vi dividerar med $x^2 - 1$ och lämnar luckor där nämnaren saknar en term:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 + ax - 2 \\\\
+\\phantom{-\\,(}\\overline{x^4 + ax^3 - 3x^2 - ax + 2\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x^2 - 1\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^4 \\phantom{{}+ ax^3} - x^2)}\\phantom{x^4 + ax^3 - 3x^2 - ax + 2}} \\\\
+\\phantom{-\\,(x^4 {}+{}}ax^3 - 2x^2 - ax + 2 \\\\
+\\phantom{-\\,(x^4 {}+{}}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{ax^3 \\phantom{{}- 2x^2} - ax)}\\phantom{ax^3 - 2x^2 - ax + 2}} \\\\
+\\phantom{-\\,(x^4 {}+{} ax^3}\\:{-}2x^2 \\phantom{{}- ax} + 2 \\\\
+\\phantom{-\\,(x^4 {}+{} ax^3}\\:\\mkern-24mu{-}\\,\\underline{({-}2x^2 \\phantom{{}- ax} + 2)} \\\\
+\\phantom{-\\,(x^4 {}+{} ax^3}\\:\\phantom{{-}2x^2 {}-{} ax {}+{}}0
+\\end{array}
+$$
+
+$x^4 : x^2 = x^2$, och när $x^4 - x^2$ dras bort blir $-3x^2 - (-x^2) = -2x^2$, så $ax^3 - 2x^2 - ax + 2$ blir kvar. Sedan ger $ax^3 : x^2 = ax$, och när $ax^3 - ax$ dras bort blir $-2x^2 + 2$ kvar. Till sist ger $-2x^2 : x^2 = -2$ och resten $0$. Alltså är
+
+$$
+p(x) = (x - 1)(x + 1)(x^2 + ax - 2)
+$$
+
+**Fyra reella rötter.** Andragradsfaktorn ger
+
+$$
+x^2 + ax - 2 = 0 \\iff x = -\\frac{a}{2} \\pm \\sqrt{\\frac{a^2}{4} + 2}
+$$
+
+Uttrycket under rottecknet är minst $2$ för alla $a$, eftersom $\\dfrac{a^2}{4} \\geq 0$. Andragradsfaktorn har därför alltid två olika reella rötter, och tillsammans med $x = 1$ och $x = -1$ blir det fyra reella rötter.
+
+**Färre än fyra olika rötter.** De två rötterna ur andragradsfaktorn är alltid olika varandra. Antalet olika rötter blir alltså mindre än fyra bara om någon av dem är $1$ eller $-1$:
+
+$$
+x = 1:\\quad 1 + a - 2 = 0 \\iff a = 1
+$$
+
+$$
+x = -1:\\quad 1 - a - 2 = 0 \\iff a = -1
+$$
+
+Med $a = 1$ blir $x^2 + x - 2 = (x - 1)(x + 2)$, och ekvationen har rötterna $1$ (dubbelrot), $-1$ och $-2$. Med $a = -1$ blir $x^2 - x - 2 = (x + 1)(x - 2)$, och rötterna är $-1$ (dubbelrot), $1$ och $2$. Båda fallen kan inte inträffa samtidigt, eftersom det skulle kräva $a = 1$ och $a = -1$ på en gång. I båda fallen blir det alltså tre olika rötter.
+
+**Svar:** Ekvationen har fyra reella rötter för alla $a$. Färre än fyra olika rötter (tre stycken) får den när $a = 1$ eller $a = -1$.`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^4 - 2x^3 + 6x^2 - 8x + 8 = 0$ har en rot som är rent imaginär, alltså av formen $x = bi$ där $b$ är ett reellt tal skilt från $0$. Lös ekvationen fullständigt.`,
+            solution: `**Hitta den imaginära roten.** Vi sätter in $x = bi$ och använder $i^2 = -1$, $i^3 = -i$ och $i^4 = 1$:
+
+$$
+(bi)^2 = -b^2 \\qquad (bi)^3 = -b^3 i \\qquad (bi)^4 = b^4
+$$
+
+Vänsterledet blir
+
+$$
+b^4 - 2 \\cdot (-b^3 i) + 6 \\cdot (-b^2) - 8bi + 8 = (b^4 - 6b^2 + 8) + (2b^3 - 8b)i
+$$
+
+Ett komplext tal är $0$ bara om både realdelen och imaginärdelen är $0$. Imaginärdelen ger
+
+$$
+2b^3 - 8b = 0 \\iff 2b(b^2 - 4) = 0
+$$
+
+Eftersom $b \\neq 0$ måste $b^2 = 4$, alltså $b = 2$ eller $b = -2$. Vi kontrollerar att realdelen då också blir $0$:
+
+$$
+b^4 - 6b^2 + 8 = 16 - 24 + 8 = 0
+$$
+
+Både $x = 2i$ och $x = -2i$ är alltså rötter. Enligt faktorsatsen är $(x - 2i)$ och $(x + 2i)$ faktorer, och därmed också deras produkt
+
+$$
+(x - 2i)(x + 2i) = x^2 - (2i)^2 = x^2 + 4
+$$
+
+**Polynomdivision.** Vi dividerar med $x^2 + 4$. Nämnaren saknar $x$-term, så produkterna får en lucka där $x^3$- och $x$-termerna står:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x^2 - 2x + 2 \\\\
+\\phantom{-\\,(}\\overline{x^4 - 2x^3 + 6x^2 - 8x + 8\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x^2 + 4\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^4 \\phantom{{}- 2x^3} + 4x^2)}\\phantom{x^4 - 2x^3 + 6x^2 - 8x + 8}} \\\\
+\\phantom{-\\,(x^4}\\:{-}2x^3 + 2x^2 - 8x + 8 \\\\
+\\phantom{-\\,(x^4}\\:\\mkern-24mu{-}\\,\\underline{(\\mathrlap{{-}2x^3 \\phantom{{}+ 2x^2} - 8x)}\\phantom{{-}2x^3 + 2x^2 - 8x + 8}} \\\\
+\\phantom{-\\,(x^4}\\:\\phantom{{-}2x^3 {}+{}}2x^2 \\phantom{{}- 8x} + 8 \\\\
+\\phantom{-\\,(x^4}\\:\\phantom{{-}2x^3 {}+{}}\\mkern-24mu{-}\\,\\underline{(2x^2 \\phantom{{}- 8x} + 8)} \\\\
+\\phantom{-\\,(x^4}\\:\\phantom{{-}2x^3 {}+{} 2x^2 {}-{} 8x {}+{}}0
+\\end{array}
+$$
+
+Först ger $x^4 : x^2 = x^2$, och när $x^2(x^2 + 4) = x^4 + 4x^2$ dras bort blir $6x^2 - 4x^2 = 2x^2$, så $-2x^3 + 2x^2 - 8x + 8$ blir kvar. Sedan ger $-2x^3 : x^2 = -2x$, och när $-2x(x^2 + 4) = -2x^3 - 8x$ dras bort blir $2x^2 + 8$ kvar. Till sist ger $2x^2 : x^2 = 2$, och $2(x^2 + 4) = 2x^2 + 8$ ger resten $0$. Ekvationen kan skrivas
+
+$$
+(x^2 + 4)(x^2 - 2x + 2) = 0
+$$
+
+**Övriga rötter.** Andragradsfaktorn ger
+
+$$
+x^2 - 2x + 2 = 0 \\iff x = 1 \\pm \\sqrt{1^2 - 2} = 1 \\pm \\sqrt{-1} = 1 \\pm i
+$$
+
+Kontroll genom att multiplicera ihop faktorerna:
+
+$$
+(x^2 + 4)(x^2 - 2x + 2) = x^4 - 2x^3 + 2x^2 + 4x^2 - 8x + 8
+$$
+
+$$
+= x^4 - 2x^3 + 6x^2 - 8x + 8
+$$
+
+**Svar:** $x_1 = 2i$, $x_2 = -2i$, $x_3 = 1 + i$ och $x_4 = 1 - i$`,
+        },
+        {
+            level: 3,
+            question: `Ekvationen $x^3 + ax^2 + bx - 10 = 0$, där $a$ och $b$ är reella konstanter, har roten $x = 1 + 2i$.<br>a) Bestäm $a$ och $b$.<br>b) Lös ekvationen fullständigt.`,
+            delsvar: [
+                { del: 'a', value: -4, unit: '', tol: 0.01, etikett: '$a =$' },
+                { del: 'a', value: 9, unit: '', tol: 0.01, etikett: '$b =$' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Vi sätter in $x = 1 + 2i$ i ekvationen. Först potenserna:
+
+$$
+(1 + 2i)^2 = 1 + 4i + 4i^2 = 1 + 4i - 4 = -3 + 4i
+$$
+
+$$
+(1 + 2i)^3 = (1 + 2i)(-3 + 4i) = -3 + 4i - 6i + 8i^2
+$$
+
+$$
+= -3 - 2i - 8 = -11 - 2i
+$$
+
+Insättning ger
+
+$$
+-11 - 2i + a(-3 + 4i) + b(1 + 2i) - 10 = 0
+$$
+
+$$
+(-21 - 3a + b) + (-2 + 4a + 2b)i = 0
+$$
+
+Ett komplext tal är $0$ bara om både realdelen och imaginärdelen är $0$. Realdelen ger $-3a + b = 21$, och imaginärdelen ger $4a + 2b = 2$, som efter division med $2$ blir $2a + b = 1$. Vi får systemet
+
+$$
+\\begin{cases}
+-3a + b = 21 & (1) \\\\
+2a + b = 1 & (2)
+\\end{cases}
+$$
+
+Ur ekvation (1) fås
+
+$$
+b = 21 + 3a \\qquad (3)
+$$
+
+Detta i ekvation (2), $2a + b = 1$, ger
+
+$$
+2a + 21 + 3a = 1 \\iff 5a + 21 = 1
+$$
+
+$$
+5a + 21 \\mathbin{\\boldsymbol{-}} \\boldsymbol{21} = 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{21} \\iff 5a = -20
+$$
+
+$$
+\\frac{5a}{\\boldsymbol{5}} = \\frac{-20}{\\boldsymbol{5}} \\iff a = -4
+$$
+
+Detta i ekvation (3), $b = 21 + 3a$, ger
+
+$$
+b = 21 + 3 \\cdot (-4) = 21 - 12 = 9
+$$
+
+**Svar:** $a = -4$ och $b = 9$
+
+**b)** Ekvationen är $x^3 - 4x^2 + 9x - 10 = 0$. Koefficienterna är reella, så också konjugatet $x = 1 - 2i$ är en rot. Enligt faktorsatsen är både $(x - (1 + 2i))$ och $(x - (1 - 2i))$ faktorer, och deras produkt blir med konjugatregeln
+
+$$
+\\big((x - 1) - 2i\\big)\\big((x - 1) + 2i\\big) = (x - 1)^2 - (2i)^2
+$$
+
+$$
+= x^2 - 2x + 1 + 4 = x^2 - 2x + 5
+$$
+
+Vi dividerar med $x^2 - 2x + 5$:
+
+$$
+\\def\\arraystretch{1.45}
+\\begin{array}{l}
+\\phantom{-\\,(}x - 2 \\\\
+\\phantom{-\\,(}\\overline{x^3 - 4x^2 + 9x - 10\\;}\\rule[-0.24em]{0.04em}{1.12em}\\underline{\\;x^2 - 2x + 5\\;} \\\\
+\\phantom{-\\,(}\\mkern-24mu{-}\\,\\underline{(\\mathrlap{x^3 - 2x^2 + 5x)}\\phantom{x^3 - 4x^2 + 9x - 10}} \\\\
+\\phantom{-\\,(x^3}\\:{-}2x^2 + 4x - 10 \\\\
+\\phantom{-\\,(x^3}\\:\\mkern-24mu{-}\\,\\underline{({-}2x^2 + 4x - 10)} \\\\
+\\phantom{-\\,(x^3}\\:\\phantom{{-}2x^2 {}+{} 4x {}-{} 1}0
+\\end{array}
+$$
+
+$x^3 : x^2 = x$, och när $x(x^2 - 2x + 5) = x^3 - 2x^2 + 5x$ dras bort blir $-2x^2 + 4x - 10$ kvar. Sedan ger $-2x^2 : x^2 = -2$, och $-2(x^2 - 2x + 5) = -2x^2 + 4x - 10$ ger resten $0$. Ekvationen kan skrivas
+
+$$
+(x^2 - 2x + 5)(x - 2) = 0
+$$
+
+Den sista faktorn ger $x = 2$. Kontroll: $2^3 - 4 \\cdot 2^2 + 9 \\cdot 2 - 10 = 8 - 16 + 18 - 10 = 0$.
+
+**Svar:** $x_1 = 1 + 2i$, $x_2 = 1 - 2i$ och $x_3 = 2$`,
         },
     ],
 'ma4-4.5': [
@@ -224495,7 +232823,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Låt $z = 3 + 2i$ och $w = -2 - 4i$. Beräkna $z + w$.`,
             choices: [
                 `$1 - 2i$`,
@@ -224513,7 +232841,7 @@ $$
 **Svar:** $z + w = 1 - 2i$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Låt $z = 3 + 2i$ och $w = -2 - 4i$. Beräkna $z - w$.`,
             choices: [
                 `$5 + 6i$`,
@@ -224522,7 +232850,7 @@ $$
                 `$1 + 2i$`,
             ],
             correct: 0,
-            solution: `Vi subtraherar realdelarna för sig och imaginärdelarna för sig. Tänk på tecknen — vi drar bort ett negativt tal, vilket blir en addition:
+            solution: `Vi subtraherar realdelarna för sig och imaginärdelarna för sig. Tänk på tecknen: vi drar bort ett negativt tal, vilket blir en addition:
 
 $$
 z - w = (3 + 2i) - (-2 - 4i) = (3 - (-2)) + (2 - (-4))i = 5 + 6i
@@ -224532,7 +232860,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Två komplexa tal $z$ och $w$ uppfyller $z + w = 1 + i$ och $z - w = 5 + 3i$. Bestäm $z$.`,
             choices: [
                 `$3 + 2i$`,
@@ -224556,6 +232884,590 @@ $$
 Alternativet $6 + 4i$ är $2z$ innan man delat med $2$, och $-2 - i$ är $w$ (fås ur $z - w$).
 
 **Svar:** $z = 3 + 2i$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar fyra punkter i det komplexa talplanet.
+
+<svg viewBox="0 0 294 230" width="399" height="312" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplexa talplanet med rutnät och fyra markerade punkter A, B, C och D."><line x1="8" y1="14" x2="8" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="34" y1="14" x2="34" y2="121.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="34" y1="140.88" x2="34" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="60" y1="14" x2="60" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="86" y1="14" x2="86" y2="121.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="86" y1="140.88" x2="86" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="112" y1="14" x2="112" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="164" y1="14" x2="164" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="190" y1="14" x2="190" y2="121.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="190" y1="140.88" x2="190" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="216" y1="14" x2="216" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="242" y1="14" x2="242" y2="121.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="242" y1="140.88" x2="242" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="268" y1="14" x2="268" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="222" x2="268" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="196" x2="268" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="170" x2="114.08" y2="170" stroke="#d8cfbd" stroke-width="0.8"/><line x1="135.92" y1="170" x2="268" y2="170" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="144" x2="268" y2="144" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="92" x2="268" y2="92" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="66" x2="114.08" y2="66" stroke="#d8cfbd" stroke-width="0.8"/><line x1="135.92" y1="66" x2="268" y2="66" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="40" x2="268" y2="40" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="14" x2="268" y2="14" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="118" x2="275" y2="118" stroke="#0f1620" stroke-width="1.3"/><polygon points="282,118 274,114 274,122" fill="#0f1620"/><line x1="138" y1="222" x2="138" y2="9" stroke="#0f1620" stroke-width="1.3"/><polygon points="138,2 134,10 142,10" fill="#0f1620"/><text x="280" y="135" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="146" y="11" font-size="12" fill="#0f1620">Im</text><text x="34" y="135" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><text x="86" y="135" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><text x="190" y="135" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="242" y="135" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="125" y="174" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><text x="125" y="70" font-size="11" text-anchor="middle" fill="#0f1620">2</text><circle cx="242" cy="40" r="3" fill="#0f1620"/><text x="255" y="32" font-size="14" text-anchor="middle" fill="#0f1620">A</text><circle cx="60" cy="92" r="3" fill="#0f1620"/><text x="73" y="84" font-size="14" text-anchor="middle" fill="#0f1620">B</text><circle cx="86" cy="196" r="3" fill="#0f1620"/><text x="99" y="214" font-size="14" text-anchor="middle" fill="#0f1620">C</text><circle cx="138" cy="170" r="3" fill="#0f1620"/><text x="151" y="188" font-size="14" text-anchor="middle" fill="#0f1620">D</text></svg>
+
+Skriv de komplexa tal som punkterna $A$, $B$, $C$ och $D$ motsvarar på formen $a + bi$.`,
+            solution: `Realdelen läses av på Re-axeln (hur långt åt höger eller vänster punkten ligger) och imaginärdelen på Im-axeln (hur långt upp eller ned).
+
+- $A$ ligger $4$ steg åt höger och $3$ steg upp: realdel $4$, imaginärdel $3$.
+- $B$ ligger $3$ steg åt vänster och $1$ steg upp: realdel $-3$, imaginärdel $1$.
+- $C$ ligger $2$ steg åt vänster och $3$ steg ned: realdel $-2$, imaginärdel $-3$.
+- $D$ ligger på Im-axeln, $2$ steg ned: realdel $0$, imaginärdel $-2$. Talet är rent imaginärt.
+
+**Svar:** $A = 4 + 3i$, $B = -3 + i$, $C = -2 - 3i$ och $D = -2i$`,
+        },
+        {
+            level: 1,
+            question: `Låt $z = -3 + 4i$.<br>a) Ange konjugatet $\\bar{z}$.<br>b) Beskriv hur punkterna för $z$ och $\\bar{z}$ ligger i förhållande till varandra i det komplexa talplanet.`,
+            solution: `a) Konjugatet får vi genom att byta tecken på imaginärdelen. Realdelen behålls.
+
+$$
+\\bar{z} = -3 - 4i
+$$
+
+**Svar:** $\\bar{z} = -3 - 4i$
+
+b) Båda talen har realdelen $-3$, så punkterna ligger rakt ovanför respektive rakt under varandra, $3$ steg till vänster om Im-axeln. Punkten för $z$ ligger $4$ steg ovanför Re-axeln och punkten för $\\bar{z}$ lika långt under den. Konjugatet är alltså spegelbilden av $z$ i Re-axeln.
+
+**Svar:** Punkterna är varandras spegelbilder i Re-axeln: $z$ ligger $4$ steg ovanför axeln och $\\bar{z}$ $4$ steg under, båda med realdelen $-3$.`,
+        },
+        {
+            level: 1,
+            question: `I vilken kvadrant i det komplexa talplanet ligger punkten för talet $-2 + 5i$?`,
+            choices: [
+                `Första kvadranten`,
+                `Andra kvadranten`,
+                `Tredje kvadranten`,
+                `Fjärde kvadranten`,
+            ],
+            correct: 1,
+            solution: `Realdelen är $-2$, alltså negativ, så punkten ligger till vänster om Im-axeln. Imaginärdelen är $5$, alltså positiv, så punkten ligger ovanför Re-axeln. Till vänster och uppåt är andra kvadranten (kvadranterna numreras moturs med början uppe till höger).
+
+**Svar:** Andra kvadranten`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar visarna för de komplexa talen $z$ och $w$.
+
+<svg viewBox="0 0 268 230" width="364" height="312" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplexa talplanet med rutnät och två visare från origo, z och w."><line x1="8" y1="14" x2="8" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="34" y1="14" x2="34" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="60" y1="14" x2="60" y2="147.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="60" y1="166.88" x2="60" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="86" y1="14" x2="86" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="138" y1="14" x2="138" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="164" y1="14" x2="164" y2="147.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="164" y1="166.88" x2="164" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="190" y1="14" x2="190" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="216" y1="14" x2="216" y2="147.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="216" y1="166.88" x2="216" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="242" y1="14" x2="242" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="222" x2="242" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="196" x2="88.08" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="109.92" y1="196" x2="242" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="170" x2="242" y2="170" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="118" x2="242" y2="118" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="92" x2="88.08" y2="92" stroke="#d8cfbd" stroke-width="0.8"/><line x1="109.92" y1="92" x2="242" y2="92" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="66" x2="242" y2="66" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="40" x2="88.08" y2="40" stroke="#d8cfbd" stroke-width="0.8"/><line x1="109.92" y1="40" x2="242" y2="40" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="14" x2="242" y2="14" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="144" x2="249" y2="144" stroke="#0f1620" stroke-width="1.3"/><polygon points="256,144 248,140 248,148" fill="#0f1620"/><line x1="112" y1="222" x2="112" y2="9" stroke="#0f1620" stroke-width="1.3"/><polygon points="112,2 108,10 116,10" fill="#0f1620"/><text x="254" y="161" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="120" y="11" font-size="12" fill="#0f1620">Im</text><text x="60" y="161" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><text x="164" y="161" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="216" y="161" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="99" y="200" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><text x="99" y="44" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="112" y1="144" x2="207.27" y2="120.18" stroke="#2b4c9b" stroke-width="2" stroke-linecap="butt"/><polygon points="216,118 208.29,124.26 206.25,116.11" fill="#2b4c9b"/><line x1="112" y1="144" x2="88.85" y2="74.54" stroke="#b03a2e" stroke-width="2" stroke-linecap="butt"/><polygon points="86,66 92.83,73.21 84.86,75.87" fill="#b03a2e"/><text x="229" y="110" font-size="14" text-anchor="middle" fill="#2b4c9b"><tspan font-style="italic">z</tspan></text><text x="73" y="58" font-size="14" text-anchor="middle" fill="#b03a2e"><tspan font-style="italic">w</tspan></text></svg>
+
+a) Skriv $z$ och $w$ på formen $a + bi$.<br>b) Beräkna $z + w$.`,
+            answer: { value: 3, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 3, unit: '', etikett: 'realdel' },
+                { del: 'b', value: 4, unit: '', etikett: 'imaginärdel' },
+            ],
+            solution: `a) Varje visare börjar i origo, och spetsen visar talets punkt. Spetsen för $z$ ligger $4$ steg åt höger och $1$ steg upp. Spetsen för $w$ ligger $1$ steg åt vänster och $3$ steg upp.
+
+**Svar:** $z = 4 + i$ och $w = -1 + 3i$
+
+b) Vi adderar realdelarna för sig och imaginärdelarna för sig:
+
+$$
+z + w = (4 + i) + (-1 + 3i) = (4 - 1) + (1 + 3)i = 3 + 4i
+$$
+
+Geometriskt: flyttar vi visaren för $w$ så att den börjar i spetsen på $z$, hamnar dess spets i punkten $3 + 4i$.
+
+**Svar:** $z + w = 3 + 4i$`,
+        },
+        // ── Nivå 2 (Mellan), nya ──────────────────────────────────────────
+        {
+            level: 2,
+            question: `Figuren visar punkterna för de komplexa talen $z$ och $w$ samt en tredje punkt $P$.
+
+<svg viewBox="0 0 294 230" width="399" height="312" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplexa talplanet med rutnät och tre markerade punkter z, w och P."><line x1="8" y1="14" x2="8" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="34" y1="14" x2="34" y2="121.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="34" y1="140.88" x2="34" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="60" y1="14" x2="60" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="86" y1="14" x2="86" y2="121.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="86" y1="140.88" x2="86" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="112" y1="14" x2="112" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="164" y1="14" x2="164" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="190" y1="14" x2="190" y2="121.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="190" y1="140.88" x2="190" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="216" y1="14" x2="216" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="242" y1="14" x2="242" y2="121.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="242" y1="140.88" x2="242" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="268" y1="14" x2="268" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="222" x2="268" y2="222" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="196" x2="268" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="170" x2="114.08" y2="170" stroke="#d8cfbd" stroke-width="0.8"/><line x1="135.92" y1="170" x2="268" y2="170" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="144" x2="268" y2="144" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="92" x2="268" y2="92" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="66" x2="114.08" y2="66" stroke="#d8cfbd" stroke-width="0.8"/><line x1="135.92" y1="66" x2="268" y2="66" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="40" x2="268" y2="40" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="14" x2="268" y2="14" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="118" x2="275" y2="118" stroke="#0f1620" stroke-width="1.3"/><polygon points="282,118 274,114 274,122" fill="#0f1620"/><line x1="138" y1="222" x2="138" y2="9" stroke="#0f1620" stroke-width="1.3"/><polygon points="138,2 134,10 142,10" fill="#0f1620"/><text x="280" y="135" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="146" y="11" font-size="12" fill="#0f1620">Im</text><text x="34" y="135" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><text x="86" y="135" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><text x="190" y="135" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="242" y="135" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="125" y="174" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><text x="125" y="70" font-size="11" text-anchor="middle" fill="#0f1620">2</text><circle cx="216" cy="92" r="3" fill="#2b4c9b"/><text x="229" y="84" font-size="14" text-anchor="middle" fill="#2b4c9b"><tspan font-style="italic">z</tspan></text><circle cx="164" cy="40" r="3" fill="#b03a2e"/><text x="177" y="32" font-size="14" text-anchor="middle" fill="#b03a2e"><tspan font-style="italic">w</tspan></text><circle cx="86" cy="66" r="3" fill="#0f1620"/><text x="73" y="58" font-size="14" text-anchor="middle" fill="#0f1620">P</text></svg>
+
+Vilket av följande tal motsvarar punkten $P$?`,
+            choices: [
+                `$z + w$`,
+                `$z - w$`,
+                `$w - z$`,
+                `$\\bar{z}$`,
+            ],
+            correct: 2,
+            solution: `Ur figuren läser vi av $z = 3 + i$, $w = 1 + 3i$ och $P = -2 + 2i$. Vi beräknar alternativen ett i taget:
+
+$$
+\\begin{aligned}
+z + w &= (3 + 1) + (1 + 3)i = 4 + 4i\\\\
+z - w &= (3 - 1) + (1 - 3)i = 2 - 2i\\\\
+w - z &= (1 - 3) + (3 - 1)i = -2 + 2i\\\\
+\\bar{z} &= 3 - i
+\\end{aligned}
+$$
+
+Bara $w - z$ ger punkten $P$. Geometriskt är $w - z$ visaren som går från punkten $z$ till punkten $w$, flyttad så att den börjar i origo. Lägg också märke till att $z - w = 2 - 2i$ är spegelbilden av $P$ i origo, så den som räknar baklänges får fel tecken på båda delarna.
+
+**Svar:** $w - z$`,
+        },
+        {
+            level: 2,
+            question: `Talet $z = (a - 2) + (a^2 - 4)i$, där $a$ är ett reellt tal.<br>a) Bestäm $a$ så att punkten för $z$ ligger på Re-axeln men inte i origo.<br>b) Finns det något värde på $a$ så att punkten för $z$ ligger på Im-axeln men inte i origo? Motivera.`,
+            answer: { value: -2, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: -2, unit: '', etikett: '$a =$' },
+                { del: 'b' },
+            ],
+            solution: `Realdelen är $a - 2$ och imaginärdelen är $a^2 - 4$.
+
+a) På Re-axeln är imaginärdelen $0$:
+
+$$
+\\begin{aligned}
+a^2 - 4 &= 0\\\\
+a^2 &= 4\\\\
+a &= \\pm\\sqrt{4}\\\\
+a &= \\pm 2
+\\end{aligned}
+$$
+
+Vi kontrollerar realdelen. För $a = 2$ blir realdelen $2 - 2 = 0$, och då är $z = 0$, alltså origo. För $a = -2$ blir realdelen $-2 - 2 = -4$, så $z = -4$, som ligger på Re-axeln men inte i origo.
+
+**Svar:** $a = -2$
+
+b) På Im-axeln är realdelen $0$, alltså $a - 2 = 0$, vilket ger $a = 2$. Men då är imaginärdelen $2^2 - 4 = 0$, så punkten hamnar i origo. Inget annat värde på $a$ ger realdelen $0$.
+
+**Svar:** Nej. Det enda $a$ som ger realdelen $0$ är $a = 2$, och då är också imaginärdelen $0$, så punkten hamnar i origo.`,
+        },
+        {
+            level: 2,
+            question: `Punkten för talet $z = 3 + i$ speglas i det komplexa talplanet. Ange det komplexa tal som spegelbilden motsvarar när punkten speglas i<br>a) Re-axeln&emsp;&emsp;b) Im-axeln&emsp;&emsp;c) origo<br>d) Uttryck svaren i a), b) och c) med hjälp av $z$ och $\\bar{z}$.`,
+            solution: `a) Vid spegling i Re-axeln behålls realdelen och imaginärdelen byter tecken: $3 + i$ blir $3 - i$.
+
+**Svar:** $3 - i$
+
+b) Vid spegling i Im-axeln behålls imaginärdelen och realdelen byter tecken: $3 + i$ blir $-3 + i$.
+
+**Svar:** $-3 + i$
+
+c) Vid spegling i origo byter båda delarna tecken: $3 + i$ blir $-3 - i$. (Det är samma sak som att först spegla i Re-axeln och sedan i Im-axeln.)
+
+**Svar:** $-3 - i$
+
+d) Spegling i Re-axeln är konjugatet, så a) är $\\bar{z} = 3 - i$. I c) har båda delarna bytt tecken, så $-3 - i = -(3 + i) = -z$. I b) har bara realdelen bytt tecken. Det får vi om vi tar konjugatet (byt tecken på imaginärdelen) och sedan byter tecken på hela talet: $-\\bar{z} = -(3 - i) = -3 + i$.
+
+**Svar:** a) $\\bar{z}$&emsp;&emsp;b) $-\\bar{z}$&emsp;&emsp;c) $-z$`,
+        },
+        {
+            level: 2,
+            question: `Punkterna $A$, $B$ och $C$ i figuren är tre av hörnen i parallellogrammen $ABCD$, där hörnen följer på varandra i den ordningen.
+
+<svg viewBox="0 0 242 204" width="328" height="277" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplexa talplanet med rutnät och tre hörn A, B och C i en parallellogram ABCD."><line x1="8" y1="14" x2="8" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="60" y1="14" x2="60" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="86" y1="14" x2="86" y2="173.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="86" y1="192.88" x2="86" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="112" y1="14" x2="112" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="138" y1="14" x2="138" y2="173.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="138" y1="192.88" x2="138" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="164" y1="14" x2="164" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="190" y1="14" x2="190" y2="173.12" stroke="#d8cfbd" stroke-width="0.8"/><line x1="190" y1="192.88" x2="190" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="216" y1="14" x2="216" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="196" x2="216" y2="196" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="144" x2="216" y2="144" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="118" x2="10.08" y2="118" stroke="#d8cfbd" stroke-width="0.8"/><line x1="31.92" y1="118" x2="216" y2="118" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="92" x2="216" y2="92" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="66" x2="10.08" y2="66" stroke="#d8cfbd" stroke-width="0.8"/><line x1="31.92" y1="66" x2="216" y2="66" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="40" x2="216" y2="40" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="14" x2="216" y2="14" stroke="#d8cfbd" stroke-width="0.8"/><line x1="8" y1="170" x2="223" y2="170" stroke="#0f1620" stroke-width="1.3"/><polygon points="230,170 222,166 222,174" fill="#0f1620"/><line x1="34" y1="196" x2="34" y2="9" stroke="#0f1620" stroke-width="1.3"/><polygon points="34,2 30,10 38,10" fill="#0f1620"/><text x="228" y="187" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="42" y="11" font-size="12" fill="#0f1620">Im</text><text x="86" y="187" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="138" y="187" font-size="11" text-anchor="middle" fill="#0f1620">4</text><text x="190" y="187" font-size="11" text-anchor="middle" fill="#0f1620">6</text><text x="21" y="122" font-size="11" text-anchor="middle" fill="#0f1620">2</text><text x="21" y="70" font-size="11" text-anchor="middle" fill="#0f1620">4</text><circle cx="60" cy="144" r="3" fill="#0f1620"/><text x="47" y="162" font-size="14" text-anchor="middle" fill="#0f1620">A</text><circle cx="164" cy="118" r="3" fill="#0f1620"/><text x="177" y="136" font-size="14" text-anchor="middle" fill="#0f1620">B</text><circle cx="190" cy="40" r="3" fill="#0f1620"/><text x="203" y="32" font-size="14" text-anchor="middle" fill="#0f1620">C</text></svg>
+
+Bestäm det komplexa tal som det fjärde hörnet $D$ motsvarar.`,
+            answer: { value: 2, unit: '', tol: 0 },
+            delsvar: [
+                { value: 2, unit: '', etikett: 'realdel' },
+                { value: 4, unit: '', etikett: 'imaginärdel' },
+            ],
+            solution: `Ur figuren: $A = 1 + i$, $B = 5 + 2i$ och $C = 6 + 5i$.
+
+I en parallellogram är motstående sidor lika långa och parallella. Sidan från $A$ till $B$ ska därför vara samma förflyttning som sidan från $D$ till $C$. En förflyttning från en punkt till en annan motsvaras av skillnaden mellan talen, slutpunkten minus startpunkten:
+
+$$
+B - A = (5 + 2i) - (1 + i) = (5 - 1) + (2 - 1)i = 4 + i
+$$
+
+Från $D$ ska vi alltså gå $4 + i$ för att komma till $C$, så
+
+$$
+\\begin{aligned}
+D + (4 + i) &= C\\\\
+D &= C - (4 + i)\\\\
+D &= (6 + 5i) - (4 + i)\\\\
+D &= (6 - 4) + (5 - 1)i = 2 + 4i
+\\end{aligned}
+$$
+
+Kontroll: sidan från $A$ till $D$ är $D - A = (2 - 1) + (4 - 1)i = 1 + 3i$, och sidan från $B$ till $C$ är $C - B = (6 - 5) + (5 - 2)i = 1 + 3i$. De är lika, som de ska vara i en parallellogram.
+
+**Svar:** $D = 2 + 4i$`,
+        },
+        {
+            level: 2,
+            question: `En drönare startar i origo och flyger tre raka sträckor efter varandra. Sträckorna beskrivs av de komplexa talen<br>$w_1 = 3 + 4i$,&emsp;&emsp;$w_2 = -6 + i$&emsp;&emsp;och&emsp;&emsp;$w_3 = 2 - 7i$,<br>där realdelen är förflyttningen österut och imaginärdelen förflyttningen norrut. En enhet motsvarar $10\\ \\mathrm{m}$.<br>a) Vilket komplext tal motsvarar drönarens läge efter de tre sträckorna?<br>b) Vilket komplext tal beskriver den raka flygningen tillbaka till startpunkten?<br>c) Hur lång är den raka sträckan tillbaka? Svara i meter med två värdesiffror.`,
+            answer: { value: 22, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: -1, unit: '', etikett: 'realdel' },
+                { del: 'a', value: -2, unit: '', etikett: 'imaginärdel' },
+                { del: 'b', value: 1, unit: '', etikett: 'realdel' },
+                { del: 'b', value: 2, unit: '', etikett: 'imaginärdel' },
+                { del: 'c', value: 22, unit: 'm', etikett: 'sträcka' },
+            ],
+            solution: `a) Varje sträcka är en visare, och att flyga sträckorna efter varandra är att lägga visarna efter varandra. Läget blir summan:
+
+$$
+\\begin{aligned}
+w_1 + w_2 + w_3 &= (3 + 4i) + (-6 + i) + (2 - 7i)\\\\
+&= (3 - 6 + 2) + (4 + 1 - 7)i\\\\
+&= -1 - 2i
+\\end{aligned}
+$$
+
+**Svar:** $-1 - 2i$
+
+b) För att komma tillbaka till origo ska förflyttningen tillsammans med läget bli $0$. Det tal $u$ som söks uppfyller alltså
+
+$$
+\\begin{aligned}
+(-1 - 2i) + u &= 0\\\\
+u &= 1 + 2i
+\\end{aligned}
+$$
+
+**Svar:** $1 + 2i$
+
+c) Visaren $1 + 2i$ är hypotenusan i en rätvinklig triangel med kateterna $1$ (österut) och $2$ (norrut). Pythagoras sats ger längden i enheter:
+
+$$
+\\sqrt{1^2 + 2^2} = \\sqrt{5} \\approx 2{,}236
+$$
+
+En enhet är $10\\ \\mathrm{m}$, så sträckan är $2{,}236 \\cdot 10\\ \\mathrm{m} = 22{,}36\\ \\mathrm{m}$. Med två värdesiffror blir det $22\\ \\mathrm{m}$.
+
+**Svar:** $22\\ \\mathrm{m}$`,
+        },
+        {
+            level: 2,
+            question: `Talet $z = t + (2 - t)i$, där $t$ är ett reellt tal.<br>a) Visa att punkterna för $z$ ligger på en rät linje när $t$ varierar, och bestäm linjens ekvation med $x$ som realdel och $y$ som imaginärdel.<br>b) Bestäm det $t$ som gör avståndet från origo till punkten för $z$ så litet som möjligt. Ange också det minsta avståndet. Svara exakt.`,
+            answer: { value: 1, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1, unit: '', etikett: '$t =$' },
+                { del: 'b', value: 1.414, unit: '', etikett: 'minsta avstånd' },
+            ],
+            solution: `a) Punkten för $z$ har koordinaterna $x = t$ och $y = 2 - t$. Vi sätter in $t = x$ i uttrycket för $y$:
+
+$$
+y = 2 - x
+$$
+
+Det är en rät linje med lutningen $-1$ som skär Im-axeln i $2$. Varje värde på $t$ ger en punkt på linjen, och varje punkt på linjen fås med $t$ lika med punktens $x$-koordinat.
+
+**Svar:** Punkterna ligger på linjen $y = -x + 2$.
+
+b) Avståndet $d$ från origo till punkten $(t,\\ 2 - t)$ ges av Pythagoras sats:
+
+$$
+d = \\sqrt{t^2 + (2 - t)^2}
+$$
+
+Avståndet är minst när uttrycket under rottecknet är minst, eftersom roten växer när det den tas ur växer. Vi utvecklar och kvadratkompletterar:
+
+$$
+\\begin{aligned}
+t^2 + (2 - t)^2 &= t^2 + 4 - 4t + t^2\\\\
+&= 2t^2 - 4t + 4\\\\
+&= 2(t^2 - 2t + 2)\\\\
+&= 2\\big((t - 1)^2 + 1\\big)\\\\
+&= 2(t - 1)^2 + 2
+\\end{aligned}
+$$
+
+Kvadraten $(t - 1)^2$ är aldrig negativ och är $0$ bara när $t = 1$. Det minsta värdet under rottecknet är alltså $2$, och det fås för $t = 1$. Då är $z = 1 + (2 - 1)i = 1 + i$ och
+
+$$
+d = \\sqrt{2} \\approx 1{,}414
+$$
+
+Rimlighet: den punkt på linjen $y = -x + 2$ som ligger närmast origo är foten av normalen från origo. Normalen har lutningen $1$ (eftersom $-1 \\cdot 1 = -1$), alltså linjen $y = x$, och den skär $y = -x + 2$ där $x = -x + 2$, det vill säga i $(1,\\ 1)$. Det stämmer med $z = 1 + i$.
+
+**Svar:** $t = 1$, och det minsta avståndet är $\\sqrt{2}$.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────────
+        {
+            level: 3,
+            question: `a) Låt $z = 3 + 2i$. Beräkna $iz$, $i^2 z$ och $i^3 z$, och beskriv hur punkterna för $z$, $iz$, $i^2 z$ och $i^3 z$ ligger i det komplexa talplanet.<br>b) Visa att för varje komplext tal $z = a + bi$ skilt från $0$ är visaren för $iz$ lika lång som visaren för $z$ och vinkelrät mot den.<br>c) Vad händer geometriskt med punkten för ett komplext tal när talet multipliceras med $-i$? Motivera.`,
+            solution: `a) Vi multiplicerar in och använder att $i^2 = -1$:
+
+$$
+\\begin{aligned}
+iz &= i(3 + 2i) = 3i + 2i^2 = -2 + 3i\\\\
+i^2 z &= i(-2 + 3i) = -2i + 3i^2 = -3 - 2i\\\\
+i^3 z &= i(-3 - 2i) = -3i - 2i^2 = 2 - 3i
+\\end{aligned}
+$$
+
+Punkterna $(3,\\ 2)$, $(-2,\\ 3)$, $(-3,\\ -2)$ och $(2,\\ -3)$ ligger i första, andra, tredje och fjärde kvadranten. Alla fyra ligger lika långt från origo, $\\sqrt{3^2 + 2^2} = \\sqrt{13}$, och varje punkt är föregående punkt vriden ett kvarts varv moturs kring origo.
+
+**Svar:** $iz = -2 + 3i$, $i^2 z = -3 - 2i$ och $i^3 z = 2 - 3i$. Punkterna ligger på en cirkel med medelpunkt i origo, och varje multiplikation med $i$ vrider punkten ett kvarts varv moturs.
+
+b) Med $z = a + bi$ blir
+
+$$
+iz = i(a + bi) = ai + bi^2 = -b + ai
+$$
+
+så $z$ svarar mot punkten $(a,\\ b)$ och $iz$ mot punkten $(-b,\\ a)$.
+
+*Längden.* Med Pythagoras sats har visaren för $z$ längden $\\sqrt{a^2 + b^2}$, och visaren för $iz$ har längden $\\sqrt{(-b)^2 + a^2} = \\sqrt{a^2 + b^2}$. Längderna är lika.
+
+*Vinkelrätheten.* Om $a \\neq 0$ och $b \\neq 0$ ligger visarna på linjer genom origo med lutningarna $k_1 = \\dfrac{b}{a}$ och $k_2 = \\dfrac{a}{-b}$. Produkten är
+
+$$
+k_1 \\cdot k_2 = \\dfrac{b}{a} \\cdot \\dfrac{a}{-b} = -1
+$$
+
+och två linjer vars lutningar har produkten $-1$ är vinkelräta. Om $b = 0$ ligger $z = a$ på Re-axeln och $iz = ai$ på Im-axeln, och om $a = 0$ ligger $z = bi$ på Im-axeln och $iz = -b$ på Re-axeln. Även då är visarna vinkelräta.
+
+**Svar:** Visaren för $iz$ har samma längd $\\sqrt{a^2 + b^2}$ som visaren för $z$ och är vinkelrät mot den, alltså är multiplikation med $i$ en vridning ett kvarts varv kring origo (moturs, som i a).
+
+c) Eftersom $-i = i^3$ är multiplikation med $-i$ samma sak som att multiplicera med $i$ tre gånger, alltså tre kvarts varv moturs. Det är samma läge som ett kvarts varv medurs. Direkt: $-i(a + bi) = -ai - bi^2 = b - ai$, så punkten $(a,\\ b)$ hamnar i $(b,\\ -a)$. Med $z = 3 + 2i$ blir det $2 - 3i$, samma punkt som $i^3 z$ i a).
+
+**Svar:** Punkten vrids ett kvarts varv medurs kring origo.`,
+        },
+        {
+            level: 3,
+            question: `Punkterna för talen $z$ och $\\bar{z}$ bildar tillsammans med origo hörnen i en liksidig triangel med sidan $6$. Bestäm alla komplexa tal $z$ som uppfyller detta. Svara exakt.`,
+            solution: `Skriv $z = a + bi$ med reella $a$ och $b$. Då är $\\bar{z} = a - bi$, spegelbilden av $z$ i Re-axeln. Talet $z$ kan inte vara reellt, för då sammanfaller $z$ och $\\bar{z}$ och det blir ingen triangel. Alltså är $b \\neq 0$.
+
+*Sidan mellan $z$ och $\\bar{z}$.* Punkterna $(a,\\ b)$ och $(a,\\ -b)$ ligger rakt ovanför varandra, så avståndet mellan dem är skillnaden i höjd, $2|b|$. Sidan ska vara $6$:
+
+$$
+\\begin{aligned}
+2|b| &= 6\\\\
+|b| &= 3\\\\
+b &= \\pm 3
+\\end{aligned}
+$$
+
+*Sidan mellan origo och $z$.* Avståndet från origo till $(a,\\ b)$ är enligt Pythagoras sats $\\sqrt{a^2 + b^2}$, och det ska också vara $6$. Sidan från origo till $\\bar{z}$ blir då automatiskt lika lång, eftersom $\\bar{z}$ är spegelbilden av $z$.
+
+$$
+\\begin{aligned}
+\\sqrt{a^2 + b^2} &= 6\\\\
+a^2 + b^2 &= 36\\\\
+a^2 + 9 &= 36\\\\
+a^2 &= 27\\\\
+a &= \\pm\\sqrt{27}\\\\
+a &= \\pm 3\\sqrt{3}
+\\end{aligned}
+$$
+
+Varje kombination av tecken ger en lösning, eftersom villkoren bara innehåller $a^2$ och $|b|$. Med $a = 3\\sqrt{3}$ ligger triangeln till höger om Im-axeln och med $a = -3\\sqrt{3}$ till vänster. Tecknet på $b$ avgör bara om vi kallar den övre eller den nedre punkten för $z$.
+
+Rimlighet: $3\\sqrt{3} \\approx 5{,}2$, och höjden i en liksidig triangel med sidan $6$ är $\\sqrt{6^2 - 3^2} = \\sqrt{27} \\approx 5{,}2$. Hörnen $z$ och $\\bar{z}$ ligger alltså på höjdens avstånd från origo i sidled, som de ska.
+
+**Svar:** $z = 3\\sqrt{3} + 3i$, $z = 3\\sqrt{3} - 3i$, $z = -3\\sqrt{3} + 3i$ eller $z = -3\\sqrt{3} - 3i$`,
+        },
+        {
+            level: 3,
+            question: `Origo och punkten för talet $z = 4 + i$ är två intilliggande hörn i en kvadrat i det komplexa talplanet. Bestäm de komplexa tal som kvadratens två övriga hörn kan motsvara. Det finns två möjliga kvadrater.`,
+            solution: `Kalla hörnet som ligger intill origo (men inte är $z$) för $w = c + di$. Kvadratens sidor från origo är visarna för $z$ och $w$. De ska vara lika långa och vinkelräta, och det fjärde hörnet nås genom att lägga visarna efter varandra, alltså $z + w$.
+
+*Lika långa.* Visaren för $z$ har längden $\\sqrt{4^2 + 1^2} = \\sqrt{17}$, så
+
+$$
+c^2 + d^2 = 17 \\qquad (1)
+$$
+
+*Vinkelräta.* Visaren för $z$ ligger på en linje genom origo med lutningen $\\dfrac{1}{4}$. Visaren för $w$ ska ligga på en vinkelrät linje genom origo, alltså med lutningen $k$ där $\\dfrac{1}{4} \\cdot k = -1$, det vill säga $k = -4$. Punkten $(c,\\ d)$ ligger på den linjen:
+
+$$
+d = -4c \\qquad (2)
+$$
+
+*Insättning.* Detta i ekvation (1), $c^2 + d^2 = 17$, ger
+
+$$
+\\begin{aligned}
+c^2 + (-4c)^2 &= 17\\\\
+17c^2 &= 17\\\\
+c^2 &= 1\\\\
+c &= \\pm 1
+\\end{aligned}
+$$
+
+Detta i ekvation (2), $d = -4c$, ger $d = -4$ när $c = 1$ och $d = 4$ när $c = -1$. Alltså är $w = 1 - 4i$ eller $w = -1 + 4i$.
+
+*Fjärde hörnet.*
+
+$$
+\\begin{aligned}
+w = -1 + 4i:&\\quad z + w = (4 - 1) + (1 + 4)i = 3 + 5i\\\\
+w = 1 - 4i:&\\quad z + w = (4 + 1) + (1 - 4)i = 5 - 3i
+\\end{aligned}
+$$
+
+Kontroll av den första kvadraten: sidan från $z$ till $z + w$ är $(3 + 5i) - (4 + i) = -1 + 4i$, samma som $w$, och sidan från $w$ till $z + w$ är $(3 + 5i) - (-1 + 4i) = 4 + i$, samma som $z$. Alla fyra sidor har längden $\\sqrt{17}$.
+
+Den ena kvadraten ligger på vänstra sidan om visaren för $z$ (moturs från $z$), den andra på högra sidan.
+
+**Svar:** De övriga hörnen är $-1 + 4i$ och $3 + 5i$, eller $1 - 4i$ och $5 - 3i$.`,
+        },
+        {
+            level: 3,
+            question: `Låt $z$ och $w$ vara två komplexa tal vars punkter inte ligger på samma linje genom origo.<br>a) Visa att mittpunkten på sträckan mellan punkterna för $z$ och $w$ motsvaras av talet $\\dfrac{z + w}{2}$.<br>b) Figuren visar parallellogrammen med hörnen i origo $O$ och i punkterna för $z$, $z + w$ och $w$. Använd resultatet i a) för att visa att parallellogrammens diagonaler delar varandra mitt itu.
+
+<svg viewBox="0 0 304 202" width="413" height="274" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parallellogram med hörnen origo, z, z plus w och w, och de två diagonalerna streckade."><line x1="8" y1="164" x2="285" y2="164" stroke="#0f1620" stroke-width="1.3"/><polygon points="292,164 284,160 284,168" fill="#0f1620"/><line x1="38" y1="194" x2="38" y2="9" stroke="#0f1620" stroke-width="1.3"/><polygon points="38,2 34,10 42,10" fill="#0f1620"/><text x="290" y="181" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="46" y="11" font-size="12" fill="#0f1620">Im</text><line x1="38" y1="164" x2="188" y2="134" stroke="#2b4c9b" stroke-width="1.8"/><line x1="188" y1="134" x2="248" y2="44" stroke="#2b4c9b" stroke-width="1.8"/><line x1="248" y1="44" x2="98" y2="74" stroke="#2b4c9b" stroke-width="1.8"/><line x1="98" y1="74" x2="38" y2="164" stroke="#2b4c9b" stroke-width="1.8"/><line x1="38" y1="164" x2="248" y2="44" stroke="#0f1620" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="188" y1="134" x2="98" y2="74" stroke="#0f1620" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="38" cy="164" r="3" fill="#0f1620"/><text x="26" y="182.5" font-size="14" text-anchor="middle" fill="#0f1620">O</text><circle cx="188" cy="134" r="3" fill="#0f1620"/><text x="200" y="152.5" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">z</tspan></text><circle cx="248" cy="44" r="3" fill="#0f1620"/><text x="257" y="35.5" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">z</tspan> + <tspan font-style="italic">w</tspan></text><circle cx="98" cy="74" r="3" fill="#0f1620"/><text x="89" y="65.5" font-size="14" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">w</tspan></text></svg>
+
+c) En fyrhörning har hörnen i punkterna för $z_1$, $z_2$, $z_3$ och $z_4$, i den ordningen. Visa att mittpunkterna på fyrhörningens fyra sidor alltid är hörn i en parallellogram.`,
+            solution: `a) Skriv $z = a + bi$ och $w = c + di$. Punkterna är $(a,\\ b)$ och $(c,\\ d)$. Mittpunkten på sträckan mellan två punkter har medelvärdet av $x$-koordinaterna och medelvärdet av $y$-koordinaterna som koordinater:
+
+$$
+\\left( \\dfrac{a + c}{2},\\ \\dfrac{b + d}{2} \\right)
+$$
+
+Det komplexa tal som svarar mot den punkten är
+
+$$
+\\dfrac{a + c}{2} + \\dfrac{b + d}{2}\\,i = \\dfrac{(a + c) + (b + d)i}{2} = \\dfrac{(a + bi) + (c + di)}{2} = \\dfrac{z + w}{2}
+$$
+
+vilket skulle visas.
+
+b) Parallellogrammen har två diagonaler.
+
+*Diagonalen från $O$ till $z + w$.* Origo motsvarar talet $0$. Enligt a) är mittpunkten
+
+$$
+\\dfrac{0 + (z + w)}{2} = \\dfrac{z + w}{2}
+$$
+
+*Diagonalen från $z$ till $w$.* Enligt a) är mittpunkten
+
+$$
+\\dfrac{z + w}{2}
+$$
+
+Båda diagonalerna har alltså samma mittpunkt, punkten för $\\dfrac{z + w}{2}$. Där korsar de varandra, och eftersom punkten är mittpunkt på båda delas båda diagonalerna i två lika långa delar.
+
+**Svar:** Båda diagonalerna har mittpunkten $\\dfrac{z + w}{2}$, så de skär varandra i sina mittpunkter och delar varandra mitt itu.
+
+c) Enligt a) motsvaras mittpunkterna på sidorna $z_1z_2$, $z_2z_3$, $z_3z_4$ och $z_4z_1$ av talen
+
+$$
+M_1 = \\dfrac{z_1 + z_2}{2},\\quad M_2 = \\dfrac{z_2 + z_3}{2},\\quad M_3 = \\dfrac{z_3 + z_4}{2},\\quad M_4 = \\dfrac{z_4 + z_1}{2}
+$$
+
+En sida i en figur är en förflyttning från en punkt till en annan, och förflyttningen motsvaras av slutpunkten minus startpunkten. Vi jämför de motstående sidorna $M_1M_2$ och $M_4M_3$:
+
+$$
+\\begin{aligned}
+M_2 - M_1 &= \\dfrac{(z_2 + z_3) - (z_1 + z_2)}{2} = \\dfrac{z_3 - z_1}{2}\\\\
+M_3 - M_4 &= \\dfrac{(z_3 + z_4) - (z_4 + z_1)}{2} = \\dfrac{z_3 - z_1}{2}
+\\end{aligned}
+$$
+
+Förflyttningarna är lika, så sidorna $M_1M_2$ och $M_4M_3$ är lika långa och parallella. På samma sätt för det andra paret:
+
+$$
+\\begin{aligned}
+M_4 - M_1 &= \\dfrac{(z_4 + z_1) - (z_1 + z_2)}{2} = \\dfrac{z_4 - z_2}{2}\\\\
+M_3 - M_2 &= \\dfrac{(z_3 + z_4) - (z_2 + z_3)}{2} = \\dfrac{z_4 - z_2}{2}
+\\end{aligned}
+$$
+
+Båda paren av motstående sidor är alltså lika långa och parallella, och då är $M_1M_2M_3M_4$ en parallellogram. Räkningen gäller för alla $z_1$, $z_2$, $z_3$ och $z_4$, alltså för varje fyrhörning. Den visar dessutom att sidorna i parallellogrammen är parallella med fyrhörningens diagonaler ($z_3 - z_1$ och $z_4 - z_2$) och hälften så långa.
+
+**Svar:** Motstående sidor i $M_1M_2M_3M_4$ motsvaras av samma tal, $\\dfrac{z_3 - z_1}{2}$ respektive $\\dfrac{z_4 - z_2}{2}$, så de är lika långa och parallella och fyrhörningen $M_1M_2M_3M_4$ är en parallellogram.`,
+        },
+        {
+            level: 3,
+            question: `Punkten för talet $z$ ligger i andra kvadranten. I vilken kvadrant ligger punkten för talet $i \\cdot \\bar{z}$?`,
+            choices: [
+                `Första kvadranten`,
+                `Andra kvadranten`,
+                `Tredje kvadranten`,
+                `Fjärde kvadranten`,
+                `Det beror på vilket tal $z$ är`,
+            ],
+            correct: 3,
+            solution: `Skriv $z = a + bi$. Andra kvadranten betyder $a < 0$ och $b > 0$. Då är $\\bar{z} = a - bi$ och
+
+$$
+i \\cdot \\bar{z} = i(a - bi) = ai - bi^2 = b + ai
+$$
+
+Realdelen är $b$, som är positiv, och imaginärdelen är $a$, som är negativ. Positiv realdel och negativ imaginärdel ger fjärde kvadranten, oavsett vilket tal i andra kvadranten $z$ är.
+
+Geometriskt: konjugatet speglar $z$ i Re-axeln ned till tredje kvadranten, och multiplikation med $i$ vrider sedan punkten ett kvarts varv moturs, från tredje till fjärde kvadranten.
+
+Exempel som kontroll: $z = -2 + 5i$ ger $\\bar{z} = -2 - 5i$ och $i \\cdot \\bar{z} = -2i - 5i^2 = 5 - 2i$, som ligger i fjärde kvadranten.
+
+**Svar:** Fjärde kvadranten`,
+        },
+        {
+            level: 3,
+            question: `a) Bestäm alla komplexa tal $z$ sådana att punkterna för $z + \\bar{z}$ och $z - \\bar{z}$ ligger lika långt från origo, och beskriv var punkterna för dessa $z$ ligger i det komplexa talplanet.<br>b) Bestäm de tal $z$ från a) vars punkter ligger på avståndet $4$ från punkten för talet $2$. Svara exakt.`,
+            solution: `a) Skriv $z = a + bi$ med reella $a$ och $b$. Då är $\\bar{z} = a - bi$ och
+
+$$
+\\begin{aligned}
+z + \\bar{z} &= (a + bi) + (a - bi) = 2a\\\\
+z - \\bar{z} &= (a + bi) - (a - bi) = 2bi
+\\end{aligned}
+$$
+
+Talet $2a$ är reellt, så dess punkt ligger på Re-axeln på avståndet $2|a|$ från origo. Talet $2bi$ är rent imaginärt, så dess punkt ligger på Im-axeln på avståndet $2|b|$ från origo. Villkoret blir
+
+$$
+\\begin{aligned}
+2|b| &= 2|a|\\\\
+|b| &= |a|
+\\end{aligned}
+$$
+
+Det betyder att $b = a$ eller $b = -a$. Med $x$ som realdel och $y$ som imaginärdel ligger punkterna alltså på linjen $y = x$ eller på linjen $y = -x$. Även $z = 0$ uppfyller villkoret, eftersom båda punkterna då ligger i origo, och origo ligger på båda linjerna.
+
+**Svar:** Alla $z = a + ai$ och alla $z = a - ai$ där $a$ är reellt. Punkterna ligger på de två linjerna $y = x$ och $y = -x$, som skär varandra i origo.
+
+b) Punkten för talet $2$ är $(2,\\ 0)$. Avståndet från $(x,\\ y)$ till $(2,\\ 0)$ ges av Pythagoras sats, och det ska vara $4$:
+
+$$
+(x - 2)^2 + y^2 = 16 \\qquad (1)
+$$
+
+Punkterna ligger alltså på en cirkel med medelpunkten $2$ och radien $4$, och vi söker cirkelns skärningspunkter med de två linjerna från a). På båda linjerna är $y^2 = x^2$. Detta i ekvation (1), $(x - 2)^2 + y^2 = 16$, ger
+
+$$
+\\begin{aligned}
+(x - 2)^2 + x^2 &= 16\\\\
+x^2 - 4x + 4 + x^2 &= 16\\\\
+2x^2 - 4x - 12 &= 0\\\\
+x^2 - 2x - 6 &= 0\\\\
+x &= 1 \\pm \\sqrt{1 + 6}\\\\
+x &= 1 \\pm \\sqrt{7}
+\\end{aligned}
+$$
+
+Varje $x$-värde ger en punkt på linjen $y = x$ och en på linjen $y = -x$, alltså fyra punkter:
+
+<svg viewBox="0 0 250 230" width="337" height="310" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplexa talplanet med linjerna y lika med x och y lika med minus x, en cirkel med medelpunkt i 2 och radien 4 samt de fyra skärningspunkterna."><line x1="4" y1="115" x2="233" y2="115" stroke="#0f1620" stroke-width="1.3"/><polygon points="240,115 232,111 232,119" fill="#0f1620"/><line x1="80" y1="226" x2="80" y2="11" stroke="#0f1620" stroke-width="1.3"/><polygon points="80,4 76,12 84,12" fill="#0f1620"/><text x="240" y="131" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="88" y="13" font-size="12" fill="#0f1620">Im</text><circle cx="120" cy="115" r="80" fill="none" stroke="#b03a2e" stroke-width="1.6"/><line x1="10" y1="185" x2="180" y2="15" stroke="#2b4c9b" stroke-width="1.6"/><line x1="10" y1="45" x2="180" y2="215" stroke="#2b4c9b" stroke-width="1.6"/><circle cx="120" cy="115" r="2.6" fill="#b03a2e"/><text x="120" y="131" font-size="11" text-anchor="middle" fill="#0f1620">2</text><circle cx="152.9" cy="42.1" r="3.2" fill="#0f1620"/><circle cx="152.9" cy="187.9" r="3.2" fill="#0f1620"/><circle cx="47.1" cy="147.9" r="3.2" fill="#0f1620"/><circle cx="47.1" cy="82.1" r="3.2" fill="#0f1620"/><text x="186" y="22" font-size="12" fill="#2b4c9b"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan></text><text x="186" y="216" font-size="12" fill="#2b4c9b"><tspan font-style="italic">y</tspan> = −<tspan font-style="italic">x</tspan></text></svg>
+
+Rimlighet: $1 + \\sqrt{7} \\approx 3{,}6$ och $1 - \\sqrt{7} \\approx -1{,}6$. Punkten $(3{,}6;\\ 3{,}6)$ ligger på avståndet $\\sqrt{1{,}6^2 + 3{,}6^2} \\approx 4$ från $(2,\\ 0)$, som den ska.
+
+**Svar:** $z = (1 + \\sqrt{7})(1 + i)$, $z = (1 + \\sqrt{7})(1 - i)$, $z = (1 - \\sqrt{7})(1 + i)$ och $z = (1 - \\sqrt{7})(1 - i)$`,
+        },
+        {
+            level: 3,
+            question: `Visarna för de komplexa talen $z$ och $w$ har längderna $5$ respektive $3$.<br>a) Vilket är det största och vilket är det minsta möjliga avståndet från origo till punkten för $z + w$? Motivera, och ge för båda fallen ett exempel på $z$ och $w$.<br>b) Ge ett exempel på $z$ och $w$ med dessa längder sådana att punkten för $z + w$ ligger på avståndet $4$ från origo. Motivera.`,
+            answer: { value: 8, unit: '', tol: 0 },
+            delsvar: [
+                { del: 'a', value: 8, unit: '', etikett: 'största avstånd' },
+                { del: 'a', value: 2, unit: '', etikett: 'minsta avstånd' },
+                { del: 'b' },
+            ],
+            solution: `a) Summan $z + w$ får vi geometriskt genom att flytta visaren för $w$ så att den börjar i spetsen på visaren för $z$. Spetsen på den flyttade visaren är punkten för $z + w$. Den ligger alltså på avståndet $3$ från punkten för $z$, som i sin tur ligger på avståndet $5$ från origo.
+
+Om visarna inte är parallella bildar origo, punkten för $z$ och punkten för $z + w$ en triangel med sidorna $5$ och $3$. I en triangel är en sida alltid kortare än summan av de två andra och längre än deras skillnad, så den tredje sidan $d$, avståndet från origo till $z + w$, uppfyller
+
+$$
+5 - 3 < d < 5 + 3
+$$
+
+Gränserna nås bara när triangeln blir platt, alltså när visarna är parallella:
+
+- Pekar $w$ åt samma håll som $z$ läggs längderna ihop: $d = 5 + 3 = 8$. Exempel: $z = 5$ och $w = 3$ ger $z + w = 8$.
+- Pekar $w$ åt motsatt håll dras längderna ifrån varandra: $d = 5 - 3 = 2$. Exempel: $z = 5$ och $w = -3$ ger $z + w = 2$.
+
+**Svar:** Största avståndet är $8$ (till exempel $z = 5$, $w = 3$) och minsta avståndet är $2$ (till exempel $z = 5$, $w = -3$).
+
+b) Nu ska triangeln med hörnen origo, $z$ och $z + w$ ha sidorna $5$, $3$ och $4$. Eftersom
+
+$$
+3^2 + 4^2 = 9 + 16 = 25 = 5^2
+$$
+
+är triangeln rätvinklig enligt Pythagoras sats (omvändningen), med den räta vinkeln mitt emot den längsta sidan $5$, alltså i hörnet $z + w$. Sidan från origo till $z + w$ (längd $4$) och sidan från $z + w$ till $z$ (längd $3$) ska därför vara vinkelräta.
+
+Vi väljer $z + w = 4$ på Re-axeln. Sidan från $z + w$ till $z$ ska då vara lodrät med längden $3$, så vi väljer $z = 4 + 3i$. Kontroll av längden: $\\sqrt{4^2 + 3^2} = \\sqrt{25} = 5$. Talet $w$ blir
+
+$$
+w = (z + w) - z = 4 - (4 + 3i) = -3i
+$$
+
+som har längden $3$. Summan är $z + w = (4 + 3i) + (-3i) = 4$, på avståndet $4$ från origo.
+
+**Svar:** Till exempel $z = 4 + 3i$ och $w = -3i$, som ger $z + w = 4$.`,
         },
     ],
 'ma4-4.6': [
@@ -224604,7 +233516,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Ange $z = 2(\\cos 120^\\circ + i\\sin 120^\\circ)$ på formen $a + bi$.`,
             choices: [
                 `$-1 + \\sqrt{3}\\,i$`,
@@ -224626,7 +233538,7 @@ $$
 **Svar:** $-1 + \\sqrt{3}\\,i$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Bestäm $\\arg z$ i grader för $z = -1 + i$.`,
             choices: [
                 `$45^\\circ$`,
@@ -224651,7 +233563,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Talet $z$ ligger på cirkeln $|z + (-3 - 2i)| = 2$. Vilket är det minsta möjliga värdet av $|z|$?`,
             choices: [
                 `$\\sqrt{13} - 2$`,
@@ -224681,6 +233593,738 @@ $$
 Alternativet $\\sqrt{13} + 2$ är i stället det **största** värdet av $|z|$.
 
 **Svar:** $\\sqrt{13} - 2$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar talet $z$ som en visare i det komplexa talplanet.
+
+<svg viewBox="0 0 260 202" width="380" height="295" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplext talplan med rutnät. En visare går från origo till talet z, som ligger fyra rutor till vänster och tre rutor upp."><line x1="22" y1="180" x2="22" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="48" y1="180" x2="48" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="74" y1="180" x2="74" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="100" y1="180" x2="100" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="126" y1="180" x2="126" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="152" y1="180" x2="152" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="178" y1="180" x2="178" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="204" y1="180" x2="204" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="230" y1="180" x2="230" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="180" x2="230" y2="180" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="154" x2="230" y2="154" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="128" x2="230" y2="128" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="102" x2="230" y2="102" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="76" x2="230" y2="76" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="50" x2="230" y2="50" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="24" x2="230" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="128" x2="238" y2="128" stroke="#1f2530" stroke-width="1.3"/><polygon points="246,128 237,124 237,132" fill="#1f2530"/><line x1="152" y1="180" x2="152" y2="16" stroke="#1f2530" stroke-width="1.3"/><polygon points="152,8 148,17 156,17" fill="#1f2530"/><text x="244" y="121" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="160" y="17" font-size="12" fill="#1f2530">Im</text><text x="48" y="142" font-size="11" text-anchor="middle" fill="#1f2530">−4</text><text x="100" y="142" font-size="11" text-anchor="middle" fill="#1f2530">−2</text><text x="204" y="142" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="147" y="80" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="147" y="28" font-size="11" text-anchor="end" fill="#1f2530">4</text><text x="147" y="184" font-size="11" text-anchor="end" fill="#1f2530">−2</text><line x1="152" y1="128" x2="56.0" y2="56.0" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="butt"/><polygon points="48,50 58.7,52.4 53.3,59.6" fill="#1d4ed8"/><text x="42" y="42" font-size="13" text-anchor="end" fill="#1d4ed8"><tspan font-style="italic">z</tspan></text></svg>
+
+Bestäm<br>a)&nbsp;$|z|$&emsp;&emsp;b)&nbsp;$\\arg z$ i grader, i intervallet $0^\\circ \\leq v < 360^\\circ$ och med en decimal.`,
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$|z| =$' },
+                { del: 'b', value: 143.1, unit: '°', tol: 0.002, etikett: '$\\arg z =$' },
+            ],
+            solution: `Vi läser av visarens spets: fyra rutor åt vänster och tre rutor uppåt. Alltså är $z = -4 + 3i$, med $a = -4$ och $b = 3$.
+
+**a)** Absolutbeloppet är visarens längd.
+
+$$
+|z| = \\sqrt{a^2 + b^2} = \\sqrt{(-4)^2 + 3^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5
+$$
+
+**Svar:** $|z| = 5$
+
+**b)** Argumentet bestäms av tangens:
+
+$$
+\\tan v = \\frac{b}{a} = \\frac{3}{-4} = -0{,}75 \\quad\\Rightarrow\\quad \\tan^{-1}(-0{,}75) \\approx -36{,}87^\\circ
+$$
+
+Talet ligger i **andra kvadranten** ($a < 0$), men räknarens vinkel pekar in i fjärde kvadranten. Vi lägger därför till $180^\\circ$:
+
+$$
+v \\approx -36{,}87^\\circ + 180^\\circ = 143{,}13^\\circ \\approx 143{,}1^\\circ
+$$
+
+Rimligt: visaren i figuren pekar snett upp åt vänster, alltså mellan $90^\\circ$ och $180^\\circ$.
+
+**Svar:** $\\arg z \\approx 143{,}1^\\circ$`,
+        },
+        {
+            level: 1,
+            question: `Skriv talet på formen $a + bi$. Svara exakt.<br>a)&nbsp;$6(\\cos 90^\\circ + i\\sin 90^\\circ)$&emsp;&emsp;b)&nbsp;$3(\\cos 180^\\circ + i\\sin 180^\\circ)$&emsp;&emsp;c)&nbsp;$2(\\cos 30^\\circ + i\\sin 30^\\circ)$`,
+            delsvar: [
+                { del: 'a', value: 0, unit: '', etikett: '$a =$' },
+                { del: 'a', value: 6, unit: '', etikett: '$b =$' },
+                { del: 'b', value: -3, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 0, unit: '', etikett: '$b =$' },
+                { del: 'c', value: 1.732, unit: '', tol: 0.005, etikett: '$a =$' },
+                { del: 'c', value: 1, unit: '', etikett: '$b =$' },
+            ],
+            solution: `Ur den polära formen $z = r(\\cos v + i\\sin v)$ får vi realdelen $a = r\\cos v$ och imaginärdelen $b = r\\sin v$.
+
+**a)** Här är $r = 6$ och $v = 90^\\circ$, med $\\cos 90^\\circ = 0$ och $\\sin 90^\\circ = 1$.
+
+$$
+a = 6 \\cdot 0 = 0 \\qquad b = 6 \\cdot 1 = 6
+$$
+
+Visaren pekar rakt uppåt längs den imaginära axeln.
+
+**Svar:** $6i$
+
+**b)** Här är $r = 3$ och $v = 180^\\circ$, med $\\cos 180^\\circ = -1$ och $\\sin 180^\\circ = 0$.
+
+$$
+a = 3 \\cdot (-1) = -3 \\qquad b = 3 \\cdot 0 = 0
+$$
+
+Visaren pekar rakt åt vänster längs den reella axeln, så talet är reellt.
+
+**Svar:** $-3$
+
+**c)** Här är $r = 2$ och $v = 30^\\circ$, med $\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$ och $\\sin 30^\\circ = \\dfrac{1}{2}$.
+
+$$
+a = 2 \\cdot \\frac{\\sqrt{3}}{2} = \\sqrt{3} \\qquad b = 2 \\cdot \\frac{1}{2} = 1
+$$
+
+**Svar:** $\\sqrt{3} + i$ (ungefär $1{,}73 + i$)`,
+        },
+        {
+            level: 1,
+            question: `Bestäm avståndet i det komplexa talplanet mellan talen $z = 2 + 5i$ och $w = -4 - 3i$.`,
+            answer: { value: 10, unit: '', tol: 0.01 },
+            solution: `Avståndet mellan $z$ och $w$ är absolutbeloppet av differensen, $|z - w|$. Vi beräknar först differensen genom att subtrahera realdelarna för sig och imaginärdelarna för sig:
+
+$$
+z - w = (2 + 5i) - (-4 - 3i) = 2 + 4 + 5i + 3i = 6 + 8i
+$$
+
+Sedan beräknar vi beloppet:
+
+$$
+|z - w| = |6 + 8i| = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10
+$$
+
+**Svar:** $10$`,
+        },
+        {
+            level: 1,
+            question: `Talet $z = 3(\\cos 300^\\circ + i\\sin 300^\\circ)$ är skrivet på polär form. I vilken kvadrant i det komplexa talplanet ligger $z$?`,
+            choices: [
+                `Första kvadranten`,
+                `Andra kvadranten`,
+                `Tredje kvadranten`,
+                `Fjärde kvadranten`,
+            ],
+            correct: 3,
+            solution: `Argumentet $v = 300^\\circ$ ligger mellan $270^\\circ$ och $360^\\circ$, alltså i fjärde kvadranten.
+
+Vi kan också kontrollera med tecknen på real- och imaginärdelen:
+
+$$
+a = 3\\cos 300^\\circ = 3 \\cdot \\frac{1}{2} = 1{,}5 > 0 \\qquad b = 3\\sin 300^\\circ = 3 \\cdot \\left(-\\frac{\\sqrt{3}}{2}\\right) < 0
+$$
+
+Positiv realdel och negativ imaginärdel betyder fjärde kvadranten.
+
+**Svar:** Fjärde kvadranten`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Om det komplexa talet $z$ vet man att $|z| = 10$, att $\\tan(\\arg z) = -\\dfrac{3}{4}$ och att $z$ ligger i andra kvadranten. Bestäm $z$ på formen $a + bi$. Svara exakt.`,
+            delsvar: [
+                { value: -8, unit: '', etikett: '$a =$' },
+                { value: 6, unit: '', etikett: '$b =$' },
+            ],
+            solution: `Vi skriver $z = a + bi$ och översätter de tre upplysningarna till villkor på $a$ och $b$.
+
+Argumentet bestäms av $\\tan v = \\dfrac{b}{a}$, så
+
+$$
+\\frac{b}{a} = -\\frac{3}{4} \\quad\\Leftrightarrow\\quad b = -\\frac{3}{4}a \\tag{1}
+$$
+
+Absolutbeloppet ger
+
+$$
+\\sqrt{a^2 + b^2} = 10 \\quad\\Leftrightarrow\\quad a^2 + b^2 = 100 \\tag{2}
+$$
+
+Detta i ekvation (2), $a^2 + b^2 = 100$, ger
+
+$$
+a^2 + \\left(-\\frac{3}{4}a\\right)^2 = 100 \\quad\\Leftrightarrow\\quad a^2 + \\frac{9}{16}a^2 = 100 \\quad\\Leftrightarrow\\quad \\frac{25}{16}a^2 = 100
+$$
+
+$$
+a^2 = 100 \\cdot \\frac{16}{25} = 64 \\quad\\Leftrightarrow\\quad a = \\pm 8
+$$
+
+Talet ligger i andra kvadranten, där realdelen är negativ. Alltså är $a = -8$.
+
+Detta i ekvation (1), $b = -\\dfrac{3}{4}a$, ger
+
+$$
+b = -\\frac{3}{4} \\cdot (-8) = 6
+$$
+
+Kontroll: $b = 6 > 0$, som det ska vara i andra kvadranten, och $|-8 + 6i| = \\sqrt{64 + 36} = \\sqrt{100} = 10$.
+
+Lösningen $a = 8$ ger $8 - 6i$, som har samma tangensvärde men ligger i fjärde kvadranten.
+
+**Svar:** $z = -8 + 6i$`,
+        },
+        {
+            level: 2,
+            question: `En mängd i det komplexa talplanet ges av $|z - 2 + i| = 3$.<br>a) Ange medelpunkt och radie för den cirkel som ekvationen beskriver.<br>b) Ligger talet $4 + 2i$ innanför, på eller utanför cirkeln? Motivera.`,
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: 'medelpunktens realdel' },
+                { del: 'a', value: -1, unit: '', etikett: 'medelpunktens imaginärdel' },
+                { del: 'a', value: 3, unit: '', etikett: 'radie' },
+            ],
+            solution: `**a)** För att kunna tolka uttrycket som ett avstånd skriver vi det som en **differens** $|z - w|$. Vi sätter de två sista termerna inom en parentes med minustecken framför:
+
+$$
+z - 2 + i = z - (2 - i)
+$$
+
+Ekvationen blir $|z - (2 - i)| = 3$. Den säger att avståndet från $z$ till talet $2 - i$ alltid är $3$. Det är en cirkel med medelpunkten $2 - i$ och radien $3$.
+
+**Svar:** Medelpunkt $2 - i$ och radie $3$
+
+**b)** Vi beräknar avståndet från $4 + 2i$ till medelpunkten $2 - i$:
+
+$$
+|(4 + 2i) - (2 - i)| = |2 + 3i| = \\sqrt{2^2 + 3^2} = \\sqrt{13} \\approx 3{,}6
+$$
+
+Avståndet är större än radien $3$, så talet ligger utanför cirkeln.
+
+**Svar:** Utanför, eftersom avståndet till medelpunkten är $\\sqrt{13} \\approx 3{,}6$, som är större än radien $3$.`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar talen $z$ och $w$ i det komplexa talplanet.
+
+<svg viewBox="0 0 234 202" width="342" height="295" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplext talplan med rutnät och två markerade tal z och w."><line x1="22" y1="180" x2="22" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="48" y1="180" x2="48" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="74" y1="180" x2="74" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="100" y1="180" x2="100" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="126" y1="180" x2="126" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="152" y1="180" x2="152" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="178" y1="180" x2="178" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="204" y1="180" x2="204" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="180" x2="204" y2="180" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="154" x2="204" y2="154" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="128" x2="204" y2="128" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="102" x2="204" y2="102" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="76" x2="204" y2="76" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="50" x2="204" y2="50" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="24" x2="204" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="154" x2="212" y2="154" stroke="#1f2530" stroke-width="1.3"/><polygon points="220,154 211,150 211,158" fill="#1f2530"/><line x1="48" y1="180" x2="48" y2="16" stroke="#1f2530" stroke-width="1.3"/><polygon points="48,8 44,17 52,17" fill="#1f2530"/><text x="218" y="147" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="56" y="17" font-size="12" fill="#1f2530">Im</text><text x="100" y="168" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="152" y="168" font-size="11" text-anchor="middle" fill="#1f2530">4</text><text x="204" y="168" font-size="11" text-anchor="middle" fill="#1f2530">6</text><text x="43" y="106" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="43" y="54" font-size="11" text-anchor="end" fill="#1f2530">4</text><circle cx="74" cy="50" r="3.4" fill="#1d4ed8"/><text x="82" y="44" font-size="13" text-anchor="start" fill="#1d4ed8"><tspan font-style="italic">z</tspan></text><circle cx="152" cy="128" r="3.4" fill="#b4322a"/><text x="160" y="122" font-size="13" text-anchor="start" fill="#b4322a"><tspan font-style="italic">w</tspan></text></svg>
+
+Bestäm<br>a)&nbsp;$|z - w|$ exakt&emsp;&emsp;b)&nbsp;$\\arg(z - w)$ i grader.`,
+            delsvar: [
+                { del: 'a', value: 4.243, unit: '', tol: 0.005, etikett: '$|z - w| =$' },
+                { del: 'b', value: 135, unit: '°', tol: 0.002, etikett: '$\\arg(z - w) =$' },
+            ],
+            solution: `Vi läser av talen i figuren: $z = 1 + 4i$ och $w = 4 + i$. Differensen är
+
+$$
+z - w = (1 + 4i) - (4 + i) = 1 - 4 + 4i - i = -3 + 3i
+$$
+
+Geometriskt är $z - w$ den visare som går från $w$ till $z$: tre rutor åt vänster och tre rutor uppåt.
+
+**a)** Beloppet av differensen är avståndet mellan punkterna:
+
+$$
+|z - w| = |-3 + 3i| = \\sqrt{(-3)^2 + 3^2} = \\sqrt{18} = 3\\sqrt{2} \\approx 4{,}24
+$$
+
+**Svar:** $|z - w| = 3\\sqrt{2}$
+
+**b)** Talet $-3 + 3i$ har $a < 0$ och $b > 0$ och ligger alltså i **andra kvadranten**.
+
+$$
+\\tan v = \\frac{b}{a} = \\frac{3}{-3} = -1 \\quad\\Rightarrow\\quad \\tan^{-1}(-1) = -45^\\circ
+$$
+
+Vi lägger till $180^\\circ$ eftersom $a < 0$:
+
+$$
+v = -45^\\circ + 180^\\circ = 135^\\circ
+$$
+
+Rimligt: sträckan från $w$ till $z$ i figuren går snett upp åt vänster, lika långt åt båda hållen, alltså mitt emellan $90^\\circ$ och $180^\\circ$.
+
+**Svar:** $\\arg(z - w) = 135^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `Talet $z = 2(\\cos 40^\\circ + i\\sin 40^\\circ)$ är givet. Ange absolutbelopp och argument för<br>a)&nbsp;konjugatet $\\bar{z}$&emsp;&emsp;b)&nbsp;talet $-z$<br>Ange argumenten i intervallet $0^\\circ \\leq v < 360^\\circ$.`,
+            delsvar: [
+                { del: 'a', value: 2, unit: '', etikett: '$|\\bar{z}| =$' },
+                { del: 'a', value: 320, unit: '°', tol: 0.002, etikett: '$\\arg \\bar{z} =$' },
+                { del: 'b', value: 2, unit: '', etikett: '$|-z| =$' },
+                { del: 'b', value: 220, unit: '°', tol: 0.002, etikett: '$\\arg(-z) =$' },
+            ],
+            solution: `Vi skriver $z = a + bi$ med $a = 2\\cos 40^\\circ$ och $b = 2\\sin 40^\\circ$. Båda är positiva, så $z$ ligger i första kvadranten.
+
+**a)** Konjugatet är $\\bar{z} = a - bi$. Bara tecknet på imaginärdelen byts, så visaren speglas i den reella axeln. Längden blir densamma:
+
+$$
+|\\bar{z}| = \\sqrt{a^2 + (-b)^2} = \\sqrt{a^2 + b^2} = |z| = 2
+$$
+
+Speglingen gör att vinkeln byter tecken: $-40^\\circ$. I intervallet $0^\\circ \\leq v < 360^\\circ$ blir det
+
+$$
+-40^\\circ + 360^\\circ = 320^\\circ
+$$
+
+**Svar:** $|\\bar{z}| = 2$ och $\\arg \\bar{z} = 320^\\circ$
+
+**b)** Talet $-z = -a - bi$ har båda tecknen bytta, så visaren pekar åt rakt motsatt håll. Längden är fortfarande
+
+$$
+|-z| = \\sqrt{(-a)^2 + (-b)^2} = \\sqrt{a^2 + b^2} = 2
+$$
+
+Eftersom $\\dfrac{-b}{-a} = \\dfrac{b}{a}$ har $-z$ samma tangensvärde som $z$, men ligger i tredje kvadranten ($-a < 0$). Vi lägger därför till $180^\\circ$:
+
+$$
+40^\\circ + 180^\\circ = 220^\\circ
+$$
+
+**Svar:** $|-z| = 2$ och $\\arg(-z) = 220^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `En karta läggs i det komplexa talplanet med en längdenhet lika med $1$ km. Tre byar ligger i punkterna $0$, $6$ och $4i$. En mobilmast ska placeras på samma avstånd från alla tre byarna. Var ska masten stå, och hur långt är det från masten till byarna? Svara exakt och med en decimal.`,
+            delsvar: [
+                { value: 3, unit: '', etikett: 'mastens realdel' },
+                { value: 2, unit: '', etikett: 'mastens imaginärdel' },
+                { value: 3.6, unit: 'km', tol: 0.02, etikett: 'avstånd' },
+            ],
+            solution: `Låt masten stå i $z = x + yi$. Avståndet till en by $w$ är $|z - w|$, så villkoren är
+
+$$
+|z - 0| = |z - 6| \\qquad |z - 0| = |z - 4i|
+$$
+
+**Första villkoret.** Båda leden kvadreras:
+
+$$
+x^2 + y^2 = (x - 6)^2 + y^2 = x^2 - 12x + 36 + y^2
+$$
+
+$x^2$ och $y^2$ tar ut varandra, och kvar blir $0 = -12x + 36$, alltså $x = 3$. Det är mittpunktsnormalen till sträckan mellan $0$ och $6$.
+
+**Andra villkoret.** På samma sätt:
+
+$$
+x^2 + y^2 = x^2 + (y - 4)^2 = x^2 + y^2 - 8y + 16
+$$
+
+Kvar blir $0 = -8y + 16$, alltså $y = 2$. Det är mittpunktsnormalen till sträckan mellan $0$ och $4i$.
+
+Masten ska alltså stå i $z = 3 + 2i$, där de två mittpunktsnormalerna skär varandra. Avståndet till byarna är
+
+$$
+|3 + 2i| = \\sqrt{3^2 + 2^2} = \\sqrt{13} \\approx 3{,}6
+$$
+
+Kontroll mot de andra byarna: $|3 + 2i - 6| = |-3 + 2i| = \\sqrt{13}$ och $|3 + 2i - 4i| = |3 - 2i| = \\sqrt{13}$. Alla tre avstånden är lika.
+
+Rimlighet: byarna bildar en rätvinklig triangel med den räta vinkeln i origo. Punkten $3 + 2i$ är mittpunkten på hypotenusan mellan $6$ och $4i$, och mittpunkten på hypotenusan ligger alltid lika långt från triangelns alla tre hörn.
+
+**Svar:** Masten ska stå i punkten $3 + 2i$, och avståndet till varje by är $\\sqrt{13}$ km, ungefär $3{,}6$ km.`,
+        },
+        {
+            level: 2,
+            question: `Låt $z = r(\\cos v + i\\sin v)$, där $r > 0$.<br>a) Visa att $\\dfrac{1}{z} = \\dfrac{1}{r}\\big(\\cos(-v) + i\\sin(-v)\\big)$.<br>b) Beskriv med hjälp av resultatet hur visaren för $\\dfrac{1}{z}$ förhåller sig till visaren för $z$, både i längd och i riktning.`,
+            solution: `**a)** Ett tal $w$ är $\\dfrac{1}{z}$ precis när $z \\cdot w = 1$. Vi visar därför att produkten av $z$ och högerledet blir $1$.
+
+Först skriver vi om högerledet. Cosinus är en jämn funktion och sinus en udda, så $\\cos(-v) = \\cos v$ och $\\sin(-v) = -\\sin v$:
+
+$$
+w = \\frac{1}{r}\\big(\\cos(-v) + i\\sin(-v)\\big) = \\frac{1}{r}(\\cos v - i\\sin v)
+$$
+
+Sedan multiplicerar vi:
+
+$$
+z \\cdot w = r(\\cos v + i\\sin v) \\cdot \\frac{1}{r}(\\cos v - i\\sin v) = (\\cos v + i\\sin v)(\\cos v - i\\sin v)
+$$
+
+Parenteserna är en konjugatprodukt:
+
+$$
+(\\cos v + i\\sin v)(\\cos v - i\\sin v) = \\cos^2 v - i^2\\sin^2 v = \\cos^2 v + \\sin^2 v
+$$
+
+Enligt trigonometriska ettan är $\\cos^2 v + \\sin^2 v = 1$. Alltså är $z \\cdot w = 1$, och därmed är $w = \\dfrac{1}{z}$, vilket skulle visas.
+
+**b)** Resultatet är $\\dfrac{1}{z}$ skrivet på polär form, med beloppet $\\dfrac{1}{r}$ och argumentet $-v$.
+
+- **Längd:** $\\left|\\dfrac{1}{z}\\right| = \\dfrac{1}{r} = \\dfrac{1}{|z|}$. En lång visare ger en kort, och tvärtom. Bara när $|z| = 1$ blir längden densamma.
+- **Riktning:** $\\arg \\dfrac{1}{z} = -v = -\\arg z$. Visaren speglas i den reella axeln, precis som konjugatet $\\bar{z}$.
+
+Rimlighet med ett exempel: $z = 2i$ har $r = 2$ och $v = 90^\\circ$. Formeln ger beloppet $\\dfrac{1}{2}$ och argumentet $-90^\\circ$, alltså $-\\dfrac{1}{2}i$. Direkt räkning ger $\\dfrac{1}{2i} = \\dfrac{i}{2i^2} = -\\dfrac{1}{2}i$, samma tal.
+
+**Svar:** Visaren för $\\dfrac{1}{z}$ har längden $\\dfrac{1}{|z|}$ och pekar i riktningen $-\\arg z$, alltså speglad i den reella axeln jämfört med $z$.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Betrakta alla komplexa tal $z$ som uppfyller $|z - 4| = |z - 2i|$.<br>a) Sätt $z = x + yi$ och bestäm en ekvation för mängden. Beskriv mängden geometriskt.<br>b) Bestäm det tal i mängden som har minst absolutbelopp. Svara på formen $a + bi$.`,
+            delsvar: [
+                { del: 'b', value: 1.2, unit: '', etikett: 'realdel' },
+                { del: 'b', value: -0.6, unit: '', etikett: 'imaginärdel' },
+            ],
+            solution: `**a)** Med $z = x + yi$ blir differenserna
+
+$$
+z - 4 = (x - 4) + yi \\qquad z - 2i = x + (y - 2)i
+$$
+
+Båda leden är absolutbelopp, alltså icke-negativa, så vi kan kvadrera utan att få falska lösningar:
+
+$$
+(x - 4)^2 + y^2 = x^2 + (y - 2)^2
+$$
+
+Vi utvecklar kvadraterna:
+
+$$
+x^2 - 8x + 16 + y^2 = x^2 + y^2 - 4y + 4
+$$
+
+$x^2$ och $y^2$ finns i båda leden och tar ut varandra:
+
+$$
+-8x + 16 = -4y + 4
+$$
+
+Vi löser ut $y$:
+
+$$
+4y = 8x - 12 \\quad\\Leftrightarrow\\quad y = 2x - 3
+$$
+
+Geometriskt: $|z - 4|$ är avståndet till $4$ och $|z - 2i|$ är avståndet till $2i$. Mängden består av alla punkter som ligger lika långt från $4$ och $2i$, alltså **mittpunktsnormalen** till sträckan mellan dem. Kontroll: mittpunkten $2 + i$ ligger på linjen, eftersom $2 \\cdot 2 - 3 = 1$.
+
+**Svar:** $y = 2x - 3$, en rät linje som är mittpunktsnormal till sträckan mellan $4$ och $2i$
+
+**b)** För ett tal på linjen är $z = x + (2x - 3)i$, och
+
+$$
+|z|^2 = x^2 + (2x - 3)^2 = x^2 + 4x^2 - 12x + 9 = 5x^2 - 12x + 9
+$$
+
+$|z|$ är minst där $|z|^2$ är minst. Andragradsuttrycket har positiv $x^2$-koefficient, så minimum ligger där derivatan är noll:
+
+$$
+\\frac{d}{dx}\\left(5x^2 - 12x + 9\\right) = 10x - 12 = 0 \\quad\\Leftrightarrow\\quad x = 1{,}2
+$$
+
+Då är $y = 2 \\cdot 1{,}2 - 3 = -0{,}6$, och
+
+$$
+|z| = \\sqrt{1{,}2^2 + (-0{,}6)^2} = \\sqrt{1{,}44 + 0{,}36} = \\sqrt{1{,}8} \\approx 1{,}34
+$$
+
+Rimlighet: den kortaste sträckan från origo till en linje är vinkelrät mot linjen. Linjen har riktningskoefficienten $2$, och sträckan från origo till $1{,}2 - 0{,}6i$ har riktningskoefficienten $\\dfrac{-0{,}6}{1{,}2} = -\\dfrac{1}{2}$. Produkten är $-1$, så sträckan är vinkelrät mot linjen.
+
+**Svar:** $1{,}2 - 0{,}6i$`,
+        },
+        {
+            level: 3,
+            question: `Figuren visar den skuggade cirkelskivan av alla tal $z$ som uppfyller $|z - (3 + 4i)| \\leq 2$.
+
+<svg viewBox="0 0 220 238" width="322" height="348" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplext talplan med en skuggad cirkelskiva med medelpunkt i 3 + 4i och radie 2."><line x1="22" y1="216" x2="22" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="46" y1="216" x2="46" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="70" y1="216" x2="70" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="94" y1="216" x2="94" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="118" y1="216" x2="118" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="142" y1="216" x2="142" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="166" y1="216" x2="166" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="190" y1="216" x2="190" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="216" x2="190" y2="216" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="192" x2="190" y2="192" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="168" x2="190" y2="168" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="144" x2="190" y2="144" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="120" x2="190" y2="120" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="96" x2="190" y2="96" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="72" x2="190" y2="72" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="48" x2="190" y2="48" stroke="#d3dce8" stroke-width="1"/><line x1="22" y1="24" x2="190" y2="24" stroke="#d3dce8" stroke-width="1"/><circle cx="118" cy="96" r="48" fill="rgba(29,78,216,0.14)" stroke="#1d4ed8" stroke-width="1.8"/><line x1="22" y1="192" x2="198" y2="192" stroke="#1f2530" stroke-width="1.3"/><polygon points="206,192 197,188 197,196" fill="#1f2530"/><line x1="46" y1="216" x2="46" y2="16" stroke="#1f2530" stroke-width="1.3"/><polygon points="46,8 42,17 50,17" fill="#1f2530"/><text x="204" y="185" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="54" y="17" font-size="12" fill="#1f2530">Im</text><text x="94" y="206" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="142" y="206" font-size="11" text-anchor="middle" fill="#1f2530">4</text><text x="190" y="206" font-size="11" text-anchor="middle" fill="#1f2530">6</text><text x="41" y="148" font-size="11" text-anchor="end" fill="#1f2530">2</text><text x="41" y="100" font-size="11" text-anchor="end" fill="#1f2530">4</text><text x="41" y="52" font-size="11" text-anchor="end" fill="#1f2530">6</text><circle cx="118" cy="96" r="3.4" fill="#0f1620"/></svg>
+
+Bestäm det största och det minsta värdet som $\\arg z$ kan ha för talen i cirkelskivan. Svara i grader med en decimal.`,
+            delsvar: [
+                { value: 76.7, unit: '°', tol: 0.002, etikett: 'största argumentet' },
+                { value: 29.6, unit: '°', tol: 0.003, etikett: 'minsta argumentet' },
+            ],
+            solution: `Argumentet är vinkeln mellan visaren och den positiva reella axeln. Tänk dig en stråle från origo som vrids moturs. Den träffar cirkelskivan första gången när den nuddar cirkeln, och släpper skivan när den nuddar cirkeln på andra sidan. De extrema argumenten hör alltså till de två **tangenterna** från origo till cirkeln.
+
+**Medelpunktens läge.** Medelpunkten är $3 + 4i$, i första kvadranten:
+
+$$
+|3 + 4i| = \\sqrt{3^2 + 4^2} = 5 \\qquad \\tan v_0 = \\frac{4}{3} \\quad\\Rightarrow\\quad v_0 = \\tan^{-1}\\!\\left(\\frac{4}{3}\\right) \\approx 53{,}130^\\circ
+$$
+
+**Vinkeln till tangenten.** En tangent är vinkelrät mot radien i tangeringspunkten. Origo, medelpunkten och tangeringspunkten bildar därför en rätvinklig triangel med hypotenusan $5$ (från origo till medelpunkten) och kateten $2$ (radien) mitt emot vinkeln $\\alpha$ vid origo:
+
+$$
+\\sin \\alpha = \\frac{2}{5} \\quad\\Rightarrow\\quad \\alpha = \\sin^{-1}(0{,}4) \\approx 23{,}578^\\circ
+$$
+
+Tangenterna ligger symmetriskt på var sin sida om linjen genom origo och medelpunkten, så
+
+$$
+v_{\\max} = v_0 + \\alpha \\approx 53{,}130^\\circ + 23{,}578^\\circ = 76{,}708^\\circ \\approx 76{,}7^\\circ
+$$
+
+$$
+v_{\\min} = v_0 - \\alpha \\approx 53{,}130^\\circ - 23{,}578^\\circ = 29{,}552^\\circ \\approx 29{,}6^\\circ
+$$
+
+Rimlighet: hela skivan ligger i första kvadranten (realdelen är minst $3 - 2 = 1$ och imaginärdelen minst $4 - 2 = 2$), så båda argumenten ska ligga mellan $0^\\circ$ och $90^\\circ$. Det gör de.
+
+**Svar:** Största argumentet är cirka $76{,}7^\\circ$ och minsta cirka $29{,}6^\\circ$.`,
+        },
+        {
+            level: 3,
+            question: `För varje reellt tal $a$ är $z = a + (a + 2)i$.<br>a) Bestäm $a$ så att $\\arg z = 120^\\circ$. Svara exakt.<br>b) Undersök om det finns något $a$ så att $\\arg z = -60^\\circ$.`,
+            delsvar: [
+                { del: 'a', value: -0.732, unit: '', tol: 0.005, etikett: '$a =$' },
+            ],
+            solution: `Realdelen är $a$ och imaginärdelen är $a + 2$.
+
+**a)** Vinkeln $120^\\circ$ ligger i andra kvadranten. Då måste realdelen vara negativ och imaginärdelen positiv:
+
+$$
+a < 0 \\quad\\text{och}\\quad a + 2 > 0 \\quad\\Leftrightarrow\\quad -2 < a < 0
+$$
+
+Dessutom ska $\\tan v = \\dfrac{b}{a}$ vara lika med $\\tan 120^\\circ = -\\sqrt{3}$:
+
+$$
+\\frac{a + 2}{a} = -\\sqrt{3}
+$$
+
+Vi multiplicerar båda led med $a$ (som inte är $0$):
+
+$$
+a + 2 = -\\sqrt{3}\\,a
+$$
+
+Vi samlar $a$-termerna i vänsterledet:
+
+$$
+a + \\sqrt{3}\\,a = -2 \\quad\\Leftrightarrow\\quad a(1 + \\sqrt{3}) = -2 \\quad\\Leftrightarrow\\quad a = -\\frac{2}{1 + \\sqrt{3}}
+$$
+
+Vi förlänger med $\\sqrt{3} - 1$ för att få bort roten ur nämnaren:
+
+$$
+a = -\\frac{2(\\sqrt{3} - 1)}{(\\sqrt{3} + 1)(\\sqrt{3} - 1)} = -\\frac{2(\\sqrt{3} - 1)}{3 - 1} = -(\\sqrt{3} - 1) = 1 - \\sqrt{3}
+$$
+
+Kontroll av kvadranten: $a = 1 - \\sqrt{3} \\approx -0{,}73$ ligger mellan $-2$ och $0$, och imaginärdelen $a + 2 = 3 - \\sqrt{3} \\approx 1{,}27$ är positiv. Talet ligger alltså i andra kvadranten, och argumentet är verkligen $120^\\circ$.
+
+**Svar:** $a = 1 - \\sqrt{3}$
+
+**b)** Vinkeln $-60^\\circ$ ligger i fjärde kvadranten. Då måste realdelen vara positiv och imaginärdelen negativ:
+
+$$
+a > 0 \\quad\\text{och}\\quad a + 2 < 0
+$$
+
+Det andra villkoret betyder $a < -2$, och inget tal är både större än $0$ och mindre än $-2$. Villkoren går alltså inte att uppfylla samtidigt.
+
+Observera att $\\tan(-60^\\circ) = -\\sqrt{3}$, samma värde som i a). Tangensvillkoret ger därför samma lösning $a = 1 - \\sqrt{3}$, men den ger ett tal i andra kvadranten, med argumentet $120^\\circ$ och inte $-60^\\circ$. Därför måste kvadranten alltid kontrolleras.
+
+**Svar:** Nej, det finns inget sådant $a$. Talen $z$ kan aldrig ligga i fjärde kvadranten, eftersom realdelen och imaginärdelen inte kan ha olika tecken på det sättet.`,
+        },
+        {
+            level: 3,
+            question: `Två komplexa tal $z$ och $w$ har $|z| = 3$ och $|w| = 5$.<br>a) Vilket är det största och det minsta värdet som $|z - w|$ kan ha? Motivera.<br>b) Bestäm $|z - w|$ exakt om $\\arg w - \\arg z = 60^\\circ$.`,
+            delsvar: [
+                { del: 'a', value: 8, unit: '', etikett: 'största värdet' },
+                { del: 'a', value: 2, unit: '', etikett: 'minsta värdet' },
+                { del: 'b', value: 4.359, unit: '', tol: 0.005, etikett: '$|z - w| =$' },
+            ],
+            solution: `$|z - w|$ är avståndet mellan punkterna $z$ och $w$ i talplanet. Punkten $z$ ligger någonstans på cirkeln med radien $3$ runt origo, och $w$ på cirkeln med radien $5$.
+
+**a)** Origo, $z$ och $w$ bildar en triangel med sidorna $3$, $5$ och $|z - w|$. I en triangel är en sida aldrig längre än summan av de två andra och aldrig kortare än deras skillnad:
+
+$$
+5 - 3 \\leq |z - w| \\leq 5 + 3 \\quad\\Leftrightarrow\\quad 2 \\leq |z - w| \\leq 8
+$$
+
+Gränserna nås när triangeln plattas till en sträcka:
+
+- Om $z$ och $w$ ligger på **samma** stråle från origo (samma argument) är avståndet $5 - 3 = 2$. Ett exempel är $z = 3$ och $w = 5$.
+- Om de ligger på **motsatta** sidor om origo (argumenten skiljer sig med $180^\\circ$) är avståndet $3 + 5 = 8$. Ett exempel är $z = 3$ och $w = -5$.
+
+**Svar:** Största värdet är $8$ och minsta värdet är $2$.
+
+**b)** Skillnaden mellan argumenten är vinkeln vid origo mellan visarna. I triangeln med sidorna $3$ och $5$ och den mellanliggande vinkeln $60^\\circ$ ger cosinussatsen den tredje sidan:
+
+$$
+|z - w|^2 = 3^2 + 5^2 - 2 \\cdot 3 \\cdot 5 \\cdot \\cos 60^\\circ = 9 + 25 - 30 \\cdot 0{,}5 = 34 - 15 = 19
+$$
+
+$$
+|z - w| = \\sqrt{19} \\approx 4{,}36
+$$
+
+Rimlighet: värdet ligger mellan $2$ och $8$, som det måste enligt a).
+
+**Svar:** $|z - w| = \\sqrt{19}$`,
+        },
+        {
+            level: 3,
+            question: `Betrakta alla komplexa tal $z$ som uppfyller $|z - 1| = 2|z + 2|$.<br>a) Visa att talen bildar en cirkel i det komplexa talplanet, och bestäm cirkelns medelpunkt och radie.<br>b) Bestäm det största och det minsta värdet av $|z|$ för talen i mängden.`,
+            delsvar: [
+                { del: 'a', value: -3, unit: '', etikett: 'medelpunktens realdel' },
+                { del: 'a', value: 0, unit: '', etikett: 'medelpunktens imaginärdel' },
+                { del: 'a', value: 2, unit: '', etikett: 'radie' },
+                { del: 'b', value: 5, unit: '', etikett: 'största värdet' },
+                { del: 'b', value: 1, unit: '', etikett: 'minsta värdet' },
+            ],
+            solution: `**a)** Villkoret säger att avståndet till $1$ ska vara dubbelt så stort som avståndet till $-2$. Det är inte en mittpunktsnormal, så vi får ta reda på mängdens form genom att räkna. Sätt $z = x + yi$:
+
+$$
+z - 1 = (x - 1) + yi \\qquad z + 2 = (x + 2) + yi
+$$
+
+Båda leden är icke-negativa, så vi kan kvadrera utan att få falska lösningar:
+
+$$
+(x - 1)^2 + y^2 = 4\\big((x + 2)^2 + y^2\\big)
+$$
+
+Vi utvecklar kvadraterna:
+
+$$
+x^2 - 2x + 1 + y^2 = 4x^2 + 16x + 16 + 4y^2
+$$
+
+Vi samlar alla termer i högerledet:
+
+$$
+0 = 3x^2 + 18x + 3y^2 + 15
+$$
+
+Vi dividerar båda led med $3$:
+
+$$
+0 = x^2 + 6x + y^2 + 5
+$$
+
+Kvadratkomplettering av $x$-termerna, $x^2 + 6x = (x + 3)^2 - 9$, ger
+
+$$
+0 = (x + 3)^2 - 9 + y^2 + 5 \\quad\\Leftrightarrow\\quad (x + 3)^2 + y^2 = 4
+$$
+
+Det är en cirkel med medelpunkten $(-3, 0)$ och radien $\\sqrt{4} = 2$. I talplanet är medelpunkten talet $-3$, och mängden kan skrivas $|z + 3| = 2$.
+
+Kontroll med en punkt: $z = -1$ ligger på cirkeln, och $|-1 - 1| = 2$ medan $2|-1 + 2| = 2$. Villkoret stämmer.
+
+**Svar:** En cirkel med medelpunkt $-3$ och radie $2$
+
+**b)** $|z|$ är avståndet från $z$ till origo. Origo ligger utanför cirkeln, eftersom avståndet till medelpunkten är $|-3| = 3$, som är större än radien $2$. De punkter på cirkeln som ligger närmast och längst bort från origo ligger på linjen genom origo och medelpunkten, alltså på den reella axeln:
+
+$$
+|z|_{\\min} = 3 - 2 = 1 \\qquad |z|_{\\max} = 3 + 2 = 5
+$$
+
+De nås för $z = -1$ och $z = -5$. Kontroll av $z = -5$: $|-5 - 1| = 6$ och $2|-5 + 2| = 6$.
+
+**Svar:** Största värdet är $5$ och minsta värdet är $1$.`,
+        },
+        {
+            level: 3,
+            question: `Det reella talet $k$ är positivt. Betrakta de komplexa tal $z$ som uppfyller båda villkoren $|z| = 4$ och $|z - (6 - 8i)| = k$.<br>a) Undersök hur antalet sådana tal $z$ beror av $k$.<br>b) Bestäm $z$ för de värden på $k$ där det finns exakt ett sådant tal. Svara på formen $a + bi$.`,
+            delsvar: [
+                { del: 'a', value: 6, unit: '', etikett: 'minsta $k$ med exakt ett tal' },
+                { del: 'a', value: 14, unit: '', etikett: 'största $k$ med exakt ett tal' },
+                { del: 'b', value: 2.4, unit: '', etikett: 'realdel då $k = 6$' },
+                { del: 'b', value: -3.2, unit: '', etikett: 'imaginärdel då $k = 6$' },
+                { del: 'b', value: -2.4, unit: '', etikett: 'realdel då $k = 14$' },
+                { del: 'b', value: 3.2, unit: '', etikett: 'imaginärdel då $k = 14$' },
+            ],
+            solution: `**a)** Villkoret $|z| = 4$ beskriver cirkeln med medelpunkt i origo och radien $4$. Villkoret $|z - (6 - 8i)| = k$ beskriver cirkeln med medelpunkt $6 - 8i$ och radien $k$. De sökta talen är cirklarnas gemensamma punkter.
+
+Avståndet mellan medelpunkterna är
+
+$$
+|6 - 8i| = \\sqrt{6^2 + (-8)^2} = \\sqrt{100} = 10
+$$
+
+En punkt på den lilla cirkeln har avståndet $4$ till origo. Enligt triangelolikheten ligger dess avstånd till $6 - 8i$ därför mellan $10 - 4 = 6$ och $10 + 4 = 14$, och alla värden däremellan antas när punkten går runt cirkeln. Det närmaste värdet $6$ antas bara i den punkt där den lilla cirkeln skär sträckan mot $6 - 8i$, och det största värdet $14$ bara i punkten mittemot.
+
+Vi går igenom alla fall:
+
+- $0 < k < 6$: den stora cirkeln når inte fram till den lilla, så det finns **inga** tal $z$.
+- $k = 6$: cirklarna tangerar varandra utvändigt, så det finns **exakt ett** tal.
+- $6 < k < 14$: cirklarna skär varandra, och varje avstånd mellan $6$ och $14$ antas i två punkter, en på var sida om linjen genom medelpunkterna. Det finns **två** tal.
+- $k = 14$: den lilla cirkeln ligger inuti den stora och tangerar den inifrån. Det finns **exakt ett** tal.
+- $k > 14$: den lilla cirkeln ligger helt inuti den stora utan att nudda den, så det finns **inga** tal.
+
+**Svar:** Inga tal om $k < 6$ eller $k > 14$, exakt ett tal om $k = 6$ eller $k = 14$, och två tal om $6 < k < 14$.
+
+**b)** I båda tangeringsfallen ligger tangeringspunkten på linjen genom origo och $6 - 8i$. Ett tal med längden $1$ i riktningen mot $6 - 8i$ är
+
+$$
+\\frac{6 - 8i}{|6 - 8i|} = \\frac{6 - 8i}{10} = 0{,}6 - 0{,}8i
+$$
+
+För $k = 6$ ligger punkten på väg mot $6 - 8i$, på avståndet $4$ från origo:
+
+$$
+z = 4(0{,}6 - 0{,}8i) = 2{,}4 - 3{,}2i
+$$
+
+Kontroll: $|2{,}4 - 3{,}2i - (6 - 8i)| = |-3{,}6 + 4{,}8i| = \\sqrt{12{,}96 + 23{,}04} = \\sqrt{36} = 6$.
+
+För $k = 14$ ligger punkten på motsatt sida om origo:
+
+$$
+z = -4(0{,}6 - 0{,}8i) = -2{,}4 + 3{,}2i
+$$
+
+Kontroll: $|-2{,}4 + 3{,}2i - (6 - 8i)| = |-8{,}4 + 11{,}2i| = \\sqrt{70{,}56 + 125{,}44} = \\sqrt{196} = 14$.
+
+**Svar:** $z = 2{,}4 - 3{,}2i$ när $k = 6$ och $z = -2{,}4 + 3{,}2i$ när $k = 14$`,
+        },
+        {
+            level: 3,
+            question: `För vinklar $v$ i intervallet $0^\\circ < v < 180^\\circ$ är $z = 1 + \\cos v + i\\sin v$.<br>a) Visa att $|z| = 2\\cos\\dfrac{v}{2}$.<br>b) Visa att $\\arg z = \\dfrac{v}{2}$.<br>c) Bestäm $v$ så att $|z| = \\sqrt{3}$.`,
+            delsvar: [
+                { del: 'c', value: 60, unit: '°', tol: 0.002, etikett: '$v =$' },
+            ],
+            solution: `Realdelen är $a = 1 + \\cos v$ och imaginärdelen är $b = \\sin v$. Vi behöver formlerna för dubbla vinkeln med vinkeln $\\dfrac{v}{2}$:
+
+$$
+\\cos v = 2\\cos^2\\frac{v}{2} - 1 \\qquad \\sin v = 2\\sin\\frac{v}{2}\\cos\\frac{v}{2}
+$$
+
+**a)** Absolutbeloppet i kvadrat är
+
+$$
+|z|^2 = (1 + \\cos v)^2 + \\sin^2 v = 1 + 2\\cos v + \\cos^2 v + \\sin^2 v
+$$
+
+Enligt trigonometriska ettan är $\\cos^2 v + \\sin^2 v = 1$:
+
+$$
+|z|^2 = 2 + 2\\cos v
+$$
+
+Med $\\cos v = 2\\cos^2\\dfrac{v}{2} - 1$ blir det
+
+$$
+|z|^2 = 2 + 2\\left(2\\cos^2\\frac{v}{2} - 1\\right) = 4\\cos^2\\frac{v}{2}
+$$
+
+När $0^\\circ < v < 180^\\circ$ är $0^\\circ < \\dfrac{v}{2} < 90^\\circ$, och där är $\\cos\\dfrac{v}{2} > 0$. Roten ur båda led ger därför
+
+$$
+|z| = 2\\cos\\frac{v}{2}
+$$
+
+vilket skulle visas. (Utan villkoret på $v$ hade vi bara fått $|z| = \\left|2\\cos\\dfrac{v}{2}\\right|$.)
+
+**b)** Vi skriver real- och imaginärdelen med den halva vinkeln:
+
+$$
+a = 1 + \\cos v = 1 + 2\\cos^2\\frac{v}{2} - 1 = 2\\cos^2\\frac{v}{2}
+$$
+
+$$
+b = \\sin v = 2\\sin\\frac{v}{2}\\cos\\frac{v}{2}
+$$
+
+Båda har faktorn $2\\cos\\dfrac{v}{2}$, som vi bryter ut:
+
+$$
+z = 2\\cos\\frac{v}{2}\\left(\\cos\\frac{v}{2} + i\\sin\\frac{v}{2}\\right)
+$$
+
+Det är polär form, med beloppet $2\\cos\\dfrac{v}{2}$ framför parentesen och vinkeln $\\dfrac{v}{2}$ inuti. Beloppet är positivt enligt a), så formen är giltig. Alltså är $\\arg z = \\dfrac{v}{2}$, vilket skulle visas.
+
+Rimlighet: $z - 1 = \\cos v + i\\sin v$ har beloppet $1$, så $z$ ligger på cirkeln med medelpunkt $1$ och radie $1$. Den cirkeln går genom origo, och randvinkelsatsen säger att vinkeln vid origo är hälften av medelpunktsvinkeln $v$.
+
+**c)** Enligt a) ska
+
+$$
+2\\cos\\frac{v}{2} = \\sqrt{3} \\quad\\Leftrightarrow\\quad \\cos\\frac{v}{2} = \\frac{\\sqrt{3}}{2}
+$$
+
+I intervallet $0^\\circ < \\dfrac{v}{2} < 90^\\circ$ är den enda lösningen $\\dfrac{v}{2} = 30^\\circ$, alltså $v = 60^\\circ$.
+
+Kontroll: $z = 1 + \\cos 60^\\circ + i\\sin 60^\\circ = 1{,}5 + \\dfrac{\\sqrt{3}}{2}i$, och $|z|^2 = 2{,}25 + 0{,}75 = 3$.
+
+**Svar:** $v = 60^\\circ$`,
         },
     ],
 'ma4-4.7': [
@@ -224713,7 +234357,7 @@ $$
                 `En vridning $180^\\circ$`,
             ],
             correct: 1,
-            solution: `Talet $i$ har beloppet $1$ och argumentet $90^\\circ$. Vid multiplikation multipliceras beloppen (här med $1$, ingen skalning) och argumenten adderas — visaren vrids alltså $90^\\circ$ moturs.
+            solution: `Talet $i$ har beloppet $1$ och argumentet $90^\\circ$. Vid multiplikation multipliceras beloppen (här med $1$, ingen skalning) och argumenten adderas. Visaren vrids alltså $90^\\circ$ moturs.
 
 **Svar:** En vridning $90^\\circ$ moturs`,
         },
@@ -224755,7 +234399,7 @@ $$
 **Svar:** $20(\\cos 40^\\circ + i\\sin 40^\\circ)$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Talet $5 - 2i$ multipliceras med $i$. Vilket tal får man?`,
             choices: [
                 `$-2 + 5i$`,
@@ -224776,7 +234420,7 @@ Geometriskt är $2 + 5i$ visaren för $5 - 2i$ vriden $90^\\circ$ moturs.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Multiplikation med ett komplext tal $w$ vrider varje visare $60^\\circ$ moturs och gör den tre gånger så lång. Bestäm $w$ skrivet på formen $a + bi$.`,
             choices: [
                 `$\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i$`,
@@ -224800,6 +234444,696 @@ $$
 Alternativet $\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i$ är $w$ utan skalningen med $3$.
 
 **Svar:** $\\dfrac{3}{2} + \\dfrac{3\\sqrt{3}}{2}i$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Låt $z = 15(\\cos 110^\\circ + i\\sin 110^\\circ)$ och $w = 5(\\cos 35^\\circ + i\\sin 35^\\circ)$. Beräkna $\\dfrac{z}{w}$ och svara i polär form. Ange beloppet och argumentet i grader.`,
+            delsvar: [
+                { value: 3, unit: '', tol: 0.01, etikett: 'beloppet' },
+                { value: 75, unit: '°', tol: 0.01, etikett: 'argumentet' },
+            ],
+            solution: `Vid division i polär form dividerar vi beloppen och subtraherar argumenten:
+
+$$
+\\frac{z}{w} = \\frac{15}{5}\\big(\\cos(110^\\circ - 35^\\circ) + i\\sin(110^\\circ - 35^\\circ)\\big) = 3(\\cos 75^\\circ + i\\sin 75^\\circ)
+$$
+
+**Svar:** $\\dfrac{z}{w} = 3(\\cos 75^\\circ + i\\sin 75^\\circ)$, alltså beloppet $3$ och argumentet $75^\\circ$`,
+        },
+        {
+            level: 1,
+            question: `Låt $z_1 = 4(\\cos 25^\\circ + i\\sin 25^\\circ)$ och $z_2 = 0{,}5(\\cos 65^\\circ + i\\sin 65^\\circ)$. Beräkna $z_1\\cdot z_2$ och svara på formen $a + bi$.`,
+            delsvar: [
+                { value: 0, unit: '', tol: 0.01, etikett: '$a =$' },
+                { value: 2, unit: '', tol: 0.01, etikett: '$b =$' },
+            ],
+            solution: `Vid multiplikation i polär form multiplicerar vi beloppen och adderar argumenten:
+
+$$
+z_1\\cdot z_2 = 4\\cdot 0{,}5\\big(\\cos(25^\\circ + 65^\\circ) + i\\sin(25^\\circ + 65^\\circ)\\big) = 2(\\cos 90^\\circ + i\\sin 90^\\circ)
+$$
+
+Nu sätter vi in de exakta värdena $\\cos 90^\\circ = 0$ och $\\sin 90^\\circ = 1$:
+
+$$
+z_1\\cdot z_2 = 2(0 + i\\cdot 1) = 2i
+$$
+
+Produkten ligger alltså på den positiva imaginära axeln, två enheter från origo.
+
+**Svar:** $z_1\\cdot z_2 = 2i$, alltså $a = 0$ och $b = 2$`,
+        },
+        {
+            level: 1,
+            question: `Talet $z$ är markerat i det komplexa talplanet.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -146 274 276" width="372" height="375" style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif" role="img" aria-label="Komplexa talplanet med rutnät. En visare går från origo till punkten z."><line x1="-120" y1="120" x2="-120" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="-96" y1="120" x2="-96" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="-72" y1="120" x2="-72" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="-48" y1="120" x2="-48" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="-24" y1="120" x2="-24" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="0" y1="120" x2="0" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="24" y1="120" x2="24" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="48" y1="120" x2="48" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="72" y1="120" x2="72" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="96" y1="120" x2="96" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="120" y1="120" x2="120" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="120" x2="120" y2="120" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="96" x2="120" y2="96" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="72" x2="120" y2="72" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="48" x2="120" y2="48" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="24" x2="120" y2="24" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="0" x2="120" y2="0" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="-24" x2="120" y2="-24" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="-48" x2="120" y2="-48" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="-72" x2="120" y2="-72" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="-96" x2="120" y2="-96" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="-120" x2="120" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="-120" y1="0" x2="132" y2="0" stroke="#0f1620" stroke-width="1.4"/><polygon points="140,0 131,-4 131,4" fill="#0f1620"/><line x1="0" y1="120" x2="0" y2="-132" stroke="#0f1620" stroke-width="1.4"/><polygon points="0,-140 -4,-131 4,-131" fill="#0f1620"/><text x="140" y="-8" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="7" y="-130" font-size="12" fill="#0f1620">Im</text><line x1="-120" y1="-3" x2="-120" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="-120" y="16" font-size="11" text-anchor="middle" fill="#0f1620">−5</text><line x1="-96" y1="-3" x2="-96" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="-96" y="16" font-size="11" text-anchor="middle" fill="#0f1620">−4</text><line x1="-72" y1="-3" x2="-72" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="-72" y="16" font-size="11" text-anchor="middle" fill="#0f1620">−3</text><line x1="-48" y1="-3" x2="-48" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="-48" y="16" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><line x1="-24" y1="-3" x2="-24" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="-24" y="16" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><line x1="24" y1="-3" x2="24" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="24" y="16" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="48" y1="-3" x2="48" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="48" y="16" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="72" y1="-3" x2="72" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="72" y="16" font-size="11" text-anchor="middle" fill="#0f1620">3</text><line x1="96" y1="-3" x2="96" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="96" y="16" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="120" y1="-3" x2="120" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="120" y="16" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="-3" y1="120" x2="3" y2="120" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="124" font-size="11" text-anchor="end" fill="#0f1620">−5</text><line x1="-3" y1="96" x2="3" y2="96" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="100" font-size="11" text-anchor="end" fill="#0f1620">−4</text><line x1="-3" y1="72" x2="3" y2="72" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="76" font-size="11" text-anchor="end" fill="#0f1620">−3</text><line x1="-3" y1="48" x2="3" y2="48" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="52" font-size="11" text-anchor="end" fill="#0f1620">−2</text><line x1="-3" y1="24" x2="3" y2="24" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="28" font-size="11" text-anchor="end" fill="#0f1620">−1</text><line x1="-3" y1="-24" x2="3" y2="-24" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-20" font-size="11" text-anchor="end" fill="#0f1620">1</text><line x1="-3" y1="-48" x2="3" y2="-48" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-44" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="-3" y1="-72" x2="3" y2="-72" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-68" font-size="11" text-anchor="end" fill="#0f1620">3</text><line x1="-3" y1="-96" x2="3" y2="-96" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-92" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="-3" y1="-120" x2="3" y2="-120" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-116" font-size="11" text-anchor="end" fill="#0f1620">5</text><line x1="0" y1="0" x2="66" y2="88" stroke="#2563c9" stroke-width="2" stroke-linecap="butt"/><polygon points="72,96 62.4,90.7 69.6,85.3" fill="#2563c9"/><circle cx="72" cy="96" r="3.4" fill="#2563c9"/><text x="80" y="100" font-size="14" fill="#2563c9"><tspan font-style="italic">z</tspan></text></svg>
+
+Läs av $z$ och beräkna<br>a)&nbsp;$z\\cdot i$&emsp;&emsp;b)&nbsp;$\\dfrac{z}{i}$<br>Svara på formen $a + bi$.`,
+            delsvar: [
+                { del: 'a', value: 4, unit: '', tol: 0.01, etikett: 'realdel' },
+                { del: 'a', value: 3, unit: '', tol: 0.01, etikett: 'imaginärdel' },
+                { del: 'b', value: -4, unit: '', tol: 0.01, etikett: 'realdel' },
+                { del: 'b', value: -3, unit: '', tol: 0.01, etikett: 'imaginärdel' },
+            ],
+            solution: `Ur figuren läser vi av att $z = 3 - 4i$.
+
+**a)** Vi multiplicerar in $i$ och använder $i^2 = -1$:
+
+$$
+z\\cdot i = (3 - 4i)\\cdot i = 3i - 4i^2 = 3i + 4 = 4 + 3i
+$$
+
+Geometriskt är det visaren för $z$ vriden $90^\\circ$ moturs.
+
+**Svar:** $z\\cdot i = 4 + 3i$
+
+**b)** Eftersom $i\\cdot(-i) = -i^2 = 1$ är $\\dfrac{1}{i} = -i$. Att dividera med $i$ är alltså detsamma som att multiplicera med $-i$:
+
+$$
+\\frac{z}{i} = (3 - 4i)\\cdot(-i) = -3i + 4i^2 = -3i - 4 = -4 - 3i
+$$
+
+Geometriskt är det visaren för $z$ vriden $90^\\circ$ medurs.
+
+**Svar:** $\\dfrac{z}{i} = -4 - 3i$`,
+        },
+        {
+            level: 1,
+            question: `Talet $z$ har argumentet $200^\\circ$. Vilket argument har $\\dfrac{z}{i}$, om argumentet anges mellan $0^\\circ$ och $360^\\circ$?`,
+            choices: [
+                `$110^\\circ$`,
+                `$290^\\circ$`,
+                `$200^\\circ$`,
+                `$20^\\circ$`,
+            ],
+            correct: 0,
+            solution: `Talet $i$ har beloppet $1$ och argumentet $90^\\circ$. Vid division subtraheras argumenten, så argumentet för $\\dfrac{z}{i}$ är
+
+$$
+200^\\circ - 90^\\circ = 110^\\circ
+$$
+
+Det stämmer med att en division med $i$ vrider visaren $90^\\circ$ medurs. Alternativet $290^\\circ$ får man om man i stället adderar $90^\\circ$, vilket hör till en multiplikation med $i$.
+
+**Svar:** $110^\\circ$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Låt $z = 2(\\cos 75^\\circ + i\\sin 75^\\circ)$ och $w = 4(\\cos 15^\\circ + i\\sin 15^\\circ)$. Beräkna och svara exakt på formen $a + bi$.<br>a)&nbsp;$z\\cdot w$&emsp;&emsp;b)&nbsp;$\\dfrac{z}{w}$`,
+            delsvar: [
+                { del: 'a', value: 0, unit: '', tol: 0.01, etikett: 'realdel' },
+                { del: 'a', value: 8, unit: '', tol: 0.01, etikett: 'imaginärdel' },
+                { del: 'b', value: 0.25, unit: '', tol: 0.01, etikett: 'realdel' },
+                { del: 'b', value: 0.433, unit: '', tol: 0.01, etikett: 'imaginärdel' },
+            ],
+            solution: `Argumenten $75^\\circ$ och $15^\\circ$ saknar enkla exakta värden var för sig. Därför räknar vi först i polär form och går över till formen $a + bi$ först när vinkeln blivit en standardvinkel.
+
+**a)** Beloppen multipliceras och argumenten adderas:
+
+$$
+z\\cdot w = 2\\cdot 4\\big(\\cos(75^\\circ + 15^\\circ) + i\\sin(75^\\circ + 15^\\circ)\\big) = 8(\\cos 90^\\circ + i\\sin 90^\\circ)
+$$
+
+Med $\\cos 90^\\circ = 0$ och $\\sin 90^\\circ = 1$ blir
+
+$$
+z\\cdot w = 8(0 + i\\cdot 1) = 8i
+$$
+
+**Svar:** $z\\cdot w = 8i$
+
+**b)** Beloppen divideras och argumenten subtraheras:
+
+$$
+\\frac{z}{w} = \\frac{2}{4}\\big(\\cos(75^\\circ - 15^\\circ) + i\\sin(75^\\circ - 15^\\circ)\\big) = \\frac{1}{2}(\\cos 60^\\circ + i\\sin 60^\\circ)
+$$
+
+Med $\\cos 60^\\circ = \\dfrac{1}{2}$ och $\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$ blir
+
+$$
+\\frac{z}{w} = \\frac{1}{2}\\left(\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\right) = \\frac{1}{4} + \\frac{\\sqrt{3}}{4}i
+$$
+
+**Svar:** $\\dfrac{z}{w} = \\dfrac{1}{4} + \\dfrac{\\sqrt{3}}{4}i$`,
+        },
+        {
+            level: 2,
+            question: `Bestäm exakta värden på $\\cos 15^\\circ$ och $\\sin 15^\\circ$ genom att beräkna kvoten $\\dfrac{\\sqrt{3} + i}{1 + i}$ på två sätt: i rektangulär form och i polär form.`,
+            delsvar: [
+                { value: 0.9659, unit: '', tol: 0.001, etikett: '$\\cos 15^\\circ \\approx$' },
+                { value: 0.2588, unit: '', tol: 0.001, etikett: '$\\sin 15^\\circ \\approx$' },
+            ],
+            solution: `**Polär form.** Täljaren $\\sqrt{3} + i$ har beloppet $\\sqrt{3 + 1} = 2$ och ligger i första kvadranten med $\\tan v = \\dfrac{1}{\\sqrt{3}}$, alltså argumentet $30^\\circ$. Nämnaren $1 + i$ har beloppet $\\sqrt{1 + 1} = \\sqrt{2}$ och argumentet $45^\\circ$. Divisionsregeln ger
+
+$$
+\\frac{\\sqrt{3} + i}{1 + i} = \\frac{2}{\\sqrt{2}}\\big(\\cos(30^\\circ - 45^\\circ) + i\\sin(30^\\circ - 45^\\circ)\\big) = \\sqrt{2}\\big(\\cos(-15^\\circ) + i\\sin(-15^\\circ)\\big)
+$$
+
+Eftersom $\\cos(-15^\\circ) = \\cos 15^\\circ$ och $\\sin(-15^\\circ) = -\\sin 15^\\circ$ är detta
+
+$$
+\\sqrt{2}\\cos 15^\\circ - \\sqrt{2}\\sin 15^\\circ \\cdot i \\tag{1}
+$$
+
+**Rektangulär form.** Vi förlänger med nämnarens konjugat $1 - i$:
+
+$$
+\\begin{aligned}
+\\frac{\\sqrt{3} + i}{1 + i} &= \\frac{(\\sqrt{3} + i)(1 - i)}{(1 + i)(1 - i)}\\\\
+&= \\frac{\\sqrt{3} - \\sqrt{3}\\,i + i - i^2}{1 - i^2}\\\\
+&= \\frac{(\\sqrt{3} + 1) + (1 - \\sqrt{3})i}{2}
+\\end{aligned}
+$$
+
+**Jämförelse.** Samma tal har samma realdel och samma imaginärdel. Realdelen i (1), $\\sqrt{2}\\cos 15^\\circ - \\sqrt{2}\\sin 15^\\circ \\cdot i$, är $\\sqrt{2}\\cos 15^\\circ$, så
+
+$$
+\\begin{aligned}
+\\sqrt{2}\\cos 15^\\circ &= \\frac{\\sqrt{3} + 1}{2}\\\\
+\\cos 15^\\circ &= \\frac{\\sqrt{3} + 1}{2\\sqrt{2}}
+\\end{aligned}
+$$
+
+Imaginärdelen i (1) är $-\\sqrt{2}\\sin 15^\\circ$, så
+
+$$
+\\begin{aligned}
+-\\sqrt{2}\\sin 15^\\circ &= \\frac{1 - \\sqrt{3}}{2}\\\\
+\\sin 15^\\circ &= \\frac{\\sqrt{3} - 1}{2\\sqrt{2}}
+\\end{aligned}
+$$
+
+Förlänger vi med $\\sqrt{2}$ blir det $\\cos 15^\\circ = \\dfrac{\\sqrt{6} + \\sqrt{2}}{4} \\approx 0{,}9659$ och $\\sin 15^\\circ = \\dfrac{\\sqrt{6} - \\sqrt{2}}{4} \\approx 0{,}2588$.
+
+Rimlighet: $15^\\circ$ är en liten vinkel, så cosinus ska ligga nära $1$ och sinus nära $0$. Det stämmer.
+
+**Svar:** $\\cos 15^\\circ = \\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$ och $\\sin 15^\\circ = \\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar visarna för de komplexa talen $z$ och $w$, där $|z| = 3$ och $|w| = 2$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-157.8 -141.6 291.4 168.6" width="395" height="229" style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif" role="img" aria-label="Två visare från origo i det komplexa talplanet: w med argumentet 60 grader och z med argumentet 150 grader."><line x1="-151.79999999999998" y1="0" x2="119.60000000000001" y2="0" stroke="#0f1620" stroke-width="1.4"/><polygon points="127.60000000000001,0 118.60000000000001,-4 118.60000000000001,4" fill="#0f1620"/><line x1="0" y1="23" x2="0" y2="-119.60000000000001" stroke="#0f1620" stroke-width="1.4"/><polygon points="0,-127.60000000000001 -4,-118.60000000000001 4,-118.60000000000001" fill="#0f1620"/><text x="127.60000000000001" y="17" font-size="13" text-anchor="end" fill="#0f1620">Re</text><text x="7" y="-117.60000000000001" font-size="13" fill="#0f1620">Im</text><line x1="0" y1="0" x2="-110.85" y2="-64" stroke="#2563c9" stroke-width="2" stroke-linecap="butt"/><polygon points="-119.51,-69 -108.6,-67.9 -113.1,-60.1" fill="#2563c9"/><line x1="0" y1="0" x2="41" y2="-71.01" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/><polygon points="46,-79.67 44.9,-68.76 37.1,-73.26" fill="#c0392b"/><text x="-125.51" y="-75" font-size="14" text-anchor="end" fill="#2563c9"><tspan font-style="italic">z</tspan></text><text x="54" y="-77.67" font-size="14" fill="#c0392b"><tspan font-style="italic">w</tspan></text><path d="M30,0 A30,30 0 0 0 15,-25.98" fill="none" stroke="#c0392b" stroke-width="1.3"/><path d="M58,0 A58,58 0 0 0 -50.23,-29" fill="none" stroke="#2563c9" stroke-width="1.3"/><text x="38.11" y="-18" font-size="12" text-anchor="middle" fill="#c0392b">60°</text><text x="-19.15" y="-67.48" font-size="12" text-anchor="middle" fill="#2563c9">150°</text></svg>
+
+a) Beräkna $z\\cdot w$ i polär form med ett argument mellan $0^\\circ$ och $360^\\circ$.<br>b) Beräkna $\\dfrac{w}{z}$ och svara exakt på formen $a + bi$.`,
+            delsvar: [
+                { del: 'a', value: 6, unit: '', tol: 0.01, etikett: 'beloppet' },
+                { del: 'a', value: 210, unit: '°', tol: 0.01, etikett: 'argumentet' },
+                { del: 'b', value: 0, unit: '', tol: 0.01, etikett: 'realdel' },
+                { del: 'b', value: -0.667, unit: '', tol: 0.01, etikett: 'imaginärdel' },
+            ],
+            solution: `Ur figuren läser vi av argumenten. Med beloppen från uppgiften är
+
+$$
+z = 3(\\cos 150^\\circ + i\\sin 150^\\circ), \\qquad w = 2(\\cos 60^\\circ + i\\sin 60^\\circ)
+$$
+
+**a)** Beloppen multipliceras och argumenten adderas:
+
+$$
+z\\cdot w = 3\\cdot 2\\big(\\cos(150^\\circ + 60^\\circ) + i\\sin(150^\\circ + 60^\\circ)\\big) = 6(\\cos 210^\\circ + i\\sin 210^\\circ)
+$$
+
+Argumentet $210^\\circ$ ligger redan mellan $0^\\circ$ och $360^\\circ$.
+
+**Svar:** $z\\cdot w = 6(\\cos 210^\\circ + i\\sin 210^\\circ)$
+
+**b)** Här är det $w$ som divideras med $z$, så $z$:s argument subtraheras:
+
+$$
+\\frac{w}{z} = \\frac{2}{3}\\big(\\cos(60^\\circ - 150^\\circ) + i\\sin(60^\\circ - 150^\\circ)\\big) = \\frac{2}{3}\\big(\\cos(-90^\\circ) + i\\sin(-90^\\circ)\\big)
+$$
+
+Med $\\cos(-90^\\circ) = 0$ och $\\sin(-90^\\circ) = -1$ blir
+
+$$
+\\frac{w}{z} = \\frac{2}{3}\\big(0 + i\\cdot(-1)\\big) = -\\frac{2}{3}i
+$$
+
+Visaren för $w$ ligger $90^\\circ$ medurs från visaren för $z$, och då ska kvoten ligga på den negativa imaginära axeln. Det stämmer.
+
+**Svar:** $\\dfrac{w}{z} = -\\dfrac{2}{3}i$`,
+        },
+        {
+            level: 2,
+            question: `En kvadrat $OABC$ har hörnen i ordning moturs. Hörnet $O$ ligger i origo och hörnet $A$ i punkten $3 + i$, se figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -156 216 192" width="293" height="261" style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif" role="img" aria-label="Komplexa talplanet med rutnät. Sträckan från origo O till punkten A är kvadratens ena sida."><line x1="-52" y1="26" x2="-52" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="26" x2="-26" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="0" y1="26" x2="0" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="26" y1="26" x2="26" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="52" y1="26" x2="52" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="78" y1="26" x2="78" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="104" y1="26" x2="104" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="130" y1="26" x2="130" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="-52" y1="26" x2="130" y2="26" stroke="#d9d2c3" stroke-width="1"/><line x1="-52" y1="0" x2="130" y2="0" stroke="#d9d2c3" stroke-width="1"/><line x1="-52" y1="-26" x2="130" y2="-26" stroke="#d9d2c3" stroke-width="1"/><line x1="-52" y1="-52" x2="130" y2="-52" stroke="#d9d2c3" stroke-width="1"/><line x1="-52" y1="-78" x2="130" y2="-78" stroke="#d9d2c3" stroke-width="1"/><line x1="-52" y1="-104" x2="130" y2="-104" stroke="#d9d2c3" stroke-width="1"/><line x1="-52" y1="-130" x2="130" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="-52" y1="0" x2="142" y2="0" stroke="#0f1620" stroke-width="1.4"/><polygon points="150,0 141,-4 141,4" fill="#0f1620"/><line x1="0" y1="26" x2="0" y2="-142" stroke="#0f1620" stroke-width="1.4"/><polygon points="0,-150 -4,-141 4,-141" fill="#0f1620"/><text x="150" y="-8" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="7" y="-140" font-size="12" fill="#0f1620">Im</text><line x1="-52" y1="-3" x2="-52" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="-52" y="16" font-size="11" text-anchor="middle" fill="#0f1620">−2</text><line x1="-26" y1="-3" x2="-26" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="-26" y="16" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><line x1="26" y1="-3" x2="26" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="26" y="16" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="52" y1="-3" x2="52" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="52" y="16" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="78" y1="-3" x2="78" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="78" y="16" font-size="11" text-anchor="middle" fill="#0f1620">3</text><line x1="104" y1="-3" x2="104" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="104" y="16" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="130" y1="-3" x2="130" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="130" y="16" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="-3" y1="26" x2="3" y2="26" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="30" font-size="11" text-anchor="end" fill="#0f1620">−1</text><line x1="-3" y1="-26" x2="3" y2="-26" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-22" font-size="11" text-anchor="end" fill="#0f1620">1</text><line x1="-3" y1="-52" x2="3" y2="-52" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-48" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="-3" y1="-78" x2="3" y2="-78" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-74" font-size="11" text-anchor="end" fill="#0f1620">3</text><line x1="-3" y1="-104" x2="3" y2="-104" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-100" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="-3" y1="-130" x2="3" y2="-130" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-126" font-size="11" text-anchor="end" fill="#0f1620">5</text><line x1="0" y1="0" x2="78" y2="-26" stroke="#2563c9" stroke-width="2.2"/><circle cx="0" cy="0" r="3.4" fill="#2563c9"/><circle cx="78" cy="-26" r="3.4" fill="#2563c9"/><text x="85" y="-32" font-size="14" fill="#2563c9" font-style="italic">A</text><text x="-7" y="-7" font-size="14" text-anchor="end" fill="#2563c9" font-style="italic">O</text></svg>
+
+Bestäm hörnen $C$ och $B$ med hjälp av multiplikation med $i$. Svara på formen $a + bi$.`,
+            delsvar: [
+                { value: -1, unit: '', tol: 0.01, etikett: 'realdel för $C$' },
+                { value: 3, unit: '', tol: 0.01, etikett: 'imaginärdel för $C$' },
+                { value: 2, unit: '', tol: 0.01, etikett: 'realdel för $B$' },
+                { value: 4, unit: '', tol: 0.01, etikett: 'imaginärdel för $B$' },
+            ],
+            solution: `Sidan $OC$ är lika lång som sidan $OA$ och bildar en rät vinkel med den. Eftersom hörnen följer på varandra moturs får vi visaren till $C$ genom att vrida visaren till $A$ med $90^\\circ$ moturs, alltså genom att multiplicera med $i$:
+
+$$
+C = i\\cdot(3 + i) = 3i + i^2 = 3i - 1 = -1 + 3i
+$$
+
+Det fjärde hörnet $B$ nås genom att gå från origo längs $OA$ och sedan längs en sträcka som är parallell med $OC$. Visarna adderas:
+
+$$
+B = A + C = (3 + i) + (-1 + 3i) = 2 + 4i
+$$
+
+Kontroll: sidan $AB$ motsvaras av $B - A = -1 + 3i$, som har samma längd $\\sqrt{1 + 9} = \\sqrt{10}$ som $OA$.
+
+**Svar:** $C = -1 + 3i$ och $B = 2 + 4i$`,
+        },
+        {
+            level: 2,
+            question: `För de komplexa talen $z$ och $w$ gäller $z = 3(\\cos 130^\\circ + i\\sin 130^\\circ)$ och $z\\cdot w = 12(\\cos 100^\\circ + i\\sin 100^\\circ)$. Bestäm $w$ och svara exakt på formen $a + bi$.`,
+            delsvar: [
+                { value: 3.464, unit: '', tol: 0.01, etikett: 'realdel' },
+                { value: -2, unit: '', tol: 0.01, etikett: 'imaginärdel' },
+            ],
+            solution: `Vi löser ut $w$ genom att dividera båda led med $z$:
+
+$$
+w = \\frac{z\\cdot w}{z}
+$$
+
+Vid division dividerar vi beloppen och subtraherar argumenten:
+
+$$
+w = \\frac{12}{3}\\big(\\cos(100^\\circ - 130^\\circ) + i\\sin(100^\\circ - 130^\\circ)\\big) = 4\\big(\\cos(-30^\\circ) + i\\sin(-30^\\circ)\\big)
+$$
+
+Med $\\cos(-30^\\circ) = \\dfrac{\\sqrt{3}}{2}$ och $\\sin(-30^\\circ) = -\\dfrac{1}{2}$ blir
+
+$$
+w = 4\\left(\\frac{\\sqrt{3}}{2} - \\frac{1}{2}i\\right) = 2\\sqrt{3} - 2i
+$$
+
+Kontroll: $|z|\\cdot|w| = 3\\cdot 4 = 12$ och $130^\\circ + (-30^\\circ) = 100^\\circ$, precis som i $z\\cdot w$.
+
+**Svar:** $w = 2\\sqrt{3} - 2i$`,
+        },
+        {
+            level: 2,
+            question: `Låt $w = r(\\cos v + i\\sin v)$, där $r > 0$, och låt $\\bar{w}$ vara konjugatet till $w$.<br>a) Visa med divisionsregeln i polär form att $\\dfrac{1}{w} = \\dfrac{\\bar{w}}{r^2}$.<br>b) Beskriv geometriskt hur visaren för $\\dfrac{1}{w}$ förhåller sig till visaren för $w$. Vilka tal $w$ uppfyller $\\dfrac{1}{w} = \\bar{w}$?`,
+            solution: `**a)** Talet $1$ har beloppet $1$ och argumentet $0^\\circ$, så $1 = 1\\cdot(\\cos 0^\\circ + i\\sin 0^\\circ)$. Divisionsregeln ger
+
+$$
+\\frac{1}{w} = \\frac{1}{r}\\big(\\cos(0^\\circ - v) + i\\sin(0^\\circ - v)\\big) = \\frac{1}{r}\\big(\\cos(-v) + i\\sin(-v)\\big)
+$$
+
+Cosinus är en jämn funktion och sinus en udda, så $\\cos(-v) = \\cos v$ och $\\sin(-v) = -\\sin v$:
+
+$$
+\\frac{1}{w} = \\frac{1}{r}(\\cos v - i\\sin v)
+$$
+
+Konjugatet till $w$ är $\\bar{w} = r\\cos v - ir\\sin v = r(\\cos v - i\\sin v)$. Alltså är $\\cos v - i\\sin v = \\dfrac{\\bar{w}}{r}$, och insättning ger
+
+$$
+\\frac{1}{w} = \\frac{1}{r}\\cdot\\frac{\\bar{w}}{r} = \\frac{\\bar{w}}{r^2}
+$$
+
+vilket skulle visas.
+
+**b)** Enligt a) har $\\dfrac{1}{w}$ argumentet $-v$ och beloppet $\\dfrac{1}{r}$. Visaren för $\\dfrac{1}{w}$ är alltså visaren för $w$ speglad i den reella axeln (argumentet byter tecken), och dess längd är det inverterade värdet av $w$:s längd: en lång visare ger en kort och tvärtom.
+
+Likheten $\\dfrac{1}{w} = \\bar{w}$ kräver enligt a) att $\\dfrac{\\bar{w}}{r^2} = \\bar{w}$. Eftersom $\\bar{w} \\neq 0$ kan vi dividera båda led med $\\bar{w}$ och få $r^2 = 1$, alltså $r = 1$. Argumentet $v$ kan vara vad som helst.
+
+**Svar:** Visaren speglas i den reella axeln och får längden $\\dfrac{1}{r}$. Likheten $\\dfrac{1}{w} = \\bar{w}$ gäller för alla $w$ med $|w| = 1$, det vill säga alla tal på enhetscirkeln.`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Punkterna $A = 1 + i$ och $B = 5 + 2i$ är två hörn i en liksidig triangel $ABC$ i det komplexa talplanet. Bestäm alla möjliga lägen för det tredje hörnet $C$. Svara exakt på formen $a + bi$.`,
+            solution: `**Idé.** I en liksidig triangel är alla sidor lika långa och alla vinklar $60^\\circ$. Sträckan från $A$ till $C$ är därför sträckan från $A$ till $B$ vriden $60^\\circ$, moturs eller medurs. En vridning utan skalning är en multiplikation med ett tal med beloppet $1$.
+
+Visaren från $A$ till $B$ är
+
+$$
+B - A = (5 + 2i) - (1 + i) = 4 + i
+$$
+
+**Vridning $60^\\circ$ moturs.** Vi multiplicerar med $\\cos 60^\\circ + i\\sin 60^\\circ = \\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}i$:
+
+$$
+\\begin{aligned}
+(4 + i)\\left(\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\right) &= 2 + 2\\sqrt{3}\\,i + \\frac{1}{2}i + \\frac{\\sqrt{3}}{2}i^2\\\\
+&= \\left(2 - \\frac{\\sqrt{3}}{2}\\right) + \\left(2\\sqrt{3} + \\frac{1}{2}\\right)i
+\\end{aligned}
+$$
+
+Hörnet får vi genom att lägga denna visare till $A$:
+
+$$
+C_1 = (1 + i) + \\left(2 - \\frac{\\sqrt{3}}{2}\\right) + \\left(2\\sqrt{3} + \\frac{1}{2}\\right)i = \\left(3 - \\frac{\\sqrt{3}}{2}\\right) + \\left(\\frac{3}{2} + 2\\sqrt{3}\\right)i
+$$
+
+**Vridning $60^\\circ$ medurs.** Vi multiplicerar med $\\cos(-60^\\circ) + i\\sin(-60^\\circ) = \\dfrac{1}{2} - \\dfrac{\\sqrt{3}}{2}i$:
+
+$$
+\\begin{aligned}
+(4 + i)\\left(\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i\\right) &= 2 - 2\\sqrt{3}\\,i + \\frac{1}{2}i - \\frac{\\sqrt{3}}{2}i^2\\\\
+&= \\left(2 + \\frac{\\sqrt{3}}{2}\\right) + \\left(\\frac{1}{2} - 2\\sqrt{3}\\right)i
+\\end{aligned}
+$$
+
+$$
+C_2 = (1 + i) + \\left(2 + \\frac{\\sqrt{3}}{2}\\right) + \\left(\\frac{1}{2} - 2\\sqrt{3}\\right)i = \\left(3 + \\frac{\\sqrt{3}}{2}\\right) + \\left(\\frac{3}{2} - 2\\sqrt{3}\\right)i
+$$
+
+**Rimlighet.** Med närmevärden är $C_1 \\approx 2{,}13 + 4{,}96i$ och $C_2 \\approx 3{,}87 - 1{,}96i$. Mittpunkten på $AB$ är $3 + 1{,}5i$, och de två hörnen ligger på var sin sida om $AB$, symmetriskt kring mittpunkten. Det stämmer: $C_1 + C_2 = 6 + 3i = 2(3 + 1{,}5i)$.
+
+**Svar:** $C = \\left(3 - \\dfrac{\\sqrt{3}}{2}\\right) + \\left(\\dfrac{3}{2} + 2\\sqrt{3}\\right)i$ eller $C = \\left(3 + \\dfrac{\\sqrt{3}}{2}\\right) + \\left(\\dfrac{3}{2} - 2\\sqrt{3}\\right)i$`,
+        },
+        {
+            level: 3,
+            question: `Låt $z = 2(\\cos v + i\\sin v)$ och $w = 3(\\cos 2v + i\\sin 2v)$, där $0^\\circ \\leq v < 360^\\circ$.<br>a) Bestäm alla $v$ för vilka $z\\cdot w$ är ett negativt reellt tal.<br>b) Bestäm alla $v$ för vilka $\\dfrac{z}{w}$ är ett rent imaginärt tal.<br>c) Finns det något $v$ som uppfyller båda villkoren? Motivera.`,
+            delsvar: [
+                { del: 'a', values: [60, 180, 300], unit: '°', tol: 0.01, etikett: '$v =$' },
+                { del: 'b', values: [90, 270], unit: '°', tol: 0.01, etikett: '$v =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Beloppen multipliceras och argumenten adderas:
+
+$$
+z\\cdot w = 6\\big(\\cos(v + 2v) + i\\sin(v + 2v)\\big) = 6(\\cos 3v + i\\sin 3v)
+$$
+
+Ett tal med positivt belopp är negativt och reellt precis när visaren pekar längs den negativa reella axeln, det vill säga när argumentet är $180^\\circ$ plus ett helt antal varv:
+
+$$
+\\begin{aligned}
+3v &= 180^\\circ + n\\cdot 360^\\circ\\\\
+v &= 60^\\circ + n\\cdot 120^\\circ
+\\end{aligned}
+$$
+
+I intervallet $0^\\circ \\leq v < 360^\\circ$ ger $n = 0, 1, 2$ värdena $60^\\circ$, $180^\\circ$ och $300^\\circ$.
+
+**Svar:** $v = 60^\\circ$, $v = 180^\\circ$ eller $v = 300^\\circ$
+
+**b)** Beloppen divideras och argumenten subtraheras:
+
+$$
+\\frac{z}{w} = \\frac{2}{3}\\big(\\cos(v - 2v) + i\\sin(v - 2v)\\big) = \\frac{2}{3}\\big(\\cos(-v) + i\\sin(-v)\\big)
+$$
+
+Talet är rent imaginärt när visaren ligger längs den imaginära axeln, uppåt eller nedåt. Då är argumentet $90^\\circ$ plus ett helt antal halva varv:
+
+$$
+\\begin{aligned}
+-v &= 90^\\circ + n\\cdot 180^\\circ\\\\
+v &= -90^\\circ - n\\cdot 180^\\circ
+\\end{aligned}
+$$
+
+I intervallet ger detta $v = 90^\\circ$ (med $n = -1$) och $v = 270^\\circ$ (med $n = -2$).
+
+**Svar:** $v = 90^\\circ$ eller $v = 270^\\circ$
+
+**c)** Lösningarna i a) är $60^\\circ$, $180^\\circ$ och $300^\\circ$, och lösningarna i b) är $90^\\circ$ och $270^\\circ$. Inget värde förekommer i båda listorna. Det går också att se direkt: i b) är $v$ ett udda antal gånger $90^\\circ$, och då är $3v$ också ett udda antal gånger $90^\\circ$, alltså riktat längs den imaginära axeln. Då kan $z\\cdot w$ inte ligga på den reella axeln.
+
+**Svar:** Nej, inget $v$ uppfyller båda villkoren.`,
+        },
+        {
+            level: 3,
+            question: `Ett komplext tal $z \\neq 0$ multipliceras med $1 + i$, och resultatet divideras sedan med $\\sqrt{3} - i$. Samma operation upprepas sedan på det nya talet, gång på gång.<br>a) Beskriv vad en sådan operation gör med visaren för $z$: hur mycket och åt vilket håll vrids den, och med vilken faktor ändras dess längd?<br>b) Hur många gånger måste operationen utföras för att visaren för första gången ska peka i samma riktning som från början? Hur stor del av sin ursprungliga längd har visaren då?`,
+            delsvar: [
+                { del: 'a', value: 75, unit: '°', tol: 0.01, etikett: 'vridning moturs' },
+                { del: 'a', value: 0.707, unit: '', tol: 0.01, etikett: 'faktor för längden' },
+                { del: 'b', value: 24, unit: '', tol: 0.001, etikett: 'antal operationer' },
+                { del: 'b', value: 0.000244140625, unit: '', tol: 0.01, etikett: 'andel av ursprungliga längden' },
+            ],
+            solution: `**a)** En operation ändrar $z$ till $z\\cdot\\dfrac{1 + i}{\\sqrt{3} - i}$. Vi skriver båda talen i polär form.
+
+Talet $1 + i$ har beloppet $\\sqrt{1 + 1} = \\sqrt{2}$ och ligger i första kvadranten med lika stor real- och imaginärdel, så argumentet är $45^\\circ$.
+
+Talet $\\sqrt{3} - i$ har beloppet $\\sqrt{3 + 1} = 2$ och ligger i fjärde kvadranten med $\\tan v = -\\dfrac{1}{\\sqrt{3}}$, så argumentet är $-30^\\circ$.
+
+Divisionsregeln ger faktorn
+
+$$
+q = \\frac{1 + i}{\\sqrt{3} - i} = \\frac{\\sqrt{2}}{2}\\big(\\cos(45^\\circ - (-30^\\circ)) + i\\sin(45^\\circ - (-30^\\circ))\\big) = \\frac{\\sqrt{2}}{2}(\\cos 75^\\circ + i\\sin 75^\\circ)
+$$
+
+Att multiplicera $z$ med $q$ betyder att argumentet ökar med $75^\\circ$ och att beloppet multipliceras med $\\dfrac{\\sqrt{2}}{2} \\approx 0{,}707$.
+
+**Svar:** Visaren vrids $75^\\circ$ moturs, och längden multipliceras med $\\dfrac{\\sqrt{2}}{2} \\approx 0{,}707$.
+
+**b)** Efter $n$ operationer har argumentet ökat med $n\\cdot 75^\\circ$. Visaren pekar i den ursprungliga riktningen när detta är ett helt antal varv:
+
+$$
+n\\cdot 75^\\circ = k\\cdot 360^\\circ
+$$
+
+Vi förkortar med $15^\\circ$ och får $5n = 24k$. Eftersom $5$ och $24$ saknar gemensamma delare måste $n$ vara en multipel av $24$. Det minsta positiva $n$ är alltså $24$ (då är $k = 5$, fem hela varv).
+
+Längden har då multiplicerats $24$ gånger med $\\dfrac{\\sqrt{2}}{2}$:
+
+$$
+\\left(\\frac{\\sqrt{2}}{2}\\right)^{24} = \\frac{2^{12}}{2^{24}} = \\frac{1}{2^{12}} = \\frac{1}{4\\,096}
+$$
+
+Rimlighet: varje steg krymper längden med cirka $30\\ \\%$, så efter $24$ steg ska visaren vara mycket kort. Det stämmer.
+
+**Svar:** $24$ gånger. Visaren har då $\\dfrac{1}{4\\,096}$ av sin ursprungliga längd.`,
+        },
+        {
+            level: 3,
+            question: `Punkterna $A = 1 + 2i$ och $C = 5 + 4i$ är motstående hörn i en kvadrat $ABCD$, se figuren.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36 -182 216 218" width="293" height="296" style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif" role="img" aria-label="Komplexa talplanet med rutnät. En streckad diagonal går mellan punkterna A och C."><line x1="-26" y1="26" x2="-26" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="0" y1="26" x2="0" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="26" y1="26" x2="26" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="52" y1="26" x2="52" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="78" y1="26" x2="78" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="104" y1="26" x2="104" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="130" y1="26" x2="130" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="156" y1="26" x2="156" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="26" x2="156" y2="26" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="0" x2="156" y2="0" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="-26" x2="156" y2="-26" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="-52" x2="156" y2="-52" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="-78" x2="156" y2="-78" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="-104" x2="156" y2="-104" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="-130" x2="156" y2="-130" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="-156" x2="156" y2="-156" stroke="#d9d2c3" stroke-width="1"/><line x1="-26" y1="0" x2="168" y2="0" stroke="#0f1620" stroke-width="1.4"/><polygon points="176,0 167,-4 167,4" fill="#0f1620"/><line x1="0" y1="26" x2="0" y2="-168" stroke="#0f1620" stroke-width="1.4"/><polygon points="0,-176 -4,-167 4,-167" fill="#0f1620"/><text x="176" y="-8" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="7" y="-166" font-size="12" fill="#0f1620">Im</text><line x1="-26" y1="-3" x2="-26" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="-26" y="16" font-size="11" text-anchor="middle" fill="#0f1620">−1</text><line x1="26" y1="-3" x2="26" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="26" y="16" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="52" y1="-3" x2="52" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="52" y="16" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="78" y1="-3" x2="78" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="78" y="16" font-size="11" text-anchor="middle" fill="#0f1620">3</text><line x1="104" y1="-3" x2="104" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="104" y="16" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="130" y1="-3" x2="130" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="130" y="16" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="156" y1="-3" x2="156" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="156" y="16" font-size="11" text-anchor="middle" fill="#0f1620">6</text><line x1="-3" y1="26" x2="3" y2="26" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="30" font-size="11" text-anchor="end" fill="#0f1620">−1</text><line x1="-3" y1="-26" x2="3" y2="-26" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-22" font-size="11" text-anchor="end" fill="#0f1620">1</text><line x1="-3" y1="-52" x2="3" y2="-52" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-48" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="-3" y1="-78" x2="3" y2="-78" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-74" font-size="11" text-anchor="end" fill="#0f1620">3</text><line x1="-3" y1="-104" x2="3" y2="-104" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-100" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="-3" y1="-130" x2="3" y2="-130" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-126" font-size="11" text-anchor="end" fill="#0f1620">5</text><line x1="-3" y1="-156" x2="3" y2="-156" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-152" font-size="11" text-anchor="end" fill="#0f1620">6</text><line x1="26" y1="-52" x2="130" y2="-104" stroke="#2563c9" stroke-width="2" stroke-dasharray="6 4"/><circle cx="26" cy="-52" r="3.6" fill="#2563c9"/><circle cx="130" cy="-104" r="3.6" fill="#2563c9"/><text x="19" y="-36" font-size="14" text-anchor="end" fill="#2563c9" font-style="italic">A</text><text x="137" y="-111" font-size="14" fill="#2563c9" font-style="italic">C</text></svg>
+
+a) Bestäm de två andra hörnen. Svara på formen $a + bi$.<br>b) Låt $z_1$ och $z_2$ vara två godtyckliga motstående hörn i en kvadrat. Bestäm ett uttryck i $z_1$ och $z_2$ för de två andra hörnen, och visa att uttrycket stämmer.`,
+            solution: `**a)** **Idé.** Diagonalerna i en kvadrat är lika långa, delar varandra mitt itu och skär varandra under rät vinkel. De två saknade hörnen nås därför från diagonalernas skärningspunkt $M$ genom att vrida visaren från $M$ till $A$ med $90^\\circ$ åt vardera hållet, alltså genom att multiplicera med $i$ och med $-i$.
+
+Skärningspunkten är diagonalens mittpunkt:
+
+$$
+M = \\frac{A + C}{2} = \\frac{(1 + 2i) + (5 + 4i)}{2} = \\frac{6 + 6i}{2} = 3 + 3i
+$$
+
+Visaren från $M$ till $A$ är
+
+$$
+A - M = (1 + 2i) - (3 + 3i) = -2 - i
+$$
+
+Vridning $90^\\circ$ moturs:
+
+$$
+i\\cdot(-2 - i) = -2i - i^2 = 1 - 2i
+$$
+
+och vridning $90^\\circ$ medurs:
+
+$$
+-i\\cdot(-2 - i) = 2i + i^2 = -1 + 2i
+$$
+
+Hörnen får vi genom att lägga visarna till $M$:
+
+$$
+M + (1 - 2i) = 4 + i, \\qquad M + (-1 + 2i) = 2 + 5i
+$$
+
+Kontroll: sidan från $A$ till $4 + i$ motsvaras av $(4 + i) - (1 + 2i) = 3 - i$, och sidan från $4 + i$ till $C$ av $(5 + 4i) - (4 + i) = 1 + 3i$. Den andra är den första multiplicerad med $i$, eftersom $i(3 - i) = 3i + 1$. Sidorna är alltså lika långa och vinkelräta, som de ska vara i en kvadrat.
+
+**Svar:** De andra hörnen är $4 + i$ och $2 + 5i$.
+
+**b)** Vi gör samma resonemang med bokstäver. Diagonalernas skärningspunkt är diagonalens mittpunkt
+
+$$
+M =\\frac{z_1 + z_2}{2}
+$$
+
+Visaren från $M$ till hörnet $z_1$ är
+
+$$
+z_1 - M = z_1 - \\frac{z_1 + z_2}{2} = \\frac{2z_1 - z_1 - z_2}{2} = \\frac{z_1 - z_2}{2}
+$$
+
+Den andra diagonalen är lika lång som den första, delas också mitt itu av $M$ och står vinkelrätt mot den. Visarna från $M$ till de två andra hörnen är därför visaren ovan vriden $90^\\circ$ moturs och $90^\\circ$ medurs, alltså multiplicerad med $i$ och med $-i$. Vi lägger dem till $M$:
+
+$$
+\\frac{z_1 + z_2}{2} + \\frac{z_1 - z_2}{2}\\cdot i \\qquad\\text{och}\\qquad \\frac{z_1 + z_2}{2} - \\frac{z_1 - z_2}{2}\\cdot i
+$$
+
+Uttrycket gäller för varje kvadrat, eftersom resonemanget bara använder att diagonalerna i en kvadrat är lika långa, halverar varandra och är vinkelräta, och att en multiplikation med $\\pm i$ vrider en visare $90^\\circ$ utan att ändra dess längd. Kontroll mot a): med $z_1 = 1 + 2i$ och $z_2 = 5 + 4i$ är $\\dfrac{z_1 + z_2}{2} = 3 + 3i$ och $\\dfrac{z_1 - z_2}{2} = -2 - i$. Eftersom $(-2 - i)\\cdot i = 1 - 2i$ blir hörnen $(3 + 3i) + (1 - 2i) = 4 + i$ och $(3 + 3i) - (1 - 2i) = 2 + 5i$, precis som i a).
+
+**Svar:** De andra hörnen är $\\dfrac{z_1 + z_2}{2} + \\dfrac{z_1 - z_2}{2}\\cdot i$ och $\\dfrac{z_1 + z_2}{2} - \\dfrac{z_1 - z_2}{2}\\cdot i$.`,
+        },
+        {
+            level: 3,
+            question: `Låt $z \\neq 0$ vara ett komplext tal.<br>a) Visa att triangeln med hörnen $0$, $z$ och $z\\cdot i$ är rätvinklig och likbent, och uttryck dess area med hjälp av $|z|$.<br>b) Låt $w = 2(\\cos v + i\\sin v)$. Uttryck arean av triangeln med hörnen $0$, $z$ och $z\\cdot w$ med hjälp av $|z|$ och $v$.<br>c) Bestäm alla $v$, $0^\\circ \\leq v < 360^\\circ$, för vilka triangeln i b) har dubbelt så stor area som triangeln i a).`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', values: [90, 270], unit: '°', tol: 0.01, etikett: '$v =$' },
+            ],
+            solution: `**a)** Talet $i$ har beloppet $1$ och argumentet $90^\\circ$. Visaren för $z\\cdot i$ är därför visaren för $z$ vriden $90^\\circ$ moturs, och den har samma längd:
+
+$$
+|z\\cdot i| = |z|\\cdot|i| = |z|
+$$
+
+Sidorna från origo till $z$ och till $z\\cdot i$ är alltså lika långa och bildar en rät vinkel i origo. Triangeln är rätvinklig och likbent, med kateterna $|z|$, och arean är
+
+$$
+\\frac{|z|\\cdot|z|}{2} = \\frac{|z|^2}{2}
+$$
+
+**Svar:** Arean är $\\dfrac{|z|^2}{2}$.
+
+**b)** Visaren för $z\\cdot w$ har längden $|z|\\cdot|w| = 2|z|$ och ligger vinkeln $v$ från visaren för $z$, eftersom argumentet ökat med $v$. Två sidor i triangeln är alltså $|z|$ och $2|z|$, och vinkeln mellan dem är $v$ om $v \\leq 180^\\circ$, annars $360^\\circ - v$. I båda fallen är sinus för vinkeln lika med $|\\sin v|$. Areasatsen ger
+
+$$
+T = \\frac{1}{2}\\cdot|z|\\cdot 2|z|\\cdot|\\sin v| = |z|^2\\,|\\sin v|
+$$
+
+Beloppstecknet behövs eftersom en area aldrig är negativ, medan $\\sin v < 0$ när visaren vridits medurs.
+
+**Svar:** Arean är $|z|^2\\,|\\sin v|$.
+
+**c)** Dubbelt så stor area som i a) betyder
+
+$$
+\\begin{aligned}
+|z|^2\\,|\\sin v| &= 2\\cdot\\frac{|z|^2}{2}\\\\
+|z|^2\\,|\\sin v| &= |z|^2
+\\end{aligned}
+$$
+
+Vi dividerar båda led med $|z|^2$, som inte är noll:
+
+$$
+|\\sin v| = 1
+$$
+
+Det gäller för $v = 90^\\circ$ och $v = 270^\\circ$. Rimligt: arean blir störst när sidorna $|z|$ och $2|z|$ står vinkelrätt mot varandra, och den största arean är just dubbelt så stor som i a).
+
+**Svar:** $v = 90^\\circ$ eller $v = 270^\\circ$`,
+        },
+        {
+            level: 3,
+            question: `Talet $z_1$ kan vara vilket tal som helst i det skuggade området i figuren, alltså vilket tal som helst med $2 \\leq |z_1| \\leq 4$ och $30^\\circ \\leq \\arg z_1 \\leq 60^\\circ$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -176 220 212" width="299" height="288" style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif" role="img" aria-label="Komplexa talplanet med rutnät. Ett skuggat område mellan cirklarna med radierna 2 och 4 och mellan strålarna med argumenten 30 och 60 grader."><line x1="-30" y1="30" x2="-30" y2="-150" stroke="#d9d2c3" stroke-width="1"/><line x1="0" y1="30" x2="0" y2="-150" stroke="#d9d2c3" stroke-width="1"/><line x1="30" y1="30" x2="30" y2="-150" stroke="#d9d2c3" stroke-width="1"/><line x1="60" y1="30" x2="60" y2="-150" stroke="#d9d2c3" stroke-width="1"/><line x1="90" y1="30" x2="90" y2="-150" stroke="#d9d2c3" stroke-width="1"/><line x1="120" y1="30" x2="120" y2="-150" stroke="#d9d2c3" stroke-width="1"/><line x1="150" y1="30" x2="150" y2="-150" stroke="#d9d2c3" stroke-width="1"/><line x1="-30" y1="30" x2="150" y2="30" stroke="#d9d2c3" stroke-width="1"/><line x1="-30" y1="0" x2="150" y2="0" stroke="#d9d2c3" stroke-width="1"/><line x1="-30" y1="-30" x2="150" y2="-30" stroke="#d9d2c3" stroke-width="1"/><line x1="-30" y1="-60" x2="150" y2="-60" stroke="#d9d2c3" stroke-width="1"/><line x1="-30" y1="-90" x2="150" y2="-90" stroke="#d9d2c3" stroke-width="1"/><line x1="-30" y1="-120" x2="150" y2="-120" stroke="#d9d2c3" stroke-width="1"/><line x1="-30" y1="-150" x2="150" y2="-150" stroke="#d9d2c3" stroke-width="1"/><path d="M51.96,-30 L103.92,-60 A120,120 0 0 0 60,-103.92 L30,-51.96 A60,60 0 0 1 51.96,-30 Z" fill="rgba(37,99,201,0.16)" stroke="#2563c9" stroke-width="1.8"/><line x1="0" y1="0" x2="51.96" y2="-30" stroke="#2563c9" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="30" y2="-51.96" stroke="#2563c9" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="-30" y1="0" x2="162" y2="0" stroke="#0f1620" stroke-width="1.4"/><polygon points="170,0 161,-4 161,4" fill="#0f1620"/><line x1="0" y1="30" x2="0" y2="-162" stroke="#0f1620" stroke-width="1.4"/><polygon points="0,-170 -4,-161 4,-161" fill="#0f1620"/><text x="170" y="-8" font-size="12" text-anchor="end" fill="#0f1620">Re</text><text x="7" y="-160" font-size="12" fill="#0f1620">Im</text><line x1="30" y1="-3" x2="30" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="30" y="16" font-size="11" text-anchor="middle" fill="#0f1620">1</text><line x1="-3" y1="-30" x2="3" y2="-30" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-26" font-size="11" text-anchor="end" fill="#0f1620">1</text><line x1="60" y1="-3" x2="60" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="60" y="16" font-size="11" text-anchor="middle" fill="#0f1620">2</text><line x1="-3" y1="-60" x2="3" y2="-60" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-56" font-size="11" text-anchor="end" fill="#0f1620">2</text><line x1="90" y1="-3" x2="90" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="90" y="16" font-size="11" text-anchor="middle" fill="#0f1620">3</text><line x1="-3" y1="-90" x2="3" y2="-90" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-86" font-size="11" text-anchor="end" fill="#0f1620">3</text><line x1="120" y1="-3" x2="120" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="120" y="16" font-size="11" text-anchor="middle" fill="#0f1620">4</text><line x1="-3" y1="-120" x2="3" y2="-120" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-116" font-size="11" text-anchor="end" fill="#0f1620">4</text><line x1="150" y1="-3" x2="150" y2="3" stroke="#0f1620" stroke-width="1.2"/><text x="150" y="16" font-size="11" text-anchor="middle" fill="#0f1620">5</text><line x1="-3" y1="-150" x2="3" y2="-150" stroke="#0f1620" stroke-width="1.2"/><text x="-6" y="-146" font-size="11" text-anchor="end" fill="#0f1620">5</text><text x="64.7" y="-59.7" font-size="14" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">z</tspan>₁</text></svg>
+
+Talet $z_2$ bestäms av $z_2 = \\dfrac{-2 + 2\\sqrt{3}\\,i}{z_1}$.<br>a) Bestäm det område där $z_2$ kan ligga. Beskriv det med olikheter för $|z_2|$ och $\\arg z_2$.<br>b) Kan $z_2 = 1{,}5i$? Bestäm i så fall $z_1$ och svara exakt på formen $a + bi$.`,
+            delsvar: [
+                { del: 'a', value: 1, unit: '', tol: 0.01, etikett: 'minsta $|z_2|$' },
+                { del: 'a', value: 2, unit: '', tol: 0.01, etikett: 'största $|z_2|$' },
+                { del: 'a', value: 60, unit: '°', tol: 0.01, etikett: 'minsta $\\arg z_2$' },
+                { del: 'a', value: 90, unit: '°', tol: 0.01, etikett: 'största $\\arg z_2$' },
+                { del: 'b', value: 2.309, unit: '', tol: 0.01, etikett: 'realdel för $z_1$' },
+                { del: 'b', value: 1.333, unit: '', tol: 0.01, etikett: 'imaginärdel för $z_1$' },
+            ],
+            solution: `**a)** Vi skriver täljaren i polär form. Beloppet är
+
+$$
+|-2 + 2\\sqrt{3}\\,i| = \\sqrt{(-2)^2 + (2\\sqrt{3})^2} = \\sqrt{4 + 12} = 4
+$$
+
+Talet ligger i andra kvadranten (negativ realdel, positiv imaginärdel) med $\\tan v = \\dfrac{2\\sqrt{3}}{-2} = -\\sqrt{3}$, så argumentet är $180^\\circ - 60^\\circ = 120^\\circ$. Alltså är $-2 + 2\\sqrt{3}\\,i = 4(\\cos 120^\\circ + i\\sin 120^\\circ)$.
+
+Vi skriver $z_1 = r(\\cos u + i\\sin u)$, där $2 \\leq r \\leq 4$ och $30^\\circ \\leq u \\leq 60^\\circ$. Divisionsregeln ger
+
+$$
+z_2 = \\frac{4}{r}\\big(\\cos(120^\\circ - u) + i\\sin(120^\\circ - u)\\big)
+$$
+
+**Beloppet.** $|z_2| = \\dfrac{4}{r}$ blir mindre när $r$ blir större. Det största värdet fås för $r = 2$ och det minsta för $r = 4$:
+
+$$
+\\frac{4}{4} \\leq |z_2| \\leq \\frac{4}{2} \\quad\\Longleftrightarrow\\quad 1 \\leq |z_2| \\leq 2
+$$
+
+**Argumentet.** $\\arg z_2 = 120^\\circ - u$ blir mindre när $u$ blir större. Det största värdet fås för $u = 30^\\circ$ och det minsta för $u = 60^\\circ$:
+
+$$
+120^\\circ - 60^\\circ \\leq \\arg z_2 \\leq 120^\\circ - 30^\\circ \\quad\\Longleftrightarrow\\quad 60^\\circ \\leq \\arg z_2 \\leq 90^\\circ
+$$
+
+Eftersom $r$ och $u$ kan väljas oberoende av varandra i sina intervall, kan $|z_2|$ och $\\arg z_2$ också anta alla värden i sina intervall oberoende av varandra. Området är alltså hela det område som olikheterna beskriver. Lägg märke till att divisionen vänder på allt: den yttre kanten för $z_1$ blir den inre för $z_2$, och kanten med det minsta argumentet blir kanten med det största.
+
+**Svar:** $1 \\leq |z_2| \\leq 2$ och $60^\\circ \\leq \\arg z_2 \\leq 90^\\circ$
+
+**b)** Talet $1{,}5i$ har beloppet $1{,}5$ och argumentet $90^\\circ$. Båda ligger i intervallen från a), så $z_2 = 1{,}5i$ är möjligt. Vi löser ut $z_1$ ur $z_2 = \\dfrac{-2 + 2\\sqrt{3}\\,i}{z_1}$ genom att multiplicera båda led med $z_1$ och dividera båda led med $z_2$:
+
+$$
+z_1 = \\frac{-2 + 2\\sqrt{3}\\,i}{z_2} = \\frac{4(\\cos 120^\\circ + i\\sin 120^\\circ)}{1{,}5(\\cos 90^\\circ + i\\sin 90^\\circ)} = \\frac{8}{3}(\\cos 30^\\circ + i\\sin 30^\\circ)
+$$
+
+Med $\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$ och $\\sin 30^\\circ = \\dfrac{1}{2}$ blir
+
+$$
+z_1 = \\frac{8}{3}\\left(\\frac{\\sqrt{3}}{2} + \\frac{1}{2}i\\right) = \\frac{4\\sqrt{3}}{3} + \\frac{4}{3}i
+$$
+
+Kontroll: $|z_1| = \\dfrac{8}{3} \\approx 2{,}67$ ligger mellan $2$ och $4$, och $\\arg z_1 = 30^\\circ$ ligger på områdets nedre kant. Talet $z_1$ ligger alltså i det skuggade området, som det ska.
+
+**Svar:** Ja, med $z_1 = \\dfrac{4\\sqrt{3}}{3} + \\dfrac{4}{3}i$`,
+        },
+        {
+            level: 3,
+            question: `Låt $z$ och $w$ vara två komplexa tal med $|z| = |w| = 1$, där $z \\neq w$ och $z \\neq -w$.<br>a) Visa att $\\dfrac{z + w}{z - w}$ alltid är ett rent imaginärt tal, alltså ett tal skilt från noll med realdelen $0$.<br>b) Kontrollera resultatet i a) genom att beräkna kvoten för $z = i$ och $w = \\dfrac{\\sqrt{3}}{2} + \\dfrac{1}{2}i$. Svara exakt på formen $a + bi$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 0, unit: '', tol: 0.01, etikett: 'realdel' },
+                { del: 'b', value: -1.732, unit: '', tol: 0.01, etikett: 'imaginärdel' },
+            ],
+            solution: `**a)** **Idé.** Enligt divisionsregeln är argumentet för en kvot skillnaden mellan argumenten. Kvoten är alltså rent imaginär precis när visarna för $z + w$ och $z - w$ står vinkelrätt mot varandra. Det visar vi geometriskt.
+
+Låt $O$ vara origo och låt $Z$, $W$ och $S$ vara punkterna $z$, $w$ och $z + w$. Visaren för $z + w$ går från $O$ till $S$. Visaren för $z - w$ är skillnaden mellan $Z$ och $W$, så den är parallell med sträckan från $W$ till $Z$.
+
+Nu mäter vi avstånden till $Z$ och $W$ från punkterna $O$ och $S$:
+
+$$
+\\begin{aligned}
+|z - 0| &= 1, & |w - 0| &= 1\\\\
+|(z + w) - z| &= |w| = 1, & |(z + w) - w| &= |z| = 1
+\\end{aligned}
+$$
+
+Både $O$ och $S$ ligger alltså lika långt från $Z$ som från $W$. Alla punkter som ligger lika långt från två punkter ligger på mittpunktsnormalen till sträckan mellan dem. Eftersom $z \\neq -w$ är $S \\neq O$, så $O$ och $S$ är två olika punkter på mittpunktsnormalen till sträckan $WZ$, och linjen genom $O$ och $S$ är själva mittpunktsnormalen. Den står vinkelrätt mot $WZ$.
+
+Visaren för $z + w$ står därför vinkelrätt mot visaren för $z - w$, och argumenten skiljer sig med $90^\\circ$ eller $-90^\\circ$ (plus ett helt antal varv). Både $z + w$ och $z - w$ är skilda från noll enligt förutsättningarna, så divisionsregeln ger
+
+$$
+\\frac{z + w}{z - w} = \\frac{|z + w|}{|z - w|}\\big(\\cos(\\pm 90^\\circ) + i\\sin(\\pm 90^\\circ)\\big) = \\pm\\frac{|z + w|}{|z - w|}\\cdot i
+$$
+
+Kvoten har realdelen $0$ och är skild från noll, alltså rent imaginär, vilket skulle visas.
+
+**b)** Vi beräknar täljare och nämnare:
+
+$$
+z + w = \\frac{\\sqrt{3}}{2} + \\frac{3}{2}i, \\qquad z - w = -\\frac{\\sqrt{3}}{2} + \\frac{1}{2}i
+$$
+
+Vi förlänger med nämnarens konjugat $-\\dfrac{\\sqrt{3}}{2} - \\dfrac{1}{2}i$. Nämnaren blir
+
+$$
+\\left(-\\frac{\\sqrt{3}}{2}\\right)^2 + \\left(\\frac{1}{2}\\right)^2 = \\frac{3}{4} + \\frac{1}{4} = 1
+$$
+
+och täljaren
+
+$$
+\\begin{aligned}
+\\left(\\frac{\\sqrt{3}}{2} + \\frac{3}{2}i\\right)\\left(-\\frac{\\sqrt{3}}{2} - \\frac{1}{2}i\\right) &= -\\frac{3}{4} - \\frac{\\sqrt{3}}{4}i - \\frac{3\\sqrt{3}}{4}i - \\frac{3}{4}i^2\\\\
+&= -\\frac{3}{4} - \\sqrt{3}\\,i + \\frac{3}{4}\\\\
+&= -\\sqrt{3}\\,i
+\\end{aligned}
+$$
+
+Kvoten är alltså $\\dfrac{-\\sqrt{3}\\,i}{1} = -\\sqrt{3}\\,i$. Realdelen är $0$, precis som a) förutsäger.
+
+**Svar:** $\\dfrac{z + w}{z - w} = -\\sqrt{3}\\,i$`,
         },
     ],
 'ma4-4.8': [
@@ -224844,7 +235178,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Beräkna $z^3$ för $z = 2(\\cos 30^\\circ + i\\sin 30^\\circ)$ och ange svaret på formen $a + bi$.`,
             choices: [
                 `$-8i$`,
@@ -224862,7 +235196,7 @@ $$
 **Svar:** $8i$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Låt $z = \\cos 40^\\circ + i\\sin 40^\\circ$. Beräkna $z^9$ och ange svaret på formen $a + bi$.`,
             choices: [
                 `$1$`,
@@ -224889,7 +235223,7 @@ Fällan är att välja $-1$, som i stället svarar mot argumentet $180^\\circ$.
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Talet $z = 1 + i$ ska upphöjas till $z^8$. Skriv först $z$ i polär form och använd sedan de Moivres formel. Vad blir $z^8$?`,
             choices: [
                 `$16$`,
@@ -224915,6 +235249,723 @@ $$
 Här är $(\\sqrt{2})^8 = 2^4 = 16$ och $8\\cdot 45^\\circ = 360^\\circ$, som pekar i samma riktning som $0^\\circ$.
 
 **Svar:** $16$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Låt $z = 2\\left(\\cos\\dfrac{5\\pi}{6} + i\\sin\\dfrac{5\\pi}{6}\\right)$. Skriv $z^4$ på polär form, med ett argument $v$ i intervallet $0 \\leq v < 2\\pi$.`,
+            delsvar: [
+                { value: 16, unit: '', etikett: '$r =$' },
+                { value: 4.189, unit: '', tol: 0.005, etikett: '$v =$' },
+            ],
+            solution: `Vi identifierar exponenten, beloppet och argumentet:
+
+$$
+n = 4, \\qquad r = 2, \\qquad v = \\frac{5\\pi}{6}
+$$
+
+Enligt de Moivres formel $z^n = r^n(\\cos nv + i\\sin nv)$ upphöjs beloppet till $4$ och argumentet multipliceras med $4$:
+
+$$
+z^4 = 2^4\\left(\\cos 4 \\cdot \\frac{5\\pi}{6} + i\\sin 4 \\cdot \\frac{5\\pi}{6}\\right) = 16\\left(\\cos\\frac{10\\pi}{3} + i\\sin\\frac{10\\pi}{3}\\right)
+$$
+
+Argumentet $\\dfrac{10\\pi}{3}$ är större än ett helt varv, $2\\pi = \\dfrac{6\\pi}{3}$. Vi drar bort ett varv, vilket inte ändrar visarens riktning:
+
+$$
+\\frac{10\\pi}{3} - \\frac{6\\pi}{3} = \\frac{4\\pi}{3}
+$$
+
+Alltså är
+
+$$
+z^4 = 16\\left(\\cos\\frac{4\\pi}{3} + i\\sin\\frac{4\\pi}{3}\\right)
+$$
+
+**Svar:** $z^4 = 16\\left(\\cos\\dfrac{4\\pi}{3} + i\\sin\\dfrac{4\\pi}{3}\\right)$, alltså $r = 16$ och $v = \\dfrac{4\\pi}{3}$`,
+        },
+        {
+            level: 1,
+            question: `Figuren visar talet $z$ som en visare i det komplexa talplanet. Visaren har längden $2$ och bildar vinkeln $60^\\circ$ med den positiva reella axeln.
+
+<svg viewBox="0 0 208 204" width="302" height="296" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplext talplan med rutnät. En visare z går från origo, har längden 2 och bildar vinkeln 60 grader med den positiva reella axeln."><line x1="14" y1="190" x2="14" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="56" y1="190" x2="56" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="98" y1="190" x2="98" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="140" y1="190" x2="140" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="182" y1="190" x2="182" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="190" x2="182" y2="190" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="148" x2="182" y2="148" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="106" x2="182" y2="106" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="64" x2="182" y2="64" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="22" x2="182" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="148" x2="190" y2="148" stroke="#1f2530" stroke-width="1.3"/><polygon points="198,148 189,144 189,152" fill="#1f2530"/><line x1="56" y1="190" x2="56" y2="14" stroke="#1f2530" stroke-width="1.3"/><polygon points="56,6 52,15 60,15" fill="#1f2530"/><text x="198" y="140" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="64" y="16" font-size="12" fill="#1f2530">Im</text><text x="98" y="162" font-size="11" text-anchor="middle" fill="#1f2530">1</text><text x="140" y="162" font-size="11" text-anchor="middle" fill="#1f2530">2</text><text x="51" y="110" font-size="11" text-anchor="end" fill="#1f2530">1</text><text x="51" y="68" font-size="11" text-anchor="end" fill="#1f2530">2</text><line x1="56" y1="148" x2="92.5" y2="84.8" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="butt"/><polygon points="98,75.3 96.8,87.3 88.2,82.3" fill="#1d4ed8"/><path d="M 80 148 A 24 24 0 0 0 68 127.2" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="88.9" y="133" font-size="12" text-anchor="middle" fill="#1f2530">60°</text><text x="68.7" y="102" font-size="12" text-anchor="end" fill="#1d4ed8">2</text><text x="106" y="73.3" font-size="13" fill="#1d4ed8"><tspan font-style="italic">z</tspan></text></svg>
+
+Beräkna $z^3$. Svara exakt.`,
+            answer: { value: -8, unit: '', tol: 0.01 },
+            solution: `Ur figuren läser vi av talets polära form: beloppet är visarens längd, $r = 2$, och argumentet är vinkeln mot den positiva reella axeln, $v = 60^\\circ$.
+
+$$
+z = 2(\\cos 60^\\circ + i\\sin 60^\\circ)
+$$
+
+Enligt de Moivres formel med $n = 3$:
+
+$$
+z^3 = 2^3(\\cos 3 \\cdot 60^\\circ + i\\sin 3 \\cdot 60^\\circ) = 8(\\cos 180^\\circ + i\\sin 180^\\circ)
+$$
+
+Eftersom $\\cos 180^\\circ = -1$ och $\\sin 180^\\circ = 0$ blir
+
+$$
+z^3 = 8(-1 + i \\cdot 0) = -8
+$$
+
+Visaren för $z^3$ är alltså fyra gånger så lång som visaren för $z$ och pekar rakt åt vänster.
+
+**Svar:** $z^3 = -8$`,
+        },
+        {
+            level: 1,
+            question: `Talet $z = 2(\\cos 50^\\circ + i\\sin 50^\\circ)$ upphöjs till fyra. I vilken kvadrant i det komplexa talplanet ligger $z^4$?`,
+            choices: [
+                `Första kvadranten`,
+                `Andra kvadranten`,
+                `Tredje kvadranten`,
+                `Fjärde kvadranten`,
+            ],
+            correct: 2,
+            solution: `Kvadranten bestäms av argumentet. Enligt de Moivres formel multipliceras argumentet med exponenten:
+
+$$
+\\arg(z^4) = 4 \\cdot 50^\\circ = 200^\\circ
+$$
+
+Vinkeln $200^\\circ$ ligger mellan $180^\\circ$ och $270^\\circ$, alltså i tredje kvadranten. Beloppet $2^4 = 16$ påverkar bara visarens längd, inte vilken kvadrant den pekar in i.
+
+**Svar:** Tredje kvadranten`,
+        },
+        {
+            level: 1,
+            question: `Låt $z = 2(\\cos 40^\\circ + i\\sin 40^\\circ)$. Beräkna $z^3$ och ange svaret på formen $a + bi$. Svara exakt.`,
+            delsvar: [
+                { value: -4, unit: '', etikett: '$a =$' },
+                { value: 6.928, unit: '', tol: 0.005, etikett: '$b =$' },
+            ],
+            solution: `Med $n = 3$, $r = 2$ och $v = 40^\\circ$ ger de Moivres formel
+
+$$
+z^3 = 2^3(\\cos 3 \\cdot 40^\\circ + i\\sin 3 \\cdot 40^\\circ) = 8(\\cos 120^\\circ + i\\sin 120^\\circ)
+$$
+
+Vinkeln $120^\\circ$ ligger i andra kvadranten, där cosinus är negativ och sinus positiv: $\\cos 120^\\circ = -\\dfrac{1}{2}$ och $\\sin 120^\\circ = \\dfrac{\\sqrt{3}}{2}$. Alltså
+
+$$
+z^3 = 8\\left(-\\frac{1}{2} + i \\cdot \\frac{\\sqrt{3}}{2}\\right) = -4 + 4\\sqrt{3}\\,i
+$$
+
+**Svar:** $z^3 = -4 + 4\\sqrt{3}\\,i$ (ungefär $-4 + 6{,}93i$)`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Beräkna $(\\sqrt{3} - i)^7$ och ange svaret på formen $a + bi$. Svara exakt.`,
+            delsvar: [
+                { value: -110.85, unit: '', tol: 0.01, etikett: '$a =$' },
+                { value: 64, unit: '', etikett: '$b =$' },
+            ],
+            solution: `Talet är givet på rektangulär form, så vi skriver det först på polär form.
+
+Beloppet:
+
+$$
+r = \\sqrt{(\\sqrt{3})^2 + (-1)^2} = \\sqrt{3 + 1} = \\sqrt{4} = 2
+$$
+
+Realdelen är positiv och imaginärdelen negativ, så talet ligger i fjärde kvadranten. Där är $\\cos v = \\dfrac{\\sqrt{3}}{2}$ och $\\sin v = -\\dfrac{1}{2}$, vilket ger $v = 330^\\circ$:
+
+$$
+\\sqrt{3} - i = 2(\\cos 330^\\circ + i\\sin 330^\\circ)
+$$
+
+Enligt de Moivres formel med $n = 7$:
+
+$$
+(\\sqrt{3} - i)^7 = 2^7(\\cos 7 \\cdot 330^\\circ + i\\sin 7 \\cdot 330^\\circ) = 128(\\cos 2310^\\circ + i\\sin 2310^\\circ)
+$$
+
+Vi drar bort hela varv för att få en vinkel mellan $0^\\circ$ och $360^\\circ$:
+
+$$
+2310^\\circ - 6 \\cdot 360^\\circ = 150^\\circ
+$$
+
+Vinkeln $150^\\circ$ ligger i andra kvadranten, där $\\cos 150^\\circ = -\\dfrac{\\sqrt{3}}{2}$ och $\\sin 150^\\circ = \\dfrac{1}{2}$. Alltså är
+
+$$
+(\\sqrt{3} - i)^7 = 128\\left(-\\frac{\\sqrt{3}}{2} + i \\cdot \\frac{1}{2}\\right) = -64\\sqrt{3} + 64i
+$$
+
+Rimligt: beloppet ska vara $2^7 = 128$, och $\\sqrt{(64\\sqrt{3})^2 + 64^2} = \\sqrt{12\\,288 + 4\\,096} = \\sqrt{16\\,384} = 128$.
+
+**Svar:** $-64\\sqrt{3} + 64i$ (ungefär $-110{,}85 + 64i$)`,
+        },
+        {
+            level: 2,
+            question: `Talet $z$ ligger i första kvadranten, alltså gäller $0^\\circ < \\arg z < 90^\\circ$. I vilken kvadrant kan $z^3$ aldrig ligga?`,
+            choices: [
+                `Första kvadranten`,
+                `Andra kvadranten`,
+                `Tredje kvadranten`,
+                `Fjärde kvadranten`,
+            ],
+            correct: 3,
+            solution: `Låt $v = \\arg z$, så att $0^\\circ < v < 90^\\circ$. Enligt de Moivres formel multipliceras argumentet med exponenten, så $\\arg(z^3) = 3v$. Vi multiplicerar olikheten med $3$:
+
+$$
+0^\\circ < 3v < 270^\\circ
+$$
+
+När $v$ går från $0^\\circ$ till $90^\\circ$ antar $3v$ alla värden mellan $0^\\circ$ och $270^\\circ$. Visaren för $z^3$ kan alltså peka in i första kvadranten (till exempel $v = 10^\\circ$ ger $30^\\circ$), andra kvadranten ($v = 40^\\circ$ ger $120^\\circ$) och tredje kvadranten ($v = 70^\\circ$ ger $210^\\circ$).
+
+Fjärde kvadranten kräver en vinkel mellan $270^\\circ$ och $360^\\circ$ (eller en sådan vinkel plus hela varv). Dit når $3v$ aldrig, eftersom $3v$ alltid är mindre än $270^\\circ$. Beloppet påverkar bara visarens längd, inte riktningen.
+
+**Svar:** Fjärde kvadranten`,
+        },
+        {
+            level: 2,
+            question: `Låt $z = 2(\\cos 40^\\circ + i\\sin 40^\\circ)$ och $w = \\sqrt{2}\\,(\\cos 15^\\circ + i\\sin 15^\\circ)$. Beräkna $\\dfrac{z^3}{w^2}$ och ange svaret på formen $a + bi$.`,
+            delsvar: [
+                { value: 0, unit: '', etikett: '$a =$' },
+                { value: 4, unit: '', etikett: '$b =$' },
+            ],
+            solution: `Vi beräknar täljaren och nämnaren var för sig med de Moivres formel.
+
+$$
+z^3 = 2^3(\\cos 3 \\cdot 40^\\circ + i\\sin 3 \\cdot 40^\\circ) = 8(\\cos 120^\\circ + i\\sin 120^\\circ)
+$$
+
+$$
+w^2 = (\\sqrt{2})^2(\\cos 2 \\cdot 15^\\circ + i\\sin 2 \\cdot 15^\\circ) = 2(\\cos 30^\\circ + i\\sin 30^\\circ)
+$$
+
+Vid division av två tal på polär form divideras beloppen och subtraheras argumenten:
+
+$$
+\\frac{z^3}{w^2} = \\frac{8}{2}\\bigl(\\cos(120^\\circ - 30^\\circ) + i\\sin(120^\\circ - 30^\\circ)\\bigr) = 4(\\cos 90^\\circ + i\\sin 90^\\circ)
+$$
+
+Med $\\cos 90^\\circ = 0$ och $\\sin 90^\\circ = 1$ blir
+
+$$
+\\frac{z^3}{w^2} = 4(0 + i \\cdot 1) = 4i
+$$
+
+**Svar:** $4i$`,
+        },
+        {
+            level: 2,
+            question: `Figuren visar talet $z$ som en visare i det komplexa talplanet. Visaren har längden $1{,}2$ och bildar vinkeln $30^\\circ$ med den positiva reella axeln.
+
+<svg viewBox="0 0 280 218" width="406" height="316" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplext talplan. En visare z går från origo, har längden 1,2 och bildar vinkeln 30 grader med den positiva reella axeln."><line x1="14" y1="204" x2="14" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="74" y1="204" x2="74" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="134" y1="204" x2="134" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="194" y1="204" x2="194" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="254" y1="204" x2="254" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="204" x2="254" y2="204" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="144" x2="254" y2="144" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="84" x2="254" y2="84" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="24" x2="254" y2="24" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="144" x2="262" y2="144" stroke="#1f2530" stroke-width="1.3"/><polygon points="270,144 261,140 261,148" fill="#1f2530"/><line x1="74" y1="204" x2="74" y2="16" stroke="#1f2530" stroke-width="1.3"/><polygon points="74,8 70,17 78,17" fill="#1f2530"/><text x="270" y="136" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="82" y="18" font-size="12" fill="#1f2530">Im</text><text x="134" y="158" font-size="11" text-anchor="middle" fill="#1f2530">0,5</text><text x="194" y="158" font-size="11" text-anchor="middle" fill="#1f2530">1</text><text x="69" y="88" font-size="11" text-anchor="end" fill="#1f2530">0,5</text><line x1="74" y1="144" x2="189.2" y2="77.5" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="butt"/><polygon points="198.7,72 191.7,81.8 186.7,73.2" fill="#1d4ed8"/><path d="M 114 144 A 40 40 0 0 0 108.6 124" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="130" y="133" font-size="12" text-anchor="middle" fill="#1f2530">30°</text><text x="155.3" y="115.3" font-size="12" text-anchor="start" fill="#1d4ed8">1,2</text><text x="206.7" y="74" font-size="13" fill="#1d4ed8"><tspan font-style="italic">z</tspan></text></svg>
+
+a) Bestäm det minsta positiva heltalet $n$ sådant att $z^n$ är ett negativt reellt tal.<br>b) Beräkna $z^n$ för det värde på $n$ som du fick i a). Svara med tre värdesiffror.`,
+            delsvar: [
+                { del: 'a', value: 6, unit: '', etikett: '$n =$' },
+                { del: 'b', value: -2.99, unit: '', tol: 0.005, etikett: '$z^n \\approx$' },
+            ],
+            solution: `Ur figuren har vi $r = 1{,}2$ och $v = 30^\\circ$, alltså $z = 1{,}2(\\cos 30^\\circ + i\\sin 30^\\circ)$.
+
+**a)** Enligt de Moivres formel har $z^n$ argumentet $n \\cdot 30^\\circ$. Ett negativt reellt tal ligger på den negativa reella axeln, alltså med argumentet $180^\\circ$ (eller $180^\\circ$ plus ett helt antal varv). Det minsta positiva $n$ ges av
+
+$$
+n \\cdot 30^\\circ = 180^\\circ \\quad\\Leftrightarrow\\quad n = \\frac{180^\\circ}{30^\\circ} = 6
+$$
+
+**Svar:** $n = 6$
+
+**b)** Med $n = 6$:
+
+$$
+z^6 = 1{,}2^6(\\cos 180^\\circ + i\\sin 180^\\circ) = 1{,}2^6 \\cdot (-1 + i \\cdot 0)
+$$
+
+Med $1{,}2^6 = 2{,}985984$ blir
+
+$$
+z^6 = -2{,}985984 \\approx -2{,}99
+$$
+
+Rimligt: beloppet växer eftersom $r > 1$, och $1{,}2^6$ är ungefär $3$.
+
+**Svar:** $z^6 \\approx -2{,}99$`,
+        },
+        {
+            level: 2,
+            question: `Beräkna $(\\cos 20^\\circ + i\\sin 20^\\circ)^4 \\cdot (\\cos 10^\\circ - i\\sin 10^\\circ)^2$ och ange svaret på formen $a + bi$. Svara exakt.`,
+            delsvar: [
+                { value: 0.5, unit: '', etikett: '$a =$' },
+                { value: 0.8660, unit: '', tol: 0.005, etikett: '$b =$' },
+            ],
+            solution: `Den andra faktorn står inte på polär form, eftersom det står ett minustecken framför $i\\sin 10^\\circ$. Cosinus är en jämn funktion och sinus en udda, så $\\cos(-10^\\circ) = \\cos 10^\\circ$ och $\\sin(-10^\\circ) = -\\sin 10^\\circ$. Därför är
+
+$$
+\\cos 10^\\circ - i\\sin 10^\\circ = \\cos(-10^\\circ) + i\\sin(-10^\\circ)
+$$
+
+Nu står båda faktorerna på polär form med beloppet $1$. De Moivres formel ger
+
+$$
+(\\cos 20^\\circ + i\\sin 20^\\circ)^4 = \\cos 80^\\circ + i\\sin 80^\\circ
+$$
+
+$$
+\\bigl(\\cos(-10^\\circ) + i\\sin(-10^\\circ)\\bigr)^2 = \\cos(-20^\\circ) + i\\sin(-20^\\circ)
+$$
+
+Vid multiplikation multipliceras beloppen, $1 \\cdot 1 = 1$, och argumenten adderas:
+
+$$
+80^\\circ + (-20^\\circ) = 60^\\circ
+$$
+
+Produkten blir alltså
+
+$$
+\\cos 60^\\circ + i\\sin 60^\\circ = \\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\,i
+$$
+
+Fällan är att räkna med argumentet $+10^\\circ$ för den andra faktorn. Då blir argumentet $100^\\circ$, och svaret blir fel.
+
+**Svar:** $\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}\\,i$ (ungefär $0{,}5 + 0{,}866i$)`,
+        },
+        {
+            level: 2,
+            question: `Talet $z$ har beloppet $2$ och argumentet $v$, där $0^\\circ < v < 90^\\circ$. Det gäller att $z^5$ är ett rent imaginärt tal med positiv imaginärdel.<br>a) Bestäm $v$.<br>b) Beräkna $z^5$.`,
+            delsvar: [
+                { del: 'a', value: 18, unit: '°', etikett: '$v =$' },
+                { del: 'b', value: 32, unit: '', etikett: 'imaginärdelen av $z^5$' },
+            ],
+            solution: `Enligt de Moivres formel är
+
+$$
+z^5 = 2^5(\\cos 5v + i\\sin 5v) = 32(\\cos 5v + i\\sin 5v)
+$$
+
+**a)** Ett rent imaginärt tal med positiv imaginärdel ligger på den positiva imaginära axeln. Argumentet måste då vara $90^\\circ$ eller $90^\\circ$ plus ett helt antal varv:
+
+$$
+5v = 90^\\circ + k \\cdot 360^\\circ
+$$
+
+Villkoret $0^\\circ < v < 90^\\circ$ ger, efter multiplikation med $5$, att $0^\\circ < 5v < 450^\\circ$. I det intervallet finns bara $5v = 90^\\circ$, eftersom nästa möjliga värde, $90^\\circ + 360^\\circ = 450^\\circ$, ligger utanför. Alltså är
+
+$$
+5v = 90^\\circ \\quad\\Leftrightarrow\\quad v = 18^\\circ
+$$
+
+**Svar:** $v = 18^\\circ$
+
+**b)** Med $5v = 90^\\circ$ blir
+
+$$
+z^5 = 32(\\cos 90^\\circ + i\\sin 90^\\circ) = 32(0 + i \\cdot 1) = 32i
+$$
+
+**Svar:** $z^5 = 32i$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Låt $z = 1 + i\\sqrt{3}$.<br>a) Bestäm alla positiva heltal $n$ sådana att $z^n$ är ett reellt tal.<br>b) Bestäm alla positiva heltal $n$ sådana att $z^n$ är ett positivt reellt tal.<br>c) Bestäm det minsta positiva heltalet $n$ sådant att $z^n$ är ett reellt tal som är större än $1\\,000$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 12, unit: '', etikett: '$n =$' },
+            ],
+            solution: `Vi skriver $z$ på polär form. Beloppet är $r = \\sqrt{1^2 + (\\sqrt{3})^2} = \\sqrt{4} = 2$, och talet ligger i första kvadranten med $\\cos v = \\dfrac{1}{2}$ och $\\sin v = \\dfrac{\\sqrt{3}}{2}$, alltså $v = 60^\\circ$.
+
+$$
+z = 2(\\cos 60^\\circ + i\\sin 60^\\circ)
+$$
+
+Enligt de Moivres formel är
+
+$$
+z^n = 2^n\\bigl(\\cos(n \\cdot 60^\\circ) + i\\sin(n \\cdot 60^\\circ)\\bigr) \\tag{1}
+$$
+
+**a)** Talet $z^n$ är reellt när imaginärdelen är noll. Eftersom $2^n \\neq 0$ kräver det att $\\sin(n \\cdot 60^\\circ) = 0$, alltså att argumentet är en multipel av $180^\\circ$:
+
+$$
+n \\cdot 60^\\circ = k \\cdot 180^\\circ \\quad\\Leftrightarrow\\quad n = 3k
+$$
+
+där $k$ är ett positivt heltal.
+
+**Svar:** $n = 3, 6, 9, 12, \\ldots$ (alla positiva heltal som är delbara med $3$)
+
+**b)** Ett positivt reellt tal ligger på den positiva reella axeln. Då måste argumentet vara en multipel av ett helt varv, $360^\\circ$:
+
+$$
+n \\cdot 60^\\circ = k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad n = 6k
+$$
+
+För $n = 3, 9, 15, \\ldots$ blir argumentet ett udda antal halvvarv, och $z^n$ är då ett negativt reellt tal.
+
+**Svar:** $n = 6, 12, 18, \\ldots$ (alla positiva heltal som är delbara med $6$)
+
+**c)** Enligt (1), $z^n = 2^n\\bigl(\\cos(n \\cdot 60^\\circ) + i\\sin(n \\cdot 60^\\circ)\\bigr)$, är ett reellt $z^n$ antingen $2^n$ eller $-2^n$. För att talet ska vara större än $1\\,000$ måste det vara positivt, så enligt b) måste $n$ vara delbart med $6$. Vi prövar:
+
+$$
+n = 6: \\quad z^6 = 2^6 = 64 \\qquad\\qquad n = 12: \\quad z^{12} = 2^{12} = 4\\,096
+$$
+
+Eftersom $64 < 1\\,000 < 4\\,096$ är $n = 12$ det minsta värdet. Observera att till exempel $n = 9$ ger $z^9 = -2^9 = -512$, som är reellt men negativt.
+
+**Svar:** $n = 12$`,
+        },
+        {
+            level: 3,
+            question: `a) Använd de Moivres formel med $n = 3$ för att visa att<br>$\\cos 3v = 4\\cos^3 v - 3\\cos v$&emsp;&emsp;och&emsp;&emsp;$\\sin 3v = 3\\sin v - 4\\sin^3 v$<br>b) Vinkeln $v$ är spetsig och uppfyller $\\cos v = \\dfrac{1}{3}$. Bestäm $\\cos 3v$ och $\\sin 3v$ exakt.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -0.8519, unit: '', tol: 0.002, etikett: '$\\cos 3v =$' },
+                { del: 'b', value: -0.5238, unit: '', tol: 0.002, etikett: '$\\sin 3v =$' },
+            ],
+            solution: `**a)** Enligt de Moivres formel med $r = 1$ och $n = 3$ gäller
+
+$$
+(\\cos v + i\\sin v)^3 = \\cos 3v + i\\sin 3v \\tag{1}
+$$
+
+Vi skriver $c = \\cos v$ och $s = \\sin v$ för att hålla raderna korta och utvecklar vänsterledet med binomialsatsen, $(x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3$:
+
+$$
+(c + is)^3 = c^3 + 3c^2(is) + 3c(is)^2 + (is)^3
+$$
+
+Med $i^2 = -1$ och $i^3 = -i$ blir det
+
+$$
+(c + is)^3 = c^3 + 3ic^2s - 3cs^2 - is^3 = (c^3 - 3cs^2) + i(3c^2s - s^3)
+$$
+
+Detta i ekvation (1), $(\\cos v + i\\sin v)^3 = \\cos 3v + i\\sin 3v$, ger att realdelarna och imaginärdelarna är lika var för sig:
+
+$$
+\\cos 3v = c^3 - 3cs^2 \\qquad \\text{och} \\qquad \\sin 3v = 3c^2s - s^3
+$$
+
+För att få bara cosinus i den första formeln ersätter vi $s^2$ med $1 - c^2$ (trigonometriska ettan):
+
+$$
+\\cos 3v = c^3 - 3c(1 - c^2) = c^3 - 3c + 3c^3 = 4c^3 - 3c
+$$
+
+För att få bara sinus i den andra ersätter vi $c^2$ med $1 - s^2$:
+
+$$
+\\sin 3v = 3(1 - s^2)s - s^3 = 3s - 3s^3 - s^3 = 3s - 4s^3
+$$
+
+Alltså är $\\cos 3v = 4\\cos^3 v - 3\\cos v$ och $\\sin 3v = 3\\sin v - 4\\sin^3 v$, vilket skulle visas.
+
+**b)** Vi sätter in $\\cos v = \\dfrac{1}{3}$ i formeln från a), $\\cos 3v = 4\\cos^3 v - 3\\cos v$:
+
+$$
+\\cos 3v = 4 \\cdot \\left(\\frac{1}{3}\\right)^3 - 3 \\cdot \\frac{1}{3} = \\frac{4}{27} - 1 = \\frac{4}{27} - \\frac{27}{27} = -\\frac{23}{27}
+$$
+
+För $\\sin 3v$ behöver vi först $\\sin v$. Trigonometriska ettan ger
+
+$$
+\\sin^2 v = 1 - \\cos^2 v = 1 - \\frac{1}{9} = \\frac{8}{9}
+$$
+
+Vinkeln är spetsig, så $\\sin v > 0$ och
+
+$$
+\\sin v = \\sqrt{\\frac{8}{9}} = \\frac{2\\sqrt{2}}{3}
+$$
+
+Insättning i formeln från a), $\\sin 3v = 3\\sin v - 4\\sin^3 v$, med $\\sin^3 v = \\dfrac{8 \\cdot 2\\sqrt{2}}{27} = \\dfrac{16\\sqrt{2}}{27}$, ger
+
+$$
+\\sin 3v = 3 \\cdot \\frac{2\\sqrt{2}}{3} - 4 \\cdot \\frac{16\\sqrt{2}}{27} = 2\\sqrt{2} - \\frac{64\\sqrt{2}}{27} = \\frac{54\\sqrt{2}}{27} - \\frac{64\\sqrt{2}}{27} = -\\frac{10\\sqrt{2}}{27}
+$$
+
+Rimligt: med räknaren är $v \\approx 70{,}5^\\circ$, så $3v \\approx 211{,}6^\\circ$, en vinkel i tredje kvadranten där både cosinus och sinus är negativa. Dessutom är $\\left(\\dfrac{23}{27}\\right)^2 + \\left(\\dfrac{10\\sqrt{2}}{27}\\right)^2 = \\dfrac{529 + 200}{729} = \\dfrac{729}{729} = 1$, som trigonometriska ettan kräver.
+
+**Svar:** $\\cos 3v = -\\dfrac{23}{27}$ och $\\sin 3v = -\\dfrac{10\\sqrt{2}}{27}$`,
+        },
+        {
+            level: 3,
+            question: `Låt $z = \\cos v + i\\sin v$, där $v$ är ett reellt tal.<br>a) Visa att $z^n + \\dfrac{1}{z^n} = 2\\cos nv$ för alla positiva heltal $n$.<br>b) Det gäller att $z + \\dfrac{1}{z} = 1$. Beräkna $z^{10} + \\dfrac{1}{z^{10}}$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -1, unit: '', tol: 0.01, etikett: '$z^{10} + \\dfrac{1}{z^{10}} =$' },
+            ],
+            solution: `**a)** Vi bestämmer först $\\dfrac{1}{z}$. Talet $\\cos v - i\\sin v$ är konjugatet till $z$, och
+
+$$
+(\\cos v + i\\sin v)(\\cos v - i\\sin v) = \\cos^2 v - i^2\\sin^2 v = \\cos^2 v + \\sin^2 v = 1
+$$
+
+Produkten är $1$, så
+
+$$
+\\frac{1}{z} = \\cos v - i\\sin v = \\cos(-v) + i\\sin(-v)
+$$
+
+där vi har använt att cosinus är en jämn funktion och sinus en udda. Både $z$ och $\\dfrac{1}{z}$ står nu på polär form med beloppet $1$, så de Moivres formel ger
+
+$$
+z^n = \\cos nv + i\\sin nv
+$$
+
+$$
+\\frac{1}{z^n} = \\left(\\frac{1}{z}\\right)^n = \\cos(-nv) + i\\sin(-nv) = \\cos nv - i\\sin nv
+$$
+
+Summan blir
+
+$$
+z^n + \\frac{1}{z^n} = \\cos nv + i\\sin nv + \\cos nv - i\\sin nv = 2\\cos nv
+$$
+
+vilket skulle visas.
+
+**b)** Formeln från a) med $n = 1$ ger $z + \\dfrac{1}{z} = 2\\cos v$. Villkoret blir då
+
+$$
+2\\cos v = 1 \\quad\\Leftrightarrow\\quad \\cos v = \\frac{1}{2} \\quad\\Leftrightarrow\\quad v = \\pm 60^\\circ + k \\cdot 360^\\circ
+$$
+
+Formeln från a) med $n = 10$ ger $z^{10} + \\dfrac{1}{z^{10}} = 2\\cos 10v$. Vi behöver alltså $\\cos 10v$ och prövar $v = 60^\\circ$:
+
+$$
+10v = 10 \\cdot 60^\\circ = 600^\\circ, \\qquad 600^\\circ - 360^\\circ = 240^\\circ
+$$
+
+$$
+z^{10} + \\frac{1}{z^{10}} = 2\\cos 240^\\circ = 2 \\cdot \\left(-\\frac{1}{2}\\right) = -1
+$$
+
+De andra lösningarna ger samma värde: $v = -60^\\circ$ ger $\\cos(-600^\\circ) = \\cos 600^\\circ$ eftersom cosinus är jämn, och ett tillägg av $k \\cdot 360^\\circ$ till $v$ ändrar $10v$ med ett helt antal varv. Svaret beror alltså inte på vilket $z$ som valts.
+
+**Svar:** $z^{10} + \\dfrac{1}{z^{10}} = -1$`,
+        },
+        {
+            level: 3,
+            question: `Talet $z = 0{,}9(\\cos 45^\\circ + i\\sin 45^\\circ)$ upphöjs till $1, 2, 3, \\ldots$ Figuren visar att punkterna $z, z^2, z^3, \\ldots$ ligger på en spiral som vrider sig in mot origo.
+
+<svg viewBox="0 0 325 321" width="455" height="449" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplext talplan. Punkterna z, z upphöjt till 2, z upphöjt till 3 och så vidare ligger på en spiral som vrider sig moturs in mot origo."><line x1="14" y1="307" x2="14" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="61.5" y1="307" x2="61.5" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="109" y1="307" x2="109" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="156.5" y1="307" x2="156.5" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="204" y1="307" x2="204" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="251.5" y1="307" x2="251.5" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="299" y1="307" x2="299" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="307" x2="299" y2="307" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="259.5" x2="299" y2="259.5" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="212" x2="299" y2="212" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="164.5" x2="299" y2="164.5" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="117" x2="299" y2="117" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="69.5" x2="299" y2="69.5" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="22" x2="299" y2="22" stroke="#d3dce8" stroke-width="1"/><line x1="14" y1="164.5" x2="307" y2="164.5" stroke="#1f2530" stroke-width="1.3"/><polygon points="315,164.5 306,160.5 306,168.5" fill="#1f2530"/><line x1="156.5" y1="307" x2="156.5" y2="14" stroke="#1f2530" stroke-width="1.3"/><polygon points="156.5,6 152.5,15 160.5,15" fill="#1f2530"/><text x="315" y="156.5" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="164.5" y="16" font-size="12" fill="#1f2530">Im</text><text x="61.5" y="178.5" font-size="11" text-anchor="middle" fill="#1f2530">−1</text><text x="251.5" y="178.5" font-size="11" text-anchor="middle" fill="#1f2530">1</text><text x="151.5" y="263.5" font-size="11" text-anchor="end" fill="#1f2530">−1</text><text x="151.5" y="73.5" font-size="11" text-anchor="end" fill="#1f2530">1</text><polyline points="251.5,164.5 251,161.2 250.4,157.9 249.7,154.7 248.8,151.5 247.9,148.4 246.8,145.3 245.7,142.3 244.5,139.3 243.1,136.4 241.7,133.5 240.2,130.7 238.5,128 236.8,125.3 235.1,122.7 233.2,120.2 231.2,117.8 229.2,115.4 227.1,113.2 225,111 222.8,108.9 220.5,106.9 218.1,105 215.8,103.1 213.3,101.4 210.8,99.8 208.3,98.2 205.7,96.8 203.1,95.4 200.4,94.2 197.8,93 195.1,92 192.3,91 189.6,90.1 186.8,89.4 184.1,88.7 181.3,88.2 178.5,87.7 175.7,87.3 173,87.1 170.2,86.9 167.4,86.9 164.7,86.9 161.9,87 159.2,87.2 156.5,87.6 153.8,88 151.2,88.5 148.6,89 146,89.7 143.4,90.5 140.9,91.3 138.5,92.2 136.1,93.3 133.7,94.3 131.4,95.5 129.1,96.7 126.9,98 124.8,99.4 122.7,100.9 120.6,102.4 118.7,104 116.8,105.6 114.9,107.3 113.2,109 111.5,110.8 109.8,112.7 108.3,114.6 106.8,116.5 105.4,118.5 104.1,120.5 102.8,122.6 101.6,124.6 100.5,126.8 99.5,128.9 98.6,131.1 97.7,133.3 97,135.5 96.3,137.7 95.7,139.9 95.1,142.2 94.7,144.4 94.3,146.7 94,148.9 93.8,151.2 93.7,153.4 93.6,155.7 93.6,157.9 93.7,160.1 93.9,162.3 94.2,164.5 94.5,166.7 94.9,168.8 95.4,170.9 95.9,173 96.5,175.1 97.2,177.1 98,179.1 98.8,181 99.7,183 100.6,184.8 101.6,186.7 102.7,188.5 103.8,190.2 105,191.9 106.2,193.6 107.5,195.1 108.8,196.7 110.2,198.2 111.6,199.6 113,201 114.5,202.3 116.1,203.6 117.6,204.8 119.2,205.9 120.9,207 122.5,208 124.2,208.9 125.9,209.8 127.7,210.6 129.4,211.4 131.2,212.1 133,212.7 134.8,213.3 136.6,213.8 138.4,214.2 140.2,214.6 142.1,214.9 143.9,215.1 145.7,215.3 147.5,215.4 149.3,215.4 151.1,215.4 152.9,215.3 154.7,215.2 156.5,215 158.3,214.7 160,214.4 161.7,214 163.4,213.6 165.1,213.1 166.7,212.5 168.3,211.9 169.9,211.2 171.5,210.5 173,209.8 174.5,209 175.9,208.1 177.3,207.2 178.7,206.2 180,205.3 181.3,204.2 182.6,203.2 183.8,202 184.9,200.9 186.1,199.7 187.1,198.5 188.1,197.3 189.1,196 190,194.7 190.9,193.4 191.7,192 192.5,190.7 193.2,189.3 193.9,187.9 194.5,186.4 195.1,185 195.6,183.6 196,182.1 196.4,180.6 196.8,179.2 197.1,177.7 197.3,176.2 197.5,174.7 197.6,173.2 197.7,171.8 197.8,170.3 197.7,168.8 197.7,167.4 197.6,165.9 197.4,164.5 197.2,163.1 196.9,161.7 196.6,160.3 196.2,158.9 195.8,157.6 195.4,156.2 194.9,154.9 194.4,153.6 193.8,152.4 193.2,151.2 192.5,149.9 191.8,148.8 191.1,147.6 190.3,146.5 189.5,145.4 188.7,144.4 187.8,143.4 186.9,142.4 186,141.5 185,140.6 184,139.7 183,138.9 182,138.1 181,137.3 179.9,136.6 178.8,136 177.7,135.3 176.6,134.8 175.4,134.2 174.3,133.7 173.1,133.3 171.9,132.9 170.8,132.5 169.6,132.2 168.4,131.9 167.2,131.6 166,131.4 164.8,131.3 163.6,131.2 162.4,131.1 161.2,131.1 160,131.1 158.8,131.1 157.7,131.2 156.5,131.4" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-opacity="0.45"/><circle cx="217" cy="104" r="3.4" fill="#1d4ed8"/><text x="224" y="97" font-size="13" text-anchor="start" fill="#1d4ed8"><tspan font-style="italic">z</tspan></text><circle cx="156.5" cy="87.6" r="3.4" fill="#1d4ed8"/><text x="164.5" y="81.6" font-size="13" text-anchor="start" fill="#1d4ed8"><tspan font-style="italic">z</tspan><tspan font-size="9" baseline-shift="super">2</tspan></text><circle cx="107.5" cy="115.5" r="3.4" fill="#1d4ed8"/><text x="99.5" y="109.5" font-size="13" text-anchor="end" fill="#1d4ed8"><tspan font-style="italic">z</tspan><tspan font-size="9" baseline-shift="super">3</tspan></text><circle cx="94.2" cy="164.5" r="3.4" fill="#1d4ed8"/><text x="88.2" y="155.5" font-size="13" text-anchor="end" fill="#1d4ed8"><tspan font-style="italic">z</tspan><tspan font-size="9" baseline-shift="super">4</tspan></text><circle cx="116.8" cy="204.2" r="3.4" fill="#1d4ed8"/><circle cx="156.5" cy="215" r="3.4" fill="#1d4ed8"/><circle cx="188.6" cy="196.6" r="3.4" fill="#1d4ed8"/><circle cx="197.4" cy="164.5" r="3.4" fill="#1d4ed8"/><circle cx="182.5" cy="138.5" r="3.4" fill="#1d4ed8"/><circle cx="156.5" cy="131.4" r="3.4" fill="#1d4ed8"/></svg>
+
+a) Bestäm det minsta positiva heltalet $n$ sådant att $z^n$ ligger på den negativa reella axeln.<br>b) Bestäm det minsta positiva heltalet $n$ sådant att $|z^n| < 0{,}1$.<br>c) Bestäm det minsta positiva heltalet $n$ sådant att $z^n$ ligger i tredje kvadranten och dessutom $|z^n| < 0{,}1$.`,
+            delsvar: [
+                { del: 'a', value: 4, unit: '', etikett: '$n =$' },
+                { del: 'b', value: 22, unit: '', etikett: '$n =$' },
+                { del: 'c', value: 29, unit: '', etikett: '$n =$' },
+            ],
+            solution: `Enligt de Moivres formel är
+
+$$
+z^n = 0{,}9^n\\bigl(\\cos(n \\cdot 45^\\circ) + i\\sin(n \\cdot 45^\\circ)\\bigr) \\tag{1}
+$$
+
+Varje gång exponenten ökar med ett vrids visaren alltså $45^\\circ$ moturs, och längden multipliceras med $0{,}9$.
+
+**a)** Den negativa reella axeln har argumentet $180^\\circ$. Det minsta $n$ ges av
+
+$$
+n \\cdot 45^\\circ = 180^\\circ \\quad\\Leftrightarrow\\quad n = \\frac{180^\\circ}{45^\\circ} = 4
+$$
+
+**Svar:** $n = 4$
+
+**b)** Enligt (1) är beloppet $|z^n| = 0{,}9^n$. Vi löser olikheten genom att logaritmera båda led:
+
+$$
+0{,}9^n < 0{,}1
+$$
+
+$$
+\\lg 0{,}9^n < \\lg 0{,}1
+$$
+
+$$
+n \\cdot \\lg 0{,}9 < \\lg 0{,}1
+$$
+
+Eftersom $\\lg 0{,}9 < 0$ vänds olikhetstecknet när vi dividerar med det:
+
+$$
+n > \\frac{\\lg 0{,}1}{\\lg 0{,}9} \\approx 21{,}85
+$$
+
+Kontroll: $0{,}9^{21} \\approx 0{,}109$ är för stort, medan $0{,}9^{22} \\approx 0{,}098$ är mindre än $0{,}1$.
+
+**Svar:** $n = 22$
+
+**c)** Tredje kvadranten består av vinklarna mellan $180^\\circ$ och $270^\\circ$. Argumentet $n \\cdot 45^\\circ$ hamnar där bara när det är $225^\\circ$ plus ett helt antal varv (vinklarna $180^\\circ$ och $270^\\circ$ ligger på axlarna och hör inte till någon kvadrant):
+
+$$
+n \\cdot 45^\\circ = 225^\\circ + k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad n = 5 + 8k
+$$
+
+Möjliga värden är alltså $n = 5, 13, 21, 29, \\ldots$ Enligt b) måste dessutom $n \\geq 22$. Det minsta tal i listan som uppfyller det är $n = 29$, och då är $|z^{29}| = 0{,}9^{29} \\approx 0{,}047 < 0{,}1$.
+
+Rimligt: i figuren ligger $z^5$ i tredje kvadranten, och efter varje helt varv, alltså var åttonde potens, hamnar punkten där igen. Spiralen krymper långsamt, så det dröjer flera varv innan punkterna kommer så nära origo.
+
+**Svar:** $n = 29$`,
+        },
+        {
+            level: 3,
+            question: `Bestäm alla positiva reella tal $a$ sådana att $(a + i)^6$ är ett reellt tal. Beräkna också $(a + i)^6$ för vart och ett av dessa $a$. Svara exakt.`,
+            delsvar: [
+                { values: [1.732, 0.5774], unit: '', tol: 0.005, etikett: '$a =$' },
+                { values: [-64, 2.370], unit: '', tol: 0.005, etikett: '$(a + i)^6 =$' },
+            ],
+            solution: `Låt $v$ vara argumentet för $a + i$. Eftersom $a > 0$ och imaginärdelen är $1 > 0$ ligger talet i första kvadranten, så $0^\\circ < v < 90^\\circ$, och
+
+$$
+\\tan v = \\frac{1}{a} \\tag{1}
+$$
+
+Med beloppet $r = \\sqrt{a^2 + 1}$ ger de Moivres formel
+
+$$
+(a + i)^6 = r^6(\\cos 6v + i\\sin 6v)
+$$
+
+Talet är reellt precis när $\\sin 6v = 0$, alltså när $6v$ är en multipel av $180^\\circ$:
+
+$$
+6v = k \\cdot 180^\\circ \\quad\\Leftrightarrow\\quad v = k \\cdot 30^\\circ
+$$
+
+I intervallet $0^\\circ < v < 90^\\circ$ finns bara $v = 30^\\circ$ och $v = 60^\\circ$. Ur (1), $\\tan v = \\dfrac{1}{a}$, får vi $a = \\dfrac{1}{\\tan v}$.
+
+**Fallet $v = 30^\\circ$:**
+
+$$
+a = \\frac{1}{\\tan 30^\\circ} = \\frac{1}{\\frac{1}{\\sqrt{3}}} = \\sqrt{3}
+$$
+
+Beloppet är $r = \\sqrt{3 + 1} = 2$, och
+
+$$
+(\\sqrt{3} + i)^6 = 2^6(\\cos 180^\\circ + i\\sin 180^\\circ) = 64 \\cdot (-1) = -64
+$$
+
+**Fallet $v = 60^\\circ$:**
+
+$$
+a = \\frac{1}{\\tan 60^\\circ} = \\frac{1}{\\sqrt{3}}
+$$
+
+Beloppet är $r = \\sqrt{\\dfrac{1}{3} + 1} = \\sqrt{\\dfrac{4}{3}} = \\dfrac{2}{\\sqrt{3}}$, och $r^6 = \\dfrac{2^6}{(\\sqrt{3})^6} = \\dfrac{64}{27}$. Därmed
+
+$$
+\\left(\\frac{1}{\\sqrt{3}} + i\\right)^6 = \\frac{64}{27}(\\cos 360^\\circ + i\\sin 360^\\circ) = \\frac{64}{27}
+$$
+
+Rimligt: det större $a$ ger en visare nära den reella axeln som vrids ett halvt varv, medan det mindre $a$ ger en brantare visare som vrids ett helt varv.
+
+**Svar:** $a = \\sqrt{3}$ ger $(a + i)^6 = -64$, och $a = \\dfrac{1}{\\sqrt{3}}$ ger $(a + i)^6 = \\dfrac{64}{27}$`,
+        },
+        {
+            level: 3,
+            question: `Elin ska beräkna $(-1 + i\\sqrt{3})^5$ och skriver så här:
+
+*Beloppet är $r = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = 2$. Argumentet får jag ur $\\tan v = \\dfrac{\\sqrt{3}}{-1} = -\\sqrt{3}$, så räknaren ger $v = -60^\\circ$. Då blir $(-1 + i\\sqrt{3})^5 = 2^5\\bigl(\\cos(-300^\\circ) + i\\sin(-300^\\circ)\\bigr) = 16 + 16\\sqrt{3}\\,i$.*
+
+a) Förklara vad Elin har gjort fel.<br>b) Beräkna $(-1 + i\\sqrt{3})^5$ korrekt och ange svaret på formen $a + bi$.<br>c) Elin använder samma metod för att beräkna $(-1 + i\\sqrt{3})^n$ för andra positiva heltal $n$. Visa att hon får rätt svar när $n$ är jämnt och fel svar när $n$ är udda, och beskriv hur hennes svar då förhåller sig till det rätta.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: -16, unit: '', etikett: '$a =$' },
+                { del: 'b', value: -27.71, unit: '', tol: 0.005, etikett: '$b =$' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Talet $-1 + i\\sqrt{3}$ har negativ realdel och positiv imaginärdel, så det ligger i **andra kvadranten**. Vinkeln $-60^\\circ$ pekar in i fjärde kvadranten. Räknarens $\\tan^{-1}$ ger alltid en vinkel mellan $-90^\\circ$ och $90^\\circ$, och när realdelen är negativ måste man lägga till $180^\\circ$. Elin har alltså fått argumentet för $1 - i\\sqrt{3}$, det motsatta talet, i stället för argumentet för $-1 + i\\sqrt{3}$.
+
+**Svar:** Hon har tagit räknarens vinkel utan att kontrollera kvadranten. Det rätta argumentet är $-60^\\circ + 180^\\circ = 120^\\circ$.
+
+**b)** Med $r = 2$ och $v = 120^\\circ$:
+
+$$
+-1 + i\\sqrt{3} = 2(\\cos 120^\\circ + i\\sin 120^\\circ)
+$$
+
+Enligt de Moivres formel med $n = 5$:
+
+$$
+(-1 + i\\sqrt{3})^5 = 2^5(\\cos 5 \\cdot 120^\\circ + i\\sin 5 \\cdot 120^\\circ) = 32(\\cos 600^\\circ + i\\sin 600^\\circ)
+$$
+
+Vi drar bort ett varv: $600^\\circ - 360^\\circ = 240^\\circ$. Med $\\cos 240^\\circ = -\\dfrac{1}{2}$ och $\\sin 240^\\circ = -\\dfrac{\\sqrt{3}}{2}$ blir
+
+$$
+(-1 + i\\sqrt{3})^5 = 32\\left(-\\frac{1}{2} - i \\cdot \\frac{\\sqrt{3}}{2}\\right) = -16 - 16\\sqrt{3}\\,i
+$$
+
+**Svar:** $-16 - 16\\sqrt{3}\\,i$ (ungefär $-16 - 27{,}71i$)
+
+**c)** Elins vinkel är $120^\\circ - 180^\\circ = -60^\\circ$, alltså ett halvt varv från den rätta. Med hennes vinkel ger de Moivres formel argumentet
+
+$$
+n \\cdot (120^\\circ - 180^\\circ) = n \\cdot 120^\\circ - n \\cdot 180^\\circ
+$$
+
+medan det rätta argumentet är $n \\cdot 120^\\circ$. Skillnaden är $n \\cdot 180^\\circ$, och beloppet $2^n$ blir detsamma.
+
+- **$n$ jämnt**, $n = 2m$: skillnaden är $2m \\cdot 180^\\circ = m \\cdot 360^\\circ$, ett helt antal varv. Visarna pekar åt samma håll, och Elin får rätt svar.
+- **$n$ udda**, $n = 2m + 1$: skillnaden är $m \\cdot 360^\\circ + 180^\\circ$, alltså ett helt antal varv plus ett halvt. Hennes visare pekar åt motsatt håll, och eftersom $\\cos(\\alpha - 180^\\circ) = -\\cos \\alpha$ och $\\sin(\\alpha - 180^\\circ) = -\\sin \\alpha$ blir hennes svar det rätta svaret med ombytt tecken.
+
+Det stämmer med b): Elin fick $16 + 16\\sqrt{3}\\,i$, och det rätta svaret är $-16 - 16\\sqrt{3}\\,i$.
+
+**Svar:** För jämna $n$ skiljer sig argumenten med ett helt antal varv och svaret blir rätt. För udda $n$ skiljer de sig med ett halvt varv till, och Elin får $-1$ gånger det rätta svaret.`,
+        },
+        {
+            level: 3,
+            question: `Låt $z = \\cos 135^\\circ + i\\sin 135^\\circ$.<br>a) Visa att $z^6 = i$.<br>b) Bestäm alla positiva heltal $p$ sådana att $z^p = i$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Talet $z$ har beloppet $1$ och argumentet $135^\\circ$. De Moivres formel med $n = 6$ ger
+
+$$
+z^6 = \\cos(6 \\cdot 135^\\circ) + i\\sin(6 \\cdot 135^\\circ) = \\cos 810^\\circ + i\\sin 810^\\circ
+$$
+
+Vi drar bort två hela varv: $810^\\circ - 2 \\cdot 360^\\circ = 90^\\circ$. Alltså är
+
+$$
+z^6 = \\cos 90^\\circ + i\\sin 90^\\circ = 0 + i \\cdot 1 = i
+$$
+
+vilket skulle visas.
+
+**b)** Enligt de Moivres formel är $z^p = \\cos(p \\cdot 135^\\circ) + i\\sin(p \\cdot 135^\\circ)$. Både $z^p$ och $i$ har beloppet $1$, så de är lika precis när argumenten pekar åt samma håll. Talet $i$ har argumentet $90^\\circ$, och villkoret blir
+
+$$
+p \\cdot 135^\\circ = 90^\\circ + k \\cdot 360^\\circ
+$$
+
+där $k$ är ett heltal. Vi dividerar båda led med $45^\\circ$:
+
+$$
+3p = 2 + 8k \\tag{1}
+$$
+
+Eftersom $p$ är ett positivt heltal måste $2 + 8k$ vara positivt och delbart med $3$. Positivt kräver $k \\geq 0$. Ökar $k$ med $3$ ökar $2 + 8k$ med $24$, som är delbart med $3$, så det räcker att pröva $k = 0$, $1$ och $2$:
+
+$$
+k = 0: \\ 2 + 0 = 2, \\qquad k = 1: \\ 2 + 8 = 10, \\qquad k = 2: \\ 2 + 16 = 18
+$$
+
+Bara $18$ är delbart med $3$. Villkoret är alltså uppfyllt för $k = 2, 5, 8, \\ldots$, och för inga andra $k$. Detta i ekvation (1), $3p = 2 + 8k$, ger
+
+$$
+k = 2: \\ p = \\frac{18}{3} = 6, \\qquad k = 5: \\ p = \\frac{42}{3} = 14, \\qquad k = 8: \\ p = \\frac{66}{3} = 22
+$$
+
+För varje steg på $3$ i $k$ ökar $p$ med $\\dfrac{24}{3} = 8$, så $p = 6 + 8m$ där $m = 0, 1, 2, \\ldots$
+
+Kontroll med ett annat resonemang: $z^8 = \\cos 1080^\\circ + i\\sin 1080^\\circ = 1$, eftersom $1080^\\circ$ är tre hela varv. Potenserna av $z$ upprepar sig därför med perioden $8$, och bland $p = 1, 2, \\ldots, 8$ ger bara $p = 6$ argumentet $90^\\circ$ (de övriga ger $135^\\circ$, $270^\\circ$, $45^\\circ$, $180^\\circ$, $315^\\circ$, $225^\\circ$ och $0^\\circ$).
+
+**Svar:** $p = 6, 14, 22, \\ldots$, alltså $p = 6 + 8m$ där $m = 0, 1, 2, \\ldots$`,
         },
     ],
 'ma4-4.9': [
@@ -224965,7 +236016,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Ekvationen $z^3 = 8$ löses i polär form. Vilka argument $v$ får de tre lösningarna?`,
             choices: [
                 `$0^\\circ$, $90^\\circ$ och $180^\\circ$`,
@@ -224985,7 +236036,7 @@ För $n = 0, 1, 2$ blir $v = 0^\\circ,\\ 120^\\circ,\\ 240^\\circ$.
 **Svar:** $0^\\circ$, $120^\\circ$ och $240^\\circ$`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Ett komplext tal $w$ har argumentet $\\arg w = 120^\\circ$. Bestäm det minsta positiva argumentet ($k = 0$) bland lösningarna till $z^4 = w$.`,
             answer: { value: 30, unit: '°', tol: 0.1 },
             solution: `Argumenten ges av $v = \\dfrac{\\arg w + k\\cdot 360^\\circ}{4}$, där nämnaren är exponenten $4$. Det minsta argumentet fås för $k = 0$:
@@ -224998,7 +236049,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En av lösningarna till en ekvation $z^3 = w$ är $z_1 = 2(\\cos 20^\\circ + i\\sin 20^\\circ)$. Bestäm de två övriga lösningarna i polär form.`,
             choices: [
                 `$z_2 = 6(\\cos 140^\\circ + i\\sin 140^\\circ)$ och $z_3 = 6(\\cos 260^\\circ + i\\sin 260^\\circ)$`,
@@ -225007,7 +236058,7 @@ $$
                 `$z_2 = 2(\\cos 80^\\circ + i\\sin 80^\\circ)$ och $z_3 = 2(\\cos 160^\\circ + i\\sin 160^\\circ)$`,
             ],
             correct: 1,
-            solution: `**Insikten:** de tre lösningarna har alla samma absolutbelopp och ligger jämnt fördelade $\\dfrac{360^\\circ}{3} = 120^\\circ$ från varandra. Man behöver alltså inte ens känna $w$ — det räcker att addera $120^\\circ$ till argumentet.
+            solution: `**Insikten:** de tre lösningarna har alla samma absolutbelopp och ligger jämnt fördelade $\\dfrac{360^\\circ}{3} = 120^\\circ$ från varandra. Man behöver alltså inte ens känna $w$. Det räcker att addera $120^\\circ$ till argumentet.
 
 Absolutbeloppet är oförändrat $r = 2$ (radien är $\\sqrt[3]{|w|}$, samma för alla rötter). Argumenten ökar med $120^\\circ$:
 
@@ -225018,6 +236069,559 @@ $$
 Alternativet med radien $6$ är fällan: man kubar $r$ i stället för att behålla det, och alternativet $120^\\circ, 240^\\circ$ glömmer startvinkeln $20^\\circ$.
 
 **Svar:** $z_2 = 2(\\cos 140^\\circ + i\\sin 140^\\circ)$ och $z_3 = 2(\\cos 260^\\circ + i\\sin 260^\\circ)$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Figuren visar alla lösningar till en ekvation $z^n = w$ i det komplexa talplanet. Lösningen $z_1$ ligger på den positiva reella axeln.
+
+<svg viewBox="0 0 228 210" width="360" height="332" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplext talplan med rutnät. Fem punkter ligger jämnt fördelade på en cirkel kring origo. En av punkterna ligger på positiva reella axeln, två rutor från origo."><line x1="16" y1="16" x2="16" y2="192" stroke="#d3dce8" stroke-width="1"/><line x1="48" y1="16" x2="48" y2="192" stroke="#d3dce8" stroke-width="1"/><line x1="80" y1="16" x2="80" y2="192" stroke="#d3dce8" stroke-width="1"/><line x1="112" y1="16" x2="112" y2="192" stroke="#d3dce8" stroke-width="1"/><line x1="144" y1="16" x2="144" y2="192" stroke="#d3dce8" stroke-width="1"/><line x1="176" y1="16" x2="176" y2="192" stroke="#d3dce8" stroke-width="1"/><line x1="208" y1="16" x2="208" y2="192" stroke="#d3dce8" stroke-width="1"/><line x1="24" y1="40" x2="200" y2="40" stroke="#d3dce8" stroke-width="1"/><line x1="24" y1="72" x2="200" y2="72" stroke="#d3dce8" stroke-width="1"/><line x1="24" y1="104" x2="200" y2="104" stroke="#d3dce8" stroke-width="1"/><line x1="24" y1="136" x2="200" y2="136" stroke="#d3dce8" stroke-width="1"/><line x1="24" y1="168" x2="200" y2="168" stroke="#d3dce8" stroke-width="1"/><line x1="24" y1="104" x2="210" y2="104" stroke="#1f2530" stroke-width="1.3"/><polygon points="218,104 209,100 209,108" fill="#1f2530"/><line x1="112" y1="192" x2="112" y2="12" stroke="#1f2530" stroke-width="1.3"/><polygon points="112,4 108,13 116,13" fill="#1f2530"/><text x="218" y="120" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="120" y="14" font-size="12" fill="#1f2530">Im</text><circle cx="112" cy="104" r="64" fill="none" stroke="#2b59c3" stroke-width="1.2" stroke-dasharray="4 3"/><text x="80" y="119" font-size="11" text-anchor="middle" fill="#1f2530">−1</text><text x="144" y="119" font-size="11" text-anchor="middle" fill="#1f2530">1</text><text x="106" y="76" font-size="11" text-anchor="end" fill="#1f2530">1</text><text x="106" y="140" font-size="11" text-anchor="end" fill="#1f2530">−1</text><circle cx="176" cy="104" r="3.6" fill="#1d4ed8"/><text x="184" y="96" font-size="13" text-anchor="start" fill="#1d4ed8"><tspan font-style="italic">z</tspan>₁</text><circle cx="131.8" cy="43.1" r="3.6" fill="#1d4ed8"/><text x="136.1" y="33.8" font-size="13" text-anchor="middle" fill="#1d4ed8"><tspan font-style="italic">z</tspan>₂</text><circle cx="60.2" cy="66.4" r="3.6" fill="#1d4ed8"/><text x="48.9" y="62.2" font-size="13" text-anchor="middle" fill="#1d4ed8"><tspan font-style="italic">z</tspan>₃</text><circle cx="60.2" cy="141.6" r="3.6" fill="#1d4ed8"/><text x="48.9" y="153.8" font-size="13" text-anchor="middle" fill="#1d4ed8"><tspan font-style="italic">z</tspan>₄</text><circle cx="131.8" cy="164.9" r="3.6" fill="#1d4ed8"/><text x="136.1" y="182.2" font-size="13" text-anchor="middle" fill="#1d4ed8"><tspan font-style="italic">z</tspan>₅</text></svg>
+
+Bestäm<br>a)&nbsp;$n$&emsp;&emsp;b)&nbsp;$w$`,
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$n =$' },
+                { del: 'b', value: 32, unit: '', etikett: '$w =$' },
+            ],
+            solution: `**a)** En ekvation $z^n = w$ har exakt $n$ lösningar. I figuren finns fem lösningar.
+
+**Svar:** $n = 5$
+
+**b)** Vi läser av $z_1$: punkten ligger två rutor till höger om origo på den reella axeln, alltså är $z_1 = 2$. Eftersom $z_1$ är en lösning gäller $z_1^5 = w$:
+
+$$
+w = 2^5 = 32
+$$
+
+Kontroll: lösningarna ska ligga på en cirkel med radien $\\sqrt[n]{|w|} = \\sqrt[5]{32} = 2$, och det stämmer med figuren.
+
+**Svar:** $w = 32$`,
+        },
+        {
+            level: 1,
+            question: `Lös ekvationen $z^3 = 27i$. Svara i polär form.`,
+            delsvar: [
+                { value: 3, unit: '', etikett: 'absolutbeloppet $r =$' },
+                { values: [30, 150, 270], unit: '°', etikett: 'argumenten $v =$' },
+            ],
+            solution: `Ekvationen har tre lösningar eftersom exponenten är $3$. Sätt $z = r(\\cos v + i\\sin v)$ och skriv båda led i polär form. Talet $27i$ ligger på positiva imaginära axeln, så dess absolutbelopp är $27$ och dess argument är $90^\\circ$.
+
+$$
+r^3(\\cos 3v + i\\sin 3v) = 27(\\cos 90^\\circ + i\\sin 90^\\circ)
+$$
+
+Identifiering av absolutbeloppen ger
+
+$$
+r^3 = 27 \\quad\\Leftrightarrow\\quad r = \\sqrt[3]{27} = 3
+$$
+
+Identifiering av argumenten ger
+
+$$
+3v = 90^\\circ + k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad v = 30^\\circ + k \\cdot 120^\\circ
+$$
+
+För $k = 0, 1, 2$ blir argumenten $30^\\circ$, $150^\\circ$ och $270^\\circ$.
+
+**Svar:** $z_1 = 3(\\cos 30^\\circ + i\\sin 30^\\circ)$, $z_2 = 3(\\cos 150^\\circ + i\\sin 150^\\circ)$ och $z_3 = 3(\\cos 270^\\circ + i\\sin 270^\\circ)$`,
+        },
+        {
+            level: 1,
+            question: `Vilket av talen är en lösning till ekvationen $z^6 = 1$?`,
+            choices: [
+                `$\\cos 30^\\circ + i\\sin 30^\\circ$`,
+                `$\\cos 45^\\circ + i\\sin 45^\\circ$`,
+                `$\\cos 60^\\circ + i\\sin 60^\\circ$`,
+                `$6(\\cos 60^\\circ + i\\sin 60^\\circ)$`,
+            ],
+            correct: 2,
+            solution: `Talet $1$ har absolutbeloppet $1$ och argumentet $0^\\circ$. Med $z = r(\\cos v + i\\sin v)$ ger identifieringen
+
+$$
+r^6 = 1 \\quad\\Leftrightarrow\\quad r = 1 \\qquad\\text{och}\\qquad 6v = 0^\\circ + k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad v = k \\cdot 60^\\circ
+$$
+
+Lösningarna har alltså absolutbeloppet $1$ och argumenten $0^\\circ, 60^\\circ, 120^\\circ, \\ldots$ Bland alternativen är det bara $\\cos 60^\\circ + i\\sin 60^\\circ$ som uppfyller båda villkoren. Talet med faktorn $6$ har fel absolutbelopp: sjätte potensen av det har absolutbeloppet $6^6$, inte $1$.
+
+Kontroll med de Moivres formel: $(\\cos 60^\\circ + i\\sin 60^\\circ)^6 = \\cos 360^\\circ + i\\sin 360^\\circ = 1$.
+
+**Svar:** $\\cos 60^\\circ + i\\sin 60^\\circ$`,
+        },
+        {
+            level: 1,
+            question: `Visa att $z = 1 + i$ är en lösning till ekvationen $z^4 = -4$.`,
+            solution: `Vi skriver $z$ i polär form. Absolutbeloppet är
+
+$$
+|1 + i| = \\sqrt{1^2 + 1^2} = \\sqrt{2}
+$$
+
+och eftersom realdel och imaginärdel är lika stora och positiva är argumentet $45^\\circ$. Alltså är $z = \\sqrt{2}\\,(\\cos 45^\\circ + i\\sin 45^\\circ)$.
+
+De Moivres formel ger
+
+$$
+z^4 = (\\sqrt{2})^4\\,(\\cos 180^\\circ + i\\sin 180^\\circ) = 4 \\cdot (-1 + 0i) = -4
+$$
+
+Vänsterledet blir lika med högerledet, så $z = 1 + i$ är en lösning.
+
+Samma sak går att kontrollera på rektangulär form: $(1 + i)^2 = 1 + 2i + i^2 = 2i$, och då är $(1 + i)^4 = (2i)^2 = 4i^2 = -4$.`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Lös ekvationen $z^4 = -16$. Svara exakt på formen $a + bi$.`,
+            solution: `Ekvationen har fyra lösningar. Sätt $z = r(\\cos v + i\\sin v)$. Talet $-16$ ligger på negativa reella axeln, så det har absolutbeloppet $16$ och argumentet $180^\\circ$:
+
+$$
+r^4(\\cos 4v + i\\sin 4v) = 16(\\cos 180^\\circ + i\\sin 180^\\circ)
+$$
+
+Identifiering ger
+
+$$
+r^4 = 16 \\quad\\Leftrightarrow\\quad r = \\sqrt[4]{16} = 2
+$$
+
+$$
+4v = 180^\\circ + k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad v = 45^\\circ + k \\cdot 90^\\circ
+$$
+
+För $k = 0, 1, 2, 3$ blir argumenten $45^\\circ$, $135^\\circ$, $225^\\circ$ och $315^\\circ$. Med $\\cos 45^\\circ = \\sin 45^\\circ = \\dfrac{\\sqrt{2}}{2}$ får vi till exempel
+
+$$
+z_1 = 2(\\cos 45^\\circ + i\\sin 45^\\circ) = 2\\left(\\frac{\\sqrt{2}}{2} + i \\cdot \\frac{\\sqrt{2}}{2}\\right) = \\sqrt{2} + \\sqrt{2}\\,i
+$$
+
+De övriga fås på samma sätt. Bara tecknen ändras, eftersom vinklarna ligger i var sin kvadrant.
+
+Rimligt: alla fyra har absolutbeloppet $\\sqrt{2 + 2} = 2$, och de ligger som hörnen i en kvadrat kring origo.
+
+**Svar:** $z = \\sqrt{2} + \\sqrt{2}\\,i$, $z = -\\sqrt{2} + \\sqrt{2}\\,i$, $z = -\\sqrt{2} - \\sqrt{2}\\,i$ och $z = \\sqrt{2} - \\sqrt{2}\\,i$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $z^2 = -5 + 12i$ genom att skriva båda led i polär form. Svara på formen $a + bi$.`,
+            solution: `Ekvationen har två lösningar. Vi bestämmer först högerledets absolutbelopp och argument:
+
+$$
+|-5 + 12i| = \\sqrt{(-5)^2 + 12^2} = \\sqrt{169} = 13
+$$
+
+Talet har negativ realdel och positiv imaginärdel, så det ligger i andra kvadranten. Vinkeln $\\beta$ mot negativa reella axeln får vi ur $\\tan \\beta = \\dfrac{12}{5}$, som ger $\\beta \\approx 67{,}380^\\circ$. Argumentet är därför $180^\\circ - 67{,}380^\\circ = 112{,}620^\\circ$. Med $z = r(\\cos v + i\\sin v)$ blir ekvationen
+
+$$
+r^2(\\cos 2v + i\\sin 2v) = 13(\\cos 112{,}620^\\circ + i\\sin 112{,}620^\\circ)
+$$
+
+Identifiering ger
+
+$$
+r^2 = 13 \\quad\\Leftrightarrow\\quad r = \\sqrt{13}
+$$
+
+$$
+2v = 112{,}620^\\circ + k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad v = 56{,}310^\\circ + k \\cdot 180^\\circ
+$$
+
+För $k = 0$ är $v \\approx 56{,}310^\\circ$, och vi multiplicerar in $\\sqrt{13}$:
+
+$$
+z_1 = \\sqrt{13}\\cos 56{,}310^\\circ + i\\sqrt{13}\\sin 56{,}310^\\circ \\approx 2{,}000 + 3{,}000i
+$$
+
+För $k = 1$ är vinkeln $180^\\circ$ större, så den andra lösningen pekar rakt åt motsatt håll: $z_2 \\approx -2 - 3i$.
+
+Kontroll: $(2 + 3i)^2 = 4 + 12i + 9i^2 = -5 + 12i$. Det stämmer, så lösningarna är exakt $2 + 3i$ och $-2 - 3i$.
+
+**Svar:** $z_1 = 2 + 3i$ och $z_2 = -2 - 3i$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $z^6 + 7z^3 - 8 = 0$. Svara exakt på formen $a + bi$.`,
+            solution: `Ekvationen innehåller bara $z^6 = (z^3)^2$ och $z^3$. Vi sätter $t = z^3$ och får en andragradsekvation:
+
+$$
+t^2 + 7t - 8 = 0
+$$
+
+$$
+t = -\\frac{7}{2} \\pm \\sqrt{\\left(\\frac{7}{2}\\right)^2 + 8} = -\\frac{7}{2} \\pm \\sqrt{\\frac{81}{4}} = -\\frac{7}{2} \\pm \\frac{9}{2}
+$$
+
+Alltså är $t = 1$ eller $t = -8$. Nu återstår två ekvationer av typen $z^n = w$, med tre lösningar var.
+
+**Fallet $z^3 = 1$.** Talet $1$ har absolutbeloppet $1$ och argumentet $0^\\circ$, så $r = 1$ och $v = k \\cdot 120^\\circ$:
+
+$$
+z = 1, \\qquad z = \\cos 120^\\circ + i\\sin 120^\\circ = -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\,i, \\qquad z = \\cos 240^\\circ + i\\sin 240^\\circ = -\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\,i
+$$
+
+**Fallet $z^3 = -8$.** Talet $-8$ har absolutbeloppet $8$ och argumentet $180^\\circ$, så $r^3 = 8$ ger $r = 2$, och $3v = 180^\\circ + k \\cdot 360^\\circ$ ger $v = 60^\\circ + k \\cdot 120^\\circ$:
+
+$$
+z = 2(\\cos 60^\\circ + i\\sin 60^\\circ) = 1 + \\sqrt{3}\\,i, \\qquad z = 2(\\cos 180^\\circ + i\\sin 180^\\circ) = -2, \\qquad z = 2(\\cos 300^\\circ + i\\sin 300^\\circ) = 1 - \\sqrt{3}\\,i
+$$
+
+Rimligt: en ekvation av grad $6$ ska ha sex lösningar, och de icke-reella kommer i konjugerade par eftersom koefficienterna är reella.
+
+**Svar:** $z = 1$, $z = -\\dfrac{1}{2} \\pm \\dfrac{\\sqrt{3}}{2}\\,i$, $z = -2$ och $z = 1 \\pm \\sqrt{3}\\,i$`,
+        },
+        {
+            level: 2,
+            question: `Lösningarna till ekvationen $z^3 = 8i$ är hörnen i en triangel i det komplexa talplanet. Beräkna triangelns area. Svara exakt.`,
+            answer: { value: 5.2, unit: '', tol: 0.01 },
+            solution: `Vi löser först ekvationen. Talet $8i$ har absolutbeloppet $8$ och argumentet $90^\\circ$. Med $z = r(\\cos v + i\\sin v)$ ger identifieringen
+
+$$
+r^3 = 8 \\quad\\Leftrightarrow\\quad r = 2 \\qquad\\text{och}\\qquad 3v = 90^\\circ + k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad v = 30^\\circ + k \\cdot 120^\\circ
+$$
+
+Argumenten blir $30^\\circ$, $150^\\circ$ och $270^\\circ$, och på formen $a + bi$ är lösningarna
+
+$$
+z_1 = 2\\left(\\frac{\\sqrt{3}}{2} + \\frac{1}{2}\\,i\\right) = \\sqrt{3} + i, \\qquad z_2 = -\\sqrt{3} + i, \\qquad z_3 = -2i
+$$
+
+Sidan mellan $z_1$ och $z_2$ är vågrät, på höjden $1$, med längden $\\sqrt{3} - (-\\sqrt{3}) = 2\\sqrt{3}$. Det tredje hörnet $z_3$ ligger på höjden $-2$, så triangelns höjd mot den sidan är $1 - (-2) = 3$.
+
+$$
+A = \\frac{\\text{bas} \\cdot \\text{höjd}}{2} = \\frac{2\\sqrt{3} \\cdot 3}{2} = 3\\sqrt{3}
+$$
+
+Rimligt: triangeln ryms i cirkeln med radien $2$, vars area är $4\\pi \\approx 12{,}6$, och en liksidig triangel inskriven i en cirkel täcker knappt hälften av cirkelytan.
+
+**Svar:** $A = 3\\sqrt{3} \\approx 5{,}20$ areaenheter`,
+        },
+        {
+            level: 2,
+            question: `Talet $z_1 = 1 + i\\sqrt{3}$ är en av lösningarna till ekvationen $z^4 = w$.<br>a) Bestäm $w$ exakt på formen $a + bi$.<br>b) Bestäm ekvationens övriga lösningar exakt på formen $a + bi$.`,
+            delsvar: [
+                { del: 'a', value: -8, unit: '', etikett: 'realdel' },
+                { del: 'a', value: -13.86, unit: '', tol: 0.005, etikett: 'imaginärdel' },
+                { del: 'b' },
+            ],
+            solution: `Vi skriver $z_1$ i polär form. Absolutbeloppet är
+
+$$
+|z_1| = \\sqrt{1^2 + (\\sqrt{3})^2} = \\sqrt{4} = 2
+$$
+
+Talet ligger i första kvadranten och $\\tan v = \\dfrac{\\sqrt{3}}{1} = \\sqrt{3}$ ger $v = 60^\\circ$. Alltså är $z_1 = 2(\\cos 60^\\circ + i\\sin 60^\\circ)$.
+
+**a)** Eftersom $z_1$ är en lösning är $w = z_1^4$. De Moivres formel ger
+
+$$
+w = 2^4(\\cos 240^\\circ + i\\sin 240^\\circ) = 16\\left(-\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\,i\\right) = -8 - 8\\sqrt{3}\\,i
+$$
+
+**Svar:** $w = -8 - 8\\sqrt{3}\\,i$
+
+**b)** De fyra lösningarna ligger jämnt fördelade på cirkeln med radien $2$, med $\\dfrac{360^\\circ}{4} = 90^\\circ$ mellan sig. Argumenten är därför $60^\\circ$, $150^\\circ$, $240^\\circ$ och $330^\\circ$:
+
+$$
+z_2 = 2(\\cos 150^\\circ + i\\sin 150^\\circ) = 2\\left(-\\frac{\\sqrt{3}}{2} + \\frac{1}{2}\\,i\\right) = -\\sqrt{3} + i
+$$
+
+$$
+z_3 = 2(\\cos 240^\\circ + i\\sin 240^\\circ) = -1 - \\sqrt{3}\\,i, \\qquad z_4 = 2(\\cos 330^\\circ + i\\sin 330^\\circ) = \\sqrt{3} - i
+$$
+
+Rimligt: att vrida $90^\\circ$ moturs är detsamma som att multiplicera med $i$, och $i(1 + i\\sqrt{3}) = i + i^2\\sqrt{3} = -\\sqrt{3} + i$, vilket är $z_2$.
+
+**Svar:** $z_2 = -\\sqrt{3} + i$, $z_3 = -1 - \\sqrt{3}\\,i$ och $z_4 = \\sqrt{3} - i$`,
+        },
+        {
+            level: 2,
+            question: `Lös ekvationen $(z + i)^4 = 16$. Svara exakt på formen $a + bi$.`,
+            solution: `Ekvationen är inte på formen $z^n = w$ i $z$, men den är det i uttrycket $z + i$. Vi sätter $u = z + i$:
+
+$$
+u^4 = 16
+$$
+
+Talet $16$ har absolutbeloppet $16$ och argumentet $0^\\circ$. Med $u = r(\\cos v + i\\sin v)$ ger identifieringen
+
+$$
+r^4 = 16 \\quad\\Leftrightarrow\\quad r = \\sqrt[4]{16} = 2
+$$
+
+$$
+4v = 0^\\circ + k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad v = k \\cdot 90^\\circ
+$$
+
+För $k = 0, 1, 2, 3$ blir argumenten $0^\\circ$, $90^\\circ$, $180^\\circ$ och $270^\\circ$, alltså
+
+$$
+u = 2, \\qquad u = 2i, \\qquad u = -2, \\qquad u = -2i
+$$
+
+Nu går vi tillbaka till $z$. Eftersom $u = z + i$ är $z = u - i$:
+
+$$
+z = 2 - i, \\qquad z = 2i - i = i, \\qquad z = -2 - i, \\qquad z = -2i - i = -3i
+$$
+
+Rimligt: lösningarna till $u^4 = 16$ ligger på en cirkel med radien $2$ kring origo. Att dra bort $i$ flyttar hela kvadraten ett steg nedåt, så lösningarna i $z$ ligger på en cirkel med radien $2$ kring punkten $-i$. Kontroll med $z = -3i$: $(-3i + i)^4 = (-2i)^4 = 16i^4 = 16$.
+
+**Svar:** $z = 2 - i$, $z = i$, $z = -2 - i$ och $z = -3i$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Talet $z = \\cos 50^\\circ + i\\sin 50^\\circ$ är givet. Bestäm alla positiva heltal $p$ sådana att $z$ är en lösning till ekvationen $z^p = i$.`,
+            solution: `Med de Moivres formel är $z^p = \\cos (50^\\circ \\cdot p) + i\\sin (50^\\circ \\cdot p)$, och högerledet är $i = \\cos 90^\\circ + i\\sin 90^\\circ$. Båda leden har absolutbeloppet $1$, så det räcker att argumenten stämmer, sånär som på hela varv:
+
+$$
+50^\\circ \\cdot p = 90^\\circ + k \\cdot 360^\\circ, \\quad k \\text{ heltal}
+$$
+
+Vi dividerar båda led med $10^\\circ$:
+
+$$
+5p = 9 + 36k \\quad\\Leftrightarrow\\quad p = \\frac{9 + 36k}{5}
+$$
+
+Talet $p$ är ett heltal precis när $9 + 36k$ är delbart med $5$. Vi prövar $k = 0, 1, 2, 3, 4$:
+
+| $k$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+|---|---|---|---|---|---|
+| $9 + 36k$ | $9$ | $45$ | $81$ | $117$ | $153$ |
+
+Bara $k = 1$ ger ett tal som är delbart med $5$, och då är $p = \\dfrac{45}{5} = 9$. Ökar $k$ med $5$ ökar $9 + 36k$ med $180$, som är delbart med $5$. Delbarheten upprepar sig alltså med perioden $5$ i $k$, och de godtagbara värdena är $k = 1, 6, 11, \\ldots$ Varje steg på $5$ i $k$ ökar $p$ med $\\dfrac{180}{5} = 36$. Negativa $k$ ger $9 + 36k < 0$ och därmed inget positivt $p$.
+
+Kontroll: $p = 9$ ger argumentet $50^\\circ \\cdot 9 = 450^\\circ = 360^\\circ + 90^\\circ$, och $p = 45$ ger $2\\,250^\\circ = 6 \\cdot 360^\\circ + 90^\\circ$.
+
+**Svar:** $p = 9 + 36m$, där $m = 0, 1, 2, \\ldots$, alltså $p = 9,\\ 45,\\ 81,\\ \\ldots$`,
+        },
+        {
+            level: 3,
+            question: `Visa att summan av alla lösningar till ekvationen $z^n = w$ är lika med $0$ när $n \\geq 2$ och $w \\neq 0$.`,
+            solution: `Lösningarna har samma absolutbelopp $r = \\sqrt[n]{|w|}$ och argumenten
+
+$$
+v_k = v_0 + k \\cdot \\frac{360^\\circ}{n}, \\qquad k = 0, 1, \\ldots, n - 1
+$$
+
+där $v_0 = \\dfrac{\\arg w}{n}$. Kalla lösningarna $z_0, z_1, \\ldots, z_{n-1}$ och deras summa $S$.
+
+Låt $q = \\cos \\dfrac{360^\\circ}{n} + i\\sin \\dfrac{360^\\circ}{n}$. När ett komplext tal multipliceras med $q$ multipliceras absolutbeloppen ($r \\cdot 1 = r$) och argumenten adderas. Alltså är
+
+$$
+q \\cdot z_k = r\\left(\\cos v_{k+1} + i\\sin v_{k+1}\\right) = z_{k+1} \\qquad \\text{för } k = 0, 1, \\ldots, n - 2
+$$
+
+och för den sista lösningen
+
+$$
+q \\cdot z_{n-1} = r\\left(\\cos (v_0 + 360^\\circ) + i\\sin (v_0 + 360^\\circ)\\right) = z_0
+$$
+
+Multiplikation med $q$ vrider alltså varje lösning till nästa, och den sista till den första. Ingen lösning försvinner och ingen tillkommer, så
+
+$$
+q \\cdot S = q z_0 + q z_1 + \\ldots + q z_{n-1} = z_1 + z_2 + \\ldots + z_{n-1} + z_0 = S
+$$
+
+Vi subtraherar $S$ från båda led och bryter ut $S$:
+
+$$
+q S - S = 0 \\quad\\Leftrightarrow\\quad S(q - 1) = 0
+$$
+
+Eftersom $n \\geq 2$ ligger vinkeln $\\dfrac{360^\\circ}{n}$ mellan $0^\\circ$ och $360^\\circ$ (gränserna ej inräknade), så $q \\neq 1$ och $q - 1 \\neq 0$. Då måste $S = 0$.
+
+Summan av lösningarna är alltså $0$, vilket skulle visas. Geometriskt betyder det att hörnen i en regelbunden $n$-hörning med medelpunkten i origo har sin tyngdpunkt i origo. (För $n = 1$ finns bara lösningen $z = w$, och då gäller inte påståendet.)`,
+        },
+        {
+            level: 3,
+            question: `Lösningarna till ekvationen $z^n = w$, där $n \\geq 3$, är hörnen i en regelbunden $n$-hörning med arean $A$ areaenheter.<br>a) Bestäm ett uttryck för $|w|$ i $n$ och $A$.<br>b) Bestäm $|w|$ när $n = 6$ och $A = 54\\sqrt{3}$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 46656, unit: '', etikett: '$|w| =$' },
+            ],
+            solution: `**a)** Lösningarna ligger på en cirkel med radien $r = \\sqrt[n]{|w|}$ kring origo, med vinkeln $\\dfrac{360^\\circ}{n}$ mellan två närliggande hörn. Dra en sträcka från origo till varje hörn. Då delas $n$-hörningen i $n$ likadana likbenta trianglar, var och en med två sidor $r$ och vinkeln $\\dfrac{360^\\circ}{n}$ mellan dem. Areasatsen ger arean för en sådan triangel:
+
+$$
+A_\\text{triangel} = \\frac{r \\cdot r \\cdot \\sin \\dfrac{360^\\circ}{n}}{2}
+$$
+
+Hela $n$-hörningens area är $n$ gånger så stor:
+
+$$
+A = \\frac{n r^2}{2} \\sin \\frac{360^\\circ}{n} \\quad\\Leftrightarrow\\quad r^2 = \\frac{2A}{n \\sin \\dfrac{360^\\circ}{n}}
+$$
+
+Eftersom $|w| = r^n = (r^2)^{n/2}$ får vi
+
+$$
+|w| = \\left(\\frac{2A}{n \\sin \\dfrac{360^\\circ}{n}}\\right)^{n/2}
+$$
+
+**Svar:** $|w| = \\left(\\dfrac{2A}{n \\sin \\frac{360^\\circ}{n}}\\right)^{n/2}$
+
+**b)** Med $n = 6$ är $\\sin \\dfrac{360^\\circ}{6} = \\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$. Vi räknar ut kvoten inuti parentesen först:
+
+$$
+r^2 = \\frac{2 \\cdot 54\\sqrt{3}}{6 \\cdot \\dfrac{\\sqrt{3}}{2}} = \\frac{108\\sqrt{3}}{3\\sqrt{3}} = 36
+$$
+
+Exponenten är $\\dfrac{6}{2} = 3$:
+
+$$
+|w| = 36^3 = 46\\,656
+$$
+
+Rimligt: $r = 6$, och en regelbunden sexhörning består av sex liksidiga trianglar med sidan $r$, så arean är $6 \\cdot \\dfrac{\\sqrt{3}}{4} \\cdot 36 = 54\\sqrt{3}$, som givet. Då ska $|w| = 6^6 = 46\\,656$.
+
+**Svar:** $|w| = 46\\,656$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $z^3 = 8(z - 2i)^3$. Svara exakt på formen $a + bi$.`,
+            solution: `Ekvationen är inte på formen $z^n = w$, men den kan skrivas om till det. Talet $z = 2i$ är ingen lösning, eftersom vänsterledet då blir $(2i)^3 = -8i$ medan högerledet blir $0$. Vi kan därför dividera båda led med $(z - 2i)^3$:
+
+$$
+\\left(\\frac{z}{z - 2i}\\right)^3 = 8
+$$
+
+Sätt $u = \\dfrac{z}{z - 2i}$. Ekvationen $u^3 = 8$ har absolutbeloppet $r = \\sqrt[3]{8} = 2$ och argumenten $v = k \\cdot 120^\\circ$, alltså
+
+$$
+u_1 = 2, \\qquad u_2 = 2(\\cos 120^\\circ + i\\sin 120^\\circ) = -1 + \\sqrt{3}\\,i, \\qquad u_3 = -1 - \\sqrt{3}\\,i
+$$
+
+Nu löser vi ut $z$ ur $u = \\dfrac{z}{z - 2i}$. Vi multiplicerar båda led med $z - 2i$:
+
+$$
+u(z - 2i) = z \\quad\\Leftrightarrow\\quad uz - z = 2iu \\quad\\Leftrightarrow\\quad z = \\frac{2iu}{u - 1}
+$$
+
+**$u_1 = 2$:** $z = \\dfrac{4i}{1} = 4i$
+
+**$u_2 = -1 + \\sqrt{3}\\,i$:** täljaren är $2i(-1 + \\sqrt{3}\\,i) = -2\\sqrt{3} - 2i$ och nämnaren $-2 + \\sqrt{3}\\,i$. Vi förlänger med nämnarens konjugat $-2 - \\sqrt{3}\\,i$:
+
+$$
+z = \\frac{(-2\\sqrt{3} - 2i)(-2 - \\sqrt{3}\\,i)}{(-2)^2 + (\\sqrt{3})^2} = \\frac{4\\sqrt{3} + 6i + 4i + 2\\sqrt{3}\\,i^2}{7} = \\frac{2\\sqrt{3} + 10i}{7}
+$$
+
+**$u_3 = -1 - \\sqrt{3}\\,i$:** täljaren är $2i(-1 - \\sqrt{3}\\,i) = 2\\sqrt{3} - 2i$ och nämnaren $-2 - \\sqrt{3}\\,i$. Vi förlänger med $-2 + \\sqrt{3}\\,i$:
+
+$$
+z = \\frac{(2\\sqrt{3} - 2i)(-2 + \\sqrt{3}\\,i)}{7} = \\frac{-4\\sqrt{3} + 6i + 4i - 2\\sqrt{3}\\,i^2}{7} = \\frac{-2\\sqrt{3} + 10i}{7}
+$$
+
+Rimlighetskontroll: ekvationen säger att $|z|^3 = 8|z - 2i|^3$, alltså att $|z| = 2|z - 2i|$. För $z = 4i$ är $|4i| = 4$ och $|4i - 2i| = 2$, och $4 = 2 \\cdot 2$. Ekvationen är av grad $3$ i $z$ (termen $-7z^3$ blir kvar när högerledet utvecklas), så tre lösningar är rätt antal.
+
+**Svar:** $z = 4i$, $z = \\dfrac{2\\sqrt{3}}{7} + \\dfrac{10}{7}\\,i$ och $z = -\\dfrac{2\\sqrt{3}}{7} + \\dfrac{10}{7}\\,i$`,
+        },
+        {
+            level: 3,
+            question: `Bestäm alla positiva heltal $n$ sådana att ekvationen $z^n = -64$ har minst en lösning på den imaginära axeln.`,
+            solution: `En lösning på den imaginära axeln kan skrivas $z = bi$, där $b$ är ett reellt tal och $b \\neq 0$. Då är
+
+$$
+z^n = b^n \\cdot i^n
+$$
+
+Potenserna av $i$ upprepar sig med perioden $4$: $i^1 = i$, $i^2 = -1$, $i^3 = -i$ och $i^4 = 1$. Vi undersöker de fyra fallen.
+
+**$n$ udda** ($n = 1, 3, 5, \\ldots$): då är $i^n = i$ eller $-i$, och $b^n \\cdot i^n$ är rent imaginärt och skilt från $0$. Det kan aldrig vara lika med det reella talet $-64$.
+
+**$n$ delbart med 4** ($n = 4, 8, 12, \\ldots$): då är $i^n = 1$ och ekvationen blir $b^n = -64$. Men $n$ är jämnt, så $b^n > 0$. Ingen lösning.
+
+**$n = 4m + 2$** ($n = 2, 6, 10, \\ldots$): då är $i^n = i^{4m} \\cdot i^2 = -1$ och ekvationen blir
+
+$$
+-b^n = -64 \\quad\\Leftrightarrow\\quad b^n = 64 \\quad\\Leftrightarrow\\quad b = \\pm\\sqrt[n]{64}
+$$
+
+Det finns alltså två lösningar på den imaginära axeln, $z = \\pm\\sqrt[n]{64}\\,i$.
+
+Kontroll med polär form för $n = 6$: lösningarnas argument är $v = \\dfrac{180^\\circ + k \\cdot 360^\\circ}{6} = 30^\\circ + k \\cdot 60^\\circ$, och $k = 1$ och $k = 4$ ger $90^\\circ$ och $270^\\circ$. Lösningarna där är $z = \\pm\\sqrt[6]{64}\\,i = \\pm 2i$, och $(2i)^6 = 64 \\cdot i^6 = 64 \\cdot (-1) = -64$.
+
+**Svar:** $n = 4m + 2$, där $m = 0, 1, 2, \\ldots$, alltså $n = 2,\\ 6,\\ 10,\\ 14,\\ \\ldots$`,
+        },
+        {
+            level: 3,
+            question: `Låt $w \\neq 0$ vara ett komplext tal.<br>a) Visa att lösningarna till $z^4 = w$ och lösningarna till $z^4 = -w$ tillsammans är hörnen i en regelbunden åttahörning.<br>b) Bestäm alla $w$ sådana att ett av åttahörningens hörn är $z = \\sqrt{3} + i$. Svara exakt på formen $a + bi$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+            ],
+            solution: `**a)** Skriv $w = |w|(\\cos \\alpha + i\\sin \\alpha)$. Talet $-w$ har samma absolutbelopp, men pekar åt motsatt håll, så dess argument är $\\alpha + 180^\\circ$.
+
+Lösningarna till $z^4 = w$ har absolutbeloppet $\\sqrt[4]{|w|}$ och argumenten
+
+$$
+v = \\frac{\\alpha + k \\cdot 360^\\circ}{4} = \\frac{\\alpha}{4} + k \\cdot 90^\\circ, \\qquad k = 0, 1, 2, 3
+$$
+
+Lösningarna till $z^4 = -w$ har samma absolutbelopp $\\sqrt[4]{|-w|} = \\sqrt[4]{|w|}$ och argumenten
+
+$$
+v = \\frac{\\alpha + 180^\\circ + k \\cdot 360^\\circ}{4} = \\frac{\\alpha}{4} + 45^\\circ + k \\cdot 90^\\circ, \\qquad k = 0, 1, 2, 3
+$$
+
+Tillsammans är argumenten alltså $\\dfrac{\\alpha}{4} + j \\cdot 45^\\circ$ för $j = 0, 1, \\ldots, 7$: det andra slaget fyller precis mittemellan det första. De åtta punkterna ligger på samma cirkel med $45^\\circ = \\dfrac{360^\\circ}{8}$ mellan varje par av grannar. Då är alla sidor lika långa och alla vinklar lika stora, så punkterna är hörnen i en regelbunden åttahörning.
+
+**b)** Hörnet $z_0 = \\sqrt{3} + i$ är antingen en lösning till $z^4 = w$ eller en lösning till $z^4 = -w$. Vi skriver det i polär form. Absolutbeloppet är $\\sqrt{3 + 1} = 2$, och $\\tan v = \\dfrac{1}{\\sqrt{3}}$ i första kvadranten ger $v = 30^\\circ$. De Moivres formel ger
+
+$$
+z_0^4 = 2^4(\\cos 120^\\circ + i\\sin 120^\\circ) = 16\\left(-\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\,i\\right) = -8 + 8\\sqrt{3}\\,i
+$$
+
+**Fall 1:** $z_0$ löser $z^4 = w$. Då är $w = z_0^4 = -8 + 8\\sqrt{3}\\,i$.
+
+**Fall 2:** $z_0$ löser $z^4 = -w$. Då är $-w = -8 + 8\\sqrt{3}\\,i$, alltså $w = 8 - 8\\sqrt{3}\\,i$.
+
+Båda fallen ger samma åttahörning, eftersom de två värdena på $w$ är varandras motsatta tal och a) handlar om $w$ och $-w$ tillsammans. Det är ändå två olika $w$, och båda ska anges.
+
+Rimligt: $|w| = \\sqrt{8^2 + (8\\sqrt{3})^2} = \\sqrt{256} = 16$ i båda fallen, och då är radien $\\sqrt[4]{16} = 2 = |z_0|$.
+
+**Svar:** $w = -8 + 8\\sqrt{3}\\,i$ eller $w = 8 - 8\\sqrt{3}\\,i$`,
+        },
+        {
+            level: 3,
+            question: `Lös ekvationen $z^4 = 8\\bar{z}$, där $\\bar{z}$ är konjugatet till $z$. Svara i polär form.`,
+            solution: `Ekvationen innehåller både $z$ och $\\bar{z}$, så den är inte direkt på formen $z^n = w$. Vi undersöker först absolutbeloppen.
+
+Konjugatet har samma absolutbelopp som $z$, alltså $|\\bar{z}| = |z|$. Vi tar absolutbeloppet av båda led och sätter $|z| = r$:
+
+$$
+r^4 = 8r \\quad\\Leftrightarrow\\quad r^4 - 8r = 0 \\quad\\Leftrightarrow\\quad r(r^3 - 8) = 0
+$$
+
+Alltså är $r = 0$ eller $r^3 = 8$, det vill säga $r = 2$.
+
+**Fallet $r = 0$.** Då är $z = 0$, och båda led blir $0$. Det är en lösning.
+
+**Fallet $r = 2$.** Vi multiplicerar båda led med $z$ för att bli av med konjugatet:
+
+$$
+z^4 \\cdot z = 8\\bar{z} \\cdot z \\quad\\Leftrightarrow\\quad z^5 = 8|z|^2
+$$
+
+Här har vi använt att $z \\cdot \\bar{z} = |z|^2$. Med $|z| = 2$ blir högerledet $8 \\cdot 4 = 32$, så
+
+$$
+z^5 = 32
+$$
+
+Multiplikationen med $z$ kan ge en falsk lösning bara om $z = 0$, och det fallet är redan utrett. Talet $32$ har absolutbeloppet $32$ och argumentet $0^\\circ$. Med $z = r(\\cos v + i\\sin v)$ ger identifieringen
+
+$$
+r^5 = 32 \\quad\\Leftrightarrow\\quad r = 2 \\qquad\\text{och}\\qquad 5v = 0^\\circ + k \\cdot 360^\\circ \\quad\\Leftrightarrow\\quad v = k \\cdot 72^\\circ
+$$
+
+För $k = 0, 1, 2, 3, 4$ får vi fem lösningar med absolutbeloppet $2$, vilket stämmer med villkoret $r = 2$.
+
+Kontroll med $k = 1$: $z = 2(\\cos 72^\\circ + i\\sin 72^\\circ)$ ger $z^4 = 16(\\cos 288^\\circ + i\\sin 288^\\circ)$, och $8\\bar{z} = 16(\\cos (-72^\\circ) + i\\sin (-72^\\circ))$. Eftersom $-72^\\circ + 360^\\circ = 288^\\circ$ är leden lika.
+
+Ekvationen har alltså sex lösningar, fast den har grad $4$ i $z$. Det motsäger inget, eftersom $\\bar{z}$ inte är ett polynom i $z$.
+
+**Svar:** $z = 0$ samt $z = 2(\\cos v + i\\sin v)$ med $v = 0^\\circ,\\ 72^\\circ,\\ 144^\\circ,\\ 216^\\circ$ och $288^\\circ$`,
         },
     ],
 'ma4-4.10': [
@@ -225068,7 +236672,7 @@ $$
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Skriv $z = 2e^{i\\frac{\\pi}{3}}$ på formen $a + bi$.`,
             choices: [
                 `$2 + 2i\\sqrt{3}$`,
@@ -225105,7 +236709,7 @@ $$
         },
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Bestäm en lösning till ekvationen $e^z = 2i$.`,
             choices: [
                 `$z = \\ln 2 + \\dfrac{3\\pi}{2}i$`,
@@ -225126,13 +236730,686 @@ $$
 2i = 2\\left(\\cos \\frac{\\pi}{2} + i\\sin \\frac{\\pi}{2}\\right)
 $$
 
-Identifiering ger $e^a = 2 \\Leftrightarrow a = \\ln 2$ (inte $a = 2$ — det är fällan) och $b = \\dfrac{\\pi}{2}$.
+Identifiering ger $e^a = 2 \\Leftrightarrow a = \\ln 2$ (inte $a = 2$, det är fällan) och $b = \\dfrac{\\pi}{2}$.
 
 $$
 z = \\ln 2 + \\frac{\\pi}{2}i
 $$
 
 **Svar:** $z = \\ln 2 + \\dfrac{\\pi}{2}i$`,
+        },
+        // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
+        {
+            level: 1,
+            question: `Skriv talet på exponentiell form $z = r\\,e^{iv}$, med $0 \\leq v < 2\\pi$. Svara exakt.<br>a)&nbsp;$5i$&emsp;&emsp;b)&nbsp;$-2$&emsp;&emsp;c)&nbsp;$1 + i$`,
+            delsvar: [
+                { del: 'a', value: 5, unit: '', etikett: '$r =$' },
+                { del: 'a', value: 1.5708, unit: '', tol: 0.002, etikett: '$v =$' },
+                { del: 'b', value: 2, unit: '', etikett: '$r =$' },
+                { del: 'b', value: 3.1416, unit: '', tol: 0.002, etikett: '$v =$' },
+                { del: 'c', value: 1.4142, unit: '', tol: 0.002, etikett: '$r =$' },
+                { del: 'c', value: 0.7854, unit: '', tol: 0.002, etikett: '$v =$' },
+            ],
+            solution: `På exponentiell form $z = r\\,e^{iv}$ är $r$ talets belopp (visarens längd) och $v$ dess argument (visarens vinkel mot den positiva reella axeln). Det lönar sig att tänka på var talet ligger i talplanet.
+
+**a)** Talet $5i$ ligger på den positiva imaginära axeln, fem steg upp från origo. Visaren har längden $5$ och pekar rakt uppåt, alltså vinkeln $\\dfrac{\\pi}{2}$.
+
+$$
+r = 5 \\qquad v = \\frac{\\pi}{2}
+$$
+
+**Svar:** $5i = 5e^{i\\frac{\\pi}{2}}$
+
+**b)** Talet $-2$ ligger på den negativa reella axeln. Visaren har längden $2$ och pekar rakt åt vänster, alltså ett halvt varv:
+
+$$
+r = 2 \\qquad v = \\pi
+$$
+
+Kontroll med Eulers formel: $2e^{i\\pi} = 2(\\cos \\pi + i\\sin \\pi) = 2(-1 + 0) = -2$.
+
+**Svar:** $-2 = 2e^{i\\pi}$
+
+**c)** Här är $a = 1$ och $b = 1$, så talet ligger i första kvadranten.
+
+$$
+r = \\sqrt{a^2 + b^2} = \\sqrt{1^2 + 1^2} = \\sqrt{2}
+$$
+
+Real- och imaginärdelen är lika stora, så visaren delar första kvadranten mitt itu: $v = \\dfrac{\\pi}{4}$ (det stämmer med $\\tan v = \\dfrac{1}{1} = 1$).
+
+**Svar:** $1 + i = \\sqrt{2}\\,e^{i\\frac{\\pi}{4}}$`,
+        },
+        {
+            level: 1,
+            question: `Talet $z = e^{i\\frac{3\\pi}{4}}$ markeras i det komplexa talplanet. I vilken kvadrant ligger det?`,
+            choices: [
+                `Första kvadranten`,
+                `Andra kvadranten`,
+                `Tredje kvadranten`,
+                `Fjärde kvadranten`,
+            ],
+            correct: 1,
+            solution: `Eulers formel ger talets real- och imaginärdel:
+
+$$
+e^{i\\frac{3\\pi}{4}} = \\cos \\frac{3\\pi}{4} + i\\sin \\frac{3\\pi}{4} = -\\frac{\\sqrt{2}}{2} + i\\frac{\\sqrt{2}}{2}
+$$
+
+Realdelen är negativ och imaginärdelen positiv, så punkten ligger snett upp åt vänster. Samma sak syns direkt på vinkeln: $\\dfrac{3\\pi}{4}$ motsvarar $135^\\circ$, som ligger mellan $90^\\circ$ och $180^\\circ$.
+
+**Svar:** Andra kvadranten`,
+        },
+        {
+            level: 1,
+            question: `Skriv $z = 6e^{-i\\frac{\\pi}{6}}$ på formen $a + bi$. Svara exakt.`,
+            delsvar: [
+                { value: 5.196, unit: '', tol: 0.002, etikett: '$a =$' },
+                { value: -3, unit: '', etikett: '$b =$' },
+            ],
+            solution: `Vi jämför med $z = r\\,e^{iv}$ och ser att $r = 6$ och $v = -\\dfrac{\\pi}{6}$. Ett negativt argument betyder att visaren är vriden medurs från den positiva reella axeln. Den polära formen ger
+
+$$
+z = 6\\left(\\cos\\left(-\\frac{\\pi}{6}\\right) + i\\sin\\left(-\\frac{\\pi}{6}\\right)\\right)
+$$
+
+Cosinus är en jämn funktion och sinus en udda, så $\\cos\\left(-\\dfrac{\\pi}{6}\\right) = \\dfrac{\\sqrt{3}}{2}$ och $\\sin\\left(-\\dfrac{\\pi}{6}\\right) = -\\dfrac{1}{2}$:
+
+$$
+z = 6\\left(\\frac{\\sqrt{3}}{2} - \\frac{1}{2}i\\right) = 6 \\cdot \\frac{\\sqrt{3}}{2} - 6 \\cdot \\frac{1}{2}i = 3\\sqrt{3} - 3i
+$$
+
+Rimligt: talet ligger i fjärde kvadranten, precis som en visare vriden en bit medurs ska göra.
+
+**Svar:** $z = 3\\sqrt{3} - 3i$`,
+        },
+        {
+            level: 1,
+            question: `Talet $z = e^{3 + 2i}$ är givet. Bestäm<br>a)&nbsp;$|z|$, exakt och med tre värdesiffror&emsp;&emsp;b)&nbsp;$\\arg z$`,
+            delsvar: [
+                { del: 'a', value: 20.1, unit: '', tol: 0.003, etikett: '$|z| \\approx$' },
+                { del: 'b', value: 2, unit: '', etikett: '$\\arg z =$' },
+            ],
+            solution: `Exponenten har en realdel, så vi delar upp potensen med potenslagarna:
+
+$$
+z = e^{3 + 2i} = e^3 \\cdot e^{2i}
+$$
+
+Jämför med den exponentiella formen $z = r\\,e^{iv}$: faktorn $e^3$ är ett positivt reellt tal och spelar rollen av beloppet $r$, och exponenten i $e^{2i}$ ger argumentet $v = 2$.
+
+**a)**
+
+$$
+|z| = e^3 \\approx 20{,}09 \\approx 20{,}1
+$$
+
+**Svar:** $|z| = e^3 \\approx 20{,}1$
+
+**b)** Argumentet är $2$ radianer, det vill säga ungefär $115^\\circ$, så talet ligger i andra kvadranten.
+
+**Svar:** $\\arg z = 2$`,
+        },
+        // ── Nivå 2 (Mellan), nya ─────────────────────────────────────────
+        {
+            level: 2,
+            question: `Beräkna och svara på formen $a + bi$.<br>a)&nbsp;$2e^{i\\frac{\\pi}{3}} \\cdot 3e^{i\\frac{\\pi}{6}}$&emsp;&emsp;b)&nbsp;$\\dfrac{8e^{i\\frac{5\\pi}{4}}}{2e^{i\\frac{\\pi}{4}}}$`,
+            delsvar: [
+                { del: 'a', value: 0, unit: '', etikett: '$a =$' },
+                { del: 'a', value: 6, unit: '', etikett: '$b =$' },
+                { del: 'b', value: -4, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 0, unit: '', etikett: '$b =$' },
+            ],
+            solution: `På exponentiell form gäller de vanliga potenslagarna: vid multiplikation adderas exponenterna, och vid division subtraheras de. Beloppen multipliceras respektive divideras som vanliga tal.
+
+**a)**
+
+$$
+2e^{i\\frac{\\pi}{3}} \\cdot 3e^{i\\frac{\\pi}{6}} = 2 \\cdot 3 \\cdot e^{i\\frac{\\pi}{3} + i\\frac{\\pi}{6}} = 6e^{i\\frac{\\pi}{2}}
+$$
+
+eftersom $\\dfrac{\\pi}{3} + \\dfrac{\\pi}{6} = \\dfrac{2\\pi}{6} + \\dfrac{\\pi}{6} = \\dfrac{3\\pi}{6} = \\dfrac{\\pi}{2}$. Eulers formel ger
+
+$$
+6e^{i\\frac{\\pi}{2}} = 6\\left(\\cos \\frac{\\pi}{2} + i\\sin \\frac{\\pi}{2}\\right) = 6(0 + i \\cdot 1) = 6i
+$$
+
+**Svar:** $6i$
+
+**b)**
+
+$$
+\\frac{8e^{i\\frac{5\\pi}{4}}}{2e^{i\\frac{\\pi}{4}}} = \\frac{8}{2} \\cdot e^{i\\frac{5\\pi}{4} - i\\frac{\\pi}{4}} = 4e^{i\\frac{4\\pi}{4}} = 4e^{i\\pi}
+$$
+
+Eulers identitet $e^{i\\pi} = -1$ ger
+
+$$
+4e^{i\\pi} = 4 \\cdot (-1) = -4
+$$
+
+**Svar:** $-4$`,
+        },
+        {
+            level: 2,
+            question: `Ekvationen $e^z = 1 - i\\sqrt{3}$ har oändligt många lösningar. Bestäm den lösning $z = a + bi$ som har $-\\pi < b \\leq \\pi$. Svara exakt.`,
+            delsvar: [
+                { value: 0.6931, unit: '', tol: 0.002, etikett: '$a =$' },
+                { value: -1.0472, unit: '', tol: 0.002, etikett: '$b =$' },
+            ],
+            solution: `Vi skriver båda leden på polär form. Med $z = a + bi$ blir vänsterledet
+
+$$
+e^z = e^{a + bi} = e^a \\cdot e^{bi} = e^a(\\cos b + i\\sin b)
+$$
+
+Högerledet $1 - i\\sqrt{3}$ har beloppet
+
+$$
+r = \\sqrt{1^2 + \\left(-\\sqrt{3}\\right)^2} = \\sqrt{1 + 3} = \\sqrt{4} = 2
+$$
+
+Talet ligger i fjärde kvadranten. Där är $\\cos v = \\dfrac{1}{2}$ och $\\sin v = -\\dfrac{\\sqrt{3}}{2}$, vilket ger argumentet $v = -\\dfrac{\\pi}{3}$ i det efterfrågade intervallet. Alltså är
+
+$$
+1 - i\\sqrt{3} = 2\\left(\\cos\\left(-\\frac{\\pi}{3}\\right) + i\\sin\\left(-\\frac{\\pi}{3}\\right)\\right)
+$$
+
+Identifiering av belopp och argument ger
+
+$$
+e^a = 2 \\quad\\Leftrightarrow\\quad a = \\ln 2 \\qquad\\text{och}\\qquad b = -\\frac{\\pi}{3}
+$$
+
+Övriga lösningar får man genom att lägga till hela varv, $b = -\\dfrac{\\pi}{3} + 2\\pi n$, men bara $n = 0$ ger $-\\pi < b \\leq \\pi$.
+
+Kontroll: $e^{\\ln 2 - i\\frac{\\pi}{3}} = 2\\left(\\dfrac{1}{2} - i\\dfrac{\\sqrt{3}}{2}\\right) = 1 - i\\sqrt{3}$.
+
+**Svar:** $z = \\ln 2 - \\dfrac{\\pi}{3}i$`,
+        },
+        {
+            level: 2,
+            question: `Vilket av talen är ett negativt reellt tal?`,
+            choices: [
+                `$i\\,e^{i\\frac{\\pi}{2}}$`,
+                `$e^{3 + 2\\pi i}$`,
+                `$e^{i\\frac{3\\pi}{2}}$`,
+                `$e^{-\\pi}$`,
+            ],
+            correct: 0,
+            solution: `Vi skriver om vart och ett av talen på formen $a + bi$.
+
+- $i\\,e^{i\\frac{\\pi}{2}} = i\\left(\\cos \\dfrac{\\pi}{2} + i\\sin \\dfrac{\\pi}{2}\\right) = i \\cdot i = i^2 = -1$, ett negativt reellt tal.
+- $e^{3 + 2\\pi i} = e^3 \\cdot e^{2\\pi i} = e^3(\\cos 2\\pi + i\\sin 2\\pi) = e^3 \\cdot 1 = e^3$, ett positivt reellt tal.
+- $e^{i\\frac{3\\pi}{2}} = \\cos \\dfrac{3\\pi}{2} + i\\sin \\dfrac{3\\pi}{2} = -i$, ett rent imaginärt tal.
+- $e^{-\\pi} = \\dfrac{1}{e^{\\pi}}$ har en reell exponent och är därför ett positivt reellt tal.
+
+**Svar:** $i\\,e^{i\\frac{\\pi}{2}}$`,
+        },
+        {
+            level: 2,
+            question: `Använd Eulers formel för att visa att följande samband gäller för alla reella tal $v$.<br>a)&nbsp;$\\cos v = \\dfrac{e^{iv} + e^{-iv}}{2}$<br>b)&nbsp;$\\sin v = \\dfrac{e^{iv} - e^{-iv}}{2i}$`,
+            solution: `Eulers formel gäller för alla reella tal, alltså även för $-v$:
+
+$$
+e^{-iv} = \\cos(-v) + i\\sin(-v)
+$$
+
+Cosinus är en jämn funktion, $\\cos(-v) = \\cos v$, och sinus är en udda funktion, $\\sin(-v) = -\\sin v$. Därför är
+
+$$
+e^{iv} = \\cos v + i\\sin v \\qquad\\text{och}\\qquad e^{-iv} = \\cos v - i\\sin v
+$$
+
+**a)** Vi adderar de två sambanden. Termerna med $\\sin v$ tar ut varandra:
+
+$$
+e^{iv} + e^{-iv} = \\cos v + i\\sin v + \\cos v - i\\sin v = 2\\cos v
+$$
+
+Vi dividerar båda leden med $2$:
+
+$$
+\\cos v = \\frac{e^{iv} + e^{-iv}}{2}
+$$
+
+**Svar:** Sambandet gäller för alla reella $v$, vilket skulle visas.
+
+**b)** Nu subtraherar vi i stället, och då tar termerna med $\\cos v$ ut varandra:
+
+$$
+e^{iv} - e^{-iv} = \\cos v + i\\sin v - (\\cos v - i\\sin v) = 2i\\sin v
+$$
+
+Vi dividerar båda leden med $2i$:
+
+$$
+\\sin v = \\frac{e^{iv} - e^{-iv}}{2i}
+$$
+
+**Svar:** Sambandet gäller för alla reella $v$, vilket skulle visas.`,
+        },
+        {
+            level: 2,
+            question: `Talet $z = 2e^{i\\frac{\\pi}{5}}$ är givet. Bestäm det minsta positiva heltal $n$ som gör $z^n$ till ett reellt tal, och ange värdet av $z^n$ för detta $n$.`,
+            delsvar: [
+                { value: 5, unit: '', etikett: '$n =$' },
+                { value: -32, unit: '', etikett: '$z^n =$' },
+            ],
+            solution: `Med potenslagarna blir
+
+$$
+z^n = \\left(2e^{i\\frac{\\pi}{5}}\\right)^n = 2^n \\cdot e^{i\\frac{n\\pi}{5}}
+$$
+
+Beloppet $2^n$ är positivt och reellt, så $z^n$ är reellt precis när visaren ligger på den reella axeln, det vill säga när argumentet $\\dfrac{n\\pi}{5}$ är en multipel av $\\pi$:
+
+$$
+\\frac{n\\pi}{5} = k\\pi \\quad\\Leftrightarrow\\quad n = 5k
+$$
+
+där $k$ är ett heltal. Det minsta positiva heltalet är $n = 5$. Då är
+
+$$
+z^5 = 2^5 \\cdot e^{i\\frac{5\\pi}{5}} = 32e^{i\\pi} = 32 \\cdot (-1) = -32
+$$
+
+där vi använt Eulers identitet $e^{i\\pi} = -1$.
+
+**Svar:** $n = 5$ och $z^5 = -32$`,
+        },
+        // ── Nivå 3 (Avancerad), nya ──────────────────────────────────────
+        {
+            level: 3,
+            question: `Ekvationen $e^z = -2 - 2i$ har oändligt många lösningar. Bestäm den lösning som har minst absolutbelopp. Svara exakt.`,
+            delsvar: [
+                { value: 1.0397, unit: '', tol: 0.002, etikett: 'realdel' },
+                { value: -2.3562, unit: '', tol: 0.002, etikett: 'imaginärdel' },
+            ],
+            solution: `Med $z = a + bi$ är $e^z = e^a(\\cos b + i\\sin b)$, så vi skriver högerledet på polär form.
+
+Beloppet:
+
+$$
+r = \\sqrt{(-2)^2 + (-2)^2} = \\sqrt{8} = 2\\sqrt{2}
+$$
+
+Talet ligger i tredje kvadranten och real- och imaginärdelen är lika stora, så visaren pekar snett nedåt vänster: $v = -\\dfrac{3\\pi}{4}$ (ett halvt varv minus en åttondels varv åt andra hållet, samma riktning som $\\dfrac{5\\pi}{4}$).
+
+Identifiering ger beloppet:
+
+$$
+e^a = 2\\sqrt{2} \\quad\\Leftrightarrow\\quad a = \\ln\\left(2\\sqrt{2}\\right) = \\ln 2^{\\frac{3}{2}} = \\frac{3}{2}\\ln 2
+$$
+
+Argumentet är bara bestämt så när som på hela varv:
+
+$$
+b = -\\frac{3\\pi}{4} + 2\\pi n, \\quad n \\text{ heltal}
+$$
+
+Alla lösningar har alltså samma realdel, och
+
+$$
+|z|^2 = a^2 + b^2
+$$
+
+är minst när $|b|$ är minst. Vi prövar de närmaste värdena:
+
+- $n = 0$: $b = -\\dfrac{3\\pi}{4}$, $|b| = \\dfrac{3\\pi}{4} \\approx 2{,}36$
+- $n = 1$: $b = \\dfrac{5\\pi}{4}$, $|b| \\approx 3{,}93$
+
+Övriga $n$ ger ännu större $|b|$, eftersom $b$ då ligger ytterligare ett helt varv bort. Minst absolutbelopp har alltså lösningen med $n = 0$, med
+
+$$
+|z| = \\sqrt{\\left(\\frac{3}{2}\\ln 2\\right)^2 + \\left(\\frac{3\\pi}{4}\\right)^2} \\approx 2{,}58
+$$
+
+Kontroll: $e^{\\frac{3}{2}\\ln 2 - \\frac{3\\pi}{4}i} = 2\\sqrt{2}\\left(-\\dfrac{\\sqrt{2}}{2} - i\\dfrac{\\sqrt{2}}{2}\\right) = -2 - 2i$.
+
+**Svar:** $z = \\dfrac{3}{2}\\ln 2 - \\dfrac{3\\pi}{4}i$`,
+        },
+        {
+            level: 3,
+            question: `Bestäm alla reella tal $x$ som uppfyller ekvationen $e^{2ix} - e^{ix} + 1 = 0$.`,
+            solution: `**Insikten:** $e^{2ix} = \\left(e^{ix}\\right)^2$, så ekvationen är en andragradsekvation i $w = e^{ix}$:
+
+$$
+w^2 - w + 1 = 0
+$$
+
+*pq*-formeln ger
+
+$$
+w = \\frac{1}{2} \\pm \\sqrt{\\frac{1}{4} - 1} = \\frac{1}{2} \\pm \\sqrt{-\\frac{3}{4}} = \\frac{1}{2} \\pm i\\frac{\\sqrt{3}}{2}
+$$
+
+För reella $x$ ligger $e^{ix}$ alltid på enhetscirkeln, så en rot $w$ ger reella lösningar bara om $|w| = 1$. Det stämmer här:
+
+$$
+|w| = \\sqrt{\\left(\\frac{1}{2}\\right)^2 + \\left(\\frac{\\sqrt{3}}{2}\\right)^2} = \\sqrt{\\frac{1}{4} + \\frac{3}{4}} = 1
+$$
+
+Den första roten har $\\cos v = \\dfrac{1}{2}$ och $\\sin v = \\dfrac{\\sqrt{3}}{2}$, alltså $v = \\dfrac{\\pi}{3}$. Den andra är dess konjugat med $v = -\\dfrac{\\pi}{3}$. Eulers formel ger då två ekvationer:
+
+$$
+e^{ix} = e^{i\\frac{\\pi}{3}} \\quad\\text{eller}\\quad e^{ix} = e^{-i\\frac{\\pi}{3}}
+$$
+
+Två tal på enhetscirkeln är lika när vinklarna skiljer sig med hela varv:
+
+$$
+x = \\frac{\\pi}{3} + 2\\pi n \\quad\\text{eller}\\quad x = -\\frac{\\pi}{3} + 2\\pi n, \\quad n \\text{ heltal}
+$$
+
+Kontroll med $x = \\dfrac{\\pi}{3}$:
+
+$$
+e^{i\\frac{2\\pi}{3}} - e^{i\\frac{\\pi}{3}} + 1 = \\left(-\\frac{1}{2} + i\\frac{\\sqrt{3}}{2}\\right) - \\left(\\frac{1}{2} + i\\frac{\\sqrt{3}}{2}\\right) + 1 = 0
+$$
+
+**Svar:** $x = \\pm\\dfrac{\\pi}{3} + 2\\pi n$, där $n$ är ett heltal`,
+        },
+        {
+            level: 3,
+            question: `Eulers formel gör det möjligt att härleda trigonometriska formler utan geometri.<br>a) Använd att $e^{i(\\alpha + \\beta)} = e^{i\\alpha} \\cdot e^{i\\beta}$ för att visa att $\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$ och $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$ för alla reella $\\alpha$ och $\\beta$.<br>b) Använd samma idé för att uttrycka $\\sin 3\\alpha$ med enbart $\\sin\\alpha$.`,
+            solution: `**a)** Vänsterledet skrivs om direkt med Eulers formel:
+
+$$
+e^{i(\\alpha + \\beta)} = \\cos(\\alpha + \\beta) + i\\sin(\\alpha + \\beta)
+$$
+
+Högerledet är en produkt av två faktorer som var för sig skrivs om med Eulers formel, och sedan multipliceras parenteserna ut:
+
+$$
+e^{i\\alpha} \\cdot e^{i\\beta} = (\\cos\\alpha + i\\sin\\alpha)(\\cos\\beta + i\\sin\\beta) = \\cos\\alpha\\cos\\beta + i\\cos\\alpha\\sin\\beta + i\\sin\\alpha\\cos\\beta + i^2\\sin\\alpha\\sin\\beta
+$$
+
+Med $i^2 = -1$ och uppdelning i realdel och imaginärdel blir det
+
+$$
+e^{i\\alpha} \\cdot e^{i\\beta} = (\\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta) + i(\\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta)
+$$
+
+Två komplexa tal är lika bara om realdelarna är lika och imaginärdelarna är lika. Eftersom $\\alpha$ och $\\beta$ är reella är alla sinus- och cosinusvärden reella, så vi kan identifiera delarna:
+
+$$
+\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta
+$$
+
+$$
+\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta
+$$
+
+**Svar:** Båda additionsformlerna följer, vilket skulle visas.
+
+**b)** Med potenslagarna är $e^{3i\\alpha} = \\left(e^{i\\alpha}\\right)^3$. Vänsterledet är $\\cos 3\\alpha + i\\sin 3\\alpha$, och högerledet är $(\\cos\\alpha + i\\sin\\alpha)^3$. Vi utvecklar kuben med $(c + s)^3 = c^3 + 3c^2 s + 3c s^2 + s^3$, där $c = \\cos\\alpha$ och $s = i\\sin\\alpha$:
+
+$$
+(\\cos\\alpha + i\\sin\\alpha)^3 = \\cos^3\\alpha + 3i\\cos^2\\alpha\\sin\\alpha + 3i^2\\cos\\alpha\\sin^2\\alpha + i^3\\sin^3\\alpha
+$$
+
+Med $i^2 = -1$ och $i^3 = -i$ är imaginärdelen
+
+$$
+3\\cos^2\\alpha\\sin\\alpha - \\sin^3\\alpha
+$$
+
+Identifiering av imaginärdelarna ger
+
+$$
+\\sin 3\\alpha = 3\\cos^2\\alpha\\sin\\alpha - \\sin^3\\alpha
+$$
+
+Trigonometriska ettan, $\\cos^2\\alpha = 1 - \\sin^2\\alpha$, tar bort cosinus:
+
+$$
+\\sin 3\\alpha = 3\\left(1 - \\sin^2\\alpha\\right)\\sin\\alpha - \\sin^3\\alpha = 3\\sin\\alpha - 3\\sin^3\\alpha - \\sin^3\\alpha = 3\\sin\\alpha - 4\\sin^3\\alpha
+$$
+
+Kontroll med $\\alpha = \\dfrac{\\pi}{2}$: vänsterledet är $\\sin \\dfrac{3\\pi}{2} = -1$ och högerledet $3 \\cdot 1 - 4 \\cdot 1 = -1$.
+
+**Svar:** $\\sin 3\\alpha = 3\\sin\\alpha - 4\\sin^3\\alpha$`,
+        },
+        {
+            level: 3,
+            question: `Bestäm alla positiva heltal $n \\leq 20$ sådana att
+
+$$
+\\left(e^{i\\frac{\\pi}{6}}\\right)^n + \\left(e^{-i\\frac{\\pi}{6}}\\right)^n = 1
+$$`,
+            delsvar: [
+                { values: [2, 10, 14], unit: '', etikett: '$n =$' },
+            ],
+            solution: `Med potenslagarna är vänsterledet $e^{i\\frac{n\\pi}{6}} + e^{-i\\frac{n\\pi}{6}}$. Vi sätter $u = \\dfrac{n\\pi}{6}$ och skriver om båda termerna med Eulers formel. Cosinus är jämn och sinus udda, så
+
+$$
+e^{iu} + e^{-iu} = (\\cos u + i\\sin u) + (\\cos u - i\\sin u) = 2\\cos u
+$$
+
+Imaginärdelarna tar ut varandra, och summan är alltid reell. Ekvationen blir
+
+$$
+2\\cos\\frac{n\\pi}{6} = 1 \\quad\\Leftrightarrow\\quad \\cos\\frac{n\\pi}{6} = \\frac{1}{2}
+$$
+
+Ekvationen $\\cos u = \\dfrac{1}{2}$ har båda lösningsserierna
+
+$$
+u = \\pm\\frac{\\pi}{3} + 2\\pi k, \\quad k \\text{ heltal}
+$$
+
+Med $u = \\dfrac{n\\pi}{6}$ blir det
+
+$$
+\\frac{n\\pi}{6} = \\pm\\frac{\\pi}{3} + 2\\pi k
+$$
+
+Vi multiplicerar båda leden med $\\dfrac{6}{\\pi}$:
+
+$$
+n = \\pm 2 + 12k
+$$
+
+Vi söker positiva heltal som är högst $20$:
+
+- $k = 0$: $n = 2$ ($n = -2$ är inte positivt)
+- $k = 1$: $n = 14$ och $n = 10$
+- $k = 2$: $n = 26$ och $n = 22$, för stora
+
+Kontroll med $n = 10$: $2\\cos\\dfrac{10\\pi}{6} = 2\\cos\\dfrac{5\\pi}{3} = 2 \\cdot \\dfrac{1}{2} = 1$.
+
+**Svar:** $n = 2$, $n = 10$ och $n = 14$`,
+        },
+        {
+            level: 3,
+            question: `En punkt rör sig i det komplexa talplanet. Vid tiden $t$ sekunder ligger den i
+
+$$
+z(t) = 4e^{(-0{,}2 + i)t}, \\quad t \\geq 0
+$$
+
+Figuren visar punktens bana.
+
+<svg viewBox="0 0 260 240" width="390" height="360" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplexa talplanet. En spiral startar i talet 4 på den reella axeln och vrider sig moturs inåt mot origo."><line x1="18" y1="120" x2="242" y2="120" stroke="#1f2530" stroke-width="1.3"/><polygon points="250,120 241,116 241,124" fill="#1f2530"/><line x1="130" y1="230" x2="130" y2="16" stroke="#1f2530" stroke-width="1.3"/><polygon points="130,8 126,17 134,17" fill="#1f2530"/><text x="248" y="112" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="138" y="17" font-size="12" fill="#1f2530">Im</text><line x1="230" y1="116" x2="230" y2="124" stroke="#1f2530" stroke-width="1.2"/><text x="230" y="137" font-size="11" text-anchor="middle" fill="#1f2530">4</text><line x1="30" y1="116" x2="30" y2="124" stroke="#1f2530" stroke-width="1.2"/><text x="30" y="137" font-size="11" text-anchor="middle" fill="#1f2530">−4</text><line x1="126" y1="20" x2="134" y2="20" stroke="#1f2530" stroke-width="1.2"/><text x="122" y="24" font-size="11" text-anchor="end" fill="#1f2530">4</text><line x1="126" y1="220" x2="134" y2="220" stroke="#1f2530" stroke-width="1.2"/><text x="122" y="224" font-size="11" text-anchor="end" fill="#1f2530">−4</text><polyline points="230.0,120.0 229.6,118.0 229.1,116.0 228.6,114.1 228.1,112.1 227.5,110.2 226.9,108.3 226.3,106.4 225.6,104.6 224.9,102.7 224.2,100.9 223.4,99.1 222.6,97.3 221.7,95.6 220.9,93.9 220.0,92.2 219.0,90.5 218.1,88.8 217.1,87.2 216.1,85.6 215.0,84.1 214.0,82.5 212.9,81.0 211.7,79.5 210.6,78.0 209.4,76.6 208.2,75.2 207.0,73.8 205.7,72.5 204.5,71.2 203.2,69.9 201.9,68.7 200.6,67.5 199.2,66.3 197.9,65.1 196.5,64.0 195.1,62.9 193.7,61.8 192.3,60.8 190.8,59.8 189.4,58.9 187.9,57.9 186.4,57.1 184.9,56.2 183.4,55.4 181.9,54.6 180.4,53.8 178.9,53.1 177.3,52.4 175.8,51.7 174.2,51.1 172.7,50.5 171.1,50.0 169.5,49.4 168.0,48.9 166.4,48.5 164.8,48.1 163.2,47.7 161.7,47.3 160.1,47.0 158.5,46.7 156.9,46.4 155.3,46.2 153.8,46.0 152.2,45.8 150.6,45.7 149.1,45.6 147.5,45.5 145.9,45.5 144.4,45.5 142.8,45.5 141.3,45.6 139.8,45.7 138.3,45.8 136.7,45.9 135.2,46.1 133.7,46.3 132.3,46.5 130.8,46.8 129.3,47.1 127.9,47.4 126.4,47.8 125.0,48.1 123.6,48.5 122.2,49.0 120.8,49.4 119.5,49.9 118.1,50.4 116.8,50.9 115.5,51.5 114.1,52.1 112.9,52.7 111.6,53.3 110.3,53.9 109.1,54.6 107.9,55.3 106.7,56.0 105.5,56.7 104.4,57.5 103.2,58.3 102.1,59.0 101.0,59.9 99.9,60.7 98.9,61.5 97.8,62.4 96.8,63.3 95.8,64.2 94.9,65.1 93.9,66.0 93.0,67.0 92.1,67.9 91.2,68.9 90.4,69.9 89.5,70.9 88.7,71.9 87.9,72.9 87.2,74.0 86.4,75.0 85.7,76.1 85.0,77.1 84.4,78.2 83.7,79.3 83.1,80.4 82.5,81.5 82.0,82.6 81.4,83.7 80.9,84.8 80.4,85.9 79.9,87.1 79.5,88.2 79.1,89.4 78.7,90.5 78.3,91.6 77.9,92.8 77.6,93.9 77.3,95.1 77.0,96.2 76.8,97.4 76.6,98.6 76.4,99.7 76.2,100.9 76.0,102.0 75.9,103.2 75.8,104.3 75.7,105.5 75.6,106.6 75.6,107.7 75.6,108.9 75.6,110.0 75.6,111.1 75.7,112.3 75.7,113.4 75.8,114.5 76.0,115.6 76.1,116.7 76.3,117.8 76.4,118.8 76.6,119.9 76.9,121.0 77.1,122.0 77.4,123.1 77.6,124.1 77.9,125.1 78.3,126.2 78.6,127.2 79.0,128.2 79.3,129.1 79.7,130.1 80.1,131.1 80.6,132.0 81.0,132.9 81.5,133.9 82.0,134.8 82.5,135.7 83.0,136.6 83.5,137.4 84.0,138.3 84.6,139.1 85.2,139.9 85.8,140.7 86.4,141.5 87.0,142.3 87.6,143.1 88.2,143.8 88.9,144.6 89.5,145.3 90.2,146.0 90.9,146.7 91.6,147.3 92.3,148.0 93.0,148.6 93.7,149.2 94.5,149.8 95.2,150.4 96.0,151.0 96.7,151.5 97.5,152.1 98.3,152.6 99.0,153.1 99.8,153.5 100.6,154.0 101.4,154.4 102.2,154.9 103.0,155.3 103.9,155.7 104.7,156.0 105.5,156.4 106.3,156.7 107.2,157.0 108.0,157.3 108.8,157.6 109.7,157.9 110.5,158.1 111.4,158.4 112.2,158.6 113.0,158.8 113.9,158.9 114.7,159.1 115.6,159.2 116.4,159.4 117.3,159.5 118.1,159.6 118.9,159.6 119.8,159.7 120.6,159.7 121.4,159.7 122.3,159.7 123.1,159.7 123.9,159.7 124.7,159.7 125.5,159.6 126.3,159.5 127.1,159.4 127.9,159.3 128.7,159.2 129.5,159.1 130.3,158.9 131.1,158.7 131.8,158.6 132.6,158.4 133.4,158.1 134.1,157.9 134.8,157.7 135.6,157.4 136.3,157.2 137.0,156.9 137.7,156.6 138.4,156.3 139.1,156.0 139.8,155.6 140.4,155.3 141.1,154.9 141.7,154.6 142.4,154.2 143.0,153.8 143.6,153.4 144.2,153.0 144.8,152.6 145.4,152.1 146.0,151.7 146.6,151.2 147.1,150.8 147.7,150.3 148.2,149.8 148.7,149.3 149.2,148.8 149.7,148.3 150.2,147.8 150.7,147.3 151.1,146.8 151.6,146.2 152.0,145.7 152.4,145.2 152.8,144.6 153.2,144.0 153.6,143.5 154.0,142.9 154.3,142.3 154.7,141.8 155.0,141.2 155.3,140.6 155.6,140.0 155.9,139.4 156.2,138.8 156.4,138.2 156.7,137.6 156.9,137.0 157.2,136.4 157.4,135.8 157.6,135.2 157.8,134.6 157.9,134.0 158.1,133.3 158.2,132.7 158.4,132.1 158.5,131.5 158.6,130.9 158.7,130.3 158.8,129.6 158.9,129.0 158.9,128.4 159.0,127.8 159.0,127.2 159.0,126.6 159.0,126.0 159.0,125.4 159.0,124.8 159.0,124.2 158.9,123.6 158.9,123.0 158.8,122.4 158.8,121.8 158.7,121.2 158.6,120.7 158.5,120.1 158.4,119.5 158.2,119.0 158.1,118.4 157.9,117.8 157.8,117.3 157.6,116.8 157.4,116.2 157.2,115.7 157.0,115.2 156.8,114.6 156.6,114.1 156.4,113.6 156.1,113.1 155.9,112.6 155.6,112.2 155.4,111.7 155.1,111.2 154.8,110.7 154.5,110.3 154.2,109.8 153.9,109.4 153.6,109.0 153.3,108.5 153.0,108.1 152.7,107.7 152.3,107.3 152.0,106.9 151.6,106.5 151.3,106.2 150.9,105.8 150.5,105.4 150.1,105.1 149.8,104.8 149.4,104.4 149.0,104.1 148.6,103.8 148.2,103.5 147.8,103.2 147.4,102.9 147.0,102.6 146.5,102.4 146.1,102.1 145.7,101.9 145.3,101.6 144.8,101.4 144.4,101.2 144.0,101.0 143.5,100.8 143.1,100.6 142.7,100.4 142.2,100.2 141.8,100.1 141.3,99.9 140.9,99.8 140.4,99.7 140.0,99.5 139.5,99.4 139.1,99.3 138.6,99.2 138.2,99.1 137.7,99.1 137.3,99.0 136.8,98.9 136.4,98.9 135.9,98.9 135.5,98.8 135.1,98.8 134.6,98.8 134.2,98.8 133.7,98.8 133.3,98.8 132.9,98.8 132.4,98.9 132.0,98.9 131.6,99.0 131.1,99.0 130.7,99.1 130.3,99.2 129.9,99.2 129.5,99.3 129.1,99.4 128.6,99.5 128.2,99.6 127.8,99.8 127.5,99.9 127.1,100.0 126.7,100.2 126.3,100.3 125.9,100.5 125.5,100.6 125.2,100.8 124.8,101.0 124.5,101.2 124.1,101.4 123.8,101.6 123.4,101.8 123.1,102.0 122.8,102.2 122.4,102.4 122.1,102.6 121.8,102.8 121.5,103.1 121.2,103.3 120.9,103.6 120.6,103.8 120.3,104.1 120.0,104.3 119.8,104.6 119.5,104.9 119.3,105.1 119.0,105.4 118.8,105.7 118.5,106.0 118.3,106.3 118.1,106.6 117.8,106.8 117.6,107.1 117.4,107.4 117.2,107.7 117.0,108.1 116.9,108.4 116.7,108.7 116.5,109.0 116.4,109.3 116.2,109.6 116.0,109.9 115.9,110.3 115.8,110.6 115.6,110.9 115.5,111.2 115.4,111.6 115.3,111.9 115.2,112.2 115.1,112.5 115.0,112.9 114.9,113.2 114.9,113.5 114.8,113.8 114.7,114.2 114.7,114.5 114.6,114.8 114.6,115.2 114.6,115.5 114.5,115.8 114.5,116.1 114.5,116.5 114.5,116.8 114.5,117.1 114.5,117.4 114.5,117.7 114.6,118.1 114.6,118.4 114.6,118.7 114.7,119.0 114.7,119.3 114.7,119.6 114.8,119.9 114.9,120.2 114.9,120.5 115.0,120.8 115.1,121.1 115.2,121.4 115.3,121.7 115.4,122.0 115.5,122.3 115.6,122.6 115.7,122.8 115.8,123.1 115.9,123.4 116.0,123.6 116.2,123.9 116.3,124.2 116.4,124.4 116.6,124.7 116.7,124.9 116.9,125.2 117.1,125.4 117.2,125.6 117.4,125.9 117.5,126.1 117.7,126.3 117.9,126.5 118.1,126.7 118.3,127.0 118.5,127.2 118.6,127.4 118.8,127.6 119.0,127.7 119.2,127.9 119.4,128.1 119.6,128.3 119.9,128.5 120.1,128.6 120.3,128.8 120.5,128.9 120.7,129.1 120.9,129.2 121.2,129.4 121.4,129.5 121.6,129.7 121.8,129.8 122.1,129.9 122.3,130.0 122.5,130.1 122.8,130.2 123.0,130.3 123.2,130.4 123.5,130.5 123.7,130.6 123.9,130.7 124.2,130.8 124.4,130.8 124.7,130.9 124.9,131.0 125.1,131.0 125.4,131.1 125.6,131.1 125.9,131.2 126.1,131.2 126.3,131.2 126.6,131.3 126.8,131.3 127.0,131.3 127.3,131.3 127.5,131.3 127.8,131.3 128.0,131.3 128.2,131.3 128.5,131.3 128.7,131.3 128.9,131.3 129.1,131.2 129.4,131.2 129.6,131.2 129.8,131.1 130.0,131.1 130.3,131.0 130.5,131.0 130.7,130.9 130.9,130.9 131.1,130.8 131.3,130.7 131.6,130.7 131.8,130.6 132.0,130.5 132.2,130.4 132.4,130.3 132.6,130.2 132.7,130.2 132.9,130.1 133.1,130.0 133.3,129.9 133.5,129.7 133.7,129.6 133.9,129.5 134.0,129.4 134.2,129.3 134.4,129.2 134.5,129.0 134.7,128.9 134.8,128.8 135.0,128.6 135.2,128.5 135.3,128.4 135.4,128.2 135.6,128.1 135.7,127.9 135.9,127.8 136.0,127.6 136.1,127.5 136.2,127.3 136.4,127.2 136.5,127.0 136.6,126.9 136.7,126.7 136.8,126.5 136.9,126.4 137.0,126.2 137.1,126.1 137.2,125.9 137.3,125.7 137.4,125.6 137.4,125.4 137.5,125.2 137.6,125.0 137.7,124.9 137.7,124.7 137.8,124.5 137.8,124.3 137.9,124.2 137.9,124.0 138.0,123.8 138.0,123.6 138.1,123.5 138.1,123.3 138.1,123.1 138.2,122.9 138.2,122.8 138.2,122.6 138.2,122.4 138.2,122.2 138.3,122.1 138.3,121.9 138.3,121.7 138.3,121.6 138.3,121.4 138.3,121.2 138.2,121.0 138.2,120.9 138.2,120.7 138.2,120.5 138.2,120.4 138.1,120.2 138.1,120.1" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/><polygon points="125.1,47.9 134.0,41.6 135.8,50.4" fill="#1d4ed8"/><circle cx="230" cy="120" r="3" fill="#1d4ed8"/></svg>
+
+a) Vid vilken tidpunkt passerar punkten den negativa reella axeln för första gången, och vilket tal är punkten då? Svara exakt och med tre värdesiffror.<br>b) Hur många hela varv runt origo har punkten gått när dess avstånd till origo har minskat till $0{,}1$?`,
+            delsvar: [
+                { del: 'a', value: 3.14, unit: 's', tol: 0.003, etikett: '$t \\approx$' },
+                { del: 'a', value: -2.13, unit: '', tol: 0.003, etikett: '$z \\approx$' },
+                { del: 'b', value: 2, unit: 'varv', etikett: 'hela varv' },
+            ],
+            solution: `**Insikten:** exponenten har en realdel, så potenslagarna delar upp uttrycket i ett belopp och en vridning:
+
+$$
+z(t) = 4e^{-0{,}2t + it} = 4e^{-0{,}2t} \\cdot e^{it}
+$$
+
+Jämfört med $z = r\\,e^{iv}$ är beloppet $r(t) = 4e^{-0{,}2t}$, ett positivt tal som avtar med tiden, och argumentet är $v = t$. Punkten vrider sig alltså moturs ett varv på $2\\pi$ sekunder medan avståndet till origo krymper. Det är därför banan är en spiral.
+
+**a)** Punkten ligger på den negativa reella axeln när argumentet är $\\pi$ plus hela varv. Första gången är när $t = \\pi$. Då är
+
+$$
+z(\\pi) = 4e^{-0{,}2\\pi} \\cdot e^{i\\pi} = 4e^{-0{,}2\\pi} \\cdot (-1) = -4e^{-0{,}2\\pi} \\approx -2{,}13
+$$
+
+Rimligt: i figuren skär spiralen den negativa reella axeln första gången ungefär halvvägs mellan origo och $-4$.
+
+**Svar:** Efter $t = \\pi \\approx 3{,}14$ s, då punkten är talet $-4e^{-0{,}2\\pi} \\approx -2{,}13$
+
+**b)** Vi söker tiden då beloppet är $0{,}1$:
+
+$$
+4e^{-0{,}2t} = 0{,}1
+$$
+
+Vi dividerar båda leden med $4$:
+
+$$
+e^{-0{,}2t} = 0{,}025
+$$
+
+Vi tar naturliga logaritmen av båda leden:
+
+$$
+-0{,}2t = \\ln 0{,}025
+$$
+
+Vi dividerar båda leden med $-0{,}2$:
+
+$$
+t = \\frac{\\ln 0{,}025}{-0{,}2} = \\frac{\\ln 40}{0{,}2} \\approx 18{,}44
+$$
+
+Ett varv tar $2\\pi$ sekunder, eftersom argumentet är $v = t$. Antalet varv är därför
+
+$$
+\\frac{t}{2\\pi} \\approx \\frac{18{,}44}{2\\pi} \\approx 2{,}94
+$$
+
+Punkten har alltså fullbordat två varv och är nästan klar med det tredje.
+
+**Svar:** 2 hela varv`,
+        },
+        {
+            level: 3,
+            question: `Två elever diskuterar exponentialfunktionen för komplexa tal $z$ och $w$.<br>Ada: ”Om $e^z = e^w$ så måste $z = w$.”<br>Bo: ”Det stämmer inte. Men om $e^z = e^w$ så har $z$ och $w$ i alla fall samma realdel.”<br>a) Avgör, med motivering, vem som har rätt.<br>b) Bestäm alla komplexa tal $z$ som uppfyller $e^z = e^{\\bar{z}}$, där $\\bar{z}$ är konjugatet till $z$.`,
+            solution: `Vi skriver $z = a + bi$ och $w = c + di$, där $a$, $b$, $c$ och $d$ är reella. Med potenslagarna och Eulers formel är
+
+$$
+e^z = e^a \\cdot e^{bi} = e^a(\\cos b + i\\sin b)
+$$
+
+Det är ett tal på polär form med beloppet $e^a$ och argumentet $b$. På samma sätt har $e^w$ beloppet $e^c$ och argumentet $d$.
+
+**a)** Ada påstår att $z = w$ följer. Ett motexempel räcker för att visa att det är fel. Med $z = 0$ och $w = 2\\pi i$ är
+
+$$
+e^0 = 1 \\qquad\\text{och}\\qquad e^{2\\pi i} = \\cos 2\\pi + i\\sin 2\\pi = 1
+$$
+
+så $e^z = e^w$ fast $z \\neq w$. Ada har fel.
+
+Bo påstår att realdelarna är lika. Två lika tal har samma belopp, så om $e^z = e^w$ är
+
+$$
+e^a = e^c
+$$
+
+Den reella exponentialfunktionen är strängt växande, så två olika reella exponenter ger aldrig samma värde. Alltså är $a = c$, och realdelarna är lika. Argumenten $b$ och $d$ behöver däremot bara stämma så när som på hela varv, $d = b + 2\\pi n$, och därför kan imaginärdelarna skilja sig. Bo har rätt.
+
+**Svar:** Bo har rätt, Ada har fel
+
+**b)** Konjugatet är $\\bar{z} = a - bi$, så ekvationen är
+
+$$
+e^{a + bi} = e^{a - bi}
+$$
+
+Realdelarna i exponenterna är redan lika, så det som återstår är att argumenten $b$ och $-b$ ska ge samma riktning. Det gör de när de skiljer sig med hela varv:
+
+$$
+b - (-b) = 2\\pi n \\quad\\Leftrightarrow\\quad 2b = 2\\pi n \\quad\\Leftrightarrow\\quad b = \\pi n, \\quad n \\text{ heltal}
+$$
+
+Realdelen $a$ kan vara vilket reellt tal som helst. Lösningarna är alltså alla tal på de vågräta linjerna $\\operatorname{Im} z = \\pi n$ i talplanet, bland annat hela den reella axeln ($n = 0$).
+
+Kontroll med $z = 1 + \\pi i$: $e^{1 + \\pi i} = e \\cdot (-1) = -e$ och $e^{1 - \\pi i} = e(\\cos \\pi - i\\sin \\pi) = -e$.
+
+**Svar:** $z = a + n\\pi i$, där $a$ är ett godtyckligt reellt tal och $n$ ett heltal`,
+        },
+        {
+            level: 3,
+            question: `Talet $z = e^{a + bi}$ bildas av reella tal $a$ och $b$ som uppfyller $0 \\leq a \\leq \\ln 2$ och $0 \\leq b \\leq \\dfrac{\\pi}{2}$.<br>a) Beskriv det område i det komplexa talplanet som talen $z$ fyller, och bestäm områdets area. Svara exakt.<br>b) Den övre gränsen $\\ln 2$ byts mot ett positivt tal $c$, så att $0 \\leq a \\leq c$. Bestäm $c$ så att området får arean $6\\pi$. Svara exakt.`,
+            delsvar: [
+                { del: 'a', value: 2.3562, unit: '', tol: 0.002, etikett: 'area $\\approx$' },
+                { del: 'b', value: 1.6094, unit: '', tol: 0.002, etikett: '$c \\approx$' },
+            ],
+            solution: `**Insikten:** med potenslagarna och Eulers formel är
+
+$$
+z = e^{a + bi} = e^a \\cdot e^{bi} = e^a(\\cos b + i\\sin b)
+$$
+
+så $z$ står på polär form med beloppet $|z| = e^a$ och argumentet $\\arg z = b$. Villkoret på $a$ bestämmer alltså hur långt från origo talet ligger, och villkoret på $b$ åt vilket håll.
+
+**a)** Den reella exponentialfunktionen är växande, så när $a$ går från $0$ till $\\ln 2$ går beloppet från $e^0 = 1$ till $e^{\\ln 2} = 2$:
+
+$$
+1 \\leq |z| \\leq 2
+$$
+
+Argumentet går från $0$ till $\\dfrac{\\pi}{2}$, alltså från den positiva reella axeln till den positiva imaginära axeln. Talen fyller därför den del av cirkelringen mellan cirklarna med radierna $1$ och $2$ som ligger i första kvadranten:
+
+<svg viewBox="14 20 196 200" width="294" height="300" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Komplexa talplanet. En fjärdedels cirkelring i första kvadranten mellan cirklarna med radie 1 och radie 2 är skuggad."><path d="M110,200 L180,200 A140,140 0 0 0 40,60 L40,130 A70,70 0 0 1 110,200 Z" fill="#1d4ed8" fill-opacity="0.18" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/><line x1="24" y1="200" x2="196" y2="200" stroke="#1f2530" stroke-width="1.2"/><polygon points="204,200 195,196 195,204" fill="#1f2530"/><line x1="40" y1="214" x2="40" y2="34" stroke="#1f2530" stroke-width="1.2"/><polygon points="40,26 36,35 44,35" fill="#1f2530"/><text x="203" y="191" font-size="12" text-anchor="end" fill="#1f2530">Re</text><text x="48" y="36" font-size="12" fill="#1f2530">Im</text><line x1="110" y1="196" x2="110" y2="204" stroke="#1f2530" stroke-width="1.2"/><text x="110" y="217" font-size="12" text-anchor="middle" fill="#1f2530">1</text><line x1="36" y1="130" x2="44" y2="130" stroke="#1f2530" stroke-width="1.2"/><text x="31" y="134" font-size="12" text-anchor="end" fill="#1f2530">1</text><line x1="180" y1="196" x2="180" y2="204" stroke="#1f2530" stroke-width="1.2"/><text x="180" y="217" font-size="12" text-anchor="middle" fill="#1f2530">2</text><line x1="36" y1="60" x2="44" y2="60" stroke="#1f2530" stroke-width="1.2"/><text x="31" y="64" font-size="12" text-anchor="end" fill="#1f2530">2</text></svg>
+
+Arean är en fjärdedel av skillnaden mellan arean av den stora och den lilla cirkelskivan:
+
+$$
+A = \\frac{1}{4}\\left(\\pi \\cdot 2^2 - \\pi \\cdot 1^2\\right) = \\frac{1}{4} \\cdot 3\\pi = \\frac{3\\pi}{4} \\approx 2{,}36
+$$
+
+**Svar:** En fjärdedels cirkelring i första kvadranten med $1 \\leq |z| \\leq 2$. Arean är $\\dfrac{3\\pi}{4}$ areaenheter.
+
+**b)** Nu går beloppet från $e^0 = 1$ till $e^c$, så den yttre cirkeln har radien $e^c$. Arean blir
+
+$$
+A = \\frac{1}{4}\\left(\\pi \\left(e^c\\right)^2 - \\pi \\cdot 1^2\\right) = \\frac{\\pi}{4}\\left(e^{2c} - 1\\right)
+$$
+
+Villkoret $A = 6\\pi$ ger ekvationen
+
+$$
+\\frac{\\pi}{4}\\left(e^{2c} - 1\\right) = 6\\pi
+$$
+
+Vi multiplicerar båda leden med $\\dfrac{4}{\\pi}$:
+
+$$
+e^{2c} - 1 = 24
+$$
+
+Vi adderar $1$ till båda leden:
+
+$$
+e^{2c} = 25
+$$
+
+Vi tar naturliga logaritmen av båda leden:
+
+$$
+2c = \\ln 25
+$$
+
+Vi dividerar båda leden med $2$:
+
+$$
+c = \\frac{\\ln 25}{2} = \\frac{\\ln 5^2}{2} = \\frac{2\\ln 5}{2} = \\ln 5 \\approx 1{,}61
+$$
+
+Rimligt: den yttre radien blir $e^{\\ln 5} = 5$, och en fjärdedel av $\\pi \\cdot 25 - \\pi = 24\\pi$ är $6\\pi$.
+
+**Svar:** $c = \\ln 5$`,
         },
     ],
     // ── Matematik specialisering — kapitel 4 Vektorer ──────────────────

@@ -2659,8 +2659,12 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
     margin-bottom: 6px;
 }
 .lab-block-sampunkt p { margin: 0 0 8px; }
+/* Indraget i em, inte px: rutan storleksanpassas upp till 30–34 px, och ett
+   fast indrag på 18 px kapade då siffrorna i en numrerad lista i
+   vänsterkanten (ma1c-2.4 "Så gör du", påpekat 2026-12-02). */
 .lab-block-sampunkt ul,
-.lab-block-sampunkt ol { margin: 0 0 6px; padding-left: 18px; }
+.lab-block-sampunkt ol { margin: 0 0 6px; padding-left: 1.2em; }
+.lab-block-sampunkt ol { padding-left: 1.6em; }
 .lab-block-sampunkt li { margin-bottom: 4px; }
 .lab-block-sampunkt li:last-child { margin-bottom: 0; }
 .lab-block-sampunkt .katex-display {

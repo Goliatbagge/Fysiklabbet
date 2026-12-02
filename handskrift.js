@@ -24141,10 +24141,293 @@
     y += adv + 1.5 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Tabellvärdet är 9,82 m/s². Vi']],
-      [['hamnade inom en halv procent']],
+      [['avviker mindre än en halv procent']],
       [['från det. Kossan flög rätt!']]
     ]));
     T.underline(T.str('Svar: g≈9,79 m/s^2', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: kulan i tråden (fy2-1.7 Ex 3) ---------------
+   * En kula (0,25 kg) i en 0,80 m lång tråd går runt som konisk pendel
+   * med tråden 35° mot lodlinjen. a) Spännkraften ur jämvikten i höjdled:
+   * F_S · cos α = m · g ger F_S = 2,997… ≈ 3,0 N. b) Farten ur
+   * F_C = F_S · sin α = m · v²/r med r = l · sin α (deluträkning i
+   * klammern): v = 1,776… ≈ 1,8 m/s. Två värdesiffror i alla givna.
+   * Siffrorna är identiska med textlösningen i fy2-1.7.md.
+   * KRAFTFIGUREN (se REGEL KRAFTFIGUR VID VARJE KRAFTEKVATION) ritas
+   * intill varje deluppgift: centripetalkraften först och streckad, sedan
+   * F_S och F_G. Pilarna är SKALENLIGA: F_S = 78 px, och då blir F_G =
+   * 78 · cos 35° = 63,9 px och F_C = 78 · sin 35° = 44,7 px, precis
+   * spännkraftens komposanter. Alla omskrivningar görs med ⟺ (en storhet
+   * löses ut ur en formel), så scenen har inget väggläge. */
+  function layoutKulantraden(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+    var A = 35 * Math.PI / 180;
+
+    /* --- figurens geometri: tak, tråd 35° mot lodlinjen, cirkelbana --- */
+    var fx = 222, fy = 64;                    /* trådens fäste i taket */
+    var KL = 184;                             /* trådens längd i px */
+    var kx = fx + KL * Math.sin(A);           /* kulan (327,5; 214,7) */
+    var ky = fy + KL * Math.cos(A);
+    var erx = kx - fx, ery = 20;              /* cirkelbanans ellips */
+
+    /* --- kraftfiguren i högermarginalen --- */
+    var kfx = 600;
+    var LS = 78, LG = LS * Math.cos(A), LC = LS * Math.sin(A);
+    function kulaK(yk) {
+      T.circle(kfx, yk, 8);
+    }
+    function fcPil(yk) {
+      T.dashArrow([kfx - 8, yk], [kfx - LC, yk], BLUE);
+      T.lbl('F_C', kfx - LC / 2 - T.lblW('F_C') / 2, yk + 26, BLUE);
+    }
+    function fsfgPilar(yk) {
+      T.arrow([kfx, yk], [kfx - LC, yk - LG], BLUE);
+      T.lbl('F_S', kfx - LC - 8 - T.lblW('F_S'), yk - LG + 4, BLUE);
+      T.pause(160);
+      T.dot(kfx, yk, BLUE);
+      T.arrow([kfx, yk], [kfx, yk + LG], BLUE);
+      T.lbl('F_G', kfx + 9, yk + LG - 4, BLUE);
+    }
+
+    /* ---- steg 1: rita det vi vet — tak, tråd, kula, bana ---- */
+    T.tanke(T.figurBubble(258, [
+      [['Ritar taket, tråden och den']],
+      [['vågräta cirkeln som kulan']],
+      [['går runt i.']]
+    ]));
+    T.line([fx - 102, fy], [fx + 108, fy]);   /* taket */
+    T.hatch([fx - 102, fy], [fx + 108, fy], 13, null, 9);
+    T.pause(140);
+    T.dash([fx, fy], [fx, ky + 2]);           /* lodlinjen */
+    T.pause(140);
+    T.line([fx, fy], [kx - 9 * Math.sin(A), ky - 9 * Math.cos(A)]);
+    T.pause(140);
+    (function () {
+      var pts = [];
+      for (var i = 0; i <= 72; i++) {
+        var t = (i / 72) * Math.PI * 2;
+        pts.push([fx + Math.cos(t) * (erx + rnd(-1, 1)),
+                  ky + Math.sin(t) * (ery + rnd(-0.8, 0.8))]);
+      }
+      for (var k = 0; k + 2 < pts.length; k += 4) {
+        acts.push({ kind: 'stroke', pts: pts.slice(k, k + 3) });
+      }
+    })();
+    T.pause(140);
+    T.circle(kx, ky, 9);
+    T.stepEnd();
+
+    /* ---- steg 2: det vi vet i blått ---- */
+    T.tanke(T.figurBubble(262, [
+      [['Skriver in det jag vet: vinkeln']],
+      [['35° mot lodlinjen, trådens längd']],
+      [['och kulans massa.']]
+    ]));
+    (function () {
+      var pts = [];
+      for (var i = 0; i <= 8; i++) {
+        var t = (i / 8) * A;
+        pts.push([fx + Math.sin(t) * 52 + rnd(-0.8, 0.8),
+                  fy + Math.cos(t) * 52 + rnd(-0.8, 0.8)]);
+      }
+      acts.push({ kind: 'stroke', pts: pts, color: BLUE });
+    })();
+    T.lbl('35°', 226, 164, BLUE);
+    T.pause(160);
+    T.lbl('l=0,80 m', 272, 104, BLUE);
+    T.pause(160);
+    T.lbl('m=0,25 kg', kx + 18, ky + 6, BLUE);
+    T.stepEnd();
+
+    /* ---- a) spännkraften ur jämvikten i höjdled ---- */
+    var y = 356;
+    var kyA = y + 46;
+    T.tanke(T.bubble(120, T.bubbleTop(288), bw, [
+      [['a) Kulan går runt mitten av']],
+      [['cirkeln, så centripetalkraften']],
+      [['pekar vågrätt inåt. Ritar den']],
+      [['först, streckad.']]
+    ]));
+    T.str('a) Spännkraften', padL, y, null, 0.62);
+    T.pause(200);
+    kulaK(kyA);
+    T.pause(140);
+    fcPil(kyA);
+    T.stepEnd();
+
+    T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
+      [['Tråden drar snett uppåt och']],
+      [['tyngdkraften nedåt. Resultanten']],
+      [['är vågrät, så i höjdled tar de']],
+      [['ut varandra.']]
+    ]));
+    fsfgPilar(kyA);
+    T.stepEnd();
+
+    y += 2.1 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - 2.1 * F), bw, [
+      [['Spännkraftens lodräta del bär']],
+      [['alltså tyngdkraften. Den är']],
+      [['lika lång som tyngdkraftspilen.']]
+    ]));
+    T.dash([kfx - LC, kyA - LG], [kfx, kyA - LG]);
+    T.dash([kfx, kyA - LG], [kfx, kyA - 9]);
+    T.pause(160);
+    T.str('F_S·cos α=m·g', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    var xx = T.str('⟺F_S=', padL, y);
+    T.fracH('m·g', 'cos α', xx, y);
+    T.stepEnd();
+
+    /* ---- mätvärdesklammern (se REGEL) ---- */
+    y += adv + 1.9 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
+      [['Alla mätvärden i en klammer.']],
+      [['Allt är redan i SI-enheter.']]
+    ]));
+    var klam = valueBracket(acts, ['m=0,25 kg', 'g≈9,82 m/s^2', 'α=35°'],
+                            padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    xx = T.str('F_S=', padL, y);
+    var xe = T.fracH('0,25·9,82', 'cos 35°', xx, y);
+    var xIns = T.str('=2,997... N', xe, y);
+    T.stepEnd();
+
+    T.tanke(T.bubble(140, T.bubbleTop(y + 1.35 * F), bw, [
+      [['Först NU avrundar jag. Alla']],
+      [['givna värden har två värde-']],
+      [['siffror: svaret får två.']]
+    ]));
+    var avrS = '≈3,0 N';
+    if (xIns + T.adv(avrS) < PAPER_W - 34) {
+      T.str(avrS, xIns, y);
+    } else {
+      y += adv + 1.2 * F;
+      T.str(avrS, padL, y);
+    }
+    T.stepEnd();
+
+    /* RIMLIGHETSBEDÖMNING (se REGEL) före svarsraden */
+    y += adv + 1.5 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Lite mer än kulans tyngd, 2,5 N.']],
+      [['Tråden bär tyngden och drar']],
+      [['dessutom kulan inåt. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 3,0 N', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) farten ur den vågräta komposanten ---- */
+    y += adv + 2.4 * F;
+    var kyB = y + 46;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['b) Farten finns i centripetal-']],
+      [['kraften. Ritar kraftfiguren igen,']],
+      [['centripetalkraften först.']]
+    ]));
+    T.str('b) Kulans fart', padL, y, null, 0.62);
+    T.pause(200);
+    kulaK(kyB);
+    T.pause(140);
+    fcPil(kyB);
+    T.stepEnd();
+
+    T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
+      [['Tyngdkraften är lodrät och kan']],
+      [['inte dra inåt. Hela centripetal-']],
+      [['kraften är spännkraftens']],
+      [['vågräta del.']]
+    ]));
+    fsfgPilar(kyB);
+    T.pause(160);
+    T.dash([kfx - LC, kyB - LG], [kfx - LC, kyB - 6]);
+    T.stepEnd();
+
+    y += 2.1 * F;
+    T.str('F_C=F_S·sin α', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Centripetalkraften är också']],
+      [['m · v²/r. Då kan jag lösa ut ', 0], ['v', 1], ['.', 0]]
+    ]));
+    xx = T.fracH('m·v^2', 'r', padL, y);
+    T.str('=F_S·sin α', xx + 0.1 * F, y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    xx = T.str('⟺v^2=', padL, y);
+    T.fracH('F_S·sin α·r', 'm', xx, y);
+    T.stepEnd();
+
+    y += adv + 2.6 * F;
+    xx = T.str('⟺v=', padL, y);
+    var fw = Math.max(T.adv('F_S·sin α·r'), T.adv('m')) + 0.3 * F;
+    var xs = rootSign(acts, xx, y, fw, F,
+                      { yTop: y - 1.55 * F, yBot: y + 1.3 * F });
+    T.fracH('F_S·sin α·r', 'm', xs, y);
+    T.stepEnd();
+
+    /* ---- mätvärdesklammern med radien som deluträkning ---- */
+    y += adv + 2.0 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.4), bw, [
+      [['Radien är inte trådens längd.']],
+      [['Tråden, lodlinjen och radien']],
+      [['bildar en rätvinklig triangel,']],
+      [['så ', 0], ['r', 1], [' = ', 0], ['l', 1], [' · sin α.', 0]]
+    ]));
+    klam = valueBracket(acts, [
+      'F_S=2,997... N',
+      'α=35°',
+      'r=0,80·sin 35°=0,4588... m',
+      'm=0,25 kg'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.2 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Sätter in med alla decimaler.']],
+      [['Jag avrundar inte i mellanled.']]
+    ]));
+    xx = T.str('v=', padL, y);
+    var num = '2,997...·sin 35°·0,4588...';
+    fw = Math.max(T.adv(num), T.adv('0,25')) + 0.3 * F;
+    xs = rootSign(acts, xx, y, fw, F,
+                  { yTop: y - 1.55 * F, yBot: y + 1.3 * F });
+    T.fracH(num, '0,25', xs, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv, 0.6), bw, [
+      [['Först NU avrundar jag till två']],
+      [['värdesiffror.']]
+    ]));
+    T.str('=1,776... m/s≈1,8 m/s', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Ett varv är 2π · 0,46 ≈ 2,9 m och']],
+      [['tar cirka 1,6 s. Knappt 2 m/s']],
+      [['är rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 1,8 m/s', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -68752,6 +69035,7 @@
                    vertikalcirkel: layoutVertikalcirkel,
                    slanggunga: layoutSlanggunga,
                    flygandekossan: layoutFlygandekossan,
+                   kulantraden: layoutKulantraden,
                    kastboll: layoutKastboll, kasthojd: layoutKasthojd,
                    bordkula: layoutBordkula,
                    stegtva: layoutStegtva, stegluft: layoutStegluft,

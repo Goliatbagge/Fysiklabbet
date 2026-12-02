@@ -5830,14 +5830,14 @@ window.EXITTICKETS = {
     question: 'Vad representerar vinkeln α i formeln för konisk pendel?',
     choices: [
       'Vinkeln mellan tråden och den horisontella cirkelbanan',
-      'Utslagsvinkeln mellan tråden och vertikalplanet (den lodräta linjen genom upphängningspunkten)',
+      'Utslagsvinkeln mellan tråden och lodlinjen genom upphängningspunkten',
       'Vinkeln mellan tyngdkraften och spännkraften',
       'Vinkeln som cirkelbanan sveper på en sekund',
     ],
     correct: 1,
     why: [
-      'α mäts inte mot den horisontella banan, utan mot den lodräta (vertikala) linjen från upphängningspunkten.',
-      'Enligt genomgången är α utslagsvinkeln mot vertikalplanet — vinkeln mellan tråden och den lodräta linjen.',
+      'Vinkeln $\\alpha$ mäts inte mot den vågräta banan, utan mot lodlinjen genom upphängningspunkten.',
+      'Utslagsvinkeln $\\alpha$ är vinkeln mellan tråden och lodlinjen genom upphängningspunkten.',
       'Tyngdkraften pekar rakt nedåt och spännkraften längs tråden upp mot upphängningspunkten, så vinkeln mellan dem är $180^\\circ - \\alpha$, inte α. Utslagsvinkeln α mäts mellan tråden och den lodräta linjen.',
       'Det beskrivna är snarare relaterat till vinkelhastigheten, inte till utslagsvinkeln α.',
     ],

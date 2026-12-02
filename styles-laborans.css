@@ -2534,6 +2534,56 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
 .lab-block-sammanfattning > .lab-minisim { grid-column: 1 / -1; margin: 0; }
 .lab-block-sammanfattning:has(> .lab-minisim) { grid-auto-flow: row dense; }
 
+/* placering: sida (minisim.js sätter .ms-sida och ritar en hög scen): i
+   presentationsläget och bildspelet står scenen i en hög kolumn till höger
+   om korten i stället för som en remsa över hela bredden (sam-disposition.js
+   sätter .sam-sida). Remsan lämnade tomma ytor på var sida om scenen och
+   tryckte ihop korten till liten text (påpekat 2026-12-02, fy2-2.5). I
+   teorivyn är spalten för smal för en sidokolumn; där står den höga scenen
+   som en vanlig remsa. */
+.lab-block-sammanfattning > .lab-minisim.ms-sida:not(.sam-sida) .ms-sa-scen { max-height: 16em; max-width: 340px; }
+.lab-block-sammanfattning > .lab-minisim.sam-sida { grid-column: -2 / -1; display: flex; }
+.lab-block-sammanfattning > .lab-minisim.sam-sida > .ms-sa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3em;
+    width: min-content;
+    flex: 1 1 auto;
+}
+.lab-block-sammanfattning > .lab-minisim.sam-sida .ms-sa-scen {
+    height: var(--sam-media-h, 18em);
+    width: auto;
+    max-width: none;
+    max-height: none;
+}
+/* .sam-ruta (sätts av sam-disposition.js i presentationsläget och bildspelet):
+   en animering eller figur tar två kolumner bredvid de sista korten i stället
+   för en remsa. Scenen fyller sin yta på höjden (--sam-media-h). */
+.lab-block-sammanfattning > .lab-minisim.sam-ruta { display: flex; }
+.lab-block-sammanfattning > .lab-minisim.sam-ruta > .ms-sa {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.lab-block-sammanfattning > .lab-minisim.sam-ruta .ms-sa-scen {
+    height: var(--sam-media-h, 8.5em);
+    width: auto;
+    max-width: 100%;
+    max-height: none;
+}
+.lab-block-sammanfattning > .lab-block-figur.sam-ruta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.lab-block-sammanfattning > .lab-block-figur.sam-ruta svg {
+    height: var(--sam-media-h, 11em);
+    max-width: 100%;
+}
+
 /* Figurer i sammanfattningen (::: figur direkt i rutan eller i ett kort).
    Höjden sätts i em så att figuren växer och krymper med texten när
    fitSammanfattning/sammanfattningar.html storleksanpassar rutan; en fast

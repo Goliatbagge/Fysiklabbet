@@ -1606,6 +1606,21 @@ sammanfattning (två bara när det är uppenbart bäst).
   värda att minnas".
 - Kör `verify-sammanfattning.js` efteråt: en figur som tvingar ned texten
   under ungefär 13 px görs lägre, flyttas in i ett kort eller stryks.
+- **En smal scen får inte bli en remsa med tomma ytor** (användarkrav
+  2026-12-02, "Plan matematisk pendel" i `fy2-2.5`: pendlarna tog hela
+  bredden, och korten över och under trycktes ihop till liten text). Är
+  scenen smalare än remsan, skriv `placering: sida` i `::: minisim`: då
+  ritar animeringen sin höga variant, och i presentationsläget och
+  bildspelet står den i en smal, hög kolumn till höger om korten. Höga
+  varianter finns för `svangning` (pendel), `cirkelbana`, `energistaplar`,
+  `halvering` och `kastbana`; en ny sammanfattningsanimering som är smal
+  ska få en (läs `cfg.placering` i byggaren). En bred scen behåller
+  remsan, men när det finns minst fyra kort prövar `sam-disposition.js`
+  också att lägga scenen eller figuren i två kolumner bredvid de sista
+  korten, och väljer det läget när texten blir större (eller lika stor och
+  remsan lämnar en tom plats i sista raden). Dispositionen bor i
+  `sam-disposition.js`, som delas av `katalog.html` och
+  `sammanfattningar.html`. Granska sliden i skärmdump, inte bara siffran.
 
 ### Före commit
 

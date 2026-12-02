@@ -354,6 +354,7 @@ body.laborans { overflow: hidden; }
 
 <script>document.write('<scr' + 'ipt src="data/katalog.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
 <script>document.write('<scr' + 'ipt src="data/teori/bundle.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+<script>document.write('<scr' + 'ipt src="sam-disposition.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
 <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -558,6 +559,7 @@ body.laborans { overflow: hidden; }
         el.style.gridTemplateRows = '';
         el.style.gridAutoRows = '';
         el.style.height = '';
+        if (window.SAM_DISPOSITION) window.SAM_DISPOSITION.rensa(el);
         if (!helsida()) return;
         const kortlista = el.querySelectorAll(':scope > .lab-block-sampunkt');
         if (kortlista.length) el.style.gridTemplateColumns = 'repeat(' + (SAM_KOLUMNER[kortlista.length] || 4) + ', minmax(0, 1fr))';
@@ -567,17 +569,25 @@ body.laborans { overflow: hidden; }
         // kortets högerkant (de Moivres formel i ma4-4.8).
         const forStor = () => el.getBoundingClientRect().height > maxH ||
             [...kortlista].some(k => k.scrollWidth > k.clientWidth + 1);
-        let size = 17;
-        el.style.fontSize = size + 'px';
-        while (size > SAM_MIN && forStor()) {
-            size -= 0.5;
+        const storlek = () => {
+            let size = parseFloat(el.style.fontSize) || 17;
             el.style.fontSize = size + 'px';
-        }
-        while (size < SAM_MAX) {
-            el.style.fontSize = (size + 0.5) + 'px';
-            if (forStor()) { el.style.fontSize = size + 'px'; break; }
-            size += 0.5;
-        }
+            while (size > SAM_MIN && forStor()) {
+                size -= 0.5;
+                el.style.fontSize = size + 'px';
+            }
+            while (size < SAM_MAX) {
+                el.style.fontSize = (size + 0.5) + 'px';
+                if (forStor()) { el.style.fontSize = size + 'px'; break; }
+                size += 0.5;
+            }
+            return size;
+        };
+        // En animering eller figur direkt i rutan kan stå i en sidokolumn
+        // eller bredvid de sista korten (sam-disposition.js väljer).
+        const size = window.SAM_DISPOSITION
+            ? window.SAM_DISPOSITION.anpassa(el, kortlista.length, maxH, storlek)
+            : storlek();
         // Slår texten i taket med yta kvar fördelas luften i korten i
         // stället för att samlas som ett tomt band i underkant.
         if (size >= SAM_MAX && el.getBoundingClientRect().height < maxH) {

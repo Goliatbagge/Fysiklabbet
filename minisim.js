@@ -13332,10 +13332,15 @@
         }
 
         if (visa !== 'fjader') {
-            var PW = 440, PH = 186, TK = 1.1, L1 = 40, L2 = 160, ALFA = 17 * Math.PI / 180, X1 = 178, X2 = 268, tp = 0, VARV = 4 * 2 * TK;
-            var pbas = saFaste(140, 312, 12) +
+            // Hög variant (placering: sida): pendlarna bredvid varandra med
+            // texten under respektive kula i stället för i en kolumn till vänster.
+            var HOG = cfg.placering === 'sida';
+            var PW = HOG ? 216 : 440, PH = HOG ? 312 : 186, TK = 1.1, L1 = HOG ? 60 : 40, L2 = 4 * L1,
+                ALFA = (HOG ? 14 : 17) * Math.PI / 180, X1 = HOG ? 55 : 178, X2 = HOG ? 140 : 268, tp = 0, VARV = 4 * 2 * TK;
+            var pbas = (HOG ? saFaste(18, 198, 12) : saFaste(140, 312, 12)) +
                 saText(X1 - 16, 12 + L1 / 2 + 4, saI('l'), { a: 'end' }) +
-                saText(X2 + 34, 12 + L2 / 2 + 4, '4' + saI('l'), { a: 'start' });
+                (HOG ? saText(X2 + 40, 12 + L2 / 2 + 4, '4' + saI('l'), { a: 'start' })
+                     : saText(X2 + 34, 12 + L2 / 2 + 4, '4' + saI('l'), { a: 'start' }));
             paneler.push({
                 rubrik: 'Matematisk pendel', w: PW, h: PH, bas: pbas,
                 alt: 'Tva pendlar slapps samtidigt. Den ena ar fyra ganger sa lang som den andra och hinner bara en svangning medan den korta hinner tva.',
@@ -13350,6 +13355,14 @@
                         '<circle cx="' + saR(bx) + '" cy="' + saR(by) + '" r="8" fill="' + farg + '" stroke="#3a2a14" stroke-width="1.2"/>';
                 }
                 function antal(T2) { var n = Math.floor(tp / T2 + 1e-6); return n + (n === 1 ? ' svängning' : ' svängningar'); }
+                if (HOG) {
+                    var y1 = 12 + L1 + 8, y2 = 12 + L2 + 8;
+                    return pendel(X1, L1, TK, '#c98a3a') + pendel(X2, L2, 2 * TK, '#5b7ea6') +
+                        saText(X1, y1 + 26, 'Kort pendel', { s: 16, w: 600 }) +
+                        saText(X1, y1 + 46, antal(TK), { s: 16 }) +
+                        saText(X2, y2 + 24, 'Lång pendel', { s: 16, w: 600 }) +
+                        saText(X2, y2 + 44, antal(2 * TK), { s: 16 });
+                }
                 return pendel(X1, L1, TK, '#c98a3a') + pendel(X2, L2, 2 * TK, '#5b7ea6') +
                     saText(20, 82, 'Kort pendel', { a: 'start', s: 16, w: 600 }) +
                     saText(20, 102, antal(TK), { a: 'start', s: 16 }) +
@@ -13368,11 +13381,14 @@
     // v_x är lika lång hela vägen, v_y krymper, är 0 i högsta punkten och
     // växer sedan nedåt. Prickarna sätts ut med lika långa tidsintervall och
     // hamnar därför lika långt isär i x-led.
-    function buildKastbana(node) {
-        var W = 460, H = 206, MARK = 186, X0 = 40, VX = 110, VY = 150, G = 100, TF = 2 * VY / G, SK = 0.27,
+    function buildKastbana(node, cfg) {
+        // Hög variant (placering: sida): ett brantare kast i en smalare scen.
+        var HOG = !!cfg && cfg.placering === 'sida';
+        var W = HOG ? 310 : 460, H = HOG ? 252 : 206, MARK = HOG ? 234 : 186, X0 = HOG ? 38 : 40,
+            VX = HOG ? 58 : 110, VY = HOG ? 190 : 150, G = 100, TF = 2 * VY / G, SK = HOG ? 0.36 : 0.27,
             DT = TF / 8, R = 7, VILA = 1.3, t = 0;
-        var bas = saLinje(14, MARK, 446, MARK, SA_INK, 2);
-        for (var x = 20; x < 446; x += 12) bas += saLinje(x, MARK + 1, x - 6, MARK + 7, SA_GRA, 1);
+        var bas = saLinje(14, MARK, W - 14, MARK, SA_INK, 2);
+        for (var x = 20; x < W - 14; x += 12) bas += saLinje(x, MARK + 1, x - 6, MARK + 7, SA_GRA, 1);
         saKort(node, [{
             w: W, h: H, bas: bas,
             alt: 'En boll kastas snett uppat. Den vagrata hastighetskomposanten ar lika stor hela vagen, den lodrata minskar, ar noll i hogsta punkten och vaxer sedan nedat.',
@@ -13414,12 +13430,15 @@
     // tangentiell och centripetalkraften F_C (streckad, eftersom den är en
     // resultant) pekar in mot medelpunkten. Efter två varv släpps snöret och
     // kulan fortsätter rakt fram längs tangenten, inte radiellt utåt.
-    function buildCirkelbana(node) {
-        var W = 460, H = 200, CX = 150, CY = 98, R = 70, RB = 8, T = 2.4, OM = 2 * Math.PI / T,
-            SLAPP = 2 * T, VILA = 0.6, V = OM * R, SKV = 0.27, LF = 38, t = 0;
+    function buildCirkelbana(node, cfg) {
+        // Hög variant (placering: sida): snöret släpps i cirkelns vänstra
+        // punkt, där hastigheten pekar nedåt, så att kulan fortsätter rakt ned.
+        var HOG = !!cfg && cfg.placering === 'sida';
+        var W = HOG ? 236 : 460, H = HOG ? 372 : 200, CX = HOG ? 128 : 150, CY = HOG ? 106 : 98, R = 70, RB = 8, T = 2.4, OM = 2 * Math.PI / T,
+            SLAPP = (HOG ? 1.75 : 2) * T, VILA = 0.6, V = OM * R, SKV = 0.27, LF = 38, t = 0;
         var bas = '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="' + SA_LJUS + '" stroke-width="1.4" stroke-dasharray="5 4"/>' +
             '<circle cx="' + CX + '" cy="' + CY + '" r="3.5" fill="' + SA_INK + '"/>';
-        var slut = (W + 20 - CX) / V + SLAPP;
+        var slut = (HOG ? (H + 20 - CY) : (W + 20 - CX)) / V + SLAPP;
         saKort(node, [{
             w: W, h: H, bas: bas,
             alt: 'En kula i ett snore snurrar i en cirkel. Hastigheten pekar langs tangenten och centripetalkraften in mot medelpunkten. Nar snoret slapps fortsatter kulan rakt fram langs tangenten.',
@@ -13436,6 +13455,10 @@
                 s += saLinje(CX, CY, bx, by, '#5b6470', 1.4);
                 s += saPil(bx, by, bx + ix * LF, by + iy * LF, SA_ROD, 2.6, '6 4') +
                     saText(bx + ix * LF * 0.55 + iy * 13, by + iy * LF * 0.55 - ix * 13 + 5, saI('F') + saSub('C'), { c: SA_ROD });
+            } else if (HOG) {
+                bx = CX - R; by = CY + V * (t - SLAPP); ux = 0; uy = 1;
+                s += saLinje(CX - R, CY, CX - R, H, SA_LJUS, 1.2, '3 4');
+                s += saText(CX - R + 16, H - 14, 'Snöret släppt', { a: 'start', s: 16, c: SA_GRA });
             } else {
                 bx = CX + V * (t - SLAPP); by = CY + R; ux = 1; uy = 0;
                 s += saLinje(CX, CY + R, W, CY + R, SA_LJUS, 1.2, '3 4');
@@ -13495,18 +13518,20 @@
     // fy1-4.4 och fy1-4.S: en kula rullar fram och tillbaka i en ränna utan
     // friktion. Staplarna visar lägesenergin, rörelseenergin och deras summa,
     // den mekaniska energin, som står still.
-    function buildEnergistaplar(node) {
-        var W = 460, H = 196, XC = 150, YB = 168, HALV = 112, K = 124 / (HALV * HALV), AMPX = 100, T = 3.2,
-            RB = 9, BAS = 168, BMAX = 132, t = 0;
+    function buildEnergistaplar(node, cfg) {
+        // Hög variant (placering: sida): staplarna under rännan i stället för bredvid.
+        var HOG = !!cfg && cfg.placering === 'sida';
+        var W = HOG ? 300 : 460, H = HOG ? 356 : 196, XC = 150, YB = 168, HALV = 112, K = 124 / (HALV * HALV), AMPX = 100, T = 3.2,
+            RB = 9, BAS = HOG ? 326 : 168, BMAX = 132, BX = HOG ? 92 : 312, t = 0;
         function yr(x) { return YB - K * (x - XC) * (x - XC); }
         var hMax = YB - yr(XC + AMPX);
         var ranna = [];
         for (var x = XC - HALV; x <= XC + HALV + 1e-9; x += 3) ranna.push([x, yr(x)]);
         var bas = saPoly(ranna, SA_INK, 3) +
             saLinje(24, YB, 280, YB, SA_GRA, 1, '5 4') + saText(24, YB + 18, 'Nollnivå', { a: 'start', s: 15, c: SA_GRA }) +
-            saLinje(300, BAS, 446, BAS, SA_INK, 1.6);
+            saLinje(BX - 12, BAS, BX + 134, BAS, SA_INK, 1.6);
         var namn = [[saI('E') + saSub('p'), '#5b7ea6'], [saI('E') + saSub('k'), SA_ORANGE], [saI('E') + saSub('m'), '#3d4450']];
-        namn.forEach(function (n, i) { bas += saText(326 + i * 48, BAS + 20, n[0], { c: n[1] }); });
+        namn.forEach(function (n, i) { bas += saText(BX + 14 + i * 48, BAS + 20, n[0], { c: n[1] }); });
         saKort(node, [{
             w: W, h: H, bas: bas,
             alt: 'En kula rullar fram och tillbaka i en ranna. Staplar visar lagesenergin, rorelseenergin och den mekaniska energin. Summan ar hela tiden lika stor.',
@@ -13520,7 +13545,7 @@
             s += '<circle cx="' + saR(cx) + '" cy="' + saR(cy) + '" r="' + RB + '" fill="' + SA_ORANGE + '" stroke="#9c3a06" stroke-width="1.3"/>';
             [ep, ek, 1].forEach(function (v, i) {
                 var h = Math.max(0, v) * BMAX;
-                s += '<rect x="' + (312 + i * 48) + '" y="' + saR(BAS - h) + '" width="28" height="' + saR(h) + '" fill="' + namn[i][1] + '"/>';
+                s += '<rect x="' + (BX + i * 48) + '" y="' + saR(BAS - h) + '" width="28" height="' + saR(h) + '" fill="' + namn[i][1] + '"/>';
             });
             return s;
         });
@@ -13531,16 +13556,20 @@
     // slumpad tidpunkt. Grafen visar antalet kvar, och de streckade linjerna
     // markerar hälften, en fjärdedel och en åttondel efter en, två och tre
     // halveringstider.
-    function buildHalvering(node) {
-        var W = 460, H = 206, N0 = 100, TH = 1.7, TSLUT = 4 * TH, VILA = 1.6, GX = 252, GX1 = 446, GY = 176,
+    function buildHalvering(node, cfg) {
+        // Hög variant (placering: sida): kärnorna överst och grafen under.
+        var HOG = !!cfg && cfg.placering === 'sida';
+        var W = HOG ? 262 : 460, H = HOG ? 418 : 206, N0 = 100, TH = 1.7, TSLUT = 4 * TH, VILA = 1.6,
+            GX = HOG ? 44 : 252, GX1 = HOG ? 252 : 446, GY = HOG ? 392 : 176, GT = HOG ? 226 : 12,
+            PX = HOG ? 42 : 22, PY = HOG ? 16 : 22,
             SY = 1.45, SX = (GX1 - 16 - GX) / TSLUT, t = 0, tider = [];
         function slumpa() {
             tider = [];
             for (var i = 0; i < N0; i++) tider.push(-TH / Math.LN2 * Math.log(1 - Math.random()));
         }
         slumpa();
-        var bas = saPil(GX, GY + 4, GX, 12, SA_INK, 1.5) + saPil(GX - 4, GY, GX1, GY, SA_INK, 1.5) +
-            saText(GX + 9, 20, saI('N'), { a: 'start' }) + saText(GX1 - 2, GY - 8, saI('t'), { a: 'end' });
+        var bas = saPil(GX, GY + 4, GX, GT, SA_INK, 1.5) + saPil(GX - 4, GY, GX1, GY, SA_INK, 1.5) +
+            saText(GX + 9, GT + 8, saI('N'), { a: 'start' }) + saText(GX1 - 2, GY - 8, saI('t'), { a: 'end' });
         for (var k = 1; k <= 3; k++) {
             var xk = GX + k * TH * SX, yk = GY - SY * N0 / Math.pow(2, k);
             bas += saLinje(GX, yk, xk, yk, SA_GRA, 1, '3 3') + saLinje(xk, yk, xk, GY, SA_GRA, 1, '3 3') +
@@ -13558,7 +13587,7 @@
             if (t > TSLUT + VILA) { t = 0; slumpa(); }
             var tt = Math.min(t, TSLUT), s = '', kvar = 0;
             for (var i = 0; i < N0; i++) {
-                var x = 22 + (i % 10) * 20, y = 22 + Math.floor(i / 10) * 17.5, ti = tider[i];
+                var x = PX + (i % 10) * 20, y = PY + Math.floor(i / 10) * 17.5, ti = tider[i];
                 if (ti > tt) { kvar++; s += '<circle cx="' + x + '" cy="' + saR(y) + '" r="6.5" fill="' + SA_ORANGE + '" stroke="#9c3a06" stroke-width="1"/>'; }
                 else {
                     s += '<circle cx="' + x + '" cy="' + saR(y) + '" r="4" fill="#cdd3da"/>';
@@ -13573,7 +13602,8 @@
             }
             pts.push([GX + tt * SX, GY - SY * n]);
             s += saPoly(pts, SA_BLA, 2);
-            s += saText(GX1, 34, 'Kvar: ' + kvar, { a: 'end', s: 16, w: 600 });
+            s += HOG ? saText(W / 2, 205, 'Kvar: ' + kvar, { s: 16, w: 600 })
+                     : saText(GX1, 34, 'Kvar: ' + kvar, { a: 'end', s: 16, w: 600 });
             return s;
         });
     }
@@ -18809,6 +18839,13 @@
             var cfg = parseConfig(decodeSrc(node.getAttribute('data-minisim-src')));
             var build = cfg.typ && TYPES[cfg.typ];
             if (!build) { node.textContent = 'Okänd minisimulering.'; continue; }
+            // placering: sida (bara i ::: sammanfattning): animeringen står i en
+            // smal, hög kolumn till höger om korten i stället för som en remsa
+            // över hela bredden, och byggaren ritar sin höga variant. Remsan
+            // lämnade stora tomma ytor på var sida om en smal scen och tryckte
+            // ihop korten (påpekat 2026-12-02, fy2-2.5). Dispositionen sköts av
+            // sam-disposition.js. I teorivyn står den höga scenen som remsa.
+            if (cfg.placering === 'sida') node.classList.add('ms-sida');
             try { build(node, cfg); }
             catch (e) { node.textContent = 'Kunde inte bygga minisimuleringen.'; }
         }

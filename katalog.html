@@ -39,6 +39,7 @@
     <script>document.write('<scr' + 'ipt src="graf.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="minisim.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="sam-disposition.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="kanonisk.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -1896,21 +1897,8 @@
             return overlay.clientHeight * (1 - PRES_SAM_TOPP) - barH - 10;
         }
 
-        function fitSammanfattning(el, overlay) {
-            el.style.fontSize = '';
-            el.style.gridTemplateColumns = '';
-            el.style.gridTemplateRows = '';
-            el.style.gridAutoRows = '';
-            el.style.height = '';
-            if (window.innerWidth < 900 || window.innerHeight > window.innerWidth) return;
-
-            const kort = el.querySelectorAll(':scope > .lab-block-sampunkt').length;
-            if (kort) {
-                el.style.gridTemplateColumns =
-                    'repeat(' + (SAM_KOLUMNER[kort] || 4) + ', minmax(0, 1fr))';
-            }
-
-            const maxH = samSlideMaxH(overlay);
+        // Teckenstorleken som får rutan att fylla maxH, med kolumnerna låsta.
+        function samStorlek(el, maxH) {
             let size = parseFloat(getComputedStyle(el).fontSize) || 17;
             // Krymp tills rutan ryms …
             while (size > PRES_SAM_MIN && el.getBoundingClientRect().height > maxH) {
@@ -1918,7 +1906,7 @@
                 el.style.fontSize = size + 'px';
             }
             // … och väx sedan så länge nästa steg fortfarande ryms. Höjden växer
-            // monotont med teckenstorleken (kolumnantalet är låst ovan), så det
+            // monotont med teckenstorleken (kolumnantalet är låst), så det
             // första steg som spräcker ytan är också det sista vi behöver pröva.
             while (size < PRES_SAM_MAX) {
                 el.style.fontSize = (size + 0.5) + 'px';
@@ -1928,6 +1916,31 @@
                 }
                 size += 0.5;
             }
+            return size;
+        }
+
+        function fitSammanfattning(el, overlay) {
+            el.style.fontSize = '';
+            el.style.gridTemplateColumns = '';
+            el.style.gridTemplateRows = '';
+            el.style.gridAutoRows = '';
+            el.style.height = '';
+            if (window.SAM_DISPOSITION) window.SAM_DISPOSITION.rensa(el);
+            if (window.innerWidth < 900 || window.innerHeight > window.innerWidth) return;
+
+            const kort = el.querySelectorAll(':scope > .lab-block-sampunkt').length;
+            if (kort) {
+                el.style.gridTemplateColumns =
+                    'repeat(' + (SAM_KOLUMNER[kort] || 4) + ', minmax(0, 1fr))';
+            }
+
+            const maxH = samSlideMaxH(overlay);
+            // En animering eller figur direkt i rutan kan stå i en sidokolumn
+            // eller bredvid de sista korten i stället för som en remsa över
+            // hela bredden (sam-disposition.js väljer).
+            const size = window.SAM_DISPOSITION
+                ? window.SAM_DISPOSITION.anpassa(el, kort, maxH, samStorlek)
+                : samStorlek(el, maxH);
             // Ett kort avsnitt kan slå i takstorleken med yta kvar. Texten får
             // då inte bli större, men luften ska ändå fördelas jämnt i stället
             // för att samlas som ett tomt band i underkant: raderna sträcks ut

@@ -3060,7 +3060,7 @@ $$ v_\\mathrm{m} = \\frac{s_\\mathrm{tot}}{t_\\mathrm{tot}} = \\frac{110}{1{,}30
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En person springer 100 m på en löparbana i 5,0 m/s. När hon vänder och springer tillbaka samma 100 m är hon tröttare och har medelfarten 4,0 m/s. Vilken är medelfarten under hela sträckan (fram och tillbaka)? Ange svaret i m/s.
 
 *Tips: Det är frestande att svara $(5{,}0 + 4{,}0)/2 = 4{,}5$ m/s. Tänk efter om det är rätt!*`,
@@ -3723,7 +3723,7 @@ Rimlighet: vid låg fart tar varje kilometer lång tid, så där finns mest tid 
 **Svar:** Observation → hypotes → hypotesprövning → lagar och teorier.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En vän säger: *"Evolutionsteorin är ju 'bara en teori', det är inte säkert att den stämmer."* Vad är problemet med det påståendet ur ett naturvetenskapligt perspektiv?`,
             choices: [
                 `Ordet "teori" används i vardagstal om osäkra gissningar, men i naturvetenskaplig mening är en teori ett väl belagt system av lagar som testats många gånger.`,
@@ -3742,7 +3742,7 @@ Att kalla evolutionsteorin "bara en teori" är därför ett missförstånd av va
 **Svar:** Alternativ A. Vännen blandar ihop vardagligt och naturvetenskapligt språkbruk.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Varför använder fysiker ofta **modeller** (till exempel en punktmassa, en perfekt kula eller en ideal gas) istället för att räkna på verkligheten exakt?`,
             choices: [
                 `För att fysiker tycker att modeller är roligare än verkligheten.`,
@@ -4273,6 +4273,68 @@ $$
 Den verkliga periodtiden ligger alltså mellan $1{,}43\\ \\mathrm{s}$ och $1{,}47\\ \\mathrm{s}$. Hypotes 2, $T = 1{,}46\\ \\mathrm{s}$, ligger inom intervallet. Hypotes 1, $T = 1{,}40\\ \\mathrm{s}$, ligger utanför och motbevisas av mätningen.
 
 **Svar:** Hypotes 2 stöds. Hypotes 1 motbevisas.`,
+        },
+        {
+            level: 2,
+            question: `Nora vill pröva hypotesen *salt får is att smälta snabbare*. Hon lägger en stor isbit utan salt på fönsterbänken vid ett öppet fönster och en liten isbit med salt på en tallrik intill elementet. Den saltade isbiten smälter först, och Nora drar slutsatsen att hypotesen stämmer.<br>a) Förklara varför försöket inte kan avgöra om hypotesen stämmer. Ange två brister.<br>b) Beskriv hur försöket ska göras i stället. Ange vad som ska ändras, vad som ska mätas och vad som ska hållas lika.`,
+            solution: `**a)** I ett försök som prövar en hypotes får bara en sak skilja mellan de två fallen: den sak som hypotesen handlar om, här saltet. I Noras försök skiljer sig tre saker åt samtidigt.
+
+- **Storleken:** den saltade isbiten är mindre, och en liten isbit smälter fortare än en stor även utan salt.
+- **Platsen:** den saltade isbiten ligger vid det varma elementet, och den osaltade vid det kalla fönstret. Värmen från elementet får isen att smälta fortare även utan salt.
+
+Den saltade isbiten hade alltså kunnat smälta först även om saltet inte gör någon skillnad alls. Försöket kan därför inte visa att det är saltet som gör skillnaden.
+
+**Svar:** Isbitarna är olika stora och ligger på platser med olika temperatur. Båda sakerna kan förklara att den saltade isbiten smälte först.
+
+**b)** Bara saltet ska skilja mellan de två isbitarna.
+
+- **Det som ändras:** salt eller inget salt. Strö till exempel en tesked salt över den ena isbiten.
+- **Det som mäts:** tiden tills varje isbit har smält helt, med ett stoppur.
+- **Det som hålls lika:** isbitarnas storlek (gärna från samma isbitsform), platsen och därmed temperaturen runt dem, och underlaget, till exempel två likadana tallrikar bredvid varandra på samma bord.
+
+Försöket upprepas några gånger. Smälter den saltade isbiten tydligt fortare varje gång stöds hypotesen. Blir tiderna lika stöds den inte.
+
+**Svar:** Lägg två lika stora isbitar på likadana tallrikar på samma plats, strö salt på den ena, mät tiden tills varje isbit har smält och upprepa försöket.`,
+        },
+        {
+            level: 2,
+            question: `Elias häller hett vatten i en kopp och läser av temperaturen $T$ varje minut.
+
+| $t$ (min) | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| $T$ (°C) | 80 | 72 | 65 | 59 | 54 | 50 |
+
+Han har hypotesen att temperaturen sjunker lika mycket varje minut.<br>a) Stöder mätningarna hypotesen? Motivera med hjälp av tabellen.<br>b) Elias använder modellen att temperaturen sjunker $8\\ \\mathrm{°C}$ varje minut, som under den första minuten. Hur mycket skiljer sig modellens temperatur från den uppmätta efter $5$ minuter? Ange svaret i °C.`,
+            answer: { value: 10, unit: '°C' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 10, unit: '°C', etikett: 'skillnad' },
+            ],
+            solution: `**a)** Om hypotesen stämmer ska temperaturen sjunka med lika många grader under varje minut. Räkna ut hur mycket den sjunker minut för minut:
+
+| minut | 0 till 1 | 1 till 2 | 2 till 3 | 3 till 4 | 4 till 5 |
+|---|---|---|---|---|---|
+| minskning (°C) | 8 | 7 | 6 | 5 | 4 |
+
+Minskningen är inte lika stor varje minut. Den blir mindre för varje minut, från 8 °C till 4 °C. Mätvärdena är hela grader, så en skillnad på 4 °C kan inte förklaras med att avläsningen är osäker.
+
+**Svar:** Nej. Temperaturen sjunker allt långsammare, med 8 °C den första minuten och bara 4 °C den femte.
+
+**b)** Enligt modellen sjunker temperaturen $5 \\cdot 8 = 40\\ \\mathrm{°C}$ på fem minuter.
+
+$$
+T_\\text{modell} = 80 - 5 \\cdot 8 = 40\\ \\mathrm{°C}
+$$
+
+Den uppmätta temperaturen efter fem minuter är $50\\ \\mathrm{°C}$.
+
+$$
+50 - 40 = 10\\ \\mathrm{°C}
+$$
+
+Rimlighet: modellen räknar med att temperaturen sjunker 8 °C varje minut, men enligt a) sjunker den mindre än så efter första minuten. Modellen ska alltså ge en lägre temperatur än mätningen, och det gör den.
+
+**Svar:** Modellens temperatur är 10 °C lägre än den uppmätta.`,
         },
     ],
 
@@ -5150,7 +5212,7 @@ $$ T = \\frac{t}{10} = \\frac{14{,}4}{10} = 1{,}44\\ \\mathrm{s} $$
 **Generell slutsats:** Medelvärdet minskar betydelsen av slumpmässiga fel, och att mäta tio svängningar minskar betydelsen av reaktionstiden.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En elev mäter tiden för 20 svängningar hos en pendel till 31,0 s. Bestäm pendelns periodtid.`,
             answer: { value: 1.55, unit: 's' },
             solution: `Periodtiden är tiden för en svängning.
@@ -5194,7 +5256,7 @@ $$ T = \\frac{t}{20} = \\frac{31{,}0}{20} = 1{,}55\\ \\mathrm{s} $$
 **Generell slutsats:** En skillnad som inte är större än mätosäkerheten räknas inte som ett beroende.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En elev undersöker om en isbit smälter fortare i saltvatten än i sötvatten. Vilken storhet måste hållas konstant för att försöket ska bli rättvist?`,
             choices: [
                 `Isbitens storlek.`,
@@ -5295,7 +5357,7 @@ Antalet svängningar måste vara ett heltal, så vi avrundar uppåt.
 **Generell slutsats:** Med en svängning blir felet $\\dfrac{0{,}20}{1{,}6} \\approx 13\\ \\%$. Att mäta många svängningar är alltså en mycket effektiv förbättring.`,
         },
         {
-            level: 3,
+            level: 1,
             question: `En elev undersöker om en magnets dragkraft på en spik beror på avståndet. Mellan mätningarna byter hon både avståndet och magnet. Vilken slutsats kan hon dra av resultatet?`,
             choices: [
                 `Att kraften beror på avståndet, eftersom avståndet ändrades.`,
@@ -5354,7 +5416,7 @@ $$ \\frac{1{,}27}{0{,}90} \\approx 1{,}4 $$
 **Felkällor:** Bollen hinner ändra temperatur under försöket, så släpp den direkt. Avläsningen av höjden blir säkrare med film än med ögat.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En våg visar alltid 5 g för mycket. En elev väger samma föremål tio gånger med vågen och räknar ut medelvärdet. Vilket påstående stämmer?`,
             choices: [
                 `Medelvärdet blir rätt, eftersom felen tar ut varandra.`,
@@ -5368,6 +5430,91 @@ $$ \\frac{1{,}27}{0{,}90} \\approx 1{,}4 $$
 **Svar:** Alternativ B.
 
 **Generell slutsats:** Systematiska fel upptäcks genom att instrumentet kontrolleras mot något känt, till exempel en vikt med känd massa, eller genom att vågen nollställs.`,
+        },
+        {
+            level: 2,
+            question: `En elev mäter fem gånger hur lång tid det tar för en kula att rulla ned för en ränna. Hon släpper kulan från samma ställe varje gång.
+
+| Mätning | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| $t$ (s) | 2,31 | 2,28 | 2,35 | 2,96 | 2,30 |
+
+Ett av värdena avviker tydligt från de andra. Bestäm den tid eleven bör använda som resultat, och motivera hur du har behandlat det avvikande värdet. Ange svaret i s.`,
+            answer: { value: 2.31, unit: 's', tol: 0.01 },
+            solution: `Fyra av värdena ligger mellan 2,28 s och 2,35 s, alltså inom 0,07 s från varandra. Mätning 4 ligger 0,6 s högre än alla de andra, mycket mer än spridningen mellan dem. Ett så stort avsteg beror troligen på ett misstag i just den mätningen, till exempel att uret stoppades för sent eller att kulan fastnade en stund. Värdet stryks därför.
+
+Medelvärdet räknas ut av de fyra återstående mätningarna:
+
+$$ t = \\dfrac{2{,}31 + 2{,}28 + 2{,}35 + 2{,}30}{4} = \\dfrac{9{,}24}{4} = 2{,}31\\ \\mathrm{s} $$
+
+Hade värdet tagits med hade medelvärdet blivit $\\dfrac{12{,}20}{5} = 2{,}44\\ \\mathrm{s}$, alltså större än fyra av de fem mätningarna. Ett sådant medelvärde beskriver inte försöket.
+
+**Svar:** $2{,}31\\ \\mathrm{s}$, räknat som medelvärdet av de fyra mätningarna utan det avvikande värdet $2{,}96\\ \\mathrm{s}$.
+
+**Generell slutsats:** Ett värde som avviker mycket mer än den vanliga spridningen stryks, men det ska redovisas att det strukits och varför. Bäst är att göra om just den mätningen.`,
+        },
+        {
+            level: 3,
+            question: `En elev mäter tiden för 20 svängningar hos en pendel och får $31{,}65\\ \\mathrm{s}$. Vid starten trycker hon i genomsnitt $0{,}25\\ \\mathrm{s}$ för sent, eftersom hon reagerar först när hon ser pendeln passera startläget. Vid stoppet trycker hon i genomsnitt bara $0{,}10\\ \\mathrm{s}$ för sent, eftersom hon ser pendeln komma och hinner förbereda sig.<br>Bestäm pendelns periodtid så noggrant som mätningen tillåter, och förklara varför eleven inte blir av med felet genom att upprepa mätningen många gånger. Ange periodtiden i s.`,
+            answer: { value: 1.590, unit: 's', tol: 0.002 },
+            solution: `Uret mäter tiden från det ögonblick det startas till det ögonblick det stoppas. Vi jämför det med den verkliga tiden för de 20 svängningarna.
+
+- Uret startas $0{,}25\\ \\mathrm{s}$ efter att svängningarna börjat. Den början missar uret, så den uppmätta tiden blir $0{,}25\\ \\mathrm{s}$ **för kort**.
+- Uret stoppas $0{,}10\\ \\mathrm{s}$ efter att svängningarna slutat. Den tiden räknas med fast den inte hör dit, så den uppmätta tiden blir $0{,}10\\ \\mathrm{s}$ **för lång**.
+
+Sammantaget blir den uppmätta tiden $0{,}25 - 0{,}10 = 0{,}15\\ \\mathrm{s}$ för kort. Den verkliga tiden för 20 svängningar är alltså
+
+$$ t = 31{,}65 + 0{,}15 = 31{,}80\\ \\mathrm{s} $$
+
+Periodtiden är tiden för en svängning:
+
+$$ T = \\dfrac{t}{20} = \\dfrac{31{,}80}{20} = 1{,}590\\ \\mathrm{s} $$
+
+Utan korrigeringen hade periodtiden blivit $\\dfrac{31{,}65}{20} \\approx 1{,}583\\ \\mathrm{s}$. Skillnaden är liten, eftersom felet delas på 20 svängningar, men den är lika stor varje gång.
+
+Varför hjälper inte upprepning? Upprepning och medelvärde minskar **slumpmässiga** fel, som ibland gör tiden för lång och ibland för kort, så att de delvis tar ut varandra. Här blir den uppmätta tiden i genomsnitt för kort med samma $0{,}15\\ \\mathrm{s}$ vid varje mätning. Felet är **systematiskt**, och medelvärdet av många mätningar blir lika mycket för kort. Det kan bara rättas genom att felet räknas bort, som ovan, eller genom att metoden ändras, till exempel genom att uret startas och stoppas när pendeln passerar samma ställe på samma sätt, så att de två fördröjningarna blir lika stora och tar ut varandra.
+
+**Rimlighet:** En pendel med periodtiden omkring 1,6 s är ungefär 60 cm lång, en vanlig längd i skolans försök.
+
+**Svar:** $T = 1{,}590\\ \\mathrm{s}$. Felet är systematiskt, det gör tiden lika mycket för kort vid varje mätning, och därför försvinner det inte i ett medelvärde.
+
+**Generell slutsats:** Ett fel som alltid går åt samma håll minskas inte av upprepning. Det måste hittas och räknas bort, eller undvikas med en bättre metod.`,
+        },
+        {
+            level: 3,
+            question: `En elev ska undersöka hur vattnets massa beror på dess volym. Hon häller vatten i en mätcylinder, läser av volymen $V$ och ställer cylindern med vattnet på en våg som visar massan $m$.
+
+| $V$ (cm³) | 20 | 40 | 60 | 80 | 100 |
+|---|---|---|---|---|---|
+| $m$ (g) | 106 | 125 | 146 | 167 | 186 |
+
+Eleven skriver i sin slutsats: *"Massan är inte proportionell mot volymen, eftersom dubbel volym inte ger dubbel massa."*<br>Utred med hjälp av mätvärdena vad mätningarna egentligen visar, och om elevens slutsats stämmer. Bestäm också vattnets densitet, det vill säga massan per volymenhet. Ange densiteten i g/cm³.`,
+            answer: { value: 1.00, unit: 'g/cm³', tol: 0.03 },
+            solution: `Elevens iakttagelse stämmer: när volymen fördubblas från $20\\ \\mathrm{cm^3}$ till $40\\ \\mathrm{cm^3}$ ökar massan bara från 106 g till 125 g, inte till 212 g. Frågan är vad det beror på.
+
+**Hur mycket ökar massan per steg?** Varje gång volymen ökar med $20\\ \\mathrm{cm^3}$ ökar massan med
+
+$$ 125 - 106 = 19\\ \\mathrm{g}, \\quad 146 - 125 = 21\\ \\mathrm{g}, \\quad 167 - 146 = 21\\ \\mathrm{g}, \\quad 186 - 167 = 19\\ \\mathrm{g} $$
+
+Ökningen är ungefär lika stor varje gång, omkring 20 g. Punkterna ligger alltså på en rät linje i ett diagram med $V$ på den vågräta axeln och $m$ på den lodräta, men linjen går inte genom origo.
+
+**Var skär linjen den lodräta axeln?** Går vi ett steg bakåt från första mätningen, till $V = 0$, minskar massan med ungefär 20 g:
+
+$$ m(0) \\approx 106 - 20 = 86\\ \\mathrm{g} $$
+
+Med noll vatten visar vågen alltså omkring 86 g. Det är mätcylinderns egen massa. Vågen har vägt cylindern och vattnet tillsammans, och cylindern ger samma tillskott i varje mätning. Det är ett systematiskt fel i elevens metod: hon har inte vägt vattnet, utan vattnet plus cylindern.
+
+**Densiteten** är lutningen på linjen, alltså hur mycket massan ökar per volymenhet. Cylinderns massa är lika stor i alla mätningar och faller bort när två mätningar subtraheras. Med första och sista mätningen, som ligger längst isär:
+
+$$ \\rho = \\dfrac{186 - 106}{100 - 20} = \\dfrac{80}{80} = 1{,}00\\ \\mathrm{g/cm^3} $$
+
+**Stämmer slutsatsen?** Nej. Vattnets egen massa, $m - 86\\ \\mathrm{g}$, blir ungefär 20 g, 39 g, 60 g, 81 g och 100 g. Den är proportionell mot volymen inom mätosäkerheten, med kvoten omkring $1{,}0\\ \\mathrm{g/cm^3}$. Det är bara den sammanlagda massan av vatten och cylinder som inte är proportionell mot volymen.
+
+**Rimlighet:** Vattnets densitet är känd, $1{,}0\\ \\mathrm{g/cm^3}$, och 86 g är en rimlig massa för en mätcylinder av glas eller plast.
+
+**Svar:** Massan ökar lika mycket för varje lika stor ökning av volymen, men linjen skär den lodräta axeln vid omkring 86 g, cylinderns massa. Vattnets egen massa är proportionell mot volymen, så elevens slutsats stämmer inte. Densiteten är $1{,}00\\ \\mathrm{g/cm^3}$.
+
+**Generell slutsats:** En rät linje som inte går genom origo tyder ofta på ett systematiskt fel som läggs till varje mätning. Lutningen påverkas inte av ett sådant fel, och därför är lutningen ofta det säkraste resultatet ur en mätserie.`,
         },
     ],
 
@@ -5446,7 +5593,7 @@ $$
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En kub av koppar har sidan 5,00 cm. Kopparns densitet är 8 960 kg/m³. Beräkna kubens massa i kg.`,
             answer: { value: 1.12, unit: 'kg', tol: 0.02 },
             solution: `Två steg: först beräkna volymen i SI-enheten m³, sedan använda densitetsformeln för att lösa ut massan.
@@ -5472,7 +5619,7 @@ $$
 **Svar:** Kubens massa är 1,12 kg.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En sten med massan 0,180 kg sänks ner i ett mätglas med vatten. Vattennivån stiger då från 100 ml till 165 ml. Beräkna stenens densitet i kg/m³.`,
             answer: { value: 2800, unit: 'kg/m³', tol: 0.03 },
             solution: `Volymökningen i mätglaset är lika med stenens volym (vattnet trängs undan).
@@ -6247,6 +6394,111 @@ $$
 
 **Svar:** Flaskan får högst fyllas till cirka 92 % av sin volym.`,
         },
+        {
+            level: 2,
+            question: `En elev häller en sockerlösning i ett mätglas, lite i taget, och väger mätglaset med lösningen efter varje påfyllning. Diagrammet visar den totala massan $m$ (mätglas och lösning) som funktion av lösningens volym $V$.
+
+${makeDiagram({
+    xMin: 0, xMax: 200, yMin: 0, yMax: 400,
+    xTicks: [0, 40, 80, 120, 160, 200],
+    yTicks: [0, 50, 100, 150, 200, 250, 300, 350, 400],
+    xLabel: '<tspan font-style="italic">V</tspan> (cm³)',
+    yLabel: '<tspan font-style="italic">m</tspan> (g)',
+    paths: [{ points: [[0, 100], [200, 350]] }],
+})}
+
+a) Hur stor massa har det tomma mätglaset?<br>b) Bestäm sockerlösningens densitet. Ange svaret i kg/m³.`,
+            answer: { value: 1250, unit: 'kg/m³', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 100, unit: 'g', tol: 0.03, etikett: 'mätglasets massa' },
+                { del: 'b', value: 1250, unit: 'kg/m³', tol: 0.03, etikett: '$\\rho =$' },
+            ],
+            solution: `**a)** När volymen är noll finns ingen lösning i mätglaset, så då visar vågen bara mätglaset. Linjen skär $m$-axeln vid 100 g.
+
+**Svar:** 100 g
+
+**b)** Hela den totala massan är inte lösningens massa, eftersom mätglaset alltid är med. Därför kan vi inte dela en avläst massa med volymen direkt. I stället använder vi hur mycket massan **ökar** när volymen ökar: det är lösningens massa per volymenhet, alltså linjens lutning.
+
+Vi läser av två punkter på linjen, $(0;\\ 100)$ och $(200;\\ 350)$:
+
+$$
+\\left[ \\begin{array}{l}
+\\Delta m = 350 - 100 = 250\\ \\mathrm{g} \\\\
+\\Delta V = 200 - 0 = 200\\ \\mathrm{cm^3}
+\\end{array} \\right]
+$$
+
+$$
+\\rho = \\frac{\\Delta m}{\\Delta V} = \\frac{250\\ \\mathrm{g}}{200\\ \\mathrm{cm^3}} = 1{,}25\\ \\mathrm{g/cm^3}
+$$
+
+Omvandling till kg/m³ (multiplicera med 1 000):
+
+$$
+\\rho = 1{,}25 \\cdot 1\\,000\\ \\mathrm{kg/m^3} = 1\\,250\\ \\mathrm{kg/m^3}
+$$
+
+Rimligt: en sockerlösning är lite tätare än vatten (1 000 kg/m³). Hade vi i stället räknat $\\dfrac{350\\ \\mathrm{g}}{200\\ \\mathrm{cm^3}} = 1{,}75\\ \\mathrm{g/cm^3}$ hade mätglasets massa räknats in som om den vore lösning.
+
+**Svar:** 1 250 kg/m³`,
+        },
+        {
+            level: 2,
+            question: `En tankbil har en tank med volymen 30 m³. Bilen får lasta högst 24 ton. Tabellen visar densiteten för fyra vätskor.
+
+| Vätska | Densitet (kg/m³) |
+|---|---|
+| bensin | 750 |
+| diesel | 840 |
+| mjölk | 1 030 |
+| etanol | 789 |
+
+a) Vilka av vätskorna kan tanken fyllas helt med utan att lasten blir för tung?<br>b) Hur stor volym mjölk kan bilen lasta? Ange svaret i m³.`,
+            answer: { value: 23, unit: 'm³', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 23, unit: 'm³', tol: 0.03, etikett: '$V =$' },
+            ],
+            solution: `**a)** En full tank får väga högst 24 ton. Vi tar reda på vilken densitet en vätska högst får ha för att 30 m³ av den ska väga 24 ton.
+
+$$
+\\left[ \\begin{array}{l}
+m_\\text{max} = 24\\ \\mathrm{ton} = 24\\,000\\ \\mathrm{kg} \\\\
+V = 30\\ \\mathrm{m^3}
+\\end{array} \\right]
+$$
+
+$$
+\\rho_\\text{max} = \\frac{m_\\text{max}}{V} = \\frac{24\\,000}{30} = 800\\ \\mathrm{kg/m^3}
+$$
+
+En vätska med lägre densitet än 800 kg/m³ väger mindre än 24 ton när tanken är full. Det gäller bensin (750 kg/m³) och etanol (789 kg/m³). Diesel och mjölk har högre densitet och blir för tunga.
+
+Kontroll med massorna: bensin ger $750 \\cdot 30 = 22\\,500\\ \\mathrm{kg}$ och etanol $789 \\cdot 30 = 23\\,670\\ \\mathrm{kg}$, båda under 24 000 kg, medan diesel ger $840 \\cdot 30 = 25\\,200\\ \\mathrm{kg}$.
+
+**Svar:** Bensin och etanol
+
+**b)** Mjölken får väga högst 24 000 kg. Vi löser ut volymen ur densitetsformeln.
+
+$$
+\\rho = \\frac{m}{V} \\quad\\Leftrightarrow\\quad V = \\frac{m}{\\rho}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+m = 24\\,000\\ \\mathrm{kg} \\\\
+\\rho = 1\\,030\\ \\mathrm{kg/m^3}
+\\end{array} \\right]
+$$
+
+$$
+V = \\frac{24\\,000}{1\\,030} = 23{,}30\\ldots\\ \\mathrm{m^3} \\approx 23\\ \\mathrm{m^3}
+$$
+
+Rimligt: mjölk är tätare än 800 kg/m³, så tanken kan bara fyllas till en del, ungefär tre fjärdedelar.
+
+**Svar:** 23 m³`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -6323,7 +6575,7 @@ $$
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En båt kan ros med farten 3,0 m/s rakt över en bred kanal. Vattnet i kanalen forsar fram med 4,0 m/s längs kanalen. Vilken är båtens **resulterande fart** relativt marken?`,
             answer: { value: 5.0, unit: 'm/s', tol: 0.02 },
             solution: `Båtens egen hastighet (rakt över kanalen) och strömmens hastighet (längs kanalen) är **vinkelräta** mot varandra. Resultantens storlek beräknas då med Pythagoras sats.
@@ -6344,7 +6596,7 @@ $$
 **Svar:** Båtens fart relativt marken är 5,0 m/s.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Ett flygplan flyger med kursfarten 250 km/h rakt norrut. Plötsligt börjar en sidvind blåsa från väster med farten 60 km/h. Vilken blir flygplanets resulterande fart över marken?`,
             answer: { value: 257, unit: 'km/h', tol: 0.02 },
             solution: `Planet flyger norrut, vinden blåser österut (från väster). Hastighetsvektorerna är vinkelräta mot varandra.
@@ -6371,7 +6623,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En simmare vill ta sig **rakt över** en 80 m bred flod, från södra till norra stranden. Hennes egen fart i stilla vatten är 1,5 m/s. Strömmen forsar västerut med 0,90 m/s.
 
 a) I vilken riktning (relativt floden) måste hon sikta för att komma rakt över?
@@ -7082,6 +7334,135 @@ $$
 
 Sammanfattat: den minsta förflyttningen blir noll när den längsta sträckan är kortare än de andra tillsammans, och annars skillnaden mellan den längsta och summan av de övriga.`,
         },
+        {
+            level: 2,
+            question: `En kanotist paddlar på en sjö utan ström. Först paddlar hon $1{,}2\\ \\mathrm{km}$ rakt norrut, vilket tar $10\\ \\mathrm{min}$. Sedan paddlar hon $0{,}50\\ \\mathrm{km}$ rakt västerut, vilket tar $5{,}0\\ \\mathrm{min}$.<br>a) Bestäm hennes medelfart, det vill säga sträckan delad med tiden.<br>b) Bestäm storleken av hennes medelhastighet, det vill säga förflyttningen delad med tiden.<br>c) Kanotisten paddlar sedan samma väg tillbaka till startplatsen. Hon påstår att medelfarten och medelhastighetens storlek blir lika stora för hela turen. Stämmer det? Motivera.<br>Ange svaren i a) och b) i m/s.`,
+            answer: { value: 1.4, unit: 'm/s' },
+            delsvar: [
+                { del: 'a', value: 1.9, unit: 'm/s', etikett: 'medelfart' },
+                { del: 'b', value: 1.4, unit: 'm/s', etikett: 'medelhastighet' },
+            ],
+            solution: `Fart och sträcka är skalärer, medan hastighet och förflyttning är vektorer. Därför skiljer sig svaren i a) och b): sträckan är hela väglängden, men förflyttningen är den raka pilen från start till slut.
+
+Hela tiden för turen är
+
+$$
+t = 10 + 5{,}0 = 15\\ \\mathrm{min} = 15 \\cdot 60\\ \\mathrm{s} = 900\\ \\mathrm{s}
+$$
+
+**a)** Sträckan är summan av de två delsträckorna:
+
+$$
+s = 1{,}2 + 0{,}50 = 1{,}7\\ \\mathrm{km} = 1\\,700\\ \\mathrm{m}
+$$
+
+Medelfarten är sträckan delad med tiden:
+
+$$
+\\left[ \\begin{array}{l}
+s = 1\\,700\\ \\mathrm{m} \\\\
+t = 900\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$
+v_\\text{fart} = \\frac{s}{t} = \\frac{1\\,700}{900} = 1{,}888\\ldots \\approx 1{,}9\\ \\mathrm{m/s}
+$$
+
+**Svar:** 1,9 m/s
+
+**b)** Norrut och västerut är vinkelräta riktningar. Förflyttningen är alltså hypotenusan i en rätvinklig triangel med kateterna $1{,}2\\ \\mathrm{km}$ och $0{,}50\\ \\mathrm{km}$, och Pythagoras sats ger dess storlek:
+
+$$
+\\Delta s = \\sqrt{1{,}2^{2} + 0{,}50^{2}} = \\sqrt{1{,}44 + 0{,}25} = \\sqrt{1{,}69} = 1{,}3\\ \\mathrm{km} = 1\\,300\\ \\mathrm{m}
+$$
+
+Medelhastighetens storlek är förflyttningen delad med tiden:
+
+$$
+\\left[ \\begin{array}{l}
+\\Delta s = 1\\,300\\ \\mathrm{m} \\\\
+t = 900\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$
+v = \\frac{\\Delta s}{t} = \\frac{1\\,300}{900} = 1{,}444\\ldots \\approx 1{,}4\\ \\mathrm{m/s}
+$$
+
+Rimlighet: förflyttningen är kortare än sträckan, eftersom den raka vägen alltid är kortast. Därför måste medelhastigheten bli mindre än medelfarten, och det blir den.
+
+**Svar:** 1,4 m/s
+
+**c)** När kanotisten är tillbaka vid startplatsen slutar hon där hon började, så förflyttningen för hela turen är $\\Delta s = 0$. Då blir medelhastigheten också noll. Sträckan är däremot dubbelt så lång som förut, $3{,}4\\ \\mathrm{km}$, och medelfarten är större än noll.
+
+**Svar:** Nej. Medelhastigheten blir noll eftersom förflyttningen är noll, men medelfarten blir större än noll eftersom hon har paddlat en sträcka.`,
+        },
+        {
+            level: 3,
+            question: `En liten motorbåt ska korsa en $120\\ \\mathrm{m}$ bred älv under vårfloden. Båtens fart relativt vattnet är $3{,}0\\ \\mathrm{m/s}$, men vattnet strömmar med farten $5{,}0\\ \\mathrm{m/s}$. Båten kan alltså inte nå punkten mitt emot startplatsen, och föraren vill hamna så lite nedströms som möjligt.<br>a) Hur långt nedströms hamnar båten om föraren styr rakt mot den motsatta stranden?<br>b) Hur ska föraren styra för att hamna så lite nedströms som möjligt, och hur långt nedströms hamnar båten då? Motivera med en vektorfigur att inget annat sätt att styra ger kortare avdrift.<br>Ange svaren i meter.`,
+            answer: { value: 160, unit: 'm' },
+            delsvar: [
+                { del: 'a', value: 200, unit: 'm', etikett: 'avdrift' },
+                { del: 'b', value: 160, unit: 'm', etikett: 'avdrift' },
+            ],
+            solution: `Båtens hastighet relativt stranden är vektorsumman $v = v_1 + v_2$ av båtens hastighet relativt vattnet, $v_1$, och strömmens hastighet, $v_2$, längs älven. Båda verkar under hela överfarten.
+
+**a)** När båten styr rakt över är $v_1$ vinkelrät mot stranden. Bara $v_1$ för båten över älven, så tiden ges av älvens bredd $b$:
+
+$$
+t = \\frac{b}{v_1}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+b = 120\\ \\mathrm{m} \\\\
+v_1 = 3{,}0\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$
+t = \\frac{120}{3{,}0} = 40\\ \\mathrm{s}
+$$
+
+Under samma tid för strömmen båten nedströms sträckan
+
+$$
+x = v_2 \\cdot t = 5{,}0 \\cdot 40 = 200\\ \\mathrm{m}
+$$
+
+**Svar:** 200 m
+
+**b)** Strömmens hastighet $v_2$ är densamma hur föraren än styr, och $v_1$ har alltid storleken $3{,}0\\ \\mathrm{m/s}$ men kan riktas åt vilket håll som helst. Vi ritar $v_2$ från startpunkten och parallellförflyttar $v_1$ så att den börjar i spetsen av $v_2$. Spetsen av $v_1$, och därmed spetsen av resultanten $v$, kan då hamna var som helst på en cirkel med radien $v_1$ runt spetsen av $v_2$ (den streckade bågen i figuren).
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 90 266 140" style="max-width:400px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif" role="img" aria-label="Vektorfigur: strömmens hastighet v2 åt höger, en streckad halvcirkel med radien v1 runt dess spets och resultanten v som tangerar cirkeln. Vid tangeringspunkten är v1 vinkelrät mot v."><path d="M 100 200 A 90 90 0 0 1 280 200" fill="none" stroke="#5a6472" stroke-width="1.4" stroke-dasharray="5 4"/><text x="190" y="104" font-size="12" fill="#5a6472" text-anchor="middle">möjliga spetsar för <tspan font-style="italic">v</tspan></text><line x1="40" y1="200" x2="180" y2="200" stroke="#1f6fb2" stroke-width="2.6" stroke-linecap="butt"/><polygon points="180,204.5 190,200 180,195.5" fill="#1f6fb2"/><line x1="190" y1="200" x2="142" y2="136" stroke="#c0392b" stroke-width="2.6" stroke-linecap="butt"/><polygon points="145.6,133.3 136,128 138.4,138.7" fill="#c0392b"/><line x1="40" y1="200" x2="128" y2="134" stroke="#0f1620" stroke-width="2.6" stroke-linecap="butt"/><polygon points="130.7,137.6 136,128 125.3,130.4" fill="#0f1620"/><path d="M 145 140 L 133 149 L 124 137" fill="none" stroke="#0f1620" stroke-width="1.3"/><path d="M 68 200 A 28 28 0 0 0 62.4 183.2" fill="none" stroke="#0f1620" stroke-width="1.4"/><text x="80" y="194" font-size="13" fill="#0f1620"><tspan font-style="italic">α</tspan></text><text x="115" y="219" font-size="13" fill="#1f6fb2" text-anchor="middle"><tspan font-style="italic">v</tspan>₂</text><text x="176" y="160" font-size="13" fill="#c0392b"><tspan font-style="italic">v</tspan>₁</text><text x="78" y="150" font-size="13" fill="#0f1620" text-anchor="end"><tspan font-style="italic">v</tspan></text></svg>
+
+Avdriften blir minst när resultanten $v$ lutar så brant som möjligt bort från stranden, det vill säga när vinkeln $\\alpha$ mellan $v$ och stranden är så stor som möjligt. Den brantaste linjen från startpunkten som når cirkeln är den som precis tangerar cirkeln. En tangent är vinkelrät mot radien i tangeringspunkten, så då är $v_1$ vinkelrät mot $v$. Varje annan riktning på $v_1$ ger en spets på cirkeln under tangenten, alltså en flackare resultant och längre avdrift.
+
+Triangeln med sidorna $v$, $v_1$ och $v_2$ är då rätvinklig med $v_2$ som hypotenusa. Pythagoras sats ger resultantens storlek:
+
+$$
+v = \\sqrt{v_2^{2} - v_1^{2}} = \\sqrt{5{,}0^{2} - 3{,}0^{2}} = \\sqrt{16} = 4{,}0\\ \\mathrm{m/s}
+$$
+
+Vinkeln $\\alpha$ mellan $v$ och stranden ($v_2$) ges av den motstående kateten $v_1$ och hypotenusan $v_2$:
+
+$$
+\\sin \\alpha = \\frac{v_1}{v_2} = \\frac{3{,}0}{5{,}0} = 0{,}60 \\quad\\Leftrightarrow\\quad \\alpha = 36{,}86\\ldots^\\circ \\approx 37^\\circ
+$$
+
+Båten färdas längs $v$. När den har kommit $b = 120\\ \\mathrm{m}$ över älven har den förts $x$ nedströms, och i den rätvinkliga triangeln med kateterna $b$ och $x$ gäller $\\tan \\alpha = \\dfrac{b}{x}$. Här är $\\tan \\alpha = \\dfrac{v_1}{v} = \\dfrac{3{,}0}{4{,}0}$, och
+
+$$
+x = \\frac{b}{\\tan \\alpha} = \\frac{120}{\\dfrac{3{,}0}{4{,}0}} = \\frac{120 \\cdot 4{,}0}{3{,}0} = 160\\ \\mathrm{m}
+$$
+
+Styrriktningen: $v_1$ är vinkelrät mot $v$ och pekar snett uppströms. Vinkeln mellan $v_1$ och stranden uppströms är $90^\\circ - 37^\\circ = 53^\\circ$. Föraren ska alltså vrida fören $37^\\circ$ från rakt över, mot strömmen.
+
+Rimlighet: avdriften $160\\ \\mathrm{m}$ är kortare än $200\\ \\mathrm{m}$ i a). Överfarten tar längre tid, eftersom båten färdas $\\sqrt{120^{2} + 160^{2}} = 200\\ \\mathrm{m}$ med farten $4{,}0\\ \\mathrm{m/s}$, alltså $50\\ \\mathrm{s}$ i stället för $40\\ \\mathrm{s}$. Det är rimligt: en del av båtens fart används nu till att motverka strömmen i stället för att föra båten över älven.
+
+**Svar:** Föraren ska styra $37^\\circ$ från rakt över, snett mot strömmen (vinkelrätt mot den resulterande hastigheten). Båten hamnar då 160 m nedströms.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -7272,7 +7653,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Anna börjar cykla från en startpunkt med den konstanta farten 4,0 m/s i en rak linje. **30 sekunder senare** börjar Beata cykla samma resa från samma startpunkt med den konstanta farten 6,0 m/s.
 
 a) Vid vilken tidpunkt (mätt från Annas start) hinner Beata ifatt Anna?
@@ -7883,6 +8264,87 @@ $$
 Hela den planerade restiden går alltså åt till den första halvan. När tåget är halvvägs borde det redan ha varit framme. Den andra halvan skulle behöva köras på tiden noll, vilket kräver en oändligt hög hastighet.
 
 **Svar:** Tåget kan inte komma fram i tid, hur fort det än kör på andra halvan, eftersom hela den planerade tiden redan är förbrukad när det är halvvägs.`,
+        },
+        {
+            level: 3,
+            question: `En bil kör med konstant hastighet rakt mot en lodrät bergvägg. När bilen är 510 m från bergväggen tutar föraren kort. Föraren hör ekot från bergväggen 2,80 s efter tutningen. Ljudets hastighet i luften är 340 m/s.
+
+Bestäm bilens hastighet. Ange svaret i m/s.`,
+            answer: { value: 24.3, unit: 'm/s', tol: 0.02 },
+            solution: `Både ljudet och bilen rör sig med konstant hastighet, så för var och en gäller $\\Delta s = v \\cdot \\Delta t$. Det som gör uppgiften svår är att bilen inte står still medan ljudet är på väg: ekot når föraren på ett annat ställe än där tutningen skedde.
+
+Vi kallar avståndet till bergväggen vid tutningen för *L*, ljudets hastighet för *u*, tiden tills ekot hörs för *t* och bilens hastighet för *v*.
+
+$$
+\\left[ \\begin{array}{l}
+L = 510\\ \\mathrm{m} \\\\
+u = 340\\ \\mathrm{m/s} \\\\
+t = 2{,}80\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+**Bilens sträcka.** Under tiden *t* kör bilen sträckan $v \\cdot t$ mot bergväggen. När föraren hör ekot är bilen därför avståndet $L - v \\cdot t$ från bergväggen.
+
+**Ljudets sträcka.** Ljudet går först hela vägen *L* fram till bergväggen och sedan tillbaka tills det möter bilen, alltså sträckan $L - v \\cdot t$. Ljudet hinner under samma tid *t* gå sträckan $u \\cdot t$:
+
+$$
+L + (L - v \\cdot t) = u \\cdot t
+$$
+
+Vi löser ut *v*:
+
+$$
+2L - v \\cdot t = u \\cdot t
+$$
+
+$$
+2L - v \\cdot t \\mathbin{\\boldsymbol{+}} \\boldsymbol{v \\cdot t} = u \\cdot t \\mathbin{\\boldsymbol{+}} \\boldsymbol{v \\cdot t}
+$$
+
+$$
+2L = u \\cdot t + v \\cdot t
+$$
+
+$$
+2L \\mathbin{\\boldsymbol{-}} \\boldsymbol{u \\cdot t} = u \\cdot t + v \\cdot t \\mathbin{\\boldsymbol{-}} \\boldsymbol{u \\cdot t}
+$$
+
+$$
+2L - u \\cdot t = v \\cdot t
+$$
+
+$$
+\\frac{2L - u \\cdot t}{\\boldsymbol{t}} = \\frac{v \\cdot t}{\\boldsymbol{t}}
+$$
+
+$$
+v = \\frac{2L - u \\cdot t}{t} = \\frac{2L}{t} - u
+$$
+
+Insättning:
+
+$$
+v = \\frac{2 \\cdot 510}{2{,}80}\\ \\mathrm{m/s} - 340\\ \\mathrm{m/s} = 364{,}28\\ldots\\ \\mathrm{m/s} - 340\\ \\mathrm{m/s} = 24{,}28\\ldots\\ \\mathrm{m/s} \\approx 24{,}3\\ \\mathrm{m/s}
+$$
+
+I *s-t*-diagrammet nedan mäts läget *s* från bilens plats vid tutningen. Den röda linjen är bilen, den blå ljudet och den streckade linjen bergväggen. Ljudets linje vänder vid bergväggen, efter 1,5 s, och möter bilens linje vid $t = 2{,}80\\ \\mathrm{s}$.
+
+${makeDiagram({
+    xMax: 3, xTicks: [0, 0.5, 1, 1.5, 2, 2.5, 3],
+    yMax: 600, yTicks: [0, 100, 200, 300, 400, 500, 600],
+    yLabel: '<tspan font-style="italic">s</tspan> (m)',
+    paths: [
+        { points: [[0, 510], [3, 510]], color: '#0f1620', width: 1.6, dash: '6 4' },
+        { points: [[0, 0], [1.5, 510], [2.8, 68]], color: '#2563c9', width: 2.2 },
+        { points: [[0, 0], [3, 72.86]] },
+    ],
+})}
+
+Kontroll: efter 2,80 s har bilen kört $24{,}28\\ldots \\cdot 2{,}80\\ \\mathrm{m} = 68{,}0\\ \\mathrm{m}$. Ljudet har då gått 510 m fram och $340 \\cdot 2{,}80\\ \\mathrm{m} - 510\\ \\mathrm{m} = 442\\ \\mathrm{m}$ tillbaka, och är alltså $510\\ \\mathrm{m} - 442\\ \\mathrm{m} = 68{,}0\\ \\mathrm{m}$ från tutplatsen. Bilen och ekot är på samma ställe, som de ska.
+
+Rimlighet: om bilen hade stått still hade ekot hörts efter $\\dfrac{2 \\cdot 510}{340}\\ \\mathrm{s} = 3{,}00\\ \\mathrm{s}$. Föraren hör det tidigare, vilket stämmer med att bilen kör mot ekot. Hastigheten 24,3 m/s är ungefär 87 km/h, en vanlig hastighet på landsväg.
+
+**Svar:** 24,3 m/s`,
         },
     ],
 
@@ -8755,7 +9217,7 @@ $$
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Ett föremål startar från vila och accelererar konstant enligt *v-t*-diagrammet nedan. Beräkna föremålets förflyttning under intervallet 0–8 s.
 
 ${makeDiagram({
@@ -8895,7 +9357,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En cyklist tränar på en rak bana enligt nedanstående *v-t*-diagram.
 
 ${makeDiagram({
@@ -9795,6 +10257,78 @@ Minustecknet betyder att vagnen rör sig mot startpunkten. Farten är $3{,}464\\
 
 **Svar:** Cirka 3,5 m/s`,
         },
+        {
+            level: 3,
+            question: `En bilist kör i $90\\ \\mathrm{km/h}$ på en landsväg. Efter ett krön ser hon en traktor som kör åt samma håll i samma körfält, med den konstanta hastigheten $27\\ \\mathrm{km/h}$. Avståndet mellan bilens front och traktorns bakkant är då $50\\ \\mathrm{m}$. Det går inte att köra om, så bilisten börjar genast bromsa med konstant acceleration.
+
+Hur kraftigt måste bilen minst bromsa för att den inte ska köra in i traktorn? Lös uppgiften med hjälp av ett *v-t*-diagram och ange accelerationens storlek i m/s².`,
+            answer: { value: 3.1, unit: 'm/s²', tol: 0.03, ignoreSign: true },
+            solution: `Vi räknar först om hastigheterna till m/s genom att dela med 3,6:
+
+$$
+\\left[ \\begin{array}{l}
+v_\\text{bil} = \\dfrac{90}{3{,}6} = 25\\ \\mathrm{m/s} \\\\
+v_\\text{traktor} = \\dfrac{27}{3{,}6} = 7{,}5\\ \\mathrm{m/s} \\\\
+d = 50\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+**När är avståndet minst?** Så länge bilen kör fortare än traktorn krymper avståndet mellan dem. När bilen har bromsat ned till traktorns hastighet slutar avståndet att krympa, och bromsar bilen vidare växer det igen. Avståndet är alltså minst när bilen och traktorn har **samma hastighet**. Bilen behöver därför inte stanna, bara komma ned i $7{,}5\\ \\mathrm{m/s}$ innan den når traktorn.
+
+I *v-t*-diagrammet nedan är bilens graf röd och traktorns blå. Bilen bromsar med den acceleration vi söker, och graferna skär varandra vid tidpunkten $t_1$:
+
+${makeDiagram({
+    xMax: 8, xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    yMax: 30, yTicks: [0, 5, 10, 15, 20, 25, 30],
+    yLabel: '<tspan font-style="italic">v</tspan> (m/s)',
+    paths: [
+        { points: [[0, 7.5], [8, 7.5]], color: '#1c3d6b' },
+        { points: [[0, 25], [8, 0.5]], color: '#c8324a' },
+    ],
+})}
+
+Arean under en graf är förflyttningen. Fram till $t_1$ kör bilen alltså längre än traktorn, och skillnaden är arean **mellan** graferna. Den är lika stor som den sträcka avståndet krymper med. Arean är en triangel med höjden $v_\\text{bil} - v_\\text{traktor} = 25 - 7{,}5 = 17{,}5\\ \\mathrm{m/s}$ och basen $t_1$.
+
+**Tiden $t_1$.** Bilens hastighet minskar med $17{,}5\\ \\mathrm{m/s}$. Med accelerationens storlek *a* tar det tiden
+
+$$
+t_1 = \\frac{\\Delta v}{a} = \\frac{17{,}5}{a}
+$$
+
+**Hur mycket avståndet krymper.** Triangelns area är
+
+$$
+\\Delta s = \\frac{17{,}5 \\cdot t_1}{2} = \\frac{17{,}5 \\cdot \\dfrac{17{,}5}{a}}{2} = \\frac{306{,}25}{2a}
+$$
+
+Ju kraftigare bilen bromsar, desto mindre krymper avståndet. Bilen når precis fram till traktorn utan att köra in i den när avståndet krymper med hela $50\\ \\mathrm{m}$. Den minsta acceleration som räcker ges alltså av
+
+$$
+\\frac{306{,}25}{2a} = 50
+$$
+
+$$
+\\frac{306{,}25}{2a} \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{2a} = 50 \\mathbin{\\boldsymbol{\\cdot}} \\boldsymbol{2a}
+$$
+
+$$
+306{,}25 = 100a
+$$
+
+$$
+\\frac{306{,}25}{\\boldsymbol{100}} = \\frac{100a}{\\boldsymbol{100}}
+$$
+
+$$
+a = 3{,}0625\\ \\mathrm{m/s^2} \\approx 3{,}1\\ \\mathrm{m/s^2}
+$$
+
+Givna data har två värdesiffror, så svaret avrundas till två. Bromsar bilen kraftigare än så hinner graferna mötas innan arean mellan dem blivit $50\\ \\mathrm{m}$, och bilen kommer aldrig fram till traktorn.
+
+**Rimlighet.** Den som tror att bilen måste stanna före traktorns nuvarande plats får $a = \\dfrac{25^2}{2 \\cdot 50} = 6{,}25\\ \\mathrm{m/s^2}$, dubbelt så mycket. Det är för mycket, eftersom traktorn hela tiden kör vidare och bilen bara behöver komma ned till traktorns hastighet. En bil kan bromsa med ungefär $8\\ \\mathrm{m/s^2}$ på torr asfalt, så $3{,}1\\ \\mathrm{m/s^2}$ är en tydlig men inte våldsam inbromsning. Svaret är rimligt.
+
+**Svar:** Bilen måste bromsa med en acceleration vars storlek är minst cirka 3,1 m/s²`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -9862,7 +10396,7 @@ Formellt: från $a = \\Delta v / \\Delta t$ följer $\\Delta v = a \\cdot \\Delt
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Ett föremål har begynnelsehastigheten *v*₀ = 6,0 m/s och accelererar enligt *a-t*-diagrammet nedan. Vilken är dess sluthastighet vid *t* = 7,0 s?
 
 ${makeDiagram({
@@ -10232,7 +10766,7 @@ Minustecknet betyder att bilen rör sig bakåt. Accelerationen åt bakåt fortsa
 **Svar:** $-1{,}0\\ \\mathrm{m/s}$, bilen backar med farten 1,0 m/s.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En vagn rör sig enligt *v-t*-diagrammet nedan. Vilka värden har accelerationen i intervallen 0 till 2 s, 2 till 5 s och 5 till 8 s, i den ordningen? Alla värden är i m/s².
 
 ${makeDiagram({
@@ -10901,6 +11435,103 @@ $$
 Det är rimligt: figuren är symmetrisk kring $t = 4{,}0\\ \\mathrm{s}$, så det tar lika lång tid att ta igen avståndet som det tog att bygga upp det. Vagn B har fortfarande hastigheten $6{,}0 - 0{,}50 \\cdot 8{,}0 = 2{,}0\\ \\mathrm{m/s}$, så den har inte hunnit stanna.
 
 **Svar:** Vid 8,0 s`,
+        },
+        {
+            level: 2,
+            question: `En spårvagn kör med hastigheten $12\\ \\mathrm{m/s}$ när föraren börjar bromsa vid $t = 0$. Bromsen tar gradvis, så retardationen växer jämnt under de första 4,0 sekunderna och är sedan konstant tills spårvagnen står still. *a-t*-diagrammet visar början av inbromsningen, med färdriktningen som positiv riktning.
+
+${makeDiagram({
+    xMax: 13, xTicks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    yMin: -2, yMax: 0.5, yTicks: [-2, -1.5, -1, -0.5, 0, 0.5],
+    yLabel: '<tspan font-style="italic">a</tspan> (m/s²)',
+    paths: [{ points: [[0, 0], [4, -1.5], [12, -1.5]] }],
+})}
+
+a) Bestäm spårvagnens hastighet vid $t = 4{,}0\\ \\mathrm{s}$.<br>b) Vid vilken tidpunkt står spårvagnen still?`,
+            answer: { value: 10, unit: 's', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 9.0, unit: 'm/s', etikett: '$v =$' },
+                { del: 'b', value: 10, unit: 's', etikett: '$t =$' },
+            ],
+            solution: `**a)** Hastighetsändringen är arean mellan grafen och *t*-axeln. Mellan 0 och 4,0 s är arean en triangel under *t*-axeln, så den är negativ:
+
+$$
+\\Delta v_1 = -\\frac{4{,}0 \\cdot 1{,}5}{2} = -3{,}0\\ \\mathrm{m/s}
+$$
+
+Hastigheten vid 4,0 s blir
+
+$$
+v = v_0 + \\Delta v_1 = 12 + (-3{,}0) = 9{,}0\\ \\mathrm{m/s}
+$$
+
+**Svar:** 9,0 m/s
+
+**b)** Från $t = 4{,}0\\ \\mathrm{s}$ är accelerationen konstant, $a = -1{,}5\\ \\mathrm{m/s^2}$. Spårvagnen står still när hastigheten har minskat med de 9,0 m/s som är kvar, alltså när den negativa rektangelns area är $-9{,}0\\ \\mathrm{m/s}$:
+
+$$
+\\Delta v_2 = a \\cdot \\Delta t
+$$
+
+$$
+\\Delta t = \\frac{\\Delta v_2}{a} = \\frac{-9{,}0}{-1{,}5} = 6{,}0\\ \\mathrm{s}
+$$
+
+Spårvagnen står alltså still $6{,}0\\ \\mathrm{s}$ efter $t = 4{,}0\\ \\mathrm{s}$:
+
+$$
+t = 4{,}0 + 6{,}0 = 10\\ \\mathrm{s}
+$$
+
+Kontroll: hela arean under *t*-axeln mellan 0 och 10 s är $-3{,}0 + (-9{,}0) = -12\\ \\mathrm{m/s}$, precis den hastighet spårvagnen hade från början.
+
+**Svar:** Vid $t = 10\\ \\mathrm{s}$`,
+        },
+        {
+            level: 2,
+            question: `En löpare startar från vila i ett kort lopp. Hennes acceleration är störst i starten och avtar sedan jämnt, så att den är noll efter $3{,}0\\ \\mathrm{s}$, enligt *a-t*-diagrammet. Därefter håller hon sin fart.
+
+${makeDiagram({
+    xMax: 5, xTicks: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5],
+    yMax: 7, yTicks: [0, 1, 2, 3, 4, 5, 6, 7],
+    yLabel: '<tspan font-style="italic">a</tspan> (m/s²)',
+    paths: [{ points: [[0, 6], [3, 0], [4.5, 0]] }],
+})}
+
+a) Bestäm löparens högsta hastighet.<br>b) Bestäm löparens hastighet vid $t = 1{,}5\\ \\mathrm{s}$.<br>c) Hur många procent av sin högsta hastighet har löparen vid $t = 1{,}5\\ \\mathrm{s}$? Förklara med hjälp av diagrammet varför det är mer än hälften, fast det bara har gått halva accelerationstiden.`,
+            answer: { value: 75, unit: '%', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 9.0, unit: 'm/s', etikett: '$v_\\mathrm{max} =$' },
+                { del: 'b', value: 6.8, unit: 'm/s', etikett: '$v =$' },
+                { del: 'c', value: 75, unit: '%', etikett: 'andel' },
+            ],
+            solution: `Hastighetsändringen är arean mellan grafen och *t*-axeln. Löparen startar från vila, så hastigheten är lika med hela arean fram till den tidpunkt vi tittar på.
+
+**a)** Efter 3,0 s är accelerationen noll och hastigheten ändras inte längre. Den högsta hastigheten är arean av triangeln mellan 0 och 3,0 s:
+
+$$
+v_\\mathrm{max} = \\frac{3{,}0 \\cdot 6{,}0}{2} = 9{,}0\\ \\mathrm{m/s}
+$$
+
+**Svar:** 9,0 m/s
+
+**b)** Vid $t = 1{,}5\\ \\mathrm{s}$ har accelerationen minskat till hälften, $3{,}0\\ \\mathrm{m/s^2}$. Arean mellan 0 och 1,5 s är en parallelltrapets med de parallella sidorna 6,0 och 3,0:
+
+$$
+v = \\frac{6{,}0 + 3{,}0}{2} \\cdot 1{,}5 = 6{,}75\\ \\mathrm{m/s} \\approx 6{,}8\\ \\mathrm{m/s}
+$$
+
+**Svar:** 6,8 m/s
+
+**c)** Andelen av den högsta hastigheten:
+
+$$
+\\frac{v}{v_\\mathrm{max}} = \\frac{6{,}75}{9{,}0} = 0{,}75 = 75\\ \\%
+$$
+
+I diagrammet är accelerationen störst i början. Under den första halvan av tiden ligger grafen högt, och den arean (6,75 m/s) är tre gånger så stor som den lilla triangeln under den andra halvan ($\\dfrac{1{,}5 \\cdot 3{,}0}{2} = 2{,}25\\ \\mathrm{m/s}$). Löparen vinner därför det mesta av sin fart i början av loppet.
+
+**Svar:** 75 %. Arean under den första halvan av tiden är större än arean under den andra, eftersom accelerationen är störst i början.`,
         },
     ],
 
@@ -13031,7 +13662,7 @@ $$
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `En bil körs i 90 km/h och vill bromsa till 50 km/h. Den konstanta retardationen är 4,0 m/s². Hur lång **sträcka** krävs?`,
             answer: { value: 54.0, unit: 'm', tol: 0.03 },
             solution: `Vi använder Torricellis ekvation och löser ut sträckan, efter att ha gjort om hastigheter till SI-enheter.
@@ -13448,7 +14079,7 @@ Det stämmer också med vad som händer: när stenen som kastades uppåt har vä
 **Svar:** Den träffar också vattnet med 19 m/s.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En förare upptäcker ett hinder på vägen 40 m framför bilen. Det tar 0,80 s innan hon börjar bromsa (reaktionstiden), och under den tiden behåller bilen sin fart. Sedan bromsar bilen med den konstanta retardationen $7{,}0\\ \\mathrm{m/s^2}$.
 
 Vilken är den högsta fart bilen kan ha haft om den ska stanna före hindret? Ange svaret i km/h.`,
@@ -13763,6 +14394,63 @@ Redan efter cirka 4 m skulle droppen alltså ha nått sin verkliga sluthastighet
 
 **Svar:** Fallsträckan är 4,1 m. Modellen utan luftmotstånd fungerar bara under de första metrarna av fallet.`,
         },
+        {
+            level: 3,
+            question: `En bil kör i 25 m/s på en landsväg och kommer ikapp en lastbil som håller den konstanta farten 15 m/s i samma körfält. Omkörning är inte möjlig. När avståndet mellan bilens front och lastbilens bakände är 30 m börjar bilföraren bromsa med konstant retardation.<br>Hur stor retardation krävs som minst för att bilen inte ska köra in i lastbilen? Ange svaret i m/s².`,
+            answer: { value: 1.7, unit: 'm/s²', tol: 0.03 },
+            solution: `**Insikten.** Så länge bilen kör fortare än lastbilen minskar avståndet mellan dem. När bilens fart har sjunkit till lastbilens fart, 15 m/s, slutar avståndet att minska, och därefter växer det. Avståndet är alltså minst just när farterna är lika. Bilen behöver därför inte stanna, den behöver bara ha bromsat ned till 15 m/s innan den hunnit ikapp lastbilen.
+
+Vi räknar med en okänd acceleration $a$ för bilen ($a < 0$ eftersom den bromsar) och låter $v_0$ vara bilens fart från början och $v_\\text{L}$ lastbilens fart.
+
+$$
+\\left[ \\begin{array}{l}
+v_0 = 25\\ \\mathrm{m/s} \\\\
+v_\\text{L} = 15\\ \\mathrm{m/s} \\\\
+d = 30\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+**Bilens sträcka fram till lika farter.** Bilen bromsar från $v_0$ till $v_\\text{L}$. Torricellis ekvation ger sträckan utan att tiden behövs:
+$$
+v_\\text{L}^{2} - v_0^{2} = 2 a s_\\text{B} \\quad\\Leftrightarrow\\quad s_\\text{B} = \\frac{v_\\text{L}^{2} - v_0^{2}}{2a}
+$$
+
+**Lastbilens sträcka under samma tid.** Lastbilen kör med konstant fart, så här behövs tiden. Ur $v = v_0 + a \\cdot t$ med sluthastigheten $v_\\text{L}$:
+$$
+v_\\text{L} = v_0 + a \\cdot t \\quad\\Leftrightarrow\\quad t = \\frac{v_\\text{L} - v_0}{a}
+$$
+$$
+s_\\text{L} = v_\\text{L} \\cdot t = \\frac{v_\\text{L}(v_\\text{L} - v_0)}{a}
+$$
+
+**Villkoret.** Bilen ska precis nå fram till lastbilen när farterna är lika. Då har bilen kört avståndet $d$ längre än lastbilen:
+$$
+s_\\text{B} - s_\\text{L} = d
+$$
+Uttrycken för $s_\\text{B}$ och $s_\\text{L}$ insatta, med gemensam nämnare $2a$:
+$$
+\\frac{v_\\text{L}^{2} - v_0^{2} - 2 v_\\text{L}^{2} + 2 v_\\text{L} v_0}{2a} = d
+$$
+$$
+\\frac{-(v_0^{2} - 2 v_0 v_\\text{L} + v_\\text{L}^{2})}{2a} = d
+$$
+$$
+-\\frac{(v_0 - v_\\text{L})^{2}}{2a} = d \\quad\\Leftrightarrow\\quad a = -\\frac{(v_0 - v_\\text{L})^{2}}{2d}
+$$
+Resultatet är Torricellis ekvation för bilens fart **i förhållande till lastbilen**: den relativa farten $v_0 - v_\\text{L}$ ska bromsas ned till noll på sträckan $d$.
+
+Insättning:
+$$
+a = -\\frac{(25 - 15)^{2}}{2 \\cdot 30} = -\\frac{100}{60} \\approx -1{,}667\\ \\mathrm{m/s^2}
+$$
+Retardationen är beloppet, cirka 1,7 m/s².
+
+**Kontroll.** Tiden blir $t = \\dfrac{15 - 25}{-1{,}667} \\approx 6{,}0\\ \\mathrm{s}$. Bilen kör då $s_\\text{B} = \\dfrac{15^{2} - 25^{2}}{2 \\cdot (-1{,}667)} \\approx 120\\ \\mathrm{m}$ och lastbilen $s_\\text{L} = 15 \\cdot 6{,}0 = 90\\ \\mathrm{m}$. Skillnaden är 30 m, precis avståndet från början.
+
+**Rimlighet.** Den som tror att bilen måste stanna inom 30 m får retardationen $\\dfrac{25^{2}}{2 \\cdot 30} \\approx 10\\ \\mathrm{m/s^2}$, mer än en bil klarar på torr asfalt. Eftersom lastbilen hela tiden kör undan räcker en mycket mjukare inbromsning, och 1,7 m/s² är en lugn inbromsning som alla bilar klarar. Svaret förutsätter att föraren börjar bromsa genast, utan reaktionstid.
+
+**Svar:** Retardationen måste vara minst 1,7 m/s².`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -13969,7 +14657,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.1-u10',
             question: `Tre horisontella krafter verkar på en låda som ligger på ett friktionsfritt golv. Lådan är i **kraftjämvikt** (står helt stilla). Beräkna storleken av kraften $F_3$.
 
@@ -14505,6 +15193,143 @@ De vågräta komposanterna bär ingenting, men de kostar kraft i linorna. Ju fla
 
 **Svar:** Nej, Elin har fel. Krafterna i linorna är tillsammans 36 N, mer än tyngden 29 N, eftersom bara de lodräta komposanterna bär amplen medan de vågräta drar mot varandra.`,
         },
+        {
+            level: 3,
+            question: `En drake med massan $m = 0{,}50\\ \\mathrm{kg}$ står stilla i luften. Linan är fäst i en pinne i marken och bildar vinkeln $\\alpha = 50^{\\circ}$ med marken. Vinden påverkar draken med kraften $F_\\text{vind}$, som är riktad snett uppåt, bort från pinnen, i vinkeln $\\beta = 60^{\\circ}$ mot vågrätt led. Linans egen massa försummas.
+
+<svg viewBox="14 26 396 256" width="502" height="324" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En drake står stilla i luften. Linan går från en pinne i marken upp till draken och bildar vinkeln alfa med marken. Till höger visar en blå pil vindkraftens riktning, i vinkeln beta mot vågrätt led.">
+<line x1="20" y1="266" x2="404" y2="266" stroke="#0f1620" stroke-width="1.6"/>
+<line x1="30" y1="266" x2="24" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="50" y1="266" x2="44" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="70" y1="266" x2="64" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="90" y1="266" x2="84" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="110" y1="266" x2="104" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="130" y1="266" x2="124" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="150" y1="266" x2="144" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="170" y1="266" x2="164" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="190" y1="266" x2="184" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="210" y1="266" x2="204" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="230" y1="266" x2="224" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="250" y1="266" x2="244" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="270" y1="266" x2="264" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="290" y1="266" x2="284" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="310" y1="266" x2="304" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="330" y1="266" x2="324" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="350" y1="266" x2="344" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="370" y1="266" x2="364" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<line x1="390" y1="266" x2="384" y2="274" stroke="rgba(15,22,32,0.35)" stroke-width="1"/>
+<rect x="57" y="257" width="6" height="18" rx="1.5" fill="#8a6a44" stroke="#0f1620" stroke-width="0.8"/>
+<line x1="60" y1="262" x2="207.8" y2="89.8" stroke="#0f1620" stroke-width="1.4"/>
+<path d="M 94 262 A 34 34 0 0 0 81.86 235.96" fill="none" stroke="rgba(15,22,32,0.7)" stroke-width="1.2"/>
+<text x="100" y="251" font-size="15" fill="#0f1620"><tspan font-style="italic">α</tspan></text>
+<text x="118" y="164" text-anchor="end" font-size="14" fill="rgba(15,22,32,0.75)">lina</text>
+<path d="M 208 90 C 216 104 198 114 207 126 C 216 138 202 146 211 160" fill="none" stroke="#0f1620" stroke-width="1"/>
+<polygon points="200,107 207,112 200,117" fill="#c8324a"/>
+<polygon points="214,107 207,112 214,117" fill="#c8324a"/>
+<polygon points="203,136 210,141 203,146" fill="#c8324a"/>
+<polygon points="217,136 210,141 217,146" fill="#c8324a"/>
+<polygon points="208,90 186,62 214,34 236,64" fill="#e8b04a" stroke="#0f1620" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="208" y1="90" x2="214" y2="34" stroke="rgba(15,22,32,0.5)" stroke-width="1"/>
+<line x1="186" y1="62" x2="236" y2="64" stroke="rgba(15,22,32,0.5)" stroke-width="1"/>
+<text x="244" y="72" font-size="14" fill="rgba(15,22,32,0.75)">drake</text>
+<line x1="318" y1="200" x2="394" y2="200" stroke="rgba(15,22,32,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="318" y1="200" x2="348" y2="148.04" stroke="#2563c9" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="352.33,150.54 353,139.38 343.67,145.54" fill="#2563c9"/>
+<path d="M 344 200 A 26 26 0 0 0 331 177.48" fill="none" stroke="rgba(15,22,32,0.7)" stroke-width="1.2"/>
+<text x="350" y="193" font-size="15" fill="#0f1620"><tspan font-style="italic">β</tspan></text>
+<text x="355" y="222" text-anchor="middle" font-size="14" fill="rgba(15,22,32,0.75)">vindkraftens</text>
+<text x="355" y="239" text-anchor="middle" font-size="14" fill="rgba(15,22,32,0.75)">riktning</text>
+</svg>
+
+a) Bestäm spännkraften $F_\\mathrm{S}$ i linan och vindkraften $F_\\text{vind}$.<br>b) Ställ upp ett generellt uttryck för $F_\\mathrm{S}$ i $m$, $g$, $\\alpha$ och $\\beta$. Använd uttrycket för att förklara vad som händer med spännkraften när linan blir brantare och $\\alpha$ närmar sig $\\beta$. Kan draken stå stilla om linan lutar lika mycket som vindkraften eller mer?`,
+            answer: { value: 14, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 14, unit: 'N', tol: 0.03, etikett: '$F_\\mathrm{S} =$' },
+                { del: 'a', value: 18, unit: 'N', tol: 0.03, etikett: '$F_\\text{vind} =$' },
+                { del: 'b' },
+            ],
+            solution: `**Newtons första lag.** Draken står stilla, så kraftresultanten på den är noll. Tre krafter verkar på draken: tyngdkraften $F_\\mathrm{G}$ rakt nedåt, spännkraften $F_\\mathrm{S}$ längs linan snett nedåt mot pinnen och vindkraften $F_\\text{vind}$ snett uppåt bort från pinnen. Ingen av de sneda krafterna är känd, så vi delar upp dem i komposanter och kräver att komposanterna tar ut varandra i varje led för sig.
+
+Tyngdkraften är
+
+$$
+F_\\mathrm{G} = m \\cdot g = 0{,}50 \\cdot 9{,}82 = 4{,}91\\ \\mathrm{N}
+$$
+
+**Vågrätt led.** Vindkraften och spännkraften är hypotenusor i var sin krafttriangel, och deras vågräta komposanter är de närliggande kateterna till vinklarna $\\beta$ och $\\alpha$. Vindkraftens komposant pekar bort från pinnen och linans mot pinnen, så de är lika stora:
+
+$$
+F_\\text{vind} \\cdot \\cos \\beta = F_\\mathrm{S} \\cdot \\cos \\alpha \\tag{1}
+$$
+
+**Lodrätt led.** De lodräta komposanterna är de motstående kateterna. Vindkraftens komposant pekar uppåt, och den ska bära både tyngdkraften och linans komposant, som båda pekar nedåt:
+
+$$
+F_\\text{vind} \\cdot \\sin \\beta = F_\\mathrm{G} + F_\\mathrm{S} \\cdot \\sin \\alpha \\tag{2}
+$$
+
+Ur ekvation (1) fås
+
+$$
+F_\\text{vind} = \\dfrac{F_\\mathrm{S} \\cdot \\cos \\alpha}{\\cos \\beta} \\tag{3}
+$$
+
+**b)** Vi löser först generellt, eftersom a) sedan bara är en insättning. Detta i ekvation (2), $F_\\text{vind} \\cdot \\sin \\beta = F_\\mathrm{G} + F_\\mathrm{S} \\cdot \\sin \\alpha$, ger
+
+$$
+\\dfrac{F_\\mathrm{S} \\cdot \\cos \\alpha}{\\cos \\beta} \\cdot \\sin \\beta = F_\\mathrm{G} + F_\\mathrm{S} \\cdot \\sin \\alpha
+$$
+
+Eftersom $\\dfrac{\\sin \\beta}{\\cos \\beta} = \\tan \\beta$ kan vänsterledet skrivas om:
+
+$$
+F_\\mathrm{S} \\cdot \\cos \\alpha \\cdot \\tan \\beta = F_\\mathrm{G} + F_\\mathrm{S} \\cdot \\sin \\alpha
+$$
+
+Subtrahera $F_\\mathrm{S} \\cdot \\sin \\alpha$ i båda led:
+
+$$
+F_\\mathrm{S} \\cdot \\cos \\alpha \\cdot \\tan \\beta \\mathbin{\\boldsymbol{-}} \\boldsymbol{F_\\mathrm{S} \\cdot \\sin \\alpha} = F_\\mathrm{G} \\mathbin{\\boldsymbol{-}} \\boldsymbol{F_\\mathrm{S} \\cdot \\sin \\alpha}
+$$
+
+$$
+F_\\mathrm{S} \\cdot (\\cos \\alpha \\cdot \\tan \\beta - \\sin \\alpha) = F_\\mathrm{G}
+$$
+
+Bryt ut $\\cos \\alpha$ ur parentesen. Eftersom $\\dfrac{\\sin \\alpha}{\\cos \\alpha} = \\tan \\alpha$ blir parentesen $\\cos \\alpha \\cdot (\\tan \\beta - \\tan \\alpha)$:
+
+$$
+F_\\mathrm{S} \\cdot \\cos \\alpha \\cdot (\\tan \\beta - \\tan \\alpha) = m \\cdot g
+$$
+
+Dividera med $\\cos \\alpha \\cdot (\\tan \\beta - \\tan \\alpha)$ i båda led:
+
+$$
+F_\\mathrm{S} = \\dfrac{m \\cdot g}{\\cos \\alpha \\cdot (\\tan \\beta - \\tan \\alpha)}
+$$
+
+**Vad händer när linan blir brantare?** När $\\alpha$ ökar mot $\\beta$ närmar sig $\\tan \\alpha$ värdet $\\tan \\beta$, och skillnaden $\\tan \\beta - \\tan \\alpha$ i nämnaren går mot noll. Täljaren $m \\cdot g$ är densamma hela tiden, så spännkraften växer utan gräns. Om $\\alpha = \\beta$ finns ingen lösning alls, och om $\\alpha > \\beta$ blir nämnaren negativ, vilket skulle betyda att linan måste trycka på draken i stället för att dra. Det kan en lina inte göra.
+
+Fysikaliskt: pekar linan och vindkraften åt exakt motsatta håll kan de bara ta ut varandra, och då finns ingenting kvar som bär tyngdkraften. Vindkraften måste därför alltid peka brantare uppåt än linan pekar nedåt.
+
+**Svar:** $F_\\mathrm{S} = \\dfrac{m \\cdot g}{\\cos \\alpha \\cdot (\\tan \\beta - \\tan \\alpha)}$. När $\\alpha$ närmar sig $\\beta$ växer spännkraften utan gräns, och draken kan inte stå stilla om linan lutar lika mycket som vindkraften eller mer.
+
+**a)** Insättning av $\\alpha = 50^{\\circ}$, $\\beta = 60^{\\circ}$ och $m \\cdot g = 4{,}91\\ \\mathrm{N}$ i uttrycket från b):
+
+$$
+F_\\mathrm{S} = \\dfrac{4{,}91}{\\cos 50^{\\circ} \\cdot (\\tan 60^{\\circ} - \\tan 50^{\\circ})} = 14{,}137\\ldots \\approx 14\\ \\mathrm{N}
+$$
+
+Detta i ekvation (3), $F_\\text{vind} = \\dfrac{F_\\mathrm{S} \\cdot \\cos \\alpha}{\\cos \\beta}$, ger
+
+$$
+F_\\text{vind} = \\dfrac{14{,}137\\ldots \\cdot \\cos 50^{\\circ}}{\\cos 60^{\\circ}} = 18{,}175\\ldots \\approx 18\\ \\mathrm{N}
+$$
+
+**Rimlighet:** Kontrollera det lodräta ledet med de oavrundade värdena. Vindkraftens lodräta komposant är $18{,}175\\ldots \\cdot \\sin 60^{\\circ} \\approx 15{,}7\\ \\mathrm{N}$, och tyngdkraften plus linans lodräta komposant är $4{,}91 + 14{,}137\\ldots \\cdot \\sin 50^{\\circ} \\approx 15{,}7\\ \\mathrm{N}$. Det stämmer. Vindkraften är större än spännkraften, vilket den måste vara eftersom den ska lyfta både draken och linans drag nedåt.
+
+**Svar:** Spännkraften är 14 N och vindkraften 18 N.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -14781,7 +15606,7 @@ Tiden $2{,}3\\ \\mathrm{s}$ har två värdesiffror, så svaret avrundas till tv�
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.2-u11',
             question: `Två lådor, A (massa 3,0 kg) och B (massa 2,0 kg), är förbundna med ett lätt, osträckbart snöre och ligger på ett friktionsfritt bord. En horisontell kraft $F = 15\\ \\mathrm{N}$ drar i låda A så att hela systemet glider i väg med B på släp. Snöret går mellan dem och drar därför B framåt med en spännkraft $F_\\mathrm{S}$.
 
@@ -15380,6 +16205,52 @@ $$
 
 **Svar:** Kraften är cirka 0,60 N och vagnens massa cirka 0,40 kg.`,
         },
+        {
+            level: 3,
+            question: `En bilist påstår två saker om full inbromsning på torr asfalt:<br>1. Kör jag dubbelt så fort blir bromssträckan dubbelt så lång.<br>2. Med ett släp stannar bilen lika fort som utan, eftersom ett tyngre ekipage också trycker hårdare mot vägen.<br>Vid full inbromsning är bilens bromskraft 0,80 gånger bilens tyngdkraft. Släpet har inga egna bromsar, och dess tyngd vilar helt på släpets egna hjul. Släpets massa är hälften av bilens.<br>Undersök båda påståendena och motivera med beräkningar. Hur många gånger så lång blir bromssträckan med släpet som utan, från samma fart? Anta konstant retardation och bortse från reaktionstiden och luftmotståndet.`,
+            answer: { value: 1.5, unit: 'gånger', tol: 0.03 },
+            solution: `Varken bilens massa eller farten är given. Vi kallar bilens massa *m* och farten när inbromsningen börjar $v_0$, och låter dem stå kvar som beteckningar.
+
+**Bilen utan släp.** Tyngdkraften och normalkraften tar ut varandra, och luftmotståndet försummas. Bromskraften är alltså den resulterande kraften, $F_R = 0{,}80 \\cdot m \\cdot g$. Newtons andra lag ger retardationens belopp:
+
+$$
+F_R = m \\cdot a \\quad\\Leftrightarrow\\quad a = \\frac{F_R}{m} = \\frac{0{,}80 \\cdot m \\cdot g}{m} = 0{,}80 \\cdot g
+$$
+
+Massan tar ut sig: en tyngre bil har större bromskraft, men också större tröghet, och de två effekterna väger exakt jämnt.
+
+Bilen stannar, så sluthastigheten är $v = 0$. Med konstant retardation *a* på bromssträckan *s* gäller
+
+$$
+v^{2} - v_0^{2} = -2as \\quad\\Leftrightarrow\\quad s = \\frac{v_0^{2}}{2a}
+$$
+
+**Påstående 1.** Bromssträckan är proportionell mot farten i kvadrat. Dubbelt så hög fart ger
+
+$$
+s_\\text{dubbel} = \\frac{(2v_0)^{2}}{2a} = \\frac{4 \\cdot v_0^{2}}{2a} = 4 \\cdot s
+$$
+
+Bromssträckan blir alltså fyra gånger så lång, inte dubbelt så lång. Påståendet stämmer inte.
+
+**Påstående 2.** Släpet har massan $0{,}50 \\cdot m$, så ekipaget har massan $m + 0{,}50 \\cdot m = 1{,}5 \\cdot m$. Bromskraften är fortfarande $0{,}80 \\cdot m \\cdot g$: det är bara bilens hjul som bromsar, och släpets tyngd vilar på släpets hjul, som rullar fritt. Newtons andra lag på hela ekipaget:
+
+$$
+a_\\text{släp} = \\frac{F_R}{m + 0{,}50 \\cdot m} = \\frac{0{,}80 \\cdot m \\cdot g}{1{,}5 \\cdot m} = \\frac{0{,}80 \\cdot g}{1{,}5}
+$$
+
+Vi jämför bromssträckorna från samma fart:
+
+$$
+\\frac{s_\\text{släp}}{s} = \\dfrac{\\dfrac{v_0^{2}}{2a_\\text{släp}}}{\\dfrac{v_0^{2}}{2a}} = \\frac{a}{a_\\text{släp}} = \\dfrac{0{,}80 \\cdot g}{\\dfrac{0{,}80 \\cdot g}{1{,}5}} = 1{,}5
+$$
+
+Både massan och farten tar ut sig, så svaret gäller för alla bilar och alla farter. Påståendet stämmer inte: släpets tyngd ökar ekipagets tröghet men inte bromskraften, eftersom den inte trycker på de hjul som bromsar. Hade släpet haft egna bromsar med samma bromskraft i förhållande till sin tyngd, hade massan tagit ut sig även här, och bromssträckan hade blivit densamma som utan släp.
+
+**Rimlighet.** Utan släp är retardationen $a = 0{,}80 \\cdot 9{,}82 = 7{,}856\\ \\mathrm{m/s^2}$, vilket är rimligt för en bil på torr asfalt. Från $90\\ \\mathrm{km/h} = 25\\ \\mathrm{m/s}$ blir bromssträckan $\\dfrac{25^{2}}{2 \\cdot 7{,}856} \\approx 40\\ \\mathrm{m}$ utan släp och ungefär 60 m med släpet.
+
+**Svar:** Inget av påståendena stämmer. Dubbelt så hög fart ger fyra gånger så lång bromssträcka, och med släpet blir bromssträckan 1,5 gånger så lång som utan.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -15508,7 +16379,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En astronaut med massan 90 kg (inklusive dräkt) svävar stilla 15 m från rymdstationens luftsluss, utan säkerhetslina. För att ta sig tillbaka kastar hon sin verktygslåda (4,0 kg) rakt **bort** från stationen. Under kastet, som varar 0,40 s, verkar hon på lådan med den genomsnittliga kraften 54 N.
 
 a) Vilken fart får astronauten av kastet?
@@ -16224,6 +17095,61 @@ Rimlighet: kraften på en del av stapeln är proportionell mot massan ovanför d
 
 **Svar:** 28 N`,
         },
+        {
+            level: 3,
+            question: `Elin står på snön vid stranden av en frusen sjö och drar en släde med ved mot sig över isen med ett rep. Repet ligger utsträckt längs isen, och friktionen mellan isen och släden respektive repet kan försummas. Släden med veden har massan $26\\ \\mathrm{kg}$, repet har massan $2{,}0\\ \\mathrm{kg}$, och Elin drar i repets ände med den vågräta kraften $56\\ \\mathrm{N}$.
+
+Elin påstår: ”Repet drar släden med precis samma kraft som jag drar i repet. Kraft och motkraft är ju alltid lika stora.”
+
+Stämmer påståendet? Styrk ditt svar med fysikaliska resonemang och beräkningar. Ange hur stor kraft repet drar släden med, och under vilka förutsättningar Elin skulle ha rätt.`,
+            answer: { value: 52, unit: 'N', tol: 0.03 },
+            solution: `**Vilka krafter är kraft och motkraft?** Enligt Newtons tredje lag verkar kraft och motkraft på två *olika* föremål, som påverkar varandra. Här finns två sådana par:
+
+- Vid Elins hand: Elin drar repet mot sig med $56\\ \\mathrm{N}$, och repet drar Elin bort från sig med lika stor kraft.
+- Vid slädens fäste: repet drar släden mot Elin med en kraft $F_\\mathrm{s}$, och släden drar repet åt andra hållet med lika stor kraft $F_\\mathrm{s}$.
+
+Elins kraft på repet och repets kraft på släden är alltså **inte** kraft och motkraft. De verkar på olika föremål men utövas inte av varandra, så Newtons tredje lag säger ingenting om att de ska vara lika stora. Det avgörs i stället av Newtons andra lag.
+
+**Accelerationen.** Släden och repet rör sig tillsammans och får samma acceleration $a$. Krafterna mellan repet och släden är kraft och motkraft inom systemet och tar ut varandra, så den enda vågräta yttre kraften på släden och repet tillsammans är Elins $56\\ \\mathrm{N}$. Newtons andra lag på släden och repet tillsammans:
+
+$$
+\\left[ \\begin{array}{l}
+F = 56\\ \\mathrm{N} \\\\
+m_\\mathrm{s} = 26\\ \\mathrm{kg} \\\\
+m_\\mathrm{r} = 2{,}0\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$
+a = \\frac{F}{m_\\mathrm{s} + m_\\mathrm{r}} = \\frac{56}{26 + 2{,}0} = \\frac{56}{28} = 2{,}0\\ \\mathrm{m/s^2}
+$$
+
+**Kraften på släden.** Den enda vågräta kraften på släden är repets kraft $F_\\mathrm{s}$. Newtons andra lag på släden:
+
+$$
+F_\\mathrm{s} = m_\\mathrm{s} \\cdot a = 26 \\cdot 2{,}0 = 52\\ \\mathrm{N}
+$$
+
+**Kontroll med repet.** På repet verkar Elins $56\\ \\mathrm{N}$ mot henne och slädens $52\\ \\mathrm{N}$ åt andra hållet. Den resulterande kraften på repet är
+
+$$
+56 - 52 = 4{,}0\\ \\mathrm{N}
+$$
+
+och Newtons andra lag på repet ger $m_\\mathrm{r} \\cdot a = 2{,}0 \\cdot 2{,}0 = 4{,}0\\ \\mathrm{N}$. Det stämmer: skillnaden mellan krafterna i repets två ändar är just den kraft som behövs för att accelerera repet självt.
+
+**Generellt.** Med beteckningarna ovan och samma resonemang blir
+
+$$
+F_\\mathrm{s} = m_\\mathrm{s} \\cdot a = \\frac{m_\\mathrm{s}}{m_\\mathrm{s} + m_\\mathrm{r}} \\cdot F
+$$
+
+Kvoten $\\dfrac{m_\\mathrm{s}}{m_\\mathrm{s} + m_\\mathrm{r}}$ är mindre än 1 så länge repet har massa och accelereras. Här är den $\\dfrac{26}{28} \\approx 0{,}93$, så repet för vidare ungefär 93 % av Elins kraft. Skillnaden blir försumbar när repets massa är mycket liten jämfört med slädens, och den försvinner helt när repet inte accelereras (då är den resulterande kraften på repet noll, och krafterna i dess ändar lika stora).
+
+Rimlighet: repet har ungefär en fjortondel av den totala massan, och det är just den andelen av Elins kraft, $\\dfrac{2{,}0}{28} \\cdot 56 = 4{,}0\\ \\mathrm{N}$, som går åt till att accelerera repet.
+
+**Svar:** Nej, påståendet stämmer inte. Elins kraft på repet och repets kraft på släden är inte kraft och motkraft, och repet drar släden med $52\\ \\mathrm{N}$, alltså $4{,}0\\ \\mathrm{N}$ mindre än Elin drar. Elin skulle ha rätt om repets massa var försumbar eller om repet inte accelererades.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -16367,7 +17293,7 @@ Massan och kraften har två värdesiffror, så svaret avrundas till två värdes
 **Svar:** Normalkraften är 370 N.`,
         },
         {
-            level: 2,
+            level: 1,
             penna: 'ov-fy1-3.4-u8',
             question: `En vikt på 12 kg hänger i ett snöre från taket och är helt i vila. Hur stor är **spännkraften** i snöret? Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
             answer: { value: 117.84, unit: 'N', tol: 0.02 },
@@ -16461,7 +17387,7 @@ Accelerationen har två värdesiffror, så svaret avrundas till två värdesiffr
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.4-u11',
             question: `En person med massan 70 kg står på en personvåg i en hiss. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
 
@@ -16522,7 +17448,7 @@ Massan och accelerationerna har två värdesiffror, så svaren avrundas till tv�
 **Generell slutsats:** Vågens utslag $F_N = m(g + a)$ kallas ofta för *skenbar vikt* (apparent weight). Om hissen faller fritt ($a = -g$) visar vågen noll, eftersom person och våg då accelererar lika fort nedåt och ingen normalkraft behövs. Detta är samma fenomen som astronauter upplever i kretsande rymdfarkoster.`,
         },
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.4-u12',
             question: `En basketspelare med massan 78 kg hoppar rakt upp för att blocka ett skott. Han böjer först knäna så att tyngdpunkten sänks 0,40 m, och trycker sedan ifrån genom just denna sträcka. Han lämnar golvet med en fart som räcker för att lyfta tyngdpunkten 0,85 m.
 
@@ -17116,6 +18042,159 @@ Det gäller generellt: den lättare personen lyfter alltid först, och den tyngr
 
 **Svar:** Omar har fel. Hans våg kan som minst visa 23 kg, och då lyfter Sara precis från sin våg.`,
         },
+        {
+            level: 3,
+            question: `En taklampa hänger i en kedja från taket i en hiss. Kedjan tål en spännkraft som är högst 1,5 gånger så stor som lampans tyngd. Lampans massa är inte känd. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.<br>Hur stor acceleration kan hissen ha innan kedjan brister? Utred också under vilka delar av en hissfärd, uppåt eller nedåt, som det finns en risk att kedjan brister.
+
+Ange accelerationen i m/s².`,
+            answer: { value: 4.91, unit: 'm/s²', tol: 0.03 },
+            solution: `Två krafter verkar på lampan: tyngdkraften $F_\\mathrm{G} = m \\cdot g$ nedåt och spännkraften $F_\\mathrm{S}$ från kedjan uppåt. Lampan hänger still i förhållande till hissen, så den har samma acceleration $a$ som hissen. Vi väljer **uppåt som positiv riktning**, så att $a > 0$ betyder en acceleration riktad uppåt.
+
+Newtons andra lag på lampan:
+
+$$
+F_\\mathrm{R} = m \\cdot a \\quad\\Rightarrow\\quad F_\\mathrm{S} - m \\cdot g = m \\cdot a \\quad\\Leftrightarrow\\quad F_\\mathrm{S} = m \\cdot (g + a)
+$$
+
+Spännkraften är alltså större än tyngden bara när $a > 0$, det vill säga när accelerationen är riktad uppåt.
+
+Kedjan håller så länge spännkraften är högst 1,5 gånger tyngden:
+
+$$
+m \\cdot (g + a) \\leq 1{,}5 \\cdot m \\cdot g
+$$
+
+Massan $m$ är okänd, men den finns i båda leden. Dividera båda led med $m$:
+
+$$
+g + a \\leq 1{,}5 \\cdot g
+$$
+
+Subtrahera $g$ från båda led:
+
+$$
+a \\leq 0{,}5 \\cdot g
+$$
+
+Den största tillåtna accelerationen är alltså
+
+$$
+a_{\\max} = 0{,}5 \\cdot 9{,}82 = 4{,}91 \\approx 4{,}9\\ \\mathrm{m/s^2}
+$$
+
+Svaret gäller för alla lampor, eftersom massan tog ut sig. En tyngre lampa drar visserligen hårdare i kedjan, men kedjan i uppgiften tål en kraft som växer i samma takt med lampans tyngd.
+
+**När finns risken?** Det som avgör är accelerationens riktning, inte åt vilket håll hissen åker:
+
+- Hissen **startar uppåt**: farten uppåt ökar, accelerationen är riktad uppåt och $F_\\mathrm{S} > F_\\mathrm{G}$.
+- Hissen **bromsar in på väg nedåt**: farten nedåt minskar, så accelerationen är också här riktad uppåt och $F_\\mathrm{S} > F_\\mathrm{G}$.
+- Med konstant fart, uppåt eller nedåt, är $a = 0$ och $F_\\mathrm{S} = F_\\mathrm{G}$.
+- När hissen startar nedåt eller bromsar in på väg uppåt är accelerationen riktad nedåt, och då är $F_\\mathrm{S} < F_\\mathrm{G}$. Där finns ingen risk.
+
+Rimlighet: en vanlig personhiss accelererar med ungefär $1\\ \\mathrm{m/s^2}$, långt under $4{,}9\\ \\mathrm{m/s^2}$. Kedjan klarar alltså normal drift med god marginal. Faktorn 1,5 har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** Hissens acceleration får vara högst 4,9 m/s² riktad uppåt, oavsett lampans massa. Risken finns när hissen startar uppåt och när den bromsar in på väg nedåt.`,
+        },
+        {
+            level: 3,
+            question: `En elev står stilla på en kraftplatta och gör sedan ett upphopp rakt uppåt. Grafen visar normalkraften $F_\\mathrm{N}$ från plattan på eleven som funktion av tiden $t$, fram till att hon landar. Anta att normalkraften är konstant under frånskjutet, så som grafen visar, och räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
+
+${makeDiagram({
+    xMax: 1.2, yMax: 1200,
+    xTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2],
+    yTicks: [0, 200, 400, 600, 800, 1000, 1200],
+    yLabel: '<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3">N</tspan><tspan dy="-3"> (N)</tspan>',
+    paths: [{ points: [[0, 600], [0.4, 600], [0.4, 1000], [0.7, 1000], [0.7, 0], [1.1, 0], [1.2, 1200]], color: '#1c3d6b', width: 2.6 }],
+})}
+
+a) Hur högt lyfts elevens tyngdpunkt över läget där hon lämnar plattan? Kontrollera svaret med en annan del av grafen.<br>b) En klasskamrat påstår: ”Trycker hon ifrån med en dubbelt så stor normalkraft under lika lång tid, hoppar hon dubbelt så högt.” Undersök om påståendet stämmer.
+
+Ange svaret i a) i m.`,
+            answer: { value: 0.1964, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 0.1964, unit: 'm', tol: 0.03 },
+                { del: 'b' },
+            ],
+            solution: `Grafen visar tre skeden: eleven står stilla (0 till 0,40 s), hon trycker ifrån (0,40 till 0,70 s) och hon är i luften (0,70 till 1,10 s), där normalkraften är noll eftersom hon inte rör plattan. Vid 1,10 s landar hon.
+
+**a)** *Massan.* När eleven står stilla är kraftresultanten noll, så normalkraften är lika stor som tyngden. Grafen ger $F_\\mathrm{G} = 600\\ \\mathrm{N}$, och massan blir
+
+$$
+F_\\mathrm{G} = m \\cdot g \\quad\\Leftrightarrow\\quad m = \\frac{F_\\mathrm{G}}{g} = \\frac{600}{9{,}82} = 61{,}099\\ldots\\ \\mathrm{kg}
+$$
+
+*Accelerationen under frånskjutet.* Nu verkar normalkraften $F_\\mathrm{N} = 1\\,000\\ \\mathrm{N}$ uppåt och tyngdkraften nedåt. Newtons andra lag med uppåt som positiv riktning:
+
+$$
+F_\\mathrm{R} = m \\cdot a \\quad\\Rightarrow\\quad F_\\mathrm{N} - F_\\mathrm{G} = m \\cdot a \\quad\\Leftrightarrow\\quad a = \\frac{F_\\mathrm{N} - F_\\mathrm{G}}{m}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+F_\\mathrm{N} = 1\\,000\\ \\mathrm{N} \\\\
+F_\\mathrm{G} = 600\\ \\mathrm{N} \\\\
+m = 61{,}099\\ldots\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$
+a = \\frac{1\\,000 - 600}{61{,}099\\ldots} = 6{,}5466\\ldots\\ \\mathrm{m/s^2}
+$$
+
+*Farten när hon lämnar plattan.* Hon startar från vila och accelererar under $\\Delta t = 0{,}70 - 0{,}40 = 0{,}30\\ \\mathrm{s}$:
+
+$$
+v = a \\cdot \\Delta t = 6{,}5466\\ldots \\cdot 0{,}30 = 1{,}964\\ \\mathrm{m/s}
+$$
+
+*Höjden.* I luften verkar bara tyngdkraften, så farten uppåt minskar med $g$ varje sekund tills den är noll i högsta punkten. Med $v_0 = 1{,}964\\ \\mathrm{m/s}$, sluthastigheten 0 och accelerationen $-g$ ger sambandet $v^2 - v_0^2 = 2 \\cdot a \\cdot s$:
+
+$$
+0 - v_0^2 = -2 \\cdot g \\cdot h \\quad\\Leftrightarrow\\quad h = \\frac{v_0^2}{2 \\cdot g} = \\frac{1{,}964^2}{2 \\cdot 9{,}82} = 0{,}1964 \\approx 0{,}20\\ \\mathrm{m}
+$$
+
+*Kontroll med tiden i luften.* Grafen visar att hon är i luften $1{,}10 - 0{,}70 = 0{,}40\\ \\mathrm{s}$. Hon landar på samma höjd som hon lämnade plattan, så resan uppåt och resan nedåt tar lika lång tid, $0{,}20\\ \\mathrm{s}$ var. Under fallet från högsta punkten, från vila, faller hon
+
+$$
+h = \\frac{g \\cdot t^2}{2} = \\frac{9{,}82 \\cdot 0{,}20^2}{2} = 0{,}1964\\ \\mathrm{m}
+$$
+
+Båda delarna av grafen ger samma höjd, så mätningen hänger ihop. De avlästa värdena har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+**Svar:** Tyngdpunkten lyfts 0,20 m, och det stämmer med att hon är i luften i 0,40 s.
+
+**b)** Ställ upp höjden generellt. Ur a) gäller
+
+$$
+h = \\frac{v^2}{2 \\cdot g} \\quad \\text{och} \\quad v = a \\cdot \\Delta t = \\frac{(F_\\mathrm{N} - F_\\mathrm{G}) \\cdot \\Delta t}{m}
+$$
+
+Insättning av $v$ i uttrycket för $h$ ger
+
+$$
+h = \\frac{(F_\\mathrm{N} - F_\\mathrm{G})^2 \\cdot \\Delta t^2}{2 \\cdot g \\cdot m^2}
+$$
+
+Höjden beror alltså inte på normalkraften i sig, utan på **skillnaden** $F_\\mathrm{N} - F_\\mathrm{G}$, och den skillnaden står i kvadrat. Det är bara den del av normalkraften som är större än tyngden som accelererar eleven uppåt.
+
+Med dubbelt så stor normalkraft, $2\\,000\\ \\mathrm{N}$, blir skillnaden $2\\,000 - 600 = 1\\,400\\ \\mathrm{N}$ i stället för $1\\,000 - 600 = 400\\ \\mathrm{N}$, alltså
+
+$$
+\\frac{1\\,400}{400} = 3{,}5
+$$
+
+gånger så stor. Tiden, massan och $g$ är desamma, så höjden blir
+
+$$
+3{,}5^2 = 12{,}25
+$$
+
+gånger så stor, ungefär $12{,}25 \\cdot 0{,}1964 = 2{,}4059 \\approx 2{,}4\\ \\mathrm{m}$.
+
+Modellen bortser dock från att frånskjutet är begränsat av hur långt benen kan sträckas. Med en större acceleration är benen sträckta tidigare, så hon kan inte trycka ifrån under lika lång tid. Den verkliga höjden blir därför mindre än 2,4 m, men fortfarande mycket mer än dubbelt så stor.
+
+**Svar:** Påståendet stämmer inte. Höjden växer med kvadraten av skillnaden mellan normalkraften och tyngden, så enligt modellen skulle hon hoppa ungefär 12 gånger så högt, cirka 2,4 m.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -17504,7 +18583,7 @@ Svaret avrundas till fyra värdesiffror, som jordens radie.
 **Generell slutsats:** Metoden är kraftfull: när samma konstanter förekommer i båda leden försvinner de, och problemet löses utan att man ens behöver slå upp deras värden. Notera också att satelliter på låg bana (400 km, som ISS) har nästan full tyngdfaktor. "Tyngdlösheten" ombord beror på det fria fallet runt jorden, inte på avståndet.`,
         },
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.5-u11',
             question: `Mars har massan $6{,}39 \\cdot 10^{23}\\ \\mathrm{kg}$ och radien $3\\,389\\ \\mathrm{km}$. Beräkna **tyngdfaktorn $g_\\text{Mars}$** vid Mars yta (i N/kg). Räkna med $G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{Nm^2/kg^2}$.`,
             answer: { value: 3.71, unit: 'N/kg', tol: 0.03 },
@@ -18148,6 +19227,73 @@ Svaret avrundas till två värdesiffror. Rimlighet: en atomkärna är ungefär $
 
 **Svar:** $6{,}7 \\cdot 10^{-26}\\ \\mathrm{m}$`,
         },
+        {
+            level: 3,
+            question: `Tabellen visar tyngdfaktorn $g$ på olika avstånd $r$ från jordens medelpunkt, bestämd ur satelliters banor. Det första värdet gäller vid jordytan.
+
+| $r$ (km) | $g$ (N/kg) |
+|---|---|
+| 6 371 | 9,81 |
+| 7 000 | 8,13 |
+| 8 000 | 6,22 |
+| 10 000 | 3,98 |
+| 15 000 | 1,77 |
+
+En elev påstår att tyngdfaktorn är omvänt proportionell mot avståndet till jordens medelpunkt. Undersök med hjälp av mätvärdena hur $g$ beror av $r$, ställ upp en matematisk modell för $g$ och använd den för att bestämma jordens massa. Räkna med $G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{Nm^2/kg^2}$ och ange svaret i kg.`,
+            answer: { value: 5.97e24, unit: 'kg', tol: 0.02 },
+            solution: `**Elevens modell.** Om $g$ vore omvänt proportionell mot $r$ skulle produkten $g \\cdot r$ vara densamma för alla mätningar. Vi räknar ut produkten med $r$ i meter, till exempel $r = 6\\,371\\ \\mathrm{km} = 6{,}371 \\cdot 10^{6}\\ \\mathrm{m}$:
+
+| $r$ (m) | $g$ (N/kg) | $g \\cdot r$ | $g \\cdot r^{2}$ |
+|---|---|---|---|
+| $6{,}371 \\cdot 10^{6}$ | 9,81 | $6{,}25 \\cdot 10^{7}$ | $3{,}982 \\cdot 10^{14}$ |
+| $7{,}00 \\cdot 10^{6}$ | 8,13 | $5{,}69 \\cdot 10^{7}$ | $3{,}984 \\cdot 10^{14}$ |
+| $8{,}00 \\cdot 10^{6}$ | 6,22 | $4{,}98 \\cdot 10^{7}$ | $3{,}981 \\cdot 10^{14}$ |
+| $10{,}0 \\cdot 10^{6}$ | 3,98 | $3{,}98 \\cdot 10^{7}$ | $3{,}980 \\cdot 10^{14}$ |
+| $15{,}0 \\cdot 10^{6}$ | 1,77 | $2{,}66 \\cdot 10^{7}$ | $3{,}983 \\cdot 10^{14}$ |
+
+Produkten $g \\cdot r$ sjunker från $6{,}25 \\cdot 10^{7}$ till $2{,}66 \\cdot 10^{7}$, mer än en halvering. Den är alltså inte konstant, och elevens påstående stämmer inte: $g$ minskar snabbare än $\\dfrac{1}{r}$.
+
+**En bättre modell.** Produkten $g \\cdot r^{2}$ är i stället nästan exakt densamma i alla rader, cirka $3{,}98 \\cdot 10^{14}\\ \\mathrm{Nm^2/kg}$. Det betyder att $g$ är omvänt proportionell mot kvadraten på avståndet:
+
+$$
+g \\cdot r^{2} = k \\quad\\Leftrightarrow\\quad g = \\frac{k}{r^{2}}
+$$
+
+Medelvärdet av de fem produkterna ger konstanten:
+
+$$
+k = \\frac{3{,}982 + 3{,}984 + 3{,}981 + 3{,}980 + 3{,}983}{5} \\cdot 10^{14} \\approx 3{,}982 \\cdot 10^{14}\\ \\mathrm{Nm^2/kg}
+$$
+
+**Koppling till gravitationslagen.** Tyngdkraften på ett föremål med massan $m$ på avståndet $r$ kan skrivas både som $F_G = m \\cdot g$ och med Newtons gravitationslag. Det är samma kraft, så uttrycken sätts lika, och $m$ finns som faktor i båda leden och divideras bort:
+
+$$
+m \\cdot g = G \\cdot \\frac{m \\cdot m_j}{r^{2}} \\quad\\Leftrightarrow\\quad g = \\frac{G \\cdot m_j}{r^{2}}
+$$
+
+Teorin ger alltså samma form som mätvärdena, och konstanten i modellen är $k = G \\cdot m_j$. Vi löser ut jordens massa $m_j$ genom att dividera båda leden med $G$:
+
+$$
+m_j = \\frac{k}{G}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+k = 3{,}982 \\cdot 10^{14}\\ \\mathrm{Nm^2/kg} \\\\
+G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{Nm^2/kg^2}
+\\end{array} \\right]
+$$
+
+$$
+m_j = \\frac{3{,}982 \\cdot 10^{14}}{6{,}67 \\cdot 10^{-11}} = 5{,}970\\ldots \\cdot 10^{24}\\ \\mathrm{kg} \\approx 5{,}97 \\cdot 10^{24}\\ \\mathrm{kg}
+$$
+
+Svaret avrundas till tre värdesiffror, som mätvärdena och $G$.
+
+**Rimlighet.** Tabellvärdet för jordens massa är $5{,}972 \\cdot 10^{24}\\ \\mathrm{kg}$, så modellen och mätningarna stämmer mycket väl. Att $g \\cdot r^{2}$ är konstant även på 15 000 km avstånd visar att modellen gäller långt ut från jorden, inte bara nära ytan.
+
+**Svar:** Elevens påstående stämmer inte. Tyngdfaktorn är omvänt proportionell mot kvadraten på avståndet, $g = \\dfrac{k}{r^{2}}$ med $k \\approx 3{,}98 \\cdot 10^{14}\\ \\mathrm{Nm^2/kg}$, och jordens massa blir $5{,}97 \\cdot 10^{24}\\ \\mathrm{kg}$.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -18372,7 +19518,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.6-u10',
             question: `En låda med massan 12 kg dras längs ett plant golv enligt figuren. Friktionstalet mellan låda och golv är 0,30. Beräkna lådans **acceleration**. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
 
@@ -18435,7 +19581,7 @@ $$
 **Generell slutsats:** När en kraft drar i en vinkel uppåt på ett friktions­belastat föremål påverkar den **både** den drivande komposanten och normalkraften. Det finns alltid en **optimal vinkel** $\\alpha_\\text{opt}$ som maximerar accelerationen. För stora vinklar lyfter man föremålet effektivt men drar inte framåt; för små vinklar drar man bra framåt men maximerar friktionen.`,
         },
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.6-u11',
             question: `En framhjulsdriven bil med massan 1 400 kg står på torr asfalt, där friktionstalet mellan däck och väg är 0,90. Hälften av bilens tyngd vilar på de drivande framhjulen.<br>a) Hur stor är den största acceleration bilen kan få utan att drivhjulen spinner loss?<br>b) Hur kort kan tiden 0–100 km/h då som bäst bli?
 
@@ -19051,6 +20197,135 @@ $$
 
 **Svar:** Högst 98 N`,
         },
+        {
+            level: 3,
+            question: `En elev ska flytta en tung låda med konstant hastighet längs ett plant golv. Hon kan antingen **skjuta** på lådan med en kraft som är riktad snett nedåt, $30^\\circ$ under det vågräta, eller **dra** i ett rep som är riktat snett uppåt, $30^\\circ$ över det vågräta. Friktionstalet mellan lådan och golvet är 0,40. Lådans massa är inte känd.
+
+Hur många procent större kraft krävs om hon skjuter än om hon drar? Visa hur du kommer fram till ditt svar.`,
+            answer: { value: 60, unit: '%', tol: 0.03 },
+            solution: `Massan är inte given, så uppgiften löses generellt. Kalla elevens kraft $F$, vinkeln mot det vågräta $\\alpha$ och lådans massa $m$. Kraften delas upp i en vågrät komposant $F \\cdot \\cos \\alpha$ och en lodrät komposant $F \\cdot \\sin \\alpha$.
+
+Lådan glider med konstant hastighet. Enligt Newtons första lag är då den resulterande kraften noll, både i lodled och i sidled.
+
+**Skjuta.** Den lodräta komposanten pekar nedåt och trycker lådan mot golvet. Golvet måste då bära både tyngdkraften och den komposanten, så kraftbalansen i lodled ger
+
+$$
+F_N = m \\cdot g + F \\cdot \\sin \\alpha
+$$
+
+I sidled är den vågräta komposanten lika stor som friktionskraften $F_f = \\mu \\cdot F_N$:
+
+$$
+F \\cdot \\cos \\alpha = \\mu \\cdot (m \\cdot g + F \\cdot \\sin \\alpha)
+$$
+
+$$
+F \\cdot \\cos \\alpha - \\mu \\cdot F \\cdot \\sin \\alpha = \\mu \\cdot m \\cdot g \\quad\\Leftrightarrow\\quad F_\\text{skjut} = \\frac{\\mu \\cdot m \\cdot g}{\\cos \\alpha - \\mu \\cdot \\sin \\alpha} \\tag{1}
+$$
+
+**Dra.** Nu pekar den lodräta komposanten uppåt och lyfter en del av lådans tyngd, så golvet behöver bära mindre:
+
+$$
+F_N = m \\cdot g - F \\cdot \\sin \\alpha
+$$
+
+$$
+F \\cdot \\cos \\alpha = \\mu \\cdot (m \\cdot g - F \\cdot \\sin \\alpha)
+$$
+
+$$
+F \\cdot \\cos \\alpha + \\mu \\cdot F \\cdot \\sin \\alpha = \\mu \\cdot m \\cdot g \\quad\\Leftrightarrow\\quad F_\\text{dra} = \\frac{\\mu \\cdot m \\cdot g}{\\cos \\alpha + \\mu \\cdot \\sin \\alpha} \\tag{2}
+$$
+
+**Jämförelse.** Kvoten mellan (1), $F_\\text{skjut} = \\dfrac{\\mu \\cdot m \\cdot g}{\\cos \\alpha - \\mu \\cdot \\sin \\alpha}$, och (2), $F_\\text{dra} = \\dfrac{\\mu \\cdot m \\cdot g}{\\cos \\alpha + \\mu \\cdot \\sin \\alpha}$, blir
+
+$$
+\\frac{F_\\text{skjut}}{F_\\text{dra}} = \\frac{\\mu \\cdot m \\cdot g}{\\cos \\alpha - \\mu \\cdot \\sin \\alpha} \\cdot \\frac{\\cos \\alpha + \\mu \\cdot \\sin \\alpha}{\\mu \\cdot m \\cdot g} = \\frac{\\cos \\alpha + \\mu \\cdot \\sin \\alpha}{\\cos \\alpha - \\mu \\cdot \\sin \\alpha}
+$$
+
+Faktorn $\\mu \\cdot m \\cdot g$ tar ut sig, och därför behövs inte massan.
+
+$$
+\\left[ \\begin{array}{l}
+\\mu = 0{,}40 \\\\
+\\alpha = 30^\\circ
+\\end{array} \\right]
+$$
+
+$$
+\\frac{F_\\text{skjut}}{F_\\text{dra}} = \\frac{\\cos 30^\\circ + 0{,}40 \\cdot \\sin 30^\\circ}{\\cos 30^\\circ - 0{,}40 \\cdot \\sin 30^\\circ} = \\frac{1{,}0660\\ldots}{0{,}6660\\ldots} = 1{,}6005\\ldots \\approx 1{,}6
+$$
+
+Kraften när hon skjuter är alltså 1,6 gånger så stor som när hon drar, det vill säga 60 % större.
+
+**Rimlighet:** När hon skjuter snett nedåt ökar normalkraften och därmed friktionen, och samtidigt går en del av hennes kraft åt till att trycka lådan mot golvet i stället för framåt. När hon drar snett uppåt minskar normalkraften. Skjuta måste alltså kräva mer kraft, och det gör det. Skillnaden växer med vinkeln: nämnaren $\\cos \\alpha - \\mu \\cdot \\sin \\alpha$ i (1) blir noll när $\\tan \\alpha = \\dfrac{1}{\\mu} = 2{,}5$, alltså vid ungefär $68^\\circ$. Vid så branta vinklar går lådan inte att skjuta iväg alls, hur hårt hon än trycker.
+
+**Svar:** Cirka 60 % större kraft`,
+        },
+        {
+            level: 3,
+            question: `Några elever undersöker hur långt en ishockeypuck glider på en vågrät isyta. De skjuter iväg pucken med olika fart $v$ och mäter hur lång sträcka $s$ den glider innan den stannar. Puckens massa mäter de inte. Tabellen visar resultatet.
+
+| $v$ (m/s) | 2,0 | 3,0 | 4,0 | 5,0 | 6,0 |
+|---|---|---|---|---|---|
+| $s$ (m) | 4,2 | 9,0 | 16,5 | 25,1 | 36,9 |
+
+Bestäm friktionstalet mellan pucken och isen. Använd alla mätvärdena och visa hur du kommer fram till ditt svar. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
+            answer: { value: 0.050, unit: '', tol: 0.06 },
+            solution: `Ett enda mätvärde skulle ge ett friktionstal, men mätvärdena har mätfel. Därför tas först en modell fram för hur $s$ beror på $v$, och sedan anpassas modellen till alla mätvärdena samtidigt.
+
+**Modellen.** När pucken glider är friktionskraften den enda vågräta kraften på den. Isen är vågrät, så normalkraften är lika stor som tyngdkraften, $F_N = F_G = m \\cdot g$. Newtons andra lag ger
+
+$$
+F_f = m \\cdot a \\quad\\Leftrightarrow\\quad \\mu \\cdot m \\cdot g = m \\cdot a \\quad\\Leftrightarrow\\quad a = \\mu \\cdot g
+$$
+
+Massan tar ut sig, så den behöver inte mätas. Pucken bromsas alltså med konstant retardation $\\mu \\cdot g$. Sambandet mellan fart och sträcka vid konstant acceleration, med startfarten $v$, slutfarten 0 och accelerationen $-\\mu \\cdot g$, ger
+
+$$
+0 - v^{2} = -2 \\cdot \\mu \\cdot g \\cdot s \\quad\\Leftrightarrow\\quad s = \\frac{1}{2 \\cdot \\mu \\cdot g} \\cdot v^{2}
+$$
+
+Glidsträckan ska alltså vara proportionell mot **kvadraten** på farten, inte mot farten. Proportionalitetskonstanten är
+
+$$
+k = \\frac{1}{2 \\cdot \\mu \\cdot g} \\quad\\Leftrightarrow\\quad \\mu = \\frac{1}{2 \\cdot g \\cdot k}
+$$
+
+**Pröva modellen mot mätvärdena.** Om modellen stämmer ska kvoten $\\dfrac{s}{v^{2}}$ vara ungefär densamma för alla mätningar:
+
+| $v^{2}$ (m²/s²) | 4,0 | 9,0 | 16 | 25 | 36 |
+|---|---|---|---|---|---|
+| $s$ (m) | 4,2 | 9,0 | 16,5 | 25,1 | 36,9 |
+| $\\dfrac{s}{v^{2}}$ (s²/m) | 1,05 | 1,00 | 1,03 | 1,00 | 1,03 |
+
+Kvoterna ligger alla mellan 1,00 och 1,05, så modellen beskriver mätningarna väl. Farten själv duger däremot inte: när farten fördubblas från 2,0 till 4,0 m/s blir sträckan ungefär fyra gånger så lång.
+
+**Anpassning.** Rita $s$ som funktion av $v^{2}$ och anpassa en rät linje genom origo, till exempel med en proportionell regression i GeoGebra eller ett kalkylprogram. Lutningen blir
+
+$$
+k = 1{,}0192\\ldots\\ \\mathrm{s^2/m}
+$$
+
+(En anpassning utan krav på att linjen går genom origo skär $s$-axeln vid ungefär $-0{,}02\\ \\mathrm{m}$, alltså i stort sett i origo. Det stöder modellen.)
+
+**Friktionstalet.**
+
+$$
+\\left[ \\begin{array}{l}
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+k = 1{,}0192\\ldots\\ \\mathrm{s^2/m}
+\\end{array} \\right]
+$$
+
+$$
+\\mu = \\frac{1}{2 \\cdot g \\cdot k} = \\frac{1}{2 \\cdot 9{,}82 \\cdot 1{,}0192\\ldots} = 0{,}04995\\ldots \\approx 0{,}050
+$$
+
+**Rimlighet:** Friktionstalet ska vara litet för en puck på is, och 0,050 är just det värde som brukar anges för is mot is. Mätvärdena har två eller tre värdesiffror, så svaret ges med två.
+
+**Svar:** Friktionstalet är cirka 0,050.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -19275,7 +20550,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Elvira placerar en låda med massan 6,0 kg på ett plan enligt figuren. Friktionstalet mellan låda och plan är 0,35.
 
 ${makeInclinePlane({ angle: 31, mass: '6,0 kg' })}
@@ -19957,6 +21232,86 @@ Det är ungefär 1,6 gånger det ursprungliga friktionstalet.
 
 **Svar:** Friktionstalet behöver bli mindre än dubbelt så stort (cirka 0,098), eftersom ett större friktionstal både sänker farten i backen och ökar inbromsningen på marken.`,
         },
+        {
+            level: 3,
+            question: `En låda med massan 18 kg står på ett plan som lutar 24° mot horisontalplanet. Vilofriktionstalet mellan lådan och planet är 0,30. Ett rep som är parallellt med planet drar i lådan uppför planet med kraften $F_S$, och lådan står stilla.
+
+${makeInclinePlane({ angle: 24, mass: '18 kg' })}
+
+a) Visa att lådan inte kan stå stilla på planet utan repet.<br>b) Hur liten kan kraften $F_S$ vara utan att lådan börjar glida nedför planet?<br>c) Hur stor kan kraften $F_S$ vara utan att lådan börjar glida uppför planet?<br>d) Visa att skillnaden mellan den största och den minsta kraften i b) och c) är $2 \\cdot \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha$. Förklara med hjälp av uttrycket vad som händer med skillnaden om planet görs brantare, och varför uttrycket inte gäller om $\\tan \\alpha < \\mu$.
+
+*Ange den största kraften (c) som ditt numeriska svar i N. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.*`,
+            answer: { value: 120.3, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 23.45, unit: 'N', tol: 0.03, etikett: '$F_{S,\\min} =$' },
+                { del: 'c', value: 120.3, unit: 'N', tol: 0.03, etikett: '$F_{S,\\max} =$' },
+                { del: 'd' },
+            ],
+            solution: `**Nyckeln i uppgiften:** vilofriktionen har ingen bestämd riktning. Den riktar sig alltid mot det håll som lådan *skulle* glida åt. Drar repet för svagt vill lådan glida nedför, och då pekar friktionen uppför planet. Drar repet för hårt vill lådan glida uppför, och då pekar friktionen nedför planet. Därför finns det ett helt intervall av krafter som håller lådan stilla.
+
+Tyngdkraften delas upp i komposanterna längs och vinkelrätt mot planet. Vinkelrätt mot planet är kraftresultanten noll, så normalkraften är lika stor som $F_2$, och vilofriktionen kan som mest bli $F_{f,\\max} = \\mu \\cdot F_N$:
+
+$$
+F_1 = m \\cdot g \\cdot \\sin \\alpha = 18 \\cdot 9{,}82 \\cdot \\sin 24^{\\circ} = 71{,}894\\ldots\\ \\mathrm{N}
+$$
+
+$$
+F_N = F_2 = m \\cdot g \\cdot \\cos \\alpha = 18 \\cdot 9{,}82 \\cdot \\cos 24^{\\circ} = 161{,}47\\ldots\\ \\mathrm{N}
+$$
+
+$$
+F_{f,\\max} = \\mu \\cdot F_N = 0{,}30 \\cdot 161{,}47\\ldots = 48{,}443\\ldots\\ \\mathrm{N}
+$$
+
+**a)** Utan repet är $F_1$ den enda kraften längs planet som vill dra lådan nedför. Lådan står bara stilla om vilofriktionen kan bli lika stor som $F_1$. Men $F_1 \\approx 72\\ \\mathrm{N}$ är större än $F_{f,\\max} \\approx 48\\ \\mathrm{N}$, så friktionen räcker inte till.
+
+**Svar:** Eftersom $F_1 \\approx 72\\ \\mathrm{N}$ är större än den största möjliga friktionskraften, cirka 48 N, glider lådan nedför planet utan repet.
+
+**b)** Den minsta kraften: lådan är på väg att glida nedför, så friktionen pekar uppför planet och har sitt största värde. Uppför planet verkar $F_S$ och $F_{f,\\max}$, nedför planet verkar $F_1$. Lådan står stilla, så kraftresultanten längs planet är noll:
+
+$$
+F_{S,\\min} + F_{f,\\max} = F_1
+$$
+
+Vi subtraherar $F_{f,\\max}$ från båda led:
+
+$$
+F_{S,\\min} = F_1 - F_{f,\\max} = 71{,}894\\ldots - 48{,}443\\ldots = 23{,}451\\ldots\\ \\mathrm{N} \\approx 23\\ \\mathrm{N}
+$$
+
+**Svar:** Kraften måste vara minst cirka 23 N.
+
+**c)** Den största kraften: lådan är på väg att glida uppför, så friktionen pekar nu nedför planet, tillsammans med $F_1$. Kraftresultanten längs planet är fortfarande noll:
+
+$$
+F_{S,\\max} = F_1 + F_{f,\\max} = 71{,}894\\ldots + 48{,}443\\ldots = 120{,}33\\ldots\\ \\mathrm{N} \\approx 120\\ \\mathrm{N}
+$$
+
+**Svar:** Kraften får vara högst cirka 120 N.
+
+Rimligt: kraften i c) är större än $F_1$, eftersom repet då måste orka både med tyngdkraftens komposant och med friktionen.
+
+**d)** Med uttrycken från b) och c) blir skillnaden
+
+$$
+F_{S,\\max} - F_{S,\\min} = (F_1 + F_{f,\\max}) - (F_1 - F_{f,\\max}) = 2 \\cdot F_{f,\\max}
+$$
+
+$F_1$ tar alltså ut sig. Med $F_{f,\\max} = \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha$ insatt får vi
+
+$$
+F_{S,\\max} - F_{S,\\min} = 2 \\cdot \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha
+$$
+
+Kontroll med talen: $2 \\cdot 48{,}443\\ldots = 96{,}88\\ldots\\ \\mathrm{N}$, och $120{,}33\\ldots - 23{,}451\\ldots = 96{,}88\\ldots\\ \\mathrm{N}$.
+
+Görs planet brantare blir $\\alpha$ större och $\\cos \\alpha$ mindre. Normalkraften och därmed den största friktionskraften minskar, så intervallet av krafter som håller lådan stilla blir smalare. Hela intervallet flyttas samtidigt uppåt, eftersom $F_1$ växer.
+
+Uttrycket för $F_{S,\\min}$ förutsätter att lådan glider nedför utan repet, alltså att $F_1 > F_{f,\\max}$, vilket är samma sak som $m \\cdot g \\cdot \\sin \\alpha > \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha$, det vill säga $\\tan \\alpha > \\mu$. Är $\\tan \\alpha < \\mu$ står lådan stilla av sig själv. Då skulle $F_1 - F_{f,\\max}$ bli negativt, men repet kan bara dra, så den minsta kraften är 0 och skillnaden blir bara $F_1 + F_{f,\\max}$. Här är $\\tan 24^{\\circ} \\approx 0{,}45 > 0{,}30$, så uttrycket gäller.
+
+**Svar:** Skillnaden är $2 \\cdot \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha$. Ett brantare plan ger mindre $\\cos \\alpha$ och därför en mindre skillnad. Om $\\tan \\alpha < \\mu$ behövs inget rep alls för att lådan ska stå stilla, och den minsta kraften är då 0.`,
+        },
     ],
     // ═══════════════════════════════════════════════════════════════════
     // fy1-3.8  Exempel: Sneda spännkrafter
@@ -20104,7 +21459,7 @@ $$
 
         // ── Nivå 3 ───────────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.8-u6',
             question: `En låda med massan 10 kg hänger stilla i två rep enligt figuren. Rep 1 bildar vinkeln 60° och rep 2 vinkeln 30° mot det vågräta.<br>a) Bestäm spännkraften i rep 1.<br>b) Bestäm spännkraften i rep 2.
 
@@ -20867,6 +22222,100 @@ Rimlighet: de två yttre delarna bär tillsammans båda lamporna, $2 \\cdot 22{,
 
 **Svar:** Spännkraften i den mittersta delen är cirka 18 N.`,
         },
+        {
+            level: 3,
+            question: `En lampa hänger i två lika långa rep, rep 1 till vänster och rep 2 till höger, som båda bildar vinkeln 40° med taket, enligt figuren. Repen är spända och töjs inte, så lampan står kvar på samma plats. En vindby trycker nu på lampan med en vågrät kraft $F_\\mathrm{vind}$ åt höger, från rep 1:s sida mot rep 2:s sida. Kraften är 0,25 gånger lampans tyngd. Lampans massa är inte given.<br>a) I vilket rep blir spännkraften störst, och hur många procent större är den än spännkraften i det andra repet?<br>b) Hur stor måste den vågräta kraften vara, uttryckt i lampans tyngd, för att det ena repet ska bli slakt?
+
+${makeHangingRopes({ angL: 40, angR: 40, ropeLabels: ['rep 1', 'rep 2'] })}
+
+*Ange svaret på a) som ditt numeriska svar i procent.*`,
+            answer: { value: 53, unit: '%', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 53, unit: '%', tol: 0.03 },
+                { del: 'b', value: 1.2, unit: '', tol: 0.03, etikett: '$F_\\mathrm{vind} / F_\\mathrm{G}$' },
+            ],
+            solution: `Lampan hänger stilla, så kraftresultanten är noll både vågrätt och lodrätt. Vi kallar spännkrafterna $F_\\mathrm{S1}$ och $F_\\mathrm{S2}$, och vinkeln mot taket $\\alpha = 40^{\\circ}$. Massan är inte given, så vi låter tyngdkraften $F_\\mathrm{G}$ stå kvar som en bokstav.
+
+**Vågrätt.** Rep 1 drar lampan snett uppåt åt vänster och rep 2 snett uppåt åt höger. Den vågräta komposanten ligger intill vinkeln mot taket och fås med cosinus. Vindkraften pekar åt höger, alltså åt samma håll som rep 2:s vågräta komposant. Kraften åt vänster ska vara lika stor som krafterna åt höger tillsammans:
+
+$$
+F_\\mathrm{S1} \\cdot \\cos \\alpha = F_\\mathrm{S2} \\cdot \\cos \\alpha + F_\\mathrm{vind} \\tag{1}
+$$
+
+**Lodrätt.** Vindkraften är vågrät och har ingen lodrät komposant. Repens lodräta komposanter (sinus, mittemot vinkeln) bär tillsammans tyngden:
+
+$$
+F_\\mathrm{S1} \\cdot \\sin \\alpha + F_\\mathrm{S2} \\cdot \\sin \\alpha = F_\\mathrm{G} \\tag{2}
+$$
+
+**a)** Vi drar bort $F_\\mathrm{S2} \\cdot \\cos \\alpha$ från båda led i (1) och dividerar sedan båda led med $\\cos \\alpha$. Med $F_\\mathrm{vind} = 0{,}25 \\cdot F_\\mathrm{G}$ ger det
+
+$$
+F_\\mathrm{S1} - F_\\mathrm{S2} = \\frac{F_\\mathrm{vind}}{\\cos \\alpha} = \\frac{0{,}25 \\cdot F_\\mathrm{G}}{\\cos 40^{\\circ}} = 0{,}32635\\ldots \\cdot F_\\mathrm{G} \\tag{3}
+$$
+
+Vi dividerar båda led i (2) med $\\sin \\alpha$:
+
+$$
+F_\\mathrm{S1} + F_\\mathrm{S2} = \\frac{F_\\mathrm{G}}{\\sin 40^{\\circ}} = 1{,}55572\\ldots \\cdot F_\\mathrm{G} \\tag{4}
+$$
+
+Vi adderar (3), $F_\\mathrm{S1} - F_\\mathrm{S2} = 0{,}32635\\ldots \\cdot F_\\mathrm{G}$, och (4), $F_\\mathrm{S1} + F_\\mathrm{S2} = 1{,}55572\\ldots \\cdot F_\\mathrm{G}$. Då försvinner $F_\\mathrm{S2}$:
+
+$$
+2 \\cdot F_\\mathrm{S1} = 1{,}88207\\ldots \\cdot F_\\mathrm{G}
+$$
+
+$$
+F_\\mathrm{S1} = 0{,}94103\\ldots \\cdot F_\\mathrm{G}
+$$
+
+Vi drar i stället (3) från (4). Då försvinner $F_\\mathrm{S1}$:
+
+$$
+2 \\cdot F_\\mathrm{S2} = 1{,}22937\\ldots \\cdot F_\\mathrm{G}
+$$
+
+$$
+F_\\mathrm{S2} = 0{,}61468\\ldots \\cdot F_\\mathrm{G}
+$$
+
+Spännkraften är alltså störst i rep 1, det rep som sitter på den sida vinden kommer ifrån. Kvoten mellan spännkrafterna är
+
+$$
+\\frac{F_\\mathrm{S1}}{F_\\mathrm{S2}} = \\frac{0{,}94103\\ldots \\cdot F_\\mathrm{G}}{0{,}61468\\ldots \\cdot F_\\mathrm{G}} = 1{,}5309\\ldots
+$$
+
+Tyngdkraften $F_\\mathrm{G}$ finns som faktor i både täljare och nämnare och tar ut sig. Därför behövs inte lampans massa: svaret gäller för alla lampor så länge vindkraften är 0,25 gånger tyngden.
+
+Rimlighet: utan vind är båda spännkrafterna $\\dfrac{F_\\mathrm{G}}{2 \\cdot \\sin 40^{\\circ}} = 0{,}778 \\cdot F_\\mathrm{G}$. Vinden gör den ena större och den andra mindre, och summan av de lodräta komposanterna är fortfarande $F_\\mathrm{G}$.
+
+**Svar:** Spännkraften blir störst i rep 1, och den är cirka 53 % större än spännkraften i rep 2.
+
+**b)** Ju starkare vinden är, desto mindre blir $F_\\mathrm{S2}$. Repet blir slakt när $F_\\mathrm{S2} = 0$. Då ger (2), $F_\\mathrm{S1} \\cdot \\sin \\alpha + F_\\mathrm{S2} \\cdot \\sin \\alpha = F_\\mathrm{G}$,
+
+$$
+F_\\mathrm{S1} \\cdot \\sin \\alpha = F_\\mathrm{G}
+\\quad\\Leftrightarrow\\quad
+F_\\mathrm{S1} = \\frac{F_\\mathrm{G}}{\\sin \\alpha}
+$$
+
+Detta och $F_\\mathrm{S2} = 0$ insatta i (1), $F_\\mathrm{S1} \\cdot \\cos \\alpha = F_\\mathrm{S2} \\cdot \\cos \\alpha + F_\\mathrm{vind}$, ger
+
+$$
+F_\\mathrm{vind} = \\frac{F_\\mathrm{G}}{\\sin \\alpha} \\cdot \\cos \\alpha = \\frac{F_\\mathrm{G}}{\\tan \\alpha}
+$$
+
+$$
+F_\\mathrm{vind} = \\frac{F_\\mathrm{G}}{\\tan 40^{\\circ}} = 1{,}1917\\ldots \\cdot F_\\mathrm{G} \\approx 1{,}2 \\cdot F_\\mathrm{G}
+$$
+
+Vid en ännu starkare vind kan rep 2 inte trycka, bara dra, så modellen med två spända rep gäller inte längre: lampan svänger ut åt höger och hänger bara i rep 1.
+
+**Svar:** Den vågräta kraften måste vara cirka 1,2 gånger lampans tyngd för att rep 2 ska bli slakt.
+
+**Generell slutsats:** En vågrät kraft ändrar inte summan av de lodräta komposanterna, den flyttar bara bördan från det ena repet till det andra. Med flackare rep (mindre *α*) blir $\\tan \\alpha$ mindre och det krävs en större vågrät kraft innan ett rep slaknar.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -20940,7 +22389,7 @@ $$
 
         // ── Nivå 2 ───────────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             penna: 'ov-fy1-3.9-u4',
             question: `En hiss är på väg **nedåt** med farten 4,0 m/s. Den bromsar jämnt och stannar på 2,5 s. Positiv riktning är uppåt. Bestäm hissens acceleration med tecken.`,
             answer: { value: 1.6, unit: 'm/s²', tol: 0.03 },
@@ -20965,7 +22414,7 @@ Rimlighet: hastigheten går från $-4{,}0\\ \\mathrm{m/s}$ upp mot 0, alltså **
 **Generell slutsats:** Det är just därför man känner sig tyngre när en hiss på väg ned stannar. Accelerationen är riktad uppåt, och golvet måste trycka på en med en större normalkraft än tyngdkraften.`,
         },
         {
-            level: 2,
+            level: 1,
             penna: 'ov-fy1-3.9-u5',
             question: `Positiv riktning är åt höger. I vilket av fallen har bilen **negativ** acceleration?`,
             choices: [
@@ -20989,7 +22438,7 @@ Rimlighet: hastigheten går från $-4{,}0\\ \\mathrm{m/s}$ upp mot 0, alltså **
 
         // ── Nivå 3 ───────────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.9-u6',
             question: `En tennisboll släpps mot ett golv. Den träffar golvet med farten 5,0 m/s och studsar upp igen med farten 4,0 m/s. Bollen har kontakt med golvet i 0,010 s. Bestäm bollens medelacceleration under studsen, med positiv riktning uppåt.`,
             answer: { value: 900, unit: 'm/s²', tol: 0.03 },
@@ -21538,6 +22987,157 @@ Rimlighet: pucken vänder när $v = 0$, alltså vid $t = \\dfrac{v_0}{g \\cdot \
 
 **Svar:** Pucken är tillbaka efter tiden $t = \\dfrac{2 v_0}{g \\cdot \\sin \\alpha}$, och då är hastigheten $-v_0$, alltså samma fart $v_0$ riktad nedför planet.`,
         },
+        {
+            level: 2,
+            question: `En spårvagn kör åt **vänster** med farten 12 m/s när föraren börjar bromsa. Spårvagnen bromsar jämnt, och accelerationens storlek är $1{,}5\\ \\mathrm{m/s^2}$. Positiv riktning är åt höger.<br>a) Ange spårvagnens acceleration med tecken.<br>b) Bestäm spårvagnens hastighet med tecken 4,0 s efter att inbromsningen började.<br>c) Hur lång är spårvagnens bromssträcka?
+
+*Ange bromssträckan (c) som ditt numeriska svar i m.*`,
+            answer: { value: 48, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: 'm/s²', tol: 0.03, etikett: '$a =$' },
+                { del: 'b', value: -6.0, unit: 'm/s', tol: 0.03, etikett: '$v =$' },
+                { del: 'c', value: 48, unit: 'm', tol: 0.03, etikett: 'bromssträcka' },
+            ],
+            solution: `Börja med att skriva hastigheten med tecken. Spårvagnen kör åt vänster, alltså i negativ riktning, så starthastigheten är negativ:
+
+$$
+\\left[ \\begin{array}{l}
+v_0 = -12\\ \\mathrm{m/s} \\\\
+t = 4{,}0\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+**a)** När spårvagnen bromsar går hastigheten från $-12\\ \\mathrm{m/s}$ mot 0. Hastigheten **ökar** alltså, och då är accelerationen **positiv**, fast farten minskar. Storleken är given:
+
+$$
+a = +1{,}5\\ \\mathrm{m/s^2}
+$$
+
+**Svar:** Accelerationen är $+1{,}5\\ \\mathrm{m/s^2}$, riktad åt höger.
+
+**b)** Vid konstant acceleration gäller $v = v_0 + a \\cdot t$:
+
+$$
+v = v_0 + a \\cdot t = -12 + 1{,}5 \\cdot 4{,}0 = -12 + 6{,}0 = -6{,}0\\ \\mathrm{m/s}
+$$
+
+Hastigheten är fortfarande negativ, så spårvagnen kör fortfarande åt vänster, men med lägre fart.
+
+**Svar:** Hastigheten är $-6{,}0\\ \\mathrm{m/s}$, det vill säga farten 6,0 m/s åt vänster.
+
+**c)** Spårvagnen stannar när $v = 0$. Torricellis ekvation ger förflyttningen $s$ utan att tiden behövs:
+
+$$
+v^{2} - v_0^{2} = 2 a s
+$$
+
+$$
+0^{2} - (-12)^{2} = 2 \\cdot 1{,}5 \\cdot s
+$$
+
+$$
+-144 = 3{,}0 \\cdot s
+$$
+
+$$
+s = \\frac{-144}{3{,}0} = -48\\ \\mathrm{m}
+$$
+
+Minustecknet betyder att förflyttningen är åt vänster, i färdriktningen, som den ska vara. Bromssträckan är förflyttningens storlek.
+
+Rimlighet: inbromsningen tar $\\dfrac{12}{1{,}5} = 8{,}0\\ \\mathrm{s}$, och medelfarten under en jämn inbromsning är 6,0 m/s. Det ger $6{,}0 \\cdot 8{,}0 = 48\\ \\mathrm{m}$, samma svar.
+
+**Svar:** Bromssträckan är 48 m.`,
+        },
+        {
+            level: 3,
+            question: `Amira står på ett hopptorn vid en sjö, på höjden $h$ över vattenytan. I samma ögonblick kastar hon två stenar med samma fart $v_0$: den ena rakt upp och den andra rakt ned. Bortse från luftmotståndet. Positiv riktning är uppåt.<br>a) Visa att stenarna träffar vattnet med samma fart, och ställ upp ett uttryck för farten med $v_0$, $g$ och $h$.<br>b) Visa att tiden mellan nedslagen är $\\dfrac{2 v_0}{g}$, oberoende av höjden $h$. Förklara resultatet med hjälp av den första stenens hastighet när den på väg ned passerar höjden där den kastades.<br>c) Bestäm farten vid vattenytan och tiden mellan nedslagen när $v_0 = 6{,}0\\ \\mathrm{m/s}$ och $h = 12\\ \\mathrm{m}$.
+
+*Ange tiden mellan nedslagen (c) som ditt numeriska svar i s. Räkna med $g = 9{,}82\\ \\mathrm{m/s^2}$.*`,
+            answer: { value: 1.2, unit: 's', tol: 0.04 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', value: 16, unit: 'm/s', tol: 0.04, etikett: 'farten vid vattenytan' },
+                { del: 'c', value: 1.2, unit: 's', tol: 0.04, etikett: 'tiden mellan nedslagen' },
+            ],
+            solution: `Lägg origo där stenarna kastas. Vattenytan ligger då på förflyttningen $s = -h$. Båda stenarna faller fritt, och hastigheten minskar hela tiden (positiv riktning uppåt), så för båda gäller $a = -g$. Det enda som skiljer stenarna åt är starthastighetens tecken:
+
+$$
+\\left[ \\begin{array}{l}
+\\text{sten 1: } v_0 \\\\
+\\text{sten 2: } -v_0 \\\\
+a = -g \\\\
+s = -h
+\\end{array} \\right]
+$$
+
+**a)** Torricellis ekvation, $v^{2} - v_0^{2} = 2 a s$, för den första stenen:
+
+$$
+v^{2} - v_0^{2} = 2 \\cdot (-g) \\cdot (-h)
+$$
+
+$$
+v^{2} = v_0^{2} + 2 g h
+$$
+
+För den andra stenen är starthastigheten $-v_0$, men den står i kvadrat: $(-v_0)^{2} = v_0^{2}$. Ekvationen blir alltså exakt densamma. Båda stenarna rör sig nedåt när de når vattnet, så båda får hastigheten
+
+$$
+v = -\\sqrt{v_0^{2} + 2 g h}
+$$
+
+**Svar:** Stenarna träffar vattnet med samma fart, $\\sqrt{v_0^{2} + 2 g h}$.
+
+**b)** Kalla farten vid vattnet $u = \\sqrt{v_0^{2} + 2 g h}$, så att sluthastigheten är $-u$ för båda stenarna. Tiden fås ur $v = v_0 + a \\cdot t$.
+
+Den första stenen:
+
+$$
+-u = v_0 - g \\cdot t_1
+$$
+
+$$
+t_1 = \\frac{v_0 + u}{g}
+$$
+
+Den andra stenen:
+
+$$
+-u = -v_0 - g \\cdot t_2
+$$
+
+$$
+t_2 = \\frac{u - v_0}{g}
+$$
+
+Skillnaden mellan nedslagen:
+
+$$
+t_1 - t_2 = \\frac{v_0 + u}{g} - \\frac{u - v_0}{g} = \\frac{2 v_0}{g}
+$$
+
+Farten $u$, och därmed höjden $h$, tar ut sig.
+
+Förklaring: den första stenens hastighet minskar från $v_0$ till 0 på tiden $\\dfrac{v_0}{g}$ och sedan från 0 till $-v_0$ på lika lång tid. Efter tiden $\\dfrac{2 v_0}{g}$ passerar den alltså höjden där den kastades med hastigheten $-v_0$, precis den hastighet som den andra stenen hade när den kastades. Från den punkten rör sig den första stenen exakt som den andra, bara $\\dfrac{2 v_0}{g}$ senare. Därför spelar det ingen roll hur långt ned vattnet ligger.
+
+**Svar:** Tiden mellan nedslagen är $\\dfrac{2 v_0}{g}$, oberoende av $h$.
+
+**c)** Insättning i uttrycken från a) och b):
+
+$$
+u = \\sqrt{v_0^{2} + 2 g h} = \\sqrt{6{,}0^{2} + 2 \\cdot 9{,}82 \\cdot 12} = \\sqrt{271{,}68} = 16{,}48\\ldots\\ \\mathrm{m/s}
+$$
+
+$$
+t_1 - t_2 = \\frac{2 v_0}{g} = \\frac{2 \\cdot 6{,}0}{9{,}82} = 1{,}221\\ldots\\ \\mathrm{s}
+$$
+
+Rimlighet: en sten som bara släpps från 12 m höjd får farten $\\sqrt{2 \\cdot 9{,}82 \\cdot 12} \\approx 15\\ \\mathrm{m/s}$. Med en starthastighet ska farten bli något större, och det blir den.
+
+**Svar:** Farten vid vattenytan är 16 m/s, och tiden mellan nedslagen är 1,2 s.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -21704,7 +23304,7 @@ Kontroll med den hängande vikten: $F_\\mathrm{S} = m_2 \\cdot g - m_2 \\cdot a 
 
         // ── Nivå 3 ───────────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             penna: 'ov-fy1-3.10-u6',
             question: `En vagn med massan 3,0 kg står på ett bord och kan rulla utan friktion. Ett snöre går från vagnen över en friktionsfri trissa vid bordskanten till en hängande vikt, enligt figuren. Hur stor ska den hängande viktens massa *m* vara för att vagnen ska få accelerationen 2,0 m/s²? Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
 
@@ -22438,6 +24038,99 @@ Accelerationen är mindre på vägen tillbaka än vid inbromsningen, eftersom fr
 
 **Svar:** Lådan glider cirka 0,92 m. Sedan börjar den glida tillbaka mot trissan med accelerationen cirka 1,6 m/s², eftersom viktens tyngdkraft är större än den största friktionskraften.`,
         },
+        {
+            level: 3,
+            question: `En låda med massan $M$ står på ett vågrätt bord och kan glida utan friktion. Ett snöre går från lådan över en friktionsfri trissa vid bordskanten till en hängande vikt med massan $m$, enligt figuren (försök 1). I försök 2 byter lådan och vikten plats: vikten ligger på bordet och lådan hänger i snöret. Massorna är okända.<br>a) Visa att spännkraften i snöret blir lika stor i båda försöken.<br>b) I försök 1 mäts accelerationen till $2{,}3\\ \\mathrm{m/s^2}$. Bestäm accelerationen i försök 2.<br>c) Hur många gånger större är $M$ än $m$?
+
+${makePulley({ kind: 'bord', table: '<tspan font-style="italic">M</tspan>', hanging: '<tspan font-style="italic">m</tspan>' })}
+
+*Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.*`,
+            answer: { value: 7.5, unit: 'm/s²', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 7.5, unit: 'm/s²', tol: 0.03 },
+                { del: 'c', value: 3.3, unit: '', tol: 0.03, etikett: '$\\dfrac{M}{m} =$' },
+            ],
+            solution: `Massorna är inte givna, så vi löser uppgiften med bokstäver och sätter in värden först när massorna har tagit ut varandra.
+
+**a)** I båda försöken är den hängande kroppens tyngd den enda kraft som driver systemet, eftersom bordet är friktionsfritt. Både lådan och vikten ska accelereras, så den totala massan är $M + m$ i båda försöken.
+
+*Försök 1* (vikten $m$ hänger). Newtons andra lag för hela systemet:
+
+$$
+F_R = m_\\text{tot} \\cdot a
+\\quad\\Leftrightarrow\\quad
+a_1 = \\frac{m \\cdot g}{M + m}
+$$
+
+Spännkraften är den enda kraften i rörelseriktningen på lådan som står på bordet, så den ger lådan dess acceleration:
+
+$$
+F_\\mathrm{S} = M \\cdot a_1 = M \\cdot \\frac{m \\cdot g}{M + m} = \\frac{M \\cdot m \\cdot g}{M + m}
+$$
+
+*Försök 2* (lådan $M$ hänger). Nu är det lådans tyngd som driver systemet:
+
+$$
+a_2 = \\frac{M \\cdot g}{M + m}
+$$
+
+Spännkraften är den enda kraften i rörelseriktningen på vikten som ligger på bordet:
+
+$$
+F_\\mathrm{S} = m \\cdot a_2 = m \\cdot \\frac{M \\cdot g}{M + m} = \\frac{M \\cdot m \\cdot g}{M + m}
+$$
+
+Uttrycket är detsamma som i försök 1, eftersom det inte ändras när $M$ och $m$ byter plats.
+
+**Svar:** Spännkraften är $\\dfrac{M \\cdot m \\cdot g}{M + m}$ i båda försöken, alltså lika stor.
+
+**b)** Vi adderar de två accelerationerna från a). De har samma nämnare:
+
+$$
+a_1 + a_2 = \\frac{m \\cdot g}{M + m} + \\frac{M \\cdot g}{M + m} = \\frac{(m + M) \\cdot g}{M + m} = g
+$$
+
+Summan av accelerationerna är alltså alltid $g$, oavsett massorna. Det är därför vi inte behöver veta dem. Vi löser ut $a_2$:
+
+$$
+a_1 + a_2 = g
+$$
+
+$$
+a_1 + a_2 \\mathbin{\\boldsymbol{-}} \\boldsymbol{a_1} = g \\mathbin{\\boldsymbol{-}} \\boldsymbol{a_1}
+$$
+
+$$
+a_2 = g - a_1
+$$
+
+Insättning av $g = 9{,}82\\ \\mathrm{m/s^2}$ och $a_1 = 2{,}3\\ \\mathrm{m/s^2}$:
+
+$$
+a_2 = 9{,}82 - 2{,}3 = 7{,}52\\ \\mathrm{m/s^2} \\approx 7{,}5\\ \\mathrm{m/s^2}
+$$
+
+Rimlighet: accelerationen är mindre än $g$, som den måste vara, eftersom den hängande lådan också drar med sig vikten på bordet.
+
+**Svar:** Accelerationen i försök 2 är cirka 7,5 m/s².
+
+**c)** Vi dividerar uttrycken för accelerationerna med varandra. Nämnarna $M + m$ och faktorn $g$ tar ut varandra:
+
+$$
+\\frac{a_2}{a_1} = \\frac{\\dfrac{M \\cdot g}{M + m}}{\\dfrac{m \\cdot g}{M + m}} = \\frac{M}{m}
+$$
+
+Med värdena från b), där $a_2$ tas oavrundat:
+
+$$
+\\frac{M}{m} = \\frac{7{,}52}{2{,}3} = 3{,}2695\\ldots \\approx 3{,}3
+$$
+
+Det stämmer med att accelerationen blev störst i försök 2, när den tyngre kroppen hängde.
+
+**Svar:** $M$ är cirka 3,3 gånger så stor som $m$.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -22537,7 +24230,7 @@ $$
 **Generell slutsats:** Samma resultat fås om man räknar via lägesenergin: höjdökningen är $h = s \\sin\\alpha = 4{,}5 \\cdot \\sin 20^{\\circ} \\approx 1{,}54$ m, och $W = mgh = 28 \\cdot 9{,}82 \\cdot 1{,}54 \\approx 423$ J. *Höjdökningen* är det som spelar roll, inte den sträcka lådan glider.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En timmerkälke dras 30 m längs en horisontell skidled. Repet lutar 28° över marken och en konstant dragkraft på 250 N används. Friktionstalet mellan kälken och snön är 0,15 och kälken (med last) väger 90 kg.
 
 Beräkna **det netto-arbete** som verkar på kälken (det vill säga det arbete som ger upphov till ökad rörelseenergi). Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
@@ -23292,6 +24985,94 @@ Rimligt: farten behöver inte halveras för att arbetet ska halveras, eftersom a
 
 **Svar:** Cyklisten ska cykla med farten 25 km/h.`,
         },
+        {
+            level: 3,
+            question: `Ett träningsband av gummi fästs i en vägg och dras ut. En elev mäter med en kraftgivare hur stor kraft $F$ som krävs när bandet har dragits ut sträckan $s$ från sitt ospända läge. Hon drar långsamt och rakt ut, i bandets riktning.
+
+| $s$ (cm) | 0 | 10 | 20 | 30 | 40 | 50 |
+|---|---|---|---|---|---|---|
+| $F$ (N) | 0 | 40 | 66 | 84 | 96 | 104 |
+
+a) Bestäm det arbete eleven uträttar när hon drar ut bandet 50 cm. Avgör om din uppskattning är något för stor eller något för liten, och motivera.<br>b) Två kamrater räknar i stället så här. Den ena: $W = 104 \\cdot 0{,}50 = 52\\ \\mathrm{J}$. Den andra tar medelvärdet av start- och slutkraften: $W = 52 \\cdot 0{,}50 = 26\\ \\mathrm{J}$. Förklara varför båda svaren är fel, och vad de ändå säger om det verkliga arbetet.
+
+Ange svaret i J.`,
+            answer: { value: 34, unit: 'J', tol: 0.04 },
+            delsvar: [
+                { del: 'a', value: 34, unit: 'J', tol: 0.04 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Formeln $W = F_s \\cdot s$ gäller bara när kraften är konstant, och här växer kraften hela tiden. Dela därför upp sträckan i korta bitar. På en kort bit är kraften nästan konstant, och arbetet på biten är kraften gånger bitens längd, alltså arean av en smal remsa under grafen över $F$ som funktion av $s$. Tillsammans blir remsorna **arean under grafen**, och den arean är det sökta arbetet.
+
+Rita mätpunkterna och en mjuk kurva genom dem. Arean uppskattas med fem parallelltrapetser, en för varje intervall på 10 cm, där remsans höjd är medelvärdet av kraften i intervallets två ändar:
+
+${makeDiagram({
+    xMax: 55, yMax: 120,
+    xTicks: [0, 10, 20, 30, 40, 50],
+    yTicks: [0, 20, 40, 60, 80, 100, 120],
+    xLabel: '<tspan font-style="italic">s</tspan> (cm)',
+    yLabel: '<tspan font-style="italic">F</tspan> (N)',
+    fills: [{ points: [[0, 0], [10, 40], [20, 66], [30, 84], [40, 96], [50, 104], [50, 0]] }],
+    paths: [
+        { points: Array.from({ length: 51 }, (_, i) => [i, 120 * (1 - Math.exp(-i / 25))]) },
+        { points: [[0, 0], [10, 40], [20, 66], [30, 84], [40, 96], [50, 104]], color: '#0f1620', width: 1.2, dash: '4 3' },
+        { points: [[-0.8, 0], [0.8, 0]], color: '#0f1620', width: 2 },
+        { points: [[0, -3.5], [0, 3.5]], color: '#0f1620', width: 2 },
+        { points: [[9.2, 40], [10.8, 40]], color: '#0f1620', width: 2 },
+        { points: [[10, 36.5], [10, 43.5]], color: '#0f1620', width: 2 },
+        { points: [[19.2, 66], [20.8, 66]], color: '#0f1620', width: 2 },
+        { points: [[20, 62.5], [20, 69.5]], color: '#0f1620', width: 2 },
+        { points: [[29.2, 84], [30.8, 84]], color: '#0f1620', width: 2 },
+        { points: [[30, 80.5], [30, 87.5]], color: '#0f1620', width: 2 },
+        { points: [[39.2, 96], [40.8, 96]], color: '#0f1620', width: 2 },
+        { points: [[40, 92.5], [40, 99.5]], color: '#0f1620', width: 2 },
+        { points: [[49.2, 104], [50.8, 104]], color: '#0f1620', width: 2 },
+        { points: [[50, 100.5], [50, 107.5]], color: '#0f1620', width: 2 },
+    ],
+})}
+
+Varje intervall är $0{,}10\\ \\mathrm{m}$ långt. Arbetet på intervallet är medelkraften gånger $0{,}10\\ \\mathrm{m}$:
+
+| Intervall (cm) | Medelkraft (N) | Arbete (J) |
+|---|---|---|
+| 0 till 10 | 20 | 2,0 |
+| 10 till 20 | 53 | 5,3 |
+| 20 till 30 | 75 | 7,5 |
+| 30 till 40 | 90 | 9,0 |
+| 40 till 50 | 100 | 10,0 |
+
+$$
+W \\approx 2{,}0 + 5{,}3 + 7{,}5 + 9{,}0 + 10{,}0 = 33{,}8\\ \\mathrm{J}
+$$
+
+**För stor eller för liten?** Kraften ökar med 40, 26, 18, 12 och 8 N för varje nytt intervall, så grafen blir allt flackare: kurvan böjer nedåt. Mellan två mätpunkter ligger då kurvan **ovanför** den raka sträckan som bildar trapetsens tak (de streckade sträckorna i figuren). Varje trapets missar alltså en tunn skiva under kurvan, och summan 33,8 J är något för liten. Skivorna är tunna, så felet är litet, och med två värdesiffror blir arbetet 34 J.
+
+Rimlighet: en kraft på i medel cirka 70 N längs en halv meter ger några tiotal joule.
+
+**Svar:** Arbetet är cirka 34 J. Uppskattningen med trapetser är något för liten, eftersom grafen böjer nedåt och kurvan ligger ovanför trapetsernas tak.
+
+**b)** Båda kamraterna räknar som om kraften vore enkel, och de två antagandena ger var sin gräns för det verkliga arbetet.
+
+${makeDiagram({
+    xMax: 55, yMax: 120,
+    xTicks: [0, 10, 20, 30, 40, 50],
+    yTicks: [0, 20, 40, 60, 80, 100, 120],
+    xLabel: '<tspan font-style="italic">s</tspan> (cm)',
+    yLabel: '<tspan font-style="italic">F</tspan> (N)',
+    paths: [
+        { points: Array.from({ length: 51 }, (_, i) => [i, 120 * (1 - Math.exp(-i / 25))]) },
+        { points: [[0, 104], [50, 104], [50, 0]], color: '#1f5fa8', width: 2, dash: '6 4' },
+        { points: [[0, 0], [50, 104]], color: '#1f5fa8', width: 2, dash: '6 4' },
+    ],
+})}
+
+Den första kamraten räknar $W = F_s \\cdot s$ med slutkraften 104 N längs hela sträckan. Det är arean av rektangeln under den vågräta streckade linjen. Men 104 N behövs bara i slutet; före det är kraften mindre, och kurvan ligger hela vägen under rektangelns tak. Svaret 52 J är därför **för stort**, och det verkliga arbetet är mindre än 52 J.
+
+Den andra kamraten räknar med medelvärdet $\\dfrac{0 + 104}{2} = 52\\ \\mathrm{N}$. Det är rätt medelkraft bara om kraften ökar **linjärt** med sträckan, och då är arbetet arean av triangeln under den sneda streckade linjen. Bandets kraft växer snabbt i början och långsamt i slutet, så kurvan ligger hela vägen ovanför den sneda linjen. Svaret 26 J är därför **för litet**, och det verkliga arbetet är större än 26 J.
+
+Tillsammans ger de två svaren gränserna $26\\ \\mathrm{J} < W < 52\\ \\mathrm{J}$, och uppskattningen 34 J i a) ligger mellan dem.
+
+**Svar:** Båda räknar som om kraften vore konstant eller växte linjärt, vilket den inte gör. Slutkraften gånger sträckan, 52 J, är för stort och blir en övre gräns. Medelvärdet av start- och slutkraften ger 26 J, som är för litet och blir en undre gräns. Det verkliga arbetet ligger mellan dem.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -23358,7 +25139,7 @@ $$
 **Svar:** Ca 0,79 kJ.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En 75 kg tung person bär en 25 kg tung ryggsäck upp för en trappa till andra våningen, som ligger 3,5 m över entréplanet. Hur stor är **det totala arbete** personen uträttar mot tyngdkraften (på sig själv + ryggsäcken)? Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
             answer: { value: 3437, unit: 'J', tol: 0.03 },
             solution: `Arbetet uträttas mot tyngdkraften på den totala massan (person + ryggsäck):
@@ -23374,7 +25155,7 @@ $$
 **Svar:** Ca 3,4 kJ.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En **likformig kedja** (en kedja där massan är jämnt fördelad längs hela längden) med längden 2,0 m och total massa 4,0 kg hänger lodrätt ned från kanten på ett bord, med den övre änden vid bordskanten. Vilket arbete krävs för att dra upp **hela kedjan** så att den ligger på bordet? Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
 
 *Tips: betänk var kedjans **tyngdpunkt** hamnar.*`,
@@ -24040,6 +25821,70 @@ Lägg märke till att procentandelen beror på att nollnivån ligger vid botten.
 
 **Svar:** 67 %`,
         },
+        {
+            level: 3,
+            question: `En hisskorg med massan 650 kg hänger i en vajer som löper över en drivskiva högst upp i hisschaktet och ned på andra sidan till en motvikt med massan 950 kg, se figuren. En motor driver skivan. Vajerns massa och all friktion kan försummas, och hissen står still både när en resa börjar och när den slutar. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 280" width="423" height="409" role="img" aria-label="Ett hisschakt med en drivskiva högst upp. Vajern går över skivan, med hisskorgen på vänster sida och motvikten på höger sida." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="32" y="4" width="172" height="6" fill="#8a8579" stroke="#0f1620" stroke-width="1.2"/><line x1="32" y1="10" x2="32" y2="270" stroke="#0f1620" stroke-width="1.8"/><line x1="204" y1="10" x2="204" y2="270" stroke="#0f1620" stroke-width="1.8"/><line x1="32" y1="270" x2="204" y2="270" stroke="#0f1620" stroke-width="1.8"/><line x1="118" y1="10" x2="130" y2="58" stroke="#0f1620" stroke-width="2"/><line x1="142" y1="10" x2="130" y2="58" stroke="#0f1620" stroke-width="2"/><circle cx="130" cy="58" r="40" fill="#e8e2d4" stroke="#0f1620" stroke-width="1.8"/><circle cx="130" cy="58" r="30" fill="none" stroke="#0f1620" stroke-width="0.8"/><circle cx="130" cy="58" r="5" fill="#0f1620"/><path d="M 90 160 L 90 58 A 40 40 0 0 1 170 58 L 170 90" fill="none" stroke="#0f1620" stroke-width="1.8"/><rect x="86" y="154" width="8" height="6" fill="#0f1620"/><rect x="45" y="160" width="90" height="80" fill="#d9cdb4" stroke="#0f1620" stroke-width="1.8"/><line x1="90" y1="168" x2="90" y2="240" stroke="#0f1620" stroke-width="1"/><rect x="53" y="168" width="74" height="72" fill="none" stroke="#0f1620" stroke-width="0.8"/><rect x="166" y="84" width="8" height="6" fill="#0f1620"/><rect x="155" y="90" width="30" height="80" fill="#8a8579" stroke="#0f1620" stroke-width="1.8"/><line x1="155" y1="106" x2="185" y2="106" stroke="#0f1620" stroke-width="0.8"/><line x1="155" y1="122" x2="185" y2="122" stroke="#0f1620" stroke-width="0.8"/><line x1="155" y1="138" x2="185" y2="138" stroke="#0f1620" stroke-width="0.8"/><line x1="155" y1="154" x2="185" y2="154" stroke="#0f1620" stroke-width="0.8"/><text x="212" y="63" font-size="13" fill="#0f1620">drivskiva</text><text x="212" y="134" font-size="13" fill="#0f1620">motvikt</text><text x="90" y="260" font-size="13" fill="#0f1620" text-anchor="middle">hisskorg</text></svg>
+
+a) Fem personer med den sammanlagda massan 380 kg åker från bottenvåningen upp till en våning 24 m högre. Hur stort arbete måste motorn minst uträtta? Ange svaret i kJ.<br>b) Den tomma hisskorgen åker sedan tillbaka ned till bottenvåningen. Hur stort arbete måste motorn minst uträtta då? Ange svaret i kJ och förklara resultatet.`,
+            answer: { value: 71, unit: 'kJ', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 19, unit: 'kJ', tol: 0.03 },
+                { del: 'b', value: 71, unit: 'kJ', tol: 0.03 },
+            ],
+            solution: `Vajern förbinder hisskorgen och motvikten. När korgen åker upp 24 m åker motvikten därför ned 24 m, och tvärtom. Det är motorn som tillför energi till systemet korg, last och motvikt. Hissen står still både före och efter resan, så rörelseenergin är densamma, och utan friktion är motorns arbete lika med ändringen av hela systemets lägesenergi:
+
+$$
+W = \\Delta E_\\mathrm{p,\\,korg} + \\Delta E_\\mathrm{p,\\,motvikt}
+$$
+
+Varje ändring räknas med $\\Delta E_\\mathrm{p} = m \\cdot g \\cdot \\Delta h$, där $\\Delta h$ är positiv uppåt och negativ nedåt.
+
+**a)** Korgen med personerna har massan $650 + 380 = 1\\,030\\ \\mathrm{kg}$ och åker upp, medan motvikten åker ned.
+
+$$
+\\left[ \\begin{array}{l}
+m_\\text{korg} = 1\\,030\\ \\mathrm{kg} \\\\
+m_\\text{motvikt} = 950\\ \\mathrm{kg} \\\\
+\\Delta h = 24\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$
+\\Delta E_\\mathrm{p,\\,korg} = 1\\,030 \\cdot 9{,}82 \\cdot 24 = 242\\,755{,}2\\ \\mathrm{J}
+$$
+
+$$
+\\Delta E_\\mathrm{p,\\,motvikt} = 950 \\cdot 9{,}82 \\cdot (-24) = -223\\,900{,}8\\ \\mathrm{J}
+$$
+
+$$
+W = 242\\,755{,}2 - 223\\,900{,}8 = 18\\,854{,}4\\ \\mathrm{J} \\approx 19\\ \\mathrm{kJ}
+$$
+
+Rimlighet: utan motvikt hade motorn behövt lyfta hela korgen med personerna, cirka 243 kJ. Motvikten sänks samtidigt och står för nästan all den energi som behövs. Svaret är ett minsta värde, eftersom en verklig hiss också har friktion och förluster i motorn.
+
+**Svar:** 19 kJ
+
+**b)** Nu åker den tomma korgen, 650 kg, ned 24 m, och motvikten åker upp 24 m.
+
+$$
+\\Delta E_\\mathrm{p,\\,korg} = 650 \\cdot 9{,}82 \\cdot (-24) = -153\\,192\\ \\mathrm{J}
+$$
+
+$$
+\\Delta E_\\mathrm{p,\\,motvikt} = 950 \\cdot 9{,}82 \\cdot 24 = 223\\,900{,}8\\ \\mathrm{J}
+$$
+
+$$
+W = -153\\,192 + 223\\,900{,}8 = 70\\,708{,}8\\ \\mathrm{J} \\approx 71\\ \\mathrm{kJ}
+$$
+
+Arbetet är positivt: systemets lägesenergi ökar fast korgen åker nedåt. Motvikten är tyngre än den tomma korgen, så när korgen sänks lyfts en större massa lika långt uppåt. Motorn måste alltså uträtta mer arbete när den tomma korgen åker ned än när den fullsatta korgen åker upp. Motvikten brukar väljas ungefär så tung som korgen med halv last, så att obalansen aldrig blir stor åt något håll.
+
+**Svar:** 71 kJ. Motvikten är tyngre än den tomma korgen och lyfts när korgen sänks, så systemets lägesenergi ökar.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -24122,7 +25967,7 @@ $$
 **Svar:** Ca 4,5 kJ rörelseenergi har omvandlats (till friktionsvärme).`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En bil med massan 1 400 kg kör i 50 km/h och behöver bromssträckan 18 m för att stanna helt. Om samma bil **istället** kör i 100 km/h och bromsar med **exakt samma bromskraft**, hur lång blir då bromssträckan? Ange svaret i meter.`,
             answer: { value: 72, unit: 'm', tol: 0.05 },
             solution: `Vid samma bromskraft *F* är arbetet som krävs för att stoppa bilen lika med rörelseenergin: $F \\cdot s = \\dfrac{m v_0^{2}}{2}$. Med konstant *F* och *m* gäller alltså:
@@ -24879,6 +26724,92 @@ Rimlighet: svaret stämmer med a). Efter halva sträckan är farten fortfarande 
 
 **Svar:** 75 % av bromssträckan`,
         },
+        {
+            level: 3,
+            question: `En bågskytt drar ut strängen på sin pilbåge. Kraften som behövs ökar jämnt med hur långt strängen dras ut, och diagrammet visar kraften $F$ mot utdragningen $s$. Bågen dras ut 0,50 m och släpps. Pilen har massan 25 g.
+
+${makeDiagram({
+    xMax: 0.6, xTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+    yMax: 200, yTicks: [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200],
+    xLabel: '<tspan font-style="italic">s</tspan> (m)',
+    yLabel: '<tspan font-style="italic">F</tspan> (N)',
+    paths: [{ points: [[0, 0], [0.5, 180]] }],
+})}
+
+a) Vilken fart får pilen om hela arbetet som bågskytten uträttar blir pilens rörelseenergi?<br>b) En mätning visar att pilen i själva verket lämnar bågen med farten 54 m/s. Hur stor andel av arbetet blev pilens rörelseenergi?<br>c) Bågskytten byter till en pil med dubbelt så stor massa och drar ut bågen lika långt. Anta att samma andel av arbetet som i b) blir pilens rörelseenergi. Visa generellt hur pilens fart beror på dess massa, och bestäm farten för den tyngre pilen.
+
+*Ange farten i a) som ditt numeriska svar i m/s.*`,
+            answer: { value: 60, unit: 'm/s', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 60, unit: 'm/s', tol: 0.03, etikett: '$v =$' },
+                { del: 'b', value: 81, unit: '%', tol: 0.03, etikett: 'Andel' },
+                { del: 'c', value: 38, unit: 'm/s', tol: 0.03, etikett: '$v =$' },
+            ],
+            solution: `**a)** Kraften är inte konstant, så arbetet kan inte räknas som $W = F \\cdot s$ med ett enda värde på $F$. Kraften ökar jämnt från 0 till 180 N, och då är medelkraften hälften av den största kraften:
+
+$$
+F_\\text{medel} = \\frac{0 + 180}{2} = 90\\ \\mathrm{N}
+$$
+
+Arbetet är medelkraften gånger sträckan, vilket är detsamma som triangelns area under grafen:
+
+$$
+W = F_\\text{medel} \\cdot s = 90 \\cdot 0{,}50 = 45\\ \\mathrm{J}
+$$
+
+Blir hela arbetet rörelseenergi gäller $E_k = W$:
+
+$$
+\\frac{m \\cdot v^{2}}{2} = W \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2W}{m}}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+W = 45\\ \\mathrm{J} \\\\
+m = 25\\ \\mathrm{g} = 0{,}025\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$
+v = \\sqrt{\\frac{2 \\cdot 45}{0{,}025}} = \\sqrt{3\\,600} = 60\\ \\mathrm{m/s}
+$$
+
+**Svar:** 60 m/s
+
+**b)** Pilens verkliga rörelseenergi är
+
+$$
+E_k = \\frac{0{,}025 \\cdot 54^{2}}{2} = 36{,}45\\ \\mathrm{J}
+$$
+
+Andelen av arbetet är
+
+$$
+\\frac{E_k}{W} = \\frac{36{,}45}{45} = 0{,}81 = 81\\ \\%
+$$
+
+Resten av energin har bland annat blivit rörelseenergi hos bågens armar och strängen, som också sätts i rörelse, och värme.
+
+**Svar:** 81 %
+
+**c)** Bågen dras ut lika långt, så arbetet $W$ är detsamma. Samma andel $\\eta = 0{,}81$ blir rörelseenergi, så pilens rörelseenergi $E_k = \\eta \\cdot W$ är densamma oavsett pilens massa $m$:
+
+$$
+\\frac{m \\cdot v^{2}}{2} = \\eta \\cdot W \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2 \\eta \\cdot W}{m}}
+$$
+
+Täljaren är konstant, så farten är omvänt proportionell mot kvadratroten ur massan. Dubbelt så stor massa ger farten
+
+$$
+v_2 = \\frac{v_1}{\\sqrt{2}} = \\frac{54}{\\sqrt{2}} = 38{,}18\\ \\mathrm{m/s} \\approx 38\\ \\mathrm{m/s}
+$$
+
+Kontroll med rörelseenergin från b): $v_2 = \\sqrt{\\dfrac{2 \\cdot 36{,}45}{0{,}050}} = \\sqrt{1\\,458} = 38{,}18\\ \\mathrm{m/s}$.
+
+Rimligt: den tyngre pilen får samma rörelseenergi men lägre fart, dock inte halva farten, eftersom farten står i kvadrat.
+
+**Svar:** Farten är omvänt proportionell mot $\\sqrt{m}$, och den tyngre pilen får farten cirka $38\\ \\mathrm{m/s}$.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -24981,7 +26912,7 @@ $$
 **Generell slutsats:** Notera att kastvinkeln *inte* spelar roll för slutfarten, bara starthöjden och startfartens *storlek*.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En cyklist (cykel + person totalt 80 kg) startar i vila på ett backkrön 25 m över dalen. Vid dalens botten har cyklisten farten 18 m/s. Hur stor är den **friktionsvärme** som genererats längs vägen? Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
             answer: { value: 6680, unit: 'J', tol: 0.03 },
             solution: `Energiprincipen med friktion: $E_{p,1} + E_{k,1} = E_{p,2} + E_{k,2} + E_v$. Här är $E_{k,1} = 0$ (startar i vila) och $E_{p,2} = 0$ (i dalen).
@@ -25828,6 +27759,103 @@ Kontroll: $\\dfrac{0{,}20}{0{,}060} = 3{,}33\\ \\mathrm{m}$, samma sträcka.
 
 **Svar:** Cirka 3,3 m från den vänstra änden`,
         },
+        {
+            level: 3,
+            question: `En pulka startar från vila på toppen av en rak backe med höjden *h* och lutningsvinkeln *α*. Nedanför backen fortsätter snön vågrätt, och pulkan glider ut på den vågräta delen tills den stannar. Friktionstalet mellan pulkan och snön är *μ*, lika stort i backen som på den vågräta delen. Luftmotståndet och energiförlusten i övergången vid backens fot kan försummas. Pulkans massa är inte känd.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 182" width="559" height="231" style="max-width:100%;height:auto;display:block;margin:16px auto;font-family:Poppins,sans-serif"><path d="M 206 130 L 200 137 M 218 130 L 212 137 M 230 130 L 224 137 M 242 130 L 236 137 M 254 130 L 248 137 M 266 130 L 260 137 M 278 130 L 272 137 M 290 130 L 284 137 M 302 130 L 296 137 M 314 130 L 308 137 M 326 130 L 320 137 M 338 130 L 332 137 M 350 130 L 344 137 M 362 130 L 356 137 M 374 130 L 368 137 M 386 130 L 380 137 M 398 130 L 392 137 M 410 130 L 404 137 M 422 130 L 416 137 M 30 40 L 24 47 M 42 40 L 36 47 M 54 40 L 48 47 M 66 40 L 60 47 M 81.5 48.0 L 75.5 55.0 M 93.0 55.9 L 87.0 62.9 M 104.5 63.9 L 98.5 70.9 M 116.0 71.9 L 110.0 78.9 M 127.6 79.8 L 121.6 86.8 M 139.1 87.8 L 133.1 94.8 M 150.6 95.8 L 144.6 102.8 M 162.1 103.8 L 156.1 110.8 M 173.6 111.7 L 167.6 118.7 M 185.1 119.7 L 179.1 126.7 M 196.6 127.7 L 190.6 134.7 " stroke="rgba(15,22,32,0.35)" stroke-width="1" fill="none"/><path d="M 24 40 L 70 40 L 200 130 L 432 130" stroke="#0f1620" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M 42 38.5 L 64 38.5 Q 69 38.5 69 33" stroke="#9c2f3a" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="45" y="29" width="19" height="7" rx="2" fill="#9c2f3a"/><line x1="49" y1="36" x2="49" y2="38.5" stroke="#9c2f3a" stroke-width="1.6"/><line x1="60" y1="36" x2="60" y2="38.5" stroke="#9c2f3a" stroke-width="1.6"/><text x="55" y="21" text-anchor="middle" font-size="13" fill="#0f1620">start</text><circle cx="380" cy="130" r="3.5" fill="#9c2f3a"/><text x="380" y="120" text-anchor="middle" font-size="13" fill="#0f1620">stannar</text><line x1="70" y1="130" x2="200" y2="130" stroke="rgba(15,22,32,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="70" y1="48" x2="70" y2="122" stroke="rgba(15,22,32,0.6)" stroke-width="1.2"/><polygon points="70,41 66,49 74,49" fill="rgba(15,22,32,0.6)"/><polygon points="70,129 66,121 74,121" fill="rgba(15,22,32,0.6)"/><text x="63" y="90" text-anchor="end" font-size="15" font-style="italic" fill="#0f1620">h</text><path d="M 166 130 A 34 34 0 0 1 172.05 110.65" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="153" y="124" text-anchor="middle" font-size="15" font-style="italic" fill="#0f1620">α</text><line x1="70" y1="132" x2="70" y2="160" stroke="rgba(15,22,32,0.45)" stroke-width="1" stroke-dasharray="3 3"/><line x1="380" y1="136" x2="380" y2="160" stroke="rgba(15,22,32,0.45)" stroke-width="1" stroke-dasharray="3 3"/><line x1="78" y1="154" x2="372" y2="154" stroke="rgba(15,22,32,0.6)" stroke-width="1.2"/><polygon points="71,154 79,150 79,158" fill="rgba(15,22,32,0.6)"/><polygon points="379,154 371,150 371,158" fill="rgba(15,22,32,0.6)"/><text x="225" y="174" text-anchor="middle" font-size="15" font-style="italic" fill="#0f1620">d</text></svg>
+
+a) Visa att det vågräta avståndet *d* från startpunkten till platsen där pulkan stannar är $d = \\dfrac{h}{\\mu}$, oberoende av backens lutning och pulkans massa.<br>b) En backe är 12 m hög, och friktionstalet är 0,080. Hur långt från startpunkten, räknat vågrätt, stannar pulkan?<br>c) Sambandet i a) gäller inte för alla lutningar. Vid vilka lutningsvinklar gäller det inte när $\\mu = 0{,}080$? Motivera.`,
+            answer: { value: 150, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 150, unit: 'm', tol: 0.03 },
+                { del: 'c', value: 4.6, unit: '°', tol: 0.03 },
+            ],
+            solution: `Massan är inte given, så vi löser uppgiften generellt med pulkans massa *m* som symbol. Vi sätter nollnivån för lägesenergin vid den vågräta snön.
+
+**a)** Pulkan startar i vila och stannar till slut. Både i starten och i slutet är rörelseenergin alltså noll. Energiprincipen säger då att hela lägesenergin $m \\cdot g \\cdot h$ har blivit friktionsvärme, $E_v = F_f \\cdot s$, på de två delarna av vägen:
+
+$$
+m \\cdot g \\cdot h = E_{v,\\text{backe}} + E_{v,\\text{plan}} \\tag{1}
+$$
+
+**I backen.** Pulkan trycker mot snön bara med tyngdkraftens komposant vinkelrätt mot backen, så normalkraften är $F_N = m \\cdot g \\cdot \\cos\\alpha$ och friktionskraften $F_f = \\mu \\cdot m \\cdot g \\cdot \\cos\\alpha$. Backen är hypotenusan i en rätvinklig triangel där höjden *h* är motstående katet till vinkeln *α*, så backens längd är $s_1 = \\dfrac{h}{\\sin\\alpha}$. Friktionsvärmen i backen blir
+
+$$
+E_{v,\\text{backe}} = \\mu \\cdot m \\cdot g \\cdot \\cos\\alpha \\cdot \\frac{h}{\\sin\\alpha} = \\mu \\cdot m \\cdot g \\cdot \\frac{h}{\\tan\\alpha}
+$$
+
+Kvoten $x_1 = \\dfrac{h}{\\tan\\alpha}$ är backens vågräta längd (närliggande katet i samma triangel). Friktionsvärmen i backen är alltså
+
+$$
+E_{v,\\text{backe}} = \\mu \\cdot m \\cdot g \\cdot x_1
+$$
+
+precis som om pulkan hade glidit sträckan $x_1$ på plan mark.
+
+**På den vågräta delen.** Där är normalkraften lika med tyngdkraften, $F_N = m \\cdot g$, så friktionskraften är $F_f = \\mu \\cdot m \\cdot g$. Pulkan glider sträckan $x_2$ innan den stannar:
+
+$$
+E_{v,\\text{plan}} = \\mu \\cdot m \\cdot g \\cdot x_2
+$$
+
+De två friktionsvärmerna insatta i (1), $m \\cdot g \\cdot h = E_{v,\\text{backe}} + E_{v,\\text{plan}}$, ger
+
+$$
+m \\cdot g \\cdot h = \\mu \\cdot m \\cdot g \\cdot x_1 + \\mu \\cdot m \\cdot g \\cdot x_2 = \\mu \\cdot m \\cdot g \\cdot (x_1 + x_2)
+$$
+
+Vi dividerar båda led med $m \\cdot g$:
+
+$$
+h = \\mu \\cdot (x_1 + x_2)
+$$
+
+Det vågräta avståndet från starten till stoppet är $d = x_1 + x_2$, så
+
+$$
+h = \\mu \\cdot d \\quad\\Leftrightarrow\\quad d = \\frac{h}{\\mu}
+$$
+
+Varken massan *m* eller vinkeln *α* finns kvar i uttrycket. En brantare backe ger mindre friktion per meter (mindre normalkraft) men också en kortare backe, och de två effekterna tar ut varandra exakt.
+
+**b)**
+$$
+\\left[ \\begin{array}{l}
+h = 12\\ \\mathrm{m} \\\\
+\\mu = 0{,}080
+\\end{array} \\right]
+$$
+
+$$
+d = \\frac{h}{\\mu} = \\frac{12}{0{,}080} = 150\\ \\mathrm{m}
+$$
+
+Rimlighet: snö är halt, så det är rimligt att pulkan glider mer än tio gånger så långt som backen är hög.
+
+**Svar:** 150 m från startpunkten.
+
+**c)** Härledningen förutsätter att pulkan kommer i rörelse och glider hela backen ned. I backen drar tyngdkraftens komposant längs backen, $m \\cdot g \\cdot \\sin\\alpha$, pulkan nedåt, och friktionskraften kan som mest vara $\\mu \\cdot m \\cdot g \\cdot \\cos\\alpha$. Pulkan börjar bara glida om dragkraften är större än friktionen:
+
+$$
+m \\cdot g \\cdot \\sin\\alpha > \\mu \\cdot m \\cdot g \\cdot \\cos\\alpha
+$$
+
+Vi dividerar båda led med $m \\cdot g \\cdot \\cos\\alpha$:
+
+$$
+\\tan\\alpha > \\mu
+$$
+
+Är $\\tan\\alpha \\leq \\mu$ blir pulkan liggande på toppen, och då gäller inte $d = \\dfrac{h}{\\mu}$. Det syns också i formeln: backens vågräta längd är då $x_1 = \\dfrac{h}{\\tan\\alpha} \\geq \\dfrac{h}{\\mu} = d$, så pulkan skulle behöva stanna redan i backen, vilket betyder att den aldrig kom i gång. Gränsvinkeln är
+
+$$
+\\tan\\alpha = 0{,}080 \\quad\\Leftrightarrow\\quad \\alpha = \\arctan 0{,}080 \\approx 4{,}57^\\circ
+$$
+
+**Svar:** Sambandet gäller inte om lutningsvinkeln är 4,6° eller mindre, eftersom pulkan då inte börjar glida.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -25876,7 +27904,7 @@ $$
 **Svar:** Ca 240 W.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En vattenkokare på 2 000 W värmer vatten i 3,5 minuter. Hur många **kWh** energi har förbrukats?`,
             answer: { value: 0.117, unit: 'kWh', tol: 0.03 },
             solution: `Räkna ut energin i Wh direkt: effekt × tid (i timmar).
@@ -25910,7 +27938,7 @@ $$
 **Svar:** Ca 1,08 kr.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En bil med massan 1 200 kg accelererar från 0 till 100 km/h på 8,0 sekunder på plan väg. Hur stor är den **genomsnittliga effekten** som motorn levererar under accelerationen, om vi bortser från friktion?
 
 *Tips: motoreffekten omvandlas till rörelseenergi.*`,
@@ -26655,6 +28683,54 @@ $$
 
 **Svar:** 300 kg, halva maxlasten`,
         },
+        {
+            level: 3,
+            question: `En elsparkcykel med förare startar från stillastående på plan mark och når farten 10 km/h efter 2,0 s. Motorn levererar hela tiden samma effekt till sparkcykeln, och vi bortser från friktion och luftmotstånd. Hur lång tid tar det sedan för sparkcykeln att öka farten från 10 km/h till 20 km/h? Visa hur du kommer fram till ditt svar.`,
+            answer: { value: 6.0, unit: 's', tol: 0.03 },
+            solution: `Varken massan eller effekten är given, så vi löser uppgiften generellt och låter dem stå kvar som symboler. Kalla förarens och sparkcykelns sammanlagda massa $m$, motorns effekt $P$ och farten $v_1 = 10\\ \\mathrm{km/h}$.
+
+Utan friktion och luftmotstånd blir all energi som motorn levererar rörelseenergi. Effekten är energi per tidsenhet:
+
+$$
+P = \\frac{\\Delta E}{\\Delta t} \\quad\\Leftrightarrow\\quad \\Delta t = \\frac{\\Delta E}{P}
+$$
+
+Eftersom $P$ är konstant är tiden proportionell mot den energi som ska tillföras. Vi jämför därför energiökningen i de två delarna av färden.
+
+**Från 0 till $v_1$.** Rörelseenergin ökar från noll till
+
+$$
+\\Delta E_1 = \\frac{m \\cdot v_1^{2}}{2}
+$$
+
+**Från $v_1$ till $2v_1$.** Farten 20 km/h är dubbelt så stor som 10 km/h. Rörelseenergin ökar från $\\dfrac{m \\cdot v_1^{2}}{2}$ till
+
+$$
+\\frac{m \\cdot (2v_1)^{2}}{2} = 4 \\cdot \\frac{m \\cdot v_1^{2}}{2}
+$$
+
+Energiökningen blir
+
+$$
+\\Delta E_2 = 4 \\cdot \\frac{m \\cdot v_1^{2}}{2} - \\frac{m \\cdot v_1^{2}}{2} = 3 \\cdot \\frac{m \\cdot v_1^{2}}{2} = 3 \\cdot \\Delta E_1
+$$
+
+Tiderna förhåller sig som energierna, eftersom effekten är densamma:
+
+$$
+\\frac{\\Delta t_2}{\\Delta t_1} = \\frac{\\;\\dfrac{\\Delta E_2}{P}\\;}{\\;\\dfrac{\\Delta E_1}{P}\\;} = \\frac{\\Delta E_2}{\\Delta E_1} = 3
+$$
+
+Massan $m$ och effekten $P$ har förkortats bort, och svaret beror bara på hur farterna förhåller sig till varandra.
+
+$$
+\\Delta t_2 = 3 \\cdot \\Delta t_1 = 3 \\cdot 2{,}0\\ \\mathrm{s} = 6{,}0\\ \\mathrm{s}
+$$
+
+Rimlighet: rörelseenergin växer med kvadraten på farten, så den andra fartökningen på 10 km/h kräver tre gånger så mycket energi som den första. Med samma effekt tar den då tre gånger så lång tid. Det stämmer med erfarenheten att ett fordon ökar farten allt långsammare ju fortare det går, och i verkligheten blir tiden ännu något längre, eftersom luftmotståndet växer med farten.
+
+**Svar:** 6,0 s`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -26703,7 +28779,7 @@ $$
 **Svar:** Ca 0,79 eller 79 %.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `En bilmotor har verkningsgraden 28 %. Hur mycket kemisk energi från bränslet behöver bilen för att utföra ett nyttigt arbete på 18 MJ?`,
             answer: { value: 64.3, unit: 'MJ', tol: 0.03 },
             solution: `Lös ut $E_t$:
@@ -26721,7 +28797,7 @@ $$
 **Generell slutsats:** Resterande $E_t - E_n \\approx 46{,}3$ MJ försvinner som värme (avgaser, kylsystem). Det är därför bilar har stora kylare: överskottsvärmen är **mer** än det nyttiga arbetet.`,
         },
         {
-            level: 2,
+            level: 1,
             question: `Ett vindkraftverk får in 850 kW vindeffekt och levererar 380 kW elektrisk effekt. Bestäm verkningsgraden i procent.`,
             answer: { value: 44.7, unit: '%', tol: 0.03 },
             solution: `För kontinuerlig drift kan verkningsgrad lika gärna räknas på *effekt*:
@@ -26735,7 +28811,7 @@ $$
 **Generell slutsats:** Teoretiskt maximum för ett vindkraftverk är Betzs gräns på 59,3 % (man kan inte ta ut all energi från vinden, för då skulle vinden stanna helt bakom kraftverket). Moderna vindkraftverk når 40–50 %.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `Ett vattenkraftverk har en fallhöjd på 95 m och 320 ton vatten per sekund passerar turbinerna. Turbinernas verkningsgrad är 0,90 och generatorernas är 0,95. Beräkna kraftverkets **nyttiga uteffekt** (i MW). Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.`,
             answer: { value: 255, unit: 'MW', tol: 0.03 },
             solution: `**Steg 1: tillförd effekt** (vattnets lägesenergi per sekund):
@@ -27362,6 +29438,154 @@ Rimlighet: farten ökar med en tredjedel men förbrukningen med nästan två tre
 
 **Svar:** Cirka 63 %`,
         },
+        {
+            level: 2,
+            question: `Ett pumpkraftverk lagrar energi genom att pumpa vatten från en nedre damm till en övre damm när elen är billig, och släppa tillbaka vattnet genom turbiner när elen behövs. Under en natt pumpas $45\\,000\\ \\mathrm{m^3}$ vatten upp till en damm som ligger 62 m högre. Pumparnas verkningsgrad är 0,82. Hur mycket elektrisk energi går åt till pumpningen? Vattnets densitet är $1\\,000\\ \\mathrm{kg/m^3}$, och räkna med $g = 9{,}82\\ \\mathrm{N/kg}$. Ange svaret i kWh.`,
+            answer: { value: 9300, unit: 'kWh', tol: 0.02 },
+            solution: `Den nyttiga energin är den lägesenergi som vattnet får när det lyfts upp till den övre dammen. Den tillförda energin är den elektriska energi som pumparna förbrukar.
+
+$$
+\\eta = \\frac{E_n}{E_t} \\quad\\Leftrightarrow\\quad E_t = \\frac{E_n}{\\eta}
+$$
+
+**Vattnets massa.** Massan fås ur densiteten och volymen, $m = \\rho \\cdot V$:
+
+$$
+m = 1\\,000 \\cdot 45\\,000 = 45\\,000\\,000\\ \\mathrm{kg}
+$$
+
+**Nyttig energi.** Vattnets lägesenergi ökar med
+
+$$
+E_n = m \\cdot g \\cdot h = 45\\,000\\,000 \\cdot 9{,}82 \\cdot 62 = 27\\,397\\,800\\,000\\ \\mathrm{J}
+$$
+
+**Tillförd energi.**
+
+$$
+\\left[ \\begin{array}{l}
+E_n = 27\\,397\\,800\\,000\\ \\mathrm{J} \\\\
+\\eta = 0{,}82
+\\end{array} \\right]
+$$
+
+$$
+E_t = \\frac{27\\,397\\,800\\,000}{0{,}82} = 33\\,411\\,951\\,219\\ \\mathrm{J}
+$$
+
+**Omvandling till kWh.** En kilowattimme är $1\\ \\mathrm{kWh} = 1\\,000\\ \\mathrm{W} \\cdot 3\\,600\\ \\mathrm{s} = 3\\,600\\,000\\ \\mathrm{J}$:
+
+$$
+E_t = \\frac{33\\,411\\,951\\,219}{3\\,600\\,000} = 9\\,281{,}09\\ldots\\ \\mathrm{kWh} \\approx 9\\,300\\ \\mathrm{kWh}
+$$
+
+Verkningsgraden är given med två värdesiffror, så svaret avrundas till två värdesiffror.
+
+Rimlighet: pumparna måste förbruka mer energi än vattnet får i lägesenergi, eftersom en del blir värme i motorerna och i rören. Och när vattnet senare släpps tillbaka genom turbinerna går ännu en del förlorad, så ett pumpkraftverk ger alltid tillbaka mindre energi än det förbrukar.
+
+**Svar:** Cirka 9 300 kWh`,
+        },
+        {
+            level: 3,
+            question: `En elev har undersökt en elmotor som lyfter vikter med olika fart. Vid varje mätning har hon bestämt den nyttiga effekten $P_n$ ur lyftet och mätt den tillförda elektriska effekten $P_t$.
+
+| $P_n$ (W) | $P_t$ (W) |
+|---|---|
+| 50 | 120 |
+| 150 | 240 |
+| 300 | 420 |
+| 500 | 660 |
+| 750 | 960 |
+
+a) Ställ upp en matematisk modell för hur den tillförda effekten beror av den nyttiga effekten, och förklara vad modellens två delar kan betyda fysikaliskt.<br>b) Vid vilken nyttig effekt är motorns verkningsgrad 75 %? Ange svaret i W.<br>c) Vilken verkningsgrad kan motorn som högst nå enligt modellen? Diskutera om modellen kan användas för hur stora nyttiga effekter som helst. Ange verkningsgraden i procent.`,
+            answer: { value: 83, unit: '%', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 450, unit: 'W', etikett: '$P_n =$' },
+                { del: 'c', value: 83, unit: '%', etikett: 'högsta verkningsgrad' },
+            ],
+            solution: `**a)** Vi undersöker hur mycket den tillförda effekten ökar när den nyttiga effekten ökar. Från första till andra mätningen ökar $P_n$ med $150 - 50 = 100\\ \\mathrm{W}$ och $P_t$ med $240 - 120 = 120\\ \\mathrm{W}$. Kvoten mellan ökningarna är
+
+$$
+\\frac{240 - 120}{150 - 50} = \\frac{120}{100} = 1{,}2
+$$
+
+Samma kvot fås mellan alla mätningar, till exempel $\\dfrac{960 - 660}{750 - 500} = \\dfrac{300}{250} = 1{,}2$. Sambandet är alltså linjärt, och modellen kan skrivas
+
+$$
+P_t = P_0 + k \\cdot P_n
+$$
+
+med lutningen $k = 1{,}2$. Konstanten $P_0$ fås ur första mätningen, $P_n = 50\\ \\mathrm{W}$ och $P_t = 120\\ \\mathrm{W}$:
+
+$$
+120 = P_0 + 1{,}2 \\cdot 50 \\quad\\Leftrightarrow\\quad P_0 = 120 - 60 = 60\\ \\mathrm{W}
+$$
+
+Modellen blir
+
+$$
+P_t = 60 + 1{,}2 \\cdot P_n \\qquad (1)
+$$
+
+med effekterna i watt. Kontroll med sista mätningen: $60 + 1{,}2 \\cdot 750 = 960\\ \\mathrm{W}$, vilket stämmer.
+
+Modellen delar upp förlusterna i två delar. Konstanten 60 W är en förlust som finns oavsett hur mycket motorn lyfter, till exempel friktion i lagren och energi som går åt för att hålla motorn i gång. Faktorn 1,2 betyder att varje watt nyttig effekt kräver ytterligare 0,2 W i förlust, alltså förluster som växer med lasten, till exempel värme i motorns lindningar när strömmen ökar.
+
+**Svar:** $P_t = 60 + 1{,}2 \\cdot P_n$ (effekterna i W). 60 W är en fast förlust som inte beror på lasten, och 0,2 W för varje watt nyttig effekt är förluster som växer med lasten.
+
+**b)** Verkningsgraden är
+
+$$
+\\eta = \\frac{P_n}{P_t}
+$$
+
+Modellen (1), $P_t = 60 + 1{,}2 \\cdot P_n$, insatt ger
+
+$$
+\\eta = \\frac{P_n}{60 + 1{,}2 \\cdot P_n}
+$$
+
+Vi sätter $\\eta = 0{,}75$ och löser ut $P_n$. Båda leden multipliceras med nämnaren:
+
+$$
+0{,}75 \\cdot (60 + 1{,}2 \\cdot P_n) = P_n
+$$
+
+$$
+45 + 0{,}9 \\cdot P_n = P_n
+$$
+
+$$
+45 = 0{,}1 \\cdot P_n
+$$
+
+$$
+P_n = \\frac{45}{0{,}1} = 450\\ \\mathrm{W}
+$$
+
+Rimlighet: i tabellen är verkningsgraden $\\dfrac{300}{420} \\approx 0{,}71$ vid 300 W och $\\dfrac{500}{660} \\approx 0{,}76$ vid 500 W, så 75 % ska nås strax under 500 W.
+
+**Svar:** Vid cirka 450 W
+
+**c)** Vi delar täljare och nämnare i uttrycket för verkningsgraden med $P_n$:
+
+$$
+\\eta = \\frac{P_n}{60 + 1{,}2 \\cdot P_n} = \\frac{1}{\\dfrac{60}{P_n} + 1{,}2}
+$$
+
+Ju större den nyttiga effekten är, desto mindre blir termen $\\dfrac{60}{P_n}$, eftersom den fasta förlusten fördelas på allt mer nyttig effekt. Verkningsgraden ökar därför med lasten, men termen blir aldrig noll. Verkningsgraden kommer allt närmare
+
+$$
+\\eta_{\\max} = \\frac{1}{1{,}2} = 0{,}833\\ldots \\approx 0{,}83 = 83\\ \\%
+$$
+
+utan att nå dit.
+
+Modellen bygger bara på mätningar mellan 50 W och 750 W. Den kan inte användas för hur stora effekter som helst: vid en mycket stor last blir strömmen stor, och värmen i lindningarna växer då snabbare än i proportion till den nyttiga effekten. I verkligheten sjunker därför verkningsgraden igen när motorn överbelastas, och till slut kan motorn bli så varm att den tar skada. Värdet 83 % är alltså en övre gräns som modellen förutsäger, inte något motorn säkert når.
+
+**Svar:** Cirka 83 %. Modellen gäller bara i närheten av det uppmätta området, eftersom förlusterna vid stor last växer snabbare än modellen antar.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -27452,7 +29676,7 @@ $$
 **Svar:** 18 Ns.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En **airbag** används vid en bilkrock för att skydda en passagerare med massan 75 kg. Bilen kör i 60 km/h och stannar momentant.
 
 a) Beräkna passagerarens rörelsemängd före krocken.
@@ -28140,6 +30364,87 @@ $$
 Personbilsföraren får en acceleration som är ungefär 20 gånger tyngdfaktorn ($\\dfrac{200}{9{,}82} \\approx 20$), medan lastbilsföraren får ungefär 2,5 gånger tyngdfaktorn. Krafterna mellan fordonen är lika stora, men det är accelerationen som avgör hur hårt föraren skadas, och den är åtta gånger större i den lätta bilen.
 
 **Svar:** 200 m/s², åtta gånger större än lastbilsförarens 25 m/s²`,
+        },
+        {
+            level: 3,
+            question: `En lerklump och en studsboll har samma massa. De släpps var för sig från samma höjd rakt ned på en kraftgivare som ligger på golvet. Lerklumpen fastnar på givaren. Studsbollen studsar rakt upp och når 64 % av starthöjden. Studsbollen har kontakt med givaren under 2,5 gånger så lång tid som lerklumpen. Massan, höjden och kontakttiderna är inte kända, och luftmotståndet försummas.<br>a) Vilken av dem får störst ändring av rörelsemängden under stöten, och hur många gånger större är den?<br>b) Vilken av dem påverkar givaren med störst medelkraft under stöten? Motivera med en generell lösning.<br>c) Hur många gånger längre än lerklumpens kontakttid får studsbollens kontakttid högst vara, för att studsbollen ska påverka givaren med störst medelkraft?`,
+            answer: { value: 1.8, unit: '', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 1.8, unit: '', etikett: 'gånger större' },
+                { del: 'b' },
+                { del: 'c', value: 1.8, unit: '', etikett: 'gånger så lång' },
+            ],
+            solution: `Ingen massa, höjd eller tid är given, så vi låter dem stå kvar som symboler: massan $m$, fallhöjden $h$ och lerklumpens kontakttid $\\Delta t$. Studsbollens kontakttid är då $2{,}5 \\cdot \\Delta t$. Vi väljer positiv riktning uppåt.
+
+**a)** Båda föremålen faller från samma höjd, så de träffar givaren med samma fart. Lägesenergin blir rörelseenergi:
+
+$$
+m \\cdot g \\cdot h = \\frac{m \\cdot v^{2}}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{2 g h}
+$$
+
+Studsbollen lämnar givaren med farten $v'$ och når höjden $0{,}64 \\cdot h$. Samma energiresonemang ger
+
+$$
+v' = \\sqrt{2 g \\cdot 0{,}64 \\cdot h} = \\sqrt{0{,}64} \\cdot \\sqrt{2 g h} = 0{,}8 \\cdot v
+$$
+
+Ändringen av rörelsemängden är $\\Delta p = m v_2 - m v_1$, med hastigheten nedåt som negativ före stöten.
+
+Lerklumpen stannar, så $v_1 = -v$ och $v_2 = 0$:
+
+$$
+\\Delta p_\\text{lera} = m \\cdot 0 - m \\cdot (-v) = m \\cdot v
+$$
+
+Studsbollen vänder, så $v_1 = -v$ och $v_2 = 0{,}8 \\cdot v$:
+
+$$
+\\Delta p_\\text{boll} = m \\cdot 0{,}8 \\cdot v - m \\cdot (-v) = 1{,}8 \\cdot m \\cdot v
+$$
+
+Studsbollen måste först bromsas till stillastående, precis som lerklumpen, och sedan dessutom få farten $0{,}8 \\cdot v$ uppåt. Därför blir ändringen större.
+
+**Svar:** Studsbollen, 1,8 gånger större
+
+**b)** Under stöten verkar två krafter på föremålet: normalkraften $F_N$ från givaren uppåt och tyngdkraften $m \\cdot g$ nedåt. Det är den resulterande kraften som ändrar rörelsemängden, $(F_N - m \\cdot g) \\cdot \\Delta t = \\Delta p$, så medelvärdet av normalkraften är
+
+$$
+F_N = \\frac{\\Delta p}{\\Delta t} + m \\cdot g
+$$
+
+Enligt Newtons tredje lag påverkar föremålet givaren med lika stor kraft nedåt.
+
+Lerklumpen, med kontakttiden $\\Delta t$:
+
+$$
+F_\\text{lera} = \\frac{m \\cdot v}{\\Delta t} + m \\cdot g
+$$
+
+Studsbollen, med kontakttiden $2{,}5 \\cdot \\Delta t$:
+
+$$
+F_\\text{boll} = \\frac{1{,}8 \\cdot m \\cdot v}{2{,}5 \\cdot \\Delta t} + m \\cdot g = 0{,}72 \\cdot \\frac{m \\cdot v}{\\Delta t} + m \\cdot g
+$$
+
+Termen $m \\cdot g$ är lika stor i båda fallen, och den första termen är mindre för studsbollen. Studsen ger alltså 1,8 gånger så stor ändring av rörelsemängden, men den fördelas på 2,5 gånger så lång tid, och det väger tyngre.
+
+**Svar:** Lerklumpen påverkar givaren med störst medelkraft
+
+**c)** Låt studsbollens kontakttid vara $k \\cdot \\Delta t$. Studsbollen ger störst medelkraft när
+
+$$
+\\frac{1{,}8 \\cdot m \\cdot v}{k \\cdot \\Delta t} + m \\cdot g > \\frac{m \\cdot v}{\\Delta t} + m \\cdot g
+$$
+
+Vi subtraherar $m \\cdot g$ från båda leden och dividerar båda leden med det positiva uttrycket $\\dfrac{m \\cdot v}{\\Delta t}$:
+
+$$
+\\frac{1{,}8}{k} > 1 \\quad\\Leftrightarrow\\quad k < 1{,}8
+$$
+
+Massan, höjden och tyngdkraften tar ut sig, så svaret gäller för alla föremål som studsar till 64 % av höjden. Rimligt: vid exakt 1,8 gånger så lång kontakttid är förhållandet mellan rörelsemängdsändring och tid lika stort för båda.
+
+**Svar:** Högst 1,8 gånger så lång`,
         },
     ],
 
@@ -29119,7 +31424,7 @@ $$
 **Generell slutsats:** Friktion mellan en gummiluftig hockeypuck och nyspolad is brukar ligga på 0,05–0,10, vilket stämmer med detta resultat. Detta är *bland de lägsta friktionstalen* i vardagliga material.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En cyklist (cykel + person totalt 85 kg) startar i vila vid toppen av en kulle 18 m hög. Bansträckan ner till dalen är 240 m. När cyklisten når dalens botten har hen farten 14 m/s. Bortse från luftmotstånd.
 
 a) Hur stor är den genomsnittliga friktionskraften (rullnings­motstånd) som verkat under nedfarten?
@@ -29827,6 +32132,84 @@ $$
 
 **Svar:** Liften levererar cirka 13 kW till skidåkarna. Motorn behöver ha större effekt eftersom en del av dess energi går förlorad i liftens egna delar och i själva motorn.`,
         },
+        {
+            level: 3,
+            question: `En låda ställs på en ramp och får en liten knuff nedåt. Den glider då ned längs rampen med konstant fart. Sedan skjuts samma låda med konstant fart, med en kraft riktad längs rampen, uppför hela rampen till höjden $h$ över rampens fot.<br>a)&nbsp;Visa att det arbete som krävs för att skjuta upp lådan är dubbelt så stort som ökningen av lådans lägesenergi, hur rampen än lutar och vilken massa lådan än har.<br>b)&nbsp;Rampen är 3,0 m lång och dess övre ände ligger 1,2 m över foten. Lådan har massan 20 kg. Hur stort arbete krävs för att skjuta upp lådan?<br>c)&nbsp;Hur stort är friktionstalet mellan lådan och rampen i b?
+
+Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$. *Ange arbetet i b som ditt numeriska svar i J.*`,
+            answer: { value: 471.36, unit: 'J', tol: 0.03 },
+            delsvar: [
+                { del: 'b', value: 471.36, unit: 'J', tol: 0.03, etikett: '$W =$' },
+                { del: 'c', value: 0.4364, unit: '', tol: 0.04, etikett: '$\\mu =$' },
+            ],
+            solution: `**a)** Kalla rampens lutning $\\alpha$, lådans massa $m$, friktionstalet $\\mu$ och rampens längd $s$.
+
+**Nedfärden säger något om friktionstalet.** Lådan glider ned med konstant fart, så kraften längs rampen är noll. Tyngdkraftens komposant längs rampen, $m \\cdot g \\cdot \\sin \\alpha$, är då lika stor som friktionskraften $F_f = \\mu \\cdot F_N = \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha$:
+
+$$
+m \\cdot g \\cdot \\sin \\alpha = \\mu \\cdot m \\cdot g \\cdot \\cos \\alpha
+$$
+
+Massan och $g$ förkortas bort, och division med $\\cos \\alpha$ ger
+
+$$
+\\mu = \\frac{\\sin \\alpha}{\\cos \\alpha} = \\tan \\alpha
+$$
+
+**Uppfärden.** Lådan skjuts upp med konstant fart, så arbetet går till ökad lägesenergi och friktionsvärme:
+
+$$
+W = \\Delta E_p + E_v = m \\cdot g \\cdot h + F_f \\cdot s
+$$
+
+Friktionskraften är lika stor på väg upp som på väg ned, eftersom normalkraften är densamma. Nedfärden visade att den är lika stor som $m \\cdot g \\cdot \\sin \\alpha$, så
+
+$$
+E_v = F_f \\cdot s = m \\cdot g \\cdot \\sin \\alpha \\cdot s
+$$
+
+I den rätvinkliga triangel som rampen bildar är $s$ hypotenusan och $h$ kateten mittemot $\\alpha$, så $\\sin \\alpha \\cdot s = h$. Alltså är $E_v = m \\cdot g \\cdot h$, och
+
+$$
+W = m \\cdot g \\cdot h + m \\cdot g \\cdot h = 2 \\cdot m \\cdot g \\cdot h = 2 \\cdot \\Delta E_p
+$$
+
+Varken $\\alpha$, $\\mu$ eller $m$ har fått något bestämt värde, så resultatet gäller för alla ramper och alla lådor som glider ned med konstant fart.
+
+**Svar:** Friktionsvärmen på väg upp blir lika stor som ökningen av lägesenergin, så arbetet blir $W = 2 \\cdot m \\cdot g \\cdot h$, dubbelt så stort som $\\Delta E_p$.
+
+**b)** Enligt a) är arbetet dubbelt så stort som ökningen av lägesenergin:
+
+$$
+\\left[ \\begin{array}{l}
+m = 20\\ \\mathrm{kg} \\\\
+g \\approx 9{,}82\\ \\mathrm{N/kg} \\\\
+h = 1{,}2\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$
+W = 2 \\cdot m \\cdot g \\cdot h = 2 \\cdot 20 \\cdot 9{,}82 \\cdot 1{,}2 = 471{,}36\\ \\mathrm{J} \\approx 470\\ \\mathrm{J}
+$$
+
+Rimligt: lägesenergin ökar med $20 \\cdot 9{,}82 \\cdot 1{,}2 = 235{,}68\\ \\mathrm{J}$, och arbetet är dubbelt så stort.
+
+**Svar:** Arbetet är cirka 470 J.
+
+**c)** Enligt a) är friktionstalet $\\mu = \\tan \\alpha$, där $\\alpha$ är rampens lutning. Rampens vågräta längd fås med Pythagoras sats, eftersom rampen (3,0 m) är hypotenusan och höjden (1,2 m) är den ena kateten:
+
+$$
+\\text{vågrät längd} = \\sqrt{3{,}0^{2} - 1{,}2^{2}} = \\sqrt{7{,}56} = 2{,}7495\\ldots\\ \\mathrm{m}
+$$
+
+$$
+\\mu = \\tan \\alpha = \\frac{1{,}2}{2{,}7495\\ldots} = 0{,}4364\\ldots \\approx 0{,}44
+$$
+
+Rimligt: ett friktionstal kring 0,4 är vanligt för trä mot trä.
+
+**Svar:** Friktionstalet är cirka 0,44.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -29905,7 +32288,7 @@ $$
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
-            level: 2,
+            level: 1,
             question: `Ett paintballgevär arbetar med övertrycket 1,9 MPa. Pipan är cirkelrund med radien 6,0 mm. Hur stor kraft krävs det att hålla för pipan med ett finger för att gasen inte ska ta sig ut?`,
             answer: { value: 215, unit: 'N', tol: 0.05 },
             solution: `Tryckkraften ges av $F = p \\cdot A$ där $A$ är pipans tvärsnittsarea. Cirkelarean är $\\pi r^{2}$.
@@ -30492,7 +32875,7 @@ Massan blir fyra gånger så stor, men omkretsen bara dubbelt så stor. Varje me
 **Svar:** Sulan måste vara 2 gånger så bred.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En snöskoter med förare har den sammanlagda massan 320 kg, och skoterns band har kontaktarean $0{,}45\\ \\mathrm{m^2}$ mot snön. En skidåkare med massan 78 kg står på två likadana skidor som var och en är 7,0 cm bred.<br>a) Hur långa måste skidorna minst vara för att skidåkaren inte ska ge större tryck mot snön än skotern? Ange svaret i m.<br>b) Skidåkaren har i stället skidor som är 1,8 m långa och 7,0 cm breda. Hur tung ryggsäck kan hon bära innan hon ger lika stort tryck mot snön som skotern? Ange svaret i kg.`,
             answer: { value: 0.7835, unit: 'm', tol: 0.03 },
             delsvar: [
@@ -30654,6 +33037,76 @@ Rätblocket ger alltså tre gånger så stort tryck mot marken som pyramiden, ef
 
 **Svar:** Medeltrycket under pyramiden är $p = \\dfrac{\\rho \\cdot g \\cdot h}{3}$, som inte beror på basen. Ett rätblock med samma bas och höjd ger tre gånger så stort tryck.`,
         },
+        {
+            level: 3,
+            question: `En konstnär gjuter en liten massiv bronsstaty som står med en plan bas direkt på underlaget. Trycket mellan modellens bas och underlaget är $12\\ \\mathrm{kPa}$. Hon gjuter sedan en stor massiv staty av samma brons, som är en exakt förstoring av modellen: alla längder är $k = 4{,}0$ gånger större. Modellens massa och basens area är inte kända.<br>a) Bestäm trycket mellan den stora statyns bas och underlaget. Ange svaret i Pa.<br>b) Den stora statyn ska stå på ett golv som tål högst $30\\ \\mathrm{kPa}$. Den ställs därför på en tunn stålplatta vars massa kan försummas. Hur många gånger större area än statyns bas måste plattan minst ha?<br>c) Bestäm den största skalfaktorn $k$ som en förstoring kan ha om den ska stå direkt på samma golv utan platta.`,
+            answer: { value: 48000, unit: 'Pa', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 48000, unit: 'Pa', tol: 0.03 },
+                { del: 'b', value: 1.6, unit: '', tol: 0.03, etikett: 'gånger större area' },
+                { del: 'c', value: 2.5, unit: '', tol: 0.03, etikett: '$k =$' },
+            ],
+            solution: `**a)** Kalla modellens massa $m$ och basens area $A$. De är inte givna, och vi ska se att de inte behövs. Trycket mot underlaget är tyngden delad med basens area:
+
+$$
+p = \\frac{F}{A} \\quad\\Rightarrow\\quad p_\\text{modell} = \\frac{m \\cdot g}{A}
+$$
+
+Statyn är gjord av samma brons, och alla längder är $k$ gånger större. Volymen är en längd gånger en bredd gånger en höjd, så den blir $k \\cdot k \\cdot k = k^3$ gånger större. Med samma densitet blir massan också $k^3$ gånger större. Basens area är en längd gånger en bredd och blir bara $k^2$ gånger större:
+
+$$
+p_\\text{staty} = \\frac{k^3 \\cdot m \\cdot g}{k^2 \\cdot A} = k \\cdot \\frac{m \\cdot g}{A} = k \\cdot p_\\text{modell}
+$$
+
+Massan och arean förkortas bort. Trycket växer i samma takt som längderna:
+
+$$
+p_\\text{staty} = 4{,}0 \\cdot 12\\ \\mathrm{kPa} = 48\\ \\mathrm{kPa} = 48\\,000\\ \\mathrm{Pa}
+$$
+
+Rimlighet: statyn väger $4{,}0^3 = 64$ gånger så mycket som modellen men står på en bas som bara är $4{,}0^2 = 16$ gånger så stor, så trycket ska bli större.
+
+**Svar:** Trycket är $48\\,000\\ \\mathrm{Pa}$ (48 kPa).
+
+**b)** Tryckkraften $F$ är statyns tyngd i båda fallen, eftersom plattans massa försummas. Arean löses ut ur formeln för tryck:
+
+$$
+p = \\frac{F}{A} \\quad\\Leftrightarrow\\quad A = \\frac{F}{p}
+$$
+
+Statyns bas ger trycket $48\\ \\mathrm{kPa}$, och plattan får ge högst $30\\ \\mathrm{kPa}$:
+
+$$
+\\left[ \\begin{array}{l}
+A_\\text{bas} = \\dfrac{F}{48\\,000} \\\\
+A_\\text{platta} = \\dfrac{F}{30\\,000}
+\\end{array} \\right]
+$$
+
+Vi tar kvoten mellan areorna. Tyngden $F$ förkortas bort:
+
+$$
+\\frac{A_\\text{platta}}{A_\\text{bas}} = \\frac{\\dfrac{F}{30\\,000}}{\\dfrac{F}{48\\,000}} = \\frac{48\\,000}{30\\,000} = 1{,}6
+$$
+
+**Svar:** Plattan måste ha minst 1,6 gånger så stor area som statyns bas.
+
+**c)** Enligt a) ger en förstoring med skalfaktorn $k$ trycket $p = k \\cdot p_\\text{modell}$. Den största förstoringen ger precis det tryck golvet tål:
+
+$$
+k \\cdot 12 = 30
+$$
+
+Båda led divideras med 12:
+
+$$
+k = \\frac{30}{12} = 2{,}5
+$$
+
+Kontroll: $2{,}5 \\cdot 12\\ \\mathrm{kPa} = 30\\ \\mathrm{kPa}$.
+
+**Svar:** Skalfaktorn kan vara högst $k = 2{,}5$.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -30800,7 +33253,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ett flerbostadshus försörjs med vatten från ett vattentorn där vattenytan i tornet ligger 30 m över marken. Hyresgästerna upplever olika hårt vattentryck i sina kranar beroende på vilken våning de bor på.
 
 a) Vilket övertryck (utöver lufttryck) har vattnet vid en kran på markplan?
@@ -31534,6 +33987,93 @@ Rimlighet: en vattenpelare på 4,3 cm ovanpå lockets area har volymen $0{,}0434
 
 **Svar:** Lika djupt, eftersom både tyngdkraften och vätsketrycket är proportionella mot $g$.`,
         },
+        {
+            level: 3,
+            question: `En gas i ett slutet kärl har ett litet övertryck $\\Delta p$ jämfört med luften omkring. För att mäta det kopplas kärlet till en vid behållare med olja. Från behållarens botten går ett tunt glasrör som lutar vinkeln $\\alpha$ mot horisontalplanet och är öppet i den övre änden. Utan övertryck står oljan i röret vid ett nollstreck. Med övertrycket har oljan i röret flyttat sig sträckan $L$ längs röret förbi nollstrecket. Behållaren är så vid att oljeytan i den knappt sjunker.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 12 321 168" width="436" height="228" role="img" aria-label="En gasbehållare är kopplad till en vid behållare med olja. Från behållarens botten går ett tunt rör som lutar vinkeln alfa mot horisontalplanet. Oljan i röret har flyttat sig sträckan L förbi det streck där den stod utan övertryck." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><rect x="24" y="20" width="76" height="46" rx="5" fill="rgba(15,22,32,0.05)" stroke="#0f1620" stroke-width="2"/><text x="62" y="48" font-size="13" fill="#0f1620" text-anchor="middle">gas</text><line x1="58" y1="66" x2="58" y2="96" stroke="#0f1620" stroke-width="2"/><line x1="66" y1="66" x2="66" y2="96" stroke="#0f1620" stroke-width="2"/><rect x="32" y="140" width="60" height="32" fill="rgba(214,158,46,0.36)"/><polygon points="91.3,160.9 294.2,117.7 295.6,124 92.7,167.1" fill="rgba(214,158,46,0.55)"/><line x1="32" y1="140" x2="92" y2="140" stroke="#9a6a12" stroke-width="1.5"/><polyline points="58,96 32,96 32,172 92,172 92,167.1" fill="none" stroke="#0f1620" stroke-width="2.2" stroke-linejoin="round"/><polyline points="92,160.9 92,96 66,96" fill="none" stroke="#0f1620" stroke-width="2.2" stroke-linejoin="round"/><text x="62" y="160" font-size="13" fill="#0f1620" text-anchor="middle">olja</text><line x1="91.3" y1="160.9" x2="327.5" y2="110.7" stroke="#0f1620" stroke-width="1.8"/><line x1="92.7" y1="167.1" x2="328.8" y2="116.9" stroke="#0f1620" stroke-width="1.8"/><line x1="203.4" y1="133" x2="206.4" y2="147" stroke="#0f1620" stroke-width="1.4"/><line x1="293.4" y1="113.8" x2="296.4" y2="127.9" stroke="#0f1620" stroke-width="1.4"/><line x1="92" y1="140" x2="204.9" y2="140" stroke="rgba(15,22,32,0.4)" stroke-width="1" stroke-dasharray="4 3"/><line x1="203.2" y1="132" x2="200.5" y2="119.5" stroke="rgba(15,22,32,0.45)" stroke-width="1" stroke-dasharray="3 2"/><line x1="293.2" y1="112.9" x2="290.5" y2="100.3" stroke="rgba(15,22,32,0.45)" stroke-width="1" stroke-dasharray="3 2"/><line x1="208.2" y1="121.9" x2="284.5" y2="105.7" stroke="rgba(15,22,32,0.65)" stroke-width="1.3" stroke-linecap="butt"/><polygon points="207.5,118.5 201.4,123.4 209,125.3" fill="rgba(15,22,32,0.65)"/><polygon points="283.8,102.3 291.4,104.2 285.2,109.1" fill="rgba(15,22,32,0.65)"/><text x="244.7" y="106" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">L</tspan></text><line x1="92" y1="164" x2="214" y2="164" stroke="rgba(15,22,32,0.4)" stroke-width="1" stroke-dasharray="4 3"/><path d="M 192 164 A 100 100 0 0 0 189.8 143.2" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="206.4" y="160" font-size="14" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">α</tspan></text><text x="326.2" y="145.8" font-size="12" fill="rgba(15,22,32,0.7)" text-anchor="end">öppen ände</text></svg>
+
+a) Visa att övertrycket är $\\Delta p = \\rho \\cdot g \\cdot L \\cdot \\sin \\alpha$, där $\\rho$ är oljans densitet.<br>b) Röret lutar $12^\\circ$ och oljan, med densiteten 830 kg/m³, har flyttat sig 9,6 cm längs röret. Hur stort är övertrycket? Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$ och ange svaret i Pa.<br>c) Med ett lodrätt rör hade samma övertryck gett en kortare oljepelare. Hur många gånger längre blir avläsningen i det lutande röret, och varför blir mätningen noggrannare? Oljeytan i behållaren sjunker i själva verket lite. Blir övertrycket som räknas ut med formeln i a) för stort eller för litet? Motivera.
+
+*Ange svaret i b) som ditt numeriska svar.*`,
+            answer: { value: 160, unit: 'Pa', tol: 0.04 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 160, unit: 'Pa', tol: 0.04, etikett: 'övertryck' },
+                { del: 'c', value: 4.8, unit: 'gånger', tol: 0.02, etikett: 'längre avläsning' },
+            ],
+            solution: `**a)** Behållaren och röret är förbundna kärl med samma vätska. Trycket är därför lika stort i alla punkter i oljan som ligger på samma höjd. Vi jämför trycket på höjden för oljeytan i behållaren.
+
+- **I behållaren:** gasen trycker på oljeytan, så trycket där är $p_0 + \\Delta p$, där $p_0$ är lufttrycket.
+- **I röret:** på samma höjd står en oljepelare med den lodräta höjden $h$ ovanför, upp till oljeytan i röret, och på den ytan trycker luften med $p_0$. Trycket blir $p_0 + \\rho \\cdot g \\cdot h$.
+
+Trycken är lika:
+
+$$
+p_0 + \\Delta p = p_0 + \\rho \\cdot g \\cdot h
+$$
+
+Subtrahera $p_0$ från båda led:
+
+$$
+\\Delta p = \\rho \\cdot g \\cdot h
+$$
+
+Vätsketrycket beror bara på den **lodräta** höjden, inte på hur långt oljan gått längs röret. Utan övertryck stod oljan i röret på samma höjd som i behållaren, vid nollstrecket. Oljan har flyttat sig sträckan $L$ längs röret, och den sträckan är hypotenusan i en rätvinklig triangel där höjdökningen $h$ är kateten mitt emot vinkeln $\\alpha$:
+
+$$
+\\sin \\alpha = \\dfrac{h}{L} \\quad\\Leftrightarrow\\quad h = L \\cdot \\sin \\alpha
+$$
+
+Insättning i $\\Delta p = \\rho \\cdot g \\cdot h$ ger
+
+$$
+\\Delta p = \\rho \\cdot g \\cdot L \\cdot \\sin \\alpha
+$$
+
+vilket skulle visas. Vi har då antagit att oljeytan i behållaren står kvar på samma höjd.
+
+**b)**
+
+$$
+\\Delta p = \\rho \\cdot g \\cdot L \\cdot \\sin \\alpha
+$$
+
+$$
+\\left[ \\begin{array}{l}
+\\rho = 830\\ \\mathrm{kg/m^3} \\\\
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+L = 9{,}6\\ \\mathrm{cm} = 0{,}096\\ \\mathrm{m} \\\\
+\\alpha = 12^\\circ
+\\end{array} \\right]
+$$
+
+$$
+\\Delta p = 830 \\cdot 9{,}82 \\cdot 0{,}096 \\cdot \\sin 12^\\circ = 162{,}68\\ldots\\ \\mathrm{Pa} \\approx 1{,}6 \\cdot 10^{2}\\ \\mathrm{Pa}
+$$
+
+Längden och vinkeln har två värdesiffror, så svaret avrundas till två värdesiffror. Rimlighet: 160 Pa är ungefär en tusendel av lufttrycket, alltså ett mycket litet övertryck. Det är just sådana tryck som den här sortens mätare används till.
+
+**Svar:** Cirka $1{,}6 \\cdot 10^{2}\\ \\mathrm{Pa}$
+
+**c)** I ett lodrätt rör är pelarens längd lika med den lodräta höjden $h$. I det lutande röret är avläsningen $L = \\dfrac{h}{\\sin \\alpha}$. Kvoten blir
+
+$$
+\\dfrac{L}{h} = \\dfrac{1}{\\sin \\alpha} = \\dfrac{1}{\\sin 12^\\circ} = 4{,}809\\ldots \\approx 4{,}8
+$$
+
+Samma övertryck ger alltså en ungefär 4,8 gånger längre sträcka att läsa av. Felet vid avläsningen, till exempel en millimeter på skalan, blir då bara ungefär en femtedel så stor andel av avläsningen, och mätningen blir noggrannare.
+
+När oljan flyttar sig in i röret kommer den från behållaren, så oljeytan där sjunker en liten sträcka $y$. Den verkliga höjdskillnaden mellan de två oljeytorna är då $L \\cdot \\sin \\alpha + y$, och det verkliga övertrycket är
+
+$$
+\\Delta p = \\rho \\cdot g \\cdot (L \\cdot \\sin \\alpha + y)
+$$
+
+Formeln i a) räknar bara med $L \\cdot \\sin \\alpha$ och missar $y$. Övertrycket som räknas ut blir därför något för litet.
+
+**Svar:** Cirka 4,8 gånger längre, vilket gör att ett avläsningsfel blir en mindre andel av avläsningen. Formeln i a) ger ett något för litet övertryck, eftersom oljeytan i behållaren sjunker och höjdskillnaden därmed är större än $L \\cdot \\sin \\alpha$.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -31645,7 +34185,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Marianergraven är det djupaste stället i havet, ca 11 km djupt. Beräkna **det totala trycket** vid bottnen om havsvattnets medeldensitet är 1 030 kg/m³ och lufttrycket vid ytan är 101 kPa.
 
 a) Vilket totaltryck verkar?
@@ -32383,6 +34923,97 @@ Enligt den modellen skulle atmosfären ta slut under Mount Everests topp, och d�
 
 **Svar:** Cirka 8,60 km. Modellen håller inte, eftersom luftens densitet minskar med höjden.`,
         },
+        {
+            level: 3,
+            question: `En dykare har en dykdator som mäter det totala trycket. Under ett dyk i en sjö noterar hon trycket på några djup. Hon vet varken lufttrycket den dagen eller vattnets densitet.
+
+| Djup (m) | Totalt tryck (kPa) |
+|---|---|
+| 2,0 | 114,3 |
+| 4,0 | 133,7 |
+| 6,0 | 153,5 |
+| 8,0 | 172,9 |
+| 10,0 | 192,6 |
+
+a) Undersök mätvärdena och ställ upp en matematisk modell för hur det totala trycket beror av djupet. Bestäm med hjälp av modellen vattnets densitet. Är det sötvatten eller havsvatten (densitet cirka 1 025 kg/m³)?<br>b) Bestäm lufttrycket över sjön. Vad säger värdet om var sjön ligger?<br>c) Hennes dykkompis påstår att trycket på 10 m djup är dubbelt så stort som på 5 m djup, eftersom djupet är dubbelt så stort. Stämmer påståendet? Styrk ditt svar med modellen och visa att påståendet aldrig gäller för totalt tryck, oavsett djup.
+Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
+*Ange densiteten i a) som ditt numeriska svar i kg/m³.*`,
+            answer: { value: 997, unit: 'kg/m³', tol: 0.01 },
+            delsvar: [
+                { del: 'a', value: 997, unit: 'kg/m³', tol: 0.01, etikett: '$\\rho =$' },
+                { del: 'b', value: 94.7, unit: 'kPa', tol: 0.01, etikett: '$p_0 =$' },
+            ],
+            solution: `**a)** Trycket ökar med 19,4 till 19,8 kPa för varje ökning av djupet med 2,0 m, alltså med ungefär lika mycket varje gång. Punkterna ligger därför nästan på en rät linje, och det stämmer med formeln för totalt tryck:
+
+$$
+p = p_0 + \\rho \\cdot g \\cdot h
+$$
+
+Den har formen av en rät linje, $p = k \\cdot h + m$, där lutningen är $k = \\rho \\cdot g$ och skärningen med tryckaxeln är $m = p_0$. Vi bestämmer lutningen med den första och den sista mätpunkten, (2,0 m; 114,3 kPa) och (10,0 m; 192,6 kPa), som ligger längst ifrån varandra:
+
+$$
+k = \\dfrac{\\Delta p}{\\Delta h} = \\dfrac{192{,}6 - 114{,}3}{10{,}0 - 2{,}0} = \\dfrac{78{,}3}{8{,}0} = 9{,}7875\\ \\mathrm{kPa/m} = 9\\,787{,}5\\ \\mathrm{Pa/m}
+$$
+
+(En rät linje anpassad till alla fem punkterna med ett digitalt verktyg ger lutningen 9,79 kPa/m, samma värde.)
+
+Lutningen är $\\rho \\cdot g$, så densiteten blir
+
+$$
+\\rho \\cdot g = k \\quad\\Leftrightarrow\\quad \\rho = \\dfrac{k}{g}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+k = 9\\,787{,}5\\ \\mathrm{Pa/m} \\\\
+g = 9{,}82\\ \\mathrm{N/kg}
+\\end{array} \\right]
+$$
+
+$$
+\\rho = \\dfrac{9\\,787{,}5}{9{,}82} = 996{,}69\\ldots\\ \\mathrm{kg/m^3} \\approx 997\\ \\mathrm{kg/m^3}
+$$
+
+Det ligger mycket nära sötvattnets densitet, cirka 998 kg/m³, och klart under havsvattnets 1 025 kg/m³. Skillnaden mot havsvatten, 28 kg/m³, är mycket större än osäkerheten i värdet.
+
+**Svar:** Modellen är $p = p_0 + 9{,}79 \\cdot h$ (p i kPa, h i m). Densiteten är cirka 997 kg/m³, alltså sötvatten.
+
+**b)** Lufttrycket $p_0$ är det totala trycket på djupet 0 m, alltså där linjen skär tryckaxeln. Linjen går genom (2,0 m; 114,3 kPa) och har lutningen 9,7875 kPa/m. Insättning i $p = p_0 + k \\cdot h$ ger
+
+$$
+114{,}3 = p_0 + 9{,}7875 \\cdot 2{,}0 \\quad\\Leftrightarrow\\quad p_0 = 114{,}3 - 19{,}575 = 94{,}725\\ \\mathrm{kPa} \\approx 94{,}7\\ \\mathrm{kPa}
+$$
+
+Det är cirka 6,6 kPa lägre än normalt lufttryck vid havsnivån, 101,3 kPa. Lufttrycket blir lägre ju högre upp man kommer, eftersom det finns mindre luft ovanför. Sjön ligger alltså troligen en bit över havet. (Ett lågtryck kan sänka lufttrycket några kPa, men knappast så mycket som 6,6 kPa.)
+
+**Svar:** Lufttrycket är cirka 94,7 kPa, vilket tyder på att sjön ligger högt över havet.
+
+**c)** Modellen ger trycket på de två djupen:
+
+$$
+p(5{,}0) = 94{,}725 + 9{,}7875 \\cdot 5{,}0 = 143{,}66\\ldots\\ \\mathrm{kPa}
+$$
+
+$$
+p(10{,}0) = 94{,}725 + 9{,}7875 \\cdot 10{,}0 = 192{,}6\\ \\mathrm{kPa}
+$$
+
+$$
+\\dfrac{p(10{,}0)}{p(5{,}0)} = \\dfrac{192{,}6}{143{,}66\\ldots} = 1{,}34\\ldots
+$$
+
+Trycket på 10 m djup är alltså bara cirka 1,3 gånger så stort som på 5 m djup.
+
+Generellt: på djupet $h$ är trycket $p_0 + \\rho \\cdot g \\cdot h$, och på dubbla djupet $2h$ är det $p_0 + 2 \\cdot \\rho \\cdot g \\cdot h$. Två gånger trycket på djupet $h$ vore
+
+$$
+2 \\cdot (p_0 + \\rho \\cdot g \\cdot h) = 2 \\cdot p_0 + 2 \\cdot \\rho \\cdot g \\cdot h
+$$
+
+Det är $p_0$ större än trycket på dubbla djupet, $p_0 + 2 \\cdot \\rho \\cdot g \\cdot h$. Eftersom lufttrycket $p_0$ alltid är större än noll blir det totala trycket på dubbla djupet alltid mindre än dubbelt så stort. Det är bara vätsketrycket $\\rho \\cdot g \\cdot h$ som är proportionellt mot djupet och fördubblas. Lufttrycket är lika stort på alla djup och följer inte med i fördubblingen. Kompisen har alltså förväxlat totalt tryck med vätsketryck.
+
+**Svar:** Nej. Trycket på 10 m är bara cirka 1,3 gånger trycket på 5 m. Det totala trycket fördubblas aldrig när djupet fördubblas, eftersom lufttrycket ingår i båda trycken men inte fördubblas. Bara vätsketrycket är proportionellt mot djupet.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -32542,7 +35173,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `Ett isberg flyter i havet. Hur stor andel (i procent) av isbergets volym ligger **under** vattenytan? Räkna med isens densitet 920 kg/m³ och havsvattnets densitet 1 028 kg/m³.`,
             answer: { value: 89.5, unit: '%', tol: 0.03 },
             solution: `Isberget flyter, så lyftkraften balanserar tyngdkraften. Låt $V$ vara hela isbergets volym och $V_\\mathrm{u}$ vara den undanträngda (= under ytan) volymen.
@@ -33289,6 +35920,61 @@ Klossens volym och densitet har strukits bort, och bara järnets och vattnets de
 
 **Svar:** Kvoten är $\\dfrac{m_2}{m_1} = \\dfrac{\\rho_\\mathrm{j}}{\\rho_\\mathrm{j} - \\rho_\\mathrm{v}}$, som bara innehåller järnets och vattnets densitet.`,
         },
+        {
+            level: 3,
+            question: `En roddbåt flyter i en liten bassäng med lodräta väggar. I båten ligger en sten med massan 12 kg och densiteten 2 600 kg/m³. Stenen lyfts över relingen och släpps ned i vattnet, där den sjunker till botten. Vattenytan i bassängen har arean 8,0 m², och vattnet har densiteten 998 kg/m³. Stiger eller sjunker vattenytan i bassängen, och hur mycket? Styrk ditt svar med fysikaliska resonemang och beräkningar. Ange ändringen i mm.`,
+            answer: { value: 0.93, unit: 'mm', tol: 0.03 },
+            solution: `Vattenytans läge bestäms av hur stor volym vatten som trängs undan av båten och stenen tillsammans. Båtens massa är inte given, och den behövs inte: det är bara stenens bidrag till den undanträngda volymen som ändras. Låt stenens massa vara $m$, stenens densitet $\\rho_\\mathrm{s}$ och vattnets densitet $\\rho$.
+
+**Stenen ligger i båten.** Båten med stenen flyter, så lyftkraften är lika stor som tyngdkraften. Den del av lyftkraften som bär stenen är alltså lika stor som stenens tyngd:
+
+$$
+\\rho \\cdot g \\cdot V_1 = m \\cdot g
+\\quad\\Leftrightarrow\\quad
+V_1 = \\dfrac{m}{\\rho}
+$$
+
+där $V_1$ är den extra volym vatten båten tränger undan på grund av stenen.
+
+**Stenen ligger på botten.** Nu tränger stenen bara undan sin egen volym, eftersom den är helt nedsänkt. Densiteten $\\rho_\\mathrm{s} = \\dfrac{m}{V}$ ger
+
+$$
+V_2 = \\dfrac{m}{\\rho_\\mathrm{s}}
+$$
+
+Båten tränger fortfarande undan lika mycket vatten för sin egen del, så ändringen i undanträngd volym är
+
+$$
+\\Delta V = V_2 - V_1 = \\dfrac{m}{\\rho_\\mathrm{s}} - \\dfrac{m}{\\rho} = m \\cdot \\left( \\dfrac{1}{\\rho_\\mathrm{s}} - \\dfrac{1}{\\rho} \\right)
+$$
+
+Stenen har större densitet än vattnet, $\\rho_\\mathrm{s} > \\rho$, så $\\dfrac{1}{\\rho_\\mathrm{s}} < \\dfrac{1}{\\rho}$ och $\\Delta V$ är negativ. Den undanträngda volymen minskar, och **vattenytan sjunker**. Det gäller för varje sten som sjunker, oavsett massa.
+
+Bassängens väggar är lodräta, så ytan sjunker sträckan $h = \\dfrac{|\\Delta V|}{A}$, där $A$ är vattenytans area:
+
+$$
+\\left[ \\begin{array}{l}
+m = 12\\ \\mathrm{kg} \\\\
+\\rho_\\mathrm{s} = 2\\,600\\ \\mathrm{kg/m^3} \\\\
+\\rho = 998\\ \\mathrm{kg/m^3} \\\\
+A = 8{,}0\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+$$
+\\Delta V = 12 \\cdot \\left( \\dfrac{1}{2\\,600} - \\dfrac{1}{998} \\right) = 0{,}0046153\\ldots - 0{,}0120240\\ldots = -0{,}0074086\\ldots\\ \\mathrm{m^3}
+$$
+
+$$
+h = \\dfrac{0{,}0074086\\ldots}{8{,}0} = 0{,}00092608\\ldots\\ \\mathrm{m} \\approx 0{,}93\\ \\mathrm{mm}
+$$
+
+Massan och arean har två värdesiffror, så svaret avrundas till två värdesiffror.
+
+Rimlighet: i båten måste stenen hållas uppe av vatten med samma massa som stenen, alltså 12 liter. På botten tränger den bara undan sin egen volym, knappt 5 liter. Drygt 7 liter mindre vatten utspritt över 8 m² ger en sänkning på knappt en millimeter, vilket är rimligt.
+
+**Svar:** Vattenytan sjunker, cirka 0,93 mm.`,
+        },
     ],
 
     // ═══════════════════════════════════════════════════════════════════
@@ -33430,7 +36116,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En varmluftballong har volymen 2 500 m³. Själva ballongtyget, korgen och brännaren väger tillsammans 350 kg. Den omgivande kalla luften har densiteten 1,293 kg/m³.
 
 a) Vilken densitet måste varmluften maximalt ha för att ballongen + 3 personer på 75 kg vardera ska kunna lyfta från marken?
@@ -34075,6 +36761,77 @@ $$
 Accelerationen är liten, eftersom 40 kg bara är 1,5 % av ballongens hela massa. I verkligheten blir den ännu mindre, eftersom luftmotståndet växer så snart ballongen börjar röra sig.
 
 **Svar:** 0,15 m/s² uppåt`,
+        },
+        {
+            level: 3,
+            question: `En väderballong av tunt gummi fylls vid marken med $4{,}0\\ \\mathrm{m^3}$ helium. Gummihöljet och instrumentlådan som hänger under ballongen har tillsammans massan 2,5 kg. När ballongen stiger minskar lufttrycket, och höljet är så töjbart att heliumet hela tiden har samma tryck och temperatur som luften omkring. Använd modellen att temperaturen är densamma på alla höjder. Då är både luftens och heliumets densitet proportionella mot trycket.<br>a) Visa att den resulterande kraften på ballongen är lika stor på alla höjder, så länge höljet kan fortsätta att töjas. Försumma luftmotståndet och instrumentlådans volym.<br>b) Bestäm den resulterande kraften. Vid marken är $\\rho_\\text{luft} = 1{,}293\\ \\mathrm{kg/m^3}$ och $\\rho_\\text{helium} = 0{,}178\\ \\mathrm{kg/m^3}$. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$. Ange svaret i N.<br>c) Höljet spricker när ballongens volym är $30\\ \\mathrm{m^3}$. Hur stort är lufttrycket där, uttryckt i procent av trycket vid marken?`,
+            answer: { value: 19, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 19, unit: 'N', tol: 0.03 },
+                { del: 'c', value: 13, unit: '%', tol: 0.04 },
+            ],
+            solution: `**a)** Låt trycket på en viss höjd vara $p$ och trycket vid marken $p_0$. Densiteterna vid marken kallar vi $\\rho_\\text{luft}$ och $\\rho_\\text{helium}$. Eftersom båda densiteterna är proportionella mot trycket är de på höjden
+
+$$
+\\rho_\\text{luft} \\cdot \\dfrac{p}{p_0}
+\\qquad \\text{och} \\qquad
+\\rho_\\text{helium} \\cdot \\dfrac{p}{p_0}
+$$
+
+Heliumets massa $m_\\text{helium}$ är densamma hela vägen, eftersom höljet är tätt. Ballongens volym på höjden är därför heliumets massa delad med heliumets densitet där:
+
+$$
+V = \\dfrac{m_\\text{helium}}{\\rho_\\text{helium} \\cdot \\dfrac{p}{p_0}} = \\dfrac{m_\\text{helium}}{\\rho_\\text{helium}} \\cdot \\dfrac{p_0}{p}
+$$
+
+Volymen växer alltså när trycket minskar. Lyftkraften är tyngden av den undanträngda luften:
+
+$$
+F_\\mathrm{L} = \\rho_\\text{luft} \\cdot \\dfrac{p}{p_0} \\cdot V \\cdot g = \\rho_\\text{luft} \\cdot \\dfrac{p}{p_0} \\cdot \\dfrac{m_\\text{helium}}{\\rho_\\text{helium}} \\cdot \\dfrac{p_0}{p} \\cdot g = \\dfrac{\\rho_\\text{luft}}{\\rho_\\text{helium}} \\cdot m_\\text{helium} \\cdot g
+$$
+
+Trycket har förkortats bort, så lyftkraften är lika stor på alla höjder. Tyngdkraften på hölje, instrumentlåda och helium, $F_\\mathrm{G} = (m_\\text{last} + m_\\text{helium}) \\cdot g$, beror inte heller på höjden. Den resulterande kraften
+
+$$
+F_\\mathrm{R} = F_\\mathrm{L} - F_\\mathrm{G}
+$$
+
+är därför densamma på alla höjder, vilket skulle visas. Det som händer när ballongen stiger är att luften blir tunnare, men ballongen blir lika mycket större.
+
+**b)** Eftersom den resulterande kraften är densamma överallt räcker det att räkna vid marken, där volymen är $V_0$:
+
+$$
+F_\\mathrm{R} = \\rho_\\text{luft} \\cdot V_0 \\cdot g - (m_\\text{last} + \\rho_\\text{helium} \\cdot V_0) \\cdot g = \\left( (\\rho_\\text{luft} - \\rho_\\text{helium}) \\cdot V_0 - m_\\text{last} \\right) \\cdot g
+$$
+
+$$
+\\left[ \\begin{array}{l}
+\\rho_\\text{luft} = 1{,}293\\ \\mathrm{kg/m^3} \\\\
+\\rho_\\text{helium} = 0{,}178\\ \\mathrm{kg/m^3} \\\\
+V_0 = 4{,}0\\ \\mathrm{m^3} \\\\
+m_\\text{last} = 2{,}5\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{N/kg}
+\\end{array} \\right]
+$$
+
+$$
+F_\\mathrm{R} = \\left( (1{,}293 - 0{,}178) \\cdot 4{,}0 - 2{,}5 \\right) \\cdot 9{,}82 = (4{,}46 - 2{,}5) \\cdot 9{,}82 = 1{,}96 \\cdot 9{,}82 = 19{,}2472\\ \\mathrm{N} \\approx 19\\ \\mathrm{N}
+$$
+
+Kraften är riktad uppåt. Det är rimligt: ballongen lyfter ungefär 2 kg mer än den väger, och tyngden av 2 kg är knappt 20 N.
+
+**Svar:** 19 N, riktad uppåt
+
+**c)** Enligt a) är volymen omvänt proportionell mot trycket, $V = V_0 \\cdot \\dfrac{p_0}{p}$. Vi multiplicerar båda led med $\\dfrac{p}{V \\cdot p_0}$ och får
+
+$$
+\\dfrac{p}{p_0} = \\dfrac{V_0}{V} = \\dfrac{4{,}0}{30} = 0{,}1333\\ldots \\approx 13\\ \\%
+$$
+
+Ballongen har då vuxit till sju och en halv gånger sin volym vid marken. I verkligheten är det kallare högre upp, så modellen ger bara en uppskattning av var höljet spricker.
+
+**Svar:** Ungefär 13 % av trycket vid marken`,
         },
     ],
 
@@ -35097,7 +37854,7 @@ $$
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En hydraulisk pump kopplas till en lyftkolv via en slang fylld med olja (densitet 870 kg/m³). Den lilla kolven (vid pumpen) har arean 5,0 cm². Den stora lyftkolven har arean 200 cm² och sitter **3,0 m högre upp** än den lilla. Hur stor kraft måste tryckas på den lilla kolven för att kunna lyfta en last på 1 500 kg? Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
 
 *Tips: jämför trycken vid de två kolvarna och kom ihåg att vätskepelaren i slangen bidrar med ett vätsketryck.*`,
@@ -35741,7 +38498,7 @@ En bättre förklaring är **friktion** mellan kolvarnas gummitätningar och spr
 **Svar:** Mät areorna noggrannare, mät åt båda hållen och ta medelvärdet, och gör en serie med flera krafter som analyseras grafiskt.`,
         },
         {
-            level: 3,
+            level: 2,
             question: `En hydraulisk press pressar ihop en provbit mellan en stämpel och en fast ram, se figuren (figuren är inte skalenlig). Oljan pumpas med en liten kolv med arean 1,0 cm². Den stora kolven har arean 80 cm² och för upp en stämpel vars ände har arean 12 cm², lika stor som provbitens yta. För att provbiten ska formas krävs trycket 25 MPa i provbiten.
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 30 380 176" width="517" height="239" role="img" aria-label="En hydraulisk press. Till vänster en smal cylinder med en liten kolv som trycks ned med kraften F-1. En kanal med olja leder till en bred cylinder till höger. Den stora kolven bär en smal stämpel som pressar en provbit mot en fast ram." style="max-width:517px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><path d="M 40 100 L 64 100 L 64 180 L 180 180 L 180 130 L 260 130 L 260 196 L 40 196 Z" fill="#bfe0f0"/><polyline points="38,90 38,198 262,198 262,108" fill="none" stroke="#5b6573" stroke-width="3" stroke-linejoin="round"/><polyline points="66,90 66,178 178,178 178,108" fill="none" stroke="#5b6573" stroke-width="3" stroke-linejoin="round"/><rect x="40" y="92" width="24" height="9" fill="#d83a36" stroke="#a82824" stroke-width="1"/><rect x="49" y="70" width="6" height="22" fill="#b8bcc4" stroke="#7a808a" stroke-width="1"/><line x1="52" y1="38" x2="52" y2="58" stroke="#6d4ca8" stroke-width="2.8" stroke-linecap="butt"/><polygon points="47,58 52,67 57,58" fill="#6d4ca8"/><text x="60" y="54" font-size="14" fill="#6d4ca8"><tspan font-style="italic">F</tspan>₁</text><rect x="180" y="120" width="80" height="11" fill="#d83a36" stroke="#a82824" stroke-width="1"/><rect x="212" y="96" width="16" height="24" fill="#b8bcc4" stroke="#7a808a" stroke-width="1"/><rect x="204" y="84" width="32" height="12" fill="#c9a46a" stroke="#8a6d3b" stroke-width="1"/><rect x="168" y="72" width="108" height="12" fill="#8a93a0" stroke="#0f1620" stroke-width="1"/><rect x="268" y="84" width="8" height="114" fill="#8a93a0" stroke="#0f1620" stroke-width="1"/><text x="72" y="140" font-size="14" fill="#0f1620"><tspan font-style="italic">A</tspan>₁ = 1,0 cm²</text><text x="284" y="160" font-size="14" fill="#0f1620"><tspan font-style="italic">A</tspan>₂ = 80 cm²</text><text x="284" y="94" font-size="14" fill="#0f1620">provbit</text><text x="284" y="112" font-size="14" fill="#0f1620">12 cm²</text><text x="222" y="64" font-size="13" fill="#4a5563" text-anchor="middle">fast ram</text></svg>
@@ -35865,6 +38622,176 @@ $$
 Lasten kan alltså bli $23{,}9\\ \\% \\approx 24\\ \\%$ större. Rimligt: kraftförstärkningen ökar med $\\dfrac{1}{0{,}81} = 1{,}235$, alltså 23,5 %. Lasten ökar lite mer än så, eftersom hela ökningen går till lasten medan plattan väger lika mycket som förut.
 
 **Svar:** Cirka 24 % större last.`,
+        },
+        {
+            level: 3,
+            question: `Två lodräta cylindrar med arean 20 cm² och 100 cm² är förbundna nedtill och fyllda med vatten. I varje cylinder ligger en tätt slutande, friktionsfri kolv, och på kolvarna ligger vikter. Kolvarnas och vikternas massor är inte kända, men de är avpassade så att kolvarnas undersidor står på samma höjd, se figuren (figuren är inte skalenlig). Sedan läggs ytterligare en vikt med massan 0,40 kg på den lilla kolven, och systemet får komma till vila igen. Vattnet har densiteten $1{,}00 \\cdot 10^{3}\\ \\mathrm{kg/m^3}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 30 300 170" width="438" height="248" role="img" aria-label="Två lodräta cylindrar förbundna nedtill av en kanal och fyllda med vatten. Den vänstra cylindern är smal med arean A-1, den högra är bred med arean A-2. I båda ligger en kolv med en vikt ovanpå, och kolvarnas undersidor står på samma höjd." style="max-width:438px;width:100%;height:auto;display:block;margin:16px auto;background:#fff;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif"><path d="M 60 80 L 60 175 L 287 175 L 287 80 L 220 80 L 220 150 L 90 150 L 90 80 Z" fill="#bfe0f0"/><path d="M 60 40 L 60 175 L 287 175 L 287 40 M 90 40 L 90 150 L 220 150 L 220 40" fill="none" stroke="#0f1620" stroke-width="2" stroke-linejoin="round"/><rect x="61" y="70" width="28" height="10" fill="#8a929c" stroke="#5a5f68" stroke-width="1"/><rect x="221" y="70" width="65" height="10" fill="#8a929c" stroke="#5a5f68" stroke-width="1"/><rect x="67" y="56" width="16" height="14" fill="#b8bcc4" stroke="#5a5f68" stroke-width="1"/><rect x="234" y="46" width="39" height="24" fill="#b8bcc4" stroke="#5a5f68" stroke-width="1"/><line x1="40" y1="80" x2="307" y2="80" stroke="rgba(15,22,32,0.45)" stroke-width="1" stroke-dasharray="4 3"/><text x="75" y="193" font-size="13" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">A</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3"> = 20 cm²</tspan></text><text x="253" y="193" font-size="13" fill="#0f1620" text-anchor="middle"><tspan font-style="italic">A</tspan><tspan font-size="10" dy="3">2</tspan><tspan dy="-3"> = 100 cm²</tspan></text></svg>
+
+a) Hur långt sjunker den lilla kolven, och hur långt stiger den stora kolven? Ange svaren i cm.<br>b) Försöket görs om på månen med samma kolvar, vikter och samma vatten. Blir svaren i a) annorlunda? Motivera.`,
+            answer: { value: 17, unit: 'cm', tol: 0.04 },
+            delsvar: [
+                { del: 'a', value: 17, unit: 'cm', etikett: 'den lilla kolven sjunker', tol: 0.04 },
+                { del: 'a', value: 3.3, unit: 'cm', etikett: 'den stora kolven stiger', tol: 0.04 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Kolvarnas och vikternas massor är inte givna, så vi kallar dem $M_1$ (lilla kolven med vikt) och $M_2$ (stora kolven med vikt) och räknar med dem som symboler. Den extra vikten kallar vi $\\Delta m$. Luftens tryck verkar på båda kolvarna och tar ut sig, så vi räknar bara med trycket från kolvarna och vattnet.
+
+**Före.** Kolvarnas undersidor står på samma höjd i samma vatten. Där är trycket lika stort, så trycket under den lilla kolven är lika med trycket under den stora:
+
+$$
+\\dfrac{M_1 \\cdot g}{A_1} = \\dfrac{M_2 \\cdot g}{A_2} \\tag{1}
+$$
+
+**Efter.** Den lilla kolven sjunker sträckan $x_1$ och den stora stiger sträckan $x_2$. Vattnet går inte att pressa ihop, så den volym som trycks ut ur den lilla cylindern kommer in i den stora:
+
+$$
+A_1 \\cdot x_1 = A_2 \\cdot x_2 \\tag{2}
+$$
+
+Nu står den stora kolvens undersida höjden $x_1 + x_2$ högre än den lilla kolvens. På den lilla kolvens nivå är trycket i den stora cylindern lika stort som trycket under den lilla kolven, och det är trycket under den stora kolven plus vätsketrycket från vattenpelaren $x_1 + x_2$:
+
+$$
+\\dfrac{(M_1 + \\Delta m) \\cdot g}{A_1} = \\dfrac{M_2 \\cdot g}{A_2} + \\rho \\cdot g \\cdot (x_1 + x_2) \\tag{3}
+$$
+
+Ekvation (1), $\\dfrac{M_1 \\cdot g}{A_1} = \\dfrac{M_2 \\cdot g}{A_2}$, säger att två av termerna i (3) är lika stora. De tar ut varandra, och kvar blir
+
+$$
+\\dfrac{\\Delta m \\cdot g}{A_1} = \\rho \\cdot g \\cdot (x_1 + x_2)
+\\quad\\Leftrightarrow\\quad
+x_1 + x_2 = \\dfrac{\\Delta m}{\\rho \\cdot A_1}
+$$
+
+De okända massorna behövs alltså inte. Ur (2), $A_1 \\cdot x_1 = A_2 \\cdot x_2$, fås $x_2 = \\dfrac{A_1}{A_2} \\cdot x_1$. Detta insatt ger
+
+$$
+x_1 \\cdot \\left(1 + \\dfrac{A_1}{A_2}\\right) = \\dfrac{\\Delta m}{\\rho \\cdot A_1}
+\\quad\\Leftrightarrow\\quad
+x_1 = \\dfrac{\\Delta m \\cdot A_2}{\\rho \\cdot A_1 \\cdot (A_1 + A_2)}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+\\Delta m = 0{,}40\\ \\mathrm{kg} \\\\
+\\rho = 1{,}00 \\cdot 10^{3}\\ \\mathrm{kg/m^3} \\\\
+A_1 = 20\\ \\mathrm{cm^2} = 2{,}0 \\cdot 10^{-3}\\ \\mathrm{m^2} \\\\
+A_2 = 100\\ \\mathrm{cm^2} = 1{,}0 \\cdot 10^{-2}\\ \\mathrm{m^2}
+\\end{array} \\right]
+$$
+
+$$
+x_1 = \\dfrac{0{,}40 \\cdot 1{,}0 \\cdot 10^{-2}}{1{,}00 \\cdot 10^{3} \\cdot 2{,}0 \\cdot 10^{-3} \\cdot 1{,}2 \\cdot 10^{-2}} = \\dfrac{0{,}004}{0{,}024} = 0{,}1667\\ \\mathrm{m}
+$$
+
+$$
+x_2 = \\dfrac{A_1}{A_2} \\cdot x_1 = \\dfrac{20}{100} \\cdot 0{,}1667 = 0{,}0333\\ \\mathrm{m}
+$$
+
+Rimlighetsbedömning: kolvarnas undersidor skiljer sig nu $0{,}1667 + 0{,}0333 = 0{,}20\\ \\mathrm{m}$ i höjd. Vattenpelaren ger trycket $1\\,000 \\cdot 9{,}82 \\cdot 0{,}20 = 1\\,964\\ \\mathrm{Pa}$, och den extra vikten ger tryckökningen $\\dfrac{0{,}40 \\cdot 9{,}82}{2{,}0 \\cdot 10^{-3}} = 1\\,964\\ \\mathrm{Pa}$ under den lilla kolven. De är lika stora, som de ska vara. Den lilla kolven rör sig fem gånger så långt som den stora, eftersom dess area är en femtedel.
+
+**Svar:** Den lilla kolven sjunker cirka 17 cm och den stora kolven stiger cirka 3,3 cm.
+
+**b)** I uttrycket $x_1 = \\dfrac{\\Delta m \\cdot A_2}{\\rho \\cdot A_1 \\cdot (A_1 + A_2)}$ finns inte $g$. Tyngdfaktorn finns både i den extra viktens tryck och i vattenpelarens tryck, och den tog ut sig när de sattes lika. På månen är båda trycken lika mycket mindre, så jämvikten nås vid samma höjdskillnad. Kolvarna kommer också till samma utgångsläge, eftersom (1) gäller oberoende av $g$.
+
+**Svar:** Nej, svaren blir desamma. Tyngdfaktorn tar ut sig, eftersom både den extra viktens tryck och vattenpelarens tryck är proportionella mot $g$.`,
+        },
+        {
+            level: 3,
+            question: `En elevgrupp undersöker en hydraulisk lyft vars stora kolv har okänd area. Lasten på den stora kolven har massan 600 kg. Pumpkolven har arean 2,0 cm², och gruppen pumpar så långsamt att allt hela tiden är i jämvikt. Kraften på pumpkolven är då 250 N. Varje pumptag trycker ned pumpkolven 8,0 cm, och efter 40 pumptag har lasten lyfts 12 cm. Ventiler gör att oljan bara kan strömma från pumpen till den stora kolven. Pumpkolven glider utan friktion, men den stora kolven har friktion mot sin cylinder. Kolvarna är på samma höjd, och kolvarnas massor kan försummas. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.<br>a) Hur stor area har den stora kolven? Ange svaret i cm².<br>b) Hur stor är friktionskraften på den stora kolven? Ange svaret i N.<br>c) Hur stor är lyftens verkningsgrad? Ange svaret i procent.<br>d) En i gruppen menar att verkningsgraden skulle bli högre med en smalare pumpkolv, eftersom man då behöver trycka med mindre kraft. Bedöm påståendet om friktionen på den stora kolven är densamma.`,
+            answer: { value: 88, unit: '%', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 53, unit: 'cm²', tol: 0.03 },
+                { del: 'b', value: 770, unit: 'N', tol: 0.03 },
+                { del: 'c', value: 88, unit: '%', tol: 0.03 },
+                { del: 'd' },
+            ],
+            solution: `**a)** Oljan går inte att pressa ihop. Den volym oljan som pumpkolven trycker ut under 40 pumptag hamnar därför under den stora kolven och lyfter den:
+
+$$
+N \\cdot A_1 \\cdot s_1 = A_2 \\cdot h
+\\quad\\Leftrightarrow\\quad
+A_2 = \\dfrac{N \\cdot A_1 \\cdot s_1}{h}
+$$
+
+där $N$ är antalet pumptag, $s_1$ pumpkolvens sträcka per tag och $h$ lyfthöjden. Areorna och sträckorna behöver bara ha samma enheter, så vi räknar i cm:
+
+$$
+A_2 = \\dfrac{40 \\cdot 2{,}0 \\cdot 8{,}0}{12} = 53{,}33\\ \\mathrm{cm^2}
+$$
+
+**Svar:** Cirka 53 cm².
+
+**b)** Trycket i oljan bestäms av pumpkolven, som glider utan friktion:
+
+$$
+p = \\dfrac{F_1}{A_1}
+$$
+
+Pascals princip ger att samma tryck verkar på den stora kolven. Oljan trycker alltså uppåt på den med kraften
+
+$$
+F_2 = p \\cdot A_2 = \\dfrac{F_1 \\cdot A_2}{A_1} = \\dfrac{250 \\cdot 53{,}33}{2{,}0} = 6\\,666\\ \\mathrm{N}
+$$
+
+Den stora kolven rör sig med konstant fart uppåt, så krafterna på den tar ut varandra. Uppåt verkar oljans kraft $F_2$. Nedåt verkar lastens tyngd $m \\cdot g$ och friktionskraften $F_f$, som är riktad mot rörelsen:
+
+$$
+F_2 = m \\cdot g + F_f
+\\quad\\Leftrightarrow\\quad
+F_f = F_2 - m \\cdot g
+$$
+
+Lastens tyngd är $m \\cdot g = 600 \\cdot 9{,}82 = 5\\,892\\ \\mathrm{N}$, så
+
+$$
+F_f = 6\\,666 - 5\\,892 = 774\\ \\mathrm{N}
+$$
+
+**Svar:** Cirka $7{,}7 \\cdot 10^{2}\\ \\mathrm{N}$.
+
+**c)** Verkningsgraden är nyttig energi delad med tillförd energi. Den nyttiga energin är lastens ökning i lägesenergi, och den tillförda energin är arbetet på pumpkolven under alla pumptag:
+
+$$
+\\eta = \\dfrac{m \\cdot g \\cdot h}{N \\cdot F_1 \\cdot s_1}
+$$
+
+$$
+\\left[ \\begin{array}{l}
+m \\cdot g = 5\\,892\\ \\mathrm{N} \\\\
+h = 12\\ \\mathrm{cm} = 0{,}12\\ \\mathrm{m} \\\\
+N = 40 \\\\
+F_1 = 250\\ \\mathrm{N} \\\\
+s_1 = 8{,}0\\ \\mathrm{cm} = 0{,}080\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$
+\\eta = \\dfrac{5\\,892 \\cdot 0{,}12}{40 \\cdot 250 \\cdot 0{,}080} = \\dfrac{707{,}04}{800} = 0{,}8838
+$$
+
+Rimlighetsbedömning: verkningsgraden är under 100 %, och skillnaden motsvarar friktionsarbetet $F_f \\cdot h = 774 \\cdot 0{,}12 = 92{,}88\\ \\mathrm{J}$. Det är just skillnaden $800 - 707{,}04 = 92{,}96\\ \\mathrm{J}$, så när som på avrundningen.
+
+**Svar:** Cirka 88 %.
+
+**d)** Skriv den tillförda energin med trycket: $F_1 = p \\cdot A_1$, och oljans volym ger $N \\cdot A_1 \\cdot s_1 = A_2 \\cdot h$ från a). Den tillförda energin är då
+
+$$
+N \\cdot F_1 \\cdot s_1 = p \\cdot N \\cdot A_1 \\cdot s_1 = p \\cdot A_2 \\cdot h
+$$
+
+och verkningsgraden blir
+
+$$
+\\eta = \\dfrac{m \\cdot g \\cdot h}{p \\cdot A_2 \\cdot h} = \\dfrac{m \\cdot g}{p \\cdot A_2} = \\dfrac{m \\cdot g}{m \\cdot g + F_f}
+$$
+
+där vi använt att $p \\cdot A_2 = m \\cdot g + F_f$ från b). Kontroll med våra värden: $\\dfrac{5\\,892}{6\\,666} = 0{,}8839$, samma som i c).
+
+Pumpkolvens area finns inte i uttrycket. Med en smalare pumpkolv behöver man visserligen trycka med mindre kraft, men varje pumptag flyttar mindre olja, så man måste pumpa fler tag. Det tillförda arbetet blir detsamma, eftersom trycket i oljan bara bestäms av lasten och friktionen på den stora kolven.
+
+**Svar:** Påståendet stämmer inte. Verkningsgraden är $\\dfrac{m \\cdot g}{m \\cdot g + F_f}$ och beror inte på pumpkolvens area. En smalare pumpkolv ger mindre kraft men fler pumptag och samma arbete.`,
         },
     ],
 
@@ -36540,7 +39467,7 @@ $$ 28{,}7 = 0{,}875\\,T \\quad\\Leftrightarrow\\quad T \\approx 32{,}8\\ ^{\\cir
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
-            level: 3,
+            level: 2,
             question: `En kalorimeter (isolerad behållare) är gjord av aluminium med massan 200 g. I kalorimetern finns 300 g vatten med temperaturen 20,0 °C. Du värmer ett okänt metallföremål ($m = 150\\ \\mathrm{g}$) till 200 °C och släpper det i kalorimetern. När blandningen är i jämvikt har vatten + kalorimeter + metallföremål samma temperatur, 28,5 °C. Bestäm metallens specifika värmekapacitet. Räkna med $c_\\mathrm{vatten} = 4{,}18\\ \\mathrm{kJ/(kg \\cdot K)}$ och $c_\\mathrm{Al} = 0{,}90\\ \\mathrm{kJ/(kg \\cdot K)}$. Bortse från energiförluster till omgivningen. Ange svaret i kJ/(kg·K).`,
             answer: { value: 0.474, unit: 'kJ/(kg·K)', tol: 0.05 },
             solution: `Metallföremålet avger energi när det kyls från 200 °C till 28,5 °C. Den avgivna energin upptas av **både** vattnet och aluminiumkalorimetern (båda värms från 20,0 °C till 28,5 °C):
@@ -37202,6 +40129,67 @@ $$ 57{,}17\\ldots = 2{,}54\\,T_2 \\quad\\Leftrightarrow\\quad T_2 = \\frac{57{,}
 **Varför två hinkar är bättre.** Med en hink slutar blocket på samma temperatur som allt vatten, och vattnet har då värmts till 28 °C. Med två hinkar möter blocket i sista steget vatten som fortfarande håller 20 °C, och blocket kan aldrig bli kallare än det vatten det står i. Vattnet i första hinken värms till 34 °C och vattnet i andra hinken bara till 23 °C. Samma vattenmängd tar alltså emot energin vid två olika temperaturnivåer, och blocket kommer närmare 20 °C. Delar man vattnet i ännu fler portioner närmar sig blockets sluttemperatur 20 °C ännu mer. Samma princip används i värmeväxlare där det kalla och det varma flödet går åt motsatta håll.
 
 **Svar:** Elev 2:s sätt ger lägst sluttemperatur, cirka 23 °C jämfört med cirka 28 °C med elev 1:s sätt`,
+        },
+
+        {
+            level: 3,
+            question: `Ella och Omar mäter hur lång tid en vattenkokare med effekten 2,0 kW behöver för att värma vatten från 15 °C till 75 °C. Med 0,50 kg vatten tar det 75 s, och med 1,50 kg vatten tar det 200 s.<br>Ella menar att kokaren alltid ger vattnet samma andel av den energi den omvandlar. Omar menar att kokaren först måste värma upp sig själv, så att lika mycket energi går till kokaren varje gång.<br>Vilken av förklaringarna har mest stöd i mätningarna? Motivera med beräkningar, och bestäm hur lång tid det tar att värma 0,25 kg vatten från 15 °C till 75 °C i samma kokare. Räkna med $c_\\mathrm{vatten} = 4{,}18\\ \\mathrm{kJ/(kg \\cdot K)}$ och bortse från energiförluster till luften. Ange svaret i sekunder.`,
+            answer: { value: 43, unit: 's', tol: 0.05 },
+            solution: `**Plan.** Vi räknar ut hur mycket energi kokaren omvandlar och hur mycket vattnet tar upp i de två mätningarna. Ellas förklaring förutsäger att *kvoten* mellan dem är lika i båda mätningarna. Omars förklaring förutsäger att *skillnaden* mellan dem är lika.
+
+**Omvandlad energi.** Effekt är energi per tidsenhet, så kokaren omvandlar
+
+$$ E = P \\cdot t $$
+
+$$
+\\left[ \\begin{array}{l}
+P = 2{,}0\\ \\mathrm{kW} \\\\
+t_1 = 75\\ \\mathrm{s} \\\\
+t_2 = 200\\ \\mathrm{s}
+\\end{array} \\right]
+$$
+
+$$ E_1 = 2{,}0 \\cdot 75 = 150\\ \\mathrm{kJ} \\qquad E_2 = 2{,}0 \\cdot 200 = 400\\ \\mathrm{kJ} $$
+
+**Energi som vattnet tar upp.** Vattnet värms från 15 °C till 75 °C, så $\\Delta T = 75 - 15 = 60\\ \\mathrm{K}$ i båda mätningarna.
+
+$$ E_\\mathrm{upp} = c \\cdot m \\cdot \\Delta T $$
+
+$$ E_\\mathrm{upp,1} = 4{,}18 \\cdot 0{,}50 \\cdot 60 = 125{,}4\\ \\mathrm{kJ} \\qquad E_\\mathrm{upp,2} = 4{,}18 \\cdot 1{,}50 \\cdot 60 = 376{,}2\\ \\mathrm{kJ} $$
+
+**Prövning av Ellas förklaring.** Andelen av den omvandlade energin som hamnar i vattnet är
+
+$$ \\dfrac{125{,}4}{150} = 0{,}836 \\approx 84\\ \\% \\qquad \\dfrac{376{,}2}{400} = 0{,}9405 \\approx 94\\ \\% $$
+
+Andelarna skiljer sig med tio procentenheter. Det är mycket mer än mätosäkerheten i några sekunders tidtagning, så Ellas förklaring stämmer dåligt med mätningarna.
+
+**Prövning av Omars förklaring.** Den energi som inte hamnar i vattnet går, enligt Omar, till att värma kokaren själv:
+
+$$ 150 - 125{,}4 = 24{,}6\\ \\mathrm{kJ} \\qquad 400 - 376{,}2 = 23{,}8\\ \\mathrm{kJ} $$
+
+De två värdena är nästan lika. Skillnaden, 0,8 kJ, motsvarar bara $\\dfrac{0{,}8}{2{,}0} = 0{,}4\\ \\mathrm{s}$ av uppvärmningstiden, vilket ryms inom mätosäkerheten. Omars förklaring har alltså mest stöd.
+
+Samma slutsats syns om mätningarna jämförs direkt. Den extra vattenmängden, 1,00 kg, kräver 125 s mer, alltså $2{,}0 \\cdot 125 = 250\\ \\mathrm{kJ}$. Det stämmer med $4{,}18 \\cdot 1{,}00 \\cdot 60 = 250{,}8\\ \\mathrm{kJ}$: hela tilläggsenergin går till vattnet, och kokarens del är densamma.
+
+**Tiden för 0,25 kg.** Kokarens egen del sätts till medelvärdet av de två mätningarna:
+
+$$ E_\\mathrm{kokare} = \\dfrac{24{,}6 + 23{,}8}{2} = 24{,}2\\ \\mathrm{kJ} $$
+
+Vattnet tar upp
+
+$$ E_\\mathrm{upp} = 4{,}18 \\cdot 0{,}25 \\cdot 60 = 62{,}7\\ \\mathrm{kJ} $$
+
+Kokaren måste alltså omvandla
+
+$$ E = 62{,}7 + 24{,}2 = 86{,}9\\ \\mathrm{kJ} $$
+
+och det tar
+
+$$ E = P \\cdot t \\quad\\Leftrightarrow\\quad t = \\dfrac{E}{P} = \\dfrac{86{,}9}{2{,}0} = 43{,}45\\ \\mathrm{s} \\approx 43\\ \\mathrm{s} $$
+
+**Rimlighet.** Kokaren tar upp $\\dfrac{24{,}2}{60} \\approx 0{,}40\\ \\mathrm{kJ}$ per kelvin. Det motsvarar knappt 1 kg rostfritt stål, vilket är rimligt för kokarens innervägg och värmeelement. Med Ellas förklaring hade svaret blivit 33 s till 38 s, beroende på vilken mätning andelen tas från. Skillnaden mellan förklaringarna blir alltså störst för små vattenmängder, där kokarens egen del är en stor del av energin. I verkligheten avger kokaren också energi till luften, och den förlusten växer med tiden. Den ingår delvis i den energi vi har tillskrivit kokaren, och vid den kortare uppvärmningen blir den mindre, så den verkliga tiden kan bli något kortare än 43 s.
+
+**Svar:** Omars förklaring har mest stöd. Att värma 0,25 kg vatten tar cirka 43 s`,
         },
     ],
 

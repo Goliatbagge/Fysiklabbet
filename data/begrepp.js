@@ -2590,6 +2590,42 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'teslaventil',
+    term: 'Teslaventil',
+    former: ['teslaventil', 'teslaventilen', 'teslaventiler', 'teslaventilerna', 'teslas ventil'],
+    kort: 'En ventil utan rörliga delar som Nikola Tesla patenterade 1920. Kanalens slingor gör att en vätska strömmar lättare åt ena hållet än åt det andra, men bara när strömningen är tillräckligt snabb.',
+    relaterade: ['turbulens', 'reynolds-tal', 'diod'],
+    body: [
+      { type: 'p', html: 'En vanlig backventil i en pump har en klaff eller en kula som trycks mot en öppning när vätskan försöker rinna åt fel håll. Teslaventilen klarar sig utan sådana delar. Den är bara en kanal med en rad slingor som grenar av från huvudkanalen och ansluter till den igen snett bakåt, ungefär som avfarter som leder tillbaka mot körriktningen.' },
+      { type: 'p', html: 'Rinner vätskan framåt går den i stort sett rakt igenom huvudkanalen. Rinner den bakåt leds en del av den in i slingorna, vänds och möter huvudströmmen snett framifrån. Strömmarna krockar och bromsar varandra, och motståndet blir större. Det fungerar dock bara när vätskan flyter tillräckligt fort. Vid mycket långsam och seg strömning blir motståndet lika stort åt båda hållen, hur kanalen än ser ut. Försök med vatten har visat att spärrverkan växer kraftigt först när strömningen blir tillräckligt snabb, och forskarna kopplar det till att strömningen i backriktningen börjar bli turbulent.' },
+      { type: 'p', html: 'Eftersom ventilen saknar rörliga delar finns det inget som kan slitas ut eller fastna, och den går att göra mycket liten. Den har prövats i små pumpar för vätskor och, i extremt rena material, även för elektroner som strömmar tillsammans som en vätska. Där fungerar den som en diod, en komponent som leder ström lättare åt ena hållet.' }
+    ]
+  },
+  {
+    id: 'reynolds-tal',
+    term: 'Reynolds tal',
+    former: ['reynolds tal', 'reynoldstal', 'reynoldstalet'],
+    kort: 'Ett tal utan enhet som avgör om en strömning blir lugn och jämn eller virvlig och turbulent. Det jämför vätskans tröghet med den inre friktionen som jämnar ut rörelsen.',
+    relaterade: ['turbulens', 'viskositet', 'teslaventil'],
+    body: [
+      { type: 'p', html: 'Öppna en vattenkran lite grann, så kommer en blank och slät stråle. Vrid på mer, så blir strålen grumlig och oregelbunden. Skillnaden är att strömningen har gått från laminär, där vattnet glider fram i jämna skikt, till turbulent, där det bildas virvlar. Reynolds tal är det mått som säger när det händer. Det har fått sitt namn efter den irländsk-brittiske ingenjören Osborne Reynolds, som på 1880-talet släppte ut färg i vatten som strömmade genom glasrör.' },
+      { type: 'p', html: 'Talet räknas ut som strömningens fart gånger en typisk längd, till exempel rörets diameter, delat med vätskans kinematiska viskositet: Re&nbsp;=&nbsp;<em>v</em>&nbsp;·&nbsp;<em>d</em>&nbsp;/&nbsp;<em>ν</em>. Är talet litet dominerar den inre friktionen, och den dämpar ut varje liten störning. Är det stort dominerar vätskans tröghet: en störning hinner växa till en virvel innan friktionen hinner jämna ut den.' },
+      { type: 'p', html: 'För vatten i ett rakt rör brukar strömningen bli turbulent när Reynolds tal når ett par tusen. En trädgårdsslang ligger långt över det, medan blodet i de minsta blodkärlen ligger långt under. Var gränsen går beror på formen: runt ett hinder eller i en kanal med skarpa svängar kan virvlar bildas vid betydligt lägre tal. Eftersom talet saknar enhet går det att använda för allt från flygplansvingar till elektroner som strömmar som en vätska i ett halvledarchip.' }
+    ]
+  },
+  {
+    id: 'hydrodynamisk-elektronstromning',
+    term: 'Hydrodynamisk elektronströmning',
+    former: ['hydrodynamisk elektronströmning', 'hydrodynamiska elektronströmningen', 'elektronhydrodynamik', 'elektronhydrodynamiken'],
+    kort: 'När elektronerna i ett mycket rent material kolliderar oftare med varandra än med något annat strömmar de tillsammans, som en vätska med inre friktion, i stället för var och en för sig.',
+    relaterade: ['viskositet', 'turbulens', 'reynolds-tal', 'halvledare'],
+    body: [
+      { type: 'p', html: 'I en vanlig ledning kan man tänka sig elektronerna som kulor i ett flipperspel. De knuffas framåt av spänningen och studsar hela tiden mot föroreningar och mot atomerna som vibrerar i kristallen. Varje studs bromsar elektronen, och det är det som ger ledningen dess resistans. Elektronerna kolliderar också med varandra, men det ändrar inte mycket, eftersom rörelsen då bara flyttas från en elektron till en annan.' },
+      { type: 'p', html: 'I några få extremt rena material, som grafen och vissa skiktade halvledare, kan läget bli det omvända. Där är det långt mellan föroreningarna, och vid låg temperatur vibrerar atomerna knappt. Kolliderar elektronerna då mycket oftare med varandra än med något annat delar de rörelsen mellan sig och flyter fram som en vätska. Strömmen får en inre friktion, viskositet, och går fortare mitt i en smal kanal än längs kanterna, precis som vatten i ett rör.' },
+      { type: 'p', html: 'Idén är från 1960-talet, men det dröjde flera decennier innan den kunde visas i experiment. I dag används elektronvätskor för att pröva strömningslärans begrepp i en helt ny miljö, till exempel virvlar och ventiler. Ett länge förutsagt men ännu inte säkert observerat fenomen är elektronturbulens, där elektronvätskan skulle börja virvla på samma sätt som vatten som strömmar fort.' }
+    ]
+  },
+  {
     id: 'turbulens',
     term: 'Turbulens',
     former: ['turbulens', 'turbulensen', 'turbulent', 'turbulenta', 'turbulent flöde', 'laminär', 'laminärt', 'laminära', 'laminärt flöde', 'kvantturbulens', 'kvantturbulensen'],

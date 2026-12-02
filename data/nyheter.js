@@ -107,6 +107,74 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-03-elektroner-genom-teslas-ventil",
+    date: "2026-12-03",
+    title: "Teslas hundraåriga ventil fungerar också för elektroner",
+    deck: "Nikola Tesla fick 1920 patent på en ventil utan rörliga delar som släpper igenom vatten lättare åt ena hållet. Forskare i Novosibirsk har byggt samma form i en halvledare, med kanaler som bara är några tusendels millimeter breda. När strömmen blir tillräckligt stor blir resistansen åt ena hållet upp till omkring 40 gånger större än åt det andra, och det tyder på att elektronerna strömmar som en vätska.",
+    category: "Ellära",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-03-elektroner-genom-teslas-ventil.jpg",
+    imageAlt: "Svartvitt porträtt av Nikola Tesla som ung man, med bakåtkammat mörkt hår, mustasch, vit krage och mörk kavaj, mot en ljusgrå bakgrund.",
+    imageCredit: "Foto: Napoleon Sarony, tagen mellan 1879 och 1896 (public domain), via Library of Congress och Wikimedia Commons, beskuren och utökad till bredformat. Nikola Tesla.",
+    tags: ["ellära", "elektrisk ström", "resistans", "diod", "likriktare", "teslaventil", "nikola tesla", "hydrodynamisk elektronströmning", "turbulens", "reynolds tal", "viskositet", "halvledare", "strömning"],
+    sources: [
+      { name: "Phys.org: ”’Electron Tesla valve’ shows how electrons can flow like a fluid” (Sam Jarman, 30 november 2026)", url: "https://phys.org/news/2026-11-electron-tesla-valve-electrons-fluid.html" },
+      { name: "D. I. Sarypov, D. A. Pokhabov, A. G. Pogosov, E. Yu. Zhdanov, A. A. Shevyrin och A. K. Bakarov, förtrycket ”Electron Tesla valve”, arXiv:2603.16443", url: "https://arxiv.org/abs/2603.16443" },
+      { name: "Q. M. Nguyen, J. Abouezzi och L. Ristroph, ”Early turbulence and pulsatile flows enhance diodicity of Tesla’s macrofluidic valve”, Nature Communications 12, 2884 (2021)", url: "https://doi.org/10.1038/s41467-021-23009-y" }
+    ],
+    research: {
+      citation: "D. I. Sarypov, D. A. Pokhabov, A. G. Pogosov, E. Yu. Zhdanov, A. A. Shevyrin och A. K. Bakarov, ”Rectification at High Currents in Asymmetric Two-Dimensional Electron Structures: Electron Tesla Valve”, Physical Review Letters 137, 216306 (publicerad 19 november 2026), DOI 10.1103/bwxl-wwt6. Granskad. Tidskriftsversionen ligger bakom betalvägg; läst i fulltext i förtrycket arXiv:2603.16443v2.",
+      url: "https://doi.org/10.1103/bwxl-wwt6"
+    },
+    simulering: {
+      href: "fysik1-stromning-app.html",
+      name: "Strömning i rör",
+      text: "Släpp ut färg i Reynolds försök, öka farten och se strömningen i röret gå från jämn och laminär till virvlig och turbulent."
+    },
+    larare: {
+      moment: [
+        { label: "Elektrisk ström", href: "katalog.html?id=fy1-7.3" },
+        { label: "Resistans och Ohms lag", href: "katalog.html?id=fy1-7.5" },
+        { label: "Vätsketryck", href: "katalog.html?id=fy1-5.3" }
+      ],
+      fragor: [
+        "Anta att ventilens resistans är 0,50&nbsp;kΩ i framriktningen och 40 gånger större i backriktningen. Hur stor spänning behövs för att driva strömmen 0,40&nbsp;mA genom ventilen åt vart och ett av hållen?",
+        "När vatten strömmar långsamt genom en Teslaventil är motståndet lika stort åt båda hållen. Ventilen börjar spärra först när strömningen är tillräckligt snabb. Vad säger Reynolds tal om skillnaden mellan långsam och snabb strömning, och varför spelar det roll här?",
+        "Resistansen i en metall ökar när temperaturen stiger, eftersom elektronerna oftare kolliderar med atomernas vibrationer. Använd samma tanke för att förklara varför ventilens effekt nästan försvinner när kristallen värms till 70&nbsp;K."
+      ]
+    },
+    body: [
+      { type: "p", html: "År 1920 fick uppfinnaren Nikola Tesla patent på en märklig ventil. Den har inga klaffar och inga rörliga delar, bara en kanal med en rad slingor, men den släpper ändå igenom vätska lättare åt ena hållet än åt det andra. Nu har fysiker vid Rzhanov-institutet för halvledarfysik i Novosibirsk i Ryssland byggt samma form för elektroner. I tidskriften <em>Physical Review Letters</em> visar de att ventilen fungerar som en diod: när strömmen blir tillräckligt stor blir resistansen åt ena hållet upp till omkring 40 gånger större än åt det andra." },
+      { type: "p", html: "Det är inte bara en kuriositet. Att Teslas ventil alls fungerar för elektroner säger något om hur de rör sig, nämligen att de i det här materialet strömmar tillsammans, som en vätska." },
+      { type: "h2", text: "Elektroner som strömmar som vatten" },
+      { type: "p", html: "I en vanlig ledning knuffas elektronerna framåt av spänningen och kolliderar hela tiden med föroreningar och med atomernas vibrationer i kristallen. Varje sådan kollision bromsar elektronen, och det är därför ledningen har resistans. I den beskrivningen går varje elektron i praktiken sin egen väg." },
+      { type: "p", html: "Om elektronerna i stället kolliderar mycket oftare med varandra än med något annat blir det annorlunda. Då delar de rörelsen mellan sig och flyter fram tillsammans, som molekylerna i vatten. Strömmen får en inre friktion, viskositet, och går fortare mitt i kanalen än vid väggarna. Den sortens hydrodynamisk elektronströmning förutsades redan på 1960-talet, men den kräver extremt rena material och har bara setts i några få, bland annat grafen och galliumarsenid." },
+      { type: "h2", text: "Ventilen utan rörliga delar" },
+      { type: "p", html: "I Teslas ventil grenar slingorna av från huvudkanalen och ansluter till den igen snett bakåt. I framriktningen rinner vätskan i stort sett rakt igenom. I backriktningen leds en del av den in i slingorna, vänds och möter huvudströmmen snett framifrån, så att strömmarna bromsar varandra." },
+      { type: "p", html: "Men det fungerar bara när vätskan flyter tillräckligt fort. Är strömningen långsam och segflytande blir motståndet lika stort åt båda hållen, hur kanalen än ser ut. Försök med vatten vid New York University 2021 visade att spärrverkan ökar kraftigt först när strömningen blir snabb nog, och forskarna kopplade det till att strömningen i backriktningen börjar bli turbulent, alltså virvlig och oregelbunden." },
+      { type: "image", src: "nyheter/bilder/2026-12-03-elektroner-genom-teslas-ventil-2.jpg", alt: "En genomskinlig kanal med grön vätska som slingrar sig i sicksack runt grå, snedställda öar. Mörkblå och grön färg virvlar runt i slingorna och blandas oregelbundet.", caption: "Färgat vatten som strömmar i backriktningen genom en Teslaventil, i försöket vid New York University. Vattnet leds in i slingorna, och färgen virvlar runt och blandas.", credit: "Foto: Q. M. Nguyen, J. Abouezzi och L. Ristroph, Nature Communications 12, 2884 (2021) (CC BY 4.0), via Wikimedia Commons, beskuren" },
+      { type: "h2", text: "Samma slingor i en halvledare" },
+      { type: "p", html: "Daniil Sarypov och hans kollegor utgick från en kristall av galliumarsenid och aluminiumgalliumarsenid i tunna lager. Elektronerna är instängda i ett skikt som bara är 13&nbsp;nanometer tjockt, så de kan bara röra sig i ett plan. Materialet är så rent att elektronerna vid de lägsta temperaturerna kan gå mer än tio mikrometer innan en kollision med en förorening eller en vibration i kristallen bromsar dem. I det etsade forskarna fram Teslas ventil, med slingorna efter originalritningen och kanaler som är 2,5 respektive 5&nbsp;mikrometer breda, och kylde den till 4&nbsp;K, alltså −269&nbsp;°C." },
+      { type: "p", html: "Vid små strömmar var ventilen lika genomsläpplig åt båda hållen. Men när strömmen i backriktningen översteg omkring 250 till 350&nbsp;mikroampere ökade resistansen plötsligt och kraftigt. I den bredare ventilen blev resistansen i backriktningen upp till omkring 40 gånger större än i framriktningen, där den hela tiden låg under 1&nbsp;kΩ. Jämförelsebitar med raka kanaler utan slingor släppte igenom strömmen lika bra åt båda hållen, så det är formen som gör skillnaden." },
+      { type: "p", html: "Det är mycket för en diod som bara bygger på formen. Andra sådana komponenter brukar enligt forskarna ha en resistans som högst är ungefär dubbelt så stor i backriktningen, och ett tidigare försök med en elektronisk Teslaventil i grafen gav en skillnad på bara omkring 5&nbsp;%." },
+      { type: "quote", html: "Snarare än att söka kvantitativ överensstämmelse mellan teori och experiment återskapade vi i ett elektroniskt system en klassisk strömningsanordning med ett mycket utmärkande beteende: Teslaventilens likriktande verkan sätter in abrupt när strömningen når en viss fart.", cite: "Daniil Sarypov, Rzhanov-institutet för halvledarfysik (till Phys.org, översatt från engelska)" },
+      { type: "h2", text: "Strömmen värmer upp elektronerna" },
+      { type: "p", html: "Varför händer det just vid stora strömmar? Enligt forskarnas uppskattningar värmer strömmen upp elektronerna till omkring 100&nbsp;K, fast kristallen runt omkring är kall. Heta elektroner kolliderar mycket oftare med varandra, och sträckan mellan två sådana kollisioner blir kortare än en halv mikrometer, en tiondel av den bredare kanalens bredd. Då beter sig elektronerna som en vätska." },
+      { type: "p", html: "För vätskor brukar man avgöra om strömningen är lugn eller turbulent med Reynolds tal, $\\mathrm{Re} = \\dfrac{v \\cdot W}{\\nu}$, där $v$ är strömningens fart, $W$ kanalens bredd och $\\nu$ vätskans kinematiska viskositet. Talet jämför vätskans tröghet med den inre friktionen som jämnar ut strömningen. Forskarna uppskattar att Reynolds tal för elektronerna blir minst omkring 7 vid strömmar över 350&nbsp;mikroampere. Det är långt under de ett par tusen där vatten i ett rakt rör brukar bli turbulent, och också under de omkring 200 där spärrverkan satte in i vattenförsöken med Teslaventilen. Forskarna betonar att de inte söker exakt överensstämmelse, och att turbulens väntas uppstå vid betydligt lägre tal i en kanal med slingor än i ett rakt rör." },
+      { type: "quote", html: "Det som är särskilt spännande är att det abrupta insättandet av likriktningen i vanliga Teslaventiler för vätskor har kopplats till övergången till turbulent strömning. Likheten mellan hur ventilerna för vätska och för elektroner beter sig tyder på att vi kan se ett uttryck för elektronturbulens.", cite: "Daniil Sarypov (till Phys.org, översatt från engelska)" },
+      { type: "p", html: "Turbulens i en elektronvätska har förutsagts länge men aldrig observerats, och forskarna är försiktiga. Turbulensen är inte uppmätt direkt, utan slutsatsen bygger på likheten med vattenventilerna och på uppskattningar av elektronernas temperatur, viskositet och Reynolds tal. Viskositeten är inte mätt i ventilen, utan hämtad från gruppens tidigare mätningar på samma sorts material." },
+      { type: "h2", text: "Försvinner när kristallen värms" },
+      { type: "p", html: "Effekten är känslig för temperaturen. Mellan 4 och omkring 20&nbsp;K var resistansen i backriktningen fortfarande mer än tio gånger större än framåt. Över 20&nbsp;K blev skillnaden snabbt mindre, och vid 70&nbsp;K hade den nästan försvunnit. Då kolliderar elektronerna allt oftare med kristallens vibrationer och förlorar sin rörelsemängd till kristallen innan de hunnit dela den med varandra, och de slutar strömma som en vätska." },
+      { type: "p", html: "Forskarna ser ventilen som ett sätt att undersöka hur elektroner strömmar när det går fort, men också som en möjlig komponent. Eftersom den är platt har den liten kapacitans, och den skulle därför kunna likrikta signaler med mycket hög frekvens, ända upp i terahertzområdet. Hittills fungerar den bara långt under rumstemperatur." },
+      { type: "quote", html: "Ur praktisk synvinkel är en särskilt spännande möjlighet att använda sådana komponenter för likriktning vid höga frekvenser, även i terahertzområdet.", cite: "Daniil Sarypov (till Phys.org, översatt från engelska)" },
+      { type: "fact", title: "Visste du?", items: [
+        "Tesla kallade sin uppfinning <em>Valvular conduit</em>, ungefär ventilformad ledning, och fick amerikanskt patent på den i februari 1920. Eftersom den saknar rörliga delar finns det inget i den som kan slitas ut eller fastna.",
+        "Vatten i ett rakt rör brukar börja strömma turbulent först när Reynolds tal når ett par tusen. En trädgårdsslang med diametern 1,5&nbsp;cm och vatten som rinner med farten 1&nbsp;m/s ger ett Reynolds tal på omkring 15&nbsp;000.",
+        "I framriktningen drevs elektronerna i ventilen fram med en medelfart på upp till omkring 200&nbsp;km/s. I en kopparledning med tvärsnittsarean 1&nbsp;mm² och strömmen 1&nbsp;A är elektronernas medelfart bara ungefär 0,07&nbsp;mm/s."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-02-isen-som-blir-halare",
     date: "2026-12-02",
     title: "En millimeters snabb glidning kan räcka för att göra isen riktigt hal",

@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Tue, 01 Dec 2026 20:00:05 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 02:27:52 GMT</lastBuildDate>
+    <item>
+      <title>En millimeters snabb glidning kan räcka för att göra isen riktigt hal</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-02-isen-som-blir-halare</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-02-isen-som-blir-halare</guid>
+      <pubDate>Wed, 02 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Termodynamik</category>
+      <description>Forskare i Oslo har simulerat hur glas glider mot is, molekyl för molekyl. Ett tunt vätskeliknande skikt finns på isen redan innan något rör sig, men det är värmen från friktionen som gör isen riktigt hal. Glider något fortare än omkring en decimeter per sekund räcker en sträcka på ungefär en millimeter för att friktionen ska sjunka kraftigt.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-02-isen-som-blir-halare.jpg" length="206198" type="image/jpeg"/>
+    </item>
     <item>
       <title>Det svarta hålet från universums början kan ha varit en vanlig variabel stjärna</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-01-svarta-halet-som-blev-en-stjarna</link>
@@ -177,15 +186,6 @@
       <category>Optik</category>
       <description>Forskare vid Wits University i Johannesburg har visat att ett magnetfält som går tvärs över en vanlig optisk fiber vrider ljusets polarisation, en variant av Faradayeffekten som den förenkling fiberingenjörer använt sedan 1970-talet räknar bort. Effekten syns bara i fibrer där ljuset studsar mot en skarp gräns mellan kärna och mantel, och bara när ljusets elektriska fält svänger vinkelrätt mot magnetfältet.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-13-magneten-vid-sidan-av-fibern.jpg" length="143711" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>En svävande magnet stor som ett dammkorn snurrar 2,3 miljoner varv i sekunden</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-12-snurran-som-svavar</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-12-snurran-som-svavar</guid>
-      <pubDate>Thu, 12 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Supraledning</category>
-      <description>Forskare i Singapore, Italien, Storbritannien och Lettland har låtit en magnetisk kula med radien 30 mikrometer sväva över en supraledare av bly och snurrat upp den till 2,3 miljoner varv i sekunden, det högsta varvtal som uppmätts för en magnetiskt svävande rotor. Snurran bromsas nästan bara av gasen runt den, och eftersom bromsningen är proportionell mot trycket kan den användas som tryckmätare, och forskarna har gjort ett första försök att leta efter mörk materia med den.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-12-snurran-som-svavar.jpg" length="170469" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

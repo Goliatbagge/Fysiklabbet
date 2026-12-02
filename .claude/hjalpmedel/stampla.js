@@ -1,5 +1,5 @@
 // Skriver hjälpmedelsmarkeringen i alla matematikuppgifter:
-//   data/ovningar.js     hjalpmedel: 'utan' | 'räknare' | 'geogebra'
+//   data/ovningar.js     hjalpmedel: 'utan' | 'räknare' | 'geogebra' | 'kalkylblad'
 //                        (raden direkt efter level:)
 //   data/teori/ma*.md    hjälpmedel: utan | räknare | geogebra
 //                        (raden direkt efter ::: exempel "…")

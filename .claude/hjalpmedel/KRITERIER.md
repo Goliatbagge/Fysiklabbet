@@ -54,6 +54,16 @@ mönster bakåt till 2011.
 
 1. **Frågan säger "utan räknare"** (eller "utan digitala verktyg",
    "huvudräkning"): `utan`.
+1b. **Kunskapsfråga om verktyget eller metoden**: frågan nämner GeoGebra,
+   ett kommando eller ett digitalt verktyg men frågar hur något skrivs in,
+   vilket kommando eller verktyg som används, vad ett mått i tabellen
+   betyder eller hur man går tillväga, utan att be om en beräkning:
+   `utan`. Den löses utan hjälpmedel (påpekat 2026-12-02: "Hur skrivs
+   talet 7,5 när det matas in i GeoGebra?" var markerad GeoGebra).
+1c. **Uppgiften löses med formler i ett kalkylblad** (en formel i en cell
+   som dras nedåt, "öppnar ett kalkylark"): `kalkylblad`. Att tolka en
+   formel som redan står i uppgiften är ingen kalkylbladsuppgift, och
+   GeoGebras kalkylblad räknas som GeoGebra.
 2. **Frågan kräver ett digitalt verktyg** (GeoGebra, grafritande,
    symbolhanterande, "lös grafiskt" utan given graf, regression):
    `geogebra`. Verktyget nämnt i förbigående räknas inte ("grafen är

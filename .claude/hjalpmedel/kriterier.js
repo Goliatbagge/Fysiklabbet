@@ -1,10 +1,10 @@
 // Hjälpmedelskriterier för matematikuppgifterna: Utan räknare, Med räknare
-// eller Med GeoGebra. Kriterierna är framtagna ur mönstren i de nationella
+// Med GeoGebra eller Med kalkylblad. Kriterierna är framtagna ur mönstren i de nationella
 // proven i matematik (data/np/ma*.js och PDF:erna i NP/): delprov B och C
 // skrivs utan digitala verktyg, delprov D med. Se KRITERIER.md i samma mapp
 // för resonemanget bakom varje regel.
 //
-// klassa(fraga, losning) → { typ: 'utan' | 'räknare' | 'geogebra', skal }
+// klassa(fraga, losning) → { typ: 'utan' | 'räknare' | 'geogebra' | 'kalkylblad', skal }
 // Används av stampla.js (förslag till nya uppgifter) och av verifieraren
 // verify-hjalpmedel.js. Den slutliga markeringen står i uppgiften själv
 // (hjalpmedel: i data/ovningar.js, hjälpmedel: i ::: exempel), och den
@@ -12,7 +12,33 @@
 
 'use strict';
 
-const TYPER = ['utan', 'räknare', 'geogebra'];
+const TYPER = ['utan', 'räknare', 'geogebra', 'kalkylblad'];
+
+// ── Kalkylblad ─────────────────────────────────────────────────────────
+// Uppgiften löses genom att en formel skrivs i en cell och dras nedåt
+// (sparande och lån år för år i Ma 1b/1c). Att TOLKA en formel som redan
+// står i uppgiften ("Vilken årsränta har kontot?") är ingen
+// kalkylbladsuppgift, och GeoGebras kalkylblad räknas som GeoGebra
+// (GeoGebra-regeln prövas först).
+const KALKYLBLAD = [
+    /(använd|använder) (ett |en )?kalkyl(blad|ark|program)\b[^.]{0,20}(och )?beräkna/i,
+    /i ett kalkyl(blad|ark) med [^.]{0,30}\bi [A-Z]\d/i,
+    /i ett kalkyl(blad|ark) skrivs/i,
+    /öppnar ett kalkyl(blad|ark)/i,
+];
+const FORMEL_I_CELL = /`=\$?[A-Z]+\$?\d/;
+
+// ── Kunskapsfråga om verktyget ─────────────────────────────────────────
+// "Hur skrivs talet 7,5 när det matas in i GeoGebra?", "Vilket kommando
+// faktoriserar ett polynom?", "Vad betyder Q1 i statistiktabellen?": frågan
+// handlar om verktyget eller metoden men löses utan något hjälpmedel, så
+// den är Utan räknare. Ber uppgiften om en beräkning gäller inte regeln.
+const VERKTYGSORD = /geogebra|grafritande|digital[at]? (verktyg|hjälpmedel)|symbolhanterande|kommando|\bCAS\b/i;
+const VERKTYGSFRAGA = /(^|[.!?]\s|\n)\s*(Vad|Vilket|Vilken|Vilka|Hur|Varför)\b[^?]*?(kommando|verktyg|inmatning|matas in|skrivas in|skrivs in|statistiktabell|sannolikhetskalkylator|intervalltyp|tar (man|du) [^?]*reda på|måste du göra|ger lösningen|korrekt sätt|är (förklaringen|skillnaden)|betyder)[^?]*\?/i;
+const BERAKNING = /\b(Beräkna|Bestäm|Lös ekvationen|Avrunda|Svara med)\b/;
+function verktygsfraga(f) {
+    return VERKTYGSORD.test(f) && VERKTYGSFRAGA.test(f) && !BERAKNING.test(f);
+}
 
 // Bort med figurer och HTML, så att koordinater i en SVG inte räknas som
 // decimaltal i uträkningen.
@@ -137,10 +163,12 @@ function klassa(fraga, losning) {
     // 1. Uttryckligt i frågan går före allt annat. Ett decimalsvar går
     // före "exakt" ("svara exakt och med två decimaler" kräver räknare).
     if (UTAN_FORBUD.test(f)) return { typ: 'utan', skal: 'uttryckligt utan i frågan' };
+    if (verktygsfraga(f)) return { typ: 'utan', skal: 'kunskapsfråga om verktyget' };
     if (GEOGEBRA.some(r => r.test(f))) return { typ: 'geogebra', skal: 'frågan kräver grafritande verktyg' };
     // 2. Lösningen använder ett grafritande verktyg (går före ett begärt
     // decimalsvar: "svara med tre decimaler" efter NLös är GeoGebra).
     if (GEOGEBRA.some(r => r.test(l))) return { typ: 'geogebra', skal: 'lösningen använder grafritande verktyg' };
+    if (KALKYLBLAD.some(r => r.test(allt)) && !FORMEL_I_CELL.test(f)) return { typ: 'kalkylblad', skal: 'löses med formler i ett kalkylblad' };
     if (RAKNARE_UTTRYCKLIGT.some(r => r.test(f))) return { typ: 'räknare', skal: 'frågan kräver avrundat decimalsvar' };
     if (UTAN_UTTRYCKLIGT.some(r => r.test(f))) return { typ: 'utan', skal: 'exakt svar eller algebraisk metod' };
 
@@ -155,4 +183,4 @@ function klassa(fraga, losning) {
     return { typ: 'utan', skal: 'exakta tal och algebra' };
 }
 
-module.exports = { klassa, TYPER, tvatta };
+module.exports = { klassa, TYPER, tvatta, verktygsfraga };

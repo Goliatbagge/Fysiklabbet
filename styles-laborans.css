@@ -4071,6 +4071,8 @@ body.laborans u .lab-term {
 .hjalpmedel-ikon svg { display: block; }
 .hjalpmedel-ikon .hm-kryss { stroke: var(--lab-accent); stroke-width: 2.1; }
 .hjalpmedel-ikon .hm-punkt circle { fill: #8fb8ee; stroke: currentColor; stroke-width: 1.1; }
+.hjalpmedel-ikon .hm-huvud { fill: currentColor; fill-opacity: 0.12; stroke: none; }
+.hjalpmedel-ikon .hm-cell { fill: #8fd1a4; stroke: currentColor; stroke-width: 1.7; }
 /* I exempelrutan: rubriken till vänster, nivån och ikonen till höger. */
 .lab-block-title.har-hjalpmedel {
     display: flex;

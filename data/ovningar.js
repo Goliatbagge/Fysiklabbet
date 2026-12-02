@@ -13,6 +13,7 @@
 //   hjalpmedel: 'utan'       Utan räknare   (överkryssad räknare)
 //   hjalpmedel: 'räknare'    Med räknare
 //   hjalpmedel: 'geogebra'   Med GeoGebra
+//   hjalpmedel: 'kalkylblad' Med kalkylblad (formler i celler, Ma 1b/1c)
 // Visas som en ikon bredvid nivån (hjalpmedel.js). Kriterierna, framtagna
 // ur de nationella proven: .claude/hjalpmedel/KRITERIER.md. Saknas raden
 // fyller node .claude/hjalpmedel/stampla.js i ett förslag; kontroll med
@@ -110691,7 +110692,7 @@ $$ 60\\ 000 \\cdot 1{,}024^6 = 60\\ 000 \\cdot 1{,}1528\\ldots = 69\\ 166{,}0\\l
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'kalkylblad',
             question: `Joel sätter in $10\\,000$ kr i slutet av varje år på ett konto med räntan $4\\ \\%$. Direkt efter vilken insättning är behållningen för första gången större än $100\\,000$ kr?`,
             answer: { value: 9, unit: '' },
             solution: `**Insikten:** inför varje ny insättning har hela den tidigare behållningen vuxit med $4\\ \\%$. Varje rad i beräkningen är alltså "förra behållningen gånger $1{,}04$, plus $10\\,000$". Det är mer än $10 \\cdot 10\\,000$, så svaret blir färre än tio insättningar.
@@ -110720,7 +110721,7 @@ Efter åtta insättningar saknas knappt $8\\,000$ kr, och efter nio har behålln
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'kalkylblad',
             question: `Ali och Bea sparar båda $50\\,000$ kr på konton med räntan $3\\ \\%$. Ali sätter in hela beloppet på en gång och låter det stå i 10 år. Bea sätter in $5\\,000$ kr i slutet av varje år i 10 år. Hur mycket mer har Ali än Bea direkt efter Beas tionde insättning? Avrunda till hela kronor.`,
             answer: { value: 9876, unit: 'kr', tol: 0.001 },
             solution: `**Insikten:** de sparar lika mycket pengar, men pengarna står inne olika länge. Alis alla pengar växer i tio år, medan Beas första insättning växer i nio år och den sista inte alls.
@@ -110745,7 +110746,7 @@ $$ 67\\,195{,}82 - 57\\,319{,}40 = 9\\,876{,}42\\ \\mathrm{kr} $$
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'kalkylblad',
             question: `Emma sparar $5\\,000$ kr per år i 10 år på ett konto med räntan $4\\ \\%$. Hon kan sätta in pengarna i början av varje år eller i slutet av varje år. Beräkna behållningen efter 10 år i båda fallen, och bestäm hur mycket mer det ger att sätta in pengarna i början av året. Avrunda till hela kronor.`,
             answer: { value: 2401, unit: 'kr', tol: 0.001 },
             solution: `**Insikten:** sätts varje insättning in ett år tidigare växer VARJE insättning ett år längre. Hela behållningen blir alltså exakt $4\\ \\%$ större, och man behöver bara räkna ut det ena fallet.
@@ -110772,7 +110773,7 @@ Skillnaden är precis $4\\ \\%$ av den första behållningen: $0{,}04 \\cdot 60\
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'kalkylblad',
             question: `Greta har $200\\,000$ kr på ett konto med räntan $3\\ \\%$. I slutet av varje år, efter att räntan lagts till, tar hon ut pengar.<br>a) Hur mycket kan hon ta ut varje år utan att behållningen någonsin minskar?<br>b) Hon tar i stället ut $15\\,000$ kr i slutet av varje år. Hur många hela uttag på $15\\,000$ kr kan hon göra?`,
             answer: { value: 17, unit: 'uttag' },
             delsvar: [
@@ -111475,7 +111476,7 @@ Rimligt? Skulden är i genomsnitt ungefär halva lånet, $60\\,000$ kr. Fem år 
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'kalkylblad',
             question: `Elias lånar $30\\,000$ kr. Räntan är $1\\ \\%$ per månad på den aktuella skulden. Varje månad betalar han $2\\,000$ kr, och av det går först räntan och sedan resten till amortering. Den sista inbetalningen är bara så stor att skulden blir 0.<br>a) Hur många inbetalningar behövs?<br>b) Hur stor blir den totala räntekostnaden? Avrunda till hela kronor.`,
             answer: { value: 2668, unit: 'kr', tol: 0.001 },
             delsvar: [
@@ -119807,7 +119808,7 @@ Det finns inga fler: ekvationen $k^2 = 4$ har bara lösningarna $k = 2$ och $k =
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vid grafisk lösning av ekvationen $2x - 1 = x + 4$ ritas två linjer. Vad ger lösningen?`,
             choices: [
                 `Avståndet mellan linjerna`,
@@ -119835,7 +119836,7 @@ Kontroll: $3 \\cdot 2 - 5 = 1$ och $-2 + 3 = 1$. Båda led är lika.
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Hur skrivs talet 7,5 när det matas in i GeoGebra?`,
             choices: [
                 `75/10 måste alltid användas`,
@@ -119851,7 +119852,7 @@ Kontroll: $3 \\cdot 2 - 5 = 1$ och $-2 + 3 = 1$. Båda led är lika.
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Du ska lösa $s = 90t - 30$ och $s = 60t + 45$ grafiskt i GeoGebra. Vad måste du göra med ekvationerna först?`,
             choices: [
                 `Multiplicera båda ekvationerna med 10`,
@@ -120055,7 +120056,7 @@ Rimligt? Bollen når högsta punkten mitt emellan, vid cirka 1,2 s, och tillbri
         },
         {
             level: 3,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Moa ska lösa ekvationen $3(x - 2) + x = 4x - 6$ grafiskt. När hon ritar båda leden i GeoGebra ser hon bara en enda linje och ingen skärningspunkt. Hon drar slutsatsen att ekvationen saknar lösning.<br>a) Har Moa rätt? Förklara.<br>b) Högerledet ändras till $4x + 1$. Vad visar graferna nu, och vad betyder det för ekvationen?<br>c) Högerledet ändras i stället till $ax - 6$, där $a$ är en konstant. För vilka värden på $a$ har ekvationen exakt en lösning, och vilken är lösningen?`,
             answer: { value: 0, unit: '' },
             delsvar: [
@@ -120151,7 +120152,7 @@ Kontroll: VL $= 0{,}5 \\cdot 2 + 2 = 3$ och HL $= -2 + 5 = 3$. Leden är lika.
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Ekvationen $1{,}5t + 4 = 10 - 0{,}5t$ ska lösas grafiskt i GeoGebra. Vad ska skrivas in?`,
             choices: [
                 `\`y = 1,5t + 4\` och \`y = 10 - 0,5t\``,
@@ -120302,7 +120303,7 @@ Kontroll med ett tal i varje del:
         },
         {
             level: 2,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Ljus A är $24\\ \\mathrm{cm}$ långt och brinner ned $2\\ \\mathrm{cm}$ per timme. Ljus B är $18\\ \\mathrm{cm}$ långt och brinner ned $1{,}2\\ \\mathrm{cm}$ per timme. Båda tänds samtidigt. Elin ritar ljusens längd som funktion av tiden i GeoGebra och får skärningspunkten $(7{,}5;\\ 9)$. Vad betyder skärningspunkten?`,
             choices: [
                 `Efter 9 timmar är båda ljusen $7{,}5\\ \\mathrm{cm}$ långa.`,
@@ -145311,7 +145312,7 @@ Kontroll med $x = -2$: $-(-2)^2 + (-2) + 6 = -4 - 2 + 6 = 0$. Det stämmer ocks�
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Ebba ska lösa ekvationen $2x^2 - 3 = x + 7$ med grafritande hjälpmedel. Vilket av alternativen är ett korrekt sätt?`,
             choices: [
                 `Rita $y = 2x^2$ och $y = x$ och läs av skärningarna`,
@@ -145818,7 +145819,7 @@ Grafiskt: verktyget *Extrempunkt* i Geogebra.
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vilket Geogebra-verktyg används för att ta fram en funktions **största värde**?`,
             choices: [
                 `Skärning mellan två objekt`,
@@ -145911,7 +145912,7 @@ Rimligt: maximipunkten ligger mitt emellan nollställena, $\\dfrac{0 + 4}{2} = 2
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Temperaturen i ett växthus under ett dygn beskrivs av en funktion $T(t)$. Du har ritat grafen i Geogebra och vill veta **när** temperaturen är 25 °C. Hur tar du reda på det?`,
             choices: [
                 `Med verktyget *Extrempunkt* på grafen`,
@@ -146103,7 +146104,7 @@ Den bredden ger ingen marginal alls, så i praktiken måste lastbilen vara smala
         },
         {
             level: 2,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `En boll har höjden $h(t) = 25t - 4{,}9t^2$ meter efter $t$ sekunder. Hur tar man med ett grafritande hjälpmedel reda på **hur länge** bollen är högre än 20 meter?`,
             choices: [
                 `Man läser av $h(20)$`,
@@ -159712,7 +159713,7 @@ En fullständig datamängd för det minsta fallet, med sex elever: 0, 0, 1, 1, 1
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vad betyder **Q1** i Geogebras statistiktabell?`,
             choices: [
                 `Medelvärdet`,
@@ -159727,7 +159728,7 @@ En fullständig datamängd för det minsta fallet, med sex elever: 0, 0, 1, 1, 1
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vilket verktyg i Geogebra används för att få fram statistiska mått ur en kolumn med värden?`,
             choices: [
                 `Envariabelanalys (via menyn "blå staplar") och knappen "Visa statistik"`,
@@ -159744,7 +159745,7 @@ En fullständig datamängd för det minsta fallet, med sex elever: 0, 0, 1, 1, 1
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vad beräknar kommandot Percentil(l1, 90%) i Geogebra?`,
             choices: [
                 `De 90 största värdena i listan`,
@@ -159773,7 +159774,7 @@ $$ 17 + 68 + 51 + 26 + 9 + 2 + 4 = 177 $$
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Varför skriver man in frekvenserna i en egen kolumn i Geogebra i stället för att skriva in varje enskilt värde?`,
             choices: [
                 `För att slippa mata in hundratals separata värden: Geogebra viktar värdena med frekvenserna`,
@@ -159889,7 +159890,7 @@ $$ \\text{medelvärdet} = \\dfrac{1 \\cdot 34 + 2 \\cdot 41 + 3 \\cdot 19 + 4 \\
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vilket av måtten i Geogebras statistiktabell är samma sak som percentilen $p_{50}$?`,
             choices: [
                 `Medel`,
@@ -161130,7 +161131,7 @@ $$ 13{,}6 + 34{,}1 + 34{,}1 + 13{,}6 = 95{,}4\\ \\% $$
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `I Geogebras sannolikhetskalkylator ska du besvara "hur många procent är mindre än 170 cm?". Vilken intervalltyp väljer du?`,
             choices: [
                 `Öppet åt vänster`,
@@ -161772,7 +161773,7 @@ Det strängaste villkoret avgör: $\\sigma \\leq 1{,}75$. Nu är det den övre g
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vad betyder det att korrelationskoefficienten $r = -1$?`,
             choices: [
                 `Det finns ingen korrelation alls`,
@@ -168373,7 +168374,7 @@ Rimlighet: med $t = 2{,}1$ blir $k = -4{,}1$ och $m = 2 - 2 \\cdot (-4{,}1) = 10
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vilket kommando i Geogebra faktoriserar ett polynom?`,
             choices: [
                 `NLös( Ekvation )`,
@@ -168388,7 +168389,7 @@ Rimlighet: med $t = 2{,}1$ blir $k = -4{,}1$ och $m = 2 - 2 \\cdot (-4{,}1) = 10
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vad är skillnaden mellan kommandona **NLös** och **Lös** när man löser en ekvation i Geogebra?`,
             choices: [
                 `NLös kan bara lösa andragradsekvationer`,
@@ -168717,7 +168718,7 @@ Kontroll: med $a = 8$ ger hjälpmedlet $\\text{Gränsvärde}\\!\\left(\\dfrac{8x
         },
         {
             level: 2,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `En elev skriver $\\text{Faktorisera}(x^2 - 3)$ i Geogebra, men svaret blir bara $x^2 - 3$ igen. Vilken är förklaringen?`,
             choices: [
                 `Geogebra kan inte faktorisera polynom av andra graden`,
@@ -168890,7 +168891,7 @@ alltså $x \\approx 0{,}81$ och $x \\approx -1{,}04$. Nämnaren är inte noll d�
         },
         {
             level: 3,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `En elev använder *Lös( Ekvation )* på ekvationen $\\dfrac{x^2 - k}{x - 1} = x + 1$ för några olika värden på konstanten $k$, och får nästan alltid en tom lösningsmängd. Vilket påstående om ekvationen är sant?`,
             choices: [
                 `Den har lösningar bara för $k = 1$, och då är alla $x \\neq 1$ lösningar`,
@@ -180696,7 +180697,7 @@ Rimlighet: efter 5 år är värdet $80\\,000 \\cdot e^{5k} \\approx 106\\,000$ k
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Vilket Geogebra-kommando använder du om du vill lösa en ekvation **exakt**, det vill säga få svaret i symboler i stället för decimaltal?`,
             choices: [
                 `f'(x)`,
@@ -180711,7 +180712,7 @@ Rimlighet: efter 5 år är värdet $80\\,000 \\cdot e^{5k} \\approx 106\\,000$ k
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Funktionen $f(x) = x^2 - 4x + 7$ matas in i Geogebra. Vilket värde ger kommandot f'(3)?`,
             answer: { value: 2, unit: '' },
             solution: `Vi deriverar termvis:
@@ -180860,7 +180861,7 @@ Höjden mäts i meter och tiden i sekunder, så derivatan har enheten m/s. Den a
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `En bils värde i kronor beskrivs av modellen $V(t) = 250\\,000 \\cdot 0{,}92^t$, där $t$ är tiden i år efter köpet. Geogebra ger $V'(2) \\approx -17\\,644$. Vad betyder det?`,
             choices: [
                 `Två år efter köpet minskar bilens värde med cirka 17 600 kr per år.`,
@@ -185234,7 +185235,7 @@ Eftersom $\\dfrac{2}{5} \\neq \\dfrac{2}{3}$ gäller sambandet inte för $h$.
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Ett digitalt hjälpmedel (till exempel Geogebra) ger en primitiv funktion till $f(x) = 4x^3 - 2x$. Vilket svar ger verktyget?`,
             choices: [
                 `$F(x) = x^4 - x^2$`,
@@ -185420,7 +185421,7 @@ Avrundat till två decimaler blir det $0{,}88$.
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Du vill beräkna det **exakta** värdet av $\\displaystyle\\int_1^4 \\sqrt{x}\\, dx$ med Geogebra. Vilken inmatning ger det exakta värdet?`,
             choices: [
                 `Integral(sqrt(x), 1, 4) i standardläget`,
@@ -224565,7 +224566,7 @@ Men $m$ och $n$ är positiva, så $m + n > 0$. Det är en motsägelse, och allts
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `Du har definierat en funktion $f$ i Geogebra. Vilket kommando ger derivatans värde i punkten $x = 3$?`,
             choices: [
                 `$\\text{NLös}(f(x) = 0)$`,
@@ -226002,7 +226003,7 @@ $$ k(1 - \\ln k) \\ge 0 \\quad\\Leftrightarrow\\quad 1 - \\ln k \\ge 0 \\quad\\L
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `I ett extremvärdesproblem ritar man upp grafen till funktionen som ska optimeras. Vad läser man sedan av med verktyget för extrempunkter?`,
             choices: [
                 `Grafens nollställen`,
@@ -226057,7 +226058,7 @@ $$
         },
         {
             level: 1,
-            hjalpmedel: 'geogebra',
+            hjalpmedel: 'utan',
             question: `En kostnad $C(x)$ (i tusen kr) ska minimeras. I GeoGebra hittar man extrempunkterna $(2;\\ 15)$ som är en minimipunkt och $(6;\\ 40)$ som är en maximipunkt. Vilket $x$ ger den lägsta kostnaden?`,
             choices: [
                 `$x = 6$`,

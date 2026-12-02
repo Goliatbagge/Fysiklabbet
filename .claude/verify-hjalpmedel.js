@@ -2,9 +2,9 @@
 // eller ändrade matematikövningar och exempel!).
 //
 //   - Varje övning i data/ovningar.js under ett ma*-avsnitt har
-//     hjalpmedel: 'utan' | 'räknare' | 'geogebra'.
+//     hjalpmedel: 'utan' | 'räknare' | 'geogebra' | 'kalkylblad'.
 //   - Varje ::: exempel i data/teori/ma*.md har raden
-//     "hjälpmedel: utan|räknare|geogebra" direkt efter öppningsraden.
+//     "hjälpmedel: utan|räknare|geogebra|kalkylblad" direkt efter öppningsraden.
 //   - Ingen markering säger emot frågan: står det "utan räknare" i frågan
 //     ska markeringen vara utan, och kräver frågan GeoGebra eller ett
 //     digitalt verktyg får den inte vara utan.
@@ -19,19 +19,22 @@
 
 'use strict';
 const path = require('path');
-const { klassa, TYPER, tvatta } = require('./hjalpmedel/kriterier');
+const { klassa, TYPER, tvatta, verktygsfraga } = require('./hjalpmedel/kriterier');
 const { lasOvningar, lasExempel, exempelFiler } = require('./hjalpmedel/las');
 
 const AVV = process.argv.includes('--avvikelser');
 const fel = [];
 const avvikelser = [];
-const antal = { utan: 0, 'räknare': 0, geogebra: 0 };
+const antal = { utan: 0, 'räknare': 0, geogebra: 0, kalkylblad: 0 };
 
 function motsager(typ, fraga) {
     const f = tvatta(fraga);   // "grafen är ritad med ett digitalt hjälpmedel" räknas inte
     if (/utan (räknare|miniräknare|digitala verktyg|digitalt verktyg|hjälpmedel)/i.test(f) && typ !== 'utan')
         return 'frågan säger "utan räknare" men markeringen är ' + typ;
-    if (/(använd|med) (ett |en )?(digital[at]? (verktyg|hjälpmedel)|grafritande|geogebra)/i.test(f) && typ === 'utan')
+    // En kunskapsfråga OM verktyget ("Hur skrivs 7,5 i GeoGebra?") löses
+    // utan hjälpmedel och säger alltså inte emot markeringen utan.
+    if (/(använd|med) (ett |en )?(digital[at]? (verktyg|hjälpmedel)|grafritande|geogebra)/i.test(f) && typ === 'utan' &&
+        !verktygsfraga(f))
         return 'frågan kräver ett digitalt verktyg men markeringen är utan';
     return null;
 }
@@ -59,7 +62,7 @@ for (const fil of exempelFiler()) {
     }
 }
 
-console.log('Hjälpmedel: ' + antal.utan + ' utan räknare, ' + antal['räknare'] + ' med räknare, ' + antal.geogebra + ' med GeoGebra');
+console.log('Hjälpmedel: ' + antal.utan + ' utan räknare, ' + antal['räknare'] + ' med räknare, ' + antal.geogebra + ' med GeoGebra, ' + antal.kalkylblad + ' med kalkylblad');
 if (AVV) {
     console.log('\nAvvikelser från kriteriernas förslag (' + avvikelser.length + '), handrättade markeringar är väntade här:');
     for (const a of avvikelser) console.log('  ' + a);

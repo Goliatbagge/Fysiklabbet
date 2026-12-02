@@ -913,15 +913,17 @@ Så här bygger du scenen:
 ## Hjälpmedelsmarkering på varje matematikuppgift
 
 **Varje övning och varje exempel i matematiken är markerad Utan räknare,
-Med räknare eller Med GeoGebra** (användarkrav 2026-12-02), som en liten
-ikon högst upp vid uppgiften: en överkryssad räknare, en räknare eller en
-datorskärm med GeoGebras ellips (`hjalpmedel.js`, CSS `.hjalpmedel-ikon`
-i `styles-laborans.css`).
+Med räknare, Med GeoGebra eller Med kalkylblad** (användarkrav 2026-12-02),
+som en liten ikon högst upp vid uppgiften: en överkryssad räknare, en
+räknare, en datorskärm med GeoGebras ellips eller ett rutnät med en
+markerad cell (`hjalpmedel.js`, CSS `.hjalpmedel-ikon` i
+`styles-laborans.css`).
 
-- **Övningar**: `hjalpmedel: 'utan' | 'räknare' | 'geogebra'` direkt efter
-  `level:` i `data/ovningar.js` (alla `ma*`-avsnitt).
+- **Övningar**: `hjalpmedel: 'utan' | 'räknare' | 'geogebra' |
+  'kalkylblad'` direkt efter `level:` i `data/ovningar.js` (alla
+  `ma*`-avsnitt).
 - **Exempel i teorin**: raden `hjälpmedel: utan` (eller `räknare`,
-  `geogebra`) direkt efter `::: exempel "…"` i `data/teori/ma*.md`.
+  `geogebra`, `kalkylblad`) direkt efter `::: exempel "…"` i `data/teori/ma*.md`.
   Renderarna i `katalog.html` och `avsnitt.html` gör om raden till ikonen
   i rubrikraden.
 - **Kriterierna** är framtagna ur mönstren i de nationella proven
@@ -930,6 +932,15 @@ i `styles-laborans.css`).
 - **Nya uppgifter**: sätt markeringen själv, eller kör
   `node .claude/hjalpmedel/stampla.js`, som bara fyller i det som saknas
   (aldrig skriver över en handsatt markering), och granska förslaget.
+- **Markeringen avgörs av vad som BEHÖVS för att lösa uppgiften, inte av
+  vad den handlar om.** En kunskapsfråga om verktyget ("Hur skrivs talet
+  7,5 när det matas in i GeoGebra?", "Vilket kommando faktoriserar ett
+  polynom?", "Vad betyder skärningspunkten?") är Utan räknare (påpekat
+  2026-12-02: 29 sådana övningar var markerade Med GeoGebra).
+- **Med kalkylblad** är för de få uppgifter som löses genom att formler
+  skrivs i celler och dras nedåt (sparande och lån år för år i Ma 1b/1c).
+  Att tolka en formel som redan står i uppgiften är ingen
+  kalkylbladsuppgift.
 - Fysiken har ingen markering.
 
 ## Varje deluppgift avslutas med "Svar:"

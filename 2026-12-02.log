@@ -1,0 +1,33 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-02) ===
+03:15:04  [idag] Dagens nyhet finns (förberedd i går).
+03:15:04  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-02) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:29:11  [idag] Artikeln för 2026-12-03 är skriven, godkänd av både utgivaren och fysikgranskaren, och committad på grenen `nyhetsjobb` (34eb06c8). Jag har inte pushat och inte skickat något mejl, eftersom jobbskriptet sköter det.
+03:29:11  [idag] 
+03:29:11  [idag] **Artikeln:** ”Teslas hundraåriga ventil fungerar också för elektroner” (Ellära). Forskare vid Rzhanov-institutet i Novosibirsk har byggt Nikola Teslas ventil från 1920 i en mycket ren halvledare, med kanaler som är 2,5 och 5 mikrometer breda. Vid strömmar över omkring 300 mikroampere blir resistansen åt ena hållet upp till omkring 40 gånger större än åt det andra. Forskarna tolkar det som att elektronerna strömmar som en vätska och kanske blir turbulenta. Turbulensen är inte uppmätt direkt, och det förbehållet står i texten.
+03:29:11  [idag] - **Källa:** Physical Review Letters 137, 216306, granskad men bakom betalvägg. Jag läste studien i fulltext i förtrycket arXiv:2603.16443v2. Citaten är översatta från Phys.org.
+03:29:11  [idag] - **Grannartiklar:** artikeln dagen före handlar om termodynamik (isfriktionen), och ellära har inte varit uppe på länge. Nyheten kom ur kön.
+03:29:11  [idag] - **Granskning:** båda granskarna ville först ha rättelser. Den viktigaste gällde ingressen: Tesla fick patent 1920, men uppfann ventilen tidigare. Jag förde in alla rättelser, och båda godkände den nya versionen vid efterkontrollen.
+03:29:11  [idag] - **Bilder, båda riktiga och fria, ingen AI-bild:**
+03:29:12  [idag]   - Huvudbilden är ett porträtt av Tesla av Napoleon Sarony (public domain, Library of Congress). Bakgrunden är utfylld på sidorna för att få bredformat, eftersom porträttet är högt.
+03:29:12  [idag]   - I brödtexten finns ett foto av färgat vatten som virvlar i en Teslaventil, från Nguyen m.fl. 2021 (CC BY 4.0).
+03:29:12  [idag] - **Ordlistan:** tre nya begrepp, teslaventil, Reynolds tal och hydrodynamisk elektronströmning.
+03:29:12  [idag] - **Simuleringsruta:** Strömning i rör, där man kan se strömningen gå från laminär till turbulent.
+03:29:12  [idag] 
+03:29:12  [idag] `publicerat.md`, `ko.md` och `granskningar.md` är uppdaterade. Teslaventilen är struken ur kön, och fyra nya uppslag har lagts till. Brevteasern med proteindropparna rördes inte.
+03:29:12  [idag] 
+03:29:12  [idag] **Verifierarna:** `verify-navigation.js`, `verify-begrepp.js` och `verify-nyheter-matte.js` gav inga fel. `verify-sprak.js` och `verify-nbsp-enhet.js` gav fel, men bara i äldre artiklar och i fältet `readingTime: "6 min"`, som alla artiklar har. I den nya texten hittade de inget.
+03:29:12  [idag] 
+03:29:12  [idag] Byggskriptet ändrade radsluten i många redan befintliga filer, bland annat delningssidorna under `nyheter/dela` och `katalog/dela` och filerna i `i18n/`. Innehållet i dem är oförändrat, så de ligger utanför committen och står kvar som ändrade i arbetskatalogen.
+03:29:12  [idag] Claude avslutade med kod 0
+03:29:12  [idag] Kastar 690 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:29:19  [idag] Pushat till main.
+03:29:19  [idag] Artikel 2026-12-03 pushad: 2026-12-03-elektroner-genom-teslas-ventil
+03:30:49  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-03-elektroner-genom-teslas-ventil
+03:30:49  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-03).
+03:30:49  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:31:57  [idag] Mejlet är skickat till [ägaren] med morgondagens granskningsmejl, och kvittofilen är skriven.
+03:31:57  [idag] Claude avslutade med kod 0
+03:31:57  [idag] Mejlet till ägaren är skickat.
+03:31:57  [idag] === Nyhetsjobb: slut ===

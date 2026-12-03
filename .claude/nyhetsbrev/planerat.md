@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 1.7 Konisk pendel** (pushat 2026-12-03). Sjunde
+  genomgångsfilmen i kapitel 1 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (kFpQV_eLNYA):
+  `https://fysiklabbet.se/katalog.html?id=fy2-1.7&block=genomgang-film`
+  Bara teori: krafterna, två ekvationer och periodtiden steg för steg.
+  Miniatyren ligger i `.shots/genomgang-video/fy2-1.7/yt/`. Kan nämnas som
+  en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när
+  brevet är skrivet.
+
 - **Nytt verktyg, Slumpa uppgifter: SKA MED I BREVET 2026-12-06**
   (uttryckligt önskemål 2026-11-30: "nämn det här nya verktyget i nästa
   veckas nyhetsbrev"). Lanserat 2026-11-30 (commits 098270bd, 52e4d1b9,

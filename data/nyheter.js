@@ -107,6 +107,75 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-04-gaias-karta-over-vintergatan",
+    date: "2026-12-04",
+    title: "Gaias nya karta avslöjar 23 dolda svarta hål i Vintergatan",
+    deck: "Rymdteleskopet Gaia har släppt sin största samling mätningar hittills, med positioner, rörelser och ljusstyrkor för nästan två miljarder stjärnor. I dem har forskarna hittat 23 nya svarta hål som bara syns genom att en stjärna bredvid vinglar. Det närmaste ligger omkring 650 ljusår bort och kretsas av en vit dvärg.",
+    category: "Astronomi",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-04-gaias-karta-over-vintergatan.jpg",
+    imageAlt: "Hela himlen utbredd som ett avlångt band: Vintergatan löper vågrätt genom bilden som ett ljust, gulvitt stråk med mörka dammoln, och under det syns två små ljusa fläckar, Stora och Lilla magellanska molnet.",
+    imageCredit: "Bild: ESA/Gaia/DPAC, tack till S. Moreira, A. Moitinho och Gaia Archive Visualisation Service (CC BY-SA 3.0 IGO), beskuren. Hela himlen så som Gaia ser den i Data Release 4.",
+    tags: ["astronomi", "gaia", "svarta hål", "vilande svart hål", "astrometri", "parallax", "dubbelstjärnor", "keplers tredje lag", "vit dvärg", "exoplaneter", "vintergatan", "esa"],
+    sources: [
+      { name: "ESA: ”Gaia unveils two-billion-star map of our galaxy and beyond” (2 december 2026)", url: "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond" },
+      { name: "ESA Cosmos: Gaia Data Release 4, innehåll och datamängder", url: "https://www.cosmos.esa.int/web/gaia/dr4" },
+      { name: "ESA Cosmos: Gaia DR4, Black holes", url: "https://www.cosmos.esa.int/web/gaia/dr4-black-holes" },
+      { name: "Gaia Collaboration, A. Sozzetti m.fl., ”Gaia Data Release 4: The Exoplanet Candidate Catalogue”, Astronomy & Astrophysics (2026)", url: "https://www.cosmos.esa.int/web/gaia/dr4-papers" }
+    ],
+    research: {
+      citation: "Gaia Collaboration, T. Mazeh, P. Panuzzo, B. Holl, K. El-Badry m.fl., ”Gaia Data Release 4: Dormant black holes discovered in binaries”, Astronomy & Astrophysics (publicerad 2 december 2026), DOI 10.1051/0004-6361/202662927. Granskad och godkänd 14 november 2026, öppet tillgänglig.",
+      url: "https://doi.org/10.1051/0004-6361/202662927"
+    },
+    simulering: {
+      href: "fysik2-svart-hal-app.html",
+      name: "Svart hål i 3D",
+      text: "Vrid runt ett svart hål och följ hur ljuset från stjärnorna bakom böjs av när det passerar hålet."
+    },
+    larare: {
+      moment: [
+        { label: "Mäta avstånd i rymden", href: "katalog.html?id=fy2-5.2" },
+        { label: "Svarta hål", href: "katalog.html?id=fy2-5.5" },
+        { label: "Gravitationslagen", href: "katalog.html?id=fy1-3.5" }
+      ],
+      fragor: [
+        "Gaia mätte parallaxen 5,0 millibågsekunder för det närmaste svarta hålets följeslagare. Hur långt bort ligger den, i parsec och i ljusår? Använd att 1 pc är ungefär 3,26 ljusår.",
+        "Den vita dvärgen går ett varv på 173 dygn i en bana som är ungefär 1,3 astronomiska enheter stor. Använd Keplers tredje lag för att uppskatta systemets totala massa i solmassor. Varför kan man räkna så enkelt om man mäter i astronomiska enheter, år och solmassor?",
+        "Forskarna godtog bara osynliga följeslagare som väger mer än fem solmassor och mer än dubbelt så mycket som stjärnan de syns genom. Varför räcker det inte att följeslagaren är osynlig för att den ska räknas som ett svart hål?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Den 2 december släppte den europeiska rymdorganisationen ESA det som rymdteleskopet Gaia byggdes för: Gaia Data Release 4. Samlingen bygger på 66 månaders mätningar, från juli 2014 till januari 2020, och innehåller ungefär 1,5 biljoner observationer av 2,8 miljarder stjärnor och andra himlakroppar. Totalt rör det sig om omkring 400 terabyte, fyrtio gånger mer än i den förra stora releasen 2022." },
+      { type: "p", html: "Ur mätningarna har forskarna redan plockat fram en rad upptäckter. Den som väckt mest uppmärksamhet är 23 tidigare okända svarta hål, alla med massor över fem solmassor. Ingen har sett dem. De syns bara genom att en stjärna bredvid dem vinglar." },
+      { type: "h2", text: "Ett teleskop som mäter vinklar" },
+      { type: "p", html: "Gaia sköts upp i december 2013 och avslutade sina mätningar 2025. Teleskopet tar inga vackra bilder i vanlig mening. Dess styrka är astrometri, att med extrem precision mäta var på himlen en stjärna står och hur den flyttar sig. Över åren ger det stjärnans parallax, det lilla årliga skenbara hopp som beror på att jorden går runt solen och som ger avståndet, och dess egenrörelse över himlen." },
+      { type: "p", html: "Bortsett från det årliga parallaxhoppet rör sig en ensam stjärna i en rak linje över himlen. En stjärna som har en följeslagare går däremot i en slinga runt systemets gemensamma tyngdpunkt, så att den sicksackar fram. Är följeslagaren en annan stjärna syns oftast båda. Men ibland vinglar en stjärna runt något som inte syns alls." },
+      { type: "h2", text: "Stjärnor som kretsar kring ingenting" },
+      { type: "p", html: "De flesta svarta hål som vi känner till i Vintergatan har upptäckts för att de slukar gas från en granne. Gasen hettas upp innan den faller in och strålar då kraftigt, framför allt i röntgenområdet. Kring ett vilande svart hål finns nästan ingen sådan gas, och därför strålar det för svagt för att upptäckas på det sättet. Före den nya releasen hade Gaia hittat tre sådana, kallade Gaia BH1, BH2 och BH3." },
+      { type: "p", html: "I en studie i tidskriften <em>Astronomy & Astrophysics</em> har Gaiasamarbetet, med T. Mazeh och P. Panuzzo först bland de namngivna författarna, gått igenom de miljontals banor som Gaia har räknat fram för dubbelstjärnor. De letade efter osynliga följeslagare som väger mer än fem solmassor och mer än dubbelt så mycket som den synliga stjärnan. Gränserna är valda med omsorg. En vanlig stjärna med så stor massa skulle lysa mycket starkare än sin granne och inte gå att missa, och en neutronstjärna kan inte väga mer än omkring två till tre solmassor. Det som blir kvar bör alltså vara ett svart hål." },
+      { type: "p", html: "Efter att ha rensat bort banor som kan bero på mätfel, och system där det kan gömma sig ytterligare stjärnor, fick forskarna kvar 26 starka kandidater, varav 23 är nya. De flesta väger under 20 solmassor. Tjugo av dem har periodtider på mellan knappt 600 och 4 400 dygn, och sex har kortare än omkring 200 dygn. Det snabbaste systemet, Gaia BH4, går ett varv på bara 1,88 dygn. De flesta ligger 1 000 till 2 000 parsec bort, alltså omkring 3 000 till 6 500 ljusår. Forskarna kallar fortfarande systemen kandidater och vill att de följs upp med mätningar från marken, men för några av dem har sådana mätningar redan bekräftat Gaias banor." },
+      { type: "image", src: "nyheter/bilder/2026-12-04-gaias-karta-over-vintergatan-2.jpg", alt: "Tre bilder i en ram. Överst hela himlen med Vintergatan som ett ljust band, där 26 ringar märkta BH1 till BH26 visar var de svarta hålen ligger. Nere till vänster en målad spiralgalax sedd uppifrån med en liten klunga prickar nära solens läge. Nere till höger en förstoring av området kring solen med två streckade cirklar för 3 000 och 6 000 ljusår.", caption: "De 26 svarta hål som Gaia har hittat, tre gamla i gult och 23 nya i vitt. Överst deras lägen på himlen, nere till vänster i en konstnärlig bild av Vintergatan sedd uppifrån och nere till höger förstorat kring solen.", credit: "Bild: ESA/Gaia/DPAC, tack till S. Faes och P. Panuzzo (CNRS/Observatoire de Paris) (CC BY-SA 3.0 IGO)" },
+      { type: "h2", text: "Det närmaste svarta hålet vi känner till" },
+      { type: "p", html: "Ett av de nya svarta hålen, Gaia BH21, ligger bara omkring 200 parsec, eller 650 ljusår, från oss. Det är det närmaste svarta hål som är känt. Det som kretsar kring det är ingen vanlig stjärna utan en vit dvärg, den utbrända kärnan av en stjärna, med massan 0,37 solmassor. Enligt ESA är det första gången ett svart hål och en vit dvärg har hittats tillsammans utan att det finns någon tvekan om vad följeslagaren är." },
+      { type: "p", html: "Här går det att följa hur forskarna kommer fram till massan. Gaia mätte att den vita dvärgen går ett varv på 173 dygn, och att banans radie, eller mer exakt dess halva storaxel, är 6,46 millibågsekunder sett från jorden. Det är ungefär den vinkel en enkrona upptar sedd från 600 kilometers håll. Dvärgens parallax är 5,02 millibågsekunder, och parallaxen är just den vinkel som avståndet mellan jorden och solen, en astronomisk enhet, upptar sett därifrån. Därför är banans radie ungefär $\\dfrac{6{,}46}{5{,}02} \\approx 1{,}3$ astronomiska enheter, något större än jordens bana runt solen. Eftersom det svarta hålet är så mycket tyngre än dvärgen ligger den gemensamma tyngdpunkten mycket nära hålet, och dvärgens bana är i stort sett hela avståndet mellan dem." },
+      { type: "p", html: "Keplers tredje lag för två kroppar som kretsar kring varandra är $\\dfrac{a^3}{T^2} = \\dfrac{G \\cdot (M_1 + M_2)}{4\\pi^2}$, där $a$ är banans halva storaxel, ungefär medelavståndet mellan kropparna, $T$ periodtiden och $G$ gravitationskonstanten. Mäts $a$ i astronomiska enheter, $T$ i år och massan i solmassor blir sambandet så enkelt som $M_1 + M_2 \\approx \\dfrac{a^3}{T^2}$, eftersom jorden går ett varv på ett år, en astronomisk enhet från en sol med massan en solmassa. Med $T \\approx 0{,}473$ år blir totalmassan $\\dfrac{1{,}3^3}{0{,}473^2} \\approx 10$ solmassor. Dvärgen själv väger drygt en tredjedel av en solmassa, så nästan allt sitter i det osynliga. Forskarnas noggranna analys ger det svarta hålet ungefär 10 solmassor. Hela den massan ryms innanför en händelsehorisont som bara är omkring 60 kilometer i diameter." },
+      { type: "h2", text: "Ett nytt tungviktsrekord" },
+      { type: "p", html: "Det tyngsta av de nya svarta hålen, Gaia BH15, väger omkring 37 solmassor. Det ligger knappt 2 800 parsec, eller ungefär 9 000 ljusår, bort i riktning mot Vintergatans centrum i stjärnbilden Skytten. Följeslagaren är en röd jättestjärna med en radie på omkring 49 gånger solens, och den går ett varv på drygt sju år. Med de nya mätningarna har det tidigare rekordet bland vilande svarta hål, Gaia BH3, dessutom fått sin massa justerad från 33 till omkring 31 solmassor." },
+      { type: "p", html: "Båda de tunga svarta hålen har följeslagare med en betydligt lägre halt av grundämnen tyngre än helium än solen har, och enligt forskarna kan det hänga ihop med att hålen blev så stora. BH15 rör sig dessutom runt galaxens centrum i motsatt riktning mot de flesta stjärnor. Forskarna lyfter möjligheten att systemet, liksom BH3, egentligen kommer från en mindre galax som Vintergatan har slukat. Det kan prövas genom att mäta exakt vilka grundämnen jättestjärnan innehåller." },
+      { type: "p", html: "Eftersom bara en liten del av Vintergatan går att genomsöka så noga, räknar forskarna också upp resultatet. Antar man att det är lika vanligt med sådana system överallt i galaxen kan Vintergatan rymma 100 000 eller fler dubbelstjärnor med ett vilande svart hål." },
+      { type: "h2", text: "Tusentals möjliga jätteplaneter" },
+      { type: "p", html: "Samma vinglande avslöjar också planeter, bara mycket mindre. I en annan av de nya studierna presenterar Gaiasamarbetet en katalog med omkring 8 200 möjliga planeter som upptäckts genom att deras stjärnor vinglar, och omkring 2 800 av dem bedöms mer sannolikt vara planeter än något annat. Det handlar om jätteplaneter, ofta tyngre än Jupiter, som går i vida banor runt sina stjärnor. Åtta nya planeter, Gaia-7b till Gaia-14b, räknas redan som bekräftade. Enligt ESA finns i materialet också en möjlig planet som kretsar runt en dubbelstjärna, en värld med två solar." },
+      { type: "p", html: "Releasen innehåller också mätningar av mer än 400 miljoner stjärnor som varierar i ljusstyrka, parallaxer som för första gången direkt visar den tredimensionella formen hos grannen Stora magellanska molnet, och rörelserna hos tiotusentals enskilda stjärnor i Andromeda- och Triangelgalaxerna." },
+      { type: "quote", html: "Den här releasen är den punkt där den vetenskapliga utforskningen verkligen börjar.", cite: "Johannes Sahlmann, projektforskare för Gaia vid ESA (i ESA:s pressmeddelande, översatt från engelska)" },
+      { type: "p", html: "Mer återstår. Alla mätningar från Gaias tio och ett halvt år ska släppas i Data Release 5, tidigast i slutet av 2030." },
+      { type: "fact", title: "Visste du?", items: [
+        "1,5 biljoner observationer av 2,8 miljarder himlakroppar blir i genomsnitt drygt 500 mätningar per himlakropp.",
+        "Avståndet i parsec är 1 delat med parallaxen i bågsekunder. Parallaxen 5,02 millibågsekunder, alltså 0,00502 bågsekunder, ger $\\dfrac{1}{0{,}00502} \\approx 200$ parsec.",
+        "Händelsehorisontens radie för ett svart hål som inte roterar och har massan $M$ är $r = \\dfrac{2 \\cdot G \\cdot M}{c^2}$. För tio solmassor blir den bara omkring 30 km."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-03-elektroner-genom-teslas-ventil",
     date: "2026-12-03",
     title: "Teslas hundraåriga ventil fungerar också för elektroner",

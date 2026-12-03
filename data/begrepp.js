@@ -5282,6 +5282,30 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'astrometri',
+    term: 'Astrometri',
+    former: ['astrometri', 'astrometrin', 'astrometrisk', 'astrometriska', 'astrometriskt'],
+    kort: 'Konsten att mäta exakt var på himlen en stjärna står och hur den flyttar sig. Ur de mätningarna får astronomerna stjärnans avstånd, rörelse och ibland osynliga följeslagare.',
+    relaterade: ['parallax', 'egenrorelse', 'bagsekund', 'vilande-svart-hal'],
+    body: [
+      { type: 'p', html: 'Astrometri är den äldsta grenen av astronomin. Redan för tusentals år sedan ritade människor upp var stjärnorna stod på himlen. I dag handlar det om att mäta vinklar så små att de är svåra att föreställa sig: rymdteleskopet Gaia kan avgöra en stjärnas läge på några hundradels millibågsekunder när. En millibågsekund är ungefär den vinkel ett mynt upptar sett från några tusen kilometers avstånd.' },
+      { type: 'p', html: 'Mäter man samma stjärna många gånger under flera år syns tre sorters rörelse. Stjärnan gör ett litet årligt hopp fram och tillbaka eftersom jorden går runt solen. Det är parallaxen, som ger avståndet. Stjärnan glider också sakta i en rak linje över himlen, eftersom den och solen rör sig olika genom galaxen. Det är egenrörelsen. Och har stjärnan en följeslagare går den dessutom i en liten slinga runt de två stjärnornas gemensamma tyngdpunkt.' },
+      { type: 'p', html: 'Den tredje rörelsen gör astrometrin till ett verktyg för att hitta saker som inte syns. Ur slingans storlek, stjärnans avstånd och hur lång tid ett varv tar går det med Keplers tredje lag att räkna ut hur tung följeslagaren är, om man vet hur tung stjärnan själv är. På det sättet har astronomer hittat både planeter runt andra stjärnor och svarta hål som inte sänder ut något ljus alls.' }
+    ]
+  },
+  {
+    id: 'vilande-svart-hal',
+    term: 'Vilande svart hål',
+    former: ['vilande svart hål', 'vilande svarta hål', 'vilande svarta hålet', 'vilande svarta hålen'],
+    kort: 'Ett svart hål som inte slukar någon gas att tala om och därför inte syns genom någon strålning. Det kan bara hittas genom hur dess tyngdkraft påverkar något annat, till exempel en stjärna som kretsar runt det.',
+    relaterade: ['svart-hal', 'astrometri', 'vit-dvarg'],
+    body: [
+      { type: 'p', html: 'Ett svart hål släpper inte ut något ljus. Ändå har astronomer hittat många, eftersom de ofta har en granne. Om en stjärna ligger så nära ett svart hål att gas dras över från stjärnan, virvlar gasen runt hålet, gnids mot sig själv och blir miljontals grader varm innan den faller in. Den heta gasen strålar starkt, framför allt i röntgenområdet, och det är den strålningen teleskopen ser.' },
+      { type: 'p', html: 'Ett vilande svart hål saknar sådan gas. Grannstjärnan ligger för långt bort för att något ska dras över, så hålet syns inte alls. Det enda som avslöjar det är tyngdkraften: grannstjärnan går i en bana runt något som inte syns. Om stjärnans bana visar att det osynliga väger flera gånger mer än solen, och mer än en neutronstjärna kan väga, återstår bara ett svart hål.' },
+      { type: 'p', html: 'Vilande svarta hål är troligen mycket vanligare än de som lyser, men de är så svåra att se att bara en liten del av dem har hittats. Astronomerna tror att Vintergatan innehåller många miljoner svarta hål som blivit kvar när tunga stjärnor dött. De vilande svarta hål som är kända är några tiotal, och de flesta av dem har hittats av rymdteleskopet Gaia, som följer hur stjärnor rör sig över himlen.' }
+    ]
+  },
+  {
     id: 'parallax',
     term: 'Parallax',
     former: ['parallax', 'parallaxen', 'parallaxer', 'parallaxerna', 'parallaxmätning', 'parallaxmätningen', 'parallaxmätningar'],

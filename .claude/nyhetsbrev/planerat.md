@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 1.9 Numerisk simulering av kaströrelse** (pushat
+  2026-12-03). Nionde genomgångsfilmen i kapitel 1 i Fysik nivå 2, inbäddad
+  överst i avsnittet och på YouTube i spellistan Fysik nivå 2 (GoQuMstCYW0):
+  `https://fysiklabbet.se/katalog.html?id=fy2-1.9&block=genomgang-film`
+  Stegmetoden, hur kort tidssteget ska vara och luftmotståndet i beräkningen,
+  med simuleringen av ett kast med luftmotstånd. Miniatyren ligger i
+  `.shots/genomgang-video/fy2-1.9/yt/`. Kan nämnas som en kort rad under
+  "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 1.8 Kaströrelse** (pushat 2026-12-03). Åttonde
   genomgångsfilmen i kapitel 1 i Fysik nivå 2, inbäddad överst i avsnittet
   och på YouTube i spellistan Fysik nivå 2 (0NNHUanDVT8):

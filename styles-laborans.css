@@ -4458,6 +4458,40 @@ body.laborans u .lab-term {
     cursor: pointer;
 }
 .lab-ovning-falt-till:hover { text-decoration: underline; }
+/* Deluppgift med par (tupler i data/ovningar.js): ett par per rad, en ruta
+   per tal med sin etikett framför ("a = [ ]  b = [ ]"). Eleven lägger själv
+   till rader, så att antalet inte avslöjar hur många par det finns. */
+.lab-ovning-tuppel {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+/* Streckad linje mellan raderna, så att varje par läses som en enhet. */
+.lab-ovning-tuppel + .lab-ovning-tuppel {
+    border-top: 1px dashed var(--lab-line-strong);
+    padding-top: 8px;
+    margin-top: 2px;
+}
+/* Två rutor i bredd (fyra tal blir två och två), tre för tripler. */
+.lab-ovning-tuppel-falt {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+}
+.lab-ovning-tuppel-falt.n-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Tre rutor i bredd: etiketten ovanför, annars blir rutorna för smala. */
+.lab-ovning-tuppel-falt.n-3 .lab-ovning-tuppel-del { flex-direction: column; align-items: stretch; gap: 2px; }
+.lab-ovning-tuppel-del {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+.lab-ovning-tuppel-del .lab-ovning-del-etikett { white-space: nowrap; }
+.lab-ovning-tuppel-del .lab-ovning-input-wrap { flex: 1; min-width: 0; }
+.lab-ovning-tuppel-del .lab-ovning-answer-input { padding-right: 10px; }
 .lab-ovning-falt-eller {
     font-family: var(--lab-font-sans);
     font-size: 13px;

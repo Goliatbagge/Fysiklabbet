@@ -286,6 +286,17 @@ node .claude/verify-exittickets.js
 # balanskontroll i dess verifierare. Se OVNINGAR.md, "Flervalsfrågor".
 node .claude/verify-ovningar-flerval.js
 
+# Verifiera att SVARSFÄLTEN passar frågan i data/ovningar.js (KÖR FÖRE
+# COMMIT vid nya eller ändrade övningar!) — eleven ska kunna skriva exakt
+# det frågan ber om, och fälten får aldrig avslöja antalet lösningar.
+# "Bestäm alla värden" → values, "Bestäm alla par" → tupler, "För vilka
+# värden" med ett intervall → olikhet; aldrig x₁ och x₂ i var sin ruta.
+# Felet har hänt: ma1c-1.6 Avancerad 5 frågade efter alla par av heltal
+# a och b men hade en ruta för a och en för b (påpekat 2026-12-03), och
+# ett trettiotal uppgifter till hade samma sorts fel. Se OVNINGAR.md,
+# "Svarsfälten ska passa frågan".
+node .claude/verify-svarsfalt.js
+
 # Verifiera att FRÅGAN BER OM DET SOM FACIT ANGER (KÖR FÖRE COMMIT vid nya
 # eller ändrade övningar!) — "hur stor del/andel" kräver facit i % eller
 # utan enhet, "hur många procent"/"i procent" kräver %, och "hur mycket
@@ -1047,6 +1058,8 @@ när en genomgång byggs om från en ny PDF i `Genomgångar/`):
    kalibrerade mot nationella prov, fler går alltid bra, se
    `OVNINGAR.md`); ta bort/ersätt uppgifter som testar borttaget stoff.
    Blanda flervalsalternativen och kör `node .claude/verify-ovningar-flerval.js`.
+   Välj svarsfält efter frågan (alla värden → `values`, par → `tupler`,
+   intervall → `olikhet`) och kör `node .claude/verify-svarsfalt.js`.
    **I matematiken får varje ny eller omskriven uppgift sin hjälpmedels-
    markering när den skrivs** (`hjalpmedel: 'utan' | 'räknare' |
    'geogebra'` efter `level:`), avgjord efter

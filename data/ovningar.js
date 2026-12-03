@@ -53,6 +53,24 @@
 //    lösningsmängden, så att skrivsättet inte spelar roll. Ensidiga och
 //    dubbla villkor, < > <= >=. Utan del visas ingen bokstav (uppgift
 //    utan deluppgifter).
+//    tupler: [[3, 2]] med etiketter: ['$a =$', '$b =$'] gör fältet till
+//    PAR av tal som hör ihop ("Bestäm alla par av positiva heltal a och
+//    b"): en rad med en ruta per tal, och eleven lägger själv till rader
+//    ("Lägg till ett par"). Varje rad rättas som en helhet mot facits
+//    tupler, i valfri ordning. Fungerar för tripler och längre (A, B, C, D).
+//    Valfritt: enheter: ['', '°'] per ruta, radNamn: 'en triangel' för
+//    knappens text (standard "ett par" för två tal, annars "en lösning").
+//
+//    SVARSFÄLTEN SKA PASSA FRÅGAN (regel 2026-12-03, se OVNINGAR.md):
+//    eleven ska kunna skriva exakt det frågan ber om, och fälten får aldrig
+//    avslöja hur många lösningar det finns.
+//      - "Bestäm alla värden på a", "Ange samtliga lösningar", "Lös
+//        ekvationen" när en falsk rot ska förkastas → values, även om det
+//        bara finns EN lösning. Aldrig x₁ och x₂ i var sin ruta.
+//      - "Bestäm alla par …", "alla möjliga värden på C och D" → tupler.
+//        Rättas C och D var för sig godkänns felaktiga kombinationer.
+//      - "För vilka värden på k …" med ett intervall som svar → olikhet.
+//    Kör node .claude/verify-svarsfalt.js före commit.
 //    Varje ny uppgift med deluppgifter och numeriskt svar ska ha delsvar.
 //
 // 2) Flervalsfråga (auto-rättning via val):
@@ -95575,6 +95593,10 @@ Kontroll med en annan väg: till en person går det åt $\\dfrac{3}{4} \\Big/ 6 
             hjalpmedel: 'utan',
             question: `För vilka positiva heltal $n$ blir kvoten $\\dfrac{14}{15} \\Big/ \\dfrac{n}{45}$ ett heltal? Ange alla sådana $n$ och motivera att det inte finns några fler. Hur många är de?`,
             answer: { value: 8, unit: 'st', tol: 0.001 },
+            delsvar: [
+                { values: [1, 2, 3, 6, 7, 14, 21, 42], unit: '', etikett: '$n =$', tol: 0.001 },
+                { value: 8, unit: 'st', etikett: 'antal värden', tol: 0.001 },
+            ],
             solution: `Förenkla först kvoten genom att invertera bråket i nämnaren och förkorta:
 
 $$ \\frac{14}{15} \\Big/ \\frac{n}{45} = \\frac{14}{15} \\cdot \\frac{45}{n} = \\frac{14 \\cdot 45}{15 \\cdot n} = \\frac{14 \\cdot 3 \\cdot 15}{15 \\cdot n} = \\frac{42}{n} $$
@@ -96844,8 +96866,7 @@ Kontroll med $n = 1$: $2^4 \\cdot 5^1 = 16 \\cdot 5 = 80$, med siffersumman 8. M
             question: `Bestäm alla par av positiva heltal $a$ och $b$ som uppfyller $4^a \\cdot 8^b = 2^{12}$. Motivera att du har hittat alla par.`,
             answer: { value: 3, unit: '' },
             delsvar: [
-                { value: 3, unit: '', etikett: '$a =$' },
-                { value: 2, unit: '', etikett: '$b =$' },
+                { tupler: [[3, 2]], etiketter: ['$a =$', '$b =$'], unit: '' },
             ],
             solution: `Skriv vänster led med basen 2, eftersom $4 = 2^2$ och $8 = 2^3$:
 
@@ -101511,7 +101532,7 @@ Resultatet beror bara på steget $d$, inte på var talföljden börjar. Det stä
             hjalpmedel: 'utan',
             question: `a) Bestäm alla heltal $a$ och $b$ sådana att $(x + a)(x + b) = x^2 + 2x - 15$ för alla värden på $x$.<br>b) Finns det heltal $a$ och $b$ sådana att $(x + a)(x + b) = x^2 + 2x - 14$ för alla värden på $x$? Motivera.`,
             delsvar: [
-                { del: 'a', values: [5, -3], unit: '', etikett: '$a$ och $b$' },
+                { del: 'a', tupler: [[5, -3], [-3, 5]], etiketter: ['$a =$', '$b =$'], unit: '' },
                 { del: 'b' },
             ],
             solution: `Utveckla vänster led allmänt:
@@ -120062,6 +120083,7 @@ Rimligt? Bollen når högsta punkten mitt emellan, vid cirka 1,2 s, och tillbri
             delsvar: [
                 { del: 'a' },
                 { del: 'b' },
+                { del: 'c', etikett: 'värden på $a$' },
                 { del: 'c', value: 0, unit: '', etikett: '$x =$' },
             ],
             solution: `**Insikten:** att graferna ser ut som en enda linje betyder att de ligger *ovanpå* varandra. Då är varje punkt på linjen en skärningspunkt.
@@ -130451,6 +130473,10 @@ Kontroll med ett exempel: $P = (5, 2)$ och $Q = (2, 5)$ ger katetrarna 3 och 3, 
             hjalpmedel: 'utan',
             question: `Hur många punkter med heltalskoordinater ligger på avståndet 5 längdenheter från origo? Ange alla punkterna och visa att det inte finns några fler.`,
             answer: { value: 12, unit: 'punkter' },
+            delsvar: [
+                { value: 12, unit: 'punkter', etikett: 'antal punkter', tol: 0.001 },
+                { etikett: 'punkterna' },
+            ],
             solution: `Låt punkten vara $(x, y)$ där $x$ och $y$ är heltal. Avståndet till origo är hypotenusan i en rätvinklig triangel vars katetrar har längderna $x$ och $y$ utan tecken. Pythagoras sats ger villkoret
 
 $$ x^2 + y^2 = 5^2 = 25 $$
@@ -142224,6 +142250,9 @@ Kontroll $x = 4$: $\\mathrm{VL} = \\sqrt{9} = 3$, $\\mathrm{HL} = 3$. Stämmer!
             hjalpmedel: 'utan',
             question: `Lös ekvationen $x - \\sqrt{x} - 6 = 0$ med variabelsubstitutionen $t = \\sqrt{x}$.`,
             answer: { value: 9, unit: '' },
+            delsvar: [
+                { values: [9], unit: '', etikett: '$x =$' },
+            ],
             solution: `Med $t = \\sqrt{x}$ är $x = t^2$, så ekvationen blir
 
 $$ t^2 - t - 6 = 0 $$
@@ -142490,6 +142519,9 @@ Här är ingen av rötterna falsk. Kontrollen behövs ändå, eftersom det inte 
             hjalpmedel: 'räknare',
             question: `Lös ekvationen $2x + \\sqrt{x} - 6 = 0$.`,
             answer: { value: 2.25, unit: '', tol: 0 },
+            delsvar: [
+                { values: [2.25], unit: '', tol: 0.001, etikett: '$x =$' },
+            ],
             solution: `Vi använder variabelsubstitution. Sätt $\\sqrt{x} = t$. Då är $x = t^2$, och ekvationen blir
 
 $$ 2t^2 + t - 6 = 0 $$
@@ -143218,7 +143250,7 @@ Funktionen $g$ definieras som $g(x) = f(x) + k$, där $k$ är en konstant. Best�
             answer: { value: -5, unit: '', tol: 0 },
             delsvar: [
                 { del: 'a', olikhet: 'k > -5', etikett: '$k$' },
-                { del: 'b', value: -5, unit: '', tol: 0, etikett: '$k =$' },
+                { del: 'b', values: [-5], unit: '', etikett: '$k =$' },
                 { del: 'c', olikhet: 'k < -5', etikett: '$k$' },
             ],
             solution: `Varje funktionsvärde i $g$ är funktionsvärdet i $f$ plus $k$. Grafen till $g$ är alltså grafen till $f$ förflyttad $k$ steg uppåt (nedåt om $k$ är negativt). Formen ändras inte, så $g$ har också en maximipunkt, rakt ovanför eller under maximipunkten till $f$.
@@ -148052,8 +148084,11 @@ En kvadrat är 0 bara när det som kvadreras är 0, så ekvationen har den enda 
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Implikationen $x > b \\implies x^2 > 16$ gäller för vissa värden på konstanten $b$ men inte för andra. Bestäm alla värden på $b$ för vilka implikationen gäller, och ange det minsta av dem som ditt numeriska svar.`,
+            question: `Implikationen $x > b \\implies x^2 > 16$ gäller för vissa värden på konstanten $b$ men inte för andra. Bestäm alla värden på $b$ för vilka implikationen gäller.`,
             answer: { value: 4, unit: '' },
+            delsvar: [
+                { olikhet: 'b >= 4', etikett: '$b$' },
+            ],
             solution: `Vi delar upp i två fall.
 
 **Fall 1: $b \\geq 4$.** Om $x > b$ så är $x > 4$. Då är $x$ positivt, och för positiva tal ger ett större tal en större kvadrat, så $x^2 > 4^2 = 16$. Implikationen gäller.
@@ -149275,9 +149310,7 @@ Geometriskt: triangeln är mycket flack. Hypotenusan och den långa kateten är 
             question: `Undersök rätvinkliga trianglar vars sidor bildar en följd med samma skillnad mellan varje sida.<br>a) Bestäm alla rätvinkliga trianglar där sidorna är tre på varandra följande heltal.<br>b) Sidorna i en rätvinklig triangel är $x$, $x + d$ och $x + 2d$, där $d > 0$. Visa att sidorna alltid förhåller sig som $3 : 4 : 5$.`,
             answer: { value: 3, unit: '' },
             delsvar: [
-                { del: 'a', value: 3, unit: '', etikett: 'kortaste sidan' },
-                { del: 'a', value: 4, unit: '', etikett: 'mellersta sidan' },
-                { del: 'a', value: 5, unit: '', etikett: 'längsta sidan' },
+                { del: 'a', tupler: [[3, 4, 5]], etiketter: ['kortast', 'mellan', 'längst'], radNamn: 'en triangel', unit: '' },
                 { del: 'b' },
             ],
             solution: `**a)** Kalla sidorna $n$, $n + 1$ och $n + 2$, där $n$ är ett positivt heltal. Den längsta sidan, $n + 2$, måste vara hypotenusa. Pythagoras sats ger
@@ -150707,6 +150740,9 @@ vilket är samma som skalfaktorn. Därmed är de två trapetserna likformiga pre
             hjalpmedel: 'utan',
             question: `En rektangel har sidorna $x$ cm och $(x + 3)$ cm. En annan rektangel har sidorna $(x + 2)$ cm och $(x + 6)$ cm. Undersök för vilka värden på $x$ rektanglarna är likformiga.`,
             answer: { value: 6, unit: '' },
+            delsvar: [
+                { values: [6], unit: '', etikett: '$x =$' },
+            ],
             solution: `Alla vinklar är 90°, så rektanglarna är likformiga när sidorna har samma förhållande. Sidlängderna måste vara positiva, så $x > 0$.
 
 I den första rektangeln är $x$ kortast, i den andra $x + 2$. Men vi vet ännu inte vilken sida som motsvarar vilken, så vi undersöker båda sätten att para ihop sidorna.
@@ -155289,6 +155325,9 @@ Närmevärdena räcker: felet i $\\lg 3$ är högst 0,00005, och gånger 40 blir
             hjalpmedel: 'utan',
             question: `Lös ekvationen $10^{2 \\lg x} = 10^{\\lg x} + 12$ exakt.`,
             answer: { value: 4, unit: '' },
+            delsvar: [
+                { values: [4], unit: '', etikett: '$x =$' },
+            ],
             solution: `För att $\\lg x$ ska vara definierat måste $x > 0$.
 
 Nyckeln är att båda potenserna kan skrivas med $x$. Enligt sambandet $a = 10^{\\lg a}$ är $10^{\\lg x} = x$, och potenslagen $10^{p \\cdot n} = \\left(10^p\\right)^n$ ger
@@ -155813,6 +155852,9 @@ $$ 9^x - 4 \\cdot 3^x - 12 = 0 $$
 
 Svara exakt och med två decimaler.`,
             answer: { value: 1.63, unit: '', tol: 0.01 },
+            delsvar: [
+                { values: [1.63], unit: '', tol: 0.01, etikett: '$x \\approx$' },
+            ],
             solution: `Ekvationen innehåller både $9^x$ och $3^x$. Eftersom $9 = 3^2$ kan $9^x$ skrivas med $3^x$:
 
 $$ 9^x = \\left(3^2\\right)^x = 3^{2x} = \\left(3^x\\right)^2 $$
@@ -156427,6 +156469,9 @@ Rimligt: tio gånger så stor intensitet skulle ge $10 \\cdot \\lg 10 = 10\\ \\m
             hjalpmedel: 'räknare',
             question: `Lös ekvationen $\\lg x + \\lg(x - 15) = 2$.`,
             answer: { value: 20, unit: '' },
+            delsvar: [
+                { values: [20], unit: '', etikett: '$x =$' },
+            ],
             solution: `**Villkor.** En logaritm är bara definierad för positiva tal, så både $x > 0$ och $x - 15 > 0$ måste gälla, alltså $x > 15$.
 
 **En logaritm i varje led.** VL skrivs ihop med första logaritmlagen, och HL skrivs som en logaritm med $2 = \\lg 100$:
@@ -156638,8 +156683,7 @@ Sambandet är symmetriskt: av $xy = x + y$ följer på samma sätt att även $y 
             question: `Lös ekvationen $(\\lg x)^2 = \\lg x^3 + 4$.`,
             answer: { value: 0.1, unit: '' },
             delsvar: [
-                { del: 'a', value: 0.1, unit: '', etikett: '$x_1 =$' },
-                { del: 'a', value: 10000, unit: '', etikett: '$x_2 =$' },
+                { values: [0.1, 10000], unit: '', etikett: '$x =$' },
             ],
             solution: `**Villkor.** Logaritmerna är bara definierade för $x > 0$.
 
@@ -158118,6 +158162,9 @@ Kontroll: $\\log_3 27 + \\log_3 3 = 3 + 1 = 4$ och $27 - 3 = 24$. Båda ekvation
             hjalpmedel: 'räknare',
             question: `Lös ekvationen $9^x - 4 \\cdot 3^x - 5 = 0$. Svara exakt och ange sedan ett närmevärde med två decimaler.`,
             answer: { value: 1.46, unit: '', tol: 0.01 },
+            delsvar: [
+                { values: [1.46], unit: '', tol: 0.01, etikett: '$x \\approx$' },
+            ],
             solution: `Nyckeln är att $9^x$ kan skrivas med basen 3:
 
 $$ 9^x = \\left(3^2\\right)^x = 3^{2x} = \\left(3^x\\right)^2 $$
@@ -166050,6 +166097,9 @@ Lösningen $x = 5$ är skild från 1, så den är tillåten.
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\dfrac{x}{x - 3} = \\dfrac{6x}{x^2 - 9}$.`,
             answer: { value: 0, unit: '' },
+            delsvar: [
+                { values: [0], unit: '', etikett: '$x =$' },
+            ],
             solution: `Vi undersöker först för vilka $x$ nämnarna blir noll.
 
 $$
@@ -167019,6 +167069,10 @@ Kontroll med $x = 1$: det ursprungliga uttrycket är $\\dfrac{-3}{-4}\\Big/\\dfr
             hjalpmedel: 'utan',
             question: `Elin löser ekvationen $\\dfrac{x^2+2x}{x+4} = \\dfrac{8}{x+4}$ och får lösningarna $x = 2$ och $x = -4$. Har hon rätt? Lös ekvationen och motivera ditt svar.`,
             answer: { value: 2, unit: '' },
+            delsvar: [
+                { etikett: 'Har Elin rätt?' },
+                { values: [2], unit: '', etikett: '$x =$' },
+            ],
             solution: `Nämnaren $x + 4$ får inte vara noll, så $x \\neq -4$.
 
 Vi multiplicerar båda leden med $x + 4$ och förkortar:
@@ -203183,7 +203237,7 @@ Differensen är alltså 0, och då är varje element lika med det föregående. 
             answer: { value: 1, unit: '' },
             delsvar: [
                 { del: 'a', values: [1, -2], unit: '', etikett: '$c =$' },
-                { del: 'b', value: -2, unit: '', etikett: '$c =$' },
+                { del: 'b', values: [-2], unit: '', etikett: '$c =$' },
             ],
             solution: `Vi räknar fram de tre första elementen uttryckta i $c$.
 
@@ -211631,6 +211685,9 @@ I intervallet: $x = 45^\\circ$ och $225^\\circ$.
             hjalpmedel: 'utan',
             question: `Bestäm alla värden på konstanten $a$, där $0^\\circ \\leq a < 360^\\circ$, sådana att $\\sin(v + a) = -\\cos v$ gäller för alla vinklar $v$.`,
             answer: { value: 270, unit: '°', tol: 0.001 },
+            delsvar: [
+                { values: [270], unit: '°', etikett: '$a =$', tol: 0.001 },
+            ],
             solution: `Lösningen har två delar. Först visar vi vilket värde $a$ måste ha, sedan att det värdet verkligen fungerar för alla $v$.
 
 **Nödvändigt villkor.** Om likheten gäller för alla $v$ gäller den särskilt för $v = 0^\\circ$:
@@ -213834,6 +213891,7 @@ $$
             delsvar: [
                 { del: 'a' },
                 { del: 'b', value: 0.354, unit: '', tol: 0.005, etikett: '$a \\approx$' },
+                { del: 'b', etikett: 'alla lösningar' },
                 { del: 'c', value: 0.5, unit: '', tol: 0.01, etikett: '$a =$' },
             ],
             solution: `Med $\\sin 2x = 2\\sin x \\cos x$ blir vänsterledet $\\dfrac{1}{2}\\sin 2x$. Multiplicerar vi båda led med 2 får vi
@@ -216306,10 +216364,7 @@ Rimligt: $5{,}0\\ \\mathrm{m}$ ligger lite ovanför jämviktsläget $4{,}1\\ \\m
             question: `Grafen till $y = A \\sin (Bx + C) + D$ har värdemängden $1 \\le y \\le 5$. Funktionens maximipunkter ligger exakt där $x = 10^\\circ + n \\cdot 90^\\circ$, där $n$ är ett heltal. Bestäm alla möjliga värden på konstanterna $A$, $B$, $C$ och $D$ när $B > 0$ och $0^\\circ \\le C < 360^\\circ$.`,
             answer: { value: 4, unit: '' },
             delsvar: [
-                { values: [-2, 2], unit: '', etikett: '$A =$' },
-                { value: 4, unit: '', etikett: '$B =$' },
-                { values: [50, 230], unit: '°', etikett: '$C =$' },
-                { value: 3, unit: '', etikett: '$D =$' },
+                { tupler: [[2, 4, 50, 3], [-2, 4, 230, 3]], etiketter: ['$A =$', '$B =$', '$C =$', '$D =$'], enheter: ['', '', '°', ''], radNamn: 'en uppsättning', unit: '' },
             ],
             solution: `**$D$ och $|A|$:** Värdemängden säger att det största värdet är 5 och det minsta är 1. Jämviktsläget ligger mitt emellan, och amplituden är halva skillnaden:
 
@@ -216424,6 +216479,9 @@ Varje heltal $n$ ger en skärningspunkt, och två på varandra följande värden
             hjalpmedel: 'utan',
             question: `Funktionen $y = 2 \\sin (3x + C) - 1$ är given, där $0^\\circ \\le C < 360^\\circ$. Bestäm alla värden på $C$ för vilka funktionen har exakt två minimipunkter i intervallet $0^\\circ \\le x \\le 180^\\circ$.`,
             answer: { value: 90, unit: '°' },
+            delsvar: [
+                { olikhet: '90 <= C <= 270', etikett: '$C$ (i grader)' },
+            ],
             solution: `**Var minimipunkterna ligger.** Med $A = 2 > 0$ har funktionen sitt minsta värde när $\\sin (3x + C) = -1$, alltså när argumentet är $270^\\circ + n \\cdot 360^\\circ$:
 
 $$ 3x + C = 270^\\circ + n \\cdot 360^\\circ $$
@@ -216504,7 +216562,7 @@ Sträckan $C \\le v \\le C + 60^\\circ$ är bara $60^\\circ$ lång, så den kan 
             question: `Ekvationen $\\sin (x + C) + D = 0$ ska ha exakt lösningarna $x = 20^\\circ + n \\cdot 360^\\circ$ och $x = 100^\\circ + n \\cdot 360^\\circ$, där $n$ är ett heltal. Bestäm alla möjliga värden på konstanterna $C$ och $D$ när $0^\\circ \\le C < 360^\\circ$. Svara exakt.`,
             answer: { value: 30, unit: '°' },
             delsvar: [
-                { values: [30, 210], unit: '°', etikett: '$C =$' },
+                { tupler: [[30, -0.766], [210, 0.766]], etiketter: ['$C =$', '$D \\approx$'], enheter: ['°', ''], tol: 0.01, unit: '' },
             ],
             solution: `Skriv om ekvationen och sätt $v = x + C$:
 
@@ -217919,8 +217977,7 @@ och $f\\!\\left(\\dfrac{\\pi}{3}\\right) = 6$ är just detta värde. Punkten är
             question: `Två svängningar med samma periodtid adderas: $y = 3 \\sin x + 4 \\sin(x + \\alpha)$, där $\\alpha$ är en konstant och $0 \\leq \\alpha < 2\\pi$.<br>a) Visa att summan är en sinusfunktion med amplituden $c = \\sqrt{25 + 24 \\cos \\alpha}$.<br>b) Bestäm $\\alpha$ så att amplituden blir $\\sqrt{13}$. Ange alla lösningar exakt.`,
             answer: { value: 2.094, unit: '', tol: 0.005 },
             delsvar: [
-                { del: 'b', value: 2.094, unit: '', tol: 0.005, etikett: '$\\alpha_1 =$' },
-                { del: 'b', value: 4.189, unit: '', tol: 0.005, etikett: '$\\alpha_2 =$' },
+                { del: 'b', values: [2.094, 4.189], unit: '', tol: 0.005, etikett: '$\\alpha \\approx$' },
             ],
             solution: `**a)** Den andra termen är förskjuten, så formeln för $a \\sin x + b \\cos x$ går inte att använda direkt. Vi utvecklar den med additionsformeln $\\sin(x + \\alpha) = \\sin x \\cos \\alpha + \\cos x \\sin \\alpha$:
 
@@ -225964,6 +226021,7 @@ Inflexionspunktens $y$-koordinat är alltså medelvärdet av extrempunkternas $y
             question: `Bestäm alla värden på konstanten $k$ för vilka olikheten $e^x \\ge kx$ gäller för alla reella tal $x$.`,
             answer: { value: 2.718, unit: '', tol: 0.01 },
             delsvar: [
+                { value: 0, unit: '', etikett: 'minsta möjliga $k$' },
                 { value: 2.718, unit: '', tol: 0.01, etikett: 'största möjliga $k$' },
             ],
             solution: `Olikheten gäller för alla $x$ precis när funktionen
@@ -229483,6 +229541,7 @@ Derivatan byter tecken från $-$ till $+$ vid $x = 2$, alltså en minimipunkt. F
             answer: { value: 1, unit: '', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 0, unit: '', etikett: 'horisontell asymptot $y =$' },
+                { del: 'a', etikett: 'lodräta asymptoter' },
                 { del: 'b', value: 1, unit: '', etikett: 'största värde' },
                 { del: 'b', value: -1, unit: '', etikett: 'minsta värde' },
             ],
@@ -238660,7 +238719,7 @@ Rötterna $-2$ och $1 - i$ är inte varandras konjugat. Det är rimligt eftersom
             answer: { value: 1.75, unit: '', tol: 0.01 },
             delsvar: [
                 { del: 'a', olikhet: '1 < a < 3', etikett: '$a$' },
-                { del: 'b', value: 1.75, unit: '', tol: 0.01, etikett: '$a =$' },
+                { del: 'b', values: [1.75], unit: '', tol: 0.01, etikett: '$a =$' },
             ],
             solution: `**a)** Här är $p = 2a$ och $q = 4a - 3$. *pq*-formeln ger
 
@@ -238799,8 +238858,7 @@ Rötterna är inte varandras konjugat, vilket är väntat eftersom koefficienter
             question: `Ekvationen $x^2 + px + q = 0$ har reella koefficienter. Dess två rötter och origo ligger i hörnen på en liksidig triangel i det komplexa talplanet, och triangelns sida är $4$. Bestäm alla möjliga värden på $p$ och $q$.`,
             answer: { value: 16, unit: '', tol: 0.01 },
             delsvar: [
-                { values: [6.93, -6.93], unit: '', tol: 0.01, etikett: '$p \\approx$' },
-                { value: 16, unit: '', tol: 0.01, etikett: '$q =$' },
+                { tupler: [[6.93, 16], [-6.93, 16]], etiketter: ['$p \\approx$', '$q =$'], tol: 0.01, unit: '' },
             ],
             solution: `**Rötterna är icke-reella.** Om rötterna vore reella låg båda på den reella axeln, liksom origo, och tre punkter på en linje bildar ingen triangel. Rötterna är alltså icke-reella, och eftersom koefficienterna är reella är de varandras konjugat:
 

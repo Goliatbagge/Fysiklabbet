@@ -898,6 +898,44 @@ fysikkurserna i stället nästan alltid B (påpekat av en lärare 2026-09-30).
   i ett avsnitt har samma bokstav, om "Svar: Alternativ X" inte stämmer med
   `correct` och om lösningen hänvisar till ett alternativ via dess plats.
 
+## Svarsfälten ska passa frågan
+
+**Eleven ska kunna skriva in exakt det frågan ber om, och svarsfälten får
+aldrig avslöja hur många lösningar det finns** (användarkrav 2026-12-03).
+Felet som utlöste regeln: ma1c-1.6 Avancerad 5 frågade "Bestäm alla par av
+positiva heltal $a$ och $b$ …", men sidan visade en ruta för $a$ och en för
+$b$. Eleven kunde inte svara på frågan som den var ställd, och rutorna
+avslöjade att det bara finns ett par. Samma fel fanns i ett trettiotal
+uppgifter till, bland annat "Bestäm alla värden på $a$" med en enda ruta,
+$\alpha_1$ och $\alpha_2$ i var sin ruta, och "alla möjliga värden på $C$
+och $D$" där bara $C$ rättades.
+
+Välj fälttyp efter frågan (formatet står i huvudet på `data/ovningar.js`):
+
+| Frågan ber om | Fälttyp |
+|---|---|
+| ett bestämt tal | `value` |
+| alla lösningar/värden på EN storhet ("Bestäm alla värden på $a$", "Ange samtliga lösningar", "Vilka tal kan $x$ vara?") | `values: [...]`, även när det bara finns en lösning |
+| en ekvation där en falsk rot ska förkastas (rotekvation, logaritm, nämnare) | `values: [...]`, så att en enda ruta inte avslöjar att det bara finns en lösning |
+| par, tripler … av tal som hör ihop ("alla par av heltal $a$ och $b$", "alla möjliga värden på $A$, $B$, $C$ och $D$", "alla trianglar") | `tupler: [[...], ...]` med `etiketter` |
+| ett intervall eller en olikhet ("För vilka värden på $k$ …") | `olikhet: '...'` |
+| något som inte är ett tal (punkter, en funktion, ett resonemang) | ett ordfält med etikett, `{ del: 'a', etikett: 'punkterna' }` |
+
+- **Numrera aldrig lösningsfälten** ($x_1 =$, $x_2 =$): det talar om att
+  det finns exakt två. Använd `values`.
+- **Rätta aldrig ihörande tal var för sig.** Har uppgiften två lösningar
+  $(C, D) = (30°, -0{,}766)$ och $(210°, 0{,}766)$ skulle två separata
+  listor godkänna $C = 30°$ med $D = 0{,}766$. Använd `tupler`.
+- **Ber frågan uttryckligen om ETT tal** ("ange det minsta av dem som ditt
+  numeriska svar") går ett `value` bra, men skriv hellre om frågan och
+  använd rätt fälttyp: instruktionen finns bara för att fältet var för
+  snålt.
+- **Kör `node .claude/verify-svarsfalt.js` före commit.** Den ger fel när
+  frågan ber om par men fälten rättas var för sig, när frågan ber om alla
+  lösningar men fältet tar ett enda tal, och när lösningsfälten är
+  numrerade. Medvetna undantag (en gräns i ett fält märkt "$k$ större än")
+  står i `UNDANTAG` i skriptet med motivering; listan ska bara krympa.
+
 ## Lösningsformat
 
 Lösningsförslagen följer samma stil som exempeluppgifterna i teori-texten:

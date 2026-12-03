@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 1.8 Kaströrelse** (pushat 2026-12-03). Åttonde
+  genomgångsfilmen i kapitel 1 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (0NNHUanDVT8):
+  `https://fysiklabbet.se/katalog.html?id=fy2-1.8&block=genomgang-film`
+  Bara teori: komposanterna, rörelsen i x-led och y-led, högsta punkten,
+  stighöjd, kastvidd och det horisontella kastet. Miniatyren ligger i
+  `.shots/genomgang-video/fy2-1.8/yt/`. Kan nämnas som en kort rad under
+  "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 1.7 Konisk pendel** (pushat 2026-12-03). Sjunde
   genomgångsfilmen i kapitel 1 i Fysik nivå 2, inbäddad överst i avsnittet
   och på YouTube i spellistan Fysik nivå 2 (kFpQV_eLNYA):

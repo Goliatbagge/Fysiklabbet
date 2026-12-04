@@ -573,7 +573,7 @@ const NYHETER_ALL = [
     },
     larare: {
       moment: [
-        { label: "Reflexion, transmission och stående vågor", href: "katalog.html?id=fy2-2.8" },
+        { label: "Reflexion, transmission och superposition", href: "katalog.html?id=fy2-2.8" },
         { label: "Ljus, diffraktion och interferens", href: "katalog.html?id=fy2-4.2" },
         { label: "Våg-partikeldualitet och de Broglies hypotes", href: "katalog.html?id=fy2-4.6" }
       ],
@@ -8821,7 +8821,7 @@ const NYHETER_ALL = [
     larare: {
       moment: [
         { label: "Fysik nivå 2 · 4.4 Ljusets brytning", href: "katalog.html#fy2-4.4" },
-        { label: "Fysik nivå 2 · 2.8 Reflexion, transmission och stående vågor", href: "katalog.html#fy2-2.8" },
+        { label: "Fysik nivå 2 · 2.8 Reflexion, transmission och superposition", href: "katalog.html#fy2-2.8" },
         { label: "Fysik nivå 2 · 4.1 Elektromagnetiska vågor och ljus", href: "katalog.html#fy2-4.1" }
       ],
       fragor: [

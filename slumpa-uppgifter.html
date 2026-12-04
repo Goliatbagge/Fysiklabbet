@@ -208,6 +208,13 @@
 .su-raknare-ratt:empty { display: none; }
 .su-raknare-berom { margin-left: auto; font-weight: 600; color: var(--lab-accent-2); }
 .su-raknare.is-firar .su-raknare-berom { animation: su-in 0.45s ease; }
+.su-raknare-aterstall {
+    margin-left: auto; font: inherit; font-size: 13px; color: var(--lab-ink-muted);
+    background: none; border: 1px solid var(--lab-line-strong); border-radius: 3px;
+    padding: 4px 10px; cursor: pointer;
+}
+.su-raknare-berom:not([hidden]) + .su-raknare-aterstall { margin-left: 0; }
+.su-raknare-aterstall:hover { color: var(--lab-ink); border-color: var(--lab-ink-muted); }
 
 /* --- Text om verktyget --- */
 .su-om { border-top: 1px solid var(--lab-line-strong); background: var(--lab-bg-panel); }
@@ -407,6 +414,7 @@
         <span class="su-raknare-tal" id="raknareTal">0</span>
         <span class="su-raknare-text"><span id="raknareText">uppgifter gjorda under besöket</span><span class="su-raknare-ratt" id="raknareRatt"></span></span>
         <span class="su-raknare-berom" id="raknareBerom" hidden></span>
+        <button type="button" class="su-raknare-aterstall" id="raknareAterstall" title="Nollställ räknaren">Återställ</button>
       </div>
       <div id="uppgifter"><p class="su-tom">Välj kurs, kapitel och svårighetsgrad och tryck på Slumpa uppgifter.</p></div>
     </section>
@@ -443,7 +451,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <!-- Öka numret när skriptet ändras: GitHub Pages låter webbläsaren spara
      filerna i tio minuter. -->
-<script src="slumpa-uppgifter.js?v=202612041400"></script>
+<script src="slumpa-uppgifter.js?v=202612041600"></script>
 <script>document.write('<scr' + 'ipt src="feedback.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
 <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"

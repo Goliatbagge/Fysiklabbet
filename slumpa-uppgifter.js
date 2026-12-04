@@ -822,6 +822,15 @@
         if (b) b.innerHTML = '';
     });
 
+    $('raknareAterstall').onclick = () => {
+        if (!confirm('Vill du nollställa räknaren?')) return;
+        besok = { gjorda: [], ratt: [] };
+        try { sessionStorage.removeItem(RAKNARE_NYCKEL); } catch (e) {}
+        clearTimeout(beromTimer);
+        $('raknareBerom').hidden = true;
+        ritaRaknare(false);
+    };
+
     lasStart();
     ritaVal();
     ritaRaknare(false);

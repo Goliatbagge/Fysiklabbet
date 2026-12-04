@@ -250,6 +250,16 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.4 Svängningstid i fjäder** (pushat 2026-12-04).
+  Fjärde genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (uijcIrQJhoQ):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.4&block=genomgang-film`
+  Periodtiden ur vinkelhastigheten, tre fjädrar som svänger samtidigt
+  (tyngre vikt, styvare fjäder), amplituden spelar ingen roll, k ur
+  förlängningen och massan löst ur formeln. Kan nämnas som en kort rad
+  under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
+  skrivet.
+
 - **Genomgång på film: 2.3 Harmonisk svängning** (pushat 2026-12-04).
   Tredje genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (T1wHNeGNRpo):

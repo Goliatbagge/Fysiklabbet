@@ -45,7 +45,7 @@
         '.pf-flyg { overflow: visible !important; }',
         '.pf-flyger { position: relative; z-index: 2; background: var(--lab-bg-panel, #fff);',
         '  box-shadow: 0 3px 10px rgba(18, 22, 20, 0.16); }',
-        '.pf-knapprad { margin: -4px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }',
+        '.pf-knapprad { margin: 10px 0 -2px; display: flex; flex-wrap: wrap; gap: 8px; }',
         '.pf-knapp { font-size: 0.85em; }',
         '@media (prefers-reduced-motion: reduce) { .pf-tom td, .pf-tom .pf-in { transition: none; } }'
     ].join('\n');
@@ -268,7 +268,9 @@
             knapprad.appendChild(k);
             return k;
         });
-        liggWrap.parentNode.insertBefore(knapprad, liggWrap.nextSibling);
+        // Knapparna står OVANFÖR tabellen, så att de syns utan att man
+        // behöver skrolla förbi 25 rader (användarkrav 2026-12-04).
+        lodWrap.parentNode.insertBefore(knapprad, lodWrap);
 
         var lage = 'alla', upptagen = false;
         function visaKnappar() {

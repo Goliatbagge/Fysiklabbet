@@ -541,7 +541,7 @@
                 resultat.push(r);
             });
             const raknade = resultat.filter(r => r !== 'ord');
-            if (raknade.length && raknade.every(r => r === 'correct' || r === 'vardesiffror')) raknaGjord(el, true);
+            if (resultat.some(r => r && r !== 'unparseable')) raknaGjord(el, raknade.length > 0 && raknade.every(r => r === 'correct' || r === 'vardesiffror'));
             return;
         }
         if (el._isMC) {
@@ -554,7 +554,7 @@
                 c.classList.toggle('is-wrong', k === j && j !== q.correct);
                 c.classList.toggle('is-reveal', k !== j && k === q.correct && j !== q.correct);
             });
-            if (j === q.correct) raknaGjord(el, true);
+            raknaGjord(el, j === q.correct);
             el.querySelector('[data-besked="mc"]').innerHTML = j === q.correct ? BESKED.correct
                 : '<span class="lab-ovning-feedback is-wrong">✗ Inte riktigt, rätt alternativ är markerat</span>';
             return;
@@ -564,14 +564,15 @@
         if (r === 'correct' && el._fysik && forMangaVardesiffror(input.value, q.answer, q.solution)) r = 'vardesiffror';
         markera(input, r);
         el.querySelector('[data-besked="svar"]').innerHTML = r ? BESKED[r] : '';
-        if (r === 'correct' || r === 'vardesiffror') raknaGjord(el, true);
+        if (r && r !== 'unparseable') raknaGjord(el, r === 'correct' || r === 'vardesiffror');
     }
 
     // ── Räknaren: uppgifter gjorda under besöket ────────────────────
     // En klapp på axeln (önskemål från en elev, 2026-12-04). En uppgift
-    // räknas som gjord när den rättats som rätt, eller när eleven öppnat
+    // räknas som gjord när eleven kontrollerat ett svar (rätt eller fel), eller när eleven öppnat
     // svaret eller lösningsförslaget för att jämföra. Varje uppgift räknas
-    // en gång. Räkningen ligger i sessionStorage: den följer fliken genom
+    // en gång, och "rätt vid kontroll" räknar de uppgifter som någon gång
+    // kontrollerats som rätt. Räkningen ligger i sessionStorage: den följer fliken genom
     // omladdningar och nollställs när fliken stängs.
     const RAKNARE_NYCKEL = 'slumpaUppgifter.besok';
     let besok = { gjorda: [], ratt: [] };

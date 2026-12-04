@@ -38,6 +38,7 @@
     <script>document.write('<scr' + 'ipt src="data/visualiseringar/index.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="hjalpmedel.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="graf.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="prefixtabell.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="minisim.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="sam-disposition.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
@@ -1534,6 +1535,7 @@
                 buildFormelLayouts(ref.current);
                 // Interaktiva grafer (::: graf) — bygg widgetarna.
                 if (window.FYSIKGRAF) window.FYSIKGRAF.mountAll(ref.current);
+                if (window.PREFIXTABELL) window.PREFIXTABELL.mountAll(ref.current);
                 // Handskrivna lösningar (::: handskrift) — bygg widgetarna.
                 if (window.HANDSKRIFT) window.HANDSKRIFT.mountAll(ref.current);
                 // Minisimuleringar (::: minisim) — bygg widgetarna.
@@ -2386,6 +2388,7 @@
                 });
                 buildFormelLayouts(root);
                 if (window.FYSIKGRAF) window.FYSIKGRAF.mountAll(root);
+                if (window.PREFIXTABELL) window.PREFIXTABELL.mountAll(root);
                 if (window.HANDSKRIFT) window.HANDSKRIFT.mountAll(root);
                 if (window.FYSIKMINISIM) window.FYSIKMINISIM.mountAll(root);
                 // Fotona laddas direkt i presentationsläget, inte först när

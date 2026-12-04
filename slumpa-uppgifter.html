@@ -191,6 +191,24 @@
 .su-kort.is-ny { animation: su-in 0.45s ease; }
 @keyframes su-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
+/* --- Räknaren: uppgifter gjorda under besöket --- */
+.su-raknare {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px;
+    border: 1px solid var(--lab-line-strong); border-left: 4px solid var(--lab-accent-2); border-radius: 3px;
+    background: var(--lab-bg-panel); padding: 10px 16px; margin: 0 0 14px;
+}
+.su-raknare-tal {
+    font-family: var(--lab-font-display); font-weight: 800; font-size: 34px; line-height: 1;
+    color: var(--lab-accent-2); min-width: 1ch; text-align: center;
+}
+.su-raknare-tal.is-ny { animation: su-tal 0.5s ease; }
+@keyframes su-tal { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.su-raknare-text { display: flex; flex-direction: column; font-size: 15px; color: var(--lab-ink); line-height: 1.3; }
+.su-raknare-ratt { font-size: 13px; color: var(--lab-ink-muted); }
+.su-raknare-ratt:empty { display: none; }
+.su-raknare-berom { margin-left: auto; font-weight: 600; color: var(--lab-accent-2); }
+.su-raknare.is-firar .su-raknare-berom { animation: su-in 0.45s ease; }
+
 /* --- Text om verktyget --- */
 .su-om { border-top: 1px solid var(--lab-line-strong); background: var(--lab-bg-panel); }
 .su-om-inner { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; color: var(--lab-ink-soft); font-size: 16.5px; line-height: 1.7; }
@@ -208,9 +226,9 @@
     .su-yta { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .su-val { position: static; max-height: none; }
 }
-@media (prefers-reduced-motion: reduce) { .su-kort.is-ny { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .su-kort.is-ny, .su-raknare-tal.is-ny, .su-raknare.is-firar .su-raknare-berom { animation: none; } }
 @media print {
-    .lab-header, .su-val, .su-resultat-huvud button, .lab-ovning-buttons, .su-om, .lab-sidfot, .su-id { display: none !important; }
+    .lab-header, .su-val, .su-resultat-huvud button, .lab-ovning-buttons, .su-om, .lab-sidfot, .su-id, .su-raknare { display: none !important; }
     .su-yta { display: block; margin: 0; }
     .su-sida { padding: 0; max-width: none; }
     .su-topp p { display: none; }
@@ -385,6 +403,11 @@
         <button type="button" class="lab-btn lab-btn-quiet" id="skrivUt">Skriv ut</button>
         <button type="button" class="lab-btn lab-btn-primary" id="slumpaNya">Slumpa ny</button>
       </div>
+      <div class="su-raknare" id="raknare" hidden aria-live="polite">
+        <span class="su-raknare-tal" id="raknareTal">0</span>
+        <span class="su-raknare-text"><span id="raknareText">uppgifter gjorda under besöket</span><span class="su-raknare-ratt" id="raknareRatt"></span></span>
+        <span class="su-raknare-berom" id="raknareBerom" hidden></span>
+      </div>
       <div id="uppgifter"><p class="su-tom">Välj kurs, kapitel och svårighetsgrad och tryck på Slumpa uppgifter.</p></div>
     </section>
   </div>
@@ -420,7 +443,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <!-- Öka numret när skriptet ändras: GitHub Pages låter webbläsaren spara
      filerna i tio minuter. -->
-<script src="slumpa-uppgifter.js?v=202612011200"></script>
+<script src="slumpa-uppgifter.js?v=202612041200"></script>
 <script>document.write('<scr' + 'ipt src="feedback.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>
 <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"

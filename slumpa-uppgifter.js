@@ -524,6 +524,7 @@
     function kontrollera(el) {
         const q = el._u.uppgift;
         if (el._delar) {
+            const resultat = [];
             el._delar.forEach((d, j) => {
                 const input = el.querySelector('input[data-del="' + j + '"]');
                 const ut = el.querySelector('[data-besked="' + j + '"]');
@@ -537,7 +538,10 @@
                 }
                 markera(input, r);
                 ut.innerHTML = r ? BESKED[r] : '';
+                resultat.push(r);
             });
+            const raknade = resultat.filter(r => r !== 'ord');
+            if (raknade.length && raknade.every(r => r === 'correct' || r === 'vardesiffror')) raknaGjord(el, true);
             return;
         }
         if (el._isMC) {
@@ -550,6 +554,7 @@
                 c.classList.toggle('is-wrong', k === j && j !== q.correct);
                 c.classList.toggle('is-reveal', k !== j && k === q.correct && j !== q.correct);
             });
+            if (j === q.correct) raknaGjord(el, true);
             el.querySelector('[data-besked="mc"]').innerHTML = j === q.correct ? BESKED.correct
                 : '<span class="lab-ovning-feedback is-wrong">✗ Inte riktigt, rätt alternativ är markerat</span>';
             return;
@@ -559,6 +564,56 @@
         if (r === 'correct' && el._fysik && forMangaVardesiffror(input.value, q.answer, q.solution)) r = 'vardesiffror';
         markera(input, r);
         el.querySelector('[data-besked="svar"]').innerHTML = r ? BESKED[r] : '';
+        if (r === 'correct' || r === 'vardesiffror') raknaGjord(el, true);
+    }
+
+    // ── Räknaren: uppgifter gjorda under besöket ────────────────────
+    // En klapp på axeln (önskemål från en elev, 2026-12-04). En uppgift
+    // räknas som gjord när den rättats som rätt, eller när eleven öppnat
+    // svaret eller lösningsförslaget för att jämföra. Varje uppgift räknas
+    // en gång. Räkningen ligger i sessionStorage: den följer fliken genom
+    // omladdningar och nollställs när fliken stängs.
+    const RAKNARE_NYCKEL = 'slumpaUppgifter.besok';
+    let besok = { gjorda: [], ratt: [] };
+    try {
+        const s = JSON.parse(sessionStorage.getItem(RAKNARE_NYCKEL) || 'null');
+        if (s && Array.isArray(s.gjorda) && Array.isArray(s.ratt)) besok = s;
+    } catch (e) {}
+    let beromTimer = null;
+    const BERÖM = ['Bra jobbat!', 'Snyggt!', 'Starkt!', 'Du är på gång!', 'Fint arbete!', 'Imponerande!'];
+    function ritaRaknare(firande) {
+        const ruta = $('raknare');
+        const n = besok.gjorda.length;
+        ruta.hidden = n === 0;
+        if (!n) return;
+        const r = besok.ratt.length;
+        $('raknareTal').textContent = n;
+        $('raknareText').textContent = (n === 1 ? 'uppgift gjord' : 'uppgifter gjorda') + ' under besöket';
+        $('raknareRatt').textContent = r ? (r === n ? 'alla rätt vid kontroll' : r + ' rätt vid kontroll') : '';
+        const beröm = $('raknareBerom');
+        if (firande) {
+            beröm.textContent = BERÖM[Math.floor(n / 5 - 1) % BERÖM.length] + ' ' + n + ' uppgifter.';
+            beröm.hidden = false;
+            ruta.classList.remove('is-firar');
+            void ruta.offsetWidth;
+            ruta.classList.add('is-firar');
+            clearTimeout(beromTimer);
+            beromTimer = setTimeout(() => { beröm.hidden = true; }, 6000);
+        }
+    }
+    function raknaGjord(el, ratt) {
+        const id = el._u.id;
+        let ny = false;
+        if (!besok.gjorda.includes(id)) { besok.gjorda.push(id); ny = true; }
+        if (ratt && !besok.ratt.includes(id)) besok.ratt.push(id);
+        try { sessionStorage.setItem(RAKNARE_NYCKEL, JSON.stringify(besok)); } catch (e) {}
+        ritaRaknare(ny && besok.gjorda.length % 5 === 0);
+        if (ny) {
+            const tal = $('raknareTal');
+            tal.classList.remove('is-ny');
+            void tal.offsetWidth;
+            tal.classList.add('is-ny');
+        }
     }
     function markera(input, r) {
         input.classList.toggle('is-correct', r === 'correct');
@@ -572,6 +627,7 @@
         const losRuta = el.querySelector('.lab-ovning-solution');
         const svarKnapp = el.querySelector('[data-g="svar"]');
         const losKnapp = el.querySelector('[data-g="losning"]');
+        raknaGjord(el, false);
         if (vad === 'svar') {
             if (!svarRuta.dataset.klar) {
                 const svar = extractAnswer(q.solution) || (el._isMC
@@ -767,5 +823,6 @@
 
     lasStart();
     ritaVal();
+    ritaRaknare(false);
     if (visade.length) ritaUppgifter(false);
 })();

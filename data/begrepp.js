@@ -2466,7 +2466,7 @@ window.BEGREPP = [
   {
     id: 'elektronvolt',
     term: 'Elektronvolt',
-    former: ['elektronvolt', 'elektronvolten', 'mikroelektronvolt', 'elektronvolter', 'elektronvolterna',
+    former: ['elektronvolt', 'elektronvolten', 'mikroelektronvolt', 'millielektronvolt', 'elektronvolter', 'elektronvolterna',
              'kiloelektronvolt', 'kiloelektronvolten', 'kiloelektronvolter',
              'megaelektronvolt', 'megaelektronvolten', 'megaelektronvolter',
              'megaelektronvolterna', 'gigaelektronvolt', 'gigaelektronvolten',
@@ -4374,6 +4374,30 @@ window.BEGREPP = [
       { type: 'p', html: 'Stå i en simbassäng och titta snett uppåt mot vattenytan underifrån. Rakt ovanför dig ser du himlen, men om du lutar blicken tillräckligt mycket åt sidan slutar ytan plötsligt att vara ett fönster och blir en spegel som visar bassängens botten. Något ljus uppifrån når dig inte längre alls. Det är totalreflexion, och den inträffar varje gång ljus försöker ta sig från ett optiskt tätare material ut i ett tunnare.' },
       { type: 'p', html: 'Förklaringen ligger i brytningen. När ljus går från tätt till tunt böjs strålen bort från ytans normal, alltså den tänkta linje som står vinkelrätt mot ytan. Ju snedare strålen kommer inifrån, desto mer böjs den, och vid en viss infallsvinkel har den böjts så mycket att den skulle gå längs med ytan i stället för ut genom den. Vid alla vinklar bortom den kan ingen stråle passera, och allt ljus kastas tillbaka in i materialet. Den vinkeln är gränsvinkeln, och den beror bara på hur mycket de två materialens brytningsindex skiljer sig åt. För vatten mot luft ligger den kring 49°, för vanligt glas kring 42°, och för en halvledare med brytningsindex omkring 3 bara kring 19°.' },
       { type: 'p', html: 'Fenomenet är ömsom en tillgång och ömsom ett bekymmer. I en optisk fiber är det hela poängen: ljuset studsar mot kärnans vägg om och om igen och kan därför färdas mil utan att läcka ut. Kikarprismor och cykelreflexer använder samma sak i stället för speglar, eftersom en totalreflekterande yta kastar tillbaka praktiskt taget allt medan en spegel alltid slukar något. För den som vill få ut ljus ur ett material är det däremot en fälla, och det är just därför ytan på en lysdiod måste ruggas upp eller mönstras: bara det ljus som råkar träffa ytan tillräckligt rakt kommer någonsin ut.' }
+    ]
+  },
+  {
+    id: 'rekombination',
+    term: 'Rekombination',
+    former: ['rekombination', 'rekombinationen', 'rekombinera', 'rekombinerar', 'rekombinerade', 'rekombinerat'],
+    kort: 'När en fri elektron i en halvledare faller tillbaka i ett hål och de två återförenas. Energin som skilde dem åt avges då, som ljus eller som värme.',
+    relaterade: ['halvledare', 'bandgap', 'indirekt-bandgap', 'foton'],
+    body: [
+      { type: 'p', html: 'När ljus träffar en halvledare kan en foton slå loss en elektron ur sin plats i kristallen. Kvar blir ett hål, en tom plats där elektronen satt. Hålet kan flytta sig genom att grannelektroner hoppar in i det, och det beter sig därför som en positiv laddning som rör sig. Så länge elektronen och hålet är skilda åt bär de på energin som ljuset gav dem.' },
+      { type: 'p', html: 'Men elektronen och hålet drar i varandra, och förr eller senare kan elektronen hitta ett hål och fylla det. Det kallas rekombination. Energin försvinner då, antingen som en ny foton eller som värme, när kristallen börjar vibrera. Det är just så en lysdiod fungerar: där vill man att elektroner och hål ska mötas och sända ut ljus. Rekombinationen kan också gå via en defekt i kristallen, en orenhet eller en felplacerad atom, som först fångar den ena laddningen och sedan den andra.' },
+      { type: 'p', html: 'I en solcell är rekombination i stället en förlust. Elektronen och hålet ska föras ut till var sin kontakt och driva en ström, och varje par som hinner återförenas innan dess är bortkastad energi. Därför letar forskare efter material där laddningarna lever så länge som möjligt, till exempel genom att göra kristallerna renare eller genom att välja material där elektroner och hål har svårt att mötas.' }
+    ]
+  },
+  {
+    id: 'perovskit',
+    term: 'Perovskit',
+    former: ['perovskit', 'perovskiten', 'perovskiter', 'perovskiterna', 'perovskitsolcell', 'perovskitsolceller', 'perovskitsolcellerna'],
+    kort: 'En familj av kristaller som alla har samma sorts atomgitter. Några av dem fångar solljus mycket bra och används i en ny sorts solceller.',
+    relaterade: ['halvledare', 'gitter', 'bandgap'],
+    body: [
+      { type: 'p', html: 'Perovskit var från början namnet på ett mineral, kalciumtitanat, som hittades i Uralbergen på 1830-talet och fick sitt namn efter den ryske mineralsamlaren Lev Perovskij. I dag används ordet för alla kristaller som har samma uppbyggnad: små grupper av atomer som sitter i ett regelbundet rutnät, med en större atom eller molekyl i varje hålrum mellan dem. Genom att byta ut atomerna kan man bygga tusentals olika perovskiter med helt olika egenskaper.' },
+      { type: 'p', html: 'Några av dem, som innehåller bly och jod, har visat sig vara utmärkta halvledare för solceller. De absorberar solljus så starkt att ett skikt som är tunnare än en tusendels millimeter räcker, och de kan tillverkas av vätskor vid låg temperatur, i stället för att smältas och renas som kisel. På bara drygt femton år har de gått från några procents verkningsgrad till nästan lika bra som de bästa kiselcellerna.' },
+      { type: 'p', html: 'Det som fortfarande saknas är hållbarhet. Många perovskiter bryts ned av fukt, värme och ljus, och de som fungerar bäst innehåller bly. Forskare försöker därför både göra dem tåligare och hitta andra material som absorberar lika bra.' }
     ]
   },
   {

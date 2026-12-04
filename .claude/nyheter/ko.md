@@ -15,6 +15,15 @@ Format per post:
 - **Proteindroppar driver mikropartiklar utan motor (Princeton, Sorkin och Wingreen)** **[BREVTEASER]** (nominerad 2026-11-29 när gravitationsteasern löstes in 2026-11-30: droppar av protein som knuffar mikroskopiska partiklar framåt utan någon motor, upp till 0,1 mm/s, lätt att sammanfatta; PRX är öppen, läs fulltexten före publicering) — biofysik/mjuk materia, teori och simuleringar; upp till 0,1 mm/s. Phys. Rev. X 16, 041056 (2026-11-25), DOI 10.1103/PhysRevX.16.041056, öppen (PRX). Källa (Physics Magazine): https://physics.aps.org/articles/v19/s157
   (tillagd 2026-11-27)
 
+- **Äggskalet är starkt utifrån men lätt att bryta inifrån (Stoddard, Princeton, och Ling Li, Penn/Virginia Tech)** — mekanik/biomaterial, emuägg; de koniska kristallerna på skalets insida fungerar som skåror och membranet fördelar spänningen. Nature (2 december 2026), DOI 10.1038/s41586-026-11323-8. BETALVÄGG, inget förtryck hittat 2026-12-04 (bara abstractet läsbart), valdes därför bort. Källa (Phys.org 2026-12-03): https://phys.org/news/2026-12-code-eggshells-breakability.html
+  (tillagd 2026-12-04)
+
+- **Bakgrundsbruset avslöjar 120 km³ utbrottsbar magma under supervulkanen Toba (Magrini, De Siena m.fl.)** — geofysik/vågor, seismisk brustomografi. Science (3 december 2026), DOI 10.1126/science.aeg9760. BETALVÄGG, inget förtryck hittat 2026-12-04. Källa (Phys.org 2026-12-03): https://phys.org/news/2026-12-ambient-noise-reveals-toba-supervolcano.html
+  (tillagd 2026-12-04)
+
+- **En glidande fågel kan landa med farten noll, men duvan behöver cirka 60 m (Rottier, Parslew och Lavoie, Manchester och Toronto)** — mekanik/energiprincipen, optimal styrning. Proc. R. Soc. A, DOI 10.1098/rspa.2026.0103 (21 oktober 2026), CC BY 4.0, men royalsocietypublishing.org spärras av Cloudflare för curl 2026-12-04; prova i en session med webbläsare. Källa (Physics World 2026-11-20): https://physicsworld.com/a/birds-could-glide-to-a-perfect-zero-speed-landing-but-the-swoop-would-be-enormous/
+  (tillagd 2026-12-04)
+
 - **Ljus knutet i knutar fångar och flyttar små partiklar (Physics Magazine Focus, Physics 19, 165)** — optik/optisk pincett; originalet ej kontrollerat. Källa: https://link.aps.org/doi/10.1103/Physics.19.165
   (tillagd 2026-12-02)
 
@@ -32,9 +41,6 @@ Format per post:
 
 - **Kortaste röntgenpulserna med hög energi uppmätta direkt** — optik/attosekundfysik. Originalet ej kontrollerat. Källa (Phys.org 2026-11-30): https://phys.org/news/2026-11-team-shortest-high-energy-ray.html
   (tillagd 2026-12-01)
-
-- **Att klämma en sten kan dra isär den (Carnegie Mellon, Maryam Khodadad)** — hållfasthet/mekanik; plattorna hindrar provet att utvidga sig i sidled, och den inre dragspänningen (cirka 1 % av trycket) kan spräcka provet på längden. PRL 2026, DOI 10.1103/j8x1-hy4t, ÖPPET förtryck arXiv:2609.22558. Valdes bort 2026-11-30 för att mekanik var uppe 2026-11-25, 11-27 och 11-30. Källa (Phys.org 2026-11-28): https://phys.org/news/2026-11-why-squeezing-a-rock-can.html
-  (tillagd 2026-11-30)
 
 - **Ljus som samlar sig i en enda mod när det når jämvikt, ”optisk termodynamik” (USC och Jena, Khajavikhan och Christodoulides)** — optik/termodynamik; fundamentala moden går från 50 % till cirka 82 % av effekten. Berman Bradley m.fl., ”Coherence enhancement through equilibration to near-zero optical temperatures”, Nature Physics 2026-11-27, DOI 10.1038/s41567-026-03520-z; BETALVÄGG, inget arXiv-förtryck hittat 2026-11-30. Källa (Phys.org 2026-11-27): https://phys.org/news/2026-11-nonlinear-optical-lattice-boosts-spatial.html
   (tillagd 2026-11-30)

@@ -107,6 +107,64 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna",
+    date: "2026-12-05",
+    title: "Halvledaren som fångar ljuset bra utan att tappa laddningarna lika fort",
+    deck: "Ett material som är bra på att absorbera ljus är också bra på att sända ut det, och i en solcell betyder det att laddningarna som ljuset frigör försvinner snabbt. Forskare i Oxford har visat att halvledaren vismutsulfid delvis tar sig runt den regeln. Den absorberar ljus starkt, men enligt forskarnas beräkningar är takten då elektronerna och hålen återförenas omkring 75 procent lägre än i ett material som absorberar lika bra på det vanliga sättet.",
+    category: "Halvledarfysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna.jpg",
+    imageAlt: "Närbild av en mineralstuff i grå, mässingsgula och regnbågsskimrande toner, med tunna, blanka stavformade kristaller och klungor av små vita kristaller.",
+    imageCredit: "Foto: Didier Descouens (CC BY-SA 4.0), via Wikimedia Commons, beskuren. Mineralet vismutglans, som är naturlig vismutsulfid, från Horní Slavkov i Tjeckien. Bildfältet är omkring 1,1 cm brett.",
+    tags: ["halvledarfysik", "solceller", "halvledare", "bandgap", "indirekt bandgap", "rekombination", "kirchhoffs strålningslag", "svartkroppsstrålning", "fotoner", "fononer", "vismutsulfid", "energi"],
+    sources: [
+      { name: "ScienceDaily (University of Oxford): ”Oxford scientists discover a material that breaks a fundamental rule of solar energy” (2 december 2026)", url: "https://www.sciencedaily.com/releases/2026/12/261202080901.htm" },
+      { name: "M. Righetto m.fl., ”Delayed electron–hole recombination in a pseudo-direct semiconductor”, Nature 659, 76–82 (2026), öppet tillgänglig", url: "https://www.nature.com/articles/s41586-026-11223-x" }
+    ],
+    research: {
+      citation: "M. Righetto, D. Banerjee, Z. Jia, J. R. S. Lilly, V. J.-Y. Lim, S. Lal, S. Yan, J. E. Lee, J. B. Patel, M. B. Johnston, Q. Lin, M. R. Filip och L. M. Herz, ”Delayed electron–hole recombination in a pseudo-direct semiconductor”, Nature 659, 76–82 (publicerad 28 oktober 2026, i numret 5 november 2026), DOI 10.1038/s41586-026-11223-x. Granskad, öppet tillgänglig (CC BY 4.0).",
+      url: "https://doi.org/10.1038/s41586-026-11223-x"
+    },
+    larare: {
+      moment: [
+        { label: "Svartkroppsstrålning", href: "katalog.html?id=fy2-4.3" },
+        { label: "Fotoelektrisk effekt", href: "katalog.html?id=fy2-4.5" },
+        { label: "Bohrs atommodell och energinivåer", href: "katalog.html?id=fy2-4.8" }
+      ],
+      fragor: [
+        "Vismutsulfid börjar absorbera ljus vid fotonenergin 1,4&nbsp;eV. Vilken våglängd har en sådan foton? Ligger den inom det synliga området?",
+        "Beräkna $k_\\mathrm{B} \\cdot T$ i elektronvolt vid rumstemperatur, 295&nbsp;K, med Boltzmanns konstant $k_\\mathrm{B} = 1{,}38 \\cdot 10^{-23}\\ \\mathrm{J/K}$. Jämför med energiskillnaden 40&nbsp;meV mellan de två övergångarna i vismutsulfid. Varför spelar det roll att talen är ungefär lika stora?",
+        "Kirchhoff visade att en kropp som absorberar en viss strålning bra också sänder ut den bra. Tänk dig en kropp som absorberar bra men strålar dåligt, och som står i ett rum med samma temperatur som den själv. Vad skulle hända med kroppens temperatur, och varför går det inte ihop?"
+      ]
+    },
+    body: [
+      { type: "p", html: "En solcell måste klara två saker. Den ska fånga så mycket som möjligt av solljuset, och den ska hinna föra ut laddningarna som ljuset frigör innan de försvinner igen. Problemet är att de två kraven drar åt olika håll. Nu har forskare vid University of Oxford, tillsammans med kolleger vid Wuhanuniversitetet i Kina, visat att halvledaren vismutsulfid, Bi<sub>2</sub>S<sub>3</sub>, delvis tar sig runt det. Studien är publicerad i tidskriften <em>Nature</em>." },
+      { type: "h2", text: "En god absorbator är också en god sändare" },
+      { type: "p", html: "Redan 1860 visade den tyske fysikern Gustav Kirchhoff att en kropp som absorberar en viss sorts strålning bra också är bra på att sända ut samma strålning, vid samma temperatur. Det är därför en svart kropp, som absorberar allt ljus som träffar den, också är den bästa tänkbara strålaren." },
+      { type: "p", html: "Samma princip gäller i en halvledare. När en foton med tillräckligt stor energi absorberas lyfts en elektron över bandgapet, och kvar blir ett hål, en plats där en elektron saknas och som beter sig som en positiv laddning. I en solcell ska elektronen och hålet föras ut till var sin kontakt. Men de kan också mötas och återförenas, och då går energin förlorad, ofta som en ny foton. Den återföreningen kallas rekombination. Samma kvantmekaniska övergång som låter materialet absorbera ljuset låter det alltså också sända ut ljus. Ett material som absorberar starkt låter därför också elektroner och hål rekombinera snabbt." },
+      { type: "h2", text: "Direkt eller indirekt" },
+      { type: "p", html: "Halvledare brukar delas in i två sorter. I en halvledare med direkt bandgap, som galliumarsenid, kan elektronen ta sig över gapet med hjälp av bara en foton. Sådana material absorberar ljus mycket starkt, men elektroner och hål rekombinerar också snabbt." },
+      { type: "p", html: "I en halvledare med indirekt bandgap, som kisel, måste elektronen samtidigt ändra sin rörelsemängd, och det kan fotonen nästan inte bidra med. Rörelsemängden måste i stället utbytas med kristallens svängningar: en fonon tas upp eller sänds ut. Det gör övergångarna mycket ovanligare. Materialet absorberar ljus med energi strax över bandgapet svagt, men laddningarna lever längre. Hittills har man alltså fått välja: stark absorption eller långlivade laddningar." },
+      { type: "h2", text: "Två övergångar tätt intill varandra" },
+      { type: "p", html: "Vismutsulfid finns i naturen som mineralet vismutglans. Forskarna förångade materialet i vakuum så att det lade sig som tunna skikt, omkring 150&nbsp;nanometer tjocka, på plattor av kvarts. Skikten absorberar synligt ljus mycket starkt: redan efter en tiondels mikrometer har mer än 60&nbsp;procent av ljuset som tagit sig in i skiktet absorberats. Absorptionen börjar vid fotonenergin 1,4&nbsp;elektronvolt, i det nära infraröda, och det passar bra för en solcell." },
+      { type: "p", html: "Så stark absorption kan inte komma från en indirekt övergång. Ändå visade datorberäkningar i fysikern Marina Filips forskargrupp att den lägsta övergången i vismutsulfid är just indirekt. Förklaringen är att en direkt övergång ligger alldeles ovanför, mindre än 40&nbsp;millielektronvolt högre. Det är inte mycket mer än den typiska värmeenergin vid rumstemperatur, $k_\\mathrm{B} \\cdot T \\approx 25\\ \\mathrm{meV}$, där $k_\\mathrm{B}$ är Boltzmanns konstant och $T$ den absoluta temperaturen." },
+      { type: "p", html: "Det får en viktig följd. Ljuset absorberas genom den starka direkta övergången. Men eftersom energiskillnaden är så liten fördelar sig elektronerna och hålen sedan mellan de två tillstånden, och en stor del av dem befinner sig hela tiden i de något lägre tillstånden som hör till den indirekta övergången. Där kan de inte lika lätt rekombinera. Forskarna beskriver de lägre tillstånden som en tillfällig reservoar, och de kallar materialet pseudodirekt, varken helt direkt eller helt indirekt." },
+      { type: "h2", text: "Långsammare när det blir kallare" },
+      { type: "p", html: "För att pröva idén belyste forskarna skikten med laserpulser som bara varade 35&nbsp;femtosekunder. Med pulser av terahertzstrålning följde de sedan hur många fria laddningar som fanns kvar, från bråkdelar av en pikosekund efter ljusblixten och framåt. Mätningarna gjordes vid temperaturer från 4&nbsp;K, alltså −269&nbsp;°C, upp till rumstemperatur." },
+      { type: "p", html: "Vid rumstemperatur rekombinerade elektronerna och hålen i vismutsulfid långsammare än i galliumarsenid och i perovskiter, ett slags kristaller som används i nya solceller, trots att vismutsulfid absorberar ljus starkare än dem." },
+      { type: "p", html: "Det tydligaste tecknet kom när skikten kyldes. I vanliga halvledare går rekombinationen mellan elektroner och hål snabbare när materialet blir kallare. I vismutsulfid gick den i stället långsammare. Det stämmer med bilden av en reservoar: ju kallare det är, desto mindre värmeenergi finns det för att lyfta laddningarna upp till den direkta övergången, och desto fler stannar i de lägre tillstånden. När forskarna anpassade sin modell till mätningarna fick de energiskillnaden till omkring 38&nbsp;millielektronvolt, nästan exakt vad beräkningarna hade gett. Enligt modellen sänker reservoaren rekombinationens takt vid rumstemperatur med omkring 75&nbsp;procent, jämfört med en halvledare med bara en direkt övergång som absorberar lika bra. Rekombinationen går alltså ungefär fyra gånger så långsamt." },
+      { type: "quote", html: "Det som gör upptäckten särskilt spännande är att vi inte bara förbättrar en egenskap som halvledare redan har, utan hittar ett annat sätt för halvledare att bete sig.", cite: "Laura Herz, professor i fysik vid University of Oxford (i universitetets pressmeddelande, översatt från engelska)" },
+      { type: "h2", text: "Ingen solcell ännu" },
+      { type: "p", html: "Forskarna betonar att de har visat en fysikalisk mekanism, inte byggt en bättre solcell. I deras skikt försvinner de flesta laddningarna dessutom fortfarande inom omkring 100&nbsp;nanosekunder, men det beror på defekter i kristallerna, som fångar upp laddningarna. Upptäckten gäller den rekombination som sker direkt mellan elektroner och hål och som finns kvar även i ett felfritt material. Det är den som till slut sätter gränsen för hur bra en solcell kan bli." },
+      { type: "p", html: "Enligt forskarnas modell skulle laddningarna kunna leva upp till hundra gånger längre i ett material där energiskillnaden är omkring 100&nbsp;millielektronvolt, och priset blir då bara en liten förlust i spänning. De föreslår att man letar efter fler pseudodirekta halvledare i databaser över kända material. De nämner också skiktade material som volframdiselenid och indiumselenid, där energiskillnaden enligt modellen skulle kunna ge en omkring 88 respektive 81&nbsp;procent lägre takt för rekombinationen, och där energiskillnaden kanske går att justera. Långlivade laddningar är också värdefulla när solljus ska användas för att tillverka bränslen, där de kemiska reaktionerna behöver tid." },
+      { type: "fact", title: "Visste du?", items: [
+        "En fotons energi är $E = h \\cdot f = \\dfrac{h \\cdot c}{\\lambda}$. Fotonenergin 1,4&nbsp;eV motsvarar våglängden omkring 890&nbsp;nm, strax utanför det synliga området, och laserpulserna i försöket med fotonenergin 1,55&nbsp;eV har våglängden 800&nbsp;nm.",
+        "Växternas fotosyntes har sin egen lösning på samma problem. Den avstår från omkring 0,7&nbsp;eV av energin per laddning för att laddningarna ska leva ungefär en miljon gånger längre. I vismutsulfid kostar fördröjningen bara några hundradels elektronvolt.",
+        "De bästa solcellerna av perovskit omvandlar i dag omkring 28&nbsp;procent av solljusets energi till elektrisk energi."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-04-gaias-karta-over-vintergatan",
     date: "2026-12-04",
     title: "Gaias nya karta avslöjar 23 dolda svarta hål i Vintergatan",

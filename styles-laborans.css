@@ -4492,6 +4492,19 @@ body.laborans u .lab-term {
 .lab-ovning-tuppel-del .lab-ovning-del-etikett { white-space: nowrap; }
 .lab-ovning-tuppel-del .lab-ovning-input-wrap { flex: 1; min-width: 0; }
 .lab-ovning-tuppel-del .lab-ovning-answer-input { padding-right: 10px; }
+/* Krysset som tar bort ett tillagt par ligger UTANFÖR raden, till höger, så
+   att rutorna i varje rad är lika breda och står rakt under rutorna i första
+   raden (användarkrav 2026-12-04). Kolumnen lämnar plats för krysset när den
+   annars hade fyllt hela bredden (mobil). */
+.lab-ovning-delar:has(.lab-ovning-tuppel) { max-width: calc(100% - 42px); }
+.lab-ovning-tuppel { position: relative; }
+.lab-ovning-tuppel > .lab-ovning-falt-bort {
+    position: absolute;
+    left: calc(100% + 8px);
+    top: calc(50% + 4px);       /* mitt för rutorna, under radens streckade luft */
+    transform: translateY(-50%);
+    width: 32px;
+}
 .lab-ovning-falt-eller {
     font-family: var(--lab-font-sans);
     font-size: 13px;

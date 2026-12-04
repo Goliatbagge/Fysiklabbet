@@ -13292,7 +13292,7 @@
         var paneler = [], ritare = [];
 
         if (visa !== 'pendel') {
-            var W = 440, H = 172, YC = 92, AMP = 36, GX = 150, GX1 = 424, T = 1.6, SVEP = 2.2 * T, VILA = 0.9;
+            var W = 440, H = 172, YC = 92, AMP = 36, GX = 150, GX1 = 424, T = 1.6, SVEP = 2 * T;
             var vpx = (GX1 - 14 - GX) / SVEP, OM = 2 * Math.PI / T, tf = 0;
             var bas = saFaste(26, 96, 12) +
                 saLinje(14, YC, GX, YC, SA_GRA, 1, '5 4') +
@@ -13306,9 +13306,11 @@
                 text: 'Elongationen ' + '<em>y</em> följer en sinuskurva. En hel svängning tar periodtiden <em>T</em>, oavsett amplituden <em>A</em>.'
             });
             ritare.push(function (dt) {
-                tf += dt;
-                if (tf > SVEP + VILA) tf = 0;
-                var t = Math.min(tf, SVEP);
+                // Svepet är exakt två periodtider och loopen börjar om direkt,
+                // utan paus: vikten står då i samma läge som när svepet
+                // började, så bara grafen börjar om och rörelsen går obruten.
+                tf = (tf + dt) % SVEP;
+                var t = tf;
                 function yv(tt) { return AMP * Math.cos(OM * tt); }
                 var y = yv(t), wy = YC - y;
                 // fjäder: sicksack från taket till viktens överkant

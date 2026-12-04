@@ -1,5 +1,5 @@
-/* prefixtabell.js — knappen "Som i formelbladet" under prefixtabellen
-   (ma1c-1.9, infört 2026-12-04).
+/* prefixtabell.js — knapparna "Visa endast tiopotenser med prefix" och
+   "Som i formelbladet" under prefixtabellen (ma1c-1.9, infört 2026-12-04).
 
    Teorin visar prefixen som en STÅENDE tabell med en rad per tiopotens från
    10^12 till 10^-12, även de som saknar prefix (tomma rader, ljusare text).
@@ -11,7 +11,9 @@
         tabellen till sin plats i den liggande, en kolumn i taget, medan
         rutans höjd krymper (FLIP-animering).
 
-   Andra klicket gör samma sak baklänges. Tabellen känns igen på rubrikraden
+   Knappen "Visa endast tiopotenser med prefix" gör bara steg 1, så att
+   tabellen står kvar men utan de tomma raderna. Övergångarna tillbaka gör
+   samma steg baklänges. Tabellen känns igen på rubrikraden
    Beteckning | Namn | Tiopotens; md-filen innehåller en vanlig
    markdown-tabell och behöver ingen egen blocktyp. En rad vars Beteckning är
    tom räknas som en tiopotens utan prefix.
@@ -43,7 +45,7 @@
         '.pf-flyg { overflow: visible !important; }',
         '.pf-flyger { position: relative; z-index: 2; background: var(--lab-bg-panel, #fff);',
         '  box-shadow: 0 3px 10px rgba(18, 22, 20, 0.16); }',
-        '.pf-knapprad { margin: -4px 0 6px; }',
+        '.pf-knapprad { margin: -4px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }',
         '.pf-knapp { font-size: 0.85em; }',
         '@media (prefers-reduced-motion: reduce) { .pf-tom td, .pf-tom .pf-in { transition: none; } }'
     ].join('\n');
@@ -241,46 +243,63 @@
         };
         window.addEventListener('resize', function () { liggWrap.passa(); });
 
+        // Tre lägen: 'alla' (stående med en rad per tiopotens), 'prefix'
+        // (stående, bara raderna med prefix) och 'ligg' (formelbladet). Två
+        // knappar visar alltid de två lägen som INTE visas just nu.
+        var TEXT = {
+            alla: 'Visa alla tiopotenser',
+            prefix: 'Visa endast tiopotenser med prefix',
+            ligg: 'Som i formelbladet'
+        };
+        var VAL = {
+            alla: ['prefix', 'ligg'],
+            prefix: ['alla', 'ligg'],
+            ligg: ['prefix', 'alla']
+        };
         var knapprad = document.createElement('div');
         knapprad.className = 'pf-knapprad';
-        var knapp = document.createElement('button');
-        knapp.type = 'button';
-        knapp.className = 'lab-btn pf-knapp';
-        // Texten i ett eget spann: knappen är en flexbox, och när bionisk
-        // läsning delar orden i spann försvinner mellanrummen mellan dem.
-        var knapptext = document.createElement('span');
-        knapptext.textContent = 'Som i formelbladet';
-        knapp.appendChild(knapptext);
-        knapp.setAttribute('aria-pressed', 'false');
-        knapprad.appendChild(knapp);
+        var knappar = [0, 1].map(function () {
+            var k = document.createElement('button');
+            k.type = 'button';
+            k.className = 'lab-btn pf-knapp';
+            // Texten i ett eget spann: knappen är en flexbox, och när bionisk
+            // läsning delar orden i spann försvinner mellanrummen mellan dem.
+            k.appendChild(document.createElement('span'));
+            knapprad.appendChild(k);
+            return k;
+        });
         liggWrap.parentNode.insertBefore(knapprad, liggWrap.nextSibling);
 
-        var liggande = false, upptagen = false;
-        knapp.addEventListener('click', function () {
-            if (upptagen) return;
+        var lage = 'alla', upptagen = false;
+        function visaKnappar() {
+            VAL[lage].forEach(function (mal, i) {
+                knappar[i].firstChild.textContent = TEXT[mal];
+                knappar[i].setAttribute('data-mal', mal);
+                knappar[i].disabled = false;
+            });
+        }
+        visaKnappar();
+
+        // Varje övergång byggs av stegen krymp/väx (de tomma raderna) och
+        // vänd (stående <-> liggande), i den ordning som gör rörelsen begriplig.
+        function ga(mal) {
+            if (upptagen || mal === lage) return;
             upptagen = true;
-            knapp.disabled = true;
-            function klar(nu) {
-                liggande = nu;
-                knapptext.textContent = nu ? 'Visa alla tiopotenser' : 'Som i formelbladet';
-                knapp.setAttribute('aria-pressed', nu ? 'true' : 'false');
-                knapp.disabled = false;
-                upptagen = false;
-            }
+            knappar.forEach(function (k) { k.disabled = true; });
             var paus = medRorelse() ? PAUS : 0;
-            if (!liggande) {
-                krymp(tomma, function () {
-                    setTimeout(function () {
-                        vand(lodWrap, liggWrap, par, true, function () { klar(true); });
-                    }, paus);
-                });
-            } else {
-                vand(liggWrap, lodWrap, par, false, function () {
-                    setTimeout(function () {
-                        vax(tomma, function () { klar(false); });
-                    }, paus);
-                });
-            }
+            function klar() { lage = mal; upptagen = false; visaKnappar(); }
+            function sedan(f) { return function () { setTimeout(f, paus); }; }
+            var tillLigg = function (cb) { vand(lodWrap, liggWrap, par, true, cb); };
+            var franLigg = function (cb) { vand(liggWrap, lodWrap, par, false, cb); };
+            if (lage === 'alla' && mal === 'prefix') krymp(tomma, klar);
+            else if (lage === 'prefix' && mal === 'alla') vax(tomma, klar);
+            else if (lage === 'alla' && mal === 'ligg') krymp(tomma, sedan(function () { tillLigg(klar); }));
+            else if (lage === 'prefix' && mal === 'ligg') tillLigg(klar);
+            else if (lage === 'ligg' && mal === 'prefix') franLigg(klar);
+            else franLigg(sedan(function () { vax(tomma, klar); }));
+        }
+        knappar.forEach(function (k) {
+            k.addEventListener('click', function () { ga(k.getAttribute('data-mal')); });
         });
     }
 

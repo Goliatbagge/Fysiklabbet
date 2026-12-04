@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.3 Harmonisk svängning** (pushat 2026-12-04).
+  Tredje genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (T1wHNeGNRpo):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.3&block=genomgang-film`
+  Projektionen av en cirkelrörelse, y = A · sin(ω · t), hastigheten och
+  accelerationen, och ω = √(k/m) för en fjäderpendel. Miniatyren ligger i
+  `.shots/genomgang-video/fy2-2.3/yt/`. Kan nämnas som en kort rad under
+  "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 2.2 Fjäderenergi och kopplade fjädrar** (pushat
   2026-12-04). Andra genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad
   överst i avsnittet och på YouTube i spellistan Fysik nivå 2 (mtgSZ_lehrI):

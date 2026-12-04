@@ -1,0 +1,34 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-04) ===
+03:15:03  [idag] Dagens nyhet finns (förberedd i går).
+03:15:04  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-04) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:28:26  [idag] Artikeln för 5 december är klar och committad på grenen `nyhetsjobb` (ce3ae37c). Jag har inte pushat och inte skickat något mejl, så det tar skriptet hand om.
+03:28:26  [idag] 
+03:28:26  [idag] **Artikeln:** ”Halvledaren som fångar ljuset bra utan att tappa laddningarna lika fort” (id `2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna`, kategori Halvledarfysik). Den döljs till midnatt.
+03:28:26  [idag] - **Studien:** forskare i Oxford och Wuhan visar att halvledaren vismutsulfid absorberar ljus starkt, och enligt deras modell återförenas elektroner och hål ändå ungefär fyra gånger så långsamt som i en vanlig halvledare som absorberar lika bra. Ett bra solcellsmaterial håller normalt inte kvar laddningarna länge.
+03:28:26  [idag] - **Originalet:** Righetto m.fl., *Nature* 659, 76–82, öppet tillgänglig. Jag har läst hela texten, inklusive metoddelen.
+03:28:26  [idag] - **Ämnesområde:** artikeln den 4 december handlade om astronomi, så det blir inte samma område två dagar i rad.
+03:28:26  [idag] - **Bild:** ett foto av mineralet vismutglans (naturlig vismutsulfid) från Wikimedia Commons, med fri licens (CC BY-SA 4.0).
+03:28:26  [idag] - **Ordlistan:** två nya uppslag, rekombination och perovskit, och formen ”millielektronvolt” är tillagd under elektronvolt.
+03:28:26  [idag] 
+03:28:26  [idag] **Granskning:** både utgivaren och fysikgranskaren svarade först RÄTTA FÖRST. De invände bland annat att andelen ljus som absorberas i skiktet var något för högt räknad och att fononens roll var för förenklad. Efter rättelserna godkände båda den nya versionen. Utslagen är loggade i `granskningar.md`.
+03:28:26  [idag] 
+03:28:26  [idag] **Kontroller:** navigationen, ordlistan, formelkontrollen för nyheterna och kontrollen av hårt mellanslag mellan tal och enhet hittar inga fel i den nya artikeln. Språkkontrollen och mellanslagskontrollen visar fel i äldre artiklar, men dem har jag inte rört. Jag tittade också på förhandsvisningen i en skärmdump, och sidan visas som den ska.
+03:28:26  [idag] 
+03:28:26  [idag] **Kön:**
+03:28:26  [idag] - Stenklämningsstudien låg kvar som obesvarat uppslag, men den publicerades redan 8 november. Jag har tagit bort den ur `ko.md`.
+03:28:26  [idag] - Tre uppslag jag valde bort ligger nu i kön med förklaring: äggskalet (*Nature*) och supervulkanen Toba (*Science*) ligger bakom betalvägg, och fågellandningen (Proc. R. Soc. A) går inte att hämta utan webbläsare.
+03:28:26  [idag] 
+03:28:26  [idag] Bygget skrev om radsluten i en mängd andra filer, bland annat delningssidorna under `katalog/dela/` och `nyheter/dela/`. Innehållet är oförändrat, så jag har lämnat dem utanför committen och de ligger kvar som ändrade i arbetskatalogen.
+03:28:27  [idag] Claude avslutade med kod 0
+03:28:28  [idag] Kastar 690 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:28:35  [idag] Pushat till main.
+03:28:35  [idag] Artikel 2026-12-05 pushad: 2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna
+03:30:05  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna
+03:30:05  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-05).
+03:30:05  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:31:19  [idag] Mejlet är skickat till [ägaren] med morgondagens förhandsgranskning, och kvittofilen är skriven.
+03:31:20  [idag] Claude avslutade med kod 0
+03:31:20  [idag] Mejlet till ägaren är skickat.
+03:31:20  [idag] === Nyhetsjobb: slut ===

@@ -250,6 +250,16 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.1 Hookes lag** (pushat 2026-12-04). Första
+  genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (du07JHQW1AI):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.1&block=genomgang-film`
+  Hookes lag och fjäderkonstanten, jämviktsläge och elongation, den
+  resulterande kraften F_R = −k · y, amplitud och dämpning, samt var farten
+  och accelerationen är störst. Miniatyren ligger i
+  `.shots/genomgang-video/fy2-2.1/yt/`. Kan nämnas som en kort rad under
+  "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 1.9 Numerisk simulering av kaströrelse** (pushat
   2026-12-03). Nionde genomgångsfilmen i kapitel 1 i Fysik nivå 2, inbäddad
   överst i avsnittet och på YouTube i spellistan Fysik nivå 2 (GoQuMstCYW0):

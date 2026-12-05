@@ -2134,7 +2134,14 @@ button.lab-card-disabled { pointer-events: none; }
    Avsnittssida (avsnitt.html) — teorigenomgång
    =========================================================== */
 
+/* width: 100 % behövs: i avsnitt.html ligger artikeln i .lab-page, en
+   kolumn-flex, och med margin: auto blev den då lika bred som sitt bredaste
+   obrytbara innehåll (ett långt rubrikord, en tabell). På en 390 px skärm
+   blev sidan upp till 630 px bred. Med full bredd stannar artikeln inom
+   skärmen, tabellerna skrollar i sin egen ruta och rubriken krymps av
+   rubrik-passa.js. */
 .lab-article {
+    width: 100%;
     max-width: 760px;
     margin: 0 auto;
     padding: 40px 56px 80px;
@@ -5464,6 +5471,17 @@ body.lab-sim.bg-gray-950 .lab-header {
 }
 @media (max-width: 540px) {
     .lab-section-title { font-size: 34px; }
+}
+/* Ett långt ord i en stor rubrik ("Exponentialfunktioner") får aldrig göra
+   sidan bredare än skärmen. rubrik-passa.js krymper rubriken tills ordet
+   ryms; regeln här är reserven som bryter ordet om skriptet inte hunnit
+   köras eller minsta storleken inte räcker. Chrome på datorn avstavar inte
+   svenska, så hyphens: auto räcker inte ensamt. */
+.lab-section-title,
+.lab-article-title,
+.lab-course-intro-title,
+.lab-katalog-title {
+    overflow-wrap: break-word;
 }
 
 /* ── Menyknappen och menyarket på smal skärm ─────────────────────────────

@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.6 Resonans** (pushat 2026-12-05).
+  Sjätte genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (ZsQalUR2hgE):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.6&block=genomgang-film`
+  Fri och tvungen svängning, egenfrekvens, resonanskurvan, gungan,
+  vinglaset som spricker och originalfilmen av Tacoma Narrows-bron 1940.
+  Kan nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev.
+  Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 2.5 Plan matematisk pendel** (pushat 2026-12-05).
   Femte genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (iOXY_g7Acc4):

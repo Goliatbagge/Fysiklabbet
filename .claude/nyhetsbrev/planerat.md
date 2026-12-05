@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.8 Reflexion, transmission och superposition** (pushat 2026-12-05).
+  Åttonde genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (MBacQ2DzgBc):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.8&block=genomgang-film`
+  Reflexion mot fast och lös ände, transmission mellan ett tungt och ett lätt
+  rep, superposition av två pulser och brusreducerande hörlurar.
+  Kan nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev.
+  Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 2.7 Pulser, vågor och utbredningshastighet** (pushat 2026-12-05).
   Sjunde genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (edbTFxoD7V8):

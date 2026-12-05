@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Fri, 04 Dec 2026 02:27:08 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 01:56:05 GMT</lastBuildDate>
+    <item>
+      <title>Halvledaren som fångar ljuset bra utan att tappa laddningarna lika fort</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna</guid>
+      <pubDate>Sat, 05 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Halvledarfysik</category>
+      <description>Ett material som är bra på att absorbera ljus är också bra på att sända ut det, och i en solcell betyder det att laddningarna som ljuset frigör försvinner snabbt. Forskare i Oxford har visat att halvledaren vismutsulfid delvis tar sig runt den regeln. Den absorberar ljus starkt, men enligt forskarnas beräkningar är takten då elektronerna och hålen återförenas omkring 75 procent lägre än i ett material som absorberar lika bra på det vanliga sättet.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna.jpg" length="334452" type="image/jpeg"/>
+    </item>
     <item>
       <title>Gaias nya karta avslöjar 23 dolda svarta hål i Vintergatan</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-04-gaias-karta-over-vintergatan</link>
@@ -177,15 +186,6 @@
       <category>Optik</category>
       <description>Forskare vid INRS i Kanada har byggt ett system som mäter formen på föremål i tre dimensioner upp till 150 000 gånger per sekund, med vanliga lysdioder och en industrikamera. De har följt ett lönnfrö som börjar snurra, en öronpropp som studsar mot en fläkt och högtalarmembran som skälver tiotusentals gånger per sekund när de sänder ut ultraljud.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-16-randerna-som-ser-i-3d.jpg" length="257754" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>En vit dvärg med natrium i atmosfären är den första stjärna som skulle se grön ut</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-15-den-forsta-grona-stjarnan</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-15-den-forsta-grona-stjarnan</guid>
-      <pubDate>Sun, 15 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Astronomi</category>
-      <description>Astronomer vid University of Warwick har räknat ut vilken färg vita dvärgar skulle ha om man kunde se dem på nära håll. De flesta är vita, men en del är rosa, gula eller turkosa. En av dem, WD J1330+6435, skulle lysa blekt grön, och ingen stjärna har tidigare med goda skäl beskrivits som grön.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-15-den-forsta-grona-stjarnan.jpg" length="55978" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,42 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-05) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-05) ===
+03:20:02  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+03:20:02  [imorgon] === Nyhetsjobb: slut ===
+03:26:16  [idag] Artikeln till den 6 december är skriven, granskad och committad på grenen `nyhetsjobb` (127eba4a). Jag har inte pushat och inte mejlat, det sköter skriptet.
+03:26:16  [idag] 
+03:26:16  [idag] **Artikeln:** "Ljus har för första gången reflekterats i tiden i stället för mot en yta" (`2026-12-06-ljuset-som-studsar-i-tiden`, kategori Optik). Den bygger på Segal m.fl., Technion, publicerad i *Science* den 3 december 2026 (DOI 10.1126/science.aek6411). Forskarna ändrade brytningsindex i ett tunt skikt av kadmiumoxid med omkring 0,65 på ungefär en halv svängning av ett infrarött ljus med våglängden 4 µm. En del av ljuset vände då tillbaka samma väg som det kom. Artikeln går igenom de fem sätt de använde för att visa att det verkligen var tidsreflektion.
+03:26:16  [idag] - **Originalkällan:** science.org gav 403, så metod och resultat har jag läst i det öppna förtrycket arXiv:2605.15632. Enligt utgivaren är tidskriftsversionen omarbetad, bland annat står ordet "first" inte längre i abstractet. Siffrorna bekräftas ändå av Phys.org, som bygger på tidskriftsversionen.
+03:26:16  [idag] - **Området:** grannen den 5 december är halvledarfysik och den senaste optiknyheten kom den 16 november, så det krockar inte.
+03:26:16  [idag] - **Brevteasern:** proteindropparna rördes inte, eftersom de är frysta tills brevet den 6 december har gått ut.
+03:26:16  [idag] - **Bilden:** ett foto från Wikimedia Commons av insidan av en titan-safirlaser (Aksy88, CC BY-SA 4.0), beskuret och ljusare. Bildtexten säger att det är samma sorts laser som i försöket men inte forskargruppens egen uppställning.
+03:26:16  [idag] - **Ordlistan:** två nya begrepp, tidsreflektion och fotonisk tidskristall.
+03:26:16  [idag] 
+03:26:16  [idag] **Granskningen:** både utgivaren och fysikgranskaren gav först RÄTTA FÖRST. Jag rättade alla punkter:
+03:26:16  [idag] - datumet på Phys.org-artikeln
+03:26:16  [idag] - att våglängden behålls inne i materialet men blir kortare först när ljuset kommit ut i luften
+03:26:16  [idag] - vad som händer med den cirkulära polarisationen vid vanlig reflexion
+03:26:16  [idag] - listan över tidigare observationer, som nu skrivs som exempel
+03:26:16  [idag] - hur många femtosekunder en svängning tar för infrarött ljus
+03:26:16  [idag] - att formeln T = λ/c gäller i vakuum
+03:26:16  [idag] - tre formuleringar i de nya begreppen
+03:26:16  [idag] 
+03:26:16  [idag] Efter omgranskningen gav båda GODKÄND. Jag rättade också att källraden under citatet visade `<em>` bokstavligt på sidan, vilket syntes i skärmdumpen. Utgivarens valfria förslag att dela en tung mening har jag inte genomfört, eftersom varje ändring hade krävt en ny granskning.
+03:26:16  [idag] 
+03:26:16  [idag] **Kontrollerna:** `build-nyheter-og.js` är körd. `verify-navigation.js`, `verify-begrepp.js` och `verify-nyheter-matte.js` ger inga fel. `verify-sprak.js` och `verify-nbsp-enhet.js` ger fel, men inget i den nya artikeln eller de nya begreppen: språkfelen ligger i en äldre artikel, och mellanslagsfelen gäller fältet `readingTime` och äldre text.
+03:26:16  [idag] 
+03:26:16  [idag] **Committen** innehåller bara nyhetsfilerna: artikeln, bilden, delningssidan, `feed.xml`, `sitemap.xml`, begreppen med det genererade indexet samt `publicerat.md`, `ko.md` och `granskningar.md`. Bygget rörde också många andra filer (gamla delningssidor, `katalog/dela`, `i18n`). Där har bara radsluten ändrats, så de står kvar ocommittade i arbetskatalogen.
+03:26:16  [idag] 
+03:26:16  [idag] I `ko.md` har jag lagt till tre nya uppslag: proteinnanoporerna, de supersolida excitonkristallerna och klockorna med korrelerade kvanttick.
+03:26:17  [idag] Claude avslutade med kod 0
+03:26:17  [idag] Kastar 690 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:26:24  [idag] Pushat till main.
+03:26:24  [idag] Artikel 2026-12-06 pushad: 2026-12-06-ljuset-som-studsar-i-tiden
+03:27:54  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-06-ljuset-som-studsar-i-tiden
+03:27:54  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-06).
+03:27:54  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:28:57  [idag] Mejlet skickat till [ägaren] med granskningsutfallet och en kort sammanfattning av utgivarens rättningar, och kvittot skrivet till `mejl-kvitto.txt`.
+03:28:57  [idag] Claude avslutade med kod 0
+03:28:57  [idag] Mejlet till ägaren är skickat.
+03:28:57  [idag] === Nyhetsjobb: slut ===

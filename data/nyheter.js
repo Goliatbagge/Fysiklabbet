@@ -107,6 +107,60 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-06-ljuset-som-studsar-i-tiden",
+    date: "2026-12-06",
+    title: "Ljus har för första gången reflekterats i tiden i stället för mot en yta",
+    deck: "När ett material plötsligt ändrar sina egenskaper kan en del av en ljusvåg i det vända om och gå tillbaka samma väg, utan att träffa någon yta. Det kallas tidsreflektion och har hittills bara setts för vågor med låg frekvens. Nu har forskare vid Technion i Israel visat det för infrarött ljus, genom att ändra ett materials brytningsindex på kortare tid än en enda svängning hos ljusvågen.",
+    category: "Optik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-06-ljuset-som-studsar-i-tiden.jpg",
+    imageAlt: "Ett mörkt optiskt bord med ett rutnät av skruvhål, sett uppifrån. På bordet står speglar, linshållare och en kristallhållare i en lång rad, upplysta av ett grönt sken.",
+    imageCredit: "Foto: Aksy88 (CC BY-SA 4.0), via Wikimedia Commons, beskuren och ljusare. Insidan av en titan-safirlaser som ger femtosekundpulser, samma sorts laser som forskarna använde. Bilden visar inte forskargruppens egen uppställning.",
+    tags: ["optik", "tidsreflektion", "reflexion", "brytning", "brytningsindex", "frekvens", "våglängd", "polarisation", "femtosekundlaser", "fotoniska tidskristaller", "elektromagnetiska vågor"],
+    sources: [
+      { name: "Phys.org: ”Physicists observe the 'time reflection' of optical light for the first time in the lab” (4 december 2026)", url: "https://phys.org/news/2026-12-physicists-optical-lab.html" },
+      { name: "O. Segal m.fl., ”About Time: Observation of Time-Reflection at Optical Frequencies”, förtryck på arXiv:2605.15632 (maj 2026)", url: "https://arxiv.org/abs/2605.15632" }
+    ],
+    research: {
+      citation: "O. Segal, N. Konforty, O. Schiller, M. J. Tolchin, T. Yasniger, M. Birk, A. Palatnik, S. Saha, P. Sidorenko, J.-P. Maria, Y. Plotnik och M. Segev, ”About time: Observation of time reflection at optical frequencies”, Science (publicerad 3 december 2026), DOI 10.1126/science.aek6411. Granskad. Förtrycket arXiv:2605.15632 är öppet tillgängligt.",
+      url: "https://doi.org/10.1126/science.aek6411"
+    },
+    larare: {
+      moment: [
+        { label: "Reflexion, transmission och superposition", href: "katalog.html?id=fy2-2.8" },
+        { label: "Vattenvågor och brytningslagen", href: "katalog.html?id=fy2-2.13" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" }
+      ],
+      fragor: [
+        "Ljuset i försöket har våglängden 4&nbsp;µm i vakuum. Beräkna frekvensen och periodtiden. Stämmer periodtiden med forskarnas 13&nbsp;femtosekunder?",
+        "Vid vanlig brytning mot en yta behåller ljuset sin frekvens men får en ny våglängd. Vid en tidsgräns är det tvärtom. Använd $v = f \\cdot \\lambda$ och $v = \\dfrac{c}{n}$ för att förklara varför frekvensen ökar när brytningsindex minskar.",
+        "Hur långt hinner ljuset i vakuum på 8&nbsp;femtosekunder? Jämför med tjockleken hos ett hårstrå, som är omkring 0,07&nbsp;mm."
+      ]
+    },
+    body: [
+      { type: "p", html: "När ljus träffar en glasruta studsar en del av det tillbaka. Det sker vid en gräns i rummet, där ljuset går från luft till glas. Men en gräns kan också ligga i tiden: hela materialet som ljuset färdas i ändrar sina egenskaper på en gång. Då kan en del av ljusvågen vända om och gå tillbaka samma väg som den kom. Det kallas tidsreflektion. Fysiker vid Technion i Haifa i Israel har nu för första gången sett det med ljus vid optiska frekvenser. Studien, som gjorts tillsammans med forskare vid Pennsylvania State University och Argonne National Laboratory i USA, är publicerad i tidskriften <em>Science</em>." },
+      { type: "h2", text: "Våglängden behålls, frekvensen ändras" },
+      { type: "p", html: "Vid en vanlig gräns i rummet behåller ljuset sin frekvens. När ljus går från luft in i glas sjunker farten, och eftersom $v = f \\cdot \\lambda$ blir våglängden kortare. Vid en gräns i tiden är det tvärtom. Hela materialet ändras samtidigt, så vågens mönster i rummet, alltså våglängden, behålls. I stället ändras frekvensen. Ljusets fart i materialet är $v = \\dfrac{c}{n}$, där $n$ är brytningsindex. Blir $n$ mindre går ljuset fortare, och med samma våglängd betyder det högre frekvens." },
+      { type: "p", html: "Vågen delar sig då i två. Den ena fortsätter framåt med ny frekvens, och det kallas tidsbrytning. Den andra går bakåt, också med ny frekvens. Det är tidsreflektionen. Den bakåtgående vågen är en sorts spegelvänd kopia i tiden, och forskarna jämför den med en film som spelas baklänges. Det betyder inte att ljuset färdas bakåt i tiden. Vågen rör sig bakåt i rummet medan tiden går framåt som vanligt." },
+      { type: "h2", text: "Snabbare än en svängning" },
+      { type: "p", html: "Idén föreslogs redan på 1950-talet. Tidsbrytning är lätt att få till och har setts många gånger, också med ljus. Tidsreflektion kräver mycket mer. Ändringen av brytningsindex måste vara stor, i storleksordningen 1, och den måste ske på kortare tid än en svängning hos vågen. Går ändringen långsammare hinner vågen anpassa sig gradvis, och den reflekterade vågen blir snabbt svagare ju långsammare ändringen är. Därför har tidsreflektion hittills bara setts för vågor med låg frekvens, bland annat vattenvågor, ljudvågor, mikrovågor och materievågor hos kalla atomer. För synligt ljus varar en svängning bara ett par femtosekunder, alltså miljarddelar av en miljondels sekund, och för infrarött ljus några till några tiotal femtosekunder, och de vanliga sätten att ändra ett materials brytningsindex är antingen för svaga eller för långsamma." },
+      { type: "p", html: "Forskarna använde ett 3&nbsp;µm tunt skikt av kadmiumoxid med en liten tillsats av indium, på en platta av safir. Materialet leder ström men släpper igenom ljus. Kring våglängden 4,3&nbsp;µm är det epsilon-nära-noll, och där kan dess brytningsindex ändras ovanligt mycket. Ljuset som skulle reflekteras var infrarött, med våglängden 4&nbsp;µm, och en svängning tog 13&nbsp;femtosekunder." },
+      { type: "p", html: "För att ändra materialet sköt forskarna in en mycket kort och kraftig puls av nära infrarött ljus, med våglängden 0,8&nbsp;µm, från en titan-safirlaser. Pulsen trycktes ihop i en gasfylld ihålig fiber till bara 8&nbsp;femtosekunder. I materialet lyfte den elektroner upp till ledningsbandet, och de fria elektronerna sänkte brytningsindex för det infraröda ljuset med omkring 0,65. Ändringen skedde ungefär på en halv svängning av den infraröda vågen. Sedan låg brytningsindex kvar på det nya värdet i flera pikosekunder, tills elektronerna fallit tillbaka." },
+      { type: "h2", text: "Fem sätt att känna igen ekot" },
+      { type: "p", html: "Det reflekterade ljuset var svagt, ungefär en tiondel av det inkommande. För att visa att det verkligen var en tidsreflektion och inte en vanlig reflexion mot skiktets ytor gjorde forskarna fem prov." },
+      { type: "p", html: "Ljuset sändes in snett mot skiktet. En vanlig reflexion studsar då ut åt andra hållet, med samma vinkel som infallsvinkeln, men tidsreflektionen gick rakt tillbaka längs den inkommande strålen, och det var bara där detektorn mätte. Forskarna använde också cirkulärpolariserat ljus, där det elektriska fältet roterar runt strålens riktning. Vid en vanlig reflexion blir högercirkulärt ljus vänstercirkulärt och tvärtom, men den tidsreflekterade vågen behöll sin polarisation. Signalen fanns dessutom bara när det infraröda ljuset befann sig i skiktet just medan brytningsindex ändrades. Kom ljuset före eller efter, när brytningsindex inte ändrades, fanns ingen tidsreflektion." },
+      { type: "p", html: "I det fjärde provet gjorde forskarna den korta pulsen längre, från 8 till 40&nbsp;femtosekunder. Tidsreflektionen blev då exponentiellt svagare, precis som teorin säger. Till sist mätte de frekvensen. Eftersom brytningsindex minskade borde det reflekterade ljuset ha högre frekvens, och därmed kortare våglängd när det kommit ut i luften. Ett filter som släppte igenom våglängder kring 3,25&nbsp;µm tog bort mer än 97&nbsp;procent av det inkommande ljuset men bara ungefär hälften av tidsreflektionen. Det reflekterade ljuset hade alltså fått högre frekvens." },
+      { type: "quote", html: "Sammantaget visar de fem egenskaper hos tidsreflektionen som vi prövat i vårt experiment att vi har observerat tidsreflektion och dess egenskaper vid optiska frekvenser.", cite: "Forskarna i artikeln i Science, enligt Phys.org (översatt från engelska)" },
+      { type: "h2", text: "Nästa steg: ljus som ändras i takt" },
+      { type: "p", html: "Målet är att ändra brytningsindex upp och ned många gånger i rad, i snabb takt. Då uppstår en fotonisk tidskristall, där ljuset reflekteras och bryts gång på gång och vågorna samverkar. I en sådan kristall kan ljus av vissa slag förstärkas och hämta energi från själva ändringen. Hittills har det bara visats med radiovågor och mikrovågor. Det kräver att brytningsindex också går tillbaka lika snabbt, och i kadmiumoxiden går återgången för långsamt. Forskarna föreslår ett material där pulsen bara flyttar elektroner inom ledningsbandet, så att både ökningen och minskningen sker inom en svängning. De hoppas att tekniken med tiden kan ge nya sätt att förstärka ljus, ändra dess frekvens och skapa ljuskällor som inte bygger på atomernas energinivåer." },
+      { type: "fact", title: "Visste du?", items: [
+        "En femtosekund är 10<sup>−15</sup>&nbsp;s. På 8&nbsp;femtosekunder hinner ljuset i vakuum bara 2,4&nbsp;µm, ungefär en trettiondel av ett hårstrås tjocklek.",
+        "Periodtiden för en ljusvåg i vakuum är $T = \\dfrac{1}{f} = \\dfrac{\\lambda}{c}$. För ljus med våglängden 4&nbsp;µm i vakuum blir det $T \\approx 13\\ \\mathrm{fs}$, och frekvensen är omkring 75&nbsp;terahertz.",
+        "Lasern i försöket gav tusen pulser i sekunden, alltså en puls varje millisekund. Brytningsindex hinner gå tillbaka på några pikosekunder, så materialet är återställt långt innan nästa puls kommer."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna",
     date: "2026-12-05",
     title: "Halvledaren som fångar ljuset bra utan att tappa laddningarna lika fort",

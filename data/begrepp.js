@@ -63,6 +63,30 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'tidsreflektion',
+    term: 'Tidsreflektion',
+    former: ['tidsreflektion', 'tidsreflektionen', 'tidsreflektioner', 'tidsreflektionerna', 'tidsreflekterad', 'tidsreflekterade', 'tidsreflekterat'],
+    kort: 'En reflexion som sker när hela materialet en våg färdas i ändras plötsligt, i stället för vid en yta. En del av vågen vänder och går tillbaka samma väg, med en ny frekvens.',
+    relaterade: ['fotonisk-tidskristall', 'brytningsindex', 'epsilon-nara-noll'],
+    body: [
+      { type: 'p', html: 'Vanlig reflexion sker vid en gräns i rummet. Ljus som går från luft mot en glasruta möter en yta där materialet byts, och en del av ljuset studsar tillbaka. Tänk dig i stället att du står mitt i en sjö när hela vattnet på ett ögonblick blir djupare, överallt samtidigt. Gränsen ligger då inte på någon plats utan vid en viss tidpunkt. Även en sådan gräns i tiden kan få en våg att dela sig: en del fortsätter framåt och en del vänder och går tillbaka. Den bakåtgående delen kallas tidsreflektion, och den framåtgående kallas tidsbrytning.' },
+      { type: 'p', html: 'Vid en gräns i rummet behåller vågen sin frekvens, och det är våglängden som ändras. Vid en gräns i tiden är det tvärtom. Eftersom hela materialet ändras på en gång behåller vågen sitt mönster i rummet, alltså sin våglängd, och då måste frekvensen ändras i stället. Går vågen fortare efter ändringen får den högre frekvens. Den reflekterade vågen är som en kopia av den inkommande vågen som spelas baklänges: den går tillbaka exakt samma väg som den kom.' },
+      { type: 'p', html: 'Tidsreflektion är svår att få till. Materialet måste ändras mycket och snabbare än vågen hinner svänga en gång. Ändras det långsamt hinner vågen anpassa sig och fortsätter bara framåt. Därför sågs fenomenet först för vågor med låg frekvens, som vattenvågor, ljudvågor och mikrovågor. För ljus varar en svängning bara några till några tiotal femtosekunder, alltså miljarddelar av en miljondels sekund, och det krävs extremt korta laserpulser för att ändra ett material så snabbt.' }
+    ]
+  },
+  {
+    id: 'fotonisk-tidskristall',
+    term: 'Fotonisk tidskristall',
+    former: ['fotonisk tidskristall', 'fotoniska tidskristallen', 'fotoniska tidskristaller', 'fotoniska tidskristallerna'],
+    kort: 'Ett material vars brytningsindex, som avgör ljusets fart i materialet, ändras upp och ned i snabb takt. Ljuset reflekteras då gång på gång i tiden, och vissa vågor kan förstärkas.',
+    relaterade: ['tidsreflektion', 'fotonisk-kristall', 'tidskristall'],
+    body: [
+      { type: 'p', html: 'En vanlig kristall är ett mönster som upprepar sig i rummet, som rutorna på ett schackbräde. I en fotonisk kristall upprepar sig materialets brytningsindex i rummet, och ljus som passerar reflekteras vid varje skikt. Reflexerna kan förstärka eller släcka varandra, och därför reflekterar en sådan kristall vissa färger nästan helt och släpper igenom andra. Det är samma fysik som ger fjärilsvingar och såpbubblor deras skimrande färger.' },
+      { type: 'p', html: 'En fotonisk tidskristall är samma idé, men med tiden i stället för rummet. Hela materialet ändrar sitt brytningsindex fram och tillbaka i jämn takt, ungefär lika snabbt som ljusvågen själv svänger. Varje ändring ger en tidsreflektion och en tidsbrytning, och de många vågorna samverkar. För vissa vågor blir följden att ljuset växer i styrka och hämtar energi från själva ändringen av materialet.' },
+      { type: 'p', html: 'Fotoniska tidskristaller har byggts för radiovågor och mikrovågor, där svängningarna är långsamma nog för elektronik. För synligt och infrarött ljus måste brytningsindex ändras på några femtosekunder, och det är ännu inte gjort. Lyckas det hoppas forskarna på nya sorters ljusförstärkare och ljuskällor. Begreppet ska inte blandas ihop med tidskristaller i kvantfysiken, som är materia som börjar ticka i en egen rytm av sig själv.' }
+    ]
+  },
+  {
     id: 'formaltning',
     term: 'Förmältning',
     former: ['förmältning', 'förmältningen', 'förmältningsskikt', 'förmältningsskiktet', 'ytsmältning', 'ytsmältningen'],

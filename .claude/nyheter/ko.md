@@ -15,6 +15,15 @@ Format per post:
 - **Proteindroppar driver mikropartiklar utan motor (Princeton, Sorkin och Wingreen)** **[BREVTEASER]** (nominerad 2026-11-29 när gravitationsteasern löstes in 2026-11-30: droppar av protein som knuffar mikroskopiska partiklar framåt utan någon motor, upp till 0,1 mm/s, lätt att sammanfatta; PRX är öppen, läs fulltexten före publicering) — biofysik/mjuk materia, teori och simuleringar; upp till 0,1 mm/s. Phys. Rev. X 16, 041056 (2026-11-25), DOI 10.1103/PhysRevX.16.041056, öppen (PRX). Källa (Physics Magazine): https://physics.aps.org/articles/v19/s157
   (tillagd 2026-11-27)
 
+- **Rekordlånga proteinnanoporer håller molekyler kvar längre (Oxford)** — biofysik/mätteknik. Originalet ej kontrollerat. Källa (Phys.org 2026-12-05): https://phys.org/news/2026-12-length-nanopores-molecules-longer.html
+  (tillagd 2026-12-05)
+
+- **Supersolida kristaller av starkt växelverkande excitoner** — kvantfysik/kondenserad materia; OBS halvledarfysik 2026-12-05. Originalet ej kontrollerat. Källa (Phys.org 2026-12-05): https://phys.org/news/2026-12-physicists-supersolid-crystals-strongly-interacting.html
+  (tillagd 2026-12-05)
+
+- **Korrelerade kvanttick ger säkrare klockor (Physics 19, 164)** — kvantfysik/tidmätning. Originalet ej kontrollerat. Källa: https://link.aps.org/doi/10.1103/Physics.19.164
+  (tillagd 2026-12-05)
+
 - **Äggskalet är starkt utifrån men lätt att bryta inifrån (Stoddard, Princeton, och Ling Li, Penn/Virginia Tech)** — mekanik/biomaterial, emuägg; de koniska kristallerna på skalets insida fungerar som skåror och membranet fördelar spänningen. Nature (2 december 2026), DOI 10.1038/s41586-026-11323-8. BETALVÄGG, inget förtryck hittat 2026-12-04 (bara abstractet läsbart), valdes därför bort. Källa (Phys.org 2026-12-03): https://phys.org/news/2026-12-code-eggshells-breakability.html
   (tillagd 2026-12-04)
 

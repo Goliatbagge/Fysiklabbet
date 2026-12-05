@@ -349,12 +349,18 @@ global.window = {};
 require(process.env.OVNINGAR_FIL ? path.resolve(process.env.OVNINGAR_FIL) : path.join(ROOT, 'data', 'ovningar.js'));
 for (const [id, list] of Object.entries(window.OVNINGAR || {})) {
     if (!Array.isArray(list) || !want(id)) continue;
-    list.forEach((u, ui) => {
-        const where = `övningar ${id} uppgift ${ui + 1}`;
-        // Flervalsalternativen hoppas över: felsvaren är avsiktligt fel.
-        const text = [u.solution, u.question].filter(x => typeof x === 'string').join('\n');
-        for (const m of mathSpans(text)) checked += checkMath(m, id, where, errors);
-        checkFacit(u, where);
+    list.forEach((u0, ui) => {
+        // Programvarianter (Matematik nivå 1a, data/program-1a.js): varje
+        // variant räknas om för sig. En variant ärver det den inte anger.
+        const varianter = [[null, u0]].concat(Object.entries((u0 && u0.varianter) || {})
+            .map(([p, v]) => [p, Object.assign({}, u0, v)]));
+        for (const [prog, u] of varianter) {
+            const where = `övningar ${id} uppgift ${ui + 1}` + (prog ? ` {${prog}}` : '');
+            // Flervalsalternativen hoppas över: felsvaren är avsiktligt fel.
+            const text = [u.solution, u.question].filter(x => typeof x === 'string').join('\n');
+            for (const m of mathSpans(text)) checked += checkMath(m, id, where, errors);
+            checkFacit(u, where);
+        }
     });
 }
 

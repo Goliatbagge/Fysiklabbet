@@ -1,0 +1,340 @@
+# Matematik nivå 1a: arbetsplan
+
+Startad 2026-12-05. Den här filen är styrdokumentet för hela bygget och ska
+gå att ta upp i en ny session utan förkunskaper. **Läs den först, arbeta på
+nästa ej avklarade etapp, och bocka av i statustabellen sist i filen när en
+etapp är klar** (med datum och commit).
+
+Underlag i samma mapp:
+- `amnesplan.md`: Skolverkets centrala innehåll för nivå 1a, med koder
+  (P1–P5, A1–A7, S1–S2, D1–D2, L1–L4) som används nedan.
+- `np-analys.md`: analys av alla tolv frisläppta NP i Ma 1a (vt12–vt17,
+  vt22) och jämförelse med 1b/1c. **Läs avsnitt 5 (rekommendationer) före
+  varje etapp som skriver övningar.**
+
+## 1. Grundbeslut
+
+- **Kurskod `ma1a`**, kursnamn `Matematik nivå 1a`, i ämnet Matematik i
+  `data/katalog.js`. Id:n `ma1a-<kap>.<avsnitt>`, filer
+  `data/teori/ma1a-*.md`, övningar och exit tickets under samma id.
+- **Egen kurs, inte härledd.** Till skillnad från 1b (härledd ur 1c) har 1a
+  egna genomgångar: nivån är lägre, sammanhangen yrkesnära och nästan
+  varje exempel ska finnas i tolv programvarianter. Ett avsnitt delas med
+  1c/1b via alias bara när det saknar tillämpningar och passar nivån
+  rakt av (i dag: `ma1c-1.11` Hur du slår på din räknare). Mekanismen blir
+  en `MA1A_ALIAS`-karta (`ma1a-id → källid`, källan får vara både ma1c och
+  ma1b), samma regler som för 1b: redigera aldrig ett delat avsnitt "för 1a".
+- **Nivån ligger under 1c.** Grund ska vara klarbar för en elev på ett
+  yrkesprogram (ett eller två steg, tydlig fråga). Mellan och Avancerad
+  kalibreras mot C- och A-uppgifterna i NP Ma 1a, som är i vardagsdräkt,
+  inte abstrakta. Minst 7 + 7 + 7 övningar per avsnitt som vanligt.
+- **Gy25-planen styr innehållet, NP styr nivån och uppgiftstyperna.** NP
+  (Gy11) har varken trigonometri eller vektorer, men Gy25-planen nämner dem
+  under P1. De tas med i en konkret, yrkesnära form (takvinkel, lutning,
+  krafter och komposanter), utan 1c:s abstraktion.
+- Alla husets regler gäller fullt ut: pennlösning till varje exempel,
+  hjälpmedelsmarkering, `::: sammanfattning` sist, `Svar:` efter varje
+  deluppgift, typografi, verifierare. Engelska och norska görs inte
+  (pausat/avslutat).
+
+## 2. Programvarianter (det nya)
+
+Varje **tillämpningsuppgift** (exempel i genomgångarna och övningar med ett
+sammanhang) finns i en variant per yrkesprogram. Eleven väljer sitt program
+en gång och ser sedan sitt programs variant överallt i kursen.
+
+| id | Program | Inriktning i uppgifterna |
+|---|---|---|
+| `barn` | Barn- och fritidsprogrammet | pedagogik, fritid och stöd |
+| `bygg` | Bygg- och anläggningsprogrammet | byggande, renovering och anläggning |
+| `el` | El- och energiprogrammet | el, energi, automation och data |
+| `fordon` | Fordons- och transportprogrammet | fordon, service och transporter |
+| `frisor` | Frisör- och stylistprogrammet | hår, styling och skönhetsyrken |
+| `handel` | Försäljnings- och serviceprogrammet | handel, service och kundkontakt |
+| `hotell` | Hotell- och turismprogrammet | hotell, turism och värdskap |
+| `industri` | Industritekniska programmet | produktion, maskiner och teknik |
+| `natur` | Naturbruksprogrammet | djur, växter, skog, mark och naturturism |
+| `restaurang` | Restaurang- och livsmedelsprogrammet | mat, servering, bageri och konditori |
+| `vvs` | VVS- och fastighetsprogrammet | VVS, fastighet och tekniska system |
+| `vard` | Vård- och omsorgsprogrammet | vård, omsorg och människonära arbete |
+
+### Regler för varianterna
+
+1. **Samma matematik, samma svårighet.** Varianterna av en uppgift prövar
+   samma sak i samma antal steg, med samma nivå och hjälpmedelsmarkering.
+   Talen får skilja sig så att de blir realistiska i yrket (hårfärg i ml,
+   betong i m³), men lösningens uppställning är densamma.
+2. **Realistiskt och korrekt i yrket.** Priser, mått, doseringar och
+   arbetsmoment ska stämma med verkligheten (kontrollera mot källor vid
+   tvekan; vård- och eluppgifter får aldrig lära ut något farligt).
+3. **Jämställda personer** enligt projektets regel (50/50 kön, blandade
+   namn), och inga stereotyper om vem som arbetar i vilket yrke.
+4. **Rena räknefärdigheter får ingen variant** (förenkla ett uttryck, lös
+   en ekvation utan sammanhang, en ren tallinje). Exit tickets får inga
+   varianter: de förhör begreppen.
+5. **En neutral grundvariant** (vardag/privatekonomi) visas innan eleven
+   valt program, och för den som väljer "Inget program".
+
+### Teknik (byggs i etapp 1)
+
+- `data/program-1a.js`: listan ovan (id, namn, inriktning, kort namn).
+- **Programväljaren**: en rad överst i 1a-kursens vyer ("Uppgifterna visas
+  för: Bygg- och anläggningsprogrammet ▾") och en liten växel vid varje
+  uppgift som har varianter. Valet sparas i `localStorage`
+  (`ma1aProgram`) och kan sättas med `?program=bygg` i adressen, så att en
+  lärare kan dela länkar till sin klass. Gäller katalog, avsnitt,
+  presentationsläge, sammanfattningar och övningsblad.
+- **Teorin (md):** inuti `::: exempel` ett block per program:
+  ```
+  ::: exempel "Exempel 2 — Rabatt i flera steg"
+  hjälpmedel: räknare
+  ::: variant standard
+  **frågestam …**
+  ::: handskrift
+  typ: ma1a-rabatt
+  :::
+  ::: textlosning
+  …
+  :::
+  :::
+  ::: variant bygg
+  …
+  :::
+  :::
+  ```
+  Rubriken är gemensam och ska vara programneutral. Renderarna visar
+  bara den valda varianten; presentationsläget likaså.
+- **Pennlösningen** är EN parametriserad layoutfunktion per exempel
+  (`layoutMa1aRabatt(cfg, F)`), som får variantens texter och tal via
+  `cfg` (`::: handskrift` med `typ:` + `variant:`). Bara rubrikord,
+  enheter och tal skiljer sig mellan varianterna, så tolv pennscener blir
+  en funktion och tolv datarader.
+- **Övningar:** ett nytt fält `varianter` i `data/ovningar.js`:
+  ```js
+  { level: 2, hjalpmedel: 'räknare', id: …,
+    question: `…grundvariant…`, answer: {…}, solution: `…`,
+    varianter: {
+      bygg: { question: `…`, answer: {…}, solution: `…` },
+      … } }
+  ```
+  Toppnivåns fält är grundvarianten. En variant ärver allt den inte själv
+  anger (till exempel `choices` och `correct` vid flerval om bara stammen
+  byts).
+- **Verifierare:** ny `verify-varianter.js` (alla tolv program finns, samma
+  nivå och hjälpmedel, inga tomma fält, inga dubbletter av grundvarianten).
+  `verify-rakning`, `verify-svar`, `verify-ovningar-flerval`,
+  `verify-hjalpmedel`, `verify-handskrift`, `verify-brak` och
+  `verify-sprak` utvidgas så att de granskar varje variant.
+- **Kursen är dold tills den lanseras:** ett `dold: true` på kursen gör att
+  den saknas i Ämne-menyn, startsidan, sökrutan, sitemapen och
+  sammanfattningssidan men går att öppna med direktlänken
+  (`katalog.html?id=ma1a`) för granskning.
+
+### Så blev tekniken (etapp 1, 2026-12-05)
+
+Läs detta före varje innehållsetapp; det går före beskrivningen ovan där
+de skiljer sig.
+
+- **`data/program-1a.js`** (`window.MA1A_PROGRAM`) har programlistan, läser
+  valet (`?program=` vinner och sparas, annars `localStorage.ma1aProgram`,
+  annars `standard`) och väljer varianten EN gång när sidan läses in:
+  `tillampaTeori(TEORI)` filtrerar `::: variant`-blocken i alla `ma1a-*`,
+  `tillampaOvningar(OVNINGAR)` slår ihop grundvarianten med vald variant.
+  **Ett programbyte laddar om sidan** (enklast och säkert mot cacharna i
+  katalog.html och presentationsläget). Anropas i `katalog.html` direkt
+  efter aliasslingan och i `avsnitt.html`.
+- **Växlarna fylls av en MutationObserver i program-1a.js:** varje vald
+  variant får en tom `<span class="ma1a-variantval">` först i frågestammen
+  (i övningarna först i `question`), och kursvyn i katalog.html har
+  `<div class="ma1a-programrad">`. Ingen renderare behöver anropa något.
+  CSS:en injiceras av filen; växeln döljs i pennlösningens helskärmsklon.
+- **Pennscenerna bor i `data/ma1a-penna.js`** (inte i handskrift.js),
+  registrerade med `HANDSKRIFT.registrera` och byggda med
+  `HANDSKRIFT.verktyg`. Varje scen har en tabell `{ standard: {…}, bygg:
+  {…}, … }` och hämtar raden med `variant(tabell, cfg)`. Filen laddas efter
+  handskrift.js i katalog.html och avsnitt.html. Referens:
+  `ma1a-procentokning` (ma1a-4.3 exempel 1).
+- **Generera variantexemplen med ett skript** (scratchpad) ur en tabell,
+  så att md-textlösningen och pennscenens tabell får samma tal. Skriv
+  skriptet med Write, inte i en bash-heredoc (bakstrecken försvinner).
+- **Övningarnas `id`-fält behövs inte:** Slumpa uppgifters id räknas fram ur
+  avsnitt, nivå och plats (data/uppgiftsbank.js).
+- **Verifierare:** `verify-varianter.js` (ny), `verify-handskrift.js`
+  granskar varje `variant:` för sig (`typ {program}`), `verify-rakning.js`
+  räknar om varje övningsvariant, `verify-exittickets.js` kräver bara exit
+  tickets för de avsnitt i en dold kurs som har en md-fil. verify-brak,
+  verify-sprak och verify-matte-radbrytning läser råtexten och ser därmed
+  alla varianter utan ändring. `verify-ovningar-flerval` räknar bara
+  grundvarianten (varianterna ärver choices/correct; verify-varianter
+  kontrollerar varianter som byter dem).
+- **Webbläsarverifierarna mot en egen server:** arbeta i en egen worktree
+  och starta `python .claude/dev-server.py 8001` där;
+  `PORT=8001 node .claude/verify-sammanfattning.js ma1a-…`.
+  verify-formelklipp har porten hårdkodad (8000).
+- **Kvar till lanseringen (etapp 16), utöver listan där:** `avsnitt.html`
+  slår upp i KATALOG_FLAT och visar därför inte dolda kurser ("Avsnittet
+  hittades inte") förrän `dold` tas bort. `data/uppgiftsbank.js`
+  (Slumpa uppgifter) måste köra `MA1A_PROGRAM.valjOvning` eller välja
+  grundvarianten, och övningsbladens byggskript måste välja variant.
+  `courseCode`/`KURSKOD` behöver `ma1a` i data/sok.js,
+  data/build-nyheter-og.js och verify-sitemap.js (KATALOG_RE).
+
+## 3. Kursens upplägg
+
+Åtta kapitel, cirka 55 avsnitt. Ordningen följer läroboksbilden i stora
+drag (tal → mätning → algebra → procent → ekonomi → funktioner → geometri →
+sannolikhet och statistik), men är anpassad: procent och privatekonomi är
+NP:s största område och får två egna kapitel, och mätning/enheter (P4–P5)
+får ett eget kapitel tidigt eftersom yrkesanknytningen är tydligast där.
+Kapitelnamnen och avsnittsindelningen kan justeras i varje etapp, men
+**ändra här först och sedan i koden**.
+
+Inom parentes: täckta punkter ur ämnesplanen. (V) = avsnittet har
+tillämpningsexempel med programvarianter.
+
+### Kapitel 1: Tal och beräkningar
+- 1.1 Positionssystemet och tal i decimalform (V)
+- 1.2 Negativa tal och prioriteringsregler
+- 1.3 Avrundning, överslag och rimlighet (P2) (V)
+- 1.4 Bråk i vardag och arbete (V)
+- 1.5 Förhållande och blandningar (P1) (V) — 1:4, recept, betong, färg, hårfärg, saft
+- 1.6 Potenser och tiopotenser
+- 1.7 Prefix och stora och små tal (V)
+- 1.8 Hur du slår på din räknare (D2) — alias `ma1c-1.11`
+- 1.S Sammanfattning
+
+### Kapitel 2: Mätning och enheter
+- 2.1 Längd, massa och tid (P4) (V)
+- 2.2 Area- och volymenheter, liter och kubikmeter (P4) (V)
+- 2.3 Sammansatta enheter: hastighet, jämförpris, förbrukning (V)
+- 2.4 Mäta, mätverktyg och mätosäkerhet (P4, P2) (V)
+- 2.5 Tumregler, tabeller, manualer och mallar (P5) (V)
+- 2.6 Mått och tal genom historien (L4)
+- 2.S Sammanfattning
+
+### Kapitel 3: Formler och ekvationer
+- 3.1 Formler i arbetslivet: sätta in värden (P3, A1) (V)
+- 3.2 Teckna och förenkla uttryck (A1)
+- 3.3 Parenteser och faktorisering (A1)
+- 3.4 Ekvationslösningens grunder (A5)
+- 3.5 Ekvationer med parenteser och variabler i båda led (A5)
+- 3.6 Problemlösning med ekvationer (L2) (V)
+- 3.7 Lösa ut en variabel ur en formel (P3) (V)
+- 3.8 Mönster och generella samband (L1) (V)
+- 3.S Sammanfattning
+
+### Kapitel 4: Procent
+- 4.1 Procent: delen, det hela och andelen (P1) (V)
+- 4.2 Promille, ppm och procentenheter (V)
+- 4.3 Förändringsfaktor (A7) (V)
+- 4.4 Moms, rabatt och påslag (V)
+- 4.5 Förändringar i flera steg och tillbaka till ursprunget (V)
+- 4.6 Index och KPI (P1) (V)
+- 4.S Sammanfattning
+
+### Kapitel 5: Privatekonomi
+- 5.1 Lön, skatt och budget (L2) (V)
+- 5.2 Sparande och ränta på ränta (V)
+- 5.3 Lån, ränta och amortering (V)
+- 5.4 Ränta och amortering i kalkylprogram (D1, D2) (V)
+- 5.5 Avbetalning, sms-lån och effektiv ränta (L2: kritisk granskning) (V)
+- 5.S Sammanfattning
+
+### Kapitel 6: Funktioner och modeller
+- 6.1 Koordinatsystem och att tolka grafer (V)
+- 6.2 Vad är en funktion? Ord, formel, tabell och graf (A2) (V)
+- 6.3 Funktionsvärden och grafisk lösning av *f*(*x*) = *a* (A3) (V)
+- 6.4 Proportionalitet (P1) (V)
+- 6.5 Linjära funktioner: fast och rörlig kostnad (A4, L3) (V)
+- 6.6 Exponentialfunktioner (A6, A7) (V)
+- 6.7 Linjär eller exponentiell modell? (L3, L2: hållbar utveckling) (V)
+- 6.S Sammanfattning
+
+### Kapitel 7: Geometri
+- 7.1 Omkrets och area (V)
+- 7.2 Volym och begränsningsarea (V)
+- 7.3 Vinklar (P1) (V)
+- 7.4 Skala och likformighet (P1) (V)
+- 7.5 Pythagoras sats (P1) (V)
+- 7.6 Trigonometri i rätvinkliga trianglar (P1) (V) — lutning, takvinkel, ramp
+- 7.7 Vektorer i arbetslivet (P1) (V) — krafter, dragning, komposanter
+- 7.S Sammanfattning
+
+### Kapitel 8: Sannolikhet och statistik
+- 8.1 Sannolikhet och utfallsrum (V)
+- 8.2 Träddiagram, beroende och oberoende händelser (S1) (V)
+- 8.3 Komplementhändelse, spel och risk (S1) (V)
+- 8.4 Tolka och granska tabeller och diagram (L2) (V) — med lägesmått
+- 8.5 Undersökningar: urval, felkällor, felmarginal och signifikans (S2) (V)
+- 8.6 Korrelation och kausalitet (S2) (V)
+- 8.S Sammanfattning
+
+**Täckningskontroll:** P1 (1.5, 4.1, 4.6, 6.4, 7.3–7.7), P2 (1.3, 2.4),
+P3 (3.1, 3.7), P4 (2.1–2.4), P5 (2.5), A1 (3.1–3.3), A2 (6.2), A3 (6.3),
+A4 (6.5), A5 (3.4–3.5), A6 (6.6), A7 (4.3, 6.6), S1 (8.2–8.3), S2
+(8.5–8.6), D1 (5.4), D2 (1.8, 5.4), L1 (3.8), L2 (3.6, 5.1, 5.5, 6.7,
+8.4), L3 (6.5, 6.7), L4 (2.6). Alla punkter täckta.
+
+## 4. Etapper
+
+En etapp är lagom för en session. Varje etapp slutar med verifierare,
+skärmdumpsgranskning, commit och push till main (kursen är dold, så inget
+syns för besökarna förrän lanseringen).
+
+| Etapp | Innehåll |
+|---|---|
+| 0 | Förarbete: ämnesplan, NP-analys, denna plan. |
+| 1 | **Infrastruktur.** Kursen `ma1a` i katalogen (dold), `MA1A_ALIAS`, `data/program-1a.js`, programväljaren i `katalog.html`/`avsnitt.html`/presentationsläget, `::: variant` i renderarna och `data/teori/build.js`, `varianter` i övningsvyn, parametriserade pennscener, `verify-varianter.js` och utvidgning av de andra verifierarna. Testas med ett litet provavsnitt. |
+| 2 | **Pilotavsnitt 4.3 Förändringsfaktor**, helt färdigt: teori, 3 exempel varav 2 med tolv varianter och pennscen, 21 övningar (tillämpningarna med varianter), exit tickets, sammanfattning. **Användaren granskar upplägget innan resten byggs.** Mät hur mycket en sådan etapp kostar och justera etappstorleken nedan. |
+| 3 | Kapitel 4 Procent (resten av avsnitten) + 4.S |
+| 4 | Kapitel 5 Privatekonomi |
+| 5 | Kapitel 1 Tal och beräkningar (del 1: 1.1–1.4) |
+| 6 | Kapitel 1 (del 2: 1.5–1.S) |
+| 7 | Kapitel 2 Mätning och enheter |
+| 8 | Kapitel 3 Formler och ekvationer (del 1: 3.1–3.4) |
+| 9 | Kapitel 3 (del 2: 3.5–3.S) |
+| 10 | Kapitel 6 Funktioner och modeller (del 1: 6.1–6.4) |
+| 11 | Kapitel 6 (del 2: 6.5–6.S) |
+| 12 | Kapitel 7 Geometri (del 1: 7.1–7.4) |
+| 13 | Kapitel 7 (del 2: 7.5–7.S) |
+| 14 | Kapitel 8 Sannolikhet och statistik |
+| 15 | **NP Ma 1a VT 2022** digitaliserat i `data/np/` med pennlösningar (sedan ht16 och vt17 i egna etapper vid behov). |
+| 16 | **Lansering:** ta bort `dold`, Ämne-menyn på alla sidor, nivåknapp på startsidan, sökrutan, sitemap och delningssidor (`KURSKOD` i `data/build-nyheter-og.js`), sammanfattningar.html, övningsblad, Slumpa uppgifter, repetitionspaket, välkomstmejlet (pausa automationen i EmailOctopus), UPDATES-rad och CLAUDE.md-avsnitt om 1a och programvarianterna. |
+
+Procent och privatekonomi kommer först efter piloten eftersom de är NP:s
+största områden och där programvarianterna gör mest nytta. Ordningen
+kapitel 1–3 därefter går att byta om användaren vill.
+
+### Arbetsgång i varje innehållsetapp
+
+1. Läs denna plan, `np-analys.md` (avsnitt 5) och motsvarande 1c-avsnitt
+   som inspiration (kopiera inte nivån rakt av).
+2. Skriv md-filerna, `node data/teori/build.js`.
+3. Pennscenerna (parametriserade för variantexemplen),
+   `node .claude/verify-handskrift.js`.
+4. Övningarna (7 + 7 + 7, flervalen blandade, `hjalpmedel`, `id`,
+   varianter för tillämpningarna) och exit tickets.
+5. Verifierare: `verify-varianter`, `verify-rakning`, `verify-svar`,
+   `verify-ovningar-flerval`, `verify-exittickets`, `verify-hjalpmedel`,
+   `verify-brak`, `verify-matte-radbrytning`, `verify-sprak <filer>`,
+   `verify-figur-bounds`, `verify-sammanfattning`, `verify-formelklipp`.
+6. Skärmdumpsgranskning på 1290×730 och 390 px, minst två program.
+7. Uppdatera statustabellen nedan, committa och pusha till main.
+
+## 5. Beslut (användaren godkände förslagen 2026-12-05)
+
+1. En neutral grundvariant visas tills eleven valt program; eleven
+   tvingas inte välja först.
+2. Talen får skilja sig mellan programmen, men uträkningen är densamma.
+3. Kursen ligger dold (bara direktlänk) tills hela kursen är klar.
+4. Piloten görs i procent (4.3 Förändringsfaktor), sedan resten av
+   kapitel 4 och kapitel 5, därefter kapitel 1–3 och 6–8.
+
+## 6. Status
+
+| Etapp | Status | Datum | Commit / kommentar |
+|---|---|---|---|
+| 0 | Klar | 2026-12-05 | ämnesplan, NP-analys, plan |
+| 1 | Klar | 2026-12-05 | infrastruktur + provavsnitt ma1a-4.3 (exempel 1 i 13 varianter, 2 övningar varav 1 med varianter, 2 exit tickets) |
+| 2 | Ej påbörjad | | Fortsätt i ma1a-4.3: provavsnittet från etapp 1 byggs ut (fler exempel, 7 + 7 + 7 övningar, minst 3 exit tickets) |
+| 3–16 | Ej påbörjade | | |

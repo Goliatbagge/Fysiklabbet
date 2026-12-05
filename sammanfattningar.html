@@ -363,12 +363,13 @@ body.laborans { overflow: hidden; }
     'use strict';
     const TEORI = window.TEORI || {};
     const KF = window.KATALOG_FLAT || [];
-    const ALIAS = Object.assign({}, window.MA1B_ALIAS, window.MA2B_ALIAS, window.MA3B_ALIAS, window.FY1_ALIAS);
+    const ALIAS = Object.assign({}, window.MA1B_ALIAS, window.MA2B_ALIAS, window.MA3B_ALIAS, window.FY1_ALIAS, window.MA1A_ALIAS);
 
     // Samma kurskoder som courseCode() i katalog.html.
     const KURSKOD = {
         'Fysik nivå 1': 'fy1',
         'Fysik nivå 2': 'fy2',
+        'Matematik nivå 1a': 'ma1a',
         'Matematik nivå 1b': 'ma1b',
         'Matematik nivå 1c': 'ma1c',
         'Matematik nivå 2b': 'ma2b',

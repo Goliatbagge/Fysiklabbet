@@ -249259,6 +249259,179 @@ Störningen motverkar alltså sig själv: ökad fusion leder till förändringar
 **Svar:** Den hydrostatiska jämvikten är självreglerande: varje ändring i fusionstakten motverkas av att kärnan utvidgar sig eller dras ihop. Därför håller stjärnan en jämn fusionstakt och lyser stabilt så länge bränslet räcker.`,
         },
     ],
+    // Matematik nivå 1a — PROVAVSNITT från etapp 1 (programvarianter, se
+    // .claude/ma1a/PLAN.md). Fylls på till 7 + 7 + 7 i etapp 2.
+    'ma1a-4.3': [
+        // ── Nivå 1 (Grund) ───────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken förändringsfaktor motsvarar en minskning med 30 %?`,
+            choices: [
+                `1,30`,
+                `0,70`,
+                `0,30`,
+                `0,97`,
+            ],
+            correct: 1,
+            solution: `Dra minskningen från 100 %:
+
+$$ 100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70 $$
+
+0,30 är bara minskningen själv, och 1,30 hör till en ökning med 30 %.
+
+**Svar:** 0,70`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En tv kostar 8 000 kr. Priset sänks med 15 %. Vad kostar tv:n efter sänkningen? Lös med förändringsfaktor.`,
+            answer: { value: 6800, unit: 'kr' },
+            solution: `Förändringsfaktorn är $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$:
+
+$$ \\text{nya värdet} = 0{,}85 \\cdot 8\\,000\\ \\mathrm{kr} = 6\\,800\\ \\mathrm{kr} $$
+
+Svaret är mindre än 8 000 kr, som det ska vara när värdet minskar.
+
+**Svar:** 6 800 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola har 2 500 kr i månaden till frukt. Budgeten minskar med 20 %. Hur mycket pengar finns det till frukt varje månad efter minskningen? Lös med förändringsfaktor.`,
+                    answer: { value: 2000, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$:
+
+$$ \\text{nya värdet} = 0{,}80 \\cdot 2\\,500\\ \\mathrm{kr} = 2\\,000\\ \\mathrm{kr} $$
+
+Svaret är mindre än 2 500 kr, som det ska vara när värdet minskar.
+
+**Svar:** 2 000 kr`,
+                },
+                bygg: {
+                    question: `En borrmaskin kostar 2 400 kr. Byggfirman får 25 % rabatt. Vad betalar firman för borrmaskinen? Lös med förändringsfaktor.`,
+                    answer: { value: 1800, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 25\\ \\% = 75\\ \\% = 0{,}75$:
+
+$$ \\text{nya värdet} = 0{,}75 \\cdot 2\\,400\\ \\mathrm{kr} = 1\\,800\\ \\mathrm{kr} $$
+
+Svaret är mindre än 2 400 kr, som det ska vara när värdet minskar.
+
+**Svar:** 1 800 kr`,
+                },
+                el: {
+                    question: `En laddbox till en elbil kostar 12 000 kr. Priset sänks med 10 %. Vad kostar laddboxen efter sänkningen? Lös med förändringsfaktor.`,
+                    answer: { value: 10800, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 10\\ \\% = 90\\ \\% = 0{,}90$:
+
+$$ \\text{nya värdet} = 0{,}90 \\cdot 12\\,000\\ \\mathrm{kr} = 10\\,800\\ \\mathrm{kr} $$
+
+Svaret är mindre än 12 000 kr, som det ska vara när värdet minskar.
+
+**Svar:** 10 800 kr`,
+                },
+                fordon: {
+                    question: `Ett set vinterdäck kostar 6 000 kr. Verkstaden sänker priset med 15 %. Vad kostar däcken efter sänkningen? Lös med förändringsfaktor.`,
+                    answer: { value: 5100, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$:
+
+$$ \\text{nya värdet} = 0{,}85 \\cdot 6\\,000\\ \\mathrm{kr} = 5\\,100\\ \\mathrm{kr} $$
+
+Svaret är mindre än 6 000 kr, som det ska vara när värdet minskar.
+
+**Svar:** 5 100 kr`,
+                },
+                frisor: {
+                    question: `En hårtork för salongsbruk kostar 1 500 kr. Priset sänks med 20 %. Vad kostar hårtorken efter sänkningen? Lös med förändringsfaktor.`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$:
+
+$$ \\text{nya värdet} = 0{,}80 \\cdot 1\\,500\\ \\mathrm{kr} = 1\\,200\\ \\mathrm{kr} $$
+
+Svaret är mindre än 1 500 kr, som det ska vara när värdet minskar.
+
+**Svar:** 1 200 kr`,
+                },
+                handel: {
+                    question: `Ett par jeans kostar 900 kr. På rean sänks priset med 30 %. Vad kostar jeansen på rean? Lös med förändringsfaktor.`,
+                    answer: { value: 630, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$:
+
+$$ \\text{nya värdet} = 0{,}70 \\cdot 900\\ \\mathrm{kr} = 630\\ \\mathrm{kr} $$
+
+Svaret är mindre än 900 kr, som det ska vara när värdet minskar.
+
+**Svar:** 630 kr`,
+                },
+                hotell: {
+                    question: `Ett hotellrum kostar 1 600 kr per natt. Under lågsäsongen är priset 25 % lägre. Vad kostar rummet per natt under lågsäsongen? Lös med förändringsfaktor.`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 25\\ \\% = 75\\ \\% = 0{,}75$:
+
+$$ \\text{nya värdet} = 0{,}75 \\cdot 1\\,600\\ \\mathrm{kr} = 1\\,200\\ \\mathrm{kr} $$
+
+Svaret är mindre än 1 600 kr, som det ska vara när värdet minskar.
+
+**Svar:** 1 200 kr`,
+                },
+                industri: {
+                    question: `En fräsmaskin använder 50 kWh el per skift. Efter en service minskar förbrukningen med 12 %. Hur mycket el använder maskinen per skift efter servicen? Lös med förändringsfaktor.`,
+                    answer: { value: 44, unit: 'kWh' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 12\\ \\% = 88\\ \\% = 0{,}88$:
+
+$$ \\text{nya värdet} = 0{,}88 \\cdot 50\\ \\mathrm{kWh} = 44\\ \\mathrm{kWh} $$
+
+Svaret är mindre än 50 kWh, som det ska vara när värdet minskar.
+
+**Svar:** 44 kWh`,
+                },
+                natur: {
+                    question: `En traktor förbrukar 20 liter diesel per dag. Med ett sparsammare körsätt minskar förbrukningen med 15 %. Hur mycket diesel förbrukar traktorn per dag då? Lös med förändringsfaktor.`,
+                    answer: { value: 17, unit: 'liter' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$:
+
+$$ \\text{nya värdet} = 0{,}85 \\cdot 20\\ \\text{liter} = 17\\ \\text{liter} $$
+
+Svaret är mindre än 20 liter, som det ska vara när värdet minskar.
+
+**Svar:** 17 liter`,
+                },
+                restaurang: {
+                    question: `En restaurang slänger 40 kg mat i veckan. Köket minskar svinnet med 25 %. Hur mycket mat slänger restaurangen i veckan efter minskningen? Lös med förändringsfaktor.`,
+                    answer: { value: 30, unit: 'kg' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 25\\ \\% = 75\\ \\% = 0{,}75$:
+
+$$ \\text{nya värdet} = 0{,}75 \\cdot 40\\ \\mathrm{kg} = 30\\ \\mathrm{kg} $$
+
+Svaret är mindre än 40 kg, som det ska vara när värdet minskar.
+
+**Svar:** 30 kg`,
+                },
+                vvs: {
+                    question: `Ett hus använder 18 000 kWh per år till uppvärmning. Efter en tilläggsisolering minskar energin med 20 %. Hur mycket energi går åt till uppvärmning per år efter isoleringen? Lös med förändringsfaktor.`,
+                    answer: { value: 14400, unit: 'kWh' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$:
+
+$$ \\text{nya värdet} = 0{,}80 \\cdot 18\\,000\\ \\mathrm{kWh} = 14\\,400\\ \\mathrm{kWh} $$
+
+Svaret är mindre än 18 000 kWh, som det ska vara när värdet minskar.
+
+**Svar:** 14 400 kWh`,
+                },
+                vard: {
+                    question: `Ett äldreboende använder 1 200 par engångshandskar i veckan. Förbrukningen minskar med 10 %. Hur många par handskar används i veckan efter minskningen? Lös med förändringsfaktor.`,
+                    answer: { value: 1080, unit: 'par' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 10\\ \\% = 90\\ \\% = 0{,}90$:
+
+$$ \\text{nya värdet} = 0{,}90 \\cdot 1\\,200\\ \\text{par} = 1\\,080\\ \\text{par} $$
+
+Svaret är mindre än 1 200 par, som det ska vara när värdet minskar.
+
+**Svar:** 1 080 par`,
+                },
+            },
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

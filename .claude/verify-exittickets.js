@@ -34,13 +34,17 @@ for (const subj of Object.values(WK.KATALOG)) {
                    : courseName === 'Matematik fortsättning nivå 1b' ? 'ma3b'
                    : courseName === 'Matematik fortsättning nivå 1c' ? 'ma3c'
                    : courseName === 'Matematik fortsättning nivå 2' ? 'ma4'
-                   : courseName === 'Matematik specialisering' ? 'maspec' : 'fy1';
+                   : courseName === 'Matematik specialisering' ? 'maspec'
+                   : courseName === 'Matematik nivå 1a' ? 'ma1a' : 'fy1';
         for (const ch of Object.values(course.chapters || {})) {
             // Sammanfattningsavsnitt (num 'K.S') har repetitionsspel och
             // enhetskollavsnitt (num 'K.E') har enhetskollsquiz i stället
             // för exit tickets — kräv ingen täckning för dem.
             for (const s of ch.sections || []) {
                 const n = String(s.num);
+                // En dold kurs under uppbyggnad (Matematik nivå 1a) kräver
+                // exit tickets bara för de avsnitt som redan har en genomgång.
+                if (course.dold && !fs.existsSync(require('path').join(__dirname, '..', 'data', 'teori', code + '-' + s.num + '.md'))) continue;
                 if (!n.endsWith('.S') && !n.endsWith('.E') && !n.endsWith('.A')) sections.push(code + '-' + s.num);
             }
         }
@@ -51,7 +55,7 @@ for (const subj of Object.values(WK.KATALOG)) {
 // aliasade avsnitt (WK.MA1B_ALIAS/WK.MA2B_ALIAS, b-id → c-id) täcks av
 // c-posten och ska INTE ha någon egen post i exittickets.js.
 // Kraftmomentet i Fysik nivå 1 delas på samma sätt med nivå 2 (WK.FY1_ALIAS).
-const ALIAS = { ...(WK.MA1B_ALIAS || {}), ...(WK.MA2B_ALIAS || {}), ...(WK.MA3B_ALIAS || {}), ...(WK.FY1_ALIAS || {}) };
+const ALIAS = { ...(WK.MA1B_ALIAS || {}), ...(WK.MA2B_ALIAS || {}), ...(WK.MA3B_ALIAS || {}), ...(WK.FY1_ALIAS || {}), ...(WK.MA1A_ALIAS || {}) };
 for (const id of sections) {
     const cid = ALIAS[id] || id;
     if (!ET[cid] || !Array.isArray(ET[cid]) || ET[cid].length === 0) {

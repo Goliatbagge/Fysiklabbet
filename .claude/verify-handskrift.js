@@ -248,6 +248,9 @@ function pennaFiler() {
     ut.push(...fs.readdirSync(dir).filter(n => n.endsWith('-penna.js')).sort()
       .map(n => path.join(dir, n)));
   }
+  /* Matematik nivå 1a: parametriserade scener med programvarianter */
+  const ma1a = path.join(ROOT, 'data', 'ma1a-penna.js');
+  if (fs.existsSync(ma1a)) ut.push(ma1a);
   const ovDir = path.join(ROOT, 'data', 'ovningar-penna');
   if (fs.existsSync(ovDir)) {
     ut.push(...fs.readdirSync(ovDir).filter(n => n.endsWith('.js')).sort()
@@ -257,6 +260,7 @@ function pennaFiler() {
 }
 
 /* ---------- vilka scener används i teorin? ---------- */
+const SCENVARIANTER = new Map();   /* typ → Set av variant-id (ma1a) */
 function scenerITeorin() {
   const dir = path.join(ROOT, 'data', 'teori');
   const ut = new Map();
@@ -267,6 +271,13 @@ function scenerITeorin() {
     while ((m = re.exec(txt))) {
       const typ = (m[1].match(/^\s*typ:\s*(\S+)\s*$/m) || [])[1];
       if (typ) ut.set(typ, (ut.get(typ) || []).concat(f));
+      /* programvarianter (Matematik nivå 1a): samma scen granskas en gång
+       * per variant, eftersom talen och orden skiljer sig */
+      const vari = (m[1].match(/^\s*variant:\s*(\S+)\s*$/m) || [])[1];
+      if (typ && vari) {
+        if (!SCENVARIANTER.has(typ)) SCENVARIANTER.set(typ, new Set());
+        SCENVARIANTER.get(typ).add(vari);
+      }
     }
   }
   return ut;
@@ -601,9 +612,15 @@ for (const typ of valda) {
   const gammal = TIDIGARE_GRANSKADE.has(typ);
   /* scener med två ekvationsredovisningslägen (ekvval) granskas i BÅDA:
    * "Båda led" (standard) och "Väggen" (cfg.vagg) — strecken skiljer sig */
-  const r0 = granska(HK, typ);
-  const varianter = [[typ, r0]];
-  if (r0.ekvval) varianter.push([typ + ' [väggen]', granska(HK, typ, { vagg: true })]);
+  const varianter = [];
+  const progVar = SCENVARIANTER.has(typ) ? [...SCENVARIANTER.get(typ)] : [null];
+  for (const pv of progVar) {
+    const bas = pv ? { variant: pv } : undefined;
+    const namn0 = pv ? typ + ' {' + pv + '}' : typ;
+    const r0 = granska(HK, typ, bas);
+    varianter.push([namn0, r0]);
+    if (r0.ekvval) varianter.push([namn0 + ' [väggen]', granska(HK, typ, Object.assign({ vagg: true }, bas))]);
+  }
   for (const [namn, r] of varianter) {
     if (r.fel.length && gammal) {
       gamlaTot++;

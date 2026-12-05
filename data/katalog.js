@@ -1197,6 +1197,173 @@ window.FY1_ALIAS = {};
   }
 })();
 
+// ═══════════════════════════════════════════════════════════════════════
+// Matematik nivå 1a — EGEN kurs för yrkesprogrammen, DOLD under uppbyggnad
+// (påbörjad 2026-12-05). Styrdokument: .claude/ma1a/PLAN.md.
+//
+// Till skillnad från 1b är 1a INTE härledd: genomgångarna är egna
+// (data/teori/ma1a-*.md), eftersom nivån är lägre och nästan varje
+// tillämpningsuppgift finns i en variant per yrkesprogram (se
+// data/program-1a.js). Ett avsnitt delas med 1c bara när det passar rakt
+// av; då står { fran: 'ma1c-1.11' } i listan och aliaset hamnar i
+// window.MA1A_ALIAS (ma1a-id → källid). Redigera aldrig ett delat avsnitt
+// "för 1a".
+//
+// `dold: true` håller kursen utanför KATALOG_FLAT (sökrutan, sitemapen,
+// sammanfattningssidan); den nås bara med katalog.html?id=ma1a.
+// Lansering: etapp 16 i planen.
+// ═══════════════════════════════════════════════════════════════════════
+window.MA1A_ALIAS = {};
+(function () {
+  const A = (num, title, description, keywords, extra) =>
+    Object.assign({ num, title, description, href: null, icon: null, keywords }, extra || {});
+  const KAPITEL = [
+    { namn: 'Tal och beräkningar',
+      intro: 'Talen och räknesätten som allt annat bygger på: decimaltal, negativa tal, bråk, förhållanden och tiopotenser. Du lär dig också att avrunda, göra överslag och avgöra om ett svar är rimligt.',
+      avsnitt: [
+        A('1.1', 'Positionssystemet och tal i decimalform', 'Siffrornas värde efter sin plats, tal i decimalform och att räkna med dem i vardag och arbete.', ['tal','decimaltal','decimalform','positionssystemet','tiondel','hundradel','tusendel','storleksordning']),
+        A('1.2', 'Negativa tal och prioriteringsregler', 'Räkna med negativa tal och i rätt ordning: parenteser, potenser, multiplikation och division före addition och subtraktion.', ['negativa tal','minus','tallinje','prioriteringsregler','räkneordning','parenteser']),
+        A('1.3', 'Avrundning, överslag och rimlighet', 'Avrunda till lagom noggrannhet, räkna överslag i huvudet och bedöm om ett svar är rimligt.', ['avrundning','överslag','rimlighet','uppskatta','noggrannhet','huvudräkning']),
+        A('1.4', 'Bråk i vardag och arbete', 'Bråk som del av en helhet, förlänga och förkorta, och räkna med bråk i recept, mått och arbetstid.', ['bråk','täljare','nämnare','förlänga','förkorta','del av','blandad form']),
+        A('1.5', 'Förhållande och blandningar', 'Förhållanden som 1:4 i recept, betong, färg och hårfärg, och hur man skalar upp en blandning.', ['förhållande','blandning','blandningsförhållande','proportion','recept','späda','koncentration']),
+        A('1.6', 'Potenser och tiopotenser', 'Upprepad multiplikation skriven som potens, och tiopotenser för stora och små tal.', ['potens','exponent','bas','tiopotens','kvadrat','kubik']),
+        A('1.7', 'Prefix och stora och små tal', 'Kilo, mega, milli och mikro: prefix och grundpotensform för tal som är mycket stora eller mycket små.', ['prefix','kilo','mega','giga','milli','mikro','grundpotensform','stora tal','små tal']),
+        { fran: 'ma1c-1.11' },
+        A('1.S', 'Sammanfattning', 'Kapitlets begrepp och metoder i kort form inför provet.', ['sammanfattning','repetition','prov','tal','bråk','förhållande','potenser','prefix']),
+      ] },
+    { namn: 'Mätning och enheter',
+      intro: 'Att mäta och räkna med mått är vardag i nästan alla yrken. Kapitlet tar upp längd, massa, tid, area och volym, sammansatta enheter som km/h och kr/kg, mätosäkerhet och hur man använder tabeller, manualer och tumregler.',
+      avsnitt: [
+        A('2.1', 'Längd, massa och tid', 'Enheter för längd, massa och tid och hur man byter mellan dem.', ['enheter','längd','massa','tid','meter','kilogram','gram','omvandla enheter','byta enhet']),
+        A('2.2', 'Area- och volymenheter, liter och kubikmeter', 'Kvadratmeter, kubikmeter och liter, och varför man multiplicerar med 100 och 1 000 när man byter enhet.', ['area','volym','enheter','kvadratmeter','kubikmeter','liter','deciliter','omvandla enheter']),
+        A('2.3', 'Sammansatta enheter: hastighet, jämförpris, förbrukning', 'Enheter som km/h, kr/kg och liter per mil, och hur man räknar med dem.', ['sammansatta enheter','hastighet','jämförpris','förbrukning','kr/kg','km/h','liter per mil','pris per enhet']),
+        A('2.4', 'Mäta, mätverktyg och mätosäkerhet', 'Att mäta med rätt verktyg, läsa av en skala och ta hänsyn till att varje mätning har en osäkerhet.', ['mäta','mätverktyg','skjutmått','tumstock','mätosäkerhet','noggrannhet','avläsning','felkällor']),
+        A('2.5', 'Tumregler, tabeller, manualer och mallar', 'Använda tumregler, tabeller och manualer i arbetet, och avgöra när en tumregel räcker.', ['tumregel','tabell','manual','mall','avläsa tabell','dosering','instruktion']),
+        A('2.6', 'Mått och tal genom historien', 'Aln, tum och famn: hur mått och talsystem har vuxit fram i olika kulturer, och varför vi i dag har SI-systemet.', ['historia','mått','aln','tum','famn','talsystem','si-systemet','romerska siffror']),
+        A('2.S', 'Sammanfattning', 'Kapitlets enheter, omvandlingar och metoder i kort form inför provet.', ['sammanfattning','repetition','prov','enheter','omvandla enheter','mätosäkerhet']),
+      ] },
+    { namn: 'Formler och ekvationer',
+      intro: 'Formler finns överallt i arbetslivet: för lön, materialåtgång, dosering och värme. Här lär du dig att sätta in värden i en formel, teckna och förenkla uttryck, lösa ekvationer och använda dem för att lösa problem.',
+      avsnitt: [
+        A('3.1', 'Formler i arbetslivet: sätta in värden', 'Att sätta in värden i en formel och räkna ut det man söker, med formler från olika yrken.', ['formel','formler','sätta in värden','insättning','variabel','uttryck']),
+        A('3.2', 'Teckna och förenkla uttryck', 'Skriva en situation som ett uttryck med variabler och förenkla det genom att slå ihop termer.', ['uttryck','teckna uttryck','förenkla','variabel','term','algebra']),
+        A('3.3', 'Parenteser och faktorisering', 'Multiplicera in i parenteser och bryta ut en gemensam faktor.', ['parentes','multiplicera in','faktorisera','bryta ut','faktor','algebra']),
+        A('3.4', 'Ekvationslösningens grunder', 'Vad en ekvation är och hur man löser den genom att göra samma sak i båda led.', ['ekvation','ekvationer','lösa ekvation','båda led','obekant','pröva']),
+        A('3.5', 'Ekvationer med parenteser och variabler i båda led', 'Ekvationer där den obekanta står på båda sidor eller inuti en parentes.', ['ekvation','ekvationer','parentes','variabler i båda led','lösa ekvation']),
+        A('3.6', 'Problemlösning med ekvationer', 'Att ställa upp en ekvation ur en textuppgift och lösa den.', ['problemlösning','ekvation','textuppgift','ställa upp ekvation']),
+        A('3.7', 'Lösa ut en variabel ur en formel', 'Skriva om en formel så att den storhet man söker står ensam.', ['formel','lösa ut','skriva om formel','variabel']),
+        A('3.8', 'Mönster och generella samband', 'Hitta mönster i talföljder och figurer och beskriva dem med en formel.', ['mönster','talföljd','generellt samband','formel','figurmönster']),
+        A('3.S', 'Sammanfattning', 'Kapitlets formler, uttryck och ekvationsmetoder i kort form inför provet.', ['sammanfattning','repetition','prov','formler','uttryck','ekvationer']),
+      ] },
+    { namn: 'Procent',
+      intro: 'Procent är matematiken som syns mest i vardagen: rabatter, moms, påslag, löneökningar och prisindex. Kapitlet går från andelar och procentenheter till förändringsfaktorer, förändringar i flera steg och KPI.',
+      avsnitt: [
+        A('4.1', 'Procent: delen, det hela och andelen', 'Räkna ut delen, det hela eller andelen när två av dem är kända.', ['procent','andel','delen','det hela','procentform','hundradel']),
+        A('4.2', 'Promille, ppm och procentenheter', 'Promille och ppm för små andelar, och skillnaden mellan procent och procentenheter.', ['promille','ppm','procentenheter','andel','procent']),
+        A('4.3', 'Förändringsfaktor', 'Ökningar och minskningar i procent som en enda multiplikation med förändringsfaktorn.', ['procent','förändringsfaktor','ökning','minskning','procentuell förändring','nytt värde','gammalt värde']),
+        A('4.4', 'Moms, rabatt och påslag', 'Räkna med moms, rabatt och påslag, både framåt och bakåt.', ['procent','moms','rabatt','påslag','pris','förändringsfaktor','pris utan moms']),
+        A('4.5', 'Förändringar i flera steg och tillbaka till ursprunget', 'Flera procentuella förändringar efter varandra, och hur man räknar ut det ursprungliga värdet.', ['procent','förändringsfaktor','flera förändringar','upprepade förändringar','ursprungligt värde']),
+        A('4.6', 'Index och KPI', 'Indextal jämför värden med ett basår, och konsumentprisindex mäter hur priserna förändras.', ['index','indextal','basår','kpi','konsumentprisindex','inflation','reallön']),
+        A('4.S', 'Sammanfattning', 'Kapitlets procentbegrepp och metoder i kort form inför provet.', ['sammanfattning','repetition','prov','procent','förändringsfaktor','moms','index']),
+      ] },
+    { namn: 'Privatekonomi',
+      intro: 'Att få pengarna att räcka: lön och skatt, budget, sparande, lån och ränta. Kapitlet tar också upp kalkylprogram och hur man granskar erbjudanden som avbetalningar och sms-lån.',
+      avsnitt: [
+        A('5.1', 'Lön, skatt och budget', 'Bruttolön, nettolön och skatt, och hur man gör en budget som går ihop.', ['privatekonomi','lön','bruttolön','nettolön','skatt','budget','timlön','ob-tillägg']),
+        A('5.2', 'Sparande och ränta på ränta', 'Hur ett sparande växer när räntan läggs till år efter år.', ['privatekonomi','sparande','ränta','ränta på ränta','förändringsfaktor','fondsparande']),
+        A('5.3', 'Lån, ränta och amortering', 'Vad ett lån kostar: ränta, amortering och månadskostnad.', ['privatekonomi','lån','ränta','amortering','räntekostnad','månadskostnad','billån']),
+        A('5.4', 'Ränta och amortering i kalkylprogram', 'Att göra en sparplan eller en lånetabell i ett kalkylprogram med formler och kopiering.', ['kalkylprogram','kalkylblad','excel','formler','sparande','lån','amortering','digitala verktyg']),
+        A('5.5', 'Avbetalning, sms-lån och effektiv ränta', 'Granska erbjudanden kritiskt: avgifter, avbetalning och effektiv ränta.', ['privatekonomi','avbetalning','sms-lån','effektiv ränta','avgift','kritisk granskning','kredit']),
+        A('5.S', 'Sammanfattning', 'Kapitlets begrepp om lön, sparande och lån i kort form inför provet.', ['sammanfattning','repetition','prov','privatekonomi','ränta','lån','budget']),
+      ] },
+    { namn: 'Funktioner och modeller',
+      intro: 'Grafer och funktioner beskriver hur en storhet beror på en annan, till exempel hur kostnaden växer med antalet timmar. Kapitlet går från att tolka grafer till proportionalitet, linjära funktioner och exponentiell förändring.',
+      avsnitt: [
+        A('6.1', 'Koordinatsystem och att tolka grafer', 'Läsa av och tolka grafer i ett koordinatsystem.', ['koordinatsystem','graf','tolka graf','avläsa','x-axel','y-axel','punkt']),
+        A('6.2', 'Vad är en funktion? Ord, formel, tabell och graf', 'En funktion beskriven på fyra sätt: med ord, formel, tabell och graf.', ['funktion','formel','tabell','graf','beroende','samband']),
+        A('6.3', 'Funktionsvärden och grafisk lösning', 'Räkna ut funktionsvärden och lös ekvationer som f(x) = a genom att läsa av grafen.', ['funktion','funktionsvärde','grafisk lösning','avläsa','f(x)']),
+        A('6.4', 'Proportionalitet', 'När två storheter växer i samma takt: y = kx, och grafen är en rät linje genom origo.', ['proportionalitet','proportionell','y = kx','rät linje','origo','konstant']),
+        A('6.5', 'Linjära funktioner: fast och rörlig kostnad', 'y = kx + m, där m är en fast kostnad och k en rörlig kostnad per enhet.', ['linjär funktion','rät linje','y = kx + m','fast kostnad','rörlig kostnad','lutning','k-värde','m-värde']),
+        A('6.6', 'Exponentialfunktioner', 'Förändring med samma procent varje gång: y = C · a^x.', ['exponentialfunktion','exponentiell förändring','förändringsfaktor','tillväxt','avtagande','y = C · a^x']),
+        A('6.7', 'Linjär eller exponentiell modell?', 'Välj rätt modell för ett förlopp och granska vad modellen säger om framtiden.', ['modell','linjär modell','exponentiell modell','prognos','hållbar utveckling','jämföra modeller']),
+        A('6.S', 'Sammanfattning', 'Kapitlets funktionsbegrepp och modeller i kort form inför provet.', ['sammanfattning','repetition','prov','funktioner','graf','linjär','exponentiell']),
+      ] },
+    { namn: 'Geometri',
+      intro: 'Geometri i praktiken: omkrets, area och volym för material och ytor, vinklar, skala, Pythagoras sats, lutningar med trigonometri och krafter som vektorer.',
+      avsnitt: [
+        A('7.1', 'Omkrets och area', 'Omkrets och area för rektanglar, trianglar, cirklar och sammansatta figurer.', ['geometri','omkrets','area','rektangel','triangel','cirkel','pi','sammansatt figur']),
+        A('7.2', 'Volym och begränsningsarea', 'Volym och yta för rätblock, cylindrar och andra kroppar.', ['geometri','volym','begränsningsarea','rätblock','cylinder','kon','klot']),
+        A('7.3', 'Vinklar', 'Mäta och räkna med vinklar, och vinkelsumman i en triangel.', ['geometri','vinkel','vinklar','grader','gradskiva','vinkelsumma','rät vinkel']),
+        A('7.4', 'Skala och likformighet', 'Ritningar och kartor i skala, och likformiga figurer.', ['skala','ritning','karta','likformighet','förstoring','förminskning','areaskala']),
+        A('7.5', 'Pythagoras sats', 'Räkna ut en sida i en rätvinklig triangel, och kontrollera att ett hörn är rätvinkligt.', ['pythagoras sats','rätvinklig triangel','hypotenusa','katet','diagonal','3-4-5']),
+        A('7.6', 'Trigonometri i rätvinkliga trianglar', 'Tangens, sinus och cosinus för lutningar, takvinklar och ramper.', ['trigonometri','tangens','sinus','cosinus','lutning','takvinkel','ramp','vinkel']),
+        A('7.7', 'Vektorer i arbetslivet', 'Krafter och förflyttningar som vektorer, och hur en kraft delas upp i komposanter.', ['vektor','vektorer','kraft','komposant','resultant','riktning','dragning']),
+        A('7.S', 'Sammanfattning', 'Kapitlets formler och metoder i geometri i kort form inför provet.', ['sammanfattning','repetition','prov','geometri','area','volym','pythagoras sats']),
+      ] },
+    { namn: 'Sannolikhet och statistik',
+      intro: 'Hur stor är risken, och vad säger siffrorna egentligen? Kapitlet tar upp sannolikhet, träddiagram och risk, att tolka och granska tabeller och diagram, undersökningar och skillnaden mellan samband och orsak.',
+      avsnitt: [
+        A('8.1', 'Sannolikhet och utfallsrum', 'Sannolikheten för en händelse som gynnsamma utfall delat med möjliga utfall.', ['sannolikhet','utfallsrum','utfall','händelse','slump','tärning']),
+        A('8.2', 'Träddiagram, beroende och oberoende händelser', 'Sannolikheter i flera steg med träddiagram, när händelserna påverkar varandra och när de inte gör det.', ['sannolikhet','träddiagram','beroende händelser','oberoende händelser','produktregeln','flera steg']),
+        A('8.3', 'Komplementhändelse, spel och risk', 'Sannolikheten att något inte händer, och hur man bedömer risker och spel.', ['sannolikhet','komplementhändelse','minst en','risk','spel','lotteri']),
+        A('8.4', 'Tolka och granska tabeller och diagram', 'Läsa av tabeller och diagram, lägesmått och vilseledande diagram.', ['statistik','tabell','diagram','stapeldiagram','cirkeldiagram','linjediagram','medelvärde','median','typvärde','vilseledande diagram']),
+        A('8.5', 'Undersökningar: urval, felkällor, felmarginal och signifikans', 'Hur en undersökning görs, och vad urval, felkällor och felmarginal betyder för resultatet.', ['statistik','undersökning','urval','felkällor','felmarginal','signifikans','enkät']),
+        A('8.6', 'Korrelation och kausalitet', 'Skillnaden mellan att två saker hänger ihop och att den ena orsakar den andra.', ['statistik','korrelation','kausalitet','samband','orsak','spridningsdiagram']),
+        A('8.S', 'Sammanfattning', 'Kapitlets begrepp i sannolikhet och statistik i kort form inför provet.', ['sammanfattning','repetition','prov','sannolikhet','statistik','diagram']),
+      ] },
+  ];
+
+  const kurskod = { 'Matematik nivå 1c': 'ma1c', 'Matematik nivå 1b': 'ma1b' };
+  const hittaKalla = (kallId) => {
+    const [kod, num] = kallId.split('-');
+    const kursnamn = Object.keys(kurskod).find((k) => kurskod[k] === kod);
+    const kurs = window.KATALOG['Matematik'].courses[kursnamn];
+    for (const ch of Object.values(kurs.chapters)) {
+      const s = ch.sections.find((x) => String(x.num) === num);
+      if (s) return s;
+    }
+    throw new Error('MA1A: hittar inte källavsnittet ' + kallId);
+  };
+
+  const chapters = {};
+  KAPITEL.forEach((kap, ki) => {
+    const nr = ki + 1;
+    let lopnr = 0;
+    const sections = kap.avsnitt.map((a) => {
+      if (a.fran) {
+        const sec = JSON.parse(JSON.stringify(hittaKalla(a.fran)));
+        sec.num = nr + '.' + (++lopnr);
+        window.MA1A_ALIAS['ma1a-' + sec.num] = a.fran;
+        return sec;
+      }
+      if (!/\.(S|E|A)$/.test(a.num)) {
+        lopnr++;
+        if (a.num !== nr + '.' + lopnr) throw new Error('MA1A: avsnittet ' + a.num + ' borde ha numret ' + nr + '.' + lopnr);
+      }
+      return a;
+    });
+    chapters[kap.namn] = { number: nr, intro: kap.intro, sections };
+  });
+
+  window.KATALOG['Matematik'].courses['Matematik nivå 1a'] = {
+    label: 'Matematik nivå 1a',
+    dold: true,
+    intro: {
+      tagline: 'Gymnasiets första matematiknivå för yrkesprogrammen, med exempel från ditt eget yrkesområde.',
+      paragraphs: [
+        'Matematik nivå 1a läses på yrkesprogrammen. Kursen tar upp tal och beräkningar, mätning och enheter, formler och ekvationer, procent och privatekonomi, funktioner, geometri samt sannolikhet och statistik, med uppgifter som hämtas ur verkliga arbetsuppgifter.',
+        'Välj ditt program, så handlar exemplen och övningarna om just ditt yrkesområde: betong och virke på bygg, hårfärg och priser på frisör, doser och dropp på vård. Matematiken är densamma, bara sammanhanget skiljer sig.',
+      ],
+      bullets: [
+        'Du lär dig: procent, privatekonomi, enheter, formler och geometri',
+        'Du tränar på: att räkna, uppskatta och bedöma om svaret är rimligt',
+        'Du möter: funktioner, sannolikhet och statistik i yrkets vardag',
+      ],
+    },
+    chapters,
+  };
+})();
+
 // Platt lista — full kontext per avsnitt. Används för sök och listvyer.
 window.KATALOG_FLAT = (function () {
   const out = [];

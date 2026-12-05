@@ -28,6 +28,7 @@
     <div id="root"></div>
 
     <script>document.write('<scr' + 'ipt src="data/katalog.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="data/program-1a.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/simuleringar.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/begrepp-sok.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/sok.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
@@ -40,6 +41,7 @@
     <script>document.write('<scr' + 'ipt src="graf.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="prefixtabell.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="data/ma1a-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="minisim.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="sam-disposition.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="kanonisk.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
@@ -85,7 +87,10 @@
         // Kraftmomentet delas mellan Fysik nivå 2 och nivå 1 (Gy25) på samma
         // sätt: fy1-3.11 → fy2-1.1 osv. (FY1_ALIAS i data/katalog.js).
         const FY1_ALIAS = window.FY1_ALIAS || {};
-        for (const [bId, cId] of Object.entries({ ...MA1B_ALIAS, ...MA2B_ALIAS, ...MA3B_ALIAS, ...FY1_ALIAS })) {
+        // Matematik nivå 1a (dold, under uppbyggnad) har egna genomgångar och
+        // delar bara enstaka avsnitt med 1c (MA1A_ALIAS).
+        const MA1A_ALIAS = window.MA1A_ALIAS || {};
+        for (const [bId, cId] of Object.entries({ ...MA1B_ALIAS, ...MA2B_ALIAS, ...MA3B_ALIAS, ...FY1_ALIAS, ...MA1A_ALIAS })) {
             if (TEORI[bId] === undefined && TEORI[cId] !== undefined) TEORI[bId] = TEORI[cId];
             if (OVNINGAR[bId] === undefined && OVNINGAR[cId] !== undefined) OVNINGAR[bId] = OVNINGAR[cId];
             if (EXITTICKETS[bId] === undefined && EXITTICKETS[cId] !== undefined) EXITTICKETS[bId] = EXITTICKETS[cId];
@@ -93,6 +98,13 @@
             if (VIS_INDEX[bId] === undefined && VIS_INDEX[cId] !== undefined) VIS_INDEX[bId] = VIS_INDEX[cId];
             if (UNDERSOKNINGAR[bId] === undefined && UNDERSOKNINGAR[cId] !== undefined) UNDERSOKNINGAR[bId] = UNDERSOKNINGAR[cId];
             if (KLURIGHETER[bId] === undefined && KLURIGHETER[cId] !== undefined) KLURIGHETER[bId] = KLURIGHETER[cId];
+        }
+        // Matematik nivå 1a: välj elevens programvariant i teorin och
+        // övningarna EN gång, innan något renderas eller cachas (se
+        // data/program-1a.js). Ett programbyte laddar om sidan.
+        if (window.MA1A_PROGRAM) {
+            window.MA1A_PROGRAM.tillampaTeori(TEORI);
+            window.MA1A_PROGRAM.tillampaOvningar(OVNINGAR);
         }
 
         // --- Skydda math-block ($$..$$ och $..$) från markdown-parsern.
@@ -723,6 +735,7 @@
             // Dold kurs under uppbyggnad — nås bara via ?id=maspec-… (se
             // kommentaren vid kursen i data/katalog.js).
             if (courseName === 'Matematik specialisering') return 'maspec';
+            if (courseName === 'Matematik nivå 1a') return 'ma1a';   // dold kurs
             return null;
         }
 
@@ -4064,7 +4077,8 @@
                         || (window.VISUALISERINGAR || {})[MA1B_ALIAS[id]]
                         || (window.VISUALISERINGAR || {})[MA2B_ALIAS[id]]
                         || (window.VISUALISERINGAR || {})[MA3B_ALIAS[id]]
-                        || (window.VISUALISERINGAR || {})[FY1_ALIAS[id]];
+                        || (window.VISUALISERINGAR || {})[FY1_ALIAS[id]]
+                        || (window.VISUALISERINGAR || {})[MA1A_ALIAS[id]];
                     if (mod && mod.mount) {
                         instance = mod.mount(hostRef.current);
                     } else {
@@ -4434,6 +4448,10 @@
                                     </span>
                                 </div>
                             )}
+
+                            {/* Matematik nivå 1a: eleven väljer sitt program
+                                (data/program-1a.js fyller raden). */}
+                            {course === 'Matematik nivå 1a' && <div className="ma1a-programrad" />}
 
                             {/* Nivå 1: Kapitel */}
                             <div className="lab-mono-label" style={{ marginBottom: 12 }}>Kapitel</div>
@@ -4841,6 +4859,7 @@
             ma3c: ['Matematik', 'Matematik fortsättning nivå 1c'],
             ma4: ['Matematik', 'Matematik fortsättning nivå 2'],
             maspec: ['Matematik', 'Matematik specialisering'],   // dold kurs
+            ma1a: ['Matematik', 'Matematik nivå 1a'],            // dold kurs
         };
         function parseInitialState() {
             const out = { subject: 'Fysik', course: null, chapter: null, section: null, view: 'teori' };
@@ -4858,7 +4877,7 @@
             // befintliga länkar ändrar beteende.
             const hash = (window.location.hash || '').replace(/^#/, '')
                 || (params.get('id') || '');
-            const m = hash.match(/^(fy1|fy2|ma1b|ma1c|ma2b|ma2c|ma3b|ma3c|ma4|maspec)(?:-(\d+)(?:\.(\d+|S|E|A))?)?(?::(teori|ovningar|exitticket|visualisering|fordjupning|ovningsblad|sammanfattning))?$/);
+            const m = hash.match(/^(fy1|fy2|ma1a|ma1b|ma1c|ma2b|ma2c|ma3b|ma3c|ma4|maspec)(?:-(\d+)(?:\.(\d+|S|E|A))?)?(?::(teori|ovningar|exitticket|visualisering|fordjupning|ovningsblad|sammanfattning))?$/);
             if (m && HASH_COURSES[m[1]] && K[HASH_COURSES[m[1]][0]]) {
                 out.subject = HASH_COURSES[m[1]][0];
             }

@@ -25740,6 +25740,42 @@ window.EXITTICKETS = {
     ],
   },
 ],
+// Matematik nivå 1a — provavsnitt (etapp 1). Exit tickets får inga
+// programvarianter: de förhör begreppen.
+'ma1a-4.3': [
+  {
+    question: 'Vilken förändringsfaktor hör till en ökning med 5 %?',
+    choices: [
+      '0,05',
+      '1,5',
+      '1,05',
+      '0,95',
+    ],
+    correct: 2,
+    why: [
+      'Det är bara ökningen själv. Det vi har från början, 100 %, saknas.',
+      '1,5 är 150 %, alltså en ökning med 50 %.',
+      '100 % + 5 % = 105 % = 1,05.',
+      '0,95 hör till en minskning med 5 %.',
+    ],
+  },
+  {
+    question: 'Ett pris minskar med 20 %. Vad multiplicerar du det gamla priset med för att få det nya?',
+    choices: [
+      '0,80',
+      '0,20',
+      '1,20',
+      '20',
+    ],
+    correct: 0,
+    why: [
+      '100 % − 20 % = 80 % = 0,80.',
+      'Då får du minskningen i kronor, inte det nya priset.',
+      '1,20 hör till en ökning med 20 %.',
+      'Att multiplicera med 20 gör priset tjugo gånger så stort.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

@@ -11,6 +11,30 @@ Format:
 - Teaser: <vad som utlovades inför nästa vecka>
 ```
 
+## 2026-12-06 — "Över 7 000 övningar, och 23 svarta hål som ingen sett"
+- Status: UTKAST skrivet lördag 2026-12-05 (molnsession, klart cirka 05.30 svensk tid, före 08.00). Tänkt utskick
+  söndag 2026-12-06 (andra advent) kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus** (molnet saknar
+  Chrome): kör `/brev-till-octopus` lokalt, testskicka och schemalägg. Bilderna i nyheter/brev/ pushades till main.
+  Förhandsvisningen (JPEG) skickades till användaren.
+- Preheader: "Plus en ny startsida, ett ord genom en tegelvägg och åtta nya genomgångar på film."
+- Brevperiod 2026-11-29 till 2026-12-05: sju artiklar, alla länkade. Söndagens artikel (12-06, tidsreflektion) sparas
+  till nästa brev. `verify-nyhetsbrev.js`, `verify-sprak.js` och `verify-nbsp-enhet.js` utan fel (längdvarning ~733 ord).
+- Nyheter: 2026-12-04-gaias-karta-over-vintergatan (hjälte), 2026-11-30-meddelandet-genom-gravitationen (förra
+  brevets teaser, infriad) och 2026-12-02-isen-som-blir-halare (miniatyrer). Läs även: Teslas ventil (12-03),
+  vismutsulfiden (12-05), svarta hålet som var en stjärna (12-01), instantonerna vid CERN (11-29).
+- Nytt på sajten: övningarna fördubblade (3 474 vid förra brevet, 7 026 nu) + Slumpa uppgifter (planerat.md, med
+  skärmdump), ny startsida i designen Fält och skala + ny presentationsfilm på 90 s (skärmdump av startsidan), åtta
+  genomgångsfilmer (fy2-1.6 till 1.9, 2.1 till 2.4; planerat.md), kort och gott: hjälpmedelsikoner i matematiken,
+  kursproven i fysik i NP, figurer och animeringar i sammanfattningarna, fördjupningen om Newtons fluxionsmetod
+  (ma3c-2.3:fordjupning). Utelämnat: geobrädan, prefixtabellen, svarsfälten, Labbfolket-filmen, interna ändringar.
+- Anslag: Nobeldagen torsdag 10 december (Francis Halzen, IceCube), leder in i fördubblingen av övningarna.
+- Bilder: nyheter/brev/2026-12-06-{slumpa-uppgifter,ny-startsida,gaia-hero,gravitation-thumb,isen-thumb}.jpg.
+  Skärmdumparna tagna i Chromium med React/Babel/KaTeX/marked från npm (CDN spärrade i molnet).
+- Veckans tips: utelämnat (brevet redan långt). tips.md orörd.
+- Teaser: proteindropparna (Princeton, PRX), [BREVTEASER] i ko.md, kontrollerat mot data/nyheter.js och
+  publicerat.md, ej publicerat. Teasat 2026-12-06. OBS: bockningen i planerat.md (Slumpa uppgifter, filmerna) och
+  teaserdatumet i ko.md gjordes inte (uppdraget tillät bara utkast, logg och bilder i commit).
+
 ## 2026-11-29 — "En krater lika bred som asteroiden, och ett svart hål"
 - Status: UTKAST skrivet lördag 2026-11-28 (molnsession, klart cirka 05.30 svensk tid, före 08.00). Tänkt utskick
   söndag 2026-11-29 (första advent) kl 06.00 svensk tid. Bilderna i nyheter/brev/ pushades till main.

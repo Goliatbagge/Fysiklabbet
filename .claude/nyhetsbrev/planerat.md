@@ -250,6 +250,16 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.5 Plan matematisk pendel** (pushat 2026-12-05).
+  Femte genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (iOXY_g7Acc4):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.5&block=genomgang-film`
+  Krafterna på kulan, F₁ = m · g · sin α, att den återförande kraften vid
+  små utslag är proportionell mot utslaget, T = 2π · √(l/g), vad
+  periodtiden beror på och när formeln gäller. Kan nämnas som en kort rad
+  under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
+  skrivet.
+
 - **Genomgång på film: 2.4 Svängningstid i fjäder** (pushat 2026-12-04).
   Fjärde genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (uijcIrQJhoQ):

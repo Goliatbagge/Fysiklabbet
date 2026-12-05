@@ -167,6 +167,22 @@ de skiljer sig.
 - **Generera variantexemplen med ett skript** (scratchpad) ur en tabell,
   så att md-textlösningen och pennscenens tabell får samma tal. Skriv
   skriptet med Write, inte i en bash-heredoc (bakstrecken försvinner).
+  **Etapp 2 gjorde så även för övningarna:** en tabell per övning (fråga
+  + tal per program) och en lösningsmall per uppgiftstyp, som skriver
+  question/answer/solution för alla tretton varianter. Fällor som bet:
+  gör om decimalkommat (`{,}`) FÖRE tusentalsmellanrummet (`\,`), annars
+  blir `\,` till `\{,}` och KaTeX visar rött; infoga genererad text med
+  en funktion som ersättning i `String.replace` (`$&` i `&emsp;`).
+  Kontrollera efteråt att inga `.katex-error` finns för något program
+  (ladda `?program=<id>`, klicka fram "Som text" och lösningsförslagen).
+- **Scener med samma uppställning delar layoutfunktion:** ökning och
+  minskning (exempel 1 och 2) registreras båda ur `ffScen(tabell,
+  okning)` i `data/ma1a-penna.js`.
+- **Undvik breda `\text{…}`-formler** i löptextens displayblock: på 390 px
+  bröts den synliga formeln men MathML-kopian gjorde sidan bredare. Skriv
+  regler i ord. (Avsnittsrubriken "Förändringsfaktor" gör ändå sidan
+  12 px för bred på 390 px; det är ett sajtfel för långa rubrikord som
+  också finns i ma1c-3.2 och ma1c-4.11.)
 - **Övningarnas `id`-fält behövs inte:** Slumpa uppgifters id räknas fram ur
   avsnitt, nivå och plats (data/uppgiftsbank.js).
 - **Verifierare:** `verify-varianter.js` (ny), `verify-handskrift.js`
@@ -351,5 +367,5 @@ kapitel 1–3 därefter går att byta om användaren vill.
 |---|---|---|---|
 | 0 | Klar | 2026-12-05 | ämnesplan, NP-analys, plan |
 | 1 | Klar | 2026-12-05 | bc79f42a: infrastruktur + provavsnitt ma1a-4.3 (exempel 1 i 13 varianter, 2 övningar varav 1 med varianter, 2 exit tickets) |
-| 2 | Ej påbörjad | | Fortsätt i ma1a-4.3: provavsnittet från etapp 1 byggs ut (fler exempel, 7 + 7 + 7 övningar, minst 3 exit tickets) |
+| 2 | Klar, väntar på användarens granskning | 2026-12-05 | ma1a-4.3: 3 exempel (1 ökning och 2 minskning med 13 varianter och pennscen, 3 faktor → procent utan variant), ruta "Förändringsfaktorn ur två värden", 21 övningar (11 med 13 varianter), 4 exit tickets, sammanfattning med 4 kort. En hel session räckte för ett avsnitt; behåll etappstorlekarna men räkna med att kapitel med 6 avsnitt kan behöva delas i två. |
 | 3–16 | Ej påbörjade | | |

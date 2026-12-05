@@ -25775,6 +25775,38 @@ window.EXITTICKETS = {
       'Att multiplicera med 20 gör priset tjugo gånger så stort.',
     ],
   },
+  {
+    question: 'Ett värde multipliceras med förändringsfaktorn 0,9. Vad har hänt med värdet?',
+    choices: [
+      'Det har ökat med 9 %.',
+      'Det har minskat med 10 %.',
+      'Det har minskat med 90 %.',
+      'Det har ökat med 90 %.',
+    ],
+    correct: 1,
+    why: [
+      'En faktor mindre än 1 betyder att värdet har minskat, och 0,9 är 90 %, inte 9 %.',
+      '0,9 = 90 %, och 100 % − 90 % = 10 %.',
+      'Värdet är 90 % av det gamla. Det är 10 % som har försvunnit, inte 90 %.',
+      'En faktor mindre än 1 gör värdet mindre, inte större.',
+    ],
+  },
+  {
+    question: 'Ett pris går från 200 kr till 250 kr. Vilken är förändringsfaktorn?',
+    choices: [
+      '0,8',
+      '50',
+      '1,5',
+      '1,25',
+    ],
+    correct: 3,
+    why: [
+      '0,8 får du om du delar det gamla priset med det nya. Förändringsfaktorn är det nya delat med det gamla.',
+      '50 kr är ökningen i kronor, inte förändringsfaktorn.',
+      '1,5 hör till en ökning med 50 %, men priset har ökat med 50 kr av 200 kr.',
+      'Förändringsfaktorn är det nya värdet delat med det gamla: 250/200 = 1,25.',
+    ],
+  },
 ],
 };
 

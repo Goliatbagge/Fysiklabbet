@@ -249259,8 +249259,8 @@ Störningen motverkar alltså sig själv: ökad fusion leder till förändringar
 **Svar:** Den hydrostatiska jämvikten är självreglerande: varje ändring i fusionstakten motverkas av att kärnan utvidgar sig eller dras ihop. Därför håller stjärnan en jämn fusionstakt och lyser stabilt så länge bränslet räcker.`,
         },
     ],
-    // Matematik nivå 1a — PROVAVSNITT från etapp 1 (programvarianter, se
-    // .claude/ma1a/PLAN.md). Fylls på till 7 + 7 + 7 i etapp 2.
+    // Matematik nivå 1a — pilotavsnitt (etapp 2). Tillämpningarna har
+    // programvarianter (se .claude/ma1a/PLAN.md), genererade ur en tabell.
     'ma1a-4.3': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
@@ -249430,6 +249430,1796 @@ Svaret är mindre än 1 200 par, som det ska vara när värdet minskar.
 **Svar:** 1 080 par`,
                 },
             },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken förändringsfaktor motsvarar en ökning med 18 %?`,
+            answer: { value: 1.18, unit: '' },
+            solution: `Lägg ökningen till 100 % och skriv resultatet i decimalform:
+
+$$ 100\\ \\% + 18\\ \\% = 118\\ \\% = 1{,}18 $$
+
+**Svar:** 1,18`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde multipliceras med förändringsfaktorn 0,75. Vad har hänt med värdet?`,
+            choices: [
+                'Det har ökat med 75 %',
+                'Det har minskat med 75 %',
+                'Det har ökat med 25 %',
+                'Det har minskat med 25 %',
+            ],
+            correct: 3,
+            solution: `Skriv förändringsfaktorn i procentform: $0{,}75 = 75\\ \\%$. Det är mindre än 100 %, så värdet har minskat. Minskningen är
+
+$$ 100\\ \\% - 75\\ \\% = 25\\ \\% $$
+
+**Svar:** Det har minskat med 25 %.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Ett gymkort kostar 450 kr i månaden. Priset höjs med 6 %. Vad kostar gymkortet efter höjningen? Lös med förändringsfaktor.`,
+            answer: { value: 477, unit: 'kr' },
+            solution: `Förändringsfaktorn är $100\\ \\% + 6\\ \\% = 106\\ \\% = 1{,}06$:
+
+$$ \\text{nya värdet} = 1{,}06 \\cdot 450\\ \\mathrm{kr} = 477\\ \\mathrm{kr} $$
+
+Svaret är större än 450 kr, som det ska vara när värdet ökar.
+
+**Svar:** 477 kr`,
+            varianter: {
+                barn: {
+                    question: `En bussresa till en dagsutflykt med fritidshemmet kostar 2 800 kr. Nästa år höjs priset med 9 %. Vad kostar bussresan då? Lös med förändringsfaktor.`,
+                    answer: { value: 3052, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 9\\ \\% = 109\\ \\% = 1{,}09$:
+
+$$ \\text{nya värdet} = 1{,}09 \\cdot 2\\,800\\ \\mathrm{kr} = 3\\,052\\ \\mathrm{kr} $$
+
+Svaret är större än 2 800 kr, som det ska vara när värdet ökar.
+
+**Svar:** 3 052 kr`,
+                },
+                bygg: {
+                    question: `En kubikmeter betong kostar 1 650 kr. Leverantören höjer priset med 6 %. Vad kostar en kubikmeter betong efter höjningen? Lös med förändringsfaktor.`,
+                    answer: { value: 1749, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 6\\ \\% = 106\\ \\% = 1{,}06$:
+
+$$ \\text{nya värdet} = 1{,}06 \\cdot 1\\,650\\ \\mathrm{kr} = 1\\,749\\ \\mathrm{kr} $$
+
+Svaret är större än 1 650 kr, som det ska vara när värdet ökar.
+
+**Svar:** 1 749 kr`,
+                },
+                el: {
+                    question: `En rulle installationskabel kostar 1 120 kr. Grossisten höjer priset med 15 %. Vad kostar rullen efter höjningen? Lös med förändringsfaktor.`,
+                    answer: { value: 1288, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 15\\ \\% = 115\\ \\% = 1{,}15$:
+
+$$ \\text{nya värdet} = 1{,}15 \\cdot 1\\,120\\ \\mathrm{kr} = 1\\,288\\ \\mathrm{kr} $$
+
+Svaret är större än 1 120 kr, som det ska vara när värdet ökar.
+
+**Svar:** 1 288 kr`,
+                },
+                fordon: {
+                    question: `En service av en personbil kostar 3 200 kr. Verkstaden höjer priset med 7 %. Vad kostar servicen efter höjningen? Lös med förändringsfaktor.`,
+                    answer: { value: 3424, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 7\\ \\% = 107\\ \\% = 1{,}07$:
+
+$$ \\text{nya värdet} = 1{,}07 \\cdot 3\\,200\\ \\mathrm{kr} = 3\\,424\\ \\mathrm{kr} $$
+
+Svaret är större än 3 200 kr, som det ska vara när värdet ökar.
+
+**Svar:** 3 424 kr`,
+                },
+                frisor: {
+                    question: `En hårfärgning kostar 1 100 kr. Salongen höjer priset med 6 %. Vad kostar färgningen efter höjningen? Lös med förändringsfaktor.`,
+                    answer: { value: 1166, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 6\\ \\% = 106\\ \\% = 1{,}06$:
+
+$$ \\text{nya värdet} = 1{,}06 \\cdot 1\\,100\\ \\mathrm{kr} = 1\\,166\\ \\mathrm{kr} $$
+
+Svaret är större än 1 100 kr, som det ska vara när värdet ökar.
+
+**Svar:** 1 166 kr`,
+                },
+                handel: {
+                    question: `En butik säljer 640 kartonger mjölk i veckan. Efter en kampanj ökar försäljningen med 15 %. Hur många kartonger säljs i veckan efter ökningen? Lös med förändringsfaktor.`,
+                    answer: { value: 736, unit: 'kartonger' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 15\\ \\% = 115\\ \\% = 1{,}15$:
+
+$$ \\text{nya värdet} = 1{,}15 \\cdot 640\\ \\text{kartonger} = 736\\ \\text{kartonger} $$
+
+Svaret är större än 640 kartonger, som det ska vara när värdet ökar.
+
+**Svar:** 736 kartonger`,
+                },
+                hotell: {
+                    question: `Ett vandrarhem har 2 400 gästnätter i juli. Nästa år ökar antalet med 12 %. Hur många gästnätter blir det i juli nästa år? Lös med förändringsfaktor.`,
+                    answer: { value: 2688, unit: 'gästnätter' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 12\\ \\% = 112\\ \\% = 1{,}12$:
+
+$$ \\text{nya värdet} = 1{,}12 \\cdot 2\\,400\\ \\text{gästnätter} = 2\\,688\\ \\text{gästnätter} $$
+
+Svaret är större än 2 400 gästnätter, som det ska vara när värdet ökar.
+
+**Svar:** 2 688 gästnätter`,
+                },
+                industri: {
+                    question: `En CNC-operatör tjänar 29 500 kr i månaden. Lönen höjs med 4 %. Vilken blir den nya månadslönen? Lös med förändringsfaktor.`,
+                    answer: { value: 30680, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 4\\ \\% = 104\\ \\% = 1{,}04$:
+
+$$ \\text{nya värdet} = 1{,}04 \\cdot 29\\,500\\ \\mathrm{kr} = 30\\,680\\ \\mathrm{kr} $$
+
+Svaret är större än 29 500 kr, som det ska vara när värdet ökar.
+
+**Svar:** 30 680 kr`,
+                },
+                natur: {
+                    question: `En häst äter 9 kg hö per dag. På vintern ökar mängden med 20 %. Hur mycket hö äter hästen per dag på vintern? Lös med förändringsfaktor.`,
+                    answer: { value: 10.8, unit: 'kg' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 20\\ \\% = 120\\ \\% = 1{,}20$:
+
+$$ \\text{nya värdet} = 1{,}20 \\cdot 9\\ \\mathrm{kg} = 10{,}8\\ \\mathrm{kg} $$
+
+Svaret är större än 9 kg, som det ska vara när värdet ökar.
+
+**Svar:** 10,8 kg`,
+                },
+                restaurang: {
+                    question: `Ett kilo kaffebönor kostar 240 kr. Leverantören höjer priset med 15 %. Vad kostar ett kilo kaffebönor efter höjningen? Lös med förändringsfaktor.`,
+                    answer: { value: 276, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 15\\ \\% = 115\\ \\% = 1{,}15$:
+
+$$ \\text{nya värdet} = 1{,}15 \\cdot 240\\ \\mathrm{kr} = 276\\ \\mathrm{kr} $$
+
+Svaret är större än 240 kr, som det ska vara när värdet ökar.
+
+**Svar:** 276 kr`,
+                },
+                vvs: {
+                    question: `Ett byte av värmepump kostar 85 000 kr. Priset höjs med 8 %. Vad kostar bytet efter höjningen? Lös med förändringsfaktor.`,
+                    answer: { value: 91800, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 8\\ \\% = 108\\ \\% = 1{,}08$:
+
+$$ \\text{nya värdet} = 1{,}08 \\cdot 85\\,000\\ \\mathrm{kr} = 91\\,800\\ \\mathrm{kr} $$
+
+Svaret är större än 85 000 kr, som det ska vara när värdet ökar.
+
+**Svar:** 91 800 kr`,
+                },
+                vard: {
+                    question: `En hemtjänstgrupp gör 360 besök i veckan. Antalet besök ökar med 5 %. Hur många besök gör gruppen i veckan efter ökningen? Lös med förändringsfaktor.`,
+                    answer: { value: 378, unit: 'besök' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 5\\ \\% = 105\\ \\% = 1{,}05$:
+
+$$ \\text{nya värdet} = 1{,}05 \\cdot 360\\ \\text{besök} = 378\\ \\text{besök} $$
+
+Svaret är större än 360 besök, som det ska vara när värdet ökar.
+
+**Svar:** 378 besök`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde multipliceras med förändringsfaktorn 1,08. Med hur många procent har värdet ökat?`,
+            answer: { value: 8, unit: '%' },
+            solution: `Skriv förändringsfaktorn i procentform: $1{,}08 = 108\\ \\%$. Ökningen är det som finns utöver 100 %:
+
+$$ 108\\ \\% - 100\\ \\% = 8\\ \\% $$
+
+**Svar:** Värdet har ökat med 8 %.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En termos rymmer 1,5 liter kaffe. Under ett möte dricks 60 % av kaffet. Hur mycket kaffe finns kvar i termosen? Lös med förändringsfaktor.`,
+            answer: { value: 0.6, unit: 'liter' },
+            solution: `60 % försvinner, så det som finns kvar är $100\\ \\% - 60\\ \\% = 40\\ \\% = 0{,}40$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}40 \\cdot 1{,}5\\ \\text{liter} = 0{,}6\\ \\text{liter} $$
+
+Svaret är mindre än 1,5 liter, som det ska vara när värdet minskar.
+
+**Svar:** 0,6 liter`,
+            varianter: {
+                barn: {
+                    question: `En förskola köper 400 blöjor. Under en vecka används 35 % av dem. Hur många blöjor finns kvar? Lös med förändringsfaktor.`,
+                    answer: { value: 260, unit: 'blöjor' },
+                    solution: `35 % försvinner, så det som finns kvar är $100\\ \\% - 35\\ \\% = 65\\ \\% = 0{,}65$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}65 \\cdot 400\\ \\text{blöjor} = 260\\ \\text{blöjor} $$
+
+Svaret är mindre än 400 blöjor, som det ska vara när värdet minskar.
+
+**Svar:** 260 blöjor`,
+                },
+                bygg: {
+                    question: `Ett lass grus väger 12 ton. Under dagen läggs 75 % av gruset ut på en uppfart. Hur mycket grus finns kvar? Lös med förändringsfaktor.`,
+                    answer: { value: 3, unit: 'ton' },
+                    solution: `75 % försvinner, så det som finns kvar är $100\\ \\% - 75\\ \\% = 25\\ \\% = 0{,}25$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}25 \\cdot 12\\ \\text{ton} = 3\\ \\text{ton} $$
+
+Svaret är mindre än 12 ton, som det ska vara när värdet minskar.
+
+**Svar:** 3 ton`,
+                },
+                el: {
+                    question: `En kabeltrumma har 500 m kabel. Vid en installation går 28 % av kabeln åt. Hur mycket kabel finns kvar på trumman? Lös med förändringsfaktor.`,
+                    answer: { value: 360, unit: 'm' },
+                    solution: `28 % försvinner, så det som finns kvar är $100\\ \\% - 28\\ \\% = 72\\ \\% = 0{,}72$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}72 \\cdot 500\\ \\mathrm{m} = 360\\ \\mathrm{m} $$
+
+Svaret är mindre än 500 m, som det ska vara när värdet minskar.
+
+**Svar:** 360 m`,
+                },
+                fordon: {
+                    question: `En lastbil har 400 liter diesel i tanken. Under en körning förbrukas 45 % av dieseln. Hur mycket diesel finns kvar i tanken? Lös med förändringsfaktor.`,
+                    answer: { value: 220, unit: 'liter' },
+                    solution: `45 % försvinner, så det som finns kvar är $100\\ \\% - 45\\ \\% = 55\\ \\% = 0{,}55$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}55 \\cdot 400\\ \\text{liter} = 220\\ \\text{liter} $$
+
+Svaret är mindre än 400 liter, som det ska vara när värdet minskar.
+
+**Svar:** 220 liter`,
+                },
+                frisor: {
+                    question: `En salong har 2 liter schampo. Under en vecka används 40 % av schampot. Hur mycket schampo finns kvar? Lös med förändringsfaktor.`,
+                    answer: { value: 1.2, unit: 'liter' },
+                    solution: `40 % försvinner, så det som finns kvar är $100\\ \\% - 40\\ \\% = 60\\ \\% = 0{,}60$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}60 \\cdot 2\\ \\text{liter} = 1{,}2\\ \\text{liter} $$
+
+Svaret är mindre än 2 liter, som det ska vara när värdet minskar.
+
+**Svar:** 1,2 liter`,
+                },
+                handel: {
+                    question: `En butik har 250 paraplyer i lager. Under en regnig vecka säljs 64 % av dem. Hur många paraplyer finns kvar i lagret? Lös med förändringsfaktor.`,
+                    answer: { value: 90, unit: 'paraplyer' },
+                    solution: `64 % försvinner, så det som finns kvar är $100\\ \\% - 64\\ \\% = 36\\ \\% = 0{,}36$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}36 \\cdot 250\\ \\text{paraplyer} = 90\\ \\text{paraplyer} $$
+
+Svaret är mindre än 250 paraplyer, som det ska vara när värdet minskar.
+
+**Svar:** 90 paraplyer`,
+                },
+                hotell: {
+                    question: `Ett hotell har 240 handdukar i förrådet. En dag med många gäster delas 65 % av handdukarna ut. Hur många handdukar finns kvar i förrådet? Lös med förändringsfaktor.`,
+                    answer: { value: 84, unit: 'handdukar' },
+                    solution: `65 % försvinner, så det som finns kvar är $100\\ \\% - 65\\ \\% = 35\\ \\% = 0{,}35$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}35 \\cdot 240\\ \\text{handdukar} = 84\\ \\text{handdukar} $$
+
+Svaret är mindre än 240 handdukar, som det ska vara när värdet minskar.
+
+**Svar:** 84 handdukar`,
+                },
+                industri: {
+                    question: `En låda innehåller 1 500 skruvar. Under ett skift går 30 % av skruvarna åt i monteringen. Hur många skruvar finns kvar? Lös med förändringsfaktor.`,
+                    answer: { value: 1050, unit: 'skruvar' },
+                    solution: `30 % försvinner, så det som finns kvar är $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}70 \\cdot 1\\,500\\ \\text{skruvar} = 1\\,050\\ \\text{skruvar} $$
+
+Svaret är mindre än 1 500 skruvar, som det ska vara när värdet minskar.
+
+**Svar:** 1 050 skruvar`,
+                },
+                natur: {
+                    question: `En gård har 60 ton ensilage inför vintern. Fram till februari har 70 % av ensilaget använts. Hur mycket ensilage finns kvar? Lös med förändringsfaktor.`,
+                    answer: { value: 18, unit: 'ton' },
+                    solution: `70 % försvinner, så det som finns kvar är $100\\ \\% - 70\\ \\% = 30\\ \\% = 0{,}30$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}30 \\cdot 60\\ \\text{ton} = 18\\ \\text{ton} $$
+
+Svaret är mindre än 60 ton, som det ska vara när värdet minskar.
+
+**Svar:** 18 ton`,
+                },
+                restaurang: {
+                    question: `Ett kök köper 25 kg potatis. När potatisen skalas försvinner 12 % av vikten. Hur mycket skalad potatis blir det? Lös med förändringsfaktor.`,
+                    answer: { value: 22, unit: 'kg' },
+                    solution: `12 % försvinner, så det som finns kvar är $100\\ \\% - 12\\ \\% = 88\\ \\% = 0{,}88$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}88 \\cdot 25\\ \\mathrm{kg} = 22\\ \\mathrm{kg} $$
+
+Svaret är mindre än 25 kg, som det ska vara när värdet minskar.
+
+**Svar:** 22 kg`,
+                },
+                vvs: {
+                    question: `En rulle PEX-rör är 200 m lång. Vid ett badrumsbygge går 18 % av röret åt. Hur mycket rör finns kvar på rullen? Lös med förändringsfaktor.`,
+                    answer: { value: 164, unit: 'm' },
+                    solution: `18 % försvinner, så det som finns kvar är $100\\ \\% - 18\\ \\% = 82\\ \\% = 0{,}82$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}82 \\cdot 200\\ \\mathrm{m} = 164\\ \\mathrm{m} $$
+
+Svaret är mindre än 200 m, som det ska vara när värdet minskar.
+
+**Svar:** 164 m`,
+                },
+                vard: {
+                    question: `En flaska handsprit innehåller 500 ml. Under ett arbetspass används 36 % av handspriten. Hur mycket handsprit finns kvar? Lös med förändringsfaktor.`,
+                    answer: { value: 320, unit: 'ml' },
+                    solution: `36 % försvinner, så det som finns kvar är $100\\ \\% - 36\\ \\% = 64\\ \\% = 0{,}64$ av det som fanns från början:
+
+$$ \\text{nya värdet} = 0{,}64 \\cdot 500\\ \\mathrm{ml} = 320\\ \\mathrm{ml} $$
+
+Svaret är mindre än 500 ml, som det ska vara när värdet minskar.
+
+**Svar:** 320 ml`,
+                },
+            },
+        },
+        // ── Nivå 2 (Mellan) ────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett busskort kostade 600 kr i månaden. Nu kostar det 690 kr. Med hur många procent har priset ökat? Använd förändringsfaktor.`,
+            answer: { value: 15, unit: '%' },
+            solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{690\\ \\mathrm{kr}}{600\\ \\mathrm{kr}} = 1{,}15 $$
+
+Förändringsfaktorn $1{,}15 = 115\\ \\%$ är större än 1, så priset har ökat. Ökningen är $115\\ \\% - 100\\ \\% = 15\\ \\%$.
+
+**Svar:** Priset har ökat med 15 %.`,
+            varianter: {
+                barn: {
+                    question: `En fotbollsklubb hade 80 barn i sina ungdomslag förra året. I år har klubben 92 barn. Med hur många procent har antalet barn ökat? Använd förändringsfaktor.`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{92\\ \\text{barn}}{80\\ \\text{barn}} = 1{,}15 $$
+
+Förändringsfaktorn $1{,}15 = 115\\ \\%$ är större än 1, så antalet barn har ökat. Ökningen är $115\\ \\% - 100\\ \\% = 15\\ \\%$.
+
+**Svar:** Antalet barn har ökat med 15 %.`,
+                },
+                bygg: {
+                    question: `En pall reglar kostade 4 500 kr. Nu kostar den 5 040 kr. Med hur många procent har priset ökat? Använd förändringsfaktor.`,
+                    answer: { value: 12, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{5\\,040\\ \\mathrm{kr}}{4\\,500\\ \\mathrm{kr}} = 1{,}12 $$
+
+Förändringsfaktorn $1{,}12 = 112\\ \\%$ är större än 1, så priset har ökat. Ökningen är $112\\ \\% - 100\\ \\% = 12\\ \\%$.
+
+**Svar:** Priset har ökat med 12 %.`,
+                },
+                el: {
+                    question: `Elpriset för ett hushåll gick från 1,25 kr/kWh till 1,50 kr/kWh. Med hur många procent ökade elpriset? Använd förändringsfaktor.`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{1{,}5\\ \\mathrm{kr/kWh}}{1{,}25\\ \\mathrm{kr/kWh}} = 1{,}20 $$
+
+Förändringsfaktorn $1{,}20 = 120\\ \\%$ är större än 1, så elpriset har ökat. Ökningen är $120\\ \\% - 100\\ \\% = 20\\ \\%$.
+
+**Svar:** Elpriset har ökat med 20 %.`,
+                },
+                fordon: {
+                    question: `En bilverkstad hade 160 kunder i mars och 184 kunder i april. Med hur många procent ökade antalet kunder? Använd förändringsfaktor.`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{184\\ \\text{kunder}}{160\\ \\text{kunder}} = 1{,}15 $$
+
+Förändringsfaktorn $1{,}15 = 115\\ \\%$ är större än 1, så antalet kunder har ökat. Ökningen är $115\\ \\% - 100\\ \\% = 15\\ \\%$.
+
+**Svar:** Antalet kunder har ökat med 15 %.`,
+                },
+                frisor: {
+                    question: `En salong sålde 50 flaskor hårvård i maj och 58 flaskor i juni. Med hur många procent ökade försäljningen? Använd förändringsfaktor.`,
+                    answer: { value: 16, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{58\\ \\text{flaskor}}{50\\ \\text{flaskor}} = 1{,}16 $$
+
+Förändringsfaktorn $1{,}16 = 116\\ \\%$ är större än 1, så försäljningen har ökat. Ökningen är $116\\ \\% - 100\\ \\% = 16\\ \\%$.
+
+**Svar:** Försäljningen har ökat med 16 %.`,
+                },
+                handel: {
+                    question: `En webbutik sålde för 120 000 kr ett år och för 150 000 kr året efter. Med hur många procent ökade försäljningen? Använd förändringsfaktor.`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{150\\,000\\ \\mathrm{kr}}{120\\,000\\ \\mathrm{kr}} = 1{,}25 $$
+
+Förändringsfaktorn $1{,}25 = 125\\ \\%$ är större än 1, så försäljningen har ökat. Ökningen är $125\\ \\% - 100\\ \\% = 25\\ \\%$.
+
+**Svar:** Försäljningen har ökat med 25 %.`,
+                },
+                hotell: {
+                    question: `En camping hade 1 600 gäster en sommar och 1 712 gäster sommaren efter. Med hur många procent ökade antalet gäster? Använd förändringsfaktor.`,
+                    answer: { value: 7, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{1\\,712\\ \\text{gäster}}{1\\,600\\ \\text{gäster}} = 1{,}07 $$
+
+Förändringsfaktorn $1{,}07 = 107\\ \\%$ är större än 1, så antalet gäster har ökat. Ökningen är $107\\ \\% - 100\\ \\% = 7\\ \\%$.
+
+**Svar:** Antalet gäster har ökat med 7 %.`,
+                },
+                industri: {
+                    question: `En maskin tillverkade 250 detaljer i timmen. Efter en uppgradering tillverkar den 280 detaljer i timmen. Med hur många procent ökade tillverkningen? Använd förändringsfaktor.`,
+                    answer: { value: 12, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{280\\ \\text{detaljer}}{250\\ \\text{detaljer}} = 1{,}12 $$
+
+Förändringsfaktorn $1{,}12 = 112\\ \\%$ är större än 1, så tillverkningen har ökat. Ökningen är $112\\ \\% - 100\\ \\% = 12\\ \\%$.
+
+**Svar:** Tillverkningen har ökat med 12 %.`,
+                },
+                natur: {
+                    question: `En skogsägare fick 450 kr per kubikmeter timmer förra året och 495 kr i år. Med hur många procent ökade priset? Använd förändringsfaktor.`,
+                    answer: { value: 10, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{495\\ \\mathrm{kr}}{450\\ \\mathrm{kr}} = 1{,}10 $$
+
+Förändringsfaktorn $1{,}10 = 110\\ \\%$ är större än 1, så priset har ökat. Ökningen är $110\\ \\% - 100\\ \\% = 10\\ \\%$.
+
+**Svar:** Priset har ökat med 10 %.`,
+                },
+                restaurang: {
+                    question: `En pizzeria sålde 300 pizzor en vecka och 345 pizzor veckan efter. Med hur många procent ökade försäljningen? Använd förändringsfaktor.`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{345\\ \\text{pizzor}}{300\\ \\text{pizzor}} = 1{,}15 $$
+
+Förändringsfaktorn $1{,}15 = 115\\ \\%$ är större än 1, så försäljningen har ökat. Ökningen är $115\\ \\% - 100\\ \\% = 15\\ \\%$.
+
+**Svar:** Försäljningen har ökat med 15 %.`,
+                },
+                vvs: {
+                    question: `Värmekostnaden för en fastighet gick från 40 000 kr till 43 200 kr på ett år. Med hur många procent ökade kostnaden? Använd förändringsfaktor.`,
+                    answer: { value: 8, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{43\\,200\\ \\mathrm{kr}}{40\\,000\\ \\mathrm{kr}} = 1{,}08 $$
+
+Förändringsfaktorn $1{,}08 = 108\\ \\%$ är större än 1, så kostnaden har ökat. Ökningen är $108\\ \\% - 100\\ \\% = 8\\ \\%$.
+
+**Svar:** Kostnaden har ökat med 8 %.`,
+                },
+                vard: {
+                    question: `En vårdcentral hade 1 200 besök i oktober och 1 380 besök i november. Med hur många procent ökade antalet besök? Använd förändringsfaktor.`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{1\\,380\\ \\text{besök}}{1\\,200\\ \\text{besök}} = 1{,}15 $$
+
+Förändringsfaktorn $1{,}15 = 115\\ \\%$ är större än 1, så antalet besök har ökat. Ökningen är $115\\ \\% - 100\\ \\% = 15\\ \\%$.
+
+**Svar:** Antalet besök har ökat med 15 %.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En begagnad cykel kostade 4 000 kr. Efter en prissänkning kostar den 3 400 kr. Med hur många procent har priset sänkts? Använd förändringsfaktor.`,
+            answer: { value: 15, unit: '%' },
+            solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{3\\,400\\ \\mathrm{kr}}{4\\,000\\ \\mathrm{kr}} = 0{,}85 $$
+
+Förändringsfaktorn $0{,}85 = 85\\ \\%$ är mindre än 1, så priset har minskat. Minskningen är $100\\ \\% - 85\\ \\% = 15\\ \\%$.
+
+**Svar:** Priset har minskat med 15 %.`,
+            varianter: {
+                barn: {
+                    question: `En simskola hade 120 elever i höstas och 96 elever i våras. Med hur många procent minskade antalet elever? Använd förändringsfaktor.`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{96\\ \\text{elever}}{120\\ \\text{elever}} = 0{,}80 $$
+
+Förändringsfaktorn $0{,}80 = 80\\ \\%$ är mindre än 1, så antalet elever har minskat. Minskningen är $100\\ \\% - 80\\ \\% = 20\\ \\%$.
+
+**Svar:** Antalet elever har minskat med 20 %.`,
+                },
+                bygg: {
+                    question: `En byggarbetsplats skickade 50 ton avfall till deponi förra året och 38 ton i år. Med hur många procent minskade avfallet till deponi? Använd förändringsfaktor.`,
+                    answer: { value: 24, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{38\\ \\text{ton}}{50\\ \\text{ton}} = 0{,}76 $$
+
+Förändringsfaktorn $0{,}76 = 76\\ \\%$ är mindre än 1, så avfallet har minskat. Minskningen är $100\\ \\% - 76\\ \\% = 24\\ \\%$.
+
+**Svar:** Avfallet har minskat med 24 %.`,
+                },
+                el: {
+                    question: `En skola använde 240 000 kWh el per år. Efter byte till LED-belysning använder den 204 000 kWh per år. Med hur många procent minskade elförbrukningen? Använd förändringsfaktor.`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{204\\,000\\ \\mathrm{kWh}}{240\\,000\\ \\mathrm{kWh}} = 0{,}85 $$
+
+Förändringsfaktorn $0{,}85 = 85\\ \\%$ är mindre än 1, så elförbrukningen har minskat. Minskningen är $100\\ \\% - 85\\ \\% = 15\\ \\%$.
+
+**Svar:** Elförbrukningen har minskat med 15 %.`,
+                },
+                fordon: {
+                    question: `En bil förbrukade 0,80 liter bensin per mil. Efter en service förbrukar den 0,72 liter per mil. Med hur många procent minskade förbrukningen? Använd förändringsfaktor.`,
+                    answer: { value: 10, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{0{,}72\\ \\text{liter per mil}}{0{,}8\\ \\text{liter per mil}} = 0{,}90 $$
+
+Förändringsfaktorn $0{,}90 = 90\\ \\%$ är mindre än 1, så förbrukningen har minskat. Minskningen är $100\\ \\% - 90\\ \\% = 10\\ \\%$.
+
+**Svar:** Förbrukningen har minskat med 10 %.`,
+                },
+                frisor: {
+                    question: `En salong använde 300 engångshanddukar i månaden. Efter byte till tvättbara handdukar använder den 210 engångshanddukar. Med hur många procent minskade användningen? Använd förändringsfaktor.`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{210\\ \\text{handdukar}}{300\\ \\text{handdukar}} = 0{,}70 $$
+
+Förändringsfaktorn $0{,}70 = 70\\ \\%$ är mindre än 1, så användningen har minskat. Minskningen är $100\\ \\% - 70\\ \\% = 30\\ \\%$.
+
+**Svar:** Användningen har minskat med 30 %.`,
+                },
+                handel: {
+                    question: `En butik hade 800 kunder om dagen i december och 640 kunder om dagen i januari. Med hur många procent minskade antalet kunder? Använd förändringsfaktor.`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{640\\ \\text{kunder}}{800\\ \\text{kunder}} = 0{,}80 $$
+
+Förändringsfaktorn $0{,}80 = 80\\ \\%$ är mindre än 1, så antalet kunder har minskat. Minskningen är $100\\ \\% - 80\\ \\% = 20\\ \\%$.
+
+**Svar:** Antalet kunder har minskat med 20 %.`,
+                },
+                hotell: {
+                    question: `Ett hotell tvättade 900 kg lakan i veckan. När gästerna fick välja bort det dagliga bytet tvättas 675 kg i veckan. Med hur många procent minskade tvätten? Använd förändringsfaktor.`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{675\\ \\mathrm{kg}}{900\\ \\mathrm{kg}} = 0{,}75 $$
+
+Förändringsfaktorn $0{,}75 = 75\\ \\%$ är mindre än 1, så tvätten har minskat. Minskningen är $100\\ \\% - 75\\ \\% = 25\\ \\%$.
+
+**Svar:** Tvätten har minskat med 25 %.`,
+                },
+                industri: {
+                    question: `En fabrik kasserade 400 detaljer i månaden. Efter en ny kontroll kasseras 260 detaljer i månaden. Med hur många procent minskade kassationen? Använd förändringsfaktor.`,
+                    answer: { value: 35, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{260\\ \\text{detaljer}}{400\\ \\text{detaljer}} = 0{,}65 $$
+
+Förändringsfaktorn $0{,}65 = 65\\ \\%$ är mindre än 1, så kassationen har minskat. Minskningen är $100\\ \\% - 65\\ \\% = 35\\ \\%$.
+
+**Svar:** Kassationen har minskat med 35 %.`,
+                },
+                natur: {
+                    question: `En gård använde 30 ton handelsgödsel per år och använder nu 24 ton per år. Med hur många procent minskade användningen? Använd förändringsfaktor.`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{24\\ \\text{ton}}{30\\ \\text{ton}} = 0{,}80 $$
+
+Förändringsfaktorn $0{,}80 = 80\\ \\%$ är mindre än 1, så användningen har minskat. Minskningen är $100\\ \\% - 80\\ \\% = 20\\ \\%$.
+
+**Svar:** Användningen har minskat med 20 %.`,
+                },
+                restaurang: {
+                    question: `En skolrestaurang slängde 150 kg mat i veckan. Efter ett projekt mot matsvinn slängs 105 kg i veckan. Med hur många procent minskade svinnet? Använd förändringsfaktor.`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{105\\ \\mathrm{kg}}{150\\ \\mathrm{kg}} = 0{,}70 $$
+
+Förändringsfaktorn $0{,}70 = 70\\ \\%$ är mindre än 1, så svinnet har minskat. Minskningen är $100\\ \\% - 70\\ \\% = 30\\ \\%$.
+
+**Svar:** Svinnet har minskat med 30 %.`,
+                },
+                vvs: {
+                    question: `Ett radhus använde 18 000 kWh för uppvärmning per år. Efter en tilläggsisolering använder det 15 300 kWh per år. Med hur många procent minskade energibehovet? Använd förändringsfaktor.`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{15\\,300\\ \\mathrm{kWh}}{18\\,000\\ \\mathrm{kWh}} = 0{,}85 $$
+
+Förändringsfaktorn $0{,}85 = 85\\ \\%$ är mindre än 1, så energibehovet har minskat. Minskningen är $100\\ \\% - 85\\ \\% = 15\\ \\%$.
+
+**Svar:** Energibehovet har minskat med 15 %.`,
+                },
+                vard: {
+                    question: `Ett sjukhus hade 50 vårdrelaterade infektioner ett år och 44 året efter. Med hur många procent minskade antalet infektioner? Använd förändringsfaktor.`,
+                    answer: { value: 12, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya värdet delat med det gamla värdet:
+
+$$ \\text{förändringsfaktor} = \\dfrac{44\\ \\text{infektioner}}{50\\ \\text{infektioner}} = 0{,}88 $$
+
+Förändringsfaktorn $0{,}88 = 88\\ \\%$ är mindre än 1, så antalet infektioner har minskat. Minskningen är $100\\ \\% - 88\\ \\% = 12\\ \\%$.
+
+**Svar:** Antalet infektioner har minskat med 12 %.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En jacka kostar 450 kr. Priset sänks med 20 %. Kim räknar $0{,}2 \\cdot 450 = 90$ och säger att jackan kostar 90 kr efter sänkningen.<br>a) Förklara vad Kim har gjort fel.<br>b) Vad kostar jackan efter sänkningen?`,
+            answer: { value: 360, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 360, unit: 'kr' },
+            ],
+            solution: `**a)** Kim har multiplicerat med minskningen, 20 % = 0,2. Då får man hur mycket priset sänks, 90 kr, inte det nya priset. Efter en sänkning med 20 % återstår $100\\ \\% - 20\\ \\% = 80\\ \\%$ av priset, så förändringsfaktorn är 0,80.
+
+**Svar:** Kim har räknat ut sänkningen i kronor i stället för det nya priset. Förändringsfaktorn ska vara 0,80, inte 0,2.
+
+**b)**
+
+$$ \\text{nya värdet} = 0{,}80 \\cdot 450\\ \\mathrm{kr} = 360\\ \\mathrm{kr} $$
+
+Kontroll: $450\\ \\mathrm{kr} - 90\\ \\mathrm{kr} = 360\\ \\mathrm{kr}$.
+
+**Svar:** 360 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En vinterjacka kostar 1 600 kr i butik A, som har 30 % rea. I butik B kostar samma jacka 1 150 kr. I vilken butik är jackan billigast, och hur mycket billigare är den där?`,
+            answer: { value: 30, unit: 'kr' },
+            solution: `Hos butik A är förändringsfaktorn $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$, och jackan kostar
+
+$$ 0{,}70 \\cdot 1\\,600\\ \\mathrm{kr} = 1\\,120\\ \\mathrm{kr} $$
+
+Hos butik B kostar jackan 1 150 kr. Det billigaste priset är 1 120 kr, hos butik A. Skillnaden är
+
+$$ 1\\,150\\ \\mathrm{kr} - 1\\,120\\ \\mathrm{kr} = 30\\ \\mathrm{kr} $$
+
+**Svar:** Jackan är billigast hos butik A, 30 kr billigare.`,
+            varianter: {
+                barn: {
+                    question: `Ett fritidshem ska köpa ett pingisbord. Hos leverantör A kostar bordet 6 000 kr, men skolor får 20 % rabatt. Hos leverantör B kostar bordet 4 900 kr. Hos vilken leverantör är bordet billigast, och hur mycket billigare är det där?`,
+                    answer: { value: 100, unit: 'kr' },
+                    solution: `Hos leverantör A är förändringsfaktorn $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$, och bordet kostar
+
+$$ 0{,}80 \\cdot 6\\,000\\ \\mathrm{kr} = 4\\,800\\ \\mathrm{kr} $$
+
+Hos leverantör B kostar bordet 4 900 kr. Det billigaste priset är 4 800 kr, hos leverantör A. Skillnaden är
+
+$$ 4\\,900\\ \\mathrm{kr} - 4\\,800\\ \\mathrm{kr} = 100\\ \\mathrm{kr} $$
+
+**Svar:** Bordet är billigast hos leverantör A, 100 kr billigare.`,
+                },
+                bygg: {
+                    question: `En skruvdragare kostar 2 500 kr hos byggvaruhus A, som har 15 % rabatt. Hos byggvaruhus B kostar den 2 090 kr. Var är skruvdragaren billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 35, unit: 'kr' },
+                    solution: `Hos byggvaruhus A är förändringsfaktorn $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$, och skruvdragaren kostar
+
+$$ 0{,}85 \\cdot 2\\,500\\ \\mathrm{kr} = 2\\,125\\ \\mathrm{kr} $$
+
+Hos byggvaruhus B kostar skruvdragaren 2 090 kr. Det billigaste priset är 2 090 kr, hos byggvaruhus B. Skillnaden är
+
+$$ 2\\,125\\ \\mathrm{kr} - 2\\,090\\ \\mathrm{kr} = 35\\ \\mathrm{kr} $$
+
+**Svar:** Skruvdragaren är billigast hos byggvaruhus B, 35 kr billigare.`,
+                },
+                el: {
+                    question: `En värmekamera kostar 8 400 kr hos grossist A, som ger 25 % rabatt. Hos grossist B kostar den 6 450 kr. Hos vilken grossist är värmekameran billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 150, unit: 'kr' },
+                    solution: `Hos grossist A är förändringsfaktorn $100\\ \\% - 25\\ \\% = 75\\ \\% = 0{,}75$, och värmekameran kostar
+
+$$ 0{,}75 \\cdot 8\\,400\\ \\mathrm{kr} = 6\\,300\\ \\mathrm{kr} $$
+
+Hos grossist B kostar värmekameran 6 450 kr. Det billigaste priset är 6 300 kr, hos grossist A. Skillnaden är
+
+$$ 6\\,450\\ \\mathrm{kr} - 6\\,300\\ \\mathrm{kr} = 150\\ \\mathrm{kr} $$
+
+**Svar:** Värmekameran är billigast hos grossist A, 150 kr billigare.`,
+                },
+                fordon: {
+                    question: `Fyra sommardäck kostar 5 200 kr hos verkstad A, som har 20 % kampanjrabatt. Hos verkstad B kostar däcken 4 250 kr. Var är däcken billigast, och hur mycket billigare är de där?`,
+                    answer: { value: 90, unit: 'kr' },
+                    solution: `Hos verkstad A är förändringsfaktorn $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$, och däcken kostar
+
+$$ 0{,}80 \\cdot 5\\,200\\ \\mathrm{kr} = 4\\,160\\ \\mathrm{kr} $$
+
+Hos verkstad B kostar däcken 4 250 kr. Det billigaste priset är 4 160 kr, hos verkstad A. Skillnaden är
+
+$$ 4\\,250\\ \\mathrm{kr} - 4\\,160\\ \\mathrm{kr} = 90\\ \\mathrm{kr} $$
+
+**Svar:** Däcken är billigast hos verkstad A, 90 kr billigare.`,
+                },
+                frisor: {
+                    question: `En plattång kostar 1 400 kr hos grossist A, som ger 35 % rabatt till salonger. Hos grossist B kostar den 940 kr. Hos vilken grossist är plattången billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 30, unit: 'kr' },
+                    solution: `Hos grossist A är förändringsfaktorn $100\\ \\% - 35\\ \\% = 65\\ \\% = 0{,}65$, och plattången kostar
+
+$$ 0{,}65 \\cdot 1\\,400\\ \\mathrm{kr} = 910\\ \\mathrm{kr} $$
+
+Hos grossist B kostar plattången 940 kr. Det billigaste priset är 910 kr, hos grossist A. Skillnaden är
+
+$$ 940\\ \\mathrm{kr} - 910\\ \\mathrm{kr} = 30\\ \\mathrm{kr} $$
+
+**Svar:** Plattången är billigast hos grossist A, 30 kr billigare.`,
+                },
+                handel: {
+                    question: `En butik ska köpa en låda kassarullar. Leverantör A tar 2 000 kr för lådan och ger 12 % rabatt. Leverantör B tar 1 790 kr. Hos vilken leverantör är lådan billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 30, unit: 'kr' },
+                    solution: `Hos leverantör A är förändringsfaktorn $100\\ \\% - 12\\ \\% = 88\\ \\% = 0{,}88$, och lådan kostar
+
+$$ 0{,}88 \\cdot 2\\,000\\ \\mathrm{kr} = 1\\,760\\ \\mathrm{kr} $$
+
+Hos leverantör B kostar lådan 1 790 kr. Det billigaste priset är 1 760 kr, hos leverantör A. Skillnaden är
+
+$$ 1\\,790\\ \\mathrm{kr} - 1\\,760\\ \\mathrm{kr} = 30\\ \\mathrm{kr} $$
+
+**Svar:** Lådan är billigast hos leverantör A, 30 kr billigare.`,
+                },
+                hotell: {
+                    question: `En vecka på Gran Canaria kostar 9 800 kr hos resebyrå A, som ger 15 % rabatt. Hos resebyrå B kostar samma resa 8 250 kr. Var är resan billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 80, unit: 'kr' },
+                    solution: `Hos resebyrå A är förändringsfaktorn $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$, och resan kostar
+
+$$ 0{,}85 \\cdot 9\\,800\\ \\mathrm{kr} = 8\\,330\\ \\mathrm{kr} $$
+
+Hos resebyrå B kostar resan 8 250 kr. Det billigaste priset är 8 250 kr, hos resebyrå B. Skillnaden är
+
+$$ 8\\,330\\ \\mathrm{kr} - 8\\,250\\ \\mathrm{kr} = 80\\ \\mathrm{kr} $$
+
+**Svar:** Resan är billigast hos resebyrå B, 80 kr billigare.`,
+                },
+                industri: {
+                    question: `Ett skärverktyg kostar 3 600 kr hos leverantör A, som ger 18 % rabatt. Hos leverantör B kostar det 2 990 kr. Hos vilken leverantör är skärverktyget billigast, och hur mycket billigare är det där?`,
+                    answer: { value: 38, unit: 'kr' },
+                    solution: `Hos leverantör A är förändringsfaktorn $100\\ \\% - 18\\ \\% = 82\\ \\% = 0{,}82$, och skärverktyget kostar
+
+$$ 0{,}82 \\cdot 3\\,600\\ \\mathrm{kr} = 2\\,952\\ \\mathrm{kr} $$
+
+Hos leverantör B kostar skärverktyget 2 990 kr. Det billigaste priset är 2 952 kr, hos leverantör A. Skillnaden är
+
+$$ 2\\,990\\ \\mathrm{kr} - 2\\,952\\ \\mathrm{kr} = 38\\ \\mathrm{kr} $$
+
+**Svar:** Skärverktyget är billigast hos leverantör A, 38 kr billigare.`,
+                },
+                natur: {
+                    question: `En motorsåg kostar 7 500 kr hos återförsäljare A, som har 20 % rea. Hos återförsäljare B kostar den 6 100 kr. Var är motorsågen billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 100, unit: 'kr' },
+                    solution: `Hos återförsäljare A är förändringsfaktorn $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$, och motorsågen kostar
+
+$$ 0{,}80 \\cdot 7\\,500\\ \\mathrm{kr} = 6\\,000\\ \\mathrm{kr} $$
+
+Hos återförsäljare B kostar motorsågen 6 100 kr. Det billigaste priset är 6 000 kr, hos återförsäljare A. Skillnaden är
+
+$$ 6\\,100\\ \\mathrm{kr} - 6\\,000\\ \\mathrm{kr} = 100\\ \\mathrm{kr} $$
+
+**Svar:** Motorsågen är billigast hos återförsäljare A, 100 kr billigare.`,
+                },
+                restaurang: {
+                    question: `En kaffemaskin till ett café kostar 24 000 kr hos leverantör A, som ger 15 % rabatt. Hos leverantör B kostar den 20 900 kr. Hos vilken leverantör är kaffemaskinen billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 500, unit: 'kr' },
+                    solution: `Hos leverantör A är förändringsfaktorn $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$, och kaffemaskinen kostar
+
+$$ 0{,}85 \\cdot 24\\,000\\ \\mathrm{kr} = 20\\,400\\ \\mathrm{kr} $$
+
+Hos leverantör B kostar kaffemaskinen 20 900 kr. Det billigaste priset är 20 400 kr, hos leverantör A. Skillnaden är
+
+$$ 20\\,900\\ \\mathrm{kr} - 20\\,400\\ \\mathrm{kr} = 500\\ \\mathrm{kr} $$
+
+**Svar:** Kaffemaskinen är billigast hos leverantör A, 500 kr billigare.`,
+                },
+                vvs: {
+                    question: `En diskbänksblandare kostar 3 200 kr hos grossist A, som ger 40 % rabatt. Hos grossist B kostar den 1 850 kr. Hos vilken grossist är blandaren billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 70, unit: 'kr' },
+                    solution: `Hos grossist A är förändringsfaktorn $100\\ \\% - 40\\ \\% = 60\\ \\% = 0{,}60$, och blandaren kostar
+
+$$ 0{,}60 \\cdot 3\\,200\\ \\mathrm{kr} = 1\\,920\\ \\mathrm{kr} $$
+
+Hos grossist B kostar blandaren 1 850 kr. Det billigaste priset är 1 850 kr, hos grossist B. Skillnaden är
+
+$$ 1\\,920\\ \\mathrm{kr} - 1\\,850\\ \\mathrm{kr} = 70\\ \\mathrm{kr} $$
+
+**Svar:** Blandaren är billigast hos grossist B, 70 kr billigare.`,
+                },
+                vard: {
+                    question: `En blodtrycksmätare kostar 1 250 kr hos leverantör A, som ger 20 % rabatt. Hos leverantör B kostar den 1 050 kr. Hos vilken leverantör är blodtrycksmätaren billigast, och hur mycket billigare är den där?`,
+                    answer: { value: 50, unit: 'kr' },
+                    solution: `Hos leverantör A är förändringsfaktorn $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$, och blodtrycksmätaren kostar
+
+$$ 0{,}80 \\cdot 1\\,250\\ \\mathrm{kr} = 1\\,000\\ \\mathrm{kr} $$
+
+Hos leverantör B kostar blodtrycksmätaren 1 050 kr. Det billigaste priset är 1 000 kr, hos leverantör A. Skillnaden är
+
+$$ 1\\,050\\ \\mathrm{kr} - 1\\,000\\ \\mathrm{kr} = 50\\ \\mathrm{kr} $$
+
+**Svar:** Blodtrycksmätaren är billigast hos leverantör A, 50 kr billigare.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken förändringsfaktor motsvarar en ökning med 0,5 %?`,
+            choices: [
+                '1,5',
+                '1,05',
+                '1,005',
+                '0,995',
+            ],
+            correct: 2,
+            solution: `Lägg ökningen till 100 %:
+
+$$ 100\\ \\% + 0{,}5\\ \\% = 100{,}5\\ \\% = 1{,}005 $$
+
+1,05 hör till en ökning med 5 %, 1,5 till en ökning med 50 % och 0,995 till en minskning med 0,5 %.
+
+**Svar:** 1,005`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En hyra på 7 200 kr i månaden höjs med 2,5 %. Vilken blir den nya hyran? Lös med förändringsfaktor.`,
+            answer: { value: 7380, unit: 'kr' },
+            solution: `Förändringsfaktorn är $100\\ \\% + 2{,}5\\ \\% = 102{,}5\\ \\% = 1{,}025$:
+
+$$ \\text{nya värdet} = 1{,}025 \\cdot 7\\,200\\ \\mathrm{kr} = 7\\,380\\ \\mathrm{kr} $$
+
+Svaret är större än 7 200 kr, som det ska vara när värdet ökar.
+
+**Svar:** 7 380 kr`,
+            varianter: {
+                barn: {
+                    question: `En barnskötare har månadslönen 27 600 kr. Lönen höjs med 3,5 %. Vilken blir den nya månadslönen? Lös med förändringsfaktor.`,
+                    answer: { value: 28566, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}5\\ \\% = 103{,}5\\ \\% = 1{,}035$:
+
+$$ \\text{nya värdet} = 1{,}035 \\cdot 27\\,600\\ \\mathrm{kr} = 28\\,566\\ \\mathrm{kr} $$
+
+Svaret är större än 27 600 kr, som det ska vara när värdet ökar.
+
+**Svar:** 28 566 kr`,
+                },
+                bygg: {
+                    question: `En snickare har timlönen 190 kr. Timlönen höjs med 3,2 %. Vilken blir den nya timlönen? Lös med förändringsfaktor.`,
+                    answer: { value: 196.08, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}2\\ \\% = 103{,}2\\ \\% = 1{,}032$:
+
+$$ \\text{nya värdet} = 1{,}032 \\cdot 190\\ \\mathrm{kr} = 196{,}08\\ \\mathrm{kr} $$
+
+Svaret är större än 190 kr, som det ska vara när värdet ökar.
+
+**Svar:** 196,08 kr`,
+                },
+                el: {
+                    question: `Ett hushåll betalar 2 400 kr per år i fast nätavgift. Avgiften höjs med 4,5 %. Vad blir den nya avgiften? Lös med förändringsfaktor.`,
+                    answer: { value: 2508, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 4{,}5\\ \\% = 104{,}5\\ \\% = 1{,}045$:
+
+$$ \\text{nya värdet} = 1{,}045 \\cdot 2\\,400\\ \\mathrm{kr} = 2\\,508\\ \\mathrm{kr} $$
+
+Svaret är större än 2 400 kr, som det ska vara när värdet ökar.
+
+**Svar:** 2 508 kr`,
+                },
+                fordon: {
+                    question: `En fordonsmekaniker har månadslönen 31 200 kr. Lönen höjs med 2,8 %. Vilken blir den nya månadslönen? Lös med förändringsfaktor.`,
+                    answer: { value: 32073.6, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}8\\ \\% = 102{,}8\\ \\% = 1{,}028$:
+
+$$ \\text{nya värdet} = 1{,}028 \\cdot 31\\,200\\ \\mathrm{kr} = 32\\,073{,}60\\ \\mathrm{kr} $$
+
+Svaret är större än 31 200 kr, som det ska vara när värdet ökar.
+
+**Svar:** 32 073,60 kr`,
+                },
+                frisor: {
+                    question: `En frisör har månadslönen 26 500 kr. Lönen höjs med 3,4 %. Vilken blir den nya månadslönen? Lös med förändringsfaktor.`,
+                    answer: { value: 27401, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}4\\ \\% = 103{,}4\\ \\% = 1{,}034$:
+
+$$ \\text{nya värdet} = 1{,}034 \\cdot 26\\,500\\ \\mathrm{kr} = 27\\,401\\ \\mathrm{kr} $$
+
+Svaret är större än 26 500 kr, som det ska vara när värdet ökar.
+
+**Svar:** 27 401 kr`,
+                },
+                handel: {
+                    question: `En butikssäljare har timlönen 160 kr. Timlönen höjs med 3,5 %. Vilken blir den nya timlönen? Lös med förändringsfaktor.`,
+                    answer: { value: 165.6, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}5\\ \\% = 103{,}5\\ \\% = 1{,}035$:
+
+$$ \\text{nya värdet} = 1{,}035 \\cdot 160\\ \\mathrm{kr} = 165{,}60\\ \\mathrm{kr} $$
+
+Svaret är större än 160 kr, som det ska vara när värdet ökar.
+
+**Svar:** 165,60 kr`,
+                },
+                hotell: {
+                    question: `En receptionist har månadslönen 27 000 kr. Lönen höjs med 2,6 %. Vilken blir den nya månadslönen? Lös med förändringsfaktor.`,
+                    answer: { value: 27702, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}6\\ \\% = 102{,}6\\ \\% = 1{,}026$:
+
+$$ \\text{nya värdet} = 1{,}026 \\cdot 27\\,000\\ \\mathrm{kr} = 27\\,702\\ \\mathrm{kr} $$
+
+Svaret är större än 27 000 kr, som det ska vara när värdet ökar.
+
+**Svar:** 27 702 kr`,
+                },
+                industri: {
+                    question: `En fabrik tillverkar 48 000 förpackningar i veckan. Produktionen ökar med 2,5 %. Hur många förpackningar tillverkas i veckan efter ökningen? Lös med förändringsfaktor.`,
+                    answer: { value: 49200, unit: 'förpackningar' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}5\\ \\% = 102{,}5\\ \\% = 1{,}025$:
+
+$$ \\text{nya värdet} = 1{,}025 \\cdot 48\\,000\\ \\text{förpackningar} = 49\\,200\\ \\text{förpackningar} $$
+
+Svaret är större än 48 000 förpackningar, som det ska vara när värdet ökar.
+
+**Svar:** 49 200 förpackningar`,
+                },
+                natur: {
+                    question: `En hönsgård får 2 400 ägg per dag. Med bättre belysning i stallet ökar antalet ägg med 4,5 %. Hur många ägg får gården per dag efter ökningen? Lös med förändringsfaktor.`,
+                    answer: { value: 2508, unit: 'ägg' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 4{,}5\\ \\% = 104{,}5\\ \\% = 1{,}045$:
+
+$$ \\text{nya värdet} = 1{,}045 \\cdot 2\\,400\\ \\text{ägg} = 2\\,508\\ \\text{ägg} $$
+
+Svaret är större än 2 400 ägg, som det ska vara när värdet ökar.
+
+**Svar:** 2 508 ägg`,
+                },
+                restaurang: {
+                    question: `En kock har månadslönen 28 000 kr. Lönen höjs med 3,5 %. Vilken blir den nya månadslönen? Lös med förändringsfaktor.`,
+                    answer: { value: 28980, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}5\\ \\% = 103{,}5\\ \\% = 1{,}035$:
+
+$$ \\text{nya värdet} = 1{,}035 \\cdot 28\\,000\\ \\mathrm{kr} = 28\\,980\\ \\mathrm{kr} $$
+
+Svaret är större än 28 000 kr, som det ska vara när värdet ökar.
+
+**Svar:** 28 980 kr`,
+                },
+                vvs: {
+                    question: `En hyresgäst betalar 1 250 kr per kvadratmeter och år i hyra för en lokal. Hyran höjs med 4,8 %. Vad blir den nya hyran per kvadratmeter och år? Lös med förändringsfaktor.`,
+                    answer: { value: 1310, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 4{,}8\\ \\% = 104{,}8\\ \\% = 1{,}048$:
+
+$$ \\text{nya värdet} = 1{,}048 \\cdot 1\\,250\\ \\mathrm{kr} = 1\\,310\\ \\mathrm{kr} $$
+
+Svaret är större än 1 250 kr, som det ska vara när värdet ökar.
+
+**Svar:** 1 310 kr`,
+                },
+                vard: {
+                    question: `En sjuksköterska har månadslönen 36 000 kr. Lönen höjs med 3,5 %. Vilken blir den nya månadslönen? Lös med förändringsfaktor.`,
+                    answer: { value: 37260, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}5\\ \\% = 103{,}5\\ \\% = 1{,}035$:
+
+$$ \\text{nya värdet} = 1{,}035 \\cdot 36\\,000\\ \\mathrm{kr} = 37\\,260\\ \\mathrm{kr} $$
+
+Svaret är större än 36 000 kr, som det ska vara när värdet ökar.
+
+**Svar:** 37 260 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En begagnad bil kostar 96 000 kr. Säljaren sänker priset med 12,5 %. Vad kostar bilen efter sänkningen? Lös med förändringsfaktor.`,
+            answer: { value: 84000, unit: 'kr' },
+            solution: `Förändringsfaktorn är $100\\ \\% - 12{,}5\\ \\% = 87{,}5\\ \\% = 0{,}875$:
+
+$$ \\text{nya värdet} = 0{,}875 \\cdot 96\\,000\\ \\mathrm{kr} = 84\\,000\\ \\mathrm{kr} $$
+
+Svaret är mindre än 96 000 kr, som det ska vara när värdet minskar.
+
+**Svar:** 84 000 kr`,
+            varianter: {
+                barn: {
+                    question: `En idrottsförening har 320 medlemmar. Antalet medlemmar minskar med 7,5 %. Hur många medlemmar har föreningen efter minskningen? Lös med förändringsfaktor.`,
+                    answer: { value: 296, unit: 'medlemmar' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 7{,}5\\ \\% = 92{,}5\\ \\% = 0{,}925$:
+
+$$ \\text{nya värdet} = 0{,}925 \\cdot 320\\ \\text{medlemmar} = 296\\ \\text{medlemmar} $$
+
+Svaret är mindre än 320 medlemmar, som det ska vara när värdet minskar.
+
+**Svar:** 296 medlemmar`,
+                },
+                bygg: {
+                    question: `Till en husgrund går det åt 64 m³ betong. Med en ny gjutmetod minskar mängden med 12,5 %. Hur mycket betong går det åt med den nya metoden? Lös med förändringsfaktor.`,
+                    answer: { value: 56, unit: 'm³' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 12{,}5\\ \\% = 87{,}5\\ \\% = 0{,}875$:
+
+$$ \\text{nya värdet} = 0{,}875 \\cdot 64\\ \\mathrm{m^3} = 56\\ \\mathrm{m^3} $$
+
+Svaret är mindre än 64 m³, som det ska vara när värdet minskar.
+
+**Svar:** 56 m³`,
+                },
+                el: {
+                    question: `En solcellsanläggning producerade 9 600 kWh det första året. Efter tio år har produktionen minskat med 4,5 %. Hur mycket producerar anläggningen per år efter tio år? Lös med förändringsfaktor.`,
+                    answer: { value: 9168, unit: 'kWh' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 4{,}5\\ \\% = 95{,}5\\ \\% = 0{,}955$:
+
+$$ \\text{nya värdet} = 0{,}955 \\cdot 9\\,600\\ \\mathrm{kWh} = 9\\,168\\ \\mathrm{kWh} $$
+
+Svaret är mindre än 9 600 kWh, som det ska vara när värdet minskar.
+
+**Svar:** 9 168 kWh`,
+                },
+                fordon: {
+                    question: `En leasingbil är värd 180 000 kr. Efter ett år har värdet minskat med 17,5 %. Vad är bilen värd efter ett år? Lös med förändringsfaktor.`,
+                    answer: { value: 148500, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 17{,}5\\ \\% = 82{,}5\\ \\% = 0{,}825$:
+
+$$ \\text{nya värdet} = 0{,}825 \\cdot 180\\,000\\ \\mathrm{kr} = 148\\,500\\ \\mathrm{kr} $$
+
+Svaret är mindre än 180 000 kr, som det ska vara när värdet minskar.
+
+**Svar:** 148 500 kr`,
+                },
+                frisor: {
+                    question: `En salong har 480 kundbesök i månaden. Under semestern minskar antalet med 12,5 %. Hur många kundbesök har salongen i månaden under semestern? Lös med förändringsfaktor.`,
+                    answer: { value: 420, unit: 'besök' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 12{,}5\\ \\% = 87{,}5\\ \\% = 0{,}875$:
+
+$$ \\text{nya värdet} = 0{,}875 \\cdot 480\\ \\text{besök} = 420\\ \\text{besök} $$
+
+Svaret är mindre än 480 besök, som det ska vara när värdet minskar.
+
+**Svar:** 420 besök`,
+                },
+                handel: {
+                    question: `En butik har ett svinn på 36 000 kr per år. Efter nya rutiner minskar svinnet med 22,5 %. Hur stort blir svinnet per år efter minskningen? Lös med förändringsfaktor.`,
+                    answer: { value: 27900, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 22{,}5\\ \\% = 77{,}5\\ \\% = 0{,}775$:
+
+$$ \\text{nya värdet} = 0{,}775 \\cdot 36\\,000\\ \\mathrm{kr} = 27\\,900\\ \\mathrm{kr} $$
+
+Svaret är mindre än 36 000 kr, som det ska vara när värdet minskar.
+
+**Svar:** 27 900 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell har 2 400 bokade nätter i november. Året efter minskar antalet med 7,5 %. Hur många bokade nätter har hotellet i november året efter? Lös med förändringsfaktor.`,
+                    answer: { value: 2220, unit: 'nätter' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 7{,}5\\ \\% = 92{,}5\\ \\% = 0{,}925$:
+
+$$ \\text{nya värdet} = 0{,}925 \\cdot 2\\,400\\ \\text{nätter} = 2\\,220\\ \\text{nätter} $$
+
+Svaret är mindre än 2 400 nätter, som det ska vara när värdet minskar.
+
+**Svar:** 2 220 nätter`,
+                },
+                industri: {
+                    question: `En maskin har en cykeltid på 48 s. Efter en ombyggnad minskar cykeltiden med 12,5 %. Vilken blir den nya cykeltiden? Lös med förändringsfaktor.`,
+                    answer: { value: 42, unit: 's' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 12{,}5\\ \\% = 87{,}5\\ \\% = 0{,}875$:
+
+$$ \\text{nya värdet} = 0{,}875 \\cdot 48\\ \\mathrm{s} = 42\\ \\mathrm{s} $$
+
+Svaret är mindre än 48 s, som det ska vara när värdet minskar.
+
+**Svar:** 42 s`,
+                },
+                natur: {
+                    question: `En sjö har 1 600 öringar. Under en torr sommar minskar antalet med 2,5 %. Hur många öringar finns det i sjön efter sommaren? Lös med förändringsfaktor.`,
+                    answer: { value: 1560, unit: 'öringar' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 2{,}5\\ \\% = 97{,}5\\ \\% = 0{,}975$:
+
+$$ \\text{nya värdet} = 0{,}975 \\cdot 1\\,600\\ \\text{öringar} = 1\\,560\\ \\text{öringar} $$
+
+Svaret är mindre än 1 600 öringar, som det ska vara när värdet minskar.
+
+**Svar:** 1 560 öringar`,
+                },
+                restaurang: {
+                    question: `Ett bageri säljer 880 limpor i veckan. Under sommaren minskar försäljningen med 12,5 %. Hur många limpor säljer bageriet i veckan under sommaren? Lös med förändringsfaktor.`,
+                    answer: { value: 770, unit: 'limpor' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 12{,}5\\ \\% = 87{,}5\\ \\% = 0{,}875$:
+
+$$ \\text{nya värdet} = 0{,}875 \\cdot 880\\ \\text{limpor} = 770\\ \\text{limpor} $$
+
+Svaret är mindre än 880 limpor, som det ska vara när värdet minskar.
+
+**Svar:** 770 limpor`,
+                },
+                vvs: {
+                    question: `En fastighet använder 4 800 m³ vatten per år. Med snålspolande blandare minskar förbrukningen med 7,5 %. Hur mycket vatten används per år efter minskningen? Lös med förändringsfaktor.`,
+                    answer: { value: 4440, unit: 'm³' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 7{,}5\\ \\% = 92{,}5\\ \\% = 0{,}925$:
+
+$$ \\text{nya värdet} = 0{,}925 \\cdot 4\\,800\\ \\mathrm{m^3} = 4\\,440\\ \\mathrm{m^3} $$
+
+Svaret är mindre än 4 800 m³, som det ska vara när värdet minskar.
+
+**Svar:** 4 440 m³`,
+                },
+                vard: {
+                    question: `Ett äldreboende använder 2 400 engångsförkläden i månaden. Efter nya rutiner minskar användningen med 12,5 %. Hur många förkläden används i månaden efter minskningen? Lös med förändringsfaktor.`,
+                    answer: { value: 2100, unit: 'förkläden' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 12{,}5\\ \\% = 87{,}5\\ \\% = 0{,}875$:
+
+$$ \\text{nya värdet} = 0{,}875 \\cdot 2\\,400\\ \\text{förkläden} = 2\\,100\\ \\text{förkläden} $$
+
+Svaret är mindre än 2 400 förkläden, som det ska vara när värdet minskar.
+
+**Svar:** 2 100 förkläden`,
+                },
+            },
+        },
+        // ── Nivå 3 (Avancerad) ────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Efter en höjning med 25 % kostar ett månadskort 1 000 kr. Vad kostade månadskortet före höjningen?`,
+            answer: { value: 800, unit: 'kr' },
+            solution: `Ökningen med 25 % ger förändringsfaktorn $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}25 \\cdot x = 1\\,000 $$
+
+Dividera båda led med 1,25:
+
+$$ \\dfrac{1{,}25 \\cdot x}{\\boldsymbol{1{,}25}} = \\dfrac{1\\,000}{\\boldsymbol{1{,}25}} $$
+
+$$ x = 800 $$
+
+Kontroll: $1{,}25 \\cdot 800\\ \\mathrm{kr} = 1\\,000\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 800 kr`,
+            varianter: {
+                barn: {
+                    question: `En förskola betalar 3 300 kr för en kurs i första hjälpen, efter att priset höjts med 10 %. Vad kostade kursen före höjningen?`,
+                    answer: { value: 3000, unit: 'kr' },
+                    solution: `Ökningen med 10 % ger förändringsfaktorn $100\\ \\% + 10\\ \\% = 110\\ \\% = 1{,}10$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}10 \\cdot x = 3\\,300 $$
+
+Dividera båda led med 1,10:
+
+$$ \\dfrac{1{,}10 \\cdot x}{\\boldsymbol{1{,}10}} = \\dfrac{3\\,300}{\\boldsymbol{1{,}10}} $$
+
+$$ x = 3\\,000 $$
+
+Kontroll: $1{,}10 \\cdot 3\\,000\\ \\mathrm{kr} = 3\\,300\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 3 000 kr`,
+                },
+                bygg: {
+                    question: `Efter en prishöjning på 8 % kostar en pall isolering 4 860 kr. Vad kostade pallen före höjningen?`,
+                    answer: { value: 4500, unit: 'kr' },
+                    solution: `Ökningen med 8 % ger förändringsfaktorn $100\\ \\% + 8\\ \\% = 108\\ \\% = 1{,}08$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}08 \\cdot x = 4\\,860 $$
+
+Dividera båda led med 1,08:
+
+$$ \\dfrac{1{,}08 \\cdot x}{\\boldsymbol{1{,}08}} = \\dfrac{4\\,860}{\\boldsymbol{1{,}08}} $$
+
+$$ x = 4\\,500 $$
+
+Kontroll: $1{,}08 \\cdot 4\\,500\\ \\mathrm{kr} = 4\\,860\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 4 500 kr`,
+                },
+                el: {
+                    question: `Efter en höjning med 15 % är en elfirmas timpris 805 kr. Vad var timpriset före höjningen?`,
+                    answer: { value: 700, unit: 'kr' },
+                    solution: `Ökningen med 15 % ger förändringsfaktorn $100\\ \\% + 15\\ \\% = 115\\ \\% = 1{,}15$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}15 \\cdot x = 805 $$
+
+Dividera båda led med 1,15:
+
+$$ \\dfrac{1{,}15 \\cdot x}{\\boldsymbol{1{,}15}} = \\dfrac{805}{\\boldsymbol{1{,}15}} $$
+
+$$ x = 700 $$
+
+Kontroll: $1{,}15 \\cdot 700\\ \\mathrm{kr} = 805\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 700 kr`,
+                },
+                fordon: {
+                    question: `Efter en höjning med 12 % kostar en bilbesiktning 504 kr. Vad kostade besiktningen före höjningen?`,
+                    answer: { value: 450, unit: 'kr' },
+                    solution: `Ökningen med 12 % ger förändringsfaktorn $100\\ \\% + 12\\ \\% = 112\\ \\% = 1{,}12$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}12 \\cdot x = 504 $$
+
+Dividera båda led med 1,12:
+
+$$ \\dfrac{1{,}12 \\cdot x}{\\boldsymbol{1{,}12}} = \\dfrac{504}{\\boldsymbol{1{,}12}} $$
+
+$$ x = 450 $$
+
+Kontroll: $1{,}12 \\cdot 450\\ \\mathrm{kr} = 504\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 450 kr`,
+                },
+                frisor: {
+                    question: `Efter en höjning med 6 % kostar en klippning 583 kr. Vad kostade klippningen före höjningen?`,
+                    answer: { value: 550, unit: 'kr' },
+                    solution: `Ökningen med 6 % ger förändringsfaktorn $100\\ \\% + 6\\ \\% = 106\\ \\% = 1{,}06$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}06 \\cdot x = 583 $$
+
+Dividera båda led med 1,06:
+
+$$ \\dfrac{1{,}06 \\cdot x}{\\boldsymbol{1{,}06}} = \\dfrac{583}{\\boldsymbol{1{,}06}} $$
+
+$$ x = 550 $$
+
+Kontroll: $1{,}06 \\cdot 550\\ \\mathrm{kr} = 583\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 550 kr`,
+                },
+                handel: {
+                    question: `I en butik kostar en vara 1 125 kr med 25 % moms. Momsen räknas på priset utan moms. Vad kostar varan utan moms?`,
+                    answer: { value: 900, unit: 'kr' },
+                    solution: `Momsen läggs på priset utan moms, så priset med moms är en ökning med 25 %. Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}25 \\cdot x = 1\\,125 $$
+
+Dividera båda led med 1,25:
+
+$$ \\dfrac{1{,}25 \\cdot x}{\\boldsymbol{1{,}25}} = \\dfrac{1\\,125}{\\boldsymbol{1{,}25}} $$
+
+$$ x = 900 $$
+
+Kontroll: $1{,}25 \\cdot 900\\ \\mathrm{kr} = 1\\,125\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 900 kr`,
+                },
+                hotell: {
+                    question: `Under högsäsong kostar en stuga 1 680 kr per natt, vilket är 40 % mer än under lågsäsong. Vad kostar stugan per natt under lågsäsong?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Ökningen med 40 % ger förändringsfaktorn $100\\ \\% + 40\\ \\% = 140\\ \\% = 1{,}40$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}40 \\cdot x = 1\\,680 $$
+
+Dividera båda led med 1,40:
+
+$$ \\dfrac{1{,}40 \\cdot x}{\\boldsymbol{1{,}40}} = \\dfrac{1\\,680}{\\boldsymbol{1{,}40}} $$
+
+$$ x = 1\\,200 $$
+
+Kontroll: $1{,}40 \\cdot 1\\,200\\ \\mathrm{kr} = 1\\,680\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 1 200 kr`,
+                },
+                industri: {
+                    question: `Efter en ökning med 20 % tillverkar en produktionslinje 3 000 detaljer per dag. Hur många detaljer per dag tillverkade linjen före ökningen?`,
+                    answer: { value: 2500, unit: 'detaljer' },
+                    solution: `Ökningen med 20 % ger förändringsfaktorn $100\\ \\% + 20\\ \\% = 120\\ \\% = 1{,}20$. Kalla värdet före ökningen $x$ detaljer. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}20 \\cdot x = 3\\,000 $$
+
+Dividera båda led med 1,20:
+
+$$ \\dfrac{1{,}20 \\cdot x}{\\boldsymbol{1{,}20}} = \\dfrac{3\\,000}{\\boldsymbol{1{,}20}} $$
+
+$$ x = 2\\,500 $$
+
+Kontroll: $1{,}20 \\cdot 2\\,500\\ \\text{detaljer} = 3\\,000\\ \\text{detaljer}$, som det ska.
+
+**Svar:** 2 500 detaljer`,
+                },
+                natur: {
+                    question: `Efter en ökning med 30 % har en fårbesättning 52 tackor. Hur många tackor fanns det före ökningen?`,
+                    answer: { value: 40, unit: 'tackor' },
+                    solution: `Ökningen med 30 % ger förändringsfaktorn $100\\ \\% + 30\\ \\% = 130\\ \\% = 1{,}30$. Kalla värdet före ökningen $x$ tackor. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}30 \\cdot x = 52 $$
+
+Dividera båda led med 1,30:
+
+$$ \\dfrac{1{,}30 \\cdot x}{\\boldsymbol{1{,}30}} = \\dfrac{52}{\\boldsymbol{1{,}30}} $$
+
+$$ x = 40 $$
+
+Kontroll: $1{,}30 \\cdot 40\\ \\text{tackor} = 52\\ \\text{tackor}$, som det ska.
+
+**Svar:** 40 tackor`,
+                },
+                restaurang: {
+                    question: `Efter en prishöjning på 12 % kostar en lunch 140 kr. Vad kostade lunchen före höjningen?`,
+                    answer: { value: 125, unit: 'kr' },
+                    solution: `Ökningen med 12 % ger förändringsfaktorn $100\\ \\% + 12\\ \\% = 112\\ \\% = 1{,}12$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}12 \\cdot x = 140 $$
+
+Dividera båda led med 1,12:
+
+$$ \\dfrac{1{,}12 \\cdot x}{\\boldsymbol{1{,}12}} = \\dfrac{140}{\\boldsymbol{1{,}12}} $$
+
+$$ x = 125 $$
+
+Kontroll: $1{,}12 \\cdot 125\\ \\mathrm{kr} = 140\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 125 kr`,
+                },
+                vvs: {
+                    question: `Efter en höjning med 5 % kostar fjärrvärmen för ett hus 18 900 kr per år. Vad kostade fjärrvärmen per år före höjningen?`,
+                    answer: { value: 18000, unit: 'kr' },
+                    solution: `Ökningen med 5 % ger förändringsfaktorn $100\\ \\% + 5\\ \\% = 105\\ \\% = 1{,}05$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}05 \\cdot x = 18\\,900 $$
+
+Dividera båda led med 1,05:
+
+$$ \\dfrac{1{,}05 \\cdot x}{\\boldsymbol{1{,}05}} = \\dfrac{18\\,900}{\\boldsymbol{1{,}05}} $$
+
+$$ x = 18\\,000 $$
+
+Kontroll: $1{,}05 \\cdot 18\\,000\\ \\mathrm{kr} = 18\\,900\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 18 000 kr`,
+                },
+                vard: {
+                    question: `Efter en lönehöjning med 4 % har en undersköterska timlönen 182 kr. Vad var timlönen före höjningen?`,
+                    answer: { value: 175, unit: 'kr' },
+                    solution: `Ökningen med 4 % ger förändringsfaktorn $100\\ \\% + 4\\ \\% = 104\\ \\% = 1{,}04$. Kalla värdet före ökningen $x$ kr. Det nya värdet är förändringsfaktorn gånger det gamla:
+
+$$ 1{,}04 \\cdot x = 182 $$
+
+Dividera båda led med 1,04:
+
+$$ \\dfrac{1{,}04 \\cdot x}{\\boldsymbol{1{,}04}} = \\dfrac{182}{\\boldsymbol{1{,}04}} $$
+
+$$ x = 175 $$
+
+Kontroll: $1{,}04 \\cdot 175\\ \\mathrm{kr} = 182\\ \\mathrm{kr}$, som det ska.
+
+**Svar:** 175 kr`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett pris höjs med 50 %. Sedan sänks det nya priset med 50 %. Hur förhåller sig slutpriset till priset från början?`,
+            choices: [
+                'Det är 25 % lägre',
+                'Det är lika stort',
+                'Det är 25 % högre',
+                'Det är 50 % lägre',
+            ],
+            correct: 0,
+            solution: `Höjningen ger förändringsfaktorn 1,5 och sänkningen förändringsfaktorn 0,5. Båda förändringarna tillsammans ger
+
+$$ 1{,}5 \\cdot 0{,}5 = 0{,}75 = 75\\ \\% $$
+
+Slutpriset är 75 % av priset från början, alltså $100\\ \\% - 75\\ \\% = 25\\ \\%$ lägre. Sänkningen räknas på det högre priset och tar därför bort fler kronor än höjningen lade till.
+
+**Svar:** Det är 25 % lägre.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett månadskort kostar 800 kr. Priset höjs med 10 % två år i rad. Med hur många procent har priset ökat totalt?`,
+            answer: { value: 21, unit: '%' },
+            solution: `Varje ökning med 10 % ger förändringsfaktorn $100\\ \\% + 10\\ \\% = 110\\ \\% = 1{,}10$. Två ökningar efter varandra betyder att vi multiplicerar med 1,10 två gånger:
+
+$$ 1{,}10 \\cdot 1{,}10 \\cdot 800\\ \\mathrm{kr} = 968\\ \\mathrm{kr} $$
+
+Den totala förändringsfaktorn är $1{,}10 \\cdot 1{,}10 = 1{,}21$, och $1{,}21 = 121\\ \\%$. Den totala ökningen är alltså $121\\ \\% - 100\\ \\% = 21\\ \\%$.
+
+Det är mer än $2 \\cdot 10\\ \\% = 20\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Priset har ökat med 21 % totalt.`,
+            varianter: {
+                barn: {
+                    question: `En scoutkår har 50 medlemmar. Antalet medlemmar ökar med 20 % två år i rad. Med hur många procent har antalet ökat totalt?`,
+                    answer: { value: 44, unit: '%' },
+                    solution: `Varje ökning med 20 % ger förändringsfaktorn $100\\ \\% + 20\\ \\% = 120\\ \\% = 1{,}20$. Två ökningar efter varandra betyder att vi multiplicerar med 1,20 två gånger:
+
+$$ 1{,}20 \\cdot 1{,}20 \\cdot 50\\ \\text{medlemmar} = 72\\ \\text{medlemmar} $$
+
+Den totala förändringsfaktorn är $1{,}20 \\cdot 1{,}20 = 1{,}44$, och $1{,}44 = 144\\ \\%$. Den totala ökningen är alltså $144\\ \\% - 100\\ \\% = 44\\ \\%$.
+
+Det är mer än $2 \\cdot 20\\ \\% = 40\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Antalet medlemmar har ökat med 44 % totalt.`,
+                },
+                bygg: {
+                    question: `En kubikmeter virke kostar 4 000 kr. Under ett år höjs priset med 5 % två gånger. Med hur många procent har priset ökat totalt?`,
+                    answer: { value: 10.25, unit: '%' },
+                    solution: `Varje ökning med 5 % ger förändringsfaktorn $100\\ \\% + 5\\ \\% = 105\\ \\% = 1{,}05$. Två ökningar efter varandra betyder att vi multiplicerar med 1,05 två gånger:
+
+$$ 1{,}05 \\cdot 1{,}05 \\cdot 4\\,000\\ \\mathrm{kr} = 4\\,410\\ \\mathrm{kr} $$
+
+Den totala förändringsfaktorn är $1{,}05 \\cdot 1{,}05 = 1{,}1025$, och $1{,}1025 = 110{,}25\\ \\%$. Den totala ökningen är alltså $110{,}25\\ \\% - 100\\ \\% = 10{,}25\\ \\%$.
+
+Det är mer än $2 \\cdot 5\\ \\% = 10\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Priset har ökat med 10,25 % totalt.`,
+                },
+                el: {
+                    question: `En elfirmas timpris är 600 kr. Timpriset höjs med 10 % två år i rad. Med hur många procent har timpriset ökat totalt?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `Varje ökning med 10 % ger förändringsfaktorn $100\\ \\% + 10\\ \\% = 110\\ \\% = 1{,}10$. Två ökningar efter varandra betyder att vi multiplicerar med 1,10 två gånger:
+
+$$ 1{,}10 \\cdot 1{,}10 \\cdot 600\\ \\mathrm{kr} = 726\\ \\mathrm{kr} $$
+
+Den totala förändringsfaktorn är $1{,}10 \\cdot 1{,}10 = 1{,}21$, och $1{,}21 = 121\\ \\%$. Den totala ökningen är alltså $121\\ \\% - 100\\ \\% = 21\\ \\%$.
+
+Det är mer än $2 \\cdot 10\\ \\% = 20\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Timpriset har ökat med 21 % totalt.`,
+                },
+                fordon: {
+                    question: `En service kostar 2 000 kr. Priset höjs med 15 % två år i rad. Med hur många procent har priset ökat totalt?`,
+                    answer: { value: 32.25, unit: '%' },
+                    solution: `Varje ökning med 15 % ger förändringsfaktorn $100\\ \\% + 15\\ \\% = 115\\ \\% = 1{,}15$. Två ökningar efter varandra betyder att vi multiplicerar med 1,15 två gånger:
+
+$$ 1{,}15 \\cdot 1{,}15 \\cdot 2\\,000\\ \\mathrm{kr} = 2\\,645\\ \\mathrm{kr} $$
+
+Den totala förändringsfaktorn är $1{,}15 \\cdot 1{,}15 = 1{,}3225$, och $1{,}3225 = 132{,}25\\ \\%$. Den totala ökningen är alltså $132{,}25\\ \\% - 100\\ \\% = 32{,}25\\ \\%$.
+
+Det är mer än $2 \\cdot 15\\ \\% = 30\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Priset har ökat med 32,25 % totalt.`,
+                },
+                frisor: {
+                    question: `En salong har 300 kunder i månaden. Antalet kunder ökar med 20 % två månader i rad. Med hur många procent har antalet kunder ökat totalt?`,
+                    answer: { value: 44, unit: '%' },
+                    solution: `Varje ökning med 20 % ger förändringsfaktorn $100\\ \\% + 20\\ \\% = 120\\ \\% = 1{,}20$. Två ökningar efter varandra betyder att vi multiplicerar med 1,20 två gånger:
+
+$$ 1{,}20 \\cdot 1{,}20 \\cdot 300\\ \\text{kunder} = 432\\ \\text{kunder} $$
+
+Den totala förändringsfaktorn är $1{,}20 \\cdot 1{,}20 = 1{,}44$, och $1{,}44 = 144\\ \\%$. Den totala ökningen är alltså $144\\ \\% - 100\\ \\% = 44\\ \\%$.
+
+Det är mer än $2 \\cdot 20\\ \\% = 40\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Antalet kunder har ökat med 44 % totalt.`,
+                },
+                handel: {
+                    question: `En webbutik säljer för 200 000 kr per år. Försäljningen ökar med 30 % två år i rad. Med hur många procent har försäljningen ökat totalt?`,
+                    answer: { value: 69, unit: '%' },
+                    solution: `Varje ökning med 30 % ger förändringsfaktorn $100\\ \\% + 30\\ \\% = 130\\ \\% = 1{,}30$. Två ökningar efter varandra betyder att vi multiplicerar med 1,30 två gånger:
+
+$$ 1{,}30 \\cdot 1{,}30 \\cdot 200\\,000\\ \\mathrm{kr} = 338\\,000\\ \\mathrm{kr} $$
+
+Den totala förändringsfaktorn är $1{,}30 \\cdot 1{,}30 = 1{,}69$, och $1{,}69 = 169\\ \\%$. Den totala ökningen är alltså $169\\ \\% - 100\\ \\% = 69\\ \\%$.
+
+Det är mer än $2 \\cdot 30\\ \\% = 60\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Försäljningen har ökat med 69 % totalt.`,
+                },
+                hotell: {
+                    question: `Ett hotell har 5 000 gästnätter per år. Antalet ökar med 10 % två år i rad. Med hur många procent har antalet gästnätter ökat totalt?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `Varje ökning med 10 % ger förändringsfaktorn $100\\ \\% + 10\\ \\% = 110\\ \\% = 1{,}10$. Två ökningar efter varandra betyder att vi multiplicerar med 1,10 två gånger:
+
+$$ 1{,}10 \\cdot 1{,}10 \\cdot 5\\,000\\ \\text{gästnätter} = 6\\,050\\ \\text{gästnätter} $$
+
+Den totala förändringsfaktorn är $1{,}10 \\cdot 1{,}10 = 1{,}21$, och $1{,}21 = 121\\ \\%$. Den totala ökningen är alltså $121\\ \\% - 100\\ \\% = 21\\ \\%$.
+
+Det är mer än $2 \\cdot 10\\ \\% = 20\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Antalet gästnätter har ökat med 21 % totalt.`,
+                },
+                industri: {
+                    question: `En maskin tillverkar 400 detaljer per skift. Efter två uppgraderingar har produktionen ökat med 5 % två gånger. Med hur många procent har produktionen ökat totalt?`,
+                    answer: { value: 10.25, unit: '%' },
+                    solution: `Varje ökning med 5 % ger förändringsfaktorn $100\\ \\% + 5\\ \\% = 105\\ \\% = 1{,}05$. Två ökningar efter varandra betyder att vi multiplicerar med 1,05 två gånger:
+
+$$ 1{,}05 \\cdot 1{,}05 \\cdot 400\\ \\text{detaljer} = 441\\ \\text{detaljer} $$
+
+Den totala förändringsfaktorn är $1{,}05 \\cdot 1{,}05 = 1{,}1025$, och $1{,}1025 = 110{,}25\\ \\%$. Den totala ökningen är alltså $110{,}25\\ \\% - 100\\ \\% = 10{,}25\\ \\%$.
+
+Det är mer än $2 \\cdot 5\\ \\% = 10\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Produktionen har ökat med 10,25 % totalt.`,
+                },
+                natur: {
+                    question: `I ett område finns 80 vildsvin. Antalet ökar med 25 % två år i rad. Med hur många procent har antalet vildsvin ökat totalt?`,
+                    answer: { value: 56.25, unit: '%' },
+                    solution: `Varje ökning med 25 % ger förändringsfaktorn $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$. Två ökningar efter varandra betyder att vi multiplicerar med 1,25 två gånger:
+
+$$ 1{,}25 \\cdot 1{,}25 \\cdot 80\\ \\text{vildsvin} = 125\\ \\text{vildsvin} $$
+
+Den totala förändringsfaktorn är $1{,}25 \\cdot 1{,}25 = 1{,}5625$, och $1{,}5625 = 156{,}25\\ \\%$. Den totala ökningen är alltså $156{,}25\\ \\% - 100\\ \\% = 56{,}25\\ \\%$.
+
+Det är mer än $2 \\cdot 25\\ \\% = 50\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Antalet vildsvin har ökat med 56,25 % totalt.`,
+                },
+                restaurang: {
+                    question: `Ett paket smör kostar 50 kr. Under ett år höjs priset med 20 % två gånger. Med hur många procent har priset ökat totalt?`,
+                    answer: { value: 44, unit: '%' },
+                    solution: `Varje ökning med 20 % ger förändringsfaktorn $100\\ \\% + 20\\ \\% = 120\\ \\% = 1{,}20$. Två ökningar efter varandra betyder att vi multiplicerar med 1,20 två gånger:
+
+$$ 1{,}20 \\cdot 1{,}20 \\cdot 50\\ \\mathrm{kr} = 72\\ \\mathrm{kr} $$
+
+Den totala förändringsfaktorn är $1{,}20 \\cdot 1{,}20 = 1{,}44$, och $1{,}44 = 144\\ \\%$. Den totala ökningen är alltså $144\\ \\% - 100\\ \\% = 44\\ \\%$.
+
+Det är mer än $2 \\cdot 20\\ \\% = 40\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Priset har ökat med 44 % totalt.`,
+                },
+                vvs: {
+                    question: `Fjärrvärmen för ett hus kostar 20 000 kr per år. Priset höjs med 8 % två år i rad. Med hur många procent har priset ökat totalt?`,
+                    answer: { value: 16.64, unit: '%' },
+                    solution: `Varje ökning med 8 % ger förändringsfaktorn $100\\ \\% + 8\\ \\% = 108\\ \\% = 1{,}08$. Två ökningar efter varandra betyder att vi multiplicerar med 1,08 två gånger:
+
+$$ 1{,}08 \\cdot 1{,}08 \\cdot 20\\,000\\ \\mathrm{kr} = 23\\,328\\ \\mathrm{kr} $$
+
+Den totala förändringsfaktorn är $1{,}08 \\cdot 1{,}08 = 1{,}1664$, och $1{,}1664 = 116{,}64\\ \\%$. Den totala ökningen är alltså $116{,}64\\ \\% - 100\\ \\% = 16{,}64\\ \\%$.
+
+Det är mer än $2 \\cdot 8\\ \\% = 16\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Priset har ökat med 16,64 % totalt.`,
+                },
+                vard: {
+                    question: `En vårdcentral har 4 000 listade patienter. Antalet ökar med 15 % två år i rad. Med hur många procent har antalet patienter ökat totalt?`,
+                    answer: { value: 32.25, unit: '%' },
+                    solution: `Varje ökning med 15 % ger förändringsfaktorn $100\\ \\% + 15\\ \\% = 115\\ \\% = 1{,}15$. Två ökningar efter varandra betyder att vi multiplicerar med 1,15 två gånger:
+
+$$ 1{,}15 \\cdot 1{,}15 \\cdot 4\\,000\\ \\text{patienter} = 5\\,290\\ \\text{patienter} $$
+
+Den totala förändringsfaktorn är $1{,}15 \\cdot 1{,}15 = 1{,}3225$, och $1{,}3225 = 132{,}25\\ \\%$. Den totala ökningen är alltså $132{,}25\\ \\% - 100\\ \\% = 32{,}25\\ \\%$.
+
+Det är mer än $2 \\cdot 15\\ \\% = 30\\ \\%$, eftersom den andra ökningen räknas på det större värdet.
+
+**Svar:** Antalet patienter har ökat med 32,25 % totalt.`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ahmed tjänar 25 % mer än Stina. Hur många procent mindre än Ahmed tjänar Stina?`,
+            answer: { value: 20, unit: '%' },
+            solution: `Kalla Stinas lön $x$ kr. Ahmed tjänar 25 % mer, så hans lön är $1{,}25x$ kr. Stinas lön jämförs med Ahmeds, så Ahmeds lön är det hela:
+
+$$ \\dfrac{x}{1{,}25x} = \\dfrac{1}{1{,}25} = 0{,}8 = 80\\ \\% $$
+
+Stina tjänar 80 % av Ahmeds lön, alltså $100\\ \\% - 80\\ \\% = 20\\ \\%$ mindre. Det blir inte 25 %, eftersom procenten nu räknas på Ahmeds högre lön.
+
+**Svar:** Stina tjänar 20 % mindre än Ahmed.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En soffa kostar 8 000 kr. På rean sänks priset med 20 %. Efter rean höjs priset tillbaka till 8 000 kr. Med hur många procent höjs priset?`,
+            answer: { value: 25, unit: '%' },
+            solution: `Efter sänkningen är värdet
+
+$$ 0{,}80 \\cdot 8\\,000\\ \\mathrm{kr} = 6\\,400\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 8 000 kr ska 6 400 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{8\\,000\\ \\mathrm{kr}}{6\\,400\\ \\mathrm{kr}} = 1{,}25 $$
+
+$1{,}25 = 125\\ \\%$, och $125\\ \\% - 100\\ \\% = 25\\ \\%$. Höjningen blir större än sänkningen (20 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med 25 %.`,
+            varianter: {
+                barn: {
+                    question: `Ett badhus sänker entrépriset för barn från 60 kr med 25 % under sportlovet. Efter lovet höjs priset tillbaka till 60 kr. Med hur många procent höjs priset?`,
+                    answer: { value: 33.3, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}75 \\cdot 60\\ \\mathrm{kr} = 45\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 60 kr ska 45 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{60\\ \\mathrm{kr}}{45\\ \\mathrm{kr}} \\approx 1{,}333 $$
+
+$1{,}333 = 133{,}3\\ \\%$, och $133{,}3\\ \\% - 100\\ \\% = 33{,}3\\ \\%$. Höjningen blir större än sänkningen (25 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med cirka 33,3 %.`,
+                },
+                bygg: {
+                    question: `En byggfirma sänker sitt timpris från 600 kr med 10 % under vintern. På våren höjs timpriset tillbaka till 600 kr. Med hur många procent höjs timpriset?`,
+                    answer: { value: 11.1, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}90 \\cdot 600\\ \\mathrm{kr} = 540\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 600 kr ska 540 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{600\\ \\mathrm{kr}}{540\\ \\mathrm{kr}} \\approx 1{,}111 $$
+
+$1{,}111 = 111{,}1\\ \\%$, och $111{,}1\\ \\% - 100\\ \\% = 11{,}1\\ \\%$. Höjningen blir större än sänkningen (10 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Timpriset höjs med cirka 11,1 %.`,
+                },
+                el: {
+                    question: `En elfirma sänker priset på en laddbox från 10 000 kr med 20 % under en kampanj. Efter kampanjen höjs priset tillbaka till 10 000 kr. Med hur många procent höjs priset?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}80 \\cdot 10\\,000\\ \\mathrm{kr} = 8\\,000\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 10 000 kr ska 8 000 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{10\\,000\\ \\mathrm{kr}}{8\\,000\\ \\mathrm{kr}} = 1{,}25 $$
+
+$1{,}25 = 125\\ \\%$, och $125\\ \\% - 100\\ \\% = 25\\ \\%$. Höjningen blir större än sänkningen (20 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med 25 %.`,
+                },
+                fordon: {
+                    question: `En verkstad sänker priset för däckförvaring från 800 kr med 25 % under maj. I juni höjs priset tillbaka till 800 kr. Med hur många procent höjs priset?`,
+                    answer: { value: 33.3, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}75 \\cdot 800\\ \\mathrm{kr} = 600\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 800 kr ska 600 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{800\\ \\mathrm{kr}}{600\\ \\mathrm{kr}} \\approx 1{,}333 $$
+
+$1{,}333 = 133{,}3\\ \\%$, och $133{,}3\\ \\% - 100\\ \\% = 33{,}3\\ \\%$. Höjningen blir större än sänkningen (25 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med cirka 33,3 %.`,
+                },
+                frisor: {
+                    question: `En salong sänker priset på en permanent från 1 500 kr med 40 % under en vecka. Veckan efter höjs priset tillbaka till 1 500 kr. Med hur många procent höjs priset?`,
+                    answer: { value: 66.7, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}60 \\cdot 1\\,500\\ \\mathrm{kr} = 900\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 1 500 kr ska 900 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{1\\,500\\ \\mathrm{kr}}{900\\ \\mathrm{kr}} \\approx 1{,}667 $$
+
+$1{,}667 = 166{,}7\\ \\%$, och $166{,}7\\ \\% - 100\\ \\% = 66{,}7\\ \\%$. Höjningen blir större än sänkningen (40 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med cirka 66,7 %.`,
+                },
+                handel: {
+                    question: `En butik sänker priset på en tröja från 500 kr med 50 % på rean. Efter rean höjs priset tillbaka till 500 kr. Med hur många procent höjs priset?`,
+                    answer: { value: 100, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}50 \\cdot 500\\ \\mathrm{kr} = 250\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 500 kr ska 250 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{500\\ \\mathrm{kr}}{250\\ \\mathrm{kr}} = 2{,}00 $$
+
+$2{,}00 = 200\\ \\%$, och $200\\ \\% - 100\\ \\% = 100\\ \\%$. Höjningen blir större än sänkningen (50 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med 100 %.`,
+                },
+                hotell: {
+                    question: `Ett hotell sänker priset på ett rum från 1 200 kr med 30 % under lågsäsongen. Under högsäsongen höjs priset tillbaka till 1 200 kr. Med hur många procent höjs priset?`,
+                    answer: { value: 42.9, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}70 \\cdot 1\\,200\\ \\mathrm{kr} = 840\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 1 200 kr ska 840 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{1\\,200\\ \\mathrm{kr}}{840\\ \\mathrm{kr}} \\approx 1{,}429 $$
+
+$1{,}429 = 142{,}9\\ \\%$, och $142{,}9\\ \\% - 100\\ \\% = 42{,}9\\ \\%$. Höjningen blir större än sänkningen (30 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med cirka 42,9 %.`,
+                },
+                industri: {
+                    question: `En fabrik minskar produktionen från 2 000 enheter per dag med 20 % under en ombyggnad. Efter ombyggnaden ökar produktionen tillbaka till 2 000 enheter per dag. Med hur många procent ökar produktionen?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Efter minskningen är värdet
+
+$$ 0{,}80 \\cdot 2\\,000\\ \\text{enheter} = 1\\,600\\ \\text{enheter} $$
+
+För att komma tillbaka till 2 000 enheter ska 1 600 enheter multipliceras med förändringsfaktorn
+
+$$ \\dfrac{2\\,000\\ \\text{enheter}}{1\\,600\\ \\text{enheter}} = 1{,}25 $$
+
+$1{,}25 = 125\\ \\%$, och $125\\ \\% - 100\\ \\% = 25\\ \\%$. Ökningen blir större än minskningen (20 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Produktionen ökar med 25 %.`,
+                },
+                natur: {
+                    question: `En plantskola sänker priset på ett äppelträd från 400 kr med 25 % i augusti. På våren höjs priset tillbaka till 400 kr. Med hur många procent höjs priset?`,
+                    answer: { value: 33.3, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}75 \\cdot 400\\ \\mathrm{kr} = 300\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 400 kr ska 300 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{400\\ \\mathrm{kr}}{300\\ \\mathrm{kr}} \\approx 1{,}333 $$
+
+$1{,}333 = 133{,}3\\ \\%$, och $133{,}3\\ \\% - 100\\ \\% = 33{,}3\\ \\%$. Höjningen blir större än sänkningen (25 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med cirka 33,3 %.`,
+                },
+                restaurang: {
+                    question: `En restaurang sänker priset på dagens lunch från 130 kr med 10 % under en vecka. Veckan efter höjs priset tillbaka till 130 kr. Med hur många procent höjs priset?`,
+                    answer: { value: 11.1, unit: '%' },
+                    solution: `Efter sänkningen är värdet
+
+$$ 0{,}90 \\cdot 130\\ \\mathrm{kr} = 117\\ \\mathrm{kr} $$
+
+För att komma tillbaka till 130 kr ska 117 kr multipliceras med förändringsfaktorn
+
+$$ \\dfrac{130\\ \\mathrm{kr}}{117\\ \\mathrm{kr}} \\approx 1{,}111 $$
+
+$1{,}111 = 111{,}1\\ \\%$, och $111{,}1\\ \\% - 100\\ \\% = 11{,}1\\ \\%$. Höjningen blir större än sänkningen (10 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Priset höjs med cirka 11,1 %.`,
+                },
+                vvs: {
+                    question: `Ett hus använder 20 000 kWh för uppvärmning ett normalt år. Ett milt år minskar förbrukningen med 20 %. Året efter ökar den tillbaka till 20 000 kWh. Med hur många procent ökar förbrukningen?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Efter minskningen är värdet
+
+$$ 0{,}80 \\cdot 20\\,000\\ \\mathrm{kWh} = 16\\,000\\ \\mathrm{kWh} $$
+
+För att komma tillbaka till 20 000 kWh ska 16 000 kWh multipliceras med förändringsfaktorn
+
+$$ \\dfrac{20\\,000\\ \\mathrm{kWh}}{16\\,000\\ \\mathrm{kWh}} = 1{,}25 $$
+
+$1{,}25 = 125\\ \\%$, och $125\\ \\% - 100\\ \\% = 25\\ \\%$. Ökningen blir större än minskningen (20 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Förbrukningen ökar med 25 %.`,
+                },
+                vard: {
+                    question: `En avdelning minskar antalet vårdplatser från 24 med 25 % under sommaren. Efter sommaren ökar antalet tillbaka till 24. Med hur många procent ökar antalet vårdplatser?`,
+                    answer: { value: 33.3, unit: '%' },
+                    solution: `Efter minskningen är värdet
+
+$$ 0{,}75 \\cdot 24\\ \\text{vårdplatser} = 18\\ \\text{vårdplatser} $$
+
+För att komma tillbaka till 24 vårdplatser ska 18 vårdplatser multipliceras med förändringsfaktorn
+
+$$ \\dfrac{24\\ \\text{vårdplatser}}{18\\ \\text{vårdplatser}} \\approx 1{,}333 $$
+
+$1{,}333 = 133{,}3\\ \\%$, och $133{,}3\\ \\% - 100\\ \\% = 33{,}3\\ \\%$. Ökningen blir större än minskningen (25 %), eftersom den räknas på det lägre värdet.
+
+**Svar:** Antalet vårdplatser ökar med cirka 33,3 %.`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett värde multipliceras först med 0,6 och sedan med 1,5. Med hur många procent har värdet förändrats totalt, och har det ökat eller minskat?`,
+            answer: { value: 10, unit: '%' },
+            solution: `Två förändringar efter varandra ger förändringsfaktorn
+
+$$ 0{,}6 \\cdot 1{,}5 = 0{,}9 = 90\\ \\% $$
+
+Det är mindre än 100 %, så värdet har minskat med $100\\ \\% - 90\\ \\% = 10\\ \\%$.
+
+**Svar:** Värdet har minskat med 10 %.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En vara kostar $x$ kr. Priset höjs med 10 %, och sedan sänks det nya priset med 10 %. Visa att varan då kostar $0{,}99x$ kr, och förklara varför den inte kostar $x$ kr igen.`,
+            solution: `Höjningen ger förändringsfaktorn 1,10 och sänkningen förändringsfaktorn 0,90. Efter båda förändringarna kostar varan
+
+$$ 0{,}90 \\cdot 1{,}10 \\cdot x = 0{,}99x $$
+
+Sänkningen med 10 % räknas på det högre priset $1{,}10x$ kr och tar därför bort fler kronor ($0{,}11x$ kr) än höjningen lade till ($0{,}10x$ kr).
+
+**Svar:** Varan kostar $0{,}99x$ kr, alltså 1 % mindre än från början, eftersom sänkningen räknas på ett högre pris än höjningen.`,
         },
     ],
 };

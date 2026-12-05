@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.9 Stående vågor i strängar** (pushat 2026-12-05).
+  Genomgångsfilm i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (5McdxZdJoMw):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.9&block=genomgang-film`
+  Stående vågor på ett snöre med vibrator, noder och bukar, sambandet mellan
+  strängens längd och våglängden, grundton och övertoner, och gitarren.
+  Kan nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev.
+  Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 2.10 Ljudvågor och stående vågor i pipor** (pushat 2026-12-05).
   Genomgångsfilm i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
   och på YouTube i spellistan Fysik nivå 2 (6m0CFuu412U):

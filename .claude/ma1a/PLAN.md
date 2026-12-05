@@ -335,6 +335,6 @@ kapitel 1–3 därefter går att byta om användaren vill.
 | Etapp | Status | Datum | Commit / kommentar |
 |---|---|---|---|
 | 0 | Klar | 2026-12-05 | ämnesplan, NP-analys, plan |
-| 1 | Klar | 2026-12-05 | infrastruktur + provavsnitt ma1a-4.3 (exempel 1 i 13 varianter, 2 övningar varav 1 med varianter, 2 exit tickets) |
+| 1 | Klar | 2026-12-05 | bc79f42a: infrastruktur + provavsnitt ma1a-4.3 (exempel 1 i 13 varianter, 2 övningar varav 1 med varianter, 2 exit tickets) |
 | 2 | Ej påbörjad | | Fortsätt i ma1a-4.3: provavsnittet från etapp 1 byggs ut (fler exempel, 7 + 7 + 7 övningar, minst 3 exit tickets) |
 | 3–16 | Ej påbörjade | | |

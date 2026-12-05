@@ -5,6 +5,16 @@ gå att ta upp i en ny session utan förkunskaper. **Läs den först, arbeta på
 nästa ej avklarade etapp, och bocka av i statustabellen sist i filen när en
 etapp är klar** (med datum och commit).
 
+**Så startar en ny session ("fortsätt med 1a"):** den delade katalogen
+`C:\claude\Fysiklabbet` står ofta på en annan gren med många andra
+sessioners ändringar. Arbeta därför i en egen worktree från main:
+`git fetch origin` och sedan `git worktree add C:/claude/wt-ma1a-etappN -b
+ma1a-etappN origin/main`. Läs den här filen **i worktreen** (det är mains
+version som gäller, inte en kopia i den delade katalogen). Committa i
+worktreen, lägg commiten ovanpå origin/main och pusha till main när
+etappen är klar. Webbläsartester mot en egen server på port 8001, se
+"Så blev tekniken".
+
 Underlag i samma mapp:
 - `amnesplan.md`: Skolverkets centrala innehåll för nivå 1a, med koder
   (P1–P5, A1–A7, S1–S2, D1–D2, L1–L4) som används nedan.
@@ -72,7 +82,7 @@ en gång och ser sedan sitt programs variant överallt i kursen.
 4. **Rena räknefärdigheter får ingen variant** (förenkla ett uttryck, lös
    en ekvation utan sammanhang, en ren tallinje). Exit tickets får inga
    varianter: de förhör begreppen.
-5. **En neutral grundvariant** (vardag/privatekonomi) visas innan eleven
+5. **En neutral grundvariant**, som inte är knuten till något yrke, visas innan eleven
    valt program, och för den som väljer "Inget program".
 
 ### Teknik (byggs i etapp 1)
@@ -329,6 +339,11 @@ kapitel 1–3 därefter går att byta om användaren vill.
 3. Kursen ligger dold (bara direktlänk) tills hela kursen är klar.
 4. Piloten görs i procent (4.3 Förändringsfaktor), sedan resten av
    kapitel 4 och kapitel 5, därefter kapitel 1–3 och 6–8.
+5. (Efter etapp 1) Programväxeln finns på båda ställena: raden överst i
+   kursen OCH en växel vid varje uppgift med varianter, så att en lärare
+   snabbt kan jämföra varianterna. Grundvarianten heter "Inget program"
+   (inte "Vardag": den är inte knuten till något program, men behöver inte
+   vara vardaglig).
 
 ## 6. Status
 

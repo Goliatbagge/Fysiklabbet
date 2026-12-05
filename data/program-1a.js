@@ -4,7 +4,7 @@
 // ett sammanhang) finns i en variant per yrkesprogram. Eleven väljer sitt
 // program en gång, och sedan visas programmets variant överallt i kursen.
 // Innan eleven valt (eller med "Inget program") visas grundvarianten
-// `standard`, som har ett vardagligt sammanhang.
+// `standard` ("Inget program"), som inte är knuten till något yrke.
 //
 // Valet sparas i localStorage ('ma1aProgram') och kan sättas med
 // ?program=bygg i adressen, så att en lärare kan dela länkar till sin klass.
@@ -165,7 +165,7 @@ window.MA1A_PROGRAM = (function () {
   // ── Programväxlarna ─────────────────────────────────────────────────
   function namn(id) {
     const p = PROGRAM.find((x) => x.id === id);
-    return p ? p.namn : 'Inget program (vardagliga exempel)';
+    return p ? p.namn : 'Inget program';
   }
   function byggSelect(kort) {
     const sel = document.createElement('select');
@@ -176,7 +176,7 @@ window.MA1A_PROGRAM = (function () {
       if (id === VALT) o.selected = true;
       sel.appendChild(o);
     };
-    opt(STANDARD, kort ? 'Vardag' : 'Inget program (vardagliga exempel)');
+    opt(STANDARD, 'Inget program');
     PROGRAM.forEach((p) => opt(p.id, kort ? p.kort : p.namn));
     sel.addEventListener('change', () => satt(sel.value));
     // Klick i växeln får inte stega presentationen eller pennlösningen.

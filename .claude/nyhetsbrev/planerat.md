@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.7 Pulser, vågor och utbredningshastighet** (pushat 2026-12-05).
+  Sjunde genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (edbTFxoD7V8):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.7&block=genomgang-film`
+  Puls och våg på ett spänt rep, transversella och longitudinella vågor,
+  amplitud, våglängd och fas samt utbredningshastigheten v = f · λ.
+  Kan nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev.
+  Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 2.6 Resonans** (pushat 2026-12-05).
   Sjätte genomgångsfilmen i kapitel 2 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (ZsQalUR2hgE):

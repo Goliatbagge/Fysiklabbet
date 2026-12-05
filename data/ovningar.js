@@ -73290,14 +73290,14 @@ $$ v = f \\cdot \\lambda = 250 \\cdot 0{,}80 = 200\\ \\mathrm{m/s} $$
                 'Bukarna står stilla, och noderna svänger med störst amplitud.',
                 'Energi transporteras hela tiden från ena änden av strängen till den andra.',
                 'Avståndet mellan två närliggande noder är en hel våglängd.',
-                'Noderna står stilla, och energin är koncentrerad till bukarna.',
+                'Noderna står stilla, och ingen energi transporteras förbi dem.',
             ],
             correct: 3,
             solution: `I en stående våg finns punkter som aldrig rör sig, **noderna**, och mitt emellan dem punkter med störst amplitud, **bukarna**. Det första påståendet har alltså bytt plats på orden.
 
-En stående våg transporterar **ingen energi** längs strängen. Energin stannar i bukarna, där strängen svänger. Avståndet mellan två närliggande noder är en **halv** våglängd, $\\dfrac{\\lambda}{2}$, inte en hel.
+En stående våg transporterar **ingen energi** längs strängen. Noderna står stilla, så ingen energi kan passera dem, och energin stannar kvar i varje båge mellan två noder. Avståndet mellan två närliggande noder är en **halv** våglängd, $\\dfrac{\\lambda}{2}$, inte en hel.
 
-**Svar:** Noderna står stilla, och energin är koncentrerad till bukarna.`,
+**Svar:** Noderna står stilla, och ingen energi transporteras förbi dem.`,
         },
         {
             level: 2,

@@ -6701,12 +6701,12 @@ window.EXITTICKETS = {
   },
   {
     question: 'Vad gäller om energitransport i en stående våg?',
-    choices: ['Energin transporteras jämnt längs hela strängen, precis som i en vanlig löpande våg.', 'Energin transporteras enbart mot noderna, där den försvinner.', 'Ingen energi transporteras i mediet — den koncentreras istället till bukarna.', 'Energin transporteras enbart i den ursprungliga vågens riktning, aldrig tillbaka.'],
+    choices: ['Energin transporteras jämnt längs hela strängen, precis som i en vanlig löpande våg.', 'Energin transporteras enbart mot noderna, där den försvinner.', 'Ingen energi transporteras i mediet. Den stannar kvar mellan noderna.', 'Energin transporteras enbart i den ursprungliga vågens riktning, aldrig tillbaka.'],
     correct: 2,
     why: [
       'I en stående våg transporteras energin inte alls längs strängen — det skiljer den just från en vanlig löpande våg.',
-      'Noderna har amplitud noll och saknar rörelse; energin koncentreras istället till bukarna, inte till noderna.',
-      'I stående vågor transporteras ingen energi i mediet — den koncentreras till bukarna, där amplituden och rörelsen är som störst.',
+      'Noderna står still, så ingen energi kan passera dem. Energin försvinner inte där, utan stannar kvar i varje båge mellan två noder.',
+      'I en stående våg transporteras ingen energi i mediet. Noderna står still, så energin stannar kvar i varje båge mellan dem.',
       'En stående våg uppstår av två vågor som går i motsatta riktningar samtidigt, så det finns ingen entydig transportriktning för energin.',
     ],
   },

@@ -259431,6 +259431,1863 @@ Räntan höjs alltså med en procentenhet, men räntekostnaden ökar med 25 %.
 **Svar:** 25 %`,
         },
     ],
+    'ma1a-5.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad måste en formel i ett kalkylprogram börja med?`,
+            choices: [
+                `Ett dollartecken, $`,
+                `En parentes, (`,
+                `Ett likhetstecken, =`,
+                `En asterisk, *`,
+            ],
+            correct: 2,
+            solution: `En formel börjar alltid med ett likhetstecken. Utan det läser programmet innehållet som vanlig text.
+
+**Svar:** Ett likhetstecken, =`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I cell A1 står 200 och i cell A2 står 50. Vilket värde visar en cell med formeln \`=A1*A2\`?`,
+            answer: { value: 10000, unit: '' },
+            solution: `Tecknet * betyder gånger:
+
+$$ 200 \\cdot 50 = 10\\,000 $$
+
+**Svar:** 10 000`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I cell B2 står ett pris utan moms. Vilken formel ger priset med 25 % moms?`,
+            choices: [
+                `\`=B2*25\``,
+                `\`=B2+25\``,
+                `\`=B2*0,25\``,
+                `\`=B2*1,25\``,
+            ],
+            correct: 3,
+            solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger priset utan moms. \`=B2*0,25\` ger bara själva momsen.
+
+**Svar:** \`=B2*1,25\``,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I cell B3 står formeln \`=B2*1,05\`. Formeln kopieras nedåt till B4. Vilken formel står i B4?`,
+            choices: [
+                `\`=B3*1,05\``,
+                `\`=B2*1,05\``,
+                `\`=B4*1,05\``,
+                `\`=B3*1,06\``,
+            ],
+            correct: 0,
+            solution: `När formeln kopieras en rad nedåt ökar radnumret i cellreferensen med ett. B2 blir B3, medan talet 1,05 är detsamma.
+
+**Svar:** \`=B3*1,05\``,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Noah lånar 90 000 kr till en begagnad bil. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,072/12\`. Vilket belopp visar C2?`,
+            answer: { value: 540, unit: 'kr' },
+            solution: `Formeln tar skulden gånger räntesatsen 7,2 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}072 \\cdot 90\\,000\\ \\mathrm{kr}}{12} = 540\\ \\mathrm{kr} $$
+
+**Svar:** 540 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Sara har fått jobb på en förskola utanför stan och lånar 48 000 kr till en begagnad bil. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,075/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 300, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 7,5 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}075 \\cdot 48\\,000\\ \\mathrm{kr}}{12} = 300\\ \\mathrm{kr} $$
+
+**Svar:** 300 kr`,
+                },
+                bygg: {
+                    question: `En byggfirma lånar 180 000 kr till en begagnad minigrävare. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,06/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 900, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 6 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}06 \\cdot 180\\,000\\ \\mathrm{kr}}{12} = 900\\ \\mathrm{kr} $$
+
+**Svar:** 900 kr`,
+                },
+                el: {
+                    question: `En elfirma lånar 144 000 kr till en servicebil. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,06/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 720, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 6 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}06 \\cdot 144\\,000\\ \\mathrm{kr}}{12} = 720\\ \\mathrm{kr} $$
+
+**Svar:** 720 kr`,
+                },
+                fordon: {
+                    question: `Ett åkeri lånar 720 000 kr till en begagnad lastbil. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,06/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 3600, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 6 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}06 \\cdot 720\\,000\\ \\mathrm{kr}}{12} = 3\\,600\\ \\mathrm{kr} $$
+
+**Svar:** 3 600 kr`,
+                },
+                frisor: {
+                    question: `En frisörsalong lånar 60 000 kr till nya frisörstolar och en tvättplats. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,072/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 360, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 7,2 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}072 \\cdot 60\\,000\\ \\mathrm{kr}}{12} = 360\\ \\mathrm{kr} $$
+
+**Svar:** 360 kr`,
+                },
+                handel: {
+                    question: `En butik lånar 72 000 kr till ett nytt kassasystem. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,06/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 360, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 6 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}06 \\cdot 72\\,000\\ \\mathrm{kr}}{12} = 360\\ \\mathrm{kr} $$
+
+**Svar:** 360 kr`,
+                },
+                hotell: {
+                    question: `Ett vandrarhem lånar 240 000 kr till nya sängar och madrasser. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,06/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 6 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}06 \\cdot 240\\,000\\ \\mathrm{kr}}{12} = 1\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 1 200 kr`,
+                },
+                industri: {
+                    question: `En verkstad lånar 960 000 kr till en begagnad CNC-svarv. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,06/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 4800, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 6 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}06 \\cdot 960\\,000\\ \\mathrm{kr}}{12} = 4\\,800\\ \\mathrm{kr} $$
+
+**Svar:** 4 800 kr`,
+                },
+                natur: {
+                    question: `En lantbrukare lånar 600 000 kr till en begagnad traktor. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,06/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 3000, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 6 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}06 \\cdot 600\\,000\\ \\mathrm{kr}}{12} = 3\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 3 000 kr`,
+                },
+                restaurang: {
+                    question: `En restaurang lånar 300 000 kr till en ny kombiugn och en diskmaskin. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,072/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 1800, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 7,2 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}072 \\cdot 300\\,000\\ \\mathrm{kr}}{12} = 1\\,800\\ \\mathrm{kr} $$
+
+**Svar:** 1 800 kr`,
+                },
+                vvs: {
+                    question: `En VVS-firma lånar 216 000 kr till en servicebil. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,06/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 1080, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 6 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}06 \\cdot 216\\,000\\ \\mathrm{kr}}{12} = 1\\,080\\ \\mathrm{kr} $$
+
+**Svar:** 1 080 kr`,
+                },
+                vard: {
+                    question: `Omar jobbar i hemtjänsten och lånar 60 000 kr till en begagnad bil. I en lånetabell i ett kalkylprogram står lånet i B2, och i C2 står formeln \`=B2*0,078/12\`. Vilket belopp visar C2?`,
+                    answer: { value: 390, unit: 'kr' },
+                    solution: `Formeln tar skulden gånger räntesatsen 7,8 % och delar med 12, alltså räntan för en månad:
+
+$$ \\dfrac{0{,}078 \\cdot 60\\,000\\ \\mathrm{kr}}{12} = 390\\ \\mathrm{kr} $$
+
+**Svar:** 390 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en lånetabell står skulden 48 000 kr i B2. I B3 står formeln \`=B2-1000\`. Vilket belopp visar B3, och vad betyder talet 1000 i formeln?`,
+            answer: { value: 47000, unit: 'kr' },
+            solution: `Formeln tar skulden i B2 minus 1 000:
+
+$$ 48\\,000\\ \\mathrm{kr} - 1\\,000\\ \\mathrm{kr} = 47\\,000\\ \\mathrm{kr} $$
+
+Talet 1000 är amorteringen, den del av lånet som betalas tillbaka varje månad.
+
+**Svar:** 47 000 kr. Talet 1000 är amorteringen per månad.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad heter cellen som ligger i kolumn C på rad 4?`,
+            choices: [
+                `4C`,
+                `D3`,
+                `C4`,
+                `CD4`,
+            ],
+            correct: 2,
+            solution: `En cell får sitt namn av kolumnens bokstav följd av radens nummer.
+
+**Svar:** C4`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Wilma sätter in 10 000 kr på ett sparkonto med räntan 3 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,03\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+            answer: { value: 10927.27, unit: 'kr' },
+            solution: `Varje rad multiplicerar raden ovanför med 1,03. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,03 tre gånger:
+
+$$ 1{,}03^3 \\cdot 10\\,000\\ \\mathrm{kr} \\approx 10\\,927{,}27\\ \\mathrm{kr} $$
+
+**Svar:** 10 927,27 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Hugo sätter in 12 000 kr på ett sparkonto med räntan 2,5 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,025\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 12922.69, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,025. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,025 tre gånger:
+
+$$ 1{,}025^3 \\cdot 12\\,000\\ \\mathrm{kr} \\approx 12\\,922{,}69\\ \\mathrm{kr} $$
+
+**Svar:** 12 922,69 kr`,
+                },
+                bygg: {
+                    question: `Elsa sätter in 30 000 kr på ett sparkonto med räntan 3 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,03\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 32781.81, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,03. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,03 tre gånger:
+
+$$ 1{,}03^3 \\cdot 30\\,000\\ \\mathrm{kr} \\approx 32\\,781{,}81\\ \\mathrm{kr} $$
+
+**Svar:** 32 781,81 kr`,
+                },
+                el: {
+                    question: `Ahmed sätter in 25 000 kr på en fond som antas växa med 4 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,04\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 28121.6, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,04. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,04 tre gånger:
+
+$$ 1{,}04^3 \\cdot 25\\,000\\ \\mathrm{kr} \\approx 28\\,121{,}60\\ \\mathrm{kr} $$
+
+**Svar:** 28 121,60 kr`,
+                },
+                fordon: {
+                    question: `Linnea sätter in 20 000 kr på ett sparkonto med räntan 3 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,03\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 21854.54, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,03. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,03 tre gånger:
+
+$$ 1{,}03^3 \\cdot 20\\,000\\ \\mathrm{kr} \\approx 21\\,854{,}54\\ \\mathrm{kr} $$
+
+**Svar:** 21 854,54 kr`,
+                },
+                frisor: {
+                    question: `Theo sätter in 40 000 kr på en fond som antas växa med 6 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,06\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 47640.64, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,06. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,06 tre gånger:
+
+$$ 1{,}06^3 \\cdot 40\\,000\\ \\mathrm{kr} \\approx 47\\,640{,}64\\ \\mathrm{kr} $$
+
+**Svar:** 47 640,64 kr`,
+                },
+                handel: {
+                    question: `Amanda sätter in 15 000 kr på ett sparkonto med räntan 3 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,03\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 16390.91, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,03. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,03 tre gånger:
+
+$$ 1{,}03^3 \\cdot 15\\,000\\ \\mathrm{kr} \\approx 16\\,390{,}91\\ \\mathrm{kr} $$
+
+**Svar:** 16 390,91 kr`,
+                },
+                hotell: {
+                    question: `Leo sätter in 8 000 kr på ett sparkonto med räntan 2 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,02\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 8489.66, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,02. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,02 tre gånger:
+
+$$ 1{,}02^3 \\cdot 8\\,000\\ \\mathrm{kr} \\approx 8\\,489{,}66\\ \\mathrm{kr} $$
+
+**Svar:** 8 489,66 kr`,
+                },
+                industri: {
+                    question: `Elin sätter in 20 000 kr på en fond som antas växa med 5 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,05\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 23152.5, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,05. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,05 tre gånger:
+
+$$ 1{,}05^3 \\cdot 20\\,000\\ \\mathrm{kr} \\approx 23\\,152{,}50\\ \\mathrm{kr} $$
+
+**Svar:** 23 152,50 kr`,
+                },
+                natur: {
+                    question: `Erik sätter in 50 000 kr på ett sparkonto med räntan 3 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,03\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 54636.35, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,03. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,03 tre gånger:
+
+$$ 1{,}03^3 \\cdot 50\\,000\\ \\mathrm{kr} \\approx 54\\,636{,}35\\ \\mathrm{kr} $$
+
+**Svar:** 54 636,35 kr`,
+                },
+                restaurang: {
+                    question: `Nadia sätter in 30 000 kr på en fond som antas växa med 4 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,04\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 33745.92, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,04. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,04 tre gånger:
+
+$$ 1{,}04^3 \\cdot 30\\,000\\ \\mathrm{kr} \\approx 33\\,745{,}92\\ \\mathrm{kr} $$
+
+**Svar:** 33 745,92 kr`,
+                },
+                vvs: {
+                    question: `Oskar sätter in 15 000 kr på ett sparkonto med räntan 3 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,03\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 16390.91, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,03. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,03 tre gånger:
+
+$$ 1{,}03^3 \\cdot 15\\,000\\ \\mathrm{kr} \\approx 16\\,390{,}91\\ \\mathrm{kr} $$
+
+**Svar:** 16 390,91 kr`,
+                },
+                vard: {
+                    question: `Fatima sätter in 10 000 kr på ett sparkonto med räntan 2,5 % per år och gör en sparplan i ett kalkylprogram. Insättningen står i B2, och i B3 står formeln \`=B2*1,025\`, som sedan kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 10768.91, unit: 'kr' },
+                    solution: `Varje rad multiplicerar raden ovanför med 1,025. B5 ligger tre rader under B2, så beloppet har multiplicerats med 1,025 tre gånger:
+
+$$ 1{,}025^3 \\cdot 10\\,000\\ \\mathrm{kr} \\approx 10\\,768{,}91\\ \\mathrm{kr} $$
+
+**Svar:** 10 768,91 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Noah lånar 90 000 kr till en begagnad bil. Räntan är 7,2 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 3 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+            answer: { value: 3010, unit: 'kr' },
+            solution: `3 år är 36 månader, så amorteringen är
+
+$$ \\dfrac{90\\,000\\ \\mathrm{kr}}{36} = 2\\,500\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 90\\,000\\ \\mathrm{kr} - 2 \\cdot 2\\,500\\ \\mathrm{kr} = 85\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}072 \\cdot 85\\,000\\ \\mathrm{kr}}{12} = 510\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 510\\ \\mathrm{kr} + 2\\,500\\ \\mathrm{kr} = 3\\,010\\ \\mathrm{kr} $$
+
+**Svar:** 3 010 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Sara har fått jobb på en förskola utanför stan och lånar 48 000 kr till en begagnad bil. Räntan är 7,5 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 4 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 1287.5, unit: 'kr' },
+                    solution: `4 år är 48 månader, så amorteringen är
+
+$$ \\dfrac{48\\,000\\ \\mathrm{kr}}{48} = 1\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 48\\,000\\ \\mathrm{kr} - 2 \\cdot 1\\,000\\ \\mathrm{kr} = 46\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}075 \\cdot 46\\,000\\ \\mathrm{kr}}{12} = 287{,}50\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 287{,}50\\ \\mathrm{kr} + 1\\,000\\ \\mathrm{kr} = 1\\,287{,}50\\ \\mathrm{kr} $$
+
+**Svar:** 1 287,50 kr`,
+                },
+                bygg: {
+                    question: `En byggfirma lånar 180 000 kr till en begagnad minigrävare. Räntan är 6 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 5 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 3870, unit: 'kr' },
+                    solution: `5 år är 60 månader, så amorteringen är
+
+$$ \\dfrac{180\\,000\\ \\mathrm{kr}}{60} = 3\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 180\\,000\\ \\mathrm{kr} - 2 \\cdot 3\\,000\\ \\mathrm{kr} = 174\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}06 \\cdot 174\\,000\\ \\mathrm{kr}}{12} = 870\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 870\\ \\mathrm{kr} + 3\\,000\\ \\mathrm{kr} = 3\\,870\\ \\mathrm{kr} $$
+
+**Svar:** 3 870 kr`,
+                },
+                el: {
+                    question: `En elfirma lånar 144 000 kr till en servicebil. Räntan är 6 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 4 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 3690, unit: 'kr' },
+                    solution: `4 år är 48 månader, så amorteringen är
+
+$$ \\dfrac{144\\,000\\ \\mathrm{kr}}{48} = 3\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 144\\,000\\ \\mathrm{kr} - 2 \\cdot 3\\,000\\ \\mathrm{kr} = 138\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}06 \\cdot 138\\,000\\ \\mathrm{kr}}{12} = 690\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 690\\ \\mathrm{kr} + 3\\,000\\ \\mathrm{kr} = 3\\,690\\ \\mathrm{kr} $$
+
+**Svar:** 3 690 kr`,
+                },
+                fordon: {
+                    question: `Ett åkeri lånar 720 000 kr till en begagnad lastbil. Räntan är 6 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 6 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 13500, unit: 'kr' },
+                    solution: `6 år är 72 månader, så amorteringen är
+
+$$ \\dfrac{720\\,000\\ \\mathrm{kr}}{72} = 10\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 720\\,000\\ \\mathrm{kr} - 2 \\cdot 10\\,000\\ \\mathrm{kr} = 700\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}06 \\cdot 700\\,000\\ \\mathrm{kr}}{12} = 3\\,500\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 3\\,500\\ \\mathrm{kr} + 10\\,000\\ \\mathrm{kr} = 13\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 13 500 kr`,
+                },
+                frisor: {
+                    question: `En frisörsalong lånar 60 000 kr till nya frisörstolar och en tvättplats. Räntan är 7,2 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 2 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 2830, unit: 'kr' },
+                    solution: `2 år är 24 månader, så amorteringen är
+
+$$ \\dfrac{60\\,000\\ \\mathrm{kr}}{24} = 2\\,500\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 60\\,000\\ \\mathrm{kr} - 2 \\cdot 2\\,500\\ \\mathrm{kr} = 55\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}072 \\cdot 55\\,000\\ \\mathrm{kr}}{12} = 330\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 330\\ \\mathrm{kr} + 2\\,500\\ \\mathrm{kr} = 2\\,830\\ \\mathrm{kr} $$
+
+**Svar:** 2 830 kr`,
+                },
+                handel: {
+                    question: `En butik lånar 72 000 kr till ett nytt kassasystem. Räntan är 6 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 3 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 2340, unit: 'kr' },
+                    solution: `3 år är 36 månader, så amorteringen är
+
+$$ \\dfrac{72\\,000\\ \\mathrm{kr}}{36} = 2\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 72\\,000\\ \\mathrm{kr} - 2 \\cdot 2\\,000\\ \\mathrm{kr} = 68\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}06 \\cdot 68\\,000\\ \\mathrm{kr}}{12} = 340\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 340\\ \\mathrm{kr} + 2\\,000\\ \\mathrm{kr} = 2\\,340\\ \\mathrm{kr} $$
+
+**Svar:** 2 340 kr`,
+                },
+                hotell: {
+                    question: `Ett vandrarhem lånar 240 000 kr till nya sängar och madrasser. Räntan är 6 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 5 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 5160, unit: 'kr' },
+                    solution: `5 år är 60 månader, så amorteringen är
+
+$$ \\dfrac{240\\,000\\ \\mathrm{kr}}{60} = 4\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 240\\,000\\ \\mathrm{kr} - 2 \\cdot 4\\,000\\ \\mathrm{kr} = 232\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}06 \\cdot 232\\,000\\ \\mathrm{kr}}{12} = 1\\,160\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 1\\,160\\ \\mathrm{kr} + 4\\,000\\ \\mathrm{kr} = 5\\,160\\ \\mathrm{kr} $$
+
+**Svar:** 5 160 kr`,
+                },
+                industri: {
+                    question: `En verkstad lånar 960 000 kr till en begagnad CNC-svarv. Räntan är 6 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 8 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 14700, unit: 'kr' },
+                    solution: `8 år är 96 månader, så amorteringen är
+
+$$ \\dfrac{960\\,000\\ \\mathrm{kr}}{96} = 10\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 960\\,000\\ \\mathrm{kr} - 2 \\cdot 10\\,000\\ \\mathrm{kr} = 940\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}06 \\cdot 940\\,000\\ \\mathrm{kr}}{12} = 4\\,700\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 4\\,700\\ \\mathrm{kr} + 10\\,000\\ \\mathrm{kr} = 14\\,700\\ \\mathrm{kr} $$
+
+**Svar:** 14 700 kr`,
+                },
+                natur: {
+                    question: `En lantbrukare lånar 600 000 kr till en begagnad traktor. Räntan är 6 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 10 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 7950, unit: 'kr' },
+                    solution: `10 år är 120 månader, så amorteringen är
+
+$$ \\dfrac{600\\,000\\ \\mathrm{kr}}{120} = 5\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 600\\,000\\ \\mathrm{kr} - 2 \\cdot 5\\,000\\ \\mathrm{kr} = 590\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}06 \\cdot 590\\,000\\ \\mathrm{kr}}{12} = 2\\,950\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 2\\,950\\ \\mathrm{kr} + 5\\,000\\ \\mathrm{kr} = 7\\,950\\ \\mathrm{kr} $$
+
+**Svar:** 7 950 kr`,
+                },
+                restaurang: {
+                    question: `En restaurang lånar 300 000 kr till en ny kombiugn och en diskmaskin. Räntan är 7,2 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 5 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 6740, unit: 'kr' },
+                    solution: `5 år är 60 månader, så amorteringen är
+
+$$ \\dfrac{300\\,000\\ \\mathrm{kr}}{60} = 5\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 300\\,000\\ \\mathrm{kr} - 2 \\cdot 5\\,000\\ \\mathrm{kr} = 290\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}072 \\cdot 290\\,000\\ \\mathrm{kr}}{12} = 1\\,740\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 1\\,740\\ \\mathrm{kr} + 5\\,000\\ \\mathrm{kr} = 6\\,740\\ \\mathrm{kr} $$
+
+**Svar:** 6 740 kr`,
+                },
+                vvs: {
+                    question: `En VVS-firma lånar 216 000 kr till en servicebil. Räntan är 6 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 6 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 4050, unit: 'kr' },
+                    solution: `6 år är 72 månader, så amorteringen är
+
+$$ \\dfrac{216\\,000\\ \\mathrm{kr}}{72} = 3\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 216\\,000\\ \\mathrm{kr} - 2 \\cdot 3\\,000\\ \\mathrm{kr} = 210\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}06 \\cdot 210\\,000\\ \\mathrm{kr}}{12} = 1\\,050\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 1\\,050\\ \\mathrm{kr} + 3\\,000\\ \\mathrm{kr} = 4\\,050\\ \\mathrm{kr} $$
+
+**Svar:** 4 050 kr`,
+                },
+                vard: {
+                    question: `Omar jobbar i hemtjänsten och lånar 60 000 kr till en begagnad bil. Räntan är 7,8 % per år, och lånet ska betalas tillbaka med lika stor amortering varje månad i 5 år. I en lånetabell står skulden i kolumn B, räntan i kolumn C och månadskostnaden i kolumn D, med månad 1 på rad 2. Vilket belopp visar D4, alltså månadskostnaden den tredje månaden?`,
+                    answer: { value: 1377, unit: 'kr' },
+                    solution: `5 år är 60 månader, så amorteringen är
+
+$$ \\dfrac{60\\,000\\ \\mathrm{kr}}{60} = 1\\,000\\ \\mathrm{kr} $$
+
+Den tredje månaden har lånet amorterats två gånger, och skulden är
+
+$$ 60\\,000\\ \\mathrm{kr} - 2 \\cdot 1\\,000\\ \\mathrm{kr} = 58\\,000\\ \\mathrm{kr} $$
+
+Räntan för månaden är
+
+$$ \\dfrac{0{,}078 \\cdot 58\\,000\\ \\mathrm{kr}}{12} = 377\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 377\\ \\mathrm{kr} + 1\\,000\\ \\mathrm{kr} = 1\\,377\\ \\mathrm{kr} $$
+
+**Svar:** 1 377 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Månadskostnaderna för ett lån står i cellerna D2 till D61. Vilken formel räknar ut vad lånet kostar totalt?`,
+            choices: [
+                `\`=D2+D61\``,
+                `\`=SUMMA(D2:D61)\``,
+                `\`=D2*60\``,
+                `\`=SUMMA(D2;D61)\``,
+            ],
+            correct: 1,
+            solution: `Funktionen SUMMA (i en del program SUM) adderar alla celler i ett område. Kolon betyder "till och med", så D2:D61 är alla celler från D2 till D61. Med semikolon adderas bara de två cellerna D2 och D61, och D2*60 stämmer bara om alla månadskostnader är lika stora.
+
+**Svar:** \`=SUMMA(D2:D61)\``,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Räntesatsen står i cell F1. Varför ska formeln för räntan i C2 skrivas \`=B2*$F$1/12\` och inte \`=B2*F1/12\`, om den ska kopieras nedåt?`,
+            choices: [
+                `Dollartecknen gör att formeln räknar med decimaler.`,
+                `Utan dollartecknen flyttar F1 med till F2, F3 och så vidare, där det inte står någon räntesats.`,
+                `Dollartecknen gör om räntesatsen till kronor.`,
+                `Utan dollartecknen räknas räntan för ett helt år.`,
+            ],
+            correct: 1,
+            solution: `Vid kopiering ökar radnumret i alla cellreferenser som inte är låsta. F1 skulle bli F2 på nästa rad, och den cellen är tom. Med $F$1 hämtar formeln alltid räntesatsen i F1.
+
+**Svar:** Utan dollartecknen flyttar F1 med till F2, F3 och så vidare, där det inte står någon räntesats.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En firma gör en prislista i ett kalkylprogram. I B2 står priset utan moms för en tjänst, 640 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+            answer: { value: 800, unit: 'kr' },
+            solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 640\\ \\mathrm{kr} = 800\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 800 kr, priset med moms`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett lekland gör en prislista i ett kalkylprogram. I B2 står priset utan moms för ett barnkalas, 1 200 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 1500, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 1\\,200\\ \\mathrm{kr} = 1\\,500\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 1 500 kr, priset med moms`,
+                },
+                bygg: {
+                    question: `En byggfirma gör en prislista i ett kalkylprogram. I B2 står timpriset utan moms, 520 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 650, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 520\\ \\mathrm{kr} = 650\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 650 kr, priset med moms`,
+                },
+                el: {
+                    question: `En elfirma gör en prislista i ett kalkylprogram. I B2 står priset utan moms för att installera ett nytt vägguttag, 1 120 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 1400, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 1\\,120\\ \\mathrm{kr} = 1\\,400\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 1 400 kr, priset med moms`,
+                },
+                fordon: {
+                    question: `En bilverkstad gör en prislista i ett kalkylprogram. I B2 står priset utan moms för en service, 2 392 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 2990, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 2\\,392\\ \\mathrm{kr} = 2\\,990\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 2 990 kr, priset med moms`,
+                },
+                frisor: {
+                    question: `En frisörsalong gör en prislista i ett kalkylprogram. I B2 står priset utan moms för en klippning, 440 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 550, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 440\\ \\mathrm{kr} = 550\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 550 kr, priset med moms`,
+                },
+                handel: {
+                    question: `En klädbutik gör en prislista i ett kalkylprogram. I B2 står priset utan moms för en jacka, 1 596 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 1995, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 1\\,596\\ \\mathrm{kr} = 1\\,995\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 1 995 kr, priset med moms`,
+                },
+                hotell: {
+                    question: `Ett hotell gör en prislista i ett kalkylprogram. Momsen på hotellrum är 12 %. I B2 står priset utan moms för ett dubbelrum, 1 250 kr. I C2 står formeln \`=B2*1,12\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 1400, unit: 'kr' },
+                    solution: `Med 12 % moms är priset 112 % av priset utan moms, alltså 1,12 gånger det:
+
+$$ 1{,}12 \\cdot 1\\,250\\ \\mathrm{kr} = 1\\,400\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 1 400 kr, priset med moms`,
+                },
+                industri: {
+                    question: `En verkstad gör en prislista i ett kalkylprogram. I B2 står priset utan moms för en svetsad detalj, 384 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 480, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 384\\ \\mathrm{kr} = 480\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 480 kr, priset med moms`,
+                },
+                natur: {
+                    question: `En skogsägare säljer ved och gör en prislista i ett kalkylprogram. I B2 står priset utan moms för en kubikmeter ved, 720 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 900, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 720\\ \\mathrm{kr} = 900\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 900 kr, priset med moms`,
+                },
+                restaurang: {
+                    question: `En restaurang gör en prislista i ett kalkylprogram. Momsen på mat är 12 %. I B2 står priset utan moms för en lunch, 125 kr. I C2 står formeln \`=B2*1,12\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 140, unit: 'kr' },
+                    solution: `Med 12 % moms är priset 112 % av priset utan moms, alltså 1,12 gånger det:
+
+$$ 1{,}12 \\cdot 125\\ \\mathrm{kr} = 140\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 140 kr, priset med moms`,
+                },
+                vvs: {
+                    question: `En VVS-firma gör en prislista i ett kalkylprogram. I B2 står priset utan moms för att byta en blandare, 1 440 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 1800, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 1\\,440\\ \\mathrm{kr} = 1\\,800\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 1 800 kr, priset med moms`,
+                },
+                vard: {
+                    question: `En vårdavdelning beställer förbrukningsmaterial och gör en lista i ett kalkylprogram. I B2 står priset utan moms för en förpackning skyddshandskar, 96 kr. I C2 står formeln \`=B2*1,25\`. Vilket belopp visar C2, och vad betyder det?`,
+                    answer: { value: 120, unit: 'kr' },
+                    solution: `Med 25 % moms är priset 125 % av priset utan moms, alltså 1,25 gånger det:
+
+$$ 1{,}25 \\cdot 96\\ \\mathrm{kr} = 120\\ \\mathrm{kr} $$
+
+Det är priset med moms, det som kunden betalar.
+
+**Svar:** 120 kr, priset med moms`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I en lånetabell står amorteringen 2 500 kr i cell E1, och skulden den första månaden i B2. Vilken formel i B3 ger skulden den andra månaden och kan kopieras nedåt?`,
+            choices: [
+                `\`=B2-E1\``,
+                `\`=$B$2-E1\``,
+                `\`=B2-$E$1\``,
+                `\`=B2-E2\``,
+            ],
+            correct: 2,
+            solution: `Skulden ska minska med amorteringen i E1 varje månad. B2 ska flytta med, så att varje rad räknar med skulden på raden ovanför, men E1 ska låsas med dollartecken. Med \`=$B$2-E1\` skulle alla rader räkna från skulden den första månaden.
+
+**Svar:** \`=B2-$E$1\``,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett annuitetslån på 100 000 kr har månadskostnaden 1 933 kr i 5 år. Hur mycket betalar man totalt i ränta?`,
+            answer: { value: 15980, unit: 'kr' },
+            solution: `5 år är $5 \\cdot 12 = 60$ månader. Totalt betalar man
+
+$$ 60 \\cdot 1\\,933\\ \\mathrm{kr} = 115\\,980\\ \\mathrm{kr} $$
+
+Av det är 100 000 kr själva lånet, och resten är ränta:
+
+$$ 115\\,980\\ \\mathrm{kr} - 100\\,000\\ \\mathrm{kr} = 15\\,980\\ \\mathrm{kr} $$
+
+**Svar:** 15 980 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I en lånetabell står formeln \`=B2*0,054/12\` i C2, där B2 är skulden. Vilken räntesats har lånet?`,
+            answer: { value: 5.4, unit: '%' },
+            solution: `Formeln multiplicerar skulden med räntesatsen i decimalform, 0,054, och delar med 12 för att få räntan för en månad. 0,054 är 5,4 %.
+
+**Svar:** 5,4 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Theo vill räkna ut räntan för en månad på ett lån på 60 000 kr med räntan 6 %. Skulden står i B2, och han skriver \`=B2*6/12\`. Vilket belopp visar cellen, och vilket belopp borde den visa?`,
+            answer: { value: 300, unit: 'kr' },
+            solution: `Theo har skrivit räntesatsen som 6 i stället för 0,06. Cellen visar därför
+
+$$ \\dfrac{60\\,000 \\cdot 6}{12} = 30\\,000 $$
+
+Rätt formel är \`=B2*0,06/12\`, som ger
+
+$$ \\dfrac{0{,}06 \\cdot 60\\,000\\ \\mathrm{kr}}{12} = 300\\ \\mathrm{kr} $$
+
+**Svar:** Cellen visar 30 000, men den borde visa 300 kr.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ella lånar 120 000 kr med räntan 6 % i 5 år. Med rak amortering betalar hon 18 300 kr i ränta totalt. Med ett annuitetslån blir månadskostnaden 2 320 kr varje månad. Hur mycket mer ränta betalar hon med annuitetslånet?`,
+            answer: { value: 900, unit: 'kr' },
+            solution: `Med annuitetslånet betalar hon totalt
+
+$$ 60 \\cdot 2\\,320\\ \\mathrm{kr} = 139\\,200\\ \\mathrm{kr} $$
+
+Räntan är det som är mer än lånet:
+
+$$ 139\\,200\\ \\mathrm{kr} - 120\\,000\\ \\mathrm{kr} = 19\\,200\\ \\mathrm{kr} $$
+
+Jämfört med rak amortering är det
+
+$$ 19\\,200\\ \\mathrm{kr} - 18\\,300\\ \\mathrm{kr} = 900\\ \\mathrm{kr} $$
+
+mer. Med annuitetslånet amorteras lånet långsammare i början, så skulden och därmed räntan är större.
+
+**Svar:** 900 kr mer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Wilma har 10 000 kr i B2 i en sparplan. Räntan är 3 % per år, och i slutet av varje år sätter hon in 6 000 kr till. I B3 står \`=B2*1,03+6000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+            answer: { value: 29472.67, unit: 'kr' },
+            solution: `Varje rad tar raden ovanför gånger 1,03 och lägger till 6 000 kr.
+
+$$ 1{,}03 \\cdot 10\\,000\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} = 16\\,300\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 16\\,300\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} = 22\\,789\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 22\\,789\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} \\approx 29\\,472{,}67\\ \\mathrm{kr} $$
+
+**Svar:** 29 472,67 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Hugo har 12 000 kr i B2 i en sparplan. Räntan är 2,5 % per år, och i slutet av varje år sätter han in 5 000 kr till. I B3 står \`=B2*1,025+5000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 28300.81, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,025 och lägger till 5 000 kr.
+
+$$ 1{,}025 \\cdot 12\\,000\\ \\mathrm{kr} + 5\\,000\\ \\mathrm{kr} = 17\\,300\\ \\mathrm{kr} $$
+
+$$ 1{,}025 \\cdot 17\\,300\\ \\mathrm{kr} + 5\\,000\\ \\mathrm{kr} = 22\\,732{,}50\\ \\mathrm{kr} $$
+
+$$ 1{,}025 \\cdot 22\\,732{,}50\\ \\mathrm{kr} + 5\\,000\\ \\mathrm{kr} \\approx 28\\,300{,}81\\ \\mathrm{kr} $$
+
+**Svar:** 28 300,81 kr`,
+                },
+                bygg: {
+                    question: `Elsa har 30 000 kr i B2 i en sparplan. Räntan är 3 % per år, och i slutet av varje år sätter hon in 12 000 kr till. I B3 står \`=B2*1,03+12000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 69872.61, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,03 och lägger till 12 000 kr.
+
+$$ 1{,}03 \\cdot 30\\,000\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} = 42\\,900\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 42\\,900\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} = 56\\,187\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 56\\,187\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} \\approx 69\\,872{,}61\\ \\mathrm{kr} $$
+
+**Svar:** 69 872,61 kr`,
+                },
+                el: {
+                    question: `Ahmed har 25 000 kr i B2 i en sparplan. Fonden antas växa med 4 % per år, och i slutet av varje år sätter han in 10 000 kr till. I B3 står \`=B2*1,04+10000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 59337.6, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,04 och lägger till 10 000 kr.
+
+$$ 1{,}04 \\cdot 25\\,000\\ \\mathrm{kr} + 10\\,000\\ \\mathrm{kr} = 36\\,000\\ \\mathrm{kr} $$
+
+$$ 1{,}04 \\cdot 36\\,000\\ \\mathrm{kr} + 10\\,000\\ \\mathrm{kr} = 47\\,440\\ \\mathrm{kr} $$
+
+$$ 1{,}04 \\cdot 47\\,440\\ \\mathrm{kr} + 10\\,000\\ \\mathrm{kr} \\approx 59\\,337{,}60\\ \\mathrm{kr} $$
+
+**Svar:** 59 337,60 kr`,
+                },
+                fordon: {
+                    question: `Linnea har 20 000 kr i B2 i en sparplan. Räntan är 3 % per år, och i slutet av varje år sätter hon in 8 000 kr till. I B3 står \`=B2*1,03+8000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 46581.74, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,03 och lägger till 8 000 kr.
+
+$$ 1{,}03 \\cdot 20\\,000\\ \\mathrm{kr} + 8\\,000\\ \\mathrm{kr} = 28\\,600\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 28\\,600\\ \\mathrm{kr} + 8\\,000\\ \\mathrm{kr} = 37\\,458\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 37\\,458\\ \\mathrm{kr} + 8\\,000\\ \\mathrm{kr} \\approx 46\\,581{,}74\\ \\mathrm{kr} $$
+
+**Svar:** 46 581,74 kr`,
+                },
+                frisor: {
+                    question: `Theo har 40 000 kr i B2 i en sparplan. Fonden antas växa med 6 % per år, och i slutet av varje år sätter han in 12 000 kr till. I B3 står \`=B2*1,06+12000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 85843.84, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,06 och lägger till 12 000 kr.
+
+$$ 1{,}06 \\cdot 40\\,000\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} = 54\\,400\\ \\mathrm{kr} $$
+
+$$ 1{,}06 \\cdot 54\\,400\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} = 69\\,664\\ \\mathrm{kr} $$
+
+$$ 1{,}06 \\cdot 69\\,664\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} \\approx 85\\,843{,}84\\ \\mathrm{kr} $$
+
+**Svar:** 85 843,84 kr`,
+                },
+                handel: {
+                    question: `Amanda har 15 000 kr i B2 i en sparplan. Räntan är 3 % per år, och i slutet av varje år sätter hon in 9 000 kr till. I B3 står \`=B2*1,03+9000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 44209.01, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,03 och lägger till 9 000 kr.
+
+$$ 1{,}03 \\cdot 15\\,000\\ \\mathrm{kr} + 9\\,000\\ \\mathrm{kr} = 24\\,450\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 24\\,450\\ \\mathrm{kr} + 9\\,000\\ \\mathrm{kr} = 34\\,183{,}50\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 34\\,183{,}50\\ \\mathrm{kr} + 9\\,000\\ \\mathrm{kr} \\approx 44\\,209{,}01\\ \\mathrm{kr} $$
+
+**Svar:** 44 209,01 kr`,
+                },
+                hotell: {
+                    question: `Leo har 8 000 kr i B2 i en sparplan. Räntan är 2 % per år, och i slutet av varje år sätter han in 6 000 kr till. I B3 står \`=B2*1,02+6000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 26852.06, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,02 och lägger till 6 000 kr.
+
+$$ 1{,}02 \\cdot 8\\,000\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} = 14\\,160\\ \\mathrm{kr} $$
+
+$$ 1{,}02 \\cdot 14\\,160\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} = 20\\,443{,}20\\ \\mathrm{kr} $$
+
+$$ 1{,}02 \\cdot 20\\,443{,}20\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} \\approx 26\\,852{,}06\\ \\mathrm{kr} $$
+
+**Svar:** 26 852,06 kr`,
+                },
+                industri: {
+                    question: `Elin har 20 000 kr i B2 i en sparplan. Fonden antas växa med 5 % per år, och i slutet av varje år sätter hon in 12 000 kr till. I B3 står \`=B2*1,05+12000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 60982.5, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,05 och lägger till 12 000 kr.
+
+$$ 1{,}05 \\cdot 20\\,000\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} = 33\\,000\\ \\mathrm{kr} $$
+
+$$ 1{,}05 \\cdot 33\\,000\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} = 46\\,650\\ \\mathrm{kr} $$
+
+$$ 1{,}05 \\cdot 46\\,650\\ \\mathrm{kr} + 12\\,000\\ \\mathrm{kr} \\approx 60\\,982{,}50\\ \\mathrm{kr} $$
+
+**Svar:** 60 982,50 kr`,
+                },
+                natur: {
+                    question: `Erik har 50 000 kr i B2 i en sparplan. Räntan är 3 % per år, och i slutet av varje år sätter han in 20 000 kr till. I B3 står \`=B2*1,03+20000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 116454.35, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,03 och lägger till 20 000 kr.
+
+$$ 1{,}03 \\cdot 50\\,000\\ \\mathrm{kr} + 20\\,000\\ \\mathrm{kr} = 71\\,500\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 71\\,500\\ \\mathrm{kr} + 20\\,000\\ \\mathrm{kr} = 93\\,645\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 93\\,645\\ \\mathrm{kr} + 20\\,000\\ \\mathrm{kr} \\approx 116\\,454{,}35\\ \\mathrm{kr} $$
+
+**Svar:** 116 454,35 kr`,
+                },
+                restaurang: {
+                    question: `Nadia har 30 000 kr i B2 i en sparplan. Fonden antas växa med 4 % per år, och i slutet av varje år sätter hon in 15 000 kr till. I B3 står \`=B2*1,04+15000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 80569.92, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,04 och lägger till 15 000 kr.
+
+$$ 1{,}04 \\cdot 30\\,000\\ \\mathrm{kr} + 15\\,000\\ \\mathrm{kr} = 46\\,200\\ \\mathrm{kr} $$
+
+$$ 1{,}04 \\cdot 46\\,200\\ \\mathrm{kr} + 15\\,000\\ \\mathrm{kr} = 63\\,048\\ \\mathrm{kr} $$
+
+$$ 1{,}04 \\cdot 63\\,048\\ \\mathrm{kr} + 15\\,000\\ \\mathrm{kr} \\approx 80\\,569{,}92\\ \\mathrm{kr} $$
+
+**Svar:** 80 569,92 kr`,
+                },
+                vvs: {
+                    question: `Oskar har 15 000 kr i B2 i en sparplan. Räntan är 3 % per år, och i slutet av varje år sätter han in 10 000 kr till. I B3 står \`=B2*1,03+10000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 47299.91, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,03 och lägger till 10 000 kr.
+
+$$ 1{,}03 \\cdot 15\\,000\\ \\mathrm{kr} + 10\\,000\\ \\mathrm{kr} = 25\\,450\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 25\\,450\\ \\mathrm{kr} + 10\\,000\\ \\mathrm{kr} = 36\\,213{,}50\\ \\mathrm{kr} $$
+
+$$ 1{,}03 \\cdot 36\\,213{,}50\\ \\mathrm{kr} + 10\\,000\\ \\mathrm{kr} \\approx 47\\,299{,}91\\ \\mathrm{kr} $$
+
+**Svar:** 47 299,91 kr`,
+                },
+                vard: {
+                    question: `Fatima har 10 000 kr i B2 i en sparplan. Räntan är 2,5 % per år, och i slutet av varje år sätter hon in 6 000 kr till. I B3 står \`=B2*1,025+6000\`, som kopieras nedåt. Vilket belopp visar B5, alltså efter 3 år?`,
+                    answer: { value: 29222.66, unit: 'kr' },
+                    solution: `Varje rad tar raden ovanför gånger 1,025 och lägger till 6 000 kr.
+
+$$ 1{,}025 \\cdot 10\\,000\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} = 16\\,250\\ \\mathrm{kr} $$
+
+$$ 1{,}025 \\cdot 16\\,250\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} = 22\\,656{,}25\\ \\mathrm{kr} $$
+
+$$ 1{,}025 \\cdot 22\\,656{,}25\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} \\approx 29\\,222{,}66\\ \\mathrm{kr} $$
+
+**Svar:** 29 222,66 kr`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en lånetabell står skulden 90 000 kr i B2, som är månad 1. I B3 står \`=B2-2500\`, som kopieras nedåt. Vilken månad är skulden för första gången mindre än 50 000 kr?`,
+            answer: { value: 18, unit: '' },
+            solution: `Skulden ska minska med mer än
+
+$$ 90\\,000\\ \\mathrm{kr} - 50\\,000\\ \\mathrm{kr} = 40\\,000\\ \\mathrm{kr} $$
+
+På 16 amorteringar minskar skulden med
+
+$$ 16 \\cdot 2\\,500\\ \\mathrm{kr} = 40\\,000\\ \\mathrm{kr} $$
+
+så efter 16 amorteringar är den precis 50 000 kr. Efter 17 amorteringar är den mindre. Månad 1 har inte amorterats någon gång, så 17 amorteringar har gjorts när månad 18 börjar.
+
+**Svar:** Månad 18`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Lukas sparar i ett kalkylprogram: 20 000 kr i B2 och formeln \`=B2*1,03+5000\` i B3, som kopieras nedåt. Rad 3 är efter 1 år, rad 4 efter 2 år och så vidare. Efter hur många år passerar behållningen 50 000 kr?`,
+            answer: { value: 6, unit: 'år' },
+            solution: `Vi räknar rad för rad, precis som kalkylprogrammet:
+
+$$ 1{,}03 \\cdot 20\\,000 + 5\\,000 = 25\\,600 $$
+
+$$ 1{,}03 \\cdot 25\\,600 + 5\\,000 = 31\\,368 $$
+
+$$ 1{,}03 \\cdot 31\\,368 + 5\\,000 = 37\\,309{,}04 $$
+
+$$ 1{,}03 \\cdot 37\\,309{,}04 + 5\\,000 \\approx 43\\,428{,}31 $$
+
+$$ 1{,}03 \\cdot 43\\,428{,}31 + 5\\,000 \\approx 49\\,731{,}16 $$
+
+$$ 1{,}03 \\cdot 49\\,731{,}16 + 5\\,000 \\approx 56\\,223{,}09 $$
+
+Efter 5 år är det 49 731,16 kr och efter 6 år 56 223,09 kr.
+
+**Svar:** Efter 6 år`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En lånetabell för ett lån med rak amortering visar månadskostnaden 3 100 kr den första månaden och 3 090 kr den andra månaden. Amorteringen är 2 500 kr i månaden. Hur stort var lånet?`,
+            answer: { value: 150000, unit: 'kr' },
+            solution: `Räntan den första månaden är
+
+$$ 3\\,100\\ \\mathrm{kr} - 2\\,500\\ \\mathrm{kr} = 600\\ \\mathrm{kr} $$
+
+Räntan minskar med 10 kr när skulden minskar med 2 500 kr. Räntan för en månad är alltså
+
+$$ \\dfrac{10}{2\\,500} = 0{,}004 $$
+
+av skulden. Den första månaden är räntan 600 kr, så skulden är
+
+$$ \\dfrac{600\\ \\mathrm{kr}}{0{,}004} = 150\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 150 000 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett lån på 240 000 kr med räntan 6 % ska betalas på 10 år. Med rak amortering är månadskostnaden 3 200 kr den första månaden. Med ett annuitetslån är den 2 664 kr varje månad. Vilket påstående stämmer?`,
+            choices: [
+                `Annuitetslånet är billigare totalt, eftersom det är billigare den första månaden.`,
+                `Lånen kostar lika mycket totalt, eftersom båda lånen är 240 000 kr.`,
+                `Med rak amortering är månadskostnaden högre i början men lägre i slutet, och den totala räntan blir lägre.`,
+                `Med rak amortering blir månadskostnaden högre för varje månad.`,
+            ],
+            correct: 2,
+            solution: `Med rak amortering amorteras lika mycket varje månad, så skulden minskar snabbt. Räntan räknas på skulden och blir mindre för varje månad, så månadskostnaden minskar. Annuitetslånet amorterar lite i början, och då är skulden större längre. Därför blir den totala räntan större.
+
+**Svar:** Med rak amortering är månadskostnaden högre i början men lägre i slutet, och den totala räntan blir lägre.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett åkeri köper en lastbil för 1 000 000 kr. I ett kalkylprogram räknar de med att den förlorar 15 % av sitt värde varje år: värdet står i B2 och formeln \`=B2*0,85\` i B3 kopieras nedåt. Hur många procent har värdet minskat efter 4 år?`,
+            answer: { value: 48, unit: '%' },
+            solution: `Efter 4 år har värdet multiplicerats med 0,85 fyra gånger:
+
+$$ 0{,}85^4 \\approx 0{,}522 $$
+
+Värdet är alltså 52,2 % av det nya priset, och det har minskat med
+
+$$ 100\\ \\% - 52{,}2\\ \\% = 47{,}8\\ \\% \\approx 48\\ \\% $$
+
+**Svar:** Med cirka 48 %`,
+        },
+    ],
+    'ma1a-5.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är en uppläggningsavgift?`,
+            choices: [
+                `Räntan för den första månaden`,
+                `En avgift som betalas för varje faktura`,
+                `En avgift som betalas en gång när lånet startar`,
+                `Den del av lånet som betalas tillbaka`,
+            ],
+            correct: 2,
+            solution: `Uppläggningsavgiften betalas en gång, när lånet eller avbetalningen startar. Avgiften för varje faktura heter aviavgift.
+
+**Svar:** En avgift som betalas en gång när lånet startar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett lån på 2 000 kr ska betalas tillbaka med 2 300 kr efter en månad. Vad kostar lånet?`,
+            answer: { value: 300, unit: 'kr' },
+            solution: `$$ 2\\,300\\ \\mathrm{kr} - 2\\,000\\ \\mathrm{kr} = 300\\ \\mathrm{kr} $$
+
+**Svar:** 300 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Liam köper en mobiltelefon på avbetalning. Betalningen delas upp på 12 månader med 829 kr i månaden, och det tillkommer en uppläggningsavgift på 295 kr. Hur mycket betalas totalt?`,
+            answer: { value: 10243, unit: 'kr' },
+            solution: `$$ 12 \\cdot 829\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 10\\,243\\ \\mathrm{kr} $$
+
+**Svar:** 10 243 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Maja köper en bärbar dator på avbetalning. Betalningen delas upp på 12 månader med 689 kr i månaden, och det tillkommer en uppläggningsavgift på 195 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 8463, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 689\\ \\mathrm{kr} + 195\\ \\mathrm{kr} = 8\\,463\\ \\mathrm{kr} $$
+
+**Svar:** 8 463 kr`,
+                },
+                bygg: {
+                    question: `Isak köper en sladdlös verktygssats på avbetalning. Betalningen delas upp på 12 månader med 919 kr i månaden, och det tillkommer en uppläggningsavgift på 395 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 11423, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 919\\ \\mathrm{kr} + 395\\ \\mathrm{kr} = 11\\,423\\ \\mathrm{kr} $$
+
+**Svar:** 11 423 kr`,
+                },
+                el: {
+                    question: `Hanna köper en verktygsväska med isolerade verktyg på avbetalning. Betalningen delas upp på 12 månader med 549 kr i månaden, och det tillkommer en uppläggningsavgift på 195 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 6783, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 549\\ \\mathrm{kr} + 195\\ \\mathrm{kr} = 6\\,783\\ \\mathrm{kr} $$
+
+**Svar:** 6 783 kr`,
+                },
+                fordon: {
+                    question: `Alexander köper en moped på avbetalning. Betalningen delas upp på 12 månader med 1 369 kr i månaden, och det tillkommer en uppläggningsavgift på 495 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 16923, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 1\\,369\\ \\mathrm{kr} + 495\\ \\mathrm{kr} = 16\\,923\\ \\mathrm{kr} $$
+
+**Svar:** 16 923 kr`,
+                },
+                frisor: {
+                    question: `Ebba köper en hårfön, en plattång och en sax på avbetalning. Betalningen delas upp på 12 månader med 599 kr i månaden, och det tillkommer en uppläggningsavgift på 195 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 7383, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 599\\ \\mathrm{kr} + 195\\ \\mathrm{kr} = 7\\,383\\ \\mathrm{kr} $$
+
+**Svar:** 7 383 kr`,
+                },
+                handel: {
+                    question: `En kund köper en tv på avbetalning. Betalningen delas upp på 12 månader med 1 099 kr i månaden, och det tillkommer en uppläggningsavgift på 295 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 13483, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 1\\,099\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 13\\,483\\ \\mathrm{kr} $$
+
+**Svar:** 13 483 kr`,
+                },
+                hotell: {
+                    question: `Selma köper en kamera på avbetalning. Betalningen delas upp på 12 månader med 779 kr i månaden, och det tillkommer en uppläggningsavgift på 295 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 9643, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 779\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 9\\,643\\ \\mathrm{kr} $$
+
+**Svar:** 9 643 kr`,
+                },
+                industri: {
+                    question: `Viktor köper en svetsmaskin på avbetalning. Betalningen delas upp på 12 månader med 739 kr i månaden, och det tillkommer en uppläggningsavgift på 395 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 9263, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 739\\ \\mathrm{kr} + 395\\ \\mathrm{kr} = 9\\,263\\ \\mathrm{kr} $$
+
+**Svar:** 9 263 kr`,
+                },
+                natur: {
+                    question: `Wilma köper en motorsåg och skyddsutrustning på avbetalning. Betalningen delas upp på 12 månader med 869 kr i månaden, och det tillkommer en uppläggningsavgift på 295 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 10723, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 869\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 10\\,723\\ \\mathrm{kr} $$
+
+**Svar:** 10 723 kr`,
+                },
+                restaurang: {
+                    question: `Noel köper ett knivset på avbetalning. Betalningen delas upp på 12 månader med 459 kr i månaden, och det tillkommer en uppläggningsavgift på 195 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 5703, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 459\\ \\mathrm{kr} + 195\\ \\mathrm{kr} = 5\\,703\\ \\mathrm{kr} $$
+
+**Svar:** 5 703 kr`,
+                },
+                vvs: {
+                    question: `Tilda köper en verktygssats med rörtänger och borrmaskin på avbetalning. Betalningen delas upp på 12 månader med 689 kr i månaden, och det tillkommer en uppläggningsavgift på 295 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 8563, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 689\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 8\\,563\\ \\mathrm{kr} $$
+
+**Svar:** 8 563 kr`,
+                },
+                vard: {
+                    question: `Yusuf köper en elcykel på avbetalning. Betalningen delas upp på 12 månader med 1 839 kr i månaden, och det tillkommer en uppläggningsavgift på 495 kr. Hur mycket betalas totalt?`,
+                    answer: { value: 22563, unit: 'kr' },
+                    solution: `$$ 12 \\cdot 1\\,839\\ \\mathrm{kr} + 495\\ \\mathrm{kr} = 22\\,563\\ \\mathrm{kr} $$
+
+**Svar:** 22 563 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är skillnaden mellan nominell och effektiv ränta?`,
+            choices: [
+                `Den effektiva räntan räknar också med avgifterna.`,
+                `Den nominella räntan räknar också med avgifterna.`,
+                `Den effektiva räntan gäller bara sparande.`,
+                `Det finns ingen skillnad.`,
+            ],
+            correct: 0,
+            solution: `Den nominella räntan är räntesatsen utan avgifter. Den effektiva räntan visar vad lånet kostar per år när alla avgifter är medräknade.
+
+**Svar:** Den effektiva räntan räknar också med avgifterna.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En avbetalning har en aviavgift på 39 kr i månaden i 12 månader. Hur mycket blir aviavgifterna tillsammans?`,
+            answer: { value: 468, unit: 'kr' },
+            solution: `$$ 12 \\cdot 39\\ \\mathrm{kr} = 468\\ \\mathrm{kr} $$
+
+**Svar:** 468 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett sms-lån på 3 000 kr kostar 450 kr i en månad. Hur många procent av lånet är det?`,
+            answer: { value: 15, unit: '%' },
+            solution: `10 % av 3 000 kr är 300 kr och 5 % är 150 kr. 450 kr är alltså 15 %.
+
+**Svar:** 15 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket påstående om sms-lån stämmer?`,
+            choices: [
+                `De har låg ränta eftersom lånet är litet.`,
+                `De betalas ut snabbt men har höga avgifter och kort lånetid.`,
+                `De kräver alltid en säkerhet, till exempel en bil.`,
+                `De går inte att ta på mobilen.`,
+            ],
+            correct: 1,
+            solution: `Ett sms-lån är ett litet lån utan säkerhet som betalas ut snabbt. Lånetiden är kort och kostnaden hög.
+
+**Svar:** De betalas ut snabbt men har höga avgifter och kort lånetid.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Liam vill köpa en mobiltelefon som kostar 8 990 kr kontant. Han kan i stället dela upp betalningen på 24 månader och betala 449 kr i månaden. Då tillkommer en uppläggningsavgift på 295 kr och en aviavgift på 29 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+            answer: { value: 2777, unit: 'kr' },
+            solution: `Totalt betalas
+
+$$ 24 \\cdot 449\\ \\mathrm{kr} + 24 \\cdot 29\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 11\\,767\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 11\\,767\\ \\mathrm{kr} - 8\\,990\\ \\mathrm{kr} = 2\\,777\\ \\mathrm{kr} $$
+
+**Svar:** 2 777 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Maja vill köpa en bärbar dator till skolarbetet som kostar 7 495 kr kontant. Hon kan i stället dela upp betalningen på 24 månader och betala 379 kr i månaden. Då tillkommer en uppläggningsavgift på 195 kr och en aviavgift på 39 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 2732, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 379\\ \\mathrm{kr} + 24 \\cdot 39\\ \\mathrm{kr} + 195\\ \\mathrm{kr} = 10\\,227\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 10\\,227\\ \\mathrm{kr} - 7\\,495\\ \\mathrm{kr} = 2\\,732\\ \\mathrm{kr} $$
+
+**Svar:** 2 732 kr`,
+                },
+                bygg: {
+                    question: `Isak ska köpa en sladdlös verktygssats med borrskruvdragare, cirkelsåg och slipmaskin som kostar 9 995 kr kontant. Han kan i stället dela upp betalningen på 24 månader och betala 499 kr i månaden. Då tillkommer en uppläggningsavgift på 395 kr och en aviavgift på 35 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 3216, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 499\\ \\mathrm{kr} + 24 \\cdot 35\\ \\mathrm{kr} + 395\\ \\mathrm{kr} = 13\\,211\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 13\\,211\\ \\mathrm{kr} - 9\\,995\\ \\mathrm{kr} = 3\\,216\\ \\mathrm{kr} $$
+
+**Svar:** 3 216 kr`,
+                },
+                el: {
+                    question: `Hanna läser till elektriker och vill köpa en verktygsväska med isolerade verktyg som kostar 5 990 kr kontant. Hon kan i stället dela upp betalningen på 24 månader och betala 299 kr i månaden. Då tillkommer en uppläggningsavgift på 195 kr och en aviavgift på 29 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 2077, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 299\\ \\mathrm{kr} + 24 \\cdot 29\\ \\mathrm{kr} + 195\\ \\mathrm{kr} = 8\\,067\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 8\\,067\\ \\mathrm{kr} - 5\\,990\\ \\mathrm{kr} = 2\\,077\\ \\mathrm{kr} $$
+
+**Svar:** 2 077 kr`,
+                },
+                fordon: {
+                    question: `Alexander vill köpa en moped som kostar 14 900 kr kontant. Han kan i stället dela upp betalningen på 24 månader och betala 749 kr i månaden. Då tillkommer en uppläggningsavgift på 495 kr och en aviavgift på 39 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 4507, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 749\\ \\mathrm{kr} + 24 \\cdot 39\\ \\mathrm{kr} + 495\\ \\mathrm{kr} = 19\\,407\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 19\\,407\\ \\mathrm{kr} - 14\\,900\\ \\mathrm{kr} = 4\\,507\\ \\mathrm{kr} $$
+
+**Svar:** 4 507 kr`,
+                },
+                frisor: {
+                    question: `Ebba vill köpa en professionell hårfön, en plattång och en sax som kostar 6 490 kr tillsammans kontant. Hon kan i stället dela upp betalningen på 24 månader och betala 329 kr i månaden. Då tillkommer en uppläggningsavgift på 195 kr och en aviavgift på 29 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 2297, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 329\\ \\mathrm{kr} + 24 \\cdot 29\\ \\mathrm{kr} + 195\\ \\mathrm{kr} = 8\\,787\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 8\\,787\\ \\mathrm{kr} - 6\\,490\\ \\mathrm{kr} = 2\\,297\\ \\mathrm{kr} $$
+
+**Svar:** 2 297 kr`,
+                },
+                handel: {
+                    question: `Adam säljer tv-apparater. En kund vill köpa en tv som kostar 11 995 kr kontant och frågar vad det kostar att i stället dela upp betalningen på 24 månader med 599 kr i månaden. Då tillkommer en uppläggningsavgift på 295 kr och en aviavgift på 35 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 3516, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 599\\ \\mathrm{kr} + 24 \\cdot 35\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 15\\,511\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 15\\,511\\ \\mathrm{kr} - 11\\,995\\ \\mathrm{kr} = 3\\,516\\ \\mathrm{kr} $$
+
+**Svar:** 3 516 kr`,
+                },
+                hotell: {
+                    question: `Selma jobbar som guide och vill köpa en kamera som kostar 8 490 kr kontant. Hon kan i stället dela upp betalningen på 24 månader och betala 429 kr i månaden. Då tillkommer en uppläggningsavgift på 295 kr och en aviavgift på 29 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 2797, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 429\\ \\mathrm{kr} + 24 \\cdot 29\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 11\\,287\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 11\\,287\\ \\mathrm{kr} - 8\\,490\\ \\mathrm{kr} = 2\\,797\\ \\mathrm{kr} $$
+
+**Svar:** 2 797 kr`,
+                },
+                industri: {
+                    question: `Viktor vill köpa en svetsmaskin till sin hobbyverkstad som kostar 7 990 kr kontant. Han kan i stället dela upp betalningen på 24 månader och betala 399 kr i månaden. Då tillkommer en uppläggningsavgift på 395 kr och en aviavgift på 29 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 2677, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 399\\ \\mathrm{kr} + 24 \\cdot 29\\ \\mathrm{kr} + 395\\ \\mathrm{kr} = 10\\,667\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 10\\,667\\ \\mathrm{kr} - 7\\,990\\ \\mathrm{kr} = 2\\,677\\ \\mathrm{kr} $$
+
+**Svar:** 2 677 kr`,
+                },
+                natur: {
+                    question: `Wilma vill köpa en motorsåg och skyddsutrustning som kostar 9 490 kr kontant. Hon kan i stället dela upp betalningen på 24 månader och betala 479 kr i månaden. Då tillkommer en uppläggningsavgift på 295 kr och en aviavgift på 35 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 3141, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 479\\ \\mathrm{kr} + 24 \\cdot 35\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 12\\,631\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 12\\,631\\ \\mathrm{kr} - 9\\,490\\ \\mathrm{kr} = 3\\,141\\ \\mathrm{kr} $$
+
+**Svar:** 3 141 kr`,
+                },
+                restaurang: {
+                    question: `Noel vill köpa ett eget knivset som kostar 4 995 kr kontant. Han kan i stället dela upp betalningen på 24 månader och betala 249 kr i månaden. Då tillkommer en uppläggningsavgift på 195 kr och en aviavgift på 29 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 1872, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 249\\ \\mathrm{kr} + 24 \\cdot 29\\ \\mathrm{kr} + 195\\ \\mathrm{kr} = 6\\,867\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 6\\,867\\ \\mathrm{kr} - 4\\,995\\ \\mathrm{kr} = 1\\,872\\ \\mathrm{kr} $$
+
+**Svar:** 1 872 kr`,
+                },
+                vvs: {
+                    question: `Tilda vill köpa en verktygssats med rörtänger och borrmaskin som kostar 7 495 kr kontant. Hon kan i stället dela upp betalningen på 24 månader och betala 379 kr i månaden. Då tillkommer en uppläggningsavgift på 295 kr och en aviavgift på 35 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 2736, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 379\\ \\mathrm{kr} + 24 \\cdot 35\\ \\mathrm{kr} + 295\\ \\mathrm{kr} = 10\\,231\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 10\\,231\\ \\mathrm{kr} - 7\\,495\\ \\mathrm{kr} = 2\\,736\\ \\mathrm{kr} $$
+
+**Svar:** 2 736 kr`,
+                },
+                vard: {
+                    question: `Yusuf jobbar i hemtjänsten och vill köpa en elcykel som kostar 19 990 kr kontant. Han kan i stället dela upp betalningen på 24 månader och betala 999 kr i månaden. Då tillkommer en uppläggningsavgift på 495 kr och en aviavgift på 39 kr i månaden. Hur mycket är kreditkostnaden, alltså hur mycket dyrare blir det än att betala kontant?`,
+                    answer: { value: 5417, unit: 'kr' },
+                    solution: `Totalt betalas
+
+$$ 24 \\cdot 999\\ \\mathrm{kr} + 24 \\cdot 39\\ \\mathrm{kr} + 495\\ \\mathrm{kr} = 25\\,407\\ \\mathrm{kr} $$
+
+Kreditkostnaden är det minus kontantpriset:
+
+$$ 25\\,407\\ \\mathrm{kr} - 19\\,990\\ \\mathrm{kr} = 5\\,417\\ \\mathrm{kr} $$
+
+**Svar:** 5 417 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En soffa kostar 12 995 kr kontant. Med avbetalning betalar man 24 gånger 649 kr, och det tillkommer en uppläggningsavgift på 395 kr och en aviavgift på 35 kr i månaden. Hur många procent dyrare blir soffan med avbetalning?`,
+            answer: { value: 29, unit: '%' },
+            solution: `Totalt betalas
+
+$$ 24 \\cdot 649\\ \\mathrm{kr} + 24 \\cdot 35\\ \\mathrm{kr} + 395\\ \\mathrm{kr} = 16\\,811\\ \\mathrm{kr} $$
+
+Kreditkostnaden är
+
+$$ 16\\,811\\ \\mathrm{kr} - 12\\,995\\ \\mathrm{kr} = 3\\,816\\ \\mathrm{kr} $$
+
+I procent av kontantpriset:
+
+$$ \\dfrac{3\\,816\\ \\mathrm{kr}}{12\\,995\\ \\mathrm{kr}} \\approx 0{,}29 = 29\\ \\% $$
+
+**Svar:** Cirka 29 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En webbutik erbjuder "Köp nu, betala om tre månader, 0 % ränta". Faktureringsavgiften är 59 kr. Hur många procent dyrare blir en jacka som kostar 899 kr?`,
+            answer: { value: 6.6, unit: '%' },
+            solution: `Räntan är 0 %, men avgiften gör att jackan kostar mer:
+
+$$ \\dfrac{59\\ \\mathrm{kr}}{899\\ \\mathrm{kr}} \\approx 0{,}066 = 6{,}6\\ \\% $$
+
+**Svar:** Cirka 6,6 % dyrare`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett lån kostar 2 % ränta per månad, och räntan läggs till skulden varje månad. Hur många procent ökar skulden på ett år?`,
+            answer: { value: 27, unit: '%' },
+            solution: `Varje månad multipliceras skulden med 1,02. På 12 månader:
+
+$$ 1{,}02^{12} \\approx 1{,}27 $$
+
+Förändringsfaktorn 1,27 betyder en ökning med 27 %. Det är mer än $12 \\cdot 2\\ \\% = 24\\ \\%$, eftersom räntan också räknas på räntan.
+
+**Svar:** Cirka 27 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Klara ska låna 100 000 kr till en begagnad bil. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 6,5 % per år, och tar en uppläggningsavgift på 695 kr och en aviavgift på 45 kr i månaden. Vad kostar lånet totalt?`,
+            answer: { value: 7735, unit: 'kr' },
+            solution: `Räntan för ett år är
+
+$$ 0{,}065 \\cdot 100\\,000\\ \\mathrm{kr} = 6\\,500\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 6\\,500\\ \\mathrm{kr} + 695\\ \\mathrm{kr} + 12 \\cdot 45\\ \\mathrm{kr} = 7\\,735\\ \\mathrm{kr} $$
+
+**Svar:** 7 735 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ali jobbar som fritidsledare och ska låna 60 000 kr till körkortet. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 7 % per år, och tar en uppläggningsavgift på 495 kr och en aviavgift på 39 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 5163, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}07 \\cdot 60\\,000\\ \\mathrm{kr} = 4\\,200\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 4\\,200\\ \\mathrm{kr} + 495\\ \\mathrm{kr} + 12 \\cdot 39\\ \\mathrm{kr} = 5\\,163\\ \\mathrm{kr} $$
+
+**Svar:** 5 163 kr`,
+                },
+                bygg: {
+                    question: `En byggfirma ska låna 400 000 kr till en släpvagn och en begagnad minilastare. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 5,5 % per år, och tar en uppläggningsavgift på 1 995 kr och en aviavgift på 65 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 24775, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}055 \\cdot 400\\,000\\ \\mathrm{kr} = 22\\,000\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 22\\,000\\ \\mathrm{kr} + 1\\,995\\ \\mathrm{kr} + 12 \\cdot 65\\ \\mathrm{kr} = 24\\,775\\ \\mathrm{kr} $$
+
+**Svar:** 24 775 kr`,
+                },
+                el: {
+                    question: `En elfirma ska låna 240 000 kr till en servicebil. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 5,9 % per år, och tar en uppläggningsavgift på 1 495 kr och en aviavgift på 55 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 16315, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}059 \\cdot 240\\,000\\ \\mathrm{kr} = 14\\,160\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 14\\,160\\ \\mathrm{kr} + 1\\,495\\ \\mathrm{kr} + 12 \\cdot 55\\ \\mathrm{kr} = 16\\,315\\ \\mathrm{kr} $$
+
+**Svar:** 16 315 kr`,
+                },
+                fordon: {
+                    question: `Ett åkeri ska låna 800 000 kr till en begagnad dragbil. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 5,5 % per år, och tar en uppläggningsavgift på 2 995 kr och en aviavgift på 65 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 47775, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}055 \\cdot 800\\,000\\ \\mathrm{kr} = 44\\,000\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 44\\,000\\ \\mathrm{kr} + 2\\,995\\ \\mathrm{kr} + 12 \\cdot 65\\ \\mathrm{kr} = 47\\,775\\ \\mathrm{kr} $$
+
+**Svar:** 47 775 kr`,
+                },
+                frisor: {
+                    question: `En frisörsalong ska låna 160 000 kr till ny inredning. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 6 % per år, och tar en uppläggningsavgift på 995 kr och en aviavgift på 45 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 11135, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}06 \\cdot 160\\,000\\ \\mathrm{kr} = 9\\,600\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 9\\,600\\ \\mathrm{kr} + 995\\ \\mathrm{kr} + 12 \\cdot 45\\ \\mathrm{kr} = 11\\,135\\ \\mathrm{kr} $$
+
+**Svar:** 11 135 kr`,
+                },
+                handel: {
+                    question: `En butik ska låna 120 000 kr till ny butiksinredning. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 6 % per år, och tar en uppläggningsavgift på 795 kr och en aviavgift på 45 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 8535, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}06 \\cdot 120\\,000\\ \\mathrm{kr} = 7\\,200\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 7\\,200\\ \\mathrm{kr} + 795\\ \\mathrm{kr} + 12 \\cdot 45\\ \\mathrm{kr} = 8\\,535\\ \\mathrm{kr} $$
+
+**Svar:** 8 535 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell ska låna 300 000 kr till nya möbler i lobbyn. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 5,5 % per år, och tar en uppläggningsavgift på 1 495 kr och en aviavgift på 55 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 18655, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}055 \\cdot 300\\,000\\ \\mathrm{kr} = 16\\,500\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 16\\,500\\ \\mathrm{kr} + 1\\,495\\ \\mathrm{kr} + 12 \\cdot 55\\ \\mathrm{kr} = 18\\,655\\ \\mathrm{kr} $$
+
+**Svar:** 18 655 kr`,
+                },
+                industri: {
+                    question: `En verkstad ska låna 1 000 000 kr till en ny kantpress. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 5 % per år, och tar en uppläggningsavgift på 4 995 kr och en aviavgift på 65 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 55775, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}05 \\cdot 1\\,000\\,000\\ \\mathrm{kr} = 50\\,000\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 50\\,000\\ \\mathrm{kr} + 4\\,995\\ \\mathrm{kr} + 12 \\cdot 65\\ \\mathrm{kr} = 55\\,775\\ \\mathrm{kr} $$
+
+**Svar:** 55 775 kr`,
+                },
+                natur: {
+                    question: `En lantbrukare ska låna 600 000 kr till en begagnad traktor. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 5,5 % per år, och tar en uppläggningsavgift på 2 495 kr och en aviavgift på 65 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 36275, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}055 \\cdot 600\\,000\\ \\mathrm{kr} = 33\\,000\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 33\\,000\\ \\mathrm{kr} + 2\\,495\\ \\mathrm{kr} + 12 \\cdot 65\\ \\mathrm{kr} = 36\\,275\\ \\mathrm{kr} $$
+
+**Svar:** 36 275 kr`,
+                },
+                restaurang: {
+                    question: `En restaurang ska låna 200 000 kr till nya kylar och en ugn. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 6 % per år, och tar en uppläggningsavgift på 1 495 kr och en aviavgift på 55 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 14155, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}06 \\cdot 200\\,000\\ \\mathrm{kr} = 12\\,000\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 12\\,000\\ \\mathrm{kr} + 1\\,495\\ \\mathrm{kr} + 12 \\cdot 55\\ \\mathrm{kr} = 14\\,155\\ \\mathrm{kr} $$
+
+**Svar:** 14 155 kr`,
+                },
+                vvs: {
+                    question: `En VVS-firma ska låna 300 000 kr till en servicebil. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 5,9 % per år, och tar en uppläggningsavgift på 1 495 kr och en aviavgift på 55 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 19855, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}059 \\cdot 300\\,000\\ \\mathrm{kr} = 17\\,700\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 17\\,700\\ \\mathrm{kr} + 1\\,495\\ \\mathrm{kr} + 12 \\cdot 55\\ \\mathrm{kr} = 19\\,855\\ \\mathrm{kr} $$
+
+**Svar:** 19 855 kr`,
+                },
+                vard: {
+                    question: `Sofia är undersköterska och ska låna 80 000 kr till en begagnad bil. Lånet ska betalas tillbaka på en gång efter ett år. Banken erbjuder räntan 6,5 % per år, och tar en uppläggningsavgift på 595 kr och en aviavgift på 39 kr i månaden. Vad kostar lånet totalt?`,
+                    answer: { value: 6263, unit: 'kr' },
+                    solution: `Räntan för ett år är
+
+$$ 0{,}065 \\cdot 80\\,000\\ \\mathrm{kr} = 5\\,200\\ \\mathrm{kr} $$
+
+Till det kommer avgifterna:
+
+$$ 5\\,200\\ \\mathrm{kr} + 595\\ \\mathrm{kr} + 12 \\cdot 39\\ \\mathrm{kr} = 6\\,263\\ \\mathrm{kr} $$
+
+**Svar:** 6 263 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två lån på samma belopp har olika villkor. Lån A: nominell ränta 4,9 %, effektiv ränta 7,8 %. Lån B: nominell ränta 5,9 %, effektiv ränta 6,1 %. Vilket lån är billigast?`,
+            choices: [
+                `Lån A, eftersom den nominella räntan är lägst`,
+                `Lån B, eftersom den effektiva räntan är lägst`,
+                `De kostar lika mycket`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 1,
+            solution: `Den effektiva räntan räknar med alla avgifter och visar vad lånet kostar per år. Lån A har höga avgifter, som syns i den effektiva räntan.
+
+**Svar:** Lån B, eftersom den effektiva räntan är lägst`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lina tar ett sms-lån på 5 000 kr som kostar 10 % i månaden. Hon lånar om hela skulden varje månad på samma villkor. Hur stor är skulden efter 6 månader?`,
+            answer: { value: 8858, unit: 'kr' },
+            solution: `Varje månad multipliceras skulden med 1,10:
+
+$$ 1{,}10^6 \\cdot 5\\,000\\ \\mathrm{kr} \\approx 8\\,858\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 8 858 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En reklam säger: "Låna 10 000 kr, bara 9,9 % ränta!" Vad behöver du veta mer för att avgöra vad lånet kostar?`,
+            choices: [
+                `Hur många andra som har tagit lånet`,
+                `Vilka avgifter som tillkommer och vad den effektiva räntan är`,
+                `Ingenting, räntan säger allt`,
+                `Vilken färg bankens logga har`,
+            ],
+            correct: 1,
+            solution: `Räntan i reklamen är den nominella räntan. Avgifterna kan göra lånet mycket dyrare, och den effektiva räntan visar vad lånet kostar med alla avgifter.
+
+**Svar:** Vilka avgifter som tillkommer och vad den effektiva räntan är`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett sms-lån på 3 000 kr ska betalas tillbaka med 3 300 kr efter en månad. Hur många procent skulle skulden öka på ett år, om lånet lånas om varje månad på samma villkor?`,
+            answer: { value: 214, unit: '%' },
+            solution: `Lånet kostar
+
+$$ \\dfrac{300\\ \\mathrm{kr}}{3\\,000\\ \\mathrm{kr}} = 0{,}10 = 10\\ \\% $$
+
+i månaden. På ett år multipliceras skulden med
+
+$$ 1{,}10^{12} \\approx 3{,}14 $$
+
+Förändringsfaktorn 3,14 är 314 %, så skulden ökar med
+
+$$ 314\\ \\% - 100\\ \\% = 214\\ \\% $$
+
+**Svar:** Med cirka 214 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En diskmaskin kostar 12 000 kr kontant. Med avbetalning blir den 20 % dyrare, och det betalas med 36 lika stora månadsbelopp där alla avgifter ingår. Hur stort är varje månadsbelopp?`,
+            answer: { value: 400, unit: 'kr' },
+            solution: `Med avbetalning kostar diskmaskinen
+
+$$ 1{,}20 \\cdot 12\\,000\\ \\mathrm{kr} = 14\\,400\\ \\mathrm{kr} $$
+
+Det delas på 36 månader:
+
+$$ \\dfrac{14\\,400\\ \\mathrm{kr}}{36} = 400\\ \\mathrm{kr} $$
+
+**Svar:** 400 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En skuld växer med 12 % i månaden. Efter hur många månader har den fördubblats?`,
+            answer: { value: 7, unit: 'månader' },
+            solution: `Skulden har fördubblats när förändringsfaktorn är minst 2. Vi prövar:
+
+$$ 1{,}12^6 \\approx 1{,}97 $$
+
+$$ 1{,}12^7 \\approx 2{,}21 $$
+
+Efter 6 månader är skulden inte riktigt dubbelt så stor, men efter 7 månader är den det.
+
+**Svar:** Efter 7 månader`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En tvättmaskin kostar 9 990 kr kontant. Med avbetalning betalar man 36 gånger 349 kr, och det tillkommer en uppläggningsavgift på 495 kr och en aviavgift på 39 kr i månaden. Hur mycket dyrare blir den, i kronor och i procent?`,
+            answer: { value: 4473, unit: 'kr' },
+            solution: `Totalt betalas
+
+$$ 36 \\cdot 349\\ \\mathrm{kr} + 36 \\cdot 39\\ \\mathrm{kr} + 495\\ \\mathrm{kr} = 14\\,463\\ \\mathrm{kr} $$
+
+Kreditkostnaden är
+
+$$ 14\\,463\\ \\mathrm{kr} - 9\\,990\\ \\mathrm{kr} = 4\\,473\\ \\mathrm{kr} $$
+
+I procent av kontantpriset:
+
+$$ \\dfrac{4\\,473\\ \\mathrm{kr}}{9\\,990\\ \\mathrm{kr}} \\approx 0{,}45 = 45\\ \\% $$
+
+**Svar:** 4 473 kr dyrare, cirka 45 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Bank A lånar ut pengar med räntan 6 % per år och en uppläggningsavgift på 1 000 kr. Bank B tar räntan 7 % per år utan avgifter. Lånet betalas tillbaka efter ett år. För vilket lånebelopp kostar lånen lika mycket?`,
+            answer: { value: 100000, unit: 'kr' },
+            solution: `Kalla lånebeloppet $x$ kronor. Lånen kostar lika mycket när
+
+$$ 0{,}06x + 1\\,000 = 0{,}07x $$
+
+$$ 0{,}06x + 1\\,000 \\mathbin{\\boldsymbol{-}} \\boldsymbol{0{,}06x} = 0{,}07x \\mathbin{\\boldsymbol{-}} \\boldsymbol{0{,}06x} $$
+
+$$ 1\\,000 = 0{,}01x $$
+
+$$ \\dfrac{1\\,000}{\\boldsymbol{0{,}01}} = \\dfrac{0{,}01x}{\\boldsymbol{0{,}01}} $$
+
+$$ x = 100\\,000 $$
+
+Kontroll: hos A kostar lånet $6\\,000 + 1\\,000 = 7\\,000$ kr och hos B $7\\,000$ kr.
+
+**Svar:** 100 000 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett kreditkort har räntan 1,5 % per månad, och räntan läggs till skulden. Hur stor har en skuld på 8 000 kr blivit efter ett år om ingenting betalas?`,
+            answer: { value: 9565, unit: 'kr' },
+            solution: `Varje månad multipliceras skulden med 1,015:
+
+$$ 1{,}015^{12} \\cdot 8\\,000\\ \\mathrm{kr} \\approx 9\\,565\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 9 565 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett sms-lån på 2 000 kr ska betalas tillbaka efter en månad. Då betalar man lånet, räntan 2 % och en avgift på 300 kr. Hur många procent kostar lånet i månaden, och hur många procent skulle skulden öka på ett år om lånet lånas om varje månad?`,
+            answer: { value: 558, unit: '%' },
+            solution: `Räntan är $0{,}02 \\cdot 2\\,000 = 40$ kr, så lånet kostar
+
+$$ 40\\ \\mathrm{kr} + 300\\ \\mathrm{kr} = 340\\ \\mathrm{kr} $$
+
+i månaden. I procent av lånet:
+
+$$ \\dfrac{340\\ \\mathrm{kr}}{2\\,000\\ \\mathrm{kr}} = 0{,}17 = 17\\ \\% $$
+
+På ett år multipliceras skulden med
+
+$$ 1{,}17^{12} \\approx 6{,}58 $$
+
+alltså 658 %, och ökningen är
+
+$$ 658\\ \\% - 100\\ \\% = 558\\ \\% $$
+
+**Svar:** 17 % i månaden och cirka 558 % på ett år`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

@@ -16,7 +16,8 @@
  * Exempel 2 (scen: arligt) i ma1c-3.4 samt Exempel 1 c i ma1c-3.5 (scen:
  * billan, 63 rader som rullar, med SUM) samt kalkylbladet i fy2-1.9 (scen:
  * kaststeg, kaströrelsen med stegmetoden, fem kolumner där fyllnadshandtaget
- * kopierar fyra kolumner på en gång). Varje scen är en egen steglista
+ * kopierar fyra kolumner på en gång) samt lånetabellen i ma1a-5.4 (scen:
+ * ma1a-lan, samma blad som billan med Ellas lån från ma1a-5.3). Varje scen är en egen steglista
  * (SPARKONTO, ARLIGT nedan) byggd av samma primitiver (klicka, ringa in,
  * skriv, piltangenter, Enter, dra i fyllnadshandtaget, markera, formatera
  * som valuta). En ny uppgift får en egen steglista och ett eget scennamn.
@@ -171,14 +172,15 @@
 
     function mount(node, cfg) {
         cfg = cfg || {};
-        var scen = ({ arligt: 1, 'sparkonto-b': 1, 'sparkonto-c': 1, billan: 1, kaststeg: 1 })[cfg.scen] ? cfg.scen : 'sparkonto';
+        var scen = ({ arligt: 1, 'sparkonto-b': 1, 'sparkonto-c': 1, billan: 1, kaststeg: 1, 'ma1a-lan': 1 })[cfg.scen] ? cfg.scen : 'sparkonto';
         injectCss();
         var smal = (node.clientWidth || 600) < 400;
 
         /* bladets geometri hör till instansen: flera blad på samma sida
          * kan ha olika kolumnbredd och olika antal rader */
-        var ROWS = scen === 'billan' ? 63 : scen === 'kaststeg' ? 16 : VIS;
-        var COLW = scen === 'billan' ? (smal ? COLW_BILAN_SMAL : COLW_BILAN_BRED)
+        var BILANLIK = scen === 'billan' || scen === 'ma1a-lan';
+        var ROWS = BILANLIK ? 63 : scen === 'kaststeg' ? 16 : VIS;
+        var COLW = BILANLIK ? (smal ? COLW_BILAN_SMAL : COLW_BILAN_BRED)
                  : scen === 'kaststeg' ? (smal ? COLW_KAST_SMAL : COLW_KAST_BRED)
                                      : (smal ? COLW_SMAL : COLW_BRED);
         var colX = [0];
@@ -206,7 +208,7 @@
         /* ---------- programfönstrets överdel ---------- */
         var top = el('div', 'kb-top', app);
         var title = el('div', 'kb-title', top);
-        title.innerHTML = '<svg width="16" height="20" viewBox="0 0 16 20"><path d="M10 0H2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6z" fill="#0f9d58"/><path d="M10 0v6h6z" fill="#87ceac"/><rect x="3.5" y="9" width="9" height="7" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M3.5 11.5h9M3.5 14h9M7 9v7" stroke="#fff" stroke-width="1.2"/></svg><span>' + (({ arligt: 'Årligt sparande', billan: 'Billån', kaststeg: 'Kaströrelse med stegmetoden' })[scen] || 'Sparkonto') + '</span>';
+        title.innerHTML = '<svg width="16" height="20" viewBox="0 0 16 20"><path d="M10 0H2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6z" fill="#0f9d58"/><path d="M10 0v6h6z" fill="#87ceac"/><rect x="3.5" y="9" width="9" height="7" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M3.5 11.5h9M3.5 14h9M7 9v7" stroke="#fff" stroke-width="1.2"/></svg><span>' + (({ arligt: 'Årligt sparande', billan: 'Billån', 'ma1a-lan': 'Billån', kaststeg: 'Kaströrelse med stegmetoden' })[scen] || 'Sparkonto') + '</span>';
         var tool = el('div', 'kb-tool', top);
         tool.innerHTML =
             '<span class="kb-tb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4L2 7l3 3"/><path d="M2 7h7.5a4 4 0 0 1 0 8H7"/></svg></span>' +
@@ -989,6 +991,95 @@
               } }
         ];
 
+
+        /* ---------- lånetabellen i ma1a-5.4 (Ellas billån från ma1a-5.3) ----------
+         * Samma blad som BILAN, med lånet 120 000 kr, räntan 6 % och rak
+         * amortering 2 000 kr i månaden i 60 månader. */
+        var MA1A_LAN = [
+            { namn: 'Rubriker, månaderna och lånet',
+              text: 'Vi gör fyra kolumner: ”Månad”, ”Skuld” (skulden när månaden börjar), ”Ränta” (räntan för månaden) och ”Kostnad” (månadskostnaden). Vi skriver 1 i A2 och 2 i A3, markerar de två cellerna och drar i <em>fyllnadshandtaget</em> (det runda hörnet i högra nederkanten) ner till och med A61. Då fylls alla 60 månaderna i. I B2 skriver vi lånet 120 000 kr.',
+              kor: async function () {
+                  await klickaCell('A1'); await skriv('Månad'); await tab();
+                  await skriv('Skuld'); await tab();
+                  await skriv('Ränta'); await tab();
+                  await skriv('Kostnad'); await enter();
+                  await klickaCell('A2'); await skriv('1'); await enter();
+                  await skriv('2'); await enter();
+                  await draMarkera('A2', 'A3');
+                  await draHandtag('A61');
+                  await sleep(600);
+                  await rulla(1);
+                  await klickaCell('B2'); await skriv('120000'); await enter();
+              } },
+            { namn: 'Skulden minskar med amorteringen',
+              text: 'Lånet delas lika på 60 månader, så amorteringen är 120 000 / 60 = 2 000 kr i månaden. Skulden nästa månad är skulden den här månaden minus 2 000 kr. Vi ställer oss i B3 och skriver <code>=B2-2000</code>, som ger 118 000 kr. Sedan drar vi i fyllnadshandtaget ner till och med B61. Den sista månaden är skulden 2 000 kr, precis den sista amorteringen.',
+              kor: async function () {
+                  await klickaCell('B3');
+                  await skriv('=B2-2000', false, 230);
+                  var vila = cellPunkt('D7');
+                  await flytta(vila.x, vila.y, 700);
+                  await sleep(2400);
+                  await enter();
+                  tonaUtMarkeringar();
+                  await sleep(1000);
+                  await klickaCell('B3');
+                  await draHandtag('B61');
+                  await sleep(500);
+                  await ringaIn('B61', REFF[2], 1.15);
+                  await sleep(1200);
+                  tonaUtMarkeringar();
+              } },
+            { namn: 'Räntan för varje månad',
+              text: 'Räntan räknas på skulden. För ett år är den 6 % av skulden, och för en månad en tolftedel av det. Vi ställer oss i C2 och skriver <code>=B2*0,06/12</code>, som ger 600 kr. Sedan drar vi i fyllnadshandtaget ner till och med C61. Formeln flyttar med: i C3 står <code>=B3*0,06/12</code>. Räntan blir 10 kr mindre för varje månad, eftersom skulden minskar.',
+              kor: async function () {
+                  await rulla(1);
+                  await klickaCell('C2');
+                  await skriv('=B2*0,06/12', false, 230);
+                  var vila = cellPunkt('D7');
+                  await flytta(vila.x, vila.y, 700);
+                  await sleep(2600);
+                  await enter();
+                  tonaUtMarkeringar();
+                  await sleep(1000);
+                  await klickaCell('C2');
+                  await draHandtag('C61');
+                  await sleep(900);
+              } },
+            { namn: 'Månadskostnaden',
+              text: 'Månadskostnaden är räntan plus amorteringen 2 000 kr. Vi ställer oss i D2 och skriver <code>=C2+2000</code>, som ger 2 600 kr. Sedan drar vi i fyllnadshandtaget ner till och med D61. Den sista månaden kostar 2 010 kr.',
+              kor: async function () {
+                  await rulla(1);
+                  await klickaCell('D2');
+                  await skriv('=C2+2000', false, 230);
+                  var vila = cellPunkt('B8');
+                  await flytta(vila.x, vila.y, 700);
+                  await sleep(2400);
+                  await enter();
+                  tonaUtMarkeringar();
+                  await sleep(1000);
+                  await klickaCell('D2');
+                  await draHandtag('D61');
+                  await sleep(900);
+              } },
+            { namn: 'Summera alla månadskostnader',
+              text: 'Allt Ella betalar är summan av de 60 månadskostnaderna i kolumn D. Vi ställer oss i D62, klickar på summatecknet Σ i verktygsraden och väljer SUM. Sedan markerar vi D2 till D61 och trycker Enter. Formeln blir <code>=SUM(D2:D61)</code> (i svenska Excel heter funktionen SUMMA), och summan blir 138 300 kr. Av det är 120 000 kr själva lånet och 18 300 kr ränta.',
+              kor: async function () {
+                  await rulla(ROWS - VIS + 1);
+                  await klickaCell('C62'); await skriv('Totalt'); await tab();
+                  await summaknapp();
+                  await draOmrade('D61', 'D2');
+                  await skriv(')', false, 200);
+                  await sleep(1800);
+                  await enter();
+                  await rulla(ROWS - VIS + 1);
+                  await sleep(400);
+                  await ringaIn('D62', REFF[2], 1.15);
+                  var undan = cellPunkt('B57');
+                  await flytta(undan.x, undan.y, 600);
+                  await sleep(800);
+              } }
+        ];
+
         /* ---------- kaströrelsen med stegmetoden (fy2-1.9) ----------
          * Samma kast som Exempel 1 i fy2-1.9: 8 m/s i x-led, 6 m/s i y-led,
          * tidssteget 0,1 s. Varje rad är ett steg, och formlerna hämtar läget
@@ -1110,6 +1201,7 @@
             'sparkonto-c': { steg: SPARKONTO_C, fore: function () { return fore([SPARKONTO, SPARKONTO_B]); } },
             arligt: { steg: ARLIGT },
             billan: { steg: BILAN },
+            'ma1a-lan': { steg: MA1A_LAN },
             kaststeg: { steg: KASTSTEG }
         };
         var SCEN = SCENER[scen];

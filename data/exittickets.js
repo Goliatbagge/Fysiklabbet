@@ -26337,6 +26337,138 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-5.4': [
+  {
+    question: 'I cell B3 står `=B2*1,03`. Formeln kopieras till B4. Vad står i B4?',
+    choices: [
+      '`=B4*1,03`',
+      '`=B3*1,03`',
+      '`=B2*1,03`',
+      '`=B3*1,04`',
+    ],
+    correct: 1,
+    why: [
+      'B4 skulle hänvisa till sig själv.',
+      'Radnumret ökar med ett när formeln kopieras en rad nedåt.',
+      'Utan dollartecken flyttar B2 med till B3.',
+      'Talet 1,03 ändras inte vid kopiering.',
+    ],
+  },
+  {
+    question: 'Skulden står i B2 och räntan är 6 % per år. Vilken formel ger räntan för en månad?',
+    choices: [
+      '`=B2*6/12`',
+      '`=B2*0,06`',
+      '`=B2/0,06/12`',
+      '`=B2*0,06/12`',
+    ],
+    correct: 3,
+    why: [
+      '6 ska skrivas i decimalform, 0,06.',
+      'Det är räntan för ett helt år.',
+      'Räntan är skulden gånger räntesatsen, inte delat med den.',
+      'Skulden gånger 0,06 ger räntan för ett år, och delat med 12 ger en månad.',
+    ],
+  },
+  {
+    question: 'Vad gör dollartecknen i `=B2*$D$2/12`?',
+    choices: [
+      'De gör att D2 inte flyttar med när formeln kopieras.',
+      'De gör om talet i D2 till kronor.',
+      'De avrundar svaret till hela kronor.',
+      'De gör att B2 inte flyttar med.',
+    ],
+    correct: 0,
+    why: [
+      '$D$2 betyder alltid cell D2, hur formeln än kopieras.',
+      'Dollartecknet har inget med valuta att göra här.',
+      'Formeln avrundar inte.',
+      'B2 saknar dollartecken och flyttar med.',
+    ],
+  },
+  {
+    question: 'Varför blir räntan lite mindre för varje månad i en lånetabell med rak amortering?',
+    choices: [
+      'Banken sänker räntesatsen varje månad.',
+      'Amorteringen blir mindre.',
+      'Räntan räknas på skulden, och skulden minskar.',
+      'Kalkylprogrammet avrundar nedåt.',
+    ],
+    correct: 2,
+    why: [
+      'Räntesatsen är densamma hela tiden.',
+      'Vid rak amortering är amorteringen lika stor varje månad.',
+      'Skulden minskar med amorteringen, så räntan på den blir mindre.',
+      'Skillnaden beror inte på avrundning.',
+    ],
+  },
+],
+'ma1a-5.5': [
+  {
+    question: 'En vara kostar 5 000 kr kontant. Med avbetalning betalar man 5 600 kr totalt. Hur stor är kreditkostnaden?',
+    choices: [
+      '5 600 kr',
+      '12 %',
+      '600 kr',
+      '5 000 kr',
+    ],
+    correct: 2,
+    why: [
+      'Det är allt man betalar, inte vad krediten kostar.',
+      'Det är kreditkostnaden i procent, men frågan gäller kronor.',
+      'Kreditkostnaden är det man betalar totalt minus kontantpriset.',
+      'Det är kontantpriset.',
+    ],
+  },
+  {
+    question: 'Varför är den effektiva räntan oftast högre än den nominella?',
+    choices: [
+      'Den effektiva räntan räknar också med avgifterna.',
+      'Den effektiva räntan gäller bara sms-lån.',
+      'Banken avrundar uppåt.',
+      'Den nominella räntan räknar med ränta på ränta.',
+    ],
+    correct: 0,
+    why: [
+      'Avgifterna läggs till, och därför blir den effektiva räntan högre.',
+      'Alla krediter har en effektiv ränta.',
+      'Det handlar inte om avrundning.',
+      'Det är den effektiva räntan som räknar med ränta på ränta.',
+    ],
+  },
+  {
+    question: 'Ett lån kostar 10 % i månaden och lånas om varje månad. Vilken uträkning ger skulden efter ett år?',
+    choices: [
+      '$\\text{skulden} \\cdot 1{,}10 \\cdot 12$',
+      '$\\text{skulden} \\cdot 1{,}12$',
+      '$\\text{skulden} \\cdot 1{,}10^{12}$',
+      '$\\text{skulden} + 12 \\cdot 10\\ \\%$',
+    ],
+    correct: 2,
+    why: [
+      'Varje månad multipliceras skulden med 1,10, så det blir en potens.',
+      'Ökningen är 10 % per månad, inte 12 %.',
+      'Skulden multipliceras med 1,10 tolv gånger.',
+      'Räntan räknas på den nya skulden varje månad.',
+    ],
+  },
+  {
+    question: 'Bank A: 5 % ränta och 1 500 kr i avgifter. Bank B: 6 % ränta utan avgifter. Lånet är 100 000 kr i ett år. Vilken bank är billigast?',
+    choices: [
+      'Bank A, eftersom räntan är lägst',
+      'Bank B',
+      'De kostar lika mycket',
+      'Det går inte att räkna ut',
+    ],
+    correct: 1,
+    why: [
+      'A kostar 5 000 + 1 500 = 6 500 kr.',
+      'B kostar 6 000 kr, mindre än A:s 6 500 kr.',
+      'A kostar 6 500 kr och B 6 000 kr.',
+      'Båda kostnaderna kan räknas ut.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

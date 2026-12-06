@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.11 Intensitet och ljudnivå** (pushat 2026-12-06).
+  Genomgångsfilm i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (z8STY00Vmwc):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.11&block=genomgang-film`
+  Ljudintensitet i W/m², punktformig källa och kvadraten på avståndet,
+  hörbarhets- och smärtgränsen, ljudnivå i decibel och den logaritmiska skalan.
+  Kan nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev.
+  Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 2.9 Stående vågor i strängar** (pushat 2026-12-05).
   Genomgångsfilm i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
   och på YouTube i spellistan Fysik nivå 2 (5McdxZdJoMw):

@@ -253557,6 +253557,3360 @@ Sänkningen med 10 % räknas på det högre priset $1{,}10x$ kr och tar därför
 **Svar:** Varan kostar $0{,}99x$ kr, alltså 1 % mindre än från början, eftersom sänkningen räknas på ett högre pris än höjningen.`,
         },
     ],
+    'ma1a-4.4': [
+        // ── Nivå 1 (Grund) ──────────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken förändringsfaktor använder du när 25 % moms ska läggas på ett pris?`,
+            choices: [
+                `1,25`,
+                `0,25`,
+                `1,025`,
+                `0,75`,
+            ],
+            correct: 0,
+            solution: `Momsen läggs till de 100 % som priset utan moms är:
+
+$$ 100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25 $$
+
+0,25 ger bara själva momsen, och 0,75 hör till en minskning med 25 %.
+
+**Svar:** 1,25`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En cykel kostar 3 600 kr utan moms. Vad kostar cykeln med 25 % moms?`,
+            answer: { value: 4500, unit: 'kr' },
+            solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 3\\,600\\ \\mathrm{kr} = 4\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 4 500 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsgård beställer ett pingisbord som kostar 5 200 kr utan moms. Vad kostar bordet med 25 % moms?`,
+                    answer: { value: 6500, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 5\\,200\\ \\mathrm{kr} = 6\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 6 500 kr`,
+                },
+                bygg: {
+                    question: `En tumstock kostar 96 kr utan moms i byggvaruhusets företagsprislista. Vad kostar tumstocken med 25 % moms?`,
+                    answer: { value: 120, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 96\\ \\mathrm{kr} = 120\\ \\mathrm{kr} $$
+
+**Svar:** 120 kr`,
+                },
+                el: {
+                    question: `En rökdetektor kostar 180 kr utan moms hos grossisten. Vad kostar den med 25 % moms?`,
+                    answer: { value: 225, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 180\\ \\mathrm{kr} = 225\\ \\mathrm{kr} $$
+
+**Svar:** 225 kr`,
+                },
+                fordon: {
+                    question: `Ett bilbatteri kostar 1 440 kr utan moms. Vad kostar batteriet med 25 % moms?`,
+                    answer: { value: 1800, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 1\\,440\\ \\mathrm{kr} = 1\\,800\\ \\mathrm{kr} $$
+
+**Svar:** 1 800 kr`,
+                },
+                frisor: {
+                    question: `En hårfärgstub kostar 72 kr utan moms hos grossisten. Vad kostar tuben med 25 % moms?`,
+                    answer: { value: 90, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 72\\ \\mathrm{kr} = 90\\ \\mathrm{kr} $$
+
+**Svar:** 90 kr`,
+                },
+                handel: {
+                    question: `En kaffebryggare står i kassasystemet med priset 760 kr utan moms. Vad blir priset med 25 % moms?`,
+                    answer: { value: 950, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 760\\ \\mathrm{kr} = 950\\ \\mathrm{kr} $$
+
+**Svar:** 950 kr`,
+                },
+                hotell: {
+                    question: `Ett enkelrum kostar 950 kr per natt utan moms. Vad kostar rummet med 12 % moms?`,
+                    answer: { value: 1064, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 12\\ \\% = 112\\ \\% = 1{,}12$:
+
+$$ \\text{priset med moms} = 1{,}12 \\cdot 950\\ \\mathrm{kr} = 1\\,064\\ \\mathrm{kr} $$
+
+**Svar:** 1 064 kr`,
+                },
+                industri: {
+                    question: `En ny hörselkåpa kostar 360 kr utan moms. Vad kostar den med 25 % moms?`,
+                    answer: { value: 450, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 360\\ \\mathrm{kr} = 450\\ \\mathrm{kr} $$
+
+**Svar:** 450 kr`,
+                },
+                natur: {
+                    question: `En säck hundfoder kostar 520 kr utan moms. Vad kostar säcken med 25 % moms?`,
+                    answer: { value: 650, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 520\\ \\mathrm{kr} = 650\\ \\mathrm{kr} $$
+
+**Svar:** 650 kr`,
+                },
+                restaurang: {
+                    question: `En restaurang tar 400 kr per person utan moms för en middag som levereras till en fest. Vad blir priset per person med 12 % moms?`,
+                    answer: { value: 448, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 12\\ \\% = 112\\ \\% = 1{,}12$:
+
+$$ \\text{priset med moms} = 1{,}12 \\cdot 400\\ \\mathrm{kr} = 448\\ \\mathrm{kr} $$
+
+**Svar:** 448 kr`,
+                },
+                vvs: {
+                    question: `En toalettstol kostar 2 400 kr utan moms hos grossisten. Vad kostar den med 25 % moms?`,
+                    answer: { value: 3000, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 2\\,400\\ \\mathrm{kr} = 3\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 3 000 kr`,
+                },
+                vard: {
+                    question: `Ett paket med engångsförkläden kostar 64 kr utan moms. Vad kostar paketet med 25 % moms?`,
+                    answer: { value: 80, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 25\\ \\% = 125\\ \\% = 1{,}25$:
+
+$$ \\text{priset med moms} = 1{,}25 \\cdot 64\\ \\mathrm{kr} = 80\\ \\mathrm{kr} $$
+
+**Svar:** 80 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En soffa kostar 8 400 kr. Under rean får man 25 % rabatt. Vad kostar soffan på rean?`,
+            answer: { value: 6300, unit: 'kr' },
+            solution: `Förändringsfaktorn är $100\\ \\% - 25\\ \\% = 75\\ \\% = 0{,}75$:
+
+$$ \\text{priset efter rabatten} = 0{,}75 \\cdot 8\\,400\\ \\mathrm{kr} = 6\\,300\\ \\mathrm{kr} $$
+
+**Svar:** 6 300 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola köper pyssellådor för 3 000 kr. Förskolan har 15 % rabatt hos leverantören. Vad betalar förskolan?`,
+                    answer: { value: 2550, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$:
+
+$$ \\text{priset efter rabatten} = 0{,}85 \\cdot 3\\,000\\ \\mathrm{kr} = 2\\,550\\ \\mathrm{kr} $$
+
+**Svar:** 2 550 kr`,
+                },
+                bygg: {
+                    question: `Virket till ett förråd kostar 14 000 kr. Byggfirman har 20 % rabatt hos byggvaruhuset. Vad betalar firman för virket?`,
+                    answer: { value: 11200, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$:
+
+$$ \\text{priset efter rabatten} = 0{,}80 \\cdot 14\\,000\\ \\mathrm{kr} = 11\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 11 200 kr`,
+                },
+                el: {
+                    question: `Material till en installation kostar 6 500 kr enligt prislistan. Elfirman har 30 % rabatt hos grossisten. Vad betalar firman?`,
+                    answer: { value: 4550, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$:
+
+$$ \\text{priset efter rabatten} = 0{,}70 \\cdot 6\\,500\\ \\mathrm{kr} = 4\\,550\\ \\mathrm{kr} $$
+
+**Svar:** 4 550 kr`,
+                },
+                fordon: {
+                    question: `Ett par nya bromsskivor kostar 2 200 kr enligt prislistan. Verkstaden har 35 % rabatt hos leverantören. Vad betalar verkstaden?`,
+                    answer: { value: 1430, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 35\\ \\% = 65\\ \\% = 0{,}65$:
+
+$$ \\text{priset efter rabatten} = 0{,}65 \\cdot 2\\,200\\ \\mathrm{kr} = 1\\,430\\ \\mathrm{kr} $$
+
+**Svar:** 1 430 kr`,
+                },
+                frisor: {
+                    question: `En beställning av hårprodukter kostar 4 800 kr. Salongen har 20 % rabatt hos grossisten. Vad betalar salongen?`,
+                    answer: { value: 3840, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$:
+
+$$ \\text{priset efter rabatten} = 0{,}80 \\cdot 4\\,800\\ \\mathrm{kr} = 3\\,840\\ \\mathrm{kr} $$
+
+**Svar:** 3 840 kr`,
+                },
+                handel: {
+                    question: `En skjorta kostar 650 kr. Medlemmar i butikens kundklubb får 10 % rabatt. Vad betalar en medlem?`,
+                    answer: { value: 585, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 10\\ \\% = 90\\ \\% = 0{,}90$:
+
+$$ \\text{priset efter rabatten} = 0{,}90 \\cdot 650\\ \\mathrm{kr} = 585\\ \\mathrm{kr} $$
+
+**Svar:** 585 kr`,
+                },
+                hotell: {
+                    question: `En konferens med logi kostar 36 000 kr. Hotellet ger företaget 15 % rabatt. Vad betalar företaget?`,
+                    answer: { value: 30600, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$:
+
+$$ \\text{priset efter rabatten} = 0{,}85 \\cdot 36\\,000\\ \\mathrm{kr} = 30\\,600\\ \\mathrm{kr} $$
+
+**Svar:** 30 600 kr`,
+                },
+                industri: {
+                    question: `En beställning av stålplåt kostar 42 000 kr enligt prislistan. Företaget har 12 % rabatt hos leverantören. Vad betalar företaget?`,
+                    answer: { value: 36960, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 12\\ \\% = 88\\ \\% = 0{,}88$:
+
+$$ \\text{priset efter rabatten} = 0{,}88 \\cdot 42\\,000\\ \\mathrm{kr} = 36\\,960\\ \\mathrm{kr} $$
+
+**Svar:** 36 960 kr`,
+                },
+                natur: {
+                    question: `En beställning av fröer kostar 9 600 kr. Lantbrukaren får 5 % rabatt för att hon beställer tidigt. Vad betalar hon?`,
+                    answer: { value: 9120, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 5\\ \\% = 95\\ \\% = 0{,}95$:
+
+$$ \\text{priset efter rabatten} = 0{,}95 \\cdot 9\\,600\\ \\mathrm{kr} = 9\\,120\\ \\mathrm{kr} $$
+
+**Svar:** 9 120 kr`,
+                },
+                restaurang: {
+                    question: `En ny kaffemaskin kostar 24 000 kr. Caféet får 20 % rabatt på en demomaskin. Vad betalar caféet?`,
+                    answer: { value: 19200, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$:
+
+$$ \\text{priset efter rabatten} = 0{,}80 \\cdot 24\\,000\\ \\mathrm{kr} = 19\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 19 200 kr`,
+                },
+                vvs: {
+                    question: `Rör och kopplingar kostar 7 200 kr enligt prislistan. VVS-firman har 40 % rabatt hos grossisten. Vad betalar firman?`,
+                    answer: { value: 4320, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 40\\ \\% = 60\\ \\% = 0{,}60$:
+
+$$ \\text{priset efter rabatten} = 0{,}60 \\cdot 7\\,200\\ \\mathrm{kr} = 4\\,320\\ \\mathrm{kr} $$
+
+**Svar:** 4 320 kr`,
+                },
+                vard: {
+                    question: `Ett äldreboende beställer skyddsutrustning för 5 600 kr. Kommunens avtal ger 25 % rabatt. Vad betalar äldreboendet?`,
+                    answer: { value: 4200, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% - 25\\ \\% = 75\\ \\% = 0{,}75$:
+
+$$ \\text{priset efter rabatten} = 0{,}75 \\cdot 5\\,600\\ \\mathrm{kr} = 4\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 4 200 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En vara kostar 200 kr utan moms. Hur många kronor är momsen, om momsen är 25 %?`,
+            answer: { value: 50, unit: 'kr' },
+            solution: `Momsen är 25 % av priset utan moms. 25 % är en fjärdedel:
+
+$$ \\dfrac{200\\ \\mathrm{kr}}{4} = 50\\ \\mathrm{kr} $$
+
+**Svar:** 50 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En butik köper in en lampa för 300 kr och lägger på 60 %. Vilket blir priset?`,
+            answer: { value: 480, unit: 'kr' },
+            solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 60\\ \\% = 160\\ \\% = 1{,}60$:
+
+$$ \\text{priset} = 1{,}60 \\cdot 300\\ \\mathrm{kr} = 480\\ \\mathrm{kr} $$
+
+**Svar:** 480 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett fritids köper in pärlplattor för 20 kr styck och säljer dem på julmarknaden med 50 % påslag. Vad kostar en pärlplatta?`,
+                    answer: { value: 30, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 50\\ \\% = 150\\ \\% = 1{,}50$:
+
+$$ \\text{priset} = 1{,}50 \\cdot 20\\ \\mathrm{kr} = 30\\ \\mathrm{kr} $$
+
+**Svar:** 30 kr`,
+                },
+                bygg: {
+                    question: `En byggfirma köper gipsskivor för 6 400 kr och tar ut 10 % påslag på materialet. Vad får kunden betala för skivorna?`,
+                    answer: { value: 7040, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 10\\ \\% = 110\\ \\% = 1{,}10$:
+
+$$ \\text{priset} = 1{,}10 \\cdot 6\\,400\\ \\mathrm{kr} = 7\\,040\\ \\mathrm{kr} $$
+
+**Svar:** 7 040 kr`,
+                },
+                el: {
+                    question: `En elfirma köper en laddbox för 9 000 kr och tar ut 15 % påslag. Vad får kunden betala för laddboxen?`,
+                    answer: { value: 10350, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 15\\ \\% = 115\\ \\% = 1{,}15$:
+
+$$ \\text{priset} = 1{,}15 \\cdot 9\\,000\\ \\mathrm{kr} = 10\\,350\\ \\mathrm{kr} $$
+
+**Svar:** 10 350 kr`,
+                },
+                fordon: {
+                    question: `En verkstad köper ett luftfilter för 150 kr och säljer det med 60 % påslag. Vad får kunden betala för filtret?`,
+                    answer: { value: 240, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 60\\ \\% = 160\\ \\% = 1{,}60$:
+
+$$ \\text{priset} = 1{,}60 \\cdot 150\\ \\mathrm{kr} = 240\\ \\mathrm{kr} $$
+
+**Svar:** 240 kr`,
+                },
+                frisor: {
+                    question: `En salong köper in en hårvax för 60 kr och säljer den med 80 % påslag. Vad kostar vaxet i salongen?`,
+                    answer: { value: 108, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 80\\ \\% = 180\\ \\% = 1{,}80$:
+
+$$ \\text{priset} = 1{,}80 \\cdot 60\\ \\mathrm{kr} = 108\\ \\mathrm{kr} $$
+
+**Svar:** 108 kr`,
+                },
+                handel: {
+                    question: `En butik köper in ett par skor för 450 kr och lägger på 90 %. Vilket blir priset?`,
+                    answer: { value: 855, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 90\\ \\% = 190\\ \\% = 1{,}90$:
+
+$$ \\text{priset} = 1{,}90 \\cdot 450\\ \\mathrm{kr} = 855\\ \\mathrm{kr} $$
+
+**Svar:** 855 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell köper in en flaska mineralvatten för 8 kr och säljer den i minibaren med 200 % påslag. Vad kostar flaskan i minibaren?`,
+                    answer: { value: 24, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 200\\ \\% = 300\\ \\% = 3{,}00$:
+
+$$ \\text{priset} = 3{,}00 \\cdot 8\\ \\mathrm{kr} = 24\\ \\mathrm{kr} $$
+
+**Svar:** 24 kr`,
+                },
+                industri: {
+                    question: `Det kostar 240 kr att tillverka en ventil. Företaget lägger på 35 %. Vilket pris får ventilen?`,
+                    answer: { value: 324, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 35\\ \\% = 135\\ \\% = 1{,}35$:
+
+$$ \\text{priset} = 1{,}35 \\cdot 240\\ \\mathrm{kr} = 324\\ \\mathrm{kr} $$
+
+**Svar:** 324 kr`,
+                },
+                natur: {
+                    question: `En plantskola köper in en ros för 45 kr och säljer den med 80 % påslag. Vad kostar rosen?`,
+                    answer: { value: 81, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 80\\ \\% = 180\\ \\% = 1{,}80$:
+
+$$ \\text{priset} = 1{,}80 \\cdot 45\\ \\mathrm{kr} = 81\\ \\mathrm{kr} $$
+
+**Svar:** 81 kr`,
+                },
+                restaurang: {
+                    question: `Råvarorna till en sallad kostar 32 kr. Restaurangen sätter priset med 200 % påslag. Vad kostar salladen?`,
+                    answer: { value: 96, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 200\\ \\% = 300\\ \\% = 3{,}00$:
+
+$$ \\text{priset} = 3{,}00 \\cdot 32\\ \\mathrm{kr} = 96\\ \\mathrm{kr} $$
+
+**Svar:** 96 kr`,
+                },
+                vvs: {
+                    question: `En VVS-firma köper en cirkulationspump för 3 200 kr och tar ut 20 % påslag. Vad får kunden betala för pumpen?`,
+                    answer: { value: 3840, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 20\\ \\% = 120\\ \\% = 1{,}20$:
+
+$$ \\text{priset} = 1{,}20 \\cdot 3\\,200\\ \\mathrm{kr} = 3\\,840\\ \\mathrm{kr} $$
+
+**Svar:** 3 840 kr`,
+                },
+                vard: {
+                    question: `Ett sjukhuscafé köper in en kopp kaffe för 9 kr i råvaror och säljer den med 200 % påslag. Vad kostar en kopp kaffe?`,
+                    answer: { value: 27, unit: 'kr' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är $100\\ \\% + 200\\ \\% = 300\\ \\% = 3{,}00$:
+
+$$ \\text{priset} = 3{,}00 \\cdot 9\\ \\mathrm{kr} = 27\\ \\mathrm{kr} $$
+
+**Svar:** 27 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En vara kostar 500 kr med 25 % moms. Hur många kronor är momsen?`,
+            choices: [
+                `125 kr`,
+                `400 kr`,
+                `100 kr`,
+                `25 kr`,
+            ],
+            correct: 2,
+            solution: `Med 25 % moms är momsen 20 % av priset med moms:
+
+$$ 0{,}20 \\cdot 500\\ \\mathrm{kr} = 100\\ \\mathrm{kr} $$
+
+Kontroll: priset utan moms är $500 - 100 = 400$ kr, och 25 % av 400 kr är 100 kr. 125 kr är 25 % av 500 kr, men momsen räknas på priset utan moms.
+
+**Svar:** 100 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett par skor kostar 600 kr. Du får 20 % rabatt. Hur många kronor sparar du?`,
+            answer: { value: 120, unit: 'kr' },
+            solution: `10 % av 600 kr är 60 kr, så 20 % är dubbelt så mycket:
+
+$$ 2 \\cdot 60\\ \\mathrm{kr} = 120\\ \\mathrm{kr} $$
+
+**Svar:** 120 kr`,
+        },
+        // ── Nivå 2 (Mellan) ─────────────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En tv kostar 7 500 kr med 25 % moms. Vad kostar tv:n utan moms?`,
+            answer: { value: 6000, unit: 'kr' },
+            solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{7\\,500\\ \\mathrm{kr}}{1{,}25} = 6\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 6\\,000\\ \\mathrm{kr} = 7\\,500\\ \\mathrm{kr}$.
+
+**Svar:** 6 000 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett kvitto på pysselmaterial visar 2 250 kr med 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 1800, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{2\\,250\\ \\mathrm{kr}}{1{,}25} = 1\\,800\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 1\\,800\\ \\mathrm{kr} = 2\\,250\\ \\mathrm{kr}$.
+
+**Svar:** 1 800 kr`,
+                },
+                bygg: {
+                    question: `En faktura på betong är 15 000 kr med 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 12000, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{15\\,000\\ \\mathrm{kr}}{1{,}25} = 12\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 12\\,000\\ \\mathrm{kr} = 15\\,000\\ \\mathrm{kr}$.
+
+**Svar:** 12 000 kr`,
+                },
+                el: {
+                    question: `En faktura på kabelstegar är 11 250 kr med 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 9000, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{11\\,250\\ \\mathrm{kr}}{1{,}25} = 9\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 9\\,000\\ \\mathrm{kr} = 11\\,250\\ \\mathrm{kr}$.
+
+**Svar:** 9 000 kr`,
+                },
+                fordon: {
+                    question: `En faktura på reservdelar är 5 500 kr med 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 4400, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{5\\,500\\ \\mathrm{kr}}{1{,}25} = 4\\,400\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 4\\,400\\ \\mathrm{kr} = 5\\,500\\ \\mathrm{kr}$.
+
+**Svar:** 4 400 kr`,
+                },
+                frisor: {
+                    question: `En färgning kostar 1 250 kr med 25 % moms. Hur mycket av priset är salongens, alltså priset utan moms?`,
+                    answer: { value: 1000, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{1\\,250\\ \\mathrm{kr}}{1{,}25} = 1\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 1\\,000\\ \\mathrm{kr} = 1\\,250\\ \\mathrm{kr}$.
+
+**Svar:** 1 000 kr`,
+                },
+                handel: {
+                    question: `En kund betalar 2 000 kr för ett par vandringskängor. Priset innehåller 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 1600, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{2\\,000\\ \\mathrm{kr}}{1{,}25} = 1\\,600\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 1\\,600\\ \\mathrm{kr} = 2\\,000\\ \\mathrm{kr}$.
+
+**Svar:** 1 600 kr`,
+                },
+                hotell: {
+                    question: `En weekend med två nätter kostar 3 360 kr med 12 % moms. Vad kostar den utan moms?`,
+                    answer: { value: 3000, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}12 gånger priset utan moms, så vi delar med 1{,}12:
+
+$$ \\text{priset utan moms} = \\dfrac{3\\,360\\ \\mathrm{kr}}{1{,}12} = 3\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}12 \\cdot 3\\,000\\ \\mathrm{kr} = 3\\,360\\ \\mathrm{kr}$.
+
+**Svar:** 3 000 kr`,
+                },
+                industri: {
+                    question: `En faktura på svetstråd är 3 125 kr med 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 2500, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{3\\,125\\ \\mathrm{kr}}{1{,}25} = 2\\,500\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 2\\,500\\ \\mathrm{kr} = 3\\,125\\ \\mathrm{kr}$.
+
+**Svar:** 2 500 kr`,
+                },
+                natur: {
+                    question: `En faktura på stängselnät är 8 750 kr med 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 7000, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{8\\,750\\ \\mathrm{kr}}{1{,}25} = 7\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 7\\,000\\ \\mathrm{kr} = 8\\,750\\ \\mathrm{kr}$.
+
+**Svar:** 7 000 kr`,
+                },
+                restaurang: {
+                    question: `En lunch kostar 140 kr med 12 % moms. Vad kostar lunchen utan moms?`,
+                    answer: { value: 125, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}12 gånger priset utan moms, så vi delar med 1{,}12:
+
+$$ \\text{priset utan moms} = \\dfrac{140\\ \\mathrm{kr}}{1{,}12} = 125\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}12 \\cdot 125\\ \\mathrm{kr} = 140\\ \\mathrm{kr}$.
+
+**Svar:** 125 kr`,
+                },
+                vvs: {
+                    question: `En faktura på radiatorer är 18 750 kr med 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 15000, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{18\\,750\\ \\mathrm{kr}}{1{,}25} = 15\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 15\\,000\\ \\mathrm{kr} = 18\\,750\\ \\mathrm{kr}$.
+
+**Svar:** 15 000 kr`,
+                },
+                vard: {
+                    question: `En faktura på handsprit är 1 500 kr med 25 % moms. Vad är priset utan moms?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Priset med moms är 1{,}25 gånger priset utan moms, så vi delar med 1{,}25:
+
+$$ \\text{priset utan moms} = \\dfrac{1\\,500\\ \\mathrm{kr}}{1{,}25} = 1\\,200\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}25 \\cdot 1\\,200\\ \\mathrm{kr} = 1\\,500\\ \\mathrm{kr}$.
+
+**Svar:** 1 200 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En mobiltelefon sänks från 6 000 kr till 4 500 kr. Hur många procent rabatt är det?`,
+            answer: { value: 25, unit: '%' },
+            solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{4\\,500\\ \\mathrm{kr}}{6\\,000\\ \\mathrm{kr}} = 0{,}75 = 75\\ \\% $$
+
+Priset är 75 % av det gamla, så det har sänkts med $100\\ \\% - 75\\ \\% = 25\\ \\%$.
+
+**Svar:** 25 % rabatt`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En ishall sänker priset för en skolklass från 1 600 kr till 1 200 kr. Hur många procent rabatt får klassen?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{1\\,200\\ \\mathrm{kr}}{1\\,600\\ \\mathrm{kr}} = 0{,}75 = 75\\ \\% $$
+
+Priset är 75 % av det gamla, så det har sänkts med $100\\ \\% - 75\\ \\% = 25\\ \\%$.
+
+**Svar:** 25 % rabatt`,
+                },
+                bygg: {
+                    question: `En sats skruv kostar 480 kr enligt prislistan, men byggfirman betalar 384 kr. Hur många procent rabatt har firman?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{384\\ \\mathrm{kr}}{480\\ \\mathrm{kr}} = 0{,}80 = 80\\ \\% $$
+
+Priset är 80 % av det gamla, så det har sänkts med $100\\ \\% - 80\\ \\% = 20\\ \\%$.
+
+**Svar:** 20 % rabatt`,
+                },
+                el: {
+                    question: `En LED-armatur kostar 900 kr enligt prislistan, men elfirman betalar 630 kr. Hur många procent rabatt har firman?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{630\\ \\mathrm{kr}}{900\\ \\mathrm{kr}} = 0{,}70 = 70\\ \\% $$
+
+Priset är 70 % av det gamla, så det har sänkts med $100\\ \\% - 70\\ \\% = 30\\ \\%$.
+
+**Svar:** 30 % rabatt`,
+                },
+                fordon: {
+                    question: `Ett set vinterdäck sänks från 7 200 kr till 5 760 kr. Hur många procent rabatt är det?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{5\\,760\\ \\mathrm{kr}}{7\\,200\\ \\mathrm{kr}} = 0{,}80 = 80\\ \\% $$
+
+Priset är 80 % av det gamla, så det har sänkts med $100\\ \\% - 80\\ \\% = 20\\ \\%$.
+
+**Svar:** 20 % rabatt`,
+                },
+                frisor: {
+                    question: `En plattång kostar 1 400 kr, men salongen får köpa den för 1 120 kr. Hur många procent rabatt får salongen?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{1\\,120\\ \\mathrm{kr}}{1\\,400\\ \\mathrm{kr}} = 0{,}80 = 80\\ \\% $$
+
+Priset är 80 % av det gamla, så det har sänkts med $100\\ \\% - 80\\ \\% = 20\\ \\%$.
+
+**Svar:** 20 % rabatt`,
+                },
+                handel: {
+                    question: `En jacka sänks från 1 800 kr till 1 260 kr på rean. Hur många procent rabatt är det?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{1\\,260\\ \\mathrm{kr}}{1\\,800\\ \\mathrm{kr}} = 0{,}70 = 70\\ \\% $$
+
+Priset är 70 % av det gamla, så det har sänkts med $100\\ \\% - 70\\ \\% = 30\\ \\%$.
+
+**Svar:** 30 % rabatt`,
+                },
+                hotell: {
+                    question: `Ett rum sänks från 1 500 kr till 1 200 kr per natt under lågsäsongen. Hur många procent rabatt är det?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{1\\,200\\ \\mathrm{kr}}{1\\,500\\ \\mathrm{kr}} = 0{,}80 = 80\\ \\% $$
+
+Priset är 80 % av det gamla, så det har sänkts med $100\\ \\% - 80\\ \\% = 20\\ \\%$.
+
+**Svar:** 20 % rabatt`,
+                },
+                industri: {
+                    question: `En borrsats kostar 2 500 kr enligt prislistan, men företaget betalar 2 125 kr. Hur många procent rabatt har företaget?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{2\\,125\\ \\mathrm{kr}}{2\\,500\\ \\mathrm{kr}} = 0{,}85 = 85\\ \\% $$
+
+Priset är 85 % av det gamla, så det har sänkts med $100\\ \\% - 85\\ \\% = 15\\ \\%$.
+
+**Svar:** 15 % rabatt`,
+                },
+                natur: {
+                    question: `En motorsåg sänks från 8 000 kr till 6 800 kr. Hur många procent rabatt är det?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{6\\,800\\ \\mathrm{kr}}{8\\,000\\ \\mathrm{kr}} = 0{,}85 = 85\\ \\% $$
+
+Priset är 85 % av det gamla, så det har sänkts med $100\\ \\% - 85\\ \\% = 15\\ \\%$.
+
+**Svar:** 15 % rabatt`,
+                },
+                restaurang: {
+                    question: `En lunch kostar 130 kr, men med lunchkortet kostar den 104 kr. Hur många procent rabatt ger lunchkortet?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{104\\ \\mathrm{kr}}{130\\ \\mathrm{kr}} = 0{,}80 = 80\\ \\% $$
+
+Priset är 80 % av det gamla, så det har sänkts med $100\\ \\% - 80\\ \\% = 20\\ \\%$.
+
+**Svar:** 20 % rabatt`,
+                },
+                vvs: {
+                    question: `En duschblandare kostar 3 000 kr enligt prislistan, men VVS-firman betalar 1 950 kr. Hur många procent rabatt har firman?`,
+                    answer: { value: 35, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{1\\,950\\ \\mathrm{kr}}{3\\,000\\ \\mathrm{kr}} = 0{,}65 = 65\\ \\% $$
+
+Priset är 65 % av det gamla, så det har sänkts med $100\\ \\% - 65\\ \\% = 35\\ \\%$.
+
+**Svar:** 35 % rabatt`,
+                },
+                vard: {
+                    question: `Ett paket med blodtrycksmanschetter kostar 2 400 kr, men regionen betalar 1 800 kr enligt sitt avtal. Hur många procent rabatt ger avtalet?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Förändringsfaktorn är det nya priset delat med det gamla:
+
+$$ \\dfrac{1\\,800\\ \\mathrm{kr}}{2\\,400\\ \\mathrm{kr}} = 0{,}75 = 75\\ \\% $$
+
+Priset är 75 % av det gamla, så det har sänkts med $100\\ \\% - 75\\ \\% = 25\\ \\%$.
+
+**Svar:** 25 % rabatt`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En butik köper in en kastrull för 250 kr och säljer den för 400 kr. Hur många procent är påslaget?`,
+            answer: { value: 60, unit: '%' },
+            solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{400\\ \\mathrm{kr}}{250\\ \\mathrm{kr}} = 1{,}60 = 160\\ \\% $$
+
+$160\\ \\% - 100\\ \\% = 60\\ \\%$.
+
+**Svar:** Påslaget är 60 %.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsgård köper in glass för 10 kr och säljer den för 15 kr. Hur många procent är påslaget?`,
+                    answer: { value: 50, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{15\\ \\mathrm{kr}}{10\\ \\mathrm{kr}} = 1{,}50 = 150\\ \\% $$
+
+$150\\ \\% - 100\\ \\% = 50\\ \\%$.
+
+**Svar:** Påslaget är 50 %.`,
+                },
+                bygg: {
+                    question: `En byggfirma köper en ytterdörr för 12 000 kr och tar 13 800 kr av kunden. Hur många procent är påslaget?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{13\\,800\\ \\mathrm{kr}}{12\\,000\\ \\mathrm{kr}} = 1{,}15 = 115\\ \\% $$
+
+$115\\ \\% - 100\\ \\% = 15\\ \\%$.
+
+**Svar:** Påslaget är 15 %.`,
+                },
+                el: {
+                    question: `En elfirma köper ett vägguttag för 80 kr och tar 100 kr av kunden. Hur många procent är påslaget?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{100\\ \\mathrm{kr}}{80\\ \\mathrm{kr}} = 1{,}25 = 125\\ \\% $$
+
+$125\\ \\% - 100\\ \\% = 25\\ \\%$.
+
+**Svar:** Påslaget är 25 %.`,
+                },
+                fordon: {
+                    question: `En verkstad köper en oljesats för 320 kr och tar 480 kr av kunden. Hur många procent är påslaget?`,
+                    answer: { value: 50, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{480\\ \\mathrm{kr}}{320\\ \\mathrm{kr}} = 1{,}50 = 150\\ \\% $$
+
+$150\\ \\% - 100\\ \\% = 50\\ \\%$.
+
+**Svar:** Påslaget är 50 %.`,
+                },
+                frisor: {
+                    question: `En salong köper in en hårinpackning för 110 kr och säljer den för 198 kr. Hur många procent är påslaget?`,
+                    answer: { value: 80, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{198\\ \\mathrm{kr}}{110\\ \\mathrm{kr}} = 1{,}80 = 180\\ \\% $$
+
+$180\\ \\% - 100\\ \\% = 80\\ \\%$.
+
+**Svar:** Påslaget är 80 %.`,
+                },
+                handel: {
+                    question: `En butik köper in en tröja för 200 kr och säljer den för 500 kr. Hur många procent är påslaget?`,
+                    answer: { value: 150, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{500\\ \\mathrm{kr}}{200\\ \\mathrm{kr}} = 2{,}50 = 250\\ \\% $$
+
+$250\\ \\% - 100\\ \\% = 150\\ \\%$.
+
+**Svar:** Påslaget är 150 %.`,
+                },
+                hotell: {
+                    question: `Ett hotell köper in en chokladkaka för 12 kr och säljer den i minibaren för 36 kr. Hur många procent är påslaget?`,
+                    answer: { value: 200, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{36\\ \\mathrm{kr}}{12\\ \\mathrm{kr}} = 3{,}00 = 300\\ \\% $$
+
+$300\\ \\% - 100\\ \\% = 200\\ \\%$.
+
+**Svar:** Påslaget är 200 %.`,
+                },
+                industri: {
+                    question: `Det kostar 160 kr att tillverka ett gångjärn, och företaget säljer det för 200 kr. Hur många procent är påslaget?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{200\\ \\mathrm{kr}}{160\\ \\mathrm{kr}} = 1{,}25 = 125\\ \\% $$
+
+$125\\ \\% - 100\\ \\% = 25\\ \\%$.
+
+**Svar:** Påslaget är 25 %.`,
+                },
+                natur: {
+                    question: `En gårdsbutik köper in sylt för 40 kr per burk och säljer den för 58 kr. Hur många procent är påslaget?`,
+                    answer: { value: 45, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{58\\ \\mathrm{kr}}{40\\ \\mathrm{kr}} = 1{,}45 = 145\\ \\% $$
+
+$145\\ \\% - 100\\ \\% = 45\\ \\%$.
+
+**Svar:** Påslaget är 45 %.`,
+                },
+                restaurang: {
+                    question: `Råvarorna till en pizza kostar 30 kr, och pizzerian tar 105 kr för den. Hur många procent är påslaget på råvarukostnaden?`,
+                    answer: { value: 250, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{105\\ \\mathrm{kr}}{30\\ \\mathrm{kr}} = 3{,}50 = 350\\ \\% $$
+
+$350\\ \\% - 100\\ \\% = 250\\ \\%$.
+
+**Svar:** Påslaget är 250 %.`,
+                },
+                vvs: {
+                    question: `En VVS-firma köper en tvättställsblandare för 1 600 kr och tar 2 000 kr av kunden. Hur många procent är påslaget?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{2\\,000\\ \\mathrm{kr}}{1\\,600\\ \\mathrm{kr}} = 1{,}25 = 125\\ \\% $$
+
+$125\\ \\% - 100\\ \\% = 25\\ \\%$.
+
+**Svar:** Påslaget är 25 %.`,
+                },
+                vard: {
+                    question: `Ett sjukhuscafé köper in en bulle för 8 kr och säljer den för 20 kr. Hur många procent är påslaget?`,
+                    answer: { value: 150, unit: '%' },
+                    solution: `Påslaget räknas på inköpspriset. Förändringsfaktorn är försäljningspriset delat med inköpspriset:
+
+$$ \\dfrac{20\\ \\mathrm{kr}}{8\\ \\mathrm{kr}} = 2{,}50 = 250\\ \\% $$
+
+$250\\ \\% - 100\\ \\% = 150\\ \\%$.
+
+**Svar:** Påslaget är 150 %.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I ett kalkylblad står priset utan moms i cell B2. Vilken formel ska stå i C2 för att visa priset med 25 % moms?`,
+            choices: [
+                `\`=B2*0,25\``,
+                `\`=B2+25\``,
+                `\`=B2*25\``,
+                `\`=B2*1,25\``,
+            ],
+            correct: 3,
+            solution: `Priset med moms är förändringsfaktorn 1,25 gånger priset utan moms. I kalkylbladet skrivs det \`=B2*1,25\`.
+
+\`=B2*0,25\` ger bara momsen, \`=B2+25\` lägger till 25 kronor, och \`=B2*25\` gör priset 25 gånger så stort.
+
+**Svar:** Alternativ D`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Två butiker säljer samma cykel. Butik A skriver priset 6 400 kr utan moms och butik B 7 900 kr med moms. Momsen är 25 %. I vilken butik är cykeln billigast?`,
+            solution: `Jämför priserna med moms. Butik As pris med moms är
+
+$$ 1{,}25 \\cdot 6\\,400\\ \\mathrm{kr} = 8\\,000\\ \\mathrm{kr} $$
+
+Butik B tar 7 900 kr med moms. 7 900 kr är mindre än 8 000 kr.
+
+**Svar:** Butik B är billigast.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola ska köpa en lekstuga. Leverantör A tar 18 000 kr utan moms och leverantör B 22 000 kr med moms. Momsen är 25 %. Vilken leverantör är billigast?`,
+                    solution: `Jämför priserna med moms. Leverantör As pris med moms är
+
+$$ 1{,}25 \\cdot 18\\,000\\ \\mathrm{kr} = 22\\,500\\ \\mathrm{kr} $$
+
+Leverantör B tar 22 000 kr med moms. 22 000 kr är mindre än 22 500 kr.
+
+**Svar:** Leverantör B är billigast.`,
+                },
+                bygg: {
+                    question: `En privatperson får två offerter på ett nytt tak. Firma A skriver 96 000 kr utan moms och firma B 118 000 kr med moms. Momsen är 25 %. Vilken offert är billigast för kunden?`,
+                    solution: `Jämför priserna med moms. Firma As pris med moms är
+
+$$ 1{,}25 \\cdot 96\\,000\\ \\mathrm{kr} = 120\\,000\\ \\mathrm{kr} $$
+
+Firma B tar 118 000 kr med moms. 118 000 kr är mindre än 120 000 kr.
+
+**Svar:** Firma B är billigast.`,
+                },
+                el: {
+                    question: `En villaägare får två offerter på solceller. Firma A skriver 84 000 kr utan moms och firma B 107 500 kr med moms. Momsen är 25 %. Vilken offert är billigast?`,
+                    solution: `Jämför priserna med moms. Firma As pris med moms är
+
+$$ 1{,}25 \\cdot 84\\,000\\ \\mathrm{kr} = 105\\,000\\ \\mathrm{kr} $$
+
+Firma B tar 107 500 kr med moms. 105 000 kr är mindre än 107 500 kr.
+
+**Svar:** Firma A är billigast.`,
+                },
+                fordon: {
+                    question: `En bilägare jämför två verkstäder. Verkstad A tar 4 400 kr utan moms för ett kamremsbyte och verkstad B 5 400 kr med moms. Momsen är 25 %. Vilken verkstad är billigast?`,
+                    solution: `Jämför priserna med moms. Verkstad As pris med moms är
+
+$$ 1{,}25 \\cdot 4\\,400\\ \\mathrm{kr} = 5\\,500\\ \\mathrm{kr} $$
+
+Verkstad B tar 5 400 kr med moms. 5 400 kr är mindre än 5 500 kr.
+
+**Svar:** Verkstad B är billigast.`,
+                },
+                frisor: {
+                    question: `En salong ska köpa en ny frisörstol. Leverantör A tar 7 200 kr utan moms och leverantör B 8 900 kr med moms. Momsen är 25 %. Vilken leverantör är billigast?`,
+                    solution: `Jämför priserna med moms. Leverantör As pris med moms är
+
+$$ 1{,}25 \\cdot 7\\,200\\ \\mathrm{kr} = 9\\,000\\ \\mathrm{kr} $$
+
+Leverantör B tar 8 900 kr med moms. 8 900 kr är mindre än 9 000 kr.
+
+**Svar:** Leverantör B är billigast.`,
+                },
+                handel: {
+                    question: `En kund jämför två webbutiker. Butik A visar 2 080 kr utan moms och butik B 2 650 kr med moms för samma kaffemaskin. Momsen är 25 %. Var är kaffemaskinen billigast?`,
+                    solution: `Jämför priserna med moms. Butik As pris med moms är
+
+$$ 1{,}25 \\cdot 2\\,080\\ \\mathrm{kr} = 2\\,600\\ \\mathrm{kr} $$
+
+Butik B tar 2 650 kr med moms. 2 600 kr är mindre än 2 650 kr.
+
+**Svar:** Butik A är billigast.`,
+                },
+                hotell: {
+                    question: `Ett företag jämför två hotell för en konferens. Hotell A tar 45 000 kr utan moms och hotell B 50 000 kr med moms. Momsen är 12 %. Vilket hotell är billigast?`,
+                    solution: `Jämför priserna med moms. Hotell As pris med moms är
+
+$$ 1{,}12 \\cdot 45\\,000\\ \\mathrm{kr} = 50\\,400\\ \\mathrm{kr} $$
+
+Hotell B tar 50 000 kr med moms. 50 000 kr är mindre än 50 400 kr.
+
+**Svar:** Hotell B är billigast.`,
+                },
+                industri: {
+                    question: `Ett företag jämför två leverantörer av en kompressor. Leverantör A tar 36 000 kr utan moms och leverantör B 44 000 kr med moms. Momsen är 25 %. Vilken leverantör är billigast?`,
+                    solution: `Jämför priserna med moms. Leverantör As pris med moms är
+
+$$ 1{,}25 \\cdot 36\\,000\\ \\mathrm{kr} = 45\\,000\\ \\mathrm{kr} $$
+
+Leverantör B tar 44 000 kr med moms. 44 000 kr är mindre än 45 000 kr.
+
+**Svar:** Leverantör B är billigast.`,
+                },
+                natur: {
+                    question: `En hästgård jämför två leverantörer av en ridbana. Leverantör A tar 120 000 kr utan moms och leverantör B 155 000 kr med moms. Momsen är 25 %. Vilken leverantör är billigast?`,
+                    solution: `Jämför priserna med moms. Leverantör As pris med moms är
+
+$$ 1{,}25 \\cdot 120\\,000\\ \\mathrm{kr} = 150\\,000\\ \\mathrm{kr} $$
+
+Leverantör B tar 155 000 kr med moms. 150 000 kr är mindre än 155 000 kr.
+
+**Svar:** Leverantör A är billigast.`,
+                },
+                restaurang: {
+                    question: `En familj jämför två cateringfirmor till en fest. Firma A tar 6 000 kr utan moms och firma B 6 900 kr med moms. Momsen är 12 %. Vilken firma är billigast?`,
+                    solution: `Jämför priserna med moms. Firma As pris med moms är
+
+$$ 1{,}12 \\cdot 6\\,000\\ \\mathrm{kr} = 6\\,720\\ \\mathrm{kr} $$
+
+Firma B tar 6 900 kr med moms. 6 720 kr är mindre än 6 900 kr.
+
+**Svar:** Firma A är billigast.`,
+                },
+                vvs: {
+                    question: `En villaägare får två offerter på ett nytt badrum. Firma A skriver 152 000 kr utan moms och firma B 186 000 kr med moms. Momsen är 25 %. Vilken offert är billigast?`,
+                    solution: `Jämför priserna med moms. Firma As pris med moms är
+
+$$ 1{,}25 \\cdot 152\\,000\\ \\mathrm{kr} = 190\\,000\\ \\mathrm{kr} $$
+
+Firma B tar 186 000 kr med moms. 186 000 kr är mindre än 190 000 kr.
+
+**Svar:** Firma B är billigast.`,
+                },
+                vard: {
+                    question: `Ett äldreboende jämför två leverantörer av en duschstol. Leverantör A tar 3 600 kr utan moms och leverantör B 4 400 kr med moms. Momsen är 25 %. Vilken leverantör är billigast?`,
+                    solution: `Jämför priserna med moms. Leverantör As pris med moms är
+
+$$ 1{,}25 \\cdot 3\\,600\\ \\mathrm{kr} = 4\\,500\\ \\mathrm{kr} $$
+
+Leverantör B tar 4 400 kr med moms. 4 400 kr är mindre än 4 500 kr.
+
+**Svar:** Leverantör B är billigast.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Momsen på en vara är 60 kr. Momsen är 25 %.<br>a) Vad kostar varan utan moms?<br>b) Vad kostar varan med moms?`,
+            answer: { value: 300, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 240, unit: 'kr' },
+                { del: 'b', value: 300, unit: 'kr' },
+            ],
+            solution: `**a)** Momsen är 25 %, alltså en fjärdedel, av priset utan moms. Priset utan moms är då fyra gånger momsen:
+
+$$ 4 \\cdot 60\\ \\mathrm{kr} = 240\\ \\mathrm{kr} $$
+
+**Svar:** 240 kr
+
+**b)**
+
+$$ 240\\ \\mathrm{kr} + 60\\ \\mathrm{kr} = 300\\ \\mathrm{kr} $$
+
+**Svar:** 300 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Momsen på böcker är 6 %. En bok kostar 318 kr med moms. Vad kostar boken utan moms?`,
+            answer: { value: 300, unit: 'kr' },
+            solution: `Med 6 % moms är förändringsfaktorn 1,06. Vi delar priset med moms med 1,06:
+
+$$ \\dfrac{318\\ \\mathrm{kr}}{1{,}06} = 300\\ \\mathrm{kr} $$
+
+**Svar:** 300 kr`,
+        },
+        // ── Nivå 3 (Avancerad) ──────────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En butik köper in en vas för 160 kr utan moms. Butiken vill att priset med 25 % moms ska bli 300 kr. Hur många procent påslag ska butiken ta?`,
+            answer: { value: 50, unit: '%' },
+            solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{300\\ \\mathrm{kr}}{1{,}25} = 240\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{240\\ \\mathrm{kr}}{160\\ \\mathrm{kr}} = 1{,}50 = 150\\ \\% $$
+
+$150\\ \\% - 100\\ \\% = 50\\ \\%$.
+
+**Svar:** 50 % påslag`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsgård köper in en tröja med gårdens logga för 120 kr utan moms. Gården vill sälja tröjan för 225 kr med 25 % moms. Hur många procent påslag ska gården ta?`,
+                    answer: { value: 50, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{225\\ \\mathrm{kr}}{1{,}25} = 180\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{180\\ \\mathrm{kr}}{120\\ \\mathrm{kr}} = 1{,}50 = 150\\ \\% $$
+
+$150\\ \\% - 100\\ \\% = 50\\ \\%$.
+
+**Svar:** 50 % påslag`,
+                },
+                bygg: {
+                    question: `En byggfirma köper en köksfläkt för 4 000 kr utan moms. Kunden ska betala 5 750 kr för fläkten, med 25 % moms. Hur många procent påslag tar firman?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{5\\,750\\ \\mathrm{kr}}{1{,}25} = 4\\,600\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{4\\,600\\ \\mathrm{kr}}{4\\,000\\ \\mathrm{kr}} = 1{,}15 = 115\\ \\% $$
+
+$115\\ \\% - 100\\ \\% = 15\\ \\%$.
+
+**Svar:** 15 % påslag`,
+                },
+                el: {
+                    question: `En elfirma köper en golvvärmetermostat för 800 kr utan moms. Kunden ska betala 1 150 kr för termostaten, med 25 % moms. Hur många procent påslag tar firman?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{1\\,150\\ \\mathrm{kr}}{1{,}25} = 920\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{920\\ \\mathrm{kr}}{800\\ \\mathrm{kr}} = 1{,}15 = 115\\ \\% $$
+
+$115\\ \\% - 100\\ \\% = 15\\ \\%$.
+
+**Svar:** 15 % påslag`,
+                },
+                fordon: {
+                    question: `En verkstad köper ett par torkarblad för 120 kr utan moms. Kunden ska betala 210 kr med 25 % moms. Hur många procent påslag tar verkstaden?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{210\\ \\mathrm{kr}}{1{,}25} = 168\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{168\\ \\mathrm{kr}}{120\\ \\mathrm{kr}} = 1{,}40 = 140\\ \\% $$
+
+$140\\ \\% - 100\\ \\% = 40\\ \\%$.
+
+**Svar:** 40 % påslag`,
+                },
+                frisor: {
+                    question: `En salong köper in ett balsam för 88 kr utan moms. Salongen vill sälja det för 165 kr med 25 % moms. Hur många procent påslag ska salongen ta?`,
+                    answer: { value: 50, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{165\\ \\mathrm{kr}}{1{,}25} = 132\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{132\\ \\mathrm{kr}}{88\\ \\mathrm{kr}} = 1{,}50 = 150\\ \\% $$
+
+$150\\ \\% - 100\\ \\% = 50\\ \\%$.
+
+**Svar:** 50 % påslag`,
+                },
+                handel: {
+                    question: `En butik köper in en ryggsäck för 280 kr utan moms. Butiken vill att priset med 25 % moms ska bli 595 kr. Hur många procent påslag ska butiken ta?`,
+                    answer: { value: 70, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{595\\ \\mathrm{kr}}{1{,}25} = 476\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{476\\ \\mathrm{kr}}{280\\ \\mathrm{kr}} = 1{,}70 = 170\\ \\% $$
+
+$170\\ \\% - 100\\ \\% = 70\\ \\%$.
+
+**Svar:** 70 % påslag`,
+                },
+                hotell: {
+                    question: `Ett hotell köper in en flaska läsk för 6 kr utan moms. Hotellet vill sälja den i minibaren för 30 kr med 25 % moms. Hur många procent påslag ska hotellet ta?`,
+                    answer: { value: 300, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{30\\ \\mathrm{kr}}{1{,}25} = 24\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{24\\ \\mathrm{kr}}{6\\ \\mathrm{kr}} = 4{,}00 = 400\\ \\% $$
+
+$400\\ \\% - 100\\ \\% = 300\\ \\%$.
+
+**Svar:** 300 % påslag`,
+                },
+                industri: {
+                    question: `Ett företag köper in skyddsglasögon för 64 kr utan moms och säljer dem vidare till en kund för 120 kr med 25 % moms. Hur många procent påslag tar företaget?`,
+                    answer: { value: 50, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{120\\ \\mathrm{kr}}{1{,}25} = 96\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{96\\ \\mathrm{kr}}{64\\ \\mathrm{kr}} = 1{,}50 = 150\\ \\% $$
+
+$150\\ \\% - 100\\ \\% = 50\\ \\%$.
+
+**Svar:** 50 % påslag`,
+                },
+                natur: {
+                    question: `En gårdsbutik köper in en fågelholk för 100 kr utan moms. Butiken vill sälja den för 175 kr med 25 % moms. Hur många procent påslag ska butiken ta?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{175\\ \\mathrm{kr}}{1{,}25} = 140\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{140\\ \\mathrm{kr}}{100\\ \\mathrm{kr}} = 1{,}40 = 140\\ \\% $$
+
+$140\\ \\% - 100\\ \\% = 40\\ \\%$.
+
+**Svar:** 40 % påslag`,
+                },
+                restaurang: {
+                    question: `Råvarorna till en hamburgare kostar 40 kr utan moms. Restaurangen vill sälja den för 134,40 kr med 12 % moms. Hur många procent påslag ska restaurangen ta?`,
+                    answer: { value: 200, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{134{,}40\\ \\mathrm{kr}}{1{,}12} = 120\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{120\\ \\mathrm{kr}}{40\\ \\mathrm{kr}} = 3{,}00 = 300\\ \\% $$
+
+$300\\ \\% - 100\\ \\% = 200\\ \\%$.
+
+**Svar:** 200 % påslag`,
+                },
+                vvs: {
+                    question: `En VVS-firma köper en elpatron för 1 200 kr utan moms. Kunden ska betala 1 800 kr för den, med 25 % moms. Hur många procent påslag tar firman?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{1\\,800\\ \\mathrm{kr}}{1{,}25} = 1\\,440\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{1\\,440\\ \\mathrm{kr}}{1\\,200\\ \\mathrm{kr}} = 1{,}20 = 120\\ \\% $$
+
+$120\\ \\% - 100\\ \\% = 20\\ \\%$.
+
+**Svar:** 20 % påslag`,
+                },
+                vard: {
+                    question: `Ett sjukhuscafé köper in en fralla för 12 kr utan moms. Caféet vill sälja den för 26,88 kr med 12 % moms. Hur många procent påslag ska caféet ta?`,
+                    answer: { value: 100, unit: '%' },
+                    solution: `Räkna först ut priset utan moms, som påslaget ska ge:
+
+$$ \\dfrac{26{,}88\\ \\mathrm{kr}}{1{,}12} = 24\\ \\mathrm{kr} $$
+
+Påslaget räknas på inköpspriset. Förändringsfaktorn är
+
+$$ \\dfrac{24\\ \\mathrm{kr}}{12\\ \\mathrm{kr}} = 2{,}00 = 200\\ \\% $$
+
+$200\\ \\% - 100\\ \\% = 100\\ \\%$.
+
+**Svar:** 100 % påslag`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En vara kostar 1 000 kr med 25 % moms. Lina räknar ut priset utan moms så här: 1 000 kr minus 25 % är 750 kr. Förklara varför Lina räknar fel, och bestäm det rätta priset utan moms.`,
+            answer: { value: 800, unit: 'kr' },
+            solution: `Momsen är 25 % av priset **utan** moms, inte av priset med moms. Lina drar alltså bort 25 % av fel belopp.
+
+Priset med moms är 1,25 gånger priset utan moms, så vi delar med 1,25:
+
+$$ \\dfrac{1\\,000\\ \\mathrm{kr}}{1{,}25} = 800\\ \\mathrm{kr} $$
+
+Kontroll: 25 % av 800 kr är 200 kr, och $800 + 200 = 1\\,000$ kr. Linas svar, 750 kr, ger med moms bara $1{,}25 \\cdot 750 = 937{,}50$ kr.
+
+**Svar:** Lina drar av 25 % av priset med moms, men momsen räknas på priset utan moms. Priset utan moms är 800 kr.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En vara kostar 1 250 kr med 25 % moms. Under en kampanj sänks priset med 20 %.<br>a) Hur många kronor är momsen före och efter sänkningen?<br>b) Med hur många procent har momsen minskat?`,
+            answer: { value: 20, unit: '%' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 20, unit: '%' },
+            ],
+            solution: `**a)** Före sänkningen är priset utan moms $\\dfrac{1\\,250}{1{,}25} = 1\\,000$ kr, så momsen är $1\\,250 - 1\\,000 = 250$ kr.
+
+Efter sänkningen är priset $0{,}80 \\cdot 1\\,250\\ \\mathrm{kr} = 1\\,000\\ \\mathrm{kr}$. Priset utan moms är då $\\dfrac{1\\,000}{1{,}25} = 800$ kr, och momsen är $1\\,000 - 800 = 200$ kr.
+
+**Svar:** 250 kr före och 200 kr efter sänkningen.
+
+**b)** Förändringsfaktorn för momsen är
+
+$$ \\dfrac{200\\ \\mathrm{kr}}{250\\ \\mathrm{kr}} = 0{,}80 = 80\\ \\% $$
+
+Momsen är alltid 20 % av priset med moms, så när priset sjunker med 20 % sjunker momsen lika mycket.
+
+**Svar:** Momsen har minskat med 20 %.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En butik erbjuder antingen 15 % rabatt eller 200 kr rabatt på en vara.<br>a) Vilket erbjudande är bäst om varan kostar 1 200 kr?<br>b) Vid vilket pris är de två erbjudandena lika bra? Avrunda till hela kronor.`,
+            answer: { value: 1333, unit: 'kr' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 1333, unit: 'kr' },
+            ],
+            solution: `**a)** 15 % av 1 200 kr är
+
+$$ 0{,}15 \\cdot 1\\,200\\ \\mathrm{kr} = 180\\ \\mathrm{kr} $$
+
+180 kr är mindre än 200 kr.
+
+**Svar:** 200 kr rabatt är bäst.
+
+**b)** Erbjudandena är lika bra när 15 % av priset är 200 kr. Det hela är delen delat med andelen:
+
+$$ \\dfrac{200\\ \\mathrm{kr}}{0{,}15} \\approx 1\\,333\\ \\mathrm{kr} $$
+
+För dyrare varor är 15 % rabatt bäst, för billigare varor är 200 kr rabatt bäst.
+
+**Svar:** Cirka 1 333 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `På notan från en restaurang står mat för 896 kr med 12 % moms och dryck för 375 kr med 25 % moms. Hur många kronor moms innehåller notan totalt?`,
+            answer: { value: 171, unit: 'kr' },
+            solution: `Räkna ut momsen för varje del för sig, eftersom de har olika moms.
+
+Maten utan moms: $\\dfrac{896\\ \\mathrm{kr}}{1{,}12} = 800\\ \\mathrm{kr}$, så momsen på maten är $896 - 800 = 96$ kr.
+
+Drycken utan moms: $\\dfrac{375\\ \\mathrm{kr}}{1{,}25} = 300\\ \\mathrm{kr}$, så momsen på drycken är $375 - 300 = 75$ kr.
+
+$$ 96\\ \\mathrm{kr} + 75\\ \\mathrm{kr} = 171\\ \\mathrm{kr} $$
+
+**Svar:** 171 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En butik ska ge 20 % rabatt på en vara och lägga på 25 % moms. Spelar det någon roll för slutpriset om rabatten dras först och momsen läggs på sedan, eller tvärtom? Motivera ditt svar.`,
+            solution: `Rabatten ger förändringsfaktorn 0,80 och momsen förändringsfaktorn 1,25. Med priset $x$ kr utan moms blir slutpriset
+
+$$ 1{,}25 \\cdot 0{,}80 \\cdot x = 1{,}00 \\cdot x \\qquad \\text{eller} \\qquad 0{,}80 \\cdot 1{,}25 \\cdot x = 1{,}00 \\cdot x $$
+
+Det är samma multiplikationer i olika ordning, och ordningen spelar ingen roll när man multiplicerar.
+
+**Svar:** Nej, slutpriset blir detsamma, eftersom båda förändringarna är multiplikationer med en förändringsfaktor.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En familj anlitar en snickare. Arbetet kostar 40 000 kr med moms och materialet 25 000 kr med moms. Familjen får ROT-avdrag, som är 30 % av arbetskostnaden. Materialet ger inget avdrag.<br>a) Hur mycket betalar familjen totalt?<br>b) Hur många procent lägre blir hela priset tack vare avdraget?`,
+            answer: { value: 18.5, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 53000, unit: 'kr' },
+                { del: 'b', value: 18.5, unit: '%' },
+            ],
+            solution: `**a)** Avdraget är 30 % av arbetskostnaden:
+
+$$ 0{,}30 \\cdot 40\\,000\\ \\mathrm{kr} = 12\\,000\\ \\mathrm{kr} $$
+
+Utan avdraget kostar allt $40\\,000 + 25\\,000 = 65\\,000$ kr. Med avdraget betalar familjen
+
+$$ 65\\,000\\ \\mathrm{kr} - 12\\,000\\ \\mathrm{kr} = 53\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 53 000 kr
+
+**b)** Avdraget jämförs med hela priset:
+
+$$ \\dfrac{12\\,000\\ \\mathrm{kr}}{65\\,000\\ \\mathrm{kr}} \\approx 0{,}185 = 18{,}5\\ \\% $$
+
+Avdraget är 30 % av arbetet men bara 18,5 % av hela priset, eftersom materialet inte ger något avdrag.
+
+**Svar:** Cirka 18,5 % lägre`,
+        },
+    ],
+    'ma1a-4.5': [
+        // ── Nivå 1 (Grund) ──────────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett pris höjs med 10 % och sedan med 10 % till. Vilken är den totala förändringsfaktorn?`,
+            choices: [
+                `1,20`,
+                `1,21`,
+                `1,02`,
+                `2,1`,
+            ],
+            correct: 1,
+            solution: `Varje höjning har förändringsfaktorn 1,10. Den andra höjningen räknas på det nya priset, så vi multiplicerar:
+
+$$ 1{,}10 \\cdot 1{,}10 = 1{,}21 $$
+
+Priset har alltså ökat med 21 %, inte med 20 %.
+
+**Svar:** 1,21`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En lampa kostar 800 kr. Priset sänks med 25 %, och sedan sänks det nya priset med 20 %. Vad kostar lampan efter båda sänkningarna?`,
+            answer: { value: 480, unit: 'kr' },
+            solution: `Förändringsfaktorerna är 0,75 och 0,80. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 0{,}75 \\cdot 0{,}80 \\cdot 800\\ \\mathrm{kr} = 480\\ \\mathrm{kr} $$
+
+**Svar:** 480 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett lekland tar 400 kr per barn för ett kalas. Priset höjs med 10 % två år i rad. Vad kostar ett kalas per barn efter båda höjningarna?`,
+                    answer: { value: 484, unit: 'kr' },
+                    solution: `Förändringsfaktorerna är 1,10 och 1,10. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 1{,}10 \\cdot 1{,}10 \\cdot 400\\ \\mathrm{kr} = 484\\ \\mathrm{kr} $$
+
+**Svar:** 484 kr`,
+                },
+                bygg: {
+                    question: `En kubikmeter betong kostar 500 kr i inköp. Priset höjs med 20 % och sänks sedan med 10 %. Vad kostar en kubikmeter efter båda förändringarna?`,
+                    answer: { value: 540, unit: 'kr' },
+                    solution: `Förändringsfaktorerna är 1,20 och 0,90. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 1{,}20 \\cdot 0{,}90 \\cdot 500\\ \\mathrm{kr} = 540\\ \\mathrm{kr} $$
+
+**Svar:** 540 kr`,
+                },
+                el: {
+                    question: `En rulle installationskabel kostar 2 000 kr. Priset höjs med 10 % och sedan med 5 %. Vad kostar rullen efter båda höjningarna?`,
+                    answer: { value: 2310, unit: 'kr' },
+                    solution: `Förändringsfaktorerna är 1,10 och 1,05. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 1{,}10 \\cdot 1{,}05 \\cdot 2\\,000\\ \\mathrm{kr} = 2\\,310\\ \\mathrm{kr} $$
+
+**Svar:** 2 310 kr`,
+                },
+                fordon: {
+                    question: `En bil är värd 250 000 kr. Värdet minskar med 20 % det första året och med 15 % det andra året. Vad är bilen värd efter två år?`,
+                    answer: { value: 170000, unit: 'kr' },
+                    solution: `Förändringsfaktorerna är 0,80 och 0,85. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 0{,}80 \\cdot 0{,}85 \\cdot 250\\,000\\ \\mathrm{kr} = 170\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 170 000 kr`,
+                },
+                frisor: {
+                    question: `En hårinpackning kostar 300 kr. Priset höjs med 10 %, och sedan ger salongen 20 % rabatt på det nya priset. Vad kostar inpackningen med rabatten?`,
+                    answer: { value: 264, unit: 'kr' },
+                    solution: `Förändringsfaktorerna är 1,10 och 0,80. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 1{,}10 \\cdot 0{,}80 \\cdot 300\\ \\mathrm{kr} = 264\\ \\mathrm{kr} $$
+
+**Svar:** 264 kr`,
+                },
+                handel: {
+                    question: `Ett par skor kostar 1 000 kr. På rean sänks priset med 40 %, och sista dagen sänks reapriset med ytterligare 25 %. Vad kostar skorna sista dagen?`,
+                    answer: { value: 450, unit: 'kr' },
+                    solution: `Förändringsfaktorerna är 0,60 och 0,75. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 0{,}60 \\cdot 0{,}75 \\cdot 1\\,000\\ \\mathrm{kr} = 450\\ \\mathrm{kr} $$
+
+**Svar:** 450 kr`,
+                },
+                hotell: {
+                    question: `En vecka i en stuga kostar 5 000 kr. Under sportlovet höjs priset med 20 %, och stamgäster får 15 % rabatt på sportlovspriset. Vad betalar en stamgäst under sportlovet?`,
+                    answer: { value: 5100, unit: 'kr' },
+                    solution: `Förändringsfaktorerna är 1,20 och 0,85. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 1{,}20 \\cdot 0{,}85 \\cdot 5\\,000\\ \\mathrm{kr} = 5\\,100\\ \\mathrm{kr} $$
+
+**Svar:** 5 100 kr`,
+                },
+                industri: {
+                    question: `En linje tillverkar 1 500 detaljer per skift. Efter en justering ökar takten med 10 %, och med en ny robot ökar den med ytterligare 20 %. Hur många detaljer tillverkas per skift efter båda förbättringarna?`,
+                    answer: { value: 1980, unit: 'detaljer' },
+                    solution: `Förändringsfaktorerna är 1,10 och 1,20. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 1{,}10 \\cdot 1{,}20 \\cdot 1\\,500\\ \\text{detaljer} = 1\\,980\\ \\text{detaljer} $$
+
+**Svar:** 1 980 detaljer`,
+                },
+                natur: {
+                    question: `En kalv väger 200 kg. Under en månad ökar vikten med 25 %, och under nästa månad med 20 %. Hur mycket väger kalven efter två månader?`,
+                    answer: { value: 300, unit: 'kg' },
+                    solution: `Förändringsfaktorerna är 1,25 och 1,20. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 1{,}25 \\cdot 1{,}20 \\cdot 200\\ \\mathrm{kg} = 300\\ \\mathrm{kg} $$
+
+**Svar:** 300 kg`,
+                },
+                restaurang: {
+                    question: `Ett kilo kycklingfilé kostar 80 kr för en restaurang. Priset höjs med 25 % och sedan med 20 %. Vad kostar ett kilo efter båda höjningarna?`,
+                    answer: { value: 120, unit: 'kr' },
+                    solution: `Förändringsfaktorerna är 1,25 och 1,20. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 1{,}25 \\cdot 1{,}20 \\cdot 80\\ \\mathrm{kr} = 120\\ \\mathrm{kr} $$
+
+**Svar:** 120 kr`,
+                },
+                vvs: {
+                    question: `Ett flerbostadshus använder 100 000 liter varmvatten i månaden. Efter nya duschmunstycken minskar förbrukningen med 10 %, och efter individuell mätning med ytterligare 20 %. Hur mycket varmvatten används i månaden efter båda åtgärderna?`,
+                    answer: { value: 72000, unit: 'liter' },
+                    solution: `Förändringsfaktorerna är 0,90 och 0,80. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 0{,}90 \\cdot 0{,}80 \\cdot 100\\,000\\ \\text{liter} = 72\\,000\\ \\text{liter} $$
+
+**Svar:** 72 000 liter`,
+                },
+                vard: {
+                    question: `En patient får 60 mg kortison per dag. Dosen halveras, alltså sänks med 50 %, och efter en vecka sänks den nya dosen med ytterligare 50 %. Hur stor är dosen efter båda sänkningarna?`,
+                    answer: { value: 15, unit: 'mg' },
+                    solution: `Förändringsfaktorerna är 0,50 och 0,50. Den andra förändringen räknas på det nya värdet, så vi multiplicerar med båda:
+
+$$ 0{,}50 \\cdot 0{,}50 \\cdot 60\\ \\mathrm{mg} = 15\\ \\mathrm{mg} $$
+
+**Svar:** 15 mg`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde multipliceras först med förändringsfaktorn 1,5 och sedan med 0,8. Vilken är den totala förändringsfaktorn, och vad betyder den i procent?`,
+            answer: { value: 20, unit: '%' },
+            solution: `$$ 1{,}5 \\cdot 0{,}8 = 1{,}2 = 120\\ \\% $$
+
+Det är 20 % mer än de 100 % vi hade från början.
+
+**Svar:** 1,2, alltså en ökning med 20 %.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Efter en höjning med 8 % kostar ett mobilabonnemang 1 080 kr per år. Vad kostade det före höjningen?`,
+            answer: { value: 1000, unit: 'kr' },
+            solution: `Det gamla värdet gånger 1,08 är 1 080 kr, så vi delar med 1,08:
+
+$$ \\dfrac{1\\,080\\ \\mathrm{kr}}{1{,}08} = 1\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}08 \\cdot 1\\,000\\ \\mathrm{kr} = 1\\,080\\ \\mathrm{kr}$.
+
+**Svar:** 1 000 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Efter en höjning med 10 % kostar en simkurs för barn 1 650 kr. Vad kostade kursen före höjningen?`,
+                    answer: { value: 1500, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,10 är 1 650 kr, så vi delar med 1,10:
+
+$$ \\dfrac{1\\,650\\ \\mathrm{kr}}{1{,}10} = 1\\,500\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}10 \\cdot 1\\,500\\ \\mathrm{kr} = 1\\,650\\ \\mathrm{kr}$.
+
+**Svar:** 1 500 kr`,
+                },
+                bygg: {
+                    question: `Efter en höjning med 15 % kostar en skiva plywood 690 kr. Vad kostade skivan före höjningen?`,
+                    answer: { value: 600, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,15 är 690 kr, så vi delar med 1,15:
+
+$$ \\dfrac{690\\ \\mathrm{kr}}{1{,}15} = 600\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}15 \\cdot 600\\ \\mathrm{kr} = 690\\ \\mathrm{kr}$.
+
+**Svar:** 600 kr`,
+                },
+                el: {
+                    question: `Efter en höjning med 5 % kostar en jordfelsbrytare 1 260 kr. Vad kostade den före höjningen?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,05 är 1 260 kr, så vi delar med 1,05:
+
+$$ \\dfrac{1\\,260\\ \\mathrm{kr}}{1{,}05} = 1\\,200\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}05 \\cdot 1\\,200\\ \\mathrm{kr} = 1\\,260\\ \\mathrm{kr}$.
+
+**Svar:** 1 200 kr`,
+                },
+                fordon: {
+                    question: `Efter en höjning med 5 % tar en verkstad 1 050 kr per timme. Vad var timpriset före höjningen?`,
+                    answer: { value: 1000, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,05 är 1 050 kr, så vi delar med 1,05:
+
+$$ \\dfrac{1\\,050\\ \\mathrm{kr}}{1{,}05} = 1\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}05 \\cdot 1\\,000\\ \\mathrm{kr} = 1\\,050\\ \\mathrm{kr}$.
+
+**Svar:** 1 000 kr`,
+                },
+                frisor: {
+                    question: `Efter en höjning med 8 % kostar en klippning 702 kr. Vad kostade den före höjningen?`,
+                    answer: { value: 650, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,08 är 702 kr, så vi delar med 1,08:
+
+$$ \\dfrac{702\\ \\mathrm{kr}}{1{,}08} = 650\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}08 \\cdot 650\\ \\mathrm{kr} = 702\\ \\mathrm{kr}$.
+
+**Svar:** 650 kr`,
+                },
+                handel: {
+                    question: `Efter en höjning med 15 % kostar en ryggsäck 598 kr. Vad kostade den före höjningen?`,
+                    answer: { value: 520, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,15 är 598 kr, så vi delar med 1,15:
+
+$$ \\dfrac{598\\ \\mathrm{kr}}{1{,}15} = 520\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}15 \\cdot 520\\ \\mathrm{kr} = 598\\ \\mathrm{kr}$.
+
+**Svar:** 520 kr`,
+                },
+                hotell: {
+                    question: `Under högsäsongen är priset för ett rum 40 % högre än vanligt, 1 960 kr per natt. Vad kostar rummet en vanlig natt?`,
+                    answer: { value: 1400, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,40 är 1 960 kr, så vi delar med 1,40:
+
+$$ \\dfrac{1\\,960\\ \\mathrm{kr}}{1{,}40} = 1\\,400\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}40 \\cdot 1\\,400\\ \\mathrm{kr} = 1\\,960\\ \\mathrm{kr}$.
+
+**Svar:** 1 400 kr`,
+                },
+                industri: {
+                    question: `Efter en ombyggnad tillverkar en linje 15 % fler detaljer, 2 875 per dag. Hur många detaljer tillverkades per dag före ombyggnaden?`,
+                    answer: { value: 2500, unit: 'detaljer' },
+                    solution: `Det gamla värdet gånger 1,15 är 2 875 detaljer, så vi delar med 1,15:
+
+$$ \\dfrac{2\\,875\\ \\text{detaljer}}{1{,}15} = 2\\,500\\ \\text{detaljer} $$
+
+Kontroll: $1{,}15 \\cdot 2\\,500\\ \\text{detaljer} = 2\\,875\\ \\text{detaljer}$.
+
+**Svar:** 2 500 detaljer`,
+                },
+                natur: {
+                    question: `Med ett nytt gödselmedel blev skörden 20 % större än året innan, 5 400 kg. Hur stor var skörden året innan?`,
+                    answer: { value: 4500, unit: 'kg' },
+                    solution: `Det gamla värdet gånger 1,20 är 5 400 kg, så vi delar med 1,20:
+
+$$ \\dfrac{5\\,400\\ \\mathrm{kg}}{1{,}20} = 4\\,500\\ \\mathrm{kg} $$
+
+Kontroll: $1{,}20 \\cdot 4\\,500\\ \\mathrm{kg} = 5\\,400\\ \\mathrm{kg}$.
+
+**Svar:** 4 500 kg`,
+                },
+                restaurang: {
+                    question: `Efter en höjning med 20 % kostar ett kilo ost 156 kr för en pizzeria. Vad kostade osten före höjningen?`,
+                    answer: { value: 130, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,20 är 156 kr, så vi delar med 1,20:
+
+$$ \\dfrac{156\\ \\mathrm{kr}}{1{,}20} = 130\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}20 \\cdot 130\\ \\mathrm{kr} = 156\\ \\mathrm{kr}$.
+
+**Svar:** 130 kr`,
+                },
+                vvs: {
+                    question: `Efter en höjning med 12 % kostar en årlig service av ett ventilationsaggregat 6 720 kr. Vad kostade servicen före höjningen?`,
+                    answer: { value: 6000, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,12 är 6 720 kr, så vi delar med 1,12:
+
+$$ \\dfrac{6\\,720\\ \\mathrm{kr}}{1{,}12} = 6\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}12 \\cdot 6\\,000\\ \\mathrm{kr} = 6\\,720\\ \\mathrm{kr}$.
+
+**Svar:** 6 000 kr`,
+                },
+                vard: {
+                    question: `Efter en löneökning med 4 % tjänar en undersköterska 33 280 kr i månaden. Vad var lönen före ökningen?`,
+                    answer: { value: 32000, unit: 'kr' },
+                    solution: `Det gamla värdet gånger 1,04 är 33 280 kr, så vi delar med 1,04:
+
+$$ \\dfrac{33\\,280\\ \\mathrm{kr}}{1{,}04} = 32\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $1{,}04 \\cdot 32\\,000\\ \\mathrm{kr} = 33\\,280\\ \\mathrm{kr}$.
+
+**Svar:** 32 000 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Efter 50 % rabatt kostar en vara 300 kr. Vad är det ordinarie priset?`,
+            choices: [
+                `450 kr`,
+                `150 kr`,
+                `350 kr`,
+                `600 kr`,
+            ],
+            correct: 3,
+            solution: `50 % rabatt betyder att varan kostar hälften av det ordinarie priset. Det ordinarie priset är då dubbelt så mycket:
+
+$$ \\dfrac{300\\ \\mathrm{kr}}{0{,}50} = 600\\ \\mathrm{kr} $$
+
+450 kr får man om man lägger 50 % av 300 kr på 300 kr, men rabatten räknades på det ordinarie priset.
+
+**Svar:** 600 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde minskar med 50 % och ökar sedan med 50 %. Hur många procent har värdet förändrats totalt?`,
+            answer: { value: 25, unit: '%' },
+            solution: `$$ 0{,}50 \\cdot 1{,}50 = 0{,}75 = 75\\ \\% $$
+
+Värdet är 75 % av det ursprungliga. Ökningen räknas på det halverade värdet och räcker inte för att komma tillbaka.
+
+**Svar:** Värdet har minskat med 25 %.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En hyra höjs med 3 % varje år i fyra år. Vilken är den totala förändringsfaktorn? Avrunda till tre decimaler.`,
+            answer: { value: 1.126 },
+            solution: `Samma förändringsfaktor, 1,03, fyra gånger:
+
+$$ 1{,}03^4 = 1{,}03 \\cdot 1{,}03 \\cdot 1{,}03 \\cdot 1{,}03 \\approx 1{,}126 $$
+
+**Svar:** Cirka 1,126`,
+        },
+        // ── Nivå 2 (Mellan) ─────────────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Efter 25 % rabatt kostar en stol 1 350 kr. Vad är det ordinarie priset?`,
+            answer: { value: 1800, unit: 'kr' },
+            solution: `Med 25 % rabatt är förändringsfaktorn $100\\ \\% - 25\\ \\% = 75\\ \\% = 0{,}75$. Det ordinarie priset gånger 0,75 är 1 350 kr, så vi delar med 0,75:
+
+$$ \\dfrac{1\\,350\\ \\mathrm{kr}}{0{,}75} = 1\\,800\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}75 \\cdot 1\\,800\\ \\mathrm{kr} = 1\\,350\\ \\mathrm{kr}$.
+
+**Svar:** 1 800 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola får 15 % rabatt hos en leverantör och betalar 2 550 kr för en beställning. Vad hade beställningen kostat utan rabatt?`,
+                    answer: { value: 3000, unit: 'kr' },
+                    solution: `Med 15 % rabatt är förändringsfaktorn $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$. Det ordinarie priset gånger 0,85 är 2 550 kr, så vi delar med 0,85:
+
+$$ \\dfrac{2\\,550\\ \\mathrm{kr}}{0{,}85} = 3\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}85 \\cdot 3\\,000\\ \\mathrm{kr} = 2\\,550\\ \\mathrm{kr}$.
+
+**Svar:** 3 000 kr`,
+                },
+                bygg: {
+                    question: `En byggfirma har 30 % rabatt hos byggvaruhuset och betalar 5 600 kr för ett parti reglar. Vad kostar partiet utan rabatt?`,
+                    answer: { value: 8000, unit: 'kr' },
+                    solution: `Med 30 % rabatt är förändringsfaktorn $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$. Det ordinarie priset gånger 0,70 är 5 600 kr, så vi delar med 0,70:
+
+$$ \\dfrac{5\\,600\\ \\mathrm{kr}}{0{,}70} = 8\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}70 \\cdot 8\\,000\\ \\mathrm{kr} = 5\\,600\\ \\mathrm{kr}$.
+
+**Svar:** 8 000 kr`,
+                },
+                el: {
+                    question: `En elfirma har 35 % rabatt hos grossisten och betalar 3 900 kr för ett parti dosor och uttag. Vad kostar partiet enligt prislistan?`,
+                    answer: { value: 6000, unit: 'kr' },
+                    solution: `Med 35 % rabatt är förändringsfaktorn $100\\ \\% - 35\\ \\% = 65\\ \\% = 0{,}65$. Det ordinarie priset gånger 0,65 är 3 900 kr, så vi delar med 0,65:
+
+$$ \\dfrac{3\\,900\\ \\mathrm{kr}}{0{,}65} = 6\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}65 \\cdot 6\\,000\\ \\mathrm{kr} = 3\\,900\\ \\mathrm{kr}$.
+
+**Svar:** 6 000 kr`,
+                },
+                fordon: {
+                    question: `En verkstad har 15 % rabatt hos leverantören och betalar 1 530 kr för en startmotor. Vad kostar startmotorn enligt prislistan?`,
+                    answer: { value: 1800, unit: 'kr' },
+                    solution: `Med 15 % rabatt är förändringsfaktorn $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$. Det ordinarie priset gånger 0,85 är 1 530 kr, så vi delar med 0,85:
+
+$$ \\dfrac{1\\,530\\ \\mathrm{kr}}{0{,}85} = 1\\,800\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}85 \\cdot 1\\,800\\ \\mathrm{kr} = 1\\,530\\ \\mathrm{kr}$.
+
+**Svar:** 1 800 kr`,
+                },
+                frisor: {
+                    question: `En salong har 20 % rabatt hos grossisten och betalar 960 kr för en beställning av hårfärg. Vad kostar beställningen utan rabatt?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Med 20 % rabatt är förändringsfaktorn $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$. Det ordinarie priset gånger 0,80 är 960 kr, så vi delar med 0,80:
+
+$$ \\dfrac{960\\ \\mathrm{kr}}{0{,}80} = 1\\,200\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}80 \\cdot 1\\,200\\ \\mathrm{kr} = 960\\ \\mathrm{kr}$.
+
+**Svar:** 1 200 kr`,
+                },
+                handel: {
+                    question: `På rean kostar en kappa 1 190 kr efter 30 % rabatt. Vad är det ordinarie priset?`,
+                    answer: { value: 1700, unit: 'kr' },
+                    solution: `Med 30 % rabatt är förändringsfaktorn $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$. Det ordinarie priset gånger 0,70 är 1 190 kr, så vi delar med 0,70:
+
+$$ \\dfrac{1\\,190\\ \\mathrm{kr}}{0{,}70} = 1\\,700\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}70 \\cdot 1\\,700\\ \\mathrm{kr} = 1\\,190\\ \\mathrm{kr}$.
+
+**Svar:** 1 700 kr`,
+                },
+                hotell: {
+                    question: `Ett företag får 15 % rabatt och betalar 7 650 kr för en konferensdag. Vad kostar konferensdagen utan rabatt?`,
+                    answer: { value: 9000, unit: 'kr' },
+                    solution: `Med 15 % rabatt är förändringsfaktorn $100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$. Det ordinarie priset gånger 0,85 är 7 650 kr, så vi delar med 0,85:
+
+$$ \\dfrac{7\\,650\\ \\mathrm{kr}}{0{,}85} = 9\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}85 \\cdot 9\\,000\\ \\mathrm{kr} = 7\\,650\\ \\mathrm{kr}$.
+
+**Svar:** 9 000 kr`,
+                },
+                industri: {
+                    question: `Ett företag har 12 % rabatt och betalar 36 960 kr för ett parti aluminiumprofiler. Vad kostar partiet enligt prislistan?`,
+                    answer: { value: 42000, unit: 'kr' },
+                    solution: `Med 12 % rabatt är förändringsfaktorn $100\\ \\% - 12\\ \\% = 88\\ \\% = 0{,}88$. Det ordinarie priset gånger 0,88 är 36 960 kr, så vi delar med 0,88:
+
+$$ \\dfrac{36\\,960\\ \\mathrm{kr}}{0{,}88} = 42\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}88 \\cdot 42\\,000\\ \\mathrm{kr} = 36\\,960\\ \\mathrm{kr}$.
+
+**Svar:** 42 000 kr`,
+                },
+                natur: {
+                    question: `En lantbrukare får 5 % rabatt för tidig beställning och betalar 11 400 kr för utsäde. Vad hade utsädet kostat utan rabatt?`,
+                    answer: { value: 12000, unit: 'kr' },
+                    solution: `Med 5 % rabatt är förändringsfaktorn $100\\ \\% - 5\\ \\% = 95\\ \\% = 0{,}95$. Det ordinarie priset gånger 0,95 är 11 400 kr, så vi delar med 0,95:
+
+$$ \\dfrac{11\\,400\\ \\mathrm{kr}}{0{,}95} = 12\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}95 \\cdot 12\\,000\\ \\mathrm{kr} = 11\\,400\\ \\mathrm{kr}$.
+
+**Svar:** 12 000 kr`,
+                },
+                restaurang: {
+                    question: `Ett café får 20 % rabatt på en begagnad espressomaskin och betalar 17 600 kr. Vad kostade maskinen utan rabatt?`,
+                    answer: { value: 22000, unit: 'kr' },
+                    solution: `Med 20 % rabatt är förändringsfaktorn $100\\ \\% - 20\\ \\% = 80\\ \\% = 0{,}80$. Det ordinarie priset gånger 0,80 är 17 600 kr, så vi delar med 0,80:
+
+$$ \\dfrac{17\\,600\\ \\mathrm{kr}}{0{,}80} = 22\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}80 \\cdot 22\\,000\\ \\mathrm{kr} = 17\\,600\\ \\mathrm{kr}$.
+
+**Svar:** 22 000 kr`,
+                },
+                vvs: {
+                    question: `En VVS-firma har 40 % rabatt hos grossisten och betalar 4 800 kr för ett parti rördelar. Vad kostar partiet enligt prislistan?`,
+                    answer: { value: 8000, unit: 'kr' },
+                    solution: `Med 40 % rabatt är förändringsfaktorn $100\\ \\% - 40\\ \\% = 60\\ \\% = 0{,}60$. Det ordinarie priset gånger 0,60 är 4 800 kr, så vi delar med 0,60:
+
+$$ \\dfrac{4\\,800\\ \\mathrm{kr}}{0{,}60} = 8\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}60 \\cdot 8\\,000\\ \\mathrm{kr} = 4\\,800\\ \\mathrm{kr}$.
+
+**Svar:** 8 000 kr`,
+                },
+                vard: {
+                    question: `Ett äldreboende får 25 % rabatt genom kommunens avtal och betalar 4 200 kr för skyddsutrustning. Vad hade den kostat utan avtalet?`,
+                    answer: { value: 5600, unit: 'kr' },
+                    solution: `Med 25 % rabatt är förändringsfaktorn $100\\ \\% - 25\\ \\% = 75\\ \\% = 0{,}75$. Det ordinarie priset gånger 0,75 är 4 200 kr, så vi delar med 0,75:
+
+$$ \\dfrac{4\\,200\\ \\mathrm{kr}}{0{,}75} = 5\\,600\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}75 \\cdot 5\\,600\\ \\mathrm{kr} = 4\\,200\\ \\mathrm{kr}$.
+
+**Svar:** 5 600 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En aktie ökar i värde med 20 % ett år och minskar med 25 % året efter. Hur många procent har värdet förändrats totalt?`,
+            answer: { value: 10, unit: '%' },
+            solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}20 \\cdot 0{,}75 = 0{,}9 = 90\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 10 %.
+
+**Svar:** En minskning med 10 %`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsgård får 15 % mer pengar till aktiviteter ett år, men året efter minskar budgeten med 20 %. Hur många procent har budgeten förändrats totalt jämfört med från början?`,
+                    answer: { value: 8, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}15 \\cdot 0{,}80 = 0{,}92 = 92\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 8 %.
+
+**Svar:** En minskning med 8 %`,
+                },
+                bygg: {
+                    question: `Priset på konstruktionsvirke stiger med 30 % ett år och sjunker med 10 % året efter. Hur många procent har priset förändrats totalt?`,
+                    answer: { value: 17, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}30 \\cdot 0{,}90 = 1{,}17 = 117\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en ökning med 17 %.
+
+**Svar:** En ökning med 17 %`,
+                },
+                el: {
+                    question: `Elpriset stiger med 50 % i december och sjunker med 40 % i januari. Hur många procent har priset förändrats totalt?`,
+                    answer: { value: 10, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}50 \\cdot 0{,}60 = 0{,}9 = 90\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 10 %.
+
+**Svar:** En minskning med 10 %`,
+                },
+                fordon: {
+                    question: `Priset på en liter diesel stiger med 10 % två månader i rad. Hur många procent har priset förändrats totalt?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}10 \\cdot 1{,}10 = 1{,}21 = 121\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en ökning med 21 %.
+
+**Svar:** En ökning med 21 %`,
+                },
+                frisor: {
+                    question: `En salong höjer priserna med 5 % två år i rad. Hur många procent har priserna höjts totalt?`,
+                    answer: { value: 10.25, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}05 \\cdot 1{,}05 = 1{,}1025 = 110{,}25\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en ökning med 10,25 %.
+
+**Svar:** En ökning med 10,25 %`,
+                },
+                handel: {
+                    question: `En butik sänker priset på en vara med 20 % och sedan med ytterligare 25 % på det nya priset. Hur många procent har priset sänkts totalt?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}80 \\cdot 0{,}75 = 0{,}6 = 60\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 40 %.
+
+**Svar:** En minskning med 40 %`,
+                },
+                hotell: {
+                    question: `Ett hotell har 30 % färre gäster i november än i oktober och 20 % fler i december än i november. Hur många procent har antalet gäster förändrats från oktober till december?`,
+                    answer: { value: 16, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}70 \\cdot 1{,}20 = 0{,}84 = 84\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 16 %.
+
+**Svar:** En minskning med 16 %`,
+                },
+                industri: {
+                    question: `Kassationen på en linje minskar med 10 % två månader i rad. Hur många procent har kassationen minskat totalt?`,
+                    answer: { value: 19, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}90 \\cdot 0{,}90 = 0{,}81 = 81\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 19 %.
+
+**Svar:** En minskning med 19 %`,
+                },
+                natur: {
+                    question: `Mjölkpriset för en bonde sjunker med 30 % och stiger sedan med 40 %. Hur många procent har mjölkpriset förändrats totalt?`,
+                    answer: { value: 2, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}70 \\cdot 1{,}40 = 0{,}98 = 98\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 2 %.
+
+**Svar:** En minskning med 2 %`,
+                },
+                restaurang: {
+                    question: `En restaurang har 20 % fler gäster i maj än i april och 15 % färre i juni än i maj. Hur många procent har antalet gäster förändrats från april till juni?`,
+                    answer: { value: 2, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}20 \\cdot 0{,}85 = 1{,}02 = 102\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en ökning med 2 %.
+
+**Svar:** En ökning med 2 %`,
+                },
+                vvs: {
+                    question: `Ett hus använder 25 % mindre vatten efter en renovering, men när familjen blir större ökar förbrukningen med 20 %. Hur många procent har förbrukningen förändrats totalt?`,
+                    answer: { value: 10, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}75 \\cdot 1{,}20 = 0{,}9 = 90\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 10 %.
+
+**Svar:** En minskning med 10 %`,
+                },
+                vard: {
+                    question: `En patient minskar i vikt med 20 % under en svår sjukdom och ökar sedan med 20 % under rehabiliteringen. Hur många procent har vikten förändrats totalt?`,
+                    answer: { value: 4, unit: '%' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}80 \\cdot 1{,}20 = 0{,}96 = 96\\ \\% $$
+
+Jämfört med de 100 % vi hade från början är det en minskning med 4 %.
+
+**Svar:** En minskning med 4 %`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En tröja kostar 400 kr. Först sänks priset med 25 %, och sedan får man 20 % rabatt på reapriset. Mia säger att tröjan då blir 45 % billigare än från början. Har hon rätt?`,
+            answer: { value: 40, unit: '%' },
+            solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}75 \\cdot 0{,}80 = 0{,}60 = 60\\ \\% $$
+
+Tröjan kostar $0{,}60 \\cdot 400\\ \\mathrm{kr} = 240\\ \\mathrm{kr}$, alltså 40 % mindre än från början. De 20 % räknas på reapriset 300 kr, inte på 400 kr.
+
+**Svar:** Nej, tröjan blir 40 % billigare, inte 45 %.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En hyra är 7 500 kr i månaden och höjs med 3 % varje år. Vad är hyran efter fyra år? Avrunda till hela kronor.`,
+            answer: { value: 8441, unit: 'kr' },
+            solution: `Samma förändringsfaktor, 1,03, 4 gånger:
+
+$$ 1{,}03^{4} \\cdot 7\\,500\\ \\mathrm{kr} \\approx 8\\,441\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 8 441 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsledare tjänar 28 000 kr i månaden. Lönen höjs med 3 % varje år. Vad är lönen efter tre år? Avrunda till hela kronor.`,
+                    answer: { value: 30596, unit: 'kr' },
+                    solution: `Samma förändringsfaktor, 1,03, 3 gånger:
+
+$$ 1{,}03^{3} \\cdot 28\\,000\\ \\mathrm{kr} \\approx 30\\,596\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 30 596 kr`,
+                },
+                bygg: {
+                    question: `En säck cement kostar 45 kr. Priset stiger med 6 % varje år. Vad kostar säcken efter fem år? Avrunda till hela kronor.`,
+                    answer: { value: 60, unit: 'kr' },
+                    solution: `Samma förändringsfaktor, 1,06, 5 gånger:
+
+$$ 1{,}06^{5} \\cdot 45\\ \\mathrm{kr} \\approx 60\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 60 kr`,
+                },
+                el: {
+                    question: `En butik använder 1 600 kWh el i månaden för belysningen. Varje år byts en del av lamporna till LED, så att förbrukningen minskar med 15 % per år. Hur stor är förbrukningen efter tre år? Avrunda till hela kWh.`,
+                    answer: { value: 983, unit: 'kWh' },
+                    solution: `Samma förändringsfaktor, 0,85, 3 gånger:
+
+$$ 0{,}85^{3} \\cdot 1\\,600\\ \\mathrm{kWh} \\approx 983\\ \\mathrm{kWh} $$
+
+**Svar:** Cirka 983 kWh`,
+                },
+                fordon: {
+                    question: `En ny bil kostar 320 000 kr. Värdet minskar med 12 % varje år. Vad är bilen värd efter fyra år? Avrunda till hela tusental kronor.`,
+                    answer: { value: 192000, unit: 'kr' },
+                    solution: `Samma förändringsfaktor, 0,88, 4 gånger:
+
+$$ 0{,}88^{4} \\cdot 320\\,000\\ \\mathrm{kr} \\approx 192\\,000\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 192 000 kr`,
+                },
+                frisor: {
+                    question: `En klippning kostar 550 kr. Priset höjs med 4 % varje år. Vad kostar klippningen efter fem år? Avrunda till hela kronor.`,
+                    answer: { value: 669, unit: 'kr' },
+                    solution: `Samma förändringsfaktor, 1,04, 5 gånger:
+
+$$ 1{,}04^{5} \\cdot 550\\ \\mathrm{kr} \\approx 669\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 669 kr`,
+                },
+                handel: {
+                    question: `En surfplatta kostar 2 400 kr. Butiken sänker priset med 10 % varje månad tills den är såld. Vad kostar surfplattan efter tre sänkningar? Avrunda till hela kronor.`,
+                    answer: { value: 1750, unit: 'kr' },
+                    solution: `Samma förändringsfaktor, 0,90, 3 gånger:
+
+$$ 0{,}90^{3} \\cdot 2\\,400\\ \\mathrm{kr} \\approx 1\\,750\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 1 750 kr`,
+                },
+                hotell: {
+                    question: `En campingplats har 12 000 gäster per år, och antalet ökar med 8 % varje år. Hur många gäster har campingen om tre år? Avrunda till hela hundratal.`,
+                    answer: { value: 15100, unit: 'gäster' },
+                    solution: `Samma förändringsfaktor, 1,08, 3 gånger:
+
+$$ 1{,}08^{3} \\cdot 12\\,000\\ \\text{gäster} \\approx 15\\,100\\ \\text{gäster} $$
+
+**Svar:** Cirka 15 100 gäster`,
+                },
+                industri: {
+                    question: `En linje kasserar 800 detaljer per månad. Ett förbättringsarbete minskar kassationen med 20 % varje månad. Hur många detaljer kasseras efter tre månader? Avrunda till hela detaljer.`,
+                    answer: { value: 410, unit: 'detaljer' },
+                    solution: `Samma förändringsfaktor, 0,80, 3 gånger:
+
+$$ 0{,}80^{3} \\cdot 800\\ \\text{detaljer} \\approx 410\\ \\text{detaljer} $$
+
+**Svar:** Cirka 410 detaljer`,
+                },
+                natur: {
+                    question: `En skog har 5 000 m³ virke, och virket växer med 3 % per år. Hur mycket virke finns om tio år om ingenting avverkas? Avrunda till hela hundratal m³.`,
+                    answer: { value: 6700, unit: 'm³' },
+                    solution: `Samma förändringsfaktor, 1,03, 10 gånger:
+
+$$ 1{,}03^{10} \\cdot 5\\,000\\ \\mathrm{m^3} \\approx 6\\,700\\ \\mathrm{m^3} $$
+
+**Svar:** Cirka 6 700 m³`,
+                },
+                restaurang: {
+                    question: `En sallad kostar 42 kr i råvaror. Råvarupriserna stiger med 5 % varje år. Vad kostar råvarorna efter fyra år? Avrunda till hela kronor.`,
+                    answer: { value: 51, unit: 'kr' },
+                    solution: `Samma förändringsfaktor, 1,05, 4 gånger:
+
+$$ 1{,}05^{4} \\cdot 42\\ \\mathrm{kr} \\approx 51\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 51 kr`,
+                },
+                vvs: {
+                    question: `Ett hus behöver 18 000 kWh värme per år. Varje år tilläggsisoleras en del av huset, så att värmebehovet minskar med 4 % per år. Hur mycket värme behöver huset efter fem år? Avrunda till hela hundratal kWh.`,
+                    answer: { value: 14700, unit: 'kWh' },
+                    solution: `Samma förändringsfaktor, 0,96, 5 gånger:
+
+$$ 0{,}96^{5} \\cdot 18\\,000\\ \\mathrm{kWh} \\approx 14\\,700\\ \\mathrm{kWh} $$
+
+**Svar:** Cirka 14 700 kWh`,
+                },
+                vard: {
+                    question: `Halten av ett läkemedel i kroppen halveras varje dygn, alltså minskar den med 50 % per dygn. En patient har 400 mg i kroppen. Hur mycket finns kvar efter tre dygn?`,
+                    answer: { value: 50, unit: 'mg' },
+                    solution: `Samma förändringsfaktor, 0,50, 3 gånger:
+
+$$ 0{,}50^{3} \\cdot 400\\ \\mathrm{mg} = 50\\ \\mathrm{mg} $$
+
+**Svar:** 50 mg`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Efter två höjningar, först med 10 % och sedan med 5 %, kostar en vara 924 kr. Vad kostade varan före höjningarna?`,
+            answer: { value: 800, unit: 'kr' },
+            solution: `Den totala förändringsfaktorn är $1{,}10 \\cdot 1{,}05 = 1{,}155$. Vi delar det nya priset med den:
+
+$$ \\dfrac{924\\ \\mathrm{kr}}{1{,}155} = 800\\ \\mathrm{kr} $$
+
+**Svar:** 800 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett pris har sänkts med 50 %. Med hur många procent måste det nya priset höjas för att bli lika stort som från början?`,
+            answer: { value: 100, unit: '%' },
+            solution: `Det nya priset är hälften av det gamla. För att komma tillbaka måste det fördubblas, alltså multipliceras med 2:
+
+$$ 2 = 200\\ \\% $$
+
+$200\\ \\% - 100\\ \\% = 100\\ \\%$.
+
+**Svar:** Med 100 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kaffemaskin kostar 1 600 kr utan moms. Butiken lägger på 25 % moms och ger sedan 10 % rabatt på priset med moms. Vad betalar kunden?`,
+            answer: { value: 1800, unit: 'kr' },
+            solution: `Momsen har förändringsfaktorn 1,25 och rabatten 0,90:
+
+$$ 1{,}25 \\cdot 0{,}90 \\cdot 1\\,600\\ \\mathrm{kr} = 1\\,800\\ \\mathrm{kr} $$
+
+**Svar:** 1 800 kr`,
+        },
+        // ── Nivå 3 (Avancerad) ──────────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett pris sänks med 15 % och höjs sedan med 8 %. Nu är priset 918 kr. Vad var priset från början?`,
+            answer: { value: 1000, unit: 'kr' },
+            solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}85 \\cdot 1{,}08 = 0{,}918 $$
+
+Det ursprungliga värdet gånger 0,918 är 918 kr, så vi delar med 0,918:
+
+$$ \\dfrac{918\\ \\mathrm{kr}}{0{,}918} = 1\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 1 000 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Avgiften för ett sommarläger har höjts två år i rad, först med 10 % och sedan med 5 %. Nu är avgiften 1 386 kr. Vad var avgiften från början?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}10 \\cdot 1{,}05 = 1{,}155 $$
+
+Det ursprungliga värdet gånger 1,155 är 1 386 kr, så vi delar med 1,155:
+
+$$ \\dfrac{1\\,386\\ \\mathrm{kr}}{1{,}155} = 1\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 1 200 kr`,
+                },
+                bygg: {
+                    question: `Priset på ett parti takpannor höjdes med 25 % och sänktes sedan med 8 %. Nu kostar partiet 10 350 kr. Vad kostade det från början?`,
+                    answer: { value: 9000, unit: 'kr' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}25 \\cdot 0{,}92 = 1{,}15 $$
+
+Det ursprungliga värdet gånger 1,15 är 10 350 kr, så vi delar med 1,15:
+
+$$ \\dfrac{10\\,350\\ \\mathrm{kr}}{1{,}15} = 9\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 9 000 kr`,
+                },
+                el: {
+                    question: `Priset på en växelriktare höjdes med 40 % och sänktes sedan med 5 %. Nu kostar den 6 650 kr. Vad kostade den från början?`,
+                    answer: { value: 5000, unit: 'kr' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}40 \\cdot 0{,}95 = 1{,}33 $$
+
+Det ursprungliga värdet gånger 1,33 är 6 650 kr, så vi delar med 1,33:
+
+$$ \\dfrac{6\\,650\\ \\mathrm{kr}}{1{,}33} = 5\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 5 000 kr`,
+                },
+                fordon: {
+                    question: `En bil har tappat 15 % i värde det första året och 10 % det andra året. Nu är den värd 153 000 kr. Vad var bilen värd som ny?`,
+                    answer: { value: 200000, unit: 'kr' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}85 \\cdot 0{,}90 = 0{,}765 $$
+
+Det ursprungliga värdet gånger 0,765 är 153 000 kr, så vi delar med 0,765:
+
+$$ \\dfrac{153\\,000\\ \\mathrm{kr}}{0{,}765} = 200\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 200 000 kr`,
+                },
+                frisor: {
+                    question: `En salong höjde priset på en färgning med 4 % och sedan med 5 %. Nu kostar färgningen 1 092 kr. Vad kostade färgningen från början?`,
+                    answer: { value: 1000, unit: 'kr' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}04 \\cdot 1{,}05 = 1{,}092 $$
+
+Det ursprungliga värdet gånger 1,092 är 1 092 kr, så vi delar med 1,092:
+
+$$ \\dfrac{1\\,092\\ \\mathrm{kr}}{1{,}092} = 1\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 1 000 kr`,
+                },
+                handel: {
+                    question: `En kavaj kostar 672 kr efter två sänkningar, först 30 % och sedan 20 % på reapriset. Vad var det ordinarie priset?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}70 \\cdot 0{,}80 = 0{,}56 $$
+
+Det ursprungliga värdet gånger 0,56 är 672 kr, så vi delar med 0,56:
+
+$$ \\dfrac{672\\ \\mathrm{kr}}{0{,}56} = 1\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 1 200 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell höjde priset med 30 % inför sommaren och gav sedan 12,5 % rabatt. Nu kostar en natt 1 365 kr. Vad kostade natten från början?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}30 \\cdot 0{,}875 = 1{,}1375 $$
+
+Det ursprungliga värdet gånger 1,1375 är 1 365 kr, så vi delar med 1,1375:
+
+$$ \\dfrac{1\\,365\\ \\mathrm{kr}}{1{,}1375} = 1\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 1 200 kr`,
+                },
+                industri: {
+                    question: `En linje ökade takten med 20 % och fick sedan sänka den med 15 % på grund av materialbrist. Nu tillverkas 2 754 detaljer per dag. Hur många tillverkades från början?`,
+                    answer: { value: 2700, unit: 'detaljer' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}20 \\cdot 0{,}85 = 1{,}02 $$
+
+Det ursprungliga värdet gånger 1,02 är 2 754 detaljer, så vi delar med 1,02:
+
+$$ \\dfrac{2\\,754\\ \\text{detaljer}}{1{,}02} = 2\\,700\\ \\text{detaljer} $$
+
+**Svar:** 2 700 detaljer`,
+                },
+                natur: {
+                    question: `En skog växte med 4 % under ett år och gallrades sedan, så att 25 % av virket försvann. Nu finns 3 120 m³ virke. Hur mycket virke fanns från början?`,
+                    answer: { value: 4000, unit: 'm³' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}04 \\cdot 0{,}75 = 0{,}78 $$
+
+Det ursprungliga värdet gånger 0,78 är 3 120 m³, så vi delar med 0,78:
+
+$$ \\dfrac{3\\,120\\ \\mathrm{m^3}}{0{,}78} = 4\\,000\\ \\mathrm{m^3} $$
+
+**Svar:** 4 000 m³`,
+                },
+                restaurang: {
+                    question: `Ett lunchpris höjdes med 10 % och sänktes sedan med 10 %. Nu är priset 99 kr. Vad var priset från början?`,
+                    answer: { value: 100, unit: 'kr' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}10 \\cdot 0{,}90 = 0{,}99 $$
+
+Det ursprungliga värdet gånger 0,99 är 99 kr, så vi delar med 0,99:
+
+$$ \\dfrac{99\\ \\mathrm{kr}}{0{,}99} = 100\\ \\mathrm{kr} $$
+
+**Svar:** 100 kr`,
+                },
+                vvs: {
+                    question: `Efter en tilläggsisolering minskade ett hus energiförbrukning med 10 %, och efter installation av värmepump med ytterligare 40 %. Nu köper huset 10 800 kWh per år. Hur mycket köpte det från början?`,
+                    answer: { value: 20000, unit: 'kWh' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}90 \\cdot 0{,}60 = 0{,}54 $$
+
+Det ursprungliga värdet gånger 0,54 är 10 800 kWh, så vi delar med 0,54:
+
+$$ \\dfrac{10\\,800\\ \\mathrm{kWh}}{0{,}54} = 20\\,000\\ \\mathrm{kWh} $$
+
+**Svar:** 20 000 kWh`,
+                },
+                vard: {
+                    question: `En dos sänktes först med 25 % och sedan med ytterligare 50 %. Nu är dosen 15 mg. Hur stor var dosen från början?`,
+                    answer: { value: 40, unit: 'mg' },
+                    solution: `Den totala förändringsfaktorn är
+
+$$ 0{,}75 \\cdot 0{,}50 = 0{,}375 $$
+
+Det ursprungliga värdet gånger 0,375 är 15 mg, så vi delar med 0,375:
+
+$$ \\dfrac{15\\ \\mathrm{mg}}{0{,}375} = 40\\ \\mathrm{mg} $$
+
+**Svar:** 40 mg`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett pris sänks med 20 %. Med hur många procent måste det nya priset höjas för att bli 10 % högre än det ursprungliga priset?`,
+            answer: { value: 37.5, unit: '%' },
+            solution: `Det nya priset är 0,80 gånger det ursprungliga, och målet är 1,10 gånger det ursprungliga. Höjningen ska alltså ha förändringsfaktorn
+
+$$ \\dfrac{1{,}10}{0{,}80} = 1{,}375 = 137{,}5\\ \\% $$
+
+$137{,}5\\ \\% - 100\\ \\% = 37{,}5\\ \\%$.
+
+**Svar:** Med 37,5 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Värdet på en aktie ökar med 100 % och minskar sedan med 50 %. Elias tror att aktien har ökat med 50 % totalt. Förklara om han har rätt.`,
+            solution: `En ökning med 100 % har förändringsfaktorn 2, och en minskning med 50 % har förändringsfaktorn 0,5. Den totala förändringsfaktorn är
+
+$$ 2 \\cdot 0{,}5 = 1 $$
+
+Aktien är alltså värd lika mycket som från början. Minskningen räknas på det fördubblade värdet, så den tar bort lika mycket som ökningen lade till.
+
+**Svar:** Nej, aktien är värd lika mycket som från början.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett pris höjdes med lika många procent två år i rad. Totalt höjdes priset med 21 %. Hur många procent höjdes priset varje år?`,
+            answer: { value: 10, unit: '%' },
+            solution: `Med förändringsfaktorn $x$ varje år är den totala förändringsfaktorn $x \\cdot x = x^2$, och den ska vara 1,21:
+
+$$ x^2 = 1{,}21 $$
+
+$$ x = \\sqrt{1{,}21} = 1{,}1 $$
+
+1,1 = 110 %, alltså en höjning med 10 % per år. Kontroll: $1{,}1 \\cdot 1{,}1 = 1{,}21$.
+
+**Svar:** Med 10 % per år`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Två butiker säljer samma jacka för samma pris. Butik A ger 30 % rabatt. Butik B sänker först priset med 20 % och ger sedan 10 % rabatt på det nya priset. I vilken butik blir jackan billigast? Motivera.`,
+            solution: `Butik A har förändringsfaktorn 0,70. Butik B har den totala förändringsfaktorn
+
+$$ 0{,}80 \\cdot 0{,}90 = 0{,}72 $$
+
+Jackan kostar alltså 70 % av ordinarie pris i butik A och 72 % i butik B. De 10 % i butik B räknas på ett lägre pris och blir därför färre kronor.
+
+**Svar:** Jackan blir billigast i butik A.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett sparande ökar med 7 % varje år. Efter hur många hela år har sparandet fördubblats?`,
+            answer: { value: 11, unit: 'år' },
+            solution: `Sparandet har fördubblats när den totala förändringsfaktorn $1{,}07^n$ är minst 2. Pröva:
+
+$$ 1{,}07^{10} \\approx 1{,}97 \\qquad 1{,}07^{11} \\approx 2{,}10 $$
+
+Efter 10 år är faktorn mindre än 2 och efter 11 år större.
+
+**Svar:** Efter 11 år`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Talet $x$ är 25 % större än 40. Samtidigt är $x$ 20 % mindre än talet $y$. Bestäm $y$.`,
+            answer: { value: 62.5 },
+            solution: `$x$ är 25 % större än 40:
+
+$$ x = 1{,}25 \\cdot 40 = 50 $$
+
+$x$ är 20 % mindre än $y$, alltså $0{,}80 \\cdot y = 50$. Vi delar med 0,80:
+
+$$ y = \\dfrac{50}{0{,}80} = 62{,}5 $$
+
+**Svar:** $y = 62{,}5$`,
+        },
+    ],
+    'ma1a-4.6': [
+        // ── Nivå 1 (Grund) ──────────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket indextal har basåret alltid?`,
+            choices: [
+                `0`,
+                `1`,
+                `100`,
+                `1980`,
+            ],
+            correct: 2,
+            solution: `Indextalet räknas som värdet delat med basårets värde, gånger 100. För basåret är kvoten 1, och $1 \\cdot 100 = 100$.
+
+**Svar:** 100`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En biobiljett kostade 100 kr år 2015 och 140 kr år 2025. Beräkna ett prisindex för år 2025 med år 2015 som basår.`,
+            answer: { value: 140 },
+            solution: `$$ \\text{index} = \\dfrac{140\\ \\mathrm{kr}}{100\\ \\mathrm{kr}} \\cdot 100 = 140 $$
+
+**Svar:** 140`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En säck sand till förskolans sandlåda kostade 50 kr år 2018 och 65 kr år 2025. Beräkna ett prisindex för år 2025 med år 2018 som basår.`,
+                    answer: { value: 130 },
+                    solution: `$$ \\text{index} = \\dfrac{65\\ \\mathrm{kr}}{50\\ \\mathrm{kr}} \\cdot 100 = 130 $$
+
+**Svar:** 130`,
+                },
+                bygg: {
+                    question: `En meter regel kostade 20 kr år 2019 och 31 kr år 2022. Beräkna ett prisindex för år 2022 med år 2019 som basår.`,
+                    answer: { value: 155 },
+                    solution: `$$ \\text{index} = \\dfrac{31\\ \\mathrm{kr}}{20\\ \\mathrm{kr}} \\cdot 100 = 155 $$
+
+**Svar:** 155`,
+                },
+                el: {
+                    question: `En rulle kabel kostade 1 600 kr år 2020 och 2 400 kr år 2024. Beräkna ett prisindex för år 2024 med år 2020 som basår.`,
+                    answer: { value: 150 },
+                    solution: `$$ \\text{index} = \\dfrac{2\\,400\\ \\mathrm{kr}}{1\\,600\\ \\mathrm{kr}} \\cdot 100 = 150 $$
+
+**Svar:** 150`,
+                },
+                fordon: {
+                    question: `Ett däckskifte kostade 400 kr år 2018 och 520 kr år 2025. Beräkna ett prisindex för år 2025 med år 2018 som basår.`,
+                    answer: { value: 130 },
+                    solution: `$$ \\text{index} = \\dfrac{520\\ \\mathrm{kr}}{400\\ \\mathrm{kr}} \\cdot 100 = 130 $$
+
+**Svar:** 130`,
+                },
+                frisor: {
+                    question: `En färgning kostade 1 200 kr år 2017 och 1 500 kr år 2025. Beräkna ett prisindex för år 2025 med år 2017 som basår.`,
+                    answer: { value: 125 },
+                    solution: `$$ \\text{index} = \\dfrac{1\\,500\\ \\mathrm{kr}}{1\\,200\\ \\mathrm{kr}} \\cdot 100 = 125 $$
+
+**Svar:** 125`,
+                },
+                handel: {
+                    question: `Ett paket kaffe kostade 40 kr år 2020 och 70 kr år 2025. Beräkna ett prisindex för år 2025 med år 2020 som basår.`,
+                    answer: { value: 175 },
+                    solution: `$$ \\text{index} = \\dfrac{70\\ \\mathrm{kr}}{40\\ \\mathrm{kr}} \\cdot 100 = 175 $$
+
+**Svar:** 175`,
+                },
+                hotell: {
+                    question: `En hotellfrukost kostade 120 kr år 2019 och 165 kr år 2025. Beräkna ett prisindex för år 2025 med år 2019 som basår.`,
+                    answer: { value: 137.5 },
+                    solution: `$$ \\text{index} = \\dfrac{165\\ \\mathrm{kr}}{120\\ \\mathrm{kr}} \\cdot 100 = 137{,}5 $$
+
+**Svar:** 137,5`,
+                },
+                industri: {
+                    question: `Ett kilo aluminium kostade 20 kr år 2020 och 29 kr år 2022. Beräkna ett prisindex för år 2022 med år 2020 som basår.`,
+                    answer: { value: 145 },
+                    solution: `$$ \\text{index} = \\dfrac{29\\ \\mathrm{kr}}{20\\ \\mathrm{kr}} \\cdot 100 = 145 $$
+
+**Svar:** 145`,
+                },
+                natur: {
+                    question: `Ett ton foderkorn kostade 1 600 kr år 2020 och 2 800 kr år 2022. Beräkna ett prisindex för år 2022 med år 2020 som basår.`,
+                    answer: { value: 175 },
+                    solution: `$$ \\text{index} = \\dfrac{2\\,800\\ \\mathrm{kr}}{1\\,600\\ \\mathrm{kr}} \\cdot 100 = 175 $$
+
+**Svar:** 175`,
+                },
+                restaurang: {
+                    question: `Ett kilo smör kostade 80 kr år 2020 och 116 kr år 2024. Beräkna ett prisindex för år 2024 med år 2020 som basår.`,
+                    answer: { value: 145 },
+                    solution: `$$ \\text{index} = \\dfrac{116\\ \\mathrm{kr}}{80\\ \\mathrm{kr}} \\cdot 100 = 145 $$
+
+**Svar:** 145`,
+                },
+                vvs: {
+                    question: `En varmvattenberedare kostade 8 000 kr år 2020 och 10 800 kr år 2024. Beräkna ett prisindex för år 2024 med år 2020 som basår.`,
+                    answer: { value: 135 },
+                    solution: `$$ \\text{index} = \\dfrac{10\\,800\\ \\mathrm{kr}}{8\\,000\\ \\mathrm{kr}} \\cdot 100 = 135 $$
+
+**Svar:** 135`,
+                },
+                vard: {
+                    question: `En förpackning munskydd kostade 50 kr år 2019 och 90 kr år 2021. Beräkna ett prisindex för år 2021 med år 2019 som basår.`,
+                    answer: { value: 180 },
+                    solution: `$$ \\text{index} = \\dfrac{90\\ \\mathrm{kr}}{50\\ \\mathrm{kr}} \\cdot 100 = 180 $$
+
+**Svar:** 180`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett prisindex är 135. Hur många procent har priset ökat sedan basåret?`,
+            answer: { value: 35, unit: '%' },
+            solution: `Index 135 betyder att priset är 135 % av basårets pris. $135\\ \\% - 100\\ \\% = 35\\ \\%$.
+
+**Svar:** 35 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En pizza kostade 70 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+            answer: { value: 96, unit: 'kr' },
+            solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 70\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 96\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 96 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett årskort på badhuset för ett barn kostade 600 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 821, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 600\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 821\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 821 kr`,
+                },
+                bygg: {
+                    question: `En skruvdragare kostade 1 500 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 2052, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 1\\,500\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 2\\,052\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 2 052 kr`,
+                },
+                el: {
+                    question: `En timme för en elektriker kostade 450 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 616, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 450\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 616\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 616 kr`,
+                },
+                fordon: {
+                    question: `Ett oljebyte kostade 800 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 1094, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 800\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 1\\,094\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 1 094 kr`,
+                },
+                frisor: {
+                    question: `En klippning kostade 300 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 410, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 300\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 410\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 410 kr`,
+                },
+                handel: {
+                    question: `Ett par jeans kostade 700 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 958, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 700\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 958\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 958 kr`,
+                },
+                hotell: {
+                    question: `En natt på ett vandrarhem kostade 250 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 342, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 250\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 342\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 342 kr`,
+                },
+                industri: {
+                    question: `En timme för en CNC-operatör kostade företaget 380 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 520, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 380\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 520\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 520 kr`,
+                },
+                natur: {
+                    question: `En bonde fick 30 kr per kilo nötkött år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 41, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 30\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 41\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 41 kr`,
+                },
+                restaurang: {
+                    question: `En dagens lunch kostade 75 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 103, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 75\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 103\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 103 kr`,
+                },
+                vvs: {
+                    question: `En ny köksblandare kostade 1 200 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 1642, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 1\\,200\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 1\\,642\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 1 642 kr`,
+                },
+                vard: {
+                    question: `Ett par arbetsskor för vården kostade 500 kr år 2010. Vad motsvarar det i 2024 års penningvärde? KPI var 303,46 år 2010 och 415,15 år 2024. Avrunda till hela kronor.`,
+                    answer: { value: 684, unit: 'kr' },
+                    solution: `Förändringsfaktorn för priserna är KPI år 2024 delat med KPI år 2010:
+
+$$ 500\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{303{,}46} \\approx 684\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 684 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `KPI var 100 år 1980 och ungefär 415 år 2024. Ungefär hur många gånger dyrare var det att leva år 2024 än år 1980?`,
+            choices: [
+                `Ungefär 415 gånger`,
+                `Ungefär 4 gånger`,
+                `Ungefär 3 gånger`,
+                `Ungefär 41 gånger`,
+            ],
+            correct: 1,
+            solution: `$\\dfrac{415}{100} = 4{,}15$, alltså ungefär fyra gånger. Det som kostade 100 kr år 1980 kostade i genomsnitt cirka 415 kr år 2024.
+
+**Svar:** Alternativ B`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett prisindex för en vara är 85. Hur har priset förändrats sedan basåret?`,
+            answer: { value: 15, unit: '%' },
+            solution: `Index 85 betyder att priset är 85 % av basårets pris. $100\\ \\% - 85\\ \\% = 15\\ \\%$.
+
+**Svar:** Priset har minskat med 15 %.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En vara kostade 40 kr basåret. Nu är prisindex för varan 145. Vad kostar varan nu?`,
+            answer: { value: 58, unit: 'kr' },
+            solution: `Index 145 betyder att priset är 145 % av basårets pris:
+
+$$ 1{,}45 \\cdot 40\\ \\mathrm{kr} = 58\\ \\mathrm{kr} $$
+
+**Svar:** 58 kr`,
+        },
+        // ── Nivå 2 (Mellan) ─────────────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `KPI var 343,19 år 2021 och 371,91 år 2022. Hur många procent steg priserna under 2022? Avrunda till en decimal.`,
+            answer: { value: 8.4, unit: '%' },
+            solution: `$$ \\dfrac{371{,}91}{343{,}19} \\approx 1{,}084 = 108{,}4\\ \\% $$
+
+$108{,}4\\ \\% - 100\\ \\% = 8{,}4\\ \\%$.
+
+**Svar:** Cirka 8,4 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En lagerarbetare tjänade 30 000 kr i månaden år 2020 och 36 000 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+            solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 30\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 37\\,076\\ \\mathrm{kr} $$
+
+Lönen var 36 000 kr, alltså mindre än 37 076 kr.
+
+**Svar:** Lönen har ökat mindre än priserna, så reallönen har minskat.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En barnskötare tjänade 25 000 kr i månaden år 2020 och 31 500 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 25\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 30\\,896\\ \\mathrm{kr} $$
+
+Lönen var 31 500 kr, alltså mer än 30 896 kr.
+
+**Svar:** Lönen har ökat mer än priserna, så reallönen har ökat.`,
+                },
+                bygg: {
+                    question: `En snickare tjänade 33 000 kr i månaden år 2020 och 40 000 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 33\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 40\\,783\\ \\mathrm{kr} $$
+
+Lönen var 40 000 kr, alltså mindre än 40 783 kr.
+
+**Svar:** Lönen har ökat mindre än priserna, så reallönen har minskat.`,
+                },
+                el: {
+                    question: `En elektriker tjänade 35 000 kr i månaden år 2020 och 44 000 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 35\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 43\\,255\\ \\mathrm{kr} $$
+
+Lönen var 44 000 kr, alltså mer än 43 255 kr.
+
+**Svar:** Lönen har ökat mer än priserna, så reallönen har ökat.`,
+                },
+                fordon: {
+                    question: `En fordonsmekaniker tjänade 31 000 kr i månaden år 2020 och 37 500 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 31\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 38\\,312\\ \\mathrm{kr} $$
+
+Lönen var 37 500 kr, alltså mindre än 38 312 kr.
+
+**Svar:** Lönen har ökat mindre än priserna, så reallönen har minskat.`,
+                },
+                frisor: {
+                    question: `En frisör tjänade 26 000 kr i månaden år 2020 och 32 500 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 26\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 32\\,132\\ \\mathrm{kr} $$
+
+Lönen var 32 500 kr, alltså mer än 32 132 kr.
+
+**Svar:** Lönen har ökat mer än priserna, så reallönen har ökat.`,
+                },
+                handel: {
+                    question: `En butikssäljare tjänade 27 000 kr i månaden år 2020 och 33 000 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 27\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 33\\,368\\ \\mathrm{kr} $$
+
+Lönen var 33 000 kr, alltså mindre än 33 368 kr.
+
+**Svar:** Lönen har ökat mindre än priserna, så reallönen har minskat.`,
+                },
+                hotell: {
+                    question: `En receptionist tjänade 27 500 kr i månaden år 2020 och 34 500 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 27\\,500\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 33\\,986\\ \\mathrm{kr} $$
+
+Lönen var 34 500 kr, alltså mer än 33 986 kr.
+
+**Svar:** Lönen har ökat mer än priserna, så reallönen har ökat.`,
+                },
+                industri: {
+                    question: `En CNC-operatör tjänade 32 000 kr i månaden år 2020 och 38 500 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 32\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 39\\,548\\ \\mathrm{kr} $$
+
+Lönen var 38 500 kr, alltså mindre än 39 548 kr.
+
+**Svar:** Lönen har ökat mindre än priserna, så reallönen har minskat.`,
+                },
+                natur: {
+                    question: `En djurskötare tjänade 28 000 kr i månaden år 2020 och 35 000 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 28\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 34\\,604\\ \\mathrm{kr} $$
+
+Lönen var 35 000 kr, alltså mer än 34 604 kr.
+
+**Svar:** Lönen har ökat mer än priserna, så reallönen har ökat.`,
+                },
+                restaurang: {
+                    question: `En kock tjänade 28 500 kr i månaden år 2020 och 34 800 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 28\\,500\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 35\\,222\\ \\mathrm{kr} $$
+
+Lönen var 34 800 kr, alltså mindre än 35 222 kr.
+
+**Svar:** Lönen har ökat mindre än priserna, så reallönen har minskat.`,
+                },
+                vvs: {
+                    question: `En VVS-montör tjänade 34 000 kr i månaden år 2020 och 42 500 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 34\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 42\\,019\\ \\mathrm{kr} $$
+
+Lönen var 42 500 kr, alltså mer än 42 019 kr.
+
+**Svar:** Lönen har ökat mer än priserna, så reallönen har ökat.`,
+                },
+                vard: {
+                    question: `En undersköterska tjänade 29 000 kr i månaden år 2020 och 36 300 kr år 2024. KPI var 335,92 år 2020 och 415,15 år 2024. Har lönen ökat mer eller mindre än priserna? Motivera med en beräkning.`,
+                    solution: `För att räcka till lika mycket som år 2020 skulle lönen år 2024 ha behövt vara
+
+$$ 29\\,000\\ \\mathrm{kr} \\cdot \\dfrac{415{,}15}{335{,}92} \\approx 35\\,840\\ \\mathrm{kr} $$
+
+Lönen var 36 300 kr, alltså mer än 35 840 kr.
+
+**Svar:** Lönen har ökat mer än priserna, så reallönen har ökat.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En vara kostade 50 kr år 2020, 56 kr år 2022 och 64 kr år 2024. Beräkna prisindex för år 2022 och år 2024 med år 2020 som basår.`,
+            answer: { value: 128 },
+            delsvar: [
+                { del: '2022', value: 112 },
+                { del: '2024', value: 128 },
+            ],
+            solution: `År 2022:
+
+$$ \\dfrac{56\\ \\mathrm{kr}}{50\\ \\mathrm{kr}} \\cdot 100 = 112 $$
+
+År 2024:
+
+$$ \\dfrac{64\\ \\mathrm{kr}}{50\\ \\mathrm{kr}} \\cdot 100 = 128 $$
+
+**Svar:** 112 år 2022 och 128 år 2024`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Med år 2020 som basår var prisindex för en glass 125 år 2025. Då kostade glassen 35 kr. Vad kostade glassen år 2020?`,
+            answer: { value: 28, unit: 'kr' },
+            solution: `Index 125 betyder att priset år 2025 är 125 % av priset år 2020. Priset år 2020 gånger 1,25 är 35 kr, så vi delar med 1,25:
+
+$$ \\dfrac{35\\ \\mathrm{kr}}{1{,}25} = 28\\ \\mathrm{kr} $$
+
+**Svar:** 28 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Med år 2018 som basår var prisindex för ett paket med barnböcker 120 år 2025. Då kostade paketet 300 kr. Vad kostade paketet år 2018?`,
+                    answer: { value: 250, unit: 'kr' },
+                    solution: `Index 120 betyder att priset år 2025 är 120 % av priset år 2018. Priset år 2018 gånger 1,20 är 300 kr, så vi delar med 1,20:
+
+$$ \\dfrac{300\\ \\mathrm{kr}}{1{,}20} = 250\\ \\mathrm{kr} $$
+
+**Svar:** 250 kr`,
+                },
+                bygg: {
+                    question: `Med år 2020 som basår var prisindex för en bal isolering 140 år 2023. Då kostade balen 420 kr. Vad kostade balen år 2020?`,
+                    answer: { value: 300, unit: 'kr' },
+                    solution: `Index 140 betyder att priset år 2023 är 140 % av priset år 2020. Priset år 2020 gånger 1,40 är 420 kr, så vi delar med 1,40:
+
+$$ \\dfrac{420\\ \\mathrm{kr}}{1{,}40} = 300\\ \\mathrm{kr} $$
+
+**Svar:** 300 kr`,
+                },
+                el: {
+                    question: `Med år 2019 som basår var prisindex för en LED-armatur 80 år 2024. Då kostade armaturen 360 kr. Vad kostade armaturen år 2019?`,
+                    answer: { value: 450, unit: 'kr' },
+                    solution: `Index 80 betyder att priset år 2024 är 80 % av priset år 2019. Priset år 2019 gånger 0,80 är 360 kr, så vi delar med 0,80:
+
+$$ \\dfrac{360\\ \\mathrm{kr}}{0{,}80} = 450\\ \\mathrm{kr} $$
+
+**Svar:** 450 kr`,
+                },
+                fordon: {
+                    question: `Med år 2020 som basår var prisindex för en liter diesel 150 år 2022. Då kostade dieseln 24 kr. Vad kostade dieseln år 2020?`,
+                    answer: { value: 16, unit: 'kr' },
+                    solution: `Index 150 betyder att priset år 2022 är 150 % av priset år 2020. Priset år 2020 gånger 1,50 är 24 kr, så vi delar med 1,50:
+
+$$ \\dfrac{24\\ \\mathrm{kr}}{1{,}50} = 16\\ \\mathrm{kr} $$
+
+**Svar:** 16 kr`,
+                },
+                frisor: {
+                    question: `Med år 2018 som basår var prisindex för en klippning 125 år 2025. Då kostade klippningen 500 kr. Vad kostade klippningen år 2018?`,
+                    answer: { value: 400, unit: 'kr' },
+                    solution: `Index 125 betyder att priset år 2025 är 125 % av priset år 2018. Priset år 2018 gånger 1,25 är 500 kr, så vi delar med 1,25:
+
+$$ \\dfrac{500\\ \\mathrm{kr}}{1{,}25} = 400\\ \\mathrm{kr} $$
+
+**Svar:** 400 kr`,
+                },
+                handel: {
+                    question: `Med år 2020 som basår var prisindex för ett kilo kaffe 175 år 2025. Då kostade kaffet 140 kr. Vad kostade kaffet år 2020?`,
+                    answer: { value: 80, unit: 'kr' },
+                    solution: `Index 175 betyder att priset år 2025 är 175 % av priset år 2020. Priset år 2020 gånger 1,75 är 140 kr, så vi delar med 1,75:
+
+$$ \\dfrac{140\\ \\mathrm{kr}}{1{,}75} = 80\\ \\mathrm{kr} $$
+
+**Svar:** 80 kr`,
+                },
+                hotell: {
+                    question: `Med år 2019 som basår var prisindex för ett dubbelrum per natt 130 år 2025. Då kostade rummet 1 560 kr. Vad kostade rummet år 2019?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Index 130 betyder att priset år 2025 är 130 % av priset år 2019. Priset år 2019 gånger 1,30 är 1 560 kr, så vi delar med 1,30:
+
+$$ \\dfrac{1\\,560\\ \\mathrm{kr}}{1{,}30} = 1\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 1 200 kr`,
+                },
+                industri: {
+                    question: `Med år 2020 som basår var prisindex för ett ton stålplåt 160 år 2022. Då kostade stålplåten 14 400 kr. Vad kostade stålplåten år 2020?`,
+                    answer: { value: 9000, unit: 'kr' },
+                    solution: `Index 160 betyder att priset år 2022 är 160 % av priset år 2020. Priset år 2020 gånger 1,60 är 14 400 kr, så vi delar med 1,60:
+
+$$ \\dfrac{14\\,400\\ \\mathrm{kr}}{1{,}60} = 9\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 9 000 kr`,
+                },
+                natur: {
+                    question: `Med år 2020 som basår var prisindex för ett ton handelsgödsel 240 år 2022. Då kostade gödseln 8 400 kr. Vad kostade gödseln år 2020?`,
+                    answer: { value: 3500, unit: 'kr' },
+                    solution: `Index 240 betyder att priset år 2022 är 240 % av priset år 2020. Priset år 2020 gånger 2,40 är 8 400 kr, så vi delar med 2,40:
+
+$$ \\dfrac{8\\,400\\ \\mathrm{kr}}{2{,}40} = 3\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 3 500 kr`,
+                },
+                restaurang: {
+                    question: `Med år 2020 som basår var prisindex för ett kilo nötfärs 130 år 2024. Då kostade nötfärsen 117 kr. Vad kostade nötfärsen år 2020?`,
+                    answer: { value: 90, unit: 'kr' },
+                    solution: `Index 130 betyder att priset år 2024 är 130 % av priset år 2020. Priset år 2020 gånger 1,30 är 117 kr, så vi delar med 1,30:
+
+$$ \\dfrac{117\\ \\mathrm{kr}}{1{,}30} = 90\\ \\mathrm{kr} $$
+
+**Svar:** 90 kr`,
+                },
+                vvs: {
+                    question: `Med år 2020 som basår var prisindex för en meter kopparrör 140 år 2024. Då kostade röret 84 kr. Vad kostade röret år 2020?`,
+                    answer: { value: 60, unit: 'kr' },
+                    solution: `Index 140 betyder att priset år 2024 är 140 % av priset år 2020. Priset år 2020 gånger 1,40 är 84 kr, så vi delar med 1,40:
+
+$$ \\dfrac{84\\ \\mathrm{kr}}{1{,}40} = 60\\ \\mathrm{kr} $$
+
+**Svar:** 60 kr`,
+                },
+                vard: {
+                    question: `Med år 2019 som basår var prisindex för en förpackning engångshandskar 180 år 2021. Då kostade förpackningen 90 kr. Vad kostade förpackningen år 2019?`,
+                    answer: { value: 50, unit: 'kr' },
+                    solution: `Index 180 betyder att priset år 2021 är 180 % av priset år 2019. Priset år 2019 gånger 1,80 är 90 kr, så vi delar med 1,80:
+
+$$ \\dfrac{90\\ \\mathrm{kr}}{1{,}80} = 50\\ \\mathrm{kr} $$
+
+**Svar:** 50 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Med år 2015 som basår var prisindex för en vara 108 år 2020 och 135 år 2024. Hur många procent ökade priset mellan år 2020 och år 2024?`,
+            answer: { value: 25, unit: '%' },
+            solution: `Indextalen kan jämföras som priser. Förändringsfaktorn från 2020 till 2024 är
+
+$$ \\dfrac{135}{108} = 1{,}25 = 125\\ \\% $$
+
+Priset ökade med 25 %. Det är inte $135 - 108 = 27$ %, eftersom indextalen inte har år 2020 som bas.
+
+**Svar:** Med 25 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En liter mjölk kostade 12 kr år 2020. Med år 2020 som basår var prisindex för mjölken 125 år 2024. Vad kostade mjölken år 2024?`,
+            answer: { value: 15, unit: 'kr' },
+            solution: `Index 125 betyder att priset är 125 % av priset år 2020. 25 % av 12 kr är 3 kr:
+
+$$ 12\\ \\mathrm{kr} + 3\\ \\mathrm{kr} = 15\\ \\mathrm{kr} $$
+
+**Svar:** 15 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Morfar sparade en hundralapp år 2000. Hur mycket motsvarar 100 kr år 2000 i 2025 års penningvärde? KPI var 260,70 år 2000 och 417,98 år 2025. Avrunda till hela kronor.`,
+            answer: { value: 160, unit: 'kr' },
+            solution: `$$ 100\\ \\mathrm{kr} \\cdot \\dfrac{417{,}98}{260{,}70} \\approx 160\\ \\mathrm{kr} $$
+
+Det som kostade 100 kr år 2000 kostade alltså i genomsnitt cirka 160 kr år 2025.
+
+**Svar:** Cirka 160 kr`,
+        },
+        // ── Nivå 3 (Avancerad) ──────────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett månadskort för bussen kostade 800 kr år 2020 och 950 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+            answer: { value: 18.8, unit: '%' },
+            solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{950\\ \\mathrm{kr}}{800\\ \\mathrm{kr}} \\approx 1{,}188 = 118{,}8\\ \\% $$
+
+Priset ökade med 18,8 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med cirka 18,8 %, alltså mindre än priserna i genomsnitt.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Råvarorna till en lunch på en förskola kostade 12 kr per barn år 2020 och 16 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 33.3, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{16\\ \\mathrm{kr}}{12\\ \\mathrm{kr}} \\approx 1{,}333 = 133{,}3\\ \\% $$
+
+Priset ökade med 33,3 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med cirka 33,3 %, alltså mer än priserna i genomsnitt.`,
+                },
+                bygg: {
+                    question: `Ett kilo spik kostade 60 kr år 2020 och 72 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{72\\ \\mathrm{kr}}{60\\ \\mathrm{kr}} = 1{,}2 = 120\\ \\% $$
+
+Priset ökade med 20 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med 20 %, alltså mindre än priserna i genomsnitt.`,
+                },
+                el: {
+                    question: `En jordfelsbrytare kostade 900 kr år 2020 och 1 170 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{1\\,170\\ \\mathrm{kr}}{900\\ \\mathrm{kr}} = 1{,}3 = 130\\ \\% $$
+
+Priset ökade med 30 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med 30 %, alltså mer än priserna i genomsnitt.`,
+                },
+                fordon: {
+                    question: `En liter bensin kostade 15 kr år 2020 och 17,50 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 16.7, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{17{,}50\\ \\mathrm{kr}}{15\\ \\mathrm{kr}} \\approx 1{,}167 = 116{,}7\\ \\% $$
+
+Priset ökade med 16,7 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med cirka 16,7 %, alltså mindre än priserna i genomsnitt.`,
+                },
+                frisor: {
+                    question: `En herrklippning kostade 400 kr år 2020 och 520 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{520\\ \\mathrm{kr}}{400\\ \\mathrm{kr}} = 1{,}3 = 130\\ \\% $$
+
+Priset ökade med 30 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med 30 %, alltså mer än priserna i genomsnitt.`,
+                },
+                handel: {
+                    question: `Ett kilo kaffe kostade 80 kr år 2020 och 140 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 75, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{140\\ \\mathrm{kr}}{80\\ \\mathrm{kr}} = 1{,}75 = 175\\ \\% $$
+
+Priset ökade med 75 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med 75 %, alltså mer än priserna i genomsnitt.`,
+                },
+                hotell: {
+                    question: `En hotellnatt kostade 1 100 kr år 2020 och 1 320 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{1\\,320\\ \\mathrm{kr}}{1\\,100\\ \\mathrm{kr}} = 1{,}2 = 120\\ \\% $$
+
+Priset ökade med 20 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med 20 %, alltså mindre än priserna i genomsnitt.`,
+                },
+                industri: {
+                    question: `En servicetimme för en industrirobot kostade 950 kr år 2020 och 1 200 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 26.3, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{1\\,200\\ \\mathrm{kr}}{950\\ \\mathrm{kr}} \\approx 1{,}263 = 126{,}3\\ \\% $$
+
+Priset ökade med 26,3 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med cirka 26,3 %, alltså mer än priserna i genomsnitt.`,
+                },
+                natur: {
+                    question: `En kubikmeter ved kostade 600 kr år 2020 och 800 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 33.3, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{800\\ \\mathrm{kr}}{600\\ \\mathrm{kr}} \\approx 1{,}333 = 133{,}3\\ \\% $$
+
+Priset ökade med 33,3 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med cirka 33,3 %, alltså mer än priserna i genomsnitt.`,
+                },
+                restaurang: {
+                    question: `Ett kilo smör kostade 80 kr år 2020 och 112 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{112\\ \\mathrm{kr}}{80\\ \\mathrm{kr}} = 1{,}4 = 140\\ \\% $$
+
+Priset ökade med 40 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med 40 %, alltså mer än priserna i genomsnitt.`,
+                },
+                vvs: {
+                    question: `Ett servicebesök på en värmepump kostade 2 000 kr år 2020 och 2 400 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{2\\,400\\ \\mathrm{kr}}{2\\,000\\ \\mathrm{kr}} = 1{,}2 = 120\\ \\% $$
+
+Priset ökade med 20 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med 20 %, alltså mindre än priserna i genomsnitt.`,
+                },
+                vard: {
+                    question: `Ett paket inkontinensskydd kostade 150 kr år 2020 och 180 kr år 2025. KPI var 335,92 år 2020 och 417,98 år 2025. Hur många procent ökade priset, och ökade det mer eller mindre än priserna i genomsnitt?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Prisets förändringsfaktor:
+
+$$ \\dfrac{180\\ \\mathrm{kr}}{150\\ \\mathrm{kr}} = 1{,}2 = 120\\ \\% $$
+
+Priset ökade med 20 %. KPI:s förändringsfaktor:
+
+$$ \\dfrac{417{,}98}{335{,}92} \\approx 1{,}244 = 124{,}4\\ \\% $$
+
+Priserna ökade i genomsnitt med 24,4 %.
+
+**Svar:** Priset ökade med 20 %, alltså mindre än priserna i genomsnitt.`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En vara kostade 64 kr år 2019, 72 kr år 2021 och 80 kr år 2023. I ett prisindex för varan har år 2023 indextalet 125. Vilket år är basår?`,
+            answer: { value: 2019, unit: '' },
+            solution: `Index 125 betyder att priset år 2023 är 1,25 gånger priset basåret. Priset basåret är då
+
+$$ \\dfrac{80\\ \\mathrm{kr}}{1{,}25} = 64\\ \\mathrm{kr} $$
+
+Varan kostade 64 kr år 2019.
+
+**Svar:** År 2019`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Under ett år ökade en lön med 4 %, och priserna steg med 6 %. Hur många procent förändrades reallönen? Avrunda till en decimal.`,
+            answer: { value: 1.9, unit: '%' },
+            solution: `Lönen multiplicerades med 1,04 och priserna med 1,06. Det lönen räcker till förändrades med faktorn
+
+$$ \\dfrac{1{,}04}{1{,}06} \\approx 0{,}981 = 98{,}1\\ \\% $$
+
+$100\\ \\% - 98{,}1\\ \\% = 1{,}9\\ \\%$.
+
+**Svar:** Reallönen minskade med cirka 1,9 %.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En hyra på 1 500 kr per månad år 2020 ska enligt avtalet följa KPI. KPI var 335,92 år 2020 och 403,70 år 2023.<br>a) Vilken är hyran år 2023? Avrunda till hela kronor.<br>b) Hur många procent har hyran höjts? Avrunda till en decimal.`,
+            answer: { value: 20.2, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 1803, unit: 'kr' },
+                { del: 'b', value: 20.2, unit: '%' },
+            ],
+            solution: `**a)**
+
+$$ 1\\,500\\ \\mathrm{kr} \\cdot \\dfrac{403{,}70}{335{,}92} \\approx 1\\,803\\ \\mathrm{kr} $$
+
+**Svar:** Cirka 1 803 kr
+
+**b)**
+
+$$ \\dfrac{403{,}70}{335{,}92} \\approx 1{,}202 = 120{,}2\\ \\% $$
+
+**Svar:** Med cirka 20,2 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett kilo kaffe gick från 80 kr till 96 kr, och en bil från 200 000 kr till 220 000 kr. Förklara varför ett prisindex gör det lättare att jämföra hur priserna förändrats än en jämförelse i kronor.`,
+            solution: `I kronor ökade bilen mest, 20 000 kr mot kaffets 16 kr. Men ett index jämför varje pris med sitt eget basår:
+
+$$ \\dfrac{96}{80} \\cdot 100 = 120 \\qquad \\dfrac{220\\,000}{200\\,000} \\cdot 100 = 110 $$
+
+Kaffet blev 20 % dyrare och bilen 10 % dyrare. Indexet visar alltså den relativa förändringen, oberoende av hur dyr varan är.
+
+**Svar:** Index jämför varje pris med varans eget pris basåret, så det visar hur mycket priset ändrats i procent. I kronor ser dyra varor ut att öka mest även när de ökar minst.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `KPI var 334,26 år 2019 och 335,92 år 2020. Hur många procent steg priserna under 2020? Avrunda till två decimaler.`,
+            answer: { value: 0.5, unit: '%' },
+            solution: `$$ \\dfrac{335{,}92}{334{,}26} \\approx 1{,}0050 = 100{,}50\\ \\% $$
+
+$100{,}50\\ \\% - 100\\ \\% = 0{,}50\\ \\%$. Det kan jämföras med 8,5 % år 2023.
+
+**Svar:** Cirka 0,50 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `KPI var 100 år 1980 och 417,98 år 2025.<br>a) Vad motsvarar 1 000 kr år 1980 i 2025 års penningvärde?<br>b) Hur många procent steg priserna i genomsnitt mellan 1980 och 2025?`,
+            answer: { value: 318, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 4179.8, unit: 'kr' },
+                { del: 'b', value: 318, unit: '%' },
+            ],
+            solution: `**a)**
+
+$$ 1\\,000\\ \\mathrm{kr} \\cdot \\dfrac{417{,}98}{100} = 4\\,179{,}80\\ \\mathrm{kr} $$
+
+**Svar:** 4 179,80 kr
+
+**b)** Förändringsfaktorn är $\\dfrac{417{,}98}{100} \\approx 4{,}18 = 418\\ \\%$, och $418\\ \\% - 100\\ \\% = 318\\ \\%$.
+
+**Svar:** Med cirka 318 %`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

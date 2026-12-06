@@ -524,4 +524,543 @@
     T.stepEnd();
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
+  /* ======================================================================
+   * ma1a-4.4 Moms, rabatt och påslag
+   * Tabellerna är genererade tillsammans med textlösningarna (samma tal).
+   * ==================================================================== */
+  var MOMSPA = {
+    standard: { x: '4 800', m: 25, ff: '1,25', y: '6 000' },
+    barn: { x: '3 200', m: 25, ff: '1,25', y: '4 000' },
+    bygg: { x: '48 000', m: 25, ff: '1,25', y: '60 000' },
+    el: { x: '12 800', m: 25, ff: '1,25', y: '16 000' },
+    fordon: { x: '960', m: 25, ff: '1,25', y: '1 200' },
+    frisor: { x: '1 360', m: 25, ff: '1,25', y: '1 700' },
+    handel: { x: '1 120', m: 25, ff: '1,25', y: '1 400' },
+    hotell: { x: '1 250', m: 12, ff: '1,12', y: '1 400' },
+    industri: { x: '18 400', m: 25, ff: '1,25', y: '23 000' },
+    natur: { x: '280', m: 25, ff: '1,25', y: '350' },
+    restaurang: { x: '250', m: 12, ff: '1,12', y: '280' },
+    vvs: { x: '9 600', m: 25, ff: '1,25', y: '12 000' },
+    vard: { x: '2 000', m: 25, ff: '1,25', y: '2 500' }
+  };
+
+  var MOMSBORT = {
+    standard: { y: '2 500', m: 25, ff: '1,25', x: '2 000', mk: '500' },
+    barn: { y: '1 875', m: 25, ff: '1,25', x: '1 500', mk: '375' },
+    bygg: { y: '35 000', m: 25, ff: '1,25', x: '28 000', mk: '7 000' },
+    el: { y: '6 250', m: 25, ff: '1,25', x: '5 000', mk: '1 250' },
+    fordon: { y: '4 500', m: 25, ff: '1,25', x: '3 600', mk: '900' },
+    frisor: { y: '625', m: 25, ff: '1,25', x: '500', mk: '125' },
+    handel: { y: '43 750', m: 25, ff: '1,25', x: '35 000', mk: '8 750' },
+    hotell: { y: '1 680', m: 12, ff: '1,12', x: '1 500', mk: '180' },
+    industri: { y: '8 750', m: 25, ff: '1,25', x: '7 000', mk: '1 750' },
+    natur: { y: '1 000', m: 25, ff: '1,25', x: '800', mk: '200' },
+    restaurang: { y: '1 344', m: 12, ff: '1,12', x: '1 200', mk: '144' },
+    vvs: { y: '75 000', m: 25, ff: '1,25', x: '60 000', mk: '15 000' },
+    vard: { y: '3 750', m: 25, ff: '1,25', x: '3 000', mk: '750' }
+  };
+
+  var PASLAG = {
+    standard: { x: '120', p: 75, ff: '1,75', y: '210' },
+    barn: { x: '8', p: 50, ff: '1,50', y: '12' },
+    bygg: { x: '18 000', p: 15, ff: '1,15', y: '20 700' },
+    el: { x: '4 400', p: 20, ff: '1,20', y: '5 280' },
+    fordon: { x: '640', p: 40, ff: '1,40', y: '896' },
+    frisor: { x: '96', p: 75, ff: '1,75', y: '168' },
+    handel: { x: '480', p: 120, ff: '2,20', y: '1 056' },
+    hotell: { x: '14', p: 150, ff: '2,50', y: '35' },
+    industri: { x: '85', p: 30, ff: '1,30', y: '110,50' },
+    natur: { x: '60', p: 40, ff: '1,40', y: '84' },
+    restaurang: { x: '28', p: 250, ff: '3,50', y: '98' },
+    vvs: { x: '1 200', p: 25, ff: '1,25', y: '1 500' },
+    vard: { x: '35', p: 60, ff: '1,60', y: '56' }
+  };
+
+  /* Förändringsfaktor i procentform → decimalform, sedan faktorn gånger
+   * ett värde. Delas av moms (ex 1) och påslag (ex 4); bara rubriker och
+   * tankar skiljer sig. o: { start, rubrik, ny, gammalt, rimligt } */
+  function faktorGanger(tabell, o) {
+    return function (cfg, F) {
+      var d = variant(tabell, cfg);
+      var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+      var tanke = V.mkTanke(T);
+      tanke(20, o.start(d), 0);
+      y = 180;
+      T.str('Förändringsfaktor', padL, y - 1.6 * F, null, 0.62);
+      xx = T.str('100 %+' + d.p + ' %=' + (100 + d.p) + ' %', padL, y);
+      T.stepEnd();
+      tanke(y, [
+        [['Faktorn ska användas i en']],
+        [['multiplikation, så den']],
+        [['skrivs i decimalform.']]
+      ], 1.05);
+      T.str('=' + d.ff, xx, y);
+      T.stepEnd();
+
+      tanke(y, o.ganger(d));
+      y += 3.6 * F;
+      T.str(o.rubrik, padL, y - 1.6 * F, null, 0.62);
+      xx = T.str(d.ff + '·' + d.x, padL, y);
+      T.stepEnd();
+      T.str('=' + d.y, xx, y);
+      T.stepEnd();
+
+      tanke(y, o.rimligt(d));
+      y += 2.4 * F;
+      xe = T.str('Svar: ' + d.y + ' kr', padL, y);
+      T.underline(xe, y);
+      T.stepEnd();
+      return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+    };
+  }
+  function medP(tab, nyckel) {
+    var ut = {};
+    Object.keys(tab).forEach(function (k) {
+      var r = tab[k], c = {};
+      Object.keys(r).forEach(function (n) { c[n] = r[n]; });
+      c.p = r[nyckel];
+      ut[k] = c;
+    });
+    return ut;
+  }
+
+  /* -------- scen: priset med moms (ma1a-4.4 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-momspa', faktorGanger(medP(MOMSPA, 'm'), {
+    start: function (d) {
+      return [[['Momsen läggs på priset']], [['utan moms, som är 100 %.']], [['Momsen är ' + d.p + ' %.']]];
+    },
+    rubrik: 'Priset med moms',
+    ganger: function (d) {
+      return [[['Priset med moms är faktorn']], [['gånger priset utan moms.']]];
+    },
+    rimligt: function (d) {
+      return [[['Rimligt: priset med moms']], [['ska vara större än']], [[d.x + ' kr.']]];
+    }
+  }));
+
+  /* -------- scen: priset efter påslag (ma1a-4.4 ex 4). */
+  window.HANDSKRIFT.registrera('ma1a-paslag', faktorGanger(PASLAG, {
+    start: function (d) {
+      return [[['Påslaget räknas på']], [['inköpspriset, som är 100 %.']], [['Påslaget är ' + d.p + ' %.']]];
+    },
+    rubrik: 'Priset efter påslaget',
+    ganger: function (d) {
+      return [[['Priset är faktorn gånger']], [['inköpspriset.']]];
+    },
+    rimligt: function (d) {
+      return [[['Rimligt: priset ska vara']], [['större än inköpspriset.']]];
+    }
+  }));
+
+  /* -------- scen: priset utan moms och momsen (ma1a-4.4 ex 2).
+   * a) dela med förändringsfaktorn, b) skillnaden. */
+  window.HANDSKRIFT.registrera('ma1a-momsbort', function (cfg, F) {
+    var d = variant(MOMSBORT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Priset med moms är ' + d.ff]],
+      [['gånger priset utan moms.']],
+      [['Då delar jag med ' + d.ff + '.']]
+    ], 0);
+    y = 175;
+    T.str('a)', padL, y);
+    y += 3.2 * F;
+    etikett(T, 'Priset utan moms', padL, y, F);
+    xx = T.str('utan moms=', padL, y);
+    xx = T.fracH(d.y, d.ff, xx, y);
+    T.stepEnd();
+    T.str('=' + d.x, xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: ' + d.x + ' kr', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Momsen är skillnaden mellan']],
+      [['priset med och utan moms.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.2 * F;
+    T.str('momsen=' + d.y + '-' + d.x + '=' + d.mk, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Kontroll: ' + d.m + ' % av ' + d.x + ' kr']],
+      [['är ' + d.mk + ' kr. Det stämmer.']]
+    ]);
+    y += 2.4 * F;
+    xe = T.str('Svar: ' + d.mk + ' kr', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: momsen är 20 % av priset med moms (ma1a-4.4 ex 3).
+   * Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-moms20', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['25 % moms ger förändrings-']],
+      [['faktorn 1,25.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 2.2 * F;
+    T.str('1,25·80=100', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xe = T.str('Svar: 100 kr', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Momsen är skillnaden mellan']],
+      [['priset med och utan moms.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.2 * F;
+    T.str('momsen=100-80=20', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Momsen räknas på 80 kr, men']],
+      [['här jämför jag den med priset']],
+      [['med moms, 100 kr.']]
+    ]);
+    y += 3.4 * F;
+    etikett(T, 'Andelen', padL, y, F);
+    xx = T.str('andelen=', padL, y);
+    xx = T.fracH('20', '100', xx, y);
+    T.str('=0,20=20 %', xx, y);
+    T.stepEnd();
+
+    y += 2.8 * F;
+    xe = T.str('Svar: 20 %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ======================================================================
+   * ma1a-4.5 Förändringar i flera steg och tillbaka till ursprunget
+   * Tabellerna är genererade tillsammans med textlösningarna (samma tal).
+   * ==================================================================== */
+  var TVASTEG = {
+    standard: { g: '500', u: 'kr', r1: '100 %-20 %=80 %=0,80', r2: '100 %-10 %=90 %=0,90', f1: '0,80', f2: '0,90', f: '0,72', fp: '72', ny: '360', tot: '28', upp: false },
+    barn: { g: '1 500', u: 'kr', r1: '100 %+10 %=110 %=1,10', r2: '100 %+5 %=105 %=1,05', f1: '1,10', f2: '1,05', f: '1,155', fp: '115,5', ny: '1 732,50', tot: '15,5', upp: true },
+    bygg: { g: '12 000', u: 'kr', r1: '100 %+25 %=125 %=1,25', r2: '100 %-10 %=90 %=0,90', f1: '1,25', f2: '0,90', f: '1,125', fp: '112,5', ny: '13 500', tot: '12,5', upp: true },
+    el: { g: '150', u: 'öre', r1: '100 %+30 %=130 %=1,30', r2: '100 %-20 %=80 %=0,80', f1: '1,30', f2: '0,80', f: '1,04', fp: '104', ny: '156', tot: '4', upp: true },
+    fordon: { g: '600 000', u: 'kr', r1: '100 %-15 %=85 %=0,85', r2: '100 %-10 %=90 %=0,90', f1: '0,85', f2: '0,90', f: '0,765', fp: '76,5', ny: '459 000', tot: '23,5', upp: false },
+    frisor: { g: '600', u: 'kr', r1: '100 %+5 %=105 %=1,05', r2: '100 %+4 %=104 %=1,04', f1: '1,05', f2: '1,04', f: '1,092', fp: '109,2', ny: '655,20', tot: '9,2', upp: true },
+    handel: { g: '2 000', u: 'kr', r1: '100 %-30 %=70 %=0,70', r2: '100 %-20 %=80 %=0,80', f1: '0,70', f2: '0,80', f: '0,56', fp: '56', ny: '1 120', tot: '44', upp: false },
+    hotell: { g: '1 200', u: 'kr', r1: '100 %+40 %=140 %=1,40', r2: '100 %-25 %=75 %=0,75', f1: '1,40', f2: '0,75', f: '1,05', fp: '105', ny: '1 260', tot: '5', upp: true },
+    industri: { g: '2 000', u: 'detaljer', r1: '100 %+20 %=120 %=1,20', r2: '100 %-15 %=85 %=0,85', f1: '1,20', f2: '0,85', f: '1,02', fp: '102', ny: '2 040', tot: '2', upp: true },
+    natur: { g: '4 000', u: 'm^3', r1: '100 %+4 %=104 %=1,04', r2: '100 %-25 %=75 %=0,75', f1: '1,04', f2: '0,75', f: '0,78', fp: '78', ny: '3 120', tot: '22', upp: false },
+    restaurang: { g: '240', u: 'kr', r1: '100 %+25 %=125 %=1,25', r2: '100 %+10 %=110 %=1,10', f1: '1,25', f2: '1,10', f: '1,375', fp: '137,5', ny: '330', tot: '37,5', upp: true },
+    vvs: { g: '20 000', u: 'kWh', r1: '100 %-20 %=80 %=0,80', r2: '100 %-50 %=50 %=0,50', f1: '0,80', f2: '0,50', f: '0,4', fp: '40', ny: '8 000', tot: '60', upp: false },
+    vard: { g: '80', u: 'mg', r1: '100 %-25 %=75 %=0,75', r2: '100 %-50 %=50 %=0,50', f1: '0,75', f2: '0,50', f: '0,375', fp: '37,5', ny: '30', tot: '62,5', upp: false }
+  };
+
+  var URSPRUNG = {
+    standard: { y: '3 240', u: 'kr', r: '100 %+8 %=108 %=1,08', f: '1,08', g: '3 000' },
+    barn: { y: '28 600', u: 'kr', r: '100 %+4 %=104 %=1,04', f: '1,04', g: '27 500' },
+    bygg: { y: '4 600', u: 'kr', r: '100 %+15 %=115 %=1,15', f: '1,15', g: '4 000' },
+    el: { y: '1 840', u: 'kr', r: '100 %-20 %=80 %=0,80', f: '0,80', g: '2 300' },
+    fordon: { y: '168 000', u: 'kr', r: '100 %-30 %=70 %=0,70', f: '0,70', g: '240 000' },
+    frisor: { y: '1 590', u: 'kr', r: '100 %+6 %=106 %=1,06', f: '1,06', g: '1 500' },
+    handel: { y: '840', u: 'kr', r: '100 %-30 %=70 %=0,70', f: '0,70', g: '1 200' },
+    hotell: { y: '975', u: 'kr', r: '100 %-25 %=75 %=0,75', f: '0,75', g: '1 300' },
+    industri: { y: '560', u: 'detaljer', r: '100 %+12 %=112 %=1,12', f: '1,12', g: '500' },
+    natur: { y: '7 200', u: 'kg', r: '100 %-10 %=90 %=0,90', f: '0,90', g: '8 000' },
+    restaurang: { y: '112', u: 'kr', r: '100 %+12 %=112 %=1,12', f: '1,12', g: '100' },
+    vvs: { y: '15 000', u: 'kr', r: '100 %+25 %=125 %=1,25', f: '1,25', g: '12 000' },
+    vard: { y: '30 900', u: 'kr', r: '100 %+3 %=103 %=1,03', f: '1,03', g: '30 000' }
+  };
+
+  function medEnhet(tal, u) { return tal + (u ? ' ' + u : ''); }
+
+  /* -------- scen: två förändringar efter varandra (ma1a-4.5 ex 1).
+   * a) faktorerna, total faktor, nya värdet. b) total förändring. */
+  window.HANDSKRIFT.registrera('ma1a-tvasteg', function (cfg, F) {
+    var d = variant(TVASTEG, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Varje förändring får sin']],
+      [['egen förändringsfaktor.']]
+    ], 0);
+    y = 175;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    T.str('Förändringsfaktorer', padL, y - 1.6 * F, null, 0.62);
+    T.str(d.r1, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str(d.r2, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Den andra förändringen räknas']],
+      [['på det nya värdet, så jag']],
+      [['multiplicerar med båda.']]
+    ], 1.05);
+    y += 3.6 * F;
+    T.str('Total förändringsfaktor', padL, y - 1.6 * F, null, 0.62);
+    T.str(d.f1 + '·' + d.f2 + '=' + d.f, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    xx = T.str(d.f + '·' + d.g, padL, y);
+    T.stepEnd();
+    T.str('=' + d.ny, xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xe = T.str('Svar: ' + medEnhet(d.ny, d.u), padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Den totala faktorn ' + d.f + ' är ' + d.fp + ' %.']],
+      [['Jag jämför med de 100 % jag']],
+      [['hade från början.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.2 * F;
+    T.str(d.upp ? d.fp + ' %-100 %=' + d.tot + ' %' : '100 %-' + d.fp + ' %=' + d.tot + ' %', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xe = T.str('Svar: ' + (d.upp ? 'Ökning' : 'Minskning') + ' med ' + d.tot + ' %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: värdet före förändringen (ma1a-4.5 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-ursprung', function (cfg, F) {
+    var d = variant(URSPRUNG, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Det gamla värdet gånger']],
+      [['förändringsfaktorn är det']],
+      [['nya värdet.']]
+    ], 0);
+    y = 180;
+    T.str('Förändringsfaktor', padL, y - 1.6 * F, null, 0.62);
+    T.str(d.r, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Jag räknar baklänges och']],
+      [['delar det nya värdet']],
+      [['med ' + d.f + '.']]
+    ], 1.05);
+    y += 4.0 * F;
+    etikett(T, 'Gamla värdet', padL, y, F);
+    xx = T.str('gamla värdet=', padL, y);
+    xx = T.fracH(d.y, d.f, xx, y);
+    T.stepEnd();
+    T.str('=' + d.g, xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Kontroll: ' + d.f + ' gånger ' + d.g]],
+      [['blir ' + d.y + '. Det stämmer.']]
+    ], 1.05);
+    y += 2.8 * F;
+    xe = T.str('Svar: ' + medEnhet(d.g, d.u), padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: upp och ned igen (ma1a-4.5 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-uppned', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Höjningen har faktorn 1,20']],
+      [['och sänkningen 0,80. Jag']],
+      [['multiplicerar dem.']]
+    ], 0);
+    y = 175;
+    T.str('a)', padL, y);
+    y += 2.2 * F;
+    T.str('1,20·0,80=0,96=96 %', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['96 % är mindre än 100 %.']],
+      [['Priset har blivit 4 % lägre.']]
+    ]);
+    y += 2.4 * F;
+    xe = T.str('Svar: Nej, 4 % lägre', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Vilken faktor gör 0,80 till 1?']],
+      [['Jag delar 1 med 0,80.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('1', '0,80', padL, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('10', '8', xx, y);
+    T.stepEnd();
+    T.str('=1,25=125 %', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: Med 25 %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ======================================================================
+   * ma1a-4.6 Index och KPI (KPI: SCB, 1980 = 100)
+   * Tabellerna är genererade tillsammans med textlösningarna (samma tal).
+   * ==================================================================== */
+  var INDEX = {
+    standard: { x: '80', y: '128', a0: '2020', a1: '2025', f: '1,6', I: '160', okn: '60' },
+    barn: { x: '1 500', y: '1 800', a0: '2020', a1: '2025', f: '1,2', I: '120', okn: '20' },
+    bygg: { x: '8 000', y: '12 400', a0: '2020', a1: '2023', f: '1,55', I: '155', okn: '55' },
+    el: { x: '2 000', y: '2 700', a0: '2020', a1: '2024', f: '1,35', I: '135', okn: '35' },
+    fordon: { x: '15', y: '21', a0: '2020', a1: '2023', f: '1,4', I: '140', okn: '40' },
+    frisor: { x: '400', y: '500', a0: '2018', a1: '2025', f: '1,25', I: '125', okn: '25' },
+    handel: { x: '50', y: '70', a0: '2020', a1: '2024', f: '1,4', I: '140', okn: '40' },
+    hotell: { x: '1 200', y: '1 500', a0: '2019', a1: '2024', f: '1,25', I: '125', okn: '25' },
+    industri: { x: '9 000', y: '13 500', a0: '2020', a1: '2022', f: '1,5', I: '150', okn: '50' },
+    natur: { x: '3 500', y: '8 400', a0: '2020', a1: '2022', f: '2,4', I: '240', okn: '140' },
+    restaurang: { x: '90', y: '117', a0: '2020', a1: '2024', f: '1,3', I: '130', okn: '30' },
+    vvs: { x: '60', y: '84', a0: '2020', a1: '2024', f: '1,4', I: '140', okn: '40' },
+    vard: { x: '50', y: '90', a0: '2019', a1: '2021', f: '1,8', I: '180', okn: '80' }
+  };
+
+  var REALLON = {
+    standard: { namn: 'Amir', x: '25 000', y: '32 000', beh: '33 348', mer: false },
+    barn: { namn: 'Sara', x: '22 500', y: '29 500', beh: '30 013', mer: false },
+    bygg: { namn: 'Jonas', x: '29 000', y: '39 500', beh: '38 683', mer: true },
+    el: { namn: 'Fatima', x: '30 000', y: '41 000', beh: '40 017', mer: true },
+    fordon: { namn: 'Erik', x: '27 000', y: '35 500', beh: '36 016', mer: false },
+    frisor: { namn: 'Leo', x: '22 000', y: '30 000', beh: '29 346', mer: true },
+    handel: { namn: 'Maja', x: '24 000', y: '31 500', beh: '32 014', mer: false },
+    hotell: { namn: 'Ali', x: '24 500', y: '32 500', beh: '32 681', mer: false },
+    industri: { namn: 'Hanna', x: '28 000', y: '38 000', beh: '37 349', mer: true },
+    natur: { namn: 'Oskar', x: '24 000', y: '32 500', beh: '32 014', mer: true },
+    restaurang: { namn: 'Linnea', x: '25 000', y: '33 000', beh: '33 348', mer: false },
+    vvs: { namn: 'Kevin', x: '30 000', y: '41 500', beh: '40 017', mer: true },
+    vard: { namn: 'Amina', x: '25 500', y: '34 500', beh: '34 015', mer: true }
+  };
+
+  /* -------- scen: prisindex (ma1a-4.6 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-index', function (cfg, F) {
+    var d = variant(INDEX, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Basåret ' + d.a0 + ' har index 100.']],
+      [['Jag delar priset år ' + d.a1 + ' med']],
+      [['priset ' + d.a0 + ' och tar gånger 100.']]
+    ], 0);
+    y = 190;
+    etikett(T, 'Indextal', padL, y, F);
+    xx = T.str('index=', padL, y);
+    xx = T.fracH(d.y, d.x, xx, y);
+    xx = T.str('·100', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    T.str('=' + d.f + '·100=' + d.I, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Priset år ' + d.a1 + ' är ' + d.I + ' % av']],
+      [['priset år ' + d.a0 + ', alltså ' + d.okn + ' %']],
+      [['högre.']]
+    ], 1.05);
+    y += 2.8 * F;
+    xe = T.str('Svar: Indextalet är ' + d.I, padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: lönen och priserna (ma1a-4.6 ex 2). KPI 2015 och 2025. */
+  window.HANDSKRIFT.registrera('ma1a-reallon', function (cfg, F) {
+    var d = variant(REALLON, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Priserna har ökat lika']],
+      [['mycket som KPI. Lönen måste']],
+      [['öka med samma faktor.']]
+    ], 0);
+    y = 175;
+    T.str('a)', padL, y);
+    y += 3.2 * F;
+    etikett(T, 'Lönen som behövs år 2025', padL, y, F);
+    xx = T.str(d.x + '·', padL, y);
+    xx = T.fracH('417,98', '313,35', xx, y);
+    T.stepEnd();
+    T.str('≈' + d.beh, xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xe = T.str('Svar: Cirka ' + d.beh + ' kr', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Lönen blev ' + d.y + ' kr. Det är']],
+      [[(d.mer ? 'mer' : 'mindre') + ' än ' + d.beh + ' kr.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.2 * F;
+    T.str(d.y + (d.mer ? '>' : '<') + d.beh, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xe = T.str('Svar: Lönen har ökat ' + (d.mer ? 'mer' : 'mindre'), padL, y);
+    T.underline(xe, y);
+    y += 2.0 * F;
+    T.str('än priserna.', padL, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: inflationen ett år (ma1a-4.6 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-inflation', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Förändringsfaktorn är KPI']],
+      [['år 2023 delat med KPI']],
+      [['år 2022.']]
+    ], 0);
+    y = 190;
+    etikett(T, 'Förändringsfaktor', padL, y, F);
+    xx = T.fracH('403,70', '371,91', padL, y);
+    T.stepEnd();
+    T.str('≈1,085=108,5 %', xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Jämför med de 100 % priserna']],
+      [['var året innan.']]
+    ], 1.05);
+    y += 3.0 * F;
+    T.str('108,5 %-100 %=8,5 %', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xe = T.str('Svar: Cirka 8,5 %', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
 })();

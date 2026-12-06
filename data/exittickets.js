@@ -25941,6 +25941,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-4.4': [
+  {
+    question: 'Vilken förändringsfaktor använder du när 25 % moms ska läggas på priset utan moms?',
+    choices: [
+      '0,25',
+      '1,25',
+      '0,75',
+      '1,025',
+    ],
+    correct: 1,
+    why: [
+      '0,25 ger bara själva momsen, inte priset med moms.',
+      '100 % + 25 % = 125 % = 1,25.',
+      '0,75 hör till en minskning med 25 %.',
+      '1,025 är 102,5 %, alltså en ökning med 2,5 %.',
+    ],
+  },
+  {
+    question: 'En vara kostar 1 000 kr med 25 % moms. Hur räknar du ut priset utan moms?',
+    choices: [
+      '1 000 · 0,75',
+      '1 000 · 1,25',
+      '1 000 − 25',
+      '1 000 / 1,25',
+    ],
+    correct: 3,
+    why: [
+      'Det drar bort 25 % av priset med moms, men momsen räknas på priset utan moms.',
+      'Det lägger på moms en gång till.',
+      'Det drar bort 25 kronor, inte 25 %.',
+      'Priset utan moms gånger 1,25 är priset med moms, så vi delar med 1,25.',
+    ],
+  },
+  {
+    question: 'Med 25 % moms: hur många procent av priset med moms är momsen?',
+    choices: [
+      '25 %',
+      '20 %',
+      '75 %',
+      '125 %',
+    ],
+    correct: 1,
+    why: [
+      '25 % är momsen av priset utan moms. Priset med moms är större, så andelen blir mindre.',
+      'Till exempel: 80 kr + 20 kr moms = 100 kr, och 20 kr är 20 % av 100 kr.',
+      '75 % är ingen del av priset som har med momsen att göra.',
+      '125 % är priset med moms jämfört med priset utan moms.',
+    ],
+  },
+  {
+    question: 'En vara köps in för 200 kr och säljs med 40 % påslag. Vad kostar varan?',
+    choices: [
+      '80 kr',
+      '240 kr',
+      '280 kr',
+      '208 kr',
+    ],
+    correct: 2,
+    why: [
+      '80 kr är bara påslaget i kronor.',
+      '240 kr får du med 20 % påslag.',
+      '1,40 · 200 kr = 280 kr.',
+      '208 kr får du med 4 % påslag.',
+    ],
+  },
+],
+'ma1a-4.5': [
+  {
+    question: 'Ett pris höjs med 10 % och sänks sedan med 10 %. Vilken är den totala förändringsfaktorn?',
+    choices: [
+      '1,00',
+      '0,99',
+      '1,20',
+      '0,90',
+    ],
+    correct: 1,
+    why: [
+      'Sänkningen räknas på det högre priset, så den tar bort mer än höjningen lade till.',
+      '1,10 · 0,90 = 0,99.',
+      '1,20 får du om du lägger ihop två höjningar på 10 %.',
+      '0,90 är bara sänkningen.',
+    ],
+  },
+  {
+    question: 'Efter en höjning med 25 % kostar en vara 500 kr. Hur räknar du ut priset före höjningen?',
+    choices: [
+      '500 · 0,75',
+      '500 · 1,25',
+      '500 / 1,25',
+      '500 − 25',
+    ],
+    correct: 2,
+    why: [
+      'Att dra av 25 % av 500 kr räknar på fel belopp: höjningen räknades på det gamla, lägre priset.',
+      'Det höjer priset en gång till.',
+      'Det gamla priset gånger 1,25 är 500 kr, så vi delar 500 med 1,25.',
+      'Det drar bort 25 kronor, inte 25 %.',
+    ],
+  },
+  {
+    question: 'Ett pris sänks med 20 % och sedan med 20 % till på det nya priset. Hur stor är den totala sänkningen?',
+    choices: [
+      '40 %',
+      '36 %',
+      '20 %',
+      '44 %',
+    ],
+    correct: 1,
+    why: [
+      'Procenten kan inte adderas, eftersom den andra sänkningen räknas på ett lägre pris.',
+      '0,80 · 0,80 = 0,64 = 64 %, och 100 % − 64 % = 36 %.',
+      'Priset sänks två gånger, så det blir mer än 20 %.',
+      '44 % är för mycket: den andra sänkningen räknas på ett lägre pris och blir mindre.',
+    ],
+  },
+  {
+    question: 'En lön höjs med 2 % varje år i fem år. Vilken är den totala förändringsfaktorn?',
+    choices: [
+      '$1{,}10$',
+      '$1{,}02 \\cdot 5$',
+      '$1{,}2^5$',
+      '$1{,}02^5$',
+    ],
+    correct: 3,
+    why: [
+      '1,10 är en ökning med 10 %, men varje höjning räknas på den nya lönen.',
+      '1,02 · 5 = 5,1 gör lönen fem gånger så stor.',
+      '1,2 är en ökning med 20 % per år.',
+      'Samma faktor fem gånger: 1,02 · 1,02 · 1,02 · 1,02 · 1,02 = $1{,}02^5$.',
+    ],
+  },
+],
+'ma1a-4.6': [
+  {
+    question: 'Vilket indextal har basåret?',
+    choices: [
+      '0',
+      '1',
+      '10',
+      '100',
+    ],
+    correct: 3,
+    why: [
+      'Basårets värde delat med sig självt är 1, och det multipliceras med 100.',
+      '1 är kvoten, men indextalet är kvoten gånger 100.',
+      'Indextal multipliceras med 100, inte med 10.',
+      'Basåret har alltid indextalet 100.',
+    ],
+  },
+  {
+    question: 'Ett prisindex är 140. Vad betyder det?',
+    choices: [
+      'Priset har ökat med 140 %.',
+      'Priset har ökat med 40 % sedan basåret.',
+      'Priset är 140 kr.',
+      'Priset har ökat med 1,4 %.',
+    ],
+    correct: 1,
+    why: [
+      'Priset är 140 % av basårets pris, så ökningen är 40 %.',
+      '140 % − 100 % = 40 %.',
+      'Ett indextal är inget pris i kronor.',
+      'Index 140 är 140 %, inte 1,4 %.',
+    ],
+  },
+  {
+    question: 'Hur räknar du om ett pris från år 2010 till 2024 års penningvärde?',
+    choices: [
+      'Priset · KPI 2024 / KPI 2010',
+      'Priset · KPI 2010 / KPI 2024',
+      'Priset + KPI 2024 − KPI 2010',
+      'Priset / KPI 2024',
+    ],
+    correct: 0,
+    why: [
+      'Förändringsfaktorn för priserna är KPI det nya året delat med KPI det gamla året.',
+      'Det räknar åt fel håll och gör priset mindre.',
+      'KPI-talen är inga kronor som kan läggas till.',
+      'Då försvinner jämförelsen med år 2010.',
+    ],
+  },
+  {
+    question: 'Med år 2015 som basår är prisindex för en vara 120 år 2020 och 150 år 2024. Hur många procent ökade priset mellan 2020 och 2024?',
+    choices: [
+      '30 %',
+      '50 %',
+      '25 %',
+      '20 %',
+    ],
+    correct: 2,
+    why: [
+      '30 är skillnaden i indexenheter, men den ska jämföras med 120.',
+      '50 % är ökningen sedan 2015, inte sedan 2020.',
+      '150/120 = 1,25, alltså en ökning med 25 %.',
+      '20 % är ökningen från 2015 till 2020.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

@@ -256911,6 +256911,2526 @@ $$ 1\\,000\\ \\mathrm{kr} \\cdot \\dfrac{417{,}98}{100} = 4\\,179{,}80\\ \\mathr
 **Svar:** Med cirka 318 %`,
         },
     ],
+    'ma1a-5.1': [
+        // ── Nivå 1 (Grund) ──────────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är nettolön?`,
+            choices: [
+                `Lönen före skatt`,
+                `Lönen plus alla tillägg`,
+                `Lönen efter att skatten dragits`,
+                `Lönen för ett helt år`,
+            ],
+            correct: 2,
+            solution: `Bruttolönen är lönen före skatt. När skatten har dragits blir **nettolönen** kvar, och det är den som kommer in på kontot.
+
+**Svar:** Lönen efter att skatten dragits`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett arbetspass är 8 timmar och timlönen är 150 kr. Hur mycket tjänar man på passet före skatt?`,
+            answer: { value: 1200, unit: 'kr' },
+            solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 150\\ \\mathrm{kr} \\cdot 8 = 1\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 1 200 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett eftermiddagspass på fritidshemmet är 6 timmar och timlönen är 150 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 900, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 150\\ \\mathrm{kr} \\cdot 6 = 900\\ \\mathrm{kr} $$
+
+**Svar:** 900 kr`,
+                },
+                bygg: {
+                    question: `En lärling på ett bygge arbetar 8 timmar en dag och har timlönen 180 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1440, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 180\\ \\mathrm{kr} \\cdot 8 = 1\\,440\\ \\mathrm{kr} $$
+
+**Svar:** 1 440 kr`,
+                },
+                el: {
+                    question: `En elektrikerlärling arbetar 8 timmar en dag och har timlönen 170 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1360, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 170\\ \\mathrm{kr} \\cdot 8 = 1\\,360\\ \\mathrm{kr} $$
+
+**Svar:** 1 360 kr`,
+                },
+                fordon: {
+                    question: `En lastbilschaufför kör ett pass på 10 timmar och har timlönen 190 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1900, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 190\\ \\mathrm{kr} \\cdot 10 = 1\\,900\\ \\mathrm{kr} $$
+
+**Svar:** 1 900 kr`,
+                },
+                frisor: {
+                    question: `En frisör arbetar 7 timmar i salongen en dag och har timlönen 160 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1120, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 160\\ \\mathrm{kr} \\cdot 7 = 1\\,120\\ \\mathrm{kr} $$
+
+**Svar:** 1 120 kr`,
+                },
+                handel: {
+                    question: `Ett kvällspass i butiken är 4 timmar och timlönen är 155 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 620, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 155\\ \\mathrm{kr} \\cdot 4 = 620\\ \\mathrm{kr} $$
+
+**Svar:** 620 kr`,
+                },
+                hotell: {
+                    question: `Ett pass i hotellets reception är 8 timmar och timlönen är 160 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1280, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 160\\ \\mathrm{kr} \\cdot 8 = 1\\,280\\ \\mathrm{kr} $$
+
+**Svar:** 1 280 kr`,
+                },
+                industri: {
+                    question: `Ett skift i fabriken är 8 timmar och timlönen är 180 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1440, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 180\\ \\mathrm{kr} \\cdot 8 = 1\\,440\\ \\mathrm{kr} $$
+
+**Svar:** 1 440 kr`,
+                },
+                natur: {
+                    question: `En djurskötare arbetar 9 timmar en dag och har timlönen 150 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1350, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 150\\ \\mathrm{kr} \\cdot 9 = 1\\,350\\ \\mathrm{kr} $$
+
+**Svar:** 1 350 kr`,
+                },
+                restaurang: {
+                    question: `Ett lunchpass i restaurangköket är 6 timmar och timlönen är 160 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 960, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 160\\ \\mathrm{kr} \\cdot 6 = 960\\ \\mathrm{kr} $$
+
+**Svar:** 960 kr`,
+                },
+                vvs: {
+                    question: `En rörmontör arbetar 8 timmar en dag och har timlönen 175 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1400, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 175\\ \\mathrm{kr} \\cdot 8 = 1\\,400\\ \\mathrm{kr} $$
+
+**Svar:** 1 400 kr`,
+                },
+                vard: {
+                    question: `Ett helgpass på ett äldreboende är 10 timmar och timlönen är 170 kr. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1700, unit: 'kr' },
+                    solution: `Lönen före skatt är timlönen gånger antalet timmar:
+
+$$ 170\\ \\mathrm{kr} \\cdot 10 = 1\\,700\\ \\mathrm{kr} $$
+
+**Svar:** 1 700 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bruttolönen är 20 000 kr och skatten är 30 %. Hur mycket betalar man i skatt?`,
+            answer: { value: 6000, unit: 'kr' },
+            solution: `Skatten är 30 % av bruttolönen. 10 % av 20 000 kr är 2 000 kr, så 30 % är
+
+$$ 3 \\cdot 2\\,000\\ \\mathrm{kr} = 6\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 6 000 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Bruttolönen är 25 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+            answer: { value: 17500, unit: 'kr' },
+            solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 25\\,000\\ \\mathrm{kr} = 17\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 17 500 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En barnskötare har bruttolönen 27 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 18900, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 27\\,000\\ \\mathrm{kr} = 18\\,900\\ \\mathrm{kr} $$
+
+**Svar:** 18 900 kr`,
+                },
+                bygg: {
+                    question: `En träarbetare har bruttolönen 34 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 23800, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 34\\,000\\ \\mathrm{kr} = 23\\,800\\ \\mathrm{kr} $$
+
+**Svar:** 23 800 kr`,
+                },
+                el: {
+                    question: `En elektriker har bruttolönen 33 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 23100, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 33\\,000\\ \\mathrm{kr} = 23\\,100\\ \\mathrm{kr} $$
+
+**Svar:** 23 100 kr`,
+                },
+                fordon: {
+                    question: `En lastbilschaufför har bruttolönen 31 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 21700, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 31\\,000\\ \\mathrm{kr} = 21\\,700\\ \\mathrm{kr} $$
+
+**Svar:** 21 700 kr`,
+                },
+                frisor: {
+                    question: `En frisör har bruttolönen 26 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 18200, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 26\\,000\\ \\mathrm{kr} = 18\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 18 200 kr`,
+                },
+                handel: {
+                    question: `En butikssäljare har bruttolönen 27 500 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 19250, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 27\\,500\\ \\mathrm{kr} = 19\\,250\\ \\mathrm{kr} $$
+
+**Svar:** 19 250 kr`,
+                },
+                hotell: {
+                    question: `En receptionist har bruttolönen 26 500 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 18550, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 26\\,500\\ \\mathrm{kr} = 18\\,550\\ \\mathrm{kr} $$
+
+**Svar:** 18 550 kr`,
+                },
+                industri: {
+                    question: `En CNC-operatör har bruttolönen 30 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 21000, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 30\\,000\\ \\mathrm{kr} = 21\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 21 000 kr`,
+                },
+                natur: {
+                    question: `En djurskötare har bruttolönen 27 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 18900, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 27\\,000\\ \\mathrm{kr} = 18\\,900\\ \\mathrm{kr} $$
+
+**Svar:** 18 900 kr`,
+                },
+                restaurang: {
+                    question: `En kock har bruttolönen 27 500 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 19250, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 27\\,500\\ \\mathrm{kr} = 19\\,250\\ \\mathrm{kr} $$
+
+**Svar:** 19 250 kr`,
+                },
+                vvs: {
+                    question: `En rörmontör har bruttolönen 32 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 22400, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 32\\,000\\ \\mathrm{kr} = 22\\,400\\ \\mathrm{kr} $$
+
+**Svar:** 22 400 kr`,
+                },
+                vard: {
+                    question: `En undersköterska har bruttolönen 29 000 kr i månaden, och skatten är 30 %. Hur stor är nettolönen?`,
+                    answer: { value: 20300, unit: 'kr' },
+                    solution: `Kvar efter skatten blir $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot 29\\,000\\ \\mathrm{kr} = 20\\,300\\ \\mathrm{kr} $$
+
+**Svar:** 20 300 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Månadslönen är 26 000 kr. Hur stor är årslönen?`,
+            answer: { value: 312000, unit: 'kr' },
+            solution: `Ett år har 12 månader:
+
+$$ 12 \\cdot 26\\,000\\ \\mathrm{kr} = 312\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 312 000 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Alma har 15 000 kr kvar efter skatt varje månad. Hennes utgifter är 12 400 kr i månaden. Hur mycket har hon kvar att spara?`,
+            answer: { value: 2600, unit: 'kr' },
+            solution: `Det som blir kvar är inkomsten minus utgifterna:
+
+$$ 15\\,000\\ \\mathrm{kr} - 12\\,400\\ \\mathrm{kr} = 2\\,600\\ \\mathrm{kr} $$
+
+**Svar:** 2 600 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken av utgifterna är en fast utgift, som är lika stor varje månad?`,
+            choices: [
+                `Mat`,
+                `Hyran`,
+                `Nöjen`,
+                `Kläder`,
+            ],
+            correct: 1,
+            solution: `Hyran är lika stor varje månad, och den måste betalas. Mat, nöjen och kläder är **rörliga** utgifter: de kan bli större eller mindre beroende på hur man handlar.
+
+**Svar:** Hyran`,
+        },
+        // ── Nivå 2 (Mellan) ──────────────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett arbetspass är 8 timmar med timlönen 160 kr. De sista 3 timmarna är på kvällen och ger ett OB-tillägg på 40 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+            answer: { value: 1400, unit: 'kr' },
+            solution: `Lönen för alla timmarna:
+
+$$ 160\\ \\mathrm{kr} \\cdot 8 = 1\\,280\\ \\mathrm{kr} $$
+
+Tillägget för de 3 timmarna det gäller:
+
+$$ 40\\ \\mathrm{kr} \\cdot 3 = 120\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,280\\ \\mathrm{kr} + 120\\ \\mathrm{kr} = 1\\,400\\ \\mathrm{kr} $$
+
+**Svar:** 1 400 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsledare arbetar ett kvällspass på 6 timmar med timlönen 155 kr. 4 av timmarna ger ett OB-tillägg på 26 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1034, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 155\\ \\mathrm{kr} \\cdot 6 = 930\\ \\mathrm{kr} $$
+
+Tillägget för de 4 timmarna det gäller:
+
+$$ 26\\ \\mathrm{kr} \\cdot 4 = 104\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 930\\ \\mathrm{kr} + 104\\ \\mathrm{kr} = 1\\,034\\ \\mathrm{kr} $$
+
+**Svar:** 1 034 kr`,
+                },
+                bygg: {
+                    question: `En träarbetare arbetar 10 timmar en dag med timlönen 205 kr. 2 av timmarna är övertid och ger 105 kr extra per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 2260, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 205\\ \\mathrm{kr} \\cdot 10 = 2\\,050\\ \\mathrm{kr} $$
+
+Tillägget för de 2 timmarna det gäller:
+
+$$ 105\\ \\mathrm{kr} \\cdot 2 = 210\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 2\\,050\\ \\mathrm{kr} + 210\\ \\mathrm{kr} = 2\\,260\\ \\mathrm{kr} $$
+
+**Svar:** 2 260 kr`,
+                },
+                el: {
+                    question: `En elektriker arbetar 10 timmar en dag med timlönen 200 kr. 2 av timmarna är övertid och ger 100 kr extra per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 2200, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 200\\ \\mathrm{kr} \\cdot 10 = 2\\,000\\ \\mathrm{kr} $$
+
+Tillägget för de 2 timmarna det gäller:
+
+$$ 100\\ \\mathrm{kr} \\cdot 2 = 200\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 2\\,000\\ \\mathrm{kr} + 200\\ \\mathrm{kr} = 2\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 2 200 kr`,
+                },
+                fordon: {
+                    question: `En lastbilschaufför kör ett nattpass på 9 timmar med timlönen 185 kr. 5 av timmarna ger ett OB-tillägg på 40 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1865, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 185\\ \\mathrm{kr} \\cdot 9 = 1\\,665\\ \\mathrm{kr} $$
+
+Tillägget för de 5 timmarna det gäller:
+
+$$ 40\\ \\mathrm{kr} \\cdot 5 = 200\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,665\\ \\mathrm{kr} + 200\\ \\mathrm{kr} = 1\\,865\\ \\mathrm{kr} $$
+
+**Svar:** 1 865 kr`,
+                },
+                frisor: {
+                    question: `En frisör arbetar ett lördagspass på 6 timmar med timlönen 160 kr. De 2 sista timmarna ger ett OB-tillägg på 45 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1050, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 160\\ \\mathrm{kr} \\cdot 6 = 960\\ \\mathrm{kr} $$
+
+Tillägget för de 2 timmarna det gäller:
+
+$$ 45\\ \\mathrm{kr} \\cdot 2 = 90\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 960\\ \\mathrm{kr} + 90\\ \\mathrm{kr} = 1\\,050\\ \\mathrm{kr} $$
+
+**Svar:** 1 050 kr`,
+                },
+                handel: {
+                    question: `En butikssäljare arbetar ett söndagspass på 8 timmar med timlönen 160 kr. På söndagar är OB-tillägget 100 % av timlönen, alltså 160 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 2560, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 160\\ \\mathrm{kr} \\cdot 8 = 1\\,280\\ \\mathrm{kr} $$
+
+Tillägget för de 8 timmarna det gäller:
+
+$$ 160\\ \\mathrm{kr} \\cdot 8 = 1\\,280\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,280\\ \\mathrm{kr} + 1\\,280\\ \\mathrm{kr} = 2\\,560\\ \\mathrm{kr} $$
+
+**Svar:** 2 560 kr`,
+                },
+                hotell: {
+                    question: `En nattportier arbetar ett pass på 10 timmar med timlönen 160 kr. 7 av timmarna är nattimmar och ger ett OB-tillägg på 52 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1964, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 160\\ \\mathrm{kr} \\cdot 10 = 1\\,600\\ \\mathrm{kr} $$
+
+Tillägget för de 7 timmarna det gäller:
+
+$$ 52\\ \\mathrm{kr} \\cdot 7 = 364\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,600\\ \\mathrm{kr} + 364\\ \\mathrm{kr} = 1\\,964\\ \\mathrm{kr} $$
+
+**Svar:** 1 964 kr`,
+                },
+                industri: {
+                    question: `En operatör arbetar ett kvällsskift på 8 timmar med timlönen 180 kr. 6 av timmarna ger ett skifttillägg på 32 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1632, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 180\\ \\mathrm{kr} \\cdot 8 = 1\\,440\\ \\mathrm{kr} $$
+
+Tillägget för de 6 timmarna det gäller:
+
+$$ 32\\ \\mathrm{kr} \\cdot 6 = 192\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,440\\ \\mathrm{kr} + 192\\ \\mathrm{kr} = 1\\,632\\ \\mathrm{kr} $$
+
+**Svar:** 1 632 kr`,
+                },
+                natur: {
+                    question: `En djurskötare arbetar ett helgpass på 8 timmar med timlönen 155 kr. Hela passet ger ett helgtillägg på 60 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1720, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 155\\ \\mathrm{kr} \\cdot 8 = 1\\,240\\ \\mathrm{kr} $$
+
+Tillägget för de 8 timmarna det gäller:
+
+$$ 60\\ \\mathrm{kr} \\cdot 8 = 480\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,240\\ \\mathrm{kr} + 480\\ \\mathrm{kr} = 1\\,720\\ \\mathrm{kr} $$
+
+**Svar:** 1 720 kr`,
+                },
+                restaurang: {
+                    question: `En kock arbetar ett kvällspass på 7 timmar med timlönen 165 kr. 4 av timmarna ger ett OB-tillägg på 28 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1267, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 165\\ \\mathrm{kr} \\cdot 7 = 1\\,155\\ \\mathrm{kr} $$
+
+Tillägget för de 4 timmarna det gäller:
+
+$$ 28\\ \\mathrm{kr} \\cdot 4 = 112\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,155\\ \\mathrm{kr} + 112\\ \\mathrm{kr} = 1\\,267\\ \\mathrm{kr} $$
+
+**Svar:** 1 267 kr`,
+                },
+                vvs: {
+                    question: `En rörmontör arbetar 9 timmar en dag med timlönen 190 kr. 1 av timmarna är övertid och ger 95 kr extra per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 1805, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 190\\ \\mathrm{kr} \\cdot 9 = 1\\,710\\ \\mathrm{kr} $$
+
+Tillägget för de timme det gäller:
+
+$$ 95\\ \\mathrm{kr} \\cdot 1 = 95\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,710\\ \\mathrm{kr} + 95\\ \\mathrm{kr} = 1\\,805\\ \\mathrm{kr} $$
+
+**Svar:** 1 805 kr`,
+                },
+                vard: {
+                    question: `En undersköterska arbetar ett helgpass på 10 timmar med timlönen 170 kr. Hela passet ger ett OB-tillägg på 62 kr per timme. Hur mycket tjänar man på passet före skatt?`,
+                    answer: { value: 2320, unit: 'kr' },
+                    solution: `Lönen för alla timmarna:
+
+$$ 170\\ \\mathrm{kr} \\cdot 10 = 1\\,700\\ \\mathrm{kr} $$
+
+Tillägget för de 10 timmarna det gäller:
+
+$$ 62\\ \\mathrm{kr} \\cdot 10 = 620\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 1\\,700\\ \\mathrm{kr} + 620\\ \\mathrm{kr} = 2\\,320\\ \\mathrm{kr} $$
+
+**Svar:** 2 320 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Efter 30 % skatt får Isak ut 18 200 kr. Hur stor är hans bruttolön?`,
+            answer: { value: 26000, unit: 'kr' },
+            solution: `Nettolönen är $100\\ \\% - 30\\ \\% = 70\\ \\% = 0{,}70$ av bruttolönen:
+
+$$ 0{,}70 \\cdot \\text{bruttolönen} = 18\\,200\\ \\mathrm{kr} $$
+
+Vi delar med 0,70 för att få bruttolönen:
+
+$$ \\text{bruttolönen} = \\dfrac{18\\,200\\ \\mathrm{kr}}{0{,}70} = 26\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}70 \\cdot 26\\,000 = 18\\,200$.
+
+**Svar:** 26 000 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lönen är 28 000 kr i månaden. Vid lönerevisionen höjs den med 2,8 %. Vilken blir den nya månadslönen?`,
+            answer: { value: 28784, unit: 'kr' },
+            solution: `Förändringsfaktorn är $100\\ \\% + 2{,}80\\ \\% = 102{,}80\\ \\% = 1{,}028$:
+
+$$ 1{,}028 \\cdot 28\\,000\\ \\mathrm{kr} = 28\\,784\\ \\mathrm{kr} $$
+
+**Svar:** 28 784 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En barnskötare har 27 500 kr i månaden. Kommunen höjer lönen med 3,0 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 28325, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 27\\,500\\ \\mathrm{kr} = 28\\,325\\ \\mathrm{kr} $$
+
+**Svar:** 28 325 kr`,
+                },
+                bygg: {
+                    question: `En träarbetare har 34 000 kr i månaden. Det nya avtalet höjer lönen med 3,2 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 35088, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}20\\ \\% = 103{,}20\\ \\% = 1{,}032$:
+
+$$ 1{,}032 \\cdot 34\\,000\\ \\mathrm{kr} = 35\\,088\\ \\mathrm{kr} $$
+
+**Svar:** 35 088 kr`,
+                },
+                el: {
+                    question: `En elektriker har 33 000 kr i månaden. Det nya avtalet höjer lönen med 2,9 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 33957, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}90\\ \\% = 102{,}90\\ \\% = 1{,}029$:
+
+$$ 1{,}029 \\cdot 33\\,000\\ \\mathrm{kr} = 33\\,957\\ \\mathrm{kr} $$
+
+**Svar:** 33 957 kr`,
+                },
+                fordon: {
+                    question: `En lastbilschaufför har 31 000 kr i månaden. Det nya avtalet höjer lönen med 3,1 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 31961, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}10\\ \\% = 103{,}10\\ \\% = 1{,}031$:
+
+$$ 1{,}031 \\cdot 31\\,000\\ \\mathrm{kr} = 31\\,961\\ \\mathrm{kr} $$
+
+**Svar:** 31 961 kr`,
+                },
+                frisor: {
+                    question: `En frisör har grundlönen 26 000 kr i månaden. Salongen höjer grundlönen med 3,5 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 26910, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}50\\ \\% = 103{,}50\\ \\% = 1{,}035$:
+
+$$ 1{,}035 \\cdot 26\\,000\\ \\mathrm{kr} = 26\\,910\\ \\mathrm{kr} $$
+
+**Svar:** 26 910 kr`,
+                },
+                handel: {
+                    question: `En butikssäljare har 27 000 kr i månaden. Det nya avtalet höjer lönen med 3,4 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 27918, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}40\\ \\% = 103{,}40\\ \\% = 1{,}034$:
+
+$$ 1{,}034 \\cdot 27\\,000\\ \\mathrm{kr} = 27\\,918\\ \\mathrm{kr} $$
+
+**Svar:** 27 918 kr`,
+                },
+                hotell: {
+                    question: `En receptionist har 26 500 kr i månaden. Hotellet höjer lönen med 3,0 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 27295, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 26\\,500\\ \\mathrm{kr} = 27\\,295\\ \\mathrm{kr} $$
+
+**Svar:** 27 295 kr`,
+                },
+                industri: {
+                    question: `En operatör har 30 000 kr i månaden. Det nya avtalet höjer lönen med 2,8 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 30840, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}80\\ \\% = 102{,}80\\ \\% = 1{,}028$:
+
+$$ 1{,}028 \\cdot 30\\,000\\ \\mathrm{kr} = 30\\,840\\ \\mathrm{kr} $$
+
+**Svar:** 30 840 kr`,
+                },
+                natur: {
+                    question: `En djurskötare har 27 000 kr i månaden. Det nya avtalet höjer lönen med 3,3 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 27891, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}30\\ \\% = 103{,}30\\ \\% = 1{,}033$:
+
+$$ 1{,}033 \\cdot 27\\,000\\ \\mathrm{kr} = 27\\,891\\ \\mathrm{kr} $$
+
+**Svar:** 27 891 kr`,
+                },
+                restaurang: {
+                    question: `En kock har 27 500 kr i månaden. Det nya avtalet höjer lönen med 3,6 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 28490, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}60\\ \\% = 103{,}60\\ \\% = 1{,}036$:
+
+$$ 1{,}036 \\cdot 27\\,500\\ \\mathrm{kr} = 28\\,490\\ \\mathrm{kr} $$
+
+**Svar:** 28 490 kr`,
+                },
+                vvs: {
+                    question: `En rörmontör har 32 000 kr i månaden. Det nya avtalet höjer lönen med 3,1 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 32992, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}10\\ \\% = 103{,}10\\ \\% = 1{,}031$:
+
+$$ 1{,}031 \\cdot 32\\,000\\ \\mathrm{kr} = 32\\,992\\ \\mathrm{kr} $$
+
+**Svar:** 32 992 kr`,
+                },
+                vard: {
+                    question: `En undersköterska har 29 000 kr i månaden. Regionen höjer lönen med 3,5 %. Vilken blir den nya månadslönen?`,
+                    answer: { value: 30015, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}50\\ \\% = 103{,}50\\ \\% = 1{,}035$:
+
+$$ 1{,}035 \\cdot 29\\,000\\ \\mathrm{kr} = 30\\,015\\ \\mathrm{kr} $$
+
+**Svar:** 30 015 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En säljare i en bilhandel har grundlönen 22 000 kr i månaden och dessutom 4 % i provision på det hon säljer. En månad säljer hon för 150 000 kr. Vilken blir hennes bruttolön?`,
+            answer: { value: 28000, unit: 'kr' },
+            solution: `Provisionen är 4 % av försäljningen:
+
+$$ 0{,}04 \\cdot 150\\,000\\ \\mathrm{kr} = 6\\,000\\ \\mathrm{kr} $$
+
+Bruttolönen är grundlönen plus provisionen:
+
+$$ 22\\,000\\ \\mathrm{kr} + 6\\,000\\ \\mathrm{kr} = 28\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 28 000 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Melvin har 18 000 kr i månaden efter skatt, och hyran är 7 200 kr. Hur många procent av nettolönen går till hyran?`,
+            answer: { value: 40, unit: '%' },
+            solution: `Andelen är delen delat med det hela:
+
+$$ \\dfrac{7\\,200}{18\\,000} = 0{,}40 = 40\\ \\% $$
+
+**Svar:** 40 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ronja får två jobberbjudanden. Jobb A ger timlönen 165 kr och 160 timmar i månaden. Jobb B ger månadslönen 27 000 kr. Vilket jobb ger högst bruttolön, och hur mycket mer i månaden?`,
+            answer: { value: 600, unit: 'kr' },
+            solution: `Jobb A ger
+
+$$ 165\\ \\mathrm{kr} \\cdot 160 = 26\\,400\\ \\mathrm{kr} $$
+
+Jobb B ger 27 000 kr, vilket är
+
+$$ 27\\,000\\ \\mathrm{kr} - 26\\,400\\ \\mathrm{kr} = 600\\ \\mathrm{kr} $$
+
+mer i månaden.
+
+**Svar:** Jobb B, 600 kr mer i månaden`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Bruttolönen är 24 500 kr och skatten är 31 %. Hur stor är nettolönen?`,
+            answer: { value: 16905, unit: 'kr' },
+            solution: `Kvar efter skatten blir $100\\ \\% - 31\\ \\% = 69\\ \\% = 0{,}69$ av bruttolönen:
+
+$$ 0{,}69 \\cdot 24\\,500\\ \\mathrm{kr} = 16\\,905\\ \\mathrm{kr} $$
+
+**Svar:** 16 905 kr`,
+        },
+        // ── Nivå 3 (Avancerad) ──────────────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Den som har timlön får ofta semesterersättning i stället för betald semester. Ersättningen är 12 % av lönen. Ali har sommarjobbat och tjänat 38 500 kr. Hur stor blir semesterersättningen?`,
+            answer: { value: 4620, unit: 'kr' },
+            solution: `Semesterersättningen är 12 % av lönen:
+
+$$ 0{,}12 \\cdot 38\\,500\\ \\mathrm{kr} = 4\\,620\\ \\mathrm{kr} $$
+
+**Svar:** 4 620 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Leo har timlönen 145 kr och betalar 30 % i skatt. Hur många hela timmar måste Leo arbeta en månad för att få minst 12 000 kr efter skatt?`,
+            answer: { value: 119, unit: 'timmar' },
+            solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{12\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 17\\,142{,}86\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{17\\,142{,}86\\ \\mathrm{kr}}{145\\ \\mathrm{kr}} \\approx 118{,}2 $$
+
+Med 118 timmar räcker det inte, så det behövs 119 timmar.
+
+**Svar:** 119 timmar`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Viktor är timvikarie på ett fritidshem med timlönen 150 kr och betalar 30 % i skatt. Hur många hela timmar måste Viktor arbeta en månad för att få minst 11 000 kr efter skatt?`,
+                    answer: { value: 105, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{11\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 15\\,714{,}29\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{15\\,714{,}29\\ \\mathrm{kr}}{150\\ \\mathrm{kr}} \\approx 104{,}8 $$
+
+Med 104 timmar räcker det inte, så det behövs 105 timmar.
+
+**Svar:** 105 timmar`,
+                },
+                bygg: {
+                    question: `Elsa är lärling på en byggfirma med timlönen 172 kr och betalar 30 % i skatt. Hur många hela timmar måste Elsa arbeta en månad för att få minst 18 000 kr efter skatt?`,
+                    answer: { value: 150, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{18\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 25\\,714{,}29\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{25\\,714{,}29\\ \\mathrm{kr}}{172\\ \\mathrm{kr}} \\approx 149{,}5 $$
+
+Med 149 timmar räcker det inte, så det behövs 150 timmar.
+
+**Svar:** 150 timmar`,
+                },
+                el: {
+                    question: `Noor är lärling hos en elfirma med timlönen 160 kr och betalar 30 % i skatt. Hur många hela timmar måste Noor arbeta en månad för att få minst 17 000 kr efter skatt?`,
+                    answer: { value: 152, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{17\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 24\\,285{,}71\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{24\\,285{,}71\\ \\mathrm{kr}}{160\\ \\mathrm{kr}} \\approx 151{,}8 $$
+
+Med 151 timmar räcker det inte, så det behövs 152 timmar.
+
+**Svar:** 152 timmar`,
+                },
+                fordon: {
+                    question: `Sara kör distributionsbil med timlönen 185 kr och betalar 30 % i skatt. Hur många hela timmar måste Sara arbeta en månad för att få minst 19 000 kr efter skatt?`,
+                    answer: { value: 147, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{19\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 27\\,142{,}86\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{27\\,142{,}86\\ \\mathrm{kr}}{185\\ \\mathrm{kr}} \\approx 146{,}7 $$
+
+Med 146 timmar räcker det inte, så det behövs 147 timmar.
+
+**Svar:** 147 timmar`,
+                },
+                frisor: {
+                    question: `Jonas är frisör med timlönen 155 kr och betalar 30 % i skatt. Hur många hela timmar måste Jonas arbeta en månad för att få minst 14 000 kr efter skatt?`,
+                    answer: { value: 130, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{14\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 20\\,000\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{20\\,000\\ \\mathrm{kr}}{155\\ \\mathrm{kr}} \\approx 129{,}0 $$
+
+Med 129 timmar räcker det inte, så det behövs 130 timmar.
+
+**Svar:** 130 timmar`,
+                },
+                handel: {
+                    question: `Liam extrajobbar i en matbutik med timlönen 160 kr och betalar 30 % i skatt. Hur många hela timmar måste Liam arbeta en månad för att få minst 9 000 kr efter skatt?`,
+                    answer: { value: 81, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{9\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 12\\,857{,}14\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{12\\,857{,}14\\ \\mathrm{kr}}{160\\ \\mathrm{kr}} \\approx 80{,}4 $$
+
+Med 80 timmar räcker det inte, så det behövs 81 timmar.
+
+**Svar:** 81 timmar`,
+                },
+                hotell: {
+                    question: `Fatima arbetar i en hotellreception med timlönen 158 kr och betalar 30 % i skatt. Hur många hela timmar måste Fatima arbeta en månad för att få minst 15 000 kr efter skatt?`,
+                    answer: { value: 136, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{15\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 21\\,428{,}57\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{21\\,428{,}57\\ \\mathrm{kr}}{158\\ \\mathrm{kr}} \\approx 135{,}6 $$
+
+Med 135 timmar räcker det inte, så det behövs 136 timmar.
+
+**Svar:** 136 timmar`,
+                },
+                industri: {
+                    question: `Hanna är maskinoperatör med timlönen 178 kr och betalar 30 % i skatt. Hur många hela timmar måste Hanna arbeta en månad för att få minst 18 500 kr efter skatt?`,
+                    answer: { value: 149, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{18\\,500\\ \\mathrm{kr}}{0{,}70} \\approx 26\\,428{,}57\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{26\\,428{,}57\\ \\mathrm{kr}}{178\\ \\mathrm{kr}} \\approx 148{,}5 $$
+
+Med 148 timmar räcker det inte, så det behövs 149 timmar.
+
+**Svar:** 149 timmar`,
+                },
+                natur: {
+                    question: `Oskar är djurskötare med timlönen 152 kr och betalar 30 % i skatt. Hur många hela timmar måste Oskar arbeta en månad för att få minst 16 000 kr efter skatt?`,
+                    answer: { value: 151, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{16\\,000\\ \\mathrm{kr}}{0{,}70} \\approx 22\\,857{,}14\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{22\\,857{,}14\\ \\mathrm{kr}}{152\\ \\mathrm{kr}} \\approx 150{,}4 $$
+
+Med 150 timmar räcker det inte, så det behövs 151 timmar.
+
+**Svar:** 151 timmar`,
+                },
+                restaurang: {
+                    question: `Amina är kock med timlönen 165 kr och betalar 30 % i skatt. Hur många hela timmar måste Amina arbeta en månad för att få minst 16 500 kr efter skatt?`,
+                    answer: { value: 143, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{16\\,500\\ \\mathrm{kr}}{0{,}70} \\approx 23\\,571{,}43\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{23\\,571{,}43\\ \\mathrm{kr}}{165\\ \\mathrm{kr}} \\approx 142{,}9 $$
+
+Med 142 timmar räcker det inte, så det behövs 143 timmar.
+
+**Svar:** 143 timmar`,
+                },
+                vvs: {
+                    question: `Nora är lärling hos en rörfirma med timlönen 168 kr och betalar 30 % i skatt. Hur många hela timmar måste Nora arbeta en månad för att få minst 17 500 kr efter skatt?`,
+                    answer: { value: 149, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{17\\,500\\ \\mathrm{kr}}{0{,}70} \\approx 25\\,000\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{25\\,000\\ \\mathrm{kr}}{168\\ \\mathrm{kr}} \\approx 148{,}8 $$
+
+Med 148 timmar räcker det inte, så det behövs 149 timmar.
+
+**Svar:** 149 timmar`,
+                },
+                vard: {
+                    question: `Amir är timvikarie som undersköterska med timlönen 170 kr och betalar 30 % i skatt. Hur många hela timmar måste Amir arbeta en månad för att få minst 14 500 kr efter skatt?`,
+                    answer: { value: 122, unit: 'timmar' },
+                    solution: `Nettolönen är $0{,}70$ gånger bruttolönen. Bruttolönen som behövs är därför
+
+$$ \\dfrac{14\\,500\\ \\mathrm{kr}}{0{,}70} \\approx 20\\,714{,}29\\ \\mathrm{kr} $$
+
+Antalet timmar är bruttolönen delat med timlönen:
+
+$$ \\dfrac{20\\,714{,}29\\ \\mathrm{kr}}{170\\ \\mathrm{kr}} \\approx 121{,}8 $$
+
+Med 121 timmar räcker det inte, så det behövs 122 timmar.
+
+**Svar:** 122 timmar`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Timlönen är 180 kr. Ett nattpass är 8 timmar, och hela passet ger ett OB-tillägg på 50 % av timlönen. Hur mycket tjänar man på passet före skatt?`,
+            answer: { value: 2160, unit: 'kr' },
+            solution: `Tillägget är 50 % av 180 kr, alltså 90 kr per timme. Med tillägget blir lönen per timme
+
+$$ 180\\ \\mathrm{kr} + 90\\ \\mathrm{kr} = 270\\ \\mathrm{kr} $$
+
+och för hela passet
+
+$$ 8 \\cdot 270\\ \\mathrm{kr} = 2\\,160\\ \\mathrm{kr} $$
+
+**Svar:** 2 160 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `I Edvins budget går 3 500 kr i månaden till mat och 7 000 kr till hyra. Matpriserna stiger med 8 % och hyran med 4 %. Hur mycket mer behöver Edvin betala varje månad?`,
+            answer: { value: 560, unit: 'kr' },
+            solution: `Ökningen för maten är 8 % av 3 500 kr:
+
+$$ 0{,}08 \\cdot 3\\,500\\ \\mathrm{kr} = 280\\ \\mathrm{kr} $$
+
+Ökningen för hyran är 4 % av 7 000 kr:
+
+$$ 0{,}04 \\cdot 7\\,000\\ \\mathrm{kr} = 280\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 280\\ \\mathrm{kr} + 280\\ \\mathrm{kr} = 560\\ \\mathrm{kr} $$
+
+**Svar:** 560 kr mer i månaden`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Alex får en löneförhöjning på 2 000 kr i månaden före skatt. Skatten är 30 %. Alex säger: "Nu får jag 2 000 kr mer på kontot varje månad." Hur mycket mer får Alex egentligen ut?`,
+            answer: { value: 1400, unit: 'kr' },
+            solution: `Skatten dras även på höjningen. Kvar blir 70 % av 2 000 kr:
+
+$$ 0{,}70 \\cdot 2\\,000\\ \\mathrm{kr} = 1\\,400\\ \\mathrm{kr} $$
+
+Alex har alltså fel: 600 kr av höjningen går till skatt.
+
+**Svar:** 1 400 kr mer i månaden`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Jobb A ger månadslönen 28 000 kr. Jobb B ger timlönen 160 kr i 160 timmar i månaden och dessutom 45 kr i OB-tillägg för varje timme på kvällar och helger. Hur många OB-timmar i månaden behövs för att jobb B ska ge högre bruttolön än jobb A?`,
+            answer: { value: 54, unit: 'timmar' },
+            solution: `Utan OB-tillägg ger jobb B
+
+$$ 160\\ \\mathrm{kr} \\cdot 160 = 25\\,600\\ \\mathrm{kr} $$
+
+Det fattas
+
+$$ 28\\,000\\ \\mathrm{kr} - 25\\,600\\ \\mathrm{kr} = 2\\,400\\ \\mathrm{kr} $$
+
+för att jobben ska ge lika mycket. Varje OB-timme ger 45 kr:
+
+$$ \\dfrac{2\\,400\\ \\mathrm{kr}}{45\\ \\mathrm{kr}} \\approx 53{,}3 $$
+
+53 timmar räcker inte, men med 54 timmar ger jobb B mer.
+
+**Svar:** 54 timmar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ylvas månadslön är 26 000 kr. Den höjs med 3 % två år i rad. Vilken är månadslönen efter de två höjningarna?`,
+            answer: { value: 27583.4, unit: 'kr' },
+            solution: `Varje höjning har förändringsfaktorn 1,03, och den andra höjningen räknas på den nya lönen:
+
+$$ 1{,}03 \\cdot 1{,}03 \\cdot 26\\,000\\ \\mathrm{kr} = 27\\,583{,}40\\ \\mathrm{kr} $$
+
+**Svar:** 27 583,40 kr`,
+        },
+    ],
+    'ma1a-5.2': [
+        // ── Nivå 1 (Grund) ──────────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du har 10 000 kr på ett sparkonto med räntan 2 % per år. Hur mycket ränta får du efter ett år?`,
+            answer: { value: 200, unit: 'kr' },
+            solution: `1 % av 10 000 kr är 100 kr, så 2 % är
+
+$$ 2 \\cdot 100\\ \\mathrm{kr} = 200\\ \\mathrm{kr} $$
+
+**Svar:** 200 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Räntan på ett sparkonto är 4 % per år. Vilken förändringsfaktor visar hur sparandet växer på ett år?`,
+            choices: [
+                `$0{,}04$`,
+                `$1{,}4$`,
+                `$1{,}04$`,
+                `$0{,}96$`,
+            ],
+            correct: 2,
+            solution: `Pengarna ökar med 4 %: $100\\ \\% + 4\\ \\% = 104\\ \\% = 1{,}04$.
+
+**Svar:** $1{,}04$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du sätter in 5 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket finns det på kontot efter ett år?`,
+            answer: { value: 5150, unit: 'kr' },
+            solution: `1 % av 5 000 kr är 50 kr, så räntan är
+
+$$ 3 \\cdot 50\\ \\mathrm{kr} = 150\\ \\mathrm{kr} $$
+
+På kontot finns
+
+$$ 5\\,000\\ \\mathrm{kr} + 150\\ \\mathrm{kr} = 5\\,150\\ \\mathrm{kr} $$
+
+**Svar:** 5 150 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Du sätter in 8 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket finns det på kontot efter ett år?`,
+            answer: { value: 8240, unit: 'kr' },
+            solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 8\\,000\\ \\mathrm{kr} = 8\\,240\\ \\mathrm{kr} $$
+
+**Svar:** 8 240 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Alva har tjänat 6 000 kr som lägerledare och sätter in pengarna på ett sparkonto med räntan 2,5 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 6150, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}5\\ \\% = 102{,}5\\ \\% = 1{,}025$:
+
+$$ 1{,}025 \\cdot 6\\,000\\ \\mathrm{kr} = 6\\,150\\ \\mathrm{kr} $$
+
+**Svar:** 6 150 kr`,
+                },
+                bygg: {
+                    question: `En träarbetare sätter undan 24 000 kr till egna verktyg på ett sparkonto med räntan 3 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 24720, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 24\\,000\\ \\mathrm{kr} = 24\\,720\\ \\mathrm{kr} $$
+
+**Svar:** 24 720 kr`,
+                },
+                el: {
+                    question: `En elektriker sätter in 15 000 kr på ett sparkonto med räntan 3,5 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 15525, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3{,}5\\ \\% = 103{,}5\\ \\% = 1{,}035$:
+
+$$ 1{,}035 \\cdot 15\\,000\\ \\mathrm{kr} = 15\\,525\\ \\mathrm{kr} $$
+
+**Svar:** 15 525 kr`,
+                },
+                fordon: {
+                    question: `Kevin sparar till körkort för buss och sätter in 18 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 18540, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 18\\,000\\ \\mathrm{kr} = 18\\,540\\ \\mathrm{kr} $$
+
+**Svar:** 18 540 kr`,
+                },
+                frisor: {
+                    question: `En frisör sparar till egna saxar och en trimmer och sätter in 12 000 kr på ett sparkonto med räntan 2,5 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 12300, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}5\\ \\% = 102{,}5\\ \\% = 1{,}025$:
+
+$$ 1{,}025 \\cdot 12\\,000\\ \\mathrm{kr} = 12\\,300\\ \\mathrm{kr} $$
+
+**Svar:** 12 300 kr`,
+                },
+                handel: {
+                    question: `En butikssäljare sätter in 10 000 kr på ett sparkonto med räntan 2 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 10200, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2\\ \\% = 102\\ \\% = 1{,}02$:
+
+$$ 1{,}02 \\cdot 10\\,000\\ \\mathrm{kr} = 10\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 10 200 kr`,
+                },
+                hotell: {
+                    question: `Lova sparar till ett säsongsjobb utomlands och sätter in 9 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 9270, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 9\\,000\\ \\mathrm{kr} = 9\\,270\\ \\mathrm{kr} $$
+
+**Svar:** 9 270 kr`,
+                },
+                industri: {
+                    question: `En operatör sätter in 20 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 20600, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 20\\,000\\ \\mathrm{kr} = 20\\,600\\ \\mathrm{kr} $$
+
+**Svar:** 20 600 kr`,
+                },
+                natur: {
+                    question: `Anton sparar till en motorsåg och skyddsutrustning och sätter in 16 000 kr på ett sparkonto med räntan 2,5 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 16400, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}5\\ \\% = 102{,}5\\ \\% = 1{,}025$:
+
+$$ 1{,}025 \\cdot 16\\,000\\ \\mathrm{kr} = 16\\,400\\ \\mathrm{kr} $$
+
+**Svar:** 16 400 kr`,
+                },
+                restaurang: {
+                    question: `En kock sparar till egna knivar och en kurs och sätter in 14 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 14420, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 14\\,000\\ \\mathrm{kr} = 14\\,420\\ \\mathrm{kr} $$
+
+**Svar:** 14 420 kr`,
+                },
+                vvs: {
+                    question: `En rörmontör sätter in 22 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 22660, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 3\\ \\% = 103\\ \\% = 1{,}03$:
+
+$$ 1{,}03 \\cdot 22\\,000\\ \\mathrm{kr} = 22\\,660\\ \\mathrm{kr} $$
+
+**Svar:** 22 660 kr`,
+                },
+                vard: {
+                    question: `En undersköterska sätter in 11 000 kr på ett sparkonto med räntan 2,5 % per år. Hur mycket finns det på kontot efter ett år?`,
+                    answer: { value: 11275, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $100\\ \\% + 2{,}5\\ \\% = 102{,}5\\ \\% = 1{,}025$:
+
+$$ 1{,}025 \\cdot 11\\,000\\ \\mathrm{kr} = 11\\,275\\ \\mathrm{kr} $$
+
+**Svar:** 11 275 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Viggo har 8 000 kr i en fond. Under ett år minskar fondens värde med 10 %. Hur mycket är pengarna värda efter året?`,
+            answer: { value: 7200, unit: 'kr' },
+            solution: `10 % av 8 000 kr är 800 kr. Värdet minskar med 800 kr:
+
+$$ 8\\,000\\ \\mathrm{kr} - 800\\ \\mathrm{kr} = 7\\,200\\ \\mathrm{kr} $$
+
+En fond kan alltså minska i värde, till skillnad från ett sparkonto.
+
+**Svar:** 7 200 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du sätter in 15 000 kr på ett sparkonto med räntan 2 % per år. Vilket uttryck ger hur mycket som finns på kontot efter 6 år?`,
+            choices: [
+                `$15\\,000 \\cdot 1{,}02 \\cdot 6$`,
+                `$15\\,000 \\cdot 1{,}02^6$`,
+                `$15\\,000 \\cdot 1{,}2^6$`,
+                `$15\\,000 \\cdot 0{,}02^6$`,
+            ],
+            correct: 1,
+            solution: `Förändringsfaktorn är 1,02, och varje år multipliceras beloppet med den. På 6 år blir det $1{,}02 \\cdot 1{,}02 \\cdot \\ldots \\cdot 1{,}02 = 1{,}02^6$.
+
+**Svar:** $15\\,000 \\cdot 1{,}02^6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Beräkna hur mycket 20 000 kr har blivit efter 3 år på ett sparkonto med räntan 3 % per år.`,
+            answer: { value: 21854.54, unit: 'kr' },
+            solution: `Förändringsfaktorn är 1,03, och den används en gång för varje år:
+
+$$ 1{,}03^3 \\cdot 20\\,000\\ \\mathrm{kr} \\approx 21\\,854{,}54\\ \\mathrm{kr} $$
+
+**Svar:** 21 854,54 kr`,
+        },
+        // ── Nivå 2 (Mellan) ──────────────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Du sätter in 15 000 kr i en fond som antas växa med 4 % per år. Hur mycket är pengarna värda efter 6 år?`,
+            answer: { value: 18979.79, unit: 'kr' },
+            solution: `Förändringsfaktorn är $1{,}04$, och den används en gång för varje år:
+
+$$ 1{,}04^{6} \\cdot 15\\,000\\ \\mathrm{kr} \\approx 18\\,979{,}79\\ \\mathrm{kr} $$
+
+**Svar:** 18 979,79 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Alva sätter in 10 000 kr från sitt jobb som elevassistent på ett sparkonto med räntan 3 % per år. Hur mycket är pengarna värda efter 5 år?`,
+                    answer: { value: 11592.74, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}03$, och den används en gång för varje år:
+
+$$ 1{,}03^{5} \\cdot 10\\,000\\ \\mathrm{kr} \\approx 11\\,592{,}74\\ \\mathrm{kr} $$
+
+**Svar:** 11 592,74 kr`,
+                },
+                bygg: {
+                    question: `En snickare sätter in 40 000 kr i en fond som antas växa med 5 % per år för att kunna starta egen firma. Hur mycket är pengarna värda efter 8 år?`,
+                    answer: { value: 59098.22, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}05$, och den används en gång för varje år:
+
+$$ 1{,}05^{8} \\cdot 40\\,000\\ \\mathrm{kr} \\approx 59\\,098{,}22\\ \\mathrm{kr} $$
+
+**Svar:** 59 098,22 kr`,
+                },
+                el: {
+                    question: `En elektriker sätter in 30 000 kr i en fond som antas växa med 4 % per år. Hur mycket är pengarna värda efter 10 år?`,
+                    answer: { value: 44407.33, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}04$, och den används en gång för varje år:
+
+$$ 1{,}04^{10} \\cdot 30\\,000\\ \\mathrm{kr} \\approx 44\\,407{,}33\\ \\mathrm{kr} $$
+
+**Svar:** 44 407,33 kr`,
+                },
+                fordon: {
+                    question: `En mekaniker sparar till en egen bil och sätter in 25 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket är pengarna värda efter 4 år?`,
+                    answer: { value: 28137.72, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}03$, och den används en gång för varje år:
+
+$$ 1{,}03^{4} \\cdot 25\\,000\\ \\mathrm{kr} \\approx 28\\,137{,}72\\ \\mathrm{kr} $$
+
+**Svar:** 28 137,72 kr`,
+                },
+                frisor: {
+                    question: `En frisör sätter in 20 000 kr i en fond som antas växa med 6 % per år för att en dag kunna hyra en egen stol. Hur mycket är pengarna värda efter 7 år?`,
+                    answer: { value: 30072.61, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}06$, och den används en gång för varje år:
+
+$$ 1{,}06^{7} \\cdot 20\\,000\\ \\mathrm{kr} \\approx 30\\,072{,}61\\ \\mathrm{kr} $$
+
+**Svar:** 30 072,61 kr`,
+                },
+                handel: {
+                    question: `En butikssäljare sätter in 12 000 kr på ett sparkonto med räntan 2 % per år. Hur mycket är pengarna värda efter 5 år?`,
+                    answer: { value: 13248.97, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}02$, och den används en gång för varje år:
+
+$$ 1{,}02^{5} \\cdot 12\\,000\\ \\mathrm{kr} \\approx 13\\,248{,}97\\ \\mathrm{kr} $$
+
+**Svar:** 13 248,97 kr`,
+                },
+                hotell: {
+                    question: `En receptionist sätter in 18 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket är pengarna värda efter 6 år?`,
+                    answer: { value: 21492.94, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}03$, och den används en gång för varje år:
+
+$$ 1{,}03^{6} \\cdot 18\\,000\\ \\mathrm{kr} \\approx 21\\,492{,}94\\ \\mathrm{kr} $$
+
+**Svar:** 21 492,94 kr`,
+                },
+                industri: {
+                    question: `En svetsare sätter in 35 000 kr i en fond som antas växa med 7 % per år. Hur mycket är pengarna värda efter 8 år?`,
+                    answer: { value: 60136.52, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}07$, och den används en gång för varje år:
+
+$$ 1{,}07^{8} \\cdot 35\\,000\\ \\mathrm{kr} \\approx 60\\,136{,}52\\ \\mathrm{kr} $$
+
+**Svar:** 60 136,52 kr`,
+                },
+                natur: {
+                    question: `En lantbrukare sätter in 28 000 kr i en fond som antas växa med 4 % per år. Hur mycket är pengarna värda efter 5 år?`,
+                    answer: { value: 34066.28, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}04$, och den används en gång för varje år:
+
+$$ 1{,}04^{5} \\cdot 28\\,000\\ \\mathrm{kr} \\approx 34\\,066{,}28\\ \\mathrm{kr} $$
+
+**Svar:** 34 066,28 kr`,
+                },
+                restaurang: {
+                    question: `En konditor sätter in 45 000 kr i en fond som antas växa med 5 % per år för att kunna öppna ett eget konditori. Hur mycket är pengarna värda efter 6 år?`,
+                    answer: { value: 60304.3, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}05$, och den används en gång för varje år:
+
+$$ 1{,}05^{6} \\cdot 45\\,000\\ \\mathrm{kr} \\approx 60\\,304{,}30\\ \\mathrm{kr} $$
+
+**Svar:** 60 304,30 kr`,
+                },
+                vvs: {
+                    question: `En fastighetsskötare sätter in 32 000 kr på ett sparkonto med räntan 3 % per år. Hur mycket är pengarna värda efter 7 år?`,
+                    answer: { value: 39355.96, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}03$, och den används en gång för varje år:
+
+$$ 1{,}03^{7} \\cdot 32\\,000\\ \\mathrm{kr} \\approx 39\\,355{,}96\\ \\mathrm{kr} $$
+
+**Svar:** 39 355,96 kr`,
+                },
+                vard: {
+                    question: `En undersköterska sätter in 16 000 kr i en fond som antas växa med 4 % per år. Hur mycket är pengarna värda efter 5 år?`,
+                    answer: { value: 19466.45, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $1{,}04$, och den används en gång för varje år:
+
+$$ 1{,}04^{5} \\cdot 16\\,000\\ \\mathrm{kr} \\approx 19\\,466{,}45\\ \\mathrm{kr} $$
+
+**Svar:** 19 466,45 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Du sätter in 10 000 kr på ett sparkonto med räntan 4 % per år. Hur mycket ränta har du fått sammanlagt efter 5 år?`,
+            answer: { value: 2166.53, unit: 'kr' },
+            solution: `Efter 5 år finns det
+
+$$ 1{,}04^5 \\cdot 10\\,000\\ \\mathrm{kr} \\approx 12\\,166{,}53\\ \\mathrm{kr} $$
+
+på kontot. Räntan är det som tillkommit:
+
+$$ 12\\,166{,}53\\ \\mathrm{kr} - 10\\,000\\ \\mathrm{kr} = 2\\,166{,}53\\ \\mathrm{kr} $$
+
+**Svar:** 2 166,53 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Om 3 år vill du ha 30 000 kr. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 3 % per år? Avrunda till hela kronor.`,
+            answer: { value: 27454, unit: 'kr' },
+            solution: `Det som sätts in i dag multipliceras med $1{,}03^{3}$ på 3 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{30\\,000\\ \\mathrm{kr}}{1{,}03^{3}} \\approx 27\\,454\\ \\mathrm{kr} $$
+
+**Svar:** 27 454 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Om 2 år vill Alva ha 20 000 kr till ett körkort. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 2,5 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 19036, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}025^{2}$ på 2 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{20\\,000\\ \\mathrm{kr}}{1{,}025^{2}} \\approx 19\\,036\\ \\mathrm{kr} $$
+
+**Svar:** 19 036 kr`,
+                },
+                bygg: {
+                    question: `Om 4 år vill en träarbetare ha 60 000 kr till en släpkärra och verktyg. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 3 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 53309, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}03^{4}$ på 4 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{60\\,000\\ \\mathrm{kr}}{1{,}03^{4}} \\approx 53\\,309\\ \\mathrm{kr} $$
+
+**Svar:** 53 309 kr`,
+                },
+                el: {
+                    question: `Om 5 år vill en elektriker ha 50 000 kr till egna mätinstrument och verktyg. Hur mycket behöver sättas in i dag på en fond som antas växa med 4 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 41096, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}04^{5}$ på 5 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{50\\,000\\ \\mathrm{kr}}{1{,}04^{5}} \\approx 41\\,096\\ \\mathrm{kr} $$
+
+**Svar:** 41 096 kr`,
+                },
+                fordon: {
+                    question: `Om 3 år vill Kevin ha 40 000 kr till körkort för buss. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 3 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 36606, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}03^{3}$ på 3 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{40\\,000\\ \\mathrm{kr}}{1{,}03^{3}} \\approx 36\\,606\\ \\mathrm{kr} $$
+
+**Svar:** 36 606 kr`,
+                },
+                frisor: {
+                    question: `Om 6 år vill en frisör ha 80 000 kr till inredningen av en egen salong. Hur mycket behöver sättas in i dag på en fond som antas växa med 5 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 59697, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}05^{6}$ på 6 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{80\\,000\\ \\mathrm{kr}}{1{,}05^{6}} \\approx 59\\,697\\ \\mathrm{kr} $$
+
+**Svar:** 59 697 kr`,
+                },
+                handel: {
+                    question: `Om 2 år vill en butikssäljare ha 25 000 kr till en kurs i e-handel. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 2 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 24029, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}02^{2}$ på 2 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{25\\,000\\ \\mathrm{kr}}{1{,}02^{2}} \\approx 24\\,029\\ \\mathrm{kr} $$
+
+**Svar:** 24 029 kr`,
+                },
+                hotell: {
+                    question: `Om 4 år vill Lova ha 35 000 kr till resa och boende för ett säsongsjobb utomlands. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 3 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 31097, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}03^{4}$ på 4 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{35\\,000\\ \\mathrm{kr}}{1{,}03^{4}} \\approx 31\\,097\\ \\mathrm{kr} $$
+
+**Svar:** 31 097 kr`,
+                },
+                industri: {
+                    question: `Om 8 år vill en operatör ha 70 000 kr till kontantinsatsen för en lägenhet. Hur mycket behöver sättas in i dag på en fond som antas växa med 6 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 43919, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}06^{8}$ på 8 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{70\\,000\\ \\mathrm{kr}}{1{,}06^{8}} \\approx 43\\,919\\ \\mathrm{kr} $$
+
+**Svar:** 43 919 kr`,
+                },
+                natur: {
+                    question: `Om 3 år vill Anton ha 45 000 kr till en motorsåg, en röjsåg och skyddsutrustning. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 3 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 41181, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}03^{3}$ på 3 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{45\\,000\\ \\mathrm{kr}}{1{,}03^{3}} \\approx 41\\,181\\ \\mathrm{kr} $$
+
+**Svar:** 41 181 kr`,
+                },
+                restaurang: {
+                    question: `Om 5 år vill en kock ha 100 000 kr till en egen food truck. Hur mycket behöver sättas in i dag på en fond som antas växa med 5 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 78353, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}05^{5}$ på 5 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{100\\,000\\ \\mathrm{kr}}{1{,}05^{5}} \\approx 78\\,353\\ \\mathrm{kr} $$
+
+**Svar:** 78 353 kr`,
+                },
+                vvs: {
+                    question: `Om 4 år vill en rörmontör ha 55 000 kr till en egen servicebil. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 3 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 48867, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}03^{4}$ på 4 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{55\\,000\\ \\mathrm{kr}}{1{,}03^{4}} \\approx 48\\,867\\ \\mathrm{kr} $$
+
+**Svar:** 48 867 kr`,
+                },
+                vard: {
+                    question: `Om 2 år vill en undersköterska ha 24 000 kr att leva på under en utbildning. Hur mycket behöver sättas in i dag på ett sparkonto med räntan 2,5 % per år? Avrunda till hela kronor.`,
+                    answer: { value: 22844, unit: 'kr' },
+                    solution: `Det som sätts in i dag multipliceras med $1{,}025^{2}$ på 2 år. Vi räknar baklänges och delar:
+
+$$ \\dfrac{24\\,000\\ \\mathrm{kr}}{1{,}025^{2}} \\approx 22\\,844\\ \\mathrm{kr} $$
+
+**Svar:** 22 844 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Noel ska spara 10 000 kr i fem år. Bank A ger 3 % ränta per år. Bank B ger 2 % det första året och sedan 4 % per år. Vilken bank ger mest, och hur mycket mer?`,
+            answer: { value: 339.82, unit: 'kr' },
+            solution: `Bank A:
+
+$$ 1{,}03^5 \\cdot 10\\,000\\ \\mathrm{kr} \\approx 11\\,592{,}74\\ \\mathrm{kr} $$
+
+Bank B: först ett år med faktorn 1,02 och sedan fyra år med faktorn 1,04:
+
+$$ 1{,}02 \\cdot 1{,}04^4 \\cdot 10\\,000\\ \\mathrm{kr} \\approx 11\\,932{,}56\\ \\mathrm{kr} $$
+
+Skillnaden är
+
+$$ 11\\,932{,}56\\ \\mathrm{kr} - 11\\,592{,}74\\ \\mathrm{kr} = 339{,}82\\ \\mathrm{kr} $$
+
+**Svar:** Bank B, 339,82 kr mer`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Agnes satte in 25 000 kr på ett sparkonto. Efter ett år fanns det 25 750 kr på kontot. Vilken ränta har kontot?`,
+            answer: { value: 3, unit: '%' },
+            solution: `Räntan i kronor är
+
+$$ 25\\,750\\ \\mathrm{kr} - 25\\,000\\ \\mathrm{kr} = 750\\ \\mathrm{kr} $$
+
+Räntan i procent är räntan delat med insättningen:
+
+$$ \\dfrac{750}{25\\,000} = 0{,}03 = 3\\ \\% $$
+
+**Svar:** 3 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ida har 30 000 kr i en fond. Ett år ökar fonden med 12 %, och året efter minskar den med 8 %. Hur mycket är pengarna värda efter de två åren?`,
+            answer: { value: 30912, unit: 'kr' },
+            solution: `Förändringsfaktorerna är 1,12 och 0,92. Den andra förändringen räknas på det nya värdet:
+
+$$ 1{,}12 \\cdot 0{,}92 \\cdot 30\\,000\\ \\mathrm{kr} = 30\\,912\\ \\mathrm{kr} $$
+
+**Svar:** 30 912 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Det finns en tumregel för hur lång tid det tar för ett sparande att fördubblas: dela 72 med räntan i procent. Hur många år tar det ungefär att fördubbla ett sparande med räntan 6 % per år?`,
+            answer: { value: 12, unit: 'år' },
+            solution: `Enligt tumregeln:
+
+$$ \\dfrac{72}{6} = 12 $$
+
+Med räknare ser man att det stämmer bra: $1{,}06^{12} \\approx 2{,}01$, alltså ungefär dubbelt så mycket.
+
+**Svar:** Cirka 12 år`,
+        },
+        // ── Nivå 3 (Avancerad) ──────────────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Simon sätter in 10 000 kr på ett sparkonto med räntan 4 % per år. Efter hur många hela år har pengarna för första gången blivit minst 15 000 kr?`,
+            answer: { value: 11, unit: 'år' },
+            solution: `Vi prövar oss fram med räknaren:
+
+$$
+\\begin{gathered}
+1{,}04^{10} \\cdot 10\\,000 \\approx 14\\,802
+\\\\[0.4em]
+1{,}04^{11} \\cdot 10\\,000 \\approx 15\\,395
+\\end{gathered}
+$$
+
+Efter 10 år räcker det inte, men efter 11 år är det mer än 15 000 kr.
+
+**Svar:** 11 år`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Efter två år har 20 000 kr på ett sparkonto blivit 22 050 kr. Räntan har varit lika stor båda åren. Vilken är räntan?`,
+            answer: { value: 5, unit: '%' },
+            solution: `Förändringsfaktorn i kvadrat är
+
+$$ \\dfrac{22\\,050}{20\\,000} = 1{,}1025 $$
+
+Vi prövar: $1{,}05^2 = 1{,}05 \\cdot 1{,}05 = 1{,}1025$. Förändringsfaktorn är alltså 1,05, och räntan är 5 %.
+
+**Svar:** 5 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Klara sätter in 10 000 kr på ett sparkonto med räntan 3 % per år. Ett år senare sätter hon in 10 000 kr till. Hur mycket finns det på kontot två år efter den första insättningen?`,
+            answer: { value: 20909, unit: 'kr' },
+            solution: `Den första insättningen har vuxit i två år och den andra i ett år:
+
+$$
+\\begin{gathered}
+1{,}03^2 \\cdot 10\\,000\\ \\mathrm{kr} = 10\\,609\\ \\mathrm{kr}
+\\\\[0.4em]
+1{,}03 \\cdot 10\\,000\\ \\mathrm{kr} = 10\\,300\\ \\mathrm{kr}
+\\end{gathered}
+$$
+
+Tillsammans:
+
+$$ 10\\,609\\ \\mathrm{kr} + 10\\,300\\ \\mathrm{kr} = 20\\,909\\ \\mathrm{kr} $$
+
+**Svar:** 20 909 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Räntan på ett sparkonto är 2 % per år, och priserna stiger med 3 % per år. Vad händer med det man kan köpa för pengarna på kontot?`,
+            choices: [
+                `Man kan köpa mer, eftersom pengarna växer.`,
+                `Man kan köpa lika mycket.`,
+                `Man kan köpa 5 % mer.`,
+                `Man kan köpa mindre, eftersom priserna stiger snabbare än pengarna växer.`,
+            ],
+            correct: 3,
+            solution: `Pengarna växer med 2 % per år, men det man vill köpa blir 3 % dyrare. Priserna växer snabbare, så pengarna räcker till mindre för varje år.
+
+**Svar:** Man kan köpa mindre, eftersom priserna stiger snabbare än pengarna växer.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En fond antas växa med 7 % per år. Efter hur många hela år har ett sparande i fonden för första gången blivit minst dubbelt så stort?`,
+            answer: { value: 11, unit: 'år' },
+            solution: `Sparandet har fördubblats när förändringsfaktorn upphöjd till antalet år är minst 2. Tumregeln ger $72/7 \\approx 10$ år, så vi prövar runt 10:
+
+$$
+\\begin{gathered}
+1{,}07^{10} \\approx 1{,}97
+\\\\[0.4em]
+1{,}07^{11} \\approx 2{,}10
+\\end{gathered}
+$$
+
+**Svar:** 11 år`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Sixten sätter in 1 000 kr på ett sparkonto den 1 januari tre år i rad. Räntan är 3 % per år och läggs till vid årets slut. Hur mycket finns det på kontot direkt efter den tredje insättningen?`,
+            answer: { value: 3090.9, unit: 'kr' },
+            solution: `Den första insättningen har vuxit i två år, den andra i ett år och den tredje inte alls:
+
+$$
+\\begin{gathered}
+1{,}03^2 \\cdot 1\\,000 + 1{,}03 \\cdot 1\\,000 + 1\\,000
+\\\\[0.4em]
+= 1\\,060{,}90 + 1\\,030 + 1\\,000 = 3\\,090{,}90
+\\end{gathered}
+$$
+
+**Svar:** 3 090,90 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Dina har 40 000 kr på ett sparkonto med räntan 2,5 % per år. Banken drar 30 % skatt på räntan. Hur mycket ökar sparandet med på ett år när skatten är dragen?`,
+            answer: { value: 700, unit: 'kr' },
+            solution: `Räntan är
+
+$$ 0{,}025 \\cdot 40\\,000\\ \\mathrm{kr} = 1\\,000\\ \\mathrm{kr} $$
+
+Efter 30 % skatt blir 70 % kvar:
+
+$$ 0{,}70 \\cdot 1\\,000\\ \\mathrm{kr} = 700\\ \\mathrm{kr} $$
+
+**Svar:** 700 kr`,
+        },
+    ],
+    'ma1a-5.3': [
+        // ── Nivå 1 (Grund) ──────────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Mattias lånar 10 000 kr med räntan 12 % per år. Hur mycket ränta betalar han på ett år, om han inte amorterar något?`,
+            answer: { value: 1200, unit: 'kr' },
+            solution: `10 % av 10 000 kr är 1 000 kr och 2 % är 200 kr, så 12 % är
+
+$$ 1\\,000\\ \\mathrm{kr} + 200\\ \\mathrm{kr} = 1\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 1 200 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Räntan på ett lån är 6 000 kr per år. Hur mycket är räntan per månad?`,
+            answer: { value: 500, unit: 'kr' },
+            solution: `Ett år har 12 månader:
+
+$$ \\dfrac{6\\,000\\ \\mathrm{kr}}{12} = 500\\ \\mathrm{kr} $$
+
+**Svar:** 500 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är amortering?`,
+            choices: [
+                `Räntan på lånet`,
+                `En avgift för att ta lånet`,
+                `Hela lånet på en gång`,
+                `Den del av lånet som betalas tillbaka`,
+            ],
+            correct: 3,
+            solution: `Amortering är det man betalar tillbaka av själva lånet. Amorteringen minskar skulden, medan räntan är det lånet kostar.
+
+**Svar:** Den del av lånet som betalas tillbaka`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Ett lån på 60 000 kr ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är amorteringen varje månad?`,
+            answer: { value: 1000, unit: 'kr' },
+            solution: `5 år är $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{60\\,000\\ \\mathrm{kr}}{60} = 1\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 1 000 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsledare tar ett billån på 72 000 kr som ska betalas tillbaka med lika stor amortering varje månad i 3 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 2000, unit: 'kr' },
+                    solution: `3 år är $3 \\cdot 12 = 36$ månader:
+
+$$ \\dfrac{72\\,000\\ \\mathrm{kr}}{36} = 2\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 2 000 kr`,
+                },
+                bygg: {
+                    question: `En byggfirma lånar 96 000 kr till en släpvagn och verktyg. Lånet ska betalas tillbaka med lika stor amortering varje månad i 4 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 2000, unit: 'kr' },
+                    solution: `4 år är $4 \\cdot 12 = 48$ månader:
+
+$$ \\dfrac{96\\,000\\ \\mathrm{kr}}{48} = 2\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 2 000 kr`,
+                },
+                el: {
+                    question: `En elfirma lånar 150 000 kr till en servicebil. Lånet ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 2500, unit: 'kr' },
+                    solution: `5 år är $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{150\\,000\\ \\mathrm{kr}}{60} = 2\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 2 500 kr`,
+                },
+                fordon: {
+                    question: `Ett åkeri lånar 540 000 kr till en begagnad lastbil. Lånet ska betalas tillbaka med lika stor amortering varje månad i 6 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 7500, unit: 'kr' },
+                    solution: `6 år är $6 \\cdot 12 = 72$ månader:
+
+$$ \\dfrac{540\\,000\\ \\mathrm{kr}}{72} = 7\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 7 500 kr`,
+                },
+                frisor: {
+                    question: `En salong lånar 48 000 kr till nya frisörstolar och tvättstolar. Lånet ska betalas tillbaka med lika stor amortering varje månad i 2 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 2000, unit: 'kr' },
+                    solution: `2 år är $2 \\cdot 12 = 24$ månader:
+
+$$ \\dfrac{48\\,000\\ \\mathrm{kr}}{24} = 2\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 2 000 kr`,
+                },
+                handel: {
+                    question: `En butik lånar 36 000 kr till ett nytt kassasystem. Lånet ska betalas tillbaka med lika stor amortering varje månad i 3 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 1000, unit: 'kr' },
+                    solution: `3 år är $3 \\cdot 12 = 36$ månader:
+
+$$ \\dfrac{36\\,000\\ \\mathrm{kr}}{36} = 1\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 1 000 kr`,
+                },
+                hotell: {
+                    question: `Ett vandrarhem lånar 240 000 kr till nya sängar. Lånet ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 4000, unit: 'kr' },
+                    solution: `5 år är $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{240\\,000\\ \\mathrm{kr}}{60} = 4\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 4 000 kr`,
+                },
+                industri: {
+                    question: `En verkstad lånar 600 000 kr till en svetsrobot. Lånet ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 10000, unit: 'kr' },
+                    solution: `5 år är $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{600\\,000\\ \\mathrm{kr}}{60} = 10\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 10 000 kr`,
+                },
+                natur: {
+                    question: `En skogsägare lånar 120 000 kr till en fyrhjuling med skogsvagn. Lånet ska betalas tillbaka med lika stor amortering varje månad i 4 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 2500, unit: 'kr' },
+                    solution: `4 år är $4 \\cdot 12 = 48$ månader:
+
+$$ \\dfrac{120\\,000\\ \\mathrm{kr}}{48} = 2\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 2 500 kr`,
+                },
+                restaurang: {
+                    question: `En restaurang lånar 144 000 kr till en ny ugn. Lånet ska betalas tillbaka med lika stor amortering varje månad i 4 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 3000, unit: 'kr' },
+                    solution: `4 år är $4 \\cdot 12 = 48$ månader:
+
+$$ \\dfrac{144\\,000\\ \\mathrm{kr}}{48} = 3\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 3 000 kr`,
+                },
+                vvs: {
+                    question: `En rörmontör lånar 72 000 kr till en inspektionskamera och ett pressverktyg. Lånet ska betalas tillbaka med lika stor amortering varje månad i 3 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 2000, unit: 'kr' },
+                    solution: `3 år är $3 \\cdot 12 = 36$ månader:
+
+$$ \\dfrac{72\\,000\\ \\mathrm{kr}}{36} = 2\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 2 000 kr`,
+                },
+                vard: {
+                    question: `En undersköterska tar ett billån på 90 000 kr som ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är amorteringen varje månad?`,
+                    answer: { value: 1500, unit: 'kr' },
+                    solution: `5 år är $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{90\\,000\\ \\mathrm{kr}}{60} = 1\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 1 500 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett lån på 50 000 kr har räntan 6 % per år. Hur stor är räntan den första månaden?`,
+            answer: { value: 250, unit: 'kr' },
+            solution: `Räntan för ett år är 6 % av 50 000 kr:
+
+$$ 0{,}06 \\cdot 50\\,000\\ \\mathrm{kr} = 3\\,000\\ \\mathrm{kr} $$
+
+För en månad:
+
+$$ \\dfrac{3\\,000\\ \\mathrm{kr}}{12} = 250\\ \\mathrm{kr} $$
+
+**Svar:** 250 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En månad är amorteringen 1 500 kr och räntan 400 kr. Hur stor är månadskostnaden?`,
+            answer: { value: 1900, unit: 'kr' },
+            solution: `Månadskostnaden är amorteringen plus räntan:
+
+$$ 1\\,500\\ \\mathrm{kr} + 400\\ \\mathrm{kr} = 1\\,900\\ \\mathrm{kr} $$
+
+**Svar:** 1 900 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skulden på ett lån är 80 000 kr. Varje år amorteras 20 000 kr. Hur stor är skulden efter 3 år?`,
+            answer: { value: 20000, unit: 'kr' },
+            solution: `På 3 år amorteras $3 \\cdot 20\\,000\\ \\mathrm{kr} = 60\\,000\\ \\mathrm{kr}$. Kvar är
+
+$$ 80\\,000\\ \\mathrm{kr} - 60\\,000\\ \\mathrm{kr} = 20\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 20 000 kr`,
+        },
+        // ── Nivå 2 (Mellan) ──────────────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett billån på 90 000 kr har räntan 7 % per år och ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är månadskostnaden den första månaden?`,
+            answer: { value: 2025, unit: 'kr' },
+            solution: `Amorteringen är lånet delat på $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{90\\,000\\ \\mathrm{kr}}{60} = 1\\,500\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}07 \\cdot 90\\,000\\ \\mathrm{kr}}{12} = 525\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 1\\,500\\ \\mathrm{kr} + 525\\ \\mathrm{kr} = 2\\,025\\ \\mathrm{kr} $$
+
+**Svar:** 2 025 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En barnskötare tar ett billån på 60 000 kr. Lånet har räntan 8 % per år och ska betalas tillbaka med lika stor amortering varje månad i 4 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 1650, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $4 \\cdot 12 = 48$ månader:
+
+$$ \\dfrac{60\\,000\\ \\mathrm{kr}}{48} = 1\\,250\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}08 \\cdot 60\\,000\\ \\mathrm{kr}}{12} = 400\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 1\\,250\\ \\mathrm{kr} + 400\\ \\mathrm{kr} = 1\\,650\\ \\mathrm{kr} $$
+
+**Svar:** 1 650 kr`,
+                },
+                bygg: {
+                    question: `En byggfirma lånar 180 000 kr till en minigrävare. Lånet har räntan 6 % per år och ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 3900, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{180\\,000\\ \\mathrm{kr}}{60} = 3\\,000\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}06 \\cdot 180\\,000\\ \\mathrm{kr}}{12} = 900\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 3\\,000\\ \\mathrm{kr} + 900\\ \\mathrm{kr} = 3\\,900\\ \\mathrm{kr} $$
+
+**Svar:** 3 900 kr`,
+                },
+                el: {
+                    question: `En elfirma lånar 240 000 kr till en elbil som servicebil. Lånet har räntan 5 % per år och ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 5000, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{240\\,000\\ \\mathrm{kr}}{60} = 4\\,000\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}05 \\cdot 240\\,000\\ \\mathrm{kr}}{12} = 1\\,000\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 4\\,000\\ \\mathrm{kr} + 1\\,000\\ \\mathrm{kr} = 5\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 5 000 kr`,
+                },
+                fordon: {
+                    question: `Ett åkeri lånar 720 000 kr till en begagnad lastbil. Lånet har räntan 6 % per år och ska betalas tillbaka med lika stor amortering varje månad i 6 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 13600, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $6 \\cdot 12 = 72$ månader:
+
+$$ \\dfrac{720\\,000\\ \\mathrm{kr}}{72} = 10\\,000\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}06 \\cdot 720\\,000\\ \\mathrm{kr}}{12} = 3\\,600\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 10\\,000\\ \\mathrm{kr} + 3\\,600\\ \\mathrm{kr} = 13\\,600\\ \\mathrm{kr} $$
+
+**Svar:** 13 600 kr`,
+                },
+                frisor: {
+                    question: `En frisör lånar 96 000 kr för att bygga om sin salong. Lånet har räntan 7,5 % per år och ska betalas tillbaka med lika stor amortering varje månad i 4 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 2600, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $4 \\cdot 12 = 48$ månader:
+
+$$ \\dfrac{96\\,000\\ \\mathrm{kr}}{48} = 2\\,000\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}075 \\cdot 96\\,000\\ \\mathrm{kr}}{12} = 600\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,000\\ \\mathrm{kr} + 600\\ \\mathrm{kr} = 2\\,600\\ \\mathrm{kr} $$
+
+**Svar:** 2 600 kr`,
+                },
+                handel: {
+                    question: `En butik lånar 60 000 kr till nya hyllor och skyltar. Lånet har räntan 9 % per år och ska betalas tillbaka med lika stor amortering varje månad i 2 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 2950, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $2 \\cdot 12 = 24$ månader:
+
+$$ \\dfrac{60\\,000\\ \\mathrm{kr}}{24} = 2\\,500\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}09 \\cdot 60\\,000\\ \\mathrm{kr}}{12} = 450\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,500\\ \\mathrm{kr} + 450\\ \\mathrm{kr} = 2\\,950\\ \\mathrm{kr} $$
+
+**Svar:** 2 950 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell lånar 300 000 kr till en ny frukostmatsal. Lånet har räntan 4,8 % per år och ska betalas tillbaka med lika stor amortering varje månad i 10 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 3700, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $10 \\cdot 12 = 120$ månader:
+
+$$ \\dfrac{300\\,000\\ \\mathrm{kr}}{120} = 2\\,500\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}048 \\cdot 300\\,000\\ \\mathrm{kr}}{12} = 1\\,200\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,500\\ \\mathrm{kr} + 1\\,200\\ \\mathrm{kr} = 3\\,700\\ \\mathrm{kr} $$
+
+**Svar:** 3 700 kr`,
+                },
+                industri: {
+                    question: `En verkstad lånar 960 000 kr till en kantpress. Lånet har räntan 5 % per år och ska betalas tillbaka med lika stor amortering varje månad i 8 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 14000, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $8 \\cdot 12 = 96$ månader:
+
+$$ \\dfrac{960\\,000\\ \\mathrm{kr}}{96} = 10\\,000\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}05 \\cdot 960\\,000\\ \\mathrm{kr}}{12} = 4\\,000\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 10\\,000\\ \\mathrm{kr} + 4\\,000\\ \\mathrm{kr} = 14\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 14 000 kr`,
+                },
+                natur: {
+                    question: `En lantbrukare lånar 480 000 kr till en begagnad traktor. Lånet har räntan 6 % per år och ska betalas tillbaka med lika stor amortering varje månad i 8 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 7400, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $8 \\cdot 12 = 96$ månader:
+
+$$ \\dfrac{480\\,000\\ \\mathrm{kr}}{96} = 5\\,000\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}06 \\cdot 480\\,000\\ \\mathrm{kr}}{12} = 2\\,400\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 5\\,000\\ \\mathrm{kr} + 2\\,400\\ \\mathrm{kr} = 7\\,400\\ \\mathrm{kr} $$
+
+**Svar:** 7 400 kr`,
+                },
+                restaurang: {
+                    question: `Ett bageri lånar 120 000 kr till en degblandare. Lånet har räntan 8 % per år och ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 2800, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{120\\,000\\ \\mathrm{kr}}{60} = 2\\,000\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}08 \\cdot 120\\,000\\ \\mathrm{kr}}{12} = 800\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,000\\ \\mathrm{kr} + 800\\ \\mathrm{kr} = 2\\,800\\ \\mathrm{kr} $$
+
+**Svar:** 2 800 kr`,
+                },
+                vvs: {
+                    question: `En fastighetsfirma lånar 150 000 kr till en servicebil. Lånet har räntan 6 % per år och ska betalas tillbaka med lika stor amortering varje månad i 5 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 3250, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $5 \\cdot 12 = 60$ månader:
+
+$$ \\dfrac{150\\,000\\ \\mathrm{kr}}{60} = 2\\,500\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}06 \\cdot 150\\,000\\ \\mathrm{kr}}{12} = 750\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,500\\ \\mathrm{kr} + 750\\ \\mathrm{kr} = 3\\,250\\ \\mathrm{kr} $$
+
+**Svar:** 3 250 kr`,
+                },
+                vard: {
+                    question: `En undersköterska tar ett billån på 72 000 kr. Lånet har räntan 7 % per år och ska betalas tillbaka med lika stor amortering varje månad i 4 år. Hur stor är månadskostnaden den första månaden?`,
+                    answer: { value: 1920, unit: 'kr' },
+                    solution: `Amorteringen är lånet delat på $4 \\cdot 12 = 48$ månader:
+
+$$ \\dfrac{72\\,000\\ \\mathrm{kr}}{48} = 1\\,500\\ \\mathrm{kr} $$
+
+Räntan den första månaden:
+
+$$ \\dfrac{0{,}07 \\cdot 72\\,000\\ \\mathrm{kr}}{12} = 420\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 1\\,500\\ \\mathrm{kr} + 420\\ \\mathrm{kr} = 1\\,920\\ \\mathrm{kr} $$
+
+**Svar:** 1 920 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett lån på 100 000 kr har räntan 6 % per år och amorteras med 2 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 2 år?`,
+            answer: { value: 2260, unit: 'kr' },
+            solution: `På 24 månader har lånet amorterats med $24 \\cdot 2\\,000\\ \\mathrm{kr} = 48\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 100\\,000\\ \\mathrm{kr} - 48\\,000\\ \\mathrm{kr} = 52\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}06 \\cdot 52\\,000\\ \\mathrm{kr}}{12} = 260\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,000\\ \\mathrm{kr} + 260\\ \\mathrm{kr} = 2\\,260\\ \\mathrm{kr} $$
+
+**Svar:** 2 260 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsledares billån på 50 000 kr har räntan 7,2 % per år och amorteras med 1 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 3 år?`,
+                    answer: { value: 1084, unit: 'kr' },
+                    solution: `På 36 månader har lånet amorterats med $36 \\cdot 1\\,000\\ \\mathrm{kr} = 36\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 50\\,000\\ \\mathrm{kr} - 36\\,000\\ \\mathrm{kr} = 14\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}072 \\cdot 14\\,000\\ \\mathrm{kr}}{12} = 84\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 1\\,000\\ \\mathrm{kr} + 84\\ \\mathrm{kr} = 1\\,084\\ \\mathrm{kr} $$
+
+**Svar:** 1 084 kr`,
+                },
+                bygg: {
+                    question: `En byggfirmas lån på 240 000 kr för en skåpbil har räntan 6 % per år och amorteras med 4 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 2 år?`,
+                    answer: { value: 4720, unit: 'kr' },
+                    solution: `På 24 månader har lånet amorterats med $24 \\cdot 4\\,000\\ \\mathrm{kr} = 96\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 240\\,000\\ \\mathrm{kr} - 96\\,000\\ \\mathrm{kr} = 144\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}06 \\cdot 144\\,000\\ \\mathrm{kr}}{12} = 720\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 4\\,000\\ \\mathrm{kr} + 720\\ \\mathrm{kr} = 4\\,720\\ \\mathrm{kr} $$
+
+**Svar:** 4 720 kr`,
+                },
+                el: {
+                    question: `En elfirmas lån på 160 000 kr för en servicebil har räntan 6 % per år och amorteras med 2 500 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 3 år?`,
+                    answer: { value: 2850, unit: 'kr' },
+                    solution: `På 36 månader har lånet amorterats med $36 \\cdot 2\\,500\\ \\mathrm{kr} = 90\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 160\\,000\\ \\mathrm{kr} - 90\\,000\\ \\mathrm{kr} = 70\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}06 \\cdot 70\\,000\\ \\mathrm{kr}}{12} = 350\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,500\\ \\mathrm{kr} + 350\\ \\mathrm{kr} = 2\\,850\\ \\mathrm{kr} $$
+
+**Svar:** 2 850 kr`,
+                },
+                fordon: {
+                    question: `Ett åkeris lån på 900 000 kr för en lastbil har räntan 4,8 % per år och amorteras med 12 500 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 4 år?`,
+                    answer: { value: 13700, unit: 'kr' },
+                    solution: `På 48 månader har lånet amorterats med $48 \\cdot 12\\,500\\ \\mathrm{kr} = 600\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 900\\,000\\ \\mathrm{kr} - 600\\,000\\ \\mathrm{kr} = 300\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}048 \\cdot 300\\,000\\ \\mathrm{kr}}{12} = 1\\,200\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 12\\,500\\ \\mathrm{kr} + 1\\,200\\ \\mathrm{kr} = 13\\,700\\ \\mathrm{kr} $$
+
+**Svar:** 13 700 kr`,
+                },
+                frisor: {
+                    question: `En salongs lån på 90 000 kr för inredningen har räntan 8 % per år och amorteras med 1 500 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 2 år?`,
+                    answer: { value: 1860, unit: 'kr' },
+                    solution: `På 24 månader har lånet amorterats med $24 \\cdot 1\\,500\\ \\mathrm{kr} = 36\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 90\\,000\\ \\mathrm{kr} - 36\\,000\\ \\mathrm{kr} = 54\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}08 \\cdot 54\\,000\\ \\mathrm{kr}}{12} = 360\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 1\\,500\\ \\mathrm{kr} + 360\\ \\mathrm{kr} = 1\\,860\\ \\mathrm{kr} $$
+
+**Svar:** 1 860 kr`,
+                },
+                handel: {
+                    question: `En butiks lån på 72 000 kr för kyldiskar har räntan 6 % per år och amorteras med 2 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 2 år?`,
+                    answer: { value: 2120, unit: 'kr' },
+                    solution: `På 24 månader har lånet amorterats med $24 \\cdot 2\\,000\\ \\mathrm{kr} = 48\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 72\\,000\\ \\mathrm{kr} - 48\\,000\\ \\mathrm{kr} = 24\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}06 \\cdot 24\\,000\\ \\mathrm{kr}}{12} = 120\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,000\\ \\mathrm{kr} + 120\\ \\mathrm{kr} = 2\\,120\\ \\mathrm{kr} $$
+
+**Svar:** 2 120 kr`,
+                },
+                hotell: {
+                    question: `Ett vandrarhems lån på 360 000 kr för renoveringen har räntan 5 % per år och amorteras med 3 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 4 år?`,
+                    answer: { value: 3900, unit: 'kr' },
+                    solution: `På 48 månader har lånet amorterats med $48 \\cdot 3\\,000\\ \\mathrm{kr} = 144\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 360\\,000\\ \\mathrm{kr} - 144\\,000\\ \\mathrm{kr} = 216\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}05 \\cdot 216\\,000\\ \\mathrm{kr}}{12} = 900\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 3\\,000\\ \\mathrm{kr} + 900\\ \\mathrm{kr} = 3\\,900\\ \\mathrm{kr} $$
+
+**Svar:** 3 900 kr`,
+                },
+                industri: {
+                    question: `En verkstads lån på 1 200 000 kr för en CNC-maskin har räntan 6 % per år och amorteras med 20 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 3 år?`,
+                    answer: { value: 22400, unit: 'kr' },
+                    solution: `På 36 månader har lånet amorterats med $36 \\cdot 20\\,000\\ \\mathrm{kr} = 720\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 1\\,200\\,000\\ \\mathrm{kr} - 720\\,000\\ \\mathrm{kr} = 480\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}06 \\cdot 480\\,000\\ \\mathrm{kr}}{12} = 2\\,400\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 20\\,000\\ \\mathrm{kr} + 2\\,400\\ \\mathrm{kr} = 22\\,400\\ \\mathrm{kr} $$
+
+**Svar:** 22 400 kr`,
+                },
+                natur: {
+                    question: `En lantbrukares lån på 600 000 kr för en traktor har räntan 6 % per år och amorteras med 5 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 5 år?`,
+                    answer: { value: 6500, unit: 'kr' },
+                    solution: `På 60 månader har lånet amorterats med $60 \\cdot 5\\,000\\ \\mathrm{kr} = 300\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 600\\,000\\ \\mathrm{kr} - 300\\,000\\ \\mathrm{kr} = 300\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}06 \\cdot 300\\,000\\ \\mathrm{kr}}{12} = 1\\,500\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 5\\,000\\ \\mathrm{kr} + 1\\,500\\ \\mathrm{kr} = 6\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 6 500 kr`,
+                },
+                restaurang: {
+                    question: `En restaurangs lån på 240 000 kr för köksutrustning har räntan 7,5 % per år och amorteras med 4 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 2 år?`,
+                    answer: { value: 4900, unit: 'kr' },
+                    solution: `På 24 månader har lånet amorterats med $24 \\cdot 4\\,000\\ \\mathrm{kr} = 96\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 240\\,000\\ \\mathrm{kr} - 96\\,000\\ \\mathrm{kr} = 144\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}075 \\cdot 144\\,000\\ \\mathrm{kr}}{12} = 900\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 4\\,000\\ \\mathrm{kr} + 900\\ \\mathrm{kr} = 4\\,900\\ \\mathrm{kr} $$
+
+**Svar:** 4 900 kr`,
+                },
+                vvs: {
+                    question: `En VVS-firmas lån på 180 000 kr för en servicebil har räntan 6 % per år och amorteras med 3 000 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 3 år?`,
+                    answer: { value: 3360, unit: 'kr' },
+                    solution: `På 36 månader har lånet amorterats med $36 \\cdot 3\\,000\\ \\mathrm{kr} = 108\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 180\\,000\\ \\mathrm{kr} - 108\\,000\\ \\mathrm{kr} = 72\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}06 \\cdot 72\\,000\\ \\mathrm{kr}}{12} = 360\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 3\\,000\\ \\mathrm{kr} + 360\\ \\mathrm{kr} = 3\\,360\\ \\mathrm{kr} $$
+
+**Svar:** 3 360 kr`,
+                },
+                vard: {
+                    question: `En undersköterskas billån på 84 000 kr har räntan 7,2 % per år och amorteras med 1 750 kr i månaden. Hur stor är månadskostnaden när lånet har betalats av i 2 år?`,
+                    answer: { value: 2002, unit: 'kr' },
+                    solution: `På 24 månader har lånet amorterats med $24 \\cdot 1\\,750\\ \\mathrm{kr} = 42\\,000\\ \\mathrm{kr}$. Skulden är
+
+$$ 84\\,000\\ \\mathrm{kr} - 42\\,000\\ \\mathrm{kr} = 42\\,000\\ \\mathrm{kr} $$
+
+Räntan räknas på skulden som är kvar:
+
+$$ \\dfrac{0{,}072 \\cdot 42\\,000\\ \\mathrm{kr}}{12} = 252\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 1\\,750\\ \\mathrm{kr} + 252\\ \\mathrm{kr} = 2\\,002\\ \\mathrm{kr} $$
+
+**Svar:** 2 002 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett lån på 200 000 kr amorteras med 2 000 kr i månaden. Räntan är 6 % per år. Hur stor är räntan den andra månaden?`,
+            answer: { value: 990, unit: 'kr' },
+            solution: `Den första månaden är räntan
+
+$$ \\dfrac{0{,}06 \\cdot 200\\,000\\ \\mathrm{kr}}{12} = 1\\,000\\ \\mathrm{kr} $$
+
+Efter den första amorteringen är skulden $200\\,000 - 2\\,000 = 198\\,000$ kr, så den andra månaden är räntan
+
+$$ \\dfrac{0{,}06 \\cdot 198\\,000\\ \\mathrm{kr}}{12} = 990\\ \\mathrm{kr} $$
+
+Räntan blir lite mindre varje månad, eftersom skulden minskar.
+
+**Svar:** 990 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Räntan på ett lån på 300 000 kr höjs från 5 % till 6 % per år. Hur mycket mer kostar räntan per månad?`,
+            answer: { value: 250, unit: 'kr' },
+            solution: `Räntan höjs med en procentenhet. 1 % av 300 000 kr är 3 000 kr per år, och per månad blir det
+
+$$ \\dfrac{3\\,000\\ \\mathrm{kr}}{12} = 250\\ \\mathrm{kr} $$
+
+**Svar:** 250 kr mer per månad`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett lån på 150 000 kr kostar 750 kr i ränta den första månaden. Vilken är räntan i procent per år?`,
+            answer: { value: 6, unit: '%' },
+            solution: `Räntan för ett år är
+
+$$ 12 \\cdot 750\\ \\mathrm{kr} = 9\\,000\\ \\mathrm{kr} $$
+
+I procent av lånet:
+
+$$ \\dfrac{9\\,000}{150\\,000} = 0{,}06 = 6\\ \\% $$
+
+**Svar:** 6 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett lån kan betalas tillbaka med rak amortering eller som ett annuitetslån. Vad gäller för ett annuitetslån?`,
+            choices: [
+                `Amorteringen är lika stor varje månad.`,
+                `Månadskostnaden är lika stor varje månad.`,
+                `Räntan är lika stor varje månad.`,
+                `Man betalar ingen ränta.`,
+            ],
+            correct: 1,
+            solution: `Vid ett annuitetslån är månadskostnaden, alltså amortering plus ränta, lika stor varje månad. I början är det mest ränta och lite amortering, och sedan blir amorteringen större när räntan minskar. Vid rak amortering är det amorteringen som är lika stor varje månad.
+
+**Svar:** Månadskostnaden är lika stor varje månad.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Kasper lånar 40 000 kr med räntan 9 % per år. De första 3 åren behöver han inte amortera något. Hur mycket betalar han i ränta under de 3 åren?`,
+            answer: { value: 10800, unit: 'kr' },
+            solution: `Utan amortering är skulden 40 000 kr hela tiden. Räntan per år är
+
+$$ 0{,}09 \\cdot 40\\,000\\ \\mathrm{kr} = 3\\,600\\ \\mathrm{kr} $$
+
+och på 3 år
+
+$$ 3 \\cdot 3\\,600\\ \\mathrm{kr} = 10\\,800\\ \\mathrm{kr} $$
+
+Efter de 3 åren är skulden fortfarande 40 000 kr.
+
+**Svar:** 10 800 kr`,
+        },
+        // ── Nivå 3 (Avancerad) ──────────────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett lån på 120 000 kr ska betalas tillbaka med rak amortering på 5 år, alltså 2 000 kr i månaden. Räntan är 6 % per år. Den första månaden är räntan 600 kr, och den sista månaden 10 kr. Räntan minskar lika mycket varje månad. Hur mycket ränta betalar man sammanlagt?`,
+            answer: { value: 18300, unit: 'kr' },
+            solution: `Räntan minskar lika mycket varje månad, så den genomsnittliga räntan per månad är medelvärdet av den första och den sista:
+
+$$ \\dfrac{600\\ \\mathrm{kr} + 10\\ \\mathrm{kr}}{2} = 305\\ \\mathrm{kr} $$
+
+Lånet betalas under $5 \\cdot 12 = 60$ månader:
+
+$$ 60 \\cdot 305\\ \\mathrm{kr} = 18\\,300\\ \\mathrm{kr} $$
+
+**Svar:** 18 300 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett lån på 90 000 kr ska betalas tillbaka med rak amortering på 5 år. Räntan är 7 % per år. Hur stor är månadskostnaden den sista månaden?`,
+            answer: { value: 1508.75, unit: 'kr' },
+            solution: `Amorteringen är
+
+$$ \\dfrac{90\\,000\\ \\mathrm{kr}}{60} = 1\\,500\\ \\mathrm{kr} $$
+
+per månad. Före den sista betalningen är bara den sista amorteringen kvar av skulden, alltså 1 500 kr. Räntan den månaden är
+
+$$ \\dfrac{0{,}07 \\cdot 1\\,500\\ \\mathrm{kr}}{12} = 8{,}75\\ \\mathrm{kr} $$
+
+och månadskostnaden
+
+$$ 1\\,500\\ \\mathrm{kr} + 8{,}75\\ \\mathrm{kr} = 1\\,508{,}75\\ \\mathrm{kr} $$
+
+**Svar:** 1 508,75 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Lån A är 100 000 kr med räntan 6 % och rak amortering på 5 år. Lån B är 100 000 kr med räntan 5 % och rak amortering på 10 år. Räntan minskar lika mycket varje månad. Hur mycket mer betalar man sammanlagt i ränta med lån B?`,
+            answer: { value: 9958.33, unit: 'kr' },
+            solution: `**Lån A:** amorteringen är $100\\,000/60 \\approx 1\\,666{,}67$ kr. Räntan är 500 kr den första månaden och $0{,}06 \\cdot 1\\,666{,}67/12 \\approx 8{,}33$ kr den sista. Sammanlagt:
+
+$$ 60 \\cdot \\dfrac{500 + 8{,}33}{2} \\approx 15\\,250\\ \\mathrm{kr} $$
+
+**Lån B:** amorteringen är $100\\,000/120 \\approx 833{,}33$ kr. Räntan är $0{,}05 \\cdot 100\\,000/12 \\approx 416{,}67$ kr den första månaden och $0{,}05 \\cdot 833{,}33/12 \\approx 3{,}47$ kr den sista. Sammanlagt:
+
+$$ 120 \\cdot \\dfrac{416{,}67 + 3{,}47}{2} \\approx 25\\,208{,}33\\ \\mathrm{kr} $$
+
+Skillnaden:
+
+$$ 25\\,208{,}33\\ \\mathrm{kr} - 15\\,250\\ \\mathrm{kr} = 9\\,958{,}33\\ \\mathrm{kr} $$
+
+Lån B har lägre ränta och lägre månadskostnad, men eftersom skulden finns kvar längre blir räntan sammanlagt mycket större.
+
+**Svar:** 9 958,33 kr mer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Familjen Berg betalar 24 000 kr i ränta på sitt bolån under ett år. Man får dra av 30 % av räntan på skatten. Hur mycket kostar räntan familjen när avdraget är gjort?`,
+            answer: { value: 16800, unit: 'kr' },
+            solution: `Avdraget är 30 % av räntan, så familjen betalar själv 70 %:
+
+$$ 0{,}70 \\cdot 24\\,000\\ \\mathrm{kr} = 16\\,800\\ \\mathrm{kr} $$
+
+**Svar:** 16 800 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En bil kostar 200 000 kr. Den som köper bilen på lån måste betala 20 % själv som kontantinsats, och resten lånas med räntan 6 % per år och rak amortering på 5 år. Hur stor blir månadskostnaden den första månaden?`,
+            answer: { value: 3466.67, unit: 'kr' },
+            solution: `Kontantinsatsen är $0{,}20 \\cdot 200\\,000 = 40\\,000$ kr, så lånet blir
+
+$$ 200\\,000\\ \\mathrm{kr} - 40\\,000\\ \\mathrm{kr} = 160\\,000\\ \\mathrm{kr} $$
+
+Amorteringen är
+
+$$ \\dfrac{160\\,000\\ \\mathrm{kr}}{60} \\approx 2\\,666{,}67\\ \\mathrm{kr} $$
+
+och räntan den första månaden
+
+$$ \\dfrac{0{,}06 \\cdot 160\\,000\\ \\mathrm{kr}}{12} = 800\\ \\mathrm{kr} $$
+
+Månadskostnaden:
+
+$$ 2\\,666{,}67\\ \\mathrm{kr} + 800\\ \\mathrm{kr} = 3\\,466{,}67\\ \\mathrm{kr} $$
+
+**Svar:** 3 466,67 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Den första månaden är månadskostnaden för ett lån 3 000 kr, varav 2 000 kr är amortering. Räntan är 6 % per år. Hur stort är lånet?`,
+            answer: { value: 200000, unit: 'kr' },
+            solution: `Räntan den första månaden är
+
+$$ 3\\,000\\ \\mathrm{kr} - 2\\,000\\ \\mathrm{kr} = 1\\,000\\ \\mathrm{kr} $$
+
+och för ett år $12 \\cdot 1\\,000 = 12\\,000$ kr. Det är 6 % av lånet, så vi delar med 0,06:
+
+$$ \\dfrac{12\\,000\\ \\mathrm{kr}}{0{,}06} = 200\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}06 \\cdot 200\\,000 = 12\\,000$.
+
+**Svar:** 200 000 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Räntan på ett lån höjs från 4 % till 5 % per år. Banken skriver att räntan höjs med en procentenhet. Med hur många procent ökar räntekostnaden?`,
+            answer: { value: 25, unit: '%' },
+            solution: `Räntekostnaden går från 4 delar till 5 delar, en ökning med 1 del av 4:
+
+$$ \\dfrac{1}{4} = 0{,}25 = 25\\ \\% $$
+
+Räntan höjs alltså med en procentenhet, men räntekostnaden ökar med 25 %.
+
+**Svar:** 25 %`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

@@ -1063,4 +1063,497 @@
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
 
+
+  /* ======================================================================
+   * ma1a-5.1 Lön, skatt och budget, ma1a-5.2 Sparande och ränta på ränta,
+   * ma1a-5.3 Lån, ränta och amortering.
+   * Tabellerna är genererade tillsammans med textlösningarna (samma tal).
+   * ==================================================================== */
+  var LON = {
+    standard: { t: '145', h: '160', b: '23 200', s: 30, sk: 70, f: '0,70', n: '16 240' },
+    barn: { t: '150', h: '96', b: '14 400', s: 30, sk: 70, f: '0,70', n: '10 080' },
+    bygg: { t: '172', h: '165', b: '28 380', s: 30, sk: 70, f: '0,70', n: '19 866' },
+    el: { t: '160', h: '168', b: '26 880', s: 30, sk: 70, f: '0,70', n: '18 816' },
+    fordon: { t: '185', h: '160', b: '29 600', s: 31, sk: 69, f: '0,69', n: '20 424' },
+    frisor: { t: '155', h: '140', b: '21 700', s: 30, sk: 70, f: '0,70', n: '15 190' },
+    handel: { t: '160', h: '80', b: '12 800', s: 30, sk: 70, f: '0,70', n: '8 960' },
+    hotell: { t: '158', h: '150', b: '23 700', s: 30, sk: 70, f: '0,70', n: '16 590' },
+    industri: { t: '178', h: '160', b: '28 480', s: 30, sk: 70, f: '0,70', n: '19 936' },
+    natur: { t: '152', h: '170', b: '25 840', s: 30, sk: 70, f: '0,70', n: '18 088' },
+    restaurang: { t: '165', h: '150', b: '24 750', s: 30, sk: 70, f: '0,70', n: '17 325' },
+    vvs: { t: '168', h: '155', b: '26 040', s: 30, sk: 70, f: '0,70', n: '18 228' },
+    vard: { t: '170', h: '128', b: '21 760', s: 30, sk: 70, f: '0,70', n: '15 232' }
+  };
+
+  var TILLAGG = {
+    standard: { rub: 'OB-tillägg', a: '45', b: '18', x: '810', m: '27 000', y: '27 810', lon: 'Månadslön' },
+    barn: { rub: 'OB-tillägg', a: '26', b: '24', x: '624', m: '27 500', y: '28 124', lon: 'Månadslön' },
+    bygg: { rub: 'Övertid', a: '310', b: '10', x: '3 100', m: '34 000', y: '37 100', lon: 'Månadslön' },
+    el: { rub: 'Beredskap', a: '55', b: '40', x: '2 200', m: '33 000', y: '35 200', lon: 'Månadslön' },
+    fordon: { rub: 'OB-tillägg', a: '40', b: '22', x: '880', m: '31 000', y: '31 880', lon: 'Månadslön' },
+    frisor: { rub: 'Provision', a: '0,10', b: '15 000', x: '1 500', m: '24 000', y: '25 500', lon: 'Grundlön' },
+    handel: { rub: 'OB-tillägg', a: '164', b: '16', x: '2 624', m: '27 000', y: '29 624', lon: 'Månadslön' },
+    hotell: { rub: 'OB-tillägg', a: '52', b: '40', x: '2 080', m: '26 500', y: '28 580', lon: 'Månadslön' },
+    industri: { rub: 'Skifttillägg', a: '32', b: '80', x: '2 560', m: '30 000', y: '32 560', lon: 'Månadslön' },
+    natur: { rub: 'Helgtillägg', a: '60', b: '16', x: '960', m: '27 000', y: '27 960', lon: 'Månadslön' },
+    restaurang: { rub: 'OB-tillägg', a: '28', b: '30', x: '840', m: '27 500', y: '28 340', lon: 'Månadslön' },
+    vvs: { rub: 'Beredskap', a: '45', b: '48', x: '2 160', m: '30 000', y: '32 160', lon: 'Månadslön' },
+    vard: { rub: 'OB-tillägg', a: '62', b: '24', x: '1 488', m: '29 000', y: '30 488', lon: 'Månadslön' }
+  };
+
+  var SPARANDE = {
+    standard: { k: '20 000', p: '3', pp: '103', f: '1,03', n: 5, v1: '20 600', vn: '23 185,48', fond: 0 },
+    barn: { k: '12 000', p: '2,5', pp: '102,5', f: '1,025', n: 4, v1: '12 300', vn: '13 245,75', fond: 0 },
+    bygg: { k: '30 000', p: '3', pp: '103', f: '1,03', n: 5, v1: '30 900', vn: '34 778,22', fond: 0 },
+    el: { k: '25 000', p: '4', pp: '104', f: '1,04', n: 6, v1: '26 000', vn: '31 632,98', fond: 1 },
+    fordon: { k: '35 000', p: '3', pp: '103', f: '1,03', n: 3, v1: '36 050', vn: '38 245,45', fond: 0 },
+    frisor: { k: '40 000', p: '6', pp: '106', f: '1,06', n: 8, v1: '42 400', vn: '63 753,92', fond: 1 },
+    handel: { k: '15 000', p: '2,5', pp: '102,5', f: '1,025', n: 4, v1: '15 375', vn: '16 557,19', fond: 0 },
+    hotell: { k: '18 000', p: '3', pp: '103', f: '1,03', n: 3, v1: '18 540', vn: '19 669,09', fond: 0 },
+    industri: { k: '50 000', p: '7', pp: '107', f: '1,07', n: 10, v1: '53 500', vn: '98 357,57', fond: 1 },
+    natur: { k: '40 000', p: '3', pp: '103', f: '1,03', n: 5, v1: '41 200', vn: '46 370,96', fond: 0 },
+    restaurang: { k: '60 000', p: '5', pp: '105', f: '1,05', n: 6, v1: '63 000', vn: '80 405,74', fond: 1 },
+    vvs: { k: '25 000', p: '2,5', pp: '102,5', f: '1,025', n: 4, v1: '25 625', vn: '27 595,32', fond: 0 },
+    vard: { k: '20 000', p: '3', pp: '103', f: '1,03', n: 3, v1: '20 600', vn: '21 854,54', fond: 0 }
+  };
+
+  var SPARMAL = {
+    standard: { x: '50 000', f: '1,03', n: 4, ins: '44 424', namn: 'Wilma' },
+    barn: { x: '30 000', f: '1,025', n: 3, ins: '27 858', namn: 'Hugo' },
+    bygg: { x: '80 000', f: '1,03', n: 5, ins: '69 009', namn: 'Elsa' },
+    el: { x: '120 000', f: '1,04', n: 6, ins: '94 838', namn: 'Ahmed' },
+    fordon: { x: '45 000', f: '1,03', n: 2, ins: '42 417', namn: 'Linnea' },
+    frisor: { x: '150 000', f: '1,06', n: 8, ins: '94 112', namn: 'Theo' },
+    handel: { x: '40 000', f: '1,025', n: 4, ins: '36 238', namn: 'Moa' },
+    hotell: { x: '25 000', f: '1,03', n: 3, ins: '22 879', namn: 'Erik' },
+    industri: { x: '100 000', f: '1,07', n: 10, ins: '50 835', namn: 'Selma' },
+    natur: { x: '90 000', f: '1,03', n: 5, ins: '77 635', namn: 'Hampus' },
+    restaurang: { x: '200 000', f: '1,05', n: 6, ins: '149 243', namn: 'Ebba' },
+    vvs: { x: '60 000', f: '1,025', n: 4, ins: '54 357', namn: 'Ali' },
+    vard: { x: '30 000', f: '1,03', n: 3, ins: '27 454', namn: 'Julia' }
+  };
+
+  var LAN = {
+    standard: { l: '120 000', n: 5, man: 60, a: '2 000', p: '6', r: '0,06', ra: '7 200', rm: '600', tot: '2 600' },
+    barn: { l: '60 000', n: 5, man: 60, a: '1 000', p: '7,2', r: '0,072', ra: '4 320', rm: '360', tot: '1 360' },
+    bygg: { l: '240 000', n: 5, man: 60, a: '4 000', p: '6', r: '0,06', ra: '14 400', rm: '1 200', tot: '5 200' },
+    el: { l: '180 000', n: 5, man: 60, a: '3 000', p: '5', r: '0,05', ra: '9 000', rm: '750', tot: '3 750' },
+    fordon: { l: '960 000', n: 8, man: 96, a: '10 000', p: '6', r: '0,06', ra: '57 600', rm: '4 800', tot: '14 800' },
+    frisor: { l: '150 000', n: 5, man: 60, a: '2 500', p: '8', r: '0,08', ra: '12 000', rm: '1 000', tot: '3 500' },
+    handel: { l: '72 000', n: 3, man: 36, a: '2 000', p: '7,5', r: '0,075', ra: '5 400', rm: '450', tot: '2 450' },
+    hotell: { l: '360 000', n: 10, man: 120, a: '3 000', p: '5', r: '0,05', ra: '18 000', rm: '1 500', tot: '4 500' },
+    industri: { l: '1 200 000', n: 10, man: 120, a: '10 000', p: '6', r: '0,06', ra: '72 000', rm: '6 000', tot: '16 000' },
+    natur: { l: '720 000', n: 10, man: 120, a: '6 000', p: '6', r: '0,06', ra: '43 200', rm: '3 600', tot: '9 600' },
+    restaurang: { l: '300 000', n: 5, man: 60, a: '5 000', p: '7,2', r: '0,072', ra: '21 600', rm: '1 800', tot: '6 800' },
+    vvs: { l: '240 000', n: 5, man: 60, a: '4 000', p: '7,5', r: '0,075', ra: '18 000', rm: '1 500', tot: '5 500' },
+    vard: { l: '90 000', n: 5, man: 60, a: '1 500', p: '8', r: '0,08', ra: '7 200', rm: '600', tot: '2 100' }
+  };
+
+  var LANSENARE = {
+    standard: { l: '150 000', am: '2 500', k: 2, man: 24, s: '60 000', sk: '90 000', r: '0,06', ra: '5 400', rm: '450', tot: '2 950' },
+    barn: { l: '80 000', am: '1 500', k: 2, man: 24, s: '36 000', sk: '44 000', r: '0,072', ra: '3 168', rm: '264', tot: '1 764' },
+    bygg: { l: '300 000', am: '5 000', k: 3, man: 36, s: '180 000', sk: '120 000', r: '0,06', ra: '7 200', rm: '600', tot: '5 600' },
+    el: { l: '200 000', am: '4 000', k: 2, man: 24, s: '96 000', sk: '104 000', r: '0,054', ra: '5 616', rm: '468', tot: '4 468' },
+    fordon: { l: '1 440 000', am: '15 000', k: 4, man: 48, s: '720 000', sk: '720 000', r: '0,06', ra: '43 200', rm: '3 600', tot: '18 600' },
+    frisor: { l: '120 000', am: '2 000', k: 2, man: 24, s: '48 000', sk: '72 000', r: '0,075', ra: '5 400', rm: '450', tot: '2 450' },
+    handel: { l: '96 000', am: '2 000', k: 2, man: 24, s: '48 000', sk: '48 000', r: '0,06', ra: '2 880', rm: '240', tot: '2 240' },
+    hotell: { l: '480 000', am: '4 000', k: 5, man: 60, s: '240 000', sk: '240 000', r: '0,05', ra: '12 000', rm: '1 000', tot: '5 000' },
+    industri: { l: '1 800 000', am: '15 000', k: 5, man: 60, s: '900 000', sk: '900 000', r: '0,06', ra: '54 000', rm: '4 500', tot: '19 500' },
+    natur: { l: '900 000', am: '7 500', k: 4, man: 48, s: '360 000', sk: '540 000', r: '0,06', ra: '32 400', rm: '2 700', tot: '10 200' },
+    restaurang: { l: '360 000', am: '6 000', k: 3, man: 36, s: '216 000', sk: '144 000', r: '0,072', ra: '10 368', rm: '864', tot: '6 864' },
+    vvs: { l: '270 000', am: '4 500', k: 3, man: 36, s: '162 000', sk: '108 000', r: '0,06', ra: '6 480', rm: '540', tot: '5 040' },
+    vard: { l: '100 000', am: '2 000', k: 2, man: 24, s: '48 000', sk: '52 000', r: '0,078', ra: '4 056', rm: '338', tot: '2 338' }
+  };
+
+  function rubrik(T, text, x, y, F) { T.str(text, x, y - 1.6 * F, null, 0.62); }
+  /* Exponent med flera siffror: pennan läser '^' som upphöjt för ETT tecken. */
+  function upph(n) { return String(n).split('').map(function (c) { return '^' + c; }).join(''); }
+  function svar(T, text, x, y) { var xe = T.str(text, x, y); T.underline(xe, y); T.stepEnd(); }
+
+  /* -------- scen: från timlön till nettolön (ma1a-5.1 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-lon', function (cfg, F) {
+    var d = variant(LON, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Bruttolönen är timlönen']],
+      [['gånger antalet timmar.']]
+    ], 0);
+    y = 175;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Bruttolön', padL, y, F);
+    xx = T.str(d.t + '·' + d.h, padL, y);
+    T.stepEnd();
+    T.str('=' + d.b, xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: ' + d.b + ' kr', padL, y);
+
+    tanke(y, [
+      [['Skatten dras från brutto-']],
+      [['lönen. Kvar blir ' + d.sk + ' % av den.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Förändringsfaktor', padL, y, F);
+    T.str('100 %-' + d.s + ' %=' + d.sk + ' %=' + d.f, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    rubrik(T, 'Nettolön', padL, y, F);
+    xx = T.str(d.f + '·' + d.b, padL, y);
+    T.stepEnd();
+    T.str('=' + d.n, xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Rimligt: nettolönen ska']],
+      [['vara mindre än bruttolönen.']]
+    ]);
+    y += 2.4 * F;
+    svar(T, 'Svar: ' + d.n + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: lön med tillägg (ma1a-5.1 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-tillagg', function (cfg, F) {
+    var d = variant(TILLAGG, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Först räknar jag ut tillägget.']],
+      [['Sedan lägger jag det till']],
+      [[d.lon.toLowerCase() + 'en.']]
+    ], 0);
+    y = 185;
+    rubrik(T, d.rub, padL, y, F);
+    xx = T.str(d.a + '·' + d.b, padL, y);
+    T.stepEnd();
+    T.str('=' + d.x, xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Bruttolönen är ' + d.lon.toLowerCase() + 'en']],
+      [['plus tillägget.']]
+    ], 1.05);
+    y += 3.6 * F;
+    rubrik(T, 'Bruttolön', padL, y, F);
+    xx = T.str(d.m + '+' + d.x, padL, y);
+    T.stepEnd();
+    T.str('=' + d.y, xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: ' + d.y + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: en budget som går ihop (ma1a-5.1 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-budget', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Jag lägger först ihop']],
+      [['alla utgifterna.']]
+    ], 0);
+    y = 175;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Utgifter', padL, y, F);
+    T.str('6 800+3 200+550+250', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xx = T.str('+150+650+2 000', padL, y);
+    T.stepEnd();
+    T.str('=13 600', xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Kvar blir nettolönen']],
+      [['minus utgifterna.']]
+    ], 1.05);
+    y += 3.6 * F;
+    rubrik(T, 'Kvar', padL, y, F);
+    T.str('19 600-13 600=6 000', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: 6 000 kr', padL, y);
+
+    tanke(y, [
+      [['10 % av 19 600 kr är 1 960 kr.']],
+      [['20 % är dubbelt så mycket.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.2 * F;
+    T.str('2·1 960=3 920', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['3 920 kr är mindre än']],
+      [['6 000 kr, så det räcker.']]
+    ]);
+    y += 2.4 * F;
+    xe = T.str('Svar: Ja. Hon kan spara 3 920 kr', padL, y);
+    T.underline(xe, y);
+    y += 2.0 * F;
+    T.str('och har ändå 2 080 kr kvar.', padL, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: pengarna växer (ma1a-5.2 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-sparande', function (cfg, F) {
+    var d = variant(SPARANDE, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [[d.fond ? 'Fonden växer med ' + d.p + ' % per år.' : 'Räntan är ' + d.p + ' % per år.']],
+      [['Pengarna ökar med ' + d.p + ' %.']]
+    ], 0);
+    y = 175;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Förändringsfaktor', padL, y, F);
+    T.str('100 %+' + d.p + ' %=' + d.pp + ' %=' + d.f, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    rubrik(T, 'Efter ett år', padL, y, F);
+    xx = T.str(d.f + '·' + d.k, padL, y);
+    T.stepEnd();
+    T.str('=' + d.v1, xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: ' + d.v1 + ' kr', padL, y);
+
+    tanke(y, [
+      [['Varje år multipliceras']],
+      [['beloppet med ' + d.f + '.']],
+      [['På ' + d.n + ' år blir det ' + d.n + ' gånger.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Efter ' + d.n + ' år', padL, y, F);
+    xx = T.str(d.f + upph(d.n) + '·' + d.k, padL, y);
+    T.stepEnd();
+    T.str('≈' + d.vn, xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: ' + d.vn + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: ta ut räntan eller låta den stå kvar (ma1a-5.2 ex 2).
+   * Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-rantaparanta', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['När räntan tas ut finns det']],
+      [['alltid 10 000 kr på kontot.']],
+      [['Räntan blir lika stor varje år.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Ränta per år', padL, y, F);
+    T.str('0,05·10 000=500', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    rubrik(T, 'Ränta på 10 år', padL, y, F);
+    T.str('10·500=5 000', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: 5 000 kr', padL, y);
+
+    tanke(y, [
+      [['Nu ger räntan själv ränta.']],
+      [['Beloppet multipliceras med']],
+      [['1,05 varje år.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Efter 10 år', padL, y, F);
+    xx = T.str('1,05' + upph(10) + '·10 000', padL, y);
+    T.stepEnd();
+    T.str('≈16 288,95', xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: 16 288,95 kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: spara till ett mål (ma1a-5.2 ex 3). Baklänges: dela
+   * målet med förändringsfaktorn upphöjd till antalet år. */
+  window.HANDSKRIFT.registrera('ma1a-sparmal', function (cfg, F) {
+    var d = variant(SPARMAL, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Insättningen multipliceras']],
+      [['med ' + d.f + ' en gång per år,']],
+      [['alltså ' + d.n + ' gånger.']]
+    ], 0);
+    y = 190;
+    T.str('insättningen·' + d.f + upph(d.n) + '=' + d.x, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Jag räknar baklänges och']],
+      [['delar med faktorn']],
+      [['upphöjd till ' + d.n + '.']]
+    ], 1.05);
+    y += 5.0 * F;
+    etikett(T, 'Insättningen i dag', padL, y, F);
+    xx = T.str('insättningen=', padL, y);
+    xx = T.fracH(d.x, d.f + upph(d.n), xx, y);
+    T.stepEnd();
+    T.str('≈' + d.ins, xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: ' + d.ins + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: den första månaden av ett lån (ma1a-5.3 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-lan', function (cfg, F) {
+    var d = variant(LAN, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [[d.n + ' år är ' + d.man + ' månader.']],
+      [['Lånet delas lika på dem.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 3.6 * F;
+    etikett(T, 'Amortering per månad', padL, y, F);
+    xx = T.fracH(d.l, String(d.man), padL, y);
+    T.stepEnd();
+    T.str('=' + d.a, xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: ' + d.a + ' kr', padL, y);
+
+    tanke(y, [
+      [['Räntan för ett år är']],
+      [[d.p + ' % av skulden.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Ränta per år', padL, y, F);
+    T.str(d.r + '·' + d.l + '=' + d.ra, padL, y);
+    T.stepEnd();
+    y += 4.0 * F;
+    etikett(T, 'Ränta per månad', padL, y, F);
+    xx = T.fracH(d.ra, '12', padL, y);
+    T.stepEnd();
+    T.str('=' + d.rm, xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: ' + d.rm + ' kr', padL, y);
+
+    tanke(y, [
+      [['Månadskostnaden är']],
+      [['amorteringen plus räntan.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 2.2 * F;
+    T.str(d.a + '+' + d.rm + '=' + d.tot, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: ' + d.tot + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: några år senare (ma1a-5.3 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-lansenare', function (cfg, F) {
+    var d = variant(LANSENARE, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [[d.k + ' år är ' + d.man + ' månader, och']],
+      [['varje månad har ' + d.am + ' kr']],
+      [['amorterats.']]
+    ], 0);
+    y = 185;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Amorterat', padL, y, F);
+    T.str(d.man + '·' + d.am + '=' + d.s, padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    rubrik(T, 'Skulden', padL, y, F);
+    T.str(d.l + '-' + d.s + '=' + d.sk, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: ' + d.sk + ' kr', padL, y);
+
+    tanke(y, [
+      [['Räntan räknas på skulden']],
+      [['som är kvar.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Ränta per år', padL, y, F);
+    T.str(d.r + '·' + d.sk + '=' + d.ra, padL, y);
+    T.stepEnd();
+    y += 4.0 * F;
+    etikett(T, 'Ränta per månad', padL, y, F);
+    xx = T.fracH(d.ra, '12', padL, y);
+    T.stepEnd();
+    T.str('=' + d.rm, xx, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    rubrik(T, 'Månadskostnad', padL, y, F);
+    T.str(d.am + '+' + d.rm + '=' + d.tot, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: ' + d.tot + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: räntan höjs (ma1a-5.3 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-rantahojning', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['1 % av 1 200 000 kr']],
+      [['är 12 000 kr.']]
+    ], 0);
+    y = 175;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    rubrik(T, 'Ränta per år', padL, y, F);
+    T.str('4·12 000=48 000', padL, y);
+    T.stepEnd();
+    y += 4.0 * F;
+    etikett(T, 'Ränta per månad', padL, y, F);
+    xx = T.fracH('48 000', '12', padL, y);
+    T.stepEnd();
+    T.str('=4 000', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: 4 000 kr', padL, y);
+
+    tanke(y, [
+      [['Varje procentenhet kostar']],
+      [['12 000 kr per år.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.6 * F;
+    etikett(T, 'Mer per månad', padL, y, F);
+    xx = T.fracH('12 000', '12', padL, y);
+    T.stepEnd();
+    T.str('=1 000', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: 1 000 kr mer per månad', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
 })();

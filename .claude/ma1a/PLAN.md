@@ -343,7 +343,8 @@ syns för besökarna förrän lanseringen).
 | 2 | **Pilotavsnitt 4.3 Förändringsfaktor**, helt färdigt: teori, 3 exempel varav 2 med tolv varianter och pennscen, 21 övningar (tillämpningarna med varianter), exit tickets, sammanfattning. **Användaren granskar upplägget innan resten byggs.** Mät hur mycket en sådan etapp kostar och justera etappstorleken nedan. |
 | 3a | Kapitel 4 Procent: 4.1 och 4.2 |
 | 3b | Kapitel 4 Procent: 4.4, 4.5, 4.6 och 4.S |
-| 4 | Kapitel 5 Privatekonomi |
+| 4a | Kapitel 5 Privatekonomi: 5.1, 5.2 och 5.3 |
+| 4b | Kapitel 5 Privatekonomi: 5.4, 5.5 och 5.S |
 | 5 | Kapitel 1 Tal och beräkningar (del 1: 1.1–1.4) |
 | 6 | Kapitel 1 (del 2: 1.5–1.S) |
 | 7 | Kapitel 2 Mätning och enheter |
@@ -400,4 +401,5 @@ kapitel 1–3 därefter går att byta om användaren vill.
 | 2 | Klar, väntar på användarens granskning | 2026-12-05 | ma1a-4.3: 3 exempel (1 ökning och 2 minskning med 13 varianter och pennscen, 3 faktor → procent utan variant), ruta "Förändringsfaktorn ur två värden", 21 övningar (11 med 13 varianter), 4 exit tickets, sammanfattning med 4 kort. En hel session räckte för ett avsnitt; behåll etappstorlekarna men räkna med att kapitel med 6 avsnitt kan behöva delas i två. |
 | 3a | Klar | 2026-12-06 | Användaren godkände piloten 2026-12-06. 4.1 (4 exempel, varav 3 med 13 varianter och pennscen) och 4.2 (3 exempel, varav 2 med varianter), 21 + 21 övningar (8 + 4 med varianter), 4 + 4 exit tickets, sammanfattningar. Två avsnitt i en session gick bra när generatormönstret återanvändes. |
 | 3b | Klar | 2026-12-06 | 4.4 Moms, rabatt och påslag (4 exempel, varav 3 med 13 varianter), 4.5 Förändringar i flera steg och tillbaka till ursprunget (3 exempel, varav 2 med varianter), 4.6 Index och KPI (3 exempel, varav 2 med varianter; KPI 1980 = 100 ur SCB:s fastställda årsmedel, tabellen slutar 2025 eftersom SCB bytte basår till 2020 från 2026), 21 + 21 + 21 övningar (8 + 6 + 5 med varianter), 4 + 4 + 4 exit tickets, kapitelsammanfattning 4.S i ma1c-3.S:s form. Kvar att laga sajtbrett: rubrikord som "Sammanfattning" och "Förändringsfaktor" klipps på 390 px (gäller även 1c). |
-| 4–16 | Ej påbörjade | | |
+| 4a | Klar | 2026-12-06 | Etapp 4 delades i 4a och 4b (fem avsnitt plus sammanfattning är för mycket för en session). 5.1 Lön, skatt och budget (3 exempel, varav 2 med 13 varianter: timlön till nettolön, lön med OB-tillägg/övertid/beredskap/provision; budget utan variant), 5.2 Sparande och ränta på ränta (3 exempel, varav 2 med varianter: pengarna växer, spara till ett mål), 5.3 Lån, ränta och amortering (3 exempel, varav 2 med varianter: första månaden vid rak amortering, skulden och månadskostnaden några år senare; räntehöjning utan variant), 21 + 21 + 21 övningar (5 + 3 + 3 med varianter), 4 + 4 + 4 exit tickets. Pennans '^' gäller ett tecken: skriv 1,07^1^0 (hjälparen `upph(n)` i data/ma1a-penna.js). |
+| 4b–16 | Ej påbörjade | | |

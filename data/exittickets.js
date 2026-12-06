@@ -26139,6 +26139,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-5.1': [
+  {
+    question: 'Vad är skillnaden mellan bruttolön och nettolön?',
+    choices: [
+      'Nettolönen är lönen efter att skatten dragits.',
+      'Nettolönen är lönen före skatt.',
+      'Bruttolönen är lönen för ett år.',
+      'Bruttolönen är lönen utan tillägg.',
+    ],
+    correct: 0,
+    why: [
+      'Bruttolönen är lönen före skatt, och det som blir kvar efter skatten är nettolönen.',
+      'Det är bruttolönen som är lönen före skatt.',
+      'Både bruttolön och nettolön kan gälla en månad.',
+      'Tillägg som OB-tillägg räknas in i bruttolönen.',
+    ],
+  },
+  {
+    question: 'Bruttolönen är 20 000 kr och skatten är 30 %. Hur räknar du ut nettolönen?',
+    choices: [
+      '20 000 · 0,30',
+      '20 000 − 30',
+      '20 000 · 1,30',
+      '20 000 · 0,70',
+    ],
+    correct: 3,
+    why: [
+      'Det ger skatten, inte det som blir kvar.',
+      'Det drar bort 30 kronor, inte 30 %.',
+      'Det lägger till 30 % i stället för att dra bort.',
+      'Kvar blir 100 % − 30 % = 70 % = 0,70 av bruttolönen.',
+    ],
+  },
+  {
+    question: 'Vilken utgift är rörlig?',
+    choices: [
+      'Hyran',
+      'Hemförsäkringen',
+      'Maten',
+      'Busskortet',
+    ],
+    correct: 2,
+    why: [
+      'Hyran är lika stor varje månad, så den är fast.',
+      'Försäkringen kostar lika mycket varje månad, så den är fast.',
+      'Hur mycket maten kostar beror på hur man handlar, så den är rörlig.',
+      'Ett månadskort kostar lika mycket varje månad, så det är fast.',
+    ],
+  },
+  {
+    question: 'Vad är ett OB-tillägg?',
+    choices: [
+      'En avgift som dras från lönen',
+      'Extra lön för arbete på kvällar, nätter och helger',
+      'Skatten på lönen',
+      'Lönen för övertid i ett helt år',
+    ],
+    correct: 1,
+    why: [
+      'Ett tillägg läggs till lönen, det dras inte av.',
+      'OB betyder obekväm arbetstid, och tillägget ges för arbete på kvällar, nätter och helger.',
+      'Skatten är något annat än tillägget.',
+      'Övertid är arbete utöver den vanliga arbetstiden och ersätts separat.',
+    ],
+  },
+],
+'ma1a-5.2': [
+  {
+    question: 'Vad betyder ränta på ränta?',
+    choices: [
+      'Att räntan betalas två gånger om året',
+      'Att räntan läggs till sparandet och själv ger ränta året efter',
+      'Att räntan höjs varje år',
+      'Att banken tar ränta av den som sparar',
+    ],
+    correct: 1,
+    why: [
+      'Hur ofta räntan betalas spelar mindre roll; det viktiga är att den läggs till.',
+      'När räntan läggs till växer beloppet som nästa års ränta räknas på.',
+      'Räntesatsen kan vara densamma varje år.',
+      'Den som sparar får ränta, den som lånar betalar.',
+    ],
+  },
+  {
+    question: '10 000 kr sätts in på ett sparkonto med räntan 3 % per år. Vilket uttryck ger beloppet efter 5 år?',
+    choices: [
+      '$10\\,000 \\cdot 1{,}03 \\cdot 5$',
+      '$10\\,000 \\cdot 1{,}3^5$',
+      '$10\\,000 + 5 \\cdot 300$',
+      '$10\\,000 \\cdot 1{,}03^5$',
+    ],
+    correct: 3,
+    why: [
+      'Det multiplicerar med 5 i stället för att använda faktorn fem gånger.',
+      'Förändringsfaktorn för 3 % är 1,03, inte 1,3.',
+      'Det ger samma ränta varje år, utan ränta på ränta.',
+      'Faktorn 1,03 används en gång för varje år.',
+    ],
+  },
+  {
+    question: 'Räntan är 2,5 % per år. Vilken är förändringsfaktorn?',
+    choices: [
+      '$1{,}025$',
+      '$1{,}25$',
+      '$0{,}025$',
+      '$2{,}5$',
+    ],
+    correct: 0,
+    why: [
+      '100 % + 2,5 % = 102,5 % = 1,025.',
+      '1,25 betyder en ökning med 25 %.',
+      '0,025 är bara själva räntan i decimalform.',
+      '2,5 skulle betyda att pengarna blir två och en halv gånger så många.',
+    ],
+  },
+  {
+    question: 'Vad skiljer ett sparande i en fond från ett sparkonto?',
+    choices: [
+      'En fond kan inte minska i värde.',
+      'Ett sparkonto ger alltid mer än en fond.',
+      'Fondens värde kan både öka och minska, medan sparkontot har en bestämd ränta.',
+      'På ett sparkonto finns ingen ränta.',
+    ],
+    correct: 2,
+    why: [
+      'En fond kan minska i värde, till exempel när börsen går ned.',
+      'Över lång tid har fonder ofta gett mer, men det är inte säkert.',
+      'Fondens värde följer de aktier eller räntor den äger, och kan gå åt båda hållen.',
+      'Ett sparkonto ger ränta.',
+    ],
+  },
+],
+'ma1a-5.3': [
+  {
+    question: 'Ett lån på 120 000 kr har räntan 6 % per år. Hur stor är räntan per månad, innan något amorterats?',
+    choices: [
+      '600 kr',
+      '7 200 kr',
+      '720 kr',
+      '6 000 kr',
+    ],
+    correct: 0,
+    why: [
+      '0,06 · 120 000 = 7 200 kr per år, och 7 200 / 12 = 600 kr per månad.',
+      '7 200 kr är räntan för ett helt år.',
+      '720 kr är 6 % av 12 000, inte av lånet delat på 12 månader.',
+      '6 000 kr är 5 % av lånet.',
+    ],
+  },
+  {
+    question: 'Vad händer med månadskostnaden vid rak amortering?',
+    choices: [
+      'Den ökar varje månad.',
+      'Den är lika stor varje månad.',
+      'Den minskar, eftersom räntan räknas på en skuld som blir mindre.',
+      'Den minskar, eftersom amorteringen blir mindre.',
+    ],
+    correct: 2,
+    why: [
+      'Skulden minskar, och då minskar räntan.',
+      'Det gäller för ett annuitetslån.',
+      'Amorteringen är densamma, men räntan minskar när skulden minskar.',
+      'Vid rak amortering är amorteringen lika stor varje månad.',
+    ],
+  },
+  {
+    question: 'Vilken del av månadskostnaden minskar skulden?',
+    choices: [
+      'Räntan',
+      'Avgiften',
+      'Hela månadskostnaden',
+      'Amorteringen',
+    ],
+    correct: 3,
+    why: [
+      'Räntan är det lånet kostar, den minskar inte skulden.',
+      'En avgift betalar för bankens arbete.',
+      'Bara amorteringen går till att betala tillbaka lånet.',
+      'Amorteringen är den del av lånet som betalas tillbaka.',
+    ],
+  },
+  {
+    question: 'Räntan på ett lån höjs från 4 % till 5 %. Hur mycket har räntan höjts?',
+    choices: [
+      'Med 1 %',
+      'Med 1 procentenhet, vilket gör räntekostnaden 25 % större',
+      'Med 5 procentenheter',
+      'Med 20 %',
+    ],
+    correct: 1,
+    why: [
+      'Räntan har ökat med en procentenhet, men räntekostnaden har ökat med 25 %.',
+      '5 − 4 = 1 procentenhet, och 1/4 = 25 %.',
+      'Skillnaden är 1 procentenhet.',
+      '20 % hade varit en sänkning från 5 % till 4 %.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

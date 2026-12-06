@@ -280,6 +280,14 @@ samma granskning.
     ln. Principen gäller varje beteckning som eleven ser som bokstäver:
     rösten säger bokstäverna, inte vad de står för, och aldrig en
     omskrivning som "logaritmen med basen tio av a".
+    **⛔ Inget "av" efter LG eller LN** (användarkrav 2026-12-05, efter
+    genomgångsfilmen fy2-2.11): lg 10 läses "LG tio", aldrig "LG av tio",
+    lg 1 "LG ett", lg 10¹² "LG tio upphöjt till tolv". Står argumentet i
+    en parentes säger rösten "parentesen": lg(I/I₀) läses "LG parentesen
+    I delat med I noll", aldrig "LG av kvoten I delat med I noll". Samma
+    sak med sin, cos och tan: "sinus omega T", aldrig "sinus av". Ska
+    begreppet förklaras i ord används hela ordet: "tio-logaritmen för ett
+    tal är …". Sök efter "LG av" och "LN av" i manuset innan rösten görs.
 20. **Ett begrepp som inte alla skolor tar upp förklaras där det sägs.**
     Ordet får stå kvar om det är korrekt, men det följs direkt av en
     förklaring med ord som alla känner igen: "Symmetrilinjen går genom

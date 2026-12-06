@@ -19,7 +19,7 @@
  *           Tillgängliga typer: tomtebloss, centrifug, cirkularrorelse,
  *           eulersdisk, fjaderpendel, skiftnyckel, valtning, gaffelbalans,
  *           gaffelbalans3d, dubbelkon, linjal, fodelsedag, talmangder,
- *           magnetpoler, magnetdelning, koniskpendel, kastvektorer,
+ *           magnetpoler, magnetdelning, kompassplatta, koniskpendel, kastvektorer,
  *           snettkast, skjutochslapp, kanonvagn, galton, kalkylblad,
  *           kopplade-fjadrar, lodlinje, hjulprojektion, svangningsgrafer,
  *           periodtid (fy2-2.4: m, k och A mot periodtiden),
@@ -100,6 +100,11 @@
  * eleven dra tiden fram och tillbaka; den lodräta markören i graferna går
  * också att dra direkt. När markören når högerkanten flyter tidsaxeln med
  * (graferna fortsätter); glidaren ställer tillbaka den fasta axeln 0–2T. Ren SVG, inget ljud.
+ *
+ * ── typ: kompassplatta ──────────────────────────────────────────────────
+ * Demonstrationen "Magnetfält" i fy2-3.1: en stavmagnet att dra och vrida
+ * på en platta med små kompasser, vars röda nordändar ställer in sig i
+ * fältets riktning. Kryssrutor för fältlinjer och jordens magnetfält.
  *
  * ── typ: magnetpoler / magnetdelning ────────────────────────────────────
  * Stavmagneterna ur fy2-3.1 (Magnetism och magnetfält). magnetpoler: två
@@ -9019,6 +9024,522 @@
     }
     function buildMagnetpoler(node, cfg) { buildMagneter(node, cfg, 'poler'); }
     function buildMagnetdelning(node, cfg) { buildMagneter(node, cfg, 'delning'); }
+
+    // ══════════════════════════════════════════════════════════════════════
+    //  typ: kompassplatta
+    // ══════════════════════════════════════════════════════════════════════
+    // Demonstrationen "Magnetfält" i fy2-3.1: en stavmagnet på en platta
+    // full av små kompasser. Dra magneten fritt över plattan, och vrid den
+    // med knappen eller genom att dra i det runda handtaget vid nordändan.
+    // Varje kompassnål ställer in sig så att den röda nordändan pekar i
+    // fältets riktning, med en liten fjädrande eftersläpning som en riktig
+    // nål. Fältmodellen: magneten är ett par punktpoler en bit in från
+    // ändarna (1/r²-fält i planet), samma modell som fältlinjefigurerna i
+    // avsnittet. Kryssrutor: "Visa fältlinjer" (spåras ur fältet från
+    // nordändan) och "Jordens magnetfält" (ett svagt homogent fält mot
+    // papperets överkant, norr), som får nålarna långt från magneten att
+    // peka mot norr. Ren canvas i laboranstemat, inget ljud.
+    function buildKompassplatta(node, cfg) {
+        var W = 560, H = 340;              // ändras till 340 × 320 i ett smalt kort (mobil)
+        var INK = '#1f2530', COL_N = '#c0392b', COL_LINJE = 'rgba(31,37,48,0.55)';
+        var SP = 40;                       // avstånd mellan kompasserna
+        var RHUS = 14;                     // kompasshusets radie
+        var NAL = 11;                      // halva nålens längd
+        var ML = 150, MB = 34;             // magnetens längd och bredd
+        var INSET = 16;                    // polerna ligger så långt in från ändarna
+        var JORD = 0.00006;                // jordfältets styrka i modellens enheter
+
+        // ── DOM ───────────────────────────────────────────────────────────
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-ljus';
+        if (cfg.titel) {
+            var t = document.createElement('div');
+            t.className = 'minisim-title';
+            t.textContent = cfg.titel;
+            card.appendChild(t);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label',
+            'En stavmagnet med röd nordända och vit sydända ligger på en platta ' +
+            'med små kompasser i ett rutnät. Magneten kan dras och vridas. ' +
+            'Varje kompassnåls röda nordända pekar i magnetfältets riktning: ' +
+            'bort från magnetens nordända och in mot dess sydända.');
+        canvas.style.touchAction = 'none';
+        scene.appendChild(canvas);
+
+        var ICON_EXPAND =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>';
+        var ICON_COMPRESS =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>';
+        var fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.className = 'minisim-fsbtn';
+        fsBtn.setAttribute('aria-label', 'Fullskärm');
+        fsBtn.title = 'Fullskärm';
+        fsBtn.innerHTML = ICON_EXPAND;
+        scene.appendChild(fsBtn);
+        card.appendChild(scene);
+
+        var controls = document.createElement('div');
+        controls.className = 'minisim-controls';
+        function mkBtn(text) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn';
+            b.textContent = text;
+            controls.appendChild(b);
+            return b;
+        }
+        function mkCheck(text, on) {
+            var l = document.createElement('label');
+            l.className = 'minisim-check';
+            var c = document.createElement('input');
+            c.type = 'checkbox';
+            c.checked = !!on;
+            l.appendChild(c);
+            l.appendChild(document.createTextNode(' ' + text));
+            controls.appendChild(l);
+            return c;
+        }
+        var vridBtn = mkBtn('Vrid 45°');
+        var vandBtn = mkBtn('Vänd magneten');
+        var omBtn = mkBtn('Börja om');
+        var linjerChk = mkCheck('Visa fältlinjer', false);
+        var jordChk = mkCheck('Jordens magnetfält', false);
+        var info = document.createElement('span');
+        info.className = 'minisim-info ms-brod';
+        info.textContent = 'Dra magneten över plattan. Vrid den i det runda handtaget eller med knappen.';
+        controls.appendChild(info);
+        card.appendChild(controls);
+        node.appendChild(card);
+
+        var ctx = canvas.getContext('2d');
+        // Smalt kort: färre och större kompasser i stället för ett tätt,
+        // mikroskopiskt rutnät. Ritytans proportion följer med.
+        function valjStorlek() {
+            var cssW = canvas.clientWidth || 560;
+            var nyW = cssW < 460 ? 340 : 560, nyH = cssW < 460 ? 320 : 340;
+            if (nyW === W && nalar) return false;
+            W = nyW; H = nyH;
+            canvas.style.aspectRatio = W + ' / ' + H;
+            byggNalar(cssW / W);
+            return true;
+        }
+        function resizeCanvas() {
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            var cssW = canvas.clientWidth || W;
+            var scale = cssW / W * dpr;
+            var bw = Math.round(W * scale), bh = Math.round(H * scale);
+            if (canvas.width !== bw || canvas.height !== bh) {
+                canvas.width = bw;
+                canvas.height = bh;
+            }
+            ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        }
+
+        // ── Tillstånd ─────────────────────────────────────────────────────
+        var mag = { x: W / 2, y: H / 2 + 10, a: 0, aMal: 0 };  // a = vinkel (rad), nordändan åt +a
+        var nalar = null;
+        function byggNalar(skala) {
+            nalar = [];
+            var nx = Math.floor((W - 20) / SP), ny = Math.floor((H - 20) / SP);
+            var x0 = (W - (nx - 1) * SP) / 2, y0 = (H - (ny - 1) * SP) / 2;
+            // fullskärmsknappen är 40 px (CSS) vid 14,14: lämna det hörnet fritt
+            var fri = (14 + 40 + 6) / Math.max(0.2, skala || 1) + RHUS;
+            for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+                var x = x0 + i * SP, y = y0 + j * SP;
+                if (x < fri && y < fri) continue;
+                nalar.push({ x: x, y: y, a: -Math.PI / 2, w: 0 });
+            }
+        }
+        valjStorlek();
+        resizeCanvas();
+        var drag = null;                   // {typ:'flytta'|'vrid', dx, dy, ptr}
+        var linjer = null;                 // cachade fältlinjer
+        var running = false, visible = true, lastTs = 0, rafId = 0;
+
+        function poler() {
+            var c = Math.cos(mag.a), s = Math.sin(mag.a), d = ML / 2 - INSET;
+            return [{ x: mag.x + c * d, y: mag.y + s * d, q: 1 },
+                    { x: mag.x - c * d, y: mag.y - s * d, q: -1 }];
+        }
+        function falt(x, y, P) {
+            var bx = 0, by = jordChk.checked ? -JORD : 0;
+            for (var i = 0; i < P.length; i++) {
+                var dx = x - P[i].x, dy = y - P[i].y, r2 = dx * dx + dy * dy + 30;
+                var r3 = r2 * Math.sqrt(r2);
+                bx += P[i].q * dx / r3; by += P[i].q * dy / r3;
+            }
+            return [bx, by];
+        }
+        // Ligger punkten under magneten (med marginal m)?
+        function underMagnet(x, y, m) {
+            var c = Math.cos(mag.a), s = Math.sin(mag.a);
+            var u = (x - mag.x) * c + (y - mag.y) * s, v = -(x - mag.x) * s + (y - mag.y) * c;
+            return Math.abs(u) < ML / 2 + m && Math.abs(v) < MB / 2 + m;
+        }
+        function handtag() {
+            var c = Math.cos(mag.a), s = Math.sin(mag.a), d = ML / 2 + 16;
+            return { x: mag.x + c * d, y: mag.y + s * d };
+        }
+
+        // ── Fältlinjer (spåras från nordändan, slutar vid sydändan) ───────
+        function beraknaLinjer() {
+            var P = poler(), ut = [];
+            var c = Math.cos(mag.a), s = Math.sin(mag.a);
+            var vinklar = [-150, -128, -106, -84, -62, -40, 40, 62, 84, 106, 128, 150, 0];
+            for (var k = 0; k < vinklar.length; k++) {
+                var va = vinklar[k] * Math.PI / 180 + mag.a;
+                var x = P[0].x + Math.cos(va) * 4, y = P[0].y + Math.sin(va) * 4;
+                // starta vid magnetens kant längs strålen från polen
+                var n = 0;
+                while (underMagnet(x, y, 1) && n < 200) { x += Math.cos(va); y += Math.sin(va); n++; }
+                var pts = [[x, y]];
+                for (var st = 0; st < 1400; st++) {
+                    var b = falt(x, y, P), l = Math.hypot(b[0], b[1]);
+                    if (!l) break;
+                    var mx = x + b[0] / l * 1.5, my = y + b[1] / l * 1.5;
+                    var b2 = falt(mx, my, P), l2 = Math.hypot(b2[0], b2[1]);
+                    x += b2[0] / l2 * 3; y += b2[1] / l2 * 3;
+                    if (underMagnet(x, y, 0)) break;
+                    pts.push([x, y]);
+                    if (x < -40 || x > W + 40 || y < -40 || y > H + 40) break;
+                }
+                if (pts.length > 4) ut.push(pts);
+            }
+            // inuti magneten: från sydändan till nordändan
+            linjer = { ute: ut, c: c, s: s };
+        }
+
+        // ── Rendering ─────────────────────────────────────────────────────
+        function drawBackground() {
+            var g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, '#f7f2e8');
+            g.addColorStop(1, '#ece3d2');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = 'rgba(96,130,175,0.20)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var x = 20; x < W; x += 20) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
+            for (var y = 20; y < H; y += 20) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+            ctx.stroke();
+        }
+        function pil(x, y, ux, uy) {
+            ctx.beginPath();
+            ctx.moveTo(x + ux * 5, y + uy * 5);
+            ctx.lineTo(x - ux * 4 - uy * 3.6, y - uy * 4 + ux * 3.6);
+            ctx.lineTo(x - ux * 4 + uy * 3.6, y - uy * 4 - ux * 3.6);
+            ctx.closePath();
+            ctx.fill();
+        }
+        function drawLinjer() {
+            if (!linjerChk.checked) return;
+            if (!linjer) beraknaLinjer();
+            ctx.strokeStyle = COL_LINJE;
+            ctx.fillStyle = COL_LINJE;
+            ctx.lineWidth = 1.4;
+            for (var k = 0; k < linjer.ute.length; k++) {
+                var p = linjer.ute[k];
+                ctx.beginPath();
+                ctx.moveTo(p[0][0], p[0][1]);
+                for (var i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]);
+                ctx.stroke();
+                // pilspets mitt på den synliga delen av linjen
+                var m = Math.floor(p.length / 2);
+                if (m > 0 && m < p.length - 1) {
+                    var dx = p[m + 1][0] - p[m - 1][0], dy = p[m + 1][1] - p[m - 1][1], l = Math.hypot(dx, dy);
+                    if (l) pil(p[m][0], p[m][1], dx / l, dy / l);
+                }
+            }
+        }
+        function drawNal(n) {
+            var c = Math.cos(n.a), s = Math.sin(n.a);
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, RHUS, 0, Math.PI * 2);
+            ctx.fillStyle = '#fbf8f1';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(31,37,48,0.35)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            var bw = 3.4;
+            // nordhalvan (röd)
+            ctx.beginPath();
+            ctx.moveTo(n.x + c * NAL, n.y + s * NAL);
+            ctx.lineTo(n.x - s * bw, n.y + c * bw);
+            ctx.lineTo(n.x + s * bw, n.y - c * bw);
+            ctx.closePath();
+            ctx.fillStyle = COL_N;
+            ctx.fill();
+            // sydhalvan (vit med mörk kant)
+            ctx.beginPath();
+            ctx.moveTo(n.x - c * NAL, n.y - s * NAL);
+            ctx.lineTo(n.x - s * bw, n.y + c * bw);
+            ctx.lineTo(n.x + s * bw, n.y - c * bw);
+            ctx.closePath();
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2);
+            ctx.fillStyle = INK;
+            ctx.fill();
+        }
+        function drawMagnet() {
+            ctx.save();
+            ctx.translate(mag.x, mag.y);
+            ctx.rotate(mag.a);
+            ctx.shadowColor = 'rgba(31,37,48,0.25)';
+            ctx.shadowBlur = drag && drag.typ === 'flytta' ? 12 : 5;
+            ctx.shadowOffsetY = drag && drag.typ === 'flytta' ? 5 : 2;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(-ML / 2, -MB / 2, ML, MB);
+            ctx.shadowColor = 'transparent';
+            ctx.fillStyle = COL_N;
+            ctx.fillRect(0, -MB / 2, ML / 2, MB);
+            // svag glans
+            var g = ctx.createLinearGradient(0, -MB / 2, 0, MB / 2);
+            g.addColorStop(0, 'rgba(255,255,255,0.22)');
+            g.addColorStop(0.5, 'rgba(255,255,255,0)');
+            g.addColorStop(1, 'rgba(0,0,0,0.08)');
+            ctx.fillStyle = g;
+            ctx.fillRect(-ML / 2, -MB / 2, ML, MB);
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.3;
+            ctx.strokeRect(-ML / 2, -MB / 2, ML, MB);
+            // fältlinjerna fortsätter inuti magneten, från S till N
+            if (linjerChk.checked) {
+                ctx.strokeStyle = 'rgba(31,37,48,0.6)';
+                ctx.fillStyle = 'rgba(31,37,48,0.6)';
+                ctx.lineWidth = 1.1;
+                ctx.setLineDash([4, 3]);
+                [-MB / 2 + 6, MB / 2 - 6].forEach(function (v) {
+                    ctx.beginPath(); ctx.moveTo(-ML / 2, v); ctx.lineTo(ML / 2, v); ctx.stroke();
+                });
+                ctx.setLineDash([]);
+                pil(0, -MB / 2 + 6, 1, 0);
+                pil(0, MB / 2 - 6, 1, 0);
+            }
+            // bokstäverna står alltid upprätt
+            ctx.font = '600 16px Poppins, system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            var bok = [{ u: ML / 4, t: 'N' }, { u: -ML / 4, t: 'S' }];
+            for (var i = 0; i < 2; i++) {
+                ctx.save();
+                ctx.translate(bok[i].u, 0);
+                ctx.rotate(-mag.a);
+                if (bok[i].t === 'N') {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText('N', 0, 1);
+                } else {
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = INK;
+                    ctx.lineJoin = 'round';
+                    ctx.strokeText('S', 0, 1);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText('S', 0, 1);
+                }
+                ctx.restore();
+            }
+            ctx.restore();
+            // vridhandtaget vid nordändan
+            var h = handtag();
+            ctx.beginPath();
+            ctx.arc(h.x, h.y, 8, 0, Math.PI * 2);
+            ctx.fillStyle = drag && drag.typ === 'vrid' ? '#f7e7d8' : '#fdfaf3';
+            ctx.fill();
+            ctx.strokeStyle = '#b8531f';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(h.x, h.y, 4, -2.4, 1.2);
+            ctx.stroke();
+        }
+        function render() {
+            drawBackground();
+            for (var i = 0; i < nalar.length; i++) {
+                if (!underMagnet(nalar[i].x, nalar[i].y, 4)) drawNal(nalar[i]);
+            }
+            drawLinjer();                  // ovanpå kompasserna, så att linjerna syns hela vägen
+            drawMagnet();
+        }
+
+        // ── Nålarnas rörelse: dämpad svängning mot fältets riktning ──────
+        function step(dt) {
+            var P = poler(), rör = false;
+            // magnetens vridning glider mot målet
+            var da = mag.aMal - mag.a;
+            if (Math.abs(da) > 0.002) {
+                mag.a += da * Math.min(1, dt * 12);
+                linjer = null;
+                rör = true;
+            } else if (da) { mag.a = mag.aMal; linjer = null; }
+            for (var i = 0; i < nalar.length; i++) {
+                var n = nalar[i];
+                var b = falt(n.x, n.y, P);
+                var mal = Math.atan2(b[1], b[0]);
+                var d = mal - n.a;
+                while (d > Math.PI) d -= 2 * Math.PI;
+                while (d < -Math.PI) d += 2 * Math.PI;
+                // vridmomentet ∝ sin(vinkelskillnaden); styrkan växer med
+                // fältet men är begränsad, så att nålarna långt bort också rör sig
+                var styrka = Math.min(1, Math.hypot(b[0], b[1]) / 0.0004);
+                var k = 60 + 120 * styrka;
+                n.w += (k * Math.sin(d) - 7 * n.w) * dt;
+                n.a += n.w * dt;
+                if (Math.abs(n.w) > 0.01 || Math.abs(d) > 0.01) rör = true;
+            }
+            return rör;
+        }
+        function frame(ts) {
+            rafId = 0;
+            var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+            lastTs = ts;
+            dt = Math.min(dt, 0.04);
+            var rör = step(dt);
+            render();
+            if ((rör || drag) && visible && !document.hidden) {
+                running = true;
+                rafId = requestAnimationFrame(frame);
+            } else {
+                running = false;
+                lastTs = 0;
+            }
+        }
+        function kick() {
+            if (rafId) return;
+            lastTs = 0;
+            running = true;
+            rafId = requestAnimationFrame(frame);
+        }
+        // Ställ nålarna direkt i fältets riktning (utan svängning)
+        function stallNalar() {
+            var P = poler();
+            for (var i = 0; i < nalar.length; i++) {
+                var b = falt(nalar[i].x, nalar[i].y, P);
+                nalar[i].a = Math.atan2(b[1], b[0]);
+                nalar[i].w = 0;
+            }
+        }
+        function reset() {
+            mag.x = W / 2; mag.y = H / 2 + 10; mag.a = 0; mag.aMal = 0;
+            linjer = null;
+            drag = null;
+            stallNalar();
+            render();
+        }
+
+        // ── Pekare ────────────────────────────────────────────────────────
+        function logicalPos(e) {
+            var r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+        }
+        function begransa() {
+            mag.x = Math.max(30, Math.min(W - 30, mag.x));
+            mag.y = Math.max(24, Math.min(H - 24, mag.y));
+        }
+        canvas.addEventListener('pointerdown', function (e) {
+            if (e.button && e.button !== 0) return;
+            var p = logicalPos(e), h = handtag();
+            if (Math.hypot(p.x - h.x, p.y - h.y) < 16) {
+                drag = { typ: 'vrid', ptr: e.pointerId };
+            } else if (underMagnet(p.x, p.y, 6)) {
+                drag = { typ: 'flytta', dx: p.x - mag.x, dy: p.y - mag.y, ptr: e.pointerId };
+            } else {
+                return;
+            }
+            e.preventDefault();
+            canvas.style.cursor = 'grabbing';
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            kick();
+        });
+        canvas.addEventListener('pointermove', function (e) {
+            var p = logicalPos(e);
+            if (!drag) {
+                var h = handtag();
+                canvas.style.cursor = Math.hypot(p.x - h.x, p.y - h.y) < 16 || underMagnet(p.x, p.y, 6) ? 'grab' : 'default';
+                return;
+            }
+            if (e.pointerId !== drag.ptr) return;
+            if (drag.typ === 'flytta') {
+                mag.x = p.x - drag.dx;
+                mag.y = p.y - drag.dy;
+                begransa();
+            } else {
+                var a = Math.atan2(p.y - mag.y, p.x - mag.x);
+                mag.a = a; mag.aMal = a;
+            }
+            linjer = null;
+            kick();
+        });
+        function endDrag(e) {
+            if (!drag || e.pointerId !== drag.ptr) return;
+            drag = null;
+            canvas.style.cursor = 'default';
+            kick();
+        }
+        canvas.addEventListener('pointerup', endDrag);
+        canvas.addEventListener('pointercancel', endDrag);
+
+        // ── Knappar ───────────────────────────────────────────────────────
+        vridBtn.addEventListener('click', function () { mag.aMal += Math.PI / 4; kick(); });
+        vandBtn.addEventListener('click', function () { mag.aMal += Math.PI; kick(); });
+        omBtn.addEventListener('click', function () { reset(); });
+        linjerChk.addEventListener('change', function () { linjer = null; render(); });
+        jordChk.addEventListener('change', function () { linjer = null; kick(); });
+
+        // ── Fullskärm ─────────────────────────────────────────────────────
+        function isFs() {
+            return document.fullscreenElement === card || document.webkitFullscreenElement === card;
+        }
+        fsBtn.addEventListener('click', function () {
+            if (!isFs()) (card.requestFullscreen || card.webkitRequestFullscreen).call(card);
+            else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        });
+        function onFsChange() {
+            var fs = isFs();
+            fsBtn.innerHTML = fs ? ICON_COMPRESS : ICON_EXPAND;
+            fsBtn.title = fs ? 'Lämna fullskärm' : 'Fullskärm';
+            if (valjStorlek()) { begransa(); linjer = null; stallNalar(); }
+            resizeCanvas();
+            render();
+        }
+        document.addEventListener('fullscreenchange', onFsChange);
+        document.addEventListener('webkitfullscreenchange', onFsChange);
+        window.addEventListener('resize', function () {
+            if (valjStorlek()) { begransa(); linjer = null; stallNalar(); }
+            resizeCanvas();
+            if (!running) render();
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!running) render(); });
+
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting;
+                if (visible) kick();
+            }, { threshold: 0.05 });
+            io.observe(card);
+        }
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+
+        // Test-handtag för skärmdumpsskript.
+        card._mag = mag;
+        card._nalar = function () { return nalar; };
+        card._satt = function (x, y, a) { mag.x = x; mag.y = y; mag.a = a; mag.aMal = a; linjer = null; stallNalar(); render(); };
+
+        reset();
+    }
 
     // ══════════════════════════════════════════════════════════════════════
     //  Gemensam kortbyggare för de två kastdemonstrationerna i fy2-1.8
@@ -18807,7 +19328,7 @@
                   dubbelkon: buildDubbelkon,
                   linjal: buildLinjal, linjaltrio: buildLinjaltrio,
                   fodelsedag: buildFodelsedag, talmangder: buildTalmangder,
-                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning,
+                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta,
                   galton: buildGalton, kalkylblad: buildKalkylblad,
                   lodlinje: buildLodlinje,
                   vinkelrata: buildVinkelrata, pennprovet: buildPennprovet,

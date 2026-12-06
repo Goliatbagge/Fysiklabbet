@@ -12,8 +12,8 @@ Format per post:
 
 ## Kö
 
-- **Proteindroppar driver mikropartiklar utan motor (Princeton, Sorkin och Wingreen)** **[BREVTEASER]** (nominerad 2026-11-29 när gravitationsteasern löstes in 2026-11-30: droppar av protein som knuffar mikroskopiska partiklar framåt utan någon motor, upp till 0,1 mm/s, lätt att sammanfatta; PRX är öppen, läs fulltexten före publicering) — biofysik/mjuk materia, teori och simuleringar; upp till 0,1 mm/s. Phys. Rev. X 16, 041056 (2026-11-25), DOI 10.1103/PhysRevX.16.041056, öppen (PRX). Källa (Physics Magazine): https://physics.aps.org/articles/v19/s157
-  (tillagd 2026-11-27)
+- **Fallande provrör ger kronformade vätskestrålar (Tokyo University of Agriculture and Technology, Saitama och Imperial College, Yoshiyuki Tagawa)** **[BREVTEASER]** (nominerad 2026-12-06 när proteindropparna löstes in 2026-12-07: ett provrör med vätska som tappas mot bordet skjuter upp en stråle med en krona omkring, och bubblor som uppstår i vätskan verkar vara kronans frön; bildmässig och lätt att sammanfatta) — strömningslära/tryckvågor och kavitation, fallhöjder upp till 12 cm. H. Watanabe, K. Hashimoto, W. K. A. Worby, A. Kiyama, L. Kahouadji, O. K. Matar och Y. Tagawa, ”Jet coronation: Coexistence of compressible and incompressible dynamics”, Phys. Rev. Fluids 11, 120508 (1 december 2026), DOI 10.1103/knwt-n9qr, Gallery of Fluid Motion; PDF:en gick att hämta 2026-12-06 (kort artikel, läs hela före publicering). OBS strömning 2026-12-03. Källa (Physics Magazine Snapshot, Physics 19, 166): https://physics.aps.org/articles/v19/166
+  (tillagd 2026-12-02)
 
 - **Rekordlånga proteinnanoporer håller molekyler kvar längre (Oxford)** — biofysik/mätteknik. Originalet ej kontrollerat. Källa (Phys.org 2026-12-05): https://phys.org/news/2026-12-length-nanopores-molecules-longer.html
   (tillagd 2026-12-05)
@@ -40,9 +40,6 @@ Format per post:
   (tillagd 2026-12-02)
 
 - **Kan gravitationen bli frånstötande i kvantvärlden? (teori, Physical Review A 2026-12-01)** — gravitation/kvantfysik, spekulativ teori; originalet ej kontrollerat. Källa (Phys.org 2026-12-02): https://phys.org/news/2026-12-gravity-flipped-quantum-realm.html
-  (tillagd 2026-12-02)
-
-- **Fallande behållare ger kronformade vätskestrålar (Physics Magazine Snapshot, Physics 19, 166)** — strömningslära, vardagsnära och bildmässig; OBS mekanik 2026-11-30, strömning 2026-12-03. Originalet ej kontrollerat. Källa: https://link.aps.org/doi/10.1103/Physics.19.166
   (tillagd 2026-12-02)
 
 - **Den mjuka fysiken bakom post-it-lappar** — materialfysik/vidhäftning, vardagsnära. Originalet ej kontrollerat. Källa (Phys.org 2026-11-30): https://phys.org/news/2026-11-squishy-physics-sticky.html

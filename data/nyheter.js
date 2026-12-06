@@ -107,6 +107,66 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-07-proteindroppar-som-knuffar",
+    date: "2026-12-07",
+    title: "Proteindroppar kan knuffa en liten kula framåt utan någon motor",
+    deck: "Två fysiker vid Princeton har räknat fram ett nytt sätt för mikroskopiska föremål att ta sig fram. En droppe av klibbiga proteiner byggs hela tiden upp på nytt bakom en liten kula och trycker den framåt, i upp till en tiondels millimeter per sekund. Än så länge finns mekanismen bara i datorsimuleringar.",
+    category: "Biofysik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-07-proteindroppar-som-knuffar.jpg",
+    imageAlt: "Celler i ett fluorescensmikroskop mot svart bakgrund. Varje cell har en lila, oval cellkärna med små röda prickar i, omgiven av ett grönt nätverk av trådar och gula korta strukturer.",
+    imageCredit: "Foto: GerryShaw, celler och antikroppar från EnCor Biotechnology (CC BY-SA 4.0), via Wikimedia Commons, beskuren. HeLa-celler där cellkärnorna lyser lila, nukleolerna rött, mikrotubuli grönt och mitokondrierna gult. Nukleolerna är exempel på proteindroppar i cellen. Bilden visar inte forskarnas system.",
+    tags: ["biofysik", "fasseparation", "biomolekylära kondensat", "enzym", "brownsk rörelse", "viskositet", "motståndskraft", "newtons lagar", "symmetribrott", "verkningsgrad"],
+    sources: [
+      { name: "Physics Magazine (APS): ”Protein Droplets Power Motorless Propulsion” (25 november 2026)", url: "https://physics.aps.org/articles/v19/s157" },
+      { name: "B. Sorkin och N. S. Wingreen, ”Propelling Catalytic Structures Using Active Biomolecular Condensates”, Physical Review X 16, 041056 (2026)", url: "https://doi.org/10.1103/3gm1-qjh3" },
+      { name: "BioNumbers (Harvard Medical School): kinesins verkningsgrad under fysiologiska förhållanden", url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103008" }
+    ],
+    research: {
+      citation: "B. Sorkin och N. S. Wingreen, ”Propelling Catalytic Structures Using Active Biomolecular Condensates”, Physical Review X 16, 041056 (publicerad 25 november 2026), DOI 10.1103/3gm1-qjh3. Granskad och öppet tillgänglig (CC BY 4.0). Teoretisk studie med datorsimuleringar.",
+      url: "https://doi.org/10.1103/3gm1-qjh3"
+    },
+    larare: {
+      moment: [
+        { label: "Newtons andra lag", href: "katalog.html?id=fy1-3.2" },
+        { label: "Kraft och Newtons första lag", href: "katalog.html?id=fy1-3.1" },
+        { label: "Verkningsgrad", href: "katalog.html?id=fy1-4.6" }
+      ],
+      fragor: [
+        "Motståndskraften från vattnet på en liten kula är $F = 6\\pi \\eta R v$. Beräkna kraften på en kula med radien 0,2&nbsp;µm som rör sig med 95&nbsp;µm/s i vatten, där $\\eta = 1{,}0 \\cdot 10^{-3}\\ \\mathrm{Pa \\cdot s}$.",
+        "Kulan i simuleringen håller en konstant fart fast droppen hela tiden trycker på den. Förklara med Newtons andra lag varför farten inte ökar.",
+        "Med två lika stora droppar på motsatta sidor av kulan står den still. Förklara varför med hjälp av den resulterande kraften.",
+        "Hur lång sträcka skulle kulan hinna på en minut om den höll farten 95&nbsp;µm/s hela tiden? Jämför med en vanlig cell, som är omkring 10–100&nbsp;µm stor. (Enligt forskarnas uppskattning håller kulan samma riktning åtminstone några mikrometer, men hur långt till har de inte räknat ut.)"
+      ]
+    },
+    body: [
+      { type: "p", html: "I en levande cell flyttas last av motorproteiner, små molekylära maskiner som kinesin och myosin. De vandrar längs cellens skelett och hämtar sin energi från molekylen ATP. Fysikerna Benjamin Sorkin och Ned Wingreen vid Princeton University i USA har undersökt om något kan förflytta sig i cellens skala utan en sådan maskin. Deras svar är ja: en droppe av proteiner kan göra jobbet. Studien är publicerad i tidskriften <em>Physical Review X</em>. Den är teoretisk och bygger på datorsimuleringar, så ingen har ännu gjort försöket i ett labb." },
+      { type: "h2", text: "Droppar av klibbiga proteiner" },
+      { type: "p", html: "Cellen är full av små droppar utan något membran omkring sig. De bildas när vissa proteiner hellre håller ihop med varandra än blandar sig med vattnet runt omkring, ungefär som olja samlar sig i droppar i en salladsdressing. Fenomenet kallas fasseparation, och dropparna kallas biomolekylära kondensat. Ett exempel är nukleolerna i cellkärnan, där cellens ribosomer byggs." },
+      { type: "p", html: "Sorkin och Wingreen tänker sig tre ingredienser. Den första är ett klibbigt protein som gärna bildar droppar. Den andra är ett enzym, ett kinas, som finns överallt i vätskan. Det sätter fast en fosfatgrupp på proteinet så att det slutar vara klibbigt, och i cellen drivs den reaktionen av ATP. Den tredje är en liten kula med en radie på några tiondels mikrometer. Dess yta är täckt av ett annat enzym, ett fosfatas, som tar bort fosfatgruppen och gör proteinet klibbigt igen." },
+      { type: "h2", text: "Droppen följer med kulan" },
+      { type: "p", html: "Klibbiga proteiner finns därför främst nära kulan. Ju längre ut man kommer, desto fler har kinaset hunnit göra oklibbiga igen, och i simuleringarna har de flesta blivit oklibbiga en knapp mikrometer från ytan. Nära kulan kan en droppe bildas. Proteinerna och kulan stöter bort varandra, så droppen trycker på kulan och kulan glider iväg åt motsatt håll." },
+      { type: "p", html: "Det fiffiga är vad som händer sedan. På den sida av droppen som vetter mot kulan fylls den hela tiden på med nya klibbiga proteiner från kulans yta. På den bortre sidan, längst från kulan, fylls den inte på, och där hinner kinaset göra proteinerna oklibbiga så att droppen löses upp. Droppen flyttar sig alltså med kulan utan att själv simma, ungefär som en våg som rör sig framåt fast vattnet stannar kvar. Den får formen av en mössa som sitter tätt intill kulan." },
+      { type: "p", html: "Kulan är helt rund och har samma enzym överallt, så ingen riktning är utvald från början. Vilken riktning det blir avgörs av slumpen, av var den droppe som blir kvar råkar sitta. Fysiker kallar det ett spontant symmetribrott. Finns det mer proteiner bildas i stället två eller sex lika stora droppar runt kulan. Krafterna från dem tar ut varandra, så den resulterande kraften blir noll och kulan står still." },
+      { type: "image", src: "nyheter/bilder/2026-12-07-proteindroppar-som-knuffar-2.jpg", alt: "Tre rutor i rad med pilar emellan. Till vänster en grön kula i ett rött moln, i mitten samma kula omgiven av fyra röda droppar, till höger en enda röd mössformad droppe på kulans högra sida och en röd pil som pekar åt vänster.", caption: "Så uppstår rörelsen i modellen. Först omges kulan (grön) av ett moln av klibbiga proteiner (rött), sedan bildas droppar, och till sist sitter en enda droppe kvar och trycker kulan åt vänster. Texterna betyder utgångsläge, kärnbildning och stationärt tillstånd, ett slutläge som består så länge energi tillförs men som inte är ett jämviktsläge.", credit: "Figur: B. Sorkin och N. S. Wingreen, Physical Review X 16, 041056 (2026), CC BY 4.0, utsnitt ur figur 1" },
+      { type: "h2", text: "Snabb och svår att rubba" },
+      { type: "p", html: "När kulan hölls fast i simuleringen räknade forskarna fram krafter på några nanonewton, mer än en vanlig optisk pincett brukar ge. När kulan släpps blir kraften minst tusen gånger mindre, eftersom proteinerna måste hinna flytta sig för att droppen ska hänga med. Farten blir ändå hög. En kula med radien 0,2&nbsp;µm färdades med 95&nbsp;µm/s, nästan en tiondels millimeter per sekund. En kula med radien 0,5&nbsp;µm kom upp i 13&nbsp;µm/s." },
+      { type: "p", html: "I så liten skala styrs rörelsen nästan helt av vattnets viskositet, alltså hur trögflytande det är. Motståndskraften från vattnet på en kula är proportionell mot farten, $F = 6\\pi \\eta R v$, där $\\eta$ är viskositeten och $R$ kulans radie. Kulan når därför nästan genast den fart där drivkraften och vattnets motståndskraft är lika stora, på samma sätt som en fallande regndroppe når sin gränshastighet. Räknar man med vattnets viskositet, $\\eta = 1{,}0 \\cdot 10^{-3}\\ \\mathrm{Pa \\cdot s}$, räcker en kraft på omkring 0,4&nbsp;pikonewton för att hålla farten 95&nbsp;µm/s. Upphör drivkraften stannar kulan på omkring en tusendels nanometer, långt mindre än en atom." },
+      { type: "p", html: "Rörelsen är också stabil. Små partiklar i vatten knuffas hela tiden åt slumpmässiga håll av vattenmolekylerna, så kallad brownsk rörelse. I simuleringarna, som motsvarade omkring en hundradels sekund, kom kulan aldrig mer än 0,1&nbsp;nm åt sidan från sin bana. När forskarna lade på en yttre kraft påverkades farten knappt förrän kraften var omkring 0,1&nbsp;nanonewton, och först vid knappt 0,8&nbsp;nanonewton vinkelrätt mot rörelsen vred sig droppen bort från sin plats. Tyngdkraften minus lyftkraften från vattnet är under en femtonewton för kulorna i studien, om de är lite tyngre än vatten, och spelar därför ingen märkbar roll." },
+      { type: "h2", text: "Slösaktig men enkel" },
+      { type: "p", html: "Mekanismen är långt ifrån energisnål. Enligt forskarnas uppskattning går bara omkring en tiomiljondel av energin som kinaset förbrukar till att driva kulan framåt. Resten går förlorad genom vattnets motstånd när proteinerna flyttas runt. Motorproteinet kinesin har som jämförelse en verkningsgrad som enligt olika uppskattningar ligger mellan omkring 20 och 60&nbsp;procent. Fördelen är i stället att det räcker med några få enkla ingredienser och ingen invecklad maskin." },
+      { type: "p", html: "Forskarna simulerade också en droppe av fosfatas i stället för en kula. Den knuffades framåt på ett liknande sätt men långsammare, med 1,6&nbsp;µm/s, eftersom dropparna inte stöter bort varandra lika kraftigt som proteinerna och kulan gör. Det kan vara enklare att tillverka en sådan droppe i ett labb än att täcka en kula tätt med enzym." },
+      { type: "quote", html: "Det vore särskilt intressant att i en levande cell se en aktiv droppe knuffa ett föremål längs hela cellens längd.", cite: "Benjamin Sorkin och Ned Wingreen i <em>Physical Review X</em> (översatt från engelska)" },
+      { type: "p", html: "Forskarna skriver själva att modellen är enkel och skulle behöva förfinas för ett verkligt försök. Bland annat har de inte räknat med att vattnet som strömmar runt kulan för proteinerna med sig. Det tror de snarare gör farten för låg än för hög, eftersom proteinerna närmast kulan i verkligheten skulle följa med i strömningen. Nästa steg är att någon bygger systemet på riktigt." },
+      { type: "fact", title: "Visste du?", items: [
+        "En mikrometer (µm) är en tusendels millimeter. Kulorna som forskarna redovisar farter för var 0,4 och 1&nbsp;µm i diameter, i samma storlek som en liten bakterie.",
+        "Med farten 95&nbsp;µm/s flyttar sig kulan omkring 240 gånger sin egen diameter varje sekund.",
+        "För kulan är Reynolds tal, som jämför trögheten med viskositeten, bara $\\mathrm{Re} \\approx 4 \\cdot 10^{-5}$. Trögheten spelar nästan ingen roll, och därför stannar kulan så gott som direkt när drivkraften upphör.",
+        "Utan fosfatas löses dropparna i simuleringarna upp inom omkring en tusendels sekund."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-06-ljuset-som-studsar-i-tiden",
     date: "2026-12-06",
     title: "Ljus har för första gången reflekterats i tiden i stället för mot en yta",

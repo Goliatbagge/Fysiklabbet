@@ -63,6 +63,42 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'biomolekylart-kondensat',
+    term: 'Biomolekylärt kondensat',
+    former: ['biomolekylärt kondensat', 'biomolekylära kondensat', 'biomolekylära kondensaten', 'biomolekylära kondensatet', 'biokondensat', 'biokondensaten', 'biokondensatet'],
+    kort: 'En liten droppe av proteiner, och ibland RNA, inne i en cell. Den har inget membran omkring sig utan hålls ihop av att molekylerna hellre är nära varandra än i vattnet runt omkring.',
+    relaterade: ['fasseparation', 'aktiv-materia'],
+    body: [
+      { type: 'p', html: 'En cell är inte en påse med jämnt omrörd soppa. Länge visste man att den har små rum med membran omkring sig, som cellkärnan och mitokondrierna. Men cellen har också små kroppar som saknar membran helt, till exempel nukleolen, som varit känd sedan 1800-talet. År 2009 visade forskare att sådana kroppar kan bete sig som vätskedroppar, och sedan dess har man funnit samma sak hos många fler: de är runda, de kan flyta ihop när två möts, och molekyler kan röra sig in och ut ur dem. Sådana droppar kallas biomolekylära kondensat.' },
+      { type: 'p', html: 'Dropparna bildas genom fasseparation. Vissa proteiner har klibbiga delar som gärna fäster vid andra likadana proteiner. När det finns tillräckligt många av dem samlas de i en tät droppe, på samma sätt som olja samlar sig i droppar i vatten. Cellen kan styra dropparna genom att ändra proteinerna lite, till exempel genom att ett enzym fäster en liten fosfatgrupp på dem. Då kan de sluta vara klibbiga och droppen lösas upp.' },
+      { type: 'p', html: 'Dropparna gör många olika jobb. I nukleolerna inne i cellkärnan byggs ribosomerna, cellens proteinfabriker. Andra droppar samlar ihop molekyler så att kemiska reaktioner går fortare, eller förvarar budbärar-RNA när cellen utsätts för stress. Fel i dropparna har kopplats till sjukdomar som ALS. Fysiker är intresserade av dem eftersom många av dem hålls borta från jämvikt av processer som hela tiden förbrukar energi, och därför kan bete sig på sätt som en vanlig droppe i jämvikt aldrig gör.' }
+    ]
+  },
+  {
+    id: 'fasseparation',
+    term: 'Fasseparation',
+    former: ['fasseparation', 'fasseparationen', 'fasseparationer', 'fasseparerar', 'fasseparera'],
+    kort: 'När en blandning av sig själv delar upp sig i två områden med olika sammansättning, som när olja och vinäger skiljer sig åt i en salladsdressing.',
+    relaterade: ['biomolekylart-kondensat'],
+    body: [
+      { type: 'p', html: 'Skaka en flaska med olja och vinäger, och ställ den på bordet. Efter en stund har blandningen delat upp sig: oljan samlas i droppar som flyter ihop till ett lager ovanpå. Ingen har sorterat vätskorna, det sker av sig självt. Det kallas fasseparation, och de två områdena kallas faser.' },
+      { type: 'p', html: 'Det sker när molekylerna hellre är nära sina egna likar än nära de andra. Oljemolekylerna och vattenmolekylerna i vinägern drar inte särskilt bra i varandra, medan vattenmolekylerna drar starkt i varandra. Värmerörelsen strävar efter att blanda allt jämnt, men om dragningen mellan likadana molekyler är tillräckligt stark vinner den, och blandningen delar upp sig. Därför beror fasseparationen ofta på temperaturen och på hur mycket av varje ämne som finns.' },
+      { type: 'p', html: 'Fasseparation finns överallt: i metallegeringar som stelnar, i plaster och glas och inne i levande celler, där proteiner samlas i små droppar utan membran. Fysiker beskriver den med samma slags modeller i alla fallen, vilket är ett exempel på hur samma fysik kan styra helt olika material.' }
+    ]
+  },
+  {
+    id: 'spontant-symmetribrott',
+    term: 'Spontant symmetribrott',
+    former: ['spontant symmetribrott', 'spontana symmetribrott', 'spontana symmetribrottet', 'symmetribrott', 'symmetribrottet', 'symmetribrotten'],
+    kort: 'När lagarna som styr ett system har en symmetri, till exempel är likadana åt alla håll, men systemet ändå hamnar i ett tillstånd som saknar den symmetrin. Slumpen avgör vilket av de möjliga tillstånden det blir.',
+    relaterade: ['fasseparation'],
+    body: [
+      { type: 'p', html: 'Ställ en penna rakt upp på spetsen. Om den stod helt perfekt skulle ingen riktning vara bättre än någon annan, och pennan kunde i princip stå kvar. Men minsta lilla knuff gör att den faller, och då faller den åt ett bestämt håll. Lagarna som styr pennan är likadana åt alla håll, men resultatet är det inte. Det kallas ett spontant symmetribrott: symmetrin bryts av sig själv, och slumpen väljer riktningen.' },
+      { type: 'p', html: 'Samma sak händer i många delar av fysiken. När järn svalnar under en viss temperatur ställer sig atomernas små magneter åt samma håll inom små områden, så kallade domäner. Vilket håll de pekar åt i varje domän avgörs av små slumpmässiga variationer. När vatten fryser till is ordnar sig molekylerna i ett mönster med bestämda riktningar, fast vattnet innan var likadant åt alla håll.' },
+      { type: 'p', html: 'Spontana symmetribrott är viktiga också i partikelfysiken, där de förklarar hur vissa partiklar får sin massa genom Higgsfältet. I biologin används samma idé för att förstå hur en rund cell eller ett runt föremål kan börja röra sig åt ett visst håll fast inget i omgivningen pekar ut en riktning.' }
+    ]
+  },
+  {
     id: 'tidsreflektion',
     term: 'Tidsreflektion',
     former: ['tidsreflektion', 'tidsreflektionen', 'tidsreflektioner', 'tidsreflektionerna', 'tidsreflekterad', 'tidsreflekterade', 'tidsreflekterat'],

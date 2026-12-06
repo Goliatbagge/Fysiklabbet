@@ -5483,6 +5483,25 @@ body.lab-sim.bg-gray-950 .lab-header {
 .lab-katalog-title {
     overflow-wrap: break-word;
 }
+/* Samma sak för rubrikerna INNE i genomgången (# och ## i md-filen). På en
+   390 px skärm är textspalten bara ~250 px bred, och i 32 px var ord som
+   "Förändringsfaktor" och "Sammanfattning" bredare än så. Spalten har
+   overflow-x: hidden, så sista bokstäverna klipptes bort utan att något såg
+   trasigt ut (uppmätt 2026-12-06: 166 rubriker i katalogen). På smal skärm
+   blir rubrikerna därför mindre, rubrik-passa.js krymper de rubriker vars
+   längsta ord ändå inte ryms, och overflow-wrap bryter ordet som sista
+   reserv. Breda skärmar påverkas inte: där ryms orden redan. */
+.lab-article-body h1,
+.lab-article-body h2,
+.lab-article-body h3 {
+    overflow-wrap: break-word;
+}
+@media (max-width: 480px) {
+    .lab-article-body h1,
+    .lab-article-body.lab-article-body-inline h1 { font-size: calc(26px * var(--text-skala, 1)); }
+    .lab-article-body h2,
+    .lab-article-body.lab-article-body-inline h2 { font-size: calc(25px * var(--text-skala, 1)); }
+}
 
 /* ── Menyknappen och menyarket på smal skärm ─────────────────────────────
    sidhuvud.js lägger knappen och sätter html.har-menyknapp. Utan skriptet

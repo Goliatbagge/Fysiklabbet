@@ -17,22 +17,43 @@
    MutationObserver och mäter om vid resize och när teckensnitten laddats. */
 (function () {
     'use strict';
-    var SEL = '.lab-section-title, .lab-article-title, .lab-course-intro-title, .lab-katalog-title';
+    // Rubrikerna inne i genomgången (# och ## i md-filen) tillkom 2026-12-06:
+    // i textspalten på en telefon klipptes de i högerkanten.
+    var SEL = '.lab-section-title, .lab-article-title, .lab-course-intro-title, .lab-katalog-title, '
+        + '.lab-article-body h1, .lab-article-body h2, .lab-article-body h3';
     var MIN = 20; // px, minsta teckenstorlek
+
+    // Hur många pixlar texten sticker ut förbi rubrikens innerkant, med
+    // decimaler. scrollWidth avrundas till hela pixlar, och en rubrik som var
+    // en bråkdels pixel för bred godkändes: reserven i CSS:en bröt sedan
+    // ordet mitt i ("Polynomekvatione-r", "sannolikhetsdefinitione-n").
+    function overskott(el) {
+        var rg = document.createRange();
+        rg.selectNodeContents(el);
+        var cs = getComputedStyle(el);
+        var kant = el.getBoundingClientRect().right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+        var d = rg.getBoundingClientRect().right - kant;
+        if (el.scrollWidth > el.clientWidth + 1) d = Math.max(d, el.scrollWidth - el.clientWidth);
+        return d;
+    }
 
     function passa(el, tvinga) {
         // Mät bara om när texten eller utrymmet ändrats: observatören ser
         // varje ändring på sidan, också avläsningar som uppdateras hela tiden.
-        var nyckel = el.textContent + '|' + (el.parentElement ? el.parentElement.clientWidth : 0);
+        // Förälderns teckenstorlek är med så att textstorleksglidaren
+        // (--text-skala) ger en ny mätning.
+        var far = el.parentElement;
+        var nyckel = el.textContent + '|' + (far ? far.clientWidth + '|' + getComputedStyle(far).fontSize : 0);
         if (!tvinga && el._passaNyckel === nyckel) return;
         el._passaNyckel = nyckel;
         if (el.dataset.passad) { el.style.fontSize = ''; delete el.dataset.passad; }
         if (!el.clientWidth) return;
         // Reserven i CSS:en bryter ordet; stäng av den medan vi mäter.
         el.style.overflowWrap = 'normal';
-        if (el.scrollWidth > el.clientWidth + 1) {
+        if (overskott(el) > 0) {
             var f = parseFloat(getComputedStyle(el).fontSize);
-            while (f > MIN && el.scrollWidth > el.clientWidth + 1) {
+            // Krymp tills ordet ryms med minst en pixel till godo.
+            while (f > MIN && overskott(el) > -1) {
                 f -= 1;
                 el.style.fontSize = f + 'px';
             }
@@ -57,7 +78,7 @@
 
     function start() {
         passaOm();
-        new MutationObserver(function () { passaAlla(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+        new MutationObserver(function () { passaAlla(); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] });
         window.addEventListener('resize', passaOm);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(passaOm);
     }

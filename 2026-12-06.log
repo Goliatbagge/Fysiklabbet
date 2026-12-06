@@ -1,0 +1,42 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-06) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-06) ===
+03:20:02  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+03:20:02  [imorgon] === Nyhetsjobb: slut ===
+03:28:09  [idag] Artikeln för 2026-12-07 är skriven, godkänd av båda granskarna och committad på grenen `nyhetsjobb` (commit `d6ae2695`). Jag har inte pushat och inte skickat något mejl.
+03:28:09  [idag] 
+03:28:09  [idag] **Artikeln:** "Proteindroppar kan knuffa en liten kula framåt utan någon motor" (Biofysik), id `2026-12-07-proteindroppar-som-knuffar`.
+03:28:09  [idag] - Den bygger på Sorkin och Wingreen, Physical Review X 16, 041056 (2026). Studien är öppen, och jag läste den i fulltext.
+03:28:09  [idag] - Studien är teoretisk och bygger bara på datorsimuleringar. Det står i ingressen och i första stycket.
+03:28:09  [idag] - Artikeln löser in brevteasern från brevet i dag. Den får publiceras från måndag 12-07, så datumet passar.
+03:28:09  [idag] - Grannen 12-06 är optik, så det blir inte samma område två dagar i rad.
+03:28:09  [idag] 
+03:28:09  [idag] **Granskningen:** Både utgivaren och fysikgranskaren svarade "rätta först" två gånger och godkände i tredje omgången. De viktigaste rättelserna:
+03:28:09  [idag] - Vattnets kraft heter nu motståndskraft, inte friktionskraft, och lärarlänken Friktion är utbytt mot fy1-3.1, Kraft och Newtons första lag.
+03:28:09  [idag] - Slutläget i figuren beskrivs som "stationärt tillstånd", inte jämviktsläge.
+03:28:09  [idag] - Kinesinets verkningsgrad står som 20–60 procent. Studien säger 20 procent, så jag lade till BioNumbers som källa för de högre värdena.
+03:28:09  [idag] - I ordlistan rättades historiken om dropparna (nukleolen känd sedan 1800-talet, vätskebeteendet visat 2009) och meningen om att järn blir magnetiskt (det gäller bara inom domäner).
+03:28:09  [idag] 
+03:28:09  [idag] **Bilder:** Ingen AI-bild behövdes.
+03:28:09  [idag] - Huvudbilden är ett fluorescensfoto av celler från Wikimedia Commons (CC BY-SA 4.0), där nukleolerna syns som röda prickar.
+03:28:09  [idag] - I brödtexten ligger ett utsnitt av studiens figur 1 (CC BY 4.0). Figuren har engelska etiketter, och bildtexten översätter dem.
+03:28:09  [idag] 
+03:28:09  [idag] **Ordlistan:** Tre nya begrepp: biomolekylärt kondensat, fasseparation och spontant symmetribrott. Ordet "kondensat" ensamt länkar till Bose–Einstein-kondensat, så artikeln skriver alltid "biomolekylära kondensat".
+03:28:09  [idag] 
+03:28:09  [idag] **Kön:** Proteindropparna är borttagna. Ny brevteaser är kronformade vätskestrålar ur provrör som tappas mot ett bord (Physical Review Fluids, PDF:en gick att hämta).
+03:28:09  [idag] 
+03:28:10  [idag] `verify-navigation`, `verify-begrepp`, `verify-nyheter-matte` och `verify-sitemap` gav inga fel, och artikeln såg rätt ut i en skärmdump av förhandsvisningen.
+03:28:10  [idag] 
+03:28:10  [idag] Utanför committen ligger tre filer som byggskriptet skrev om (`data/en/begrepp-sok.js`, `i18n/gemensamt.js`, `i18n/manifest.js`) och den ospårade mappen `.claude/nyheter/logg/`. Hundratals delningssidor i `katalog/dela/` visas också som ändrade, men det ser ut att bara gälla radsluten.
+03:28:10  [idag] Claude avslutade med kod 0
+03:28:10  [idag] Kastar 514 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:28:17  [idag] Pushat till main.
+03:28:17  [idag] Artikel 2026-12-07 pushad: 2026-12-07-proteindroppar-som-knuffar
+03:29:48  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-07-proteindroppar-som-knuffar
+03:29:48  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-07).
+03:29:48  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:30:55  [idag] E-postmeddelandet skickades till [ägaren], och kvittot sparades i mejl-kvitto.txt.
+03:30:55  [idag] Claude avslutade med kod 0
+03:30:55  [idag] Mejlet till ägaren är skickat.
+03:30:55  [idag] === Nyhetsjobb: slut ===

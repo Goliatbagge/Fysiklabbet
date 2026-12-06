@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.14 Diffraktion och interferens** (pushat 2026-12-06).
+  Genomgångsfilm i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (OppWmZq9S4I):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.14&block=genomgang-film`
+  Diffraktion i en spalt och ljud runt hörn, interferens bakom två spalter,
+  nodlinjer och maximilinjer, vägskillnaden och två högtalare.
+  Kan nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev.
+  Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 2.11 Intensitet och ljudnivå** (pushat 2026-12-06).
   Genomgångsfilm i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
   och på YouTube i spellistan Fysik nivå 2 (z8STY00Vmwc):

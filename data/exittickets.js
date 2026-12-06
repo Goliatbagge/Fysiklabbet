@@ -25740,6 +25740,139 @@ window.EXITTICKETS = {
     ],
   },
 ],
+// Matematik nivå 1a — kapitel 4 (etapp 3).
+'ma1a-4.1': [
+  {
+    question: 'Hur skrivs 7 % i decimalform?',
+    choices: [
+      '0,7',
+      '0,07',
+      '7,0',
+      '0,007',
+    ],
+    correct: 1,
+    why: [
+      '0,7 är 70 %.',
+      '7 % = 7 hundradelar = 0,07.',
+      '7,0 är 700 %.',
+      '0,007 är 0,7 %.',
+    ],
+  },
+  {
+    question: '12 av 48 elever spelar fotboll. Hur många procent av eleverna spelar fotboll?',
+    choices: [
+      '12 %',
+      '36 %',
+      '4 %',
+      '25 %',
+    ],
+    correct: 3,
+    why: [
+      'Antalet 12 är inte andelen. Det hela är 48, inte 100.',
+      'Det är skillnaden 48 − 12, inte andelen.',
+      'Det är 48 delat med 12, alltså det hela delat med delen.',
+      '12 delat med 48 är 0,25, alltså 25 %.',
+    ],
+  },
+  {
+    question: 'Vilken uträkning ger 30 % av 250 kr?',
+    choices: [
+      '0,30 · 250',
+      '250 / 0,30',
+      '30 · 250',
+      '250 / 30',
+    ],
+    correct: 0,
+    why: [
+      'Delen är andelen i decimalform gånger det hela.',
+      'Att dela med andelen ger det hela, inte delen.',
+      'Andelen ska vara i decimalform, 0,30, inte 30.',
+      'Att dela med 30 ger en trettiondel av 250 kr, inte 30 %.',
+    ],
+  },
+  {
+    question: '18 elever är 40 % av klassen. Hur räknar du ut hur många elever klassen har?',
+    choices: [
+      '18 · 0,40',
+      '0,40 / 18',
+      '18 / 0,40',
+      '18 + 40',
+    ],
+    correct: 2,
+    why: [
+      'Det ger 40 % av 18, ett mindre tal än 18. Klassen måste ha fler än 18 elever.',
+      'Det ger andelen per elev, inte antalet elever.',
+      'Det hela är delen delat med andelen.',
+      'Procent och antal kan inte läggas ihop.',
+    ],
+  },
+],
+'ma1a-4.2': [
+  {
+    question: 'Hur många promille är 0,004?',
+    choices: [
+      '0,4 ‰',
+      '40 ‰',
+      '4 ‰',
+      '0,04 ‰',
+    ],
+    correct: 2,
+    why: [
+      'Det är 0,004 gånger 100, alltså procent. Promille är tusendelar.',
+      '40 ‰ är 0,04.',
+      'Decimalform gånger 1 000: 0,004 · 1 000 = 4 ‰.',
+      '0,04 ‰ är en mycket mindre andel, 0,000 04.',
+    ],
+  },
+  {
+    question: 'Vad betyder 1 ppm?',
+    choices: [
+      'En miljondel',
+      'En hundradel',
+      'En tusendel',
+      'En miljarddel',
+    ],
+    correct: 0,
+    why: [
+      'ppm, parts per million, betyder delar per miljon.',
+      'En hundradel är 1 %.',
+      'En tusendel är 1 ‰.',
+      'En miljarddel är tusen gånger mindre än en miljondel.',
+    ],
+  },
+  {
+    question: 'Räntan går från 4 % till 6 %. Vilket påstående stämmer?',
+    choices: [
+      'Räntan har ökat med 2 %.',
+      'Räntan har ökat med 6 procentenheter.',
+      'Räntan har ökat med 20 %.',
+      'Räntan har ökat med 2 procentenheter.',
+    ],
+    correct: 3,
+    why: [
+      'Ökningen i procent är 2 delat med 4, alltså 50 %.',
+      '6 % är den nya räntan, inte ökningen.',
+      'Ökningen är 2 av 4, alltså hälften, 50 %.',
+      'Skillnaden mellan två procenttal mäts i procentenheter: 6 − 4 = 2.',
+    ],
+  },
+  {
+    question: 'En andel ökar från 10 % till 15 %. Med hur många procent har andelen ökat?',
+    choices: [
+      '5 %',
+      '50 %',
+      '15 %',
+      '150 %',
+    ],
+    correct: 1,
+    why: [
+      'Ökningen är 5 procentenheter, men i procent är den större.',
+      'Ökningen 5 delat med det gamla värdet 10 är 0,5 = 50 %.',
+      '15 % är den nya andelen.',
+      'Den nya andelen är 150 % av den gamla, men ökningen är 50 %.',
+    ],
+  },
+],
 // Matematik nivå 1a — provavsnitt (etapp 1). Exit tickets får inga
 // programvarianter: de förhör begreppen.
 'ma1a-4.3': [

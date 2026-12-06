@@ -249259,6 +249259,2341 @@ Störningen motverkar alltså sig själv: ökad fusion leder till förändringar
 **Svar:** Den hydrostatiska jämvikten är självreglerande: varje ändring i fusionstakten motverkas av att kärnan utvidgar sig eller dras ihop. Därför håller stjärnan en jämn fusionstakt och lyser stabilt så länge bränslet räcker.`,
         },
     ],
+    // Matematik nivå 1a — kapitel 4 (etapp 3). Tillämpningarna har
+    // programvarianter (se .claude/ma1a/PLAN.md), genererade ur en tabell.
+    'ma1a-4.1': [
+        // ── Nivå 1 (Grund) ───────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: 'Hur skrivs 8 % i decimalform?',
+            choices: [
+                '0,8',
+                '8,0',
+                '0,08',
+                '0,008',
+            ],
+            correct: 2,
+            solution: `Procentform till decimalform: dela med 100.
+
+$$ 8\\ \\% = \\dfrac{8}{100} = 0{,}08 $$
+
+0,8 är 80 % och 0,008 är 0,8 %.
+
+**Svar:** 0,08`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: 'Skriv 0,45 i procentform.',
+            answer: { value: 45, unit: '%' },
+            solution: `Decimalform till procentform: multiplicera med 100.
+
+$$ 0{,}45 = 0{,}45 \\cdot 100\\ \\% = 45\\ \\% $$
+
+**Svar:** 45 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur mycket är 10 % av 450 kr? Räkna i huvudet.`,
+            answer: { value: 45, unit: 'kr' },
+            solution: `10 % är en tiondel, så vi delar med 10:
+
+$$ \\dfrac{450\\ \\mathrm{kr}}{10} = 45\\ \\mathrm{kr} $$
+
+**Svar:** 45 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Av en kommuns 12 000 invånare är 18 % under 18 år. Hur många invånare är under 18 år?`,
+            answer: { value: 2160, unit: 'invånare' },
+            solution: `Andelen i decimalform är $18\\ \\% = 0{,}18$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}18 \\cdot 12\\,000\\ \\text{invånare} = 2\\,160\\ \\text{invånare} $$
+
+**Svar:** 2 160 invånare`,
+            varianter: {
+                barn: {
+                    question: `En fritidsgård har en budget på 60 000 kr. 15 % av budgeten går till utflykter. Hur mycket pengar går till utflykter?`,
+                    answer: { value: 9000, unit: 'kr' },
+                    solution: `Andelen i decimalform är $15\\ \\% = 0{,}15$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}15 \\cdot 60\\,000\\ \\mathrm{kr} = 9\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 9 000 kr`,
+                },
+                bygg: {
+                    question: `En snickare har lämnat en offert på 85 000 kr för ett altanbygge. Kunden ska betala 30 % i förskott. Hur stort är förskottet?`,
+                    answer: { value: 25500, unit: 'kr' },
+                    solution: `Andelen i decimalform är $30\\ \\% = 0{,}30$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}30 \\cdot 85\\,000\\ \\mathrm{kr} = 25\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 25 500 kr`,
+                },
+                el: {
+                    question: `En villa förbrukar 15 000 kWh el per år. 60 % av elen går till uppvärmning. Hur mycket el går till uppvärmning?`,
+                    answer: { value: 9000, unit: 'kWh' },
+                    solution: `Andelen i decimalform är $60\\ \\% = 0{,}60$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}60 \\cdot 15\\,000\\ \\mathrm{kWh} = 9\\,000\\ \\mathrm{kWh} $$
+
+**Svar:** 9 000 kWh`,
+                },
+                fordon: {
+                    question: `En lastbil har en tank som rymmer 400 liter. Tanken är fylld till 35 %. Hur många liter diesel finns i tanken?`,
+                    answer: { value: 140, unit: 'liter' },
+                    solution: `Andelen i decimalform är $35\\ \\% = 0{,}35$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}35 \\cdot 400\\ \\text{liter} = 140\\ \\text{liter} $$
+
+**Svar:** 140 liter`,
+                },
+                frisor: {
+                    question: `En salong har intäkter på 120 000 kr en månad. 30 % av intäkterna går till löner. Hur mycket går till löner?`,
+                    answer: { value: 36000, unit: 'kr' },
+                    solution: `Andelen i decimalform är $30\\ \\% = 0{,}30$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}30 \\cdot 120\\,000\\ \\mathrm{kr} = 36\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 36 000 kr`,
+                },
+                handel: {
+                    question: `En säljare får 4 % i provision på det hon säljer. En månad säljer hon för 180 000 kr. Hur stor blir provisionen?`,
+                    answer: { value: 7200, unit: 'kr' },
+                    solution: `Andelen i decimalform är $4\\ \\% = 0{,}04$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}04 \\cdot 180\\,000\\ \\mathrm{kr} = 7\\,200\\ \\mathrm{kr} $$
+
+**Svar:** 7 200 kr`,
+                },
+                hotell: {
+                    question: `En turistbyrå får 3 500 besök under en sommar. 22 % av besökarna kommer från utlandet. Hur många besökare kommer från utlandet?`,
+                    answer: { value: 770, unit: 'besökare' },
+                    solution: `Andelen i decimalform är $22\\ \\% = 0{,}22$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}22 \\cdot 3\\,500\\ \\text{besökare} = 770\\ \\text{besökare} $$
+
+**Svar:** 770 besökare`,
+                },
+                industri: {
+                    question: `En order omfattar 1 800 detaljer. 15 % av detaljerna ska lackeras. Hur många detaljer ska lackeras?`,
+                    answer: { value: 270, unit: 'detaljer' },
+                    solution: `Andelen i decimalform är $15\\ \\% = 0{,}15$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}15 \\cdot 1\\,800\\ \\text{detaljer} = 270\\ \\text{detaljer} $$
+
+**Svar:** 270 detaljer`,
+                },
+                natur: {
+                    question: `En skogsägare har avverkat 450 m³ timmer. 20 % av timret är gran. Hur mycket gran är det?`,
+                    answer: { value: 90, unit: 'm³' },
+                    solution: `Andelen i decimalform är $20\\ \\% = 0{,}20$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}20 \\cdot 450\\ \\mathrm{m^3} = 90\\ \\mathrm{m^3} $$
+
+**Svar:** 90 m³`,
+                },
+                restaurang: {
+                    question: `En restaurang köper 40 kg potatis. 15 % av vikten försvinner när potatisen skalas. Hur många kilogram försvinner?`,
+                    answer: { value: 6, unit: 'kg' },
+                    solution: `Andelen i decimalform är $15\\ \\% = 0{,}15$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}15 \\cdot 40\\ \\mathrm{kg} = 6\\ \\mathrm{kg} $$
+
+**Svar:** 6 kg`,
+                },
+                vvs: {
+                    question: `Ett hyreshus använder 160 MWh för uppvärmning per år. Efter att vindsbjälklaget isolerats och värmesystemet injusterats minskar förbrukningen med 15 %. Hur mycket energi sparas per år?`,
+                    answer: { value: 24, unit: 'MWh' },
+                    solution: `Andelen i decimalform är $15\\ \\% = 0{,}15$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}15 \\cdot 160\\ \\mathrm{MWh} = 24\\ \\mathrm{MWh} $$
+
+**Svar:** 24 MWh`,
+                },
+                vard: {
+                    question: `En hemtjänstgrupp har 60 brukare. 35 % av brukarna får hjälp med sina mediciner. Hur många brukare får hjälp med mediciner?`,
+                    answer: { value: 21, unit: 'brukare' },
+                    solution: `Andelen i decimalform är $35\\ \\% = 0{,}35$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}35 \\cdot 60\\ \\text{brukare} = 21\\ \\text{brukare} $$
+
+**Svar:** 21 brukare`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Ida svarade rätt på 21 av 25 frågor på ett prov. Hur många procent av frågorna svarade hon rätt på?`,
+            answer: { value: 84, unit: '%' },
+            solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{21}{25} = 0{,}84 = 84\\ \\% $$
+
+**Svar:** 84 %`,
+            varianter: {
+                barn: {
+                    question: `En förskola har 40 barn. 14 av barnen är tre år. Hur många procent av barnen är tre år?`,
+                    answer: { value: 35, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{14}{40} = 0{,}35 = 35\\ \\% $$
+
+**Svar:** 35 %`,
+                },
+                bygg: {
+                    question: `En snickare köpte 50 reglar. 12 av dem var så skeva att de inte gick att använda. Hur många procent av reglarna var oanvändbara?`,
+                    answer: { value: 24, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{12}{50} = 0{,}24 = 24\\ \\% $$
+
+**Svar:** 24 %`,
+                },
+                el: {
+                    question: `En elfirma hade 120 uppdrag under ett kvartal. 48 av uppdragen gällde laddboxar. Hur många procent av uppdragen gällde laddboxar?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{48}{120} = 0{,}40 = 40\\ \\% $$
+
+**Svar:** 40 %`,
+                },
+                fordon: {
+                    question: `Av 80 bilar som besiktades en dag blev 12 underkända. Hur många procent av bilarna blev underkända?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{12}{80} = 0{,}15 = 15\\ \\% $$
+
+**Svar:** 15 %`,
+                },
+                frisor: {
+                    question: `En frisör blandar 60 ml hårfärg med 90 ml oxidant till en färgblandning på 150 ml. Hur många procent av blandningen är hårfärg?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{60}{150} = 0{,}40 = 40\\ \\% $$
+
+**Svar:** 40 %`,
+                },
+                handel: {
+                    question: `En butik fick 400 samtal från kunder en månad. 52 av samtalen gällde reklamationer. Hur många procent av samtalen gällde reklamationer?`,
+                    answer: { value: 13, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{52}{400} = 0{,}13 = 13\\ \\% $$
+
+**Svar:** 13 %`,
+                },
+                hotell: {
+                    question: `Ett hotell har 150 bäddar. En natt används 117 bäddar. Hur många procent av bäddarna används?`,
+                    answer: { value: 78, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{117}{150} = 0{,}78 = 78\\ \\% $$
+
+**Svar:** 78 %`,
+                },
+                industri: {
+                    question: `En linje tillverkade 500 kugghjul. 15 av kugghjulen var felaktiga. Hur många procent av kugghjulen var felaktiga?`,
+                    answer: { value: 3, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{15}{500} = 0{,}03 = 3\\ \\% $$
+
+**Svar:** 3 %`,
+                },
+                natur: {
+                    question: `En gård har 75 nötdjur. 18 av dem är kalvar. Hur många procent av nötdjuren är kalvar?`,
+                    answer: { value: 24, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{18}{75} = 0{,}24 = 24\\ \\% $$
+
+**Svar:** 24 %`,
+                },
+                restaurang: {
+                    question: `Ett skolkök lagade 200 kg mat under en vecka. 16 kg av maten slängdes. Hur många procent av maten blev matsvinn?`,
+                    answer: { value: 8, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{16}{200} = 0{,}08 = 8\\ \\% $$
+
+**Svar:** 8 %`,
+                },
+                vvs: {
+                    question: `En VVS-firma installerade 60 värmepumpar under ett år. 27 av dem var bergvärmepumpar. Hur många procent var bergvärmepumpar?`,
+                    answer: { value: 45, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{27}{60} = 0{,}45 = 45\\ \\% $$
+
+**Svar:** 45 %`,
+                },
+                vard: {
+                    question: `En vårdavdelning har 30 patienter. 12 av patienterna är över 80 år. Hur många procent av patienterna är över 80 år?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{12}{30} = 0{,}40 = 40\\ \\% $$
+
+**Svar:** 40 %`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur mycket är 25 % av 80 kg? Räkna i huvudet.`,
+            choices: [
+                '20 kg',
+                '25 kg',
+                '32 kg',
+                '55 kg',
+            ],
+            correct: 0,
+            solution: `25 % är en fjärdedel, så vi delar med 4:
+
+$$ \\dfrac{80\\ \\mathrm{kg}}{4} = 20\\ \\mathrm{kg} $$
+
+**Svar:** 20 kg`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Under en rea sparar Omar 120 kr. Det är 20 % av priset. Vad kostade varan före rean?`,
+            answer: { value: 600, unit: 'kr' },
+            solution: `Andelen i decimalform är $20\\ \\% = 0{,}20$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{120\\ \\mathrm{kr}}{0{,}20} = 600\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}20 \\cdot 600\\ \\mathrm{kr} = 120\\ \\mathrm{kr}$.
+
+**Svar:** 600 kr`,
+            varianter: {
+                barn: {
+                    question: `15 barn har lämnat in lappen till utflykten. Det är 60 % av barnen i gruppen. Hur många barn är det i gruppen?`,
+                    answer: { value: 25, unit: 'barn' },
+                    solution: `Andelen i decimalform är $60\\ \\% = 0{,}60$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{15\\ \\text{barn}}{0{,}60} = 25\\ \\text{barn} $$
+
+Kontroll: $0{,}60 \\cdot 25\\ \\text{barn} = 15\\ \\text{barn}$.
+
+**Svar:** 25 barn`,
+                },
+                bygg: {
+                    question: `En målare har målat 24 m² av en vägg. Det är 40 % av väggen. Hur stor är väggen?`,
+                    answer: { value: 60, unit: 'm²' },
+                    solution: `Andelen i decimalform är $40\\ \\% = 0{,}40$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{24\\ \\mathrm{m^2}}{0{,}40} = 60\\ \\mathrm{m^2} $$
+
+Kontroll: $0{,}40 \\cdot 60\\ \\mathrm{m^2} = 24\\ \\mathrm{m^2}$.
+
+**Svar:** 60 m²`,
+                },
+                el: {
+                    question: `En elinstallatör har dragit 45 m kabel. Det är 25 % av den kabel som ska dras. Hur mycket kabel ska dras?`,
+                    answer: { value: 180, unit: 'm' },
+                    solution: `Andelen i decimalform är $25\\ \\% = 0{,}25$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{45\\ \\mathrm{m}}{0{,}25} = 180\\ \\mathrm{m} $$
+
+Kontroll: $0{,}25 \\cdot 180\\ \\mathrm{m} = 45\\ \\mathrm{m}$.
+
+**Svar:** 180 m`,
+                },
+                fordon: {
+                    question: `En chaufför har kört 30 mil. Det är 20 % av dagens körning. Hur långt ska chauffören köra under dagen?`,
+                    answer: { value: 150, unit: 'mil' },
+                    solution: `Andelen i decimalform är $20\\ \\% = 0{,}20$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{30\\ \\text{mil}}{0{,}20} = 150\\ \\text{mil} $$
+
+Kontroll: $0{,}20 \\cdot 150\\ \\text{mil} = 30\\ \\text{mil}$.
+
+**Svar:** 150 mil`,
+                },
+                frisor: {
+                    question: `En salong har 9 lediga tider. Det är 15 % av veckans tider. Hur många tider har salongen under veckan?`,
+                    answer: { value: 60, unit: 'tider' },
+                    solution: `Andelen i decimalform är $15\\ \\% = 0{,}15$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{9\\ \\text{tider}}{0{,}15} = 60\\ \\text{tider} $$
+
+Kontroll: $0{,}15 \\cdot 60\\ \\text{tider} = 9\\ \\text{tider}$.
+
+**Svar:** 60 tider`,
+                },
+                handel: {
+                    question: `En butik har sålt 48 par handskar. Det är 80 % av lagret. Hur många par fanns i lagret?`,
+                    answer: { value: 60, unit: 'par' },
+                    solution: `Andelen i decimalform är $80\\ \\% = 0{,}80$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{48\\ \\text{par}}{0{,}80} = 60\\ \\text{par} $$
+
+Kontroll: $0{,}80 \\cdot 60\\ \\text{par} = 48\\ \\text{par}$.
+
+**Svar:** 60 par`,
+                },
+                hotell: {
+                    question: `På ett vandrarhem är 12 bäddar lediga. Det är 30 % av bäddarna. Hur många bäddar har vandrarhemmet?`,
+                    answer: { value: 40, unit: 'bäddar' },
+                    solution: `Andelen i decimalform är $30\\ \\% = 0{,}30$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{12\\ \\text{bäddar}}{0{,}30} = 40\\ \\text{bäddar} $$
+
+Kontroll: $0{,}30 \\cdot 40\\ \\text{bäddar} = 12\\ \\text{bäddar}$.
+
+**Svar:** 40 bäddar`,
+                },
+                industri: {
+                    question: `En operatör har packat 350 lådor. Det är 70 % av dagens mål. Hur många lådor ska packas under dagen?`,
+                    answer: { value: 500, unit: 'lådor' },
+                    solution: `Andelen i decimalform är $70\\ \\% = 0{,}70$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{350\\ \\text{lådor}}{0{,}70} = 500\\ \\text{lådor} $$
+
+Kontroll: $0{,}70 \\cdot 500\\ \\text{lådor} = 350\\ \\text{lådor}$.
+
+**Svar:** 500 lådor`,
+                },
+                natur: {
+                    question: `En plantskola har sålt 90 plantor. Det är 45 % av plantorna. Hur många plantor hade plantskolan?`,
+                    answer: { value: 200, unit: 'plantor' },
+                    solution: `Andelen i decimalform är $45\\ \\% = 0{,}45$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{90\\ \\text{plantor}}{0{,}45} = 200\\ \\text{plantor} $$
+
+Kontroll: $0{,}45 \\cdot 200\\ \\text{plantor} = 90\\ \\text{plantor}$.
+
+**Svar:** 200 plantor`,
+                },
+                restaurang: {
+                    question: `En kock har skalat 6 kg morötter. Det är 75 % av morötterna. Hur många kilogram morötter finns det sammanlagt?`,
+                    answer: { value: 8, unit: 'kg' },
+                    solution: `Andelen i decimalform är $75\\ \\% = 0{,}75$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{6\\ \\mathrm{kg}}{0{,}75} = 8\\ \\mathrm{kg} $$
+
+Kontroll: $0{,}75 \\cdot 8\\ \\mathrm{kg} = 6\\ \\mathrm{kg}$.
+
+**Svar:** 8 kg`,
+                },
+                vvs: {
+                    question: `En rörmokare har bytt 21 element. Det är 35 % av husets element. Hur många element har huset?`,
+                    answer: { value: 60, unit: 'element' },
+                    solution: `Andelen i decimalform är $35\\ \\% = 0{,}35$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{21\\ \\text{element}}{0{,}35} = 60\\ \\text{element} $$
+
+Kontroll: $0{,}35 \\cdot 60\\ \\text{element} = 21\\ \\text{element}$.
+
+**Svar:** 60 element`,
+                },
+                vard: {
+                    question: `En sjuksköterska har delat ut läkemedel till 16 patienter. Det är 80 % av patienterna. Hur många patienter finns på avdelningen?`,
+                    answer: { value: 20, unit: 'patienter' },
+                    solution: `Andelen i decimalform är $80\\ \\% = 0{,}80$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{16\\ \\text{patienter}}{0{,}80} = 20\\ \\text{patienter} $$
+
+Kontroll: $0{,}80 \\cdot 20\\ \\text{patienter} = 16\\ \\text{patienter}$.
+
+**Svar:** 20 patienter`,
+                },
+            },
+        },
+        // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En biovisning varar i 2 h. 18 min av tiden är reklam. Hur många procent av tiden är reklam?`,
+            answer: { value: 15, unit: '%' },
+            solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $2\\ \\mathrm{h} = 120\\ \\mathrm{min}$.
+
+$$ \\text{andelen} = \\dfrac{18\\ \\mathrm{min}}{120\\ \\mathrm{min}} = 0{,}15 = 15\\ \\% $$
+
+**Svar:** 15 %`,
+            varianter: {
+                barn: {
+                    question: `En träning med ett barnlag varar i 1,5 h. 27 min går åt till uppvärmning. Hur många procent av träningen är uppvärmning?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $1{,}5\\ \\mathrm{h} = 90\\ \\mathrm{min}$.
+
+$$ \\text{andelen} = \\dfrac{27\\ \\mathrm{min}}{90\\ \\mathrm{min}} = 0{,}30 = 30\\ \\% $$
+
+**Svar:** 30 %`,
+                },
+                bygg: {
+                    question: `En bräda är 4,8 m lång. En snickare sågar av 72 cm. Hur många procent av brädan sågas av?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $4{,}8\\ \\mathrm{m} = 480\\ \\mathrm{cm}$.
+
+$$ \\text{andelen} = \\dfrac{72\\ \\mathrm{cm}}{480\\ \\mathrm{cm}} = 0{,}15 = 15\\ \\% $$
+
+**Svar:** 15 %`,
+                },
+                el: {
+                    question: `En kabelrulle har 1,5 km kabel. Vid ett jobb används 300 m. Hur många procent av kabeln används?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $1{,}5\\ \\mathrm{km} = 1\\,500\\ \\mathrm{m}$.
+
+$$ \\text{andelen} = \\dfrac{300\\ \\mathrm{m}}{1\\,500\\ \\mathrm{m}} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** 20 %`,
+                },
+                fordon: {
+                    question: `En arbetsdag på en verkstad är 8 h. En mekaniker väntar 72 min på reservdelar. Hur många procent av arbetsdagen är väntetid?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $8\\ \\mathrm{h} = 480\\ \\mathrm{min}$.
+
+$$ \\text{andelen} = \\dfrac{72\\ \\mathrm{min}}{480\\ \\mathrm{min}} = 0{,}15 = 15\\ \\% $$
+
+**Svar:** 15 %`,
+                },
+                frisor: {
+                    question: `En flaska schampo innehåller 1,2 liter. En dag används 240 ml. Hur många procent av schampot används?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $1{,}2\\ \\text{liter} = 1\\,200\\ \\mathrm{ml}$.
+
+$$ \\text{andelen} = \\dfrac{240\\ \\mathrm{ml}}{1\\,200\\ \\mathrm{ml}} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** 20 %`,
+                },
+                handel: {
+                    question: `En leverans väger 1,2 ton. 300 kg av leveransen är frukt. Hur många procent av leveransen är frukt?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $1{,}2\\ \\text{ton} = 1\\,200\\ \\mathrm{kg}$.
+
+$$ \\text{andelen} = \\dfrac{300\\ \\mathrm{kg}}{1\\,200\\ \\mathrm{kg}} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** 25 %`,
+                },
+                hotell: {
+                    question: `En receptionist arbetar ett pass på 7 h. 84 min av passet går åt till incheckningar. Hur många procent av passet är incheckningar?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $7\\ \\mathrm{h} = 420\\ \\mathrm{min}$.
+
+$$ \\text{andelen} = \\dfrac{84\\ \\mathrm{min}}{420\\ \\mathrm{min}} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** 20 %`,
+                },
+                industri: {
+                    question: `En stålbalk är 6 m lång. 90 cm sågas bort som spill. Hur många procent av balken blir spill?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $6\\ \\mathrm{m} = 600\\ \\mathrm{cm}$.
+
+$$ \\text{andelen} = \\dfrac{90\\ \\mathrm{cm}}{600\\ \\mathrm{cm}} = 0{,}15 = 15\\ \\% $$
+
+**Svar:** 15 %`,
+                },
+                natur: {
+                    question: `En säck innehåller 1,5 kg gräsfrö. 450 g sås på en gräsmatta. Hur många procent av fröet sås?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $1{,}5\\ \\mathrm{kg} = 1\\,500\\ \\mathrm{g}$.
+
+$$ \\text{andelen} = \\dfrac{450\\ \\mathrm{g}}{1\\,500\\ \\mathrm{g}} = 0{,}30 = 30\\ \\% $$
+
+**Svar:** 30 %`,
+                },
+                restaurang: {
+                    question: `En kock har 2,5 kg köttfärs. 750 g används till köttbullar. Hur många procent av köttfärsen används till köttbullar?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $2{,}5\\ \\mathrm{kg} = 2\\,500\\ \\mathrm{g}$.
+
+$$ \\text{andelen} = \\dfrac{750\\ \\mathrm{g}}{2\\,500\\ \\mathrm{g}} = 0{,}30 = 30\\ \\% $$
+
+**Svar:** 30 %`,
+                },
+                vvs: {
+                    question: `En varmvattenberedare rymmer 0,3 m³. En dusch använder 60 liter varmvatten. Hur många procent av beredarens volym är det?`,
+                    answer: { value: 20, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $0{,}3\\ \\mathrm{m^3} = 300\\ \\text{liter}$.
+
+$$ \\text{andelen} = \\dfrac{60\\ \\text{liter}}{300\\ \\text{liter}} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** 20 %`,
+                },
+                vard: {
+                    question: `En droppåse innehåller 1 liter vätska. Patienten har fått 350 ml. Hur många procent av vätskan har patienten fått?`,
+                    answer: { value: 35, unit: '%' },
+                    solution: `Delen och det hela måste ha samma enhet innan vi delar. Vi gör om det hela: $1\\ \\text{liter} = 1\\,000\\ \\mathrm{ml}$.
+
+$$ \\text{andelen} = \\dfrac{350\\ \\mathrm{ml}}{1\\,000\\ \\mathrm{ml}} = 0{,}35 = 35\\ \\% $$
+
+**Svar:** 35 %`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: 'Vilket av talen är störst?',
+            choices: [
+                `$\\dfrac{3}{5}$`,
+                '0,58',
+                '62 %',
+                '0,6',
+            ],
+            correct: 2,
+            solution: `Skriv alla talen i procentform:
+
+$$ \\dfrac{3}{5} = 0{,}6 = 60\\ \\% \\qquad 0{,}58 = 58\\ \\% \\qquad 0{,}6 = 60\\ \\% $$
+
+62 % är störst.
+
+**Svar:** 62 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Emil har läst 120 sidor av en bok. Det är 40 % av boken. Hur många sidor har boken?`,
+            answer: { value: 300, unit: 'sidor' },
+            solution: `Andelen i decimalform är $40\\ \\% = 0{,}40$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{120\\ \\text{sidor}}{0{,}40} = 300\\ \\text{sidor} $$
+
+Kontroll: $0{,}40 \\cdot 300\\ \\text{sidor} = 120\\ \\text{sidor}$.
+
+**Svar:** 300 sidor`,
+            varianter: {
+                barn: {
+                    question: `En simskola har 18 barn i nybörjargruppen. Det är 30 % av alla barn i simskolan. Hur många barn går i simskolan?`,
+                    answer: { value: 60, unit: 'barn' },
+                    solution: `Andelen i decimalform är $30\\ \\% = 0{,}30$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{18\\ \\text{barn}}{0{,}30} = 60\\ \\text{barn} $$
+
+Kontroll: $0{,}30 \\cdot 60\\ \\text{barn} = 18\\ \\text{barn}$.
+
+**Svar:** 60 barn`,
+                },
+                bygg: {
+                    question: `En snickare har spikat upp 84 m² panel. Det är 70 % av hela fasaden. Hur stor är fasaden?`,
+                    answer: { value: 120, unit: 'm²' },
+                    solution: `Andelen i decimalform är $70\\ \\% = 0{,}70$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{84\\ \\mathrm{m^2}}{0{,}70} = 120\\ \\mathrm{m^2} $$
+
+Kontroll: $0{,}70 \\cdot 120\\ \\mathrm{m^2} = 84\\ \\mathrm{m^2}$.
+
+**Svar:** 120 m²`,
+                },
+                el: {
+                    question: `Ett elbilsbatteri har laddats med 28 kWh. Det är 35 % av batteriets kapacitet. Hur stor kapacitet har batteriet?`,
+                    answer: { value: 80, unit: 'kWh' },
+                    solution: `Andelen i decimalform är $35\\ \\% = 0{,}35$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{28\\ \\mathrm{kWh}}{0{,}35} = 80\\ \\mathrm{kWh} $$
+
+Kontroll: $0{,}35 \\cdot 80\\ \\mathrm{kWh} = 28\\ \\mathrm{kWh}$.
+
+**Svar:** 80 kWh`,
+                },
+                fordon: {
+                    question: `En bil har kört 6 000 mil på ett par däck. Det är 75 % av däckens beräknade livslängd. Hur många mil räcker däcken?`,
+                    answer: { value: 8000, unit: 'mil' },
+                    solution: `Andelen i decimalform är $75\\ \\% = 0{,}75$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{6\\,000\\ \\text{mil}}{0{,}75} = 8\\,000\\ \\text{mil} $$
+
+Kontroll: $0{,}75 \\cdot 8\\,000\\ \\text{mil} = 6\\,000\\ \\text{mil}$.
+
+**Svar:** 8 000 mil`,
+                },
+                frisor: {
+                    question: `En frisör har sålt hårprodukter för 7 200 kr. Det är 20 % av frisörens försäljning. Hur stor är försäljningen?`,
+                    answer: { value: 36000, unit: 'kr' },
+                    solution: `Andelen i decimalform är $20\\ \\% = 0{,}20$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{7\\,200\\ \\mathrm{kr}}{0{,}20} = 36\\,000\\ \\mathrm{kr} $$
+
+Kontroll: $0{,}20 \\cdot 36\\,000\\ \\mathrm{kr} = 7\\,200\\ \\mathrm{kr}$.
+
+**Svar:** 36 000 kr`,
+                },
+                handel: {
+                    question: `En butik har sålt 150 kalendrar. Det är 60 % av alla kalendrar som köptes in. Hur många kalendrar köptes in?`,
+                    answer: { value: 250, unit: 'kalendrar' },
+                    solution: `Andelen i decimalform är $60\\ \\% = 0{,}60$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{150\\ \\text{kalendrar}}{0{,}60} = 250\\ \\text{kalendrar} $$
+
+Kontroll: $0{,}60 \\cdot 250\\ \\text{kalendrar} = 150\\ \\text{kalendrar}$.
+
+**Svar:** 250 kalendrar`,
+                },
+                hotell: {
+                    question: `En resebyrå har sålt 210 platser på en charterresa. Det är 70 % av platserna. Hur många platser finns det?`,
+                    answer: { value: 300, unit: 'platser' },
+                    solution: `Andelen i decimalform är $70\\ \\% = 0{,}70$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{210\\ \\text{platser}}{0{,}70} = 300\\ \\text{platser} $$
+
+Kontroll: $0{,}70 \\cdot 300\\ \\text{platser} = 210\\ \\text{platser}$.
+
+**Svar:** 300 platser`,
+                },
+                industri: {
+                    question: `Ett lager innehåller 48 pallar med råmaterial. Det är 32 % av lagrets platser. Hur många pallplatser har lagret?`,
+                    answer: { value: 150, unit: 'pallplatser' },
+                    solution: `Andelen i decimalform är $32\\ \\% = 0{,}32$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{48\\ \\text{pallplatser}}{0{,}32} = 150\\ \\text{pallplatser} $$
+
+Kontroll: $0{,}32 \\cdot 150\\ \\text{pallplatser} = 48\\ \\text{pallplatser}$.
+
+**Svar:** 150 pallplatser`,
+                },
+                natur: {
+                    question: `En lantbrukare har skördat 36 ton potatis. Det är 45 % av den väntade skörden. Hur stor är den väntade skörden?`,
+                    answer: { value: 80, unit: 'ton' },
+                    solution: `Andelen i decimalform är $45\\ \\% = 0{,}45$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{36\\ \\text{ton}}{0{,}45} = 80\\ \\text{ton} $$
+
+Kontroll: $0{,}45 \\cdot 80\\ \\text{ton} = 36\\ \\text{ton}$.
+
+**Svar:** 80 ton`,
+                },
+                restaurang: {
+                    question: `Ett bageri har sålt 135 kanelbullar före lunch. Det är 75 % av dagens bullar. Hur många bullar bakade bageriet?`,
+                    answer: { value: 180, unit: 'bullar' },
+                    solution: `Andelen i decimalform är $75\\ \\% = 0{,}75$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{135\\ \\text{bullar}}{0{,}75} = 180\\ \\text{bullar} $$
+
+Kontroll: $0{,}75 \\cdot 180\\ \\text{bullar} = 135\\ \\text{bullar}$.
+
+**Svar:** 180 bullar`,
+                },
+                vvs: {
+                    question: `En rörmokare har dragit 54 m rör. Det är 60 % av allt rör som ska dras. Hur mycket rör ska dras?`,
+                    answer: { value: 90, unit: 'm' },
+                    solution: `Andelen i decimalform är $60\\ \\% = 0{,}60$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{54\\ \\mathrm{m}}{0{,}60} = 90\\ \\mathrm{m} $$
+
+Kontroll: $0{,}60 \\cdot 90\\ \\mathrm{m} = 54\\ \\mathrm{m}$.
+
+**Svar:** 90 m`,
+                },
+                vard: {
+                    question: `På en vårdcentral har 63 patienter vaccinerats. Det är 35 % av dem som har bokat tid. Hur många har bokat tid?`,
+                    answer: { value: 180, unit: 'patienter' },
+                    solution: `Andelen i decimalform är $35\\ \\% = 0{,}35$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{63\\ \\text{patienter}}{0{,}35} = 180\\ \\text{patienter} $$
+
+Kontroll: $0{,}35 \\cdot 180\\ \\text{patienter} = 63\\ \\text{patienter}$.
+
+**Svar:** 180 patienter`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I en grupp på 60 personer är 15 vänsterhänta. Kim säger att 15 % av gruppen är vänsterhänt.<br>a) Förklara vad Kim har gjort fel.<br>b) Hur många procent av gruppen är vänsterhänt?`,
+            answer: { value: 25, unit: '%' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 25, unit: '%' },
+            ],
+            solution: `**a)** Kim har tagit antalet, 15 personer, som om det vore andelen. 15 % hade varit rätt bara om gruppen hade bestått av 100 personer. Andelen får man genom att dela delen med det hela.
+
+**Svar:** Kim har inte delat delen med det hela. 15 av 60 är inte 15 %.
+
+**b)**
+
+$$ \\text{andelen} = \\dfrac{15}{60} = \\dfrac{1}{4} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** 25 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I klass 1A cyklar 12 av 30 elever till skolan. I klass 1B cyklar 15 av 40 elever. I vilken klass cyklar störst andel av eleverna, och hur stor är den andelen?`,
+            answer: { value: 40, unit: '%' },
+            solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{klass 1A:} \\quad \\dfrac{12}{30} = 0{,}40 = 40\\ \\% $$
+
+$$ \\text{klass 1B:} \\quad \\dfrac{15}{40} = 0{,}375 = 37{,}5\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Klass 1A, 40 %`,
+            varianter: {
+                barn: {
+                    question: `På förskolan Ekbacken äter 9 av 36 barn vegetariskt. På förskolan Granen äter 7 av 25 barn vegetariskt. På vilken förskola äter störst andel vegetariskt, och hur stor är den andelen?`,
+                    answer: { value: 28, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{Ekbacken:} \\quad \\dfrac{9}{36} = 0{,}25 = 25\\ \\% $$
+
+$$ \\text{Granen:} \\quad \\dfrac{7}{25} = 0{,}28 = 28\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Granen, 28 %`,
+                },
+                bygg: {
+                    question: `På bygget i Norrby kasserades 18 av 240 gipsskivor. På bygget i Söderby kasserades 12 av 200 gipsskivor. På vilket bygge kasserades störst andel, och hur stor är den andelen?`,
+                    answer: { value: 7.5, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{Norrby:} \\quad \\dfrac{18}{240} = 0{,}075 = 7{,}5\\ \\% $$
+
+$$ \\text{Söderby:} \\quad \\dfrac{12}{200} = 0{,}06 = 6\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Norrby, 7,5 %`,
+                },
+                el: {
+                    question: `Solcellerna på ett lager producerade 2 400 kWh, och 720 kWh av elen såldes. Solcellerna på ett kontor producerade 1 500 kWh, och 480 kWh såldes. Vilken anläggning sålde störst andel av sin el, och hur stor är den andelen?`,
+                    answer: { value: 32, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{lagret:} \\quad \\dfrac{720}{2\\,400} = 0{,}30 = 30\\ \\% $$
+
+$$ \\text{kontoret:} \\quad \\dfrac{480}{1\\,500} = 0{,}32 = 32\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Kontoret, 32 %`,
+                },
+                fordon: {
+                    question: `Station A underkände 21 av 140 bilar. Station B underkände 18 av 150 bilar. Vilken station underkände störst andel av bilarna, och hur stor är den andelen?`,
+                    answer: { value: 15, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{station A:} \\quad \\dfrac{21}{140} = 0{,}15 = 15\\ \\% $$
+
+$$ \\text{station B:} \\quad \\dfrac{18}{150} = 0{,}12 = 12\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Station A, 15 %`,
+                },
+                frisor: {
+                    question: `Salong Lugg sålde produkter till 24 av 80 kunder. Salong Topp sålde produkter till 33 av 120 kunder. Vilken salong sålde till störst andel av kunderna, och hur stor är den andelen?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{salong Lugg:} \\quad \\dfrac{24}{80} = 0{,}30 = 30\\ \\% $$
+
+$$ \\text{salong Topp:} \\quad \\dfrac{33}{120} = 0{,}275 = 27{,}5\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Salong Lugg, 30 %`,
+                },
+                handel: {
+                    question: `Butiken i centrum fick 45 reklamationer på 1 500 köp. Butiken i köpcentret fick 52 reklamationer på 1 600 köp. Vilken butik fick störst andel reklamationer, och hur stor är den andelen?`,
+                    answer: { value: 3.25, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{butiken i centrum:} \\quad \\dfrac{45}{1\\,500} = 0{,}03 = 3\\ \\% $$
+
+$$ \\text{butiken i köpcentret:} \\quad \\dfrac{52}{1\\,600} = 0{,}0325 = 3{,}25\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Butiken i köpcentret, 3,25 %`,
+                },
+                hotell: {
+                    question: `Hotell Strand hade 68 av 80 rum bokade. Hotell Park hade 102 av 125 rum bokade. Vilket hotell hade störst andel bokade rum, och hur stor är den andelen?`,
+                    answer: { value: 85, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{hotell Strand:} \\quad \\dfrac{68}{80} = 0{,}85 = 85\\ \\% $$
+
+$$ \\text{hotell Park:} \\quad \\dfrac{102}{125} = 0{,}816 = 81{,}6\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Hotell Strand, 85 %`,
+                },
+                industri: {
+                    question: `Linje 1 kasserade 36 av 1 200 detaljer. Linje 2 kasserade 50 av 2 000 detaljer. Vilken linje kasserade störst andel, och hur stor är den andelen?`,
+                    answer: { value: 3, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{linje 1:} \\quad \\dfrac{36}{1\\,200} = 0{,}03 = 3\\ \\% $$
+
+$$ \\text{linje 2:} \\quad \\dfrac{50}{2\\,000} = 0{,}025 = 2{,}5\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Linje 1, 3 %`,
+                },
+                natur: {
+                    question: `Av 200 frön av sorten A grodde 176. Av 150 frön av sorten B grodde 135. Vilken sort hade störst andel frön som grodde, och hur stor är den andelen?`,
+                    answer: { value: 90, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{sorten A:} \\quad \\dfrac{176}{200} = 0{,}88 = 88\\ \\% $$
+
+$$ \\text{sorten B:} \\quad \\dfrac{135}{150} = 0{,}90 = 90\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Sorten B, 90 %`,
+                },
+                restaurang: {
+                    question: `En lunchrestaurang sålde 54 vegetariska rätter av 180. En kvällsrestaurang sålde 39 vegetariska rätter av 150. Vilken restaurang sålde störst andel vegetariskt, och hur stor är den andelen?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{lunchrestaurangen:} \\quad \\dfrac{54}{180} = 0{,}30 = 30\\ \\% $$
+
+$$ \\text{kvällsrestaurangen:} \\quad \\dfrac{39}{150} = 0{,}26 = 26\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Lunchrestaurangen, 30 %`,
+                },
+                vvs: {
+                    question: `I hus A behövde 18 av 60 lägenheter nya blandare. I hus B behövde 20 av 80 lägenheter nya blandare. I vilket hus behövde störst andel nya blandare, och hur stor är den andelen?`,
+                    answer: { value: 30, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{hus A:} \\quad \\dfrac{18}{60} = 0{,}30 = 30\\ \\% $$
+
+$$ \\text{hus B:} \\quad \\dfrac{20}{80} = 0{,}25 = 25\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Hus A, 30 %`,
+                },
+                vard: {
+                    question: `På avdelning 3 har 6 av 24 patienter diabetes. På avdelning 4 har 7 av 35 patienter diabetes. På vilken avdelning har störst andel diabetes, och hur stor är den andelen?`,
+                    answer: { value: 25, unit: '%' },
+                    solution: `Vi räknar ut andelen för båda och jämför.
+
+$$ \\text{avdelning 3:} \\quad \\dfrac{6}{24} = 0{,}25 = 25\\ \\% $$
+
+$$ \\text{avdelning 4:} \\quad \\dfrac{7}{35} = 0{,}20 = 20\\ \\% $$
+
+Det går inte att jämföra antalen direkt, eftersom det hela är olika stort.
+
+**Svar:** Avdelning 3, 25 %`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Mira har 28 000 kr kvar efter skatt varje månad. 32 % går till hyra och 18 % går till mat. Hur mycket pengar har hon kvar till annat?`,
+            answer: { value: 14000, unit: 'kr' },
+            solution: `Hyra och mat tar tillsammans $32\\ \\% + 18\\ \\% = 50\\ \\%$ av pengarna. Då finns $100\\ \\% - 50\\ \\% = 50\\ \\%$ kvar:
+
+$$ 0{,}50 \\cdot 28\\,000\\ \\mathrm{kr} = 14\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 14 000 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur mycket är 1 % av 3 500 kr? Hur mycket är då 3 % av 3 500 kr? Räkna i huvudet.`,
+            answer: { value: 105, unit: 'kr' },
+            delsvar: [
+                { del: 'a', value: 35, unit: 'kr', etikett: '1 %' },
+                { del: 'b', value: 105, unit: 'kr', etikett: '3 %' },
+            ],
+            solution: `1 % är en hundradel, så vi delar med 100:
+
+$$ \\dfrac{3\\,500\\ \\mathrm{kr}}{100} = 35\\ \\mathrm{kr} $$
+
+3 % är tre gånger så mycket:
+
+$$ 3 \\cdot 35\\ \\mathrm{kr} = 105\\ \\mathrm{kr} $$
+
+**Svar:** 1 % är 35 kr och 3 % är 105 kr.`,
+        },
+        // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En skola har 800 elever. 35 % av eleverna åker buss till skolan, och 60 % av dem har mer än 20 minuters resväg. Hur många elever åker buss och har mer än 20 minuters resväg?`,
+            answer: { value: 168, unit: 'elever' },
+            solution: `Vi räknar i två steg. Först är det hela 800 elever och andelen 35 % = 0,35:
+
+$$ 0{,}35 \\cdot 800\\ \\text{elever} = 280\\ \\text{elever} $$
+
+Nu är det hela 280 elever, och andelen är 60 % = 0,60:
+
+$$ 0{,}60 \\cdot 280\\ \\text{elever} = 168\\ \\text{elever} $$
+
+**Svar:** 168 elever`,
+            varianter: {
+                barn: {
+                    question: `En kommun har 1 200 barn i förskolan. 40 % av barnen går på förskolor i centrum, och 25 % av dem går på förskolor med eget kök. Hur många barn går på förskolor i centrum med eget kök?`,
+                    answer: { value: 120, unit: 'barn' },
+                    solution: `Vi räknar i två steg. Först är det hela 1 200 barn och andelen 40 % = 0,40:
+
+$$ 0{,}40 \\cdot 1\\,200\\ \\text{barn} = 480\\ \\text{barn} $$
+
+Nu är det hela 480 barn, och andelen är 25 % = 0,25:
+
+$$ 0{,}25 \\cdot 480\\ \\text{barn} = 120\\ \\text{barn} $$
+
+**Svar:** 120 barn`,
+                },
+                bygg: {
+                    question: `Ett bostadsområde har 240 lägenheter. 75 % av lägenheterna ska renoveras, och i 30 % av de renoverade lägenheterna ska golvet bytas. I hur många lägenheter ska golvet bytas?`,
+                    answer: { value: 54, unit: 'lägenheter' },
+                    solution: `Vi räknar i två steg. Först är det hela 240 lägenheter och andelen 75 % = 0,75:
+
+$$ 0{,}75 \\cdot 240\\ \\text{lägenheter} = 180\\ \\text{lägenheter} $$
+
+Nu är det hela 180 lägenheter, och andelen är 30 % = 0,30:
+
+$$ 0{,}30 \\cdot 180\\ \\text{lägenheter} = 54\\ \\text{lägenheter} $$
+
+**Svar:** 54 lägenheter`,
+                },
+                el: {
+                    question: `En elfirma installerade 500 laddboxar förra året. 60 % installerades i villor, och 15 % av laddboxarna i villorna fick lastbalansering. Hur många laddboxar i villor fick lastbalansering?`,
+                    answer: { value: 45, unit: 'laddboxar' },
+                    solution: `Vi räknar i två steg. Först är det hela 500 laddboxar och andelen 60 % = 0,60:
+
+$$ 0{,}60 \\cdot 500\\ \\text{laddboxar} = 300\\ \\text{laddboxar} $$
+
+Nu är det hela 300 laddboxar, och andelen är 15 % = 0,15:
+
+$$ 0{,}15 \\cdot 300\\ \\text{laddboxar} = 45\\ \\text{laddboxar} $$
+
+**Svar:** 45 laddboxar`,
+                },
+                fordon: {
+                    question: `En bilhandlare sålde 400 bilar. 35 % av bilarna var elbilar, och 20 % av elbilarna såldes med vinterdäck. Hur många elbilar såldes med vinterdäck?`,
+                    answer: { value: 28, unit: 'elbilar' },
+                    solution: `Vi räknar i två steg. Först är det hela 400 elbilar och andelen 35 % = 0,35:
+
+$$ 0{,}35 \\cdot 400\\ \\text{elbilar} = 140\\ \\text{elbilar} $$
+
+Nu är det hela 140 elbilar, och andelen är 20 % = 0,20:
+
+$$ 0{,}20 \\cdot 140\\ \\text{elbilar} = 28\\ \\text{elbilar} $$
+
+**Svar:** 28 elbilar`,
+                },
+                frisor: {
+                    question: `En salong hade 900 besök under ett kvartal. 30 % av besöken var färgningar, och 40 % av färgningarna var slingor. Hur många besök var slingor?`,
+                    answer: { value: 108, unit: 'besök' },
+                    solution: `Vi räknar i två steg. Först är det hela 900 besök och andelen 30 % = 0,30:
+
+$$ 0{,}30 \\cdot 900\\ \\text{besök} = 270\\ \\text{besök} $$
+
+Nu är det hela 270 besök, och andelen är 40 % = 0,40:
+
+$$ 0{,}40 \\cdot 270\\ \\text{besök} = 108\\ \\text{besök} $$
+
+**Svar:** 108 besök`,
+                },
+                handel: {
+                    question: `En webbutik fick 2 500 beställningar. 64 % av beställningarna gjordes i mobilen, och 25 % av dem betalades med faktura. Hur många beställningar gjordes i mobilen och betalades med faktura?`,
+                    answer: { value: 400, unit: 'beställningar' },
+                    solution: `Vi räknar i två steg. Först är det hela 2 500 beställningar och andelen 64 % = 0,64:
+
+$$ 0{,}64 \\cdot 2\\,500\\ \\text{beställningar} = 1\\,600\\ \\text{beställningar} $$
+
+Nu är det hela 1 600 beställningar, och andelen är 25 % = 0,25:
+
+$$ 0{,}25 \\cdot 1\\,600\\ \\text{beställningar} = 400\\ \\text{beställningar} $$
+
+**Svar:** 400 beställningar`,
+                },
+                hotell: {
+                    question: `Ett hotell hade 1 500 gäster en månad. 40 % av gästerna kom från utlandet, och 35 % av dem kom från Tyskland. Hur många gäster kom från Tyskland?`,
+                    answer: { value: 210, unit: 'gäster' },
+                    solution: `Vi räknar i två steg. Först är det hela 1 500 gäster och andelen 40 % = 0,40:
+
+$$ 0{,}40 \\cdot 1\\,500\\ \\text{gäster} = 600\\ \\text{gäster} $$
+
+Nu är det hela 600 gäster, och andelen är 35 % = 0,35:
+
+$$ 0{,}35 \\cdot 600\\ \\text{gäster} = 210\\ \\text{gäster} $$
+
+**Svar:** 210 gäster`,
+                },
+                industri: {
+                    question: `En fabrik tillverkar 5 000 detaljer. 6 % av detaljerna har fel, och 40 % av de felaktiga detaljerna kan repareras. Hur många detaljer kan repareras?`,
+                    answer: { value: 120, unit: 'detaljer' },
+                    solution: `Vi räknar i två steg. Först är det hela 5 000 detaljer och andelen 6 % = 0,06:
+
+$$ 0{,}06 \\cdot 5\\,000\\ \\text{detaljer} = 300\\ \\text{detaljer} $$
+
+Nu är det hela 300 detaljer, och andelen är 40 % = 0,40:
+
+$$ 0{,}40 \\cdot 300\\ \\text{detaljer} = 120\\ \\text{detaljer} $$
+
+**Svar:** 120 detaljer`,
+                },
+                natur: {
+                    question: `En gård har 160 hektar mark. 75 % av marken är åker, och 30 % av åkern odlas med vete. Hur många hektar vete odlas?`,
+                    answer: { value: 36, unit: 'hektar' },
+                    solution: `Vi räknar i två steg. Först är det hela 160 hektar och andelen 75 % = 0,75:
+
+$$ 0{,}75 \\cdot 160\\ \\text{hektar} = 120\\ \\text{hektar} $$
+
+Nu är det hela 120 hektar, och andelen är 30 % = 0,30:
+
+$$ 0{,}30 \\cdot 120\\ \\text{hektar} = 36\\ \\text{hektar} $$
+
+**Svar:** 36 hektar`,
+                },
+                restaurang: {
+                    question: `En restaurang serverade 600 luncher. 45 % av gästerna valde fisk, och 20 % av dem valde potatismos till fisken. Hur många gäster valde fisk med potatismos?`,
+                    answer: { value: 54, unit: 'gäster' },
+                    solution: `Vi räknar i två steg. Först är det hela 600 gäster och andelen 45 % = 0,45:
+
+$$ 0{,}45 \\cdot 600\\ \\text{gäster} = 270\\ \\text{gäster} $$
+
+Nu är det hela 270 gäster, och andelen är 20 % = 0,20:
+
+$$ 0{,}20 \\cdot 270\\ \\text{gäster} = 54\\ \\text{gäster} $$
+
+**Svar:** 54 gäster`,
+                },
+                vvs: {
+                    question: `Ett bostadsbolag har 350 lägenheter. 60 % av lägenheterna har gamla stammar, och 40 % av dem ska få nya stammar i år. Hur många lägenheter får nya stammar i år?`,
+                    answer: { value: 84, unit: 'lägenheter' },
+                    solution: `Vi räknar i två steg. Först är det hela 350 lägenheter och andelen 60 % = 0,60:
+
+$$ 0{,}60 \\cdot 350\\ \\text{lägenheter} = 210\\ \\text{lägenheter} $$
+
+Nu är det hela 210 lägenheter, och andelen är 40 % = 0,40:
+
+$$ 0{,}40 \\cdot 210\\ \\text{lägenheter} = 84\\ \\text{lägenheter} $$
+
+**Svar:** 84 lägenheter`,
+                },
+                vard: {
+                    question: `En vårdcentral har 2 000 listade patienter över 65 år. 30 % av dem har högt blodtryck, och 45 % av dem med högt blodtryck tar blodtrycksmedicin. Hur många patienter tar blodtrycksmedicin?`,
+                    answer: { value: 270, unit: 'patienter' },
+                    solution: `Vi räknar i två steg. Först är det hela 2 000 patienter och andelen 30 % = 0,30:
+
+$$ 0{,}30 \\cdot 2\\,000\\ \\text{patienter} = 600\\ \\text{patienter} $$
+
+Nu är det hela 600 patienter, och andelen är 45 % = 0,45:
+
+$$ 0{,}45 \\cdot 600\\ \\text{patienter} = 270\\ \\text{patienter} $$
+
+**Svar:** 270 patienter`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `30 % av ett tal är 42. Vad är 70 % av samma tal?`,
+            answer: { value: 98, unit: '' },
+            solution: `30 % är tre gånger 10 %, så 10 % av talet är
+
+$$ \\dfrac{42}{3} = 14 $$
+
+70 % är sju gånger 10 %:
+
+$$ 7 \\cdot 14 = 98 $$
+
+**Svar:** 98`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En flaska innehåller 2 liter saft som består av 20 % koncentrat och resten vatten. Ali häller i 3 liter vatten till. Hur många procent av den nya blandningen är koncentrat?`,
+            answer: { value: 8, unit: '%' },
+            solution: `Mängden koncentrat ändras inte när vatten hälls i:
+
+$$ 0{,}20 \\cdot 2\\ \\text{liter} = 0{,}4\\ \\text{liter} $$
+
+Den nya blandningen är $2\\ \\text{liter} + 3\\ \\text{liter} = 5\\ \\text{liter}$. Det är det nya hela:
+
+$$ \\text{andelen} = \\dfrac{0{,}4}{5} = 0{,}08 = 8\\ \\% $$
+
+**Svar:** 8 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `$x$ % av 200 är lika mycket som 40 % av 150. Bestäm $x$.`,
+            answer: { value: 30, unit: '' },
+            solution: `40 % av 150 är
+
+$$ 0{,}40 \\cdot 150 = 60 $$
+
+Hur många procent av 200 är 60? Det är andelen:
+
+$$ \\dfrac{60}{200} = 0{,}30 = 30\\ \\% $$
+
+**Svar:** $x = 30$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `I en klass går 14 tjejer och 11 killar. Hur många procent av eleverna är tjejer?`,
+            answer: { value: 56, unit: '%' },
+            solution: `Det hela är båda grupperna tillsammans: $14 + 11 = 25$. Delen är 14.
+
+$$ \\text{andelen} = \\dfrac{14}{25} = 0{,}56 = 56\\ \\% $$
+
+Ett vanligt fel är att dela 14 med 11. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 56 %`,
+            varianter: {
+                barn: {
+                    question: `Ett fritidshem har 21 barn i årskurs 1 och 14 barn i årskurs 2. Hur många procent av barnen går i årskurs 1?`,
+                    answer: { value: 60, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $21 + 14 = 35$. Delen är 21.
+
+$$ \\text{andelen} = \\dfrac{21}{35} = 0{,}60 = 60\\ \\% $$
+
+Ett vanligt fel är att dela 21 med 14. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 60 %`,
+                },
+                bygg: {
+                    question: `Till ett golv gick det åt 26 m² klinker och 14 m² parkett. Hur många procent av golvet är klinker?`,
+                    answer: { value: 65, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $26 + 14 = 40$. Delen är 26.
+
+$$ \\text{andelen} = \\dfrac{26}{40} = 0{,}65 = 65\\ \\% $$
+
+Ett vanligt fel är att dela 26 med 14. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 65 %`,
+                },
+                el: {
+                    question: `Ett hushåll använde 4 500 kWh el från egna solceller och 3 000 kWh el från elnätet. Hur många procent av elen kom från solcellerna?`,
+                    answer: { value: 60, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $4\\,500 + 3\\,000 = 7\\,500$. Delen är 4 500.
+
+$$ \\text{andelen} = \\dfrac{4\\,500}{7\\,500} = 0{,}60 = 60\\ \\% $$
+
+Ett vanligt fel är att dela 4 500 med 3 000. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 60 %`,
+                },
+                fordon: {
+                    question: `En verkstad hade 34 personbilar och 16 lastbilar inne på service i maj. Hur många procent av fordonen var personbilar?`,
+                    answer: { value: 68, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $34 + 16 = 50$. Delen är 34.
+
+$$ \\text{andelen} = \\dfrac{34}{50} = 0{,}68 = 68\\ \\% $$
+
+Ett vanligt fel är att dela 34 med 16. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 68 %`,
+                },
+                frisor: {
+                    question: `En vecka hade en salong 45 kunder som klippte sig och 30 kunder som färgade håret. Hur många procent av kunderna klippte sig?`,
+                    answer: { value: 60, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $45 + 30 = 75$. Delen är 45.
+
+$$ \\text{andelen} = \\dfrac{45}{75} = 0{,}60 = 60\\ \\% $$
+
+Ett vanligt fel är att dela 45 med 30. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 60 %`,
+                },
+                handel: {
+                    question: `En butik sålde 42 svarta och 18 vita t-tröjor en dag. Hur många procent av t-tröjorna var svarta?`,
+                    answer: { value: 70, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $42 + 18 = 60$. Delen är 42.
+
+$$ \\text{andelen} = \\dfrac{42}{60} = 0{,}70 = 70\\ \\% $$
+
+Ett vanligt fel är att dela 42 med 18. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 70 %`,
+                },
+                hotell: {
+                    question: `Ett hotell har 54 dubbelrum och 36 enkelrum. Hur många procent av rummen är dubbelrum?`,
+                    answer: { value: 60, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $54 + 36 = 90$. Delen är 54.
+
+$$ \\text{andelen} = \\dfrac{54}{90} = 0{,}60 = 60\\ \\% $$
+
+Ett vanligt fel är att dela 54 med 36. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 60 %`,
+                },
+                industri: {
+                    question: `En fabrik har 91 anställda i produktionen och 49 anställda på kontoret. Hur många procent av de anställda arbetar i produktionen?`,
+                    answer: { value: 65, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $91 + 49 = 140$. Delen är 91.
+
+$$ \\text{andelen} = \\dfrac{91}{140} = 0{,}65 = 65\\ \\% $$
+
+Ett vanligt fel är att dela 91 med 49. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 65 %`,
+                },
+                natur: {
+                    question: `En gård har 38 tackor och 12 baggar. Hur många procent av fåren är tackor?`,
+                    answer: { value: 76, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $38 + 12 = 50$. Delen är 38.
+
+$$ \\text{andelen} = \\dfrac{38}{50} = 0{,}76 = 76\\ \\% $$
+
+Ett vanligt fel är att dela 38 med 12. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 76 %`,
+                },
+                restaurang: {
+                    question: `En deg innehåller 1 200 g vetemjöl och 300 g rågmjöl. Hur många procent av mjölet är vetemjöl?`,
+                    answer: { value: 80, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $1\\,200 + 300 = 1\\,500$. Delen är 1 200.
+
+$$ \\text{andelen} = \\dfrac{1\\,200}{1\\,500} = 0{,}80 = 80\\ \\% $$
+
+Ett vanligt fel är att dela 1 200 med 300. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 80 %`,
+                },
+                vvs: {
+                    question: `Ett hyreshus har 27 lägenheter med dusch och 18 lägenheter med badkar. Hur många procent av lägenheterna har dusch?`,
+                    answer: { value: 60, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $27 + 18 = 45$. Delen är 27.
+
+$$ \\text{andelen} = \\dfrac{27}{45} = 0{,}60 = 60\\ \\% $$
+
+Ett vanligt fel är att dela 27 med 18. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 60 %`,
+                },
+                vard: {
+                    question: `En avdelning har 16 sjuksköterskor och 24 undersköterskor. Hur många procent av personalen är sjuksköterskor?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `Det hela är båda grupperna tillsammans: $16 + 24 = 40$. Delen är 16.
+
+$$ \\text{andelen} = \\dfrac{16}{40} = 0{,}40 = 40\\ \\% $$
+
+Ett vanligt fel är att dela 16 med 24. Då jämförs de två grupperna med varandra, inte delen med det hela.
+
+**Svar:** 40 %`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I klass A cyklar 20 % av eleverna till skolan, och i klass B cyklar också 20 % av eleverna. Sara säger att 40 % av eleverna i de två klasserna tillsammans cyklar. Förklara varför Sara har fel, och hur många procent av eleverna i båda klasserna som cyklar.`,
+            answer: { value: 20, unit: '%' },
+            solution: `Om varje klass har 20 % cyklister är 20 av varje 100 elever cyklister, både i klass A och i klass B. Slår vi ihop klasserna blir både delen (cyklisterna) och det hela (alla elever) större. Andelen blir fortfarande 20 %. Två procentsatser med olika hela får man inte lägga ihop.
+
+Med till exempel 30 elever i varje klass: $0{,}20 \\cdot 30 = 6$ cyklister i varje klass, alltså 12 av 60 elever, och $\\dfrac{12}{60} = 0{,}20 = 20\\ \\%$.
+
+**Svar:** Sara har lagt ihop två andelar av olika hela. 20 % av eleverna i båda klasserna cyklar.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett företag har 40 anställda, och 25 % av dem är kvinnor. Företaget anställer bara kvinnor tills andelen kvinnor är 40 %. Hur många kvinnor anställs?`,
+            answer: { value: 10, unit: 'kvinnor' },
+            solution: `Från början finns $0{,}25 \\cdot 40 = 10$ kvinnor och $40 - 10 = 30$ män. Antalet män ändras inte.
+
+När kvinnorna är 40 % är männen $100\\ \\% - 40\\ \\% = 60\\ \\%$ av de anställda. 30 män är alltså 60 % av det hela:
+
+$$ \\text{det hela} = \\dfrac{30}{0{,}60} = 50 $$
+
+Företaget har då 50 anställda, varav $50 - 30 = 20$ kvinnor. Det är $20 - 10 = 10$ fler än förut.
+
+Kontroll: $\\dfrac{20}{50} = 0{,}40 = 40\\ \\%$.
+
+**Svar:** 10 kvinnor`,
+        },
+    ],
+    'ma1a-4.2': [
+        // ── Nivå 1 (Grund) ───────────────────────────────────────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: 'Hur många promille är 1 %?',
+            choices: [
+                '0,1 ‰',
+                '1 ‰',
+                '10 ‰',
+                '100 ‰',
+            ],
+            correct: 2,
+            solution: `1 % är en hundradel, alltså 0,01. Promille är tusendelar, så vi multiplicerar med 1 000:
+
+$$ 0{,}01 = 0{,}01 \\cdot 1\\,000\\ \\text{‰} = 10\\ \\text{‰} $$
+
+**Svar:** 10 ‰`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: 'Hur skrivs 4 ‰ i decimalform?',
+            choices: [
+                '0,4',
+                '0,004',
+                '0,04',
+                '4,0',
+            ],
+            correct: 1,
+            solution: `Promille är tusendelar, så vi delar med 1 000:
+
+$$ 4\\ \\text{‰} = \\dfrac{4}{1\\,000} = 0{,}004 $$
+
+0,04 är 4 % och 0,4 är 40 %.
+
+**Svar:** 0,004`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Räntan på ett lån höjs från 3 % till 5 %. Hur många procentenheter har räntan höjts?`,
+            answer: { value: 2, unit: 'procentenheter' },
+            solution: `Skillnaden mellan två procenttal mäts i procentenheter:
+
+$$ 5\\ \\% - 3\\ \\% = 2 \\text{ procentenheter} $$
+
+**Svar:** 2 procentenheter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Av 4 000 lotter i ett lotteri vinner 12 lotter. Hur många promille av lotterna vinner?`,
+            answer: { value: 3, unit: '‰' },
+            solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{12}{4\\,000} = 0{,}003 = 3\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 3 ‰`,
+            varianter: {
+                barn: {
+                    question: `En simhall hade 6 000 besökare i juli. 9 besökare behövde hjälp av badvakten. Hur många promille av besökarna behövde hjälp?`,
+                    answer: { value: 1.5, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{9}{6\\,000} = 0{,}0015 = 1{,}5\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 1,5 ‰`,
+                },
+                bygg: {
+                    question: `En leverans innehåller 2 000 tegelstenar. 7 av stenarna är trasiga. Hur många promille av stenarna är trasiga?`,
+                    answer: { value: 3.5, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{7}{2\\,000} = 0{,}0035 = 3{,}5\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 3,5 ‰`,
+                },
+                el: {
+                    question: `En grossist sålde 8 000 strömbrytare. 12 lämnades tillbaka som trasiga. Hur många promille av strömbrytarna lämnades tillbaka?`,
+                    answer: { value: 1.5, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{12}{8\\,000} = 0{,}0015 = 1{,}5\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 1,5 ‰`,
+                },
+                fordon: {
+                    question: `En däckfirma bytte 5 000 däck. 4 av däcken fick punktering under den första veckan. Hur många promille av däcken fick punktering?`,
+                    answer: { value: 0.8, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{4}{5\\,000} = 0{,}0008 = 0{,}8\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 0,8 ‰`,
+                },
+                frisor: {
+                    question: `En salong sålde 1 500 flaskor schampo. 3 flaskor lämnades tillbaka. Hur många promille av flaskorna lämnades tillbaka?`,
+                    answer: { value: 2, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{3}{1\\,500} = 0{,}002 = 2\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 2 ‰`,
+                },
+                handel: {
+                    question: `En butik hade 20 000 kunder under en månad. 50 kunder lämnade ett klagomål. Hur många promille av kunderna lämnade ett klagomål?`,
+                    answer: { value: 2.5, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{50}{20\\,000} = 0{,}0025 = 2{,}5\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 2,5 ‰`,
+                },
+                hotell: {
+                    question: `Ett hotell hade 8 000 bokningar under ett år. 36 bokningar avbokades samma dag. Hur många promille av bokningarna avbokades samma dag?`,
+                    answer: { value: 4.5, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{36}{8\\,000} = 0{,}0045 = 4{,}5\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 4,5 ‰`,
+                },
+                industri: {
+                    question: `En maskin tillverkade 25 000 skruvar. 30 skruvar var felaktiga. Hur många promille av skruvarna var felaktiga?`,
+                    answer: { value: 1.2, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{30}{25\\,000} = 0{,}0012 = 1{,}2\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 1,2 ‰`,
+                },
+                natur: {
+                    question: `En gård skördade 9 000 kg havre. 27 kg av skörden var ogräsfrön. Hur många promille av skörden var ogräsfrön?`,
+                    answer: { value: 3, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{27}{9\\,000} = 0{,}003 = 3\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 3 ‰`,
+                },
+                restaurang: {
+                    question: `En deg väger 1 500 g och innehåller 27 g salt. Hur många promille av degen är salt?`,
+                    answer: { value: 18, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{27}{1\\,500} = 0{,}018 = 18\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 18 ‰`,
+                },
+                vvs: {
+                    question: `Ett avloppsrör är 9 m långt, och den nedre änden ligger 0,09 m lägre än den övre. Lutningen är höjdskillnaden som andel av längden. Hur många promille lutar röret?`,
+                    answer: { value: 10, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{0{,}09}{9} = 0{,}01 = 10\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 10 ‰`,
+                },
+                vard: {
+                    question: `En vårdcentral vaccinerade 3 000 personer. 3 personer fick feber efter vaccinationen. Hur många promille av de vaccinerade fick feber?`,
+                    answer: { value: 1, unit: '‰' },
+                    solution: `Andelen är delen delat med det hela:
+
+$$ \\text{andelen} = \\dfrac{3}{3\\,000} = 0{,}001 = 1\\ \\text{‰} $$
+
+Decimalformen blir promille när vi multiplicerar med 1 000.
+
+**Svar:** 1 ‰`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: 'Hur många ppm är 0,000 02?',
+            answer: { value: 20, unit: 'ppm' },
+            solution: `ppm är miljondelar, så vi multiplicerar decimalformen med 1 000 000:
+
+$$ 0{,}000\\,02 \\cdot 1\\,000\\,000\\ \\text{ppm} = 20\\ \\text{ppm} $$
+
+**Svar:** 20 ppm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En stad har 50 000 invånare. Under ett år föds det barn motsvarande 11 ‰ av invånarna. Hur många barn föds det under året?`,
+            answer: { value: 550, unit: 'barn' },
+            solution: `Promille är tusendelar, så andelen i decimalform är $11\\ \\text{‰} = \\dfrac{11}{1\\,000} = 0{,}011$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}011 \\cdot 50\\,000\\ \\text{barn} = 550\\ \\text{barn} $$
+
+**Svar:** 550 barn`,
+            varianter: {
+                barn: {
+                    question: `En kommun har 8 000 skolbarn. 4 ‰ av skolbarnen åker taxi till skolan. Hur många skolbarn åker taxi?`,
+                    answer: { value: 32, unit: 'skolbarn' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $4\\ \\text{‰} = \\dfrac{4}{1\\,000} = 0{,}004$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}004 \\cdot 8\\,000\\ \\text{skolbarn} = 32\\ \\text{skolbarn} $$
+
+**Svar:** 32 skolbarn`,
+                },
+                bygg: {
+                    question: `En uppfart är 12 m lång och ska luta 20 ‰. Hur stor ska höjdskillnaden mellan uppfartens ändar vara?`,
+                    answer: { value: 0.24, unit: 'm' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $20\\ \\text{‰} = \\dfrac{20}{1\\,000} = 0{,}02$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}02 \\cdot 12\\ \\mathrm{m} = 0{,}24\\ \\mathrm{m} $$
+
+**Svar:** 0,24 m`,
+                },
+                el: {
+                    question: `Ett solcellsfält har 4 000 paneler. Leverantören räknar med att 2,5 ‰ av panelerna går sönder under det första året. Hur många paneler går sönder?`,
+                    answer: { value: 10, unit: 'paneler' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $2{,}5\\ \\text{‰} = \\dfrac{2{,}5}{1\\,000} = 0{,}0025$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}0025 \\cdot 4\\,000\\ \\text{paneler} = 10\\ \\text{paneler} $$
+
+**Svar:** 10 paneler`,
+                },
+                fordon: {
+                    question: `En bilfabrik levererar 12 000 bilar. Fabriken räknar med att 1,5 ‰ av bilarna behöver åtgärdas efter leveransen. Hur många bilar behöver åtgärdas?`,
+                    answer: { value: 18, unit: 'bilar' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $1{,}5\\ \\text{‰} = \\dfrac{1{,}5}{1\\,000} = 0{,}0015$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}0015 \\cdot 12\\,000\\ \\text{bilar} = 18\\ \\text{bilar} $$
+
+**Svar:** 18 bilar`,
+                },
+                frisor: {
+                    question: `En grossist säljer 6 500 förpackningar hårfärg. Grossisten räknar med att 2 ‰ av förpackningarna lämnas tillbaka. Hur många förpackningar lämnas tillbaka?`,
+                    answer: { value: 13, unit: 'förpackningar' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $2\\ \\text{‰} = \\dfrac{2}{1\\,000} = 0{,}002$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}002 \\cdot 6\\,500\\ \\text{förpackningar} = 13\\ \\text{förpackningar} $$
+
+**Svar:** 13 förpackningar`,
+                },
+                handel: {
+                    question: `En butik säljer 15 000 ägg i månaden. Butiken räknar med att 4 ‰ av äggen går sönder. Hur många ägg går sönder?`,
+                    answer: { value: 60, unit: 'ägg' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $4\\ \\text{‰} = \\dfrac{4}{1\\,000} = 0{,}004$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}004 \\cdot 15\\,000\\ \\text{ägg} = 60\\ \\text{ägg} $$
+
+**Svar:** 60 ägg`,
+                },
+                hotell: {
+                    question: `Ett hotell har 2 500 handdukar. Erfarenheten visar att 4 ‰ av handdukarna försvinner varje år, eftersom gäster tar med sig dem. Hur många handdukar behöver hotellet köpa in varje år för att ersätta dem?`,
+                    answer: { value: 10, unit: 'handdukar' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $4\\ \\text{‰} = \\dfrac{4}{1\\,000} = 0{,}004$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}004 \\cdot 2\\,500\\ \\text{handdukar} = 10\\ \\text{handdukar} $$
+
+**Svar:** 10 handdukar`,
+                },
+                industri: {
+                    question: `En fabrik tillverkar 40 000 detaljer. Kassationen är 3,5 ‰. Hur många detaljer kasseras?`,
+                    answer: { value: 140, unit: 'detaljer' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $3{,}5\\ \\text{‰} = \\dfrac{3{,}5}{1\\,000} = 0{,}0035$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}0035 \\cdot 40\\,000\\ \\text{detaljer} = 140\\ \\text{detaljer} $$
+
+**Svar:** 140 detaljer`,
+                },
+                natur: {
+                    question: `Utsäde får innehålla högst 2 ‰ ogräsfrön. Hur många kilogram ogräsfrön får det högst finnas i 750 kg utsäde?`,
+                    answer: { value: 1.5, unit: 'kg' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $2\\ \\text{‰} = \\dfrac{2}{1\\,000} = 0{,}002$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}002 \\cdot 750\\ \\mathrm{kg} = 1{,}5\\ \\mathrm{kg} $$
+
+**Svar:** 1,5 kg`,
+                },
+                restaurang: {
+                    question: `En bagare vill ha salt motsvarande 20 ‰ av mjölets vikt i en deg. Degen ska innehålla 2 500 g mjöl. Hur mycket salt behövs?`,
+                    answer: { value: 50, unit: 'g' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $20\\ \\text{‰} = \\dfrac{20}{1\\,000} = 0{,}02$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}02 \\cdot 2\\,500\\ \\mathrm{g} = 50\\ \\mathrm{g} $$
+
+**Svar:** 50 g`,
+                },
+                vvs: {
+                    question: `Ett avloppsrör är 15 m långt och ska luta 10 ‰. Hur mycket lägre ska den nedre änden ligga än den övre?`,
+                    answer: { value: 0.15, unit: 'm' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $10\\ \\text{‰} = \\dfrac{10}{1\\,000} = 0{,}01$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}01 \\cdot 15\\ \\mathrm{m} = 0{,}15\\ \\mathrm{m} $$
+
+**Svar:** 0,15 m`,
+                },
+                vard: {
+                    question: `En vårdcentral vaccinerar 7 000 personer. Erfarenheten säger att 1 ‰ av de vaccinerade får feber. Hur många av de vaccinerade kan väntas få feber?`,
+                    answer: { value: 7, unit: 'personer' },
+                    solution: `Promille är tusendelar, så andelen i decimalform är $1\\ \\text{‰} = \\dfrac{1}{1\\,000} = 0{,}001$. Delen är andelen gånger det hela:
+
+$$ \\text{delen} = 0{,}001 \\cdot 7\\,000\\ \\text{personer} = 7\\ \\text{personer} $$
+
+**Svar:** 7 personer`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Arbetslösheten i en kommun sjunker från 8 % till 6 %. Vilket påstående stämmer?`,
+            choices: [
+                `Arbetslösheten har minskat med 2 %.`,
+                `Arbetslösheten har ökat med 2 procentenheter.`,
+                `Arbetslösheten har minskat med 6 procentenheter.`,
+                `Arbetslösheten har minskat med 2 procentenheter.`,
+            ],
+            correct: 3,
+            solution: `Skillnaden mellan två procenttal mäts i procentenheter:
+
+$$ 8\\ \\% - 6\\ \\% = 2 \\text{ procentenheter} $$
+
+Arbetslösheten har sjunkit, så den har minskat. I procent är minskningen $\\dfrac{2}{8} = 0{,}25 = 25\\ \\%$, inte 2 %.
+
+**Svar:** Arbetslösheten har minskat med 2 procentenheter.`,
+        },
+        // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Andelen elever på en skola som äter frukost ökar från 60 % till 75 %.<br>a) Hur många procentenheter har andelen ökat?<br>b) Hur många procent har andelen ökat?`,
+            answer: { value: 25, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 15, unit: 'procentenheter' },
+                { del: 'b', value: 25, unit: '%' },
+            ],
+            solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 75\\ \\% - 60\\ \\% = 15 \\text{ procentenheter} $$
+
+**Svar:** 15 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 60 %:
+
+$$ \\dfrac{15}{60} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** Andelen har ökat med 25 %.`,
+            varianter: {
+                barn: {
+                    question: `Andelen barn som kan simma 200 m efter simskolan ökar från 50 % till 60 %.<br>a) Hur många procentenheter har andelen ökat?<br>b) Hur många procent har andelen ökat?`,
+                    answer: { value: 20, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 10, unit: 'procentenheter' },
+                        { del: 'b', value: 20, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 60\\ \\% - 50\\ \\% = 10 \\text{ procentenheter} $$
+
+**Svar:** 10 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 50 %:
+
+$$ \\dfrac{10}{50} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** Andelen har ökat med 20 %.`,
+                },
+                bygg: {
+                    question: `Andelen byggarbetsplatser där en olycka inträffar under ett år sjunker från 10 % till 8 %.<br>a) Hur många procentenheter har andelen minskat?<br>b) Hur många procent har andelen minskat?`,
+                    answer: { value: 20, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 2, unit: 'procentenheter' },
+                        { del: 'b', value: 20, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 10\\ \\% - 8\\ \\% = 2 \\text{ procentenheter} $$
+
+**Svar:** 2 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 10 %:
+
+$$ \\dfrac{2}{10} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** Andelen har minskat med 20 %.`,
+                },
+                el: {
+                    question: `Andelen förnybar el som ett elbolag säljer ökar från 40 % till 60 %.<br>a) Hur många procentenheter har andelen ökat?<br>b) Hur många procent har andelen ökat?`,
+                    answer: { value: 50, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 20, unit: 'procentenheter' },
+                        { del: 'b', value: 50, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 60\\ \\% - 40\\ \\% = 20 \\text{ procentenheter} $$
+
+**Svar:** 20 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 40 %:
+
+$$ \\dfrac{20}{40} = 0{,}50 = 50\\ \\% $$
+
+**Svar:** Andelen har ökat med 50 %.`,
+                },
+                fordon: {
+                    question: `Andelen underkända bilar på en besiktningsstation sjunker från 25 % till 20 %.<br>a) Hur många procentenheter har andelen minskat?<br>b) Hur många procent har andelen minskat?`,
+                    answer: { value: 20, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 5, unit: 'procentenheter' },
+                        { del: 'b', value: 20, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 25\\ \\% - 20\\ \\% = 5 \\text{ procentenheter} $$
+
+**Svar:** 5 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 25 %:
+
+$$ \\dfrac{5}{25} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** Andelen har minskat med 20 %.`,
+                },
+                frisor: {
+                    question: `Andelen kunder som köper hårvårdsprodukter i en salong ökar från 20 % till 30 %.<br>a) Hur många procentenheter har andelen ökat?<br>b) Hur många procent har andelen ökat?`,
+                    answer: { value: 50, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 10, unit: 'procentenheter' },
+                        { del: 'b', value: 50, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 30\\ \\% - 20\\ \\% = 10 \\text{ procentenheter} $$
+
+**Svar:** 10 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 20 %:
+
+$$ \\dfrac{10}{20} = 0{,}50 = 50\\ \\% $$
+
+**Svar:** Andelen har ökat med 50 %.`,
+                },
+                handel: {
+                    question: `Andelen kunder som handlar på nätet ökar från 30 % till 36 %.<br>a) Hur många procentenheter har andelen ökat?<br>b) Hur många procent har andelen ökat?`,
+                    answer: { value: 20, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 6, unit: 'procentenheter' },
+                        { del: 'b', value: 20, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 36\\ \\% - 30\\ \\% = 6 \\text{ procentenheter} $$
+
+**Svar:** 6 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 30 %:
+
+$$ \\dfrac{6}{30} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** Andelen har ökat med 20 %.`,
+                },
+                hotell: {
+                    question: `Andelen gäster som äter frukost på hotellet sjunker från 80 % till 60 %.<br>a) Hur många procentenheter har andelen minskat?<br>b) Hur många procent har andelen minskat?`,
+                    answer: { value: 25, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 20, unit: 'procentenheter' },
+                        { del: 'b', value: 25, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 80\\ \\% - 60\\ \\% = 20 \\text{ procentenheter} $$
+
+**Svar:** 20 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 80 %:
+
+$$ \\dfrac{20}{80} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** Andelen har minskat med 25 %.`,
+                },
+                industri: {
+                    question: `Andelen detaljer som måste justeras sjunker från 8 % till 6 %.<br>a) Hur många procentenheter har andelen minskat?<br>b) Hur många procent har andelen minskat?`,
+                    answer: { value: 25, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 2, unit: 'procentenheter' },
+                        { del: 'b', value: 25, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 8\\ \\% - 6\\ \\% = 2 \\text{ procentenheter} $$
+
+**Svar:** 2 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 8 %:
+
+$$ \\dfrac{2}{8} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** Andelen har minskat med 25 %.`,
+                },
+                natur: {
+                    question: `Andelen granplantor som överlever den första vintern ökar från 75 % till 90 %.<br>a) Hur många procentenheter har andelen ökat?<br>b) Hur många procent har andelen ökat?`,
+                    answer: { value: 20, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 15, unit: 'procentenheter' },
+                        { del: 'b', value: 20, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 90\\ \\% - 75\\ \\% = 15 \\text{ procentenheter} $$
+
+**Svar:** 15 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 75 %:
+
+$$ \\dfrac{15}{75} = 0{,}20 = 20\\ \\% $$
+
+**Svar:** Andelen har ökat med 20 %.`,
+                },
+                restaurang: {
+                    question: `Andelen mat som slängs i en skolrestaurang sjunker från 12 % till 9 %.<br>a) Hur många procentenheter har andelen minskat?<br>b) Hur många procent har andelen minskat?`,
+                    answer: { value: 25, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 3, unit: 'procentenheter' },
+                        { del: 'b', value: 25, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 12\\ \\% - 9\\ \\% = 3 \\text{ procentenheter} $$
+
+**Svar:** 3 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 12 %:
+
+$$ \\dfrac{3}{12} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** Andelen har minskat med 25 %.`,
+                },
+                vvs: {
+                    question: `Andelen lägenheter med egen mätning av varmvatten ökar från 25 % till 40 %.<br>a) Hur många procentenheter har andelen ökat?<br>b) Hur många procent har andelen ökat?`,
+                    answer: { value: 60, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 15, unit: 'procentenheter' },
+                        { del: 'b', value: 60, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 40\\ \\% - 25\\ \\% = 15 \\text{ procentenheter} $$
+
+**Svar:** 15 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 25 %:
+
+$$ \\dfrac{15}{25} = 0{,}60 = 60\\ \\% $$
+
+**Svar:** Andelen har ökat med 60 %.`,
+                },
+                vard: {
+                    question: `Andelen patienter som får vänta mer än en timme sjunker från 20 % till 15 %.<br>a) Hur många procentenheter har andelen minskat?<br>b) Hur många procent har andelen minskat?`,
+                    answer: { value: 25, unit: '%' },
+                    delsvar: [
+                        { del: 'a', value: 5, unit: 'procentenheter' },
+                        { del: 'b', value: 25, unit: '%' },
+                    ],
+                    solution: `**a)** Skillnaden mellan procenttalen:
+
+$$ 20\\ \\% - 15\\ \\% = 5 \\text{ procentenheter} $$
+
+**Svar:** 5 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 20 %:
+
+$$ \\dfrac{5}{20} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** Andelen har minskat med 25 %.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Halten koldioxid i luften är cirka 420 ppm. Ett klassrum innehåller 200 m³ luft. Hur många liter koldioxid finns det i klassrummet? (1 m³ = 1 000 liter)`,
+            answer: { value: 84, unit: 'liter' },
+            solution: `Det hela är luften: $200\\ \\mathrm{m^3} = 200\\,000\\ \\text{liter}$. Andelen i decimalform är
+
+$$ 420\\ \\text{ppm} = \\dfrac{420}{1\\,000\\,000} = 0{,}000\\,42 $$
+
+$$ \\text{delen} = 0{,}000\\,42 \\cdot 200\\,000\\ \\text{liter} = 84\\ \\text{liter} $$
+
+**Svar:** 84 liter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket alternativ visar andelarna 0,3 %, 2 ‰ och 500 ppm ordnade från minst till störst?`,
+            choices: [
+                '0,3 %, 2 ‰, 500 ppm',
+                '500 ppm, 2 ‰, 0,3 %',
+                '2 ‰, 0,3 %, 500 ppm',
+                '500 ppm, 0,3 %, 2 ‰',
+            ],
+            correct: 1,
+            solution: `Skriv alla i decimalform:
+
+$$ 0{,}3\\ \\% = 0{,}003 \\qquad 2\\ \\text{‰} = 0{,}002 \\qquad 500\\ \\text{ppm} = 0{,}0005 $$
+
+Minst är 0,0005, sedan 0,002 och störst 0,003.
+
+**Svar:** 500 ppm, 2 ‰, 0,3 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I en kommun föddes 330 barn förra året. Det motsvarar 11 ‰ av invånarna. Hur många invånare har kommunen?`,
+            answer: { value: 30000, unit: 'invånare' },
+            solution: `Andelen i decimalform är $11\\ \\text{‰} = \\dfrac{11}{1\\,000} = 0{,}011$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{330\\ \\text{invånare}}{0{,}011} = 30\\,000\\ \\text{invånare} $$
+
+Kontroll: $0{,}011 \\cdot 30\\,000\\ \\text{invånare} = 330\\ \\text{invånare}$.
+
+**Svar:** 30 000 invånare`,
+            varianter: {
+                barn: {
+                    question: `Under en idrottsdag skadade sig 6 barn lindrigt. Det är 4 ‰ av de barn som deltog. Hur många barn deltog?`,
+                    answer: { value: 1500, unit: 'barn' },
+                    solution: `Andelen i decimalform är $4\\ \\text{‰} = \\dfrac{4}{1\\,000} = 0{,}004$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{6\\ \\text{barn}}{0{,}004} = 1\\,500\\ \\text{barn} $$
+
+Kontroll: $0{,}004 \\cdot 1\\,500\\ \\text{barn} = 6\\ \\text{barn}$.
+
+**Svar:** 1 500 barn`,
+                },
+                bygg: {
+                    question: `En garageuppfart lutar 25 ‰. Höjdskillnaden mellan uppfartens ändar är 0,2 m. Hur lång är uppfarten?`,
+                    answer: { value: 8, unit: 'm' },
+                    solution: `Andelen i decimalform är $25\\ \\text{‰} = \\dfrac{25}{1\\,000} = 0{,}025$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{0{,}2\\ \\mathrm{m}}{0{,}025} = 8\\ \\mathrm{m} $$
+
+Kontroll: $0{,}025 \\cdot 8\\ \\mathrm{m} = 0{,}2\\ \\mathrm{m}$.
+
+**Svar:** 8 m`,
+                },
+                el: {
+                    question: `En grossist fick tillbaka 9 trasiga eluttag. Det är 1,5 ‰ av de eluttag som grossisten sålde. Hur många eluttag såldes?`,
+                    answer: { value: 6000, unit: 'eluttag' },
+                    solution: `Andelen i decimalform är $1{,}5\\ \\text{‰} = \\dfrac{1{,}5}{1\\,000} = 0{,}0015$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{9\\ \\text{eluttag}}{0{,}0015} = 6\\,000\\ \\text{eluttag} $$
+
+Kontroll: $0{,}0015 \\cdot 6\\,000\\ \\text{eluttag} = 9\\ \\text{eluttag}$.
+
+**Svar:** 6 000 eluttag`,
+                },
+                fordon: {
+                    question: `En besiktningsstation hittade allvarliga bromsfel på 14 bilar. Det är 3,5 ‰ av de bilar som besiktades. Hur många bilar besiktades?`,
+                    answer: { value: 4000, unit: 'bilar' },
+                    solution: `Andelen i decimalform är $3{,}5\\ \\text{‰} = \\dfrac{3{,}5}{1\\,000} = 0{,}0035$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{14\\ \\text{bilar}}{0{,}0035} = 4\\,000\\ \\text{bilar} $$
+
+Kontroll: $0{,}0035 \\cdot 4\\,000\\ \\text{bilar} = 14\\ \\text{bilar}$.
+
+**Svar:** 4 000 bilar`,
+                },
+                frisor: {
+                    question: `En grossist fick tillbaka 8 burkar hårvax. Det är 2,5 ‰ av de burkar som såldes. Hur många burkar såldes?`,
+                    answer: { value: 3200, unit: 'burkar' },
+                    solution: `Andelen i decimalform är $2{,}5\\ \\text{‰} = \\dfrac{2{,}5}{1\\,000} = 0{,}0025$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{8\\ \\text{burkar}}{0{,}0025} = 3\\,200\\ \\text{burkar} $$
+
+Kontroll: $0{,}0025 \\cdot 3\\,200\\ \\text{burkar} = 8\\ \\text{burkar}$.
+
+**Svar:** 3 200 burkar`,
+                },
+                handel: {
+                    question: `En butik slängde 45 bröd under en månad. Det är 15 ‰ av de bröd som butiken köpte in. Hur många bröd köptes in?`,
+                    answer: { value: 3000, unit: 'bröd' },
+                    solution: `Andelen i decimalform är $15\\ \\text{‰} = \\dfrac{15}{1\\,000} = 0{,}015$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{45\\ \\text{bröd}}{0{,}015} = 3\\,000\\ \\text{bröd} $$
+
+Kontroll: $0{,}015 \\cdot 3\\,000\\ \\text{bröd} = 45\\ \\text{bröd}$.
+
+**Svar:** 3 000 bröd`,
+                },
+                hotell: {
+                    question: `36 hotellgäster gav hotellet det lägsta betyget i en enkät. Det är 4 ‰ av alla gäster som svarade. Hur många gäster svarade på enkäten?`,
+                    answer: { value: 9000, unit: 'gäster' },
+                    solution: `Andelen i decimalform är $4\\ \\text{‰} = \\dfrac{4}{1\\,000} = 0{,}004$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{36\\ \\text{gäster}}{0{,}004} = 9\\,000\\ \\text{gäster} $$
+
+Kontroll: $0{,}004 \\cdot 9\\,000\\ \\text{gäster} = 36\\ \\text{gäster}$.
+
+**Svar:** 9 000 gäster`,
+                },
+                industri: {
+                    question: `En maskin tillverkade 27 felaktiga detaljer. Det är 1,8 ‰ av allt som maskinen tillverkade. Hur många detaljer tillverkade maskinen?`,
+                    answer: { value: 15000, unit: 'detaljer' },
+                    solution: `Andelen i decimalform är $1{,}8\\ \\text{‰} = \\dfrac{1{,}8}{1\\,000} = 0{,}0018$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{27\\ \\text{detaljer}}{0{,}0018} = 15\\,000\\ \\text{detaljer} $$
+
+Kontroll: $0{,}0018 \\cdot 15\\,000\\ \\text{detaljer} = 27\\ \\text{detaljer}$.
+
+**Svar:** 15 000 detaljer`,
+                },
+                natur: {
+                    question: `Ett prov av utsäde innehöll 6 g ogräsfrön. Det är 2,4 ‰ av provets vikt. Hur mycket vägde provet?`,
+                    answer: { value: 2500, unit: 'g' },
+                    solution: `Andelen i decimalform är $2{,}4\\ \\text{‰} = \\dfrac{2{,}4}{1\\,000} = 0{,}0024$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{6\\ \\mathrm{g}}{0{,}0024} = 2\\,500\\ \\mathrm{g} $$
+
+Kontroll: $0{,}0024 \\cdot 2\\,500\\ \\mathrm{g} = 6\\ \\mathrm{g}$.
+
+**Svar:** 2 500 g`,
+                },
+                restaurang: {
+                    question: `En deg innehåller 36 g salt. Det är 18 ‰ av degens vikt. Hur mycket väger degen?`,
+                    answer: { value: 2000, unit: 'g' },
+                    solution: `Andelen i decimalform är $18\\ \\text{‰} = \\dfrac{18}{1\\,000} = 0{,}018$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{36\\ \\mathrm{g}}{0{,}018} = 2\\,000\\ \\mathrm{g} $$
+
+Kontroll: $0{,}018 \\cdot 2\\,000\\ \\mathrm{g} = 36\\ \\mathrm{g}$.
+
+**Svar:** 2 000 g`,
+                },
+                vvs: {
+                    question: `Ett avloppsrör lutar 10 ‰. Den nedre änden ligger 0,12 m lägre än den övre. Hur långt är röret?`,
+                    answer: { value: 12, unit: 'm' },
+                    solution: `Andelen i decimalform är $10\\ \\text{‰} = \\dfrac{10}{1\\,000} = 0{,}01$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{0{,}12\\ \\mathrm{m}}{0{,}01} = 12\\ \\mathrm{m} $$
+
+Kontroll: $0{,}01 \\cdot 12\\ \\mathrm{m} = 0{,}12\\ \\mathrm{m}$.
+
+**Svar:** 12 m`,
+                },
+                vard: {
+                    question: `4 patienter fick en lindrig biverkning av ett läkemedel. Det är 0,8 ‰ av de patienter som fick läkemedlet. Hur många patienter fick läkemedlet?`,
+                    answer: { value: 5000, unit: 'patienter' },
+                    solution: `Andelen i decimalform är $0{,}8\\ \\text{‰} = \\dfrac{0{,}8}{1\\,000} = 0{,}0008$. Det hela är delen delat med andelen:
+
+$$ \\text{det hela} = \\dfrac{4\\ \\text{patienter}}{0{,}0008} = 5\\,000\\ \\text{patienter} $$
+
+Kontroll: $0{,}0008 \\cdot 5\\,000\\ \\text{patienter} = 4\\ \\text{patienter}$.
+
+**Svar:** 5 000 patienter`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett vattenprov innehåller 0,3 mg bly per liter. En liter vatten väger 1 kg, och 1 kg = 1 000 000 mg. Hur många ppm bly innehåller vattnet?`,
+            answer: { value: 0.3, unit: 'ppm' },
+            solution: `Delen är 0,3 mg och det hela 1 kg = 1 000 000 mg:
+
+$$ \\text{andelen} = \\dfrac{0{,}3}{1\\,000\\,000} $$
+
+Det är 0,3 miljondelar, alltså 0,3 ppm.
+
+**Svar:** 0,3 ppm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Andelen elever som går till skolan ökar från 20 % till 25 %. Kim säger att andelen har ökat med 5 %.<br>a) Förklara vad Kim har blandat ihop.<br>b) Hur många procent har andelen ökat?`,
+            answer: { value: 25, unit: '%' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 25, unit: '%' },
+            ],
+            solution: `**a)** Skillnaden 25 % − 20 % = 5 är en ökning med 5 procentenheter, inte 5 %. Ökningen i procent räknas i förhållande till det gamla värdet.
+
+**Svar:** Kim har blandat ihop procentenheter och procent.
+
+**b)**
+
+$$ \\dfrac{5}{20} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** Andelen har ökat med 25 %.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett partis andel av rösterna ökade från 12,5 % till 14,0 %.<br>a) Hur många procentenheter ökade andelen?<br>b) Hur många procent ökade andelen?`,
+            answer: { value: 12, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 1.5, unit: 'procentenheter' },
+                { del: 'b', value: 12, unit: '%' },
+            ],
+            solution: `**a)**
+
+$$ 14{,}0\\ \\% - 12{,}5\\ \\% = 1{,}5 \\text{ procentenheter} $$
+
+**Svar:** 1,5 procentenheter
+
+**b)** Förändringen delas med det gamla värdet, 12,5 %:
+
+$$ \\dfrac{1{,}5}{12{,}5} = 0{,}12 = 12\\ \\% $$
+
+**Svar:** Andelen ökade med 12 %.`,
+        },
+        // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Gränsvärdet för nitrat i dricksvatten är 50 mg per liter. En liter vatten väger 1 kg.<br>a) Hur många ppm är gränsvärdet?<br>b) Vattnet i en brunn innehåller 0,035 ‰ nitrat. Är halten över gränsvärdet?`,
+            answer: { value: 50, unit: 'ppm' },
+            delsvar: [
+                { del: 'a', value: 50, unit: 'ppm' },
+                { del: 'b' },
+            ],
+            solution: `**a)** 1 kg = 1 000 000 mg, så 50 mg per kilogram är
+
+$$ \\dfrac{50}{1\\,000\\,000} = 50 \\text{ miljondelar} = 50\\ \\text{ppm} $$
+
+**Svar:** 50 ppm
+
+**b)** Gör om promille till ppm. 1 ‰ är 1 000 ppm:
+
+$$ 0{,}035\\ \\text{‰} = 0{,}035 \\cdot 1\\,000\\ \\text{ppm} = 35\\ \\text{ppm} $$
+
+35 ppm är mindre än 50 ppm.
+
+**Svar:** Nej, halten 35 ppm är under gränsvärdet 50 ppm.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Andelen hushåll i en stad som har elbil ökade med 25 % på ett år och är nu 30 %.<br>a) Hur stor var andelen ett år tidigare?<br>b) Hur många procentenheter ökade andelen?`,
+            answer: { value: 6, unit: 'procentenheter' },
+            delsvar: [
+                { del: 'a', value: 24, unit: '%' },
+                { del: 'b', value: 6, unit: 'procentenheter' },
+            ],
+            solution: `**a)** En ökning med 25 % ger förändringsfaktorn 1,25. Den gamla andelen gånger 1,25 är 30 %, så vi delar med 1,25:
+
+$$ \\dfrac{30\\ \\%}{1{,}25} = 24\\ \\% $$
+
+**Svar:** 24 %
+
+**b)**
+
+$$ 30\\ \\% - 24\\ \\% = 6 \\text{ procentenheter} $$
+
+**Svar:** 6 procentenheter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Räntan på ett lån är 2 %. Banken säger att räntan höjs med 50 %. Mats tror att den nya räntan blir 52 %. Förklara varför det är fel, och bestäm den nya räntan.`,
+            answer: { value: 3, unit: '%' },
+            solution: `50 % av räntan betyder 50 % av 2 %, alltså hälften av 2 %:
+
+$$ 0{,}50 \\cdot 2\\ \\% = 1\\ \\% $$
+
+Räntan höjs alltså med 1 procentenhet. Mats har lagt ihop 2 och 50 som om höjningen vore 50 procentenheter.
+
+$$ 2\\ \\% + 1\\ \\% = 3\\ \\% $$
+
+**Svar:** Höjningen är 50 % av räntan, inte 50 procentenheter. Den nya räntan är 3 %.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En pool innehåller 50 m³ vatten. Klorhalten ska vara 1 ppm räknat på vattnets vikt. 1 m³ vatten väger 1 000 kg. Hur många gram klor finns i poolen?`,
+            answer: { value: 50, unit: 'g' },
+            solution: `Vattnets vikt är
+
+$$ 50 \\cdot 1\\,000\\ \\mathrm{kg} = 50\\,000\\ \\mathrm{kg} = 50\\,000\\,000\\ \\mathrm{g} $$
+
+1 ppm är en miljondel:
+
+$$ \\text{delen} = \\dfrac{50\\,000\\,000\\ \\mathrm{g}}{1\\,000\\,000} = 50\\ \\mathrm{g} $$
+
+**Svar:** 50 g`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En fabrik tillverkar 40 000 detaljer per år. Kassationen sänks från 4 ‰ till 2,5 ‰.<br>a) Hur många färre detaljer kasseras per år?<br>b) Med hur många procent har kassationen minskat?`,
+            answer: { value: 37.5, unit: '%' },
+            delsvar: [
+                { del: 'a', value: 60, unit: 'detaljer' },
+                { del: 'b', value: 37.5, unit: '%' },
+            ],
+            solution: `**a)** Före och efter sänkningen kasseras
+
+$$ 0{,}004 \\cdot 40\\,000 = 160 \\qquad 0{,}0025 \\cdot 40\\,000 = 100 $$
+
+$$ 160 - 100 = 60 $$
+
+**Svar:** 60 detaljer färre
+
+**b)** Minskningen delas med det gamla värdet:
+
+$$ \\dfrac{60}{160} = 0{,}375 = 37{,}5\\ \\% $$
+
+**Svar:** Kassationen har minskat med 37,5 %.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket är mest: 1 ppm av en miljard kronor eller 1 ‰ av en miljon kronor?`,
+            choices: [
+                '1 ppm av en miljard kronor',
+                '1 ‰ av en miljon kronor',
+                'De är lika mycket',
+                'Det går inte att jämföra',
+            ],
+            correct: 2,
+            solution: `1 ppm av en miljard kronor:
+
+$$ \\dfrac{1\\,000\\,000\\,000\\ \\mathrm{kr}}{1\\,000\\,000} = 1\\,000\\ \\mathrm{kr} $$
+
+1 ‰ av en miljon kronor:
+
+$$ \\dfrac{1\\,000\\,000\\ \\mathrm{kr}}{1\\,000} = 1\\,000\\ \\mathrm{kr} $$
+
+**Svar:** De är lika mycket, 1 000 kr.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett partis andel av rösterna steg från 4,8 % till 6,0 %. 6 500 000 personer röstade båda gångerna.<br>a) Hur många procentenheter steg andelen?<br>b) Hur många procent steg andelen?<br>c) Hur många fler röster fick partiet?`,
+            answer: { value: 78000, unit: 'röster' },
+            delsvar: [
+                { del: 'a', value: 1.2, unit: 'procentenheter' },
+                { del: 'b', value: 25, unit: '%' },
+                { del: 'c', value: 78000, unit: 'röster' },
+            ],
+            solution: `**a)**
+
+$$ 6{,}0\\ \\% - 4{,}8\\ \\% = 1{,}2 \\text{ procentenheter} $$
+
+**Svar:** 1,2 procentenheter
+
+**b)**
+
+$$ \\dfrac{1{,}2}{4{,}8} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** Andelen steg med 25 %.
+
+**c)** 1,2 procentenheter fler av alla röster:
+
+$$ 0{,}012 \\cdot 6\\,500\\,000 = 78\\,000 $$
+
+**Svar:** 78 000 fler röster`,
+        },
+    ],
     // Matematik nivå 1a — pilotavsnitt (etapp 2). Tillämpningarna har
     // programvarianter (se .claude/ma1a/PLAN.md), genererade ur en tabell.
     'ma1a-4.3': [

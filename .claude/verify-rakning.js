@@ -205,6 +205,8 @@ function prepare(seg) {
         u = u.replace(/\s/g, '');
         if (u === 'E') throw new Ej('räknarnotation');         // 2,5E-4
         if (u === '‰' || u === '%') return ' ' + u + ' ';
+        // 3 % − 2 % = 1 procentenhet: procentenheter har samma skala som %
+        if (u === 'procentenhet' || u === 'procentenheter') return ' % ';
         unit += u;
         return ' ';
     });

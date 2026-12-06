@@ -77,6 +77,17 @@ en gång och ser sedan sitt programs variant överallt i kursen.
 2. **Realistiskt och korrekt i yrket.** Priser, mått, doseringar och
    arbetsmoment ska stämma med verkligheten (kontrollera mot källor vid
    tvekan; vård- och eluppgifter får aldrig lära ut något farligt).
+2b. **Bara frågor som yrket faktiskt ställer** (användarkrav 2026-12-06).
+   Uppgiften ska vara något byggaren, elektrikern eller mekanikern
+   verkligen räknar på eller funderar över i jobbet: spill vid
+   plattsättning, glykolhalt i kylarvätskan, provisionslön, svinn i
+   butiken, ROT-avdrag, bagarprocent, droppmängd, lutning på ett rör.
+   Undvik krystad statistik med yrkesord påklistrade ("40 % av kunderna
+   färgar håret, hur många?", "35 % av skogen är tall"): sådana uppgifter
+   får matten att kännas onödig, vilket är precis tvärtom mot syftet.
+   Fråga vid varje variant: skulle någon i yrket någonsin behöva räkna ut
+   just det här? Hittar du ingen äkta fråga för momentet i ett program är
+   en vardagsuppgift som eleven känner igen bättre än en konstruerad.
 3. **Jämställda personer** enligt projektets regel (50/50 kön, blandade
    namn), och inga stereotyper om vem som arbetar i vilket yrke.
 4. **Rena räknefärdigheter får ingen variant** (förenkla ett uttryck, lös
@@ -196,7 +207,25 @@ de skiljer sig.
 - **Webbläsarverifierarna mot en egen server:** arbeta i en egen worktree
   och starta `python .claude/dev-server.py 8001` där;
   `PORT=8001 node .claude/verify-sammanfattning.js ma1a-…`.
-  verify-formelklipp har porten hårdkodad (8000).
+  verify-formelklipp har porten hårdkodad (8000); kör en kopia med
+  porten utbytt (sed till en tillfällig fil). **Kontrollera först att
+  porten är ledig** (`netstat -ano | grep :8001`): i etapp 3a låg en
+  gammal server från en tidigare session kvar på 8001 och serverade en
+  annan worktree, så att de nya avsnitten visades som "Kommer snart".
+  Etapp 3a använde port 8011.
+- **Generatorerna (etapp 3a):** `lib.js` med de gemensamma hjälparna
+  (talformat, tex, enheter, variantOvning, serialisering av övningar och
+  exit tickets), en `genKK.js` per avsnitt som skriver md-filen,
+  pennscenernas tabeller, övningarna och exit tickets ur samma tabeller,
+  och `ins.js` som lägger in allt. Skripten ligger i sessionens
+  scratchpad och försvinner, så kopiera mönstret ur denna beskrivning,
+  ur data/ma1a-penna.js och ur ma1a-4.1/4.2. `node data/teori/build.js`
+  skriver om data/en/teori/bundle.js och i18n-filerna: återställ dem med
+  `git checkout` före commit (engelskan är pausad). Kör aldrig ett
+  `node -e` med backticks inuti dubbla citattecken i bash: skalet kör
+  dem som kommandon.
+- **verify-rakning känner igen procentenheter**
+  (`3 % − 2 % = 1 \text{ procentenhet}`) som samma skala som %.
 - **Kvar till lanseringen (etapp 16), utöver listan där:** `avsnitt.html`
   slår upp i KATALOG_FLAT och visar därför inte dolda kurser ("Avsnittet
   hittades inte") förrän `dold` tas bort. `data/uppgiftsbank.js`
@@ -312,7 +341,8 @@ syns för besökarna förrän lanseringen).
 | 0 | Förarbete: ämnesplan, NP-analys, denna plan. |
 | 1 | **Infrastruktur.** Kursen `ma1a` i katalogen (dold), `MA1A_ALIAS`, `data/program-1a.js`, programväljaren i `katalog.html`/`avsnitt.html`/presentationsläget, `::: variant` i renderarna och `data/teori/build.js`, `varianter` i övningsvyn, parametriserade pennscener, `verify-varianter.js` och utvidgning av de andra verifierarna. Testas med ett litet provavsnitt. |
 | 2 | **Pilotavsnitt 4.3 Förändringsfaktor**, helt färdigt: teori, 3 exempel varav 2 med tolv varianter och pennscen, 21 övningar (tillämpningarna med varianter), exit tickets, sammanfattning. **Användaren granskar upplägget innan resten byggs.** Mät hur mycket en sådan etapp kostar och justera etappstorleken nedan. |
-| 3 | Kapitel 4 Procent (resten av avsnitten) + 4.S |
+| 3a | Kapitel 4 Procent: 4.1 och 4.2 |
+| 3b | Kapitel 4 Procent: 4.4, 4.5, 4.6 och 4.S |
 | 4 | Kapitel 5 Privatekonomi |
 | 5 | Kapitel 1 Tal och beräkningar (del 1: 1.1–1.4) |
 | 6 | Kapitel 1 (del 2: 1.5–1.S) |
@@ -368,4 +398,5 @@ kapitel 1–3 därefter går att byta om användaren vill.
 | 0 | Klar | 2026-12-05 | ämnesplan, NP-analys, plan |
 | 1 | Klar | 2026-12-05 | bc79f42a: infrastruktur + provavsnitt ma1a-4.3 (exempel 1 i 13 varianter, 2 övningar varav 1 med varianter, 2 exit tickets) |
 | 2 | Klar, väntar på användarens granskning | 2026-12-05 | ma1a-4.3: 3 exempel (1 ökning och 2 minskning med 13 varianter och pennscen, 3 faktor → procent utan variant), ruta "Förändringsfaktorn ur två värden", 21 övningar (11 med 13 varianter), 4 exit tickets, sammanfattning med 4 kort. En hel session räckte för ett avsnitt; behåll etappstorlekarna men räkna med att kapitel med 6 avsnitt kan behöva delas i två. |
-| 3–16 | Ej påbörjade | | |
+| 3a | Klar | 2026-12-06 | Användaren godkände piloten 2026-12-06. 4.1 (4 exempel, varav 3 med 13 varianter och pennscen) och 4.2 (3 exempel, varav 2 med varianter), 21 + 21 övningar (8 + 4 med varianter), 4 + 4 exit tickets, sammanfattningar. Två avsnitt i en session gick bra när generatormönstret återanvändes. |
+| 3b–16 | Ej påbörjade | | |

@@ -19,7 +19,7 @@
  *           Tillgängliga typer: tomtebloss, centrifug, cirkularrorelse,
  *           eulersdisk, fjaderpendel, skiftnyckel, valtning, gaffelbalans,
  *           gaffelbalans3d, dubbelkon, linjal, fodelsedag, talmangder,
- *           magnetpoler, magnetdelning, kompassplatta, koniskpendel, kastvektorer,
+ *           magnetpoler, magnetdelning, kompassplatta, ledarfalt, koniskpendel, kastvektorer,
  *           snettkast, skjutochslapp, kanonvagn, galton, kalkylblad,
  *           kopplade-fjadrar, lodlinje, hjulprojektion, svangningsgrafer,
  *           periodtid (fy2-2.4: m, k och A mot periodtiden),
@@ -9538,6 +9538,425 @@
         card._nalar = function () { return nalar; };
         card._satt = function (x, y, a) { mag.x = x; mag.y = y; mag.a = a; mag.aMal = a; linjer = null; stallNalar(); render(); };
 
+        reset();
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    //  Ledarfält (fy2-3.2): Ørsteds försök sett uppifrån
+    // ══════════════════════════════════════════════════════════════════════
+    // En lång rak ledare står vinkelrätt mot papperet, omgiven av små
+    // kompasser. Utan ström pekar alla nålar mot norr (jordens fält). Med
+    // ström vrids nålarna nära ledaren in längs cirklar runt den: moturs när
+    // strömmen går ut ur papperet, medurs när den går in. Fältet räknas med
+    // B = k · I / d (k = 2 · 10⁻⁷ T·m/A) och jordens vågräta fält 15 μT mot
+    // norr, i skalan 1 px = 1 mm. Ledaren kan dras.
+    function buildLedarfalt(node, cfg) {
+        var W = 560, H = 340;
+        var INK = '#1f2530', COL_N = '#c0392b', COL_LINJE = 'rgba(123,63,160,0.75)';
+        var SP = 40, RHUS = 14, NAL = 11, RLED = 12;
+        var MM_PER_PX = 1, KONST = 2e-7, B_JORD = 15e-6;   // jordfältets vågräta del i Sverige
+
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-ljus';
+        if (cfg.titel) {
+            var t = document.createElement('div');
+            t.className = 'minisim-title';
+            t.textContent = cfg.titel;
+            card.appendChild(t);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label',
+            'En lång rak ledare står vinkelrätt mot papperet, omgiven av små kompasser. ' +
+            'Utan ström pekar nålarna mot norr. När strömmen slås på vrids nålarna nära ' +
+            'ledaren in längs cirklar runt den, moturs när strömmen går ut ur papperet ' +
+            'och medurs när den går in.');
+        canvas.style.touchAction = 'none';
+        scene.appendChild(canvas);
+
+        var ICON_EXPAND =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>';
+        var ICON_COMPRESS =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>';
+        var fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.className = 'minisim-fsbtn';
+        fsBtn.setAttribute('aria-label', 'Fullskärm');
+        fsBtn.title = 'Fullskärm';
+        fsBtn.innerHTML = ICON_EXPAND;
+        scene.appendChild(fsBtn);
+        card.appendChild(scene);
+
+        var controls = document.createElement('div');
+        controls.className = 'minisim-controls';
+        function mkBtn(text) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn';
+            b.textContent = text;
+            controls.appendChild(b);
+            return b;
+        }
+        function mkCheck(text, on) {
+            var l = document.createElement('label');
+            l.className = 'minisim-check';
+            var c = document.createElement('input');
+            c.type = 'checkbox';
+            c.checked = !!on;
+            l.appendChild(c);
+            l.appendChild(document.createTextNode(' ' + text));
+            controls.appendChild(l);
+            return c;
+        }
+        var stromBtn = mkBtn('Slå på strömmen');
+        var bytBtn = mkBtn('Byt strömriktning');
+        var omBtn = mkBtn('Börja om');
+        var linjerChk = mkCheck('Visa ledarens fältlinjer', false);
+        var jordChk = mkCheck('Jordens magnetfält', true);
+        card.appendChild(controls);
+
+        var sliderRow = document.createElement('div');
+        sliderRow.className = 'minisim-slider-row';
+        var sliderLbl = document.createElement('span');
+        sliderLbl.className = 'minisim-slider-lbl';
+        sliderLbl.textContent = 'Strömmen';
+        var slider = document.createElement('input');
+        slider.type = 'range';
+        slider.className = 'minisim-slider';
+        slider.min = '1'; slider.max = '20'; slider.step = '1'; slider.value = '10';
+        slider.setAttribute('aria-label', 'Strömmen i ledaren i ampere');
+        var sliderVal = document.createElement('span');
+        sliderVal.className = 'minisim-slider-val';
+        sliderRow.appendChild(sliderLbl);
+        sliderRow.appendChild(slider);
+        sliderRow.appendChild(sliderVal);
+        card.appendChild(sliderRow);
+
+        var info = document.createElement('div');
+        info.className = 'minisim-info ms-brod';
+        card.appendChild(info);
+        node.appendChild(card);
+
+        var ctx = canvas.getContext('2d');
+        var led = { x: W / 2, y: H / 2, pa: false, ut: true };
+        var nalar = null;
+        var drag = null, running = false, visible = true, lastTs = 0, rafId = 0;
+
+        function byggNalar(skala) {
+            nalar = [];
+            var nx = Math.floor((W - 20) / SP), ny = Math.floor((H - 20) / SP);
+            var x0 = (W - (nx - 1) * SP) / 2, y0 = (H - (ny - 1) * SP) / 2;
+            var fri = (14 + 40 + 6) / Math.max(0.2, skala || 1) + RHUS;
+            for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+                var x = x0 + i * SP, y = y0 + j * SP;
+                if (x < fri && y < fri) continue;          // fullskärmsknappens hörn
+                if (x > W - 70 && y < 46) continue;        // norrpilens hörn
+                nalar.push({ x: x, y: y, a: -Math.PI / 2, w: 0 });
+            }
+        }
+        function valjStorlek() {
+            var cssW = canvas.clientWidth || 560;
+            var nyW = cssW < 460 ? 340 : 560, nyH = cssW < 460 ? 320 : 340;
+            if (nyW === W && nalar) return false;
+            W = nyW; H = nyH;
+            canvas.style.aspectRatio = W + ' / ' + H;
+            byggNalar(cssW / W);
+            return true;
+        }
+        function resizeCanvas() {
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            var cssW = canvas.clientWidth || W;
+            var scale = cssW / W * dpr;
+            var bw = Math.round(W * scale), bh = Math.round(H * scale);
+            if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+            ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        }
+        valjStorlek();
+        resizeCanvas();
+        led.x = W / 2; led.y = H / 2;
+
+        function strom() { return parseFloat(slider.value); }
+        // Fältet i tesla i skärmkoordinater (y nedåt). Ström ut ur papperet
+        // ger ett moturs fält: tangenten (dy, −dx)/d.
+        function falt(x, y) {
+            var bx = 0, by = jordChk.checked ? -B_JORD : 0;
+            if (led.pa) {
+                var dx = x - led.x, dy = y - led.y, d = Math.hypot(dx, dy);
+                if (d > 1) {
+                    var B = KONST * strom() / (Math.max(d, RLED) * MM_PER_PX / 1000);
+                    var s = led.ut ? 1 : -1;
+                    bx += s * B * dy / d;
+                    by += s * B * -dx / d;
+                }
+            }
+            return [bx, by];
+        }
+        function fmtTal(v) {
+            var s = v < 10 ? v.toFixed(1) : v.toFixed(0);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',');
+        }
+        function syncText() {
+            sliderVal.textContent = strom().toFixed(0) + ' A';
+            stromBtn.textContent = led.pa ? 'Slå av strömmen' : 'Slå på strömmen';
+            if (!led.pa) {
+                info.textContent = jordChk.checked
+                    ? 'Ingen ström: alla nålar pekar mot norr, i jordens magnetfält. Slå på strömmen.'
+                    : 'Ingen ström och inget jordfält: nålarna har inget fält att ställa in sig efter.';
+            } else {
+                // avståndet där ledarens fält är lika starkt som jordens
+                var dLika = KONST * strom() / B_JORD * 100;   // cm
+                info.textContent = 'Strömmen ' + strom().toFixed(0) + ' A går ' +
+                    (led.ut ? 'ut ur papperet: fältet går moturs.' : 'in i papperet: fältet går medurs.') +
+                    (jordChk.checked ? ' På avståndet ' + fmtTal(dLika) +
+                        ' cm är ledarens fält lika starkt som jordens vågräta fält.' : '');
+            }
+        }
+
+        function drawBackground() {
+            var g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, '#f7f2e8');
+            g.addColorStop(1, '#ece3d2');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = 'rgba(96,130,175,0.20)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var x = 20; x < W; x += 20) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
+            for (var y = 20; y < H; y += 20) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+            ctx.stroke();
+        }
+        function pil(x, y, ux, uy, st) {
+            st = st || 1;
+            ctx.beginPath();
+            ctx.moveTo(x + ux * 5 * st, y + uy * 5 * st);
+            ctx.lineTo(x - ux * 4 * st - uy * 3.6 * st, y - uy * 4 * st + ux * 3.6 * st);
+            ctx.lineTo(x - ux * 4 * st + uy * 3.6 * st, y - uy * 4 * st - ux * 3.6 * st);
+            ctx.closePath();
+            ctx.fill();
+        }
+        function drawNorr() {
+            var x = W - 34, y0 = 38, y1 = 12;
+            ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1 + 6); ctx.stroke();
+            pil(x, y1 + 4, 0, -1, 1.1);
+            ctx.font = '600 14px Poppins, system-ui, sans-serif';
+            ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+            ctx.fillText('N', x - 10, 24);
+        }
+        function drawLinjer() {
+            if (!linjerChk.checked || !led.pa) return;
+            ctx.strokeStyle = COL_LINJE; ctx.fillStyle = COL_LINJE; ctx.lineWidth = 1.5;
+            var s = led.ut ? 1 : -1;
+            [34, 70, 112, 160].forEach(function (r) {
+                ctx.beginPath(); ctx.arc(led.x, led.y, r, 0, Math.PI * 2); ctx.stroke();
+                // pilspetsar mitt på linjen, rakt ovanför och under ledaren
+                pil(led.x, led.y - r, -s, 0);
+                pil(led.x, led.y + r, s, 0);
+            });
+        }
+        function drawNal(n) {
+            var c = Math.cos(n.a), s = Math.sin(n.a);
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, RHUS, 0, Math.PI * 2);
+            ctx.fillStyle = '#fbf8f1'; ctx.fill();
+            ctx.strokeStyle = 'rgba(31,37,48,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+            var bw = 3.4;
+            ctx.beginPath();
+            ctx.moveTo(n.x + c * NAL, n.y + s * NAL);
+            ctx.lineTo(n.x - s * bw, n.y + c * bw);
+            ctx.lineTo(n.x + s * bw, n.y - c * bw);
+            ctx.closePath();
+            ctx.fillStyle = COL_N; ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(n.x - c * NAL, n.y - s * NAL);
+            ctx.lineTo(n.x - s * bw, n.y + c * bw);
+            ctx.lineTo(n.x + s * bw, n.y - c * bw);
+            ctx.closePath();
+            ctx.fillStyle = '#ffffff'; ctx.fill();
+            ctx.strokeStyle = INK; ctx.lineWidth = 0.9; ctx.stroke();
+            ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2);
+            ctx.fillStyle = INK; ctx.fill();
+        }
+        function drawLedare() {
+            ctx.save();
+            ctx.shadowColor = 'rgba(31,37,48,0.25)';
+            ctx.shadowBlur = drag ? 10 : 4;
+            ctx.shadowOffsetY = drag ? 4 : 2;
+            ctx.beginPath(); ctx.arc(led.x, led.y, RLED, 0, Math.PI * 2);
+            // kopparledare i genomskärning
+            var g = ctx.createRadialGradient(led.x - 4, led.y - 4, 2, led.x, led.y, RLED);
+            g.addColorStop(0, '#f3c79b'); g.addColorStop(1, '#c98a52');
+            ctx.fillStyle = g; ctx.fill();
+            ctx.restore();
+            ctx.beginPath(); ctx.arc(led.x, led.y, RLED, 0, Math.PI * 2);
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.stroke();
+            if (led.pa) {
+                ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineWidth = 2;
+                if (led.ut) {
+                    ctx.beginPath(); ctx.arc(led.x, led.y, 3, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    var k = RLED * 0.55;
+                    ctx.beginPath();
+                    ctx.moveTo(led.x - k, led.y - k); ctx.lineTo(led.x + k, led.y + k);
+                    ctx.moveTo(led.x + k, led.y - k); ctx.lineTo(led.x - k, led.y + k);
+                    ctx.stroke();
+                }
+                ctx.font = 'italic 600 15px Poppins, system-ui, sans-serif';
+                ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#2563c9';
+                ctx.fillText('I', led.x + RLED + 5, led.y - RLED - 2);
+            }
+        }
+        function render() {
+            drawBackground();
+            for (var i = 0; i < nalar.length; i++) {
+                var n = nalar[i];
+                if (Math.hypot(n.x - led.x, n.y - led.y) > RLED + RHUS + 4) drawNal(n);
+            }
+            drawLinjer();
+            drawLedare();
+            drawNorr();
+        }
+
+        function step(dt) {
+            var ror = false;
+            for (var i = 0; i < nalar.length; i++) {
+                var n = nalar[i];
+                var b = falt(n.x, n.y), Bm = Math.hypot(b[0], b[1]);
+                if (!Bm) { n.w *= Math.max(0, 1 - 4 * dt); n.a += n.w * dt; if (Math.abs(n.w) > 0.01) ror = true; continue; }
+                var mal = Math.atan2(b[1], b[0]);
+                var d = mal - n.a;
+                while (d > Math.PI) d -= 2 * Math.PI;
+                while (d < -Math.PI) d += 2 * Math.PI;
+                var styrka = Math.min(1, Bm / 40e-6);
+                var k = 50 + 130 * styrka;
+                n.w += (k * Math.sin(d) - 7 * n.w) * dt;
+                n.a += n.w * dt;
+                if (Math.abs(n.w) > 0.01 || Math.abs(d) > 0.01) ror = true;
+            }
+            return ror;
+        }
+        function frame(ts) {
+            rafId = 0;
+            var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+            lastTs = ts;
+            dt = Math.min(dt, 0.04);
+            var ror = step(dt);
+            render();
+            if ((ror || drag) && visible && !document.hidden) {
+                running = true;
+                rafId = requestAnimationFrame(frame);
+            } else { running = false; lastTs = 0; }
+        }
+        function kick() {
+            if (rafId) return;
+            lastTs = 0; running = true;
+            rafId = requestAnimationFrame(frame);
+        }
+        function stallNalar() {
+            for (var i = 0; i < nalar.length; i++) {
+                var b = falt(nalar[i].x, nalar[i].y);
+                if (b[0] || b[1]) nalar[i].a = Math.atan2(b[1], b[0]);
+                nalar[i].w = 0;
+            }
+        }
+        function reset() {
+            led.x = W / 2; led.y = H / 2; led.pa = false; led.ut = true;
+            slider.value = '10'; jordChk.checked = true; linjerChk.checked = false;
+            drag = null;
+            stallNalar();
+            syncText();
+            render();
+        }
+
+        function logicalPos(e) {
+            var r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+        }
+        function begransa() {
+            led.x = Math.max(RLED + 4, Math.min(W - RLED - 4, led.x));
+            led.y = Math.max(RLED + 4, Math.min(H - RLED - 4, led.y));
+        }
+        canvas.addEventListener('pointerdown', function (e) {
+            if (e.button && e.button !== 0) return;
+            var p = logicalPos(e);
+            if (Math.hypot(p.x - led.x, p.y - led.y) > RLED + 10) return;
+            drag = { dx: p.x - led.x, dy: p.y - led.y, ptr: e.pointerId };
+            e.preventDefault();
+            canvas.style.cursor = 'grabbing';
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            kick();
+        });
+        canvas.addEventListener('pointermove', function (e) {
+            var p = logicalPos(e);
+            if (!drag) {
+                canvas.style.cursor = Math.hypot(p.x - led.x, p.y - led.y) <= RLED + 10 ? 'grab' : 'default';
+                return;
+            }
+            if (e.pointerId !== drag.ptr) return;
+            led.x = p.x - drag.dx; led.y = p.y - drag.dy;
+            begransa();
+            kick();
+        });
+        function endDrag(e) {
+            if (!drag || e.pointerId !== drag.ptr) return;
+            drag = null;
+            canvas.style.cursor = 'default';
+            kick();
+        }
+        canvas.addEventListener('pointerup', endDrag);
+        canvas.addEventListener('pointercancel', endDrag);
+
+        stromBtn.addEventListener('click', function () { led.pa = !led.pa; syncText(); kick(); });
+        bytBtn.addEventListener('click', function () { led.ut = !led.ut; if (!led.pa) led.pa = true; syncText(); kick(); });
+        omBtn.addEventListener('click', function () { reset(); });
+        slider.addEventListener('input', function () { syncText(); kick(); });
+        linjerChk.addEventListener('change', function () { render(); });
+        jordChk.addEventListener('change', function () { syncText(); kick(); });
+
+        function isFs() {
+            return document.fullscreenElement === card || document.webkitFullscreenElement === card;
+        }
+        fsBtn.addEventListener('click', function () {
+            if (!isFs()) (card.requestFullscreen || card.webkitRequestFullscreen).call(card);
+            else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        });
+        function onFsChange() {
+            var fs = isFs();
+            fsBtn.innerHTML = fs ? ICON_COMPRESS : ICON_EXPAND;
+            fsBtn.title = fs ? 'Lämna fullskärm' : 'Fullskärm';
+            if (valjStorlek()) { begransa(); stallNalar(); }
+            resizeCanvas();
+            render();
+        }
+        document.addEventListener('fullscreenchange', onFsChange);
+        document.addEventListener('webkitfullscreenchange', onFsChange);
+        window.addEventListener('resize', function () {
+            if (valjStorlek()) { led.x = W / 2; led.y = H / 2; stallNalar(); }
+            resizeCanvas();
+            if (!running) render();
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!running) render(); });
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting;
+                if (visible) kick();
+            }, { threshold: 0.05 });
+            io.observe(card);
+        }
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+
+        // Test-handtag för skärmdumpsskript.
+        card._led = led;
+        card._satt = function (pa, ut) { led.pa = pa; led.ut = ut; stallNalar(); syncText(); render(); };
         reset();
     }
 
@@ -19328,7 +19747,7 @@
                   dubbelkon: buildDubbelkon,
                   linjal: buildLinjal, linjaltrio: buildLinjaltrio,
                   fodelsedag: buildFodelsedag, talmangder: buildTalmangder,
-                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta,
+                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, ledarfalt: buildLedarfalt,
                   galton: buildGalton, kalkylblad: buildKalkylblad,
                   lodlinje: buildLodlinje,
                   vinkelrata: buildVinkelrata, pennprovet: buildPennprovet,

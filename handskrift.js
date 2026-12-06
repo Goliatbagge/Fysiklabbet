@@ -31897,10 +31897,11 @@
 
     y = fy + 110;
     T.tanke(T.bubble(120, fy + 58, bw, [
-      [['Samma formel som i a) — bara']],
+      [['Samma formel som i a), bara']],
       [['ström och avstånd ändras.']],
       [['Tumregeln: med tummen in i']],
-      [['planet pekar fältet NO vid Q.']]
+      [['planet pekar fältet snett uppåt']],
+      [['höger vid Q.']]
     ]));
     T.str('b) Magnetfält kring rak ledare', padL, y, null, 0.62);
     T.pause(300);
@@ -31939,7 +31940,7 @@
       [['storleksordning som i a).']],
       [['Rimligt!']]
     ]));
-    T.underline(T.str('Svar: 22 µT åt nordost', padL, y), y);
+    T.underline(T.str('Svar: 22 µT snett uppåt höger', padL, y), y);
     T.stepEnd();
 
     /* ---- c) punkten R mellan två ledare ---- */
@@ -31997,11 +31998,12 @@
     y += adv + 2.2 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Nu adderar jag de två']],
-      [['fältstyrkorna. Båda skrivs i']],
-      [['mikrotesla först, så blir']],
-      [['additionen enkel.']]
+      [['fältstyrkorna, utan att']],
+      [['avrunda dem först.']]
     ]));
-    xIns = T.str('B=22,1+7,3=29,4 µT', padL, y);
+    T.str('B=2,206...·10^−^5+7,272...·10^−^6', padL, y);
+    y += adv + 0.9 * F;
+    xIns = T.str('=2,933...·10^−^5 T', padL, y);
     T.stepEnd();
 
     T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
@@ -32022,6 +32024,391 @@
       [['tredjedel. Rimligt!']]
     ]));
     T.underline(T.str('Svar: 29 µT uppåt', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: fält som motverkar varandra (fy2-3.2 Ex 2) ---
+   * Två ledare 6,0 cm isär, båda med strömmen ut ur papperet: 4,0 A till
+   * vänster, 2,0 A till höger. a) I mittpunkten M är fälten motriktade:
+   * 2,666...·10⁻⁵ − 1,333...·10⁻⁵ = 1,333...·10⁻⁵ T ≈ 13 µT uppåt.
+   * b) Fälten tar ut varandra där 4,0/x = 2,0/(6,0 − x), som ger
+   * x = 4,0 cm från den vänstra ledaren. Ekvationen löses i båda
+   * redovisningslägena (cfg.vagg). Siffrorna är identiska med
+   * textlösningen i fy2-3.2.md. */
+  function layoutFaltmotverkan(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var K = mkKap2Avancerad(T, F);
+    var vagg = !!cfg.vagg;
+    var ekvOp = mkEkvOp(T, vagg), multIn = mkMultIn(T);
+    var adv = 1.7 * F, y, xx, klam;
+    var xv = 110, xh = 350, xm = 230, fy = 150;
+
+    /* uppgiftens figur är given: den står färdig från början */
+    forritad(T, function () {
+      T.symUt(xv, fy, 12);
+      T.symUt(xh, fy, 12);
+      T.dot(xm, fy);
+      T.str('M', xm - 34, fy - 12, null, 0.62);
+    });
+
+    T.tanke(T.figurBubble(292, [
+      [['Skriver in strömmarna. M ligger']],
+      [['mitt emellan, 3,0 cm från båda.']]
+    ], 250));
+    T.lbl('I=4,0 A', xv - 34, fy - 28, BLUE);
+    T.pause(150);
+    T.lbl('I=2,0 A', xh - 34, fy - 28, BLUE);
+    T.pause(150);
+    T.lbl('d=3,0 cm', 126, fy + 54, BLUE);
+    T.lbl('d=3,0 cm', 246, fy + 54, BLUE);
+    T.stepEnd();
+
+    T.tanke(T.figurBubble(292, [
+      [['Tumregeln på var ledare för sig:']],
+      [['den vänstra ger fältet UPPÅT vid M,']],
+      [['den högra NEDÅT. Halva strömmen']],
+      [['ger ett hälften så starkt fält.']]
+    ], 250));
+    T.arrow([xm, fy - 6], [xm, fy - 52], BLUE);
+    T.lbl('B_v', xm + 10, fy - 30, BLUE);
+    T.pause(200);
+    T.arrow([xm, fy + 6], [xm, fy + 29], BLUE);
+    T.lbl('B_h', xm + 10, fy + 26, BLUE);
+    T.stepEnd();
+
+    /* ---- a) ---- */
+    y = 330;
+    K.sist(260);
+    K.tk([
+      [['Fälten är motriktade. Då dras']],
+      [['den svagare fältstyrkan från']],
+      [['den starkare.']]
+    ]);
+    T.str('a) Fälten i M motverkar varandra', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.35 * F;
+    T.fracH('I', 'd', T.str('B=k·', padL, y), y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.9 * F;
+    K.tk([
+      [['Jag räknar ut de två fältstyrkorna']],
+      [['på var sin rad i klammern.']]
+    ]);
+    klam = valueBracket(acts, [
+      ['B_v=k·', { frac: ['I_v', 'd'] }, '=2·10^−^7·',
+       { frac: ['4,0 A', '0,030 m'] }, '=2,666...·10^−^5 T'],
+      ['B_h=k·', { frac: ['I_h', 'd'] }, '=2·10^−^7·',
+       { frac: ['2,0 A', '0,030 m'] }, '=1,333...·10^−^5 T']
+    ], padL, y, T.s, F, { rs: 0.7 });
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 2.2 * F;
+    K.sist(y - adv);
+    K.tk([
+      [['Fältet från den högra ledaren']],
+      [['pekar åt motsatt håll, så']],
+      [['jag subtraherar. Inga avrundade']],
+      [['mellanled.']]
+    ], 400);
+    T.str('B=B_v−B_h', padL, y);
+    y += adv + 0.9 * F;
+    T.str('=2,666...·10^−^5−1,333...·10^−^5', padL, y);
+    y += adv + 0.9 * F;
+    var xIns = T.str('=1,333...·10^−^5 T', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    K.tk([
+      [['Först nu avrundar jag, till två']],
+      [['värdesiffror, och skriver det']],
+      [['i mikrotesla.']]
+    ]);
+    T.str('≈13 µT', xIns + 0.3 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    K.tk([
+      [['Det sammanlagda fältet pekar som']],
+      [['det starkaste, alltså uppåt.']]
+    ]);
+    y = K.svar('Svar: 13 µT uppåt', y);
+    T.stepEnd();
+    K.sist(y);
+
+    /* ---- b) ---- */
+    y += 3.0 * F;
+    var sy = y + 40;
+    K.tk([
+      [['b) Mellan ledarna är fälten alltid']],
+      [['motriktade. Jag ritar punkten P där']],
+      [['de tar ut varandra och kallar']],
+      [['avståndet till vänster ', 0], ['x', 1], ['.', 0]]
+    ]);
+    T.str('b) Var tar fälten ut varandra?', padL, y, null, 0.62);
+    T.pause(300);
+    T.symUt(xv, sy, 10);
+    T.symUt(xh, sy, 10);
+    T.pause(150);
+    T.dot(250, sy);
+    T.lbl('P', 244, sy - 16, BLUE);
+    T.pause(150);
+    T.dblArrow([xv, sy + 26], [250, sy + 26], BLUE);
+    T.lbl('x', 176, sy + 50, BLUE);
+    T.dblArrow([250, sy + 26], [xh, sy + 26], BLUE);
+    T.lbl('6,0−x', 278, sy + 50, BLUE);
+    T.stepEnd();
+    K.sist(sy + 50);
+
+    y = sy + 50 + 3.4 * F;
+    K.tk([
+      [['k', 1], [' är samma för båda ledarna.', 0]],
+      [['Fälten är lika starka där kvoten']],
+      [['I', 1], ['/', 0], ['d', 1], [' är lika stor. Avstånden får', 0]],
+      [['stå i cm, de jämförs bara.']]
+    ]);
+    T.str('B_v=B_h ger', padL, y, null, 0.62);
+    T.pause(250);
+    y += 2.6 * F;
+    var x0 = padL;
+    xx = T.fracH('4,0', 'x', x0, y);
+    xx = T.str('=', xx, y);
+    var xRad = T.fracH('2,0', '6,0−x', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+    /* en gemensam vägg för stegen, efter den bredaste raden */
+    var xVagg = Math.max(xRad, x0 + T.adv('4,0·(6,0−x)=2,0·x')) + 0.6 * F;
+
+    K.tk([
+      [['Jag multiplicerar båda led med']],
+      [['båda nämnarna, ', 0], ['x', 1], ['·(6,0 − ', 0], ['x', 1], [').', 0]]
+    ]);
+    y = ekvOp(y, '·x(6,0−x)', xVagg, function (yb) {
+      var x = T.fracH('4,0', 'x', x0, yb);
+      x = T.str('·x(6,0−x)', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('2,0', '6,0−x', x, yb);
+      T.str('·x(6,0−x)', x, yb, BLUE);
+    }, { dy: 3.0, dyRes: 2.9, dyVagg: 2.6, vopt: { h0: 1.25, h1: 1.15 } });
+    var yParen = y;
+    T.str('4,0·(6,0−x)=2,0·x', x0, y);
+    T.stepEnd();
+    K.sist(y);
+
+    y += 3.1 * F;
+    K.tk([
+      [['Jag multiplicerar in 4,0 i']],
+      [['parentesen.']]
+    ]);
+    var f0 = x0, f1 = x0 + T.adv('4,0');
+    var a0 = x0 + T.adv('4,0·('), a1 = a0 + T.adv('6,0');
+    var b0 = x0 + T.adv('4,0·(6,0−'), b1 = b0 + T.adv('x');
+    xx = multIn(x0, y, yParen - 0.95 * F, [
+      { fran: [f0, f1], till: [a0, a1], skriv: '24', hojd: 24, under: true },
+      { fran: [f0, f1], till: [b0, b1], skriv: '−4,0x', hojd: 30, dx: 6, under: true }
+    ]);
+    T.str('=2,0x', xx, y);
+    T.stepEnd();
+    K.sist(y);
+
+    K.tk([
+      [['Jag samlar ', 0], ['x', 1], [' i högra ledet och', 0]],
+      [['adderar 4,0', 0], ['x', 1], [' till båda led.', 0]]
+    ]);
+    y = ekvOp(y, '+4,0x', xVagg, '24−4,0x=2,0x', { x0: x0 });
+    T.str('24=6,0x', x0, y);
+    T.stepEnd();
+    K.sist(y);
+
+    K.tk([
+      [['Jag dividerar båda led med 6,0.']]
+    ]);
+    y = ekvOp(y, '/6,0', xVagg, function (yb) {
+      var x = K.fracBla('24', '6,0', x0, yb);
+      x = T.str('=', x + 0.10 * F, yb);
+      K.fracBla('6,0x', '6,0', x, yb);
+    }, { dy: 3.0, dyRes: 2.9, dyVagg: 2.4 });
+    T.str('x=4,0 cm', x0, y);
+    T.stepEnd();
+    K.sist(y);
+
+    y += adv + 1.2 * F;
+    K.tk([
+      [['P ligger närmare den svagare']],
+      [['ledaren. Rimligt: där måste man']],
+      [['vara närmare för att få lika']],
+      [['starkt fält.']]
+    ], 120);
+    y = K.svar('Svar: 4,0 cm från den vänstra ledaren', y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL,
+             ekvval: 1 };
+  }
+
+  /* ---------------- scen: Ørsteds försök med siffror (fy2-3.2 Ex 3) ----
+   * Ledare 3,0 cm ovanför en kompass, längs nålen, strömmen 2,0 A mot
+   * norr. Jordfältets vågräta del 15 µT. a) Sett söderifrån går strömmen
+   * in i papperet, fältet går medurs och pekar mot väster under ledaren.
+   * b) B_ledare = 2·10⁻⁷ · 2,0/0,030 = 1,333...·10⁻⁵ T = 13,33... µT,
+   * tan α = 13,33.../15 = 0,888..., α = 41,63...° ≈ 42°. Siffrorna är
+   * identiska med textlösningen i fy2-3.2.md. */
+  function layoutOrstedvinkel(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var K = mkKap2Avancerad(T, F);
+    var adv = 1.7 * F, y, xx, klam;
+    var wx = 200, wy = 92, by = 204;
+
+    /* ---- a) sett söderifrån, längs ledaren ---- */
+    T.tanke(T.figurBubble(292, [
+      [['Ritar uppställningen sedd']],
+      [['söderifrån. Strömmen går mot']],
+      [['norr, alltså in i papperet.']]
+    ], 250));
+    T.line([90, by], [310, by]);
+    T.hatch([310, by], [98, by], 10);
+    T.rect(wx - 40, by - 12, wx + 40, by);
+    T.pause(150);
+    T.symIn(wx, wy, 12);
+    T.lbl('V', 66, by - 4, BLUE);
+    T.lbl('Ö', 322, by - 4, BLUE);
+    T.stepEnd();
+
+    T.tanke(T.figurBubble(292, [
+      [['Ström in i papperet ger ett']],
+      [['medurs fält. Under ledaren, vid']],
+      [['kompassen, pekar det åt vänster:']],
+      [['mot väster.']]
+    ], 250));
+    T.circle(wx, wy, 46, BLUE);
+    T.arrow([wx + 10, wy + 46], [wx - 14, wy + 46], BLUE);
+    T.pause(200);
+    T.arrow([wx + 26, by - 26], [wx - 26, by - 26], BLUE);
+    T.lbl('B_l_e_d_a_r_e', wx - 112, by - 34, BLUE);
+    T.stepEnd();
+
+    y = 300;
+    K.sist(250);
+    K.tk([
+      [['Nålens nordända vrids mot det']],
+      [['sammanlagda fältet, alltså åt']],
+      [['väster från norr.']]
+    ]);
+    y = K.svar('Svar: Mot väster', y);
+    T.stepEnd();
+    K.sist(y);
+
+    /* ---- b) ---- */
+    y += 3.0 * F;
+    K.tk([
+      [['Först ledarens fält vid']],
+      [['kompassen, 3,0 cm från ledaren.']]
+    ]);
+    T.str('b) Ledarens fält vid kompassen', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.35 * F;
+    T.fracH('I', 'd', T.str('B_l_e_d_a_r_e=k·', padL, y), y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Konstanten och strömmen, och']],
+      [['avståndet görs om till meter.']]
+    ]);
+    klam = valueBracket(acts, [
+      'k=2·10^−^7 T·m/A', 'I=2,0 A', 'd=3,0 cm=0,030 m'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]);
+    T.fracH('2,0', '0,030', T.str('B_l_e_d_a_r_e=2·10^−^7·', padL, y), y);
+    y += 2.6 * F;
+    T.str('=1,333...·10^−^5 T=13,33... µT', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    /* vektortriangeln: B_jord uppåt, B_ledare åt vänster från spetsen */
+    var u = 7.2;                              /* px per µT */
+    var ox = 330, oy = y + 160;
+    var topY = oy - 15 * u, endX = ox - 13.333 * u;
+    K.tk([
+      [['Jordens fält pekar mot norr och']],
+      [['ledarens mot väster. Jag lägger']],
+      [['dem efter varandra. Nålen pekar']],
+      [['längs summan ', 0], ['B', 1], ['.', 0]]
+    ]);
+    T.arrow([ox, oy], [ox, topY], BLUE);
+    T.lbl('B_j_o_r_d=15 µT', ox + 10, (oy + topY) / 2 + 6, BLUE);
+    T.pause(200);
+    T.arrow([ox, topY], [endX, topY], BLUE);
+    T.lbl('B_l_e_d_a_r_e', endX + 14, topY - 12, BLUE);
+    T.pause(200);
+    T.dashArrow([ox, oy], [endX, topY], BLUE);
+    T.lbl('B', ox - 72, oy - 40, BLUE);
+    T.pause(200);
+    (function () {                             /* vinkelbågen α vid origo */
+      var ra = 34, a0 = -Math.PI / 2, a1 = Math.atan2(topY - oy, endX - ox);
+      var pts = [];
+      for (var i = 0; i <= 16; i++) {
+        var a = a0 + (a1 - a0) * i / 16;
+        pts.push([ox + ra * Math.cos(a), oy + ra * Math.sin(a)]);
+      }
+      acts.push({ kind: 'stroke', pts: pts, color: BLUE });
+      var am = (a0 + a1) / 2;
+      T.lbl('α', ox + 48 * Math.cos(am) - 5, oy + 48 * Math.sin(am) + 6, BLUE);
+    })();
+    T.stepEnd();
+    K.sist(oy);
+
+    y = oy + 2.4 * F + 1.0 * F;
+    K.tk([
+      [['Ledarens fält är motstående katet']],
+      [['och jordens närliggande till ', 0], ['α', 1], ['.', 0]]
+    ]);
+    xx = T.str('tan α=', padL, y);
+    xx = T.fracH('B_l_e_d_a_r_e', 'B_j_o_r_d', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('13,33...', '15', xx, y);
+    T.str('=0,888...', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.9 * F;
+    K.tk([
+      [['Vinkeln får jag med arctan på']],
+      [['räknaren.']]
+    ]);
+    xIns = T.str('α=arctan 0,888...=41,63...°', padL, y);
+    T.stepEnd();
+    K.sist(y);
+
+    K.tk([
+      [['Först nu avrundar jag, till två']],
+      [['värdesiffror.']]
+    ]);
+    var xIns;
+    T.str('≈42°', xIns + 0.2 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    K.tk([
+      [['Ledarens fält är nästan lika']],
+      [['starkt som jordens, så vinkeln']],
+      [['blir nästan 45°. Rimligt!']]
+    ], 120);
+    y = K.svar('Svar: 42° mot väster', y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -69069,6 +69456,8 @@
                    hogtalare: layoutHogtalare,
                    /* Fysik 2 kapitel 3 — Elektromagnetism */
                    faltpunkter: layoutFaltpunkter,
+                   faltmotverkan: layoutFaltmotverkan,
+                   orstedvinkel: layoutOrstedvinkel,
                    spolfalt: layoutSpolfalt,
                    kraftelektron: layoutKraftelektron,
                    hogerhand: layoutHogerhand,

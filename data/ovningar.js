@@ -249261,6 +249261,2686 @@ Störningen motverkar alltså sig själv: ökad fusion leder till förändringar
     ],
     // Matematik nivå 1a — kapitel 4 (etapp 3). Tillämpningarna har
     // programvarianter (se .claude/ma1a/PLAN.md), genererade ur en tabell.
+    'ma1a-1.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket värde har siffran 4 i talet 12,348?`,
+            choices: [
+                `4`,
+                `0,4`,
+                `0,04`,
+                `0,004`,
+            ],
+            correct: 2,
+            solution: `Siffran 4 står på den andra platsen efter decimaltecknet, hundradelsplatsen. Den är värd 4 hundradelar:
+
+$$ \\dfrac{4}{100} = 0{,}04 $$
+
+**Svar:** 0,04`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv talet sju tiondelar i decimalform.`,
+            answer: { value: 0.7, unit: '' },
+            solution: `Tiondelarna står på första platsen efter decimaltecknet:
+
+$$ \\dfrac{7}{10} = 0{,}7 $$
+
+**Svar:** 0,7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket av talen är störst?`,
+            choices: [
+                `0,09`,
+                `0,7`,
+                `0,65`,
+                `0,099`,
+            ],
+            correct: 1,
+            solution: `Jämför tiondelarna först. 0,7 har 7 tiondelar, 0,65 har 6 tiondelar och de andra två har 0 tiondelar.
+
+**Svar:** 0,7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $3{,}6 \\cdot 10$.`,
+            answer: { value: 36, unit: '' },
+            solution: `Gånger 10 flyttar decimaltecknet ett steg åt höger:
+
+$$ 3{,}6 \\cdot 10 = 36 $$
+
+**Svar:** 36`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv $\\dfrac{45}{100}$ i decimalform.`,
+            answer: { value: 0.45, unit: '' },
+            solution: `Delat med 100 flyttar decimaltecknet två steg åt vänster:
+
+$$ \\dfrac{45}{100} = 0{,}45 $$
+
+**Svar:** 0,45`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $4{,}25 + 1{,}8$.`,
+            answer: { value: 6.05, unit: '' },
+            solution: `Ge talen lika många decimaler, så att hundradelar adderas till hundradelar och tiondelar till tiondelar:
+
+$$ 4{,}25 + 1{,}80 = 6{,}05 $$
+
+**Svar:** 6,05`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett kaffefilter kostar 0,32 kr. Vad kostar 100 kaffefilter?`,
+            answer: { value: 32, unit: 'kr' },
+            solution: `Gånger 100 flyttar decimaltecknet två steg åt höger:
+
+$$ 100 \\cdot 0{,}32\\ \\mathrm{kr} = 32\\ \\mathrm{kr} $$
+
+**Svar:** 32 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En pappersmugg kostar 0,45 kr. Vad kostar 1 000 pappersmuggar?`,
+                    answer: { value: 450, unit: 'kr' },
+                    solution: `Gånger 1 000 flyttar decimaltecknet tre steg åt höger:
+
+$$ 1\\,000 \\cdot 0{,}45\\ \\mathrm{kr} = 450\\ \\mathrm{kr} $$
+
+**Svar:** 450 kr`,
+                },
+                bygg: {
+                    question: `En träskruv kostar 0,38 kr. Vad kostar 1 000 träskruvar?`,
+                    answer: { value: 380, unit: 'kr' },
+                    solution: `Gånger 1 000 flyttar decimaltecknet tre steg åt höger:
+
+$$ 1\\,000 \\cdot 0{,}38\\ \\mathrm{kr} = 380\\ \\mathrm{kr} $$
+
+**Svar:** 380 kr`,
+                },
+                el: {
+                    question: `En kopplingsklämma kostar 2,45 kr. Vad kostar 100 kopplingsklämmor?`,
+                    answer: { value: 245, unit: 'kr' },
+                    solution: `Gånger 100 flyttar decimaltecknet två steg åt höger:
+
+$$ 100 \\cdot 2{,}45\\ \\mathrm{kr} = 245\\ \\mathrm{kr} $$
+
+**Svar:** 245 kr`,
+                },
+                fordon: {
+                    question: `En bladsäkring kostar 1,29 kr. Vad kostar 100 bladsäkringar?`,
+                    answer: { value: 129, unit: 'kr' },
+                    solution: `Gånger 100 flyttar decimaltecknet två steg åt höger:
+
+$$ 100 \\cdot 1{,}29\\ \\mathrm{kr} = 129\\ \\mathrm{kr} $$
+
+**Svar:** 129 kr`,
+                },
+                frisor: {
+                    question: `En hårnål kostar 0,24 kr. Vad kostar 1 000 hårnålar?`,
+                    answer: { value: 240, unit: 'kr' },
+                    solution: `Gånger 1 000 flyttar decimaltecknet tre steg åt höger:
+
+$$ 1\\,000 \\cdot 0{,}24\\ \\mathrm{kr} = 240\\ \\mathrm{kr} $$
+
+**Svar:** 240 kr`,
+                },
+                handel: {
+                    question: `En papperskasse kostar 1,35 kr. Vad kostar 1 000 papperskassar?`,
+                    answer: { value: 1350, unit: 'kr' },
+                    solution: `Gånger 1 000 flyttar decimaltecknet tre steg åt höger:
+
+$$ 1\\,000 \\cdot 1{,}35\\ \\mathrm{kr} = 1\\,350\\ \\mathrm{kr} $$
+
+**Svar:** 1 350 kr`,
+                },
+                hotell: {
+                    question: `En liten schampoflaska kostar 2,95 kr. Vad kostar 100 små schampoflaskor?`,
+                    answer: { value: 295, unit: 'kr' },
+                    solution: `Gånger 100 flyttar decimaltecknet två steg åt höger:
+
+$$ 100 \\cdot 2{,}95\\ \\mathrm{kr} = 295\\ \\mathrm{kr} $$
+
+**Svar:** 295 kr`,
+                },
+                industri: {
+                    question: `En mutter kostar 0,19 kr. Vad kostar 1 000 muttrar?`,
+                    answer: { value: 190, unit: 'kr' },
+                    solution: `Gånger 1 000 flyttar decimaltecknet tre steg åt höger:
+
+$$ 1\\,000 \\cdot 0{,}19\\ \\mathrm{kr} = 190\\ \\mathrm{kr} $$
+
+**Svar:** 190 kr`,
+                },
+                natur: {
+                    question: `En granplanta kostar 4,50 kr. Vad kostar 1 000 granplantor?`,
+                    answer: { value: 4500, unit: 'kr' },
+                    solution: `Gånger 1 000 flyttar decimaltecknet tre steg åt höger:
+
+$$ 1\\,000 \\cdot 4{,}50\\ \\mathrm{kr} = 4\\,500\\ \\mathrm{kr} $$
+
+**Svar:** 4 500 kr`,
+                },
+                restaurang: {
+                    question: `Ett ägg kostar 2,45 kr. Vad kostar 100 ägg?`,
+                    answer: { value: 245, unit: 'kr' },
+                    solution: `Gånger 100 flyttar decimaltecknet två steg åt höger:
+
+$$ 100 \\cdot 2{,}45\\ \\mathrm{kr} = 245\\ \\mathrm{kr} $$
+
+**Svar:** 245 kr`,
+                },
+                vvs: {
+                    question: `En slangklämma kostar 3,49 kr. Vad kostar 100 slangklämmor?`,
+                    answer: { value: 349, unit: 'kr' },
+                    solution: `Gånger 100 flyttar decimaltecknet två steg åt höger:
+
+$$ 100 \\cdot 3{,}49\\ \\mathrm{kr} = 349\\ \\mathrm{kr} $$
+
+**Svar:** 349 kr`,
+                },
+                vard: {
+                    question: `Ett par engångshandskar kostar 0,89 kr. Vad kostar 100 par engångshandskar?`,
+                    answer: { value: 89, unit: 'kr' },
+                    solution: `Gånger 100 flyttar decimaltecknet två steg åt höger:
+
+$$ 100 \\cdot 0{,}89\\ \\mathrm{kr} = 89\\ \\mathrm{kr} $$
+
+**Svar:** 89 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $7{,}5 - 2{,}75$.`,
+            answer: { value: 4.75, unit: '' },
+            solution: `Ge talen lika många decimaler:
+
+$$ 7{,}50 - 2{,}75 = 4{,}75 $$
+
+**Svar:** 4,75`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ali springer en slinga som är 3,2 km lång. Hur långt springer han om han springer slingan 6 gånger?`,
+            answer: { value: 19.2, unit: 'km' },
+            solution: `Vi räknar först utan decimaltecken:
+
+$$
+6 \\cdot 32 = 192
+$$
+
+Talet 3,2 har en decimal, så svaret ska också ha en decimal:
+
+$$
+6 \\cdot 3{,}2\\ \\mathrm{km} = 19{,}2\\ \\mathrm{km}
+$$
+
+Rimligt: 3,2 ligger mellan 3 och 4, så svaret ska ligga mellan 18 och 24. Det gör det.
+
+**Svar:** 19,2 km`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Till ett pyssel på fritids behövs 1,5 m garn per barn. Hur mycket garn behövs till 22 barn?`,
+                    answer: { value: 33, unit: 'm' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+22 \\cdot 15 = 330
+$$
+
+Talet 1,5 har en decimal, så svaret ska också ha en decimal:
+
+$$
+22 \\cdot 1{,}5\\ \\mathrm{m} = 33{,}0\\ \\mathrm{m} = 33\\ \\mathrm{m}
+$$
+
+Rimligt: 1,5 ligger mellan 1 och 2, så svaret ska ligga mellan 22 och 44. Det gör det.
+
+**Svar:** 33 m`,
+                },
+                bygg: {
+                    question: `Isak ska bygga en innervägg och behöver 15 reglar som är 2,4 m långa. Hur många meter regel behöver han?`,
+                    answer: { value: 36, unit: 'm' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+15 \\cdot 24 = 360
+$$
+
+Talet 2,4 har en decimal, så svaret ska också ha en decimal:
+
+$$
+15 \\cdot 2{,}4\\ \\mathrm{m} = 36{,}0\\ \\mathrm{m} = 36\\ \\mathrm{m}
+$$
+
+Rimligt: 2,4 ligger mellan 2 och 3, så svaret ska ligga mellan 30 och 45. Det gör det.
+
+**Svar:** 36 m`,
+                },
+                el: {
+                    question: `Hanna ska dra kabel till 13 nya uttag. Till varje uttag går det åt 3,5 m kabel. Hur mycket kabel behöver hon?`,
+                    answer: { value: 45.5, unit: 'm' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+13 \\cdot 35 = 455
+$$
+
+Talet 3,5 har en decimal, så svaret ska också ha en decimal:
+
+$$
+13 \\cdot 3{,}5\\ \\mathrm{m} = 45{,}5\\ \\mathrm{m}
+$$
+
+Rimligt: 3,5 ligger mellan 3 och 4, så svaret ska ligga mellan 39 och 52. Det gör det.
+
+**Svar:** 45,5 m`,
+                },
+                fordon: {
+                    question: `Vid ett oljebyte går det åt 4,3 liter motorolja per bil. Verkstaden byter olja på 9 likadana bilar. Hur mycket olja går åt?`,
+                    answer: { value: 38.7, unit: 'liter' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+9 \\cdot 43 = 387
+$$
+
+Talet 4,3 har en decimal, så svaret ska också ha en decimal:
+
+$$
+9 \\cdot 4{,}3\\ \\text{liter} = 38{,}7\\ \\text{liter}
+$$
+
+Rimligt: 4,3 ligger mellan 4 och 5, så svaret ska ligga mellan 36 och 45. Det gör det.
+
+**Svar:** 38,7 liter`,
+                },
+                frisor: {
+                    question: `Vid en permanentbehandling används 1,2 dl permanentvätska. Salongen gör 11 behandlingar i månaden. Hur mycket vätska går åt?`,
+                    answer: { value: 13.2, unit: 'dl' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+11 \\cdot 12 = 132
+$$
+
+Talet 1,2 har en decimal, så svaret ska också ha en decimal:
+
+$$
+11 \\cdot 1{,}2\\ \\mathrm{dl} = 13{,}2\\ \\mathrm{dl}
+$$
+
+Rimligt: 1,2 ligger mellan 1 och 2, så svaret ska ligga mellan 11 och 22. Det gör det.
+
+**Svar:** 13,2 dl`,
+                },
+                handel: {
+                    question: `En kund köper 2,5 m tyg som kostar 120 kr per meter. Vad kostar tyget?`,
+                    answer: { value: 300, unit: 'kr' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+120 \\cdot 25 = 3\\,000
+$$
+
+Talet 2,5 har en decimal, så svaret ska också ha en decimal:
+
+$$
+120\\ \\mathrm{kr} \\cdot 2{,}5 = 300{,}0\\ \\mathrm{kr} = 300\\ \\mathrm{kr}
+$$
+
+Rimligt: 2,5 ligger mellan 2 och 3, så svaret ska ligga mellan 240 och 360. Det gör det.
+
+**Svar:** 300 kr`,
+                },
+                hotell: {
+                    question: `Hotellets kök räknar med 0,3 kg mat per gäst vid frukostbuffén. Det kommer 85 gäster. Hur mycket mat behövs?`,
+                    answer: { value: 25.5, unit: 'kg' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+85 \\cdot 3 = 255
+$$
+
+Talet 0,3 har en decimal, så svaret ska också ha en decimal:
+
+$$
+85 \\cdot 0{,}3\\ \\mathrm{kg} = 25{,}5\\ \\mathrm{kg}
+$$
+
+Rimligt: 0,3 är mindre än 1, så svaret ska vara mindre än 85.
+
+**Svar:** 25,5 kg`,
+                },
+                industri: {
+                    question: `Varje detalj som kapas ur en stång är 0,35 m lång. Hur mycket stång går åt till 16 detaljer, om man bortser från sågspillet?`,
+                    answer: { value: 5.6, unit: 'm' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+16 \\cdot 35 = 560
+$$
+
+Talet 0,35 har två decimaler, så svaret ska också ha två decimaler:
+
+$$
+16 \\cdot 0{,}35\\ \\mathrm{m} = 5{,}60\\ \\mathrm{m} = 5{,}6\\ \\mathrm{m}
+$$
+
+Rimligt: 0,35 är mindre än 1, så svaret ska vara mindre än 16.
+
+**Svar:** 5,6 m`,
+                },
+                natur: {
+                    question: `Varje ko på en gård får 2,5 kg kraftfoder om dagen. Det finns 34 kor. Hur mycket kraftfoder går åt på en dag?`,
+                    answer: { value: 85, unit: 'kg' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+34 \\cdot 25 = 850
+$$
+
+Talet 2,5 har en decimal, så svaret ska också ha en decimal:
+
+$$
+34 \\cdot 2{,}5\\ \\mathrm{kg} = 85{,}0\\ \\mathrm{kg} = 85\\ \\mathrm{kg}
+$$
+
+Rimligt: 2,5 ligger mellan 2 och 3, så svaret ska ligga mellan 68 och 102. Det gör det.
+
+**Svar:** 85 kg`,
+                },
+                restaurang: {
+                    question: `En portion soppa är 3,5 dl. Köket ska laga 36 portioner. Hur mycket soppa behövs?`,
+                    answer: { value: 126, unit: 'dl' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+36 \\cdot 35 = 1\\,260
+$$
+
+Talet 3,5 har en decimal, så svaret ska också ha en decimal:
+
+$$
+36 \\cdot 3{,}5\\ \\mathrm{dl} = 126{,}0\\ \\mathrm{dl} = 126\\ \\mathrm{dl}
+$$
+
+Rimligt: 3,5 ligger mellan 3 och 4, så svaret ska ligga mellan 108 och 144. Det gör det.
+
+**Svar:** 126 dl`,
+                },
+                vvs: {
+                    question: `Det går åt 5,5 m golvvärmerör per kvadratmeter golv. Ett badrum är 9 m². Hur mycket rör behövs?`,
+                    answer: { value: 49.5, unit: 'm' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+9 \\cdot 55 = 495
+$$
+
+Talet 5,5 har en decimal, så svaret ska också ha en decimal:
+
+$$
+9 \\cdot 5{,}5\\ \\mathrm{m} = 49{,}5\\ \\mathrm{m}
+$$
+
+Rimligt: 5,5 ligger mellan 5 och 6, så svaret ska ligga mellan 45 och 54. Det gör det.
+
+**Svar:** 49,5 m`,
+                },
+                vard: {
+                    question: `En patient får 2,5 ml av ett läkemedel vid varje dostillfälle. Hur mycket läkemedel blir det på 18 dostillfällen?`,
+                    answer: { value: 45, unit: 'ml' },
+                    solution: `Vi räknar först utan decimaltecken:
+
+$$
+18 \\cdot 25 = 450
+$$
+
+Talet 2,5 har en decimal, så svaret ska också ha en decimal:
+
+$$
+18 \\cdot 2{,}5\\ \\mathrm{ml} = 45{,}0\\ \\mathrm{ml} = 45\\ \\mathrm{ml}
+$$
+
+Rimligt: 2,5 ligger mellan 2 och 3, så svaret ska ligga mellan 36 och 54. Det gör det.
+
+**Svar:** 45 ml`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket tal ligger mitt emellan 0,4 och 0,5?`,
+            choices: [
+                `0,41`,
+                `0,9`,
+                `0,45`,
+                `0,405`,
+            ],
+            correct: 2,
+            solution: `Skriv talen med två decimaler: 0,40 och 0,50. Mitt emellan 40 och 50 hundradelar ligger 45 hundradelar.
+
+**Svar:** 0,45`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $0{,}36 \\cdot 1\\,000$.`,
+            answer: { value: 360, unit: '' },
+            solution: `Gånger 1 000 flyttar decimaltecknet tre steg åt höger. Siffrorna räcker bara till två steg, så vi fyller ut med en nolla:
+
+$$ 0{,}36 \\cdot 1\\,000 = 360 $$
+
+**Svar:** 360`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur många glas med 0,2 liter kan man hälla upp ur en kanna med 1,8 liter?`,
+            answer: { value: 9, unit: 'glas' },
+            solution: `Vi delar kannans volym med glasets. Om både täljare och nämnare multipliceras med 10 ändras inte kvoten, och decimaltecknen försvinner:
+
+$$ \\dfrac{1{,}8}{0{,}2} = \\dfrac{18}{2} = 9 $$
+
+**Svar:** 9 glas`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Emil säger att 0,25 är större än 0,3, eftersom 25 är större än 3. Vad är fel i hans resonemang?`,
+            choices: [
+                `Ingenting, Emil har rätt.`,
+                `Han jämför olika platser. 0,3 är 30 hundradelar, och det är mer än 25 hundradelar.`,
+                `Tal i decimalform kan inte jämföras.`,
+                `Han borde ha räknat 0,25 + 0,3.`,
+            ],
+            correct: 1,
+            solution: `Skriv talen med lika många decimaler: $0{,}3 = 0{,}30$. Nu jämförs hundradelar med hundradelar, och 30 är större än 25.
+
+**Svar:** Han jämför olika platser. 0,3 är 30 hundradelar, och det är mer än 25 hundradelar.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv 3 kronor och 5 öre i kronor, i decimalform.`,
+            answer: { value: 3.05, unit: 'kr' },
+            solution: `En krona är 100 öre, så ett öre är en hundradel av en krona. 5 öre är 5 hundradelar, och siffran 5 ska stå på hundradelsplatsen:
+
+$$ 3\\ \\mathrm{kr} + 0{,}05\\ \\mathrm{kr} = 3{,}05\\ \\mathrm{kr} $$
+
+**Svar:** 3,05 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En förpackning med 100 kaffefilter kostar 32 kr. Vad kostar 25 kaffefilter?`,
+            answer: { value: 8, unit: 'kr' },
+            solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{32\\ \\mathrm{kr}}{100} = 0{,}32\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 25 \\cdot 0{,}32\\ \\mathrm{kr} = 8\\ \\mathrm{kr} $$
+
+25 är en fjärdedel av 100, så priset ska vara en fjärdedel av 32 kr. Det stämmer.
+
+**Svar:** 8 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola köper 1 000 pappersmuggar för 450 kr. Vad kostar 250 pappersmuggar?`,
+                    answer: { value: 112.5, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{450\\ \\mathrm{kr}}{1\\,000} = 0{,}45\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 250 \\cdot 0{,}45\\ \\mathrm{kr} = 112{,}50\\ \\mathrm{kr} $$
+
+250 är en fjärdedel av 1 000, så priset ska vara en fjärdedel av 450 kr. Det stämmer.
+
+**Svar:** 112,50 kr`,
+                },
+                bygg: {
+                    question: `Ett paket med 1 000 träskruvar kostar 380 kr. Vad kostar 250 träskruvar?`,
+                    answer: { value: 95, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{380\\ \\mathrm{kr}}{1\\,000} = 0{,}38\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 250 \\cdot 0{,}38\\ \\mathrm{kr} = 95\\ \\mathrm{kr} $$
+
+250 är en fjärdedel av 1 000, så priset ska vara en fjärdedel av 380 kr. Det stämmer.
+
+**Svar:** 95 kr`,
+                },
+                el: {
+                    question: `En låda med 100 kopplingsklämmor kostar 245 kr. Vad kostar 25 kopplingsklämmor?`,
+                    answer: { value: 61.25, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{245\\ \\mathrm{kr}}{100} = 2{,}45\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 25 \\cdot 2{,}45\\ \\mathrm{kr} = 61{,}25\\ \\mathrm{kr} $$
+
+25 är en fjärdedel av 100, så priset ska vara en fjärdedel av 245 kr. Det stämmer.
+
+**Svar:** 61,25 kr`,
+                },
+                fordon: {
+                    question: `En verkstad köper en ask med 100 bladsäkringar för 129 kr. Vad kostar 25 bladsäkringar?`,
+                    answer: { value: 32.25, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{129\\ \\mathrm{kr}}{100} = 1{,}29\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 25 \\cdot 1{,}29\\ \\mathrm{kr} = 32{,}25\\ \\mathrm{kr} $$
+
+25 är en fjärdedel av 100, så priset ska vara en fjärdedel av 129 kr. Det stämmer.
+
+**Svar:** 32,25 kr`,
+                },
+                frisor: {
+                    question: `En salong köper 1 000 hårnålar för 240 kr. Vad kostar 250 hårnålar?`,
+                    answer: { value: 60, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{240\\ \\mathrm{kr}}{1\\,000} = 0{,}24\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 250 \\cdot 0{,}24\\ \\mathrm{kr} = 60\\ \\mathrm{kr} $$
+
+250 är en fjärdedel av 1 000, så priset ska vara en fjärdedel av 240 kr. Det stämmer.
+
+**Svar:** 60 kr`,
+                },
+                handel: {
+                    question: `En butik köper in 1 000 papperskassar för 1 350 kr. Vad kostar 250 papperskassar?`,
+                    answer: { value: 337.5, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{1\\,350\\ \\mathrm{kr}}{1\\,000} = 1{,}35\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 250 \\cdot 1{,}35\\ \\mathrm{kr} = 337{,}50\\ \\mathrm{kr} $$
+
+250 är en fjärdedel av 1 000, så priset ska vara en fjärdedel av 1 350 kr. Det stämmer.
+
+**Svar:** 337,50 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell köper 100 små schampoflaskor till rummen för 295 kr. Vad kostar 25 små schampoflaskor?`,
+                    answer: { value: 73.75, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{295\\ \\mathrm{kr}}{100} = 2{,}95\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 25 \\cdot 2{,}95\\ \\mathrm{kr} = 73{,}75\\ \\mathrm{kr} $$
+
+25 är en fjärdedel av 100, så priset ska vara en fjärdedel av 295 kr. Det stämmer.
+
+**Svar:** 73,75 kr`,
+                },
+                industri: {
+                    question: `En verkstad köper 1 000 muttrar för 190 kr. Vad kostar 250 muttrar?`,
+                    answer: { value: 47.5, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{190\\ \\mathrm{kr}}{1\\,000} = 0{,}19\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 250 \\cdot 0{,}19\\ \\mathrm{kr} = 47{,}50\\ \\mathrm{kr} $$
+
+250 är en fjärdedel av 1 000, så priset ska vara en fjärdedel av 190 kr. Det stämmer.
+
+**Svar:** 47,50 kr`,
+                },
+                natur: {
+                    question: `En skogsägare köper 1 000 granplantor för 4 500 kr. Vad kostar 250 granplantor?`,
+                    answer: { value: 1125, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{4\\,500\\ \\mathrm{kr}}{1\\,000} = 4{,}50\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 250 \\cdot 4{,}50\\ \\mathrm{kr} = 1\\,125\\ \\mathrm{kr} $$
+
+250 är en fjärdedel av 1 000, så priset ska vara en fjärdedel av 4 500 kr. Det stämmer.
+
+**Svar:** 1 125 kr`,
+                },
+                restaurang: {
+                    question: `Ett restaurangkök köper en låda med 100 ägg för 245 kr. Vad kostar 25 ägg?`,
+                    answer: { value: 61.25, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{245\\ \\mathrm{kr}}{100} = 2{,}45\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 25 \\cdot 2{,}45\\ \\mathrm{kr} = 61{,}25\\ \\mathrm{kr} $$
+
+25 är en fjärdedel av 100, så priset ska vara en fjärdedel av 245 kr. Det stämmer.
+
+**Svar:** 61,25 kr`,
+                },
+                vvs: {
+                    question: `En låda med 100 slangklämmor kostar 349 kr. Vad kostar 25 slangklämmor?`,
+                    answer: { value: 87.25, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{349\\ \\mathrm{kr}}{100} = 3{,}49\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 25 \\cdot 3{,}49\\ \\mathrm{kr} = 87{,}25\\ \\mathrm{kr} $$
+
+25 är en fjärdedel av 100, så priset ska vara en fjärdedel av 349 kr. Det stämmer.
+
+**Svar:** 87,25 kr`,
+                },
+                vard: {
+                    question: `En förpackning med 100 par engångshandskar kostar 89 kr. Vad kostar 25 par engångshandskar?`,
+                    answer: { value: 22.25, unit: 'kr' },
+                    solution: `Först räknar vi ut priset för en:
+
+$$ \\dfrac{89\\ \\mathrm{kr}}{100} = 0{,}89\\ \\mathrm{kr} $$
+
+Sedan multiplicerar vi med antalet:
+
+$$ 25 \\cdot 0{,}89\\ \\mathrm{kr} = 22{,}25\\ \\mathrm{kr} $$
+
+25 är en fjärdedel av 100, så priset ska vara en fjärdedel av 89 kr. Det stämmer.
+
+**Svar:** 22,25 kr`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket tal ska multipliceras med 100 för att produkten ska bli 3,7?`,
+            answer: { value: 0.037, unit: '' },
+            solution: `Vi går baklänges och delar 3,7 med 100. Decimaltecknet flyttas två steg åt vänster:
+
+$$ \\dfrac{3{,}7}{100} = 0{,}037 $$
+
+Kontroll: $0{,}037 \\cdot 100 = 3{,}7$.
+
+**Svar:** 0,037`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I vilket av alternativen står talen i storleksordning, med det minsta först?`,
+            choices: [
+                `2,8&emsp;2,18&emsp;2,08&emsp;2,078`,
+                `2,078&emsp;2,08&emsp;2,18&emsp;2,8`,
+                `2,08&emsp;2,078&emsp;2,18&emsp;2,8`,
+                `2,18&emsp;2,078&emsp;2,08&emsp;2,8`,
+            ],
+            correct: 1,
+            solution: `Ge talen tre decimaler: 2,800, 2,180, 2,080 och 2,078. Alla har heltalsdelen 2, så vi jämför tusendelarna: 78 < 80 < 180 < 800.
+
+**Svar:** 2,078&emsp;2,08&emsp;2,18&emsp;2,8`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $0{,}4 \\cdot 0{,}3$.`,
+            answer: { value: 0.12, unit: '' },
+            solution: `Utan decimaltecken blir det $4 \\cdot 3 = 12$. Faktorerna har en decimal var, alltså två decimaler tillsammans, så svaret ska ha två decimaler:
+
+$$ 0{,}4 \\cdot 0{,}3 = 0{,}12 $$
+
+Rimligt: fyra tiondelar av tre tiondelar ska vara mindre än tre tiondelar.
+
+**Svar:** 0,12`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{4{,}5}{0{,}15}$.`,
+            answer: { value: 30, unit: '' },
+            solution: `Kvoten ändras inte om täljare och nämnare multipliceras med samma tal. Med 100 försvinner decimaltecknen:
+
+$$ \\dfrac{4{,}5}{0{,}15} = \\dfrac{450}{15} = 30 $$
+
+**Svar:** 30`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Lea köper 1,25 kg ost som kostar 149 kr/kg och 0,6 kg skinka som kostar 219 kr/kg. Hur mycket betalar hon?`,
+            answer: { value: 317.65, unit: 'kr' },
+            solution: `Osten kostar
+
+$$ 1{,}25 \\cdot 149\\ \\mathrm{kr} = 186{,}25\\ \\mathrm{kr} $$
+
+och skinkan
+
+$$ 0{,}6 \\cdot 219\\ \\mathrm{kr} = 131{,}40\\ \\mathrm{kr} $$
+
+Tillsammans:
+
+$$ 186{,}25\\ \\mathrm{kr} + 131{,}40\\ \\mathrm{kr} = 317{,}65\\ \\mathrm{kr} $$
+
+**Svar:** 317,65 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Talet 5,07 multipliceras med 1 000, och sedan delas produkten med 10. Vilket tal blir det?`,
+            choices: [
+                `50,7`,
+                `5 070`,
+                `507`,
+                `0,507`,
+            ],
+            correct: 2,
+            solution: `Gånger 1 000 flyttar decimaltecknet tre steg åt höger och delat med 10 ett steg åt vänster. Sammanlagt flyttas det två steg åt höger:
+
+$$ 5{,}07 \\cdot 1\\,000 = 5\\,070 \\qquad \\dfrac{5\\,070}{10} = 507 $$
+
+**Svar:** 507`,
+        },
+    ],
+    'ma1a-1.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket av talen är minst?`,
+            choices: [
+                `−2`,
+                `0`,
+                `−7`,
+                `3`,
+            ],
+            correct: 2,
+            solution: `Det tal som står längst åt vänster på tallinjen är minst. −7 står längre åt vänster än −2.
+
+**Svar:** −7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $-3 + 8$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Från −3 går vi 8 steg åt höger på tallinjen:
+
+$$ -3 + 8 = 5 $$
+
+**Svar:** 5`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $2 - 9$.`,
+            answer: { value: -7, unit: '' },
+            solution: `Från 2 går vi 9 steg åt vänster: 2 steg till 0 och 7 steg till.
+
+$$ 2 - 9 = -7 $$
+
+**Svar:** −7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Det är −4 °C på morgonen. Under dagen stiger temperaturen med 6 grader. Hur varmt är det då?`,
+            answer: { value: 2, unit: '°C' },
+            solution: `$$ -4 + 6 = 2 $$
+
+**Svar:** 2 °C`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $(-5) \\cdot 4$.`,
+            answer: { value: -20, unit: '' },
+            solution: `Olika tecken ger ett negativt svar:
+
+$$ (-5) \\cdot 4 = -20 $$
+
+**Svar:** −20`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $6 + 2 \\cdot 5$.`,
+            answer: { value: 16, unit: '' },
+            solution: `Multiplikation före addition:
+
+$$ 6 + 2 \\cdot 5 = 6 + 10 = 16 $$
+
+**Svar:** 16`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad ska räknas först i uttrycket $10 - \\dfrac{6}{2}$?`,
+            choices: [
+                `Subtraktionen $10 - 6$`,
+                `Divisionen $\\dfrac{6}{2}$`,
+                `Det spelar ingen roll`,
+                `Man räknar alltid från vänster`,
+            ],
+            correct: 1,
+            solution: `Division räknas före subtraktion:
+
+$$ 10 - \\dfrac{6}{2} = 10 - 3 = 7 $$
+
+**Svar:** Divisionen $\\dfrac{6}{2}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $-3 - (-8)$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Att subtrahera ett negativt tal är detsamma som att addera:
+
+$$ -3 - (-8) = -3 + 8 = 5 $$
+
+**Svar:** 5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{-36}{4}$.`,
+            answer: { value: -9, unit: '' },
+            solution: `Olika tecken ger ett negativt svar:
+
+$$ \\dfrac{-36}{4} = -9 $$
+
+**Svar:** −9`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I Kiruna var det −18 °C och i Malmö 3 °C samma morgon. Hur många grader varmare var det i Malmö?`,
+            answer: { value: 21, unit: 'grader' },
+            solution: `Skillnaden är det största talet minus det minsta:
+
+$$ 3 - (-18) = 3 + 18 = 21 $$
+
+**Svar:** 21 grader`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $(2 + 3)^2 - 4 \\cdot 5$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Parentesen först, sedan potensen, sedan multiplikationen och sist subtraktionen:
+
+$$ (2 + 3)^2 - 4 \\cdot 5 = 5^2 - 4 \\cdot 5 = 25 - 20 = 5 $$
+
+**Svar:** 5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Selma har −350 kr på sitt konto. Hon sätter in 1 200 kr och betalar sedan en räkning på 600 kr. Hur mycket har hon på kontot efter det?`,
+            answer: { value: 250, unit: 'kr' },
+            solution: `$$ -350 + 1\\,200 - 600 = 850 - 600 = 250 $$
+
+**Svar:** 250 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{12 + 8}{2 \\cdot 5}$.`,
+            answer: { value: 2, unit: '' },
+            solution: `Bråkstrecket fungerar som parenteser runt täljaren och nämnaren. Vi räknar dem först:
+
+$$ \\dfrac{12 + 8}{2 \\cdot 5} = \\dfrac{20}{10} = 2 $$
+
+**Svar:** 2`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket uttryck har värdet −6?`,
+            choices: [
+                `$(-2) \\cdot (-3)$`,
+                `$-2 - 3$`,
+                `$(-2) \\cdot 3$`,
+                `$-2 + 3$`,
+            ],
+            correct: 2,
+            solution: `Olika tecken ger ett negativt svar: $(-2) \\cdot 3 = -6$. De andra har värdena 6, −5 och 1.
+
+**Svar:** $(-2) \\cdot 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $-2 \\cdot (3 - 7) + 10$.`,
+            answer: { value: 18, unit: '' },
+            solution: `Parentesen först, sedan multiplikationen och sist additionen:
+
+$$ -2 \\cdot (3 - 7) + 10 = -2 \\cdot (-4) + 10 = 8 + 10 = 18 $$
+
+**Svar:** 18`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $-3^2$ och jämför med $(-3)^2$. Vad är skillnaden mellan värdena?`,
+            answer: { value: 18, unit: '' },
+            solution: `I $-3^2$ gäller potensen bara trean, och minustecknet kommer efteråt: $-3^2 = -9$. I $(-3)^2$ är det hela parentesen som upphöjs: $(-3) \\cdot (-3) = 9$.
+
+Skillnaden är
+
+$$ 9 - (-9) = 18 $$
+
+**Svar:** 18`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Var ska en parentes sättas för att $2 + 4 \\cdot 5 - 1$ ska få värdet 29?`,
+            choices: [
+                `$(2 + 4) \\cdot 5 - 1$`,
+                `$2 + 4 \\cdot (5 - 1)$`,
+                `$(2 + 4) \\cdot (5 - 1)$`,
+                `$2 + (4 \\cdot 5) - 1$`,
+            ],
+            correct: 0,
+            solution: `Vi prövar: $(2 + 4) \\cdot 5 - 1 = 30 - 1 = 29$. De andra alternativen ger 18, 24 och 21.
+
+**Svar:** $(2 + 4) \\cdot 5 - 1$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Medeltemperaturen under fem dagar i januari var −2,4 °C, −5,1 °C, 0,8 °C, −1,6 °C och −3,7 °C. Beräkna medelvärdet av de fem temperaturerna.`,
+            answer: { value: -2.4, unit: '°C' },
+            solution: `Medelvärdet är summan delat med antalet:
+
+$$ \\dfrac{-2{,}4 - 5{,}1 + 0{,}8 - 1{,}6 - 3{,}7}{5} = \\dfrac{-12}{5} = -2{,}4 $$
+
+**Svar:** −2,4 °C`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En frys håller −18 °C. Efter ett strömavbrott har temperaturen stigit med 3 grader per timme i 4 timmar. Vilken temperatur har frysen då?`,
+            answer: { value: -6, unit: '°C' },
+            solution: `Temperaturen har stigit med
+
+$$ 4 \\cdot 3 = 12 \\text{ grader} $$
+
+Den nya temperaturen är
+
+$$ -18 + 12 = -6 $$
+
+**Svar:** −6 °C`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{5 - 3 \\cdot 4}{-7} - (-2)^3$.`,
+            answer: { value: 9, unit: '' },
+            solution: `Täljaren först: $5 - 3 \\cdot 4 = 5 - 12 = -7$. Potensen: $(-2)^3 = (-2) \\cdot (-2) \\cdot (-2) = -8$.
+
+$$ \\dfrac{-7}{-7} - (-8) = 1 + 8 = 9 $$
+
+**Svar:** 9`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två tal har produkten −12 och summan 1. Vilka är talen?`,
+            choices: [
+                `3 och −4`,
+                `−3 och 4`,
+                `−2 och 6`,
+                `2 och −6`,
+            ],
+            correct: 1,
+            solution: `Produkten är negativ, så talen har olika tecken. Vi prövar: $(-3) \\cdot 4 = -12$ och $-3 + 4 = 1$. Talen 3 och −4 har produkten −12 men summan −1.
+
+**Svar:** −3 och 4`,
+        },
+    ],
+    'ma1a-1.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Avrunda 6,48 till ett heltal.`,
+            answer: { value: 6, unit: '' },
+            solution: `Heltalet är 6 och nästa siffra är 4. Den är mindre än 5, så vi avrundar nedåt:
+
+$$ 6{,}48 \\approx 6 $$
+
+**Svar:** 6`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Avrunda 3,452 till en decimal.`,
+            answer: { value: 3.5, unit: '' },
+            solution: `Den första decimalen är 4 och nästa siffra är 5. Vi avrundar uppåt:
+
+$$ 3{,}452 \\approx 3{,}5 $$
+
+**Svar:** 3,5`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Avrunda 12 650 till tusental.`,
+            answer: { value: 13000, unit: '' },
+            solution: `Tusentalssiffran är 2 och nästa siffra är 6. Vi avrundar uppåt:
+
+$$ 12\\,650 \\approx 13\\,000 $$
+
+**Svar:** 13 000`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket är det bästa överslaget av $49 \\cdot 21$?`,
+            choices: [
+                `$40 \\cdot 20 = 800$`,
+                `$50 \\cdot 30 = 1\\,500$`,
+                `$50 \\cdot 20 = 1\\,000$`,
+                `$49 \\cdot 20 = 980$`,
+            ],
+            correct: 2,
+            solution: `49 är nära 50 och 21 är nära 20. Båda är lätta att räkna med:
+
+$$ 49 \\cdot 21 \\approx 50 \\cdot 20 = 1\\,000 $$
+
+Det exakta svaret är 1 029.
+
+**Svar:** $50 \\cdot 20 = 1\\,000$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket värde är rimligt för längden på en vuxen person?`,
+            choices: [
+                `17,5 m`,
+                `1,75 m`,
+                `0,175 m`,
+                `175 m`,
+            ],
+            correct: 1,
+            solution: `En vuxen person är mellan 1,5 m och 2 m lång. Det är bara 1,75 m som passar.
+
+**Svar:** 1,75 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett gymkort kostar 289 kr i månaden. Gör ett överslag: ungefär hur mycket kostar gymkortet på ett år?`,
+            answer: { value: 3600, unit: 'kr' },
+            solution: `Vi avrundar till tal som är lätta att räkna med: 289 är nära 300.
+
+$$
+12 \\cdot 289 \\approx 12 \\cdot 300 = 3\\,600
+$$
+
+Med räknare blir det 3 468 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 3 600 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsgård ska åka på bio med 21 ungdomar. Biljetten kostar 69 kr per person. Gör ett överslag: ungefär hur mycket kostar biljetterna?`,
+                    answer: { value: 1400, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 21 är nära 20 och 69 är nära 70.
+
+$$
+21 \\cdot 69 \\approx 20 \\cdot 70 = 1\\,400
+$$
+
+Med räknare blir det 1 449 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 1 400 kr`,
+                },
+                bygg: {
+                    question: `En vägg är 31 m² och ska kläs med gipsskivor som kostar 189 kr/m² inklusive skruv och spackel. Gör ett överslag: ungefär hur mycket kostar materialet?`,
+                    answer: { value: 6000, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 31 är nära 30 och 189 är nära 200.
+
+$$
+31 \\cdot 189 \\approx 30 \\cdot 200 = 6\\,000
+$$
+
+Med räknare blir det 5 859 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 6 000 kr`,
+                },
+                el: {
+                    question: `Hanna behöver 18 m kabelkanal som kostar 39,50 kr/m. Gör ett överslag: ungefär hur mycket kostar kabelkanalen?`,
+                    answer: { value: 800, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 18 är nära 20 och 39,50 är nära 40.
+
+$$
+18 \\cdot 39{,}50 \\approx 20 \\cdot 40 = 800
+$$
+
+Med räknare blir det 711 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 800 kr`,
+                },
+                fordon: {
+                    question: `Alexander tankar 52 liter bensin som kostar 19,60 kr/liter. Gör ett överslag: ungefär hur mycket kostar tankningen?`,
+                    answer: { value: 1000, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 52 är nära 50 och 19,60 är nära 20.
+
+$$
+52 \\cdot 19{,}60 \\approx 50 \\cdot 20 = 1\\,000
+$$
+
+Med räknare blir det 1 019,20 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 1 000 kr`,
+                },
+                frisor: {
+                    question: `En salong köper in 19 tuber hårfärg som kostar 98 kr styck. Gör ett överslag: ungefär hur mycket kostar hårfärgen?`,
+                    answer: { value: 2000, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 19 är nära 20 och 98 är nära 100.
+
+$$
+19 \\cdot 98 \\approx 20 \\cdot 100 = 2\\,000
+$$
+
+Med räknare blir det 1 862 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 2 000 kr`,
+                },
+                handel: {
+                    question: `En butik köper in 48 par jeans för 79 kr paret. Gör ett överslag: ungefär hur mycket kostar jeansen?`,
+                    answer: { value: 4000, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 48 är nära 50 och 79 är nära 80.
+
+$$
+48 \\cdot 79 \\approx 50 \\cdot 80 = 4\\,000
+$$
+
+Med räknare blir det 3 792 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 4 000 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell har 39 gäster på en konferens. Konferenspaketet kostar 395 kr per person. Gör ett överslag: ungefär hur mycket kostar paketen tillsammans?`,
+                    answer: { value: 16000, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 39 är nära 40 och 395 är nära 400.
+
+$$
+39 \\cdot 395 \\approx 40 \\cdot 400 = 16\\,000
+$$
+
+Med räknare blir det 15 405 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 16 000 kr`,
+                },
+                industri: {
+                    question: `En serie detaljer tar 9 timmar i svarven. Maskintiden kostar 815 kr per timme. Gör ett överslag: ungefär hur mycket kostar maskintiden?`,
+                    answer: { value: 8000, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 9 är nära 10 och 815 är nära 800.
+
+$$
+9 \\cdot 815 \\approx 10 \\cdot 800 = 8\\,000
+$$
+
+Med räknare blir det 7 335 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 8 000 kr`,
+                },
+                natur: {
+                    question: `En gård köper 41 balar halm för 52 kr per bal. Gör ett överslag: ungefär hur mycket kostar halmen?`,
+                    answer: { value: 2000, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 41 är nära 40 och 52 är nära 50.
+
+$$
+41 \\cdot 52 \\approx 40 \\cdot 50 = 2\\,000
+$$
+
+Med räknare blir det 2 132 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 2 000 kr`,
+                },
+                restaurang: {
+                    question: `Köket köper 18 kg kycklingfilé för 61 kr/kg. Gör ett överslag: ungefär hur mycket kostar kycklingen?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 18 är nära 20 och 61 är nära 60.
+
+$$
+18 \\cdot 61 \\approx 20 \\cdot 60 = 1\\,200
+$$
+
+Med räknare blir det 1 098 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 1 200 kr`,
+                },
+                vvs: {
+                    question: `Tilda behöver 7 termostatventiler till elementen som kostar 289 kr styck. Gör ett överslag: ungefär hur mycket kostar ventilerna?`,
+                    answer: { value: 2100, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 289 är nära 300.
+
+$$
+7 \\cdot 289 \\approx 7 \\cdot 300 = 2\\,100
+$$
+
+Med räknare blir det 2 023 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 2 100 kr`,
+                },
+                vard: {
+                    question: `Ett boende köper 22 förpackningar handsprit för 49 kr per förpackning. Gör ett överslag: ungefär hur mycket kostar handspriten?`,
+                    answer: { value: 1000, unit: 'kr' },
+                    solution: `Vi avrundar till tal som är lätta att räkna med: 22 är nära 20 och 49 är nära 50.
+
+$$
+22 \\cdot 49 \\approx 20 \\cdot 50 = 1\\,000
+$$
+
+Med räknare blir det 1 078 kr, så överslaget hamnar nära.
+
+**Svar:** Ungefär 1 000 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Avrunda 0,0467 till två decimaler.`,
+            answer: { value: 0.05, unit: '' },
+            solution: `Den andra decimalen är 4 och nästa siffra är 6. Vi avrundar uppåt:
+
+$$ 0{,}0467 \\approx 0{,}05 $$
+
+**Svar:** 0,05`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Noah köper 1,6 kg ost som kostar 129 kr/kg. Han räknar ut priset på mobilen och får 2 064 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+            answer: { value: 206.4, unit: 'kr' },
+            solution: `Överslag:
+
+$$
+1{,}6 \\cdot 129 \\approx 2 \\cdot 130 = 260
+$$
+
+Räknarens svar, 2 064 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 16 slogs in i stället för 1,6. Rätt uträkning:
+
+$$
+1{,}6 \\cdot 129 = 206{,}40\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 206,40 kr.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Bussen till en utflykt kör 4,5 mil och kostar 95 kr per mil. Ali räknar ut kostnaden på räknaren och får 4 275 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir den rätta kostnaden?`,
+                    answer: { value: 427.5, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+4{,}5 \\cdot 95 \\approx 5 \\cdot 100 = 500
+$$
+
+Räknarens svar, 4 275 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 45 slogs in i stället för 4,5. Rätt uträkning:
+
+$$
+4{,}5 \\cdot 95 = 427{,}50\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 427,50 kr.`,
+                },
+                bygg: {
+                    question: `Isak ska lägga 5,5 m² klinker som kostar 289 kr/m². Han räknar ut priset på räknaren och får 15 895 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+                    answer: { value: 1589.5, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+5{,}5 \\cdot 289 \\approx 6 \\cdot 300 = 1\\,800
+$$
+
+Räknarens svar, 15 895 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 55 slogs in i stället för 5,5. Rätt uträkning:
+
+$$
+5{,}5 \\cdot 289 = 1\\,589{,}50\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 1 589,50 kr.`,
+                },
+                el: {
+                    question: `Ett elarbete tar 2,5 timmar och timpriset är 595 kr. Hanna räknar ut arbetskostnaden på räknaren och får 14 875 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir den rätta kostnaden?`,
+                    answer: { value: 1487.5, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+2{,}5 \\cdot 595 \\approx 3 \\cdot 600 = 1\\,800
+$$
+
+Räknarens svar, 14 875 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 25 slogs in i stället för 2,5. Rätt uträkning:
+
+$$
+2{,}5 \\cdot 595 = 1\\,487{,}50\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 1 487,50 kr.`,
+                },
+                fordon: {
+                    question: `En bil behöver 5,7 liter motorolja som kostar 145 kr/liter. Alexander räknar ut priset på räknaren och får 8 265 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+                    answer: { value: 826.5, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+5{,}7 \\cdot 145 \\approx 6 \\cdot 150 = 900
+$$
+
+Räknarens svar, 8 265 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 57 slogs in i stället för 5,7. Rätt uträkning:
+
+$$
+5{,}7 \\cdot 145 = 826{,}50\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 826,50 kr.`,
+                },
+                frisor: {
+                    question: `Salongen köper 2,2 liter balsam i storpack för 185 kr/liter. Ebba räknar ut priset på räknaren och får 4 070 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+                    answer: { value: 407, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+2{,}2 \\cdot 185 \\approx 2 \\cdot 200 = 400
+$$
+
+Räknarens svar, 4 070 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 22 slogs in i stället för 2,2. Rätt uträkning:
+
+$$
+2{,}2 \\cdot 185 = 407\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 407 kr.`,
+                },
+                handel: {
+                    question: `En kund köper 1,3 kg lösgodis som kostar 99 kr/kg. Adam räknar ut priset på räknaren och får 1 287 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+                    answer: { value: 128.7, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+1{,}3 \\cdot 99 \\approx 1 \\cdot 100 = 100
+$$
+
+Räknarens svar, 1 287 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 13 slogs in i stället för 1,3. Rätt uträkning:
+
+$$
+1{,}3 \\cdot 99 = 128{,}70\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 128,70 kr.`,
+                },
+                hotell: {
+                    question: `Hotellet köper 3,2 kg kaffebönor som kostar 249 kr/kg. Selma räknar ut priset på räknaren och får 7 968 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+                    answer: { value: 796.8, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+3{,}2 \\cdot 249 \\approx 3 \\cdot 250 = 750
+$$
+
+Räknarens svar, 7 968 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 32 slogs in i stället för 3,2. Rätt uträkning:
+
+$$
+3{,}2 \\cdot 249 = 796{,}80\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 796,80 kr.`,
+                },
+                industri: {
+                    question: `Verkstaden köper 4,6 kg svetstråd som kostar 118 kr/kg. Viktor räknar ut priset på räknaren och får 5 428 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+                    answer: { value: 542.8, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+4{,}6 \\cdot 118 \\approx 5 \\cdot 120 = 600
+$$
+
+Räknarens svar, 5 428 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 46 slogs in i stället för 4,6. Rätt uträkning:
+
+$$
+4{,}6 \\cdot 118 = 542{,}80\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 542,80 kr.`,
+                },
+                natur: {
+                    question: `En ponny äter 6,5 kg hö om dagen, och höet kostar 3,20 kr/kg. Wilma räknar ut vad höet kostar per dag och får 208 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir den rätta kostnaden?`,
+                    answer: { value: 20.8, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+6{,}5 \\cdot 3{,}20 \\approx 7 \\cdot 3 = 21
+$$
+
+Räknarens svar, 208 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 65 slogs in i stället för 6,5. Rätt uträkning:
+
+$$
+6{,}5 \\cdot 3{,}20 = 20{,}80\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 20,80 kr.`,
+                },
+                restaurang: {
+                    question: `Köket köper 3,5 kg lax som kostar 189 kr/kg. Noel räknar ut priset på räknaren och får 6 615 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+                    answer: { value: 661.5, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+3{,}5 \\cdot 189 \\approx 4 \\cdot 200 = 800
+$$
+
+Räknarens svar, 6 615 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 35 slogs in i stället för 3,5. Rätt uträkning:
+
+$$
+3{,}5 \\cdot 189 = 661{,}50\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 661,50 kr.`,
+                },
+                vvs: {
+                    question: `Tilda behöver 4,8 m avloppsrör som kostar 56 kr/m. Hon räknar ut priset på räknaren och får 2 688 kr. Gör ett överslag och avgör om svaret är rimligt. Vad blir det rätta priset?`,
+                    answer: { value: 268.8, unit: 'kr' },
+                    solution: `Överslag:
+
+$$
+4{,}8 \\cdot 56 \\approx 5 \\cdot 60 = 300
+$$
+
+Räknarens svar, 2 688 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 48 slogs in i stället för 4,8. Rätt uträkning:
+
+$$
+4{,}8 \\cdot 56 = 268{,}80\\ \\mathrm{kr}
+$$
+
+**Svar:** Nej, det rätta svaret är 268,80 kr.`,
+                },
+                vard: {
+                    question: `En patient ska få 1,5 ml av ett läkemedel vid vart och ett av 12 dostillfällen. Yusuf räknar ut hur mycket läkemedel som behövs och får 180 ml. Gör ett överslag och avgör om svaret är rimligt. Vilken mängd är den rätta?`,
+                    answer: { value: 18, unit: 'ml' },
+                    solution: `Överslag:
+
+$$
+1{,}5 \\cdot 12 \\approx 2 \\cdot 10 = 20
+$$
+
+Räknarens svar, 180 ml, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 15 slogs in i stället för 1,5. Rätt uträkning:
+
+$$
+1{,}5 \\cdot 12 = 18\\ \\mathrm{ml}
+$$
+
+**Svar:** Nej, det rätta svaret är 18 ml.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Avrunda 2 345 678 till hundratusental.`,
+            answer: { value: 2300000, unit: '' },
+            solution: `Hundratusentalssiffran är 3 och nästa siffra är 4. Vi avrundar nedåt:
+
+$$ 2\\,345\\,678 \\approx 2\\,300\\,000 $$
+
+**Svar:** 2 300 000`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Mira räknar ut $3{,}9 \\cdot 0{,}48$ och får 18,72. Vilket överslag visar att svaret är fel?`,
+            choices: [
+                `$4 \\cdot 5 = 20$`,
+                `$4 \\cdot 0{,}5 = 2$`,
+                `$3 \\cdot 0 = 0$`,
+                `$40 \\cdot 0{,}5 = 20$`,
+            ],
+            correct: 1,
+            solution: `3,9 är nära 4 och 0,48 är nära 0,5:
+
+$$ 3{,}9 \\cdot 0{,}48 \\approx 4 \\cdot 0{,}5 = 2 $$
+
+18,72 är ungefär tio gånger för stort. Det rätta svaret är 1,872.
+
+**Svar:** $4 \\cdot 0{,}5 = 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Vad kostar 7 burkar som kostar 2,98 kr styck? Avrunda till hela kronor.`,
+            answer: { value: 21, unit: 'kr' },
+            solution: `$$ 7 \\cdot 2{,}98\\ \\mathrm{kr} = 20{,}86\\ \\mathrm{kr} \\approx 21\\ \\mathrm{kr} $$
+
+Nästa siffra efter heltalet är 8, så vi avrundar uppåt.
+
+**Svar:** 21 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ella har 500 kr och vill köpa tre tröjor som kostar 149 kr styck. Vilket resonemang visar om pengarna räcker?`,
+            choices: [
+                `$3 \\cdot 100 = 300$, så pengarna räcker gott.`,
+                `$3 \\cdot 150 = 450$, så pengarna räcker.`,
+                `$3 \\cdot 200 = 600$, så pengarna räcker inte.`,
+                `$149 + 3 = 152$, så pengarna räcker.`,
+            ],
+            correct: 1,
+            solution: `149 är nära 150, och 150 är lite mer än 149. Därför är $3 \\cdot 150 = 450$ lite mer än vad tröjorna kostar, och 450 kr är mindre än 500 kr. Att avrunda till 200 ger ett för grovt överslag.
+
+**Svar:** $3 \\cdot 150 = 450$, så pengarna räcker.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett tal med en decimal avrundas till heltalet 8. Vilket är det minsta tal det kan vara?`,
+            answer: { value: 7.5, unit: '' },
+            solution: `Tal från 7,5 och uppåt avrundas till 8, eftersom nästa siffra efter heltalet 7 då är 5 eller större. 7,4 avrundas till 7.
+
+**Svar:** 7,5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket är ett rimligt överslag av $289 \\cdot 4{,}1$?`,
+            choices: [
+                `$300 \\cdot 4 = 1\\,200$`,
+                `$300 \\cdot 40 = 12\\,000$`,
+                `$200 \\cdot 4 = 800$`,
+                `$3 \\cdot 4 = 12$`,
+            ],
+            correct: 0,
+            solution: `289 är nära 300 och 4,1 är nära 4:
+
+$$ 289 \\cdot 4{,}1 \\approx 300 \\cdot 4 = 1\\,200 $$
+
+Det exakta svaret är 1 184,9.
+
+**Svar:** $300 \\cdot 4 = 1\\,200$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett överslag av $198 \\cdot 52$ ger $200 \\cdot 50 = 10\\,000$. Är det exakta svaret större eller mindre än 10 000?`,
+            choices: [
+                `Större, eftersom 52 är större än 50 och 52 avrundades mer än 198.`,
+                `Mindre, eftersom 198 är mindre än 200.`,
+                `Exakt 10 000.`,
+                `Det går inte att avgöra.`,
+            ],
+            correct: 0,
+            solution: `198 avrundades upp med 2, alltså ungefär 1 %. 52 avrundades ned med 2, alltså ungefär 4 %. Nedrundningen påverkar mer, så det exakta svaret är större. Kontroll: $198 \\cdot 52 = 10\\,296$.
+
+**Svar:** Större, eftersom 52 är större än 50 och 52 avrundades mer än 198.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett läkemedel ska ges med 0,125 mg per kilogram kroppsvikt. Hur många milligram ska en person som väger 68 kg få? Avrunda till en decimal.`,
+            answer: { value: 8.5, unit: 'mg' },
+            solution: `$$ 0{,}125\\ \\mathrm{mg/kg} \\cdot 68\\ \\mathrm{kg} = 8{,}5\\ \\mathrm{mg} $$
+
+Överslag: $0{,}125$ är en åttondel, och en åttondel av 68 är lite mer än 8.
+
+**Svar:** 8,5 mg`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Mattias räknar ut $\\dfrac{3\\,600}{0{,}48}$ och får 750. Vilket är det rätta svaret?`,
+            choices: [
+                `75`,
+                `750`,
+                `7 500`,
+                `75 000`,
+            ],
+            correct: 2,
+            solution: `Överslag: 0,48 är nära 0,5. Att dela med 0,5 är samma sak som att multiplicera med 2:
+
+$$ \\dfrac{3\\,600}{0{,}48} \\approx \\dfrac{3\\,600}{0{,}5} = 7\\,200 $$
+
+Svaret ska alltså vara lite mer än 7 200. Med räknare blir det 7 500.
+
+**Svar:** 7 500`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Avrunda 0,0995 till två decimaler.`,
+            answer: { value: 0.1, unit: '' },
+            solution: `Den andra decimalen är 9 och nästa siffra är 9. Vi avrundar uppåt. Då blir hundradelarna 10, och det är en tiondel:
+
+$$ 0{,}0995 \\approx 0{,}10 $$
+
+Nollan sist skrivs ut, eftersom svaret ska ha två decimaler.
+
+**Svar:** 0,10`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett rum är 4,85 m långt och 3,92 m brett. Golvbrädor kostar 389 kr/m². Gör ett överslag: ungefär hur mycket kostar golvbrädorna?`,
+            answer: { value: 8000, unit: 'kr' },
+            solution: `Golvets area är längden gånger bredden. Vi avrundar alla tre talen:
+
+$$ 4{,}85 \\cdot 3{,}92 \\cdot 389 \\approx 5 \\cdot 4 \\cdot 400 = 8\\,000 $$
+
+Med räknare blir det ungefär 7 396 kr.
+
+**Svar:** Ungefär 8 000 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En fabrik tillverkar 2 485 detaljer per dag, 5 dagar i veckan och 48 veckor om året. Ungefär hur många detaljer tillverkas per år?`,
+            choices: [
+                `6 000`,
+                `60 000`,
+                `600 000`,
+                `6 000 000`,
+            ],
+            correct: 2,
+            solution: `Vi avrundar 2 485 till 2 500 och 48 till 50:
+
+$$ 2\\,485 \\cdot 5 \\cdot 48 \\approx 2\\,500 \\cdot 5 \\cdot 50 = 625\\,000 $$
+
+Det ligger närmast 600 000.
+
+**Svar:** 600 000`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket är ett rimligt överslag av $\\dfrac{47{,}6}{0{,}52}$?`,
+            choices: [
+                `25`,
+                `100`,
+                `1 000`,
+                `10`,
+            ],
+            correct: 1,
+            solution: `47,6 är nära 50 och 0,52 är nära 0,5. Att dela med 0,5 är samma sak som att multiplicera med 2:
+
+$$ \\dfrac{47{,}6}{0{,}52} \\approx \\dfrac{50}{0{,}5} = 100 $$
+
+Med räknare blir det ungefär 91,5.
+
+**Svar:** 100`,
+        },
+    ],
+    'ma1a-1.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket bråk är lika mycket som 0,5?`,
+            choices: [
+                `$\\dfrac{1}{5}$`,
+                `$\\dfrac{1}{2}$`,
+                `$\\dfrac{2}{5}$`,
+                `$\\dfrac{5}{1}$`,
+            ],
+            correct: 1,
+            solution: `En halv är 0,5, eftersom 1 delat med 2 är 0,5. $\\dfrac{1}{5}$ är 0,2 och $\\dfrac{2}{5}$ är 0,4.
+
+**Svar:** $\\dfrac{1}{2}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förkorta $\\dfrac{6}{9}$ så långt som möjligt.`,
+            choices: [
+                `$\\dfrac{3}{6}$`,
+                `$\\dfrac{1}{3}$`,
+                `$\\dfrac{3}{4}$`,
+                `$\\dfrac{2}{3}$`,
+            ],
+            correct: 3,
+            solution: `Både 6 och 9 är delbara med 3:
+
+$$ \\dfrac{6}{9} = \\dfrac{2}{3} $$
+
+**Svar:** $\\dfrac{2}{3}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv $\\dfrac{3}{5}$ i decimalform.`,
+            answer: { value: 0.6, unit: '' },
+            solution: `Vi förlänger med 2 så att nämnaren blir 10:
+
+$$ \\dfrac{3}{5} = \\dfrac{6}{10} = 0{,}6 $$
+
+**Svar:** 0,6`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket bråk är 0,25?`,
+            choices: [
+                `$\\dfrac{1}{4}$`,
+                `$\\dfrac{2}{5}$`,
+                `$\\dfrac{1}{25}$`,
+                `$\\dfrac{25}{10}$`,
+            ],
+            correct: 0,
+            solution: `0,25 är 25 hundradelar, och det kan förkortas med 25:
+
+$$ 0{,}25 = \\dfrac{25}{100} = \\dfrac{1}{4} $$
+
+**Svar:** $\\dfrac{1}{4}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många minuter är $\\dfrac{3}{4}$ timme?`,
+            answer: { value: 45, unit: 'min' },
+            solution: `En fjärdedels timme är $\\dfrac{60}{4} = 15$ minuter. Tre fjärdedelar är
+
+$$ 3 \\cdot 15\\ \\mathrm{min} = 45\\ \\mathrm{min} $$
+
+**Svar:** 45 min`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett tåg har 360 platser. $\\dfrac{5}{8}$ av platserna är bokade. Hur många platser är bokade?`,
+            answer: { value: 225, unit: 'platser' },
+            solution: `Först räknar vi ut hur mycket en åttondel är. Vi delar det hela i 8 lika delar:
+
+$$
+\\dfrac{360\\ \\text{platser}}{8} = 45\\ \\text{platser}
+$$
+
+\\dfrac{5}{8} är 5 sådana delar:
+
+$$
+5 \\cdot 45\\ \\text{platser} = 225\\ \\text{platser}
+$$
+
+**Svar:** 225 platser`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsavdelning har 28 barn. $\\dfrac{5}{7}$ av barnen ska följa med på en utflykt. Hur många barn följer med?`,
+                    answer: { value: 20, unit: 'barn' },
+                    solution: `Först räknar vi ut hur mycket en undefined är. Vi delar det hela i 7 lika delar:
+
+$$
+\\dfrac{28\\ \\text{barn}}{7} = 4\\ \\text{barn}
+$$
+
+\\dfrac{5}{7} är 5 sådana delar:
+
+$$
+5 \\cdot 4\\ \\text{barn} = 20\\ \\text{barn}
+$$
+
+**Svar:** 20 barn`,
+                },
+                bygg: {
+                    question: `Rasmus ska sätta 360 kakelplattor i ett badrum. Han har satt upp $\\dfrac{5}{8}$ av plattorna. Hur många plattor har han satt upp?`,
+                    answer: { value: 225, unit: 'plattor' },
+                    solution: `Först räknar vi ut hur mycket en åttondel är. Vi delar det hela i 8 lika delar:
+
+$$
+\\dfrac{360\\ \\text{plattor}}{8} = 45\\ \\text{plattor}
+$$
+
+\\dfrac{5}{8} är 5 sådana delar:
+
+$$
+5 \\cdot 45\\ \\text{plattor} = 225\\ \\text{plattor}
+$$
+
+**Svar:** 225 plattor`,
+                },
+                el: {
+                    question: `En kabelrulle hade 50 m kabel. $\\dfrac{7}{10}$ av kabeln har gått åt. Hur många meter kabel har gått åt?`,
+                    answer: { value: 35, unit: 'm' },
+                    solution: `Först räknar vi ut hur mycket en tiondel är. Vi delar det hela i 10 lika delar:
+
+$$
+\\dfrac{50\\ \\mathrm{m}}{10} = 5\\ \\mathrm{m}
+$$
+
+\\dfrac{7}{10} är 7 sådana delar:
+
+$$
+7 \\cdot 5\\ \\mathrm{m} = 35\\ \\mathrm{m}
+$$
+
+**Svar:** 35 m`,
+                },
+                fordon: {
+                    question: `En bils tank rymmer 60 liter. Bränslemätaren visar att tanken är fylld till $\\dfrac{2}{5}$. Hur många liter bränsle finns i tanken?`,
+                    answer: { value: 24, unit: 'liter' },
+                    solution: `Först räknar vi ut hur mycket en femtedel är. Vi delar det hela i 5 lika delar:
+
+$$
+\\dfrac{60\\ \\text{liter}}{5} = 12\\ \\text{liter}
+$$
+
+\\dfrac{2}{5} är 2 sådana delar:
+
+$$
+2 \\cdot 12\\ \\text{liter} = 24\\ \\text{liter}
+$$
+
+**Svar:** 24 liter`,
+                },
+                frisor: {
+                    question: `En tub hårfärg innehåller 60 ml. Till en färgning används $\\dfrac{3}{4}$ av tuben. Hur många milliliter används?`,
+                    answer: { value: 45, unit: 'ml' },
+                    solution: `Först räknar vi ut hur mycket en fjärdedel är. Vi delar det hela i 4 lika delar:
+
+$$
+\\dfrac{60\\ \\mathrm{ml}}{4} = 15\\ \\mathrm{ml}
+$$
+
+\\dfrac{3}{4} är 3 sådana delar:
+
+$$
+3 \\cdot 15\\ \\mathrm{ml} = 45\\ \\mathrm{ml}
+$$
+
+**Svar:** 45 ml`,
+                },
+                handel: {
+                    question: `En butik har köpt in 240 jackor. $\\dfrac{2}{3}$ av jackorna är sålda. Hur många jackor är sålda?`,
+                    answer: { value: 160, unit: 'jackor' },
+                    solution: `Först räknar vi ut hur mycket en tredjedel är. Vi delar det hela i 3 lika delar:
+
+$$
+\\dfrac{240\\ \\text{jackor}}{3} = 80\\ \\text{jackor}
+$$
+
+\\dfrac{2}{3} är 2 sådana delar:
+
+$$
+2 \\cdot 80\\ \\text{jackor} = 160\\ \\text{jackor}
+$$
+
+**Svar:** 160 jackor`,
+                },
+                hotell: {
+                    question: `Ett hotell har 120 rum. $\\dfrac{5}{6}$ av rummen är bokade i helgen. Hur många rum är bokade?`,
+                    answer: { value: 100, unit: 'rum' },
+                    solution: `Först räknar vi ut hur mycket en sjättedel är. Vi delar det hela i 6 lika delar:
+
+$$
+\\dfrac{120\\ \\text{rum}}{6} = 20\\ \\text{rum}
+$$
+
+\\dfrac{5}{6} är 5 sådana delar:
+
+$$
+5 \\cdot 20\\ \\text{rum} = 100\\ \\text{rum}
+$$
+
+**Svar:** 100 rum`,
+                },
+                industri: {
+                    question: `Ett skift är 8 timmar. En maskin var i gång under $\\dfrac{3}{4}$ av skiftet. Hur många timmar var maskinen i gång?`,
+                    answer: { value: 6, unit: 'h' },
+                    solution: `Först räknar vi ut hur mycket en fjärdedel är. Vi delar det hela i 4 lika delar:
+
+$$
+\\dfrac{8\\ \\mathrm{h}}{4} = 2\\ \\mathrm{h}
+$$
+
+\\dfrac{3}{4} är 3 sådana delar:
+
+$$
+3 \\cdot 2\\ \\mathrm{h} = 6\\ \\mathrm{h}
+$$
+
+**Svar:** 6 timmar`,
+                },
+                natur: {
+                    question: `En gård har 36 hektar åkermark. $\\dfrac{5}{9}$ av marken sås med vete. Hur många hektar sås med vete?`,
+                    answer: { value: 20, unit: 'ha' },
+                    solution: `Först räknar vi ut hur mycket en undefined är. Vi delar det hela i 9 lika delar:
+
+$$
+\\dfrac{36\\ \\mathrm{ha}}{9} = 4\\ \\mathrm{ha}
+$$
+
+\\dfrac{5}{9} är 5 sådana delar:
+
+$$
+5 \\cdot 4\\ \\mathrm{ha} = 20\\ \\mathrm{ha}
+$$
+
+**Svar:** 20 hektar`,
+                },
+                restaurang: {
+                    question: `Ett recept på bröd innehåller 600 g vetemjöl. Bagaren bakar $\\dfrac{2}{3}$ av receptet. Hur mycket mjöl behövs?`,
+                    answer: { value: 400, unit: 'g' },
+                    solution: `Först räknar vi ut hur mycket en tredjedel är. Vi delar det hela i 3 lika delar:
+
+$$
+\\dfrac{600\\ \\mathrm{g}}{3} = 200\\ \\mathrm{g}
+$$
+
+\\dfrac{2}{3} är 2 sådana delar:
+
+$$
+2 \\cdot 200\\ \\mathrm{g} = 400\\ \\mathrm{g}
+$$
+
+**Svar:** 400 g`,
+                },
+                vvs: {
+                    question: `En oljecistern rymmer 1 500 liter. Nivåmätaren visar att den är fylld till $\\dfrac{3}{4}$. Hur många liter olja finns i cisternen?`,
+                    answer: { value: 1125, unit: 'liter' },
+                    solution: `Först räknar vi ut hur mycket en fjärdedel är. Vi delar det hela i 4 lika delar:
+
+$$
+\\dfrac{1\\,500\\ \\text{liter}}{4} = 375\\ \\text{liter}
+$$
+
+\\dfrac{3}{4} är 3 sådana delar:
+
+$$
+3 \\cdot 375\\ \\text{liter} = 1\\,125\\ \\text{liter}
+$$
+
+**Svar:** 1 125 liter`,
+                },
+                vard: {
+                    question: `En droppåse innehåller 500 ml vätska. $\\dfrac{4}{5}$ av vätskan har runnit in. Hur många milliliter har runnit in?`,
+                    answer: { value: 400, unit: 'ml' },
+                    solution: `Först räknar vi ut hur mycket en femtedel är. Vi delar det hela i 5 lika delar:
+
+$$
+\\dfrac{500\\ \\mathrm{ml}}{5} = 100\\ \\mathrm{ml}
+$$
+
+\\dfrac{4}{5} är 4 sådana delar:
+
+$$
+4 \\cdot 100\\ \\mathrm{ml} = 400\\ \\mathrm{ml}
+$$
+
+**Svar:** 400 ml`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{2}{7} + \\dfrac{3}{7}$.`,
+            choices: [
+                `$\\dfrac{5}{14}$`,
+                `$\\dfrac{6}{7}$`,
+                `$\\dfrac{5}{7}$`,
+                `$\\dfrac{1}{7}$`,
+            ],
+            correct: 2,
+            solution: `Bråken har samma nämnare, så täljarna adderas:
+
+$$ \\dfrac{2}{7} + \\dfrac{3}{7} = \\dfrac{5}{7} $$
+
+**Svar:** $\\dfrac{5}{7}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket av bråken är störst?`,
+            choices: [
+                `$\\dfrac{3}{5}$`,
+                `$\\dfrac{2}{3}$`,
+                `$\\dfrac{5}{8}$`,
+                `$\\dfrac{7}{12}$`,
+            ],
+            correct: 1,
+            solution: `I decimalform är $\\dfrac{3}{5} = 0{,}6$, $\\dfrac{5}{8} = 0{,}625$, $\\dfrac{7}{12} \\approx 0{,}58$ och $\\dfrac{2}{3} \\approx 0{,}67$.
+
+**Svar:** $\\dfrac{2}{3}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv $\\dfrac{11}{4}$ i blandad form.`,
+            choices: [
+                `$2\\frac{3}{4}$`,
+                `$1\\frac{7}{4}$`,
+                `$2\\frac{1}{4}$`,
+                `$3\\frac{1}{4}$`,
+            ],
+            correct: 0,
+            solution: `Åtta fjärdedelar är två hela, och det blir tre fjärdedelar över:
+
+$$ \\dfrac{11}{4} = \\dfrac{8}{4} + \\dfrac{3}{4} = 2\\frac{3}{4} $$
+
+**Svar:** $2\\frac{3}{4}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett möte varar $\\dfrac{1}{2}$ timme, och direkt efter följer ett möte på $\\dfrac{5}{6}$ timme. Hur lång tid tar mötena tillsammans? Svara i timmar och minuter.`,
+            answer: { value: 80, unit: 'min' },
+            solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsledare planerar en innebandylek som tar $\\dfrac{1}{2}$ timme och en fruktstund som tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                bygg: {
+                    question: `Att montera en dörrkarm tar $\\dfrac{1}{2}$ timme och att hänga dörrbladet och sätta foder tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                el: {
+                    question: `Att dra en ny kabel tar $\\dfrac{1}{2}$ timme och att koppla in och kontrollera uttaget tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                fordon: {
+                    question: `Ett däckbyte tar $\\dfrac{1}{2}$ timme och en hjulinställning tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                frisor: {
+                    question: `En färg ska verka i $\\dfrac{1}{2}$ timme, och sedan tar klippning och styling $\\dfrac{5}{6}$ timme. Hur lång tid tar behandlingen tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                handel: {
+                    question: `Att packa upp en leverans tar $\\dfrac{1}{2}$ timme och att prismärka och ställa ut varorna tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                hotell: {
+                    question: `Att städa ett dubbelrum tar $\\dfrac{1}{2}$ timme och att städa en svit tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                industri: {
+                    question: `Att ställa om en maskin tar $\\dfrac{1}{2}$ timme och provkörningen tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                natur: {
+                    question: `Mjölkningen tar $\\dfrac{1}{2}$ timme och utfodringen tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                restaurang: {
+                    question: `En deg ska jäsa i $\\dfrac{1}{2}$ timme och sedan gräddas i $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                vvs: {
+                    question: `Att byta en toalettstol tar $\\dfrac{1}{2}$ timme och att byta en blandare tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+                vard: {
+                    question: `Morgonhygienen hos en brukare tar $\\dfrac{1}{2}$ timme och frukosten tar $\\dfrac{5}{6}$ timme. Hur lång tid tar det tillsammans? Svara i timmar och minuter.`,
+                    answer: { value: 80, unit: 'min' },
+                    solution: `Bråken måste ha samma nämnare innan de kan adderas. Vi förlänger båda till sjättedelar:
+
+$$
+\\dfrac{1}{2} + \\dfrac{5}{6} = \\dfrac{3}{6} + \\dfrac{5}{6} = \\dfrac{8}{6}
+$$
+
+Bråket kan förkortas med 2:
+
+$$
+\\dfrac{8}{6} = \\dfrac{4}{3}
+$$
+
+\\dfrac{4}{3} är mer än en hel timme. I blandad form:
+
+$$
+\\dfrac{4}{3} = \\dfrac{3}{3} + \\dfrac{1}{3} = 1\\frac{1}{3}
+$$
+
+En timme är 60 minuter, så resten är
+
+$$
+\\dfrac{1}{3} \\cdot 60\\ \\mathrm{min} = 20\\ \\mathrm{min}
+$$
+
+Det är $1 \\cdot 60 + 20 = 80$ minuter.
+
+**Svar:** 1 h 20 min, alltså 80 min`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett recept kräver $\\dfrac{3}{4}$ liter grädde. Hur många deciliter är det?`,
+            answer: { value: 7.5, unit: 'dl' },
+            solution: `En liter är 10 dl. Tre fjärdedelar av 10 dl är
+
+$$ \\dfrac{10\\ \\mathrm{dl}}{4} \\cdot 3 = 2{,}5\\ \\mathrm{dl} \\cdot 3 = 7{,}5\\ \\mathrm{dl} $$
+
+**Svar:** 7,5 dl`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{2}{3}$ av 45.`,
+            answer: { value: 30, unit: '' },
+            solution: `En tredjedel av 45 är $\\dfrac{45}{3} = 15$. Två tredjedelar är
+
+$$ 2 \\cdot 15 = 30 $$
+
+**Svar:** 30`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lucas har arbetat 1,75 timmar. Hur många minuter är det?`,
+            answer: { value: 105, unit: 'min' },
+            solution: `0,75 timme är tre fjärdedelar av en timme, alltså 45 minuter. Tillsammans med den hela timmen blir det
+
+$$ 60\\ \\mathrm{min} + 45\\ \\mathrm{min} = 105\\ \\mathrm{min} $$
+
+**Svar:** 105 min`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Sara skriver $\\dfrac{1}{3} + \\dfrac{1}{4} = \\dfrac{2}{7}$. Vad har hon gjort fel?`,
+            choices: [
+                `Ingenting, det är rätt.`,
+                `Hon har adderat nämnarna. Bråken ska först få samma nämnare.`,
+                `Hon borde ha multiplicerat täljarna.`,
+                `Hon borde ha svarat $\\dfrac{1}{7}$.`,
+            ],
+            correct: 1,
+            solution: `Bara täljarna adderas, och först när nämnarna är lika:
+
+$$ \\dfrac{1}{3} + \\dfrac{1}{4} = \\dfrac{4}{12} + \\dfrac{3}{12} = \\dfrac{7}{12} $$
+
+$\\dfrac{2}{7}$ är mindre än $\\dfrac{1}{3}$, så det kan inte vara summan.
+
+**Svar:** Hon har adderat nämnarna. Bråken ska först få samma nämnare.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En tank är fylld till $\\dfrac{3}{8}$. När 45 liter fylls på är den fylld till $\\dfrac{3}{4}$. Hur mycket rymmer tanken?`,
+            answer: { value: 120, unit: 'liter' },
+            solution: `Ökningen är
+
+$$ \\dfrac{3}{4} - \\dfrac{3}{8} = \\dfrac{6}{8} - \\dfrac{3}{8} = \\dfrac{3}{8} $$
+
+av tanken. Tre åttondelar är 45 liter, så en åttondel är $\\dfrac{45}{3} = 15$ liter. Hela tanken är
+
+$$ 8 \\cdot 15\\ \\text{liter} = 120\\ \\text{liter} $$
+
+**Svar:** 120 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{5}{6} - \\dfrac{1}{4}$.`,
+            choices: [
+                `$\\dfrac{4}{2}$`,
+                `$\\dfrac{1}{2}$`,
+                `$\\dfrac{7}{12}$`,
+                `$\\dfrac{4}{12}$`,
+            ],
+            correct: 2,
+            solution: `Gemensam nämnare är 12:
+
+$$ \\dfrac{5}{6} - \\dfrac{1}{4} = \\dfrac{10}{12} - \\dfrac{3}{12} = \\dfrac{7}{12} $$
+
+**Svar:** $\\dfrac{7}{12}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Av en månadslön går $\\dfrac{1}{3}$ till hyran och $\\dfrac{1}{4}$ till mat. Hur stor del av lönen är kvar?`,
+            choices: [
+                `$\\dfrac{5}{12}$`,
+                `$\\dfrac{7}{12}$`,
+                `$\\dfrac{2}{7}$`,
+                `$\\dfrac{1}{2}$`,
+            ],
+            correct: 0,
+            solution: `Hyra och mat tar tillsammans
+
+$$ \\dfrac{1}{3} + \\dfrac{1}{4} = \\dfrac{4}{12} + \\dfrac{3}{12} = \\dfrac{7}{12} $$
+
+Hela lönen är $\\dfrac{12}{12}$, så kvar blir
+
+$$ \\dfrac{12}{12} - \\dfrac{7}{12} = \\dfrac{5}{12} $$
+
+**Svar:** $\\dfrac{5}{12}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Hur många bitar som är $\\dfrac{3}{4}$ m långa kan kapas från en bräda som är 4,5 m, om man bortser från sågspillet?`,
+            answer: { value: 6, unit: 'bitar' },
+            solution: `$\\dfrac{3}{4}$ m är 0,75 m. Vi delar brädans längd med bitens:
+
+$$ \\dfrac{4{,}5}{0{,}75} = \\dfrac{450}{75} = 6 $$
+
+**Svar:** 6 bitar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En pizza är delad i 8 lika stora bitar. Lina äter 3 bitar och Omar äter $\\dfrac{1}{4}$ av pizzan. Hur stor del av pizzan är kvar?`,
+            choices: [
+                `$\\dfrac{1}{2}$`,
+                `$\\dfrac{5}{8}$`,
+                `$\\dfrac{3}{8}$`,
+                `$\\dfrac{1}{4}$`,
+            ],
+            correct: 2,
+            solution: `Omars fjärdedel är $\\dfrac{2}{8}$. Tillsammans har de ätit
+
+$$ \\dfrac{3}{8} + \\dfrac{2}{8} = \\dfrac{5}{8} $$
+
+Kvar blir
+
+$$ \\dfrac{8}{8} - \\dfrac{5}{8} = \\dfrac{3}{8} $$
+
+**Svar:** $\\dfrac{3}{8}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I vilket alternativ står värdena i storleksordning, med det minsta först?`,
+            choices: [
+                `$\\dfrac{3}{4}$&emsp;72 %&emsp;0,7&emsp;$\\dfrac{5}{8}$`,
+                `$\\dfrac{5}{8}$&emsp;0,7&emsp;$\\dfrac{3}{4}$&emsp;72 %`,
+                `0,7&emsp;$\\dfrac{5}{8}$&emsp;72 %&emsp;$\\dfrac{3}{4}$`,
+                `$\\dfrac{5}{8}$&emsp;0,7&emsp;72 %&emsp;$\\dfrac{3}{4}$`,
+            ],
+            correct: 3,
+            solution: `Skriv allt i decimalform: $\\dfrac{5}{8} = 0{,}625$, 72 % = 0,72 och $\\dfrac{3}{4} = 0{,}75$. Ordningen blir 0,625, 0,7, 0,72 och 0,75.
+
+**Svar:** $\\dfrac{5}{8}$&emsp;0,7&emsp;72 %&emsp;$\\dfrac{3}{4}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Elin arbetar $\\dfrac{3}{4}$ timme, $1\\frac{1}{2}$ timme och $\\dfrac{2}{3}$ timme med tre olika uppgifter. Hur många minuter arbetar hon sammanlagt?`,
+            answer: { value: 175, unit: 'min' },
+            solution: `Vi räknar om varje tid till minuter. En timme är 60 minuter:
+
+$$ \\dfrac{3}{4} \\cdot 60\\ \\mathrm{min} = 45\\ \\mathrm{min} $$
+
+$$ 1\\frac{1}{2} \\cdot 60\\ \\mathrm{min} = 90\\ \\mathrm{min} $$
+
+$$ \\dfrac{2}{3} \\cdot 60\\ \\mathrm{min} = 40\\ \\mathrm{min} $$
+
+Tillsammans:
+
+$$ 45\\ \\mathrm{min} + 90\\ \\mathrm{min} + 40\\ \\mathrm{min} = 175\\ \\mathrm{min} $$
+
+Det är 2 timmar och 55 minuter.
+
+**Svar:** 175 min`,
+        },
+    ],
     'ma1a-4.1': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {

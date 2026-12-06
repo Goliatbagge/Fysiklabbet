@@ -25741,6 +25741,270 @@ window.EXITTICKETS = {
   },
 ],
 // Matematik nivå 1a — kapitel 4 (etapp 3).
+'ma1a-1.1': [
+  {
+    question: 'Vilket värde har siffran 3 i talet 0,035?',
+    choices: [
+      '0,3',
+      '0,03',
+      '0,003',
+      '3',
+    ],
+    correct: 1,
+    why: [
+      'Tiondelsplatsen har siffran 0.',
+      'Trean står på hundradelsplatsen och är värd 3 hundradelar.',
+      'Tusendelsplatsen har siffran 5.',
+      'Siffran står efter decimaltecknet och är mindre än 1.',
+    ],
+  },
+  {
+    question: 'Vilket av talen är störst?',
+    choices: [
+      '0,75',
+      '0,099',
+      '0,8',
+      '0,79',
+    ],
+    correct: 2,
+    why: [
+      '7 tiondelar är mindre än 8 tiondelar.',
+      'Talet har 0 tiondelar.',
+      'Talet har 8 tiondelar, flest av alla.',
+      '7 tiondelar är mindre än 8 tiondelar, även om talet har fler decimaler.',
+    ],
+  },
+  {
+    question: 'Vad blir $2{,}4 \\cdot 100$?',
+    choices: [
+      '240',
+      '24',
+      '2 400',
+      '0,024',
+    ],
+    correct: 0,
+    why: [
+      'Gånger 100 flyttar decimaltecknet två steg åt höger.',
+      'Det är gånger 10.',
+      'Det är gånger 1 000.',
+      'Det är delat med 100.',
+    ],
+  },
+  {
+    question: 'Vad blir $\\dfrac{56}{1\\,000}$?',
+    choices: [
+      '0,56',
+      '5,6',
+      '0,0056',
+      '0,056',
+    ],
+    correct: 3,
+    why: [
+      'Det är delat med 100.',
+      'Det är delat med 10.',
+      'Det är delat med 10 000.',
+      'Delat med 1 000 flyttar decimaltecknet tre steg åt vänster.',
+    ],
+  },
+],
+'ma1a-1.2': [
+  {
+    question: 'Vad blir $-5 + 3$?',
+    choices: [
+      '−8',
+      '8',
+      '−2',
+      '2',
+    ],
+    correct: 2,
+    why: [
+      'Det är −5 − 3.',
+      'Det är 5 + 3.',
+      'Från −5 går vi 3 steg åt höger och hamnar på −2.',
+      'Det är 5 − 3.',
+    ],
+  },
+  {
+    question: 'Vad blir $6 - (-2)$?',
+    choices: [
+      '8',
+      '4',
+      '−8',
+      '−4',
+    ],
+    correct: 0,
+    why: [
+      'Att subtrahera ett negativt tal är detsamma som att addera: 6 + 2.',
+      'Det är 6 − 2. Två minustecken i rad blir plus.',
+      'Svaret ska vara positivt.',
+      'Svaret ska vara positivt.',
+    ],
+  },
+  {
+    question: 'Vad blir $(-4) \\cdot (-5)$?',
+    choices: [
+      '−20',
+      '−9',
+      '9',
+      '20',
+    ],
+    correct: 3,
+    why: [
+      'Lika tecken ger ett positivt svar.',
+      'Det är en summa, inte en produkt.',
+      'Det är inte en summa.',
+      'Lika tecken ger ett positivt svar: 4 · 5 = 20.',
+    ],
+  },
+  {
+    question: 'Vad blir $3 + 2 \\cdot 4$?',
+    choices: [
+      '20',
+      '11',
+      '24',
+      '9',
+    ],
+    correct: 1,
+    why: [
+      'Det får man om man räknar från vänster: 5 · 4.',
+      'Multiplikation före addition: 3 + 8 = 11.',
+      'Det är 3 · 2 · 4.',
+      'Det är 3 + 2 + 4.',
+    ],
+  },
+],
+'ma1a-1.3': [
+  {
+    question: 'Vad blir 5,46 avrundat till en decimal?',
+    choices: [
+      '5,4',
+      '5,5',
+      '5,0',
+      '5,46',
+    ],
+    correct: 1,
+    why: [
+      'Nästa siffra är 6, så vi avrundar uppåt.',
+      'Nästa siffra efter 4 är 6, och då avrundar vi uppåt.',
+      'Det är avrundat till heltal, och det skulle bli 5.',
+      'Talet har två decimaler och är inte avrundat.',
+    ],
+  },
+  {
+    question: 'Vilket är det bästa överslaget av $31 \\cdot 19$?',
+    choices: [
+      '$30 \\cdot 10 = 300$',
+      '$40 \\cdot 20 = 800$',
+      '$31 \\cdot 10 = 310$',
+      '$30 \\cdot 20 = 600$',
+    ],
+    correct: 3,
+    why: [
+      '19 är mycket närmare 20 än 10.',
+      '31 är närmare 30 än 40.',
+      '19 är närmare 20 än 10.',
+      '31 är nära 30 och 19 nära 20.',
+    ],
+  },
+  {
+    question: 'Räknaren visar 1 245 när du räknar ut $2{,}5 \\cdot 49{,}8$. Är det rimligt?',
+    choices: [
+      'Ja, talen är ganska stora.',
+      'Nej, överslaget $2{,}5 \\cdot 50 = 125$ visar att svaret är tio gånger för stort.',
+      'Ja, det stämmer med $25 \\cdot 50$.',
+      'Det går inte att avgöra utan räknare.',
+    ],
+    correct: 1,
+    why: [
+      'Svaret är för stort jämfört med ett överslag.',
+      'Överslaget är 125, och 1 245 är tio gånger mer. Ett decimaltecken har fallit bort.',
+      'Faktorn är 2,5, inte 25.',
+      'Ett överslag i huvudet räcker.',
+    ],
+  },
+  {
+    question: 'Vilket värde är rimligt för vad en kopp kaffe kostar på ett kafé?',
+    choices: [
+      '3,50 kr',
+      '3 500 kr',
+      '35 kr',
+      '350 kr',
+    ],
+    correct: 2,
+    why: [
+      'Det är alldeles för billigt.',
+      'Det är priset för en kaffebryggare eller mer.',
+      'En kopp kaffe kostar några tiotal kronor.',
+      'Det är tio gånger för dyrt.',
+    ],
+  },
+],
+'ma1a-1.4': [
+  {
+    question: 'Vad är $\\dfrac{3}{4}$ i decimalform?',
+    choices: [
+      '0,34',
+      '0,75',
+      '0,43',
+      '1,33',
+    ],
+    correct: 1,
+    why: [
+      'Täljaren och nämnaren kan inte bara skrivas efter varandra.',
+      '$\\dfrac{3}{4} = \\dfrac{75}{100} = 0{,}75$',
+      'Det liknar 3 och 4 i omvänd ordning, men är inte ett värde av bråket.',
+      'Det är ungefär $\\dfrac{4}{3}$.',
+    ],
+  },
+  {
+    question: 'Vilket bråk är lika med $\\dfrac{2}{3}$?',
+    choices: [
+      '$\\dfrac{3}{4}$',
+      '$\\dfrac{2}{6}$',
+      '$\\dfrac{3}{2}$',
+      '$\\dfrac{4}{6}$',
+    ],
+    correct: 3,
+    why: [
+      '$\\dfrac{3}{4}$ är 0,75 och $\\dfrac{2}{3}$ ungefär 0,67.',
+      'Bara nämnaren är multiplicerad med 2.',
+      'Täljare och nämnare har bytt plats.',
+      'Täljare och nämnare är förlängda med 2.',
+    ],
+  },
+  {
+    question: 'Hur många minuter är $\\dfrac{1}{4}$ timme?',
+    choices: [
+      '25 min',
+      '4 min',
+      '15 min',
+      '40 min',
+    ],
+    correct: 2,
+    why: [
+      'En fjärdedel av 100 är 25, men en timme har 60 minuter.',
+      'Det är nämnaren, inte minuterna.',
+      '$\\dfrac{60}{4} = 15$',
+      'Det är $\\dfrac{2}{3}$ timme.',
+    ],
+  },
+  {
+    question: 'Vad blir $\\dfrac{1}{2} + \\dfrac{1}{4}$?',
+    choices: [
+      '$\\dfrac{3}{4}$',
+      '$\\dfrac{2}{6}$',
+      '$\\dfrac{2}{4}$',
+      '$\\dfrac{1}{8}$',
+    ],
+    correct: 0,
+    why: [
+      '$\\dfrac{1}{2} = \\dfrac{2}{4}$, och $\\dfrac{2}{4} + \\dfrac{1}{4} = \\dfrac{3}{4}$.',
+      'Nämnarna ska inte adderas.',
+      'Det är bara $\\dfrac{1}{2}$.',
+      'Det är produkten, inte summan.',
+    ],
+  },
+],
 'ma1a-4.1': [
   {
     question: 'Hur skrivs 7 % i decimalform?',

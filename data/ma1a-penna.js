@@ -1954,4 +1954,593 @@
   });
 
   /* ===== slut etapp 4b ===== */
+  /* ===== ma1a-1.1 till 1.4 (etapp 5) ===== */
+  /* Tabellerna för ma1a-1.1 är genererade tillsammans med textlösningarna (samma tal). */
+
+  var PERSTYCK = {
+    standard: { ns: '100', Ps: '32', as: '0,32', steg: 'två steg' },
+    barn: { ns: '1 000', Ps: '450', as: '0,45', steg: 'tre steg' },
+    bygg: { ns: '1 000', Ps: '380', as: '0,38', steg: 'tre steg' },
+    el: { ns: '100', Ps: '245', as: '2,45', steg: 'två steg' },
+    fordon: { ns: '100', Ps: '129', as: '1,29', steg: 'två steg' },
+    frisor: { ns: '1 000', Ps: '240', as: '0,24', steg: 'tre steg' },
+    handel: { ns: '1 000', Ps: '1 350', as: '1,35', steg: 'tre steg' },
+    hotell: { ns: '100', Ps: '295', as: '2,95', steg: 'två steg' },
+    industri: { ns: '1 000', Ps: '190', as: '0,19', steg: 'tre steg' },
+    natur: { ns: '1 000', Ps: '4 500', as: '4,50', steg: 'tre steg' },
+    restaurang: { ns: '100', Ps: '245', as: '2,45', steg: 'två steg' },
+    vvs: { ns: '100', Ps: '349', as: '3,49', steg: 'två steg' },
+    vard: { ns: '100', Ps: '89', as: '0,89', steg: 'två steg' }
+  };
+
+  var DECGANGER = {
+    standard: { ns: '4', xs: '3,2', xi: 32, pis: '128', rl: '12,8', rs: '12,8', dord: 'en decimal', enh: 'km', ff: 0, rim: 'mellan 12 och 16.' },
+    barn: { ns: '14', xs: '1,5', xi: 15, pis: '210', rl: '21,0', rs: '21', dord: 'en decimal', enh: 'm', ff: 0, rim: 'mellan 14 och 28.' },
+    bygg: { ns: '12', xs: '2,4', xi: 24, pis: '288', rl: '28,8', rs: '28,8', dord: 'en decimal', enh: 'm', ff: 0, rim: 'mellan 24 och 36.' },
+    el: { ns: '8', xs: '3,5', xi: 35, pis: '280', rl: '28,0', rs: '28', dord: 'en decimal', enh: 'm', ff: 0, rim: 'mellan 24 och 32.' },
+    fordon: { ns: '6', xs: '4,3', xi: 43, pis: '258', rl: '25,8', rs: '25,8', dord: 'en decimal', enh: 'liter', ff: 0, rim: 'mellan 24 och 30.' },
+    frisor: { ns: '7', xs: '1,2', xi: 12, pis: '84', rl: '8,4', rs: '8,4', dord: 'en decimal', enh: 'dl', ff: 0, rim: 'mellan 7 och 14.' },
+    handel: { ns: '80', xs: '2,5', xi: 25, pis: '2 000', rl: '200,0', rs: '200', dord: 'en decimal', enh: 'kr', ff: 1, rim: 'mellan 160 och 240.' },
+    hotell: { ns: '40', xs: '0,3', xi: 3, pis: '120', rl: '12,0', rs: '12', dord: 'en decimal', enh: 'kg', ff: 0, rim: 'mindre än 40.' },
+    industri: { ns: '9', xs: '0,35', xi: 35, pis: '315', rl: '3,15', rs: '3,15', dord: 'två decimaler', enh: 'm', ff: 0, rim: 'mindre än 9.' },
+    natur: { ns: '18', xs: '2,5', xi: 25, pis: '450', rl: '45,0', rs: '45', dord: 'en decimal', enh: 'kg', ff: 0, rim: 'mellan 36 och 54.' },
+    restaurang: { ns: '24', xs: '3,5', xi: 35, pis: '840', rl: '84,0', rs: '84', dord: 'en decimal', enh: 'dl', ff: 0, rim: 'mellan 72 och 96.' },
+    vvs: { ns: '6', xs: '5,5', xi: 55, pis: '330', rl: '33,0', rs: '33', dord: 'en decimal', enh: 'm', ff: 0, rim: 'mellan 30 och 36.' },
+    vard: { ns: '12', xs: '2,5', xi: 25, pis: '300', rl: '30,0', rs: '30', dord: 'en decimal', enh: 'ml', ff: 0, rim: 'mellan 24 och 36.' }
+  };
+
+  /* Tabellerna för ma1a-1.3 är genererade tillsammans med textlösningarna (samma tal). */
+
+  var OVERSLAG = {
+    standard: { ns: '12', ps: '198', nRs: '12', pRs: '200', Rs: '2 400', ex: '2 376', tn: '', tp: '198 är nära 200' },
+    barn: { ns: '29', ps: '48', nRs: '30', pRs: '50', Rs: '1 500', ex: '1 392', tn: '29 är nära 30', tp: '48 är nära 50' },
+    bygg: { ns: '19', ps: '395', nRs: '20', pRs: '400', Rs: '8 000', ex: '7 505', tn: '19 är nära 20', tp: '395 är nära 400' },
+    el: { ns: '48', ps: '11,90', nRs: '50', pRs: '12', Rs: '600', ex: '571,20', tn: '48 är nära 50', tp: '11,90 är nära 12' },
+    fordon: { ns: '38', ps: '20,85', nRs: '40', pRs: '20', Rs: '800', ex: '792,30', tn: '38 är nära 40', tp: '20,85 är nära 20' },
+    frisor: { ns: '11', ps: '189', nRs: '10', pRs: '200', Rs: '2 000', ex: '2 079', tn: '11 är nära 10', tp: '189 är nära 200' },
+    handel: { ns: '32', ps: '495', nRs: '30', pRs: '500', Rs: '15 000', ex: '15 840', tn: '32 är nära 30', tp: '495 är nära 500' },
+    hotell: { ns: '58', ps: '145', nRs: '60', pRs: '150', Rs: '9 000', ex: '8 410', tn: '58 är nära 60', tp: '145 är nära 150' },
+    industri: { ns: '21', ps: '590', nRs: '20', pRs: '600', Rs: '12 000', ex: '12 390', tn: '21 är nära 20', tp: '590 är nära 600' },
+    natur: { ns: '19', ps: '315', nRs: '20', pRs: '300', Rs: '6 000', ex: '5 985', tn: '19 är nära 20', tp: '315 är nära 300' },
+    restaurang: { ns: '42', ps: '9,90', nRs: '40', pRs: '10', Rs: '400', ex: '415,80', tn: '42 är nära 40', tp: '9,90 är nära 10' },
+    vvs: { ns: '23', ps: '48', nRs: '20', pRs: '50', Rs: '1 000', ex: '1 104', tn: '23 är nära 20', tp: '48 är nära 50' },
+    vard: { ns: '48', ps: '79', nRs: '50', pRs: '80', Rs: '4 000', ex: '3 792', tn: '48 är nära 50', tp: '79 är nära 80' }
+  };
+
+  var RIMLIGHET = {
+    standard: { xs: '2,4', ps: '129', xRs: '2', pRs: '130', ovs: '260', ts: '3 096', rs: '309,60', xis: '24', enh: 'kr' },
+    barn: { xs: '6,5', ps: '95', xRs: '7', pRs: '100', ovs: '700', ts: '6 175', rs: '617,50', xis: '65', enh: 'kr' },
+    bygg: { xs: '7,5', ps: '289', xRs: '8', pRs: '300', ovs: '2 400', ts: '21 675', rs: '2 167,50', xis: '75', enh: 'kr' },
+    el: { xs: '4,5', ps: '595', xRs: '5', pRs: '600', ovs: '3 000', ts: '26 775', rs: '2 677,50', xis: '45', enh: 'kr' },
+    fordon: { xs: '4,3', ps: '145', xRs: '4', pRs: '150', ovs: '600', ts: '6 235', rs: '623,50', xis: '43', enh: 'kr' },
+    frisor: { xs: '3,6', ps: '185', xRs: '4', pRs: '200', ovs: '800', ts: '6 660', rs: '666', xis: '36', enh: 'kr' },
+    handel: { xs: '1,8', ps: '99', xRs: '2', pRs: '100', ovs: '200', ts: '1 782', rs: '178,20', xis: '18', enh: 'kr' },
+    hotell: { xs: '2,4', ps: '249', xRs: '2', pRs: '250', ovs: '500', ts: '5 976', rs: '597,60', xis: '24', enh: 'kr' },
+    industri: { xs: '3,2', ps: '118', xRs: '3', pRs: '120', ovs: '360', ts: '3 776', rs: '377,60', xis: '32', enh: 'kr' },
+    natur: { xs: '8,5', ps: '3,20', xRs: '9', pRs: '3', ovs: '27', ts: '272', rs: '27,20', xis: '85', enh: 'kr' },
+    restaurang: { xs: '4,5', ps: '189', xRs: '5', pRs: '200', ovs: '1 000', ts: '8 505', rs: '850,50', xis: '45', enh: 'kr' },
+    vvs: { xs: '7,2', ps: '56', xRs: '7', pRs: '60', ovs: '420', ts: '4 032', rs: '403,20', xis: '72', enh: 'kr' },
+    vard: { xs: '2,5', ps: '12', xRs: '3', pRs: '10', ovs: '30', ts: '300', rs: '30', xis: '25', enh: 'ml' }
+  };
+
+  /* Tabellerna för ma1a-1.4 är genererade tillsammans med textlösningarna (samma tal). */
+
+  var BRAKDELAV = {
+    standard: { a: 3, b: 4, Hs: '360', ens: '90', svs: '270', u: 'platser', us: 'platser', del: 'fjärdedel' },
+    barn: { a: 3, b: 4, Hs: '28', ens: '7', svs: '21', u: 'barn', us: 'barn', del: 'fjärdedel' },
+    bygg: { a: 2, b: 3, Hs: '360', ens: '120', svs: '240', u: 'plattor', us: 'plattor', del: 'tredjedel' },
+    el: { a: 2, b: 5, Hs: '50', ens: '10', svs: '20', u: 'm', us: 'm', del: 'femtedel' },
+    fordon: { a: 3, b: 4, Hs: '60', ens: '15', svs: '45', u: 'liter', us: 'liter', del: 'fjärdedel' },
+    frisor: { a: 2, b: 3, Hs: '60', ens: '20', svs: '40', u: 'ml', us: 'ml', del: 'tredjedel' },
+    handel: { a: 5, b: 8, Hs: '240', ens: '30', svs: '150', u: 'jackor', us: 'jackor', del: 'åttondel' },
+    hotell: { a: 3, b: 4, Hs: '120', ens: '30', svs: '90', u: 'rum', us: 'rum', del: 'fjärdedel' },
+    industri: { a: 7, b: 8, Hs: '8', ens: '1', svs: '7', u: 'h', us: 'timmar', del: 'åttondel' },
+    natur: { a: 2, b: 3, Hs: '36', ens: '12', svs: '24', u: 'ha', us: 'hektar', del: 'tredjedel' },
+    restaurang: { a: 3, b: 4, Hs: '600', ens: '150', svs: '450', u: 'g', us: 'g', del: 'fjärdedel' },
+    vvs: { a: 2, b: 5, Hs: '1 500', ens: '300', svs: '600', u: 'liter', us: 'liter', del: 'femtedel' },
+    vard: { a: 3, b: 5, Hs: '500', ens: '100', svs: '300', u: 'ml', us: 'ml', del: 'femtedel' }
+  };
+
+  var BRAKTID = {
+    standard: { a1: 3, b1: 4, a2: 1, b2: 2, N: 4, t1: 3, t2: 2, S: 5, helt: 1, rest: 1, min: 15, delar: 'fjärdedelar' },
+    barn: { a1: 3, b1: 4, a2: 1, b2: 3, N: 12, t1: 9, t2: 4, S: 13, helt: 1, rest: 1, min: 5, delar: 'tolftedelar' },
+    bygg: { a1: 2, b1: 3, a2: 1, b2: 2, N: 6, t1: 4, t2: 3, S: 7, helt: 1, rest: 1, min: 10, delar: 'sjättedelar' },
+    el: { a1: 3, b1: 4, a2: 1, b2: 3, N: 12, t1: 9, t2: 4, S: 13, helt: 1, rest: 1, min: 5, delar: 'tolftedelar' },
+    fordon: { a1: 1, b1: 2, a2: 3, b2: 4, N: 4, t1: 2, t2: 3, S: 5, helt: 1, rest: 1, min: 15, delar: 'fjärdedelar' },
+    frisor: { a1: 3, b1: 4, a2: 2, b2: 3, N: 12, t1: 9, t2: 8, S: 17, helt: 1, rest: 5, min: 25, delar: 'tolftedelar' },
+    handel: { a1: 5, b1: 6, a2: 1, b2: 4, N: 12, t1: 10, t2: 3, S: 13, helt: 1, rest: 1, min: 5, delar: 'tolftedelar' },
+    hotell: { a1: 1, b1: 2, a2: 2, b2: 3, N: 6, t1: 3, t2: 4, S: 7, helt: 1, rest: 1, min: 10, delar: 'sjättedelar' },
+    industri: { a1: 3, b1: 4, a2: 2, b2: 3, N: 12, t1: 9, t2: 8, S: 17, helt: 1, rest: 5, min: 25, delar: 'tolftedelar' },
+    natur: { a1: 3, b1: 4, a2: 1, b2: 2, N: 4, t1: 3, t2: 2, S: 5, helt: 1, rest: 1, min: 15, delar: 'fjärdedelar' },
+    restaurang: { a1: 3, b1: 4, a2: 1, b2: 3, N: 12, t1: 9, t2: 4, S: 13, helt: 1, rest: 1, min: 5, delar: 'tolftedelar' },
+    vvs: { a1: 5, b1: 6, a2: 1, b2: 3, N: 6, t1: 5, t2: 2, S: 7, helt: 1, rest: 1, min: 10, delar: 'sjättedelar' },
+    vard: { a1: 2, b1: 3, a2: 1, b2: 2, N: 6, t1: 4, t2: 3, S: 7, helt: 1, rest: 1, min: 10, delar: 'sjättedelar' }
+  };
+
+
+  /* Hjälpare för kapitel 1 (samma som i kapitel 5, egna namn så att de
+   * inte krockar med funktionerna längre ned i filen). */
+  function k1rubrik(T, text, x, y, F) { T.str(text, x, y - 1.6 * F, null, 0.62); }
+  function k1svar(T, text, x, y) { var xe = T.str(text, x, y); T.underline(xe, y); T.stepEnd(); }
+  function k1ny(T, tanke, y, rader, dyn) { tanke(y, rader, dyn); }
+
+  /* -------- scen: siffrans värde och storleksordning (ma1a-1.1 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-position', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Siffran 6 står på andra']],
+      [['platsen efter decimal-']],
+      [['tecknet: hundradelsplatsen.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    k1rubrik(T, 'Hundradelar', padL, y, F);
+    xx = T.str('6 hundradelar=', padL, y);
+    xx = T.fracH('6', '100', xx, y);
+    T.stepEnd();
+    T.str('=0,06', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: 0,06', padL, y);
+
+    tanke(y, [
+      [['Jag lägger till nollor så att']],
+      [['alla tal får tre decimaler.']],
+      [['Det ändrar inte värdet.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('0,5=0,500', padL, y);
+    y += 2.2 * F;
+    T.str('0,45=0,450', padL, y);
+    y += 2.2 * F;
+    T.str('0,405', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Nu jämför jag tusendelarna:']],
+      [['405 är minst och 500 störst.']]
+    ]);
+    y += 2.6 * F;
+    T.str('0,405<0,45<0,5', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 0,405<0,45<0,5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: pris per styck (ma1a-1.1 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-perstyck', function (cfg, F) {
+    var d = variant(PERSTYCK, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Priset för en är hela']],
+      [['priset delat med antalet.']]
+    ], 0);
+    y = 190;
+    k1rubrik(T, 'Pris per styck', padL, y - 0.8 * F, F);
+    xx = T.fracH(d.Ps + ' kr', d.ns, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Delat med ' + d.ns + ': flytta']],
+      [['decimaltecknet ' + d.steg]],
+      [['åt vänster.']]
+    ], 1.05);
+    T.str('=' + d.as + ' kr', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: ' + d.as + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: multiplicera ett tal i decimalform (ma1a-1.1 ex 3). */
+  window.HANDSKRIFT.registrera('ma1a-decimalganger', function (cfg, F) {
+    var d = variant(DECGANGER, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var e = d.enh;
+    tanke(20, [
+      [['Jag räknar först som om']],
+      [['decimaltecknet inte fanns.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Utan decimaltecken', padL, y, F);
+    T.str(d.ns + '·' + d.xi + '=' + d.pis, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [[d.xs + ' har ' + d.dord + ', så']],
+      [['svaret ska också ha']],
+      [[d.dord + '.']]
+    ], 1.05);
+    y += 3.6 * F;
+    k1rubrik(T, 'Med decimaltecken', padL, y, F);
+    xx = T.str(d.ff ? d.ns + ' kr·' + d.xs : d.ns + '·' + d.xs + ' ' + e, padL, y);
+    xx = T.str('=' + d.rl + ' ' + e, xx, y);
+    if (d.rl !== d.rs) T.str('=' + d.rs + ' ' + e, xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Rimligt: svaret ska vara']],
+      [[d.rim]]
+    ]);
+    y += 2.6 * F;
+    k1svar(T, 'Svar: ' + d.rs + ' ' + e, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: temperaturen under ett dygn (ma1a-1.2 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-temperatur', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Temperaturen stiger med 12']],
+      [['grader: jag adderar 12.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('−7+12=5', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 5 °C', padL, y);
+
+    tanke(y, [
+      [['Sedan sjunker den 9 grader.']],
+      [['5 steg ned till 0, och 4 till.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('5−9=−4', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: −4 °C', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: räkna med negativa tal (ma1a-1.2 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-negativa', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Två minustecken i rad:']],
+      [['att dra bort ett negativt']],
+      [['tal är att addera.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('4−(−6)=4+6=10', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 10', padL, y);
+
+    tanke(y, [
+      [['Olika tecken ger ett']],
+      [['negativt svar.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('(−3)·5=−15', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: −15', padL, y);
+
+    tanke(y, [
+      [['Lika tecken ger ett']],
+      [['positivt svar.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('−24', '−6', padL, y);
+    T.str('=4', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: 4', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: prioriteringsregler (ma1a-1.2 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-prioritering', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Multiplikation före']],
+      [['addition.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('8+4·3=8+12=20', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 20', padL, y);
+
+    tanke(y, [
+      [['Parentesen först.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('(8+4)·3=12·3=36', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 36', padL, y);
+
+    tanke(y, [
+      [['Potensen först, sedan']],
+      [['gånger och sist minus.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 2.4 * F;
+    T.str('20−2·3^2=20−2·9=20−18=2', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 2', padL, y);
+
+    tanke(y, [
+      [['Nämnaren först, som om']],
+      [['den stod i en parentes.']]
+    ]);
+    y += 3.6 * F;
+    T.str('d)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('18', '4−7', padL, y);
+    xx = T.str('+2=', xx, y);
+    xx = T.fracH('18', '−3', xx, y);
+    T.str('+2=−6+2=−4', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: −4', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: avrunda 4,738 (ma1a-1.3 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-avrunda', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Nästa siffra efter heltalet']],
+      [['är 7. Det är 5 eller mer,']],
+      [['så jag avrundar uppåt.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('4,738≈5', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 5', padL, y);
+
+    tanke(y, [
+      [['Efter första decimalen 7']],
+      [['kommer 3: avrunda nedåt.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('4,738≈4,7', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 4,7', padL, y);
+
+    tanke(y, [
+      [['Efter andra decimalen 3']],
+      [['kommer 8: avrunda uppåt.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 2.4 * F;
+    T.str('4,738≈4,74', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 4,74', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: överslag av en produkt (ma1a-1.3 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-overslag', function (cfg, F) {
+    var d = variant(OVERSLAG, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var rad = d.tn ? [[[d.tn + ' och']], [[d.tp + '.']]] : [[[d.tp + '.']]];
+    tanke(20, [[['Jag avrundar till tal som']], [['är lätta att räkna med:']]].concat(rad), 0);
+    y = 200;
+    k1rubrik(T, 'Överslag', padL, y, F);
+    xx = T.str(d.ns + '·' + d.ps + '≈' + d.nRs + '·' + d.pRs, padL, y);
+    T.stepEnd();
+    T.str('=' + d.Rs, xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Räknaren ger ' + d.ex + ' kr, så']],
+      [['överslaget hamnar nära.']]
+    ]);
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Ungefär ' + d.Rs + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: är svaret rimligt? (ma1a-1.3 ex 3). */
+  window.HANDSKRIFT.registrera('ma1a-rimlighet', function (cfg, F) {
+    var d = variant(RIMLIGHET, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Jag avrundar till tal som']],
+      [['är lätta att räkna med.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    k1rubrik(T, 'Överslag', padL, y, F);
+    xx = T.str(d.xs + '·' + d.ps + '≈' + d.xRs + '·' + d.pRs, padL, y);
+    T.str('=' + d.ovs, xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: Ungefär ' + d.ovs + ' ' + d.enh, padL, y);
+
+    tanke(y, [
+      [[d.ts + ' ' + d.enh + ' är ungefär tio']],
+      [['gånger för mycket. ' + d.xis + ' har']],
+      [['slagits in i stället för ' + d.xs + '.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    k1rubrik(T, 'Rätt uträkning', padL, y, F);
+    T.str(d.xs + '·' + d.ps + '=' + d.rs + ' ' + d.enh, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    xx = T.str('Svar: Nej, det rätta svaret', padL, y);
+    T.underline(xx, y);
+    y += 2.0 * F;
+    T.str('är ' + d.rs + ' ' + d.enh + '.', padL, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: förkorta, decimalform, blandad form (ma1a-1.4 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-brak3', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['12 och 16 är båda delbara']],
+      [['med 4. Jag delar täljare']],
+      [['och nämnare med 4.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('12', '16', padL, y);
+    xx = T.str('=', xx, y);
+    T.fracH('3', '4', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xx = T.str('Svar: ', padL, y);
+    xx = T.fracH('3', '4', xx, y);
+    T.underline(xx, y + 0.9 * F);
+    T.stepEnd();
+
+    tanke(y + 1.2 * F, [
+      [['Jag förlänger med 25 så']],
+      [['att nämnaren blir 100.']]
+    ]);
+    y += 4.0 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('3', '4', padL, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('75', '100', xx, y);
+    T.str('=0,75', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: 0,75', padL, y);
+
+    tanke(y, [
+      [['Fyra fjärdedelar är en hel.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('7', '4', padL, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('4', '4', xx, y);
+    xx = T.str('+', xx, y);
+    xx = T.fracH('3', '4', xx, y);
+    xx = T.str('=1', xx, y);
+    T.fracH('3', '4', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xx = T.str('Svar: 1', padL, y);
+    xx = T.fracH('3', '4', xx, y);
+    T.underline(xx, y + 0.9 * F);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 1.9 * F, padL: padL };
+  });
+
+  /* -------- scen: bråkdel av en mängd (ma1a-1.4 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-bradelav', function (cfg, F) {
+    var d = variant(BRAKDELAV, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Först en ' + d.del + ': jag delar']],
+      [['det hela i ' + d.b + ' lika delar.']]
+    ], 0);
+    y = 190;
+    k1rubrik(T, 'En ' + d.del, padL, y - 0.8 * F, F);
+    xx = T.fracH(d.Hs + ' ' + d.u, String(d.b), padL, y);
+    T.str('=' + d.ens + ' ' + d.u, xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Jag vill ha ' + d.a + ' sådana delar.']]
+    ], 1.05);
+    y += 3.6 * F;
+    k1rubrik(T, d.a + ' delar', padL, y, F);
+    T.str(d.a + '·' + d.ens + ' ' + d.u + '=' + d.svs + ' ' + d.u, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: ' + d.svs + ' ' + d.us, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: två tider i bråkdelar av en timme (ma1a-1.4 ex 3). */
+  window.HANDSKRIFT.registrera('ma1a-bradtid', function (cfg, F) {
+    var d = variant(BRAKTID, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Bråken måste ha samma']],
+      [['nämnare. Jag förlänger till']],
+      [[d.delar + '.']]
+    ], 0);
+    y = 190;
+    xx = T.fracH(String(d.a1), String(d.b1), padL, y);
+    xx = T.str('+', xx, y);
+    xx = T.fracH(String(d.a2), String(d.b2), xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH(String(d.t1), String(d.N), xx, y);
+    xx = T.str('+', xx, y);
+    xx = T.fracH(String(d.t2), String(d.N), xx, y);
+    T.stepEnd();
+    xx = T.str('=', xx, y);
+    T.fracH(String(d.S), String(d.N), xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Det är mer än en hel timme.']],
+      [['Jag skriver det i blandad form.']]
+    ], 1.05);
+    y += 3.8 * F;
+    xx = T.fracH(String(d.S), String(d.N), padL, y);
+    xx = T.str('=' + d.helt, xx, y);
+    T.fracH(String(d.rest), String(d.N), xx, y);
+    T.stepEnd();
+
+    tanke(y + 1.2 * F, [
+      [['En timme är 60 minuter.']]
+    ]);
+    y += 3.8 * F;
+    k1rubrik(T, 'Resten i minuter', padL, y - 0.8 * F, F);
+    xx = T.fracH(String(d.rest), String(d.N), padL, y);
+    xx = T.mul(xx, y);
+    T.str('60 min=' + d.min + ' min', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: ' + d.helt + ' h ' + d.min + ' min', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 5 ===== */
 })();

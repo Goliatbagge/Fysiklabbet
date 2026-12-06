@@ -43,7 +43,26 @@ const UNDANTAG = [
     ['ma1c-3.1', '0{,}5 + 0{,}2 = 0{,}7\\ \\text{‰}'],
     // En uppräkning av fyra bråk följd av deras fyra värden, ingen likhet.
     ['ma3c-6.4', '\\ \\frac{585^\\circ}{2} = 22{,}5^\\circ'],
+    // Saras felräkning, som uppgiften ber eleven granska.
+    ['ma1a-1.4', '\\dfrac{1}{3} + \\dfrac{1}{4} = \\dfrac{2}{7}'],
 ];
+
+// ÖVERSLAG: 19 · 395 ≈ 20 · 400. Ett ≈ där högerledet har lika många tal
+// som vänsterledet, där varje tal i högerledet har högst två värdesiffror
+// och ligger inom en faktor 2 från motsvarande tal till vänster, är ett
+// överslag. Det ska inte vara lika med vänsterledet, och ≈ märker redan ut
+// det som överslag (se "Värdesiffror" i CLAUDE.md).
+function talI(leg) {
+    return (leg.replace(/\\,/g, '').match(/\d+(?:\{,\}\d+)?/g) || [])
+        .map(t => Number(t.replace('{,}', '.')));
+}
+function siffror(v) { return String(v).replace('.', '').replace(/^0+/, '').replace(/0+$/, '').length; }
+function arOverslag(left, right) {
+    const a = talI(left), b = talI(right);
+    if (a.length < 2 || a.length !== b.length) return false;
+    if (a.every((v, i) => v === b[i])) return false;
+    return b.every((v, i) => v > 0 && a[i] > 0 && siffror(v) <= 2 && v / a[i] <= 2 && v / a[i] >= 0.5);
+}
 
 const ROOT = path.join(__dirname, '..');
 const filter = process.argv.slice(2);
@@ -302,6 +321,7 @@ function checkMath(math, id, where, errors) {
             if (bart(legs[i]) && bart(legs[i + 1])) continue;
             const led = `${legs[i].trim()} ${rel[i]} ${legs[i + 1].trim()}`;
             if (UNDANTAG.some(([u, l]) => u === id && l === led)) continue;
+            if (rel[i] === '\\approx' && arOverslag(legs[i], legs[i + 1])) continue;
             n++;
             const half = rounding(b.pr) ?? rounding(a.pr) ?? 0;
             const tol = y => half * 1.001 + 0.015 * Math.abs(y) + 1e-9;

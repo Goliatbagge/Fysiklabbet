@@ -250,6 +250,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev. Bocka av
   här när brevet är skrivet.
 
+- **Genomgång på film: 2.12 Ljudfrekvens och dopplereffekt** (pushat 2026-12-06).
+  Genomgångsfilm i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (3HX46d1ugKo):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.12&block=genomgang-film`
+  Tonhöjd och frekvens, infraljud och ultraljud, fladdermusens eko,
+  hörtröskeln, dopplereffekten med en ambulans som hörs i filmen och
+  ljudbangen bakom ett överljudsplan. Kan nämnas som en kort rad under
+  "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
+
 - **Genomgång på film: 3.1 Magnetism och magnetfält** (pushat 2026-12-06).
   Första genomgångsfilmen i kapitel 3 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (bAjxUG37x2A):

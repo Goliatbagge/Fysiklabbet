@@ -253460,6 +253460,1681 @@ $$ \\dfrac{1{,}1 \\cdot 10^9}{2 \\cdot 10^3} = 550\\,000 $$
 **Svar:** 550 000 hushåll`,
         },
     ],
+    'ma1a-2.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många centimeter är 2,5 m?`,
+            answer: { value: 250, unit: 'cm' },
+            solution: `En meter är 100 cm:
+
+$$ 2{,}5 \\cdot 100\\ \\mathrm{cm} = 250\\ \\mathrm{cm} $$
+
+**Svar:** 250 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många kilogram är 3 500 g?`,
+            answer: { value: 3.5, unit: 'kg' },
+            solution: `Ett kilogram är 1 000 g:
+
+$$ \\dfrac{3\\,500}{1\\,000}\\ \\mathrm{kg} = 3{,}5\\ \\mathrm{kg} $$
+
+**Svar:** 3,5 kg`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många minuter är 1,5 timmar?`,
+            choices: [
+                `150 min`,
+                `90 min`,
+                `105 min`,
+                `65 min`,
+            ],
+            correct: 1,
+            solution: `En och en halv timme är 60 minuter och 30 minuter:
+
+$$ 1{,}5 \\cdot 60\\ \\mathrm{min} = 90\\ \\mathrm{min} $$
+
+**Svar:** 90 min`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många millimeter är 4,2 cm?`,
+            answer: { value: 42, unit: 'mm' },
+            solution: `En centimeter är 10 mm:
+
+$$ 4{,}2 \\cdot 10\\ \\mathrm{mm} = 42\\ \\mathrm{mm} $$
+
+**Svar:** 42 mm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket mått är längst?`,
+            choices: [
+                `0,8 m`,
+                `75 cm`,
+                `850 mm`,
+                `9 dm`,
+            ],
+            correct: 3,
+            solution: `I centimeter: 0,8 m = 80 cm, 75 cm, 850 mm = 85 cm och 9 dm = 90 cm.
+
+**Svar:** 9 dm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Alva arbetar i en butik och ska skriva in dagens arbetstid i timmar i decimalform. Hon började klockan 08.00 och slutade 16.36, och hade 30 minuters lunchrast. Vilket tal ska hon skriva?`,
+            answer: { value: 8.1, unit: 'h' },
+            solution: `Från 08.00 till 16.36 är det 8 timmar och 36 minuter. Rasten räknas bort:
+
+$$
+8\\ \\mathrm{h}\\ 36\\ \\mathrm{min} - 30\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 6\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+6\\ \\mathrm{min} = \\dfrac{6}{60}\\ \\mathrm{h} = 0{,}1\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}1 = 8{,}1$ timmar.
+
+**Svar:** 8,1 timmar`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En barnskötare på förskolan arbetade från klockan 09.15 till 17.15 med 45 minuters rast. Arbetstiden ska skrivas in i timmar i decimalform. Vilket tal ska stå i tidrapporten?`,
+                    answer: { value: 7.25, unit: 'h' },
+                    solution: `Från 09.15 till 17.15 är det 8 timmar. Rasten räknas bort:
+
+$$
+8\\ \\mathrm{h} - 45\\ \\mathrm{min} = 7\\ \\mathrm{h}\\ 15\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+15\\ \\mathrm{min} = \\dfrac{15}{60}\\ \\mathrm{h} = 0{,}25\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $7 + 0{,}25 = 7{,}25$ timmar.
+
+**Svar:** 7,25 timmar`,
+                },
+                bygg: {
+                    question: `Sebastian arbetade på bygget från klockan 06.45 till 15.30, med 30 minuters rast. Arbetstiden ska skrivas i timmar i decimalform i tidrapporten. Vilket tal ska han skriva?`,
+                    answer: { value: 8.25, unit: 'h' },
+                    solution: `Från 06.45 till 15.30 är det 8 timmar och 45 minuter. Rasten räknas bort:
+
+$$
+8\\ \\mathrm{h}\\ 45\\ \\mathrm{min} - 30\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 15\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+15\\ \\mathrm{min} = \\dfrac{15}{60}\\ \\mathrm{h} = 0{,}25\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}25 = 8{,}25$ timmar.
+
+**Svar:** 8,25 timmar`,
+                },
+                el: {
+                    question: `En elektriker arbetade hos en kund från klockan 08.00 till 11.24. Kunden faktureras för arbetstiden i timmar i decimalform. Hur många timmar ska stå på fakturan?`,
+                    answer: { value: 3.4, unit: 'h' },
+                    solution: `Från 08.00 till 11.24 är det 3 timmar och 24 minuter.
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+24\\ \\mathrm{min} = \\dfrac{24}{60}\\ \\mathrm{h} = 0{,}4\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $3 + 0{,}4 = 3{,}4$ timmar.
+
+**Svar:** 3,4 timmar`,
+                },
+                fordon: {
+                    question: `En lastbilschaufför började sitt pass klockan 05.30 och slutade 14.18. Hon hade 30 minuters rast. Hur lång var arbetstiden i timmar i decimalform?`,
+                    answer: { value: 8.3, unit: 'h' },
+                    solution: `Från 05.30 till 14.18 är det 8 timmar och 48 minuter. Rasten räknas bort:
+
+$$
+8\\ \\mathrm{h}\\ 48\\ \\mathrm{min} - 30\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 18\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+18\\ \\mathrm{min} = \\dfrac{18}{60}\\ \\mathrm{h} = 0{,}3\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}3 = 8{,}3$ timmar.
+
+**Svar:** 8,3 timmar`,
+                },
+                frisor: {
+                    question: `Noah arbetade i salongen från klockan 10.00 till 19.00 och hade 45 minuters lunch. Arbetstiden ska skrivas i timmar i decimalform. Vilket tal ska han skriva?`,
+                    answer: { value: 8.25, unit: 'h' },
+                    solution: `Från 10.00 till 19.00 är det 9 timmar. Rasten räknas bort:
+
+$$
+9\\ \\mathrm{h} - 45\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 15\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+15\\ \\mathrm{min} = \\dfrac{15}{60}\\ \\mathrm{h} = 0{,}25\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}25 = 8{,}25$ timmar.
+
+**Svar:** 8,25 timmar`,
+                },
+                handel: {
+                    question: `Elsa arbetade i kassan från klockan 15.00 till 21.42 med 30 minuters rast. Arbetstiden ska skrivas i timmar i decimalform. Vilket tal ska hon skriva?`,
+                    answer: { value: 6.2, unit: 'h' },
+                    solution: `Från 15.00 till 21.42 är det 6 timmar och 42 minuter. Rasten räknas bort:
+
+$$
+6\\ \\mathrm{h}\\ 42\\ \\mathrm{min} - 30\\ \\mathrm{min} = 6\\ \\mathrm{h}\\ 12\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+12\\ \\mathrm{min} = \\dfrac{12}{60}\\ \\mathrm{h} = 0{,}2\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $6 + 0{,}2 = 6{,}2$ timmar.
+
+**Svar:** 6,2 timmar`,
+                },
+                hotell: {
+                    question: `En receptionist arbetade från klockan 14.30 till 23.15 med 30 minuters rast. Arbetstiden ska skrivas i timmar i decimalform. Vilket tal blir det?`,
+                    answer: { value: 8.25, unit: 'h' },
+                    solution: `Från 14.30 till 23.15 är det 8 timmar och 45 minuter. Rasten räknas bort:
+
+$$
+8\\ \\mathrm{h}\\ 45\\ \\mathrm{min} - 30\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 15\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+15\\ \\mathrm{min} = \\dfrac{15}{60}\\ \\mathrm{h} = 0{,}25\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}25 = 8{,}25$ timmar.
+
+**Svar:** 8,25 timmar`,
+                },
+                industri: {
+                    question: `En operatör arbetade förmiddagsskiftet från klockan 14.30 till 23.24 med 30 minuters rast. Hur lång var arbetstiden i timmar i decimalform?`,
+                    answer: { value: 8.4, unit: 'h' },
+                    solution: `Från 14.30 till 23.24 är det 8 timmar och 54 minuter. Rasten räknas bort:
+
+$$
+8\\ \\mathrm{h}\\ 54\\ \\mathrm{min} - 30\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 24\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+24\\ \\mathrm{min} = \\dfrac{24}{60}\\ \\mathrm{h} = 0{,}4\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}4 = 8{,}4$ timmar.
+
+**Svar:** 8,4 timmar`,
+                },
+                natur: {
+                    question: `En djurskötare började i ladugården klockan 06.00 och slutade 15.00. Hon hade 45 minuters rast. Hur lång var arbetstiden i timmar i decimalform?`,
+                    answer: { value: 8.25, unit: 'h' },
+                    solution: `Från 06.00 till 15.00 är det 9 timmar. Rasten räknas bort:
+
+$$
+9\\ \\mathrm{h} - 45\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 15\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+15\\ \\mathrm{min} = \\dfrac{15}{60}\\ \\mathrm{h} = 0{,}25\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}25 = 8{,}25$ timmar.
+
+**Svar:** 8,25 timmar`,
+                },
+                restaurang: {
+                    question: `En kock arbetade från klockan 15.00 till 23.45 med 30 minuters rast. Arbetstiden ska skrivas in i timmar i decimalform. Vilket tal ska stå i tidrapporten?`,
+                    answer: { value: 8.25, unit: 'h' },
+                    solution: `Från 15.00 till 23.45 är det 8 timmar och 45 minuter. Rasten räknas bort:
+
+$$
+8\\ \\mathrm{h}\\ 45\\ \\mathrm{min} - 30\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 15\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+15\\ \\mathrm{min} = \\dfrac{15}{60}\\ \\mathrm{h} = 0{,}25\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}25 = 8{,}25$ timmar.
+
+**Svar:** 8,25 timmar`,
+                },
+                vvs: {
+                    question: `En rörmokare arbetade från klockan 07.30 till 12.15. Arbetstiden ska skrivas i timmar i decimalform i tidrapporten. Vilket tal ska han skriva?`,
+                    answer: { value: 4.75, unit: 'h' },
+                    solution: `Från 07.30 till 12.15 är det 4 timmar och 45 minuter.
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+45\\ \\mathrm{min} = \\dfrac{45}{60}\\ \\mathrm{h} = 0{,}75\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $4 + 0{,}75 = 4{,}75$ timmar.
+
+**Svar:** 4,75 timmar`,
+                },
+                vard: {
+                    question: `En undersköterska arbetade kvällspasset från klockan 06.45 till 15.27 med 30 minuters rast. Hur lång var arbetstiden i timmar i decimalform?`,
+                    answer: { value: 8.2, unit: 'h' },
+                    solution: `Från 06.45 till 15.27 är det 8 timmar och 42 minuter. Rasten räknas bort:
+
+$$
+8\\ \\mathrm{h}\\ 42\\ \\mathrm{min} - 30\\ \\mathrm{min} = 8\\ \\mathrm{h}\\ 12\\ \\mathrm{min}
+$$
+
+En timme är 60 minuter, så minuterna delas med 60:
+
+$$
+12\\ \\mathrm{min} = \\dfrac{12}{60}\\ \\mathrm{h} = 0{,}2\\ \\mathrm{h}
+$$
+
+Arbetstiden är alltså $8 + 0{,}2 = 8{,}2$ timmar.
+
+**Svar:** 8,2 timmar`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många sekunder är 3 minuter och 20 sekunder?`,
+            answer: { value: 200, unit: 's' },
+            solution: `En minut är 60 s:
+
+$$ 3 \\cdot 60\\ \\mathrm{s} + 20\\ \\mathrm{s} = 180\\ \\mathrm{s} + 20\\ \\mathrm{s} = 200\\ \\mathrm{s} $$
+
+**Svar:** 200 s`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Leo skriver att han arbetat 7,3 timmar, och menar 7 timmar och 30 minuter. Vad är fel?`,
+            choices: [
+                `Inget, det stämmer.`,
+                `7 h 30 min är 7,5 h. 7,3 h är 7 h 18 min.`,
+                `7 h 30 min är 7,03 h.`,
+                `7 h 30 min är 7,6 h.`,
+            ],
+            correct: 1,
+            solution: `30 minuter är en halv timme:
+
+$$ \\dfrac{30}{60}\\ \\mathrm{h} = 0{,}5\\ \\mathrm{h} $$
+
+Och 0,3 timme är $0{,}3 \\cdot 60 = 18$ minuter.
+
+**Svar:** 7 h 30 min är 7,5 h. 7,3 h är 7 h 18 min.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett snickeri sågar en planka som är 3,6 m lång i bitar som är 45 cm. Hur många hela bitar blir det, om man bortser från sågspåret?`,
+            answer: { value: 8, unit: 'bitar' },
+            solution: `Vi skriver båda måtten i centimeter: 3,6 m = 360 cm.
+
+$$ \\dfrac{360}{45} = 8 $$
+
+**Svar:** 8 bitar`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Handbagaget på ett flyg får väga högst 8 kg. Väskan väger 1,8 kg, datorn 900 g och en påse med kläder 2 500 g. Hur mycket väger de tillsammans?`,
+            answer: { value: 5.2, unit: 'kg' },
+            solution: `Vi skriver alla mått i kg, så att de kan adderas.
+
+$$
+900\\ \\mathrm{g} = 0{,}9\\ \\mathrm{kg}
+$$
+
+$$
+2\\,500\\ \\mathrm{g} = 2{,}5\\ \\mathrm{kg}
+$$
+
+Sammanlagt:
+
+$$
+1{,}8 + 0{,}9 + 2{,}5 = 5{,}2
+$$
+
+**Svar:** 5,2 kg`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsgrupp går en tipspromenad i tre delar: 1,2 km till skogen, 1 300 m genom skogen och 2 700 m tillbaka. Hur lång är promenaden sammanlagt?`,
+                    answer: { value: 5.2, unit: 'km' },
+                    solution: `Vi skriver alla mått i km, så att de kan adderas.
+
+$$
+1\\,300\\ \\mathrm{m} = 1{,}3\\ \\mathrm{km}
+$$
+
+$$
+2\\,700\\ \\mathrm{m} = 2{,}7\\ \\mathrm{km}
+$$
+
+Sammanlagt:
+
+$$
+1{,}2 + 1{,}3 + 2{,}7 = 5{,}2
+$$
+
+**Svar:** 5,2 km`,
+                },
+                bygg: {
+                    question: `Ett golv behöver tre bitar golvlist: 2,4 m, 170 cm och 1 300 mm. Hur många meter list behövs sammanlagt, om man bortser från spill?`,
+                    answer: { value: 5.4, unit: 'm' },
+                    solution: `Vi skriver alla mått i m, så att de kan adderas.
+
+$$
+170\\ \\mathrm{cm} = 1{,}7\\ \\mathrm{m}
+$$
+
+$$
+1\\,300\\ \\mathrm{mm} = 1{,}3\\ \\mathrm{m}
+$$
+
+Sammanlagt:
+
+$$
+2{,}4 + 1{,}7 + 1{,}3 = 5{,}4
+$$
+
+**Svar:** 5,4 m`,
+                },
+                el: {
+                    question: `En elektriker drar tre kablar från samma kabeltrumma: 12 m, 700 cm och 3 000 mm. Hur många meter kabel går åt sammanlagt?`,
+                    answer: { value: 22, unit: 'm' },
+                    solution: `Vi skriver alla mått i m, så att de kan adderas.
+
+$$
+700\\ \\mathrm{cm} = 7\\ \\mathrm{m}
+$$
+
+$$
+3\\,000\\ \\mathrm{mm} = 3\\ \\mathrm{m}
+$$
+
+Sammanlagt:
+
+$$
+12 + 7 + 3 = 22
+$$
+
+**Svar:** 22 m`,
+                },
+                fordon: {
+                    question: `En lastbil lastas med en maskin som väger 2,4 ton och två lastpallar som väger 350 kg och 450 kg. Hur stor är lasten sammanlagt?`,
+                    answer: { value: 3200, unit: 'kg' },
+                    solution: `Vi skriver alla mått i kg, så att de kan adderas.
+
+$$
+2{,}4\\ \\text{ton} = 2\\,400\\ \\mathrm{kg}
+$$
+
+Sammanlagt:
+
+$$
+2\\,400 + 350 + 450 = 3\\,200
+$$
+
+**Svar:** 3 200 kg`,
+                },
+                frisor: {
+                    question: `Salongen skickar tillbaka en leverans. Paketet innehåller hårfärg som väger 2,4 kg, oxidant som väger 3 600 g och schampo som väger 0,8 kg. Hur mycket väger innehållet sammanlagt?`,
+                    answer: { value: 6.8, unit: 'kg' },
+                    solution: `Vi skriver alla mått i kg, så att de kan adderas.
+
+$$
+3\\,600\\ \\mathrm{g} = 3{,}6\\ \\mathrm{kg}
+$$
+
+Sammanlagt:
+
+$$
+2{,}4 + 3{,}6 + 0{,}8 = 6{,}8
+$$
+
+**Svar:** 6,8 kg`,
+                },
+                handel: {
+                    question: `En webbutik packar en order med tre varor som väger 1,6 kg, 1 700 g och 4 100 g. Frakten beror på vikten. Hur mycket väger varorna sammanlagt?`,
+                    answer: { value: 7.4, unit: 'kg' },
+                    solution: `Vi skriver alla mått i kg, så att de kan adderas.
+
+$$
+1\\,700\\ \\mathrm{g} = 1{,}7\\ \\mathrm{kg}
+$$
+
+$$
+4\\,100\\ \\mathrm{g} = 4{,}1\\ \\mathrm{kg}
+$$
+
+Sammanlagt:
+
+$$
+1{,}6 + 1{,}7 + 4{,}1 = 7{,}4
+$$
+
+**Svar:** 7,4 kg`,
+                },
+                hotell: {
+                    question: `Hotellet erbjuder en guidad vandring i tre etapper: 2,8 km, 2 800 m och 1 600 m. Hur lång är vandringen sammanlagt?`,
+                    answer: { value: 7.2, unit: 'km' },
+                    solution: `Vi skriver alla mått i km, så att de kan adderas.
+
+$$
+2\\,800\\ \\mathrm{m} = 2{,}8\\ \\mathrm{km}
+$$
+
+$$
+1\\,600\\ \\mathrm{m} = 1{,}6\\ \\mathrm{km}
+$$
+
+Sammanlagt:
+
+$$
+2{,}8 + 2{,}8 + 1{,}6 = 7{,}2
+$$
+
+**Svar:** 7,2 km`,
+                },
+                industri: {
+                    question: `Tre bitar ska kapas från en stålstång: 1,25 m, 960 mm och 144 cm. Hur lång stång går åt sammanlagt, om man bortser från sågspåret?`,
+                    answer: { value: 3.65, unit: 'm' },
+                    solution: `Vi skriver alla mått i m, så att de kan adderas.
+
+$$
+960\\ \\mathrm{mm} = 0{,}96\\ \\mathrm{m}
+$$
+
+$$
+144\\ \\mathrm{cm} = 1{,}44\\ \\mathrm{m}
+$$
+
+Sammanlagt:
+
+$$
+1{,}25 + 0{,}96 + 1{,}44 = 3{,}65
+$$
+
+**Svar:** 3,65 m`,
+                },
+                natur: {
+                    question: `En hage ska stängslas längs tre sidor som är 120 m, 0,7 km och 80 m. Hur många meter stängsel behövs?`,
+                    answer: { value: 900, unit: 'm' },
+                    solution: `Vi skriver alla mått i m, så att de kan adderas.
+
+$$
+0{,}7\\ \\mathrm{km} = 700\\ \\mathrm{m}
+$$
+
+Sammanlagt:
+
+$$
+120 + 700 + 80 = 900
+$$
+
+**Svar:** 900 m`,
+                },
+                restaurang: {
+                    question: `Till dagens bakning går det åt 1,5 kg vetemjöl till bröd, 1 200 g till pajdeg och 800 g till kakor. Hur mycket vetemjöl går åt sammanlagt?`,
+                    answer: { value: 3.5, unit: 'kg' },
+                    solution: `Vi skriver alla mått i kg, så att de kan adderas.
+
+$$
+1\\,200\\ \\mathrm{g} = 1{,}2\\ \\mathrm{kg}
+$$
+
+$$
+800\\ \\mathrm{g} = 0{,}8\\ \\mathrm{kg}
+$$
+
+Sammanlagt:
+
+$$
+1{,}5 + 1{,}2 + 0{,}8 = 3{,}5
+$$
+
+**Svar:** 3,5 kg`,
+                },
+                vvs: {
+                    question: `Tre bitar kopparrör ska kapas: 3,2 m, 290 cm och 1 700 mm. Hur många meter rör går åt sammanlagt, om man bortser från spill?`,
+                    answer: { value: 7.8, unit: 'm' },
+                    solution: `Vi skriver alla mått i m, så att de kan adderas.
+
+$$
+290\\ \\mathrm{cm} = 2{,}9\\ \\mathrm{m}
+$$
+
+$$
+1\\,700\\ \\mathrm{mm} = 1{,}7\\ \\mathrm{m}
+$$
+
+Sammanlagt:
+
+$$
+3{,}2 + 2{,}9 + 1{,}7 = 7{,}8
+$$
+
+**Svar:** 7,8 m`,
+                },
+                vard: {
+                    question: `En brukare går med rollator i tre etapper vid gångträningen: 250 m till parken, 0,8 km runt dammen och 150 m tillbaka. Hur långt går brukaren sammanlagt?`,
+                    answer: { value: 1200, unit: 'm' },
+                    solution: `Vi skriver alla mått i m, så att de kan adderas.
+
+$$
+0{,}8\\ \\mathrm{km} = 800\\ \\mathrm{m}
+$$
+
+Sammanlagt:
+
+$$
+250 + 800 + 150 = 1\\,200
+$$
+
+**Svar:** 1 200 m`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur många timmar i decimalform är 2 h 48 min?`,
+            answer: { value: 2.8, unit: 'h' },
+            solution: `Minuterna delas med 60:
+
+$$ \\dfrac{48}{60}\\ \\mathrm{h} = 0{,}8\\ \\mathrm{h} $$
+
+Alltså $2 + 0{,}8 = 2{,}8$ timmar.
+
+**Svar:** 2,8 h`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett recept för 4 personer behöver 300 g köttfärs. Hur många kilogram behövs till 30 personer?`,
+            answer: { value: 2.25, unit: 'kg' },
+            solution: `Till en person behövs $\\dfrac{300}{4} = 75$ g. Till 30 personer:
+
+$$ 30 \\cdot 75\\ \\mathrm{g} = 2\\,250\\ \\mathrm{g} = 2{,}25\\ \\mathrm{kg} $$
+
+**Svar:** 2,25 kg`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett lopp tog 1 h 52 min 30 s. Hur lång tid är det i timmar i decimalform?`,
+            choices: [
+                `1,875 h`,
+                `1,525 h`,
+                `1,52 h`,
+                `1,9 h`,
+            ],
+            correct: 0,
+            solution: `30 s är en halv minut, så tiden är 1 h 52,5 min. Minuterna delas med 60:
+
+$$ \\dfrac{52{,}5}{60}\\ \\mathrm{h} = 0{,}875\\ \\mathrm{h} $$
+
+**Svar:** 1,875 h`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En leverans väger 2,4 ton. Den lastas på pallar som får väga högst 600 kg var. Hur många pallar behövs minst?`,
+            answer: { value: 4, unit: 'pallar' },
+            solution: `2,4 ton är 2 400 kg:
+
+$$ \\dfrac{2\\,400}{600} = 4 $$
+
+**Svar:** 4 pallar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Maja har timlönen 168 kr. En vecka arbetade hon 6 h 45 min, 7 h 30 min och 4 h 15 min. Hur mycket tjänade hon?`,
+            answer: { value: 3108, unit: 'kr' },
+            solution: `Vi skriver tiderna i decimalform: 6,75 h, 7,5 h och 4,25 h. Sammanlagt:
+
+$$ 6{,}75 + 7{,}5 + 4{,}25 = 18{,}5 $$
+
+timmar. Lönen är
+
+$$ 18{,}5 \\cdot 168\\ \\mathrm{kr} = 3\\,108\\ \\mathrm{kr} $$
+
+**Svar:** 3 108 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett tåg avgår 22.47 och är framme 01.15 nästa dag. Hur lång är resan?`,
+            choices: [
+                `2 h 32 min`,
+                `3 h 28 min`,
+                `21 h 32 min`,
+                `2 h 28 min`,
+            ],
+            correct: 3,
+            solution: `Från 22.47 till midnatt är det 1 h 13 min. Från midnatt till 01.15 är det 1 h 15 min. Sammanlagt:
+
+$$ 1\\ \\mathrm{h}\\ 13\\ \\mathrm{min} + 1\\ \\mathrm{h}\\ 15\\ \\mathrm{min} = 2\\ \\mathrm{h}\\ 28\\ \\mathrm{min} $$
+
+**Svar:** 2 h 28 min`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett plåtark är 0,8 mm tjockt. Hur hög blir en trave med 250 ark? Svara i centimeter.`,
+            answer: { value: 20, unit: 'cm' },
+            solution: `$$ 250 \\cdot 0{,}8\\ \\mathrm{mm} = 200\\ \\mathrm{mm} $$
+
+En centimeter är 10 mm, så $200\\ \\mathrm{mm} = 20\\ \\mathrm{cm}$.
+
+**Svar:** 20 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En maskin tillverkar en detalj på 45 sekunder. Hur många detaljer hinner den tillverka under ett skift på 7,5 timmar?`,
+            answer: { value: 600, unit: 'detaljer' },
+            solution: `Skiftet i sekunder:
+
+$$ 7{,}5 \\cdot 60 \\cdot 60\\ \\mathrm{s} = 27\\,000\\ \\mathrm{s} $$
+
+Antalet detaljer:
+
+$$ \\dfrac{27\\,000}{45} = 600 $$
+
+**Svar:** 600 detaljer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En rulle tejp innehåller 66 m. Varje kartong förslutes med 1,1 m tejp. Hur många kartonger räcker 5 rullar till?`,
+            answer: { value: 300, unit: 'kartonger' },
+            solution: `Tejpen räcker till $\\dfrac{66}{1{,}1} = 60$ kartonger per rulle, och
+
+$$ 5 \\cdot 60 = 300 $$
+
+**Svar:** 300 kartonger`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket är störst: 0,35 ton, 3 500 hg eller 350 000 g?`,
+            choices: [
+                `0,35 ton`,
+                `3 500 hg`,
+                `350 000 g`,
+                `De är lika stora.`,
+            ],
+            correct: 3,
+            solution: `I kilogram: 0,35 ton = 350 kg, 3 500 hg = 350 kg och 350 000 g = 350 kg.
+
+**Svar:** De är lika stora.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Wilma springer 400 m på 1 min 20 s. Hur lång tid skulle 5 km ta i samma takt? Svara i minuter.`,
+            answer: { value: 16.6666667, unit: 'min' },
+            solution: `5 km är 5 000 m, alltså $\\dfrac{5\\,000}{400} = 12{,}5$ gånger så långt. 1 min 20 s är 80 s:
+
+$$ 12{,}5 \\cdot 80\\ \\mathrm{s} = 1\\,000\\ \\mathrm{s} $$
+
+I minuter: $\\dfrac{1\\,000}{60} \\approx 16{,}7$ min, alltså 16 min 40 s.
+
+**Svar:** Cirka 16,7 min, alltså 16 min 40 s`,
+        },
+    ],
+    'ma1a-2.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många liter är $4\\ \\mathrm{dm}^3$?`,
+            answer: { value: 4, unit: 'liter' },
+            solution: `En kubikdecimeter är en liter.
+
+**Svar:** 4 liter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många deciliter är 1,5 liter?`,
+            answer: { value: 15, unit: 'dl' },
+            solution: `En liter är 10 dl:
+
+$$ 1{,}5 \\cdot 10\\ \\mathrm{dl} = 15\\ \\mathrm{dl} $$
+
+**Svar:** 15 dl`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många kvadratdecimeter är $1\\ \\mathrm{m}^2$?`,
+            choices: [
+                `10`,
+                `1 000`,
+                `100`,
+                `10 000`,
+            ],
+            correct: 2,
+            solution: `En kvadrat med sidan 1 m har sidan 10 dm. Den rymmer $10 \\cdot 10 = 100$ kvadrater med sidan 1 dm.
+
+**Svar:** 100`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många liter är $3\\ \\mathrm{m}^3$?`,
+            answer: { value: 3000, unit: 'liter' },
+            solution: `En kubikmeter är 1 000 liter:
+
+$$ 3 \\cdot 1\\,000\\ \\text{liter} = 3\\,000\\ \\text{liter} $$
+
+**Svar:** 3 000 liter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En flaska innehåller 33 cl. Hur många milliliter är det?`,
+            choices: [
+                `3,3 ml`,
+                `330 ml`,
+                `3 300 ml`,
+                `33 ml`,
+            ],
+            correct: 1,
+            solution: `En centiliter är 10 ml:
+
+$$ 33 \\cdot 10\\ \\mathrm{ml} = 330\\ \\mathrm{ml} $$
+
+**Svar:** 330 ml`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett akvarium har innermåtten 60 × 30 × 35 cm. Hur många liter vatten rymmer det?`,
+            answer: { value: 63, unit: 'liter' },
+            solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 6 dm, 3 dm, 3,5 dm.
+
+$$
+6 \\cdot 3 \\cdot 3{,}5\\ \\mathrm{dm}^3 = 63\\ \\mathrm{dm}^3 = 63\\ \\text{liter}
+$$
+
+**Svar:** 63 liter`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Förskolans sandlåda är 120 × 100 × 20 cm och ska fyllas med sand. Hur många liter sand behövs?`,
+                    answer: { value: 240, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 12 dm, 10 dm, 2 dm.
+
+$$
+12 \\cdot 10 \\cdot 2\\ \\mathrm{dm}^3 = 240\\ \\mathrm{dm}^3 = 240\\ \\text{liter}
+$$
+
+**Svar:** 240 liter`,
+                },
+                bygg: {
+                    question: `En plint till en altan ska gjutas i en form som är 50 × 50 × 30 cm. Hur många liter betong går åt?`,
+                    answer: { value: 75, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 5 dm, 5 dm, 3 dm.
+
+$$
+5 \\cdot 5 \\cdot 3\\ \\mathrm{dm}^3 = 75\\ \\mathrm{dm}^3 = 75\\ \\text{liter}
+$$
+
+**Svar:** 75 liter`,
+                },
+                el: {
+                    question: `Ett kylskåp har innermåtten 55 × 50 × 140 cm. Hur många liter är kylskåpets volym?`,
+                    answer: { value: 385, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 5,5 dm, 5 dm, 14 dm.
+
+$$
+5{,}5 \\cdot 5 \\cdot 14\\ \\mathrm{dm}^3 = 385\\ \\mathrm{dm}^3 = 385\\ \\text{liter}
+$$
+
+**Svar:** 385 liter`,
+                },
+                fordon: {
+                    question: `Lastutrymmet i en skåpbil är 2,5 × 1,6 × 1,5 m. Hur många kubikmeter rymmer lastutrymmet?`,
+                    answer: { value: 6, unit: 'm³' },
+                    solution: `Måtten är i meter, så volymen blir i kubikmeter:
+
+$$
+2{,}5 \\cdot 1{,}6 \\cdot 1{,}5\\ \\mathrm{m}^3 = 6\\ \\mathrm{m}^3
+$$
+
+**Svar:** 6 m³`,
+                },
+                frisor: {
+                    question: `En resväska till handbagaget har innermåtten 40 × 30 × 20 cm. Hur många liter rymmer den?`,
+                    answer: { value: 24, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 4 dm, 3 dm, 2 dm.
+
+$$
+4 \\cdot 3 \\cdot 2\\ \\mathrm{dm}^3 = 24\\ \\mathrm{dm}^3 = 24\\ \\text{liter}
+$$
+
+**Svar:** 24 liter`,
+                },
+                handel: {
+                    question: `En frysbox i butiken har innermåtten 120 × 60 × 80 cm. Hur många liter rymmer den?`,
+                    answer: { value: 576, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 12 dm, 6 dm, 8 dm.
+
+$$
+12 \\cdot 6 \\cdot 8\\ \\mathrm{dm}^3 = 576\\ \\mathrm{dm}^3 = 576\\ \\text{liter}
+$$
+
+**Svar:** 576 liter`,
+                },
+                hotell: {
+                    question: `Hotellets badtunna har formen av ett rätblock med innermåtten 2,5 × 2 × 0,8 m. Hur många kubikmeter vatten rymmer den?`,
+                    answer: { value: 4, unit: 'm³' },
+                    solution: `Måtten är i meter, så volymen blir i kubikmeter:
+
+$$
+2{,}5 \\cdot 2 \\cdot 0{,}8\\ \\mathrm{m}^3 = 4\\ \\mathrm{m}^3
+$$
+
+**Svar:** 4 m³`,
+                },
+                industri: {
+                    question: `Skärvätsketanken till en maskin har innermåtten 100 × 60 × 40 cm. Hur många liter rymmer den?`,
+                    answer: { value: 240, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 10 dm, 6 dm, 4 dm.
+
+$$
+10 \\cdot 6 \\cdot 4\\ \\mathrm{dm}^3 = 240\\ \\mathrm{dm}^3 = 240\\ \\text{liter}
+$$
+
+**Svar:** 240 liter`,
+                },
+                natur: {
+                    question: `Ett vattentråg i hagen har innermåtten 150 × 50 × 30 cm. Hur många liter vatten rymmer det?`,
+                    answer: { value: 225, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 15 dm, 5 dm, 3 dm.
+
+$$
+15 \\cdot 5 \\cdot 3\\ \\mathrm{dm}^3 = 225\\ \\mathrm{dm}^3 = 225\\ \\text{liter}
+$$
+
+**Svar:** 225 liter`,
+                },
+                restaurang: {
+                    question: `En degback i bageriet har innermåtten 60 × 40 × 20 cm. Hur många liter rymmer den?`,
+                    answer: { value: 48, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 6 dm, 4 dm, 2 dm.
+
+$$
+6 \\cdot 4 \\cdot 2\\ \\mathrm{dm}^3 = 48\\ \\mathrm{dm}^3 = 48\\ \\text{liter}
+$$
+
+**Svar:** 48 liter`,
+                },
+                vvs: {
+                    question: `Ett badkar har formen av ett rätblock med innermåtten 160 × 70 × 40 cm, upp till bräddavloppet. Hur många liter vatten ryms?`,
+                    answer: { value: 448, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 16 dm, 7 dm, 4 dm.
+
+$$
+16 \\cdot 7 \\cdot 4\\ \\mathrm{dm}^3 = 448\\ \\mathrm{dm}^3 = 448\\ \\text{liter}
+$$
+
+**Svar:** 448 liter`,
+                },
+                vard: {
+                    question: `Läkemedelskylen på avdelningen har innermåtten 50 × 45 × 60 cm. Hur många liter är dess volym?`,
+                    answer: { value: 135, unit: 'liter' },
+                    solution: `En kubikdecimeter är en liter. Därför skriver vi måtten i decimeter: 5 dm, 4,5 dm, 6 dm.
+
+$$
+5 \\cdot 4{,}5 \\cdot 6\\ \\mathrm{dm}^3 = 135\\ \\mathrm{dm}^3 = 135\\ \\text{liter}
+$$
+
+**Svar:** 135 liter`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett rum är 4 m långt och 3,5 m brett. Hur stor är golvarean?`,
+            answer: { value: 14, unit: 'm²' },
+            solution: `$$ 4\\ \\mathrm{m} \\cdot 3{,}5\\ \\mathrm{m} = 14\\ \\mathrm{m}^2 $$
+
+**Svar:** $14\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Elias säger att $1\\ \\mathrm{m}^3$ är 100 liter, eftersom 1 m är 10 dm och $10 \\cdot 10 = 100$. Vad har han missat?`,
+            choices: [
+                `Ingenting, han har rätt.`,
+                `En kubikmeter är 10 liter.`,
+                `Volym har tre riktningar, så det blir $10 \\cdot 10 \\cdot 10 = 1\\,000$ liter.`,
+                `En kubikmeter är 10 000 liter.`,
+            ],
+            correct: 2,
+            solution: `En kub med sidan 10 dm har volymen $10 \\cdot 10 \\cdot 10 = 1\\,000\\ \\mathrm{dm}^3$, och varje kubikdecimeter är en liter.
+
+**Svar:** Volym har tre riktningar, så det blir $10 \\cdot 10 \\cdot 10 = 1\\,000$ liter.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur många kvadratmeter är $35\\,000\\ \\mathrm{cm}^2$?`,
+            answer: { value: 3.5, unit: 'm²' },
+            solution: `En kvadratmeter är $10\\,000\\ \\mathrm{cm}^2$:
+
+$$ \\dfrac{35\\,000}{10\\,000}\\ \\mathrm{m}^2 = 3{,}5\\ \\mathrm{m}^2 $$
+
+**Svar:** $3{,}5\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En dunk rymmer 25 liter. Hur många kubikmeter är det?`,
+            answer: { value: 0.025, unit: 'm³' },
+            solution: `En kubikmeter är 1 000 liter:
+
+$$ \\dfrac{25}{1\\,000}\\ \\mathrm{m}^3 = 0{,}025\\ \\mathrm{m}^3 $$
+
+**Svar:** $0{,}025\\ \\mathrm{m}^3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En dos medicin är 7,5 ml. Hur många doser finns i en flaska med 1,5 dl?`,
+            answer: { value: 20, unit: 'doser' },
+            solution: `1,5 dl är 150 ml:
+
+$$ \\dfrac{150}{7{,}5} = 20 $$
+
+**Svar:** 20 doser`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En åker är 2,4 ha. Hur många kvadratmeter är det?`,
+            answer: { value: 24000, unit: 'm²' },
+            solution: `En hektar är $10\\,000\\ \\mathrm{m}^2$:
+
+$$ 2{,}4 \\cdot 10\\,000\\ \\mathrm{m}^2 = 24\\,000\\ \\mathrm{m}^2 $$
+
+**Svar:** $24\\,000\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket är störst?`,
+            choices: [
+                `0,6 liter`,
+                `55 cl`,
+                `580 ml`,
+                `$620\\ \\mathrm{cm}^3$`,
+            ],
+            correct: 3,
+            solution: `I milliliter: 0,6 liter = 600 ml, 55 cl = 550 ml, 580 ml och $620\\ \\mathrm{cm}^3 = 620$ ml.
+
+**Svar:** $620\\ \\mathrm{cm}^3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En betongplatta är 4 m lång, 3 m bred och 10 cm tjock. Hur många kubikmeter betong går åt?`,
+            answer: { value: 1.2, unit: 'm³' },
+            solution: `Tjockleken i meter är 0,1 m:
+
+$$ 4 \\cdot 3 \\cdot 0{,}1\\ \\mathrm{m}^3 = 1{,}2\\ \\mathrm{m}^3 $$
+
+**Svar:** $1{,}2\\ \\mathrm{m}^3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En pool är 8 m lång och 4 m bred, och vattnet står 1,2 m djupt. En vattenslang ger 20 liter per minut. Hur många timmar tar det att fylla poolen?`,
+            answer: { value: 32, unit: 'h' },
+            solution: `Volymen är
+
+$$ 8 \\cdot 4 \\cdot 1{,}2\\ \\mathrm{m}^3 = 38{,}4\\ \\mathrm{m}^3 = 38\\,400\\ \\text{liter} $$
+
+Tiden är $\\dfrac{38\\,400}{20} = 1\\,920$ minuter, och
+
+$$ \\dfrac{1\\,920}{60}\\ \\mathrm{h} = 32\\ \\mathrm{h} $$
+
+**Svar:** 32 h`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett golv är 5,2 m × 3,8 m. Plattorna är 30 cm × 30 cm. Hur många plattor behövs, om man räknar med 10 % spill? Avrunda uppåt till hela plattor.`,
+            answer: { value: 242, unit: 'plattor' },
+            solution: `Golvets area: $5{,}2 \\cdot 3{,}8 = 19{,}76\\ \\mathrm{m}^2$. En platta: $0{,}3 \\cdot 0{,}3 = 0{,}09\\ \\mathrm{m}^2$.
+
+$$ \\dfrac{19{,}76}{0{,}09} \\approx 219{,}6 $$
+
+Med 10 % spill behövs 1,1 gånger så många:
+
+$$ \\dfrac{1{,}1 \\cdot 19{,}76}{0{,}09} \\approx 241{,}5 $$
+
+Avrundat uppåt blir det 242 plattor.
+
+**Svar:** 242 plattor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kub har sidan 2 dm. En annan kub har sidan 4 dm. Hur många liter mer rymmer den större kuben?`,
+            choices: [
+                `8 liter`,
+                `56 liter`,
+                `64 liter`,
+                `16 liter`,
+            ],
+            correct: 1,
+            solution: `Volymerna är $2^3 = 8$ liter och $4^3 = 64$ liter. Skillnaden är
+
+$$ 64 - 8 = 56 $$
+
+liter.
+
+**Svar:** 56 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett tråg är 1,2 m långt, 50 cm brett och 40 cm högt. En häst dricker cirka 40 liter vatten per dygn. Hur många dygn räcker ett fullt tråg till tre hästar?`,
+            answer: { value: 2, unit: 'dygn' },
+            solution: `I decimeter är måtten 12, 5 och 4 dm:
+
+$$ 12 \\cdot 5 \\cdot 4\\ \\mathrm{dm}^3 = 240\\ \\text{liter} $$
+
+Tre hästar dricker $3 \\cdot 40 = 120$ liter per dygn, och $\\dfrac{240}{120} = 2$.
+
+**Svar:** 2 dygn`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En tomt är 1 250 m². Hur många hektar är det?`,
+            answer: { value: 0.125, unit: 'ha' },
+            solution: `$$ \\dfrac{1\\,250}{10\\,000}\\ \\mathrm{ha} = 0{,}125\\ \\mathrm{ha} $$
+
+**Svar:** 0,125 ha`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En målarfärg räcker till $8\\ \\mathrm{m}^2$ per liter. Hur mycket färg behövs för att måla en vägg som är 4 m × 2,5 m två gånger?`,
+            choices: [
+                `1,25 liter`,
+                `2,5 liter`,
+                `5 liter`,
+                `10 liter`,
+            ],
+            correct: 1,
+            solution: `Väggen är $4 \\cdot 2{,}5 = 10\\ \\mathrm{m}^2$. Två gånger är $20\\ \\mathrm{m}^2$:
+
+$$ \\dfrac{20}{8} = 2{,}5 $$
+
+liter.
+
+**Svar:** 2,5 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett glas rymmer 25 cl. Hur många glas kan fyllas ur en kubisk behållare med innermåttet 30 cm?`,
+            answer: { value: 108, unit: 'glas' },
+            solution: `Sidan är 3 dm, så volymen är $3^3 = 27$ liter, alltså 2 700 cl:
+
+$$ \\dfrac{2\\,700}{25} = 108 $$
+
+**Svar:** 108 glas`,
+        },
+    ],
+    'ma1a-2.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En bil kör 150 km på 2 timmar. Vilken är medelhastigheten?`,
+            answer: { value: 75, unit: 'km/h' },
+            solution: `$$ v = \\dfrac{s}{t} = \\dfrac{150\\ \\mathrm{km}}{2\\ \\mathrm{h}} = 75\\ \\mathrm{km/h} $$
+
+**Svar:** 75 km/h`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv 20 m/s i km/h.`,
+            answer: { value: 72, unit: 'km/h' },
+            solution: `Från m/s till km/h multiplicerar vi med 3,6:
+
+$$ 20 \\cdot 3{,}6\\ \\mathrm{km/h} = 72\\ \\mathrm{km/h} $$
+
+**Svar:** 72 km/h`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder enheten kr/kg?`,
+            choices: [
+                `Kilogram per krona`,
+                `Kronor gånger kilogram`,
+                `Kronor per kilogram`,
+                `Kilogram minus kronor`,
+            ],
+            correct: 2,
+            solution: `Snedstrecket läses *per* och betyder delat med: priset i kronor delat med massan i kilogram.
+
+**Svar:** Kronor per kilogram`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett tåg håller 120 km/h i 3 timmar. Hur långt kommer det?`,
+            answer: { value: 360, unit: 'km' },
+            solution: `$$ s = v \\cdot t = 120\\ \\mathrm{km/h} \\cdot 3\\ \\mathrm{h} = 360\\ \\mathrm{km} $$
+
+**Svar:** 360 km`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En påse med 2 kg potatis kostar 30 kr. Vilket är jämförpriset?`,
+            answer: { value: 15, unit: 'kr/kg' },
+            solution: `$$ \\dfrac{30\\ \\mathrm{kr}}{2\\ \\mathrm{kg}} = 15\\ \\mathrm{kr/kg} $$
+
+**Svar:** 15 kr/kg`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Familjen kör 165 km på motorväg med medelhastigheten 110 km/h. Hur lång tid tar resan?`,
+            answer: { value: 90, unit: 'min' },
+            solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{165\\ \\mathrm{km}}{110\\ \\mathrm{km/h}} = 1{,}5\\ \\mathrm{h}
+$$
+
+Det är 1 hel timme och 0,5 h. Vi gör om decimaldelen till minuter:
+
+$$
+0{,}5 \\cdot 60\\ \\mathrm{min} = 30\\ \\mathrm{min}
+$$
+
+I minuter är det sammanlagt $1 \\cdot 60 + 30 = 90$ minuter.
+
+**Svar:** 1 h 30 min, alltså 90 minuter`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidshemmet cyklar 9 km till badplatsen med medelhastigheten 12 km/h. Hur lång tid tar cykelturen?`,
+                    answer: { value: 45, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{9\\ \\mathrm{km}}{12\\ \\mathrm{km/h}} = 0{,}75\\ \\mathrm{h}
+$$
+
+Det är mindre än en timme. Vi gör om till minuter:
+
+$$
+0{,}75 \\cdot 60\\ \\mathrm{min} = 45\\ \\mathrm{min}
+$$
+
+**Svar:** 45 minuter`,
+                },
+                bygg: {
+                    question: `En lastbil med byggmaterial kör 98 km till bygget med medelhastigheten 70 km/h. Hur lång tid tar transporten?`,
+                    answer: { value: 84, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{98\\ \\mathrm{km}}{70\\ \\mathrm{km/h}} = 1{,}4\\ \\mathrm{h}
+$$
+
+Det är 1 hel timme och 0,4 h. Vi gör om decimaldelen till minuter:
+
+$$
+0{,}4 \\cdot 60\\ \\mathrm{min} = 24\\ \\mathrm{min}
+$$
+
+I minuter är det sammanlagt $1 \\cdot 60 + 24 = 84$ minuter.
+
+**Svar:** 1 h 24 min, alltså 84 minuter`,
+                },
+                el: {
+                    question: `Elektrikern kör servicebilen 56 km till en kund med medelhastigheten 70 km/h. Hur lång tid tar resan?`,
+                    answer: { value: 48, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{56\\ \\mathrm{km}}{70\\ \\mathrm{km/h}} = 0{,}8\\ \\mathrm{h}
+$$
+
+Det är mindre än en timme. Vi gör om till minuter:
+
+$$
+0{,}8 \\cdot 60\\ \\mathrm{min} = 48\\ \\mathrm{min}
+$$
+
+**Svar:** 48 minuter`,
+                },
+                fordon: {
+                    question: `En lastbil kör 520 km med medelhastigheten 80 km/h. Hur lång körtid blir det?`,
+                    answer: { value: 390, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{520\\ \\mathrm{km}}{80\\ \\mathrm{km/h}} = 6{,}5\\ \\mathrm{h}
+$$
+
+Det är 6 hela timmar och 0,5 h. Vi gör om decimaldelen till minuter:
+
+$$
+0{,}5 \\cdot 60\\ \\mathrm{min} = 30\\ \\mathrm{min}
+$$
+
+I minuter är det sammanlagt $6 \\cdot 60 + 30 = 390$ minuter.
+
+**Svar:** 6 h 30 min, alltså 390 minuter`,
+                },
+                frisor: {
+                    question: `Frisören åker buss 30 km till salongen. Bussen håller medelhastigheten 40 km/h. Hur lång tid tar bussresan?`,
+                    answer: { value: 45, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{30\\ \\mathrm{km}}{40\\ \\mathrm{km/h}} = 0{,}75\\ \\mathrm{h}
+$$
+
+Det är mindre än en timme. Vi gör om till minuter:
+
+$$
+0{,}75 \\cdot 60\\ \\mathrm{min} = 45\\ \\mathrm{min}
+$$
+
+**Svar:** 45 minuter`,
+                },
+                handel: {
+                    question: `En leveransbil kör 75 km från lagret till butiken med medelhastigheten 60 km/h. Hur lång tid tar leveransen?`,
+                    answer: { value: 75, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{75\\ \\mathrm{km}}{60\\ \\mathrm{km/h}} = 1{,}25\\ \\mathrm{h}
+$$
+
+Det är 1 hel timme och 0,25 h. Vi gör om decimaldelen till minuter:
+
+$$
+0{,}25 \\cdot 60\\ \\mathrm{min} = 15\\ \\mathrm{min}
+$$
+
+I minuter är det sammanlagt $1 \\cdot 60 + 15 = 75$ minuter.
+
+**Svar:** 1 h 15 min, alltså 75 minuter`,
+                },
+                hotell: {
+                    question: `Hotellets transferbuss kör 44 km från flygplatsen med medelhastigheten 88 km/h. Hur lång tid tar transfern?`,
+                    answer: { value: 30, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{44\\ \\mathrm{km}}{88\\ \\mathrm{km/h}} = 0{,}5\\ \\mathrm{h}
+$$
+
+Det är mindre än en timme. Vi gör om till minuter:
+
+$$
+0{,}5 \\cdot 60\\ \\mathrm{min} = 30\\ \\mathrm{min}
+$$
+
+**Svar:** 30 minuter`,
+                },
+                industri: {
+                    question: `En lastbil med stålrör kör 175 km till fabriken med medelhastigheten 70 km/h. Hur lång tid tar transporten?`,
+                    answer: { value: 150, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{175\\ \\mathrm{km}}{70\\ \\mathrm{km/h}} = 2{,}5\\ \\mathrm{h}
+$$
+
+Det är 2 hela timmar och 0,5 h. Vi gör om decimaldelen till minuter:
+
+$$
+0{,}5 \\cdot 60\\ \\mathrm{min} = 30\\ \\mathrm{min}
+$$
+
+I minuter är det sammanlagt $2 \\cdot 60 + 30 = 150$ minuter.
+
+**Svar:** 2 h 30 min, alltså 150 minuter`,
+                },
+                natur: {
+                    question: `En traktor kör 30 km mellan två gårdar med medelhastigheten 24 km/h. Hur lång tid tar det?`,
+                    answer: { value: 75, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{30\\ \\mathrm{km}}{24\\ \\mathrm{km/h}} = 1{,}25\\ \\mathrm{h}
+$$
+
+Det är 1 hel timme och 0,25 h. Vi gör om decimaldelen till minuter:
+
+$$
+0{,}25 \\cdot 60\\ \\mathrm{min} = 15\\ \\mathrm{min}
+$$
+
+I minuter är det sammanlagt $1 \\cdot 60 + 15 = 75$ minuter.
+
+**Svar:** 1 h 15 min, alltså 75 minuter`,
+                },
+                restaurang: {
+                    question: `Cateringbilen kör 81 km till festlokalen med medelhastigheten 54 km/h. Hur lång tid tar resan?`,
+                    answer: { value: 90, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{81\\ \\mathrm{km}}{54\\ \\mathrm{km/h}} = 1{,}5\\ \\mathrm{h}
+$$
+
+Det är 1 hel timme och 0,5 h. Vi gör om decimaldelen till minuter:
+
+$$
+0{,}5 \\cdot 60\\ \\mathrm{min} = 30\\ \\mathrm{min}
+$$
+
+I minuter är det sammanlagt $1 \\cdot 60 + 30 = 90$ minuter.
+
+**Svar:** 1 h 30 min, alltså 90 minuter`,
+                },
+                vvs: {
+                    question: `Rörmokaren kör 51 km till ett jobb med medelhastigheten 60 km/h. Hur lång tid tar resan?`,
+                    answer: { value: 51, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{51\\ \\mathrm{km}}{60\\ \\mathrm{km/h}} = 0{,}85\\ \\mathrm{h}
+$$
+
+Det är mindre än en timme. Vi gör om till minuter:
+
+$$
+0{,}85 \\cdot 60\\ \\mathrm{min} = 51\\ \\mathrm{min}
+$$
+
+**Svar:** 51 minuter`,
+                },
+                vard: {
+                    question: `En undersköterska i hemtjänsten cyklar 12 km till en brukare med medelhastigheten 16 km/h. Hur lång tid tar cykelturen?`,
+                    answer: { value: 45, unit: 'min' },
+                    solution: `Tiden är sträckan delat med hastigheten:
+
+$$
+t = \\dfrac{s}{v} = \\dfrac{12\\ \\mathrm{km}}{16\\ \\mathrm{km/h}} = 0{,}75\\ \\mathrm{h}
+$$
+
+Det är mindre än en timme. Vi gör om till minuter:
+
+$$
+0{,}75 \\cdot 60\\ \\mathrm{min} = 45\\ \\mathrm{min}
+$$
+
+**Svar:** 45 minuter`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många minuter är 0,5 h?`,
+            choices: [
+                `50 min`,
+                `5 min`,
+                `30 min`,
+                `20 min`,
+            ],
+            correct: 2,
+            solution: `$$ 0{,}5 \\cdot 60\\ \\mathrm{min} = 30\\ \\mathrm{min} $$
+
+**Svar:** 30 min`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv 108 km/h i m/s.`,
+            answer: { value: 30, unit: 'm/s' },
+            solution: `Från km/h till m/s dividerar vi med 3,6:
+
+$$ \\dfrac{108}{3{,}6}\\ \\mathrm{m/s} = 30\\ \\mathrm{m/s} $$
+
+**Svar:** 30 m/s`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En flaska med 75 cl diskmedel kostar 24,90 kr. Vilket är jämförpriset?`,
+            choices: [
+                `18,68 kr/l`,
+                `33,20 kr/l`,
+                `3,32 kr/l`,
+                `24,90 kr/l`,
+            ],
+            correct: 1,
+            solution: `75 cl är 0,75 liter:
+
+$$ \\dfrac{24{,}90\\ \\mathrm{kr}}{0{,}75\\ \\mathrm{l}} = 33{,}20\\ \\mathrm{kr/l} $$
+
+**Svar:** 33,20 kr/l`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur många minuter är 1,75 h?`,
+            answer: { value: 105, unit: 'min' },
+            solution: `$$ 1{,}75 \\cdot 60\\ \\mathrm{min} = 105\\ \\mathrm{min} $$
+
+Det är 1 h 45 min.
+
+**Svar:** 105 min`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lina springer 10 km på 50 minuter. Vilken är hennes medelhastighet i km/h?`,
+            answer: { value: 12, unit: 'km/h' },
+            solution: `50 minuter är $\\dfrac{50}{60}$ h. Därför är
+
+$$ v = \\dfrac{10}{\\dfrac{50}{60}}\\ \\mathrm{km/h} = \\dfrac{10 \\cdot 60}{50}\\ \\mathrm{km/h} = 12\\ \\mathrm{km/h} $$
+
+**Svar:** 12 km/h`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Vilken förpackning tvättmedel har lägst jämförpris?`,
+            choices: [
+                `1,5 kg för 69 kr`,
+                `750 g för 39 kr`,
+                `3 kg för 129 kr`,
+                `500 g för 29 kr`,
+            ],
+            correct: 2,
+            solution: `Jämförpriserna är $\\dfrac{69}{1{,}5} = 46$ kr/kg, $\\dfrac{39}{0{,}75} = 52$ kr/kg, $\\dfrac{129}{3} = 43$ kr/kg och $\\dfrac{29}{0{,}5} = 58$ kr/kg.
+
+**Svar:** 3 kg för 129 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En cyklist håller 18 km/h. Hur långt cyklar hon på 40 minuter?`,
+            answer: { value: 12, unit: 'km' },
+            solution: `40 minuter är $\\dfrac{40}{60}$ h:
+
+$$ s = v \\cdot t = 18 \\cdot \\dfrac{40}{60}\\ \\mathrm{km} = 12\\ \\mathrm{km} $$
+
+**Svar:** 12 km`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett jetplan flyger 2 940 km på 3 h 30 min. Vilken är medelhastigheten?`,
+            answer: { value: 840, unit: 'km/h' },
+            solution: `3 h 30 min är 3,5 h:
+
+$$ v = \\dfrac{2\\,940}{3{,}5}\\ \\mathrm{km/h} = 840\\ \\mathrm{km/h} $$
+
+**Svar:** 840 km/h`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En bil förbrukar 0,62 liter bensin per mil. Bensinen kostar 18,40 kr/l. Vad kostar bensinen för en resa på 350 km?`,
+            answer: { value: 399.28, unit: 'kr' },
+            solution: `350 km är 35 mil. Bensinen som går åt:
+
+$$ 35 \\cdot 0{,}62\\ \\mathrm{l} = 21{,}7\\ \\mathrm{l} $$
+
+Kostnaden:
+
+$$ 21{,}7 \\cdot 18{,}40\\ \\mathrm{kr} = 399{,}28\\ \\mathrm{kr} $$
+
+**Svar:** 399,28 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En gepard springer 30 m/s och en bil kör 100 km/h. Vilket påstående stämmer?`,
+            choices: [
+                `Bilen är snabbare.`,
+                `De är lika snabba.`,
+                `Det går inte att jämföra olika enheter.`,
+                `Geparden är snabbare.`,
+            ],
+            correct: 3,
+            solution: `Geparden: $30 \\cdot 3{,}6 = 108$ km/h, vilket är mer än 100 km/h.
+
+**Svar:** Geparden är snabbare.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett lastbilsjobb är 420 km. Föraren kör med medelhastigheten 75 km/h och tar 45 minuters rast. Hur lång tid tar hela resan i timmar?`,
+            answer: { value: 6.35, unit: 'h' },
+            solution: `Körtiden är
+
+$$ t = \\dfrac{420}{75}\\ \\mathrm{h} = 5{,}6\\ \\mathrm{h} $$
+
+45 minuter är $\\dfrac{45}{60} = 0{,}75$ h, så hela resan tar
+
+$$ 5{,}6 + 0{,}75\\ \\mathrm{h} = 6{,}35\\ \\mathrm{h} $$
+
+Det är 6 h 21 min.
+
+**Svar:** 6,35 h`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Nötfärs kostar 119 kr/kg. Hur mycket kostar ett paket med 800 g?`,
+            answer: { value: 95.2, unit: 'kr' },
+            solution: `800 g är 0,8 kg:
+
+$$ 119 \\cdot 0{,}8\\ \\mathrm{kr} = 95{,}20\\ \\mathrm{kr} $$
+
+**Svar:** 95,20 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En kran fyller ett kar med 12 liter per minut. Hur många kubikmeter är det per timme?`,
+            choices: [
+                `0,72 m³/h`,
+                `7,2 m³/h`,
+                `0,2 m³/h`,
+                `720 m³/h`,
+            ],
+            correct: 0,
+            solution: `På en timme rinner $12 \\cdot 60 = 720$ liter, och 1 000 liter är $1\\ \\mathrm{m}^3$:
+
+$$ \\dfrac{720}{1\\,000}\\ \\mathrm{m}^3 = 0{,}72\\ \\mathrm{m}^3 $$
+
+**Svar:** 0,72 m³/h`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ljudet från en blixt rör sig 340 m/s. Du hör åskan 6 sekunder efter blixten. Hur långt bort slog blixten ned, i kilometer?`,
+            answer: { value: 2.04, unit: 'km' },
+            solution: `$$ s = v \\cdot t = 340 \\cdot 6\\ \\mathrm{m} = 2\\,040\\ \\mathrm{m} = 2{,}04\\ \\mathrm{km} $$
+
+**Svar:** 2,04 km`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Butik A säljer kaffe för 54,90 kr per 450 g. Butik B har ett erbjudande: tre paket med 500 g för 149 kr. Hur mycket billigare per kilogram är erbjudandet?`,
+            choices: [
+                `22,67 kr/kg`,
+                `2,67 kr/kg`,
+                `12,67 kr/kg`,
+                `0,97 kr/kg`,
+            ],
+            correct: 0,
+            solution: `Butik A: $\\dfrac{54{,}90}{0{,}45} = 122$ kr/kg. Butik B: $\\dfrac{149}{1{,}5} \\approx 99{,}33$ kr/kg.
+
+$$ 122 - 99{,}33 = 22{,}67 $$
+
+**Svar:** 22,67 kr/kg`,
+        },
+    ],
     'ma1a-4.1': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {

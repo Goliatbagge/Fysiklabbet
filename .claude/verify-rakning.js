@@ -220,7 +220,9 @@ function prepare(seg) {
     let s = seg.trim();
     let unit = '';
     // enheter: \ \mathrm{…}, \mathrm{…}, \text{…} sist i ledet
-    s = s.replace(/(\\[ ,;!]|~)*\\(mathrm|text|textrm|operatorname)\{((?:[^{}]|\{[^{}]*\})*)\}/g, (m, a, cmd, u) => {
+    s = s.replace(/(\\[ ,;!]|~)*\\(mathrm|text|textrm|operatorname)\{((?:[^{}]|\{[^{}]*\})*)\}(\^\{?-?\d+\}?)?/g, (m, a, cmd, u, exp) => {
+        // m^2, dm^3: exponenten hör till enheten, inte till talet framför
+        u += exp || '';
         u = u.replace(/\s/g, '');
         if (u === 'E') throw new Ej('räknarnotation');         // 2,5E-4
         if (u === '‰' || u === '%') return ' ' + u + ' ';

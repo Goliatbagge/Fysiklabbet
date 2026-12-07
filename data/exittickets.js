@@ -26203,6 +26203,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-2.1': [
+  {
+    question: 'Hur många centimeter är 1,2 m?',
+    choices: [
+      '12 cm',
+      '1 200 cm',
+      '120 cm',
+      '0,012 cm',
+    ],
+    correct: 2,
+    why: [
+      'Det är decimeter.',
+      'Det är millimeter.',
+      '$1{,}2 \\cdot 100 = 120$',
+      'Centimeter är en mindre enhet, så mätetalet ska bli större.',
+    ],
+  },
+  {
+    question: 'Hur många minuter är 0,25 timme?',
+    choices: [
+      '15 min',
+      '25 min',
+      '2,5 min',
+      '40 min',
+    ],
+    correct: 0,
+    why: [
+      '$0{,}25 \\cdot 60 = 15$',
+      'En timme har 60 minuter, inte 100.',
+      'Det är en tiondel för lite.',
+      'Det är $\\dfrac{2}{3}$ timme.',
+    ],
+  },
+  {
+    question: 'Hur skrivs 3 h 45 min i timmar i decimalform?',
+    choices: [
+      '3,45 h',
+      '3,75 h',
+      '3,5 h',
+      '3,8 h',
+    ],
+    correct: 1,
+    why: [
+      'Minuterna kan inte skrivas direkt som decimaler.',
+      '$\\dfrac{45}{60} = 0{,}75$',
+      'Det är 3 h 30 min.',
+      'Det är 3 h 48 min.',
+    ],
+  },
+  {
+    question: 'Hur många kilogram är 1 250 g?',
+    choices: [
+      '12,5 kg',
+      '125 kg',
+      '0,125 kg',
+      '1,25 kg',
+    ],
+    correct: 3,
+    why: [
+      'Det är hektogram.',
+      'Talet har bara delats med 10.',
+      'Talet har delats med 10 000.',
+      '$\\dfrac{1\\,250}{1\\,000} = 1{,}25$',
+    ],
+  },
+],
+'ma1a-2.2': [
+  {
+    question: 'Hur många $\\mathrm{cm}^2$ är $1\\ \\mathrm{dm}^2$?',
+    choices: [
+      '10',
+      '1 000',
+      '100',
+      '0,01',
+    ],
+    correct: 2,
+    why: [
+      'Det gäller för längd. För area är steget 100.',
+      'Det är steget för volym.',
+      '$10 \\cdot 10 = 100$',
+      'Kvadratcentimeter är en mindre enhet, så mätetalet ska bli större.',
+    ],
+  },
+  {
+    question: 'Hur många liter är $1\\ \\mathrm{m}^3$?',
+    choices: [
+      '1 000 liter',
+      '100 liter',
+      '10 liter',
+      '1 000 000 liter',
+    ],
+    correct: 0,
+    why: [
+      '$10 \\cdot 10 \\cdot 10 = 1\\,000$ kubikdecimeter, och varje är en liter.',
+      'Volym har tre riktningar, inte två.',
+      'Volym har tre riktningar, inte en.',
+      'Det är antalet kubikcentimeter.',
+    ],
+  },
+  {
+    question: 'Ett akvarium är 50 cm × 30 cm × 40 cm. Hur många liter rymmer det?',
+    choices: [
+      '600 liter',
+      '6 liter',
+      '60 000 liter',
+      '60 liter',
+    ],
+    correct: 3,
+    why: [
+      'Det är tio gånger för mycket.',
+      'Det är tio gånger för lite.',
+      'Det är volymen i kubikcentimeter.',
+      '$5 \\cdot 3 \\cdot 4 = 60$ kubikdecimeter.',
+    ],
+  },
+  {
+    question: 'Hur många deciliter är 250 ml?',
+    choices: [
+      '25 dl',
+      '2,5 dl',
+      '0,25 dl',
+      '0,025 dl',
+    ],
+    correct: 1,
+    why: [
+      'Det är centiliter.',
+      '1 dl är 100 ml, och $\\dfrac{250}{100} = 2{,}5$.',
+      'Det är liter.',
+      'Det är för litet.',
+    ],
+  },
+],
+'ma1a-2.3': [
+  {
+    question: 'Skriv 36 km/h i m/s.',
+    choices: [
+      '129,6 m/s',
+      '10 m/s',
+      '3,6 m/s',
+      '36 m/s',
+    ],
+    correct: 1,
+    why: [
+      'Det blir så om man multiplicerar med 3,6. Från km/h till m/s ska man dividera.',
+      '$\\dfrac{36}{3{,}6} = 10$',
+      'Det är omvandlingstalet, inte svaret.',
+      'Mätetalet ändras när enheten byts.',
+    ],
+  },
+  {
+    question: 'En vara kostar 45 kr för 1,5 kg. Vilket är jämförpriset?',
+    choices: [
+      '67,50 kr/kg',
+      '45 kr/kg',
+      '22,50 kr/kg',
+      '30 kr/kg',
+    ],
+    correct: 3,
+    why: [
+      'Det är priset gånger mängden. Jämförpriset är priset delat med mängden.',
+      'Det är priset för hela förpackningen.',
+      'Det är priset delat med 2.',
+      '$\\dfrac{45}{1{,}5} = 30$',
+    ],
+  },
+  {
+    question: 'En resa tar 2,4 h. Hur lång tid är det i timmar och minuter?',
+    choices: [
+      '2 h 24 min',
+      '2 h 40 min',
+      '2 h 4 min',
+      '2 h 14 min',
+    ],
+    correct: 0,
+    why: [
+      '$0{,}4 \\cdot 60 = 24$ minuter.',
+      'Decimaldelen 0,4 är inte 40 minuter, eftersom en timme har 60 minuter.',
+      'Decimaldelen ska multipliceras med 60.',
+      'Decimaldelen ska multipliceras med 60.',
+    ],
+  },
+  {
+    question: 'En bil kör 240 km med medelhastigheten 80 km/h. Hur lång tid tar det?',
+    choices: [
+      '19 200 h',
+      '0,33 h',
+      '3 h',
+      '2,4 h',
+    ],
+    correct: 2,
+    why: [
+      'Det är sträckan gånger hastigheten.',
+      'Det är hastigheten delat med sträckan.',
+      '$t = \\dfrac{s}{v} = \\dfrac{240}{80} = 3$',
+      'Hastigheten och sträckan ska delas, inte flyttas decimalt.',
+    ],
+  },
+],
 'ma1a-4.1': [
   {
     question: 'Hur skrivs 7 % i decimalform?',

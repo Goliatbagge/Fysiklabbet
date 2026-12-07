@@ -347,7 +347,8 @@ syns för besökarna förrän lanseringen).
 | 4b | Kapitel 5 Privatekonomi: 5.4, 5.5 och 5.S |
 | 5 | Kapitel 1 Tal och beräkningar (del 1: 1.1–1.4) |
 | 6 | Kapitel 1 (del 2: 1.5–1.S) |
-| 7 | Kapitel 2 Mätning och enheter |
+| 7a | Kapitel 2 Mätning och enheter (del 1: 2.1–2.3) |
+| 7b | Kapitel 2 Mätning och enheter (del 2: 2.4–2.6 och 2.S) |
 | 8 | Kapitel 3 Formler och ekvationer (del 1: 3.1–3.4) |
 | 9 | Kapitel 3 (del 2: 3.5–3.S) |
 | 10 | Kapitel 6 Funktioner och modeller (del 1: 6.1–6.4) |
@@ -405,4 +406,5 @@ kapitel 1–3 därefter går att byta om användaren vill.
 | 4b | Klar | 2026-12-06 | 5.4 Ränta och amortering i kalkylprogram (3 exempel, varav 2 med 13 varianter: formlerna i lånetabellen, en sparplan; låst cell med dollartecken utan variant; kalkylbladsscenen `ma1a-lan` med Ellas billån månad för månad; pennan fick glyfen $), 5.5 Avbetalning, sms-lån och effektiv ränta (3 exempel, varav 2 med varianter: dela upp betalningen, två lån att välja mellan; sms-lånet som lånas om utan variant), 23 + 22 övningar (5 + 3 med varianter), 4 + 4 exit tickets, 5.S Sammanfattning för hela kapitel 5. |
 | 5 | Klar | 2026-12-06 | 1.1 Positionssystemet och tal i decimalform (3 exempel, varav 2 med 13 varianter: pris per styck, multiplicera decimaltal), 1.2 Negativa tal och prioriteringsregler (3 exempel utan varianter: temperatur, räkna med negativa tal, prioriteringsregler), 1.3 Avrundning, överslag och rimlighet (3 exempel, varav 2 med varianter: överslag, rimlighetsbedömning), 1.4 Bråk i vardag och arbete (3 exempel, varav 2 med varianter: bråkdel av en mängd, tid i bråkform), 21 + 21 + 21 + 21 övningar (3 + 0 + 2 + 2 med varianter), 4 + 4 + 4 + 4 exit tickets, sammanfattningar. `verify-rakning.js` känner nu igen överslag (≈ med lika många tal och högst två värdesiffror i högerledet) och har Saras medvetna fel i 1.4 som undantag. |
 | 6 | Klar | 2026-12-07 | 1.5 Förhållande och blandningar (3 exempel, varav 2 med 13 varianter: dela upp en blandning, den ena delen är känd; förkorta och läsa ett förhållande utan variant), 1.6 Potenser och tiopotenser (3 exempel utan varianter: potenser, tiopotenser, tankens volym med räknare), 1.7 Prefix och stora och små tal (3 exempel, varav 1 med varianter: byta prefix; grundpotensform och Sveriges elanvändning utan variant), 21 + 21 + 21 övningar (2 + 0 + 1 med varianter), 4 + 4 + 4 exit tickets, 1.S Sammanfattning för hela kapitel 1. 1.8 är aliaset ma1c-1.11 sedan etapp 1. Generatorerna från etapp 5 låg kvar i en gammal scratchpad (sök efter gen1*.js under Temp\claude) och återanvändes. |
-| 7–16 | Ej påbörjade | | |
+| 7a | Klar | 2026-12-07 | 2.1 Längd, massa och tid (3 exempel, varav 2 med 13 varianter: arbetstiden i decimalform till tidrapporten, mått i olika enheter som adderas; byt enhet utan variant), 2.2 Area- och volymenheter (3 exempel, varav 1 med varianter: hur mycket ett rätblock rymmer i liter eller kubikmeter; byt enhet och fält i hektar utan variant), 2.3 Sammansatta enheter (4 exempel, varav 2 med varianter: jämförpris för två förpackningar och restid i timmar och minuter; km/h och m/s samt bensinförbrukning utan variant), 21 + 21 + 21 övningar (2 + 1 + 1 med varianter), 4 + 4 + 4 exit tickets. verify-rakning.js räknar nu exponenten i m^2 och dm^3 till enheten (förut upphöjdes talet framför). |
+| 7b–16 | Ej påbörjade | | |

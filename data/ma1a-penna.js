@@ -2980,4 +2980,458 @@
   });
 
   /* ===== slut etapp 6 ===== */
+  /* ===== ma1a-2.1 till 2.3 (etapp 7a) ===== */
+  /* Tabellerna för ma1a-2.1 är genererade tillsammans med textlösningarna (samma tal). */
+
+  var TIDRAPPORT = {
+    standard: { ks: '07.00', ke: '15.45', rast: 30, bh: 8, bm: 45, nh: 8, nm: 15, mdecs: '0,25', decs: '8,25' },
+    barn: { ks: '06.30', ke: '15.15', rast: 30, bh: 8, bm: 45, nh: 8, nm: 15, mdecs: '0,25', decs: '8,25' },
+    bygg: { ks: '07.00', ke: '16.00', rast: 45, bh: 9, bm: 0, nh: 8, nm: 15, mdecs: '0,25', decs: '8,25' },
+    el: { ks: '07.30', ke: '16.12', rast: 30, bh: 8, bm: 42, nh: 8, nm: 12, mdecs: '0,2', decs: '8,2' },
+    fordon: { ks: '06.00', ke: '14.57', rast: 45, bh: 8, bm: 57, nh: 8, nm: 12, mdecs: '0,2', decs: '8,2' },
+    frisor: { ks: '09.30', ke: '18.15', rast: 30, bh: 8, bm: 45, nh: 8, nm: 15, mdecs: '0,25', decs: '8,25' },
+    handel: { ks: '12.00', ke: '20.15', rast: 30, bh: 8, bm: 15, nh: 7, nm: 45, mdecs: '0,75', decs: '7,75' },
+    hotell: { ks: '06.15', ke: '15.00', rast: 30, bh: 8, bm: 45, nh: 8, nm: 15, mdecs: '0,25', decs: '8,25' },
+    industri: { ks: '06.00', ke: '14.54', rast: 30, bh: 8, bm: 54, nh: 8, nm: 24, mdecs: '0,4', decs: '8,4' },
+    natur: { ks: '05.30', ke: '13.18', rast: 30, bh: 7, bm: 48, nh: 7, nm: 18, mdecs: '0,3', decs: '7,3' },
+    restaurang: { ks: '10.00', ke: '19.21', rast: 45, bh: 9, bm: 21, nh: 8, nm: 36, mdecs: '0,6', decs: '8,6' },
+    vvs: { ks: '07.00', ke: '15.54', rast: 30, bh: 8, bm: 54, nh: 8, nm: 24, mdecs: '0,4', decs: '8,4' },
+    vard: { ks: '13.30', ke: '22.06', rast: 30, bh: 8, bm: 36, nh: 8, nm: 6, mdecs: '0,1', decs: '8,1' }
+  };
+
+  var SUMMAMATT = {
+    standard: { v0: '1,8', u0: 'kg', v1: '450', u1: 'g', v2: '1 250', u2: 'g', o0: '1,8', o1: '0,45', o2: '1,25', u: 'kg', Ss: '3,5' },
+    barn: { v0: '1,2', u0: 'km', v1: '650', u1: 'm', v2: '1 350', u2: 'm', o0: '1,2', o1: '0,65', o2: '1,35', u: 'km', Ss: '3,2' },
+    bygg: { v0: '2,4', u0: 'm', v1: '85', u1: 'cm', v2: '650', u2: 'mm', o0: '2,4', o1: '0,85', o2: '0,65', u: 'm', Ss: '3,9' },
+    el: { v0: '12', u0: 'm', v1: '350', u1: 'cm', v2: '1 500', u2: 'mm', o0: '12', o1: '3,5', o2: '1,5', u: 'm', Ss: '17' },
+    fordon: { v0: '1,2', u0: 'ton', v1: '350', u1: 'kg', v2: '450', u2: 'kg', o0: '1 200', o1: '350', o2: '450', u: 'kg', Ss: '2 000' },
+    frisor: { v0: '2,4', u0: 'kg', v1: '1 800', u1: 'g', v2: '0,8', u2: 'kg', o0: '2,4', o1: '1,8', o2: '0,8', u: 'kg', Ss: '5' },
+    handel: { v0: '1,6', u0: 'kg', v1: '850', u1: 'g', v2: '2 050', u2: 'g', o0: '1,6', o1: '0,85', o2: '2,05', u: 'kg', Ss: '4,5' },
+    hotell: { v0: '2,8', u0: 'km', v1: '1 400', u1: 'm', v2: '800', u2: 'm', o0: '2,8', o1: '1,4', o2: '0,8', u: 'km', Ss: '5' },
+    industri: { v0: '1,25', u0: 'm', v1: '480', u1: 'mm', v2: '72', u2: 'cm', o0: '1,25', o1: '0,48', o2: '0,72', u: 'm', Ss: '2,45' },
+    natur: { v0: '120', u0: 'm', v1: '0,35', u1: 'km', v2: '80', u2: 'm', o0: '120', o1: '350', o2: '80', u: 'm', Ss: '550' },
+    restaurang: { v0: '1,5', u0: 'kg', v1: '600', u1: 'g', v2: '400', u2: 'g', o0: '1,5', o1: '0,6', o2: '0,4', u: 'kg', Ss: '2,5' },
+    vvs: { v0: '3,2', u0: 'm', v1: '145', u1: 'cm', v2: '850', u2: 'mm', o0: '3,2', o1: '1,45', o2: '0,85', u: 'm', Ss: '5,5' },
+    vard: { v0: '250', u0: 'm', v1: '0,4', u1: 'km', v2: '150', u2: 'm', o0: '250', o1: '400', o2: '150', u: 'm', Ss: '800' }
+  };
+
+  /* Tabellen för ma1a-2.2 är genererad tillsammans med textlösningarna (samma tal). */
+
+  var RATBLOCK = {
+    standard: { lu: 'dm', d0: '8', d1: '3,5', d2s: '4', dds: '8·3,5·4', Vs: '112' },
+    barn: { lu: 'dm', d0: '15', d1: '12', d2s: '2,5', dds: '15·12·2,5', Vs: '450' },
+    bygg: { lu: 'dm', d0: '6', d1: '6', d2s: '2', dds: '6·6·2', Vs: '72' },
+    el: { lu: 'dm', d0: '5', d1: '4,5', d2s: '12', dds: '5·4,5·12', Vs: '270' },
+    fordon: { lu: 'm', d0: '3', d1: '1,7', d2s: '1,4', dds: '3·1,7·1,4', Vs: '7,14' },
+    frisor: { lu: 'dm', d0: '5,5', d1: '3,5', d2s: '2', dds: '5,5·3,5·2', Vs: '38,5' },
+    handel: { lu: 'dm', d0: '15', d1: '6', d2s: '7', dds: '15·6·7', Vs: '630' },
+    hotell: { lu: 'm', d0: '2', d1: '2', d2s: '0,9', dds: '2·2·0,9', Vs: '3,6' },
+    industri: { lu: 'dm', d0: '8', d1: '5', d2s: '4', dds: '8·5·4', Vs: '160' },
+    natur: { lu: 'dm', d0: '12', d1: '4', d2s: '3', dds: '12·4·3', Vs: '144' },
+    restaurang: { lu: 'dm', d0: '6', d1: '4', d2s: '1,5', dds: '6·4·1,5', Vs: '36' },
+    vvs: { lu: 'dm', d0: '15', d1: '6', d2s: '3,5', dds: '15·6·3,5', Vs: '315' },
+    vard: { lu: 'dm', d0: '4', d1: '4', d2s: '5', dds: '4·4·5', Vs: '80' }
+  };
+
+  /* Tabellerna för ma1a-2.3 är genererade tillsammans med textlösningarna (samma tal). */
+
+  var JAMFOR = {
+    standard: { na: '500 g', nb: '450 g', pa: '59,90', pb: '52,90', ma: '0,5', mb: '0,45', oma: 1, omb: 1, bu: 'kg', ja: '119,80', jb: '117,56', eqa: '=', eqb: '≈', svar: 'b' },
+    barn: { na: '1,5 l', nb: '0,95 l', pa: '29,90', pb: '21,50', ma: '1,5', mb: '0,95', oma: 0, omb: 0, bu: 'l', ja: '19,93', jb: '22,63', eqa: '≈', eqb: '≈', svar: 'a' },
+    bygg: { na: '10 l', nb: '3 l', pa: '489', pb: '159', ma: '10', mb: '3', oma: 0, omb: 0, bu: 'l', ja: '48,90', jb: '53,00', eqa: '=', eqb: '=', svar: 'a' },
+    el: { na: '50 m', nb: '100 m', pa: '649', pb: '1 199', ma: '50', mb: '100', oma: 0, omb: 0, bu: 'm', ja: '12,98', jb: '11,99', eqa: '=', eqb: '=', svar: 'b' },
+    fordon: { na: '5 l', nb: '1 l', pa: '449', pb: '99', ma: '5', mb: '1', oma: 0, omb: 0, bu: 'l', ja: '89,80', jb: '99,00', eqa: '=', eqb: '=', svar: 'a' },
+    frisor: { na: '1 000 ml', nb: '250 ml', pa: '289', pb: '89', ma: '1', mb: '0,25', oma: 1, omb: 1, bu: 'l', ja: '289,00', jb: '356,00', eqa: '=', eqb: '=', svar: 'a' },
+    handel: { na: '450 g', nb: '1,1 kg', pa: '52,90', pb: '119', ma: '0,45', mb: '1,1', oma: 1, omb: 0, bu: 'kg', ja: '117,56', jb: '108,18', eqa: '≈', eqb: '≈', svar: 'b' },
+    hotell: { na: '5 l', nb: '500 ml', pa: '395', pb: '49', ma: '5', mb: '0,5', oma: 0, omb: 1, bu: 'l', ja: '79,00', jb: '98,00', eqa: '=', eqb: '=', svar: 'a' },
+    industri: { na: '20 l', nb: '5 l', pa: '1 290', pb: '389', ma: '20', mb: '5', oma: 0, omb: 0, bu: 'l', ja: '64,50', jb: '77,80', eqa: '=', eqb: '=', svar: 'a' },
+    natur: { na: '20 kg', nb: '15 kg', pa: '229', pb: '189', ma: '20', mb: '15', oma: 0, omb: 0, bu: 'kg', ja: '11,45', jb: '12,60', eqa: '=', eqb: '=', svar: 'a' },
+    restaurang: { na: '10 l', nb: '1 l', pa: '249', pb: '32,90', ma: '10', mb: '1', oma: 0, omb: 0, bu: 'l', ja: '24,90', jb: '32,90', eqa: '=', eqb: '=', svar: 'a' },
+    vvs: { na: '50 m', nb: '25 m', pa: '899', pb: '499', ma: '50', mb: '25', oma: 0, omb: 0, bu: 'm', ja: '17,98', jb: '19,96', eqa: '=', eqb: '=', svar: 'a' },
+    vard: { na: '600 ml', nb: '5 l', pa: '79', pb: '449', ma: '0,6', mb: '5', oma: 1, omb: 0, bu: 'l', ja: '131,67', jb: '89,80', eqa: '≈', eqb: '=', svar: 'b' }
+  };
+
+  var RESTID = {
+    standard: { s: 135, v: 90, ts: '1,5', h: 1, ds: '0,5', mins: '30' },
+    barn: { s: 6, v: 12, ts: '0,5', h: 0, ds: '0,5', mins: '30' },
+    bygg: { s: 126, v: 70, ts: '1,8', h: 1, ds: '0,8', mins: '48' },
+    el: { s: 91, v: 70, ts: '1,3', h: 1, ds: '0,3', mins: '18' },
+    fordon: { s: 340, v: 80, ts: '4,25', h: 4, ds: '0,25', mins: '15' },
+    frisor: { s: 36, v: 48, ts: '0,75', h: 0, ds: '0,75', mins: '45' },
+    handel: { s: 42, v: 60, ts: '0,7', h: 0, ds: '0,7', mins: '42' },
+    hotell: { s: 66, v: 88, ts: '0,75', h: 0, ds: '0,75', mins: '45' },
+    industri: { s: 245, v: 70, ts: '3,5', h: 3, ds: '0,5', mins: '30' },
+    natur: { s: 18, v: 24, ts: '0,75', h: 0, ds: '0,75', mins: '45' },
+    restaurang: { s: 27, v: 54, ts: '0,5', h: 0, ds: '0,5', mins: '30' },
+    vvs: { s: 39, v: 60, ts: '0,65', h: 0, ds: '0,65', mins: '39' },
+    vard: { s: 4, v: 16, ts: '0,25', h: 0, ds: '0,25', mins: '15' }
+  };
+
+
+  /* -------- scen: byta enhet för längd, massa och tid (ma1a-2.1 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-bytenhet', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['En meter är 100 cm. Centimeter']],
+      [['är mindre, så jag multiplicerar.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('3,4·100 cm=340 cm', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 340 cm', padL, y);
+
+    tanke(y, [
+      [['Ett kilogram är 1 000 gram.']],
+      [['Kilogram är större, så jag delar.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('450', '1 000', padL, y);
+    T.str(' kg=0,45 kg', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 0,45 kg', padL, y);
+
+    tanke(y, [
+      [['2 hela timmar och 0,25 timme.']],
+      [['Decimaldelen gånger 60 ger']],
+      [['minuterna.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 2.4 * F;
+    T.str('0,25·60 min=15 min', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 2 h 15 min', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: arbetstiden i decimalform (ma1a-2.1 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-tidrapport', function (cfg, F) {
+    var d = variant(TIDRAPPORT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var brutto = d.bh + ' h' + (d.bm ? ' ' + d.bm + ' min' : '');
+    tanke(20, [
+      [['Först tiden från ' + d.ks + ' till ' + d.ke + '.']]
+    ], 0);
+    y = 170;
+    k1rubrik(T, 'Från ' + d.ks + ' till ' + d.ke, padL, y, F);
+    T.str(brutto, padL, y);
+    T.stepEnd();
+
+    y += 3.4 * F;
+    k1rubrik(T, 'Rasten räknas bort', padL, y, F);
+    T.str(brutto + '−' + d.rast + ' min=' + d.nh + ' h ' + d.nm + ' min', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['En timme är 60 minuter, så']],
+      [['minuterna delas med 60.']]
+    ]);
+    y += 4.2 * F;
+    k1rubrik(T, 'Minuterna i timmar', padL, y - 0.8 * F, F);
+    xx = T.str(d.nm + ' min=', padL, y);
+    xx = T.fracH(String(d.nm), '60', xx, y);
+    T.str(' h=' + d.mdecs + ' h', xx, y);
+    T.stepEnd();
+
+    y += 3.6 * F;
+    k1rubrik(T, 'Arbetstiden', padL, y, F);
+    T.str(d.nh + '+' + d.mdecs + '=' + d.decs + ' h', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: ' + d.decs + ' timmar', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: addera mått i olika enheter (ma1a-2.1 ex 3). */
+  window.HANDSKRIFT.registrera('ma1a-summamatt', function (cfg, F) {
+    var d = variant(SUMMAMATT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Måtten kan bara adderas när']],
+      [['de står i samma enhet. Jag']],
+      [['skriver alla i ' + d.u + '.']]
+    ], 0);
+    y = 190;
+    var forsta = true;
+    [0, 1, 2].forEach(function (i) {
+      if (d['u' + i] === d.u) return;
+      if (!forsta) y += 2.6 * F;
+      T.str(d['v' + i] + ' ' + d['u' + i] + '=' + d['o' + i] + ' ' + d.u, padL, y);
+      T.stepEnd();
+      forsta = false;
+    });
+    y += 3.6 * F;
+    k1rubrik(T, 'Sammanlagt', padL, y, F);
+    T.str(d.o0 + '+' + d.o1 + '+' + d.o2 + '=' + d.Ss, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: ' + d.Ss + ' ' + d.u, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: byta enhet för area och volym (ma1a-2.2 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-areavolym', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Mellan två areaenheter']],
+      [['är steget 100.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('3·100 dm^2=300 dm^2', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 300 dm^2', padL, y);
+
+    tanke(y, [
+      [['En kubikmeter är 1 000 liter.']]
+    ], 1.05);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('2,5·1 000 liter=2 500 liter', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 2 500 liter', padL, y);
+
+    tanke(y, [
+      [['En deciliter är 100 ml. Deciliter']],
+      [['är större, så jag delar.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('350', '100', padL, y);
+    T.str(' dl=3,5 dl', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 3,5 dl', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: volymen av ett rätblock i liter eller kubikmeter (ma1a-2.2 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-ratblock', function (cfg, F) {
+    var d = variant(RATBLOCK, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    if (d.lu === 'm') {
+      tanke(20, [
+        [['Måtten är i meter, så volymen']],
+        [['blir i kubikmeter.']]
+      ], 0);
+      y = 170;
+      k1rubrik(T, 'Volymen', padL, y, F);
+      T.str(d.dds + ' m^3=' + d.Vs + ' m^3', padL, y);
+      T.stepEnd();
+      y += 2.6 * F;
+      k1svar(T, 'Svar: ' + d.Vs + ' m^3', padL, y);
+    } else {
+      tanke(20, [
+        [['En kubikdecimeter är en liter.']],
+        [['Därför skriver jag måtten i dm.']]
+      ], 0);
+      y = 170;
+      k1rubrik(T, 'Måtten i decimeter', padL, y, F);
+      T.str(d.d0 + ' dm, ' + d.d1 + ' dm, ' + d.d2s + ' dm', padL, y);
+      T.stepEnd();
+      y += 3.4 * F;
+      k1rubrik(T, 'Volymen', padL, y, F);
+      T.str(d.dds + ' dm^3=' + d.Vs + ' dm^3', padL, y);
+      T.stepEnd();
+      y += 3.4 * F;
+      k1rubrik(T, 'En kubikdecimeter är en liter', padL, y, F);
+      T.str(d.Vs + ' dm^3=' + d.Vs + ' liter', padL, y);
+      T.stepEnd();
+      y += 2.6 * F;
+      k1svar(T, 'Svar: ' + d.Vs + ' liter', padL, y);
+    }
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: ett fält i hektar (ma1a-2.2 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-hektar', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Arean är längden gånger bredden.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Arean', padL, y, F);
+    T.str('250 m·180 m=45 000 m^2', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['En hektar är 10 000 kvadratmeter,']],
+      [['så jag delar med 10 000.']]
+    ]);
+    y += 4.2 * F;
+    k1rubrik(T, 'I hektar', padL, y - 0.8 * F, F);
+    xx = T.fracH('45 000', '10 000', padL, y);
+    T.str(' ha=4,5 ha', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 4,5 ha', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: km/h och m/s (ma1a-2.3 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-hastighet', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Från km/h till m/s delar']],
+      [['jag med 3,6.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('90', '3,6', padL, y);
+    T.str(' m/s=25 m/s', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 25 m/s', padL, y);
+
+    tanke(y, [
+      [['Från m/s till km/h multiplicerar']],
+      [['jag med 3,6.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('15·3,6 km/h=54 km/h', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 54 km/h', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: jämförpris för två förpackningar (ma1a-2.3 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-jamforpris', function (cfg, F) {
+    var d = variant(JAMFOR, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var NAMN = { kg: 'kilogram', l: 'liter', m: 'meter' };
+    tanke(20, [
+      [['Jämförpriset är priset delat']],
+      [['med mängden i ' + NAMN[d.bu] + '.']]
+    ], 0);
+    y = 180;
+    function rad(n, om, m, p, eq, j) {
+      k1rubrik(T, 'Förpackningen med ' + n, padL, y, F);
+      if (om) {
+        T.str(n + '=' + m + ' ' + d.bu, padL, y);
+        T.stepEnd();
+        y += 3.2 * F;
+      } else y += 0.6 * F;
+      xx = T.fracH(p + ' kr', m + ' ' + d.bu, padL, y);
+      T.str(eq + j + ' kr/' + d.bu, xx, y);
+      T.stepEnd();
+    }
+    rad(d.na, d.oma, d.ma, d.pa, d.eqa, d.ja);
+    y += 4.2 * F;
+    rad(d.nb, d.omb, d.mb, d.pb, d.eqb, d.jb);
+
+    tanke(y, [
+      [['Lägst jämförpris är billigast.']]
+    ], 1.05);
+    y += 3.2 * F;
+    xx = T.str('Svar: Förpackningen med ' + (d.svar === 'a' ? d.na : d.nb) + ',', padL, y);
+    T.underline(xx, y);
+    y += 2.0 * F;
+    xx = T.str((d.svar === 'a' ? d.ja : d.jb) + ' kr/' + d.bu, padL, y);
+    T.underline(xx, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: restid i timmar och minuter (ma1a-2.3 ex 3). */
+  window.HANDSKRIFT.registrera('ma1a-restid', function (cfg, F) {
+    var d = variant(RESTID, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Tiden är sträckan delat']],
+      [['med hastigheten.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Tiden', padL, y - 0.8 * F, F);
+    xx = T.str('t=', padL, y);
+    xx = T.fracH(d.s + ' km', d.v + ' km/h', xx, y);
+    T.str('=' + d.ts + ' h', xx, y);
+    T.stepEnd();
+    if (d.h === 0) {
+      tanke(y + 1.4 * F, [
+        [['Mindre än en timme. Jag gör']],
+        [['om till minuter.']]
+      ]);
+      y += 5.2 * F;
+      k1rubrik(T, 'I minuter', padL, y, F);
+      T.str(d.ts + '·60 min=' + d.mins + ' min', padL, y);
+      T.stepEnd();
+      y += 2.6 * F;
+      k1svar(T, 'Svar: ' + d.mins + ' minuter', padL, y);
+    } else {
+      tanke(y + 1.4 * F, [
+        [[d.h + (d.h === 1 ? ' hel timme' : ' hela timmar') + ' och ' + d.ds + ' h.']],
+        [['Decimaldelen gånger 60 ger']],
+        [['minuterna.']]
+      ]);
+      y += 5.2 * F;
+      k1rubrik(T, 'Decimaldelen i minuter', padL, y, F);
+      T.str(d.ds + '·60 min=' + d.mins + ' min', padL, y);
+      T.stepEnd();
+      y += 2.6 * F;
+      k1svar(T, 'Svar: ' + d.h + ' h ' + d.mins + ' min', padL, y);
+    }
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: bensinförbrukning och kostnad (ma1a-2.3 ex 4). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-forbrukning', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Förbrukningen är per mil.']],
+      [['En mil är 10 km.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 3.2 * F;
+    k1rubrik(T, 'Sträckan i mil', padL, y, F);
+    T.str('240 km=24 mil', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k1rubrik(T, 'Bensinen som går åt', padL, y, F);
+    T.str('24·0,58 liter=13,92 liter', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 13,92 liter', padL, y);
+
+    tanke(y, [
+      [['Priset per liter gånger']],
+      [['antalet liter.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.2 * F;
+    k1rubrik(T, 'Kostnaden', padL, y, F);
+    T.str('13,92·17,90 kr≈249,17 kr', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Cirka 249 kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 7a ===== */
 })();

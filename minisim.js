@@ -19,7 +19,7 @@
  *           Tillgängliga typer: tomtebloss, centrifug, cirkularrorelse,
  *           eulersdisk, fjaderpendel, skiftnyckel, valtning, gaffelbalans,
  *           gaffelbalans3d, dubbelkon, linjal, fodelsedag, talmangder,
- *           magnetpoler, magnetdelning, kompassplatta, ledarfalt, koniskpendel, kastvektorer,
+ *           magnetpoler, magnetdelning, kompassplatta, ledarfalt, oscilloskop, koniskpendel, kastvektorer,
  *           snettkast, skjutochslapp, kanonvagn, galton, kalkylblad,
  *           kopplade-fjadrar, lodlinje, hjulprojektion, svangningsgrafer,
  *           periodtid (fy2-2.4: m, k och A mot periodtiden),
@@ -9961,6 +9961,540 @@
     }
 
     // ══════════════════════════════════════════════════════════════════════
+    //  typ: oscilloskop (fy2-3.4) — elektronstrålen avlänkas av en magnet
+    // ══════════════════════════════════════════════════════════════════════
+    // Ett elektronrör (katodstrålerör) sett rakt ovanifrån på labbänken.
+    // Elektronkanonen till vänster skjuter en stråle åt höger mot den
+    // fluorescerande skärmen. En stavmagnet hålls lodrätt OVANFÖR röret
+    // (ritad snett, så att man ser att den står upp ur papperet); dess nedre
+    // ände ger ett fält vinkelrätt mot papperet vid strålen. Nordändan nedåt
+    // ger fält IN i papperet, sydändan nedåt fält UT ur papperet. Därför
+    // böjs strålen i papperets plan och syns.
+    //
+    // Fysiken: elektronen har q < 0, och vinkelhastigheten för en laddning i
+    // ett fält B_z är ω = −(q/m)·B_z. Banan följs med steglängden ds:
+    // dθ/ds = C · B_z(x, y), där B_z = s · h³/(d² + h²)^(3/2) är fältet från
+    // en polände på höjden h över strålen (s = −1 nordände nedåt, +1
+    // sydände nedåt, z ut ur papperet) och C > 0 för en elektron. Kontroll:
+    // nordände nedåt, v åt höger, ström åt vänster, B in i papperet ger
+    // enligt högerhandsregeln kraften nedåt i bilden, och dθ/ds < 0 vrider
+    // banan medurs, alltså nedåt. Kraften står hela tiden vinkelrätt mot
+    // hastigheten, så farten är konstant.
+    //
+    // Insatsen "Skärmen framifrån" visar fläcken som eleven ser den i
+    // klassrummet: man tittar mot skärmen från höger, så "uppåt i bilden"
+    // blir åt höger på skärmen.
+    function buildOscilloskop(node, cfg) {
+        var W = 640, H = 380;
+        var INK = '#1f2530', RED = '#c0392b', BLUE = '#2563c9';
+        var GLAS = 'rgba(120,160,190,0.16)', GLASKANT = 'rgba(52,84,110,0.75)';
+        var GRON = '#2fbf5b';
+        var HPOL = 34, C = 0.0088, PROFIL_MIN = 0.04;
+
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-ljus';
+        if (cfg.titel) {
+            var t = document.createElement('div');
+            t.className = 'minisim-title';
+            t.textContent = cfg.titel;
+            card.appendChild(t);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label',
+            'Ett elektronrör sett ovanifrån. En elektronstråle går från elektronkanonen till ' +
+            'vänster mot skärmen till höger. En stavmagnet som hålls ovanför röret böjer av ' +
+            'strålen i sidled, åt olika håll beroende på vilken ände av magneten som pekar nedåt.');
+        canvas.style.touchAction = 'none';
+        scene.appendChild(canvas);
+
+        var ICON_EXPAND =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>';
+        var ICON_COMPRESS =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>';
+        var fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.className = 'minisim-fsbtn';
+        fsBtn.setAttribute('aria-label', 'Fullskärm');
+        fsBtn.title = 'Fullskärm';
+        fsBtn.innerHTML = ICON_EXPAND;
+        scene.appendChild(fsBtn);
+        card.appendChild(scene);
+
+        var controls = document.createElement('div');
+        controls.className = 'minisim-controls';
+        function mkBtn(text) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn';
+            b.textContent = text;
+            controls.appendChild(b);
+            return b;
+        }
+        function mkCheck(text, on) {
+            var l = document.createElement('label');
+            l.className = 'minisim-check';
+            var c = document.createElement('input');
+            c.type = 'checkbox';
+            c.checked = !!on;
+            l.appendChild(c);
+            l.appendChild(document.createTextNode(' ' + text));
+            controls.appendChild(l);
+            return c;
+        }
+        var vandBtn = mkBtn('Vänd magneten');
+        var omBtn = mkBtn('Börja om');
+        var faltChk = mkCheck('Visa fältet', true);
+        var pilChk = mkCheck('Visa v, I och F', true);
+        card.appendChild(controls);
+
+        var info = document.createElement('div');
+        info.className = 'minisim-info ms-brod';
+        card.appendChild(info);
+        node.appendChild(card);
+
+        var ctx = canvas.getContext('2d');
+        var G = {};                              // rörets geometri, räknas ur W och H
+        var mag = { x: 0, y: 0, nordNed: true };
+        var FS = 13;                              // etiketternas storlek i ritytans enheter
+        var bana = { pts: [], traff: 'skarm', hitY: 0, maxProfil: 0, nara: null };
+        var drag = null, running = false, visible = true, lastTs = 0, rafId = 0, fas = 0;
+
+        function geometri() {
+            G.ty = Math.round(H * 0.42);                       // strålens mittlinje
+            G.x0 = 26;                                         // rörets vänstra ände
+            G.kanon = G.x0 + 74;                               // strålen lämnar kanonen
+            G.halsSlut = Math.round(W * 0.36);
+            G.sx = W - 104;                                    // skärmen
+            G.halsR = 21;
+            G.skarmR = Math.min(Math.round(H * 0.29), 108);
+            G.ix = 92; G.iy = H - 74; G.ir = 50;               // insatsen framifrån
+        }
+        function halvBredd(x) {                                // rörets inre halvbredd
+            if (x <= G.halsSlut) return G.halsR - 4;
+            var u = Math.min(1, (x - G.halsSlut) / (G.sx - G.halsSlut));
+            return G.halsR - 4 + u * (G.skarmR - G.halsR);
+        }
+        function startlage() { mag.x = Math.round(W * 0.6); mag.y = H - 18; }
+
+        function valjStorlek() {
+            var cssW = canvas.clientWidth || 640;
+            var nyW = cssW < 520 ? 480 : 640, nyH = cssW < 520 ? 400 : 380;
+            FS = cssW < 330 ? 21 : cssW < 520 ? 16 : 13;
+            if (nyW === W && nyH === H && G.ty) return false;
+            W = nyW; H = nyH;
+            canvas.style.aspectRatio = W + ' / ' + H;
+            geometri();
+            return true;
+        }
+        function resizeCanvas() {
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            var cssW = canvas.clientWidth || W;
+            var scale = cssW / W * dpr;
+            var bw = Math.round(W * scale), bh = Math.round(H * scale);
+            if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+            ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        }
+
+        // B_z i relativa enheter (z ut ur papperet); nordände nedåt ger fält in.
+        function profil(x, y) {
+            var d2 = (x - mag.x) * (x - mag.x) + (y - mag.y) * (y - mag.y);
+            return Math.pow(HPOL, 3) / Math.pow(d2 + HPOL * HPOL, 1.5);
+        }
+        function avstandMagnet(x, y) {            // avstånd till magnetens ritade kropp
+            var dx = Math.max(0, Math.abs(x - mag.x) - 13);
+            var dy = Math.max(0, mag.y - 96 - y, y - mag.y - 4);
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+        function pilarFria(x, y, th) {
+            var c = Math.cos(th), s = -Math.sin(th);
+            for (var k = -60; k <= 64; k += 8) if (avstandMagnet(x + c * k, y + s * k) < 4) return false;
+            return avstandMagnet(x, y) > 30;
+        }
+        function bz(x, y) { return (mag.nordNed ? -1 : 1) * profil(x, y); }
+
+        function raknaBana() {
+            var x = G.kanon, y = G.ty, th = 0, ds = 2;
+            var pts = [[x, y]], maxP = 0, nara = null, narP = 0, fri = null, friP = 0;
+            bana.traff = 'skarm';
+            for (var i = 0; i < 1200; i++) {
+                var p = profil(x, y);
+                if (p > maxP) maxP = p;
+                if (p > narP) { narP = p; nara = { x: x, y: y, th: th, p: p }; }
+                // pilarna ritas i en punkt som inte skyms av magneten
+                if (p > friP && pilarFria(x, y, th)) { friP = p; fri = { x: x, y: y, th: th, p: p }; }
+                th += C * bz(x, y) * ds;
+                x += Math.cos(th) * ds;
+                y += Math.sin(-th) * ds;                       // fysikens Y uppåt, bildens y nedåt
+                if (x >= G.sx) { y = y + (G.sx - x) * Math.tan(-th); x = G.sx; pts.push([x, y]); break; }
+                if (Math.abs(y - G.ty) > halvBredd(x)) { bana.traff = 'glas'; pts.push([x, y]); break; }
+                if (x < G.x0) { bana.traff = 'glas'; pts.push([x, y]); break; }
+                pts.push([x, y]);
+            }
+            bana.pts = pts;
+            bana.hitY = y;
+            bana.maxProfil = maxP;
+            bana.nara = narP > 0.12 ? (fri && friP > 0.03 ? fri : nara) : null;
+        }
+
+        function riktningsord(nedat) { return nedat ? 'nedåt' : 'uppåt'; }
+        function syncText() {
+            if (bana.maxProfil < PROFIL_MIN) {
+                info.textContent = 'Dra magneten in över röret. ' +
+                    (mag.nordNed ? 'Nordändan' : 'Sydändan') + ' pekar nedåt, mot strålen.';
+                return;
+            }
+            var nedat = mag.nordNed;                           // se kontrollen i filhuvudet
+            var s = (mag.nordNed ? 'Nordändan' : 'Sydändan') + ' nedåt: fältet vid strålen pekar ' +
+                (mag.nordNed ? 'in i' : 'ut ur') + ' papperet. Elektronerna rör sig åt höger, så ' +
+                'strömmen går åt vänster. Högerhandsregeln ger kraften ' + riktningsord(nedat) +
+                ' i bilden, vinkelrätt mot rörelsen.';
+            if (bana.traff === 'glas') s += ' Strålen böjs så mycket att den träffar glaset före skärmen.';
+            info.textContent = s;
+        }
+
+        // ---------- ritning ----------
+        function drawBackground() {
+            var g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, '#f7f2e8');
+            g.addColorStop(1, '#ece3d2');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = 'rgba(96,130,175,0.20)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var x = 20; x < W; x += 20) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
+            for (var y = 20; y < H; y += 20) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+            ctx.stroke();
+        }
+        function rorKontur() {
+            var r = G.halsR + 6, R = G.skarmR + 8;
+            ctx.beginPath();
+            ctx.moveTo(G.x0 + 10, G.ty - r);
+            ctx.lineTo(G.halsSlut, G.ty - r);
+            ctx.bezierCurveTo(G.halsSlut + 60, G.ty - r, G.sx - 120, G.ty - R, G.sx - 6, G.ty - R);
+            ctx.quadraticCurveTo(G.sx + 14, G.ty, G.sx - 6, G.ty + R);
+            ctx.bezierCurveTo(G.sx - 120, G.ty + R, G.halsSlut + 60, G.ty + r, G.halsSlut, G.ty + r);
+            ctx.lineTo(G.x0 + 10, G.ty + r);
+            ctx.quadraticCurveTo(G.x0 - 4, G.ty, G.x0 + 10, G.ty - r);
+            ctx.closePath();
+        }
+        function drawRor() {
+            ctx.save();
+            ctx.shadowColor = 'rgba(31,37,48,0.18)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+            rorKontur();
+            ctx.fillStyle = GLAS; ctx.fill();
+            ctx.restore();
+            rorKontur();
+            ctx.strokeStyle = GLASKANT; ctx.lineWidth = 1.8; ctx.stroke();
+            // glasreflex
+            ctx.beginPath();
+            ctx.moveTo(G.x0 + 24, G.ty - G.halsR + 2);
+            ctx.lineTo(G.halsSlut - 10, G.ty - G.halsR + 2);
+            ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3; ctx.stroke();
+            // skärmen: fluorescerande skikt på insidan av rörets ände
+            ctx.beginPath();
+            ctx.moveTo(G.sx - 2, G.ty - G.skarmR);
+            ctx.quadraticCurveTo(G.sx + 10, G.ty, G.sx - 2, G.ty + G.skarmR);
+            ctx.strokeStyle = '#3d8f5a'; ctx.lineWidth = 5; ctx.stroke();
+            // elektronkanonen: katod och anod
+            var kx = G.x0 + 18;
+            ctx.fillStyle = '#8a8172';
+            ctx.fillRect(kx, G.ty - 9, 16, 18);
+            ctx.fillStyle = '#5c6470';
+            ctx.fillRect(kx + 30, G.ty - 15, 6, 11);
+            ctx.fillRect(kx + 30, G.ty + 4, 6, 11);
+            ctx.fillRect(kx + 46, G.ty - 15, 6, 11);
+            ctx.fillRect(kx + 46, G.ty + 4, 6, 11);
+            // etiketter
+            ctx.fillStyle = INK;
+            ctx.font = FS + 'px Poppins, system-ui, sans-serif';
+            ctx.textBaseline = 'alphabetic';
+            ctx.textAlign = 'left';
+            ctx.fillText('Elektronkanon', G.x0 + 4, G.ty + G.halsR + 11 + FS);
+            ctx.textAlign = 'right';
+            ctx.fillText('Skärm', W - 10, G.ty + G.skarmR + 13 + FS);
+        }
+        function drawFalt() {
+            if (!faltChk.checked || bana.maxProfil < PROFIL_MIN && profil(mag.x, mag.y) < 1) {
+                if (!faltChk.checked) return;
+            }
+            var steg = 22, ut = !mag.nordNed;
+            for (var x = 11; x < W; x += steg) {
+                for (var y = 11; y < H; y += steg) {
+                    var p = profil(x, y);
+                    if (p < 0.12) continue;
+                    if (Math.hypot(x - G.ix, y - G.iy) < G.ir + 14) continue;
+                    var a = Math.min(0.85, 0.15 + p * 0.8);
+                    ctx.strokeStyle = 'rgba(192,57,43,' + a + ')';
+                    ctx.fillStyle = 'rgba(192,57,43,' + a + ')';
+                    ctx.lineWidth = 1.5;
+                    if (ut) { ctx.beginPath(); ctx.arc(x, y, 2.4, 0, Math.PI * 2); ctx.fill(); }
+                    else {
+                        ctx.beginPath();
+                        ctx.moveTo(x - 4, y - 4); ctx.lineTo(x + 4, y + 4);
+                        ctx.moveTo(x + 4, y - 4); ctx.lineTo(x - 4, y + 4);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        function drawStrale() {
+            var pts = bana.pts;
+            if (pts.length < 2) return;
+            ctx.save();
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+            ctx.strokeStyle = 'rgba(47,191,91,0.28)'; ctx.lineWidth = 7; ctx.stroke();
+            ctx.strokeStyle = 'rgba(30,140,70,0.9)'; ctx.lineWidth = 1.8; ctx.stroke();
+            // elektroner på väg längs strålen
+            ctx.fillStyle = BLUE;
+            var avst = 24, n = pts.length;
+            for (var s = fas % avst; s < (n - 1) * 2; s += avst) {
+                var k = Math.min(n - 1, Math.floor(s / 2));
+                ctx.beginPath(); ctx.arc(pts[k][0], pts[k][1], 2.2, 0, Math.PI * 2); ctx.fill();
+            }
+            // nedslaget
+            var e = pts[n - 1];
+            var g = ctx.createRadialGradient(e[0], e[1], 0, e[0], e[1], 14);
+            g.addColorStop(0, 'rgba(60,220,110,0.95)');
+            g.addColorStop(1, 'rgba(60,220,110,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(e[0], e[1], 14, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+        }
+        function pilLinje(x0, y0, x1, y1, col, bredd, streck) {
+            var dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+            if (L < 4) return;
+            var ux = dx / L, uy = dy / L, hl = 10, hw = 5;
+            ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = bredd; ctx.lineCap = 'butt';
+            if (streck) ctx.setLineDash([5, 4]);
+            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * hl, y1 - uy * hl); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x1 - ux * hl - uy * hw, y1 - uy * hl + ux * hw);
+            ctx.lineTo(x1 - ux * hl + uy * hw, y1 - uy * hl - ux * hw);
+            ctx.closePath(); ctx.fill();
+        }
+        function etikett(txt, x, y, col, align) {
+            ctx.fillStyle = col;
+            ctx.font = 'italic 600 ' + Math.max(16, FS + 2) + 'px Poppins, system-ui, sans-serif';
+            ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(txt, x, y);
+        }
+        function drawPilar() {
+            if (!pilChk.checked || !bana.nara) return;
+            var P = bana.nara, c = Math.cos(P.th), s = -Math.sin(P.th);   // bildens riktning
+            var R = 7;
+            // F: vinkelrätt mot v, åt det håll banan böjs (nordände nedåt: medurs, nedåt)
+            var sgn = mag.nordNed ? 1 : -1;                 // +1: vrid v medurs i bilden
+            var fx = -s * sgn, fy = c * sgn;
+            var LF = Math.min(54, 18 + 40 * P.p);
+            pilLinje(P.x + fx * R, P.y + fy * R, P.x + fx * (R + LF), P.y + fy * (R + LF), BLUE, 2.6);
+            etikett('F', P.x + fx * (R + LF + 12), P.y + fy * (R + LF + 12), BLUE);
+            pilLinje(P.x + c * R, P.y + s * R, P.x + c * (R + 44), P.y + s * (R + 44), INK, 2.4);
+            etikett('v', P.x + c * (R + 56), P.y + s * (R + 56), INK);
+            pilLinje(P.x - c * R, P.y - s * R, P.x - c * (R + 40), P.y - s * (R + 40), INK, 1.8, true);
+            etikett('I', P.x - c * (R + 52), P.y - s * (R + 52), INK);
+            // elektronen
+            ctx.beginPath(); ctx.arc(P.x, P.y, R, 0, Math.PI * 2);
+            ctx.fillStyle = '#f7f2e8'; ctx.fill();
+            ctx.strokeStyle = BLUE; ctx.lineWidth = 1.6; ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(P.x - 3.5, P.y); ctx.lineTo(P.x + 3.5, P.y); ctx.stroke();
+        }
+        function drawMagnet() {
+            var L = 96, b = 26, x = mag.x, y = mag.y;
+            // skugga på bänken: magneten står upp ur papperet
+            ctx.save();
+            ctx.fillStyle = 'rgba(31,37,48,' + (drag ? 0.16 : 0.12) + ')';
+            ctx.beginPath(); ctx.ellipse(x + 10, y + 8, b * 0.75, 8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.shadowColor = 'rgba(31,37,48,0.25)'; ctx.shadowBlur = drag ? 10 : 5; ctx.shadowOffsetY = drag ? 4 : 2;
+            var nedreN = mag.nordNed;
+            ctx.fillStyle = nedreN ? RED : '#f3eee4';
+            ctx.fillRect(x - b / 2, y - L / 2, b, L / 2);
+            ctx.restore();
+            ctx.fillStyle = nedreN ? '#f3eee4' : RED;
+            ctx.fillRect(x - b / 2, y - L, b, L / 2);
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+            ctx.strokeRect(x - b / 2, y - L, b, L);
+            ctx.beginPath(); ctx.moveTo(x - b / 2, y - L / 2); ctx.lineTo(x + b / 2, y - L / 2); ctx.stroke();
+            // den nedre ändytan, där fältet utgår
+            ctx.beginPath(); ctx.ellipse(x, y, b / 2, 4, 0, 0, Math.PI * 2);
+            ctx.fillStyle = nedreN ? '#9e2e22' : '#ddd5c6'; ctx.fill();
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke();
+            function bokstav(ch, yy, nord) {
+                ctx.font = '700 17px Poppins, system-ui, sans-serif';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                if (!nord) { ctx.lineWidth = 3; ctx.strokeStyle = '#0f1620'; ctx.strokeText(ch, x, yy); }
+                ctx.fillStyle = '#ffffff'; ctx.fillText(ch, x, yy);
+            }
+            bokstav(nedreN ? 'N' : 'S', y - L / 4, nedreN);
+            bokstav(nedreN ? 'S' : 'N', y - 3 * L / 4, !nedreN);
+        }
+        function drawInsats() {
+            var x = G.ix, y = G.iy, r = G.ir;
+            ctx.save();
+            ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#5c6470'; ctx.fill();
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#16231b'; ctx.fill();
+            ctx.clip();
+            ctx.strokeStyle = 'rgba(120,200,150,0.25)'; ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x - r, y); ctx.lineTo(x + r, y);
+            ctx.moveTo(x, y - r); ctx.lineTo(x, y + r);
+            ctx.stroke();
+            if (bana.traff === 'skarm') {
+                // man ser skärmen från höger: uppåt i bilden blir åt höger
+                var sx = x + (G.ty - bana.hitY) / G.skarmR * (r - 4);
+                var g = ctx.createRadialGradient(sx, y, 0, sx, y, 12);
+                g.addColorStop(0, 'rgba(170,255,190,1)');
+                g.addColorStop(0.35, 'rgba(60,220,110,0.9)');
+                g.addColorStop(1, 'rgba(60,220,110,0)');
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(sx, y, 12, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+            ctx.fillStyle = INK;
+            ctx.font = FS + 'px Poppins, system-ui, sans-serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText('Skärmen', x + r + 12, y - FS * 0.7);
+            ctx.fillText('framifrån', x + r + 12, y + FS * 0.7);
+        }
+        function render() {
+            drawBackground();
+            drawFalt();
+            drawRor();
+            drawStrale();
+            drawPilar();
+            drawInsats();
+            drawMagnet();
+        }
+
+        function frame(ts) {
+            rafId = 0;
+            var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+            lastTs = ts;
+            dt = Math.min(dt, 0.05);
+            fas += 70 * dt;
+            render();
+            if (visible && !document.hidden) { running = true; rafId = requestAnimationFrame(frame); }
+            else { running = false; lastTs = 0; }
+        }
+        function kick() {
+            if (rafId) return;
+            lastTs = 0; running = true;
+            rafId = requestAnimationFrame(frame);
+        }
+        function uppdatera() { raknaBana(); syncText(); if (!running) render(); }
+        function reset() {
+            mag.nordNed = true; startlage();
+            faltChk.checked = true; pilChk.checked = true;
+            drag = null;
+            uppdatera();
+        }
+
+        function logicalPos(e) {
+            var r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+        }
+        function paMagnet(p) {
+            return p.x > mag.x - 22 && p.x < mag.x + 22 && p.y > mag.y - 104 && p.y < mag.y + 12;
+        }
+        function begransa() {
+            mag.x = Math.max(18, Math.min(W - 18, mag.x));
+            mag.y = Math.max(100, Math.min(H - 14, mag.y));
+        }
+        canvas.addEventListener('pointerdown', function (e) {
+            if (e.button && e.button !== 0) return;
+            var p = logicalPos(e);
+            if (!paMagnet(p)) return;
+            drag = { dx: p.x - mag.x, dy: p.y - mag.y, ptr: e.pointerId };
+            e.preventDefault();
+            canvas.style.cursor = 'grabbing';
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        canvas.addEventListener('pointermove', function (e) {
+            var p = logicalPos(e);
+            if (!drag) { canvas.style.cursor = paMagnet(p) ? 'grab' : 'default'; return; }
+            if (e.pointerId !== drag.ptr) return;
+            mag.x = p.x - drag.dx; mag.y = p.y - drag.dy;
+            begransa();
+            uppdatera();
+        });
+        function endDrag(e) {
+            if (!drag || e.pointerId !== drag.ptr) return;
+            drag = null;
+            canvas.style.cursor = 'default';
+            uppdatera();
+        }
+        canvas.addEventListener('pointerup', endDrag);
+        canvas.addEventListener('pointercancel', endDrag);
+        canvas.addEventListener('dblclick', function (e) {
+            if (paMagnet(logicalPos(e))) { mag.nordNed = !mag.nordNed; uppdatera(); }
+        });
+
+        vandBtn.addEventListener('click', function () { mag.nordNed = !mag.nordNed; uppdatera(); });
+        omBtn.addEventListener('click', reset);
+        faltChk.addEventListener('change', function () { if (!running) render(); });
+        pilChk.addEventListener('change', function () { if (!running) render(); });
+
+        function isFs() {
+            return document.fullscreenElement === card || document.webkitFullscreenElement === card;
+        }
+        fsBtn.addEventListener('click', function () {
+            if (!isFs()) (card.requestFullscreen || card.webkitRequestFullscreen).call(card);
+            else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        });
+        function storlekAndrad() {
+            var ux = mag.x / W, uy = mag.y / H;
+            if (valjStorlek()) { mag.x = ux * W; mag.y = uy * H; begransa(); }
+            resizeCanvas();
+            uppdatera();
+        }
+        function onFsChange() {
+            var fs = isFs();
+            fsBtn.innerHTML = fs ? ICON_COMPRESS : ICON_EXPAND;
+            fsBtn.title = fs ? 'Lämna fullskärm' : 'Fullskärm';
+            storlekAndrad();
+        }
+        document.addEventListener('fullscreenchange', onFsChange);
+        document.addEventListener('webkitfullscreenchange', onFsChange);
+        window.addEventListener('resize', storlekAndrad);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!running) render(); });
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting;
+                if (visible) kick();
+            }, { threshold: 0.05 });
+            io.observe(card);
+        }
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+
+        valjStorlek();
+        resizeCanvas();
+        // Test-handtag för skärmdumpsskript.
+        card._mag = mag;
+        card._satt = function (x, y, nordNed) {
+            mag.x = x * W; mag.y = y * H; mag.nordNed = nordNed; uppdatera();
+        };
+        card._bana = bana;
+        reset();
+        kick();
+    }
+
+
+    // ══════════════════════════════════════════════════════════════════════
     //  Gemensam kortbyggare för de två kastdemonstrationerna i fy2-1.8
     // ══════════════════════════════════════════════════════════════════════
     // Ljust kort (laboranstemat) med canvas, fullskärmsknapp och ljudknapp —
@@ -19747,7 +20281,7 @@
                   dubbelkon: buildDubbelkon,
                   linjal: buildLinjal, linjaltrio: buildLinjaltrio,
                   fodelsedag: buildFodelsedag, talmangder: buildTalmangder,
-                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, ledarfalt: buildLedarfalt,
+                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, ledarfalt: buildLedarfalt, oscilloskop: buildOscilloskop,
                   galton: buildGalton, kalkylblad: buildKalkylblad,
                   lodlinje: buildLodlinje,
                   vinkelrata: buildVinkelrata, pennprovet: buildPennprovet,

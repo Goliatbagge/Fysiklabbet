@@ -375,9 +375,14 @@
         ];
 
         const GRANS = {
-            vag: { s0: [-50, 50, 1], v0: [-30, 30, 0.5], a: [-6, 6, 0.1], T: [0.5, 12, 0.1] },
+            vag: { s0: [-50, 50, 1], v0: [-15, 30, 0.5], a: [-6, 6, 0.1], T: [0.5, 12, 0.1] },
             lod: { s0: [-20, 20, 0.5], v0: [-25, 25, 0.5], a: [-G, -G, 0.1], T: [0.1, 6, 0.05] },
         };
+        // Bilens fart får aldrig bli orimlig, hur reglagen än kombineras:
+        // högst 40 m/s (144 km/h) framåt och 15 m/s (54 km/h) när den backar.
+        // Varje reglage har sin egen gräns, men v = v₀ + a · t kunde ändå bli
+        // 102 m/s bakåt efter 12 s (påpekat på Facebook 2026-12-07).
+        const BIL_V = [-15, 40];
 
         // ── Testa dig själv ──
         const slump = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -1208,6 +1213,22 @@
                     n.v0 = clamp(n.v0, g.v0[0], g.v0[1]);
                     n.a = gam.scen === 'lod' ? -G : clamp(n.a, g.a[0], g.a[1]);
                     n.T = clamp(n.T, g.T[0], g.T[1]);
+                    if (gam.scen === 'vag') {
+                        // Tiden kortas så att bilen når fartgränsen när rörelsen slutar.
+                        // Räcker inte det (kortaste tiden) stannar accelerationen.
+                        const vT = () => n.v0 + n.a * n.T;
+                        const utanfor = () => vT() > BIL_V[1] + 1e-9 || vT() < BIL_V[0] - 1e-9;
+                        const inat = (x, st, upp) => (upp ? Math.floor : Math.ceil)(x / st + (upp ? 1e-9 : -1e-9)) * st;
+                        if (utanfor()) {
+                            const upp = vT() > BIL_V[1], L = upp ? BIL_V[1] : BIL_V[0];
+                            const Tny = n.a !== 0 ? Math.floor((L - n.v0) / n.a * 10 + 1e-9) / 10 : 0;
+                            if (Tny >= g.T[0]) n.T = Tny;
+                        }
+                        if (utanfor()) {
+                            const upp = vT() > BIL_V[1], L = upp ? BIL_V[1] : BIL_V[0];
+                            n.a = avrunda(inat((L - n.v0) / n.T, 0.1, upp), 1);
+                        }
+                    }
                     return n;
                 });
             };
@@ -1372,6 +1393,7 @@
                     <Reglage kompakt={kompakt} namn={<span>Startläge <em>s</em>₀</span>} aria="Startläge" varde={p.s0} g={g.s0} d={1} enhet="m" onChange={(v) => andra({ s0: v })} av={gissa} />
                     <Reglage kompakt={kompakt} namn={<span>Starthastighet <em>v</em>₀</span>} aria="Starthastighet" varde={p.v0} g={g.v0} d={1} enhet="m/s" onChange={(v) => andra({ v0: v })} av={gissa} />
                     <Reglage kompakt={kompakt} namn={<span>Acceleration <em>a</em></span>} aria="Acceleration" varde={p.a} g={lod ? [-10, 0, 0.01] : g.a} d={2} enhet="m/s²" onChange={(v) => andra({ a: v })} av={gissa || lod} />
+                    {!lod && <p className="anm">Bilen kör högst 144 km/h (40 m/s) framåt och backar högst 54 km/h (15 m/s).</p>}
                     {lod && <p className="anm">Fritt fall: <em>a</em> = −<em>g</em> = −9,82 m/s², med uppåt som positiv riktning.</p>}
                     <Reglage kompakt={kompakt} namn={<span>Tid för rörelsen</span>} aria="Tid för rörelsen" varde={p.T} g={g.T} d={lod ? 4 : 1} enhet="s" onChange={(v) => andra({ T: v })} av={gissa} />
                 </React.Fragment>

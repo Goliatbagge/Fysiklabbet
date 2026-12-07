@@ -106,7 +106,7 @@
  * värdena står redan i klammern. Rita den inte.
  *
  * REGEL (DELUPPGIFTEN BÖRJAR MED SIN BOKSTAV OCH SIN FORMEL, fysik-
- * uppgifter, användarkrav 2026-12-07, referens layoutSpolVarvtathet):
+ * uppgifter, användarkrav 2026-12-07, referens layoutSpolfalt):
  * har en fysikuppgift deluppgifter
  * skrivs bokstaven "a)" ensam på en rad som eget klicksteg innan lösningen
  * börjar, och "b)" likadant innan b) börjar. Direkt efter bokstaven kommer
@@ -32433,23 +32433,37 @@
   }
 
   /* ---------------- scen: flödestäthet i en spole (fy2-3.3 Ex 1) -------
-   * 600 varv, 7,5 cm lång, 1,5 A. Rakt på formeln för fältet inuti en
-   * spole; hela poängen är att hålla ordning på enheterna. */
+   * 600 varv, 7,5 cm lång, 1,5 A. a) rakt på formeln för fältet inuti en
+   * spole. b) spolen klipps itu: hälften så många varv på hälften så lång
+   * sträcka ger samma fält. Ingen skiss av spolen: den upprepade bara de
+   * givna värdena. Varje deluppgift börjar med sin bokstav och formeln,
+   * och formeln skrivs igen i b) (REGEL "DELUPPGIFTEN BÖRJAR MED SIN
+   * BOKSTAV OCH SIN FORMEL"). */
   function layoutSpolfalt(cfg, F) {
     var T = physTools(F), acts = T.acts, padL = T.padL;
     var adv = 1.7 * F, bw = 292;
+    var avrS = '≈15 mT';
 
-    var y = 210;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+    function formel(y, bubbla) {
+      T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, bubbla));
+      T.str('Magnetfält inuti en spole', padL, y, null, 0.62);
+      T.pause(300);
+      y += 2.35 * F;
+      T.fracH('n·I', 'l', T.str('B=µ_0·', padL, y), y);
+      T.stepEnd();
+      return y;
+    }
+
+    /* ---- a) ---- */
+    var y = 170;
+    T.str('a)', padL, y);
+    T.stepEnd();
+
+    y = formel(y + adv + 1.0 * F, [
       [['Inuti en spole är fältet']],
       [['likformigt och beror på hur']],
       [['tätt varven sitter.']]
-    ]));
-    T.str('Magnetfält inuti en spole', padL, y, null, 0.62);
-    T.pause(300);
-    y += 2.35 * F;
-    T.fracH('n·I', 'l', T.str('B=µ_0·', padL, y), y);
-    T.stepEnd();
+    ]);
 
     y += adv + 1.7 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
@@ -32468,19 +32482,17 @@
       [['Nu sätter jag in värdena ur']],
       [['klammern i formeln.']]
     ]));
-    var xIns = T.str('=0,0150... T',
-                     T.fracH('600·1,5', '0,075',
-                             T.str('B=4π·10^−^7·', padL, y), y) + 0.12 * F, y);
+    T.fracH('600·1,5', '0,075', T.str('B=4π·10^−^7·', padL, y), y);
+    y += adv + 1.2 * F;
+    var xIns = T.str('B=0,0150... T', padL, y);
     T.stepEnd();
 
     T.tanke(T.bubble(140, T.bubbleTop(y + 1.1 * F), bw, [
-      [['Först nu avrundar jag.']],
-      [['Strömmen 1,5 A har två']],
-      [['värdesiffror, så svaret får två.']]
+      [['Först nu avrundar jag. Längden']],
+      [['och strömmen har två värde-']],
+      [['siffror, så svaret får två.']]
     ]));
-    var avrS = '≈0,015 T=15 mT';
-    if (xIns + T.adv(avrS) < PAPER_W - 34) T.str(avrS, xIns, y);
-    else { y += adv + 1.2 * F; T.str(avrS, padL, y); }
+    T.str(avrS, xIns + 0.12 * F, y);
     T.stepEnd();
 
     y += adv + 1.2 * F;
@@ -32493,99 +32505,24 @@
     T.underline(T.str('Svar: 15 mT', padL, y), y);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
-  }
-
-  /* ---------------- scen: varvtäthet i en spole (fy2-3.3 Ex 2) ---------
-   * 25 cm lång spole, 20 varv per centimeter, 0,60 A. Ingen figur: den
-   * tillför inget. Varje deluppgift börjar med sin bokstav och formeln,
-   * sedan klammern (antalet varv räknas ut i klammern, med enheterna
-   * utskrivna). I b) skrivs formeln igen, så att den syns i samma vy som
-   * värdena. b) spolen klipps itu: hälften så många varv på hälften så
-   * lång sträcka ger samma fält. */
-  function layoutSpolVarvtathet(cfg, F) {
-    var T = physTools(F), acts = T.acts, padL = T.padL;
-    var adv = 1.7 * F, bw = 292;
-    var avrS = '≈1,5 mT';
-
-    /* ---- a) ---- */
-    var y = 170;
-    T.str('a)', padL, y);
-    T.stepEnd();
-
-    y += adv + 1.0 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Flödestätheten inuti en lång']],
-      [['spole ges av formeln.']]
-    ]));
-    T.str('Magnetfält inuti en spole', padL, y, null, 0.62);
-    T.pause(300);
-    y += 2.35 * F;
-    T.fracH('n·I', 'l', T.str('B=µ_0·', padL, y), y);
-    T.stepEnd();
-
-    y += adv + 1.7 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Antalet varv står inte i uppgiften.']],
-      [['20 varv på varje centimeter, och']],
-      [['spolen är 25 cm lång.']]
-    ]));
-    var klam = valueBracket(acts, [
-      'µ_0=4π·10^−^7 T·m/A', 'n=20 varv/cm·25 cm=500', 'I=0,60 A', 'l=25 cm=0,25 m'
-    ], padL, y, T.s, F);
-    T.stepEnd();
-    y = klam.yEnd;
-
-    y += adv + 1.9 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Sätter in värdena ur klammern.']]
-    ]));
-    T.fracH('500·0,60', '0,25', T.str('B=4π·10^−^7·', padL, y), y);
-    y += adv + 1.2 * F;
-    var xIns = T.str('B=0,001507... T', padL, y);
-    T.stepEnd();
-
-    T.tanke(T.bubble(140, T.bubbleTop(y + 1.1 * F), bw, [
-      [['Både längden och strömmen har']],
-      [['två värdesiffror, så svaret får två.']]
-    ]));
-    T.str(avrS, xIns + 0.12 * F, y);
-    T.stepEnd();
-
-    y += adv + 1.2 * F;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['En tiondel av fältet i exempel 1,']],
-      [['där varven satt fyra gånger tätare']],
-      [['och strömmen var 2,5 gånger större.']],
-      [['Rimligt!']]
-    ]));
-    T.underline(T.str('Svar: 1,5 mT', padL, y), y);
-    T.stepEnd();
-
     /* ---- b) ---- */
     y += adv + 2.4 * F;
     T.str('b)', padL, y);
     T.stepEnd();
 
-    y += adv + 1.0 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+    y = formel(y + adv + 1.0 * F, [
       [['Samma formel, nu för den ena']],
       [['halvan av spolen.']]
-    ]));
-    T.str('Magnetfält inuti en spole', padL, y, null, 0.62);
-    T.pause(300);
-    y += 2.35 * F;
-    T.fracH('n·I', 'l', T.str('B=µ_0·', padL, y), y);
-    T.stepEnd();
+    ]);
 
     y += adv + 1.7 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Halvan har hälften av varven,']],
-      [['250 varv, på hälften av längden,']],
-      [['12,5 cm. Strömmen är densamma.']]
+      [['300 varv, på hälften av längden,']],
+      [['3,75 cm. Strömmen är densamma.']]
     ]));
     var klam2 = valueBracket(acts, [
-      'µ_0=4π·10^−^7 T·m/A', 'n=250', 'I=0,60 A', 'l=12,5 cm=0,125 m'
+      'µ_0=4π·10^−^7 T·m/A', 'n=300', 'I=1,5 A', 'l=3,75 cm=0,0375 m'
     ], padL, y, T.s, F);
     T.stepEnd();
     y = klam2.yEnd;
@@ -32595,9 +32532,9 @@
       [['Både täljaren och nämnaren har']],
       [['halverats, så kvoten är densamma.']]
     ]));
-    T.fracH('250·0,60', '0,125', T.str('B=4π·10^−^7·', padL, y), y);
+    T.fracH('300·1,5', '0,0375', T.str('B=4π·10^−^7·', padL, y), y);
     y += adv + 1.2 * F;
-    var xIns2 = T.str('B=0,001507... T', padL, y);
+    var xIns2 = T.str('B=0,0150... T', padL, y);
     T.str(avrS, xIns2 + 0.12 * F, y);
     T.stepEnd();
 
@@ -32606,7 +32543,7 @@
       [['Fältet beror på hur tätt varven']],
       [['sitter, inte på hur många de är.']]
     ]));
-    T.underline(T.str('Svar: 1,5 mT', padL, y), y);
+    T.underline(T.str('Svar: 15 mT', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -69563,7 +69500,6 @@
                    faltmotverkan: layoutFaltmotverkan,
                    orstedvinkel: layoutOrstedvinkel,
                    spolfalt: layoutSpolfalt,
-                   spolVarvtathet: layoutSpolVarvtathet,
                    kraftelektron: layoutKraftelektron,
                    hogerhand: layoutHogerhand,
                    flodestathet: layoutFlodestathet,

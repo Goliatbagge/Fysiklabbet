@@ -779,7 +779,7 @@ Så här bygger du scenen:
    formeln. En skiss som bara upprepar de givna värdena (en spole ritad
    som ringar med *n*, *l* och *I* utskrivna) ritas inte: värdena står
    redan i klammern (användarkrav 2026-12-07, referens
-   `layoutSpolVarvtathet`, `fy2-3.3` exempel 2). Se REGEL "DELUPPGIFTEN
+   `layoutSpolfalt`, `fy2-3.3` exempel 1). Se REGEL "DELUPPGIFTEN
    BÖRJAR MED SIN BOKSTAV OCH SIN FORMEL" i filhuvudet.
 3u. **Integralgränserna står bredvid tecknet, aldrig på det.** Den övre
    gränsen står till höger om integraltecknets övre krok och den undre

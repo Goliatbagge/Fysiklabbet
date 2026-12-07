@@ -76252,28 +76252,29 @@ $$ b = \\sin^{-1}(0{,}8240\\ldots) = 55{,}49\\ldots^\\circ \\approx 55^\\circ $$
         },
         {
             level: 1,
-            question: `Vågor går in mot en strand. På ett ställe är vattnet $2{,}5\\ \\mathrm{m}$ djupt. Beräkna våghastigheten där. Djupet är litet jämfört med våglängden, så du kan använda $v \\approx \\sqrt{g \\cdot h}$.`,
+            question: `Havsvågor har frekvensen $0{,}20\\ \\mathrm{Hz}$. Närmare stranden, där vattnet är grundare, är våglängden $25\\ \\mathrm{m}$. Beräkna våghastigheten där.`,
             answer: { value: 5.0, unit: 'm/s' },
-            solution: `På grunt vatten beror våghastigheten bara på djupet:
+            solution: `Vi använder formeln för våghastighet:
 
-$$ v \\approx \\sqrt{g \\cdot h} $$
+$$ v = f \\cdot \\lambda $$
 
 Mätvärden:
 $$
 \\left[ \\begin{array}{l}
-g = 9{,}82\\ \\mathrm{N/kg} \\\\
-h = 2{,}5\\ \\mathrm{m}
+f = 0{,}20\\ \\mathrm{Hz} \\\\
+\\lambda = 25\\ \\mathrm{m}
 \\end{array} \\right]
 $$
 
-$$ v \\approx \\sqrt{9{,}82 \\cdot 2{,}5} = 4{,}954\\ldots\\ \\mathrm{m/s} \\approx 5{,}0\\ \\mathrm{m/s} $$
+$$ v = 0{,}20 \\cdot 25 = 5{,}0\\ \\mathrm{m/s} $$
 
-**Svar:** Våghastigheten är ungefär $5{,}0\\ \\mathrm{m/s}$.
+**Svar:** Våghastigheten är $5{,}0\\ \\mathrm{m/s}$.
 
-**Generell slutsats:** Ju grundare vatten, desto långsammare våg. Därför saktar vågorna in när de närmar sig land.`,
+**Generell slutsats:** Frekvensen är densamma hela vägen in mot land. När vågen saktar in på grundare vatten blir därför våglängden kortare.`,
         },
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
+
         {
             level: 1,
             question: `En vattenvåg går från djupt till grunt vatten. Våglängden i djupt vatten är $8{,}0\\ \\mathrm{m}$. Infallsvinkeln är $60^\\circ$ och brytningsvinkeln är $30^\\circ$. Beräkna våglängden i det grunda vattnet.
@@ -76323,31 +76324,40 @@ $$ b = \\sin^{-1}(0{,}3535\\ldots) = 20{,}70\\ldots^\\circ \\approx 21^\\circ $$
         },
         {
             level: 2,
-            question: `Havsvågor med periodtiden $8{,}0\\ \\mathrm{s}$ kommer in över ett grund där vattnet är $1{,}5\\ \\mathrm{m}$ djupt. Beräkna våglängden på grundet. Använd $v \\approx \\sqrt{g \\cdot h}$.`,
-            answer: { value: 31, unit: 'm' },
-            solution: `Vi beräknar först våghastigheten på grundet och sedan våglängden med $v = f \\cdot \\lambda$. Frekvensen är $f = \\dfrac{1}{T}$, så $\\lambda = v \\cdot T$.
+            question: `Havsvågor med periodtiden $8{,}0\\ \\mathrm{s}$ har våglängden $48\\ \\mathrm{m}$ ute på djupt vatten. De kommer in över ett grund där de bara går med $60\\ \\%$ av farten på det djupa vattnet. Beräkna våglängden på grundet.`,
+            answer: { value: 29, unit: 'm' },
+            solution: `Med $f = \\dfrac{1}{T}$ blir $v = f \\cdot \\lambda = \\dfrac{\\lambda}{T}$. Vi beräknar först farten på det djupa vattnet, sedan farten på grundet och sist våglängden där.
 
-**Steg 1: våghastigheten.**
+**Steg 1: farten på det djupa vattnet.**
+
+$$ v = \\frac{\\lambda}{T} $$
 
 $$
 \\left[ \\begin{array}{l}
-g = 9{,}82\\ \\mathrm{N/kg} \\\\
-h = 1{,}5\\ \\mathrm{m}
+\\lambda_1 = 48\\ \\mathrm{m} \\\\
+T = 8{,}0\\ \\mathrm{s}
 \\end{array} \\right]
 $$
 
-$$ v \\approx \\sqrt{g \\cdot h} = \\sqrt{9{,}82 \\cdot 1{,}5} = 3{,}837\\ldots\\ \\mathrm{m/s} $$
+$$ v_1 = \\frac{48}{8{,}0} = 6{,}0\\ \\mathrm{m/s} $$
 
-**Steg 2: våglängden.**
+**Steg 2: farten på grundet.** Den är $60\\ \\%$ av $v_1$:
 
-$$ v = f \\cdot \\lambda = \\frac{\\lambda}{T} \\quad\\Leftrightarrow\\quad \\lambda = v \\cdot T $$
+$$ v_2 = 0{,}60 \\cdot 6{,}0 = 3{,}6\\ \\mathrm{m/s} $$
 
-$$ \\lambda = 3{,}837\\ldots \\cdot 8{,}0 = 30{,}70\\ldots\\ \\mathrm{m} \\approx 31\\ \\mathrm{m} $$
+**Steg 3: våglängden på grundet.** Periodtiden är densamma på grundet.
 
-**Svar:** Våglängden på grundet är ungefär $31\\ \\mathrm{m}$.
+$$ v = \\frac{\\lambda}{T} \\quad\\Leftrightarrow\\quad \\lambda = v \\cdot T $$
 
-**Generell slutsats:** Periodtiden ändras inte när vågen kommer in på grunt vatten, men farten gör det. Därför blir våglängden kortare.`,
+$$ \\lambda_2 = 3{,}6 \\cdot 8{,}0 = 28{,}8\\ \\mathrm{m} \\approx 29\\ \\mathrm{m} $$
+
+Våglängden minskar lika mycket som farten, till $60\\ \\%$ av $48\\ \\mathrm{m}$. Det stämmer.
+
+**Svar:** Våglängden på grundet är ungefär $29\\ \\mathrm{m}$.
+
+**Generell slutsats:** Periodtiden ändras inte när vågen kommer in på grunt vatten, men farten gör det. Därför ändras våglängden i samma proportion som farten.`,
         },
+
         {
             level: 2,
             question: `Raka vattenvågor passerar en gräns mellan två områden med olika djup. Före gränsen är avståndet mellan vågtopparna $12\\ \\mathrm{m}$ och efter gränsen $18\\ \\mathrm{m}$. Vågen kommer snett in mot gränsen. Vilket påstående stämmer?`,
@@ -76372,33 +76382,23 @@ $$ \\frac{\\sin i}{\\sin b} = \\frac{\\lambda_1}{\\lambda_2} = \\frac{12}{18} < 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
             level: 2,
-            question: `Raka havsvågor går över ett område där vattnet är $8{,}0\\ \\mathrm{m}$ djupt och kommer snett in mot en kant där djupet minskar till $2{,}0\\ \\mathrm{m}$. Infallsvinkeln är $40^\\circ$. Beräkna brytningsvinkeln. Anta att $v \\approx \\sqrt{g \\cdot h}$ gäller på båda djupen.
+            question: `Raka havsvågor går med farten $8{,}0\\ \\mathrm{m/s}$ och kommer snett in mot en kant där vattnet blir grundare. På det grunda vattnet är farten $4{,}0\\ \\mathrm{m/s}$. Infallsvinkeln är $40^\\circ$. Beräkna brytningsvinkeln.
 
-${makeRefraction({ i: 40, b: 18.7, iLabel: '40°', bLabel: 'b', medium1: 'djupt (<tspan font-style="italic">h</tspan> = 8,0 m)', medium2: 'grunt (<tspan font-style="italic">h</tspan> = 2,0 m)' })}`,
+${makeRefraction({ i: 40, b: 18.7, iLabel: '40°', bLabel: 'b', medium1: 'djupt (<tspan font-style="italic">v</tspan>₁ = 8,0 m/s)', medium2: 'grunt (<tspan font-style="italic">v</tspan>₂ = 4,0 m/s)' })}`,
             answer: { value: 19, unit: '°' },
-            solution: `Brytningslagen kopplar vinklarna till hastigheterna, och hastigheterna bestäms av djupen.
+            solution: `Brytningslagen kopplar vinklarna till hastigheterna. Vi löser ut $\\sin b$.
 
 $$ \\frac{\\sin i}{\\sin b} = \\frac{v_1}{v_2} \\quad\\Leftrightarrow\\quad \\sin b = \\frac{v_2 \\cdot \\sin i}{v_1} $$
 
-**Kvoten mellan hastigheterna.** Med $v \\approx \\sqrt{g \\cdot h}$ på båda djupen blir
-
-$$ \\frac{v_2}{v_1} = \\frac{\\sqrt{g \\cdot h_2}}{\\sqrt{g \\cdot h_1}} = \\sqrt{\\frac{g \\cdot h_2}{g \\cdot h_1}} = \\sqrt{\\frac{h_2}{h_1}} $$
-
-Tyngdfaktorn *g* förkortas bort, så det räcker att känna djupen.
-
 $$
 \\left[ \\begin{array}{l}
-h_1 = 8{,}0\\ \\mathrm{m} \\\\
-h_2 = 2{,}0\\ \\mathrm{m} \\\\
+v_1 = 8{,}0\\ \\mathrm{m/s} \\\\
+v_2 = 4{,}0\\ \\mathrm{m/s} \\\\
 i = 40^\\circ
 \\end{array} \\right]
 $$
 
-$$ \\frac{v_2}{v_1} = \\sqrt{\\frac{2{,}0}{8{,}0}} = 0{,}5 $$
-
-**Brytningsvinkeln.**
-
-$$ \\sin b = \\frac{v_2}{v_1} \\cdot \\sin i = 0{,}5 \\cdot \\sin 40^\\circ = 0{,}3213\\ldots $$
+$$ \\sin b = \\frac{4{,}0 \\cdot \\sin 40^\\circ}{8{,}0} = 0{,}3213\\ldots $$
 
 $$ b = \\sin^{-1}(0{,}3213\\ldots) = 18{,}74\\ldots^\\circ \\approx 19^\\circ $$
 
@@ -76406,8 +76406,9 @@ Vågen kommer in på grundare vatten, saktar in och bryts mot normalen, så vink
 
 **Svar:** Brytningsvinkeln är ungefär $19^\\circ$.
 
-**Generell slutsats:** Ett fyra gånger så litet djup halverar farten, eftersom farten beror på roten ur djupet.`,
+**Generell slutsats:** När farten halveras halveras också sinus för vinkeln mot normalen. Vinkeln själv blir inte exakt hälften så stor.`,
         },
+
         {
             level: 1,
             question: `Raka vattenvågor går snett in från djupt till grunt vatten. Vilket påstående beskriver vad som händer med vågornas frekvens och våglängd när de passerar gränsen?`,
@@ -76512,63 +76513,43 @@ Vågen bryts mot normalen, så den ska gå långsammare i den grunda delen. Det 
         },
         {
             level: 2,
-            question: `Raka havsvågor går över ett område där vattnet är $3{,}2\\ \\mathrm{m}$ djupt och kommer snett in mot ett grund. Infallsvinkeln är $35^\\circ$ och brytningsvinkeln $22^\\circ$. Hur djupt är vattnet på grundet? Anta att $v \\approx \\sqrt{g \\cdot h}$ gäller på båda djupen. Ange svaret i meter.
+            question: `Raka havsvågor går med farten $5{,}6\\ \\mathrm{m/s}$ och kommer snett in mot ett grund. Infallsvinkeln är $35^\\circ$ och brytningsvinkeln $22^\\circ$. Vilken fart har vågorna på grundet?
 
-${makeRefraction({ i: 35, b: 22, iLabel: '35°', bLabel: '22°', medium1: 'djupt (<tspan font-style="italic">h</tspan>₁ = 3,2 m)', medium2: 'grund (<tspan font-style="italic">h</tspan>₂)' })}`,
-            answer: { value: 1.4, unit: 'm', tol: 0.04 },
-            solution: `Brytningslagen ger kvoten mellan hastigheterna:
+${makeRefraction({ i: 35, b: 22, iLabel: '35°', bLabel: '22°', medium1: 'djupt (<tspan font-style="italic">v</tspan>₁ = 5,6 m/s)', medium2: 'grund (<tspan font-style="italic">v</tspan>₂)' })}`,
+            answer: { value: 3.7, unit: 'm/s', tol: 0.04 },
+            solution: `Brytningslagen ger kvoten mellan hastigheterna. Vi löser ut $v_2$.
 
-$$ \\frac{\\sin i}{\\sin b} = \\frac{v_1}{v_2} $$
-
-Med $v \\approx \\sqrt{g \\cdot h}$ på båda djupen blir
-
-$$ \\frac{v_1}{v_2} = \\frac{\\sqrt{g \\cdot h_1}}{\\sqrt{g \\cdot h_2}} = \\sqrt{\\frac{h_1}{h_2}} $$
-
-Tyngdfaktorn *g* förkortas bort. Sambanden tillsammans ger
-
-$$ \\frac{\\sin i}{\\sin b} = \\sqrt{\\frac{h_1}{h_2}} \\quad\\Leftrightarrow\\quad \\frac{h_2}{h_1} = \\left(\\frac{\\sin b}{\\sin i}\\right)^2 \\quad\\Leftrightarrow\\quad h_2 = h_1 \\cdot \\left(\\frac{\\sin b}{\\sin i}\\right)^2 $$
+$$ \\frac{\\sin i}{\\sin b} = \\frac{v_1}{v_2} \\quad\\Leftrightarrow\\quad v_2 = \\frac{v_1 \\cdot \\sin b}{\\sin i} $$
 
 $$
 \\left[ \\begin{array}{l}
-h_1 = 3{,}2\\ \\mathrm{m} \\\\
+v_1 = 5{,}6\\ \\mathrm{m/s} \\\\
 i = 35^\\circ \\\\
 b = 22^\\circ
 \\end{array} \\right]
 $$
 
-$$ h_2 = 3{,}2 \\cdot \\left(\\frac{\\sin 22^\\circ}{\\sin 35^\\circ}\\right)^2 = 1{,}364\\ldots\\ \\mathrm{m} \\approx 1{,}4\\ \\mathrm{m} $$
+$$ v_2 = \\frac{5{,}6 \\cdot \\sin 22^\\circ}{\\sin 35^\\circ} = 3{,}657\\ldots\\ \\mathrm{m/s} \\approx 3{,}7\\ \\mathrm{m/s} $$
 
-Vågen bryts mot normalen och saktar alltså in, så grundet ska vara grundare än $3{,}2\\ \\mathrm{m}$. Det stämmer.
+Vågen bryts mot normalen och ska alltså gå långsammare på grundet än $5{,}6\\ \\mathrm{m/s}$. Det stämmer.
 
-**Svar:** Ungefär $1{,}4\\ \\mathrm{m}$`,
+**Svar:** Ungefär $3{,}7\\ \\mathrm{m/s}$`,
         },
+
         {
             level: 2,
-            question: `Ett jordskalv under havsbotten ger upphov till en tsunami. Mellan skalvet och en kust $1\\ 200\\ \\mathrm{km}$ bort är havet i genomsnitt $3\\ 600\\ \\mathrm{m}$ djupt. Tsunamin har periodtiden $20\\ \\mathrm{min}$.<br>a) Hur lång tid tar det innan tsunamin når kusten? Ange svaret i timmar.<br>b) Hur lång är tsunamins våglängd ute på havet? Ange svaret i km.<br>c) Motivera att sambandet $v \\approx \\sqrt{g \\cdot h}$ får användas för tsunamin.`,
+            question: `Ett jordskalv under havsbotten ger upphov till en tsunami. Ute på havet går tsunamin med farten $190\\ \\mathrm{m/s}$, och en kust ligger $1\\ 200\\ \\mathrm{km}$ bort. Tsunamin har periodtiden $20\\ \\mathrm{min}$.<br>a) Hur lång tid tar det innan tsunamin når kusten? Ange svaret i timmar.<br>b) Hur lång är tsunamins våglängd ute på havet? Ange svaret i km.<br>c) Nära kusten är vattnet grunt, och där går tsunamin bara med farten $15\\ \\mathrm{m/s}$. Hur lång är våglängden där? Ange svaret i km.`,
             answer: { value: 1.8, unit: 'h' },
             delsvar: [
                 { del: 'a', value: 1.8, unit: 'h', tol: 0.03 },
                 { del: 'b', value: 230, unit: 'km', tol: 0.03 },
-                { del: 'c' },
+                { del: 'c', value: 18, unit: 'km', tol: 0.03 },
             ],
-            solution: `**a)** Vi antar att tsunamin går med farten för grunt vatten (det motiveras i c):
+            solution: `**a)** Tiden för sträckan $s = 1\\ 200\\ \\mathrm{km} = 1{,}2 \\cdot 10^{6}\\ \\mathrm{m}$ med farten $v = 190\\ \\mathrm{m/s}$ är
 
-$$ v \\approx \\sqrt{g \\cdot h} $$
+$$ t = \\frac{s}{v} = \\frac{1{,}2 \\cdot 10^{6}}{190} = 6\\ 315{,}7\\ldots\\ \\mathrm{s} $$
 
-$$
-\\left[ \\begin{array}{l}
-g = 9{,}82\\ \\mathrm{N/kg} \\\\
-h = 3\\ 600\\ \\mathrm{m}
-\\end{array} \\right]
-$$
-
-$$ v \\approx \\sqrt{9{,}82 \\cdot 3\\ 600} = 188{,}02\\ldots\\ \\mathrm{m/s} $$
-
-Tiden för sträckan $s = 1\\ 200\\ \\mathrm{km} = 1{,}2 \\cdot 10^{6}\\ \\mathrm{m}$ är
-
-$$ t = \\frac{s}{v} = \\frac{1{,}2 \\cdot 10^{6}}{188{,}02\\ldots} = 6\\ 382{,}2\\ldots\\ \\mathrm{s} $$
-
-$$ t = \\frac{6\\ 382{,}2\\ldots}{3\\ 600}\\ \\mathrm{h} = 1{,}772\\ldots\\ \\mathrm{h} \\approx 1{,}8\\ \\mathrm{h} $$
+$$ t = \\frac{6\\ 315{,}7\\ldots}{3\\ 600}\\ \\mathrm{h} = 1{,}754\\ldots\\ \\mathrm{h} \\approx 1{,}8\\ \\mathrm{h} $$
 
 **Svar:** Ungefär $1{,}8\\ \\mathrm{h}$
 
@@ -76578,28 +76559,36 @@ $$ \\lambda = v \\cdot T $$
 
 $$
 \\left[ \\begin{array}{l}
-v = 188{,}02\\ldots\\ \\mathrm{m/s} \\\\
+v = 190\\ \\mathrm{m/s} \\\\
 T = 20\\ \\mathrm{min} = 1\\ 200\\ \\mathrm{s}
 \\end{array} \\right]
 $$
 
-$$ \\lambda = 188{,}02\\ldots \\cdot 1\\ 200 = 225\\ 625{,}5\\ldots\\ \\mathrm{m} \\approx 230\\ \\mathrm{km} $$
+$$ \\lambda = 190 \\cdot 1\\ 200 = 228\\ 000\\ \\mathrm{m} \\approx 230\\ \\mathrm{km} $$
 
 **Svar:** Ungefär $230\\ \\mathrm{km}$
 
-**c)** Sambandet gäller när djupet är mindre än ungefär en tjugondel av våglängden. En tjugondel av våglängden är
+**c)** Periodtiden är densamma nära kusten, så $\\lambda = v \\cdot T$ gäller med den nya farten.
 
-$$ \\frac{225\\ 625{,}5\\ldots}{20} = 11\\ 281{,}2\\ldots\\ \\mathrm{m} \\approx 11\\ \\mathrm{km} $$
+$$
+\\left[ \\begin{array}{l}
+v = 15\\ \\mathrm{m/s} \\\\
+T = 1\\ 200\\ \\mathrm{s}
+\\end{array} \\right]
+$$
 
-Havet är bara $3{,}6\\ \\mathrm{km}$ djupt, alltså mycket mindre än det. För tsunamin är till och med världshavet "grunt vatten".
+$$ \\lambda = 15 \\cdot 1\\ 200 = 18\\ 000\\ \\mathrm{m} = 18\\ \\mathrm{km} $$
 
-**Svar:** Djupet $3{,}6\\ \\mathrm{km}$ är mindre än en tjugondel av våglängden, ungefär $11\\ \\mathrm{km}$, så sambandet gäller.`,
+Våglängden blir mycket kortare, och vattnet trängs ihop. Därför tornar tsunamin upp sig när den når grunt vatten.
+
+**Svar:** $18\\ \\mathrm{km}$`,
         },
+
         {
             level: 3,
-            question: `Raka vattenvågor går över ett område där vattnet är $6{,}0\\ \\mathrm{m}$ djupt. Vågorna passerar ett långt, rakt grund med parallella kanter. Grundet är $40\\ \\mathrm{m}$ brett och vattnet där är $1{,}5\\ \\mathrm{m}$ djupt. På andra sidan grundet är djupet åter $6{,}0\\ \\mathrm{m}$. Vågorna kommer in mot grundet med infallsvinkeln $50^\\circ$. Anta att $v \\approx \\sqrt{g \\cdot h}$ gäller på båda djupen.<br>a) Visa att vågorna lämnar grundet i samma riktning som de hade innan de kom in på det.<br>b) Vågornas bana efter grundet är parallell med banan de hade haft utan grundet, men förskjuten i sidled. Beräkna det vinkelräta avståndet mellan de två banorna. Ange svaret i meter.
+            question: `Raka vattenvågor går med farten $7{,}6\\ \\mathrm{m/s}$ över ett område med djupt vatten. Vågorna passerar ett långt, rakt grund med parallella kanter. Grundet är $40\\ \\mathrm{m}$ brett, och där går vågorna med farten $3{,}8\\ \\mathrm{m/s}$. På andra sidan grundet är vattnet åter lika djupt som före grundet. Vågorna kommer in mot grundet med infallsvinkeln $50^\\circ$.<br>a) Visa att vågorna lämnar grundet i samma riktning som de hade innan de kom in på det.<br>b) Vågornas bana efter grundet är parallell med banan de hade haft utan grundet, men förskjuten i sidled. Beräkna det vinkelräta avståndet mellan de två banorna. Ange svaret i meter.
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="585" height="365" role="img" aria-label="Ett grund med bredden 40 meter och djupet 1,5 meter ligger mellan två områden med djupet 6,0 meter. En våg kommer in mot grundet med infallsvinkeln 50 grader." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:6px;font-family:Poppins,sans-serif"><rect x="0" y="0" width="400" height="90" fill="rgba(135,180,210,0.34)"/><rect x="0" y="90" width="400" height="80" fill="rgba(135,180,210,0.14)"/><rect x="0" y="170" width="400" height="80" fill="rgba(135,180,210,0.34)"/><line x1="0" y1="90" x2="400" y2="90" stroke="#0f1620" stroke-width="1.8"/><line x1="0" y1="170" x2="400" y2="170" stroke="#0f1620" stroke-width="1.8"/><line x1="120" y1="28" x2="120" y2="128" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="51.1" y1="32.1" x2="120" y2="90" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="89,64 79,61.9 85.2,54.5" fill="#c8324a"/><path d="M 120 56 A 34 34 0 0 0 94 68.1" stroke="#0f1620" stroke-width="1.3" fill="none"/><text x="97.2" y="45.6" font-size="13" text-anchor="middle" fill="#0f1620">50°</text><line x1="366" y1="99" x2="366" y2="161" stroke="#0f1620" stroke-width="1.3"/><polygon points="366,90 370,99 362,99" fill="#0f1620"/><polygon points="366,170 362,161 370,161" fill="#0f1620"/><text x="358" y="148" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">d</tspan> = 40 m</text><text x="340" y="78" font-size="12" text-anchor="end" fill="#3a4250">djupt, <tspan font-style="italic">h</tspan>₁ = 6,0 m</text><text x="340" y="114" font-size="12" text-anchor="end" fill="#3a4250">grunt, <tspan font-style="italic">h</tspan>₂ = 1,5 m</text><text x="340" y="194" font-size="12" text-anchor="end" fill="#3a4250">djupt, <tspan font-style="italic">h</tspan>₁ = 6,0 m</text></svg>`,
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="585" height="365" role="img" aria-label="Ett grund med bredden 40 meter där vågorna går med farten 3,8 meter per sekund ligger mellan två områden där de går med 7,6 meter per sekund. En våg kommer in mot grundet med infallsvinkeln 50 grader." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:6px;font-family:Poppins,sans-serif"><rect x="0" y="0" width="400" height="90" fill="rgba(135,180,210,0.34)"/><rect x="0" y="90" width="400" height="80" fill="rgba(135,180,210,0.14)"/><rect x="0" y="170" width="400" height="80" fill="rgba(135,180,210,0.34)"/><line x1="0" y1="90" x2="400" y2="90" stroke="#0f1620" stroke-width="1.8"/><line x1="0" y1="170" x2="400" y2="170" stroke="#0f1620" stroke-width="1.8"/><line x1="120" y1="28" x2="120" y2="128" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="51.1" y1="32.1" x2="120" y2="90" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="89,64 79,61.9 85.2,54.5" fill="#c8324a"/><path d="M 120 56 A 34 34 0 0 0 94 68.1" stroke="#0f1620" stroke-width="1.3" fill="none"/><text x="97.2" y="45.6" font-size="13" text-anchor="middle" fill="#0f1620">50°</text><line x1="366" y1="99" x2="366" y2="161" stroke="#0f1620" stroke-width="1.3"/><polygon points="366,90 370,99 362,99" fill="#0f1620"/><polygon points="366,170 362,161 370,161" fill="#0f1620"/><text x="358" y="148" font-size="13" text-anchor="end" fill="#0f1620"><tspan font-style="italic">d</tspan> = 40 m</text><text x="340" y="78" font-size="12" text-anchor="end" fill="#3a4250">djupt, <tspan font-style="italic">v</tspan>₁ = 7,6 m/s</text><text x="340" y="114" font-size="12" text-anchor="end" fill="#3a4250">grunt, <tspan font-style="italic">v</tspan>₂ = 3,8 m/s</text><text x="340" y="194" font-size="12" text-anchor="end" fill="#3a4250">djupt, <tspan font-style="italic">v</tspan>₁ = 7,6 m/s</text></svg>`,
             answer: { value: 20, unit: 'm', tol: 0.03 },
             delsvar: [
                 { del: 'a' },
@@ -76617,11 +76606,11 @@ Multiplikation av (1), $\\dfrac{\\sin 50^\\circ}{\\sin b} = \\dfrac{v_1}{v_2}$, 
 
 $$ \\frac{\\sin 50^\\circ}{\\sin b} \\cdot \\frac{\\sin b}{\\sin u} = \\frac{v_1}{v_2} \\cdot \\frac{v_2}{v_1} \\quad\\Leftrightarrow\\quad \\frac{\\sin 50^\\circ}{\\sin u} = 1 \\quad\\Leftrightarrow\\quad \\sin u = \\sin 50^\\circ $$
 
-Båda vinklarna ligger mellan $0^\\circ$ och $90^\\circ$, så $u = 50^\\circ$. Vågen lämnar grundet med samma vinkel mot normalen som den kom in med, och eftersom normalerna är parallella har den samma riktning som förut. Resultatet gäller för alla djup och alla infallsvinklar, eftersom hastigheterna förkortas bort.
+Båda vinklarna ligger mellan $0^\\circ$ och $90^\\circ$, så $u = 50^\\circ$. Vågen lämnar grundet med samma vinkel mot normalen som den kom in med, och eftersom normalerna är parallella har den samma riktning som förut. Resultatet gäller för alla farter och alla infallsvinklar, eftersom hastigheterna förkortas bort.
 
-**b)** Vi behöver först vinkeln *b* på grundet. Med $v \\approx \\sqrt{g \\cdot h}$ är
+**b)** Vi behöver först vinkeln *b* på grundet. Kvoten mellan farterna är
 
-$$ \\frac{v_2}{v_1} = \\sqrt{\\frac{h_2}{h_1}} = \\sqrt{\\frac{1{,}5}{6{,}0}} = 0{,}5 $$
+$$ \\frac{v_2}{v_1} = \\frac{3{,}8}{7{,}6} = 0{,}5 $$
 
 och (1), $\\dfrac{\\sin 50^\\circ}{\\sin b} = \\dfrac{v_1}{v_2}$, ger
 
@@ -76643,9 +76632,10 @@ Förskjutningen är halva grundets bredd, vilket är rimligt eftersom vågen vri
 
 **Svar:** Ungefär $20\\ \\mathrm{m}$`,
         },
+
         {
             level: 3,
-            question: `Vågor går på grunt vatten, $0{,}80\\ \\mathrm{m}$ djupt, och kommer snett in mot kanten av en muddrad farled där vattnet är $3{,}2\\ \\mathrm{m}$ djupt. Anta att $v \\approx \\sqrt{g \\cdot h}$ gäller på båda djupen.<br>a) Visa att vågorna inte kan fortsätta in i farleden om infallsvinkeln är större än ett visst gränsvärde, och bestäm gränsvärdet.<br>b) Vad händer med en våg som kommer in mot farleden med infallsvinkeln $40^\\circ$? Motivera ditt svar.`,
+            question: `Vågor går på grunt vatten med farten $2{,}8\\ \\mathrm{m/s}$ och kommer snett in mot kanten av en muddrad farled. I farleden är vattnet djupare, och där går vågorna med farten $5{,}6\\ \\mathrm{m/s}$.<br>a) Visa att vågorna inte kan fortsätta in i farleden om infallsvinkeln är större än ett visst gränsvärde, och bestäm gränsvärdet.<br>b) Vad händer med en våg som kommer in mot farleden med infallsvinkeln $40^\\circ$? Motivera ditt svar.`,
             answer: { value: 30, unit: '°' },
             delsvar: [
                 { del: 'a', value: 30, unit: '°', tol: 0.02 },
@@ -76655,9 +76645,9 @@ Förskjutningen är halva grundets bredd, vilket är rimligt eftersom vågen vri
 
 $$ \\frac{\\sin i}{\\sin b} = \\frac{v_1}{v_2} \\quad\\Leftrightarrow\\quad \\sin b = \\frac{v_2}{v_1} \\cdot \\sin i \\tag{1} $$
 
-Med $v \\approx \\sqrt{g \\cdot h}$ är
+Kvoten mellan farterna är
 
-$$ \\frac{v_2}{v_1} = \\sqrt{\\frac{h_2}{h_1}} = \\sqrt{\\frac{3{,}2}{0{,}80}} = \\sqrt{4} = 2 $$
+$$ \\frac{v_2}{v_1} = \\frac{5{,}6}{2{,}8} = 2 $$
 
 Insättning i (1), $\\sin b = \\dfrac{v_2}{v_1} \\cdot \\sin i$, ger
 
@@ -76675,58 +76665,68 @@ Vid $i = 30^\\circ$ blir $\\sin b = 1$, alltså $b = 90^\\circ$: vågen går pre
 
 **Svar:** Vågen reflekteras vid farledens kant med reflexionsvinkeln $40^\\circ$.`,
         },
+
         {
             level: 3,
-            question: `En grupp elever undersöker hur vattenvågors hastighet beror på djupet. De fyller en lång vågtank till olika djup *h* och alstrar raka vågor med frekvensen $1{,}0\\ \\mathrm{Hz}$. För varje djup mäter de våglängden *λ*.
+            question: `En grupp elever undersöker brytning i en vågtank med en djup och en grund del. En vågmaskin alstrar raka vågor med frekvensen $12\\ \\mathrm{Hz}$, och i den djupa delen är våglängden $1{,}8\\ \\mathrm{cm}$. Eleverna låter vågorna träffa gränsen med olika infallsvinklar *i* och mäter brytningsvinkeln *b* varje gång.
 
-| *h* (cm) | 0,50 | 1,0 | 1,5 | 2,0 | 2,5 |
-|---|---|---|---|---|---|
-| *λ* (cm) | 22,0 | 31,8 | 38,0 | 44,8 | 49,2 |
+| *i* (°) | 10 | 20 | 30 | 40 | 50 | 60 |
+|---|---|---|---|---|---|---|
+| *b* (°) | 7 | 13 | 20 | 25 | 31 | 35 |
 
-Eleverna vill pröva modellen $v \\approx \\sqrt{g \\cdot h}$.<br>a) Bestäm ett experimentellt värde på tyngdaccelerationen *g* ur mätningarna med hjälp av en lämplig graf. Ange svaret i m/s².<br>b) Sambandet $v \\approx \\sqrt{g \\cdot h}$ gäller när djupet är mindre än ungefär en tjugondel av våglängden. Undersök om villkoret är uppfyllt i elevernas mätningar.`,
-            answer: { value: 9.8, unit: 'm/s²', tol: 0.04 },
+a) Bestäm kvoten $\\dfrac{v_1}{v_2}$ mellan våghastigheterna i den djupa och den grunda delen med hjälp av en lämplig graf.<br>b) Beräkna våghastigheten i den grunda delen. Ange svaret i m/s.`,
+            answer: { value: 1.5, unit: '' },
             delsvar: [
-                { del: 'a', value: 9.8, unit: 'm/s²', tol: 0.04 },
-                { del: 'b' },
+                { del: 'a', value: 1.5, unit: '', tol: 0.04 },
+                { del: 'b', value: 0.14, unit: 'm/s', tol: 0.05 },
             ],
-            solution: `**a)** Enligt modellen växer *v* med roten ur *h*. En graf med *v* mot *h* blir därför krökt, och ur en krökt graf går det inte att läsa av *g* direkt. Vi kvadrerar båda led i sambandet:
+            solution: `**a)** Brytningslagen säger att
 
-$$ v = \\sqrt{g \\cdot h} \\quad\\Leftrightarrow\\quad v^2 = g \\cdot h $$
+$$ \\frac{\\sin i}{\\sin b} = \\frac{v_1}{v_2} \\quad\\Leftrightarrow\\quad \\sin i = \\frac{v_1}{v_2} \\cdot \\sin b $$
 
-$v^2$ är alltså proportionell mot *h*, och proportionalitetskonstanten är tyngdaccelerationen *g*. En graf med $v^2$ på den lodräta axeln och *h* på den vågräta blir en rät linje genom origo med lutningen *g*.
+$\\sin i$ är alltså proportionell mot $\\sin b$, och proportionalitetskonstanten är kvoten $\\dfrac{v_1}{v_2}$. En graf med $\\sin i$ på den lodräta axeln och $\\sin b$ på den vågräta blir därför en rät linje genom origo med lutningen $\\dfrac{v_1}{v_2}$. En graf med *i* mot *b* blir däremot inte rak, eftersom det är sinusvärdena som är proportionella, inte vinklarna.
 
-Våghastigheten fås ur $v = f \\cdot \\lambda$. Med $f = 1{,}0\\ \\mathrm{Hz}$ är *v* i meter per sekund lika med *λ* i meter. Vi omvandlar till SI-enheter och kvadrerar:
+Vi beräknar sinusvärdena:
 
-| *h* (m) | 0,0050 | 0,010 | 0,015 | 0,020 | 0,025 |
-|---|---|---|---|---|---|
-| *v* (m/s) | 0,220 | 0,318 | 0,380 | 0,448 | 0,492 |
-| $v^2$ (m²/s²) | 0,0484 | 0,1011 | 0,1444 | 0,2007 | 0,2421 |
+| $\\sin b$ | 0,122 | 0,225 | 0,342 | 0,423 | 0,515 | 0,574 |
+|---|---|---|---|---|---|---|
+| $\\sin i$ | 0,174 | 0,342 | 0,500 | 0,643 | 0,766 | 0,866 |
 
 Punkterna ritas i ett diagram, och en rät linje genom origo dras så nära punkterna som möjligt.
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" width="664" height="452" role="img" aria-label="Mätpunkterna v i kvadrat mot djupet h ligger nära en rät linje genom origo." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:6px;font-family:Poppins,sans-serif"><line x1="70" y1="34" x2="70" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="70" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0</text><line x1="135" y1="34" x2="135" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="135" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,005</text><line x1="200" y1="34" x2="200" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="200" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,01</text><line x1="265" y1="34" x2="265" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="265" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,015</text><line x1="330" y1="34" x2="330" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="330" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,02</text><line x1="395" y1="34" x2="395" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="395" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,025</text><line x1="460" y1="34" x2="460" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="460" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,03</text><line x1="70" y1="284" x2="460" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="63" y="289" font-size="13" text-anchor="end" fill="#0f1620">0</text><line x1="70" y1="242.3" x2="460" y2="242.3" stroke="rgba(15,22,32,0.15)"/><text x="63" y="247.3" font-size="13" text-anchor="end" fill="#0f1620">0,05</text><line x1="70" y1="200.7" x2="460" y2="200.7" stroke="rgba(15,22,32,0.15)"/><text x="63" y="205.7" font-size="13" text-anchor="end" fill="#0f1620">0,1</text><line x1="70" y1="159" x2="460" y2="159" stroke="rgba(15,22,32,0.15)"/><text x="63" y="164" font-size="13" text-anchor="end" fill="#0f1620">0,15</text><line x1="70" y1="117.3" x2="460" y2="117.3" stroke="rgba(15,22,32,0.15)"/><text x="63" y="122.3" font-size="13" text-anchor="end" fill="#0f1620">0,2</text><line x1="70" y1="75.7" x2="460" y2="75.7" stroke="rgba(15,22,32,0.15)"/><text x="63" y="80.7" font-size="13" text-anchor="end" fill="#0f1620">0,25</text><line x1="70" y1="34" x2="460" y2="34" stroke="rgba(15,22,32,0.15)"/><text x="63" y="39" font-size="13" text-anchor="end" fill="#0f1620">0,3</text><line x1="70" y1="284" x2="468" y2="284" stroke="#0f1620" stroke-width="2"/><polygon points="477,284 468,288 468,280" fill="#0f1620"/><line x1="70" y1="284" x2="70" y2="26" stroke="#0f1620" stroke-width="2"/><polygon points="70,17 74,26 66,26" fill="#0f1620"/><text x="494" y="276" font-size="14" text-anchor="end" fill="#0f1620"><tspan font-style="italic">h</tspan> (m)</text><text x="78" y="28" font-size="14" fill="#0f1620"><tspan font-style="italic">v</tspan>² (m²/s²)</text><line x1="70" y1="284" x2="460" y2="39" stroke="#2563c9" stroke-width="2"/><line x1="395" y1="79.8" x2="395" y2="284" stroke="#5a6172" stroke-dasharray="4 3" stroke-width="1.2"/><line x1="70" y1="79.8" x2="395" y2="79.8" stroke="#5a6172" stroke-dasharray="4 3" stroke-width="1.2"/><circle cx="135" cy="243.7" r="4" fill="#c8324a"/><circle cx="200" cy="199.8" r="4" fill="#c8324a"/><circle cx="265" cy="163.7" r="4" fill="#c8324a"/><circle cx="330" cy="116.8" r="4" fill="#c8324a"/><circle cx="395" cy="82.3" r="4" fill="#c8324a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" width="664" height="452" role="img" aria-label="Mätpunkterna sinus för infallsvinkeln mot sinus för brytningsvinkeln ligger nära en rät linje genom origo." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:6px;font-family:Poppins,sans-serif"><line x1="70" y1="34" x2="70" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="70" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0</text><line x1="125.7" y1="34" x2="125.7" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="125.7" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,1</text><line x1="181.4" y1="34" x2="181.4" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="181.4" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,2</text><line x1="237.1" y1="34" x2="237.1" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="237.1" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,3</text><line x1="292.9" y1="34" x2="292.9" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="292.9" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,4</text><line x1="348.6" y1="34" x2="348.6" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="348.6" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,5</text><line x1="404.3" y1="34" x2="404.3" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="404.3" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,6</text><line x1="460" y1="34" x2="460" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="460" y="304" font-size="13" text-anchor="middle" fill="#0f1620">0,7</text><line x1="70" y1="284" x2="460" y2="284" stroke="rgba(15,22,32,0.15)"/><text x="63" y="289" font-size="13" text-anchor="end" fill="#0f1620">0</text><line x1="70" y1="259" x2="460" y2="259" stroke="rgba(15,22,32,0.15)"/><text x="63" y="264" font-size="13" text-anchor="end" fill="#0f1620">0,1</text><line x1="70" y1="234" x2="460" y2="234" stroke="rgba(15,22,32,0.15)"/><text x="63" y="239" font-size="13" text-anchor="end" fill="#0f1620">0,2</text><line x1="70" y1="209" x2="460" y2="209" stroke="rgba(15,22,32,0.15)"/><text x="63" y="214" font-size="13" text-anchor="end" fill="#0f1620">0,3</text><line x1="70" y1="184" x2="460" y2="184" stroke="rgba(15,22,32,0.15)"/><text x="63" y="189" font-size="13" text-anchor="end" fill="#0f1620">0,4</text><line x1="70" y1="159" x2="460" y2="159" stroke="rgba(15,22,32,0.15)"/><text x="63" y="164" font-size="13" text-anchor="end" fill="#0f1620">0,5</text><line x1="70" y1="134" x2="460" y2="134" stroke="rgba(15,22,32,0.15)"/><text x="63" y="139" font-size="13" text-anchor="end" fill="#0f1620">0,6</text><line x1="70" y1="109" x2="460" y2="109" stroke="rgba(15,22,32,0.15)"/><text x="63" y="114" font-size="13" text-anchor="end" fill="#0f1620">0,7</text><line x1="70" y1="84" x2="460" y2="84" stroke="rgba(15,22,32,0.15)"/><text x="63" y="89" font-size="13" text-anchor="end" fill="#0f1620">0,8</text><line x1="70" y1="59" x2="460" y2="59" stroke="rgba(15,22,32,0.15)"/><text x="63" y="64" font-size="13" text-anchor="end" fill="#0f1620">0,9</text><line x1="70" y1="34" x2="460" y2="34" stroke="rgba(15,22,32,0.15)"/><text x="63" y="39" font-size="13" text-anchor="end" fill="#0f1620">1,0</text><line x1="70" y1="284" x2="468" y2="284" stroke="#0f1620" stroke-width="2"/><polygon points="477,284 468,288 468,280" fill="#0f1620"/><line x1="70" y1="284" x2="70" y2="26" stroke="#0f1620" stroke-width="2"/><polygon points="70,17 74,26 66,26" fill="#0f1620"/><text x="494" y="276" font-size="14" text-anchor="end" fill="#0f1620">sin <tspan font-style="italic">b</tspan></text><text x="78" y="28" font-size="14" fill="#0f1620">sin <tspan font-style="italic">i</tspan></text><line x1="70" y1="284" x2="441.4" y2="34" stroke="#2563c9" stroke-width="2"/><line x1="404.3" y1="59" x2="404.3" y2="284" stroke="#5a6172" stroke-dasharray="4 3" stroke-width="1.2"/><line x1="70" y1="59" x2="404.3" y2="59" stroke="#5a6172" stroke-dasharray="4 3" stroke-width="1.2"/><circle cx="137.9" cy="240.6" r="4" fill="#c8324a"/><circle cx="195.3" cy="198.5" r="4" fill="#c8324a"/><circle cx="260.6" cy="159" r="4" fill="#c8324a"/><circle cx="305.5" cy="123.3" r="4" fill="#c8324a"/><circle cx="356.9" cy="92.5" r="4" fill="#c8324a"/><circle cx="389.6" cy="67.5" r="4" fill="#c8324a"/></svg>
 
-På linjen avläses punkten $(0{,}025;\\ 0{,}245)$. Lutningen är
+På linjen avläses punkten $(0{,}60;\\ 0{,}90)$. Lutningen är
 
-$$ g = \\frac{\\Delta (v^2)}{\\Delta h} = \\frac{0{,}245 - 0}{0{,}025 - 0} = 9{,}8\\ \\mathrm{m/s^2} $$
+$$ \\frac{v_1}{v_2} = \\frac{\\Delta (\\sin i)}{\\Delta (\\sin b)} = \\frac{0{,}90 - 0}{0{,}60 - 0} = 1{,}5 $$
 
-Punkterna ligger nära linjen, så modellen $v^2 = g \\cdot h$ beskriver mätningarna väl. Värdet ligger nära tabellvärdet $9{,}82\\ \\mathrm{m/s^2}$.
+Punkterna ligger nära linjen, så mätningarna stämmer med brytningslagen.
 
-**Svar:** Ungefär $9{,}8\\ \\mathrm{m/s^2}$
+**Svar:** $\\dfrac{v_1}{v_2} \\approx 1{,}5$
 
-**b)** En tjugondel av våglängden jämförs med djupet för varje mätning:
+**b)** Vi beräknar först våghastigheten i den djupa delen med $v = f \\cdot \\lambda$.
 
-| *h* (cm) | 0,50 | 1,0 | 1,5 | 2,0 | 2,5 |
-|---|---|---|---|---|---|
-| $\\dfrac{\\lambda}{20}$ (cm) | 1,10 | 1,59 | 1,90 | 2,24 | 2,46 |
+$$
+\\left[ \\begin{array}{l}
+f = 12\\ \\mathrm{Hz} \\\\
+\\lambda_1 = 1{,}8\\ \\mathrm{cm} = 0{,}018\\ \\mathrm{m}
+\\end{array} \\right]
+$$
 
-I de fyra första mätningarna är djupet tydligt mindre än en tjugondel av våglängden. I den sista är djupet $2{,}5\\ \\mathrm{cm}$ ungefär lika stort som $2{,}46\\ \\mathrm{cm}$, så där är villkoret precis på gränsen. Den punkten ligger också något under linjen i grafen, vilket passar med att vågen går lite långsammare än $\\sqrt{g \\cdot h}$ när vattnet inte längre är riktigt grunt.
+$$ v_1 = 12 \\cdot 0{,}018 = 0{,}216\\ \\mathrm{m/s} $$
 
-**Svar:** Villkoret är uppfyllt i de fyra första mätningarna. I den sista mätningen är det precis på gränsen.`,
+Ur a) är $\\dfrac{v_1}{v_2} = 1{,}5$:
+
+$$ \\frac{v_1}{v_2} = 1{,}5 \\quad\\Leftrightarrow\\quad v_2 = \\frac{v_1}{1{,}5} = \\frac{0{,}216}{1{,}5} = 0{,}144\\ \\mathrm{m/s} \\approx 0{,}14\\ \\mathrm{m/s} $$
+
+Vågorna går långsammare i den grunda delen, vilket stämmer med att de bryts mot normalen.
+
+**Svar:** Ungefär $0{,}14\\ \\mathrm{m/s}$`,
         },
+
         {
             level: 3,
-            question: `Figuren visar en rak strand sedd uppifrån. Havsbotten sluttar jämnt, så djupkurvorna är parallella med strandkanten. Ute på $5{,}0\\ \\mathrm{m}$ djup kommer raka vågor in mot stranden, och deras rörelseriktning bildar vinkeln $50^\\circ$ med normalen till djupkurvorna. Vågornas periodtid är $16\\ \\mathrm{s}$. Anta att $v \\approx \\sqrt{g \\cdot h}$ gäller hela vägen in.<br>a) Bestäm vinkeln mellan vågornas rörelseriktning och normalen där vattnet är $1{,}0\\ \\mathrm{m}$ djupt. Ange svaret i grader.<br>b) Hur stor är våglängden där vattnet är $1{,}0\\ \\mathrm{m}$ djupt? Ange svaret i meter.
+            question: `Figuren visar en rak strand sedd uppifrån. Havsbotten sluttar jämnt, så djupkurvorna är parallella med strandkanten. Ute vid $5{,}0$-meterskurvan går raka vågor med farten $7{,}0\\ \\mathrm{m/s}$, och deras rörelseriktning bildar vinkeln $50^\\circ$ med normalen till djupkurvorna. Vid $1{,}0$-meterskurvan går vågorna med farten $3{,}1\\ \\mathrm{m/s}$. Vågornas periodtid är $16\\ \\mathrm{s}$.<br>a) Bestäm vinkeln mellan vågornas rörelseriktning och normalen där vattnet är $1{,}0\\ \\mathrm{m}$ djupt. Ange svaret i grader.<br>b) Hur stor är våglängden där vattnet är $1{,}0\\ \\mathrm{m}$ djupt? Ange svaret i meter.
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" width="585" height="395" role="img" aria-label="Strand sedd uppifrån med parallella djupkurvor från 5,0 meter ute till 1,0 meter nära land. En våg korsar 5,0-meterskurvan med vinkeln 50 grader mot normalen." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:6px;font-family:Poppins,sans-serif"><rect x="0" y="0" width="400" height="232" fill="rgba(135,180,210,0.26)"/><rect x="0" y="232" width="400" height="38" fill="rgba(214,190,140,0.55)"/><line x1="0" y1="232" x2="400" y2="232" stroke="#0f1620" stroke-width="2"/><line x1="0" y1="70" x2="400" y2="70" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="6 4"/><line x1="0" y1="105" x2="400" y2="105" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="6 4"/><line x1="0" y1="140" x2="400" y2="140" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="6 4"/><line x1="0" y1="175" x2="400" y2="175" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="6 4"/><line x1="0" y1="210" x2="400" y2="210" stroke="#5a6172" stroke-width="1.1" stroke-dasharray="6 4"/><text x="392" y="64" font-size="12" text-anchor="end" fill="#3a4250">5,0 m</text><text x="392" y="204" font-size="12" text-anchor="end" fill="#3a4250">1,0 m</text><text x="14" y="254" font-size="12" fill="#3a4250">strand</text><line x1="150" y1="22" x2="150" y2="104" stroke="#5a6172" stroke-width="1.2" stroke-dasharray="3 3"/><text x="156" y="30" font-size="12" fill="#5a6172">normal</text><line x1="102.5" y1="30.1" x2="150" y2="70" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="127.3,51 117.3,48.9 123.5,41.5" fill="#c8324a"/><path d="M 150 40 A 30 30 0 0 0 127 50.7" stroke="#0f1620" stroke-width="1.3" fill="none"/><text x="129.7" y="31" font-size="13" text-anchor="middle" fill="#0f1620">50°</text></svg>`,
             answer: { value: 20, unit: '°', tol: 0.04 },
@@ -76740,19 +76740,19 @@ Låt $\\alpha_1, \\alpha_2, \\alpha_3, \\ldots$ vara vinklarna mot normalen i ba
 
 $$ \\frac{\\sin \\alpha_1}{\\sin \\alpha_2} = \\frac{v_1}{v_2} \\quad\\Leftrightarrow\\quad \\frac{\\sin \\alpha_1}{v_1} = \\frac{\\sin \\alpha_2}{v_2} $$
 
-och likadant $\\dfrac{\\sin \\alpha_2}{v_2} = \\dfrac{\\sin \\alpha_3}{v_3}$ och så vidare. Kvoten $\\dfrac{\\sin \\alpha}{v}$ är alltså densamma i alla band. Vinkeln på ett visst djup beror därför bara på hastigheten där, inte på hur botten ser ut på vägen in. Med $v \\approx \\sqrt{g \\cdot h}$ blir
+och likadant $\\dfrac{\\sin \\alpha_2}{v_2} = \\dfrac{\\sin \\alpha_3}{v_3}$ och så vidare. Kvoten $\\dfrac{\\sin \\alpha}{v}$ är alltså densamma i alla band. Vinkeln på ett visst djup beror därför bara på hastigheten där, inte på hur botten ser ut på vägen in:
 
-$$ \\frac{\\sin \\alpha_\\mathrm{ute}}{\\sqrt{g \\cdot h_\\mathrm{ute}}} = \\frac{\\sin \\alpha_\\mathrm{in}}{\\sqrt{g \\cdot h_\\mathrm{in}}} \\quad\\Leftrightarrow\\quad \\sin \\alpha_\\mathrm{in} = \\sin \\alpha_\\mathrm{ute} \\cdot \\sqrt{\\frac{h_\\mathrm{in}}{h_\\mathrm{ute}}} $$
+$$ \\frac{\\sin \\alpha_\\mathrm{ute}}{v_\\mathrm{ute}} = \\frac{\\sin \\alpha_\\mathrm{in}}{v_\\mathrm{in}} \\quad\\Leftrightarrow\\quad \\sin \\alpha_\\mathrm{in} = \\frac{v_\\mathrm{in} \\cdot \\sin \\alpha_\\mathrm{ute}}{v_\\mathrm{ute}} $$
 
 $$
 \\left[ \\begin{array}{l}
 \\alpha_\\mathrm{ute} = 50^\\circ \\\\
-h_\\mathrm{ute} = 5{,}0\\ \\mathrm{m} \\\\
-h_\\mathrm{in} = 1{,}0\\ \\mathrm{m}
+v_\\mathrm{ute} = 7{,}0\\ \\mathrm{m/s} \\\\
+v_\\mathrm{in} = 3{,}1\\ \\mathrm{m/s}
 \\end{array} \\right]
 $$
 
-$$ \\sin \\alpha_\\mathrm{in} = \\sin 50^\\circ \\cdot \\sqrt{\\frac{1{,}0}{5{,}0}} = 0{,}3425\\ldots \\quad\\Leftrightarrow\\quad \\alpha_\\mathrm{in} = 20{,}03\\ldots^\\circ \\approx 20^\\circ $$
+$$ \\sin \\alpha_\\mathrm{in} = \\frac{3{,}1 \\cdot \\sin 50^\\circ}{7{,}0} = 0{,}3392\\ldots \\quad\\Leftrightarrow\\quad \\alpha_\\mathrm{in} = 19{,}83\\ldots^\\circ \\approx 20^\\circ $$
 
 Vågen bryts mot normalen hela vägen in, så vinkeln ska vara mindre än $50^\\circ$. Det stämmer, och det förklarar varför vågor kommer in nästan rakt mot stranden.
 
@@ -76760,22 +76760,20 @@ Vågen bryts mot normalen hela vägen in, så vinkeln ska vara mindre än $50^\\
 
 **b)** Periodtiden ändras inte när vågen går in mot land. Med $v = \\dfrac{\\lambda}{T}$ är
 
-$$ \\lambda = v \\cdot T = \\sqrt{g \\cdot h} \\cdot T $$
+$$ \\lambda = v \\cdot T $$
 
 $$
 \\left[ \\begin{array}{l}
-g = 9{,}82\\ \\mathrm{N/kg} \\\\
-h = 1{,}0\\ \\mathrm{m} \\\\
+v = 3{,}1\\ \\mathrm{m/s} \\\\
 T = 16\\ \\mathrm{s}
 \\end{array} \\right]
 $$
 
-$$ \\lambda = \\sqrt{9{,}82 \\cdot 1{,}0} \\cdot 16 = 50{,}13\\ldots\\ \\mathrm{m} \\approx 50\\ \\mathrm{m} $$
-
-Djupet $1{,}0\\ \\mathrm{m}$ är mindre än en tjugondel av $50\\ \\mathrm{m}$, så antagandet håller där. Ute på $5{,}0\\ \\mathrm{m}$ djup är våglängden $\\sqrt{9{,}82 \\cdot 5{,}0} \\cdot 16 = 112{,}1\\ldots\\ \\mathrm{m}$, och en tjugondel av den är ungefär $5{,}6\\ \\mathrm{m}$. Antagandet håller alltså även där.
+$$ \\lambda = 3{,}1 \\cdot 16 = 49{,}6\\ \\mathrm{m} \\approx 50\\ \\mathrm{m} $$
 
 **Svar:** Ungefär $50\\ \\mathrm{m}$`,
         },
+
         {
             level: 3,
             question: `Figuren visar raka vågfronter i en vågtank, sedda uppifrån. Vågorna rör sig från den djupa delen in i den grunda. En elev har inte kunnat mäta några vinklar, men har mätt tre avstånd:
@@ -76860,72 +76858,61 @@ Samma sak syns i vågfronterna: mitten av en front går längst sträcka över g
         },
         {
             level: 3,
-            question: `Utanför en sandstrand sluttar botten jämnt, så att djupet ökar med $2{,}0\\ \\mathrm{cm}$ för varje meter ut från strandkanten. En boj ligger $150\\ \\mathrm{m}$ ut. Vågorna kommer rakt in mot stranden. Anta att $v \\approx \\sqrt{g \\cdot h}$ gäller hela vägen in.<br>a) Visa att en vågtopp rör sig in mot stranden som ett föremål med konstant retardation, och bestäm retardationen.<br>b) Hur lång tid tar det för en vågtopp att gå från bojen till strandkanten enligt modellen? Ange svaret i sekunder.<br>c) Modellen ger en vågtopp som stannar precis vid strandkanten. Förklara varför det inte går till så i verkligheten.
+            question: `Utanför en sandstrand blir vattnet grundare ju närmare land man kommer, och vågorna saktar in. Mätningar visar att kvadraten på en vågtopps fart är proportionell mot avståndet *x* till strandkanten: $v^2 = c \\cdot x$, där $c = 0{,}20\\ \\mathrm{m/s^2}$. En boj ligger $150\\ \\mathrm{m}$ ut, och vågorna kommer rakt in mot stranden.<br>a) Visa att en vågtopp rör sig in mot stranden som ett föremål med konstant retardation, och bestäm retardationen.<br>b) Hur lång tid tar det för en vågtopp att gå från bojen till strandkanten enligt sambandet? Ange svaret i sekunder.<br>c) Sambandet ger en vågtopp som stannar precis vid strandkanten. Förklara varför det inte går till så i verkligheten.
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" width="614" height="292" role="img" aria-label="Genomskärning av stranden. Botten sluttar jämnt nedåt från strandkanten ut mot en boj 150 meter ut. Djupet är överdrivet i figuren." style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fafaf5;border:1px solid #d8d1bd;border-radius:6px;font-family:Poppins,sans-serif"><polygon points="40,70 420,70 420,159.4" fill="rgba(135,180,210,0.34)"/><polygon points="0,70 40,70 420,159.4 420,200 0,200" fill="rgba(214,190,140,0.55)"/><line x1="0" y1="70" x2="40" y2="70" stroke="#0f1620" stroke-width="1.6"/><line x1="40" y1="70" x2="420" y2="70" stroke="#2563c9" stroke-width="1.8"/><line x1="40" y1="70" x2="420" y2="159.4" stroke="#0f1620" stroke-width="1.8"/><line x1="380" y1="56" x2="380" y2="70" stroke="#0f1620" stroke-width="1.6"/><circle cx="380" cy="52" r="6" fill="#c8324a"/><text x="390" y="56" font-size="12" fill="#3a4250">boj</text><text x="8" y="92" font-size="12" fill="#3a4250">strand</text><line x1="49" y1="26" x2="371" y2="26" stroke="#0f1620" stroke-width="1.3"/><polygon points="40,26 49,22 49,30" fill="#0f1620"/><polygon points="380,26 371,30 371,22" fill="#0f1620"/><line x1="40" y1="20" x2="40" y2="66" stroke="#5a6172" stroke-width="1" stroke-dasharray="3 3"/><text x="210" y="19" font-size="13" text-anchor="middle" fill="#0f1620">150 m</text><text x="250" y="140" font-size="12" text-anchor="middle" fill="#3a4250">botten</text><text x="410" y="190" font-size="11" text-anchor="end" fill="#5a6172">djupet överdrivet</text></svg>`,
             answer: { value: 55, unit: 's', tol: 0.03 },
             delsvar: [
-                { del: 'a', value: 0.098, unit: 'm/s²', tol: 0.03 },
+                { del: 'a', value: 0.10, unit: 'm/s²', tol: 0.03 },
                 { del: 'b', value: 55, unit: 's', tol: 0.03 },
                 { del: 'c' },
             ],
-            solution: `**a)** Låt *x* vara avståndet från strandkanten. Djupet ökar med $k = 2{,}0\\ \\mathrm{cm/m} = 0{,}020$ (meter djup per meter ut), så
+            solution: `**a)** Låt *x* vara avståndet från strandkanten. Enligt mätningarna är
 
-$$ h = k \\cdot x $$
+$$ v^2 = c \\cdot x \\tag{1} $$
 
-Med $v \\approx \\sqrt{g \\cdot h}$ blir vågtoppens fart på avståndet *x*
+Vågtoppen startar vid bojen, på avståndet *L* från strandkanten, med farten $v_0$. Ur (1) är $v_0^2 = c \\cdot L$. När vågtoppen har gått sträckan *s* in mot land är den på avståndet $x = L - s$, och (1), $v^2 = c \\cdot x$, ger
 
-$$ v = \\sqrt{g \\cdot k \\cdot x} \\quad\\Leftrightarrow\\quad v^2 = g \\cdot k \\cdot x \\tag{1} $$
-
-Vågtoppen startar vid bojen, på avståndet *L* från strandkanten, med farten $v_0$. Ur (1) är $v_0^2 = g \\cdot k \\cdot L$. När vågtoppen har gått sträckan *s* in mot land är den på avståndet $x = L - s$, och (1), $v^2 = g \\cdot k \\cdot x$, ger
-
-$$ v^2 = g \\cdot k \\cdot (L - s) = g \\cdot k \\cdot L - g \\cdot k \\cdot s = v_0^2 - g \\cdot k \\cdot s $$
+$$ v^2 = c \\cdot (L - s) = c \\cdot L - c \\cdot s = v_0^2 - c \\cdot s $$
 
 Jämför med sambandet för rörelse med konstant retardation *a*, $v^2 = v_0^2 - 2 \\cdot a \\cdot s$. Uttrycken har samma form, och de stämmer för alla *s* om
 
-$$ 2 \\cdot a = g \\cdot k \\quad\\Leftrightarrow\\quad a = \\frac{g \\cdot k}{2} \\tag{2} $$
+$$ 2 \\cdot a = c \\quad\\Leftrightarrow\\quad a = \\frac{c}{2} \\tag{2} $$
 
 Vågtoppen bromsas alltså in som ett föremål med konstant retardation.
 
-$$
-\\left[ \\begin{array}{l}
-g = 9{,}82\\ \\mathrm{N/kg} \\\\
-k = 0{,}020
-\\end{array} \\right]
-$$
+$$ a = \\frac{0{,}20}{2} = 0{,}10\\ \\mathrm{m/s^2} $$
 
-$$ a = \\frac{9{,}82 \\cdot 0{,}020}{2} = 0{,}0982\\ \\mathrm{m/s^2} \\approx 0{,}098\\ \\mathrm{m/s^2} $$
+**Svar:** Retardationen är $0{,}10\\ \\mathrm{m/s^2}$.
 
-**Svar:** Retardationen är ungefär $0{,}098\\ \\mathrm{m/s^2}$.
-
-**b)** Farten vid bojen ges av (1), $v^2 = g \\cdot k \\cdot x$, med $x = L$:
+**b)** Farten vid bojen ges av (1), $v^2 = c \\cdot x$, med $x = L$:
 
 $$
 \\left[ \\begin{array}{l}
-g = 9{,}82\\ \\mathrm{N/kg} \\\\
-k = 0{,}020 \\\\
+c = 0{,}20\\ \\mathrm{m/s^2} \\\\
 L = 150\\ \\mathrm{m}
 \\end{array} \\right]
 $$
 
-$$ v_0 = \\sqrt{9{,}82 \\cdot 0{,}020 \\cdot 150} = 5{,}427\\ldots\\ \\mathrm{m/s} $$
+$$ v_0 = \\sqrt{0{,}20 \\cdot 150} = 5{,}477\\ldots\\ \\mathrm{m/s} $$
 
-Vid strandkanten är djupet noll, och då är farten noll. Vid konstant retardation minskar farten lika mycket varje sekund, $v = v_0 - a \\cdot t$. Farten är noll när
+Vid strandkanten är $x = 0$, och då är farten noll. Vid konstant retardation minskar farten lika mycket varje sekund, $v = v_0 - a \\cdot t$. Farten är noll när
 
 $$ 0 = v_0 - a \\cdot t \\quad\\Leftrightarrow\\quad t = \\frac{v_0}{a} $$
 
-med *a* från (2), $a = \\dfrac{g \\cdot k}{2} = 0{,}0982\\ \\mathrm{m/s^2}$:
+med *a* från (2), $a = \\dfrac{c}{2} = 0{,}10\\ \\mathrm{m/s^2}$:
 
-$$ t = \\frac{5{,}427\\ldots}{0{,}0982} = 55{,}27\\ldots\\ \\mathrm{s} \\approx 55\\ \\mathrm{s} $$
+$$ t = \\frac{5{,}477\\ldots}{0{,}10} = 54{,}77\\ldots\\ \\mathrm{s} \\approx 55\\ \\mathrm{s} $$
 
-Medelfarten är då hälften av startfarten, $\\dfrac{150}{55{,}27\\ldots} = 2{,}7\\ \\mathrm{m/s}$, vilket stämmer med konstant retardation från $5{,}4\\ \\mathrm{m/s}$ till noll.
+Medelfarten är då hälften av startfarten, $\\dfrac{150}{54{,}77\\ldots} = 2{,}7\\ \\mathrm{m/s}$, vilket stämmer med konstant retardation från $5{,}5\\ \\mathrm{m/s}$ till noll.
 
 **Svar:** Ungefär $55\\ \\mathrm{s}$
 
-**c)** Modellen bygger på att vågen behåller sin form ända in. Men när vågen saktar in blir våglängden kortare och vågen högre, och nära land går vågtoppen fortare än vattnet framför den. Toppen faller då framåt och vågen bryter, så det finns ingen vågtopp kvar som kan stanna vid strandkanten. Det brutna vattnet rusar i stället upp på stranden. Sambandet $v \\approx \\sqrt{g \\cdot h}$ förutsätter dessutom att vågens höjd är liten jämfört med djupet, och det gäller inte när djupet närmar sig noll.
+**c)** Sambandet bygger på att vågen behåller sin form ända in. Men när vågen saktar in blir våglängden kortare och vågen högre, och nära land går vågtoppen fortare än vattnet framför den. Toppen faller då framåt och vågen bryter, så det finns ingen vågtopp kvar som kan stanna vid strandkanten. Det brutna vattnet rusar i stället upp på stranden.
 
-**Svar:** Nära land blir vågen så hög att den bryter, och då gäller inte modellen längre.`,
+**Svar:** Nära land blir vågen så hög att den bryter, och då gäller inte sambandet längre.`,
         },
+
     ],
 
 

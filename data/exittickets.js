@@ -27855,6 +27855,270 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-6.1': [
+  {
+    question: 'Vilka koordinater har origo?',
+    choices: [
+      '$(1, 1)$',
+      '$(0, 0)$',
+      '$(0, 1)$',
+      '$(1, 0)$',
+    ],
+    correct: 1,
+    why: [
+      'Origo ligger där axlarna skär varandra, inte ett steg ut.',
+      'Origo är där båda axlarna har värdet 0.',
+      'Den punkten ligger på *y*-axeln, ett steg upp.',
+      'Den punkten ligger på *x*-axeln, ett steg åt höger.',
+    ],
+  },
+  {
+    question: 'Vilket tal är *x*-koordinaten i punkten $(3, -2)$?',
+    choices: [
+      '3',
+      '$-2$',
+      '1',
+      '5',
+    ],
+    correct: 0,
+    why: [
+      '*x*-koordinaten skrivs först.',
+      '$-2$ är *y*-koordinaten, som skrivs sist.',
+      'Man ska inte räkna ihop koordinaterna.',
+      'Man ska inte räkna ut avståndet mellan talen.',
+    ],
+  },
+  {
+    question: 'En graf över sträcka mot tid är vågrät en stund. Vad betyder det?',
+    choices: [
+      'Farten är hög.',
+      'Man rör sig bakåt.',
+      'Man står still.',
+      'Tiden står still.',
+    ],
+    correct: 2,
+    why: [
+      'Hög fart ger en brant graf.',
+      'Sträckan man har färdats minskar aldrig.',
+      'Tiden går men sträckan ändras inte.',
+      'Tiden går hela tiden, längs *x*-axeln.',
+    ],
+  },
+  {
+    question: 'En graf över sträcka mot tid är mycket brant. Vad betyder det?',
+    choices: [
+      'Man står still.',
+      'Farten är låg.',
+      'Man har nått målet.',
+      'Farten är hög.',
+    ],
+    correct: 3,
+    why: [
+      'Då är grafen vågrät.',
+      'Låg fart ger en flack graf.',
+      'Grafen säger inget om målet.',
+      'Sträckan ökar snabbt, så farten är hög.',
+    ],
+  },
+],
+'ma1a-6.2': [
+  {
+    question: 'Vad betyder det att $y$ är en funktion av $x$?',
+    choices: [
+      'Varje $y$ ger exakt ett $x$.',
+      '$x$ och $y$ är lika stora.',
+      'Varje $x$ ger exakt ett $y$.',
+      'Grafen är en rät linje.',
+    ],
+    correct: 2,
+    why: [
+      'Det är tvärtom: varje $x$ ska ge ett $y$.',
+      'De behöver inte vara lika.',
+      'Det är definitionen av en funktion.',
+      'En funktion kan ha en krokig graf.',
+    ],
+  },
+  {
+    question: 'En funktion ges av $y = 40 + 10x$. Vad är $y$ när $x = 3$?',
+    choices: [
+      '53',
+      '70',
+      '43',
+      '130',
+    ],
+    correct: 1,
+    why: [
+      '$10x$ betyder $10 \\cdot x$, inte 10 plus $x$.',
+      '$40 + 10 \\cdot 3 = 70$.',
+      'Man ska multiplicera 10 med 3.',
+      'Man ska inte multiplicera 40 med 3.',
+    ],
+  },
+  {
+    question: 'På vilka sätt kan en funktion beskrivas?',
+    choices: [
+      'Med ord, formel, tabell och graf',
+      'Bara med en formel',
+      'Bara med en graf',
+      'Med formel och graf, men aldrig med ord',
+    ],
+    correct: 0,
+    why: [
+      'Alla fyra beskriver samma samband.',
+      'Också med ord, tabell och graf.',
+      'Också med ord, formel och tabell.',
+      'En funktion går att beskriva med ord.',
+    ],
+  },
+  {
+    question: 'I en tabell står $x = 1$ två gånger, med $y = 3$ och $y = 5$. Är $y$ en funktion av $x$?',
+    choices: [
+      'Ja',
+      'Nej',
+      'Bara om $x$ är positivt',
+      'Det går inte att avgöra',
+    ],
+    correct: 1,
+    why: [
+      'Samma $x$ ger två olika $y$.',
+      'Samma $x$ får inte ge två olika $y$.',
+      'Tecknet på $x$ spelar ingen roll.',
+      'Det räcker att ett $x$ ger två $y$.',
+    ],
+  },
+],
+'ma1a-6.3': [
+  {
+    question: '$f(x) = 2x + 3$. Vad är $f(4)$?',
+    choices: [
+      '9',
+      '24',
+      '11',
+      '14',
+    ],
+    correct: 2,
+    why: [
+      '$2x$ betyder $2 \\cdot x$, inte 2 plus $x$.',
+      'Man ska inte multiplicera med 3 också.',
+      '$2 \\cdot 4 + 3 = 11$.',
+      'Man ska addera 3, inte 6.',
+    ],
+  },
+  {
+    question: 'Hur löser man $f(x) = 5$ med hjälp av grafen?',
+    choices: [
+      'Gå från 5 på *y*-axeln vågrätt till grafen och läs av *x*.',
+      'Gå från 5 på *x*-axeln rakt upp till grafen och läs av *y*.',
+      'Läs av där grafen skär *y*-axeln.',
+      'Räkna rutor från origo.',
+    ],
+    correct: 0,
+    why: [
+      'Funktionsvärdet 5 är känt, så man börjar på *y*-axeln.',
+      'Då får man $f(5)$, inte lösningen till $f(x) = 5$.',
+      'Det ger $f(0)$.',
+      'Det ger ingen lösning.',
+    ],
+  },
+  {
+    question: 'Vad betyder $f(3) = 8$?',
+    choices: [
+      'När $y = 3$ är $x = 8$.',
+      'När $x = 3$ är funktionsvärdet 8.',
+      '$f$ gånger 3 är 8.',
+      '$x$ är 11.',
+    ],
+    correct: 1,
+    why: [
+      'Det är tvärtom.',
+      'Talet i parentesen är $x$.',
+      'Parentesen är ingen multiplikation.',
+      'Talen ska inte adderas.',
+    ],
+  },
+  {
+    question: 'En vågrät linje på höjden 6 skär en graf i två punkter. Hur många lösningar har $f(x) = 6$?',
+    choices: [
+      'Ingen',
+      'En',
+      'Sex',
+      'Två',
+    ],
+    correct: 3,
+    why: [
+      'Linjen träffar grafen.',
+      'Det finns två träffpunkter.',
+      'Antalet lösningar beror inte på talet 6.',
+      'Varje träffpunkt ger en lösning.',
+    ],
+  },
+],
+'ma1a-6.4': [
+  {
+    question: '$y = 5x$. Vad är $y$ när $x = 4$?',
+    choices: [
+      '9',
+      '1',
+      '54',
+      '20',
+    ],
+    correct: 3,
+    why: [
+      '$5x$ betyder $5 \\cdot x$.',
+      'Man ska multiplicera, inte subtrahera.',
+      '$5x$ är inte talet 5 följt av 4.',
+      '$5 \\cdot 4 = 20$.',
+    ],
+  },
+  {
+    question: 'Hur ser grafen till en proportionalitet ut?',
+    choices: [
+      'En vågrät linje',
+      'En rät linje genom origo',
+      'En rät linje som börjar högt upp på *y*-axeln',
+      'En kurva',
+    ],
+    correct: 1,
+    why: [
+      'Då ändras inte $y$ alls.',
+      '$y = kx$ är 0 när $x = 0$.',
+      'Då är det inte proportionellt.',
+      'Grafen är rät.',
+    ],
+  },
+  {
+    question: 'Kvoten $\\dfrac{y}{x}$ är 3 för alla par av värden. Vilken formel gäller?',
+    choices: [
+      '$y = 3x$',
+      '$y = x + 3$',
+      '$y = \\dfrac{x}{3}$',
+      '$y = 3$',
+    ],
+    correct: 0,
+    why: [
+      'Kvoten är proportionalitetskonstanten $k$.',
+      'Då är kvoten inte samma för alla par.',
+      'Då blir kvoten $\\dfrac{1}{3}$.',
+      'Då beror $y$ inte på $x$.',
+    ],
+  },
+  {
+    question: 'Är $y = 2x + 4$ en proportionalitet?',
+    choices: [
+      'Ja',
+      'Ja, med $k = 6$',
+      'Nej',
+      'Ja, med $k = 4$',
+    ],
+    correct: 2,
+    why: [
+      'Grafen går inte genom origo.',
+      'Talen ska inte adderas.',
+      'Det läggs till 4, så $y$ är inte 0 när $x = 0$.',
+      'En proportionalitet har inget tal som läggs till.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

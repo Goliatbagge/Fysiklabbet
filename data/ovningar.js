@@ -272700,6 +272700,1816 @@ $$ 658\\ \\% - 100\\ \\% = 558\\ \\% $$
 **Svar:** 17 % i månaden och cirka 558 % på ett år`,
         },
     ],
+    'ma1a-6.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilka koordinater har punkten P?
+
+<svg viewBox="-3 -36 269 279" width="365" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med punkterna P, Q och R."><line x1="0.0" y1="0.0" x2="0.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24.0" y1="0.0" x2="24.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48.0" y1="0.0" x2="48.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72.0" y1="0.0" x2="72.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96.0" y1="0.0" x2="96.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144.0" y1="0.0" x2="144.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168.0" y1="0.0" x2="168.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192.0" y1="0.0" x2="192.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216.0" y1="0.0" x2="216.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="240.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="240.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="240.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="240.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="240.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="240.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="240.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="240.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="240.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="240.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="240.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="254.4" y2="120.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="262.4,120.0 252.4,115.5 252.4,124.5" fill="#1f2530"/><line x1="120.0" y1="240.0" x2="120.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="120.0,-22.4 115.5,-12.4 124.5,-12.4" fill="#1f2530"/><text x="262.4" y="154.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="129.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="24.0" y="136.0" font-size="12" text-anchor="middle" fill="#1f2530">−4</text><text x="72.0" y="136.0" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="168.0" y="136.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="216.0" y="136.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="114.0" y="220.0" font-size="12" text-anchor="end" fill="#1f2530">−4</text><text x="114.0" y="172.0" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="114.0" y="76.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="114.0" y="28.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><circle cx="168.0" cy="24.0" r="3.6" fill="#1f2530"/><text x="176.0" y="18.0" font-size="13" text-anchor="start" fill="#1f2530">P</text><circle cx="48.0" cy="96.0" r="3.6" fill="#1f2530"/><text x="56.0" y="90.0" font-size="13" text-anchor="start" fill="#1f2530">Q</text><circle cx="216.0" cy="168.0" r="3.6" fill="#1f2530"/><text x="224.0" y="162.0" font-size="13" text-anchor="start" fill="#1f2530">R</text></svg>`,
+            choices: [
+                `$(4, 2)$`,
+                `$(2, 4)$`,
+                `$(-2, 4)$`,
+                `$(2, -4)$`,
+            ],
+            correct: 1,
+            solution: `P ligger 2 steg åt höger och 4 steg upp. *x*-koordinaten skrivs först.
+
+**Svar:** $(2, 4)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken punkt har koordinaterna $(-3, 1)$?
+
+<svg viewBox="-3 -36 269 279" width="365" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett koordinatsystem med punkterna P, Q och R."><line x1="0.0" y1="0.0" x2="0.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24.0" y1="0.0" x2="24.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48.0" y1="0.0" x2="48.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72.0" y1="0.0" x2="72.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96.0" y1="0.0" x2="96.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144.0" y1="0.0" x2="144.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168.0" y1="0.0" x2="168.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192.0" y1="0.0" x2="192.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216.0" y1="0.0" x2="216.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="240.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="240.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="240.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="240.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="240.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="240.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="240.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="240.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="240.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="240.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="240.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="254.4" y2="120.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="262.4,120.0 252.4,115.5 252.4,124.5" fill="#1f2530"/><line x1="120.0" y1="240.0" x2="120.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="120.0,-22.4 115.5,-12.4 124.5,-12.4" fill="#1f2530"/><text x="262.4" y="154.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="129.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="24.0" y="136.0" font-size="12" text-anchor="middle" fill="#1f2530">−4</text><text x="72.0" y="136.0" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="168.0" y="136.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="216.0" y="136.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="114.0" y="220.0" font-size="12" text-anchor="end" fill="#1f2530">−4</text><text x="114.0" y="172.0" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="114.0" y="76.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="114.0" y="28.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><circle cx="168.0" cy="24.0" r="3.6" fill="#1f2530"/><text x="176.0" y="18.0" font-size="13" text-anchor="start" fill="#1f2530">P</text><circle cx="48.0" cy="96.0" r="3.6" fill="#1f2530"/><text x="56.0" y="90.0" font-size="13" text-anchor="start" fill="#1f2530">Q</text><circle cx="216.0" cy="168.0" r="3.6" fill="#1f2530"/><text x="224.0" y="162.0" font-size="13" text-anchor="start" fill="#1f2530">R</text></svg>`,
+            choices: [
+                `P`,
+                `R`,
+                `Q`,
+                `Ingen av punkterna`,
+            ],
+            correct: 2,
+            solution: `$(-3, 1)$ ligger 3 steg åt vänster och 1 steg upp. Där ligger Q.
+
+**Svar:** Q`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad heter punkten där *x*-axeln och *y*-axeln skär varandra?`,
+            choices: [
+                `Mittpunkten`,
+                `Skärpunkten $(1, 1)$`,
+                `Toppen`,
+                `Origo`,
+            ],
+            correct: 3,
+            solution: `Axlarna skär varandra i origo, som har koordinaterna $(0, 0)$.
+
+**Svar:** Origo`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Var ligger punkten $(5, 0)$?`,
+            choices: [
+                `På *x*-axeln`,
+                `På *y*-axeln`,
+                `I origo`,
+                `Ovanför *x*-axeln`,
+            ],
+            correct: 0,
+            solution: `*y*-koordinaten är 0, så punkten ligger varken ovanför eller under *x*-axeln. Den ligger på *x*-axeln, 5 steg åt höger.
+
+**Svar:** På *x*-axeln`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Grafen visar temperaturen $T$ °C utomhus $t$ timmar efter klockan 6 en morgon. Vilken temperatur var det efter 4 timmar?
+
+<svg viewBox="-22 -33 297 314" width="403" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över temperaturen T mot tiden t. Grafen går genom punkterna 0 och 2, 2 och 6, 4 och 10 samt 6 och 8."><line x1="0.0" y1="0.0" x2="0.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40.0" y1="0.0" x2="40.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="80.0" y1="0.0" x2="80.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160.0" y1="0.0" x2="160.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="240.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="220.0" x2="240.0" y2="220.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="240.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="240.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="160.0" x2="240.0" y2="160.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="240.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="240.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="240.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="80.0" x2="240.0" y2="80.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="240.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="40.0" x2="240.0" y2="40.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="20.0" x2="240.0" y2="20.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="240.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="264.0" y2="240.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="272.0,240.0 262.0,235.5 262.0,244.5" fill="#1f2530"/><line x1="0.0" y1="240.0" x2="0.0" y2="-12.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.0 -4.5,-10.0 4.5,-10.0" fill="#1f2530"/><text x="272.0" y="274.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-18.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">T</tspan> (°C)</text><text x="40.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="80.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="120.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="160.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="200.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="240.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="164.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="84.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="44.0" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><path d="M0.0 200.0 L80.0 120.0 L160.0 40.0 L240.0 80.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 10, unit: '°C' },
+            solution: `Vi går från $t = 4$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *T*-axeln. Där står 10.
+
+**Svar:** 10 °C`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Grafen visar temperaturen $T$ °C utomhus $t$ timmar efter klockan 6 en morgon. Efter hur många timmar var temperaturen 6 °C?
+
+<svg viewBox="-22 -33 297 314" width="403" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över temperaturen T mot tiden t. Grafen går genom punkterna 0 och 2, 2 och 6, 4 och 10 samt 6 och 8."><line x1="0.0" y1="0.0" x2="0.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40.0" y1="0.0" x2="40.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="80.0" y1="0.0" x2="80.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160.0" y1="0.0" x2="160.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="240.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="220.0" x2="240.0" y2="220.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="240.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="240.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="160.0" x2="240.0" y2="160.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="240.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="240.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="240.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="80.0" x2="240.0" y2="80.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="240.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="40.0" x2="240.0" y2="40.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="20.0" x2="240.0" y2="20.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="240.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="264.0" y2="240.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="272.0,240.0 262.0,235.5 262.0,244.5" fill="#1f2530"/><line x1="0.0" y1="240.0" x2="0.0" y2="-12.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.0 -4.5,-10.0 4.5,-10.0" fill="#1f2530"/><text x="272.0" y="274.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-18.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">T</tspan> (°C)</text><text x="40.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="80.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="120.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="160.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="200.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="240.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="164.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="84.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="44.0" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><path d="M0.0 200.0 L80.0 120.0 L160.0 40.0 L240.0 80.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 2, unit: 'h' },
+            solution: `Vi går från $T = 6$ på *T*-axeln vågrätt in till grafen och sedan rakt ned till *t*-axeln. Där står 2.
+
+**Svar:** Efter 2 timmar, alltså klockan 8.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En graf är vågrät mellan $t = 2$ och $t = 5$. Vad betyder det?`,
+            choices: [
+                `Storheten på *y*-axeln ändras inte.`,
+                `Storheten ökar snabbt.`,
+                `Storheten minskar.`,
+                `Tiden står still.`,
+            ],
+            correct: 0,
+            solution: `En vågrät graf har samma höjd hela vägen. Tiden går, men storheten på *y*-axeln ändras inte.
+
+**Svar:** Storheten på *y*-axeln ändras inte.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Elsa cyklar till jobbet. Grafen visar hur långt hon har cyklat, $s$ km, efter $t$ minuter. Hur långt har hon cyklat efter 45 minuter?
+
+<svg viewBox="-22 -33 394 374" width="535" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där s ritas mot t. Grafen går genom punkterna 0 och 0, 20 och 6, 30 och 6, 50 och 14."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="306.0" y1="0.0" x2="306.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="340.0" y1="0.0" x2="340.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="340.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="281.3" x2="340.0" y2="281.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="262.5" x2="340.0" y2="262.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="243.8" x2="340.0" y2="243.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="225.0" x2="340.0" y2="225.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="206.3" x2="340.0" y2="206.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="187.5" x2="340.0" y2="187.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.8" x2="340.0" y2="168.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="340.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="131.3" x2="340.0" y2="131.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="112.5" x2="340.0" y2="112.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="93.8" x2="340.0" y2="93.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="75.0" x2="340.0" y2="75.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="56.3" x2="340.0" y2="56.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="37.5" x2="340.0" y2="37.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="18.8" x2="340.0" y2="18.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="340.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="360.4" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="368.4,300.0 358.4,295.5 358.4,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-11.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-19.2 -4.5,-9.2 4.5,-9.2" fill="#1f2530"/><text x="368.4" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (min)</text><text x="9.0" y="-17.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> (km)</text><text x="68.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="136.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">20</text><text x="204.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">30</text><text x="272.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">40</text><text x="340.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">50</text><text x="-6.0" y="266.5" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="229.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="191.5" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="154.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="116.5" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="79.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="41.5" font-size="12" text-anchor="end" fill="#1f2530">14</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">16</text><path d="M0.0 300.0 L136.0 187.5 L204.0 187.5 L340.0 37.5" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 12, unit: 'km' },
+            solution: `Vi går från $t = 45$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *s*-axeln. Där står 12.
+
+**Svar:** Hon har cyklat 12 km.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsledare leder en vandring med en grupp ungdomar. Grafen visar hur långt gruppen har gått, $s$ km, efter $t$ timmar. Hur långt har gruppen gått efter en halvtimme?
+
+<svg viewBox="-22 -33 394 374" width="535" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där s ritas mot t. Grafen går genom punkterna 0 och 0, 2 och 8, 3 och 8, 5 och 14."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="306.0" y1="0.0" x2="306.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="340.0" y1="0.0" x2="340.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="340.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="281.3" x2="340.0" y2="281.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="262.5" x2="340.0" y2="262.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="243.8" x2="340.0" y2="243.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="225.0" x2="340.0" y2="225.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="206.3" x2="340.0" y2="206.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="187.5" x2="340.0" y2="187.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.8" x2="340.0" y2="168.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="340.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="131.3" x2="340.0" y2="131.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="112.5" x2="340.0" y2="112.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="93.8" x2="340.0" y2="93.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="75.0" x2="340.0" y2="75.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="56.3" x2="340.0" y2="56.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="37.5" x2="340.0" y2="37.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="18.8" x2="340.0" y2="18.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="340.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="360.4" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="368.4,300.0 358.4,295.5 358.4,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-11.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-19.2 -4.5,-9.2 4.5,-9.2" fill="#1f2530"/><text x="368.4" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-17.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> (km)</text><text x="68.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="136.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="204.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="272.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="340.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="-6.0" y="266.5" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="229.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="191.5" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="154.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="116.5" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="79.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="41.5" font-size="12" text-anchor="end" fill="#1f2530">14</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">16</text><path d="M0.0 300.0 L136.0 150.0 L204.0 150.0 L340.0 37.5" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 2, unit: 'km' },
+                    solution: `Vi går från $t = 0{,}5$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *s*-axeln. Där står 2.
+
+**Svar:** Gruppen har gått 2 km.`,
+                },
+                bygg: {
+                    question: `Grafen visar hur många kubikmeter betong, $V$, som har pumpats in i en grund $t$ timmar efter att gjutningen började. Hur mycket betong har pumpats in efter 3,5 timmar?
+
+<svg viewBox="-22 -36 326 245" width="442" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där V ritas mot t. Grafen går genom punkterna 0 och 0, 2 och 24, 2,5 och 24, 4 och 42."><line x1="0.0" y1="0.0" x2="0.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="272.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="272.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="272.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="272.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="272.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="272.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="272.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="272.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="292.4" y2="168.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="300.4,168.0 290.4,163.5 290.4,172.5" fill="#1f2530"/><line x1="0.0" y1="168.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="300.4" y="202.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">V</tspan> (m³)</text><text x="68.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="136.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="204.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="272.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">18</text><text x="-6.0" y="76.0" font-size="12" text-anchor="end" fill="#1f2530">24</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="28.0" font-size="12" text-anchor="end" fill="#1f2530">36</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">42</text><path d="M0.0 168.0 L136.0 72.0 L170.0 72.0 L272.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 36, unit: 'm³' },
+                    solution: `Vi går från $t = 3{,}5$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *V*-axeln. Där står 36.
+
+**Svar:** 36 m³ betong har pumpats in.`,
+                },
+                el: {
+                    question: `En elbil laddas med smart laddning, som pausar när elen är dyr. Grafen visar hur mycket energi, $E$ kWh, som har laddats in efter $t$ timmar. Hur mycket energi har laddats in efter 5,5 timmar?
+
+<svg viewBox="-22 -36 453 269" width="615" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där E ritas mot t. Grafen går genom punkterna 0 och 0, 2 och 20, 4 och 20, 6 och 40."><line x1="0.0" y1="0.0" x2="0.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="33.3" y1="0.0" x2="33.3" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66.7" y1="0.0" x2="66.7" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100.0" y1="0.0" x2="100.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="133.3" y1="0.0" x2="133.3" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.7" y1="0.0" x2="166.7" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="233.3" y1="0.0" x2="233.3" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="266.7" y1="0.0" x2="266.7" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="333.3" y1="0.0" x2="333.3" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="366.7" y1="0.0" x2="366.7" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="400.0" y1="0.0" x2="400.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="400.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="400.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="400.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="400.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="400.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="400.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="400.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="400.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="400.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="420.0" y2="192.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="428.0,192.0 418.0,187.5 418.0,196.5" fill="#1f2530"/><line x1="0.0" y1="192.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="428.0" y="226.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">E</tspan> (kWh)</text><text x="66.7" y="208.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="133.3" y="208.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="200.0" y="208.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="266.7" y="208.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="333.3" y="208.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="400.0" y="208.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">40</text><path d="M0.0 192.0 L133.3 96.0 L266.7 96.0 L400.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 35, unit: 'kWh' },
+                    solution: `Vi går från $t = 5{,}5$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *E*-axeln. Där står 35.
+
+**Svar:** 35 kWh har laddats in.`,
+                },
+                fordon: {
+                    question: `En lastbilschaufför kör en lång sträcka. Grafen visar hur långt lastbilen har kört, $s$ km, efter $t$ timmar. Hur långt har lastbilen kört efter 6,5 timmar?
+
+<svg viewBox="-29 -36 458 365" width="622" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där s ritas mot t. Grafen går genom punkterna 0 och 0, 4 och 320, 5 och 320, 7 och 480."><line x1="0.0" y1="0.0" x2="0.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="28.6" y1="0.0" x2="28.6" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="57.1" y1="0.0" x2="57.1" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="85.7" y1="0.0" x2="85.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="114.3" y1="0.0" x2="114.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.9" y1="0.0" x2="142.9" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="171.4" y1="0.0" x2="171.4" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="228.6" y1="0.0" x2="228.6" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="257.1" y1="0.0" x2="257.1" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.7" y1="0.0" x2="285.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="314.3" y1="0.0" x2="314.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="342.9" y1="0.0" x2="342.9" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="371.4" y1="0.0" x2="371.4" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="400.0" y1="0.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="400.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="400.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="400.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="400.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="400.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="400.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="400.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="400.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="400.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="400.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="400.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="400.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="417.1" y2="288.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="425.1,288.0 415.1,283.5 415.1,292.5" fill="#1f2530"/><line x1="0.0" y1="288.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="425.1" y="322.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> (km)</text><text x="57.1" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="114.3" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="171.4" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="228.6" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="285.7" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="342.9" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="400.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="-6.0" y="244.0" font-size="12" text-anchor="end" fill="#1f2530">80</text><text x="-6.0" y="196.0" font-size="12" text-anchor="end" fill="#1f2530">160</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">240</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">320</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">400</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">480</text><path d="M0.0 288.0 L228.6 96.0 L285.7 96.0 L400.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 440, unit: 'km' },
+                    solution: `Vi går från $t = 6{,}5$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *s*-axeln. Där står 440.
+
+**Svar:** Lastbilen har kört 440 km.`,
+                },
+                frisor: {
+                    question: `Grafen visar hur mycket en frisörsalong har tagit in i kassan, $K$ kr, $t$ timmar efter att salongen öppnade. Hur mycket har salongen tagit in efter 1 timme?
+
+<svg viewBox="-35 -36 466 365" width="632" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där K ritas mot t. Grafen går genom punkterna 0 och 0, 3 och 4500, 4 och 4500, 6 och 9000."><line x1="0.0" y1="0.0" x2="0.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="33.3" y1="0.0" x2="33.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66.7" y1="0.0" x2="66.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100.0" y1="0.0" x2="100.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="133.3" y1="0.0" x2="133.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.7" y1="0.0" x2="166.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="233.3" y1="0.0" x2="233.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="266.7" y1="0.0" x2="266.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="333.3" y1="0.0" x2="333.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="366.7" y1="0.0" x2="366.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="400.0" y1="0.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="400.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="400.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="400.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="400.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="400.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="400.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="400.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="400.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="400.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="400.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="400.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="400.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="420.0" y2="288.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="428.0,288.0 418.0,283.5 418.0,292.5" fill="#1f2530"/><line x1="0.0" y1="288.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="428.0" y="322.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">K</tspan> (kr)</text><text x="66.7" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="133.3" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="200.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="266.7" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="333.3" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="400.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="-6.0" y="244.0" font-size="12" text-anchor="end" fill="#1f2530">1500</text><text x="-6.0" y="196.0" font-size="12" text-anchor="end" fill="#1f2530">3000</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">4500</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">6000</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">7500</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">9000</text><path d="M0.0 288.0 L200.0 144.0 L266.7 144.0 L400.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 1500, unit: 'kr' },
+                    solution: `Vi går från $t = 1$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *K*-axeln. Där står 1 500.
+
+**Svar:** Salongen har tagit in 1 500 kr.`,
+                },
+                handel: {
+                    question: `Grafen visar lagersaldot för en vara i en butik, $n$ stycken, $t$ dygn efter en leverans. Hur många varor finns kvar efter 1 dygn?
+
+<svg viewBox="-29 -36 460 365" width="624" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där n ritas mot t. Grafen går genom punkterna 0 och 120, 3 och 60, 4 och 60, 6 och 0."><line x1="0.0" y1="0.0" x2="0.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="33.3" y1="0.0" x2="33.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66.7" y1="0.0" x2="66.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100.0" y1="0.0" x2="100.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="133.3" y1="0.0" x2="133.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.7" y1="0.0" x2="166.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="233.3" y1="0.0" x2="233.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="266.7" y1="0.0" x2="266.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="333.3" y1="0.0" x2="333.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="366.7" y1="0.0" x2="366.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="400.0" y1="0.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="400.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="400.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="400.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="400.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="400.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="400.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="400.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="400.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="400.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="400.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="400.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="400.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="420.0" y2="288.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="428.0,288.0 418.0,283.5 418.0,292.5" fill="#1f2530"/><line x1="0.0" y1="288.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="428.0" y="322.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (dygn)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">n</tspan> (st)</text><text x="66.7" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="133.3" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="200.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="266.7" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="333.3" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="400.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="-6.0" y="244.0" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="196.0" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">80</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">100</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">120</text><path d="M0.0 0.0 L200.0 144.0 L266.7 144.0 L400.0 288.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 100, unit: 'st' },
+                    solution: `Vi går från $t = 1$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *n*-axeln. Där står 100.
+
+**Svar:** Det finns 100 varor kvar.`,
+                },
+                hotell: {
+                    question: `Ett städteam på ett hotell städar rum under förmiddagen. Grafen visar hur många rum, $r$, som är städade efter $t$ timmar. Hur många rum är städade efter 3 timmar?
+
+<svg viewBox="-22 -34 326 375" width="442" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där r ritas mot t. Grafen går genom punkterna 0 och 0, 2 och 16, 2,5 och 16, 4 och 28."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="272.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="278.6" x2="272.0" y2="278.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="257.1" x2="272.0" y2="257.1" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="235.7" x2="272.0" y2="235.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="214.3" x2="272.0" y2="214.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.9" x2="272.0" y2="192.9" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="171.4" x2="272.0" y2="171.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="272.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="128.6" x2="272.0" y2="128.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="107.1" x2="272.0" y2="107.1" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="85.7" x2="272.0" y2="85.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="64.3" x2="272.0" y2="64.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="42.9" x2="272.0" y2="42.9" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="21.4" x2="272.0" y2="21.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="272.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="292.4" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="300.4,300.0 290.4,295.5 290.4,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-12.9" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.9 -4.5,-10.9 4.5,-10.9" fill="#1f2530"/><text x="300.4" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-18.9" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">r</tspan> (rum)</text><text x="68.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="136.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="204.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="272.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="-6.0" y="261.1" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="218.3" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="175.4" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="132.6" font-size="12" text-anchor="end" fill="#1f2530">16</text><text x="-6.0" y="89.7" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="46.9" font-size="12" text-anchor="end" fill="#1f2530">24</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">28</text><path d="M0.0 300.0 L136.0 128.6 L170.0 128.6 L272.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 20, unit: 'rum' },
+                    solution: `Vi går från $t = 3$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *r*-axeln. Där står 20.
+
+**Svar:** 20 rum är städade.`,
+                },
+                industri: {
+                    question: `Grafen visar hur många detaljer, $n$, en maskin har tillverkat $t$ timmar efter att skiftet började. Hur många detaljer har maskinen tillverkat efter 3 timmar?
+
+<svg viewBox="-29 -34 333 375" width="452" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där n ritas mot t. Grafen går genom punkterna 0 och 0, 2 och 240, 2,5 och 240, 4 och 420."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="272.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="278.6" x2="272.0" y2="278.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="257.1" x2="272.0" y2="257.1" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="235.7" x2="272.0" y2="235.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="214.3" x2="272.0" y2="214.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.9" x2="272.0" y2="192.9" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="171.4" x2="272.0" y2="171.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="272.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="128.6" x2="272.0" y2="128.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="107.1" x2="272.0" y2="107.1" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="85.7" x2="272.0" y2="85.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="64.3" x2="272.0" y2="64.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="42.9" x2="272.0" y2="42.9" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="21.4" x2="272.0" y2="21.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="272.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="292.4" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="300.4,300.0 290.4,295.5 290.4,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-12.9" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.9 -4.5,-10.9 4.5,-10.9" fill="#1f2530"/><text x="300.4" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-18.9" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">n</tspan> (st)</text><text x="68.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="136.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="204.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="272.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="-6.0" y="261.1" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="218.3" font-size="12" text-anchor="end" fill="#1f2530">120</text><text x="-6.0" y="175.4" font-size="12" text-anchor="end" fill="#1f2530">180</text><text x="-6.0" y="132.6" font-size="12" text-anchor="end" fill="#1f2530">240</text><text x="-6.0" y="89.7" font-size="12" text-anchor="end" fill="#1f2530">300</text><text x="-6.0" y="46.9" font-size="12" text-anchor="end" fill="#1f2530">360</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">420</text><path d="M0.0 300.0 L136.0 128.6 L170.0 128.6 L272.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 300, unit: 'st' },
+                    solution: `Vi går från $t = 3$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *n*-axeln. Där står 300.
+
+**Svar:** Maskinen har tillverkat 300 detaljer.`,
+                },
+                natur: {
+                    question: `En lantbrukare plöjer en åker. Grafen visar hur många hektar, $A$, som är plöjda efter $t$ timmar. Hur många hektar är plöjda efter 2 timmar?
+
+<svg viewBox="-22 -36 453 365" width="615" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där A ritas mot t. Grafen går genom punkterna 0 och 0, 3 och 6, 4 och 6, 6 och 12."><line x1="0.0" y1="0.0" x2="0.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="33.3" y1="0.0" x2="33.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66.7" y1="0.0" x2="66.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100.0" y1="0.0" x2="100.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="133.3" y1="0.0" x2="133.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.7" y1="0.0" x2="166.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="233.3" y1="0.0" x2="233.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="266.7" y1="0.0" x2="266.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="333.3" y1="0.0" x2="333.3" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="366.7" y1="0.0" x2="366.7" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="400.0" y1="0.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="400.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="400.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="400.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="400.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="400.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="400.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="400.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="400.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="400.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="400.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="400.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="400.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="420.0" y2="288.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="428.0,288.0 418.0,283.5 418.0,292.5" fill="#1f2530"/><line x1="0.0" y1="288.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="428.0" y="322.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">A</tspan> (ha)</text><text x="66.7" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="133.3" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="200.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="266.7" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="333.3" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="400.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="-6.0" y="244.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="196.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><path d="M0.0 288.0 L200.0 144.0 L266.7 144.0 L400.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 4, unit: 'ha' },
+                    solution: `Vi går från $t = 2$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *A*-axeln. Där står 4.
+
+**Svar:** 4 hektar är plöjda.`,
+                },
+                restaurang: {
+                    question: `Grafen visar temperaturen i en ugn i ett bageri, $T$ °C, $t$ minuter efter att ugnen slogs på. Vilken temperatur har ugnen efter 6 minuter?
+
+<svg viewBox="-29 -36 452 365" width="613" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där T ritas mot t. Grafen går genom punkterna 0 och 20, 10 och 220, 40 och 220."><line x1="0.0" y1="0.0" x2="0.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="20.0" y1="0.0" x2="20.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40.0" y1="0.0" x2="40.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60.0" y1="0.0" x2="60.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="80.0" y1="0.0" x2="80.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100.0" y1="0.0" x2="100.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="140.0" y1="0.0" x2="140.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160.0" y1="0.0" x2="160.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180.0" y1="0.0" x2="180.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220.0" y1="0.0" x2="220.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="260.0" y1="0.0" x2="260.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="280.0" y1="0.0" x2="280.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="320.0" y1="0.0" x2="320.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="340.0" y1="0.0" x2="340.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="360.0" y1="0.0" x2="360.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="400.0" y1="0.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="400.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="400.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="400.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="400.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="400.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="400.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="400.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="400.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="400.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="400.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="400.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="400.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="400.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="412.0" y2="288.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="420.0,288.0 410.0,283.5 410.0,292.5" fill="#1f2530"/><line x1="0.0" y1="288.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="420.0" y="322.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (min)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">T</tspan> (°C)</text><text x="100.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="200.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">20</text><text x="300.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">30</text><text x="400.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">40</text><text x="-6.0" y="244.0" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="196.0" font-size="12" text-anchor="end" fill="#1f2530">80</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">120</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">160</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">200</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">240</text><path d="M0.0 264.0 L100.0 24.0 L400.0 24.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 140, unit: '°C' },
+                    solution: `Vi går från $t = 6$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *T*-axeln. Där står 140.
+
+**Svar:** Ugnen har temperaturen 140 °C.`,
+                },
+                vvs: {
+                    question: `En varmvattenberedare har fyllts med kallt vatten. Grafen visar vattnets temperatur, $T$ °C, $t$ timmar efter att beredaren slogs på. Vilken temperatur har vattnet efter en halvtimme?
+
+<svg viewBox="-22 -36 326 365" width="442" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där T ritas mot t. Grafen går genom punkterna 0 och 10, 2,5 och 60, 4 och 60."><line x1="0.0" y1="0.0" x2="0.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="272.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="272.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="272.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="272.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="272.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="272.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="272.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="272.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="272.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="272.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="272.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="272.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="272.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="292.4" y2="288.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="300.4,288.0 290.4,283.5 290.4,292.5" fill="#1f2530"/><line x1="0.0" y1="288.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="300.4" y="322.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">T</tspan> (°C)</text><text x="68.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="136.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="204.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="272.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="-6.0" y="244.0" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="196.0" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">50</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">60</text><path d="M0.0 240.0 L170.0 0.0 L272.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 20, unit: '°C' },
+                    solution: `Vi går från $t = 0{,}5$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *T*-axeln. Där står 20.
+
+**Svar:** Vattnet har temperaturen 20 °C.`,
+                },
+                vard: {
+                    question: `En patient får vätska som dropp. Grafen visar hur mycket vätska, $V$ ml, patienten har fått efter $t$ timmar. Hur mycket vätska har patienten fått efter 4,5 timmar?
+
+<svg viewBox="-29 -36 401 365" width="544" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf där V ritas mot t. Grafen går genom punkterna 0 och 0, 2 och 200, 3 och 200, 5 och 600."><line x1="0.0" y1="0.0" x2="0.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="306.0" y1="0.0" x2="306.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="340.0" y1="0.0" x2="340.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="340.0" y2="288.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="340.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="340.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="340.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="340.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="340.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="340.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="340.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="340.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="340.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="340.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="340.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="340.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="288.0" x2="360.4" y2="288.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="368.4,288.0 358.4,283.5 358.4,292.5" fill="#1f2530"/><line x1="0.0" y1="288.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="368.4" y="322.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">V</tspan> (ml)</text><text x="68.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="136.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="204.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="272.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="340.0" y="304.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="-6.0" y="244.0" font-size="12" text-anchor="end" fill="#1f2530">100</text><text x="-6.0" y="196.0" font-size="12" text-anchor="end" fill="#1f2530">200</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">300</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">400</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">500</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">600</text><path d="M0.0 288.0 L136.0 192.0 L204.0 192.0 L340.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 500, unit: 'ml' },
+                    solution: `Vi går från $t = 4{,}5$ på *t*-axeln rakt upp till grafen och sedan vågrätt in till *V*-axeln. Där står 500.
+
+**Svar:** Patienten har fått 500 ml.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken av punkterna ligger längst till vänster?`,
+            choices: [
+                `$(-2, 5)$`,
+                `$(1, -6)$`,
+                `$(0, 3)$`,
+                `$(-4, 0)$`,
+            ],
+            correct: 3,
+            solution: `Det är *x*-koordinaten som avgör hur långt åt vänster en punkt ligger. Den minsta *x*-koordinaten är $-4$.
+
+**Svar:** $(-4, 0)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ali går till skolan. Grafen visar hur långt han har gått, $s$ m, efter $t$ minuter. Hur långt har han gått efter 5 minuter?
+
+<svg viewBox="-35 -35 364 340" width="494" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över sträckan s mot tiden t. Grafen går genom punkterna 0 och 0, 10 och 800, 15 och 800 samt 25 och 2300."><line x1="0.0" y1="0.0" x2="0.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30.0" y1="0.0" x2="30.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60.0" y1="0.0" x2="60.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90.0" y1="0.0" x2="90.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150.0" y1="0.0" x2="150.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180.0" y1="0.0" x2="180.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210.0" y1="0.0" x2="210.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="270.0" y1="0.0" x2="270.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="300.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="242.0" x2="300.0" y2="242.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="220.0" x2="300.0" y2="220.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="198.0" x2="300.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="176.0" x2="300.0" y2="176.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="300.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="132.0" x2="300.0" y2="132.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="110.0" x2="300.0" y2="110.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="88.0" x2="300.0" y2="88.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.0" x2="300.0" y2="66.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="44.0" x2="300.0" y2="44.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="22.0" x2="300.0" y2="22.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="300.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="318.0" y2="264.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="326.0,264.0 316.0,259.5 316.0,268.5" fill="#1f2530"/><line x1="0.0" y1="264.0" x2="0.0" y2="-13.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-21.2 -4.5,-11.2 4.5,-11.2" fill="#1f2530"/><text x="326.0" y="298.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (min)</text><text x="9.0" y="-19.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> (m)</text><text x="60.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="120.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="180.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">15</text><text x="240.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">20</text><text x="300.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">25</text><text x="-6.0" y="224.0" font-size="12" text-anchor="end" fill="#1f2530">400</text><text x="-6.0" y="180.0" font-size="12" text-anchor="end" fill="#1f2530">800</text><text x="-6.0" y="136.0" font-size="12" text-anchor="end" fill="#1f2530">1200</text><text x="-6.0" y="92.0" font-size="12" text-anchor="end" fill="#1f2530">1600</text><text x="-6.0" y="48.0" font-size="12" text-anchor="end" fill="#1f2530">2000</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">2400</text><path d="M0.0 264.0 L120.0 176.0 L180.0 176.0 L300.0 11.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 400, unit: 'm' },
+            solution: `Vi går från $t = 5$ rakt upp till grafen och sedan vågrätt in till *s*-axeln. Där står 400.
+
+**Svar:** 400 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ali går till skolan. Grafen visar hur långt han har gått, $s$ m, efter $t$ minuter. Hur lång tid tog den sista delen av vägen, från att han började gå igen efter stoppet till att han var framme?
+
+<svg viewBox="-35 -35 364 340" width="494" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över sträckan s mot tiden t. Grafen går genom punkterna 0 och 0, 10 och 800, 15 och 800 samt 25 och 2300."><line x1="0.0" y1="0.0" x2="0.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30.0" y1="0.0" x2="30.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60.0" y1="0.0" x2="60.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90.0" y1="0.0" x2="90.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150.0" y1="0.0" x2="150.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180.0" y1="0.0" x2="180.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210.0" y1="0.0" x2="210.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="270.0" y1="0.0" x2="270.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="300.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="242.0" x2="300.0" y2="242.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="220.0" x2="300.0" y2="220.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="198.0" x2="300.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="176.0" x2="300.0" y2="176.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="300.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="132.0" x2="300.0" y2="132.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="110.0" x2="300.0" y2="110.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="88.0" x2="300.0" y2="88.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.0" x2="300.0" y2="66.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="44.0" x2="300.0" y2="44.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="22.0" x2="300.0" y2="22.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="300.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="318.0" y2="264.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="326.0,264.0 316.0,259.5 316.0,268.5" fill="#1f2530"/><line x1="0.0" y1="264.0" x2="0.0" y2="-13.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-21.2 -4.5,-11.2 4.5,-11.2" fill="#1f2530"/><text x="326.0" y="298.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (min)</text><text x="9.0" y="-19.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> (m)</text><text x="60.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="120.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="180.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">15</text><text x="240.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">20</text><text x="300.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">25</text><text x="-6.0" y="224.0" font-size="12" text-anchor="end" fill="#1f2530">400</text><text x="-6.0" y="180.0" font-size="12" text-anchor="end" fill="#1f2530">800</text><text x="-6.0" y="136.0" font-size="12" text-anchor="end" fill="#1f2530">1200</text><text x="-6.0" y="92.0" font-size="12" text-anchor="end" fill="#1f2530">1600</text><text x="-6.0" y="48.0" font-size="12" text-anchor="end" fill="#1f2530">2000</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">2400</text><path d="M0.0 264.0 L120.0 176.0 L180.0 176.0 L300.0 11.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 10, unit: 'min' },
+            solution: `Grafen är vågrät mellan $t = 10$ och $t = 15$. Där står Ali still. Sedan går han till $t = 25$.
+
+$$ 25 - 15 = 10 $$
+
+**Svar:** 10 minuter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ali går till skolan. Grafen visar hur långt han har gått, $s$ m, efter $t$ minuter. När gick han fortast?
+
+<svg viewBox="-35 -35 364 340" width="494" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över sträckan s mot tiden t. Grafen går genom punkterna 0 och 0, 10 och 800, 15 och 800 samt 25 och 2300."><line x1="0.0" y1="0.0" x2="0.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30.0" y1="0.0" x2="30.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60.0" y1="0.0" x2="60.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90.0" y1="0.0" x2="90.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150.0" y1="0.0" x2="150.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180.0" y1="0.0" x2="180.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210.0" y1="0.0" x2="210.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="270.0" y1="0.0" x2="270.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="300.0" y2="264.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="242.0" x2="300.0" y2="242.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="220.0" x2="300.0" y2="220.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="198.0" x2="300.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="176.0" x2="300.0" y2="176.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="300.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="132.0" x2="300.0" y2="132.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="110.0" x2="300.0" y2="110.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="88.0" x2="300.0" y2="88.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.0" x2="300.0" y2="66.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="44.0" x2="300.0" y2="44.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="22.0" x2="300.0" y2="22.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="300.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="264.0" x2="318.0" y2="264.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="326.0,264.0 316.0,259.5 316.0,268.5" fill="#1f2530"/><line x1="0.0" y1="264.0" x2="0.0" y2="-13.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-21.2 -4.5,-11.2 4.5,-11.2" fill="#1f2530"/><text x="326.0" y="298.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (min)</text><text x="9.0" y="-19.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> (m)</text><text x="60.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="120.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="180.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">15</text><text x="240.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">20</text><text x="300.0" y="280.0" font-size="12" text-anchor="middle" fill="#1f2530">25</text><text x="-6.0" y="224.0" font-size="12" text-anchor="end" fill="#1f2530">400</text><text x="-6.0" y="180.0" font-size="12" text-anchor="end" fill="#1f2530">800</text><text x="-6.0" y="136.0" font-size="12" text-anchor="end" fill="#1f2530">1200</text><text x="-6.0" y="92.0" font-size="12" text-anchor="end" fill="#1f2530">1600</text><text x="-6.0" y="48.0" font-size="12" text-anchor="end" fill="#1f2530">2000</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">2400</text><path d="M0.0 264.0 L120.0 176.0 L180.0 176.0 L300.0 11.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            choices: [
+                `Mellan 0 och 10 minuter`,
+                `Mellan 10 och 15 minuter`,
+                `Mellan 15 och 25 minuter`,
+                `Lika fort hela tiden`,
+            ],
+            correct: 2,
+            solution: `Där grafen är brantast ökar sträckan snabbast. Mellan 0 och 10 minuter går han 800 m, och mellan 15 och 25 minuter går han $2\\,300 - 800 = 1\\,500$ m. På lika lång tid går han längre i den sista delen.
+
+**Svar:** Mellan 15 och 25 minuter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Punkterna $(1, 2)$, $(3, 2)$ och $(3, 5)$ är tre hörn i en rektangel vars sidor är parallella med axlarna. Vilka koordinater har det fjärde hörnet?`,
+            choices: [
+                `$(1, 3)$`,
+                `$(1, 5)$`,
+                `$(5, 1)$`,
+                `$(3, 1)$`,
+            ],
+            correct: 1,
+            solution: `Det fjärde hörnet ligger rakt ovanför $(1, 2)$ och på samma höjd som $(3, 5)$. Det har *x*-koordinaten 1 och *y*-koordinaten 5.
+
+**Svar:** $(1, 5)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Grafen visar vattennivån $h$ cm i en regntunna $t$ dygn efter ett regn. Hur många centimeter sjönk vattennivån mellan $t = 4$ och $t = 6$?
+
+<svg viewBox="-22 -35 337 230" width="457" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över vattennivån h mot tiden t. Grafen är vågrät på 60 fram till t lika med 4, sjunker sedan till 20 vid t lika med 6 och är sedan vågrät."><line x1="0.0" y1="0.0" x2="0.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40.0" y1="0.0" x2="40.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="80.0" y1="0.0" x2="80.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160.0" y1="0.0" x2="160.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="280.0" y1="0.0" x2="280.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="280.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="132.0" x2="280.0" y2="132.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="110.0" x2="280.0" y2="110.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="88.0" x2="280.0" y2="88.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.0" x2="280.0" y2="66.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="44.0" x2="280.0" y2="44.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="22.0" x2="280.0" y2="22.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="280.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="304.0" y2="154.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="312.0,154.0 302.0,149.5 302.0,158.5" fill="#1f2530"/><line x1="0.0" y1="154.0" x2="0.0" y2="-13.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-21.2 -4.5,-11.2 4.5,-11.2" fill="#1f2530"/><text x="312.0" y="188.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (dygn)</text><text x="9.0" y="-19.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">h</tspan> (cm)</text><text x="40.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="80.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="120.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="160.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="200.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="240.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="280.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="-6.0" y="136.0" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="114.0" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="92.0" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="70.0" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="48.0" font-size="12" text-anchor="end" fill="#1f2530">50</text><text x="-6.0" y="26.0" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">70</text><path d="M0.0 22.0 L160.0 22.0 L240.0 110.0 L280.0 110.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 40, unit: 'cm' },
+            solution: `Vid $t = 4$ är nivån 60 cm och vid $t = 6$ är den 20 cm.
+
+$$ 60 - 20 = 40 $$
+
+**Svar:** Nivån sjönk 40 cm.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rektangel har hörnen $(-2, -1)$, $(4, -1)$, $(4, 3)$ och $(-2, 3)$. En ruta i koordinatsystemet motsvarar 1 m. Hur stor är rektangelns area?`,
+            answer: { value: 24, unit: 'm²' },
+            solution: `Bredden är avståndet i *x*-led, från $-2$ till 4. Höjden är avståndet i *y*-led, från $-1$ till 3.
+
+$$ 4 - (-2) = 6 \\qquad 3 - (-1) = 4 $$
+
+$$ 6 \\cdot 4 = 24 $$
+
+**Svar:** Arean är 24 m².`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Grafen visar hur långt en bil har kört, $s$ km, efter $t$ timmar. Med vilken fart körde bilen mellan $t = 1$ och $t = 3$?
+
+<svg viewBox="-29 -30 298 281" width="404" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Graf över sträckan s mot tiden t. Grafen går genom punkterna 0 och 0, 1 och 60, 3 och 240 samt 4 och 280."><line x1="0.0" y1="0.0" x2="0.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30.0" y1="0.0" x2="30.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60.0" y1="0.0" x2="60.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90.0" y1="0.0" x2="90.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150.0" y1="0.0" x2="150.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180.0" y1="0.0" x2="180.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210.0" y1="0.0" x2="210.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="210.0" x2="240.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="195.0" x2="240.0" y2="195.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="240.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="165.0" x2="240.0" y2="165.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="240.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="135.0" x2="240.0" y2="135.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="240.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="105.0" x2="240.0" y2="105.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="90.0" x2="240.0" y2="90.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="75.0" x2="240.0" y2="75.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="240.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="45.0" x2="240.0" y2="45.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="30.0" x2="240.0" y2="30.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="15.0" x2="240.0" y2="15.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="240.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="210.0" x2="258.0" y2="210.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="266.0,210.0 256.0,205.5 256.0,214.5" fill="#1f2530"/><line x1="0.0" y1="210.0" x2="0.0" y2="-9.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-17.0 -4.5,-7.0 4.5,-7.0" fill="#1f2530"/><text x="266.0" y="244.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-15.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> (km)</text><text x="60.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="120.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="180.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="240.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="-6.0" y="184.0" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="154.0" font-size="12" text-anchor="end" fill="#1f2530">80</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">120</text><text x="-6.0" y="94.0" font-size="12" text-anchor="end" fill="#1f2530">160</text><text x="-6.0" y="64.0" font-size="12" text-anchor="end" fill="#1f2530">200</text><text x="-6.0" y="34.0" font-size="12" text-anchor="end" fill="#1f2530">240</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">280</text><path d="M0.0 210.0 L60.0 165.0 L180.0 30.0 L240.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 90, unit: 'km/h' },
+            solution: `Vid $t = 1$ har bilen kört 60 km och vid $t = 3$ har den kört 240 km. På 2 timmar kör den alltså
+
+$$ 240 - 60 = 180 \\ \\mathrm{km} $$
+
+Farten är sträckan delad med tiden:
+
+$$ \\dfrac{180}{2} = 90 $$
+
+**Svar:** 90 km/h`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett badkar fylls med vatten. Sedan badar någon en stund, och till sist töms badkaret. Hur ser grafen över vattenmängden mot tiden ut?`,
+            choices: [
+                `Den stiger hela tiden.`,
+                `Den stiger, är sedan vågrät och sjunker till sist.`,
+                `Den sjunker, är sedan vågrät och stiger till sist.`,
+                `Den är vågrät hela tiden.`,
+            ],
+            correct: 1,
+            solution: `När karet fylls ökar vattenmängden, och grafen stiger. När någon badar ändras inte vattenmängden, och grafen är vågrät. När karet töms minskar mängden, och grafen sjunker.
+
+**Svar:** Den stiger, är sedan vågrät och sjunker till sist.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken punkt ligger mitt emellan $(2, 3)$ och $(8, 3)$?`,
+            choices: [
+                `$(6, 3)$`,
+                `$(4, 3)$`,
+                `$(5, 3)$`,
+                `$(5, 6)$`,
+            ],
+            correct: 2,
+            solution: `Båda punkterna har *y*-koordinaten 3, så mittpunkten har det också. Mitt emellan 2 och 8 på *x*-axeln ligger 5.
+
+$$ \\dfrac{2 + 8}{2} = 5 $$
+
+**Svar:** $(5, 3)$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Moa och Leo cyklar längs samma väg. Graferna visar hur långt var och en har kommit från Moas hus, $s$ km, efter $t$ minuter. Efter hur många minuter är de på samma ställe?
+
+<svg viewBox="-22 -33 326 314" width="442" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två grafer över sträckan s mot tiden t. Moas graf går från 0 och 0 till 40 och 12. Leos graf går från 0 och 2 till 40 och 10."><line x1="0.0" y1="0.0" x2="0.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="272.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="220.0" x2="272.0" y2="220.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="272.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="272.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="160.0" x2="272.0" y2="160.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="272.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="272.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="272.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="80.0" x2="272.0" y2="80.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="272.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="40.0" x2="272.0" y2="40.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="20.0" x2="272.0" y2="20.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="272.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="292.4" y2="240.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="300.4,240.0 290.4,235.5 290.4,244.5" fill="#1f2530"/><line x1="0.0" y1="240.0" x2="0.0" y2="-12.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.0 -4.5,-10.0 4.5,-10.0" fill="#1f2530"/><text x="300.4" y="274.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (min)</text><text x="9.0" y="-18.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan> (km)</text><text x="68.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="136.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">20</text><text x="204.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">30</text><text x="272.0" y="256.0" font-size="12" text-anchor="middle" fill="#1f2530">40</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="164.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="84.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="44.0" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><path d="M0.0 240.0 L272.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><path d="M0.0 200.0 L272.0 40.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="272.0" cy="0.0" r="3.6" fill="#2563c9"/><text x="266.0" y="-8.0" font-size="13" text-anchor="end" fill="#1f2530">Moa</text><circle cx="272.0" cy="40.0" r="3.6" fill="#c0392b"/><text x="266.0" y="56.0" font-size="13" text-anchor="end" fill="#1f2530">Leo</text></svg>`,
+            answer: { value: 20, unit: 'min' },
+            solution: `De är på samma ställe där graferna skär varandra. Det sker vid $t = 20$, där båda har kommit 6 km.
+
+**Svar:** Efter 20 minuter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En graf visar temperaturen i ett rum. Den går i en rak linje från 22 °C vid $t = 0$ till 10 °C vid $t = 4$, där $t$ är tiden i timmar. Hur många grader sjunker temperaturen per timme?`,
+            answer: { value: 3, unit: '°C' },
+            solution: `På 4 timmar sjunker temperaturen
+
+$$ 22 - 10 = 12 $$
+
+grader. Linjen är rak, så den sjunker lika mycket varje timme:
+
+$$ \\dfrac{12}{4} = 3 $$
+
+**Svar:** 3 °C per timme`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En graf visar hur långt Nora har gått från start, $s$ m, mot tiden. Kan grafen sjunka någonstans?`,
+            choices: [
+                `Ja, när hon går långsammare.`,
+                `Ja, när hon står still.`,
+                `Nej, den sträcka hon har gått kan aldrig minska.`,
+                `Nej, grafen måste vara en rät linje.`,
+            ],
+            correct: 2,
+            solution: `Grafen visar hur lång sträcka hon har gått sammanlagt. Den kan öka eller stå still, men aldrig minska. Går hon långsammare blir grafen flackare, och står hon still blir den vågrät.
+
+**Svar:** Nej, den sträcka hon har gått kan aldrig minska.`,
+        },
+    ],
+    'ma1a-6.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lösgodis kostar 15 kr per hektogram. Vilken formel ger kostnaden $y$ kr för $x$ hg?`,
+            choices: [
+                `$y = 15 + x$`,
+                `$y = 15x$`,
+                `$y = x + 15x$`,
+                `$y = \\dfrac{x}{15}$`,
+            ],
+            correct: 1,
+            solution: `Varje hektogram kostar 15 kr, så $x$ hektogram kostar $15 \\cdot x$ kr.
+
+**Svar:** $y = 15x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En funktion ges av formeln $y = 30 + 5x$. Beräkna $y$ när $x = 4$.`,
+            answer: { value: 50, unit: '' },
+            solution: `Vi sätter in $x = 4$:
+
+$$ y = 30 + 5 \\cdot 4 = 30 + 20 = 50 $$
+
+**Svar:** $y = 50$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En värdetabell görs för $y = 4x - 1$. Vilket tal ska stå under $x = 5$?`,
+            answer: { value: 19, unit: '' },
+            solution: `Vi sätter in $x = 5$:
+
+$$ y = 4 \\cdot 5 - 1 = 20 - 1 = 19 $$
+
+**Svar:** 19`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder det att $y$ är en funktion av $x$?`,
+            choices: [
+                `Att $y$ alltid är större än $x$.`,
+                `Att $x$ och $y$ alltid är lika.`,
+                `Att varje värde på $x$ ger exakt ett värde på $y$.`,
+                `Att grafen är en rät linje.`,
+            ],
+            correct: 2,
+            solution: `En funktion är ett samband där varje $x$ ger exakt ett $y$. Grafen behöver inte vara rät.
+
+**Svar:** Att varje värde på $x$ ger exakt ett värde på $y$.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Emma har timlön. Lönen $y$ kr beror på antalet arbetade timmar $x$. Vilken variabel är oberoende?`,
+            choices: [
+                `Lönen $y$`,
+                `Timlönen`,
+                `Båda`,
+                `Antalet timmar $x$`,
+            ],
+            correct: 3,
+            solution: `Det är antalet timmar som bestämmer lönen, inte tvärtom. Den oberoende variabeln är den man väljer, alltså antalet timmar.
+
+**Svar:** Antalet timmar $x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En bok kostar 120 kr. Skriv en formel för kostnaden $y$ kr för $x$ böcker, och beräkna kostnaden för 6 böcker.`,
+            answer: { value: 720, unit: 'kr' },
+            solution: `Varje bok kostar 120 kr:
+
+$$ y = 120x $$
+
+Vi sätter in $x = 6$:
+
+$$ y = 120 \\cdot 6 = 720 $$
+
+**Svar:** $y = 120x$ och 720 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Grafen visar en funktion. Vilket värde har $y$ när $x = 3$?
+
+<svg viewBox="-22 -33 224 274" width="304" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till en rät linje som börjar i 1 på y-axeln och går genom punkten 3 och 7."><line x1="0.0" y1="0.0" x2="0.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="170.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="170.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="160.0" x2="170.0" y2="160.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="170.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="170.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="170.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="80.0" x2="170.0" y2="80.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="170.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="40.0" x2="170.0" y2="40.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="20.0" x2="170.0" y2="20.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="170.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="190.4" y2="200.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="198.4,200.0 188.4,195.5 188.4,204.5" fill="#1f2530"/><line x1="0.0" y1="200.0" x2="0.0" y2="-12.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.0 -4.5,-10.0 4.5,-10.0" fill="#1f2530"/><text x="198.4" y="234.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-18.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="34.0" y="216.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="68.0" y="216.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="102.0" y="216.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="136.0" y="216.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="170.0" y="216.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="-6.0" y="164.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="84.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="44.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">10</text><path d="M0.0 180.0 L153.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 7, unit: '' },
+            solution: `Vi går från $x = 3$ rakt upp till grafen och sedan vågrätt in till *y*-axeln. Där står 7.
+
+**Svar:** $y = 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Att hyra en cykel kostar 50 kr i grundavgift och 20 kr per timme. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet timmar. Vad kostar det att hyra cykeln i 7 timmar?`,
+            answer: { value: 190, unit: 'kr' },
+            solution: `50 betalas en gång, och 20 för varje enhet:
+
+$$ y = 50 + 20x $$
+
+Vi sätter in $x = 7$:
+
+$$ y = 50 + 20 \\cdot 7 = 50 + 140 = 190 $$
+
+**Svar:** $y = 50 + 20x$ och 190 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En utflykt till ett badhus kostar 600 kr för bussen och 40 kr i entré per barn. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet barn. Vad kostar utflykten om 24 barn följer med?`,
+                    answer: { value: 1560, unit: 'kr' },
+                    solution: `600 betalas en gång, och 40 för varje enhet:
+
+$$ y = 600 + 40x $$
+
+Vi sätter in $x = 24$:
+
+$$ y = 600 + 40 \\cdot 24 = 600 + 960 = 1\\,560 $$
+
+**Svar:** $y = 600 + 40x$ och 1 560 kr`,
+                },
+                bygg: {
+                    question: `Att hyra en byggställning kostar 1 500 kr för frakt och montering och 300 kr per dygn. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet dygn. Vad kostar det att hyra ställningen i 12 dygn?`,
+                    answer: { value: 5100, unit: 'kr' },
+                    solution: `1 500 betalas en gång, och 300 för varje enhet:
+
+$$ y = 1\\,500 + 300x $$
+
+Vi sätter in $x = 12$:
+
+$$ y = 1\\,500 + 300 \\cdot 12 = 1\\,500 + 3\\,600 = 5\\,100 $$
+
+**Svar:** $y = 1\\,500 + 300x$ och 5 100 kr`,
+                },
+                el: {
+                    question: `En elektriker tar 600 kr i framkörningsavgift och 600 kr per timme. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet timmar. Vad kostar ett jobb som tar 3,5 timmar?`,
+                    answer: { value: 2700, unit: 'kr' },
+                    solution: `600 betalas en gång, och 600 för varje enhet:
+
+$$ y = 600 + 600x $$
+
+Vi sätter in $x = 3{,}5$:
+
+$$ y = 600 + 600 \\cdot 3{,}5 = 600 + 2\\,100 = 2\\,700 $$
+
+**Svar:** $y = 600 + 600x$ och 2 700 kr`,
+                },
+                fordon: {
+                    question: `Att hyra ett släp kostar 200 kr plus 3 kr per kilometer. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet kilometer. Vad kostar det att köra 340 km med släpet?`,
+                    answer: { value: 1220, unit: 'kr' },
+                    solution: `200 betalas en gång, och 3 för varje enhet:
+
+$$ y = 200 + 3x $$
+
+Vi sätter in $x = 340$:
+
+$$ y = 200 + 3 \\cdot 340 = 200 + 1\\,020 = 1\\,220 $$
+
+**Svar:** $y = 200 + 3x$ och 1 220 kr`,
+                },
+                frisor: {
+                    question: `En färgning kostar 600 kr i grundpris och 3 kr per gram färg. Skriv en formel för priset i kronor, $y$, när $x$ är antalet gram färg. Vad kostar en färgning där det går åt 110 g färg?`,
+                    answer: { value: 930, unit: 'kr' },
+                    solution: `600 betalas en gång, och 3 för varje enhet:
+
+$$ y = 600 + 3x $$
+
+Vi sätter in $x = 110$:
+
+$$ y = 600 + 3 \\cdot 110 = 600 + 330 = 930 $$
+
+**Svar:** $y = 600 + 3x$ och 930 kr`,
+                },
+                handel: {
+                    question: `En webbutik tar 100 kr per paket i frakt och 10 kr per kilogram. Skriv en formel för fraktkostnaden i kronor, $y$, när $x$ är paketets vikt i kilogram. Vad kostar frakten för ett paket som väger 27 kg?`,
+                    answer: { value: 370, unit: 'kr' },
+                    solution: `100 betalas en gång, och 10 för varje enhet:
+
+$$ y = 100 + 10x $$
+
+Vi sätter in $x = 27$:
+
+$$ y = 100 + 10 \\cdot 27 = 100 + 270 = 370 $$
+
+**Svar:** $y = 100 + 10x$ och 370 kr`,
+                },
+                hotell: {
+                    question: `En konferens på ett hotell kostar 2 000 kr i lokalhyra och 300 kr per deltagare. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet deltagare. Vad kostar en konferens med 55 deltagare?`,
+                    answer: { value: 18500, unit: 'kr' },
+                    solution: `2 000 betalas en gång, och 300 för varje enhet:
+
+$$ y = 2\\,000 + 300x $$
+
+Vi sätter in $x = 55$:
+
+$$ y = 2\\,000 + 300 \\cdot 55 = 2\\,000 + 16\\,500 = 18\\,500 $$
+
+**Svar:** $y = 2\\,000 + 300x$ och 18 500 kr`,
+                },
+                industri: {
+                    question: `En order i en maskin har 30 minuters ställtid, och varje detalj tar 2 minuter. Skriv en formel för tiden i minuter, $y$, när $x$ är antalet detaljer. Hur lång tid tar en order på 150 detaljer?`,
+                    answer: { value: 330, unit: 'min' },
+                    solution: `30 betalas en gång, och 2 för varje enhet:
+
+$$ y = 30 + 2x $$
+
+Vi sätter in $x = 150$:
+
+$$ y = 30 + 2 \\cdot 150 = 30 + 300 = 330 $$
+
+**Svar:** $y = 30 + 2x$ och 330 min`,
+                },
+                natur: {
+                    question: `Att hyra en traktor med förare kostar 400 kr för framkörningen och 800 kr per timme. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet timmar. Vad kostar det att hyra traktorn i 6,5 timmar?`,
+                    answer: { value: 5600, unit: 'kr' },
+                    solution: `400 betalas en gång, och 800 för varje enhet:
+
+$$ y = 400 + 800x $$
+
+Vi sätter in $x = 6{,}5$:
+
+$$ y = 400 + 800 \\cdot 6{,}5 = 400 + 5\\,200 = 5\\,600 $$
+
+**Svar:** $y = 400 + 800x$ och 5 600 kr`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar 1 000 kr för leverans och 150 kr per gäst. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet gäster. Vad kostar catering till 65 gäster?`,
+                    answer: { value: 10750, unit: 'kr' },
+                    solution: `1 000 betalas en gång, och 150 för varje enhet:
+
+$$ y = 1\\,000 + 150x $$
+
+Vi sätter in $x = 65$:
+
+$$ y = 1\\,000 + 150 \\cdot 65 = 1\\,000 + 9\\,750 = 10\\,750 $$
+
+**Svar:** $y = 1\\,000 + 150x$ och 10 750 kr`,
+                },
+                vvs: {
+                    question: `En rörmokare tar 500 kr i framkörningsavgift och 750 kr per timme. Skriv en formel för kostnaden i kronor, $y$, när $x$ är antalet timmar. Vad kostar ett jobb som tar 2,5 timmar?`,
+                    answer: { value: 2375, unit: 'kr' },
+                    solution: `500 betalas en gång, och 750 för varje enhet:
+
+$$ y = 500 + 750x $$
+
+Vi sätter in $x = 2{,}5$:
+
+$$ y = 500 + 750 \\cdot 2{,}5 = 500 + 1\\,875 = 2\\,375 $$
+
+**Svar:** $y = 500 + 750x$ och 2 375 kr`,
+                },
+                vard: {
+                    question: `En patient har fått 250 ml vätska. Nu får hon dropp med 100 ml per timme. Skriv en formel för den vätska hon har fått i ml, $y$, när $x$ är antalet timmar från nu. Hur mycket vätska har hon fått efter 6 timmar från nu?`,
+                    answer: { value: 850, unit: 'ml' },
+                    solution: `250 betalas en gång, och 100 för varje enhet:
+
+$$ y = 250 + 100x $$
+
+Vi sätter in $x = 6$:
+
+$$ y = 250 + 100 \\cdot 6 = 250 + 600 = 850 $$
+
+**Svar:** $y = 250 + 100x$ och 850 ml`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett mobilabonnemang kostar 99 kr per månad och 0,50 kr per sms. Skriv en formel för månadskostnaden $y$ kr när man skickar $x$ sms, och beräkna kostnaden för 80 sms.`,
+            answer: { value: 139, unit: 'kr' },
+            solution: `99 kr betalas alltid, och varje sms kostar 0,50 kr:
+
+$$ y = 99 + 0{,}5x $$
+
+Vi sätter in $x = 80$:
+
+$$ y = 99 + 0{,}5 \\cdot 80 = 99 + 40 = 139 $$
+
+**Svar:** $y = 99 + 0{,}5x$ och 139 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken av tabellerna visar **inte** en funktion?`,
+            choices: [
+                `$x$: 1, 2, 3 och $y$: 5, 5, 5`,
+                `$x$: 1, 2, 3 och $y$: 2, 4, 6`,
+                `$x$: 1, 1, 2 och $y$: 3, 4, 5`,
+                `$x$: 0, 5, 10 och $y$: 10, 5, 0`,
+            ],
+            correct: 2,
+            solution: `I tabellen där $x = 1$ står två gånger ger samma $x$ två olika $y$, både 3 och 4. Då är det ingen funktion. I de andra tabellerna ger varje $x$ ett enda $y$.
+
+**Svar:** $x$: 1, 1, 2 och $y$: 3, 4, 5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Formeln $y = 240 - 15x$ beskriver hur många liter diesel $y$ det finns kvar i en tank efter $x$ dygn. Hur mycket finns kvar efter 6 dygn?`,
+            answer: { value: 150, unit: 'l' },
+            solution: `Vi sätter in $x = 6$:
+
+$$ y = 240 - 15 \\cdot 6 = 240 - 90 = 150 $$
+
+**Svar:** 150 liter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Formeln $y = 240 - 15x$ beskriver hur många liter diesel $y$ det finns kvar i en tank efter $x$ dygn. Efter hur många dygn är tanken tom?`,
+            answer: { value: 16, unit: 'dygn' },
+            solution: `Tanken är tom när $y = 0$:
+
+$$ 240 - 15x = 0 $$
+
+Vi adderar $15x$ i båda led:
+
+$$ 240 = 15x $$
+
+Vi dividerar båda led med 15:
+
+$$ \\dfrac{240}{15} = \\dfrac{15x}{15} $$
+
+$$ 16 = x $$
+
+**Svar:** Efter 16 dygn`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett hantverksföretag tar 450 kr per timme och 300 kr för resan. Vilken formel ger kostnaden $y$ kr för $x$ timmar?`,
+            choices: [
+                `$y = 450 + 300x$`,
+                `$y = 750x$`,
+                `$y = 300 + 450x$`,
+                `$y = 450x - 300$`,
+            ],
+            correct: 2,
+            solution: `Resan betalas en gång, och timpriset betalas för varje timme.
+
+**Svar:** $y = 300 + 450x$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Grafen visar en funktion. För vilket $x$ är $y = 5$?
+
+<svg viewBox="-16 -36 285 245" width="387" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till en rät linje som börjar i 2 på y-axeln och går genom punkten 6 och 5."><line x1="0.0" y1="0.0" x2="0.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30.0" y1="0.0" x2="30.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60.0" y1="0.0" x2="60.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90.0" y1="0.0" x2="90.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150.0" y1="0.0" x2="150.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180.0" y1="0.0" x2="180.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210.0" y1="0.0" x2="210.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240.0" y1="0.0" x2="240.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="240.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="240.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="240.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="240.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="240.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="240.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="240.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="240.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="258.0" y2="168.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="266.0,168.0 256.0,163.5 256.0,172.5" fill="#1f2530"/><line x1="0.0" y1="168.0" x2="0.0" y2="-14.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-22.4 -4.5,-12.4 4.5,-12.4" fill="#1f2530"/><text x="266.0" y="202.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-20.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="30.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="60.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="90.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="120.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="150.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="180.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="210.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="240.0" y="184.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="-6.0" y="148.0" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="100.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="76.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="52.0" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="28.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">7</text><path d="M0.0 120.0 L240.0 24.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 6, unit: '' },
+            solution: `Vi går från $y = 5$ på *y*-axeln vågrätt in till grafen och sedan rakt ned till *x*-axeln. Där står 6.
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Tabellen visar en funktion: $x$: 0, 1, 2, 3 och $y$: 8, 11, 14, 17. Vilken formel beskriver funktionen?`,
+            choices: [
+                `$y = 3 + 8x$`,
+                `$y = 8 + 3x$`,
+                `$y = 8x$`,
+                `$y = 11x$`,
+            ],
+            correct: 1,
+            solution: `När $x = 0$ är $y = 8$. För varje steg i $x$ ökar $y$ med 3. Kontroll: $8 + 3 \\cdot 3 = 17$.
+
+**Svar:** $y = 8 + 3x$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En funktion är en rät linje. Tabellen visar några värden: $x$: 2, 4, 6 och $y$: 9, 15, 21. Vad är $y$ när $x = 0$?`,
+            answer: { value: 3, unit: '' },
+            solution: `När $x$ ökar med 2 ökar $y$ med 6. Då ökar $y$ med 3 för varje steg i $x$. Från $x = 2$ till $x = 0$ minskar $x$ med 2, så $y$ minskar med 6:
+
+$$ 9 - 6 = 3 $$
+
+**Svar:** $y = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två företag hyr ut släpvagnar. Företag A tar $y = 100 + 20x$ kr och företag B tar $y = 40 + 30x$ kr, där $x$ är antalet timmar. Efter hur många timmar kostar de lika mycket?`,
+            answer: { value: 6, unit: 'timmar' },
+            solution: `Vi sätter uttrycken lika:
+
+$$ 40 + 30x = 100 + 20x $$
+
+Vi subtraherar $20x$ i båda led:
+
+$$ 40 + 10x = 100 $$
+
+Vi subtraherar 40 i båda led:
+
+$$ 10x = 60 $$
+
+Vi dividerar båda led med 10:
+
+$$ x = 6 $$
+
+**Svar:** Efter 6 timmar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Kan två olika värden på $x$ ge samma värde på $y$ i en funktion?`,
+            choices: [
+                `Ja, det går bra.`,
+                `Nej, då är det ingen funktion.`,
+                `Bara om $y = 0$.`,
+                `Bara om grafen är rät.`,
+            ],
+            correct: 0,
+            solution: `Kravet är bara att varje $x$ ger ett enda $y$. Olika $x$ får ge samma $y$, till exempel blir $y = x^2$ lika med 4 både när $x = 2$ och när $x = -2$.
+
+**Svar:** Ja, det går bra.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Arean av en kvadrat med sidan $x$ cm är $y = x^2$ cm². Är grafen till funktionen en rät linje?`,
+            choices: [
+                `Ja, arean ökar lika mycket för varje centimeter.`,
+                `Nej, arean ökar allt snabbare: $y$ blir 1, 4, 9, 16 när $x$ är 1, 2, 3, 4.`,
+                `Ja, eftersom den går genom origo.`,
+                `Nej, grafen sjunker.`,
+            ],
+            correct: 1,
+            solution: `Vi gör en tabell: $x = 1, 2, 3, 4$ ger $y = 1, 4, 9, 16$. Ökningen blir 3, 5 och 7, alltså allt större. En rät linje ökar lika mycket i varje steg.
+
+**Svar:** Nej, arean ökar allt snabbare: $y$ blir 1, 4, 9, 16 när $x$ är 1, 2, 3, 4.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Kostnaden för en klassfest är $y = 25x + 150$ kr, där $x$ är antalet personer. Hur många personer kan komma om budgeten är 900 kr?`,
+            answer: { value: 30, unit: 'personer' },
+            solution: `Kostnaden ska vara 900 kr:
+
+$$ 25x + 150 = 900 $$
+
+Vi subtraherar 150 i båda led:
+
+$$ 25x = 750 $$
+
+Vi dividerar båda led med 25:
+
+$$ x = 30 $$
+
+**Svar:** 30 personer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En funktion ges av tabellen $x$: 1, 2, 3, 4 och $y$: 3, 6, 12, 24. Vad är $y$ när $x = 5$, om mönstret fortsätter?`,
+            answer: { value: 48, unit: '' },
+            solution: `$y$ ökar inte med lika mycket varje gång. I stället fördubblas $y$ för varje steg: $3 \\cdot 2 = 6$, $6 \\cdot 2 = 12$ och $12 \\cdot 2 = 24$. Nästa värde är
+
+$$ 24 \\cdot 2 = 48 $$
+
+**Svar:** $y = 48$`,
+        },
+    ],
+    'ma1a-6.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 3x + 2$. Beräkna $f(4)$.`,
+            answer: { value: 14, unit: '' },
+            solution: `Vi sätter in 4 i stället för $x$:
+
+$$ f(4) = 3 \\cdot 4 + 2 = 12 + 2 = 14 $$
+
+**Svar:** $f(4) = 14$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 10 - 2x$. Beräkna $f(3)$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi sätter in 3 i stället för $x$:
+
+$$ f(3) = 10 - 2 \\cdot 3 = 10 - 6 = 4 $$
+
+**Svar:** $f(3) = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$g(x) = x^2 + 1$. Beräkna $g(3)$.`,
+            answer: { value: 10, unit: '' },
+            solution: `Vi sätter in 3 i stället för $x$:
+
+$$ g(3) = 3^2 + 1 = 9 + 1 = 10 $$
+
+**Svar:** $g(3) = 10$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Grafen visar funktionen $f$. Bestäm $f(3)$.
+
+<svg viewBox="-16 -33 218 254" width="296" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till funktionen f, en rät linje som skär x-axeln vid x lika med 0,5 och går genom punkten 3 och 5."><line x1="0.0" y1="0.0" x2="0.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="170.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="160.0" x2="170.0" y2="160.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="170.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="170.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="170.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="80.0" x2="170.0" y2="80.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="170.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="40.0" x2="170.0" y2="40.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="20.0" x2="170.0" y2="20.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="170.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="190.4" y2="180.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="198.4,180.0 188.4,175.5 188.4,184.5" fill="#1f2530"/><line x1="0.0" y1="180.0" x2="0.0" y2="-12.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.0 -4.5,-10.0 4.5,-10.0" fill="#1f2530"/><text x="198.4" y="214.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-18.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="34.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="68.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="102.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="136.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="170.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="-6.0" y="164.0" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="144.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="84.0" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="64.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="44.0" font-size="12" text-anchor="end" fill="#1f2530">7</text><text x="-6.0" y="24.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">9</text><path d="M17.0 180.0 L170.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 5, unit: '' },
+            solution: `$f(3)$ är grafens höjd vid $x = 3$. Vi går från $x = 3$ rakt upp till grafen och sedan vågrätt in till *y*-axeln. Där står 5.
+
+**Svar:** $f(3) = 5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Grafen visar funktionen $f$. Lös ekvationen $f(x) = 3$.
+
+<svg viewBox="-16 -33 218 254" width="296" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till funktionen f, en rät linje som skär x-axeln vid x lika med 0,5 och går genom punkten 3 och 5."><line x1="0.0" y1="0.0" x2="0.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="170.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="160.0" x2="170.0" y2="160.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="170.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="170.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="170.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="80.0" x2="170.0" y2="80.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="170.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="40.0" x2="170.0" y2="40.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="20.0" x2="170.0" y2="20.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="170.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="190.4" y2="180.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="198.4,180.0 188.4,175.5 188.4,184.5" fill="#1f2530"/><line x1="0.0" y1="180.0" x2="0.0" y2="-12.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.0 -4.5,-10.0 4.5,-10.0" fill="#1f2530"/><text x="198.4" y="214.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-18.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="34.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="68.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="102.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="136.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="170.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="-6.0" y="164.0" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="144.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="84.0" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="64.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="44.0" font-size="12" text-anchor="end" fill="#1f2530">7</text><text x="-6.0" y="24.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">9</text><path d="M17.0 180.0 L170.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 2, unit: '' },
+            solution: `Vi går från 3 på *y*-axeln vågrätt in till grafen och sedan rakt ned till *x*-axeln. Där står 2.
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder $f(5) = 20$?`,
+            choices: [
+                `Att $x = 20$ ger $y = 5$.`,
+                `Att $f$ gånger 5 är 20.`,
+                `Att funktionsvärdet är 20 när $x = 5$.`,
+                `Att $x$ är 25.`,
+            ],
+            correct: 2,
+            solution: `Talet inom parentesen är $x$, och $f(5)$ är funktionens värde där.
+
+**Svar:** Att funktionsvärdet är 20 när $x = 5$.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 5x$. Lös ekvationen $f(x) = 35$.`,
+            answer: { value: 7, unit: '' },
+            solution: `$f(x) = 35$ betyder att
+
+$$ 5x = 35 $$
+
+Vi dividerar båda led med 5:
+
+$$ x = 7 $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett badhus har öppet från klockan 8 till klockan 24. Funktionen $B(t)$ beskriver hur många besökare som kommer till badhuset per timme, $t$ timmar efter att det öppnade. Grafen visar funktionen. Bestäm $B(10)$.
+
+<svg viewBox="-29 -31 435 372" width="590" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till B av t. Kurvan börjar i 0, stiger till sitt största värde 160 vid t lika med 8 och sjunker sedan till 0 vid t lika med 16."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">B</tspan>(<tspan font-style="italic">t</tspan>)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">14</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">16</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">80</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">100</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">120</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">140</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">160</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 150, unit: '' },
+            solution: `Vi går från $t = 10$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 150.
+
+**Svar:** $B(10) = 150$`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidsgården har öppet från klockan 15 till klockan 23. Funktionen $G(t)$ beskriver hur många ungdomar som är på gården $t$ timmar efter att den öppnade. Grafen visar funktionen. Bestäm $G(5)$.
+
+<svg viewBox="-22 -31 428 372" width="581" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till G av t. Kurvan börjar i 0, stiger till sitt största värde 32 vid t lika med 4 och sjunker sedan till 0 vid t lika med 8."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">G</tspan>(<tspan font-style="italic">t</tspan>)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">16</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">24</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">28</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">32</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 30, unit: '' },
+                    solution: `Vi går från $t = 5$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 30.
+
+**Svar:** $G(5) = 30$`,
+                },
+                bygg: {
+                    question: `Funktionen $A(v)$ beskriver hur många byggarbetare som arbetar på ett bygge $v$ veckor efter byggstarten. Bygget tar 24 veckor. Grafen visar funktionen. Bestäm $A(15)$.
+
+<svg viewBox="-22 -31 428 372" width="581" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till A av v. Kurvan börjar i 0, stiger till sitt största värde 48 vid v lika med 12 och sjunker sedan till 0 vid v lika med 24."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">v</tspan> (veckor)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">A</tspan>(<tspan font-style="italic">v</tspan>)</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">18</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">24</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">18</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">24</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">36</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">42</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">48</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 45, unit: '' },
+                    solution: `Vi går från $v = 15$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 45.
+
+**Svar:** $A(15) = 45$`,
+                },
+                el: {
+                    question: `Funktionen $P(t)$ beskriver effekten i kW från solcellerna på ett hus en solig sommardag, $t$ timmar efter klockan 4. Grafen visar funktionen. Bestäm $P(10)$.
+
+<svg viewBox="-16 -31 422 372" width="573" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till P av t. Kurvan börjar i 0, stiger till sitt största värde 8 vid t lika med 8 och sjunker sedan till 0 vid t lika med 16."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">t</tspan>) (kW)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">14</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">16</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">7</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">8</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 7.5, unit: 'kW' },
+                    solution: `Vi går från $t = 10$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 7,5.
+
+**Svar:** $P(10) = 7{,}5$`,
+                },
+                fordon: {
+                    question: `När vintern närmar sig vill många byta till vinterdäck. Funktionen $D(v)$ beskriver hur många däckbyten en verkstad gör per dag $v$ veckor efter den 1 oktober. Grafen visar funktionen. Bestäm $D(5)$.
+
+<svg viewBox="-22 -31 428 372" width="581" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till D av v. Kurvan börjar i 0, stiger till sitt största värde 80 vid v lika med 4 och sjunker sedan till 0 vid v lika med 8."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">v</tspan> (veckor)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">D</tspan>(<tspan font-style="italic">v</tspan>)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">50</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">70</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">80</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 75, unit: '' },
+                    solution: `Vi går från $v = 5$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 75.
+
+**Svar:** $D(5) = 75$`,
+                },
+                frisor: {
+                    question: `En stor salong med åtta frisörer har öppet från klockan 9 till klockan 17 en lördag. Funktionen $K(t)$ beskriver hur många kunder som kommer per timme, $t$ timmar efter att salongen öppnade. Grafen visar funktionen. Bestäm $K(5)$.
+
+<svg viewBox="-22 -31 428 372" width="581" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till K av t. Kurvan börjar i 0, stiger till sitt största värde 16 vid t lika med 4 och sjunker sedan till 0 vid t lika med 8."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">K</tspan>(<tspan font-style="italic">t</tspan>)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">14</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">16</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 15, unit: '' },
+                    solution: `Vi går från $t = 5$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 15.
+
+**Svar:** $K(5) = 15$`,
+                },
+                handel: {
+                    question: `Funktionen $G(v)$ beskriver hur många glassar en butik säljer per vecka under sommarsäsongen, $v$ veckor efter att säsongen började. Grafen visar funktionen. Bestäm $G(10)$.
+
+<svg viewBox="-29 -31 435 372" width="590" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till G av v. Kurvan börjar i 0, stiger till sitt största värde 400 vid v lika med 8 och sjunker sedan till 0 vid v lika med 16."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">v</tspan> (veckor)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">G</tspan>(<tspan font-style="italic">v</tspan>)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">14</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">16</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">50</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">100</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">150</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">200</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">250</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">300</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">350</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">400</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 375, unit: '' },
+                    solution: `Vi går från $v = 10$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 375.
+
+**Svar:** $G(10) = 375$`,
+                },
+                hotell: {
+                    question: `Funktionen $C(v)$ beskriver hur många gäster som övernattar på en camping per natt, $v$ veckor efter att säsongen började. Grafen visar funktionen. Bestäm $C(10)$.
+
+<svg viewBox="-29 -31 435 372" width="590" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till C av v. Kurvan börjar i 0, stiger till sitt största värde 240 vid v lika med 8 och sjunker sedan till 0 vid v lika med 16."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">v</tspan> (veckor)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">C</tspan>(<tspan font-style="italic">v</tspan>)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">14</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">16</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">90</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">120</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">150</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">180</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">210</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">240</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 225, unit: '' },
+                    solution: `Vi går från $v = 10$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 225.
+
+**Svar:** $C(10) = 225$`,
+                },
+                industri: {
+                    question: `Funktionen $\\eta(q)$ beskriver verkningsgraden i procent för en pump när flödet är $q$ liter per sekund. Grafen visar funktionen. Bestäm $\\eta(10)$.
+
+<svg viewBox="-22 -31 428 372" width="581" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till eta av q. Kurvan börjar i 0, stiger till sitt största värde 80 vid q lika med 8 och sjunker sedan till 0 vid q lika med 16."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">q</tspan> (l/s)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">η</tspan>(<tspan font-style="italic">q</tspan>) (%)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">14</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">16</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">50</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">70</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">80</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 75, unit: '%' },
+                    solution: `Vi går från $q = 10$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 75.
+
+**Svar:** $\\eta(10) = 75$`,
+                },
+                natur: {
+                    question: `Gräset på en betesmark växer olika fort under säsongen. Funktionen $T(v)$ beskriver tillväxten i kilogram torrsubstans per hektar och dag, $v$ veckor efter den 1 april. Grafen visar funktionen. Bestäm $T(15)$.
+
+<svg viewBox="-22 -31 428 372" width="581" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till T av v. Kurvan börjar i 0, stiger till sitt största värde 80 vid v lika med 12 och sjunker sedan till 0 vid v lika med 24."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">v</tspan> (veckor)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">T</tspan>(<tspan font-style="italic">v</tspan>) (kg)</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">12</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">18</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">24</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">50</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">70</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">80</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 75, unit: 'kg' },
+                    solution: `Vi går från $v = 15$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 75.
+
+**Svar:** $T(15) = 75$`,
+                },
+                restaurang: {
+                    question: `En lunchrestaurang har öppet från klockan 10 till klockan 14. Funktionen $G(t)$ beskriver hur många gäster som kommer per timme, $t$ timmar efter klockan 10. Grafen visar funktionen. Bestäm $G(2{,}5)$.
+
+<svg viewBox="-22 -31 428 372" width="581" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till G av t. Kurvan börjar i 0, stiger till sitt största värde 80 vid t lika med 2 och sjunker sedan till 0 vid t lika med 4."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">G</tspan>(<tspan font-style="italic">t</tspan>)</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">10</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">20</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">30</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">40</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">50</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">60</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">70</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">80</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 75, unit: '' },
+                    solution: `Vi går från $t = 2{,}5$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 75.
+
+**Svar:** $G(2{,}5) = 75$`,
+                },
+                vvs: {
+                    question: `Funktionen $V(t)$ beskriver hur många liter varmvatten som används per timme i ett flerbostadshus en morgon, $t$ timmar efter klockan 4. Grafen visar funktionen. Bestäm $V(5)$.
+
+<svg viewBox="-29 -31 435 372" width="590" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till V av t. Kurvan börjar i 0, stiger till sitt största värde 800 vid t lika med 4 och sjunker sedan till 0 vid t lika med 8."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">V</tspan>(<tspan font-style="italic">t</tspan>) (l)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">100</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">200</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">300</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">400</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">500</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">600</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">700</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">800</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 750, unit: 'l' },
+                    solution: `Vi går från $t = 5$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 750.
+
+**Svar:** $V(5) = 750$`,
+                },
+                vard: {
+                    question: `En patient tar en dos av ett läkemedel. Funktionen $C(t)$ beskriver halten av läkemedlet i blodet i mg/l, $t$ timmar efter dosen. Grafen visar funktionen. Bestäm $C(5)$.
+
+<svg viewBox="-16 -31 422 372" width="573" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till C av t. Kurvan börjar i 0, stiger till sitt största värde 8 vid t lika med 4 och sjunker sedan till 0 vid t lika med 8."><line x1="0.0" y1="0.0" x2="0.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23.8" y1="0.0" x2="23.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="47.5" y1="0.0" x2="47.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="71.3" y1="0.0" x2="71.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="95.0" y1="0.0" x2="95.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="118.8" y1="0.0" x2="118.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="142.5" y1="0.0" x2="142.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="166.3" y1="0.0" x2="166.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="190.0" y1="0.0" x2="190.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="213.8" y1="0.0" x2="213.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="237.5" y1="0.0" x2="237.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="261.3" y1="0.0" x2="261.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="285.0" y1="0.0" x2="285.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="308.8" y1="0.0" x2="308.8" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="332.5" y1="0.0" x2="332.5" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="356.3" y1="0.0" x2="356.3" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="380.0" y1="0.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="380.0" y2="300.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="283.3" x2="380.0" y2="283.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="266.7" x2="380.0" y2="266.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="250.0" x2="380.0" y2="250.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="233.3" x2="380.0" y2="233.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.7" x2="380.0" y2="216.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="200.0" x2="380.0" y2="200.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="183.3" x2="380.0" y2="183.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="166.7" x2="380.0" y2="166.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="150.0" x2="380.0" y2="150.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="133.3" x2="380.0" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="116.7" x2="380.0" y2="116.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="380.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="83.3" x2="380.0" y2="83.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.7" x2="380.0" y2="66.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="50.0" x2="380.0" y2="50.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="33.3" x2="380.0" y2="33.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="16.7" x2="380.0" y2="16.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="300.0" x2="394.3" y2="300.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="402.3,300.0 392.3,295.5 392.3,304.5" fill="#1f2530"/><line x1="0.0" y1="300.0" x2="0.0" y2="-10.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.0 -4.5,-8.0 4.5,-8.0" fill="#1f2530"/><text x="402.3" y="334.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">t</tspan> (h)</text><text x="9.0" y="-16.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">C</tspan>(<tspan font-style="italic">t</tspan>) (mg/l)</text><text x="47.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="95.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="142.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="190.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="237.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="285.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="332.5" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="380.0" y="316.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="-6.0" y="270.7" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="237.3" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="204.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="170.7" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="137.3" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="70.7" font-size="12" text-anchor="end" fill="#1f2530">7</text><text x="-6.0" y="37.3" font-size="12" text-anchor="end" fill="#1f2530">8</text><path d="M0.0 300.0 L3.0 291.7 L6.0 283.5 L9.0 275.4 L12.0 267.5 L15.0 259.7 L18.0 252.0 L20.9 244.4 L23.9 237.0 L26.9 229.8 L29.9 222.6 L32.9 215.6 L35.9 208.7 L38.9 202.0 L41.9 195.4 L44.9 188.9 L47.9 182.5 L50.9 176.3 L53.9 170.2 L56.9 164.3 L59.8 158.5 L62.8 152.8 L65.8 147.2 L68.8 141.8 L71.8 136.5 L74.8 131.4 L77.8 126.3 L80.8 121.4 L83.8 116.7 L86.8 112.0 L89.8 107.6 L92.8 103.2 L95.7 99.0 L98.7 94.9 L101.7 90.9 L104.7 87.1 L107.7 83.3 L110.7 79.8 L113.7 76.3 L116.7 73.0 L119.7 69.9 L122.7 66.8 L125.7 63.9 L128.7 61.1 L131.7 58.5 L134.6 56.0 L137.6 53.6 L140.6 51.3 L143.6 49.2 L146.6 47.2 L149.6 45.4 L152.6 43.7 L155.6 42.1 L158.6 40.6 L161.6 39.3 L164.6 38.1 L167.6 37.1 L170.6 36.1 L173.5 35.3 L176.5 34.7 L179.5 34.1 L182.5 33.7 L185.5 33.5 L188.5 33.3 L191.5 33.3 L194.5 33.5 L197.5 33.7 L200.5 34.1 L203.5 34.7 L206.5 35.3 L209.4 36.1 L212.4 37.1 L215.4 38.1 L218.4 39.3 L221.4 40.6 L224.4 42.1 L227.4 43.7 L230.4 45.4 L233.4 47.2 L236.4 49.2 L239.4 51.3 L242.4 53.6 L245.4 56.0 L248.3 58.5 L251.3 61.1 L254.3 63.9 L257.3 66.8 L260.3 69.9 L263.3 73.0 L266.3 76.3 L269.3 79.8 L272.3 83.3 L275.3 87.1 L278.3 90.9 L281.3 94.9 L284.3 99.0 L287.2 103.2 L290.2 107.6 L293.2 112.0 L296.2 116.7 L299.2 121.4 L302.2 126.3 L305.2 131.4 L308.2 136.5 L311.2 141.8 L314.2 147.2 L317.2 152.8 L320.2 158.5 L323.1 164.3 L326.1 170.2 L329.1 176.3 L332.1 182.5 L335.1 188.9 L338.1 195.4 L341.1 202.0 L344.1 208.7 L347.1 215.6 L350.1 222.6 L353.1 229.8 L356.1 237.0 L359.1 244.4 L362.0 252.0 L365.0 259.7 L368.0 267.5 L371.0 275.4 L374.0 283.5 L377.0 291.7 L380.0 300.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+                    answer: { value: 7.5, unit: 'mg/l' },
+                    solution: `Vi går från $t = 5$ rakt upp till grafen och sedan vågrätt in till den lodräta axeln. Där står 7,5.
+
+**Svar:** $C(5) = 7{,}5$`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 2x - 7$. Beräkna $f(-3)$.`,
+            answer: { value: -13, unit: '' },
+            solution: `Vi sätter in $-3$ i stället för $x$:
+
+$$ f(-3) = 2 \\cdot (-3) - 7 = -6 - 7 = -13 $$
+
+**Svar:** $f(-3) = -13$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 4x + 6$. Lös ekvationen $f(x) = 30$.`,
+            answer: { value: 6, unit: '' },
+            solution: `$f(x) = 30$ betyder att
+
+$$ 4x + 6 = 30 $$
+
+Vi subtraherar 6 i båda led:
+
+$$ 4x = 24 $$
+
+Vi dividerar båda led med 4:
+
+$$ x = 6 $$
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Grafen visar funktionen $f$. Lös ekvationen $f(x) = 6$.
+
+<svg viewBox="-16 -33 303 254" width="411" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till funktionen f. Kurvan är 0 vid x lika med 0, störst, 8, vid x lika med 4 och 0 igen vid x lika med 8."><line x1="0.0" y1="0.0" x2="0.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="32.0" y1="0.0" x2="32.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="64.0" y1="0.0" x2="64.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96.0" y1="0.0" x2="96.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="128.0" y1="0.0" x2="128.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160.0" y1="0.0" x2="160.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192.0" y1="0.0" x2="192.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="224.0" y1="0.0" x2="224.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="256.0" y1="0.0" x2="256.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="256.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="160.0" x2="256.0" y2="160.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="256.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="256.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="100.0" x2="256.0" y2="100.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="80.0" x2="256.0" y2="80.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="256.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="40.0" x2="256.0" y2="40.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="20.0" x2="256.0" y2="20.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="256.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="275.2" y2="180.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="283.2,180.0 273.2,175.5 273.2,184.5" fill="#1f2530"/><line x1="0.0" y1="180.0" x2="0.0" y2="-12.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-20.0 -4.5,-10.0 4.5,-10.0" fill="#1f2530"/><text x="283.2" y="214.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-18.0" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="32.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="64.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="96.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="128.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="160.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="192.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="224.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">7</text><text x="256.0" y="196.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="-6.0" y="164.0" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="144.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="124.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="104.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="84.0" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="64.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="44.0" font-size="12" text-anchor="end" fill="#1f2530">7</text><text x="-6.0" y="24.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">9</text><path d="M0.0 180.0 L3.0 172.6 L6.0 165.5 L8.9 158.5 L11.9 151.6 L14.9 145.0 L17.9 138.5 L20.8 132.1 L23.8 126.0 L26.8 120.0 L29.8 114.2 L32.7 108.6 L35.7 103.2 L38.7 97.9 L41.7 92.8 L44.7 87.8 L47.6 83.1 L50.6 78.5 L53.6 74.1 L56.6 69.8 L59.5 65.8 L62.5 61.9 L65.5 58.2 L68.5 54.6 L71.4 51.2 L74.4 48.0 L77.4 45.0 L80.4 42.2 L83.3 39.5 L86.3 37.0 L89.3 34.6 L92.3 32.5 L95.3 30.5 L98.2 28.7 L101.2 27.0 L104.2 25.5 L107.2 24.2 L110.1 23.1 L113.1 22.2 L116.1 21.4 L119.1 20.8 L122.0 20.3 L125.0 20.1 L128.0 20.0 L131.0 20.1 L134.0 20.3 L136.9 20.8 L139.9 21.4 L142.9 22.2 L145.9 23.1 L148.8 24.2 L151.8 25.5 L154.8 27.0 L157.8 28.7 L160.7 30.5 L163.7 32.5 L166.7 34.6 L169.7 37.0 L172.7 39.5 L175.6 42.2 L178.6 45.0 L181.6 48.0 L184.6 51.2 L187.5 54.6 L190.5 58.2 L193.5 61.9 L196.5 65.8 L199.4 69.8 L202.4 74.1 L205.4 78.5 L208.4 83.1 L211.3 87.8 L214.3 92.8 L217.3 97.9 L220.3 103.2 L223.3 108.6 L226.2 114.2 L229.2 120.0 L232.2 126.0 L235.2 132.1 L238.1 138.5 L241.1 145.0 L244.1 151.6 L247.1 158.5 L250.0 165.5 L253.0 172.6 L256.0 180.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            choices: [
+                `$x = 6$`,
+                `$x = 2$ eller $x = 6$`,
+                `$x = 4$`,
+                `$x = 3$ eller $x = 5$`,
+            ],
+            correct: 1,
+            solution: `Vi går från 6 på *y*-axeln vågrätt in mot grafen. Linjen träffar grafen på två ställen, vid $x = 2$ och vid $x = 6$.
+
+**Svar:** $x = 2$ eller $x = 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En taxiresa kostar $K(x) = 50 + 12x$ kronor, där $x$ är antalet kilometer. Beräkna $K(15)$.`,
+            answer: { value: 230, unit: 'kr' },
+            solution: `Vi sätter in 15 i stället för $x$:
+
+$$ K(15) = 50 + 12 \\cdot 15 = 50 + 180 = 230 $$
+
+**Svar:** $K(15) = 230$. En resa på 15 km kostar 230 kr.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En taxiresa kostar $K(x) = 50 + 12x$ kronor, där $x$ är antalet kilometer. Lös ekvationen $K(x) = 290$ och förklara vad lösningen betyder.`,
+            answer: { value: 20, unit: 'km' },
+            solution: `$K(x) = 290$ betyder att
+
+$$ 50 + 12x = 290 $$
+
+Vi subtraherar 50 i båda led:
+
+$$ 12x = 240 $$
+
+Vi dividerar båda led med 12:
+
+$$ x = 20 $$
+
+**Svar:** $x = 20$. För 290 kr kan man åka 20 km.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `$f(x) = x^2 - 4$. Vilka värden på $x$ ger $f(x) = 0$?`,
+            choices: [
+                `Bara $x = 2$`,
+                `$x = 4$`,
+                `$x = 2$ eller $x = -2$`,
+                `$x = 0$`,
+            ],
+            correct: 2,
+            solution: `Vi prövar: $f(2) = 4 - 4 = 0$ och $f(-2) = 4 - 4 = 0$, eftersom $(-2)^2 = 4$.
+
+**Svar:** $x = 2$ eller $x = -2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 3x - 5$ och $g(x) = x + 7$. För vilket $x$ är $f(x) = g(x)$?`,
+            answer: { value: 6, unit: '' },
+            solution: `Vi sätter uttrycken lika:
+
+$$ 3x - 5 = x + 7 $$
+
+Vi subtraherar $x$ i båda led:
+
+$$ 2x - 5 = 7 $$
+
+Vi adderar 5 i båda led:
+
+$$ 2x = 12 $$
+
+Vi dividerar båda led med 2:
+
+$$ x = 6 $$
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 2x + a$, där $a$ är ett tal. Man vet att $f(3) = 11$. Bestäm $a$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi sätter in 3 i stället för $x$:
+
+$$ f(3) = 2 \\cdot 3 + a = 6 + a $$
+
+Det ska vara 11:
+
+$$ 6 + a = 11 $$
+
+Vi subtraherar 6 i båda led:
+
+$$ a = 5 $$
+
+**Svar:** $a = 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Temperaturen i en ugn är $T(t) = 20 + 15t$ °C, där $t$ är tiden i minuter efter att ugnen slogs på. Hur lång tid tar det innan ugnen har 200 °C?`,
+            answer: { value: 12, unit: 'min' },
+            solution: `Vi löser ekvationen $T(t) = 200$:
+
+$$ 20 + 15t = 200 $$
+
+Vi subtraherar 20 i båda led:
+
+$$ 15t = 180 $$
+
+Vi dividerar båda led med 15:
+
+$$ t = 12 $$
+
+**Svar:** 12 minuter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 100 - 4x$. Beräkna $f(10) - f(5)$.`,
+            answer: { value: -20, unit: '' },
+            solution: `Vi beräknar funktionsvärdena ett i taget:
+
+$$ f(10) = 100 - 4 \\cdot 10 = 60 $$
+
+$$ f(5) = 100 - 4 \\cdot 5 = 80 $$
+
+Skillnaden:
+
+$$ f(10) - f(5) = 60 - 80 = -20 $$
+
+**Svar:** $-20$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Grafen visar funktionen $f$. Lös ekvationen $f(x) = 0$.
+
+<svg viewBox="-16 -35 218 230" width="296" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till funktionen f, en rät linje från 6 på y-axeln ned till x-axeln."><line x1="0.0" y1="0.0" x2="0.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="170.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="132.0" x2="170.0" y2="132.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="110.0" x2="170.0" y2="110.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="88.0" x2="170.0" y2="88.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.0" x2="170.0" y2="66.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="44.0" x2="170.0" y2="44.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="22.0" x2="170.0" y2="22.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="170.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="190.4" y2="154.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="198.4,154.0 188.4,149.5 188.4,158.5" fill="#1f2530"/><line x1="0.0" y1="154.0" x2="0.0" y2="-13.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-21.2 -4.5,-11.2 4.5,-11.2" fill="#1f2530"/><text x="198.4" y="188.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-19.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="34.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="68.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="102.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="136.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="170.0" y="170.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="-6.0" y="136.0" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="114.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="92.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="70.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="48.0" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="26.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">7</text><path d="M0.0 22.0 L136.0 154.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 4, unit: '' },
+            solution: `$f(x) = 0$ betyder att grafen har höjden 0, alltså där den skär *x*-axeln. Det sker vid $x = 4$.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `$f(x) = x^2$. Lös ekvationen $f(x) = 49$.`,
+            choices: [
+                `$x = 7$`,
+                `$x = 7$ eller $x = -7$`,
+                `$x = 24{,}5$`,
+                `$x = 49$`,
+            ],
+            correct: 1,
+            solution: `Både $7^2 = 49$ och $(-7)^2 = 49$.
+
+**Svar:** $x = 7$ eller $x = -7$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `$f(x) = 3x + 1$. Beräkna $f(f(1))$.`,
+            answer: { value: 13, unit: '' },
+            solution: `Först beräknar vi det innersta, $f(1)$:
+
+$$ f(1) = 3 \\cdot 1 + 1 = 4 $$
+
+Sedan sätter vi in 4 i $f$:
+
+$$ f(4) = 3 \\cdot 4 + 1 = 13 $$
+
+**Svar:** $f(f(1)) = 13$`,
+        },
+    ],
+    'ma1a-6.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken formel visar att $y$ är proportionell mot $x$?`,
+            choices: [
+                `$y = 4x + 1$`,
+                `$y = x + 4$`,
+                `$y = 4x$`,
+                `$y = 4$`,
+            ],
+            correct: 2,
+            solution: `En proportionalitet har formen $y = k \\cdot x$, utan något tal som läggs till.
+
+**Svar:** $y = 4x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$y = 6x$. Beräkna $y$ när $x = 7$.`,
+            answer: { value: 42, unit: '' },
+            solution: `Vi sätter in $x = 7$:
+
+$$ y = 6 \\cdot 7 = 42 $$
+
+**Svar:** $y = 42$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$y$ är proportionell mot $x$, och $y = 20$ när $x = 5$. Bestäm proportionalitetskonstanten $k$.`,
+            answer: { value: 4, unit: '' },
+            solution: `$k$ är kvoten $\\dfrac{y}{x}$:
+
+$$ k = \\dfrac{20}{5} = 4 $$
+
+**Svar:** $k = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `3 kg äpplen kostar 75 kr. Priset är proportionellt mot vikten. Vad kostar 1 kg?`,
+            answer: { value: 25, unit: 'kr' },
+            solution: `Priset per kilogram är kvoten:
+
+$$ \\dfrac{75}{3} = 25 $$
+
+**Svar:** 1 kg kostar 25 kr.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur ser grafen till en proportionalitet ut?`,
+            choices: [
+                `En rät linje genom origo`,
+                `En rät linje som inte går genom origo`,
+                `En kurva som böjer uppåt`,
+                `En vågrät linje`,
+            ],
+            correct: 0,
+            solution: `$y = kx$ ger $y = 0$ när $x = 0$, och $y$ ökar lika mycket för varje steg i $x$.
+
+**Svar:** En rät linje genom origo`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en tabell är $y$ proportionell mot $x$: $x$: 2, 4, 6 och $y$: 10, 20, 30. Vad är $y$ när $x = 9$?`,
+            answer: { value: 45, unit: '' },
+            solution: `Kvoten är $\\dfrac{10}{2} = 5$, så $y = 5x$. Vi sätter in $x = 9$:
+
+$$ y = 5 \\cdot 9 = 45 $$
+
+**Svar:** $y = 45$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Grafen visar en proportionalitet. Bestäm $k$.
+
+<svg viewBox="-22 -30 224 281" width="304" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till en proportionalitet, en rät linje genom origo och punkten 2 och 6."><line x1="0.0" y1="0.0" x2="0.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="210.0" x2="170.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="196.0" x2="170.0" y2="196.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="182.0" x2="170.0" y2="182.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="170.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="170.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="170.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="126.0" x2="170.0" y2="126.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="112.0" x2="170.0" y2="112.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="98.0" x2="170.0" y2="98.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="84.0" x2="170.0" y2="84.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="70.0" x2="170.0" y2="70.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="56.0" x2="170.0" y2="56.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="42.0" x2="170.0" y2="42.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="28.0" x2="170.0" y2="28.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="14.0" x2="170.0" y2="14.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="170.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="210.0" x2="190.4" y2="210.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="198.4,210.0 188.4,205.5 188.4,214.5" fill="#1f2530"/><line x1="0.0" y1="210.0" x2="0.0" y2="-8.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-16.4 -4.5,-6.4 4.5,-6.4" fill="#1f2530"/><text x="198.4" y="244.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-14.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="34.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="68.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="102.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="136.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="170.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="-6.0" y="172.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="130.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="88.0" font-size="12" text-anchor="end" fill="#1f2530">9</text><text x="-6.0" y="46.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">15</text><path d="M0.0 210.0 L170.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 3, unit: '' },
+            solution: `Linjen går genom punkten $(2, 6)$. Proportionalitetskonstanten är kvoten:
+
+$$ k = \\dfrac{6}{2} = 3 $$
+
+**Svar:** $k = 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `250 g lösgodis kostar 37,50 kr. Priset $y$ kr är proportionellt mot vikten $x$ g. Hur mycket godis får man för 45 kr?`,
+            answer: { value: 300, unit: 'g' },
+            solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{37{,}5}{250} = 0{,}15 $$
+
+Formeln är $y = 0{,}15x$. Nu är $y = 45$ känt och $x$ söks:
+
+$$ 0{,}15x = 45 $$
+
+Vi dividerar båda led med 0,15:
+
+$$ x = \\dfrac{45}{0{,}15} = 300 $$
+
+**Svar:** Man får 300 g.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritids ska åka till ett äventyrsbad. Entrén för 8 barn kostar 360 kr. Kostnaden $y$ kr är proportionell mot antalet barn $x$. Hur många barn kan komma in för 675 kr?`,
+                    answer: { value: 15, unit: 'barn' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{360}{8} = 45 $$
+
+Formeln är $y = 45x$. Nu är $y = 675$ känt och $x$ söks:
+
+$$ 45x = 675 $$
+
+Vi dividerar båda led med 45:
+
+$$ x = \\dfrac{675}{45} = 15 $$
+
+**Svar:** 15 barn kan komma in.`,
+                },
+                bygg: {
+                    question: `När en plattsättare sätter kakel på 12 m² går det åt 18 kg fix. Mängden fix $y$ kg är proportionell mot ytan $x$ m². Hur stor yta räcker 27 kg fix till?`,
+                    answer: { value: 18, unit: 'm²' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{18}{12} = 1{,}5 $$
+
+Formeln är $y = 1{,}5x$. Nu är $y = 27$ känt och $x$ söks:
+
+$$ 1{,}5x = 27 $$
+
+Vi dividerar båda led med 1,5:
+
+$$ x = \\dfrac{27}{1{,}5} = 18 $$
+
+**Svar:** Fixet räcker till 18 m².`,
+                },
+                el: {
+                    question: `En byggfläkt för uppvärmning använder 6 kWh på 3 timmar. Energin $y$ kWh är proportionell mot tiden $x$ timmar. Hur länge kan fläkten gå på 9 kWh?`,
+                    answer: { value: 4.5, unit: 'h' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{6}{3} = 2 $$
+
+Formeln är $y = 2x$. Nu är $y = 9$ känt och $x$ söks:
+
+$$ 2x = 9 $$
+
+Vi dividerar båda led med 2:
+
+$$ x = \\dfrac{9}{2} = 4{,}5 $$
+
+**Svar:** Fläkten kan gå i 4,5 timmar.`,
+                },
+                fordon: {
+                    question: `En lastbil drar 105 liter diesel på 300 km. Mängden diesel $y$ liter är proportionell mot sträckan $x$ km. Hur långt kan lastbilen köra på 175 liter?`,
+                    answer: { value: 500, unit: 'km' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{105}{300} = 0{,}35 $$
+
+Formeln är $y = 0{,}35x$. Nu är $y = 175$ känt och $x$ söks:
+
+$$ 0{,}35x = 175 $$
+
+Vi dividerar båda led med 0,35:
+
+$$ x = \\dfrac{175}{0{,}35} = 500 $$
+
+**Svar:** Lastbilen kan köra 500 km.`,
+                },
+                frisor: {
+                    question: `En hårfärg ska blandas så att 40 ml färg blandas med 60 ml oxidant. Mängden oxidant $y$ ml är proportionell mot mängden färg $x$ ml. Hur mycket färg ska blandas med 90 ml oxidant?`,
+                    answer: { value: 60, unit: 'ml' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{60}{40} = 1{,}5 $$
+
+Formeln är $y = 1{,}5x$. Nu är $y = 90$ känt och $x$ söks:
+
+$$ 1{,}5x = 90 $$
+
+Vi dividerar båda led med 1,5:
+
+$$ x = \\dfrac{90}{1{,}5} = 60 $$
+
+**Svar:** Det ska vara 60 ml färg.`,
+                },
+                handel: {
+                    question: `I ostdisken kostar en bit på 0,4 kg 76 kr. Priset $y$ kr är proportionellt mot vikten $x$ kg. Hur mycket väger en bit som kostar 57 kr?`,
+                    answer: { value: 0.3, unit: 'kg' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{76}{0{,}4} = 190 $$
+
+Formeln är $y = 190x$. Nu är $y = 57$ känt och $x$ söks:
+
+$$ 190x = 57 $$
+
+Vi dividerar båda led med 190:
+
+$$ x = \\dfrac{57}{190} = 0{,}3 $$
+
+**Svar:** Biten väger 0,3 kg.`,
+                },
+                hotell: {
+                    question: `En resebyrå växlar 150 euro för 1 740 kr. Priset $y$ kr är proportionellt mot antalet euro $x$. Hur många euro får man för 2 320 kr?`,
+                    answer: { value: 200, unit: 'euro' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{1\\,740}{150} = 11{,}6 $$
+
+Formeln är $y = 11{,}6x$. Nu är $y = 2\\,320$ känt och $x$ söks:
+
+$$ 11{,}6x = 2\\,320 $$
+
+Vi dividerar båda led med 11,6:
+
+$$ x = \\dfrac{2\\,320}{11{,}6} = 200 $$
+
+**Svar:** Man får 200 euro.`,
+                },
+                industri: {
+                    question: `En maskin tillverkar 330 detaljer på 2,5 timmar. Antalet detaljer $y$ är proportionellt mot tiden $x$ timmar. Hur lång tid tar det att tillverka 528 detaljer?`,
+                    answer: { value: 4, unit: 'h' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{330}{2{,}5} = 132 $$
+
+Formeln är $y = 132x$. Nu är $y = 528$ känt och $x$ söks:
+
+$$ 132x = 528 $$
+
+Vi dividerar båda led med 132:
+
+$$ x = \\dfrac{528}{132} = 4 $$
+
+**Svar:** Det tar 4 timmar.`,
+                },
+                natur: {
+                    question: `Till 3 hektar höstvete går det åt 540 kg utsäde. Mängden utsäde $y$ kg är proportionell mot arean $x$ ha. Hur många hektar räcker 1 260 kg utsäde till?`,
+                    answer: { value: 7, unit: 'ha' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{540}{3} = 180 $$
+
+Formeln är $y = 180x$. Nu är $y = 1\\,260$ känt och $x$ söks:
+
+$$ 180x = 1\\,260 $$
+
+Vi dividerar båda led med 180:
+
+$$ x = \\dfrac{1\\,260}{180} = 7 $$
+
+**Svar:** Utsädet räcker till 7 hektar.`,
+                },
+                restaurang: {
+                    question: `Till 12 portioner potatisgratäng går det åt 1,8 kg potatis. Mängden potatis $y$ kg är proportionell mot antalet portioner $x$. Hur många portioner räcker 6 kg potatis till?`,
+                    answer: { value: 40, unit: 'portioner' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{1{,}8}{12} = 0{,}15 $$
+
+Formeln är $y = 0{,}15x$. Nu är $y = 6$ känt och $x$ söks:
+
+$$ 0{,}15x = 6 $$
+
+Vi dividerar båda led med 0,15:
+
+$$ x = \\dfrac{6}{0{,}15} = 40 $$
+
+**Svar:** Potatisen räcker till 40 portioner.`,
+                },
+                vvs: {
+                    question: `En kran ger 36 liter vatten på 3 minuter. Vattenmängden $y$ liter är proportionell mot tiden $x$ minuter. Hur lång tid tar det att fylla en balja med 150 liter?`,
+                    answer: { value: 12.5, unit: 'min' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{36}{3} = 12 $$
+
+Formeln är $y = 12x$. Nu är $y = 150$ känt och $x$ söks:
+
+$$ 12x = 150 $$
+
+Vi dividerar båda led med 12:
+
+$$ x = \\dfrac{150}{12} = 12{,}5 $$
+
+**Svar:** Det tar 12,5 minuter.`,
+                },
+                vard: {
+                    question: `Ett barn som väger 12 kg ska få 180 mg av ett febernedsättande läkemedel per dos. Dosen $y$ mg är proportionell mot kroppsvikten $x$ kg. Hur mycket väger ett barn som ska få 225 mg?`,
+                    answer: { value: 15, unit: 'kg' },
+                    solution: `Först räknar vi ut proportionalitetskonstanten:
+
+$$ k = \\dfrac{180}{12} = 15 $$
+
+Formeln är $y = 15x$. Nu är $y = 225$ känt och $x$ söks:
+
+$$ 15x = 225 $$
+
+Vi dividerar båda led med 15:
+
+$$ x = \\dfrac{225}{15} = 15 $$
+
+**Svar:** Barnet väger 15 kg.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `5 liter väggfärg räcker till 40 m² vägg. Hur många kvadratmeter räcker 8 liter till?`,
+            answer: { value: 64, unit: 'm²' },
+            solution: `Ytan per liter:
+
+$$ \\dfrac{40}{5} = 8 $$
+
+8 liter räcker till
+
+$$ 8 \\cdot 8 = 64 $$
+
+**Svar:** 8 liter räcker till 64 m².`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En taxi tar 20 kr per kilometer och 10 kr i startavgift. Är priset proportionellt mot sträckan?`,
+            choices: [
+                `Ja, eftersom priset ökar med sträckan.`,
+                `Nej, eftersom $y = 20x + 10$ inte går genom origo.`,
+                `Ja, eftersom 20 kr per km är konstant.`,
+                `Nej, eftersom grafen sjunker.`,
+            ],
+            correct: 1,
+            solution: `Priset är $y = 20x + 10$. När $x = 0$ är priset 10 kr, inte 0. Då går grafen inte genom origo, och 2 km kostar inte dubbelt så mycket som 1 km: 50 kr mot 30 kr.
+
+**Svar:** Nej, eftersom $y = 20x + 10$ inte går genom origo.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En bil drar 0,6 liter bensin per mil. Hur långt kan den köra på 45 liter?`,
+            answer: { value: 75, unit: 'mil' },
+            solution: `Förbrukningen är proportionell mot sträckan: $y = 0{,}6x$. Vi löser $0{,}6x = 45$:
+
+$$ x = \\dfrac{45}{0{,}6} = 75 $$
+
+**Svar:** Bilen kan köra 75 mil.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `100 euro kostar 1 160 kr. Hur många kronor kostar 35 euro?`,
+            answer: { value: 406, unit: 'kr' },
+            solution: `En euro kostar
+
+$$ \\dfrac{1\\,160}{100} = 11{,}6 $$
+
+35 euro kostar
+
+$$ 11{,}6 \\cdot 35 = 406 $$
+
+**Svar:** 35 euro kostar 406 kr.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tabellen visar $x$: 1, 2, 3 och $y$: 4, 8, 13. Är $y$ proportionell mot $x$?`,
+            choices: [
+                `Ja, $y$ ökar när $x$ ökar.`,
+                `Ja, $k = 4$.`,
+                `Nej, kvoten $\\dfrac{y}{x}$ är inte densamma för alla par.`,
+                `Det går inte att avgöra.`,
+            ],
+            correct: 2,
+            solution: `Kvoterna blir $\\dfrac{4}{1} = 4$, $\\dfrac{8}{2} = 4$ och $\\dfrac{13}{3} \\approx 4{,}3$. Den sista är inte 4.
+
+**Svar:** Nej, kvoten $\\dfrac{y}{x}$ är inte densamma för alla par.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken av linjerna A och B visar en proportionalitet?
+
+<svg viewBox="-22 -30 224 281" width="304" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två räta linjer. Linje A går genom origo och punkten 5 och 15. Linje B börjar i 3 på y-axeln och går till punkten 5 och 13."><line x1="0.0" y1="0.0" x2="0.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="210.0" x2="170.0" y2="210.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="196.0" x2="170.0" y2="196.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="182.0" x2="170.0" y2="182.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="170.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="170.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="140.0" x2="170.0" y2="140.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="126.0" x2="170.0" y2="126.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="112.0" x2="170.0" y2="112.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="98.0" x2="170.0" y2="98.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="84.0" x2="170.0" y2="84.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="70.0" x2="170.0" y2="70.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="56.0" x2="170.0" y2="56.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="42.0" x2="170.0" y2="42.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="28.0" x2="170.0" y2="28.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="14.0" x2="170.0" y2="14.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="170.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="210.0" x2="190.4" y2="210.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="198.4,210.0 188.4,205.5 188.4,214.5" fill="#1f2530"/><line x1="0.0" y1="210.0" x2="0.0" y2="-8.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-16.4 -4.5,-6.4 4.5,-6.4" fill="#1f2530"/><text x="198.4" y="244.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-14.4" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="34.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="68.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="102.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="136.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="170.0" y="226.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="-6.0" y="172.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="130.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="88.0" font-size="12" text-anchor="end" fill="#1f2530">9</text><text x="-6.0" y="46.0" font-size="12" text-anchor="end" fill="#1f2530">12</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">15</text><path d="M0.0 210.0 L170.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><path d="M0.0 168.0 L170.0 28.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="170.0" cy="0.0" r="3.6" fill="#2563c9"/><text x="176.0" y="4.0" font-size="13" text-anchor="start" fill="#1f2530">A</text><circle cx="170.0" cy="28.0" r="3.6" fill="#c0392b"/><text x="176.0" y="34.0" font-size="13" text-anchor="start" fill="#1f2530">B</text></svg>`,
+            choices: [
+                `A`,
+                `B`,
+                `Båda`,
+                `Ingen`,
+            ],
+            correct: 0,
+            solution: `En proportionalitet är en rät linje genom origo. Linje A går genom origo, men B börjar i 3 på *y*-axeln.
+
+**Svar:** A`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `$y$ är proportionell mot $x$, och $y = 14$ när $x = 4$. Bestäm $y$ när $x = 10$.`,
+            answer: { value: 35, unit: '' },
+            solution: `Proportionalitetskonstanten:
+
+$$ k = \\dfrac{14}{4} = 3{,}5 $$
+
+Vi sätter in $x = 10$ i $y = 3{,}5x$:
+
+$$ y = 3{,}5 \\cdot 10 = 35 $$
+
+**Svar:** $y = 35$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `$y = kx$. Vad händer med $y$ om $x$ blir tre gånger så stort?`,
+            choices: [
+                `$y$ ökar med 3.`,
+                `$y$ blir tre gånger så stort.`,
+                `$y$ blir en tredjedel så stort.`,
+                `$y$ ändras inte.`,
+            ],
+            correct: 1,
+            solution: `Med $3x$ i stället för $x$ blir $y = k \\cdot 3x = 3 \\cdot kx$, alltså tre gånger så stort.
+
+**Svar:** $y$ blir tre gånger så stort.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett recept för 4 portioner innehåller 300 g köttfärs. Hur mycket köttfärs behövs till 18 portioner?`,
+            answer: { value: 1350, unit: 'g' },
+            solution: `Köttfärs per portion:
+
+$$ \\dfrac{300}{4} = 75 $$
+
+Till 18 portioner:
+
+$$ 75 \\cdot 18 = 1\\,350 $$
+
+**Svar:** Det behövs 1 350 g, alltså 1,35 kg.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Saga har timlön. För 6 timmar får hon 960 kr. Hur många timmar måste hon arbeta för att tjäna 2 400 kr?`,
+            answer: { value: 15, unit: 'timmar' },
+            solution: `Timlönen:
+
+$$ k = \\dfrac{960}{6} = 160 $$
+
+Vi löser $160x = 2\\,400$:
+
+$$ x = \\dfrac{2\\,400}{160} = 15 $$
+
+**Svar:** 15 timmar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Grafen till $y = kx$ går genom punkten $(3;\\ 7{,}5)$. Bestäm $y$ när $x = 8$.`,
+            answer: { value: 20, unit: '' },
+            solution: `Proportionalitetskonstanten:
+
+$$ k = \\dfrac{7{,}5}{3} = 2{,}5 $$
+
+Vi sätter in $x = 8$:
+
+$$ y = 2{,}5 \\cdot 8 = 20 $$
+
+**Svar:** $y = 20$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En karta har skalan 1 : 50 000. Hur många kilometer i verkligheten motsvarar 7 cm på kartan?`,
+            answer: { value: 3.5, unit: 'km' },
+            solution: `Avståndet i verkligheten är proportionellt mot avståndet på kartan, med $k = 50\\,000$:
+
+$$ 7 \\cdot 50\\,000 = 350\\,000\\ \\mathrm{cm} $$
+
+Vi byter enhet: $100\\,000$ cm är 1 km.
+
+$$ \\dfrac{350\\,000}{100\\,000} = 3{,}5 $$
+
+**Svar:** 3,5 km`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett hus ska målas. Är tiden det tar proportionell mot antalet målare?`,
+            choices: [
+                `Ja, fler målare ger mer tid.`,
+                `Ja, eftersom tiden ändras när antalet målare ändras.`,
+                `Nej, fler målare ger kortare tid.`,
+                `Nej, tiden är alltid densamma.`,
+            ],
+            correct: 2,
+            solution: `Om tiden var proportionell skulle dubbelt så många målare ta dubbelt så lång tid. Det är tvärtom: dubbelt så många målare blir klara på ungefär halva tiden.
+
+**Svar:** Nej, fler målare ger kortare tid.`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

@@ -4896,4 +4896,604 @@
   });
 
   /* ===== slut etapp 9 ===== */
+  /* ===== ma1a-6.1 till 6.4 (etapp 10) ===== */
+  /* Tabellerna för ma1a-6.1 och 6.2 är genererade tillsammans med textlösningarna (samma tal). */
+  var AVLAS = {
+    "standard":{"pts":[[0,0],[20,6],[30,6],[50,14]],"xmax":50,"xstep":5,"xl":10,"ymax":16,"ystep":1,"yl":2,"xv":"t","yv":"s","xu":"min","yu":"km","a":[10,3],"b":[40,10],"c":[20,30],"ra":"s=3 km","rb":"t=40 min","sa":"Svar: 3 km","sb":"Svar: 40 min","sc":"Svar: Hon står still"},
+    "barn":{"pts":[[0,0],[2,8],[3,8],[5,14]],"xmax":5,"xstep":0.5,"xl":1,"ymax":16,"ystep":1,"yl":2,"xv":"t","yv":"s","xu":"h","yu":"km","a":[1,4],"b":[4,11],"c":[2,3],"ra":"s=4 km","rb":"t=4 h","sa":"Svar: 4 km","sb":"Svar: 4 h","sc":"Svar: Gruppen rastar"},
+    "bygg":{"pts":[[0,0],[2,24],[2.5,24],[4,42]],"xmax":4,"xstep":0.5,"xl":1,"ymax":42,"ystep":6,"yl":6,"xv":"t","yv":"V","xu":"h","yu":"m^3","a":[1,12],"b":[3,30],"c":[2,2.5],"ra":"V=12 m^3","rb":"t=3 h","sa":"Svar: 12 m^3","sb":"Svar: 3 h","sc":"Svar: Ingen betong pumpas"},
+    "el":{"pts":[[0,0],[2,20],[4,20],[6,40]],"xmax":6,"xstep":0.5,"xl":1,"ymax":40,"ystep":5,"yl":10,"xv":"t","yv":"E","xu":"h","yu":"kWh","a":[1,10],"b":[5,30],"c":[2,4],"ra":"E=10 kWh","rb":"t=5 h","sa":"Svar: 10 kWh","sb":"Svar: 5 h","sc":"Svar: Laddningen är pausad"},
+    "fordon":{"pts":[[0,0],[4,320],[5,320],[7,480]],"xmax":7,"xstep":0.5,"xl":1,"ymax":480,"ystep":40,"yl":80,"xv":"t","yv":"s","xu":"h","yu":"km","a":[2,160],"b":[6,400],"c":[4,5],"ra":"s=160 km","rb":"t=6 h","sa":"Svar: 160 km","sb":"Svar: 6 h","sc":"Svar: Chauffören tar rast"},
+    "frisor":{"pts":[[0,0],[3,4500],[4,4500],[6,9000]],"xmax":6,"xstep":0.5,"xl":1,"ymax":9000,"ystep":750,"yl":1500,"xv":"t","yv":"K","xu":"h","yu":"kr","a":[2,3000],"b":[5,6750],"c":[3,4],"ra":"K=3 000 kr","rb":"t=5 h","sa":"Svar: 3 000 kr","sb":"Svar: 5 h","sc":"Svar: Salongen har lunchstängt"},
+    "handel":{"pts":[[0,120],[3,60],[4,60],[6,0]],"xmax":6,"xstep":0.5,"xl":1,"ymax":120,"ystep":10,"yl":20,"xv":"t","yv":"n","xu":"dygn","yu":"st","a":[2,80],"b":[5,30],"c":[3,4],"ra":"n=80 st","rb":"t=5 dygn","sa":"Svar: 80 st","sb":"Svar: 5 dygn","sc":"Svar: Inga varor säljs"},
+    "hotell":{"pts":[[0,0],[2,16],[2.5,16],[4,28]],"xmax":4,"xstep":0.5,"xl":1,"ymax":28,"ystep":2,"yl":4,"xv":"t","yv":"r","xu":"h","yu":"rum","a":[1,8],"b":[3.5,24],"c":[2,2.5],"ra":"r=8 rum","rb":"t=3,5 h","sa":"Svar: 8 rum","sb":"Svar: 3,5 h","sc":"Svar: Teamet har rast"},
+    "industri":{"pts":[[0,0],[2,240],[2.5,240],[4,420]],"xmax":4,"xstep":0.5,"xl":1,"ymax":420,"ystep":30,"yl":60,"xv":"t","yv":"n","xu":"h","yu":"st","a":[1,120],"b":[3.5,360],"c":[2,2.5],"ra":"n=120 st","rb":"t=3,5 h","sa":"Svar: 120 st","sb":"Svar: 3,5 h","sc":"Svar: Maskinen står still"},
+    "natur":{"pts":[[0,0],[3,6],[4,6],[6,12]],"xmax":6,"xstep":0.5,"xl":1,"ymax":12,"ystep":1,"yl":2,"xv":"t","yv":"A","xu":"h","yu":"ha","a":[1,2],"b":[5,9],"c":[3,4],"ra":"A=2 ha","rb":"t=5 h","sa":"Svar: 2 ha","sb":"Svar: 5 h","sc":"Svar: Ingenting plöjs"},
+    "restaurang":{"pts":[[0,20],[10,220],[40,220]],"xmax":40,"xstep":2,"xl":10,"ymax":240,"ystep":20,"yl":40,"xv":"t","yv":"T","xu":"min","yu":"°C","a":[4,100],"b":[8,180],"c":[10,40],"ra":"T=100 °C","rb":"t=8 min","sa":"Svar: 100 °C","sb":"Svar: 8 min","sc":"Svar: Temperaturen är konstant"},
+    "vvs":{"pts":[[0,10],[2.5,60],[4,60]],"xmax":4,"xstep":0.5,"xl":1,"ymax":60,"ystep":5,"yl":10,"xv":"t","yv":"T","xu":"h","yu":"°C","a":[1,30],"b":[2,50],"c":[2.5,4],"ra":"T=30 °C","rb":"t=2 h","sa":"Svar: 30 °C","sb":"Svar: 2 h","sc":"Svar: Temperaturen är konstant"},
+    "vard":{"pts":[[0,0],[2,200],[3,200],[5,600]],"xmax":5,"xstep":0.5,"xl":1,"ymax":600,"ystep":50,"yl":100,"xv":"t","yv":"V","xu":"h","yu":"ml","a":[1,100],"b":[4,400],"c":[2,3],"ra":"V=100 ml","rb":"t=4 h","sa":"Svar: 100 ml","sb":"Svar: 4 h","sc":"Svar: Droppet är stängt"}
+  };
+  var FUNKTION = {
+    "standard":{"a":50,"b":20,"xs":[0,1,2,3,4],"ys":[50,70,90,110,130],"ystep":10,"yl":20,"ymax":140,"xstepT":0.5,"xu":"h","yu":"kr","f":"y=50+20x"},
+    "barn":{"a":600,"b":40,"xs":[0,5,10,15,20],"ys":[600,800,1000,1200,1400],"ystep":100,"yl":200,"ymax":1500,"xstepT":2.5,"xu":"barn","yu":"kr","f":"y=600+40x"},
+    "bygg":{"a":1500,"b":300,"xs":[0,1,2,3,4],"ys":[1500,1800,2100,2400,2700],"ystep":300,"yl":600,"ymax":3000,"xstepT":0.5,"xu":"dygn","yu":"kr","f":"y=1 500+300x"},
+    "el":{"a":600,"b":600,"xs":[0,1,2,3,4],"ys":[600,1200,1800,2400,3000],"ystep":300,"yl":600,"ymax":3300,"xstepT":0.5,"xu":"h","yu":"kr","f":"y=600+600x"},
+    "fordon":{"a":200,"b":3,"xs":[0,50,100,150,200],"ys":[200,350,500,650,800],"ystep":50,"yl":100,"ymax":850,"xstepT":25,"xu":"km","yu":"kr","f":"y=200+3x"},
+    "frisor":{"a":600,"b":3,"xs":[0,20,40,60,80],"ys":[600,660,720,780,840],"ystep":60,"yl":120,"ymax":900,"xstepT":10,"xu":"g","yu":"kr","f":"y=600+3x"},
+    "handel":{"a":100,"b":10,"xs":[0,5,10,15,20],"ys":[100,150,200,250,300],"ystep":25,"yl":50,"ymax":325,"xstepT":2.5,"xu":"kg","yu":"kr","f":"y=100+10x"},
+    "hotell":{"a":2000,"b":300,"xs":[0,10,20,30,40],"ys":[2000,5000,8000,11000,14000],"ystep":1000,"yl":2000,"ymax":15000,"xstepT":5,"xu":"st","yu":"kr","f":"y=2 000+300x"},
+    "industri":{"a":30,"b":2,"xs":[0,10,20,30,40],"ys":[30,50,70,90,110],"ystep":10,"yl":20,"ymax":120,"xstepT":5,"xu":"st","yu":"min","f":"y=30+2x"},
+    "natur":{"a":400,"b":800,"xs":[0,1,2,3,4],"ys":[400,1200,2000,2800,3600],"ystep":400,"yl":800,"ymax":4000,"xstepT":0.5,"xu":"h","yu":"kr","f":"y=400+800x"},
+    "restaurang":{"a":1000,"b":150,"xs":[0,10,20,30,40],"ys":[1000,2500,4000,5500,7000],"ystep":500,"yl":1000,"ymax":7500,"xstepT":5,"xu":"st","yu":"kr","f":"y=1 000+150x"},
+    "vvs":{"a":500,"b":750,"xs":[0,1,2,3,4],"ys":[500,1250,2000,2750,3500],"ystep":250,"yl":500,"ymax":3750,"xstepT":0.5,"xu":"h","yu":"kr","f":"y=500+750x"},
+    "vard":{"a":250,"b":100,"xs":[0,1,2,3,4],"ys":[250,350,450,550,650],"ystep":50,"yl":100,"ymax":700,"xstepT":0.5,"xu":"h","yu":"ml","f":"y=250+100x"}
+  };
+
+  /* Tabellerna för ma1a-6.3 och 6.4 är genererade tillsammans med textlösningarna (samma tal). */
+  var GRAFISK = {
+    "standard":{"F":"B","xv":"t","xu":"h","yu":"","h":8,"s":2,"K":10,"xl":2,"yl":20,"xmax":16,"ymax":180,"xa":2,"ya":70,"yb":120,"xb1":4,"xb2":12,"ra":"B(2)=70","rb":"t=4 eller t=12"},
+    "barn":{"F":"G","xv":"t","xu":"h","yu":"","h":4,"s":1,"K":2,"xl":1,"yl":4,"xmax":8,"ymax":36,"xa":1,"ya":14,"yb":24,"xb1":2,"xb2":6,"ra":"G(1)=14","rb":"t=2 eller t=6"},
+    "bygg":{"F":"A","xv":"v","xu":"veckor","yu":"","h":12,"s":3,"K":3,"xl":6,"yl":6,"xmax":24,"ymax":54,"xa":3,"ya":21,"yb":36,"xb1":6,"xb2":18,"ra":"A(3)=21","rb":"v=6 eller v=18"},
+    "el":{"F":"P","xv":"t","xu":"h","yu":"kW","h":8,"s":2,"K":0.5,"xl":2,"yl":1,"xmax":16,"ymax":9,"xa":2,"ya":3.5,"yb":6,"xb1":4,"xb2":12,"ra":"P(2)=3,5","rb":"t=4 eller t=12"},
+    "fordon":{"F":"D","xv":"v","xu":"veckor","yu":"","h":4,"s":1,"K":5,"xl":1,"yl":10,"xmax":8,"ymax":90,"xa":1,"ya":35,"yb":60,"xb1":2,"xb2":6,"ra":"D(1)=35","rb":"v=2 eller v=6"},
+    "frisor":{"F":"K","xv":"t","xu":"h","yu":"","h":4,"s":1,"K":1,"xl":1,"yl":2,"xmax":8,"ymax":18,"xa":1,"ya":7,"yb":12,"xb1":2,"xb2":6,"ra":"K(1)=7","rb":"t=2 eller t=6"},
+    "handel":{"F":"G","xv":"v","xu":"veckor","yu":"","h":8,"s":2,"K":25,"xl":2,"yl":50,"xmax":16,"ymax":450,"xa":2,"ya":175,"yb":300,"xb1":4,"xb2":12,"ra":"G(2)=175","rb":"v=4 eller v=12"},
+    "hotell":{"F":"C","xv":"v","xu":"veckor","yu":"","h":8,"s":2,"K":15,"xl":2,"yl":30,"xmax":16,"ymax":270,"xa":2,"ya":105,"yb":180,"xb1":4,"xb2":12,"ra":"C(2)=105","rb":"v=4 eller v=12"},
+    "industri":{"F":"η","xv":"q","xu":"l/s","yu":"%","h":8,"s":2,"K":5,"xl":2,"yl":10,"xmax":16,"ymax":90,"xa":2,"ya":35,"yb":60,"xb1":4,"xb2":12,"ra":"η(2)=35","rb":"q=4 eller q=12"},
+    "natur":{"F":"T","xv":"v","xu":"veckor","yu":"kg","h":12,"s":3,"K":5,"xl":6,"yl":10,"xmax":24,"ymax":90,"xa":3,"ya":35,"yb":60,"xb1":6,"xb2":18,"ra":"T(3)=35","rb":"v=6 eller v=18"},
+    "restaurang":{"F":"G","xv":"t","xu":"h","yu":"","h":2,"s":0.5,"K":5,"xl":1,"yl":10,"xmax":4,"ymax":90,"xa":0.5,"ya":35,"yb":60,"xb1":1,"xb2":3,"ra":"G(0,5)=35","rb":"t=1 eller t=3"},
+    "vvs":{"F":"V","xv":"t","xu":"h","yu":"l","h":4,"s":1,"K":50,"xl":1,"yl":100,"xmax":8,"ymax":900,"xa":1,"ya":350,"yb":600,"xb1":2,"xb2":6,"ra":"V(1)=350","rb":"t=2 eller t=6"},
+    "vard":{"F":"C","xv":"t","xu":"h","yu":"mg/l","h":4,"s":1,"K":0.5,"xl":1,"yl":1,"xmax":8,"ymax":9,"xa":1,"ya":3.5,"yb":6,"xb1":2,"xb2":6,"ra":"C(1)=3,5","rb":"t=2 eller t=6"}
+  };
+  var PROPORTION = {
+    "standard":{"x1":"250","y1":"37,5","k":"0,15","x3":"400","y3":"60","ku":"kr/g","sv":"Svar: 60 kr","kbet":"Godiset kostar 0,15 kr per gram."},
+    "barn":{"x1":"8","y1":"360","k":"45","x3":"22","y3":"990","ku":"kr/barn","sv":"Svar: 990 kr","kbet":"Entrén kostar 45 kr per barn."},
+    "bygg":{"x1":"12","y1":"18","k":"1,5","x3":"30","y3":"45","ku":"kg/m^2","sv":"Svar: 45 kg","kbet":"Det går åt 1,5 kg fix per kvadratmeter."},
+    "el":{"x1":"3","y1":"6","k":"2","x3":"7,5","y3":"15","ku":"kWh/h","sv":"Svar: 15 kWh","kbet":"Fläkten använder 2 kWh per timme, alltså effekten 2 kW."},
+    "fordon":{"x1":"300","y1":"105","k":"0,35","x3":"840","y3":"294","ku":"l/km","sv":"Svar: 294 l","kbet":"Lastbilen drar 0,35 liter per kilometer."},
+    "frisor":{"x1":"40","y1":"60","k":"1,5","x3":"70","y3":"105","ku":"","sv":"Svar: 105 ml","kbet":"Det ska vara 1,5 ml oxidant för varje ml färg."},
+    "handel":{"x1":"0,4","y1":"76","k":"190","x3":"1,3","y3":"247","ku":"kr/kg","sv":"Svar: 247 kr","kbet":"Osten kostar 190 kr per kilogram."},
+    "hotell":{"x1":"150","y1":"1 740","k":"11,6","x3":"400","y3":"4 640","ku":"kr/euro","sv":"Svar: 4 640 kr","kbet":"En euro kostar 11,60 kr."},
+    "industri":{"x1":"2,5","y1":"330","k":"132","x3":"7,5","y3":"990","ku":"st/h","sv":"Svar: 990 st","kbet":"Maskinen tillverkar 132 detaljer per timme."},
+    "natur":{"x1":"3","y1":"540","k":"180","x3":"8,5","y3":"1 530","ku":"kg/ha","sv":"Svar: 1 530 kg","kbet":"Det går åt 180 kg utsäde per hektar."},
+    "restaurang":{"x1":"12","y1":"1,8","k":"0,15","x3":"70","y3":"10,5","ku":"kg/portion","sv":"Svar: 10,5 kg","kbet":"Det går åt 0,15 kg potatis per portion."},
+    "vvs":{"x1":"3","y1":"36","k":"12","x3":"8,5","y3":"102","ku":"l/min","sv":"Svar: 102 l","kbet":"Kranen ger 12 liter per minut."},
+    "vard":{"x1":"12","y1":"180","k":"15","x3":"18","y3":"270","ku":"mg/kg","sv":"Svar: 270 mg","kbet":"Barnet ska få 15 mg per kilogram kroppsvikt."}
+  };
+
+  /* ======== Kapitel 6: koordinatsystem och funktioner (ma1a-6.1 till 6.4).
+   * Graferna ritas med mkAxes på papperets rutnät (27 px per ruta, ett
+   * skalsteg per ruta). En graf som är GIVEN i uppgiften står färdig från
+   * början (forritad), en graf som eleven ska rita dras med pennan. */
+
+  /* Rutor uppifrån: grafens överkant hålls under y = 189, så att pilspetsen
+   * och axelnamnet går fria från inställningsrutans mobilzon. */
+  function k6oy(ny) { return Math.ceil((189 + ny * 27) / 27) * 27; }
+  function k6steg(a, b, s) {
+    var v = [], i;
+    for (i = a; i <= b + 1e-9; i += s) v.push(Math.round(i * 1e6) / 1e6);
+    return v;
+  }
+  /* Axelnamnens enheter: x-enheten under pilspetsen, y-namnets fortsättning
+   * till höger om y-axelns beteckning. */
+  function k6namn(T, F, A, o) {
+    var x1 = A.X(o.xmax) + 0.85 * A.u, y0 = A.Y(o.ymax) - 0.85 * A.u;
+    if (o.xn) T.str(o.xn, x1 + 4 - T.adv(o.xn, 0.45), A.oy + 30 + 0.62 * F, null, 0.45);
+    if (o.yn) T.str(o.yn, A.ox + 11 + T.adv(o.ylab, 0.6), y0 + 6, null, 0.6);
+  }
+  function k6axlar(T, F, o) {
+    var A = V.mkAxes(T, F, { ox: o.ox || 108, oy: o.oy, u: 27, xsc: o.xsc, ysc: o.ysc,
+      xmin: o.xmin || 0, xmax: o.xmax, ymin: o.ymin || 0, ymax: o.ymax, xlab: o.xlab, ylab: o.ylab });
+    A.rita = function () {
+      A.axes();
+      A.ticks(k6steg(o.xsc, o.xmax, o.xsc), k6steg(o.ysc, o.ymax, o.ysc), o.xt, o.yt);
+      k6namn(T, F, A, o);
+    };
+    return A;
+  }
+  function k6ring(T, A, x0, x1, yv) {
+    var cx = (A.X(x0) + A.X(x1)) / 2, rx = (A.X(x1) - A.X(x0)) / 2 + 12;
+    T.acts.push({ kind: 'stroke', pts: V.ringPts(cx, A.Y(yv), rx, 12), color: V.BLUE });
+  }
+  /* Svar över flera rader: varje rad börjar vid vänsterkanten (padL),
+   * sista raden stryks under. */
+  function k6svarRader(T, rader, x, y, F) {
+    var xe;
+    rader.forEach(function (r, i) {
+      if (i) y += 2.0 * F;
+      xe = T.str(r, x, y);
+    });
+    T.underline(xe, y);
+    T.stepEnd();
+    return y;
+  }
+
+  /* -------- koordinater (ma1a-6.1 ex 1). Ingen variant. Figuren är given. */
+  window.HANDSKRIFT.registrera('ma1a-koordinater', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    var P = [['A', 4, 3], ['B', -3, 2], ['C', -2, -3], ['D', 0, -4]];
+    var A = V.mkAxes(T, F, { ox: 189, oy: 324, u: 27, xmin: -5, xmax: 5, ymin: -5, ymax: 5 });
+    V.forritad(T, function () {
+      A.axes();
+      /* B:s och C:s hjälplinjer går genom skaltalen 2 och −2: de knuffas undan */
+      A.ticks(V.heltal(-5, 5), V.heltal(-5, 5), [-4, -2, 2, 4], [-4, -2, 2, 4], { x: { '-2': -13 }, y: { 2: [0, -11] } });
+      P.forEach(function (p) { A.dot(p[1], p[2]); A.tag(p[1], p[2], p[0], 7, -7); });
+    });
+    tanke(A.Y(-5) + 30, [
+      [['Från origo går jag först i']],
+      [['x-led och sedan i y-led.']]
+    ], 0);
+    y = 230;
+    P.forEach(function (p) {
+      A.guides(p[1], p[2]);
+      T.pause(150);
+      T.str(p[0] + ' (' + V.tusen(p[1]) + ', ' + V.tusen(p[2]) + ')', 420, y);
+      T.stepEnd();
+      y += 2.4 * F;
+    });
+    y = A.Y(-5) + 2.6 * F;
+    y = k6svarRader(T, ['Svar: A (4, 3), B (-3, 2),', 'C (-2, -3) och D (0, -4)'], padL, y, F);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- läs av en graf (ma1a-6.1 ex 2). 13 varianter, figuren given. */
+  window.HANDSKRIFT.registrera('ma1a-avlasgraf', function (cfg, F) {
+    var d = variant(AVLAS, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var ny = Math.round(d.ymax / d.ystep);
+    var A = k6axlar(T, F, { oy: k6oy(ny), xsc: d.xstep, ysc: d.ystep, xmax: d.xmax, ymax: d.ymax,
+      xlab: d.xv, ylab: d.yv, xt: k6steg(d.xl, d.xmax, d.xl), yt: k6steg(d.yl, d.ymax, d.yl),
+      xn: '(' + d.xu + ')', yn: ' (' + d.yu + ')' });
+    V.forritad(T, function () {
+      A.rita();
+      /* styckvis rät graf: varje del dras rak, utan avrundade hörn */
+      for (var i = 0; i + 1 < d.pts.length; i++)
+        A.rule([A.X(d.pts[i][0]), A.Y(d.pts[i][1])], [A.X(d.pts[i + 1][0]), A.Y(d.pts[i + 1][1])], V.BLUE);
+    });
+    var gb = A.oy + 1.9 * F;
+    tanke(gb, [
+      [['a) Från ' + d.xv + '=' + V.tusen(d.a[0]) + ' går jag rakt']],
+      [['upp till grafen och sedan']],
+      [['vågrätt in till ' + d.yv + '-axeln.']]
+    ], 0);
+    A.guides(d.a[0], d.a[1]);
+    T.pause(200);
+    y = gb + 2.0 * F;
+    xx = T.str('a) ', padL, y);
+    T.str(d.ra, xx, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sa, padL, y);
+
+    tanke(y, [
+      [['b) Nu är ' + d.yv + '=' + V.tusen(d.b[1]) + ' känt. Jag går']],
+      [['vågrätt in till grafen och']],
+      [['sedan rakt ned.']]
+    ]);
+    A.guides(d.b[0], d.b[1]);
+    T.pause(200);
+    y += 3.0 * F;
+    xx = T.str('b) ', padL, y);
+    T.str(d.rb, xx, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sb, padL, y);
+
+    var niva = d.pts.filter(function (p) { return p[0] === d.c[0]; })[0][1];
+    tanke(y, [
+      [['c) Här är grafen vågrät:']],
+      [[d.yv + ' ändras inte fast tiden går.']]
+    ]);
+    k6ring(T, A, d.c[0], d.c[1], niva);
+    T.pause(200);
+    y += 3.0 * F;
+    T.str('c) Grafen är vågrät', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sc, padL, y);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- välj graf (ma1a-6.1 ex 3). Graferna står i uppgiften och
+   * ritas inte av (rita bara av det som behövs). */
+  window.HANDSKRIFT.registrera('ma1a-valjgraf', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['När Sara står still ändras']],
+      [['inte sträckan.']]
+    ], 0);
+    y = 200;
+    k1rubrik(T, 'Står still: s ändras inte', padL, y, F);
+    T.str('Vågrät del: B eller C', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Fortare betyder att sträckan']],
+      [['ökar snabbare: brantare graf.']]
+    ]);
+    y += 3.6 * F;
+    k1rubrik(T, 'Fortare sist: brantare sist', padL, y, F);
+    T.str('B är brantare sist', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Graf B', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- formel, tabell och graf (ma1a-6.2 ex 1). 13 varianter.
+   * Grafen ska ritas: axlar, punkter och linjen med linjal. */
+  window.HANDSKRIFT.registrera('ma1a-funktion', function (cfg, F) {
+    var d = variant(FUNKTION, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Grundavgiften betalas en gång.']],
+      [['Det andra beloppet för varje']],
+      [['enhet: gånger x.']]
+    ], 0);
+    y = 200;
+    xx = T.str('a) ', padL, y);
+    T.str(d.f, xx, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: ' + d.f, padL, y);
+
+    tanke(y, [
+      [['b) Jag väljer några x och']],
+      [['räknar ut y med formeln.']]
+    ]);
+    y += 3.2 * F;
+    T.str('b) y=' + V.tusen(d.a) + '+' + V.tusen(d.b) + '·' + V.tusen(d.xs[1]) + '=' + V.tusen(d.ys[1]), padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k6tabell(T, F, 'x', 'y', d.xs.map(V.tusen), d.ys.map(V.tusen), y);
+
+    tanke(y, [
+      [['Nu prickar jag in punkterna']],
+      [['och drar en linje genom dem.']]
+    ]);
+    var xmax = d.xs[4] + d.xstepT, ny = Math.round(d.ymax / d.ystep);
+    var oy = Math.ceil((y + 2.6 * F + ny * 27) / 27) * 27;
+    var A = k6axlar(T, F, { oy: oy, xsc: d.xstepT, ysc: d.ystep, xmax: xmax, ymax: d.ymax,
+      xlab: 'x', ylab: 'y', xt: d.xs.slice(1), yt: k6steg(d.yl, d.ymax, d.yl),
+      xn: '(' + d.xu + ')', yn: ' (' + d.yu + ')' });
+    A.rita();
+    T.stepEnd();
+    d.xs.forEach(function (x, i) { A.dot(x, d.ys[i], V.BLUE); T.pause(120); });
+    T.stepEnd();
+    A.linjal([A.X(0), A.Y(d.a)], [A.X(d.xs[4]), A.Y(d.ys[4])], V.BLUE);
+    T.stepEnd();
+    return { acts: acts, contentW: 660, lastBase: A.oy + 2.4 * F, padL: padL };
+  });
+
+  /* Värdetabell med mätta kolumner, i något mindre skrift (0,8) så att fem
+   * fyrsiffriga värden ryms före pilzonen. */
+  function k6tabell(T, F, r1, r2, v1, v2, y) {
+    var padL = T.padL, sc = 0.8, luft = 0.9 * F;
+    var x0 = padL + Math.max(T.adv(r1, sc), T.adv(r2, sc)) + luft;
+    var xs = [], x = x0;
+    v1.forEach(function (s, i) { xs.push(x); x += Math.max(T.adv(s, sc), T.adv(v2[i], sc)) + luft; });
+    T.str(r1, padL, y, null, sc);
+    v1.forEach(function (s, i) { T.str(s, xs[i], y, null, sc); });
+    T.stepEnd();
+    y += 2.0 * F;
+    T.str(r2, padL, y, null, sc);
+    v2.forEach(function (s, i) { T.str(s, xs[i], y, null, sc); });
+    T.stepEnd();
+    return y;
+  }
+
+  /* -------- är y en funktion av x? (ma1a-6.2 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-arfunktion', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Samma x får bara ge ett y.']],
+      [['Jag letar efter ett x som']],
+      [['står två gånger.']]
+    ], 0);
+    y = 200;
+    k1rubrik(T, 'Samma x ska ge ett enda y', padL, y, F);
+    T.str('a) x=2 ger y=5 och y=7', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: Nej, y är inte en funktion av x', padL, y);
+    tanke(y, [
+      [['Här står varje x en gång.']],
+      [['Samma y två gånger går bra.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b) Varje x ger ett enda y', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: Ja, y är en funktion av x', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- temperaturen under en dag (ma1a-6.2 ex 3). Ingen variant.
+   * a) Grafen ritas, b) är en beskrivning med ord. */
+  window.HANDSKRIFT.registrera('ma1a-temptabell', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    var P = [[6, 4], [9, 10], [12, 16], [15, 14], [18, 8]];
+    tanke(20, [
+      [['a) Klockslaget på den vågräta']],
+      [['axeln, temperaturen på den']],
+      [['lodräta.']]
+    ], 0);
+    var A = k6axlar(T, F, { oy: k6oy(9), xsc: 1.5, ysc: 2, xmax: 18, ymax: 18,
+      xlab: ' ', ylab: 'T', xt: k6steg(3, 18, 3), yt: k6steg(2, 18, 2), xn: 'Klockan', yn: ' (°C)' });
+    A.rita();
+    T.stepEnd();
+    P.forEach(function (p) { A.dot(p[0], p[1], V.BLUE); T.pause(120); });
+    T.stepEnd();
+    for (var i = 0; i < 4; i++) A.linjal([A.X(P[i][0]), A.Y(P[i][1])], [A.X(P[i + 1][0]), A.Y(P[i + 1][1])], V.BLUE);
+    T.stepEnd();
+    y = A.oy + 1.9 * F;
+    tanke(y, [
+      [['b) Grafen stiger till klockan 12']],
+      [['och sjunker sedan.']]
+    ], 0);
+    y += 2.6 * F;
+    k1rubrik(T, 'b) Beskriver grafen med ord', padL, y, F);
+    y = k6svarRader(T, ['Svar: Temperaturen stiger från 4 °C', 'klockan 6 till 16 °C klockan 12.',
+      'Sedan sjunker den till 8 °C', 'klockan 18.'], padL, y, F);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- funktionsvärden (ma1a-6.3 ex 1). Båda redovisningslägena i c. */
+  window.HANDSKRIFT.registrera('ma1a-funkvarde', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    tanke(20, [
+      [['f(2) betyder: sätt in 2']],
+      [['i stället för x.']]
+    ], 0);
+    y = 250;
+    T.str('a) f(2)=4·2-3=8-3=5', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: f(2)=5', padL, y);
+    tanke(y, [
+      [['Negativt tal: parentes runt.']]
+    ]);
+    y += 3.0 * F;
+    T.str('b) f(-1)=4·(-1)-3=-4-3=-7', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: f(-1)=-7', padL, y);
+    tanke(y, [
+      [['c) Nu är funktionsvärdet känt']],
+      [['och x söks: en ekvation.']]
+    ]);
+    y += 3.6 * F;
+    k1rubrik(T, 'c) f(x)=9 betyder att', padL, y, F);
+    var xw = padL + T.adv('4x-3=9') + 0.9 * F;
+    T.str('4x-3=9', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+3', xw, '4x-3=9');
+    T.str('4x=12', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/4', xw, '4x=12');
+    T.str('x=3', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=3', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* -------- grafisk lösning (ma1a-6.3 ex 2). 13 varianter, figuren given.
+   * f = K·(16 − ((x − h)/s)²), samma funktion som uppgiftens figur. */
+  window.HANDSKRIFT.registrera('ma1a-grafisk', function (cfg, F) {
+    var d = variant(GRAFISK, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var fn = function (x) { var t = (x - d.h) / d.s; return d.K * (16 - t * t); };
+    var A = k6axlar(T, F, { oy: k6oy(18), xsc: d.s / 2, ysc: d.K, xmax: d.xmax, ymax: d.ymax,
+      xlab: d.xv, ylab: d.F, xt: k6steg(d.xl, d.xmax, d.xl), yt: k6steg(d.yl, d.ymax - d.K, d.yl),
+      xn: '(' + d.xu + ')', yn: '(' + d.xv + ')' + (d.yu ? ' (' + d.yu + ')' : '') });
+    V.forritad(T, function () {
+      A.rita();
+      A.curve(fn, 0, d.xmax, V.BLUE);
+    });
+    var gb = A.oy + 1.9 * F;
+    tanke(gb, [
+      [['a) ' + d.F + '(' + V.tusen(d.xa) + ') är grafens höjd']],
+      [['där ' + d.xv + '=' + V.tusen(d.xa) + '.']]
+    ], 0);
+    A.guides(d.xa, d.ya);
+    T.pause(200);
+    y = gb + 2.0 * F;
+    xx = T.str('a) ', padL, y);
+    T.str(d.ra, xx, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: ' + d.ra, padL, y);
+    tanke(y, [
+      [['b) Från ' + V.tusen(d.yb) + ' vågrätt in.']],
+      [['Linjen träffar grafen två gånger.']]
+    ]);
+    A.guides(d.xb2, d.yb);
+    A.guides(d.xb1, d.yb);
+    A.dot(d.xb1, d.yb, V.BLUE);
+    A.dot(d.xb2, d.yb, V.BLUE);
+    T.pause(200);
+    y += 3.0 * F;
+    xx = T.str('b) ', padL, y);
+    T.str(d.rb, xx, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: ' + d.rb, padL, y);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- kostnaden för en lokal (ma1a-6.3 ex 3). Båda redovisningslägena. */
+  window.HANDSKRIFT.registrera('ma1a-lokalkost', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    tanke(20, [
+      [['K(40): sätt in 40 i stället']],
+      [['för x.']]
+    ], 0);
+    y = 250;
+    T.str('a) K(40)=1 200+85·40', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('K(40)=1 200+3 400=4 600', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 4 600 kr för 40 gäster', padL, y);
+    tanke(y, [
+      [['Talet i parentesen är antalet']],
+      [['gäster, värdet är kostnaden.']]
+    ]);
+    y += 3.4 * F;
+    k1rubrik(T, 'b) Talet i parentesen är antalet gäster', padL, y, F);
+    k1svar(T, 'Svar: 20 gäster kostar 2 900 kr', padL, y);
+    tanke(y, [
+      [['c) Nu är kostnaden känd och']],
+      [['x söks: en ekvation.']]
+    ]);
+    y += 3.6 * F;
+    k1rubrik(T, 'c) K(x)=5 450 betyder att', padL, y, F);
+    var xw = padL + T.adv('1 200+85x=5 450') + 0.9 * F;
+    T.str('1 200+85x=5 450', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-1 200', xw, '1 200+85x=5 450');
+    T.str('85x=4 250', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/85', xw, '85x=4 250');
+    T.str('x=50', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 50 gäster', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* -------- är det proportionellt? (ma1a-6.4 ex 1). Ingen variant. */
+  function k6kvoter(T, par, x, y) {
+    par.forEach(function (p, i) {
+      x = T.fracH(p[0], p[1], x, y);
+      x = T.str('=' + p[2], x, y);
+      if (i < par.length - 1) x += 0.9 * T.F;
+    });
+    T.stepEnd();
+  }
+  window.HANDSKRIFT.registrera('ma1a-arprop', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    T.F = F;
+    tanke(20, [
+      [['Jag räknar kvoten y/x för']],
+      [['varje par. Samma kvot varje']],
+      [['gång: proportionellt.']]
+    ], 0);
+    y = 220;
+    xx = T.str('a) ', padL, y);
+    k6kvoter(T, [['6', '2', '3'], ['12', '4', '3'], ['18', '6', '3'], ['24', '8', '3']], xx, y);
+    y += 2.6 * F;
+    T.str('Kvoten är alltid 3: y=3x', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: Ja, y är proportionell mot x', padL, y);
+    tanke(y, [
+      [['Redan de två första kvoterna']],
+      [['skiljer sig åt.']]
+    ]);
+    y += 3.8 * F;
+    xx = T.str('b) ', padL, y);
+    k6kvoter(T, [['5', '1', '5'], ['8', '2', '4']], xx, y);
+    y += 2.6 * F;
+    T.str('Kvoterna är olika', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    y = k6svarRader(T, ['Svar: Nej, y är inte proportionell', 'mot x'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- från ett par till en formel (ma1a-6.4 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-prop', function (cfg, F) {
+    var d = variant(PROPORTION, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['a) k är kvoten y/x för']],
+      [['det kända paret.']]
+    ], 0);
+    y = 210;
+    xx = T.str('a) k=', padL, y);
+    xx = T.fracH(d.y1, d.x1, xx, y);
+    T.str('=' + d.k, xx, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: k=' + d.k + (d.ku ? ' ' + d.ku : ''), padL, y);
+    tanke(y, [
+      [['b) En proportionalitet']],
+      [['skrivs y=k·x.']]
+    ]);
+    y += 3.0 * F;
+    T.str('b) y=' + d.k + 'x', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: y=' + d.k + 'x', padL, y);
+    tanke(y, [
+      [['c) Jag sätter in x=' + d.x3 + '.']]
+    ]);
+    y += 3.0 * F;
+    T.str('c) y=' + d.k + '·' + d.x3 + '=' + d.y3, padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- läs av proportionaliteten (ma1a-6.4 ex 3). Ingen variant.
+   * Grafen (y = 25x för 0 ≤ x ≤ 8) står i uppgiften och är given. */
+  window.HANDSKRIFT.registrera('ma1a-propgraf', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var A = k6axlar(T, F, { oy: k6oy(8), xsc: 1, ysc: 25, xmax: 8, ymax: 200,
+      xlab: 'x', ylab: 'y', xt: k6steg(1, 8, 1), yt: k6steg(50, 200, 50), xn: '(kg)', yn: ' (kr)' });
+    V.forritad(T, function () {
+      A.rita();
+      A.rule([A.X(0), A.Y(0)], [A.X(8), A.Y(200)], V.BLUE);
+    });
+    var gb = A.oy + 1.9 * F;
+    tanke(gb, [
+      [['a) Linjen är rät och börjar']],
+      [['i origo.']]
+    ], 0);
+    T.acts.push({ kind: 'stroke', pts: V.ringPts(A.X(0), A.Y(0), 12, 12), color: V.BLUE });
+    T.pause(200);
+    y = gb + 2.6 * F;
+    k1rubrik(T, 'a) Rät linje som börjar i origo', padL, y, F);
+    y = k6svarRader(T, ['Svar: Grafen är en rät linje som', 'går genom origo'], padL, y, F);
+    tanke(y, [
+      [['b) Linjen går genom ett hörn']],
+      [['i rutnätet vid x=4, y=100.']]
+    ]);
+    A.guides(4, 100);
+    A.dot(4, 100, V.BLUE);
+    T.pause(200);
+    y += 3.4 * F;
+    xx = T.str('b) k=', padL, y);
+    xx = T.fracH('100', '4', xx, y);
+    T.str('=25', xx, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: k=25 kr/kg och y=25x', padL, y);
+    tanke(y, [
+      [['c) Jag sätter in x=7.']]
+    ]);
+    y += 3.0 * F;
+    T.str('c) y=25·7=175', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 175 kr', padL, y);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 10 ===== */
 })();

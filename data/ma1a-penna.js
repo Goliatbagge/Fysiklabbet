@@ -2543,4 +2543,441 @@
   });
 
   /* ===== slut etapp 5 ===== */
+  /* ===== ma1a-1.5 till 1.7 (etapp 6) ===== */
+  /* Tabellerna för ma1a-1.5 är genererade tillsammans med textlösningarna (samma tal). */
+
+  var DELAUPP = {
+    standard: { a: 1, b: 4, n: 5, Ts: '2', es: '0,4', xs: '0,4', ys: '1,6', u: 'liter', A: 'koncentrat', B: 'vatten' },
+    barn: { a: 1, b: 5, n: 6, Ts: '6', es: '1', xs: '1', ys: '5', u: 'liter', A: 'koncentrat', B: 'vatten' },
+    bygg: { a: 1, b: 4, n: 5, Ts: '30', es: '6', xs: '6', ys: '24', u: 'liter', A: 'cement', B: 'sand' },
+    el: { a: 2, b: 1, n: 3, Ts: '300', es: '100', xs: '200', ys: '100', u: 'ml', A: 'bas', B: 'härdare' },
+    fordon: { a: 2, b: 3, n: 5, Ts: '8', es: '1,6', xs: '3,2', ys: '4,8', u: 'liter', A: 'glykol', B: 'vatten' },
+    frisor: { a: 1, b: 2, n: 3, Ts: '90', es: '30', xs: '30', ys: '60', u: 'ml', A: 'färg', B: 'oxidant' },
+    handel: { a: 3, b: 1, n: 4, Ts: '4', es: '1', xs: '3', ys: '1', u: 'kg', A: 'mörkrostat', B: 'ljusrostat' },
+    hotell: { a: 1, b: 3, n: 4, Ts: '12', es: '3', xs: '3', ys: '9', u: 'liter', A: 'koncentrat', B: 'vatten' },
+    industri: { a: 1, b: 19, n: 20, Ts: '200', es: '10', xs: '10', ys: '190', u: 'liter', A: 'koncentrat', B: 'vatten' },
+    natur: { a: 2, b: 3, n: 5, Ts: '50', es: '10', xs: '20', ys: '30', u: 'kg', A: 'havre', B: 'korn' },
+    restaurang: { a: 3, b: 1, n: 4, Ts: '2', es: '0,5', xs: '1,5', ys: '0,5', u: 'liter', A: 'olja', B: 'vinäger' },
+    vvs: { a: 1, b: 3, n: 4, Ts: '400', es: '100', xs: '100', ys: '300', u: 'liter', A: 'koncentrat', B: 'vatten' },
+    vard: { a: 1, b: 49, n: 50, Ts: '5', es: '0,1', xs: '0,1', ys: '4,9', u: 'liter', A: 'koncentrat', B: 'vatten' }
+  };
+
+  var ENDEL = {
+    standard: { a: 1, as: '1', bs: '2,5', ms: '2', es: '2', xs: '5', u: 'dl', A: 'mjöl', B: 'mjölk' },
+    barn: { a: 2, as: '2', bs: '1', ms: '6', es: '3', xs: '3', u: 'dl', A: 'mjöl', B: 'salt' },
+    bygg: { a: 4, as: '4', bs: '1', ms: '20', es: '5', xs: '5', u: 'kg', A: 'fixpulver', B: 'vatten' },
+    el: { a: 2, as: '2', bs: '1', ms: '150', es: '75', xs: '75', u: 'ml', A: 'bas', B: 'härdare' },
+    fordon: { a: 1, as: '1', bs: '2', ms: '1,5', es: '1,5', xs: '3', u: 'liter', A: 'koncentrat', B: 'vatten' },
+    frisor: { a: 1, as: '1', bs: '1,5', ms: '40', es: '40', xs: '60', u: 'ml', A: 'färg', B: 'oxidant' },
+    handel: { a: 2, as: '2', bs: '3', ms: '0,8', es: '0,4', xs: '1,2', u: 'liter', A: 'kaffe', B: 'mjölk' },
+    hotell: { a: 1, as: '1', bs: '2', ms: '15', es: '15', xs: '30', u: 'dl', A: 'havregryn', B: 'vatten' },
+    industri: { a: 1, as: '1', bs: '19', ms: '8', es: '8', xs: '152', u: 'liter', A: 'koncentrat', B: 'vatten' },
+    natur: { a: 50, as: '50', bs: '1', ms: '5', es: '0,1', xs: '0,1', u: 'liter', A: 'bensin', B: 'olja' },
+    restaurang: { a: 5, as: '5', bs: '3', ms: '1 500', es: '300', xs: '900', u: 'g', A: 'mjöl', B: 'vatten' },
+    vvs: { a: 2, as: '2', bs: '3', ms: '6', es: '3', xs: '9', u: 'liter', A: 'glykol', B: 'vatten' },
+    vard: { a: 1, as: '1', bs: '49', ms: '20', es: '20', xs: '980', u: 'ml', A: 'koncentrat', B: 'vatten' }
+  };
+
+  /* Tabellen för ma1a-1.7 är genererad tillsammans med textlösningarna (samma tal). */
+
+  var PREFIX = {
+    standard: { vs: '1 500', u1: 'mA', u2: 'A', dir: 'del', fs: '1 000', xs: '1,5', stor: 'A', liten: 'mA' },
+    barn: { vs: '2,5', u1: 'kg', u2: 'g', dir: 'ggr', fs: '1 000', xs: '2 500', stor: 'kg', liten: 'g' },
+    bygg: { vs: '0,2', u1: 'mm', u2: 'µm', dir: 'ggr', fs: '1 000', xs: '200', stor: 'mm', liten: 'µm' },
+    el: { vs: '2,4', u1: 'kW', u2: 'W', dir: 'ggr', fs: '1 000', xs: '2 400', stor: 'kW', liten: 'W' },
+    fordon: { vs: '220', u1: 'kPa', u2: 'Pa', dir: 'ggr', fs: '1 000', xs: '220 000', stor: 'kPa', liten: 'Pa' },
+    frisor: { vs: '0,07', u1: 'mm', u2: 'µm', dir: 'ggr', fs: '1 000', xs: '70', stor: 'mm', liten: 'µm' },
+    handel: { vs: '750', u1: 'ml', u2: 'l', dir: 'del', fs: '1 000', xs: '0,75', stor: 'l', liten: 'ml' },
+    hotell: { vs: '48', u1: 'MWh', u2: 'kWh', dir: 'ggr', fs: '1 000', xs: '48 000', stor: 'MWh', liten: 'kWh' },
+    industri: { vs: '0,02', u1: 'mm', u2: 'µm', dir: 'ggr', fs: '1 000', xs: '20', stor: 'mm', liten: 'µm' },
+    natur: { vs: '8', u1: 'kV', u2: 'V', dir: 'ggr', fs: '1 000', xs: '8 000', stor: 'kV', liten: 'V' },
+    restaurang: { vs: '0,5', u1: 'g', u2: 'mg', dir: 'ggr', fs: '1 000', xs: '500', stor: 'g', liten: 'mg' },
+    vvs: { vs: '6 500', u1: 'W', u2: 'kW', dir: 'del', fs: '1 000', xs: '6,5', stor: 'kW', liten: 'W' },
+    vard: { vs: '0,5', u1: 'mg', u2: 'µg', dir: 'ggr', fs: '1 000', xs: '500', stor: 'mg', liten: 'µg' }
+  };
+
+
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* -------- scen: förkorta och läsa ett förhållande (ma1a-1.5 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-forhallande', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['12 och 8 är båda delbara']],
+      [['med 4. Jag delar båda']],
+      [['talen med 4.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('12:8=3:2', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 3:2', padL, y);
+
+    tanke(y, [
+      [['1 del koncentrat och 4 delar']],
+      [['vatten. Hur många delar är']],
+      [['det sammanlagt?']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.2 * F;
+    k1rubrik(T, 'Antal delar', padL, y, F);
+    T.str('1+4=5', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k1rubrik(T, 'Koncentratets andel', padL, y - 0.8 * F, F);
+    xx = T.fracH('1', '5', padL, y);
+    T.str('=0,2=20 %', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xx = T.str('Svar: ', padL, y);
+    xx = T.fracH('1', '5', xx, y);
+    xx = T.str(', alltså 20 %', xx, y);
+    T.underline(xx, y + 0.9 * F);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 1.9 * F, padL: padL };
+  });
+
+  /* -------- scen: dela upp en blandning i förhållandet a : b (ma1a-1.5 ex 2). */
+  window.HANDSKRIFT.registrera('ma1a-delaupp', function (cfg, F) {
+    var d = variant(DELAUPP, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Först räknar jag ihop']],
+      [['delarna i förhållandet.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Antal delar', padL, y, F);
+    T.str(d.a + '+' + d.b + '=' + d.n, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['En del är hela mängden']],
+      [['delat med ' + d.n + '.']]
+    ]);
+    y += 4.0 * F;
+    k1rubrik(T, 'En del', padL, y - 0.8 * F, F);
+    xx = T.fracH(d.Ts + ' ' + d.u, String(d.n), padL, y);
+    T.str('=' + d.es + ' ' + d.u, xx, y);
+    T.stepEnd();
+
+    y += 3.8 * F;
+    k1rubrik(T, cap(d.A) + ', ' + d.a + (d.a === 1 ? ' del' : ' delar'), padL, y, F);
+    T.str(d.a + '·' + d.es + ' ' + d.u + '=' + d.xs + ' ' + d.u, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k1rubrik(T, cap(d.B) + ', ' + d.b + (d.b === 1 ? ' del' : ' delar'), padL, y, F);
+    T.str(d.b + '·' + d.es + ' ' + d.u + '=' + d.ys + ' ' + d.u, padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Kontroll: ' + d.xs + '+' + d.ys + '=' + d.Ts + '.']],
+      [['Det är hela mängden.']]
+    ]);
+    y += 2.6 * F;
+    xx = T.str('Svar: ' + d.xs + ' ' + d.u + ' ' + d.A + ' och', padL, y);
+    T.underline(xx, y);
+    y += 2.0 * F;
+    xx = T.str(d.ys + ' ' + d.u + ' ' + d.B, padL, y);
+    T.underline(xx, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: den ena delen är känd (ma1a-1.5 ex 3). */
+  window.HANDSKRIFT.registrera('ma1a-endel', function (cfg, F) {
+    var d = variant(ENDEL, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    if (d.a === 1) {
+      tanke(20, [
+        [[cap(d.A) + ' är 1 del, så']],
+        [['en del är ' + d.ms + ' ' + d.u + '.']]
+      ], 0);
+      y = 180;
+      k1rubrik(T, 'En del', padL, y, F);
+      T.str(d.ms + ' ' + d.u, padL, y);
+      T.stepEnd();
+    } else {
+      tanke(20, [
+        [[cap(d.A) + ' är ' + d.as + ' delar. En del']],
+        [['är ' + d.ms + ' ' + d.u + ' delat med ' + d.as + '.']]
+      ], 0);
+      y = 190;
+      k1rubrik(T, 'En del', padL, y - 0.8 * F, F);
+      xx = T.fracH(d.ms + ' ' + d.u, d.as, padL, y);
+      T.str('=' + d.es + ' ' + d.u, xx, y);
+      T.stepEnd();
+    }
+
+    tanke(y, [
+      [[cap(d.B) + ' är ' + d.bs + (d.bs === '1' ? ' del.' : ' delar.')]]
+    ], 1.05);
+    y += 3.8 * F;
+    k1rubrik(T, cap(d.B), padL, y, F);
+    T.str(d.bs + '·' + d.es + ' ' + d.u + '=' + d.xs + ' ' + d.u, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: ' + d.xs + ' ' + d.u + ' ' + d.B, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: beräkna potenser (ma1a-1.6 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-potenser', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Exponenten 4: basen 3']],
+      [['står fyra gånger.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('3^4=3·3·3·3=81', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 81', padL, y);
+
+    tanke(y, [
+      [['Två minus ger plus, det']],
+      [['tredje ger minus igen.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('(−2)^3=(−2)·(−2)·(−2)=−8', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: −8', padL, y);
+
+    tanke(y, [
+      [['Potensen räknas före']],
+      [['multiplikationen.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 2.4 * F;
+    T.str('5·2^3=5·8=40', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 40', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: tiopotenser (ma1a-1.6 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-tiopotenser', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Exponenten 5 är antalet']],
+      [['nollor efter ettan.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('10^5=100 000', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 100 000', padL, y);
+
+    tanke(y, [
+      [['0,001 är en tusendel. Ettan']],
+      [['står tre steg efter decimal-']],
+      [['tecknet: exponenten −3.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('0,001=10^−^3', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 10^−^3', padL, y);
+
+    tanke(y, [
+      [['Gånger tiopotensen med']],
+      [['exponenten 3: decimaltecknet']],
+      [['tre steg åt höger.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 2.4 * F;
+    T.str('4,2·10^3=4 200', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 4 200', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: volymen av en kubformad tank (ma1a-1.6 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-tank', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Volymen är sidan upphöjd']],
+      [['till tre. På räknaren:']],
+      [['1,5 ^ 3.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('1,5^3=1,5·1,5·1,5=3,375', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 3,375 m^3', padL, y);
+
+    tanke(y, [
+      [['Varje kubikmeter är 1 000']],
+      [['liter. Decimaltecknet tre']],
+      [['steg åt höger.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('3,375·10^3=3 375', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 3 375 liter', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: byta prefix (ma1a-1.7 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-prefix', function (cfg, F) {
+    var d = variant(PREFIX, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Prefixen ger sambandet']],
+      [['mellan enheterna.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Samband', padL, y, F);
+    T.str('1 ' + d.stor + '=' + d.fs + ' ' + d.liten, padL, y);
+    T.stepEnd();
+
+    if (d.dir === 'ggr') {
+      tanke(y, [
+        [[d.u2 + ' är en mindre enhet. Mät-']],
+        [['talet blir större: jag multi-']],
+        [['plicerar med ' + d.fs + '.']]
+      ]);
+      y += 3.6 * F;
+      k1rubrik(T, 'Byt till ' + d.u2, padL, y, F);
+      T.str(d.vs + ' ' + d.u1 + '=' + d.vs + '·' + d.fs + ' ' + d.u2, padL, y);
+      y += 2.4 * F;
+      T.str('=' + d.xs + ' ' + d.u2, padL, y);
+      T.stepEnd();
+      y += 2.6 * F;
+    } else {
+      tanke(y, [
+        [[d.u2 + ' är en större enhet. Mät-']],
+        [['talet blir mindre: jag delar']],
+        [['med ' + d.fs + '.']]
+      ]);
+      y += 4.2 * F;
+      k1rubrik(T, 'Byt till ' + d.u2, padL, y - 0.8 * F, F);
+      xx = T.str(d.vs + ' ' + d.u1 + '=', padL, y);
+      xx = T.fracH(d.vs, d.fs, xx, y);
+      T.str(' ' + d.u2 + '=' + d.xs + ' ' + d.u2, xx, y);
+      T.stepEnd();
+      y += 2.8 * F;
+    }
+    k1svar(T, 'Svar: ' + d.xs + ' ' + d.u2, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: grundpotensform (ma1a-1.7 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-grundpotens', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Decimaltecknet sju steg']],
+      [['åt vänster, så att 4,5']],
+      [['blir kvar.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('45 000 000=4,5·10^7', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 4,5·10^7', padL, y);
+
+    tanke(y, [
+      [['Fyra steg åt höger. Talet']],
+      [['är litet, så exponenten']],
+      [['är negativ.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('0,00032=3,2·10^−^4', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 3,2·10^−^4', padL, y);
+
+    tanke(y, [
+      [['Exponenten 5: decimal-']],
+      [['tecknet fem steg åt höger.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c)', padL, y);
+    y += 2.4 * F;
+    T.str('2,7·10^5=270 000', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 270 000', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: Sveriges elanvändning (ma1a-1.7 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-elanvandning', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Tera är en biljon och kilo']],
+      [['tusen, så 1 TWh är en']],
+      [['miljard kWh.']]
+    ], 0);
+    y = 180;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    xx = T.str('130 TWh=130·10^9 kWh', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=1,3·10^1^1 kWh', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 1,3·10^1^1 kWh', padL, y);
+
+    tanke(y, [
+      [['Elen delat med antalet']],
+      [['invånare. Talen slås in']],
+      [['med EE på räknaren.']]
+    ]);
+    y += 4.4 * F;
+    T.str('b)', padL, y - 0.6 * F);
+    y += 2.4 * F;
+    xx = T.fracH('1,3·10^1^1', '1,06·10^7', padL, y);
+    T.str('≈12 264', xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Elen är bara angiven med']],
+      [['två värdesiffror.']]
+    ], 1.05);
+    y += 3.4 * F;
+    xx = T.str('Svar: Cirka 12 000 kWh', padL, y);
+    T.underline(xx, y);
+    y += 2.0 * F;
+    xx = T.str('per invånare', padL, y);
+    T.underline(xx, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 6 ===== */
 })();

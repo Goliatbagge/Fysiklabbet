@@ -26005,6 +26005,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-1.5': [
+  {
+    question: 'Saft blandas i förhållandet $1 : 4$. Hur många delar är det sammanlagt?',
+    choices: [
+      '4 delar',
+      '3 delar',
+      '5 delar',
+      '14 delar',
+    ],
+    correct: 2,
+    why: [
+      'Det är bara vattnet. Koncentratet ska också räknas.',
+      'Det är skillnaden mellan talen, inte summan.',
+      '$1 + 4 = 5$',
+      'Talen ska adderas, inte skrivas efter varandra.',
+    ],
+  },
+  {
+    question: 'Vilket förhållande är detsamma som $6 : 9$?',
+    choices: [
+      '$2 : 3$',
+      '$3 : 2$',
+      '$1 : 3$',
+      '$6 : 3$',
+    ],
+    correct: 0,
+    why: [
+      'Båda talen är delade med 3.',
+      'Talen har bytt plats.',
+      'Bara 9 är delat med 3.',
+      'Bara 9 är delat med 3.',
+    ],
+  },
+  {
+    question: 'En blandning ska vara 12 liter i förhållandet $1 : 2$. Hur stor är en del?',
+    choices: [
+      '6 liter',
+      '12 liter',
+      '2 liter',
+      '4 liter',
+    ],
+    correct: 3,
+    why: [
+      'Det blir 2 delar om man bara räknar den andra delen, men det är 3 delar sammanlagt.',
+      'Det är hela mängden.',
+      'Det är antalet delar av den andra delen.',
+      '$\\dfrac{12}{1 + 2} = 4$',
+    ],
+  },
+  {
+    question: 'Färg och oxidant blandas i förhållandet $1 : 2$. Det finns 30 ml färg. Hur mycket oxidant behövs?',
+    choices: [
+      '15 ml',
+      '60 ml',
+      '90 ml',
+      '30 ml',
+    ],
+    correct: 1,
+    why: [
+      'Det är hälften så mycket, men det ska vara dubbelt så mycket.',
+      'Färgen är 1 del, så oxidanten är $2 \\cdot 30 = 60$ ml.',
+      'Det är hela blandningen.',
+      'Det vore förhållandet $1 : 1$.',
+    ],
+  },
+],
+'ma1a-1.6': [
+  {
+    question: 'Vad är $5^2$?',
+    choices: [
+      '10',
+      '7',
+      '52',
+      '25',
+    ],
+    correct: 3,
+    why: [
+      'Det är $5 \\cdot 2$. Exponenten säger hur många gånger 5 ska multipliceras.',
+      'Det är $5 + 2$.',
+      'Basen och exponenten ska inte skrivas efter varandra.',
+      '$5 \\cdot 5 = 25$',
+    ],
+  },
+  {
+    question: 'Vad är $10^{-1}$?',
+    choices: [
+      '$-10$',
+      '0,1',
+      '$-1$',
+      '0,01',
+    ],
+    correct: 1,
+    why: [
+      'En negativ exponent ger inte ett negativt tal.',
+      'En tiondel, $\\dfrac{1}{10} = 0{,}1$.',
+      'Det är inte heller ett negativt tal.',
+      'Det är $10^{-2}$.',
+    ],
+  },
+  {
+    question: 'Vad är $2{,}5 \\cdot 10^3$?',
+    choices: [
+      '2 500',
+      '250',
+      '25 000',
+      '2,5000',
+    ],
+    correct: 0,
+    why: [
+      'Decimaltecknet flyttas tre steg åt höger.',
+      'Decimaltecknet är bara flyttat två steg.',
+      'Decimaltecknet är flyttat fyra steg.',
+      'Nollorna ska stå före decimaltecknet.',
+    ],
+  },
+  {
+    question: 'Vad är $2 \\cdot 3^2$?',
+    choices: [
+      '36',
+      '12',
+      '18',
+      '64',
+    ],
+    correct: 2,
+    why: [
+      'Det är $(2 \\cdot 3)^2$, men potensen ska räknas först.',
+      'Det är $2 \\cdot 3 \\cdot 2$.',
+      '$2 \\cdot 9 = 18$',
+      'Det är $2^6$.',
+    ],
+  },
+],
+'ma1a-1.7': [
+  {
+    question: 'Vad betyder prefixet milli?',
+    choices: [
+      'tusen',
+      'en hundradel',
+      'en tusendel',
+      'en miljondel',
+    ],
+    correct: 2,
+    why: [
+      'Det är kilo.',
+      'Det är centi.',
+      'Milli är $10^{-3}$, en tusendel.',
+      'Det är mikro.',
+    ],
+  },
+  {
+    question: 'Hur många watt är 1,5 kW?',
+    choices: [
+      '1 500 W',
+      '150 W',
+      '0,0015 W',
+      '15 000 W',
+    ],
+    correct: 0,
+    why: [
+      '$1{,}5 \\cdot 1\\,000 = 1\\,500$',
+      'Det är bara gånger 100.',
+      'Det är delat med 1 000, men watt är en mindre enhet än kilowatt.',
+      'Det är gånger 10 000.',
+    ],
+  },
+  {
+    question: 'Vilket är 0,0072 i grundpotensform?',
+    choices: [
+      '$7{,}2 \\cdot 10^3$',
+      '$72 \\cdot 10^{-4}$',
+      '$0{,}72 \\cdot 10^{-2}$',
+      '$7{,}2 \\cdot 10^{-3}$',
+    ],
+    correct: 3,
+    why: [
+      'Ett litet tal har en negativ exponent.',
+      'Talet framför ska vara mellan 1 och 10.',
+      'Talet framför ska vara mellan 1 och 10.',
+      'Decimaltecknet flyttas tre steg åt höger.',
+    ],
+  },
+  {
+    question: 'Räknaren visar 2.5E6. Vilket tal är det?',
+    choices: [
+      '25 000 000',
+      '2 500 000',
+      '2,5 · 6',
+      '0,0000025',
+    ],
+    correct: 1,
+    why: [
+      'Det är $2{,}5 \\cdot 10^7$.',
+      '$2{,}5 \\cdot 10^6 = 2\\,500\\,000$',
+      'E betyder gånger en tiopotens.',
+      'Exponenten är positiv, så talet är stort.',
+    ],
+  },
+],
 'ma1a-4.1': [
   {
     question: 'Hur skrivs 7 % i decimalform?',

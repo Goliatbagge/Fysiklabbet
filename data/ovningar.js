@@ -251941,6 +251941,1525 @@ Det är 2 timmar och 55 minuter.
 **Svar:** 175 min`,
         },
     ],
+    'ma1a-1.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Saft blandas i förhållandet $1 : 6$, koncentrat till vatten. Hur många delar blir det sammanlagt?`,
+            choices: [
+                `6 delar`,
+                `5 delar`,
+                `7 delar`,
+                `16 delar`,
+            ],
+            correct: 2,
+            solution: `Det är 1 del koncentrat och 6 delar vatten:
+
+$$ 1 + 6 = 7 $$
+
+**Svar:** 7 delar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv förhållandet $10 : 15$ i enklaste form.`,
+            choices: [
+                `$1 : 5$`,
+                `$2 : 3$`,
+                `$3 : 2$`,
+                `$5 : 10$`,
+            ],
+            correct: 1,
+            solution: `Både 10 och 15 är delbara med 5:
+
+$$ 10 : 15 = 2 : 3 $$
+
+**Svar:** $2 : 3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Saft blandas i förhållandet $1 : 4$. Hur mycket vatten behövs till 2 dl koncentrat?`,
+            answer: { value: 8, unit: 'dl' },
+            solution: `Koncentratet är 1 del, så en del är 2 dl. Vattnet är 4 delar:
+
+$$ 4 \\cdot 2\\ \\mathrm{dl} = 8\\ \\mathrm{dl} $$
+
+**Svar:** 8 dl`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En hårfärg blandas av färg och oxidant i förhållandet $1 : 2$. Vilket påstående stämmer?`,
+            choices: [
+                `Det är dubbelt så mycket färg som oxidant.`,
+                `Det är lika mycket färg som oxidant.`,
+                `Det är dubbelt så mycket oxidant som färg.`,
+                `Färgen är hälften av blandningen.`,
+            ],
+            correct: 2,
+            solution: `Färgen är 1 del och oxidanten 2 delar. Det är alltså dubbelt så mycket oxidant som färg. Färgen är $\\dfrac{1}{3}$ av blandningen, inte hälften.
+
+**Svar:** Det är dubbelt så mycket oxidant som färg.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En pannkakssmet görs av mjöl och mjölk i förhållandet $1 : 2{,}5$, räknat i deciliter. Hur mycket mjölk behövs till 3 dl mjöl?`,
+            answer: { value: 7.5, unit: 'dl' },
+            solution: `Mjöl är 1 del, så en del är $3\\ \\mathrm{dl}$.
+
+Mjölk är 2,5 delar:
+
+$$
+2{,}5 \\cdot 3\\ \\mathrm{dl} = 7{,}5\\ \\mathrm{dl}
+$$
+
+**Svar:** 7,5 dl mjölk`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Trolldeg till fritids görs av vetemjöl och salt i förhållandet $2 : 1$, räknat i deciliter. Hur mycket salt behövs till 9 dl mjöl?`,
+                    answer: { value: 4.5, unit: 'dl' },
+                    solution: `Mjöl är 2 delar. En del är
+
+$$
+\\dfrac{9\\ \\mathrm{dl}}{2} = 4{,}5\\ \\mathrm{dl}
+$$
+
+Salt är 1 del:
+
+$$
+1 \\cdot 4{,}5\\ \\mathrm{dl} = 4{,}5\\ \\mathrm{dl}
+$$
+
+**Svar:** 4,5 dl salt`,
+                },
+                bygg: {
+                    question: `Fix till kakel blandas av pulver och vatten i förhållandet $4 : 1$, räknat i vikt. Hur mycket vatten behövs till en säck med 15 kg pulver?`,
+                    answer: { value: 3.75, unit: 'kg' },
+                    solution: `Fixpulver är 4 delar. En del är
+
+$$
+\\dfrac{15\\ \\mathrm{kg}}{4} = 3{,}75\\ \\mathrm{kg}
+$$
+
+Vatten är 1 del:
+
+$$
+1 \\cdot 3{,}75\\ \\mathrm{kg} = 3{,}75\\ \\mathrm{kg}
+$$
+
+**Svar:** 3,75 kg vatten`,
+                },
+                el: {
+                    question: `En ingjutningsmassa blandas av bas och härdare i förhållandet $2 : 1$. Hur mycket härdare behövs till 250 ml bas?`,
+                    answer: { value: 125, unit: 'ml' },
+                    solution: `Bas är 2 delar. En del är
+
+$$
+\\dfrac{250\\ \\mathrm{ml}}{2} = 125\\ \\mathrm{ml}
+$$
+
+Härdare är 1 del:
+
+$$
+1 \\cdot 125\\ \\mathrm{ml} = 125\\ \\mathrm{ml}
+$$
+
+**Svar:** 125 ml härdare`,
+                },
+                fordon: {
+                    question: `Spolarvätska blandas av koncentrat och vatten i förhållandet $1 : 2$. Hur mycket vatten behövs till 2 liter koncentrat?`,
+                    answer: { value: 4, unit: 'liter' },
+                    solution: `Koncentrat är 1 del, så en del är $2\\ \\text{liter}$.
+
+Vatten är 2 delar:
+
+$$
+2 \\cdot 2\\ \\text{liter} = 4\\ \\text{liter}
+$$
+
+**Svar:** 4 liter vatten`,
+                },
+                frisor: {
+                    question: `En hårfärg blandas av färg och oxidant i förhållandet $1 : 1{,}5$. Hur mycket oxidant behövs till 60 ml färg?`,
+                    answer: { value: 90, unit: 'ml' },
+                    solution: `Färg är 1 del, så en del är $60\\ \\mathrm{ml}$.
+
+Oxidant är 1,5 delar:
+
+$$
+1{,}5 \\cdot 60\\ \\mathrm{ml} = 90\\ \\mathrm{ml}
+$$
+
+**Svar:** 90 ml oxidant`,
+                },
+                handel: {
+                    question: `Ett kafé gör iskaffe av kaffe och mjölk i förhållandet $2 : 3$. Hur mycket mjölk behövs till 1,2 liter kaffe?`,
+                    answer: { value: 1.8, unit: 'liter' },
+                    solution: `Kaffe är 2 delar. En del är
+
+$$
+\\dfrac{1{,}2\\ \\text{liter}}{2} = 0{,}6\\ \\text{liter}
+$$
+
+Mjölk är 3 delar:
+
+$$
+3 \\cdot 0{,}6\\ \\text{liter} = 1{,}8\\ \\text{liter}
+$$
+
+**Svar:** 1,8 liter mjölk`,
+                },
+                hotell: {
+                    question: `Gröten till hotellets frukost kokas på havregryn och vatten i förhållandet $1 : 2$, räknat i deciliter. Hur mycket vatten behövs till 12 dl havregryn?`,
+                    answer: { value: 24, unit: 'dl' },
+                    solution: `Havregryn är 1 del, så en del är $12\\ \\mathrm{dl}$.
+
+Vatten är 2 delar:
+
+$$
+2 \\cdot 12\\ \\mathrm{dl} = 24\\ \\mathrm{dl}
+$$
+
+**Svar:** 24 dl vatten`,
+                },
+                industri: {
+                    question: `Skärvätska blandas av koncentrat och vatten i förhållandet $1 : 19$. Det finns 12 liter koncentrat kvar. Hur mycket vatten ska det blandas med?`,
+                    answer: { value: 228, unit: 'liter' },
+                    solution: `Koncentrat är 1 del, så en del är $12\\ \\text{liter}$.
+
+Vatten är 19 delar:
+
+$$
+19 \\cdot 12\\ \\text{liter} = 228\\ \\text{liter}
+$$
+
+**Svar:** 228 liter vatten`,
+                },
+                natur: {
+                    question: `Bränslet till en motorsåg blandas av bensin och tvåtaktsolja i förhållandet $50 : 1$. Hur mycket olja behövs till 10 liter bensin?`,
+                    answer: { value: 0.2, unit: 'liter' },
+                    solution: `Bensin är 50 delar. En del är
+
+$$
+\\dfrac{10\\ \\text{liter}}{50} = 0{,}2\\ \\text{liter}
+$$
+
+Olja är 1 del:
+
+$$
+1 \\cdot 0{,}2\\ \\text{liter} = 0{,}2\\ \\text{liter}
+$$
+
+**Svar:** 0,2 liter olja`,
+                },
+                restaurang: {
+                    question: `En bröddeg görs av mjöl och vatten i förhållandet $5 : 3$, räknat i vikt. Hur mycket vatten behövs till 2 000 g mjöl?`,
+                    answer: { value: 1200, unit: 'g' },
+                    solution: `Mjöl är 5 delar. En del är
+
+$$
+\\dfrac{2\\,000\\ \\mathrm{g}}{5} = 400\\ \\mathrm{g}
+$$
+
+Vatten är 3 delar:
+
+$$
+3 \\cdot 400\\ \\mathrm{g} = 1\\,200\\ \\mathrm{g}
+$$
+
+**Svar:** 1 200 g vatten`,
+                },
+                vvs: {
+                    question: `Vätskan i ett solfångarsystem blandas av glykol och vatten i förhållandet $2 : 3$. Hur mycket vatten behövs till 10 liter glykol?`,
+                    answer: { value: 15, unit: 'liter' },
+                    solution: `Glykol är 2 delar. En del är
+
+$$
+\\dfrac{10\\ \\text{liter}}{2} = 5\\ \\text{liter}
+$$
+
+Vatten är 3 delar:
+
+$$
+3 \\cdot 5\\ \\text{liter} = 15\\ \\text{liter}
+$$
+
+**Svar:** 15 liter vatten`,
+                },
+                vard: {
+                    question: `Ett rengöringsmedel för ytor ska spädas med vatten i förhållandet $1 : 49$, enligt flaskan. Hur mycket vatten behövs till 30 ml koncentrat?`,
+                    answer: { value: 1470, unit: 'ml' },
+                    solution: `Koncentrat är 1 del, så en del är $30\\ \\mathrm{ml}$.
+
+Vatten är 49 delar:
+
+$$
+49 \\cdot 30\\ \\mathrm{ml} = 1\\,470\\ \\mathrm{ml}
+$$
+
+**Svar:** 1 470 ml vatten`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett recept för 4 personer innehåller 6 dl mjölk. Hur mycket mjölk behövs till 8 personer?`,
+            answer: { value: 12, unit: 'dl' },
+            solution: `Dubbelt så många personer behöver dubbelt så mycket mjölk:
+
+$$ 2 \\cdot 6\\ \\mathrm{dl} = 12\\ \\mathrm{dl} $$
+
+**Svar:** 12 dl`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en klass är förhållandet mellan antalet flickor och antalet pojkar $3 : 2$. Det finns 12 flickor. Hur många pojkar finns det?`,
+            choices: [
+                `8 pojkar`,
+                `6 pojkar`,
+                `18 pojkar`,
+                `10 pojkar`,
+            ],
+            correct: 0,
+            solution: `Flickorna är 3 delar, så en del är $\\dfrac{12}{3} = 4$. Pojkarna är 2 delar:
+
+$$ 2 \\cdot 4 = 8 $$
+
+**Svar:** 8 pojkar`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Saft blandas av koncentrat och vatten i förhållandet $1 : 4$. Hur mycket koncentrat och hur mycket vatten behövs till 3 liter saft?`,
+            answer: { value: 0.6, unit: 'liter' },
+            solution: `Blandningen har $1 + 4 = 5$ delar. En del är
+
+$$
+\\dfrac{3\\ \\text{liter}}{5} = 0{,}6\\ \\text{liter}
+$$
+
+Koncentrat är 1 del:
+
+$$
+1 \\cdot 0{,}6\\ \\text{liter} = 0{,}6\\ \\text{liter}
+$$
+
+Vatten är 4 delar:
+
+$$
+4 \\cdot 0{,}6\\ \\text{liter} = 2{,}4\\ \\text{liter}
+$$
+
+Kontroll: $0{,}6 + 2{,}4 = 3$, alltså hela mängden.
+
+**Svar:** 0,6 liter koncentrat och 2,4 liter vatten`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidshemmet blandar saft till en utflykt. Koncentrat och vatten blandas i förhållandet $1 : 5$, och de behöver 9 liter saft. Hur mycket koncentrat och hur mycket vatten går åt?`,
+                    answer: { value: 1.5, unit: 'liter' },
+                    solution: `Blandningen har $1 + 5 = 6$ delar. En del är
+
+$$
+\\dfrac{9\\ \\text{liter}}{6} = 1{,}5\\ \\text{liter}
+$$
+
+Koncentrat är 1 del:
+
+$$
+1 \\cdot 1{,}5\\ \\text{liter} = 1{,}5\\ \\text{liter}
+$$
+
+Vatten är 5 delar:
+
+$$
+5 \\cdot 1{,}5\\ \\text{liter} = 7{,}5\\ \\text{liter}
+$$
+
+Kontroll: $1{,}5 + 7{,}5 = 9$, alltså hela mängden.
+
+**Svar:** 1,5 liter koncentrat och 7,5 liter vatten`,
+                },
+                bygg: {
+                    question: `Ett enkelt murbruk blandas av cement och sand i förhållandet $1 : 4$, räknat i volym. Murbruket ska vara 40 liter. Hur mycket cement och hur mycket sand behövs?`,
+                    answer: { value: 8, unit: 'liter' },
+                    solution: `Blandningen har $1 + 4 = 5$ delar. En del är
+
+$$
+\\dfrac{40\\ \\text{liter}}{5} = 8\\ \\text{liter}
+$$
+
+Cement är 1 del:
+
+$$
+1 \\cdot 8\\ \\text{liter} = 8\\ \\text{liter}
+$$
+
+Sand är 4 delar:
+
+$$
+4 \\cdot 8\\ \\text{liter} = 32\\ \\text{liter}
+$$
+
+Kontroll: $8 + 32 = 40$, alltså hela mängden.
+
+**Svar:** 8 liter cement och 32 liter sand`,
+                },
+                el: {
+                    question: `En ingjutningsmassa till en kabelskarv blandas av bas och härdare i förhållandet $2 : 1$. Skarven behöver 450 ml massa. Hur mycket bas och hur mycket härdare ska blandas?`,
+                    answer: { value: 300, unit: 'ml' },
+                    solution: `Blandningen har $2 + 1 = 3$ delar. En del är
+
+$$
+\\dfrac{450\\ \\mathrm{ml}}{3} = 150\\ \\mathrm{ml}
+$$
+
+Bas är 2 delar:
+
+$$
+2 \\cdot 150\\ \\mathrm{ml} = 300\\ \\mathrm{ml}
+$$
+
+Härdare är 1 del:
+
+$$
+1 \\cdot 150\\ \\mathrm{ml} = 150\\ \\mathrm{ml}
+$$
+
+Kontroll: $300 + 150 = 450$, alltså hela mängden.
+
+**Svar:** 300 ml bas och 150 ml härdare`,
+                },
+                fordon: {
+                    question: `Kylarvätskan i en bil blandas av glykol och vatten i förhållandet $2 : 3$. Kylsystemet rymmer 10 liter. Hur mycket glykol och hur mycket vatten behövs?`,
+                    answer: { value: 4, unit: 'liter' },
+                    solution: `Blandningen har $2 + 3 = 5$ delar. En del är
+
+$$
+\\dfrac{10\\ \\text{liter}}{5} = 2\\ \\text{liter}
+$$
+
+Glykol är 2 delar:
+
+$$
+2 \\cdot 2\\ \\text{liter} = 4\\ \\text{liter}
+$$
+
+Vatten är 3 delar:
+
+$$
+3 \\cdot 2\\ \\text{liter} = 6\\ \\text{liter}
+$$
+
+Kontroll: $4 + 6 = 10$, alltså hela mängden.
+
+**Svar:** 4 liter glykol och 6 liter vatten`,
+                },
+                frisor: {
+                    question: `En hårfärg blandas av färg och oxidant i förhållandet $1 : 2$. Till en kund behövs 120 ml färdig blandning. Hur mycket färg och hur mycket oxidant ska blandas?`,
+                    answer: { value: 40, unit: 'ml' },
+                    solution: `Blandningen har $1 + 2 = 3$ delar. En del är
+
+$$
+\\dfrac{120\\ \\mathrm{ml}}{3} = 40\\ \\mathrm{ml}
+$$
+
+Färg är 1 del:
+
+$$
+1 \\cdot 40\\ \\mathrm{ml} = 40\\ \\mathrm{ml}
+$$
+
+Oxidant är 2 delar:
+
+$$
+2 \\cdot 40\\ \\mathrm{ml} = 80\\ \\mathrm{ml}
+$$
+
+Kontroll: $40 + 80 = 120$, alltså hela mängden.
+
+**Svar:** 40 ml färg och 80 ml oxidant`,
+                },
+                handel: {
+                    question: `En kaffebutik gör en egen blandning av mörkrostat och ljusrostat kaffe i förhållandet $3 : 1$. De ska blanda 6 kg. Hur mycket av varje sort behövs?`,
+                    answer: { value: 4.5, unit: 'kg' },
+                    solution: `Blandningen har $3 + 1 = 4$ delar. En del är
+
+$$
+\\dfrac{6\\ \\mathrm{kg}}{4} = 1{,}5\\ \\mathrm{kg}
+$$
+
+Mörkrostat är 3 delar:
+
+$$
+3 \\cdot 1{,}5\\ \\mathrm{kg} = 4{,}5\\ \\mathrm{kg}
+$$
+
+Ljusrostat är 1 del:
+
+$$
+1 \\cdot 1{,}5\\ \\mathrm{kg} = 1{,}5\\ \\mathrm{kg}
+$$
+
+Kontroll: $4{,}5 + 1{,}5 = 6$, alltså hela mängden.
+
+**Svar:** 4,5 kg mörkrostat och 1,5 kg ljusrostat`,
+                },
+                hotell: {
+                    question: `Till hotellets frukostbuffé blandas apelsinjuice av koncentrat och vatten i förhållandet $1 : 3$. Det ska bli 16 liter juice. Hur mycket koncentrat och hur mycket vatten behövs?`,
+                    answer: { value: 4, unit: 'liter' },
+                    solution: `Blandningen har $1 + 3 = 4$ delar. En del är
+
+$$
+\\dfrac{16\\ \\text{liter}}{4} = 4\\ \\text{liter}
+$$
+
+Koncentrat är 1 del:
+
+$$
+1 \\cdot 4\\ \\text{liter} = 4\\ \\text{liter}
+$$
+
+Vatten är 3 delar:
+
+$$
+3 \\cdot 4\\ \\text{liter} = 12\\ \\text{liter}
+$$
+
+Kontroll: $4 + 12 = 16$, alltså hela mängden.
+
+**Svar:** 4 liter koncentrat och 12 liter vatten`,
+                },
+                industri: {
+                    question: `Skärvätskan till en svarv blandas av koncentrat och vatten i förhållandet $1 : 19$. Tanken rymmer 300 liter. Hur mycket koncentrat och hur mycket vatten behövs?`,
+                    answer: { value: 15, unit: 'liter' },
+                    solution: `Blandningen har $1 + 19 = 20$ delar. En del är
+
+$$
+\\dfrac{300\\ \\text{liter}}{20} = 15\\ \\text{liter}
+$$
+
+Koncentrat är 1 del:
+
+$$
+1 \\cdot 15\\ \\text{liter} = 15\\ \\text{liter}
+$$
+
+Vatten är 19 delar:
+
+$$
+19 \\cdot 15\\ \\text{liter} = 285\\ \\text{liter}
+$$
+
+Kontroll: $15 + 285 = 300$, alltså hela mängden.
+
+**Svar:** 15 liter koncentrat och 285 liter vatten`,
+                },
+                natur: {
+                    question: `Ett hästfoder blandas av havre och korn i förhållandet $2 : 3$, räknat i vikt. Hon ska blanda 80 kg. Hur mycket havre och hur mycket korn behövs?`,
+                    answer: { value: 32, unit: 'kg' },
+                    solution: `Blandningen har $2 + 3 = 5$ delar. En del är
+
+$$
+\\dfrac{80\\ \\mathrm{kg}}{5} = 16\\ \\mathrm{kg}
+$$
+
+Havre är 2 delar:
+
+$$
+2 \\cdot 16\\ \\mathrm{kg} = 32\\ \\mathrm{kg}
+$$
+
+Korn är 3 delar:
+
+$$
+3 \\cdot 16\\ \\mathrm{kg} = 48\\ \\mathrm{kg}
+$$
+
+Kontroll: $32 + 48 = 80$, alltså hela mängden.
+
+**Svar:** 32 kg havre och 48 kg korn`,
+                },
+                restaurang: {
+                    question: `En vinägrett blandas av olja och vinäger i förhållandet $3 : 1$. Köket ska göra 3 liter vinägrett. Hur mycket olja och hur mycket vinäger behövs?`,
+                    answer: { value: 2.25, unit: 'liter' },
+                    solution: `Blandningen har $3 + 1 = 4$ delar. En del är
+
+$$
+\\dfrac{3\\ \\text{liter}}{4} = 0{,}75\\ \\text{liter}
+$$
+
+Olja är 3 delar:
+
+$$
+3 \\cdot 0{,}75\\ \\text{liter} = 2{,}25\\ \\text{liter}
+$$
+
+Vinäger är 1 del:
+
+$$
+1 \\cdot 0{,}75\\ \\text{liter} = 0{,}75\\ \\text{liter}
+$$
+
+Kontroll: $2{,}25 + 0{,}75 = 3$, alltså hela mängden.
+
+**Svar:** 2,25 liter olja och 0,75 liter vinäger`,
+                },
+                vvs: {
+                    question: `Köldbäraren i en bergvärmepumps kollektor blandas av koncentrat och vatten i förhållandet $1 : 3$. Kollektorn rymmer 320 liter. Hur mycket koncentrat och hur mycket vatten behövs?`,
+                    answer: { value: 80, unit: 'liter' },
+                    solution: `Blandningen har $1 + 3 = 4$ delar. En del är
+
+$$
+\\dfrac{320\\ \\text{liter}}{4} = 80\\ \\text{liter}
+$$
+
+Koncentrat är 1 del:
+
+$$
+1 \\cdot 80\\ \\text{liter} = 80\\ \\text{liter}
+$$
+
+Vatten är 3 delar:
+
+$$
+3 \\cdot 80\\ \\text{liter} = 240\\ \\text{liter}
+$$
+
+Kontroll: $80 + 240 = 320$, alltså hela mängden.
+
+**Svar:** 80 liter koncentrat och 240 liter vatten`,
+                },
+                vard: {
+                    question: `Ett rengöringsmedel för ytor på avdelningen ska spädas med vatten i förhållandet $1 : 49$, enligt flaskan. Hur mycket koncentrat och hur mycket vatten går åt till en hink med 10 liter färdig lösning?`,
+                    answer: { value: 0.2, unit: 'liter' },
+                    solution: `Blandningen har $1 + 49 = 50$ delar. En del är
+
+$$
+\\dfrac{10\\ \\text{liter}}{50} = 0{,}2\\ \\text{liter}
+$$
+
+Koncentrat är 1 del:
+
+$$
+1 \\cdot 0{,}2\\ \\text{liter} = 0{,}2\\ \\text{liter}
+$$
+
+Vatten är 49 delar:
+
+$$
+49 \\cdot 0{,}2\\ \\text{liter} = 9{,}8\\ \\text{liter}
+$$
+
+Kontroll: $0{,}2 + 9{,}8 = 10$, alltså hela mängden.
+
+**Svar:** 0,2 liter koncentrat och 9,8 liter vatten`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ida och Leo har startat ett företag. Ida satsade 30 000 kr och Leo 20 000 kr. Vinsten, 15 000 kr, delas i samma förhållande som de satsade. Hur mycket får Ida?`,
+            answer: { value: 9000, unit: 'kr' },
+            solution: `Förhållandet är $30\\,000 : 20\\,000 = 3 : 2$, alltså 5 delar. En del är
+
+$$ \\dfrac{15\\,000\\ \\mathrm{kr}}{5} = 3\\,000\\ \\mathrm{kr} $$
+
+Ida får 3 delar:
+
+$$ 3 \\cdot 3\\,000\\ \\mathrm{kr} = 9\\,000\\ \\mathrm{kr} $$
+
+**Svar:** 9 000 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett recept på 4 portioner innehåller 300 g köttfärs. Hur mycket köttfärs behövs till 10 portioner?`,
+            answer: { value: 750, unit: 'g' },
+            solution: `Antalet portioner multipliceras med $\\dfrac{10}{4} = 2{,}5$. Lika mycket ökar köttfärsen:
+
+$$ 2{,}5 \\cdot 300\\ \\mathrm{g} = 750\\ \\mathrm{g} $$
+
+**Svar:** 750 g`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En betong blandas av cement, sand och sten i förhållandet $1 : 2 : 3$. Hur stor del av blandningen är sten?`,
+            choices: [
+                `$\\dfrac{1}{3}$`,
+                `$\\dfrac{3}{5}$`,
+                `$\\dfrac{1}{2}$`,
+                `$\\dfrac{3}{4}$`,
+            ],
+            correct: 2,
+            solution: `Blandningen har $1 + 2 + 3 = 6$ delar, och stenen är 3 av dem:
+
+$$ \\dfrac{3}{6} = \\dfrac{1}{2} $$
+
+**Svar:** $\\dfrac{1}{2}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Kylarvätska blandas av glykol och vatten i förhållandet $1 : 1$. Hur många procent glykol innehåller den?`,
+            answer: { value: 50, unit: '%' },
+            solution: `Blandningen har $1 + 1 = 2$ delar, och glykolen är en av dem:
+
+$$ \\dfrac{1}{2} = 0{,}5 = 50\\ \\% $$
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Elias blandar saft med 2 dl koncentrat och 10 dl vatten. Vilket förhållande har han använt?`,
+            choices: [
+                `$1 : 5$`,
+                `$1 : 6$`,
+                `$2 : 12$`,
+                `$5 : 1$`,
+            ],
+            correct: 0,
+            solution: `Förhållandet är $2 : 10$. Båda talen delas med 2:
+
+$$ 2 : 10 = 1 : 5 $$
+
+Det är koncentrat till vatten, så $1 : 5$ och inte $5 : 1$.
+
+**Svar:** $1 : 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Färg till en vägg blandas av vit och blå färg i förhållandet $5 : 1$. Maja har 1,5 liter blå färg. Hur mycket färg blir det sammanlagt om hon använder all blå färg?`,
+            answer: { value: 9, unit: 'liter' },
+            solution: `Den blå färgen är 1 del, så en del är 1,5 liter. Sammanlagt är det $5 + 1 = 6$ delar:
+
+$$ 6 \\cdot 1{,}5\\ \\text{liter} = 9\\ \\text{liter} $$
+
+**Svar:** 9 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bränslet till en tvåtaktsmotor ska blandas av bensin och olja i förhållandet $50 : 1$. Noah har redan hällt 0,15 liter olja i en dunk. Hur mycket bensin ska han fylla på?`,
+            answer: { value: 7.5, unit: 'liter' },
+            solution: `Oljan är 1 del, så en del är 0,15 liter. Bensinen är 50 delar:
+
+$$ 50 \\cdot 0{,}15\\ \\text{liter} = 7{,}5\\ \\text{liter} $$
+
+**Svar:** 7,5 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En saft är blandad av 3 dl koncentrat och 12 dl vatten. Den smakar för sött, och Alva vill ha förhållandet $1 : 6$. Hur mycket vatten ska hon hälla i?`,
+            answer: { value: 6, unit: 'dl' },
+            solution: `Koncentratet är kvar, 3 dl, och ska vara 1 del. Vattnet ska vara 6 delar:
+
+$$ 6 \\cdot 3\\ \\mathrm{dl} = 18\\ \\mathrm{dl} $$
+
+Det finns redan 12 dl vatten, så hon ska hälla i
+
+$$ 18\\ \\mathrm{dl} - 12\\ \\mathrm{dl} = 6\\ \\mathrm{dl} $$
+
+**Svar:** 6 dl`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två sorters saft blandas. Den ena är blandad $1 : 4$ och den andra $1 : 5$. Vilken är starkast, alltså har störst andel koncentrat?`,
+            choices: [
+                `Saften blandad $1 : 5$`,
+                `De är lika starka.`,
+                `Det går inte att avgöra utan att veta mängderna.`,
+                `Saften blandad $1 : 4$`,
+            ],
+            correct: 3,
+            solution: `I $1 : 4$ är koncentratet $\\dfrac{1}{5} = 20\\ \\%$ av saften. I $1 : 5$ är det $\\dfrac{1}{6} \\approx 17\\ \\%$. Andelen beror inte på hur mycket som blandas.
+
+**Svar:** Saften blandad $1 : 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En saltlösning görs av salt och vatten i förhållandet $1 : 9$, räknat i vikt. Hur många gram salt finns i 2,5 kg lösning?`,
+            answer: { value: 250, unit: 'g' },
+            solution: `Lösningen har $1 + 9 = 10$ delar, och 2,5 kg är 2 500 g. En del är
+
+$$ \\dfrac{2\\,500\\ \\mathrm{g}}{10} = 250\\ \\mathrm{g} $$
+
+Saltet är 1 del.
+
+**Svar:** 250 g`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Kakel ska fogas, och fogen blandas av fogpulver och vatten i förhållandet $5 : 1$, räknat i vikt. Hugo behöver 2,4 kg färdig fog. Hur mycket pulver ska han använda?`,
+            answer: { value: 2, unit: 'kg' },
+            solution: `Fogen har $5 + 1 = 6$ delar. En del är
+
+$$ \\dfrac{2{,}4\\ \\mathrm{kg}}{6} = 0{,}4\\ \\mathrm{kg} $$
+
+Pulvret är 5 delar:
+
+$$ 5 \\cdot 0{,}4\\ \\mathrm{kg} = 2\\ \\mathrm{kg} $$
+
+**Svar:** 2 kg`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett recept för 6 personer innehåller 4 dl grädde. Sofia påstår att det går åt 6 dl till 8 personer, eftersom två personer till behöver två deciliter till. Har hon rätt?`,
+            choices: [
+                `Ja, två personer till behöver 2 dl till.`,
+                `Nej, det behövs ungefär 5,3 dl.`,
+                `Nej, det behövs 8 dl.`,
+                `Nej, det behövs ungefär 3 dl.`,
+            ],
+            correct: 1,
+            solution: `Grädden per person är $\\dfrac{4}{6}$ dl, inte 1 dl. Till 8 personer behövs
+
+$$ 8 \\cdot \\dfrac{4}{6}\\ \\mathrm{dl} = \\dfrac{32}{6}\\ \\mathrm{dl} \\approx 5{,}3\\ \\mathrm{dl} $$
+
+**Svar:** Nej, det behövs ungefär 5,3 dl.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en blandning av glykol och vatten är förhållandet $1 : 3$. Den innehåller 12 liter. Hur mycket glykol måste tillsättas för att förhållandet ska bli $1 : 2$?`,
+            answer: { value: 1.5, unit: 'liter' },
+            solution: `Blandningen har 4 delar, så en del är $\\dfrac{12}{4} = 3$ liter. Den innehåller 3 liter glykol och 9 liter vatten.
+
+Vattnet ändras inte. I förhållandet $1 : 2$ är vattnet 2 delar, så en del är $\\dfrac{9}{2} = 4{,}5$ liter. Det ska alltså finnas 4,5 liter glykol, och
+
+$$ 4{,}5\\ \\text{liter} - 3\\ \\text{liter} = 1{,}5\\ \\text{liter} $$
+
+måste tillsättas.
+
+**Svar:** 1,5 liter`,
+        },
+    ],
+    'ma1a-1.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $4^3$.`,
+            answer: { value: 64, unit: '' },
+            solution: `$$ 4^3 = 4 \\cdot 4 \\cdot 4 = 64 $$
+
+**Svar:** 64`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket uttryck är detsamma som $7 \\cdot 7 \\cdot 7 \\cdot 7$?`,
+            choices: [
+                `$7 \\cdot 4$`,
+                `$4^7$`,
+                `$7^4$`,
+                `$7^7$`,
+            ],
+            correct: 2,
+            solution: `Basen 7 står fyra gånger, så exponenten är 4.
+
+**Svar:** $7^4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv $10^4$ som ett tal.`,
+            answer: { value: 10000, unit: '' },
+            solution: `Exponenten 4 är antalet nollor:
+
+$$ 10^4 = 10\\,000 $$
+
+**Svar:** 10 000`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken är basen i potensen $6^2$?`,
+            choices: [
+                `6`,
+                `2`,
+                `12`,
+                `36`,
+            ],
+            correct: 0,
+            solution: `Basen är talet som multipliceras, alltså 6. Exponenten är 2.
+
+**Svar:** 6`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $3 \\cdot 10^2$.`,
+            answer: { value: 300, unit: '' },
+            solution: `$$ 3 \\cdot 10^2 = 3 \\cdot 100 = 300 $$
+
+**Svar:** 300`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket tal är $10^{-2}$?`,
+            choices: [
+                `$-100$`,
+                `0,1`,
+                `$-20$`,
+                `0,01`,
+            ],
+            correct: 3,
+            solution: `Negativ exponent ger ett tal mindre än 1. $10^{-2}$ är en hundradel:
+
+$$ 10^{-2} = 0{,}01 $$
+
+**Svar:** 0,01`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett kvadratiskt rum har sidan 4 m. Hur stor är golvarean?`,
+            answer: { value: 16, unit: 'm²' },
+            solution: `$$ 4^2 = 4 \\cdot 4 = 16 $$
+
+**Svar:** $16\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $(-3)^2$ och $-3^2$.`,
+            choices: [
+                `9 och $-9$`,
+                `9 och 9`,
+                `$-9$ och $-9$`,
+                `$-9$ och 9`,
+            ],
+            correct: 0,
+            solution: `I $(-3)^2$ är hela $-3$ basen:
+
+$$ (-3)^2 = (-3) \\cdot (-3) = 9 $$
+
+I $-3^2$ är bara 3 upphöjt:
+
+$$ -3^2 = -(3 \\cdot 3) = -9 $$
+
+**Svar:** 9 och $-9$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $2 \\cdot 3^2 + 1$.`,
+            answer: { value: 19, unit: '' },
+            solution: `Potensen först, sedan multiplikation och sist addition:
+
+$$ 2 \\cdot 3^2 + 1 = 2 \\cdot 9 + 1 = 18 + 1 = 19 $$
+
+**Svar:** 19`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $6{,}5 \\cdot 10^4$.`,
+            answer: { value: 65000, unit: '' },
+            solution: `Gånger $10^4$ flyttar decimaltecknet fyra steg åt höger:
+
+$$ 6{,}5 \\cdot 10^4 = 65\\,000 $$
+
+**Svar:** 65 000`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $3{,}7 \\cdot 10^{-2}$.`,
+            answer: { value: 0.037, unit: '' },
+            solution: `Gånger $10^{-2}$ flyttar decimaltecknet två steg åt vänster:
+
+$$ 3{,}7 \\cdot 10^{-2} = 0{,}037 $$
+
+**Svar:** 0,037`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv 1 000 000 som en tiopotens.`,
+            choices: [
+                `$10^7$`,
+                `$10^5$`,
+                `$6^{10}$`,
+                `$10^6$`,
+            ],
+            correct: 3,
+            solution: `Talet har sex nollor:
+
+$$ 1\\,000\\,000 = 10^6 $$
+
+**Svar:** $10^6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En kub har sidan 3 dm. Hur stor är volymen? Svara i liter. (1 dm³ är 1 liter.)`,
+            answer: { value: 27, unit: 'liter' },
+            solution: `$$ 3^3 = 3 \\cdot 3 \\cdot 3 = 27 $$
+
+Volymen är $27\\ \\mathrm{dm}^3$, alltså 27 liter.
+
+**Svar:** 27 liter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Amir räknar $4 \\cdot 2^2$ och får 64. Vad har han gjort?`,
+            choices: [
+                `Han har räknat rätt.`,
+                `Han har räknat $4 \\cdot 2 = 8$ först och sedan $8^2$.`,
+                `Han har räknat $4^2 \\cdot 2^2$.`,
+                `Han har räknat $4 + 2^2$.`,
+            ],
+            correct: 1,
+            solution: `$8^2 = 64$, så han har multiplicerat först. Potensen ska räknas före multiplikationen:
+
+$$ 4 \\cdot 2^2 = 4 \\cdot 4 = 16 $$
+
+**Svar:** Han har räknat $4 \\cdot 2 = 8$ först och sedan $8^2$.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett sparande på 10 000 kr fördubblas på 10 år. Efter 30 år har det fördubblats tre gånger. Hur mycket är sparandet då värt?`,
+            answer: { value: 80000, unit: 'kr' },
+            solution: `Tre fördubblingar är att multiplicera med 2 tre gånger:
+
+$$ 10\\,000 \\cdot 2^3 = 10\\,000 \\cdot 8 = 80\\,000 $$
+
+**Svar:** 80 000 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket tal är störst?`,
+            choices: [
+                `$2^5$`,
+                `$5^2$`,
+                `$3^3$`,
+                `$10^1$`,
+            ],
+            correct: 0,
+            solution: `$2^5 = 32$, $5^2 = 25$, $3^3 = 27$ och $10^1 = 10$.
+
+**Svar:** $2^5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket tal ska stå i rutan? $0{,}045 = 4{,}5 \\cdot 10^{\\square}$`,
+            answer: { value: -2, unit: '' },
+            solution: `Från 4,5 till 0,045 flyttas decimaltecknet två steg åt vänster. Det är gånger $10^{-2}$:
+
+$$ 4{,}5 \\cdot 10^{-2} = 0{,}045 $$
+
+**Svar:** $-2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kub har sidan 2 m. Sidan fördubblas till 4 m. Hur många gånger större blir volymen?`,
+            choices: [
+                `2 gånger`,
+                `4 gånger`,
+                `6 gånger`,
+                `8 gånger`,
+            ],
+            correct: 3,
+            solution: `Volymerna är
+
+$$ 2^3 = 8 \\qquad 4^3 = 64 $$
+
+kubikmeter, och $\\dfrac{64}{8} = 8$.
+
+**Svar:** 8 gånger`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En cisternbil rymmer 30 m³. Hur många liter är det? Svara med en tiopotens. (1 m³ är $10^3$ liter.)`,
+            answer: { value: 30000, unit: 'liter' },
+            solution: `Varje kubikmeter är $10^3$ liter:
+
+$$ 30 \\cdot 10^3 = 3 \\cdot 10 \\cdot 10^3 = 3 \\cdot 10^4 $$
+
+**Svar:** $3 \\cdot 10^4$ liter, alltså 30 000 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{10^5}{10^2}$.`,
+            answer: { value: 1000, unit: '' },
+            solution: `Täljaren är 100 000 och nämnaren 100:
+
+$$ \\dfrac{10^5}{10^2} = \\dfrac{100\\,000}{100} = 1\\,000 = 10^3 $$
+
+Exponenterna subtraheras: $5 - 2 = 3$.
+
+**Svar:** 1 000`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En bakterie delar sig en gång i timmen, så antalet fördubblas varje timme. Hur många bakterier finns efter 10 timmar om det fanns en från början?`,
+            answer: { value: 1024, unit: 'bakterier' },
+            solution: `Efter 10 fördubblingar är antalet
+
+$$ 2^{10} = 1\\,024 $$
+
+**Svar:** 1 024 bakterier`,
+        },
+    ],
+    'ma1a-1.7': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder prefixet kilo?`,
+            choices: [
+                `hundra`,
+                `tusen`,
+                `miljon`,
+                `en tusendel`,
+            ],
+            correct: 1,
+            solution: `Kilo betyder tusen, $10^3$. Ett kilogram är 1 000 gram.
+
+**Svar:** tusen`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många gram är 3,5 kg?`,
+            answer: { value: 3500, unit: 'g' },
+            solution: `$1\\ \\mathrm{kg} = 1\\,000\\ \\mathrm{g}$, så
+
+$$ 3{,}5 \\cdot 1\\,000\\ \\mathrm{g} = 3\\,500\\ \\mathrm{g} $$
+
+**Svar:** 3 500 g`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många meter är 250 mm?`,
+            answer: { value: 0.25, unit: 'm' },
+            solution: `$1\\ \\mathrm{m} = 1\\,000\\ \\mathrm{mm}$. Till en större enhet dividerar vi:
+
+$$ \\dfrac{250}{1\\,000}\\ \\mathrm{m} = 0{,}25\\ \\mathrm{m} $$
+
+**Svar:** 0,25 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En laddare till en mobil ger strömmen 2 100 mA. Hur många ampere är det?`,
+            answer: { value: 2.1, unit: 'A' },
+            solution: `Prefixen ger sambandet $1\\ \\mathrm{A} = 1\\,000\\ \\mathrm{mA}$.
+
+Vi byter till en större enhet, så mätetalet blir mindre. Vi dividerar med 1 000:
+
+$$
+2\\,100\\ \\mathrm{mA} = \\dfrac{2\\,100}{1\\,000}\\ \\mathrm{A} = 2{,}1\\ \\mathrm{A}
+$$
+
+**Svar:** 2,1 A`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidshemmet ska baka, och receptet räknar i gram. I skafferiet finns en påse med 1,2 kg vetemjöl. Hur många gram är det?`,
+                    answer: { value: 1200, unit: 'g' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{kg} = 1\\,000\\ \\mathrm{g}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+1{,}2\\ \\mathrm{kg} = 1{,}2 \\cdot 1\\,000\\ \\mathrm{g} = 1\\,200\\ \\mathrm{g}
+$$
+
+**Svar:** 1 200 g`,
+                },
+                bygg: {
+                    question: `En byggplast som ska fungera som fuktspärr har tjockleken 0,15 mm. På förpackningen anges tjockleken i mikrometer. Hur många mikrometer är det?`,
+                    answer: { value: 150, unit: 'µm' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{mm} = 1\\,000\\ \\mu\\mathrm{m}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+0{,}15\\ \\mathrm{mm} = 0{,}15 \\cdot 1\\,000\\ \\mu\\mathrm{m} = 150\\ \\mu\\mathrm{m}
+$$
+
+**Svar:** 150 µm`,
+                },
+                el: {
+                    question: `Ett element har effekten 3,6 kW. Hur många watt är det?`,
+                    answer: { value: 3600, unit: 'W' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{kW} = 1\\,000\\ \\mathrm{W}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+3{,}6\\ \\mathrm{kW} = 3{,}6 \\cdot 1\\,000\\ \\mathrm{W} = 3\\,600\\ \\mathrm{W}
+$$
+
+**Svar:** 3 600 W`,
+                },
+                fordon: {
+                    question: `Däcktrycket i en personbil ska vara 250 kPa. Hur många pascal är det?`,
+                    answer: { value: 250000, unit: 'Pa' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{kPa} = 1\\,000\\ \\mathrm{Pa}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+250\\ \\mathrm{kPa} = 250 \\cdot 1\\,000\\ \\mathrm{Pa} = 250\\,000\\ \\mathrm{Pa}
+$$
+
+**Svar:** 250 000 Pa`,
+                },
+                frisor: {
+                    question: `Ett hårstrå är 0,05 mm tjockt. Hur många mikrometer är det?`,
+                    answer: { value: 50, unit: 'µm' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{mm} = 1\\,000\\ \\mu\\mathrm{m}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+0{,}05\\ \\mathrm{mm} = 0{,}05 \\cdot 1\\,000\\ \\mu\\mathrm{m} = 50\\ \\mu\\mathrm{m}
+$$
+
+**Svar:** 50 µm`,
+                },
+                handel: {
+                    question: `Jämförpriset för en flaska ska anges i kronor per liter. Flaskan innehåller 330 ml. Hur många liter är det?`,
+                    answer: { value: 0.33, unit: 'l' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{l} = 1\\,000\\ \\mathrm{ml}$.
+
+Vi byter till en större enhet, så mätetalet blir mindre. Vi dividerar med 1 000:
+
+$$
+330\\ \\mathrm{ml} = \\dfrac{330}{1\\,000}\\ \\mathrm{l} = 0{,}33\\ \\mathrm{l}
+$$
+
+**Svar:** 0,33 l`,
+                },
+                hotell: {
+                    question: `Hotellets solceller producerade 1,5 MWh el under ett år. Hur många kilowattimmar är det?`,
+                    answer: { value: 1500, unit: 'kWh' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{MWh} = 1\\,000\\ \\mathrm{kWh}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+1{,}5\\ \\mathrm{MWh} = 1{,}5 \\cdot 1\\,000\\ \\mathrm{kWh} = 1\\,500\\ \\mathrm{kWh}
+$$
+
+**Svar:** 1 500 kWh`,
+                },
+                industri: {
+                    question: `En axel får avvika högst 0,05 mm från ritningens mått. Hur många mikrometer är det?`,
+                    answer: { value: 50, unit: 'µm' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{mm} = 1\\,000\\ \\mu\\mathrm{m}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+0{,}05\\ \\mathrm{mm} = 0{,}05 \\cdot 1\\,000\\ \\mu\\mathrm{m} = 50\\ \\mu\\mathrm{m}
+$$
+
+**Svar:** 50 µm`,
+                },
+                natur: {
+                    question: `Ett elstängsel till hästhagen ger pulser med spänningen 4,5 kV. Hur många volt är det?`,
+                    answer: { value: 4500, unit: 'V' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{kV} = 1\\,000\\ \\mathrm{V}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+4{,}5\\ \\mathrm{kV} = 4{,}5 \\cdot 1\\,000\\ \\mathrm{V} = 4\\,500\\ \\mathrm{V}
+$$
+
+**Svar:** 4 500 V`,
+                },
+                restaurang: {
+                    question: `Ett paket saffran innehåller 0,25 g. Hur många milligram är det?`,
+                    answer: { value: 250, unit: 'mg' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{g} = 1\\,000\\ \\mathrm{mg}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+0{,}25\\ \\mathrm{g} = 0{,}25 \\cdot 1\\,000\\ \\mathrm{mg} = 250\\ \\mathrm{mg}
+$$
+
+**Svar:** 250 mg`,
+                },
+                vvs: {
+                    question: `En värmepump har den största effekten 8 200 W. Hur många kilowatt är det?`,
+                    answer: { value: 8.2, unit: 'kW' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{kW} = 1\\,000\\ \\mathrm{W}$.
+
+Vi byter till en större enhet, så mätetalet blir mindre. Vi dividerar med 1 000:
+
+$$
+8\\,200\\ \\mathrm{W} = \\dfrac{8\\,200}{1\\,000}\\ \\mathrm{kW} = 8{,}2\\ \\mathrm{kW}
+$$
+
+**Svar:** 8,2 kW`,
+                },
+                vard: {
+                    question: `En tablett innehåller 0,25 mg av ett läkemedel. I läkemedelslistan anges mängden i mikrogram. Hur många mikrogram är det?`,
+                    answer: { value: 250, unit: 'µg' },
+                    solution: `Prefixen ger sambandet $1\\ \\mathrm{mg} = 1\\,000\\ \\mu\\mathrm{g}$.
+
+Vi byter till en mindre enhet, så mätetalet blir större. Vi multiplicerar med 1 000:
+
+$$
+0{,}25\\ \\mathrm{mg} = 0{,}25 \\cdot 1\\,000\\ \\mu\\mathrm{g} = 250\\ \\mu\\mathrm{g}
+$$
+
+**Svar:** 250 µg`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket tal är $3 \\cdot 10^4$ skrivet som ett vanligt tal?`,
+            choices: [
+                `3 000`,
+                `300 000`,
+                `30 000`,
+                `12`,
+            ],
+            correct: 2,
+            solution: `Gånger $10^4$ flyttar decimaltecknet fyra steg åt höger:
+
+$$ 3 \\cdot 10^4 = 30\\,000 $$
+
+**Svar:** 30 000`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket tal är skrivet i grundpotensform?`,
+            choices: [
+                `$45 \\cdot 10^3$`,
+                `$0{,}6 \\cdot 10^2$`,
+                `$10 \\cdot 10^5$`,
+                `$7{,}2 \\cdot 10^6$`,
+            ],
+            correct: 3,
+            solution: `I grundpotensform står ett tal mellan 1 och 10 framför tiopotensen. Bara 7,2 uppfyller det.
+
+**Svar:** $7{,}2 \\cdot 10^6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En mobil har ett minne på 128 GB. Hur många megabyte är det? (1 GB = 1 000 MB.)`,
+            answer: { value: 128000, unit: 'MB' },
+            solution: `$$ 128 \\cdot 1\\,000\\ \\mathrm{MB} = 128\\,000\\ \\mathrm{MB} $$
+
+**Svar:** 128 000 MB`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv 6 200 000 i grundpotensform.`,
+            answer: { value: 6200000, unit: '' },
+            solution: `Decimaltecknet flyttas sex steg åt vänster, så att 6,2 återstår:
+
+$$ 6\\,200\\,000 = 6{,}2 \\cdot 10^6 $$
+
+**Svar:** $6{,}2 \\cdot 10^6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv 0,0058 i grundpotensform.`,
+            answer: { value: 0.0058, unit: '' },
+            solution: `Decimaltecknet flyttas tre steg åt höger, så att 5,8 återstår. Talet är litet, så exponenten är negativ:
+
+$$ 0{,}0058 = 5{,}8 \\cdot 10^{-3} $$
+
+**Svar:** $5{,}8 \\cdot 10^{-3}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Räknaren visar 3.4E-5. Vilket tal är det?`,
+            choices: [
+                `0,000034`,
+                `340 000`,
+                `−340 000`,
+                `0,00034`,
+            ],
+            correct: 0,
+            solution: `3.4E-5 betyder $3{,}4 \\cdot 10^{-5}$. Decimaltecknet flyttas fem steg åt vänster:
+
+$$ 3{,}4 \\cdot 10^{-5} = 0{,}000034 $$
+
+**Svar:** 0,000034`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En elbil har ett batteri på 60 kWh. Hur många wattimmar är det? Svara i grundpotensform.`,
+            answer: { value: 60000, unit: 'Wh' },
+            solution: `$1\\ \\mathrm{kWh} = 1\\,000\\ \\mathrm{Wh}$:
+
+$$ 60 \\cdot 1\\,000\\ \\mathrm{Wh} = 60\\,000\\ \\mathrm{Wh} = 6 \\cdot 10^4\\ \\mathrm{Wh} $$
+
+**Svar:** $6 \\cdot 10^4$ Wh`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ordna från minst till störst: 0,4 mg, 300 µg, 0,0005 g.`,
+            choices: [
+                `0,0005 g, 0,4 mg, 300 µg`,
+                `300 µg, 0,4 mg, 0,0005 g`,
+                `0,4 mg, 300 µg, 0,0005 g`,
+                `300 µg, 0,0005 g, 0,4 mg`,
+            ],
+            correct: 1,
+            solution: `Skriv alla i mikrogram. $0{,}4\\ \\mathrm{mg} = 400\\ \\mu\\mathrm{g}$ och $0{,}0005\\ \\mathrm{g} = 0{,}5\\ \\mathrm{mg} = 500\\ \\mu\\mathrm{g}$. Ordningen blir 300 µg, 400 µg, 500 µg.
+
+**Svar:** 300 µg, 0,4 mg, 0,0005 g`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En lampa har effekten 8 W. Hur många kilowatt är det?`,
+            answer: { value: 0.008, unit: 'kW' },
+            solution: `$1\\ \\mathrm{kW} = 1\\,000\\ \\mathrm{W}$. Till en större enhet dividerar vi:
+
+$$ \\dfrac{8}{1\\,000}\\ \\mathrm{kW} = 0{,}008\\ \\mathrm{kW} $$
+
+**Svar:** 0,008 kW`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Avståndet från jorden till solen är ungefär 150 miljoner km. Skriv det i grundpotensform.`,
+            answer: { value: 150000000, unit: 'km' },
+            solution: `En miljon är $10^6$:
+
+$$ 150 \\cdot 10^6 = 150\\,000\\,000 = 1{,}5 \\cdot 10^8 $$
+
+**Svar:** $1{,}5 \\cdot 10^8$ km`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En droppe vatten har volymen 0,05 ml och innehåller ungefär $1{,}7 \\cdot 10^{21}$ molekyler. Hur många molekyler finns i en liter vatten?`,
+            answer: { value: 3.4e+25, unit: 'molekyler' },
+            solution: `En liter är 1 000 ml, så en liter är
+
+$$ \\dfrac{1\\,000}{0{,}05} = 20\\,000 $$
+
+droppar. Antalet molekyler är
+
+$$ 20\\,000 \\cdot 1{,}7 \\cdot 10^{21} = 3{,}4 \\cdot 10^{25} $$
+
+**Svar:** Ungefär $3{,}4 \\cdot 10^{25}$ molekyler`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett hårstrå växer ungefär 0,4 mm per dygn. Hur många mikrometer per timme är det? Avrunda till heltal.`,
+            answer: { value: 17, unit: 'µm' },
+            solution: `Först i mikrometer: $0{,}4\\ \\mathrm{mm} = 400\\ \\mu\\mathrm{m}$. Ett dygn har 24 timmar:
+
+$$ \\dfrac{400}{24} \\approx 16{,}7 $$
+
+**Svar:** Cirka 17 µm per timme`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket av talen är störst?`,
+            choices: [
+                `$9{,}8 \\cdot 10^5$`,
+                `$1{,}2 \\cdot 10^6$`,
+                `$50 \\cdot 10^4$`,
+                `$0{,}9 \\cdot 10^6$`,
+            ],
+            correct: 1,
+            solution: `Som vanliga tal: 980 000, 1 200 000, 500 000 och 900 000.
+
+**Svar:** $1{,}2 \\cdot 10^6$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En vattenkokare har effekten 2 kW och är på i 3 minuter. Energin är effekten gånger tiden. Hur många kilowattimmar går åt?`,
+            answer: { value: 0.1, unit: 'kWh' },
+            solution: `Tre minuter är $\\dfrac{3}{60} = 0{,}05$ timmar:
+
+$$ 2\\ \\mathrm{kW} \\cdot 0{,}05\\ \\mathrm{h} = 0{,}1\\ \\mathrm{kWh} $$
+
+**Svar:** 0,1 kWh`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Wilma påstår att 1 m² är 100 dm², eftersom 1 m är 10 dm. Har hon rätt?`,
+            choices: [
+                `Nej, 1 m² är 10 dm².`,
+                `Nej, 1 m² är 1 000 dm².`,
+                `Ja, eftersom $10 \\cdot 10 = 100$.`,
+                `Nej, 1 m² är 20 dm².`,
+            ],
+            correct: 2,
+            solution: `En kvadrat med sidan 1 m har sidan 10 dm. Arean är
+
+$$ 10\\ \\mathrm{dm} \\cdot 10\\ \\mathrm{dm} = 100\\ \\mathrm{dm}^2 $$
+
+**Svar:** Ja, eftersom $10 \\cdot 10 = 100$.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett datorchip har transistorer som är 5 nm breda. Hur många sådana får plats bredvid varandra på 1 mm?`,
+            answer: { value: 200000, unit: 'transistorer' },
+            solution: `$1\\ \\mathrm{mm} = 10^{-3}\\ \\mathrm{m}$ och $5\\ \\mathrm{nm} = 5 \\cdot 10^{-9}\\ \\mathrm{m}$:
+
+$$ \\dfrac{10^{-3}}{5 \\cdot 10^{-9}} = 200\\,000 $$
+
+**Svar:** 200 000 transistorer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett kärnkraftverk producerar 1,1 GW. Ett hushåll använder i genomsnitt 2 kW. Hur många sådana hushåll räcker effekten till?`,
+            answer: { value: 550000, unit: 'hushåll' },
+            solution: `$1{,}1\\ \\mathrm{GW} = 1{,}1 \\cdot 10^9\\ \\mathrm{W}$ och $2\\ \\mathrm{kW} = 2 \\cdot 10^3\\ \\mathrm{W}$:
+
+$$ \\dfrac{1{,}1 \\cdot 10^9}{2 \\cdot 10^3} = 550\\,000 $$
+
+**Svar:** 550 000 hushåll`,
+        },
+    ],
     'ma1a-4.1': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {

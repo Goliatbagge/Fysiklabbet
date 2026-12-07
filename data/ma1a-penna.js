@@ -4284,4 +4284,616 @@
   });
 
   /* ===== slut etapp 8 ===== */
+  /* ===== ma1a-3.5 till 3.8 (etapp 9) ===== */
+  /* Tabellerna för ma1a-3.6 är genererade tillsammans med textlösningarna (samma tal). */
+  var FAKTURA = {
+    standard: { as: '59', ns: '4', nx: '4x', Ys: '2 135', Rs: '2 076', xs: '519', rub: 'Låt x vara priset för en biljett', psv: 'Svar: 519 kr' },
+    barn: { as: '3 600', ns: '12', nx: '12x', Ys: '9 600', Rs: '6 000', xs: '500', rub: 'Låt x vara kostnaden per ungdom', psv: 'Svar: 500 kr per ungdom' },
+    bygg: { as: '4 800', ns: '9', nx: '9x', Ys: '11 280', Rs: '6 480', xs: '720', rub: 'Låt x vara timpriset', psv: 'Svar: 720 kr per timme' },
+    el: { as: '495', ns: '3', nx: '3x', Ys: '2 415', Rs: '1 920', xs: '640', rub: 'Låt x vara timpriset', psv: 'Svar: 640 kr per timme' },
+    fordon: { as: '2 350', ns: '2,5', nx: '2,5x', Ys: '4 975', Rs: '2 625', xs: '1 050', rub: 'Låt x vara timpriset', psv: 'Svar: 1 050 kr per timme' },
+    frisor: { as: '690', ns: '60', nx: '60x', Ys: '870', Rs: '180', xs: '3', rub: 'Låt x vara priset per gram', psv: 'Svar: 3 kr per gram' },
+    handel: { as: '18 000', ns: '40', nx: '40x', Ys: '21 200', Rs: '3 200', xs: '80', rub: 'Låt x vara provisionen', psv: 'Svar: 80 kr per abonnemang' },
+    hotell: { as: '2 500', ns: '24', nx: '24x', Ys: '11 980', Rs: '9 480', xs: '395', rub: 'Låt x vara priset per deltagare', psv: 'Svar: 395 kr per deltagare' },
+    industri: { as: '45', ns: '150', nx: '150x', Ys: '165', Rs: '120', xs: '0,8', rub: 'Låt x vara cykeltiden', psv: 'Svar: 0,8 min' },
+    natur: { as: '1 200', ns: '30', nx: '30x', Ys: '13 200', Rs: '12 000', xs: '400', rub: 'Låt x vara priset för en bal', psv: 'Svar: 400 kr' },
+    restaurang: { as: '1 500', ns: '40', nx: '40x', Ys: '8 900', Rs: '7 400', xs: '185', rub: 'Låt x vara priset per gäst', psv: 'Svar: 185 kr per gäst' },
+    vvs: { as: '595', ns: '3,5', nx: '3,5x', Ys: '3 115', Rs: '2 520', xs: '720', rub: 'Låt x vara timpriset', psv: 'Svar: 720 kr per timme' },
+    vard: { as: '800', ns: '8', nx: '8x', Ys: '2 000', Rs: '1 200', xs: '150', rub: 'Låt x vara dropp per timme i ml', psv: 'Svar: 150 ml per timme' }
+  };
+  var ERBJUDANDE = {
+    standard: { a1s: '495', b1x: '299x', a2s: '95', b2x: '379x', dbx: '80x', dbs: '80', das: '400', xs: '5', nA: 'Gym A', nB: 'Gym B', enh: 'månader', psv: 'Svar: Efter 5 månader' },
+    barn: { a1s: '1 200', b1x: '18x', a2s: '600', b2x: '22x', dbx: '4x', dbs: '4', das: '600', xs: '150', nA: 'Firma A', nB: 'Firma B', enh: 'kilometer', psv: 'Svar: Vid 150 km' },
+    bygg: { a1s: '900', b1x: '1 100x', a2s: '300', b2x: '1 250x', dbx: '150x', dbs: '150', das: '600', xs: '4', nA: 'Firma A', nB: 'Firma B', enh: 'dygn', psv: 'Svar: Efter 4 dygn' },
+    el: { a1s: '59', b1x: '1,2x', a2s: '29', b2x: '1,25x', dbx: '0,05x', dbs: '0,05', das: '30', xs: '600', nA: 'Avtal A', nB: 'Avtal B', enh: 'kWh', psv: 'Svar: Vid 600 kWh' },
+    fordon: { a1s: '500', b1x: '4x', a2s: '200', b2x: '6x', dbx: '2x', dbs: '2', das: '300', xs: '150', nA: 'Firma A', nB: 'Firma B', enh: 'kilometer', psv: 'Svar: Vid 150 km' },
+    frisor: { a1s: '199', b1x: '2,5x', a2s: '99', b2x: '3x', dbx: '0,5x', dbs: '0,5', das: '100', xs: '200', nA: 'Terminal A', nB: 'Terminal B', enh: 'kortköp', psv: 'Svar: Vid 200 kortköp' },
+    handel: { a1s: '150', b1x: '8x', a2s: '90', b2x: '10x', dbx: '2x', dbs: '2', das: '60', xs: '30', nA: 'Fraktbolag A', nB: 'Fraktbolag B', enh: 'kilogram', psv: 'Svar: Vid 30 kg' },
+    hotell: { a1s: '4 000', b1x: '350x', a2s: '1 500', b2x: '450x', dbx: '100x', dbs: '100', das: '2 500', xs: '25', nA: 'Lokal A', nB: 'Lokal B', enh: 'deltagare', psv: 'Svar: Vid 25 deltagare' },
+    industri: { a1s: '60', b1x: '0,5x', a2s: '15', b2x: '0,8x', dbx: '0,3x', dbs: '0,3', das: '45', xs: '150', nA: 'Maskin A', nB: 'Maskin B', enh: 'detaljer', psv: 'Svar: Vid 150 detaljer' },
+    natur: { a1s: '1 200', b1x: '850x', a2s: '400', b2x: '1 050x', dbx: '200x', dbs: '200', das: '800', xs: '4', nA: 'Maskinstation A', nB: 'Maskinstation B', enh: 'timmar', psv: 'Svar: Efter 4 timmar' },
+    restaurang: { a1s: '400', b1x: '12x', a2s: '100', b2x: '18x', dbx: '6x', dbs: '6', das: '300', xs: '50', nA: 'Firma A', nB: 'Firma B', enh: 'kuvert', psv: 'Svar: Vid 50 kuvert' },
+    vvs: { a1s: '500', b1x: '150x', a2s: '200', b2x: '200x', dbx: '50x', dbs: '50', das: '300', xs: '6', nA: 'Firma A', nB: 'Firma B', enh: 'dygn', psv: 'Svar: Efter 6 dygn' },
+    vard: { a1s: '2 000', b1x: '750x', a2s: '500', b2x: '850x', dbx: '100x', dbs: '100', das: '1 500', xs: '15', nA: 'Bemanningsföretag A', nB: 'Bemanningsföretag B', enh: 'timmar', psv: 'Svar: Efter 15 timmar' }
+  };
+
+  /* Tabellerna för ma1a-3.7 och 3.8 är genererade tillsammans med textlösningarna (samma tal). */
+  var LOSUT = {
+    standard: { Y: 's', B: 'v', X: 't', ys: '240', bs: '80', xs: '3', psv: 'Svar: 3 timmar' },
+    barn: { Y: 'm', B: 'a', X: 'n', ys: '6', bs: '0,15', xs: '40', psv: 'Svar: 40 barn' },
+    bygg: { Y: 'A', B: 'l', X: 'b', ys: '18', bs: '6', xs: '3', psv: 'Svar: 3 m' },
+    el: { Y: 'P', B: 'U', X: 'I', ys: '2 300', bs: '230', xs: '10', psv: 'Svar: 10 A' },
+    fordon: { Y: 'V', B: 'f', X: 's', ys: '54', bs: '0,6', xs: '90', psv: 'Svar: 90 mil' },
+    frisor: { Y: 'I', B: 'p', X: 'n', ys: '12 600', bs: '450', xs: '28', psv: 'Svar: 28 klippningar' },
+    handel: { Y: 'P', B: 'p', X: 'F', ys: '6 000', bs: '0,04', xs: '150 000', psv: 'Svar: 150 000 kr' },
+    hotell: { Y: 'I', B: 'p', X: 'n', ys: '84 000', bs: '1 200', xs: '70', psv: 'Svar: 70 rum' },
+    industri: { Y: 'T', B: 'c', X: 'n', ys: '480', bs: '0,8', xs: '600', psv: 'Svar: 600 detaljer' },
+    natur: { Y: 'm', B: 'u', X: 'A', ys: '1 260', bs: '180', xs: '7', psv: 'Svar: 7 ha' },
+    restaurang: { Y: 'm', B: 'a', X: 'n', ys: '14', bs: '0,35', xs: '40', psv: 'Svar: 40 bröd' },
+    vvs: { Y: 'V', B: 'q', X: 't', ys: '180', bs: '0,2', xs: '900', psv: 'Svar: 900 sekunder' },
+    vard: { Y: 'V', B: 'q', X: 't', ys: '1 000', bs: '125', xs: '8', psv: 'Svar: 8 timmar' }
+  };
+  var PRISLISTA = {
+    standard: { as: '49', bs: '13', X: 's', v1: '62', v2: '75', v3: '88', v4: '101', Ns: '15', pp: '195', ys: '244', enhOrd: 'kilometer' },
+    barn: { as: '300', bs: '250', X: 'n', v1: '550', v2: '800', v3: '1 050', v4: '1 300', Ns: '6', pp: '1 500', ys: '1 800', enhOrd: 'natt' },
+    bygg: { as: '650', bs: '450', X: 't', v1: '1 100', v2: '1 550', v3: '2 000', v4: '2 450', Ns: '8', pp: '3 600', ys: '4 250', enhOrd: 'timme' },
+    el: { as: '495', bs: '640', X: 't', v1: '1 135', v2: '1 775', v3: '2 415', v4: '3 055', Ns: '6', pp: '3 840', ys: '4 335', enhOrd: 'timme' },
+    fordon: { as: '250', bs: '1 050', X: 't', v1: '1 300', v2: '2 350', v3: '3 400', v4: '4 450', Ns: '5', pp: '5 250', ys: '5 500', enhOrd: 'timme' },
+    frisor: { as: '1 500', bs: '300', X: 'd', v1: '1 800', v2: '2 100', v3: '2 400', v4: '2 700', Ns: '16', pp: '4 800', ys: '6 300', enhOrd: 'dag' },
+    handel: { as: '395', bs: '150', X: 'n', v1: '545', v2: '695', v3: '845', v4: '995', Ns: '9', pp: '1 350', ys: '1 745', enhOrd: 'kolli' },
+    hotell: { as: '300', bs: '1 200', X: 'n', v1: '1 500', v2: '2 700', v3: '3 900', v4: '5 100', Ns: '7', pp: '8 400', ys: '8 700', enhOrd: 'natt' },
+    industri: { as: '400', bs: '65', X: 'n', v1: '465', v2: '530', v3: '595', v4: '660', Ns: '20', pp: '1 300', ys: '1 700', enhOrd: 'plåt' },
+    natur: { as: '800', bs: '950', X: 't', v1: '1 750', v2: '2 700', v3: '3 650', v4: '4 600', Ns: '7', pp: '6 650', ys: '7 450', enhOrd: 'timme' },
+    restaurang: { as: '2 000', bs: '500', X: 't', v1: '2 500', v2: '3 000', v3: '3 500', v4: '4 000', Ns: '9', pp: '4 500', ys: '6 500', enhOrd: 'timme' },
+    vvs: { as: '595', bs: '720', X: 't', v1: '1 315', v2: '2 035', v3: '2 755', v4: '3 475', Ns: '5', pp: '3 600', ys: '4 195', enhOrd: 'timme' },
+    vard: { as: '200', bs: '335', X: 't', v1: '535', v2: '870', v3: '1 205', v4: '1 540', Ns: '6', pp: '2 010', ys: '2 210', enhOrd: 'timme' }
+  };
+
+  /* Svarsrad som slutar med ett bråk: strecket dras under nämnaren. */
+  function k3svarBrak(T, pre, num, den, x, y, F) {
+    var xe = T.str(pre, x, y);
+    xe = T.fracH(num, den, xe, y);
+    T.underline(xe, y + 1.35 * F);
+    T.stepEnd();
+  }
+
+  /* -------- ekvationer med variabler i båda led och parenteser (ma1a-3.5).
+   * Båda redovisningslägena via mkEkvOp. Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-ekvbada', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('5x+3=2x+15') + 0.9 * F;
+    tanke(20, [
+      [['x står i båda led. Den minsta']],
+      [['x-termen är 2x: jag tar bort den.']]
+    ], 0);
+    y = 250;
+    T.str('5x+3=2x+15', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-2x', xw, '5x+3=2x+15');
+    T.str('3x+3=15', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Nu är det två steg som förut:']],
+      [['först termen 3, sedan faktorn 3.']]
+    ]);
+    y = ekvOp(y, '-3', xw, '3x+3=15');
+    T.str('3x=12', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/3', xw, '3x=12');
+    T.str('x=4', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: x=4', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-ekvparentes', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), multIn = V.mkMultIn(T);
+    var xwA = padL + T.adv('a) 3(x+4)=27') + 0.9 * F;
+    var xwB = padL + T.adv('4x-8=2x+6') + 0.9 * F;
+    tanke(20, [
+      [['Först multiplicerar jag in 3']],
+      [['i parentesen.']]
+    ], 0);
+    y = 200;
+    xx = T.str('a) ', padL, y);
+    var P = k3parentes(T, '3', 'x', '+', '4', xx, y);
+    T.str('=27', P.x, y);
+    T.stepEnd();
+    var yArc = y - 0.95 * F;
+    y += 2.6 * F;
+    xx = multIn(padL, y, yArc, [
+      { fran: P.f, till: P.a, skriv: '3x', hojd: 26 },
+      { fran: P.f, till: P.b, skriv: '+12', hojd: 42, dx: 4 }
+    ]);
+    T.str('=27', xx, y);
+    T.stepEnd();
+    y = ekvOp(y, '-12', xwA, '3x+12=27');
+    T.str('3x=15', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/3', xwA, '3x=15');
+    T.str('x=5', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=5', padL, y);
+
+    tanke(y, [
+      [['Parentesen först. Sedan står x']],
+      [['i båda led: jag tar bort 2x.']]
+    ]);
+    y += 3.6 * F;
+    xx = T.str('b) ', padL, y);
+    var Q = k3parentes(T, '4', 'x', '-', '2', xx, y);
+    T.str('=2x+6', Q.x, y);
+    T.stepEnd();
+    yArc = y - 0.95 * F;
+    y += 2.6 * F;
+    xx = multIn(padL, y, yArc, [
+      { fran: Q.f, till: Q.a, skriv: '4x', hojd: 26 },
+      { fran: Q.f, till: Q.b, skriv: '-8', hojd: 42, dx: 4 }
+    ]);
+    T.str('=2x+6', xx, y);
+    T.stepEnd();
+    y = ekvOp(y, '-2x', xwB, '4x-8=2x+6');
+    T.str('2x-8=6', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+8', xwB, '2x-8=6');
+    T.str('2x=14', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/2', xwB, '2x=14');
+    T.str('x=7', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=7', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-ekvminus', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), samla = V.mkSamla(T);
+    var xw = padL + T.adv('20-(x+3)=2x+2') + 0.9 * F;
+    tanke(20, [
+      [['Minus framför parentesen: båda']],
+      [['termerna byter tecken.']]
+    ], 0);
+    y = 170;
+    T.str('20-(x+3)=2x+2', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    var A = k3termer(T, ['20', '-x', '-3'], padL, y);
+    T.str('=2x+2', A.x, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Jag slår ihop talen']],
+      [['i vänsterledet: 20-3=17.']]
+    ]);
+    var yRad = y;
+    y += 2.6 * F;
+    xx = samla(padL, y, [
+      { ringar: [A.pos[0], A.pos[2]], skriv: '17' },
+      { skriv: '-x' }
+    ]);
+    T.str('=2x+2', xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Jag adderar x i båda led, så']],
+      [['att x bara står i högerledet.']]
+    ]);
+    y = ekvOp(y, '+x', xw, '17-x=2x+2');
+    T.str('17=3x+2', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-2', xw, '17=3x+2');
+    T.str('15=3x', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/3', xw, '15=3x');
+    T.str('5=x', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: x=5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* -------- problemlösning (ma1a-3.6). Exempel 1 och 2 har 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-faktura', function (cfg, F) {
+    var d = variant(FAKTURA, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var ekv = d.as + '+' + d.nx + '=' + d.Ys;
+    var xw = padL + T.adv(ekv) + 0.9 * F;
+    tanke(20, [
+      [['Först bestämmer jag vad']],
+      [['x står för.']]
+    ], 0);
+    y = 250;
+    k1rubrik(T, d.rub, padL, y, F);
+    T.str(ekv, padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Först tar jag bort termen ' + d.as + ',']],
+      [['sedan faktorn ' + d.ns + '.']]
+    ]);
+    y = ekvOp(y, '-' + d.as, xw, ekv);
+    T.str(d.nx + '=' + d.Rs, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/' + d.ns, xw, d.nx + '=' + d.Rs);
+    T.str('x=' + d.xs, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, d.psv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-erbjudande', function (cfg, F) {
+    var d = variant(ERBJUDANDE, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var ekv = d.a2s + '+' + d.b2x + '=' + d.a1s + '+' + d.b1x;
+    var xw = padL + T.adv(ekv) + 0.9 * F;
+    tanke(20, [
+      [['x är antalet ' + d.enh + '.']],
+      [['Jag tecknar båda alternativen.']]
+    ], 0);
+    y = 250;
+    k1rubrik(T, 'Låt x vara antalet ' + d.enh, padL, y, F);
+    T.str('A: ' + d.a1s + '+' + d.b1x, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('B: ' + d.a2s + '+' + d.b2x, padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['De är lika när uttrycken']],
+      [['är lika. Det ger ekvationen.']]
+    ]);
+    y += 3.6 * F;
+    k1rubrik(T, 'Lika mycket när', padL, y, F);
+    /* Med fyrsiffriga tal blir raden lång: den skrivs då lite mindre, så
+     * att operationen ryms före pilzonen i båda redovisningslägena. */
+    var sc = Math.min(1, 420 / T.adv(ekv));
+    T.str(ekv, padL, y, null, sc);
+    T.stepEnd();
+    xw = padL + T.adv(ekv) * sc + 0.9 * F;
+    tanke(y, [
+      [['Jag tar bort den minsta']],
+      [['x-termen, ' + d.b1x + ', i båda led.']]
+    ]);
+    var op1 = '-' + d.b1x, led = ekv.split('=');
+    var sc2 = Math.min(1, 620 / T.adv(led[0] + op1 + '=' + led[1] + op1));
+    y = ekvOp(y, op1, xw, function (yy) {
+      var x2 = T.str(led[0], padL, yy, null, sc2);
+      x2 = T.str(op1, x2, yy, V.BLUE, sc2);
+      x2 = T.str('=' + led[1], x2, yy, null, sc2);
+      T.str(op1, x2, yy, V.BLUE, sc2);
+    });
+    T.str(d.a2s + '+' + d.dbx + '=' + d.a1s, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-' + d.a2s, xw, d.a2s + '+' + d.dbx + '=' + d.a1s);
+    T.str(d.dbx + '=' + d.das, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/' + d.dbs, xw, d.dbx + '=' + d.das);
+    T.str('x=' + d.xs, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, d.psv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-hagen', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), multIn = V.mkMultIn(T), samla = V.mkSamla(T);
+    var xw = padL + T.adv('2x+2x+16=64') + 0.9 * F;
+    tanke(20, [
+      [['Bredden är x, längden x+8.']],
+      [['Två bredder och två längder.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Låt x vara bredden i meter', padL, y, F);
+    xx = T.str('2x+', padL, y);
+    var P = k3parentes(T, '2', 'x', '+', '8', xx, y);
+    T.str('=64', P.x, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Jag multiplicerar in 2']],
+      [['i parentesen.']]
+    ]);
+    var yArc = y - 0.95 * F;
+    var yRad = y;
+    y += 2.6 * F;
+    var x0 = padL;
+    xx = T.str('2x', padL, y);
+    var x1 = xx;
+    xx = T.str('+', xx, y);
+    var delar = [
+      { fran: P.f, till: P.a, skriv: '2x', hojd: 26 },
+      { fran: P.f, till: P.b, skriv: '+16', hojd: 42, dx: 4 }
+    ];
+    xx = multIn(xx, y, yArc, delar);
+    T.str('=64', xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Nu slår jag ihop']],
+      [['x-termerna.']]
+    ]);
+    var yR2 = y;
+    y += 2.6 * F;
+    xx = samla(padL, y, [
+      { ringar: [[x0, x1, yR2], [delar[0].x0, delar[0].x1, yR2]], skriv: '4x' },
+      { skriv: '+16' }
+    ]);
+    T.str('=64', xx, y);
+    T.stepEnd();
+    y = ekvOp(y, '-16', xw, '4x+16=64');
+    T.str('4x=48', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/4', xw, '4x=48');
+    T.str('x=12', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Bredden är 12 m. Längden']],
+      [['är 8 m mer.']]
+    ]);
+    y += 3.6 * F;
+    k1rubrik(T, 'Längden', padL, y, F);
+    T.str('12+8=20', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 12 m bred och 20 m lång', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* -------- lösa ut en variabel (ma1a-3.7). Exempel 2 har 13 varianter. */
+  function k3losut(T, F, ekvOp, tanke, Y, B, X, pre, y, ord) {
+    var padL = T.padL, xx;
+    var rad = Y + '=' + B + '·' + X;
+    var xw = padL + T.adv(pre + rad) + 0.9 * F;
+    xx = T.str(pre, padL, y);
+    T.str(rad, xx, y);
+    T.stepEnd();
+    tanke(y, ord);
+    y = ekvOp(y, '/' + B, xw, rad);
+    xx = T.fracH(Y, B, padL, y);
+    T.str('=' + X, xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Jag vänder på likheten, så']],
+      [['att ' + X + ' står till vänster.']]
+    ]);
+    y += 3.2 * F;
+    xx = T.str(X + '=', padL, y);
+    T.fracH(Y, B, xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k3svarBrak(T, 'Svar: ' + X + '=', Y, B, padL, y, F);
+    return y;
+  }
+
+  window.HANDSKRIFT.registrera('ma1a-losut', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    y = 92;
+    y = k3losut(T, F, ekvOp, tanke, 's', 'v', 't', 'a) ', y, [
+      [['t multipliceras med v. Jag']],
+      [['dividerar båda led med v.']]
+    ]);
+    y += 4.0 * F;
+    y = k3losut(T, F, ekvOp, tanke, 'A', 'l', 'b', 'b) ', y, [
+      [['b multipliceras med l. Jag']],
+      [['dividerar båda led med l.']]
+    ]);
+    return { acts: acts, contentW: 620, lastBase: y + 1.6 * F, padL: padL, ekvval: 1 };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-losutins', function (cfg, F) {
+    var d = variant(LOSUT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    y = 92;
+    y = k3losut(T, F, ekvOp, tanke, d.Y, d.B, d.X, 'a) ', y, [
+      [[d.X + ' multipliceras med ' + d.B + '. Jag']],
+      [['dividerar båda led med ' + d.B + '.']]
+    ]);
+    tanke(y + 1.3 * F, [
+      [['Nu sätter jag in ' + d.Y + '=' + d.ys]],
+      [['och ' + d.B + '=' + d.bs + '.']]
+    ]);
+    y += 4.4 * F;
+    xx = T.str('b) ' + d.X + '=', padL, y);
+    xx = T.fracH(d.ys, d.bs, xx, y);
+    T.str('=' + d.xs, xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, d.psv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-celsius', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('a) F=1,8·C+32') + 0.9 * F;
+    tanke(20, [
+      [['Först tar jag bort termen 32,']],
+      [['sedan faktorn 1,8.']]
+    ], 0);
+    y = 250;
+    T.str('a) F=1,8·C+32', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-32', xw, 'F=1,8·C+32');
+    T.str('F-32=1,8·C', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/1,8', xw, 'F-32=1,8·C');
+    xx = T.fracH('F-32', '1,8', padL, y);
+    T.str('=C', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    xx = T.str('C=', padL, y);
+    T.fracH('F-32', '1,8', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k3svarBrak(T, 'Svar: C=', 'F-32', '1,8', padL, y, F);
+
+    tanke(y + 1.3 * F, [
+      [['Jag sätter in F=50. Täljaren']],
+      [['räknas först.']]
+    ]);
+    y += 4.4 * F;
+    xx = T.str('b) C=', padL, y);
+    xx = T.fracH('50-32', '1,8', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('18', '1,8', xx, y);
+    T.str('=10', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 10 °C', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* -------- mönster (ma1a-3.8). Exempel 2 har 13 varianter. */
+  function k3tabell(T, F, rubrik1, rubrik2, v1, v2, y) {
+    // Kolumnbredder mäts ur innehållet, så att inga värden krockar.
+    var padL = T.padL, luft = 1.3 * F;
+    var x0 = padL + Math.max(T.adv(rubrik1), T.adv(rubrik2)) + luft;
+    var xs = [], x = x0;
+    v1.forEach(function (s, i) {
+      xs.push(x);
+      x += Math.max(T.adv(s), T.adv(v2[i])) + luft;
+    });
+    T.str(rubrik1, padL, y);
+    v1.forEach(function (s, i) { T.str(s, xs[i], y); });
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str(rubrik2, padL, y);
+    v2.forEach(function (s, i) { T.str(s, xs[i], y); });
+    T.stepEnd();
+    return y;
+  }
+
+  window.HANDSKRIFT.registrera('ma1a-stickor', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Jag räknar stickorna i']],
+      [['varje figur.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 2.6 * F;
+    y = k3tabell(T, F, 'Figur', 'Stickor', ['1', '2', '3'], ['4', '7', '10'], y);
+    tanke(y, [
+      [['Varje ny ruta behöver 3 nya']],
+      [['stickor: 3n. För figur 1 fattas 1.']]
+    ]);
+    y += 2.8 * F;
+    T.str('Stickor=3n+1', padL, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k1rubrik(T, 'Kontroll med figur 3', padL, y, F);
+    T.str('3·3+1=10', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 3n+1', padL, y);
+
+    tanke(y, [
+      [['Jag sätter in n=20.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b) 3·20+1', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=60+1', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=61', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 61 stickor', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-prislista', function (cfg, F) {
+    var d = variant(PRISLISTA, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Hur mycket ökar priset']],
+      [['för varje ' + d.enhOrd + '?']]
+    ], 0);
+    y = 200;
+    y = k3tabell(T, F, d.X, 'K', ['1', '2', '3', '4'], [d.v1, d.v2, d.v3, d.v4], y);
+    y += 3.4 * F;
+    k1rubrik(T, 'Ökningen per ' + d.enhOrd, padL, y, F);
+    T.str(d.v2 + '-' + d.v1 + '=' + d.bs, padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Den fasta delen är första']],
+      [['priset minus ökningen.']]
+    ]);
+    y += 3.4 * F;
+    k1rubrik(T, 'Fasta delen', padL, y, F);
+    T.str(d.v1 + '-' + d.bs + '=' + d.as, padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k1rubrik(T, 'Formeln', padL, y, F);
+    T.str('K=' + d.as + '+' + d.bs + '·' + d.X, padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Jag sätter in ' + d.X + '=' + d.Ns + '.']],
+      [['Multiplikationen först.']]
+    ]);
+    y += 3.4 * F;
+    k1rubrik(T, 'Sätter in ' + d.X + '=' + d.Ns, padL, y, F);
+    T.str('K=' + d.as + '+' + d.bs + '·' + d.Ns, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=' + d.as + '+' + d.pp, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=' + d.ys, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: K=' + d.as + '+' + d.bs + '·' + d.X + ', ' + d.ys + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-tretal', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), samla = V.mkSamla(T);
+    tanke(20, [
+      [['Det första talet är n.']],
+      [['De andra är n+1 och n+2.']]
+    ], 0);
+    y = 170;
+    var A = k3termer(T, ['n', '+(n', '+1)', '+(n', '+2)'], padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Jag slår ihop n-termerna']],
+      [['och talen för sig.']]
+    ]);
+    y += 2.6 * F;
+    xx = T.str('=', padL, y);
+    samla(xx, y, [
+      { ringar: [A.pos[0], [A.pos[1][0] + T.adv('+('), A.pos[1][1], A.pos[1][2]], [A.pos[3][0] + T.adv('+('), A.pos[3][1], A.pos[3][2]]], skriv: '3n' },
+      { ringar: [[A.pos[2][0], A.pos[2][1] - T.adv(')'), A.pos[2][2]], [A.pos[4][0], A.pos[4][1] - T.adv(')'), A.pos[4][2]]], skriv: '+3' }
+    ]);
+    T.stepEnd();
+    tanke(y, [
+      [['3n och 3 är båda delbara']],
+      [['med 3. Jag bryter ut 3.']]
+    ]);
+    y += 2.6 * F;
+    xx = T.str('=3(', padL, y);
+    T.stepEnd();
+    xx = T.str('n', xx, y);
+    T.stepEnd();
+    T.str('+1)', xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Summan är 3 gånger ett heltal,']],
+      [['alltså alltid delbar med 3.']]
+    ]);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 9 ===== */
 })();

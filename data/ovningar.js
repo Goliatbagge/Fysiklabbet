@@ -257965,6 +257965,2714 @@ $$ 7 = x $$
 **Svar:** $3x = 15$`,
         },
     ],
+    'ma1a-3.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3x + 4 = x + 10$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Vi subtraherar $x$ i båda led:
+
+$$ 3x + 4 - x = x + 10 - x $$
+
+$$ 2x + 4 = 10 $$
+
+Vi subtraherar 4 i båda led:
+
+$$ 2x + 4 - 4 = 10 - 4 $$
+
+$$ 2x = 6 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{6}{2} $$
+
+$$ x = 3 $$
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $5x = 2x + 12$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi subtraherar $2x$ i båda led:
+
+$$ 5x - 2x = 2x + 12 - 2x $$
+
+$$ 3x = 12 $$
+
+Vi dividerar båda led med 3:
+
+$$ \\dfrac{3x}{3} = \\dfrac{12}{3} $$
+
+$$ x = 4 $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2(x + 3) = 14$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi multiplicerar in 2:
+
+$$ 2x + 6 = 14 $$
+
+Vi subtraherar 6 i båda led:
+
+$$ 2x + 6 - 6 = 14 - 6 $$
+
+$$ 2x = 8 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{8}{2} $$
+
+$$ x = 4 $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $4(x - 1) = 20$.`,
+            answer: { value: 6, unit: '' },
+            solution: `Vi multiplicerar in 4:
+
+$$ 4x - 4 = 20 $$
+
+Vi adderar 4 i båda led:
+
+$$ 4x - 4 + 4 = 20 + 4 $$
+
+$$ 4x = 24 $$
+
+Vi dividerar båda led med 4:
+
+$$ \\dfrac{4x}{4} = \\dfrac{24}{4} $$
+
+$$ x = 6 $$
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är ett bra första steg när man löser ekvationen $6x + 1 = 2x + 9$?`,
+            choices: [
+                `Dividera båda led med 6.`,
+                `Addera $2x$ i båda led.`,
+                `Subtrahera $2x$ i båda led.`,
+                `Subtrahera 9 i båda led.`,
+            ],
+            correct: 2,
+            solution: `Den minsta $x$-termen är $2x$. Subtraherar vi $2x$ i båda led står $x$ bara i vänsterledet: $4x + 1 = 9$.
+
+**Svar:** Subtrahera $2x$ i båda led.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $7x - 5 = 3x + 11$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi subtraherar $3x$ i båda led:
+
+$$ 7x - 5 - 3x = 3x + 11 - 3x $$
+
+$$ 4x - 5 = 11 $$
+
+Vi adderar 5 i båda led:
+
+$$ 4x - 5 + 5 = 11 + 5 $$
+
+$$ 4x = 16 $$
+
+Vi dividerar båda led med 4:
+
+$$ \\dfrac{4x}{4} = \\dfrac{16}{4} $$
+
+$$ x = 4 $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3(x + 2) = 2x + 11$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi multiplicerar in 3:
+
+$$ 3x + 6 = 2x + 11 $$
+
+Vi subtraherar $2x$ i båda led:
+
+$$ 3x + 6 - 2x = 2x + 11 - 2x $$
+
+$$ x + 6 = 11 $$
+
+Vi subtraherar 6 i båda led:
+
+$$ x + 6 - 6 = 11 - 6 $$
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $5(x - 2) = 3x + 4$.`,
+            answer: { value: 7, unit: '' },
+            solution: `Vi multiplicerar in 5:
+
+$$ 5x - 10 = 3x + 4 $$
+
+Vi subtraherar $3x$ i båda led:
+
+$$ 5x - 10 - 3x = 3x + 4 - 3x $$
+
+$$ 2x - 10 = 4 $$
+
+Vi adderar 10 i båda led:
+
+$$ 2x - 10 + 10 = 4 + 10 $$
+
+$$ 2x = 14 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{14}{2} $$
+
+$$ x = 7 $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2(3x + 1) = 4x + 12$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi multiplicerar in 2:
+
+$$ 6x + 2 = 4x + 12 $$
+
+Vi subtraherar $4x$ i båda led:
+
+$$ 6x + 2 - 4x = 4x + 12 - 4x $$
+
+$$ 2x + 2 = 12 $$
+
+Vi subtraherar 2 i båda led:
+
+$$ 2x + 2 - 2 = 12 - 2 $$
+
+$$ 2x = 10 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{10}{2} $$
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $8 - x = x + 2$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Vi adderar $x$ i båda led, så att $x$ bara står i högerledet:
+
+$$ 8 - x + x = x + 2 + x $$
+
+$$ 8 = 2x + 2 $$
+
+Vi subtraherar 2 i båda led:
+
+$$ 8 - 2 = 2x + 2 - 2 $$
+
+$$ 6 = 2x $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{6}{2} = \\dfrac{2x}{2} $$
+
+$$ 3 = x $$
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3(x - 4) = 2(x + 1)$.`,
+            answer: { value: 14, unit: '' },
+            solution: `Vi multiplicerar in i båda parenteserna:
+
+$$ 3x - 12 = 2x + 2 $$
+
+Vi subtraherar $2x$ i båda led:
+
+$$ 3x - 12 - 2x = 2x + 2 - 2x $$
+
+$$ x - 12 = 2 $$
+
+Vi adderar 12 i båda led:
+
+$$ x - 12 + 12 = 2 + 12 $$
+
+$$ x = 14 $$
+
+**Svar:** $x = 14$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $4x + 7 = 2x - 3$.`,
+            choices: [
+                `$x = 5$`,
+                `$x = 2$`,
+                `$x = -2$`,
+                `$x = -5$`,
+            ],
+            correct: 3,
+            solution: `Vi subtraherar $2x$ i båda led:
+
+$$ 4x + 7 - 2x = 2x - 3 - 2x $$
+
+$$ 2x + 7 = -3 $$
+
+Vi subtraherar 7 i båda led:
+
+$$ 2x + 7 - 7 = -3 - 7 $$
+
+$$ 2x = -10 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{-10}{2} $$
+
+$$ x = -5 $$
+
+**Svar:** $x = -5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2x + 3(x - 1) = 12$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Vi multiplicerar in 3 och slår ihop $x$-termerna:
+
+$$ 2x + 3x - 3 = 12 $$
+
+$$ 5x - 3 = 12 $$
+
+Vi adderar 3 i båda led:
+
+$$ 5x - 3 + 3 = 12 + 3 $$
+
+$$ 5x = 15 $$
+
+Vi dividerar båda led med 5:
+
+$$ \\dfrac{5x}{5} = \\dfrac{15}{5} $$
+
+$$ x = 3 $$
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lina löser ekvationen $2(x + 5) = 18$. Hon skriver $2x + 5 = 18$ på första raden. Vad har hon gjort fel?`,
+            choices: [
+                `Inget, det är rätt.`,
+                `Hon har glömt att multiplicera 5 med 2. Det ska stå $2x + 10 = 18$.`,
+                `Hon borde ha dividerat 18 med 5.`,
+                `Hon borde ha subtraherat 2 i båda led.`,
+            ],
+            correct: 1,
+            solution: `Talet framför parentesen ska multipliceras med båda termerna: $2(x + 5) = 2x + 10$. Rätt lösning är $2x = 8$, alltså $x = 4$.
+
+**Svar:** Hon har glömt att multiplicera 5 med 2. Det ska stå $2x + 10 = 18$.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $4(2x - 1) = 3(x + 7)$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi multiplicerar in i båda parenteserna:
+
+$$ 8x - 4 = 3x + 21 $$
+
+Vi subtraherar $3x$ i båda led:
+
+$$ 8x - 4 - 3x = 3x + 21 - 3x $$
+
+$$ 5x - 4 = 21 $$
+
+Vi adderar 4 i båda led:
+
+$$ 5x - 4 + 4 = 21 + 4 $$
+
+$$ 5x = 25 $$
+
+Vi dividerar båda led med 5:
+
+$$ \\dfrac{5x}{5} = \\dfrac{25}{5} $$
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $10 - (x + 2) = x$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Minustecknet byter tecken på båda termerna i parentesen:
+
+$$ 10 - x - 2 = x $$
+
+$$ 8 - x = x $$
+
+Vi adderar $x$ i båda led:
+
+$$ 8 - x + x = x + x $$
+
+$$ 8 = 2x $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{8}{2} = \\dfrac{2x}{2} $$
+
+$$ 4 = x $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $0{,}5(x + 6) = x - 1$.`,
+            answer: { value: 8, unit: '' },
+            solution: `Vi multiplicerar in 0,5:
+
+$$ 0{,}5x + 3 = x - 1 $$
+
+Vi subtraherar $0{,}5x$ i båda led:
+
+$$ 0{,}5x + 3 - 0{,}5x = x - 1 - 0{,}5x $$
+
+$$ 3 = 0{,}5x - 1 $$
+
+Vi adderar 1 i båda led:
+
+$$ 3 + 1 = 0{,}5x - 1 + 1 $$
+
+$$ 4 = 0{,}5x $$
+
+Vi dividerar båda led med 0,5:
+
+$$ \\dfrac{4}{0{,}5} = \\dfrac{0{,}5x}{0{,}5} $$
+
+$$ 8 = x $$
+
+**Svar:** $x = 8$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3(x + 2) - 2(x - 1) = 15$.`,
+            answer: { value: 7, unit: '' },
+            solution: `Vi multiplicerar in. $-2$ gånger $-1$ är $+2$:
+
+$$ 3x + 6 - 2x + 2 = 15 $$
+
+Vi slår ihop termerna:
+
+$$ x + 8 = 15 $$
+
+Vi subtraherar 8 i båda led:
+
+$$ x + 8 - 8 = 15 - 8 $$
+
+$$ x = 7 $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken av ekvationerna har lösningen $x = 2$?`,
+            choices: [
+                `$3(x + 1) = 2x + 7$`,
+                `$2(x + 4) = 5x + 2$`,
+                `$4x - 1 = x + 3$`,
+                `$5 - x = x + 3$`,
+            ],
+            correct: 1,
+            solution: `Vi sätter in $x = 2$ i varje ekvation. Bara den andra stämmer:
+
+$$ 2(2 + 4) = 12 \\quad \\text{och} \\quad 5 \\cdot 2 + 2 = 12 $$
+
+I de andra blir leden olika: $9$ och $11$, $7$ och $5$, $3$ och $5$.
+
+**Svar:** $2(x + 4) = 5x + 2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $6x - 2(x + 3) = 2x + 4$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi multiplicerar in $-2$:
+
+$$ 6x - 2x - 6 = 2x + 4 $$
+
+$$ 4x - 6 = 2x + 4 $$
+
+Vi subtraherar $2x$ i båda led:
+
+$$ 4x - 6 - 2x = 2x + 4 - 2x $$
+
+$$ 2x - 6 = 4 $$
+
+Vi adderar 6 i båda led:
+
+$$ 2x - 6 + 6 = 4 + 6 $$
+
+$$ 2x = 10 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{10}{2} $$
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ali försöker lösa ekvationen $2(x + 3) = 2x + 5$ men hittar ingen lösning. Varför?`,
+            choices: [
+                `Han har räknat fel, lösningen är $x = 1$.`,
+                `Lösningen är $x = 0$.`,
+                `Alla tal är lösningar.`,
+                `$x$-termerna tar ut varandra och kvar blir $6 = 5$, som aldrig stämmer.`,
+            ],
+            correct: 3,
+            solution: `Vi multiplicerar in: $2x + 6 = 2x + 5$. Subtraherar vi $2x$ i båda led blir det $6 = 5$. Det stämmer inte för något värde på $x$, så ekvationen saknar lösning.
+
+**Svar:** $x$-termerna tar ut varandra och kvar blir $6 = 5$, som aldrig stämmer.`,
+        },
+    ],
+    'ma1a-3.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Tänk på ett tal. Multiplicera det med 3 och addera 5. Då får du 26. Vilket tal tänkte du på?`,
+            answer: { value: 7, unit: '' },
+            solution: `Låt $x$ vara talet. Tre gånger talet plus 5 är 26:
+
+$$ 3x + 5 = 26 $$
+
+Vi subtraherar 5 i båda led:
+
+$$ 3x + 5 - 5 = 26 - 5 $$
+
+$$ 3x = 21 $$
+
+Vi dividerar båda led med 3:
+
+$$ \\dfrac{3x}{3} = \\dfrac{21}{3} $$
+
+$$ x = 7 $$
+
+**Svar:** Talet är 7.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En back med 6 likadana flaskor väger 11 kg. Den tomma backen väger 2 kg. Vilken ekvation ger vikten $x$ kg för en flaska?`,
+            choices: [
+                `$6x + 2 = 11$`,
+                `$6 + 2x = 11$`,
+                `$6x = 11 + 2$`,
+                `$8x = 11$`,
+            ],
+            correct: 0,
+            solution: `Sex flaskor väger $6x$ kg, och backen 2 kg till. Tillsammans är det 11 kg. Lösningen är $x = 1{,}5$.
+
+**Svar:** $6x + 2 = 11$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Anna och Bo delar på 600 kr så att Bo får 100 kr mer än Anna. Hur mycket får Anna?`,
+            answer: { value: 250, unit: 'kr' },
+            solution: `Låt $x$ vara Annas del i kronor. Då får Bo $x + 100$ kronor:
+
+$$ x + x + 100 = 600 $$
+
+$$ 2x + 100 = 600 $$
+
+Vi subtraherar 100 i båda led:
+
+$$ 2x + 100 - 100 = 600 - 100 $$
+
+$$ 2x = 500 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{500}{2} $$
+
+$$ x = 250 $$
+
+**Svar:** Anna får 250 kr och Bo 350 kr.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Summan av tre heltal som följer på varandra är 48. Vilket är det minsta av talen?`,
+            answer: { value: 15, unit: '' },
+            solution: `Låt $x$ vara det minsta talet. De andra är $x + 1$ och $x + 2$:
+
+$$ x + (x + 1) + (x + 2) = 48 $$
+
+$$ 3x + 3 = 48 $$
+
+Vi subtraherar 3 i båda led:
+
+$$ 3x + 3 - 3 = 48 - 3 $$
+
+$$ 3x = 45 $$
+
+Vi dividerar båda led med 3:
+
+$$ \\dfrac{3x}{3} = \\dfrac{45}{3} $$
+
+$$ x = 15 $$
+
+**Svar:** Det minsta talet är 15. Talen är 15, 16 och 17.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rektangel har omkretsen 30 cm och längden 9 cm. Hur bred är den?`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Låt $x$ vara bredden i cm. Omkretsen är två längder och två bredder:
+
+$$ 2 \\cdot 9 + 2x = 30 $$
+
+$$ 18 + 2x = 30 $$
+
+Vi subtraherar 18 i båda led:
+
+$$ 18 + 2x - 18 = 30 - 18 $$
+
+$$ 2x = 12 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{12}{2} $$
+
+$$ x = 6 $$
+
+**Svar:** Rektangeln är 6 cm bred.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Fyra biobiljetter och en stor popcorn för 60 kr kostar 520 kr. Vad kostar en biljett?`,
+            answer: { value: 115, unit: 'kr' },
+            solution: `Låt $x$ vara priset för en biljett i kronor:
+
+$$ 4x + 60 = 520 $$
+
+Vi subtraherar 60 i båda led:
+
+$$ 4x + 60 - 60 = 520 - 60 $$
+
+$$ 4x = 460 $$
+
+Vi dividerar båda led med 4:
+
+$$ \\dfrac{4x}{4} = \\dfrac{460}{4} $$
+
+$$ x = 115 $$
+
+**Svar:** En biljett kostar 115 kr.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är det första man bör göra när man löser en textuppgift med en ekvation?`,
+            choices: [
+                `Gissa svaret.`,
+                `Bestämma vad $x$ står för.`,
+                `Dividera alla tal med 2.`,
+                `Räkna ut medelvärdet av talen.`,
+            ],
+            correct: 1,
+            solution: `Först bestämmer man vad $x$ står för, till exempel ”Låt $x$ vara priset för en biljett”. Sedan kan man teckna det som beskrivs med $x$.
+
+**Svar:** Bestämma vad $x$ står för.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ali köper 3 konsertbiljetter. Till biljetterna kommer en serviceavgift på 59 kr för hela köpet, och han betalar 1 544 kr totalt. Vad kostar en biljett?`,
+            answer: { value: 495, unit: 'kr' },
+            solution: `Låt $x$ vara priset för en biljett i kronor. Biljetterna och serviceavgiften kostar tillsammans:
+
+$$
+59 + 3x = 1\\,544
+$$
+
+Vi subtraherar 59 i båda led:
+
+$$
+59 + 3x - 59 = 1\\,544 - 59
+$$
+
+$$
+3x = 1\\,485
+$$
+
+Vi dividerar båda led med 3:
+
+$$
+dfrac{3x}{3} = dfrac{1\\,485}{3}
+$$
+
+$$
+x = 495
+$$
+
+Kontroll: $59 + 3 cdot 495 = 1\\,544$
+
+**Svar:** En biljett kostar 495 kr.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidsgården planerar ett läger för 15 ungdomar. Bussen kostar 3 600 kr och hela lägret har en budget på 10 350 kr. Hur mycket får lägret kosta per ungdom utöver bussen?`,
+                    answer: { value: 450, unit: 'kr' },
+                    solution: `Låt $x$ vara kostnaden per ungdom i kronor, utöver bussen. Bussen och 15 ungdomar kostar tillsammans:
+
+$$
+3\\,600 + 15x = 10\\,350
+$$
+
+Vi subtraherar 3 600 i båda led:
+
+$$
+3\\,600 + 15x - 3\\,600 = 10\\,350 - 3\\,600
+$$
+
+$$
+15x = 6\\,750
+$$
+
+Vi dividerar båda led med 15:
+
+$$
+dfrac{15x}{15} = dfrac{6\\,750}{15}
+$$
+
+$$
+x = 450
+$$
+
+Kontroll: $3\\,600 + 15 cdot 450 = 10\\,350$
+
+**Svar:** Lägret får kosta 450 kr per ungdom.`,
+                },
+                bygg: {
+                    question: `En plattsättare skickar en faktura för ett badrumsgolv. Materialet kostar 4 800 kr och arbetet tog 7 timmar. Fakturan är på 9 560 kr utan moms. Vilket timpris har plattsättaren räknat med?`,
+                    answer: { value: 680, unit: 'kr' },
+                    solution: `Låt $x$ vara timpriset i kronor. Material och 7 timmars arbete kostar:
+
+$$
+4\\,800 + 7x = 9\\,560
+$$
+
+Vi subtraherar 4 800 i båda led:
+
+$$
+4\\,800 + 7x - 4\\,800 = 9\\,560 - 4\\,800
+$$
+
+$$
+7x = 4\\,760
+$$
+
+Vi dividerar båda led med 7:
+
+$$
+dfrac{7x}{7} = dfrac{4\\,760}{7}
+$$
+
+$$
+x = 680
+$$
+
+Kontroll: $4\\,800 + 7 cdot 680 = 9\\,560$
+
+**Svar:** Timpriset är 680 kr.`,
+                },
+                el: {
+                    question: `En elektriker tar 495 kr i framkörningsavgift. Ett jobb tog 5 timmar och fakturan blev 3 895 kr utan moms. Vilket timpris har elektrikern?`,
+                    answer: { value: 680, unit: 'kr' },
+                    solution: `Låt $x$ vara timpriset i kronor. Framkörningen och 5 timmars arbete kostar:
+
+$$
+495 + 5x = 3\\,895
+$$
+
+Vi subtraherar 495 i båda led:
+
+$$
+495 + 5x - 495 = 3\\,895 - 495
+$$
+
+$$
+5x = 3\\,400
+$$
+
+Vi dividerar båda led med 5:
+
+$$
+dfrac{5x}{5} = dfrac{3\\,400}{5}
+$$
+
+$$
+x = 680
+$$
+
+Kontroll: $495 + 5 cdot 680 = 3\\,895$
+
+**Svar:** Timpriset är 680 kr.`,
+                },
+                fordon: {
+                    question: `På en bilverkstad kostade reservdelarna till en reparation 2 350 kr. Arbetet tog 1,5 timmar och hela notan blev 4 000 kr. Vilket timpris har verkstaden?`,
+                    answer: { value: 1100, unit: 'kr' },
+                    solution: `Låt $x$ vara timpriset i kronor. Delarna och 1,5 timmars arbete kostar:
+
+$$
+2\\,350 + 1{,}5x = 4\\,000
+$$
+
+Vi subtraherar 2 350 i båda led:
+
+$$
+2\\,350 + 1{,}5x - 2\\,350 = 4\\,000 - 2\\,350
+$$
+
+$$
+1{,}5x = 1\\,650
+$$
+
+Vi dividerar båda led med 1,5:
+
+$$
+dfrac{1{,}5x}{1{,}5} = dfrac{1\\,650}{1{,}5}
+$$
+
+$$
+x = 1\\,100
+$$
+
+Kontroll: $2\\,350 + 1{,}5 cdot 1\\,100 = 4\\,000$
+
+**Svar:** Timpriset är 1 100 kr.`,
+                },
+                frisor: {
+                    question: `En salong tar 690 kr för en färgning plus ett pris per gram färg. Det gick åt 80 g färg och kunden betalade 890 kr. Vad kostar färgen per gram?`,
+                    answer: { value: 2.5, unit: 'kr' },
+                    solution: `Låt $x$ vara priset för ett gram färg i kronor. Grundpriset och 80 g färg kostar:
+
+$$
+690 + 80x = 890
+$$
+
+Vi subtraherar 690 i båda led:
+
+$$
+690 + 80x - 690 = 890 - 690
+$$
+
+$$
+80x = 200
+$$
+
+Vi dividerar båda led med 80:
+
+$$
+dfrac{80x}{80} = dfrac{200}{80}
+$$
+
+$$
+x = 2{,}5
+$$
+
+Kontroll: $690 + 80 cdot 2{,}5 = 890$
+
+**Svar:** Färgen kostar 2,5 kr per gram.`,
+                },
+                handel: {
+                    question: `En säljare i en mobilbutik har 18 000 kr i grundlön per månad och får lika stor provision för varje abonnemang hon säljer. En månad sålde hon 55 abonnemang och fick 21 300 kr i lön. Hur stor är provisionen per abonnemang?`,
+                    answer: { value: 60, unit: 'kr' },
+                    solution: `Låt $x$ vara provisionen per abonnemang i kronor. Grundlönen och provisionen för 55 abonnemang är:
+
+$$
+18\\,000 + 55x = 21\\,300
+$$
+
+Vi subtraherar 18 000 i båda led:
+
+$$
+18\\,000 + 55x - 18\\,000 = 21\\,300 - 18\\,000
+$$
+
+$$
+55x = 3\\,300
+$$
+
+Vi dividerar båda led med 55:
+
+$$
+dfrac{55x}{55} = dfrac{3\\,300}{55}
+$$
+
+$$
+x = 60
+$$
+
+Kontroll: $18\\,000 + 55 cdot 60 = 21\\,300$
+
+**Svar:** Provisionen är 60 kr per abonnemang.`,
+                },
+                hotell: {
+                    question: `Ett konferenshotell tar 2 500 kr i lokalhyra och ett pris per deltagare. En konferens med 30 deltagare kostade 15 100 kr. Vad kostar det per deltagare?`,
+                    answer: { value: 420, unit: 'kr' },
+                    solution: `Låt $x$ vara priset per deltagare i kronor. Lokalhyran och 30 deltagare kostar:
+
+$$
+2\\,500 + 30x = 15\\,100
+$$
+
+Vi subtraherar 2 500 i båda led:
+
+$$
+2\\,500 + 30x - 2\\,500 = 15\\,100 - 2\\,500
+$$
+
+$$
+30x = 12\\,600
+$$
+
+Vi dividerar båda led med 30:
+
+$$
+dfrac{30x}{30} = dfrac{12\\,600}{30}
+$$
+
+$$
+x = 420
+$$
+
+Kontroll: $2\\,500 + 30 cdot 420 = 15\\,100$
+
+**Svar:** Det kostar 420 kr per deltagare.`,
+                },
+                industri: {
+                    question: `En order på 250 detaljer tog 195 minuter i en maskin. Av tiden var 45 minuter ställtid. Hur lång är cykeltiden, alltså tiden för en detalj?`,
+                    answer: { value: 0.6, unit: 'min' },
+                    solution: `Låt $x$ vara cykeltiden, alltså tiden för en detalj, i minuter. Ställtiden och 250 detaljer tar:
+
+$$
+45 + 250x = 195
+$$
+
+Vi subtraherar 45 i båda led:
+
+$$
+45 + 250x - 45 = 195 - 45
+$$
+
+$$
+250x = 150
+$$
+
+Vi dividerar båda led med 250:
+
+$$
+dfrac{250x}{250} = dfrac{150}{250}
+$$
+
+$$
+x = 0{,}6
+$$
+
+Kontroll: $45 + 250 cdot 0{,}6 = 195$
+
+**Svar:** Cykeltiden är 0,6 minuter.`,
+                },
+                natur: {
+                    question: `En hästgård köper 25 rundbalar hö. Frakten kostar 1 200 kr, och hela köpet kostar 12 450 kr. Vad kostar en bal?`,
+                    answer: { value: 450, unit: 'kr' },
+                    solution: `Låt $x$ vara priset för en bal i kronor. Frakten och 25 balar kostar:
+
+$$
+1\\,200 + 25x = 12\\,450
+$$
+
+Vi subtraherar 1 200 i båda led:
+
+$$
+1\\,200 + 25x - 1\\,200 = 12\\,450 - 1\\,200
+$$
+
+$$
+25x = 11\\,250
+$$
+
+Vi dividerar båda led med 25:
+
+$$
+dfrac{25x}{25} = dfrac{11\\,250}{25}
+$$
+
+$$
+x = 450
+$$
+
+Kontroll: $1\\,200 + 25 cdot 450 = 12\\,450$
+
+**Svar:** En bal kostar 450 kr.`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar 1 500 kr för leverans och uppdukning och ett pris per gäst. En buffé för 60 gäster kostade 11 400 kr. Vad kostar buffén per gäst?`,
+                    answer: { value: 165, unit: 'kr' },
+                    solution: `Låt $x$ vara priset per gäst i kronor. Leveransen och 60 gäster kostar:
+
+$$
+1\\,500 + 60x = 11\\,400
+$$
+
+Vi subtraherar 1 500 i båda led:
+
+$$
+1\\,500 + 60x - 1\\,500 = 11\\,400 - 1\\,500
+$$
+
+$$
+60x = 9\\,900
+$$
+
+Vi dividerar båda led med 60:
+
+$$
+dfrac{60x}{60} = dfrac{9\\,900}{60}
+$$
+
+$$
+x = 165
+$$
+
+Kontroll: $1\\,500 + 60 cdot 165 = 11\\,400$
+
+**Svar:** Buffén kostar 165 kr per gäst.`,
+                },
+                vvs: {
+                    question: `En rörmokare tar 595 kr i framkörningsavgift. Ett jobb tog 2,5 timmar och fakturan blev 2 495 kr utan moms. Vilket timpris har rörmokaren?`,
+                    answer: { value: 760, unit: 'kr' },
+                    solution: `Låt $x$ vara timpriset i kronor. Framkörningen och 2,5 timmars arbete kostar:
+
+$$
+595 + 2{,}5x = 2\\,495
+$$
+
+Vi subtraherar 595 i båda led:
+
+$$
+595 + 2{,}5x - 595 = 2\\,495 - 595
+$$
+
+$$
+2{,}5x = 1\\,900
+$$
+
+Vi dividerar båda led med 2,5:
+
+$$
+dfrac{2{,}5x}{2{,}5} = dfrac{1\\,900}{2{,}5}
+$$
+
+$$
+x = 760
+$$
+
+Kontroll: $595 + 2{,}5 cdot 760 = 2\\,495$
+
+**Svar:** Timpriset är 760 kr.`,
+                },
+                vard: {
+                    question: `En patient ska få 2 000 ml vätska under ett dygn. Hon har druckit 800 ml, och resten ska ges som dropp under 6 timmar. Hur många milliliter dropp ska hon få per timme?`,
+                    answer: { value: 200, unit: 'ml' },
+                    solution: `Låt $x$ vara antalet milliliter dropp per timme. Det hon druckit och 6 timmars dropp är:
+
+$$
+800 + 6x = 2\\,000
+$$
+
+Vi subtraherar 800 i båda led:
+
+$$
+800 + 6x - 800 = 2\\,000 - 800
+$$
+
+$$
+6x = 1\\,200
+$$
+
+Vi dividerar båda led med 6:
+
+$$
+dfrac{6x}{6} = dfrac{1\\,200}{6}
+$$
+
+$$
+x = 200
+$$
+
+Kontroll: $800 + 6 cdot 200 = 2\\,000$
+
+**Svar:** Hon ska få 200 ml dropp per timme.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Gym A tar 495 kr i startavgift och 299 kr per månad. Gym B tar 95 kr i startavgift och 379 kr per månad. Hur mycket billigare är det billigaste gymmet för den som tränar i 12 månader?`,
+            answer: { value: 560, unit: 'kr' },
+            solution: `Vi sätter in $x = 12$ i båda uttrycken.
+
+Gym A:
+
+$$ 495 + 299 cdot 12 = 495 + 3\\,588 = 4\\,083 $$
+
+Gym B:
+
+$$ 95 + 379 cdot 12 = 95 + 4\\,548 = 4\\,643 $$
+
+Skillnaden:
+
+$$ 4\\,643 - 4\\,083 = 560 $$
+
+**Svar:** Gym A är 560 kr billigare.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidsgården ska hyra en buss till en utflykt. Bussbolag A tar 1 200 kr i grundavgift och 18 kr per kilometer. Bussbolag B tar 600 kr i grundavgift och 22 kr per kilometer. Utflykten är 100 km. Hur mycket billigare är det billigaste bussbolaget?`,
+                    answer: { value: 200, unit: 'kr' },
+                    solution: `Vi sätter in $x = 100$ i båda uttrycken.
+
+Firma A:
+
+$$ 1\\,200 + 18 cdot 100 = 1\\,200 + 1\\,800 = 3\\,000 $$
+
+Firma B:
+
+$$ 600 + 22 cdot 100 = 600 + 2\\,200 = 2\\,800 $$
+
+Skillnaden:
+
+$$ 3\\,000 - 2\\,800 = 200 $$
+
+**Svar:** Firma B är 200 kr billigare.`,
+                },
+                bygg: {
+                    question: `Två firmor hyr ut minigrävare. Firma A tar 900 kr för transporten och 1 100 kr per dygn. Firma B tar 300 kr för transporten och 1 250 kr per dygn. Grävaren behövs i 2 dygn. Hur mycket billigare är den billigaste firman?`,
+                    answer: { value: 300, unit: 'kr' },
+                    solution: `Vi sätter in $x = 2$ i båda uttrycken.
+
+Firma A:
+
+$$ 900 + 1\\,100 cdot 2 = 900 + 2\\,200 = 3\\,100 $$
+
+Firma B:
+
+$$ 300 + 1\\,250 cdot 2 = 300 + 2\\,500 = 2\\,800 $$
+
+Skillnaden:
+
+$$ 3\\,100 - 2\\,800 = 300 $$
+
+**Svar:** Firma B är 300 kr billigare.`,
+                },
+                el: {
+                    question: `En kund frågar en elektriker vilket av två elavtal som lönar sig. Avtal A kostar 59 kr per månad och 1,20 kr per kWh. Avtal B kostar 29 kr per månad och 1,25 kr per kWh. Kunden använder 400 kWh en månad. Hur mycket billigare är det billigaste avtalet den månaden?`,
+                    answer: { value: 10, unit: 'kr' },
+                    solution: `Vi sätter in $x = 400$ i båda uttrycken.
+
+Avtal A:
+
+$$ 59 + 1{,}2 cdot 400 = 59 + 480 = 539 $$
+
+Avtal B:
+
+$$ 29 + 1{,}25 cdot 400 = 29 + 500 = 529 $$
+
+Skillnaden:
+
+$$ 539 - 529 = 10 $$
+
+**Svar:** Avtal B är 10 kr billigare.`,
+                },
+                fordon: {
+                    question: `Ett åkeri ska hyra en skåpbil i ett dygn. Firma A tar 500 kr och 4 kr per kilometer. Firma B tar 200 kr och 6 kr per kilometer. Skåpbilen ska köras 300 km. Hur mycket billigare är den billigaste firman?`,
+                    answer: { value: 300, unit: 'kr' },
+                    solution: `Vi sätter in $x = 300$ i båda uttrycken.
+
+Firma A:
+
+$$ 500 + 4 cdot 300 = 500 + 1\\,200 = 1\\,700 $$
+
+Firma B:
+
+$$ 200 + 6 cdot 300 = 200 + 1\\,800 = 2\\,000 $$
+
+Skillnaden:
+
+$$ 2\\,000 - 1\\,700 = 300 $$
+
+**Svar:** Firma A är 300 kr billigare.`,
+                },
+                frisor: {
+                    question: `En salong väljer kortterminal. Terminal A kostar 199 kr per månad och 2,50 kr per kortköp. Terminal B kostar 99 kr per månad och 3,00 kr per kortköp. Salongen har 300 kortköp en månad. Hur mycket billigare är den billigaste terminalen den månaden?`,
+                    answer: { value: 50, unit: 'kr' },
+                    solution: `Vi sätter in $x = 300$ i båda uttrycken.
+
+Terminal A:
+
+$$ 199 + 2{,}5 cdot 300 = 199 + 750 = 949 $$
+
+Terminal B:
+
+$$ 99 + 3 cdot 300 = 99 + 900 = 999 $$
+
+Skillnaden:
+
+$$ 999 - 949 = 50 $$
+
+**Svar:** Terminal A är 50 kr billigare.`,
+                },
+                handel: {
+                    question: `En webbutik jämför två fraktbolag. Bolag A tar 150 kr per paket och 8 kr per kilogram. Bolag B tar 90 kr per paket och 10 kr per kilogram. Ett paket väger 20 kg. Hur mycket billigare är det billigaste fraktbolaget?`,
+                    answer: { value: 20, unit: 'kr' },
+                    solution: `Vi sätter in $x = 20$ i båda uttrycken.
+
+Fraktbolag A:
+
+$$ 150 + 8 cdot 20 = 150 + 160 = 310 $$
+
+Fraktbolag B:
+
+$$ 90 + 10 cdot 20 = 90 + 200 = 290 $$
+
+Skillnaden:
+
+$$ 310 - 290 = 20 $$
+
+**Svar:** Fraktbolag B är 20 kr billigare.`,
+                },
+                hotell: {
+                    question: `Ett hotell har två konferenspaket. Paket A kostar 4 000 kr i lokalhyra och 350 kr per deltagare. Paket B kostar 1 500 kr i lokalhyra och 450 kr per deltagare. En konferens har 40 deltagare. Hur mycket billigare är det billigaste paketet?`,
+                    answer: { value: 1500, unit: 'kr' },
+                    solution: `Vi sätter in $x = 40$ i båda uttrycken.
+
+Lokal A:
+
+$$ 4\\,000 + 350 cdot 40 = 4\\,000 + 14\\,000 = 18\\,000 $$
+
+Lokal B:
+
+$$ 1\\,500 + 450 cdot 40 = 1\\,500 + 18\\,000 = 19\\,500 $$
+
+Skillnaden:
+
+$$ 19\\,500 - 18\\,000 = 1\\,500 $$
+
+**Svar:** Lokal A är 1 500 kr billigare.`,
+                },
+                industri: {
+                    question: `En order kan köras i två maskiner. Maskin A har 60 minuters ställtid och 0,5 minuter per detalj. Maskin B har 15 minuters ställtid och 0,8 minuter per detalj. En order är på 100 detaljer. Hur många minuter sparar man med den snabbaste maskinen?`,
+                    answer: { value: 15, unit: 'min' },
+                    solution: `Vi sätter in $x = 100$ i båda uttrycken.
+
+Maskin A:
+
+$$ 60 + 0{,}5 cdot 100 = 60 + 50 = 110 $$
+
+Maskin B:
+
+$$ 15 + 0{,}8 cdot 100 = 15 + 80 = 95 $$
+
+Skillnaden:
+
+$$ 110 - 95 = 15 $$
+
+**Svar:** Maskin B är 15 min snabbare.`,
+                },
+                natur: {
+                    question: `En lantbrukare ska anlita en traktor med förare. Maskinstation A tar 1 200 kr för framkörningen och 850 kr per timme. Maskinstation B tar 400 kr för framkörningen och 1 050 kr per timme. Jobbet tar 6 timmar. Hur mycket billigare är den billigaste maskinstationen?`,
+                    answer: { value: 400, unit: 'kr' },
+                    solution: `Vi sätter in $x = 6$ i båda uttrycken.
+
+Maskinstation A:
+
+$$ 1\\,200 + 850 cdot 6 = 1\\,200 + 5\\,100 = 6\\,300 $$
+
+Maskinstation B:
+
+$$ 400 + 1\\,050 cdot 6 = 400 + 6\\,300 = 6\\,700 $$
+
+Skillnaden:
+
+$$ 6\\,700 - 6\\,300 = 400 $$
+
+**Svar:** Maskinstation A är 400 kr billigare.`,
+                },
+                restaurang: {
+                    question: `En restaurang ska hyra porslin till en stor fest. Firma A tar 400 kr för leveransen och 12 kr per kuvert. Firma B tar 100 kr för leveransen och 18 kr per kuvert. Festen har 80 gäster med ett kuvert var. Hur mycket billigare är den billigaste firman?`,
+                    answer: { value: 180, unit: 'kr' },
+                    solution: `Vi sätter in $x = 80$ i båda uttrycken.
+
+Firma A:
+
+$$ 400 + 12 cdot 80 = 400 + 960 = 1\\,360 $$
+
+Firma B:
+
+$$ 100 + 18 cdot 80 = 100 + 1\\,440 = 1\\,540 $$
+
+Skillnaden:
+
+$$ 1\\,540 - 1\\,360 = 180 $$
+
+**Svar:** Firma A är 180 kr billigare.`,
+                },
+                vvs: {
+                    question: `Efter en vattenskada ska en avfuktare hyras. Firma A tar 500 kr för leveransen och 150 kr per dygn. Firma B tar 200 kr för leveransen och 200 kr per dygn. Avfuktaren behövs i 3 dygn. Hur mycket billigare är den billigaste firman?`,
+                    answer: { value: 150, unit: 'kr' },
+                    solution: `Vi sätter in $x = 3$ i båda uttrycken.
+
+Firma A:
+
+$$ 500 + 150 cdot 3 = 500 + 450 = 950 $$
+
+Firma B:
+
+$$ 200 + 200 cdot 3 = 200 + 600 = 800 $$
+
+Skillnaden:
+
+$$ 950 - 800 = 150 $$
+
+**Svar:** Firma B är 150 kr billigare.`,
+                },
+                vard: {
+                    question: `En vårdavdelning behöver hyra in en sjuksköterska. Bemanningsföretag A tar 2 000 kr i uppstartsavgift och 750 kr per timme. Bemanningsföretag B tar 500 kr i uppstartsavgift och 850 kr per timme. Sjuksköterskan behövs i 10 timmar. Hur mycket billigare är det billigaste företaget?`,
+                    answer: { value: 500, unit: 'kr' },
+                    solution: `Vi sätter in $x = 10$ i båda uttrycken.
+
+Bemanningsföretag A:
+
+$$ 2\\,000 + 750 cdot 10 = 2\\,000 + 7\\,500 = 9\\,500 $$
+
+Bemanningsföretag B:
+
+$$ 500 + 850 cdot 10 = 500 + 8\\,500 = 9\\,000 $$
+
+Skillnaden:
+
+$$ 9\\,500 - 9\\,000 = 500 $$
+
+**Svar:** Bemanningsföretag B är 500 kr billigare.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Gym A har ingen startavgift och kostar 350 kr per månad. Gym B tar 600 kr i startavgift och 250 kr per månad. Efter hur många månader har gymmen kostat lika mycket?`,
+            answer: { value: 6, unit: 'månader' },
+            solution: `Låt $x$ vara antalet månader:
+
+$$ 350x = 600 + 250x $$
+
+Vi subtraherar $250x$ i båda led:
+
+$$ 350x - 250x = 600 + 250x - 250x $$
+
+$$ 100x = 600 $$
+
+Vi dividerar båda led med 100:
+
+$$ \\dfrac{100x}{100} = \\dfrac{600}{100} $$
+
+$$ x = 6 $$
+
+**Svar:** Efter 6 månader.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangulär hage är dubbelt så lång som den är bred. Omkretsen är 72 m. Hur bred är hagen?`,
+            answer: { value: 12, unit: 'm' },
+            solution: `Låt $x$ vara bredden i meter. Då är längden $2x$:
+
+$$ 2x + 2 \\cdot 2x = 72 $$
+
+$$ 6x = 72 $$
+
+Vi dividerar båda led med 6:
+
+$$ \\dfrac{6x}{6} = \\dfrac{72}{6} $$
+
+$$ x = 12 $$
+
+**Svar:** Hagen är 12 m bred och 24 m lång.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ali är 3 år äldre än Bea. Tillsammans är de 41 år. Hur gammal är Bea?`,
+            answer: { value: 19, unit: 'år' },
+            solution: `Låt $x$ vara Beas ålder. Ali är $x + 3$ år:
+
+$$ x + x + 3 = 41 $$
+
+$$ 2x + 3 = 41 $$
+
+Vi subtraherar 3 i båda led:
+
+$$ 2x + 3 - 3 = 41 - 3 $$
+
+$$ 2x = 38 $$
+
+Vi dividerar båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{38}{2} $$
+
+$$ x = 19 $$
+
+**Svar:** Bea är 19 år och Ali 22 år.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En taxiresa kostar 50 kr i startavgift och 12 kr per kilometer. En resa kostade 290 kr. Hur lång var resan?`,
+            answer: { value: 20, unit: 'km' },
+            solution: `Låt $x$ vara resans längd i kilometer:
+
+$$ 50 + 12x = 290 $$
+
+Vi subtraherar 50 i båda led:
+
+$$ 50 + 12x - 50 = 290 - 50 $$
+
+$$ 12x = 240 $$
+
+Vi dividerar båda led med 12:
+
+$$ \\dfrac{12x}{12} = \\dfrac{240}{12} $$
+
+$$ x = 20 $$
+
+**Svar:** Resan var 20 km.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett mobilabonnemang kostar 99 kr per månad plus 0,50 kr per sms. En månad blev räkningen 124 kr. Vilken ekvation ger antalet sms, $x$?`,
+            choices: [
+                `$99x + 0{,}5 = 124$`,
+                `$0{,}5x = 124$`,
+                `$99 + 0{,}5x = 124$`,
+                `$124 + 0{,}5x = 99$`,
+            ],
+            correct: 2,
+            solution: `99 kr betalas alltid. Varje sms kostar 0,50 kr, så $x$ sms kostar $0{,}5x$ kr. Lösningen är $x = 50$ sms.
+
+**Svar:** $99 + 0{,}5x = 124$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett ljus är 30 cm långt och brinner ned 2 cm i timmen. Ett annat ljus är 20 cm långt och brinner ned 1 cm i timmen. Båda tänds samtidigt. Efter hur många timmar är de lika långa?`,
+            answer: { value: 10, unit: 'timmar' },
+            solution: `Låt $x$ vara antalet timmar. Det första ljuset är då $30 - 2x$ cm och det andra $20 - x$ cm:
+
+$$ 30 - 2x = 20 - x $$
+
+Vi adderar $2x$ i båda led:
+
+$$ 30 - 2x + 2x = 20 - x + 2x $$
+
+$$ 30 = 20 + x $$
+
+Vi subtraherar 20 i båda led:
+
+$$ 30 - 20 = 20 + x - 20 $$
+
+$$ 10 = x $$
+
+**Svar:** Efter 10 timmar. Då är båda ljusen 10 cm långa.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Tre syskon delar på 1 800 kr. Det äldsta får dubbelt så mycket som det yngsta, och det mellersta får 200 kr mer än det yngsta. Hur mycket får det yngsta?`,
+            answer: { value: 400, unit: 'kr' },
+            solution: `Låt $x$ vara det yngstas del i kronor. Det äldsta får $2x$ och det mellersta $x + 200$:
+
+$$ x + 2x + x + 200 = 1\\,800 $$
+
+$$ 4x + 200 = 1\\,800 $$
+
+Vi subtraherar 200 i båda led:
+
+$$ 4x + 200 - 200 = 1\\,800 - 200 $$
+
+$$ 4x = 1\\,600 $$
+
+Vi dividerar båda led med 4:
+
+$$ \\dfrac{4x}{4} = \\dfrac{1\\,600}{4} $$
+
+$$ x = 400 $$
+
+**Svar:** Det yngsta får 400 kr.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vinklarna i en triangel är $x$, $2x$ och $3x$. Hur stor är den största vinkeln? Vinkelsumman i en triangel är 180°.`,
+            answer: { value: 90, unit: '°' },
+            solution: `Vinklarna tillsammans är 180°:
+
+$$ x + 2x + 3x = 180 $$
+
+$$ 6x = 180 $$
+
+Vi dividerar båda led med 6:
+
+$$ \\dfrac{6x}{6} = \\dfrac{180}{6} $$
+
+$$ x = 30 $$
+
+Den största vinkeln är $3x$:
+
+$$ 3 \\cdot 30 = 90 $$
+
+**Svar:** Den största vinkeln är 90°.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Biluthyrare A tar 400 kr per dygn och 2 kr per kilometer. Biluthyrare B tar 300 kr per dygn och 3 kr per kilometer. Moa hyr en bil i ett dygn. Hur långt ska hon köra för att det ska kosta lika mycket?`,
+            answer: { value: 100, unit: 'km' },
+            solution: `Låt $x$ vara antalet kilometer:
+
+$$ 300 + 3x = 400 + 2x $$
+
+Vi subtraherar $2x$ i båda led:
+
+$$ 300 + 3x - 2x = 400 + 2x - 2x $$
+
+$$ 300 + x = 400 $$
+
+Vi subtraherar 300 i båda led:
+
+$$ 300 + x - 300 = 400 - 300 $$
+
+$$ x = 100 $$
+
+**Svar:** Vid 100 km kostar de lika mycket.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rastgård för hundar byggs mot en vägg, så att stängsel bara behövs på tre sidor: två kortsidor och en långsida. Långsidan ska vara dubbelt så lång som en kortsida, och det finns 48 m stängsel. Hur lång blir långsidan?`,
+            answer: { value: 24, unit: 'm' },
+            solution: `Låt $x$ vara kortsidan i meter. Långsidan är $2x$, och stängslet går längs två kortsidor och en långsida:
+
+$$ x + x + 2x = 48 $$
+
+$$ 4x = 48 $$
+
+Vi dividerar båda led med 4:
+
+$$ \\dfrac{4x}{4} = \\dfrac{48}{4} $$
+
+$$ x = 12 $$
+
+Långsidan är $2x$:
+
+$$ 2 \\cdot 12 = 24 $$
+
+**Svar:** Långsidan blir 24 m.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Elin har 500 kr och sparar 150 kr i veckan. Ludvig har 1 400 kr och tar ut 75 kr i veckan. Efter hur många veckor har de lika mycket?`,
+            answer: { value: 4, unit: 'veckor' },
+            solution: `Låt $x$ vara antalet veckor:
+
+$$ 500 + 150x = 1\\,400 - 75x $$
+
+Vi adderar $75x$ i båda led:
+
+$$ 500 + 150x + 75x = 1\\,400 - 75x + 75x $$
+
+$$ 500 + 225x = 1\\,400 $$
+
+Vi subtraherar 500 i båda led:
+
+$$ 500 + 225x - 500 = 1\\,400 - 500 $$
+
+$$ 225x = 900 $$
+
+Vi dividerar båda led med 225:
+
+$$ \\dfrac{225x}{225} = \\dfrac{900}{225} $$
+
+$$ x = 4 $$
+
+**Svar:** Efter 4 veckor. Då har båda 1 100 kr.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett tal ökat med 12 är lika mycket som tre gånger talet. Vilket är talet?`,
+            choices: [
+                `4`,
+                `6`,
+                `12`,
+                `36`,
+            ],
+            correct: 1,
+            solution: `Kontroll: $6 + 12 = 18$ och $3 \\cdot 6 = 18$.
+
+Låt $x$ vara talet:
+
+$$ x + 12 = 3x $$
+
+Vi subtraherar $x$ i båda led:
+
+$$ 12 = 2x $$
+
+Vi dividerar båda led med 2:
+
+$$ 6 = x $$
+
+**Svar:** 6`,
+        },
+    ],
+    'ma1a-3.7': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ut $l$ ur formeln $A = l \\cdot b$.`,
+            choices: [
+                `$l = A \\cdot b$`,
+                `$l = \\dfrac{A}{b}$`,
+                `$l = \\dfrac{b}{A}$`,
+                `$l = A - b$`,
+            ],
+            correct: 1,
+            solution: `$l$ multipliceras med $b$. Vi dividerar båda led med $b$:
+
+$$ \\dfrac{A}{b} = l $$
+
+**Svar:** $l = \\dfrac{A}{b}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Formeln $U = R \\cdot I$ beskriver spänningen över en resistor. Lös ut $R$.`,
+            choices: [
+                `$R = U \\cdot I$`,
+                `$R = \\dfrac{I}{U}$`,
+                `$R = U - I$`,
+                `$R = \\dfrac{U}{I}$`,
+            ],
+            correct: 3,
+            solution: `$R$ multipliceras med $I$. Vi dividerar båda led med $I$:
+
+$$ \\dfrac{U}{I} = R $$
+
+**Svar:** $R = \\dfrac{U}{I}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Sträckan är $s = v \\cdot t$. Hur lång tid tar det att köra 120 km med hastigheten 60 km/h?`,
+            answer: { value: 2, unit: 'h' },
+            solution: `Vi löser ut $t$ genom att dividera båda led med $v$:
+
+$$ t = \\dfrac{s}{v} = \\dfrac{120}{60} = 2 $$
+
+**Svar:** 2 timmar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Omkretsen av en kvadrat är $O = 4s$, där $s$ är sidans längd. Hur lång är sidan om omkretsen är 36 cm?`,
+            answer: { value: 9, unit: 'cm' },
+            solution: `Vi löser ut $s$ genom att dividera båda led med 4:
+
+$$ s = \\dfrac{O}{4} = \\dfrac{36}{4} = 9 $$
+
+**Svar:** 9 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ut $x$ ur formeln $y = x + 7$.`,
+            choices: [
+                `$x = y - 7$`,
+                `$x = y + 7$`,
+                `$x = 7 - y$`,
+                `$x = 7y$`,
+            ],
+            correct: 0,
+            solution: `7 adderas till $x$. Vi subtraherar 7 i båda led:
+
+$$ y - 7 = x $$
+
+**Svar:** $x = y - 7$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Densiteten är $\\rho = \\dfrac{m}{V}$. Lös ut massan $m$ och beräkna massan av 5 dm³ olja med densiteten 0,9 kg/dm³.`,
+            answer: { value: 4.5, unit: 'kg' },
+            solution: `$m$ divideras med $V$. Vi multiplicerar båda led med $V$:
+
+$$ m = \\rho \\cdot V $$
+
+$$ m = 0{,}9 \\cdot 5 = 4{,}5 $$
+
+**Svar:** 4,5 kg`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Medelhastigheten är $v = \\dfrac{s}{t}$. Lös ut $s$ och beräkna hur långt en buss kör på 1,5 timmar med medelhastigheten 80 km/h.`,
+            answer: { value: 120, unit: 'km' },
+            solution: `$s$ divideras med $t$. Vi multiplicerar båda led med $t$:
+
+$$ s = v \\cdot t $$
+
+$$ s = 80 \\cdot 1{,}5 = 120 $$
+
+**Svar:** 120 km`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Sträckan en bil kör kan räknas ut med formeln $s = v \\cdot t$, där $s$ är sträckan i kilometer, $v$ är hastigheten i km/h och $t$ är tiden i timmar. Hur lång tid tar det att köra 150 km i 60 km/h?`,
+            answer: { value: 2.5, unit: 'h' },
+            solution: `Vi löser ut $t$ genom att dividera båda led med $v$:
+
+$$
+t = dfrac{s}{v}
+$$
+
+Vi sätter in $s = 150$ och $v = 60$ i formeln för $t$:
+
+$$
+t = dfrac{150}{60} = 2{,}5
+$$
+
+**Svar:** Det tar 2,5 timmar.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola räknar ut hur mycket mjölk som går åt till mellanmålet med formeln $m = a \\cdot n$, där $m$ är mängden mjölk i liter, $a$ är hur många liter varje barn dricker och $n$ är antalet barn. Varje barn dricker 0,15 liter. Hur många barn räcker 4,5 liter till?`,
+                    answer: { value: 30, unit: 'barn' },
+                    solution: `Vi löser ut $n$ genom att dividera båda led med $a$:
+
+$$
+n = dfrac{m}{a}
+$$
+
+Vi sätter in $m = 4{,}5$ och $a = 0{,}15$ i formeln för $n$:
+
+$$
+n = dfrac{4{,}5}{0{,}15} = 30
+$$
+
+**Svar:** Mjölken räcker till 30 barn.`,
+                },
+                bygg: {
+                    question: `Arean av ett rektangulärt trädäck är $A = l \\cdot b$, där $A$ är arean i kvadratmeter, $l$ är längden och $b$ är bredden i meter. Ett trädäck ska ha arean 21 m² och vara 7 m långt. Hur brett blir det?`,
+                    answer: { value: 3, unit: 'm' },
+                    solution: `Vi löser ut $b$ genom att dividera båda led med $l$:
+
+$$
+b = dfrac{A}{l}
+$$
+
+Vi sätter in $A = 21$ och $l = 7$ i formeln för $b$:
+
+$$
+b = dfrac{21}{7} = 3
+$$
+
+**Svar:** Trädäcket blir 3 m brett.`,
+                },
+                el: {
+                    question: `Effekten hos en apparat är $P = U \\cdot I$, där $P$ är effekten i watt, $U$ är spänningen i volt och $I$ är strömmen i ampere. Hur stor ström drar en värmefläkt på 1 150 W som är kopplad till 230 V?`,
+                    answer: { value: 5, unit: 'A' },
+                    solution: `Vi löser ut $I$ genom att dividera båda led med $U$:
+
+$$
+I = dfrac{P}{U}
+$$
+
+Vi sätter in $P = 1\\,150$ och $U = 230$ i formeln för $I$:
+
+$$
+I = dfrac{1\\,150}{230} = 5
+$$
+
+**Svar:** Värmefläkten drar 5 A.`,
+                },
+                fordon: {
+                    question: `Hur mycket bränsle en bil gör av med kan räknas ut med formeln $V = f \\cdot s$, där $V$ är bränslet i liter, $f$ är förbrukningen i liter per mil och $s$ är sträckan i mil. En bil förbrukar 0,75 liter per mil. Hur långt räcker 60 liter?`,
+                    answer: { value: 80, unit: 'mil' },
+                    solution: `Vi löser ut $s$ genom att dividera båda led med $f$:
+
+$$
+s = dfrac{V}{f}
+$$
+
+Vi sätter in $V = 60$ och $f = 0{,}75$ i formeln för $s$:
+
+$$
+s = dfrac{60}{0{,}75} = 80
+$$
+
+**Svar:** Bränslet räcker 80 mil.`,
+                },
+                frisor: {
+                    question: `En salong räknar ut intäkten från klippningar med formeln $I = p \\cdot n$, där $I$ är intäkten i kronor, $p$ är priset för en klippning och $n$ är antalet klippningar. En klippning kostar 500 kr. Hur många klippningar behövs för att intäkten ska bli 9 000 kr en dag?`,
+                    answer: { value: 18, unit: 'klippningar' },
+                    solution: `Vi löser ut $n$ genom att dividera båda led med $p$:
+
+$$
+n = dfrac{I}{p}
+$$
+
+Vi sätter in $I = 9\\,000$ och $p = 500$ i formeln för $n$:
+
+$$
+n = dfrac{9\\,000}{500} = 18
+$$
+
+**Svar:** Det behövs 18 klippningar.`,
+                },
+                handel: {
+                    question: `En säljare får provision enligt formeln $P = p \\cdot F$, där $P$ är provisionen i kronor, $p$ är provisionssatsen i decimalform och $F$ är hur mycket säljaren har sålt för, i kronor. Provisionssatsen är 0,05. Hur mycket måste säljaren sälja för att få 4 500 kr i provision?`,
+                    answer: { value: 90000, unit: 'kr' },
+                    solution: `Vi löser ut $F$ genom att dividera båda led med $p$:
+
+$$
+F = dfrac{P}{p}
+$$
+
+Vi sätter in $P = 4\\,500$ och $p = 0{,}05$ i formeln för $F$:
+
+$$
+F = dfrac{4\\,500}{0{,}05} = 90\\,000
+$$
+
+**Svar:** Säljaren måste sälja för 90 000 kr.`,
+                },
+                hotell: {
+                    question: `Ett hotells rumsintäkt en natt är $I = p \\cdot n$, där $I$ är intäkten i kronor, $p$ är priset för ett rum och $n$ är antalet uthyrda rum. Ett rum kostar 1 100 kr. Hur många rum måste hyras ut för att intäkten ska bli 55 000 kr?`,
+                    answer: { value: 50, unit: 'rum' },
+                    solution: `Vi löser ut $n$ genom att dividera båda led med $p$:
+
+$$
+n = dfrac{I}{p}
+$$
+
+Vi sätter in $I = 55\\,000$ och $p = 1\\,100$ i formeln för $n$:
+
+$$
+n = dfrac{55\\,000}{1\\,100} = 50
+$$
+
+**Svar:** Det måste hyras ut 50 rum.`,
+                },
+                industri: {
+                    question: `Tiden för att tillverka detaljer i en maskin är $T = c \\cdot n$, där $T$ är tiden i minuter, $c$ är cykeltiden i minuter och $n$ är antalet detaljer. Cykeltiden är 1,5 minuter. Hur många detaljer hinner maskinen göra på 450 minuter?`,
+                    answer: { value: 300, unit: 'detaljer' },
+                    solution: `Vi löser ut $n$ genom att dividera båda led med $c$:
+
+$$
+n = dfrac{T}{c}
+$$
+
+Vi sätter in $T = 450$ och $c = 1{,}5$ i formeln för $n$:
+
+$$
+n = dfrac{450}{1{,}5} = 300
+$$
+
+**Svar:** Maskinen hinner göra 300 detaljer.`,
+                },
+                natur: {
+                    question: `Hur mycket utsäde som behövs till ett fält är $m = u \\cdot A$, där $m$ är utsädet i kilogram, $u$ är utsädesmängden i kg per hektar och $A$ är fältets area i hektar. Utsädesmängden är 150 kg per hektar. Hur många hektar räcker 900 kg utsäde till?`,
+                    answer: { value: 6, unit: 'ha' },
+                    solution: `Vi löser ut $A$ genom att dividera båda led med $u$:
+
+$$
+A = dfrac{m}{u}
+$$
+
+Vi sätter in $m = 900$ och $u = 150$ i formeln för $A$:
+
+$$
+A = dfrac{900}{150} = 6
+$$
+
+**Svar:** Utsädet räcker till 6 hektar.`,
+                },
+                restaurang: {
+                    question: `Ett bageri räknar ut hur mycket mjöl som går åt med formeln $m = a \\cdot n$, där $m$ är mjölet i kilogram, $a$ är mjölet i ett bröd i kilogram och $n$ är antalet bröd. Ett bröd innehåller 0,35 kg mjöl. Hur många bröd kan bakas av 10,5 kg mjöl?`,
+                    answer: { value: 30, unit: 'bröd' },
+                    solution: `Vi löser ut $n$ genom att dividera båda led med $a$:
+
+$$
+n = dfrac{m}{a}
+$$
+
+Vi sätter in $m = 10{,}5$ och $a = 0{,}35$ i formeln för $n$:
+
+$$
+n = dfrac{10{,}5}{0{,}35} = 30
+$$
+
+**Svar:** Det räcker till 30 bröd.`,
+                },
+                vvs: {
+                    question: `Hur mycket vatten som rinner ur en kran är $V = q \\cdot t$, där $V$ är volymen i liter, $q$ är flödet i liter per sekund och $t$ är tiden i sekunder. En kran har flödet 0,25 liter per sekund. Hur lång tid tar det att fylla ett badkar med 150 liter?`,
+                    answer: { value: 600, unit: 's' },
+                    solution: `Vi löser ut $t$ genom att dividera båda led med $q$:
+
+$$
+t = dfrac{V}{q}
+$$
+
+Vi sätter in $V = 150$ och $q = 0{,}25$ i formeln för $t$:
+
+$$
+t = dfrac{150}{0{,}25} = 600
+$$
+
+**Svar:** Det tar 600 sekunder. Det är 10 minuter.`,
+                },
+                vard: {
+                    question: `Hur mycket dropp en patient har fått är $V = q \\cdot t$, där $V$ är volymen i milliliter, $q$ är droppets hastighet i ml per timme och $t$ är tiden i timmar. Droppet går med 100 ml per timme. Hur länge räcker en påse med 500 ml?`,
+                    answer: { value: 5, unit: 'h' },
+                    solution: `Vi löser ut $t$ genom att dividera båda led med $q$:
+
+$$
+t = dfrac{V}{q}
+$$
+
+Vi sätter in $V = 500$ och $q = 100$ i formeln för $t$:
+
+$$
+t = dfrac{500}{100} = 5
+$$
+
+**Svar:** Påsen räcker i 5 timmar.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ut $x$ ur formeln $y = 3x + 6$.`,
+            choices: [
+                `$x = \\dfrac{y}{3} - 6$`,
+                `$x = \\dfrac{y - 6}{3}$`,
+                `$x = 3y - 6$`,
+                `$x = \\dfrac{y + 6}{3}$`,
+            ],
+            correct: 1,
+            solution: `Först subtraherar vi 6 i båda led, sedan dividerar vi båda led med 3:
+
+$$ y - 6 = 3x $$
+
+$$ \\dfrac{y - 6}{3} = x $$
+
+**Svar:** $x = \\dfrac{y - 6}{3}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Formeln $F = 1{,}8 \\cdot C + 32$ gör om grader Celsius till grader Fahrenheit. Hur många grader Celsius är 86 °F?`,
+            answer: { value: 30, unit: '°C' },
+            solution: `Vi löser ut $C$: först subtraherar vi 32, sedan dividerar vi med 1,8:
+
+$$ C = \\dfrac{F - 32}{1{,}8} $$
+
+$$ C = \\dfrac{86 - 32}{1{,}8} = \\dfrac{54}{1{,}8} = 30 $$
+
+**Svar:** 30 °C`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Omkretsen av en rektangel är $O = 2l + 2b$. Vilket uttryck ger bredden $b$?`,
+            choices: [
+                `$b = O - 2l$`,
+                `$b = \\dfrac{O - l}{2}$`,
+                `$b = \\dfrac{O - 2l}{2}$`,
+                `$b = \\dfrac{O}{2} - 2l$`,
+            ],
+            correct: 2,
+            solution: `Först subtraherar vi $2l$ i båda led, sedan dividerar vi båda led med 2:
+
+$$ O - 2l = 2b $$
+
+$$ \\dfrac{O - 2l}{2} = b $$
+
+**Svar:** $b = \\dfrac{O - 2l}{2}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En elektriker tar betalt enligt formeln $K = 495 + 640t$, där $K$ är priset i kronor och $t$ är arbetstiden i timmar. Lös ut $t$ och beräkna hur länge ett jobb som kostade 3 055 kr tog.`,
+            answer: { value: 4, unit: 'h' },
+            solution: `Först subtraherar vi 495 i båda led, sedan dividerar vi båda led med 640:
+
+$$ t = \\dfrac{K - 495}{640} $$
+
+$$ t = \\dfrac{3\\,055 - 495}{640} = \\dfrac{2\\,560}{640} = 4 $$
+
+**Svar:** 4 timmar`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Arean av en triangel är $A = \\dfrac{b \\cdot h}{2}$. Lös ut höjden $h$ och beräkna den när $A = 24\\ \\mathrm{cm}^2$ och $b = 8\\ \\mathrm{cm}$.`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Vi multiplicerar båda led med 2 och dividerar sedan båda led med $b$:
+
+$$ 2A = b \\cdot h $$
+
+$$ h = \\dfrac{2A}{b} $$
+
+$$ h = \\dfrac{2 \\cdot 24}{8} = \\dfrac{48}{8} = 6 $$
+
+**Svar:** 6 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Energin en apparat använder är $E = P \\cdot t$. Vilken formel ger tiden $t$?`,
+            choices: [
+                `$t = \\dfrac{E}{P}$`,
+                `$t = \\dfrac{P}{E}$`,
+                `$t = E \\cdot P$`,
+                `$t = E - P$`,
+            ],
+            correct: 0,
+            solution: `$t$ multipliceras med $P$. Vi dividerar båda led med $P$:
+
+$$ \\dfrac{E}{P} = t $$
+
+**Svar:** $t = \\dfrac{E}{P}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Omkretsen av en cirkel är $O = 2 \\pi r$. Lös ut radien $r$ och beräkna den när omkretsen är 31,4 cm. Räkna med $\\pi \\approx 3{,}14$.`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `$r$ multipliceras med $2\\pi$. Vi dividerar båda led med $2\\pi$:
+
+$$ r = \\dfrac{O}{2\\pi} $$
+
+$$ r = \\dfrac{31{,}4}{2 \\cdot 3{,}14} = \\dfrac{31{,}4}{6{,}28} = 5 $$
+
+**Svar:** 5 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En bils hastighet efter $t$ sekunder är $v = v_0 + a \\cdot t$, där $v_0$ är starthastigheten och $a$ är accelerationen. Lös ut $a$ och beräkna den när $v = 25$ m/s, $v_0 = 5$ m/s och $t = 4$ s.`,
+            answer: { value: 5, unit: 'm/s²' },
+            solution: `Först subtraherar vi $v_0$ i båda led, sedan dividerar vi båda led med $t$:
+
+$$ v - v_0 = a \\cdot t $$
+
+$$ a = \\dfrac{v - v_0}{t} $$
+
+$$ a = \\dfrac{25 - 5}{4} = \\dfrac{20}{4} = 5 $$
+
+**Svar:** $5\\ \\mathrm{m/s^2}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Volymen av en låda är $V = l \\cdot b \\cdot h$. Lös ut höjden $h$ och beräkna den för en låda med volymen 60 dm³, längden 5 dm och bredden 4 dm.`,
+            answer: { value: 3, unit: 'dm' },
+            solution: `$h$ multipliceras med $l \\cdot b$. Vi dividerar båda led med $l \\cdot b$:
+
+$$ h = \\dfrac{V}{l \\cdot b} $$
+
+$$ h = \\dfrac{60}{5 \\cdot 4} = \\dfrac{60}{20} = 3 $$
+
+**Svar:** 3 dm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ut $x$ ur formeln $y = \\dfrac{x + 4}{2}$.`,
+            choices: [
+                `$x = 2y + 4$`,
+                `$x = \\dfrac{y}{2} - 4$`,
+                `$x = \\dfrac{y - 4}{2}$`,
+                `$x = 2y - 4$`,
+            ],
+            correct: 3,
+            solution: `Först multiplicerar vi båda led med 2, sedan subtraherar vi 4 i båda led:
+
+$$ 2y = x + 4 $$
+
+$$ 2y - 4 = x $$
+
+**Svar:** $x = 2y - 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Formeln $\\mathrm{BMI} = \\dfrac{m}{l^2}$ används inom vården, där $m$ är vikten i kg och $l$ är längden i meter. Lös ut $m$ och beräkna vikten för en person som är 1,80 m lång och har BMI 22. Avrunda till hela kilogram.`,
+            answer: { value: 71, unit: 'kg' },
+            solution: `$m$ divideras med $l^2$. Vi multiplicerar båda led med $l^2$:
+
+$$ m = \\mathrm{BMI} \\cdot l^2 $$
+
+$$ m = 22 \\cdot 1{,}8^2 = 22 \\cdot 3{,}24 = 71{,}28 \\approx 71 $$
+
+**Svar:** Cirka 71 kg`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett taxibolag tar betalt enligt formeln $K = 45 + 12s$, där $K$ är priset i kronor och $s$ är resans längd i kilometer. Lös ut $s$ och beräkna hur lång en resa för 333 kr är.`,
+            answer: { value: 24, unit: 'km' },
+            solution: `Först subtraherar vi 45 i båda led, sedan dividerar vi båda led med 12:
+
+$$ s = \\dfrac{K - 45}{12} $$
+
+$$ s = \\dfrac{333 - 45}{12} = \\dfrac{288}{12} = 24 $$
+
+**Svar:** 24 km`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Kalle löser ut $t$ ur $s = v \\cdot t$ och skriver $t = \\dfrac{v}{s}$. Vad är fel?`,
+            choices: [
+                `Inget, det är rätt.`,
+                `Han borde ha multiplicerat med $v$.`,
+                `Han har dividerat åt fel håll. Det ska vara $t = \\dfrac{s}{v}$.`,
+                `Det ska vara $t = s - v$.`,
+            ],
+            correct: 2,
+            solution: `Dividerar man båda led med $v$ blir det $\\dfrac{s}{v} = t$. Kontroll med tal: $s = 240$ och $v = 80$ ska ge $t = 3$, men $\\dfrac{80}{240}$ är inte 3.
+
+**Svar:** Han har dividerat åt fel håll. Det ska vara $t = \\dfrac{s}{v}$.`,
+        },
+    ],
+    'ma1a-3.8': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Talföljden är 5, 8, 11, 14, … Vilket är nästa tal?`,
+            answer: { value: 17, unit: '' },
+            solution: `Talen ökar med 3 varje gång:
+
+$$ 14 + 3 = 17 $$
+
+**Svar:** 17`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Talföljden är 2, 6, 10, 14, … Hur mycket ökar talen med varje gång?`,
+            answer: { value: 4, unit: '' },
+            solution: `$$ 6 - 2 = 4 $$
+
+**Svar:** 4`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken formel ger tal nummer $n$ i talföljden 3, 5, 7, 9, …?`,
+            choices: [
+                `$n + 2$`,
+                `$3n$`,
+                `$2n + 1$`,
+                `$2n + 3$`,
+            ],
+            correct: 2,
+            solution: `Talen ökar med 2, så det står $2n$ i formeln. För $n = 1$ ska det bli 3, och $2 \\cdot 1 + 1 = 3$.
+
+Kontroll med $n = 4$: $2 \\cdot 4 + 1 = 9$.
+
+**Svar:** $2n + 1$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Figur $n$ i ett mönster har $4n + 2$ kulor. Hur många kulor har figur 10?`,
+            answer: { value: 42, unit: 'kulor' },
+            solution: `$$ 4 \\cdot 10 + 2 = 40 + 2 = 42 $$
+
+**Svar:** 42 kulor`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett staket med $n$ sektioner behöver $n + 1$ stolpar. Hur många stolpar behövs till ett staket med 15 sektioner?`,
+            answer: { value: 16, unit: 'stolpar' },
+            solution: `$$ 15 + 1 = 16 $$
+
+**Svar:** 16 stolpar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `När $n$ kvadratiska bord ställs i en rad blir det $2n + 2$ sittplatser. Hur många sittplatser blir det med 8 bord?`,
+            answer: { value: 18, unit: 'sittplatser' },
+            solution: `$$ 2 \\cdot 8 + 2 = 16 + 2 = 18 $$
+
+**Svar:** 18 sittplatser`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Talföljden är 20, 17, 14, 11, … Vad händer med talen?`,
+            choices: [
+                `De ökar med 3.`,
+                `De halveras.`,
+                `De minskar med 6.`,
+                `De minskar med 3.`,
+            ],
+            correct: 3,
+            solution: `$17 - 20 = -3$. Varje tal är 3 mindre än det förra.
+
+**Svar:** De minskar med 3.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken formel ger tal nummer $n$ i talföljden 7, 11, 15, 19, …?`,
+            choices: [
+                `$4n + 3$`,
+                `$3n + 4$`,
+                `$4n + 7$`,
+                `$n + 4$`,
+            ],
+            correct: 0,
+            solution: `Talen ökar med 4, så det står $4n$ i formeln. För $n = 1$ ska det bli 7: $4 + 3 = 7$.
+
+Kontroll med $n = 3$: $4 \\cdot 3 + 3 = 15$.
+
+**Svar:** $4n + 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Figur 1 i ett mönster har 5 rutor, figur 2 har 8 rutor och figur 3 har 11 rutor. Hur många rutor har figur 25?`,
+            answer: { value: 77, unit: 'rutor' },
+            solution: `Antalet ökar med 3, så formeln är $3n + 2$ (för $n = 1$: $3 + 2 = 5$). Med $n = 25$:
+
+$$ 3 \\cdot 25 + 2 = 75 + 2 = 77 $$
+
+**Svar:** 77 rutor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Sexhörningar byggs i en rad av stickor. En sexhörning kräver 6 stickor, två sexhörningar 11 och tre sexhörningar 16. Hur många stickor behövs till 12 sexhörningar?`,
+            answer: { value: 61, unit: 'stickor' },
+            solution: `Antalet ökar med 5, eftersom varje ny sexhörning delar en sticka med den förra. Formeln är $5n + 1$ (för $n = 1$: $5 + 1 = 6$). Med $n = 12$:
+
+$$ 5 \\cdot 12 + 1 = 60 + 1 = 61 $$
+
+**Svar:** 61 stickor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Talföljden är 3, 6, 12, 24, … Vilket är nästa tal?`,
+            answer: { value: 48, unit: '' },
+            solution: `Här ökar talen inte med lika mycket varje gång. I stället fördubblas de:
+
+$$ 24 \\cdot 2 = 48 $$
+
+**Svar:** 48`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilka är de tre första talen i talföljden som ges av formeln $10 - 2n$?`,
+            choices: [
+                `10, 8, 6`,
+                `12, 14, 16`,
+                `8, 6, 4`,
+                `8, 4, 0`,
+            ],
+            correct: 2,
+            solution: `Vi sätter in $n = 1$, $n = 2$ och $n = 3$:
+
+$$ 10 - 2 \\cdot 1 = 8 \\qquad 10 - 2 \\cdot 2 = 6 \\qquad 10 - 2 \\cdot 3 = 4 $$
+
+**Svar:** 8, 6, 4`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rad med $n$ kvadrater av stickor kräver $3n + 1$ stickor. Hur många kvadrater kan man bygga med 100 stickor?`,
+            answer: { value: 33, unit: 'kvadrater' },
+            solution: `Vi ställer upp en ekvation:
+
+$$ 3n + 1 = 100 $$
+
+Vi subtraherar 1 i båda led:
+
+$$ 3n = 99 $$
+
+Vi dividerar båda led med 3:
+
+$$ n = 33 $$
+
+**Svar:** 33 kvadrater`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett sparkonto har 500 kr från början, och varje månad sätts 200 kr in. Efter $n$ månader finns $500 + 200n$ kronor på kontot. Hur mycket finns efter 12 månader, om man inte räknar med ränta?`,
+            answer: { value: 2900, unit: 'kr' },
+            solution: `$$ 500 + 200 \\cdot 12 = 500 + 2\\,400 = 2\\,900 $$
+
+**Svar:** 2 900 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Priset för en taxiresa räknas ut med formeln $K = 49 + 13 cdot s$, där $K$ är priset i kronor och $s$ är antalet km. Det kostade 309 kr. Hur många km var det?`,
+            answer: { value: 20, unit: 'km' },
+            solution: `Vi ställer upp en ekvation:
+
+$$
+49 + 13s = 309
+$$
+
+Vi subtraherar 49 i båda led:
+
+$$
+13s = 260
+$$
+
+Vi dividerar båda led med 13:
+
+$$
+s = dfrac{260}{13} = 20
+$$
+
+**Svar:** 20 km`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Priset för ett läger räknas ut med formeln $K = 300 + 250 cdot n$, där $K$ är priset i kronor och $n$ är antalet nätter. Det kostade 1 550 kr. Hur många nätter var det?`,
+                    answer: { value: 5, unit: 'nätter' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+300 + 250n = 1\\,550
+$$
+
+Vi subtraherar 300 i båda led:
+
+$$
+250n = 1\\,250
+$$
+
+Vi dividerar båda led med 250:
+
+$$
+n = dfrac{1\\,250}{250} = 5
+$$
+
+**Svar:** 5 nätter`,
+                },
+                bygg: {
+                    question: `Priset för att hyra en minigrävare räknas ut med formeln $K = 650 + 450 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 350 kr. Hur många timmar var det?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+650 + 450t = 3\\,350
+$$
+
+Vi subtraherar 650 i båda led:
+
+$$
+450t = 2\\,700
+$$
+
+Vi dividerar båda led med 450:
+
+$$
+t = dfrac{2\\,700}{450} = 6
+$$
+
+**Svar:** 6 timmar`,
+                },
+                el: {
+                    question: `Priset för ett elarbete räknas ut med formeln $K = 495 + 640 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 695 kr. Hur många timmar var det?`,
+                    answer: { value: 5, unit: 'timmar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+495 + 640t = 3\\,695
+$$
+
+Vi subtraherar 495 i båda led:
+
+$$
+640t = 3\\,200
+$$
+
+Vi dividerar båda led med 640:
+
+$$
+t = dfrac{3\\,200}{640} = 5
+$$
+
+**Svar:** 5 timmar`,
+                },
+                fordon: {
+                    question: `Priset för en reparation räknas ut med formeln $K = 250 + 1\\,050 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 400 kr. Hur många timmar var det?`,
+                    answer: { value: 3, unit: 'timmar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+250 + 1\\,050t = 3\\,400
+$$
+
+Vi subtraherar 250 i båda led:
+
+$$
+1\\,050t = 3\\,150
+$$
+
+Vi dividerar båda led med 1 050:
+
+$$
+t = dfrac{3\\,150}{1\\,050} = 3
+$$
+
+**Svar:** 3 timmar`,
+                },
+                frisor: {
+                    question: `Priset för att hyra en frisörstol räknas ut med formeln $K = 1\\,500 + 300 cdot d$, där $K$ är priset i kronor och $d$ är antalet dagar. Det kostade 5 100 kr. Hur många dagar var det?`,
+                    answer: { value: 12, unit: 'dagar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+1\\,500 + 300d = 5\\,100
+$$
+
+Vi subtraherar 1 500 i båda led:
+
+$$
+300d = 3\\,600
+$$
+
+Vi dividerar båda led med 300:
+
+$$
+d = dfrac{3\\,600}{300} = 12
+$$
+
+**Svar:** 12 dagar`,
+                },
+                handel: {
+                    question: `Priset för en hemleverans räknas ut med formeln $K = 395 + 150 cdot n$, där $K$ är priset i kronor och $n$ är antalet kollin. Det kostade 1 295 kr. Hur många kollin var det?`,
+                    answer: { value: 6, unit: 'kollin' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+395 + 150n = 1\\,295
+$$
+
+Vi subtraherar 395 i båda led:
+
+$$
+150n = 900
+$$
+
+Vi dividerar båda led med 150:
+
+$$
+n = dfrac{900}{150} = 6
+$$
+
+**Svar:** 6 kollin`,
+                },
+                hotell: {
+                    question: `Priset för en vistelse räknas ut med formeln $K = 300 + 1\\,200 cdot n$, där $K$ är priset i kronor och $n$ är antalet nätter. Det kostade 6 300 kr. Hur många nätter var det?`,
+                    answer: { value: 5, unit: 'nätter' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+300 + 1\\,200n = 6\\,300
+$$
+
+Vi subtraherar 300 i båda led:
+
+$$
+1\\,200n = 6\\,000
+$$
+
+Vi dividerar båda led med 1 200:
+
+$$
+n = dfrac{6\\,000}{1\\,200} = 5
+$$
+
+**Svar:** 5 nätter`,
+                },
+                industri: {
+                    question: `Priset för laserskärning räknas ut med formeln $K = 400 + 65 cdot n$, där $K$ är priset i kronor och $n$ är antalet plåtar. Det kostade 2 350 kr. Hur många plåtar var det?`,
+                    answer: { value: 30, unit: 'plåtar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+400 + 65n = 2\\,350
+$$
+
+Vi subtraherar 400 i båda led:
+
+$$
+65n = 1\\,950
+$$
+
+Vi dividerar båda led med 65:
+
+$$
+n = dfrac{1\\,950}{65} = 30
+$$
+
+**Svar:** 30 plåtar`,
+                },
+                natur: {
+                    question: `Priset för traktor med förare räknas ut med formeln $K = 800 + 950 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 5 550 kr. Hur många timmar var det?`,
+                    answer: { value: 5, unit: 'timmar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+800 + 950t = 5\\,550
+$$
+
+Vi subtraherar 800 i båda led:
+
+$$
+950t = 4\\,750
+$$
+
+Vi dividerar båda led med 950:
+
+$$
+t = dfrac{4\\,750}{950} = 5
+$$
+
+**Svar:** 5 timmar`,
+                },
+                restaurang: {
+                    question: `Priset för att hyra en festlokal räknas ut med formeln $K = 2\\,000 + 500 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 5 000 kr. Hur många timmar var det?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+2\\,000 + 500t = 5\\,000
+$$
+
+Vi subtraherar 2 000 i båda led:
+
+$$
+500t = 3\\,000
+$$
+
+Vi dividerar båda led med 500:
+
+$$
+t = dfrac{3\\,000}{500} = 6
+$$
+
+**Svar:** 6 timmar`,
+                },
+                vvs: {
+                    question: `Priset för ett rörjobb räknas ut med formeln $K = 595 + 720 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 475 kr. Hur många timmar var det?`,
+                    answer: { value: 4, unit: 'timmar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+595 + 720t = 3\\,475
+$$
+
+Vi subtraherar 595 i båda led:
+
+$$
+720t = 2\\,880
+$$
+
+Vi dividerar båda led med 720:
+
+$$
+t = dfrac{2\\,880}{720} = 4
+$$
+
+**Svar:** 4 timmar`,
+                },
+                vard: {
+                    question: `Priset för hemtjänst räknas ut med formeln $K = 200 + 335 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 1 875 kr. Hur många timmar var det?`,
+                    answer: { value: 5, unit: 'timmar' },
+                    solution: `Vi ställer upp en ekvation:
+
+$$
+200 + 335t = 1\\,875
+$$
+
+Vi subtraherar 200 i båda led:
+
+$$
+335t = 1\\,675
+$$
+
+Vi dividerar båda led med 335:
+
+$$
+t = dfrac{1\\,675}{335} = 5
+$$
+
+**Svar:** 5 timmar`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Varför är summan av två heltal som följer på varandra alltid udda?`,
+            choices: [
+                `Därför att $n + (n + 1) = 2n + 1$, och ett jämnt tal plus 1 är udda.`,
+                `Därför att $3 + 4 = 7$ är udda.`,
+                `Därför att $n + n = 2n$.`,
+                `Det stämmer inte alltid.`,
+            ],
+            correct: 0,
+            solution: `Låt talen vara $n$ och $n + 1$. Summan är $2n + 1$. $2n$ är alltid jämnt, och ett jämnt tal plus 1 är udda. Ett enda exempel som $3 + 4 = 7$ visar inte att det gäller alltid.
+
+**Svar:** Därför att $n + (n + 1) = 2n + 1$, och ett jämnt tal plus 1 är udda.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Talföljden är 2, 5, 10, 17, … Vilket är nästa tal?`,
+            answer: { value: 26, unit: '' },
+            solution: `Ökningarna är 3, 5, 7, alltså växer de med 2 varje gång. Nästa ökning är 9:
+
+$$ 17 + 9 = 26 $$
+
+Talen är $n^2 + 1$: $1 + 1$, $4 + 1$, $9 + 1$, $16 + 1$ och $25 + 1$.
+
+**Svar:** 26`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kvadratisk pool är $n$ plattor lång och $n$ plattor bred. Runt poolen läggs en kant av plattor, och det går åt $4n + 4$ kantplattor. Hur många kantplattor behövs till en pool som är 12 plattor lång och bred?`,
+            answer: { value: 52, unit: 'kantplattor' },
+            solution: `$$ 4 \\cdot 12 + 4 = 48 + 4 = 52 $$
+
+**Svar:** 52 kantplattor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Runt en kvadratisk pool som är $n$ plattor lång och bred går det åt $4n + 4$ kantplattor. Det finns 60 kantplattor. Hur många plattor lång kan poolen vara?`,
+            answer: { value: 14, unit: 'plattor' },
+            solution: `Vi ställer upp en ekvation:
+
+$$ 4n + 4 = 60 $$
+
+Vi subtraherar 4 i båda led:
+
+$$ 4n = 56 $$
+
+Vi dividerar båda led med 4:
+
+$$ n = 14 $$
+
+**Svar:** 14 plattor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Finns talet 100 med i talföljden 4, 7, 10, 13, …?`,
+            choices: [
+                `Nej, talföljden innehåller bara udda tal.`,
+                `Ja, det är tal nummer 33.`,
+                `Ja, det är tal nummer 25.`,
+                `Nej, 100 är inte delbart med 3.`,
+            ],
+            correct: 1,
+            solution: `Formeln är $3n + 1$. Vi löser ekvationen $3n + 1 = 100$: $3n = 99$, alltså $n = 33$. Eftersom 33 är ett heltal finns 100 med.
+
+**Svar:** Ja, det är tal nummer 33.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Talföljden 50, 46, 42, … ges av formeln $54 - 4n$. Vilket nummer har det första negativa talet i följden?`,
+            answer: { value: 14, unit: '' },
+            solution: `Talet $54 - 4n$ är noll när $4n = 54$, alltså $n = 13{,}5$. Det första heltalet efter det är 14:
+
+$$ 54 - 4 \\cdot 13 = 2 \\qquad 54 - 4 \\cdot 14 = -2 $$
+
+**Svar:** Tal nummer 14, som är $-2$.`,
+        },
+    ],
     'ma1a-4.1': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {

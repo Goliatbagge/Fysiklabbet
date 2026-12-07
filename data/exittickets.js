@@ -26863,6 +26863,270 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-3.5': [
+  {
+    question: 'Vad är ett bra första steg när man löser $7x + 2 = 3x + 10$?',
+    choices: [
+      'Dividera båda led med 7.',
+      'Subtrahera $3x$ i båda led.',
+      'Addera $3x$ i båda led.',
+      'Subtrahera 7 i båda led.',
+    ],
+    correct: 1,
+    why: [
+      'Då blir det bråk i nästan alla termer.',
+      'Då står $x$ bara i vänsterledet: $4x + 2 = 10$.',
+      'Då står det $10x$ till vänster och $6x$ till höger, $x$ finns kvar i båda led.',
+      'Talet 7 står framför $x$, det är ingen term.',
+    ],
+  },
+  {
+    question: 'Lös ekvationen $2(x + 4) = 18$.',
+    choices: [
+      '$x = 7$',
+      '$x = 5$',
+      '$x = 14$',
+      '$x = 11$',
+    ],
+    correct: 1,
+    why: [
+      'Då har man bara multiplicerat $x$ med 2: $2x + 4 = 18$.',
+      '$2x + 8 = 18$, $2x = 10$, $x = 5$.',
+      'Man ska dividera med 2, inte låta bli.',
+      'Kontrollera: $2(11 + 4) = 30$.',
+    ],
+  },
+  {
+    question: 'Ta bort parentesen: $10 - (x + 3)$',
+    choices: [
+      '$10 - x + 3$',
+      '$7 + x$',
+      '$7 - x$',
+      '$13 - x$',
+    ],
+    correct: 2,
+    why: [
+      'Också 3 ska byta tecken.',
+      '$x$ ska byta tecken till $-x$.',
+      '$10 - x - 3 = 7 - x$.',
+      '3 ska subtraheras, inte adderas.',
+    ],
+  },
+  {
+    question: 'Lös ekvationen $5x - 4 = 3x + 6$.',
+    choices: [
+      '$x = 1$',
+      '$x = 2$',
+      '$x = 5$',
+      '$x = 10$',
+    ],
+    correct: 2,
+    why: [
+      'Kontrollera: $5 - 4 = 1$ och $3 + 6 = 9$.',
+      'Kontrollera: $10 - 4 = 6$ och $6 + 6 = 12$.',
+      '$2x - 4 = 6$, $2x = 10$, $x = 5$.',
+      'Glöm inte att dividera med 2.',
+    ],
+  },
+],
+'ma1a-3.6': [
+  {
+    question: 'Ett gym tar 300 kr i startavgift och 250 kr per månad. Efter $x$ månader har man betalat 2 300 kr. Vilken ekvation stämmer?',
+    choices: [
+      '$300x + 250 = 2\\,300$',
+      '$550x = 2\\,300$',
+      '$300 + 250x = 2\\,300$',
+      '$250 + x = 2\\,300$',
+    ],
+    correct: 2,
+    why: [
+      'Startavgiften betalas en gång, månadsavgiften $x$ gånger.',
+      'Startavgiften ska inte multipliceras med antalet månader.',
+      'Startavgiften en gång plus 250 kr för varje månad.',
+      '250 kr ska multipliceras med antalet månader.',
+    ],
+  },
+  {
+    question: 'Varför skriver man ut vad $x$ står för?',
+    choices: [
+      'Det behövs inte.',
+      'För att veta vad svaret betyder och vilken enhet det har.',
+      'För att ekvationen ska bli kortare.',
+      'För att $x$ alltid är ett pris.',
+    ],
+    correct: 1,
+    why: [
+      'Utan det vet man inte vad lösningen betyder.',
+      'Lösningen $x = 640$ betyder ingenting förrän man vet att $x$ är timpriset i kronor.',
+      'Ekvationen blir lika lång.',
+      '$x$ kan stå för vad som helst: tid, längd, antal.',
+    ],
+  },
+  {
+    question: 'Två taxibolag tar $40 + 12x$ och $70 + 10x$ kronor för $x$ km. Vid hur många km kostar de lika mycket?',
+    choices: [
+      '$x = 15$',
+      '$x = 30$',
+      '$x = 5$',
+      '$x = 110$',
+    ],
+    correct: 0,
+    why: [
+      '$40 + 12x = 70 + 10x$ ger $2x = 30$, alltså $x = 15$.',
+      'Glöm inte att dividera med 2.',
+      'Kontrollera: $40 + 60 = 100$ och $70 + 50 = 120$.',
+      'Talen 40 och 70 ska subtraheras, inte adderas.',
+    ],
+  },
+  {
+    question: 'Ekvationen ger $x = 12$ där $x$ är bredden i meter. Vad är ett bra svar?',
+    choices: [
+      '$x = 12$',
+      '12',
+      'Hagen är 12 m bred.',
+      '$12\\ \\mathrm{m}^2$',
+    ],
+    correct: 2,
+    why: [
+      'Svara på frågan med ord och enhet.',
+      'Enheten saknas.',
+      'Svaret säger vad 12 är och har enhet.',
+      'En bredd mäts i meter, inte kvadratmeter.',
+    ],
+  },
+],
+'ma1a-3.7': [
+  {
+    question: 'Lös ut $t$ ur formeln $s = v \\cdot t$.',
+    choices: [
+      '$t = s \\cdot v$',
+      '$t = \\dfrac{v}{s}$',
+      '$t = s - v$',
+      '$t = \\dfrac{s}{v}$',
+    ],
+    correct: 3,
+    why: [
+      '$t$ multipliceras med $v$, så man ska dividera.',
+      'Det är divisionen åt fel håll.',
+      '$v$ och $t$ multipliceras, de adderas inte.',
+      'Båda led divideras med $v$.',
+    ],
+  },
+  {
+    question: 'Lös ut $x$ ur $y = x - 5$.',
+    choices: [
+      '$x = y - 5$',
+      '$x = y + 5$',
+      '$x = 5y$',
+      '$x = 5 - y$',
+    ],
+    correct: 1,
+    why: [
+      '5 ska adderas, inte subtraheras.',
+      'Vi adderar 5 i båda led.',
+      'Det står minus, inte gånger.',
+      'Kontrollera med $y = 0$: då ska $x = 5$.',
+    ],
+  },
+  {
+    question: 'Formeln är $P = U \\cdot I$. Vad är $I$ när $P = 1\\,150$ och $U = 230$?',
+    choices: [
+      '5',
+      '920',
+      '264 500',
+      '1 380',
+    ],
+    correct: 0,
+    why: [
+      '$I = \\dfrac{P}{U} = \\dfrac{1\\,150}{230} = 5$.',
+      'Man ska dividera, inte subtrahera.',
+      'Man ska dividera, inte multiplicera.',
+      'Man ska dividera, inte addera.',
+    ],
+  },
+  {
+    question: 'Vad gör man först när man löser ut $C$ ur $F = 1{,}8C + 32$?',
+    choices: [
+      'Dividerar båda led med 1,8.',
+      'Multiplicerar båda led med 32.',
+      'Subtraherar 32 i båda led.',
+      'Adderar 32 i båda led.',
+    ],
+    correct: 2,
+    why: [
+      'Då blir 32 också delat med 1,8. Ta hellre bort termen först.',
+      'Det tar inte bort något runt $C$.',
+      'Termen 32 tas bort först: $F - 32 = 1{,}8C$.',
+      '32 adderas redan, man ska göra det motsatta.',
+    ],
+  },
+],
+'ma1a-3.8': [
+  {
+    question: 'Vilket är nästa tal i talföljden 6, 11, 16, 21, …?',
+    choices: [
+      '25',
+      '26',
+      '27',
+      '31',
+    ],
+    correct: 1,
+    why: [
+      'Talen ökar med 5, inte 4.',
+      '$21 + 5 = 26$.',
+      'Talen ökar med 5, inte 6.',
+      'Det är talet efter nästa.',
+    ],
+  },
+  {
+    question: 'Vilken formel ger tal nummer $n$ i talföljden 5, 9, 13, 17, …?',
+    choices: [
+      '$n + 4$',
+      '$5n$',
+      '$4n + 1$',
+      '$4n + 5$',
+    ],
+    correct: 2,
+    why: [
+      'Ökningen 4 ska stå framför $n$.',
+      'Talen ökar med 4, inte 5.',
+      '$4 \\cdot 1 + 1 = 5$ och ökningen är 4.',
+      'För $n = 1$ blir det 9, inte 5.',
+    ],
+  },
+  {
+    question: 'En prislista: 1 timme 800 kr, 2 timmar 1 100 kr, 3 timmar 1 400 kr. Vilken formel ger priset för $t$ timmar?',
+    choices: [
+      '$K = 500 + 300t$',
+      '$K = 800t$',
+      '$K = 800 + 300t$',
+      '$K = 300 + 500t$',
+    ],
+    correct: 0,
+    why: [
+      'Ökningen är 300 kr per timme och $800 - 300 = 500$.',
+      'Då skulle 2 timmar kosta 1 600 kr.',
+      'Då skulle 1 timme kosta 1 100 kr.',
+      'Priset ökar med 300, inte 500, per timme.',
+    ],
+  },
+  {
+    question: 'Hur visar man att något gäller för alla tal?',
+    choices: [
+      'Genom att pröva tre tal.',
+      'Genom att pröva ett stort tal.',
+      'Genom att räkna med en variabel, till exempel $n$.',
+      'Det går inte.',
+    ],
+    correct: 2,
+    why: [
+      'Några exempel visar inte att det gäller för alla tal.',
+      'Ett exempel visar inte att det gäller för alla tal.',
+      'En variabel står för vilket tal som helst.',
+      'Det går, med variabler.',
+    ],
+  },
+],
 'ma1a-4.1': [
   {
     question: 'Hur skrivs 7 % i decimalform?',
@@ -26959,7 +27223,7 @@ window.EXITTICKETS = {
       'ppm, parts per million, betyder delar per miljon.',
       'En hundradel är 1 %.',
       'En tusendel är 1 ‰.',
-      'En miljarddel är tusen gånger mindre än en miljondel.',
+      'En miljarddel är en tusendel av en miljondel.',
     ],
   },
   {

@@ -19,7 +19,7 @@
  *           Tillgängliga typer: tomtebloss, centrifug, cirkularrorelse,
  *           eulersdisk, fjaderpendel, skiftnyckel, valtning, gaffelbalans,
  *           gaffelbalans3d, dubbelkon, linjal, fodelsedag, talmangder,
- *           magnetpoler, magnetdelning, kompassplatta, ledarfalt, oscilloskop, koniskpendel, kastvektorer,
+ *           magnetpoler, magnetdelning, kompassplatta, ledarfalt, oscilloskop, hogerhand3d, koniskpendel, kastvektorer,
  *           snettkast, skjutochslapp, kanonvagn, galton, kalkylblad,
  *           kopplade-fjadrar, lodlinje, hjulprojektion, svangningsgrafer,
  *           periodtid (fy2-2.4: m, k och A mot periodtiden),
@@ -9958,6 +9958,507 @@
         card._led = led;
         card._satt = function (pa, ut) { led.pa = pa; led.ut = ut; stallNalar(); syncText(); render(); };
         reset();
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    //  typ: hogerhand3d (fy2-3.4) — högerhandsregeln som vridbar 3D-hand
+    // ══════════════════════════════════════════════════════════════════════
+    // En höger hand byggd i Three.js av avsmalnande kapslar (fingrarnas
+    // leder), en avrundad handflata och en ärm. Tummen pekar i strömmens
+    // riktning I, pekfingret i fältets riktning B och långfingret i kraftens
+    // riktning F, som i den platta figuren ovanför i avsnittet. Eleven drar
+    // i scenen för att vrida handen och ser att de tre riktningarna alltid
+    // står vinkelrätt mot varandra.
+    //
+    // Koordinater (cm): x åt höger, y uppåt, z mot betraktaren. Handflatan
+    // vänd mot betraktaren, pekfingret åt vänster (B = −x), tummen uppåt
+    // (I = +y) och långfingret mot betraktaren (F = +z). Kontroll:
+    // F = I × B, (+y) × (−x) = +z.
+    //
+    // Konturen är en "inverterad skal"-kontur: varje del ritas en gång till,
+    // något större, med bara baksidorna i mörkbrunt. Det ger samma tecknade
+    // kantlinje som den platta figuren, utan efterbehandling.
+    var threeLaddning = null;
+    function laddaThree() {
+        if (window.THREE) return Promise.resolve();
+        if (!threeLaddning) {
+            threeLaddning = new Promise(function (resolve) {
+                var s = document.createElement('script');
+                s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+                s.onload = resolve;
+                s.onerror = resolve;
+                document.head.appendChild(s);
+            });
+        }
+        return threeLaddning;
+    }
+
+    function buildHogerhand3d(node, cfg) {
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-ljus';
+        if (cfg.titel) {
+            var t = document.createElement('div');
+            t.className = 'minisim-title';
+            t.textContent = cfg.titel;
+            card.appendChild(t);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.style.aspectRatio = '560 / 430';
+        canvas.style.touchAction = 'none';
+        canvas.style.cursor = 'grab';
+        canvas.style.background =
+            'linear-gradient(rgba(70,110,170,0.10) 1px, transparent 1px) 0 0 / 22px 22px,' +
+            'linear-gradient(90deg, rgba(70,110,170,0.10) 1px, transparent 1px) 0 0 / 22px 22px,' +
+            'linear-gradient(#f7f2e8, #ece3d2)';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label',
+            'En höger hand i 3D som går att vrida. Tummen pekar i strömmens riktning I, ' +
+            'pekfingret i magnetfältets riktning B och långfingret i kraftens riktning F. ' +
+            'De tre riktningarna står vinkelrätt mot varandra.');
+        scene.appendChild(canvas);
+
+        var ICON_EXPAND =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>';
+        var ICON_COMPRESS =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>';
+        var fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.className = 'minisim-fsbtn';
+        fsBtn.setAttribute('aria-label', 'Fullskärm');
+        fsBtn.title = 'Fullskärm';
+        fsBtn.innerHTML = ICON_EXPAND;
+        scene.appendChild(fsBtn);
+        card.appendChild(scene);
+
+        var controls = document.createElement('div');
+        controls.className = 'minisim-controls';
+        function mkBtn(text) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn';
+            b.textContent = text;
+            controls.appendChild(b);
+            return b;
+        }
+        function mkCheck(text, on) {
+            var l = document.createElement('label');
+            l.className = 'minisim-check';
+            var c = document.createElement('input');
+            c.type = 'checkbox';
+            c.checked = !!on;
+            l.appendChild(c);
+            l.appendChild(document.createTextNode(' ' + text));
+            controls.appendChild(l);
+            return c;
+        }
+        var figurBtn = mkBtn('Visa som i figuren');
+        var snurrBtn = mkBtn('Snurra');
+        var axelChk = mkCheck('Visa riktningskorset', false);
+        card.appendChild(controls);
+
+        var info = document.createElement('div');
+        info.className = 'minisim-info ms-brod';
+        info.textContent = 'Dra i bilden för att vrida handen. Tummen pekar i strömmens riktning I, ' +
+            'pekfingret i fältets riktning B och långfingret i kraftens riktning F. ' +
+            'Hur du än vrider handen står de tre riktningarna vinkelrätt mot varandra.';
+        card.appendChild(info);
+        node.appendChild(card);
+
+        laddaThree().then(function () {
+            if (!window.THREE) { info.textContent = 'Kunde inte ladda 3D-grafiken.'; return; }
+            bygg(window.THREE);
+        });
+
+        function bygg(THREE) {
+            var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setClearColor(0x000000, 0);
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            var sc = new THREE.Scene();
+            var cam = new THREE.PerspectiveCamera(30, 560 / 430, 1, 400);
+            cam.position.set(0, 0, 80);
+            cam.lookAt(0, 0, 0);
+
+            sc.add(new THREE.HemisphereLight(0xfff4e6, 0x9a7458, 0.85));
+            var sol = new THREE.DirectionalLight(0xffffff, 0.75);
+            sol.position.set(-30, 40, 60);
+            sc.add(sol);
+            var fyll = new THREE.DirectionalLight(0xffe2c8, 0.25);
+            fyll.position.set(40, -20, 20);
+            sc.add(fyll);
+
+            var rot = new THREE.Group();   // vrids av eleven
+            sc.add(rot);
+            var hand = new THREE.Group();  // handen, förskjuten så att den vrids kring mitten
+            rot.add(hand);
+
+            function lin(h) { return new THREE.Color(h).convertSRGBToLinear(); }
+            var SKIN = new THREE.MeshStandardMaterial({ color: lin(0xf0bd93), roughness: 0.7, metalness: 0 });
+                        var NAGEL = new THREE.MeshStandardMaterial({ color: lin(0xf6d9cf), roughness: 0.35, metalness: 0 });
+            var ARM = new THREE.MeshStandardMaterial({ color: lin(0x6c82a0), roughness: 0.85, metalness: 0 });
+            var KONTUR = new THREE.MeshBasicMaterial({ color: lin(0x74401f), side: THREE.BackSide });
+            var KONTUR_ARM = new THREE.MeshBasicMaterial({ color: lin(0x33404f), side: THREE.BackSide });
+            var KANT = 0.2;               // konturens tjocklek
+
+            var V = function (x, y, z) { return new THREE.Vector3(x, y, z); };
+            var UPP = V(0, 1, 0);
+
+            // Avsmalnande kapsel från p0 (radie r0) till p1 (radie r1).
+            function kapselGeo(L, r0, r1) {
+                var pts = [], i, a, n = 10;
+                for (i = 0; i <= n; i++) {       // nedre halvklot
+                    a = -Math.PI / 2 + (Math.PI / 2) * i / n;
+                    pts.push(new THREE.Vector2(Math.max(1e-4, r0 * Math.cos(a)), r0 * Math.sin(a)));
+                }
+                for (i = 0; i <= n; i++) {       // övre halvklot
+                    a = (Math.PI / 2) * i / n;
+                    pts.push(new THREE.Vector2(Math.max(1e-4, r1 * Math.cos(a)), L + r1 * Math.sin(a)));
+                }
+                return new THREE.LatheGeometry(pts, 28);
+            }
+            function kapsel(p0, p1, r0, r1, mat, kmat) {
+                var d = p1.clone().sub(p0), L = d.length();
+                var q = new THREE.Quaternion().setFromUnitVectors(UPP, d.clone().normalize());
+                var m = new THREE.Mesh(kapselGeo(L, r0, r1), mat || SKIN);
+                m.position.copy(p0); m.quaternion.copy(q);
+                hand.add(m);
+                var k = new THREE.Mesh(kapselGeo(L, r0 + KANT, r1 + KANT), kmat || KONTUR);
+                k.position.copy(p0); k.quaternion.copy(q);
+                hand.add(k);
+                return m;
+            }
+            // Ett finger som en kedja av leder: pts = ledernas mittpunkter, r = radier.
+            function finger(pts, r) {
+                for (var i = 0; i < pts.length - 1; i++) kapsel(pts[i], pts[i + 1], r[i], r[i + 1]);
+            }
+            // Nagel på fingertoppen: dir = fingrets riktning ut mot toppen,
+            // rygg = riktningen mot fingrets ovansida (där nageln sitter).
+            function nagel(topp, dir, rygg, r) {
+                var g = new THREE.SphereGeometry(1, 20, 14);
+                var m = new THREE.Mesh(g, NAGEL);
+                var x = dir.clone().normalize(), y = rygg.clone().normalize();
+                var z = new THREE.Vector3().crossVectors(x, y).normalize();
+                y = new THREE.Vector3().crossVectors(z, x).normalize();
+                var M = new THREE.Matrix4().makeBasis(x, y, z);
+                m.quaternion.setFromRotationMatrix(M);
+                m.scale.set(r * 0.62, r * 0.16, r * 0.58);
+                m.position.copy(topp).addScaledVector(x, -r * 0.35).addScaledVector(y, r * 0.86);
+                hand.add(m);
+                var k = new THREE.Mesh(g, KONTUR);
+                k.quaternion.copy(m.quaternion);
+                k.scale.set(r * 0.62 + 0.09, r * 0.16 + 0.09, r * 0.58 + 0.09);
+                k.position.copy(m.position);
+                hand.add(k);
+            }
+
+            // ---- handflatan: avrundad platta i xy-planet ----
+            (function () {
+                function form(o) {
+                    var s = new THREE.Shape();
+                    s.moveTo(0.4 - o, 3.6 + o);
+                    s.quadraticCurveTo(0.2 - o, 4.4 + o, 1.4, 4.4 + o);
+                    s.lineTo(5.4, 4.3 + o);
+                    s.quadraticCurveTo(8.0 + o, 4.0 + o, 8.9 + o, 2.8);
+                    s.lineTo(9.2 + o, -1.8);
+                    s.quadraticCurveTo(8.8 + o, -3.6 - o, 6.6, -3.8 - o);
+                    s.lineTo(1.8, -3.7 - o);
+                    s.quadraticCurveTo(0.2 - o, -3.6 - o, 0.3 - o, -2.2);
+                    s.lineTo(0.4 - o, 3.6 + o);
+                    return s;
+                }
+                function platta(o, mat) {
+                    var g = new THREE.ExtrudeGeometry(form(o), {
+                        depth: 1.6, bevelEnabled: true, bevelThickness: 0.75 + o, bevelSize: 0.6,
+                        bevelSegments: 6, curveSegments: 20 });
+                    g.translate(0, 0, -0.8);
+                    var m = new THREE.Mesh(g, mat);
+                    hand.add(m);
+                }
+                platta(0, SKIN);
+                platta(KANT, KONTUR);
+                // tumvalken: en mjuk bula på handflatan vid tummens rot
+                var b = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), SKIN);
+                b.scale.set(2.6, 2.0, 1.05);
+                b.position.set(5.6, 2.1, 0.95);
+                hand.add(b);
+            })();
+
+            // ---- underarmen och ärmen ----
+            kapsel(V(8.2, 0.3, 0), V(12.5, 0.2, 0), 2.8, 2.9);
+            kapsel(V(11.0, 0.2, 0), V(13.6, 0.2, 0), 3.15, 3.2, ARM, KONTUR_ARM);
+
+            // ---- fingrarna ----
+            // Pekfingret rakt åt vänster: B.
+            var PEK = [V(0.9, 3.0, 0), V(-3.9, 3.05, 0), V(-6.7, 3.05, 0), V(-8.6, 3.0, 0)];
+            finger(PEK, [1.22, 1.1, 1.0, 0.92]);
+            nagel(V(-8.6, 3.0, 0), V(-1, 0, 0), V(0, 0, -1), 0.92);
+            // Långfingret böjt 90° mot handflatans sida, rakt mot betraktaren: F.
+            var LANG = [V(0.9, 0.95, 0), V(0.9, 0.95, 4.9), V(0.9, 0.95, 7.9), V(0.9, 0.95, 10.1)];
+            finger(LANG, [1.26, 1.14, 1.04, 0.95]);
+            nagel(V(0.9, 0.95, 10.1), V(0, 0, 1), V(-1, 0, 0), 0.95);
+            // Ringfingret och lillfingret böjda in mot handflatan.
+            finger([V(1.0, -1.05, 0.2), V(0.1, -1.1, 3.7), V(2.6, -1.1, 3.6), V(3.7, -1.05, 2.2)], [1.15, 1.06, 0.98, 0.9]);
+            finger([V(1.3, -2.85, 0.2), V(0.6, -2.95, 3.0), V(2.7, -2.95, 3.0), V(3.6, -2.85, 1.9)], [1.0, 0.93, 0.86, 0.8]);
+            // Tummen uppåt: I.
+            var TUMME = [V(6.2, 3.2, 0.5), V(4.7, 5.9, 1.0), V(4.5, 8.7, 1.05), V(4.5, 10.7, 1.05)];
+            finger(TUMME, [1.6, 1.35, 1.22, 1.1]);
+            nagel(V(4.5, 10.7, 1.05), V(0, 1, 0), V(0.75, 0, -0.66), 1.1);
+
+            // ---- pilarna ----
+            function textSprite(txt, farg) {
+                var c = document.createElement('canvas');
+                c.width = c.height = 128;
+                var x = c.getContext('2d');
+                x.font = 'italic 600 92px Poppins, system-ui, sans-serif';
+                x.textAlign = 'center'; x.textBaseline = 'middle';
+                x.fillStyle = farg;
+                x.fillText(txt, 64, 68);
+                var tex = new THREE.CanvasTexture(c);
+                tex.encoding = THREE.sRGBEncoding;
+                var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+                s.scale.set(3.4, 3.4, 1);
+                s.renderOrder = 10;
+                return s;
+            }
+            var pilar = [], etiketter = [];
+            function pil(start, dir, L, farg, txt) {
+                var g = new THREE.Group();
+                var mat = new THREE.MeshStandardMaterial({ color: lin(farg), roughness: 0.55, metalness: 0 });
+                var hl = 2.2, r = 0.32;
+                var skaft = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L - hl, 20), mat);
+                skaft.position.y = (L - hl) / 2;
+                var spets = new THREE.Mesh(new THREE.ConeGeometry(0.95, hl, 24), mat);
+                spets.position.y = L - hl / 2;
+                g.add(skaft); g.add(spets);
+                g.position.copy(start);
+                g.quaternion.setFromUnitVectors(UPP, dir.clone().normalize());
+                hand.add(g);
+                var s = textSprite(txt, farg);
+                s.position.copy(start).addScaledVector(dir.clone().normalize(), L + 2.0);
+                hand.add(s);
+                pilar.push(g, s); etiketter.push(s);
+            }
+            var INK = '#1f2530', RED = '#c0392b', BLUE = '#2563c9';
+            pil(V(4.5, 12.5, 1.05), V(0, 1, 0), 6.5, INK, 'I');
+            pil(V(-10.3, 3.0, 0), V(-1, 0, 0), 6.5, RED, 'B');
+            pil(V(0.9, 0.95, 11.8), V(0, 0, 1), 6.5, BLUE, 'F');
+
+            // ---- riktningskorset: I, B och F från en gemensam punkt ----
+            // Ritas i ett eget litet fönster i nedre högra hörnet och vrids
+            // med handen. De små rutorna i hörnen är räta vinklar.
+            var sc2 = new THREE.Scene();
+            sc2.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 0.9));
+            var sol2 = new THREE.DirectionalLight(0xffffff, 0.6);
+            sol2.position.set(-3, 4, 6);
+            sc2.add(sol2);
+            var cam2 = new THREE.OrthographicCamera(-2.6, 2.6, 2.6, -2.6, 0.1, 50);
+            cam2.position.set(0, 0, 20);
+            var axlar = new THREE.Group();
+            sc2.add(axlar);
+            (function () {
+                function axel(dir, farg, txt) {
+                    var mat = new THREE.MeshStandardMaterial({ color: lin(farg), roughness: 0.55, metalness: 0 });
+                    var g = new THREE.Group();
+                    var skaft = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.45, 14), mat);
+                    skaft.position.y = 0.725;
+                    var spets = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.45, 18), mat);
+                    spets.position.y = 1.65;
+                    g.add(skaft); g.add(spets);
+                    g.quaternion.setFromUnitVectors(UPP, dir);
+                    axlar.add(g);
+                    var s = textSprite(txt, farg);
+                    s.material.depthTest = false;
+                    s.scale.set(1.3, 1.3, 1);
+                    s.position.copy(dir).multiplyScalar(2.2);
+                    axlar.add(s);
+                }
+                axel(V(0, 1, 0), INK, 'I');
+                axel(V(-1, 0, 0), RED, 'B');
+                axel(V(0, 0, 1), BLUE, 'F');
+                function vinkel(a, b) {
+                    var s = 0.42;
+                    var g = new THREE.BufferGeometry().setFromPoints([
+                        a.clone().multiplyScalar(s), a.clone().add(b).multiplyScalar(s), b.clone().multiplyScalar(s)]);
+                    axlar.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: lin(0x3a4350) })));
+                    var y = new THREE.BufferGeometry().setFromPoints([
+                        V(0, 0, 0), a.clone().multiplyScalar(s), a.clone().add(b).multiplyScalar(s),
+                        V(0, 0, 0), a.clone().add(b).multiplyScalar(s), b.clone().multiplyScalar(s)]);
+                    var ytm = new THREE.Mesh(y, new THREE.MeshBasicMaterial({ color: lin(0x8a95a5), transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false }));
+                    axlar.add(ytm);
+                }
+                vinkel(V(0, 1, 0), V(-1, 0, 0));
+                vinkel(V(0, 1, 0), V(0, 0, 1));
+                vinkel(V(-1, 0, 0), V(0, 0, 1));
+                axlar.add(new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), new THREE.MeshStandardMaterial({ color: lin(0x3a4350) })));
+            })();
+            axlar.visible = false;
+            function ritaAlla() {
+                axlar.quaternion.copy(rot.quaternion);
+                renderer.setScissorTest(false);
+                renderer.setViewport(0, 0, canvas.clientWidth, canvas.clientHeight);
+                renderer.render(sc, cam);
+                if (!axlar.visible) return;
+                var w = canvas.clientWidth, h = canvas.clientHeight;
+                var s = Math.round(Math.min(w, h) * 0.38);
+                renderer.autoClear = false;
+                renderer.setScissorTest(true);
+                renderer.setScissor(w - s - 4, h - s - 4, s, s);
+                renderer.setViewport(w - s - 4, h - s - 4, s, s);
+                renderer.clearDepth();
+                renderer.render(sc2, cam2);
+                renderer.setScissorTest(false);
+                renderer.setViewport(0, 0, w, h);
+                renderer.autoClear = true;
+            }
+
+            // vrid kring handens mitt
+            // vrid kring mitten av allt som ritas (hand, ärm och pilar), och låt
+            // kameran rymma hela den omskrivna sfären, så att inget klipps
+            // hur handen än vrids
+            var box = new THREE.Box3().setFromObject(hand);
+            var mitt = box.getCenter(new THREE.Vector3());
+            var RADIE = 0;
+            hand.traverse(function (o) {
+                if (!o.geometry || o === axlar) return;
+                o.updateMatrixWorld(true);
+                var p = o.geometry.attributes && o.geometry.attributes.position;
+                if (!p) return;
+                var v = new THREE.Vector3();
+                for (var i = 0; i < p.count; i += 3) {
+                    v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld);
+                    RADIE = Math.max(RADIE, v.distanceTo(mitt));
+                }
+            });
+            hand.position.copy(mitt).multiplyScalar(-1);
+
+            // ---- vridning ----
+            var FIGUR = { yaw: -0.55, pitch: 0.32 };
+            var vy = { yaw: FIGUR.yaw, pitch: FIGUR.pitch }, mal = null, snurr = false;
+            function tillampa() { rot.rotation.set(vy.pitch, vy.yaw, 0, 'XYZ'); }
+            var drag = null;
+            canvas.addEventListener('pointerdown', function (e) {
+                if (e.button && e.button !== 0) return;
+                drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+                mal = null;
+                canvas.style.cursor = 'grabbing';
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                e.preventDefault();
+            });
+            canvas.addEventListener('pointermove', function (e) {
+                if (!drag || e.pointerId !== drag.id) return;
+                var k = 4.2 / Math.max(200, canvas.clientWidth);
+                vy.yaw += (e.clientX - drag.x) * k;
+                vy.pitch = Math.max(-1.45, Math.min(1.45, vy.pitch + (e.clientY - drag.y) * k));
+                drag.x = e.clientX; drag.y = e.clientY;
+                kick();
+            });
+            function slapp(e) {
+                if (!drag || e.pointerId !== drag.id) return;
+                drag = null;
+                canvas.style.cursor = 'grab';
+            }
+            canvas.addEventListener('pointerup', slapp);
+            canvas.addEventListener('pointercancel', slapp);
+
+            figurBtn.addEventListener('click', function () {
+                snurr = false; snurrBtn.textContent = 'Snurra';
+                // ta kortaste vägen tillbaka
+                var d = FIGUR.yaw - vy.yaw;
+                d = Math.atan2(Math.sin(d), Math.cos(d));
+                mal = { yaw: vy.yaw + d, pitch: FIGUR.pitch };
+                kick();
+            });
+            snurrBtn.addEventListener('click', function () {
+                snurr = !snurr; mal = null;
+                snurrBtn.textContent = snurr ? 'Stanna' : 'Snurra';
+                kick();
+            });
+            axelChk.addEventListener('change', function () { axlar.visible = axelChk.checked; kick(); });
+
+            // ---- storlek ----
+            function storlek() {
+                var w = canvas.clientWidth || 560, h = canvas.clientHeight || 430;
+                var dpr = Math.min(2, window.devicePixelRatio || 1);
+                renderer.setPixelRatio(dpr);
+                renderer.setSize(w, h, false);
+                cam.aspect = w / h;
+                // håll hela handen med pilar i bild även i smal ruta
+                var R = RADIE * 0.74;        // pilspetsarna når aldrig ut i sfären åt alla håll samtidigt
+                var fovV = cam.fov * Math.PI / 180;
+                var fovH = 2 * Math.atan(Math.tan(fovV / 2) * cam.aspect);
+                var d = R / Math.sin(Math.min(fovV, fovH) / 2);
+                cam.position.set(0, 0, d);
+                cam.lookAt(0, 0, 0);
+                cam.updateProjectionMatrix();
+                // större bokstäver i en smal ruta, så att de går att läsa i mobilen
+                var ls = 3.4 * Math.pow(Math.max(1, 460 / w), 0.75);
+                etiketter.forEach(function (s) { s.scale.set(ls, ls, 1); });
+                kick();
+            }
+
+            // ---- ritloop ----
+            var synlig = true, igang = false, senast = 0;
+            function steg(tid) {
+                var dt = senast ? Math.min(0.05, (tid - senast) / 1000) : 0;
+                senast = tid;
+                var fler = false;
+                if (snurr && !drag) { vy.yaw += dt * 0.7; fler = true; }
+                if (mal) {
+                    var k = 1 - Math.pow(0.002, dt);
+                    vy.yaw += (mal.yaw - vy.yaw) * k;
+                    vy.pitch += (mal.pitch - vy.pitch) * k;
+                    if (Math.abs(mal.yaw - vy.yaw) + Math.abs(mal.pitch - vy.pitch) < 0.002) { vy.yaw = mal.yaw; vy.pitch = mal.pitch; mal = null; }
+                    else fler = true;
+                }
+                tillampa();
+                ritaAlla();
+                if (fler && synlig) requestAnimationFrame(steg);
+                else { igang = false; senast = 0; }
+            }
+            function kick() {
+                if (igang) return;
+                igang = true;
+                requestAnimationFrame(steg);
+            }
+
+            function isFs() {
+                return document.fullscreenElement === card || document.webkitFullscreenElement === card;
+            }
+            fsBtn.addEventListener('click', function () {
+                if (!isFs()) (card.requestFullscreen || card.webkitRequestFullscreen).call(card);
+                else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            });
+            function onFs() {
+                var fs = isFs();
+                fsBtn.innerHTML = fs ? ICON_COMPRESS : ICON_EXPAND;
+                fsBtn.title = fs ? 'Lämna fullskärm' : 'Fullskärm';
+                storlek();
+            }
+            document.addEventListener('fullscreenchange', onFs);
+            document.addEventListener('webkitfullscreenchange', onFs);
+            if ('ResizeObserver' in window) new ResizeObserver(storlek).observe(canvas);
+            else window.addEventListener('resize', storlek);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (en) {
+                    synlig = en[0].isIntersecting;
+                    if (synlig) kick();
+                }, { threshold: 0.05 }).observe(card);
+            }
+
+            // Test-handtag för skärmdumpsskript.
+            card._hand3d = {
+                satt: function (yaw, pitch) { vy.yaw = yaw; vy.pitch = pitch; mal = null; snurr = false; tillampa(); ritaAlla(); },
+                axlar: function (on) { axlar.visible = on; ritaAlla(); }
+            };
+            tillampa();
+            storlek();
+        }
     }
 
     // ══════════════════════════════════════════════════════════════════════
@@ -20281,7 +20782,7 @@
                   dubbelkon: buildDubbelkon,
                   linjal: buildLinjal, linjaltrio: buildLinjaltrio,
                   fodelsedag: buildFodelsedag, talmangder: buildTalmangder,
-                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, ledarfalt: buildLedarfalt, oscilloskop: buildOscilloskop,
+                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, ledarfalt: buildLedarfalt, oscilloskop: buildOscilloskop, hogerhand3d: buildHogerhand3d,
                   galton: buildGalton, kalkylblad: buildKalkylblad,
                   lodlinje: buildLodlinje,
                   vinkelrata: buildVinkelrata, pennprovet: buildPennprovet,

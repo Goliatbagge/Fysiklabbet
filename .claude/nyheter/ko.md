@@ -15,6 +15,15 @@ Format per post:
 - **Fallande provrör ger kronformade vätskestrålar (Tokyo University of Agriculture and Technology, Saitama och Imperial College, Yoshiyuki Tagawa)** **[BREVTEASER]** (nominerad 2026-12-06 när proteindropparna löstes in 2026-12-07: ett provrör med vätska som tappas mot bordet skjuter upp en stråle med en krona omkring, och bubblor som uppstår i vätskan verkar vara kronans frön; bildmässig och lätt att sammanfatta) — strömningslära/tryckvågor och kavitation, fallhöjder upp till 12 cm. H. Watanabe, K. Hashimoto, W. K. A. Worby, A. Kiyama, L. Kahouadji, O. K. Matar och Y. Tagawa, ”Jet coronation: Coexistence of compressible and incompressible dynamics”, Phys. Rev. Fluids 11, 120508 (1 december 2026), DOI 10.1103/knwt-n9qr, Gallery of Fluid Motion; PDF:en gick att hämta 2026-12-06 (kort artikel, läs hela före publicering). OBS strömning 2026-12-03. Källa (Physics Magazine Snapshot, Physics 19, 166): https://physics.aps.org/articles/v19/166
   (tillagd 2026-12-02)
 
+- **Flytväst som själv skapar en nödsignal ur vågornas rörelse (mjuk energiskördare)** — ellära/energiomvandling, vardagsnära. Originalet ej kontrollerat. Källa (Physics World, december 2026): https://physicsworld.com/a/lifejacket-prototype-generates-its-own-distress-signal-from-wave-motion/
+  (tillagd 2026-12-07)
+
+- **Mars vulkaner kan vara vilande, inte utslocknade (ExoMars TGO hittar väteklorid)** — planetfysik/astronomi; OBS astronomi 2026-12-04. Originalet ej kontrollerat. Källa (Physics World, december 2026): https://physicsworld.com/a/martian-volcanos-may-be-dormant-not-extinct/
+  (tillagd 2026-12-07)
+
+- **Nanoband av niobfosfid leder bättre ju tunnare de blir** — ellära/materialfysik, motsäger vardagsintuitionen om resistans och tvärsnittsarea. Originalet ej kontrollerat. Källa (Physics World, december 2026): https://physicsworld.com/a/semimetal-nanoribbons-become-better-electrical-conductors-as-they-get-thinner/
+  (tillagd 2026-12-07)
+
 - **Rekordlånga proteinnanoporer håller molekyler kvar längre (Oxford)** — biofysik/mätteknik. Originalet ej kontrollerat. Källa (Phys.org 2026-12-05): https://phys.org/news/2026-12-length-nanopores-molecules-longer.html
   (tillagd 2026-12-05)
 

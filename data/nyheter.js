@@ -107,6 +107,66 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-08-ljudroret",
+    date: "2026-12-08",
+    title: "Ett osynligt rör av ultraljud leder vatten, pulver och gnistor genom luften",
+    deck: "Forskare vid Helsingfors universitet har byggt ett rör utan väggar. 256 små ultraljudshögtalare formar ett ljudfält som håller en vattenstråle, ett pulver eller en gas på plats i luften, och vars bana kan böjas om medan materialet flödar. Det styr till och med vägen för en elektrisk gnista.",
+    category: "Akustik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-08-ljudroret.jpg",
+    imageAlt: "En tunn vattenstråle går vågrätt genom luften och rakt igenom en kort metallring vars insida är klädd med rader av små runda högtalare. Bakgrunden är ett mörkt laboratorium.",
+    imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
+    tags: ["akustik", "ultraljud", "akustisk levitation", "interferens", "besselstråle", "ljudtryck", "ljudnivå", "akustisk strålningskraft", "akustisk strömning", "helsingfors"],
+    sources: [
+      { name: "Physics World: ”Invisible ultrasound tube transports liquid through the air” (26 november 2026)", url: "https://physicsworld.com/a/invisible-ultrasound-tube-transports-liquid-through-the-air/" },
+      { name: "Helsingfors universitet: ”Ultrasound creates a tube that guides matter through the air” (20 oktober 2026)", url: "https://www.helsinki.fi/en/news/energy/ultrasound-creates-tube-guides-matter-through-air" },
+      { name: "D. Nikolaev m.fl., ”Contactless continuous guidance of matter in its main states using curved elongated Bessel-like acoustic fields”, PNAS 123 (2026), e2614959123", url: "https://doi.org/10.1073/pnas.2614959123" }
+    ],
+    research: {
+      citation: "D. Nikolaev, D. Iablonskyi, A. Martinez-Marchese, M. Sirkka, M. Aldea, C. Okwudire, E. Hæggström, A. Marzo och A. Salmi, ”Contactless continuous guidance of matter in its main states using curved elongated Bessel-like acoustic fields”, Proceedings of the National Academy of Sciences 123 (44), e2614959123 (publicerad 23 oktober 2026), DOI 10.1073/pnas.2614959123. Granskad och öppet tillgänglig (CC BY 4.0).",
+      url: "https://doi.org/10.1073/pnas.2614959123"
+    },
+    larare: {
+      moment: [
+        { label: "Ljudvågor och stående vågor i rör", href: "katalog.html?id=fy2-2.10" },
+        { label: "Intensitet och ljudnivå", href: "katalog.html?id=fy2-2.11" },
+        { label: "Diffraktion och interferens", href: "katalog.html?id=fy2-2.14" }
+      ],
+      fragor: [
+        "Högtalarna sänder ut ultraljud med frekvensen 40&nbsp;kHz. Beräkna våglängden i luft, där ljudets hastighet är 343&nbsp;m/s.",
+        "Människans öra hör ljud upp till omkring 20&nbsp;kHz. Varför hör vi ingenting från röret, fast ljudet är starkare än från ett jetplan på nära håll?",
+        "Ljudtryckets amplitud mättes till som mest 6,2&nbsp;kPa. Hur många procent är det av lufttrycket, 101&nbsp;kPa?",
+        "Ett åtta centimeter långt rör drar omkring 50&nbsp;W. Hur mycket energi går åt om röret är igång i en timme? Svara i kilojoule.",
+        "Varje högtalare skickar ut sin våg med en noga vald fördröjning. Förklara med hjälp av interferens varför ljudet kan bli mycket starkt längs en bestämd linje men svagt bredvid den."
+      ]
+    },
+    body: [
+      { type: "p", html: "En tunn vattenstråle rinner vågrätt genom luften, som om den låg i ett genomskinligt rör. Men det finns inget rör. Runt strålen sitter en kort cylinder med 256 små högtalare, och det enda som håller vattnet på plats är ljud. ”Av alla försöksuppställningar jag har sett skulle jag säga att det här är det närmaste magi man kommer”, säger Ari Salmi, professor i elektronik vid Helsingfors universitet, i universitetets pressmeddelande." },
+      { type: "p", html: "Salmis grupp har tillsammans med forskare vid Navarras offentliga universitet i Spanien och University of Michigan i USA visat att samma apparat kan leda vätskor, pulver, gaser och till och med en elektrisk gnista längs banor som går att ändra medan materialet flödar. Studien är publicerad i den vetenskapliga tidskriften <em>PNAS</em>." },
+      { type: "h2", text: "Ljud som trycker" },
+      { type: "p", html: "Ljud är tryckvariationer. När en ljudvåg passerar pressas luften omväxlande ihop och tunnas ut. Trycket växlar tiotusentals gånger per sekund, och knuffarna åt ena och andra hållet tar nästan ut varandra. I ett starkt ljudfält blir det ändå kvar en liten kraft i genomsnitt, och den pekar åt ett bestämt håll. Kraften kallas akustisk strålningskraft. Vattendroppar och pulverkorn är mycket tätare och styvare än luften omkring, och de knuffas mot de ställen där ljudtrycket svänger minst. Det är samma princip som används för att få små kulor och droppar att sväva fritt i luften, så kallad akustisk levitation." },
+      { type: "p", html: "Högtalarna sänder ultraljud med frekvensen omkring 40&nbsp;kHz, alltså dubbelt så högt som det högsta ett ungt öra kan höra. Med ljudets hastighet i luft, omkring 343&nbsp;m/s, blir våglängden $\\lambda = \\dfrac{v}{f} = \\dfrac{343}{40\\,000} \\approx 8{,}6\\ \\mathrm{mm}$. Ljudet är ohörbart men mycket starkt. Forskarna mätte tryckamplituder på upp till 6,2&nbsp;kPa, omkring sex procent av lufttrycket. Det motsvarar en ljudnivå på ungefär 167&nbsp;dB, långt över smärtgränsen på omkring 120&nbsp;dB. ”I mitten av apparaten kan ultraljudets intensitet jämföras med ett oavbrutet dån av skottlossning alldeles intill örat”, säger Dmitry Nikolaev, som ledde arbetet." },
+      { type: "h2", text: "Vågor som möts längs en linje" },
+      { type: "p", html: "Tricket är att styra varje högtalare för sig. En dator väljer hur starkt varje högtalare ska sända och exakt när, så att de 256 vågorna förstärker varandra genom interferens på vissa ställen och släcker ut varandra på andra. Resultatet blir ett långsträckt ljudfält som liknar en besselstråle, en stråle som byggs upp av vågor som kommer in snett från alla håll och därför håller sin form längs en lång sträcka." },
+      { type: "p", html: "Forskarna använde flera sorters fält. I ett av dem är ljudet svagast längs en tunn mittlinje och starkt i en ring runt omkring, som väggarna i ett rör. Där hålls vattendroppar kvar. I ett annat är ljudet starkast längs mittlinjen. Ändras fördröjningarna kan mittlinjen böjas åt sidan, och då följer materialet med. En vattenstråle styrdes på det sättet upp till 16&nbsp;mm åt sidan utan att någon droppe föll bort." },
+      { type: "image", src: "nyheter/bilder/2026-12-08-ljudroret-2.jpg", alt: "Fyra fotografier. Överst till vänster två gröna pulverstrålar som faller i var sin bägare, överst till höger ett nät av små högtalare med två strålar av dimma, nedtill till vänster två gråa bilder av en gasström som böjs uppåt och nedåt, nedtill till höger två lila elektriska gnistor som går åt höger.", caption: "Fyra av försöken. Pulver styrs till två olika behållare (överst till vänster), vattendimma leds genom högtalarcylindern (överst till höger), en ström av lustgas böjs uppåt och nedåt (nedtill till vänster, gasen syns tack vare schlierenfotografering, en optisk metod som gör täthetsskillnader i luften synliga) och en elektrisk gnista följer ljudfältet (nedtill till höger).", credit: "Figur: D. Nikolaev m.fl., PNAS 123, e2614959123 (2026), CC BY 4.0, utsnitt ur figur 1" },
+      { type: "h2", text: "Olika rör för olika material" },
+      { type: "p", html: "Ett och samma fält fungerade inte för allt. Det starka ljudet sätter också luften i rörelse, så kallad akustisk strömning. Enligt forskarnas datorberäkningar snurrade luften runt mittlinjen med nästan 0,2&nbsp;m/s i fältet där vattendropparna hölls kvar. Dropparna är för tunga och tröga för att hinna ryckas med under den korta tiden i röret, men pulverkorn som bara är en tiondels millimeter stora följde med virveln och slungades ut. Pulvret leddes i stället i ett fält där luften snurrade betydligt mindre, och då styrdes det upp till 10&nbsp;mm åt sidan." },
+      { type: "p", html: "Gaser som är tätare än luft, koldioxid och lustgas, gick att styra i fältet med starkast ljud i mitten. Enligt beräkningarna samlas gasen i ett rörformat skikt runt mittlinjen, och vattendimma bildade mycket riktigt ett ihåligt rör. Helium, som är lättare än luft, gick däremot inte att leda. Det mest oväntade försöket gjordes med en gnista från en teslaspole. Utan ljud sprakade gnistorna åt slumpmässiga håll och avvek upp till 25&nbsp;mm åt sidan. Med ljudfältet påslaget följde gnistan mittlinjen och avvek bara omkring en millimeter. Forskarna tror att det beror på att gnistan hela tiden värmer upp en tunn kanal av luft. Den heta luften är mycket glesare än luften omkring, och sådant knuffas tvärtom mot de ställen där ljudtrycket svänger mest, alltså mittlinjen i det här fältet." },
+      { type: "image", src: "nyheter/bilder/2026-12-08-ljudroret-3.jpg", alt: "Fyra fotografier mot svart bakgrund. I de två vänstra går en lysande grön vätskestråle ned i olika brunnar i en platta, i de två högra rinner ett vitt pulver ur ett munstycke ned i olika brunnar.", caption: "Utan att röra vid något styrs vatten med fluorescerande färg (till vänster) och ett pulver (till höger) till olika brunnar i en provplatta, genom att ljudfältets bana ändras.", credit: "Figur: D. Nikolaev m.fl., PNAS 123, e2614959123 (2026), CC BY 4.0, utsnitt ur figur 5" },
+      { type: "h2", text: "Från hundpromenad till patent" },
+      { type: "p", html: "Idén föddes för fyra år sedan. Gruppen hade arbetat med en apparat som rengör rör inifrån med ultraljud, och Salmi började fundera på hur bra det vore med ett rör utan vägg som smuts kan fastna på. Svaret kom under en kvällspromenad med hunden: väggarna kunde göras av ljud. Universitetet har nu sökt patent på tekniken." },
+      { type: "p", html: "Ett rör utan väggar skulle kunna föra frätande eller kladdiga ämnen som sätter igen vanliga rör, och prover som inte får förorenas. I studien skrev forskarna bokstaven E med vattendroppar, fyllde brunnar i en provplatta med vätska och pulver, blandade två vätskestrålar i luften och använde en styrd gnista för att svetsa ihop två plastbitar." },
+      { type: "p", html: "Än så länge är röret bara åtta centimeter långt och drar omkring 50&nbsp;W, ungefär som en gammaldags glödlampa. Enligt Nikolaev kan flera likadana delar kopplas efter varandra till ett längre rör, men det har inte visats än. Ljudrören är också känsliga för drag. Vid försöken med gaser och dimma fick apparaten skärmas av med tyg, eftersom virvlar i luften förstörde ledningen. Forskarna menar att metoden också kan användas i vatten, men där skulle ljudtrycket behöva vara omkring hundra gånger större och frekvensen omkring tio gånger högre." },
+      { type: "fact", title: "Visste du?", items: [
+        "Varje varv runt cylindern har 16 högtalare. Röret består av två delar på vardera fyra centimeter, en rak och en som vidgar sig som en tratt, med 128 högtalare i varje.",
+        "Ljudnivån räknas ur trycket. Ett tryck vars effektivvärde är tio gånger större ger 20&nbsp;dB högre ljudnivå, eftersom intensiteten då är hundra gånger större.",
+        "Hundar hör betydligt högre toner än människor. Enligt universitetets pressmeddelande är det därför inte säkert att en hund skulle uppskatta röret, fast människor inte hör något alls.",
+        "Det fina keramikpulvret flödade med 4,2&nbsp;g per minut och vätskestrålarna med 10–30&nbsp;ml per minut."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-07-proteindroppar-som-knuffar",
     date: "2026-12-07",
     title: "Proteindroppar kan knuffa en liten kula framåt utan någon motor",

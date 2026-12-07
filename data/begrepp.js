@@ -63,6 +63,30 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'akustisk-stralningskraft',
+    term: 'Akustisk strålningskraft',
+    former: ['akustisk strålningskraft', 'akustiska strålningskraften', 'akustiska strålningskrafter', 'akustiska strålningskrafterna'],
+    kort: 'Den kraft som ett starkt ljudfält utövar på ett litet föremål, till exempel en droppe eller ett pulverkorn. Den knuffar föremålet mot vissa ställen i ljudfältet och kan hålla det svävande i luften.',
+    relaterade: ['akustisk-levitation', 'akustisk-stromning', 'besselstrale'],
+    body: [
+      { type: 'p', html: 'Ljud är små tryckvariationer som sprider sig genom luften. När en ljudvåg passerar trycks luften omväxlande ihop och tunnas ut, hundratals eller tusentals gånger per sekund. Man skulle kunna tro att knuffarna tar ut varandra, eftersom trycket är lika mycket över som under det vanliga lufttrycket. Men i ett starkt ljudfält blir det inte riktigt så. Räknar man ihop alla knuffar på ett litet föremål under en lång stund blir det kvar en liten kraft åt ett bestämt håll. Den kallas akustisk strålningskraft.' },
+      { type: 'p', html: 'Åt vilket håll kraften pekar beror på föremålet. En vattendroppe eller ett sandkorn är mycket tätare och svårare att trycka ihop än luften omkring, och sådana föremål knuffas mot de ställen där ljudtrycket svänger minst. Ett föremål som är glesare eller lättare att trycka ihop än det som finns omkring, till exempel en luftbubbla i vatten eller en ficka av varm luft i rumsluft, knuffas i stället mot de ställen där trycket svänger mest. Genom att forma ljudfältet kan man alltså bestämma var föremålen ska samlas, ungefär som en gropig yta bestämmer var kulor rullar och lägger sig.' },
+      { type: 'p', html: 'Kraften är mycket liten. I vanligt tal märks den inte alls, och för att lyfta en droppe krävs ultraljud som är starkare än ett jetplan på nära håll. Därför går det bara att flytta små och lätta saker, men det räcker för att låta droppar och korn sväva fritt, sortera celler i små kanaler och styra strömmar av pulver och vätska utan att något rör vid dem.' }
+    ]
+  },
+  {
+    id: 'akustisk-stromning',
+    term: 'Akustisk strömning',
+    former: ['akustisk strömning', 'akustiska strömningen', 'akustiska strömningar', 'akustiska strömningarna'],
+    kort: 'En jämn luft- eller vätskeström som uppstår av sig själv i ett starkt ljudfält. Ljudet får luften att svänga fram och tillbaka, men en liten del av rörelsen blir en ström som går åt ett håll.',
+    relaterade: ['akustisk-stralningskraft', 'akustisk-levitation', 'viskositet'],
+    body: [
+      { type: 'p', html: 'När ljud går genom luft svänger luftens molekyler fram och tillbaka kring samma ställe. I ett svagt ljud flyttar de sig nästan ingenting i genomsnitt. I ett mycket starkt ljud blir effekten tydlig. Luften är lite trögflytande, så ljudvågen dämpas på vägen. Då lämnar vågen ifrån sig rörelsemängd till luften, och luften börjar strömma i vågens riktning. Resultatet blir en vind som blåser åt ett håll, eller virvlar som snurrar runt, så länge ljudet är på.' },
+      { type: 'p', html: 'Ett exempel är att starkt ultraljud kan blåsa iväg rök eller dimma framför en högtalare, trots att ljudet självt bara svänger fram och tillbaka. Farten är ofta några centimeter eller decimeter per sekund, alltså ungefär som ett svagt drag från ett fönster.' },
+      { type: 'p', html: 'I försök där ljud används för att hålla eller flytta små föremål är strömningen ofta ett problem. Den drar med sig små och lätta partiklar, som fint pulver eller små droppar, och kan slunga ut dem ur det ställe där ljudet skulle hålla dem. Större och tyngre föremål hinner inte ryckas med lika lätt. Men strömningen kan också vara till nytta: i medicinsk teknik och mikrokanaler används den för att röra om och blanda vätskor utan någon omrörare.' }
+    ]
+  },
+  {
     id: 'biomolekylart-kondensat',
     term: 'Biomolekylärt kondensat',
     former: ['biomolekylärt kondensat', 'biomolekylära kondensat', 'biomolekylära kondensaten', 'biomolekylära kondensatet', 'biokondensat', 'biokondensaten', 'biokondensatet'],

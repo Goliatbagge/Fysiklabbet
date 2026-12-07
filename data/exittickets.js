@@ -26401,6 +26401,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-2.4': [
+  {
+    question: 'En längd är 3,7 m avrundat till en decimal. Mellan vilka värden ligger den verkliga längden?',
+    choices: [
+      'Mellan 3,6 m och 3,8 m',
+      'Mellan 3,7 m och 3,8 m',
+      'Mellan 3,65 m och 3,75 m',
+      'Mellan 3,69 m och 3,71 m',
+    ],
+    correct: 2,
+    why: [
+      'Det är en hel tiondel åt varje håll. Avrundningen kan bara ge en halv tiondel fel.',
+      'Längden kan också vara lite kortare än 3,7 m.',
+      'En halv tiondel, 0,05, åt varje håll.',
+      'Det skulle gälla om måttet var avrundat till två decimaler.',
+    ],
+  },
+  {
+    question: 'Ett mått ska vara $12{,}0\\ \\mathrm{mm} \\pm 0{,}1\\ \\mathrm{mm}$. Vilket mätvärde är godkänt?',
+    choices: [
+      '11,85 mm',
+      '12,15 mm',
+      '12,2 mm',
+      '11,95 mm',
+    ],
+    correct: 3,
+    why: [
+      'Det lägsta tillåtna är 11,9 mm.',
+      'Det högsta tillåtna är 12,1 mm.',
+      'Det högsta tillåtna är 12,1 mm.',
+      'Det ligger mellan 11,9 mm och 12,1 mm.',
+    ],
+  },
+  {
+    question: 'Vilket verktyg läses av till 0,01 mm?',
+    choices: [
+      'Mikrometer',
+      'Tumstock',
+      'Måttband',
+      'Linjal',
+    ],
+    correct: 0,
+    why: [
+      'En mikrometer är gjord för mycket små längder.',
+      'En tumstock läses av till hela millimeter.',
+      'Ett måttband läses av till hela millimeter.',
+      'En linjal läses av till hela millimeter.',
+    ],
+  },
+  {
+    question: 'Två mått har båda osäkerheten ±1 mm och läggs ihop. Hur stor är osäkerheten i summan?',
+    choices: [
+      '±0,5 mm',
+      '±1 mm',
+      '±2 mm',
+      '0 mm, felen tar ut varandra',
+    ],
+    correct: 2,
+    why: [
+      'Osäkerheten blir inte mindre när måtten läggs ihop.',
+      'I sämsta fall är båda måtten fel åt samma håll.',
+      'Osäkerheterna adderas: 1 + 1 = 2.',
+      'Felen kan lika gärna vara åt samma håll.',
+    ],
+  },
+],
+'ma1a-2.5': [
+  {
+    question: 'Det behövs 6,2 burkar färg. Hur många burkar ska du köpa?',
+    choices: [
+      '6 burkar',
+      '6,2 burkar',
+      '62 burkar',
+      '7 burkar',
+    ],
+    correct: 3,
+    why: [
+      'Sex burkar räcker inte.',
+      'Burkar köps hela.',
+      'Decimaltecknet har försvunnit.',
+      'Antalet förpackningar avrundas alltid uppåt.',
+    ],
+  },
+  {
+    question: 'En tumregel säger 100 g pasta per person. Hur mycket pasta behövs till 12 personer?',
+    choices: [
+      '1,2 kg',
+      '112 g',
+      '12 g',
+      '120 g',
+    ],
+    correct: 0,
+    why: [
+      '$12 \\cdot 100\\ \\mathrm{g} = 1\\,200\\ \\mathrm{g} = 1{,}2\\ \\mathrm{kg}$',
+      'Åtgången ska multipliceras med antalet, inte adderas.',
+      'Det är bara antalet personer i gram.',
+      'Det skulle gälla om varje person fick 10 g.',
+    ],
+  },
+  {
+    question: 'När är en tumregel INTE tillräcklig?',
+    choices: [
+      'När man handlar mat till en fest',
+      'När ett fel kan bli farligt',
+      'När man köper färg till ett rum',
+      'När ett ungefärligt svar räcker',
+    ],
+    correct: 1,
+    why: [
+      'Där räcker ett ungefärligt svar.',
+      'Då gäller den exakta anvisningen i manualen.',
+      'Där räcker ett ungefärligt svar.',
+      'Då är tumregeln precis rätt hjälpmedel.',
+    ],
+  },
+  {
+    question: 'En tabell har raderna *högst 3 kg* och *över 3 kg, högst 5 kg*. Ett paket väger precis 3 kg. Vilken rad gäller?',
+    choices: [
+      'Över 3 kg, högst 5 kg',
+      'Högst 3 kg',
+      'Båda',
+      'Ingen',
+    ],
+    correct: 1,
+    why: [
+      '3 kg är inte över 3 kg.',
+      'Precis 3 kg är högst 3 kg.',
+      'Raderna överlappar inte.',
+      'Raden högst 3 kg gäller.',
+    ],
+  },
+],
+'ma1a-2.6': [
+  {
+    question: 'Vilket tal är XLII?',
+    choices: [
+      '62',
+      '42',
+      '612',
+      '38',
+    ],
+    correct: 1,
+    why: [
+      'L är 50, men X före L dras bort.',
+      'XL är $50 - 10 = 40$, och II är 2.',
+      'Romerska tecken skrivs inte som positioner.',
+      'X före L ger 40, inte 30.',
+    ],
+  },
+  {
+    question: 'En tum är 2,54 cm. Hur många centimeter är 20 tum?',
+    choices: [
+      '50,8 cm',
+      '22,54 cm',
+      '7,9 cm',
+      '508 cm',
+    ],
+    correct: 0,
+    why: [
+      '$20 \\cdot 2{,}54 = 50{,}8$',
+      'Antalet tum ska multipliceras, inte adderas.',
+      'Det är antalet tum delat med 2,54.',
+      'Decimaltecknet har hamnat fel.',
+    ],
+  },
+  {
+    question: 'Vilket folk räknade med basen 60?',
+    choices: [
+      'Romarna',
+      'Fransmännen',
+      'Babylonierna',
+      'Svenskarna',
+    ],
+    correct: 2,
+    why: [
+      'Romarna räknade med tiotal.',
+      'Fransmännen tog fram metersystemet med basen 10.',
+      'Därför har en timme 60 minuter.',
+      'Svenskarna använde aln, fot och tum.',
+    ],
+  },
+  {
+    question: 'Vad var nytt med siffrorna som kom från Indien?',
+    choices: [
+      'De var bokstäver',
+      'De hade basen 60',
+      'De mätte längd',
+      'Nollan och positionssystemet',
+    ],
+    correct: 3,
+    why: [
+      'Det var romarnas siffror.',
+      'Det var babyloniernas system.',
+      'Siffror mäter inget i sig själva.',
+      'En siffras värde beror på var den står.',
+    ],
+  },
+],
 'ma1a-4.1': [
   {
     question: 'Hur skrivs 7 % i decimalform?',

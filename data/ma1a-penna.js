@@ -3434,4 +3434,339 @@
   });
 
   /* ===== slut etapp 7a ===== */
+  /* ===== ma1a-2.4 till 2.6 (etapp 7b) ===== */
+  /* Tabellen för ma1a-2.4 är genererad tillsammans med textlösningarna (samma tal). */
+  var TOLERANS = {
+    standard: { n: '92', t: '4', m: '97', u: '°C', los: '88', his: '96', lage: 'over', svar: 'Nej, för högt' },
+    barn: { n: '30', t: '2', m: '29,5', u: '°C', los: '28', his: '32', lage: 'inom', svar: 'Ja, inom toleransen' },
+    bygg: { n: '1 190', t: '5', m: '1 193', u: 'mm', los: '1 185', his: '1 195', lage: 'inom', svar: 'Ja, inom toleransen' },
+    el: { n: '230', t: '23', m: '238', u: 'V', los: '207', his: '253', lage: 'inom', svar: 'Ja, inom toleransen' },
+    fordon: { n: '2,5', t: '0,1', m: '2,3', u: 'bar', los: '2,4', his: '2,6', lage: 'under', svar: 'Nej, för lågt' },
+    frisor: { n: '185', t: '5', m: '192', u: '°C', los: '180', his: '190', lage: 'over', svar: 'Nej, för högt' },
+    handel: { n: '4', t: '2', m: '6,5', u: '°C', los: '2', his: '6', lage: 'over', svar: 'Nej, för högt' },
+    hotell: { n: '28', t: '1', m: '27,5', u: '°C', los: '27', his: '29', lage: 'inom', svar: 'Ja, inom toleransen' },
+    industri: { n: '25,00', t: '0,05', m: '24,93', u: 'mm', los: '24,95', his: '25,05', lage: 'under', svar: 'Nej, för lågt' },
+    natur: { n: '37,5', t: '0,3', m: '37,7', u: '°C', los: '37,2', his: '37,8', lage: 'inom', svar: 'Ja, inom toleransen' },
+    restaurang: { n: '500', t: '15', m: '482', u: 'g', los: '485', his: '515', lage: 'under', svar: 'Nej, för lågt' },
+    vvs: { n: '1 250', t: '2', m: '1 247', u: 'mm', los: '1 248', his: '1 252', lage: 'under', svar: 'Nej, för lågt' },
+    vard: { n: '5', t: '3', m: '8,5', u: '°C', los: '2', his: '8', lage: 'over', svar: 'Nej, för högt' }
+  };
+
+  /* Tabellen för ma1a-2.5 är genererad tillsammans med textlösningarna (samma tal). */
+  var TUMREGEL = {
+    standard: { ns: '14', as: '100', ae: 'g', fps: '500', bs: '1 400', ks: '2,8', ex: 0, eq: '=', antal: 3, fn: 'paket', fs: 'paket', per: 'person' },
+    barn: { ns: '22', as: '0,3', ae: 'liter', fps: '1,5', bs: '6,6', ks: '4,4', ex: 0, eq: '=', antal: 5, fn: 'flaskor', fs: 'flaska', per: 'barn' },
+    bygg: { ns: '7,5', as: '4', ae: 'kg', fps: '20', bs: '30', ks: '1,5', ex: 0, eq: '=', antal: 2, fn: 'säckar', fs: 'säck', per: 'kvadratmeter' },
+    el: { ns: '48', as: '10', ae: 'W', fps: '36', bs: '480', ks: '13,33', ex: 0, eq: '≈', antal: 14, fn: 'armaturer', fs: 'armatur', per: 'kvadratmeter' },
+    fordon: { ns: '6', as: '4,8', ae: 'liter', fps: '5', bs: '28,8', ks: '5,76', ex: 0, eq: '=', antal: 6, fn: 'dunkar', fs: 'dunk', per: 'bil' },
+    frisor: { ns: '7', as: '60', ae: 'g', fps: '100', bs: '420', ks: '4,2', ex: 0, eq: '=', antal: 5, fn: 'tuber', fs: 'tub', per: 'färgning' },
+    handel: { ns: '40', as: '0,6', ae: 'm', fps: '10', bs: '24', ks: '2,4', ex: 0, eq: '=', antal: 3, fn: 'rullar', fs: 'rulle', per: 'paket' },
+    hotell: { ns: '86', as: '1,5', ae: 'ägg', fps: '30', bs: '129', ks: '4,3', ex: 0, eq: '=', antal: 5, fn: 'kartonger', fs: 'kartong', per: 'gäst' },
+    industri: { ns: '23', as: '8', ae: 'bultar', fps: '50', bs: '184', ks: '3,68', ex: 0, eq: '=', antal: 4, fn: 'lådor', fs: 'låda', per: 'fläns' },
+    natur: { ns: '16,5', as: '2', ae: 'kg', fps: '15', bs: '33', ks: '2,2', ex: 0, eq: '=', antal: 3, fn: 'balar', fs: 'bal', per: '100 kg kroppsvikt' },
+    restaurang: { ns: '46', as: '0,15', ae: 'kg', fps: '2', bs: '6,9', ks: '3,45', ex: 0, eq: '=', antal: 4, fn: 'förpackningar', fs: 'förpackning', per: 'portion' },
+    vvs: { ns: '34', as: '2', ae: 'clips', fps: '25', bs: '68', ks: '2,72', ex: 0, eq: '=', antal: 3, fn: 'påsar', fs: 'påse', per: 'meter' },
+    vard: { ns: '72', as: '30', ae: 'ml', fps: '200', bs: '2 160', ks: '10,8', ex: 0, eq: '=', antal: 11, fn: 'glas', fs: 'glas', per: 'kilogram' }
+  };
+
+  /* -------- scen: mellan vilka värden ligger ett avrundat mått (ma1a-2.4 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-avrundat', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['2,4 har en decimal. En halv']],
+      [['tiondel är 0,05 åt varje håll.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 3.6 * F;
+    k1rubrik(T, 'Minst', padL, y, F);
+    T.str('2,4-0,05=2,35', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k1rubrik(T, 'Högst', padL, y, F);
+    T.str('2,4+0,05=2,45', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Mellan 2,35 m och 2,45 m', padL, y);
+
+    tanke(y, [
+      [['1,25 har två decimaler. En halv']],
+      [['hundradel är 0,005.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.6 * F;
+    k1rubrik(T, 'Minst', padL, y, F);
+    T.str('1,25-0,005=1,245', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k1rubrik(T, 'Högst', padL, y, F);
+    T.str('1,25+0,005=1,255', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Mellan 1,245 kg och 1,255 kg', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: inom toleransen? (ma1a-2.4 ex 2). Lägsta och högsta
+   * tillåtna värde räknas ut, sedan jämförs mätvärdet med gränserna. */
+  window.HANDSKRIFT.registrera('ma1a-tolerans', function (cfg, F) {
+    var d = variant(TOLERANS, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Lägsta värdet är ' + d.n + ' minus ' + d.t + ',']],
+      [['och högsta är ' + d.n + ' plus ' + d.t + '.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Lägsta tillåtna värde', padL, y, F);
+    T.str(d.n + '-' + d.t + '=' + d.los + ' ' + d.u, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k1rubrik(T, 'Högsta tillåtna värde', padL, y, F);
+    T.str(d.n + '+' + d.t + '=' + d.his + ' ' + d.u, padL, y);
+    T.stepEnd();
+    var ord = {
+      inom: [[['' + d.m + ' ligger mellan']], [['gränserna.']]],
+      under: [[['' + d.m + ' är mindre än det']], [['lägsta tillåtna värdet.']]],
+      over: [[['' + d.m + ' är större än det']], [['högsta tillåtna värdet.']]]
+    }[d.lage];
+    tanke(y, ord);
+    y += 4.4 * F;
+    k1rubrik(T, 'Jämför mätvärdet', padL, y, F);
+    T.str(d.lage === 'inom' ? d.los + '≤' + d.m + '≤' + d.his : (d.lage === 'under' ? d.m + '<' + d.los : d.m + '>' + d.his), padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: ' + d.svar, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: två mått med osäkerhet läggs ihop (ma1a-2.4 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-matsumma', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Först lägger jag ihop längderna.']]
+    ], 0);
+    y = 170;
+    k1rubrik(T, 'Längden', padL, y, F);
+    T.str('1 243+876=2 119 mm', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Båda måtten kan vara fel åt']],
+      [['samma håll, så osäkerheterna']],
+      [['läggs också ihop.']]
+    ]);
+    y += 4.4 * F;
+    k1rubrik(T, 'Osäkerheten', padL, y, F);
+    T.str('1+1=2 mm', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k1rubrik(T, 'Minst', padL, y, F);
+    T.str('2 119-2=2 117 mm', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k1rubrik(T, 'Högst', padL, y, F);
+    T.str('2 119+2=2 121 mm', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Mellan 2 117 mm och 2 121 mm', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: tumregel, behov och antal förpackningar (ma1a-2.5 ex 1). */
+  window.HANDSKRIFT.registrera('ma1a-tumregel', function (cfg, F) {
+    var d = variant(TUMREGEL, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Behovet är antalet gånger']],
+      [['åtgången per ' + d.per + '.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Hela behovet', padL, y, F);
+    T.str(d.ns + '·' + d.as + ' ' + d.ae + '=' + d.bs + ' ' + d.ae, padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Jag delar behovet med ' + d.fps + ' ' + d.ae + '.']]
+    ]);
+    y += 4.4 * F;
+    k1rubrik(T, 'Antal ' + d.fn, padL, y - 0.8 * F, F);
+    xx = T.fracH(d.bs, d.fps, padL, y);
+    T.str(d.eq + d.ks, xx, y);
+    T.stepEnd();
+    if (!d.ex) {
+      tanke(y + 0.6 * F, [
+        [[d.ks + ' ' + d.fn + ' räcker inte.']],
+        [['Jag avrundar uppåt.']]
+      ]);
+    }
+    y += 3.6 * F;
+    k1svar(T, 'Svar: ' + d.antal + ' ' + (d.antal === 1 ? d.fs : d.fn), padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: läsa av en frakttabell (ma1a-2.5 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-frakttabell', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Jag letar upp raden för']],
+      [['varje paket i tabellen.']]
+    ], 0);
+    y = 170;
+    T.str('0,8 kg: 79 kr', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['3,0 kg är precis 3 kg, och det']],
+      [['är högst 3 kg.']]
+    ]);
+    y += 3.6 * F;
+    T.str('3,0 kg: 109 kr', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('4,1 kg: 139 kr', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k1rubrik(T, 'Sammanlagt', padL, y, F);
+    T.str('79+109+139=327 kr', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 327 kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: stegen och tumregeln 1:4 (ma1a-2.5 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-stege', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['En fjärdedel av höjden:']],
+      [['jag delar med 4.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('6,0', '4', padL, y);
+    T.str(' m=1,5 m', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 1,5 m', padL, y);
+
+    tanke(y, [
+      [['Foten står längre ut än den ska.']],
+      [['Då lutar stegen för mycket.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('2,0 m>1,5 m', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: För flackt', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: tum och centimeter (ma1a-2.6 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-tum', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Varje tum är 2,54 cm, så jag']],
+      [['multiplicerar med 2,54.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('55·2,54 cm=139,7 cm', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 139,7 cm', padL, y);
+
+    tanke(y, [
+      [['Hur många gånger 2,54 cm']],
+      [['ryms i 60,96 cm? Jag delar.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('60,96', '2,54', padL, y);
+    T.str('=24', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 24 tum', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: rummet i alnar (ma1a-2.6 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-aln', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Först gör jag om alnarna']],
+      [['till meter.']]
+    ], 0);
+    y = 170;
+    k1rubrik(T, 'Längden', padL, y, F);
+    T.str('8·0,594 m=4,752 m', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k1rubrik(T, 'Bredden', padL, y, F);
+    T.str('6·0,594 m=3,564 m', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Arean är längden gånger']],
+      [['bredden.']]
+    ]);
+    y += 4.4 * F;
+    k1rubrik(T, 'Arean', padL, y, F);
+    T.str('4,752·3,564 m^2≈16,9 m^2', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Cirka 16,9 m^2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: romerska siffror (ma1a-2.6 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-romerska', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['X står före L, så XL är']],
+      [['50 minus 10.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 2.4 * F;
+    T.str('XL=50-10=40', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('XLVII=40+7=47', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 47', padL, y);
+
+    tanke(y, [
+      [['Jag delar upp talet: M, DCCC,']],
+      [['LXXX och IX.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.4 * F;
+    T.str('M=1 000   DCCC=800', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('LXXX=80   IX=10-1=9', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k1rubrik(T, 'Sammanlagt', padL, y, F);
+    T.str('1 000+800+80+9=1 889', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 1 889', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 7b ===== */
 })();

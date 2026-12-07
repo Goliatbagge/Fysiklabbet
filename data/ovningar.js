@@ -255135,6 +255135,1200 @@ $$ 122 - 99{,}33 = 22{,}67 $$
 **Svar:** 22,67 kr/kg`,
         },
     ],
+    'ma1a-2.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du ska mäta diametern på en skruv med noggrannheten 0,1 mm. Vilket verktyg ska du använda?`,
+            choices: [
+                `Tumstock`,
+                `Måttband`,
+                `Skjutmått`,
+                `Köksvåg`,
+            ],
+            correct: 2,
+            solution: `Tumstocken och måttbandet läses av till hela millimeter. Ett skjutmått läses av till 0,1 mm eller noggrannare.
+
+**Svar:** Skjutmått`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En längd är 3,6 m avrundat till en decimal. Vilket är det minsta värde den verkliga längden kan ha?`,
+            answer: { value: 3.55, unit: 'm' },
+            solution: `En halv tiondel är 0,05:
+
+$$ 3{,}6 - 0{,}05 = 3{,}55 $$
+
+**Svar:** 3,55 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett mått är $45\\ \\mathrm{mm} \\pm 1\\ \\mathrm{mm}$. Mellan vilka värden ligger det?`,
+            choices: [
+                `Mellan 44 mm och 46 mm`,
+                `Mellan 45 mm och 46 mm`,
+                `Mellan 44,5 mm och 45,5 mm`,
+                `Mellan 35 mm och 55 mm`,
+            ],
+            correct: 0,
+            solution: `$$ 45 - 1 = 44 \\qquad 45 + 1 = 46 $$
+
+**Svar:** Mellan 44 mm och 46 mm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Kaffebryggaren ska enligt manualen hålla vattnet vid 88 ± 3 °C. Vilket är det lägsta tillåtna värdet?`,
+            answer: { value: 85, unit: '°C' },
+            solution: `Det lägsta tillåtna värdet är 88 minus 3:
+
+$$ 88 - 3 = 85\\ ^\\circ\\mathrm{C} $$
+
+**Svar:** 85 °C`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Vattnet i barnens plaskpool ska hålla 31 ± 1,5 °C. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 29.5, unit: '°C' },
+                    solution: `Det lägsta tillåtna värdet är 31 minus 1,5:
+
+$$ 31 - 1{,}5 = 29{,}5\\ ^\\circ\\mathrm{C} $$
+
+**Svar:** 29,5 °C`,
+                },
+                bygg: {
+                    question: `Fönsteröppningen ska vara 890 ± 5 mm bred. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 885, unit: 'mm' },
+                    solution: `Det lägsta tillåtna värdet är 890 minus 5:
+
+$$ 890 - 5 = 885\\ \\mathrm{mm} $$
+
+**Svar:** 885 mm`,
+                },
+                el: {
+                    question: `Spänningen i ett eluttag får vara 400 ± 40 V. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 360, unit: 'V' },
+                    solution: `Det lägsta tillåtna värdet är 400 minus 40:
+
+$$ 400 - 40 = 360\\ \\mathrm{V} $$
+
+**Svar:** 360 V`,
+                },
+                fordon: {
+                    question: `Däcktrycket ska enligt instruktionsboken vara 2,8 ± 0,1 bar. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 2.7, unit: 'bar' },
+                    solution: `Det lägsta tillåtna värdet är 2,8 minus 0,1:
+
+$$ 2{,}8 - 0{,}1 = 2{,}7\\ \\mathrm{bar} $$
+
+**Svar:** 2,7 bar`,
+                },
+                frisor: {
+                    question: `Plattången ska enligt tillverkaren hålla 200 ± 8 °C. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 192, unit: '°C' },
+                    solution: `Det lägsta tillåtna värdet är 200 minus 8:
+
+$$ 200 - 8 = 192\\ ^\\circ\\mathrm{C} $$
+
+**Svar:** 192 °C`,
+                },
+                handel: {
+                    question: `Kyldisken med mejeriprodukter ska hålla 5 ± 1,5 °C. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 3.5, unit: '°C' },
+                    solution: `Det lägsta tillåtna värdet är 5 minus 1,5:
+
+$$ 5 - 1{,}5 = 3{,}5\\ ^\\circ\\mathrm{C} $$
+
+**Svar:** 3,5 °C`,
+                },
+                hotell: {
+                    question: `Vattnet i hotellets pool ska hålla 29 ± 1,5 °C. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 27.5, unit: '°C' },
+                    solution: `Det lägsta tillåtna värdet är 29 minus 1,5:
+
+$$ 29 - 1{,}5 = 27{,}5\\ ^\\circ\\mathrm{C} $$
+
+**Svar:** 27,5 °C`,
+                },
+                industri: {
+                    question: `En axel ska ha diametern 12,00 ± 0,02 mm. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 11.98, unit: 'mm' },
+                    solution: `Det lägsta tillåtna värdet är 12,00 minus 0,02:
+
+$$ 12{,}00 - 0{,}02 = 11{,}98\\ \\mathrm{mm} $$
+
+**Svar:** 11,98 mm`,
+                },
+                natur: {
+                    question: `Kläckningsmaskinen för ägg ska hålla 37,8 ± 0,2 °C. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 37.6, unit: '°C' },
+                    solution: `Det lägsta tillåtna värdet är 37,8 minus 0,2:
+
+$$ 37{,}8 - 0{,}2 = 37{,}6\\ ^\\circ\\mathrm{C} $$
+
+**Svar:** 37,6 °C`,
+                },
+                restaurang: {
+                    question: `Ett bröd ska väga 750 ± 20 g. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 730, unit: 'g' },
+                    solution: `Det lägsta tillåtna värdet är 750 minus 20:
+
+$$ 750 - 20 = 730\\ \\mathrm{g} $$
+
+**Svar:** 730 g`,
+                },
+                vvs: {
+                    question: `Ett rör ska kapas till 2 400 ± 3 mm. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 2397, unit: 'mm' },
+                    solution: `Det lägsta tillåtna värdet är 2 400 minus 3:
+
+$$ 2\\,400 - 3 = 2\\,397\\ \\mathrm{mm} $$
+
+**Svar:** 2 397 mm`,
+                },
+                vard: {
+                    question: `Kylskåpet för läkemedel ska hålla 6 ± 2 °C. Vilket är det lägsta tillåtna värdet?`,
+                    answer: { value: 4, unit: '°C' },
+                    solution: `Det lägsta tillåtna värdet är 6 minus 2:
+
+$$ 6 - 2 = 4\\ ^\\circ\\mathrm{C} $$
+
+**Svar:** 4 °C`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket av mätvärdena är skrivet med störst noggrannhet?`,
+            choices: [
+                `2 m`,
+                `2,0 m`,
+                `2,00 m`,
+                `2,000 m`,
+            ],
+            correct: 3,
+            solution: `Ju fler decimaler, desto noggrannare mätning. 2,000 m är mätt till millimeter.
+
+**Svar:** 2,000 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Temperaturen ska vara $20\\ ^\\circ\\mathrm{C} \\pm 2\\ ^\\circ\\mathrm{C}$. Vilket mätvärde ligger utanför?`,
+            choices: [
+                `18,5 °C`,
+                `22,4 °C`,
+                `21,9 °C`,
+                `19 °C`,
+            ],
+            correct: 1,
+            solution: `Tillåtet är från $20 - 2 = 18$ °C till $20 + 2 = 22$ °C. 22,4 °C är mer än 22 °C.
+
+**Svar:** 22,4 °C`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du mäter en lång vägg med en tumstock som är 2 m. Vilken är en felkälla?`,
+            choices: [
+                `Millimeter är en för liten enhet.`,
+                `Väggen har ingen bestämd längd.`,
+                `Tumstocken flyttas flera gånger, och små fel läggs ihop.`,
+                `Tumstocken kan bara mäta hela meter.`,
+            ],
+            correct: 2,
+            solution: `Varje gång tumstocken flyttas kan den hamna en bit fel. Felen läggs ihop när tumstocken flyttas många gånger.
+
+**Svar:** Tumstocken flyttas flera gånger, och små fel läggs ihop.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En längd är 1,75 m avrundat till två decimaler. Vilket är det största värde den verkliga längden kan ha?`,
+            answer: { value: 1.755, unit: 'm' },
+            solution: `En halv hundradel är 0,005:
+
+$$ 1{,}75 + 0{,}005 = 1{,}755 $$
+
+Längden är mindre än 1,755 m, men kan komma hur nära som helst.
+
+**Svar:** 1,755 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En skruv ska vara $40\\ \\mathrm{mm} \\pm 0{,}5\\ \\mathrm{mm}$ lång. Fem skruvar mäts till 39,6 mm, 40,4 mm, 39,4 mm, 40,5 mm och 40,2 mm. Hur många av skruvarna är godkända?`,
+            answer: { value: 4, unit: 'st' },
+            solution: `Tillåtet är från $40 - 0{,}5 = 39{,}5$ mm till $40 + 0{,}5 = 40{,}5$ mm. Bara 39,4 mm ligger utanför. 40,5 mm ligger precis på gränsen och är godkänd.
+
+**Svar:** 4 skruvar`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två mått, $2{,}35\\ \\mathrm{m} \\pm 0{,}01\\ \\mathrm{m}$ och $1{,}80\\ \\mathrm{m} \\pm 0{,}01\\ \\mathrm{m}$, läggs ihop. Vilket är det största värde summan kan ha?`,
+            answer: { value: 4.17, unit: 'm' },
+            solution: `Måtten adderas, och osäkerheterna adderas:
+
+$$ 2{,}35 + 1{,}80 = 4{,}15 \\qquad 0{,}01 + 0{,}01 = 0{,}02 $$
+
+$$ 4{,}15 + 0{,}02 = 4{,}17 $$
+
+**Svar:** 4,17 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett paket väger 2,5 kg avrundat till en decimal. Kan den verkliga massan vara 2,46 kg?`,
+            choices: [
+                `Nej, massan måste vara exakt 2,5 kg.`,
+                `Ja, massan ligger mellan 2,45 kg och 2,55 kg.`,
+                `Nej, massan ligger mellan 2,5 kg och 2,6 kg.`,
+                `Ja, massan kan vara vad som helst mellan 2 kg och 3 kg.`,
+            ],
+            correct: 1,
+            solution: `En halv tiondel är 0,05. Massan ligger mellan $2{,}5 - 0{,}05 = 2{,}45$ kg och $2{,}5 + 0{,}05 = 2{,}55$ kg, och 2,46 kg ligger där.
+
+**Svar:** Ja, massan ligger mellan 2,45 kg och 2,55 kg.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Leo mäter en penna med en linjal som har millimeterskala och skriver att den är 14,236 cm. Varför är det orimligt?`,
+            choices: [
+                `Pennor mäts alltid i millimeter.`,
+                `Linjalen kan bara läsas av till hela millimeter, alltså tiondels centimeter.`,
+                `Svaret ska ha fler decimaler.`,
+                `En penna är kortare än 10 cm.`,
+            ],
+            correct: 1,
+            solution: `En millimeter är en tiondels centimeter. Med millimeterskalan kan Leo läsa av 14,2 cm, men inte hundradelar och tusendelar av en centimeter.
+
+**Svar:** Linjalen kan bara läsas av till hela millimeter, alltså tiondels centimeter.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett motstånd har resistansen $470\\ \\Omega \\pm 5\\ \\%$. Vilket är det lägsta värde resistansen får ha?`,
+            answer: { value: 446.5, unit: 'Ω' },
+            solution: `Toleransen är 5 % av 470 Ω:
+
+$$ 0{,}05 \\cdot 470 = 23{,}5 $$
+
+Det lägsta tillåtna värdet:
+
+$$ 470 - 23{,}5 = 446{,}5 $$
+
+**Svar:** 446,5 Ω`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En termometer visar 21,4 °C och har mätosäkerheten ±0,5 °C. Kan temperaturen vara 22 °C?`,
+            choices: [
+                `Ja, eftersom 22 °C avrundat är 21 °C.`,
+                `Ja, eftersom termometern kan visa fel.`,
+                `Nej, temperaturen är högst 21,9 °C.`,
+                `Nej, temperaturen är exakt 21,4 °C.`,
+            ],
+            correct: 2,
+            solution: `Temperaturen ligger mellan $21{,}4 - 0{,}5 = 20{,}9$ °C och $21{,}4 + 0{,}5 = 21{,}9$ °C. 22 °C ligger utanför.
+
+**Svar:** Nej, temperaturen är högst 21,9 °C.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett rektangulärt golv mäts till 4,2 m och 3,5 m. Båda måtten är avrundade till en decimal. Hur stor är skillnaden mellan den största och den minsta möjliga arean?`,
+            answer: { value: 0.77, unit: 'm²' },
+            solution: `Minsta möjliga mått är 4,15 m och 3,45 m, största 4,25 m och 3,55 m:
+
+$$ 4{,}15 \\cdot 3{,}45 = 14{,}3175 $$
+
+$$ 4{,}25 \\cdot 3{,}55 = 15{,}0875 $$
+
+$$ 15{,}0875 - 14{,}3175 = 0{,}77 $$
+
+**Svar:** $0{,}77\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En detalj ska vara 80,0 mm lång. Toleransen är ±0,2 %. Vilket är det största tillåtna måttet?`,
+            answer: { value: 80.16, unit: 'mm' },
+            solution: `Toleransen är 0,2 % av 80,0 mm:
+
+$$ 0{,}002 \\cdot 80{,}0 = 0{,}16 $$
+
+Det största tillåtna måttet:
+
+$$ 80{,}0 + 0{,}16 = 80{,}16 $$
+
+**Svar:** 80,16 mm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett rör mäts till $2\\,400\\ \\mathrm{mm} \\pm 2\\ \\mathrm{mm}$. En bit som mäts till $750\\ \\mathrm{mm} \\pm 2\\ \\mathrm{mm}$ kapas av. Vilket är det minsta värde den kvarvarande biten kan ha?`,
+            answer: { value: 1646, unit: 'mm' },
+            solution: `Längderna subtraheras:
+
+$$ 2\\,400 - 750 = 1\\,650 $$
+
+Osäkerheterna adderas även nu. I sämsta fall är röret för kort och biten för lång:
+
+$$ 2 + 2 = 4 \\qquad 1\\,650 - 4 = 1\\,646 $$
+
+**Svar:** 1 646 mm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En löpare springer 100 m. Tiden 12,4 s är avrundad till en decimal. Vilken är den högsta medelhastighet löparen kan ha haft? Avrunda till två decimaler.`,
+            answer: { value: 8.1, unit: 'm/s' },
+            solution: `Den högsta hastigheten får man med den kortaste tiden, 12,35 s:
+
+$$ v = \\dfrac{s}{t} = \\dfrac{100}{12{,}35}\\ \\mathrm{m/s} \\approx 8{,}10\\ \\mathrm{m/s} $$
+
+**Svar:** 8,10 m/s`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Med samma tumstock (±1 mm) mäts en skruv som är 40 mm och en vägg som är 4 000 mm. Vilken mätning är noggrannast räknat i procent av måttet?`,
+            choices: [
+                `Väggen, osäkerheten är 0,025 % av måttet.`,
+                `Skruven, osäkerheten är 2,5 % av måttet.`,
+                `De är lika noggranna, båda har ±1 mm.`,
+                `Det går inte att jämföra.`,
+            ],
+            correct: 0,
+            solution: `Skruven: $\\dfrac{1}{40} = 0{,}025 = 2{,}5$ %. Väggen: $\\dfrac{1}{4\\,000} = 0{,}00025 = 0{,}025$ %.
+
+**Svar:** Väggen, osäkerheten är 0,025 % av måttet.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett paket ska väga 500 g. Ett enskilt paket får väga högst 15 g för lite, men gärna mer. Vilka av paketen är godkända: 487 g, 484 g och 512 g?`,
+            choices: [
+                `Bara 487 g`,
+                `Alla tre`,
+                `487 g och 512 g`,
+                `Bara 512 g`,
+            ],
+            correct: 2,
+            solution: `Det lägsta tillåtna är $500 - 15 = 485$ g, och det finns ingen övre gräns. 484 g är för lätt.
+
+**Svar:** 487 g och 512 g`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett akvarium är 60 cm långt, 30 cm brett och 35 cm högt. Måtten är avrundade till hela centimeter. Hur många liter rymmer det som mest? Avrunda till en decimal.`,
+            answer: { value: 65.5, unit: 'liter' },
+            solution: `De största möjliga måtten är 60,5 cm, 30,5 cm och 35,5 cm:
+
+$$ 60{,}5 \\cdot 30{,}5 \\cdot 35{,}5 = 65\\,506{,}375 $$
+
+Volymen är $65\\,506{,}375\\ \\mathrm{cm}^3$, och $1\\,000\\ \\mathrm{cm}^3$ är en liter:
+
+$$ \\dfrac{65\\,506{,}375}{1\\,000} \\approx 65{,}5 $$
+
+**Svar:** 65,5 liter`,
+        },
+    ],
+    'ma1a-2.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En tumregel säger att man ska räkna med 2 dl vatten per person till en soppa. Hur mycket vatten behövs till 9 personer?`,
+            answer: { value: 18, unit: 'dl' },
+            solution: `$$ 9 \\cdot 2\\ \\mathrm{dl} = 18\\ \\mathrm{dl} $$
+
+**Svar:** 18 dl`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Det behövs 23 kg av en vara. Den säljs i påsar med 5 kg. Hur många påsar måste du köpa?`,
+            answer: { value: 5, unit: 'påsar' },
+            solution: `$$ \\dfrac{23}{5} = 4{,}6 $$
+
+Fyra påsar räcker inte, så antalet avrundas uppåt.
+
+**Svar:** 5 påsar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är en tumregel?`,
+            choices: [
+                `En regel som ger ett exakt svar.`,
+                `En lag som måste följas.`,
+                `En enkel regel som ger ett ungefärligt svar.`,
+                `Ett sätt att mäta med tummen.`,
+            ],
+            correct: 2,
+            solution: `En tumregel bygger på erfarenhet och ger ett svar som är ungefär rätt.
+
+**Svar:** En enkel regel som ger ett ungefärligt svar.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Använd tabellen.
+
+| Vikt | Pris |
+|---|---|
+| högst 1 kg | 79 kr |
+| över 1 kg, högst 3 kg | 109 kr |
+| över 3 kg, högst 5 kg | 139 kr |
+| över 5 kg, högst 10 kg | 189 kr |
+
+Vad kostar det att skicka ett paket som väger 2,4 kg?`,
+            answer: { value: 109, unit: 'kr' },
+            solution: `2,4 kg är över 1 kg men högst 3 kg.
+
+**Svar:** 109 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En tumregel i köket är att man räknar med 100 g okokt pasta per person. Du lagar pasta till 22 personer. Pastan säljs i paket med 500 g. Hur många paket behöver du köpa?`,
+            answer: { value: 5, unit: 'paket' },
+            solution: `Åtgången är 100 g per person. Hela behovet:
+
+$$
+22 \\cdot 100\\ \\mathrm{g} = 2\\,200\\ \\mathrm{g}
+$$
+
+Antalet paket är behovet delat med 500 g:
+
+$$
+\\dfrac{2\\,200}{500} = 4{,}4
+$$
+
+4,4 paket räcker inte, så vi avrundar uppåt till 5.
+
+**Svar:** 5 paket`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En tumregel inför utflykter är att man räknar med 0,3 liter dryck per barn. Förskolan ska på utflykt med 17 barn. Saften säljs i flaskor med 1,5 liter. Hur många flaskor behövs?`,
+                    answer: { value: 4, unit: 'flaskor' },
+                    solution: `Åtgången är 0,3 liter per barn. Hela behovet:
+
+$$
+17 \\cdot 0{,}3\\ \\text{liter} = 5{,}1\\ \\text{liter}
+$$
+
+Antalet flaskor är behovet delat med 1,5 liter:
+
+$$
+\\dfrac{5{,}1}{1{,}5} = 3{,}4
+$$
+
+3,4 flaskor räcker inte, så vi avrundar uppåt till 4.
+
+**Svar:** 4 flaskor`,
+                },
+                bygg: {
+                    question: `Enligt anvisningen på säcken går det åt 4 kg fästmassa per kvadratmeter när ett golv plattsätts. Ett badrumsgolv är 11 m² stort. Fästmassan säljs i säckar med 20 kg. Hur många säckar behövs?`,
+                    answer: { value: 3, unit: 'säckar' },
+                    solution: `Åtgången är 4 kg per kvadratmeter. Hela behovet:
+
+$$
+11 \\cdot 4\\ \\mathrm{kg} = 44\\ \\mathrm{kg}
+$$
+
+Antalet säckar är behovet delat med 20 kg:
+
+$$
+\\dfrac{44}{20} = 2{,}2
+$$
+
+2,2 säckar räcker inte, så vi avrundar uppåt till 3.
+
+**Svar:** 3 säckar`,
+                },
+                el: {
+                    question: `En tumregel är att man räknar med 10 W belysning per kvadratmeter i ett kontor. Ett kontor är 75 m² stort. Varje armatur har effekten 36 W. Hur många armaturer behövs?`,
+                    answer: { value: 21, unit: 'armaturer' },
+                    solution: `Åtgången är 10 W per kvadratmeter. Hela behovet:
+
+$$
+75 \\cdot 10\\ \\mathrm{W} = 750\\ \\mathrm{W}
+$$
+
+Antalet armaturer är behovet delat med 36 W:
+
+$$
+\\dfrac{750}{36} \\approx 20{,}83
+$$
+
+20,83 armaturer räcker inte, så vi avrundar uppåt till 21.
+
+**Svar:** 21 armaturer`,
+                },
+                fordon: {
+                    question: `Enligt servicehandboken tar motorn 4,8 liter olja vid ett oljebyte. Verkstaden ska byta olja på 9 bilar av samma modell. Oljan säljs i dunkar med 5 liter. Hur många dunkar behövs?`,
+                    answer: { value: 9, unit: 'dunkar' },
+                    solution: `Åtgången är 4,8 liter per bil. Hela behovet:
+
+$$
+9 \\cdot 4{,}8\\ \\text{liter} = 43{,}2\\ \\text{liter}
+$$
+
+Antalet dunkar är behovet delat med 5 liter:
+
+$$
+\\dfrac{43{,}2}{5} = 8{,}64
+$$
+
+8,64 dunkar räcker inte, så vi avrundar uppåt till 9.
+
+**Svar:** 9 dunkar`,
+                },
+                frisor: {
+                    question: `En tumregel på salongen är att det går åt 60 g färg till en färgning av halvlångt hår. Salongen har 12 sådana färgningar bokade i veckan. Färgen säljs i tuber med 100 g. Hur många tuber behövs?`,
+                    answer: { value: 8, unit: 'tuber' },
+                    solution: `Åtgången är 60 g per färgning. Hela behovet:
+
+$$
+12 \\cdot 60\\ \\mathrm{g} = 720\\ \\mathrm{g}
+$$
+
+Antalet tuber är behovet delat med 100 g:
+
+$$
+\\dfrac{720}{100} = 7{,}2
+$$
+
+7,2 tuber räcker inte, så vi avrundar uppåt till 8.
+
+**Svar:** 8 tuber`,
+                },
+                handel: {
+                    question: `En tumregel vid inslagningen är att man räknar med 0,6 m presentpapper per paket. Inför julhandeln räknar butiken med att slå in 55 paket på en dag. Pappret säljs i rullar med 10 m. Hur många rullar behövs?`,
+                    answer: { value: 4, unit: 'rullar' },
+                    solution: `Åtgången är 0,6 m per paket. Hela behovet:
+
+$$
+55 \\cdot 0{,}6\\ \\mathrm{m} = 33\\ \\mathrm{m}
+$$
+
+Antalet rullar är behovet delat med 10 m:
+
+$$
+\\dfrac{33}{10} = 3{,}3
+$$
+
+3,3 rullar räcker inte, så vi avrundar uppåt till 4.
+
+**Svar:** 4 rullar`,
+                },
+                hotell: {
+                    question: `En tumregel i frukostköket är att man räknar med 1,5 ägg per gäst. Hotellet har 134 gäster till frukost. Äggen levereras i kartonger med 30 ägg. Hur många kartonger behövs?`,
+                    answer: { value: 7, unit: 'kartonger' },
+                    solution: `Åtgången är 1,5 ägg per gäst. Hela behovet:
+
+$$
+134 \\cdot 1{,}5\\ \\text{ägg} = 201\\ \\text{ägg}
+$$
+
+Antalet kartonger är behovet delat med 30 ägg:
+
+$$
+\\dfrac{201}{30} = 6{,}7
+$$
+
+6,7 kartonger räcker inte, så vi avrundar uppåt till 7.
+
+**Svar:** 7 kartonger`,
+                },
+                industri: {
+                    question: `Enligt monteringsanvisningen ska varje fläns ha 8 bultar. En rörledning har 37 flänsar. Bultarna säljs i lådor med 50 bultar. Hur många lådor behövs?`,
+                    answer: { value: 6, unit: 'lådor' },
+                    solution: `Åtgången är 8 bultar per fläns. Hela behovet:
+
+$$
+37 \\cdot 8\\ \\text{bultar} = 296\\ \\text{bultar}
+$$
+
+Antalet lådor är behovet delat med 50 bultar:
+
+$$
+\\dfrac{296}{50} = 5{,}92
+$$
+
+5,92 lådor räcker inte, så vi avrundar uppåt till 6.
+
+**Svar:** 6 lådor`,
+                },
+                natur: {
+                    question: `En tumregel är att en häst äter 2 kg hö per 100 kg kroppsvikt och dygn. Stallet har tre hästar som väger 2 400 kg tillsammans, alltså 24 gånger 100 kg. Höet finns i småbalar med 15 kg. Hur många balar går åt på ett dygn?`,
+                    answer: { value: 4, unit: 'balar' },
+                    solution: `Åtgången är 2 kg per 100 kg kroppsvikt. Hela behovet:
+
+$$
+24 \\cdot 2\\ \\mathrm{kg} = 48\\ \\mathrm{kg}
+$$
+
+Antalet balar är behovet delat med 15 kg:
+
+$$
+\\dfrac{48}{15} = 3{,}2
+$$
+
+3,2 balar räcker inte, så vi avrundar uppåt till 4.
+
+**Svar:** 4 balar`,
+                },
+                restaurang: {
+                    question: `En tumregel i köket är att man räknar med 0,15 kg kött per portion till en varmrätt. Restaurangen har 75 gäster bokade. Köttet levereras i förpackningar med 2 kg. Hur många förpackningar behövs?`,
+                    answer: { value: 6, unit: 'förpackningar' },
+                    solution: `Åtgången är 0,15 kg per portion. Hela behovet:
+
+$$
+75 \\cdot 0{,}15\\ \\mathrm{kg} = 11{,}25\\ \\mathrm{kg}
+$$
+
+Antalet förpackningar är behovet delat med 2 kg:
+
+$$
+\\dfrac{11{,}25}{2} \\approx 5{,}63
+$$
+
+5,63 förpackningar räcker inte, så vi avrundar uppåt till 6.
+
+**Svar:** 6 förpackningar`,
+                },
+                vvs: {
+                    question: `Enligt monteringsanvisningen ska rören fästas med 2 clips per meter. Du drar 52 m rör. Clipsen säljs i påsar med 25 clips. Hur många påsar behövs?`,
+                    answer: { value: 5, unit: 'påsar' },
+                    solution: `Åtgången är 2 clips per meter. Hela behovet:
+
+$$
+52 \\cdot 2\\ \\text{clips} = 104\\ \\text{clips}
+$$
+
+Antalet påsar är behovet delat med 25 clips:
+
+$$
+\\dfrac{104}{25} = 4{,}16
+$$
+
+4,16 påsar räcker inte, så vi avrundar uppåt till 5.
+
+**Svar:** 5 påsar`,
+                },
+                vard: {
+                    question: `En tumregel i vården är att en vuxen behöver ungefär 30 ml vätska per kilogram kroppsvikt och dygn. En patient väger 58 kg. Vätskan ges i glas med 200 ml. Hur många glas motsvarar det på ett dygn?`,
+                    answer: { value: 9, unit: 'glas' },
+                    solution: `Åtgången är 30 ml per kilogram. Hela behovet:
+
+$$
+58 \\cdot 30\\ \\mathrm{ml} = 1\\,740\\ \\mathrm{ml}
+$$
+
+Antalet glas är behovet delat med 200 ml:
+
+$$
+\\dfrac{1\\,740}{200} = 8{,}7
+$$
+
+8,7 glas räcker inte, så vi avrundar uppåt till 9.
+
+**Svar:** 9 glas`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En liter färg räcker till 8 m² per strykning. Hur många liter går åt till 40 m² vägg som ska strykas en gång?`,
+            answer: { value: 5, unit: 'liter' },
+            solution: `$$ \\dfrac{40}{8} = 5 $$
+
+**Svar:** 5 liter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Det behövs 3,1 säckar fästmassa. Hur många säckar ska du köpa?`,
+            choices: [
+                `3 säckar`,
+                `4 säckar`,
+                `3,1 säckar`,
+                `31 säckar`,
+            ],
+            correct: 1,
+            solution: `Säckar köps hela. Tre säckar räcker inte, så antalet avrundas uppåt.
+
+**Svar:** 4 säckar`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En liter färg räcker till 8 m² per strykning. En vägg är 36 m² och ska strykas två gånger. Färgen säljs i burkar med 3 liter. Hur många burkar behövs?`,
+            answer: { value: 3, unit: 'burkar' },
+            solution: `Två strykningar betyder att $2 \\cdot 36 = 72$ m² ska målas:
+
+$$ \\dfrac{72}{8} = 9\\ \\text{liter} $$
+
+$$ \\dfrac{9}{3} = 3 $$
+
+**Svar:** 3 burkar`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Använd tabellen.
+
+| Vikt | Pris |
+|---|---|
+| högst 1 kg | 79 kr |
+| över 1 kg, högst 3 kg | 109 kr |
+| över 3 kg, högst 5 kg | 139 kr |
+| över 5 kg, högst 10 kg | 189 kr |
+
+Du skickar två paket som väger 1,0 kg och 5,5 kg. Vad kostar det sammanlagt?`,
+            answer: { value: 268, unit: 'kr' },
+            solution: `1,0 kg är högst 1 kg: 79 kr. 5,5 kg är över 5 kg men högst 10 kg: 189 kr.
+
+$$ 79 + 189 = 268 $$
+
+**Svar:** 268 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Enligt en tumregel ska stegens fot stå en fjärdedel av höjden från väggen. Stegen vilar mot väggen 4,8 m upp. Hur långt från väggen ska foten stå?`,
+            answer: { value: 1.2, unit: 'm' },
+            solution: `$$ \\dfrac{4{,}8}{4}\\ \\mathrm{m} = 1{,}2\\ \\mathrm{m} $$
+
+**Svar:** 1,2 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett paket väger 1,0 kg. I tabellen står raderna *högst 1 kg* och *över 1 kg, högst 3 kg*. Vilken rad gäller?`,
+            choices: [
+                `Ingen av dem`,
+                `Båda`,
+                `Över 1 kg, högst 3 kg`,
+                `Högst 1 kg`,
+            ],
+            correct: 3,
+            solution: `1,0 kg är inte *över* 1 kg. Det är precis 1 kg, och det är *högst* 1 kg.
+
+**Svar:** Högst 1 kg`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En tumregel säger att man ska räkna med 150 g kött per portion. Hur många hela portioner räcker 4 kg kött till?`,
+            answer: { value: 26, unit: 'portioner' },
+            solution: `4 kg är 4 000 g:
+
+$$ \\dfrac{4\\,000}{150} \\approx 26{,}7 $$
+
+Det räcker till 26 hela portioner. Här avrundas nedåt, eftersom den sista portionen inte blir hel.
+
+**Svar:** 26 portioner`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I vilken situation räcker det INTE med en tumregel?`,
+            choices: [
+                `Hur mycket pasta som ska kokas till en fest`,
+                `Hur stor dos av ett läkemedel en patient ska få`,
+                `Hur många säckar jord som behövs till en rabatt`,
+                `Hur mycket papper som går åt till julklappar`,
+            ],
+            correct: 1,
+            solution: `En för stor eller för liten dos kan vara farlig. Då gäller den exakta ordinationen, inte en tumregel.
+
+**Svar:** Hur stor dos av ett läkemedel en patient ska få`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En häst äter 2 kg hö per 100 kg kroppsvikt och dygn. Hästen väger 540 kg. Hur mycket hö äter den på en vecka?`,
+            answer: { value: 75.6, unit: 'kg' },
+            solution: `540 kg är 5,4 hundra kilogram:
+
+$$ 5{,}4 \\cdot 2\\ \\mathrm{kg} = 10{,}8\\ \\mathrm{kg} $$
+
+På en vecka, sju dygn:
+
+$$ 7 \\cdot 10{,}8\\ \\mathrm{kg} = 75{,}6\\ \\mathrm{kg} $$
+
+**Svar:** 75,6 kg`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett golv är 4,2 m långt och 3,5 m brett. Tumregeln för klinker är att man köper 10 % extra för kapning och spill. Klinkern säljs i paket med 1,44 m². Hur många paket behövs?`,
+            answer: { value: 12, unit: 'paket' },
+            solution: `Golvets area:
+
+$$ 4{,}2 \\cdot 3{,}5 = 14{,}7\\ \\mathrm{m}^2 $$
+
+Med 10 % extra:
+
+$$ 1{,}10 \\cdot 14{,}7 = 16{,}17\\ \\mathrm{m}^2 $$
+
+$$ \\dfrac{16{,}17}{1{,}44} \\approx 11{,}2 $$
+
+Elva paket räcker inte, så antalet avrundas uppåt.
+
+**Svar:** 12 paket`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En vuxen behöver ungefär 30 ml vätska per kilogram kroppsvikt och dygn. En patient väger 64 kg och har druckit 1,1 liter under dagen. Hur mycket mer behöver patienten dricka för att nå tumregelns värde?`,
+            answer: { value: 0.82, unit: 'liter' },
+            solution: `$$ 64 \\cdot 30\\ \\mathrm{ml} = 1\\,920\\ \\mathrm{ml} = 1{,}92\\ \\text{liter} $$
+
+$$ 1{,}92 - 1{,}1 = 0{,}82 $$
+
+**Svar:** 0,82 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Tumregeln för stegen säger att foten ska stå en fjärdedel av höjden från väggen. En stege vilar 5,2 m upp och foten står 0,9 m från väggen. Vad gäller?`,
+            choices: [
+                `Stegen står för brant, foten ska stå 1,3 m ut.`,
+                `Stegen står rätt.`,
+                `Stegen står för flackt, foten ska stå 0,9 m ut.`,
+                `Stegen står för flackt, foten ska stå 1,3 m ut.`,
+            ],
+            correct: 0,
+            solution: `En fjärdedel av höjden är $\\dfrac{5{,}2}{4} = 1{,}3$ m. Foten står närmare väggen än så, och då är stegen för brant och kan välta bakåt.
+
+**Svar:** Stegen står för brant, foten ska stå 1,3 m ut.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Använd tabellen.
+
+| Vikt | Pris |
+|---|---|
+| högst 1 kg | 79 kr |
+| över 1 kg, högst 3 kg | 109 kr |
+| över 3 kg, högst 5 kg | 139 kr |
+| över 5 kg, högst 10 kg | 189 kr |
+
+Två varor väger 2,2 kg och 1,6 kg. Hur mycket billigare är det att skicka dem i ett paket i stället för i två?`,
+            answer: { value: 79, unit: 'kr' },
+            solution: `I två paket: 2,2 kg kostar 109 kr och 1,6 kg kostar 109 kr, alltså $109 + 109 = 218$ kr.
+
+I ett paket väger de $2{,}2 + 1{,}6 = 3{,}8$ kg, och det kostar 139 kr.
+
+$$ 218 - 139 = 79 $$
+
+**Svar:** 79 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En tumregel för kakel är att fogen tar 0,4 kg fogmassa per m². Fogmassan säljs i påsar med 5 kg. En vägg i ett badrum är 2,4 m hög och 3,2 m bred, och en dörr på 0,9 m × 2,1 m ska inte kaklas. Hur många påsar behövs?`,
+            answer: { value: 1, unit: 'påse' },
+            solution: `Väggens area minus dörren:
+
+$$ 2{,}4 \\cdot 3{,}2 - 0{,}9 \\cdot 2{,}1 = 7{,}68 - 1{,}89 = 5{,}79\\ \\mathrm{m}^2 $$
+
+Fogmassan:
+
+$$ 5{,}79 \\cdot 0{,}4\\ \\mathrm{kg} = 2{,}316\\ \\mathrm{kg} $$
+
+Det ryms i en påse med 5 kg.
+
+**Svar:** 1 påse`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Två tumregler för en fest: 2 dl dryck per gäst och timme, eller 1 liter per gäst för hela kvällen. Festen har 30 gäster och pågår i 4 timmar. Vilket påstående stämmer?`,
+            choices: [
+                `Regeln per timme ger 6 liter mindre.`,
+                `Regeln per timme ger 6 liter mer.`,
+                `Båda reglerna ger 30 liter.`,
+                `Regeln per kväll ger 120 liter.`,
+            ],
+            correct: 0,
+            solution: `Per timme: $30 cdot 4 cdot 0{,}2 = 24$ liter. Per kväll: $30 cdot 1 = 30$ liter.
+
+$$ 30 - 24 = 6 $$
+
+**Svar:** Regeln per timme ger 6 liter mindre.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `I bageriets degmall räknas allt i procent av mjölets vikt: vatten 65 %, salt 2 % och jäst 1,5 %. Du har vägt upp 1 040 g vatten. Hur mycket mjöl ska degen ha?`,
+            answer: { value: 1600, unit: 'g' },
+            solution: `Vattnet är 65 % av mjölets vikt, alltså är vattnet 0,65 gånger mjölet:
+
+$$ dfrac{1,040}{0{,}65} = 1,600 $$
+
+**Svar:** 1 600 g`,
+        },
+    ],
+    'ma1a-2.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv talet XXVII med våra siffror.`,
+            answer: { value: 27, unit: '' },
+            solution: `XX är 20 och VII är 7:
+
+$$ 20 + 7 = 27 $$
+
+**Svar:** 27`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur skrivs talet 14 med romerska siffror?`,
+            choices: [
+                `XIIII`,
+                `XIV`,
+                `VIX`,
+                `XVI`,
+            ],
+            correct: 1,
+            solution: `14 är $10 + 4$. Tio är X och fyra skrivs IV, alltså $5 - 1$.
+
+**Svar:** XIV`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En tum är 2,54 cm. Hur många centimeter är 10 tum?`,
+            answer: { value: 25.4, unit: 'cm' },
+            solution: `$$ 10 \\cdot 2{,}54\\ \\mathrm{cm} = 25{,}4\\ \\mathrm{cm} $$
+
+**Svar:** 25,4 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Måttet aln kommer från kroppen. Vilken del?`,
+            choices: [
+                `Foten`,
+                `Tummen`,
+                `Armarnas spännvidd`,
+                `Underarmen`,
+            ],
+            correct: 3,
+            solution: `En aln var längden från armbågen till fingertoppen.
+
+**Svar:** Underarmen`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En gammal svensk mil var ungefär 10,7 km. Hur mycket längre var den än dagens mil?`,
+            answer: { value: 0.7, unit: 'km' },
+            solution: `Dagens mil är 10 km:
+
+$$ 10{,}7 - 10 = 0{,}7 $$
+
+**Svar:** 0,7 km`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Varför har en timme 60 minuter?`,
+            choices: [
+                `Det bestämdes när metersystemet infördes.`,
+                `Babylonierna räknade med basen 60.`,
+                `Romarna hade ingen nolla.`,
+                `En minut är en tiondel av en timme.`,
+            ],
+            correct: 1,
+            solution: `Babylonierna räknade med basen 60, och deras sätt att dela upp tiden lever kvar.
+
+**Svar:** Babylonierna räknade med basen 60.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv talet MMXXVI med våra siffror.`,
+            answer: { value: 2026, unit: '' },
+            solution: `MM är 2 000, XX är 20 och VI är 6:
+
+$$ 2\\,000 + 20 + 6 = 2\\,026 $$
+
+**Svar:** 2 026`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En famn är 3 alnar och en aln är 0,594 m. Hur lång är en famn i meter?`,
+            answer: { value: 1.782, unit: 'm' },
+            solution: `$$ 3 \\cdot 0{,}594\\ \\mathrm{m} = 1{,}782\\ \\mathrm{m} $$
+
+**Svar:** 1,782 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En datorskärm har diagonalen 32 tum. En tum är 2,54 cm. Hur lång är diagonalen i centimeter?`,
+            answer: { value: 81.28, unit: 'cm' },
+            solution: `$$ 32 \\cdot 2{,}54\\ \\mathrm{cm} = 81{,}28\\ \\mathrm{cm} $$
+
+**Svar:** 81,28 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv talet MCMLX med våra siffror. Det är året då SI-systemet infördes.`,
+            answer: { value: 1960, unit: '' },
+            solution: `M är 1 000, CM är $1\\,000 - 100 = 900$ och LX är 60:
+
+$$ 1\\,000 + 900 + 60 = 1\\,960 $$
+
+**Svar:** 1 960`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Flygplanens höjd anges i fot. En fot är 0,3048 m. Ett plan flyger på 35 000 fot. Hur många meter är det?`,
+            answer: { value: 10668, unit: 'm' },
+            solution: `$$ 35\\,000 \\cdot 0{,}3048\\ \\mathrm{m} = 10\\,668\\ \\mathrm{m} $$
+
+**Svar:** 10 668 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur skrivs talet 99 med romerska siffror?`,
+            choices: [
+                `IC`,
+                `XCVIIII`,
+                `XCIX`,
+                `LXLIX`,
+            ],
+            correct: 2,
+            solution: `99 är $90 + 9$. 90 skrivs XC, alltså $100 - 10$, och 9 skrivs IX.
+
+**Svar:** XCIX`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Rör anges ofta i tum. En tum är 25,4 mm. Hur många millimeter är ett rör på $\\dfrac{3}{4}$ tum?`,
+            answer: { value: 19.05, unit: 'mm' },
+            solution: `$\\dfrac{3}{4}$ är 0,75:
+
+$$ 0{,}75 \\cdot 25{,}4\\ \\mathrm{mm} = 19{,}05\\ \\mathrm{mm} $$
+
+**Svar:** 19,05 mm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett gammalt hus har takhöjden 9 svenska fot. En svensk fot är 0,297 m. Hur hög är takhöjden i meter?`,
+            answer: { value: 2.673, unit: 'm' },
+            solution: `$$ 9 \\cdot 0{,}297\\ \\mathrm{m} = 2{,}673\\ \\mathrm{m} $$
+
+**Svar:** 2,673 m, alltså cirka 2,7 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En åker är 120 alnar lång och 80 alnar bred. En aln är 0,594 m. Hur stor är åkern i kvadratmeter? Avrunda till hela kvadratmeter.`,
+            answer: { value: 3387, unit: 'm²' },
+            solution: `$$ 120 \\cdot 0{,}594 = 71{,}28 \\qquad 80 \\cdot 0{,}594 = 47{,}52 $$
+
+$$ 71{,}28 \\cdot 47{,}52 \\approx 3\\,387{,}2 $$
+
+**Svar:** $3\\,387\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En tv har diagonalen 165 cm. En tum är 2,54 cm. Hur många tum är det? Avrunda till hela tum.`,
+            answer: { value: 65, unit: 'tum' },
+            solution: `$$ \\dfrac{165}{2{,}54} \\approx 64{,}96 $$
+
+**Svar:** 65 tum`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Babylonierna skrev tal med basen 60. Talet som skrivs 2 | 5 | 10 betyder $2 \\cdot 60 \\cdot 60 + 5 \\cdot 60 + 10$. Vilket tal är det med våra siffror?`,
+            answer: { value: 7510, unit: '' },
+            solution: `$$ 2 \\cdot 3\\,600 + 5 \\cdot 60 + 10 = 7\\,200 + 300 + 10 = 7\\,510 $$
+
+**Svar:** 7 510`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Varför avrundades milen till 10 km när Sverige gick över till metersystemet?`,
+            choices: [
+                `Den gamla milen var för lång att gå.`,
+                `I metersystemet går enheterna i steg om 10, och 10 km är lätt att räkna med.`,
+                `Den gamla milen var exakt 10 km.`,
+                `Romarna hade bestämt det.`,
+            ],
+            correct: 1,
+            solution: `I metersystemet byter man enhet genom att flytta decimaltecknet. En mil på 10 km passar in i det systemet.
+
+**Svar:** I metersystemet går enheterna i steg om 10, och 10 km är lätt att räkna med.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett rum i ett engelskt hus är 14 fot långt och 12 fot brett. En engelsk fot är 0,3048 m. Hur stor är golvarean i kvadratmeter? Avrunda till en decimal.`,
+            answer: { value: 15.6, unit: 'm²' },
+            solution: `$$ 14 \\cdot 0{,}3048 = 4{,}2672 \\qquad 12 \\cdot 0{,}3048 = 3{,}6576 $$
+
+$$ 4{,}2672 \\cdot 3{,}6576 \\approx 15{,}6 $$
+
+**Svar:** $15{,}6\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Varför är det svårt att ställa upp och addera tal som skrivs med romerska siffror?`,
+            choices: [
+                `Romerska siffror har för få tecken.`,
+                `Talen blir alltid större.`,
+                `Det finns ingen nolla, och siffrornas värde beror inte på var de står.`,
+                `Romarna kunde inte addera.`,
+            ],
+            correct: 2,
+            solution: `I vårt positionssystem står entalen under entalen och tiotalen under tiotalen. Romerska siffror har inga sådana platser och ingen nolla.
+
+**Svar:** Det finns ingen nolla, och siffrornas värde beror inte på var de står.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En svensk fot var 29,69 cm och delades i 12 tum. Hur lång var en svensk tum? Avrunda till två decimaler.`,
+            answer: { value: 2.47, unit: 'cm' },
+            solution: `$$ \\dfrac{29{,}69}{12}\\ \\mathrm{cm} \\approx 2{,}47\\ \\mathrm{cm} $$
+
+Den svenska tummen var alltså lite kortare än den engelska, som är 2,54 cm.
+
+**Svar:** 2,47 cm`,
+        },
+    ],
     'ma1a-4.1': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {

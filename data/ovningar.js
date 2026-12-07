@@ -78893,9 +78893,9 @@ $$ I = \\frac{3{,}0\\cdot 10^{-5} \\cdot 0{,}25}{4\\pi\\cdot 10^{-7} \\cdot 1\\,
         },
         {
             level: 1,
-            question: `Två likadana spolar (samma längd, samma varvtal) ansluts till strömkällor. Den första har strömmen $2{,}0\\ \\mathrm{A}$ och ger magnetfältet $30\\ \\mathrm{mT}$. Den andra har $5{,}0\\ \\mathrm{A}$. Vilket magnetfält ger den?`,
+            question: `Två likadana spolar (samma längd, samma antal varv) ansluts till strömkällor. Den första har strömmen $2{,}0\\ \\mathrm{A}$ och ger magnetfältet $30\\ \\mathrm{mT}$. Den andra har $5{,}0\\ \\mathrm{A}$. Vilket magnetfält ger den?`,
             answer: { value: 0.075, unit: 'T' },
-            solution: `Eftersom spolarna har **samma längd och varvtal**, är magnetfältet proportionellt mot strömmen:
+            solution: `Eftersom spolarna har **samma längd och samma antal varv**, är magnetfältet proportionellt mot strömmen:
 
 $$ B = \\mu_0 \\cdot \\frac{n\\cdot I}{l} \\propto I $$
 

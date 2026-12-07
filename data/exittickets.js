@@ -7336,7 +7336,7 @@ window.EXITTICKETS = {
       'Spolens längd betecknas *l* i formeln, inte *n*.',
       'Strömmen genom spolen betecknas *I*, inte *n*.',
       'Permeabiliteten i vakuum betecknas $\\mu_0$ och är en konstant, inte samma sak som *n*.',
-      '*n* är varvtalet, det vill säga antalet varv i spolen — fler varv ger ett starkare fält enligt formeln.',
+      '*n* är antalet varv i spolen. Fler varv på samma längd ger ett starkare fält enligt formeln.',
     ],
   },
   {

@@ -3769,4 +3769,519 @@
   });
 
   /* ===== slut etapp 7b ===== */
+  /* ===== ma1a-3.1 till 3.4 (etapp 8) ===== */
+  /* Tabellen för ma1a-3.1 är genererad tillsammans med textlösningarna (samma tal). */
+  var FORMEL = {
+    standard: { fs: 'K=49+13·s', Y: 'K', X: 's', as: '49', bs: '13', xs: '12', ps: '156', ys: '205', ue: 'kr' },
+    barn: { fs: 'K=1 200+18·s', Y: 'K', X: 's', as: '1 200', bs: '18', xs: '85', ps: '1 530', ys: '2 730', ue: 'kr' },
+    bygg: { fs: 'K=650+450·t', Y: 'K', X: 't', as: '650', bs: '450', xs: '6', ps: '2 700', ys: '3 350', ue: 'kr' },
+    el: { fs: 'K=495+640·t', Y: 'K', X: 't', as: '495', bs: '640', xs: '3,5', ps: '2 240', ys: '2 735', ue: 'kr' },
+    fordon: { fs: 'K=250+1 050·t', Y: 'K', X: 't', as: '250', bs: '1 050', xs: '2,5', ps: '2 625', ys: '2 875', ue: 'kr' },
+    frisor: { fs: 'K=795+2·m', Y: 'K', X: 'm', as: '795', bs: '2', xs: '60', ps: '120', ys: '915', ue: 'kr' },
+    handel: { fs: 'L=18 000+0,05·F', Y: 'L', X: 'F', as: '18 000', bs: '0,05', xs: '120 000', ps: '6 000', ys: '24 000', ue: 'kr' },
+    hotell: { fs: 'K=2 500+395·n', Y: 'K', X: 'n', as: '2 500', bs: '395', xs: '24', ps: '9 480', ys: '11 980', ue: 'kr' },
+    industri: { fs: 'T=45+0,8·n', Y: 'T', X: 'n', as: '45', bs: '0,8', xs: '150', ps: '120', ys: '165', ue: 'minuter' },
+    natur: { fs: 'K=800+950·t', Y: 'K', X: 't', as: '800', bs: '950', xs: '4', ps: '3 800', ys: '4 600', ue: 'kr' },
+    restaurang: { fs: 'K=1 500+185·n', Y: 'K', X: 'n', as: '1 500', bs: '185', xs: '40', ps: '7 400', ys: '8 900', ue: 'kr' },
+    vvs: { fs: 'K=595+720·t', Y: 'K', X: 't', as: '595', bs: '720', xs: '3', ps: '2 160', ys: '2 755', ue: 'kr' },
+    vard: { fs: 'V=1 500+20·x', Y: 'V', X: 'x', as: '1 500', bs: '20', xs: '15', ps: '300', ys: '1 800', ue: 'ml' }
+  };
+
+  /* -------- scen: sätta in i en formel Y = a + b · X (ma1a-3.1 ex 1).
+   * Insättningen, sedan multiplikationen och sist additionen, en rad var. */
+  window.HANDSKRIFT.registrera('ma1a-formel', function (cfg, F) {
+    var d = variant(FORMEL, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Jag byter ut ' + d.X + ' mot ' + d.xs + '.']],
+      [['Tecknet · skrivs ut.']]
+    ], 0);
+    y = 180;
+    k1rubrik(T, 'Sätter in ' + d.X + '=' + d.xs + ' i formeln', padL, y, F);
+    T.str(d.Y + '=' + d.as + '+' + d.bs + '·' + d.xs, padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Multiplikationen räknas']],
+      [['före additionen.']]
+    ]);
+    y += 2.6 * F;
+    T.str('=' + d.as + '+' + d.ps, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=' + d.ys, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: ' + d.ys + ' ' + d.ue, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: Celsius till Fahrenheit (ma1a-3.1 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-fahrenheit', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Jag sätter in C=25.']],
+      [['Multiplikationen först.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 2.6 * F;
+    T.str('F=1,8·25+32', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=45+32', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=77', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 77 °F', padL, y);
+
+    tanke(y, [
+      [['Ett negativt tal sätts in']],
+      [['inom parentes.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 2.6 * F;
+    T.str('F=1,8·(-10)+32', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Positivt gånger negativt']],
+      [['blir negativt.']]
+    ]);
+    y += 2.4 * F;
+    T.str('=-18+32', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=14', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 14 °F', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: hyrbilen, två variabler (ma1a-3.1 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-hyrbil', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Jag sätter in d=3 och']],
+      [['s=240 på en gång.']]
+    ], 0);
+    y = 170;
+    k1rubrik(T, 'Sätter in båda värdena', padL, y, F);
+    T.str('K=450·3+2,5·240', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Båda multiplikationerna']],
+      [['räknas före additionen.']]
+    ]);
+    y += 2.6 * F;
+    T.str('=1 350+600', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=1 950', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 1 950 kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: teckna ett uttryck och sätta in (ma1a-3.2 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-teckna', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Tre biljetter kostar 3·x.']],
+      [['Popcornen kostar 45 kr till.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 3.4 * F;
+    k1rubrik(T, 'Tre biljetter och popcorn', padL, y, F);
+    T.str('3·x+45=3x+45', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 3x+45', padL, y);
+
+    tanke(y, [
+      [['Jag sätter in x=120.']],
+      [['Multiplikationen först.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.4 * F;
+    k1rubrik(T, 'Sätter in x=120', padL, y, F);
+    T.str('3·120+45', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=360+45', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=405', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 405 kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Skriver en rad term för term och sparar varje terms x-intervall. */
+  function k3termer(T, termer, x, y) {
+    var pos = [];
+    termer.forEach(function (t) { var x0 = x; x = T.str(t, x, y); pos.push([x0, x, y]); });
+    return { pos: pos, x: x };
+  }
+
+  /* -------- scen: förenkla genom att samla termer (ma1a-3.2 ex 2). Ingen variant.
+   * Likadana termer ringas in innan den hopslagna termen skrivs (mkSamla). */
+  window.HANDSKRIFT.registrera('ma1a-forenkla', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), samla = V.mkSamla(T);
+    y = 92;
+    xx = T.str('a) ', padL, y);
+    var A = k3termer(T, ['4x', '+7', '+2x', '-3'], xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['x-termerna slås ihop för sig']],
+      [['och talen för sig.']]
+    ]);
+    y += 2.6 * F;
+    xx = T.str('=', padL, y);
+    samla(xx, y, [
+      { ringar: [A.pos[0], A.pos[2]], skriv: '6x' },
+      { ringar: [A.pos[1], A.pos[3]], skriv: '+4' }
+    ]);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 6x+4', padL, y);
+
+    tanke(y, [
+      [['Ensamt a betyder 1a. Tecknet']],
+      [['framför en term hör till den.']]
+    ]);
+    y += 3.6 * F;
+    xx = T.str('b) ', padL, y);
+    var B = k3termer(T, ['5a', '-2b', '+a', '+6b'], xx, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    xx = T.str('=', padL, y);
+    samla(xx, y, [
+      { ringar: [B.pos[0], B.pos[2]], skriv: '6a' },
+      { ringar: [B.pos[1], B.pos[3]], skriv: '+4b' }
+    ]);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 6a+4b', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: omkretsen av rektangeln som uttryck (ma1a-3.2 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-omkretsuttryck', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), samla = V.mkSamla(T);
+    tanke(20, [
+      [['Längden är x+3. Omkretsen är']],
+      [['två bredder och två längder.']]
+    ], 0);
+    y = 170;
+    T.str('a)', padL, y);
+    y += 3.4 * F;
+    k1rubrik(T, 'Lägger ihop alla fyra sidorna', padL, y, F);
+    var A = k3termer(T, ['x', '+x', '+3', '+x', '+x', '+3'], padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    xx = T.str('=', padL, y);
+    samla(xx, y, [
+      { ringar: [A.pos[0], A.pos[1], A.pos[3], A.pos[4]], skriv: '4x' },
+      { ringar: [A.pos[2], A.pos[5]], skriv: '+6' }
+    ]);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 4x+6', padL, y);
+
+    tanke(y, [
+      [['Jag sätter in x=5 i det']],
+      [['förenklade uttrycket.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b)', padL, y);
+    y += 3.4 * F;
+    k1rubrik(T, 'Sätter in x=5', padL, y, F);
+    T.str('4·5+6', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=20+6', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=26', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 26 cm', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Skriver faktor(term1 op term2) och sparar x-intervallen. */
+  function k3parentes(T, faktor, t1, op, t2, x, y) {
+    var f0 = x; x = T.str(faktor, x, y); var f1 = x;
+    x = T.str('(', x, y);
+    var a0 = x; x = T.str(t1, x, y); var a1 = x;
+    x = T.str(op, x, y);
+    var b0 = x; x = T.str(t2, x, y); var b1 = x;
+    x = T.str(')', x, y);
+    return { f: [f0, f1], a: [a0, a1], b: [b0, b1], x: x };
+  }
+
+  /* -------- scen: multiplicera in (ma1a-3.3 ex 1). Ingen variant.
+   * Båge från faktorn till varje term, produkten skrivs direkt efter bågen. */
+  window.HANDSKRIFT.registrera('ma1a-multin', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), multIn = V.mkMultIn(T);
+    y = 92;
+    xx = T.str('a) ', padL, y);
+    var P = k3parentes(T, '3', 'x', '+', '4', xx, y);
+    T.stepEnd();
+    tanke(y, [
+      [['3 multipliceras med VARJE']],
+      [['term i parentesen.']]
+    ]);
+    var yArc = y - 0.95 * F;
+    y += 2.6 * F;
+    xx = T.str('=', padL, y);
+    multIn(xx, y, yArc, [
+      { fran: P.f, till: P.a, skriv: '3·x', hojd: 26 },
+      { fran: P.f, till: P.b, skriv: '+3·4', hojd: 42, dx: 4 }
+    ]);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=3x+12', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: 3x+12', padL, y);
+
+    tanke(y, [
+      [['Nu är faktorn -2. Minus']],
+      [['gånger minus blir plus.']]
+    ]);
+    y += 3.6 * F;
+    xx = T.str('b) ', padL, y);
+    var Q = k3parentes(T, '-2', 'x', '-', '5', xx, y);
+    T.stepEnd();
+    yArc = y - 0.95 * F;
+    y += 2.6 * F;
+    xx = T.str('=', padL, y);
+    multIn(xx, y, yArc, [
+      { fran: Q.f, till: Q.a, skriv: '-2·x', hojd: 26 },
+      { fran: Q.f, till: Q.b, skriv: '-2·(-5)', hojd: 42, dx: 4 }
+    ]);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('=-2x+10', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: -2x+10', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: förenkla med parentes (ma1a-3.3 ex 2). Ingen variant.
+   * Först multipliceras faktorn in, sedan ringas x-termerna in och slås ihop. */
+  window.HANDSKRIFT.registrera('ma1a-parentesforenkla', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), multIn = V.mkMultIn(T), samla = V.mkSamla(T);
+    function del(bokstav, faktor, t1, op, t2, sist, prod1, prod2, xter, konst, svar, ytop, forsta) {
+      var y = ytop, xx, x0, x1;
+      xx = T.str(bokstav + ') ', padL, y);
+      var P = k3parentes(T, faktor, t1, op, t2, xx, y);
+      T.str(sist, P.x, y);
+      T.stepEnd();
+      tanke(y, forsta);
+      var yArc = y - 0.95 * F;
+      y += 2.6 * F;
+      xx = T.str('=', padL, y);
+      var delar = [
+        { fran: P.f, till: P.a, skriv: prod1, hojd: 26 },
+        { fran: P.f, till: P.b, skriv: prod2, hojd: 42, dx: 4 }
+      ];
+      xx = multIn(xx, y, yArc, delar);
+      x0 = xx; xx = T.str(sist, xx, y); x1 = xx;
+      T.stepEnd();
+      tanke(y, [
+        [['Nu slår jag ihop']],
+        [['x-termerna.']]
+      ]);
+      var yRad = y;
+      y += 2.6 * F;
+      xx = T.str('=', padL, y);
+      samla(xx, y, [
+        { ringar: [[delar[0].x0, delar[0].x1, yRad], [x0, x1, yRad]], skriv: xter },
+        { skriv: konst }
+      ]);
+      T.stepEnd();
+      y += 2.6 * F;
+      k1svar(T, 'Svar: ' + svar, padL, y);
+      return y;
+    }
+    y = del('a', '5', 'x', '+', '2', '+3x', '5x', '+10', '8x', '+10', '8x+10', 92, [
+      [['Först multiplicerar jag in 5']],
+      [['i parentesen.']]
+    ]);
+    y = del('b', '2', '3x', '-', '1', '-4x', '6x', '-2', '2x', '-2', '2x-2', y + 3.6 * F, [
+      [['Samma sak här: först 2 gånger']],
+      [['varje term i parentesen.']]
+    ]);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- scen: bryta ut en faktor (ma1a-3.3 ex 3). Ingen variant.
+   * "=3(" skrivs först, sedan termerna en i taget, och parentesen stängs
+   * med den sista termen (REGEL PARENTESEN STÄNGS SIST). */
+  window.HANDSKRIFT.registrera('ma1a-faktorisera', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    function del(rad, faktor, t1, t2, svar, ytop, ord) {
+      var y = ytop, xx;
+      T.str(rad, padL, y);
+      T.stepEnd();
+      tanke(y, ord[0]);
+      y += 2.6 * F;
+      xx = T.str('=' + faktor + '(', padL, y);
+      T.stepEnd();
+      tanke(y, ord[1]);
+      xx = T.str(t1, xx, y);
+      T.stepEnd();
+      tanke(y, ord[2]);
+      T.str(t2 + ')', xx, y);
+      T.stepEnd();
+      y += 2.6 * F;
+      k1svar(T, 'Svar: ' + svar, padL, y);
+      return y;
+    }
+    y = del('a) 6x+15', '3', '2x', '+5', '3(2x+5)', 92, [
+      [[['6 och 15 är båda delbara']], [['med 3. Jag bryter ut 3.']]],
+      [[['3 gånger vad blir 6x?']], [['Jo, 2x.']]],
+      [[['3 gånger vad blir 15? Jo, 5.']], [['Nu stänger jag parentesen.']]]
+    ]);
+    y = del('b) 8x-12', '4', '2x', '-3', '4(2x-3)', y + 3.6 * F, [
+      [[['8 och 12 är båda delbara']], [['med 4. Jag bryter ut 4.']]],
+      [[['4 gånger vad blir 8x?']], [['Jo, 2x.']]],
+      [[['4 gånger vad blir -12?']], [['Jo, -3. Parentesen stängs.']]]
+    ]);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- ekvationsscener (ma1a-3.4). Båda redovisningslägena
+   * (EKVATIONSREDOVISNING i handskrift.js): mkEkvOp ger samma antal
+   * klicksteg i Båda led och Väggen. Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-ekvadd', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xwA = padL + T.adv('a) x+7=15') + 0.9 * F;
+    var xwB = padL + T.adv('b) x-4=9') + 0.9 * F;
+    y = 92;
+    T.str('a) x+7=15', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['7 adderas till x. Det motsatta']],
+      [['är att subtrahera 7 i båda led.']]
+    ]);
+    y = ekvOp(y, '-7', xwA, 'x+7=15');
+    T.str('x=8', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=8', padL, y);
+
+    tanke(y, [
+      [['4 subtraheras från x. Jag']],
+      [['adderar 4 i båda led.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b) x-4=9', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+4', xwB, 'x-4=9');
+    T.str('x=13', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=13', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-ekvmult', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), BLUE = V.BLUE;
+    var xwA = padL + T.adv('a) 4x=28') + 0.9 * F;
+    var xwB = padL + T.adv('b) ') + T.fracW('x', '3') + T.adv('=5') + 0.9 * F;
+    y = 92;
+    T.str('a) 4x=28', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['4x betyder 4·x. Det motsatta']],
+      [['är att dividera båda led med 4.']]
+    ]);
+    y = ekvOp(y, '/4', xwA, '4x=28');
+    T.str('x=7', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=7', padL, y);
+
+    tanke(y, [
+      [['x divideras med 3. Jag']],
+      [['multiplicerar båda led med 3.']]
+    ]);
+    y += 4.2 * F;
+    xx = T.str('b) ', padL, y);
+    xx = T.fracH('x', '3', xx, y);
+    T.str('=5', xx, y);
+    T.stepEnd();
+    y = ekvOp(y, '·3', xwB, function (yy) {
+      var x2 = T.fracH('x', '3', padL, yy);
+      x2 = T.str('·3', x2, yy, BLUE);
+      x2 = T.str('=5', x2, yy);
+      T.str('·3', x2, yy, BLUE);
+    }, { dy: 3.2, dyRes: 3.0, dyVagg: 2.9, vopt: { h0: 1.25, h1: 1.15 } });
+    T.str('x=15', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=15', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  window.HANDSKRIFT.registrera('ma1a-ekvtva', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('4x+7=35') + 0.9 * F;
+    y = 92;
+    T.str('4x+7=35', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Först tar jag bort termen 7:']],
+      [['subtraherar 7 i båda led.']]
+    ]);
+    y = ekvOp(y, '-7', xw, '4x+7=35');
+    T.str('4x=28', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Sedan faktorn 4: jag']],
+      [['dividerar båda led med 4.']]
+    ]);
+    y = ekvOp(y, '/4', xw, '4x=28');
+    T.str('x=7', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Jag kontrollerar genom att']],
+      [['sätta in x=7 i ekvationen.']]
+    ]);
+    y += 3.6 * F;
+    k1rubrik(T, 'Kontroll', padL, y, F);
+    T.str('VL=4·7+7=28+7=35', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('HL=35', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, 'Svar: x=7', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ===== slut etapp 8 ===== */
 })();

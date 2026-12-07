@@ -256329,6 +256329,1642 @@ Den svenska tummen var alltså lite kortare än den engelska, som är 2,54 cm.
 **Svar:** 2,47 cm`,
         },
     ],
+    'ma1a-3.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Omkretsen av en rektangel kan räknas ut med formeln $O = 2 \\cdot l + 2 \\cdot b$, där $l$ är längden och $b$ är bredden. Beräkna omkretsen när $l = 5\\ \\mathrm{cm}$ och $b = 3\\ \\mathrm{cm}$.`,
+            answer: { value: 16, unit: 'cm' },
+            solution: `Vi sätter in $l = 5$ och $b = 3$:
+
+$$ O = 2 \\cdot 5 + 2 \\cdot 3 = 10 + 6 = 16 $$
+
+**Svar:** 16 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Omkretsen av en kvadrat är $O = 4 \\cdot s$, där $s$ är sidans längd. Beräkna omkretsen när $s = 7\\ \\mathrm{m}$.`,
+            answer: { value: 28, unit: 'm' },
+            solution: `$$ O = 4 \\cdot 7 = 28 $$
+
+**Svar:** 28 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En cykeluthyrning tar betalt enligt formeln $K = 30 + 5 \\cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Vad betyder talet 30?`,
+            choices: [
+                `Priset per timme`,
+                `En fast avgift som man alltid betalar`,
+                `Det längsta antal timmar man får hyra`,
+                `Priset för fem timmar`,
+            ],
+            correct: 1,
+            solution: `30 kr läggs alltid till, hur länge man än hyr cykeln. Det är en fast avgift. 5 kr är priset per timme.
+
+**Svar:** En fast avgift som man alltid betalar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Arean av en rektangel är $A = l \\cdot b$. Beräkna arean av ett golv där $l = 6\\ \\mathrm{m}$ och $b = 4{,}5\\ \\mathrm{m}$.`,
+            answer: { value: 27, unit: 'm²' },
+            solution: `$$ A = 6 \\cdot 4{,}5 = 27 $$
+
+**Svar:** $27\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Formeln $F = 1{,}8 \\cdot C + 32$ gör om grader Celsius till grader Fahrenheit. Hur många grader Fahrenheit är 30 °C?`,
+            answer: { value: 86, unit: '°F' },
+            solution: `Vi sätter in $C = 30$:
+
+$$ F = 1{,}8 \\cdot 30 + 32 = 54 + 32 = 86 $$
+
+**Svar:** 86 °F`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Ett taxibolag räknar ut priset för en resa med formeln $K = 49 + 13 \\cdot s$, där $K$ är priset i kronor och $s$ är resans längd i kilometer. Vad kostar en resa på 8 km?`,
+            answer: { value: 153, unit: 'kr' },
+            solution: `Vi sätter in $s = 8$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 49 + 13 \\cdot 8 = 49 + 104 = 153
+$$
+
+**Svar:** 153 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidsgården hyr en buss till en utflykt. Bussbolaget tar betalt enligt formeln $K = 1\\,200 + 18 \\cdot s$, där $K$ är priset i kronor och $s$ är antalet kilometer bussen kör. En annan utflykt är 60 km tur och retur. Vad kostar bussen då?`,
+                    answer: { value: 2280, unit: 'kr' },
+                    solution: `Vi sätter in $s = 60$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 1\\,200 + 18 \\cdot 60 = 1\\,200 + 1\\,080 = 2\\,280
+$$
+
+**Svar:** 2 280 kr`,
+                },
+                bygg: {
+                    question: `En maskinuthyrare hyr ut en minigrävare enligt formeln $K = 650 + 450 \\cdot t$, där $K$ är priset i kronor, 650 kr är avgiften för transporten och $t$ är hyrestiden i timmar. Vad kostar det att hyra grävaren i 4 timmar?`,
+                    answer: { value: 2450, unit: 'kr' },
+                    solution: `Vi sätter in $t = 4$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 650 + 450 \\cdot 4 = 650 + 1\\,800 = 2\\,450
+$$
+
+**Svar:** 2 450 kr`,
+                },
+                el: {
+                    question: `En elektriker tar betalt enligt formeln $K = 495 + 640 \\cdot t$, där $K$ är priset i kronor, 495 kr är framkörningsavgiften och $t$ är arbetstiden i timmar. Vad kostar ett jobb som tar 2 timmar?`,
+                    answer: { value: 1775, unit: 'kr' },
+                    solution: `Vi sätter in $t = 2$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 495 + 640 \\cdot 2 = 495 + 1\\,280 = 1\\,775
+$$
+
+**Svar:** 1 775 kr`,
+                },
+                fordon: {
+                    question: `En bilverkstad räknar ut priset för en reparation med formeln $K = 250 + 1\\,050 \\cdot t$, där $K$ är priset i kronor, 250 kr är en fast avgift för förbrukningsmaterial och $t$ är arbetstiden i timmar. Vad kostar en reparation som tar 4 timmar?`,
+                    answer: { value: 4450, unit: 'kr' },
+                    solution: `Vi sätter in $t = 4$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 250 + 1\\,050 \\cdot 4 = 250 + 4\\,200 = 4\\,450
+$$
+
+**Svar:** 4 450 kr`,
+                },
+                frisor: {
+                    question: `En salong tar betalt för en färgning enligt formeln $K = 795 + 2 \\cdot m$, där $K$ är priset i kronor och $m$ är hur många gram färg som går åt. Vad kostar en färgning där det går åt 90 g färg?`,
+                    answer: { value: 975, unit: 'kr' },
+                    solution: `Vi sätter in $m = 90$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 795 + 2 \\cdot 90 = 795 + 180 = 975
+$$
+
+**Svar:** 975 kr`,
+                },
+                handel: {
+                    question: `En säljare har en provisionslön som räknas ut med formeln $L = 18\\,000 + 0{,}05 \\cdot F$, där $L$ är månadslönen i kronor och $F$ är hur mycket säljaren har sålt för under månaden, i kronor. Vilken lön får säljaren en månad då hen säljer för 80 000 kr?`,
+                    answer: { value: 22000, unit: 'kr' },
+                    solution: `Vi sätter in $F = 80\\,000$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+L = 18\\,000 + 0{,}05 \\cdot 80\\,000 = 18\\,000 + 4\\,000 = 22\\,000
+$$
+
+**Svar:** 22 000 kr`,
+                },
+                hotell: {
+                    question: `Ett konferenshotell tar betalt för en dagkonferens enligt formeln $K = 2\\,500 + 395 \\cdot n$, där $K$ är priset i kronor, 2 500 kr är hyran för lokalen och $n$ är antalet deltagare. Vad kostar konferensen för 30 deltagare?`,
+                    answer: { value: 14350, unit: 'kr' },
+                    solution: `Vi sätter in $n = 30$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 2\\,500 + 395 \\cdot 30 = 2\\,500 + 11\\,850 = 14\\,350
+$$
+
+**Svar:** 14 350 kr`,
+                },
+                industri: {
+                    question: `Tiden för att tillverka en order i en maskin räknas ut med formeln $T = 45 + 0{,}8 \\cdot n$, där $T$ är tiden i minuter, 45 minuter är ställtiden och $n$ är antalet detaljer. Hur lång tid tar en order på 300 detaljer?`,
+                    answer: { value: 285, unit: 'min' },
+                    solution: `Vi sätter in $n = 300$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+T = 45 + 0{,}8 \\cdot 300 = 45 + 240 = 285
+$$
+
+**Svar:** 285 minuter`,
+                },
+                natur: {
+                    question: `En maskinstation tar betalt för en traktor med förare enligt formeln $K = 800 + 950 \\cdot t$, där $K$ är priset i kronor, 800 kr är framkörningen och $t$ är arbetstiden i timmar. Vad kostar ett jobb som tar 6 timmar?`,
+                    answer: { value: 6500, unit: 'kr' },
+                    solution: `Vi sätter in $t = 6$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 800 + 950 \\cdot 6 = 800 + 5\\,700 = 6\\,500
+$$
+
+**Svar:** 6 500 kr`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar betalt för en buffé enligt formeln $K = 1\\,500 + 185 \\cdot n$, där $K$ är priset i kronor, 1 500 kr är för leverans och uppdukning och $n$ är antalet gäster. Vad kostar buffén för 60 gäster?`,
+                    answer: { value: 12600, unit: 'kr' },
+                    solution: `Vi sätter in $n = 60$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 1\\,500 + 185 \\cdot 60 = 1\\,500 + 11\\,100 = 12\\,600
+$$
+
+**Svar:** 12 600 kr`,
+                },
+                vvs: {
+                    question: `En rörfirma tar betalt enligt formeln $K = 595 + 720 \\cdot t$, där $K$ är priset i kronor, 595 kr är framkörningsavgiften och $t$ är arbetstiden i timmar. Vad kostar ett jobb som tar 5 timmar?`,
+                    answer: { value: 4195, unit: 'kr' },
+                    solution: `Vi sätter in $t = 5$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+K = 595 + 720 \\cdot 5 = 595 + 3\\,600 = 4\\,195
+$$
+
+**Svar:** 4 195 kr`,
+                },
+                vard: {
+                    question: `Ett barn som väger mer än 20 kg behöver ungefär så mycket vätska per dygn som formeln ger: $V = 1\\,500 + 20 \\cdot x$, där $V$ är vätskebehovet i milliliter och $x$ är hur många kilo barnet väger mer än 20 kg. Ett barn väger 28 kg, alltså 8 kg mer än 20 kg. Hur mycket vätska behöver barnet per dygn?`,
+                    answer: { value: 1660, unit: 'ml' },
+                    solution: `Vi sätter in $x = 8$ i formeln. Multiplikationen räknas före additionen:
+
+$$
+V = 1\\,500 + 20 \\cdot 8 = 1\\,500 + 160 = 1\\,660
+$$
+
+**Svar:** 1 660 ml`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Medelhastigheten kan räknas ut med formeln $v = \\dfrac{s}{t}$, där $s$ är sträckan i kilometer och $t$ är tiden i timmar. En bil kör 150 km på 2 timmar. Beräkna medelhastigheten.`,
+            answer: { value: 75, unit: 'km/h' },
+            solution: `$$ v = \\dfrac{150}{2} = 75 $$
+
+**Svar:** 75 km/h`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En biluthyrare tar betalt enligt formeln $K = 350 \\cdot d + 3 \\cdot s$, där $K$ är priset i kronor, $d$ antalet dygn och $s$ antalet körda kilometer. Vad kostar det att hyra bilen i 2 dygn och köra 180 km?`,
+            answer: { value: 1240, unit: 'kr' },
+            solution: `Vi sätter in $d = 2$ och $s = 180$:
+
+$$ K = 350 \\cdot 2 + 3 \\cdot 180 = 700 + 540 = 1\\,240 $$
+
+**Svar:** 1 240 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Formeln $F = 1{,}8 \\cdot C + 32$ gör om grader Celsius till grader Fahrenheit. Hur många grader Fahrenheit är −20 °C?`,
+            answer: { value: -4, unit: '°F' },
+            solution: `Vi sätter in $C = -20$:
+
+$$ F = 1{,}8 \\cdot (-20) + 32 = -36 + 32 = -4 $$
+
+**Svar:** −4 °F`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Att skicka ett paket kostar 50 kr plus 12 kr per kilogram. Vilken formel ger priset $K$ kronor för ett paket som väger $m$ kg?`,
+            choices: [
+                `$K = 12 + 50 \\cdot m$`,
+                `$K = 62 \\cdot m$`,
+                `$K = 50 + 12 \\cdot m$`,
+                `$K = 50 \\cdot 12 + m$`,
+            ],
+            correct: 2,
+            solution: `De 50 kr betalas alltid. För varje kilogram tillkommer 12 kr, alltså $12 \\cdot m$ kr.
+
+**Svar:** $K = 50 + 12 \\cdot m$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett taxibolag räknar ut priset för en resa med formeln $K = 49 + 13 \\cdot s$, där $K$ är priset i kronor och $s$ är resans längd i kilometer. Hur mycket dyrare blir resan om den är 3 km längre?`,
+            answer: { value: 39, unit: 'kr' },
+            solution: `Den fasta delen 49 ändras inte. Det är bara termen $13 \\cdot s$ som växer, med 13 för varje enhet:
+
+$$ 13 \\cdot 3 = 39 $$
+
+**Svar:** Resan blir 39 kr dyrare.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidsgården hyr en buss till en utflykt. Bussbolaget tar betalt enligt formeln $K = 1\\,200 + 18 \\cdot s$, där $K$ är priset i kronor och $s$ är antalet kilometer bussen kör. Hur mycket dyrare blir bussen om utflykten blir 20 km längre?`,
+                    answer: { value: 360, unit: 'kr' },
+                    solution: `Den fasta delen 1 200 ändras inte. Det är bara termen $18 \\cdot s$ som växer, med 18 för varje enhet:
+
+$$ 18 \\cdot 20 = 360 $$
+
+**Svar:** Bussen blir 360 kr dyrare.`,
+                },
+                bygg: {
+                    question: `En maskinuthyrare hyr ut en minigrävare enligt formeln $K = 650 + 450 \\cdot t$, där $K$ är priset i kronor, 650 kr är avgiften för transporten och $t$ är hyrestiden i timmar. Hur mycket mer kostar det att hyra grävaren 2 timmar längre?`,
+                    answer: { value: 900, unit: 'kr' },
+                    solution: `Den fasta delen 650 ändras inte. Det är bara termen $450 \\cdot t$ som växer, med 450 för varje enhet:
+
+$$ 450 \\cdot 2 = 900 $$
+
+**Svar:** Det kostar 900 kr mer.`,
+                },
+                el: {
+                    question: `En elektriker tar betalt enligt formeln $K = 495 + 640 \\cdot t$, där $K$ är priset i kronor, 495 kr är framkörningsavgiften och $t$ är arbetstiden i timmar. Hur mycket dyrare blir jobbet om det tar 1,5 timmar längre?`,
+                    answer: { value: 960, unit: 'kr' },
+                    solution: `Den fasta delen 495 ändras inte. Det är bara termen $640 \\cdot t$ som växer, med 640 för varje enhet:
+
+$$ 640 \\cdot 1{,}5 = 960 $$
+
+**Svar:** Jobbet blir 960 kr dyrare.`,
+                },
+                fordon: {
+                    question: `En bilverkstad räknar ut priset för en reparation med formeln $K = 250 + 1\\,050 \\cdot t$, där $K$ är priset i kronor, 250 kr är en fast avgift för förbrukningsmaterial och $t$ är arbetstiden i timmar. Hur mycket dyrare blir reparationen om den tar 2 timmar längre?`,
+                    answer: { value: 2100, unit: 'kr' },
+                    solution: `Den fasta delen 250 ändras inte. Det är bara termen $1\\,050 \\cdot t$ som växer, med 1 050 för varje enhet:
+
+$$ 1\\,050 \\cdot 2 = 2\\,100 $$
+
+**Svar:** Reparationen blir 2 100 kr dyrare.`,
+                },
+                frisor: {
+                    question: `En salong tar betalt för en färgning enligt formeln $K = 795 + 2 \\cdot m$, där $K$ är priset i kronor och $m$ är hur många gram färg som går åt. Hur mycket dyrare blir färgningen om det går åt 30 g mer färg?`,
+                    answer: { value: 60, unit: 'kr' },
+                    solution: `Den fasta delen 795 ändras inte. Det är bara termen $2 \\cdot m$ som växer, med 2 för varje enhet:
+
+$$ 2 \\cdot 30 = 60 $$
+
+**Svar:** Färgningen blir 60 kr dyrare.`,
+                },
+                handel: {
+                    question: `En säljare har en provisionslön som räknas ut med formeln $L = 18\\,000 + 0{,}05 \\cdot F$, där $L$ är månadslönen i kronor och $F$ är hur mycket säljaren har sålt för under månaden, i kronor. Hur mycket högre blir lönen om säljaren säljer för 20 000 kr mer?`,
+                    answer: { value: 1000, unit: 'kr' },
+                    solution: `Den fasta delen 18 000 ändras inte. Det är bara termen $0{,}05 \\cdot F$ som växer, med 0,05 för varje krona:
+
+$$ 0{,}05 \\cdot 20\\,000 = 1\\,000 $$
+
+**Svar:** Lönen blir 1 000 kr högre.`,
+                },
+                hotell: {
+                    question: `Ett konferenshotell tar betalt för en dagkonferens enligt formeln $K = 2\\,500 + 395 \\cdot n$, där $K$ är priset i kronor, 2 500 kr är hyran för lokalen och $n$ är antalet deltagare. Hur mycket dyrare blir konferensen om 5 deltagare till kommer?`,
+                    answer: { value: 1975, unit: 'kr' },
+                    solution: `Den fasta delen 2 500 ändras inte. Det är bara termen $395 \\cdot n$ som växer, med 395 för varje enhet:
+
+$$ 395 \\cdot 5 = 1\\,975 $$
+
+**Svar:** Konferensen blir 1 975 kr dyrare.`,
+                },
+                industri: {
+                    question: `Tiden för att tillverka en order i en maskin räknas ut med formeln $T = 45 + 0{,}8 \\cdot n$, där $T$ är tiden i minuter, 45 minuter är ställtiden och $n$ är antalet detaljer. Hur mycket längre tid tar ordern om den blir 50 detaljer större?`,
+                    answer: { value: 40, unit: 'min' },
+                    solution: `Den fasta delen 45 ändras inte. Det är bara termen $0{,}8 \\cdot n$ som växer, med 0,8 för varje enhet:
+
+$$ 0{,}8 \\cdot 50 = 40 $$
+
+**Svar:** Ordern tar 40 minuter längre.`,
+                },
+                natur: {
+                    question: `En maskinstation tar betalt för en traktor med förare enligt formeln $K = 800 + 950 \\cdot t$, där $K$ är priset i kronor, 800 kr är framkörningen och $t$ är arbetstiden i timmar. Hur mycket dyrare blir jobbet om det tar 2 timmar längre?`,
+                    answer: { value: 1900, unit: 'kr' },
+                    solution: `Den fasta delen 800 ändras inte. Det är bara termen $950 \\cdot t$ som växer, med 950 för varje enhet:
+
+$$ 950 \\cdot 2 = 1\\,900 $$
+
+**Svar:** Jobbet blir 1 900 kr dyrare.`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar betalt för en buffé enligt formeln $K = 1\\,500 + 185 \\cdot n$, där $K$ är priset i kronor, 1 500 kr är för leverans och uppdukning och $n$ är antalet gäster. Hur mycket dyrare blir buffén om 10 gäster till kommer?`,
+                    answer: { value: 1850, unit: 'kr' },
+                    solution: `Den fasta delen 1 500 ändras inte. Det är bara termen $185 \\cdot n$ som växer, med 185 för varje enhet:
+
+$$ 185 \\cdot 10 = 1\\,850 $$
+
+**Svar:** Buffén blir 1 850 kr dyrare.`,
+                },
+                vvs: {
+                    question: `En rörfirma tar betalt enligt formeln $K = 595 + 720 \\cdot t$, där $K$ är priset i kronor, 595 kr är framkörningsavgiften och $t$ är arbetstiden i timmar. Hur mycket dyrare blir jobbet om det tar 2 timmar längre?`,
+                    answer: { value: 1440, unit: 'kr' },
+                    solution: `Den fasta delen 595 ändras inte. Det är bara termen $720 \\cdot t$ som växer, med 720 för varje enhet:
+
+$$ 720 \\cdot 2 = 1\\,440 $$
+
+**Svar:** Jobbet blir 1 440 kr dyrare.`,
+                },
+                vard: {
+                    question: `Ett barn som väger mer än 20 kg behöver ungefär så mycket vätska per dygn som formeln ger: $V = 1\\,500 + 20 \\cdot x$, där $V$ är vätskebehovet i milliliter och $x$ är hur många kilo barnet väger mer än 20 kg. Hur mycket mer vätska behöver ett barn som väger 5 kg mer?`,
+                    answer: { value: 100, unit: 'ml' },
+                    solution: `Den fasta delen 1 500 ändras inte. Det är bara termen $20 \\cdot x$ som växer, med 20 för varje enhet:
+
+$$ 20 \\cdot 5 = 100 $$
+
+**Svar:** Barnet behöver 100 ml mer.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Arean av en triangel är $A = \\dfrac{b \\cdot h}{2}$, där $b$ är basen och $h$ är höjden. Beräkna arean när $b = 8\\ \\mathrm{cm}$ och $h = 5\\ \\mathrm{cm}$.`,
+            answer: { value: 20, unit: 'cm²' },
+            solution: `$$ A = \\dfrac{8 \\cdot 5}{2} = \\dfrac{40}{2} = 20 $$
+
+**Svar:** $20\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Den energi som en apparat använder är $E = P \\cdot t$, där $E$ är energin i kilowattimmar, $P$ är effekten i kilowatt och $t$ är tiden i timmar. En bastu med effekten 2,4 kW är på i 1,5 timmar. Hur mycket energi går åt?`,
+            answer: { value: 3.6, unit: 'kWh' },
+            solution: `$$ E = 2{,}4 \\cdot 1{,}5 = 3{,}6 $$
+
+**Svar:** 3,6 kWh`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Medelvärdet av tre mätningar är $M = \\dfrac{a + b + c}{3}$. Beräkna medelvärdet av mätningarna 12 s, 15 s och 18 s.`,
+            answer: { value: 15, unit: 's' },
+            solution: `Täljaren är som en parentes: summan räknas först.
+
+$$ M = \\dfrac{12 + 15 + 18}{3} = \\dfrac{45}{3} = 15 $$
+
+**Svar:** 15 s`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett taxibolag räknar ut priset för en resa med formeln $K = 49 + 13 \\cdot s$, där $K$ är priset i kronor och $s$ är resans längd i kilometer. Hur lång resa kan man göra för 309 kr?`,
+            answer: { value: 20, unit: 'km' },
+            solution: `Den fasta delen 49 kr ingår alltid. Vi drar bort den:
+
+$$ 309 - 49 = 260 $$
+
+Resten är 13 kr för varje enhet. Vi delar med 13:
+
+$$ \\dfrac{260}{13} = 20 $$
+
+Kontroll: $49 + 13 \\cdot 20 = 309$
+
+**Svar:** 20 km`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidsgården hyr en buss till en utflykt. Bussbolaget tar betalt enligt formeln $K = 1\\,200 + 18 \\cdot s$, där $K$ är priset i kronor och $s$ är antalet kilometer bussen kör. Fritidsgården har 3 900 kr till bussen. Hur långt kan bussen köra för de pengarna?`,
+                    answer: { value: 150, unit: 'km' },
+                    solution: `Den fasta delen 1 200 kr ingår alltid. Vi drar bort den:
+
+$$ 3\\,900 - 1\\,200 = 2\\,700 $$
+
+Resten är 18 kr för varje enhet. Vi delar med 18:
+
+$$ \\dfrac{2\\,700}{18} = 150 $$
+
+Kontroll: $1\\,200 + 18 \\cdot 150 = 3\\,900$
+
+**Svar:** 150 km`,
+                },
+                bygg: {
+                    question: `En maskinuthyrare hyr ut en minigrävare enligt formeln $K = 650 + 450 \\cdot t$, där $K$ är priset i kronor, 650 kr är avgiften för transporten och $t$ är hyrestiden i timmar. Hur många timmar kan du hyra grävaren för 4 700 kr?`,
+                    answer: { value: 9, unit: 'timmar' },
+                    solution: `Den fasta delen 650 kr ingår alltid. Vi drar bort den:
+
+$$ 4\\,700 - 650 = 4\\,050 $$
+
+Resten är 450 kr för varje enhet. Vi delar med 450:
+
+$$ \\dfrac{4\\,050}{450} = 9 $$
+
+Kontroll: $650 + 450 \\cdot 9 = 4\\,700$
+
+**Svar:** 9 timmar`,
+                },
+                el: {
+                    question: `En elektriker tar betalt enligt formeln $K = 495 + 640 \\cdot t$, där $K$ är priset i kronor, 495 kr är framkörningsavgiften och $t$ är arbetstiden i timmar. Ett jobb kostade 4 335 kr. Hur många timmar tog det?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `Den fasta delen 495 kr ingår alltid. Vi drar bort den:
+
+$$ 4\\,335 - 495 = 3\\,840 $$
+
+Resten är 640 kr för varje enhet. Vi delar med 640:
+
+$$ \\dfrac{3\\,840}{640} = 6 $$
+
+Kontroll: $495 + 640 \\cdot 6 = 4\\,335$
+
+**Svar:** 6 timmar`,
+                },
+                fordon: {
+                    question: `En bilverkstad räknar ut priset för en reparation med formeln $K = 250 + 1\\,050 \\cdot t$, där $K$ är priset i kronor, 250 kr är en fast avgift för förbrukningsmaterial och $t$ är arbetstiden i timmar. En reparation kostade 3 400 kr. Hur många timmar tog den?`,
+                    answer: { value: 3, unit: 'timmar' },
+                    solution: `Den fasta delen 250 kr ingår alltid. Vi drar bort den:
+
+$$ 3\\,400 - 250 = 3\\,150 $$
+
+Resten är 1 050 kr för varje enhet. Vi delar med 1 050:
+
+$$ \\dfrac{3\\,150}{1\\,050} = 3 $$
+
+Kontroll: $250 + 1\\,050 \\cdot 3 = 3\\,400$
+
+**Svar:** 3 timmar`,
+                },
+                frisor: {
+                    question: `En salong tar betalt för en färgning enligt formeln $K = 795 + 2 \\cdot m$, där $K$ är priset i kronor och $m$ är hur många gram färg som går åt. En färgning kostade 1 035 kr. Hur många gram färg gick åt?`,
+                    answer: { value: 120, unit: 'g' },
+                    solution: `Den fasta delen 795 kr ingår alltid. Vi drar bort den:
+
+$$ 1\\,035 - 795 = 240 $$
+
+Resten är 2 kr för varje enhet. Vi delar med 2:
+
+$$ \\dfrac{240}{2} = 120 $$
+
+Kontroll: $795 + 2 \\cdot 120 = 1\\,035$
+
+**Svar:** 120 g`,
+                },
+                handel: {
+                    question: `En säljare har en provisionslön som räknas ut med formeln $L = 18\\,000 + 0{,}05 \\cdot F$, där $L$ är månadslönen i kronor och $F$ är hur mycket säljaren har sålt för under månaden, i kronor. En månad blev lönen 25 500 kr. Hur mycket sålde säljaren för?`,
+                    answer: { value: 150000, unit: 'kr' },
+                    solution: `Den fasta delen 18 000 kr ingår alltid. Vi drar bort den:
+
+$$ 25\\,500 - 18\\,000 = 7\\,500 $$
+
+Resten är 0,05 kr för varje krona. Vi delar med 0,05:
+
+$$ \\dfrac{7\\,500}{0{,}05} = 150\\,000 $$
+
+Kontroll: $18\\,000 + 0{,}05 \\cdot 150\\,000 = 25\\,500$
+
+**Svar:** 150 000 kr`,
+                },
+                hotell: {
+                    question: `Ett konferenshotell tar betalt för en dagkonferens enligt formeln $K = 2\\,500 + 395 \\cdot n$, där $K$ är priset i kronor, 2 500 kr är hyran för lokalen och $n$ är antalet deltagare. Ett företag betalade 18 300 kr. Hur många deltagare var det?`,
+                    answer: { value: 40, unit: 'deltagare' },
+                    solution: `Den fasta delen 2 500 kr ingår alltid. Vi drar bort den:
+
+$$ 18\\,300 - 2\\,500 = 15\\,800 $$
+
+Resten är 395 kr för varje enhet. Vi delar med 395:
+
+$$ \\dfrac{15\\,800}{395} = 40 $$
+
+Kontroll: $2\\,500 + 395 \\cdot 40 = 18\\,300$
+
+**Svar:** 40 deltagare`,
+                },
+                industri: {
+                    question: `Tiden för att tillverka en order i en maskin räknas ut med formeln $T = 45 + 0{,}8 \\cdot n$, där $T$ är tiden i minuter, 45 minuter är ställtiden och $n$ är antalet detaljer. En order tog 365 minuter. Hur många detaljer var det?`,
+                    answer: { value: 400, unit: 'detaljer' },
+                    solution: `Den fasta delen 45 minuter ingår alltid. Vi drar bort den:
+
+$$ 365 - 45 = 320 $$
+
+Resten är 0,8 minuter för varje enhet. Vi delar med 0,8:
+
+$$ \\dfrac{320}{0{,}8} = 400 $$
+
+Kontroll: $45 + 0{,}8 \\cdot 400 = 365$
+
+**Svar:** 400 detaljer`,
+                },
+                natur: {
+                    question: `En maskinstation tar betalt för en traktor med förare enligt formeln $K = 800 + 950 \\cdot t$, där $K$ är priset i kronor, 800 kr är framkörningen och $t$ är arbetstiden i timmar. Ett jobb kostade 8 400 kr. Hur många timmar tog det?`,
+                    answer: { value: 8, unit: 'timmar' },
+                    solution: `Den fasta delen 800 kr ingår alltid. Vi drar bort den:
+
+$$ 8\\,400 - 800 = 7\\,600 $$
+
+Resten är 950 kr för varje enhet. Vi delar med 950:
+
+$$ \\dfrac{7\\,600}{950} = 8 $$
+
+Kontroll: $800 + 950 \\cdot 8 = 8\\,400$
+
+**Svar:** 8 timmar`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar betalt för en buffé enligt formeln $K = 1\\,500 + 185 \\cdot n$, där $K$ är priset i kronor, 1 500 kr är för leverans och uppdukning och $n$ är antalet gäster. En kund betalade 16 300 kr. För hur många gäster var buffén?`,
+                    answer: { value: 80, unit: 'gäster' },
+                    solution: `Den fasta delen 1 500 kr ingår alltid. Vi drar bort den:
+
+$$ 16\\,300 - 1\\,500 = 14\\,800 $$
+
+Resten är 185 kr för varje enhet. Vi delar med 185:
+
+$$ \\dfrac{14\\,800}{185} = 80 $$
+
+Kontroll: $1\\,500 + 185 \\cdot 80 = 16\\,300$
+
+**Svar:** 80 gäster`,
+                },
+                vvs: {
+                    question: `En rörfirma tar betalt enligt formeln $K = 595 + 720 \\cdot t$, där $K$ är priset i kronor, 595 kr är framkörningsavgiften och $t$ är arbetstiden i timmar. Ett jobb kostade 5 635 kr. Hur många timmar tog det?`,
+                    answer: { value: 7, unit: 'timmar' },
+                    solution: `Den fasta delen 595 kr ingår alltid. Vi drar bort den:
+
+$$ 5\\,635 - 595 = 5\\,040 $$
+
+Resten är 720 kr för varje enhet. Vi delar med 720:
+
+$$ \\dfrac{5\\,040}{720} = 7 $$
+
+Kontroll: $595 + 720 \\cdot 7 = 5\\,635$
+
+**Svar:** 7 timmar`,
+                },
+                vard: {
+                    question: `Ett barn som väger mer än 20 kg behöver ungefär så mycket vätska per dygn som formeln ger: $V = 1\\,500 + 20 \\cdot x$, där $V$ är vätskebehovet i milliliter och $x$ är hur många kilo barnet väger mer än 20 kg. Ett barn behöver 2 000 ml vätska per dygn. Hur många kilo väger barnet mer än 20 kg?`,
+                    answer: { value: 25, unit: 'kg' },
+                    solution: `Den fasta delen 1 500 ml ingår alltid. Vi drar bort den:
+
+$$ 2\\,000 - 1\\,500 = 500 $$
+
+Resten är 20 ml för varje enhet. Vi delar med 20:
+
+$$ \\dfrac{500}{20} = 25 $$
+
+Kontroll: $1\\,500 + 20 \\cdot 25 = 2\\,000$
+
+**Svar:** 25 kg`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Den sträcka ett föremål faller på $t$ sekunder är ungefär $s = 5 \\cdot t^2$ meter. Hur långt faller en sten på 3 sekunder?`,
+            answer: { value: 45, unit: 'm' },
+            solution: `Potensen räknas före multiplikationen:
+
+$$ s = 5 \\cdot 3^2 = 5 \\cdot 9 = 45 $$
+
+**Svar:** 45 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Fallsträckan är $s = 5 \\cdot t^2$. Hur ändras sträckan om tiden fördubblas?`,
+            choices: [
+                `Den fördubblas.`,
+                `Den blir 5 gånger så lång.`,
+                `Den ökar med 5 m.`,
+                `Den blir 4 gånger så lång.`,
+            ],
+            correct: 3,
+            solution: `Med tiden $2t$ blir sträckan $5 \\cdot (2t)^2 = 5 \\cdot 4t^2 = 4 \\cdot 5t^2$. Ett exempel: $t = 1$ ger $5 \\cdot 1^2 = 5$ m och $t = 2$ ger $5 \\cdot 2^2 = 20$ m, alltså 4 gånger så långt.
+
+**Svar:** Den blir 4 gånger så lång.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Taxi A tar betalt enligt $K = 45 + 12 \\cdot s$ och taxi B enligt $K = 60 + 10 \\cdot s$, där $K$ är priset i kronor och $s$ resans längd i kilometer. Ida ska åka 10 km. Hur mycket billigare är den billigaste taxin?`,
+            answer: { value: 5, unit: 'kr' },
+            solution: `Taxi A:
+
+$$ K = 45 + 12 \\cdot 10 = 45 + 120 = 165 $$
+
+Taxi B:
+
+$$ K = 60 + 10 \\cdot 10 = 60 + 100 = 160 $$
+
+$$ 165 - 160 = 5 $$
+
+**Svar:** Taxi B är 5 kr billigare.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En tumregel för bilens bromssträcka på torr väg är $b = \\dfrac{1}{2} \\cdot \\left(\\dfrac{v}{10}\\right)^2$, där $b$ är bromssträckan i meter och $v$ hastigheten i km/h. Beräkna bromssträckan vid 70 km/h.`,
+            answer: { value: 24.5, unit: 'm' },
+            solution: `Först parentesen, sedan potensen och sist multiplikationen:
+
+$$ b = \\dfrac{1}{2} \\cdot \\left(\\dfrac{70}{10}\\right)^2 = \\dfrac{1}{2} \\cdot 7^2 = \\dfrac{1}{2} \\cdot 49 = 24{,}5 $$
+
+**Svar:** 24,5 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Högre upp blir luften kallare. En tumregel är $T = 15 - 6{,}5 \\cdot h$, där $T$ är temperaturen i grader Celsius och $h$ är höjden över havet i kilometer, en dag då det är 15 °C vid havsytan. Vilken temperatur är det på 4 km höjd?`,
+            answer: { value: -11, unit: '°C' },
+            solution: `Vi sätter in $h = 4$. Multiplikationen först:
+
+$$ T = 15 - 6{,}5 \\cdot 4 = 15 - 26 = -11 $$
+
+**Svar:** −11 °C`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Arean av en kvadrat är $A = s^2$. Hur stor är arean när $s = 0{,}5\\ \\mathrm{m}$?`,
+            choices: [
+                `$0{,}25\\ \\mathrm{m}^2$`,
+                `$1\\ \\mathrm{m}^2$`,
+                `$0{,}1\\ \\mathrm{m}^2$`,
+                `$2{,}5\\ \\mathrm{m}^2$`,
+            ],
+            correct: 0,
+            solution: `$0{,}5^2$ betyder $0{,}5 \\cdot 0{,}5$, inte $0{,}5 \\cdot 2$:
+
+$$ A = 0{,}5^2 = 0{,}5 \\cdot 0{,}5 = 0{,}25 $$
+
+**Svar:** $0{,}25\\ \\mathrm{m}^2$`,
+        },
+    ],
+    'ma1a-3.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket uttryck betyder ”fem mer än $x$”?`,
+            choices: [
+                `$x + 5$`,
+                `$5x$`,
+                `$x - 5$`,
+                `$5 - x$`,
+            ],
+            correct: 0,
+            solution: `Fem mer än $x$ är $x$ plus 5.
+
+**Svar:** $x + 5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kopp kaffe kostar 35 kr. Vilket uttryck ger priset i kronor för $x$ koppar?`,
+            choices: [
+                `$35 + x$`,
+                `$\\dfrac{x}{35}$`,
+                `$35x$`,
+                `$x - 35$`,
+            ],
+            correct: 2,
+            solution: `Varje kopp kostar 35 kr, så $x$ koppar kostar $35 \\cdot x = 35x$ kr.
+
+**Svar:** $35x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna värdet av $4x + 3$ när $x = 5$.`,
+            answer: { value: 23, unit: '' },
+            solution: `$$ 4 \\cdot 5 + 3 = 20 + 3 = 23 $$
+
+**Svar:** 23`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $x + x + x$.`,
+            choices: [
+                `$x^3$`,
+                `$3x$`,
+                `$3 + x$`,
+                `$x + 3$`,
+            ],
+            correct: 1,
+            solution: `Tre stycken $x$ är $3x$.
+
+**Svar:** $3x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $5a + 2a$.`,
+            choices: [
+                `$7a$`,
+                `$10a$`,
+                `$7a^2$`,
+                `$7$`,
+            ],
+            correct: 0,
+            solution: `Fem $a$ och två $a$ är sju $a$.
+
+**Svar:** $7a$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många termer har uttrycket $3x + 2y - 5$?`,
+            answer: { value: 3, unit: 'termer' },
+            solution: `Termerna är $3x$, $2y$ och $-5$.
+
+**Svar:** 3 termer`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $6x + 4 - 2x$.`,
+            choices: [
+                `$8x$`,
+                `$4x - 4$`,
+                `$8$`,
+                `$4x + 4$`,
+            ],
+            correct: 3,
+            solution: `$x$-termerna slås ihop: $6x - 2x = 4x$. Talet 4 står kvar.
+
+**Svar:** $4x + 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $3x + 5 + 4x - 2$.`,
+            choices: [
+                `$7x + 7$`,
+                `$10x$`,
+                `$7x + 3$`,
+                `$7x - 3$`,
+            ],
+            correct: 2,
+            solution: `$$ 3x + 4x = 7x \\qquad 5 - 2 = 3 $$
+
+**Svar:** $7x + 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $5a - 2b + 3a + 4b$.`,
+            choices: [
+                `$8a + 2b$`,
+                `$8a - 6b$`,
+                `$10ab$`,
+                `$2a + 6b$`,
+            ],
+            correct: 0,
+            solution: `$$ 5a + 3a = 8a \\qquad -2b + 4b = 2b $$
+
+**Svar:** $8a + 2b$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna värdet av $2x - 7$ när $x = -3$.`,
+            answer: { value: -13, unit: '' },
+            solution: `$$ 2 \\cdot (-3) - 7 = -6 - 7 = -13 $$
+
+**Svar:** −13`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett gym tar 300 kr i inskrivningsavgift och sedan 250 kr per månad. Vilket uttryck ger kostnaden i kronor för $x$ månader?`,
+            choices: [
+                `$300x + 250$`,
+                `$550x$`,
+                `$300 + 250x$`,
+                `$250 + 300x$`,
+            ],
+            correct: 2,
+            solution: `300 kr betalas en gång. För varje månad tillkommer 250 kr, alltså $250x$ kr.
+
+**Svar:** $300 + 250x$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En triangel har sidorna $x$ cm, $x + 2$ cm och $x + 4$ cm. Teckna ett förenklat uttryck för omkretsen och beräkna omkretsen när $x = 5$.`,
+            answer: { value: 21, unit: 'cm' },
+            solution: `Omkretsen är summan av sidorna:
+
+$$ x + x + 2 + x + 4 = 3x + 6 $$
+
+Med $x = 5$:
+
+$$ 3 \\cdot 5 + 6 = 15 + 6 = 21 $$
+
+**Svar:** $3x + 6$, och omkretsen är 21 cm.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket uttryck är **inte** lika med $4x$?`,
+            choices: [
+                `$x + x + x + x$`,
+                `$2x + 2x$`,
+                `$4 \\cdot x$`,
+                `$x + 4$`,
+            ],
+            correct: 3,
+            solution: `$x + 4$ är $x$ plus fyra, inte fyra gånger $x$. Med $x = 1$ är $4x = 4$ men $x + 4 = 5$.
+
+**Svar:** $x + 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna värdet av $x^2 + 3x$ när $x = 4$.`,
+            answer: { value: 28, unit: '' },
+            solution: `Potensen och multiplikationen räknas före additionen:
+
+$$ 4^2 + 3 \\cdot 4 = 16 + 12 = 28 $$
+
+**Svar:** 28`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $4x - 3 - 6x + 8$.`,
+            choices: [
+                `$2x + 5$`,
+                `$-2x + 5$`,
+                `$-2x - 11$`,
+                `$10x + 5$`,
+            ],
+            correct: 1,
+            solution: `$$ 4x - 6x = -2x \\qquad -3 + 8 = 5 $$
+
+**Svar:** $-2x + 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ali är $x$ år. Hans syster Sara är 4 år äldre, och deras mamma är tre gånger så gammal som Ali. Vilket förenklat uttryck ger deras sammanlagda ålder?`,
+            choices: [
+                `$5x + 4$`,
+                `$4x + 4$`,
+                `$3x + 4$`,
+                `$5x + 12$`,
+            ],
+            correct: 0,
+            solution: `Ali är $x$ år, Sara $x + 4$ år och mamman $3x$ år:
+
+$$ x + x + 4 + 3x = 5x + 4 $$
+
+**Svar:** $5x + 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna värdet av $3a - 2b$ när $a = 4$ och $b = -5$.`,
+            answer: { value: 22, unit: '' },
+            solution: `$$ 3 \\cdot 4 - 2 \\cdot (-5) = 12 + 10 = 22 $$
+
+**Svar:** 22`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lisa förenklar $3x + 2$ och får $5x$. Vad har hon gjort fel?`,
+            choices: [
+                `Inget, det är rätt.`,
+                `$3x$ och 2 är inte likadana termer och kan inte slås ihop.`,
+                `Det ska bli $6x$.`,
+                `Det ska bli 5.`,
+            ],
+            correct: 1,
+            solution: `$3x$ är en $x$-term och 2 är ett tal. De går inte att slå ihop. Med $x = 1$ är $3x + 2 = 5$ men $5x = 5$, och med $x = 2$ är $3x + 2 = 8$ men $5x = 10$.
+
+**Svar:** $3x$ och 2 är inte likadana termer och kan inte slås ihop.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En teater räknar ut intäkten för en föreställning med uttrycket $150v + 80b$ kr, där $v$ är antalet vuxna och $b$ antalet barn. Beräkna intäkten när 40 vuxna och 25 barn ser föreställningen.`,
+            answer: { value: 8000, unit: 'kr' },
+            solution: `$$ 150 \\cdot 40 + 80 \\cdot 25 = 6\\,000 + 2\\,000 = 8\\,000 $$
+
+**Svar:** 8 000 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kvadrat har sidan $x + 2$ cm. Vilket uttryck ger kvadratens omkrets i centimeter?`,
+            choices: [
+                `$x + 8$`,
+                `$4x + 2$`,
+                `$4x + 8$`,
+                `$x^2 + 4$`,
+            ],
+            correct: 2,
+            solution: `Fyra sidor som var och en är $x + 2$:
+
+$$ x + 2 + x + 2 + x + 2 + x + 2 = 4x + 8 $$
+
+**Svar:** $4x + 8$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $2{,}5x + 1{,}2 + 1{,}5x - 0{,}7$ och beräkna sedan värdet när $x = 3$.`,
+            answer: { value: 12.5, unit: '' },
+            solution: `$$ 2{,}5x + 1{,}5x = 4x \\qquad 1{,}2 - 0{,}7 = 0{,}5 $$
+
+Uttrycket är $4x + 0{,}5$. Med $x = 3$:
+
+$$ 4 \\cdot 3 + 0{,}5 = 12 + 0{,}5 = 12{,}5 $$
+
+**Svar:** 12,5`,
+        },
+    ],
+    'ma1a-3.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Multiplicera in: $2(x + 5)$`,
+            choices: [
+                `$2x + 5$`,
+                `$2x + 10$`,
+                `$x + 10$`,
+                `$2x + 7$`,
+            ],
+            correct: 1,
+            solution: `2 multipliceras med båda termerna:
+
+$$ 2(x + 5) = 2x + 10 $$
+
+**Svar:** $2x + 10$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Multiplicera in: $4(a - 3)$`,
+            choices: [
+                `$4a - 12$`,
+                `$4a - 3$`,
+                `$4a + 12$`,
+                `$a - 12$`,
+            ],
+            correct: 0,
+            solution: `$$ 4(a - 3) = 4a - 12 $$
+
+**Svar:** $4a - 12$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bryt ut faktorn 3 ur $3x + 6$.`,
+            choices: [
+                `$3(x + 6)$`,
+                `$3(3x + 6)$`,
+                `$x(3 + 6)$`,
+                `$3(x + 2)$`,
+            ],
+            correct: 3,
+            solution: `$3x = 3 \\cdot x$ och $6 = 3 \\cdot 2$:
+
+$$ 3x + 6 = 3(x + 2) $$
+
+**Svar:** $3(x + 2)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $5(4 + 6)$ på två sätt: först parentesen, och sedan genom att multiplicera in.`,
+            answer: { value: 50, unit: '' },
+            solution: `Parentesen först:
+
+$$ 5(4 + 6) = 5 \\cdot 10 = 50 $$
+
+Multiplicera in:
+
+$$ 5 \\cdot 4 + 5 \\cdot 6 = 20 + 30 = 50 $$
+
+**Svar:** 50 båda gångerna`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket uttryck är lika med $6x + 18$?`,
+            choices: [
+                `$6(x + 3)$`,
+                `$6(x + 18)$`,
+                `$3(x + 6)$`,
+                `$x(6 + 18)$`,
+            ],
+            correct: 0,
+            solution: `Multiplicera in för att kontrollera: $6(x + 3) = 6x + 18$.
+
+**Svar:** $6(x + 3)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ta bort parentesen: $-(x + 4)$`,
+            choices: [
+                `$-x + 4$`,
+                `$x - 4$`,
+                `$-x - 4$`,
+                `$-x$`,
+            ],
+            correct: 2,
+            solution: `Minustecknet framför parentesen byter tecken på båda termerna.
+
+**Svar:** $-x - 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna värdet av $3(x + 2)$ när $x = 4$.`,
+            answer: { value: 18, unit: '' },
+            solution: `$$ 3(4 + 2) = 3 \\cdot 6 = 18 $$
+
+**Svar:** 18`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Multiplicera in: $-3(x - 2)$`,
+            choices: [
+                `$-3x - 6$`,
+                `$-3x + 6$`,
+                `$3x - 6$`,
+                `$-3x - 2$`,
+            ],
+            correct: 1,
+            solution: `$-3$ gånger $x$ är $-3x$, och $-3$ gånger $-2$ är $+6$:
+
+$$ -3(x - 2) = -3x + 6 $$
+
+**Svar:** $-3x + 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $2(x + 4) + 3x$.`,
+            choices: [
+                `$5x + 8$`,
+                `$5x + 4$`,
+                `$6x + 8$`,
+                `$2x + 7$`,
+            ],
+            correct: 0,
+            solution: `$$ 2(x + 4) + 3x = 2x + 8 + 3x = 5x + 8 $$
+
+**Svar:** $5x + 8$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $4(2x - 1) - 5x$.`,
+            choices: [
+                `$3x - 1$`,
+                `$13x - 4$`,
+                `$3x - 4$`,
+                `$3x + 4$`,
+            ],
+            correct: 2,
+            solution: `$$ 4(2x - 1) - 5x = 8x - 4 - 5x = 3x - 4 $$
+
+**Svar:** $3x - 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $10x - 15$ så långt det går.`,
+            choices: [
+                `$10(x - 15)$`,
+                `$5(2x - 15)$`,
+                `$2(5x - 15)$`,
+                `$5(2x - 3)$`,
+            ],
+            correct: 3,
+            solution: `10 och 15 är båda delbara med 5:
+
+$$ 10x - 15 = 5(2x - 3) $$
+
+**Svar:** $5(2x - 3)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En plattsättare ska sätta kakel i tre lika stora badrum. I varje badrum ska $x$ m² kakel på väggarna och 4 m² klinker på golvet. Den sammanlagda ytan är $3(x + 4)$ m². Hur stor yta är det när $x = 18$?`,
+            answer: { value: 66, unit: 'm²' },
+            solution: `$$ 3(18 + 4) = 3 \\cdot 22 = 66 $$
+
+**Svar:** $66\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken faktorisering av $12x + 18$ bryter ut den största gemensamma faktorn?`,
+            choices: [
+                `$2(6x + 9)$`,
+                `$3(4x + 6)$`,
+                `$6(2x + 3)$`,
+                `$12(x + 18)$`,
+            ],
+            correct: 2,
+            solution: `Det största tal som både 12 och 18 är delbara med är 6:
+
+$$ 12x + 18 = 6(2x + 3) $$
+
+I de andra går det att bryta ut mer ur parentesen.
+
+**Svar:** $6(2x + 3)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ta bort parentesen: $-(3x - 7)$`,
+            choices: [
+                `$-3x - 7$`,
+                `$3x + 7$`,
+                `$-3x + 7$`,
+                `$3x - 7$`,
+            ],
+            correct: 2,
+            solution: `Båda termerna byter tecken: $3x$ blir $-3x$ och $-7$ blir $+7$.
+
+**Svar:** $-3x + 7$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $3(x + 2) - 2(x - 1)$.`,
+            choices: [
+                `$x + 4$`,
+                `$x + 8$`,
+                `$5x + 8$`,
+                `$x + 5$`,
+            ],
+            correct: 1,
+            solution: `$-2$ multipliceras med båda termerna i den andra parentesen. $-2$ gånger $-1$ är $+2$:
+
+$$ 3(x + 2) - 2(x - 1) = 3x + 6 - 2x + 2 = x + 8 $$
+
+**Svar:** $x + 8$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $14a + 21b$.`,
+            choices: [
+                `$7(2a + 3b)$`,
+                `$7(2a + 21b)$`,
+                `$14(a + 21b)$`,
+                `$7ab(2 + 3)$`,
+            ],
+            correct: 0,
+            solution: `14 och 21 är båda delbara med 7. Termerna har olika variabler, så ingen variabel kan brytas ut:
+
+$$ 14a + 21b = 7(2a + 3b) $$
+
+**Svar:** $7(2a + 3b)$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna värdet av $5(2x - 3) - 4x$ när $x = 2{,}5$.`,
+            answer: { value: 0, unit: '' },
+            solution: `Vi förenklar först:
+
+$$ 5(2x - 3) - 4x = 10x - 15 - 4x = 6x - 15 $$
+
+Med $x = 2{,}5$:
+
+$$ 6 \\cdot 2{,}5 - 15 = 15 - 15 = 0 $$
+
+**Svar:** 0`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Maja påstår att $2(x + 3) = 2x + 3$. Har hon rätt?`,
+            choices: [
+                `Ja.`,
+                `Nej, det blir $2x + 5$.`,
+                `Nej, 2 ska multipliceras med båda termerna, så det blir $2x + 6$.`,
+                `Nej, det blir $x + 6$.`,
+            ],
+            correct: 2,
+            solution: `Med $x = 1$ är $2(1 + 3) = 8$, men $2 \\cdot 1 + 3 = 5$. Talet 2 ska multipliceras med båda termerna.
+
+**Svar:** Nej, 2 ska multipliceras med båda termerna, så det blir $2x + 6$.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rektangel har sidorna 4 cm och $x + 3$ cm. Vilket uttryck ger arean i kvadratcentimeter?`,
+            choices: [
+                `$4x + 3$`,
+                `$x + 7$`,
+                `$4x + 7$`,
+                `$4x + 12$`,
+            ],
+            correct: 3,
+            solution: `Arean är basen gånger höjden:
+
+$$ 4(x + 3) = 4x + 12 $$
+
+**Svar:** $4x + 12$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En klass med $x$ elever och 2 lärare åker buss till ett studiebesök. En biljett kostar 35 kr, så resan kostar $35(x + 2)$ kr. Resan kostade 980 kr. Hur många elever var med?`,
+            answer: { value: 26, unit: 'elever' },
+            solution: `$x + 2$ är antalet personer. Antalet personer är priset delat med vad en biljett kostar:
+
+$$ \\dfrac{980}{35} = 28 $$
+
+Två av dem är lärare:
+
+$$ 28 - 2 = 26 $$
+
+**Svar:** 26 elever`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $8x^2 + 12x$ så långt det går.`,
+            choices: [
+                `$4x(2x + 3)$`,
+                `$4(2x^2 + 3x)$`,
+                `$2x(4x + 12)$`,
+                `$8x(x + 12)$`,
+            ],
+            correct: 0,
+            solution: `8 och 12 är båda delbara med 4, och båda termerna innehåller $x$. Vi bryter ut $4x$:
+
+$$ 8x^2 + 12x = 4x(2x + 3) $$
+
+Kontroll: $4x \\cdot 2x = 8x^2$ och $4x \\cdot 3 = 12x$.
+
+**Svar:** $4x(2x + 3)$`,
+        },
+    ],
+    'ma1a-3.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x + 9 = 14$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi subtraherar 9 i båda led:
+
+$$ x + 9 - 9 = 14 - 9 $$
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x - 6 = 11$.`,
+            answer: { value: 17, unit: '' },
+            solution: `Vi adderar 6 i båda led:
+
+$$ x - 6 + 6 = 11 + 6 $$
+
+$$ x = 17 $$
+
+**Svar:** $x = 17$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $5x = 35$.`,
+            answer: { value: 7, unit: '' },
+            solution: `Vi dividerar båda led med 5:
+
+$$ \\dfrac{5x}{5} = \\dfrac{35}{5} $$
+
+$$ x = 7 $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $\\dfrac{x}{4} = 6$.`,
+            answer: { value: 24, unit: '' },
+            solution: `Vi multiplicerar båda led med 4:
+
+$$ \\dfrac{x}{4} \\cdot 4 = 6 \\cdot 4 $$
+
+$$ x = 24 $$
+
+**Svar:** $x = 24$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket värde på $x$ är lösningen till $3x + 2 = 14$?`,
+            choices: [
+                `$x = 5$`,
+                `$x = 6$`,
+                `$x = 3$`,
+                `$x = 4$`,
+            ],
+            correct: 3,
+            solution: `Vi prövar: $3 \\cdot 4 + 2 = 12 + 2 = 14$. Det stämmer.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $12 + x = 20$.`,
+            answer: { value: 8, unit: '' },
+            solution: `Vi subtraherar 12 i båda led:
+
+$$ 12 + x - 12 = 20 - 12 $$
+
+$$ x = 8 $$
+
+**Svar:** $x = 8$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad ska man göra i båda led för att lösa ekvationen $x - 8 = 3$?`,
+            choices: [
+                `Subtrahera 8`,
+                `Addera 8`,
+                `Dividera med 8`,
+                `Multiplicera med 8`,
+            ],
+            correct: 1,
+            solution: `8 subtraheras från $x$. Det motsatta är att addera 8: $x - 8 + 8 = 3 + 8$, alltså $x = 11$.
+
+**Svar:** Addera 8`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2x + 5 = 17$.`,
+            answer: { value: 6, unit: '' },
+            solution: `Först subtraherar vi 5 i båda led:
+
+$$ 2x + 5 - 5 = 17 - 5 $$
+
+$$ 2x = 12 $$
+
+Sedan dividerar vi båda led med 2:
+
+$$ \\dfrac{2x}{2} = \\dfrac{12}{2} $$
+
+$$ x = 6 $$
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $4x - 3 = 25$.`,
+            answer: { value: 7, unit: '' },
+            solution: `Först adderar vi 3 i båda led:
+
+$$ 4x - 3 + 3 = 25 + 3 $$
+
+$$ 4x = 28 $$
+
+Sedan dividerar vi båda led med 4:
+
+$$ \\dfrac{4x}{4} = \\dfrac{28}{4} $$
+
+$$ x = 7 $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $0{,}5x = 6$.`,
+            answer: { value: 12, unit: '' },
+            solution: `Att dividera med 0,5 är samma sak som att multiplicera med 2.
+
+Vi dividerar båda led med 0,5:
+
+$$ \\dfrac{0{,}5x}{0{,}5} = \\dfrac{6}{0{,}5} $$
+
+$$ x = 12 $$
+
+**Svar:** $x = 12$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $\\dfrac{x}{5} + 2 = 6$.`,
+            answer: { value: 20, unit: '' },
+            solution: `Först subtraherar vi 2 i båda led:
+
+$$ \\dfrac{x}{5} + 2 - 2 = 6 - 2 $$
+
+$$ \\dfrac{x}{5} = 4 $$
+
+Sedan multiplicerar vi båda led med 5:
+
+$$ \\dfrac{x}{5} \\cdot 5 = 4 \\cdot 5 $$
+
+$$ x = 20 $$
+
+**Svar:** $x = 20$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3x + 7 = 1$.`,
+            answer: { value: -2, unit: '' },
+            solution: `Först subtraherar vi 7 i båda led:
+
+$$ 3x + 7 - 7 = 1 - 7 $$
+
+$$ 3x = -6 $$
+
+Sedan dividerar vi båda led med 3:
+
+$$ \\dfrac{3x}{3} = \\dfrac{-6}{3} $$
+
+$$ x = -2 $$
+
+**Svar:** $x = -2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Emil löser ekvationen $2x + 6 = 20$ och skriver: $2x = 26$, $x = 13$. Vad har han gjort fel?`,
+            choices: [
+                `Inget, det är rätt.`,
+                `Han har dividerat fel.`,
+                `Han har adderat 6 i högerledet i stället för att subtrahera.`,
+                `Han borde ha multiplicerat med 2.`,
+            ],
+            correct: 2,
+            solution: `För att bli av med $+6$ ska man subtrahera 6 i båda led: $2x = 20 - 6 = 14$, alltså $x = 7$. Kontroll: $2 \\cdot 7 + 6 = 20$.
+
+**Svar:** Han har adderat 6 i högerledet i stället för att subtrahera.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $1{,}5x = 9$.`,
+            answer: { value: 6, unit: '' },
+            solution: `Vi dividerar båda led med 1,5:
+
+$$ \\dfrac{1{,}5x}{1{,}5} = \\dfrac{9}{1{,}5} $$
+
+$$ x = 6 $$
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $7 - 2x = 1$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Först subtraherar vi 7 i båda led:
+
+$$ 7 - 2x - 7 = 1 - 7 $$
+
+$$ -2x = -6 $$
+
+Sedan dividerar vi båda led med $-2$:
+
+$$ \\dfrac{-2x}{-2} = \\dfrac{-6}{-2} $$
+
+$$ x = 3 $$
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2{,}4x + 1{,}6 = 8{,}8$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Först subtraherar vi 1,6 i båda led:
+
+$$ 2{,}4x + 1{,}6 - 1{,}6 = 8{,}8 - 1{,}6 $$
+
+$$ 2{,}4x = 7{,}2 $$
+
+Sedan dividerar vi båda led med 2,4:
+
+$$ \\dfrac{2{,}4x}{2{,}4} = \\dfrac{7{,}2}{2{,}4} $$
+
+$$ x = 3 $$
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $\\dfrac{x}{3} - 4 = 2$.`,
+            answer: { value: 18, unit: '' },
+            solution: `Först adderar vi 4 i båda led:
+
+$$ \\dfrac{x}{3} - 4 + 4 = 2 + 4 $$
+
+$$ \\dfrac{x}{3} = 6 $$
+
+Sedan multiplicerar vi båda led med 3:
+
+$$ \\dfrac{x}{3} \\cdot 3 = 6 \\cdot 3 $$
+
+$$ x = 18 $$
+
+**Svar:** $x = 18$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken av ekvationerna har lösningen $x = 4$?`,
+            choices: [
+                `$2x + 3 = 10$`,
+                `$3x - 5 = 7$`,
+                `$\\dfrac{x}{2} + 1 = 4$`,
+                `$5x = 25$`,
+            ],
+            correct: 1,
+            solution: `Vi sätter in $x = 4$ i varje ekvation. Bara den andra stämmer: $3 \\cdot 4 - 5 = 12 - 5 = 7$.
+
+De andra ger $2 \\cdot 4 + 3 = 11$, $\\dfrac{4}{2} + 1 = 3$ och $5 \\cdot 4 = 20$.
+
+**Svar:** $3x - 5 = 7$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $-3x = 21$.`,
+            answer: { value: -7, unit: '' },
+            solution: `Vi dividerar båda led med $-3$:
+
+$$ \\dfrac{-3x}{-3} = \\dfrac{21}{-3} $$
+
+$$ x = -7 $$
+
+**Svar:** $x = -7$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $6 = 2x - 8$.`,
+            answer: { value: 7, unit: '' },
+            solution: `Här står $x$ i högerledet. Först adderar vi 8 i båda led:
+
+$$ 6 + 8 = 2x - 8 + 8 $$
+
+$$ 14 = 2x $$
+
+Sedan dividerar vi båda led med 2:
+
+$$ \\dfrac{14}{2} = \\dfrac{2x}{2} $$
+
+$$ 7 = x $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken ekvation får man om man subtraherar 5 i båda led i ekvationen $3x + 5 = 20$?`,
+            choices: [
+                `$3x = 25$`,
+                `$3x + 5 = 15$`,
+                `$x = 15$`,
+                `$3x = 15$`,
+            ],
+            correct: 3,
+            solution: `Vänsterledet blir $3x + 5 - 5 = 3x$ och högerledet $20 - 5 = 15$.
+
+**Svar:** $3x = 15$`,
+        },
+    ],
     'ma1a-4.1': [
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {

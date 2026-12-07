@@ -26599,6 +26599,270 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-3.1': [
+  {
+    question: 'Vad är värdet av $20 + 4 \\cdot 5$?',
+    choices: [
+      '120',
+      '29',
+      '40',
+      '45',
+    ],
+    correct: 2,
+    why: [
+      'Additionen har räknats först. Multiplikationen ska räknas före additionen.',
+      'Det blir 4 · 5 = 20, inte 9.',
+      'Först 4 · 5 = 20, sedan 20 + 20 = 40.',
+      'Kontrollera multiplikationen: 4 · 5 = 20.',
+    ],
+  },
+  {
+    question: 'I formeln $K = 200 + 15t$ är $t = 4$. Vad är $K$?',
+    choices: [
+      '1 554',
+      '260',
+      '219',
+      '860',
+    ],
+    correct: 1,
+    why: [
+      '15t betyder 15 · t, inte siffrorna 15 och 4 bredvid varandra.',
+      '15 · 4 = 60 och 200 + 60 = 260.',
+      '15t är 15 gånger t, inte 15 plus t.',
+      'Bara 15 ska multipliceras med 4, inte 200.',
+    ],
+  },
+  {
+    question: 'Formeln är $T = 10 - 3 \\cdot x$. Vad är $T$ när $x = 5$?',
+    choices: [
+      '35',
+      '−5',
+      '5',
+      '−15',
+    ],
+    correct: 1,
+    why: [
+      'Subtraktionen har räknats först.',
+      '3 · 5 = 15 och 10 − 15 = −5.',
+      '10 − 15 är negativt.',
+      'Det ska vara 10 − 15, inte −15.',
+    ],
+  },
+  {
+    question: 'Vad betyder variablerna i en formel?',
+    choices: [
+      'Ingenting, bokstäverna är bara namn.',
+      'Det står i förklaringen intill formeln.',
+      'Alltid samma sak, K är alltid kronor.',
+      'De är alltid lika med 1.',
+    ],
+    correct: 1,
+    why: [
+      'Utan att veta vad bokstäverna betyder kan man inte använda formeln.',
+      'Förklaringen talar om vad varje bokstav står för och i vilken enhet.',
+      'Samma bokstav kan betyda olika saker i olika formler.',
+      'Variablerna kan ha olika värden.',
+    ],
+  },
+],
+'ma1a-3.2': [
+  {
+    question: 'Vilket uttryck beskriver priset för $x$ glassar som kostar 25 kr styck?',
+    choices: [
+      '$25 + x$',
+      '$25x$',
+      '$\\dfrac{25}{x}$',
+      '$x - 25$',
+    ],
+    correct: 1,
+    why: [
+      'Det är priset om man betalar 25 kr plus antalet glassar.',
+      'Varje glass kostar 25 kr, så $x$ glassar kostar $25x$ kr.',
+      'Det är 25 kr delat på $x$, inte $x$ glassar à 25 kr.',
+      'Det är $x$ minskat med 25.',
+    ],
+  },
+  {
+    question: 'Förenkla $3x + 4 + 5x$.',
+    choices: [
+      '$12x$',
+      '$8x + 4$',
+      '$12$',
+      '$8x^2 + 4$',
+    ],
+    correct: 1,
+    why: [
+      '4 är ett tal och kan inte slås ihop med $x$-termerna.',
+      '$3x + 5x = 8x$, och 4 står kvar.',
+      'Variabeln försvinner inte.',
+      '$x$-termer adderas, de multipliceras inte.',
+    ],
+  },
+  {
+    question: 'Vad är värdet av $5x - 2$ när $x = 3$?',
+    choices: [
+      '51',
+      '13',
+      '9',
+      '17',
+    ],
+    correct: 1,
+    why: [
+      '$5x$ betyder $5 \\cdot x$, inte siffrorna 5 och 3 bredvid varandra.',
+      '$5 \\cdot 3 - 2 = 15 - 2 = 13$.',
+      'Kontrollera: $5 \\cdot 3 = 15$.',
+      'Det ska vara minus 2, inte plus 2.',
+    ],
+  },
+  {
+    question: 'Vilka termer är likadana?',
+    choices: [
+      '$4x$ och $4$',
+      '$3x$ och $3y$',
+      '$2x$ och $7x$',
+      '$x$ och $x^2$',
+    ],
+    correct: 2,
+    why: [
+      'Den ena har variabeln $x$, den andra ingen variabel.',
+      'Variablerna är olika.',
+      'Båda innehåller $x$ och kan slås ihop till $9x$.',
+      '$x$ och $x^2$ är olika termer.',
+    ],
+  },
+],
+'ma1a-3.3': [
+  {
+    question: 'Multiplicera in: $5(x + 3)$',
+    choices: [
+      '$5x + 3$',
+      '$5x + 15$',
+      '$x + 15$',
+      '$5x + 8$',
+    ],
+    correct: 1,
+    why: [
+      'Även 3 ska multipliceras med 5.',
+      '5 gånger båda termerna: $5x + 15$.',
+      'Även $x$ ska multipliceras med 5.',
+      'Det är multiplikation, inte addition.',
+    ],
+  },
+  {
+    question: 'Ta bort parentesen: $-(x - 6)$',
+    choices: [
+      '$-x - 6$',
+      '$x - 6$',
+      '$-x + 6$',
+      '$x + 6$',
+    ],
+    correct: 2,
+    why: [
+      'Båda termerna ska byta tecken, även $-6$.',
+      'Minustecknet framför ska byta tecken på termerna.',
+      'Båda termerna byter tecken.',
+      '$x$ ska också byta tecken.',
+    ],
+  },
+  {
+    question: 'Faktorisera $4x + 20$ så långt det går.',
+    choices: [
+      '$4(x + 20)$',
+      '$2(2x + 10)$',
+      '$4(x + 5)$',
+      '$x(4 + 20)$',
+    ],
+    correct: 2,
+    why: [
+      '20 ska också delas med 4.',
+      'Det går att bryta ut mer: 4 i stället för 2.',
+      '$4 \\cdot x = 4x$ och $4 \\cdot 5 = 20$.',
+      '20 innehåller inget $x$.',
+    ],
+  },
+  {
+    question: 'Hur kontrollerar man en faktorisering?',
+    choices: [
+      'Genom att multiplicera in igen.',
+      'Genom att addera termerna.',
+      'Det går inte att kontrollera.',
+      'Genom att sätta in $x = 0$.',
+    ],
+    correct: 0,
+    why: [
+      'Multiplicerar man in ska man få tillbaka uttrycket man började med.',
+      'Det ger inte tillbaka uttrycket.',
+      'Det går, genom att multiplicera in.',
+      '$x = 0$ visar bara att talen stämmer, inte $x$-termen.',
+    ],
+  },
+],
+'ma1a-3.4': [
+  {
+    question: 'Lös ekvationen $x + 5 = 12$.',
+    choices: [
+      '$x = 17$',
+      '$x = 7$',
+      '$x = 60$',
+      '$x = 2{,}4$',
+    ],
+    correct: 1,
+    why: [
+      'Man ska subtrahera 5, inte addera.',
+      '$x = 12 - 5 = 7$.',
+      'Det står plus, inte gånger.',
+      'Det står plus, inte gånger.',
+    ],
+  },
+  {
+    question: 'Lös ekvationen $6x = 42$.',
+    choices: [
+      '$x = 36$',
+      '$x = 48$',
+      '$x = 252$',
+      '$x = 7$',
+    ],
+    correct: 3,
+    why: [
+      '6 multipliceras med $x$, så man ska dividera.',
+      'Man ska dividera, inte addera.',
+      'Man ska dividera med 6, inte multiplicera.',
+      '$\\dfrac{42}{6} = 7$.',
+    ],
+  },
+  {
+    question: 'Vad gör man först när man löser $3x - 4 = 11$?',
+    choices: [
+      'Dividerar båda led med 3.',
+      'Adderar 4 i båda led.',
+      'Subtraherar 4 i båda led.',
+      'Multiplicerar båda led med 3.',
+    ],
+    correct: 1,
+    why: [
+      'Det går, men då blir det bråk. Ta hellre bort termen först.',
+      '$-4$ tas bort genom att addera 4: $3x = 15$.',
+      'Det ger $3x - 8 = 7$, och då står $x$ inte ensamt.',
+      'Det tar inte bort något runt $x$.',
+    ],
+  },
+  {
+    question: 'Är $x = 3$ en lösning till $2x + 4 = 10$?',
+    choices: [
+      'Ja, eftersom $2 \\cdot 3 + 4 = 10$.',
+      'Nej, lösningen är $x = 7$.',
+      'Nej, lösningen är $x = 5$.',
+      'Det går inte att avgöra.',
+    ],
+    correct: 0,
+    why: [
+      'Vänsterledet blir 10, lika med högerledet.',
+      'Kontrollera: $2 \\cdot 7 + 4 = 18$.',
+      'Kontrollera: $2 \\cdot 5 + 4 = 14$.',
+      'Sätt in talet och se om leden blir lika.',
+    ],
+  },
+],
 'ma1a-4.1': [
   {
     question: 'Hur skrivs 7 % i decimalform?',

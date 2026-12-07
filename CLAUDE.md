@@ -768,6 +768,19 @@ Så här bygger du scenen:
    ritade scenen en kulle från (−1, 0) med toppen i (0,5; 4), medan
    uppgiftens graf är y = 4 − x² med tom ring i (−1, 3)). Se REGEL
    "SAMMA GRAF SOM I UPPGIFTEN" i filhuvudet.
+3v. **Fysik: varje deluppgift börjar med sin bokstav och sin formel.**
+   Gäller fysikuppgifter. Har uppgiften deluppgifter skrivs "a)" ensam på en rad innan lösningen
+   börjar, och "b)" likadant innan b). Sedan kommer formeln, sedan
+   klammern, sedan insättningen. Formeln skrivs ut igen i varje
+   deluppgift, även när den redan användes i a), så att eleven ser
+   formeln i samma vy som värdena i klammern. En storhet som inte står
+   direkt i uppgiften räknas ut i klammern med enheterna utskrivna
+   (`n = 20 varv/cm · 25 cm = 500`), aldrig i en egen uträkning före
+   formeln. En skiss som bara upprepar de givna värdena (en spole ritad
+   som ringar med *n*, *l* och *I* utskrivna) ritas inte: värdena står
+   redan i klammern (användarkrav 2026-12-07, referens
+   `layoutSpolVarvtathet`, `fy2-3.3` exempel 2). Se REGEL "DELUPPGIFTEN
+   BÖRJAR MED SIN BOKSTAV OCH SIN FORMEL" i filhuvudet.
 3u. **Integralgränserna står bredvid tecknet, aldrig på det.** Den övre
    gränsen står till höger om integraltecknets övre krok och den undre
    till höger om den nedre kroken (användarkrav 2026-11-17: "1" och "4"

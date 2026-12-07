@@ -2,8 +2,8 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ållebergsgymnasiets AI-guide</title>
 <link rel="icon" href="img/ag-emblem.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -374,7 +374,7 @@ footer a { color: var(--ink-2); }
 
 <footer><div class="wrap" id="foot"></div></footer>
 
-<script src="lathundar.js?v=2026-10-01i"></script>
+<script src="lathundar.js?v=2026-12-07a"></script>
 <script>
 (function () {
   const app = document.getElementById('app');
@@ -720,17 +720,6 @@ footer a { color: var(--ink-2); }
       ['AI fattar inga beslut', 'AI får aldrig ensam ligga till grund för ett beslut – och sätter aldrig betyg. Bedömningen är alltid din.'],
       ['Osäker? Avstå och fråga', 'Fråga chefen eller IT-support. Blir det fel: rapportera till IT-support eller via kommunens e-tjänst.']
     ];
-    const tjanster = [
-      ['Google Gemini för skolan', 'Ja', 'Ja', 'Nej', true],
-      ['ChatGPT – business', 'Ja', 'Ja', 'Nej'],
-      ['Copilot – M365', 'Ja', 'Ja', 'Nej'],
-      ['ChatGPT – gratis', 'Ja', 'Nej', 'Nej'],
-      ['Copilot – gratis', 'Ja', 'Nej', 'Nej'],
-      ['Google Gemini – gratis', 'Ja', 'Nej', 'Nej'],
-      ['Claude (Anthropic)', 'Ja', 'Nej', 'Nej'],
-      ['Perplexity AI', 'Ja', 'Nej', 'Nej']
-    ];
-    const cell = v => `<td class="${v === 'Ja' ? 'ja' : 'nej'}">${v === 'Ja' ? '✓ Ja' : '✕ Nej'}</td>`;
     app.innerHTML = `
       <header class="page-head" style="--c:#3D7A1E">
         <div class="wrap">
@@ -745,14 +734,6 @@ footer a { color: var(--ink-2); }
       <div class="wrap">
         <section class="group" style="--c:#3D7A1E"><h2>Sex saker som alltid gäller</h2>
           <div class="rules">${regler.map((r, i) => `<div class="rule"><span class="n">0${i + 1}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div>
-        </section>
-
-        <section class="group" style="--c:#3D7A1E"><h2>Vad du får mata in – och var</h2>
-          <div class="tbl-wrap"><table>
-            <thead><tr><th>AI-tjänst</th><th>Öppen</th><th>Intern</th><th>Konfidentiell</th></tr></thead>
-            <tbody>${tjanster.map(t => `<tr class="${t[4] ? 'vi' : ''}"><td>${esc(t[0])}${t[4] ? ' – den vi använder' : ''}</td>${cell(t[1])}${cell(t[2])}${cell(t[3])}</tr>`).join('')}</tbody>
-          </table></div>
-          <p class="hint" style="margin-top:12px">Listan är levande. Kolla alltid den aktuella <a href="https://m11-falnet-sms.falnet.falkoping.se/service-och-stod-i-arbetet/ai-i-arbetet/forteckning-over-ai-tjanster">förteckningen på Falnet</a>. Saknas en tjänst får den inte användas – kontakta IT-support.</p>
         </section>
 
         <section class="group" style="--c:#3D7A1E"><h2>Vad betyder informationsklasserna?</h2>

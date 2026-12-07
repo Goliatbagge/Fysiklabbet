@@ -267,6 +267,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   grunt vatten (vattnets cirkelrörelse når botten), brytningslagen, vågorna
   vid stranden och tsunamin. Kan nämnas som en kort rad under "Nytt på
   Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
+- **Genomgång på film: 3.2 Magnetfält kring lång rak ledare** (pushat 2026-12-07).
+  Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (6KJ0W9FP9xg):
+  `https://fysiklabbet.se/katalog.html?id=fy2-3.2&block=genomgang-film`
+  Ørsteds försök, högerhandsregeln, prick och kryss för ström in i och ut
+  ur papperet, flödestätheten B med storleksordningar och B = k · I/d.
+  Kan nämnas som en kort rad under "Nytt på Fysiklabbet" i nästa brev.
+  Bocka av här när brevet är skrivet.
 - **Genomgång på film: 3.3 Magnetfält i spole** (pushat 2026-12-07).
   Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i avsnittet
   och på YouTube i spellistan Fysik nivå 2 (nEBnFQDn2As):

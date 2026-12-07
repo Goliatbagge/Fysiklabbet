@@ -32662,11 +32662,271 @@
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Femtonewton är en försvinnande']],
-      [['liten kraft — men elektronen är']],
+      [['liten kraft, men elektronen är']],
       [['också försvinnande lätt.']],
       [['Rimligt!']]
     ]));
     T.underline(T.str('Svar: 31 fN åt vänster', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: protonens bana (fy2-3.4 Ex 2) ---------------
+   * Fältet UT ur papperet ritas som prickar. Radien ur r = m·v/(q·B),
+   * sedan riktningen med högerhandsregeln; kraften och den nedåtböjda
+   * banan ritas in i figuren först när riktningen är bestämd. */
+  function layoutProtonbana(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+    var px = 160, py = 170, R = 92;
+
+    function narBana(x, y) {                 /* prickar som skulle ligga
+                                                på banan eller kraftpilen */
+      var d = Math.hypot(x - px, y - (py + R)) - R;
+      if (x > px && Math.abs(d) < 13) return true;
+      if (Math.abs(x - px) < 16 && y > py - 10 && y < py + 80) return true;
+      if (x > px && x < 260 && Math.abs(y - py) < 16) return true;
+      if (x < px && x > px - 34 && y > py + 50) return true;   /* F-etiketten */
+      return false;
+    }
+
+    /* uppgiftens figur är given: den står färdig från början (REGEL
+     * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
+    forritad(T, function () {
+      for (var i = 0; i < 7; i++) {
+        for (var j = 0; j < 4; j++) {
+          var x = 120 + 284 * (i + 0.5) / 7, y = 82 + 176 * (j + 0.5) / 4;
+          if (!narBana(x, y)) T.dot(x, y);
+        }
+      }
+      T.pause(150);
+      T.circle(px, py, 13);
+      T.line([px - 6, py], [px + 6, py]);        /* plustecknet */
+      T.line([px, py - 6], [px, py + 6]);
+      T.pause(150);
+      T.arrow([px + 16, py], [px + 88, py]);
+    });
+
+    T.tanke(T.figurBubble(290, [
+      [['Skriver in farten och']],
+      [['flödestätheten. Prickarna']],
+      [['betyder fält ut ur papperet.']]
+    ], 300));
+    T.lbl('v=3,0·10^6 m/s', px + 98, py + 6, BLUE);
+    T.pause(150);
+    T.lbl('B=0,25 T', 120, 62, BLUE);
+    T.stepEnd();
+
+    /* ---- a) radien ---- */
+    var y = 396;
+    T.tanke(T.bubble(120, T.bubbleTop(300), bw, [
+      [['Kraften är vinkelrät mot']],
+      [['hastigheten, så protonen går i']],
+      [['en cirkelbana.']]
+    ]));
+    T.str('a) Radien i cirkelbanan', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    T.fracH('m·v', 'q·B', T.str('r=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.9 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Protonens massa och']],
+      [['elementarladdningen står i']],
+      [['tabellen.']]
+    ]));
+    var klam = valueBracket(acts, [
+      'm≈1,673·10^−^2^7 kg',
+      'v=3,0·10^6 m/s',
+      'q≈1,602·10^−^1^9 C',
+      'B=0,25 T'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.2 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    T.fracH('1,673·10^−^2^7·3,0·10^6', '1,602·10^−^1^9·0,25',
+            T.str('r=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.str('=0,1253 m', padL, y);
+    T.stepEnd();
+
+    T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
+      [['Först nu avrundar jag. Farten']],
+      [['och fältet har två']],
+      [['värdesiffror, så svaret får två.']]
+    ]));
+    y += adv + 0.9 * F;
+    T.str('≈0,13 m=13 cm', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['En cirkel stor som en tallrik.']],
+      [['Rimligt för en snabb proton i']],
+      [['ett ganska starkt fält.']]
+    ]));
+    T.underline(T.str('Svar: 13 cm', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) riktningen ---- */
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Protonen är POSITIV, så']],
+      [['strömriktningen är densamma']],
+      [['som rörelsen: åt höger.']]
+    ]));
+    T.str('b) Högerhandsregeln', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('tummen: strömmen åt höger', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 1.35 * F;
+    T.str('pekfingret: fältet ut ur papperet', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 1.35 * F;
+    T.str('långfingret: kraften nedåt', padL, y, null, 0.62);
+    T.stepEnd();
+
+    T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
+      [['Kraften pekar mot cirkelns']],
+      [['medelpunkt. Jag ritar in den och']],
+      [['banan som böjs nedåt.']]
+    ]));
+    T.arrow([px, py + 16], [px, py + 74], BLUE);
+    T.lbl('F', px - 26, py + 70, BLUE);
+    T.pause(200);
+    (function () {
+      var pts = [];
+      for (var t = 0; t <= 72; t += 3) {
+        var a = t * Math.PI / 180;
+        pts.push([px + R * Math.sin(a), py + R - R * Math.cos(a)]);
+      }
+      T.dashPts(pts, BLUE);
+    })();
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.underline(T.str('Svar: Nedåt (medurs)', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: elektronen accelereras först (fy2-3.4 Ex 3) --
+   * Ingen figur. a) farten ur q·U = m·v²/2, omskriven med ⟺ (ingen
+   * ekvationsoperation, så inget val av redovisningsläge). b) radien. */
+  function layoutElektronbana(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+
+    var y = 210;
+    T.tanke(T.bubble(40, 30, bw, [
+      [['Spänningen ger elektronen fart.']],
+      [['Den elektriska energin blir']],
+      [['rörelseenergi.']]
+    ]));
+    T.str('a) Energin blir rörelseenergi', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    var xv = T.fracH('m·v^2', '2', T.str('q·U=', padL, y), y);
+    xv = T.str('⟺v=', xv + 0.12 * F, y);
+    rotFrac(T, F, '2·q·U', 'm', xv, y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.4), bw, [
+      [['Elementarladdningen och']],
+      [['elektronens massa står i']],
+      [['tabellen. Kilovolt görs om']],
+      [['till volt.']]
+    ]));
+    var klam = valueBracket(acts, [
+      'q≈1,602·10^−^1^9 C',
+      'U=0,50 kV=500 V',
+      'm≈9,109·10^−^3^1 kg'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    rotFrac(T, F, '2·1,602·10^−^1^9·500', '9,109·10^−^3^1',
+            T.str('v=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.8 * F;
+    T.str('=1,326·10^7 m/s', padL, y);
+    T.stepEnd();
+
+    T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
+      [['Avrundar till två värdesiffror,']],
+      [['men räknar vidare med det']],
+      [['oavrundade värdet.']]
+    ]));
+    y += adv + 0.9 * F;
+    T.str('≈1,3·10^7 m/s', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Fyra procent av ljusets fart.']],
+      [['Snabbt, men elektronen är']],
+      [['väldigt lätt. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 1,3·10^7 m/s', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) radien ---- */
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Den magnetiska kraften är']],
+      [['centripetalkraften i banan.']]
+    ]));
+    T.str('b) Radien i cirkelbanan', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    T.fracH('m·v', 'q·B', T.str('r=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Millitesla görs om till tesla.']]
+    ]));
+    T.str('B=1,5 mT=1,5·10^−^3 T', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.0 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Farten från a) sätts in']],
+      [['oavrundad.']]
+    ]));
+    T.fracH('9,109·10^−^3^1·1,326·10^7', '1,602·10^−^1^9·1,5·10^−^3',
+            T.str('r=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.str('=0,0503 m≈5,0 cm', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['En cirkel stor som en']],
+      [['tändsticksask. Den syns tydligt']],
+      [['i ett elektronrör. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 5,0 cm', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -69501,6 +69761,8 @@
                    orstedvinkel: layoutOrstedvinkel,
                    spolfalt: layoutSpolfalt,
                    kraftelektron: layoutKraftelektron,
+                   protonbana: layoutProtonbana,
+                   elektronbana: layoutElektronbana,
                    hogerhand: layoutHogerhand,
                    flodestathet: layoutFlodestathet,
                    tvaledare: layoutTvaledare,

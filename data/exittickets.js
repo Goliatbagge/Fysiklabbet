@@ -7359,19 +7359,19 @@ window.EXITTICKETS = {
 
 'fy2-3.4': [
   {
-    question: 'Varför måste, enligt resonemanget i avsnittet, ett magnetfält påverka en rörlig laddning med en kraft?',
+    question: 'Ørsted visade att en ström påverkar en kompassnål. Varför måste då, enligt avsnittet, en magnet påverka laddningar som rör sig?',
     choices: [
       'Eftersom alla magnetfält innehåller elektrisk laddning',
       'Enligt Newtons första lag om tröghet',
-      'Enligt Newtons tredje lag: om en rörlig laddning (ström) påverkar en magnet med en kraft, måste magneten också påverka den rörliga laddningen med en lika stor, motriktad kraft',
+      'Enligt Newtons tredje lag: påverkar strömmen magneten med en kraft, så påverkar magneten strömmen med en lika stor och motriktad kraft',
       'Eftersom laddningar alltid rör sig i cirklar i magnetfält',
     ],
     correct: 2,
     why: [
-      'Magnetfält består inte av elektrisk laddning — de uppstår kring magneter och strömförande ledare, men själva fältet är inte laddat.',
-      'Newtons första lag handlar om att kroppar fortsätter i rörelse eller vila om ingen kraft verkar — den förklarar inte varför fält och laddningar påverkar varandra ömsesidigt.',
-      'Eftersom strömförande ledare (rörliga laddningar) påverkar magneter med en kraft, måste enligt Newtons tredje lag magneten också påverka de rörliga laddningarna med en lika stor, motriktad kraft.',
-      'Att laddningar kan röra sig i cirkelbanor i ett magnetfält är en konsekvens av den magnetiska kraften, inte anledningen till att kraften finns.',
+      'Magnetfält består inte av elektrisk laddning. De uppstår kring magneter och strömförande ledare, men fältet i sig är inte laddat.',
+      'Newtons första lag säger att en kropp fortsätter i vila eller likformig rörelse om ingen kraft verkar. Den säger inget om att två kroppar påverkar varandra.',
+      'Kraft och motkraft verkar alltid mellan två kroppar. Strömmen (laddningarna som rör sig) påverkar magneten, alltså påverkar magneten laddningarna som rör sig.',
+      'Att laddningar kan gå i cirkelbanor i ett magnetfält är en följd av den magnetiska kraften, inte skälet till att kraften finns.',
     ],
   },
   {
@@ -7452,6 +7452,54 @@ window.EXITTICKETS = {
       'Elementarladdningen, laddningen hos en enskild elektron eller proton, är $q \\approx 1{,}602 \\cdot 10^{-19}$ C.',
       'Detta värde ($9{,}109 \\cdot 10^{-31}$) är elektronens massa i kilogram, inte dess laddning i coulomb.',
       'Detta värde ($6{,}626 \\cdot 10^{-34}$) är Plancks konstant, en helt annan storhet från kvantfysiken.',
+    ],
+  },
+  {
+    question: 'En proton rör sig i ett homogent magnetfält. Hastigheten bildar vinkeln $\\alpha$ med fältlinjerna. För vilken vinkel blir den magnetiska kraften noll?',
+    choices: [
+      '$\\alpha = 90^\\circ$',
+      '$\\alpha = 0^\\circ$',
+      '$\\alpha = 45^\\circ$',
+      'Kraften blir aldrig noll så länge protonen rör sig',
+    ],
+    correct: 1,
+    why: [
+      'Vid $90^\\circ$ är $\\sin \\alpha = 1$ och kraften är som störst, $F = q \\cdot v \\cdot B$.',
+      'Vid $0^\\circ$ rör sig protonen längs fältlinjerna. Då är $\\sin \\alpha = 0$ och $F = q \\cdot v \\cdot B \\cdot \\sin \\alpha = 0$.',
+      'Vid $45^\\circ$ är $\\sin \\alpha \\approx 0{,}71$, så kraften är mindre än största möjliga men inte noll.',
+      'En laddning som rör sig längs fältlinjerna påverkas inte. Det är bara den del av rörelsen som är vinkelrät mot fältet som ger kraft.',
+    ],
+  },
+  {
+    question: 'En elektron går i en cirkelbana vinkelrätt mot ett homogent magnetfält. Vad händer med elektronens fart under ett varv?',
+    choices: [
+      'Farten ökar, eftersom den magnetiska kraften hela tiden drar i elektronen',
+      'Farten minskar, eftersom kraften bromsar elektronen',
+      'Farten ökar på ena halvan av varvet och minskar på den andra',
+      'Farten är konstant, eftersom kraften alltid är vinkelrät mot hastigheten',
+    ],
+    correct: 3,
+    why: [
+      'Kraften drar aldrig elektronen framåt längs banan. Den står vinkelrät mot hastigheten och böjer bara av rörelsen.',
+      'Kraften har ingen komposant bakåt längs banan, så den kan inte bromsa elektronen.',
+      'Kraften pekar hela varvet mot cirkelns medelpunkt, vinkelrätt mot hastigheten. Den ändrar riktningen men aldrig farten.',
+      'En kraft som är vinkelrät mot hastigheten uträttar inget arbete. Rörelseenergin och farten är därför konstanta, bara riktningen ändras.',
+    ],
+  },
+  {
+    question: 'En proton går i en cirkelbana i ett magnetfält. Farten fördubblas, men fältet är detsamma. Hur ändras banans radie?',
+    choices: [
+      'Radien fördubblas',
+      'Radien halveras',
+      'Radien blir fyra gånger så stor',
+      'Radien ändras inte',
+    ],
+    correct: 0,
+    why: [
+      'Ur $r = \\dfrac{m \\cdot v}{q \\cdot B}$ är radien proportionell mot farten. Dubbla farten ger dubbla radien.',
+      'Radien halveras om fältet fördubblas, inte farten. En snabbare partikel är svårare att böja av.',
+      'Farten står i kvadrat i centripetalkraften, men en gång till i den magnetiska kraften. En faktor *v* förkortas bort, så radien blir bara dubbelt så stor.',
+      'Det är periodtiden $T = \\dfrac{2\\pi \\cdot m}{q \\cdot B}$ som inte beror på farten. Radien gör det.',
     ],
   },
 ],

@@ -259,6 +259,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   ljudbangen bakom ett överljudsplan. Kan nämnas som en kort rad under
   "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
 
+- **Genomgång på film: 2.13 Vattenvågor och brytningslagen** (pushat 2026-12-07).
+  Genomgångsfilm i kapitel 2 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (L7Xcu4fiIj0):
+  `https://fysiklabbet.se/katalog.html?id=fy2-2.13&block=genomgang-film`
+  Plana och cirkulära vågor, reflexionslagen, varför vågen saktar in på
+  grunt vatten (vattnets cirkelrörelse når botten), brytningslagen, vågorna
+  vid stranden och tsunamin. Kan nämnas som en kort rad under "Nytt på
+  Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
 - **Genomgång på film: 3.3 Magnetfält i spole** (pushat 2026-12-07).
   Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i avsnittet
   och på YouTube i spellistan Fysik nivå 2 (nEBnFQDn2As):

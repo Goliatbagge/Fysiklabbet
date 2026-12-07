@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Ållebergsgymnasiets AI-guide</title>
+<link rel="icon" href="img/ag-emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF8F4;
+  --bg-2: #F3EFE7;
+  --surface: #FFFFFF;
+  --ink: #17150F;
+  --ink-2: #4A4740;
+  --ink-3: #7A766D;
+  --line: #E6E0D5;
+  --accent: #3D7A1E;
+  --accent-soft: #E9F2DF;
+  --blue: #1F5F99;
+  --dark: #17150F;
+  --on-dark: #FAF8F4;
+  --mark-bg: #FCE58A;
+  --mark-ink: #4A3A00;
+  --warn: #B4382B;
+  --warn-soft: #FBEDEA;
+  --tip-soft: #EAF3E3;
+  --tile: #FFFFFF;
+  --shadow-s: 0 1px 2px rgba(40,30,10,.06);
+  --shadow: 0 1px 2px rgba(40,30,10,.05), 0 8px 24px rgba(40,30,10,.07);
+  --shadow-l: 0 2px 6px rgba(40,30,10,.06), 0 18px 40px rgba(40,30,10,.12);
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15140F; --bg-2: #1D1C17; --surface: #22211B; --ink: #F1EEE7; --ink-2: #CAC6BC; --ink-3: #9A968C;
+    --line: #36342C; --accent: #8CC269; --accent-soft: #24301C; --blue: #7FB3E6; --dark: #F1EEE7; --on-dark: #15140F;
+    --mark-bg: #5C4C10; --mark-ink: #FCE58A; --warn: #F08A7C; --warn-soft: #34201C; --tip-soft: #1F2A19; --tile: #FFFFFF;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3); --shadow-l: 0 2px 6px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15140F; --bg-2: #1D1C17; --surface: #22211B; --ink: #F1EEE7; --ink-2: #CAC6BC; --ink-3: #9A968C;
+  --line: #36342C; --accent: #8CC269; --accent-soft: #24301C; --blue: #7FB3E6; --dark: #F1EEE7; --on-dark: #15140F;
+  --mark-bg: #5C4C10; --mark-ink: #FCE58A; --warn: #F08A7C; --warn-soft: #34201C; --tip-soft: #1F2A19; --tile: #FFFFFF;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3); --shadow-l: 0 2px 6px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.4);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); }
+img { max-width: 100%; display: block; }
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+main:focus { outline: none; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Topp ---------- */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 18px; min-height: 66px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+.brand-logo { height: 42px; width: auto; }
+.brand-logo.vit { display: none; }
+.brand-sep { width: 1.5px; height: 30px; background: var(--line); border-radius: 2px; }
+.brand-txt { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-logo.mork { display: none; } :root:not([data-theme="light"]) .brand-logo.vit { display: block; } }
+:root[data-theme="dark"] .brand-logo.mork { display: none; } :root[data-theme="dark"] .brand-logo.vit { display: block; }
+.top nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.top nav a { color: var(--ink-2); text-decoration: none; padding: 7px 13px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+.nav-kort { display: none; }
+.top nav a:hover, .top nav a[aria-current="page"] { background: var(--bg-2); color: var(--ink); }
+
+main { padding-bottom: 72px; }
+
+/* ---------- Typografi ---------- */
+.kicker { display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: .14em; font-size: 12.5px; font-weight: 700; color: var(--accent); margin: 0 0 12px; }
+.kicker::before { content: ""; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
+h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.04; margin: 0 0 18px; }
+h1 em, h2 em { font-style: normal; color: var(--accent); }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; margin: 0 0 10px; }
+h3 { font-size: 22px; line-height: 1.2; margin: 0 0 6px; }
+.lead { font-size: 19px; color: var(--ink-2); margin: 0 0 26px; max-width: 34em; }
+.section { padding: 64px 0 0; }
+.section-head { margin-bottom: 26px; max-width: 40em; }
+.section-head p { color: var(--ink-2); margin: 0; font-size: 17.5px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 15.5px; font-weight: 600; text-decoration: none; cursor: pointer; padding: 12px 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); transition: transform .12s ease, border-color .12s ease; }
+.btn:hover { border-color: var(--ink-3); transform: translateY(-1px); }
+.btn.primary { background: var(--dark); color: var(--on-dark); border-color: var(--dark); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 56px 0 10px; background:
+  radial-gradient(900px 420px at 92% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+  radial-gradient(700px 380px at 0% 100%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 70%); }
+.hero .wrap { display: grid; grid-template-columns: 1.02fr 1fr; gap: 48px; align-items: center; }
+.search { position: relative; max-width: 520px; margin-top: 26px; }
+.search input { width: 100%; font: inherit; padding: 14px 18px 14px 48px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-s); }
+.search input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px var(--accent-soft); }
+.search svg { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; stroke: var(--ink-3); }
+.search-results { margin-top: 18px; }
+.search-results .empty { color: var(--ink-3); }
+
+.hero-frame { position: relative; }
+.hero-photo { border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-l); aspect-ratio: 4 / 3.1; background: var(--bg-2); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.float { position: absolute; display: flex; align-items: center; gap: 10px; background: var(--surface); color: var(--ink); text-decoration: none; padding: 10px 16px 10px 10px; border-radius: 16px; box-shadow: var(--shadow-l); font-weight: 600; font-size: 15.5px; animation: bob 6s ease-in-out infinite; }
+.float .t { width: 40px; height: 40px; border-radius: 11px; background: var(--tile); box-shadow: inset 0 0 0 1px #ECE8F5; display: grid; place-items: center; }
+.float .t img { width: 26px; height: 26px; }
+.float small { display: block; font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
+.float.f1 { top: 22px; left: -26px; }
+.float.f2 { bottom: 62px; right: -22px; animation-delay: -3s; }
+.float.f3 { bottom: 18px; left: -22px; animation-delay: -1.5s; padding: 10px 16px; }
+.float.f3 b { font-family: var(--serif); font-size: 26px; color: var(--accent); margin-right: 2px; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+.hero-visual { max-width: 100%; }
+.credit { font-size: 12px; color: var(--ink-3); margin: 10px 0 0; text-align: right; }
+
+.credit a { color: inherit; }
+
+/* ---------- Verktygskort ---------- */
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.tool { background: var(--surface); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; border: 1px solid var(--line); }
+.tool-banner { position: relative; height: 230px; display: grid; place-items: center; overflow: hidden; }
+.tool-banner.gemini { background:
+  radial-gradient(60% 90% at 20% 20%, #9EC5FF 0%, transparent 60%),
+  radial-gradient(60% 90% at 90% 90%, #0B57D0 0%, transparent 65%),
+  linear-gradient(135deg, #4F8DF5, #2A6BE0 55%, #7CB2FF); }
+.tool-banner.notebook { background:
+  radial-gradient(50% 80% at 85% 15%, #E6DDFF 0%, transparent 60%),
+  radial-gradient(60% 90% at 10% 100%, #D4E6FF 0%, transparent 65%),
+  linear-gradient(135deg, #F4F7FF, #EAF1FF); }
+.tool-banner .tile { width: 150px; height: 150px; border-radius: 38px; background: #fff; display: grid; place-items: center; box-shadow: 0 20px 50px rgba(10,40,120,.28), inset 0 0 0 1px rgba(255,255,255,.6); transform: rotate(-4deg); }
+.tool-banner.notebook .tile { transform: rotate(3deg); box-shadow: 0 20px 50px rgba(60,80,160,.18); }
+.tool-banner .tile img { width: 92px; height: 92px; }
+.tool-banner .tag { position: absolute; left: 22px; bottom: 18px; background: rgba(23,21,15,.86); color: #fff; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+.tool-banner .wordmark { position: absolute; right: 20px; top: 18px; background: rgba(255,255,255,.92); padding: 7px 12px; border-radius: 10px; }
+.tool-banner .wordmark img { height: 20px; width: auto; }
+.tool-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
+.tool-body p { color: var(--ink-2); margin: 0 0 16px; }
+.checks { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 15.5px; }
+.checks li { display: flex; gap: 8px; align-items: baseline; }
+.checks li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+.tool-body .btn-row { margin-top: auto; }
+
+/* ---------- Rollkort ---------- */
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.role { --c: #2E6DB4; display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: var(--surface); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); transition: transform .15s ease, box-shadow .15s ease; }
+.role:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); }
+.role-art { position: relative; height: 128px; background:
+  radial-gradient(circle at 85% 30%, rgba(255,255,255,.28) 0 38px, transparent 39px),
+  radial-gradient(circle at 96% 95%, rgba(255,255,255,.16) 0 70px, transparent 71px),
+  radial-gradient(circle at 8% 110%, rgba(0,0,0,.10) 0 60px, transparent 61px),
+  linear-gradient(135deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); }
+.role-art .ic { position: absolute; left: 22px; bottom: -26px; width: 64px; height: 64px; border-radius: 18px; background: var(--surface); display: grid; place-items: center; box-shadow: var(--shadow); }
+.role-art .ic svg { width: 32px; height: 32px; stroke: var(--c); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.role-art .big { position: absolute; right: 16px; top: 14px; width: 92px; height: 92px; opacity: .25; stroke: #fff; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.role-body { padding: 38px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.role-body p { margin: 0 0 14px; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.pill { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); }
+.role .go { margin-top: auto; font-weight: 600; font-size: 15px; color: var(--c); display: flex; justify-content: space-between; align-items: center; }
+.role .go span:last-child { transition: transform .15s ease; }
+.role:hover .go span:last-child { transform: translateX(4px); }
+
+/* ---------- Så funkar det ---------- */
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: h; }
+.how div { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; position: relative; }
+.how div::before { counter-increment: h; content: counter(h); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--serif); font-weight: 700; font-size: 20px; margin-bottom: 14px; }
+.how p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.how mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; padding: 0 4px; }
+
+/* ---------- Regel-band ---------- */
+.band { display: grid; grid-template-columns: 1fr 1.1fr; background: var(--surface); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.band-photo { position: relative; min-height: 340px; }
+.band-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.band-photo figcaption { position: absolute; left: 10px; bottom: 8px; font-size: 11px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.band-photo figcaption a { color: inherit; }
+.band-body { padding: 38px 40px; }
+.band-list { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 12px; }
+.band-list li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.band-list .n { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.band-list .ok { background: var(--accent-soft); color: var(--accent); }
+.band-list .no { background: var(--warn-soft); color: var(--warn); }
+.band-list b { display: block; }
+.band-list span { color: var(--ink-2); font-size: 15.5px; }
+
+/* ---------- Sidhuvud för roll/verktyg ---------- */
+.page-head { --c: #2E6DB4; position: relative; overflow: hidden; padding: 40px 0 44px; background:
+  radial-gradient(circle at 88% 20%, rgba(255,255,255,.22) 0 70px, transparent 71px),
+  radial-gradient(circle at 98% 120%, rgba(255,255,255,.14) 0 160px, transparent 161px),
+  linear-gradient(135deg, color-mix(in srgb, var(--c) 62%, #fff), var(--c)); color: #fff; }
+.page-head.tool-gemini { background: radial-gradient(60% 120% at 15% 0%, #9EC5FF 0%, transparent 60%), linear-gradient(135deg, #4F8DF5, #1A56C9); }
+.page-head.tool-notebook { background: radial-gradient(50% 120% at 85% 0%, #CDBEFF 0%, transparent 60%), linear-gradient(135deg, #6A8EF0, #4466D6); }
+.page-head .wrap { display: flex; gap: 26px; align-items: center; }
+.page-head .ic { flex: none; width: 92px; height: 92px; border-radius: 26px; background: #fff; display: grid; place-items: center; box-shadow: 0 14px 34px rgba(0,0,0,.18); }
+.page-head .ic svg { width: 46px; height: 46px; stroke: var(--c); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.page-head .ic img { width: 58px; height: 58px; }
+.page-head h1 { font-size: clamp(32px, 5vw, 52px); margin: 0 0 6px; color: #fff; }
+.page-head p { margin: 0; font-size: 18px; opacity: .95; max-width: 40em; }
+.page-head .crumbs, .page-head .crumbs a { color: rgba(255,255,255,.85); }
+.crumbs { font-size: 14.5px; color: var(--ink-3); margin: 0 0 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.crumbs a { color: var(--ink-2); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+
+/* ---------- Grupper och uppgiftskort ---------- */
+.jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 6px; }
+.jump a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); padding: 6px 13px; border-radius: 999px; }
+.jump a:hover { border-color: var(--c); color: var(--ink); }
+.group { padding-top: 34px; scroll-margin-top: 80px; }
+.group h2 { font-size: 26px; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.group h2::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--c); flex: none; }
+.task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.task { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
+.task:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--c, var(--accent)) 50%, var(--line)); }
+.ticon { width: 46px; height: 46px; border-radius: 13px; background: var(--tile); box-shadow: inset 0 0 0 1px #E8E4DC; display: grid; place-items: center; position: relative; }
+.ticon img { width: 28px; height: 28px; }
+.ticon svg { width: 24px; height: 24px; stroke: #4A4740; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ticon .duo { position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: 7px; background: #fff; box-shadow: 0 0 0 2px var(--surface), 0 1px 3px rgba(0,0,0,.15); display: grid; place-items: center; }
+.ticon .duo img { width: 15px; height: 15px; }
+.task b { display: block; font-size: 16.5px; line-height: 1.3; margin-bottom: 3px; }
+.task span.desc { display: block; font-size: 14.5px; color: var(--ink-2); line-height: 1.45; }
+.task span.tn { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 7px; font-weight: 500; }
+.more-link { display: inline-flex; gap: 6px; margin-top: 14px; font-weight: 600; text-decoration: none; color: var(--c, var(--blue)); }
+
+.warn, .tip, .passar { border-radius: 16px; padding: 16px 20px; margin: 0 0 18px; }
+.warn { background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent); }
+.tip { background: var(--tip-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.passar { background: var(--bg-2); }
+.lbl { display: flex; align-items: center; gap: 8px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; margin-bottom: 4px; }
+.warn .lbl { color: var(--warn); } .tip .lbl { color: var(--accent); } .passar .lbl { color: var(--ink-3); }
+.warn p, .tip p { margin: 4px 0 0; }
+
+/* ---------- Lathund ---------- */
+.lh-head { padding: 34px 0 30px; background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-bottom: 1px solid var(--line); }
+.lh-head .wrap { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+.wrap.narrow { max-width: 940px; }
+.lh-tiles { display: flex; }
+.lh-tile { width: 96px; height: 96px; border-radius: 26px; background: var(--tile); box-shadow: var(--shadow); display: grid; place-items: center; border: 1px solid var(--line); }
+.lh-tile + .lh-tile { margin-left: -26px; transform: translateY(18px) scale(.8); }
+.lh-tile img { width: 58px; height: 58px; }
+.lh-tile svg { width: 44px; height: 44px; stroke: #4A4740; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lh-head h1 { font-size: clamp(30px, 4.6vw, 48px); margin: 0 0 8px; }
+.lh-head .lead { margin: 0 0 12px; font-size: 18.5px; }
+.toolchips { display: flex; gap: 8px; flex-wrap: wrap; }
+.toolchip { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; padding: 5px 12px 5px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.toolchip img { width: 18px; height: 18px; }
+.toolchip:hover { border-color: var(--ink-3); }
+.lathund { padding-top: 30px; }
+.lathund h2 { font-size: 28px; margin: 34px 0 16px; }
+
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; position: relative; }
+.steps::before { content: ""; position: absolute; left: 25px; top: 30px; bottom: 30px; width: 2px; background: repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 11px); }
+.steps li { counter-increment: s; position: relative; padding: 4px 0 18px 76px; font-size: 18px; min-height: 64px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 16px; background: var(--c, var(--dark)); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 23px; display: grid; place-items: center; box-shadow: 0 6px 16px color-mix(in srgb, var(--c, #000) 30%, transparent); }
+.steps li .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; box-shadow: var(--shadow-s); }
+.steps li .steg-lbl { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--c, var(--ink-3)); margin-bottom: 2px; }
+
+.gtools { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 0 0 8px; }
+.gtool { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.gtool-h { display: flex; align-items: center; gap: 10px; }
+.gtool-h span { width: 38px; height: 38px; border-radius: 11px; background: #EAF1FE; display: grid; place-items: center; flex: none; }
+.gtool-h svg { width: 21px; height: 21px; stroke: #1A56C9; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gtool b { font-size: 17px; }
+.gtool p { margin: 0; font-size: 15.5px; color: var(--ink-2); line-height: 1.5; }
+.gtool a { margin-top: auto; padding-top: 4px; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+.prompt { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; margin: 0 0 16px; overflow: hidden; box-shadow: var(--shadow-s); }
+.prompt-head { display: flex; align-items: center; gap: 10px; padding: 11px 18px; background: var(--bg-2); border-bottom: 1px solid var(--line); font-size: 14px; }
+.prompt-head b { font-weight: 600; }
+.prompt-head span { margin-left: auto; color: var(--ink-3); font-size: 13px; }
+.prompt-text { padding: 18px 22px; white-space: pre-wrap; font-size: 17.5px; line-height: 1.65; }
+.prompt-text mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 5px; padding: 1px 5px; font-weight: 600; }
+.prompt-foot { display: flex; align-items: center; gap: 10px; padding: 10px 14px 12px 22px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3); }
+.copy { margin-left: auto; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; border: 0; border-radius: 11px; padding: 9px 16px; background: var(--dark); color: var(--on-dark); display: inline-flex; align-items: center; gap: 7px; min-height: 40px; }
+.copy svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.copy:hover { opacity: .88; }
+.copy.done { background: var(--accent); color: #fff; }
+.hint { font-size: 15px; color: var(--ink-3); margin: -6px 0 16px; }
+.hint mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; padding: 0 4px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+
+/* ---------- Regler ---------- */
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 10px; }
+.rule { background: var(--surface); border-radius: 18px; padding: 20px 22px; border: 1px solid var(--line); }
+.rule .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.rule h3 { font-size: 19px; margin: 0 0 4px; }
+.rule p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.rule.bad { border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); background: var(--warn-soft); }
+.tbl-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: 15.5px; }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { background: var(--bg-2); font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; }
+td.ja { color: var(--accent); font-weight: 700; } td.nej { color: var(--warn); font-weight: 700; }
+tr.vi td { background: var(--accent-soft); font-weight: 600; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.two ul { margin: 6px 0 0; padding-left: 20px; }
+.two li { margin: 5px 0; }
+
+footer { border-top: 1px solid var(--line); background: var(--bg-2); }
+footer .wrap { padding-top: 26px; padding-bottom: 40px; font-size: 14px; color: var(--ink-3); display: grid; gap: 6px; }
+footer a { color: var(--ink-2); }
+
+/* ---------- Responsivt ---------- */
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { max-width: 620px; }
+  .roles { grid-template-columns: 1fr 1fr; }
+  .rules { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .tools, .how, .band, .two { grid-template-columns: 1fr; }
+  .band-photo { min-height: 220px; }
+  .band-body { padding: 28px 24px; }
+  .roles, .rules { grid-template-columns: 1fr; }
+  .float.f1 { left: 10px; top: 10px; } .float.f2 { right: 10px; bottom: 64px; } .float.f3 { left: 10px; bottom: 10px; }
+  .lh-head .wrap { grid-template-columns: 1fr; gap: 18px; }
+  .lh-tile { width: 72px; height: 72px; border-radius: 20px; } .lh-tile img { width: 44px; height: 44px; } .lh-tile svg { width: 34px; height: 34px; }
+  .page-head .wrap { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .page-head .ic { width: 70px; height: 70px; border-radius: 20px; }
+  .checks { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .top { position: static; }
+  .brand-logo { height: 36px; } .brand-txt { font-size: 19px; } .brand { gap: 11px; }
+  .nav-lang { display: none; } .nav-kort { display: inline; }
+  .top nav { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .top nav a { padding: 6px 10px; font-size: 14px; white-space: nowrap; }
+  .hero { padding-top: 34px; }
+  .float { font-size: 14px; padding: 8px 12px 8px 8px; } .float .t { width: 32px; height: 32px; } .float .t img { width: 20px; height: 20px; }
+  .float small { display: none; }
+  .tool-banner { height: 180px; } .tool-banner .tile { width: 112px; height: 112px; border-radius: 30px; } .tool-banner .tile img { width: 68px; height: 68px; }
+  .steps li { padding-left: 60px; font-size: 17px; }
+  .steps li::before { width: 42px; height: 42px; border-radius: 13px; font-size: 19px; }
+  .steps::before { left: 20px; }
+  .steps li .card { padding: 12px 16px; }
+  .prompt-text { padding: 16px; font-size: 16.5px; }
+}
+
+@media print {
+  .top, footer, .search, .actions, .copy, .more-for-you, .float, .credit, .jump { display: none !important; }
+  body { background: #fff; font-size: 12.5pt; }
+  .lh-head { background: none; padding: 0 0 10px; }
+  .steps li .card, .prompt { box-shadow: none; break-inside: avoid; }
+  .steps li::before { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/" aria-label="Ållebergsgymnasiets AI-guide – till startsidan">
+      <img class="brand-logo mork" src="img/ag-logo.svg" alt="Ållebergsgymnasiet">
+      <img class="brand-logo vit" src="img/ag-logo-vit.svg" alt="Ållebergsgymnasiet">
+      <span class="brand-sep"></span><span class="brand-txt">AI-guide</span></a>
+    <nav aria-label="Huvudmeny">
+      <a href="#/" data-nav="start">Start</a>
+      <a href="#/verktyg/gemini" data-nav="gemini">Gemini</a>
+      <a href="#/verktyg/notebook" data-nav="notebook">Notebook</a>
+      <a href="#/regler" data-nav="regler"><span class="nav-lang">Det här gäller alltid</span><span class="nav-kort">Regler</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script src="lathundar.js?v=2026-10-01i"></script>
+<script>
+(function () {
+  const app = document.getElementById('app');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const roll = id => ROLLER.find(r => r.id === id);
+
+  /* Bilder och ikoner */
+  const LOGO = { gemini: 'img/gemini-ikon.svg', notebook: 'img/notebook-ikon.svg' };
+  const IKON = {
+    sok: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    app: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    ingen: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 4v-4H6a2 2 0 0 1-2-2z"/><path d="M8.5 9.5h7M8.5 12h4"/>',
+    chatgpt: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 4v-4H6a2 2 0 0 1-2-2z"/><circle cx="9" cy="10" r=".6"/><circle cx="12" cy="10" r=".6"/><circle cx="15" cy="10" r=".6"/>',
+    dokument: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    kopiera: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+    pil: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    larande: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+    bild: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/>',
+    musik: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    canvas: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M12 3v18M15.5 8h2.5M15.5 12h2.5M6 8h3M6 12h3M6 16h3"/>',
+    research: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8M8 10.5h5M10.5 8v5"/>'
+  };
+  const svg = (inner, extra = '') => `<svg viewBox="0 0 24 24" ${extra}>${inner}</svg>`;
+  const toolImg = v => LOGO[v] ? `<img src="${LOGO[v]}" alt="">` : svg(IKON[v] || IKON.ingen);
+
+  const FOTO = {
+    skolan: { src: 'img/skolan.jpg', alt: 'Ållebergsgymnasiet i Falköping, fasaden med skolans namn.', credit: 'Foto: Achird, <a href="https://commons.wikimedia.org/wiki/File:Nya_%C3%85llebergsgymnasiet_i_Falk%C3%B6ping_9027.jpg">Wikimedia Commons</a>, CC BY-SA 3.0' },
+    atriet: { src: 'img/atriet.jpg', alt: 'Ljusgården inne på Ållebergsgymnasiet med den stora ringlampan.', credit: 'Foto: Gunnar Creutz, <a href="https://commons.wikimedia.org/wiki/File:%C3%85llebergsgymnasiet_i_Falk%C3%B6ping_5607.jpg">Wikimedia Commons</a>, CC BY-SA 4.0' }
+  };
+
+  const verktygInfo = {
+    gemini: { namn: 'Gemini', tag: 'Text, idéer och material', start: 'kom-igang-gemini',
+      text: 'Googles AI-assistent – med ditt jobbkonto, utan gränser. Skriv vad du behöver: förenkla en text, gör en presentation, planera, förhör eller skriv ett mejl.',
+      passar: ['Presentationer', 'Sammanfattningar', 'Förenkla texter', 'Förhör och rollspel', 'Mejl och brev', 'Nya provversioner'] },
+    notebook: { namn: 'Notebook', tag: 'Bara ditt eget material', start: 'kom-igang-notebook',
+      text: 'Lägg in ditt eget material – genomgångar, länkar, YouTube-filmer – och gör podd, video, quiz och frågekort av det med ett klick. Svaren visar alltid var det står.',
+      passar: ['Poddar', 'Videogenomgångar', 'Quiz och frågekort', 'Tankekartor', 'Studieguider', 'Infografik'] }
+  };
+  const antalMed = v => Object.values(LATHUNDAR).filter(l => l.verktyg.includes(v)).length;
+
+  document.getElementById('foot').innerHTML = `
+    <div>Ållebergsgymnasiets AI-guide – tips, lathundar och regler för personalen · Senast uppdaterad ${UPPDATERAD}</div>
+    <div>Frågor och tips: <a href="mailto:sam.skoglund@edu.falkoping.se">sam.skoglund@edu.falkoping.se</a></div>
+    <div>Bilder: ${FOTO.skolan.credit} · ${FOTO.atriet.credit}. Gemini och Notebook är varumärken som tillhör Google.</div>`;
+
+  function externaLankar(root) {
+    root.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  }
+
+  /* Uppgiftskort */
+  function taskCard(id, rollId) {
+    const l = LATHUNDAR[id];
+    if (!l) return '';
+    const href = rollId ? `#/${rollId}/${id}` : `#/lathund/${id}`;
+    const v = l.verktyg.filter(x => x !== 'ingen');
+    const huvud = v[0] || 'ingen';
+    const duo = v[1] && LOGO[v[1]] ? `<span class="duo"><img src="${LOGO[v[1]]}" alt=""></span>` : '';
+    const namn = l.verktyg.map(x => VERKTYG[x].namn).join(' + ');
+    return `<a class="task" href="${href}"><span class="ticon">${toolImg(huvud)}${duo}</span>
+      <span><b>${esc(l.titel)}</b><span class="desc">${esc(l.kort)}</span><span class="tn">${esc(namn)}</span></span></a>`;
+  }
+
+  /* ---------- Startsidan ---------- */
+  function visaStart() {
+    document.title = 'Ållebergsgymnasiets AI-guide';
+    const totalt = Object.keys(LATHUNDAR).length;
+
+    const verktygskort = ['gemini', 'notebook'].map(v => {
+      const t = verktygInfo[v];
+      return `<article class="tool">
+        <div class="tool-banner ${v}">
+          <div class="tile"><img src="${LOGO[v]}" alt="${esc(t.namn)}s logotyp"></div>
+          <span class="tag">${esc(t.tag)}</span>
+        </div>
+        <div class="tool-body">
+          <h3>${esc(t.namn)}</h3>
+          <p>${esc(t.text)}</p>
+          <p class="lbl" style="color:var(--ink-3);margin-bottom:8px">Passar bra för</p>
+          <ul class="checks">${t.passar.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+          <div class="btn-row">
+            <a class="btn primary" href="#/lathund/${t.start}">Kom igång</a>
+            <a class="btn" href="#/verktyg/${v}">Alla ${antalMed(v)} lathundar</a>
+          </div>
+        </div></article>`;
+    }).join('');
+
+    const rollkort = ROLLER.map(r => {
+      const alla = [...new Set(r.grupper.flatMap(g => g.lathundar))];
+      const exempel = r.grupper.map(g => g.lathundar[0]).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
+      return `<a class="role" href="#/${r.id}" style="--c:${r.farg}">
+        <div class="role-art">${svg(`<path d="${r.ikon}"/>`, 'class="big"')}<span class="ic">${svg(`<path d="${r.ikon}"/>`)}</span></div>
+        <div class="role-body">
+          <h3>${esc(r.namn)}</h3>
+          <p>${esc(r.intro)}</p>
+          <div class="pills">${exempel.map(id => `<span class="pill">${esc(LATHUNDAR[id].titel)}</span>`).join('')}</div>
+          <span class="go"><span>${alla.length} lathundar</span><span>→</span></span>
+        </div></a>`;
+    }).join('');
+
+    app.innerHTML = `
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="kicker">Ållebergsgymnasiet</p>
+            <h1>AI i skolan.<br><em>Steg för steg.</em></h1>
+            <p class="lead">Välj din roll, välj vad du vill göra – och följ en lathund med färdiga prompter att kopiera. Med Gemini och Notebook på ditt jobbkonto.</p>
+            <div class="btn-row">
+              <a class="btn primary" href="#roller">Välj din roll ${svg(IKON.pil, 'width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"')}</a>
+              <a class="btn" href="#/regler">Det här gäller alltid</a>
+            </div>
+            <div class="search">${svg(IKON.sok, 'fill="none" stroke-width="2" stroke-linecap="round"')}<input id="sok" type="search" placeholder="Sök: podd, presentation, mejl, quiz …" aria-label="Sök bland alla lathundar" autocomplete="off"></div>
+            <div id="traffar" class="search-results" hidden></div>
+          </div>
+          <div class="hero-visual"><div class="hero-frame">
+            <div class="hero-photo"><img src="${FOTO.skolan.src}" alt="${esc(FOTO.skolan.alt)}"></div>
+            <a class="float f1" href="#/verktyg/gemini"><span class="t"><img src="${LOGO.gemini}" alt=""></span><span>Gemini<small>${antalMed('gemini')} lathundar</small></span></a>
+            <a class="float f2" href="#/verktyg/notebook"><span class="t"><img src="${LOGO.notebook}" alt=""></span><span>Notebook<small>${antalMed('notebook')} lathundar</small></span></a>
+            <span class="float f3"><b>${totalt}</b> lathundar för ${ROLLER.length} roller</span></div>
+            <p class="credit">${FOTO.skolan.credit}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="roller" style="scroll-margin-top:70px">
+        <div class="wrap">
+          <div class="section-head"><p class="kicker">Vem är du?</p><h2>Börja med <em>din roll</em></h2>
+            <p>Varje roll har sina egna lathundar – sorterade efter vad du vill göra.</p></div>
+          <div class="roles">${rollkort}</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head"><p class="kicker">Din verktygslåda</p><h2>Två verktyg räcker <em>långt</em></h2>
+            <p>Båda finns redan på ditt jobbkonto. Logga in med skolmejlen – ingen registrering.</p></div>
+          <div class="tools">${verktygskort}</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head"><p class="kicker">Så funkar det</p><h2>Från noll till klart <em>på fem minuter</em></h2></div>
+          <div class="how">
+            <div><h3>Välj roll</h3><p>Lärare, specialpedagog, SYV, mentor, elevhälsan eller ledning och administration.</p></div>
+            <div><h3>Välj vad du vill göra</h3><p>Skapa en podd, en presentation, en sammanfattning – eller något av de andra ${totalt - 2} förslagen.</p></div>
+            <div><h3>Följ stegen</h3><p>Steg 1, steg 2, steg 3. Kopiera prompten och byt ut det som är <mark>gulmarkerat</mark>.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="band">
+            <figure class="band-photo" style="margin:0"><img src="${FOTO.atriet.src}" alt="${esc(FOTO.atriet.alt)}" loading="lazy"><figcaption>${FOTO.atriet.credit}</figcaption></figure>
+            <div class="band-body">
+              <p class="kicker">Innan du börjar</p>
+              <h2>Tre saker som <em>alltid</em> gäller</h2>
+              <ul class="band-list">
+                <li><span class="n ok">✓</span><div><b>Jobbkontot – aldrig ett privat konto</b><span>Gemini för skolan är godkänd för öppen och intern information.</span></div></li>
+                <li><span class="n no">✕</span><div><b>Inget konfidentiellt</b><span>Inga elevnamn, diagnoser, åtgärdsprogram eller elevärenden.</span></div></li>
+                <li><span class="n no">✕</span><div><b>Ingen lärobok</b><span>Att ladda upp läromedel räknas som kopiering – även på skolans konto.</span></div></li>
+              </ul>
+              <a class="btn primary" href="#/regler">Läs allt som gäller</a>
+            </div>
+          </div>
+        </div>
+      </section>`;
+
+    const sok = document.getElementById('sok');
+    const traffar = document.getElementById('traffar');
+    sok.addEventListener('input', () => {
+      const q = sok.value.trim().toLowerCase();
+      if (q.length < 2) { traffar.hidden = true; return; }
+      const res = Object.entries(LATHUNDAR).filter(([id, l]) =>
+        (l.titel + ' ' + l.kort + ' ' + (l.passar || '') + ' ' + (l.prompter || []).map(p => p.rubrik).join(' ') + ' ' + l.steg.join(' ').replace(/<[^>]+>/g, '')).toLowerCase().includes(q))
+        .sort(([, a], [, b]) => (b.titel.toLowerCase().includes(q)) - (a.titel.toLowerCase().includes(q)));
+      traffar.hidden = false;
+      traffar.innerHTML = res.length
+        ? `<div class="task-grid">${res.slice(0, 8).map(([id]) => taskCard(id)).join('')}</div>${res.length > 8 ? `<p class="hint" style="margin-top:10px">${res.length - 8} träffar till – skriv mer för att smalna av.</p>` : ''}`
+        : `<p class="empty">Inga träffar på "${esc(sok.value)}". Prova ett annat ord, eller välj din roll nedan.</p>`;
+      externaLankar(traffar);
+    });
+  }
+
+  /* ---------- Rollsidan ---------- */
+  function visaRoll(r) {
+    document.title = `${r.namn} · Ållebergsgymnasiets AI-guide`;
+    const gid = i => 'g' + i;
+    const hopp = r.grupper.length > 3 ? `<nav class="jump" aria-label="Hoppa till grupp">${r.grupper.map((g, i) => `<a href="#/${r.id}" data-hopp="${gid(i)}">${esc(g.rubrik)}</a>`).join('')}</nav>` : '';
+    const grupper = r.grupper.map((g, i) => `
+      <section class="group" id="${gid(i)}">
+        <h2>${esc(g.rubrik)}</h2>
+        <div class="task-grid">${g.lathundar.map(id => taskCard(id, r.id)).join('')}</div>
+        ${g.fler ? `<a class="more-link" href="#/${g.fler.roll}">${esc(g.fler.text)} →</a>` : ''}
+      </section>`).join('');
+    app.innerHTML = `
+      <div style="--c:${r.farg}">
+        <header class="page-head" style="--c:${r.farg}">
+          <div class="wrap">
+            <span class="ic">${svg(`<path d="${r.ikon}"/>`)}</span>
+            <div>
+              <nav class="crumbs"><a href="#/">Start</a> › <span>${esc(r.namn)}</span></nav>
+              <h1>${esc(r.namn)}</h1>
+              <p>${esc(r.intro)}</p>
+            </div>
+          </div>
+        </header>
+        <div class="wrap">
+          ${r.varning ? `<div class="warn" style="margin-top:28px"><span class="lbl">Viktigt</span>${esc(r.varning)}</div>` : ''}
+          ${hopp}
+          ${grupper}
+        </div>
+      </div>`;
+    app.querySelectorAll('[data-hopp]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); document.getElementById(a.dataset.hopp).scrollIntoView({ behavior: 'smooth' });
+    }));
+  }
+
+  /* ---------- Verktygssidan ---------- */
+  function visaVerktyg(v) {
+    const t = verktygInfo[v];
+    document.title = `${t.namn} · Ållebergsgymnasiets AI-guide`;
+    const ids = Object.keys(LATHUNDAR).filter(id => LATHUNDAR[id].verktyg.includes(v) && id !== t.start);
+    app.innerHTML = `
+      <header class="page-head tool-${v}">
+        <div class="wrap">
+          <span class="ic"><img src="${LOGO[v]}" alt=""></span>
+          <div>
+            <nav class="crumbs"><a href="#/">Start</a> › <span>${esc(t.namn)}</span></nav>
+            <h1>${esc(t.namn)}</h1>
+            <p>${esc(t.text)}</p>
+          </div>
+        </div>
+      </header>
+      <div class="wrap">
+        <section class="group" style="--c:var(--accent)"><h2>Första gången?</h2>
+          <div class="task-grid">${taskCard(t.start)}<a class="task" href="#/regler"><span class="ticon">${svg('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span><span><b>Det här gäller alltid</b><span class="desc">Vad du får skriva in – och vad du aldrig får.</span></span></a></div>
+        </section>
+        <section class="group" style="--c:${v === 'gemini' ? '#2A6BE0' : '#6A6AE8'}"><h2>Alla lathundar med ${esc(t.namn)}</h2>
+          <div class="task-grid">${ids.map(id => taskCard(id)).join('')}</div>
+        </section>
+      </div>`;
+  }
+
+  /* ---------- En lathund ---------- */
+  function markera(text) { return esc(text).replace(/\[([^\]]+)\]/g, '<mark>$1</mark>'); }
+
+  function visaLathund(id, r) {
+    const l = LATHUNDAR[id];
+    if (!l) return visaSaknas();
+    document.title = `${l.titel} · Ållebergsgymnasiets AI-guide`;
+    const farg = r ? r.farg : '#17150F';
+    const crumbs = r
+      ? `<a href="#/">Start</a> › <a href="#/${r.id}">${esc(r.namn)}</a> › <span>${esc(l.titel)}</span>`
+      : `<a href="#/">Start</a> › <span>${esc(l.titel)}</span>`;
+    const verktyg = l.verktyg.filter(v => v !== 'ingen' || l.verktyg.length === 1);
+    const tiles = verktyg.slice(0, 2).map(v => `<span class="lh-tile">${toolImg(v)}</span>`).join('');
+    const chipsHtml = verktyg.map(v => {
+      const t = VERKTYG[v];
+      const ic = LOGO[v] ? `<img src="${LOGO[v]}" alt="">` : '';
+      return t.url ? `<a class="toolchip" href="${t.url}">${ic}${esc(t.namn)} ↗</a>` : `<span class="toolchip">${ic}${esc(t.namn)}</span>`;
+    }).join('');
+
+    const steg = l.steg.map((s, i) => `<li><div class="card"><span class="steg-lbl">Steg ${i + 1}</span>${s}</div></li>`).join('');
+    const malVerktyg = l.verktyg.includes('notebook') && !l.verktyg.includes('gemini') ? 'Notebook' : 'Gemini';
+    const prompter = (l.prompter || []).map((p, i) => {
+      const n = (p.text.match(/\[/g) || []).length;
+      return `<div class="prompt">
+        <div class="prompt-head"><b>${esc(p.rubrik || 'Eller')}</b><span>Klistra in i ${malVerktyg}</span></div>
+        <div class="prompt-text">${markera(p.text)}</div>
+        <div class="prompt-foot">${n ? `${n} ${n === 1 ? 'sak' : 'saker'} att byta ut` : 'Klar att använda'}
+          <button class="copy" data-i="${i}" type="button" aria-label="Kopiera prompten ${esc(p.rubrik)}">${svg(IKON.kopiera)}Kopiera</button></div>
+      </div>`;
+    }).join('');
+    const harHak = (l.prompter || []).some(p => /\[/.test(p.text));
+    const vk = l.verktygen;
+    const verktygHtml = vk ? `<h2>${esc(vk.rubrik)}</h2>${vk.intro ? `<p class="hint" style="margin:-6px 0 16px">${vk.intro}</p>` : ''}
+      <div class="gtools">${vk.lista.map(t => `<div class="gtool"><div class="gtool-h"><span>${svg(IKON[t.ikon] || IKON.ingen)}</span><b>${esc(t.namn)}</b></div>
+        <p>${esc(t.text)}</p>${t.lank && LATHUNDAR[t.lank] ? `<a href="#/lathund/${t.lank}">Lathund: ${esc(LATHUNDAR[t.lank].titel)} →</a>` : ''}</div>`).join('')}</div>` : '';
+    const tankPa = [...new Set([l.tankPa, ...l.verktyg.map(v => VERKTYG[v].tankPa)].filter(Boolean))];
+
+    let fler = '';
+    if (r) {
+      const g = r.grupper.find(g => g.lathundar.includes(id));
+      const andra = g ? g.lathundar.filter(x => x !== id).slice(0, 6) : [];
+      if (andra.length) fler = `<section class="group more-for-you"><h2>Mer under "${esc(g.rubrik)}"</h2><div class="task-grid">${andra.map(x => taskCard(x, r.id)).join('')}</div></section>`;
+    }
+
+    app.innerHTML = `
+      <div style="--c:${farg}">
+        <header class="lh-head">
+          <div class="wrap narrow">
+            <div class="lh-tiles">${tiles}</div>
+            <div>
+              <nav class="crumbs">${crumbs}</nav>
+              <h1>${esc(l.titel)}</h1>
+              <p class="lead">${esc(l.kort)}</p>
+              <div class="toolchips">${chipsHtml}</div>
+            </div>
+          </div>
+        </header>
+        <div class="wrap narrow">
+          <article class="lathund">
+            ${l.passar ? `<div class="passar"><span class="lbl">Passar för</span>${esc(l.passar)}</div>` : ''}
+            <h2>Så gör du</h2>
+            <ol class="steps">${steg}</ol>
+            ${verktygHtml}
+            ${prompter ? `<h2>${l.prompter.length > 1 ? 'Prompter att kopiera' : 'Prompt att kopiera'}</h2>
+              ${harHak ? '<p class="hint">Byt ut det som är <mark>gulmarkerat</mark> innan du skickar.</p>' : ''}
+              ${prompter}` : ''}
+            ${l.tips ? `<div class="tip"><span class="lbl">Tips</span>${l.tips}</div>` : ''}
+            ${tankPa.length ? `<div class="warn"><span class="lbl">Tänk på</span>${tankPa.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
+            <div class="actions">
+              <a class="btn" href="${r ? '#/' + r.id : '#/'}">← ${r ? 'Tillbaka till ' + esc(r.namn) : 'Till start'}</a>
+              <button class="btn" type="button" onclick="window.print()">Skriv ut lathunden</button>
+            </div>
+          </article>
+          ${fler}
+        </div>
+      </div>`;
+    app.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => kopiera(l.prompter[+b.dataset.i].text, b)));
+  }
+
+  function kopiera(text, knapp) {
+    const orig = knapp.innerHTML;
+    const klar = () => { knapp.innerHTML = '✓ Kopierad'; knapp.classList.add('done'); setTimeout(() => { knapp.innerHTML = orig; knapp.classList.remove('done'); }, 1800); };
+    const reserv = () => {
+      const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); try { document.execCommand('copy'); klar(); } catch (e) {} t.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(klar, reserv);
+    else reserv();
+  }
+
+  /* ---------- Regler ---------- */
+  function visaRegler() {
+    document.title = 'Det här gäller alltid · Ållebergsgymnasiets AI-guide';
+    const regler = [
+      ['Ansvaret är ditt – alltid', 'Du ansvarar för både det du matar in och det du får ut. AI är ett stöd, men ersätter aldrig ditt eget ansvar.'],
+      ['Bara godkända tjänster', 'Bara AI-tjänster i kommunens förteckning. Privata AI-konton får inte användas i tjänsten – använd Gemini med jobbkontot.'],
+      ['Inget konfidentiellt', 'Inga elevnamn kopplade till bedömning, diagnoser, åtgärdsprogram, elevhälsa eller personalärenden. "En elev i åk 2 som läser långsamt" räcker alltid.'],
+      ['Granska innan du använder', 'AI kan ha faktafel och fördomar. Kontrollera allt innan du sprider det vidare.'],
+      ['AI fattar inga beslut', 'AI får aldrig ensam ligga till grund för ett beslut – och sätter aldrig betyg. Bedömningen är alltid din.'],
+      ['Osäker? Avstå och fråga', 'Fråga chefen eller IT-support. Blir det fel: rapportera till IT-support eller via kommunens e-tjänst.']
+    ];
+    const tjanster = [
+      ['Google Gemini för skolan', 'Ja', 'Ja', 'Nej', true],
+      ['ChatGPT – business', 'Ja', 'Ja', 'Nej'],
+      ['Copilot – M365', 'Ja', 'Ja', 'Nej'],
+      ['ChatGPT – gratis', 'Ja', 'Nej', 'Nej'],
+      ['Copilot – gratis', 'Ja', 'Nej', 'Nej'],
+      ['Google Gemini – gratis', 'Ja', 'Nej', 'Nej'],
+      ['Claude (Anthropic)', 'Ja', 'Nej', 'Nej'],
+      ['Perplexity AI', 'Ja', 'Nej', 'Nej']
+    ];
+    const cell = v => `<td class="${v === 'Ja' ? 'ja' : 'nej'}">${v === 'Ja' ? '✓ Ja' : '✕ Nej'}</td>`;
+    app.innerHTML = `
+      <header class="page-head" style="--c:#3D7A1E">
+        <div class="wrap">
+          <span class="ic">${svg('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}</span>
+          <div>
+            <nav class="crumbs"><a href="#/">Start</a> › <span>Det här gäller alltid</span></nav>
+            <h1>Det här gäller alltid</h1>
+            <p>Falköpings kommuns riktlinje för AI-användning – sex saker att ha med sig, oavsett roll och verktyg.</p>
+          </div>
+        </div>
+      </header>
+      <div class="wrap">
+        <section class="group" style="--c:#3D7A1E"><h2>Sex saker som alltid gäller</h2>
+          <div class="rules">${regler.map((r, i) => `<div class="rule"><span class="n">0${i + 1}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div>
+        </section>
+
+        <section class="group" style="--c:#3D7A1E"><h2>Vad du får mata in – och var</h2>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>AI-tjänst</th><th>Öppen</th><th>Intern</th><th>Konfidentiell</th></tr></thead>
+            <tbody>${tjanster.map(t => `<tr class="${t[4] ? 'vi' : ''}"><td>${esc(t[0])}${t[4] ? ' – den vi använder' : ''}</td>${cell(t[1])}${cell(t[2])}${cell(t[3])}</tr>`).join('')}</tbody>
+          </table></div>
+          <p class="hint" style="margin-top:12px">Listan är levande. Kolla alltid den aktuella <a href="https://m11-falnet-sms.falnet.falkoping.se/service-och-stod-i-arbetet/ai-i-arbetet/forteckning-over-ai-tjanster">förteckningen på Falnet</a>. Saknas en tjänst får den inte användas – kontakta IT-support.</p>
+        </section>
+
+        <section class="group" style="--c:#3D7A1E"><h2>Vad betyder informationsklasserna?</h2>
+          <div class="rules">
+            <div class="rule"><span class="n">✓</span><h3>Öppen</h3><p>Sådant som kunde ligga på skolans webbplats: uppgifter, genomgångar, avidentifierade exempel.</p></div>
+            <div class="rule"><span class="n">✓</span><h3>Intern</h3><p>Varken hemligt eller publikt: mötesanteckningar, planer, utkast.</p></div>
+            <div class="rule bad"><span class="n" style="background:#fff;color:var(--warn)">✕</span><h3>Konfidentiell</h3><p>Elevnamn kopplat till bedömning, diagnoser, åtgärdsprogram, elevhälsa, orosanmälningar, personalärenden. Går inte in i något AI-verktyg.</p></div>
+          </div>
+        </section>
+
+        <section class="group" style="--c:#3D7A1E"><h2>Upphovsrätt – vad du får ladda upp</h2>
+          <p style="max-width:46em;margin-top:0">Att ladda upp något i ett AI-verktyg räknas som kopiering – även på skolans konto, och även om materialet inte används för träning.</p>
+          <div class="two">
+            <div class="tip"><span class="lbl">Går bra</span><ul>
+              <li>Ditt eget material: genomgångar, anteckningar, egna texter</li>
+              <li>Lagar och myndighetstexter: AFS, Boverket, Socialstyrelsen, Skolverket</li>
+              <li>Wikipedia, öppna webbsidor och YouTube-länkar</li>
+              <li>Elevers egna arbeten – med elevens tillåtelse och utan namn</li>
+              <li>Läromedel där förlaget sagt ja</li></ul></div>
+            <div class="warn"><span class="lbl">Går inte</span><ul>
+              <li>Läroböcker och digitala läromedel – inte ens ett kapitel, inte ens fotograferat</li>
+              <li>Verkstadshandböcker, standarder (SS/SEK, AMA) och Vårdhandboken</li>
+              <li>BONUS-avtalet gäller inte uppladdning till AI</li></ul></div>
+          </div>
+          <p class="hint">Du får alltid fråga förlaget om lov. Berätta gärna att Gemini för skolan aldrig tränas på det man laddar upp.</p>
+        </section>
+
+        <section class="group" style="--c:#3D7A1E"><h2>Eleverna har inga AI-konton</h2>
+          <div class="rules">
+            <div class="rule"><span class="n">1</span><h3>AI på projektorn</h3><p>Helklass. AI:n blir ett gemensamt objekt att styra och granska – ingen elev behöver konto.</p></div>
+            <div class="rule"><span class="n">2</span><h3>Du skapar i förväg</h3><p>Du använder ditt konto – eleverna får materialet: podd, quiz, dokument.</p></div>
+            <div class="rule"><span class="n">3</span><h3>Verktyg utan inloggning</h3><p>Fungerar direkt i elevernas webbläsare, t.ex. ChatGPT utan konto (bara öppen information).</p></div>
+          </div>
+        </section>
+        <div class="actions"><a class="btn" href="#/">← Till start</a><button class="btn" type="button" onclick="window.print()">Skriv ut</button></div>
+      </div>`;
+  }
+
+  function visaSaknas() {
+    document.title = 'Hittades inte · Ållebergsgymnasiets AI-guide';
+    app.innerHTML = `<div class="wrap" style="padding-top:60px"><h1>Sidan finns inte</h1><p class="lead">Länken kan vara gammal.</p><a class="btn" href="#/">← Till start</a></div>`;
+  }
+
+  /* ---------- Router ---------- */
+  function route() {
+    if (location.hash === '#roller') { const el = document.getElementById('roller'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); return; } location.hash = '#/'; }
+    const delar = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
+    let nav = '';
+    if (!delar.length) { visaStart(); nav = 'start'; }
+    else if (delar[0] === 'regler') { visaRegler(); nav = 'regler'; }
+    else if (delar[0] === 'verktyg' && verktygInfo[delar[1]]) { visaVerktyg(delar[1]); nav = delar[1]; }
+    else if (delar[0] === 'lathund' && delar[1]) visaLathund(delar[1], null);
+    else if (roll(delar[0]) && !delar[1]) visaRoll(roll(delar[0]));
+    else if (roll(delar[0]) && delar[1]) visaLathund(delar[1], roll(delar[0]));
+    else visaSaknas();
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    externaLankar(app);
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

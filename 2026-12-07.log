@@ -1,0 +1,41 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-07) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-07) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:27:46  [idag] Artikeln för 2026-12-08 är skriven, godkänd av båda granskarna och committad på grenen `nyhetsjobb` (26d79f23). Jag har inte pushat och inte skickat något mejl.
+03:27:46  [idag] 
+03:27:46  [idag] **Nyheten:** "Ett osynligt rör av ultraljud leder vatten, pulver och gnistor genom luften". Kategori Akustik, cirka 6 minuters läsning.
+03:27:46  [idag] - Forskare vid Helsingfors universitet har byggt en cylinder med 256 små högtalare. Ljudet från dem bildar ett "rör" utan väggar som håller en vattenstråle, ett pulver, tunga gaser och till och med en elektrisk gnista på plats i luften. Banan går att böja medan materialet flödar.
+03:27:46  [idag] - Studien är publicerad i PNAS och är öppen (CC BY 4.0). pnas.org stoppade nedladdningen, så jag läste hela texten via Europe PMC. Jag har också läst Physics World och universitetets pressmeddelande.
+03:27:46  [idag] - Nyheten är inte helt färsk: studien kom ut 23 oktober och Physics World skrev om den 26 november.
+03:27:46  [idag] - Grannartikeln 2026-12-07 handlar om biofysik, så samma område hamnar inte två dagar i rad. Förra akustikartikeln var 2026-08-27, med en annan studie. Det nya uppslaget som ska lyftas i nästa nyhetsbrev (vätskestrålarna) väntar till efter det brevet, så jag lät det vara.
+03:27:46  [idag] 
+03:27:46  [idag] **Granskning:** utgivaren och fysikgranskaren ville båda först ha rättningar. Allt är infört och båda godkände sedan den nya versionen.
+03:27:46  [idag] - **Utgivaren:** ett citat var felöversatt, pulverflödet gällde bara ett av pulvren och frekvensen ska vara "omkring 40 kHz".
+03:27:46  [idag] - **Fysikgranskaren:** ljudets kraft på föremålen var fel förklarad, smärtgränsen ska vara 120 dB som i sajtens egen genomgång (fy2-2.11), och förklaringen till varför gnistan dras mot mittlinjen behövde skrivas om.
+03:27:46  [idag] 
+03:27:46  [idag] **Bilder:**
+03:27:46  [idag] - **Huvudbild:** AI-genererad och märkt så. Universitetets foto användes inte, eftersom ingen licens anges för det.
+03:27:46  [idag] - **Brödtext:** två utsnitt ur studiens egna figurer (CC BY 4.0).
+03:27:46  [idag] 
+03:27:46  [idag] **Ordlistan:** två nya begrepp, akustisk strålningskraft och akustisk strömning.
+03:27:46  [idag] 
+03:27:46  [idag] **I committen:**
+03:27:47  [idag] - Artikeln, de tre bilderna och delningssidan.
+03:27:47  [idag] - `feed.xml`, `sitemap.xml` och ordlistan.
+03:27:47  [idag] - Loggarna `publicerat.md`, `ko.md` och `granskningar.md`. I kön finns tre nya uppslag.
+03:27:47  [idag] 
+03:27:47  [idag] Delningssidorna för teoriavsnitten och några översättningsfiler ändrades också av bygget, men bara i radsluten. De återställde jag i stället för att committa dem.
+03:27:47  [idag] 
+03:27:47  [idag] **Kontroller:** `verify-navigation`, `verify-begrepp` och `verify-nyheter-matte` är gröna. `verify-sprak` och `verify-nbsp-enhet` ger fel, men bara i äldre artiklar, inte i den nya.
+03:27:47  [idag] Claude avslutade med kod 0
+03:27:53  [idag] Pushat till main.
+03:27:53  [idag] Artikel 2026-12-08 pushad: 2026-12-08-ljudroret
+03:29:23  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-08-ljudroret
+03:29:23  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-08).
+03:29:23  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:30:58  [idag] Mejlet för granskning av morgondagens artikel ("Ett osynligt rör av ultraljud...") skickades till [ägaren], med utgivarens rättningspunkter ifyllda i stället för placeholdern. Kvittofilen är skriven med meddelande-id `1a24e56f7728deb8`.
+03:30:59  [idag] Claude avslutade med kod 0
+03:30:59  [idag] Mejlet till ägaren är skickat.
+03:30:59  [idag] === Nyhetsjobb: slut ===

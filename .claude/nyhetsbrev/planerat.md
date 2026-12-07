@@ -259,6 +259,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   ljudbangen bakom ett överljudsplan. Kan nämnas som en kort rad under
   "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
 
+- **Genomgång på film: 3.3 Magnetfält i spole** (pushat 2026-12-07).
+  Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i avsnittet
+  och på YouTube i spellistan Fysik nivå 2 (nEBnFQDn2As):
+  `https://fysiklabbet.se/katalog.html?id=fy2-3.3&block=genomgang-film`
+  Slingan och spolen, tumregeln för spolen, fältets styrka inuti en lång
+  spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
+  under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
+  skrivet.
+
 - **Genomgång på film: 3.1 Magnetism och magnetfält** (pushat 2026-12-06).
   Första genomgångsfilmen i kapitel 3 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (bAjxUG37x2A):

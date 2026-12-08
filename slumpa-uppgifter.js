@@ -58,15 +58,24 @@
             .replace(/(^|[\s>;])([a-h])\)(?:&nbsp;| |[ \t])*(@@LABMATH\d+@@)/g,
                 '$1<span class="delupp-bokstav">$2)&nbsp;$3</span>')
             .replace(/(^|[\s>;])([a-h])\)(?:&nbsp;| |[ \t])(?=[0-9A-Za-zÅÄÖåäöÉé])/g,
-                '$1$2)&nbsp;')).join('');
+                '$1$2)&nbsp;')
+            // Parentes + formel och formel + bindestreck + efterled limmas ihop
+            // mot platshållarna, aldrig mot den återställda texten: ett mönster
+            // som letar "$…$" vet inte vilka dollartecken som öppnar och vilka
+            // som stänger. I ma1c-1.9-a2 parade det ihop slutet på $\dfrac{1}{x}$
+            // med början på $-n-1$, och frågan visades som rå KaTeX-kod (samma
+            // fel som rättades i katalog.html 2026-11-05).
+            .replace(/\(( *)(@@LABMATH(\d+)@@)/g, (m, sp, ph, i) =>
+                tokens[+i].startsWith('$$') ? m : '<span class="math-paren">(' + sp + ph + '</span>')
+            .replace(/(@@LABMATH(\d+)@@)-([a-zA-Zåäöé]+)/g, (m, ph, i, w) =>
+                tokens[+i].startsWith('$$') ? m : '<span class="var-compound">' + ph + '-' + w + '</span>')).join('');
         html = html.replace(/@@LABMATH(\d+)@@/g, (_, i) => tokens[+i]);
         const attrs = [];
         html = html.replace(/\b(data-tip|title|aria-label)="[^"]*"/g, (m) => {
             attrs.push(m);
             return '@@RMATTR' + (attrs.length - 1) + '@@';
         });
-        html = html.replace(/\(( *)(\$(?!\$)[^$\n]+?\$)/g, '<span class="math-paren">($1$2</span>');
-        html = html.replace(/(\$(?!\$)[^$\n]+?\$|<em>[^<]{1,8}<\/em>)-([a-zA-Zåäöé]+)/g,
+        html = html.replace(/(<em>[^<]{1,8}<\/em>)-([a-zA-Zåäöé]+)/g,
             '<span class="var-compound">$1-$2</span>');
         html = html.replace(
             /(<em>[^<]{1,3}<\/em>[₀-₉ₓᵧ]*)([  ](?:=|≈|&lt;|&gt;|≤|≥|≠|∝)[  ])(−?(?:<em>[^<]{1,3}<\/em>[₀-₉ₓᵧ]*|\d[\d,.]*(?: [^\s<]{1,8}){0,3}))/g,

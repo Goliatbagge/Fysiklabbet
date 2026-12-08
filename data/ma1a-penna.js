@@ -5496,4 +5496,416 @@
   });
 
   /* ===== slut etapp 10 ===== */
+  /* ===== ma1a-6.5 till 6.7 (etapp 11) ===== */
+  /* Tabellerna för ma1a-6.5 är genererade tillsammans med textlösningarna (samma tal). */
+  var TVAPUNKT = {
+    "standard":{"x1":"3","y1":"1 346","x2":"8","y2":"3 091","dx":"5","dy":"1 745","k":"349","prod":"1 047","m":"299","sa":"Svar: 349 kr per månad","sb":"Svar: 299 kr","f":"y=349x+299"},
+    "barn":{"x1":"12","y1":"1 340","x2":"20","y2":"1 900","dx":"8","dy":"560","k":"70","prod":"840","m":"500","sa":"Svar: 70 kr per mil","sb":"Svar: 500 kr","f":"y=70x+500"},
+    "bygg":{"x1":"2","y1":"3 900","x2":"5","y2":"7 650","dx":"3","dy":"3 750","k":"1 250","prod":"2 500","m":"1 400","sa":"Svar: 1 250 kr per dag","sb":"Svar: 1 400 kr","f":"y=1 250x+1 400"},
+    "el":{"x1":"2","y1":"1 390","x2":"5","y2":"2 680","dx":"3","dy":"1 290","k":"430","prod":"860","m":"530","sa":"Svar: 430 kr per timme","sb":"Svar: 530 kr","f":"y=430x+530"},
+    "fordon":{"x1":"80","y1":"2 600","x2":"200","y2":"4 400","dx":"120","dy":"1 800","k":"15","prod":"1 200","m":"1 400","sa":"Svar: 15 kr per km","sb":"Svar: 1 400 kr","f":"y=15x+1 400"},
+    "frisor":{"x1":"120","y1":"10 800","x2":"150","y2":"12 000","dx":"30","dy":"1 200","k":"40","prod":"4 800","m":"6 000","sa":"Svar: 40 kr per kund","sb":"Svar: 6 000 kr","f":"y=40x+6 000"},
+    "handel":{"x1":"40","y1":"25 400","x2":"65","y2":"28 400","dx":"25","dy":"3 000","k":"120","prod":"4 800","m":"20 600","sa":"Svar: 120 kr per abonnemang","sb":"Svar: 20 600 kr","f":"y=120x+20 600"},
+    "hotell":{"x1":"20","y1":"13 400","x2":"35","y2":"19 400","dx":"15","dy":"6 000","k":"400","prod":"8 000","m":"5 400","sa":"Svar: 400 kr per deltagare","sb":"Svar: 5 400 kr","f":"y=400x+5 400"},
+    "industri":{"x1":"200","y1":"9 500","x2":"500","y2":"17 000","dx":"300","dy":"7 500","k":"25","prod":"5 000","m":"4 500","sa":"Svar: 25 kr per detalj","sb":"Svar: 4 500 kr","f":"y=25x+4 500"},
+    "natur":{"x1":"3","y1":"9 300","x2":"7","y2":"18 500","dx":"4","dy":"9 200","k":"2 300","prod":"6 900","m":"2 400","sa":"Svar: 2 300 kr per hektar","sb":"Svar: 2 400 kr","f":"y=2 300x+2 400"},
+    "restaurang":{"x1":"30","y1":"7 950","x2":"50","y2":"12 750","dx":"20","dy":"4 800","k":"240","prod":"7 200","m":"750","sa":"Svar: 240 kr per gäst","sb":"Svar: 750 kr","f":"y=240x+750"},
+    "vvs":{"x1":"3","y1":"2 140","x2":"6","y2":"3 760","dx":"3","dy":"1 620","k":"540","prod":"1 620","m":"520","sa":"Svar: 540 kr per timme","sb":"Svar: 520 kr","f":"y=540x+520"},
+    "vard":{"x1":"4","y1":"1 200","x2":"10","y2":"2 400","dx":"6","dy":"1 200","k":"200","prod":"800","m":"400","sa":"Svar: 200 kr per timme","sb":"Svar: 400 kr","f":"y=200x+400"}
+  };
+  var TARSLUT = {
+    "standard":{"m":"640","k":"32","xb":"12","prod":"384","yb":"256","n":"20","per":"resa","f":"y=640-32x","sb":"Svar: 256 kr kvar","sc":"Svar: Efter 20 resor"},
+    "barn":{"m":"4 800","k":"300","xb":"10","prod":"3 000","yb":"1 800","n":"16","per":"vecka","f":"y=4 800-300x","sb":"Svar: 1 800 kr kvar","sc":"Svar: Efter 16 veckor"},
+    "bygg":{"m":"900","k":"12","xb":"40","prod":"480","yb":"420","n":"75","per":"timme","f":"y=900-12x","sb":"Svar: 420 liter kvar","sc":"Svar: Efter 75 timmar"},
+    "el":{"m":"60","k":"0,15","xb":"200","prod":"30","yb":"30","n":"400","per":"km","f":"y=60-0,15x","sb":"Svar: 30 kWh kvar","sc":"Svar: 400 km"},
+    "fordon":{"m":"600","k":"0,3","xb":"800","prod":"240","yb":"360","n":"2 000","per":"km","f":"y=600-0,3x","sb":"Svar: 360 liter kvar","sc":"Svar: 2 000 km"},
+    "frisor":{"m":"1 000","k":"25","xb":"16","prod":"400","yb":"600","n":"40","per":"tvätt","f":"y=1 000-25x","sb":"Svar: 600 ml kvar","sc":"Svar: 40 tvättar"},
+    "handel":{"m":"480","k":"24","xb":"8","prod":"192","yb":"288","n":"20","per":"dag","f":"y=480-24x","sb":"Svar: 288 st kvar","sc":"Svar: Efter 20 dagar"},
+    "hotell":{"m":"1 200","k":"60","xb":"7","prod":"420","yb":"780","n":"20","per":"dag","f":"y=1 200-60x","sb":"Svar: 780 st kvar","sc":"Svar: Efter 20 dagar"},
+    "industri":{"m":"1 500","k":"60","xb":"10","prod":"600","yb":"900","n":"25","per":"timme","f":"y=1 500-60x","sb":"Svar: 900 kg kvar","sc":"Svar: Efter 25 timmar"},
+    "natur":{"m":"18","k":"0,6","xb":"12","prod":"7,2","yb":"10,8","n":"30","per":"dag","f":"y=18-0,6x","sb":"Svar: 10,8 ton kvar","sc":"Svar: Efter 30 dagar"},
+    "restaurang":{"m":"25","k":"1,25","xb":"8","prod":"10","yb":"15","n":"20","per":"dag","f":"y=25-1,25x","sb":"Svar: 15 kg kvar","sc":"Svar: Efter 20 dagar"},
+    "vvs":{"m":"3 000","k":"20","xb":"60","prod":"1 200","yb":"1 800","n":"150","per":"dygn","f":"y=3 000-20x","sb":"Svar: 1 800 liter kvar","sc":"Svar: Efter 150 dygn"},
+    "vard":{"m":"1 000","k":"125","xb":"3","prod":"375","yb":"625","n":"8","per":"timme","f":"y=1 000-125x","sb":"Svar: 625 ml kvar","sc":"Svar: Efter 8 timmar"}
+  };
+
+  /* Tabellerna för ma1a-6.6 och 6.7 är genererade tillsammans med textlösningarna (samma tal). */
+  var EXPMODELL = {
+    "standard":{"C":"24 000","a":"1,02","aRad":"a=1+0,02=1,02","n":5,"vb":"26 498","eqb":"≈","x1":11,"v1":"29 841","e1":"≈","x2":12,"v2":"30 438","e2":"≈","sb":"Svar: Cirka 26 498 invånare","sc":"Svar: Efter 12 år","okar":1,"G":"30 000"},
+    "barn":{"C":"350 000","a":"0,88","aRad":"a=1-0,12=0,88","n":3,"vb":"238 515","eqb":"≈","x1":4,"v1":"209 893","e1":"≈","x2":5,"v2":"184 706","e2":"≈","sb":"Svar: Cirka 238 515 kr","sc":"Svar: Efter 5 år","okar":0,"G":"200 000"},
+    "bygg":{"C":"3 000 000","a":"1,05","aRad":"a=1+0,05=1,05","n":4,"vb":"3 646 519","eqb":"≈","x1":5,"v1":"3 828 845","e1":"≈","x2":6,"v2":"4 020 287","e2":"≈","sb":"Svar: Cirka 3 646 519 kr","sc":"Svar: Efter 6 år","okar":1,"G":"4 000 000"},
+    "el":{"C":"75","a":"0,98","aRad":"a=1-0,02=0,98","n":5,"vb":"67,8","eqb":"≈","x1":11,"v1":"60,1","e1":"≈","x2":12,"v2":"58,9","e2":"≈","sb":"Svar: Cirka 67,8 kWh","sc":"Svar: Efter 12 år","okar":0,"G":"60"},
+    "fordon":{"C":"180 000","a":"0,86","aRad":"a=1-0,14=0,86","n":2,"vb":"133 128","eqb":"=","x1":3,"v1":"114 490","e1":"≈","x2":4,"v2":"98 461","e2":"≈","sb":"Svar: Cirka 133 128 kr","sc":"Svar: Efter 4 år","okar":0,"G":"100 000"},
+    "frisor":{"C":"80 000","a":"0,7","aRad":"a=1-0,30=0,7","n":3,"vb":"27 440","eqb":"=","x1":5,"v1":"13 446","e1":"≈","x2":6,"v2":"9 412","e2":"≈","sb":"Svar: 27 440 kr","sc":"Svar: Efter 6 år","okar":0,"G":"10 000"},
+    "handel":{"C":"40 000","a":"1,1","aRad":"a=1+0,10=1,1","n":6,"vb":"70 862","eqb":"≈","x1":9,"v1":"94 318","e1":"≈","x2":10,"v2":"103 750","e2":"≈","sb":"Svar: Cirka 70 862 kr","sc":"Svar: Efter 10 månader","okar":1,"G":"100 000"},
+    "hotell":{"C":"200","a":"1,15","aRad":"a=1+0,15=1,15","n":4,"vb":"350","eqb":"≈","x1":7,"v1":"532","e1":"≈","x2":8,"v2":"612","e2":"≈","sb":"Svar: Cirka 350 bokningar","sc":"Svar: Efter 8 månader","okar":1,"G":"600"},
+    "industri":{"C":"2 000 000","a":"0,75","aRad":"a=1-0,25=0,75","n":3,"vb":"843 750","eqb":"=","x1":4,"v1":"632 813","e1":"≈","x2":5,"v2":"474 609","e2":"≈","sb":"Svar: 843 750 kr","sc":"Svar: Efter 5 år","okar":0,"G":"500 000"},
+    "natur":{"C":"120","a":"1,3","aRad":"a=1+0,30=1,3","n":3,"vb":"264","eqb":"≈","x1":5,"v1":"446","e1":"≈","x2":6,"v2":"579","e2":"≈","sb":"Svar: Cirka 264 vildsvin","sc":"Svar: Efter 6 år","okar":1,"G":"500"},
+    "restaurang":{"C":"200","a":"2","aRad":"a=2","n":5,"vb":"6 400","eqb":"=","x1":8,"v1":"51 200","e1":"=","x2":9,"v2":"102 400","e2":"=","sb":"Svar: 6 400 bakterier","sc":"Svar: Efter 9 timmar","okar":1,"G":"100 000"},
+    "vvs":{"C":"20 000","a":"1,06","aRad":"a=1+0,06=1,06","n":4,"vb":"25 250","eqb":"≈","x1":6,"v1":"28 370","e1":"≈","x2":7,"v2":"30 073","e2":"≈","sb":"Svar: Cirka 25 250 kr","sc":"Svar: Efter 7 år","okar":1,"G":"30 000"},
+    "vard":{"C":"40","a":"0,8","aRad":"a=1-0,20=0,8","n":3,"vb":"20,5","eqb":"≈","x1":6,"v1":"10,5","e1":"≈","x2":7,"v2":"8,4","e2":"≈","sb":"Svar: Cirka 20,5 mg/l","sc":"Svar: Efter 7 timmar","okar":0,"G":"10"}
+  };
+  var MODELLER = {
+    "standard":{"C":"26 000","d":"700","a":"1,025","n1":4,"n2":10,"A1":"28 800","A2":"33 000","B1":"28 699","B2":"33 282","sb":"Svar: Jobb A","sc":"Svar: Jobb B"},
+    "barn":{"C":"27 500","d":"750","a":"1,025","n1":4,"n2":10,"A1":"30 500","A2":"35 000","B1":"30 355","B2":"35 202","sb":"Svar: Jobb A","sc":"Svar: Jobb B"},
+    "bygg":{"C":"31 000","d":"850","a":"1,025","n1":4,"n2":10,"A1":"34 400","A2":"39 500","B1":"34 218","B2":"39 683","sb":"Svar: Jobb A","sc":"Svar: Jobb B"},
+    "el":{"C":"40","d":"6","a":"1,12","n1":3,"n2":8,"A1":"58","A2":"88","B1":"56","B2":"99","sb":"Svar: Prognos A","sc":"Svar: Prognos B"},
+    "fordon":{"C":"30 000","d":"800","a":"1,025","n1":4,"n2":10,"A1":"33 200","A2":"38 000","B1":"33 114","B2":"38 403","sb":"Svar: Jobb A","sc":"Svar: Jobb B"},
+    "frisor":{"C":"120","d":"15","a":"1,1","n1":2,"n2":6,"A1":"150","A2":"210","B1":"145","B2":"213","sb":"Svar: Prognos A","sc":"Svar: Prognos B"},
+    "handel":{"C":"50 000","d":"6 000","a":"1,1","n1":3,"n2":8,"A1":"68 000","A2":"98 000","B1":"66 550","B2":"107 179","sb":"Svar: Prognos A","sc":"Svar: Prognos B"},
+    "hotell":{"C":"8 000","d":"650","a":"1,07","n1":3,"n2":8,"A1":"9 950","A2":"13 200","B1":"9 800","B2":"13 745","sb":"Svar: Prognos A","sc":"Svar: Prognos B"},
+    "industri":{"C":"400","d":"30","a":"1,07","n1":2,"n2":6,"A1":"460","A2":"580","B1":"458","B2":"600","sb":"Svar: Prognos A","sc":"Svar: Prognos B"},
+    "natur":{"C":"150","d":"45","a":"1,2","n1":2,"n2":6,"A1":"240","A2":"420","B1":"216","B2":"448","sb":"Svar: Prognos A","sc":"Svar: Prognos B"},
+    "restaurang":{"C":"27 000","d":"750","a":"1,025","n1":4,"n2":10,"A1":"30 000","A2":"34 500","B1":"29 803","B2":"34 562","sb":"Svar: Jobb A","sc":"Svar: Jobb B"},
+    "vvs":{"C":"20 000","d":"900","a":"1,04","n1":3,"n2":10,"A1":"22 700","A2":"29 000","B1":"22 497","B2":"29 605","sb":"Svar: Prognos A","sc":"Svar: Prognos B"},
+    "vard":{"C":"28 500","d":"750","a":"1,025","n1":4,"n2":10,"A1":"31 500","A2":"36 000","B1":"31 459","B2":"36 482","sb":"Svar: Jobb A","sc":"Svar: Jobb B"}
+  };
+
+  /* ======== Kapitel 6: linjära funktioner, exponentialfunktioner och
+   * modeller (ma1a-6.5 till 6.7). Samma hjälpare som för 6.1–6.4. */
+
+  /* -------- två värden → k, m och formel (ma1a-6.5 ex 1). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-tvapunkt', function (cfg, F) {
+    var d = variant(TVAPUNKT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['a) k är ändringen i y delad']],
+      [['med ändringen i x.']]
+    ], 0);
+    y = 230;
+    xx = T.str('a) k=', padL, y);
+    T.fracH(d.y2 + '-' + d.y1, d.x2 + '-' + d.x1, xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = T.str('=', padL, y);
+    xx = T.fracH(d.dy, d.dx, xx, y);
+    T.str('=' + d.k, xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, d.sa, padL, y);
+    tanke(y, [
+      [['b) Från x=' + d.x1 + ' tillbaka till x=0']],
+      [['minskar y med ' + d.x1 + '·' + d.k + '.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b) m=' + d.y1 + '-' + d.x1 + '·' + d.k, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('m=' + d.y1 + '-' + d.prod + '=' + d.m, padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sb, padL, y);
+    tanke(y, [
+      [['c) Jag sätter in k och m']],
+      [['i y=kx+m.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c) ' + d.f, padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: ' + d.f, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- läs av k och m (ma1a-6.5 ex 2). Ingen variant. Grafen
+   * y = −2x + 6 för 0 ≤ x ≤ 3 står i uppgiften och är given. */
+  window.HANDSKRIFT.registrera('ma1a-kmgraf', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    var A = k6axlar(T, F, { oy: k6oy(14), xsc: 0.5, ysc: 0.5, xmax: 4, ymax: 7,
+      xlab: 'x', ylab: 'y', xt: k6steg(1, 4, 1), yt: k6steg(1, 7, 1) });
+    V.forritad(T, function () {
+      A.rita();
+      A.rule([A.X(0), A.Y(6)], [A.X(3), A.Y(0)], V.BLUE);
+    });
+    var gb = A.oy + 1.9 * F;
+    tanke(gb, [
+      [['a) m är där linjen skär']],
+      [['y-axeln.']]
+    ], 0);
+    T.acts.push({ kind: 'stroke', pts: V.ringPts(A.X(0), A.Y(6), 12, 12), color: V.BLUE });
+    T.pause(200);
+    y = gb + 2.6 * F;
+    T.str('a) m=6', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: m=6', padL, y);
+    tanke(y, [
+      [['b) Ett steg åt höger: linjen']],
+      [['går 2 steg nedåt.']]
+    ]);
+    A.stair(0, 6, 1, 4, '1', '-2', { pilar: true });
+    T.pause(200);
+    y += 3.4 * F;
+    T.str('b) k=-2', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: k=-2', padL, y);
+    tanke(y, [
+      [['c) k och m i y=kx+m.']]
+    ]);
+    y += 3.0 * F;
+    T.str('c) y=-2x+6', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: y=-2x+6', padL, y);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- när tar det slut? (ma1a-6.5 ex 3). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-tarslut', function (cfg, F) {
+    var d = variant(TARSLUT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['a) Startvärdet minskar lika']],
+      [['mycket för varje ' + d.per + ': k är']],
+      [['negativt.']]
+    ], 0);
+    y = 230;
+    T.str('a) ' + d.f, padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: ' + d.f, padL, y);
+    tanke(y, [
+      [['b) Jag sätter in x=' + d.xb + '.']]
+    ]);
+    y += 3.0 * F;
+    T.str('b) y=' + d.m + '-' + d.k + '·' + d.xb, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('y=' + d.m + '-' + d.prod + '=' + d.yb, padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sb, padL, y);
+    tanke(y, [
+      [['c) Slut när hela startvärdet']],
+      [['är förbrukat.']]
+    ]);
+    y += 3.6 * F;
+    xx = T.str('c) ', padL, y);
+    xx = T.fracH(d.m, d.k, xx, y);
+    T.str('=' + d.n, xx, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k1svar(T, d.sc, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- skriv en exponentialfunktion (ma1a-6.6 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-expformel', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['a) Ökning med 5 %: jag lägger']],
+      [['till 0,05 till 1.']]
+    ], 0);
+    y = 230;
+    T.str('a) a=1+0,05=1,05', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('y=2 000·1,05^x', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: y=2 000·1,05^x', padL, y);
+    tanke(y, [
+      [['b) Minskning med 20 %: jag']],
+      [['drar 0,20 från 1.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b) a=1-0,20=0,80', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('y=800·0,8^x', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: y=800·0,8^x', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- exponentiell modell (ma1a-6.6 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-expmodell', function (cfg, F) {
+    var d = variant(EXPMODELL, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['a) y=C·a^x: startvärdet C och']],
+      [['förändringsfaktorn a.']]
+    ], 0);
+    y = 230;
+    T.str('a) ' + d.aRad, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('y=' + d.C + '·' + d.a + '^x', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: y=' + d.C + '·' + d.a + '^x', padL, y);
+    tanke(y, [
+      [['b) Jag sätter in x=' + d.n + '.']]
+    ]);
+    y += 3.0 * F;
+    T.str('b) y=' + d.C + '·' + d.a + upph(d.n), padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    T.str(d.eqb + d.vb, padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sb, padL, y);
+    tanke(y, [
+      [['c) Jag prövar olika x med']],
+      [['räknaren.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c) ' + d.C + '·' + d.a + upph(d.x1) + d.e1 + d.v1, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str(d.C + '·' + d.a + upph(d.x2) + d.e2 + d.v2, padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [[(d.okar ? 'Över ' : 'Under ') + d.G + ' först efter']],
+      [['x=' + d.x2 + '.']]
+    ]);
+    y += 3.4 * F;
+    k1svar(T, d.sc, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- ökar eller minskar? (ma1a-6.6 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-expavlas', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['Faktorn i procentform: under']],
+      [['100 % minskar, över ökar.']]
+    ], 0);
+    y = 230;
+    [['a) 0,93=93 %', '100 %-93 %=7 %', 'Svar: Minskar med 7 %'],
+     ['b) 1,35=135 %', '135 %-100 %=35 %', 'Svar: Ökar med 35 %'],
+     ['c) 1,004=100,4 %', '100,4 %-100 %=0,4 %', 'Svar: Ökar med 0,4 %']].forEach(function (r, i) {
+      if (i) y += 3.0 * F;
+      T.str(r[0], padL, y);
+      T.stepEnd();
+      y += 2.4 * F;
+      T.str(r[1], padL, y);
+      T.stepEnd();
+      y += 2.2 * F;
+      k1svar(T, r[2], padL, y);
+    });
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- linjär eller exponentiell? (ma1a-6.7 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-linexp', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    T.F = F;
+    tanke(20, [
+      [['Lika skillnad: linjär.']],
+      [['Lika kvot: exponentiell.']]
+    ], 0);
+    y = 230;
+    k1rubrik(T, 'A: skillnaderna', padL, y, F);
+    ['230-200=30', '260-230=30', '290-260=30'].forEach(function (s, i) {
+      y += 2.2 * F;
+      T.str(s, padL, y);
+    });
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: Linjär, y=30x+200', padL, y);
+    tanke(y, [
+      [['B: skillnaderna 40 och 48']],
+      [['är olika. Jag räknar kvoten.']]
+    ]);
+    y += 3.8 * F;
+    k1rubrik(T, 'B: kvoterna', padL, y, F);
+    y += 2.6 * F;
+    k6kvoter(T, [['240', '200', '1,2'], ['288', '240', '1,2'], ['345,6', '288', '1,2']], padL, y);
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Exponentiell, y=200·1,2^x', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- lika mycket eller samma procent? (ma1a-6.7 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-modeller', function (cfg, F) {
+    var d = variant(MODELLER, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['A ökar lika mycket: linjär.']],
+      [['B ökar med samma procent:']],
+      [['exponentiell.']]
+    ], 0);
+    y = 250;
+    k1rubrik(T, 'a) A linjär, B exponentiell', padL, y, F);
+    y = k6svarRader(T, ['Svar: A: y=' + d.d + 'x+' + d.C, 'B: y=' + d.C + '·' + d.a + '^x'], padL, y, F);
+    tanke(y, [
+      [['b) Jag sätter in x=' + d.n1 + ' i']],
+      [['båda formlerna.']]
+    ]);
+    y += 3.6 * F;
+    T.str('b) A: ' + d.d + '·' + d.n1 + '+' + d.C + '=' + d.A1, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('B: ' + d.C + '·' + d.a + upph(d.n1) + '≈' + d.B1, padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sb, padL, y);
+    tanke(y, [
+      [['c) Nu x=' + d.n2 + '.']]
+    ]);
+    y += 3.0 * F;
+    T.str('c) A: ' + d.d + '·' + d.n2 + '+' + d.C + '=' + d.A2, padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('B: ' + d.C + '·' + d.a + upph(d.n2) + '≈' + d.B2, padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Procenten räknas på allt']],
+      [['större värden: B går förbi.']]
+    ]);
+    y += 3.4 * F;
+    k1svar(T, d.sc, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- två sätt att minska utsläppen (ma1a-6.7 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-utslapp', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [
+      [['A: minus 35 varje år, linjär.']],
+      [['B: minus 7 %, a=1-0,07=0,93.']]
+    ], 0);
+    y = 250;
+    k1rubrik(T, 'a) A linjär, B exponentiell', padL, y, F);
+    y = k6svarRader(T, ['Svar: A: y=800-35x', 'B: y=800·0,93^x'], padL, y, F);
+    tanke(y, [
+      [['b) Jag sätter in x=10.']]
+    ]);
+    y += 3.0 * F;
+    T.str('b) A: y=800-35·10=450', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('B: y=800·0,93^1^0≈387', padL, y);
+    T.stepEnd();
+    tanke(y, [
+      [['Målet är högst 400 ton.']],
+      [['Bara B klarar det.']]
+    ]);
+    y += 3.4 * F;
+    k1svar(T, 'Svar: Förslag B når målet', padL, y);
+    tanke(y, [
+      [['c) Varje år gånger 0,93: det']],
+      [['blir mindre men aldrig 0.']]
+    ]);
+    y += 3.6 * F;
+    T.str('c) 800·0,93·0,93·0,93...>0', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    y = k6svarRader(T, ['Svar: Nej. Utsläppen minskar hela', 'tiden men blir aldrig exakt noll'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 11 ===== */
 })();

@@ -28167,6 +28167,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-6.5': [
+  {
+    question: 'Linjen har ekvationen $y = 5x + 20$. Vad är $m$?',
+    choices: [
+      '5',
+      '20',
+      '25',
+      '$x$',
+    ],
+    correct: 1,
+    why: [
+      '5 är $k$, talet framför $x$.',
+      '$m$ är talet som står ensamt.',
+      'Talen ska inte adderas.',
+      '$x$ är variabeln.',
+    ],
+  },
+  {
+    question: 'En linje har $k = -3$. Hur ser den ut?',
+    choices: [
+      'Den stiger åt höger.',
+      'Den är vågrät.',
+      'Den sjunker åt höger.',
+      'Den går alltid genom origo.',
+    ],
+    correct: 2,
+    why: [
+      'Då skulle $k$ vara positivt.',
+      'Då skulle $k$ vara 0.',
+      'Negativt $k$ betyder att $y$ minskar när $x$ ökar.',
+      'Det avgör $m$, inte $k$.',
+    ],
+  },
+  {
+    question: 'En fast avgift på 200 kr plus 50 kr per timme. Vilken formel ger kostnaden $y$ kr för $x$ timmar?',
+    choices: [
+      '$y = 200x + 50$',
+      '$y = 250x$',
+      '$y = 50x - 200$',
+      '$y = 50x + 200$',
+    ],
+    correct: 3,
+    why: [
+      'Det är timpriset som ska gånger $x$.',
+      'Den fasta avgiften betalas bara en gång.',
+      'Den fasta avgiften ska läggas till.',
+      'Timpriset är $k$ och den fasta avgiften $m$.',
+    ],
+  },
+  {
+    question: 'En rät linje går genom $(0, 2)$ och $(1, 6)$. Vad är $k$?',
+    choices: [
+      '4',
+      '2',
+      '6',
+      '8',
+    ],
+    correct: 0,
+    why: [
+      '$y$ ökar med 4 när $x$ ökar med 1.',
+      '2 är $m$.',
+      '6 är $y$ när $x = 1$.',
+      'Talen ska inte adderas.',
+    ],
+  },
+],
+'ma1a-6.6': [
+  {
+    question: 'Vilken förändringsfaktor hör till en minskning med 8 %?',
+    choices: [
+      '1,08',
+      '0,08',
+      '0,92',
+      '0,8',
+    ],
+    correct: 2,
+    why: [
+      'Det är en ökning med 8 %.',
+      'Det är 8 %, inte det som blir kvar.',
+      '$100\\ \\% - 8\\ \\% = 92\\ \\%$.',
+      'Det är en minskning med 20 %.',
+    ],
+  },
+  {
+    question: 'I formeln $y = 450 \\cdot 1{,}03^x$, vad är 450?',
+    choices: [
+      'Startvärdet',
+      'Förändringsfaktorn',
+      'Ökningen per år',
+      'Värdet efter ett år',
+    ],
+    correct: 0,
+    why: [
+      'Talet framför förändringsfaktorn är $y$ när $x = 0$.',
+      'Förändringsfaktorn är 1,03.',
+      'Ökningen är 3 % per år.',
+      'Efter ett år är värdet $450 \\cdot 1{,}03$.',
+    ],
+  },
+  {
+    question: 'Hur ändras $y = C \\cdot a^x$ när $a = 0{,}9$?',
+    choices: [
+      '$y$ ökar.',
+      '$y$ är konstant.',
+      '$y$ blir negativt.',
+      '$y$ minskar med 10 % per steg.',
+    ],
+    correct: 3,
+    why: [
+      '$a$ är mindre än 1.',
+      'Då skulle $a$ vara 1.',
+      'Ett positivt tal gånger 0,9 är positivt.',
+      '0,9 är 90 %, alltså 10 % mindre.',
+    ],
+  },
+  {
+    question: '500 ökar med 10 % två år i rad. Vad blir det?',
+    choices: [
+      '600',
+      '605',
+      '610',
+      '550',
+    ],
+    correct: 1,
+    why: [
+      'Andra årets ökning räknas på 550, inte på 500.',
+      '$500 \\cdot 1{,}1^2 = 605$.',
+      'Kontrollera beräkningen: $550 \\cdot 1{,}1$.',
+      'Det är bara efter ett år.',
+    ],
+  },
+],
+'ma1a-6.7': [
+  {
+    question: '$y$ ökar med 40 i varje steg. Vilken sorts modell passar?',
+    choices: [
+      'Exponentiell',
+      'Linjär',
+      'Ingen av dem',
+      'Båda',
+    ],
+    correct: 1,
+    why: [
+      'Exponentiell betyder samma procent, inte samma antal.',
+      'Samma ökning i varje steg är linjärt.',
+      'Det är en linjär ökning.',
+      'Bara en av dem passar.',
+    ],
+  },
+  {
+    question: 'Kvoten mellan två värden i rad är alltid 1,05. Vilken modell passar?',
+    choices: [
+      'Linjär med $k = 1{,}05$',
+      'Proportionell',
+      'Exponentiell med $a = 1{,}05$',
+      'Linjär med $k = 5$',
+    ],
+    correct: 2,
+    why: [
+      'En linjär modell har samma skillnad, inte samma kvot.',
+      'En proportionalitet har samma kvot $\\dfrac{y}{x}$, inte mellan värden i rad.',
+      'Samma kvot i varje steg är exponentiellt.',
+      'Det är en ökning med 5 %, inte med 5.',
+    ],
+  },
+  {
+    question: 'Modell A ökar med 100 per år och modell B med 10 % per år, båda från 1 000. Vad händer efter lång tid?',
+    choices: [
+      'B blir störst.',
+      'A är alltid störst.',
+      'De är alltid lika stora.',
+      'B blir mindre och mindre.',
+    ],
+    correct: 0,
+    why: [
+      '10 % räknas på ett allt större värde, så B går förbi A.',
+      'B går till slut förbi A.',
+      'De ökar på olika sätt.',
+      'B ökar, eftersom $a = 1{,}1$.',
+    ],
+  },
+  {
+    question: 'Vilken sorts minskning når aldrig noll?',
+    choices: [
+      'Linjär',
+      'Proportionell',
+      'Båda',
+      'Exponentiell',
+    ],
+    correct: 3,
+    why: [
+      'Den drar bort lika mycket varje gång och når noll.',
+      'Det är ingen minskning över tid.',
+      'Bara en av dem.',
+      'Man multiplicerar med ett tal mindre än 1, och det blir aldrig noll.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

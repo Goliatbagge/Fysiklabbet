@@ -274497,6 +274497,1497 @@ $$ \\dfrac{350\\,000}{100\\,000} = 3{,}5 $$
 **Svar:** Nej, fler målare ger kortare tid.`,
         },
     ],
+    'ma1a-6.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Linjen har ekvationen $y = 3x + 2$. Vilka värden har $k$ och $m$?`,
+            choices: [
+                `$k = 2$ och $m = 3$`,
+                `$k = 3$ och $m = -2$`,
+                `$k = 5$ och $m = 0$`,
+                `$k = 3$ och $m = 2$`,
+            ],
+            correct: 3,
+            solution: `I $y = kx + m$ står $k$ framför $x$ och $m$ ensamt.
+
+**Svar:** $k = 3$ och $m = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$y = 4x + 1$. Beräkna $y$ när $x = 5$.`,
+            answer: { value: 21, unit: '' },
+            solution: `Vi sätter in $x = 5$:
+
+$$ y = 4 \\cdot 5 + 1 = 20 + 1 = 21 $$
+
+**Svar:** $y = 21$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I vilket värde på $y$ skär linjen $y = 2x + 7$ *y*-axeln?`,
+            answer: { value: 7, unit: '' },
+            solution: `Linjen skär *y*-axeln där $x = 0$. Då är $y = 2 \\cdot 0 + 7 = 7$, alltså $m$.
+
+**Svar:** $y = 7$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken av linjerna sjunker åt höger?`,
+            choices: [
+                `$y = 2x + 5$`,
+                `$y = x - 3$`,
+                `$y = -3x + 4$`,
+                `$y = 0{,}5x$`,
+            ],
+            correct: 2,
+            solution: `En linje sjunker när $k$ är negativt. Bara $y = -3x + 4$ har negativt $k$.
+
+**Svar:** $y = -3x + 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En taxiresa kostar 45 kr i startavgift plus 14 kr per kilometer. Vilken formel ger priset $y$ kr för $x$ km?`,
+            choices: [
+                `$y = 45x + 14$`,
+                `$y = 14x - 45$`,
+                `$y = 14x + 45$`,
+                `$y = 59x$`,
+            ],
+            correct: 2,
+            solution: `Priset per kilometer är $k = 14$ och startavgiften är $m = 45$.
+
+**Svar:** $y = 14x + 45$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Grafen visar en rät linje. Bestäm $k$.
+
+<svg viewBox="-16 -35 211 274" width="286" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rät linje som börjar i 1 på y-axeln och går genom punkten 2 och 5."><line x1="0.0" y1="0.0" x2="0.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40.0" y1="0.0" x2="40.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="80.0" y1="0.0" x2="80.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160.0" y1="0.0" x2="160.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="198.0" x2="160.0" y2="198.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="176.0" x2="160.0" y2="176.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="154.0" x2="160.0" y2="154.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="132.0" x2="160.0" y2="132.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="110.0" x2="160.0" y2="110.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="88.0" x2="160.0" y2="88.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="66.0" x2="160.0" y2="66.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="44.0" x2="160.0" y2="44.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="22.0" x2="160.0" y2="22.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="160.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="198.0" x2="184.0" y2="198.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="192.0,198.0 182.0,193.5 182.0,202.5" fill="#1f2530"/><line x1="0.0" y1="198.0" x2="0.0" y2="-13.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-21.2 -4.5,-11.2 4.5,-11.2" fill="#1f2530"/><text x="192.0" y="232.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-19.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="40.0" y="214.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="80.0" y="214.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="120.0" y="214.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="160.0" y="214.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="-6.0" y="180.0" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="158.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="136.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="114.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="92.0" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="70.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="48.0" font-size="12" text-anchor="end" fill="#1f2530">7</text><text x="-6.0" y="26.0" font-size="12" text-anchor="end" fill="#1f2530">8</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">9</text><path d="M0.0 176.0 L160.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            answer: { value: 2, unit: '' },
+            solution: `Linjen går genom $(0, 1)$ och $(2, 5)$. När $x$ ökar med 2 ökar $y$ med 4:
+
+$$ k = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{4}{2} = 2 $$
+
+**Svar:** $k = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rät linje går genom punkterna $(1, 5)$ och $(3, 9)$. Bestäm $k$.`,
+            answer: { value: 2, unit: '' },
+            solution: `Vi delar ändringen i $y$ med ändringen i $x$:
+
+$$ k = \\dfrac{9 - 5}{3 - 1} = \\dfrac{4}{2} = 2 $$
+
+**Svar:** $k = 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett gym tar en startavgift när man blir medlem och sedan en avgift per månad. Efter 3 månader har Noah betalat 1 346 kr och efter 8 månader 3 091 kr. Kostnaden $y$ kr efter $x$ månader är en linjär funktion. Hur mycket har Noah betalat efter ett år?`,
+            answer: { value: 4487, unit: 'kr' },
+            solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{3\\,091 - 1\\,346}{8 - 3} = \\dfrac{1\\,745}{5} = 349 $$
+
+$$ m = 1\\,346 - 3 \\cdot 349 = 299 $$
+
+Formeln är $y = 349x + 299$. Vi sätter in $x = 12$:
+
+$$ y = 349 \\cdot 12 + 299 = 4\\,487 $$
+
+**Svar:** Efter ett år har Noah betalat 4 487 kr.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidsgården hyr en minibuss till utflykter. Hyran är en fast avgift plus ett pris per mil. En utflykt på 12 mil kostade 1 340 kr och en på 20 mil kostade 1 900 kr. Kostnaden $y$ kr för $x$ mil är en linjär funktion. Hur mycket kostar en utflykt på 35 mil?`,
+                    answer: { value: 2950, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{1\\,900 - 1\\,340}{20 - 12} = \\dfrac{560}{8} = 70 $$
+
+$$ m = 1\\,340 - 12 \\cdot 70 = 500 $$
+
+Formeln är $y = 70x + 500$. Vi sätter in $x = 35$:
+
+$$ y = 70 \\cdot 35 + 500 = 2\\,950 $$
+
+**Svar:** En utflykt på 35 mil kostar 2 950 kr.`,
+                },
+                bygg: {
+                    question: `En byggfirma hyr en minigrävare. Hyran är en fast avgift för transporten plus ett pris per dag. Två dagar kostade 3 900 kr och fem dagar 7 650 kr. Kostnaden $y$ kr för $x$ dagar är en linjär funktion. Hur mycket kostar det att hyra grävaren i 8 dagar?`,
+                    answer: { value: 11400, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{7\\,650 - 3\\,900}{5 - 2} = \\dfrac{3\\,750}{3} = 1\\,250 $$
+
+$$ m = 3\\,900 - 2 \\cdot 1\\,250 = 1\\,400 $$
+
+Formeln är $y = 1\\,250x + 1\\,400$. Vi sätter in $x = 8$:
+
+$$ y = 1\\,250 \\cdot 8 + 1\\,400 = 11\\,400 $$
+
+**Svar:** Att hyra grävaren i 8 dagar kostar 11 400 kr.`,
+                },
+                el: {
+                    question: `En elektriker tar en avgift för framkörningen och sedan ett pris per timme. Ett jobb på 2 timmar kostade 1 390 kr och ett jobb på 5 timmar 2 680 kr. Kostnaden $y$ kr för $x$ timmar är en linjär funktion. Hur mycket kostar ett jobb på 7 timmar?`,
+                    answer: { value: 3540, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{2\\,680 - 1\\,390}{5 - 2} = \\dfrac{1\\,290}{3} = 430 $$
+
+$$ m = 1\\,390 - 2 \\cdot 430 = 530 $$
+
+Formeln är $y = 430x + 530$. Vi sätter in $x = 7$:
+
+$$ y = 430 \\cdot 7 + 530 = 3\\,540 $$
+
+**Svar:** Ett jobb på 7 timmar kostar 3 540 kr.`,
+                },
+                fordon: {
+                    question: `Ett åkeri tar ett fast startpris för en transport och sedan ett pris per kilometer. En transport på 80 km kostade 2 600 kr och en på 200 km kostade 4 400 kr. Kostnaden $y$ kr för $x$ km är en linjär funktion. Hur mycket kostar en transport på 350 km?`,
+                    answer: { value: 6650, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{4\\,400 - 2\\,600}{200 - 80} = \\dfrac{1\\,800}{120} = 15 $$
+
+$$ m = 2\\,600 - 80 \\cdot 15 = 1\\,400 $$
+
+Formeln är $y = 15x + 1\\,400$. Vi sätter in $x = 350$:
+
+$$ y = 15 \\cdot 350 + 1\\,400 = 6\\,650 $$
+
+**Svar:** En transport på 350 km kostar 6 650 kr.`,
+                },
+                frisor: {
+                    question: `Mira hyr en stol i en salong. Hon betalar en fast hyra per månad plus en avgift för varje kund, som täcker produkterna. En månad med 120 kunder kostade 10 800 kr och en månad med 150 kunder 12 000 kr. Kostnaden $y$ kr för $x$ kunder är en linjär funktion. Hur mycket kostar en månad med 170 kunder?`,
+                    answer: { value: 12800, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{12\\,000 - 10\\,800}{150 - 120} = \\dfrac{1\\,200}{30} = 40 $$
+
+$$ m = 10\\,800 - 120 \\cdot 40 = 6\\,000 $$
+
+Formeln är $y = 40x + 6\\,000$. Vi sätter in $x = 170$:
+
+$$ y = 40 \\cdot 170 + 6\\,000 = 12\\,800 $$
+
+**Svar:** En månad med 170 kunder kostar 12 800 kr.`,
+                },
+                handel: {
+                    question: `Ali säljer mobilabonnemang. Han får en fast månadslön plus provision för varje abonnemang han säljer. En månad sålde han 40 abonnemang och fick 25 400 kr. En annan månad sålde han 65 och fick 28 400 kr. Lönen $y$ kr för $x$ sålda abonnemang är en linjär funktion. Hur mycket får han i lön en månad då han säljer 80 abonnemang?`,
+                    answer: { value: 30200, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{28\\,400 - 25\\,400}{65 - 40} = \\dfrac{3\\,000}{25} = 120 $$
+
+$$ m = 25\\,400 - 40 \\cdot 120 = 20\\,600 $$
+
+Formeln är $y = 120x + 20\\,600$. Vi sätter in $x = 80$:
+
+$$ y = 120 \\cdot 80 + 20\\,600 = 30\\,200 $$
+
+**Svar:** Han får 30 200 kr.`,
+                },
+                hotell: {
+                    question: `Ett hotell säljer konferenspaket. Priset är en fast lokalhyra plus ett pris per deltagare för mat och fika. En konferens med 20 deltagare kostade 13 400 kr och en med 35 deltagare 19 400 kr. Kostnaden $y$ kr för $x$ deltagare är en linjär funktion. Hur mycket kostar en konferens med 48 deltagare?`,
+                    answer: { value: 24600, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{19\\,400 - 13\\,400}{35 - 20} = \\dfrac{6\\,000}{15} = 400 $$
+
+$$ m = 13\\,400 - 20 \\cdot 400 = 5\\,400 $$
+
+Formeln är $y = 400x + 5\\,400$. Vi sätter in $x = 48$:
+
+$$ y = 400 \\cdot 48 + 5\\,400 = 24\\,600 $$
+
+**Svar:** En konferens med 48 deltagare kostar 24 600 kr.`,
+                },
+                industri: {
+                    question: `En verkstad tillverkar detaljer på beställning. Priset är en fast kostnad för att ställa in maskinen plus ett pris per detalj. En order på 200 detaljer kostade 9 500 kr och en på 500 detaljer 17 000 kr. Kostnaden $y$ kr för $x$ detaljer är en linjär funktion. Hur mycket kostar en order på 1 200 detaljer?`,
+                    answer: { value: 34500, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{17\\,000 - 9\\,500}{500 - 200} = \\dfrac{7\\,500}{300} = 25 $$
+
+$$ m = 9\\,500 - 200 \\cdot 25 = 4\\,500 $$
+
+Formeln är $y = 25x + 4\\,500$. Vi sätter in $x = 1\\,200$:
+
+$$ y = 25 \\cdot 1\\,200 + 4\\,500 = 34\\,500 $$
+
+**Svar:** En order på 1 200 detaljer kostar 34 500 kr.`,
+                },
+                natur: {
+                    question: `Ett skogsföretag gör markberedning inför plantering. Priset är en fast avgift för att flytta maskinen till platsen plus ett pris per hektar. 3 hektar kostade 9 300 kr och 7 hektar kostade 18 500 kr. Kostnaden $y$ kr för $x$ hektar är en linjär funktion. Hur mycket kostar markberedning av 12 hektar?`,
+                    answer: { value: 30000, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{18\\,500 - 9\\,300}{7 - 3} = \\dfrac{9\\,200}{4} = 2\\,300 $$
+
+$$ m = 9\\,300 - 3 \\cdot 2\\,300 = 2\\,400 $$
+
+Formeln är $y = 2\\,300x + 2\\,400$. Vi sätter in $x = 12$:
+
+$$ y = 2\\,300 \\cdot 12 + 2\\,400 = 30\\,000 $$
+
+**Svar:** 12 hektar kostar 30 000 kr.`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar en fast avgift för leverans och dukning plus ett pris per gäst. En fest med 30 gäster kostade 7 950 kr och en med 50 gäster 12 750 kr. Kostnaden $y$ kr för $x$ gäster är en linjär funktion. Hur mycket kostar en fest med 75 gäster?`,
+                    answer: { value: 18750, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{12\\,750 - 7\\,950}{50 - 30} = \\dfrac{4\\,800}{20} = 240 $$
+
+$$ m = 7\\,950 - 30 \\cdot 240 = 750 $$
+
+Formeln är $y = 240x + 750$. Vi sätter in $x = 75$:
+
+$$ y = 240 \\cdot 75 + 750 = 18\\,750 $$
+
+**Svar:** En fest med 75 gäster kostar 18 750 kr.`,
+                },
+                vvs: {
+                    question: `En rörmokare tar en avgift för framkörningen och sedan ett pris per timme. Ett jobb på 3 timmar kostade 2 140 kr och ett jobb på 6 timmar 3 760 kr. Kostnaden $y$ kr för $x$ timmar är en linjär funktion. Hur mycket kostar ett jobb på 9 timmar?`,
+                    answer: { value: 5380, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{3\\,760 - 2\\,140}{6 - 3} = \\dfrac{1\\,620}{3} = 540 $$
+
+$$ m = 2\\,140 - 3 \\cdot 540 = 520 $$
+
+Formeln är $y = 540x + 520$. Vi sätter in $x = 9$:
+
+$$ y = 540 \\cdot 9 + 520 = 5\\,380 $$
+
+**Svar:** Ett jobb på 9 timmar kostar 5 380 kr.`,
+                },
+                vard: {
+                    question: `En kommun tar ut en avgift för hemtjänst: en fast månadsavgift för trygghetslarmet plus en avgift per timme hemtjänst. En månad med 4 timmar kostade 1 200 kr och en månad med 10 timmar 2 400 kr. Avgiften $y$ kr för $x$ timmar är en linjär funktion. Hur stor blir avgiften en månad med 7 timmar?`,
+                    answer: { value: 1800, unit: 'kr' },
+                    solution: `Först räknar vi ut $k$ och $m$:
+
+$$ k = \\dfrac{2\\,400 - 1\\,200}{10 - 4} = \\dfrac{1\\,200}{6} = 200 $$
+
+$$ m = 1\\,200 - 4 \\cdot 200 = 400 $$
+
+Formeln är $y = 200x + 400$. Vi sätter in $x = 7$:
+
+$$ y = 200 \\cdot 7 + 400 = 1\\,800 $$
+
+**Svar:** Avgiften blir 1 800 kr.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Moa laddar sitt busskort med 640 kr. Varje resa kostar 32 kr. Hur mycket finns kvar efter 15 resor?`,
+            answer: { value: 160, unit: 'kr' },
+            solution: `Formeln är $y = 640 - 32x$, där $x$ är antalet resor. Vi sätter in $x = 15$:
+
+$$ y = 640 - 32 \\cdot 15 = 640 - 480 = 160 $$
+
+**Svar:** Det finns 160 kr kvar.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritids har 4 800 kr i materialbudget för terminen. Varje vecka går det åt material för 300 kr. Hur mycket finns kvar efter 6 veckor?`,
+                    answer: { value: 3000, unit: 'kr' },
+                    solution: `Formeln är $y = 4\\,800 - 300x$, där $x$ är antalet veckor. Vi sätter in $x = 6$:
+
+$$ y = 4\\,800 - 300 \\cdot 6 = 4\\,800 - 1\\,800 = 3\\,000 $$
+
+**Svar:** Det finns 3 000 kr kvar.`,
+                },
+                bygg: {
+                    question: `Dieseltanken på en byggarbetsplats rymmer 900 liter. Hjullastaren drar 12 liter diesel per timme. Hur mycket finns kvar efter 55 timmar?`,
+                    answer: { value: 240, unit: 'liter' },
+                    solution: `Formeln är $y = 900 - 12x$, där $x$ är antalet timmar. Vi sätter in $x = 55$:
+
+$$ y = 900 - 12 \\cdot 55 = 900 - 660 = 240 $$
+
+**Svar:** Det finns 240 liter kvar.`,
+                },
+                el: {
+                    question: `Batteriet i en elbil innehåller 60 kWh när det är fulladdat. Bilen använder 0,15 kWh per kilometer. Hur mycket finns kvar efter 320 km?`,
+                    answer: { value: 12, unit: 'kWh' },
+                    solution: `Formeln är $y = 60 - 0{,}15x$, där $x$ är antalet km. Vi sätter in $x = 320$:
+
+$$ y = 60 - 0{,}15 \\cdot 320 = 60 - 48 = 12 $$
+
+**Svar:** Det finns 12 kWh kvar.`,
+                },
+                fordon: {
+                    question: `Tanken på en lastbil rymmer 600 liter diesel. Lastbilen drar 0,3 liter per kilometer. Hur mycket finns kvar efter 1 500 km?`,
+                    answer: { value: 150, unit: 'liter' },
+                    solution: `Formeln är $y = 600 - 0{,}3x$, där $x$ är antalet km. Vi sätter in $x = 1\\,500$:
+
+$$ y = 600 - 0{,}3 \\cdot 1\\,500 = 600 - 450 = 150 $$
+
+**Svar:** Det finns 150 liter kvar.`,
+                },
+                frisor: {
+                    question: `Salongen har en flaska med 1 000 ml schampo. Varje hårtvätt går åt 25 ml. Hur mycket finns kvar efter 30 tvättar?`,
+                    answer: { value: 250, unit: 'ml' },
+                    solution: `Formeln är $y = 1\\,000 - 25x$, där $x$ är antalet tvättar. Vi sätter in $x = 30$:
+
+$$ y = 1\\,000 - 25 \\cdot 30 = 1\\,000 - 750 = 250 $$
+
+**Svar:** Det finns 250 ml kvar.`,
+                },
+                handel: {
+                    question: `Butiken har 480 förpackningar av en vara i lager. Varje dag säljs 24 förpackningar. Hur mycket finns kvar efter 15 dagar?`,
+                    answer: { value: 120, unit: 'st' },
+                    solution: `Formeln är $y = 480 - 24x$, där $x$ är antalet dagar. Vi sätter in $x = 15$:
+
+$$ y = 480 - 24 \\cdot 15 = 480 - 360 = 120 $$
+
+**Svar:** Det finns 120 förpackningar kvar.`,
+                },
+                hotell: {
+                    question: `Hotellet har 1 200 flaskor vatten till rummens minibarer. Varje dag går det åt 60 flaskor. Hur mycket finns kvar efter 12 dagar?`,
+                    answer: { value: 480, unit: 'st' },
+                    solution: `Formeln är $y = 1\\,200 - 60x$, där $x$ är antalet dagar. Vi sätter in $x = 12$:
+
+$$ y = 1\\,200 - 60 \\cdot 12 = 1\\,200 - 720 = 480 $$
+
+**Svar:** Det finns 480 flaskor kvar.`,
+                },
+                industri: {
+                    question: `En plåtrulle i en pressmaskin väger 1 500 kg. Maskinen förbrukar 60 kg plåt per timme. Hur mycket finns kvar efter 18 timmar?`,
+                    answer: { value: 420, unit: 'kg' },
+                    solution: `Formeln är $y = 1\\,500 - 60x$, där $x$ är antalet timmar. Vi sätter in $x = 18$:
+
+$$ y = 1\\,500 - 60 \\cdot 18 = 1\\,500 - 1\\,080 = 420 $$
+
+**Svar:** Det finns 420 kg kvar.`,
+                },
+                natur: {
+                    question: `En silo innehåller 18 ton foder. Djuren på gården äter 0,6 ton per dag. Hur mycket finns kvar efter 25 dagar?`,
+                    answer: { value: 3, unit: 'ton' },
+                    solution: `Formeln är $y = 18 - 0{,}6x$, där $x$ är antalet dagar. Vi sätter in $x = 25$:
+
+$$ y = 18 - 0{,}6 \\cdot 25 = 18 - 15 = 3 $$
+
+**Svar:** Det finns 3 ton kvar.`,
+                },
+                restaurang: {
+                    question: `Köket har en säck med 25 kg ris. Varje dag går det åt 1,25 kg. Hur mycket finns kvar efter 14 dagar?`,
+                    answer: { value: 7.5, unit: 'kg' },
+                    solution: `Formeln är $y = 25 - 1{,}25x$, där $x$ är antalet dagar. Vi sätter in $x = 14$:
+
+$$ y = 25 - 1{,}25 \\cdot 14 = 25 - 17{,}5 = 7{,}5 $$
+
+**Svar:** Det finns 7,5 kg kvar.`,
+                },
+                vvs: {
+                    question: `Oljetanken till en villas panna innehåller 3 000 liter. Under vintern går det åt 20 liter olja per dygn. Hur mycket finns kvar efter 110 dygn?`,
+                    answer: { value: 800, unit: 'liter' },
+                    solution: `Formeln är $y = 3\\,000 - 20x$, där $x$ är antalet dygn. Vi sätter in $x = 110$:
+
+$$ y = 3\\,000 - 20 \\cdot 110 = 3\\,000 - 2\\,200 = 800 $$
+
+**Svar:** Det finns 800 liter kvar.`,
+                },
+                vard: {
+                    question: `En patient får ett dropp med 1 000 ml vätska. Droppet går med 125 ml per timme. Hur mycket finns kvar efter 5 timmar?`,
+                    answer: { value: 375, unit: 'ml' },
+                    solution: `Formeln är $y = 1\\,000 - 125x$, där $x$ är antalet timmar. Vi sätter in $x = 5$:
+
+$$ y = 1\\,000 - 125 \\cdot 5 = 1\\,000 - 625 = 375 $$
+
+**Svar:** Det finns 375 ml kvar.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rät linje går genom $(0, 4)$ och $(2, 10)$. Vilken är linjens ekvation?`,
+            choices: [
+                `$y = 3x + 4$`,
+                `$y = 4x + 3$`,
+                `$y = 6x + 4$`,
+                `$y = 5x$`,
+            ],
+            correct: 0,
+            solution: `Linjen skär *y*-axeln i 4, så $m = 4$. Lutningen är
+
+$$ k = \\dfrac{10 - 4}{2 - 0} = \\dfrac{6}{2} = 3 $$
+
+**Svar:** $y = 3x + 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken ekvation har linjen i grafen?
+
+<svg viewBox="-16 -37 211 260" width="286" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rät linje som börjar i 6 på y-axeln och sjunker till x-axeln vid x lika med 3."><line x1="0.0" y1="0.0" x2="0.0" y2="182.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="40.0" y1="0.0" x2="40.0" y2="182.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="80.0" y1="0.0" x2="80.0" y2="182.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120.0" y1="0.0" x2="120.0" y2="182.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="160.0" y1="0.0" x2="160.0" y2="182.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="182.0" x2="160.0" y2="182.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="156.0" x2="160.0" y2="156.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="130.0" x2="160.0" y2="130.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="104.0" x2="160.0" y2="104.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="78.0" x2="160.0" y2="78.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="52.0" x2="160.0" y2="52.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="26.0" x2="160.0" y2="26.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="160.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="182.0" x2="184.0" y2="182.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="192.0,182.0 182.0,177.5 182.0,186.5" fill="#1f2530"/><line x1="0.0" y1="182.0" x2="0.0" y2="-15.6" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-23.6 -4.5,-13.6 4.5,-13.6" fill="#1f2530"/><text x="192.0" y="216.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-21.6" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="40.0" y="198.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="80.0" y="198.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="120.0" y="198.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="160.0" y="198.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="-6.0" y="160.0" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="-6.0" y="134.0" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="-6.0" y="108.0" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="-6.0" y="82.0" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="-6.0" y="56.0" font-size="12" text-anchor="end" fill="#1f2530">5</text><text x="-6.0" y="30.0" font-size="12" text-anchor="end" fill="#1f2530">6</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">7</text><path d="M0.0 26.0 L120.0 182.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+            choices: [
+                `$y = -2x + 6$`,
+                `$y = 2x + 6$`,
+                `$y = 6x - 2$`,
+                `$y = -3x + 6$`,
+            ],
+            correct: 0,
+            solution: `Linjen skär *y*-axeln i 6, så $m = 6$. För varje steg åt höger går den 2 steg nedåt, så $k = -2$.
+
+**Svar:** $y = -2x + 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Att hyra en släpvagn kostar 150 kr plus 2,50 kr per kilometer. Hur mycket kostar det att köra 60 km?`,
+            answer: { value: 300, unit: 'kr' },
+            solution: `Kostnaden är $y = 2{,}5x + 150$. Vi sätter in $x = 60$:
+
+$$ y = 2{,}5 \\cdot 60 + 150 = 150 + 150 = 300 $$
+
+**Svar:** Det kostar 300 kr.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Linjen $y = kx + 3$ går genom punkten $(2, 11)$. Bestäm $k$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi sätter in $x = 2$ och $y = 11$:
+
+$$ 11 = 2k + 3 $$
+
+Vi subtraherar 3 i båda led:
+
+$$ 8 = 2k $$
+
+Vi dividerar båda led med 2:
+
+$$ k = 4 $$
+
+**Svar:** $k = 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tabellen visar en linjär funktion. Vilken formel gäller?
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|
+| $y$ | $7$ | $10$ | $13$ | $16$ |`,
+            choices: [
+                `$y = 7x + 3$`,
+                `$y = 3x + 7$`,
+                `$y = 10x$`,
+                `$y = 3x + 10$`,
+            ],
+            correct: 1,
+            solution: `När $x = 0$ är $y = 7$, så $m = 7$. För varje steg i $x$ ökar $y$ med 3, så $k = 3$.
+
+**Svar:** $y = 3x + 7$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rät linje går genom punkterna $(2, 9)$ och $(6, 1)$. Bestäm $k$.`,
+            answer: { value: -2, unit: '' },
+            solution: `Vi delar ändringen i $y$ med ändringen i $x$:
+
+$$ k = \\dfrac{1 - 9}{6 - 2} = \\dfrac{-8}{4} = -2 $$
+
+**Svar:** $k = -2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En elektriker tog 2 010 kr för ett jobb på 3 timmar och 4 130 kr för ett jobb på 7 timmar. Priset är en fast avgift plus ett timpris. Hur stor är den fasta avgiften?`,
+            answer: { value: 420, unit: 'kr' },
+            solution: `Timpriset är ändringen i pris delad med ändringen i tid:
+
+$$ k = \\dfrac{4\\,130 - 2\\,010}{7 - 3} = \\dfrac{2\\,120}{4} = 530 $$
+
+Vi går tillbaka från 3 timmar till 0 timmar:
+
+$$ m = 2\\,010 - 3 \\cdot 530 = 2\\,010 - 1\\,590 = 420 $$
+
+**Svar:** Den fasta avgiften är 420 kr.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett stearinljus är 24 cm långt och brinner ned 1,5 cm per timme. Efter hur många timmar är ljuset 9 cm långt?`,
+            answer: { value: 10, unit: 'h' },
+            solution: `Ljusets längd är $y = 24 - 1{,}5x$. Ljuset ska bli $24 - 9 = 15$ cm kortare:
+
+$$ \\dfrac{15}{1{,}5} = 10 $$
+
+**Svar:** Efter 10 timmar.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Linjen $y = 2x + m$ går genom punkten $(3, 4)$. Bestäm $m$.`,
+            answer: { value: -2, unit: '' },
+            solution: `Vi sätter in $x = 3$ och $y = 4$:
+
+$$ 4 = 2 \\cdot 3 + m $$
+
+$$ 4 = 6 + m $$
+
+Vi subtraherar 6 i båda led:
+
+$$ m = -2 $$
+
+**Svar:** $m = -2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Hyrbilsfirma A tar 300 kr plus 2 kr per km. Firma B tar 150 kr plus 3 kr per km. Vid vilken körsträcka kostar de lika mycket?`,
+            answer: { value: 150, unit: 'km' },
+            solution: `Vi sätter kostnaderna lika:
+
+$$ 2x + 300 = 3x + 150 $$
+
+Vi subtraherar $2x$ i båda led:
+
+$$ 300 = x + 150 $$
+
+Vi subtraherar 150 i båda led:
+
+$$ x = 150 $$
+
+**Svar:** Vid 150 km kostar de lika mycket.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Antalet förpackningar i ett lager är $y = 600 - 15x$ efter $x$ dagar. Vad betyder $-15$?`,
+            choices: [
+                `Lagret ökar med 15 förpackningar per dag.`,
+                `Det finns 15 förpackningar kvar.`,
+                `Lagret tar slut efter 15 dagar.`,
+                `Lagret minskar med 15 förpackningar per dag.`,
+            ],
+            correct: 3,
+            solution: `Talet framför $x$ är $k$, ändringen per dag. Det är negativt, så lagret minskar.
+
+**Svar:** Lagret minskar med 15 förpackningar per dag.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Temperaturen i grader Fahrenheit är $F = 1{,}8C + 32$, där $C$ är temperaturen i grader Celsius. Hur mycket ökar $F$ när $C$ ökar med 10?`,
+            answer: { value: 18, unit: '' },
+            solution: `$F$ ökar med 1,8 för varje grad Celsius. För 10 grader:
+
+$$ 1{,}8 \\cdot 10 = 18 $$
+
+**Svar:** $F$ ökar med 18.`,
+        },
+    ],
+    'ma1a-6.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$y = 300 \\cdot 1{,}08^x$. Vilket är startvärdet?`,
+            answer: { value: 300, unit: '' },
+            solution: `Startvärdet $C$ är talet framför förändringsfaktorn.
+
+**Svar:** 300`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde ökar med 6 % per år. Vilken är förändringsfaktorn?`,
+            choices: [
+                `0,94`,
+                `1,6`,
+                `1,06`,
+                `6`,
+            ],
+            correct: 2,
+            solution: `$100\\ \\% + 6\\ \\% = 106\\ \\% = 1{,}06$
+
+**Svar:** 1,06`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde minskar med 15 % per år. Vilken är förändringsfaktorn?`,
+            choices: [
+                `0,85`,
+                `1,15`,
+                `0,15`,
+                `0,985`,
+            ],
+            correct: 0,
+            solution: `$100\\ \\% - 15\\ \\% = 85\\ \\% = 0{,}85$
+
+**Svar:** 0,85`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$y = 50 \\cdot 2^x$. Beräkna $y$ när $x = 3$.`,
+            answer: { value: 400, unit: '' },
+            solution: `Vi sätter in $x = 3$:
+
+$$ y = 50 \\cdot 2^3 = 50 \\cdot 8 = 400 $$
+
+**Svar:** $y = 400$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken formel beskriver en exponentiell ökning?`,
+            choices: [
+                `$y = 5x + 100$`,
+                `$y = 100 \\cdot 0{,}95^x$`,
+                `$y = 1{,}05x + 100$`,
+                `$y = 100 \\cdot 1{,}05^x$`,
+            ],
+            correct: 3,
+            solution: `En exponentiell ökning har formen $y = C \\cdot a^x$ med $a$ större än 1.
+
+**Svar:** $y = 100 \\cdot 1{,}05^x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Startvärdet är 1 000 och värdet ökar med 10 % per år. Vilken formel ger värdet $y$ efter $x$ år?`,
+            choices: [
+                `$y = 1\\,000 \\cdot 0{,}1^x$`,
+                `$y = 1\\,000 \\cdot 1{,}1^x$`,
+                `$y = 10x + 1\\,000$`,
+                `$y = 1\\,000 \\cdot 1{,}01^x$`,
+            ],
+            correct: 1,
+            solution: `En ökning med 10 % ger förändringsfaktorn 1,1.
+
+**Svar:** $y = 1\\,000 \\cdot 1{,}1^x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$y = 800 \\cdot 0{,}5^x$. Beräkna $y$ när $x = 2$.`,
+            answer: { value: 200, unit: '' },
+            solution: `Vi sätter in $x = 2$:
+
+$$ y = 800 \\cdot 0{,}5^2 = 800 \\cdot 0{,}25 = 200 $$
+
+**Svar:** $y = 200$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kommun har 24 000 invånare. Antalet invånare beräknas öka med 2 % per år. Låt $y$ vara antalet invånare efter $x$ år. Hur stort är $y$ efter 10 år?`,
+            answer: { value: 29256, unit: '' },
+            solution: `En ökning med 2 % ger förändringsfaktorn $a = 1 + 0{,}02 = 1{,}02$. Formeln är $y = 24\\,000 \\cdot 1{,}02^x$. Vi sätter in $x = 10$:
+
+$$ y = 24\\,000 \\cdot 1{,}02^{10} \\approx 29\\,256 $$
+
+**Svar:** Kommunen har cirka 29 256 invånare.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidsgården köper en minibuss för 350 000 kr. Bussens värde minskar med 12 % per år. Låt $y$ kr vara bussens värde efter $x$ år. Hur stort är $y$ efter 6 år?`,
+                    answer: { value: 162541, unit: 'kr' },
+                    solution: `En minskning med 12 % ger förändringsfaktorn $a = 1 - 0{,}12 = 0{,}88$. Formeln är $y = 350\\,000 \\cdot 0{,}88^x$. Vi sätter in $x = 6$:
+
+$$ y = 350\\,000 \\cdot 0{,}88^6 \\approx 162\\,541 $$
+
+**Svar:** Bussen är värd cirka 162 541 kr.`,
+                },
+                bygg: {
+                    question: `Det kostar i dag 3 000 000 kr att bygga ett visst småhus. Byggkostnaderna beräknas öka med 5 % per år. Låt $y$ kr vara kostnaden efter $x$ år. Hur stort är $y$ efter 10 år?`,
+                    answer: { value: 4886684, unit: 'kr' },
+                    solution: `En ökning med 5 % ger förändringsfaktorn $a = 1 + 0{,}05 = 1{,}05$. Formeln är $y = 3\\,000\\,000 \\cdot 1{,}05^x$. Vi sätter in $x = 10$:
+
+$$ y = 3\\,000\\,000 \\cdot 1{,}05^{10} \\approx 4\\,886\\,684 $$
+
+**Svar:** Det kostar cirka 4 886 684 kr.`,
+                },
+                el: {
+                    question: `Batteriet i en ny elbil rymmer 75 kWh. Batteriets kapacitet minskar med 2 % per år. Låt $y$ kWh vara kapaciteten efter $x$ år. Hur stort är $y$ efter 10 år?`,
+                    answer: { value: 61.3, unit: 'kWh' },
+                    solution: `En minskning med 2 % ger förändringsfaktorn $a = 1 - 0{,}02 = 0{,}98$. Formeln är $y = 75 \\cdot 0{,}98^x$. Vi sätter in $x = 10$:
+
+$$ y = 75 \\cdot 0{,}98^{10} \\approx 61{,}3 $$
+
+**Svar:** Batteriet rymmer cirka 61,3 kWh.`,
+                },
+                fordon: {
+                    question: `En bilhandlare värderar en begagnad bil till 180 000 kr. Bilens värde minskar med 14 % per år. Låt $y$ kr vara bilens värde efter $x$ år. Hur stort är $y$ efter 5 år?`,
+                    answer: { value: 84677, unit: 'kr' },
+                    solution: `En minskning med 14 % ger förändringsfaktorn $a = 1 - 0{,}14 = 0{,}86$. Formeln är $y = 180\\,000 \\cdot 0{,}86^x$. Vi sätter in $x = 5$:
+
+$$ y = 180\\,000 \\cdot 0{,}86^5 \\approx 84\\,677 $$
+
+**Svar:** Bilen är värd cirka 84 677 kr.`,
+                },
+                frisor: {
+                    question: `Jonna driver en egen salong och köper inventarier för 80 000 kr. I bokföringen minskar inventariernas värde med 30 % per år. Låt $y$ kr vara värdet efter $x$ år. Hur stort är $y$ efter 5 år?`,
+                    answer: { value: 13446, unit: 'kr' },
+                    solution: `En minskning med 30 % ger förändringsfaktorn $a = 1 - 0{,}30 = 0{,}7$. Formeln är $y = 80\\,000 \\cdot 0{,}7^x$. Vi sätter in $x = 5$:
+
+$$ y = 80\\,000 \\cdot 0{,}7^5 \\approx 13\\,446 $$
+
+**Svar:** De är värda 13 446 kr.`,
+                },
+                handel: {
+                    question: `En butik säljer i dag för 40 000 kr i månaden på nätet. Försäljningen ökar med 10 % per månad. Låt $y$ kr vara försäljningen efter $x$ månader. Hur stort är $y$ efter 12 månader?`,
+                    answer: { value: 125537, unit: 'kr' },
+                    solution: `En ökning med 10 % ger förändringsfaktorn $a = 1 + 0{,}10 = 1{,}1$. Formeln är $y = 40\\,000 \\cdot 1{,}1^x$. Vi sätter in $x = 12$:
+
+$$ y = 40\\,000 \\cdot 1{,}1^{12} \\approx 125\\,537 $$
+
+**Svar:** Butiken säljer för cirka 125 537 kr i månaden.`,
+                },
+                hotell: {
+                    question: `Ett hotell har en ny bokningsapp. I dag kommer 200 bokningar per månad via appen, och antalet ökar med 15 % per månad. Låt $y$ vara antalet bokningar per månad efter $x$ månader. Hur stort är $y$ efter 6 månader?`,
+                    answer: { value: 463, unit: '' },
+                    solution: `En ökning med 15 % ger förändringsfaktorn $a = 1 + 0{,}15 = 1{,}15$. Formeln är $y = 200 \\cdot 1{,}15^x$. Vi sätter in $x = 6$:
+
+$$ y = 200 \\cdot 1{,}15^6 \\approx 463 $$
+
+**Svar:** Det kommer cirka 463 bokningar per månad.`,
+                },
+                industri: {
+                    question: `En fabrik köper en robotcell för 2 000 000 kr. Robotcellens värde minskar med 25 % per år. Låt $y$ kr vara värdet efter $x$ år. Hur stort är $y$ efter 5 år?`,
+                    answer: { value: 474609, unit: 'kr' },
+                    solution: `En minskning med 25 % ger förändringsfaktorn $a = 1 - 0{,}25 = 0{,}75$. Formeln är $y = 2\\,000\\,000 \\cdot 0{,}75^x$. Vi sätter in $x = 5$:
+
+$$ y = 2\\,000\\,000 \\cdot 0{,}75^5 \\approx 474\\,609 $$
+
+**Svar:** Robotcellen är värd 474 609 kr.`,
+                },
+                natur: {
+                    question: `I ett viltvårdsområde finns 120 vildsvin. Om inga djur skjuts ökar antalet med 30 % per år. Låt $y$ vara antalet vildsvin efter $x$ år. Hur stort är $y$ efter 5 år?`,
+                    answer: { value: 446, unit: '' },
+                    solution: `En ökning med 30 % ger förändringsfaktorn $a = 1 + 0{,}30 = 1{,}3$. Formeln är $y = 120 \\cdot 1{,}3^x$. Vi sätter in $x = 5$:
+
+$$ y = 120 \\cdot 1{,}3^5 \\approx 446 $$
+
+**Svar:** Det finns cirka 446 vildsvin.`,
+                },
+                restaurang: {
+                    question: `En portion kycklingsallad har glömts framme i rumstemperatur. I början finns 200 bakterier i portionen, och antalet fördubblas varje timme. Låt $y$ vara antalet bakterier efter $x$ timmar. Hur stort är $y$ efter 8 timmar?`,
+                    answer: { value: 51200, unit: '' },
+                    solution: `Antalet fördubblas varje timme, så förändringsfaktorn är $a = 2$. Formeln är $y = 200 \\cdot 2^x$. Vi sätter in $x = 8$:
+
+$$ y = 200 \\cdot 2^8 = 51\\,200 $$
+
+**Svar:** Det finns 51 200 bakterier.`,
+                },
+                vvs: {
+                    question: `En villa betalar 20 000 kr per år för fjärrvärme. Priset beräknas öka med 6 % per år. Låt $y$ kr vara kostnaden per år efter $x$ år. Hur stort är $y$ efter 10 år?`,
+                    answer: { value: 35817, unit: 'kr' },
+                    solution: `En ökning med 6 % ger förändringsfaktorn $a = 1 + 0{,}06 = 1{,}06$. Formeln är $y = 20\\,000 \\cdot 1{,}06^x$. Vi sätter in $x = 10$:
+
+$$ y = 20\\,000 \\cdot 1{,}06^{10} \\approx 35\\,817 $$
+
+**Svar:** Den kostar cirka 35 817 kr per år.`,
+                },
+                vard: {
+                    question: `En patient har fått ett läkemedel. Halten i blodet är 40 mg/l och minskar med 20 % per timme. Låt $y$ mg/l vara halten efter $x$ timmar. Hur stort är $y$ efter 5 timmar?`,
+                    answer: { value: 13.1, unit: 'mg/l' },
+                    solution: `En minskning med 20 % ger förändringsfaktorn $a = 1 - 0{,}20 = 0{,}8$. Formeln är $y = 40 \\cdot 0{,}8^x$. Vi sätter in $x = 5$:
+
+$$ y = 40 \\cdot 0{,}8^5 \\approx 13{,}1 $$
+
+**Svar:** Halten är cirka 13,1 mg/l.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En bil köps för 200 000 kr. Värdet minskar med 15 % per år. Vad är bilen värd efter 3 år?`,
+            answer: { value: 122825, unit: 'kr' },
+            solution: `Förändringsfaktorn är $1 - 0{,}15 = 0{,}85$:
+
+$$ 200\\,000 \\cdot 0{,}85^3 = 122\\,825 $$
+
+**Svar:** Bilen är värd 122 825 kr.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `$y = 2\\,500 \\cdot 1{,}04^x$. Med hur många procent ökar $y$ per steg?`,
+            answer: { value: 4, unit: '%' },
+            solution: `Förändringsfaktorn är $1{,}04 = 104\\ \\%$:
+
+$$ 104\\ \\% - 100\\ \\% = 4\\ \\% $$
+
+**Svar:** $y$ ökar med 4 % per steg.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Emil sätter in 5 000 kr på ett sparkonto med 3 % ränta per år. Hur mycket finns på kontot efter 6 år?`,
+            answer: { value: 5970.26, unit: 'kr' },
+            solution: `Förändringsfaktorn är 1,03:
+
+$$ 5\\,000 \\cdot 1{,}03^6 \\approx 5\\,970{,}26 $$
+
+**Svar:** Det finns cirka 5 970,26 kr på kontot.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tabellen visar en exponentiell ökning. Vilken formel gäller?
+
+| $x$ | $0$ | $1$ | $2$ |
+|---|---|---|---|
+| $y$ | $400$ | $440$ | $484$ |`,
+            choices: [
+                `$y = 40x + 400$`,
+                `$y = 440 \\cdot 1{,}1^x$`,
+                `$y = 400 \\cdot 1{,}1^x$`,
+                `$y = 400 \\cdot 1{,}4^x$`,
+            ],
+            correct: 2,
+            solution: `Startvärdet är 400. Kvoten mellan två värden i rad är $\\dfrac{440}{400} = 1{,}1$ och $\\dfrac{484}{440} = 1{,}1$.
+
+**Svar:** $y = 400 \\cdot 1{,}1^x$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `$y = 64 \\cdot 0{,}75^x$. Beräkna $y$ när $x = 2$.`,
+            answer: { value: 36, unit: '' },
+            solution: `Vi sätter in $x = 2$. Först $0{,}75^2 = 0{,}5625$:
+
+$$ y = 64 \\cdot 0{,}5625 = 36 $$
+
+**Svar:** $y = 36$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Antalet bakterier i en odling fördubblas varje timme. I början finns 300 bakterier. Hur många finns efter 4 timmar?`,
+            answer: { value: 4800, unit: 'st' },
+            solution: `Förändringsfaktorn är 2:
+
+$$ 300 \\cdot 2^4 = 300 \\cdot 16 = 4\\,800 $$
+
+**Svar:** Det finns 4 800 bakterier.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett värde ökar från 1 200 till 1 500 på ett år. Värdet fortsätter att öka med samma procent varje år. Vad är värdet efter 3 år, räknat från 1 200?`,
+            answer: { value: 2343.75, unit: '' },
+            solution: `Förändringsfaktorn är kvoten:
+
+$$ a = \\dfrac{1\\,500}{1\\,200} = 1{,}25 $$
+
+Efter 3 år:
+
+$$ 1\\,200 \\cdot 1{,}25^3 = 2\\,343{,}75 $$
+
+**Svar:** 2 343,75`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En båt köps för 150 000 kr och tappar 10 % av sitt värde per år. Efter hur många hela år är båten värd mindre än 100 000 kr?`,
+            answer: { value: 4, unit: 'år' },
+            solution: `Förändringsfaktorn är 0,9. Vi prövar med räknaren:
+
+$$ 150\\,000 \\cdot 0{,}9^3 = 109\\,350 $$
+
+$$ 150\\,000 \\cdot 0{,}9^4 = 98\\,415 $$
+
+**Svar:** Efter 4 år.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Halten av ett läkemedel i blodet är 80 mg/l och minskar med 25 % per timme. Hur hög är halten efter 2 timmar?`,
+            answer: { value: 45, unit: 'mg/l' },
+            solution: `Förändringsfaktorn är $1 - 0{,}25 = 0{,}75$:
+
+$$ 80 \\cdot 0{,}75^2 = 45 $$
+
+**Svar:** Halten är 45 mg/l.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Kommun A har 15 000 invånare och växer med 3 % per år. Kommun B har 18 000 invånare och minskar med 2 % per år. Vilken kommun har flest invånare efter 5 år?`,
+            choices: [
+                `Kommun A`,
+                `Kommun B`,
+                `De är lika stora.`,
+                `Det går inte att avgöra.`,
+            ],
+            correct: 0,
+            solution: `Vi räknar med räknaren:
+
+$$ 15\\,000 \\cdot 1{,}03^5 \\approx 17\\,389 $$
+
+$$ 18\\,000 \\cdot 0{,}98^5 \\approx 16\\,271 $$
+
+**Svar:** Kommun A`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Priset på en vara ökar med 5 % per år i 10 år. Med hur många procent har priset ökat totalt?`,
+            answer: { value: 62.9, unit: '%' },
+            solution: `Priset multipliceras med 1,05 tio gånger:
+
+$$ 1{,}05^{10} \\approx 1{,}629 = 162{,}9\\ \\% $$
+
+$$ 162{,}9\\ \\% - 100\\ \\% = 62{,}9\\ \\% $$
+
+**Svar:** Priset har ökat med cirka 62,9 %.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Varför ökar $y = 100 \\cdot 1{,}2^x$ med mer för varje steg?`,
+            choices: [
+                `För att man adderar 20 i varje steg.`,
+                `För att 20 % räknas på ett allt större värde.`,
+                `För att $x$ blir större.`,
+                `Det gör den inte, den ökar lika mycket varje steg.`,
+            ],
+            correct: 1,
+            solution: `Varje steg ökar $y$ med 20 % av det värde som $y$ har just då. När $y$ växer blir 20 % av det fler.
+
+**Svar:** För att 20 % räknas på ett allt större värde.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `$y = C \\cdot 1{,}5^x$, och $y = 54$ när $x = 2$. Bestäm $C$.`,
+            answer: { value: 24, unit: '' },
+            solution: `Vi sätter in $x = 2$ och $y = 54$. Först $1{,}5^2 = 2{,}25$:
+
+$$ 54 = C \\cdot 2{,}25 $$
+
+Vi dividerar båda led med 2,25:
+
+$$ C = \\dfrac{54}{2{,}25} = 24 $$
+
+**Svar:** $C = 24$`,
+        },
+    ],
+    'ma1a-6.7': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde ökar med 50 kr varje år. Vilken sorts modell passar?`,
+            choices: [
+                `Linjär`,
+                `Exponentiell`,
+                `Ingen av dem`,
+                `Båda`,
+            ],
+            correct: 0,
+            solution: `Samma ökning i kronor varje år ger en linjär modell.
+
+**Svar:** Linjär`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde ökar med 5 % varje år. Vilken sorts modell passar?`,
+            choices: [
+                `Linjär`,
+                `Ingen av dem`,
+                `Exponentiell`,
+                `Proportionell`,
+            ],
+            correct: 2,
+            solution: `Samma procentuella ökning varje år ger en exponentiell modell.
+
+**Svar:** Exponentiell`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en tabell är $y$: 10, 13, 16, 19. Hur mycket ökar $y$ i varje steg?`,
+            answer: { value: 3, unit: '' },
+            solution: `Vi räknar skillnaden mellan två värden i rad:
+
+$$ 13 - 10 = 3 \\qquad 16 - 13 = 3 \\qquad 19 - 16 = 3 $$
+
+**Svar:** Med 3`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en tabell är $y$: 10, 20, 40, 80. Med vilket tal multipliceras $y$ i varje steg?`,
+            answer: { value: 2, unit: '' },
+            solution: `Vi räknar kvoten mellan två värden i rad:
+
+$$ \\dfrac{20}{10} = 2 \\qquad \\dfrac{40}{20} = 2 \\qquad \\dfrac{80}{40} = 2 $$
+
+**Svar:** Med 2`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken formel är en linjär modell?`,
+            choices: [
+                `$y = 300 \\cdot 1{,}2^x$`,
+                `$y = 20x + 300$`,
+                `$y = 300 \\cdot 0{,}9^x$`,
+                `$y = 2^x$`,
+            ],
+            correct: 1,
+            solution: `En linjär modell har formen $y = kx + m$.
+
+**Svar:** $y = 20x + 300$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken formel är en exponentiell modell?`,
+            choices: [
+                `$y = 4x + 50$`,
+                `$y = 50x$`,
+                `$y = 50 + 1{,}04x$`,
+                `$y = 50 \\cdot 1{,}04^x$`,
+            ],
+            correct: 3,
+            solution: `En exponentiell modell har formen $y = C \\cdot a^x$, med $x$ i exponenten.
+
+**Svar:** $y = 50 \\cdot 1{,}04^x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en tabell är $y$: 100, 90, 81, 72,9. Vad gäller?`,
+            choices: [
+                `$y$ minskar med 10 i varje steg.`,
+                `$y$ minskar med 10 % i varje steg.`,
+                `$y$ ökar med 10 % i varje steg.`,
+                `$y$ minskar med 9 i varje steg.`,
+            ],
+            correct: 1,
+            solution: `Skillnaderna är 10, 9 och 8,1, alltså inte lika. Kvoterna är $\\dfrac{90}{100} = 0{,}9$, $\\dfrac{81}{90} = 0{,}9$ och $\\dfrac{72{,}9}{81} = 0{,}9$. Faktorn 0,9 betyder en minskning med 10 %.
+
+**Svar:** $y$ minskar med 10 % i varje steg.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Hugo får två jobberbjudanden med samma ingångslön, 26 000 kr i månaden. På jobb A höjs lönen med 700 kr varje år. På jobb B höjs lönen med 2,5 % varje år. Hur mycket större är $y$ enligt B än enligt A efter 10 år? Avrunda till heltal.`,
+            answer: { value: 282, unit: 'kr' },
+            solution: `A är linjär och B är exponentiell. Vi sätter in $x = 10$ i båda:
+
+$$ \\text{A: } y = 700 \\cdot 10 + 26\\,000 = 33\\,000 $$
+
+$$ \\text{B: } y = 26\\,000 \\cdot 1{,}025^{10} \\approx 33\\,282 $$
+
+Skillnaden är
+
+$$ 33\\,282 - 33\\,000 = 282 $$
+
+**Svar:** 282 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Elias är fritidsledare och får två jobberbjudanden med samma ingångslön, 27 500 kr i månaden. På jobb A höjs lönen med 750 kr varje år. På jobb B höjs lönen med 2,5 % varje år. Hur mycket större är $y$ enligt B än enligt A efter 10 år? Avrunda till heltal.`,
+                    answer: { value: 202, unit: 'kr' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 10$ i båda:
+
+$$ \\text{A: } y = 750 \\cdot 10 + 27\\,500 = 35\\,000 $$
+
+$$ \\text{B: } y = 27\\,500 \\cdot 1{,}025^{10} \\approx 35\\,202 $$
+
+Skillnaden är
+
+$$ 35\\,202 - 35\\,000 = 202 $$
+
+**Svar:** 202 kr`,
+                },
+                bygg: {
+                    question: `Sofia är snickare och får två jobberbjudanden med samma ingångslön, 31 000 kr i månaden. På jobb A höjs lönen med 850 kr varje år. På jobb B höjs lönen med 2,5 % varje år. Hur mycket större är $y$ enligt B än enligt A efter 10 år? Avrunda till heltal.`,
+                    answer: { value: 183, unit: 'kr' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 10$ i båda:
+
+$$ \\text{A: } y = 850 \\cdot 10 + 31\\,000 = 39\\,500 $$
+
+$$ \\text{B: } y = 31\\,000 \\cdot 1{,}025^{10} \\approx 39\\,683 $$
+
+Skillnaden är
+
+$$ 39\\,683 - 39\\,500 = 183 $$
+
+**Svar:** 183 kr`,
+                },
+                el: {
+                    question: `Ett elnätsföretag gör två prognoser för en laddstation. I dag laddas 40 bilar per dag. Enligt prognos A ökar antalet med 6 per år. Enligt prognos B ökar antalet med 12 % per år. Hur mycket större är $y$ enligt B än enligt A efter 8 år? Avrunda till heltal.`,
+                    answer: { value: 11, unit: '' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 8$ i båda:
+
+$$ \\text{A: } y = 6 \\cdot 8 + 40 = 88 $$
+
+$$ \\text{B: } y = 40 \\cdot 1{,}12^8 \\approx 99 $$
+
+Skillnaden är
+
+$$ 99 - 88 = 11 $$
+
+**Svar:** 11`,
+                },
+                fordon: {
+                    question: `Amir är lastbilschaufför och får två jobberbjudanden med samma ingångslön, 30 000 kr i månaden. På jobb A höjs lönen med 800 kr varje år. På jobb B höjs lönen med 2,5 % varje år. Hur mycket större är $y$ enligt B än enligt A efter 10 år? Avrunda till heltal.`,
+                    answer: { value: 403, unit: 'kr' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 10$ i båda:
+
+$$ \\text{A: } y = 800 \\cdot 10 + 30\\,000 = 38\\,000 $$
+
+$$ \\text{B: } y = 30\\,000 \\cdot 1{,}025^{10} \\approx 38\\,403 $$
+
+Skillnaden är
+
+$$ 38\\,403 - 38\\,000 = 403 $$
+
+**Svar:** 403 kr`,
+                },
+                frisor: {
+                    question: `En salong har 120 stamkunder. Ägaren gör två prognoser. Enligt prognos A ökar antalet med 15 stamkunder per år. Enligt prognos B ökar antalet med 10 % per år. Hur mycket större är $y$ enligt B än enligt A efter 6 år? Avrunda till heltal.`,
+                    answer: { value: 3, unit: '' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 6$ i båda:
+
+$$ \\text{A: } y = 15 \\cdot 6 + 120 = 210 $$
+
+$$ \\text{B: } y = 120 \\cdot 1{,}1^6 \\approx 213 $$
+
+Skillnaden är
+
+$$ 213 - 210 = 3 $$
+
+**Svar:** 3`,
+                },
+                handel: {
+                    question: `En butik säljer för 50 000 kr i månaden på nätet. Enligt prognos A ökar försäljningen med 6 000 kr per månad. Enligt prognos B ökar den med 10 % per månad. Hur mycket större är $y$ enligt B än enligt A efter 8 månader? Avrunda till heltal.`,
+                    answer: { value: 9179, unit: 'kr' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 8$ i båda:
+
+$$ \\text{A: } y = 6\\,000 \\cdot 8 + 50\\,000 = 98\\,000 $$
+
+$$ \\text{B: } y = 50\\,000 \\cdot 1{,}1^8 \\approx 107\\,179 $$
+
+Skillnaden är
+
+$$ 107\\,179 - 98\\,000 = 9\\,179 $$
+
+**Svar:** 9 179 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell har 8 000 gästnätter per år. Enligt prognos A ökar antalet med 650 gästnätter per år. Enligt prognos B ökar antalet med 7 % per år. Hur mycket större är $y$ enligt B än enligt A efter 8 år? Avrunda till heltal.`,
+                    answer: { value: 545, unit: '' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 8$ i båda:
+
+$$ \\text{A: } y = 650 \\cdot 8 + 8\\,000 = 13\\,200 $$
+
+$$ \\text{B: } y = 8\\,000 \\cdot 1{,}07^8 \\approx 13\\,745 $$
+
+Skillnaden är
+
+$$ 13\\,745 - 13\\,200 = 545 $$
+
+**Svar:** 545`,
+                },
+                industri: {
+                    question: `En fabrik tillverkar 400 detaljer per dag. Produktionen ska effektiviseras. Enligt prognos A ökar antalet med 30 detaljer per dag varje år. Enligt prognos B ökar antalet med 7 % per år. Hur mycket större är $y$ enligt B än enligt A efter 6 år? Avrunda till heltal.`,
+                    answer: { value: 20, unit: '' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 6$ i båda:
+
+$$ \\text{A: } y = 30 \\cdot 6 + 400 = 580 $$
+
+$$ \\text{B: } y = 400 \\cdot 1{,}07^6 \\approx 600 $$
+
+Skillnaden är
+
+$$ 600 - 580 = 20 $$
+
+**Svar:** 20`,
+                },
+                natur: {
+                    question: `Det finns 150 vildsvin i ett viltvårdsområde. Enligt prognos A ökar antalet med 45 djur per år. Enligt prognos B ökar antalet med 20 % per år. Hur mycket större är $y$ enligt B än enligt A efter 6 år? Avrunda till heltal.`,
+                    answer: { value: 28, unit: '' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 6$ i båda:
+
+$$ \\text{A: } y = 45 \\cdot 6 + 150 = 420 $$
+
+$$ \\text{B: } y = 150 \\cdot 1{,}2^6 \\approx 448 $$
+
+Skillnaden är
+
+$$ 448 - 420 = 28 $$
+
+**Svar:** 28`,
+                },
+                restaurang: {
+                    question: `Lina är kock och får två jobberbjudanden med samma ingångslön, 27 000 kr i månaden. På jobb A höjs lönen med 750 kr varje år. På jobb B höjs lönen med 2,5 % varje år. Hur mycket större är $y$ enligt B än enligt A efter 10 år? Avrunda till heltal.`,
+                    answer: { value: 62, unit: 'kr' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 10$ i båda:
+
+$$ \\text{A: } y = 750 \\cdot 10 + 27\\,000 = 34\\,500 $$
+
+$$ \\text{B: } y = 27\\,000 \\cdot 1{,}025^{10} \\approx 34\\,562 $$
+
+Skillnaden är
+
+$$ 34\\,562 - 34\\,500 = 62 $$
+
+**Svar:** 62 kr`,
+                },
+                vvs: {
+                    question: `En villa betalar 20 000 kr per år för fjärrvärme. Enligt prognos A ökar kostnaden med 900 kr per år. Enligt prognos B ökar den med 4 % per år. Hur mycket större är $y$ enligt B än enligt A efter 10 år? Avrunda till heltal.`,
+                    answer: { value: 605, unit: 'kr' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 10$ i båda:
+
+$$ \\text{A: } y = 900 \\cdot 10 + 20\\,000 = 29\\,000 $$
+
+$$ \\text{B: } y = 20\\,000 \\cdot 1{,}04^{10} \\approx 29\\,605 $$
+
+Skillnaden är
+
+$$ 29\\,605 - 29\\,000 = 605 $$
+
+**Svar:** 605 kr`,
+                },
+                vard: {
+                    question: `Nora är undersköterska och får två jobberbjudanden med samma ingångslön, 28 500 kr i månaden. På jobb A höjs lönen med 750 kr varje år. På jobb B höjs lönen med 2,5 % varje år. Hur mycket större är $y$ enligt B än enligt A efter 10 år? Avrunda till heltal.`,
+                    answer: { value: 482, unit: 'kr' },
+                    solution: `A är linjär och B är exponentiell. Vi sätter in $x = 10$ i båda:
+
+$$ \\text{A: } y = 750 \\cdot 10 + 28\\,500 = 36\\,000 $$
+
+$$ \\text{B: } y = 28\\,500 \\cdot 1{,}025^{10} \\approx 36\\,482 $$
+
+Skillnaden är
+
+$$ 36\\,482 - 36\\,000 = 482 $$
+
+**Svar:** 482 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken formel passar tabellen?
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|
+| $y$ | $50$ | $65$ | $80$ | $95$ |`,
+            choices: [
+                `$y = 50 \\cdot 1{,}3^x$`,
+                `$y = 15x + 50$`,
+                `$y = 65x$`,
+                `$y = 1{,}3x + 50$`,
+            ],
+            correct: 1,
+            solution: `$y$ ökar med 15 i varje steg, och $y = 50$ när $x = 0$. Det är linjärt.
+
+**Svar:** $y = 15x + 50$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken formel passar tabellen?
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|
+| $y$ | $2\\,000$ | $1\\,800$ | $1\\,620$ | $1\\,458$ |`,
+            choices: [
+                `$y = 2\\,000 \\cdot 0{,}9^x$`,
+                `$y = 2\\,000 - 200x$`,
+                `$y = 2\\,000 \\cdot 1{,}1^x$`,
+                `$y = 1\\,800 \\cdot 0{,}9^x$`,
+            ],
+            correct: 0,
+            solution: `Skillnaderna är 200, 180 och 162, alltså inte lika. Kvoten är $\\dfrac{1\\,800}{2\\,000} = 0{,}9$ varje gång, och startvärdet är 2 000.
+
+**Svar:** $y = 2\\,000 \\cdot 0{,}9^x$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Två modeller börjar båda på 1 000. Modell A ökar med 100 per år och modell B med 8 % per år. Vilken modell ger störst värde efter 3 år?`,
+            choices: [
+                `A`,
+                `B`,
+                `De är lika stora.`,
+                `Det går inte att avgöra.`,
+            ],
+            correct: 0,
+            solution: `Vi räknar ut båda:
+
+$$ \\text{A: } 1\\,000 + 100 \\cdot 3 = 1\\,300 $$
+
+$$ \\text{B: } 1\\,000 \\cdot 1{,}08^3 \\approx 1\\,260 $$
+
+**Svar:** A`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Två modeller börjar båda på 1 000. Modell A ökar med 100 per år och modell B med 8 % per år. Vilken modell ger störst värde efter 10 år?`,
+            choices: [
+                `A`,
+                `De är lika stora.`,
+                `B`,
+                `Det beror på startvärdet.`,
+            ],
+            correct: 2,
+            solution: `Vi räknar ut båda:
+
+$$ \\text{A: } 1\\,000 + 100 \\cdot 10 = 2\\,000 $$
+
+$$ \\text{B: } 1\\,000 \\cdot 1{,}08^{10} \\approx 2\\,159 $$
+
+**Svar:** B`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I en sjö finns 2 000 gäddor. Enligt en prognos minskar antalet med 6 % per år. Hur många gäddor finns efter 5 år enligt prognosen?`,
+            answer: { value: 1468, unit: 'st' },
+            solution: `Förändringsfaktorn är $1 - 0{,}06 = 0{,}94$:
+
+$$ 2\\,000 \\cdot 0{,}94^5 \\approx 1\\,468 $$
+
+**Svar:** Cirka 1 468 gäddor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Varför kan en linjär minskning av utsläppen inte fortsätta hur länge som helst?`,
+            choices: [
+                `Den minskar för långsamt.`,
+                `Den ökar efter ett tag.`,
+                `Den blir aldrig noll.`,
+                `Den ger till slut negativa utsläpp, vilket är omöjligt.`,
+            ],
+            correct: 3,
+            solution: `En linjär minskning drar bort lika mycket varje år. Till slut har allt dragits bort, och fortsätter man blir värdet negativt.
+
+**Svar:** Den ger till slut negativa utsläpp, vilket är omöjligt.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett lager innehåller 5 000 kg. Enligt modell A minskar det med 250 kg per år och enligt modell B med 6 % per år. Hur stor är skillnaden mellan modellerna efter 8 år? Avrunda till hela kilogram.`,
+            answer: { value: 48, unit: 'kg' },
+            solution: `Vi räknar ut båda:
+
+$$ \\text{A: } 5\\,000 - 250 \\cdot 8 = 3\\,000 $$
+
+$$ \\text{B: } 5\\,000 \\cdot 0{,}94^8 \\approx 3\\,048 $$
+
+Skillnaden:
+
+$$ 3\\,048 - 3\\,000 = 48 $$
+
+**Svar:** 48 kg`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Jordens befolkning är 8,0 miljarder och ökar med 0,9 % per år. Hur stor är befolkningen efter 20 år enligt modellen? Svara i miljarder med en decimal.`,
+            answer: { value: 9.6, unit: 'miljarder' },
+            solution: `Förändringsfaktorn är 1,009:
+
+$$ 8{,}0 \\cdot 1{,}009^{20} \\approx 9{,}6 $$
+
+**Svar:** Cirka 9,6 miljarder`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En linjär modell går genom $(0, 400)$ och $(5, 650)$. Vilket värde ger modellen när $x = 12$?`,
+            answer: { value: 1000, unit: '' },
+            solution: `Lutningen:
+
+$$ k = \\dfrac{650 - 400}{5 - 0} = \\dfrac{250}{5} = 50 $$
+
+Formeln är $y = 50x + 400$. Vi sätter in $x = 12$:
+
+$$ y = 50 \\cdot 12 + 400 = 1\\,000 $$
+
+**Svar:** $y = 1\\,000$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En exponentiell modell $y = C \\cdot a^x$ ger $y = 400$ när $x = 0$ och $y = 484$ när $x = 2$. Bestäm $a$.`,
+            answer: { value: 1.1, unit: '' },
+            solution: `$C = 400$. Efter två steg har 400 multiplicerats med $a$ två gånger:
+
+$$ 400 \\cdot a^2 = 484 $$
+
+Vi dividerar båda led med 400:
+
+$$ a^2 = 1{,}21 $$
+
+Talet som gånger sig självt blir 1,21 är 1,1:
+
+$$ a = 1{,}1 $$
+
+**Svar:** $a = 1{,}1$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Tabell 1 visar 1 000, 1 100, 1 200 och tabell 2 visar 1 000, 1 100, 1 210. Vilken tabell visar en exponentiell ökning?`,
+            choices: [
+                `Tabell 1`,
+                `Tabell 2`,
+                `Båda`,
+                `Ingen`,
+            ],
+            correct: 1,
+            solution: `I tabell 1 ökar värdet med 100 varje gång, alltså linjärt. I tabell 2 är kvoten $\\dfrac{1\\,100}{1\\,000} = 1{,}1$ och $\\dfrac{1\\,210}{1\\,100} = 1{,}1$, alltså exponentiellt.
+
+**Svar:** Tabell 2`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett företag använder 250 000 kWh el per år och ska minska användningen med 4 % per år. Efter hur många hela år är användningen mindre än 200 000 kWh?`,
+            answer: { value: 6, unit: 'år' },
+            solution: `Förändringsfaktorn är 0,96. Vi prövar med räknaren:
+
+$$ 250\\,000 \\cdot 0{,}96^5 \\approx 203\\,843 $$
+
+$$ 250\\,000 \\cdot 0{,}96^6 \\approx 195\\,689 $$
+
+**Svar:** Efter 6 år.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Antalet elbilar i en kommun var 1 200 år 2020 och 2 700 år 2024. Anta att ökningen var linjär. Med hur många bilar ökade antalet per år?`,
+            answer: { value: 375, unit: 'st' },
+            solution: `Ökningen på 4 år delas med antalet år:
+
+$$ \\dfrac{2\\,700 - 1\\,200}{4} = \\dfrac{1\\,500}{4} = 375 $$
+
+**Svar:** 375 bilar per år`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

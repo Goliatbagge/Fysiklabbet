@@ -1,0 +1,62 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-08) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-08) ===
+03:20:03  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:30:27  [idag] Artikeln för 2026-12-09 är skriven, granskad och committad på `nyhetsjobb` (28c53c5e). Jag har inte pushat och inte mejlat.
+03:30:27  [idag] 
+03:30:27  [idag] **Artikeln:** ”En skakande platta håller en bubbla vid liv i tre dygn” (Strömningslära), id `2026-12-09-bubblan-som-inte-spricker`. Den bygger på Lin m.fl., ”The unpoppable bubble”, *PNAS* 123, e2615690123 (1 december 2026). En bubbla av ren glycerol spricker normalt på under en sekund. När underlaget skakas uppåt och nedåt stod den i stället kvar i 72 timmar. Vibrationen pumpar vätska uppåt i hinnan så att den slutar tunnas ut, och bubblan gick att sticka igenom med en nål.
+03:30:27  [idag] 
+03:30:27  [idag] **Källäget:** Huvudtexten i *PNAS* ligger bakom betalvägg. Jag har läst det publicerade abstractet, den publicerade versionens tilläggsmaterial (metoder och modell) och hela förtrycket på Research Square (CC BY 4.0). Där förtrycket skiljer sig från den publicerade versionen (12 h mot 72 h, kapillärvågornas frekvens) har jag inte använt förtryckets uppgifter. Utgivaren bedömde att källäget räcker.
+03:30:27  [idag] 
+03:30:27  [idag] **Granskningen:** Utgivaren och fysikgranskaren svarade först båda ”rätta först”. Bland annat behövde resonanspåståendet tillskrivas forskarna, och tensidposten i ordlistan förklarade felaktigt såpbubblornas hållbarhet med lägre ytspänning i stället för Marangonieffekten. Allt är infört, och vid efterkontrollen godkände båda.
+03:30:27  [idag] 
+03:30:27  [idag] **Grannområdet:** Gårdagens artikel (12-08) handlar om akustik. Jag bedömde strömningslära som ett annat område, men båda artiklarna handlar om vibrationer, så det kan uppfattas som likt. Det står i `publicerat.md`.
+03:30:27  [idag] 
+03:30:27  [idag] **Bilder:** Huvudbilden är AI-genererad (Gemini) och märkt så. I brödtexten finns två utsnitt ur förtryckets figurer (CC BY 4.0).
+03:30:27  [idag] 
+03:30:27  [idag] **Ordlistan:** Två nya begrepp, *tensid* och *Kapitzas pendel*.
+03:30:27  [idag] 
+03:30:27  [idag] **Verifierare:** Navigation, ordlista, formelkontroll och sitemap/RSS är gröna. Språk- och NBSP-verifierarna hittar bara fel i äldre text, inga i den nya artikeln.
+03:30:27  [idag] 
+03:30:27  [idag] **Övrigt:**
+03:30:27  [idag] - Kön har fått tre nya uppslag (kvantpressad balk, Unruh-effekten med fångad jon, magnetarer).
+03:30:27  [idag] - Brevteasern (kronformade vätskestrålar) är orörd.
+03:30:27  [idag] - Byggskriptet ändrade också ett stort antal `katalog/dela/*.html`, `i18n/gemensamt.js`, `i18n/manifest.js` och `data/en/begrepp-sok.js`. De i18n-filer och den `data/en`-fil jag kontrollerade skilde sig bara i radslut. Alla dessa filer ligger kvar ocommittade i arbetskatalogen.
+03:30:27  [idag] - Mappen `.claude/nyheter/logg/` är fortfarande ospårad och ingår inte i committen.
+03:30:27  [idag] Claude avslutade med kod 0
+03:30:28  [idag] Kastar 514 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:30:30  [idag] Auto-merging feed.xml
+03:30:30  [idag] CONFLICT (content): Merge conflict in feed.xml
+03:30:30  [idag] Auto-merging sitemap.xml
+03:30:30  [idag] error: could not apply 28c53c5e... Nyhet 2026-12-09: En skakande platta håller en bubbla vid liv i tre dygn
+03:30:30  [idag] hint: Resolve all conflicts manually, mark them as resolved with
+03:30:30  [idag] hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+03:30:30  [idag] hint: You can instead skip this commit: run "git rebase --skip".
+03:30:30  [idag] hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+03:30:30  [idag] hint: Disable this message with "git config set advice.mergeConflict false"
+03:30:30  [idag] Could not apply 28c53c5e... # Nyhet 2026-12-09: En skakande platta håller en bubbla vid liv i tre dygn
+03:30:31  [idag] OG-delningssidor: 185 skrivna i nyheter/dela/
+03:30:31  [idag] Avsnittsdelning: 511 skrivna i katalog/dela/
+03:30:31  [idag] feed.xml: 20 artiklar i RSS-flödet
+03:30:32  [idag] sitemap.xml: 1319 URL:er (184 artiklar + 454 begrepp + 511 avsnitt + 14 prov + 14 repetitionspaket + sidorna)
+03:30:32  [idag] data/en/begrepp-sok.js: 328 begrepp
+03:30:32  [idag] i18n/manifest.js: 37 överlägg, 17 sidordlistor, 8 gemensamma
+03:30:32  [idag] data/begrepp-sok.js: 454 begrepp, 161 kB (hela ordlistan: 906 kB)
+03:30:32  [idag] warning: in the working copy of 'feed.xml', LF will be replaced by CRLF the next time Git touches it
+03:30:34  [idag] [detached HEAD c68cb2c2] Nyhet 2026-12-09: En skakande platta håller en bubbla vid liv i tre dygn
+03:30:34  [idag]  12 files changed, 153 insertions(+), 2 deletions(-)
+03:30:34  [idag]  create mode 100644 nyheter/bilder/2026-12-09-bubblan-som-inte-spricker-2.jpg
+03:30:34  [idag]  create mode 100644 nyheter/bilder/2026-12-09-bubblan-som-inte-spricker-3.jpg
+03:30:34  [idag]  create mode 100644 nyheter/bilder/2026-12-09-bubblan-som-inte-spricker.jpg
+03:30:34  [idag]  create mode 100644 nyheter/dela/2026-12-09-bubblan-som-inte-spricker.html
+03:30:34  [idag] Rebase-konflikt i genererade filer löst genom ombyggnad.
+03:30:38  [idag] Pushat till main.
+03:30:38  [idag] Artikel 2026-12-09 pushad: 2026-12-09-bubblan-som-inte-spricker
+03:32:09  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-09-bubblan-som-inte-spricker
+03:32:09  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-09).
+03:32:09  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:33:23  [idag] Mejlet är skickat till [ägaren] (meddelande-id `1a2537f89cda4c38`), och kvittofilen är skriven.
+03:33:23  [idag] Claude avslutade med kod 0
+03:33:23  [idag] Mejlet till ägaren är skickat.
+03:33:23  [idag] === Nyhetsjobb: slut ===

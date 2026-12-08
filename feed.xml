@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Mon, 07 Dec 2026 02:25:34 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 02:19:35 GMT</lastBuildDate>
+    <item>
+      <title>Ett osynligt rör av ultraljud leder vatten, pulver och gnistor genom luften</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-08-ljudroret</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-08-ljudroret</guid>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Akustik</category>
+      <description>Forskare vid Helsingfors universitet har byggt ett rör utan väggar. 256 små ultraljudshögtalare formar ett ljudfält som håller en vattenstråle, ett pulver eller en gas på plats i luften, och vars bana kan böjas om medan materialet flödar. Det styr till och med vägen för en elektrisk gnista.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-08-ljudroret.jpg" length="153561" type="image/jpeg"/>
+    </item>
     <item>
       <title>Proteindroppar kan knuffa en liten kula framåt utan någon motor</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-07-proteindroppar-som-knuffar</link>
@@ -177,15 +186,6 @@
       <category>Strömningslära</category>
       <description>Under vattnet i starka tidvattenströmmar slits turbinerna hårt, och de största behöver motorer som vrider bladen ur strömmen när den blir för stark. Ingenjörer i Edinburgh har provat blad av gummi som böjer sig själva. Beräkningar byggda på försök med en modellturbin visar att de ger lika mycket energi som blad med motorstyrning. I försöken minskade de snabba lastsvängningarna, som sliter på turbinen, med upp till en tredjedel.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-19-gummibladen-som-viker-undan.jpg" length="188344" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Atomkärnor kan sända ut alfa- och betastrålning i ett enda sönderfall, föreslår fysiker</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-18-karnan-som-sander-ut-tva-partiklar-pa-en-gang</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-18-karnan-som-sander-ut-tva-partiklar-pa-en-gang</guid>
-      <pubDate>Wed, 18 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Kärnfysik</category>
-      <description>En instabil atomkärna sönderfaller oftast genom att skjuta ut en alfapartikel, en elektron eller en positron, eller genom att fånga in en av atomens egna elektroner. Två fysiker i Kina och Sverige föreslår nu ett nytt sätt, där en alfapartikel och en positron eller elektron lämnar kärnan i en och samma händelse. Modellen kan förklara formen på de alfatoppar som har uppmätts hos kortlivade kärnor sedan 1970-talet, men för de flesta av kärnorna hamnar den beräknade toppen på fel ställe, och mätningarna kan ännu inte avgöra vilken förklaring som är rätt.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-18-karnan-som-sander-ut-tva-partiklar-pa-en-gang.jpg" length="324040" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

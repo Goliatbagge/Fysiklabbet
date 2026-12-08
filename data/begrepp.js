@@ -1666,6 +1666,30 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'tensid',
+    term: 'Tensid',
+    former: ['tensid', 'tensiden', 'tensider', 'tensiderna', 'ytaktivt ämne', 'ytaktiva ämnen', 'ytaktiva ämnet'],
+    kort: 'En molekyl med en ände som trivs i vatten och en ände som inte blandar sig med vatten. Tensider samlas i vätskors ytor, sänker ytspänningen och är det som gör att såpa löddrar och såpbubblor håller.',
+    relaterade: ['viskositet'],
+    body: [
+      { type: 'p', html: 'En tensid är byggd som ett tändstickshuvud på en lång svans. Huvudet är elektriskt laddat eller polärt och dras till vattenmolekylerna. Svansen är en kedja av kol och väte som inte blandar sig med vatten, ungefär som olja: vattenmolekylerna håller hellre ihop med varandra än med svansen. Löser man tensider i vatten tränger de sig därför ut mot ytan, där huvudet kan ligga kvar i vattnet medan svansen sticker upp i luften. Diskmedel, schampo, tvål och såpa är alla fulla av tensider, och namnet kommer av latinets <em>tensio</em>, spänning.' },
+      { type: 'p', html: 'När ytan täcks av tensider minskar ytspänningen, vattnets strävan att göra ytan så liten som möjligt. Men det är inte den lägre ytspänningen i sig som gör att det går att blåsa såpbubblor och inte bubblor av rent vatten. Det avgörande är vad tensiderna gör när hinnan tunnas ut: rinner vätskan ned och hinnan blir tunnare på ett ställe, glesnar tensiderna där. Ytspänningen blir då lokalt större, och skillnaden drar tillbaka vätska till det tunna stället. Hinnan lagar sig själv en stund, och bubblan håller längre.' },
+      { type: 'p', html: 'Samma egenskap gör att tensider kan tvätta. Svansarna fastnar i fett och smuts, huvudena vänder sig utåt mot vattnet, och små klumpar av fett inneslutna i tensider kan sköljas bort. En bubbla av en helt ren vätska, utan tensider, saknar det självlagande skyddet och spricker oftast inom någon sekund.' }
+    ]
+  },
+  {
+    id: 'kapitzas-pendel',
+    term: 'Kapitzas pendel',
+    former: ['kapitzas pendel', 'kapitzapendel', 'kapitzapendeln', 'kapitsas pendel'],
+    kort: 'En pendel som kan stå kvar med vikten rakt uppåt, utan att falla, om upphängningspunkten skakas tillräckligt snabbt upp och ned. Ett exempel på att en snabb svängning kan göra ett instabilt läge stabilt.',
+    relaterade: [],
+    body: [
+      { type: 'p', html: 'Försök balansera en penna på fingertoppen. Det går en kort stund om du hela tiden flyttar handen, men så fort du slutar faller pennan. En pendel med vikten rakt ovanför upphängningspunkten har samma problem: läget är instabilt, och minsta knuff får den att välta. Men om upphängningspunkten skakas snabbt upp och ned, många gånger per sekund och med en liten amplitud, kan pendeln stå kvar rakt upp av sig själv. Den svajar lite fram och tillbaka kring lodlinjen men faller inte.' },
+      { type: 'p', html: 'Förklaringen är att skakningen inte tar ut sig själv helt. Varje gång upphängningspunkten rycker uppåt och nedåt påverkas pendeln lite olika mycket beroende på hur den lutar, och i genomsnitt blir det kvar en liten kraft som drar den tillbaka mot det upprätta läget. Villkoret är att upphängningspunkten rör sig tillräckligt snabbt: dess största fart måste vara större än √(2·<em>g</em>·<em>l</em>), där <em>l</em> är pendelns längd. Eftersom amplituden är liten betyder det att accelerationen i skakningen måste vara många gånger större än tyngdaccelerationen.' },
+      { type: 'p', html: 'Fenomenet beskrevs redan 1908, men det var den ryske fysikern Pjotr Kapitsa (Kapitza på engelska) som 1951 gav den förklaring som används i dag. Han fick senare Nobelpriset i fysik för sin forskning om mycket låga temperaturer. Samma idé, att en snabb svängning i genomsnitt kan skapa en stabiliserande kraft, används i jonfällor där enskilda laddade atomer hålls fast med elektriska fält som växlar riktning miljontals gånger per sekund, och den har också visat sig kunna hålla ett vätskeskikt kvar upp och ned och hindra bubblor från att spricka.' }
+    ]
+  },
+  {
     id: 'viskositet',
     term: 'Viskositet',
     former: ['viskositet', 'viskositeten', 'viskositeter', 'viskositeterna',
@@ -1673,7 +1697,7 @@ window.BEGREPP = [
              'viskositetsgränsen', 'viskositetsintervall', 'viskositetsintervallet',
              'pascalsekund', 'pascalsekunden', 'pascalsekunder'],
     kort: 'Ett mått på hur trögt ett ämne flyter — hur hårt det gör motstånd när skikten inuti det ska glida förbi varandra. Vatten har låg viskositet, honung hög och sten allra högst.',
-    relaterade: ['turbulens', 'superfluid'],
+    relaterade: ['turbulens', 'superfluid', 'tensid'],
     body: [
       { type: 'p', html: 'Rör om i ett glas vatten och skeden möter nästan inget motstånd. Rör om i sirap och du måste ta i. Skillnaden är viskositeten: vätskans inre friktion. Tänk dig vätskan som en trave spelkort. Drar du det översta kortet åt sidan följer kortet under med en aning, och kortet under det en aning mindre. Viskositeten talar om hur stark den kopplingen är — hur stor kraft per ytenhet som krävs för att få två intilliggande skikt att glida förbi varandra med en viss hastighetsskillnad. SI-enheten heter pascalsekund (Pa·s). Luft ligger på omkring 10<sup>−5</sup>&nbsp;Pa·s, vatten på 10<sup>−3</sup>&nbsp;Pa·s, olivolja kring 10<sup>−1</sup>&nbsp;Pa·s och honung runt 10&nbsp;Pa·s.' },
       { type: 'p', html: 'Motståndet kommer av att molekylerna hakar i varandra. I en vätska sitter de tätt och dras till varandra, och för att flyta måste de hela tiden lossa sitt grepp och ta nytt. Värmer man vätskan får molekylerna mer rörelseenergi, greppet lossnar lättare och viskositeten sjunker — därför rinner honung ur burken så mycket villigare efter en stund i varmt vatten. I en gas är det tvärtom. Där finns knappt några bindningar alls; motståndet uppstår i stället genom att snabba molekyler flyger mellan skikten och tar med sig rörelsemängd. Värmer man en gas flyger molekylerna fortare, blandningen går snabbare och viskositeten <em>ökar</em>. Varm luft är alltså trögare än kall.' },

@@ -15,6 +15,15 @@ Format per post:
 - **Fallande provrör ger kronformade vätskestrålar (Tokyo University of Agriculture and Technology, Saitama och Imperial College, Yoshiyuki Tagawa)** **[BREVTEASER]** (nominerad 2026-12-06 när proteindropparna löstes in 2026-12-07: ett provrör med vätska som tappas mot bordet skjuter upp en stråle med en krona omkring, och bubblor som uppstår i vätskan verkar vara kronans frön; bildmässig och lätt att sammanfatta) — strömningslära/tryckvågor och kavitation, fallhöjder upp till 12 cm. H. Watanabe, K. Hashimoto, W. K. A. Worby, A. Kiyama, L. Kahouadji, O. K. Matar och Y. Tagawa, ”Jet coronation: Coexistence of compressible and incompressible dynamics”, Phys. Rev. Fluids 11, 120508 (1 december 2026), DOI 10.1103/knwt-n9qr, Gallery of Fluid Motion; PDF:en gick att hämta 2026-12-06 (kort artikel, läs hela före publicering). OBS strömning 2026-12-03. Källa (Physics Magazine Snapshot, Physics 19, 166): https://physics.aps.org/articles/v19/166
   (tillagd 2026-12-02)
 
+- **Största föremålet hittills i ett nästan kvantpressat tillstånd: en 70 µm lång balk (MIT, LSU och Arizona, Sudhir och Mavalvala)** — kvantfysik/mätteknik, villkorlig pressning (squeezing) av en mekanisk oscillator kyld till omkring 50 K, kopplat till LIGO-tekniken. B. Lane, J. Chen m.fl., ”Conditional squeezing of a mechanical oscillator approaching the quantum regime”, Nature Physics (7 december 2026), DOI 10.1038/s41567-026-03537-4. Originalet ej kontrollerat (arXiv-sökningen gav inget 2026-12-08). Källa (Phys.org 2026-12-07): https://phys.org/news/2026-12-physicists-largest-quantum-state.html
+  (tillagd 2026-12-08)
+
+- **Unruh-effekten utan acceleration: en fångad jon härmar den tidslika Unruh-effekten** — kvantfysik/relativitet, abstrakt men spännande. Originalet ej kontrollerat. Källor: Physics Magazine Viewpoint (Physics 19, 160): https://link.aps.org/doi/10.1103/Physics.19.160 och Phys.org: https://phys.org/news/2026-12-ion-detector-mimics-unruh-effect.html
+  (tillagd 2026-12-08)
+
+- **Magnetarer på millisekunder (Physics Magazine Viewpoint, Physics 19, 167)** — astronomi; OBS astronomi 2026-12-04. Originalet ej kontrollerat. Källa: https://link.aps.org/doi/10.1103/Physics.19.167
+  (tillagd 2026-12-08)
+
 - **Flytväst som själv skapar en nödsignal ur vågornas rörelse (mjuk energiskördare)** — ellära/energiomvandling, vardagsnära. Originalet ej kontrollerat. Källa (Physics World, december 2026): https://physicsworld.com/a/lifejacket-prototype-generates-its-own-distress-signal-from-wave-motion/
   (tillagd 2026-12-07)
 

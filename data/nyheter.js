@@ -107,6 +107,62 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-09-bubblan-som-inte-spricker",
+    date: "2026-12-09",
+    title: "En skakande platta håller en bubbla vid liv i tre dygn",
+    deck: "En bubbla av ren glycerol brukar spricka på under en sekund. Forskare i Hongkong, Peking och Oxford fick den att stå kvar i 72 timmar genom att skaka underlaget, och den gick att sticka igenom med en nål utan att spricka.",
+    category: "Strömningslära",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-09-bubblan-som-inte-spricker.jpg",
+    imageAlt: "En genomskinlig, halvklotformad bubbla av gulaktig vätska vilar på en rund mässingsfärgad metallplatta. Bakgrunden är mörk och suddig.",
+    imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
+    tags: ["strömningslära", "bubblor", "ytspänning", "viskositet", "glycerol", "kapitzas pendel", "tensid", "svängningar", "hongkong", "oxford"],
+    sources: [
+      { name: "Phys.org: ”Accidental discovery keeps bubbles from bursting for days” (7 december 2026)", url: "https://phys.org/news/2026-12-accidental-discovery-days.html" },
+      { name: "W. Lin m.fl., ”The unpoppable bubble: Suppressing drainage-induced rupture through vibration”, PNAS 123 (50), e2615690123 (2026)", url: "https://doi.org/10.1073/pnas.2615690123" },
+      { name: "Förtrycket på Research Square, version 2 (26 maj 2026, CC BY 4.0)", url: "https://doi.org/10.21203/rs.3.rs-5576931/v2" }
+    ],
+    research: {
+      citation: "W. Lin, J. Feng, Y. Liu, Y. Zheng, X. Yang, Q. Pan, Z. Qin, D. Vella och Z. Yang, ”The unpoppable bubble: Suppressing drainage-induced rupture through vibration”, Proceedings of the National Academy of Sciences 123 (50), e2615690123 (publicerad 1 december 2026), DOI 10.1073/pnas.2615690123. Granskad.",
+      url: "https://doi.org/10.1073/pnas.2615690123"
+    },
+    larare: {
+      moment: [
+        { label: "Harmonisk svängning", href: "katalog.html?id=fy2-2.3" },
+        { label: "Resonans", href: "katalog.html?id=fy2-2.6" },
+        { label: "Vätsketryck", href: "katalog.html?id=fy1-5.3" }
+      ],
+      fragor: [
+        "En platta svänger harmoniskt med amplituden $A$ och vinkelfrekvensen $\\omega$. Den största accelerationen är $a_{\\max} = A \\cdot \\omega^2$. Hur ändras den största accelerationen om frekvensen fördubblas men amplituden är densamma?",
+        "Enligt forskarna bygger effekten inte på resonans: den uppstod med många olika vibrationskällor över ett brett frekvensområde. Vad hade man väntat sig att se om den hade berott på resonans?",
+        "Utan vibration tunnas hinnan ut som $h = h_0 \\cdot e^{-t/\\tau}$. Hur stor del av den ursprungliga tjockleken återstår efter tiden $3\\tau$?",
+        "En såpbubbla håller längre än en bubbla av ren glycerol, fast glycerol är mycket mer trögflytande än såpvatten. Vad skiljer de två bubblorna åt?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Blås luft in i en droppe glycerol, och en liten genomskinlig kupol växer upp. Den lever inte länge. Inom någon sekund har vätskan runnit ned från toppen, hinnan har blivit för tunn och bubblan spricker. Men ställ samma droppe på en platta som skakar snabbt upp och ned, så händer något oväntat. I ett försök stod bubblan kvar i 72&nbsp;timmar och sprack först när skakningen stängdes av." },
+      { type: "p", html: "Upptäckten gjordes av en slump. Forskare vid Hong Kong University of Science and Technology ville använda vibrationer för att få bort luftbubblor ur vätskedroppar. När de i stället försökte få bubblorna att spricka genom att blåsa in mer luft blev de bara större och större. Tillsammans med kollegor vid Tsinghuauniversitetet i Peking och University of Oxford har de nu förklarat fenomenet i den vetenskapliga tidskriften <em>PNAS</em>. ”Tvärtemot förväntningen att en yttre påverkan skulle göra gränsytorna instabila visar vi att vibrationen leder till en hydrodynamisk jämvikt som i praktiken stoppar avrinningen”, skriver forskarna." },
+      { type: "h2", text: "Varför bubblor spricker" },
+      { type: "p", html: "En bubbla som vilar på ett underlag har en tunn hinna av vätska som välver sig över luften inuti. Tyngdkraften drar hela tiden vätskan i hinnan nedåt, mot kanten, och hinnan blir allt tunnare uppe på toppen. För en bubbla av ren vätska avtar tjockleken ungefär som $h = h_0 \\cdot e^{-t/\\tau}$, där tidskonstanten $\\tau$ är större ju trögare vätskan flyter. Glycerol har en viskositet som är omkring tusen gånger större än vattnets, men inte ens det räcker långt. När hinnan bara är några tiotal nanometer tjock börjar van der Waals-krafter dra hinnans två ytor mot varandra. Hinnan tunnas då ut ännu snabbare på ett ställe, ett hål bildas och bubblan spricker." },
+      { type: "p", html: "Såpbubblor håller längre av ett annat skäl. Såpan innehåller tensider, molekyler som lägger sig i vätskans yta och bromsar avrinningen. Bubblorna i den nya studien har inga sådana ämnen. De består bara av vätskan själv, och därför spricker de så snabbt utan hjälp." },
+      { type: "image", src: "nyheter/bilder/2026-12-09-bubblan-som-inte-spricker-2.jpg", alt: "Två rader med svartvita höghastighetsbilder av en droppe på en platta med en tunn nål som sticker in snett från höger. I översta raden växer en liten bubbla upp i droppen och har försvunnit i sista bilden. I nedre raden växer bubblan till en stor kupol som står kvar.", caption: "Luft blåses in i en droppe glycerol. Utan vibration (övre raden) sprack bubblan efter knappt 0,4&nbsp;sekunder. Med vibration (nedre raden) växte den till en stor kupol som fortfarande stod kvar efter 600&nbsp;sekunder. Strecket i första bilden motsvarar 2&nbsp;mm.", credit: "Figur: W. Lin m.fl., förtrycket på Research Square (2026), CC BY 4.0, utsnitt ur figur 1" },
+      { type: "h2", text: "Skakningen pumpar vätskan uppåt" },
+      { type: "p", html: "I försöken låg droppen på ett tunt kopparmembran, fyra centimeter i diameter, med en piezoelektrisk skiva på undersidan som fick membranet att svänga snabbt upp och ned. Sett från plattan känns det för vätskan som om tyngdaccelerationen pendlar i takt med svängningen. I försöken är plattans acceleration många gånger större än $g$, så den skenbara tyngden blir omväxlande mycket större än vanligt och pekar sedan uppåt. Hur kraftigt plattan skakar anges med förhållandet mellan plattans största acceleration och tyngdaccelerationen, $\\Gamma = \\dfrac{A \\cdot \\omega^2}{g}$, där $A$ är amplituden och $\\omega$ vinkelfrekvensen." },
+      { type: "p", html: "Forskarnas beräkningar visar att svängningen i hinnan inte tar ut sig själv helt. Varje fram- och tillbakarörelse lämnar kvar ett litet nettoflöde av vätska uppåt mot toppen, ett slags pump. När pumpflödet är lika stort som avrinningen nedåt slutar hinnan att tunnas ut. Den stannar på en tjocklek av 100–200&nbsp;mikrometer, alltså minst hundra gånger tjockare än hinnan i en såpbubbla. Små färgade korn som forskarna lade på bubblan låg kvar i flera minuter medan plattan skakade. När skakningen stängdes av gled de ned inom några sekunder." },
+      { type: "p", html: "Forskarna jämför med Kapitzas pendel, en pendel som kan stå kvar rakt upp och ned, med vikten överst, om upphängningspunkten skakas snabbt i lodled. Även där gör en snabb svängning ett instabilt läge stabilt. Men det finns en gräns åt båda hållen. En större bubbla kräver kraftigare vibration för att hålla, och blir vibrationen för kraftig kastas små droppar ut från vågtopparna på hinnan och bubblan spricker. Enligt forskarna bygger effekten inte heller på resonans. I deras försök fungerade den med flera olika vibrationskällor över ett brett frekvensområde, och i vätskor som vatten, silikonolja, glycerol och en suspension av majsstärkelse." },
+      { type: "h2", text: "En bubbla man kan sticka hål på" },
+      { type: "p", html: "De skakade bubblorna är också förvånansvärt tåliga. Forskarna stack en nål genom hinnan, rörde runt med den och drog den tvärs igenom hela bubblan, och varje gång slöt hinnan sig runt nålen. Med en pincett lade de en plastkula, omkring 2&nbsp;mm stor, inuti bubblan, lät den ligga där i flera minuter och plockade sedan ut den igen, utan att någon luft läckte ut. För att mäta hinnans tjocklek ville de spräcka den, men en nål i rumstemperatur fungerade inte. De fick värma nålen först." },
+      { type: "image", src: "nyheter/bilder/2026-12-09-bubblan-som-inte-spricker-3.jpg", alt: "Tre färgfoton av en liten genomskinlig bubbla i en gulaktig vätska. En pincett närmar sig ovanifrån, sticker in i bubblan och lyfts bort, medan en liten kula ligger kvar inuti bubblan.", caption: "En pincett för in en plastkula genom hinnan och lämnar den inuti bubblan. Hinnan sluter sig efter pincetten, och bubblan behåller sin form.", credit: "Figur: W. Lin m.fl., förtrycket på Research Square (2026), CC BY 4.0, utsnitt ur figur 5" },
+      { type: "p", html: "Allt är inte förklarat. Modellen bygger på att vätskan i hinnans yta under skakningen beter sig som om den satt fast, vilket stämmer med försöken. Vad det är som håller ytan fast lämnar forskarna som en öppen fråga. De föreslår att luftströmmar på hinnans utsida kan bidra. De föreslår att bubblorna kan bli små gastäta reaktionskammare som går att fylla och tömma utan att något läcker, eller delar i mjuka robotar och läkemedelsteknik. Två av forskarna står bakom en preliminär patentansökan i USA, som deras universitet i Hongkong har lämnat in." },
+      { type: "fact", title: "Visste du?", items: [
+        "Med vibration blev bubblorna omkring tio gånger större till volymen än utan, och enligt forskarna levde de mer än 10&nbsp;000 gånger längre.",
+        "Under tredygnsförsöket varierade temperaturen mellan 21,5 och 27,5&nbsp;°C och den relativa luftfuktigheten mellan 57 och 72&nbsp;%.",
+        "Hinnans tjocklek mäts genom att man spräcker den. Ytspänningen drar då hålets kant bakåt med farten $v = \\sqrt{\\dfrac{2\\sigma}{\\rho \\cdot h}}$, där $\\sigma$ är ytspänningen, $\\rho$ densiteten och $h$ hinnans tjocklek. För en 150&nbsp;mikrometer tjock glycerolhinna ger det omkring 0,8&nbsp;meter per sekund.",
+        "Kapitzas pendel beskrevs redan 1908, men det var den ryske fysikern Pjotr Kapitsa (Kapitza på engelska) som 1951 gav den förklaring som används i dag. Han fick senare Nobelpriset i fysik för sin forskning om mycket låga temperaturer."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-08-ljudroret",
     date: "2026-12-08",
     title: "Ett osynligt rör av ultraljud leder vatten, pulver och gnistor genom luften",

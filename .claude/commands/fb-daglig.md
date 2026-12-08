@@ -219,6 +219,27 @@ AVBRYT, FEL):
 Stängningen får aldrig ersätta verifieringen: stäng först när inlägget
 är verifierat och loggen skriven.
 
+## Långa kommandon: vänta i förgrunden, avsluta aldrig med "jag väntar"
+
+Jobbet körs headless (`claude -p`). **Körningen tar slut i samma stund som
+du slutar svara**, och då finns ingen som väcker dig när ett
+bakgrundskommando blir klart. Den 7 december 2026 startade
+lanseringsjobbet reelinspelningen i bakgrunden och avslutade med "Den nya
+inspelningen tar ungefär 8 minuter. Jag väntar på att den blir klar."
+Inget postades, och vakten fick larma och köra om jobbet.
+
+- **Kör inspelning, rendering, omkodning och andra långa kommandon i
+  förgrunden** med en tidsgräns som räcker (upp till 600 000 ms). Använd
+  aldrig `run_in_background` och aldrig `&` för ett steg som jobbet
+  behöver resultatet av.
+- **Tar ett steg längre än 10 minuter:** dela upp det (till exempel en
+  kortare reel), eller starta det i bakgrunden och vänta sedan i
+  förgrunden på att utfilen blir klar, med en loop som kontrollerar filen
+  och har en egen tidsgräns.
+- **Ditt sista svar får aldrig vara ett löfte om att vänta.** Antingen är
+  inlägget publicerat och loggat, eller så skrivs en `FEL:`-rad i loggen
+  med vad som återstår.
+
 ## Säkerhetsregler (absoluta)
 
 - Publicera ENDAST inlägg på sidan Fysiklabbet. Gilla, dela eller följ

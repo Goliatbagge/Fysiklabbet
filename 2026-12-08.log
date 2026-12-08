@@ -60,3 +60,17 @@
 03:33:23  [idag] Claude avslutade med kod 0
 03:33:23  [idag] Mejlet till ägaren är skickat.
 03:33:23  [idag] === Nyhetsjobb: slut ===
+07:15:02  [idag] === Nyhetsjobb: start (2026-12-08) ===
+07:15:02  [idag] Dagens och morgondagens nyhet finns redan. Inget att göra.
+07:15:02  [idag] === Nyhetsjobb: slut ===
+07:20:02  [imorgon] === Nyhetsjobb: start (2026-12-08) ===
+07:20:02  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+07:20:02  [imorgon] === Nyhetsjobb: slut ===
+07:45:01  [svar] === Nyhetsjobb: start (2026-12-08) ===
+07:45:03  [svar] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+07:45:27  [svar] SVAR: NONE
+07:45:27  [svar] 
+07:45:27  [svar] No unprocessed owner reply found — the only matching thread is the job's own review email, still carrying the FL-JOBB marker as its last message. Result written to `svar-besked.txt`.
+07:45:27  [svar] Claude avslutade med kod 0
+07:45:27  [svar] Inga obehandlade svar.
+07:45:27  [svar] === Nyhetsjobb: slut ===

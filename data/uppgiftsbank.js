@@ -26,7 +26,7 @@
 //   En övning kan höra till flera kurser. De härledda kurserna (Ma 1b,
 //   Ma 2b, Ma 3b) och de delade kraftmomentsavsnitten i Fysik nivå 1 läser
 //   sina övningar ur källkursen via aliaskartorna i data/katalog.js
-//   (MA1B_ALIAS, MA2B_ALIAS, MA3B_ALIAS, FY1_ALIAS). Posten
+//   (MA1A_ALIAS, MA1B_ALIAS, MA2B_ALIAS, MA3B_ALIAS, FY1_ALIAS). Posten
 //   kurser listar varje plats där övningen visas:
 //
 //     { id: 'ma1c-4.8-m3', avsnitt: 'ma1c-4.8', niva: 2, nr: 3,
@@ -47,6 +47,7 @@
     const KURSKOD = {
         'Fysik nivå 1': 'fy1',
         'Fysik nivå 2': 'fy2',
+        'Matematik nivå 1a': 'ma1a',
         'Matematik nivå 1b': 'ma1b',
         'Matematik nivå 1c': 'ma1c',
         'Matematik nivå 2b': 'ma2b',
@@ -73,7 +74,7 @@
         opt = opt || {};
         const OV = opt.ovningar || root.OVNINGAR || {};
         const KF = opt.katalogFlat || root.KATALOG_FLAT || [];
-        const ALIAS = opt.alias || Object.assign({}, root.MA1B_ALIAS, root.MA2B_ALIAS,
+        const ALIAS = opt.alias || Object.assign({}, root.MA1A_ALIAS, root.MA1B_ALIAS, root.MA2B_ALIAS,
             root.MA3B_ALIAS, root.FY1_ALIAS);
 
         // 1. Id per övning, avsnitt för avsnitt i källfilen.

@@ -159,6 +159,7 @@
             transition: background 160ms ease, transform 200ms var(--ns-ease);
         }
         .ns-period[data-amne="fy"] .ns-grund { background: var(--ns-fy); }
+        .ns-period[data-amne="ma"] .ns-grund,
         .ns-period[data-amne="mb"] .ns-grund,
         .ns-period[data-amne="mc"] .ns-grund { background: var(--ns-ma); }
         .ns-period .ns-grund.mf { background: var(--ns-mf); color: var(--lab-ink) !important; }
@@ -448,7 +449,7 @@
         // simuleringssidorna; de inbäddade simuleringarna räknas inte.
         const FAKTA = (() => {
             const runda = n => n >= 50 ? 'över ' + (Math.floor((n - 1) / 10) * 10) : String(n);
-            const alias = Object.assign({}, window.MA1B_ALIAS, window.MA2B_ALIAS, window.MA3B_ALIAS, window.FY1_ALIAS);
+            const alias = Object.assign({}, window.MA1A_ALIAS, window.MA1B_ALIAS, window.MA2B_ALIAS, window.MA3B_ALIAS, window.FY1_ALIAS);
             const kod = window.SOK_COURSE_CODE;
             const genomgangar = kod ? KATALOG.filter(a => !alias[kod(a.course) + '-' + a.num] && !/S$/.test(a.num)).length : 0;
             const simsidor = new Set((window.SOK_INDEX || [])
@@ -459,6 +460,7 @@
         })();
 
         const UPDATES = [
+            { date: '2026-12-09', href: 'katalog.html?id=ma1a', title: 'Ny nivå: Matematik nivå 1a för yrkesprogrammen', text: 'Matematiken får nivå 1a, för dig som läser ett yrkesprogram. Välj ditt program, så handlar exemplen och övningarna om just ditt yrkesområde: betong och virke på bygg, hårfärg och priser på frisör, doser och dropp på vård. Åtta kapitel med genomgångar, pennlösningar, övningar i tre nivåer och snabbkoll, från tal och enheter via procent och privatekonomi till geometri och statistik. Det nationella provet i Ma 1a från våren 2022 är också löst steg för steg.' },
             { date: '2026-12-07', href: 'katalog.html?id=fy2-2.13&block=genomgang-film', title: 'Genomgång på film: vattenvågor och brytningslagen', text: 'Avsnittet om vattenvågor och brytningslagen i Fysik nivå 2 finns nu också som film, överst i avsnittet. Se plana och cirkulära vågor breda ut sig, hur en våg studsar mot en vägg och varför den saktar in på grunt vatten, där vattnets cirkelrörelse når ända ner till botten. Filmen visar hur fronten vrids när vågen bryts, varför vågorna kommer in nästan rakt mot stranden och hur en tsunami tornar upp sig när den når land.' },
             { date: '2026-12-07', href: 'katalog.html?id=fy2-3.2&block=genomgang-film', title: 'Genomgång på film: magnetfält kring lång rak ledare', text: 'Avsnittet om magnetfältet kring en lång, rak ledare i Fysik nivå 2 finns nu också som film, överst i avsnittet. Följ Ørsteds försök, se hur högerhandsregeln ger fältets riktning och hur ström in i och ut ur papperet ritas. Filmen visar också hur starkt fältet är, från jordens magnetfält till magnetarer, och hur fälten från flera ledare läggs ihop.' },
             { date: '2026-12-07', href: 'katalog.html?id=fy2-3.3&block=genomgang-film', title: 'Genomgång på film: magnetfält i spole', text: 'Avsnittet om magnetfält i spole i Fysik nivå 2 finns nu också som film, överst i avsnittet. Se hur fälten från en slinga och en spole samverkar, hur tumregeln avgör vilken ände som blir nordända och vad som bestämmer hur starkt fältet blir inuti spolen. Filmen slutar med elektromagneten och järnkärnan som förstärker fältet.' },
@@ -681,6 +683,7 @@
                                             <svg className="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
                                         </button>
                                         <div className="lab-nav-dd-undermeny">
+                                            <a href="katalog.html#ma1a">Nivå 1a</a>
                                             <a href="katalog.html#ma1b">Nivå 1b</a>
                                             <a href="katalog.html#ma1c">Nivå 1c</a>
                                             <a href="katalog.html#ma2b">Nivå 2b</a>
@@ -1183,7 +1186,7 @@
             );
         }
 
-        // Matematiken ordnas efter spår: b-spåret och c-spåret, var och en
+        // Matematiken ordnas efter spår: a-spåret, b-spåret och c-spåret, var och en
         // från nivå 1 till fortsättningskurserna. Fortsättningsrutorna är gula
         // (konceptets färg för Matematik fortsättning), så att 1b och
         // fortsättning 1b går att skilja åt i samma rad.
@@ -1191,6 +1194,9 @@
             { id: 'fy', namn: 'Fysik', text: 'Rörelse och krafter, energi, ellära, vågor, astronomi och modern fysik.',
               tidigare: 'Fysik 1 och Fysik 2.',
               nivaer: [['fy1', '1', 'Fysik nivå 1', 'Nivå 1'], ['fy2', '2', 'Fysik nivå 2', 'Nivå 2']] },
+            { id: 'ma', namn: 'Matematik, a-spåret', text: 'För yrkesprogrammen. Tal och enheter, procent och privatekonomi, formler, funktioner, geometri och statistik, med exempel från ditt eget yrkesområde.',
+              tidigare: 'Matematik 1a.',
+              nivaer: [['ma1a', '1a', 'Matematik nivå 1a', 'Nivå 1a']] },
             { id: 'mb', namn: 'Matematik, b-spåret', text: 'För ekonomi-, samhälls-, humanistiska och estetiska programmet. Från algebra, funktioner och statistik till derivator, linjär optimering och geometrisk summa.',
               tidigare: 'Matematik 1b, 2b och 3b.',
               nivaer: [['ma1b', '1b', 'Matematik nivå 1b', 'Nivå 1b'], ['ma2b', '2b', 'Matematik nivå 2b', 'Nivå 2b'],
@@ -1208,7 +1214,7 @@
                     <div className="ns-wrap">
                         <div className="ns-rubrik">
                             <h2 className="ns-h2">Välj ämne och nivå</h2>
-                            <p className="ns-ingress">Varje avsnitt har en genomgång, övningar i tre nivåer och en snabbkoll. Många har dessutom en simulering att prova själv. Matematiken är ordnad i två spår, och talet i rutans hörn är antalet avsnitt.</p>
+                            <p className="ns-ingress">Varje avsnitt har en genomgång, övningar i tre nivåer och en snabbkoll. Många har dessutom en simulering att prova själv. Matematiken är ordnad i tre spår, och talet i rutans hörn är antalet avsnitt.</p>
                         </div>
                         <div className="ns-tabell">
                             {AMNEN.map(a => (

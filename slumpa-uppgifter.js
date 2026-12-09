@@ -29,17 +29,17 @@
     const NIVA_BOKSTAV = window.UPPGIFTSBANK.NIVA_BOKSTAV;
     const BOKSTAV_NIVA = { g: 1, m: 2, a: 3 };
     const AMNEN = [{ kod: 'ma', namn: 'Matematik', param: 'matematik' }, { kod: 'fy', namn: 'Fysik', param: 'fysik' }];
-    const KURS_ORDNING = ['ma1b', 'ma1c', 'ma2b', 'ma2c', 'ma3b', 'ma3c', 'ma4', 'fy1', 'fy2'];
+    const KURS_ORDNING = ['ma1a', 'ma1b', 'ma1c', 'ma2b', 'ma2c', 'ma3b', 'ma3c', 'ma4', 'fy1', 'fy2'];
     // Kursnamnen som i Ämne-menyn. De gamla beteckningarna (Ma 3b, Fysik 1)
     // används inte längre på sajten.
     const KORT = {
         fy1: 'Fysik nivå 1', fy2: 'Fysik nivå 2',
-        ma1b: 'Matematik nivå 1b', ma1c: 'Matematik nivå 1c', ma2b: 'Matematik nivå 2b', ma2c: 'Matematik nivå 2c',
+        ma1a: 'Matematik nivå 1a', ma1b: 'Matematik nivå 1b', ma1c: 'Matematik nivå 1c', ma2b: 'Matematik nivå 2b', ma2c: 'Matematik nivå 2c',
         ma3b: 'Matematik – fortsättning 1b', ma3c: 'Matematik – fortsättning 1c', ma4: 'Matematik – fortsättning 2',
     };
     const KURSNAMN_KORT = {
         fy1: 'Nivå 1', fy2: 'Nivå 2',
-        ma1b: 'Nivå 1b', ma1c: 'Nivå 1c', ma2b: 'Nivå 2b', ma2c: 'Nivå 2c',
+        ma1a: 'Nivå 1a', ma1b: 'Nivå 1b', ma1c: 'Nivå 1c', ma2b: 'Nivå 2b', ma2c: 'Nivå 2c',
         ma3b: 'Fortsättning 1b', ma3c: 'Fortsättning 1c', ma4: 'Fortsättning 2',
     };
     BANK.kurser.sort((a, b) => KURS_ORDNING.indexOf(a.kod) - KURS_ORDNING.indexOf(b.kod));
@@ -343,6 +343,7 @@
     // göms spårsteget och stegen numreras om.
     const SPAR = {
         ma: [
+            { kod: 'a', namn: 'a-spåret', rader: [['ma1a']] },
             { kod: 'b', namn: 'b-spåret', rader: [['ma1b', 'ma2b'], ['ma3b']] },
             { kod: 'c', namn: 'c-spåret', rader: [['ma1c', 'ma2c'], ['ma3c', 'ma4']] },
         ],

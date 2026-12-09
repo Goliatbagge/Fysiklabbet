@@ -1198,8 +1198,8 @@ window.FY1_ALIAS = {};
 })();
 
 // ═══════════════════════════════════════════════════════════════════════
-// Matematik nivå 1a — EGEN kurs för yrkesprogrammen, DOLD under uppbyggnad
-// (påbörjad 2026-12-05). Styrdokument: .claude/ma1a/PLAN.md.
+// Matematik nivå 1a — EGEN kurs för yrkesprogrammen (påbörjad 2026-12-05,
+// lanserad 2026-12-09). Styrdokument: .claude/ma1a/PLAN.md.
 //
 // Till skillnad från 1b är 1a INTE härledd: genomgångarna är egna
 // (data/teori/ma1a-*.md), eftersom nivån är lägre och nästan varje
@@ -1209,9 +1209,6 @@ window.FY1_ALIAS = {};
 // window.MA1A_ALIAS (ma1a-id → källid). Redigera aldrig ett delat avsnitt
 // "för 1a".
 //
-// `dold: true` håller kursen utanför KATALOG_FLAT (sökrutan, sitemapen,
-// sammanfattningssidan); den nås bara med katalog.html?id=ma1a.
-// Lansering: etapp 16 i planen.
 // ═══════════════════════════════════════════════════════════════════════
 window.MA1A_ALIAS = {};
 (function () {
@@ -1347,7 +1344,6 @@ window.MA1A_ALIAS = {};
 
   window.KATALOG['Matematik'].courses['Matematik nivå 1a'] = {
     label: 'Matematik nivå 1a',
-    dold: true,
     intro: {
       tagline: 'Gymnasiets första matematiknivå för yrkesprogrammen, med exempel från ditt eget yrkesområde.',
       paragraphs: [

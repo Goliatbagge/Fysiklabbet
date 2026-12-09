@@ -1184,6 +1184,46 @@ ovan gäller likadant, med 3b:s egna fakta:
 - Nämn aldrig absolutbelopp eller trigonometri i de delade kapitel 1–5 utan
   att tänka på att 3b-elever också läser dem.
 
+## Matematik nivå 1a: egen kurs med programvarianter
+
+**Matematik nivå 1a (kurskod `ma1a`) är en EGEN kurs för yrkesprogrammen**,
+lanserad 2026-12-09. Den är inte härledd som 1b, 2b och 3b: genomgångarna
+ligger i egna filer (`data/teori/ma1a-*.md`), eftersom nivån är lägre och
+nästan varje tillämpningsuppgift finns i en variant per yrkesprogram.
+Planen, tekniken och lärdomarna från bygget står i `.claude/ma1a/PLAN.md`;
+läs den innan du ändrar något i kursen.
+
+- **Tolv program plus en grundvariant** (`standard`), listade i
+  `data/program-1a.js` (`window.MA1A_PROGRAM`). Eleven väljer program i
+  raden "Uppgifterna visas för" överst i kursen eller i växeln vid en
+  uppgift. Valet sparas i `localStorage` (`ma1aProgram`) och kan sättas med
+  `?program=bygg` i adressen, så att en lärare kan dela länkar till sin
+  klass. Ett programbyte laddar om sidan.
+- **Teorin**: ett `::: variant <program>`-block per program inuti
+  `::: exempel`, med frågestam, `::: handskrift` och `::: textlosning`.
+  Rubriken är gemensam och programneutral.
+- **Övningar**: fältet `varianter: { bygg: { question, answer, solution }, … }`
+  i `data/ovningar.js`. Toppnivåns fält är grundvarianten; en variant
+  ärver allt den inte själv anger. Slumpa uppgifter visar
+  grundvarianten.
+- **Pennlösningarna** bor i `data/ma1a-penna.js`: en layoutfunktion per
+  exempel och en tabell med variantens texter och tal (`variant(tabell, cfg)`).
+  Siffrorna i tabellen och textlösningen ska vara desamma i varje variant.
+- **Varianterna ska vara verklighetstrogna yrkesuppgifter**, med tal och
+  situationer som stämmer i det yrket. Generera dem med ett skript ur en
+  tabell, så att text, penna och facit får samma tal.
+- **Verifierare**: `node .claude/verify-varianter.js` (alla program finns,
+  samma nivå och hjälpmedel, inga dubbletter av grundvarianten).
+  verify-handskrift, verify-rakning och de övriga granskar varje variant.
+- **Ett avsnitt delas med 1c bara när det passar rakt av** (`{ fran:
+  'ma1c-1.11' }` i katalogen, aliaset i `window.MA1A_ALIAS`). Redigera
+  aldrig ett delat avsnitt "för 1a".
+- **NP Ma 1a VT 2022** (`data/np/ma1a-vt2022.js`) härleder de uppgifter som
+  är desamma som i Ma 1c och Ma 1b VT 2022 ur källproven (KARTA). Rätta en
+  delad uppgift i källprovets fil.
+- `avsnitt.html` tar bara emot fysikens id:n; matematikens avsnitt nås
+  genom `katalog.html?id=…`.
+
 ## ⚠️ Kraftmomentet delas mellan Fysik nivå 2 och Fysik nivå 1
 
 Med Gy25 flyttade kraftmomentet till Fysik nivå 1, men elever som läser den

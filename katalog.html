@@ -87,7 +87,7 @@
         // Kraftmomentet delas mellan Fysik nivå 2 och nivå 1 (Gy25) på samma
         // sätt: fy1-3.11 → fy2-1.1 osv. (FY1_ALIAS i data/katalog.js).
         const FY1_ALIAS = window.FY1_ALIAS || {};
-        // Matematik nivå 1a (dold, under uppbyggnad) har egna genomgångar och
+        // Matematik nivå 1a har egna genomgångar och
         // delar bara enstaka avsnitt med 1c (MA1A_ALIAS).
         const MA1A_ALIAS = window.MA1A_ALIAS || {};
         for (const [bId, cId] of Object.entries({ ...MA1B_ALIAS, ...MA2B_ALIAS, ...MA3B_ALIAS, ...FY1_ALIAS, ...MA1A_ALIAS })) {
@@ -735,7 +735,7 @@
             // Dold kurs under uppbyggnad — nås bara via ?id=maspec-… (se
             // kommentaren vid kursen i data/katalog.js).
             if (courseName === 'Matematik specialisering') return 'maspec';
-            if (courseName === 'Matematik nivå 1a') return 'ma1a';   // dold kurs
+            if (courseName === 'Matematik nivå 1a') return 'ma1a';
             return null;
         }
 
@@ -833,6 +833,7 @@
                                             <svg className="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
                                         </button>
                                         <div className="lab-nav-dd-undermeny">
+                                            <a href="katalog.html?id=ma1a">Nivå 1a</a>
                                             <a href="katalog.html?id=ma1b">Nivå 1b</a>
                                             <a href="katalog.html?id=ma1c">Nivå 1c</a>
                                             <a href="katalog.html?id=ma2b">Nivå 2b</a>
@@ -4859,7 +4860,7 @@
             ma3c: ['Matematik', 'Matematik fortsättning nivå 1c'],
             ma4: ['Matematik', 'Matematik fortsättning nivå 2'],
             maspec: ['Matematik', 'Matematik specialisering'],   // dold kurs
-            ma1a: ['Matematik', 'Matematik nivå 1a'],            // dold kurs
+            ma1a: ['Matematik', 'Matematik nivå 1a'],
         };
         function parseInitialState() {
             const out = { subject: 'Fysik', course: null, chapter: null, section: null, view: 'teori' };

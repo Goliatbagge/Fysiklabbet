@@ -70,6 +70,7 @@
                                     <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
                                 </button>
                                 <div class="lab-nav-dd-undermeny">
+                                    <a href="katalog.html#ma1a">Nivå 1a</a>
                                     <a href="katalog.html#ma1b">Nivå 1b</a>
                                     <a href="katalog.html#ma1c">Nivå 1c</a>
                                     <a href="katalog.html#ma2b">Nivå 2b</a>
@@ -222,7 +223,7 @@
         var flat = window.KATALOG_FLAT || [];
         // Kursnamn → kurskod, samma som HASH_COURSES i katalog.html. Ett
         // avsnitts id är kurskod + nummer (fy1-3.S).
-        var KOD = { 'Fysik nivå 1': 'fy1', 'Fysik nivå 2': 'fy2', 'Matematik nivå 1b': 'ma1b',
+        var KOD = { 'Fysik nivå 1': 'fy1', 'Fysik nivå 2': 'fy2', 'Matematik nivå 1a': 'ma1a', 'Matematik nivå 1b': 'ma1b',
             'Matematik nivå 1c': 'ma1c', 'Matematik nivå 2b': 'ma2b', 'Matematik nivå 2c': 'ma2c',
             'Matematik fortsättning nivå 1b': 'ma3b', 'Matematik fortsättning nivå 1c': 'ma3c', 'Matematik fortsättning nivå 2': 'ma4' };
         flat = flat.map(function (a) { return Object.assign({ id: KOD[a.course] + '-' + a.num }, a); });

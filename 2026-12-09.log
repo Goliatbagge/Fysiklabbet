@@ -1,0 +1,38 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-09) ===
+03:15:06  [idag] Dagens nyhet finns (förberedd i går).
+03:15:06  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-09) ===
+03:20:02  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+03:20:02  [imorgon] === Nyhetsjobb: slut ===
+03:26:56  [idag] Artikeln för 2026-12-10 är skriven, granskad och committad på grenen `nyhetsjobb` (commit `e1f3ca1b`). Jag har inte pushat och inte skickat något mejl.
+03:26:57  [idag] 
+03:26:57  [idag] **Starkaste beläggen hittills för att myonen får sin massa av higgsfältet** (Partikelfysik, id `2026-12-10-higgs-och-myonerna`)
+03:26:57  [idag] - **Nyheten:** ATLAS har analyserat alla krockar från LHC:s Run 3 (307 fb⁻¹ vid 13,6 TeV) tillsammans med Run 2. Higgsbosonens sönderfall till två myoner syns med 4,3 standardavvikelser, och resultatet stämmer med standardmodellen.
+03:26:57  [idag] - **Originalkälla:** förtrycket arXiv:2612.11444 (CC BY 4.0), inskickat till *Reports on Progress in Physics* men ännu inte granskat. Jag har läst hela PDF:en. Artikeln säger att det är ett förtryck både i första stycket och i källhänvisningen.
+03:26:57  [idag] - **Områdesregeln:** grannen 2026-12-09 är strömningslära, och partikelfysik var senast uppe 2026-11-29. Brevteasern om de kronformade vätskestrålarna rördes inte.
+03:26:57  [idag] - **Bilder:** huvudbilden är ATLAS bild av en kandidatkrock (CC BY 4.0), beskuren så att den inbrända texten med körnummer och datum föll bort. I brödtexten ligger ett massdiagram ur studien. Ingen AI-bild.
+03:26:57  [idag] - **Ordlistan:** tre nya begrepp, yukawakoppling, partikelgeneration och invariant massa.
+03:26:57  [idag] - **Granskning:** både utgivaren och fysikgranskaren sa först RÄTTA FÖRST och godkände sedan den rättade versionen. Rättelserna gällde främst:
+03:26:57  [idag]   - p-värdet;
+03:26:57  [idag]   - att regeln om massan i kvadrat bara gäller kvarkar och leptoner;
+03:26:57  [idag]   - att neutrinerna inte får sin massa av higgsfältet;
+03:26:57  [idag]   - bildtexten och vilket massintervall talet 1 900 gäller.
+03:26:57  [idag] 
+03:26:57  [idag]   Allt är loggat i `granskningar.md`, `publicerat.md` och `ko.md`. Kön har fått tre nya uppslag.
+03:26:57  [idag] - **Verifierare:** `verify-navigation`, `verify-begrepp` och `verify-nyheter-matte` är gröna, och `build-nyheter-og.js` är körd.
+03:26:57  [idag] - **Kvar i två verifierare:** `verify-sprak` ger fyra fel och `verify-nbsp-enhet` flaggar flera rader, alla i äldre artiklar. I den nya artikeln flaggas bara metadatafältet `readingTime: "6 min"`, som har samma form i alla artiklar.
+03:26:57  [idag] 
+03:26:57  [idag] Övrigt att känna till:
+03:26:57  [idag] - **Huvudbildens licens** bygger på ATLAS allmänna praxis att publicera sina bilder under CC BY 4.0. Bildens egen post i CERN:s bildarkiv kunde inte öppnas på grund av robotkontroll.
+03:26:57  [idag] - **Fel i teorigenomgången:** fysikgranskaren påpekade att `data/teori/fy1-9.6.md` (rad 175–176) säger att higgsfältet ger "elementarpartiklarna" deras massa, vilket inte gäller neutrinerna. Det är inte rättat, eftersom bara nyhetsfiler fick ingå i committen.
+03:26:57  [idag] - **Testserver kan vara kvar:** för skärmbilden startade jag en tillfällig testserver på port 8765. Försöket att stänga den gav ett fel, så den kan fortfarande vara igång.
+03:26:57  [idag] Claude avslutade med kod 0
+03:27:05  [idag] Pushat till main.
+03:27:05  [idag] Artikel 2026-12-10 pushad: 2026-12-10-higgs-och-myonerna
+03:28:36  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-10-higgs-och-myonerna
+03:28:36  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-10).
+03:28:36  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:29:40  [idag] Email sent to [ägaren] with the article review link, and the receipt file was written with the message id.
+03:29:41  [idag] Claude avslutade med kod 0
+03:29:41  [idag] Mejlet till ägaren är skickat.
+03:29:41  [idag] === Nyhetsjobb: slut ===

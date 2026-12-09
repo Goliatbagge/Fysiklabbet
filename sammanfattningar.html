@@ -59,6 +59,10 @@
   &val=1 öppnas den med valet ur adressen förkryssat (länken från
   katalogen). Utkastadresserna utkast/sammanfattningar.html och
   utkast/sammanfattningar-ma4.html vidarebefordrar hit.
+
+  Varje kapitel i valrutan kan fällas ut till sina avsnitt, så att
+  enskilda avsnitt kan väljas bort. Bortvalda avsnitt i de valda
+  kapitlen står i adressen som &utan=3.2,3.5.
 -->
 <style>
 html, body { height: 100%; }
@@ -258,6 +262,23 @@ body.laborans { overflow: hidden; }
     font-size: 16px;
 }
 .rot-val-kapitel label:hover { background: var(--lab-bg); }
+.rot-val-rad { display: flex; align-items: center; gap: 2px; }
+.rot-val-rad > label { flex: 1 1 auto; min-width: 0; }
+.rot-val-fall {
+    flex: 0 0 auto;
+    width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: none; border: 0; border-radius: 4px; padding: 0;
+    color: var(--lab-ink-muted); cursor: pointer;
+}
+.rot-val-fall:hover { background: var(--lab-bg); color: var(--lab-ink); }
+.rot-val-fall:focus-visible { outline: 2px solid var(--lab-accent-2); outline-offset: 1px; }
+.rot-val-fall svg { transition: transform 0.15s; }
+.rot-val-fall[aria-expanded="true"] svg { transform: rotate(90deg); }
+.rot-val-avsnitt { list-style: none; margin: 0 0 6px; padding: 0 0 0 30px; }
+.rot-val-avsnitt[hidden] { display: none; }
+.rot-val-avsnitt label { font-size: 15px; padding: 5px 10px; }
+.rot-val-avsnitt .rot-val-kapnr { min-width: 2.4em; }
 .rot-val-kapitel input { accent-color: var(--lab-accent-2); transform: translateY(1px); }
 .rot-val-kapnr { font-family: var(--lab-font-sans); font-size: 13px; color: var(--lab-accent); min-width: 1.6em; }
 .rot-val-antal { margin-left: auto; font-family: var(--lab-font-sans); font-size: 13px; color: var(--lab-ink-muted); white-space: nowrap; }
@@ -339,7 +360,7 @@ body.laborans { overflow: hidden; }
     <div class="rot-val" role="dialog" aria-modal="true" aria-labelledby="valRubrik">
         <div class="rot-val-topp">
             <h2 id="valRubrik">Välj kapitel</h2>
-            <p class="rot-val-ingress">Sammanfattningarna i de kapitel du kryssar i visas en i taget, i avsnittsordning.</p>
+            <p class="rot-val-ingress">Sammanfattningarna i de kapitel du kryssar i visas en i taget, i avsnittsordning. Fäll ut ett kapitel med pilen för att välja bort enskilda avsnitt.</p>
             <label class="rot-val-kurs">Kurs <select id="kurs"></select></label>
         </div>
         <ul class="rot-val-kapitel" id="kapitellista"></ul>
@@ -612,37 +633,62 @@ body.laborans { overflow: hidden; }
     }
 
     let valdKurs = null;          // kurskod som spelas
-    let valdaKap = [];            // kapitelnummer (strängar) som spelas
+    let valdaAvs = new Set();     // avsnitts-id:n som spelas
+    const IKON_FALL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+    const antalText = (n) => n + (n === 1 ? ' sammanfattning' : ' sammanfattningar');
 
-    function ritaKapitellista(kod, ikryssade) {
+    // Kapitlen i den spelade kursen som har minst ett valt avsnitt.
+    function valdaKapitel() {
+        const kurs = KURSER.find(k => k.kod === valdKurs);
+        return kurs ? kurs.kapitel.filter(k => k.avsnitt.some(a => valdaAvs.has(a.id))) : [];
+    }
+
+    // Varje kapitel har en kryssruta för hela kapitlet och en pil som fäller
+    // ut dess avsnitt, så att enskilda avsnitt kan väljas bort. Kapitlets
+    // ruta är halvifylld när bara en del av avsnitten är valda.
+    function ritaKapitellista(kod, valda) {
         const kurs = KURSER.find(k => k.kod === kod);
         const ul = $('kapitellista');
         ul.innerHTML = '';
         for (const kap of kurs.kapitel) {
             const li = document.createElement('li');
             const n = kap.avsnitt.length;
-            li.innerHTML = '<label><input type="checkbox" value="' + escapeHtml(kap.nr) + '"' +
-                (ikryssade.includes(kap.nr) ? ' checked' : '') + '>' +
-                '<span class="rot-val-kapnr">' + escapeHtml(kap.nr) + '</span>' +
-                '<span>' + emTitel(kap.namn) + '</span>' +
-                '<span class="rot-val-antal">' + n + (n === 1 ? ' sammanfattning' : ' sammanfattningar') + '</span></label>';
+            const antalValda = kap.avsnitt.filter(a => valda.has(a.id)).length;
+            const delvis = antalValda > 0 && antalValda < n;
+            const subId = 'avs-' + kod + '-' + kap.nr;
+            li.innerHTML =
+                '<div class="rot-val-rad">' +
+                    '<label><input type="checkbox" class="rot-val-kap" value="' + escapeHtml(kap.nr) + '"' +
+                        (antalValda === n ? ' checked' : '') + '>' +
+                    '<span class="rot-val-kapnr">' + escapeHtml(kap.nr) + '</span>' +
+                    '<span>' + emTitel(kap.namn) + '</span>' +
+                    '<span class="rot-val-antal">' + antalText(n) + '</span></label>' +
+                    '<button type="button" class="rot-val-fall" aria-expanded="' + delvis + '" aria-controls="' + escapeHtml(subId) + '"' +
+                        ' aria-label="Visa avsnitten i kapitel ' + escapeHtml(kap.nr) + '" title="Välj enskilda avsnitt">' + IKON_FALL + '</button>' +
+                '</div>' +
+                '<ul class="rot-val-avsnitt" id="' + escapeHtml(subId) + '"' + (delvis ? '' : ' hidden') + '>' +
+                    kap.avsnitt.map(a =>
+                        '<li><label><input type="checkbox" class="rot-val-avs" value="' + escapeHtml(a.id) + '"' +
+                            (valda.has(a.id) ? ' checked' : '') + '>' +
+                        '<span class="rot-val-kapnr">' + escapeHtml(a.nr) + '</span>' +
+                        '<span>' + emTitel(a.titel) + '</span></label></li>').join('') +
+                '</ul>';
+            li.querySelector('.rot-val-kap').indeterminate = delvis;
             ul.appendChild(li);
         }
         uppdateraSumma();
     }
     function kryssade() {
-        return [...$('kapitellista').querySelectorAll('input:checked')].map(i => i.value);
+        return new Set([...$('kapitellista').querySelectorAll('input.rot-val-avs:checked')].map(i => i.value));
     }
     function uppdateraSumma() {
-        const kurs = KURSER.find(k => k.kod === kursSel.value);
-        const val = kryssade();
-        const n = kurs.kapitel.filter(k => val.includes(k.nr)).reduce((s, k) => s + k.avsnitt.length, 0);
-        $('valSumma').textContent = val.length ? n + (n === 1 ? ' sammanfattning' : ' sammanfattningar') : 'Inget kapitel valt';
-        $('starta').disabled = !val.length;
+        const n = kryssade().size;
+        $('valSumma').textContent = n ? antalText(n) : 'Inget avsnitt valt';
+        $('starta').disabled = !n;
     }
     function oppnaVal() {
         kursSel.value = valdKurs || kursSel.options[0].value;
-        ritaKapitellista(kursSel.value, valdKurs ? valdaKap : []);
+        ritaKapitellista(kursSel.value, valdKurs ? valdaAvs : new Set());
         $('valBakgrund').hidden = false;
         const forsta = $('kapitellista').querySelector('input');
         (forsta || kursSel).focus();
@@ -653,15 +699,41 @@ body.laborans { overflow: hidden; }
         $('oppnaVal').focus();
     }
 
-    kursSel.onchange = () => ritaKapitellista(kursSel.value, kursSel.value === valdKurs ? valdaKap : []);
-    $('kapitellista').addEventListener('change', uppdateraSumma);
-    $('markeraAlla').onclick = () => { $('kapitellista').querySelectorAll('input').forEach(i => { i.checked = true; }); uppdateraSumma(); };
-    $('markeraInga').onclick = () => { $('kapitellista').querySelectorAll('input').forEach(i => { i.checked = false; }); uppdateraSumma(); };
+    kursSel.onchange = () => ritaKapitellista(kursSel.value, kursSel.value === valdKurs ? valdaAvs : new Set());
+    $('kapitellista').addEventListener('change', (e) => {
+        const li = e.target.closest('#kapitellista > li');
+        if (!li) return;
+        const kapBox = li.querySelector('.rot-val-kap');
+        const avs = [...li.querySelectorAll('.rot-val-avs')];
+        if (e.target === kapBox) {
+            avs.forEach(i => { i.checked = kapBox.checked; });
+            kapBox.indeterminate = false;
+        } else {
+            const n = avs.filter(i => i.checked).length;
+            kapBox.checked = n === avs.length;
+            kapBox.indeterminate = n > 0 && n < avs.length;
+        }
+        uppdateraSumma();
+    });
+    $('kapitellista').addEventListener('click', (e) => {
+        const knapp = e.target.closest('.rot-val-fall');
+        if (!knapp) return;
+        const sub = $(knapp.getAttribute('aria-controls'));
+        const oppen = knapp.getAttribute('aria-expanded') === 'true';
+        knapp.setAttribute('aria-expanded', String(!oppen));
+        sub.hidden = oppen;
+    });
+    const markera = (v) => {
+        $('kapitellista').querySelectorAll('input').forEach(i => { i.checked = v; i.indeterminate = false; });
+        uppdateraSumma();
+    };
+    $('markeraAlla').onclick = () => markera(true);
+    $('markeraInga').onclick = () => markera(false);
     $('starta').onclick = () => {
         const val = kryssade();
-        if (!val.length) return;
+        if (!val.size) return;
         valdKurs = kursSel.value;
-        valdaKap = val;
+        valdaAvs = val;
         $('valBakgrund').hidden = true;
         byggLista();
         visa(0);
@@ -679,16 +751,18 @@ body.laborans { overflow: hidden; }
 
     function byggLista() {
         const kurs = KURSER.find(k => k.kod === valdKurs);
-        lista = kurs ? kurs.kapitel.filter(k => valdaKap.includes(k.nr)).flatMap(k => k.avsnitt) : [];
+        lista = kurs ? kurs.kapitel.flatMap(k => k.avsnitt).filter(a => valdaAvs.has(a.id)) : [];
         lista.forEach(bygg);
         const kort = kurs ? kurs.kod.replace(/^ma/, 'Ma ').replace(/^fy/, 'Fy ') : '';
-        if (kurs) {
-            const kap = valdaKap[0];
+        const kapitel = valdaKapitel();
+        const urval = kapitel.some(k => k.avsnitt.some(a => !valdaAvs.has(a.id)));
+        if (kurs && kapitel.length) {
+            const kap = kapitel[0].nr;
             const harS = KF.some(s => KURSKOD[s.course] === kurs.kod && String(s.num) === kap + '.S');
             $('tillbaka').href = 'katalog.html?id=' + kurs.kod + '-' + kap + (harS ? '.S' : '');
         }
         $('oppnaVal').textContent = kurs
-            ? kort + ' · kapitel ' + valdaKap.join(', ')
+            ? kort + ' · kapitel ' + kapitel.map(k => k.nr).join(', ') + (urval ? ' (urval)' : '')
             : 'Välj kapitel';
     }
     function visa(i) {
@@ -735,7 +809,14 @@ body.laborans { overflow: hidden; }
     function skrivAdress() {
         const p = new URLSearchParams();
         if (amne) p.set('amne', amne);
-        if (valdKurs) { p.set('kurs', valdKurs); p.set('kap', valdaKap.join(',')); }
+        if (valdKurs) {
+            const kapitel = valdaKapitel();
+            p.set('kurs', valdKurs);
+            p.set('kap', kapitel.map(k => k.nr).join(','));
+            // Bortvalda avsnitt i de valda kapitlen: ?utan=3.2,3.5
+            const utan = kapitel.flatMap(k => k.avsnitt).filter(a => !valdaAvs.has(a.id)).map(a => a.nr);
+            if (utan.length) p.set('utan', utan.join(','));
+        }
         p.set('tid', tidSel.value);
         history.replaceState(null, '', location.pathname + '?' + p.toString().replace(/%2C/g, ','));
     }
@@ -797,8 +878,14 @@ body.laborans { overflow: hidden; }
     if (kursParam) {
         const finns = kursParam.kapitel.map(k => k.nr);
         const kapParam = (params.get('kap') || '').split(',').map(s => s.trim()).filter(s => finns.includes(s));
-        valdKurs = kursParam.kod;
-        valdaKap = kapParam.length ? kapParam : finns;   // inget kapitel angivet: hela kursen
+        const kap = kapParam.length ? kapParam : finns;   // inget kapitel angivet: hela kursen
+        const utan = (params.get('utan') || '').split(',').map(s => s.trim()).filter(Boolean);
+        const avs = kursParam.kapitel.filter(k => kap.includes(k.nr)).flatMap(k => k.avsnitt)
+            .filter(a => !utan.includes(String(a.nr)));
+        if (avs.length) {
+            valdKurs = kursParam.kod;
+            valdaAvs = new Set(avs.map(a => a.id));
+        }
     }
 
     // ?amne=fysik eller ?amne=matematik (från Resurser > Sammanfattningar i

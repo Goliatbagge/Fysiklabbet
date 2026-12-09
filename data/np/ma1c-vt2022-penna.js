@@ -40,7 +40,8 @@
       vecPil = V.vecPil, figurPil = V.figurPil, humanize = V.humanize,
       expFrac = V.expFrac, bigParen = V.bigParen, BLUE = V.BLUE;
 
-  function reg(nr, fn) { HK.registrera('ma1c-vt2022-u' + nr, fn); }
+  var SCEN = {};
+  function reg(nr, fn) { SCEN[nr] = fn; HK.registrera('ma1c-vt2022-u' + nr, fn); }
 
   /* ---------------- lokala hjälpare ---------------- */
 
@@ -1390,6 +1391,11 @@
     T.underline(xe, y + 0.95 * F);
     T.stepEnd();
 
+    /* Ma 1a VT 2022 har samma uppgift utan e), se slutet av filen. */
+    if (cfg.utanE) {
+      return { acts: acts, contentW: 620, lastBase: y + 2.4 * F, padL: padL };
+    }
+
     /* ---- e) ---- */
     tanke(y, [
       [['Den sökta omkretsen är skriven']],
@@ -1783,7 +1789,7 @@
       [['vara 20 kvadratmeter.']]
     ], 0);
     y = 424;
-    xx = T.str('a) A=', padL, y);
+    xx = T.str(cfg.utanB ? 'A=' : 'a) A=', padL, y);
     xx = T.fracH('b·h', '2', xx, y);
     T.str('=20', xx, y);
     T.stepEnd();
@@ -1835,6 +1841,12 @@
     xe = T.fracH('40', 'h', xe, y);
     T.underline(xe, y + 0.95 * F);
     T.stepEnd();
+
+    /* Ma 1a VT 2022 har samma uppgift utan b), se slutet av filen. */
+    if (cfg.utanB) {
+      return { acts: acts, contentW: 600, lastBase: y + 2.4 * F, padL: padL,
+               ekvval: 1 };
+    }
 
     /* ---- b) ---- */
     tanke(y, [
@@ -2923,6 +2935,18 @@
     T.stepEnd();
 
     return { acts: acts, contentW: 620, lastBase: y + 1.4 * F, padL: padL };
+  });
+
+  /* ---- Varianter till Ma 1a VT 2022 ----
+   * Koch-snöflingan och Alis odling finns också i Ma 1a-provet, men där
+   * utan sista deluppgiften (1c:s e) respektive b)). Samma scener, med en
+   * flagga som avslutar dem efter den sista deluppgift 1a-provet har.
+   * Härledningen i data/np/ma1a-vt2022.js pekar på namnen nedan. */
+  HK.registrera('ma1a-vt2022-u17', function (cfg, F) {
+    return SCEN[17](Object.assign({}, cfg, { utanE: true }), F);
+  });
+  HK.registrera('ma1a-vt2022-u20', function (cfg, F) {
+    return SCEN[21](Object.assign({}, cfg, { utanB: true }), F);
   });
 
 })();

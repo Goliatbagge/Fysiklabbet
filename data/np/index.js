@@ -10,6 +10,17 @@
 // om den är bortkommenterad).
 window.NP_INDEX = [
     {
+        id: 'ma1a-vt2022',
+        kurs: 'Matematik nivå 1a',
+        namn: 'Nationellt prov, våren 2022',
+        meta: '31 uppgifter · Delprov B, C och D · Lösningar steg för steg',
+        // Dold tills kursen Matematik nivå 1a lanseras (etapp 16 i
+        // .claude/ma1a/PLAN.md). Raden för vt22 i data/np/frislappta.js har
+        // redan losning: 'ma1a-vt2022'; np.html länkar den först när dold
+        // tas bort.
+        dold: true,
+    },
+    {
         id: 'ma1b-vt2022',
         kurs: 'Matematik nivå 1b',
         namn: 'Nationellt prov, våren 2022',

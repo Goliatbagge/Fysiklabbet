@@ -61,7 +61,7 @@
             amne: 'matematik', kurs: 'Matematik nivå 1a', kort: 'Matematik 1a', kod: 'ma1a',
             kalla: PRIM, format: 'pdf',
             prov: [
-                { t: 'vt22', delar: {
+                { t: 'vt22', losning: 'ma1a-vt2022', delar: {
                     B: EGEN + 'ma1a-vt22-delprov-b.pdf',
                     C: EGEN + 'ma1a-vt22-delprov-c.pdf',
                     D: EGEN + 'ma1a-vt22-delprov-d.pdf',

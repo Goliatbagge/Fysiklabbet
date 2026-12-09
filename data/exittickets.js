@@ -28629,6 +28629,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-7.5': [
+  {
+    question: 'Vad heter de två sidor som bildar den räta vinkeln?',
+    choices: [
+      'Hypotenusor',
+      'Diagonaler',
+      'Baser',
+      'Kateter',
+    ],
+    correct: 3,
+    why: [
+      'Hypotenusan är den tredje sidan.',
+      'En diagonal går mellan två hörn i en fyrhörning.',
+      'Basen är ingen benämning för just dessa sidor.',
+      'De två sidorna vid den räta vinkeln är kateter.',
+    ],
+  },
+  {
+    question: 'Kateterna är 6 cm och 8 cm. Hur lång är hypotenusan?',
+    choices: [
+      '10 cm',
+      '14 cm',
+      '7 cm',
+      '100 cm',
+    ],
+    correct: 0,
+    why: [
+      '$6^2 + 8^2 = 100$ och $\\sqrt{100} = 10$.',
+      'Det är summan av kateterna.',
+      'Det är medelvärdet av kateterna.',
+      'Du glömde ta roten ur.',
+    ],
+  },
+  {
+    question: 'Hypotenusan är 5 m och en katet 3 m. Hur lång är den andra kateten?',
+    choices: [
+      '2 m',
+      '8 m',
+      '4 m',
+      '34 m',
+    ],
+    correct: 2,
+    why: [
+      'Det är skillnaden mellan sidorna.',
+      'Det är summan av sidorna.',
+      '$5^2 - 3^2 = 16$ och $\\sqrt{16} = 4$.',
+      'Du lade ihop kvadraterna och glömde roten.',
+    ],
+  },
+  {
+    question: 'En triangel har sidorna 5, 12 och 13. Är den rätvinklig?',
+    choices: [
+      'Ja',
+      'Nej',
+      'Bara om den är likbent',
+      'Det går inte att avgöra',
+    ],
+    correct: 0,
+    why: [
+      '$5^2 + 12^2 = 169 = 13^2$.',
+      'Räkna $5^2 + 12^2$ och jämför med $13^2$.',
+      'Triangeln är inte likbent.',
+      'Det går att avgöra med Pythagoras sats baklänges.',
+    ],
+  },
+],
+'ma1a-7.6': [
+  {
+    question: 'Vilken sida är hypotenusan?',
+    choices: [
+      'Sidan mitt emot vinkeln α',
+      'Den sneda sidan, mitt emot den räta vinkeln',
+      'Sidan som går ut från vinkeln α',
+      'Den kortaste sidan',
+    ],
+    correct: 1,
+    why: [
+      'Det är motstående katet.',
+      'Hypotenusan ligger mitt emot den räta vinkeln.',
+      'Det är närliggande katet.',
+      'Hypotenusan är den längsta sidan.',
+    ],
+  },
+  {
+    question: 'Du vet hypotenusan och söker den närliggande kateten. Vilken funktion använder du?',
+    choices: [
+      'tan',
+      'sin',
+      'cos',
+      'Ingen',
+    ],
+    correct: 2,
+    why: [
+      'Tangens innehåller inte hypotenusan.',
+      'Sinus innehåller motstående katet.',
+      'Cosinus är närliggande katet delat med hypotenusan.',
+      'Cosinus fungerar.',
+    ],
+  },
+  {
+    question: 'Närliggande katet är 10 m och vinkeln 45°. Hur lång är motstående katet?',
+    choices: [
+      '10 m',
+      '5 m',
+      '14 m',
+      '7 m',
+    ],
+    correct: 0,
+    why: [
+      '$10 \\cdot \\tan 45^\\circ = 10 \\cdot 1 = 10$.',
+      'Det blir med vinkeln 26,6°.',
+      'Det är hypotenusan.',
+      'Det är sidan gånger sin 45°.',
+    ],
+  },
+  {
+    question: 'En ramp stiger 1 m på 4 m vågrätt. Hur räknar du ut vinkeln?',
+    choices: [
+      '$\\sin^{-1}(0{,}25)$',
+      '$\\cos^{-1}(0{,}25)$',
+      '$4 \\cdot \\tan 1^\\circ$',
+      '$\\tan^{-1}(0{,}25)$',
+    ],
+    correct: 3,
+    why: [
+      '4 m är inte hypotenusan.',
+      '4 m är inte hypotenusan.',
+      'Det ger en sida, inte en vinkel.',
+      'Höjd delat med vågrät längd är tangens.',
+    ],
+  },
+],
+'ma1a-7.7': [
+  {
+    question: 'Vad har en vektor som en skalär saknar?',
+    choices: [
+      'En enhet',
+      'En storlek',
+      'En riktning',
+      'Ett namn',
+    ],
+    correct: 2,
+    why: [
+      'Skalärer har också enheter.',
+      'Skalärer har också en storlek.',
+      'Vektorn har både storlek och riktning.',
+      'Det skiljer dem inte åt.',
+    ],
+  },
+  {
+    question: 'Två krafter på 70 N och 40 N drar åt motsatt håll. Hur stor är den resulterande kraften?',
+    choices: [
+      '110 N',
+      '30 N',
+      '0 N',
+      '70 N',
+    ],
+    correct: 1,
+    why: [
+      'Så blir det åt samma håll.',
+      '$70 - 40 = 30$ N.',
+      'Krafterna är inte lika stora.',
+      'Den andra kraften påverkar också.',
+    ],
+  },
+  {
+    question: 'En kraft F drar i vinkeln α mot marken. Vilken formel ger den vågräta komposanten?',
+    choices: [
+      '$F \\cdot \\cos \\alpha$',
+      '$F \\cdot \\sin \\alpha$',
+      '$F \\cdot \\tan \\alpha$',
+      '$\\dfrac{F}{\\cos \\alpha}$',
+    ],
+    correct: 0,
+    why: [
+      'Den vågräta komposanten är närliggande katet.',
+      'Det är den lodräta komposanten.',
+      'Tangens innehåller inte hypotenusan.',
+      'Det ger hypotenusan ur den vågräta.',
+    ],
+  },
+  {
+    question: 'Två krafter på 5 N och 12 N verkar i rät vinkel. Hur stor är den resulterande kraften?',
+    choices: [
+      '17 N',
+      '7 N',
+      '60 N',
+      '13 N',
+    ],
+    correct: 3,
+    why: [
+      'Så blir det bara åt samma håll.',
+      'Så blir det åt motsatt håll.',
+      'Krafterna ska inte multipliceras.',
+      '$\\sqrt{5^2 + 12^2} = \\sqrt{169} = 13$.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

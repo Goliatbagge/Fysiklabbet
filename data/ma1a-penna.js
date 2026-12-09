@@ -6261,4 +6261,270 @@
   });
 
   /* ===== slut etapp 12 ===== */
+  /* ===== ma1a-7.5 till 7.7 (etapp 13) ===== */
+  /* Tabellen för ma1a-7.5 är genererad tillsammans med textlösningarna (samma tal). */
+  var PYTHJOBB = {
+    "standard":{"bok":"a","rad1":"a^2=c^2−b^2","k1":"4,0","k2":"1,2","op":"−","kv1":"16","kv2":"1,44","kvad":"14,56","eq":"≈","raw":"3,816","sv":"Svar: Cirka 3,8 m"},
+    "barn":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"1,5","k2":"2,0","op":"+","kv1":"2,25","kv2":"4","kvad":"6,25","eq":"=","raw":"2,5","sv":"Svar: 2,5 m"},
+    "bygg":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"6,0","k2":"8,0","op":"+","kv1":"36","kv2":"64","kvad":"100","eq":"=","raw":"10","sv":"Svar: 10 m"},
+    "el":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"5,0","k2":"3,0","op":"+","kv1":"25","kv2":"9","kvad":"34","eq":"≈","raw":"5,831","sv":"Svar: Cirka 5,8 m"},
+    "fordon":{"bok":"b","rad1":"b^2=c^2−a^2","k1":"3,0","k2":"1,1","op":"−","kv1":"9","kv2":"1,21","kvad":"7,79","eq":"≈","raw":"2,791","sv":"Svar: Cirka 2,8 m"},
+    "frisor":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"80","k2":"60","op":"+","kv1":"6 400","kv2":"3 600","kvad":"10 000","eq":"=","raw":"100","sv":"Svar: 100 cm"},
+    "handel":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"68","k2":"120","op":"+","kv1":"4 624","kv2":"14 400","kvad":"19 024","eq":"≈","raw":"137,928","sv":"Svar: Cirka 140 cm"},
+    "hotell":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"6,5","k2":"4,0","op":"+","kv1":"42,25","kv2":"16","kvad":"58,25","eq":"≈","raw":"7,632","sv":"Svar: Cirka 7,6 m"},
+    "industri":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"1,25","k2":"2,5","op":"+","kv1":"1,5625","kv2":"6,25","kvad":"7,8125","eq":"≈","raw":"2,795","sv":"Svar: Cirka 2,8 m"},
+    "natur":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"300","k2":"400","op":"+","kv1":"90 000","kv2":"160 000","kvad":"250 000","eq":"=","raw":"500","sv":"Svar: 500 m"},
+    "restaurang":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"1,0","k2":"2,4","op":"+","kv1":"1","kv2":"5,76","kvad":"6,76","eq":"=","raw":"2,6","sv":"Svar: 2,6 m"},
+    "vvs":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"2,4","k2":"1,8","op":"+","kv1":"5,76","kv2":"3,24","kvad":"9","eq":"=","raw":"3","sv":"Svar: 3,0 m"},
+    "vard":{"bok":"c","rad1":"c^2=a^2+b^2","k1":"3,6","k2":"4,2","op":"+","kv1":"12,96","kv2":"17,64","kvad":"30,6","eq":"≈","raw":"5,532","sv":"Svar: Cirka 5,5 m"}
+  };
+
+  /* Tabellen för ma1a-7.6 är genererad tillsammans med textlösningarna (samma tal). */
+  var LUTNING = {
+    "standard":{"h":"0,40","l":"5,0","raw":"4,574","svar":"4,6","tanke":"4,6° är mindre än 4,8°.","svb":"Svar: Ja"},
+    "barn":{"h":"2,5","l":"12","raw":"11,77","svar":"12","tanke":"12° är mindre än 15°.","svb":"Svar: Ja"},
+    "bygg":{"h":"2,8","l":"4,0","raw":"34,99","svar":"35","tanke":"35° är mer än 14°.","svb":"Svar: Ja"},
+    "el":{"h":"0,60","l":"1,0","raw":"30,96","svar":"31","tanke":"31° är mer än 30°.","svb":"Svar: Ja"},
+    "fordon":{"h":"1,1","l":"2,8","raw":"21,45","svar":"21","tanke":"21° är mer än 15°.","svb":"Svar: Nej"},
+    "frisor":{"h":"0,12","l":"1,6","raw":"4,289","svar":"4,3","tanke":"4,3° är mindre än 4,8°.","svb":"Svar: Ja"},
+    "handel":{"h":"3,5","l":"25","raw":"7,97","svar":"8,0","tanke":"8,0° är mindre än 12°.","svb":"Svar: Ja"},
+    "hotell":{"h":"18","l":"28","raw":"32,74","svar":"33","tanke":"33° är mindre än 35°.","svb":"Svar: Ja"},
+    "industri":{"h":"1,2","l":"4,0","raw":"16,7","svar":"17","tanke":"17° är mindre än 18°.","svb":"Svar: Ja"},
+    "natur":{"h":"9,0","l":"80","raw":"6,419","svar":"6,4","tanke":"6,4° är mer än 5°.","svb":"Svar: Nej"},
+    "restaurang":{"h":"0,50","l":"3,0","raw":"9,462","svar":"9,5","tanke":"9,5° är mer än 8°.","svb":"Svar: Nej"},
+    "vvs":{"h":"0,30","l":"15","raw":"1,146","svar":"1,1","tanke":"1,1° är mer än 0,6°.","svb":"Svar: Ja"},
+    "vard":{"h":"0,35","l":"3,5","raw":"5,711","svar":"5,7","tanke":"5,7° är mer än 4,8°.","svb":"Svar: Nej"}
+  };
+
+  /* Tabellen för ma1a-7.7 är genererad tillsammans med textlösningarna (samma tal). */
+  var KOMPOSANT = {
+    "standard":{"F":"60","a":"40","fx":"45,96","fy":"38,57","ex":"≈","ey":"≈","sx":"Svar: Cirka 46 N","sy":"Svar: Cirka 39 N"},
+    "barn":{"F":"80","a":"30","fx":"69,28","fy":"40","ex":"≈","ey":"=","sx":"Svar: Cirka 69 N","sy":"Svar: 40 N"},
+    "bygg":{"F":"200","a":"35","fx":"163,8","fy":"114,7","ex":"≈","ey":"≈","sx":"Svar: Cirka 160 N","sy":"Svar: Cirka 110 N"},
+    "el":{"F":"150","a":"20","fx":"141","fy":"51,3","ex":"≈","ey":"≈","sx":"Svar: Cirka 140 N","sy":"Svar: Cirka 51 N"},
+    "fordon":{"F":"900","a":"15","fx":"869,3","fy":"232,9","ex":"≈","ey":"≈","sx":"Svar: Cirka 870 N","sy":"Svar: Cirka 230 N"},
+    "frisor":{"F":"45","a":"35","fx":"36,86","fy":"25,81","ex":"≈","ey":"≈","sx":"Svar: Cirka 37 N","sy":"Svar: Cirka 26 N"},
+    "handel":{"F":"300","a":"30","fx":"259,8","fy":"150","ex":"≈","ey":"=","sx":"Svar: Cirka 260 N","sy":"Svar: 150 N"},
+    "hotell":{"F":"90","a":"40","fx":"68,94","fy":"57,85","ex":"≈","ey":"≈","sx":"Svar: Cirka 69 N","sy":"Svar: Cirka 58 N"},
+    "industri":{"F":"1 200","a":"25","fx":"1 087,6","fy":"507,1","ex":"≈","ey":"≈","sx":"Svar: Cirka 1 100 N","sy":"Svar: Cirka 510 N"},
+    "natur":{"F":"1 500","a":"20","fx":"1 409,5","fy":"513","ex":"≈","ey":"≈","sx":"Svar: Cirka 1 400 N","sy":"Svar: Cirka 510 N"},
+    "restaurang":{"F":"70","a":"30","fx":"60,62","fy":"35","ex":"≈","ey":"=","sx":"Svar: Cirka 61 N","sy":"Svar: 35 N"},
+    "vvs":{"F":"180","a":"40","fx":"137,9","fy":"115,7","ex":"≈","ey":"≈","sx":"Svar: Cirka 140 N","sy":"Svar: Cirka 120 N"},
+    "vard":{"F":"50","a":"25","fx":"45,32","fy":"21,13","ex":"≈","ey":"≈","sx":"Svar: Cirka 45 N","sy":"Svar: Cirka 21 N"}
+  };
+
+  /* ======== Kapitel 7, del 2 (ma1a-7.5 till 7.7). Uppgifternas figurer
+   * står redan i uppgiften och ritas inte av (regel 3m). */
+  function k7b(T, s, padL, y) { T.str(s, padL, y); T.stepEnd(); }
+
+  /* -------- två okända sidor (ma1a-7.5 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-pythsida', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) x ligger mitt emot den räta']], [['vinkeln: x är hypotenusan.']]], 0);
+    y = 230;
+    k7b(T, 'a) x^2=6^2+8^2', padL, y);
+    y += 2.4 * F;
+    k7b(T, 'x^2=36+64=100', padL, y);
+    tanke(y, [[['En längd är positiv.']]]);
+    y += 3.4 * F;
+    xx = T.str('x=', padL, y);
+    xx = T.rot('100', xx + 0.15 * F, y);
+    T.str('=10', xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=10 cm', padL, y);
+    tanke(y, [[['b) x är en katet. Dra bort']], [['katetens kvadrat från 13^2.']]]);
+    y += 3.8 * F;
+    k7b(T, 'b) x^2=13^2−5^2', padL, y);
+    y += 2.4 * F;
+    k7b(T, 'x^2=169−25=144', padL, y);
+    y += 2.6 * F;
+    xx = T.str('x=', padL, y);
+    xx = T.rot('144', xx + 0.15 * F, y);
+    T.str('=12', xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: x=12 cm', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- Pythagoras i yrket (ma1a-7.5 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-pythjobb', function (cfg, F) {
+    var d = variant(PYTHJOBB, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, d.bok === 'c'
+      ? [[['Den sneda sidan är hypotenusan.']], [['Kvadraterna läggs ihop.']]]
+      : [[['Den sökta sidan är en katet.']], [['Dra bort från hypotenusans kvadrat.']]], 0);
+    y = 230;
+    k7b(T, d.rad1, padL, y);
+    y += 2.4 * F;
+    k7b(T, d.bok + '^2=' + d.k1 + '^2' + d.op + d.k2 + '^2', padL, y);
+    y += 2.4 * F;
+    k7b(T, d.bok + '^2=' + d.kv1 + d.op + d.kv2, padL, y);
+    y += 2.4 * F;
+    k7b(T, d.bok + '^2=' + d.kvad, padL, y);
+    tanke(y, [[['Roten ur. En längd är positiv.']]]);
+    y += 3.4 * F;
+    xx = T.str(d.bok + '=', padL, y);
+    xx = T.rot(d.kvad, xx + 0.15 * F, y);
+    T.str(d.eq + d.raw, xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, d.sv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- är triangeln rätvinklig? (ma1a-7.5 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-rattvinkel', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Jämför de två kortaste sidornas']], [['kvadrater med den längstas.']]], 0);
+    y = 230;
+    k7b(T, 'a) 9^2+12^2=81+144=225', padL, y);
+    y += 2.4 * F;
+    k7b(T, '15^2=225', padL, y);
+    tanke(y, [[['Lika: vinkeln är rät.']]]);
+    y += 3.2 * F;
+    k1svar(T, 'Svar: Ja, rätvinklig', padL, y);
+    y += 3.0 * F;
+    k7b(T, 'b) 7^2+9^2=49+81=130', padL, y);
+    y += 2.4 * F;
+    k7b(T, '11^2=121', padL, y);
+    tanke(y, [[['130 och 121 är inte lika.']]]);
+    y += 3.2 * F;
+    k1svar(T, 'Svar: Nej, inte rätvinklig', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- en sida och en vinkel (ma1a-7.6 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-trigsida', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) x är motstående katet, 8,0 cm']], [['närliggande: tangens.']]], 0);
+    y = 230;
+    k7b(T, 'a) x=8,0·tan 35°≈5,602', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: Cirka 5,6 cm', padL, y);
+    tanke(y, [[['b) Motstående katet och']], [['hypotenusa: sinus.']]]);
+    y += 4.2 * F;
+    xx = T.str('b) sin α=', padL, y);
+    xx = T.fracH('3,0', '5,0', xx, y);
+    T.str('=0,6', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k7b(T, 'α=sin^−^1(0,6)≈36,87°', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: Cirka 37°', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- lutningen (ma1a-7.6 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-lutning', function (cfg, F) {
+    var d = variant(LUTNING, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Höjd och vågrät längd:']], [['motstående och närliggande katet.']]], 0);
+    y = 240;
+    xx = T.str('a) tan α=', padL, y);
+    T.fracH(d.h, d.l, xx, y);
+    T.stepEnd();
+    y += 3.8 * F;
+    xx = T.str('α=tan^−^1(', padL, y);
+    xx = T.fracH(d.h, d.l, xx, y);
+    T.str(')≈' + d.raw + '°', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Cirka ' + d.svar + '°', padL, y);
+    tanke(y, [[['b) ' + d.tanke]]]);
+    y += 3.2 * F;
+    k1svar(T, d.svb, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- stegen mot väggen (ma1a-7.6 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-stegcos', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Stegen är hypotenusan. Avståndet']], [['till väggen är närliggande katet.']]], 0);
+    y = 230;
+    k7b(T, 'a) 5,0·cos 70°≈1,710', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: Cirka 1,7 m', padL, y);
+    tanke(y, [[['b) Höjden är motstående katet.']]]);
+    y += 3.2 * F;
+    k7b(T, 'b) 5,0·sin 70°≈4,698', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: Cirka 4,7 m', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- två som drar (ma1a-7.7 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-krafter', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Samma håll: lägg ihop.']]], 0);
+    y = 210;
+    k7b(T, 'a) F_R=300+200=500 N', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 500 N', padL, y);
+    tanke(y, [[['b) Motsatt håll: dra den mindre']], [['från den större.']]]);
+    y += 3.6 * F;
+    k7b(T, 'b) F_R=300−200=100 N', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 100 N åt höger', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- komposanter (ma1a-7.7 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-komposant', function (cfg, F) {
+    var d = variant(KOMPOSANT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Kraften är hypotenusan. F_x är']], [['närliggande katet: cosinus.']]], 0);
+    y = 230;
+    k7b(T, 'a) F_x=F·cos α', padL, y);
+    y += 2.4 * F;
+    k7b(T, 'F_x=' + d.F + '·cos ' + d.a + '°' + d.ex + d.fx + ' N', padL, y);
+    y += 2.2 * F;
+    k1svar(T, d.sx, padL, y);
+    tanke(y, [[['b) F_y är motstående katet: sinus.']]]);
+    y += 3.2 * F;
+    k7b(T, 'b) F_y=F·sin α', padL, y);
+    y += 2.4 * F;
+    k7b(T, 'F_y=' + d.F + '·sin ' + d.a + '°' + d.ey + d.fy + ' N', padL, y);
+    y += 2.2 * F;
+    k1svar(T, d.sy, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- två rep i rät vinkel (ma1a-7.7 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-resultant', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Krafterna är kateter och F_R']], [['är hypotenusan.']]], 0);
+    y = 230;
+    k7b(T, 'a) F_R^2=300^2+400^2', padL, y);
+    y += 2.4 * F;
+    k7b(T, 'F_R^2=90 000+160 000=250 000', padL, y);
+    y += 2.6 * F;
+    xx = T.str('F_R=', padL, y);
+    xx = T.rot('250 000', xx + 0.15 * F, y);
+    T.str('=500', xx, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 500 N', padL, y);
+    tanke(y, [[['b) 400 N är motstående och 300 N']], [['närliggande katet: tangens.']]]);
+    y += 4.4 * F;
+    xx = T.str('b) α=tan^−^1(', padL, y);
+    xx = T.fracH('400', '300', xx, y);
+    T.str(')≈53,13°', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Cirka 53°', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 13 ===== */
 })();

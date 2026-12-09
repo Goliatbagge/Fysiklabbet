@@ -277738,6 +277738,1199 @@ $$ 3 \\cdot 3 \\cdot 3 = 27 $$
 **Svar:** 27 gånger`,
         },
     ],
+    'ma1a-7.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken sida är hypotenusan i en rätvinklig triangel?`,
+            choices: [
+                `Den längsta sidan, mitt emot den räta vinkeln`,
+                `Den kortaste sidan`,
+                `Den sida som står lodrätt`,
+                `En av sidorna som bildar den räta vinkeln`,
+            ],
+            correct: 0,
+            solution: `Hypotenusan ligger mitt emot den räta vinkeln och är alltid den längsta sidan.
+
+**Svar:** Den längsta sidan, mitt emot den räta vinkeln`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm hypotenusan $c$.
+
+<svg viewBox="-4 -154 242.8 177.9" width="355" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En rätvinklig triangel med kateterna 3 cm och 4 cm och hypotenusan c.">
+<polygon points="0,0 200,0 200,-150" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="190,0 190,-10 200,-10" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<text x="100" y="18" font-size="13" text-anchor="middle" fill="#1d2733">4 cm</text>
+<text x="208" y="-71" font-size="13" text-anchor="start" fill="#1d2733">3 cm</text>
+<text x="91.6" y="-82.2" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-style="italic">c</tspan></text>
+</svg>`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `$$ c^2 = 3^2 + 4^2 = 9 + 16 = 25 $$
+
+$$ c = \\sqrt{25} = 5 $$
+
+**Svar:** 5 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm kateten $b$.
+
+<svg viewBox="-4 -154 242.8 177.9" width="355" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En rätvinklig triangel med hypotenusan 10 cm, en katet 6 cm och den andra kateten b.">
+<polygon points="0,0 200,0 200,-150" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="190,0 190,-10 200,-10" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<text x="100" y="18" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-style="italic">b</tspan></text>
+<text x="208" y="-71" font-size="13" text-anchor="start" fill="#1d2733">6 cm</text>
+<text x="91.6" y="-82.2" font-size="13" text-anchor="end" fill="#1d2733">10 cm</text>
+</svg>`,
+            answer: { value: 8, unit: 'cm' },
+            solution: `$$ b^2 = 10^2 - 6^2 = 100 - 36 = 64 $$
+
+$$ b = \\sqrt{64} = 8 $$
+
+**Svar:** 8 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rätvinklig triangel har kateterna 5 cm och 12 cm. Hur lång är hypotenusan?`,
+            answer: { value: 13, unit: 'cm' },
+            solution: `$$ c^2 = 5^2 + 12^2 = 25 + 144 = 169 $$
+
+$$ c = \\sqrt{169} = 13 $$
+
+**Svar:** 13 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En rätvinklig triangel har kateterna 2,0 m och 3,0 m. Hur lång är hypotenusan?`,
+            answer: { value: 3.6, unit: 'm' },
+            solution: `$$ c^2 = 2{,}0^2 + 3{,}0^2 = 4 + 9 = 13 $$
+
+$$ c = \\sqrt{13} \\approx 3{,}61 $$
+
+**Svar:** Cirka 3,6 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I vilka trianglar gäller Pythagoras sats?`,
+            choices: [
+                `I alla trianglar`,
+                `I trianglar med tre lika långa sidor`,
+                `I trianglar med en trubbig vinkel`,
+                `I rätvinkliga trianglar`,
+            ],
+            correct: 3,
+            solution: `Satsen gäller bara när en vinkel är 90°.
+
+**Svar:** I rätvinkliga trianglar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Båda kateterna i en rätvinklig triangel är 1,0 m. Hur lång är hypotenusan?`,
+            answer: { value: 1.4, unit: 'm' },
+            solution: `$$ c^2 = 1{,}0^2 + 1{,}0^2 = 2 $$
+
+$$ c = \\sqrt{2} \\approx 1{,}41 $$
+
+**Svar:** Cirka 1,4 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En annan stege är 3,5 m lång och står 1,0 m från väggen. Hur högt upp når den?`,
+            answer: { value: 3.4, unit: 'm' },
+            solution: `Den sökta sidan är en katet:
+
+$$ a^2 = 3{,}5^2 - 1{,}0^2 = 12{,}25 - 1 = 11{,}25 $$
+
+$$ a = \\sqrt{11{,}25} \\approx 3{,}354 $$
+
+**Svar:** Cirka 3,4 m`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En mindre rutschkana har toppen 1,2 m upp och når marken 1,6 m ut. Hur lång är den?`,
+                    answer: { value: 2, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 1{,}2^2 + 1{,}6^2 = 1{,}44 + 2{,}56 = 4 $$
+
+$$ c = \\sqrt{4} = 2 $$
+
+**Svar:** 2,0 m`,
+                },
+                bygg: {
+                    question: `Ett garage ska vara 12,0 m långt och 9,0 m brett. Hur lång ska diagonalen vara?`,
+                    answer: { value: 15, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 9{,}0^2 + 12{,}0^2 = 81 + 144 = 225 $$
+
+$$ c = \\sqrt{225} = 15 $$
+
+**Svar:** 15 m`,
+                },
+                el: {
+                    question: `En stolpe är 6,0 m hög och staget fästs i marken 2,5 m från foten. Hur långt är staget?`,
+                    answer: { value: 6.5, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 6{,}0^2 + 2{,}5^2 = 36 + 6{,}25 = 42{,}25 $$
+
+$$ c = \\sqrt{42{,}25} = 6{,}5 $$
+
+**Svar:** 6,5 m`,
+                },
+                fordon: {
+                    question: `En ramp är 2,5 m lång och flaket är 0,90 m högt. Hur långt från bilen når rampen marken?`,
+                    answer: { value: 2.3, unit: 'm' },
+                    solution: `Den sökta sidan är en katet:
+
+$$ b^2 = 2{,}5^2 - 0{,}90^2 = 6{,}25 - 0{,}81 = 5{,}44 $$
+
+$$ b = \\sqrt{5{,}44} \\approx 2{,}332 $$
+
+**Svar:** Cirka 2,3 m`,
+                },
+                frisor: {
+                    question: `En hög spegel är 50 cm bred och 120 cm hög. Hur lång är diagonalen?`,
+                    answer: { value: 130, unit: 'cm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 120^2 + 50^2 = 14\\,400 + 2\\,500 = 16\\,900 $$
+
+$$ c = \\sqrt{16\\,900} = 130 $$
+
+**Svar:** 130 cm`,
+                },
+                handel: {
+                    question: `En mindre skärm är 89 cm bred och 50 cm hög. Hur lång är diagonalen?`,
+                    answer: { value: 100, unit: 'cm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 50^2 + 89^2 = 2\\,500 + 7\\,921 = 10\\,421 $$
+
+$$ c = \\sqrt{10\\,421} \\approx 102{,}083 $$
+
+**Svar:** Cirka 100 cm`,
+                },
+                hotell: {
+                    question: `En annan slinga spänns från 5,0 m höjd till en punkt 3,5 m från väggen. Hur lång måste den vara?`,
+                    answer: { value: 6.1, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 5{,}0^2 + 3{,}5^2 = 25 + 12{,}25 = 37{,}25 $$
+
+$$ c = \\sqrt{37{,}25} \\approx 6{,}103 $$
+
+**Svar:** Cirka 6,1 m`,
+                },
+                industri: {
+                    question: `En plåt är 2,0 m lång och 1,0 m bred. Hur långt blir snittet längs diagonalen?`,
+                    answer: { value: 2.2, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 1{,}0^2 + 2{,}0^2 = 1 + 4 = 5 $$
+
+$$ c = \\sqrt{5} \\approx 2{,}236 $$
+
+**Svar:** Cirka 2,2 m`,
+                },
+                natur: {
+                    question: `Ett skifte är 600 m långt och 250 m brett. Hur lång blir en brandgata från hörn till hörn?`,
+                    answer: { value: 650, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 250^2 + 600^2 = 62\\,500 + 360\\,000 = 422\\,500 $$
+
+$$ c = \\sqrt{422\\,500} = 650 $$
+
+**Svar:** 650 m`,
+                },
+                restaurang: {
+                    question: `Ett bord är 1,5 m långt och 0,80 m brett. Hur lång blir en löpare från hörn till hörn?`,
+                    answer: { value: 1.7, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 0{,}80^2 + 1{,}5^2 = 0{,}64 + 2{,}25 = 2{,}89 $$
+
+$$ c = \\sqrt{2{,}89} = 1{,}7 $$
+
+**Svar:** 1,7 m`,
+                },
+                vvs: {
+                    question: `Två anslutningar skiljer sig 1,5 m i höjd och 2,0 m i sidled. Hur långt blir ett rakt rör mellan dem?`,
+                    answer: { value: 2.5, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 1{,}5^2 + 2{,}0^2 = 2{,}25 + 4 = 6{,}25 $$
+
+$$ c = \\sqrt{6{,}25} = 2{,}5 $$
+
+**Svar:** 2,5 m`,
+                },
+                vard: {
+                    question: `Ett annat rum är 3,8 m långt och 3,0 m brett. Hur långt är det diagonalt över golvet?`,
+                    answer: { value: 4.8, unit: 'm' },
+                    solution: `Den sökta sidan är hypotenusan:
+
+$$ c^2 = 3{,}0^2 + 3{,}8^2 = 9 + 14{,}44 = 23{,}44 $$
+
+$$ c = \\sqrt{23{,}44} \\approx 4{,}841 $$
+
+**Svar:** Cirka 4,8 m`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangulär tomt är 40 m lång och 30 m bred. Hur lång är diagonalen?`,
+            answer: { value: 50, unit: 'm' },
+            solution: `Diagonalen delar tomten i två rätvinkliga trianglar:
+
+$$ c^2 = 40^2 + 30^2 = 1\\,600 + 900 = 2\\,500 $$
+
+$$ c = \\sqrt{2\\,500} = 50 $$
+
+**Svar:** 50 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En stege som är 5,0 m lång står 1,5 m från en vägg. Hur högt upp på väggen når den?`,
+            answer: { value: 4.8, unit: 'm' },
+            solution: `Stegen är hypotenusan. Vi söker en katet:
+
+$$ a^2 = 5{,}0^2 - 1{,}5^2 = 25 - 2{,}25 = 22{,}75 $$
+
+$$ a = \\sqrt{22{,}75} \\approx 4{,}77 $$
+
+**Svar:** Cirka 4,8 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En triangel har sidorna 6 cm, 8 cm och 10 cm. Är den rätvinklig?`,
+            choices: [
+                `Ja, eftersom $6^2 + 8^2 = 10^2$`,
+                `Nej, eftersom $6 + 8 \\neq 10$`,
+                `Nej, eftersom sidorna är jämna tal`,
+                `Det går inte att avgöra utan vinklarna`,
+            ],
+            correct: 0,
+            solution: `$6^2 + 8^2 = 36 + 64 = 100$ och $10^2 = 100$. De är lika, så triangeln är rätvinklig.
+
+**Svar:** Ja, eftersom $6^2 + 8^2 = 10^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kvadrat har sidan 5,0 cm. Hur lång är diagonalen?`,
+            answer: { value: 7.1, unit: 'cm' },
+            solution: `$$ c^2 = 5{,}0^2 + 5{,}0^2 = 25 + 25 = 50 $$
+
+$$ c = \\sqrt{50} \\approx 7{,}07 $$
+
+**Svar:** Cirka 7,1 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett hörn ska kontrolleras. Man mäter 3,0 m längs den ena väggen och 4,0 m längs den andra och sätter märken. Hur långt ska det vara mellan märkena om hörnet är rätt?`,
+            answer: { value: 5, unit: 'm' },
+            solution: `$$ c^2 = 3{,}0^2 + 4{,}0^2 = 9 + 16 = 25 $$
+
+$$ c = \\sqrt{25} = 5{,}0 $$
+
+**Svar:** 5,0 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rätvinklig triangel har kateterna 9 cm och 12 cm. Hur stor är omkretsen?`,
+            answer: { value: 36, unit: 'cm' },
+            solution: `Först hypotenusan:
+
+$$ c^2 = 9^2 + 12^2 = 81 + 144 = 225 $$
+
+$$ c = \\sqrt{225} = 15 $$
+
+Omkretsen är alla tre sidorna:
+
+$$ 9 + 12 + 15 = 36 $$
+
+**Svar:** 36 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En likbent triangel har basen 10 cm och de två andra sidorna 13 cm. Hur stor är arean?`,
+            answer: { value: 60, unit: 'cm²' },
+            solution: `Höjden delar triangeln i två rätvinkliga trianglar med kateten 5 cm och hypotenusan 13 cm:
+
+$$ h^2 = 13^2 - 5^2 = 169 - 25 = 144 $$
+
+$$ h = \\sqrt{144} = 12 $$
+
+Arean:
+
+$$ A = \\dfrac{10 \\cdot 12}{2} = 60 $$
+
+**Svar:** $60 mathrm{cm}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett hus är 8,0 m brett. Taknocken ligger mitt på huset, 2,5 m över väggarnas överkant. Hur långa är takbjälkarna från väggens överkant upp till nocken?`,
+            answer: { value: 4.7, unit: 'm' },
+            solution: `En takbjälke är hypotenusa. Kateterna är halva bredden, 4,0 m, och höjden 2,5 m:
+
+$$ c^2 = 4{,}0^2 + 2{,}5^2 = 16 + 6{,}25 = 22{,}25 $$
+
+$$ c = \\sqrt{22{,}25} \\approx 4{,}72 $$
+
+**Svar:** Cirka 4,7 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Kan en katet vara lika lång som hypotenusan?`,
+            choices: [
+                `Ja, i en likbent rätvinklig triangel`,
+                `Ja, om triangeln är stor`,
+                `Ja, om den andra kateten är kort`,
+                `Nej, hypotenusan är alltid längre`,
+            ],
+            correct: 3,
+            solution: `$c^2 = a^2 + b^2$ är alltid större än $a^2$ när $b$ inte är 0. Hypotenusan är därför alltid längre än varje katet.
+
+**Svar:** Nej, hypotenusan är alltid längre`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En rektangel är dubbelt så lång som den är bred. Bredden är 4,0 cm. Hur lång är diagonalen?`,
+            answer: { value: 8.9, unit: 'cm' },
+            solution: `Längden är 8,0 cm:
+
+$$ c^2 = 8{,}0^2 + 4{,}0^2 = 64 + 16 = 80 $$
+
+$$ c = \\sqrt{80} \\approx 8{,}94 $$
+
+**Svar:** Cirka 8,9 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En båt kör 6,0 km rakt österut och sedan 8,0 km rakt norrut. Hur långt är det fågelvägen tillbaka till starten?`,
+            answer: { value: 10, unit: 'km' },
+            solution: `Vägen österut och vägen norrut bildar en rät vinkel:
+
+$$ c^2 = 6{,}0^2 + 8{,}0^2 = 36 + 64 = 100 $$
+
+$$ c = \\sqrt{100} = 10 $$
+
+**Svar:** 10 km`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `De två kateterna i en rätvinklig triangel är lika långa. Hypotenusan är 10 cm. Hur lång är en katet?`,
+            answer: { value: 7.1, unit: 'cm' },
+            solution: `Kalla kateterna $a$:
+
+$$ a^2 + a^2 = 10^2 $$
+
+$$ 2a^2 = 100 $$
+
+Vi dividerar båda led med 2:
+
+$$ a^2 = 50 $$
+
+$$ a = \\sqrt{50} \\approx 7{,}07 $$
+
+**Svar:** Cirka 7,1 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En stege som är 3,0 m lång ska nå 3,0 m upp på en vägg. Går det?`,
+            choices: [
+                `Nej, stegen skulle behöva stå rakt upp mot väggen`,
+                `Ja, om foten står 1,0 m ut`,
+                `Ja, om foten står nära väggen`,
+                `Ja, stegen och höjden är lika långa`,
+            ],
+            correct: 0,
+            solution: `Stegen är hypotenusan och höjden en katet. Kateten är bara lika lång som hypotenusan när den andra kateten är 0, alltså när stegen står lodrätt. Det går inte i praktiken.
+
+**Svar:** Nej, stegen skulle behöva stå rakt upp mot väggen`,
+        },
+    ],
+    'ma1a-7.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken kvot är $\\tan \\alpha$?`,
+            choices: [
+                `$\\dfrac{\\text{motstående katet}}{\\text{närliggande katet}}$`,
+                `$\\dfrac{\\text{närliggande katet}}{\\text{motstående katet}}$`,
+                `$\\dfrac{\\text{motstående katet}}{\\text{hypotenusa}}$`,
+                `$\\dfrac{\\text{närliggande katet}}{\\text{hypotenusa}}$`,
+            ],
+            correct: 0,
+            solution: `Tangens är motstående katet delat med närliggande katet.
+
+**Svar:** $\\dfrac{\\text{motstående katet}}{\\text{närliggande katet}}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Räkna ut $\\tan 40^\\circ$ med räknaren. Avrunda till tre decimaler.`,
+            answer: { value: 0.839, unit: '' },
+            solution: `Räknaren i grader ger $\\tan 40^\\circ \\approx 0{,}8391$.
+
+**Svar:** 0,839`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Bestäm $x$.
+
+<svg viewBox="-4 -106.6 241 130.4" width="352" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En rätvinklig triangel med vinkeln 25 grader. Den närliggande kateten är 10 cm och den motstående kateten x.">
+<polygon points="0,0 220,0 220,-102.6" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="210,0 210,-10 220,-10" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<path d="M26 0 A26 26 0 0 0 23.6 -11" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="39.1" y="-4.7" font-size="13" text-anchor="middle" fill="#1d2733">25°</text>
+<text x="110" y="18" font-size="13" text-anchor="middle" fill="#1d2733">10 cm</text>
+<text x="228" y="-47.3" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-style="italic">x</tspan></text>
+<text x="104.9" y="-58.2" font-size="13" text-anchor="end" fill="#1d2733"></text>
+</svg>`,
+            answer: { value: 4.7, unit: 'cm' },
+            solution: `$x$ är motstående katet och 10 cm närliggande katet:
+
+$$ x = 10 \\cdot \\tan 25^\\circ \\approx 4{,}663 $$
+
+**Svar:** Cirka 4,7 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `$\\sin \\alpha = 0{,}5$. Hur stor är vinkeln $\\alpha$?`,
+            answer: { value: 30, unit: '°' },
+            solution: `$$ \\alpha = \\sin^{-1}(0{,}5) = 30^\\circ $$
+
+**Svar:** 30°`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Bestäm $x$.
+
+<svg viewBox="-4 -171.8 221 195.7" width="323" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En rätvinklig triangel med vinkeln 40 grader. Hypotenusan är 12 cm och den motstående kateten x.">
+<polygon points="0,0 200,0 200,-167.8" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="190,0 190,-10 200,-10" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<path d="M26 0 A26 26 0 0 0 19.9 -16.7" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="37.6" y="-9.7" font-size="13" text-anchor="middle" fill="#1d2733">40°</text>
+<text x="100" y="18" font-size="13" text-anchor="middle" fill="#1d2733"></text>
+<text x="208" y="-79.9" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-style="italic">x</tspan></text>
+<text x="92.3" y="-89.1" font-size="13" text-anchor="end" fill="#1d2733">12 cm</text>
+</svg>`,
+            answer: { value: 7.7, unit: 'cm' },
+            solution: `$x$ är motstående katet och 12 cm hypotenusa:
+
+$$ x = 12 \\cdot \\sin 40^\\circ \\approx 7{,}713 $$
+
+**Svar:** Cirka 7,7 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken sida ligger mitt emot vinkeln $\\alpha$?`,
+            choices: [
+                `Hypotenusan`,
+                `Närliggande katet`,
+                `Ingen sida`,
+                `Motstående katet`,
+            ],
+            correct: 3,
+            solution: `Sidan mitt emot vinkeln heter motstående katet.
+
+**Svar:** Motstående katet`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `$\\tan \\alpha = 1$. Hur stor är vinkeln $\\alpha$?`,
+            answer: { value: 45, unit: '°' },
+            solution: `$$ \\alpha = \\tan^{-1}(1) = 45^\\circ $$
+
+**Svar:** 45°`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En annan ramp stiger 0,50 m på 7,0 m vågrätt. Hur många grader lutar den?`,
+            answer: { value: 4.1, unit: '°' },
+            solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}50}{7{,}0}\\right) \\approx 4{,}086^\\circ $$
+
+**Svar:** Cirka 4,1°`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En annan backe är 1,8 m hög och 6,0 m lång vågrätt. Hur många grader lutar den?`,
+                    answer: { value: 17, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{1{,}8}{6{,}0}\\right) \\approx 16{,}7^\\circ $$
+
+**Svar:** Cirka 17°`,
+                },
+                bygg: {
+                    question: `Ett garagetak stiger 1,5 m på 5,0 m vågrätt. Hur många grader lutar det?`,
+                    answer: { value: 17, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{1{,}5}{5{,}0}\\right) \\approx 16{,}7^\\circ $$
+
+**Svar:** Cirka 17°`,
+                },
+                el: {
+                    question: `En annan panel är 0,45 m högre baktill, och avståndet är 1,2 m vågrätt. Hur många grader lutar den?`,
+                    answer: { value: 21, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}45}{1{,}2}\\right) \\approx 20{,}56^\\circ $$
+
+**Svar:** Cirka 21°`,
+                },
+                fordon: {
+                    question: `En annan ramp når 0,80 m upp och marken 3,5 m från bilen. Hur många grader lutar den?`,
+                    answer: { value: 13, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}80}{3{,}5}\\right) \\approx 12{,}88^\\circ $$
+
+**Svar:** Cirka 13°`,
+                },
+                frisor: {
+                    question: `En annan ramp stiger 0,15 m på 1,2 m vågrätt. Hur många grader lutar den?`,
+                    answer: { value: 7.1, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}15}{1{,}2}\\right) \\approx 7{,}125^\\circ $$
+
+**Svar:** Cirka 7,1°`,
+                },
+                handel: {
+                    question: `Ett annat rullband stiger 4,0 m på 20 m vågrätt. Hur många grader lutar det?`,
+                    answer: { value: 11, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{4{,}0}{20}\\right) \\approx 11{,}31^\\circ $$
+
+**Svar:** Cirka 11°`,
+                },
+                hotell: {
+                    question: `I en källartrappa är varje steg 20 cm högt och 25 cm djupt. Hur många grader lutar trappan?`,
+                    answer: { value: 39, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{20}{25}\\right) \\approx 38{,}66^\\circ $$
+
+**Svar:** Cirka 39°`,
+                },
+                industri: {
+                    question: `Ett annat band stiger 2,0 m på 5,0 m vågrätt. Hur många grader lutar det?`,
+                    answer: { value: 22, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{2{,}0}{5{,}0}\\right) \\approx 21{,}8^\\circ $$
+
+**Svar:** Cirka 22°`,
+                },
+                natur: {
+                    question: `En annan väg stiger 6,0 m på 100 m vågrätt. Hur många grader lutar den?`,
+                    answer: { value: 3.4, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{6{,}0}{100}\\right) \\approx 3{,}434^\\circ $$
+
+**Svar:** Cirka 3,4°`,
+                },
+                restaurang: {
+                    question: `En annan ramp stiger 0,40 m på 4,0 m vågrätt. Hur många grader lutar den?`,
+                    answer: { value: 5.7, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}40}{4{,}0}\\right) \\approx 5{,}711^\\circ $$
+
+**Svar:** Cirka 5,7°`,
+                },
+                vvs: {
+                    question: `Ett annat rör faller 0,10 m på 12 m vågrätt. Hur många grader lutar det?`,
+                    answer: { value: 0.48, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}10}{12}\\right) \\approx 0{,}477^\\circ $$
+
+**Svar:** Cirka 0,48°`,
+                },
+                vard: {
+                    question: `En annan ramp stiger 0,25 m på 3,6 m vågrätt. Hur många grader lutar den?`,
+                    answer: { value: 4, unit: '°' },
+                    solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}25}{3{,}6}\\right) \\approx 3{,}972^\\circ $$
+
+**Svar:** Cirka 4,0°`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Bestäm $x$.
+
+<svg viewBox="-4 -189.7 145 213.5" width="212" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En rätvinklig triangel med vinkeln 55 grader. Hypotenusan är 8,0 m och den närliggande kateten x.">
+<polygon points="0,0 130,0 130,-185.7" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="120,0 120,-10 130,-10" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<path d="M26 0 A26 26 0 0 0 14.9 -21.3" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="35.5" y="-14.5" font-size="13" text-anchor="middle" fill="#1d2733">55°</text>
+<text x="65" y="18" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-style="italic">x</tspan></text>
+<text x="138" y="-88.8" font-size="13" text-anchor="start" fill="#1d2733"></text>
+<text x="55.2" y="-95.7" font-size="13" text-anchor="end" fill="#1d2733">8,0 m</text>
+</svg>`,
+            answer: { value: 4.6, unit: 'm' },
+            solution: `$x$ är närliggande katet och 8,0 m hypotenusa:
+
+$$ x = 8{,}0 \\cdot \\cos 55^\\circ \\approx 4{,}589 $$
+
+**Svar:** Cirka 4,6 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En väg stiger 6 m på 100 m räknat vågrätt. Hur många grader lutar vägen?`,
+            answer: { value: 3.4, unit: '°' },
+            solution: `Höjden är motstående katet och längden närliggande katet:
+
+$$ \\alpha = \\tan^{-1}\\left(\\dfrac{6}{100}\\right) \\approx 3{,}434^\\circ $$
+
+**Svar:** Cirka 3,4°`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En stege lutar mot en vägg. Du vet stegens längd och vinkeln mot marken. Vilken funktion ger höjden upp på väggen?`,
+            choices: [
+                `Sinus`,
+                `Cosinus`,
+                `Tangens`,
+                `Pythagoras sats`,
+            ],
+            correct: 0,
+            solution: `Höjden är motstående katet och stegen hypotenusan. Kvoten mellan dem är sinus.
+
+**Svar:** Sinus`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett barn flyger drake med ett snöre som är 50 m långt. Snöret bildar vinkeln 60° med marken. Hur högt upp är draken? Bortse från hur högt handen är.`,
+            answer: { value: 43, unit: 'm' },
+            solution: `Snöret är hypotenusa och höjden motstående katet:
+
+$$ 50 \\cdot \\sin 60^\\circ \\approx 43{,}30 $$
+
+**Svar:** Cirka 43 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Solen står 30° över horisonten. Ett träd kastar en skugga som är 20 m lång. Hur högt är trädet?`,
+            answer: { value: 12, unit: 'm' },
+            solution: `Skuggan är närliggande katet och trädet motstående katet:
+
+$$ 20 \\cdot \\tan 30^\\circ \\approx 11{,}55 $$
+
+**Svar:** Cirka 12 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I en rätvinklig triangel är den motstående kateten 7,0 cm och den närliggande 4,0 cm. Hur stor är vinkeln?`,
+            answer: { value: 60, unit: '°' },
+            solution: `$$ \\alpha = \\tan^{-1}\\left(\\dfrac{7{,}0}{4{,}0}\\right) \\approx 60{,}26^\\circ $$
+
+**Svar:** Cirka 60°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett hus är 9,0 m brett och nocken ligger mitt på. Taket lutar 30°. Hur högt över väggarnas överkant ligger nocken?`,
+            answer: { value: 2.6, unit: 'm' },
+            solution: `Den närliggande kateten är halva bredden, 4,5 m. Höjden är motstående katet:
+
+$$ 4{,}5 \\cdot \\tan 30^\\circ \\approx 2{,}598 $$
+
+**Svar:** Cirka 2,6 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett flygplan stiger med vinkeln 12°. När det har flugit 5,0 km i luften, hur högt upp är det?`,
+            answer: { value: 1, unit: 'km' },
+            solution: `Flygsträckan är hypotenusa och höjden motstående katet:
+
+$$ 5{,}0 \\cdot \\sin 12^\\circ \\approx 1{,}040 $$
+
+**Svar:** Cirka 1,0 km`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Varför kan $\\sin \\alpha$ aldrig vara större än 1 i en rätvinklig triangel?`,
+            choices: [
+                `För att vinkeln alltid är mindre än 1°`,
+                `För att räknaren inte kan visa större tal`,
+                `För att sinus alltid är negativ`,
+                `För att motstående katet alltid är kortare än hypotenusan`,
+            ],
+            correct: 3,
+            solution: `$\\sin \\alpha = \\dfrac{\\text{motstående katet}}{\\text{hypotenusa}}$, och hypotenusan är alltid den längsta sidan. Kvoten blir därför mindre än 1.
+
+**Svar:** För att motstående katet alltid är kortare än hypotenusan`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En stege som är 6,0 m lång ska nå 5,5 m upp på en vägg. Vilken vinkel bildar den då med marken?`,
+            answer: { value: 66, unit: '°' },
+            solution: `Höjden är motstående katet och stegen hypotenusa:
+
+$$ \\alpha = \\sin^{-1}\\left(\\dfrac{5{,}5}{6{,}0}\\right) \\approx 66{,}44^\\circ $$
+
+**Svar:** Cirka 66°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En ramp för rullstolar får luta högst 4,8°. Hur lång måste rampen vara, räknat vågrätt, för att nå 0,60 m upp?`,
+            answer: { value: 7.1, unit: 'm' },
+            solution: `Höjden är motstående katet och den vågräta längden närliggande katet. Närliggande katet = motstående katet delat med $\\tan \\alpha$:
+
+$$ \\dfrac{0{,}60}{\\tan 4{,}8^\\circ} \\approx 7{,}145 $$
+
+**Svar:** Cirka 7,1 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `I en rätvinklig triangel är hypotenusan 10 cm och en av vinklarna 30°. Hur lång är kateten mitt emot 30°-vinkeln?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `$$ 10 \\cdot \\sin 30^\\circ = 5{,}0 $$
+
+**Svar:** 5,0 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En backe lutar 10 %. Det betyder att den stiger 10 m på 100 m räknat vågrätt. Hur många grader lutar backen?`,
+            choices: [
+                `Cirka 5,7°`,
+                `10°`,
+                `Cirka 1°`,
+                `45°`,
+            ],
+            correct: 0,
+            solution: `$\\alpha = \\tan^{-1}\\left(\\dfrac{10}{100}\\right) \\approx 5{,}71^\\circ$. En lutning i procent är alltså inte samma tal som lutningen i grader.
+
+**Svar:** Cirka 5,7°`,
+        },
+    ],
+    'ma1a-7.7': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad skiljer en vektor från en skalär?`,
+            choices: [
+                `En vektor har en riktning`,
+                `En vektor är alltid större`,
+                `En vektor har ingen enhet`,
+                `En vektor är alltid en kraft`,
+            ],
+            correct: 0,
+            solution: `Både vektorer och skalärer har en storlek, men bara vektorn har en riktning.
+
+**Svar:** En vektor har en riktning`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken av storheterna är en vektor?`,
+            choices: [
+                `Massan 5 kg`,
+                `Temperaturen 20 °C`,
+                `Tiden 3 s`,
+                `Kraften 20 N uppåt`,
+            ],
+            correct: 3,
+            solution: `Kraften har både storlek och riktning.
+
+**Svar:** Kraften 20 N uppåt`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två krafter på 150 N och 250 N drar åt samma håll. Hur stor är den resulterande kraften?`,
+            answer: { value: 400, unit: 'N' },
+            solution: `$$ F_R = 150 + 250 = 400\\ \\mathrm{N} $$
+
+**Svar:** 400 N`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kraft på 500 N drar åt höger och en på 350 N åt vänster. Hur stor är den resulterande kraften?`,
+            answer: { value: 150, unit: 'N' },
+            solution: `$$ F_R = 500 - 350 = 150\\ \\mathrm{N} $$
+
+**Svar:** 150 N åt höger`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En pil som är 2 cm lång visar en kraft på 100 N. Hur lång ska pilen vara för en kraft på 350 N?`,
+            answer: { value: 7, unit: 'cm' },
+            solution: `Varje centimeter är 50 N:
+
+$$ \\dfrac{350}{50} = 7 $$
+
+**Svar:** 7 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två krafter på 6 N och 8 N verkar vinkelrätt mot varandra. Hur stor är den resulterande kraften?`,
+            answer: { value: 10, unit: 'N' },
+            solution: `$$ F_R^2 = 6^2 + 8^2 = 36 + 64 = 100 $$
+
+$$ F_R = \\sqrt{100} = 10 $$
+
+**Svar:** 10 N`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två lika stora krafter drar åt motsatt håll. Hur stor är den resulterande kraften?`,
+            choices: [
+                `0 N`,
+                `Dubbelt så stor som en av dem`,
+                `Lika stor som en av dem`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 0,
+            solution: `Krafterna tar ut varandra.
+
+**Svar:** 0 N`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Sara drar en annan väska med kraften 50 N i vinkeln 35° mot marken. Hur stor är den vågräta komposanten?`,
+            answer: { value: 41, unit: 'N' },
+            solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 50 \\cdot \\cos 35^\\circ \\approx 40{,}96\\ \\mathrm{N} $$
+
+**Svar:** Cirka 41 N`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En annan pulka dras med 60 N i vinkeln 25° mot marken. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 54, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 60 \\cdot \\cos 25^\\circ \\approx 54{,}38\\ \\mathrm{N} $$
+
+**Svar:** Cirka 54 N`,
+                },
+                bygg: {
+                    question: `En annan säck dras med 250 N i vinkeln 20° mot marken. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 230, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 250 \\cdot \\cos 20^\\circ \\approx 234{,}9\\ \\mathrm{N} $$
+
+**Svar:** Cirka 230 N`,
+                },
+                el: {
+                    question: `En annan trumma dras med 120 N i vinkeln 25° mot golvet. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 110, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 120 \\cdot \\cos 25^\\circ \\approx 108{,}8\\ \\mathrm{N} $$
+
+**Svar:** Cirka 110 N`,
+                },
+                fordon: {
+                    question: `En annan bil dras med 1 200 N i vinkeln 20° mot vägen. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 1100, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 1\\,200 \\cdot \\cos 20^\\circ \\approx 1\\,127{,}6\\ \\mathrm{N} $$
+
+**Svar:** Cirka 1 100 N`,
+                },
+                frisor: {
+                    question: `Vagnen dras med 40 N i vinkeln 45° mot golvet. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 28, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 40 \\cdot \\cos 45^\\circ \\approx 28{,}28\\ \\mathrm{N} $$
+
+**Svar:** Cirka 28 N`,
+                },
+                handel: {
+                    question: `En annan pall dras med 250 N i vinkeln 40° mot golvet. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 190, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 250 \\cdot \\cos 40^\\circ \\approx 191{,}5\\ \\mathrm{N} $$
+
+**Svar:** Cirka 190 N`,
+                },
+                hotell: {
+                    question: `En annan vagn dras med 70 N i vinkeln 30° mot golvet. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 61, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 70 \\cdot \\cos 30^\\circ \\approx 60{,}62\\ \\mathrm{N} $$
+
+**Svar:** Cirka 61 N`,
+                },
+                industri: {
+                    question: `En annan låda dras med 1 500 N i vinkeln 15° mot golvet. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 1400, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 1\\,500 \\cdot \\cos 15^\\circ \\approx 1\\,448{,}9\\ \\mathrm{N} $$
+
+**Svar:** Cirka 1 400 N`,
+                },
+                natur: {
+                    question: `En annan stock dras med 1 200 N i vinkeln 25° mot marken. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 1100, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 1\\,200 \\cdot \\cos 25^\\circ \\approx 1\\,087{,}6\\ \\mathrm{N} $$
+
+**Svar:** Cirka 1 100 N`,
+                },
+                restaurang: {
+                    question: `Trallan dras med 80 N i vinkeln 40° mot golvet. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 61, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 80 \\cdot \\cos 40^\\circ \\approx 61{,}28\\ \\mathrm{N} $$
+
+**Svar:** Cirka 61 N`,
+                },
+                vvs: {
+                    question: `En annan bunt dras med 150 N i vinkeln 30° mot golvet. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 130, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 150 \\cdot \\cos 30^\\circ \\approx 129{,}9\\ \\mathrm{N} $$
+
+**Svar:** Cirka 130 N`,
+                },
+                vard: {
+                    question: `En annan vagn dras med 60 N i vinkeln 35° mot golvet. Hur stor är den vågräta komposanten?`,
+                    answer: { value: 49, unit: 'N' },
+                    solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
+
+$$ F_x = 60 \\cdot \\cos 35^\\circ \\approx 49{,}15\\ \\mathrm{N} $$
+
+**Svar:** Cirka 49 N`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kraft på 100 N drar i vinkeln 30° mot marken. Hur stor är den vågräta komposanten?`,
+            answer: { value: 87, unit: 'N' },
+            solution: `$$ F_x = 100 \\cdot \\cos 30^\\circ \\approx 86{,}60\\ \\mathrm{N} $$
+
+**Svar:** Cirka 87 N`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kraft på 200 N drar i vinkeln 60° mot marken. Hur stor är den lodräta komposanten?`,
+            answer: { value: 170, unit: 'N' },
+            solution: `$$ F_y = 200 \\cdot \\sin 60^\\circ \\approx 173{,}2\\ \\mathrm{N} $$
+
+**Svar:** Cirka 170 N`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två krafter på 30 N och 40 N verkar vinkelrätt mot varandra. Hur stor är den resulterande kraften?`,
+            answer: { value: 50, unit: 'N' },
+            solution: `$$ F_R^2 = 30^2 + 40^2 = 900 + 1\\,600 = 2\\,500 $$
+
+$$ F_R = \\sqrt{2\\,500} = 50 $$
+
+**Svar:** 50 N`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En båt kör med farten 4,0 m/s rakt över en å. Vattnet strömmar med 1,5 m/s längs ån. Hur stor blir båtens fart i förhållande till stranden?`,
+            answer: { value: 4.3, unit: 'm/s' },
+            solution: `Farterna är vinkelräta och läggs ihop som vektorer:
+
+$$ v^2 = 4{,}0^2 + 1{,}5^2 = 16 + 2{,}25 = 18{,}25 $$
+
+$$ v = \\sqrt{18{,}25} \\approx 4{,}27 $$
+
+**Svar:** Cirka 4,3 m/s`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Varför är det lättare att dra en kälke framåt med ett långt snöre som går nästan vågrätt än med ett kort snöre som går brant uppåt?`,
+            choices: [
+                `Kälken blir lättare`,
+                `Friktionen försvinner`,
+                `Den lodräta komposanten blir större`,
+                `En större del av kraften blir vågrät och drar framåt`,
+            ],
+            correct: 3,
+            solution: `Ju mindre vinkel mot marken, desto större blir $F_x = F \\cdot \\cos \\alpha$, den del som drar framåt.
+
+**Svar:** En större del av kraften blir vågrät och drar framåt`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tre krafter verkar på en låda: 200 N åt höger, 150 N åt höger och 300 N åt vänster. Hur stor är den resulterande kraften?`,
+            answer: { value: 50, unit: 'N' },
+            solution: `Krafterna åt höger:
+
+$$ 200 + 150 = 350\\ \\mathrm{N} $$
+
+Vi drar bort kraften åt vänster:
+
+$$ F_R = 350 - 300 = 50\\ \\mathrm{N} $$
+
+**Svar:** 50 N åt höger`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kraft har komposanterna $F_x = 120\\ \\mathrm{N}$ och $F_y = 50\\ \\mathrm{N}$. Hur stor är kraften?`,
+            answer: { value: 130, unit: 'N' },
+            solution: `$$ F^2 = 120^2 + 50^2 = 14\\,400 + 2\\,500 = 16\\,900 $$
+
+$$ F = \\sqrt{16\\,900} = 130 $$
+
+**Svar:** 130 N`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En kraft har komposanterna $F_x = 120\\ \\mathrm{N}$ och $F_y = 50\\ \\mathrm{N}$. Vilken vinkel bildar kraften med det vågräta?`,
+            answer: { value: 23, unit: '°' },
+            solution: `$$ \\alpha = \\tan^{-1}\\left(\\dfrac{50}{120}\\right) \\approx 22{,}62^\\circ $$
+
+**Svar:** Cirka 23°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Två bogserbåtar drar ett fartyg. Båda drar med 20 kN, och linorna bildar 30° med fartygets färdriktning på var sin sida. Hur stor är den kraft som drar fartyget framåt?`,
+            answer: { value: 35, unit: 'kN' },
+            solution: `Varje båt bidrar med komposanten längs färdriktningen:
+
+$$ 20 \\cdot \\cos 30^\\circ \\approx 17{,}32\\ \\mathrm{kN} $$
+
+Komposanterna åt sidan tar ut varandra. Framåt:
+
+$$ 2 \\cdot 17{,}32 \\approx 34{,}64\\ \\mathrm{kN} $$
+
+**Svar:** Cirka 35 kN`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En kraft drar i vinkeln 25° mot marken. Den vågräta komposanten är 90 N. Hur stor är kraften?`,
+            answer: { value: 99, unit: 'N' },
+            solution: `Den vågräta komposanten är närliggande katet. Hypotenusan är närliggande katet delat med $\\cos \\alpha$:
+
+$$ F = \\dfrac{90}{\\cos 25^\\circ} \\approx 99{,}30\\ \\mathrm{N} $$
+
+**Svar:** Cirka 99 N`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett flygplan flyger med farten 250 km/h rakt norrut. Det blåser 50 km/h rakt österut. Hur stor blir planets fart över marken?`,
+            answer: { value: 255, unit: 'km/h' },
+            solution: `Farterna är vinkelräta:
+
+$$ v^2 = 250^2 + 50^2 = 62\\,500 + 2\\,500 = 65\\,000 $$
+
+$$ v = \\sqrt{65\\,000} \\approx 254{,}95 $$
+
+**Svar:** Cirka 255 km/h`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kraft på 100 N drar rakt uppåt, i vinkeln 90° mot marken. Hur stor är den vågräta komposanten?`,
+            choices: [
+                `100 N`,
+                `50 N`,
+                `Det går inte att räkna ut`,
+                `0 N`,
+            ],
+            correct: 3,
+            solution: `Hela kraften är lodrät. $F_x = 100 \\cdot \\cos 90^\\circ = 0$.
+
+**Svar:** 0 N`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två krafter på 40 N och 30 N verkar på samma föremål, men riktningarna är okända. Vilka värden kan den resulterande kraften få?`,
+            choices: [
+                `Allt från 10 N till 70 N`,
+                `Bara 50 N`,
+                `Bara 70 N`,
+                `Allt från 0 N till 70 N`,
+            ],
+            correct: 0,
+            solution: `Åt samma håll blir den $40 + 30 = 70\\ \\mathrm{N}$. Åt motsatt håll blir den $40 - 30 = 10\\ \\mathrm{N}$. Andra riktningar ger värden däremellan, till exempel 50 N i rät vinkel.
+
+**Svar:** Allt från 10 N till 70 N`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

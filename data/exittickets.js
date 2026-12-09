@@ -28365,6 +28365,270 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-7.1': [
+  {
+    question: 'Vad är omkretsen av en figur?',
+    choices: [
+      'Sträckan runt hela figuren',
+      'Ytan som figuren täcker',
+      'Den längsta sidan',
+      'Avståndet tvärs över figuren',
+    ],
+    correct: 0,
+    why: [
+      'Omkretsen är alla sidor tillsammans.',
+      'Det är arean.',
+      'Alla sidor ska räknas med.',
+      'Det är till exempel en diameter.',
+    ],
+  },
+  {
+    question: 'En triangel har basen 6 cm och höjden 4 cm. Vilken area har den?',
+    choices: [
+      '$24\\ \\mathrm{cm}^2$',
+      '$10\\ \\mathrm{cm}^2$',
+      '$20\\ \\mathrm{cm}^2$',
+      '$12\\ \\mathrm{cm}^2$',
+    ],
+    correct: 3,
+    why: [
+      'Det är arean av en rektangel. En triangel är hälften.',
+      'Talen ska multipliceras, inte adderas.',
+      'Det stämmer inte med $\\dfrac{6 \\cdot 4}{2}$.',
+      'Arean är $\\dfrac{6 \\cdot 4}{2} = 12$.',
+    ],
+  },
+  {
+    question: 'En cirkel har radien 5 cm. Vilken formel ger arean?',
+    choices: [
+      '$\\pi \\cdot 5$',
+      '$\\pi \\cdot 10$',
+      '$\\pi \\cdot 5^2$',
+      '$2 \\cdot 5$',
+    ],
+    correct: 2,
+    why: [
+      'Radien ska i kvadrat.',
+      'Det är omkretsen, $\\pi \\cdot d$.',
+      'Arean är $\\pi \\cdot r^2$.',
+      'Det är diametern.',
+    ],
+  },
+  {
+    question: 'Ett golv ska få nya lister runt om. Vad ska du räkna ut?',
+    choices: [
+      'Arean',
+      'Omkretsen',
+      'Volymen',
+      'Diagonalen',
+    ],
+    correct: 1,
+    why: [
+      'Arean behövs för själva golvet.',
+      'Listerna går runt kanten, längs omkretsen.',
+      'Volym är för något som ska fyllas.',
+      'Diagonalen går tvärs över golvet.',
+    ],
+  },
+],
+'ma1a-7.2': [
+  {
+    question: 'Hur många liter är $1\\ \\mathrm{dm}^3$?',
+    choices: [
+      '1 liter',
+      '10 liter',
+      '100 liter',
+      '1 000 liter',
+    ],
+    correct: 0,
+    why: [
+      'En kubikdecimeter är precis en liter.',
+      'Det skulle vara 10 kubikdecimeter.',
+      'Det skulle vara 100 kubikdecimeter.',
+      'Det är en kubikmeter.',
+    ],
+  },
+  {
+    question: 'Vilken formel ger volymen av en cylinder?',
+    choices: [
+      '$\\pi \\cdot d$',
+      '$\\pi \\cdot r^2$',
+      '$2 \\cdot \\pi \\cdot r$',
+      '$\\pi \\cdot r^2 \\cdot h$',
+    ],
+    correct: 3,
+    why: [
+      'Det är omkretsen av basytan.',
+      'Det är bara basytans area.',
+      'Det är också omkretsen.',
+      'Basytans area gånger höjden.',
+    ],
+  },
+  {
+    question: 'En låda ska målas på alla sidor. Vad ska du räkna ut?',
+    choices: [
+      'Volymen',
+      'Begränsningsarean',
+      'Omkretsen',
+      'Diagonalen',
+    ],
+    correct: 1,
+    why: [
+      'Volymen behövs om lådan ska fyllas.',
+      'Färgen täcker alla ytor, alltså begränsningsarean.',
+      'Omkretsen är en längd, inte en yta.',
+      'Diagonalen är en längd tvärs genom lådan.',
+    ],
+  },
+  {
+    question: 'En kon och en cylinder har samma radie och höjd. Hur mycket rymmer konen?',
+    choices: [
+      'Lika mycket',
+      'Hälften',
+      'En tredjedel',
+      'Dubbelt så mycket',
+    ],
+    correct: 2,
+    why: [
+      'Konen smalnar av och rymmer mindre.',
+      'Det stämmer inte med formeln.',
+      'I formeln för konen delar man med 3.',
+      'Konen rymmer mindre, inte mer.',
+    ],
+  },
+],
+'ma1a-7.3': [
+  {
+    question: 'Hur stor är en rät vinkel?',
+    choices: [
+      '45°',
+      '90°',
+      '180°',
+      '360°',
+    ],
+    correct: 1,
+    why: [
+      'Det är en halv rät vinkel.',
+      'En rät vinkel är ett kvarts varv.',
+      'Det är en rak vinkel.',
+      'Det är ett helt varv.',
+    ],
+  },
+  {
+    question: 'Två vinklar i en triangel är 40° och 80°. Hur stor är den tredje?',
+    choices: [
+      '60°',
+      '120°',
+      '40°',
+      '80°',
+    ],
+    correct: 0,
+    why: [
+      '$180^\\circ - 40^\\circ - 80^\\circ = 60^\\circ$.',
+      'Det är summan av de två kända.',
+      'Det är bara den ena kända.',
+      'Det är bara den andra kända.',
+    ],
+  },
+  {
+    question: 'Två linjer korsar varandra. En vinkel är 70°. Hur stor är vinkeln mitt emot?',
+    choices: [
+      '110°',
+      '20°',
+      '180°',
+      '70°',
+    ],
+    correct: 3,
+    why: [
+      'Det är sidovinkeln.',
+      'Det skulle bli en rät vinkel tillsammans.',
+      'Det är en rak vinkel.',
+      'Vertikalvinklar är lika stora.',
+    ],
+  },
+  {
+    question: 'Ett hjul har 6 ekrar jämnt fördelade. Hur stor är vinkeln mellan två ekrar bredvid varandra?',
+    choices: [
+      '36°',
+      '30°',
+      '60°',
+      '90°',
+    ],
+    correct: 2,
+    why: [
+      'Det blir med 10 ekrar.',
+      'Det blir med 12 ekrar.',
+      '$\\dfrac{360^\\circ}{6} = 60^\\circ$.',
+      'Det blir med 4 ekrar.',
+    ],
+  },
+],
+'ma1a-7.4': [
+  {
+    question: 'En ritning har skalan 1 : 50. Vad betyder det?',
+    choices: [
+      '1 cm på ritningen är 50 cm i verkligheten.',
+      'Verkligheten är 50 cm.',
+      'Ritningen är 50 gånger större.',
+      '50 cm på ritningen är 1 cm i verkligheten.',
+    ],
+    correct: 0,
+    why: [
+      'Det första talet hör till bilden.',
+      'Skalan säger inget om verklighetens storlek.',
+      'Ritningen är mindre, inte större.',
+      'Det är tvärtom, skalan 50 : 1.',
+    ],
+  },
+  {
+    question: 'En vägg är 4 cm på en ritning i skala 1 : 100. Hur lång är väggen?',
+    choices: [
+      '40 cm',
+      '400 m',
+      '4 cm',
+      '4 m',
+    ],
+    correct: 3,
+    why: [
+      'Då skulle skalan vara 1 : 10.',
+      'Det är 100 gånger för långt.',
+      'Det är längden på ritningen.',
+      '$4 \\cdot 100 = 400$ cm, alltså 4 m.',
+    ],
+  },
+  {
+    question: 'Två figurer är likformiga. Vad gäller?',
+    choices: [
+      'De är lika stora.',
+      'De har samma omkrets.',
+      'De har samma form.',
+      'De har samma area.',
+    ],
+    correct: 2,
+    why: [
+      'Likformiga figurer kan ha olika storlek.',
+      'Omkretsen ändras med skalfaktorn.',
+      'Samma form men olika storlek.',
+      'Arean ändras med skalfaktorn i kvadrat.',
+    ],
+  },
+  {
+    question: 'Alla sidor i en rektangel blir dubbelt så långa. Vad händer med arean?',
+    choices: [
+      'Den blir dubbelt så stor.',
+      'Den blir fyra gånger så stor.',
+      'Den blir åtta gånger så stor.',
+      'Den är oförändrad.',
+    ],
+    correct: 1,
+    why: [
+      'Både längd och bredd fördubblas.',
+      '$2 \\cdot 2 = 4$.',
+      'Det gäller volymen av en kropp.',
+      'Arean växer när sidorna växer.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

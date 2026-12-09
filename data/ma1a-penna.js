@@ -5908,4 +5908,357 @@
   });
 
   /* ===== slut etapp 11 ===== */
+  /* ===== ma1a-7.1 till 7.4 (etapp 12) ===== */
+  /* Tabellen för ma1a-7.1 är genererad tillsammans med textlösningarna (samma tal). */
+  var LYTA = {
+    "standard":{"a":"6","bd":"3","ac":"3,5","dd":"2","A1":"18","A2":"7","A":"25","rate":"320","val":"8 000","eq":"=","valr":"8 000","pu":"kr","sb":"Svar: 8 000 kr"},
+    "barn":{"a":"9","bd":"4","ac":"5","dd":"2","A1":"36","A2":"10","A":"46","rate":"350","val":"16 100","eq":"=","valr":"16 100","pu":"kr","sb":"Svar: 16 100 kr"},
+    "bygg":{"a":"7,2","bd":"3","ac":"4,2","dd":"2","A1":"21,6","A2":"8,4","A":"30","rate":"249","val":"7 470","eq":"=","valr":"7 470","pu":"kr","sb":"Svar: 7 470 kr"},
+    "el":{"a":"3","bd":"1,5","ac":"1,8","dd":"0,9","A1":"4,5","A2":"1,62","A":"6,12","rate":"100","val":"612","eq":"=","valr":"612","pu":"W","sb":"Svar: 612 W"},
+    "fordon":{"a":"12","bd":"7","ac":"8","dd":"3","A1":"84","A2":"24","A":"108","rate":"0,4","val":"43,2","eq":"=","valr":"43,2","pu":"liter","sb":"Svar: 43,2 liter"},
+    "frisor":{"a":"8","bd":"3,5","ac":"5","dd":"2,5","A1":"28","A2":"12,5","A":"40,5","rate":"280","val":"11 340","eq":"=","valr":"11 340","pu":"kr","sb":"Svar: 11 340 kr"},
+    "handel":{"a":"20","bd":"10","ac":"12","dd":"5","A1":"200","A2":"60","A":"260","rate":"1 800","val":"468 000","eq":"=","valr":"468 000","pu":"kr","sb":"Svar: 468 000 kr"},
+    "hotell":{"a":"10","bd":"5","ac":"6","dd":"3","A1":"50","A2":"18","A":"68","rate":"450","val":"30 600","eq":"=","valr":"30 600","pu":"kr","sb":"Svar: 30 600 kr"},
+    "industri":{"a":"1,2","bd":"0,5","ac":"0,7","dd":"0,3","A1":"0,6","A2":"0,21","A":"0,81","rate":"15,7","val":"12,717","eq":"≈","valr":"12,7","pu":"kg","sb":"Svar: Cirka 12,7 kg"},
+    "natur":{"a":"12","bd":"5","ac":"7","dd":"4","A1":"60","A2":"28","A":"88","rate":"0,2","val":"17,6","eq":"=","valr":"17,6","pu":"kg","sb":"Svar: 17,6 kg"},
+    "restaurang":{"a":"12","bd":"4","ac":"7","dd":"2","A1":"48","A2":"14","A":"62","rate":"150","val":"9 300","eq":"=","valr":"9 300","pu":"kr","sb":"Svar: 9 300 kr"},
+    "vvs":{"a":"8","bd":"4","ac":"5","dd":"2","A1":"32","A2":"10","A":"42","rate":"5","val":"210","eq":"=","valr":"210","pu":"m","sb":"Svar: 210 m"},
+    "vard":{"a":"9","bd":"4","ac":"5","dd":"3","A1":"36","A2":"15","A":"51","rate":"0,5","val":"25,5","eq":"=","valr":"25,5","pu":"min","sb":"Svar: 25,5 min"}
+  };
+
+  /* Tabellen för ma1a-7.2 är genererad tillsammans med textlösningarna (samma tal). */
+  var CYLINDER = {
+    "standard":{"rr":"3","hh":"9","e":"dm","V":"254,5","sv":"Svar: Cirka 250 liter"},
+    "barn":{"rr":"12","hh":"3","e":"dm","V":"1 357,2","sv":"Svar: Cirka 1 400 liter"},
+    "bygg":{"rr":"1,5","hh":"12","e":"dm","V":"84,8","sv":"Svar: Cirka 85 liter"},
+    "el":{"rr":"2,5","hh":"15","e":"dm","V":"294,5","sv":"Svar: Cirka 290 liter"},
+    "fordon":{"rr":"3","hh":"12","e":"dm","V":"339,3","sv":"Svar: Cirka 340 liter"},
+    "frisor":{"rr":"3,5","hh":"2,6","e":"cm","V":"100,1","sv":"Svar: Cirka 100 ml"},
+    "handel":{"rr":"3,7","hh":"10","e":"cm","V":"430,1","sv":"Svar: Cirka 430 ml"},
+    "hotell":{"rr":"10","hh":"8","e":"dm","V":"2 513,3","sv":"Svar: Cirka 2 500 liter"},
+    "industri":{"rr":"0,4","hh":"4","e":"dm","V":"2","sv":"Svar: Cirka 2,0 liter"},
+    "natur":{"rr":"5","hh":"16","e":"dm","V":"1 256,6","sv":"Svar: Cirka 1 300 liter"},
+    "restaurang":{"rr":"2","hh":"3","e":"dm","V":"37,7","sv":"Svar: Cirka 38 liter"},
+    "vvs":{"rr":"0,1","hh":"250","e":"dm","V":"7,9","sv":"Svar: Cirka 7,9 liter"},
+    "vard":{"rr":"0,7","hh":"5,2","e":"dm","V":"8","sv":"Svar: Cirka 8,0 liter"}
+  };
+
+  /* Tabellen för ma1a-7.3 är genererad tillsammans med textlösningarna (samma tal). */
+  var DELAVARV = {
+    "standard":{"n":"12","st":"30","k":"4","b":"120"},
+    "barn":{"n":"6","st":"60","k":"2","b":"120"},
+    "bygg":{"n":"8","st":"45","k":"3","b":"135"},
+    "el":{"n":"3","st":"120","k":"2","b":"240"},
+    "fordon":{"n":"5","st":"72","k":"2","b":"144"},
+    "frisor":{"n":"12","st":"30","k":"3","b":"90"},
+    "handel":{"n":"10","st":"36","k":"3","b":"108"},
+    "hotell":{"n":"8","st":"45","k":"3","b":"135"},
+    "industri":{"n":"6","st":"60","k":"2","b":"120"},
+    "natur":{"n":"8","st":"45","k":"3","b":"135"},
+    "restaurang":{"n":"12","st":"30","k":"5","b":"150"},
+    "vvs":{"n":"8","st":"45","k":"4","b":"180"},
+    "vard":{"n":"12","st":"30","k":"3","b":"90"}
+  };
+
+  /* Tabellen för ma1a-7.4 är genererad tillsammans med textlösningarna (samma tal). */
+  var SKALA = {
+    "standard":{"N":"100","a":"5,2","acm":"520","aut":"5,2","ua":"m","L2":"2,4","u2":"m","L2cm":"240","bcm":"2,4"},
+    "barn":{"N":"200","a":"1,5","acm":"300","aut":"3","ua":"m","L2":"36","u2":"m","L2cm":"3 600","bcm":"18"},
+    "bygg":{"N":"50","a":"9,2","acm":"460","aut":"4,6","ua":"m","L2":"0,9","u2":"m","L2cm":"90","bcm":"1,8"},
+    "el":{"N":"50","a":"13","acm":"650","aut":"6,5","ua":"m","L2":"4","u2":"m","L2cm":"400","bcm":"8"},
+    "fordon":{"N":"20","a":"12,5","acm":"250","aut":"2,5","ua":"m","L2":"1,5","u2":"m","L2cm":"150","bcm":"7,5"},
+    "frisor":{"N":"50","a":"14","acm":"700","aut":"7","ua":"m","L2":"1,2","u2":"m","L2cm":"120","bcm":"2,4"},
+    "handel":{"N":"100","a":"3,5","acm":"350","aut":"3,5","ua":"m","L2":"1,8","u2":"m","L2cm":"180","bcm":"1,8"},
+    "hotell":{"N":"10 000","a":"4,5","acm":"45 000","aut":"450","ua":"m","L2":"1,2","u2":"km","L2cm":"120 000","bcm":"12"},
+    "industri":{"N":"5","a":"12","acm":"60","aut":"60","ua":"cm","L2":"35","u2":"cm","L2cm":"35","bcm":"7"},
+    "natur":{"N":"50 000","a":"3,2","acm":"160 000","aut":"1,6","ua":"km","L2":"2,5","u2":"km","L2cm":"250 000","bcm":"5"},
+    "restaurang":{"N":"50","a":"6,4","acm":"320","aut":"3,2","ua":"m","L2":"1,6","u2":"m","L2cm":"160","bcm":"3,2"},
+    "vvs":{"N":"50","a":"11","acm":"550","aut":"5,5","ua":"m","L2":"2,5","u2":"m","L2cm":"250","bcm":"5"},
+    "vard":{"N":"100","a":"24","acm":"2 400","aut":"24","ua":"m","L2":"4,5","u2":"m","L2cm":"450","bcm":"4,5"}
+  };
+
+  /* ======== Kapitel 7: geometri (ma1a-7.1 till 7.4). Uppgifternas figurer
+   * står redan i uppgiften och ritas inte av (regel 3m). */
+  function k7rad(T, s, padL, y) { T.str(s, padL, y); T.stepEnd(); }
+
+  /* -------- rektangel och triangel (ma1a-7.1 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-rekttri', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Omkretsen är alla fyra']], [['sidorna tillsammans.']]], 0);
+    y = 230;
+    k7rad(T, 'a) 8+5+8+5=26', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 26 cm', padL, y);
+    tanke(y, [[['b) Basen gånger höjden.']]]);
+    y += 3.0 * F;
+    k7rad(T, 'b) A=8·5=40', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 40 cm^2', padL, y);
+    tanke(y, [[['c) En triangel är en halv']], [['rektangel.']]]);
+    y += 3.8 * F;
+    xx = T.str('c) A=', padL, y);
+    xx = T.fracH('8·5', '2', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('40', '2', xx, y);
+    T.str('=20', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: 20 cm^2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- L-formad yta (ma1a-7.1 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-lyta', function (cfg, F) {
+    var d = variant(LYTA, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Jag delar ytan i två']], [['rektanglar med ett vågrätt streck.']]], 0);
+    y = 230;
+    T.str('a) A_1=' + d.a + '·' + d.bd + '=' + d.A1 + ' m^2', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('A_2=' + d.ac + '·' + d.dd + '=' + d.A2 + ' m^2', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('A=' + d.A1 + '+' + d.A2 + '=' + d.A + ' m^2', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, 'Svar: ' + d.A + ' m^2', padL, y);
+    tanke(y, [[['b) Arean gånger det som går']], [['åt per kvadratmeter.']]]);
+    y += 3.6 * F;
+    T.str('b) ' + d.A + '·' + d.rate + '=' + d.val + (d.eq === '≈' ? '≈' + d.valr : ''), padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    k1svar(T, d.sb, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- rund rabatt (ma1a-7.1 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-rabatt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Plåtkanten går runt hela']], [['rabatten: omkretsen.']]], 0);
+    y = 230;
+    k7rad(T, 'a) O=π·3,0≈9,42', padL, y);
+    tanke(y, [[['Två värdesiffror i svaret.']]]);
+    y += 3.0 * F;
+    k1svar(T, 'Svar: Cirka 9,4 m', padL, y);
+    tanke(y, [[['b) Radien är halva']], [['diametern, 1,5 m.']]]);
+    y += 3.6 * F;
+    k7rad(T, 'b) A=π·1,5^2=π·2,25≈7,07', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: Cirka 7,1 m^2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- cylinderns volym (ma1a-7.2 ex 1). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-cylinder', function (cfg, F) {
+    var d = variant(CYLINDER, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, d.e === 'dm'
+      ? [[['1 dm^3 är 1 liter. Jag skriver']], [['måtten i decimeter.']]]
+      : [[['1 cm^3 är 1 ml. Måtten är']], [['redan i centimeter.']]], 0);
+    y = 230;
+    T.str('r=' + d.rr + ' ' + d.e, padL, y);
+    y += 2.2 * F;
+    T.str('h=' + d.hh + ' ' + d.e, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k7rad(T, 'V=π·r^2·h', padL, y);
+    y += 2.4 * F;
+    k7rad(T, 'V=π·' + d.rr + '^2·' + d.hh + '≈' + d.V + ' ' + d.e + '^3', padL, y);
+    tanke(y, [[['Två värdesiffror i svaret.']]]);
+    y += 3.0 * F;
+    k1svar(T, d.sv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- kon och klot (ma1a-7.2 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-konklot', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Radien är halva']], [['diametern, 2,0 m.']]], 0);
+    y = 240;
+    xx = T.str('a) V=', padL, y);
+    xx = T.fracH('π·2,0^2·1,5', '3', xx, y);
+    T.str('≈6,28', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Cirka 6,3 m^3', padL, y);
+    tanke(y, [[['b) Jag räknar i decimeter för']], [['att få liter: r=1,1 dm.']]]);
+    y += 4.2 * F;
+    xx = T.str('b) V=', padL, y);
+    xx = T.fracH('4·π·1,1^3', '3', xx, y);
+    T.str('≈5,58', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Cirka 5,6 liter', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- måla en låda (ma1a-7.2 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-lada', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Ett rätblock har sex ytor,']], [['men lådan har inget lock.']]], 0);
+    y = 230;
+    k7rad(T, 'a) 6-1=5', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 5 ytor', padL, y);
+    tanke(y, [[['b) Botten, två långsidor']], [['och två kortsidor.']]]);
+    y += 3.6 * F;
+    T.str('b) Botten: 60·40=2 400', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('Långsidor: 2·60·30=3 600', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    T.str('Kortsidor: 2·40·30=2 400', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k7rad(T, '2 400+3 600+2 400=8 400', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 8 400 cm^2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- två linjer korsar (ma1a-7.3 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-korsning', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) α och 65° är sidovinklar.']], [['Tillsammans är de 180°.']]], 0);
+    y = 230;
+    k7rad(T, 'a) α=180°-65°=115°', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: α=115°', padL, y);
+    tanke(y, [[['b) β ligger mitt emot 65°.']], [['Vertikalvinklar är lika stora.']]]);
+    y += 3.6 * F;
+    k7rad(T, 'b) β=65°', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: β=65°', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- vinkelsumma (ma1a-7.3 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-vinkelsumma', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Vinklarna i en triangel']], [['är tillsammans 180°.']]], 0);
+    y = 230;
+    k7rad(T, 'a) α=180°-50°-75°=55°', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: α=55°', padL, y);
+    tanke(y, [[['b) I en fyrhörning 360°. De räta']], [['vinklarna är 90° var.']]]);
+    y += 3.6 * F;
+    T.str('b) β=360°-90°-90°-110°', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    k7rad(T, 'β=70°', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: β=70°', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- ett varv delas lika (ma1a-7.3 ex 3). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-delavarv', function (cfg, F) {
+    var d = variant(DELAVARV, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Ett varv är 360°. Det är']], [['delat i ' + d.n + ' lika delar.']]], 0);
+    y = 240;
+    xx = T.str('a) α=', padL, y);
+    xx = T.fracH('360°', d.n, xx, y);
+    T.str('=' + d.st + '°', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: ' + d.st + '°', padL, y);
+    tanke(y, [[['b) ' + d.k + ' steg på ' + d.st + '° var.']]]);
+    y += 3.0 * F;
+    k7rad(T, 'b) ' + d.k + '·' + d.st + '°=' + d.b + '°', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: ' + d.b + '°', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- ritning i skala (ma1a-7.4 ex 1). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-skala', function (cfg, F) {
+    var d = variant(SKALA, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) 1 cm på bilden är']], [[d.N + ' cm i verkligheten.']]], 0);
+    y = 230;
+    k7rad(T, 'a) ' + d.a + '·' + d.N + '=' + d.acm + ' cm', padL, y);
+    if (d.ua !== 'cm') {
+      y += 2.4 * F;
+      k7rad(T, d.acm + ' cm=' + d.aut + ' ' + d.ua, padL, y);
+    }
+    y += 2.2 * F;
+    k1svar(T, 'Svar: ' + d.aut + ' ' + d.ua, padL, y);
+    tanke(y, [[['b) Till bilden: dela med ' + d.N + '.']], [['Först längden i cm.']]]);
+    y += 3.6 * F;
+    var forst = 'b) ';
+    if (d.u2 !== 'cm') {
+      k7rad(T, 'b) ' + d.L2 + ' ' + d.u2 + '=' + d.L2cm + ' cm', padL, y);
+      y += 2.8 * F;
+      forst = '';
+    } else {
+      y += 0.4 * F;
+    }
+    xx = T.str(forst, padL, y);
+    xx = T.fracH(d.L2cm, d.N, forst ? xx : padL, y);
+    T.str('=' + d.bcm + ' cm', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: ' + d.bcm + ' cm', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- skuggan och trädet (ma1a-7.4 ex 2). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-skugga', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Samma solvinkel: trianglarna']], [['är likformiga.']]], 0);
+    y = 240;
+    xx = T.fracH('12', '1,5', padL, y);
+    T.str('=8', xx, y);
+    T.stepEnd();
+    tanke(y + 0.6 * F, [[['Skuggan är 8 gånger så lång,']], [['då är trädet 8 gånger så högt.']]]);
+    y += 4.0 * F;
+    k7rad(T, 'h=8·2,0=16', padL, y);
+    y += 2.2 * F;
+    k1svar(T, 'Svar: 16 m', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- förstoringen (ma1a-7.4 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-forstoring', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Hur många gånger längre']], [['blir varje sida?']]], 0);
+    y = 240;
+    xx = T.str('a) ', padL, y);
+    xx = T.fracH('20', '10', xx, y);
+    xx = T.str('=2', xx, y) + 1.4 * F;
+    xx = T.fracH('30', '15', xx, y);
+    T.str('=2', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Längdskalan är 2:1', padL, y);
+    tanke(y, [[['b) Areaskalan är längdskalan']], [['i kvadrat.']]]);
+    y += 3.6 * F;
+    k7rad(T, 'b) 2^2=4', padL, y);
+    y += 2.4 * F;
+    k7rad(T, '10·15=150  20·30=600', padL, y);
+    y += 3.0 * F;
+    xx = T.fracH('600', '150', padL, y);
+    T.str('=4', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k1svar(T, 'Svar: 4 gånger större', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 12 ===== */
 })();

@@ -275988,6 +275988,1756 @@ $$ \\dfrac{2\\,700 - 1\\,200}{4} = \\dfrac{1\\,500}{4} = 375 $$
 **Svar:** 375 bilar per år`,
         },
     ],
+    'ma1a-7.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rektangel är 7 cm lång och 3 cm bred. Beräkna omkretsen.`,
+            answer: { value: 20, unit: 'cm' },
+            solution: `Omkretsen är alla fyra sidorna:
+
+$$ 7 + 3 + 7 + 3 = 20 $$
+
+**Svar:** 20 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rektangel är 7 cm lång och 3 cm bred. Beräkna arean.`,
+            answer: { value: 21, unit: 'cm²' },
+            solution: `Arean är basen gånger höjden:
+
+$$ A = 7 \\cdot 3 = 21 $$
+
+**Svar:** $21\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna triangelns area.
+
+<svg viewBox="-4 -4 191.3 137.9" width="280" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En triangel med basen 10 cm och höjden 6 cm. Höjden är ritad streckad från toppen rakt ned mot basen.">
+<polygon points="0,110 183.3,110 55,0" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="55" y1="0" x2="55" y2="110" stroke="#2b3a4a" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<polyline points="64,110 64,101 55,101" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<text x="91.7" y="128" font-size="13" text-anchor="middle" fill="#1d2733">10 cm</text>
+<text x="62" y="59" font-size="13" text-anchor="start" fill="#1d2733">6 cm</text>
+</svg>`,
+            answer: { value: 30, unit: 'cm²' },
+            solution: `Arean är basen gånger höjden delat med 2:
+
+$$ A = \\dfrac{10 \\cdot 6}{2} = \\dfrac{60}{2} = 30 $$
+
+**Svar:** $30\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kvadrat har sidan 5 m. Vilken area har den?`,
+            choices: [
+                `$25\\ \\mathrm{m}^2$`,
+                `$20\\ \\mathrm{m}^2$`,
+                `$10\\ \\mathrm{m}^2$`,
+                `$5\\ \\mathrm{m}^2$`,
+            ],
+            correct: 0,
+            solution: `Alla sidor i en kvadrat är lika långa. Arean är $5 \\cdot 5 = 25$.
+
+**Svar:** $25\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En cirkel har radien 4 cm. Hur lång är diametern?`,
+            answer: { value: 8, unit: 'cm' },
+            solution: `Diametern är dubbelt så lång som radien: $2 \\cdot 4 = 8$.
+
+**Svar:** 8 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken enhet passar för arean av ett golv?`,
+            choices: [
+                `m`,
+                `kg`,
+                `liter`,
+                `$\\mathrm{m}^2$`,
+            ],
+            correct: 3,
+            solution: `Area mäts i kvadratenheter, till exempel kvadratmeter.
+
+**Svar:** $\\mathrm{m}^2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En cirkel har diametern 10 cm. Beräkna omkretsen.`,
+            answer: { value: 31.4, unit: 'cm' },
+            solution: `Omkretsen är $\\pi$ gånger diametern:
+
+$$ O = \\pi \\cdot 10 \\approx 31{,}4 $$
+
+**Svar:** Cirka 31,4 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Amir ska bygga en rektangulär altan. Ytan är 6 m lång och 5 m bred. Trallen kostar 320 kr per $\\mathrm{m}^2$. Vad kostar trallen till hela altanen?`,
+            answer: { value: 9600, unit: 'kr' },
+            solution: `Arean är längden gånger bredden:
+
+$$ A = 6 \\cdot 5 = 30\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med priset per kvadratmeter:
+
+$$ 30 \\cdot 320 = 9\\,600 $$
+
+**Svar:** Trallen kostar 9 600 kr.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Förskolan ska lägga konstgräs på en rektangulär del av gården. Ytan är 9 m lång och 6 m bred. Konstgräset kostar 350 kr per $\\mathrm{m}^2$. Vad kostar konstgräset?`,
+                    answer: { value: 18900, unit: 'kr' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 9 \\cdot 6 = 54\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med priset per kvadratmeter:
+
+$$ 54 \\cdot 350 = 18\\,900 $$
+
+**Svar:** Konstgräset kostar 18 900 kr.`,
+                },
+                bygg: {
+                    question: `Ett rektangulärt rum ska få nytt laminatgolv. Ytan är 7,2 m lång och 5 m bred. Laminatet kostar 249 kr per $\\mathrm{m}^2$. Vad kostar laminatet till hela rummet?`,
+                    answer: { value: 8964, unit: 'kr' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 7{,}2 \\cdot 5 = 36\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med priset per kvadratmeter:
+
+$$ 36 \\cdot 249 = 8\\,964 $$
+
+**Svar:** Laminatet kostar 8 964 kr.`,
+                },
+                el: {
+                    question: `Leila ska lägga elektrisk golvvärme i ett rektangulärt badrum. Ytan är 3 m lång och 2,4 m bred. Golvvärmen ska ge 100 W per $\\mathrm{m}^2$. Hur stor effekt ska golvvärmen ha?`,
+                    answer: { value: 720, unit: 'W' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 3 \\cdot 2{,}4 = 7{,}2\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med åtgången per kvadratmeter:
+
+$$ 7{,}2 \\cdot 100 = 720 $$
+
+**Svar:** Golvvärmen ska ha effekten 720 W.`,
+                },
+                fordon: {
+                    question: `Verkstadens rektanguläre golv ska målas med epoxifärg. Ytan är 12 m lång och 10 m bred. Det går åt 0,4 liter färg per $\\mathrm{m}^2$. Hur mycket färg går åt?`,
+                    answer: { value: 48, unit: 'liter' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 12 \\cdot 10 = 120\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med åtgången per kvadratmeter:
+
+$$ 120 \\cdot 0{,}4 = 48 $$
+
+**Svar:** Det går åt 48 liter färg.`,
+                },
+                frisor: {
+                    question: `Salongen ska få nytt vinylgolv. Lokalen är rektangulär. Ytan är 8 m lång och 6 m bred. Vinylgolvet kostar 280 kr per $\\mathrm{m}^2$. Vad kostar vinylgolvet?`,
+                    answer: { value: 13440, unit: 'kr' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 8 \\cdot 6 = 48\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med priset per kvadratmeter:
+
+$$ 48 \\cdot 280 = 13\\,440 $$
+
+**Svar:** Vinylgolvet kostar 13 440 kr.`,
+                },
+                handel: {
+                    question: `En butik hyr en rektangulär lokal. Ytan är 20 m lång och 15 m bred. Hyran är 1 800 kr per $\\mathrm{m}^2$ och år. Hur stor är hyran för ett år?`,
+                    answer: { value: 540000, unit: 'kr' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 20 \\cdot 15 = 300\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med priset per kvadratmeter:
+
+$$ 300 \\cdot 1\\,800 = 540\\,000 $$
+
+**Svar:** Hyran är 540 000 kr per år.`,
+                },
+                hotell: {
+                    question: `Hotellets rektanguläre lobby ska få ny heltäckningsmatta. Ytan är 10 m lång och 8 m bred. Mattan kostar 450 kr per $\\mathrm{m}^2$. Vad kostar mattan?`,
+                    answer: { value: 36000, unit: 'kr' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 10 \\cdot 8 = 80\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med priset per kvadratmeter:
+
+$$ 80 \\cdot 450 = 36\\,000 $$
+
+**Svar:** Mattan kostar 36 000 kr.`,
+                },
+                industri: {
+                    question: `En rektangulär detalj skärs ut ur 2 mm stålplåt. Ytan är 1,2 m lång och 0,8 m bred. Plåten väger 15,7 kg per $\\mathrm{m}^2$. Hur mycket väger detaljen?`,
+                    answer: { value: 15.1, unit: 'kg' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 1{,}2 \\cdot 0{,}8 = 0{,}96\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med åtgången per kvadratmeter:
+
+$$ 0{,}96 \\cdot 15{,}7 = 15{,}072 \\approx 15{,}1 $$
+
+**Svar:** Detaljen väger cirka 15,1 kg.`,
+                },
+                natur: {
+                    question: `Ett rektangulärt odlingsland ska kalkas. Ytan är 12 m lång och 9 m bred. Det behövs 0,2 kg kalk per $\\mathrm{m}^2$. Hur mycket kalk behövs?`,
+                    answer: { value: 21.6, unit: 'kg' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 12 \\cdot 9 = 108\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med åtgången per kvadratmeter:
+
+$$ 108 \\cdot 0{,}2 = 21{,}6 $$
+
+**Svar:** Det behövs 21,6 kg kalk.`,
+                },
+                restaurang: {
+                    question: `En restaurang hyr en rektangulär uteservering av kommunen. Ytan är 12 m lång och 6 m bred. Hyran är 150 kr per $\\mathrm{m}^2$ och månad. Hur stor är hyran för en månad?`,
+                    answer: { value: 10800, unit: 'kr' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 12 \\cdot 6 = 72\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med priset per kvadratmeter:
+
+$$ 72 \\cdot 150 = 10\\,800 $$
+
+**Svar:** Hyran är 10 800 kr per månad.`,
+                },
+                vvs: {
+                    question: `Theo ska lägga vattenburen golvvärme i ett rektangulärt rum. Ytan är 8 m lång och 6 m bred. Det går åt 5 m rör per $\\mathrm{m}^2$ golv. Hur många meter rör går åt?`,
+                    answer: { value: 240, unit: 'm' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 8 \\cdot 6 = 48\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med åtgången per kvadratmeter:
+
+$$ 48 \\cdot 5 = 240 $$
+
+**Svar:** Det går åt 240 m rör.`,
+                },
+                vard: {
+                    question: `Dagrummet på ett äldreboende är rektangulärt. Golvet ska torkas. Ytan är 9 m lång och 7 m bred. Det tar 0,5 minuter per $\\mathrm{m}^2$. Hur lång tid tar det att torka golvet?`,
+                    answer: { value: 31.5, unit: 'min' },
+                    solution: `Arean är längden gånger bredden:
+
+$$ A = 9 \\cdot 7 = 63\\ \\mathrm{m}^2 $$
+
+Vi multiplicerar arean med åtgången per kvadratmeter:
+
+$$ 63 \\cdot 0{,}5 = 31{,}5 $$
+
+**Svar:** Det tar 31,5 minuter.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En cirkel har radien 3,0 m. Beräkna arean.`,
+            answer: { value: 28, unit: 'm²' },
+            solution: `Radien är given med två värdesiffror, så svaret får två.
+
+Arean är $\\pi$ gånger radien i kvadrat:
+
+$$ A = \\pi \\cdot 3{,}0^2 = \\pi \\cdot 9 \\approx 28{,}3 $$
+
+**Svar:** Cirka $28\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Figuren visar en husgavel. Beräkna gavelns area.
+
+<svg viewBox="-31.8 -4 167.8 159.9" width="245" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En gavel: en rektangel som är 6 m bred och 4 m hög med en triangel ovanpå. Triangelns höjd är 2 m.">
+<polygon points="0,44 132,44 132,132 0,132" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0,44 132,44 66,0" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="66" y1="0" x2="66" y2="44" stroke="#2b3a4a" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<text x="66" y="150" font-size="13" text-anchor="middle" fill="#1d2733">6 m</text>
+<text x="-7" y="92" font-size="13" text-anchor="end" fill="#1d2733">4 m</text>
+<text x="73" y="30" font-size="13" text-anchor="start" fill="#1d2733">2 m</text>
+</svg>`,
+            answer: { value: 30, unit: 'm²' },
+            solution: `Vi delar gaveln i en rektangel och en triangel:
+
+$$ A_1 = 6 \\cdot 4 = 24 $$
+
+$$ A_2 = \\dfrac{6 \\cdot 2}{2} = 6 $$
+
+Vi lägger ihop delarna:
+
+$$ A = 24 + 6 = 30 $$
+
+**Svar:** $30\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangulär hage är 40 m lång och 25 m bred. Hur många meter staket behövs runt hagen?`,
+            answer: { value: 130, unit: 'm' },
+            solution: `Staketet ska gå runt hela hagen. Det är omkretsen:
+
+$$ 40 + 25 + 40 + 25 = 130 $$
+
+**Svar:** 130 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangel har arean $48\\ \\mathrm{cm}^2$ och längden 8 cm. Hur bred är den?`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Arean är längden gånger bredden, $8 \\cdot b = 48$. Vi delar arean med längden:
+
+$$ b = \\dfrac{48}{8} = 6 $$
+
+**Svar:** 6 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett runt bord har diametern 1,2 m. Runt kanten ska en list sättas. Hur lång blir listen?`,
+            choices: [
+                `Cirka 1,9 m`,
+                `Cirka 3,8 m`,
+                `Cirka 4,5 m`,
+                `Cirka 7,5 m`,
+            ],
+            correct: 1,
+            solution: `Listen går runt hela bordet. Det är omkretsen: $O = \\pi \\cdot 1{,}2 \\approx 3{,}77$.
+
+**Svar:** Cirka 3,8 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En triangel har arean $24\\ \\mathrm{cm}^2$ och basen 8 cm. Hur hög är den?`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Arean är $\\dfrac{8 \\cdot h}{2} = 24$. Vi multiplicerar båda led med 2:
+
+$$ 8 \\cdot h = 48 $$
+
+Vi dividerar båda led med 8:
+
+$$ h = 6 $$
+
+**Svar:** 6 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En halvcirkelformad rabatt har diametern 4,0 m. Runt hela rabatten, även längs den raka sidan, ska en plåtkant sättas. Hur lång blir plåtkanten?`,
+            answer: { value: 10.3, unit: 'm' },
+            solution: `Den böjda delen är halva omkretsen av en hel cirkel:
+
+$$ \\dfrac{\\pi \\cdot 4{,}0}{2} \\approx 6{,}28 $$
+
+Till det kommer den raka sidan, som är diametern:
+
+$$ 6{,}28 + 4{,}0 = 10{,}28 $$
+
+**Svar:** Cirka 10 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kvadrat har omkretsen 36 cm. Vilken area har den?`,
+            answer: { value: 81, unit: 'cm²' },
+            solution: `De fyra sidorna är lika långa. En sida är:
+
+$$ \\dfrac{36}{4} = 9 $$
+
+Arean är sidan gånger sidan:
+
+$$ A = 9 \\cdot 9 = 81 $$
+
+**Svar:** $81\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Sidorna i en rektangel fördubblas. Hur många gånger större blir arean?`,
+            choices: [
+                `2 gånger`,
+                `3 gånger`,
+                `4 gånger`,
+                `8 gånger`,
+            ],
+            correct: 2,
+            solution: `Både längden och bredden blir dubbelt så stora. Arean blir då $2 \\cdot 2 = 4$ gånger så stor.
+
+**Svar:** 4 gånger`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En rund pizza har diametern 30 cm och kostar 99 kr. En familjepizza har diametern 45 cm och kostar 189 kr. Vilken pizza ger mest pizza per krona?`,
+            choices: [
+                `Den lilla pizzan`,
+                `Familjepizzan`,
+                `Båda ger lika mycket`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 1,
+            solution: `Vi räknar ut arean och delar med priset. Lilla: $\\pi \\cdot 15^2 \\approx 707\\ \\mathrm{cm}^2$, och $707/99 \\approx 7{,}1\\ \\mathrm{cm}^2$ per krona. Familje: $\\pi \\cdot 22{,}5^2 \\approx 1\\,590\\ \\mathrm{cm}^2$, och $1\\,590/189 \\approx 8{,}4\\ \\mathrm{cm}^2$ per krona.
+
+**Svar:** Familjepizzan`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En rektangulär gräsmatta är 20 m lång och 12 m bred. Mitt på den finns en rund damm med diametern 4 m. Hur stor är gräsytan?`,
+            answer: { value: 227, unit: 'm²' },
+            solution: `Gräsmattan utan dammen:
+
+$$ 20 \\cdot 12 = 240 $$
+
+Dammens radie är 2 m:
+
+$$ \\pi \\cdot 2^2 \\approx 12{,}57 $$
+
+Vi drar bort dammen:
+
+$$ 240 - 12{,}57 = 227{,}43 $$
+
+**Svar:** Cirka $227\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rektangel är 3 gånger så lång som den är bred. Omkretsen är 48 cm. Hur stor är arean?`,
+            answer: { value: 108, unit: 'cm²' },
+            solution: `Kalla bredden $x$. Då är längden $3x$ och omkretsen $x + 3x + x + 3x = 8x$:
+
+$$ 8x = 48 $$
+
+Vi dividerar båda led med 8:
+
+$$ x = 6 $$
+
+Bredden är 6 cm och längden 18 cm:
+
+$$ A = 18 \\cdot 6 = 108 $$
+
+**Svar:** $108\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett hjul på en skottkärra har diametern 40 cm. Hur många varv snurrar hjulet på en sträcka av 100 m?`,
+            answer: { value: 80, unit: 'varv' },
+            solution: `Hjulet rullar en omkrets per varv:
+
+$$ O = \\pi \\cdot 40 \\approx 125{,}7\\ \\mathrm{cm} = 1{,}257\\ \\mathrm{m} $$
+
+Antalet varv på 100 m:
+
+$$ \\dfrac{100}{1{,}257} \\approx 79{,}6 $$
+
+**Svar:** Cirka 80 varv`,
+        },
+    ],
+    'ma1a-7.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett rätblock är 5 dm långt, 3 dm brett och 2 dm högt. Hur många liter rymmer det?
+
+<svg viewBox="-39.4 -33.4 240.8 113.3" width="352" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett rätblock som är 5 dm långt, 3 dm djupt och 2 dm högt.">
+<polygon points="0,0 140,0 140,56 0,56" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="140,0 182,-29.4 182,26.6 140,56" fill="#dfe8cf" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0,0 42,-29.4 182,-29.4 140,0" fill="#f4f8ec" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<text x="70" y="74" font-size="13" text-anchor="middle" fill="#1d2733">5 dm</text>
+<text x="-7" y="32" font-size="13" text-anchor="end" fill="#1d2733">2 dm</text>
+<text x="169" y="55.3" font-size="13" text-anchor="start" fill="#1d2733">3 dm</text>
+</svg>`,
+            answer: { value: 30, unit: 'liter' },
+            solution: `En kubikdecimeter är en liter.
+
+Volymen är längden gånger bredden gånger höjden:
+
+$$ V = 5 \\cdot 3 \\cdot 2 = 30\\ \\mathrm{dm}^3 $$
+
+**Svar:** 30 liter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många liter är $1\\ \\mathrm{m}^3$?`,
+            choices: [
+                `1 000 liter`,
+                `10 liter`,
+                `100 liter`,
+                `1 liter`,
+            ],
+            correct: 0,
+            solution: `En kubikmeter är $10 \\cdot 10 \\cdot 10 = 1\\,000$ kubikdecimeter, och en kubikdecimeter är en liter.
+
+**Svar:** 1 000 liter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En cylinder har radien 2 dm och höjden 5 dm. Beräkna volymen.`,
+            answer: { value: 63, unit: 'dm³' },
+            solution: `Volymen är $\\pi \\cdot r^2 \\cdot h$:
+
+$$ V = \\pi \\cdot 2^2 \\cdot 5 = \\pi \\cdot 20 \\approx 62{,}8 $$
+
+**Svar:** Cirka $63\\ \\mathrm{dm}^3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är begränsningsarean av en kropp?`,
+            choices: [
+                `Hur mycket kroppen rymmer`,
+                `Den största ytan`,
+                `Längden runt kroppen`,
+                `Arean av alla ytor tillsammans`,
+            ],
+            correct: 3,
+            solution: `Begränsningsarean är arean av alla ytor som begränsar kroppen.
+
+**Svar:** Arean av alla ytor tillsammans`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kub har sidan 3 cm. Beräkna volymen.`,
+            answer: { value: 27, unit: 'cm³' },
+            solution: `Alla sidor är lika långa:
+
+$$ V = 3 \\cdot 3 \\cdot 3 = 27 $$
+
+**Svar:** $27\\ \\mathrm{cm}^3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kub har sidan 3 cm. Beräkna begränsningsarean.`,
+            answer: { value: 54, unit: 'cm²' },
+            solution: `En kub har sex ytor, och varje yta är $3 \\cdot 3 = 9\\ \\mathrm{cm}^2$:
+
+$$ 6 \\cdot 9 = 54 $$
+
+**Svar:** $54\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många milliliter är $250\\ \\mathrm{cm}^3$?`,
+            answer: { value: 250, unit: 'ml' },
+            solution: `En kubikcentimeter är en milliliter.
+
+**Svar:** 250 ml`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En mindre regnvattentunna har innerdiametern 50 cm och höjden 80 cm. Hur många liter rymmer den?`,
+            answer: { value: 160, unit: 'liter' },
+            solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 2{,}5\\ \\mathrm{dm}$ och höjden $h = 8\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 2{,}5^2 \\cdot 8 \\approx 157{,}1 $$
+
+**Svar:** Den rymmer cirka 160 liter.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En större rund plaskpool har diametern 3,0 m, och vattnet ska vara 0,40 m djupt. Hur många liter vatten behövs?`,
+                    answer: { value: 2800, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 15\\ \\mathrm{dm}$ och höjden $h = 4\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 15^2 \\cdot 4 \\approx 2\\,827{,}4 $$
+
+**Svar:** Det behövs cirka 2 800 liter.`,
+                },
+                bygg: {
+                    question: `Ett plintrör har innerdiametern 25 cm och höjden 100 cm. Hur många liter betong går åt till en plint?`,
+                    answer: { value: 49, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 1{,}25\\ \\mathrm{dm}$ och höjden $h = 10\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 1{,}25^2 \\cdot 10 \\approx 49{,}1 $$
+
+**Svar:** Det går åt cirka 49 liter.`,
+                },
+                el: {
+                    question: `En mindre varmvattenberedare har en tank med innerdiametern 45 cm och höjden 100 cm. Hur många liter rymmer tanken?`,
+                    answer: { value: 160, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 2{,}25\\ \\mathrm{dm}$ och höjden $h = 10\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 2{,}25^2 \\cdot 10 \\approx 159{,}0 $$
+
+**Svar:** Tanken rymmer cirka 160 liter.`,
+                },
+                fordon: {
+                    question: `En dieseltank är en liggande cylinder med innerdiametern 50 cm och längden 100 cm. Hur många liter rymmer den?`,
+                    answer: { value: 200, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 2{,}5\\ \\mathrm{dm}$ och höjden $h = 10\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 2{,}5^2 \\cdot 10 \\approx 196{,}3 $$
+
+**Svar:** Den rymmer cirka 200 liter.`,
+                },
+                frisor: {
+                    question: `En större burk med hårvax har innerdiametern 8,0 cm och höjden 3,0 cm. Hur många milliliter rymmer den?`,
+                    answer: { value: 150, unit: 'ml' },
+                    solution: `Vi räknar i centimeter, så att volymen blir i milliliter. Radien är $r = 4\\ \\mathrm{cm}$ och höjden $h = 3\\ \\mathrm{cm}$:
+
+$$ V = \\pi \\cdot 4^2 \\cdot 3 \\approx 150{,}8 $$
+
+**Svar:** Den rymmer cirka 150 ml.`,
+                },
+                handel: {
+                    question: `En storköksburk har innerdiametern 10 cm och höjden 12 cm. Hur många milliliter rymmer den?`,
+                    answer: { value: 940, unit: 'ml' },
+                    solution: `Vi räknar i centimeter, så att volymen blir i milliliter. Radien är $r = 5\\ \\mathrm{cm}$ och höjden $h = 12\\ \\mathrm{cm}$:
+
+$$ V = \\pi \\cdot 5^2 \\cdot 12 \\approx 942{,}5 $$
+
+**Svar:** Den rymmer cirka 940 ml.`,
+                },
+                hotell: {
+                    question: `En rund bubbelpool har diametern 2,4 m, och vattnet är 0,90 m djupt. Hur många liter vatten finns i poolen?`,
+                    answer: { value: 4100, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 12\\ \\mathrm{dm}$ och höjden $h = 9\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 12^2 \\cdot 9 \\approx 4\\,071{,}5 $$
+
+**Svar:** Det finns cirka 4 100 liter.`,
+                },
+                industri: {
+                    question: `En hydraulcylinder har innerdiametern 6,0 cm, och kolven rör sig 50 cm. Hur många liter olja fyller cylindern på den sträckan?`,
+                    answer: { value: 1.4, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 0{,}3\\ \\mathrm{dm}$ och höjden $h = 5\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 0{,}3^2 \\cdot 5 \\approx 1{,}4 $$
+
+**Svar:** Det behövs cirka 1,4 liter.`,
+                },
+                natur: {
+                    question: `En vattentank är en liggande cylinder med innerdiametern 1,2 m och längden 2,0 m. Hur många liter rymmer den?`,
+                    answer: { value: 2300, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 6\\ \\mathrm{dm}$ och höjden $h = 20\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 6^2 \\cdot 20 \\approx 2\\,261{,}9 $$
+
+**Svar:** Den rymmer cirka 2 300 liter.`,
+                },
+                restaurang: {
+                    question: `En kastrull har innerdiametern 30 cm och höjden 25 cm. Hur många liter rymmer den?`,
+                    answer: { value: 18, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 1{,}5\\ \\mathrm{dm}$ och höjden $h = 2{,}5\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 1{,}5^2 \\cdot 2{,}5 \\approx 17{,}7 $$
+
+**Svar:** Den rymmer cirka 18 liter.`,
+                },
+                vvs: {
+                    question: `Ett vattenrör har innerdiametern 1,6 cm och är 40 m långt. Hur många liter vatten finns i röret?`,
+                    answer: { value: 8, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 0{,}08\\ \\mathrm{dm}$ och höjden $h = 400\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 0{,}08^2 \\cdot 400 \\approx 8{,}0 $$
+
+**Svar:** Det finns cirka 8,0 liter.`,
+                },
+                vard: {
+                    question: `En mindre syrgastub har innerdiametern 10 cm och höjden 40 cm. Hur många liter rymmer den inuti?`,
+                    answer: { value: 3.1, unit: 'liter' },
+                    solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 0{,}5\\ \\mathrm{dm}$ och höjden $h = 4\\ \\mathrm{dm}$:
+
+$$ V = \\pi \\cdot 0{,}5^2 \\cdot 4 \\approx 3{,}1 $$
+
+**Svar:** Den rymmer cirka 3,1 liter.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En glasstrut har formen av en kon med radien 2,5 cm och höjden 12 cm. Hur många milliliter glass ryms i struten?`,
+            answer: { value: 79, unit: 'ml' },
+            solution: `Måtten är i centimeter, så volymen blir i kubikcentimeter, alltså milliliter.
+
+Volymen av en kon är en tredjedel av motsvarande cylinder:
+
+$$ V = \\dfrac{\\pi \\cdot 2{,}5^2 \\cdot 12}{3} \\approx 78{,}5 $$
+
+**Svar:** Cirka 79 ml`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En fotboll har radien 11 cm. Hur många kubikcentimeter luft rymmer den?`,
+            answer: { value: 5600, unit: 'cm³' },
+            solution: `Volymen av ett klot:
+
+$$ V = \\dfrac{4 \\cdot \\pi \\cdot 11^3}{3} \\approx 5\\,575 $$
+
+**Svar:** Cirka $5\\,600\\ \\mathrm{cm}^3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En pool är 8 m lång, 4 m bred och 1,5 m djup. Hur många kubikmeter vatten rymmer den?`,
+            answer: { value: 48, unit: 'm³' },
+            solution: `Volymen är längden gånger bredden gånger djupet:
+
+$$ V = 8 \\cdot 4 \\cdot 1{,}5 = 48 $$
+
+**Svar:** $48\\ \\mathrm{m}^3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En kartong är 40 cm lång, 30 cm bred och 20 cm hög. Hur stor är begränsningsarean?`,
+            answer: { value: 5200, unit: 'cm²' },
+            solution: `Ett rätblock har tre par lika stora ytor:
+
+$$ 2 \\cdot 40 \\cdot 30 + 2 \\cdot 40 \\cdot 20 + 2 \\cdot 30 \\cdot 20 $$
+
+$$ = 2\\,400 + 1\\,600 + 1\\,200 = 5\\,200 $$
+
+**Svar:** $5\\,200\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En cylinderformad burk har radien 4 cm och höjden 10 cm. Hur mycket plåt går åt till mantelytan, den böjda ytan runt om? Mantelytan blir en rektangel om man vecklar ut den. Ena sidan är burkens omkrets och den andra burkens höjd.`,
+            answer: { value: 251, unit: 'cm²' },
+            solution: `Omkretsen är $2 \\cdot \\pi \\cdot r$:
+
+$$ O = 2 \\cdot \\pi \\cdot 4 \\approx 25{,}13 $$
+
+Mantelytan är omkretsen gånger höjden:
+
+$$ 25{,}13 \\cdot 10 \\approx 251 $$
+
+**Svar:** Cirka $251\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett akvarium rymmer 120 liter. Bottnen är 6 dm lång och 4 dm bred. Hur högt är vattnet när akvariet är fullt?`,
+            choices: [
+                `3 dm`,
+                `5 dm`,
+                `10 dm`,
+                `20 dm`,
+            ],
+            correct: 1,
+            solution: `Volymen är bottenytan gånger höjden, $6 \\cdot 4 \\cdot h = 120$. Alltså är $24h = 120$ och $h = \\dfrac{120}{24} = 5$.
+
+**Svar:** 5 dm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En cylinderformad tank rymmer 500 liter. Diametern är 8 dm. Hur hög är tanken?`,
+            answer: { value: 9.9, unit: 'dm' },
+            solution: `Radien är 4 dm. Vi sätter in i formeln:
+
+$$ \\pi \\cdot 4^2 \\cdot h = 500 $$
+
+Vi dividerar båda led med $\\pi \\cdot 16$:
+
+$$ h = \\dfrac{500}{\\pi \\cdot 16} \\approx 9{,}9 $$
+
+**Svar:** Cirka 9,9 dm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Alla sidor i en kub fördubblas. Hur många gånger större blir volymen?`,
+            choices: [
+                `2 gånger`,
+                `4 gånger`,
+                `6 gånger`,
+                `8 gånger`,
+            ],
+            correct: 3,
+            solution: `Längd, bredd och höjd blir alla dubbelt så stora. Volymen blir $2 \\cdot 2 \\cdot 2 = 8$ gånger så stor.
+
+**Svar:** 8 gånger`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En sandlåda är 2,0 m lång och 1,5 m bred. Den ska fyllas med sand till 25 cm djup. Sanden kostar 450 kr per kubikmeter. Vad kostar sanden?`,
+            answer: { value: 338, unit: 'kr' },
+            solution: `Djupet är 0,25 m. Volymen:
+
+$$ V = 2{,}0 \\cdot 1{,}5 \\cdot 0{,}25 = 0{,}75\\ \\mathrm{m}^3 $$
+
+Kostnaden:
+
+$$ 0{,}75 \\cdot 450 = 337{,}5 $$
+
+**Svar:** Cirka 338 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En kon och en cylinder har samma radie, 3 cm, och samma volym. Cylindern är 4 cm hög. Hur hög är konen?`,
+            answer: { value: 12, unit: 'cm' },
+            solution: `En kon rymmer en tredjedel av en cylinder med samma radie och höjd. För att konen ska rymma lika mycket som cylindern måste den vara tre gånger så hög: $3 \\cdot 4 = 12$.
+
+**Svar:** 12 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett klot har radien 3 dm. Ryms det i en kubformad låda som rymmer 100 liter, om man bara räknar på volymen?`,
+            choices: [
+                `Ja, klotet rymmer cirka 100 liter.`,
+                `Nej, klotet rymmer cirka 113 liter, mer än lådan.`,
+                `Ja, klotet rymmer cirka 38 liter.`,
+                `Nej, klotet rymmer cirka 300 liter.`,
+            ],
+            correct: 1,
+            solution: `Klotets volym: $\\dfrac{4 \\cdot \\pi \\cdot 3^3}{3} \\approx 113\\ \\mathrm{dm}^3$, alltså 113 liter. Det är mer än 100 liter.
+
+**Svar:** Nej, klotet rymmer cirka 113 liter, mer än lådan.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En cylinderformad pelare har diametern 40 cm och höjden 3,0 m. Mantelytan ska målas. Hur många kvadratmeter är det?`,
+            answer: { value: 3.8, unit: 'm²' },
+            solution: `Vi räknar i meter. Omkretsen är $\\pi \\cdot d$:
+
+$$ O = \\pi \\cdot 0{,}40 \\approx 1{,}257 $$
+
+Mantelytan är omkretsen gånger höjden:
+
+$$ 1{,}257 \\cdot 3{,}0 \\approx 3{,}77 $$
+
+**Svar:** Cirka $3{,}8\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kub har volymen $64\\ \\mathrm{cm}^3$. Hur stor är begränsningsarean?`,
+            answer: { value: 96, unit: 'cm²' },
+            solution: `Sidan $s$ uppfyller $s \\cdot s \\cdot s = 64$, och $4 \\cdot 4 \\cdot 4 = 64$. Sidan är 4 cm. En yta är:
+
+$$ 4 \\cdot 4 = 16 $$
+
+Sex ytor:
+
+$$ 6 \\cdot 16 = 96 $$
+
+**Svar:** $96\\ \\mathrm{cm}^2$`,
+        },
+    ],
+    'ma1a-7.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många grader är ett halvt varv?`,
+            choices: [
+                `90°`,
+                `360°`,
+                `45°`,
+                `180°`,
+            ],
+            correct: 3,
+            solution: `Ett helt varv är 360°. Hälften är 180°.
+
+**Svar:** 180°`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En vinkel är 120°. Vilken sorts vinkel är det?`,
+            choices: [
+                `Trubbig`,
+                `Spetsig`,
+                `Rät`,
+                `Rak`,
+            ],
+            correct: 0,
+            solution: `Vinkeln är större än 90° men mindre än 180°.
+
+**Svar:** Trubbig`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två linjer korsar varandra. Bestäm vinkeln $\\alpha$.
+
+<svg viewBox="-98 -64.1 196 128.1" width="286" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två linjer som korsar varandra. En vinkel är 40 grader. Bredvid den ligger alfa, och mitt emot den ligger beta.">
+<line x1="-95" y1="0" x2="95" y2="0" stroke="#2b3a4a" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="-72.8" y1="61.1" x2="72.8" y2="-61.1" stroke="#2b3a4a" stroke-width="1.8" stroke-linecap="butt"/>
+<path d="M24 0 A24 24 0 0 0 18.4 -15.4" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="39.5" y="-10.4" font-size="13" text-anchor="middle" fill="#1d2733">40°</text>
+<path d="M23 -19.3 A30 30 0 0 0 -30 0" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="-15.7" y="-39.2" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-style="italic">α</tspan></text>
+<path d="M-24 0 A24 24 0 0 0 -18.4 15.4" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="-39.5" y="18.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-style="italic">β</tspan></text>
+<circle cx="0" cy="0" r="2.6" fill="#2b3a4a"/>
+</svg>`,
+            answer: { value: 140, unit: '°' },
+            solution: `$\\alpha$ och 40° är sidovinklar:
+
+$$ \\alpha = 180^\\circ - 40^\\circ = 140^\\circ $$
+
+**Svar:** $\\alpha = 140^\\circ$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två linjer korsar varandra. Bestäm vinkeln $\\beta$. En vinkel är 40°.
+
+<svg viewBox="-98 -64.1 196 128.1" width="286" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två linjer som korsar varandra. En vinkel är 40 grader. Bredvid den ligger alfa, och mitt emot den ligger beta.">
+<line x1="-95" y1="0" x2="95" y2="0" stroke="#2b3a4a" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="-72.8" y1="61.1" x2="72.8" y2="-61.1" stroke="#2b3a4a" stroke-width="1.8" stroke-linecap="butt"/>
+<path d="M24 0 A24 24 0 0 0 18.4 -15.4" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="39.5" y="-10.4" font-size="13" text-anchor="middle" fill="#1d2733">40°</text>
+<path d="M23 -19.3 A30 30 0 0 0 -30 0" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="-15.7" y="-39.2" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-style="italic">α</tspan></text>
+<path d="M-24 0 A24 24 0 0 0 -18.4 15.4" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="-39.5" y="18.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-style="italic">β</tspan></text>
+<circle cx="0" cy="0" r="2.6" fill="#2b3a4a"/>
+</svg>`,
+            answer: { value: 40, unit: '°' },
+            solution: `$\\beta$ ligger mitt emot 40°. Vertikalvinklar är lika stora.
+
+**Svar:** $\\beta = 40^\\circ$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två vinklar i en triangel är 60° och 70°. Hur stor är den tredje vinkeln?`,
+            answer: { value: 50, unit: '°' },
+            solution: `Vinkelsumman är 180°:
+
+$$ 180^\\circ - 60^\\circ - 70^\\circ = 50^\\circ $$
+
+**Svar:** 50°`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm vinkeln $\\alpha$.
+
+<svg viewBox="-4 -144 208 148" width="304" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En rätvinklig triangel. Den räta vinkeln är nere till vänster, en vinkel är 35 grader och den tredje är alfa.">
+<polygon points="0,0 200,0 0,-140" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="12,0 12,-12 0,-12" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<path d="M178.7 -14.9 A26 26 0 0 0 174 0" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="158" y="-9.2" font-size="13" text-anchor="middle" fill="#1d2733">35°</text>
+<path d="M0 -118 A22 22 0 0 0 18 -127.4" fill="none" stroke="#2b3a4a" stroke-width="1.4"/>
+<text x="17.5" y="-102.3" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-style="italic">α</tspan></text>
+</svg>`,
+            answer: { value: 55, unit: '°' },
+            solution: `Den räta vinkeln är 90°. Vinkelsumman är 180°:
+
+$$ \\alpha = 180^\\circ - 90^\\circ - 35^\\circ = 55^\\circ $$
+
+**Svar:** $\\alpha = 55^\\circ$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många grader rör sig minutvisaren på 15 minuter?`,
+            answer: { value: 90, unit: '°' },
+            solution: `Minutvisaren går ett varv, 360°, på 60 minuter. 15 minuter är en fjärdedel av ett varv:
+
+$$ \\dfrac{360^\\circ}{4} = 90^\\circ $$
+
+**Svar:** 90°`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Urtavlan på en klocka är delad i 12 lika delar, en för varje timme. Hur stor är vinkeln mellan visarna när klockan är 3?`,
+            answer: { value: 90, unit: '°' },
+            solution: `Ett varv, 360°, är delat i 12 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{12} = 30^\\circ $$
+
+Det är 3 steg:
+
+$$ 3 \\cdot 30^\\circ = 90^\\circ $$
+
+**Svar:** Vinkeln är 90°.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En karusell på lekplatsen har 6 säten som sitter jämnt fördelade runt mitten. Hur stor är vinkeln mellan två säten som sitter mitt emot varandra?`,
+                    answer: { value: 180, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 6 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{6} = 60^\\circ $$
+
+Det är 3 steg:
+
+$$ 3 \\cdot 60^\\circ = 180^\\circ $$
+
+**Svar:** Vinkeln är 180°.`,
+                },
+                bygg: {
+                    question: `Ett lusthus har åtta lika väggar. Sett uppifrån går en linje från mitten till varje hörn. Hur stor vinkel i mitten täcker två väggar tillsammans?`,
+                    answer: { value: 90, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 8 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{8} = 45^\\circ $$
+
+Det är 2 steg:
+
+$$ 2 \\cdot 45^\\circ = 90^\\circ $$
+
+**Svar:** Vinkeln är 90°.`,
+                },
+                el: {
+                    question: `I trefasström är de tre faserna jämnt fördelade över ett varv, 360°. Hur stor är vinkeln från fas 2 till fas 3?`,
+                    answer: { value: 120, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 3 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{3} = 120^\\circ $$
+
+Det är 1 steg:
+
+$$ 1 \\cdot 120^\\circ = 120^\\circ $$
+
+**Svar:** Vinkeln är 120°.`,
+                },
+                fordon: {
+                    question: `Ett hjul sitter fast med 5 bultar som är jämnt fördelade runt navet. Hur stor är vinkeln från bult 1 till bult 4, räknat åt samma håll?`,
+                    answer: { value: 216, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 5 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{5} = 72^\\circ $$
+
+Det är 3 steg:
+
+$$ 3 \\cdot 72^\\circ = 216^\\circ $$
+
+**Svar:** Vinkeln är 216°.`,
+                },
+                frisor: {
+                    question: `En rund hårborste har 12 rader borst som sitter jämnt fördelade runt skaftet. Hur stor är vinkeln mellan två rader som sitter mitt emot varandra?`,
+                    answer: { value: 180, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 12 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{12} = 30^\\circ $$
+
+Det är 6 steg:
+
+$$ 6 \\cdot 30^\\circ = 180^\\circ $$
+
+**Svar:** Vinkeln är 180°.`,
+                },
+                handel: {
+                    question: `Ett lyckohjul i butikens kampanj är delat i 10 lika stora fält. Hur stor vinkel täcker fyra fält tillsammans?`,
+                    answer: { value: 144, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 10 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{10} = 36^\\circ $$
+
+Det är 4 steg:
+
+$$ 4 \\cdot 36^\\circ = 144^\\circ $$
+
+**Svar:** Vinkeln är 144°.`,
+                },
+                hotell: {
+                    question: `Runt ett runt bord i matsalen står 8 stolar jämnt fördelade. Hur stor är vinkeln mellan två stolar som står mitt emot varandra?`,
+                    answer: { value: 180, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 8 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{8} = 45^\\circ $$
+
+Det är 4 steg:
+
+$$ 4 \\cdot 45^\\circ = 180^\\circ $$
+
+**Svar:** Vinkeln är 180°.`,
+                },
+                industri: {
+                    question: `En fläns har 6 bulthål som är jämnt fördelade på en cirkel. Hur stor är vinkeln mellan hål 1 och hål 4?`,
+                    answer: { value: 180, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 6 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{6} = 60^\\circ $$
+
+Det är 3 steg:
+
+$$ 3 \\cdot 60^\\circ = 180^\\circ $$
+
+**Svar:** Vinkeln är 180°.`,
+                },
+                natur: {
+                    question: `En kompassros har åtta väderstreck: N, NO, O, SO, S, SV, V och NV. De är jämnt fördelade. Hur stor är vinkeln från N till O, medurs?`,
+                    answer: { value: 90, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 8 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{8} = 45^\\circ $$
+
+Det är 2 steg:
+
+$$ 2 \\cdot 45^\\circ = 90^\\circ $$
+
+**Svar:** Vinkeln är 90°.`,
+                },
+                restaurang: {
+                    question: `En tårta i konditoriet skärs i 12 lika stora bitar från mitten. Hur stor vinkel täcker 4 bitar tillsammans?`,
+                    answer: { value: 120, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 12 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{12} = 30^\\circ $$
+
+Det är 4 steg:
+
+$$ 4 \\cdot 30^\\circ = 120^\\circ $$
+
+**Svar:** Vinkeln är 120°.`,
+                },
+                vvs: {
+                    question: `En flänskoppling på ett rör har 8 bulthål som är jämnt fördelade. Hur stor är vinkeln mellan hål 1 och hål 3?`,
+                    answer: { value: 90, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 8 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{8} = 45^\\circ $$
+
+Det är 2 steg:
+
+$$ 2 \\cdot 45^\\circ = 90^\\circ $$
+
+**Svar:** Vinkeln är 90°.`,
+                },
+                vard: {
+                    question: `En patient ska få läkemedel var tredje timme. Timvisaren går ett varv, 360°, på 12 timmar. Hur många grader rör sig timvisaren på 4 timmar?`,
+                    answer: { value: 120, unit: '°' },
+                    solution: `Ett varv, 360°, är delat i 12 lika delar. Ett steg är:
+
+$$ \\dfrac{360^\\circ}{12} = 30^\\circ $$
+
+Det är 4 steg:
+
+$$ 4 \\cdot 30^\\circ = 120^\\circ $$
+
+**Svar:** Timvisaren rör sig 120°.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tre vinklar i en fyrhörning är 85°, 95° och 100°. Hur stor är den fjärde?`,
+            answer: { value: 80, unit: '°' },
+            solution: `Vinkelsumman i en fyrhörning är 360°:
+
+$$ 360^\\circ - 85^\\circ - 95^\\circ - 100^\\circ = 80^\\circ $$
+
+**Svar:** 80°`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I en likbent triangel är de två basvinklarna lika stora. Toppvinkeln är 40°. Hur stor är en basvinkel?`,
+            answer: { value: 70, unit: '°' },
+            solution: `De två basvinklarna är tillsammans:
+
+$$ 180^\\circ - 40^\\circ = 140^\\circ $$
+
+De är lika stora:
+
+$$ \\dfrac{140^\\circ}{2} = 70^\\circ $$
+
+**Svar:** 70°`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Alla vinklar i en liksidig triangel är lika stora. Hur stor är varje vinkel?`,
+            choices: [
+                `45°`,
+                `90°`,
+                `60°`,
+                `120°`,
+            ],
+            correct: 2,
+            solution: `Vinkelsumman 180° delas på tre lika vinklar: $\\dfrac{180^\\circ}{3} = 60^\\circ$.
+
+**Svar:** 60°`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En list ska kapas så att två bitar möts i ett rätt hörn. Båda bitarna kapas lika. I vilken vinkel ska de kapas?`,
+            answer: { value: 45, unit: '°' },
+            solution: `Hörnet är 90°, och de två bitarna delar det lika: $\\dfrac{90^\\circ}{2} = 45^\\circ$.
+
+**Svar:** 45°`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur många grader rör sig timvisaren på en klocka på 2 timmar?`,
+            answer: { value: 60, unit: '°' },
+            solution: `Timvisaren går ett varv på 12 timmar. På en timme:
+
+$$ \\dfrac{360^\\circ}{12} = 30^\\circ $$
+
+På två timmar:
+
+$$ 2 \\cdot 30^\\circ = 60^\\circ $$
+
+**Svar:** 60°`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En vinkel och dess sidovinkel är lika stora. Hur stora är de?`,
+            choices: [
+                `45°`,
+                `90°`,
+                `180°`,
+                `60°`,
+            ],
+            correct: 1,
+            solution: `Sidovinklar är tillsammans 180°. Är de lika stora är var och en $\\dfrac{180^\\circ}{2} = 90^\\circ$.
+
+**Svar:** 90°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vinklarna i en triangel är $\\alpha$, $2\\alpha$ och $3\\alpha$. Hur stor är den största vinkeln?`,
+            answer: { value: 90, unit: '°' },
+            solution: `Vinklarna är tillsammans 180°:
+
+$$ \\alpha + 2\\alpha + 3\\alpha = 180^\\circ $$
+
+$$ 6\\alpha = 180^\\circ $$
+
+Vi dividerar båda led med 6:
+
+$$ \\alpha = 30^\\circ $$
+
+Den största vinkeln är $3\\alpha$:
+
+$$ 3 \\cdot 30^\\circ = 90^\\circ $$
+
+**Svar:** 90°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Hur stor är vinkeln mellan klockans visare när klockan är 3:30?`,
+            choices: [
+                `90°`,
+                `75°`,
+                `60°`,
+                `105°`,
+            ],
+            correct: 1,
+            solution: `Minutvisaren pekar på 6, alltså 180° från 12. Timvisaren har gått från 3 halvvägs mot 4: $3{,}5 \\cdot 30^\\circ = 105^\\circ$ från 12. Vinkeln mellan dem är $180^\\circ - 105^\\circ = 75^\\circ$.
+
+**Svar:** 75°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en sexhörning kan man dra diagonaler från ett hörn så att den delas i fyra trianglar. Hur stor är vinkelsumman i en sexhörning?`,
+            answer: { value: 720, unit: '°' },
+            solution: `Varje triangel har vinkelsumman 180°:
+
+$$ 4 \\cdot 180^\\circ = 720^\\circ $$
+
+**Svar:** 720°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En regelbunden sexhörning har sex lika stora vinklar. Hur stor är varje vinkel? Vinkelsumman i en sexhörning är 720°.`,
+            answer: { value: 120, unit: '°' },
+            solution: `Vinkelsumman delas på sex lika vinklar:
+
+$$ \\dfrac{720^\\circ}{6} = 120^\\circ $$
+
+**Svar:** 120°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en triangel är en vinkel 30° större än den minsta vinkeln, och den största vinkeln är 90°. Hur stora är de två andra vinklarna?`,
+            choices: [
+                `30° och 60°`,
+                `40° och 50°`,
+                `45° och 45°`,
+                `20° och 70°`,
+            ],
+            correct: 0,
+            solution: `De två andra vinklarna är tillsammans $180^\\circ - 90^\\circ = 90^\\circ$. Kalla den minsta $\\alpha$. Då är $\\alpha + \\alpha + 30^\\circ = 90^\\circ$, så $2\\alpha = 60^\\circ$ och $\\alpha = 30^\\circ$. Den andra är $60^\\circ$.
+
+**Svar:** 30° och 60°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett tak är likbent. Taket lutar 35° mot vågrätt på båda sidorna. Hur stor är vinkeln i nocken, högst upp?`,
+            answer: { value: 110, unit: '°' },
+            solution: `Taket och den vågräta linjen bildar en triangel. Vinkelsumman är 180°:
+
+$$ 180^\\circ - 35^\\circ - 35^\\circ = 110^\\circ $$
+
+**Svar:** 110°`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Kan en triangel ha två trubbiga vinklar? Förklara.`,
+            choices: [
+                `Ja, om den tredje vinkeln är liten.`,
+                `Ja, om triangeln är stor.`,
+                `Nej, för två vinklar över 90° blir tillsammans mer än 180°.`,
+                `Nej, för en triangel kan inte ha någon trubbig vinkel.`,
+            ],
+            correct: 2,
+            solution: `Två trubbiga vinklar är tillsammans mer än 180°, men alla tre vinklarna ska bli exakt 180°. En triangel kan däremot ha en trubbig vinkel.
+
+**Svar:** Nej, för två vinklar över 90° blir tillsammans mer än 180°.`,
+        },
+    ],
+    'ma1a-7.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En planritning av en lägenhet är ritad i skala 1 : 100. En sträcka är 3,8 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+            answer: { value: 3.8, unit: 'm' },
+            solution: `I verkligheten är sträckan 100 gånger så lång:
+
+$$ 3{,}8 \\cdot 100 = 380\\ \\mathrm{cm} = 3{,}8\\ \\mathrm{m} $$
+
+**Svar:** 3,8 m`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En ritning av förskolans gård är ritad i skala 1 : 200. En sträcka är 4 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 8, unit: 'm' },
+                    solution: `I verkligheten är sträckan 200 gånger så lång:
+
+$$ 4 \\cdot 200 = 800\\ \\mathrm{cm} = 8\\ \\mathrm{m} $$
+
+**Svar:** 8 m`,
+                },
+                bygg: {
+                    question: `En planritning av ett hus är ritad i skala 1 : 50. En sträcka är 6,4 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 3.2, unit: 'm' },
+                    solution: `I verkligheten är sträckan 50 gånger så lång:
+
+$$ 6{,}4 \\cdot 50 = 320\\ \\mathrm{cm} = 3{,}2\\ \\mathrm{m} $$
+
+**Svar:** 3,2 m`,
+                },
+                el: {
+                    question: `En elritning är ritad i skala 1 : 50. En sträcka är 9 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 4.5, unit: 'm' },
+                    solution: `I verkligheten är sträckan 50 gånger så lång:
+
+$$ 9 \\cdot 50 = 450\\ \\mathrm{cm} = 4{,}5\\ \\mathrm{m} $$
+
+**Svar:** 4,5 m`,
+                },
+                fordon: {
+                    question: `En ritning av en släpvagn är ritad i skala 1 : 20. En sträcka är 4,5 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 0.9, unit: 'm' },
+                    solution: `I verkligheten är sträckan 20 gånger så lång:
+
+$$ 4{,}5 \\cdot 20 = 90\\ \\mathrm{cm} = 0{,}9\\ \\mathrm{m} $$
+
+**Svar:** 0,9 m`,
+                },
+                frisor: {
+                    question: `En ritning av en salong är ritad i skala 1 : 50. En sträcka är 3,6 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 1.8, unit: 'm' },
+                    solution: `I verkligheten är sträckan 50 gånger så lång:
+
+$$ 3{,}6 \\cdot 50 = 180\\ \\mathrm{cm} = 1{,}8\\ \\mathrm{m} $$
+
+**Svar:** 1,8 m`,
+                },
+                handel: {
+                    question: `En planritning av en butik är ritad i skala 1 : 100. En sträcka är 7 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 7, unit: 'm' },
+                    solution: `I verkligheten är sträckan 100 gånger så lång:
+
+$$ 7 \\cdot 100 = 700\\ \\mathrm{cm} = 7\\ \\mathrm{m} $$
+
+**Svar:** 7 m`,
+                },
+                hotell: {
+                    question: `En turistkarta som hotellet delar ut är ritad i skala 1 : 10 000. En sträcka är 2,8 cm på kartan. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 280, unit: 'm' },
+                    solution: `I verkligheten är sträckan 10 000 gånger så lång:
+
+$$ 2{,}8 \\cdot 10\\,000 = 28\\,000\\ \\mathrm{cm} = 280\\ \\mathrm{m} $$
+
+**Svar:** 280 m`,
+                },
+                industri: {
+                    question: `En ritning av en axel är ritad i skala 1 : 5. En sträcka är 8,4 cm på ritningen. Hur lång är den i verkligheten? Svara i centimeter.`,
+                    answer: { value: 42, unit: 'cm' },
+                    solution: `I verkligheten är sträckan 5 gånger så lång:
+
+$$ 8{,}4 \\cdot 5 = 42\\ \\mathrm{cm} $$
+
+**Svar:** 42 cm`,
+                },
+                natur: {
+                    question: `En orienteringskarta är ritad i skala 1 : 50 000. En sträcka är 5,4 cm på kartan. Hur lång är den i verkligheten? Svara i kilometer.`,
+                    answer: { value: 2.7, unit: 'km' },
+                    solution: `I verkligheten är sträckan 50 000 gånger så lång:
+
+$$ 5{,}4 \\cdot 50\\,000 = 270\\,000\\ \\mathrm{cm} = 2{,}7\\ \\mathrm{km} $$
+
+**Svar:** 2,7 km`,
+                },
+                restaurang: {
+                    question: `En ritning av ett restaurangkök är ritad i skala 1 : 50. En sträcka är 4,8 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 2.4, unit: 'm' },
+                    solution: `I verkligheten är sträckan 50 gånger så lång:
+
+$$ 4{,}8 \\cdot 50 = 240\\ \\mathrm{cm} = 2{,}4\\ \\mathrm{m} $$
+
+**Svar:** 2,4 m`,
+                },
+                vvs: {
+                    question: `En ritning över rördragningen i ett hus är ritad i skala 1 : 50. En sträcka är 7,2 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 3.6, unit: 'm' },
+                    solution: `I verkligheten är sträckan 50 gånger så lång:
+
+$$ 7{,}2 \\cdot 50 = 360\\ \\mathrm{cm} = 3{,}6\\ \\mathrm{m} $$
+
+**Svar:** 3,6 m`,
+                },
+                vard: {
+                    question: `En planritning av en vårdavdelning är ritad i skala 1 : 100. En sträcka är 3,2 cm på ritningen. Hur lång är den i verkligheten? Svara i meter.`,
+                    answer: { value: 3.2, unit: 'm' },
+                    solution: `I verkligheten är sträckan 100 gånger så lång:
+
+$$ 3{,}2 \\cdot 100 = 320\\ \\mathrm{cm} = 3{,}2\\ \\mathrm{m} $$
+
+**Svar:** 3,2 m`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En ritning är gjord i skala 1 : 100. En vägg är 6 cm på ritningen. Hur lång är väggen i verkligheten?`,
+            choices: [
+                `6 m`,
+                `60 cm`,
+                `60 m`,
+                `600 m`,
+            ],
+            correct: 0,
+            solution: `$6 \\cdot 100 = 600\\ \\mathrm{cm} = 6\\ \\mathrm{m}$.
+
+**Svar:** 6 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder skalan 1 : 20?`,
+            choices: [
+                `1 cm i verkligheten är 20 cm på bilden.`,
+                `Bilden är 20 gånger större än verkligheten.`,
+                `1 cm på bilden är 20 cm i verkligheten.`,
+                `Bilden är 1 cm och verkligheten 20 m.`,
+            ],
+            correct: 2,
+            solution: `Det första talet hör till bilden, det andra till verkligheten.
+
+**Svar:** 1 cm på bilden är 20 cm i verkligheten.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Är skalan 10 : 1 en förstoring eller en förminskning?`,
+            choices: [
+                `Förminskning`,
+                `Förstoring`,
+                `Ingetdera`,
+                `Det beror på bilden`,
+            ],
+            correct: 1,
+            solution: `10 cm på bilden är 1 cm i verkligheten. Bilden är större.
+
+**Svar:** Förstoring`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En leksaksbil är byggd i skala 1 : 40. Den riktiga bilen är 4 m lång. Hur lång är leksaksbilen?`,
+            answer: { value: 10, unit: 'cm' },
+            solution: `Vi skriver längden i centimeter och delar med 40:
+
+$$ \\dfrac{400}{40} = 10 $$
+
+**Svar:** 10 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En karta har skalan 1 : 10 000. Två hus ligger 3 cm från varandra på kartan. Hur långt är det mellan dem i verkligheten?`,
+            answer: { value: 300, unit: 'm' },
+            solution: `I verkligheten är avståndet 10 000 gånger så långt:
+
+$$ 3 \\cdot 10\\,000 = 30\\,000\\ \\mathrm{cm} = 300\\ \\mathrm{m} $$
+
+**Svar:** 300 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Alla sidor i en figur blir 3 gånger så långa. Hur många gånger större blir arean?`,
+            answer: { value: 9, unit: 'gånger' },
+            solution: `Areaskalan är längdskalan i kvadrat: $3^2 = 9$.
+
+**Svar:** 9 gånger`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En insekt är 4 mm lång. På en bild i en bok är den 6 cm. I vilken skala är bilden?`,
+            choices: [
+                `1 : 15`,
+                `15 : 1`,
+                `3 : 2`,
+                `2 : 3`,
+            ],
+            correct: 1,
+            solution: `Vi skriver båda längderna i millimeter: 60 mm på bilden och 4 mm i verkligheten. $60 : 4 = 15 : 1$.
+
+**Svar:** 15 : 1`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Trianglarna är likformiga. Bestäm $x$.
+
+<svg viewBox="-37.8 -160 413.8 183.9" width="605" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två likformiga rätvinkliga trianglar. Den lilla har kateterna 3 cm och 4 cm. Den stora har kateterna x och 8 cm.">
+<polygon points="0,0 104,0 0,-78" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<text x="52" y="18" font-size="13" text-anchor="middle" fill="#1d2733">4 cm</text>
+<text x="-7" y="-35" font-size="13" text-anchor="end" fill="#1d2733">3 cm</text>
+<polygon points="164,0 372,0 164,-156" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="173,0 173,-9 164,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+<text x="268" y="18" font-size="13" text-anchor="middle" fill="#1d2733">8 cm</text>
+<text x="157" y="-74" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text>
+</svg>`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Den stora triangelns sidor är så många gånger längre:
+
+$$ \\dfrac{8}{4} = 2 $$
+
+Då är $x$ dubbelt så lång som 3 cm:
+
+$$ x = 2 \\cdot 3 = 6 $$
+
+**Svar:** 6 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `På en ritning i skala 1 : 50 är ett rum 8 cm långt och 6 cm brett. Hur stor area har rummet i verkligheten?`,
+            answer: { value: 12, unit: 'm²' },
+            solution: `Vi räknar om måtten till verkligheten:
+
+$$ 8 \\cdot 50 = 400\\ \\mathrm{cm} = 4\\ \\mathrm{m} $$
+
+$$ 6 \\cdot 50 = 300\\ \\mathrm{cm} = 3\\ \\mathrm{m} $$
+
+Arean:
+
+$$ 4 \\cdot 3 = 12 $$
+
+**Svar:** $12\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En karta har skalan 1 : 25 000. Hur lång är en sträcka på 5 km på kartan?`,
+            answer: { value: 20, unit: 'cm' },
+            solution: `Vi skriver sträckan i centimeter och delar med 25 000:
+
+$$ 5\\ \\mathrm{km} = 500\\,000\\ \\mathrm{cm} $$
+
+$$ \\dfrac{500\\,000}{25\\,000} = 20 $$
+
+**Svar:** 20 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En mobil är 15 cm hög. På en reklamskylt är den 3 m hög. Hur många gånger större är bilden på skylten?`,
+            answer: { value: 20, unit: 'gånger' },
+            solution: `Vi skriver båda i centimeter, 300 cm och 15 cm:
+
+$$ \\dfrac{300}{15} = 20 $$
+
+**Svar:** 20 gånger`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En människa som är 1,8 m lång kastar en skugga som är 1,2 m. En flaggstång kastar samtidigt en skugga som är 6 m. Hur hög är flaggstången?`,
+            answer: { value: 9, unit: 'm' },
+            solution: `Flaggstångens skugga är så många gånger längre:
+
+$$ \\dfrac{6}{1{,}2} = 5 $$
+
+Flaggstången är lika många gånger högre:
+
+$$ 5 \\cdot 1{,}8 = 9 $$
+
+**Svar:** 9 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangel ritas i skala 2 : 1. Den verkliga arean är $10\\ \\mathrm{cm}^2$. Hur stor är arean på ritningen?`,
+            choices: [
+                `$20\\ \\mathrm{cm}^2$`,
+                `$5\\ \\mathrm{cm}^2$`,
+                `$40\\ \\mathrm{cm}^2$`,
+                `$100\\ \\mathrm{cm}^2$`,
+            ],
+            correct: 2,
+            solution: `Längdskalan är 2, så areaskalan är $2^2 = 4$. Arean på ritningen är $4 \\cdot 10 = 40$.
+
+**Svar:** $40\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En tomt är $1\\,200\\ \\mathrm{m}^2$ i verkligheten. Hur stor area har den på en ritning i skala 1 : 1 000? Svara i kvadratcentimeter.`,
+            answer: { value: 12, unit: 'cm²' },
+            solution: `Areaskalan är $\\left(\\dfrac{1}{1\\,000}\\right)^2 = \\dfrac{1}{1\\,000\\,000}$. Vi skriver arean i kvadratcentimeter:
+
+$$ 1\\,200\\ \\mathrm{m}^2 = 12\\,000\\,000\\ \\mathrm{cm}^2 $$
+
+Vi delar med en miljon:
+
+$$ \\dfrac{12\\,000\\,000}{1\\,000\\,000} = 12 $$
+
+**Svar:** $12\\ \\mathrm{cm}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En modell av en båt är byggd i skala 1 : 50. Modellens däck har arean $0{,}04\\ \\mathrm{m}^2$. Hur stor är den riktiga båtens däck?`,
+            answer: { value: 100, unit: 'm²' },
+            solution: `Areaskalan är $50^2 = 2\\,500$:
+
+$$ 0{,}04 \\cdot 2\\,500 = 100 $$
+
+**Svar:** $100\\ \\mathrm{m}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En pizza med diametern 30 cm räcker till två personer. Hur många personer räcker en pizza med diametern 45 cm till, om båda är lika tjocka?`,
+            choices: [
+                `3 personer`,
+                `4 personer`,
+                `4,5 personer`,
+                `6 personer`,
+            ],
+            correct: 2,
+            solution: `Längdskalan är $\\dfrac{45}{30} = 1{,}5$. Areaskalan är $1{,}5^2 = 2{,}25$. Den stora pizzan räcker till $2{,}25 \\cdot 2 = 4{,}5$ personer.
+
+**Svar:** 4,5 personer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `På en karta är en sjö $6\\ \\mathrm{cm}^2$. Kartans skala är 1 : 50 000. Hur många kvadratkilometer är sjön?`,
+            answer: { value: 1.5, unit: 'km²' },
+            solution: `1 cm på kartan är 50 000 cm = 0,5 km. Då är $1\\ \\mathrm{cm}^2$ på kartan:
+
+$$ 0{,}5 \\cdot 0{,}5 = 0{,}25\\ \\mathrm{km}^2 $$
+
+Sjön:
+
+$$ 6 \\cdot 0{,}25 = 1{,}5 $$
+
+**Svar:** $1{,}5\\ \\mathrm{km}^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två kvadrater är likformiga. Den lilla har sidan 3 cm. Den stora har en area som är 4 gånger så stor. Hur lång är den storas sida?`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Areaskalan är 4. Längdskalan är det tal som i kvadrat blir 4:
+
+$$ 2^2 = 4 $$
+
+Sidan blir dubbelt så lång:
+
+$$ 2 \\cdot 3 = 6 $$
+
+**Svar:** 6 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En ritning i skala 1 : 20 kopieras och förminskas så att alla längder blir hälften så långa. Vilken skala har kopian?`,
+            choices: [
+                `1 : 10`,
+                `1 : 40`,
+                `2 : 20`,
+                `1 : 400`,
+            ],
+            correct: 1,
+            solution: `1 cm på kopian var 2 cm på ritningen, och det är $2 \\cdot 20 = 40$ cm i verkligheten.
+
+**Svar:** 1 : 40`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kub har sidan 2 cm. En likformig kub har sidan 6 cm. Hur många gånger större volym har den stora kuben?`,
+            answer: { value: 27, unit: 'gånger' },
+            solution: `Längdskalan är $\\dfrac{6}{2} = 3$. Volymen beror på tre längder:
+
+$$ 3 \\cdot 3 \\cdot 3 = 27 $$
+
+**Svar:** 27 gånger`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

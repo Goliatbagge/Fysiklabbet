@@ -6893,4 +6893,316 @@
   });
 
   /* ===== slut etapp 14a ===== */
+  /* ===== ma1a-8.4 till 8.S (etapp 14b) ===== */
+  /* Tabellen för ma1a-8.4 är genererad tillsammans med textlösningarna (samma tal). */
+  var AVVIK = {
+    "standard":{"vals":"24+22+55+26+23","sum":"150","mv":"30","sorted":["22","23","24","26","55"],"med":"24","enh":"min","ut":"55","upp":"upp"},
+    "barn":{"vals":"46+48+44+47+15","sum":"200","mv":"40","sorted":["15","44","46","47","48"],"med":"46","enh":"barn","ut":"15","upp":"ner"},
+    "bygg":{"vals":"32+30+34+31+8","sum":"135","mv":"27","sorted":["8","30","31","32","34"],"med":"31","enh":"m²","ut":"8","upp":"ner"},
+    "el":{"vals":"110+95+105+100+240","sum":"650","mv":"130","sorted":["95","100","105","110","240"],"med":"105","enh":"min","ut":"240","upp":"upp"},
+    "fordon":{"vals":"22+25+20+23+60","sum":"150","mv":"30","sorted":["20","22","23","25","60"],"med":"23","enh":"min","ut":"60","upp":"upp"},
+    "frisor":{"vals":"30+28+32+30+55","sum":"175","mv":"35","sorted":["28","30","30","32","55"],"med":"30","enh":"min","ut":"55","upp":"upp"},
+    "handel":{"vals":"42+38+45+40+110","sum":"275","mv":"55","sorted":["38","40","42","45","110"],"med":"42","enh":"tusen kr","ut":"110","upp":"upp"},
+    "hotell":{"vals":"85+90+88+92+195","sum":"550","mv":"110","sorted":["85","88","90","92","195"],"med":"90","enh":"gäster","ut":"195","upp":"upp"},
+    "industri":{"vals":"42+44+41+43+95","sum":"265","mv":"53","sorted":["41","42","43","44","95"],"med":"43","enh":"s","ut":"95","upp":"upp"},
+    "natur":{"vals":"33+30+35+32+10","sum":"140","mv":"28","sorted":["10","30","32","33","35"],"med":"32","enh":"liter","ut":"10","upp":"ner"},
+    "restaurang":{"vals":"85+92+88+90+35","sum":"390","mv":"78","sorted":["35","85","88","90","92"],"med":"88","enh":"luncher","ut":"35","upp":"ner"},
+    "vvs":{"vals":"45+50+40+55+160","sum":"350","mv":"70","sorted":["40","45","50","55","160"],"med":"50","enh":"min","ut":"160","upp":"upp"},
+    "vard":{"vals":"20+25+22+23+60","sum":"150","mv":"30","sorted":["20","22","23","25","60"],"med":"23","enh":"min","ut":"60","upp":"upp"}
+  };
+
+  /* Tabellen för ma1a-8.5 är genererad tillsammans med textlösningarna (samma tal). */
+  var FELMARG = {
+    "standard":{"k":"140","n":"400","a":"0,35","p":"35","inner":"5,6875","f":"4,6743...","fr":"4,7","lo":"30,3","hi":"39,7"},
+    "barn":{"k":"300","n":"400","a":"0,75","p":"75","inner":"4,6875","f":"4,2435...","fr":"4,2","lo":"70,8","hi":"79,2"},
+    "bygg":{"k":"500","n":"625","a":"0,8","p":"80","inner":"2,56","f":"3,136","fr":"3,1","lo":"76,9","hi":"83,1"},
+    "el":{"k":"280","n":"400","a":"0,7","p":"70","inner":"5,25","f":"4,4909...","fr":"4,5","lo":"65,5","hi":"74,5"},
+    "fordon":{"k":"320","n":"400","a":"0,8","p":"80","inner":"4","f":"3,92","fr":"3,9","lo":"76,1","hi":"83,9"},
+    "frisor":{"k":"340","n":"400","a":"0,85","p":"85","inner":"3,1875","f":"3,4993...","fr":"3,5","lo":"81,5","hi":"88,5"},
+    "handel":{"k":"1 625","n":"2 500","a":"0,65","p":"65","inner":"0,91","f":"1,8697...","fr":"1,9","lo":"63,1","hi":"66,9"},
+    "hotell":{"k":"700","n":"1 000","a":"0,7","p":"70","inner":"2,1","f":"2,8403...","fr":"2,8","lo":"67,2","hi":"72,8"},
+    "industri":{"k":"20","n":"400","a":"0,05","p":"5","inner":"1,1875","f":"2,1359...","fr":"2,1","lo":"2,9","hi":"7,1"},
+    "natur":{"k":"96","n":"400","a":"0,24","p":"24","inner":"4,56","f":"4,1854...","fr":"4,2","lo":"19,8","hi":"28,2"},
+    "restaurang":{"k":"410","n":"500","a":"0,82","p":"82","inner":"2,952","f":"3,3676...","fr":"3,4","lo":"78,6","hi":"85,4"},
+    "vvs":{"k":"48","n":"400","a":"0,12","p":"12","inner":"2,64","f":"3,1846...","fr":"3,2","lo":"8,8","hi":"15,2"},
+    "vard":{"k":"425","n":"500","a":"0,85","p":"85","inner":"2,55","f":"3,1299...","fr":"3,1","lo":"81,9","hi":"88,1"}
+  };
+
+  /* Tabellen för ma1a-8.6 är genererad tillsammans med textlösningarna (samma tal). */
+  var TREND = {
+    "standard":{"sort":"positiv","lut":"uppåt","km":"y=8·x-75","ins":"y=8·25-75=125","yp":"125","yE":"glassar","xp":"25","o1":"Ja. När det är varmt vill fler","o2":"äta något kallt."},
+    "barn":{"sort":"positiv","lut":"uppåt","km":"y=3·x-1","ins":"y=3·5-1=14","yp":"14","yE":"minuter","xp":"5","o1":"Ja. Äldre barn har lättare","o2":"att koncentrera sig länge."},
+    "bygg":{"sort":"negativ","lut":"nedåt","km":"y=-0,4·x+9","ins":"y=-0,4·10+9=5","yp":"5","yE":"dygn","xp":"10","o1":"Ja. Betongen härdar","o2":"snabbare när det är varmt."},
+    "el":{"sort":"negativ","lut":"nedåt","km":"y=-2·x+41","ins":"y=-2·(-8)+41=57","yp":"57","yE":"kWh","xp":"−8","o1":"Ja. När det är kallt måste","o2":"pumpen ge mer värme."},
+    "fordon":{"sort":"positiv","lut":"uppåt","km":"y=0,05·x+1,5","ins":"y=0,05·86+1,5=5,8","yp":"5,8","yE":"liter per 100 km","xp":"86","o1":"Ja. Luftmotståndet blir","o2":"större ju fortare bilen kör."},
+    "frisor":{"sort":"positiv","lut":"uppåt","km":"y=1,5·x+45","ins":"y=1,5·34+45=96","yp":"96","yE":"minuter","xp":"34","o1":"Ja. Mer hår tar längre tid","o2":"att färga."},
+    "handel":{"sort":"positiv","lut":"uppåt","km":"y=0,12·x+4","ins":"y=0,12·800+4=100","yp":"100","yE":"tusen kr","xp":"800","o1":"Ja. Fler besökare betyder","o2":"fler som handlar."},
+    "hotell":{"sort":"negativ","lut":"nedåt","km":"y=-0,06·x+146","ins":"y=-0,06·1 150+146=77","yp":"77","yE":"%","xp":"1 150","o1":"Ja. Ett högre pris gör att","o2":"färre gäster bokar."},
+    "industri":{"sort":"negativ","lut":"nedåt","km":"y=-0,36·x+114","ins":"y=-0,36·210+114=38,4","yp":"38,4","yE":"minuter","xp":"210","o1":"Ja. Högre hastighet ger mer","o2":"värme och slitage på verktyget."},
+    "natur":{"sort":"positiv","lut":"uppåt","km":"y=0,036·x+2,8","ins":"y=0,036·75+2,8=5,5","yp":"5,5","yE":"ton per hektar","xp":"75","o1":"Ja. Kväve är näring som","o2":"växterna behöver för att växa."},
+    "restaurang":{"sort":"negativ","lut":"nedåt","km":"y=-2·x+70","ins":"y=-2·8+70=54","yp":"54","yE":"portioner","xp":"8","o1":"Ja. När det är kallt","o2":"vill fler äta något varmt."},
+    "vvs":{"sort":"negativ","lut":"nedåt","km":"y=-0,2·x+5","ins":"y=-0,2·(-8)+5=6,6","yp":"6,6","yE":"MWh","xp":"−8","o1":"Ja. När det är kallt","o2":"går det åt mer värme."},
+    "vard":{"sort":"positiv","lut":"uppåt","km":"y=1,5·x","ins":"y=1,5·7=10,5","yp":"10,5","yE":"%","xp":"7","o1":"Ja. Muskler som inte används","o2":"blir svagare."}
+  };
+
+  /* ======== Kapitel 8, del 2 (ma1a-8.4 till 8.6). Uppgifternas diagram
+   * står redan i uppgiften och ritas inte av (regel 3m). Resonemang
+   * skrivs som korta rader, en tanke per klicksteg. */
+
+  /* Talrad där ett av talen (index mitt) stryks under i blått. */
+  function k9radMitt(T, tal, mitt, x, y) {
+    var xx = x, F = T.s * 100;
+    for (var i = 0; i < tal.length; i++) {
+      var s = tal[i] + (i < tal.length - 1 ? ', ' : '');
+      var x0 = xx;
+      xx = T.str(s, xx, y);
+      if (i === mitt) {
+        var x1 = x0 + T.adv(tal[i]);
+        T.acts.push({ kind: 'stroke', color: V.BLUE, pts: V.humanize([[x0, y + 0.22 * F], [x1, y + 0.22 * F]]) });
+      }
+    }
+    T.stepEnd();
+  }
+  /* Rot över ett bråk (samma mått som rotFrac i handskrift.js). */
+  function k9rotFrac(T, numS, denS, x0, yb) {
+    var F = T.s * 100, w = T.fracW(numS, denS), top = yb - 1.76 * F;
+    T.acts.push({ kind: 'stroke', pts: [
+      [x0, yb - 0.50 * F], [x0 + 0.10 * F, yb - 0.62 * F],
+      [x0 + 0.23 * F, yb + 0.42 * F], [x0 + 0.46 * F, top],
+      [x0 + 0.56 * F + w + 0.12 * F, top]] });
+    T.pause(160);
+    T.fracH(numS, denS, x0 + 0.56 * F, yb);
+    return x0 + 0.56 * F + w + 0.18 * F;
+  }
+  var k9enh = function (e) { return e === 'm²' ? 'm^2' : e; };
+
+  /* -------- lägesmått (ma1a-8.4 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-lagesmatt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Summan av målen delat']], [['med antalet matcher, 9.']]], 0);
+    y = 240;
+    k8steg(T, 'a) 3+1+0+4+1+2+1+6+0=18', padL, y);
+    y += 2.8 * F;
+    xx = T.fracH('18', '9', padL, y);
+    T.str('=2', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 2 mål', padL, y);
+    tanke(y, [[['b) Sortera. Det mittersta av']], [['nio värden är det femte.']]]);
+    y += 4.0 * F;
+    k9radMitt(T, ['0', '0', '1', '1', '1', '2', '3', '4', '6'], 4, padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 1 mål', padL, y);
+    tanke(y, [[['c) Vilket värde förekommer']], [['flest gånger?']]]);
+    y += 4.0 * F;
+    k8steg(T, 'c) 1 förekommer tre gånger', padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 1 mål', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- ett avvikande värde (ma1a-8.4 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-avvikande', function (cfg, F) {
+    var d = variant(AVVIK, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), enh = k9enh(d.enh);
+    tanke(20, [[['a) Summan delat med']], [['antalet värden, 5.']]], 0);
+    y = 240;
+    k8steg(T, 'a) ' + d.vals + '=' + d.sum, padL, y);
+    y += 2.8 * F;
+    xx = T.fracH(d.sum, '5', padL, y);
+    T.str('=' + d.mv, xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: ' + d.mv + ' ' + enh, padL, y);
+    tanke(y, [[['b) Sortera. Medianen är']], [['det mittersta värdet.']]]);
+    y += 4.0 * F;
+    k9radMitt(T, d.sorted, 2, padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: ' + d.med + ' ' + enh, padL, y);
+    tanke(y, [[['c) ' + d.ut + ' drar ' + d.upp + ' medelvärdet.']], [['Medianen påverkas inte.']]]);
+    y += 4.0 * F;
+    k1svar(T, 'Svar: Medianen, ' + d.med + ' ' + enh, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- avhuggen axel (ma1a-8.4 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-avhuggen', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) I diagram A syns bara']], [['delen ovanför 11 800.']]], 0);
+    y = 240;
+    k8steg(T, 'a) 12 000-11 800=200', padL, y);
+    y += 2.4 * F;
+    k8steg(T, '12 600-11 800=800', padL, y);
+    y += 2.8 * F;
+    xx = T.fracH('800', '200', padL, y);
+    T.str('=4', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 4 gånger så hög', padL, y);
+    tanke(y, [[['b) Ökningen jämförs med']], [['antalet år 2024.']]]);
+    y += 4.0 * F;
+    k8steg(T, 'b) 12 600-12 000=600', padL, y);
+    y += 2.8 * F;
+    xx = T.fracH('600', '12 000', padL, y);
+    T.str('=0,05=5 %', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 5 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- granska en undersökning (ma1a-8.5 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-felkallor', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Vilka ska undersökningen']], [['säga något om?']]], 0);
+    y = 240;
+    k1svar(T, 'Svar: Kommunens invånare', padL, y);
+    tanke(y, [[['b) Vilka tillfrågas, och']], [['hur är frågan ställd?']]]);
+    y += 4.0 * F;
+    k8steg(T, '1. Urvalsfel: de vid gymmet', padL, y);
+    y += 2.2 * F;
+    k8steg(T, 'tränar oftare än andra.', padL, y);
+    y += 2.8 * F;
+    k8steg(T, '2. Ledande fråga: Du tränar väl', padL, y);
+    y += 2.2 * F;
+    k8steg(T, 'styr svaret mot ja.', padL, y);
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Urvalsfel och en ledande fråga', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- andel, felmarginal och intervall (ma1a-8.5 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-felmarg', function (cfg, F) {
+    var d = variant(FELMARG, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Antalet delat med']], [['hela stickprovet.']]], 0);
+    y = 240;
+    xx = T.str('a) ', padL, y);
+    xx = T.fracH(d.k, d.n, xx, y);
+    T.str('=' + d.a + '=' + d.p + ' %', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: ' + d.p + ' %', padL, y);
+    tanke(y, [[['b) Formeln behöver andelen p']], [['i procent och antalet n.']]]);
+    y += 4.6 * F;
+    xx = T.str('b) f=1,96·', padL, y);
+    k9rotFrac(T, 'p(100-p)', 'n', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8steg(T, 'p=' + d.p + ' och n=' + d.n, padL, y);
+    y += 3.4 * F;
+    xx = T.str('f=1,96·', padL, y);
+    k9rotFrac(T, d.p + '(100-' + d.p + ')', d.n, xx, y);
+    T.stepEnd();
+    tanke(y, [[['Räkna ut det som står under']], [['rottecknet först.']]], 1.3);
+    y += 4.4 * F;
+    xx = T.str('f=1,96·', padL, y);
+    xx = T.rot(d.inner, xx, y);
+    T.str('=' + d.f, xx, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    k8steg(T, '≈' + d.fr, padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: ' + d.fr + ' procentenheter', padL, y);
+    tanke(y, [[['c) Resultatet plus och minus']], [['felmarginalen.']]]);
+    y += 4.0 * F;
+    k8steg(T, 'c) ' + d.p + '-' + d.fr + '=' + d.lo, padL, y);
+    y += 2.4 * F;
+    k8steg(T, d.p + '+' + d.fr + '=' + d.hi, padL, y);
+    y += 2.6 * F;
+    k1svar(T, 'Svar: Mellan ' + d.lo + ' % och ' + d.hi + ' %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- signifikans (ma1a-8.5 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-signifikans', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Hur stor är ökningen?']], [['Jämför med felmarginalen.']]], 0);
+    y = 240;
+    k8steg(T, 'a) 36-32=4 procentenheter', padL, y);
+    y += 2.4 * F;
+    k8steg(T, '4 är större än 2,9', padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: Ja, större än felmarginalen', padL, y);
+    tanke(y, [[['b) Samma jämförelse']], [['med 34 %.']]]);
+    y += 4.0 * F;
+    k8steg(T, 'b) 34-32=2 procentenheter', padL, y);
+    y += 2.4 * F;
+    k8steg(T, '2 är mindre än 2,9', padL, y);
+    tanke(y, [[['Då kan ökningen bero på']], [['slumpen i urvalet.']]]);
+    y += 4.0 * F;
+    k1svar(T, 'Svar: Nej, mindre än felmarginalen', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- glass och drunkning (ma1a-8.6 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-skensamband', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Punkterna ligger tätt längs']], [['en linje som lutar uppåt.']]], 0);
+    y = 240;
+    k1svar(T, 'Svar: Stark positiv korrelation', padL, y);
+    tanke(y, [[['b) Vad får både glassen och']], [['badandet att öka?']]]);
+    y += 4.0 * F;
+    k8steg(T, 'Varmt väder ger mer glass.', padL, y);
+    y += 2.4 * F;
+    k8steg(T, 'Varmt väder ger fler som badar,', padL, y);
+    y += 2.2 * F;
+    k8steg(T, 'och fler som badar ger fler olyckor.', padL, y);
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Nej, det är ett skensamband', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- trendlinje och orsak (ma1a-8.6 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-trendlinje', function (cfg, F) {
+    var d = variant(TREND, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Punkterna ligger tätt längs']], [['en linje som lutar ' + d.lut + '.']]], 0);
+    y = 240;
+    k1svar(T, 'Svar: Stark ' + d.sort + ' korrelation', padL, y);
+    tanke(y, [[['b) Sätt in x=' + d.xp + ' i']], [['trendlinjens formel.']]]);
+    y += 4.0 * F;
+    k8steg(T, 'b) ' + d.km, padL, y);
+    y += 2.4 * F;
+    k8steg(T, d.ins, padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: Cirka ' + d.yp + ' ' + d.yE, padL, y);
+    tanke(y, [[['c) Kan det ena påverka']], [['det andra?']]]);
+    y += 4.0 * F;
+    k8steg(T, 'c) ' + d.o1, padL, y);
+    y += 2.2 * F;
+    k8steg(T, d.o2, padL, y);
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Ja, det är troligt', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- brandmännen (ma1a-8.6 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-brandman', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Fler brandmän hör ihop']], [['med större skador.']]], 0);
+    y = 240;
+    k1svar(T, 'Svar: Positiv korrelation', padL, y);
+    tanke(y, [[['b) Vad avgör både antalet']], [['brandmän och skadorna?']]]);
+    y += 4.0 * F;
+    k8steg(T, 'En stor brand ger stora skador.', padL, y);
+    y += 2.4 * F;
+    k8steg(T, 'Till en stor brand skickas', padL, y);
+    y += 2.2 * F;
+    k8steg(T, 'många brandmän.', padL, y);
+    y += 2.8 * F;
+    k1svar(T, 'Svar: Nej, brandens storlek styr båda', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 14b ===== */
 })();

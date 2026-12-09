@@ -29025,6 +29025,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-8.4': [
+  {
+    question: 'Vad är medelvärdet av 2, 5, 6 och 7?',
+    choices: [
+      '5,5',
+      '5',
+      '20',
+      '6',
+    ],
+    correct: 1,
+    why: [
+      'Det är medianen, medelvärdet av de två mittersta.',
+      '$\\dfrac{2 + 5 + 6 + 7}{4} = \\dfrac{20}{4} = 5$',
+      'Det är summan. Dela med antalet, 4.',
+      'Det är ett av värdena, inte medelvärdet.',
+    ],
+  },
+  {
+    question: 'Vad är medianen av 8, 3, 10, 4, 6 och 9?',
+    choices: [
+      '6',
+      '10',
+      '7,5',
+      '7',
+    ],
+    correct: 3,
+    why: [
+      '6 är det tredje värdet. Med sex värden tar man medelvärdet av de två mittersta.',
+      'Det är det största värdet.',
+      'Det är medelvärdet av alla värden, inte medianen.',
+      'I storleksordning 3, 4, 6, 8, 9, 10. De två mittersta är 6 och 8, och $\\dfrac{6 + 8}{2} = 7$.',
+    ],
+  },
+  {
+    question: 'En lista med löner har ett enda mycket högt värde. Vilket lägesmått påverkas mest?',
+    choices: [
+      'Medelvärdet',
+      'Medianen',
+      'Typvärdet',
+      'Inget av dem',
+    ],
+    correct: 0,
+    why: [
+      'Alla värden räknas in i medelvärdet, så ett högt värde drar upp det.',
+      'Medianen är det mittersta värdet och ändras inte av hur stort det största är.',
+      'Typvärdet är det vanligaste värdet.',
+      'Medelvärdet påverkas.',
+    ],
+  },
+  {
+    question: 'I ett stapeldiagram börjar y-axeln på 90 i stället för 0. Vad händer?',
+    choices: [
+      'Inget, diagrammet blir bara tydligare',
+      'Staplarna visar fel värden',
+      'Små skillnader ser större ut än de är',
+      'Alla staplar blir lika höga',
+    ],
+    correct: 2,
+    why: [
+      'Bilden blir skev, även om talen stämmer.',
+      'Värdena kan stämma, men höjderna jämförs fel.',
+      'Bara delen över 90 syns, så skillnaden mellan staplarna ser stor ut.',
+      'Skillnaderna ser tvärtom större ut.',
+    ],
+  },
+],
+'ma1a-8.5': [
+  {
+    question: 'Ett företag frågar 300 av sina 5 000 kunder. Vad är de 300 kunderna?',
+    choices: [
+      'Populationen',
+      'Ett stickprov',
+      'Bortfallet',
+      'En totalundersökning',
+    ],
+    correct: 1,
+    why: [
+      'Populationen är alla 5 000 kunder.',
+      'De 300 som tillfrågas är ett stickprov ur populationen.',
+      'Bortfallet är de som inte svarar.',
+      'I en totalundersökning frågas alla 5 000.',
+    ],
+  },
+  {
+    question: 'Vilken fråga är ledande?',
+    choices: [
+      'Hur ofta tränar du?',
+      'Vad tycker du om maten?',
+      'Visst är personalen trevlig?',
+      'Hur gammal är du?',
+    ],
+    correct: 2,
+    why: [
+      'Frågan styr inte svaret.',
+      'Frågan styr inte svaret.',
+      '”Visst är …” styr svaret mot ja.',
+      'Frågan styr inte svaret.',
+    ],
+  },
+  {
+    question: 'Resultatet är 60 % och felmarginalen 4 procentenheter. Vilket är konfidensintervallet?',
+    choices: [
+      '56 % till 64 %',
+      '58 % till 62 %',
+      '57,6 % till 62,4 %',
+      '60 % till 64 %',
+    ],
+    correct: 0,
+    why: [
+      '$60 - 4 = 56$ och $60 + 4 = 64$',
+      'Dra bort och lägg till hela felmarginalen, 4.',
+      'Felmarginalen är procentenheter, inte procent av 60.',
+      'Intervallet går åt båda hållen.',
+    ],
+  },
+  {
+    question: 'Felmarginalen är 3 procentenheter. Andelen ökar från 30 % till 35 %. Vad gäller?',
+    choices: [
+      'Ökningen kan bero på slumpen',
+      'Andelen har minskat',
+      'Det går inte att säga något',
+      'Ökningen är statistiskt säkerställd',
+    ],
+    correct: 3,
+    why: [
+      'Ökningen 5 procentenheter är större än felmarginalen.',
+      'Andelen har ökat.',
+      'Jämför ökningen med felmarginalen.',
+      '5 procentenheter är mer än felmarginalen, 3.',
+    ],
+  },
+],
+'ma1a-8.6': [
+  {
+    question: 'Punkterna i ett spridningsdiagram ligger tätt längs en linje som lutar uppåt. Vilken korrelation är det?',
+    choices: [
+      'Svag negativ',
+      'Stark positiv',
+      'Ingen korrelation',
+      'Stark negativ',
+    ],
+    correct: 1,
+    why: [
+      'Linjen lutar uppåt och punkterna ligger tätt.',
+      'Uppåt betyder positiv, tätt betyder stark.',
+      'Punkterna följer en linje, så det finns en korrelation.',
+      'En linje som lutar nedåt ger negativ korrelation.',
+    ],
+  },
+  {
+    question: 'Vad betyder att två saker har kausalitet?',
+    choices: [
+      'De följs åt',
+      'De har samma värde',
+      'Den ena orsakar den andra',
+      'De har ingen korrelation',
+    ],
+    correct: 2,
+    why: [
+      'Att följas åt är korrelation, inte nödvändigtvis orsak.',
+      'Kausalitet handlar om orsak.',
+      'Kausalitet är ett orsakssamband.',
+      'Kausalitet ger normalt också korrelation.',
+    ],
+  },
+  {
+    question: 'Glassförsäljning och solbränna följs åt. Vad är troligast?',
+    choices: [
+      'Ett skensamband, båda beror på solen',
+      'Glass ger solbränna',
+      'Solbränna gör att man äter glass',
+      'Det finns ingen korrelation',
+    ],
+    correct: 0,
+    why: [
+      'Soligt väder ger både glassköp och solbränna.',
+      'Glass påverkar inte huden.',
+      'Det är vädret som styr båda.',
+      'De följs åt, så det finns en korrelation.',
+    ],
+  },
+  {
+    question: 'Trendlinjen är $y = 3x + 5$. Vad uppskattas $y$ till när $x = 4$?',
+    choices: [
+      '12',
+      '32',
+      '27',
+      '17',
+    ],
+    correct: 3,
+    why: [
+      'Du har lagt ihop 3, 4 och 5.',
+      'Du har räknat $3 \\cdot (4 + 5) + 5$. Bara $x$ ska multipliceras med 3.',
+      'Du har räknat $3 \\cdot (4 + 5)$.',
+      '$3 \\cdot 4 + 5 = 17$',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

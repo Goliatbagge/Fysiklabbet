@@ -280293,6 +280293,1481 @@ $$ 1 - 0{,}2 = 0{,}8 $$
 **Svar:** 0,8`,
         },
     ],
+    'ma1a-8.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna medelvärdet av talen 4, 6, 8, 10 och 7.`,
+            answer: { value: 7, unit: '' },
+            solution: `$$ \\dfrac{4 + 6 + 8 + 10 + 7}{5} = \\dfrac{35}{5} = 7 $$
+
+**Svar:** 7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm medianen av talen 3, 9, 5, 7 och 1.`,
+            answer: { value: 5, unit: '' },
+            solution: `I storleksordning:
+
+$$ 1,\\ 3,\\ \\underline{5},\\ 7,\\ 9 $$
+
+**Svar:** 5`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En butik sålde skor i storlekarna 38, 40, 39, 40, 42, 40 och 38 under en förmiddag. Vilken storlek är typvärdet?`,
+            answer: { value: 40, unit: '' },
+            solution: `Storlek 40 såldes tre gånger, oftare än någon annan storlek.
+
+**Svar:** Storlek 40`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Diagrammet visar hur många glassar en kiosk sålde varje dag. Hur många fler glassar såldes på torsdagen än på tisdagen?
+
+<svg viewBox="-24 -20.4 261 183.2" width="381" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Stapeldiagram över sålda glassar per dag: måndag 40, tisdag 25, onsdag 35, torsdag 60 och fredag 55.">
+<line x1="0" y1="120" x2="234" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="100" x2="234" y2="100" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="80" x2="234" y2="80" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="60" x2="234" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="40" x2="234" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="20" x2="234" y2="20" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="0" x2="234" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<rect x="14" y="60" width="30" height="80" fill="#2b5ca8"/>
+<text x="29" y="157" font-size="13" text-anchor="middle" fill="#1d2733">Mån</text>
+<rect x="58" y="90" width="30" height="50" fill="#2b5ca8"/>
+<text x="73" y="157" font-size="13" text-anchor="middle" fill="#1d2733">Tis</text>
+<rect x="102" y="70" width="30" height="70" fill="#2b5ca8"/>
+<text x="117" y="157" font-size="13" text-anchor="middle" fill="#1d2733">Ons</text>
+<rect x="146" y="20" width="30" height="120" fill="#2b5ca8"/>
+<text x="161" y="157" font-size="13" text-anchor="middle" fill="#1d2733">Tor</text>
+<rect x="190" y="30" width="30" height="110" fill="#2b5ca8"/>
+<text x="205" y="157" font-size="13" text-anchor="middle" fill="#1d2733">Fre</text>
+<line x1="0" y1="140" x2="234" y2="140" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="0" y1="140" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
+<text x="-7" y="144.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
+<text x="-7" y="124.5" font-size="13" text-anchor="end" fill="#1d2733">10</text>
+<text x="-7" y="104.5" font-size="13" text-anchor="end" fill="#1d2733">20</text>
+<text x="-7" y="84.5" font-size="13" text-anchor="end" fill="#1d2733">30</text>
+<text x="-7" y="64.5" font-size="13" text-anchor="end" fill="#1d2733">40</text>
+<text x="-7" y="44.5" font-size="13" text-anchor="end" fill="#1d2733">50</text>
+<text x="-7" y="24.5" font-size="13" text-anchor="end" fill="#1d2733">60</text>
+<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">70</text>
+<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Sålda glassar</text>
+</svg>`,
+            answer: { value: 35, unit: 'st' },
+            solution: `Torsdagen 60 och tisdagen 25:
+
+$$ 60 - 25 = 35 $$
+
+**Svar:** 35 glassar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en klass med 25 elever åker 10 elever buss till skolan. Hur stor är den relativa frekvensen för buss? Svara i procent.`,
+            answer: { value: 40, unit: '%' },
+            solution: `$$ \\dfrac{10}{25} = 0{,}4 = 40\\ \\% $$
+
+**Svar:** 40 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket diagram passar bäst för att visa hur stora delar av en budget som går till hyra, mat och resor?`,
+            choices: [
+                `Linjediagram`,
+                `Cirkeldiagram`,
+                `Ett diagram med tiden längs *x*-axeln`,
+                `Inget diagram kan visa det`,
+            ],
+            correct: 1,
+            solution: `Hyra, mat och resor är delar av en helhet, hela budgeten. Det visar ett cirkeldiagram bäst.
+
+**Svar:** Cirkeldiagram`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket lägesmått kan användas för att beskriva vilken bilfärg som är vanligast på en parkering?`,
+            choices: [
+                `Medelvärde`,
+                `Median`,
+                `Typvärde`,
+                `Inget av dem`,
+            ],
+            correct: 2,
+            solution: `Färger är inga tal, så de går inte att lägga ihop eller sortera i storleksordning. Den färg som förekommer flest gånger är typvärdet.
+
+**Svar:** Typvärde`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Sara mätte restiden till skolan sex dagar. Den var 25, 21, 28, 23, 30, 24 minuter. Bestäm medianen.`,
+            answer: { value: 24.5, unit: 'minuter' },
+            solution: `Sortera värdena i storleksordning:
+
+$$ 21, 23, 24, 25, 28, 30 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{24 + 25}{2} = 24{,}5 $$
+
+**Svar:** 24,5 minuter`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Antalet barn som åt frukost på fritids sex morgnar var 18, 22, 20, 25, 19, 24 barn. Bestäm medianen.`,
+                    answer: { value: 21, unit: 'barn' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 18, 19, 20, 22, 24, 25 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{20 + 22}{2} = 21 $$
+
+**Svar:** 21 barn`,
+                },
+                bygg: {
+                    question: `Ett kakellag satte upp kakel sex dagar. Antalet kvadratmeter per dag var 14, 11, 16, 12, 15, 13 m². Bestäm medianen.`,
+                    answer: { value: 13.5, unit: 'm²' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 11, 12, 13, 14, 15, 16 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{13 + 14}{2} = 13{,}5 $$
+
+**Svar:** 13,5 $\\mathrm{m}^2$`,
+                },
+                el: {
+                    question: `Tiden för att byta sex elcentraler var 210, 180, 240, 195, 225, 200 minuter. Bestäm medianen.`,
+                    answer: { value: 205, unit: 'minuter' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 180, 195, 200, 210, 225, 240 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{200 + 210}{2} = 205 $$
+
+**Svar:** 205 minuter`,
+                },
+                fordon: {
+                    question: `Tiden för oljebyte på sex bilar var 28, 32, 25, 30, 35, 27 minuter. Bestäm medianen.`,
+                    answer: { value: 29, unit: 'minuter' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 25, 27, 28, 30, 32, 35 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{28 + 30}{2} = 29 $$
+
+**Svar:** 29 minuter`,
+                },
+                frisor: {
+                    question: `Tiden för sex slingningar var 95, 80, 110, 90, 105, 85 minuter. Bestäm medianen.`,
+                    answer: { value: 92.5, unit: 'minuter' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 80, 85, 90, 95, 105, 110 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{90 + 95}{2} = 92{,}5 $$
+
+**Svar:** 92,5 minuter`,
+                },
+                handel: {
+                    question: `Antalet kunder i kassan under sex timmar en lördag var 64, 82, 75, 90, 58, 71 kunder. Bestäm medianen.`,
+                    answer: { value: 73, unit: 'kunder' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 58, 64, 71, 75, 82, 90 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{71 + 75}{2} = 73 $$
+
+**Svar:** 73 kunder`,
+                },
+                hotell: {
+                    question: `Antalet utcheckningar sex morgnar var 40, 52, 46, 38, 55, 44 utcheckningar. Bestäm medianen.`,
+                    answer: { value: 45, unit: 'utcheckningar' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 38, 40, 44, 46, 52, 55 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{44 + 46}{2} = 45 $$
+
+**Svar:** 45 utcheckningar`,
+                },
+                industri: {
+                    question: `Ställtiden vid sex omställningar av en maskin var 35, 42, 38, 50, 33, 45 minuter. Bestäm medianen.`,
+                    answer: { value: 40, unit: 'minuter' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 33, 35, 38, 42, 45, 50 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{38 + 42}{2} = 40 $$
+
+**Svar:** 40 minuter`,
+                },
+                natur: {
+                    question: `Sex hönor i ett hönshus värpte under en månad 24, 27, 22, 26, 25, 28 ägg. Bestäm medianen.`,
+                    answer: { value: 25.5, unit: 'ägg' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 22, 24, 25, 26, 27, 28 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{25 + 26}{2} = 25{,}5 $$
+
+**Svar:** 25,5 ägg`,
+                },
+                restaurang: {
+                    question: `Ett kafé sålde sex dagar i rad 48, 55, 62, 50, 57, 45 kanelbullar. Bestäm medianen.`,
+                    answer: { value: 52.5, unit: 'kanelbullar' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 45, 48, 50, 55, 57, 62 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{50 + 55}{2} = 52{,}5 $$
+
+**Svar:** 52,5 kanelbullar`,
+                },
+                vvs: {
+                    question: `Tiden för att byta sex toalettstolar var 75, 90, 80, 100, 85, 70 minuter. Bestäm medianen.`,
+                    answer: { value: 82.5, unit: 'minuter' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 70, 75, 80, 85, 90, 100 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{80 + 85}{2} = 82{,}5 $$
+
+**Svar:** 82,5 minuter`,
+                },
+                vard: {
+                    question: `Tiden för sex morgonbesök var 35, 42, 30, 38, 45, 33 minuter. Bestäm medianen.`,
+                    answer: { value: 36.5, unit: 'minuter' },
+                    solution: `Sortera värdena i storleksordning:
+
+$$ 30, 33, 35, 38, 42, 45 $$
+
+Antalet värden är jämnt, 6, så medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{35 + 38}{2} = 36{,}5 $$
+
+**Svar:** 36,5 minuter`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I en undersökning svarade 25 familjer på hur många barn de har. 3 familjer hade inga barn, 8 hade ett barn, 10 hade två barn och 4 hade tre barn. Beräkna medelvärdet.`,
+            answer: { value: 1.6, unit: 'barn' },
+            solution: `Antalet barn i alla familjer tillsammans:
+
+$$ 0 \\cdot 3 + 1 \\cdot 8 + 2 \\cdot 10 + 3 \\cdot 4 = 40 $$
+
+Dela med antalet familjer:
+
+$$ \\dfrac{40}{25} = 1{,}6 $$
+
+**Svar:** 1,6 barn`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `På ett litet företag tjänar fyra anställda 28 000, 30 000, 29 000 och 31 000 kr i månaden. Chefen tjänar 82 000 kr. Hur mycket större är medelvärdet än medianen av de fem lönerna?`,
+            answer: { value: 10000, unit: 'kr' },
+            solution: `Medelvärdet:
+
+$$ \\dfrac{28\\,000 + 30\\,000 + 29\\,000 + 31\\,000 + 82\\,000}{5} = \\dfrac{200\\,000}{5} = 40\\,000 $$
+
+I storleksordning är den mittersta lönen 30 000 kr, alltså medianen. Skillnaden:
+
+$$ 40\\,000 - 30\\,000 = 10\\,000 $$
+
+**Svar:** 10 000 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Diagrammet visar en butiks försäljning två år. Med hur många procent ökade försäljningen egentligen?
+
+<svg viewBox="-26.8 -20.4 174.2 183.2" width="255" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Stapeldiagram över en butiks försäljning, 2,0 miljoner kronor år 2024 och 2,1 miljoner kronor år 2025. Y-axeln börjar på 1,9 miljoner, så stapeln för 2025 ser dubbelt så hög ut.">
+<line x1="0" y1="93.3" x2="144" y2="93.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="46.7" x2="144" y2="46.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="0" x2="144" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24" y="93.3" width="36" height="46.7" fill="#2b5ca8"/>
+<text x="42" y="157" font-size="13" text-anchor="middle" fill="#1d2733">2024</text>
+<rect x="84" y="46.7" width="36" height="93.3" fill="#2b5ca8"/>
+<text x="102" y="157" font-size="13" text-anchor="middle" fill="#1d2733">2025</text>
+<line x1="0" y1="140" x2="144" y2="140" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="0" y1="140" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
+<text x="-7" y="144.5" font-size="13" text-anchor="end" fill="#1d2733">1,9</text>
+<text x="-7" y="97.8" font-size="13" text-anchor="end" fill="#1d2733">2</text>
+<text x="-7" y="51.2" font-size="13" text-anchor="end" fill="#1d2733">2,1</text>
+<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">2,2</text>
+<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Försäljning (miljoner kr)</text>
+</svg>`,
+            answer: { value: 5, unit: '%' },
+            solution: `Ökningen är $2{,}1 - 2{,}0 = 0{,}1$ miljoner kronor. Jämfört med 2024:
+
+$$ \\dfrac{0{,}1}{2{,}0} = 0{,}05 = 5\\ \\% $$
+
+Stapeln för 2025 ser dubbelt så hög ut eftersom axeln börjar på 1,9 miljoner.
+
+**Svar:** 5 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Stad A har 60 000 invånare och hade 120 trafikolyckor förra året. Stad B har 30 000 invånare och hade 90 trafikolyckor. Vilken stad hade flest olyckor i förhållande till antalet invånare?`,
+            choices: [
+                `Stad A, eftersom den hade flest olyckor`,
+                `Stad B, med 3 olyckor per 1 000 invånare mot 2 i stad A`,
+                `Lika många i båda`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 1,
+            solution: `Räkna olyckor per 1 000 invånare. Stad A: $\\dfrac{120}{60} = 2$. Stad B: $\\dfrac{90}{30} = 3$.
+
+**Svar:** Stad B, med 3 olyckor per 1 000 invånare mot 2 i stad A`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Medelvärdet av fyra prov är 15 poäng. Hur många poäng är det sammanlagt på de fyra proven?`,
+            answer: { value: 60, unit: 'poäng' },
+            solution: `Medelvärdet är summan delat med 4, så summan är medelvärdet gånger 4:
+
+$$ 15 \\cdot 4 = 60 $$
+
+**Svar:** 60 poäng`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I ett cirkeldiagram över hur eleverna tar sig till skolan har sektorn för buss vinkeln $72^\\circ$. Hur stor andel av eleverna åker buss? Svara i procent.`,
+            answer: { value: 20, unit: '%' },
+            solution: `Hela cirkeln är $360^\\circ$:
+
+$$ \\dfrac{72}{360} = 0{,}2 = 20\\ \\% $$
+
+**Svar:** 20 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Medelvärdet av fem tal är 12. Fyra av talen är 10, 14, 9 och 15. Vilket är det femte talet?`,
+            answer: { value: 12, unit: '' },
+            solution: `Summan av alla fem är $5 \\cdot 12 = 60$. De fyra kända talen är tillsammans
+
+$$ 10 + 14 + 9 + 15 = 48 $$
+
+Det femte är resten:
+
+$$ 60 - 48 = 12 $$
+
+**Svar:** 12`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett lag har gjort i medeltal 2 mål per match på 9 matcher. Efter den tionde matchen är medelvärdet 2,3 mål. Hur många mål gjorde laget i den tionde matchen?`,
+            answer: { value: 5, unit: 'mål' },
+            solution: `Före: $9 \\cdot 2 = 18$ mål. Efter: $10 \\cdot 2{,}3 = 23$ mål. Skillnaden är målen i den tionde matchen:
+
+$$ 23 - 18 = 5 $$
+
+**Svar:** 5 mål`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en kommun säljs de flesta lägenheter för mellan 1 och 2 miljoner kronor, men några få säljs för över 10 miljoner. Vilket lägesmått beskriver ett vanligt pris bäst?`,
+            choices: [
+                `Medelvärdet, eftersom alla priser räknas med`,
+                `Typvärdet, eftersom det är det högsta priset`,
+                `Medelvärdet, eftersom det alltid är störst`,
+                `Medianen, eftersom de få dyra lägenheterna inte påverkar den`,
+            ],
+            correct: 3,
+            solution: `De få mycket dyra lägenheterna drar upp medelvärdet. Medianen är det mittersta priset och påverkas inte av hur dyra de dyraste är.
+
+**Svar:** Medianen, eftersom de få dyra lägenheterna inte påverkar den`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En tidning vill visa att försäljningen av mjölk har fördubblats. Den ritar en bild av ett mjölkpaket och en bild som är dubbelt så bred och dubbelt så hög. Hur många gånger så stor yta har den stora bilden?`,
+            answer: { value: 4, unit: 'gånger' },
+            solution: `Både bredden och höjden blir dubbelt så stora:
+
+$$ 2 \\cdot 2 = 4 $$
+
+Bilden ser alltså ut som en fyrdubbling, fast försäljningen bara fördubblats.
+
+**Svar:** 4 gånger`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Tabellen visar antalet sjukdagar förra månaden för de 15 anställda på ett lager.
+
+| Sjukdagar | 0 | 1 | 2 | 5 |
+|---|---|---|---|---|
+| Antal anställda | 6 | 4 | 3 | 2 |
+
+Bestäm medianen.`,
+            answer: { value: 1, unit: 'dag' },
+            solution: `Med 15 värden i storleksordning är medianen det åttonde. De 6 första är 0 och de 4 nästa är 1, alltså värde 7 till 10:
+
+$$ \\text{det åttonde värdet} = 1 $$
+
+**Svar:** 1 sjukdag`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Diagrammet visar priset på samma vara i två butiker. Stapel B ser fyra gånger så hög ut som stapel A. Hur många procent dyrare är varan egentligen i butik B? Svara med en decimal.
+
+<svg viewBox="-31 -20.4 178 183.2" width="260" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Stapeldiagram över priset på en vara i två butiker. Butik A tar 96 kronor och butik B 102 kronor. Y-axeln börjar på 94 kronor, så stapel B ser fyra gånger så hög ut som stapel A.">
+<line x1="0" y1="112" x2="144" y2="112" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="84" x2="144" y2="84" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="56" x2="144" y2="56" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="28" x2="144" y2="28" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="0" x2="144" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24" y="112" width="36" height="28" fill="#2b5ca8"/>
+<text x="42" y="157" font-size="13" text-anchor="middle" fill="#1d2733">A</text>
+<rect x="84" y="28" width="36" height="112" fill="#2b5ca8"/>
+<text x="102" y="157" font-size="13" text-anchor="middle" fill="#1d2733">B</text>
+<line x1="0" y1="140" x2="144" y2="140" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="0" y1="140" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
+<text x="-7" y="144.5" font-size="13" text-anchor="end" fill="#1d2733">94</text>
+<text x="-7" y="116.5" font-size="13" text-anchor="end" fill="#1d2733">96</text>
+<text x="-7" y="88.5" font-size="13" text-anchor="end" fill="#1d2733">98</text>
+<text x="-7" y="60.5" font-size="13" text-anchor="end" fill="#1d2733">100</text>
+<text x="-7" y="32.5" font-size="13" text-anchor="end" fill="#1d2733">102</text>
+<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">104</text>
+<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Pris (kr)</text>
+</svg>`,
+            answer: { value: 6.3, unit: '%', tol: 0.1 },
+            solution: `Skillnaden är $102 - 96 = 6$ kr. Jämfört med priset i butik A:
+
+$$ \\dfrac{6}{96} = 0{,}0625 \\approx 6{,}3\\ \\% $$
+
+**Svar:** Cirka 6,3 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Medelvärdet av fem anställdas löner är 31 000 kr. En ny anställd med 25 000 kr i lön börjar. Vad blir det nya medelvärdet?`,
+            answer: { value: 30000, unit: 'kr' },
+            solution: `Summan av de fem lönerna är $5 \\cdot 31\\,000 = 155\\,000$. Med den nya:
+
+$$ \\dfrac{155\\,000 + 25\\,000}{6} = \\dfrac{180\\,000}{6} = 30\\,000 $$
+
+**Svar:** 30 000 kr`,
+        },
+    ],
+    'ma1a-8.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad kallas hela den grupp som en undersökning handlar om?`,
+            choices: [
+                `Stickprov`,
+                `Population`,
+                `Urval`,
+                `Bortfall`,
+            ],
+            correct: 1,
+            solution: `Hela gruppen kallas population. Stickprovet är den del som faktiskt undersöks.
+
+**Svar:** Population`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En enkät skickades till 500 personer och 410 svarade. Hur stort var bortfallet i procent?`,
+            answer: { value: 18, unit: '%' },
+            solution: `Bortfallet är $500 - 410 = 90$ personer:
+
+$$ \\dfrac{90}{500} = 0{,}18 = 18\\ \\% $$
+
+**Svar:** 18 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken fråga är **inte** ledande?`,
+            choices: [
+                `Visst är det bra med fler parkeringar?`,
+                `Håller du med om att bussarna går för sällan?`,
+                `Vad tycker du om bussarnas turtäthet?`,
+                `Är inte priset alldeles för högt?`,
+            ],
+            correct: 2,
+            solution: `En ledande fråga styr svaret åt ett håll. Frågan ”Vad tycker du om bussarnas turtäthet?” låter den som svarar tycka vad som helst.
+
+**Svar:** Vad tycker du om bussarnas turtäthet?`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Av 200 tillfrågade svarade 130 ja. Hur stor andel svarade ja? Svara i procent.`,
+            answer: { value: 65, unit: '%' },
+            solution: `$$ \\dfrac{130}{200} = 0{,}65 = 65\\ \\% $$
+
+**Svar:** 65 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En undersökning gav resultatet 40 % med felmarginalen 3 procentenheter. Vilken är den övre gränsen för konfidensintervallet?`,
+            answer: { value: 43, unit: '%' },
+            solution: `$$ 40 + 3 = 43 $$
+
+**Svar:** 43 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Varför gör man ofta en stickprovsundersökning i stället för en totalundersökning?`,
+            choices: [
+                `Den ger alltid ett exakt resultat`,
+                `Den har ingen felmarginal`,
+                `Den kräver fler svar`,
+                `Den går snabbare och kostar mindre`,
+            ],
+            correct: 3,
+            solution: `Att undersöka alla tar lång tid och kostar mycket. Ett väl valt stickprov ger en bra bild till en lägre kostnad.
+
+**Svar:** Den går snabbare och kostar mindre`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur blir felmarginalen om man frågar fler personer?`,
+            choices: [
+                `Större`,
+                `Mindre`,
+                `Lika stor`,
+                `Den försvinner helt`,
+            ],
+            correct: 1,
+            solution: `I formeln står $n$ i nämnaren under rottecknet. Större $n$ ger mindre felmarginal.
+
+**Svar:** Mindre`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I en annan kommun svarade 225 av 625 slumpvis utvalda invånare att de cyklar till jobbet. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+            answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
+            solution: `Andelen i procent:
+
+$$ p = \\dfrac{225}{625} = 0{,}36 = 36\\ \\% $$
+
+Insättning med $n = 625$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{36(100 - 36)}{625}} = 1{,}96 \\cdot \\sqrt{3{,}6864} = 3{,}7632 \\approx 3{,}8 $$
+
+**Svar:** 3,8 procentenheter`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `I en elevenkät svarade 160 av 400 elever på fritids att de vill ha fler utflykter. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 4.8, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{160}{400} = 0{,}4 = 40\\ \\% $$
+
+Insättning med $n = 400$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{40(100 - 40)}{400}} = 1{,}96 \\cdot \\sqrt{6} = 4{,}801\\ldots \\approx 4{,}8 $$
+
+**Svar:** 4,8 procentenheter`,
+                },
+                bygg: {
+                    question: `Ett byggföretag frågade 400 kunder efter avslutat jobb. 340 kunde tänka sig att anlita företaget igen. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 3.5, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{340}{400} = 0{,}85 = 85\\ \\% $$
+
+Insättning med $n = 400$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{85(100 - 85)}{400}} = 1{,}96 \\cdot \\sqrt{3{,}1875} = 3{,}4993\\ldots \\approx 3{,}5 $$
+
+**Svar:** 3,5 procentenheter`,
+                },
+                el: {
+                    question: `Ett elnätsbolag frågade 625 kunder. 250 kunde tänka sig att ladda elbilen på natten när elen är billigare. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{250}{625} = 0{,}4 = 40\\ \\% $$
+
+Insättning med $n = 625$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{40(100 - 40)}{625}} = 1{,}96 \\cdot \\sqrt{3{,}84} = 3{,}8408\\ldots \\approx 3{,}8 $$
+
+**Svar:** 3,8 procentenheter`,
+                },
+                fordon: {
+                    question: `En däckfirma frågade 625 kunder. 250 ville att firman skulle förvara deras däck. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{250}{625} = 0{,}4 = 40\\ \\% $$
+
+Insättning med $n = 625$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{40(100 - 40)}{625}} = 1{,}96 \\cdot \\sqrt{3{,}84} = 3{,}8408\\ldots \\approx 3{,}8 $$
+
+**Svar:** 3,8 procentenheter`,
+                },
+                frisor: {
+                    question: `En salongskedja frågade 400 kunder. 120 ville kunna boka tid via en app. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 4.5, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{120}{400} = 0{,}3 = 30\\ \\% $$
+
+Insättning med $n = 400$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{30(100 - 30)}{400}} = 1{,}96 \\cdot \\sqrt{5{,}25} = 4{,}4909\\ldots \\approx 4{,}5 $$
+
+**Svar:** 4,5 procentenheter`,
+                },
+                handel: {
+                    question: `En butikskedja frågade 400 kunder. 120 ville kunna betala med mobilen i självkassan. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 4.5, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{120}{400} = 0{,}3 = 30\\ \\% $$
+
+Insättning med $n = 400$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{30(100 - 30)}{400}} = 1{,}96 \\cdot \\sqrt{5{,}25} = 4{,}4909\\ldots \\approx 4{,}5 $$
+
+**Svar:** 4,5 procentenheter`,
+                },
+                hotell: {
+                    question: `En hotellkedja frågade 625 gäster. 375 ville kunna checka in med mobilen. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{375}{625} = 0{,}6 = 60\\ \\% $$
+
+Insättning med $n = 625$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{60(100 - 60)}{625}} = 1{,}96 \\cdot \\sqrt{3{,}84} = 3{,}8408\\ldots \\approx 3{,}8 $$
+
+**Svar:** 3,8 procentenheter`,
+                },
+                industri: {
+                    question: `I ett stickprov på 625 svetsfogar var 25 underkända. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 1.5, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{25}{625} = 0{,}04 = 4\\ \\% $$
+
+Insättning med $n = 625$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{4(100 - 4)}{625}} = 1{,}96 \\cdot \\sqrt{0{,}6144} = 1{,}5363\\ldots \\approx 1{,}5 $$
+
+**Svar:** 1,5 procentenheter`,
+                },
+                natur: {
+                    question: `I ett stickprov på 625 plantor i en plantskola hade 50 skador av frost. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 2.1, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{50}{625} = 0{,}08 = 8\\ \\% $$
+
+Insättning med $n = 625$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{8(100 - 8)}{625}} = 1{,}96 \\cdot \\sqrt{1{,}1776} = 2{,}1269\\ldots \\approx 2{,}1 $$
+
+**Svar:** 2,1 procentenheter`,
+                },
+                restaurang: {
+                    question: `En restaurangkedja frågade 400 gäster. 100 ville ha fler vegetariska rätter. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 4.2, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{100}{400} = 0{,}25 = 25\\ \\% $$
+
+Insättning med $n = 400$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{25(100 - 25)}{400}} = 1{,}96 \\cdot \\sqrt{4{,}6875} = 4{,}2435\\ldots \\approx 4{,}2 $$
+
+**Svar:** 4,2 procentenheter`,
+                },
+                vvs: {
+                    question: `I ett stickprov på 625 lägenheter hade 75 ett element som inte blev varmt. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 2.5, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{75}{625} = 0{,}12 = 12\\ \\% $$
+
+Insättning med $n = 625$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{12(100 - 12)}{625}} = 1{,}96 \\cdot \\sqrt{1{,}6896} = 2{,}5477\\ldots \\approx 2{,}5 $$
+
+**Svar:** 2,5 procentenheter`,
+                },
+                vard: {
+                    question: `I en enkät till 400 anhöriga på ett äldreboende var 300 nöjda med informationen de fick. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+                    answer: { value: 4.2, unit: 'procentenheter', tol: 0.1 },
+                    solution: `Andelen i procent:
+
+$$ p = \\dfrac{300}{400} = 0{,}75 = 75\\ \\% $$
+
+Insättning med $n = 400$:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{75(100 - 75)}{400}} = 1{,}96 \\cdot \\sqrt{4{,}6875} = 4{,}2435\\ldots \\approx 4{,}2 $$
+
+**Svar:** 4,2 procentenheter`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En undersökning visade att 52 % vill ha längre öppettider i en butik. Felmarginalen var 3,1 procentenheter. Kan man med 95 % säkerhet säga att mer än hälften av alla kunder vill ha längre öppettider?`,
+            choices: [
+                `Nej, intervallet 48,9 % till 55,1 % innehåller 50 %`,
+                `Ja, eftersom 52 % är mer än 50 %`,
+                `Ja, eftersom felmarginalen är liten`,
+                `Nej, eftersom 52 % är mindre än felmarginalen`,
+            ],
+            correct: 0,
+            solution: `Konfidensintervallet är $52 - 3{,}1 = 48{,}9$ till $52 + 3{,}1 = 55{,}1$ procent. Det innehåller värden under 50 %, så det går inte att säga säkert att det är mer än hälften.
+
+**Svar:** Nej, intervallet 48,9 % till 55,1 % innehåller 50 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En enkät skickades till 1 000 personer. 800 svarade, och av dem svarade 480 ja. Om alla som inte svarade hade svarat ja, hur stor andel av de 1 000 hade då svarat ja? Svara i procent.`,
+            answer: { value: 68, unit: '%' },
+            solution: `Bortfallet är $1\\,000 - 800 = 200$. Om alla de svarat ja blir det $480 + 200 = 680$ ja:
+
+$$ \\dfrac{680}{1\\,000} = 0{,}68 = 68\\ \\% $$
+
+**Svar:** 68 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Kommunen vill veta vad invånarna tycker om kollektivtrafiken och frågar resenärer på en buss. Vilken felkälla är störst?`,
+            choices: [
+                `Ledande fråga`,
+                `Mätfel`,
+                `Urvalsfel, eftersom de som åker buss oftare än andra blir tillfrågade`,
+                `Det finns ingen felkälla`,
+            ],
+            correct: 2,
+            solution: `Resenärerna på bussen åker buss oftare än kommunens invånare i allmänhet. Stickprovet liknar inte populationen.
+
+**Svar:** Urvalsfel, eftersom de som åker buss oftare än andra blir tillfrågade`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I ett stickprov på 100 personer svarade 50 % ja. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$.`,
+            answer: { value: 9.8, unit: 'procentenheter', tol: 0.1 },
+            solution: `$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{50(100 - 50)}{100}} = 1{,}96 \\cdot \\sqrt{25} = 1{,}96 \\cdot 5 = 9{,}8 $$
+
+**Svar:** 9,8 procentenheter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I en undersökning handlade 18 % av kunderna ekologiskt. Felmarginalen var 2,4 procentenheter. Månaden efter var andelen 21 %. Är ökningen statistiskt säkerställd?`,
+            choices: [
+                `Nej, en ökning kan aldrig vara säker`,
+                `Ja, ökningen 3 procentenheter är större än felmarginalen`,
+                `Nej, eftersom 21 % är mindre än hälften`,
+                `Det går inte att avgöra utan antalet kunder`,
+            ],
+            correct: 1,
+            solution: `Ökningen är $21 - 18 = 3$ procentenheter. Det är mer än felmarginalen, 2,4 procentenheter.
+
+**Svar:** Ja, ökningen 3 procentenheter är större än felmarginalen`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett stickprov på 50 detaljer ur en tillverkning hade 2 felaktiga. Uppskatta hur många felaktiga det finns bland alla 2 000 detaljer.`,
+            answer: { value: 80, unit: 'st' },
+            solution: `Andelen felaktiga i stickprovet:
+
+$$ \\dfrac{2}{50} = 0{,}04 $$
+
+Samma andel av alla:
+
+$$ 0{,}04 \\cdot 2\\,000 = 80 $$
+
+**Svar:** Cirka 80 detaljer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett företag vill halvera felmarginalen i sin kundundersökning. Ungefär hur många fler kunder måste de fråga?`,
+            choices: [
+                `Dubbelt så många`,
+                `Hälften så många`,
+                `Tre gånger så många`,
+                `Fyra gånger så många`,
+            ],
+            correct: 3,
+            solution: `Felmarginalen beror på $\\sqrt{n}$ i nämnaren. Fyra gånger så många ger $\\sqrt{4} = 2$ gånger så stor nämnare, alltså halva felmarginalen.
+
+**Svar:** Fyra gånger så många`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `I ett stickprov på 2 500 personer svarade 50 % ja. Beräkna felmarginalen. Svara med en decimal.`,
+            answer: { value: 2, unit: 'procentenheter', tol: 0.1 },
+            solution: `$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{50(100 - 50)}{2\\,500}} = 1{,}96 \\cdot \\sqrt{1} = 1{,}96 \\approx 2{,}0 $$
+
+**Svar:** 2,0 procentenheter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `När ungefär hälften svarar ja är felmarginalen ungefär $\\dfrac{98}{\\sqrt{n}}$ procentenheter. Hur många behöver tillfrågas för att felmarginalen ska bli 2 procentenheter?`,
+            answer: { value: 2401, unit: 'personer', tol: 10 },
+            solution: `Felmarginalen 2 ger
+
+$$ \\dfrac{98}{\\sqrt{n}} = 2 \\quad \\Longleftrightarrow \\quad \\sqrt{n} = \\dfrac{98}{2} = 49 $$
+
+$$ n = 49^2 = 2\\,401 $$
+
+**Svar:** Cirka 2 400 personer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En enkät skickades till 600 personer. 450 svarade, och 270 av dem svarade ja. Den andel av alla 600 som skulle ha svarat ja ligger någonstans mellan två värden, beroende på vad de som inte svarade tycker. Hur många procentenheter skiljer de två värdena?`,
+            answer: { value: 25, unit: 'procentenheter' },
+            solution: `Om ingen i bortfallet svarat ja:
+
+$$ \\dfrac{270}{600} = 0{,}45 = 45\\ \\% $$
+
+Bortfallet är $600 - 450 = 150$. Om alla de svarat ja:
+
+$$ \\dfrac{270 + 150}{600} = \\dfrac{420}{600} = 0{,}7 = 70\\ \\% $$
+
+$$ 70 - 45 = 25 $$
+
+**Svar:** 25 procentenheter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Två undersökningar med 600 personer gav 40 % och 44 %. Felmarginalen i den första beräknas med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Är ökningen statistiskt säkerställd?`,
+            choices: [
+                `Ja, ökningen 4 procentenheter är större än felmarginalen 3,9`,
+                `Nej, ökningen är mindre än felmarginalen`,
+                `Nej, 600 personer är för få`,
+                `Det går inte att räkna ut`,
+            ],
+            correct: 0,
+            solution: `Felmarginalen:
+
+$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{40(100 - 40)}{600}} = 1{,}96 \\cdot \\sqrt{4} = 3{,}92 \\approx 3{,}9 $$
+
+Ökningen är $44 - 40 = 4$ procentenheter, som är större än 3,9.
+
+**Svar:** Ja, ökningen 4 procentenheter är större än felmarginalen 3,9`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Felmarginalen är 3,0 procentenheter när 1 000 personer tillfrågas. Ungefär hur stor blir den om 4 000 personer tillfrågas?`,
+            answer: { value: 1.5, unit: 'procentenheter' },
+            solution: `Fyra gånger så många ger halva felmarginalen, eftersom $\\sqrt{4} = 2$:
+
+$$ \\dfrac{3{,}0}{2} = 1{,}5 $$
+
+**Svar:** Cirka 1,5 procentenheter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En tidning skriver: ”Andelen som läser böcker varje vecka ökade från 24 % till 26 %.” Felmarginalen var 3 procentenheter. Vad är rätt slutsats?`,
+            choices: [
+                `Andelen har säkert ökat`,
+                `Andelen har säkert minskat`,
+                `Ökningen kan bero på slumpen i urvalet`,
+                `Felmarginalen är fel`,
+            ],
+            correct: 2,
+            solution: `Ökningen är $26 - 24 = 2$ procentenheter, mindre än felmarginalen. Den är inte statistiskt säkerställd.
+
+**Svar:** Ökningen kan bero på slumpen i urvalet`,
+        },
+    ],
+    'ma1a-8.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken sorts korrelation visar diagrammet?
+
+<svg viewBox="-24 -20.4 223 212.2" width="326" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram där punkterna ligger tätt längs en linje som lutar nedåt.">
+<line x1="0" y1="120" x2="180" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="90" x2="180" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="60" x2="180" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="30" x2="180" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="0" x2="180" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="36" y1="0" x2="36" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="72" y1="0" x2="72" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="108" y1="0" x2="108" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="144" y1="0" x2="144" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="180" y1="0" x2="180" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="18" cy="15" r="3.6" fill="#2b5ca8"/>
+<circle cx="36" cy="25.5" r="3.6" fill="#2b5ca8"/>
+<circle cx="54" cy="39" r="3.6" fill="#2b5ca8"/>
+<circle cx="72" cy="51" r="3.6" fill="#2b5ca8"/>
+<circle cx="90" cy="60" r="3.6" fill="#2b5ca8"/>
+<circle cx="108" cy="78" r="3.6" fill="#2b5ca8"/>
+<circle cx="126" cy="87" r="3.6" fill="#2b5ca8"/>
+<circle cx="144" cy="103.5" r="3.6" fill="#2b5ca8"/>
+<circle cx="162" cy="114" r="3.6" fill="#2b5ca8"/>
+<line x1="0" y1="150" x2="186" y2="150" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="196,150 186,145.5 186,154.5" fill="#1f2530"/>
+<line x1="0" y1="150" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
+<text x="0" y="167" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
+<text x="36" y="167" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
+<text x="72" y="167" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
+<text x="108" y="167" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
+<text x="144" y="167" font-size="13" text-anchor="middle" fill="#1d2733">8</text>
+<text x="180" y="167" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
+<text x="-7" y="154.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
+<text x="-7" y="124.5" font-size="13" text-anchor="end" fill="#1d2733">2</text>
+<text x="-7" y="94.5" font-size="13" text-anchor="end" fill="#1d2733">4</text>
+<text x="-7" y="64.5" font-size="13" text-anchor="end" fill="#1d2733">6</text>
+<text x="-7" y="34.5" font-size="13" text-anchor="end" fill="#1d2733">8</text>
+<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">10</text>
+<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">y</text>
+<text x="196" y="186" font-size="13" text-anchor="end" fill="#1d2733">x</text>
+</svg>`,
+            choices: [
+                `Stark positiv`,
+                `Stark negativ`,
+                `Svag positiv`,
+                `Ingen korrelation`,
+            ],
+            correct: 1,
+            solution: `Punkterna ligger tätt längs en linje som lutar nedåt.
+
+**Svar:** Stark negativ`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken sorts korrelation visar diagrammet?
+
+<svg viewBox="-24 -20.4 223 212.2" width="326" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram där punkterna är utspridda utan något mönster.">
+<line x1="0" y1="120" x2="180" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="90" x2="180" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="60" x2="180" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="30" x2="180" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="0" x2="180" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="36" y1="0" x2="36" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="72" y1="0" x2="72" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="108" y1="0" x2="108" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="144" y1="0" x2="144" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="180" y1="0" x2="180" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="18" cy="105" r="3.6" fill="#2b5ca8"/>
+<circle cx="36" cy="30" r="3.6" fill="#2b5ca8"/>
+<circle cx="54" cy="75" r="3.6" fill="#2b5ca8"/>
+<circle cx="72" cy="127.5" r="3.6" fill="#2b5ca8"/>
+<circle cx="90" cy="45" r="3.6" fill="#2b5ca8"/>
+<circle cx="108" cy="97.5" r="3.6" fill="#2b5ca8"/>
+<circle cx="126" cy="15" r="3.6" fill="#2b5ca8"/>
+<circle cx="144" cy="120" r="3.6" fill="#2b5ca8"/>
+<circle cx="162" cy="60" r="3.6" fill="#2b5ca8"/>
+<circle cx="99" cy="78" r="3.6" fill="#2b5ca8"/>
+<circle cx="45" cy="117" r="3.6" fill="#2b5ca8"/>
+<circle cx="147.6" cy="22.5" r="3.6" fill="#2b5ca8"/>
+<line x1="0" y1="150" x2="186" y2="150" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="196,150 186,145.5 186,154.5" fill="#1f2530"/>
+<line x1="0" y1="150" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
+<text x="0" y="167" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
+<text x="36" y="167" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
+<text x="72" y="167" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
+<text x="108" y="167" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
+<text x="144" y="167" font-size="13" text-anchor="middle" fill="#1d2733">8</text>
+<text x="180" y="167" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
+<text x="-7" y="154.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
+<text x="-7" y="124.5" font-size="13" text-anchor="end" fill="#1d2733">2</text>
+<text x="-7" y="94.5" font-size="13" text-anchor="end" fill="#1d2733">4</text>
+<text x="-7" y="64.5" font-size="13" text-anchor="end" fill="#1d2733">6</text>
+<text x="-7" y="34.5" font-size="13" text-anchor="end" fill="#1d2733">8</text>
+<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">10</text>
+<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">y</text>
+<text x="196" y="186" font-size="13" text-anchor="end" fill="#1d2733">x</text>
+</svg>`,
+            choices: [
+                `Stark positiv`,
+                `Stark negativ`,
+                `Svag negativ`,
+                `Ingen korrelation`,
+            ],
+            correct: 3,
+            solution: `Punkterna ligger utspridda utan något mönster.
+
+**Svar:** Ingen korrelation`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ju längre fötter en person har, desto större skor använder hen. Vilken sorts korrelation är det?`,
+            choices: [
+                `Positiv korrelation`,
+                `Negativ korrelation`,
+                `Ingen korrelation`,
+                `Det går inte att säga`,
+            ],
+            correct: 0,
+            solution: `När fotlängden ökar, ökar också skostorleken.
+
+**Svar:** Positiv korrelation`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ju mer en person konditionstränar, desto lägre blir pulsen i vila. Vilken sorts korrelation är det?`,
+            choices: [
+                `Positiv korrelation`,
+                `Negativ korrelation`,
+                `Ingen korrelation`,
+                `Det går inte att säga`,
+            ],
+            correct: 1,
+            solution: `När träningen ökar, minskar vilopulsen.
+
+**Svar:** Negativ korrelation`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Trendlinjen $y = 2x + 10$ beskriver sambandet mellan antalet timmar en elev övat, $x$, och poängen på ett prov, $y$. Uppskatta poängen för en elev som övat 5 timmar.`,
+            answer: { value: 20, unit: 'poäng' },
+            solution: `$$ y = 2 \\cdot 5 + 10 = 20 $$
+
+**Svar:** Cirka 20 poäng`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder kausalitet?`,
+            choices: [
+                `Att två saker följs åt`,
+                `Att den ena saken orsakar den andra`,
+                `Att punkterna ligger utan mönster`,
+                `Att korrelationen är negativ`,
+            ],
+            correct: 1,
+            solution: `Kausalitet är ett orsakssamband. Det räcker inte att två saker följs åt.
+
+**Svar:** Att den ena saken orsakar den andra`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad kallas ett diagram där varje punkt är ett par av mätvärden?`,
+            choices: [
+                `Stapeldiagram`,
+                `Cirkeldiagram`,
+                `Spridningsdiagram`,
+                `Linjediagram`,
+            ],
+            correct: 2,
+            solution: `I ett spridningsdiagram har varje punkt ett *x*-värde och ett *y*-värde från samma mätning.
+
+**Svar:** Spridningsdiagram`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kiosk antecknade under sex dagar utetemperaturen och hur många glassar som såldes. Trendlinjen för mätvärdena har formeln $y = 8 \\cdot x - 75$, där $x$ är temperaturen i °C och $y$ är antalet sålda glassar. Uppskatta $y$ när $x = 22$.`,
+            answer: { value: 101, unit: 'glassar' },
+            solution: `Sätt in $x = 22$ i formeln:
+
+$$ y = 8 \\cdot 22 - 75 = 101 $$
+
+**Svar:** Cirka 101 glassar`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskollärare antecknade hur länge barn i olika åldrar orkade lyssna på högläsning. Trendlinjen för mätvärdena har formeln $y = 3 \\cdot x - 1$, där $x$ är barnets ålder i år och $y$ är hur många minuter barnet orkar lyssna. Uppskatta $y$ när $x = 4$.`,
+                    answer: { value: 11, unit: 'minuter' },
+                    solution: `Sätt in $x = 4$ i formeln:
+
+$$ y = 3 \\cdot 4 - 1 = 11 $$
+
+**Svar:** Cirka 11 minuter`,
+                },
+                bygg: {
+                    question: `Ett byggföretag antecknade vid sex gjutningar medeltemperaturen och hur många dygn det tog innan formen kunde rivas. Trendlinjen för mätvärdena har formeln $y = -0{,}4 \\cdot x + 9$, där $x$ är temperaturen i °C och $y$ är antalet dygn till formrivning. Uppskatta $y$ när $x = 15$.`,
+                    answer: { value: 3, unit: 'dygn' },
+                    solution: `Sätt in $x = 15$ i formeln:
+
+$$ y = -0{,}4 \\cdot 15 + 9 = 3 $$
+
+**Svar:** Cirka 3 dygn`,
+                },
+                el: {
+                    question: `En villaägare antecknade sex dygn utetemperaturen och hur mycket el värmepumpen använde. Trendlinjen för mätvärdena har formeln $y = -2 \\cdot x + 41$, där $x$ är temperaturen i °C och $y$ är elanvändningen i kWh. Uppskatta $y$ när $x = 3$.`,
+                    answer: { value: 35, unit: 'kWh' },
+                    solution: `Sätt in $x = 3$ i formeln:
+
+$$ y = -2 \\cdot 3 + 41 = 35 $$
+
+**Svar:** Cirka 35 kWh`,
+                },
+                fordon: {
+                    question: `En förare mätte bilens bränsleförbrukning vid sex olika farter på motorvägen. Trendlinjen för mätvärdena har formeln $y = 0{,}05 \\cdot x + 1{,}5$, där $x$ är farten i km/h och $y$ är förbrukningen i liter per 100 km. Uppskatta $y$ när $x = 95$.`,
+                    answer: { value: 6.25, unit: 'liter per 100 km' },
+                    solution: `Sätt in $x = 95$ i formeln:
+
+$$ y = 0{,}05 \\cdot 95 + 1{,}5 = 6{,}25 $$
+
+**Svar:** Cirka 6,25 liter per 100 km`,
+                },
+                frisor: {
+                    question: `En frisör antecknade hårets längd och hur lång tid en färgning tog för sex kunder. Trendlinjen för mätvärdena har formeln $y = 1{,}5 \\cdot x + 45$, där $x$ är hårets längd i cm och $y$ är tiden för färgningen i minuter. Uppskatta $y$ när $x = 26$.`,
+                    answer: { value: 84, unit: 'minuter' },
+                    solution: `Sätt in $x = 26$ i formeln:
+
+$$ y = 1{,}5 \\cdot 26 + 45 = 84 $$
+
+**Svar:** Cirka 84 minuter`,
+                },
+                handel: {
+                    question: `En butik antecknade under sex dagar antalet besökare och försäljningen. Trendlinjen för mätvärdena har formeln $y = 0{,}12 \\cdot x + 4$, där $x$ är antalet besökare och $y$ är försäljningen i tusen kr. Uppskatta $y$ när $x = 1\\,100$.`,
+                    answer: { value: 136, unit: 'tusen kr' },
+                    solution: `Sätt in $x = 1\\,100$ i formeln:
+
+$$ y = 0{,}12 \\cdot 1\\,100 + 4 = 136 $$
+
+**Svar:** Cirka 136 tusen kr`,
+                },
+                hotell: {
+                    question: `Ett hotell prövade sex olika priser per natt och antecknade hur stor andel av rummen som blev bokade. Trendlinjen för mätvärdena har formeln $y = -0{,}06 \\cdot x + 146$, där $x$ är priset per natt i kr och $y$ är beläggningen i procent. Uppskatta $y$ när $x = 1\\,050$.`,
+                    answer: { value: 83, unit: '%' },
+                    solution: `Sätt in $x = 1\\,050$ i formeln:
+
+$$ y = -0{,}06 \\cdot 1\\,050 + 146 = 83 $$
+
+**Svar:** Cirka 83 %`,
+                },
+                industri: {
+                    question: `En operatör prövade sex skärhastigheter i en svarv och antecknade hur länge verktyget höll. Trendlinjen för mätvärdena har formeln $y = -0{,}36 \\cdot x + 114$, där $x$ är skärhastigheten i m/min och $y$ är verktygets livslängd i minuter. Uppskatta $y$ när $x = 160$.`,
+                    answer: { value: 56.4, unit: 'minuter' },
+                    solution: `Sätt in $x = 160$ i formeln:
+
+$$ y = -0{,}36 \\cdot 160 + 114 = 56{,}4 $$
+
+**Svar:** Cirka 56,4 minuter`,
+                },
+                natur: {
+                    question: `En lantbrukare gödslade sex fält med olika mängd kväve och mätte skörden. Trendlinjen för mätvärdena har formeln $y = 0{,}036 \\cdot x + 2{,}8$, där $x$ är mängden kväve i kg/ha och $y$ är skörden i ton per hektar. Uppskatta $y$ när $x = 50$.`,
+                    answer: { value: 4.6, unit: 'ton per hektar' },
+                    solution: `Sätt in $x = 50$ i formeln:
+
+$$ y = 0{,}036 \\cdot 50 + 2{,}8 = 4{,}6 $$
+
+**Svar:** Cirka 4,6 ton per hektar`,
+                },
+                restaurang: {
+                    question: `En restaurang antecknade under sex dagar utetemperaturen och hur många portioner soppa som såldes. Trendlinjen för mätvärdena har formeln $y = -2 \\cdot x + 70$, där $x$ är temperaturen i °C och $y$ är antalet sålda soppor. Uppskatta $y$ när $x = −2$.`,
+                    answer: { value: 74, unit: 'portioner' },
+                    solution: `Sätt in $x = −2$ i formeln:
+
+$$ y = -2 \\cdot (-2) + 70 = 74 $$
+
+**Svar:** Cirka 74 portioner`,
+                },
+                vvs: {
+                    question: `En fastighetsskötare antecknade sex dygn utetemperaturen och hur mycket fjärrvärme ett hyreshus använde. Trendlinjen för mätvärdena har formeln $y = -0{,}2 \\cdot x + 5$, där $x$ är temperaturen i °C och $y$ är fjärrvärmen i MWh. Uppskatta $y$ när $x = 4$.`,
+                    answer: { value: 4.2, unit: 'MWh' },
+                    solution: `Sätt in $x = 4$ i formeln:
+
+$$ y = -0{,}2 \\cdot 4 + 5 = 4{,}2 $$
+
+**Svar:** Cirka 4,2 MWh`,
+                },
+                vard: {
+                    question: `En fysioterapeut mätte hur mycket kraften i benmusklerna minskade hos sex patienter som legat olika många dagar i sängen. Trendlinjen för mätvärdena har formeln $y = 1{,}5 \\cdot x$, där $x$ är antalet dagar i sängen och $y$ är hur många procent kraften minskat. Uppskatta $y$ när $x = 9$.`,
+                    answer: { value: 13.5, unit: '%' },
+                    solution: `Sätt in $x = 9$ i formeln:
+
+$$ y = 1{,}5 \\cdot 9 = 13{,}5 $$
+
+**Svar:** Cirka 13,5 %`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken sorts korrelation visar diagrammet?
+
+<svg viewBox="-24 -20.4 223 212.2" width="326" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram där punkterna är spridda men tydligt följer en linje som lutar uppåt.">
+<line x1="0" y1="120" x2="180" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="90" x2="180" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="60" x2="180" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="30" x2="180" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="0" y1="0" x2="180" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="36" y1="0" x2="36" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="72" y1="0" x2="72" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="108" y1="0" x2="108" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="144" y1="0" x2="144" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<line x1="180" y1="0" x2="180" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="18" cy="105" r="3.6" fill="#2b5ca8"/>
+<circle cx="36" cy="127.5" r="3.6" fill="#2b5ca8"/>
+<circle cx="45" cy="82.5" r="3.6" fill="#2b5ca8"/>
+<circle cx="54" cy="108" r="3.6" fill="#2b5ca8"/>
+<circle cx="72" cy="67.5" r="3.6" fill="#2b5ca8"/>
+<circle cx="90" cy="96" r="3.6" fill="#2b5ca8"/>
+<circle cx="99" cy="52.5" r="3.6" fill="#2b5ca8"/>
+<circle cx="108" cy="87" r="3.6" fill="#2b5ca8"/>
+<circle cx="126" cy="42" r="3.6" fill="#2b5ca8"/>
+<circle cx="144" cy="69" r="3.6" fill="#2b5ca8"/>
+<circle cx="153" cy="24" r="3.6" fill="#2b5ca8"/>
+<circle cx="162" cy="51" r="3.6" fill="#2b5ca8"/>
+<line x1="0" y1="150" x2="186" y2="150" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="196,150 186,145.5 186,154.5" fill="#1f2530"/>
+<line x1="0" y1="150" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
+<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
+<text x="0" y="167" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
+<text x="36" y="167" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
+<text x="72" y="167" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
+<text x="108" y="167" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
+<text x="144" y="167" font-size="13" text-anchor="middle" fill="#1d2733">8</text>
+<text x="180" y="167" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
+<text x="-7" y="154.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
+<text x="-7" y="124.5" font-size="13" text-anchor="end" fill="#1d2733">2</text>
+<text x="-7" y="94.5" font-size="13" text-anchor="end" fill="#1d2733">4</text>
+<text x="-7" y="64.5" font-size="13" text-anchor="end" fill="#1d2733">6</text>
+<text x="-7" y="34.5" font-size="13" text-anchor="end" fill="#1d2733">8</text>
+<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">10</text>
+<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">y</text>
+<text x="196" y="186" font-size="13" text-anchor="end" fill="#1d2733">x</text>
+</svg>`,
+            choices: [
+                `Stark positiv`,
+                `Stark negativ`,
+                `Svag positiv`,
+                `Ingen korrelation`,
+            ],
+            correct: 2,
+            solution: `Punkterna följer en linje som lutar uppåt, men de är ganska spridda.
+
+**Svar:** Svag positiv`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En undersökning visar att elever som sover mer har högre betyg. Visar det att mer sömn ger högre betyg?`,
+            choices: [
+                `Ja, eftersom det finns en korrelation`,
+                `Ja, eftersom korrelationen är positiv`,
+                `Nej, eftersom korrelationen är negativ`,
+                `Nej, en korrelation visar inte ensam ett orsakssamband`,
+            ],
+            correct: 3,
+            solution: `Det kan finnas andra förklaringar. Elever med lugna rutiner hemma kanske både sover mer och hinner plugga mer.
+
+**Svar:** Nej, en korrelation visar inte ensam ett orsakssamband`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I områden med många storkar föds det fler barn. Vad är den troligaste förklaringen?`,
+            choices: [
+                `Storkarna kommer med barnen`,
+                `Båda beror på en tredje faktor, till exempel att området är stort och har många invånare och mycket natur`,
+                `Barnen lockar dit storkarna`,
+                `Det finns ingen korrelation`,
+            ],
+            correct: 1,
+            solution: `Ett stort område har både plats för många storkar och många invånare som får barn. Sambandet är ett skensamband.
+
+**Svar:** Båda beror på en tredje faktor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Trendlinjen $y = 50 - 3x$ visar hur många varma drycker $y$ en kiosk säljer när temperaturen är $x$ grader. Uppskatta försäljningen vid 12 grader.`,
+            answer: { value: 14, unit: 'st' },
+            solution: `$$ y = 50 - 3 \\cdot 12 = 50 - 36 = 14 $$
+
+**Svar:** Cirka 14 drycker`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Trendlinjen $y = 8x - 75$ visar hur många glassar $y$ en kiosk säljer vid temperaturen $x$ grader. Vid vilken temperatur kan kiosken räkna med att sälja 85 glassar?`,
+            answer: { value: 20, unit: '°C' },
+            solution: `Sätt $y = 85$ och lös ekvationen:
+
+$$ 8x - 75 = 85 $$
+
+$$ 8x = 160 $$
+
+$$ x = 20 $$
+
+**Svar:** Vid 20 °C`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En kedja ser att butiker med många anställda säljer mer. Ledningen anställer därför fler i en butik med få kunder. Varför är det inte säkert att försäljningen ökar?`,
+            choices: [
+                `Det kan vara tvärtom: butiker som säljer mycket har råd att anställa fler`,
+                `Korrelationen är negativ`,
+                `Fler anställda ger alltid mer försäljning`,
+                `Det finns ingen korrelation`,
+            ],
+            correct: 0,
+            solution: `Orsaken kan gå åt andra hållet. Det är försäljningen som gör att butiken kan ha många anställda, inte bara tvärtom.
+
+**Svar:** Det kan vara tvärtom: butiker som säljer mycket har råd att anställa fler`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En trendlinje går genom punkterna $(10, 30)$ och $(20, 50)$. Uppskatta $y$ när $x = 35$.`,
+            answer: { value: 80, unit: '' },
+            solution: `Lutningen:
+
+$$ k = \\dfrac{50 - 30}{20 - 10} = 2 $$
+
+Insättning av $(10, 30)$ i $y = 2x + m$ ger $30 = 20 + m$, alltså $m = 10$:
+
+$$ y = 2 \\cdot 35 + 10 = 80 $$
+
+**Svar:** 80`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Trendlinjen $y = 8x - 75$ visar sålda glassar vid temperaturen $x$ grader, mätt mellan 14 och 29 grader. Vad händer om man använder den vid $-5$ grader?`,
+            choices: [
+                `Den visar att det säljs 115 glassar`,
+                `Den visar att det säljs lika mycket som vid 5 grader`,
+                `Den ger ett negativt antal, $-115$, så trendlinjen gäller inte där`,
+                `Den ger 0 glassar`,
+            ],
+            correct: 2,
+            solution: `$y = 8 \\cdot (-5) - 75 = -115$. Ett negativt antal glassar är omöjligt. Trendlinjen gäller bara inom det område där det finns mätvärden.
+
+**Svar:** Den ger ett negativt antal, $-115$, så trendlinjen gäller inte där`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Trendlinjen $y = 1{,}5x + 45$ visar hur många minuter $y$ en färgning tar när håret är $x$ cm långt. Hur långt är håret om färgningen beräknas ta 2 timmar?`,
+            answer: { value: 50, unit: 'cm' },
+            solution: `2 timmar är 120 minuter. Sätt $y = 120$:
+
+$$ 1{,}5x + 45 = 120 $$
+
+$$ 1{,}5x = 75 $$
+
+$$ x = \\dfrac{75}{1{,}5} = 50 $$
+
+**Svar:** 50 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Länder där man äter mer choklad har fler nobelpristagare per invånare. Vad är den troligaste förklaringen?`,
+            choices: [
+                `Choklad gör människor smartare`,
+                `Nobelpristagare äter mer choklad`,
+                `Det är en negativ korrelation`,
+                `Rika länder har både råd med mycket choklad och mycket forskning`,
+            ],
+            correct: 3,
+            solution: `Välståndet är den tredje faktorn. Ett rikt land kan både köpa mycket choklad och satsa mycket på forskning.
+
+**Svar:** Rika länder har både råd med mycket choklad och mycket forskning`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Mätpunkterna $(1, 4)$, $(2, 7)$, $(3, 10)$ och $(4, 13)$ ligger exakt på en rät linje. Uppskatta $y$ när $x = 10$.`,
+            answer: { value: 31, unit: '' },
+            solution: `När $x$ ökar med 1 ökar $y$ med 3, så $k = 3$. Med $(1, 4)$: $4 = 3 + m$, alltså $m = 1$:
+
+$$ y = 3 \\cdot 10 + 1 = 31 $$
+
+**Svar:** 31`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En undersökning visar att de som använder mycket solkräm oftare får hudcancer. Vad är troligast?`,
+            choices: [
+                `Solkrämen orsakar hudcancer`,
+                `De som solar mycket använder mer solkräm, och det är solen som ger hudcancer`,
+                `Det finns ingen korrelation`,
+                `Det är en negativ korrelation`,
+            ],
+            correct: 1,
+            solution: `Den som solar mycket både smörjer in sig mer och utsätts för mer sol. Solen är den tredje faktorn.
+
+**Svar:** De som solar mycket använder mer solkräm, och det är solen som ger hudcancer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Trendlinjen $y = 41 - 2x$ visar hur många kWh el en värmepump använder per dygn när utetemperaturen är $x$ grader. Hur mycket ändras elanvändningen när det blir en grad kallare?`,
+            answer: { value: 2, unit: 'kWh' },
+            solution: `När $x$ minskar med 1 ökar $y$ med 2, eftersom lutningen är $-2$.
+
+**Svar:** Den ökar med 2 kWh per dygn`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

@@ -28827,6 +28827,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma1a-8.1': [
+  {
+    question: 'Vad kallas alla möjliga utfall tillsammans?',
+    choices: [
+      'Gynnsamma utfall',
+      'Utfallsrummet',
+      'Sannolikheten',
+      'Händelsen',
+    ],
+    correct: 1,
+    why: [
+      'Gynnsamma utfall är bara de som stämmer med frågan.',
+      'Alla möjliga utfall tillsammans är utfallsrummet.',
+      'Sannolikheten är ett tal mellan 0 och 1.',
+      'En händelse är det man frågar efter, inte alla utfall.',
+    ],
+  },
+  {
+    question: 'Du slår en tärning. Hur stor är sannolikheten att få minst 5?',
+    choices: [
+      '$\\dfrac{1}{6}$',
+      '$\\dfrac{5}{6}$',
+      '$\\dfrac{1}{2}$',
+      '$\\dfrac{1}{3}$',
+    ],
+    correct: 3,
+    why: [
+      'Både 5 och 6 är minst 5.',
+      'Det är sannolikheten att få minst 2.',
+      'Det är sannolikheten att få minst 4.',
+      '2 gynnsamma av 6 möjliga ger $\\dfrac{2}{6} = \\dfrac{1}{3}$.',
+    ],
+  },
+  {
+    question: 'Av 60 bokningar uteblev gästen 12 gånger. Vad är en rimlig uppskattning av sannolikheten att nästa gäst uteblir?',
+    choices: [
+      '0,2',
+      '0,12',
+      '12',
+      '0,6',
+    ],
+    correct: 0,
+    why: [
+      '$\\dfrac{12}{60} = 0{,}2$',
+      'Du måste dela 12 med antalet bokningar, 60.',
+      'Det är antalet gånger, inte sannolikheten.',
+      'Det är 60 delat med 100.',
+    ],
+  },
+  {
+    question: 'Vilket påstående stämmer?',
+    choices: [
+      'En sannolikhet kan vara större än 1',
+      'Sannolikheten 1 betyder att händelsen är omöjlig',
+      'Sannolikheten 1 betyder att händelsen är säker',
+      'Två utfall ger alltid sannolikheten 50 %',
+    ],
+    correct: 2,
+    why: [
+      'En sannolikhet ligger alltid mellan 0 och 1.',
+      'Omöjlig händelse har sannolikheten 0.',
+      '1 är den största sannolikheten: händelsen inträffar säkert.',
+      'Bara om de två utfallen är lika troliga.',
+    ],
+  },
+],
+'ma1a-8.2': [
+  {
+    question: 'Vad gör man med sannolikheterna längs en väg i ett träddiagram?',
+    choices: [
+      'Adderar',
+      'Multiplicerar',
+      'Subtraherar',
+      'Dividerar',
+    ],
+    correct: 1,
+    why: [
+      'Addition används när flera vägar ger samma resultat.',
+      'Längs en väg multipliceras sannolikheterna.',
+      'Man drar inte bort sannolikheter längs en väg.',
+      'Man dividerar inte sannolikheterna längs en väg.',
+    ],
+  },
+  {
+    question: 'Ett frö gror med sannolikheten 0,9. Hur stor är sannolikheten att två frön båda gror?',
+    choices: [
+      '1,8',
+      '0,9',
+      '0,18',
+      '0,81',
+    ],
+    correct: 3,
+    why: [
+      'En sannolikhet kan inte vara större än 1.',
+      'Det är sannolikheten för ett frö.',
+      'Det är 0,9 · 0,2.',
+      '$0{,}9 \\cdot 0{,}9 = 0{,}81$',
+    ],
+  },
+  {
+    question: 'Vilka händelser är beroende?',
+    choices: [
+      'Två kast med samma tärning',
+      'Att dra två kort utan att lägga tillbaka det första',
+      'Två slantsinglingar',
+      'Regn i Malmö och en sexa på en tärning',
+    ],
+    correct: 1,
+    why: [
+      'Det första kastet påverkar inte det andra.',
+      'Det första kortet saknas i andra draget, så sannolikheterna ändras.',
+      'Den första singlingen påverkar inte den andra.',
+      'Vädret påverkar inte tärningen.',
+    ],
+  },
+  {
+    question: 'Grenarna från en punkt har sannolikheterna 0,35 och x. Vad är x?',
+    choices: [
+      '0,65',
+      '0,35',
+      '1,35',
+      '0,75',
+    ],
+    correct: 0,
+    why: [
+      'Grenarna blir tillsammans 1: $1 - 0{,}35 = 0{,}65$.',
+      'Grenarna behöver inte vara lika stora.',
+      'Summan av grenarna får inte bli större än 1.',
+      'Räkna $1 - 0{,}35$ en gång till.',
+    ],
+  },
+],
+'ma1a-8.3': [
+  {
+    question: 'Sannolikheten att en bokad gäst kommer är 0,92. Hur stor är sannolikheten att gästen uteblir?',
+    choices: [
+      '0,92',
+      '0,8',
+      '0,08',
+      '1,92',
+    ],
+    correct: 2,
+    why: [
+      'Det är sannolikheten att gästen kommer.',
+      'Räkna $1 - 0{,}92$ en gång till.',
+      '$1 - 0{,}92 = 0{,}08$',
+      'En sannolikhet kan inte vara större än 1.',
+    ],
+  },
+  {
+    question: 'Vilken är komplementhändelsen till ”minst en vinst”?',
+    choices: [
+      'Ingen vinst',
+      'Exakt en vinst',
+      'Alla lotter vinner',
+      'Minst en nitlott',
+    ],
+    correct: 0,
+    why: [
+      'Antingen blir det minst en vinst eller ingen vinst alls.',
+      'Exakt en vinst ingår i ”minst en vinst”.',
+      'Alla vinster ingår i ”minst en vinst”.',
+      'Man kan få en nitlott och ändå en vinst.',
+    ],
+  },
+  {
+    question: 'Du slår en tärning två gånger. Hur räknar man ut sannolikheten för minst en sexa?',
+    choices: [
+      '$\\dfrac{1}{6} + \\dfrac{1}{6}$',
+      '$1 - \\dfrac{5}{6} \\cdot \\dfrac{5}{6}$',
+      '$\\dfrac{1}{6} \\cdot \\dfrac{1}{6}$',
+      '$1 - \\dfrac{1}{6}$',
+    ],
+    correct: 1,
+    why: [
+      'Då räknas två sexor dubbelt.',
+      'Ett minus sannolikheten för ingen sexa.',
+      'Det är sannolikheten för två sexor.',
+      'Det är sannolikheten att inte få en sexa på ett kast.',
+    ],
+  },
+  {
+    question: 'Ett lotteri betalar tillbaka 60 % av insatserna. Vad betyder det för den som köper många lotter?',
+    choices: [
+      'Hen vinner i längden',
+      'Hen går jämnt upp',
+      'Hen får tillbaka 60 % av lotterna',
+      'Hen förlorar i genomsnitt 40 % av insatsen',
+    ],
+    correct: 3,
+    why: [
+      'Lotteriet behåller 40 % av pengarna.',
+      'Då skulle 100 % betalas tillbaka.',
+      'Det är pengarna, inte lotterna, som räknas.',
+      'I längden får man tillbaka 60 % och förlorar resten.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

@@ -6527,4 +6527,370 @@
   });
 
   /* ===== slut etapp 13 ===== */
+  /* ===== ma1a-8.1 till 8.3 (etapp 14a) ===== */
+  /* Tabellen för ma1a-8.1 är genererad tillsammans med textlösningarna (samma tal). */
+  var RELFREK = {
+    "standard":{"ev":"försenad","k":"30","n":"200","P":"0,15","pr":"15","N":"20","b":"3","enh":"resor"},
+    "barn":{"ev":"inställd","k":"18","n":"120","P":"0,15","pr":"15","N":"40","b":"6","enh":"utflykter"},
+    "bygg":{"ev":"trasig","k":"24","n":"800","P":"0,03","pr":"3","N":"1 200","b":"36","enh":"plattor"},
+    "el":{"ev":"sönder","k":"8","n":"400","P":"0,02","pr":"2","N":"250","b":"5","enh":"drivdon"},
+    "fordon":{"ev":"anmärkning","k":"60","n":"300","P":"0,2","pr":"20","N":"45","b":"9","enh":"bilar"},
+    "frisor":{"ev":"uteblir","k":"20","n":"400","P":"0,05","pr":"5","N":"60","b":"3","enh":"bokningar"},
+    "handel":{"ev":"retur","k":"48","n":"600","P":"0,08","pr":"8","N":"250","b":"20","enh":"par"},
+    "hotell":{"ev":"uteblir","k":"40","n":"500","P":"0,08","pr":"8","N":"150","b":"12","enh":"gäster"},
+    "industri":{"ev":"fel","k":"36","n":"1 200","P":"0,03","pr":"3","N":"5 000","b":"150","enh":"detaljer"},
+    "natur":{"ev":"gror","k":"340","n":"400","P":"0,85","pr":"85","N":"2 000","b":"1 700","enh":"plantor"},
+    "restaurang":{"ev":"uteblir","k":"15","n":"250","P":"0,06","pr":"6","N":"50","b":"3","enh":"bokningar"},
+    "vvs":{"ev":"läcker","k":"6","n":"200","P":"0,03","pr":"3","N":"300","b":"9","enh":"kopplingar"},
+    "vard":{"ev":"illamående","k":"45","n":"300","P":"0,15","pr":"15","N":"40","b":"6","enh":"patienter"}
+  };
+
+  /* Tabellen för ma1a-8.2 är genererad tillsammans med textlösningarna (samma tal). */
+  var TRADJOBB = {
+    "standard":{"ja":"grönt","nej":"rött","p":"0,6","p1":"0,4","q":"0,5","q1":"0,5","A":"0,3","Ap":"30","B":"0,2","Bp":"20"},
+    "barn":{"ja":"uppehåll","nej":"regn","p":"0,7","p1":"0,3","q":"0,6","q1":"0,4","A":"0,42","Ap":"42","B":"0,12","Bp":"12"},
+    "bygg":{"ja":"torrt","nej":"regn","p":"0,7","p1":"0,3","q":"0,7","q1":"0,3","A":"0,49","Ap":"49","B":"0,09","Bp":"9"},
+    "el":{"ja":"fungerar","nej":"fel","p":"0,95","p1":"0,05","q":"0,98","q1":"0,02","A":"0,931","Ap":"93,1","B":"0,001","Bp":"0,1"},
+    "fordon":{"ja":"i tid","nej":"sen","p":"0,9","p1":"0,1","q":"0,85","q1":"0,15","A":"0,765","Ap":"76,5","B":"0,015","Bp":"1,5"},
+    "frisor":{"ja":"kommer","nej":"uteblir","p":"0,95","p1":"0,05","q":"0,95","q1":"0,05","A":"0,9025","Ap":"90,25","B":"0,0025","Bp":"0,25"},
+    "handel":{"ja":"i tid","nej":"sen","p":"0,9","p1":"0,1","q":"0,8","q1":"0,2","A":"0,72","Ap":"72","B":"0,02","Bp":"2"},
+    "hotell":{"ja":"i tid","nej":"sen","p":"0,8","p1":"0,2","q":"0,95","q1":"0,05","A":"0,76","Ap":"76","B":"0,01","Bp":"1"},
+    "industri":{"ja":"i drift","nej":"stopp","p":"0,95","p1":"0,05","q":"0,9","q1":"0,1","A":"0,855","Ap":"85,5","B":"0,005","Bp":"0,5"},
+    "natur":{"ja":"gror","nej":"gror ej","p":"0,8","p1":"0,2","q":"0,8","q1":"0,2","A":"0,64","Ap":"64","B":"0,04","Bp":"4"},
+    "restaurang":{"ja":"i tid","nej":"sen","p":"0,95","p1":"0,05","q":"0,8","q1":"0,2","A":"0,76","Ap":"76","B":"0,01","Bp":"1"},
+    "vvs":{"ja":"fungerar","nej":"fel","p":"0,9","p1":"0,1","q":"0,99","q1":"0,01","A":"0,891","Ap":"89,1","B":"0,001","Bp":"0,1"},
+    "vard":{"ja":"rätt","nej":"fel","p":"0,9","p1":"0,1","q":"0,9","q1":"0,1","A":"0,81","Ap":"81","B":"0,01","Bp":"1"}
+  };
+
+  /* Tabellen för ma1a-8.3 är genererad tillsammans med textlösningarna (samma tal). */
+  var MINSTEN = {
+    "standard":{"ingT":"ingen vinst","minT":"minst en vinst","p":"0,2","q":"0,8","n":"^3","eq":"=","ingR":"0,512","minR":"0,488","svar":"Svar: Cirka 49 %"},
+    "barn":{"ingT":"ingen glömmer","minT":"minst en glömmer","p":"0,1","q":"0,9","n":"^1^2","eq":"≈","ingR":"0,2824","minR":"0,7176","svar":"Svar: Cirka 72 %"},
+    "bygg":{"ingT":"inget regn","minT":"minst en regndag","p":"0,3","q":"0,7","n":"^3","eq":"=","ingR":"0,343","minR":"0,657","svar":"Svar: Cirka 66 %"},
+    "el":{"ingT":"inget startar","minT":"minst ett startar","p":"0,9","q":"0,1","n":"^2","eq":"=","ingR":"0,01","minR":"0,99","svar":"Svar: 99 %"},
+    "fordon":{"ingT":"ingen punktering","minT":"minst en punktering","p":"0,01","q":"0,99","n":"^4","eq":"≈","ingR":"0,9606","minR":"0,0394","svar":"Svar: Cirka 3,9 %"},
+    "frisor":{"ingT":"ingen avbokning","minT":"minst en avbokning","p":"0,1","q":"0,9","n":"^6","eq":"≈","ingR":"0,5314","minR":"0,4686","svar":"Svar: Cirka 47 %"},
+    "handel":{"ingT":"ingen retur","minT":"minst en retur","p":"0,02","q":"0,98","n":"^3^0","eq":"≈","ingR":"0,5455","minR":"0,4545","svar":"Svar: Cirka 45 %"},
+    "hotell":{"ingT":"ingen uteblir","minT":"minst en uteblir","p":"0,05","q":"0,95","n":"^2^0","eq":"≈","ingR":"0,3585","minR":"0,6415","svar":"Svar: Cirka 64 %"},
+    "industri":{"ingT":"inget fel","minT":"minst ett fel","p":"0,02","q":"0,98","n":"^1^0","eq":"≈","ingR":"0,8171","minR":"0,1829","svar":"Svar: Cirka 18 %"},
+    "natur":{"ingT":"inget gror","minT":"minst ett gror","p":"0,8","q":"0,2","n":"^3","eq":"=","ingR":"0,008","minR":"0,992","svar":"Svar: 99,2 %"},
+    "restaurang":{"ingT":"ingen uteblir","minT":"minst en uteblir","p":"0,1","q":"0,9","n":"^8","eq":"≈","ingR":"0,4305","minR":"0,5695","svar":"Svar: Cirka 57 %"},
+    "vvs":{"ingT":"ingen fungerar","minT":"minst en fungerar","p":"0,95","q":"0,05","n":"^2","eq":"=","ingR":"0,0025","minR":"0,9975","svar":"Svar: Cirka 99,8 %"},
+    "vard":{"ingT":"inget fel","minT":"minst ett fel","p":"0,05","q":"0,95","n":"^4","eq":"≈","ingR":"0,8145","minR":"0,1855","svar":"Svar: Cirka 19 %"}
+  };
+
+  /* ======== Kapitel 8, del 1 (ma1a-8.1 till 8.3). Uppgifternas figurer
+   * står redan i uppgiften och ritas inte av (regel 3m). Träddiagram som
+   * lösningen själv bygger ritas av pennan. */
+
+  /* En rad som inte ryms krymps i stället för att brytas. */
+  function k8rad(T, s, x, y) {
+    var w = T.adv(s), sc = Math.min(1, 630 / w);
+    return T.str(s, x, y, null, sc < 1 ? sc : undefined);
+  }
+  function k8steg(T, s, x, y) { k8rad(T, s, x, y); T.stepEnd(); }
+
+  /* Svarsrad med bråk: 'Svar: ' + bråk + resten. */
+  function k8svarBrak(T, t, n, rest, x, y) {
+    var xe = T.str('Svar: ', x, y);
+    xe = T.fracH(t, n, xe, y);
+    xe = T.str(rest, xe, y);
+    T.underline(xe, y + 0.7 * T.s * 100);
+    T.stepEnd();
+  }
+
+  /* Litet bråk eller decimaltal på en gren, i blått. Etiketten läggs
+   * vinkelrätt ut från grenen (uppåt för en gren som går uppåt, nedåt
+   * annars), så att den aldrig hamnar på linjen. */
+  function k8etikett(T, e, a, b) {
+    var acts = T.acts, F = T.s * 100;
+    var dx = b[0] - a[0], dy = b[1] - a[1], L0 = Math.sqrt(dx * dx + dy * dy);
+    var nx = dy / L0, ny = -dx / L0;
+    if (dy > 0) { nx = -nx; ny = -ny; }
+    var brak = typeof e !== 'string';
+    var hw = brak ? Math.max(T.adv(e[0], 0.5), T.adv(e[1], 0.5)) / 2 + 0.1 * F : T.adv(e, 0.5) / 2;
+    var hh = brak ? 0.62 * F : 0.24 * F;
+    var dist = hw * Math.abs(nx) + hh * Math.abs(ny) + 0.16 * F;
+    var xc = (a[0] + b[0]) / 2 + nx * dist, yc = (a[1] + b[1]) / 2 + ny * dist;
+    if (!brak) { T.str(e, xc - T.adv(e, 0.5) / 2, yc + 0.2 * F, V.BLUE, 0.5); return; }
+    var yb = yc - 0.1 * F;
+    var nw = T.adv(e[0], 0.5), dw = T.adv(e[1], 0.5), w = Math.max(nw, dw) + 0.14 * F;
+    T.str(e[0], xc - nw / 2, yb - 0.20 * F, V.BLUE, 0.5);
+    acts.push({ kind: 'stroke', color: V.BLUE, pts: V.humanize([[xc - w / 2, yb], [xc + w / 2, yb]]) });
+    T.str(e[1], xc - dw / 2, yb + 0.64 * F, V.BLUE, 0.5);
+  }
+
+  /* Träddiagram i två steg, ritat gren för gren. g1 = två etiketter,
+   * g2 = fyra (övre-övre, övre-undre, undre-övre, undre-undre), n1 och n2
+   * nodnamn. Returnerar slutnodernas lägen. */
+  function k8trad(T, x0, ymid, g1, g2, n1, n2) {
+    var F = T.s * 100, d1 = 84, d2 = 42, xa = x0 + 132;
+    var ys = [ymid - d1, ymid + d1];
+    var ye = [ys[0] - d2, ys[0] + d2, ys[1] - d2, ys[1] + d2];
+    var nb = Math.max(T.adv(n1[0], 0.62), T.adv(n1[1], 0.62));
+    var xs = xa - 14 + nb + 10, xb = xs + 128;
+    [0, 1].forEach(function (i) {
+      T.line([x0, ymid], [xa - 22, ys[i]]);
+      k8etikett(T, g1[i], [x0, ymid], [xa - 22, ys[i]]);
+      T.pause(140);
+    });
+    T.str(n1[0], xa - 14, ys[0] + 0.20 * F, null, 0.62);
+    T.str(n1[1], xa - 14, ys[1] + 0.20 * F, null, 0.62);
+    T.pause(160);
+    [0, 1, 2, 3].forEach(function (j) {
+      var yp = ys[j >> 1];
+      T.line([xs, yp], [xb - 12, ye[j]]);
+      k8etikett(T, g2[j], [xs, yp], [xb - 12, ye[j]]);
+      T.pause(120);
+    });
+    for (var j = 0; j < 4; j++) T.str(n2[j], xb - 6, ye[j] + 0.20 * F, null, 0.62);
+    return { x: xb, slut: ye, bottom: ye[3] };
+  }
+
+  /* -------- tärning och godispåse (ma1a-8.1 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-tarning', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Gynnsamma utfall: 5 och 6.']], [['Möjliga utfall: 6.']]], 0);
+    y = 240;
+    xx = T.str('a) P(minst 5)=', padL, y);
+    xx = T.fracH('2', '6', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('1', '3', xx, y);
+    T.str('≈0,33', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8svarBrak(T, '1', '3', ', cirka 33 %', padL, y);
+    tanke(y + 0.7 * F, [[['b) 5 röda av 5+3+2=10']], [['karameller.']]]);
+    y += 5.1 * F;
+    xx = T.str('b) P(röd)=', padL, y);
+    xx = T.fracH('5', '10', xx, y);
+    T.str('=0,5=50 %', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 0,5, alltså 50 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- sannolikhet ur erfarenhet (ma1a-8.1 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-relfrek', function (cfg, F) {
+    var d = variant(RELFREK, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Hur stor andel av gångerna']], [['hände det?']]], 0);
+    y = 240;
+    xx = T.str('a) P(' + d.ev + ')=', padL, y);
+    xx = T.fracH(d.k, d.n, xx, y);
+    T.str('=' + d.P + '=' + d.pr + ' %', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: ' + d.P + ', alltså ' + d.pr + ' %', padL, y);
+    tanke(y, [[['b) Sannolikheten gånger']], [['antalet.']]]);
+    y += 4.0 * F;
+    k8steg(T, 'b) ' + d.P + '·' + d.N + '=' + d.b, padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: Cirka ' + d.b + ' ' + d.enh, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- summan av två tärningar (ma1a-8.1 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-tvatarn', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Summan 7 står i 6 av']], [['de 36 rutorna.']]], 0);
+    y = 240;
+    xx = T.str('a) P(summan 7)=', padL, y);
+    xx = T.fracH('6', '36', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('1', '6', xx, y);
+    T.str('≈0,17', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8svarBrak(T, '1', '6', ', cirka 17 %', padL, y);
+    tanke(y + 0.7 * F, [[['b) 1 och 3, 2 och 2, 3 och 1:']], [['3 rutor.']]]);
+    y += 5.1 * F;
+    xx = T.str('b) P(summan 4)=', padL, y);
+    xx = T.fracH('3', '36', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('1', '12', xx, y);
+    T.str('≈0,083', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8svarBrak(T, '1', '12', ', cirka 8 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- två slantar i ett träddiagram (ma1a-8.2 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-tvamynt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var h = ['1', '2'];
+    tanke(20, [[['Ett träddiagram: varje gren']], [['har sannolikheten en halv.']]], 0);
+    var A = k8trad(T, padL + 20, 370, [h, h], [h, h, h, h], ['krona', 'klave'], ['krona', 'klave', 'krona', 'klave']);
+    T.stepEnd();
+    tanke(A.bottom + 24, [[['a) Översta vägen. Längs en']], [['väg multipliceras talen.']]], 0);
+    y = A.bottom + 4.6 * F;
+    xx = T.str('a) P(två krona)=', padL, y);
+    xx = T.fracH('1', '2', xx, y);
+    xx = T.mul(xx, y);
+    xx = T.fracH('1', '2', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('1', '4', xx, y);
+    T.str('=0,25', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8svarBrak(T, '1', '4', ', alltså 25 %', padL, y);
+    tanke(y + 0.7 * F, [[['b) Två vägar ger en av varje.']], [['Vägarna adderas.']]]);
+    y += 5.1 * F;
+    xx = T.str('b) P(en av varje)=', padL, y);
+    xx = T.fracH('1', '4', xx, y);
+    xx = T.str('+', xx, y);
+    T.fracH('1', '4', xx, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    xx = T.str('=', padL, y);
+    xx = T.fracH('2', '4', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('1', '2', xx, y);
+    T.str('=0,5', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8svarBrak(T, '1', '2', ', alltså 50 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- två oberoende steg i arbetet (ma1a-8.2 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-tradjobb', function (cfg, F) {
+    var d = variant(TRADJOBB, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Grenarna från samma punkt']], [['blir tillsammans 1.']]], 0);
+    var A = k8trad(T, padL + 20, 370, [d.p, d.p1], [d.q, d.q1, d.q, d.q1], [d.ja, d.nej], [d.ja, d.nej, d.ja, d.nej]);
+    T.stepEnd();
+    tanke(A.bottom + 24, [[['a) Översta vägen.']], [['Multiplicera längs vägen.']]], 0);
+    y = A.bottom + 4.6 * F;
+    k8steg(T, 'a) ' + d.p + '·' + d.q + '=' + d.A + '=' + d.Ap + ' %', padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: ' + d.A + ', alltså ' + d.Ap + ' %', padL, y);
+    tanke(y, [[['b) Nedersta vägen.']]]);
+    y += 3.4 * F;
+    k8steg(T, 'b) ' + d.p1 + '·' + d.q1 + '=' + d.B + '=' + d.Bp + ' %', padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: ' + d.B + ', alltså ' + d.Bp + ' %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- utan att lägga tillbaka (ma1a-8.2 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-batterier', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Efter första draget finns 9 kvar.']], [['Talen i andra steget ändras.']]], 0);
+    var A = k8trad(T, padL + 20, 370, [['3', '10'], ['7', '10']], [['2', '9'], ['7', '9'], ['3', '9'], ['6', '9']],
+      ['urladdat', 'fungerar'], ['urladdat', 'fungerar', 'urladdat', 'fungerar']);
+    T.stepEnd();
+    tanke(A.bottom + 24, [[['a) Översta vägen.']]], 0);
+    y = A.bottom + 3.8 * F;
+    xx = T.str('a) ', padL, y);
+    xx = T.fracH('3', '10', xx, y);
+    xx = T.mul(xx, y);
+    xx = T.fracH('2', '9', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('6', '90', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('1', '15', xx, y);
+    T.str('≈0,067', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8svarBrak(T, '1', '15', ', cirka 7 %', padL, y);
+    tanke(y + 0.7 * F, [[['b) Nedersta vägen.']]]);
+    y += 4.5 * F;
+    xx = T.str('b) ', padL, y);
+    xx = T.fracH('7', '10', xx, y);
+    xx = T.mul(xx, y);
+    xx = T.fracH('6', '9', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('42', '90', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('7', '15', xx, y);
+    T.str('≈0,47', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8svarBrak(T, '7', '15', ', cirka 47 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- vänd på frågan (ma1a-8.3 ex 1). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-komplement', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) Inte regn är komplementet']], [['till regn.']]], 0);
+    y = 240;
+    k8steg(T, 'a) P(inte regn)=1-0,35=0,65', padL, y);
+    y += 2.4 * F;
+    k1svar(T, 'Svar: 0,65, alltså 65 %', padL, y);
+    tanke(y, [[['b) Minst en sexa är komplementet']], [['till ingen sexa.']]]);
+    y += 4.4 * F;
+    xx = T.str('b) P(ingen sexa)=', padL, y);
+    xx = T.fracH('5', '6', xx, y);
+    xx = T.mul(xx, y);
+    xx = T.fracH('5', '6', xx, y);
+    xx = T.str('=', xx, y);
+    T.fracH('25', '36', xx, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    xx = T.str('P(minst en sexa)=1-', padL, y);
+    T.fracH('25', '36', xx, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    xx = T.str('=', padL, y);
+    xx = T.fracH('11', '36', xx, y);
+    T.str('≈0,31', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    k8svarBrak(T, '11', '36', ', cirka 31 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- minst en gång (ma1a-8.3 ex 2). 13 varianter. */
+  window.HANDSKRIFT.registrera('ma1a-minsten', function (cfg, F) {
+    var d = variant(MINSTEN, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Minst en är komplementet till']], [['ingen. Varje gång: 1-' + d.p + '=' + d.q + '.']]], 0);
+    y = 240;
+    k8steg(T, 'P(' + d.ingT + ')=' + d.q + d.n + d.eq + d.ingR, padL, y);
+    y += 2.6 * F;
+    k8steg(T, 'P(' + d.minT + ')=1-' + d.ingR + '=' + d.minR, padL, y);
+    y += 2.4 * F;
+    k1svar(T, d.svar, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* -------- lotteriet (ma1a-8.3 ex 3). Ingen variant. */
+  window.HANDSKRIFT.registrera('ma1a-lotteri', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['a) 1+5+20=26 vinstlotter']], [['av 1 000.']]], 0);
+    y = 240;
+    xx = T.str('a) P(vinst)=', padL, y);
+    xx = T.fracH('26', '1 000', xx, y);
+    T.str('=0,026=2,6 %', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 0,026, alltså 2,6 %', padL, y);
+    tanke(y, [[['b) Vinsterna delat med vad']], [['lotterna kostar.']]]);
+    y += 4.0 * F;
+    k8steg(T, 'b) 2 000+5·500+20·100=6 500', padL, y);
+    y += 2.4 * F;
+    k8steg(T, '1 000·10=10 000', padL, y);
+    y += 2.8 * F;
+    xx = T.fracH('6 500', '10 000', padL, y);
+    T.str('=0,65=65 %', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    k1svar(T, 'Svar: 65 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ===== slut etapp 14a ===== */
 })();

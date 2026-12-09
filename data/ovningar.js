@@ -278931,6 +278931,1368 @@ $$ v = \\sqrt{65\\,000} \\approx 254{,}95 $$
 **Svar:** Allt från 10 N till 70 N`,
         },
     ],
+    'ma1a-8.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du slår en vanlig tärning. Hur stor är sannolikheten att du får en sexa? Svara i procent, avrundat till heltal.`,
+            answer: { value: 17, unit: '%', tol: 1 },
+            solution: `En gynnsam av sex möjliga:
+
+$$ P(\\text{sexa}) = \\dfrac{1}{6} \\approx 0{,}17 $$
+
+**Svar:** $\\dfrac{1}{6}$, cirka 17 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du singlar en slant. Hur stor är sannolikheten att den visar krona?`,
+            answer: { value: 50, unit: '%' },
+            solution: `En gynnsam av två möjliga:
+
+$$ P(\\text{krona}) = \\dfrac{1}{2} = 0{,}5 = 50\\ \\% $$
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder det att sannolikheten för en händelse är 0?`,
+            choices: [
+                `Att händelsen är säker`,
+                `Att händelsen är omöjlig`,
+                `Att händelsen händer varannan gång`,
+                `Att händelsen är mycket trolig`,
+            ],
+            correct: 1,
+            solution: `Sannolikheten 0 är den lägsta som finns. Händelsen kan inte inträffa.
+
+**Svar:** Att händelsen är omöjlig`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En låda innehåller 4 röda och 6 blå kulor. Du tar en kula utan att titta. Hur stor är sannolikheten att den är blå?`,
+            answer: { value: 60, unit: '%' },
+            solution: `6 blå av $4 + 6 = 10$ kulor:
+
+$$ P(\\text{blå}) = \\dfrac{6}{10} = 0{,}6 = 60\\ \\% $$
+
+**Svar:** 60 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kortlek har 52 kort, varav 13 är hjärter. Du drar ett kort. Hur stor är sannolikheten att det är hjärter?`,
+            answer: { value: 25, unit: '%' },
+            solution: `$$ P(\\text{hjärter}) = \\dfrac{13}{52} = \\dfrac{1}{4} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** 25 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket av talen kan **inte** vara en sannolikhet?`,
+            choices: [
+                `$0{,}7$`,
+                `$1$`,
+                `$1{,}2$`,
+                `$0$`,
+            ],
+            correct: 2,
+            solution: `En sannolikhet ligger alltid mellan 0 och 1. Talet 1,2 är större än 1.
+
+**Svar:** $1{,}2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I ett lotteri finns 200 lotter. 10 av dem ger vinst. Du köper en lott. Hur stor är sannolikheten att den ger vinst?`,
+            answer: { value: 5, unit: '%' },
+            solution: `$$ P(\\text{vinst}) = \\dfrac{10}{200} = 0{,}05 = 5\\ \\% $$
+
+**Svar:** 5 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Under 150 resor missade Kim anslutningen 12 gånger. Hur många gånger kan Kim räkna med att missa anslutningen under de nästa 50 resorna?`,
+            answer: { value: 4, unit: 'gånger' },
+            solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{missad}) = \\dfrac{12}{150} = 0{,}08 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}08 \\cdot 50 = 4 $$
+
+**Svar:** Cirka 4 gånger`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `På fritids var 12 av 80 bokade simturer inställda för att badhuset stängt. Hur många av nästa terminens 20 simturer kan man räkna med blir inställda?`,
+                    answer: { value: 3, unit: 'simturer' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{inställd}) = \\dfrac{12}{80} = 0{,}15 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}15 \\cdot 20 = 3 $$
+
+**Svar:** Cirka 3 simturer`,
+                },
+                bygg: {
+                    question: `Av 500 gipsskivor som levererats till bygget hade 15 skadade hörn. Nästa leverans är 300 skivor. Hur många med skadade hörn kan man räkna med?`,
+                    answer: { value: 9, unit: 'skivor' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{skadad}) = \\dfrac{15}{500} = 0{,}03 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}03 \\cdot 300 = 9 $$
+
+**Svar:** Cirka 9 skivor`,
+                },
+                el: {
+                    question: `Av 600 vägguttag från ett parti hade 12 en glapp kontakt. Hur många glappa uttag kan man räkna med bland 150 från samma parti?`,
+                    answer: { value: 3, unit: 'uttag' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{glapp}) = \\dfrac{12}{600} = 0{,}02 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}02 \\cdot 150 = 3 $$
+
+**Svar:** Cirka 3 uttag`,
+                },
+                fordon: {
+                    question: `Av 250 däck som lagades efter punktering behövde 20 bytas inom ett år. Hur många av 75 lagade däck kan man räkna med behöver bytas inom ett år?`,
+                    answer: { value: 6, unit: 'däck' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{byte}) = \\dfrac{20}{250} = 0{,}08 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}08 \\cdot 75 = 6 $$
+
+**Svar:** Cirka 6 däck`,
+                },
+                frisor: {
+                    question: `Av 300 bokningar avbokades 24 samma dag. Hur många av 50 bokningar kan man räkna med avbokas samma dag?`,
+                    answer: { value: 4, unit: 'bokningar' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{avbokad}) = \\dfrac{24}{300} = 0{,}08 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}08 \\cdot 50 = 4 $$
+
+**Svar:** Cirka 4 bokningar`,
+                },
+                handel: {
+                    question: `Av 800 sålda jackor lämnades 32 tillbaka. Hur många av 150 sålda jackor kan man räkna med lämnas tillbaka?`,
+                    answer: { value: 6, unit: 'jackor' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{retur}) = \\dfrac{32}{800} = 0{,}04 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}04 \\cdot 150 = 6 $$
+
+**Svar:** Cirka 6 jackor`,
+                },
+                hotell: {
+                    question: `Av 400 bokade bord till hotellets frukost uteblev 28. Hur många av 200 bokade bord kan man räkna med uteblir?`,
+                    answer: { value: 14, unit: 'bord' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{uteblir}) = \\dfrac{28}{400} = 0{,}07 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}07 \\cdot 200 = 14 $$
+
+**Svar:** Cirka 14 bord`,
+                },
+                industri: {
+                    question: `Vid en kontroll var 18 av 900 svetsfogar underkända. Hur många underkända fogar kan man räkna med bland 2 500?`,
+                    answer: { value: 50, unit: 'fogar' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{underkänd}) = \\dfrac{18}{900} = 0{,}02 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}02 \\cdot 2\\,500 = 50 $$
+
+**Svar:** Cirka 50 fogar`,
+                },
+                natur: {
+                    question: `Vid ett groningsprov grodde 180 av 200 frön. Hur många plantor kan man räkna med om man sår 1 500 frön?`,
+                    answer: { value: 1350, unit: 'plantor' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{gror}) = \\dfrac{180}{200} = 0{,}9 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}9 \\cdot 1\\,500 = 1\\,350 $$
+
+**Svar:** Cirka 1 350 plantor`,
+                },
+                restaurang: {
+                    question: `Av 400 bakade bullar blev 12 brända. Hur många brända bullar kan man räkna med av 1 000?`,
+                    answer: { value: 30, unit: 'bullar' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{bränd}) = \\dfrac{12}{400} = 0{,}03 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}03 \\cdot 1\\,000 = 30 $$
+
+**Svar:** Cirka 30 bullar`,
+                },
+                vvs: {
+                    question: `Av 500 termostatventiler som monterats behövde 20 justeras efter första vintern. Hur många av 125 nya ventiler kan man räkna med behöver justeras?`,
+                    answer: { value: 5, unit: 'ventiler' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{justering}) = \\dfrac{20}{500} = 0{,}04 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}04 \\cdot 125 = 5 $$
+
+**Svar:** Cirka 5 ventiler`,
+                },
+                vard: {
+                    question: `I en studie fick 30 av 600 patienter utslag av ett plåster. Hur många av 80 patienter som får plåstret kan man räkna med får utslag?`,
+                    answer: { value: 4, unit: 'patienter' },
+                    solution: `Först sannolikheten, andelen av gångerna:
+
+$$ P(\\text{utslag}) = \\dfrac{30}{600} = 0{,}05 $$
+
+Sedan det väntade antalet:
+
+$$ 0{,}05 \\cdot 80 = 4 $$
+
+**Svar:** Cirka 4 patienter`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En påse innehåller 3 röda, 5 gröna och 2 gula karameller. Du tar en utan att titta. Hur stor är sannolikheten att den **inte** är grön?`,
+            answer: { value: 50, unit: '%' },
+            solution: `Röda och gula är gynnsamma, $3 + 2 = 5$ av totalt $3 + 5 + 2 = 10$:
+
+$$ P(\\text{inte grön}) = \\dfrac{5}{10} = 0{,}5 = 50\\ \\% $$
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Du slår en vanlig tärning. Hur stor är sannolikheten att du får mindre än 3? Svara i procent, avrundat till heltal.`,
+            answer: { value: 33, unit: '%', tol: 1 },
+            solution: `Gynnsamma utfall är 1 och 2:
+
+$$ P(\\text{mindre än 3}) = \\dfrac{2}{6} = \\dfrac{1}{3} \\approx 0{,}33 $$
+
+**Svar:** Cirka 33 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Du singlar två slantar. Utfallsrummet är krona-krona, krona-klave, klave-krona och klave-klave. Hur stor är sannolikheten att du får en krona och en klave?`,
+            answer: { value: 50, unit: '%' },
+            solution: `Två av de fyra utfallen har en krona och en klave:
+
+$$ P(\\text{en av varje}) = \\dfrac{2}{4} = 0{,}5 = 50\\ \\% $$
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Du slår två tärningar. Hur stor är sannolikheten att båda visar en sexa? Svara i procent med en decimal.
+
+<svg viewBox="-3 -14.4 216 254.2" width="316" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Utfallsrummet för två tärningar med summan i varje ruta. Rutan där båda tärningarna visar 6 är skuggad.">
+<rect x="0" y="6" width="30" height="180" fill="rgba(31,37,48,0.055)"/>
+<rect x="30" y="186" width="180" height="30" fill="rgba(31,37,48,0.055)"/>
+<rect x="180" y="6" width="30" height="30" fill="#cfe3f2"/>
+<line x1="30" y1="6" x2="30" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="6" x2="210" y2="6" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="60" y1="6" x2="60" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="36" x2="210" y2="36" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="90" y1="6" x2="90" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="66" x2="210" y2="66" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="120" y1="6" x2="120" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="96" x2="210" y2="96" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="150" y1="6" x2="150" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="126" x2="210" y2="126" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="180" y1="6" x2="180" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="156" x2="210" y2="156" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="210" y1="6" x2="210" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="186" x2="210" y2="186" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="6" x2="0" y2="186" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="30" y1="216" x2="210" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<rect x="30" y="6" width="180" height="180" fill="none" stroke="#1f2530" stroke-width="1.4"/>
+<text x="45" y="176" font-size="14" text-anchor="middle" fill="#1d2733">2</text>
+<text x="45" y="146" font-size="14" text-anchor="middle" fill="#1d2733">3</text>
+<text x="45" y="116" font-size="14" text-anchor="middle" fill="#1d2733">4</text>
+<text x="45" y="86" font-size="14" text-anchor="middle" fill="#1d2733">5</text>
+<text x="45" y="56" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="45" y="26" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="75" y="176" font-size="14" text-anchor="middle" fill="#1d2733">3</text>
+<text x="75" y="146" font-size="14" text-anchor="middle" fill="#1d2733">4</text>
+<text x="75" y="116" font-size="14" text-anchor="middle" fill="#1d2733">5</text>
+<text x="75" y="86" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="75" y="56" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="75" y="26" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="105" y="176" font-size="14" text-anchor="middle" fill="#1d2733">4</text>
+<text x="105" y="146" font-size="14" text-anchor="middle" fill="#1d2733">5</text>
+<text x="105" y="116" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="105" y="86" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="105" y="56" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="105" y="26" font-size="14" text-anchor="middle" fill="#1d2733">9</text>
+<text x="135" y="176" font-size="14" text-anchor="middle" fill="#1d2733">5</text>
+<text x="135" y="146" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="135" y="116" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="135" y="86" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="135" y="56" font-size="14" text-anchor="middle" fill="#1d2733">9</text>
+<text x="135" y="26" font-size="14" text-anchor="middle" fill="#1d2733">10</text>
+<text x="165" y="176" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="165" y="146" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="165" y="116" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="165" y="86" font-size="14" text-anchor="middle" fill="#1d2733">9</text>
+<text x="165" y="56" font-size="14" text-anchor="middle" fill="#1d2733">10</text>
+<text x="165" y="26" font-size="14" text-anchor="middle" fill="#1d2733">11</text>
+<text x="195" y="176" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="195" y="146" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="195" y="116" font-size="14" text-anchor="middle" fill="#1d2733">9</text>
+<text x="195" y="86" font-size="14" text-anchor="middle" fill="#1d2733">10</text>
+<text x="195" y="56" font-size="14" text-anchor="middle" fill="#1d2733">11</text>
+<text x="195" y="26" font-size="14" text-anchor="middle" fill="#1d2733">12</text>
+<text x="15" y="176" font-size="13" text-anchor="middle" fill="#1d2733">1</text>
+<text x="45" y="206" font-size="13" text-anchor="middle" fill="#1d2733">1</text>
+<text x="15" y="146" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
+<text x="75" y="206" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
+<text x="15" y="116" font-size="13" text-anchor="middle" fill="#1d2733">3</text>
+<text x="105" y="206" font-size="13" text-anchor="middle" fill="#1d2733">3</text>
+<text x="15" y="86" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
+<text x="135" y="206" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
+<text x="15" y="56" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
+<text x="165" y="206" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
+<text x="15" y="26" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
+<text x="195" y="206" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
+<text x="0" y="-2" font-size="13" text-anchor="start" fill="#1d2733">tärning 2</text>
+<text x="120" y="234" font-size="13" text-anchor="middle" fill="#1d2733">tärning 1</text>
+</svg>`,
+            answer: { value: 2.8, unit: '%', tol: 0.1 },
+            solution: `Bara en av de 36 rutorna har två sexor:
+
+$$ P(\\text{två sexor}) = \\dfrac{1}{36} \\approx 0{,}028 = 2{,}8\\ \\% $$
+
+**Svar:** Cirka 2,8 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En fotbollsspelare har gjort mål på 18 av sina 24 straffar. Uppskatta sannolikheten att hon gör mål på nästa straff.`,
+            answer: { value: 75, unit: '%' },
+            solution: `Andelen straffar som blev mål:
+
+$$ P(\\text{mål}) \\approx \\dfrac{18}{24} = 0{,}75 = 75\\ \\% $$
+
+**Svar:** Cirka 75 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lisa ska göra ett körprov. Hon säger: ”Antingen klarar jag det eller inte, så sannolikheten är 50 %.” Vad är fel i hennes resonemang?`,
+            choices: [
+                `Inget, det finns två utfall`,
+                `De två utfallen är inte lika troliga`,
+                `Sannolikheten kan inte skrivas i procent`,
+                `Det finns tre utfall`,
+            ],
+            correct: 1,
+            solution: `Formeln med gynnsamma delat med möjliga gäller bara när alla utfall är lika troliga. Hur troligt det är att klara provet beror på hur väl Lisa kör, inte på att det finns två utfall.
+
+**Svar:** De två utfallen är inte lika troliga`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Du slår två tärningar. Hur stor är sannolikheten att summan blir minst 11? Svara i procent med en decimal.
+
+<svg viewBox="-3 -14.4 216 254.2" width="316" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Utfallsrummet för två tärningar med summan i varje ruta, från 2 till 12.">
+<rect x="0" y="6" width="30" height="180" fill="rgba(31,37,48,0.055)"/>
+<rect x="30" y="186" width="180" height="30" fill="rgba(31,37,48,0.055)"/>
+<line x1="30" y1="6" x2="30" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="6" x2="210" y2="6" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="60" y1="6" x2="60" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="36" x2="210" y2="36" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="90" y1="6" x2="90" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="66" x2="210" y2="66" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="120" y1="6" x2="120" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="96" x2="210" y2="96" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="150" y1="6" x2="150" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="126" x2="210" y2="126" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="180" y1="6" x2="180" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="156" x2="210" y2="156" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="210" y1="6" x2="210" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="186" x2="210" y2="186" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="0" y1="6" x2="0" y2="186" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<line x1="30" y1="216" x2="210" y2="216" stroke="rgba(31,37,48,0.22)" stroke-width="1"/>
+<rect x="30" y="6" width="180" height="180" fill="none" stroke="#1f2530" stroke-width="1.4"/>
+<text x="45" y="176" font-size="14" text-anchor="middle" fill="#1d2733">2</text>
+<text x="45" y="146" font-size="14" text-anchor="middle" fill="#1d2733">3</text>
+<text x="45" y="116" font-size="14" text-anchor="middle" fill="#1d2733">4</text>
+<text x="45" y="86" font-size="14" text-anchor="middle" fill="#1d2733">5</text>
+<text x="45" y="56" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="45" y="26" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="75" y="176" font-size="14" text-anchor="middle" fill="#1d2733">3</text>
+<text x="75" y="146" font-size="14" text-anchor="middle" fill="#1d2733">4</text>
+<text x="75" y="116" font-size="14" text-anchor="middle" fill="#1d2733">5</text>
+<text x="75" y="86" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="75" y="56" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="75" y="26" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="105" y="176" font-size="14" text-anchor="middle" fill="#1d2733">4</text>
+<text x="105" y="146" font-size="14" text-anchor="middle" fill="#1d2733">5</text>
+<text x="105" y="116" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="105" y="86" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="105" y="56" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="105" y="26" font-size="14" text-anchor="middle" fill="#1d2733">9</text>
+<text x="135" y="176" font-size="14" text-anchor="middle" fill="#1d2733">5</text>
+<text x="135" y="146" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="135" y="116" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="135" y="86" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="135" y="56" font-size="14" text-anchor="middle" fill="#1d2733">9</text>
+<text x="135" y="26" font-size="14" text-anchor="middle" fill="#1d2733">10</text>
+<text x="165" y="176" font-size="14" text-anchor="middle" fill="#1d2733">6</text>
+<text x="165" y="146" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="165" y="116" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="165" y="86" font-size="14" text-anchor="middle" fill="#1d2733">9</text>
+<text x="165" y="56" font-size="14" text-anchor="middle" fill="#1d2733">10</text>
+<text x="165" y="26" font-size="14" text-anchor="middle" fill="#1d2733">11</text>
+<text x="195" y="176" font-size="14" text-anchor="middle" fill="#1d2733">7</text>
+<text x="195" y="146" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<text x="195" y="116" font-size="14" text-anchor="middle" fill="#1d2733">9</text>
+<text x="195" y="86" font-size="14" text-anchor="middle" fill="#1d2733">10</text>
+<text x="195" y="56" font-size="14" text-anchor="middle" fill="#1d2733">11</text>
+<text x="195" y="26" font-size="14" text-anchor="middle" fill="#1d2733">12</text>
+<text x="15" y="176" font-size="13" text-anchor="middle" fill="#1d2733">1</text>
+<text x="45" y="206" font-size="13" text-anchor="middle" fill="#1d2733">1</text>
+<text x="15" y="146" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
+<text x="75" y="206" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
+<text x="15" y="116" font-size="13" text-anchor="middle" fill="#1d2733">3</text>
+<text x="105" y="206" font-size="13" text-anchor="middle" fill="#1d2733">3</text>
+<text x="15" y="86" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
+<text x="135" y="206" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
+<text x="15" y="56" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
+<text x="165" y="206" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
+<text x="15" y="26" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
+<text x="195" y="206" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
+<text x="0" y="-2" font-size="13" text-anchor="start" fill="#1d2733">tärning 2</text>
+<text x="120" y="234" font-size="13" text-anchor="middle" fill="#1d2733">tärning 1</text>
+</svg>`,
+            answer: { value: 8.3, unit: '%', tol: 0.1 },
+            solution: `Summan 11 finns i 2 rutor och summan 12 i 1 ruta, alltså 3 rutor av 36:
+
+$$ P(\\text{minst 11}) = \\dfrac{3}{36} = \\dfrac{1}{12} \\approx 0{,}083 = 8{,}3\\ \\% $$
+
+**Svar:** Cirka 8,3 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Du slår två tärningar. Hur stor är sannolikheten att skillnaden mellan dem blir 3? Svara i procent, avrundat till heltal.`,
+            answer: { value: 17, unit: '%', tol: 1 },
+            solution: `Paren 1 och 4, 2 och 5 samt 3 och 6 ger skillnaden 3. Varje par kan komma i två ordningar, så det blir 6 utfall av 36:
+
+$$ P(\\text{skillnaden 3}) = \\dfrac{6}{36} = \\dfrac{1}{6} \\approx 0{,}17 $$
+
+**Svar:** Cirka 17 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En påse innehåller 4 röda kulor och några blå. Sannolikheten att ta en röd är 0,2. Hur många blå kulor finns i påsen?`,
+            answer: { value: 16, unit: 'st' },
+            solution: `4 röda är 0,2 av alla kulor. Antalet kulor:
+
+$$ \\dfrac{4}{0{,}2} = 20 $$
+
+De blå är resten:
+
+$$ 20 - 4 = 16 $$
+
+**Svar:** 16 blå kulor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En talus är ett gammalt spelben med fyra sidor som visar 1, 3, 4 och 6. Anta att sidorna är lika troliga. Du slår två talus. Hur stor är sannolikheten att summan blir 7?`,
+            answer: { value: 25, unit: '%' },
+            solution: `Utfallsrummet har $4 \\cdot 4 = 16$ utfall. Summan 7 får man med 1 och 6, 6 och 1, 3 och 4 samt 4 och 3:
+
+$$ P(\\text{summan 7}) = \\dfrac{4}{16} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** 25 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `På ett hotell uteblir gästen i 8 % av bokningarna. Hur många bokningar behövs för att man ska räkna med 10 uteblivna gäster?`,
+            answer: { value: 125, unit: 'st' },
+            solution: `Antalet bokningar gånger 0,08 ska bli 10:
+
+$$ \\dfrac{10}{0{,}08} = 125 $$
+
+**Svar:** 125 bokningar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Du slår två tärningar. Vilken summa får du oftast?`,
+            choices: [
+                `12, den största`,
+                `2, den minsta`,
+                `Alla summor är lika vanliga`,
+                `7`,
+            ],
+            correct: 3,
+            solution: `Summan 7 står i 6 av de 36 rutorna i utfallsrummet. Ingen annan summa står i lika många rutor.
+
+**Svar:** 7`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `I ett lotteri finns 500 lotter. Sannolikheten att en lott ger vinst är 0,04. Hur många lotter ger vinst?`,
+            answer: { value: 20, unit: 'st' },
+            solution: `$$ 0{,}04 \\cdot 500 = 20 $$
+
+**Svar:** 20 lotter`,
+        },
+    ],
+    'ma1a-8.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du singlar en slant två gånger. Hur stor är sannolikheten att du får klave båda gångerna?`,
+            answer: { value: 25, unit: '%' },
+            solution: `$$ \\dfrac{1}{2} \\cdot \\dfrac{1}{2} = \\dfrac{1}{4} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** 25 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad gör man med sannolikheterna längs en väg i ett träddiagram?`,
+            choices: [
+                `Adderar dem`,
+                `Drar bort den minsta från den största`,
+                `Multiplicerar dem`,
+                `Tar medelvärdet`,
+            ],
+            correct: 2,
+            solution: `Längs en väg multipliceras sannolikheterna. Addition används när flera vägar ger samma resultat.
+
+**Svar:** Multiplicerar dem`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Händelsen $A$ har sannolikheten 0,5 och händelsen $B$ sannolikheten 0,4. De är oberoende. Hur stor är sannolikheten att både $A$ och $B$ inträffar?`,
+            answer: { value: 20, unit: '%' },
+            solution: `$$ 0{,}5 \\cdot 0{,}4 = 0{,}2 = 20\\ \\% $$
+
+**Svar:** 20 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du slår en tärning och singlar en slant. Hur stor är sannolikheten att få en sexa och krona? Svara i procent, avrundat till heltal.`,
+            answer: { value: 8, unit: '%', tol: 1 },
+            solution: `$$ \\dfrac{1}{6} \\cdot \\dfrac{1}{2} = \\dfrac{1}{12} \\approx 0{,}083 $$
+
+**Svar:** Cirka 8 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två grenar går ut från samma punkt i ett träddiagram. På den ena står 0,7. Vad står på den andra?`,
+            answer: { value: 0.3, unit: '' },
+            solution: `Grenarna från samma punkt blir tillsammans 1:
+
+$$ 1 - 0{,}7 = 0{,}3 $$
+
+**Svar:** 0,3`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du slår två tärningar. Är händelserna ”sexa på den första” och ”sexa på den andra” beroende eller oberoende?`,
+            choices: [
+                `Beroende, eftersom det är samma sorts tärning`,
+                `Oberoende, eftersom den ena tärningen inte påverkar den andra`,
+                `Beroende, eftersom tärningarna slås samtidigt`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 1,
+            solution: `Vad den ena tärningen visar påverkar inte den andra.
+
+**Svar:** Oberoende, eftersom den ena tärningen inte påverkar den andra`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du slår en tärning två gånger. Hur stor är sannolikheten att det blir ett udda tal båda gångerna?`,
+            answer: { value: 25, unit: '%' },
+            solution: `Udda tal är 1, 3 och 5, alltså $\\dfrac{3}{6} = \\dfrac{1}{2}$ varje gång:
+
+$$ \\dfrac{1}{2} \\cdot \\dfrac{1}{2} = \\dfrac{1}{4} = 25\\ \\% $$
+
+**Svar:** 25 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Två trafikljus visar grönt med sannolikheterna 0,7 och 0,4. Ljusen påverkar inte varandra. Hur stor är sannolikheten att man får grönt vid båda?`,
+            answer: { value: 28, unit: '%' },
+            solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}7 \\cdot 0{,}4 = 0{,}28 = 28\\ \\% $$
+
+**Svar:** 28 %`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Prognosen ger uppehåll med sannolikheten 0,8 på måndagen och 0,5 på tisdagen. Vi antar att dagarna inte påverkar varandra. Hur stor är sannolikheten att det blir uppehåll båda dagarna, så att utflykterna kan genomföras?`,
+                    answer: { value: 40, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}8 \\cdot 0{,}5 = 0{,}4 = 40\\ \\% $$
+
+**Svar:** 40 %`,
+                },
+                bygg: {
+                    question: `En målning utomhus kräver två torra dagar i rad. En dag i augusti regnar det med sannolikheten 0,2. Vi antar att dagarna inte påverkar varandra. Hur stor är sannolikheten att båda dagarna blir torra?`,
+                    answer: { value: 64, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}8 \\cdot 0{,}8 = 0{,}64 = 64\\ \\% $$
+
+**Svar:** 64 %`,
+                },
+                el: {
+                    question: `En nödbelysning har ett batteri som fungerar med sannolikheten 0,9 och en lampa som fungerar med sannolikheten 0,99. De påverkar inte varandra. Nödbelysningen lyser bara om båda fungerar. Hur stor är sannolikheten att den lyser?`,
+                    answer: { value: 89.1, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}9 \\cdot 0{,}99 = 0{,}891 = 89{,}1\\ \\% $$
+
+**Svar:** 89,1 %`,
+                },
+                fordon: {
+                    question: `En bil ska till verkstaden. Reservdelen kommer i tid med sannolikheten 0,8 och mekanikern hinner med jobbet samma dag med sannolikheten 0,9. De påverkar inte varandra. Hur stor är sannolikheten att bilen blir klar samma dag, alltså att båda delarna går som planerat?`,
+                    answer: { value: 72, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}8 \\cdot 0{,}9 = 0{,}72 = 72\\ \\% $$
+
+**Svar:** 72 %`,
+                },
+                frisor: {
+                    question: `Två kunder har bokat färgning samma dag. Var och en kommer med sannolikheten 0,9. Kunderna påverkar inte varandra. Hur stor är sannolikheten att båda kommer?`,
+                    answer: { value: 81, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}9 \\cdot 0{,}9 = 0{,}81 = 81\\ \\% $$
+
+**Svar:** 81 %`,
+                },
+                handel: {
+                    question: `Två leveranser till butiken kommer i tid med sannolikheterna 0,95 och 0,7. De påverkar inte varandra. Hur stor är sannolikheten att båda kommer i tid?`,
+                    answer: { value: 66.5, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}95 \\cdot 0{,}7 = 0{,}665 = 66{,}5\\ \\% $$
+
+**Svar:** 66,5 %`,
+                },
+                hotell: {
+                    question: `En utflykt kräver att guiden är frisk, med sannolikheten 0,95, och att båten går, med sannolikheten 0,9. De påverkar inte varandra. Hur stor är sannolikheten att utflykten blir av?`,
+                    answer: { value: 85.5, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}95 \\cdot 0{,}9 = 0{,}855 = 85{,}5\\ \\% $$
+
+**Svar:** 85,5 %`,
+                },
+                industri: {
+                    question: `En linje har en robot som är i drift med sannolikheten 0,98 och en press som är i drift med sannolikheten 0,95. De påverkar inte varandra. Linjen går bara om båda är i drift. Hur stor är sannolikheten att linjen går?`,
+                    answer: { value: 93.1, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}98 \\cdot 0{,}95 = 0{,}931 = 93{,}1\\ \\% $$
+
+**Svar:** 93,1 %`,
+                },
+                natur: {
+                    question: `Två frön av en annan sort sås i en kruka. Varje frö gror med sannolikheten 0,7. Fröna påverkar inte varandra. Hur stor är sannolikheten att båda fröna gror?`,
+                    answer: { value: 49, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}7 \\cdot 0{,}7 = 0{,}49 = 49\\ \\% $$
+
+**Svar:** 49 %`,
+                },
+                restaurang: {
+                    question: `Bröd och mejeri levereras i tid med sannolikheterna 0,9 och 0,95. De påverkar inte varandra. Hur stor är sannolikheten att båda kommer i tid?`,
+                    answer: { value: 85.5, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}9 \\cdot 0{,}95 = 0{,}855 = 85{,}5\\ \\% $$
+
+**Svar:** 85,5 %`,
+                },
+                vvs: {
+                    question: `En värmepump fungerar en vinterdag med sannolikheten 0,98 och cirkulationspumpen med sannolikheten 0,95. De påverkar inte varandra. Huset blir varmt bara om båda fungerar. Hur stor är sannolikheten för det?`,
+                    answer: { value: 93.1, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}98 \\cdot 0{,}95 = 0{,}931 = 93{,}1\\ \\% $$
+
+**Svar:** 93,1 %`,
+                },
+                vard: {
+                    question: `Ett annat snabbtest visar rätt med sannolikheten 0,95. En patient testas två gånger, och testen påverkar inte varandra. Hur stor är sannolikheten att båda testen visar rätt?`,
+                    answer: { value: 90.25, unit: '%' },
+                    solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
+
+$$ 0{,}95 \\cdot 0{,}95 = 0{,}9025 = 90{,}25\\ \\% $$
+
+**Svar:** 90,25 %`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En påse innehåller 5 röda och 5 blå kulor. Du tar två kulor utan att lägga tillbaka. Hur stor är sannolikheten att båda är röda? Svara i procent, avrundat till heltal.`,
+            answer: { value: 22, unit: '%', tol: 1 },
+            solution: `Efter en röd finns 4 röda kvar av 9:
+
+$$ \\dfrac{5}{10} \\cdot \\dfrac{4}{9} = \\dfrac{20}{90} = \\dfrac{2}{9} \\approx 0{,}22 $$
+
+**Svar:** Cirka 22 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En påse innehåller 5 röda och 5 blå kulor. Du tar en kula, lägger tillbaka den och tar en till. Hur stor är sannolikheten att båda är röda?`,
+            answer: { value: 25, unit: '%' },
+            solution: `Kulan läggs tillbaka, så andra draget ser ut som det första:
+
+$$ \\dfrac{5}{10} \\cdot \\dfrac{5}{10} = \\dfrac{25}{100} = 25\\ \\% $$
+
+**Svar:** 25 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett frö gror med sannolikheten 0,8. Du sår två frön. Hur stor är sannolikheten att exakt ett av dem gror?`,
+            answer: { value: 32, unit: '%' },
+            solution: `Två vägar ger exakt ett: det första gror men inte det andra, och tvärtom. Varje väg:
+
+$$ 0{,}8 \\cdot 0{,}2 = 0{,}16 $$
+
+Vägarna adderas:
+
+$$ 0{,}16 + 0{,}16 = 0{,}32 = 32\\ \\% $$
+
+**Svar:** 32 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Det första av två trafikljus visar grönt med sannolikheten 0,6 och det andra med sannolikheten 0,5. Hur stor är sannolikheten att det första visar rött och det andra grönt?`,
+            answer: { value: 20, unit: '%' },
+            solution: `Rött vid det första har sannolikheten $1 - 0{,}6 = 0{,}4$:
+
+$$ 0{,}4 \\cdot 0{,}5 = 0{,}2 = 20\\ \\% $$
+
+**Svar:** 20 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Du drar två kort ur en kortlek utan att lägga tillbaka det första. Vilket påstående stämmer?`,
+            choices: [
+                `Dragen är oberoende eftersom kortleken är blandad`,
+                `Andra draget har samma sannolikheter som det första`,
+                `Dragen är beroende eftersom ett kort saknas i andra draget`,
+                `Det spelar ingen roll om kortet läggs tillbaka`,
+            ],
+            correct: 2,
+            solution: `Kortet som dragits finns inte kvar, så det andra draget görs bland 51 kort. Sannolikheterna ändras.
+
+**Svar:** Dragen är beroende eftersom ett kort saknas i andra draget`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kontroll hittar ett fel med sannolikheten 0,9. En detalj kontrolleras två gånger av två personer som inte påverkar varandra. Hur stor är sannolikheten att båda missar ett fel?`,
+            answer: { value: 1, unit: '%' },
+            solution: `Att missa felet har sannolikheten $1 - 0{,}9 = 0{,}1$ vid varje kontroll:
+
+$$ 0{,}1 \\cdot 0{,}1 = 0{,}01 = 1\\ \\% $$
+
+**Svar:** 1 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I ett lotteri finns 10 lotter. 2 av dem ger vinst. Du köper 2 lotter. Hur stor är sannolikheten att båda ger vinst? Svara i procent med en decimal.`,
+            answer: { value: 2.2, unit: '%', tol: 0.1 },
+            solution: `Efter en vinstlott finns 1 vinst kvar bland 9 lotter:
+
+$$ \\dfrac{2}{10} \\cdot \\dfrac{1}{9} = \\dfrac{2}{90} = \\dfrac{1}{45} \\approx 0{,}022 $$
+
+**Svar:** Cirka 2,2 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I ett lotteri finns 10 lotter. 2 av dem ger vinst. Du köper 2 lotter. Hur stor är sannolikheten att exakt en av dem ger vinst? Svara i procent, avrundat till heltal.`,
+            answer: { value: 36, unit: '%', tol: 1 },
+            solution: `Vinst och sedan nitlott:
+
+$$ \\dfrac{2}{10} \\cdot \\dfrac{8}{9} = \\dfrac{16}{90} $$
+
+Nitlott och sedan vinst:
+
+$$ \\dfrac{8}{10} \\cdot \\dfrac{2}{9} = \\dfrac{16}{90} $$
+
+Vägarna adderas:
+
+$$ \\dfrac{16}{90} + \\dfrac{16}{90} = \\dfrac{32}{90} \\approx 0{,}36 $$
+
+**Svar:** Cirka 36 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Du slår två tärningar. Hur stor är sannolikheten att summan blir ett jämnt tal?`,
+            answer: { value: 50, unit: '%' },
+            solution: `Summan är jämn när båda är udda eller båda är jämna. Varje tärning är udda med sannolikheten $\\dfrac{1}{2}$. Båda udda:
+
+$$ \\dfrac{1}{2} \\cdot \\dfrac{1}{2} = \\dfrac{1}{4} $$
+
+Båda jämna ger också $\\dfrac{1}{4}$. Vägarna adderas:
+
+$$ \\dfrac{1}{4} + \\dfrac{1}{4} = \\dfrac{1}{2} = 50\\ \\% $$
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett frö gror med sannolikheten 0,8. Du sår tre frön. Hur stor är sannolikheten att alla tre gror? Svara i procent med en decimal.`,
+            answer: { value: 51.2, unit: '%', tol: 0.1 },
+            solution: `Tre oberoende steg längs samma väg:
+
+$$ 0{,}8 \\cdot 0{,}8 \\cdot 0{,}8 = 0{,}512 = 51{,}2\\ \\% $$
+
+**Svar:** 51,2 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en låda ligger 4 svarta och 2 vita strumpor. Du tar två strumpor i mörkret. Hur stor är sannolikheten att de har samma färg? Svara i procent, avrundat till heltal.`,
+            answer: { value: 47, unit: '%', tol: 1 },
+            solution: `Två svarta:
+
+$$ \\dfrac{4}{6} \\cdot \\dfrac{3}{5} = \\dfrac{12}{30} $$
+
+Två vita:
+
+$$ \\dfrac{2}{6} \\cdot \\dfrac{1}{5} = \\dfrac{2}{30} $$
+
+Vägarna adderas:
+
+$$ \\dfrac{12}{30} + \\dfrac{2}{30} = \\dfrac{14}{30} \\approx 0{,}47 $$
+
+**Svar:** Cirka 47 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Karin säger: ”Sannolikheten att få två sexor med två tärningar är $\\dfrac{1}{6} + \\dfrac{1}{6} = \\dfrac{1}{3}$.” Vad är fel?`,
+            choices: [
+                `Hon ska multiplicera, inte addera: $\\dfrac{1}{6} \\cdot \\dfrac{1}{6} = \\dfrac{1}{36}$`,
+                `Inget, svaret är rätt`,
+                `Hon ska dela: $\\dfrac{1}{6} / \\dfrac{1}{6} = 1$`,
+                `Sannolikheten är $\\dfrac{2}{6}$ eftersom det är två tärningar`,
+            ],
+            correct: 0,
+            solution: `Båda tärningarna ska visa sexa. Det är en väg i träddiagrammet, och längs en väg multipliceras sannolikheterna.
+
+**Svar:** Hon ska multiplicera, inte addera: $\\dfrac{1}{6} \\cdot \\dfrac{1}{6} = \\dfrac{1}{36}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Händelserna $A$ och $B$ är oberoende. $A$ har sannolikheten 0,7. Sannolikheten att både $A$ och $B$ inträffar är 0,42. Hur stor är sannolikheten för $B$?`,
+            answer: { value: 0.6, unit: '' },
+            solution: `Sannolikheten för $B$ gånger 0,7 ska bli 0,42:
+
+$$ \\dfrac{0{,}42}{0{,}7} = 0{,}6 $$
+
+**Svar:** 0,6`,
+        },
+    ],
+    'ma1a-8.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Sannolikheten att det regnar i morgon är 0,25. Hur stor är sannolikheten att det inte regnar?`,
+            answer: { value: 75, unit: '%' },
+            solution: `$$ P(\\text{inte regn}) = 1 - 0{,}25 = 0{,}75 = 75\\ \\% $$
+
+**Svar:** 75 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du slår en tärning. Hur stor är sannolikheten att du **inte** får en sexa? Svara i procent, avrundat till heltal.`,
+            answer: { value: 83, unit: '%', tol: 1 },
+            solution: `$$ P(\\text{inte sexa}) = 1 - \\dfrac{1}{6} = \\dfrac{5}{6} \\approx 0{,}83 $$
+
+**Svar:** Cirka 83 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du slår en tärning två gånger. Vilken är komplementhändelsen till ”minst en sexa”?`,
+            choices: [
+                `Två sexor`,
+                `Exakt en sexa`,
+                `Ingen sexa`,
+                `Minst en etta`,
+            ],
+            correct: 2,
+            solution: `Antingen kommer minst en sexa eller ingen sexa alls. De två täcker alla utfall.
+
+**Svar:** Ingen sexa`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En lott ger vinst med sannolikheten 0,03. Hur stor är sannolikheten att den inte ger vinst?`,
+            answer: { value: 97, unit: '%' },
+            solution: `$$ 1 - 0{,}03 = 0{,}97 = 97\\ \\% $$
+
+**Svar:** 97 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bussen kommer i tid med sannolikheten 0,85. Hur stor är sannolikheten att den är sen?`,
+            answer: { value: 15, unit: '%' },
+            solution: `$$ 1 - 0{,}85 = 0{,}15 = 15\\ \\% $$
+
+**Svar:** 15 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `$P(A) = 0{,}4$. Vad är $P(\\text{inte } A)$?`,
+            choices: [
+                `$0{,}4$`,
+                `$1{,}4$`,
+                `$0{,}04$`,
+                `$0{,}6$`,
+            ],
+            correct: 3,
+            solution: `$P(\\text{inte } A) = 1 - 0{,}4 = 0{,}6$
+
+**Svar:** $0{,}6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Du singlar en slant två gånger. Hur stor är sannolikheten att du får minst en krona?`,
+            answer: { value: 75, unit: '%' },
+            solution: `Komplementet är ingen krona, alltså två klave:
+
+$$ P(\\text{ingen krona}) = \\dfrac{1}{2} \\cdot \\dfrac{1}{2} = \\dfrac{1}{4} $$
+
+$$ P(\\text{minst en krona}) = 1 - \\dfrac{1}{4} = \\dfrac{3}{4} = 75\\ \\% $$
+
+**Svar:** 75 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En skraplott ger vinst med sannolikheten 0,25. Kalle köper 2 lotter. Hur stor är sannolikheten att han vinner på minst en lott?`,
+            answer: { value: 44, unit: '%', tol: 1 },
+            solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}25 = 0{,}75$:
+
+$$ P(\\text{ingen}) = 0{,}75^{2} = 0{,}5625 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}5625 = 0{,}4375 $$
+
+**Svar:** Cirka 44 %`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett barn har glömt matsäcken till en utflykt med sannolikheten 0,05. Gruppen har 10 barn. Hur stor är sannolikheten att minst ett barn har glömt matsäcken?`,
+                    answer: { value: 40, unit: '%', tol: 1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
+
+$$ P(\\text{ingen}) = 0{,}95^{10} \\approx 0{,}5987 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}5987 = 0{,}4013 $$
+
+**Svar:** Cirka 40 %`,
+                },
+                bygg: {
+                    question: `En dag i maj regnar det med sannolikheten 0,2. Ett takjobb tar 4 dagar. Hur stor är sannolikheten att det regnar minst en av dagarna?`,
+                    answer: { value: 59, unit: '%', tol: 1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}2 = 0{,}8$:
+
+$$ P(\\text{ingen}) = 0{,}8^{4} = 0{,}4096 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}4096 = 0{,}5904 $$
+
+**Svar:** Cirka 59 %`,
+                },
+                el: {
+                    question: `En serverhall har två reservaggregat. Vart och ett startar med sannolikheten 0,95, oberoende av det andra. Hur stor är sannolikheten att minst ett startar?`,
+                    answer: { value: 99.8, unit: '%', tol: 0.1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}95 = 0{,}05$:
+
+$$ P(\\text{ingen}) = 0{,}05^{2} = 0{,}0025 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}0025 = 0{,}9975 $$
+
+**Svar:** Cirka 99,8 %`,
+                },
+                fordon: {
+                    question: `En lastbil har 6 däck. Under en körning punkteras ett däck med sannolikheten 0,01. Hur stor är sannolikheten att minst ett däck punkteras?`,
+                    answer: { value: 5.9, unit: '%', tol: 0.1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}01 = 0{,}99$:
+
+$$ P(\\text{ingen}) = 0{,}99^{6} \\approx 0{,}9415 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}9415 = 0{,}0585 $$
+
+**Svar:** Cirka 5,9 %`,
+                },
+                frisor: {
+                    question: `En kund uteblir med sannolikheten 0,05. En dag finns 8 bokningar. Hur stor är sannolikheten att minst en kund uteblir?`,
+                    answer: { value: 34, unit: '%', tol: 1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
+
+$$ P(\\text{ingen}) = 0{,}95^{8} \\approx 0{,}6634 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}6634 = 0{,}3366 $$
+
+**Svar:** Cirka 34 %`,
+                },
+                handel: {
+                    question: `En kund lämnar tillbaka en sorts byxor med sannolikheten 0,05. Butiken säljer 20 par. Hur stor är sannolikheten att minst ett par lämnas tillbaka?`,
+                    answer: { value: 64, unit: '%', tol: 1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
+
+$$ P(\\text{ingen}) = 0{,}95^{20} \\approx 0{,}3585 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}3585 = 0{,}6415 $$
+
+**Svar:** Cirka 64 %`,
+                },
+                hotell: {
+                    question: `En gäst uteblir med sannolikheten 0,04. En natt finns 30 bokningar. Hur stor är sannolikheten att minst en gäst uteblir?`,
+                    answer: { value: 71, unit: '%', tol: 1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}04 = 0{,}96$:
+
+$$ P(\\text{ingen}) = 0{,}96^{30} \\approx 0{,}2939 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}2939 = 0{,}7061 $$
+
+**Svar:** Cirka 71 %`,
+                },
+                industri: {
+                    question: `En svetsfog blir underkänd med sannolikheten 0,01. En konstruktion har 20 fogar. Hur stor är sannolikheten att minst en fog blir underkänd?`,
+                    answer: { value: 18, unit: '%', tol: 1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}01 = 0{,}99$:
+
+$$ P(\\text{ingen}) = 0{,}99^{20} \\approx 0{,}8179 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}8179 = 0{,}1821 $$
+
+**Svar:** Cirka 18 %`,
+                },
+                natur: {
+                    question: `Ett frö gror med sannolikheten 0,7. I varje kruka sås 2 frön. Hur stor är sannolikheten att minst ett frö gror i en kruka?`,
+                    answer: { value: 91, unit: '%', tol: 0.1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}7 = 0{,}3$:
+
+$$ P(\\text{ingen}) = 0{,}3^{2} = 0{,}09 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}09 = 0{,}91 $$
+
+**Svar:** 91 %`,
+                },
+                restaurang: {
+                    question: `Gästerna uteblir med sannolikheten 0,05. En lunch finns 12 bokningar. Hur stor är sannolikheten att minst ett bokat bord blir tomt?`,
+                    answer: { value: 46, unit: '%', tol: 1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
+
+$$ P(\\text{ingen}) = 0{,}95^{12} \\approx 0{,}5404 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}5404 = 0{,}4596 $$
+
+**Svar:** Cirka 46 %`,
+                },
+                vvs: {
+                    question: `Ett avlopp har två pumpar. Var och en fungerar med sannolikheten 0,9, oberoende av den andra. Hur stor är sannolikheten att minst en pump fungerar?`,
+                    answer: { value: 99, unit: '%', tol: 0.1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}9 = 0{,}1$:
+
+$$ P(\\text{ingen}) = 0{,}1^{2} = 0{,}01 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}01 = 0{,}99 $$
+
+**Svar:** 99 %`,
+                },
+                vard: {
+                    question: `En patient missar en dos med sannolikheten 0,1. Patienten ska ta 5 doser. Hur stor är sannolikheten att patienten missar minst en dos?`,
+                    answer: { value: 41, unit: '%', tol: 1 },
+                    solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}1 = 0{,}9$:
+
+$$ P(\\text{ingen}) = 0{,}9^{5} \\approx 0{,}5905 $$
+
+$$ P(\\text{minst en}) = 1 - 0{,}5905 = 0{,}4095 $$
+
+**Svar:** Cirka 41 %`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Du singlar en slant tre gånger. Hur stor är sannolikheten att du får minst en krona? Svara i procent med en decimal.`,
+            answer: { value: 87.5, unit: '%', tol: 0.1 },
+            solution: `$$ P(\\text{ingen krona}) = \\dfrac{1}{2} \\cdot \\dfrac{1}{2} \\cdot \\dfrac{1}{2} = \\dfrac{1}{8} $$
+
+$$ P(\\text{minst en krona}) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8} = 0{,}875 = 87{,}5\\ \\% $$
+
+**Svar:** 87,5 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett lotteri har 500 lotter för 20 kr styck. Vinsterna är sammanlagt 6 000 kr. Hur många procent av pengarna som lotterna kostar betalas tillbaka som vinster?`,
+            answer: { value: 60, unit: '%' },
+            solution: `Lotterna kostar sammanlagt:
+
+$$ 500 \\cdot 20 = 10\\,000 $$
+
+Andelen som betalas tillbaka:
+
+$$ \\dfrac{6\\,000}{10\\,000} = 0{,}6 = 60\\ \\% $$
+
+**Svar:** 60 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett lotteri har 500 lotter för 20 kr styck. Vinsterna är sammanlagt 6 000 kr. Hur mycket förlorar man i genomsnitt per lott?`,
+            answer: { value: 8, unit: 'kr' },
+            solution: `I genomsnitt får man tillbaka per lott:
+
+$$ \\dfrac{6\\,000}{500} = 12 $$
+
+Förlusten per lott:
+
+$$ 20 - 12 = 8 $$
+
+**Svar:** 8 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En lott ger vinst med sannolikheten 0,2. Olle köper 5 lotter och säger att han säkert vinner, eftersom $5 \\cdot 0{,}2 = 1$. Stämmer det?`,
+            choices: [
+                `Ja, sannolikheten blir 1`,
+                `Nej, sannolikheten att vinna minst en gång är cirka 0,67`,
+                `Nej, sannolikheten är 0,2 oavsett antalet lotter`,
+                `Ja, om lotterna köps samma dag`,
+            ],
+            correct: 1,
+            solution: `Sannolikheter för ”minst en” får inte adderas. Räkna med komplementet:
+
+$$ P(\\text{ingen vinst}) = 0{,}8^5 \\approx 0{,}33 $$
+
+$$ P(\\text{minst en vinst}) = 1 - 0{,}33 = 0{,}67 $$
+
+**Svar:** Nej, sannolikheten att vinna minst en gång är cirka 0,67`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Av 2 000 cyklister utan hjälm fick 40 en huvudskada. Av 3 000 med hjälm fick 15 en huvudskada. Hur många gånger så stor var risken utan hjälm?`,
+            answer: { value: 4, unit: 'gånger' },
+            solution: `Risken utan hjälm:
+
+$$ \\dfrac{40}{2\\,000} = 0{,}02 $$
+
+Risken med hjälm:
+
+$$ \\dfrac{15}{3\\,000} = 0{,}005 $$
+
+Jämförelsen:
+
+$$ \\dfrac{0{,}02}{0{,}005} = 4 $$
+
+**Svar:** 4 gånger så stor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett system har två delar som var och en fungerar med sannolikheten 0,9, oberoende av varandra. Systemet fungerar om minst en av delarna fungerar. Hur stor är sannolikheten att systemet fungerar?`,
+            answer: { value: 99, unit: '%' },
+            solution: `$$ P(\\text{ingen fungerar}) = 0{,}1 \\cdot 0{,}1 = 0{,}01 $$
+
+$$ P(\\text{minst en fungerar}) = 1 - 0{,}01 = 0{,}99 = 99\\ \\% $$
+
+**Svar:** 99 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Du slår en tärning 4 gånger. Hur stor är sannolikheten att du får minst en sexa? Svara i procent, avrundat till heltal.`,
+            answer: { value: 52, unit: '%', tol: 1 },
+            solution: `$$ P(\\text{ingen sexa}) = \\left(\\frac{5}{6}\\right)^4 \\approx 0{,}482 $$
+
+$$ P(\\text{minst en sexa}) = 1 - 0{,}482 = 0{,}518 $$
+
+**Svar:** Cirka 52 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Hur många gånger måste du minst slå en tärning för att sannolikheten att få minst en sexa ska bli större än 0,5?`,
+            answer: { value: 4, unit: 'gånger' },
+            solution: `Med 3 kast:
+
+$$ 1 - \\left(\\frac{5}{6}\\right)^3 \\approx 1 - 0{,}579 = 0{,}421 $$
+
+Med 4 kast:
+
+$$ 1 - \\left(\\frac{5}{6}\\right)^4 \\approx 1 - 0{,}482 = 0{,}518 $$
+
+Först vid 4 kast är sannolikheten större än 0,5.
+
+**Svar:** 4 gånger`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett lyckohjul ger vinst med sannolikheten 0,2 vid varje snurr. Du snurrar 7 gånger. Hur stor är sannolikheten att du vinner minst en gång? Svara i procent, avrundat till heltal.`,
+            answer: { value: 79, unit: '%', tol: 1 },
+            solution: `$$ P(\\text{ingen vinst}) = 0{,}8^7 \\approx 0{,}210 $$
+
+$$ P(\\text{minst en vinst}) = 1 - 0{,}210 = 0{,}790 $$
+
+**Svar:** Cirka 79 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett spel kostar 10 kr. Du vinner 50 kr med sannolikheten 0,15, annars ingenting. Hur mycket förlorar man i genomsnitt per spel?`,
+            answer: { value: 2.5, unit: 'kr' },
+            solution: `I genomsnitt vinner man per spel:
+
+$$ 0{,}15 \\cdot 50 = 7{,}5 $$
+
+Förlusten per spel:
+
+$$ 10 - 7{,}5 = 2{,}5 $$
+
+**Svar:** 2,50 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `I en undersökning av bilolyckor dog 20 av 1 000 personer utan bilbälte och 10 av 10 000 personer med bilbälte. Hur många gånger så stor var risken att dö utan bälte?`,
+            answer: { value: 20, unit: 'gånger' },
+            solution: `Risken utan bälte:
+
+$$ \\dfrac{20}{1\\,000} = 0{,}02 $$
+
+Risken med bälte:
+
+$$ \\dfrac{10}{10\\,000} = 0{,}001 $$
+
+Jämförelsen:
+
+$$ \\dfrac{0{,}02}{0{,}001} = 20 $$
+
+**Svar:** 20 gånger så stor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En lampa går sönder ett visst år med sannolikheten 0,1. Kim säger: ”Efter 10 år har den säkert gått sönder, eftersom $10 \\cdot 0{,}1 = 1$.” Vad är rätt?`,
+            choices: [
+                `Kim har rätt`,
+                `Sannolikheten är 0,1 efter 10 år`,
+                `Sannolikheten att den håller i 10 år är $0{,}9^{10} \\approx 0{,}35$, så risken är cirka 65 %`,
+                `Sannolikheten att den går sönder är 0,9`,
+            ],
+            correct: 2,
+            solution: `Sannolikheter för ”minst en gång” får inte adderas. Räkna med komplementet:
+
+$$ P(\\text{håller}) = 0{,}9^{10} \\approx 0{,}35 $$
+
+$$ P(\\text{går sönder}) = 1 - 0{,}35 = 0{,}65 $$
+
+**Svar:** Sannolikheten att den håller i 10 år är $0{,}9^{10} \\approx 0{,}35$, så risken är cirka 65 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två delar fungerar oberoende av varandra med samma sannolikhet. Sannolikheten att minst en fungerar är 0,96. Hur stor är sannolikheten att en del fungerar?`,
+            answer: { value: 0.8, unit: '' },
+            solution: `Sannolikheten att ingen fungerar:
+
+$$ 1 - 0{,}96 = 0{,}04 $$
+
+Det är sannolikheten för fel gånger sig själv. $0{,}2 \\cdot 0{,}2 = 0{,}04$, så en del är trasig med sannolikheten 0,2:
+
+$$ 1 - 0{,}2 = 0{,}8 $$
+
+**Svar:** 0,8`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

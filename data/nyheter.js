@@ -107,6 +107,65 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-10-higgs-och-myonerna",
+    date: "2026-12-10",
+    title: "Starkaste beläggen hittills för att myonen får sin massa av higgsfältet",
+    deck: "Experimentet ATLAS vid CERN har gått igenom alla protonkrockar från LHC:s senaste mätperiod och hittat de hittills starkaste beläggen för att higgsbosonen kan sönderfalla till en myon och en antimyon. Det är ett direkt test av att även myonen, en tyngre släkting till elektronen, får sin massa av higgsfältet.",
+    category: "Partikelfysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-10-higgs-och-myonerna.jpg",
+    imageAlt: "Datorbild av en partikelkrock inne i ATLAS-detektorn. Blå detektordelar och svarta magnetrör omger en kärva av orangea spår från mitten. Två röda linjer, myonerna, går rakt ut åt var sitt håll, och två gula koner pekar snett utåt.",
+    imageCredit: "Bild: ATLAS-samarbetet/CERN (CC BY 4.0), beskuren. En krock från maj 2026 som är en kandidat till higgsbosonens sönderfall till två myoner (de röda spåren).",
+    tags: ["partikelfysik", "atlas", "cern", "lhc", "higgsbosonen", "higgsfältet", "myon", "yukawakoppling", "partikelgeneration", "standardmodellen", "massa och energi", "invariant massa", "statistisk signifikans", "maskininlärning", "sönderfall"],
+    sources: [
+      { name: "ATLAS: ATLAS finds strongest evidence yet for Higgs decay to second-generation particles (8 december 2026)", url: "https://atlas.cern/Updates/Briefing/Higgs-dimuon-Run3" },
+      { name: "Phys.org: ATLAS strengthens the case for the origin of mass (CERN, 8 december 2026)", url: "https://phys.org/news/2026-12-atlas-case-mass.html" },
+      { name: "arXiv: studien i fulltext (förtryck, CC BY 4.0)", url: "https://arxiv.org/abs/2612.11444" },
+      { name: "LHC Higgs Working Group: tvärsnitt för higgsbosonen vid 13,6 TeV (till överslaget)", url: "https://twiki.cern.ch/twiki/bin/view/LHCPhysics/LHCHWG136TeVxsec_extrap" },
+      { name: "LHC Higgs Cross Section Working Group, CERN Yellow Report 4: higgsbosonens sönderfallsandelar", url: "https://arxiv.org/abs/1610.07922" }
+    ],
+    research: {
+      citation: "ATLAS-samarbetet, ”Measurement of the H → μ⁺μ⁻ decay in pp collisions with the ATLAS detector”, CERN-EP-2026-325, arXiv:2612.11444 (7 december 2026). Inskickad till Reports on Progress in Physics. Förtryck, ännu inte kollegialt granskat.",
+      url: "https://arxiv.org/abs/2612.11444"
+    },
+    larare: {
+      moment: [
+        { label: "Standardmodellen", href: "katalog.html?id=fy1-9.6" },
+        { label: "Relativitetsteori och E = m · c²", href: "katalog.html?id=fy1-8.1" }
+      ],
+      fragor: [
+        "Higgsbosonen har viloenergin 125 GeV och en myon har viloenergin 105,7 MeV. Hur stor energi får var och en av myonerna om higgsbosonen står still när den sönderfaller, och hur många gånger större än myonens viloenergi är den?",
+        "Enligt standardmodellen är sannolikheten för ett sönderfall till en lepton och dess antipartikel ungefär proportionell mot leptonens massa i kvadrat. Tauleptonen är ungefär 17 gånger så tung som myonen. Hur många gånger oftare borde higgsbosonen då sönderfalla till två tauleptoner än till två myoner?",
+        "Signalen blev 45 procent större än standardmodellen förutsäger, och ändå säger forskarna att resultatet stämmer med teorin. Hur kan det vara så?"
+      ]
+    },
+    body: [
+      { type: "p", html: "När två protoner krockar i Large Hadron Collider, LHC, vid CERN utanför Genève bildas ibland en higgsboson. Den lever bara omkring 10<sup>−22</sup>&nbsp;sekund innan den sönderfaller till andra partiklar. Ungefär en gång på 4&nbsp;600 ska det bli en myon och en antimyon. Den 8 december presenterade samarbetet bakom experimentet ATLAS en analys av alla krockar från LHC:s tredje mätperiod, Run&nbsp;3, som pågick 2022–2026. Tillsammans med data från den förra mätperioden ger den de hittills starkaste beläggen för just det sönderfallet. Studien finns som förtryck och har skickats till tidskriften <em>Reports on Progress in Physics</em>, men den är ännu inte kollegialt granskad." },
+      { type: "h2", text: "Massan är en koppling till ett fält" },
+      { type: "p", html: "Enligt standardmodellen, teorin som beskriver alla kända elementarpartiklar, fyller higgsfältet hela rymden. Kvarkarna och de laddade leptonerna, som elektronen, får sin massa genom att växelverka med fältet. Varifrån neutrinerna får sin lilla massa vet man ännu inte. Hur starkt en partikel växelverkar kallas dess yukawakoppling, och ju starkare kopplingen är, desto tyngre blir partikeln. Higgsbosonen är en krusning i fältet. Eftersom kopplingen är starkast för tunga partiklar sönderfaller higgsbosonen helst till dem, så länge de är lätta nog att kunna bildas. För kvarkar och leptoner är sannolikheten för ett sönderfall till partikeln och dess antipartikel ungefär proportionell mot partikelns massa i kvadrat." },
+      { type: "p", html: "Materiens partiklar finns i tre partikelgenerationer. Elektronen, myonen och tauleptonen har samma laddning men olika massa: myonen är omkring 207&nbsp;gånger så tung som elektronen, och tauleptonen är omkring 17&nbsp;gånger så tung som myonen. Det enda i standardmodellen som skiljer generationerna åt är just kopplingen till higgsfältet. För den tyngsta generationen, toppkvarken, bottenkvarken och tauleptonen, har ATLAS och CMS redan mätt kopplingen med omkring 10&nbsp;procents noggrannhet. För de lättare generationerna har den inte kunnat fastställas." },
+      { type: "p", html: "Regeln med massan i kvadrat går att pröva med de kända massorna. Enligt standardmodellen sönderfaller drygt 6&nbsp;procent av higgsbosonerna till två tauleptoner. Eftersom $\\left(\\dfrac{105{,}7}{1\\,777}\\right)^2 \\approx \\dfrac{1}{280}$ borde sönderfallet till två myoner vara ungefär 280&nbsp;gånger mer sällsynt, alltså cirka 0,022&nbsp;procent. Det är just vad standardmodellens fullständiga beräkning ger: 0,0217&nbsp;procent, ungefär en gång på 4&nbsp;600." },
+      { type: "h2", text: "Ett myonpar på tusen" },
+      { type: "p", html: "Myonerna är lätta att se. De går rakt igenom detektorns inre delar och fångas av myonkamrarna längst ut, och magnetfält böjer deras banor så att rörelsemängden kan mätas. Ur de två myonernas energi och rörelsemängd räknar forskarna ut den invarianta massan, massan hos den partikel som myonparet kan ha kommit ifrån. Kommer paret från en higgsboson hamnar massan nära 125&nbsp;GeV/<em>c</em><sup>2</sup>." },
+      { type: "p", html: "Det svåra är att andra processer ger mycket fler myonpar. Den största kallas Drell–Yan: en kvark och en antikvark förintar varandra, och energin blir en Z-boson eller en virtuell foton, en foton som bara finns som ett mellanled, och den ger i sin tur två myoner. Innan forskarna sorterat händelserna kom bara omkring ett myonpar på tusen med massor mellan 120 och 130&nbsp;GeV/<em>c</em><sup>2</sup> från en higgsboson. Toppen blir dessutom bred. Higgsbosonens egen massa är skarp, men mätningen av myonernas rörelsemängd har en osäkerhet, och därför breds toppen ut över några GeV/<em>c</em><sup>2</sup>." },
+      { type: "p", html: "Under Run&nbsp;3 valde ATLAS ut nästan 3,9&nbsp;miljoner myonpar med massor mellan 110 och 160&nbsp;GeV/<em>c</em><sup>2</sup>. Om standardmodellen stämmer borde omkring 1&nbsp;900 av dem, med massor mellan 120 och 130&nbsp;GeV/<em>c</em><sup>2</sup>, komma från higgsbosoner. Ett överslag visar att det stämmer: med LHC:s kända produktionstakt bildades omkring 18&nbsp;miljoner higgsbosoner i ATLAS under perioden, och 0,0217&nbsp;procent av dem är knappt 4&nbsp;000 myonpar, varav ungefär hälften klarade urvalet och hamnade i det fönstret." },
+      { type: "h2", text: "Maskininlärning sorterar krockarna" },
+      { type: "p", html: "För att hitta signalen sorterade forskarna händelserna i 23 grupper med hjälp av neurala nätverk och andra maskininlärningsmetoder. Sorteringen bygger på hur higgsbosonen sannolikt bildades: när två gluoner smälter samman, när två W- eller Z-bosoner gör det och lämnar två partikelskurar framåt och bakåt i detektorn, eller tillsammans med en W- eller Z-boson eller ett par toppkvarkar. I vissa grupper är signalen nästan hälften så stor som bakgrunden, i andra drygt en promille. Nätverken fick inte se myonparets massa direkt, så att de inte kunde skapa en falsk topp vid 125&nbsp;GeV/<em>c</em><sup>2</sup>." },
+      { type: "p", html: "Bakgrunden beskrevs med matematiska kurvor som prövats mot nio miljarder simulerade Drell–Yan-händelser. Sedan anpassades signal och bakgrund till mätdata i alla 23 grupper samtidigt. Hela analysen av Run&nbsp;3 var klar fem månader efter att mätperioden tog slut." },
+      { type: "image", src: "nyheter/bilder/2026-12-10-higgs-och-myonerna-2.jpg", alt: "Diagram med viktat antal händelser mot myonparets massa mellan 110 och 160 GeV. Mätpunkterna följer en jämnt fallande blå kurva. I en undre panel, där bakgrunden dragits bort, bildar punkterna en liten röd puckel kring 125 GeV.", caption: "Myonparens massa i alla grupper från Run&nbsp;2 och Run&nbsp;3. Varje händelse väger mer ju större signalen är i förhållande till bakgrunden i dess grupp. Övre panelen domineras av bakgrunden, och den blå kurvan (signal plus bakgrund) går nästan inte att skilja från den. I den undre panelen är bakgrunden borträknad, och kvar blir en puckel vid 125&nbsp;GeV, higgsbosonens massa. Den röda kurvan är den signal som passar bäst.", credit: "Figur: ATLAS-samarbetet/CERN, arXiv:2612.11444 (CC BY 4.0)" },
+      { type: "h2", text: "4,3 standardavvikelser" },
+      { type: "p", html: "Enbart data från Run&nbsp;3 gav en signal med en signifikans på 3,8 standardavvikelser. Tillsammans med Run&nbsp;2, som omfattade åren 2015–2018, steg den till 4,3. Enligt studien motsvarar det att bakgrunden av ren slump skulle ge ett så stort överskott ungefär en gång på 55&nbsp;000, om sönderfallet inte fanns. Inom partikelfysiken räcker tre standardavvikelser för att tala om belägg för något, medan en upptäckt kräver fem. Tidigare hade CMS nått 3,0 standardavvikelser med data från Run&nbsp;2, och ATLAS 3,4 med Run&nbsp;2 och en del av Run&nbsp;3." },
+      { type: "p", html: "Signalen blev något större än förväntat. Forskarna anger resultatet som signalstyrkan $\\mu$, det uppmätta antalet sönderfall delat med standardmodellens förutsägelse. Den blev $\\mu = 1{,}45$, med en osäkerhet på ungefär $\\pm 0{,}36$. Det motsvarar att 0,031&nbsp;procent av higgsbosonerna sönderfaller till två myoner, med osäkerheten 0,008&nbsp;procentenheter. Skillnaden mot förutsägelsen är drygt en osäkerhet, och en så stor avvikelse uppstår av slump ungefär var femte gång. Därför bedömer forskarna att resultatet stämmer med standardmodellen. Det större överskottet är också skälet till att signifikansen blev högre än de 3,0 standardavvikelser som forskarna hade väntat sig." },
+      { type: "h2", text: "Vad som händer nu" },
+      { type: "p", html: "Mätningen säger att myonen, en partikel ur den andra generationen, verkar få sin massa på samma sätt som de tunga partiklarna i den tredje. För att kalla sönderfallet upptäckt behövs mer data. Efter ombyggnaden till High-Luminosity LHC ska acceleratorn under de kommande åren leverera ungefär sju gånger så många krockar som Run&nbsp;2 och Run&nbsp;3 tillsammans, och ATLAS räknar med att belägget då ska bli en upptäckt. Den första generationen är betydligt svårare. Med regeln om massan i kvadrat borde bara ungefär en higgsboson på 200&nbsp;miljoner sönderfalla till en elektron och en positron, för sällan för att kunna ses i LHC." },
+      { type: "fact", title: "Visste du?", items: [
+        "Higgsfältet ger kvarkarna, de laddade leptonerna och W- och Z-bosonerna deras massa, men det mesta av din egen massa kommer inte därifrån. Kvarkarnas massa står för omkring en procent av protonens och neutronens massa. Resten är energi i den starka växelverkan som håller ihop kvarkarna, eftersom $E = m \\cdot c^2$.",
+        "Står higgsbosonen still när den sönderfaller får varje myon energin 62,5&nbsp;GeV, nästan 600&nbsp;gånger myonens viloenergi. Myonerna far iväg åt var sitt håll nästan med ljusets hastighet.",
+        "Krocken i bilden högst upp registrerades den 10 maj 2026. Förutom de två myonerna har den två partikelskurar riktade snett framåt och bakåt, ett vanligt tecken på att higgsbosonen bildats när två W- eller Z-bosoner smält samman."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-09-bubblan-som-inte-spricker",
     date: "2026-12-09",
     title: "En skakande platta håller en bubbla vid liv i tre dygn",

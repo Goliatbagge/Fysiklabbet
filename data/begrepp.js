@@ -5604,6 +5604,42 @@ window.BEGREPP = [
       { type: 'p', html: 'Det märkliga är vad man sedan kan göra med det. En vanlig kvantdator räknar genom att låta många grindar verka på qubitarna efter varandra. Med ett klustertillstånd gör man allt sammanflätande först, och räknar sedan bara genom att mäta qubitarna en i taget. Valet av hur varje qubit mäts styr vilken beräkning som utförs, och för varje mätning flyttas informationen ett steg vidare genom rutnätet. Idén lades fram 2001 och kallas mätbaserad eller enkelriktad kvantberäkning, eftersom klustret förbrukas medan man räknar.' },
       { type: 'p', html: 'Fördelen är att den svåra delen, sammanflätningen, kan göras på en gång för alla qubitar, medan resten bara kräver mätningar på en qubit i taget. Klustertillstånd har byggts av ljuspartiklar, joner och atomer, och de används också för att pröva metoder som skyddar beräkningen mot fel.' }
     ]
+  },
+  {
+    id: 'yukawakoppling',
+    term: 'Yukawakoppling',
+    former: ['yukawakoppling', 'yukawakopplingen', 'yukawakopplingar', 'yukawakopplingarna'],
+    kort: 'Ett tal som anger hur starkt en materiepartikel växelverkar med higgsfältet. Ju större talet är, desto tyngre är partikeln.',
+    relaterade: ['higgsbosonen', 'standardmodellen', 'partikelgeneration', 'fermion'],
+    body: [
+      { type: 'p', html: 'Tänk dig att du springer genom en tom sal och sedan genom en sal full av folk. I den fulla salen går det trögare, eftersom du hela tiden stöter på någon. Higgsfältet fyller hela rymden ungefär som folket i salen, och partiklar som växelverkar med det blir tröga, alltså får massa. Liknelsen haltar på flera sätt, men den fångar huvudsaken: hur stor massa en partikel får beror på hur starkt den känner av fältet. Det talet kallas partikelns yukawakoppling, efter den japanske fysikern Hideki Yukawa.' },
+      { type: 'p', html: 'Varje kvark och varje laddad lepton har sin egen yukawakoppling, och massan är proportionell mot den. Toppkvarken, den tyngsta kända elementarpartikeln, har en koppling nära 1. Toppkvarkens koppling är ungefär 340&nbsp;000 gånger så stor som elektronens. Teorin säger ingenting om varför talen är just så stora; de är mätvärden som måste stoppas in för hand.' },
+      { type: 'p', html: 'Kopplingen avgör också hur ofta higgsbosonen sönderfaller till en viss partikel och dess antipartikel. Sannolikheten växer med kopplingen i kvadrat, alltså med massan i kvadrat. Därför sönderfaller higgsbosonen ofta till tunga bottenkvarkar men mycket sällan till lätta myoner, och nästan aldrig till elektroner. Genom att räkna hur ofta de olika sönderfallen sker kan forskarna kontrollera att massorna verkligen kommer från higgsfältet.' }
+    ]
+  },
+  {
+    id: 'partikelgeneration',
+    term: 'Partikelgeneration',
+    former: ['partikelgeneration', 'partikelgenerationen', 'partikelgenerationer', 'partikelgenerationerna'],
+    kort: 'En av de tre familjer som materiens elementarpartiklar är ordnade i. Varje generation är en kopia av den föregående med samma laddningar, men kvarkarna och de laddade leptonerna är tyngre.',
+    relaterade: ['standardmodellen', 'kvark', 'lepton', 'yukawakoppling'],
+    body: [
+      { type: 'p', html: 'Allt omkring dig är byggt av tre sorters elementarpartiklar: uppkvarkar och nedkvarkar, som bildar protoner och neutroner, och elektroner. Tillsammans med elektronneutrinon kallas de den första generationen. Men naturen har gjort två kopior till. Den andra generationen består av charmkvarken, särkvarken, myonen och myonneutrinon, och den tredje av toppkvarken, bottenkvarken, tauleptonen och tauneutrinon.' },
+      { type: 'p', html: 'Partiklarna i en högre generation har samma elektriska laddning och påverkas av krafterna på samma sätt som sina motsvarigheter i den första. Det som skiljer är massan. Myonen är ungefär 207&nbsp;gånger så tung som elektronen, och tauleptonen ungefär 17&nbsp;gånger så tung som myonen. De tyngre kvarkarna och laddade leptonerna sönderfaller snabbt till lättare, och därför består vanlig materia bara av den första generationen.' },
+      { type: 'p', html: 'Varför det finns just tre generationer vet ingen. Mätningar av hur Z-bosonen sönderfaller visar att det inte finns någon fjärde generation med en lätt neutrino. Inom standardmodellen är det bara kopplingen till higgsfältet som skiljer generationerna åt, och därför är det viktigt att mäta den för alla tre.' }
+    ]
+  },
+  {
+    id: 'invariant-massa',
+    term: 'Invariant massa',
+    former: ['invariant massa', 'invarianta massan', 'invarianta massor', 'invarianta massorna'],
+    kort: 'Den massa som ett system av partiklar har tillsammans, uträknad ur deras sammanlagda energi och rörelsemängd. Kom partiklarna från samma sönderfall är den lika med den sönderfallna partikelns massa.',
+    relaterade: ['higgsbosonen', 'myon', 'statistisk-signifikans'],
+    body: [
+      { type: 'p', html: 'När en partikel sönderfaller försvinner den, och kvar blir några nya partiklar som far iväg åt olika håll. Hur kan man i efterhand veta vad det var som sönderföll? Svaret är att energin och rörelsemängden bevaras. Mäter man alla de nya partiklarnas energi och rörelsemängd och lägger ihop dem, kan man räkna baklänges till massan hos det som fanns innan.' },
+      { type: 'p', html: 'Den uträknade massan kallas invariant, eftersom den blir densamma vem som än mäter, oavsett hur fort mätaren själv rör sig. Det gör den användbar i partikelacceleratorer, där sönderfallen sker i alla möjliga riktningar och hastigheter. Sambandet kommer från relativitetsteorin: för ett system med den sammanlagda energin <em>E</em> och rörelsemängden <em>p</em> gäller (<em>mc</em><sup>2</sup>)<sup>2</sup>&nbsp;=&nbsp;<em>E</em><sup>2</sup>&nbsp;−&nbsp;(<em>pc</em>)<sup>2</sup>.' },
+      { type: 'p', html: 'I praktiken ritar forskarna ett diagram över hur många partikelpar som fått en viss invariant massa. Par från processer där paret kan få vilken massa som helst ger en jämn bakgrund, medan par från samma sorts partikel hopar sig vid den partikelns massa och bildar en topp. Så hittades higgsbosonen 2012, som en topp vid omkring 125&nbsp;GeV/<em>c</em><sup>2</sup>.' }
+    ]
   }
 ];
 
